@@ -7,7 +7,7 @@
   "gold": {
     "vatJewelryPct": null,
     "vatBullionPct": null,
-    "importDutyPct": 0,
+    "importDutyPct": null,
     "makingPct": null,
     "barPremiumPct": {},
     "barBuybackDiscountPct": null,
@@ -22,19 +22,13 @@
     "barBuybackDiscountPct": null,
     "usedGoldDiscountPct": null
   },
-  "notes": "Macao levies NO VAT or general sales tax: its only consumption tax (Law 4/99/M) covers alcoholic beverages and tobacco only, so VAT fields are null. Import duty 0: Macao is an international free port and a separate customs territory with no general customs tariff (Government Yearbook 2026) - coded 0 on that basis; no 7108 line exists to quote.",
+  "notes": "No VAT. Consumption tax (Lei 4/99/M art. 2) applies only to the products in its annexed Table (alcohol, tobacco) - gold is not listed, so the VAT fields are null. Duty nulled per reviewer: Macau is a free port, but no single quotable official provision for a nil gold duty was found.",
   "sources": [
     {
-      "name": "Macao SAR Government Portal (gov.mo) - Consumption tax service PS-1331",
-      "url": "https://www.gov.mo/en/services/ps-1331/",
-      "what": "Read 2026-11-28: under the Consumption Tax Regulation only alcoholic beverages and tobacco are subject to consumption tax",
-      "quote": "alcoholic beverages (Group II) and tobacco (Group III) are subject to consumption tax upon being manufactured or entry into the Territory"
-    },
-    {
-      "name": "Macao Yearbook 2026 (gcs.gov.mo), Economy chapter",
-      "url": "https://yearbook.gcs.gov.mo/yearbook_pdf/2026/myb2026ePA01CH12.pdf",
-      "what": "Read 2026-11-28: Macao is one of the two international free ports in China; goods flow freely in and out",
-      "quote": "It is one of the two international free ports in China. Goods, capital, foreign exchange and people flow freely in and out of Macao."
+      "name": "Boletim Oficial da RAEM (bo.dsaj.gov.mo) - Lei 4/99/M, Regulamento do Imposto de Consumo, art. 2",
+      "url": "https://bo.dsaj.gov.mo/bo/i/99/50/lei04.asp",
+      "what": "Read 2026-11-28: the consumption tax falls only on the products specified in the annexed Table (alcoholic beverages and tobacco); gold is not listed.",
+      "quote": "O imposto incide sobre os produtos especificados na Tabela anexa ao presente Regulamento e que dele faz parte integrante, a partir da sua produção ou entrada no Território."
     }
   ]
 }
