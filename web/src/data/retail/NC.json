@@ -1,0 +1,40 @@
+{
+  "country": "NC",
+  "tier": 2,
+  "verifiedAt": "2026-11-28",
+  "confidence": "low",
+  "defaultKarat": 18,
+  "gold": {
+    "vatJewelryPct": 22,
+    "vatBullionPct": 11,
+    "importDutyPct": 10,
+    "makingPct": null,
+    "barPremiumPct": {},
+    "barBuybackDiscountPct": null,
+    "usedGoldDiscountPct": null
+  },
+  "silver": {
+    "vatJewelryPct": 22,
+    "vatBullionPct": 11,
+    "importDutyPct": 10,
+    "makingPct": null,
+    "barPremiumPct": {},
+    "barBuybackDiscountPct": null,
+    "usedGoldDiscountPct": null
+  },
+  "notes": "New Caledonia levies the TGC (taxe générale sur la consommation), not a VAT; the fields code the TGC rates. Jewellery 22% (taux supérieur, per the tariff's 7113 lines), bullion 11% (taux normal, per the 7108 lines); gold import duty 10% (DD on 7108).",
+  "sources": [
+    {
+      "name": "Direction des douanes de Nouvelle-Calédonie (douane.gouv.nc) - TGC rates (délibération 343 du 22 août 2018)",
+      "url": "https://douane.gouv.nc/node/181",
+      "what": "Read 2026-11-28: the TGC (not a VAT) has four rates; the normal rate is 11% and the higher rate 22%.",
+      "quote": "Ces taux, définis par la délibération n° 343 du 22 août 2018, sont les suivants: - Taux réduit: 3 %; - Taux spécifique: 6 % (taux applicable à la plupart des activités de service); - Taux normal: 11 %; - Taux supérieur: 22 %"
+    },
+    {
+      "name": "Direction des douanes de Nouvelle-Calédonie (douane.gouv.nc) - Tarif des douanes (1 Jan 2023), headings 7108 and 7113",
+      "url": "https://douane.gouv.nc/sites/default/files/atoms/files/tarif_des_douanes_mj01012023.pdf",
+      "what": "Read 2026-11-28: HS 7108 lines carry duty (DD) 10% and TGC 11%; HS 7113 jewellery lines carry DD 20% and TGC 22%.",
+      "quote": "7108.12.00 GRM 10 % 11 %"
+    }
+  ]
+}
