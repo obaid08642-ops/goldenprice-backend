@@ -10,7 +10,9 @@
     "importDutyPct": null,
     "makingPct": null,
     "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
+    "barBuybackDiscountPct": {
+      "typical": 13.8
+    },
     "usedGoldDiscountPct": null
   },
   "silver": {
@@ -22,17 +24,25 @@
     "barBuybackDiscountPct": null,
     "usedGoldDiscountPct": null
   },
-  "notes": "PMK 48/PMK.03/2023 (28 Apr 2023, eff. 1 May 2023) on the DJP portal: Pasal 14(3)(b) jewellery VAT to end consumer 15% x 11% = 1.65% (1.1% trade-to-trade). Bullion VAT not collected if bar form, min. 99.99%, certified (DJP article; PMK 48 Pasal 20 defers non-reserve bullion to PP 49/2022). Import duty and Antam buyback removed round 1 (news-only); see ID upgrade PR. Making null.",
+  "notes": "PMK 48/PMK.03/2023 (28 Apr 2023, eff. 1 May 2023) on the DJP portal: jewellery VAT to end consumer 15% x 11% = 1.65% (1.1% trade-to-trade). Bullion VAT not collected if bar form, min. 99.99%, certified (DJP article; Pasal 20 defers non-reserve bullion to PP 49/2022). Buyback 13.8% from Antam's list (27 Nov 2026): sell Rp 2,514,000/g vs buyback Rp 2,167,000/g. Duty removed round 1. Making null.",
   "sources": [
     {
       "name": "Directorate General of Taxes (DJP) - Full text of PMK 48/PMK.03/2023 on gold jewellery and bullion",
-      "url": "https://stats.pajak.go.id/index.php/id/peraturan/pajak-penghasilan-danatau-pajak-pertambahan-nilai-atas-penjualanpenyerahan-emas-perhiasan",
-      "what": "Read 2026-11-28: Pasal 14(3)(b) jewellery VAT to end consumer 15% x 11% = 1.65% of selling price; Pasal 14(3)(a)/(4)(a) 10% x 11% = 1.1% trade-to-trade; Pasal 14(4)(c) 0% to manufacturers"
+      "url": "https://jdih.kemenkeu.go.id/api/download/a0aa02e4-837d-4236-baba-7095e2ace61a/2023pmkeuangan048.pdf.pdf",
+      "what": "Read 2026-11-28: Pasal 14(3)(b) jewellery VAT to end consumer 15% x 11% = 1.65% of selling price; Pasal 14(3)(a)/(4)(a) 10% x 11% = 1.1% trade-to-trade; Pasal 14(4)(c) 0% to manufacturers",
+      "quote": "Pengusaha Kena Pajak: a. Pabrikan Emas Perhiasan; dan b. Pedagang Emas Perhiasan, sebagaimana dimaksud dalam Pasal 12 ayat (1) yang melakukan kegiatan usaha tertentu berupa penyerahan Emas Perhiasan dan/atau jasa yang terkait dengan Emas Perhiasan, emas batangan"
     },
     {
-      "name": "Directorate General of Taxes (DJP) - PPN Emas Batangan article",
-      "url": "https://www.pajak.go.id/en/node/97306",
-      "what": "Read 2026-11-28: bullion VAT not collected if bar form, min. fineness 99.99%, proven by certificate; also confirms jewellery VAT 1.65% of selling price where seller lacks a complete tax invoice"
+      "name": "Directorate General of Taxes (DJP, pajak.go.id) - Press release: Pemerintah Atur Ulang Pajak Emas (1 May 2023)",
+      "url": "https://www.pajak.go.id/id/siaran-pers/pemerintah-atur-ulang-pajak-emas",
+      "what": "Read 2026-11-28: DJP states gold bars for foreign-exchange reserves are not subject to VAT, and other gold bars receive the VAT-not-collected facility under PP-49/2022.",
+      "quote": "Sesuai dengan Undang-Undang Nomor 7 Tahun 2021 tentang Harmonisasi Peraturan Perpajakan (UU HPP), emas batangan untuk kepentingan cadangan devisa negara tidak dikenai PPN. Sedangkan emas batangan selain untuk kepentingan cadangan devisa negara diberikan fasilitas PPN tidak dipungut dalam hal memenuhi kriteria sebagaimana diatur dalam PP-49/2022."
+    },
+    {
+      "name": "Antam Logam Mulia - official site",
+      "url": "https://www.logammulia.com/id/harga-emas-hari-ini",
+      "what": "Read 2026-11-28 on logammulia.com: Antam's headline buying price per gram (the by-size table is script-rendered; the per-gram headline is the printed figure).",
+      "quote": "Harga Beli Emas, Rp 2,514,000/gr"
     }
   ]
 }
