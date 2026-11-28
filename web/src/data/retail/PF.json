@@ -1,0 +1,40 @@
+{
+  "country": "PF",
+  "tier": 2,
+  "verifiedAt": "2026-11-28",
+  "confidence": "low",
+  "defaultKarat": 18,
+  "gold": {
+    "vatJewelryPct": 16,
+    "vatBullionPct": 16,
+    "importDutyPct": 8,
+    "makingPct": null,
+    "barPremiumPct": {},
+    "barBuybackDiscountPct": null,
+    "usedGoldDiscountPct": null
+  },
+  "silver": {
+    "vatJewelryPct": 16,
+    "vatBullionPct": 16,
+    "importDutyPct": null,
+    "makingPct": null,
+    "barPremiumPct": {},
+    "barBuybackDiscountPct": null,
+    "usedGoldDiscountPct": null
+  },
+  "notes": "TVA normal rate 16% (DICP leaflet: the normal rate applies to all products unless reduced or expressly exempt). Bullion coded 16: the DICP's published list of exempt operations contains no gold item (the leaflet calls its list non-exhaustive - flagged). Silver 16/16. Import duty 8% on all HS 7108 lines (third-country rate; EU-origin goods 4% - Annexe I, loi du pays 2008-8).",
+  "sources": [
+    {
+      "name": "Direction des Impôts et des Contributions Publiques (service-public.pf) - TVA leaflet",
+      "url": "https://www.service-public.pf/dicp/wp-content/uploads/sites/59/2025/06/04_ASSUJETI_TVA_WEB.pdf",
+      "what": "Read 2026-11-28: the normal TVA rate of 16% applies to all products except reduced-rate or expressly exempt ones",
+      "quote": "le taux normal à 16 % : Le taux normal s'applique à tous les produits, notamment importés, à l'exception des produits soumis au taux réduit ou expressément exonérés"
+    },
+    {
+      "name": "Lexpol (lexpol.cloud.pf) - Annexe I de la loi du pays n° 2008-8 (customs tariff)",
+      "url": "https://lexpol.cloud.pf/LexpolAfficheContenuPdf.php?texte=2130&version=14098",
+      "what": "Read 2026-11-28: HS 7108.12.00 carries 8% (third-country) / 4% (EU origin)",
+      "quote": "7108 12 00 | 8% | 4%"
+    }
+  ]
+}
