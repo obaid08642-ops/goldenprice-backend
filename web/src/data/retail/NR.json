@@ -1,0 +1,40 @@
+{
+  "country": "NR",
+  "tier": 2,
+  "verifiedAt": "2026-11-28",
+  "confidence": "low",
+  "defaultKarat": 18,
+  "gold": {
+    "vatJewelryPct": null,
+    "vatBullionPct": null,
+    "importDutyPct": 10,
+    "makingPct": null,
+    "barPremiumPct": {},
+    "barBuybackDiscountPct": null,
+    "usedGoldDiscountPct": null
+  },
+  "silver": {
+    "vatJewelryPct": null,
+    "vatBullionPct": null,
+    "importDutyPct": null,
+    "makingPct": null,
+    "barPremiumPct": {},
+    "barBuybackDiscountPct": null,
+    "usedGoldDiscountPct": null
+  },
+  "notes": "Nauru has NO VAT/GST/sales tax: the Revenue Administration Act 2014 Sch. 2 lists all tax laws (employment/services, business, telecom taxes) - no consumption tax, so VAT fields are null. Import duty 10% on every HS 7108 line (Working Tariff HS 2017, Trade Portal; VAT column Free throughout).",
+  "sources": [
+    {
+      "name": "Nauru Trade Portal - Working Tariff Document, HS 2017",
+      "url": "https://nauru.tradeportal.org/media/WD%20HS%20NAURU%202017%20date%2027%20June%20version.pdf",
+      "what": "Read 2026-11-28: HS 7108 lines carry an import duty rate of 10% (VAT column Free)",
+      "quote": "7108.12.00 -- Other unwrought forms kg 10% Free 971.01 Free"
+    },
+    {
+      "name": "Revenue Administration Act 2014 (Government of Nauru portal), Schedule 2",
+      "url": "https://www.nauru.gov.nr/media/117898/revenue_administration_act___consolidated_to_20_january_2020.pdf",
+      "what": "Read 2026-11-28: the tax laws of Nauru are the Revenue Administration, Employment and Services Tax, Business Tax and Telecommunications Service Tax Acts - no VAT/GST",
+      "quote": "SCHEDULE 2 – TAX LAWS … This Act | Employment and Services Tax Act | Business Tax Act 2016 | Telecommunications Service Tax Act 2009"
+    }
+  ]
+}
