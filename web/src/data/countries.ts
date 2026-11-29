@@ -37,7 +37,7 @@ export const COUNTRIES: Country[] = [
   { code: "TW", cur: "TWD", langs: ["zh-tw"] },
   { code: "JP", cur: "JPY", langs: ["ja"] },
   { code: "KR", cur: "KRW", langs: ["ko"] },
-  { code: "KZ", cur: "KZT", langs: ["ru"] },
+  { code: "KZ", cur: "KZT", langs: ["ru", "kk"] },
   { code: "GB", cur: "GBP", langs: [] },
   { code: "IE", cur: "EUR", langs: [] },
   { code: "DE", cur: "EUR", langs: ["de"] },
