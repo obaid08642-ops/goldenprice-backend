@@ -23,7 +23,7 @@ let cached: Promise<Data> | null = null;
 export function getData(): Promise<Data> {
   return (cached ??= (async () => {
     const [o, r] = await Promise.all([j("/api/overview"), j("/api/rates")]);
-    if (!o?.items || !r?.rates) { console.warn("[web] backend unreachable at build, using fallback sample data"); return FALLBACK; }
+    if (!o?.items || !r?.rates) { throw new Error("[web] backend unreachable at build — refusing to publish fallback sample prices as if they were live data"); }
     return { items: o.items, rates: r.rates, live: true };
   })());
 }

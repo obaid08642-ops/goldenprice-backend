@@ -51,8 +51,14 @@ if (faq.length) jsonld.push({ "@context": "https://schema.org", "@type": "FAQPag
 
 const sameKind = (view !== "asset" ? CORE : ASSETS.filter((x) => x.kind === a.kind)).filter((x) => hasPrice(data, x)).slice(0, 14);
 const kw = keywordsFor(lang, country.code);
-const related = (view === "asset" ? kw?.[a.slug] : kw?._general)?.slice(0, 10) ?? [];
-const links = (kw ? Object.entries(kw).filter(([k]) => k !== "_general") : []).map(([k]) => k);
+// Related searches: on asset pages, link each OTHER asset's top harvested phrase to
+// that asset's own page (real internal links). The current asset's phrases are not
+// linked — they would point at the page the visitor is already on.
+const related: { text: string; href: string }[] = view === "asset"
+  ? (kw ? Object.entries(kw).filter(([k]) => k !== "_general" && k !== a.slug)
+      .flatMap(([k, phrases]) => { const ax = ASSETS.find((x) => x.slug === k); return ax && phrases?.[0] ? [{ text: phrases[0], href: assetUrl(lang, country.code, ax) }] : []; })
+      .slice(0, 10) : [])
+  : (kw?._general ?? []).slice(0, 10).map((text) => ({ text, href: url(lang, country.code) }));
 const kwSearch = view === "asset" ? kw?.[a.slug]?.[0] : undefined;
 
 const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, view, slug: a.slug, sym: a.sym, unit, tola: !!country.tola, api: import.meta.env.PUBLIC_API_URL || "https://goldenprice-backend.onrender.com",
@@ -173,7 +179,7 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
 
     {related.length > 0 && (
       <section class="card"><h2>{t(lang, "related_title")}</h2>
-        <div class="chipsrow">{related.map((r) => <a class="chip2" href={view === "asset" ? url(lang, country.code, slug) : url(lang, country.code)}>{r}</a>)}</div></section>
+        <div class="chipsrow">{related.map((r) => <a class="chip2" href={r.href}>{r.text}</a>)}</div></section>
     )}
 
     {faq.length > 0 && (

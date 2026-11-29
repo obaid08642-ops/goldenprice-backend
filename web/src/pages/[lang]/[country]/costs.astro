@@ -23,8 +23,10 @@ if (c.fuel) for (const [k, key] of [["petrol95", "petrol95"], ["diesel", "diesel
 const title = t(lang, "costs_title", { country: name }) + " | " + SITE_NAME;
 const description = t(lang, "costs_desc", { country: name, cur: country.cur });
 const alternates = [...langsFor(country).map((l) => ({ hreflang: `${l}-${country.code}`, href: url(l, country.code, "costs") })), { hreflang: "x-default", href: url("en", country.code, "costs") }];
+const jsonld = [{ "@context": "https://schema.org", "@type": "Dataset", name: title, description, inLanguage: lang, creator: { "@type": "Organization", name: SITE_NAME },
+  ...(c.fuel ? { dateModified: c.fuel.date, isBasedOn: c.fuel.url } : c.electricity ? { dateModified: c.electricity.period, isBasedOn: c.electricity.url } : {}) }];
 ---
-<Base lang={lang} country={country} slug="costs" title={title} description={description} alternates={alternates}>
+<Base lang={lang} country={country} slug="costs" title={title} description={description} alternates={alternates} jsonld={jsonld}>
   <main class="m">
     <section class="card prose"><h1>{t(lang, "costs_title", { country: name })}</h1><p>{description}</p></section>
     {rows.length > 0 && <section class="card"><h2>{t(lang, "fuel_h")}</h2>
