@@ -1,4 +1,12 @@
+// One config list for every named crawler: search engines and AI/search-answer
+// bots are all explicitly allowed (owner decision: default allow).
+const CRAWLERS = [
+  "Googlebot", "Bingbot", "Applebot", "YandexBot", "Baiduspider", "Naverbot",
+  "Seznambot", "DuckDuckBot",
+  "GPTBot", "OAI-SearchBot", "ClaudeBot", "PerplexityBot", "Google-Extended", "CCBot",
+];
 export function GET({ site }: { site?: URL }) {
   const base = (site?.toString() ?? "").replace(/\/$/, "");
-  return new Response(`User-agent: *\nAllow: /\n\n# AI and search crawlers are welcome\nUser-agent: GPTBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n`, { headers: { "Content-Type": "text/plain" } });
+  const rules = CRAWLERS.map((ua) => `User-agent: ${ua}\nAllow: /`).join("\n");
+  return new Response(`User-agent: *\nAllow: /\n\n${rules}\n\nSitemap: ${base}/sitemap.xml\n`, { headers: { "Content-Type": "text/plain" } });
 }
