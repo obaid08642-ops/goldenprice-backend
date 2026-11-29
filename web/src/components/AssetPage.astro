@@ -48,6 +48,9 @@ const jsonld: unknown[] = [
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: cn, item: site + url(lang, country.code) }, ...(slug ? [{ "@type": "ListItem", position: 2, name: title, item: site + url(lang, country.code, slug) }] : [])] },
 ];
 if (faq.length) jsonld.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, ans]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: ans } })) });
+const it0 = view === "asset" ? data.items[a.sym] : undefined;
+if (it0?.price != null) jsonld.push({ "@context": "https://schema.org", "@type": "Dataset", name: title, description, inLanguage: lang, url: site + pagePath, creator: { "@type": "Organization", name: "Radar Price" }, variableMeasured: { "@type": "PropertyValue", name: aName, value: it0.price, unitText: a.nativeCur ?? "USD" } });
+const buildDate = new Date().toISOString().slice(0, 10);
 
 const sameKind = (view !== "asset" ? CORE : ASSETS.filter((x) => x.kind === a.kind)).filter((x) => hasPrice(data, x)).slice(0, 14);
 const kw = keywordsFor(lang, country.code);
@@ -83,6 +86,10 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
         </section>
         {!isIdx && <aside class="side" id="side" set:html={renderSide(c)} />}
       </div>
+    )}
+
+    {view === "asset" && faq.length > 0 && (
+      <section class="card ans"><p>{t(lang, "a1", { a: aName, country: cn, p: priceNow, cur: country.cur, u: uName })}</p><div class="k small">{t(lang, "updated", { t: buildDate })}{it0?.src ? ` · ${it0.src}` : ""}</div></section>
     )}
 
     {view === "asset" && (
