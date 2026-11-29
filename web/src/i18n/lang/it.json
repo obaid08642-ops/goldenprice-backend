@@ -20,8 +20,8 @@
   "global_vs_local": "Prezzo globale vs. locale",
   "global_price": "Prezzo globale",
   "local_estimate": "Stima locale",
-  "est_retail": "Prezzo al dettaglio stimato, manodopera inclusa",
-  "est_note": "Solo una stima. I negozi variano per tasse, manodopera e margini.",
+  "est_retail": "Prezzo al dettaglio stimato, costi di lavorazione inclusi",
+  "est_note": "Solo una stima. I negozi variano per tasse, costi di lavorazione e margini.",
   "karat_title": "{a} per carati",
   "karat": "Carati",
   "purity": "Purezza",
@@ -82,14 +82,14 @@
   "bars_title": "Lingotti e monete di {a}: prezzo di acquisto e vendita in {cur}",
   "bar_size": "Peso",
   "bar_buy": "Acquisto dal rivenditore",
-  "bar_sell": "Vendita",
+  "bar_sell": "Vendita al rivenditore",
   "bar_prem": "Premio sullo spot",
   "bars_note": "Prezzi tipici dei rivenditori basati sul prezzo globale più il premio abituale. I prezzi reali variano per negozio e giorno.",
   "used_title": "{a} usato e rottame: prezzo di riacquisto al grammo in {cur}",
   "used_note": "I gioielli usati di solito vengono riacquistati sotto il prezzo del nuovo. Sono stime indicative.",
   "used_col": "Riacquisto al grammo",
   "rates_title": "Tassi di cambio rispetto a {cur}",
-  "rates_sub": "Tassi di mercato medi, aggiornati ogni ora",
+  "rates_sub": "Tassi medi di mercato, aggiornati ogni ora",
   "rates_desc": "Tassi di cambio in tempo reale delle principali valute mondiali rispetto a {cur}, con convertitore di valuta.",
   "rates_page_title": "Cambio valute e convertitore in {country}",
   "conv_title": "Convertitore di valute",
@@ -110,14 +110,14 @@
   "zakat_nisab_silver": "Nisab dell'argento (595 grammi)",
   "zakat_gold_g": "Il tuo oro, in grammi (equivalente a 24K)",
   "zakat_silver_g": "Il tuo argento, in grammi",
-  "zakat_due": "Zakat dovuto (2.5%)",
+  "zakat_due": "Zakat dovuto (2,5%)",
   "zakat_note": "Lo zakat è dovuto sulla ricchezza posseduta per un anno lunare sopra il nisab. È una guida; chiedi a un sapiente per il tuo caso.",
   "zakat_below": "Sotto il nisab: nessuno zakat dovuto su questo importo.",
   "related_title": "Ricerche popolari",
   "retail_basis": "Basato su {n} fonti locali, verificato {d}.",
   "u_share": "azione",
   "u_rate": "tasso",
-  "u_mbf": "1.000 board feet",
+  "u_mbf": "1.000 piedi tavola",
   "cat_stock": "Azioni",
   "cat_forex": "Coppie di valute",
   "cat_construction": "Materiali da costruzione",
@@ -136,7 +136,7 @@
   "drivers_title": "Cosa fa muovere il prezzo",
   "uses_title": "A cosa serve",
   "source_note": "Fonte: {s}. I prezzi sono indicativi e possono essere in ritardo.",
-  "about_stock": "Le azioni di {a} sono quotate in {c}. La pagina mostra l'ultimo prezzo in ritardo, la variazione di oggi e su periodi più lunghi, e lo stesso prezzo convertito in altre valute.",
+  "about_stock": "Le azioni di {a} sono quotate in {c}. La pagina mostra l'ultimo prezzo differito, la variazione di oggi e su periodi più lunghi, e lo stesso prezzo convertito in altre valute.",
   "about_forex": "{a} indica quanta della seconda valuta si ottiene con un'unità della prima. I tassi si muovono con i tassi d'interesse, l'inflazione, il commercio e le notizie economiche di entrambi i Paesi.",
   "about_crypto": "{a} è una criptovaluta. Il suo prezzo si forma con le negoziazioni sugli exchange, sempre attive, e può cambiare rapidamente. La pagina mostra il prezzo in tempo reale, la variazione su diversi periodi e il prezzo in altre valute.",
   "about_commodity": "{a} è una materia prima negoziata sui mercati. Il suo prezzo segue offerta, domanda, meteo, valute e notizie. La pagina mostra l'ultimo prezzo, la variazione su diversi periodi e il prezzo in altre valute.",
@@ -211,7 +211,7 @@
   "costs_asof": "Dati aggiornati al {date}",
   "costs_source": "Fonte: {src}",
   "costs_note": "Questi valori cambiano lentamente, vengono aggiornati ogni pochi mesi e sono mostrati solo dove esiste una fonte pubblicata.",
-  "u_sheet": "foglio",
+  "u_sheet": "pannello",
   "u_m3": "metro cubo",
   "nav_coins": "Monete e unità",
   "coins_title": "Monete e unità d'oro in {country}: valore del contenuto aureo",
@@ -220,7 +220,7 @@
   "coin_fine": "Titolo",
   "coin_pure": "Oro puro",
   "coin_value": "Valore dell'oro",
-  "coins_note": "Solo contenuto d'oro, al prezzo spot in tempo reale. I prezzi dei rivenditori includono premi, costi di coniazione e tasse, quindi sono più alti."
+  "coins_note": "Solo contenuto d'oro, al prezzo spot in tempo reale. I prezzi dei rivenditori includono premi, costi di lavorazione e tasse, quindi sono più alti."
  },
  "assets": {
   "gold": "Oro",
@@ -288,8 +288,8 @@
   "orange-juice": "Succo d'arancia",
   "live-cattle": "Bovini vivi",
   "feeder-cattle": "Vitelloni da ingrasso",
-  "lean-hogs": "Suini vivi",
-  "milk": "Latte (Class III)",
+  "lean-hogs": "Suini magri",
+  "milk": "Latte (Classe III)",
   "lumber": "Legname",
   "coal": "Carbone (Newcastle)",
   "tea": "Tè",
@@ -327,9 +327,9 @@
  },
  "legal": {
   "about": [
-   "{site} mostra i prezzi in tempo reale di oro, argento, altri metalli, petrolio, gas, materie prime agricole, indici azionari e criptovalute nella tua valuta, per molti paesi e lingue.",
-   "I prezzi provengono da flussi pubblici di dati di mercato e vengono aggiornati ogni pochi minuti. Alcuni prezzi sono aggiornati manualmente e mostrano l'ora dell'ultimo aggiornamento.",
-   "Le stime al dettaglio locali aggiungono al prezzo globale le tasse, la manodopera e i premi tipici dei rivenditori. Sono stime, non quotazioni.",
+   "{site} mostra i prezzi in tempo reale di oro, argento, altri metalli, energia, materie prime agricole, azioni, indici azionari, criptovalute e valute nella tua valuta, per molti paesi e lingue.",
+   "I prezzi provengono da flussi pubblici di dati di mercato e vengono aggiornati ogni pochi minuti. Alcuni prezzi sono aggiornati da pagine pubbliche o manualmente e mostrano la loro fonte.",
+   "Le stime al dettaglio locali aggiungono al prezzo globale le tasse, i costi di lavorazione e i premi tipici dei rivenditori, con le fonti e la data indicate. Sono stime, non quotazioni.",
    "Offriamo anche calcolatori per il valore dell'oro, lo zakat, il profitto e le unità, un convertitore di valute e avvisi di prezzo."
   ],
   "privacy": [
@@ -338,12 +338,12 @@
    "Possono essere raccolte statistiche anonime e aggregate sulle visite per migliorare il sito."
   ],
   "contact": [
-   "Domande, correzioni o richieste di collaborazione: usa l'indirizzo di contatto pubblicato in questa pagina una volta online il sito.",
+   "Domande, correzioni o richieste di collaborazione: usa l'indirizzo di contatto pubblicato su questa pagina quando il sito sarà online.",
    "Se vedi un prezzo errato, indicaci il bene, il paese e dove hai visto il valore corretto."
   ],
   "terms": [
    "Utilizzando {site} accetti questi termini. Il sito è offerto a scopo di informazione generale.",
-   "Prezzi, grafici e stime sono indicativi, possono essere in ritardo o errati e non devono essere usati come unica base per una operazione o un acquisto.",
+   "Prezzi, grafici e stime sono indicativi, possono essere in ritardo o errati e non devono essere usati come unica base per un'operazione o un acquisto.",
    "Non puoi copiare i dati in blocco né rivenderli. Per l'accesso automatizzato usa la nostra API gratuita e cita il sito.",
    "Possiamo modificare o interrompere in qualsiasi momento qualsiasi parte del servizio e non siamo responsabili delle perdite derivanti dal suo utilizzo."
   ],
@@ -548,7 +548,7 @@
    "about": "L'acciaio è una lega di ferro usata in quasi tutti i settori industriali. Il prezzo indicato si riferisce al tondino per cemento armato in Cina, convertito in dollari USA per tonnellata metrica.",
    "drivers": [
     "Domanda dell'edilizia",
-    "Costi del minerale di ferro e del carbon coke",
+    "Costi del minerale di ferro e del carbone coke",
     "Limiti di produzione imposti dai governi"
    ],
    "uses": [
@@ -621,7 +621,7 @@
    "about": "I futures sulla benzina seguono i prezzi all'ingrosso della benzina, in dollari USA al gallone.",
    "drivers": [
     "Prezzo del greggio",
-    "Produzione delle raffinerie e stagione di guida",
+    "Produzione delle raffinerie e stagione estiva dei viaggi in auto",
     "Scorte e normative"
    ],
    "uses": [
@@ -629,7 +629,7 @@
    ]
   },
   "heating-oil": {
-   "about": "I futures sull'olio combustibile per riscaldamento seguono i prezzi all'ingrosso del gasolio e del combustibile per riscaldamento, in dollari USA al gallone.",
+   "about": "I futures sul gasolio da riscaldamento seguono i prezzi all'ingrosso del gasolio e del combustibile per riscaldamento, in dollari USA al gallone.",
    "drivers": [
     "Prezzo del greggio",
     "Clima invernale",
@@ -713,7 +713,7 @@
    ]
   },
   "cocoa": {
-   "about": "I futures sul cacao seguono il prezzo dei fave di cacao, quotato in dollari USA per tonnellata metrica.",
+   "about": "I futures sul cacao seguono il prezzo delle fave di cacao, quotato in dollari USA per tonnellata metrica.",
    "drivers": [
     "Raccolti in Costa d'Avorio e Ghana",
     "Malattie e meteo",
@@ -784,7 +784,7 @@
    ]
   },
   "dogecoin": {
-   "about": "Dogecoin è nato come una moneta per scherzo ed è diventata una delle criptovalute più scambiate.",
+   "about": "Dogecoin è nata come una moneta per scherzo ed è diventata una delle criptovalute più scambiate.",
    "drivers": [
     "Attenzione sui social media",
     "Sentiment del mercato",
