@@ -46,7 +46,7 @@ export function renderHero(c: Ctx) {
   const usd = it?.price;
   const ref = asset.nativeCur && usd ? `<span class="chip n">${asset.nativeCur} ${fmt(lang, usd)}</span>` : asset.kind === "precious" && usd ? `<span class="chip n">${t(lang, "u_ounce")} · $${fmt(lang, usd)}</span>` : usd && hasFx(asset) && country.cur !== "USD" ? `<span class="chip n">USD $${fmt(lang, usd)}</span>` : "";
   const per = hasFx(asset) && !asset.nativeCur ? ` · ${t(lang, "per", { u: unitLabel(lang, unit) })}` : "";
-  return `<div class="hh"><div class="k">${assetName(lang, asset)}${per} · ${countryName(lang, country.code)}</div>${seg}</div>
+  return `<div class="hh"><h1 class="k">${assetName(lang, asset)}${per} · ${countryName(lang, country.code)}</h1>${seg}</div>
 <div class="p n" data-price>${fmt(lang, price)}<small>${curLabel(c)}</small></div>
 <div class="chips"><span class="chip n ${cls(it?.changePct)}">${arrow(it?.changePct)}${pct(lang, it?.changePct)} ${t(lang, "today")}</span>${ref}<span class="chip k" data-updated></span></div>`;
 }
