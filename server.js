@@ -991,8 +991,22 @@ app.get("/api/change/:symbol", (req, res) => {
 });
 
 // ---------- existing APIs (keep intact) ----------
+// Read-only price endpoints serve from the in-memory cache (refreshed on a
+// minutes cadence): a short shared cache header is safe and cuts origin load.
+app.use("/api", (req, res, next) => {
+  if (req.method === "GET" && !req.path.startsWith("/admin") && req.path !== "/health" && req.path !== "/status" && req.path !== "/cache")
+    res.set("Cache-Control", "public, max-age=60");
+  next();
+});
 app.get("/api/health", (req, res) => res.json({ ok: true, ts: Date.now(), lastUpdate: cache.lastUpdate }));
-app.get("/api/status", (req, res) => res.json({ ok: true, ts: Date.now(), lastUpdate: cache.lastUpdate }));
+app.get("/api/status", (req, res) => {
+  const stamps = Object.values(cache.lastUpdate || {}).filter((n) => typeof n === "number");
+  res.json({
+    ok: true, ts: Date.now(), lastUpdate: cache.lastUpdate,
+    cacheAgeMs: stamps.length ? Date.now() - Math.max(...stamps) : null,
+    dbEnabled, symbols: Object.keys(cache.prices || {}).length,
+  });
+});
 
 app.get("/api/gold", (req, res) => {
   const v = get("GOLD");
@@ -1311,4 +1325,12 @@ setInterval(() => checkPriceAlerts().catch(() => {}), 5 * 60 * 1000);
 // ---------- start ----------
 initDb().then((on) => console.log(on ? "DB ready" : "DB disabled (no DATABASE_URL)")).catch((e) => console.error("DB init failed", e.message || e));
 setInterval(() => pruneTicks().catch(() => {}), 6 * 60 * 60 * 1000);
+// Final error handler: API clients always get JSON, never the Express HTML page.
+// eslint-disable-next-line no-unused-vars
+app.use((err, req, res, next) => {
+  console.error("unhandled error:", err && err.message ? err.message : err);
+  if (res.headersSent) return;
+  res.status(500).json({ error: "internal error" });
+});
+
 app.listen(PORT, () => console.log(`Backend running on :${PORT}`));
