@@ -1,0 +1,987 @@
+{
+ "ui": {
+  "today": "dina iki",
+  "updated": "Dianyari {t}",
+  "delayed": "Telat",
+  "per": "per {u}",
+  "u_gram": "gram",
+  "u_ounce": "ons",
+  "u_kilo": "kilo",
+  "u_tola": "tola",
+  "u_ton": "ton metrik",
+  "u_barrel": "barel",
+  "u_mmbtu": "MMBtu",
+  "u_gallon": "galon",
+  "u_bushel": "bushel",
+  "u_lb": "pon",
+  "u_cwt": "kuintal",
+  "u_coin": "koin",
+  "u_point": "poin",
+  "global_vs_local": "Rega global vs. lokal",
+  "global_price": "Rega global",
+  "local_estimate": "Kira-kira rega lokal",
+  "est_retail": "Kira-kira rega eceran kalebu ongkos gawe",
+  "est_note": "Mung kira-kira. Saben toko beda ing pajek, ongkos gawe lan bathi.",
+  "karat_title": "{a} miturut karat",
+  "karat": "Karat",
+  "purity": "Kemurnian",
+  "price": "Rega",
+  "currencies_title": "Rega {a} ing mata uang liya",
+  "col_ounce": "Per ons",
+  "col_gram": "Per gram",
+  "col_24h": "24 jam",
+  "col_7d": "7 dina",
+  "markets_title": "Logam, energi, pertanian lan kripto",
+  "markets_sub": "Rega langsung ing {cur}",
+  "list_title": "Rega logam, energi, komoditas lan kripto ing {country}",
+  "list_desc": "Rega langsung emas, perak, platinum, tembaga, minyak, gas, gandum, kopi, indeks saham, Bitcoin lan liya-liyane ing {cur}.",
+  "alerts_title": "Pangeling rega",
+  "alerts_desc": "Panjenengan bakal diwenehi kabar yen regane wis tekan target, ing HP utawa email.",
+  "alerts_cta": "Gawe pangeling",
+  "search_ph": "Goleki contone rega {a} ing {country}…",
+  "search_btn": "Goleki",
+  "r1d": "1D",
+  "r1w": "1W",
+  "r1m": "1M",
+  "r1y": "1Y",
+  "r5y": "5Y",
+  "rall": "Kabeh",
+  "geo_ask": "Tampilake rega kanggo {country} ing {cur}?",
+  "geo_yes": "Iya, ganti",
+  "geo_no": "Ora, matur nuwun",
+  "footer_note": "Rega mung indikatif lan bisa telat. Dudu saran investasi.",
+  "about": "Ngenani",
+  "privacy": "Kebijakan privasi",
+  "contact": "Kontak",
+  "theme": "Tema",
+  "language": "Basa",
+  "country": "Negara",
+  "faq_title": "Pitakon sing kerep diajokake",
+  "q1": "Pira rega {a} ing {country} dina iki?",
+  "a1": "Rega {a} ing {country} dina iki yaiku {p} {cur} per {u}. Rega iki rega spot global sing diowahi nganggo kurs paling anyar lan dianyari saben sawetara menit.",
+  "q2": "Yagene rega lokal beda karo rega global?",
+  "a2": "Toko nambahake ongkos gawe, pajek, bea impor lan bathi bakul ing ndhuwur rega spot global, mula rega eceran ing {country} lumrahe luwih dhuwur.",
+  "q3": "Sepira kerep regane dianyari?",
+  "a3": "Rega pasar langsung dianyari saben sawetara menit. Rega tanpa feed langsung dianyari kanthi manual lan nuduhake wektu update pungkasan.",
+  "title": "Rega {a} ing {country} dina iki | per {u} ing {cur}",
+  "desc": "Rega {a} langsung ing {country} ing {cur}: per gram, ons lan kilo, grafik rega lan bedane rega global karo lokal. Dianyari saben sawetara menit.",
+  "title_idx": "Indeks {a} dina iki | aji langsung lan grafik",
+  "desc_idx": "Aji indeks {a} langsung, owah-owahan saben dina lan grafik rega. Dianyari saben sawetara menit.",
+  "history_note": "Riwayat digawe saka rega tutup saben dina.",
+  "unit_label": "Satuan",
+  "sample_note": "Data conto",
+  "nav_all": "Pasar",
+  "nav_rates": "Mata uang",
+  "nav_calc": "Kalkulator",
+  "cat_precious": "Logam mulia",
+  "cat_industrial": "Logam industri",
+  "cat_energy": "Energi",
+  "cat_agri": "Pertanian",
+  "cat_index": "Indeks saham",
+  "cat_crypto": "Kripto",
+  "bars_title": "Batangan lan koin {a}: rega tuku lan jual ing {cur}",
+  "bar_size": "Ukuran",
+  "bar_buy": "Tuku saka bakul",
+  "bar_sell": "Jual maneh",
+  "bar_prem": "Premi ndhuwur rega spot",
+  "bars_note": "Rega bakul lumrahe adhedhasar rega global ditambah premi sing lumrah. Rega sejatine beda-beda miturut toko lan dina.",
+  "used_title": "{a} bekas lan rosokan: rega tuku maneh per gram ing {cur}",
+  "used_note": "Perhiasan bekas lumrahe dituku maneh luwih murah tinimbang rega anyar. Iki kira-kira sing lumrah.",
+  "used_col": "Tuku maneh per gram",
+  "rates_title": "Kurs marang {cur}",
+  "rates_sub": "Kurs tengah pasar, dianyari saben jam",
+  "rates_desc": "Kurs langsung mata uang utama donya marang {cur}, ditambah konverter mata uang.",
+  "rates_page_title": "Kurs mata uang lan konverter ing {country}",
+  "conv_title": "Konverter mata uang",
+  "conv_amount": "Jumlah",
+  "conv_from": "Saka",
+  "conv_to": "Dadi",
+  "conv_result": "{amount} {from} = {value} {to}",
+  "calc_page_title": "Kalkulator emas lan kalkulator zakat ing {country}",
+  "calc_page_desc": "Etung ajine emas panjenengan miturut bobot lan karat ing {cur}, lan priksa zakat emas lan perak nganggo rega dina iki.",
+  "calc_title": "Kalkulator aji emas",
+  "calc_weight": "Bobot",
+  "calc_unit": "Satuan",
+  "calc_karat": "Karat",
+  "calc_value": "Kira-kira aji",
+  "calc_note": "Adhedhasar rega global. Toko mbayar luwih sithik tinimbang iki kanggo emas bekas.",
+  "zakat_title": "Zakat emas lan perak",
+  "zakat_nisab_gold": "Nisab emas (85 gram)",
+  "zakat_nisab_silver": "Nisab perak (595 gram)",
+  "zakat_gold_g": "Emas panjenengan, ing gram (padha karo 24K)",
+  "zakat_silver_g": "Perak panjenengan, ing gram",
+  "zakat_due": "Zakat sing kudu dibayar (2.5%)",
+  "zakat_note": "Zakat kudu dibayar kanggo bandha sing wis dicekel setaun lunar ngluwihi nisab. Iki mung pandhuan, takonana marang ulama kanggo kahanan panjenengan piyambak.",
+  "zakat_below": "Ing ngisor nisab: ora ana zakat sing kudu dibayar kanggo cacah iki.",
+  "related_title": "Panelusuran populer",
+  "retail_basis": "Adhedhasar {n} sumber lokal, dipriksa {d}.",
+  "u_share": "saham",
+  "u_rate": "kurs",
+  "u_mbf": "1.000 board feet",
+  "cat_stock": "Saham",
+  "cat_forex": "Pasangan mata uang",
+  "cat_construction": "Bahan bangunan",
+  "perf_title": "Kinerja",
+  "p_7d": "1 minggu",
+  "p_30d": "1 sasi",
+  "p_90d": "3 sasi",
+  "p_ytd": "Wiwit awal taun",
+  "p_1y": "1 taun",
+  "p_5y": "5 taun",
+  "range52": "Rentang 52 minggu",
+  "ath": "Paling dhuwur ing data kita",
+  "atl": "Paling endhek ing data kita",
+  "since": "Riwayat wiwit {d}",
+  "about_title": "Ngenani {a}",
+  "drivers_title": "Apa sing ngobahake rega",
+  "uses_title": "Digunakake kanggo apa",
+  "source_note": "Sumber: {s}. Rega mung indikatif lan bisa telat.",
+  "about_stock": "Saham {a} diregani ing {c}. Kaca iki nuduhake rega telat paling anyar, owah-owahan dina iki lan ing wektu sing luwih dawa, lan rega sing padha diowahi menyang mata uang liya.",
+  "about_forex": "{a} nuduhake pira mata uang kapindho sing bisa dituku nganggo saunit mata uang kapisan. Kurs obah miturut suku bunga, inflasi, dagang lan kabar ekonomi saka loro-lorone negara.",
+  "about_crypto": "{a} yaiku mata uang kripto. Regane ditemtokake dening dagang ing bursa sajroning 24 jam lan bisa owah kanthi cepet. Kaca iki nuduhake rega langsung, owah-owahan ing pirang-pirang wektu lan rega ing mata uang liya.",
+  "about_commodity": "{a} yaiku komoditas sing didagangake. Regane ngetutake pasokan, panjaluk, cuaca, mata uang lan kabar. Kaca iki nuduhake rega paling anyar, owah-owahan ing pirang-pirang wektu lan rega ing mata uang liya.",
+  "about_index": "{a} ngukur kinerja saklompok saham. Ajine ing poin indeks lan obah ngetutake rega saham perusahaan-perusahaane.",
+  "tail_list_title": "Saham, kripto, pasangan mata uang lan komoditas liyane",
+  "tail_list_desc": "Rega langsung saham global, mata uang kripto liyane, pasangan mata uang lan komoditas tambahan, nganggo grafik lan kinerja.",
+  "tail_title": "Rega {a} dina iki | aji langsung lan grafik",
+  "tail_desc": "Rega {a} langsung nganggo grafik lan kinerja 1 minggu, 1 sasi, 1 taun lan luwih. Dianyari saben sawetara menit.",
+  "nav_dev": "Pangembang",
+  "nav_compare": "Bandhingake",
+  "terms": "Ketentuan panggunaan",
+  "disclaimer": "Sanggahan",
+  "cookies": "Kebijakan cookie",
+  "developers": "API kanggo pangembang",
+  "alert_title": "Entuk pangeling rega",
+  "alert_email": "Email panjenengan",
+  "alert_target": "Rega target ({cur})",
+  "alert_above": "Munggah ngluwihi",
+  "alert_below": "Mudhun sangisore",
+  "alert_submit": "Gawe pangeling",
+  "alert_ok": "Pangeling disimpen. Kita bakal ngirim email sapisan yen regane wis ngliwati target panjenengan.",
+  "alert_err": "Pangeling ora bisa disimpen. Priksa email lan rega banjur coba maneh.",
+  "alert_privacy": "Kita mung nggunakake email panjenengan kanggo ngirim pangeling iki.",
+  "contact_title": "Kirimi kita pesen",
+  "contact_name": "Jeneng panjenengan",
+  "contact_email": "Email panjenengan",
+  "contact_msg": "Pesen",
+  "contact_send": "Kirim",
+  "contact_ok": "Matur nuwun. Pesen panjenengan wis dikirim.",
+  "contact_err": "Pesen ora bisa dikirim. Coba maneh mengko.",
+  "dev_title": "API rega gratis",
+  "dev_desc": "Gunakake rega kita ing aplikasi utawa situs panjenengan piyambak. Kunci gratis diwatesi 1.000 panjalukan saben dina. Tulung sebutake sumber situs iki.",
+  "dev_endpoints": "Endpoint",
+  "dev_request": "Entuk kunci API gratis",
+  "dev_email": "Email panjenengan",
+  "dev_purpose": "Panjenengan arep gawe apa?",
+  "dev_get": "Entuk kunci",
+  "dev_key": "Kunci API panjenengan (simpen saiki, mung dituduhake sapisan)",
+  "dev_err": "Kunci ora bisa digawe. Priksa email banjur coba maneh.",
+  "dev_usage": "Kirim kunci ing header x-api-key.",
+  "cmp_title": "Bandhingake rong aset",
+  "cmp_a": "Aset kapisan",
+  "cmp_b": "Aset kapindho",
+  "cmp_ratio": "Rasio (kapisan dibagi kapindho)",
+  "cmp_now": "Saiki",
+  "cmp_desc": "Bandhingake aset loro apa wae: rasio antarane suwene wektu, contone rasio emas marang perak.",
+  "cmp_page_title": "Bandhingake rega lan rasio ing {country}",
+  "roi_title": "Kalkulator bathi",
+  "roi_buy": "Rega tuku",
+  "roi_amount": "Kuantitas",
+  "roi_now": "Rega saiki",
+  "roi_profit": "Bathi utawa rugi",
+  "roi_pct": "Hasil",
+  "units_title": "Konverter satuan",
+  "units_value": "Aji",
+  "units_from": "Saka",
+  "units_to": "Dadi",
+  "calc_tools_desc": "Kalkulator kanggo aji emas, zakat, bathi lan satuan.",
+  "nav_costs": "Biaya",
+  "costs_title": "Biaya urip ing {country}: rega bahan bakar, listrik lan Big Mac",
+  "costs_desc": "Rega pompa paling anyar, tarif listrik omah lan rega Big Mac ing {country}, ing {cur}, nganggo sumber.",
+  "fuel_h": "Rega bahan bakar",
+  "petrol95": "Bensin (oktan 95)",
+  "diesel": "Solar (diesel)",
+  "lpg": "LPG (autogas)",
+  "per_litre": "per liter",
+  "elec_h": "Listrik omah",
+  "elec_note": "Rega rata-rata omah per kWh kalebu kabeh pajek",
+  "per_kwh": "per kWh",
+  "bigmac_h": "Rega Big Mac",
+  "bigmac_note": "Siji Big Mac ing {country}, cara gampang kanggo mbandhingake biaya urip",
+  "costs_asof": "Data nganti {date}",
+  "costs_source": "Sumber: {src}",
+  "costs_note": "Angka-angka iki owah alon-alon, dianyari saben sawetara sasi lan mung dituduhake yen ana sumber sing diterbitake.",
+  "u_sheet": "lembar",
+  "u_m3": "meter kubik",
+  "nav_coins": "Koin & satuan",
+  "coins_title": "Koin emas lan satuan ing {country}: aji kandungan emas",
+  "coins_desc": "Aji kandungan emas saka koin populer lan satuan emas lokal ing {country}, ing {cur}, adhedhasar rega emas langsung.",
+  "coin_weight": "Bobot",
+  "coin_fine": "Kemurnian",
+  "coin_pure": "Emas murni",
+  "coin_value": "Aji emas",
+  "coins_note": "Mung kandungan emas, ing rega spot langsung. Rega bakul nambah premi, ongkos gawe lan pajek, mula luwih dhuwur."
+ },
+ "assets": {
+  "gold": "Emas",
+  "silver": "Perak",
+  "platinum": "Platinum",
+  "palladium": "Paladium",
+  "copper": "Tembaga",
+  "aluminum": "Aluminium",
+  "nickel": "Nikel",
+  "zinc": "Seng",
+  "lead": "Timah ireng",
+  "tin": "Timah",
+  "cobalt": "Kobalt",
+  "lithium": "Litium",
+  "uranium": "Uranium",
+  "iron-ore": "Bijih wesi",
+  "steel": "Baja",
+  "wti-oil": "Minyak mentah WTI",
+  "brent-oil": "Minyak mentah Brent",
+  "natural-gas": "Gas alam",
+  "gasoline": "Bensin",
+  "heating-oil": "Minyak pemanas",
+  "wheat": "Gandum",
+  "corn": "Jagung",
+  "soybeans": "Kedelai",
+  "rice": "Beras",
+  "sugar": "Gula",
+  "coffee": "Kopi",
+  "cocoa": "Kakao",
+  "cotton": "Kapas",
+  "bitcoin": "Bitcoin",
+  "ethereum": "Ethereum",
+  "bnb": "BNB",
+  "xrp": "XRP",
+  "solana": "Solana",
+  "cardano": "Cardano",
+  "dogecoin": "Dogecoin",
+  "tron": "TRON",
+  "polkadot": "Polkadot",
+  "chainlink": "Chainlink",
+  "litecoin": "Litecoin",
+  "avalanche": "Avalanche",
+  "sp500": "S&P 500",
+  "nasdaq": "Nasdaq Composite",
+  "dow-jones": "Dow Jones",
+  "ftse-100": "FTSE 100",
+  "dax": "DAX",
+  "cac-40": "CAC 40",
+  "nikkei-225": "Nikkei 225",
+  "hang-seng": "Hang Seng",
+  "shanghai": "Shanghai Composite",
+  "nifty-50": "Nifty 50",
+  "sensex": "Sensex",
+  "egx30": "EGX 30",
+  "tasi": "Tadawul All Share (TASI)",
+  "bist-100": "BIST 100",
+  "bovespa": "Bovespa",
+  "asx-200": "ASX 200",
+  "tsx": "S&P/TSX Composite",
+  "kospi": "KOSPI",
+  "euro-stoxx-50": "Euro Stoxx 50",
+  "soybean-oil": "Minyak kedelai",
+  "soybean-meal": "Bungkil kedelai",
+  "oats": "Oat",
+  "orange-juice": "Jus jeruk",
+  "live-cattle": "Sapi urip",
+  "feeder-cattle": "Sapi bakalan",
+  "lean-hogs": "Babi kurus",
+  "milk": "Susu (Kelas III)",
+  "lumber": "Kayu gergajian",
+  "coal": "Batu bara (Newcastle)",
+  "tea": "Teh",
+  "palm-oil": "Minyak sawit",
+  "coconut-oil": "Minyak klapa",
+  "sunflower-oil": "Minyak kembang srengenge",
+  "rapeseed-oil": "Minyak rapeseed",
+  "rubber": "Karet alam",
+  "urea": "Pupuk urea",
+  "dap": "Pupuk DAP",
+  "potash": "Potas (kalium klorida)",
+  "phosphate-rock": "Batuan fosfat",
+  "beef": "Daging sapi",
+  "chicken": "Daging ayam",
+  "banana": "Gedhang",
+  "orange": "Jeruk",
+  "fish-meal": "Tepung iwak",
+  "plywood": "Kayu lapis",
+  "sawnwood": "Kayu gergajian (Malaysia)"
+ },
+ "kw": {
+  "price": "rega",
+  "today": "dina iki",
+  "live": "langsung",
+  "rate": "kurs",
+  "per_gram": "per gram",
+  "ounce": "ons",
+  "bar": "batangan",
+  "used": "bekas",
+  "karat": "karat",
+  "chart": "grafik",
+  "convert": "konverter",
+  "calculator": "kalkulator",
+  "zakat": "zakat"
+ },
+ "legal": {
+  "about": [
+   "{site} nuduhake rega langsung emas, perak, logam liyane, energi, panen, saham, indeks, mata uang kripto lan mata uang ing mata uang panjenengan piyambak, kanggo akeh negara lan basa.",
+   "Rega asale saka feed data pasar publik lan dianyari saben sawetara menit. Sawetara rega dianyari saka kaca publik utawa kanthi manual lan nuduhake sumbere.",
+   "Kira-kira rega eceran lokal nambahake pajek sing lumrah, ongkos gawe lan premi bakul menyang rega global, kanthi sumber lan tanggal sing dituduhake. Iki mung kira-kira, dudu penawaran rega.",
+   "Kita uga nawakake kalkulator kanggo aji emas, zakat, bathi lan satuan, konverter mata uang lan pangeling rega."
+  ],
+  "privacy": [
+   "Kita ora njaluk akun utawa data pribadi. Kita mung nyimpen pilihan basa, negara lan tema panjenengan ing browser panjenengan.",
+   "Iklan, yen diaktifake, dilayani dening Google AdSense, sing bisa nggunakake cookie kanggo nuduhake iklan sing relevan. Panjenengan bisa ngatur iki ing setelan iklan Google panjenengan.",
+   "Statistik kunjungan anonim lan agregat bisa diklumpukake kanggo ngapikake situs."
+  ],
+  "contact": [
+   "Pitakon, koreksi utawa panjalukan kemitraan: tulung gunakake alamat kontak sing diterbitake ing kaca iki yen situs wis urip.",
+   "Yen panjenengan ndeleng rega sing salah, kandhanana aset, negara lan ing ngendi panjenengan ndeleng aji sing bener."
+  ],
+  "terms": [
+   "Kanthi nggunakake {site} panjenengan setuju karo ketentuan iki. Situs iki disedhiyakake kanggo informasi umum.",
+   "Rega, grafik lan kira-kira mung indikatif, bisa telat utawa salah, lan ora kena digunakake minangka siji-sijine dhasar kanggo dagang utawa tuku.",
+   "Panjenengan ora kena nyalin data kanthi akeh utawa ngedol maneh. Kanggo akses otomatis gunakake API gratis kita lan sebutake sumber situs iki.",
+   "Kita bisa ngowahi utawa mungkasi bagean layanan apa wae kapan wae lan kita ora tanggung jawab kanggo kerugian saka panggunane."
+  ],
+  "disclaimer": [
+   "{site} dudu broker, bank utawa penasihat keuangan lan ora menehi saran investasi.",
+   "Kira-kira rega eceran lokal, premi batangan lan angka buyback yaiku kira-kira sing digawe saka sumber publik. Saben toko beda, mesthi pesthekake rega karo bakul.",
+   "Kinerja kepungkur ora bisa ngramal asil ing mangsa ngarep. Investasi ing logam, saham lan mata uang kripto nggawa risiko, kalebu ilang dhuwit sing diinvestasi."
+  ],
+  "cookies": [
+   "Kita mung nggunakake panyimpenan browser sing dibutuhake kanggo ngelingi basa, negara lan tema panjenengan.",
+   "Iklan, yen diaktifake, dilayani dening Google AdSense, sing bisa nggunakake cookie kanggo nuduhake iklan sing relevan. Panjenengan bisa ngatur iki ing setelan iklan Google panjenengan.",
+   "Pengunjung ing wilayah sing mbutuhake idin bakal dijaluki idin dhisik sadurunge cookie iklan digunakake."
+  ],
+  "developers": [
+   "API rega kita gratis kanggo proyek cilik. Gawe kunci ing ngisor iki lan kirim ing header x-api-key.",
+   "Endpoint: /v1/overview kanggo kabeh rega lan kinerja, /v1/chart/SYMBOL?days=365 kanggo riwayat, /v1/rates kanggo kurs mata uang.",
+   "Kunci gratis ngidini 1.000 panjalukan saben dina. Tanggepan disimpen ing cache sajroning semenit, tulung aja nelpon luwih cepet tinimbang iku.",
+   "Tulung sebutake sumber situs iki yen panjenengan nuduhake rega kita."
+  ]
+ },
+ "content": {
+  "gold": {
+   "about": "Emas yaiku logam mulia sing paling akeh dicekel lan simpenan aji tradisional. Regane dikuotasi per troy ons ing saindenging donya lan per gram utawa tola ing akeh pasar lokal, kanthi perhiasan didol miturut karat saka 10K nganti 24K.",
+   "drivers": [
+    "Suku bunga lan dolar AS",
+    "Inflasi lan kahanan ekonomi utawa politik sing ora mesthi",
+    "Tuku dening bank sentral lan panjaluk investasi"
+   ],
+   "uses": [
+    "Perhiasan lan peparing",
+    "Batangan lan koin investasi",
+    "Elektronik lan kedokteran gigi"
+   ]
+  },
+  "silver": {
+   "about": "Perak yaiku logam mulia lan uga logam industri. Regane per troy ons lan didol awujud batangan, koin lan perhiasan kanthi kemurnian kayata 999, 925 lan 800.",
+   "drivers": [
+    "Panjaluk industri saka panel surya lan elektronik",
+    "Rega emas lan dolar AS",
+    "Panjaluk investasi kanggo batangan lan koin"
+   ],
+   "uses": [
+    "Perhiasan lan piranti perak",
+    "Panel surya lan elektronik",
+    "Batangan lan koin investasi"
+   ]
+  },
+  "platinum": {
+   "about": "Platinum yaiku logam mulia sing langka lan padhet, sing ing akeh wektu luwih aji tinimbang emas miturut bobote. Regane per troy ons.",
+   "drivers": [
+    "Panjaluk saka catalytic converter mobil",
+    "Pasokan tambang, utamane saka Afrika Selatan lan Rusia",
+    "Panjaluk investasi lan rega emas"
+   ],
+   "uses": [
+    "Catalytic converter",
+    "Perhiasan",
+    "Industri kimia lan teknologi hidrogen"
+   ]
+  },
+  "palladium": {
+   "about": "Paladium yaiku logam mulia langka sing utamane digunakake ing catalytic converter mobil bensin. Regane per troy ons.",
+   "drivers": [
+    "Produksi mobil lan aturan emisi",
+    "Pasokan tambang saka Rusia lan Afrika Selatan",
+    "Penggantian nganggo platinum"
+   ],
+   "uses": [
+    "Catalytic converter",
+    "Elektronik",
+    "Kedokteran gigi lan perhiasan"
+   ]
+  },
+  "copper": {
+   "about": "Tembaga yaiku logam industri patokan. Regane dikuotasi per ton metrik lan diawasi minangka tandha kesehatan ekonomi global.",
+   "drivers": [
+    "Panjaluk konstruksi lan manufaktur, utamane ing China",
+    "Pasokan tambang lan persediaan",
+    "Dolar AS lan kebijakan dagang"
+   ],
+   "uses": [
+    "Kabel listrik lan jaringan listrik",
+    "Konstruksi lan pipa",
+    "Kendaraan listrik lan energi terbarukan"
+   ]
+  },
+  "aluminum": {
+   "about": "Aluminium yaiku logam entheng sing akeh digunakake, diprodhuksi saka bauksit nganggo listrik sing akeh. Regane dikuotasi per ton metrik.",
+   "drivers": [
+    "Biaya energi kanggo peleburan",
+    "Panjaluk saka mobil, kemasan lan konstruksi",
+    "Produksi ing China lan tarif dagang"
+   ],
+   "uses": [
+    "Kemasan lan kaleng",
+    "Mobil lan pesawat",
+    "Konstruksi"
+   ]
+  },
+  "nickel": {
+   "about": "Nikel yaiku logam sing digunakake kanggo gawe baja tahan karat lan baterai. Regane dikuotasi per ton metrik ing London Metal Exchange.",
+   "drivers": [
+    "Panjaluk baja tahan karat",
+    "Panjaluk baterai kendaraan listrik",
+    "Pasokan saka Indonesia lan Filipina"
+   ],
+   "uses": [
+    "Baja tahan karat",
+    "Baterai",
+    "Paduan"
+   ]
+  },
+  "zinc": {
+   "about": "Seng utamane digunakake kanggo nggalvanis baja supaya ora teyengen. Regane dikuotasi per ton metrik.",
+   "drivers": [
+    "Panjaluk baja lan konstruksi",
+    "Pasokan tambang lan output peleburan",
+    "Rega energi ing Eropa lan China"
+   ],
+   "uses": [
+    "Nggawe baja galvanis",
+    "Kuningan lan paduan",
+    "Baterai"
+   ]
+  },
+  "lead": {
+   "about": "Timah ireng yaiku logam padhet sing utamane digunakake ing baterai kendaraan. Regane dikuotasi per ton metrik.",
+   "drivers": [
+    "Panjaluk mobil lan baterai",
+    "Pasokan daur ulang",
+    "Output tambang lan aturan lingkungan"
+   ],
+   "uses": [
+    "Baterai kendaraan",
+    "Pelindung radiasi",
+    "Kabel lan paduan"
+   ]
+  },
+  "tin": {
+   "about": "Timah yaiku logam langka sing utamane digunakake minangka solder ing elektronik. Regane dikuotasi per ton metrik.",
+   "drivers": [
+    "Panjaluk elektronik lan chip",
+    "Pasokan tambang saka Indonesia, Myanmar lan Peru",
+    "Persediaan lan aturan dagang"
+   ],
+   "uses": [
+    "Solder kanggo elektronik",
+    "Kaleng panganan",
+    "Bahan kimia"
+   ]
+  },
+  "cobalt": {
+   "about": "Kobalt yaiku logam baterai sing ditambang utamane ing Republik Demokratik Kongo. Regane dikuotasi per ton metrik.",
+   "drivers": [
+    "Panjaluk kendaraan listrik lan baterai",
+    "Pasokan tambang Kongo lan aturan ekspor",
+    "Owah-owahan kimia baterai"
+   ],
+   "uses": [
+    "Baterai",
+    "Paduan super",
+    "Magnet"
+   ]
+  },
+  "lithium": {
+   "about": "Litium karbonat yaiku bahan baku utama kanggo baterai sing bisa diisi maneh. Rega sing dituduhake yaiku kanggo karbonat kelas baterai ing China, diowahi menyang dolar AS per ton metrik.",
+   "drivers": [
+    "Penjualan kendaraan listrik",
+    "Pasokan tambang lan penyulingan anyar",
+    "Kebijakan pemerintah babagan baterai"
+   ],
+   "uses": [
+    "Baterai kendaraan listrik",
+    "HP lan laptop",
+    "Panyimpenan energi"
+   ]
+  },
+  "uranium": {
+   "about": "Uranium yaiku bahan bakar pembangkit listrik tenaga nuklir. Regane dikuotasi ing dolar AS per pon U3O8.",
+   "drivers": [
+    "Pembangkit nuklir sing diwiwiti maneh lan reaktor anyar",
+    "Output tambang, utamane saka Kazakhstan lan Kanada",
+    "Stok pemerintah lan sanksi"
+   ],
+   "uses": [
+    "Tenaga nuklir",
+    "Isotop medis"
+   ]
+  },
+  "iron-ore": {
+   "about": "Bijih wesi yaiku bahan baku utama kanggo baja. Rega sing dituduhake yaiku kanggo kandungan wesi 62% sing dikirim menyang China, per ton metrik.",
+   "drivers": [
+    "Produksi baja China",
+    "Pasokan saka Australia lan Brasil",
+    "Belanja properti lan infrastruktur"
+   ],
+   "uses": [
+    "Gawe baja"
+   ]
+  },
+  "steel": {
+   "about": "Baja yaiku paduan wesi sing digunakake ing meh kabeh industri. Rega sing dituduhake yaiku kanggo tulangan baja ing China, diowahi menyang dolar AS per ton metrik.",
+   "drivers": [
+    "Panjaluk konstruksi",
+    "Biaya bijih wesi lan batu bara kokas",
+    "Watesan output pemerintah"
+   ],
+   "uses": [
+    "Gedung lan jembatan",
+    "Mobil lan mesin"
+   ]
+  },
+  "steel-hrc": {
+   "about": "Gulungan baja canai panas yaiku produk baja datar sing digunakake ing manufaktur. Rega sing dituduhake yaiku kanggo pengiriman US Midwest per ton metrik.",
+   "drivers": [
+    "Panjaluk AS saka mobil lan konstruksi",
+    "Tarif impor lan persaingan",
+    "Biaya bahan baku lan energi"
+   ],
+   "uses": [
+    "Mobil lan piranti omah",
+    "Pipa lan konstruksi"
+   ]
+  },
+  "lumber": {
+   "about": "Futures kayu nglacak rega kayu alus sing digunakake kanggo mbangun omah, dikuotasi per 1.000 board feet.",
+   "drivers": [
+    "Wiwitan pembangunan omah lan suku bunga KPR",
+    "Output pabrik gergaji lan kebakaran hutan",
+    "Bea dagang antarane AS lan Kanada"
+   ],
+   "uses": [
+    "Rangka omah",
+    "Furnitur lan kemasan"
+   ]
+  },
+  "wti-oil": {
+   "about": "WTI yaiku patokan AS kanggo minyak mentah, dikuotasi per barel lan dikirim ing Cushing, Oklahoma.",
+   "drivers": [
+    "Kaputusan produksi OPEC lan AS",
+    "Pertumbuhan ekonomi global",
+    "Persediaan, geopolitik lan dolar AS"
+   ],
+   "uses": [
+    "Bensin, solar lan bahan bakar jet",
+    "Plastik lan bahan kimia"
+   ]
+  },
+  "brent-oil": {
+   "about": "Brent yaiku patokan global kanggo minyak mentah, dikuotasi per barel, lan ndasari rega akeh-akehe minyak sing didagangake ing njaba AS.",
+   "drivers": [
+    "Kaputusan produksi OPEC+",
+    "Panjaluk global, utamane saka China lan India",
+    "Konflik lan sanksi ing wilayah produsen"
+   ],
+   "uses": [
+    "Bensin, solar lan bahan bakar jet",
+    "Plastik lan bahan kimia"
+   ]
+  },
+  "natural-gas": {
+   "about": "Gas alam dikuotasi ing kene minangka rega Henry Hub AS per MMBtu. Digunakake kanggo pemanasan, pembangkit listrik lan industri.",
+   "drivers": [
+    "Cuaca lan panjaluk pemanasan",
+    "Tingkat panyimpenan lan produksi",
+    "Ekspor gas alam cair"
+   ],
+   "uses": [
+    "Pembangkit listrik",
+    "Pemanasan lan masak ing omah",
+    "Pupuk lan bahan kimia"
+   ]
+  },
+  "gasoline": {
+   "about": "Futures bensin nglacak rega bensin grosir ing dolar AS per galon.",
+   "drivers": [
+    "Rega minyak mentah",
+    "Output kilang lan musim nyopir",
+    "Persediaan lan peraturan"
+   ],
+   "uses": [
+    "Bahan bakar mobil"
+   ]
+  },
+  "heating-oil": {
+   "about": "Futures minyak pemanas nglacak rega solar lan bahan bakar pemanas grosir ing dolar AS per galon.",
+   "drivers": [
+    "Rega minyak mentah",
+    "Cuaca musim dingin",
+    "Panjaluk solar saka truk lan industri"
+   ],
+   "uses": [
+    "Pemanasan omah",
+    "Bahan bakar solar"
+   ]
+  },
+  "wheat": {
+   "about": "Gandum yaiku salah siji biji-bijian panganan utama donya. Regane dikuotasi per bushel ing bursa Chicago.",
+   "drivers": [
+    "Cuaca ing wilayah tuwuh utama",
+    "Ekspor saka Rusia, Ukraina, AS lan EU",
+    "Stok, rega energi lan dolar AS"
+   ],
+   "uses": [
+    "Roti, pasta lan tepung",
+    "Pakan kewan"
+   ]
+  },
+  "corn": {
+   "about": "Jagung yaiku biji-bijian panganan lan pakan utama lan sumber etanol. Regane dikuotasi per bushel ing bursa Chicago.",
+   "drivers": [
+    "Panen AS lan Brasil",
+    "Panjaluk etanol lan pakan kewan",
+    "Cuaca lan ekspor"
+   ],
+   "uses": [
+    "Pakan kewan",
+    "Bahan bakar etanol",
+    "Panganan lan sirup"
+   ]
+  },
+  "soybeans": {
+   "about": "Kedelai diolah dadi minyak lan bungkil. Regane dikuotasi per bushel ing bursa Chicago.",
+   "drivers": [
+    "Panen AS, Brasil lan Argentina",
+    "Panjaluk impor China",
+    "Kebijakan biofuel"
+   ],
+   "uses": [
+    "Minyak goreng",
+    "Pakan kewan",
+    "Biodiesel"
+   ]
+  },
+  "rice": {
+   "about": "Beras kasar yaiku panganan pokok kanggo milyaran wong. Regane dikuotasi per kuintal ing bursa Chicago.",
+   "drivers": [
+    "Kahanan monsoon lan panen ing Asia",
+    "Aturan ekspor India, Thailand lan Vietnam",
+    "Stok lan rega panganan"
+   ],
+   "uses": [
+    "Panganan"
+   ]
+  },
+  "sugar": {
+   "about": "Futures gula mentah nglacak rega gula donya, dikuotasi ing dolar AS per pon.",
+   "drivers": [
+    "Panen tebu Brasil lan India",
+    "Panjaluk etanol ing Brasil",
+    "Cuaca lan mata uang"
+   ],
+   "uses": [
+    "Panganan lan ombenan",
+    "Etanol"
+   ]
+  },
+  "coffee": {
+   "about": "Futures kopi Arabika nglacak rega biji kopi donya, dikuotasi ing dolar AS per pon.",
+   "drivers": [
+    "Cuaca ing Brasil lan Kolombia",
+    "Stok lan ekspor",
+    "Mata uang lan panjaluk"
+   ],
+   "uses": [
+    "Ombenan kopi"
+   ]
+  },
+  "cocoa": {
+   "about": "Futures kakao nglacak rega biji kakao, dikuotasi ing dolar AS per ton metrik.",
+   "drivers": [
+    "Panen ing Pantai Gading lan Ghana",
+    "Penyakit lan cuaca",
+    "Panjaluk coklat"
+   ],
+   "uses": [
+    "Coklat lan permen",
+    "Kosmetik"
+   ]
+  },
+  "cotton": {
+   "about": "Futures kapas nglacak rega kapas mentah donya, dikuotasi ing dolar AS per pon.",
+   "drivers": [
+    "Cuaca ing AS, India lan China",
+    "Panjaluk tekstil",
+    "Rega minyak lan mata uang"
+   ],
+   "uses": [
+    "Sandhangan lan tekstil"
+   ]
+  },
+  "bitcoin": {
+   "about": "Bitcoin yaiku mata uang kripto kapisan lan paling gedhe. Didagangake sajroning 24 jam ing bursa lan pasokane diwatesi 21 yuta koin.",
+   "drivers": [
+    "Panjaluk investor lan aliran ETF",
+    "Suku bunga lan selera risiko",
+    "Peraturan lan kabar"
+   ]
+  },
+  "ethereum": {
+   "about": "Ethereum yaiku blockchain kanggo kontrak pinter lan aplikasi, lan koine, ether, yaiku mata uang kripto paling gedhe kapindho.",
+   "drivers": [
+    "Panggunaan aplikasi Ethereum",
+    "Nganyari jaringan lan biaya",
+    "Sentimen pasar"
+   ]
+  },
+  "bnb": {
+   "about": "BNB yaiku koin saka BNB Chain lan ekosistem bursa Binance.",
+   "drivers": [
+    "Aktivitas bursa lan biaya",
+    "Pembakaran token",
+    "Peraturan"
+   ]
+  },
+  "xrp": {
+   "about": "XRP yaiku mata uang kripto sing digunakake kanggo pembayaran internasional sing cepet ing XRP Ledger.",
+   "drivers": [
+    "Kabar pengadilan lan peraturan",
+    "Kemitraan bank lan pembayaran",
+    "Sentimen pasar"
+   ]
+  },
+  "solana": {
+   "about": "Solana yaiku blockchain cepet kanggo aplikasi lan pembayaran, lan SOL yaiku koine.",
+   "drivers": [
+    "Aktivitas aplikasi lan token",
+    "Keandalan jaringan",
+    "Sentimen pasar"
+   ]
+  },
+  "cardano": {
+   "about": "Cardano yaiku blockchain proof-of-stake, lan ADA yaiku koine.",
+   "drivers": [
+    "Kemajuan pangembangan",
+    "Staking",
+    "Sentimen pasar"
+   ]
+  },
+  "dogecoin": {
+   "about": "Dogecoin wiwitane koin guyonan lan dadi salah siji mata uang kripto sing paling akeh didagangake.",
+   "drivers": [
+    "Perhatian media sosial",
+    "Sentimen pasar",
+    "Adopsi pembayaran"
+   ]
+  },
+  "tron": {
+   "about": "TRON yaiku blockchain sing akeh digunakake kanggo transfer stablecoin, lan TRX yaiku koine.",
+   "drivers": [
+    "Aktivitas transfer stablecoin",
+    "Biaya jaringan",
+    "Sentimen pasar"
+   ]
+  },
+  "polkadot": {
+   "about": "Polkadot nyambungake akeh blockchain, lan DOT yaiku koine.",
+   "drivers": [
+    "Pangembangan jaringan",
+    "Staking",
+    "Sentimen pasar"
+   ]
+  },
+  "chainlink": {
+   "about": "Chainlink nyedhiyakake data donya nyata menyang blockchain, lan LINK yaiku koine.",
+   "drivers": [
+    "Panggunaan dening aplikasi liyane",
+    "Kemitraan",
+    "Sentimen pasar"
+   ]
+  },
+  "litecoin": {
+   "about": "Litecoin yaiku salah siji mata uang kripto paling tuwa, digawe kanggo pembayaran sing luwih cepet tinimbang Bitcoin.",
+   "drivers": [
+    "Rega Bitcoin",
+    "Adopsi pembayaran",
+    "Sentimen pasar"
+   ]
+  },
+  "avalanche": {
+   "about": "Avalanche yaiku platform blockchain sing cepet, lan AVAX yaiku koine.",
+   "drivers": [
+    "Aktivitas aplikasi",
+    "Nganyari jaringan",
+    "Sentimen pasar"
+   ]
+  },
+  "sp500": {
+   "about": "S&P 500 nglacak 500 perusahaan AS paling gedhe lan yaiku ukuran utama pasar saham AS.",
+   "drivers": [
+    "Laba perusahaan",
+    "Suku bunga lan inflasi",
+    "Kabar ekonomi lan politik"
+   ]
+  },
+  "nasdaq": {
+   "about": "Nasdaq Composite nglacak ewonan saham sing kadhaptar ing Nasdaq, kanthi bobot gedhe ing perusahaan teknologi.",
+   "drivers": [
+    "Laba perusahaan",
+    "Suku bunga lan inflasi",
+    "Kabar ekonomi lan politik"
+   ]
+  },
+  "dow-jones": {
+   "about": "Dow Jones Industrial Average nglacak 30 perusahaan AS gedhe.",
+   "drivers": [
+    "Laba perusahaan",
+    "Suku bunga lan inflasi",
+    "Kabar ekonomi lan politik"
+   ]
+  },
+  "ftse-100": {
+   "about": "FTSE 100 nglacak 100 perusahaan paling gedhe sing kadhaptar ing London.",
+   "drivers": [
+    "Laba perusahaan",
+    "Suku bunga lan inflasi",
+    "Kabar ekonomi lan politik"
+   ]
+  },
+  "dax": {
+   "about": "DAX nglacak 40 perusahaan Jerman gedhe sing kadhaptar ing Frankfurt.",
+   "drivers": [
+    "Laba perusahaan",
+    "Suku bunga lan inflasi",
+    "Kabar ekonomi lan politik"
+   ]
+  },
+  "cac-40": {
+   "about": "CAC 40 nglacak 40 perusahaan gedhe sing kadhaptar ing Paris.",
+   "drivers": [
+    "Laba perusahaan",
+    "Suku bunga lan inflasi",
+    "Kabar ekonomi lan politik"
+   ]
+  },
+  "nikkei-225": {
+   "about": "Nikkei 225 nglacak 225 perusahaan gedhe sing kadhaptar ing Tokyo.",
+   "drivers": [
+    "Laba perusahaan",
+    "Suku bunga lan inflasi",
+    "Kabar ekonomi lan politik"
+   ]
+  },
+  "hang-seng": {
+   "about": "Indeks Hang Seng nglacak perusahaan paling gedhe sing kadhaptar ing Hong Kong.",
+   "drivers": [
+    "Laba perusahaan",
+    "Suku bunga lan inflasi",
+    "Kabar ekonomi lan politik"
+   ]
+  },
+  "shanghai": {
+   "about": "Shanghai Composite nglacak kabeh saham sing kadhaptar ing Bursa Saham Shanghai.",
+   "drivers": [
+    "Laba perusahaan",
+    "Suku bunga lan inflasi",
+    "Kabar ekonomi lan politik"
+   ]
+  },
+  "nifty-50": {
+   "about": "Nifty 50 nglacak 50 perusahaan gedhe ing Bursa Efek Nasional India.",
+   "drivers": [
+    "Laba perusahaan",
+    "Suku bunga lan inflasi",
+    "Kabar ekonomi lan politik"
+   ]
+  },
+  "sensex": {
+   "about": "Sensex nglacak 30 perusahaan gedhe ing Bursa Efek Bombay.",
+   "drivers": [
+    "Laba perusahaan",
+    "Suku bunga lan inflasi",
+    "Kabar ekonomi lan politik"
+   ]
+  },
+  "egx30": {
+   "about": "EGX 30 nglacak 30 perusahaan paling aktif ing Bursa Mesir.",
+   "drivers": [
+    "Laba perusahaan",
+    "Suku bunga lan inflasi",
+    "Kabar ekonomi lan politik"
+   ]
+  },
+  "tasi": {
+   "about": "Indeks Tadawul All Share nglacak kabeh perusahaan sing kadhaptar ing bursa saham Saudi.",
+   "drivers": [
+    "Laba perusahaan",
+    "Suku bunga lan inflasi",
+    "Kabar ekonomi lan politik"
+   ]
+  },
+  "bist-100": {
+   "about": "BIST 100 nglacak 100 perusahaan paling gedhe ing Borsa Istanbul.",
+   "drivers": [
+    "Laba perusahaan",
+    "Suku bunga lan inflasi",
+    "Kabar ekonomi lan politik"
+   ]
+  },
+  "bovespa": {
+   "about": "Bovespa nglacak perusahaan utama ing bursa B3 Brasil.",
+   "drivers": [
+    "Laba perusahaan",
+    "Suku bunga lan inflasi",
+    "Kabar ekonomi lan politik"
+   ]
+  },
+  "asx-200": {
+   "about": "ASX 200 nglacak 200 perusahaan paling gedhe ing bursa Australia.",
+   "drivers": [
+    "Laba perusahaan",
+    "Suku bunga lan inflasi",
+    "Kabar ekonomi lan politik"
+   ]
+  },
+  "tsx": {
+   "about": "S&P/TSX Composite nglacak perusahaan utama ing Bursa Saham Toronto.",
+   "drivers": [
+    "Laba perusahaan",
+    "Suku bunga lan inflasi",
+    "Kabar ekonomi lan politik"
+   ]
+  },
+  "kospi": {
+   "about": "KOSPI nglacak kabeh saham biasa ing Bursa Korea.",
+   "drivers": [
+    "Laba perusahaan",
+    "Suku bunga lan inflasi",
+    "Kabar ekonomi lan politik"
+   ]
+  },
+  "euro-stoxx-50": {
+   "about": "Euro Stoxx 50 nglacak 50 perusahaan gedhe ing zona euro.",
+   "drivers": [
+    "Laba perusahaan",
+    "Suku bunga lan inflasi",
+    "Kabar ekonomi lan politik"
+   ]
+  }
+ }
+}
