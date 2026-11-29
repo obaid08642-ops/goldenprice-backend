@@ -54,7 +54,7 @@ export const COUNTRIES: Country[] = [
   { code: "GR", cur: "EUR", langs: ["el"] },
   { code: "UA", cur: "UAH", langs: ["uk", "ru"] },
   { code: "RU", cur: "RUB", langs: ["ru"] },
-  { code: "SE", cur: "SEK", langs: ["sv", "ar"] },
+  { code: "SE", cur: "SEK", langs: ["sv"] },
   { code: "CZ", cur: "CZK", langs: ["cs"] },
   { code: "HU", cur: "HUF", langs: ["hu"] },
   { code: "US", cur: "USD", langs: ["es", "zh", "vi", "fil"] },
