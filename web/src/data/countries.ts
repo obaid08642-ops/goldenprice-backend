@@ -69,7 +69,7 @@ export const COUNTRIES: Country[] = [
   { code: "ZA", cur: "ZAR", langs: [] },
   { code: "KE", cur: "KES", langs: ["sw"] },
   { code: "GH", cur: "GHS", langs: [] },
-  { code: "ET", cur: "ETB", langs: [] },
+  { code: "ET", cur: "ETB", langs: ["ti"] },
   { code: "AU", cur: "AUD", langs: [] },
   { code: "NZ", cur: "NZD", langs: [] },
 
@@ -162,7 +162,7 @@ export const COUNTRIES: Country[] = [
   { code: "DJ", cur: "DJF", langs: ["ar", "fr"], lite: true },
   { code: "DM", cur: "XCD", langs: [], lite: true },
   { code: "GQ", cur: "XAF", langs: ["es", "fr"], lite: true },
-  { code: "ER", cur: "ERN", langs: [], lite: true },
+  { code: "ER", cur: "ERN", langs: ["ti"], lite: true },
   { code: "SZ", cur: "SZL", langs: [], lite: true },
   { code: "GA", cur: "XAF", langs: ["fr"], lite: true },
   { code: "GM", cur: "GMD", langs: [], lite: true },
