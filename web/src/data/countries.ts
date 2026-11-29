@@ -69,7 +69,7 @@ export const COUNTRIES: Country[] = [
   { code: "ZA", cur: "ZAR", langs: [] },
   { code: "KE", cur: "KES", langs: ["sw"] },
   { code: "GH", cur: "GHS", langs: [] },
-  { code: "ET", cur: "ETB", langs: [] },
+  { code: "ET", cur: "ETB", langs: ["am"] },
   { code: "AU", cur: "AUD", langs: [] },
   { code: "NZ", cur: "NZD", langs: [] },
 
