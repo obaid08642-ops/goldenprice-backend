@@ -81,15 +81,15 @@
   "cat_crypto": "Cripto",
   "bars_title": "Barras e moedas de {a}: preço de compra e venda em {cur}",
   "bar_size": "Tamanho",
-  "bar_buy": "Compra com revendedor",
-  "bar_sell": "Venda de volta",
+  "bar_buy": "Comprar do revendedor",
+  "bar_sell": "Vender ao revendedor",
   "bar_prem": "Ágio sobre o spot",
   "bars_note": "Preços típicos de revendedores com base no preço global mais o ágio habitual. Os preços reais variam por loja e dia.",
   "used_title": "{a} usado e sucata: preço de recompra por grama em {cur}",
   "used_note": "Joias usadas costumam ser recompradas abaixo do preço de novas. São estimativas típicas.",
   "used_col": "Recompra por grama",
   "rates_title": "Taxas de câmbio em relação a {cur}",
-  "rates_sub": "Taxas de mercado médio, atualizadas a cada hora",
+  "rates_sub": "Taxas médias de mercado, atualizadas a cada hora",
   "rates_desc": "Taxas de câmbio ao vivo das principais moedas do mundo em relação a {cur}, além de um conversor de moedas.",
   "rates_page_title": "Cotação de moedas e conversor em {country}",
   "conv_title": "Conversor de moedas",
@@ -117,7 +117,7 @@
   "retail_basis": "Com base em {n} fontes locais, verificado em {d}.",
   "u_share": "ação",
   "u_rate": "taxa",
-  "u_mbf": "1.000 board feet",
+  "u_mbf": "1.000 pés de tábua",
   "cat_stock": "Ações",
   "cat_forex": "Pares de moedas",
   "cat_construction": "Materiais de construção",
@@ -220,7 +220,7 @@
   "coin_fine": "Pureza",
   "coin_pure": "Ouro puro",
   "coin_value": "Valor do ouro",
-  "coins_note": "Apenas o teor de ouro, ao preço spot em tempo real. Os preços de revendedores incluem ágio, taxas de fabricação e impostos, por isso são mais altos."
+  "coins_note": "Apenas o teor de ouro, ao preço spot em tempo real. Os preços de revendedores incluem ágio, mão de obra e impostos, por isso são mais altos."
  },
  "assets": {
   "gold": "Ouro",
@@ -264,14 +264,14 @@
   "litecoin": "Litecoin",
   "avalanche": "Avalanche",
   "sp500": "S&P 500",
-  "nasdaq": "Nasdaq Composto",
+  "nasdaq": "Nasdaq Composite",
   "dow-jones": "Dow Jones",
   "ftse-100": "FTSE 100",
   "dax": "DAX",
   "cac-40": "CAC 40",
   "nikkei-225": "Nikkei 225",
   "hang-seng": "Hang Seng",
-  "shanghai": "Xangai Composto",
+  "shanghai": "Shanghai Composite",
   "nifty-50": "Nifty 50",
   "sensex": "Sensex",
   "egx30": "EGX 30",
@@ -279,7 +279,7 @@
   "bist-100": "BIST 100",
   "bovespa": "Ibovespa",
   "asx-200": "ASX 200",
-  "tsx": "S&P/TSX Composto",
+  "tsx": "S&P/TSX Composite",
   "kospi": "KOSPI",
   "euro-stoxx-50": "Euro Stoxx 50",
   "soybean-oil": "Óleo de soja",
@@ -287,9 +287,9 @@
   "oats": "Aveia",
   "orange-juice": "Suco de laranja",
   "live-cattle": "Boi gordo",
-  "feeder-cattle": "Bezerro de engorda",
+  "feeder-cattle": "Gado de engorda",
   "lean-hogs": "Suíno vivo",
-  "milk": "Leite (Class III)",
+  "milk": "Leite (Classe III)",
   "lumber": "Madeira serrada",
   "coal": "Carvão (Newcastle)",
   "tea": "Chá",
@@ -328,7 +328,7 @@
  "legal": {
   "about": [
    "{site} mostra preços ao vivo de ouro, prata, outros metais, petróleo, gás, commodities agrícolas, índices de ações e criptomoedas na sua própria moeda, para muitos países e idiomas.",
-   "Os preços vêm de fontes públicas de dados de mercado e são atualizados a cada poucos minutos. Alguns preços são atualizados manualmente e mostram a hora da última atualização.",
+   "Os preços vêm de fontes públicas de dados de mercado e são atualizados a cada poucos minutos. Alguns preços são atualizados a partir de páginas públicas ou manualmente e mostram a sua fonte.",
    "As estimativas de varejo local acrescentam ao preço global os impostos, a mão de obra e os ágios típicos dos revendedores. São estimativas, não cotações.",
    "Também oferecemos calculadoras de valor do ouro, zakat, lucro e unidades, um conversor de moedas e alertas de preço."
   ],
@@ -349,7 +349,7 @@
   ],
   "disclaimer": [
    "O {site} não é corretora, banco nem consultor financeiro e não oferece recomendação de investimento.",
-   "Estimativas de varejo local, prêmios de barras e valores de recompra são estimativas baseadas em fontes públicas. As lojas variam; confirme sempre o preço com o vendedor.",
+   "Estimativas de varejo local, ágios de barras e valores de recompra são estimativas baseadas em fontes públicas. As lojas variam; confirme sempre o preço com o vendedor.",
    "Desempenho passado não garante resultados futuros. Investir em metais, ações e criptomoedas envolve riscos, inclusive a perda do dinheiro investido."
   ],
   "cookies": [
@@ -360,7 +360,7 @@
   "developers": [
    "Nossa API de preços é gratuita para projetos pequenos. Crie uma chave abaixo e envie-a no cabeçalho x-api-key.",
    "Endpoints: /v1/overview para todos os preços e desempenho, /v1/chart/SYMBOL?days=365 para o histórico, /v1/rates para as taxas de câmbio.",
-   "As chaves gratuitas permitem 1.000 requisições por dia. As respostas ficam em cache por um minuto; por favor, não faça chamadas mais rápido que isso.",
+   "As chaves gratuitas permitem 1.000 requisições por dia. As respostas ficam em cache por um minuto; por favor, não faça chamadas com mais frequência que isso.",
    "Cite o site quando exibir nossos preços."
   ]
  },
@@ -444,7 +444,7 @@
    ]
   },
   "nickel": {
-   "about": "O níquel é usado na fabricação de aço inoxidável e baterias. O preço é cotado por tonelada métrica na London Metal Exchange.",
+   "about": "O níquel é usado na fabricação de aço inoxidável e baterias. O preço é cotado por tonelada métrica na Bolsa de Metais de Londres (LME).",
    "drivers": [
     "Demanda de aço inoxidável",
     "Demanda de baterias para veículos elétricos",
