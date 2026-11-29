@@ -1244,7 +1244,7 @@ async function checkAlerts() {
     await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: "GoldenPrice <onboarding@resend.dev>", to: [ALERT_EMAIL], subject: `GoldenPrice: ${bad.length} price(s) need attention`, text: `These prices are missing or stale. Open the admin page and update them:\n\n${lines}\n` }),
+      body: JSON.stringify({ from: "Radar Price <onboarding@resend.dev>", to: [ALERT_EMAIL], subject: `GoldenPrice: ${bad.length} price(s) need attention`, text: `These prices are missing or stale. Open the admin page and update them:\n\n${lines}\n` }),
     });
   } catch (e) { console.error("alert email failed", e.message || e); }
 }

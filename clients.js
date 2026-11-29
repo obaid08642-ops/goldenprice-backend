@@ -11,7 +11,7 @@ const newKey = () => "gp_" + crypto.randomBytes(18).toString("hex");
 
 export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean, getOverview, getRates, BY_SYM, CATALOG, sendMail }) {
   const env = process.env;
-  const SITE = env.SITE_URL || "", API_PUBLIC = env.API_PUBLIC_URL || "";
+  const SITE = env.SITE_URL || "https://radarprice.org", API_PUBLIC = env.API_PUBLIC_URL || "";
   const need = (res) => (sql ? true : (res.status(503).json({ ok: false, error: "storage unavailable" }), false));
 
   // ---- request a free key (manual approval) ----
