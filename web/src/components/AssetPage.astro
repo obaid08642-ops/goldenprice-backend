@@ -49,7 +49,7 @@ const jsonld: unknown[] = [
 ];
 if (faq.length) jsonld.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, ans]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: ans } })) });
 const it0 = view === "asset" ? data.items[a.sym] : undefined;
-if (it0?.price != null) jsonld.push({ "@context": "https://schema.org", "@type": "Dataset", name: title, description, inLanguage: lang, url: site + pagePath, creator: { "@type": "Organization", name: "Price Radar" }, variableMeasured: { "@type": "PropertyValue", name: aName, value: it0.price, unitText: a.nativeCur ?? "USD" } });
+if (it0?.price != null) jsonld.push({ "@context": "https://schema.org", "@type": "Dataset", name: title, description, inLanguage: lang, url: site + pagePath, creator: { "@type": "Organization", name: "Radar Price" }, variableMeasured: { "@type": "PropertyValue", name: aName, value: it0.price, unitText: a.nativeCur ?? "USD" } });
 const buildDate = new Date().toISOString().slice(0, 10);
 
 const sameKind = (view !== "asset" ? CORE : ASSETS.filter((x) => x.kind === a.kind)).filter((x) => hasPrice(data, x)).slice(0, 14);
