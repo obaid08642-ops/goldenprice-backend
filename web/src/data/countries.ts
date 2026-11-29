@@ -22,7 +22,7 @@ export const COUNTRIES: Country[] = [
   { code: "TR", cur: "TRY", langs: ["tr"] },
   { code: "IR", cur: "IRR", langs: ["fa"] },
   { code: "IN", cur: "INR", langs: ["hi", "bn"], tola: true },
-  { code: "PK", cur: "PKR", langs: ["ur"], tola: true },
+  { code: "PK", cur: "PKR", langs: ["ur", "sd"], tola: true },
   { code: "BD", cur: "BDT", langs: ["bn"], tola: true },
   { code: "LK", cur: "LKR", langs: ["si"] },
   { code: "NP", cur: "NPR", langs: ["ne"] },
