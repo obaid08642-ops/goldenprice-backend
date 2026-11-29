@@ -168,7 +168,7 @@
   "contact_ok": "Mahadsanid. Farriintaada waa la diray.",
   "contact_err": "Farriinta lama diri karin. Fadlan isku day mar kale goor dambe.",
   "dev_title": "API qiime oo bilaash ah",
-  "dev_desc": "Qiimayaashayada ku isticmaal app-kaaga ama boggaaga. Furayaasha bilaashka ah waxay ku kooban yihiin 1,000 codsi maalintii. Fadlan xus site-ka.",
+  "dev_desc": "Qiimayaashayada ku isticmaal app-kaaga ama boggaaga. Furayaasha bilaashka ahi waxay oggol yihiin 50 codsi bishii. Fadlan xus site-ka.",
   "dev_endpoints": "Endpoints-ka",
   "dev_request": "Hel fure API oo bilaash ah",
   "dev_email": "Iimaylkaaga",
@@ -232,7 +232,7 @@
   "nickel": "Niikal",
   "zinc": "Sinki",
   "lead": "Raasaas",
-  "tin": "Daasad",
+  "tin": "Tiin",
   "cobalt": "Koobaalt",
   "lithium": "Liitiyam",
   "uranium": "Yuraaniyam",
@@ -283,13 +283,13 @@
   "kospi": "KOSPI",
   "euro-stoxx-50": "Euro Stoxx 50",
   "soybean-oil": "Saliidda soy",
-  "soybean-meal": "Cuntada soy",
+  "soybean-meal": "Quudinta soy",
   "oats": "Boorash",
   "orange-juice": "Cabitaanka liinta",
   "live-cattle": "Lo nool",
   "feeder-cattle": "Lo quudin",
   "lean-hogs": "Doofaar caato ah",
-  "milk": "Caano (Class III)",
+  "milk": "Caano (Fasalka III)",
   "lumber": "Loox",
   "coal": "Dhuxul (Newcastle)",
   "tea": "Shaah",
@@ -306,7 +306,7 @@
   "chicken": "Digaag",
   "banana": "Muus",
   "orange": "Liin macaan",
-  "fish-meal": "Cuntada kalluunka",
+  "fish-meal": "Quudinta kalluunka",
   "plywood": "Plywood",
   "sawnwood": "Loox la jaray (Malaysia)"
  },
@@ -360,7 +360,7 @@
   "developers": [
    "API-ga qiimahayagu waa bilaash mashruucyada yaryar. Samee fure hoos oo ku dir header-ka x-api-key.",
    "Endpoints-ka: /v1/overview dhammaan qiimayaasha iyo waxqabadka, /v1/chart/SYMBOL?days=365 taariikhda, /v1/rates sicirrada lacagaha.",
-   "Furayaasha bilaashka ahi waxay oggol yihiin 1,000 codsi maalintii. Jawaabaha waxaa la kaydiyaa daqiiqad, fadlan ha wicin si ka dhakhso badan taas.",
+   "Furayaasha bilaashka ahi waxay oggol yihiin 50 codsi bishii (ugu badnaan 10 maalintii). Jawaabaha waxaa la kaydiyaa daqiiqad, fadlan ha wicin si ka dhakhso badan taas.",
    "Fadlan xus site-ka markaad muujiso qiimayaashayada."
   ]
  },
@@ -453,7 +453,7 @@
    "uses": [
     "Birta aan miririn",
     "Baytariyada",
-    "Daloolada (alloys)"
+    "Isku dhafka macdanaha (alloys)"
    ]
   },
   "zinc": {
@@ -465,7 +465,7 @@
    ],
    "uses": [
     "Ilaalinta birta mirirka",
-    "Naxaasta jaallaha ah iyo daloolada",
+    "Naxaasta jaallaha ah iyo isku dhafka macdanaha",
     "Baytariyada"
    ]
   },
@@ -479,11 +479,11 @@
    "uses": [
     "Baytariyada baabuurta",
     "Ilaalinta shucaaca",
-    "Fiilooyinka iyo daloolada"
+    "Fiilooyinka iyo isku dhafka macdanaha"
    ]
   },
   "tin": {
-   "about": "Daasaddu waa macdan naadir ah oo badanaa loo isticmaalo alxanka elektaroonigga. Qiimaheeda waxaa lagu sheegaa tan mitirig ah.",
+   "about": "Tiinku waa macdan naadir ah oo badanaa loo isticmaalo alxanka elektaroonigga. Qiimaheeda waxaa lagu sheegaa tan mitirig ah.",
    "drivers": [
     "Baahida elektaroonigga iyo chips-ka",
     "Sahayda macdanta ee Indonesia, Myanmar iyo Peru",
@@ -504,7 +504,7 @@
    ],
    "uses": [
     "Baytariyada",
-    "Daloolada xoogga badan (superalloys)",
+    "Isku dhafka macdanaha ee xoogga badan (superalloys)",
     "Birlabta (magnets)"
    ]
   },
@@ -545,7 +545,7 @@
    ]
   },
   "steel": {
-   "about": "Birtu waa dalool bir ah oo loo isticmaalo ku dhowaad warshad kasta. Qiimaha la muujiyay waa rebar-ka birta ee Shiinaha, oo loo beddelay doollarka Maraykanka tan mitirig kiiba.",
+   "about": "Birtu waa isku dhaf bir ah oo loo isticmaalo ku dhowaad warshad kasta. Qiimaha la muujiyay waa rebar-ka birta ee Shiinaha, oo loo beddelay doollarka Maraykanka tan mitirig kiiba.",
    "drivers": [
     "Baahida dhismaha",
     "Kharashka macdanta birta iyo dhuxusha coking-ka",
@@ -621,7 +621,7 @@
    "about": "Mustaqbalka baansiinku wuxuu raacaa qiimaha jumlada ee batroolka doollarka Maraykanka galankiiba.",
    "drivers": [
     "Qiimaha saliidda cayriin",
-    "Wax soo saarka sifeynta iyo xilliga wadista",
+    "Wax soo saarka sifeynta iyo xilliga safarka xagaaga",
     "Kaydka iyo xeerarka"
    ],
    "uses": [
@@ -666,7 +666,7 @@
    ]
   },
   "soybeans": {
-   "about": "Digirta soy waxaa loo farsameeyaa saliid iyo cunto. Qiimaha waxaa lagu sheegaa bushel kiiba suuqa sarifka Chicago.",
+   "about": "Digirta soy waxaa loo farsameeyaa saliid iyo quudin. Qiimaha waxaa lagu sheegaa bushel kiiba suuqa sarifka Chicago.",
    "drivers": [
     "Dalagga Maraykanka, Brazil iyo Argentina",
     "Baahida soo dejinta Shiinaha",
@@ -679,7 +679,7 @@
    ]
   },
   "rice": {
-   "about": "Bariiska qallafsan waa cunto asaasi ah oo bilyanno dad ah. Qiimaha waxaa lagu sheegaa hundredweight kiiba suuqa sarifka Chicago.",
+   "about": "Bariiska qolofta leh waa cunto asaasi ah oo bilyanno dad ah. Qiimaha waxaa lagu sheegaa hundredweight kiiba suuqa sarifka Chicago.",
    "drivers": [
     "Xaaladaha dabaylaha monsoon iyo dalagga Aasiya",
     "Xeerarka dhoofinta Hindiya, Thailand iyo Vietnam",
