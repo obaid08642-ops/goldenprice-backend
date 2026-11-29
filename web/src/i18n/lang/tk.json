@@ -14,7 +14,7 @@
   "u_gallon": "gallon",
   "u_bushel": "buşel",
   "u_lb": "funt",
-  "u_cwt": "sentner",
+  "u_cwt": "100 funt",
   "u_coin": "teňňe",
   "u_point": "bal",
   "global_vs_local": "Global we ýerli baha",
@@ -82,7 +82,7 @@
   "bars_title": "{a} külçeleri we teňňeleri: {cur} bilen satyn alyş we satyş bahasy",
   "bar_size": "Ölçegi",
   "bar_buy": "Satyjydan satyn almak",
-  "bar_sell": "Yza satmak",
+  "bar_sell": "Satyja satmak",
   "bar_prem": "Spot bahasynyň üstüne goşmaça",
   "bars_note": "Global baha we adaty goşmaça esasynda satyjylaryň adaty bahalary. Hakyky bahalar dükan we gün boýunça tapawutlanýar.",
   "used_title": "Ulanylan we döwük {a}: {cur} bilen gram başyna yza satyn alyş bahasy",
@@ -168,7 +168,7 @@
   "contact_ok": "Sag boluň. Habaryňyz iberildi.",
   "contact_err": "Habar iberilip bilinmedi. Soňrak täzeden synanyşyň.",
   "dev_title": "Mugt baha API",
-  "dev_desc": "Bahalamyzy öz programmaňyzda ýa-da web sahypaňyzda ulanyň. Mugt açarlar günde 1,000 soraga çäklendirilýär. Sahypany çeşme hökmünde görkeziň.",
+  "dev_desc": "Bahalamyzy öz programmaňyzda ýa-da web sahypaňyzda ulanyň. Mugt açarlar aýda 50 soraga rugsat berýär. Sahypany çeşme hökmünde görkeziň.",
   "dev_endpoints": "Endpointler",
   "dev_request": "Mugt API açary al",
   "dev_email": "Elektron poçtaňyz",
@@ -197,7 +197,7 @@
   "calc_tools_desc": "Altyn gymmaty, zekat, peýda we birlikler üçin hasaplaýjylar.",
   "nav_costs": "Çykdajylar",
   "costs_title": "{country} ýurdunda ýaşaýyş gymmaty: ýangyç, elektrik we Big Mac bahalary",
-  "costs_desc": "{country} ýurdunda iň soňky nasos bahalary, öý elektrik tarifi we Big Mac bahasy, {cur} bilen, çeşmeleri bilen.",
+  "costs_desc": "{country} ýurdunda iň soňky ýangyç bahalary, öý elektrik tarifi we Big Mac bahasy, {cur} bilen, çeşmeleri bilen.",
   "fuel_h": "Ýangyç bahalary",
   "petrol95": "Benzin (95 oktan)",
   "diesel": "Dizel",
@@ -288,8 +288,8 @@
   "orange-juice": "Apelsin şiresi",
   "live-cattle": "Diri mal",
   "feeder-cattle": "Semretmek üçin mal",
-  "lean-hogs": "Arryk doňuzlar",
-  "milk": "Süýt (Class III)",
+  "lean-hogs": "Arryk doňuz eti",
+  "milk": "Süýt (III synp)",
   "lumber": "Agaç materiallary",
   "coal": "Kömür (Newcastle)",
   "tea": "Çaý",
@@ -360,7 +360,7 @@
   "developers": [
    "Baha API-myz kiçi taslamalar üçin mugtdur. Aşakda açar dörediň we ony x-api-key headerinde iberiň.",
    "Endpointler: ähli bahalar we görkezijiler üçin /v1/overview, taryh üçin /v1/chart/SYMBOL?days=365, walýuta kurslary üçin /v1/rates.",
-   "Mugt açarlar günde 1,000 soraga rugsat berýär. Jogaplar bir minut keşde saklanýar, şondan çalt jaň etmeň.",
+   "Mugt açarlar aýda 50 soraga rugsat berýär (günde iň köp 10). Jogaplar bir minut keşde saklanýar, şondan çalt jaň etmeň.",
    "Bahalamyzy görkezende saýty çeşme görkeziň."
   ]
  },
@@ -621,7 +621,7 @@
    "about": "Benzin fýuçersleri ABŞ dollarynda gallon başyna lomaý benzin bahalaryny yzarlaýar.",
    "drivers": [
     "Çig nebit bahasy",
-    "Nebit arassalaýyş zawodlarynyň önümçiligi we sürüjilik möwsümi",
+    "Nebit arassalaýyş zawodlarynyň önümçiligi we tomus syýahat möwsümi",
     "Ätiýaçlar we düzgünler"
    ],
    "uses": [
@@ -679,7 +679,7 @@
    ]
   },
   "rice": {
-   "about": "Çala tüwi milliardlarça adam üçin esasy azykdyr. Baha Çikago biržasynda sentner bilen görkezilýär.",
+   "about": "Şaly milliardlarça adam üçin esasy azykdyr. Baha Çikago biržasynda 100 funt bilen görkezilýär.",
    "drivers": [
     "Aziýada musson we hasyl şertleri",
     "Hindistanyň, Taýlandyň we Wýetnamiň eksport düzgünleri",
