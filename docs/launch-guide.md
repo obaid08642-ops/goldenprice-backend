@@ -1,4 +1,4 @@
-# Launch guide (Price Radar)
+# Launch guide (Radar Price)
 
 Do these in order. Each step says what you get and what to send back to me (never send passwords or keys in chat; put keys in Render/Cloudflare settings yourself).
 

@@ -5,8 +5,8 @@ import type { CapacitorConfig } from "@capacitor/cli";
 // The owner may change appId/name before the first store submission; the
 // appId cannot change after publication.
 const config: CapacitorConfig = {
-  appId: "com.priceradar.app",
-  appName: "Price Radar",
+  appId: "com.radarprice.app",
+  appName: "Radar Price",
   webDir: "www",
   server: {
     url: "https://example.com", // OWNER: replace with the production origin (the SITE value used for the web build)
