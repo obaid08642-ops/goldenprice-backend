@@ -82,7 +82,7 @@
   "bars_title": "Àwọn ọ̀pá àti owó ẹ̀yọ {a}: owó rírà àti títà ní {cur}",
   "bar_size": "Ìtóbi",
   "bar_buy": "Rà lọ́wọ́ oníṣòwò",
-  "bar_sell": "Tà padà",
+  "bar_sell": "Tà fún oníṣòwò",
   "bar_prem": "Àfikún lórí owó àgbáyé",
   "bars_note": "Àwọn owó oníṣòwò tí ó wọ́pọ̀, tí ó dá lórí owó àgbáyé pẹ̀lú àfikún tí ó wọ́pọ̀. Àwọn owó gidi yàtọ̀ nípa ṣọ́ọ̀bù àti ọjọ́.",
   "used_title": "{a} tí a lò tẹ́lẹ̀ àti àlòkù: owó ìtàpadà fún gírámù kọ̀ọ̀kan ní {cur}",
@@ -168,8 +168,8 @@
   "contact_ok": "O ṣeun. A ti rán ọ̀rọ̀ rẹ.",
   "contact_err": "A kò lè rán ọ̀rọ̀ náà. Jọ̀wọ́ gbìyànjú lẹ́yìn náà.",
   "dev_title": "API owó ọ̀fẹ́",
-  "dev_desc": "Lo àwọn owó wa nínú àpù tàbí ojú òpó wẹ́ẹ̀bù tìrẹ. Àwọn kọ́kọ́rọ́ ọ̀fẹ́ ní ààlà ìbéèrè 1,000 lójúmọ́. Jọ̀wọ́ dárúkọ ojú òpó náà.",
-  "dev_endpoints": "Àwọn ibi ìpàdé (Endpoints)",
+  "dev_desc": "Lo àwọn owó wa nínú àpù tàbí ojú òpó wẹ́ẹ̀bù tìrẹ. Àwọn kọ́kọ́rọ́ ọ̀fẹ́ jẹ́ kí ìbéèrè 50 fún oṣù kan. Jọ̀wọ́ dárúkọ ojú òpó náà.",
+  "dev_endpoints": "Àwọn ẹ̀ndùpọ́ìntì",
   "dev_request": "Gba kọ́kọ́rọ́ API ọ̀fẹ́",
   "dev_email": "Ímeèlì rẹ",
   "dev_purpose": "Kí ni ìwọ yóò kọ́?",
@@ -189,7 +189,7 @@
   "roi_amount": "Iye ẹyọ",
   "roi_now": "Owó nísinsìnyí",
   "roi_profit": "Èrè tàbí àdánù",
-  "roi_pct": "Ìpadàbọ̀",
+  "roi_pct": "Ìwọ̀n èrè",
   "units_title": "Ẹ̀rọ ìyípadà ìwọ̀n",
   "units_value": "Iye",
   "units_from": "Láti",
@@ -211,7 +211,7 @@
   "costs_asof": "Dátà ní ọjọ́ {date}",
   "costs_source": "Orísun: {src}",
   "costs_note": "Àwọn nọ́mbà wọ̀nyí máa ń yí padà díẹ̀díẹ̀, a ń sọ̀tún wọn ní oṣù díẹ̀díẹ̀, a sì ń fi wọn hàn nìkan níbi tí orísun tí a tẹ̀ jáde wà.",
-  "u_sheet": "àwo",
+  "u_sheet": "pákó",
   "u_m3": "mítà kíbìkì",
   "nav_coins": "Owó ẹ̀yọ àti àwọn ìwọ̀n",
   "coins_title": "Àwọn owó ẹ̀yọ wúrà àti àwọn ìwọ̀n ní {country}: iye ohun tí ó wà nínú wúrà",
@@ -283,13 +283,13 @@
   "kospi": "KOSPI",
   "euro-stoxx-50": "Euro Stoxx 50",
   "soybean-oil": "Òróró sóyà",
-  "soybean-meal": "Ìyẹ̀fun sóyà",
+  "soybean-meal": "Oúnjẹ ẹran sóyà",
   "oats": "Óòtì",
   "orange-juice": "Omi ọsàn",
   "live-cattle": "Màlúù láàyè",
   "feeder-cattle": "Màlúù ìbọ́",
-  "lean-hogs": "Ẹlẹ́dẹ̀ tínrín",
-  "milk": "Wàrà (Class III)",
+  "lean-hogs": "Ẹran ẹlẹ́dẹ̀ tínrín",
+  "milk": "Wàrà (Kílásì III)",
   "lumber": "Igi ìkọ́lé",
   "coal": "Éèdú (Newcastle)",
   "tea": "Tíì",
@@ -300,7 +300,7 @@
   "rubber": "Rọ́bà àdáyébá",
   "urea": "Ajílẹ̀ yúríà",
   "dap": "Ajílẹ̀ DAP",
-  "potash": "Pótáṣì (potassium chloride)",
+  "potash": "Pótáṣì (pótáṣíọ́mù kílóráìdì)",
   "phosphate-rock": "Òkúta fósífétì",
   "beef": "Ẹran màlúù",
   "chicken": "Ẹran adìyẹ",
@@ -359,8 +359,8 @@
   ],
   "developers": [
    "API owó wa jẹ́ ọ̀fẹ́ fún àwọn iṣẹ́ kékeré. Ṣẹ̀dá kọ́kọ́rọ́ ní ìsàlẹ̀, kí o sì rán an nínú àkọlé x-api-key.",
-   "Àwọn ibi ìpàdé: /v1/overview fún gbogbo àwọn owó àti iṣẹ́ ṣíṣe, /v1/chart/SYMBOL?days=365 fún ìtàn, /v1/rates fún àwọn ìwọ̀n owó ìlú.",
-   "Àwọn kọ́kọ́rọ́ ọ̀fẹ́ jẹ́ kí ìbéèrè 1,000 lójúmọ́. A máa ń tọ́jú ìdáhùn fún ìṣẹ́jú kan, jọ̀wọ́ má ṣe pè kíákíá jù bẹ́ẹ̀ lọ.",
+   "Àwọn ẹ̀ndùpọ́ìntì: /v1/overview fún gbogbo àwọn owó àti iṣẹ́ ṣíṣe, /v1/chart/SYMBOL?days=365 fún ìtàn, /v1/rates fún àwọn ìwọ̀n owó ìlú.",
+   "Àwọn kọ́kọ́rọ́ ọ̀fẹ́ jẹ́ kí ìbéèrè 50 fún oṣù kan (àìpẹ́ jù 10 lójúmọ́). A máa ń tọ́jú ìdáhùn fún ìṣẹ́jú kan, jọ̀wọ́ má ṣe pè kíákíá jù bẹ́ẹ̀ lọ.",
    "Jọ̀wọ́ dárúkọ ojú òpó náà nígbà tí o bá fi àwọn owó wa hàn."
   ]
  },
@@ -534,14 +534,14 @@
    ]
   },
   "iron-ore": {
-   "about": "Òkúta irin ni ohun èlò pàtàkì fún irin. Owó tí a fi hàn ni ti akoonu irin 62% tí a fi ránṣẹ́ sí Ṣáínà, fún tọ́ọ̀nù mẹ́tírìkì kan.",
+   "about": "Òkúta irin ni ohun èlò pàtàkì fún irin líle. Owó tí a fi hàn ni ti akoonu irin 62% tí a fi ránṣẹ́ sí Ṣáínà, fún tọ́ọ̀nù mẹ́tírìkì kan.",
    "drivers": [
     "Ṣíṣe irin ní Ṣáínà",
     "Ìpèsè láti Ọsìtìrélíà àti Bràsíl",
     "Ìnáwó ohun ìní àti amáyédẹrùn"
    ],
    "uses": [
-    "Ṣíṣe irin"
+    "Ṣíṣe irin líle"
    ]
   },
   "steel": {
@@ -609,7 +609,7 @@
    "drivers": [
     "Ojú ọjọ́ àti ìbéèrè ìgbóná",
     "Àwọn ìpele ìpamọ́ àti ṣíṣe",
-    "Ìtajàde gáàsì àdáyébá olómi"
+    "Ìtajàde gáàsì àdáyébá tí a ti yọ omi"
    ],
    "uses": [
     "Ṣíṣe iná",
@@ -621,7 +621,7 @@
    "about": "Àwọn ọjọ́ iwájú bẹ̀ntrólù ń tọ́pasẹ̀ àwọn owó bẹ̀ntrólù oníṣòwò ní dọ́là Amẹ́ríkà fún gálọ́nù kan.",
    "drivers": [
     "Owó epo rọ́bì",
-    "Ìyọ́jú ilé ìtúnṣe epo àti sáà ìwakọ̀",
+    "Ìyọ́jú ilé ìtúnṣe epo àti sáà ìrìn àjò ìgbà ẹ̀ẹ̀rùn",
     "Àwọn ìpamọ́ àti àwọn òfin"
    ],
    "uses": [
@@ -666,7 +666,7 @@
    ]
   },
   "soybeans": {
-   "about": "A ń ṣe ẹ̀wà sóyà sí òróró àti ìyẹ̀fun. A ń sọ owó rẹ̀ fún búṣẹ́lì kan ní pàṣípààrọ̀ Chicago.",
+   "about": "A ń ṣe ẹ̀wà sóyà sí òróró àti oúnjẹ ẹranko. A ń sọ owó rẹ̀ fún búṣẹ́lì kan ní pàṣípààrọ̀ Chicago.",
    "drivers": [
     "Àwọn irúgbìn Amẹ́ríkà, Bràsíl àti Ajẹ̀ntínà",
     "Ìbéèrè ìkójọpọ̀ Ṣáínà",
