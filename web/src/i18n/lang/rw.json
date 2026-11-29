@@ -1,0 +1,987 @@
+{
+ "ui": {
+  "today": "uyu munsi",
+  "updated": "Byavuguruwe {t}",
+  "delayed": "Byatinze",
+  "per": "kuri {u}",
+  "u_gram": "garama",
+  "u_ounce": "onse",
+  "u_kilo": "kilo",
+  "u_tola": "tola",
+  "u_ton": "toni",
+  "u_barrel": "barire",
+  "u_mmbtu": "MMBtu",
+  "u_gallon": "galo",
+  "u_bushel": "bushel",
+  "u_lb": "pondo",
+  "u_cwt": "hundredweight",
+  "u_coin": "igiceri",
+  "u_point": "amanota",
+  "global_vs_local": "Igiciro cy'isi cyose ugereranije n'icy'iwacu",
+  "global_price": "Igiciro cy'isi",
+  "local_estimate": "Ikigereranyo cy'iwacu",
+  "est_retail": "Igiciro cyagereranijwe cyo kugurisha harimo n'umurimo",
+  "est_note": "Ikigereranyo gusa. Amaduka atandukana mu misoro, imirimo n'inyungu.",
+  "karat_title": "{a} ku karate",
+  "karat": "Karate",
+  "purity": "Ubwiza",
+  "price": "Igiciro",
+  "currencies_title": "Igiciro cya {a} mu yandi mafaranga",
+  "col_ounce": "Kuri onse",
+  "col_gram": "Kuri garama",
+  "col_24h": "Amasaha 24",
+  "col_7d": "Iminsi 7",
+  "markets_title": "Ibyuma, ingufu, ubuhinzi na kripto",
+  "markets_sub": "Ibiciro bizima muri {cur}",
+  "list_title": "Ibiciro by'ibyuma, ingufu, ibicuruzwa na kripto muri {country}",
+  "list_desc": "Ibiciro bizima bya zahabu, ifeza, platine, umuringa, peteroli, gaze, ingano, ikawa, ibipimo by'imigabane, Bitcoin n'ibindi muri {cur}.",
+  "alerts_title": "Imenyesha ry'ibiciro",
+  "alerts_desc": "Umenyeshwa igihe igiciro kigeze ku ntego yawe, kuri telefoni yawe cyangwa kuri imeri.",
+  "alerts_cta": "Shyiraho imenyesha",
+  "search_ph": "Shakisha urugero: igiciro cya {a} muri {country}…",
+  "search_btn": "Shakisha",
+  "r1d": "1D",
+  "r1w": "1W",
+  "r1m": "1M",
+  "r1y": "1Y",
+  "r5y": "5Y",
+  "rall": "Byose",
+  "geo_ask": "Erekana ibiciro bya {country} muri {cur}?",
+  "geo_yes": "Yego, hindura",
+  "geo_no": "Oya, murakoze",
+  "footer_note": "Ibiciro ni ibigereranyo kandi bishobora gutinda. Si inama y'ishoramari.",
+  "about": "Ibyerekeye",
+  "privacy": "Politiki y'ibanga",
+  "contact": "Tuvugishe",
+  "theme": "Insanganyamatsiko",
+  "language": "Ururimi",
+  "country": "Igihugu",
+  "faq_title": "Ibibazo bikunze kubazwa",
+  "q1": "Igiciro cya {a} muri {country} uyu munsi ni ikihe?",
+  "a1": "Igiciro cya {a} muri {country} uyu munsi ni {p} {cur} kuri {u}. Ni igiciro cy'isi cyahinduwe hakurikijwe igipimo cy'ivunjisha giheruka kandi kivugururwa buri minota mike.",
+  "q2": "Kuki igiciro cy'iwacu gitandukanye n'icy'isi yose?",
+  "a2": "Amaduka yongeraho imirimo, imisoro, imisoro y'ibyatumijwe mu gihugu n'inyungu y'umucuruzi ku giciro cy'isi, bityo igiciro cyo kugurisha muri {country} gisanzwe kiba kiri hejuru.",
+  "q3": "Igiciro kivugururwa kangahe?",
+  "a3": "Ibiciro by'isoko bizima bivugururwa buri minota mike. Ibiciro bitagira isoko izima bivugururwa n'intoki kandi byerekana igihe biheruka kuvugururwa.",
+  "title": "Igiciro cya {a} muri {country} uyu munsi | kuri {u} muri {cur}",
+  "desc": "Igiciro cya {a} kizima muri {country} muri {cur}: kuri garama, onse na kilo, igishushanyo cy'igiciro n'ikigereranyo cy'igiciro cy'isi n'icy'iwacu. Byavuguruwe buri minota mike.",
+  "title_idx": "Indekisi ya {a} uyu munsi | agaciro kazima n'igishushanyo",
+  "desc_idx": "Agaciro k'indekisi ya {a} kazima, impinduka za buri munsi n'igishushanyo cy'igiciro. Byavuguruwe buri minota mike.",
+  "history_note": "Amateka yubakwa avuye ku gusoza kwa buri munsi.",
+  "unit_label": "Igipimo",
+  "sample_note": "Amakuru y'urugero",
+  "nav_all": "Amasoko",
+  "nav_rates": "Amafaranga",
+  "nav_calc": "Ibibara",
+  "cat_precious": "Ibyuma by'agaciro kanini",
+  "cat_industrial": "Ibyuma by'inganda",
+  "cat_energy": "Ingufu",
+  "cat_agri": "Ubuhinzi",
+  "cat_index": "Ibipimo by'imigabane",
+  "cat_crypto": "Kripto",
+  "bars_title": "Ibice bya {a} n'ibiceri: igiciro cyo kugura no kugurisha muri {cur}",
+  "bar_size": "Ingano",
+  "bar_buy": "Gura ku mucuruzi",
+  "bar_sell": "Gurisha usubiza",
+  "bar_prem": "Inyongera hejuru y'igiciro cy'isoko",
+  "bars_note": "Ibiciro bisanzwe by'abacuruzi bishingiye ku giciro cy'isi wongeyeho inyongera isanzwe. Ibiciro nyabyo bitandukana n'iduka n'umunsi.",
+  "used_title": "{a} yakoreshejwe n'icagaguritse: igiciro cyo gusubiza kuri garama muri {cur}",
+  "used_note": "Imitako yakoreshejwe isanzwe igurwa iri munsi y'igiciro gishya. Ibi ni ibigereranyo bisanzwe.",
+  "used_col": "Igiciro cyo gusubiza kuri garama",
+  "rates_title": "Ibipimo by'ivunjisha ugereranije na {cur}",
+  "rates_sub": "Ibipimo byo hagati y'isoko, bivugururwa buri saha",
+  "rates_desc": "Ibipimo by'ivunjisha bizima by'amafaranga akomeye y'isi ugereranije na {cur}, hamwe n'ihinduza ry'amafaranga.",
+  "rates_page_title": "Ibipimo by'ivunjisha ry'amafaranga n'ihinduza muri {country}",
+  "conv_title": "Ihinduza ry'amafaranga",
+  "conv_amount": "Ingano y'amafaranga",
+  "conv_from": "Kuva",
+  "conv_to": "Kujya",
+  "conv_result": "{amount} {from} = {value} {to}",
+  "calc_page_title": "Ikibara cya zahabu n'ikibara cya zakat muri {country}",
+  "calc_page_desc": "Bara agaciro ka zahabu yawe hakurikijwe uburemere na karate muri {cur}, kandi urebe zakat kuri zahabu n'ifeza ukoresheje ibiciro by'uyu munsi.",
+  "calc_title": "Ikibara cy'agaciro ka zahabu",
+  "calc_weight": "Uburemere",
+  "calc_unit": "Igipimo",
+  "calc_karat": "Karate",
+  "calc_value": "Agaciro kagereranijwe",
+  "calc_note": "Bishingiye ku giciro cy'isi. Amaduka atanga make kurusha ibi kuri zahabu yakoreshejwe.",
+  "zakat_title": "Zakat kuri zahabu n'ifeza",
+  "zakat_nisab_gold": "Nisab ya zahabu (garama 85)",
+  "zakat_nisab_silver": "Nisab y'ifeza (garama 595)",
+  "zakat_gold_g": "Zahabu yawe, muri garama (ihwanye na 24K)",
+  "zakat_silver_g": "Ifeza yawe, muri garama",
+  "zakat_due": "Zakat igomba gutangwa (2.5%)",
+  "zakat_note": "Zakat itangwa ku mutungo umaze umwaka w'amezi y'ukwezi urengeje nisab. Iyi ni imyobozi, baza umuhanga mu by'idini ku bijyanye nawe.",
+  "zakat_below": "Munsi ya nisab: nta zakat igomba gutangwa kuri iyi ngano.",
+  "related_title": "Amashakisha akunzwe",
+  "retail_basis": "Bishingiye ku masoko {n} y'iwacu, byasuzumwe {d}.",
+  "u_share": "umugabane",
+  "u_rate": "igipimo",
+  "u_mbf": "board feet 1,000",
+  "cat_stock": "Imigabane",
+  "cat_forex": "Amafaranga abiri",
+  "cat_construction": "Ibikoresho by'ubwubatsi",
+  "perf_title": "Imikorere",
+  "p_7d": "Icyumweru 1",
+  "p_30d": "Ukwezi 1",
+  "p_90d": "Amezi 3",
+  "p_ytd": "Kuva umwaka watangira",
+  "p_1y": "Umwaka 1",
+  "p_5y": "Imyaka 5",
+  "range52": "Intera y'ibyumweru 52",
+  "ath": "Ihanitse cyane mu makuru yacu",
+  "atl": "Iri hasi cyane mu makuru yacu",
+  "since": "Amateka kuva {d}",
+  "about_title": "Ibyerekeye {a}",
+  "drivers_title": "Icyatera igiciro guhinduka",
+  "uses_title": "Icyo ikoreshwa",
+  "source_note": "Inkomoko: {s}. Ibiciro ni ibigereranyo kandi bishobora gutinda.",
+  "about_stock": "Imigabane ya {a} ifite igiciro muri {c}. Uru rupapuro rwerekana igiciro giheruka gutinda, impinduka y'uyu munsi n'iz'igihe kirekire, n'icyo giciro kimwe cyahinduwe mu yandi mafaranga.",
+  "about_forex": "{a} yerekana ingano y'ifaranga rya kabiri ifaranga rimwe ry'ifaranga rya mbere rigura. Ibipimo bihinduka n'inyungu za banki, ubwiyongere bw'ibiciro, ubucuruzi n'amakuru y'ubukungu bw'ibihugu byombi.",
+  "about_crypto": "{a} ni ifaranga rya kripto. Igiciro cyayo gishyirwaho n'ubucuruzi ku masoko y'amasaha yose kandi gishobora guhinduka vuba. Uru rupapuro rwerekana igiciro kizima, impinduka mu bihe bitandukanye n'igiciro mu yandi mafaranga.",
+  "about_commodity": "{a} ni igicuruzwa kicuruzwa ku isoko. Igiciro cyacyo gikurikira itangwa n'ikenewe, ikirere, amafaranga n'amakuru. Uru rupapuro rwerekana igiciro giheruka, impinduka mu bihe bitandukanye n'igiciro mu yandi mafaranga.",
+  "about_index": "{a} ipima uko urusobe rw'imigabane rukora. Agaciro kari mu manota y'indekisi kandi gahinduka n'ibiciro by'imigabane y'amakampani yayo.",
+  "tail_list_title": "Imigabane, kripto, amafaranga abiri n'ibindi bicuruzwa",
+  "tail_list_desc": "Ibiciro bizima by'imigabane y'isi, izindi kripto nyinshi, amafaranga abiri n'ibindi bicuruzwa, hamwe n'ibishushanyo n'imikorere.",
+  "tail_title": "Igiciro cya {a} uyu munsi | agaciro kazima n'igishushanyo",
+  "tail_desc": "Igiciro cya {a} kizima hamwe n'igishushanyo n'imikorere mu cyumweru 1, ukwezi 1, umwaka 1 n'ibirenzeho. Byavuguruwe buri minota mike.",
+  "nav_dev": "Abateza imbere",
+  "nav_compare": "Gereranya",
+  "terms": "Amabwiriza y'ikoreshwa",
+  "disclaimer": "Icyitonderwa",
+  "cookies": "Politiki ya cookies",
+  "developers": "API ku bateza imbere",
+  "alert_title": "Habwa imenyesha ry'igiciro",
+  "alert_email": "Imeri yawe",
+  "alert_target": "Igiciro ntego ({cur})",
+  "alert_above": "Kizamuka hejuru ya",
+  "alert_below": "Kigwa munsi ya",
+  "alert_submit": "Shyiraho imenyesha",
+  "alert_ok": "Imenyesha ryabitswe. Tuzakoherereza imeri rimwe igihe igiciro kigeze ku ntego yawe.",
+  "alert_err": "Ntibyashobotse kubika imenyesha. Ongera ugenzure imeri n'igiciro wongere ugerageze.",
+  "alert_privacy": "Dukoresha imeri yawe gusa mu kukoherereza iri menyesha.",
+  "contact_title": "Twoherereze ubutumwa",
+  "contact_name": "Izina ryawe",
+  "contact_email": "Imeri yawe",
+  "contact_msg": "Ubutumwa",
+  "contact_send": "Ohereza",
+  "contact_ok": "Murakoze. Ubutumwa bwawe bwoherejwe.",
+  "contact_err": "Ntibyashobotse kohereza ubutumwa. Mwongere mugerageze nyuma.",
+  "dev_title": "API y'ibiciro y'ubuntu",
+  "dev_desc": "Koresha ibiciro byacu muri porogaramu yawe cyangwa urubuga rwawe. Urufunguzo rw'ubuntu rugarukira ku busabe 1,000 ku munsi. Nyamuneka tanga inkomoko y'urubuga.",
+  "dev_endpoints": "Ingingo (Endpoints)",
+  "dev_request": "Saba urufunguzo rw'ubuntu rwa API",
+  "dev_email": "Imeri yawe",
+  "dev_purpose": "Ni iki uzubaka?",
+  "dev_get": "Bona urufunguzo",
+  "dev_key": "Urufunguzo rwawe rwa API (rubike nonaha, rwerekana rimwe gusa)",
+  "dev_err": "Ntibyashobotse gukora urufunguzo. Ongera ugenzure imeri wongere ugerageze.",
+  "dev_usage": "Ohereza urufunguzo mu mutwe wa x-api-key.",
+  "cmp_title": "Gereranya ibicuruzwa bibiri",
+  "cmp_a": "Igicuruzwa cya mbere",
+  "cmp_b": "Igicuruzwa cya kabiri",
+  "cmp_ratio": "Ikigereranyo (icya mbere kigabanyijwe n'icya kabiri)",
+  "cmp_now": "Ubu",
+  "cmp_desc": "Gereranya ibicuruzwa bibiri ibyo ari byo byose: ikigereranyo hagati yabyo uko ibihe bihita, urugero ikigereranyo cya zahabu n'ifeza.",
+  "cmp_page_title": "Gereranya ibiciro n'ibigereranyo muri {country}",
+  "roi_title": "Ikibara cy'inyungu",
+  "roi_buy": "Igiciro cyo kugura",
+  "roi_amount": "Ingano",
+  "roi_now": "Igiciro cy'ubu",
+  "roi_profit": "Inyungu cyangwa igihombo",
+  "roi_pct": "Inyungu yagarutse",
+  "units_title": "Ihinduza ry'ibipimo",
+  "units_value": "Agaciro",
+  "units_from": "Kuva",
+  "units_to": "Kujya",
+  "calc_tools_desc": "Ibibara by'agaciro ka zahabu, zakat, inyungu n'ibipimo.",
+  "nav_costs": "Ibiciro by'ubuzima",
+  "costs_title": "Igiciro cy'ubuzima muri {country}: ibiciro bya lisansi, amashanyarazi na Big Mac",
+  "costs_desc": "Ibiciro biheruka bya lisansi, igiciro cy'amashanyarazi yo mu rugo n'igiciro cya Big Mac muri {country}, muri {cur}, hamwe n'inkomoko.",
+  "fuel_h": "Ibiciro bya lisansi",
+  "petrol95": "Esansi (octane 95)",
+  "diesel": "Mazutu (Dizeli)",
+  "lpg": "LPG (gaze y'imodoka)",
+  "per_litre": "kuri litiro",
+  "elec_h": "Amashanyarazi yo mu rugo",
+  "elec_note": "Igiciro rusange cy'amashanyarazi yo mu rugo kuri kWh harimo imisoro yose",
+  "per_kwh": "kuri kWh",
+  "bigmac_h": "Igiciro cya Big Mac",
+  "bigmac_note": "Big Mac imwe muri {country}, uburyo bworoshye bwo kugereranya igiciro cy'ubuzima",
+  "costs_asof": "Amakuru nk'uko yari ari {date}",
+  "costs_source": "Inkomoko: {src}",
+  "costs_note": "Iyi mibare ihinduka buhoro, ivugururwa buri mezi make kandi yerekana gusa aho inkomoko yatangajwe ibaho.",
+  "u_sheet": "urupapuro",
+  "u_m3": "metero kubike",
+  "nav_coins": "Ibiceri n'ibipimo",
+  "coins_title": "Ibiceri bya zahabu n'ibipimo muri {country}: agaciro k'ibirimo bya zahabu",
+  "coins_desc": "Agaciro k'ibirimo bya zahabu by'ibiceri bikunzwe n'ibipimo bya zahabu by'iwacu muri {country}, muri {cur}, bishingiye ku giciro cya zahabu kizima.",
+  "coin_weight": "Uburemere",
+  "coin_fine": "Ubwiza",
+  "coin_pure": "Zahabu itunganye",
+  "coin_value": "Agaciro ka zahabu",
+  "coins_note": "Ibirimo bya zahabu gusa, ku giciro kizima cy'isoko. Ibiciro by'abacuruzi byongeraho inyongera, imirimo n'imisoro, bityo biba biri hejuru."
+ },
+ "assets": {
+  "gold": "Zahabu",
+  "silver": "Ifeza",
+  "platinum": "Platine",
+  "palladium": "Palladium",
+  "copper": "Umuringa",
+  "aluminum": "Aluminiyumu",
+  "nickel": "Nikeli",
+  "zinc": "Zinki",
+  "lead": "Isasu",
+  "tin": "Tini",
+  "cobalt": "Kobaliti",
+  "lithium": "Litiyumu",
+  "uranium": "Iraniyumu",
+  "iron-ore": "Ubutare bw'icyuma",
+  "steel": "Icyuma",
+  "wti-oil": "Peteroli WTI",
+  "brent-oil": "Peteroli Brent",
+  "natural-gas": "Gaze kamere",
+  "gasoline": "Esansi",
+  "heating-oil": "Lisansi yo gushyushya",
+  "wheat": "Ingano",
+  "corn": "Ibigori",
+  "soybeans": "Soya",
+  "rice": "Umuceri",
+  "sugar": "Isukari",
+  "coffee": "Ikawa",
+  "cocoa": "Kakao",
+  "cotton": "Ipamba",
+  "bitcoin": "Bitcoin",
+  "ethereum": "Ethereum",
+  "bnb": "BNB",
+  "xrp": "XRP",
+  "solana": "Solana",
+  "cardano": "Cardano",
+  "dogecoin": "Dogecoin",
+  "tron": "TRON",
+  "polkadot": "Polkadot",
+  "chainlink": "Chainlink",
+  "litecoin": "Litecoin",
+  "avalanche": "Avalanche",
+  "sp500": "S&P 500",
+  "nasdaq": "Nasdaq Composite",
+  "dow-jones": "Dow Jones",
+  "ftse-100": "FTSE 100",
+  "dax": "DAX",
+  "cac-40": "CAC 40",
+  "nikkei-225": "Nikkei 225",
+  "hang-seng": "Hang Seng",
+  "shanghai": "Shanghai Composite",
+  "nifty-50": "Nifty 50",
+  "sensex": "Sensex",
+  "egx30": "EGX 30",
+  "tasi": "Tadawul All Share (TASI)",
+  "bist-100": "BIST 100",
+  "bovespa": "Bovespa",
+  "asx-200": "ASX 200",
+  "tsx": "S&P/TSX Composite",
+  "kospi": "KOSPI",
+  "euro-stoxx-50": "Euro Stoxx 50",
+  "soybean-oil": "Amavuta ya soya",
+  "soybean-meal": "Ifu ya soya",
+  "oats": "Avene",
+  "orange-juice": "Umutobe w'amacunga",
+  "live-cattle": "Inka nzima",
+  "feeder-cattle": "Inka zo kugaburira",
+  "lean-hogs": "Ingurube",
+  "milk": "Amata (Class III)",
+  "lumber": "Imbaho",
+  "coal": "Amakara (Newcastle)",
+  "tea": "Icyayi",
+  "palm-oil": "Amavuta ya palime",
+  "coconut-oil": "Amavuta ya kokonati",
+  "sunflower-oil": "Amavuta ya tournesol",
+  "rapeseed-oil": "Amavuta ya colza",
+  "rubber": "Kawucu kamere",
+  "urea": "Ifumbire ya uree",
+  "dap": "Ifumbire ya DAP",
+  "potash": "Potasi",
+  "phosphate-rock": "Urutare rwa fosifate",
+  "beef": "Inyama z'inka",
+  "chicken": "Inyama z'inkoko",
+  "banana": "Imineke",
+  "orange": "Amacunga",
+  "fish-meal": "Ifu y'amafi",
+  "plywood": "Plywood",
+  "sawnwood": "Imbaho zasaruye (Malayiziya)"
+ },
+ "kw": {
+  "price": "igiciro",
+  "today": "uyu munsi",
+  "live": "kizima",
+  "rate": "igipimo",
+  "per_gram": "kuri garama",
+  "ounce": "onse",
+  "bar": "ibice",
+  "used": "yakoreshejwe",
+  "karat": "karate",
+  "chart": "igishushanyo",
+  "convert": "guhindura",
+  "calculator": "ikibara",
+  "zakat": "zakat"
+ },
+ "legal": {
+  "about": [
+   "{site} yerekana ibiciro bizima bya zahabu, ifeza, ibindi byuma, ingufu, imyaka, imigabane, ibipimo by'imigabane, kripto n'amafaranga mu ifaranga ryawe bwite, ku bihugu byinshi no mu ndimi nyinshi.",
+   "Ibiciro bituruka ku masoko rusange y'amakuru y'isoko kandi bivugururwa buri minota mike. Ibiciro bimwe bivugururwa bivuye ku mpapuro rusange cyangwa n'intoki kandi byerekana inkomoko yabyo.",
+   "Ibigereranyo by'ibiciro byo kugurisha iwacu byongeraho imisoro isanzwe, imirimo n'inyongera z'abacuruzi ku giciro cy'isi, hamwe n'inkomoko n'itariki byerekanwa. Ni ibigereranyo, si ibiciro byemejwe.",
+   "Dutanga kandi ibibara by'agaciro ka zahabu, zakat, inyungu n'ibipimo, ihinduza ry'amafaranga n'imenyesha ry'ibiciro."
+  ],
+  "privacy": [
+   "Ntidusaba konti cyangwa amakuru bwite. Tubika gusa ururimi, igihugu n'insanganyamatsiko wahisemo muri mushakisha wawe.",
+   "Amatangazo, iyo akora, atangwa na Google AdSense, ishobora gukoresha cookies mu kwerekana amatagazo ajyanye nawe. Ushobora kuyagenzura mu igenamiterere ry'amatangazo ya Google yawe.",
+   "Imibare itagaragaza nyirabayazana y'amasura ishobora gukusanywa mu kunoza urubuga."
+  ],
+  "contact": [
+   "Ibibazo, ibikosorwa cyangwa ibisabwa by'ubufatanye: nyamuneka koresha aderesi yo kuvugana yatangajwe kuri uru rupapuro igihe urubuga ruzaba rukora.",
+   "Niba ubonye igiciro kitari cyo, tubwire igicuruzwa, igihugu n'aho wabonye agaciro nyako."
+  ],
+  "terms": [
+   "Ukoresha {site} wemera aya mabwiriza. Urubuga rutangwa ku makuru rusange.",
+   "Ibiciro, ibishushanyo n'ibigereranyo ni ibigereranyo, bishobora gutinda cyangwa kuba bitari byo, kandi ntibigomba gukoreshwa nk'ishingiro ryonyine ry'ubucuruzi cyangwa igura.",
+   "Ntushobora gukoporora amakuru ari menshi cyangwa kuyagurisha. Ku buryo bwikora koresha API yacu y'ubuntu kandi utange inkomoko y'urubuga.",
+   "Dushobora guhindura cyangwa guhagarika igice icyo ari cyo cyose cya serivisi igihe icyo ari cyo cyose kandi ntitwishingira ibura ryavuye mu kuyikoresha."
+  ],
+  "disclaimer": [
+   "{site} si umuhuza w'ubucuruzi, banki cyangwa umujyanama w'imari kandi ntabwo itanga inama y'ishoramari.",
+   "Ibigereranyo by'ibiciro byo kugurisha iwacu, inyongera z'ibice n'imibare yo gusubiza ni ibigereranyo byubatswe bivuye ku masoko rusange. Amaduka atandukana, buri gihe wemeze igiciro n'umugurisha.",
+   "Imikorere yashize ntabwo itanga igisubizo cy'ejo hazaza. Gushora mu byuma, imigabane na kripto birimo ingorane, harimo no gutakaza amafaranga yashowe."
+  ],
+  "cookies": [
+   "Dukoresha gusa ububiko bwa mushakisha bukenewe mu kwibuka ururimi, igihugu n'insanganyamatsiko byawe.",
+   "Amatangazo, iyo akora, atangwa na Google AdSense, ishobora gushyiraho cookies mu kwerekana amatagazo ajyanye nawe. Ushobora kuyagenzura mu igenamiterere ry'amatangazo ya Google yawe.",
+   "Abasura bo mu turere dusaba uruhushya bazabibazwa mbere y'uko cookies z'amatangazo zikoreshwa."
+  ],
+  "developers": [
+   "API yacu y'ibiciro ni ubuntu ku mishinga mito. Kora urufunguzo hepfo urwoherereze mu mutwe wa x-api-key.",
+   "Ingingo: /v1/overview ku biciro byose n'imikorere, /v1/chart/SYMBOL?days=365 ku mateka, /v1/rates ku bipimo by'amafaranga.",
+   "Urufunguzo rw'ubuntu ruremera ibisabwa 1,000 ku munsi. Ibisubizo bibikwa umunota umwe, nyamuneka ntuhamagare vuba kurusha ibyo.",
+   "Nyamuneka tanga inkomoko y'urubuga igihe werekana ibiciro byacu."
+  ]
+ },
+ "content": {
+  "gold": {
+   "about": "Zahabu ni icyuma cy'agaciro kanini gifitwe cyane kandi ni ububiko bw'agaciro gakondo. Igiciro cyayo kivugwa kuri onse ya troy ku isi yose no kuri garama cyangwa tola mu masoko menshi y'iwacu, imitako igurishwa ku karate kuva 10K kugeza 24K.",
+   "drivers": [
+    "Igipimo cy'inyungu n'idolari ry'Amerika",
+    "Ubwiyongere bw'ibiciro n'akajagari mu bukungu cyangwa politiki",
+    "Kugura kwa banki nkuru n'ikenewe ry'ishoramari"
+   ],
+   "uses": [
+    "Imitako n'impano",
+    "Ibice by'ishoramari n'ibiceri",
+    "Ibikoresho by'ikoranabuhanga n'iby'amenyo"
+   ]
+  },
+  "silver": {
+   "about": "Ifeza ni icyuma cy'agaciro kanini n'icyuma cy'inganda icyarimwe. Igiciro cyayo kivugwa kuri onse ya troy kandi igurishwa nk'ibice, ibiceri n'imitako mu bwiza nka 999, 925 na 800.",
+   "drivers": [
+    "Ikenewe ry'inganda rituruka ku byuma bifata izuba n'ikoranabuhanga",
+    "Igiciro cya zahabu n'idolari ry'Amerika",
+    "Ikenewe ry'ishoramari ku bice n'ibiceri"
+   ],
+   "uses": [
+    "Imitako n'ibikoresho by'ifeza",
+    "Ibikoresho bifata izuba n'ikoranabuhanga",
+    "Ibice by'ishoramari n'ibiceri"
+   ]
+  },
+  "platinum": {
+   "about": "Platine ni icyuma cy'agaciro kanini gikase, kiremereye kandi gishobora kuba gihenze kurusha zahabu ku buremere mu bihe byinshi. Igiciro cyayo kivugwa kuri onse ya troy.",
+   "drivers": [
+    "Ikenewe rituruka ku bikoresho bisukura imyotsi y'imodoka",
+    "Itangwa ry'ubucukuzi, cyane cyane Afurika y'Epfo n'Uburusiya",
+    "Ikenewe ry'ishoramari n'igiciro cya zahabu"
+   ],
+   "uses": [
+    "Ibisukura imyotsi y'imodoka",
+    "Imitako",
+    "Inganda z'imiti n'ikoranabuhanga rya hydrogène"
+   ]
+  },
+  "palladium": {
+   "about": "Palladium ni icyuma cy'agaciro kanini gikase gikoreshwa cyane mu bisukura imyotsi y'imodoka za esansi. Igiciro cyayo kivugwa kuri onse ya troy.",
+   "drivers": [
+    "Umusaruro w'imodoka n'amategeko y'ibyuka bihumanya",
+    "Itangwa ry'ubucukuzi rivuye Uburusiya n'Afurika y'Epfo",
+    "Gusimbuzwa na platine"
+   ],
+   "uses": [
+    "Ibisukura imyotsi y'imodoka",
+    "Ikoranabuhanga",
+    "Iby'amenyo n'imitako"
+   ]
+  },
+  "copper": {
+   "about": "Umuringa ni icyuma cy'inganda gipimwa. Igiciro cyacyo kivugwa kuri toni kandi kirebwa nk'ikimenyetso cy'ubuzima bw'ubukungu bw'isi.",
+   "drivers": [
+    "Ikenewe ry'ubwubatsi n'umusaruro, cyane cyane mu Bushinwa",
+    "Itangwa ry'ubucukuzi n'ububiko",
+    "Idolari ry'Amerika na politiki y'ubucuruzi"
+   ],
+   "uses": [
+    "Insinga z'amashanyarazi n'imirongo y'amashanyarazi",
+    "Ubwubatsi n'imiyoboro y'amazi",
+    "Imodoka z'amashanyarazi n'ingufu zisubirwamo"
+   ]
+  },
+  "aluminum": {
+   "about": "Aluminiyumu ni icyuma cyoroshye, gikoreshwa cyane, gikorwa kivuye muri bauxite hakoreshejwe amashanyarazi menshi. Igiciro cyacyo kivugwa kuri toni.",
+   "drivers": [
+    "Ikiguzi cy'ingufu zo gushonga",
+    "Ikenewe rituruka ku modoka, ibyo gupakira n'ubwubatsi",
+    "Umusaruro mu Bushinwa n'imisoro y'ubucuruzi"
+   ],
+   "uses": [
+    "Ibyo gupakira n'amacupa",
+    "Imodoka n'indege",
+    "Ubwubatsi"
+   ]
+  },
+  "nickel": {
+   "about": "Nikeli ni icyuma gikoreshwa mu gukora icyuma kidasaza n'amabuye y'amashanyarazi (batteries). Igiciro cyacyo kivugwa kuri toni ku Isoko ry'Ibyuma rya Londres.",
+   "drivers": [
+    "Ikenewe ry'icyuma kidasaza",
+    "Ikenewe ry'amabuye y'imodoka z'amashanyarazi",
+    "Itangwa rivuye muri Indoneziya na Filipine"
+   ],
+   "uses": [
+    "Icyuma kidasaza",
+    "Amabuye y'amashanyarazi",
+    "Ibivange by'ibyuma"
+   ]
+  },
+  "zinc": {
+   "about": "Zinki ikoreshwa cyane mu kurinda icyuma kwangirika (galvanisation). Igiciro cyacyo kivugwa kuri toni.",
+   "drivers": [
+    "Ikenewe ry'icyuma n'ubwubatsi",
+    "Itangwa ry'ubucukuzi n'umusaruro w'abashongi",
+    "Ibiciro by'ingufu mu Burayi n'Ubushinwa"
+   ],
+   "uses": [
+    "Kurinda icyuma",
+    "Umuringa w'umuhondo n'ibivange",
+    "Amabuye y'amashanyarazi"
+   ]
+  },
+  "lead": {
+   "about": "Isasu ni icyuma kiremereye gikoreshwa cyane mu mabuye y'imodoka. Igiciro cyacyo kivugwa kuri toni.",
+   "drivers": [
+    "Ikenewe ry'imodoka n'amabuye",
+    "Itangwa ry'ibyongerewe (recyclage)",
+    "Umusaruro w'ubucukuzi n'amategeko y'ibidukikije"
+   ],
+   "uses": [
+    "Amabuye y'imodoka",
+    "Kurinda imirasire",
+    "Insinga n'ibivange"
+   ]
+  },
+  "tin": {
+   "about": "Tini ni icyuma gikase gikoreshwa cyane nk'icyo gusudira mu ikoranabuhanga. Igiciro cyacyo kivugwa kuri toni.",
+   "drivers": [
+    "Ikenewe ry'ikoranabuhanga n'ibice bya elegitoroniki",
+    "Itangwa ry'ubucukuzi rivuye muri Indoneziya, Miyanimari na Peru",
+    "Ububiko n'amategeko y'ubucuruzi"
+   ],
+   "uses": [
+    "Gusudira ikoranabuhanga",
+    "Amacupa y'ibiribwa",
+    "Imiti"
+   ]
+  },
+  "cobalt": {
+   "about": "Kobaliti ni icyuma cy'amabuye y'amashanyarazi gicukurwa cyane muri Repubulika Iharanira Demokarasi ya Congo. Igiciro cyacyo kivugwa kuri toni.",
+   "drivers": [
+    "Ikenewe ry'imodoka z'amashanyarazi n'amabuye",
+    "Itangwa ry'ubucukuzi bwa Congo n'amategeko y'ibyoherezwa hanze",
+    "Impinduka mu miti y'amabuye"
+   ],
+   "uses": [
+    "Amabuye y'amashanyarazi",
+    "Ibivange bikomeye",
+    "Imanes"
+   ]
+  },
+  "lithium": {
+   "about": "Karubonate ya litiyumu ni ikintu nyamukuru mu mabuye y'amashanyarazi asubirwamo. Igiciro cyerekanwa ni icya karubonate yo mu rwego rw'amabuye mu Bushinwa, cyahinduwe mu madolari y'Amerika kuri toni.",
+   "drivers": [
+    "Kugurisha imodoka z'amashanyarazi",
+    "Itangwa rishya ry'ubucukuzi n'abasukuri",
+    "Politiki ya leta ku mabuye"
+   ],
+   "uses": [
+    "Amabuye y'imodoka z'amashanyarazi",
+    "Telefoni na mudasobwa ngendanwa",
+    "Ububiko bw'ingufu"
+   ]
+  },
+  "uranium": {
+   "about": "Iraniyumu ni lisansi y'ingomero za kirimbuzi. Igiciro cyacyo kivugwa mu madolari y'Amerika kuri pondo ya U3O8.",
+   "drivers": [
+    "Gusubukura ingomero za kirimbuzi n'ingomero nshya",
+    "Umusaruro w'ubucukuzi, cyane cyane Kazakhstan na Kanada",
+    "Ububiko bwa leta n'ibihano"
+   ],
+   "uses": [
+    "Amashanyarazi ya kirimbuzi",
+    "Ibiti by'ubuvuzi (isotopes)"
+   ]
+  },
+  "iron-ore": {
+   "about": "Ubutare bw'icyuma ni ikintu nyamukuru mu gukora icyuma. Igiciro cyerekanwa ni icya 62% y'ibirimo by'icyuma cyoherejwe mu Bushinwa, kuri toni.",
+   "drivers": [
+    "Umusaruro w'icyuma mu Bushinwa",
+    "Itangwa rivuye muri Ositaraliya na Berezile",
+    "Amafaranga akoreshwa mu mitungo n'ibikorwa remezo"
+   ],
+   "uses": [
+    "Gukora icyuma"
+   ]
+  },
+  "steel": {
+   "about": "Icyuma ni ikivange cy'ubutare gikoreshwa mu nganda hafi ya zose. Igiciro cyerekanwa ni icya fer à béton mu Bushinwa, cyahinduwe mu madolari y'Amerika kuri toni.",
+   "drivers": [
+    "Ikenewe ry'ubwubatsi",
+    "Ikiguzi cy'ubutare n'amakara ya coke",
+    "Imipaka leta ishyira ku musaruro"
+   ],
+   "uses": [
+    "Inyubako n'ibiraro",
+    "Imodoka n'imashini"
+   ]
+  },
+  "steel-hrc": {
+   "about": "Bobine y'icyuma ishyushye (HRC) ni igicuruzwa cy'icyuma kibambye gikoreshwa mu nganda. Igiciro cyerekanwa ni icyoherejwe mu burengerazuba bwo hagati bwa Amerika kuri toni.",
+   "drivers": [
+    "Ikenewe rya Amerika rituruka ku modoka n'ubwubatsi",
+    "Imisoro y'ibyatumijwe n'irushanwa",
+    "Ikiguzi cy'ibikoresho fatizo n'ingufu"
+   ],
+   "uses": [
+    "Imodoka n'ibikoresho byo mu rugo",
+    "Imiyoboro n'ubwubatsi"
+   ]
+  },
+  "lumber": {
+   "about": "Amasezerano y'imbaho akurikira igiciro cy'imbaho zoroshye zikoreshwa mu kubaka amazu, kivugwa kuri board feet 1,000.",
+   "drivers": [
+    "Gutangira kubaka amazu n'igipimo cy'inguzanyo z'amazu",
+    "Umusaruro w'inganda z'imbaho n'inkongi z'amashyamba",
+    "Imisoro y'ubucuruzi hagati ya Amerika na Kanada"
+   ],
+   "uses": [
+    "Kubaka amazu",
+    "Ibintebe n'iby gupakira"
+   ]
+  },
+  "wti-oil": {
+   "about": "WTI ni ikipimo cya Amerika cya peteroli, kivugwa kuri barire kandi cyoherezwa i Cushing, Oklahoma.",
+   "drivers": [
+    "Ibyemezo bya OPEC na Amerika ku musaruro",
+    "Gukura k'ubukungu bw'isi",
+    "Ububiko, politiki y'isi n'idolari ry'Amerika"
+   ],
+   "uses": [
+    "Esansi, mazutu na lisansi y'indege",
+    "Purasitike n'imiti"
+   ]
+  },
+  "brent-oil": {
+   "about": "Brent ni ikipimo cy'isi cya peteroli, kivugwa kuri barire, kandi giha ibiciro bya peteroli nyinshi icuruzwa hanze ya Amerika.",
+   "drivers": [
+    "Ibyemezo by'umusaruro bya OPEC+",
+    "Ikenewe ry'isi, cyane cyane Ubushinwa n'Ubuhinde",
+    "Amakimbirane n'ibihano mu turere dutanga peteroli"
+   ],
+   "uses": [
+    "Esansi, mazutu na lisansi y'indege",
+    "Purasitike n'imiti"
+   ]
+  },
+  "natural-gas": {
+   "about": "Gaze kamere ivugwa hano nk'igiciro cya Henry Hub cya Amerika kuri MMBtu. Ikoreshwa mu gushyushya, kubyara amashanyarazi no mu nganda.",
+   "drivers": [
+    "Ikirere n'ikenewe ryo gushyushya",
+    "Urwego rw'ububiko n'umusaruro",
+    "Ibyoherezwa hanze bya gaze yashongeshejwe (LNG)"
+   ],
+   "uses": [
+    "Kubyara amashanyarazi",
+    "Gushyushya mu rugo no guteka",
+    "Ifumbire n'imiti"
+   ]
+  },
+  "gasoline": {
+   "about": "Amasezerano ya esansi akurikira ibiciro bya esansi byinshi mu madolari y'Amerika kuri galo.",
+   "drivers": [
+    "Igiciro cya peteroli",
+    "Umusaruro w'inganda zisukura n'igihe cyo gutwara imodoka",
+    "Ububiko n'amategeko"
+   ],
+   "uses": [
+    "Lisansi y'imodoka"
+   ]
+  },
+  "heating-oil": {
+   "about": "Amasezerano ya lisansi yo gushyushya akurikira mazutu na lisansi yo gushyushya byinshi mu madolari y'Amerika kuri galo.",
+   "drivers": [
+    "Igiciro cya peteroli",
+    "Ikirere cy'ubukonje",
+    "Ikenewe rya mazutu rituruka ku makamyoni n'inganda"
+   ],
+   "uses": [
+    "Gushyushya mu rugo",
+    "Lisansi ya mazutu"
+   ]
+  },
+  "wheat": {
+   "about": "Ingano ni kimwe mu biribwa by'ibanze by'isi. Igiciro kivugwa kuri bushel ku isoko rya Chicago.",
+   "drivers": [
+    "Ikirere mu turere dukura ingano cyane",
+    "Ibyoherezwa hanze bivuye Uburusiya, Ukraine, Amerika na EU",
+    "Ububiko, ibiciro by'ingufu n'idolari ry'Amerika"
+   ],
+   "uses": [
+    "Umugati, pasta n'ifu",
+    "Ibiryo by'amatungo"
+   ]
+  },
+  "corn": {
+   "about": "Ibigori ni igiribwa n'ibiryo by'amatungo by'ingenzi kandi ni inkomoko ya ethanol. Igiciro kivugwa kuri bushel ku isoko rya Chicago.",
+   "drivers": [
+    "Isarura rya Amerika na Berezile",
+    "Ikenewe rya ethanol n'ibiryo by'amatungo",
+    "Ikirere n'ibyoherezwa hanze"
+   ],
+   "uses": [
+    "Ibiryo by'amatungo",
+    "Lisansi ya ethanol",
+    "Ibiribwa n'amazi y'uburyohe"
+   ]
+  },
+  "soybeans": {
+   "about": "Soya ihindurwamo amavuta n'ifu. Igiciro kivugwa kuri bushel ku isoko rya Chicago.",
+   "drivers": [
+    "Imyaka ya Amerika, Berezile na Argentine",
+    "Ikenewe ry'ibyatumijwe mu Bushinwa",
+    "Politiki ya lisansi y'ibinyabuzima"
+   ],
+   "uses": [
+    "Amavuta yo guteka",
+    "Ibiryo by'amatungo",
+    "Biodiesel"
+   ]
+  },
+  "rice": {
+   "about": "Umuceri ukabije ni igiribwa cy'ibanze ku bantu miliyari. Igiciro kivugwa kuri hundredweight ku isoko rya Chicago.",
+   "drivers": [
+    "Imvura y'igihe n'ibihe by'isarura muri Aziya",
+    "Amategeko y'ibyoherezwa hanze y'Ubuhinde, Tayilandi na Vietnam",
+    "Ububiko n'ibiciro by'ibiribwa"
+   ],
+   "uses": [
+    "Ibiribwa"
+   ]
+  },
+  "sugar": {
+   "about": "Amasezerano y'isukari idasukuye akurikira igiciro cy'isi cy'isukari, kivugwa mu madolari y'Amerika kuri pondo.",
+   "drivers": [
+    "Isarura ry'ibisheke rya Berezile n'Ubuhinde",
+    "Ikenewe rya ethanol muri Berezile",
+    "Ikirere n'amafaranga"
+   ],
+   "uses": [
+    "Ibiribwa n'ibinyobwa",
+    "Ethanol"
+   ]
+  },
+  "coffee": {
+   "about": "Amasezerano y'ikawa ya Arabica akurikira igiciro cy'isi cy'ibishyimbo by'ikawa, kivugwa mu madolari y'Amerika kuri pondo.",
+   "drivers": [
+    "Ikirere muri Berezile na Colombie",
+    "Ububiko n'ibyoherezwa hanze",
+    "Amafaranga n'ikenewe"
+   ],
+   "uses": [
+    "Ibinyobwa by'ikawa"
+   ]
+  },
+  "cocoa": {
+   "about": "Amasezerano ya kakao akurikira igiciro cy'ibishyimbo bya kakao, kivugwa mu madolari y'Amerika kuri toni.",
+   "drivers": [
+    "Isarura muri Côte d'Ivoire na Ghana",
+    "Indwara n'ikirere",
+    "Ikenewe rya shokola"
+   ],
+   "uses": [
+    "Shokola n'ibintu biryohereye",
+    "Ibyo kwisiga"
+   ]
+  },
+  "cotton": {
+   "about": "Amasezerano y'ipamba akurikira igiciro cy'isi cy'ipamba idasukuye, kivugwa mu madolari y'Amerika kuri pondo.",
+   "drivers": [
+    "Ikirere muri Amerika, Ubuhinde n'Ubushinwa",
+    "Ikenewe ry'imyenda",
+    "Ibiciro bya peteroli n'amafaranga"
+   ],
+   "uses": [
+    "Imyambaro n'imyenda"
+   ]
+  },
+  "bitcoin": {
+   "about": "Bitcoin ni ifaranga rya kripto rya mbere kandi rinini. Icuruzwa ku masoko amasaha yose kandi itangwa ryayo rugarukira ku biceri miliyoni 21.",
+   "drivers": [
+    "Ikenewe ry'abashoramari n'urujya n'uruza rwa ETF",
+    "Igipimo cy'inyungu n'ubushake bwo gufata ibyago",
+    "Amategeko n'amakuru"
+   ]
+  },
+  "ethereum": {
+   "about": "Ethereum ni blockchain y'amasezerano y'ikoranabuhanga na porogaramu, kandi ifaranga ryayo, ether, ni ifaranga rya kripto rya kabiri mu bunini.",
+   "drivers": [
+    "Ikoreshwa rya porogaramu za Ethereum",
+    "Kuvugurura umuyoboro n'ibiciro byayo",
+    "Imyumvire y'isoko"
+   ]
+  },
+  "bnb": {
+   "about": "BNB ni ifaranga rya BNB Chain n'uruganda rw'isoko rya Binance.",
+   "drivers": [
+    "Ibikorwa by'isoko n'ibiciro byabyo",
+    "Gutwika ibiceri",
+    "Amategeko"
+   ]
+  },
+  "xrp": {
+   "about": "XRP ni ifaranga rya kripto rikoreshwa mu kwishyura mpuzamahanga byihuse kuri XRP Ledger.",
+   "drivers": [
+    "Amakuru y'urukiko n'amategeko",
+    "Ubufatanye na banki n'abakora iby'iyishyurwa",
+    "Imyumvire y'isoko"
+   ]
+  },
+  "solana": {
+   "about": "Solana ni blockchain yihuta ya porogaramu n'iyishyurwa, kandi SOL ni ifaranga ryayo.",
+   "drivers": [
+    "Ibikorwa bya porogaramu n'ibiceri",
+    "Kwizerwa k'umuyoboro",
+    "Imyumvire y'isoko"
+   ]
+  },
+  "cardano": {
+   "about": "Cardano ni blockchain ya proof-of-stake, kandi ADA ni ifaranga ryayo.",
+   "drivers": [
+    "Iterambere ry'iterambere ryayo",
+    "Staking",
+    "Imyumvire y'isoko"
+   ]
+  },
+  "dogecoin": {
+   "about": "Dogecoin yatangiye ari ifaranga ry'urwenya maze iba imwe mu mafaranga ya kripto acuruzwa cyane.",
+   "drivers": [
+    "Kwitabwaho ku mbuga nkoranyambaga",
+    "Imyumvire y'isoko",
+    "Kwemerwa mu iyishyurwa"
+   ]
+  },
+  "tron": {
+   "about": "TRON ni blockchain ikoreshwa cyane mu kohereza amafaranga ahagaze (stablecoins), kandi TRX ni ifaranga ryayo.",
+   "drivers": [
+    "Ibikorwa byo kohereza stablecoins",
+    "Ibiciro by'umuyoboro",
+    "Imyumvire y'isoko"
+   ]
+  },
+  "polkadot": {
+   "about": "Polkadot ihuza blockchains nyinshi, kandi DOT ni ifaranga ryayo.",
+   "drivers": [
+    "Iterambere ry'umuyoboro",
+    "Staking",
+    "Imyumvire y'isoko"
+   ]
+  },
+  "chainlink": {
+   "about": "Chainlink itanga amakuru y'isi nyabyo kuri blockchains, kandi LINK ni ifaranga ryayo.",
+   "drivers": [
+    "Ikoreshwa na porogaramu zindi",
+    "Ubufatanye",
+    "Imyumvire y'isoko"
+   ]
+  },
+  "litecoin": {
+   "about": "Litecoin ni imwe mu mafaranga ya kripto ya kera, yakozwe kugira ngo iyishyurwa ryihute kurusha Bitcoin.",
+   "drivers": [
+    "Igiciro cya Bitcoin",
+    "Kwemerwa mu iyishyurwa",
+    "Imyumvire y'isoko"
+   ]
+  },
+  "avalanche": {
+   "about": "Avalanche ni urubuga rwa blockchain rwihuta, kandi AVAX ni ifaranga ryayo.",
+   "drivers": [
+    "Ibikorwa bya porogaramu",
+    "Kuvugurura umuyoboro",
+    "Imyumvire y'isoko"
+   ]
+  },
+  "sp500": {
+   "about": "S&P 500 ikurikira amakampani 500 manini ya Amerika kandi ni igipimo nyamukuru cy'isoko ry'imigabane rya Amerika.",
+   "drivers": [
+    "Inyungu z'amakampani",
+    "Igipimo cy'inyungu n'ubwiyongere bw'ibiciro",
+    "Amakuru y'ubukungu na politiki"
+   ]
+  },
+  "nasdaq": {
+   "about": "Nasdaq Composite ikurikira ibihumbi by'imigabane biri kuri Nasdaq, ifite uburemere bukomeye mu makampani y'ikoranabuhanga.",
+   "drivers": [
+    "Inyungu z'amakampani",
+    "Igipimo cy'inyungu n'ubwiyongere bw'ibiciro",
+    "Amakuru y'ubukungu na politiki"
+   ]
+  },
+  "dow-jones": {
+   "about": "Dow Jones Industrial Average ikurikira amakampani 30 manini ya Amerika.",
+   "drivers": [
+    "Inyungu z'amakampani",
+    "Igipimo cy'inyungu n'ubwiyongere bw'ibiciro",
+    "Amakuru y'ubukungu na politiki"
+   ]
+  },
+  "ftse-100": {
+   "about": "FTSE 100 ikurikira amakampani 100 manini yanditse i Londres.",
+   "drivers": [
+    "Inyungu z'amakampani",
+    "Igipimo cy'inyungu n'ubwiyongere bw'ibiciro",
+    "Amakuru y'ubukungu na politiki"
+   ]
+  },
+  "dax": {
+   "about": "DAX ikurikira amakampani 40 manini y'Abadage yanditse i Francfort.",
+   "drivers": [
+    "Inyungu z'amakampani",
+    "Igipimo cy'inyungu n'ubwiyongere bw'ibiciro",
+    "Amakuru y'ubukungu na politiki"
+   ]
+  },
+  "cac-40": {
+   "about": "CAC 40 ikurikira amakampani 40 manini yanditse i Paris.",
+   "drivers": [
+    "Inyungu z'amakampani",
+    "Igipimo cy'inyungu n'ubwiyongere bw'ibiciro",
+    "Amakuru y'ubukungu na politiki"
+   ]
+  },
+  "nikkei-225": {
+   "about": "Nikkei 225 ikurikira amakampani 225 manini yanditse i Tokyo.",
+   "drivers": [
+    "Inyungu z'amakampani",
+    "Igipimo cy'inyungu n'ubwiyongere bw'ibiciro",
+    "Amakuru y'ubukungu na politiki"
+   ]
+  },
+  "hang-seng": {
+   "about": "Hang Seng Index ikurikira amakampani manini yanditse i Hong Kong.",
+   "drivers": [
+    "Inyungu z'amakampani",
+    "Igipimo cy'inyungu n'ubwiyongere bw'ibiciro",
+    "Amakuru y'ubukungu na politiki"
+   ]
+  },
+  "shanghai": {
+   "about": "Shanghai Composite ikurikira imigabane yose yanditse ku Isoko ry'Imigabane rya Shanghai.",
+   "drivers": [
+    "Inyungu z'amakampani",
+    "Igipimo cy'inyungu n'ubwiyongere bw'ibiciro",
+    "Amakuru y'ubukungu na politiki"
+   ]
+  },
+  "nifty-50": {
+   "about": "Nifty 50 ikurikira amakampani 50 manini ku Isoko ry'Imigabane ry'Ubuhinde.",
+   "drivers": [
+    "Inyungu z'amakampani",
+    "Igipimo cy'inyungu n'ubwiyongere bw'ibiciro",
+    "Amakuru y'ubukungu na politiki"
+   ]
+  },
+  "sensex": {
+   "about": "Sensex ikurikira amakampani 30 manini ku Isoko ry'Imigabane rya Bombay.",
+   "drivers": [
+    "Inyungu z'amakampani",
+    "Igipimo cy'inyungu n'ubwiyongere bw'ibiciro",
+    "Amakuru y'ubukungu na politiki"
+   ]
+  },
+  "egx30": {
+   "about": "EGX 30 ikurikira amakampani 30 akora cyane ku Isoko ry'Imigabane rya Misiri.",
+   "drivers": [
+    "Inyungu z'amakampani",
+    "Igipimo cy'inyungu n'ubwiyongere bw'ibiciro",
+    "Amakuru y'ubukungu na politiki"
+   ]
+  },
+  "tasi": {
+   "about": "Tadawul All Share Index ikurikira amakampani yose yanditse ku isoko ry'imigabane rya Arabiya Sawudite.",
+   "drivers": [
+    "Inyungu z'amakampani",
+    "Igipimo cy'inyungu n'ubwiyongere bw'ibiciro",
+    "Amakuru y'ubukungu na politiki"
+   ]
+  },
+  "bist-100": {
+   "about": "BIST 100 ikurikira amakampani 100 manini kuri Borsa Istanbul.",
+   "drivers": [
+    "Inyungu z'amakampani",
+    "Igipimo cy'inyungu n'ubwiyongere bw'ibiciro",
+    "Amakuru y'ubukungu na politiki"
+   ]
+  },
+  "bovespa": {
+   "about": "Bovespa ikurikira amakampani nyamukuru ku isoko rya B3 rya Berezile.",
+   "drivers": [
+    "Inyungu z'amakampani",
+    "Igipimo cy'inyungu n'ubwiyongere bw'ibiciro",
+    "Amakuru y'ubukungu na politiki"
+   ]
+  },
+  "asx-200": {
+   "about": "ASX 200 ikurikira amakampani 200 manini ku isoko rya Ositaraliya.",
+   "drivers": [
+    "Inyungu z'amakampani",
+    "Igipimo cy'inyungu n'ubwiyongere bw'ibiciro",
+    "Amakuru y'ubukungu na politiki"
+   ]
+  },
+  "tsx": {
+   "about": "S&P/TSX Composite ikurikira amakampani nyamukuru ku Isoko ry'Imigabane rya Toronto.",
+   "drivers": [
+    "Inyungu z'amakampani",
+    "Igipimo cy'inyungu n'ubwiyongere bw'ibiciro",
+    "Amakuru y'ubukungu na politiki"
+   ]
+  },
+  "kospi": {
+   "about": "KOSPI ikurikira imigabane isanzwe yose ku Isoko rya Koreya.",
+   "drivers": [
+    "Inyungu z'amakampani",
+    "Igipimo cy'inyungu n'ubwiyongere bw'ibiciro",
+    "Amakuru y'ubukungu na politiki"
+   ]
+  },
+  "euro-stoxx-50": {
+   "about": "Euro Stoxx 50 ikurikira amakampani 50 manini yo mu karere ka euro.",
+   "drivers": [
+    "Inyungu z'amakampani",
+    "Igipimo cy'inyungu n'ubwiyongere bw'ibiciro",
+    "Amakuru y'ubukungu na politiki"
+   ]
+  }
+ }
+}
