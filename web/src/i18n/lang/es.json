@@ -82,14 +82,14 @@
   "bars_title": "Lingotes y monedas de {a}: precio de compra y venta en {cur}",
   "bar_size": "Tamaño",
   "bar_buy": "Comprar al distribuidor",
-  "bar_sell": "Vender de vuelta",
+  "bar_sell": "Recompra",
   "bar_prem": "Prima sobre el spot",
   "bars_note": "Precios típicos de distribuidor basados en el precio global más la prima habitual. Los precios reales varían según la tienda y el día.",
   "used_title": "{a} usado y chatarra: precio de recompra por gramo en {cur}",
   "used_note": "La joyería usada suele recomprarse por debajo del precio nuevo. Son estimaciones típicas.",
   "used_col": "Recompra por gramo",
   "rates_title": "Tipos de cambio frente a {cur}",
-  "rates_sub": "Tipos de mercado medio, actualizados cada hora",
+  "rates_sub": "Tipos de cambio medios del mercado, actualizados cada hora",
   "rates_desc": "Tipos de cambio en vivo de las principales monedas del mundo frente a {cur}, con conversor de divisas.",
   "rates_page_title": "Tipos de cambio y conversor de divisas en {country}",
   "conv_title": "Conversor de divisas",
@@ -110,7 +110,7 @@
   "zakat_nisab_silver": "Nisab de plata (595 gramos)",
   "zakat_gold_g": "Tu oro, en gramos (equivalente a 24K)",
   "zakat_silver_g": "Tu plata, en gramos",
-  "zakat_due": "Zakat a pagar (2.5%)",
+  "zakat_due": "Zakat a pagar (2,5%)",
   "zakat_note": "El zakat se debe sobre la riqueza retenida durante un año lunar por encima del nisab. Es una guía; consulta a un erudito sobre tu caso.",
   "zakat_below": "Por debajo del nisab: no se debe zakat sobre esta cantidad.",
   "related_title": "Búsquedas populares",
@@ -121,7 +121,7 @@
   "cat_stock": "Acciones",
   "cat_forex": "Pares de divisas",
   "cat_construction": "Materiales de construcción",
-  "perf_title": "Rentabilidad",
+  "perf_title": "Rendimiento",
   "p_7d": "1 semana",
   "p_30d": "1 mes",
   "p_90d": "3 meses",
@@ -142,9 +142,9 @@
   "about_commodity": "{a} es una materia prima que se negocia. Su precio sigue a la oferta, la demanda, el clima, las divisas y la actualidad. La página muestra el último precio, la variación en distintos periodos y el precio en otras monedas.",
   "about_index": "{a} mide cómo evoluciona una cesta de acciones. Su valor se expresa en puntos y se mueve con los precios de las acciones de sus empresas.",
   "tail_list_title": "Acciones, criptomonedas, pares de divisas y más materias primas",
-  "tail_list_desc": "Precios en vivo de acciones globales, más criptomonedas, pares de divisas y materias primas adicionales, con gráficos y rentabilidad.",
+  "tail_list_desc": "Precios en vivo de acciones globales, más criptomonedas, pares de divisas y materias primas adicionales, con gráficos y rendimiento.",
   "tail_title": "Precio de {a} hoy | valor en vivo y gráfico",
-  "tail_desc": "Precio en vivo de {a} con gráfico y rentabilidad de 1 semana, 1 mes, 1 año y más. Se actualiza cada pocos minutos.",
+  "tail_desc": "Precio en vivo de {a} con gráfico y rendimiento de 1 semana, 1 mes, 1 año y más. Se actualiza cada pocos minutos.",
   "nav_dev": "Desarrolladores",
   "nav_compare": "Comparar",
   "terms": "Condiciones de uso",
@@ -220,7 +220,7 @@
   "coin_fine": "Pureza",
   "coin_pure": "Oro puro",
   "coin_value": "Valor del oro",
-  "coins_note": "Solo contenido de oro, al precio spot en tiempo real. Los precios de los distribuidores incluyen primas, cargos de fabricación e impuestos, por lo que son más altos."
+  "coins_note": "Solo contenido de oro, al precio spot en tiempo real. Los precios de los distribuidores incluyen primas, hechura e impuestos, por lo que son más altos."
  },
  "assets": {
   "gold": "Oro",
@@ -242,7 +242,7 @@
   "brent-oil": "Petróleo crudo Brent",
   "natural-gas": "Gas natural",
   "gasoline": "Gasolina",
-  "heating-oil": "Aceite de calefacción",
+  "heating-oil": "Gasóleo de calefacción",
   "wheat": "Trigo",
   "corn": "Maíz",
   "soybeans": "Soja",
@@ -288,8 +288,8 @@
   "orange-juice": "Jugo de naranja",
   "live-cattle": "Ganado vivo",
   "feeder-cattle": "Ganado de engorda",
-  "lean-hogs": "Cerdos vivos",
-  "milk": "Leche (Class III)",
+  "lean-hogs": "Cerdos magros",
+  "milk": "Leche (Clase III)",
   "lumber": "Madera aserrada",
   "coal": "Carbón (Newcastle)",
   "tea": "Té",
@@ -328,7 +328,7 @@
  "legal": {
   "about": [
    "{site} muestra precios en vivo del oro, la plata, otros metales, el petróleo, el gas, las materias primas agrícolas, los índices bursátiles y las criptomonedas en tu propia moneda, para muchos países e idiomas.",
-   "Los precios proceden de fuentes públicas de datos de mercado y se actualizan cada pocos minutos. Algunos precios se actualizan manualmente y muestran la hora de su última actualización.",
+   "Los precios proceden de fuentes públicas de datos de mercado y se actualizan cada pocos minutos. Algunos precios se actualizan desde páginas públicas o a mano y muestran su fuente.",
    "Las estimaciones minoristas locales añaden al precio global los impuestos, la hechura y los márgenes habituales de los distribuidores. Son estimaciones, no cotizaciones.",
    "También ofrecemos calculadoras de valor del oro, zakat, beneficios y unidades, un conversor de divisas y alertas de precio."
   ],
@@ -359,7 +359,7 @@
   ],
   "developers": [
    "Nuestra API de precios es gratuita para proyectos pequeños. Crea una clave abajo y envíala en la cabecera x-api-key.",
-   "Endpoints: /v1/overview para todos los precios y rentabilidades, /v1/chart/SYMBOL?days=365 para el historial, /v1/rates para los tipos de cambio.",
+   "Endpoints: /v1/overview para todos los precios y rendimientos, /v1/chart/SYMBOL?days=365 para el historial, /v1/rates para los tipos de cambio.",
    "Las claves gratuitas permiten 1.000 peticiones al día. Las respuestas se guardan en caché durante un minuto; no hagas llamadas más rápido que eso.",
    "Cita el sitio cuando muestres nuestros precios."
   ]
@@ -545,7 +545,7 @@
    ]
   },
   "steel": {
-   "about": "El acero es una aleación de hierro que se usa en casi todas las industrias. El precio mostrado corresponde al vergalón de acero en China, convertido a dólares estadounidenses por tonelada métrica.",
+   "about": "El acero es una aleación de hierro que se usa en casi todas las industrias. El precio mostrado corresponde a la varilla corrugada de acero en China, convertido a dólares estadounidenses por tonelada métrica.",
    "drivers": [
     "Demanda de construcción",
     "Costes del mineral de hierro y del carbón de coque",
@@ -629,7 +629,7 @@
    ]
   },
   "heating-oil": {
-   "about": "Los futuros de fueloil de calefacción siguen los precios mayoristas del gasóleo y del combustible de calefacción en dólares estadounidenses por galón.",
+   "about": "Los futuros de gasóleo de calefacción siguen los precios mayoristas del gasóleo y del combustible de calefacción en dólares estadounidenses por galón.",
    "drivers": [
     "Precio del crudo",
     "Clima invernal",
