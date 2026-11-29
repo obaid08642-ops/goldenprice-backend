@@ -1396,4 +1396,26 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: "internal error" });
 });
 
+// ---------- embeddable price widget ----------
+// A third-party site adds:
+//   <div data-gp-widget="GOLD"></div><script async src="https://<this-backend>/widget.js"></script>
+// and gets a live, self-contained price card (iframe) with a link back to the site.
+app.get("/widget.js", (req, res) => {
+  res.type("application/javascript").set("Cache-Control", "public, max-age=3600").send(
+    `(function(){var me=document.currentScript;var base=me?new URL(me.src).origin:location.origin;document.querySelectorAll("[data-gp-widget]").forEach(function(el){var sym=(el.getAttribute("data-gp-widget")||"GOLD").toUpperCase();var f=document.createElement("iframe");f.src=base+"/embed/"+encodeURIComponent(sym);f.width="300";f.height="118";f.style.border="0";f.style.borderRadius="12px";f.loading="lazy";f.title=sym+" price";el.appendChild(f);});})();`);
+});
+app.get("/embed/:symbol", (req, res) => {
+  const sym = String(req.params.symbol || "").toUpperCase();
+  const meta = BY_SYM[sym];
+  const v = get(sym);
+  if (!meta || !v) return res.status(404).type("html").send("<!doctype html><title>Not found</title><p>Unknown symbol.</p>");
+  const hist = (cache.history && cache.history[sym]) || [];
+  const prev = hist.length > 1 ? hist[hist.length - 2].value : null;
+  const chg = prev ? ((v.price - prev) / prev) * 100 : null;
+  const perGram = meta.kind === "precious" ? `<div class="sub">$${(v.price / 31.1035).toFixed(2)} / gram</div>` : "";
+  const site = process.env.SITE_URL || "#";
+  const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  res.type("html").set("Cache-Control", "public, max-age=300").send(`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(meta.name)} price</title><style>body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f1420;color:#eef2f7} .w{padding:12px 14px} .k{font-size:12px;opacity:.75;letter-spacing:.04em;text-transform:uppercase} .p{font-size:28px;font-weight:700;margin:2px 0} .p small{font-size:13px;font-weight:500;opacity:.7} .up{color:#3fb97f}.dn{color:#e5604f} .sub{font-size:12px;opacity:.8} a{color:#8ab4ff;text-decoration:none;font-size:11px}</style></head><body><div class="w"><div class="k">${esc(meta.name)} \u00b7 USD</div><div class="p">$${Number(v.price).toLocaleString("en-US", { maximumFractionDigits: 2 })}${chg != null ? ` <small class="${chg >= 0 ? "up" : "dn"}">${chg >= 0 ? "\u25b2" : "\u25bc"} ${Math.abs(chg).toFixed(2)}%</small>` : ""}</div>${perGram}<a href="${esc(site)}" target="_blank" rel="noopener">Powered by Radar Price</a></div></body></html>`);
+});
+
 app.listen(PORT, () => console.log(`Backend running on :${PORT}`));
