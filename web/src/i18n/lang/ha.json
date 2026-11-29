@@ -8,7 +8,7 @@
   "u_ounce": "auns",
   "u_kilo": "kilo",
   "u_tola": "tola",
-  "u_ton": "tan na mita",
+  "u_ton": "tan",
   "u_barrel": "ganga",
   "u_mmbtu": "MMBtu",
   "u_gallon": "galan",
@@ -17,7 +17,7 @@
   "u_cwt": "hundredweight",
   "u_coin": "tsabar kuɗi",
   "u_point": "maki",
-  "global_vs_local": "Farashin duniya da na gida",
+  "global_vs_local": "Farashin duniya idan aka kwatanta da na gida",
   "global_price": "Farashin duniya",
   "local_estimate": "Ƙimar gida",
   "est_retail": "Ƙimar farashin dillali tare da kuɗin aiki",
@@ -64,7 +64,7 @@
   "q3": "Sau nawa ake sabunta farashin?",
   "a3": "Ana sabunta farashin kasuwa kai tsaye kowane 'yan mintoci. Farashin da ba shi da tushen kai tsaye ana sabunta shi da hannu kuma yana nuna lokacin sabuntawa na ƙarshe.",
   "title": "Farashin {a} a {country} yau | kowace {u} a {cur}",
-  "desc": "Farashin {a} kai tsaye a {country} a {cur}: kowace gram, auns da kilo, taswirar farashi da farashin duniya da na gida. Ana sabunta kowane 'yan mintoci.",
+  "desc": "Farashin {a} kai tsaye a {country} a {cur}: kowace gram, auns da kilo, taswirar farashi da farashin duniya idan aka kwatanta da na gida. Ana sabunta kowane 'yan mintoci.",
   "title_idx": "Fihirisar {a} yau | ƙima kai tsaye da taswira",
   "desc_idx": "Ƙimar fihirisar {a} kai tsaye, canjin yau da taswirar farashi. Ana sabunta kowane 'yan mintoci.",
   "history_note": "An gina tarihi daga farashin rufewa na yau da kullum.",
@@ -82,7 +82,7 @@
   "bars_title": "Tungar {a} da tsabar kuɗi: farashin saya da sayarwa a {cur}",
   "bar_size": "Girma",
   "bar_buy": "Saya daga ɗan kasuwa",
-  "bar_sell": "Sake sayarwa",
+  "bar_sell": "Sayarwa ga ɗan kasuwa",
   "bar_prem": "Ƙari a kan farashin kasuwa",
   "bars_note": "Farashin ɗan kasuwa na yau da kullum bisa farashin duniya da ƙarin da aka saba. Farashi na gaske yana bambanta bisa shago da rana.",
   "used_title": "{a} da aka yi amfani da shi da tarkace: farashin sake saye kowace gram a {cur}",
@@ -116,7 +116,7 @@
   "related_title": "Neman da aka fi yi",
   "retail_basis": "Bisa tushen gida guda {n}, an duba {d}.",
   "u_share": "hannun jari",
-  "u_rate": "farashi",
+  "u_rate": "ƙima",
   "u_mbf": "ƙafafun katako 1,000",
   "cat_stock": "Hannayen jari",
   "cat_forex": "Ma'auratan kuɗi",
@@ -168,7 +168,7 @@
   "contact_ok": "Na gode. An aiko saƙonka.",
   "contact_err": "Ba a iya aiko saƙon ba. Ka sake gwadawa daga baya.",
   "dev_title": "API na farashi kyauta",
-  "dev_desc": "Yi amfani da farashinmu a manhajarka ko shafinka. Makullan kyauta sun iyakance ga buƙatun 1,000 a rana. Ka ambaci shafin.",
+  "dev_desc": "Yi amfani da farashinmu a manhajarka ko shafinka. Makullan kyauta suna ba da damar buƙatun 50 a wata. Ka ambaci shafin.",
   "dev_endpoints": "Hanyoyin shiga",
   "dev_request": "Sami makullin API kyauta",
   "dev_email": "Imel ɗinka",
@@ -189,7 +189,7 @@
   "roi_amount": "Yawa",
   "roi_now": "Farashin yanzu",
   "roi_profit": "Riba ko asara",
-  "roi_pct": "Komawa",
+  "roi_pct": "Yawan riba",
   "units_title": "Na'urar juya ma'auni",
   "units_value": "Ƙima",
   "units_from": "Daga",
@@ -208,7 +208,7 @@
   "per_kwh": "kowace kWh",
   "bigmac_h": "Farashin Big Mac",
   "bigmac_note": "Big Mac ɗaya a {country}, hanya mai sauƙi don kwatanta kuɗin rayuwa",
-  "costs_asof": "Bayanai tun daga {date}",
+  "costs_asof": "Bayanai a {date}",
   "costs_source": "Tushe: {src}",
   "costs_note": "Waɗannan adadi suna canzawa a hankali, ana sabunta su kowane 'yan watanni kuma ana nuna su ne kawai inda tushen da aka buga yake.",
   "u_sheet": "faifai",
@@ -231,7 +231,7 @@
   "aluminum": "Aluminum",
   "nickel": "Nickel",
   "zinc": "Zinc",
-  "lead": "Lead",
+  "lead": "Dalma",
   "tin": "Tin",
   "cobalt": "Cobalt",
   "lithium": "Lithium",
@@ -288,8 +288,8 @@
   "orange-juice": "Ruwan lemun zaki",
   "live-cattle": "Shanu masu rai",
   "feeder-cattle": "Shanu na kiwo",
-  "lean-hogs": "Aladu marasa kitse",
-  "milk": "Madara (Class III)",
+  "lean-hogs": "Naman aladu marasa kitse",
+  "milk": "Madara (Aji na III)",
   "lumber": "Katako",
   "coal": "Gawayi (Newcastle)",
   "tea": "Shayi",
@@ -321,7 +321,7 @@
   "used": "tsoho",
   "karat": "karat",
   "chart": "taswira",
-  "convert": "juyawa",
+  "convert": "na'urar juya",
   "calculator": "kalkuleta",
   "zakat": "zakka"
  },
@@ -360,7 +360,7 @@
   "developers": [
    "API na farashinmu kyauta ne don ƙananan ayyuka. Ƙirƙiri makulli a ƙasa kuma ka aika shi a cikin taken x-api-key.",
    "Hanyoyin shiga: /v1/overview don duk farashi da aiki, /v1/chart/SYMBOL?days=365 don tarihi, /v1/rates don farashin kuɗi.",
-   "Makullan kyauta suna ba da damar buƙatun 1,000 a rana. Ana ajiye amsoshi na minti ɗaya, ka da ka kira da sauri fiye da haka.",
+   "Makullan kyauta suna ba da damar buƙatun 50 a wata (mafi yawa 10 a rana). Ana ajiye amsoshi na minti ɗaya, ka da ka kira da sauri fiye da haka.",
    "Ka ambaci shafin idan ka nuna farashinmu."
   ]
  },
@@ -418,7 +418,7 @@
    ]
   },
   "copper": {
-   "about": "Tagulla ita ce karafa ta masana'antu mai ma'auni. Ana faɗin farashinta kowace tan na mita kuma ana kallonta a matsayin alamar lafiyar tattalin arziƙin duniya.",
+   "about": "Tagulla ita ce karafa ta masana'antu mai ma'auni. Ana faɗin farashinta kowace tan kuma ana kallonta a matsayin alamar lafiyar tattalin arziƙin duniya.",
    "drivers": [
     "Buƙatar gini da masana'antu, musamman a China",
     "Samar da ma'adinai da ajiya",
@@ -431,7 +431,7 @@
    ]
   },
   "aluminum": {
-   "about": "Aluminum karafa ce mai sauƙi, da ake amfani da ita sosai, da ake samarwa daga bauxite da wutar lantarki mai yawa. Ana faɗin farashinta kowace tan na mita.",
+   "about": "Aluminum karafa ce mai sauƙi, da ake amfani da ita sosai, da ake samarwa daga bauxite da wutar lantarki mai yawa. Ana faɗin farashinta kowace tan.",
    "drivers": [
     "Kuɗin makamashi na narkarwa",
     "Buƙata daga motoci, marufi da gini",
@@ -444,7 +444,7 @@
    ]
   },
   "nickel": {
-   "about": "Nickel karafa ce da ake amfani da ita don yin ƙarfen da ba ya tsatsa da batir. Ana faɗin farashinta kowace tan na mita a Kasuwar Karafa ta London.",
+   "about": "Nickel karafa ce da ake amfani da ita don yin ƙarfen da ba ya tsatsa da batir. Ana faɗin farashinta kowace tan a Kasuwar Karafa ta London.",
    "drivers": [
     "Buƙatar ƙarfen da ba ya tsatsa",
     "Buƙatar batir na motocin lantarki",
@@ -457,7 +457,7 @@
    ]
   },
   "zinc": {
-   "about": "Ana amfani da zinc galibi don rufe ƙarfe don kare shi daga tsatsa. Ana faɗin farashinta kowace tan na mita.",
+   "about": "Ana amfani da zinc galibi don rufe ƙarfe don kare shi daga tsatsa. Ana faɗin farashinta kowace tan.",
    "drivers": [
     "Buƙatar ƙarfe da gini",
     "Samar da ma'adinai da fitowar masu narkarwa",
@@ -470,7 +470,7 @@
    ]
   },
   "lead": {
-   "about": "Lead karafa ce mai yawa da ake amfani da ita galibi a batir na motoci. Ana faɗin farashinta kowace tan na mita.",
+   "about": "Dalma karafa ce mai yawa da ake amfani da ita galibi a batir na motoci. Ana faɗin farashinta kowace tan.",
    "drivers": [
     "Buƙatar mota da batir",
     "Samarwa daga sake amfani",
@@ -483,7 +483,7 @@
    ]
   },
   "tin": {
-   "about": "Tin karafa ce mai wuya da ake amfani da ita galibi a matsayin solder a kayan lantarki. Ana faɗin farashinta kowace tan na mita.",
+   "about": "Tin karafa ce mai wuya da ake amfani da ita galibi a matsayin solder a kayan lantarki. Ana faɗin farashinta kowace tan.",
    "drivers": [
     "Buƙatar kayan lantarki da chip",
     "Samar da ma'adinai daga Indonesia, Myanmar da Peru",
@@ -496,7 +496,7 @@
    ]
   },
   "cobalt": {
-   "about": "Cobalt karafa ce ta batir da ake haƙowa galibi a Jamhuriyar Dimokuraɗiyyar Congo. Ana faɗin farashinta kowace tan na mita.",
+   "about": "Cobalt karafa ce ta batir da ake haƙowa galibi a Jamhuriyar Dimokuraɗiyyar Congo. Ana faɗin farashinta kowace tan.",
    "drivers": [
     "Buƙatar motocin lantarki da batir",
     "Samar da ma'adinai na Congo da dokokin fitarwa",
@@ -509,7 +509,7 @@
    ]
   },
   "lithium": {
-   "about": "Lithium carbonate shi ne babban ɗanyen abu na batir da ake sake caji. Farashin da aka nuna na carbonate mai ingancin batir ne a China, da aka juya zuwa dalar Amurka kowace tan na mita.",
+   "about": "Lithium carbonate shi ne babban ɗanyen abu na batir da ake sake caji. Farashin da aka nuna na carbonate mai ingancin batir ne a China, da aka juya zuwa dalar Amurka kowace tan.",
    "drivers": [
     "Sayar da motocin lantarki",
     "Sabon samar da ma'adinai da matatar mai",
@@ -534,7 +534,7 @@
    ]
   },
   "iron-ore": {
-   "about": "Ma'adinin ƙarfe shi ne babban ɗanyen abu na ƙarfe. Farashin da aka nuna na abin da ke ɗauke da ƙarfe kashi 62% da aka kai China ne, kowace tan na mita.",
+   "about": "Ma'adinin ƙarfe shi ne babban ɗanyen abu na ƙarfe. Farashin da aka nuna na abin da ke ɗauke da ƙarfe kashi 62% da aka kai China ne, kowace tan.",
    "drivers": [
     "Samar da ƙarfe na China",
     "Samarwa daga Australia da Brazil",
@@ -545,7 +545,7 @@
    ]
   },
   "steel": {
-   "about": "Ƙarfe gami ne na ƙarfe da ake amfani da shi a kusan kowace masana'anta. Farashin da aka nuna na sandar ƙarfe (rebar) ne a China, da aka juya zuwa dalar Amurka kowace tan na mita.",
+   "about": "Steel gami ne na ƙarfe da ake amfani da shi a kusan kowace masana'anta. Farashin da aka nuna na sandar ƙarfe (rebar) ne a China, da aka juya zuwa dalar Amurka kowace tan.",
    "drivers": [
     "Buƙatar gini",
     "Kuɗin ma'adinin ƙarfe da gawayin coke",
@@ -557,7 +557,7 @@
    ]
   },
   "steel-hrc": {
-   "about": "Ƙarfen da aka nannade mai zafi samfur ne na ƙarfe mai faɗi da ake amfani da shi a masana'antu. Farashin da aka nuna na isarwa a Midwest na Amurka ne kowace tan na mita.",
+   "about": "Ƙarfen da aka nannade mai zafi samfur ne na ƙarfe mai faɗi da ake amfani da shi a masana'antu. Farashin da aka nuna na isarwa a Midwest na Amurka ne kowace tan.",
    "drivers": [
     "Buƙatar Amurka daga motoci da gini",
     "Harajin shigo da kaya da gasa",
@@ -618,10 +618,10 @@
    ]
   },
   "gasoline": {
-   "about": "Farashin man fetur na gaba yana bin farashin dillali na man fetur a dalar Amurka kowace galan.",
+   "about": "Farashin man fetur na gaba yana bin farashin jumla na man fetur a dalar Amurka kowace galan.",
    "drivers": [
     "Farashin ɗanyen mai",
-    "Fitowar matatar mai da lokacin tuki",
+    "Fitowar matatar mai da lokacin tafiye-tafiye na bazara",
     "Ajiya da dokoki"
    ],
    "uses": [
@@ -629,7 +629,7 @@
    ]
   },
   "heating-oil": {
-   "about": "Farashin man dumama na gaba yana bin dizal na dillali da man dumama a dalar Amurka kowace galan.",
+   "about": "Farashin man dumama na gaba yana bin dizal na jumla da man dumama a dalar Amurka kowace galan.",
    "drivers": [
     "Farashin ɗanyen mai",
     "Yanayin hunturu",
@@ -679,7 +679,7 @@
    ]
   },
   "rice": {
-   "about": "Shinkafa marar ɓawo abinci ne na asali ga biliyoyin mutane. Ana faɗin farashin kowace hundredweight a kasuwar Chicago.",
+   "about": "Shinkafa mai ɓawo abinci ne na asali ga biliyoyin mutane. Ana faɗin farashin kowace hundredweight a kasuwar Chicago.",
    "drivers": [
     "Yanayin damina da girbi a Asiya",
     "Dokokin fitarwa na India, Thailand da Vietnam",
@@ -713,7 +713,7 @@
    ]
   },
   "cocoa": {
-   "about": "Farashin koko na gaba yana bin farashin ƙwayar koko, ana faɗinsa a dalar Amurka kowace tan na mita.",
+   "about": "Farashin koko na gaba yana bin farashin ƙwayar koko, ana faɗinsa a dalar Amurka kowace tan.",
    "drivers": [
     "Girbi a Ivory Coast da Ghana",
     "Cututtuka da yanayi",
