@@ -193,7 +193,7 @@ export const COUNTRIES: Country[] = [
   { code: "SB", cur: "SBD", langs: [], lite: true },
   { code: "SS", cur: "SSP", langs: ["ar"], lite: true },
   { code: "SR", cur: "SRD", langs: ["nl"], lite: true },
-  { code: "TJ", cur: "TJS", langs: ["ru"], lite: true },
+  { code: "TJ", cur: "TJS", langs: ["ru", "tg"], lite: true },
   { code: "TL", cur: "USD", langs: ["pt"], lite: true },
   { code: "TO", cur: "TOP", langs: [], lite: true },
   { code: "TM", cur: "TMT", langs: ["ru"], lite: true },

@@ -30,6 +30,7 @@ export const LANGS = [
   { code: "ne", native: "नेपाली", dir: "ltr", bcp: "ne" },
   { code: "si", native: "සිංහල", dir: "ltr", bcp: "si" },
   { code: "fil", native: "Filipino", dir: "ltr", bcp: "fil" },
+  { code: "tg", native: "Тоҷикӣ", dir: "ltr", bcp: "tg" },
 ] as const;
 export type Lang = (typeof LANGS)[number]["code"];
 export const LANG_CODES = LANGS.map((l) => l.code) as Lang[];
