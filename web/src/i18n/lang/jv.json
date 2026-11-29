@@ -14,7 +14,7 @@
   "u_gallon": "galon",
   "u_bushel": "bushel",
   "u_lb": "pon",
-  "u_cwt": "kuintal",
+  "u_cwt": "hundredweight",
   "u_coin": "koin",
   "u_point": "poin",
   "global_vs_local": "Rega global vs. lokal",
@@ -82,7 +82,7 @@
   "bars_title": "Batangan lan koin {a}: rega tuku lan jual ing {cur}",
   "bar_size": "Ukuran",
   "bar_buy": "Tuku saka bakul",
-  "bar_sell": "Jual maneh",
+  "bar_sell": "Jual menyang bakul",
   "bar_prem": "Premi ndhuwur rega spot",
   "bars_note": "Rega bakul lumrahe adhedhasar rega global ditambah premi sing lumrah. Rega sejatine beda-beda miturut toko lan dina.",
   "used_title": "{a} bekas lan rosokan: rega tuku maneh per gram ing {cur}",
@@ -168,7 +168,7 @@
   "contact_ok": "Matur nuwun. Pesen panjenengan wis dikirim.",
   "contact_err": "Pesen ora bisa dikirim. Coba maneh mengko.",
   "dev_title": "API rega gratis",
-  "dev_desc": "Gunakake rega kita ing aplikasi utawa situs panjenengan piyambak. Kunci gratis diwatesi 1.000 panjalukan saben dina. Tulung sebutake sumber situs iki.",
+  "dev_desc": "Gunakake rega kita ing aplikasi utawa situs panjenengan piyambak. Kunci gratis ngidini 50 panjalukan saben wulan. Tulung sebutake sumber situs iki.",
   "dev_endpoints": "Endpoint",
   "dev_request": "Entuk kunci API gratis",
   "dev_email": "Email panjenengan",
@@ -288,7 +288,7 @@
   "orange-juice": "Jus jeruk",
   "live-cattle": "Sapi urip",
   "feeder-cattle": "Sapi bakalan",
-  "lean-hogs": "Babi kurus",
+  "lean-hogs": "Daging babi tanpa lemak",
   "milk": "Susu (Kelas III)",
   "lumber": "Kayu gergajian",
   "coal": "Batu bara (Newcastle)",
@@ -360,7 +360,7 @@
   "developers": [
    "API rega kita gratis kanggo proyek cilik. Gawe kunci ing ngisor iki lan kirim ing header x-api-key.",
    "Endpoint: /v1/overview kanggo kabeh rega lan kinerja, /v1/chart/SYMBOL?days=365 kanggo riwayat, /v1/rates kanggo kurs mata uang.",
-   "Kunci gratis ngidini 1.000 panjalukan saben dina. Tanggepan disimpen ing cache sajroning semenit, tulung aja nelpon luwih cepet tinimbang iku.",
+   "Kunci gratis ngidini 50 panjalukan saben wulan (paling akeh 10 saben dina). Tanggepan disimpen ing cache sajroning semenit, tulung aja nelpon luwih cepet tinimbang iku.",
    "Tulung sebutake sumber situs iki yen panjenengan nuduhake rega kita."
   ]
  },
@@ -621,7 +621,7 @@
    "about": "Futures bensin nglacak rega bensin grosir ing dolar AS per galon.",
    "drivers": [
     "Rega minyak mentah",
-    "Output kilang lan musim nyopir",
+    "Output kilang lan musim lelungan mangsa panas",
     "Persediaan lan peraturan"
    ],
    "uses": [
@@ -679,7 +679,7 @@
    ]
   },
   "rice": {
-   "about": "Beras kasar yaiku panganan pokok kanggo milyaran wong. Regane dikuotasi per kuintal ing bursa Chicago.",
+   "about": "Gabah yaiku panganan pokok kanggo milyaran wong. Regane dikuotasi per hundredweight ing bursa Chicago.",
    "drivers": [
     "Kahanan monsoon lan panen ing Asia",
     "Aturan ekspor India, Thailand lan Vietnam",
