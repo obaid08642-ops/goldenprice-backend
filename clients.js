@@ -88,16 +88,19 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     if (!EMAIL_RE.test(email) || !PLANS[plan] || plan === "free") return res.status(400).json({ ok: false, error: "invalid input" });
     const bad = validateScopes(plan, scopes, BY_SYM);
     if (bad) return res.status(400).json({ ok: false, error: bad });
-    const lsReady = env.LS_API_KEY && env.LS_STORE_ID && env[`LS_VARIANT_${plan.toUpperCase()}`], npReady = env.NOWPAYMENTS_API_KEY && env.NOWPAYMENTS_IPN_SECRET;
-    if ((provider === "card" && !lsReady) || (provider === "crypto" && !npReady)) return res.status(503).json({ ok: false, error: "payments are not open yet" });
+    const ppReady = env.PAYPAL_CLIENT_ID && env.PAYPAL_CLIENT_SECRET && env.PAYPAL_WEBHOOK_ID, npReady = env.NOWPAYMENTS_API_KEY && env.NOWPAYMENTS_IPN_SECRET;
+    if ((provider === "card" && !ppReady) || (provider === "crypto" && !npReady)) return res.status(503).json({ ok: false, error: "payments are not open yet" });
     const token = crypto.randomBytes(16).toString("hex");
     try {
       const r = await sql`INSERT INTO api_clients (email, requested_plan, requested_scopes, status, status_token, provider) VALUES (${email}, ${plan}, ${scopes}, 'awaiting_payment', ${token}, ${provider}) RETURNING id`;
       const id = r[0].id;
       let url;
       if (provider === "card") {
-        const j = await (await fetch("https://api.lemonsqueezy.com/v1/checkouts", { method: "POST", headers: { Authorization: `Bearer ${env.LS_API_KEY}`, "Content-Type": "application/vnd.api+json", Accept: "application/vnd.api+json" }, body: JSON.stringify({ data: { type: "checkouts", attributes: { checkout_data: { email, custom: { client_id: String(id) } }, product_options: { redirect_url: `${SITE}/en/developers/?client=${id}&token=${token}` } }, relationships: { store: { data: { type: "stores", id: String(env.LS_STORE_ID) } }, variant: { data: { type: "variants", id: String(env[`LS_VARIANT_${plan.toUpperCase()}`]) } } } } }) })).json();
-        url = j?.data?.attributes?.url;
+        const base = env.PAYPAL_ENV === "sandbox" ? "https://api-m.sandbox.paypal.com" : "https://api-m.paypal.com";
+        const tok = await (await fetch(`${base}/v1/oauth2/token`, { method: "POST", headers: { Authorization: "Basic " + Buffer.from(`${env.PAYPAL_CLIENT_ID}:${env.PAYPAL_CLIENT_SECRET}`).toString("base64"), "Content-Type": "application/x-www-form-urlencoded" }, body: "grant_type=client_credentials" })).json();
+        if (!tok.access_token) throw new Error("paypal auth failed");
+        const j = await (await fetch(`${base}/v2/checkout/orders`, { method: "POST", headers: { Authorization: `Bearer ${tok.access_token}`, "Content-Type": "application/json" }, body: JSON.stringify({ intent: "CAPTURE", purchase_units: [{ amount: { currency_code: "USD", value: String(PLANS[plan].price) }, custom_id: `${id}:${plan}`, description: `Price Radar API ${PLANS[plan].name} (30 days)` }], application_context: { return_url: `${SITE}/en/developers/?client=${id}&token=${token}`, cancel_url: `${SITE}/en/developers/`, user_action: "PAY_NOW" } }) })).json();
+        url = (j.links || []).find((l) => l.rel === "approve")?.href;
       } else {
         const j = await (await fetch("https://api.nowpayments.io/v1/invoice", { method: "POST", headers: { "x-api-key": env.NOWPAYMENTS_API_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ price_amount: PLANS[plan].price, price_currency: "usd", order_id: `${id}:${plan}`, order_description: `API ${PLANS[plan].name} (30 days)`, ipn_callback_url: `${API_PUBLIC}/api/billing/nowpayments`, success_url: `${SITE}/en/developers/?client=${id}&token=${token}`, cancel_url: `${SITE}/en/developers/` }) })).json();
         url = j?.invoice_url;
@@ -106,23 +109,27 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
       res.json({ ok: true, url, id, statusToken: token });
     } catch (e) { console.error("checkout error", e.message || e); res.status(502).json({ ok: false, error: "could not start checkout" }); }
   });
-  // Lemon Squeezy: HMAC-SHA256 of the raw body in X-Signature
-  app.post("/api/billing/lemon", async (req, res) => {
-    const secret = env.LS_WEBHOOK_SECRET;
-    if (!secret || !req.rawBody || !safeEq(sha("sha256", secret, req.rawBody), req.headers["x-signature"] || "")) return res.status(401).end();
+  // PayPal: webhook signature verified through PayPal's verify-webhook-signature API
+  app.post("/api/billing/paypal", async (req, res) => {
+    if (!env.PAYPAL_CLIENT_ID || !env.PAYPAL_CLIENT_SECRET || !env.PAYPAL_WEBHOOK_ID) return res.status(503).end();
     if (!need(res)) return;
     try {
-      const ev = req.body?.meta?.event_name, id = Number(req.body?.meta?.custom_data?.client_id), a = req.body?.data?.attributes || {};
-      if (!id) return res.json({ ok: true });
-      const row = (await sql`SELECT requested_plan FROM api_clients WHERE id = ${id}`)[0];
-      if (!row) return res.json({ ok: true });
-      if (["subscription_created", "subscription_updated", "subscription_resumed", "subscription_payment_success"].includes(ev) && ["active", "on_trial"].includes(a.status)) {
-        const until = a.renews_at ? new Date(new Date(a.renews_at).getTime() + 3 * 864e5) : new Date(Date.now() + 33 * 864e5);
-        await activate(id, row.requested_plan, until, "lemon", String(req.body?.data?.id || ""));
-      } else if (ev === "subscription_expired") { await sql`UPDATE api_clients SET status = 'expired' WHERE id = ${id}`; keyCache.clear(); }
-      else if (ev === "subscription_cancelled" && a.ends_at) { await sql`UPDATE api_clients SET expires_at = ${new Date(a.ends_at)} WHERE id = ${id}`; keyCache.clear(); }
+      const base = env.PAYPAL_ENV === "sandbox" ? "https://api-m.sandbox.paypal.com" : "https://api-m.paypal.com";
+      const tok = await (await fetch(`${base}/v1/oauth2/token`, { method: "POST", headers: { Authorization: "Basic " + Buffer.from(`${env.PAYPAL_CLIENT_ID}:${env.PAYPAL_CLIENT_SECRET}`).toString("base64"), "Content-Type": "application/x-www-form-urlencoded" }, body: "grant_type=client_credentials" })).json();
+      if (!tok.access_token) return res.status(502).end();
+      const v = await (await fetch(`${base}/v1/notifications/verify-webhook-signature`, { method: "POST", headers: { Authorization: `Bearer ${tok.access_token}`, "Content-Type": "application/json" }, body: JSON.stringify({ auth_algo: req.headers["paypal-auth-algo"], cert_url: req.headers["paypal-cert-url"], transmission_id: req.headers["paypal-transmission-id"], transmission_sig: req.headers["paypal-transmission-sig"], transmission_time: req.headers["paypal-transmission-time"], webhook_id: env.PAYPAL_WEBHOOK_ID, webhook_event: req.body }) })).json();
+      if (v.verification_status !== "SUCCESS") return res.status(401).end();
+      const ev = req.body?.event_type, r = req.body?.resource || {};
+      if (ev === "PAYMENT.CAPTURE.COMPLETED" && r.status === "COMPLETED") {
+        const [id, plan] = String(r.custom_id || "").split(":"), ref = String(r.id || "");
+        if (!PLANS[plan] || !Number(id)) return res.json({ ok: true });
+        const row = (await sql`SELECT provider_ref, expires_at FROM api_clients WHERE id = ${Number(id)}`)[0];
+        if (!row || row.provider_ref === ref) return res.json({ ok: true }); // unknown client or capture already counted
+        const base0 = row.expires_at && new Date(row.expires_at) > new Date() ? new Date(row.expires_at) : new Date();
+        await activate(Number(id), plan, new Date(base0.getTime() + 30 * 864e5), "paypal", ref);
+      }
       res.json({ ok: true });
-    } catch (e) { console.error("lemon webhook", e.message || e); res.status(500).end(); }
+    } catch (e) { console.error("paypal webhook", e.message || e); res.status(500).end(); }
   });
   // NOWPayments IPN: HMAC-SHA512 of the key-sorted JSON in x-nowpayments-sig
   app.post("/api/billing/nowpayments", async (req, res) => {
@@ -182,5 +189,5 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
   app.get("/v1/rates", requireKey, (req, res) => { const r = getRates(); r.updated ? res.json(r) : res.status(503).json({ error: "rates not ready" }); });
   app.get("/v1/symbols", requireKey, (req, res) => res.json({ symbols: CATALOG.map((c) => ({ symbol: c.sym, name: c.name, kind: c.kind, inScope: inScope(req.apiClient.scopes, c) })) }));
   app.get("/v1/usage", requireKey, (req, res) => res.json({ plan: req.apiClient.plan, scopes: req.apiClient.scopes, usedToday: req.apiClient.used, dailyLimit: req.apiClient.p.daily, usedThisMonth: req.apiClient.usedMonth, monthlyLimit: req.apiClient.p.monthly || null, perMinute: req.apiClient.p.perMin, expiresAt: req.apiClient.expires_at }));
-  app.get("/v1/plans", (req, res) => res.json({ plans: PLANS, categories: KINDS, providers: { card: !!(env.LS_API_KEY && env.LS_STORE_ID), crypto: !!(env.NOWPAYMENTS_API_KEY && env.NOWPAYMENTS_IPN_SECRET) } }));
+  app.get("/v1/plans", (req, res) => res.json({ plans: PLANS, categories: KINDS, providers: { card: !!(env.PAYPAL_CLIENT_ID && env.PAYPAL_CLIENT_SECRET), crypto: !!(env.NOWPAYMENTS_API_KEY && env.NOWPAYMENTS_IPN_SECRET) } }));
 }
