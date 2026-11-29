@@ -96,7 +96,7 @@ export const COUNTRIES: Country[] = [
   { code: "GE", cur: "GEL", langs: ["ka", "ru"], lite: true },
   { code: "AM", cur: "AMD", langs: ["hy", "ru"], lite: true },
   { code: "KG", cur: "KGS", langs: ["ru"], lite: true },
-  { code: "MN", cur: "MNT", langs: [], lite: true },
+  { code: "MN", cur: "MNT", langs: ["mn"], lite: true },
   { code: "AF", cur: "AFN", langs: ["fa"], lite: true },
   { code: "MM", cur: "MMK", langs: [], lite: true },
   { code: "KH", cur: "KHR", langs: [], lite: true },
