@@ -168,7 +168,7 @@
   "contact_ok": "Thank you. Your message was sent.",
   "contact_err": "Could not send the message. Please try again later.",
   "dev_title": "Free price API",
-  "dev_desc": "Use our prices in your own app or website. Free keys are limited to 1,000 requests per day. Please credit the site.",
+  "dev_desc": "Use our prices in your own app or website. Free keys allow 50 requests per month. Please credit the site.",
   "dev_endpoints": "Endpoints",
   "dev_request": "Get a free API key",
   "dev_email": "Your email",
@@ -360,7 +360,7 @@
   "developers": [
    "Our price API is free for small projects. Create a key below and send it in the x-api-key header.",
    "Endpoints: /v1/overview for all prices and performance, /v1/chart/SYMBOL?days=365 for history, /v1/rates for currency rates.",
-   "Free keys allow 1,000 requests per day. Responses are cached for a minute, please do not call faster than that.",
+   "Free keys allow 50 requests per month (at most 10 per day). Responses are cached for a minute, please do not call faster than that.",
    "Please credit the site when you show our prices."
   ]
  },
