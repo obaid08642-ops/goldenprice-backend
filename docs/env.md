@@ -12,6 +12,8 @@
 | `SLX_BSC_TOKEN`, `SLX_PAIR_ADDRESS` | server.js | SilverX token/pair on BSC |
 | `INDUSTRIAL_SCRAPE` | server.js | Feature flag for the industrial-metals scrape |
 | `RESEND_API_KEY` | server.js | Resend mail API (contact form + price alerts) |
+| `PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`, `PAYPAL_WEBHOOK_ID`, `PAYPAL_ENV` | clients.js | PayPal checkout + webhook verification for paid API plans (card path) |
+| `NOWPAYMENTS_API_KEY`, `NOWPAYMENTS_IPN_SECRET` | clients.js | NOWPayments crypto checkout + IPN for paid API plans |
 | `ALERT_EMAIL` | server.js | Inbox that receives contact-form mail |
 | `MAIL_FROM` | server.js | From address for outgoing mail |
 | `SITE_URL` | server.js / clients.js | Public base URL of the website (links in mail and API responses) |

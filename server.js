@@ -233,6 +233,28 @@ function putMetal(name, price, src) {
   return true;
 }
 
+// GOLD/SILVER write the flagship prices through scrapers and rotations that bypass
+// putCatalog's bounds (they are live:false in the catalog). Route every write through
+// the same protection: catalog min/max + jump rejection, so a broken scrape (e.g. a
+// per-gram figure or a stray number from a page body) can never publish as USD/oz.
+const FLAGSHIP_RULES = { GOLD: { min: 500, max: 20000 }, SILVER: { min: 5, max: 400 } };
+function putChecked(sym, price, unit, src) {
+  const r = FLAGSHIP_RULES[sym];
+  const v = Number(price);
+  if (!r || !isValidNumber(v)) return false;
+  if (v < r.min || v > r.max) {
+    console.warn(`flagship ${sym} rejected (out of range): ${v} from ${src}`);
+    return false;
+  }
+  const prev = cache.prices[sym];
+  if (prev && prev.src !== "manual" && Math.abs(v - prev.price) / prev.price > MAX_JUMP) {
+    console.warn(`flagship ${sym} rejected (jump >${MAX_JUMP * 100}%): ${prev.price} -> ${v} from ${src}`);
+    return false;
+  }
+  put(sym, v, unit, src);
+  return true;
+}
+
 // text/JSON fetch helpers
 async function getJSON(url, opts = {}, retries = 1) {
   let lastErr;
@@ -551,7 +573,7 @@ async function updateGold() {
     else if (src.startsWith("kitco:")) price = await fromKitco("gold");
     else if (src.startsWith("thestreetgold:")) price = await fromTheStreetGold();
     if (price && isValidNumber(price)) {
-      put("GOLD", price, unit, used);
+      putChecked("GOLD", price, unit, used);
       cache.lastUpdate.gold = now();
       saveCache();
     }
@@ -573,7 +595,7 @@ async function updateSilver_originalRotation() {
     else if (typeof src === "string" && src.startsWith("yahoo:")) price = await fromYahoo(src.split(":")[1]);
     else if (typeof src === "string" && src.startsWith("kitco:")) price = await fromKitco("silver");
     if (price && isValidNumber(price)) {
-      put("SILVER", price, unit, used);
+      putChecked("SILVER", price, unit, used);
       cache.lastUpdate.silver = now();
       saveCache();
     }
@@ -845,7 +867,7 @@ async function updateSilverScrapeOnce() {
     try {
       const price = await src.fn();
       if (isValidNumber(price)) {
-        put("SILVER", price, "usd", `scrape:${src.name}`);
+        putChecked("SILVER", price, "usd", `scrape:${src.name}`);
         cache.lastUpdate.silver = now();
         cache.rotate.silverLoop = (pick + 1) % list.length;
         saveCache();
@@ -863,7 +885,7 @@ async function updateSilverFromMetalsDev() {
       (METALS_DEV_KEY2 && await fromMetalsDevWithKey("silver", 2)) ||
       (METALS_DEV_API_KEY && await fromMetalsDevWithKey("silver", 0));
     if (isValidNumber(price)) {
-      put("SILVER", price, "usd", "metals.dev");
+      putChecked("SILVER", price, "usd", "metals.dev");
       cache.lastUpdate.silver = now();
       saveCache();
     }
@@ -917,6 +939,7 @@ updateEnergy();
 
 // ---------- history / chart / change endpoints ----------
 app.get("/api/history/:symbol", async (req, res) => {
+  if (limited(clientIp(req), "history", 120, 3600 * 1000)) return res.status(429).json({ error: "too many requests" });
   const symbol = String(req.params.symbol || "").toUpperCase();
   const days = Math.min(36500, Number(req.query.days || 365));
   try {
@@ -928,6 +951,7 @@ app.get("/api/history/:symbol", async (req, res) => {
 
 // chart endpoint: /api/chart/:symbol?days=30 (daily points; ?days up to 3650 when DB is on)
 app.get("/api/chart/:symbol", async (req, res) => {
+  if (limited(clientIp(req), "chart", 120, 3600 * 1000)) return res.status(429).json({ error: "too many requests" });
   const symbol = String(req.params.symbol || "").toUpperCase();
   const days = Math.min(dbEnabled ? 3650 : 90, Number(req.query.days || 30));
   try {
@@ -940,6 +964,7 @@ app.get("/api/chart/:symbol", async (req, res) => {
 });
 
 app.get("/api/ticks/:symbol", async (req, res) => {
+  if (limited(clientIp(req), "ticks", 120, 3600 * 1000)) return res.status(429).json({ error: "too many requests" });
   const symbol = String(req.params.symbol || "").toUpperCase();
   try {
     const rows = await recentTicks(symbol, Math.min(720, Number(req.query.hours || 24)));
@@ -983,7 +1008,7 @@ app.get("/api/change/:symbol", (req, res) => {
       const change = ((last - prev) / prev) * 100;
       return res.json({ symbol, change_percent: Number(change.toFixed(4)) });
     } else {
-      return res.json({ symbol, change_percent: 0 });
+      return res.status(400).json({ error: "period must look like 24h or 30d" });
     }
   } catch (e) {
     return res.json({ symbol, change_percent: 0 });
@@ -999,6 +1024,16 @@ app.use("/api", (req, res, next) => {
   next();
 });
 app.get("/api/health", (req, res) => res.json({ ok: true, ts: Date.now(), lastUpdate: cache.lastUpdate }));
+// Public freshness: every symbol's source and data age (no admin data exposed).
+// Transparency for users and answer engines: which prices are live, which are stale.
+app.get("/api/freshness", (req, res) => {
+  const now = Date.now();
+  const out = Object.entries(cache.prices || {}).map(([sym, v]) => ({
+    symbol: sym, src: v.src || null, ageSec: v.t ? Math.round((now - v.t) / 1000) : null,
+    stale: v.t ? now - v.t > staleWindowMs(v) : true,
+  })).sort((a, b) => a.symbol.localeCompare(b.symbol));
+  res.json({ ts: now, symbols: out });
+});
 app.get("/api/status", (req, res) => {
   const stamps = Object.values(cache.lastUpdate || {}).filter((n) => typeof n === "number");
   res.json({
@@ -1037,8 +1072,10 @@ app.get("/api/fx", (req, res) => {
   const from = (req.query.from || "USD").toUpperCase();
   const to = (req.query.to || "EGP").toUpperCase();
   const v = get(`FX_${from}_${to}`);
-  if (!v) return res.status(404).json({ error: "Not found" });
-  res.json({ from, to, ...v });
+  if (v) return res.json({ from, to, ...v });
+  const rf = RATES.rates[from], rt = RATES.rates[to];
+  if (rf && rt) return res.json({ from, to, price: rt / rf, unit: "fx", src: "rates-cross", t: RATES.updated || null });
+  return res.status(404).json({ error: "Not found" });
 });
 
 // ---------- all-currency rates (free, no key) ----------
@@ -1140,7 +1177,7 @@ async function getOverviewBody() {
     const perf = st ? { d7: pc(st.refs.d7[sym]?.close), d30: pc(st.refs.d30[sym]?.close), d90: pc(st.refs.d90[sym]?.close), ytd: pc(st.refs.ytd[sym]?.close), y1: pc(st.refs.y1[sym]?.close), y5: pc(st.refs.y5[sym]?.close) } : null;
     items[sym] = {
       price, unit: cur?.unit || (BY_SYM[sym]?.index ? "points" : "usd"), src: cur?.src || (closes.length ? "history" : null), t: cur?.t || null,
-      stale: cur ? Date.now() - cur.t > 3 * 24 * 3600 * 1000 : true,
+      stale: cur ? Date.now() - cur.t > staleWindowMs(cur) : true,
       changePct: comparable ? pc(prevRow.value) : null,
       spark: closes.slice(-8),
       perf, hi52: ag?.hi52 ?? null, lo52: ag?.lo52 ?? null, ath: ag?.ath ?? null, athDay: ag?.ath_day ?? null, atl: ag?.atl ?? null, atlDay: ag?.atl_day ?? null, since: ag?.since ?? null,
@@ -1162,7 +1199,7 @@ app.get("/api/metals", (req, res) => {
   const out = {};
   for (const m of list) {
     const v = get(m);
-    out[m] = v ? { ...v, stale: Date.now() - v.t > 3 * 24 * 3600 * 1000 } : { error: "Not found" };
+    out[m] = v ? { ...v, stale: Date.now() - v.t > staleWindowMs(v) } : { error: "Not found" };
   }
   res.json(out);
 });
@@ -1185,17 +1222,32 @@ app.get("/api/oilgas/wti", (req, res) => { const v = get("WTI"); if (!v) return 
 app.get("/api/oilgas/brent", (req, res) => { const v = get("BRENT"); if (!v) return res.status(404).json({ error: "Not found" }); res.json(v); });
 app.get("/api/oilgas/gas", (req, res) => { const v = get("NATGAS"); if (!v) return res.status(404).json({ error: "Not found" }); res.json(v); });
 
+// Monthly series (World Bank Pink Sheet, FRED monthly) are stamped with the data
+// month, so the 3-day staleness window would flag them ~27 days a month. Give
+// monthly-sourced entries 45 days; everything else keeps 3 days.
+const staleWindowMs = (entry) => /pinksheet|monthly/i.test(entry?.src || "") ? 45 * 24 * 3600 * 1000 : 3 * 24 * 3600 * 1000;
+
 // ---------- Admin endpoints ----------
 function okAdmin(req) {
   const t = req.headers["x-admin-token"] || req.query.token || req.body?.token;
-  return !!ADMIN_TOKEN && String(t) === String(ADMIN_TOKEN);
+  if (!ADMIN_TOKEN || !t) return false;
+  const a = Buffer.from(String(t)), b = Buffer.from(String(ADMIN_TOKEN));
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+// Mutating admin routes: header/body token only — a ?token= lands in access logs,
+// proxy logs and browser history, so it is not accepted for POSTs.
+function okAdminPost(req) {
+  const t = req.headers["x-admin-token"] || req.body?.token;
+  if (!ADMIN_TOKEN || !t) return false;
+  const a = Buffer.from(String(t)), b = Buffer.from(String(ADMIN_TOKEN));
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 app.get("/api/cache", (req, res) => {
   if (!okAdmin(req)) return res.status(401).json({ error: "unauthorized" });
   res.json({ prices: cache.prices, lastUpdate: cache.lastUpdate, historyKeys: Object.keys(cache.history || {}) });
 });
 app.post("/api/admin/set", (req, res) => {
-  if (!okAdmin(req)) return res.status(401).json({ error: "unauthorized" });
+  if (!okAdminPost(req)) return res.status(401).json({ error: "unauthorized" });
   const { symbol, price, unit = "usd", force = false } = req.body || {};
   const sym = String(symbol || "").toUpperCase();
   const num = Number(price);
@@ -1250,7 +1302,7 @@ async function checkAlerts() {
 }
 setInterval(() => checkAlerts().catch(() => {}), 60 * 60 * 1000);
 app.post("/api/admin/refresh", (req, res) => {
-  if (!okAdmin(req)) return res.status(401).json({ error: "unauthorized" });
+  if (!okAdminPost(req)) return res.status(401).json({ error: "unauthorized" });
   const what = String(req.body?.what || "all").toLowerCase();
   const tasks = [];
   if (what === "all" || what === "gold") tasks.push(updateGold());
@@ -1262,7 +1314,7 @@ app.post("/api/admin/refresh", (req, res) => {
   Promise.allSettled(tasks).then(() => res.json({ ok: true, lastUpdate: cache.lastUpdate }));
 });
 app.post("/api/admin/cache/clear", (req, res) => {
-  if (!okAdmin(req)) return res.status(401).json({ error: "unauthorized" });
+  if (!okAdminPost(req)) return res.status(401).json({ error: "unauthorized" });
   cache.prices = {};
   saveCache();
   res.json({ ok: true });
@@ -1309,18 +1361,29 @@ app.post("/api/alerts", async (req, res) => {
   res.json({ ok: true, delivery: RESEND_API_KEY ? "email" : "pending-config" });
 });
 app.get("/api/alerts/cancel", async (req, res) => { const n = await cancelAlert(clean(req.query.token, 64)).catch(() => 0); res.type("text").send(n ? "Alert cancelled." : "Alert not found or already sent."); });
+const alertAttempts = new Map(); // alert id -> failed delivery attempts (in-memory; resets on deploy)
 async function checkPriceAlerts() {
   if (!RESEND_API_KEY) return;
   let list; try { list = await activeAlerts(); } catch { return; }
   for (const a of list) {
     const p = cache.prices[a.sym]?.price;
     if (p == null || !((a.dir === "above" && p >= a.target) || (a.dir === "below" && p <= a.target))) continue;
+    if ((alertAttempts.get(a.id) || 0) >= 10) continue; // delivery keeps failing (e.g. unverified sender domain): stop retrying, errors logged below
     const site = process.env.SITE_URL || "";
-    const ok = await sendMail(a.email, `Price alert: ${BY_SYM[a.sym]?.name || a.sym} ${a.dir === "above" ? "rose above" : "fell below"} ${a.label || a.target}`, `${BY_SYM[a.sym]?.name || a.sym} has crossed your target (${a.label || a.target}).\n\nThis alert will not repeat. Cancel/ignore: ${(process.env.API_PUBLIC_URL || "")}/api/alerts/cancel?token=${a.token}\n${site}`).catch(() => false);
-    if (ok) await markAlertFired(a.id).catch(() => {});
+    const name = BY_SYM[a.sym]?.name || a.sym;
+    const cancel = `${(process.env.API_PUBLIC_URL || "")}/api/alerts/cancel?token=${a.token}`;
+    const ar = a.lang === "ar";
+    const subject = ar
+      ? `تنبيه سعر: ${name} ${a.dir === "above" ? "تجاوز" : "انخفض دون"} ${a.label || a.target}`
+      : `Price alert: ${name} ${a.dir === "above" ? "rose above" : "fell below"} ${a.label || a.target}`;
+    const body = ar
+      ? `${name} تجاوز هدفك (${a.label || a.target}).\n\nلن يتكرر هذا التنبيه. للإلغاء: ${cancel}\n${site}`
+      : `${name} has crossed your target (${a.label || a.target}).\n\nThis alert will not repeat. Cancel/ignore: ${cancel}\n${site}`;
+    const ok = await sendMail(a.email, subject, body).catch((e) => { console.error("alert mail error", a.id, e?.message || e); return false; });
+    if (ok) { alertAttempts.delete(a.id); await markAlertFired(a.id).catch(() => {}); }
+    else alertAttempts.set(a.id, (alertAttempts.get(a.id) || 0) + 1);
   }
-}
-setInterval(() => checkPriceAlerts().catch(() => {}), 5 * 60 * 1000);
+}setInterval(() => checkPriceAlerts().catch(() => {}), 5 * 60 * 1000);
 
 // ---------- start ----------
 initDb().then((on) => console.log(on ? "DB ready" : "DB disabled (no DATABASE_URL)")).catch((e) => console.error("DB init failed", e.message || e));
