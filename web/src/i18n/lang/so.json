@@ -1,0 +1,987 @@
+{
+ "ui": {
+  "today": "maanta",
+  "updated": "La cusbooneysiiyay {t}",
+  "delayed": "Dib u dhacay",
+  "per": "{u} kiiba",
+  "u_gram": "garaam",
+  "u_ounce": "wiqiyad",
+  "u_kilo": "kiilo",
+  "u_tola": "toola",
+  "u_ton": "tan mitirig ah",
+  "u_barrel": "fuusto",
+  "u_mmbtu": "MMBtu",
+  "u_gallon": "galan",
+  "u_bushel": "bushel",
+  "u_lb": "rodol",
+  "u_cwt": "hundredweight",
+  "u_coin": "lacag qadaadiic ah",
+  "u_point": "dhibco",
+  "global_vs_local": "Qiimaha adduunka iyo kan maxalliga ah",
+  "global_price": "Qiimaha adduunka",
+  "local_estimate": "Qiyaasta maxalliga ah",
+  "est_retail": "Qiimaha tafaariiqda ee la qiyaasay oo ay ku jirto kharashka farsamaynta",
+  "est_note": "Qiyaas keliya. Dukaamadu way ku kala duwan yihiin canshuuraha, kharashka farsamaynta iyo faa'iidada.",
+  "karat_title": "{a} karaat ahaan",
+  "karat": "Karaat",
+  "purity": "Daahirnimo",
+  "price": "Qiimaha",
+  "currencies_title": "Qiimaha {a} lacagaha kale",
+  "col_ounce": "Wiqiyaddiiba",
+  "col_gram": "Garaamkiiba",
+  "col_24h": "24 saac",
+  "col_7d": "7 maalmood",
+  "markets_title": "Macdanta, tamarta, beeraha iyo crypto",
+  "markets_sub": "Qiimayaal toos ah oo {cur} ah",
+  "list_title": "Qiimaha macdanta, tamarta, badeecadaha iyo crypto ee {country}",
+  "list_desc": "Qiimayaal toos ah oo dahab, qalin, balatinum, naxaas, saliid, gaas, qamadi, bun, tusayaasha saamiyada, Bitcoin iyo wax kaloo badan oo {cur} ah.",
+  "alerts_title": "Digniinaha qiimaha",
+  "alerts_desc": "Hel ogeysiis marka qiimuhu gaaro bartilmaameedkaaga, taleefankaaga ama iimaylka.",
+  "alerts_cta": "Samee digniin",
+  "search_ph": "Raadi tusaale ahaan qiimaha {a} ee {country}…",
+  "search_btn": "Raadi",
+  "r1d": "1D",
+  "r1w": "1W",
+  "r1m": "1M",
+  "r1y": "1Y",
+  "r5y": "5Y",
+  "rall": "Dhammaan",
+  "geo_ask": "Ma muujinnaa qiimayaasha {country} oo {cur} ah?",
+  "geo_yes": "Haa, beddel",
+  "geo_no": "Maya mahadsanid",
+  "footer_note": "Qiimayaashu waa tilmaamayaal waana dib u dhici karaan. Ma aha talo maalgelin.",
+  "about": "Ku saabsan",
+  "privacy": "Qarsoodiga (Privacy policy)",
+  "contact": "Nala soo xiriir",
+  "theme": "Muuqaalka",
+  "language": "Luqadda",
+  "country": "Dalka",
+  "faq_title": "Su'aalaha inta badan la isweydiiyo",
+  "q1": "Waa maxay qiimaha {a} ee {country} maanta?",
+  "a1": "Qiimaha {a} ee {country} maanta waa {p} {cur} {u} kiiba. Waa qiimaha spot-ka adduunka oo loo beddelay sicirka sarifka ugu dambeeyay, waxaana la cusbooneysiiyaa dhowrkii daqiiqoba.",
+  "q2": "Maxaa qiimaha maxalliga ahi uga duwan yahay kan adduunka?",
+  "a2": "Dukaamadu waxay ku daraan kharashka farsamaynta, canshuuro, cashuuraha soo dejinta iyo faa'iidada ganacsadaha qiimaha spot-ka adduunka, sidaas darteed qiimaha tafaariiqda ee {country} badanaa wuu ka sarreeyaa.",
+  "q3": "Immisa jeer ayaa qiimaha la cusbooneysiiyaa?",
+  "a3": "Qiimayaasha suuqa ee tooska ah waxaa la cusbooneysiiyaa dhowrkii daqiiqoba. Qiimayaasha aan lahayn quudin toos ah waxaa loo cusbooneysiiyaa gacanta waxayna muujiyaan waqtigoodii ugu dambeeyay ee cusbooneysiinta.",
+  "title": "Qiimaha {a} ee {country} maanta | {u} kiiba oo {cur} ah",
+  "desc": "Qiimaha tooska ah ee {a} ee {country} oo {cur} ah: garaamkiiba, wiqiyaddiiba iyo kiiladiiba, jaantuska qiimaha iyo qiimaha adduunka iyo kan maxalliga ah. Waxaa la cusbooneysiiyaa dhowrkii daqiiqoba.",
+  "title_idx": "Tusaha {a} maanta | qiime toos ah iyo jaantus",
+  "desc_idx": "Qiimaha tooska ah ee tusaha {a}, isbeddelka maalinlaha ah iyo jaantuska qiimaha. Waxaa la cusbooneysiiyaa dhowrkii daqiiqoba.",
+  "history_note": "Taariikhda waxaa laga dhisay xiritaannada maalinlaha ah.",
+  "unit_label": "Halbeeg",
+  "sample_note": "Xog tusaale ah",
+  "nav_all": "Suuqyada",
+  "nav_rates": "Lacagaha",
+  "nav_calc": "Xisaabiyeyaasha",
+  "cat_precious": "Macdanta qaaliga ah",
+  "cat_industrial": "Macdanta warshadaha",
+  "cat_energy": "Tamarta",
+  "cat_agri": "Beeraha",
+  "cat_index": "Tusayaasha saamiyada",
+  "cat_crypto": "Crypto",
+  "bars_title": "Baararka iyo qadaadiicda {a}: qiimaha iibka iyo iibinta oo {cur} ah",
+  "bar_size": "Cabbirka",
+  "bar_buy": "Ka iibso ganacsadaha",
+  "bar_sell": "Dib u iibi",
+  "bar_prem": "Kordhinta ka sarreysa spot-ka",
+  "bars_note": "Qiimayaasha caadiga ah ee ganacsatada oo ku saleysan qiimaha adduunka iyo kordhinta caadiga ah. Qiimayaasha dhabta ahi way ku kala duwan yihiin dukaan iyo maalinba.",
+  "used_title": "{a} la isticmaalay iyo jajab: qiimaha dib-u-iibsiga garaamkiiba oo {cur} ah",
+  "used_note": "Dahabka la isticmaalay badanaa waxaa dib loogu iibsadaa qiimo ka hooseeya kan cusub. Kuwani waa qiyaaso caadi ah.",
+  "used_col": "Dib-u-iibsi garaamkiiba",
+  "rates_title": "Sicirka sarifka ee ka dhanka ah {cur}",
+  "rates_sub": "Sicirrada bartamaha suuqa, saacaddiiba la cusbooneysiiyo",
+  "rates_desc": "Sicirrada sarifka tooska ah ee lacagaha waaweyn ee adduunka oo ka dhanka ah {cur}, iyo beddele lacageed.",
+  "rates_page_title": "Sicirka sarifka lacagaha iyo beddelaha ee {country}",
+  "conv_title": "Beddelaha lacagta",
+  "conv_amount": "Cadadka",
+  "conv_from": "Ka",
+  "conv_to": "U",
+  "conv_result": "{amount} {from} = {value} {to}",
+  "calc_page_title": "Xisaabiyaha dahabka iyo xisaabiyaha sekada ee {country}",
+  "calc_page_desc": "Xisaabi qiimaha dahabkaaga miisaanka iyo karaatka oo {cur} ah, oo hubi sekada dahabka iyo qalinka adigoo isticmaalaya qiimayaasha maanta.",
+  "calc_title": "Xisaabiyaha qiimaha dahabka",
+  "calc_weight": "Miisaanka",
+  "calc_unit": "Halbeegga",
+  "calc_karat": "Karaatka",
+  "calc_value": "Qiimaha la qiyaasay",
+  "calc_note": "Wuxuu ku saleysan yahay qiimaha adduunka. Dukaamadu way ka yar bixiyaan intaas dahabka la isticmaalay.",
+  "zakat_title": "Sekada dahabka iyo qalinka",
+  "zakat_nisab_gold": "Nisaabka dahabka (85 garaam)",
+  "zakat_nisab_silver": "Nisaabka qalinka (595 garaam)",
+  "zakat_gold_g": "Dahabkaaga, garaam ahaan (u dhigma 24K)",
+  "zakat_silver_g": "Qalinkaaga, garaam ahaan",
+  "zakat_due": "Sekada waajibka ah (2.5%)",
+  "zakat_note": "Seko waxay waajib ku tahay maal la hayay sannad qamari ah oo ka sarreeya nisaabka. Tani waa tilmaan, weydii culimo kiiskaaga.",
+  "zakat_below": "Ka hooseeya nisaabka: seko kuma waajibto cadadkan.",
+  "related_title": "Raadinada caanka ah",
+  "retail_basis": "Wuxuu ku saleysan yahay {n} ilo maxalli ah, la hubiyay {d}.",
+  "u_share": "saami",
+  "u_rate": "sicir",
+  "u_mbf": "1,000 fuud oo loox ah",
+  "cat_stock": "Saamiyada",
+  "cat_forex": "Lamaanayaasha lacagaha",
+  "cat_construction": "Qalabka dhismaha",
+  "perf_title": "Waxqabadka",
+  "p_7d": "1 toddobaad",
+  "p_30d": "1 bil",
+  "p_90d": "3 bilood",
+  "p_ytd": "Sannadka ilaa hadda",
+  "p_1y": "1 sano",
+  "p_5y": "5 sano",
+  "range52": "Baaxadda 52 toddobaad",
+  "ath": "Kan ugu sarreeya xogteenna",
+  "atl": "Kan ugu hooseeya xogteenna",
+  "since": "Taariikhda tan iyo {d}",
+  "about_title": "Ku saabsan {a}",
+  "drivers_title": "Maxaa qiimaha dhaqaajiya",
+  "uses_title": "Maxaa loo isticmaalaa",
+  "source_note": "Isha: {s}. Qiimayaashu waa tilmaamayaal waana dib u dhici karaan.",
+  "about_stock": "Saamiyada {a} waxaa lagu qiimeeyaa {c}. Boggu wuxuu muujinayaa qiimihii ugu dambeeyay ee dib u dhacay, isbeddelka maanta iyo muddooyin dheer, iyo isla qiimahaas oo loo beddelay lacago kale.",
+  "about_forex": "{a} wuxuu muujinayaa inta lacagta labaad ah ee hal halbeeg oo lacagta hore ahi iibsan karo. Sicirradu waxay la socdaan sicirka dulsaarka, sicir-bararka, ganacsiga iyo wararka dhaqaale ee labada dalba.",
+  "about_crypto": "{a} waa lacag crypto ah. Qiimaheeda waxaa dejiya ganacsiga suuqyada sarifka habeen iyo maalinba si dhakhso ahna wuu isu beddeli karaa. Boggu wuxuu muujinayaa qiimaha tooska ah, isbeddelka muddooyin kala duwan iyo qiimaha lacago kale.",
+  "about_commodity": "{a} waa badeeco ganacsi. Qiimaheedu wuxuu raacaa sahayda, baahida, cimilada, lacagaha iyo wararka. Boggu wuxuu muujinayaa qiimihii ugu dambeeyay, isbeddelka muddooyin kala duwan iyo qiimaha lacago kale.",
+  "about_index": "{a} wuxuu cabbiraa sida dambiil saamiyo ahi u shaqeyso. Qiimuhu wuxuu ku jiraa dhibcaha tusaha wuxuuna la socdaa qiimayaasha saamiyada shirkadaheeda.",
+  "tail_list_title": "Saamiyo, crypto, lamaanayaal lacageed iyo badeecooyin kale",
+  "tail_list_desc": "Qiimayaal toos ah oo saamiyada adduunka, lacago crypto oo dheeraad ah, lamaanayaal lacageed iyo badeecooyin dheeraad ah, oo wata jaantusyo iyo waxqabad.",
+  "tail_title": "Qiimaha {a} maanta | qiime toos ah iyo jaantus",
+  "tail_desc": "Qiimaha tooska ah ee {a} oo wata jaantus iyo waxqabad 1 toddobaad, 1 bil, 1 sano iyo ka badan. Waxaa la cusbooneysiiyaa dhowrkii daqiiqoba.",
+  "nav_dev": "Horumarayaasha",
+  "nav_compare": "Isbarbar dhig",
+  "terms": "Shuruudaha isticmaalka",
+  "disclaimer": "Afeef",
+  "cookies": "Siyaasadda cookies-ka",
+  "developers": "API-ga horumarayaasha",
+  "alert_title": "Hel digniin qiime",
+  "alert_email": "Iimaylkaaga",
+  "alert_target": "Qiimaha bartilmaameedka ({cur})",
+  "alert_above": "Ka kaco kor",
+  "alert_below": "Ka dhaco hoos",
+  "alert_submit": "Samee digniin",
+  "alert_ok": "Digniinta waa la kaydiyay. Hal mar ayaan kuugu soo diri doonnaa iimayl marka qiimuhu dhaafo bartilmaameedkaaga.",
+  "alert_err": "Digniinta lama kaydin karin. Hubi iimaylka iyo qiimaha oo isku day mar kale.",
+  "alert_privacy": "Iimaylkaaga waxaan u isticmaalnaa oo keliya inaan kuugu soo dirno digniintan.",
+  "contact_title": "Noo soo dir farriin",
+  "contact_name": "Magacaaga",
+  "contact_email": "Iimaylkaaga",
+  "contact_msg": "Farriinta",
+  "contact_send": "Dir",
+  "contact_ok": "Mahadsanid. Farriintaada waa la diray.",
+  "contact_err": "Farriinta lama diri karin. Fadlan isku day mar kale goor dambe.",
+  "dev_title": "API qiime oo bilaash ah",
+  "dev_desc": "Qiimayaashayada ku isticmaal app-kaaga ama boggaaga. Furayaasha bilaashka ah waxay ku kooban yihiin 1,000 codsi maalintii. Fadlan xus site-ka.",
+  "dev_endpoints": "Endpoints-ka",
+  "dev_request": "Hel fure API oo bilaash ah",
+  "dev_email": "Iimaylkaaga",
+  "dev_purpose": "Maxaad dhisi doontaa?",
+  "dev_get": "Hel furaha",
+  "dev_key": "Furahaaga API (kaydso hadda, hal mar keliya ayaa la muujiyaa)",
+  "dev_err": "Furaha lama samayn karin. Hubi iimaylka oo isku day mar kale.",
+  "dev_usage": "Furaha ku dir header-ka x-api-key.",
+  "cmp_title": "Isbarbar dhig laba hanti",
+  "cmp_a": "Hantida hore",
+  "cmp_b": "Hantida labaad",
+  "cmp_ratio": "Saamiga (tan hore oo loo qaybiyay tan labaad)",
+  "cmp_now": "Hadda",
+  "cmp_desc": "Isbarbar dhig laba hanti oo kasta: saamiga u dhexeeya muddo ka dib, tusaale ahaan saamiga dahabka iyo qalinka.",
+  "cmp_page_title": "Isbarbar dhig qiimayaasha iyo saamiyada ee {country}",
+  "roi_title": "Xisaabiyaha faa'iidada",
+  "roi_buy": "Qiimaha iibsiga",
+  "roi_amount": "Cadadka",
+  "roi_now": "Qiimaha hadda",
+  "roi_profit": "Faa'iido ama khasaaro",
+  "roi_pct": "Soo celinta",
+  "units_title": "Beddelaha halbeegyada",
+  "units_value": "Qiimaha",
+  "units_from": "Ka",
+  "units_to": "U",
+  "calc_tools_desc": "Xisaabiyeyaal qiimaha dahabka, sekada, faa'iidada iyo halbeegyada.",
+  "nav_costs": "Kharashyada",
+  "costs_title": "Qiimaha nolosha ee {country}: qiimaha shidaalka, korontada iyo Big Mac",
+  "costs_desc": "Qiimayaasha ugu dambeeyay ee bamka, tariifka korontada guryaha iyo qiimaha Big Mac ee {country}, oo {cur} ah, oo wata ilo.",
+  "fuel_h": "Qiimaha shidaalka",
+  "petrol95": "Batrool (95 octane)",
+  "diesel": "Diisal",
+  "lpg": "LPG (gaaska baabuurta)",
+  "per_litre": "liitarkiiba",
+  "elec_h": "Korontada guryaha",
+  "elec_note": "Celceliska qiimaha guryaha kWh kiiba oo ay ku jiraan dhammaan canshuuraha",
+  "per_kwh": "kWh kiiba",
+  "bigmac_h": "Qiimaha Big Mac",
+  "bigmac_note": "Hal Big Mac ee {country}, hab fudud oo lagu isbarbar dhigo qiimaha nolosha",
+  "costs_asof": "Xogta ilaa {date}",
+  "costs_source": "Isha: {src}",
+  "costs_note": "Tirooyinkani si tartiib ah ayay isu beddelaan, waxaa la cusbooneysiiyaa dhowrkii biloodba waxaana la muujiyaa oo keliya meesha il daabacan ay ka jirto.",
+  "u_sheet": "xaashi",
+  "u_m3": "mitir kuyuubig ah",
+  "nav_coins": "Qadaadiic iyo halbeegyo",
+  "coins_title": "Qadaadiicda dahabka iyo halbeegyada ee {country}: qiimaha ku jira dahabka",
+  "coins_desc": "Qiimaha dahabka ku jira qadaadiicda caanka ah iyo halbeegyada dahabka maxalliga ah ee {country}, oo {cur} ah, oo ku saleysan qiimaha dahabka tooska ah.",
+  "coin_weight": "Miisaanka",
+  "coin_fine": "Daahirnimada",
+  "coin_pure": "Dahab saafi ah",
+  "coin_value": "Qiimaha dahabka",
+  "coins_note": "Dahabka ku jira oo keliya, oo qiimaha spot-ka tooska ah ah. Qiimayaasha ganacsatadu waxay ku daraan kordhin, kharashka farsamaynta iyo canshuuro, sidaas darteed way ka sarreeyaan."
+ },
+ "assets": {
+  "gold": "Dahab",
+  "silver": "Qalin",
+  "platinum": "Balatinum",
+  "palladium": "Balaadiyam",
+  "copper": "Naxaas",
+  "aluminum": "Alumiiniyam",
+  "nickel": "Niikal",
+  "zinc": "Sinki",
+  "lead": "Raasaas",
+  "tin": "Daasad",
+  "cobalt": "Koobaalt",
+  "lithium": "Liitiyam",
+  "uranium": "Yuraaniyam",
+  "iron-ore": "Macdanta birta",
+  "steel": "Bir",
+  "wti-oil": "Saliidda cayriin ee WTI",
+  "brent-oil": "Saliidda cayriin ee Brent",
+  "natural-gas": "Gaaska dabiiciga ah",
+  "gasoline": "Baansiin",
+  "heating-oil": "Saliidda kululaynta",
+  "wheat": "Sarreen",
+  "corn": "Galley",
+  "soybeans": "Digirta soy",
+  "rice": "Bariis",
+  "sugar": "Sonkor",
+  "coffee": "Bun",
+  "cocoa": "Kookoo",
+  "cotton": "Cudbi",
+  "bitcoin": "Bitcoin",
+  "ethereum": "Ethereum",
+  "bnb": "BNB",
+  "xrp": "XRP",
+  "solana": "Solana",
+  "cardano": "Cardano",
+  "dogecoin": "Dogecoin",
+  "tron": "TRON",
+  "polkadot": "Polkadot",
+  "chainlink": "Chainlink",
+  "litecoin": "Litecoin",
+  "avalanche": "Avalanche",
+  "sp500": "S&P 500",
+  "nasdaq": "Nasdaq Composite",
+  "dow-jones": "Dow Jones",
+  "ftse-100": "FTSE 100",
+  "dax": "DAX",
+  "cac-40": "CAC 40",
+  "nikkei-225": "Nikkei 225",
+  "hang-seng": "Hang Seng",
+  "shanghai": "Shanghai Composite",
+  "nifty-50": "Nifty 50",
+  "sensex": "Sensex",
+  "egx30": "EGX 30",
+  "tasi": "Tadawul All Share (TASI)",
+  "bist-100": "BIST 100",
+  "bovespa": "Bovespa",
+  "asx-200": "ASX 200",
+  "tsx": "S&P/TSX Composite",
+  "kospi": "KOSPI",
+  "euro-stoxx-50": "Euro Stoxx 50",
+  "soybean-oil": "Saliidda soy",
+  "soybean-meal": "Cuntada soy",
+  "oats": "Boorash",
+  "orange-juice": "Cabitaanka liinta",
+  "live-cattle": "Lo nool",
+  "feeder-cattle": "Lo quudin",
+  "lean-hogs": "Doofaar caato ah",
+  "milk": "Caano (Class III)",
+  "lumber": "Loox",
+  "coal": "Dhuxul (Newcastle)",
+  "tea": "Shaah",
+  "palm-oil": "Saliidda timirta",
+  "coconut-oil": "Saliidda qumbaha",
+  "sunflower-oil": "Saliidda gabbaldayaha",
+  "rapeseed-oil": "Saliidda rapeseed",
+  "rubber": "Cinjir dabiici ah",
+  "urea": "Bacriminta urea",
+  "dap": "Bacriminta DAP",
+  "potash": "Botaash (potassium chloride)",
+  "phosphate-rock": "Dhagaxa phosphate",
+  "beef": "Hilib lo'aad",
+  "chicken": "Digaag",
+  "banana": "Muus",
+  "orange": "Liin macaan",
+  "fish-meal": "Cuntada kalluunka",
+  "plywood": "Plywood",
+  "sawnwood": "Loox la jaray (Malaysia)"
+ },
+ "kw": {
+  "price": "qiimaha",
+  "today": "maanta",
+  "live": "toos",
+  "rate": "sicirka",
+  "per_gram": "garaamkiiba",
+  "ounce": "wiqiyad",
+  "bar": "baar",
+  "used": "la isticmaalay",
+  "karat": "karaat",
+  "chart": "jaantus",
+  "convert": "beddele",
+  "calculator": "xisaabiye",
+  "zakat": "seko"
+ },
+ "legal": {
+  "about": [
+   "{site} wuxuu muujiyaa qiimayaal toos ah oo dahab, qalin, macdan kale, tamar, dalagyo, saamiyo, tusayaal, lacago crypto iyo lacago ah oo lacagtaada ah, dalal iyo luqado badan.",
+   "Qiimayaashu waxay ka yimaadaan quudino xog suuqeed oo dadweyne waxaana la cusbooneysiiyaa dhowrkii daqiiqoba. Qiimayaasha qaarkood waxaa laga cusbooneysiiyaa boggag dadweyne ama gacanta waxayna muujiyaan ishooda.",
+   "Qiyaasaha tafaariiqda maxalliga ahi waxay ku daraan canshuuraha caadiga ah, kharashka farsamaynta iyo kordhinta ganacsatada qiimaha adduunka, iyadoo ilaha iyo taariikhda la muujiyay. Waa qiyaaso, ma aha qiime rasmi ah.",
+   "Waxaan sidoo kale bixinnaa xisaabiyeyaal qiimaha dahabka, sekada, faa'iidada iyo halbeegyada, beddele lacageed iyo digniino qiime."
+  ],
+  "privacy": [
+   "Ma weydiisanno akoonno ama xog shakhsi ah. Waxaan ku kaydinnaa browser-kaaga oo keliya doorashadaada luqadda, dalka iyo muuqaalka.",
+   "Xayeysiisyada, marka la furo, waxaa bixiya Google AdSense, kaas oo isticmaali kara cookies si uu u muujiyo xayeysiisyo khuseeya. Tan waxaad ka maamuli kartaa dejimahaaga xayeysiiska Google.",
+   "Tirakoobyo booqasho oo aan la aqoonsan karin oo isku celcelis ah ayaa la ururin karaa si loo hagaajiyo site-ka."
+  ],
+  "contact": [
+   "Su'aalo, sixiddo ama codsiyo iskaashi: fadlan isticmaal ciwaanka xiriirka ee ku daabacan boggan marka site-ku noolaado.",
+   "Haddii aad aragto qiime khaldan, noo sheeg hantida, dalka iyo meesha aad ku aragtay qiimaha saxda ah."
+  ],
+  "terms": [
+   "Markaad isticmaasho {site} waxaad oggolaatay shuruudahan. Site-ka waxaa loo bixiyaa macluumaad guud.",
+   "Qiimayaasha, jaantusyada iyo qiyaasuhu waa tilmaamayaal, way dib u dhici karaan ama khaldami karaan, mana aha in loo isticmaalo saldhigga keliya ee ganacsi ama iibsi.",
+   "Ma nuqulin kartid xogta guud ahaan mana dib u iibin kartid. Helitaanka otomaatiga ah u isticmaal API-geenna bilaashka ah oo xus site-ka.",
+   "Waxaan beddeli karnaa ama joojin karnaa qayb kasta oo adeegga ah wakhti kasta mana mas'uul ka nihin khasaaro ka dhasha isticmaalkiisa."
+  ],
+  "disclaimer": [
+   "{site} ma aha dillaal, bangi ama la-taliye maaliyadeed mana bixiyo talo maalgelin.",
+   "Qiyaasaha tafaariiqda maxalliga ah, kordhinta baararka iyo tirooyinka dib-u-iibsigu waa qiyaaso laga dhisay ilo dadweyne. Dukaamadu way kala duwan yihiin, had iyo jeer qiimaha ka xaqiiji iibiyaha.",
+   "Waxqabadkii hore ma saadaaliyo natiijooyinka mustaqbalka. Maalgelinta macdanta, saamiyada iyo lacagaha crypto waxay wadataa khatar, oo ay ku jirto luminta lacagta la geliyay."
+  ],
+  "cookies": [
+   "Waxaan isticmaalnaa oo keliya kaydinta browser-ka ee loo baahan yahay si loo xasuusto luqaddaada, dalkaaga iyo muuqaalkaaga.",
+   "Xayeysiisyada, marka la furo, waxaa bixiya Google AdSense, kaas oo dejin kara cookies si uu u muujiyo xayeysiisyo khuseeya. Tan waxaad ka maamuli kartaa dejimahaaga xayeysiiska Google.",
+   "Booqdayaasha gobollada u baahan oggolaansho waxaa la weydiin doonaa ka hor inta aan cookies-ka xayeysiiska la isticmaalin."
+  ],
+  "developers": [
+   "API-ga qiimahayagu waa bilaash mashruucyada yaryar. Samee fure hoos oo ku dir header-ka x-api-key.",
+   "Endpoints-ka: /v1/overview dhammaan qiimayaasha iyo waxqabadka, /v1/chart/SYMBOL?days=365 taariikhda, /v1/rates sicirrada lacagaha.",
+   "Furayaasha bilaashka ahi waxay oggol yihiin 1,000 codsi maalintii. Jawaabaha waxaa la kaydiyaa daqiiqad, fadlan ha wicin si ka dhakhso badan taas.",
+   "Fadlan xus site-ka markaad muujiso qiimayaashayada."
+  ]
+ },
+ "content": {
+  "gold": {
+   "about": "Dahabku waa macdanta qaaliga ah ee ugu haysta badan waana kayda qiimaha ee dhaqameed. Qiimaheeda waxaa lagu sheegaa wiqiyadda troy adduunka oo dhan iyo garaam ama toola suuqyo maxalli ah oo badan, dahabka la xirtana waxaa lagu iibiyaa karaat laga bilaabo 10K ilaa 24K.",
+   "drivers": [
+    "Sicirka dulsaarka iyo doollarka Maraykanka",
+    "Sicir-bararka iyo hubanti la'aanta dhaqaale ama siyaasadeed",
+    "Iibsiga bangiyada dhexe iyo baahida maalgelinta"
+   ],
+   "uses": [
+    "Dahabka la xirto iyo hadiyadaha",
+    "Baararka iyo qadaadiicda maalgelinta",
+    "Elektaroonigga iyo ilkaha"
+   ]
+  },
+  "silver": {
+   "about": "Qalintu waa macdan qaali ah iyo macdan warshadeed labadaba. Waxaa lagu qiimeeyaa wiqiyadda troy waxaana lagu iibiyaa baarar, qadaadiic iyo dahab la xirto oo daahirnimadoodu tahay sida 999, 925 iyo 800.",
+   "drivers": [
+    "Baahida warshadaha ee ka timaadda muraayadaha qoraxda iyo elektaroonigga",
+    "Qiimaha dahabka iyo doollarka Maraykanka",
+    "Baahida maalgelinta ee baararka iyo qadaadiicda"
+   ],
+   "uses": [
+    "Dahabka la xirto iyo qalabka qalinka",
+    "Muraayadaha qoraxda iyo elektaroonigga",
+    "Baararka iyo qadaadiicda maalgelinta"
+   ]
+  },
+  "platinum": {
+   "about": "Balatinumku waa macdan qaali ah oo naadir ah oo cufnaan leh, taas oo muddooyin badan miisaan ahaan ka qiimo badan dahabka. Waxaa lagu qiimeeyaa wiqiyadda troy.",
+   "drivers": [
+    "Baahida ka timaadda qalabka qiiqa baabuurta (catalytic converters)",
+    "Sahayda macdanta, badanaa Koonfur Afrika iyo Ruushka",
+    "Baahida maalgelinta iyo qiimaha dahabka"
+   ],
+   "uses": [
+    "Qalabka qiiqa baabuurta",
+    "Dahabka la xirto",
+    "Warshadaha kiimikada iyo tiknoolajiyadda hydrogen-ka"
+   ]
+  },
+  "palladium": {
+   "about": "Balaadiyamku waa macdan qaali ah oo naadir ah oo badanaa loo isticmaalo qalabka qiiqa baabuurta batroolka. Waxaa lagu qiimeeyaa wiqiyadda troy.",
+   "drivers": [
+    "Soo saarista baabuurta iyo xeerarka qiiqa",
+    "Sahayda macdanta ee Ruushka iyo Koonfur Afrika",
+    "Ku beddelashada balatinum"
+   ],
+   "uses": [
+    "Qalabka qiiqa baabuurta",
+    "Elektaroonigga",
+    "Ilkaha iyo dahabka la xirto"
+   ]
+  },
+  "copper": {
+   "about": "Naxaasku waa macdanta warshadaha ee halbeegga ah. Qiimaheeda waxaa lagu sheegaa tan mitirig ah waxaana loo daawadaa calaamad caafimaadka dhaqaalaha adduunka.",
+   "drivers": [
+    "Baahida dhismaha iyo wax soo saarka, gaar ahaan Shiinaha",
+    "Sahayda macdanta iyo kaydka",
+    "Doollarka Maraykanka iyo siyaasadda ganacsiga"
+   ],
+   "uses": [
+    "Fiilooyinka korontada iyo shabakadaha korontada",
+    "Dhismaha iyo tuubooyinka",
+    "Baabuurta korontada iyo tamarta la cusbooneysiin karo"
+   ]
+  },
+  "aluminum": {
+   "about": "Alumiiniyamku waa macdan fudud oo si ballaaran loo isticmaalo, waxaa laga soo saaraa bauxite iyadoo koronto badan la isticmaalayo. Qiimaheeda waxaa lagu sheegaa tan mitirig ah.",
+   "drivers": [
+    "Kharashka tamarta ee dhalaalinta",
+    "Baahida baabuurta, baakadaha iyo dhismaha",
+    "Soo saarista Shiinaha iyo cashuuraha ganacsiga"
+   ],
+   "uses": [
+    "Baakadaha iyo daasadaha",
+    "Baabuurta iyo diyaaradaha",
+    "Dhismaha"
+   ]
+  },
+  "nickel": {
+   "about": "Niikalku waa macdan loo isticmaalo samaynta birta aan miririn (stainless steel) iyo baytariyada. Qiimaheeda waxaa lagu sheegaa tan mitirig ah Suuqa Macdanta London.",
+   "drivers": [
+    "Baahida birta aan miririn",
+    "Baahida baytariyada baabuurta korontada",
+    "Sahayda Indonesia iyo Filibiin"
+   ],
+   "uses": [
+    "Birta aan miririn",
+    "Baytariyada",
+    "Daloolada (alloys)"
+   ]
+  },
+  "zinc": {
+   "about": "Sinkiga badanaa waxaa loo isticmaalaa in birta laga ilaaliyo mirirka (galvanize). Qiimaheeda waxaa lagu sheegaa tan mitirig ah.",
+   "drivers": [
+    "Baahida birta iyo dhismaha",
+    "Sahayda macdanta iyo wax soo saarka dhalaaliyeyaasha",
+    "Qiimaha tamarta ee Yurub iyo Shiinaha"
+   ],
+   "uses": [
+    "Ilaalinta birta mirirka",
+    "Naxaasta jaallaha ah iyo daloolada",
+    "Baytariyada"
+   ]
+  },
+  "lead": {
+   "about": "Raasaasku waa macdan cufnaan leh oo badanaa loo isticmaalo baytariyada baabuurta. Qiimaheeda waxaa lagu sheegaa tan mitirig ah.",
+   "drivers": [
+    "Baahida baabuurta iyo baytariyada",
+    "Sahayda dib-u-warshadeynta",
+    "Wax soo saarka macdanta iyo xeerarka deegaanka"
+   ],
+   "uses": [
+    "Baytariyada baabuurta",
+    "Ilaalinta shucaaca",
+    "Fiilooyinka iyo daloolada"
+   ]
+  },
+  "tin": {
+   "about": "Daasaddu waa macdan naadir ah oo badanaa loo isticmaalo alxanka elektaroonigga. Qiimaheeda waxaa lagu sheegaa tan mitirig ah.",
+   "drivers": [
+    "Baahida elektaroonigga iyo chips-ka",
+    "Sahayda macdanta ee Indonesia, Myanmar iyo Peru",
+    "Kaydka iyo xeerarka ganacsiga"
+   ],
+   "uses": [
+    "Alxanka elektaroonigga",
+    "Daasadaha cuntada",
+    "Kiimikooyinka"
+   ]
+  },
+  "cobalt": {
+   "about": "Koobaaltku waa macdan baytari oo badanaa laga qodo Jamhuuriyadda Dimuqraadiga ee Congo. Qiimaheeda waxaa lagu sheegaa tan mitirig ah.",
+   "drivers": [
+    "Baahida baabuurta korontada iyo baytariyada",
+    "Sahayda macdanta Congo iyo xeerarka dhoofinta",
+    "Isbeddelada kiimikada baytariyada"
+   ],
+   "uses": [
+    "Baytariyada",
+    "Daloolada xoogga badan (superalloys)",
+    "Birlabta (magnets)"
+   ]
+  },
+  "lithium": {
+   "about": "Lithium carbonate waa alaabta ceeriin ee ugu weyn baytariyada dib loo dallaci karo. Qiimaha la muujiyay waa carbonate-ka heerka baytariga ee Shiinaha, oo loo beddelay doollarka Maraykanka tan mitirig kiiba.",
+   "drivers": [
+    "Iibka baabuurta korontada",
+    "Sahayda cusub ee macdanta iyo sifeynta",
+    "Siyaasadda dawladda ee baytariyada"
+   ],
+   "uses": [
+    "Baytariyada baabuurta korontada",
+    "Taleefannada iyo laptop-yada",
+    "Kaydinta tamarta"
+   ]
+  },
+  "uranium": {
+   "about": "Yuraaniyamku waa shidaalka warshadaha tamarta nukliyeerka. Qiimaheeda waxaa lagu sheegaa doollarka Maraykanka rodolkii U3O8.",
+   "drivers": [
+    "Dib u furista warshadaha nukliyeerka iyo reactors cusub",
+    "Wax soo saarka macdanta, badanaa Kazakhstan iyo Kanada",
+    "Kaydinta dawladaha iyo cunaqabataynta"
+   ],
+   "uses": [
+    "Tamarta nukliyeerka",
+    "Isotopes-ka caafimaadka"
+   ]
+  },
+  "iron-ore": {
+   "about": "Macdanta birtu waa alaabta ceeriin ee ugu weyn birta. Qiimaha la muujiyay waa mid 62% bir ah oo la geeyo Shiinaha, tan mitirig kiiba.",
+   "drivers": [
+    "Soo saarista birta Shiinaha",
+    "Sahayda Australia iyo Brazil",
+    "Kharashka hantida iyo kaabayaasha"
+   ],
+   "uses": [
+    "Samaynta birta"
+   ]
+  },
+  "steel": {
+   "about": "Birtu waa dalool bir ah oo loo isticmaalo ku dhowaad warshad kasta. Qiimaha la muujiyay waa rebar-ka birta ee Shiinaha, oo loo beddelay doollarka Maraykanka tan mitirig kiiba.",
+   "drivers": [
+    "Baahida dhismaha",
+    "Kharashka macdanta birta iyo dhuxusha coking-ka",
+    "Xaddidaadaha wax soo saarka ee dawladda"
+   ],
+   "uses": [
+    "Dhismayaasha iyo buundooyinka",
+    "Baabuurta iyo mishiinnada"
+   ]
+  },
+  "steel-hrc": {
+   "about": "Steel coil-ka kulul ee la duubay waa badeeco bir siman oo loo isticmaalo wax soo saarka. Qiimaha la muujiyay waa gaarsiinta Midwest-ka Maraykanka tan mitirig kiiba.",
+   "drivers": [
+    "Baahida Maraykanka ee baabuurta iyo dhismaha",
+    "Cashuuraha soo dejinta iyo tartanka",
+    "Kharashka alaabta ceeriin iyo tamarta"
+   ],
+   "uses": [
+    "Baabuurta iyo qalabka guriga",
+    "Tuubooyinka iyo dhismaha"
+   ]
+  },
+  "lumber": {
+   "about": "Mustaqbalka looxu wuxuu raacaa qiimaha alwaaxda jilicsan ee loo isticmaalo dhismaha guryaha, waxaana lagu sheegaa 1,000 fuud oo loox ah kiiba.",
+   "drivers": [
+    "Bilowga dhismaha guryaha iyo sicirka amaahda guryaha",
+    "Wax soo saarka warshadaha looxa iyo dabka kaymaha",
+    "Cashuuraha ganacsiga ee Maraykanka iyo Kanada"
+   ],
+   "uses": [
+    "Qaab dhismeedka guryaha",
+    "Alaabta guriga iyo baakadaha"
+   ]
+  },
+  "wti-oil": {
+   "about": "WTI waa halbeegga Maraykanka ee saliidda cayriin, waxaa lagu sheegaa fuustadiiba waxaana la geeyaa Cushing, Oklahoma.",
+   "drivers": [
+    "Go'aannada wax soo saarka OPEC iyo Maraykanka",
+    "Kobaca dhaqaalaha adduunka",
+    "Kaydka, siyaasadda juqraafiga iyo doollarka Maraykanka"
+   ],
+   "uses": [
+    "Batrool, diisal iyo shidaalka diyaaradaha",
+    "Balaastigga iyo kiimikooyinka"
+   ]
+  },
+  "brent-oil": {
+   "about": "Brent waa halbeegga adduunka ee saliidda cayriin, waxaa lagu sheegaa fuustadiiba, wuxuuna qiimeeyaa inta badan saliidda lagu ganacsado meel ka baxsan Maraykanka.",
+   "drivers": [
+    "Go'aannada wax soo saarka OPEC+",
+    "Baahida adduunka, gaar ahaan Shiinaha iyo Hindiya",
+    "Isku dhacyada iyo cunaqabataynta gobollada soo saara"
+   ],
+   "uses": [
+    "Batrool, diisal iyo shidaalka diyaaradaha",
+    "Balaastigga iyo kiimikooyinka"
+   ]
+  },
+  "natural-gas": {
+   "about": "Gaaska dabiiciga ah waxaa halkan lagu sheegaa qiimaha Henry Hub ee Maraykanka MMBtu kiiba. Waxaa loo isticmaalaa kululaynta, dhalinta korontada iyo warshadaha.",
+   "drivers": [
+    "Cimilada iyo baahida kululaynta",
+    "Heerarka kaydka iyo wax soo saarka",
+    "Dhoofinta gaaska dabiiciga ah ee la dareeriyay"
+   ],
+   "uses": [
+    "Dhalinta korontada",
+    "Kululaynta iyo karinta guriga",
+    "Bacriminta iyo kiimikooyinka"
+   ]
+  },
+  "gasoline": {
+   "about": "Mustaqbalka baansiinku wuxuu raacaa qiimaha jumlada ee batroolka doollarka Maraykanka galankiiba.",
+   "drivers": [
+    "Qiimaha saliidda cayriin",
+    "Wax soo saarka sifeynta iyo xilliga wadista",
+    "Kaydka iyo xeerarka"
+   ],
+   "uses": [
+    "Shidaalka baabuurta"
+   ]
+  },
+  "heating-oil": {
+   "about": "Mustaqbalka saliidda kululaynta wuxuu raacaa jumlada diisalka iyo shidaalka kululaynta doollarka Maraykanka galankiiba.",
+   "drivers": [
+    "Qiimaha saliidda cayriin",
+    "Cimilada jiilaalka",
+    "Baahida diisalka ee baabuurta waaweyn iyo warshadaha"
+   ],
+   "uses": [
+    "Kululaynta guriga",
+    "Shidaalka diisalka"
+   ]
+  },
+  "wheat": {
+   "about": "Sarreentu waa mid ka mid ah badarka cuntada ee ugu waaweyn adduunka. Qiimaha waxaa lagu sheegaa bushel kiiba suuqa sarifka Chicago.",
+   "drivers": [
+    "Cimilada gobollada ugu waaweyn ee beerista",
+    "Dhoofinta Ruushka, Ukraine, Maraykanka iyo Midowga Yurub",
+    "Kaydka, qiimaha tamarta iyo doollarka Maraykanka"
+   ],
+   "uses": [
+    "Rootiga, baastada iyo burka",
+    "Cuntada xoolaha"
+   ]
+  },
+  "corn": {
+   "about": "Galleydu waa badar cunto iyo quudin weyn waana isha ethanol. Qiimaha waxaa lagu sheegaa bushel kiiba suuqa sarifka Chicago.",
+   "drivers": [
+    "Dalagga Maraykanka iyo Brazil",
+    "Baahida ethanol iyo cuntada xoolaha",
+    "Cimilada iyo dhoofinta"
+   ],
+   "uses": [
+    "Cuntada xoolaha",
+    "Shidaalka ethanol",
+    "Cuntada iyo sharoobada"
+   ]
+  },
+  "soybeans": {
+   "about": "Digirta soy waxaa loo farsameeyaa saliid iyo cunto. Qiimaha waxaa lagu sheegaa bushel kiiba suuqa sarifka Chicago.",
+   "drivers": [
+    "Dalagga Maraykanka, Brazil iyo Argentina",
+    "Baahida soo dejinta Shiinaha",
+    "Siyaasadda shidaalka noolaha (biofuel)"
+   ],
+   "uses": [
+    "Saliidda karinta",
+    "Cuntada xoolaha",
+    "Biodiesel"
+   ]
+  },
+  "rice": {
+   "about": "Bariiska qallafsan waa cunto asaasi ah oo bilyanno dad ah. Qiimaha waxaa lagu sheegaa hundredweight kiiba suuqa sarifka Chicago.",
+   "drivers": [
+    "Xaaladaha dabaylaha monsoon iyo dalagga Aasiya",
+    "Xeerarka dhoofinta Hindiya, Thailand iyo Vietnam",
+    "Kaydka iyo qiimaha cuntada"
+   ],
+   "uses": [
+    "Cunto"
+   ]
+  },
+  "sugar": {
+   "about": "Mustaqbalka sonkorta ceeriin wuxuu raacaa qiimaha adduunka ee sonkorta, waxaana lagu sheegaa doollarka Maraykanka rodolkiiba.",
+   "drivers": [
+    "Dalagga qasabka Brazil iyo Hindiya",
+    "Baahida ethanol ee Brazil",
+    "Cimilada iyo lacagaha"
+   ],
+   "uses": [
+    "Cuntada iyo cabitaannada",
+    "Ethanol"
+   ]
+  },
+  "coffee": {
+   "about": "Mustaqbalka bunka Arabica wuxuu raacaa qiimaha adduunka ee miraha bunka, waxaana lagu sheegaa doollarka Maraykanka rodolkiiba.",
+   "drivers": [
+    "Cimilada Brazil iyo Colombia",
+    "Kaydka iyo dhoofinta",
+    "Lacagaha iyo baahida"
+   ],
+   "uses": [
+    "Cabitaannada bunka"
+   ]
+  },
+  "cocoa": {
+   "about": "Mustaqbalka kookaha wuxuu raacaa qiimaha miraha kookaha, waxaana lagu sheegaa doollarka Maraykanka tan mitirig kiiba.",
+   "drivers": [
+    "Dalagga Ivory Coast iyo Ghana",
+    "Cudurada iyo cimilada",
+    "Baahida shukulaatada"
+   ],
+   "uses": [
+    "Shukulaatada iyo macmacaanka",
+    "Waxyaabaha la isku qurxiyo"
+   ]
+  },
+  "cotton": {
+   "about": "Mustaqbalka cudbigu wuxuu raacaa qiimaha adduunka ee cudbiga ceeriin, waxaana lagu sheegaa doollarka Maraykanka rodolkiiba.",
+   "drivers": [
+    "Cimilada Maraykanka, Hindiya iyo Shiinaha",
+    "Baahida dharka",
+    "Qiimaha saliidda iyo lacagaha"
+   ],
+   "uses": [
+    "Dharka iyo maryaha"
+   ]
+  },
+  "bitcoin": {
+   "about": "Bitcoin waa lacagta crypto ee ugu horreysay uguna weyn. Waxay ku ganacsataa suuqyada sarifka habeen iyo maalinba sahaydeeeduna waxay ku kooban tahay 21 milyan oo qadaadiic ah.",
+   "drivers": [
+    "Baahida maalgeliyeyaasha iyo qulqulka ETF",
+    "Sicirka dulsaarka iyo rabitaanka khatarta",
+    "Xeerarka iyo wararka"
+   ]
+  },
+  "ethereum": {
+   "about": "Ethereum waa blockchain loogu talagalay qandaraasyada caqliga leh iyo barnaamijyada, lacagteeda, ether, waa lacagta crypto ee labaad ee ugu weyn.",
+   "drivers": [
+    "Isticmaalka barnaamijyada Ethereum",
+    "Cusbooneysiinta shabakadda iyo khidmadaha",
+    "Dareenka suuqa"
+   ]
+  },
+  "bnb": {
+   "about": "BNB waa lacagta BNB Chain iyo nidaamka suuqa sarifka Binance.",
+   "drivers": [
+    "Dhaqdhaqaaqa sarifka iyo khidmadaha",
+    "Gubista token-ka",
+    "Xeerarka"
+   ]
+  },
+  "xrp": {
+   "about": "XRP waa lacag crypto ah oo loo isticmaalo lacag diris caalami ah oo dhakhso ah XRP Ledger-ka.",
+   "drivers": [
+    "Wararka maxkamadaha iyo xeerarka",
+    "Iskaashiga bangiyada iyo lacag dirista",
+    "Dareenka suuqa"
+   ]
+  },
+  "solana": {
+   "about": "Solana waa blockchain dhakhso badan oo loogu talagalay barnaamijyada iyo lacag dirista, SOL-na waa lacagteeda.",
+   "drivers": [
+    "Dhaqdhaqaaqa barnaamijyada iyo token-ka",
+    "Kalsoonida shabakadda",
+    "Dareenka suuqa"
+   ]
+  },
+  "cardano": {
+   "about": "Cardano waa blockchain proof-of-stake ah, ADA-na waa lacagteeda.",
+   "drivers": [
+    "Horumarka dhismaha",
+    "Staking-ka",
+    "Dareenka suuqa"
+   ]
+  },
+  "dogecoin": {
+   "about": "Dogecoin wuxuu ku bilowday lacag kaftan ah wuxuuna noqday mid ka mid ah lacagaha crypto ee ugu ganacsiga badan.",
+   "drivers": [
+    "Feejignaanta baraha bulshada",
+    "Dareenka suuqa",
+    "Qaadashada lacag diris ahaan"
+   ]
+  },
+  "tron": {
+   "about": "TRON waa blockchain si ballaaran loogu isticmaalo wareejinta stablecoin, TRX-na waa lacagteeda.",
+   "drivers": [
+    "Dhaqdhaqaaqa wareejinta stablecoin",
+    "Khidmadaha shabakadda",
+    "Dareenka suuqa"
+   ]
+  },
+  "polkadot": {
+   "about": "Polkadot wuxuu isku xiraa blockchain-o badan, DOT-na waa lacagteeda.",
+   "drivers": [
+    "Horumarka shabakadda",
+    "Staking-ka",
+    "Dareenka suuqa"
+   ]
+  },
+  "chainlink": {
+   "about": "Chainlink wuxuu blockchain-yada siiyaa xogta adduunka dhabta ah, LINK-na waa lacagteeda.",
+   "drivers": [
+    "Isticmaalka barnaamijyo kale",
+    "Iskaashiyada",
+    "Dareenka suuqa"
+   ]
+  },
+  "litecoin": {
+   "about": "Litecoin waa mid ka mid ah lacagaha crypto ee ugu da'da weyn, waxaa loo sameeyay lacag diris ka dhakhso badan Bitcoin.",
+   "drivers": [
+    "Qiimaha Bitcoin",
+    "Qaadashada lacag diris ahaan",
+    "Dareenka suuqa"
+   ]
+  },
+  "avalanche": {
+   "about": "Avalanche waa madal blockchain oo dhakhso badan, AVAX-na waa lacagteeda.",
+   "drivers": [
+    "Dhaqdhaqaaqa barnaamijyada",
+    "Cusbooneysiinta shabakadda",
+    "Dareenka suuqa"
+   ]
+  },
+  "sp500": {
+   "about": "S&P 500 wuxuu raacaa 500 oo ka mid ah shirkadaha ugu waaweyn Maraykanka waana cabbirka ugu weyn ee suuqa saamiyada Maraykanka.",
+   "drivers": [
+    "Dakhliga shirkadaha",
+    "Sicirka dulsaarka iyo sicir-bararka",
+    "Wararka dhaqaale iyo siyaasadeed"
+   ]
+  },
+  "nasdaq": {
+   "about": "Nasdaq Composite wuxuu raacaa kumannaan saami oo ku qoran Nasdaq, iyadoo miisaan xooggan ay ku leeyihiin shirkadaha tiknoolajiyadda.",
+   "drivers": [
+    "Dakhliga shirkadaha",
+    "Sicirka dulsaarka iyo sicir-bararka",
+    "Wararka dhaqaale iyo siyaasadeed"
+   ]
+  },
+  "dow-jones": {
+   "about": "Dow Jones Industrial Average wuxuu raacaa 30 shirkadood oo waaweyn oo Maraykan ah.",
+   "drivers": [
+    "Dakhliga shirkadaha",
+    "Sicirka dulsaarka iyo sicir-bararka",
+    "Wararka dhaqaale iyo siyaasadeed"
+   ]
+  },
+  "ftse-100": {
+   "about": "FTSE 100 wuxuu raacaa 100 shirkadood ee ugu waaweyn ee ku qoran London.",
+   "drivers": [
+    "Dakhliga shirkadaha",
+    "Sicirka dulsaarka iyo sicir-bararka",
+    "Wararka dhaqaale iyo siyaasadeed"
+   ]
+  },
+  "dax": {
+   "about": "DAX wuxuu raacaa 40 shirkadood oo waaweyn oo Jarmal ah oo ku qoran Frankfurt.",
+   "drivers": [
+    "Dakhliga shirkadaha",
+    "Sicirka dulsaarka iyo sicir-bararka",
+    "Wararka dhaqaale iyo siyaasadeed"
+   ]
+  },
+  "cac-40": {
+   "about": "CAC 40 wuxuu raacaa 40 shirkadood oo waaweyn oo ku qoran Paris.",
+   "drivers": [
+    "Dakhliga shirkadaha",
+    "Sicirka dulsaarka iyo sicir-bararka",
+    "Wararka dhaqaale iyo siyaasadeed"
+   ]
+  },
+  "nikkei-225": {
+   "about": "Nikkei 225 wuxuu raacaa 225 shirkadood oo waaweyn oo ku qoran Tokyo.",
+   "drivers": [
+    "Dakhliga shirkadaha",
+    "Sicirka dulsaarka iyo sicir-bararka",
+    "Wararka dhaqaale iyo siyaasadeed"
+   ]
+  },
+  "hang-seng": {
+   "about": "Hang Seng Index wuxuu raacaa shirkadaha ugu waaweyn ee ku qoran Hong Kong.",
+   "drivers": [
+    "Dakhliga shirkadaha",
+    "Sicirka dulsaarka iyo sicir-bararka",
+    "Wararka dhaqaale iyo siyaasadeed"
+   ]
+  },
+  "shanghai": {
+   "about": "Shanghai Composite wuxuu raacaa dhammaan saamiyada ku qoran Suuqa Sarifka Shanghai.",
+   "drivers": [
+    "Dakhliga shirkadaha",
+    "Sicirka dulsaarka iyo sicir-bararka",
+    "Wararka dhaqaale iyo siyaasadeed"
+   ]
+  },
+  "nifty-50": {
+   "about": "Nifty 50 wuxuu raacaa 50 shirkadood oo waaweyn Suuqa Sarifka Qaranka ee Hindiya.",
+   "drivers": [
+    "Dakhliga shirkadaha",
+    "Sicirka dulsaarka iyo sicir-bararka",
+    "Wararka dhaqaale iyo siyaasadeed"
+   ]
+  },
+  "sensex": {
+   "about": "Sensex wuxuu raacaa 30 shirkadood oo waaweyn Suuqa Sarifka Bombay.",
+   "drivers": [
+    "Dakhliga shirkadaha",
+    "Sicirka dulsaarka iyo sicir-bararka",
+    "Wararka dhaqaale iyo siyaasadeed"
+   ]
+  },
+  "egx30": {
+   "about": "EGX 30 wuxuu raacaa 30 shirkadood ee ugu firfircoon Suuqa Sarifka Masar.",
+   "drivers": [
+    "Dakhliga shirkadaha",
+    "Sicirka dulsaarka iyo sicir-bararka",
+    "Wararka dhaqaale iyo siyaasadeed"
+   ]
+  },
+  "tasi": {
+   "about": "Tadawul All Share Index wuxuu raacaa dhammaan shirkadaha ku qoran suuqa saamiyada Sacuudiga.",
+   "drivers": [
+    "Dakhliga shirkadaha",
+    "Sicirka dulsaarka iyo sicir-bararka",
+    "Wararka dhaqaale iyo siyaasadeed"
+   ]
+  },
+  "bist-100": {
+   "about": "BIST 100 wuxuu raacaa 100 shirkadood ee ugu waaweyn Borsa Istanbul.",
+   "drivers": [
+    "Dakhliga shirkadaha",
+    "Sicirka dulsaarka iyo sicir-bararka",
+    "Wararka dhaqaale iyo siyaasadeed"
+   ]
+  },
+  "bovespa": {
+   "about": "Bovespa wuxuu raacaa shirkadaha ugu waaweyn suuqa sarifka B3 ee Brazil.",
+   "drivers": [
+    "Dakhliga shirkadaha",
+    "Sicirka dulsaarka iyo sicir-bararka",
+    "Wararka dhaqaale iyo siyaasadeed"
+   ]
+  },
+  "asx-200": {
+   "about": "ASX 200 wuxuu raacaa 200 shirkadood ee ugu waaweyn suuqa sarifka Australia.",
+   "drivers": [
+    "Dakhliga shirkadaha",
+    "Sicirka dulsaarka iyo sicir-bararka",
+    "Wararka dhaqaale iyo siyaasadeed"
+   ]
+  },
+  "tsx": {
+   "about": "S&P/TSX Composite wuxuu raacaa shirkadaha ugu waaweyn Suuqa Sarifka Toronto.",
+   "drivers": [
+    "Dakhliga shirkadaha",
+    "Sicirka dulsaarka iyo sicir-bararka",
+    "Wararka dhaqaale iyo siyaasadeed"
+   ]
+  },
+  "kospi": {
+   "about": "KOSPI wuxuu raacaa dhammaan saamiyada caadiga ah ee Suuqa Sarifka Kuuriya.",
+   "drivers": [
+    "Dakhliga shirkadaha",
+    "Sicirka dulsaarka iyo sicir-bararka",
+    "Wararka dhaqaale iyo siyaasadeed"
+   ]
+  },
+  "euro-stoxx-50": {
+   "about": "Euro Stoxx 50 wuxuu raacaa 50 shirkadood oo waaweyn oo aagga euro.",
+   "drivers": [
+    "Dakhliga shirkadaha",
+    "Sicirka dulsaarka iyo sicir-bararka",
+    "Wararka dhaqaale iyo siyaasadeed"
+   ]
+  }
+ }
+}
