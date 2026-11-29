@@ -192,6 +192,7 @@ if (page) {
     if (!q) return;
     const a = boot.assets.find((x: any) => q.includes(x.name.toLowerCase()) || q.includes(x.en.toLowerCase()) || x.name.toLowerCase().includes(q));
     const c = boot.countries.find((x: any) => q.includes(x.name.toLowerCase()) || q.includes(x.cur.toLowerCase()));
+    if (a?.tail) { location.href = `/${boot.lang}/p/${a.slug}/`; return; }
     const slug = a ? (a.slug === "gold" ? "" : a.slug + "/") : "markets/";
     const base = c ? `/${c.lang}/${c.code.toLowerCase()}/` : `/${boot.lang}/${boot.cc.toLowerCase()}/`;
     location.href = base + slug;
