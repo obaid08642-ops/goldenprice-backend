@@ -1,51 +1,48 @@
 {
- "country": "NL",
- "tier": 2,
- "verifiedAt": "2026-11-27",
- "confidence": "medium",
- "defaultKarat": 18,
- "gold": {
-  "vatJewelryPct": 21,
-  "vatBullionPct": 0,
-  "importDutyPct": null,
-  "makingPct": null,
-  "barPremiumPct": {
-   "10g": 8.2,
-   "100g": 2.1
+  "country": "NL",
+  "tier": 2,
+  "verifiedAt": "2026-11-27",
+  "confidence": "medium",
+  "defaultKarat": 18,
+  "gold": {
+    "vatJewelryPct": 21,
+    "vatBullionPct": 0,
+    "importDutyPct": null,
+    "makingPct": null,
+    "barPremiumPct": {
+      "10g": 8.2
+    },
+    "barBuybackDiscountPct": null,
+    "usedGoldDiscountPct": null
   },
-  "barBuybackDiscountPct": null,
-  "usedGoldDiscountPct": null
- },
- "silver": {
-  "vatJewelryPct": null,
-  "vatBullionPct": null,
-  "importDutyPct": null,
-  "makingPct": null,
-  "barPremiumPct": {},
-  "barBuybackDiscountPct": null,
-  "usedGoldDiscountPct": null
- },
- "notes": "10 g premium is the average of two dealers (7.7% and 8.7%). Both dealers advertise a buyback guarantee but no percentage was captured. Investment gold is VAT exempt.",
- "sources": [
-  {
-   "name": "Holland Gold 10g Umicore",
-   "url": "https://www.hollandgold.nl/en/umicore-10-gram-goudbaar.html",
-   "what": "10g ask 1159.78 EUR vs spot 106.689 EUR/g (8.7%); C. Hafner 100g 10892.94 EUR (2.1%), 2026-11-27"
+  "silver": {
+    "vatJewelryPct": null,
+    "vatBullionPct": null,
+    "importDutyPct": null,
+    "makingPct": null,
+    "barPremiumPct": {},
+    "barBuybackDiscountPct": null,
+    "usedGoldDiscountPct": null
   },
-  {
-   "name": "The Silver Mountain 10g Umicore",
-   "url": "https://thesilvermountain.nl/en/10-grams-goldbar-umicore",
-   "what": "10g ask 1149.00 EUR vs metal value 1067.10 EUR (7.7%), 2026-11-27"
-  },
-  {
-   "name": "Belastingdienst VAT exemptions",
-   "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/tarieven_en_vrijstellingen/vrijstellingen",
-   "what": "Beleggingsgoud listed among VAT exempt supplies"
-  },
-  {
-   "name": "Wikipedia EU VAT rates",
-   "url": "https://en.wikipedia.org/wiki/European_Union_value-added_tax",
-   "what": "Standard VAT rate NL 21% (applied to jewelry; read 2026-11-27)"
-  }
- ]
+  "notes": "VAT: jewellery 21% (Belastingdienst general rate), investment gold exempt (Belastingdienst exemptions list). Premium: 10g Umicore bar - The Silver Mountain states 7.7% on its own page, Holland Gold implies 8.8%; coded 8.2 is the average. The previously coded 100g premium is removed: its dealer page was not cited in the file and could not be verified.",
+  "sources": [
+    {
+      "name": "Belastingdienst (belastingdienst.nl) - Tarieven en vrijstellingen",
+      "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/tarieven_en_vrijstellingen/tarieven_en_vrijstellingen",
+      "what": "Read 2026-11-28: the Tax Administration states the general VAT rate is 21% and applies to all goods and services not exempt or under the 9%/0% rates; jewellery takes 21%.",
+      "quote": "Het algemene btw-tarief is 21%."
+    },
+    {
+      "name": "Belastingdienst (belastingdienst.nl) - Vrijstellingen (exemptions)",
+      "url": "https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/tarieven_en_vrijstellingen/vrijstellingen/vrijstellingen",
+      "what": "Read 2026-11-28: investment gold (beleggingsgoud) is listed among the supplies exempt from VAT.",
+      "quote": "De volgende branches en bedrijfsactiviteiten zijn vrijgesteld van btw: beleggingsgoud"
+    },
+    {
+      "name": "The Silver Mountain (thesilvermountain.nl) - 10 grams gold bar Umicore product page",
+      "url": "https://thesilvermountain.nl/en/10-grams-goldbar-umicore",
+      "what": "Read 2026-11-28: the dealer's own page states the bar price 1,156.00 EUR, metal worth 1,073.60 EUR and premium 82.40 EUR (7.7%); Holland Gold's same-bar ask implies 8.8%; the coded 8.2 is the two-dealer average stated in the original notes.",
+      "quote": "€ 1.156,00 … Metal worth € 1.073,60 … Premium … € 82,40"
+    }
+  ]
 }

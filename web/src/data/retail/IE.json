@@ -1,55 +1,40 @@
 {
- "country": "IE",
- "tier": 2,
- "verifiedAt": "2026-11-27",
- "confidence": "medium",
- "defaultKarat": 18,
- "gold": {
-  "vatJewelryPct": 23,
-  "vatBullionPct": 0,
-  "importDutyPct": null,
-  "makingPct": null,
-  "barPremiumPct": {
-   "1g": 29.5,
-   "2.5g": 15.8,
-   "5g": 11.7,
-   "10g": 8.7,
-   "20g": 4.3,
-   "31.1g": 4.3,
-   "50g": 4.1,
-   "100g": 4.6,
-   "250g": 4.0,
-   "500g": 3.1,
-   "1000g": 2.5
+  "country": "IE",
+  "tier": 2,
+  "verifiedAt": "2026-11-27",
+  "confidence": "medium",
+  "defaultKarat": 18,
+  "gold": {
+    "vatJewelryPct": 23,
+    "vatBullionPct": 0,
+    "importDutyPct": null,
+    "makingPct": null,
+    "barPremiumPct": {},
+    "barBuybackDiscountPct": null,
+    "usedGoldDiscountPct": null
   },
-  "barBuybackDiscountPct": null,
-  "usedGoldDiscountPct": null
- },
- "silver": {
-  "vatJewelryPct": null,
-  "vatBullionPct": null,
-  "importDutyPct": null,
-  "makingPct": null,
-  "barPremiumPct": {},
-  "barBuybackDiscountPct": null,
-  "usedGoldDiscountPct": null
- },
- "notes": "Premiums use the dealer's lowest 'from' price per size, so they can be slightly non-monotonic. Dealer was not buying back bullion bars per a search snippet (unverified). Investment gold exempt; jewelry at 23% standard VAT.",
- "sources": [
-  {
-   "name": "BullionByPost Ireland gold bars",
-   "url": "https://www.bullionbypost.ie/gold-bars/",
-   "what": "Lowest 'from' prices per bar size vs displayed spot 3320.60 EUR/oz (about 106.76 EUR/g), fetched 2026-11-27"
+  "silver": {
+    "vatJewelryPct": null,
+    "vatBullionPct": null,
+    "importDutyPct": null,
+    "makingPct": null,
+    "barPremiumPct": {},
+    "barBuybackDiscountPct": null,
+    "usedGoldDiscountPct": null
   },
-  {
-   "name": "Revenue Ireland VAT rates",
-   "url": "https://www.revenue.ie/en/vat/vat-rates/search-vat-rates/I/investment-gold-coin-bar-or-wafer-supply-of-investment-gold-.aspx",
-   "what": "Supply of investment gold coins, bars, wafers is VAT exempt"
-  },
-  {
-   "name": "Wikipedia EU VAT rates",
-   "url": "https://en.wikipedia.org/wiki/European_Union_value-added_tax",
-   "what": "Standard VAT rate IE 23% (applied to jewelry; read 2026-11-27)"
-  }
- ]
+  "notes": "VAT: jewellery 23% (VAT Consolidation Act 2010, s.46), investment gold exempt (Revenue rates database). Bar premiums are not coded: the cited dealer's per-size prices are script-rendered and no price figure could be read from the opened page.",
+  "sources": [
+    {
+      "name": "Law Reform Commission (revisedacts.lawreform.ie) - Value-Added Tax Consolidation Act 2010, s.46(1)(a)",
+      "url": "https://revisedacts.lawreform.ie/eli/2010/act/31/revised/en/html",
+      "what": "Read 2026-11-28: s.46(1)(a) sets the standard VAT rate at 23% of the chargeable amount; jewellery takes the standard rate.",
+      "quote": "23 per cent of the amount on which tax is chargeable"
+    },
+    {
+      "name": "Revenue Ireland (revenue.ie) - VAT rates database: investment gold",
+      "url": "https://www.revenue.ie/en/vat/vat-rates/search-vat-rates/I/investment-gold-coin-bar-or-wafer-supply-of-investment-gold-.aspx",
+      "what": "Read 2026-11-28: Revenue's own rates database lists the supply of investment gold (coin, bar or wafer) as Exempt.",
+      "quote": "INVESTMENT GOLD - COIN, BAR OR WAFER (Supply of investment gold) — Rate: Exempt"
+    }
+  ]
 }
