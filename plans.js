@@ -1,7 +1,7 @@
 // API plans. Prices are the proposal shown on the site; the real price is whatever you set in the payment provider (variant/product).
 // freshness = how old a price can be at most (our feeds refresh every 1-15 minutes depending on the asset; no plan gets tick data).
 export const PLANS = {
-  free: { name: "Free", price: 0, daily: 50, perMin: 5, maxSymbols: 5, freshnessSec: 300, approval: "manual" },
+  free: { name: "Free", price: 0, daily: 10, perMin: 5, monthly: 50, maxSymbols: 5, freshnessSec: 300, approval: "manual" },
   starter: { name: "Starter", price: 9, daily: 5000, perMin: 60, maxKinds: 1, freshnessSec: 60, approval: "payment" },
   pro: { name: "Pro", price: 29, daily: 50000, perMin: 300, maxKinds: 99, freshnessSec: 30, approval: "payment" },
   business: { name: "Business", price: 99, daily: 500000, perMin: 1000, maxKinds: 99, freshnessSec: 15, approval: "payment" },

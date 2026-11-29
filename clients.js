@@ -141,8 +141,8 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
   });
 
   // ---- /v1: key required, scopes and limits enforced ----
-  const keyCache = new Map(), minute = new Map(), day = new Map();
-  setInterval(() => { const d = new Date().toISOString().slice(0, 10); for (const k of day.keys()) if (!k.endsWith(d)) day.delete(k); for (const [k, v] of minute) if (!v.length || Date.now() - v[v.length - 1] > 120000) minute.delete(k); }, 3600 * 1000);
+  const keyCache = new Map(), minute = new Map(), day = new Map(), month = new Map();
+  setInterval(() => { const d = new Date().toISOString().slice(0, 10), mo = d.slice(0, 7); for (const k of day.keys()) if (!k.endsWith(d)) day.delete(k); for (const k of month.keys()) if (!k.endsWith(mo)) month.delete(k); for (const [k, v] of minute) if (!v.length || Date.now() - v[v.length - 1] > 120000) minute.delete(k); }, 3600 * 1000);
   async function requireKey(req, res, next) {
     const key = String(req.headers["x-api-key"] || req.query.key || "");
     if (!/^gp_[0-9a-f]{36}$/.test(key)) return res.status(401).json({ error: "missing or invalid x-api-key" });
@@ -159,8 +159,10 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     m.push(now0); minute.set(key, m);
     const dk = `${key}:${new Date().toISOString().slice(0, 10)}`, n = (day.get(dk) || 0) + 1; day.set(dk, n);
     if (n > p.daily) return res.status(429).json({ error: `daily limit of ${p.daily} requests reached on the ${p.name} plan` });
+    let usedMonth = null;
+    if (p.monthly) { const mk = `${key}:${dk.slice(0, 7)}`; usedMonth = (month.get(mk) || 0) + 1; month.set(mk, usedMonth); if (usedMonth > p.monthly) return res.status(429).json({ error: `monthly limit of ${p.monthly} requests reached on the ${p.name} plan` }); }
     res.set({ "X-Plan": p.name, "X-RateLimit-Limit-Day": String(p.daily), "X-RateLimit-Remaining-Day": String(p.daily - n), "Cache-Control": `private, max-age=${p.freshnessSec}` });
-    req.apiClient = { ...row, p, used: n };
+    req.apiClient = { ...row, p, used: n, usedMonth };
     next();
   }
   app.get("/v1/overview", requireKey, async (req, res) => {
@@ -179,6 +181,6 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
   });
   app.get("/v1/rates", requireKey, (req, res) => { const r = getRates(); r.updated ? res.json(r) : res.status(503).json({ error: "rates not ready" }); });
   app.get("/v1/symbols", requireKey, (req, res) => res.json({ symbols: CATALOG.map((c) => ({ symbol: c.sym, name: c.name, kind: c.kind, inScope: inScope(req.apiClient.scopes, c) })) }));
-  app.get("/v1/usage", requireKey, (req, res) => res.json({ plan: req.apiClient.plan, scopes: req.apiClient.scopes, usedToday: req.apiClient.used, dailyLimit: req.apiClient.p.daily, perMinute: req.apiClient.p.perMin, expiresAt: req.apiClient.expires_at }));
+  app.get("/v1/usage", requireKey, (req, res) => res.json({ plan: req.apiClient.plan, scopes: req.apiClient.scopes, usedToday: req.apiClient.used, dailyLimit: req.apiClient.p.daily, usedThisMonth: req.apiClient.usedMonth, monthlyLimit: req.apiClient.p.monthly || null, perMinute: req.apiClient.p.perMin, expiresAt: req.apiClient.expires_at }));
   app.get("/v1/plans", (req, res) => res.json({ plans: PLANS, categories: KINDS, providers: { card: !!(env.LS_API_KEY && env.LS_STORE_ID), crypto: !!(env.NOWPAYMENTS_API_KEY && env.NOWPAYMENTS_IPN_SECRET) } }));
 }
