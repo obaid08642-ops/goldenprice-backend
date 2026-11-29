@@ -1,0 +1,987 @@
+{
+ "ui": {
+  "today": "taa",
+  "updated": "Emelitere {t}",
+  "delayed": "Egbula oge",
+  "per": "kwa {u}",
+  "u_gram": "gram",
+  "u_ounce": "auns",
+  "u_kilo": "kilo",
+  "u_tola": "tola",
+  "u_ton": "tọn metrik",
+  "u_barrel": "barel",
+  "u_mmbtu": "MMBtu",
+  "u_gallon": "galọn",
+  "u_bushel": "bushel",
+  "u_lb": "paund",
+  "u_cwt": "hundredweight",
+  "u_coin": "mkpụrụ ego",
+  "u_point": "puan",
+  "global_vs_local": "Ọnụ ahịa ụwa na nke obodo",
+  "global_price": "Ọnụ ahịa ụwa",
+  "local_estimate": "Atụmatụ nke obodo",
+  "est_retail": "Atụmatụ ọnụ ahịa ahịa gụnyere ego ọrụ aka",
+  "est_note": "Atụmatụ naanị. Ụlọ ahịa dị iche iche na ụtụ, ego ọrụ aka na oke uru.",
+  "karat_title": "{a} site na karat",
+  "karat": "Karat",
+  "purity": "Ịdị ọcha",
+  "price": "Ọnụ ahịa",
+  "currencies_title": "Ọnụ ahịa {a} na ego mba ọzọ",
+  "col_ounce": "Kwa auns",
+  "col_gram": "Kwa gram",
+  "col_24h": "Awa 24",
+  "col_7d": "Ụbọchị 7",
+  "markets_title": "Ígwè ndị dị oké ọnụ, ike, ọrụ ugbo na crypto",
+  "markets_sub": "Ọnụ ahịa dị ndụ na {cur}",
+  "list_title": "Ọnụ ahịa ígwè, ike, ngwa ahịa na crypto na {country}",
+  "list_desc": "Ọnụ ahịa dị ndụ maka ọlaedo, ọlaọcha, platinum, kọpa, mmanụ, gas, witi, kọfị, ntụaka ngwaahịa, Bitcoin na ndị ọzọ na {cur}.",
+  "alerts_title": "Ọkwa ọnụ ahịa",
+  "alerts_desc": "Mara gị mgbe ọnụ ahịa ruru ihe ị chọrọ, na ekwentị gị ma ọ bụ site na email.",
+  "alerts_cta": "Mepụta ọkwa",
+  "search_ph": "Chọọ dịka ọnụ ahịa {a} na {country}…",
+  "search_btn": "Chọọ",
+  "r1d": "1D",
+  "r1w": "1W",
+  "r1m": "1M",
+  "r1y": "1Y",
+  "r5y": "5Y",
+  "rall": "Niile",
+  "geo_ask": "Gosi ọnụ ahịa maka {country} na {cur}?",
+  "geo_yes": "Ee, gbanwee",
+  "geo_no": "Mba, daalụ",
+  "footer_note": "Ọnụ ahịa ndị a bụ atụmatụ ma nwee ike igbu oge. Ọ bụghị ndụmọdụ itinye ego.",
+  "about": "Banyere anyị",
+  "privacy": "Iwu nzuzo",
+  "contact": "Kpọtụrụ anyị",
+  "theme": "Isiokwu",
+  "language": "Asụsụ",
+  "country": "Mba",
+  "faq_title": "Ajụjụ ndị a na-ajụkarị",
+  "q1": "Gịnị bụ ọnụ ahịa {a} na {country} taa?",
+  "a1": "Ọnụ ahịa {a} na {country} taa bụ {p} {cur} kwa {u}. Ọ bụ ọnụ ahịa spot nke ụwa agbanwere na ọnụ mgbanwe ego kachasị ọhụrụ, a na-emelite ya kwa nkeji ole na ole.",
+  "q2": "Gịnị mere ọnụ ahịa nke obodo ji dị iche na nke ụwa?",
+  "a2": "Ụlọ ahịa na-agbakwunye ego ọrụ aka, ụtụ, ụtụ mbubata na oke uru nke onye na-ere ahịa n'elu ọnụ ahịa spot nke ụwa, ya mere ọnụ ahịa ahịa na {country} na-adịkarị elu.",
+  "q3": "Ugboro ole ka a na-emelite ọnụ ahịa?",
+  "a3": "A na-emelite ọnụ ahịa ahịa dị ndụ kwa nkeji ole na ole. Ọnụ ahịa na-enweghị ndepụta dị ndụ ka a na-emelite n'aka ma na-egosi oge emelitere ha ikpeazụ.",
+  "title": "Ọnụ ahịa {a} na {country} taa | kwa {u} na {cur}",
+  "desc": "Ọnụ ahịa {a} dị ndụ na {country} na {cur}: kwa gram, auns na kilo, chaatị ọnụ ahịa na ọnụ ahịa ụwa na nke obodo. A na-emelite ya kwa nkeji ole na ole.",
+  "title_idx": "Ntụaka {a} taa | uru dị ndụ na chaatị",
+  "desc_idx": "Uru ntụaka {a} dị ndụ, mgbanwe kwa ụbọchị na chaatị ọnụ ahịa. A na-emelite ya kwa nkeji ole na ole.",
+  "history_note": "A na-ewu akụkọ ihe mere eme site na mmechi kwa ụbọchị.",
+  "unit_label": "Nkeji",
+  "sample_note": "Data atụ",
+  "nav_all": "Ahịa",
+  "nav_rates": "Ego",
+  "nav_calc": "Ihe mgbako",
+  "cat_precious": "Ígwè ndị dị oké ọnụ ahịa",
+  "cat_industrial": "Ígwè ọrụ mmepụta",
+  "cat_energy": "Ike",
+  "cat_agri": "Ọrụ ugbo",
+  "cat_index": "Ntụaka ngwaahịa",
+  "cat_crypto": "Crypto",
+  "bars_title": "Ogwe na mkpụrụ ego {a}: ọnụ ịzụ na ịre na {cur}",
+  "bar_size": "Nha",
+  "bar_buy": "Zụta n'aka onye na-ere",
+  "bar_sell": "Ree azụ",
+  "bar_prem": "Mgbakwunye n'elu spot",
+  "bars_note": "Ọnụ ahịa ndị na-ere ahịa na-adịkarị dabere na ọnụ ahịa ụwa tinyere mgbakwunye a na-emekarị. Ọnụ ahịa n'ezie dị iche site n'ụlọ ahịa na ụbọchị.",
+  "used_title": "{a} ejirila na nke mebiri emebi: ọnụ ịzụghachi kwa gram na {cur}",
+  "used_note": "A na-azụghachikarị ihe ịchọ mma ejirila n'okpuru ọnụ ahịa ọhụrụ. Ndị a bụ atụmatụ a na-emekarị.",
+  "used_col": "Ịzụghachi kwa gram",
+  "rates_title": "Ọnụ mgbanwe ego megide {cur}",
+  "rates_sub": "Ọnụ etiti ahịa, a na-emelite kwa awa",
+  "rates_desc": "Ọnụ mgbanwe ego dị ndụ nke ego ndị bụ isi nke ụwa megide {cur}, tinyere ihe ntụgharị ego.",
+  "rates_page_title": "Ọnụ mgbanwe ego na ihe ntụgharị na {country}",
+  "conv_title": "Ihe ntụgharị ego",
+  "conv_amount": "Ọnụ ego",
+  "conv_from": "Site na",
+  "conv_to": "Gaa na",
+  "conv_result": "{amount} {from} = {value} {to}",
+  "calc_page_title": "Ihe mgbako ọlaedo na ihe mgbako zakat na {country}",
+  "calc_page_desc": "Gbakọọ uru ọlaedo gị site na ibu na karat na {cur}, ma lelee zakat na ọlaedo na ọlaọcha site na ọnụ ahịa taa.",
+  "calc_title": "Ihe mgbako uru ọlaedo",
+  "calc_weight": "Ibu",
+  "calc_unit": "Nkeji",
+  "calc_karat": "Karat",
+  "calc_value": "Atụmatụ uru",
+  "calc_note": "Dabere na ọnụ ahịa ụwa. Ụlọ ahịa na-akwụ obere karịa nke a maka ọlaedo ejirila.",
+  "zakat_title": "Zakat na ọlaedo na ọlaọcha",
+  "zakat_nisab_gold": "Nisab ọlaedo (gram 85)",
+  "zakat_nisab_silver": "Nisab ọlaọcha (gram 595)",
+  "zakat_gold_g": "Ọlaedo gị, na gram (nke kwekọrọ na 24K)",
+  "zakat_silver_g": "Ọlaọcha gị, na gram",
+  "zakat_due": "Zakat a ga-akwụ (2.5%)",
+  "zakat_note": "Zakat dị n'akụ echekwara otu afọ ọnwa karịa nisab. Nke a bụ nduzi, jụọ onye ọkà mmụta banyere nke gị.",
+  "zakat_below": "N'okpuru nisab: enweghị zakat a ga-akwụ na ego a.",
+  "related_title": "Nchọọ ndị a ma ama",
+  "retail_basis": "Dabere na isi mmalite {n} nke obodo, elelela {d}.",
+  "u_share": "òkè",
+  "u_rate": "ọnụ",
+  "u_mbf": "1,000 fụt bọọdụ",
+  "cat_stock": "Ngwaahịa",
+  "cat_forex": "Ụzọ abụọ ego",
+  "cat_construction": "Ihe owuwu ụlọ",
+  "perf_title": "Ọrụ",
+  "p_7d": "Izu 1",
+  "p_30d": "Ọnwa 1",
+  "p_90d": "Ọnwa 3",
+  "p_ytd": "Site na mmalite afọ ruo taa",
+  "p_1y": "Afọ 1",
+  "p_5y": "Afọ 5",
+  "range52": "Oke izu 52",
+  "ath": "Nke kacha elu na data anyị",
+  "atl": "Nke kacha ala na data anyị",
+  "since": "Akụkọ ihe mere eme site na {d}",
+  "about_title": "Banyere {a}",
+  "drivers_title": "Ihe na-akwagharị ọnụ ahịa",
+  "uses_title": "Ihe e ji eme ya",
+  "source_note": "Isi mmalite: {s}. Ọnụ ahịa bụ atụmatụ ma nwee ike igbu oge.",
+  "about_stock": "A na-akwụ ọnụ ahịa òkè {a} na {c}. Ibe a na-egosi ọnụ ahịa kachasị ọhụrụ egbughị oge, mgbanwe taa na n'ime ogologo oge, na otu ọnụ ahịa ahụ agbanwere gaa na ego ndị ọzọ.",
+  "about_forex": "{a} na-egosi ole nke ego nke abụọ otu nkeji nke ego nke mbụ nwere ike ịzụta. Ọnụ na-agagharị na ọnụ ọmụrụ nwa, ịrị elu ọnụ ahịa, ahịa na akụkọ akụ na ụba nke mba abụọ ahụ.",
+  "about_crypto": "{a} bụ cryptocurrency. A na-ekpebi ọnụ ahịa ya site na ahịa na mgbanwe ego n'ụwa niile kwa oge niile, ọ nwekwara ike ịgbanwe ngwa ngwa. Ibe a na-egosi ọnụ ahịa dị ndụ, mgbanwe n'ime oge dị iche iche na ọnụ ahịa na ego ndị ọzọ.",
+  "about_commodity": "{a} bụ ngwa ahịa a na-ere ahịa. Ọnụ ahịa ya na-eso ọkọnọ, ọchịchọ, ihu igwe, ego na akụkọ. Ibe a na-egosi ọnụ ahịa kachasị ọhụrụ, mgbanwe n'ime oge dị iche iche na ọnụ ahịa na ego ndị ọzọ.",
+  "about_index": "{a} na-atụ ka nkata òkè si arụ ọrụ. Uru ahụ dị na puan ntụaka ma na-agagharị na ọnụ ahịa òkè nke ụlọ ọrụ ya.",
+  "tail_list_title": "Ngwaahịa, crypto, ụzọ abụọ ego na ngwa ahịa ndị ọzọ",
+  "tail_list_desc": "Ọnụ ahịa dị ndụ nke ngwaahịa ụwa, cryptocurrencies ndị ọzọ, ụzọ abụọ ego na ngwa ahịa ndị ọzọ, tinyere chaatị na ọrụ.",
+  "tail_title": "Ọnụ ahịa {a} taa | uru dị ndụ na chaatị",
+  "tail_desc": "Ọnụ ahịa {a} dị ndụ tinyere chaatị na ọrụ n'ime izu 1, ọnwa 1, afọ 1 na karịa. A na-emelite ya kwa nkeji ole na ole.",
+  "nav_dev": "Ndị mmepe",
+  "nav_compare": "Tụlee",
+  "terms": "Usoro ojiji",
+  "disclaimer": "Nkwupụta",
+  "cookies": "Iwu kuki",
+  "developers": "API maka ndị mmepe",
+  "alert_title": "Nweta ọkwa ọnụ ahịa",
+  "alert_email": "Email gị",
+  "alert_target": "Ọnụ ahịa ebumnuche ({cur})",
+  "alert_above": "Ọ rịgoro n'elu",
+  "alert_below": "Ọ dara n'okpuru",
+  "alert_submit": "Mepụta ọkwa",
+  "alert_ok": "Echekwara ọkwa. Anyị ga-ezitere gị email otu ugboro mgbe ọnụ ahịa gafere ebumnuche gị.",
+  "alert_err": "Enweghị ike ịchekwa ọkwa. Lelee email na ọnụ ahịa ma nwaa ọzọ.",
+  "alert_privacy": "Anyị na-eji email gị naanị izipu ọkwa a.",
+  "contact_title": "Zitere anyị ozi",
+  "contact_name": "Aha gị",
+  "contact_email": "Email gị",
+  "contact_msg": "Ozi",
+  "contact_send": "Ziga",
+  "contact_ok": "Daalụ. Ezigara ozi gị.",
+  "contact_err": "Enweghị ike iziga ozi. Biko nwaa ọzọ ma e mesịa.",
+  "dev_title": "API ọnụ ahịa n'efu",
+  "dev_desc": "Jiri ọnụ ahịa anyị na ngwa gị ma ọ bụ weebụsaịtị gị. Igodo n'efu nwere oke arịrịọ 1,000 kwa ụbọchị. Biko kwuo saịtị ahụ.",
+  "dev_endpoints": "Ebe njedebe",
+  "dev_request": "Nweta igodo API n'efu",
+  "dev_email": "Email gị",
+  "dev_purpose": "Gịnị ka ị ga-ewu?",
+  "dev_get": "Nweta igodo",
+  "dev_key": "Igodo API gị (chekwaa ya ugbu a, a na-egosi ya otu ugboro)",
+  "dev_err": "Enweghị ike ịmepụta igodo. Lelee email ma nwaa ọzọ.",
+  "dev_usage": "Ziga igodo ahụ na isi x-api-key.",
+  "cmp_title": "Tụlee ihe abụọ",
+  "cmp_a": "Ihe nke mbụ",
+  "cmp_b": "Ihe nke abụọ",
+  "cmp_ratio": "Rashio (nke mbụ kewara na nke abụọ)",
+  "cmp_now": "Ugbu a",
+  "cmp_desc": "Tụlee ihe abụọ ọ bụla: rashio dị n'etiti ha n'oge, dịka ọmụmaatụ rashio ọlaedo na ọlaọcha.",
+  "cmp_page_title": "Tụlee ọnụ ahịa na rashio na {country}",
+  "roi_title": "Ihe mgbako uru",
+  "roi_buy": "Ọnụ ịzụ",
+  "roi_amount": "Ọnụọgụ",
+  "roi_now": "Ọnụ ahịa ugbu a",
+  "roi_profit": "Uru ma ọ bụ mfu",
+  "roi_pct": "Nlaghachi",
+  "units_title": "Ihe ntụgharị nkeji",
+  "units_value": "Uru",
+  "units_from": "Site na",
+  "units_to": "Gaa na",
+  "calc_tools_desc": "Ihe mgbako maka uru ọlaedo, zakat, uru na nkeji.",
+  "nav_costs": "Ọnụ ego ndụ",
+  "costs_title": "Ọnụ ego ndụ na {country}: ọnụ mmanụ, ọkụ eletrik na Big Mac",
+  "costs_desc": "Ọnụ mmanụ kachasị ọhụrụ, ụgwọ ọkụ eletrik ụlọ na ọnụ Big Mac na {country}, na {cur}, tinyere isi mmalite.",
+  "fuel_h": "Ọnụ mmanụ",
+  "petrol95": "Petrol (octane 95)",
+  "diesel": "Dizel",
+  "lpg": "LPG (autogas)",
+  "per_litre": "kwa lita",
+  "elec_h": "Ọkụ eletrik ụlọ",
+  "elec_note": "Nkezi ọnụ ọkụ eletrik ụlọ kwa kWh gụnyere ụtụ niile",
+  "per_kwh": "kwa kWh",
+  "bigmac_h": "Ọnụ Big Mac",
+  "bigmac_note": "Otu Big Mac na {country}, ụzọ dị mfe iji tụlee ọnụ ego ndụ",
+  "costs_asof": "Data dịka nke {date}",
+  "costs_source": "Isi mmalite: {src}",
+  "costs_note": "Ọnụ ọgụgụ ndị a na-agbanwe nwayọọ, a na-emelite ha kwa ọnwa ole na ole, a na-egosikwa ha naanị ebe isi mmalite ebipụtara dị.",
+  "u_sheet": "mpempe",
+  "u_m3": "mita kubik",
+  "nav_coins": "Mkpụrụ ego na nkeji",
+  "coins_title": "Mkpụrụ ego ọlaedo na nkeji na {country}: uru ọdịnaya ọlaedo",
+  "coins_desc": "Uru ọdịnaya ọlaedo nke mkpụrụ ego ndị a ma ama na nkeji ọlaedo nke obodo na {country}, na {cur}, dabere na ọnụ ahịa ọlaedo dị ndụ.",
+  "coin_weight": "Ibu",
+  "coin_fine": "Ịdị ọcha",
+  "coin_pure": "Ọlaedo dị ọcha",
+  "coin_value": "Uru ọlaedo",
+  "coins_note": "Ọdịnaya ọlaedo naanị, na ọnụ ahịa spot dị ndụ. Ọnụ ahịa ndị na-ere na-agbakwunye mgbakwunye, ego ọrụ aka na ụtụ, ya mere ha dị elu."
+ },
+ "assets": {
+  "gold": "Ọlaedo",
+  "silver": "Ọlaọcha",
+  "platinum": "Platinum",
+  "palladium": "Palladium",
+  "copper": "Kọpa",
+  "aluminum": "Aluminọm",
+  "nickel": "Nikeli",
+  "zinc": "Zinki",
+  "lead": "Led",
+  "tin": "Tin",
+  "cobalt": "Kobalt",
+  "lithium": "Lithium",
+  "uranium": "Uranium",
+  "iron-ore": "Nkume ígwè",
+  "steel": "Stiil",
+  "wti-oil": "Mmanụ ala WTI",
+  "brent-oil": "Mmanụ ala Brent",
+  "natural-gas": "Gas eke",
+  "gasoline": "Petrol",
+  "heating-oil": "Mmanụ ọkụ ụlọ",
+  "wheat": "Witi",
+  "corn": "Ọka",
+  "soybeans": "Agwa soya",
+  "rice": "Osikapa",
+  "sugar": "Shuga",
+  "coffee": "Kọfị",
+  "cocoa": "Koko",
+  "cotton": "Owu",
+  "bitcoin": "Bitcoin",
+  "ethereum": "Ethereum",
+  "bnb": "BNB",
+  "xrp": "XRP",
+  "solana": "Solana",
+  "cardano": "Cardano",
+  "dogecoin": "Dogecoin",
+  "tron": "TRON",
+  "polkadot": "Polkadot",
+  "chainlink": "Chainlink",
+  "litecoin": "Litecoin",
+  "avalanche": "Avalanche",
+  "sp500": "S&P 500",
+  "nasdaq": "Nasdaq Composite",
+  "dow-jones": "Dow Jones",
+  "ftse-100": "FTSE 100",
+  "dax": "DAX",
+  "cac-40": "CAC 40",
+  "nikkei-225": "Nikkei 225",
+  "hang-seng": "Hang Seng",
+  "shanghai": "Shanghai Composite",
+  "nifty-50": "Nifty 50",
+  "sensex": "Sensex",
+  "egx30": "EGX 30",
+  "tasi": "Tadawul All Share (TASI)",
+  "bist-100": "BIST 100",
+  "bovespa": "Bovespa",
+  "asx-200": "ASX 200",
+  "tsx": "S&P/TSX Composite",
+  "kospi": "KOSPI",
+  "euro-stoxx-50": "Euro Stoxx 50",
+  "soybean-oil": "Mmanụ agwa soya",
+  "soybean-meal": "Nri agwa soya",
+  "oats": "Oats",
+  "orange-juice": "Mmiri orẹnji",
+  "live-cattle": "Ehi dị ndụ",
+  "feeder-cattle": "Ehi a na-azụ azụ",
+  "lean-hogs": "Ezi dị gịrịgịrị",
+  "milk": "Mmiri ara ehi (Klas III)",
+  "lumber": "Osisi",
+  "coal": "Kol (Newcastle)",
+  "tea": "Tii",
+  "palm-oil": "Mmanụ nkwụ",
+  "coconut-oil": "Mmanụ aki bekee",
+  "sunflower-oil": "Mmanụ sunflower",
+  "rapeseed-oil": "Mmanụ rapeseed",
+  "rubber": "Roba eke",
+  "urea": "Fatịlaịza urea",
+  "dap": "Fatịlaịza DAP",
+  "potash": "Potash (potassium chloride)",
+  "phosphate-rock": "Nkume phosphate",
+  "beef": "Anụ ehi",
+  "chicken": "Anụ ọkụkọ",
+  "banana": "Unere",
+  "orange": "Orẹnji",
+  "fish-meal": "Nri azụ a kpọrọ nkụ",
+  "plywood": "Plywood",
+  "sawnwood": "Osisi a kwụrụ (Malaysia)"
+ },
+ "kw": {
+  "price": "ọnụ ahịa",
+  "today": "taa",
+  "live": "dị ndụ",
+  "rate": "ọnụ",
+  "per_gram": "kwa gram",
+  "ounce": "auns",
+  "bar": "ogwe",
+  "used": "ejirila",
+  "karat": "karat",
+  "chart": "chaatị",
+  "convert": "ihe ntụgharị",
+  "calculator": "ihe mgbako",
+  "zakat": "zakat"
+ },
+ "legal": {
+  "about": [
+   "{site} na-egosi ọnụ ahịa dị ndụ maka ọlaedo, ọlaọcha, ígwè ndị ọzọ, ike, ihe ọkụkụ, ngwaahịa, ntụaka, cryptocurrencies na ego, na ego nke gị, maka ọtụtụ mba na asụsụ.",
+   "Ọnụ ahịa sitere na ndepụta data ahịa ọha ma a na-emelite ha kwa nkeji ole na ole. Ọnụ ahịa ụfọdụ sitere na ibe ọha ma ọ bụ n'aka emelite ha, ha na-egosikwa isi mmalite ha.",
+   "Atụmatụ ahịa nke obodo na-agbakwunye ụtụ a na-emekarị, ego ọrụ aka na mgbakwunye ndị na-ere na ọnụ ahịa ụwa, tinyere isi mmalite na ụbọchị egosiri. Ha bụ atụmatụ, ọ bụghị ọnụ ahịa doro anya.",
+   "Anyị na-enyekwa ihe mgbako maka uru ọlaedo, zakat, uru na nkeji, ihe ntụgharị ego na ọkwa ọnụ ahịa."
+  ],
+  "privacy": [
+   "Anyị anaghị ajụ akaụntụ ma ọ bụ data nke onwe. Anyị na-echekwa naanị asụsụ, mba na nhọrọ isiokwu gị na nchọgharị gị.",
+   "Mgbasa ozi, mgbe enyere ya ikike, bụ Google AdSense na-enye ya, nke nwere ike iji kuki gosi mgbasa ozi dabara adaba. Ị nwere ike ijikwa nke a na ntọala mgbasa ozi Google gị.",
+   "Enwere ike ịnakọta ọnụ ọgụgụ nleta na-enweghị aha, nke mkpokọta iji melite saịtị ahụ."
+  ],
+  "contact": [
+   "Ajụjụ, mgbazi ma ọ bụ arịrịọ mmekọrịta: biko jiri adreesị kọntaktị ebipụtara na ibe a ozugbo saịtị ahụ malitere ịdị ndụ.",
+   "Ọ bụrụ na ị hụ ọnụ ahịa na-ezighi ezi, gwa anyị ihe ahụ, mba ahụ na ebe ị hụrụ uru ziri ezi."
+  ],
+  "terms": [
+   "Site n'iji {site} ị kwenyere na usoro ndị a. Enyere saịtị ahụ maka ozi izugbe.",
+   "Ọnụ ahịa, chaatị na atụmatụ bụ ihe atụ, nwere ike igbu oge ma ọ bụ ezighi ezi, a ghaghịghịkwa iji ha dịka naanị ihe ndabere maka ahịa ma ọ bụ ịzụrụ ihe.",
+   "Ị gaghị eṅomi data ahụ n'ọtụtụ ma ọ bụ ree ya ọzọ. Maka ohere akpaaka jiri API anyị n'efu ma kwuo saịtị ahụ.",
+   "Anyị nwere ike ịgbanwe ma ọ bụ kwụsị akụkụ ọ bụla nke ọrụ ahụ n'oge ọ bụla, anyị anaghịkwa ebu ọrụ maka mfu sitere n'iji ya."
+  ],
+  "disclaimer": [
+   "{site} abụghị onye na-ere ahịa, ụlọ akụ ma ọ bụ onye ndụmọdụ ego, ọ naghịkwa enye ndụmọdụ itinye ego.",
+   "Atụmatụ ahịa nke obodo, mgbakwunye ogwe na ọnụ ọgụgụ ịzụghachi bụ atụmatụ e wuru site na isi mmalite ọha. Ụlọ ahịa dị iche iche; kwado ọnụ ahịa mgbe niile n'aka onye na-ere.",
+   "Ọrụ gara aga anaghị ebu amụma nsonaazụ n'ọdịnihu. Itinye ego na ígwè, òkè na cryptocurrencies nwere ihe egwu, gụnyere mfu nke ego etinyere."
+  ],
+  "cookies": [
+   "Anyị na-eji naanị nchekwa nchọgharị dị mkpa iji cheta asụsụ, mba na isiokwu gị.",
+   "Mgbasa ozi, mgbe enyere ya ikike, bụ Google AdSense na-enye ya, nke nwere ike ịtọ kuki iji gosi mgbasa ozi dabara adaba. Ị nwere ike ijikwa nke a na ntọala mgbasa ozi Google gị.",
+   "A ga-ajụ ndị ọbịa nọ na mpaghara chọrọ nkwenye tupu e jiri kuki mgbasa ozi."
+  ],
+  "developers": [
+   "API ọnụ ahịa anyị bụ n'efu maka obere ọrụ. Mepụta igodo n'okpuru ma ziga ya na isi x-api-key.",
+   "Ebe njedebe: /v1/overview maka ọnụ ahịa na ọrụ niile, /v1/chart/SYMBOL?days=365 maka akụkọ ihe mere eme, /v1/rates maka ọnụ ego.",
+   "Igodo n'efu na-enye ohere arịrịọ 1,000 kwa ụbọchị. A na-echekwa nzaghachi otu nkeji, biko akpọla ngwa ngwa karịa nke ahụ.",
+   "Biko kwuo saịtị ahụ mgbe ị na-egosi ọnụ ahịa anyị."
+  ]
+ },
+ "content": {
+  "gold": {
+   "about": "Ọlaedo bụ ígwè dị oké ọnụ ahịa nke a na-ejikarị eme ihe ma bụrụkwa ebe nchekwa uru nke ọdịnala. A na-akwụ ọnụ ahịa ya kwa troy ounce n'ụwa niile na kwa gram ma ọ bụ tola n'ọtụtụ ahịa obodo, a na-erekwa ihe ịchọ mma site na karat site na 10K ruo 24K.",
+   "drivers": [
+    "Ọnụ ọmụrụ nwa na dola US",
+    "Ịrị elu ọnụ ahịa na ejighị n'aka akụ na ụba ma ọ bụ ndọrọ ndọrọ ọchịchị",
+    "Ịzụrụ nke ụlọ akụ etiti na ọchịchọ itinye ego"
+   ],
+   "uses": [
+    "Ihe ịchọ mma na onyinye",
+    "Ogwe itinye ego na mkpụrụ ego",
+    "Eletrọniki na ọrụ eze"
+   ]
+  },
+  "silver": {
+   "about": "Ọlaọcha bụ ma ígwè dị oké ọnụ ahịa ma ígwè ọrụ mmepụta. A na-akwụ ọnụ ahịa ya kwa troy ounce, a na-erekwa ya dịka ogwe, mkpụrụ ego na ihe ịchọ mma n'ịdị ọcha dịka 999, 925 na 800.",
+   "drivers": [
+    "Ọchịchọ ọrụ mmepụta site na panel anyanwụ na eletrọniki",
+    "Ọnụ ahịa ọlaedo na dola US",
+    "Ọchịchọ itinye ego maka ogwe na mkpụrụ ego"
+   ],
+   "uses": [
+    "Ihe ịchọ mma na ihe ọlaọcha",
+    "Panel anyanwụ na eletrọniki",
+    "Ogwe itinye ego na mkpụrụ ego"
+   ]
+  },
+  "platinum": {
+   "about": "Platinum bụ ígwè dị oké ọnụ ahịa dị ụkọ, dị arọ, nke bara uru karịa ọlaedo site na ibu n'ọtụtụ oge. A na-akwụ ọnụ ahịa ya kwa troy ounce.",
+   "drivers": [
+    "Ọchịchọ site na ihe ntụgharị catalytic nke ụgbọ ala",
+    "Ọkọnọ ogbunigwe, ọkachasị site na South Africa na Russia",
+    "Ọchịchọ itinye ego na ọnụ ahịa ọlaedo"
+   ],
+   "uses": [
+    "Ihe ntụgharị catalytic",
+    "Ihe ịchọ mma",
+    "Ụlọ ọrụ kemikal na teknụzụ hydrogen"
+   ]
+  },
+  "palladium": {
+   "about": "Palladium bụ ígwè dị oké ọnụ ahịa dị ụkọ nke a na-ejikarị na ihe ntụgharị catalytic nke ụgbọ ala petrol. A na-akwụ ọnụ ahịa ya kwa troy ounce.",
+   "drivers": [
+    "Mmepụta ụgbọ ala na iwu mmetọ ikuku",
+    "Ọkọnọ ogbunigwe site na Russia na South Africa",
+    "Doochie ya na platinum"
+   ],
+   "uses": [
+    "Ihe ntụgharị catalytic",
+    "Eletrọniki",
+    "Ọrụ eze na ihe ịchọ mma"
+   ]
+  },
+  "copper": {
+   "about": "Kọpa bụ ígwè ọrụ mmepụta ntọala. A na-akwụ ọnụ ahịa ya kwa tọn metrik, a na-elekwara ya anya dịka akara nke ahụ ike akụ na ụba ụwa.",
+   "drivers": [
+    "Ọchịchọ owuwu na mmepụta, ọkachasị na China",
+    "Ọkọnọ ogbunigwe na ngwaahịa echekwara",
+    "Dola US na iwu ahịa"
+   ],
+   "uses": [
+    "Waya eletrik na grid ike",
+    "Owuwu na plọmbịn",
+    "Ụgbọ ala eletrik na ike mmeghari"
+   ]
+  },
+  "aluminum": {
+   "about": "Aluminọm bụ ígwè dị mfe, nke a na-ejikarị eme ihe, nke a na-emepụta site na bauxite na nnukwu ọkụ eletrik. A na-akwụ ọnụ ahịa ya kwa tọn metrik.",
+   "drivers": [
+    "Ọnụ ego ike maka ịgbaze ya",
+    "Ọchịchọ site na ụgbọ ala, nkwakọ ngwaahịa na owuwu",
+    "Mmepụta na China na ụtụ ahịa"
+   ],
+   "uses": [
+    "Nkwakọ ngwaahịa na mkpọ",
+    "Ụgbọ ala na ụgbọ elu",
+    "Owuwu"
+   ]
+  },
+  "nickel": {
+   "about": "Nikeli bụ ígwè e ji emepụta ígwè anaghị agba nchara na batrị. A na-akwụ ọnụ ahịa ya kwa tọn metrik na London Metal Exchange.",
+   "drivers": [
+    "Ọchịchọ ígwè anaghị agba nchara",
+    "Ọchịchọ batrị ụgbọ ala eletrik",
+    "Ọkọnọ site na Indonesia na Philippines"
+   ],
+   "uses": [
+    "Ígwè anaghị agba nchara",
+    "Batrị",
+    "Ngwakọta ígwè (alloys)"
+   ]
+  },
+  "zinc": {
+   "about": "Zinki bụ nke a na-ejikarị ekpuchi ígwè ka ọ ghara ịgba nchara. A na-akwụ ọnụ ahịa ya kwa tọn metrik.",
+   "drivers": [
+    "Ọchịchọ ígwè na owuwu",
+    "Ọkọnọ ogbunigwe na mmepụta ụlọ ịgbaze",
+    "Ọnụ ego ike na Europe na China"
+   ],
+   "uses": [
+    "Ikpuchi ígwè (galvanizing)",
+    "Brass na ngwakọta ígwè",
+    "Batrị"
+   ]
+  },
+  "lead": {
+   "about": "Led bụ ígwè dị arọ nke a na-ejikarị na batrị ụgbọ ala. A na-akwụ ọnụ ahịa ya kwa tọn metrik.",
+   "drivers": [
+    "Ọchịchọ ụgbọ ala na batrị",
+    "Ọkọnọ site na imegharị ihe",
+    "Mmepụta ogbunigwe na iwu gburugburu"
+   ],
+   "uses": [
+    "Batrị ụgbọ ala",
+    "Nchekwa radieshon",
+    "Eriri na ngwakọta ígwè"
+   ]
+  },
+  "tin": {
+   "about": "Tin bụ ígwè dị ụkọ nke a na-ejikarị dịka solder na eletrọniki. A na-akwụ ọnụ ahịa ya kwa tọn metrik.",
+   "drivers": [
+    "Ọchịchọ eletrọniki na chip",
+    "Ọkọnọ ogbunigwe site na Indonesia, Myanmar na Peru",
+    "Ngwaahịa echekwara na iwu ahịa"
+   ],
+   "uses": [
+    "Solder maka eletrọniki",
+    "Mkpọ nri",
+    "Kemikal"
+   ]
+  },
+  "cobalt": {
+   "about": "Kobalt bụ ígwè batrị nke a na-egwukarị na Democratic Republic of the Congo. A na-akwụ ọnụ ahịa ya kwa tọn metrik.",
+   "drivers": [
+    "Ọchịchọ ụgbọ ala eletrik na batrị",
+    "Ọkọnọ ogbunigwe Congo na iwu mbupụ",
+    "Mgbanwe kemistri batrị"
+   ],
+   "uses": [
+    "Batrị",
+    "Superalloys",
+    "Magnet"
+   ]
+  },
+  "lithium": {
+   "about": "Lithium carbonate bụ isi ihe e ji emepụta batrị a na-echaji echa. Ọnụ ahịa egosiri bụ maka carbonate nke ọkwa batrị na China, agbanwere gaa na dola US kwa tọn metrik.",
+   "drivers": [
+    "Ire ụgbọ ala eletrik",
+    "Ọkọnọ ogbunigwe na ụlọ nchacha ọhụrụ",
+    "Iwu gọọmentị banyere batrị"
+   ],
+   "uses": [
+    "Batrị ụgbọ ala eletrik",
+    "Ekwentị na laptọọpụ",
+    "Nchekwa ike"
+   ]
+  },
+  "uranium": {
+   "about": "Uranium bụ mmanụ nke ụlọ ọrụ ike nuklia. A na-akwụ ọnụ ahịa ya na dola US kwa paund nke U3O8.",
+   "drivers": [
+    "Mmaliteghachi ụlọ ọrụ nuklia na reactor ọhụrụ",
+    "Mmepụta ogbunigwe, ọkachasị site na Kazakhstan na Canada",
+    "Nchịkọta gọọmentị na mmachibido"
+   ],
+   "uses": [
+    "Ike nuklia",
+    "Isotopes ọgwụ"
+   ]
+  },
+  "iron-ore": {
+   "about": "Nkume ígwè bụ isi ihe e ji emepụta ígwè. Ọnụ ahịa egosiri bụ maka ọdịnaya ígwè 62% e bugara China, kwa tọn metrik.",
+   "drivers": [
+    "Mmepụta ígwè nke China",
+    "Ọkọnọ site na Australia na Brazil",
+    "Mmefu ihe onwunwe na akụrụngwa"
+   ],
+   "uses": [
+    "Imepụta ígwè"
+   ]
+  },
+  "steel": {
+   "about": "Stiil bụ ngwakọta ígwè nke a na-eji n'ihe fọrọ nke nta ka ọ bụrụ ụlọ ọrụ niile. Ọnụ ahịa egosiri bụ maka rebar ígwè na China, agbanwere gaa na dola US kwa tọn metrik.",
+   "drivers": [
+    "Ọchịchọ owuwu",
+    "Ọnụ nkume ígwè na kol coking",
+    "Oke mmepụta gọọmentị"
+   ],
+   "uses": [
+    "Ụlọ na akwa mmiri",
+    "Ụgbọ ala na igwe"
+   ]
+  },
+  "steel-hrc": {
+   "about": "Igwe ígwè a na-akpọgharị na ọkụ bụ ngwaahịa ígwè dị larịị nke a na-eji na mmepụta. Ọnụ ahịa egosiri bụ maka nnyefe US Midwest kwa tọn metrik.",
+   "drivers": [
+    "Ọchịchọ US site na ụgbọ ala na owuwu",
+    "Ụtụ mbubata na asọmpi",
+    "Ọnụ ihe na ike"
+   ],
+   "uses": [
+    "Ụgbọ ala na ngwa ụlọ",
+    "Paịpụ na owuwu"
+   ]
+  },
+  "lumber": {
+   "about": "Ọdịnihu osisi na-eso ọnụ ahịa osisi dị nro e ji arụ ụlọ, a na-akwụ ya kwa 1,000 fụt bọọdụ.",
+   "drivers": [
+    "Mmalite owuwu ụlọ na ọnụ mgbazinye ụlọ",
+    "Mmepụta ụlọ ịwa osisi na ọkụ ọhịa",
+    "Ụtụ ahịa n'etiti US na Canada"
+   ],
+   "uses": [
+    "Okpokoro ụlọ",
+    "Ngwa ụlọ na nkwakọ ngwaahịa"
+   ]
+  },
+  "wti-oil": {
+   "about": "WTI bụ ntọala US maka mmanụ ala, a na-akwụ ya kwa barel ma na-ebuga ya na Cushing, Oklahoma.",
+   "drivers": [
+    "Mkpebi mmepụta OPEC na US",
+    "Uto akụ na ụba ụwa",
+    "Ngwaahịa echekwara, ndọrọ ndọrọ ọchịchị ala na dola US"
+   ],
+   "uses": [
+    "Petrol, dizel na mmanụ ụgbọ elu",
+    "Plastik na kemikal"
+   ]
+  },
+  "brent-oil": {
+   "about": "Brent bụ ntọala ụwa maka mmanụ ala, a na-akwụ ya kwa barel, ọ na-akwụkwa ọnụ ọtụtụ mmanụ a na-ere n'èzí US.",
+   "drivers": [
+    "Mkpebi mmepụta OPEC+",
+    "Ọchịchọ ụwa, ọkachasị site na China na India",
+    "Esemokwu na mmachibido na mpaghara ndị na-emepụta mmanụ"
+   ],
+   "uses": [
+    "Petrol, dizel na mmanụ ụgbọ elu",
+    "Plastik na kemikal"
+   ]
+  },
+  "natural-gas": {
+   "about": "A na-akwụ gas eke ebe a dịka ọnụ US Henry Hub kwa MMBtu. A na-eji ya maka ikpo ọkụ, imepụta ọkụ eletrik na ụlọ ọrụ.",
+   "drivers": [
+    "Ihu igwe na ọchịchọ ikpo ọkụ",
+    "Ọkwa nchekwa na mmepụta",
+    "Mbupụ gas eke a mere ka ọ bụrụ mmiri (LNG)"
+   ],
+   "uses": [
+    "Imepụta ọkụ eletrik",
+    "Ikpo ọkụ ụlọ na isi nri",
+    "Fatịlaịza na kemikal"
+   ]
+  },
+  "gasoline": {
+   "about": "Ọdịnihu petrol na-eso ọnụ ahịa petrol n'ahịa nnukwu na dola US kwa galọn.",
+   "drivers": [
+    "Ọnụ ahịa mmanụ ala",
+    "Mmepụta ụlọ nchacha na oge ịkwọ ụgbọ ala",
+    "Ngwaahịa echekwara na iwu"
+   ],
+   "uses": [
+    "Mmanụ ụgbọ ala"
+   ]
+  },
+  "heating-oil": {
+   "about": "Ọdịnihu mmanụ ọkụ na-eso dizel n'ahịa nnukwu na mmanụ ikpo ọkụ na dola US kwa galọn.",
+   "drivers": [
+    "Ọnụ ahịa mmanụ ala",
+    "Ihu igwe oyi",
+    "Ọchịchọ dizel site na gwongworo na ụlọ ọrụ"
+   ],
+   "uses": [
+    "Ikpo ọkụ ụlọ",
+    "Mmanụ dizel"
+   ]
+  },
+  "wheat": {
+   "about": "Witi bụ otu n'ime mkpụrụ nri ndị bụ isi nke ụwa. A na-akwụ ọnụ ahịa ya kwa bushel na mgbanwe Chicago.",
+   "drivers": [
+    "Ihu igwe na mpaghara ndị bụ isi na-akọ ihe",
+    "Mbupụ site na Russia, Ukraine, US na EU",
+    "Ngwaahịa, ọnụ ego ike na dola US"
+   ],
+   "uses": [
+    "Achịcha, pasta na ntụ ọka",
+    "Nri anụmanụ"
+   ]
+  },
+  "corn": {
+   "about": "Ọka bụ mkpụrụ nri na nri anụmanụ bụ isi na isi mmalite ethanol. A na-akwụ ọnụ ahịa ya kwa bushel na mgbanwe Chicago.",
+   "drivers": [
+    "Owuwe ihe ubi US na Brazil",
+    "Ọchịchọ ethanol na nri anụmanụ",
+    "Ihu igwe na mbupụ"
+   ],
+   "uses": [
+    "Nri anụmanụ",
+    "Mmanụ ethanol",
+    "Nri na sirop"
+   ]
+  },
+  "soybeans": {
+   "about": "A na-ahazi agwa soya ka ọ bụrụ mmanụ na nri. A na-akwụ ọnụ ahịa ya kwa bushel na mgbanwe Chicago.",
+   "drivers": [
+    "Ihe ọkụkụ US, Brazil na Argentina",
+    "Ọchịchọ mbubata nke China",
+    "Iwu biofuel"
+   ],
+   "uses": [
+    "Mmanụ isi nri",
+    "Nri anụmanụ",
+    "Biodiesel"
+   ]
+  },
+  "rice": {
+   "about": "Osikapa esichaghị bụ nri bụ isi maka ijeri mmadụ. A na-akwụ ọnụ ahịa ya kwa hundredweight na mgbanwe Chicago.",
+   "drivers": [
+    "Ọnọdụ mmiri ozuzo na owuwe ihe ubi na Asia",
+    "Iwu mbupụ nke India, Thailand na Vietnam",
+    "Ngwaahịa na ọnụ ahịa nri"
+   ],
+   "uses": [
+    "Nri"
+   ]
+  },
+  "sugar": {
+   "about": "Ọdịnihu shuga esichaghị na-eso ọnụ ahịa shuga nke ụwa, a na-akwụ ya na dola US kwa paund.",
+   "drivers": [
+    "Owuwe okpete Brazil na India",
+    "Ọchịchọ ethanol na Brazil",
+    "Ihu igwe na ego"
+   ],
+   "uses": [
+    "Nri na ihe ọṅụṅụ",
+    "Ethanol"
+   ]
+  },
+  "coffee": {
+   "about": "Ọdịnihu kọfị Arabica na-eso ọnụ ahịa mkpụrụ kọfị nke ụwa, a na-akwụ ya na dola US kwa paund.",
+   "drivers": [
+    "Ihu igwe na Brazil na Colombia",
+    "Ngwaahịa na mbupụ",
+    "Ego na ọchịchọ"
+   ],
+   "uses": [
+    "Ihe ọṅụṅụ kọfị"
+   ]
+  },
+  "cocoa": {
+   "about": "Ọdịnihu koko na-eso ọnụ ahịa mkpụrụ koko, a na-akwụ ya na dola US kwa tọn metrik.",
+   "drivers": [
+    "Owuwe ihe ubi na Ivory Coast na Ghana",
+    "Ọrịa na ihu igwe",
+    "Ọchịchọ chocolate"
+   ],
+   "uses": [
+    "Chocolate na ihe ụtọ",
+    "Ihe ịchọ mma ahụ"
+   ]
+  },
+  "cotton": {
+   "about": "Ọdịnihu owu na-eso ọnụ ahịa owu esichaghị nke ụwa, a na-akwụ ya na dola US kwa paund.",
+   "drivers": [
+    "Ihu igwe na US, India na China",
+    "Ọchịchọ akwa",
+    "Ọnụ ahịa mmanụ na ego"
+   ],
+   "uses": [
+    "Uwe na akwa"
+   ]
+  },
+  "bitcoin": {
+   "about": "Bitcoin bụ cryptocurrency nke mbụ na nke kacha ukwuu. Ọ na-ere ahịa kwa oge niile na mgbanwe ego, ọkọnọ ya nwekwara oke mkpụrụ ego nde 21.",
+   "drivers": [
+    "Ọchịchọ ndị itinye ego na mmiri ETF",
+    "Ọnụ ọmụrụ nwa na ọchịchọ ihe egwu",
+    "Iwu na akụkọ"
+   ]
+  },
+  "ethereum": {
+   "about": "Ethereum bụ blockchain maka nkwekọrịta smart na ngwa, mkpụrụ ego ya, ether, bụ cryptocurrency nke abụọ kacha ukwuu.",
+   "drivers": [
+    "Ojiji ngwa Ethereum",
+    "Nkwalite netwọk na ụgwọ",
+    "Mmetụta ahịa"
+   ]
+  },
+  "bnb": {
+   "about": "BNB bụ mkpụrụ ego nke BNB Chain na gburugburu mgbanwe Binance.",
+   "drivers": [
+    "Ọrụ mgbanwe na ụgwọ",
+    "Ịkpọ mkpụrụ ego ọkụ",
+    "Iwu"
+   ]
+  },
+  "xrp": {
+   "about": "XRP bụ cryptocurrency e ji akwụ ụgwọ mba ụwa ngwa ngwa na XRP Ledger.",
+   "drivers": [
+    "Akụkọ ụlọ ikpe na iwu",
+    "Mmekọrịta ụlọ akụ na ịkwụ ụgwọ",
+    "Mmetụta ahịa"
+   ]
+  },
+  "solana": {
+   "about": "Solana bụ blockchain ngwa ngwa maka ngwa na ịkwụ ụgwọ, SOL bụkwa mkpụrụ ego ya.",
+   "drivers": [
+    "Ọrụ ngwa na mkpụrụ ego",
+    "Ntụkwasị obi netwọk",
+    "Mmetụta ahịa"
+   ]
+  },
+  "cardano": {
+   "about": "Cardano bụ blockchain proof-of-stake, ADA bụkwa mkpụrụ ego ya.",
+   "drivers": [
+    "Ọganihu mmepe",
+    "Staking",
+    "Mmetụta ahịa"
+   ]
+  },
+  "dogecoin": {
+   "about": "Dogecoin malitere dịka mkpụrụ ego njakịrị wee ghọọ otu n'ime cryptocurrencies a na-erekarị.",
+   "drivers": [
+    "Nlebara anya mgbasa ozi ọha",
+    "Mmetụta ahịa",
+    "Nkwenye ịkwụ ụgwọ"
+   ]
+  },
+  "tron": {
+   "about": "TRON bụ blockchain a na-ejikarị maka nnyefe stablecoin, TRX bụkwa mkpụrụ ego ya.",
+   "drivers": [
+    "Ọrụ nnyefe stablecoin",
+    "Ụgwọ netwọk",
+    "Mmetụta ahịa"
+   ]
+  },
+  "polkadot": {
+   "about": "Polkadot na-ejikọ ọtụtụ blockchains, DOT bụkwa mkpụrụ ego ya.",
+   "drivers": [
+    "Mmepe netwọk",
+    "Staking",
+    "Mmetụta ahịa"
+   ]
+  },
+  "chainlink": {
+   "about": "Chainlink na-enye blockchains data nke ụwa n'ezie, LINK bụkwa mkpụrụ ego ya.",
+   "drivers": [
+    "Ojiji site na ngwa ndị ọzọ",
+    "Mmekọrịta",
+    "Mmetụta ahịa"
+   ]
+  },
+  "litecoin": {
+   "about": "Litecoin bụ otu n'ime cryptocurrencies kacha ochie, nke e mere maka ịkwụ ụgwọ ngwa ngwa karịa Bitcoin.",
+   "drivers": [
+    "Ọnụ ahịa Bitcoin",
+    "Nkwenye ịkwụ ụgwọ",
+    "Mmetụta ahịa"
+   ]
+  },
+  "avalanche": {
+   "about": "Avalanche bụ ikpo okwu blockchain ngwa ngwa, AVAX bụkwa mkpụrụ ego ya.",
+   "drivers": [
+    "Ọrụ ngwa",
+    "Nkwalite netwọk",
+    "Mmetụta ahịa"
+   ]
+  },
+  "sp500": {
+   "about": "S&P 500 na-eso ụlọ ọrụ US 500 kacha ukwuu ma bụrụ isi ihe nleba anya nke ahịa ngwaahịa US.",
+   "drivers": [
+    "Uru ụlọ ọrụ",
+    "Ọnụ ọmụrụ nwa na ịrị elu ọnụ ahịa",
+    "Akụkọ akụ na ụba na ndọrọ ndọrọ ọchịchị"
+   ]
+  },
+  "nasdaq": {
+   "about": "Nasdaq Composite na-eso puku òkè ndị e depụtara na Nasdaq, na ibu dị arọ na ụlọ ọrụ teknụzụ.",
+   "drivers": [
+    "Uru ụlọ ọrụ",
+    "Ọnụ ọmụrụ nwa na ịrị elu ọnụ ahịa",
+    "Akụkọ akụ na ụba na ndọrọ ndọrọ ọchịchị"
+   ]
+  },
+  "dow-jones": {
+   "about": "Dow Jones Industrial Average na-eso nnukwu ụlọ ọrụ US 30.",
+   "drivers": [
+    "Uru ụlọ ọrụ",
+    "Ọnụ ọmụrụ nwa na ịrị elu ọnụ ahịa",
+    "Akụkọ akụ na ụba na ndọrọ ndọrọ ọchịchị"
+   ]
+  },
+  "ftse-100": {
+   "about": "FTSE 100 na-eso ụlọ ọrụ 100 kacha ukwuu e depụtara na London.",
+   "drivers": [
+    "Uru ụlọ ọrụ",
+    "Ọnụ ọmụrụ nwa na ịrị elu ọnụ ahịa",
+    "Akụkọ akụ na ụba na ndọrọ ndọrọ ọchịchị"
+   ]
+  },
+  "dax": {
+   "about": "DAX na-eso nnukwu ụlọ ọrụ German 40 e depụtara na Frankfurt.",
+   "drivers": [
+    "Uru ụlọ ọrụ",
+    "Ọnụ ọmụrụ nwa na ịrị elu ọnụ ahịa",
+    "Akụkọ akụ na ụba na ndọrọ ndọrọ ọchịchị"
+   ]
+  },
+  "cac-40": {
+   "about": "CAC 40 na-eso nnukwu ụlọ ọrụ 40 e depụtara na Paris.",
+   "drivers": [
+    "Uru ụlọ ọrụ",
+    "Ọnụ ọmụrụ nwa na ịrị elu ọnụ ahịa",
+    "Akụkọ akụ na ụba na ndọrọ ndọrọ ọchịchị"
+   ]
+  },
+  "nikkei-225": {
+   "about": "Nikkei 225 na-eso nnukwu ụlọ ọrụ 225 e depụtara na Tokyo.",
+   "drivers": [
+    "Uru ụlọ ọrụ",
+    "Ọnụ ọmụrụ nwa na ịrị elu ọnụ ahịa",
+    "Akụkọ akụ na ụba na ndọrọ ndọrọ ọchịchị"
+   ]
+  },
+  "hang-seng": {
+   "about": "Hang Seng Index na-eso ụlọ ọrụ kacha ukwuu e depụtara na Hong Kong.",
+   "drivers": [
+    "Uru ụlọ ọrụ",
+    "Ọnụ ọmụrụ nwa na ịrị elu ọnụ ahịa",
+    "Akụkọ akụ na ụba na ndọrọ ndọrọ ọchịchị"
+   ]
+  },
+  "shanghai": {
+   "about": "Shanghai Composite na-eso òkè niile e depụtara na Shanghai Stock Exchange.",
+   "drivers": [
+    "Uru ụlọ ọrụ",
+    "Ọnụ ọmụrụ nwa na ịrị elu ọnụ ahịa",
+    "Akụkọ akụ na ụba na ndọrọ ndọrọ ọchịchị"
+   ]
+  },
+  "nifty-50": {
+   "about": "Nifty 50 na-eso nnukwu ụlọ ọrụ 50 na National Stock Exchange nke India.",
+   "drivers": [
+    "Uru ụlọ ọrụ",
+    "Ọnụ ọmụrụ nwa na ịrị elu ọnụ ahịa",
+    "Akụkọ akụ na ụba na ndọrọ ndọrọ ọchịchị"
+   ]
+  },
+  "sensex": {
+   "about": "Sensex na-eso nnukwu ụlọ ọrụ 30 na Bombay Stock Exchange.",
+   "drivers": [
+    "Uru ụlọ ọrụ",
+    "Ọnụ ọmụrụ nwa na ịrị elu ọnụ ahịa",
+    "Akụkọ akụ na ụba na ndọrọ ndọrọ ọchịchị"
+   ]
+  },
+  "egx30": {
+   "about": "EGX 30 na-eso ụlọ ọrụ 30 kacha arụ ọrụ na Egyptian Exchange.",
+   "drivers": [
+    "Uru ụlọ ọrụ",
+    "Ọnụ ọmụrụ nwa na ịrị elu ọnụ ahịa",
+    "Akụkọ akụ na ụba na ndọrọ ndọrọ ọchịchị"
+   ]
+  },
+  "tasi": {
+   "about": "Tadawul All Share Index na-eso ụlọ ọrụ niile e depụtara na mgbanwe ngwaahịa Saudi.",
+   "drivers": [
+    "Uru ụlọ ọrụ",
+    "Ọnụ ọmụrụ nwa na ịrị elu ọnụ ahịa",
+    "Akụkọ akụ na ụba na ndọrọ ndọrọ ọchịchị"
+   ]
+  },
+  "bist-100": {
+   "about": "BIST 100 na-eso ụlọ ọrụ 100 kacha ukwuu na Borsa Istanbul.",
+   "drivers": [
+    "Uru ụlọ ọrụ",
+    "Ọnụ ọmụrụ nwa na ịrị elu ọnụ ahịa",
+    "Akụkọ akụ na ụba na ndọrọ ndọrọ ọchịchị"
+   ]
+  },
+  "bovespa": {
+   "about": "Bovespa na-eso ụlọ ọrụ ndị bụ isi na mgbanwe B3 nke Brazil.",
+   "drivers": [
+    "Uru ụlọ ọrụ",
+    "Ọnụ ọmụrụ nwa na ịrị elu ọnụ ahịa",
+    "Akụkọ akụ na ụba na ndọrọ ndọrọ ọchịchị"
+   ]
+  },
+  "asx-200": {
+   "about": "ASX 200 na-eso ụlọ ọrụ 200 kacha ukwuu na mgbanwe Australia.",
+   "drivers": [
+    "Uru ụlọ ọrụ",
+    "Ọnụ ọmụrụ nwa na ịrị elu ọnụ ahịa",
+    "Akụkọ akụ na ụba na ndọrọ ndọrọ ọchịchị"
+   ]
+  },
+  "tsx": {
+   "about": "S&P/TSX Composite na-eso ụlọ ọrụ ndị bụ isi na Toronto Stock Exchange.",
+   "drivers": [
+    "Uru ụlọ ọrụ",
+    "Ọnụ ọmụrụ nwa na ịrị elu ọnụ ahịa",
+    "Akụkọ akụ na ụba na ndọrọ ndọrọ ọchịchị"
+   ]
+  },
+  "kospi": {
+   "about": "KOSPI na-eso òkè nkịtị niile na Korea Exchange.",
+   "drivers": [
+    "Uru ụlọ ọrụ",
+    "Ọnụ ọmụrụ nwa na ịrị elu ọnụ ahịa",
+    "Akụkọ akụ na ụba na ndọrọ ndọrọ ọchịchị"
+   ]
+  },
+  "euro-stoxx-50": {
+   "about": "Euro Stoxx 50 na-eso nnukwu ụlọ ọrụ 50 nke mpaghara euro.",
+   "drivers": [
+    "Uru ụlọ ọrụ",
+    "Ọnụ ọmụrụ nwa na ịrị elu ọnụ ahịa",
+    "Akụkọ akụ na ụba na ndọrọ ndọrọ ọchịchị"
+   ]
+  }
+ }
+}
