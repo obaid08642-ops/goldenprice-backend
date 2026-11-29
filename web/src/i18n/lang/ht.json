@@ -29,7 +29,7 @@
   "currencies_title": "Pri {a} nan lòt lajan",
   "col_ounce": "Pa ons",
   "col_gram": "Pa gram",
-  "col_24h": "24è",
+  "col_24h": "24 h",
   "col_7d": "7 jou",
   "markets_title": "Metal, enèji, agrikilti ak kripto",
   "markets_sub": "Pri an dirèk nan {cur}",
@@ -82,7 +82,7 @@
   "bars_title": "Bar ak pyès monnen {a}: pri achte ak pri vann nan {cur}",
   "bar_size": "Gwosè",
   "bar_buy": "Achte kay komèsan",
-  "bar_sell": "Revann",
+  "bar_sell": "Vann bay komèsan an",
   "bar_prem": "Prim sou pri spot",
   "bars_note": "Pri tipik komèsan yo, baze sou pri mondyal la plis prim abityèl la. Pri reyèl yo varye selon boutik ak jou.",
   "used_title": "{a} ize ak dechè: pri racha pa gram nan {cur}",
@@ -139,7 +139,7 @@
   "about_stock": "Aksyon {a} yo gen pri nan {c}. Paj la montre dènye pri an reta a, chanjman jodi a ak sou peryòd ki pi long, epi menm pri a konvèti nan lòt lajan.",
   "about_forex": "{a} montre konbyen nan dezyèm lajan an yon inite nan premye lajan an ka achte. To yo bouje selon to enterè, enflasyon, komès ak nouvèl ekonomik de peyi yo.",
   "about_crypto": "{a} se yon kriptolajan. Pri li detèmine pa komès sou bous yo 24 sou 24 epi li ka chanje byen vit. Paj la montre pri an dirèk la, chanjman an sou diferan peryòd ak pri a nan lòt lajan.",
-  "about_commodity": "{a} se yon machandiz ki fè komès. Pri li suiv rezèv, demann, meteyo, lajan ak nouvèl. Paj la montre dènye pri a, chanjman an sou diferan peryòd ak pri a nan lòt lajan.",
+  "about_commodity": "{a} se yon machandiz ki fè komès. Pri li suiv òf, demann, meteyo, lajan ak nouvèl. Paj la montre dènye pri a, chanjman an sou diferan peryòd ak pri a nan lòt lajan.",
   "about_index": "{a} mezire jan yon panye aksyon pèfòme. Valè a an pwen endis epi li bouje selon pri aksyon konpayi li yo.",
   "tail_list_title": "Aksyon, kripto, pè lajan ak plis machandiz",
   "tail_list_desc": "Pri an dirèk aksyon mondyal, plis kriptolajan, pè lajan ak machandiz siplemantè, ak graf ak pèfòmans.",
@@ -168,8 +168,8 @@
   "contact_ok": "Mèsi. Mesaj ou a voye.",
   "contact_err": "Nou pa t ka voye mesaj la. Tanpri eseye ankò pita.",
   "dev_title": "API pri gratis",
-  "dev_desc": "Sèvi ak pri nou yo nan pwòp aplikasyon oswa sit entènèt ou. Kle gratis yo limite a 1,000 demann pa jou. Tanpri mansyone sit la.",
-  "dev_endpoints": "Pwen aksè (Endpoints)",
+  "dev_desc": "Sèvi ak pri nou yo nan pwòp aplikasyon oswa sit entènèt ou. Kle gratis yo pèmèt 50 demann pa mwa. Tanpri mansyone sit la.",
+  "dev_endpoints": "Pwen aksè",
   "dev_request": "Jwenn yon kle API gratis",
   "dev_email": "Imèl ou",
   "dev_purpose": "Kisa w ap konstwi?",
@@ -283,12 +283,12 @@
   "kospi": "KOSPI",
   "euro-stoxx-50": "Euro Stoxx 50",
   "soybean-oil": "Lwil soya",
-  "soybean-meal": "Farin soya",
+  "soybean-meal": "Manje bèt soya",
   "oats": "Avwàn",
   "orange-juice": "Ji zoranj",
   "live-cattle": "Bèf vivan",
   "feeder-cattle": "Bèf angrese",
-  "lean-hogs": "Kochon mèg",
+  "lean-hogs": "Vyann kochon mèg",
   "milk": "Lèt (Klas III)",
   "lumber": "Bwa konstriksyon",
   "coal": "Chabon (Newcastle)",
@@ -360,7 +360,7 @@
   "developers": [
    "API pri nou an gratis pou ti pwojè. Kreye yon kle anba a epi voye l nan antèt x-api-key la.",
    "Pwen aksè: /v1/overview pou tout pri ak pèfòmans, /v1/chart/SYMBOL?days=365 pou istorik, /v1/rates pou to lajan.",
-   "Kle gratis yo pèmèt 1,000 demann pa jou. Repons yo mete nan kachèt pandan yon minit; tanpri pa rele pi vit pase sa.",
+   "Kle gratis yo pèmèt 50 demann pa mwa (pa plis pase 10 pa jou). Repons yo mete nan kachèt pandan yon minit; tanpri pa rele pi vit pase sa.",
    "Tanpri mansyone sit la lè w montre pri nou yo."
   ]
  },
@@ -621,7 +621,7 @@
    "about": "Kontra gazolin yo suiv pri gazolin an gwo an dola ameriken pa galon.",
    "drivers": [
     "Pri petwòl bit",
-    "Pwodiksyon rafineri ak sezon kondwi",
+    "Pwodiksyon rafineri ak sezon vwayaj lete",
     "Stok ak règleman"
    ],
    "uses": [
@@ -666,7 +666,7 @@
    ]
   },
   "soybeans": {
-   "about": "Soya transfòme an lwil ak farin. Pri a koté pa bousèl sou bous Chikago a.",
+   "about": "Soya transfòme an lwil ak manje bèt. Pri a koté pa bousèl sou bous Chikago a.",
    "drivers": [
     "Rekòt Etazini, Brezil ak Ajantin",
     "Demann enpòtasyon Lachin",
@@ -679,7 +679,7 @@
    ]
   },
   "rice": {
-   "about": "Diri brit se yon manje debaz pou milya moun. Pri a koté pa santwèt sou bous Chikago a.",
+   "about": "Diri ak pay li se yon manje debaz pou milya moun. Pri a koté pa santwèt sou bous Chikago a.",
    "drivers": [
     "Mouson ak kondisyon rekòt nan Azi",
     "Règ ekspòtasyon End, Tayiland ak Vyetnam",
