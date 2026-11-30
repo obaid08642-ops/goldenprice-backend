@@ -57,9 +57,14 @@ if (page) {
   // ---- converter (rates page) ----
   function convert() {
     const out = $("cv-out");
-    if (!out || !data) return;
-    const from = ($("cv-from") as HTMLSelectElement).value, to = ($("cv-to") as HTMLSelectElement).value, amt = num("cv-amount");
-    const v = (amt / (data.rates[from] || 1)) * (data.rates[to] || 1);
+    if (!out) return;
+    const fromEl = $("cv-from") as HTMLSelectElement, toEl = $("cv-to") as HTMLSelectElement;
+    const from = fromEl.value, to = toEl.value, amt = num("cv-amount");
+    // Live rates when loaded; otherwise the build-time rates carried on the options.
+    const rf = data?.rates[from] ?? parseFloat(fromEl.selectedOptions[0]?.dataset.rate || "");
+    const rt = data?.rates[to] ?? parseFloat(toEl.selectedOptions[0]?.dataset.rate || "");
+    if (!rf || !rt) return;
+    const v = (amt / rf) * rt;
     out.textContent = boot.ui.conv_result.replace("{amount}", fmt(boot.lang, amt)).replace("{from}", from).replace("{value}", fmt(boot.lang, v)).replace("{to}", to);
   }
   // ---- calculators ----
@@ -69,9 +74,12 @@ if (page) {
     const b = num("roi-b"), q = num("roi-q"), n = num("roi-n");
     if ($("roi-p")) { $("roi-p")!.textContent = fmt(boot.lang, (n - b) * q); $("roi-r")!.textContent = b ? `${fmt(boot.lang, ((n - b) / b) * 100)}%` : "—"; }
     if ($("un-out")) { $("un-out")!.textContent = fmt(boot.lang, (num("un-v") * parseFloat(($("un-f") as HTMLSelectElement).value)) / parseFloat(($("un-t") as HTMLSelectElement).value)); }
-    if (!data) return;
-    const rate = data.rates[country.cur] ?? 1;
-    const gold = data.items.GOLD?.price, silver = data.items.SILVER?.price;
+    // Fall back to the build-time values rendered on #calc when the live API has
+    // not answered yet, so the gold/zakat calculators work from first paint.
+    const rate = data?.rates[country.cur] ?? (parseFloat(box.dataset.rate || "") || 1);
+    const gold = data?.items.GOLD?.price ?? (parseFloat(box.dataset.gold || "") || null);
+    const silver = data?.items.SILVER?.price ?? (parseFloat(box.dataset.silver || "") || null);
+    if (gold == null && silver == null) return;
     if (gold != null) {
       const unitsG: Record<string, number> = { gram: 1, ounce: TROY_OZ_G, kilo: 1000, tola: 11.6638 };
       const grams = num("gc-w") * (unitsG[($("gc-u") as HTMLSelectElement).value] ?? 1);
@@ -162,6 +170,7 @@ if (page) {
     const fd = Object.fromEntries(new FormData(f)) as Record<string, string>;
     msg.className = "msg"; msg.textContent = "…";
     try {
+      if (!data) await load(); // a slow first load should not fail the alert; retry once
       if (!data) throw new Error("no data");
       const c = ctx(), loc = local(c, asset, unit), usd = data.items[asset.sym]?.price;
       const factor = loc && usd ? loc / usd : 1; // display price per canonical price
