@@ -6,15 +6,17 @@ export const PLANS = {
   starter: { name: "Starter", price: 7, daily: 500, perMin: 30, monthly: 15000, kinds: ["precious", "crypto", "energy", "forex"], freshnessSec: 60, approval: "payment" },
   pro: { name: "Pro", price: 19, daily: 5000, perMin: 120, monthly: 150000, freshnessSec: 30, approval: "payment" },
   business: { name: "Business", price: 49, daily: 50000, perMin: 600, monthly: 1500000, freshnessSec: 15, approval: "payment" },
+  local: { name: "Local", price: 49, daily: 5000, perMin: 120, monthly: 150000, freshnessSec: 300, approval: "payment" },
 };
 export const KINDS = ["precious", "industrial", "energy", "agri", "crypto", "stock", "index", "forex"];
 /** scopes: ["all"] | ["kind:crypto", ...] | ["sym:GOLD", ...]; returns null when valid or an error string */
-export function validateScopes(plan, scopes, bySym) {
+export function validateScopes(plan, scopes, bySym, localCountries = []) {
   const p = PLANS[plan];
   if (!p || !Array.isArray(scopes) || !scopes.length || scopes.length > 60) return "choose what you need";
   let syms = 0;
   for (const s of scopes) {
     if (s === "all") { if (p.kinds) return "all assets needs the Pro or Business plan"; continue; }
+    if (s.startsWith("cc:")) { const cc = s.slice(3).toUpperCase(); if (plan !== "local") return "country scopes need the Local plan"; if (!localCountries.includes(cc)) return `no local dataset for ${cc}`; continue; }
     if (s.startsWith("kind:")) { const k = s.slice(5); if (!KINDS.includes(k)) return `unknown category ${s}`; if (p.kinds && !p.kinds.includes(k)) return `the ${p.name} plan does not include the ${k} category`; continue; }
     if (s.startsWith("sym:")) { const c = bySym[s.slice(4)]; if (!c) return `unknown asset ${s}`; if (p.kinds && !p.kinds.includes(c.kind)) return `the ${p.name} plan does not include ${s.slice(4)}`; syms++; continue; }
     return `bad scope ${s}`;
