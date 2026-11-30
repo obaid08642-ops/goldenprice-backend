@@ -9,21 +9,29 @@ services:
         sync: false
       - key: ADMIN_TOKEN
         sync: false
-      - key: TWELVEDATA_KEY
+      - key: SITE_URL
+        value: "https://radarprice.org"
+      - key: API_PUBLIC_URL
         sync: false
-      - key: METALPRICE_KEY
+      - key: TWELVEDATA_KEY
         sync: false
       - key: ALPHAVANTAGE_KEY
         sync: false
       - key: EXR_HOST
         value: "https://api.exchangerate.host"
-      - key: SCRAPE_URL
+      - key: PAYPAL_CLIENT_ID
         sync: false
-      - key: SCRAPE_SEL_GOLD
+      - key: PAYPAL_CLIENT_SECRET
         sync: false
-      - key: SCRAPE_SEL_SILV
+      - key: PAYPAL_WEBHOOK_ID
         sync: false
-      - key: METALS_MARKET_PAUSE
-        value: "1"
-      - key: ADMIN_TOKEN
+      - key: NOWPAYMENTS_API_KEY
+        sync: false
+      - key: NOWPAYMENTS_IPN_SECRET
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: ALERT_EMAIL
         sync: false
