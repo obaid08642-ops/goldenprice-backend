@@ -37,7 +37,8 @@ for (const f of ["src/pages/sitemap.xml.ts", "src/pages/sitemap-[lang].xml.ts", 
 const sm = read("src/pages/sitemap-[lang].xml.ts");
 if (!sm.includes("lastmod")) fail("per-language sitemap missing lastmod");
 if (!sm.includes("x-default")) fail("per-language sitemap missing x-default hreflang");
-if (!fs.existsSync("public/indexnow-placeholder.txt")) fail("missing IndexNow placeholder file");
+const hasIndexNow = fs.readdirSync("public").some((f) => /^[0-9a-f]{32}\.txt$/.test(f)) || fs.existsSync("public/indexnow-placeholder.txt");
+if (!hasIndexNow) fail("missing IndexNow key file");
 const headers = read("public/_headers");
 for (const h of ["X-Content-Type-Options", "Cache-Control"]) if (!headers.includes(h)) fail(`_headers missing ${h}`);
 

@@ -20,8 +20,15 @@ const nf = (v: number, d = 3) => new Intl.NumberFormat(loc, { maximumFractionDig
 const title = t(lang, "coins_title", { country: name }) + " | " + SITE_NAME;
 const description = t(lang, "coins_desc", { country: name, cur: country.cur });
 const alternates = [...langsFor(country).map((l) => ({ hreflang: `${l}-${country.code}`, href: url(l, country.code, "coins") })), { hreflang: "x-default", href: url("en", country.code, "coins") }];
+const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
+const today = new Date().toISOString().slice(0, 10);
+const jsonld = [
+  { "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: lang, url: site + url(lang, country.code, "coins"), dateModified: today },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name, item: site + url(lang, country.code) }, { "@type": "ListItem", position: 2, name: title, item: site + url(lang, country.code, "coins") }] },
+  { "@context": "https://schema.org", "@type": "Dataset", name: title, description, inLanguage: lang, url: site + url(lang, country.code, "coins"), dateModified: today, creator: { "@type": "Organization", name: SITE_NAME } },
+];
 ---
-<Base lang={lang} country={country} slug="coins" title={title} description={description} alternates={alternates}>
+<Base lang={lang} country={country} slug="coins" title={title} description={description} alternates={alternates} jsonld={jsonld}>
   <main class="m">
     <section class="card prose"><h1>{t(lang, "coins_title", { country: name })}</h1><p>{description}</p></section>
     <section class="card"><div class="tbl"><table><thead><tr><th></th><th>{t(lang, "coin_weight")}</th><th>{t(lang, "coin_fine")}</th><th>{t(lang, "coin_pure")}</th><th>{t(lang, "coin_value")}</th></tr></thead><tbody>
