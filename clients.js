@@ -190,4 +190,42 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
   app.get("/v1/symbols", requireKey, (req, res) => res.json({ symbols: CATALOG.map((c) => ({ symbol: c.sym, name: c.name, kind: c.kind, inScope: inScope(req.apiClient.scopes, c) })) }));
   app.get("/v1/usage", requireKey, (req, res) => res.json({ plan: req.apiClient.plan, scopes: req.apiClient.scopes, usedToday: req.apiClient.used, dailyLimit: req.apiClient.p.daily, usedThisMonth: req.apiClient.usedMonth, monthlyLimit: req.apiClient.p.monthly || null, perMinute: req.apiClient.p.perMin, expiresAt: req.apiClient.expires_at }));
   app.get("/v1/plans", (req, res) => res.json({ plans: PLANS, categories: KINDS, providers: { card: !!(env.PAYPAL_CLIENT_ID && env.PAYPAL_CLIENT_SECRET), crypto: !!(env.NOWPAYMENTS_API_KEY && env.NOWPAYMENTS_IPN_SECRET) } }));
+
+  // ---- MCP server (Model Context Protocol, streamable HTTP): AI agents call the same data through the same key, scopes and limits as /v1 ----
+  const MCP_TOOLS = [
+    { name: "list_symbols", description: "List every asset Radar Price tracks (symbol, name, category) and whether the caller's API key scope includes it.", inputSchema: { type: "object", properties: {} } },
+    { name: "get_prices", description: "Current prices for every asset inside the caller's API key scope, with the data update time.", inputSchema: { type: "object", properties: {} } },
+    { name: "get_price", description: "Current price of one asset by symbol (e.g. GOLD, SILVER, BTC, BRENT).", inputSchema: { type: "object", properties: { symbol: { type: "string", description: "Asset symbol, e.g. GOLD" } }, required: ["symbol"] } },
+    { name: "get_history", description: "Daily price history (date, value, open, high, low) for one asset, up to about 5 years.", inputSchema: { type: "object", properties: { symbol: { type: "string", description: "Asset symbol, e.g. GOLD" }, days: { type: "number", description: "Days of history, 1-3650 (default 365)" } }, required: ["symbol"] } },
+    { name: "get_rates", description: "Current currency exchange rates used across Radar Price.", inputSchema: { type: "object", properties: {} } },
+  ];
+  const mcpResult = (id, result) => ({ jsonrpc: "2.0", id, result });
+  const mcpError = (id, code, message) => ({ jsonrpc: "2.0", id, error: { code, message } });
+  const toolText = (obj) => ({ content: [{ type: "text", text: JSON.stringify(obj) }] });
+  const toolFail = (obj) => ({ ...toolText(obj), isError: true });
+  async function mcpCallTool(req, name, args) {
+    const scopes = req.apiClient.scopes;
+    if (name === "list_symbols") return toolText({ symbols: CATALOG.map((c) => ({ symbol: c.sym, name: c.name, kind: c.kind, inScope: inScope(scopes, c) })) });
+    if (name === "get_prices") { const body = await getOverview(), items = {}; for (const [sym, v] of Object.entries(body.items)) if (BY_SYM[sym] && inScope(scopes, BY_SYM[sym])) items[sym] = v; return toolText({ updated: body.updated, items }); }
+    if (name === "get_price") { const sym = String(args?.symbol || "").toUpperCase(), c = BY_SYM[sym]; if (!c) return toolFail({ error: "unknown symbol" }); if (!inScope(scopes, c)) return toolFail({ error: "symbol not included in your key scope" }); const body = await getOverview(); return toolText({ symbol: sym, updated: body.updated, price: body.items[sym] || null }); }
+    if (name === "get_history") { const sym = String(args?.symbol || "").toUpperCase(), c = BY_SYM[sym]; if (!c) return toolFail({ error: "unknown symbol" }); if (!inScope(scopes, c)) return toolFail({ error: "symbol not included in your key scope" }); const days = Math.min(3650, Math.max(1, Number(args?.days) || 365)); const rows = (await dailyHistory(sym, days)) || []; return toolText({ symbol: sym, kind: c.kind, data: rows.map(({ date, value, open, high, low }) => ({ date, value, open, high, low })) }); }
+    if (name === "get_rates") { const r = getRates(); return r.updated ? toolText(r) : toolFail({ error: "rates not ready" }); }
+    return null;
+  }
+  app.post("/mcp", (req, res) => {
+    const msg = req.body || {}, id = msg.id ?? null, method = String(msg.method || "");
+    if (method === "initialize") return res.json(mcpResult(id, { protocolVersion: "2025-03-26", capabilities: { tools: {} }, serverInfo: { name: "Radar Price", version: "1.0.0" } }));
+    if (method === "ping") return res.json(mcpResult(id, {}));
+    if (method.startsWith("notifications/")) return res.status(202).end();
+    if (method === "tools/list") return res.json(mcpResult(id, { tools: MCP_TOOLS }));
+    if (method === "tools/call") return requireKey(req, res, async () => {
+      try {
+        const out = await mcpCallTool(req, String(msg.params?.name || ""), msg.params?.arguments || {});
+        if (!out) return res.json(mcpError(id, -32602, "unknown tool"));
+        res.json(mcpResult(id, out));
+      } catch (e) { console.error("mcp tool error", e.message || e); res.json(mcpError(id, -32603, "internal error")); }
+    });
+    return res.json(mcpError(id, -32601, "method not found"));
+  });
+  app.get("/mcp", (req, res) => res.json({ name: "Radar Price MCP", transport: "streamable-http", endpoint: "/mcp", auth: "send your API key in the x-api-key header (the same key as the REST API; plan scopes and limits apply)", tools: MCP_TOOLS.map((t) => t.name) }));
 }
