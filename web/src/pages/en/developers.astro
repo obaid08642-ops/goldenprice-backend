@@ -13,7 +13,7 @@ const description = "Free and paid JSON API with live and 5-year history prices 
 const catNames: Record<string, string> = { precious: "Precious metals (gold, silver, platinum, palladium)", industrial: "Industrial metals (copper, nickel, zinc, lithium...)", energy: "Energy (oil, gas, fuels)", agri: "Agriculture (wheat, coffee, sugar...)", crypto: "Cryptocurrencies", stock: "Stocks", index: "Stock indices", forex: "Currency pairs" };
 const counts = Object.fromEntries(KINDS.map((k) => [k, ASSETS.filter((a) => a.kind === k).length]));
 const faq: [string, string][] = [
-  ["Is the price API really free?", "Yes. The Free plan gives up to 5 assets or one category with 200 requests per day. Free keys are approved manually, usually within a day, and we ask you to credit the site."],
+  ["Is the price API really free?", "Yes. The Free plan gives up to 5 assets or one category with 50 requests per month (at most 10 per day). Free keys are approved manually, usually within a day, and we ask you to credit the site."],
   ["How fresh is the data?", "Futures, stocks and indices refresh about every 15 minutes, major crypto in near real time, and some industrial metals every few hours. No plan offers tick-by-tick data. Every response includes the update time."],
   ["Which assets are covered?", `${ASSETS.length} assets: ${KINDS.map((k) => `${counts[k]} ${k}`).join(", ")}, plus exchange rates for 166 currencies.`],
   ["How do paid plans work?", "Pick a plan and the categories you need, pay by card (worldwide) or crypto, and your key is activated automatically when the payment is confirmed."],
