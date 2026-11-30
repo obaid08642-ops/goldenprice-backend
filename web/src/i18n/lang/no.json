@@ -327,25 +327,25 @@
  },
  "legal": {
   "about": [
-   "{site} viser sanntidspriser på gull, sølv, andre metaller, energi, avlinger, aksjer, indekser, kryptovalutaer og valutaer i din egen valuta, for mange land og språk.",
-   "Prisene kommer fra offentlige markedsdatakilder og oppdateres hvert par minutt. Noen priser oppdateres fra offentlige sider eller manuelt, og da vises kilden.",
-   "Lokale utsalgsanslag legger typiske avgifter, produksjonstillegg og forhandlerpåslag til globalprisen, med kilder og dato vist. De er anslag, ikke tilbud.",
-   "Vi tilbyr også kalkulatorer for gullverdi, zakat, fortjeneste og enheter, en valutaomregner og prisvarsler."
+   "{site} følger sanntidspriser for gull, sølv, platina og andre metaller, energi, matråvarer, valutaer, krypto og aksjeindekser, og presenterer dem i hvert lands egen valuta og språk.",
+   "Globale priser oppdateres med noen få minutters mellomrom fra offentlige markedsdatafeeder. Lokale tall — butikk- og forhandlerpriser, premier på barrer og mynter, drivstoff, strøm og levekostnader — samles inn fra offisielle og primære kilder som departementer, tilsynsmyndigheter, skatte- og tollmyndigheter og nasjonale statistikkinstitutter, og hvert tall publiseres med kilde og dato.",
+   "Der en lokal pris ikke kan siteres nøyaktig fra en offisiell kilde, estimerer vi den enten åpent ut fra den globale prisen og de publiserte skattene og avgiftene, og merker den som et estimat, eller vi utelater den helt. Vi finner aldri opp tall.",
+   "Nettstedet er gratis å bruke. Utviklere kan lese de samme prisene gjennom API-et vårt, og prisvarsler og kalkulatorer er tilgjengelige uten konto."
   ],
   "privacy": [
-   "Vi ber ikke om kontoer eller personopplysninger. Vi lagrer bare språk-, land- og temavalget ditt i nettleseren din.",
-   "Annonser, når de er aktivert, leveres av Google AdSense, som kan bruke informasjonskapsler for å vise relevante annonser. Du kan administrere dette i innstillingene for Google-annonser.",
-   "Anonym, samlet besøksstatistikk kan samles inn for å forbedre siden."
+   "Mesteparten av {site} fungerer uten personopplysninger: å se priser, diagrammer og kalkulatorer krever ingen konto, og valgene dine for språk, land og tema lagres bare i din egen nettleser. Vi ber om e-postadressen din bare når du velger å bruke en funksjon som trenger den — prisvarsler, en API-nøkkel eller kontaktskjemaet — og vi bruker den bare til å drive den funksjonen: å sende varslene dine, levere og administrere nøkkelen din, eller svare deg.",
+   "Betalinger behandles av PayPal og NOWPayments; vi ser eller lagrer aldri kort- eller lommebokopplysningene dine, bare abonnementet du kjøpte og betalingstilbyderens referanse. E-poster sendes via Resend, nettstedet driftes på Cloudflare og API-et på Render, og annonser leveres av Google AdSense, som kan bruke informasjonskapsler til å tilpasse annonsering; du kan trekke tilbake samtykket eller administrere annonsetilpasning via samtykkebanneret og Google-annonseinnstillingene dine. Anonym, aggregert statistikk kan samles inn for å forstå hvilke sider som er nyttige.",
+   "Vi selger aldri personopplysninger. Oppføringer om varsler og API-nøkler oppbevares mens varselet eller nøkkelen er aktiv, og slettes når du avslutter, eller på forespørsel via kontaktskjemaet; kontaktmeldinger oppbevares bare så lenge det er nødvendig for å håndtere dem. Du kan når som helst, via kontaktskjemaet, spørre oss hvilke opplysninger vi har om e-postadressen din, og be om å få dem rettet eller slettet."
   ],
   "contact": [
-   "Spørsmål, rettelser eller forespørsler om samarbeid: bruk kontaktadressen som publiseres på denne siden når nettstedet er i drift.",
-   "Hvis du ser en feil pris, fortell oss verdipapiret, landet og hvor du så riktig verdi."
+   "Den raskeste måten å nå oss på er skjemaet på denne siden. Skriv på et hvilket som helst språk; vi leser hver melding og svarer vanligvis innen noen få virkedager.",
+   "Hvis du ser en feil pris, fortell oss eiendelen, landet og hvor du så den riktige verdien — rettelser fra lesere sjekkes mot den offisielle kilden og rettes først."
   ],
   "terms": [
-   "Ved å bruke {site} godtar du disse vilkårene. Nettstedet leveres som generell informasjon.",
-   "Priser, grafer og anslag er veiledende, kan være forsinket eller feil, og må ikke brukes som eneste grunnlag for en handel eller et kjøp.",
-   "Du kan ikke kopiere dataene i stort omfang eller videreselge dem. Til automatisert tilgang bruker du vårt gratis API og oppgir kilden.",
-   "Vi kan når som helst endre eller stoppe deler av tjenesten, og vi er ikke ansvarlige for tap som følger av bruken."
+   "{site} gir prisinformasjon kun til generell informasjon. Priser er veiledende, kan være forsinkede og kan avvike fra prisen en forhandler, butikk eller børs vil tilby deg; ingenting på dette nettstedet er finansielle råd eller et tilbud om å kjøpe eller selge.",
+   "Lokale tall er satt sammen fra offisielle og primære kilder og publiseres med kilde og dato, men vi kan ikke garantere at hvert tall er fullstendig eller oppdatert i det øyeblikket du leser det. Sjekk viktige priser med kilden eller selgeren før du handler på dem.",
+   "API-nøkler utstedes per søker og må ikke deles, videreselges eller brukes til å republisere dataene våre som om de var din egen tjeneste. Betalte abonnementer varer i 30 dager fra aktivering, behandles av PayPal eller NOWPayments og fornyes bare hvis du kjøper igjen; hvis en betalt nøkkel aldri fungerer på grunn av vår feil, kontakt oss for en løsning eller refusjon.",
+   "Du kan lenke til sidene våre og sitere korte utdrag med en synlig lenke tilbake. Systematisk skraping av nettstedet er ikke tillatt; bruk API-et i stedet. Vi kan endre eller trekke tilbake funksjoner, og disse vilkårene, etter hvert som tjenesten utvikler seg."
   ],
   "disclaimer": [
    "{site} er ikke megler, bank eller finansiell rådgiver og gir ikke investeringsråd.",
@@ -353,9 +353,9 @@
    "Tidligere avkastning sier ingenting om fremtidige resultater. Investering i metaller, aksjer og kryptovalutaer innebærer risiko, inkludert tap av investerte penger."
   ],
   "cookies": [
-   "Vi bruker bare nettleserlagring som trengs for å huske språk-, land- og temavalget ditt.",
-   "Annonser, når de er aktivert, leveres av Google AdSense, som kan sette informasjonskapsler for å vise relevante annonser. Du kan administrere dette i innstillingene for Google-annonser.",
-   "Besøkende i områder som krever samtykke, får spørsmål før annonseinformasjonskapsler tas i bruk."
+   "{site} selv bruker nettleserens lokale lagring — ikke sporingsinformasjonskapsler — for å huske valgene dine for språk, land og tema. Disse forlater aldri enheten din, og du kan slette dem når som helst i nettleserinnstillingene.",
+   "Når annonser er aktivert, kan Google AdSense sette informasjonskapsler for å vise og måle annonsering og, med ditt samtykke, for å tilpasse den. Der samtykke kreves, forblir annonser ikke-tilpassede til du samtykker via samtykkebanneret.",
+   "Anonym, aggregert besøksstatistikk, når den samles inn, brukes bare til å forbedre nettstedet. Vi bygger ikke egne annonseprofiler, og vi selger ikke besøksdata."
   ],
   "developers": [
    "Pris-API-et vårt er gratis for små prosjekter. Opprett en nøkkel nedenfor og send den i headeren x-api-key.",
