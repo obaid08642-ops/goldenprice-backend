@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import AdSlot from "./AdSlot.astro";
 import "../i18n/load";
 import { ASSETS, CORE, hasFx, type Asset } from "../data/assets";
 import { COUNTRIES, TOP_CURRENCIES, langsFor, type Country } from "../data/countries";
@@ -20,7 +21,6 @@ const retail = retailFor(country.code);
 const slug = view === "asset" ? (asset!.slug === "gold" ? "" : asset!.slug) : view === "markets" ? "markets" : view === "rates" ? "rates" : view === "compare" ? "compare" : "calculators";
 const pagePath = tail ? `/${lang}/p/${asset!.slug}/` : url(lang, country.code, slug);
 const cn = countryName(lang, country.code);
-const ads = import.meta.env.PUBLIC_ADS === "1";
 const a = asset ?? ASSETS[0];
 const unit = defaultUnit(a);
 const c: Ctx = { lang, country, asset: a, unit, data, retail };
@@ -105,6 +105,8 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
       </div>
     )}
 
+    {view === "asset" && <AdSlot name="afterData" />}
+
     {view === "asset" && (
       <section class="card" id="alert" data-alert-ok={t(lang, "alert_ok")} data-alert-err={t(lang, "alert_err")}><h2>{t(lang, "alert_title")}</h2>
         <form class="form" id="alert-form" novalidate>
@@ -126,6 +128,8 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
 
     {view === "markets" && <div class="stack" id="markets-all" set:html={renderMarketsAll(c)} />}
 
+    {view === "markets" && <AdSlot name="listing" />}
+
     {view === "rates" && (
       <>
         <section class="card" id="converter"><h2>{t(lang, "conv_title")}</h2>
@@ -136,6 +140,8 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
         <section class="card"><h2>{t(lang, "rates_title", { cur: country.cur })}</h2><div class="k">{t(lang, "rates_sub")}</div><div class="tbl" id="rates-table" set:html={renderRates(c)} /></section>
       </>
     )}
+
+    {view === "rates" && <AdSlot name="listing" />}
 
     {view === "calc" && (
       <div class="two" id="calc" data-gold={data.items.GOLD?.price ?? ""} data-silver={data.items.SILVER?.price ?? ""} data-rate={data.rates[country.cur] ?? 1}>
@@ -168,7 +174,7 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
       </div>
     )}
 
-    {ads && <div class="ad">Ad · 970×90</div>}
+    <AdSlot name="mid" />
 
     {view === "asset" && (a.sym === "GOLD" || a.sym === "SILVER") && (
       <>
@@ -176,6 +182,8 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
         {a.sym === "GOLD" && <div class="stack" id="used" set:html={renderUsed(c)} />}
       </>
     )}
+
+    {view === "asset" && (a.sym === "GOLD" || a.sym === "SILVER") && <AdSlot name="afterBars" />}
 
     {view === "asset" && hasFx(a) && !a.nativeCur && (
       <div class="two">
@@ -194,7 +202,7 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
         {faq.map(([q, ans]) => <details><summary>{q}</summary><p>{ans}</p></details>)}
       </section>
     )}
-    {ads && <div class="ad">Ad · 728×90</div>}
+    <AdSlot name="bottom" />
   </main>
   <script>
     import "../scripts/live.ts";
