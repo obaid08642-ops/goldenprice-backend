@@ -982,12 +982,12 @@ app.get("/api/change/:symbol", (req, res) => {
   const symbol = String(req.params.symbol || "").toUpperCase();
   const period = req.query.period || "24h";
   const hist = (cache.history && cache.history[symbol]) || [];
-  if (!hist.length) return res.json({ symbol, change_percent: 0 });
+  if (!hist.length) return res.json({ symbol, change_percent: null });
   try {
     if (period.endsWith("h")) {
       const hrs = Number(period.slice(0, -1));
       if (hrs <= 24) {
-        if (hist.length < 2) return res.json({ symbol, change_percent: 0 });
+        if (hist.length < 2) return res.json({ symbol, change_percent: null });
         const last = hist[hist.length - 1].value;
         const prev = hist[hist.length - 2].value;
         const change = ((last - prev) / prev) * 100;
@@ -1296,7 +1296,7 @@ async function checkAlerts() {
     await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: "Radar Price <onboarding@resend.dev>", to: [ALERT_EMAIL], subject: `GoldenPrice: ${bad.length} price(s) need attention`, text: `These prices are missing or stale. Open the admin page and update them:\n\n${lines}\n` }),
+      body: JSON.stringify({ from: "Radar Price <onboarding@resend.dev>", to: [ALERT_EMAIL], subject: `Radar Price: ${bad.length} price(s) need attention`, text: `These prices are missing or stale. Open the admin page and update them:\n\n${lines}\n` }),
     });
   } catch (e) { console.error("alert email failed", e.message || e); }
 }
@@ -1346,7 +1346,7 @@ app.post("/api/contact", async (req, res) => {
 
 async function sendMail(to, subject, text) {
   if (!RESEND_API_KEY) return false;
-  const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" }, body: JSON.stringify({ from: process.env.MAIL_FROM || "GoldenPrice <onboarding@resend.dev>", to: [to], subject, text }) });
+  const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" }, body: JSON.stringify({ from: process.env.MAIL_FROM || "Radar Price <onboarding@resend.dev>", to: [to], subject, text }) });
   return r.ok;
 }
 mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean, getOverview: getOverviewBody, getRates: () => RATES, BY_SYM, CATALOG, sendMail });
@@ -1369,9 +1369,9 @@ async function checkPriceAlerts() {
     const p = cache.prices[a.sym]?.price;
     if (p == null || !((a.dir === "above" && p >= a.target) || (a.dir === "below" && p <= a.target))) continue;
     if ((alertAttempts.get(a.id) || 0) >= 10) continue; // delivery keeps failing (e.g. unverified sender domain): stop retrying, errors logged below
-    const site = process.env.SITE_URL || "";
+    const site = process.env.SITE_URL || "https://radarprice.org";
     const name = BY_SYM[a.sym]?.name || a.sym;
-    const cancel = `${(process.env.API_PUBLIC_URL || "")}/api/alerts/cancel?token=${a.token}`;
+    const cancel = `${(process.env.API_PUBLIC_URL || "https://goldenprice-backend.onrender.com")}/api/alerts/cancel?token=${a.token}`;
     const ar = a.lang === "ar";
     const subject = ar
       ? `تنبيه سعر: ${name} ${a.dir === "above" ? "تجاوز" : "انخفض دون"} ${a.label || a.target}`
