@@ -5,7 +5,7 @@ export function GET() {
   const key = [{ ApiKey: [] }];
   const spec = {
     openapi: "3.0.3",
-    info: { title: "Price API: gold, metals, energy, crops, crypto, stocks, indices, currencies", version: "1.0.0", description: "Live and historical prices. Free and paid plans; request a key on the developer page." },
+    info: { title: "Radar Price API: gold, metals, energy, crops, crypto, stocks, indices, currencies", version: "1.0.0", description: "Live and historical prices. Free and paid plans; request a key on the developer page." },
     servers: [{ url: api }],
     components: {
       securitySchemes: { ApiKey: { type: "apiKey", in: "header", name: "x-api-key" } },
@@ -14,8 +14,8 @@ export function GET() {
         Overview: { type: "object", properties: { items: { type: "object", additionalProperties: { $ref: "#/components/schemas/PriceItem" } } } },
         Chart: { type: "object", properties: { symbol: { type: "string" }, source: { type: "string" }, data: { type: "array", items: { type: "object", properties: { date: { type: "string" }, value: { type: "number" } } } } } },
         Rates: { type: "object", properties: { base: { type: "string", example: "USD" }, rates: { type: "object", additionalProperties: { type: "number" } }, updated: { type: "number" } } },
-        Usage: { type: "object", properties: { plan: { type: "string" }, scopes: { type: "array", items: { type: "string" } }, usedToday: { type: "integer" }, dailyLimit: { type: "integer" } } },
-        Plans: { type: "object", additionalProperties: { type: "object", properties: { name: { type: "string" }, price: { type: "number" }, daily: { type: "integer" }, perMin: { type: "integer" }, freshnessSec: { type: "integer" } } } },
+        Usage: { type: "object", properties: { plan: { type: "string" }, scopes: { type: "array", items: { type: "string" } }, usedToday: { type: "integer" }, dailyLimit: { type: "integer" }, usedThisMonth: { type: ["integer", "null"] }, monthlyLimit: { type: ["integer", "null"] }, perMinute: { type: "integer" }, expiresAt: { type: ["string", "null"] } } },
+        Plans: { type: "object", additionalProperties: { type: "object", properties: { name: { type: "string" }, price: { type: "number" }, daily: { type: "integer" }, monthly: { type: ["integer", "null"] }, perMin: { type: "integer" }, freshnessSec: { type: "integer" } } } },
       },
     },
     security: key,
