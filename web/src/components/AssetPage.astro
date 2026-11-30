@@ -130,8 +130,8 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
       <>
         <section class="card" id="converter"><h2>{t(lang, "conv_title")}</h2>
           <div class="conv"><label>{t(lang, "conv_amount")}<input id="cv-amount" type="number" inputmode="decimal" value="100" min="0" step="any" /></label>
-            <label>{t(lang, "conv_from")}<select id="cv-from">{TOP_CURRENCIES.filter((x) => data.rates[x]).map((x) => <option value={x} selected={x === country.cur}>{x} · {currencyName(lang, x)}</option>)}</select></label>
-            <label>{t(lang, "conv_to")}<select id="cv-to">{TOP_CURRENCIES.filter((x) => data.rates[x]).map((x) => <option value={x} selected={x === (country.cur === "USD" ? "EUR" : "USD")}>{x} · {currencyName(lang, x)}</option>)}</select></label></div>
+            <label>{t(lang, "conv_from")}<select id="cv-from">{TOP_CURRENCIES.filter((x) => data.rates[x]).map((x) => <option value={x} data-rate={data.rates[x]} selected={x === country.cur}>{x} · {currencyName(lang, x)}</option>)}</select></label>
+            <label>{t(lang, "conv_to")}<select id="cv-to">{TOP_CURRENCIES.filter((x) => data.rates[x]).map((x) => <option value={x} data-rate={data.rates[x]} selected={x === (country.cur === "USD" ? "EUR" : "USD")}>{x} · {currencyName(lang, x)}</option>)}</select></label></div>
           <div class="conv-out n" id="cv-out"></div></section>
         <section class="card"><h2>{t(lang, "rates_title", { cur: country.cur })}</h2><div class="k">{t(lang, "rates_sub")}</div><div class="tbl" id="rates-table" set:html={renderRates(c)} /></section>
       </>
