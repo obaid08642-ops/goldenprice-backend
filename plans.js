@@ -1,25 +1,25 @@
 // API plans. Prices are the proposal shown on the site; the real price is whatever you set in the payment provider (variant/product).
 // freshness = how old a price can be at most (our feeds refresh every 1-15 minutes depending on the asset; no plan gets tick data).
+// Ladder set 2026-11-30 (owner's strategy, against the verified market — goldprice.dev $16-19/100k, MetalpriceAPI $32/100k, Metals.dev $9.99/10k, GoldAPI $99 unlimited): Free is deliberately tiny (150 requests/month) but covers EVERY asset, including long-tail commodities no rival API carries at any price, so anyone can evaluate the whole catalogue. Starter is the cheapest paid plan in the market for the popular kinds; the kinds rivals do not sell (industrial, agri, stocks, indices) start at Pro. Per-country local retail data is deliberately NOT sold in these plans yet — it becomes its own plan when the /v1/local endpoints exist (no placeholders).
 export const PLANS = {
-  free: { name: "Free", price: 0, daily: 10, perMin: 5, monthly: 50, maxSymbols: 5, freshnessSec: 300, approval: "manual" },
-  starter: { name: "Starter", price: 9, daily: 5000, perMin: 60, maxKinds: 1, freshnessSec: 60, approval: "payment" },
-  pro: { name: "Pro", price: 29, daily: 50000, perMin: 300, maxKinds: 99, freshnessSec: 30, approval: "payment" },
-  business: { name: "Business", price: 99, daily: 500000, perMin: 1000, maxKinds: 99, freshnessSec: 15, approval: "payment" },
+  free: { name: "Free", price: 0, daily: 10, perMin: 5, monthly: 150, freshnessSec: 300, approval: "manual" },
+  starter: { name: "Starter", price: 7, daily: 500, perMin: 30, monthly: 15000, kinds: ["precious", "crypto", "energy", "forex"], freshnessSec: 60, approval: "payment" },
+  pro: { name: "Pro", price: 19, daily: 5000, perMin: 120, monthly: 150000, freshnessSec: 30, approval: "payment" },
+  business: { name: "Business", price: 49, daily: 50000, perMin: 600, monthly: 1500000, freshnessSec: 15, approval: "payment" },
 };
 export const KINDS = ["precious", "industrial", "energy", "agri", "crypto", "stock", "index", "forex"];
 /** scopes: ["all"] | ["kind:crypto", ...] | ["sym:GOLD", ...]; returns null when valid or an error string */
 export function validateScopes(plan, scopes, bySym) {
   const p = PLANS[plan];
   if (!p || !Array.isArray(scopes) || !scopes.length || scopes.length > 60) return "choose what you need";
-  let kinds = 0, syms = 0;
+  let syms = 0;
   for (const s of scopes) {
-    if (s === "all") { if (plan === "free" || plan === "starter") return "all assets needs the Pro or Business plan"; continue; }
-    if (s.startsWith("kind:")) { if (!KINDS.includes(s.slice(5))) return `unknown category ${s}`; kinds++; continue; }
-    if (s.startsWith("sym:")) { if (!bySym[s.slice(4)]) return `unknown asset ${s}`; syms++; continue; }
+    if (s === "all") { if (p.kinds) return "all assets needs the Pro or Business plan"; continue; }
+    if (s.startsWith("kind:")) { const k = s.slice(5); if (!KINDS.includes(k)) return `unknown category ${s}`; if (p.kinds && !p.kinds.includes(k)) return `the ${p.name} plan does not include the ${k} category`; continue; }
+    if (s.startsWith("sym:")) { const c = bySym[s.slice(4)]; if (!c) return `unknown asset ${s}`; if (p.kinds && !p.kinds.includes(c.kind)) return `the ${p.name} plan does not include ${s.slice(4)}`; syms++; continue; }
     return `bad scope ${s}`;
   }
-  if (plan === "free" && (kinds > 1 || syms > p.maxSymbols || (kinds && syms))) return `Free: pick one category or up to ${p.maxSymbols} assets`;
-  if (plan === "starter" && (kinds > p.maxKinds || syms > 25)) return "Starter: one category or up to 25 assets";
+  if (plan === "starter" && syms > 25) return "Starter: up to 25 assets";
   return null;
 }
 export const inScope = (scopes, c) => scopes.includes("all") || scopes.includes(`kind:${c.kind}`) || scopes.includes(`sym:${c.sym}`);
