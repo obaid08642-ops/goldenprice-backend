@@ -11,7 +11,7 @@ const newKey = () => "gp_" + crypto.randomBytes(18).toString("hex");
 
 export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean, getOverview, getRates, BY_SYM, CATALOG, sendMail }) {
   const env = process.env;
-  const SITE = env.SITE_URL || "https://radarprice.org", API_PUBLIC = env.API_PUBLIC_URL || "";
+  const SITE = env.SITE_URL || "https://radarprice.org", API_PUBLIC = env.API_PUBLIC_URL || "https://goldenprice-backend.onrender.com";
   const need = (res) => (sql ? true : (res.status(503).json({ ok: false, error: "storage unavailable" }), false));
 
   // ---- request a free key (manual approval) ----
@@ -167,7 +167,7 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     const dk = `${key}:${new Date().toISOString().slice(0, 10)}`, n = (day.get(dk) || 0) + 1; day.set(dk, n);
     if (n > p.daily) return res.status(429).json({ error: `daily limit of ${p.daily} requests reached on the ${p.name} plan` });
     let usedMonth = null;
-    if (p.monthly) { const mk = `${key}:${dk.slice(0, 7)}`; usedMonth = (month.get(mk) || 0) + 1; month.set(mk, usedMonth); if (usedMonth > p.monthly) return res.status(429).json({ error: `monthly limit of ${p.monthly} requests reached on the ${p.name} plan` }); }
+    if (p.monthly) { const mk = `${key}:${new Date().toISOString().slice(0, 7)}`; usedMonth = (month.get(mk) || 0) + 1; month.set(mk, usedMonth); if (usedMonth > p.monthly) return res.status(429).json({ error: `monthly limit of ${p.monthly} requests reached on the ${p.name} plan` }); }
     res.set({ "X-Plan": p.name, "X-RateLimit-Limit-Day": String(p.daily), "X-RateLimit-Remaining-Day": String(p.daily - n), "Cache-Control": `private, max-age=${p.freshnessSec}` });
     req.apiClient = { ...row, p, used: n, usedMonth };
     next();
