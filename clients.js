@@ -3,6 +3,7 @@
 import crypto from "node:crypto";
 import { sql, dailyHistory } from "./db.js";
 import { PLANS, KINDS, validateScopes, inScope } from "./plans.js";
+import { LOCAL_COUNTRIES, loadLocalCountry, localCoverage } from "./local-data.js";
 
 const sha = (algo, secret, data) => crypto.createHmac(algo, secret).update(data).digest("hex");
 const safeEq = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
@@ -11,7 +12,7 @@ const newKey = () => "gp_" + crypto.randomBytes(18).toString("hex");
 
 export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean, getOverview, getRates, BY_SYM, CATALOG, sendMail }) {
   const env = process.env;
-  const SITE = env.SITE_URL || "https://radarprice.org", API_PUBLIC = env.API_PUBLIC_URL || "";
+  const SITE = env.SITE_URL || "https://radarprice.org", API_PUBLIC = env.API_PUBLIC_URL || "https://goldenprice-backend.onrender.com";
   const need = (res) => (sql ? true : (res.status(503).json({ ok: false, error: "storage unavailable" }), false));
 
   // ---- request a free key (manual approval) ----
@@ -23,7 +24,7 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     const email = clean(b.email, 200);
     const scopes = (Array.isArray(b.scopes) ? b.scopes : []).map((s) => clean(s, 40));
     if (!EMAIL_RE.test(email)) return res.status(400).json({ ok: false, error: "invalid email" });
-    const bad = validateScopes("free", scopes, BY_SYM);
+    const bad = validateScopes("free", scopes, BY_SYM, LOCAL_COUNTRIES);
     if (bad) return res.status(400).json({ ok: false, error: bad });
     const token = crypto.randomBytes(16).toString("hex");
     try {
@@ -60,7 +61,7 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
   app.post("/api/admin/clients/:id/approve", adm(async (req, res) => {
     const id = Number(req.params.id), plan = PLANS[req.body?.plan] ? req.body.plan : "free";
     const scopes = (Array.isArray(req.body?.scopes) ? req.body.scopes : []).map((s) => clean(s, 40));
-    const bad = validateScopes(plan, scopes, BY_SYM);
+    const bad = validateScopes(plan, scopes, BY_SYM, LOCAL_COUNTRIES);
     if (bad) return res.status(400).json({ error: bad });
     const days = Number(req.body?.days) > 0 ? Number(req.body.days) : null;
     const r = await sql`UPDATE api_clients SET status = 'approved', plan = ${plan}, scopes = ${scopes}, approved_at = now(), expires_at = ${days ? sql`now() + (${days}::int * interval '1 day')` : null}, api_key = COALESCE(api_key, ${newKey()}) WHERE id = ${id} RETURNING email, api_key`;
@@ -86,7 +87,7 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     const email = clean(b.email, 200), plan = clean(b.plan, 20), provider = b.provider === "crypto" ? "crypto" : "card";
     const scopes = (Array.isArray(b.scopes) ? b.scopes : []).map((s) => clean(s, 40));
     if (!EMAIL_RE.test(email) || !PLANS[plan] || plan === "free") return res.status(400).json({ ok: false, error: "invalid input" });
-    const bad = validateScopes(plan, scopes, BY_SYM);
+    const bad = validateScopes(plan, scopes, BY_SYM, LOCAL_COUNTRIES);
     if (bad) return res.status(400).json({ ok: false, error: bad });
     const ppReady = env.PAYPAL_CLIENT_ID && env.PAYPAL_CLIENT_SECRET && env.PAYPAL_WEBHOOK_ID, npReady = env.NOWPAYMENTS_API_KEY && env.NOWPAYMENTS_IPN_SECRET;
     if ((provider === "card" && !ppReady) || (provider === "crypto" && !npReady)) return res.status(503).json({ ok: false, error: "payments are not open yet" });
@@ -167,7 +168,7 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     const dk = `${key}:${new Date().toISOString().slice(0, 10)}`, n = (day.get(dk) || 0) + 1; day.set(dk, n);
     if (n > p.daily) return res.status(429).json({ error: `daily limit of ${p.daily} requests reached on the ${p.name} plan` });
     let usedMonth = null;
-    if (p.monthly) { const mk = `${key}:${dk.slice(0, 7)}`; usedMonth = (month.get(mk) || 0) + 1; month.set(mk, usedMonth); if (usedMonth > p.monthly) return res.status(429).json({ error: `monthly limit of ${p.monthly} requests reached on the ${p.name} plan` }); }
+    if (p.monthly) { const mk = `${key}:${new Date().toISOString().slice(0, 7)}`; usedMonth = (month.get(mk) || 0) + 1; month.set(mk, usedMonth); if (usedMonth > p.monthly) return res.status(429).json({ error: `monthly limit of ${p.monthly} requests reached on the ${p.name} plan` }); }
     res.set({ "X-Plan": p.name, "X-RateLimit-Limit-Day": String(p.daily), "X-RateLimit-Remaining-Day": String(p.daily - n), "Cache-Control": `private, max-age=${p.freshnessSec}` });
     req.apiClient = { ...row, p, used: n, usedMonth };
     next();
@@ -189,5 +190,19 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
   app.get("/v1/rates", requireKey, (req, res) => { const r = getRates(); r.updated ? res.json(r) : res.status(503).json({ error: "rates not ready" }); });
   app.get("/v1/symbols", requireKey, (req, res) => res.json({ symbols: CATALOG.map((c) => ({ symbol: c.sym, name: c.name, kind: c.kind, inScope: inScope(req.apiClient.scopes, c) })) }));
   app.get("/v1/usage", requireKey, (req, res) => res.json({ plan: req.apiClient.plan, scopes: req.apiClient.scopes, usedToday: req.apiClient.used, dailyLimit: req.apiClient.p.daily, usedThisMonth: req.apiClient.usedMonth, monthlyLimit: req.apiClient.p.monthly || null, perMinute: req.apiClient.p.perMin, expiresAt: req.apiClient.expires_at }));
+  // ---- Local retail data (Local plan): the per-country tax/duty/making/premium dataset the website renders from ----
+  app.get("/v1/local", requireKey, (req, res) => {
+    if (req.apiClient.plan !== "local") return res.status(403).json({ error: "local data needs the Local plan" });
+    const scopes = req.apiClient.scopes, all = scopes.includes("all");
+    res.json({ countries: localCoverage().filter((c) => all || scopes.includes(`cc:${c.country}`)) });
+  });
+  app.get("/v1/local/:cc", requireKey, (req, res) => {
+    if (req.apiClient.plan !== "local") return res.status(403).json({ error: "local data needs the Local plan" });
+    const cc = String(req.params.cc).toUpperCase(), scopes = req.apiClient.scopes;
+    if (!scopes.includes("all") && !scopes.includes(`cc:${cc}`)) return res.status(403).json({ error: `${cc} is not included in your key scope` });
+    const d = loadLocalCountry(cc);
+    if (!d) return res.status(404).json({ error: `no local dataset for ${cc}` });
+    res.json(d);
+  });
   app.get("/v1/plans", (req, res) => res.json({ plans: PLANS, categories: KINDS, providers: { card: !!(env.PAYPAL_CLIENT_ID && env.PAYPAL_CLIENT_SECRET), crypto: !!(env.NOWPAYMENTS_API_KEY && env.NOWPAYMENTS_IPN_SECRET) } }));
 }
