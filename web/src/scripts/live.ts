@@ -218,3 +218,6 @@ if (page) {
   loadDicts().then(load);
   setInterval(load, 60_000);
 }
+
+// Store-app push registration (no-op in browsers).
+try { const { initPush } = await import("./push"); initPush(boot.api, boot.lang, boot.cc); } catch {}
