@@ -7,7 +7,13 @@ import { getData } from "../../../lib/api";
 export async function getStaticPaths() {
   const data = await getData();
   const us = COUNTRIES.find((c) => c.code === "US")!;
-  return LANG_CODES.flatMap((lang) => TAIL.filter((a) => data.items[a.sym]?.price != null).map((a) => ({ params: { lang, slug: a.slug }, props: { lang, asset: a, country: us } })));
+  // Tail pages exist in every language, so the country context must be one whose
+  // pages actually exist in that language (US pages are only built for en/es).
+  // Prefer the country whose primary language is this one, else any country
+  // listing it, else US.
+  const homeFor = (lang: (typeof LANG_CODES)[number]) =>
+    COUNTRIES.find((c) => c.langs[0] === lang) || COUNTRIES.find((c) => c.langs.includes(lang)) || us;
+  return LANG_CODES.flatMap((lang) => TAIL.filter((a) => data.items[a.sym]?.price != null).map((a) => ({ params: { lang, slug: a.slug }, props: { lang, asset: a, country: homeFor(lang) } })));
 }
 const { lang, asset, country } = Astro.props;
 ---
