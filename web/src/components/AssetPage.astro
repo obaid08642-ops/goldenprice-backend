@@ -30,8 +30,8 @@ const priceNow = fmt(lang, local(c, a, unit));
 const isIdx = a.kind === "index";
 
 const isFx = a.kind === "forex";
-const title = view === "asset" ? (tail ? t(lang, "tail_title", { a: aName }) : isIdx ? t(lang, "title_idx", { a: aName, country: cn }) : t(lang, "title", { a: aName, country: cn, u: uName, cur: country.cur })) : view === "markets" ? t(lang, "list_title", { country: cn }) : view === "rates" ? t(lang, "rates_page_title", { country: cn }) : view === "compare" ? t(lang, "cmp_page_title", { country: cn }) : t(lang, "calc_page_title", { country: cn });
-const description = view === "asset" ? (tail ? t(lang, "tail_desc", { a: aName }) : isIdx ? t(lang, "desc_idx", { a: aName }) : t(lang, "desc", { a: aName, country: cn, cur: country.cur })) : view === "markets" ? t(lang, "list_desc", { country: cn, cur: country.cur }) : view === "rates" ? t(lang, "rates_desc", { cur: country.cur }) : view === "compare" ? t(lang, "cmp_desc") : t(lang, "calc_page_desc", { cur: country.cur });
+const title = view === "asset" ? (tail ? t(lang, "tail_title", { a: aName }) : isIdx ? t(lang, "title_idx", { a: aName, country: cn }) + " · " + cn : t(lang, "title", { a: aName, country: cn, u: uName, cur: country.cur })) : view === "markets" ? t(lang, "list_title", { country: cn }) : view === "rates" ? t(lang, "rates_page_title", { country: cn }) : view === "compare" ? t(lang, "cmp_page_title", { country: cn }) : t(lang, "calc_page_title", { country: cn });
+const description = view === "asset" ? (tail ? t(lang, "tail_desc", { a: aName }) : isIdx ? t(lang, "desc_idx", { a: aName }) + " · " + cn : t(lang, "desc", { a: aName, country: cn, cur: country.cur })) : view === "markets" ? t(lang, "list_desc", { country: cn, cur: country.cur }) + " · " + cn : view === "rates" ? t(lang, "rates_desc", { cur: country.cur }) + " · " + cn : view === "compare" ? t(lang, "cmp_desc") + " · " + cn : t(lang, "calc_page_desc", { cur: country.cur }) + " · " + cn;
 const allSlugs = ASSETS.filter((x) => hasPrice(data, x)).map((x) => x.slug);
 const primary = tail ? true : isPrimary(lang, country);
 // hreflang: this page in the other indexable languages of the same country, plus x-default
@@ -43,14 +43,14 @@ const faq = view === "asset" && !isIdx && !isFx && !a.nativeCur ? [
   [t(lang, "q2"), t(lang, "a2", { country: cn })],
   [t(lang, "q3"), t(lang, "a3")],
 ] : [];
+const buildDate = new Date().toISOString().slice(0, 10);
 const jsonld: unknown[] = [
-  { "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: lang, url: site + pagePath },
+  { "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: lang, url: site + pagePath, dateModified: buildDate },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: cn, item: site + url(lang, country.code) }, ...(slug ? [{ "@type": "ListItem", position: 2, name: title, item: site + url(lang, country.code, slug) }] : [])] },
 ];
 if (faq.length) jsonld.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, ans]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: ans } })) });
 const it0 = view === "asset" ? data.items[a.sym] : undefined;
-if (it0?.price != null) jsonld.push({ "@context": "https://schema.org", "@type": "Dataset", name: title, description, inLanguage: lang, url: site + pagePath, creator: { "@type": "Organization", name: "Radar Price" }, variableMeasured: { "@type": "PropertyValue", name: aName, value: it0.price, unitText: a.nativeCur ?? "USD" } });
-const buildDate = new Date().toISOString().slice(0, 10);
+if (it0?.price != null) jsonld.push({ "@context": "https://schema.org", "@type": "Dataset", name: title, description, inLanguage: lang, url: site + pagePath, dateModified: buildDate, creator: { "@type": "Organization", name: "Radar Price" }, variableMeasured: { "@type": "PropertyValue", name: aName, value: it0.price, unitText: a.nativeCur ?? "USD" } });
 
 const sameKind = (view !== "asset" ? CORE : ASSETS.filter((x) => x.kind === a.kind)).filter((x) => hasPrice(data, x)).slice(0, 14);
 const kw = keywordsFor(lang, country.code);
