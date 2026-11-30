@@ -1,0 +1,16 @@
+---
+import { ADSENSE_CLIENT, AD_SLOTS, type AdSlotName } from "../lib/ads";
+
+interface Props { name: AdSlotName }
+const { name } = Astro.props;
+const slot = AD_SLOTS[name];
+---
+{slot && (
+  <div class="adslot" role="complementary" aria-label="Advertisement">
+    <ins class="adsbygoogle" style="display:block" data-ad-client={ADSENSE_CLIENT} data-ad-slot={slot} data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script is:inline>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+)}
+<style>
+  .adslot { margin: 14px 0; text-align: center; min-height: 90px; }
+</style>
