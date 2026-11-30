@@ -13,27 +13,28 @@ const description = "Free and paid JSON API with live and 5-year history prices 
 const catNames: Record<string, string> = { precious: "Precious metals (gold, silver, platinum, palladium)", industrial: "Industrial metals (copper, nickel, zinc, lithium...)", energy: "Energy (oil, gas, fuels)", agri: "Agriculture (wheat, coffee, sugar...)", crypto: "Cryptocurrencies", stock: "Stocks", index: "Stock indices", forex: "Currency pairs" };
 const counts = Object.fromEntries(KINDS.map((k) => [k, ASSETS.filter((a) => a.kind === k).length]));
 const faq: [string, string][] = [
-  ["Is the price API really free?", "Yes. The Free plan gives up to 5 assets or one category with 200 requests per day. Free keys are approved manually, usually within a day, and we ask you to credit the site."],
+  ["Is the price API really free?", "Yes. The Free plan covers every asset we track — including long-tail commodities most price APIs do not carry at all — with 150 requests per month. Free keys are approved manually, usually within a day, and we ask you to credit the site."],
   ["How fresh is the data?", "Futures, stocks and indices refresh about every 15 minutes, major crypto in near real time, and some industrial metals every few hours. No plan offers tick-by-tick data. Every response includes the update time."],
   ["Which assets are covered?", `${ASSETS.length} assets: ${KINDS.map((k) => `${counts[k]} ${k}`).join(", ")}, plus exchange rates for 166 currencies.`],
   ["How do paid plans work?", "Pick a plan and the categories you need, pay by card (worldwide) or crypto, and your key is activated automatically when the payment is confirmed."],
+  ["Can I get local shop prices instead of just world prices?", "Yes — the Local plan adds per-country retail data through /v1/local: gold and silver taxes, import duties, making charges and bar premiums, each with its official source and verification date, for the countries you pick. Most of these countries are not sold by any other API."],
   ["Can I get historical data?", "Yes, daily history for up to about 5 years for most assets through /v1/chart."],
 ];
 const jsonld = [
   { "@context": "https://schema.org", "@type": "WebAPI", name: `${SITE_NAME} price API`, description, documentation: `${site}/en/developers/`, provider: { "@type": "Organization", name: SITE_NAME }, termsOfService: `${site}/en/terms/` },
   { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
-  ...Object.values(PLANS).map((p: any) => ({ "@context": "https://schema.org", "@type": "Product", name: `${SITE_NAME} API ${p.name}`, description: `${p.daily.toLocaleString("en")} requests per day`, offers: { "@type": "Offer", price: p.price, priceCurrency: "USD", availability: "https://schema.org/InStock" } })),
+  ...Object.values(PLANS).map((p: any) => ({ "@context": "https://schema.org", "@type": "Product", name: `${SITE_NAME} API ${p.name}`, description: `${(p.monthly || 0).toLocaleString("en")} requests per month`, offers: { "@type": "Offer", price: p.price, priceCurrency: "USD", availability: "https://schema.org/InStock" } })),
 ];
 const boot = JSON.stringify({ api, kinds: KINDS, catNames, assets: ASSETS.map((a) => ({ sym: a.sym, name: a.name, kind: a.kind })) });
 ---
 <Base lang="en" country={country} slug="" path="/en/developers/" title={`${title} | ${SITE_NAME}`} description={description} jsonld={jsonld}>
   <main class="m" id="dev" data-boot={boot}>
     <section class="card prose"><h1>{title}</h1>
-      <p>Use our prices in your app, spreadsheet, bot or website. JSON over HTTPS, 5 years of daily history, 166 currencies. Request a free key below; paid plans raise the limits and unlock every category.</p>
+      <p>Use our prices in your app, spreadsheet, bot or website. JSON over HTTPS, 5 years of daily history, 166 currencies. Request a free key below; paid plans raise the limits, and Pro, Business and Local unlock every category — including the industrial, farm, stock and index prices most APIs do not sell.</p>
       <p>Base URL: <code>{api}</code> · OpenAPI spec: <a href="/openapi.json"><code>/openapi.json</code></a></p></section>
 
-    <section class="card"><h2>Plans</h2><div class="tbl"><table><thead><tr><th>Plan</th><th>Price</th><th>Requests / day</th><th>Per minute</th><th>Assets</th><th>Max data age</th></tr></thead><tbody>
-      {Object.entries(PLANS).map(([k, p]: [string, any]) => <tr><td><b>{p.name}</b></td><td class="n">{p.price ? `$${p.price}/mo` : "Free"}</td><td class="n">{p.daily.toLocaleString("en")}</td><td class="n">{p.perMin}</td><td>{k === "free" ? "1 category or 5 assets" : k === "starter" ? "1 category or 25 assets" : "All categories"}</td><td class="n">{p.freshnessSec}s</td></tr>)}
+    <section class="card"><h2>Plans</h2><div class="tbl"><table><thead><tr><th>Plan</th><th>Price</th><th>Requests / month</th><th>Per minute</th><th>Assets</th><th>Max data age</th></tr></thead><tbody>
+      {Object.entries(PLANS).map(([k, p]: [string, any]) => <tr><td><b>{p.name}</b></td><td class="n">{p.price ? `$${p.price}/mo` : "Free"}</td><td class="n">{(p.monthly || 0).toLocaleString("en")}</td><td class="n">{p.perMin}</td><td>{k === "starter" ? "Precious metals, crypto, energy & currencies" : k === "local" ? "All assets + local prices by country" : "All assets"}</td><td class="n">{p.freshnessSec}s</td></tr>)}
     </tbody></table></div><div class="k small">Prices are USD per month and can change. Free keys need approval; paid keys activate automatically after the payment is confirmed. Enterprise or higher limits: <a href="/en/contact/">contact us</a>.</div></section>
 
     <section class="card"><h2>Get a key</h2>
