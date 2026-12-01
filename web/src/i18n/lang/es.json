@@ -26,7 +26,7 @@
   "col_ounce": "Por onza",
   "zakat_below": "Por debajo del nisab: no se debe zakat sobre esta cantidad.",
   "dv_faq3_q": "¿Qué activos están cubiertos?",
-  "dev_desc": "Usa nuestros precios en tu propia app o web. Las claves gratuitas están limitadas a 1.000 peticiones al día. Cita el sitio, por favor.",
+  "dev_desc": "Usa nuestros precios en tu propia app o web. Las claves gratuitas cubren todos los activos que seguimos y están limitadas a 150 solicitudes al mes. Cita el sitio, por favor.",
   "alert_email": "Tu correo electrónico",
   "alerts_desc": "Recibe un aviso cuando el precio llegue a tu objetivo, en el móvil o por correo.",
   "about_crypto": "{a} es una criptomoneda. Su precio se fija con la negociación en los exchanges las 24 horas y puede cambiar con rapidez. La página muestra el precio en vivo, la variación en distintos periodos y el precio en otras monedas.",
@@ -1114,7 +1114,7 @@
   "developers": [
    "Nuestra API de precios es gratuita para proyectos pequeños. Crea una clave abajo y envíala en la cabecera x-api-key.",
    "Endpoints: /v1/overview para todos los precios y rendimientos, /v1/chart/SYMBOL?days=365 para el historial, /v1/rates para los tipos de cambio.",
-   "Las claves gratuitas permiten 1.000 peticiones al día. Las respuestas se guardan en caché durante un minuto; no hagas llamadas más rápido que eso.",
+   "Las claves gratuitas permiten 150 solicitudes al mes. Las respuestas se guardan en caché brevemente, no llames más rápido que eso.",
    "Cita el sitio cuando muestres nuestros precios."
   ]
  }

@@ -744,7 +744,7 @@
   "nw_desc": "Daglig marknadsöversikt beräknad från realtidspriser, bankernas guldprognoser och rubriker från World Gold Council, LBMA och Silver Institute.",
   "contact_err": "Meddelandet kunde inte skickas. Försök igen senare.",
   "history_note": "Historiken bygger på dagliga slutkurser.",
-  "dev_desc": "Använd våra priser i din egen app eller på din webbplats. Gratisnycklar är begränsade till 1 000 anrop per dag. Ange gärna webbplatsen som källa.",
+  "dev_desc": "Använd våra priser i din egen app eller på din webbplats. Gratisnycklar täcker varje tillgång vi spårar och är begränsade till 150 förfrågningar per månad. Ange gärna webbplatsen som källa.",
   "dv_k_stock": "aktier",
   "dv_headers_note": "Rubriker på varje svar: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Över gränsen får du HTTP 429. Cachelagra svaren och ange webbplatsen som källa.",
   "fc_context": "Guld i sitt sammanhang",
@@ -973,7 +973,7 @@
   "developers": [
    "Vårt pris-API är gratis för små projekt. Skapa en nyckel nedan och skicka den i headern x-api-key.",
    "Endpoints: /v1/overview för alla priser och utveckling, /v1/chart/SYMBOL?days=365 för historik, /v1/rates för valutakurser.",
-   "Gratisnycklar tillåter 1 000 anrop per dag. Svar cachas i en minut, så anropa gärna inte oftare än så.",
+   "Gratisnycklar tillåter 150 förfrågningar per månad. Svar cachas en kort stund, anropa inte snabbare än så.",
    "Ange gärna webbplatsen som källa när du visar våra priser."
   ],
   "terms": [

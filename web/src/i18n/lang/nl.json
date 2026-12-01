@@ -648,7 +648,7 @@
   "diesel": "Diesel",
   "dev_get": "Sleutel ophalen",
   "tail_desc": "Live {a}-prijs met grafiek en rendement over 1 week, 1 maand, 1 jaar en meer. Elke paar minuten bijgewerkt.",
-  "dev_desc": "Gebruik onze prijzen in je eigen app of website. Gratis sleutels zijn beperkt tot 1.000 verzoeken per dag. Vermeld de site als bron.",
+  "dev_desc": "Gebruik onze prijzen in je eigen app of website. Gratis sleutels dekken elk activum dat we volgen en zijn beperkt tot 150 verzoeken per maand. Vermeld de site als bron.",
   "fc_h_end2027": "Eind 2027",
   "fc_faq1_q": "Wat is de goudprijsprognose voor 2026?",
   "costs_source": "Bron: {src}",
@@ -1094,7 +1094,7 @@
   "developers": [
    "Onze prijs-API is gratis voor kleine projecten. Maak hieronder een sleutel aan en stuur die in de header x-api-key.",
    "Endpoints: /v1/overview voor alle prijzen en rendement, /v1/chart/SYMBOL?days=365 voor historie, /v1/rates voor valutakoersen.",
-   "Gratis sleutels staan 1.000 verzoeken per dag toe. Antwoorden worden een minuut in de cache bewaard; roep de API alsjeblieft niet sneller aan.",
+   "Gratis sleutels staan 150 verzoeken per maand toe. Antwoorden worden kort gecached, roep niet sneller aan dan dat.",
    "Vermeld de site als bron wanneer je onze prijzen toont."
   ],
   "cookies": [
