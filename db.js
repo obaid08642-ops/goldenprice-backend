@@ -23,6 +23,8 @@ export async function initDb() {
   await sql`CREATE TABLE IF NOT EXISTS api_keys (key TEXT PRIMARY KEY, email TEXT NOT NULL, purpose TEXT, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), disabled BOOLEAN NOT NULL DEFAULT false)`;
   await sql`CREATE TABLE IF NOT EXISTS alerts (id SERIAL PRIMARY KEY, email TEXT NOT NULL, sym TEXT NOT NULL, dir TEXT NOT NULL, target DOUBLE PRECISION NOT NULL, label TEXT, lang TEXT, token TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), fired_at TIMESTAMPTZ)`;
   await sql`CREATE TABLE IF NOT EXISTS push_tokens (token TEXT PRIMARY KEY, platform TEXT, lang TEXT, cc TEXT, updated_at TIMESTAMPTZ NOT NULL DEFAULT now())`;
+  await sql`CREATE TABLE IF NOT EXISTS page_hits (day DATE NOT NULL, path TEXT NOT NULL, ref TEXT NOT NULL DEFAULT '', country TEXT NOT NULL DEFAULT '', device TEXT NOT NULL DEFAULT '', lang TEXT NOT NULL DEFAULT '', hits INT NOT NULL DEFAULT 0, PRIMARY KEY (day, path, ref, country, device, lang))`;
+  await sql`CREATE TABLE IF NOT EXISTS api_hits (day DATE NOT NULL, client_id INT NOT NULL, hits INT NOT NULL DEFAULT 0, PRIMARY KEY (day, client_id))`;
   await sql`CREATE INDEX IF NOT EXISTS alerts_active ON alerts (sym) WHERE fired_at IS NULL`;
   await sql`CREATE TABLE IF NOT EXISTS api_clients (
     id SERIAL PRIMARY KEY, email TEXT NOT NULL, purpose TEXT, requested_plan TEXT NOT NULL DEFAULT 'free', requested_scopes TEXT[] NOT NULL DEFAULT '{}',
@@ -108,3 +110,31 @@ export async function addAlert(a) { if (!sql) return false; await sql`INSERT INT
 export async function activeAlerts() { if (!sql) return []; return sql`SELECT id, email, sym, dir, target, label, lang, token FROM alerts WHERE fired_at IS NULL AND created_at > now() - interval '90 days'`; } // alerts expire after 90 days
 export async function markAlertFired(id) { if (!sql) return; await sql`UPDATE alerts SET fired_at = now() WHERE id = ${id}`; }
 export async function cancelAlert(token) { if (!sql) return 0; return (await sql`DELETE FROM alerts WHERE token = ${token} AND fired_at IS NULL RETURNING 1`).length; }
+
+// First-party page-view counter (privacy-light: path + referrer HOST + country only, no IPs, no cookies).
+export async function recordHit(p, ref, country, device, lang) {
+  if (!sql) return;
+  await sql`INSERT INTO page_hits (day, path, ref, country, device, lang, hits) VALUES (CURRENT_DATE, ${p}, ${ref || ""}, ${country || ""}, ${device || ""}, ${lang || ""}, 1)
+    ON CONFLICT (day, path, ref, country, device, lang) DO UPDATE SET hits = page_hits.hits + 1`;
+}
+export async function recordApiHit(clientId) {
+  if (!sql || !clientId) return;
+  await sql`INSERT INTO api_hits (day, client_id, hits) VALUES (CURRENT_DATE, ${clientId}, 1)
+    ON CONFLICT (day, client_id) DO UPDATE SET hits = api_hits.hits + 1`;
+}
+export async function apiStats(days = 30) {
+  if (!sql) return { total: 0, byDay: [], topClients: [] };
+  const byDay = await sql`SELECT day::text AS day, sum(hits)::int AS hits FROM api_hits WHERE day > CURRENT_DATE - ${days}::int GROUP BY day ORDER BY day`;
+  const topClients = await sql`SELECT c.email, c.plan, sum(h.hits)::int AS hits FROM api_hits h JOIN api_clients c ON c.id = h.client_id WHERE h.day > CURRENT_DATE - ${days}::int GROUP BY c.email, c.plan ORDER BY hits DESC LIMIT 10`;
+  return { total: byDay.reduce((s, r) => s + r.hits, 0), byDay, topClients };
+}
+export async function hitsStats(days = 30) {
+  if (!sql) return { total: 0, byDay: [], topPaths: [], topRefs: [], topCountries: [] };
+  const byDay = await sql`SELECT day::text AS day, sum(hits)::int AS hits FROM page_hits WHERE day > CURRENT_DATE - ${days}::int GROUP BY day ORDER BY day`;
+  const topPaths = await sql`SELECT path, sum(hits)::int AS hits FROM page_hits WHERE day > CURRENT_DATE - ${days}::int GROUP BY path ORDER BY hits DESC LIMIT 20`;
+  const topRefs = await sql`SELECT ref, sum(hits)::int AS hits FROM page_hits WHERE day > CURRENT_DATE - ${days}::int AND ref <> '' GROUP BY ref ORDER BY hits DESC LIMIT 10`;
+  const topCountries = await sql`SELECT country, sum(hits)::int AS hits FROM page_hits WHERE day > CURRENT_DATE - ${days}::int AND country <> '' GROUP BY country ORDER BY hits DESC LIMIT 10`;
+  const topLangs = await sql`SELECT lang, sum(hits)::int AS hits FROM page_hits WHERE day > CURRENT_DATE - ${days}::int AND lang <> '' GROUP BY lang ORDER BY hits DESC LIMIT 10`;
+  const devices = await sql`SELECT device, sum(hits)::int AS hits FROM page_hits WHERE day > CURRENT_DATE - ${days}::int AND device <> '' GROUP BY device ORDER BY hits DESC`;
+  return { total: byDay.reduce((s, r) => s + r.hits, 0), byDay, topPaths, topRefs, topCountries, topLangs, devices };
+}

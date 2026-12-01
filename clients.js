@@ -1,7 +1,7 @@
 // API clients: request + manual approval (free), payment-activated paid plans, scopes, rate limits, /v1 endpoints, admin endpoints.
 // Nothing is activated without either an admin approval (free) or a verified payment webhook (paid).
 import crypto from "node:crypto";
-import { sql, dailyHistory } from "./db.js";
+import { sql, dailyHistory, recordApiHit } from "./db.js";
 import { PLANS, KINDS, validateScopes, inScope } from "./plans.js";
 import { LOCAL_COUNTRIES, loadLocalCountry, localCoverage } from "./local-data.js";
 
@@ -171,6 +171,7 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     if (p.monthly) { const mk = `${key}:${new Date().toISOString().slice(0, 7)}`; usedMonth = (month.get(mk) || 0) + 1; month.set(mk, usedMonth); if (usedMonth > p.monthly) return res.status(429).json({ error: `monthly limit of ${p.monthly} requests reached on the ${p.name} plan` }); }
     res.set({ "X-Plan": p.name, "X-RateLimit-Limit-Day": String(p.daily), "X-RateLimit-Remaining-Day": String(p.daily - n), "Cache-Control": `private, max-age=${p.freshnessSec}` });
     req.apiClient = { ...row, p, used: n, usedMonth };
+    recordApiHit(row.id).catch(() => {});
     next();
   }
   app.get("/v1/overview", requireKey, async (req, res) => {
