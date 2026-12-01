@@ -1,0 +1,987 @@
+{
+ "ui": {
+  "today": "kunan",
+  "updated": "Musuqchasqa {t}",
+  "delayed": "Qhipasqa",
+  "per": "sapa {u}",
+  "u_gram": "gramo",
+  "u_ounce": "unsa",
+  "u_kilo": "kilo",
+  "u_tola": "tola",
+  "u_ton": "tonelada metrika",
+  "u_barrel": "barril",
+  "u_mmbtu": "MMBtu",
+  "u_gallon": "galon",
+  "u_bushel": "bushel",
+  "u_lb": "libra",
+  "u_cwt": "kintal",
+  "u_coin": "moneda",
+  "u_point": "puntokuna",
+  "global_vs_local": "Tukuy pachapa chanin vs kay llaqtapa chanin",
+  "global_price": "Tukuy pachapa chanin",
+  "local_estimate": "Kay llaqtapi yupay chanin",
+  "est_retail": "Yupasqa rantiy chanin, ruwana chaninta hunt'aspa",
+  "est_note": "Yupaylla. Qhatukunaqa imanakunatam, ruwana chanikunata, gananciakunatam imaymana churanku.",
+  "karat_title": "{a} kilatiwan",
+  "karat": "Kilati",
+  "purity": "Ch'uya kay",
+  "price": "Chanin",
+  "currencies_title": "{a} chanin huk qullqi layakunapi",
+  "col_ounce": "Sapa unsapaq",
+  "col_gram": "Sapa gramopaq",
+  "col_24h": "24h",
+  "col_7d": "7 p'unchaw",
+  "markets_title": "Metal kuna, energía, chakra imakuna, crypto ima",
+  "markets_sub": "Kawsaypi chanikuna {cur} pi",
+  "list_title": "Metal kuna, energía, imakuna, crypto ima chanikuna {country} pi",
+  "list_desc": "Kawsaypi chanikuna quri, qullqi, platino, anta, petróleo, gas, trigo, kape, qhatu índisekuna, Bitcoin ima {cur} pi.",
+  "alerts_title": "Chanin yuyaykuchikuna",
+  "alerts_desc": "Chanin munayki chaninman chayamuptinqa, willayta chaskinki telefonoykipi utaq correo electrónico nisqaykipi.",
+  "alerts_cta": "Yuyaykuchita ruway",
+  "search_ph": "Maskay, aknata: {a} chanin {country} pi…",
+  "search_btn": "Maskay",
+  "r1d": "1P",
+  "r1w": "1S",
+  "r1m": "1K",
+  "r1y": "1W",
+  "r5y": "5W",
+  "rall": "Tukuy",
+  "geo_ask": "{country} pa chaninkunata {cur} pi qhawayta munankichu?",
+  "geo_yes": "Arí, tikray",
+  "geo_no": "Mana, mana munaychu",
+  "footer_note": "Chanikunaqa yuyaypaqlla, qhipakunataqmi kanman. Manam qolqe churaypaq yuyaychu.",
+  "about": "Ñuqaykumanta",
+  "privacy": "Pakay política",
+  "contact": "Tupay",
+  "theme": "Tema",
+  "language": "Simi",
+  "country": "Llaqta",
+  "faq_title": "Sapa kuti tapukuykuna",
+  "q1": "¿Imataq {a} chanin {country} pi kunan?",
+  "a1": "{a} chanin {country} pi kunanqa {p} {cur} sapa {u}. Tukuy pachapa spot chaninmi, qhipa tikray rate nisqawan tikrasqa, sapa pisi minutokunapi musuqchasqa.",
+  "q2": "¿Imaraykutaq kay llaqtapa chanin tukuy pachapa chaninmanta hukniraq?",
+  "a2": "Qhatukunaqa ruwana chanikunata, imanakunata, apay imanakunata, qhatuq gananciatam tukuy pachapa spot chaninpa hawanman yapan, chayrayku {country} pi rantiy chaninqa aswan hatunmi kan.",
+  "q3": "¿Hayk'a kutitaq chanin musuqchasqa kan?",
+  "a3": "Kawsay qhatu chanikunaqa sapa pisi minutokunapi musuqchasqa kan. Kawsay feed nisqayuq mana chanikunaqa makiwan musuqchasqa, qhipa musuqchay p'unchawtam qhachinku.",
+  "title": "{a} chanin {country} pi kunan | sapa {u} {cur} pi",
+  "desc": "Kawsaypi {a} chanin {country} pi {cur} pi: sapa gramo, unsa, kilo, chanin siq'i, tukuy pachapa chanin vs kay llaqtapa chanin ima. Sapa pisi minutokunapi musuqchasqa.",
+  "title_idx": "{a} índice kunan | kawsaypi chanin, siq'i ima",
+  "desc_idx": "Kawsaypi {a} índice chanin, sapa p'unchaw tikray, chanin siq'i ima. Sapa pisi minutokunapi musuqchasqa.",
+  "history_note": "Historiaqa sapa p'unchaw wisq'aykunamanta ruwasqa.",
+  "unit_label": "Unidad",
+  "sample_note": "Qhawachiy willakuykuna",
+  "nav_all": "Qhatukuna",
+  "nav_rates": "Qullqi layakuna",
+  "nav_calc": "Yupana kuna",
+  "cat_precious": "Chaniyuq metal kuna",
+  "cat_industrial": "Industria metal kuna",
+  "cat_energy": "Energía",
+  "cat_agri": "Chakra imakuna",
+  "cat_index": "Qhatu índisekuna",
+  "cat_crypto": "Crypto",
+  "bars_title": "{a} barrakuna, monedakuna ima: rantiy, qhatuy chanin {cur} pi",
+  "bar_size": "Hatun kay",
+  "bar_buy": "Qhatuqmanta rantiy",
+  "bar_sell": "Qhatuqman qhatuy",
+  "bar_prem": "Spot chaninpa hawampi yapay",
+  "bars_note": "Qhatuqkunapa chaninkunaqa tukuy pachapa chaninmanta, sapa kuti yapaymanta ima yupasqa. Chiqap chanikunaqa qhatumanta, p'unchawmanta ima imaymana kan.",
+  "used_title": "Usasqa, q'upachasqa {a}: sapa gramo kutichiy chanin {cur} pi",
+  "used_note": "Usasqa alhajaskunaqa musuq chaninmanta uraypi kutichisqa kan. Kaykunaqa sapa kuti yupaykuna.",
+  "used_col": "Sapa gramo kutichiy",
+  "rates_title": "{cur} contra tikray ratekuna",
+  "rates_sub": "Chawpi qhatu ratekuna, sapa horapi musuqchasqa",
+  "rates_desc": "Kawsaypi tikray ratekuna, pachapa hatun qullqi layakuna {cur} contra, qullqi tikraq ima.",
+  "rates_page_title": "Qullqi tikray ratekuna, tikraq ima {country} pi",
+  "conv_title": "Qullqi tikraq",
+  "conv_amount": "Hayk'a",
+  "conv_from": "Maymanta",
+  "conv_to": "Mayman",
+  "conv_result": "{amount} {from} = {value} {to}",
+  "calc_page_title": "Quri yupana, zakat yupana ima {country} pi",
+  "calc_page_desc": "{cur} pi quriykipa chaninta llasayninwan, kilatinwan ima yupay, quri qullqipipis zakat nisqata kunan chanikunawan t'aqay.",
+  "calc_title": "Quri chanin yupana",
+  "calc_weight": "Llasay",
+  "calc_unit": "Unidad",
+  "calc_karat": "Kilati",
+  "calc_value": "Yupasqa chanin",
+  "calc_note": "Tukuy pachapa chaninmanta yupasqa. Qhatukunaqa usasqa quripaq kaymanta pisita qunku.",
+  "zakat_title": "Quri, qullqi zakat",
+  "zakat_nisab_gold": "Quri nisab (85 gramo)",
+  "zakat_nisab_silver": "Qullqi nisab (595 gramo)",
+  "zakat_gold_g": "Quriyki, gramokunapi (24K kaqman yupasqa)",
+  "zakat_silver_g": "Qullqiyki, gramokunapi",
+  "zakat_due": "Zakat quy (2.5%)",
+  "zakat_note": "Zakatqa huk killa wata hunt'asqa, nisab nisqata yallisqa qullqipaqmi. Kayqa yanapakuqlla, kikin casoqypaqqa yachaqta tapuy.",
+  "zakat_below": "Nisab uraypi: kay hayk'a patapiqa manam zakat quy kanchu.",
+  "related_title": "Ancha maskasqa",
+  "retail_basis": "{n} kay llaqta fuentekunamanta yupasqa, {d} t'aqasqa.",
+  "u_share": "aksiyun",
+  "u_rate": "rate",
+  "u_mbf": "1,000 tabla pie",
+  "cat_stock": "Aksiyunkuna",
+  "cat_forex": "Qullqi laya paarkuna",
+  "cat_construction": "Wasi ruwana materialkuna",
+  "perf_title": "Ruway kay",
+  "p_7d": "1 simana",
+  "p_30d": "1 killa",
+  "p_90d": "3 killa",
+  "p_ytd": "Watapa qallariyninmanta",
+  "p_1y": "1 wata",
+  "p_5y": "5 wata",
+  "range52": "52 simana rango",
+  "ath": "Ñuqayku willakuypi aswan hanaq",
+  "atl": "Ñuqayku willakuypi aswan uray",
+  "since": "Historia {d} manta",
+  "about_title": "{a} manta",
+  "drivers_title": "Imataq chaninta kuyuchin",
+  "uses_title": "Imapaqtaq usakun",
+  "source_note": "Fuente: {s}. Chanikunaqa yuyaypaqlla, qhipakunataqmi kanman.",
+  "about_stock": "{a} aksiyunkunaqa {c} pi chaniyuq. Kay p'anqa qhipa qhipasqa chaninta, kunan p'unchaw tikrayta, unay tiempopi tikraykunata, huk qullqi layakunaman tikrasqa chanintam qhachin.",
+  "about_forex": "{a} qhachin hayk'ata iskay kaq qullqi laya huk unidad huk kaq qullqi layamanta rantiyta. Ratekunaqa interes ratekunawan, inflaciónwan, rantiy-qhatuywan, iskay llaqtakunapa economía willakuyninwan ima kuyukun.",
+  "about_crypto": "{a} huk criptomoneda. Chaninqa tukuy p'unchaw, tukuy tuta intercambiokunapi qhatuywan churakun, usqhayllata tikrakunmanmi. Kay p'anqa kawsay chaninta, imaymana tiempokunapi tikrayta, huk qullqi layakunapi chanintam qhachin.",
+  "about_commodity": "{a} qhatusqa imam. Chaninqa tarichiyman, mañakuyman, tiempoman, qullqi layakunaman, willakuykunaman ima qatimun. Kay p'anqa qhipa chaninta, imaymana tiempokunapi tikrayta, huk qullqi layakunapi chanintam qhachin.",
+  "about_index": "{a} aksiyunkuna huñupa ruwayninta tupumun. Chaninqa índice puntokunapim, empresankunapa aksiyun chaninkunawan kuyukun.",
+  "tail_list_title": "Aksiyunkuna, crypto, qullqi laya paarkuna, aswan imakuna ima",
+  "tail_list_desc": "Kawsaypi chanikuna pachantin aksiyunkuna, aswan criptomonedakuna, qullqi laya paarkuna, yapasqa imakuna ima, siq'ikuna, ruway kay ima hunt'asqa.",
+  "tail_title": "{a} chanin kunan | kawsaypi chanin, siq'i ima",
+  "tail_desc": "Kawsaypi {a} chanin siq'iwan, 1 simana, 1 killa, 1 wata, aswan tiempopi ruway kayninwan ima. Sapa pisi minutokunapi musuqchasqa.",
+  "nav_dev": "Ruwakukuna",
+  "nav_compare": "Chanin tupachiy",
+  "terms": "Usay kamachikuykuna",
+  "disclaimer": "Mana hunt'ay willay",
+  "cookies": "Cookie política",
+  "developers": "Ruwakukunapaq API",
+  "alert_title": "Chanin yuyaykuchita chaskiy",
+  "alert_email": "Correo electrónico nisqayki",
+  "alert_target": "Munakusqa chanin ({cur})",
+  "alert_above": "Hawaman wicharin",
+  "alert_below": "Urayman uraykun",
+  "alert_submit": "Yuyaykuchita ruway",
+  "alert_ok": "Yuyaykuchi waqaychasqa. Chanin munayki chaninta chimparuptinqa, huk kutilla correo electrónico nisqata apachimuyku.",
+  "alert_err": "Manam yuyaykuchita waqaychayta atirqaykuchu. Correo electrónico nisqata, chaninta ima t'aqay, hukmanta kallp'achakuy.",
+  "alert_privacy": "Correo electrónico nisqaykita kay yuyaykuchi apachinallapaqmi usayku.",
+  "contact_title": "Willayta apachimuwayku",
+  "contact_name": "Sutiyki",
+  "contact_email": "Correo electrónico nisqayki",
+  "contact_msg": "Willay",
+  "contact_send": "Apachiy",
+  "contact_ok": "Grasias. Willayki apachisqañam.",
+  "contact_err": "Manam willayta apachiyta atirqaykuchu. Qhipaman hukmanta kallp'achakuy.",
+  "dev_title": "Mana chaniyuq chanin API",
+  "dev_desc": "Ñuqayku chanikunaykita kikin app nisqaykipi utaq web p'anqaykipi usay. Mana chaniyuq llaves kunaqa sapa killapi 50 mañakuykunata atin. Sitioman credito quy.",
+  "dev_endpoints": "Endpointkuna",
+  "dev_request": "Mana chaniyuq API llave chaskiy",
+  "dev_email": "Correo electrónico nisqayki",
+  "dev_purpose": "¿Imataq ruwanki?",
+  "dev_get": "Llaveta chaskiy",
+  "dev_key": "API llaveyki (kunan waqaychay, huk kutilla qhachisqa kan)",
+  "dev_err": "Manam llaveta ruwayta atirqaykuchu. Correo electrónico nisqata t'aqay, hukmanta kallp'achakuy.",
+  "dev_usage": "Llaveta x-api-key header nisqapi apachiy.",
+  "cmp_title": "Iskay imata tupachiy",
+  "cmp_a": "Ñawpaq ima",
+  "cmp_b": "Iskay kaq ima",
+  "cmp_ratio": "Ratio (ñawpaq, iskay kaqwan rakasqa)",
+  "cmp_now": "Kunan",
+  "cmp_desc": "Iskay imata tupachiy: tiempowan paykunapura ratio, aknata quri qullqi ratio nisqa.",
+  "cmp_page_title": "Chanikunata, ratiokunata ima tupachiy {country} pi",
+  "roi_title": "Ganancia yupana",
+  "roi_buy": "Rantiy chanin",
+  "roi_amount": "Hayk'a",
+  "roi_now": "Kunan chanin",
+  "roi_profit": "Ganancia utaq pérdida",
+  "roi_pct": "Gananciapa tasan",
+  "units_title": "Unidad tikraq",
+  "units_value": "Chanin",
+  "units_from": "Maymanta",
+  "units_to": "Mayman",
+  "calc_tools_desc": "Quri chanin, zakat, ganancia, unidadkuna yupana kuna.",
+  "nav_costs": "Kawsay chanikuna",
+  "costs_title": "Kawsay chanin {country} pi: combustible, electricidad, Big Mac chanikuna",
+  "costs_desc": "Qhipa grifo chanikuna, wasi electricidad tarifa, Big Mac chanin ima {country} pi, {cur} pi, fuentekuna hunt'asqa.",
+  "fuel_h": "Combustible chanikuna",
+  "petrol95": "Gasolina (95 octano)",
+  "diesel": "Diésel",
+  "lpg": "GLP (autogas)",
+  "per_litre": "sapa litro",
+  "elec_h": "Wasi electricidad",
+  "elec_note": "Wasi promedio chanin sapa kWh, tukuy imanakuna hunt'asqa",
+  "per_kwh": "sapa kWh",
+  "bigmac_h": "Big Mac chanin",
+  "bigmac_note": "Huk Big Mac {country} pi, kawsay chaninta tupachinapaq facil ñan",
+  "costs_asof": "Willakuykuna {date} kama",
+  "costs_source": "Fuente: {src}",
+  "costs_note": "Kay yupaykunaqa pisi pisi tikrakun, sapa pisi killakunapi musuqchasqa, maypi willakuq fuente kan chayllapi qhachisqa.",
+  "u_sheet": "lamina",
+  "u_m3": "metro kubiku",
+  "nav_coins": "Monedakuna, unidadkuna ima",
+  "coins_title": "Quri monedakuna, unidadkuna ima {country} pi: quri contenidopa chanin",
+  "coins_desc": "Ancha riqsisqa monedakunapa, kay llaqta quri unidadkunapa ima quri contenidopa chanin {country} pi, {cur} pi, kawsay quri chaninmanta yupasqa.",
+  "coin_weight": "Llasay",
+  "coin_fine": "Ch'uya kay",
+  "coin_pure": "Ch'uya quri",
+  "coin_value": "Quri chanin",
+  "coins_note": "Quri contenidolla, kawsay spot chaninpi. Qhatuq chanikunaqa yapaykunata, ruwana chanikunata, imanakunata ima yapan, chayrayku aswan hanaq kan."
+ },
+ "assets": {
+  "gold": "Quri",
+  "silver": "Qullqi",
+  "platinum": "Platino",
+  "palladium": "Paladio",
+  "copper": "Anta",
+  "aluminum": "Aluminio",
+  "nickel": "Nikel",
+  "zinc": "Sink",
+  "lead": "Titi",
+  "tin": "Chayanta",
+  "cobalt": "Kobalto",
+  "lithium": "Litio",
+  "uranium": "Uranio",
+  "iron-ore": "Fierro mineral",
+  "steel": "Asiru",
+  "wti-oil": "WTI petróleo crudo",
+  "brent-oil": "Brent petróleo crudo",
+  "natural-gas": "Gas natural",
+  "gasoline": "Gasolina",
+  "heating-oil": "Q'uñichinapaq petróleo",
+  "wheat": "Trigo",
+  "corn": "Sara",
+  "soybeans": "Soya",
+  "rice": "Arroz",
+  "sugar": "Asukar",
+  "coffee": "Kape",
+  "cocoa": "Kakao",
+  "cotton": "Utku",
+  "bitcoin": "Bitcoin",
+  "ethereum": "Ethereum",
+  "bnb": "BNB",
+  "xrp": "XRP",
+  "solana": "Solana",
+  "cardano": "Cardano",
+  "dogecoin": "Dogecoin",
+  "tron": "TRON",
+  "polkadot": "Polkadot",
+  "chainlink": "Chainlink",
+  "litecoin": "Litecoin",
+  "avalanche": "Avalanche",
+  "sp500": "S&P 500",
+  "nasdaq": "Nasdaq Composite",
+  "dow-jones": "Dow Jones",
+  "ftse-100": "FTSE 100",
+  "dax": "DAX",
+  "cac-40": "CAC 40",
+  "nikkei-225": "Nikkei 225",
+  "hang-seng": "Hang Seng",
+  "shanghai": "Shanghai Composite",
+  "nifty-50": "Nifty 50",
+  "sensex": "Sensex",
+  "egx30": "EGX 30",
+  "tasi": "Tadawul All Share (TASI)",
+  "bist-100": "BIST 100",
+  "bovespa": "Bovespa",
+  "asx-200": "ASX 200",
+  "tsx": "S&P/TSX Composite",
+  "kospi": "KOSPI",
+  "euro-stoxx-50": "Euro Stoxx 50",
+  "soybean-oil": "Soya asiti",
+  "soybean-meal": "Soya hak'u",
+  "oats": "Awina",
+  "orange-juice": "Laranja jugo",
+  "live-cattle": "Kawsay waka",
+  "feeder-cattle": "Uywanapaq waka",
+  "lean-hogs": "Tullu khuchi aycha",
+  "milk": "Ñuñu (Clase III)",
+  "lumber": "Q'iru tabla",
+  "coal": "K'illimsa (Newcastle)",
+  "tea": "Te",
+  "palm-oil": "Palma asiti",
+  "coconut-oil": "Koko asiti",
+  "sunflower-oil": "Girasol asiti",
+  "rapeseed-oil": "Colza asiti",
+  "rubber": "Natural kaucho",
+  "urea": "Urea abono",
+  "dap": "DAP abono",
+  "potash": "Potasa (potasio cloruro)",
+  "phosphate-rock": "Fosfato rumi",
+  "beef": "Waka aycha",
+  "chicken": "Wallpa",
+  "banana": "Platano",
+  "orange": "Laranja",
+  "fish-meal": "Challwa hak'u",
+  "plywood": "Triplay",
+  "sawnwood": "Kuchusqa q'iru (Malasia)"
+ },
+ "kw": {
+  "price": "chanin",
+  "today": "kunan",
+  "live": "kawsaypi",
+  "rate": "tasa",
+  "per_gram": "sapa gramo",
+  "ounce": "unsa",
+  "bar": "barra",
+  "used": "usasqa",
+  "karat": "kilati",
+  "chart": "siq'i",
+  "convert": "tikraq",
+  "calculator": "yupana",
+  "zakat": "zakat"
+ },
+ "legal": {
+  "about": [
+   "{site} kawsaypi chanikunata qhachin quri, qullqi, huk metal kuna, energía, chakra imakuna, aksiyunkuna, índisekuna, criptomonedakuna, qullqi layakuna ima, kikin qullqi layaykipi, achka llaqtakunapaq, simikunapaq ima.",
+   "Chanikunaqa llaqta qhatu willakuy feedkunamantam hamun, sapa pisi minutokunapi musuqchasqa. Wakin chanikunaqa llaqta p'anqakunamanta utaq makiwan musuqchasqa, fuentenkutam qhachinku.",
+   "Kay llaqta rantiy yupaykunaqa sapa kuti imanakunata, ruwana chanikunata, qhatuq yapaykunata ima tukuy pachapa chaninman yapan, fuentekuna, p'unchaw ima qhachisqa. Yupaykunam, manam cotizacionchu.",
+   "Quri chanin, zakat, ganancia, unidadkuna yupana kunata, qullqi tikraqta, chanin yuyaykuchikunata ima qunayku."
+  ],
+  "privacy": [
+   "Manam cuentakunata, kikin willakuykunata mañaykuchu. Simiykita, llaqtaykita, temayki akllayllatam navegadorniykipi waqaychayku.",
+   "Anunciokuna, k'anchachisqa kaptinqa, Google AdSense nisqawanmi qhachisqa kan, payqa cookies nisqata usayta atinman allin anunciokunata qhachinapaq. Kayta Google anuncio kamachiykunaykipi kamachiyta atinki.",
+   "Mana sutiyuq, huñusqa watukuy yupaykunaqa huñusqata kanman sitiota allinchanapaq."
+  ],
+  "contact": [
+   "Tapukuykuna, corregir ruwaykuna, yanapakuy mañakuykuna ima: sitio kawsaypi kaptinqa, kay p'anqapi willasqa contactopa direccionninta usay.",
+   "Mana allin chaninta qhawaqtiykiqa, imata, llaqtata, maypi allin chaninta tarirqanki chayta willamuwayku."
+  ],
+  "terms": [
+   "{site} usaspaqa, kay kamachikuykunawanmi ari nichinki. Sitioqa general willakuypaqmi qukusqa.",
+   "Chanikuna, siq'ikuna, yupaykunaqa yuyaypaqlla, qhipakunataq, mana allinpas kanman, manam huklla qhatuy utaq rantiy ruwanapaq sapallanchu usakunman.",
+   "Manam willakuykunata achkata copiayta, yapayta qhatuyta atinkichu. Automatico haykunapaqqa mana chaniyuq API nisqaykuta usay, sitioman credito quy.",
+   "Serviciopa ima partenpas tikrayta utaq sayachiyta atiyku mayk'aqpas, usayninmanta pérdidas nisqamantaqa manam responsablechu kayku."
+  ],
+  "disclaimer": [
+   "{site} manam corredorchu, bankuchu, qolqe yuyay quqchu, manam qolqe churay yuyayta qunchu.",
+   "Kay llaqta rantiy yupaykuna, barra yapaykuna, kutichiy yupaykuna ima llaqta fuentekunamanta ruwasqa yupaykuna. Qhatukunaqa imaymana, sapa kuti qhatuqwan chaninta confirmay.",
+   "Qhipa ruway kayqa manam hamuq resultadokunata yachanchu. Metal kunapi, aksiyunkunapi, criptomonedakunapi ima qolqe churayqa riesgoyuqmi, churakusqa qolqepa pérdida nisqanpas kanmi."
+  ],
+  "cookies": [
+   "Navegador waqaychayllata usayku simiykita, llaqtaykita, temaykita yuyarinapaq.",
+   "Anunciokuna, k'anchachisqa kaptinqa, Google AdSense nisqawanmi qhachisqa kan, chayqa cookies nisqata churarqunman allin anunciokunata qhachinapaq. Kayta Google anuncio kamachiykunaykipi kamachiyta atinki.",
+   "Consentimiento nisqa necesario kaq regionkunapi watukuqkunaqa tapusqa kanqaku publicidad cookies nisqakuna usakunankumanta ñawpaq."
+  ],
+  "developers": [
+   "Ñuqayku chanin API nisqaykuqa uchuy proyectokunapaq mana chaniyuqmi. Kay uraypi llaveta ruway, x-api-key header nisqapitaq apachiy.",
+   "Endpointkuna: /v1/overview tukuy chanikunapaq, ruway kaypaq ima, /v1/chart/SYMBOL?days=365 historiapaq, /v1/rates qullqi laya ratekunapaq.",
+   "Mana chaniyuq llaves kunaqa sapa killapi 50 mañakuykunata atin (sapa p'unchawpi aswantaqa 10). Kutichiykunaqa huk minutokama waqaychasqa, ama chaymanta usqhayta waqyaychu.",
+   "Ñuqayku chanikunaykita qhawaqtiykiqa, sitioman credito quy."
+  ]
+ },
+ "content": {
+  "gold": {
+   "about": "Quriqa aswan hatun waqaychasqa chaniyuq metalmi, ñawpaqmanta chanin waqaychana. Chaninqa pachantinpi sapa troy unsapaqmi, achka kay llaqta qhatukunapiqa sapa gramo utaq tola nisqapaq, alhajaskunaqa 10K manta 24K kama kilatiwan qhatusqa.",
+   "drivers": [
+    "Interes ratekuna, EEUU dolar ima",
+    "Inflación, economía utaq política mana allin yachay ima",
+    "Banco centralkunapa rantiy, qolqe churakunapa mañakuy ima"
+   ],
+   "uses": [
+    "Alhajaskuna, quykuna ima",
+    "Qolqe churay barrakuna, monedakuna ima",
+    "Electrónica, kiru hampiy ima"
+   ]
+  },
+  "silver": {
+   "about": "Qullqiqa chaniyuq metalpas, industria metalpas kanmi. Chaninqa sapa troy unsapaqmi, barrakuna, monedakuna, alhajaskuna hina qhatusqa, 999, 925, 800 hina ch'uya kaykunapi.",
+   "drivers": [
+    "Solar panelkunamanta, electrónicamanta ima industria mañakuy",
+    "Quri chanin, EEUU dolar ima",
+    "Barrakunapaq, monedakunapaq ima qolqe churay mañakuy"
+   ],
+   "uses": [
+    "Alhajaskuna, qullqi imakuna ima",
+    "Solar panelkuna, electrónica ima",
+    "Qolqe churay barrakuna, monedakuna ima"
+   ]
+  },
+  "platinum": {
+   "about": "Platinoqa pisilla tarikuq, llasay chaniyuq metalmi, achka tiempokunapiqa llasayninpi qurimanta aswan chaniyuq. Chaninqa sapa troy unsapaqmi.",
+   "drivers": [
+    "Auto catalizador kunamanta mañakuy",
+    "Mina tarichiy, aswanta Sudáfrica, Rusia ima",
+    "Qolqe churay mañakuy, quri chanin ima"
+   ],
+   "uses": [
+    "Catalizador kuna",
+    "Alhajaskuna",
+    "Química industria, hidrógeno tecnología ima"
+   ]
+  },
+  "palladium": {
+   "about": "Paladioqa pisilla tarikuq chaniyuq metalmi, aswanta gasolina autokunapa catalizador nisqankunapi usasqa. Chaninqa sapa troy unsapaqmi.",
+   "drivers": [
+    "Auto ruway, emisión kamachikuykuna ima",
+    "Rusia, Sudáfrica ima mina tarichiy",
+    "Platino wan tikray"
+   ],
+   "uses": [
+    "Catalizador kuna",
+    "Electrónica",
+    "Kiru hampiy, alhajaskuna ima"
+   ]
+  },
+  "copper": {
+   "about": "Antaqa industria metalpa ñawpaq yupaynimi. Chaninqa sapa tonelada metrikapaqmi, pachantin economía allin kaypa unanchan hina qhawasqa.",
+   "drivers": [
+    "Wasi ruwana, ruway mañakuy, aswanta China pi",
+    "Mina tarichiy, waqaychasqakuna ima",
+    "EEUU dolar, qhatuy política ima"
+   ],
+   "uses": [
+    "Electricidad cablekuna, energía redkuna ima",
+    "Wasi ruwana, tubería ima",
+    "Eléctrico autokuna, musuq energía ima"
+   ]
+  },
+  "aluminum": {
+   "about": "Aluminioqa ch'ulla, ancha usasqa metalmi, bauxita nisqamanta achka electricidadwan ruwasqa. Chaninqa sapa tonelada metrikapaqmi.",
+   "drivers": [
+    "Fundición energía chanikuna",
+    "Autokunamanta, empaquekunamanta, wasi ruwanamanta ima mañakuy",
+    "China pi ruway, qhatuy arancelkuna ima"
+   ],
+   "uses": [
+    "Empaquekuna, latakuna ima",
+    "Autokuna, avionkuna ima",
+    "Wasi ruwana"
+   ]
+  },
+  "nickel": {
+   "about": "Nikelqa mana q'illu asiruta, bateríakunata ima ruwanapaq usasqa metalmi. Chaninqa Londres Metal Intercambio nisqapi sapa tonelada metrikapaqmi.",
+   "drivers": [
+    "Mana q'illu asiru mañakuy",
+    "Eléctrico auto batería mañakuy",
+    "Indonesia, Filipinas ima tarichiy"
+   ],
+   "uses": [
+    "Mana q'illu asiru",
+    "Bateríakuna",
+    "Aleacionkuna"
+   ]
+  },
+  "zinc": {
+   "about": "Sinkqa aswanta asiruta q'illu manchaymanta amachanapaq galvanizaypaq usakun. Chaninqa sapa tonelada metrikapaqmi.",
+   "drivers": [
+    "Asiru, wasi ruwana mañakuy",
+    "Mina tarichiy, fundición ruway ima",
+    "Europa, China ima energía chanikuna"
+   ],
+   "uses": [
+    "Asiru galvanizay",
+    "Latón, aleacionkuna ima",
+    "Bateríakuna"
+   ]
+  },
+  "lead": {
+   "about": "Titiqa llasay metalmi, aswanta vehiculo bateríakunapi usasqa. Chaninqa sapa tonelada metrikapaqmi.",
+   "drivers": [
+    "Auto, batería mañakuy",
+    "Kutichiy tarichiy",
+    "Mina ruway, medio ambiente kamachikuykuna ima"
+   ],
+   "uses": [
+    "Vehiculo bateríakuna",
+    "Radiación amachay",
+    "Cablekuna, aleacionkuna ima"
+   ]
+  },
+  "tin": {
+   "about": "Chayantaka pisilla tarikuq metalmi, aswanta electrónica soldadura hina usasqa. Chaninqa sapa tonelada metrikapaqmi.",
+   "drivers": [
+    "Electrónica, chip mañakuy",
+    "Indonesia, Myanmar, Perú ima mina tarichiy",
+    "Waqaychasqakuna, qhatuy kamachikuykuna ima"
+   ],
+   "uses": [
+    "Electrónica soldadura",
+    "Mikhuna latakuna",
+    "Químicokuna"
+   ]
+  },
+  "cobalt": {
+   "about": "Kobaltoqa batería metalmi, aswanta República Democrática del Congo nisqapi hurqusqa. Chaninqa sapa tonelada metrikapaqmi.",
+   "drivers": [
+    "Eléctrico auto, batería mañakuy",
+    "Congo mina tarichiy, exportay kamachikuykuna ima",
+    "Batería química tikraykuna"
+   ],
+   "uses": [
+    "Bateríakuna",
+    "Superaleacionkuna",
+    "Imankuna"
+   ]
+  },
+  "lithium": {
+   "about": "Litio carbonatoqa yapayta cargakuq bateríakunapa hatun materia prima. Qhachisqa chaninqa China pi batería grado carbonatopaqmi, EEUU dolarman sapa tonelada metrikapaq tikrasqa.",
+   "drivers": [
+    "Eléctrico auto qhatuykuna",
+    "Musuq mina, refinería tarichiy ima",
+    "Gobierno batería política"
+   ],
+   "uses": [
+    "Eléctrico auto bateríakuna",
+    "Telefonokuna, laptopkuna ima",
+    "Energía waqaychay"
+   ]
+  },
+  "uranium": {
+   "about": "Uranioqa nuclear centralkunapa combustible. Chaninqa EEUU dolarpi sapa libra U3O8 nisqapaqmi.",
+   "drivers": [
+    "Nuclear centralkunapa kutiy qallariy, musuq reactorkuna ima",
+    "Mina ruway, aswanta Kazajistán, Canadá ima",
+    "Gobierno huñuy, sancionkuna ima"
+   ],
+   "uses": [
+    "Nuclear energía",
+    "Hampiy isotopokuna"
+   ]
+  },
+  "iron-ore": {
+   "about": "Fierro mineralqa asirupa hatun materia prima. Qhachisqa chaninqa 62% fierro contenidoyuq, China man chayasqa, sapa tonelada metrikapaqmi.",
+   "drivers": [
+    "China asiru ruway",
+    "Australia, Brasil ima tarichiy",
+    "Propiedad, infraestructura gastokuna ima"
+   ],
+   "uses": [
+    "Asiru ruway"
+   ]
+  },
+  "steel": {
+   "about": "Asiruqa fierropa aleacionninmi, tukuy industriakunapi usasqa. Qhachisqa chaninqa China pi asiru rebar nisqapaqmi, EEUU dolarman sapa tonelada metrikapaq tikrasqa.",
+   "drivers": [
+    "Wasi ruwana mañakuy",
+    "Fierro mineral, coque k'illimsa chanikuna ima",
+    "Gobierno ruway limitikuna"
+   ],
+   "uses": [
+    "Wasikuna, chakakuna ima",
+    "Autokuna, maquinakuna ima"
+   ]
+  },
+  "steel-hrc": {
+   "about": "Q'uñipi ruwasqa asiru bobinaqa planu asiru productom, ruwaypi usasqa. Qhachisqa chaninqa EEUU Medio Oeste chayanapaq, sapa tonelada metrikapaqmi.",
+   "drivers": [
+    "Autokunamanta, wasi ruwanamanta ima EEUU mañakuy",
+    "Importay arancelkuna, competencia ima",
+    "Materia prima, energía chanikuna ima"
+   ],
+   "uses": [
+    "Autokuna, electrodomésticokuna ima",
+    "Tubokuna, wasi ruwana ima"
+   ]
+  },
+  "lumber": {
+   "about": "Q'iru tabla futurokunaqa wasi ruwanapaq ch'ulla q'iru chaninta qatimun, sapa 1,000 tabla pie nisqapaq yupasqa.",
+   "drivers": [
+    "Wasi qallariykuna, hipoteca ratekuna ima",
+    "Aserradero ruway, sach'a ruphaykuna ima",
+    "EEUU, Canadá pura qhatuy derechokuna"
+   ],
+   "uses": [
+    "Wasi estructura",
+    "Mueblekuna, empaquekuna ima"
+   ]
+  },
+  "wti-oil": {
+   "about": "WTI qa EEUU petróleo crudopa ñawpaq yupaynimi, sapa barrilpaq yupasqa, Cushing, Oklahoma pi chayasqa.",
+   "drivers": [
+    "OPEP, EEUU ruway akllaykuna ima",
+    "Pachantin economía wiñay",
+    "Waqaychasqakuna, geopolitica, EEUU dolar ima"
+   ],
+   "uses": [
+    "Gasolina, diésel, avión combustible ima",
+    "Plásticokuna, químicokuna ima"
+   ]
+  },
+  "brent-oil": {
+   "about": "Brent qa pachantin petróleo crudopa ñawpaq yupaynimi, sapa barrilpaq yupasqa, EEUU hawapi qhatusqa aswan achka petroleopa chaninta churakun.",
+   "drivers": [
+    "OPEP+ ruway akllaykuna",
+    "Pachantin mañakuy, aswanta China, India ima",
+    "Ruwaq regionkunapi conflic tokuna, sancionkuna ima"
+   ],
+   "uses": [
+    "Gasolina, diésel, avión combustible ima",
+    "Plásticokuna, químicokuna ima"
+   ]
+  },
+  "natural-gas": {
+   "about": "Gas naturalqa kaypi EEUU Henry Hub chanin hina yupasqa, sapa MMBtu nisqapaq. Q'uñichinapaq, electricidad ruwanapaq, industriapaq ima usakun.",
+   "drivers": [
+    "Tiempo, q'uñichiy mañakuy ima",
+    "Waqaychay nivelkuna, ruway ima",
+    "Licuado gas natural exportaykuna"
+   ],
+   "uses": [
+    "Electricidad ruway",
+    "Wasi q'uñichiy, wayk'uy ima",
+    "Abonokuna, químicokuna ima"
+   ]
+  },
+  "gasoline": {
+   "about": "Gasolina futurokunaqa mayorista gasolina chaninta qatimun, EEUU dolarpi sapa galonpaq.",
+   "drivers": [
+    "Petróleo crudo chanin",
+    "Refinería ruway, puriy temporada ima",
+    "Waqaychasqakuna, kamachikuykuna ima"
+   ],
+   "uses": [
+    "Auto combustible"
+   ]
+  },
+  "heating-oil": {
+   "about": "Q'uñichinapaq petróleo futurokunaqa mayorista diésel, q'uñichiy combustible chaninta ima qatimun, EEUU dolarpi sapa galonpaq.",
+   "drivers": [
+    "Petróleo crudo chanin",
+    "Invierno tiempo",
+    "Camionkunamanta, industriamanta ima diésel mañakuy"
+   ],
+   "uses": [
+    "Wasi q'uñichiy",
+    "Diésel combustible"
+   ]
+  },
+  "wheat": {
+   "about": "Trigoqa pachapa hatun mikhuna granokunamanta hukninmi. Chaninqa Chicago intercambiopi sapa bushel nisqapaq yupasqa.",
+   "drivers": [
+    "Hatun wiñay regionkunapi tiempo",
+    "Rusia, Ucrania, EEUU, UE ima exportaykuna",
+    "Waqaychasqakuna, energía chanikuna, EEUU dolar ima"
+   ],
+   "uses": [
+    "T'anta, pasta, harina ima",
+    "Uywa mikhuna"
+   ]
+  },
+  "corn": {
+   "about": "Saraqa hatun mikhuna, uywa mikhuna granom, etanolpa fuentenmi. Chaninqa Chicago intercambiopi sapa bushel nisqapaq yupasqa.",
+   "drivers": [
+    "EEUU, Brasil cosechakuna",
+    "Etanol, uywa mikhuna mañakuy",
+    "Tiempo, exportaykuna ima"
+   ],
+   "uses": [
+    "Uywa mikhuna",
+    "Etanol combustible",
+    "Mikhuna, jarabekuna ima"
+   ]
+  },
+  "soybeans": {
+   "about": "Soyaqa asitiman, harinaman ima tikrakun. Chaninqa Chicago intercambiopi sapa bushel nisqapaq yupasqa.",
+   "drivers": [
+    "EEUU, Brasil, Argentina tarpuykuna",
+    "China importay mañakuy",
+    "Biocombustible política"
+   ],
+   "uses": [
+    "Wayk'uy asiti",
+    "Uywa mikhuna",
+    "Biodiésel"
+   ]
+  },
+  "rice": {
+   "about": "Arroz cáscaraqa waranqa hunu runakunapa sapallan mikhunam. Chaninqa Chicago intercambiopi sapa kintalpaq yupasqa.",
+   "drivers": [
+    "Asia pi para, cosecha condicionkuna ima",
+    "India, Tailandia, Vietnam ima exportay kamachikuykuna",
+    "Waqaychasqakuna, mikhuna chanikuna ima"
+   ],
+   "uses": [
+    "Mikhuna"
+   ]
+  },
+  "sugar": {
+   "about": "Asukar crudo futurokunaqa asukarpa pachantin chaninta qatimun, EEUU dolarpi sapa librapaq yupasqa.",
+   "drivers": [
+    "Brasil, India ima caña cosechakuna",
+    "Brasil pi etanol mañakuy",
+    "Tiempo, qullqi layakuna ima"
+   ],
+   "uses": [
+    "Mikhuna, upyanakuna ima",
+    "Etanol"
+   ]
+  },
+  "coffee": {
+   "about": "Arábica kape futurokunaqa kape granokunapa pachantin chaninta qatimun, EEUU dolarpi sapa librapaq yupasqa.",
+   "drivers": [
+    "Brasil, Colombia ima tiempo",
+    "Waqaychasqakuna, exportaykuna ima",
+    "Qullqi layakuna, mañakuy ima"
+   ],
+   "uses": [
+    "Kape upyanakuna"
+   ]
+  },
+  "cocoa": {
+   "about": "Kakao futurokunaqa kakao granokunapa chaninta qatimun, EEUU dolarpi sapa tonelada metrikapaq yupasqa.",
+   "drivers": [
+    "Costa de Marfil, Ghana ima cosechakuna",
+    "Unquy, tiempo ima",
+    "Chocolate mañakuy"
+   ],
+   "uses": [
+    "Chocolate, misk'ikuna ima",
+    "Cosméticokuna"
+   ]
+  },
+  "cotton": {
+   "about": "Utku futurokunaqa utku crudopa pachantin chaninta qatimun, EEUU dolarpi sapa librapaq yupasqa.",
+   "drivers": [
+    "EEUU, India, China ima tiempo",
+    "Textil mañakuy",
+    "Petróleo chanikuna, qullqi layakuna ima"
+   ],
+   "uses": [
+    "P'acha, textilkuna ima"
+   ]
+  },
+  "bitcoin": {
+   "about": "Bitcoin qa ñawpaq, aswan hatun criptomonedam. Tukuy p'unchaw, tukuy tuta intercambiokunapi qhatukun, tarichiyinqa 21 millón monedakunapi limitasqa.",
+   "drivers": [
+    "Qolqe churakunapa mañakuy, ETF yaykuykuna ima",
+    "Interes ratekuna, riesgo muna kay ima",
+    "Kamachikuy, willakuykuna ima"
+   ]
+  },
+  "ethereum": {
+   "about": "Ethereum qa yachay contratokunapaq, aplicacionkunapaq ima blockchainmi, monedan ether nisqataq iskay kaq hatun criptomonedam.",
+   "drivers": [
+    "Ethereum aplicacionkunapa usay",
+    "Red musuqchaykuna, tarifakuna ima",
+    "Qhatupa yuyaynin"
+   ]
+  },
+  "bnb": {
+   "about": "BNB qa BNB Chain nisqapa, Binance intercambio ecosistemapa ima monedanmi.",
+   "drivers": [
+    "Intercambio ruway, tarifakuna ima",
+    "Token ruphaykuna",
+    "Kamachikuy"
+   ]
+  },
+  "xrp": {
+   "about": "XRP qa XRP Ledger nisqapi usqhay internacional quykunapaq usasqa criptomonedam.",
+   "drivers": [
+    "Corte, kamachikuy willakuykuna ima",
+    "Banko, quy yanapakuykuna ima",
+    "Qhatupa yuyaynin"
+   ]
+  },
+  "solana": {
+   "about": "Solana qa aplicacionkunapaq, quykunapaq ima usqhay blockchainmi, SOL nisqataq monedanmi.",
+   "drivers": [
+    "Aplicación, token ruway ima",
+    "Red allin kay",
+    "Qhatupa yuyaynin"
+   ]
+  },
+  "cardano": {
+   "about": "Cardano qa proof-of-stake blockchainmi, ADA nisqataq monedanmi.",
+   "drivers": [
+    "Wiñay ñawpaqman ruway",
+    "Staking",
+    "Qhatupa yuyaynin"
+   ]
+  },
+  "dogecoin": {
+   "about": "Dogecoin qa asiy moneda hina qallarisqa, aswan achka qhatusqa criptomonedakunamanta hukninmi tukusqa.",
+   "drivers": [
+    "Redes sociales yuyay",
+    "Qhatupa yuyaynin",
+    "Quy usay yaykuy"
+   ]
+  },
+  "tron": {
+   "about": "TRON qa stablecoin apaykunapaq ancha usasqa blockchainmi, TRX nisqataq monedanmi.",
+   "drivers": [
+    "Stablecoin apay ruway",
+    "Red tarifakuna",
+    "Qhatupa yuyaynin"
+   ]
+  },
+  "polkadot": {
+   "about": "Polkadot qa achka blockchainta t'inkichin, DOT nisqataq monedanmi.",
+   "drivers": [
+    "Red wiñay",
+    "Staking",
+    "Qhatupa yuyaynin"
+   ]
+  },
+  "chainlink": {
+   "about": "Chainlink qa chiqap pacha willakuykunata blockchaikunaman qun, LINK nisqataq monedanmi.",
+   "drivers": [
+    "Huk aplicacionkunapa usay",
+    "Yanapakuykuna",
+    "Qhatupa yuyaynin"
+   ]
+  },
+  "litecoin": {
+   "about": "Litecoin qa aswan ñawpaq criptomonedakunamanta hukninmi, Bitcoin manta aswan usqhay quykunapaq ruwasqa.",
+   "drivers": [
+    "Bitcoin chanin",
+    "Quy usay yaykuy",
+    "Qhatupa yuyaynin"
+   ]
+  },
+  "avalanche": {
+   "about": "Avalanche qa usqhay blockchain plataformam, AVAX nisqataq monedanmi.",
+   "drivers": [
+    "Aplicación ruway",
+    "Red musuqchaykuna",
+    "Qhatupa yuyaynin"
+   ]
+  },
+  "sp500": {
+   "about": "S&P 500 qa 500 aswan hatun EEUU empresakunata qatimun, EEUU aksiyun qhatupa hatun tupuyinmi.",
+   "drivers": [
+    "Empresakunapa gananciankuna",
+    "Interes ratekuna, inflación ima",
+    "Economía, política willakuykuna ima"
+   ]
+  },
+  "nasdaq": {
+   "about": "Nasdaq Composite qa Nasdaq pi listachasqa waranqa aksiyunkunata qatimun, tecnología empresakunapi sinchi llasaywan.",
+   "drivers": [
+    "Empresakunapa gananciankuna",
+    "Interes ratekuna, inflación ima",
+    "Economía, política willakuykuna ima"
+   ]
+  },
+  "dow-jones": {
+   "about": "Dow Jones Industrial Average qa 30 hatun EEUU empresakunata qatimun.",
+   "drivers": [
+    "Empresakunapa gananciankuna",
+    "Interes ratekuna, inflación ima",
+    "Economía, política willakuykuna ima"
+   ]
+  },
+  "ftse-100": {
+   "about": "FTSE 100 qa Londres pi listachasqa 100 aswan hatun empresakunata qatimun.",
+   "drivers": [
+    "Empresakunapa gananciankuna",
+    "Interes ratekuna, inflación ima",
+    "Economía, política willakuykuna ima"
+   ]
+  },
+  "dax": {
+   "about": "DAX qa Frankfurt pi listachasqa 40 hatun Alemania empresakunata qatimun.",
+   "drivers": [
+    "Empresakunapa gananciankuna",
+    "Interes ratekuna, inflación ima",
+    "Economía, política willakuykuna ima"
+   ]
+  },
+  "cac-40": {
+   "about": "CAC 40 qa París pi listachasqa 40 hatun empresakunata qatimun.",
+   "drivers": [
+    "Empresakunapa gananciankuna",
+    "Interes ratekuna, inflación ima",
+    "Economía, política willakuykuna ima"
+   ]
+  },
+  "nikkei-225": {
+   "about": "Nikkei 225 qa Tokio pi listachasqa 225 hatun empresakunata qatimun.",
+   "drivers": [
+    "Empresakunapa gananciankuna",
+    "Interes ratekuna, inflación ima",
+    "Economía, política willakuykuna ima"
+   ]
+  },
+  "hang-seng": {
+   "about": "Hang Seng Índice qa Hong Kong pi listachasqa aswan hatun empresakunata qatimun.",
+   "drivers": [
+    "Empresakunapa gananciankuna",
+    "Interes ratekuna, inflación ima",
+    "Economía, política willakuykuna ima"
+   ]
+  },
+  "shanghai": {
+   "about": "Shanghai Composite qa Shanghai Aksiyun Intercambio nisqapi listachasqa tukuy aksiyunkunata qatimun.",
+   "drivers": [
+    "Empresakunapa gananciankuna",
+    "Interes ratekuna, inflación ima",
+    "Economía, política willakuykuna ima"
+   ]
+  },
+  "nifty-50": {
+   "about": "Nifty 50 qa India pa Nacional Aksiyun Intercambio nisqapi 50 hatun empresakunata qatimun.",
+   "drivers": [
+    "Empresakunapa gananciankuna",
+    "Interes ratekuna, inflación ima",
+    "Economía, política willakuykuna ima"
+   ]
+  },
+  "sensex": {
+   "about": "Sensex qa Bombay Aksiyun Intercambio nisqapi 30 hatun empresakunata qatimun.",
+   "drivers": [
+    "Empresakunapa gananciankuna",
+    "Interes ratekuna, inflación ima",
+    "Economía, política willakuykuna ima"
+   ]
+  },
+  "egx30": {
+   "about": "EGX 30 qa Egipto Intercambio nisqapi 30 aswan ruwaq empresakunata qatimun.",
+   "drivers": [
+    "Empresakunapa gananciankuna",
+    "Interes ratekuna, inflación ima",
+    "Economía, política willakuykuna ima"
+   ]
+  },
+  "tasi": {
+   "about": "Tadawul Tukuy Aksiyun Índice qa Arabia Saudita aksiyun intercambiopi listachasqa tukuy empresakunata qatimun.",
+   "drivers": [
+    "Empresakunapa gananciankuna",
+    "Interes ratekuna, inflación ima",
+    "Economía, política willakuykuna ima"
+   ]
+  },
+  "bist-100": {
+   "about": "BIST 100 qa Borsa Istanbul nisqapi 100 aswan hatun empresakunata qatimun.",
+   "drivers": [
+    "Empresakunapa gananciankuna",
+    "Interes ratekuna, inflación ima",
+    "Economía, política willakuykuna ima"
+   ]
+  },
+  "bovespa": {
+   "about": "Bovespa qa Brasil pa B3 intercambio nisqapi hatun empresakunata qatimun.",
+   "drivers": [
+    "Empresakunapa gananciankuna",
+    "Interes ratekuna, inflación ima",
+    "Economía, política willakuykuna ima"
+   ]
+  },
+  "asx-200": {
+   "about": "ASX 200 qa Australia intercambiopi 200 aswan hatun empresakunata qatimun.",
+   "drivers": [
+    "Empresakunapa gananciankuna",
+    "Interes ratekuna, inflación ima",
+    "Economía, política willakuykuna ima"
+   ]
+  },
+  "tsx": {
+   "about": "S&P/TSX Composite qa Toronto Aksiyun Intercambio nisqapi hatun empresakunata qatimun.",
+   "drivers": [
+    "Empresakunapa gananciankuna",
+    "Interes ratekuna, inflación ima",
+    "Economía, política willakuykuna ima"
+   ]
+  },
+  "kospi": {
+   "about": "KOSPI qa Corea Intercambio nisqapi tukuy comun aksiyunkunata qatimun.",
+   "drivers": [
+    "Empresakunapa gananciankuna",
+    "Interes ratekuna, inflación ima",
+    "Economía, política willakuykuna ima"
+   ]
+  },
+  "euro-stoxx-50": {
+   "about": "Euro Stoxx 50 qa euro zona nisqapi 50 hatun empresakunata qatimun.",
+   "drivers": [
+    "Empresakunapa gananciankuna",
+    "Interes ratekuna, inflación ima",
+    "Economía, política willakuykuna ima"
+   ]
+  }
+ }
+}
