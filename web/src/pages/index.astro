@@ -15,15 +15,16 @@ const map = COUNTRIES.map((c) => ({ code: c.code, langs: langsFor(c) }));
   <script is:inline define:vars={{ map }}>
     (async function () {
       var go = function (p) { location.replace(p); };
-      try { var pref = JSON.parse(localStorage.getItem("pref") || "null"); if (pref && pref.path) return go(pref.path); } catch (e) {}
+      try { var pref = JSON.parse(localStorage.getItem("pref") || "null"); if (pref && pref.path) { var pm = /^\/([a-z-]+)\/([a-z]{2})\//.exec(pref.path); var pc = pm && map.find(function (x) { return x.code === pm[2].toUpperCase(); }); if (pc && pc.langs.indexOf(pm[1]) > -1) return go(pref.path); } } catch (e) {}
       // Browser languages, full preference order, normalised (zh-TW -> zh-tw, pt-BR -> pt).
       var navs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"]).map(function (l) { return String(l).toLowerCase(); });
       var region = "";
       for (var i = 0; i < navs.length; i++) { var parts = navs[i].split("-"); if (parts.length > 1 && parts[parts.length - 1].length === 2) { region = parts[parts.length - 1].toUpperCase(); break; } }
-      // Country: the browser's own region subtag is the strongest signal, then Cloudflare's IP location, then US.
+      // Country: Cloudflare's IP location is the strongest signal, then the
+      // browser's region subtag, then US.
       var loc = "";
-      try { loc = (/loc=([A-Z]{2})/.exec(await (await fetch("/cdn-cgi/trace")).text()) || [])[1] || ""; } catch (e) {}
-      var c = map.find(function (x) { return x.code === region; }) || map.find(function (x) { return x.code === loc; }) || map.find(function (x) { return x.code === "US"; });
+      try { var ctl = new AbortController(); var tm = setTimeout(function () { ctl.abort(); }, 1500); loc = (/loc=([A-Z]{2})/.exec(await (await fetch("/cdn-cgi/trace", { signal: ctl.signal })).text()) || [])[1] || ""; clearTimeout(tm); } catch (e) {}
+      var c = map.find(function (x) { return x.code === loc; }) || map.find(function (x) { return x.code === region; }) || map.find(function (x) { return x.code === "US"; });
       // Language: the first browser language this country is actually published in
       // (full locale first, then its base language); if none fits, the country's own
       // first language wins — the owner's fallback rule.

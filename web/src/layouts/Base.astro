@@ -3,11 +3,12 @@ import "../styles/global.css";
 import "../i18n/load";
 import { LANGS, dirOf, bcpOf, type Lang } from "../data/languages";
 import { COUNTRIES, langsFor, type Country } from "../data/countries";
-import { ASSETS, KINDS } from "../data/assets";
-import { iconFor } from "../lib/icons";
+import { ASSETS, CORE, KINDS } from "../data/assets";
+import { iconTag } from "../lib/icons";
 import { t, kwOf } from "../i18n/ui";
 import { countryName } from "../lib/format";
-import { url, SITE_NAME, brandName, pageExists } from "../lib/paths";
+import { url, assetHref, SITE_NAME, brandName, pageExists } from "../lib/paths";
+import { getData } from "../lib/api";
 import { hasCosts } from "../data/costs";
 import { hasCoins } from "../data/coins";
 import { assetName } from "../lib/render";
@@ -21,7 +22,12 @@ const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
 const path = pathProp ?? url(lang, country.code, slug);
 const canonical = site + path;
 const bySlug = (s: string) => ASSETS.find((a) => a.slug === s)!;
-const allSlugs = ASSETS.map((a) => a.slug);
+const data = await getData();
+const priced = (a: (typeof ASSETS)[number]) => data.items[a.sym]?.price != null;
+// country pages exist only for priced CORE assets (mirrors [page].astro) —
+// every nav/switcher target below is checked against this set via pageExists
+const allSlugs = CORE.filter(priced).map((a) => a.slug);
+const navHref = (a: (typeof ASSETS)[number]) => assetHref(lang, country, a, allSlugs) ?? url(lang, country.code, "markets");
 // country switch keeps the current page; language falls back to the country's first language (or English)
 const countryOpts = COUNTRIES.map((c) => ({ code: c.code, cur: c.cur, name: countryName(lang, c.code), href: url(langsFor(c).includes(lang) ? lang : langsFor(c)[0], c.code, pageExists(langsFor(c).includes(lang) ? lang : langsFor(c)[0], c, slug, allSlugs) ? slug : "") })).sort((a, b) => a.name.localeCompare(b.name, lang));
 // Inter Tight + Readex Pro are self-hosted (/fonts/fonts.css, variable woff2 subsets).
@@ -63,14 +69,14 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
     <div class="mnavp" id="mnav-panel" hidden>
       {KINDS.map((k) => (
         <details class="mnc"><summary>{t(lang, "cat_" + k)}</summary>
-          <div class="mnl">{ASSETS.filter((a) => a.kind === k).map((a) => <a href={url(lang, country.code, a.slug === "gold" ? "" : a.slug)}>{assetName(lang, a)}</a>)}</div>
+          <div class="mnl">{ASSETS.filter((a) => a.kind === k && priced(a)).map((a) => <a href={navHref(a)}>{assetName(lang, a)}</a>)}</div>
         </details>
       ))}
       <div class="mnl mnq">
         <a href={url(lang, country.code, "markets")}>{t(lang, "nav_all")}</a>
-        <a href={url(lang, country.code, "rates")}>{t(lang, "nav_rates")}</a>
-        <a href={url(lang, country.code, "calculators")}>{t(lang, "nav_calc")}</a>
-        <a href={url(lang, country.code, "compare")}>{t(lang, "nav_compare")}</a>
+        {pageExists(lang, country, "rates", allSlugs) && <a href={url(lang, country.code, "rates")}>{t(lang, "nav_rates")}</a>}
+        {pageExists(lang, country, "calculators", allSlugs) && <a href={url(lang, country.code, "calculators")}>{t(lang, "nav_calc")}</a>}
+        {pageExists(lang, country, "compare", allSlugs) && <a href={url(lang, country.code, "compare")}>{t(lang, "nav_compare")}</a>}
         {hasCosts(country.code) && <a href={url(lang, country.code, "costs")}>{t(lang, "nav_costs")}</a>}
         <a href={`/${lang}/news/`}>{t(lang, "nw_title")}</a>
         <a href="/en/developers/">{t(lang, "nav_dev")}</a>
@@ -80,7 +86,7 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
       {countryOpts.map((o) => <option value={o.href} selected={o.code === country.code}>{o.name} · {o.cur}</option>)}
     </select>
     <select class="sel" id="sel-lang" aria-label={t(lang, "language")}>
-      {LANGS.filter((l) => tail || langsFor(country).includes(l.code)).map((l) => <option value={tail ? `/${l.code}/p/${tailSlug}/` : url(l.code, country.code, pageExists(l.code, country, slug, allSlugs) ? slug : "")} selected={l.code === lang}>{l.native}</option>)}
+      {LANGS.filter((l) => tail || langsFor(country).includes(l.code)).map((l) => <option value={tail ? (tailSlug ? `/${l.code}/p/${tailSlug}/` : `/${l.code}/p/`) : url(l.code, country.code, pageExists(l.code, country, slug, allSlugs) ? slug : "")} selected={l.code === lang}>{l.native}</option>)}
     </select>
     <button class="ic" id="theme-btn" type="button" aria-label={t(lang, "theme")}>◐</button>
   </div><div class="hd-nav"><nav class="nav" aria-label="Main">
@@ -88,21 +94,21 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
         <div class="nvp">
           <a class="nvt" href={url(lang, country.code, "markets")}>{t(lang, "cat_" + k)}</a>
           <div class="nvd">
-            {ASSETS.filter((a) => a.kind === k).slice(0, 12).map((a) => <a class="nvi" href={url(lang, country.code, a.slug === "gold" ? "" : a.slug)}><img src={iconFor(a)} alt="" width="22" height="22" loading="lazy" />{assetName(lang, a)}</a>)}
+            {ASSETS.filter((a) => a.kind === k && priced(a)).slice(0, 12).map((a) => <a class="nvi" href={navHref(a)}><Fragment set:html={iconTag(a, 22)} />{assetName(lang, a)}</a>)}
             <a class="nvi nvall" href={url(lang, country.code, "markets")}>{t(lang, "nav_all")} →</a>
           </div>
         </div>
       ))}
-      <a href={url(lang, country.code, "rates")} class:list={{ on: slug === "rates" }}>{t(lang, "nav_rates")}</a>
-      <a href={url(lang, country.code, "calculators")} class:list={{ on: slug === "calculators" }}>{t(lang, "nav_calc")}</a>
-      <a href={url(lang, country.code, "compare")} class:list={{ on: slug === "compare" }}>{t(lang, "nav_compare")}</a>
+      {pageExists(lang, country, "rates", allSlugs) && <a href={url(lang, country.code, "rates")} class:list={{ on: slug === "rates" }}>{t(lang, "nav_rates")}</a>}
+      {pageExists(lang, country, "calculators", allSlugs) && <a href={url(lang, country.code, "calculators")} class:list={{ on: slug === "calculators" }}>{t(lang, "nav_calc")}</a>}
+      {pageExists(lang, country, "compare", allSlugs) && <a href={url(lang, country.code, "compare")} class:list={{ on: slug === "compare" }}>{t(lang, "nav_compare")}</a>}
       {hasCosts(country.code) && <a href={url(lang, country.code, "costs")} class:list={{ on: slug === "costs" }}>{t(lang, "nav_costs")}</a>}
       {hasCoins(country.code) && <a href={url(lang, country.code, "coins")} class:list={{ on: slug === "coins" }}>{t(lang, "nav_coins")}</a>}
     </nav></div></header>
   <slot />
   <footer class="ft">
     <span>{t(lang, "footer_note")}</span>
-    <nav><a href={`/${lang}/about/`}>{t(lang, "about")}</a><a href={`/${lang}/terms/`}>{t(lang, "terms")}</a><a href={`/${lang}/privacy/`}>{t(lang, "privacy")}</a><a href={`/${lang}/disclaimer/`}>{t(lang, "disclaimer")}</a><a href={`/${lang}/cookies/`}>{t(lang, "cookies")}</a><a href="/en/developers/">{t(lang, "developers")}</a><a href={`/${lang}/news/`}>{t(lang, "nw_title")}</a><a href={`/${lang}/contact/`}>{t(lang, "contact")}</a></nav>
+    <nav><a href={`/${lang}/about/`}>{t(lang, "about")}</a><a href={`/${lang}/terms/`}>{t(lang, "terms")}</a><a href={`/${lang}/privacy/`}>{t(lang, "privacy")}</a><a href={`/${lang}/disclaimer/`}>{t(lang, "disclaimer")}</a><a href={`/${lang}/cookies/`}>{t(lang, "cookies")}</a><a href="/en/developers/">{t(lang, "developers")}</a><a href={`/${lang}/news/`}>{t(lang, "nw_title")}</a>{(lang === "en" || lang === "ar") && <a href={`/${lang}/compare/`}>{lang === "ar" ? "المقارنات" : "Comparisons"}</a>}<a href={`/${lang}/contact/`}>{t(lang, "contact")}</a></nav>
   </footer>
   <script>
     // theme toggle, language/country switch (any page keeps its place), remembered choice

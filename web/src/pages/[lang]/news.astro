@@ -12,7 +12,8 @@ import { SITE_NAME } from "../../lib/paths";
 import FC from "../../data/forecasts.json";
 export function getStaticPaths() { return LANG_CODES.map((lang) => ({ params: { lang }, props: { lang } })); }
 const { lang } = Astro.props as { lang: Lang };
-const country = COUNTRIES.find((c) => langsFor(c)[0] === lang) ?? COUNTRIES.find((c) => c.code === "US")!;
+const alternates = [...LANG_CODES.map((l) => ({ hreflang: l, href: `/${l}/news/` })), { hreflang: "x-default", href: `/en/news/` }];
+const country = COUNTRIES.find((c) => langsFor(c)[0] === lang) ?? COUNTRIES.find((c) => langsFor(c).includes(lang)) ?? COUNTRIES.find((c) => c.code === "US")!;
 const data = await getData();
 const HEADLINE = ["GOLD", "SILVER", "PLAT", "COPPER", "BRENT", "WTI", "BTC", "ETH"];
 const rows = HEADLINE.map((sym) => ({ sym, item: data.items?.[sym], asset: ASSETS.find((a) => a.sym === sym) })).filter((r) => r.item && r.asset);
@@ -25,7 +26,7 @@ const jsonld = [
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/${lang}/` }, { "@type": "ListItem", position: 2, name: t(lang, "nw_title"), item: `${site}/${lang}/news/` }] },
 ];
 ---
-<Base lang={lang} country={country} slug="" path={`/${lang}/news/`} title={`${t(lang, "nw_title")} | ${SITE_NAME}`} description={t(lang, "nw_desc")} jsonld={jsonld}>
+<Base lang={lang} country={country} slug="" path={`/${lang}/news/`} alternates={alternates} title={`${t(lang, "nw_title")} | ${SITE_NAME}`} description={t(lang, "nw_desc")} jsonld={jsonld}>
   <main class="m">
     <section class="card prose"><h1>{t(lang, "nw_title")}</h1><p>{t(lang, "nw_desc")}</p></section>
 

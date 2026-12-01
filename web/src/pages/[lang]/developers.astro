@@ -10,7 +10,8 @@ import { SITE_NAME } from "../../lib/paths";
 import { PLANS } from "../../../../plans.js";
 export function getStaticPaths() { return LANG_CODES.map((lang) => ({ params: { lang }, props: { lang } })); }
 const { lang } = Astro.props as { lang: Lang };
-const country = COUNTRIES.find((c) => langsFor(c)[0] === lang) ?? COUNTRIES.find((c) => c.code === "US")!;
+const alternates = [...LANG_CODES.map((l) => ({ hreflang: l, href: `/${l}/developers/` })), { hreflang: "x-default", href: `/en/developers/` }];
+const country = COUNTRIES.find((c) => langsFor(c)[0] === lang) ?? COUNTRIES.find((c) => langsFor(c).includes(lang)) ?? COUNTRIES.find((c) => c.code === "US")!;
 const api = (import.meta.env.PUBLIC_API_URL as string) || "https://goldenprice-backend.onrender.com";
 const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
 const title = t(lang, "dv_title");
@@ -31,7 +32,7 @@ const jsonld = [
 ];
 const boot = JSON.stringify({ api, kinds: KINDS, catNames, ui, assets: ASSETS.map((a) => ({ sym: a.sym, name: a.name, kind: a.kind })) });
 ---
-<Base lang={lang} country={country} slug="" path={`/${lang}/developers/`} title={`${title} | ${SITE_NAME}`} description={description} jsonld={jsonld}>
+<Base lang={lang} country={country} slug="" path={`/${lang}/developers/`} alternates={alternates} title={`${title} | ${SITE_NAME}`} description={description} jsonld={jsonld}>
   <main class="m" id="dev" data-boot={boot}>
     <section class="card prose"><h1>{title}</h1>
       <p>{t(lang, "dv_intro")}</p>

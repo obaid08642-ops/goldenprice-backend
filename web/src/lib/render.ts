@@ -1,12 +1,12 @@
 // Pure HTML renderers used at build time (first paint for SEO) and again in the browser (live updates).
-import { ASSETS, CONSTRUCTION, KINDS, hasFx, perUnit, unitsFor, type Asset } from "../data/assets";
+import { ASSETS, CORE, CONSTRUCTION, KINDS, hasFx, perUnit, unitsFor, type Asset } from "../data/assets";
 import { TOP_CURRENCIES, type Country } from "../data/countries";
 import type { Lang } from "../data/languages";
 import { iconHtml } from "./icons";
 import type { Retail } from "../data/retail";
 import { assetLabel, contentOf, t } from "../i18n/ui";
 import { countryName, currencyName, fmt, pct } from "./format";
-import { assetUrl } from "./paths";
+import { assetHref, url } from "./paths";
 import type { Data } from "./api";
 
 export interface Ctx { lang: Lang; country: Country; asset: Asset; unit: string; data: Data; retail: Retail | null }
@@ -15,6 +15,8 @@ export const assetName = (lang: Lang, a: Asset) => assetLabel(lang, a.slug, a.na
 export const unitLabel = (lang: Lang, unit: string) => t(lang, UNIT_KEY[unit] ?? "u_coin");
 export const defaultUnit = (a: Asset) => a.units[0].key;
 export const hasPrice = (data: Data, a: Asset) => data.items[a.sym]?.price != null;
+/** slugs of CORE assets with a price in this snapshot — the set that gets country pages */
+export const pricedCore = (data: Data) => CORE.filter((a) => data.items[a.sym]?.price != null).map((a) => a.slug);
 const rateOf = (c: Ctx) => c.data.rates[c.country.cur] ?? 1;
 /** price of asset `a` in the page currency per `unit` (indices stay in points) */
 export function local(c: Ctx, a: Asset, unit: string): number | null {
@@ -130,7 +132,8 @@ function marketRows(c: Ctx, list: Asset[]) {
   return list.map((a) => {
     const it = data.items[a.sym];
     const up = (it?.changePct ?? 0) >= 0;
-    return `<tr><td><a class="as" href="${assetUrl(lang, country.code, a)}">${iconHtml(a)}${assetName(lang, a)}</a></td><td class="n">${fmt(lang, local(c, a, defaultUnit(a)))}</td><td class="n ${cls(it?.changePct)}">${pct(lang, it?.changePct)}</td><td>${spark(it?.spark ?? [], up)}</td></tr>`;
+    const href = assetHref(lang, country, a, pricedCore(data));
+    return `<tr><td>${href ? `<a class="as" href="${href}">${iconHtml(a)}${assetName(lang, a)}</a>` : `<span class="as">${iconHtml(a)}${assetName(lang, a)}</span>`}</td><td class="n">${fmt(lang, local(c, a, defaultUnit(a)))}</td><td class="n ${cls(it?.changePct)}">${pct(lang, it?.changePct)}</td><td>${spark(it?.spark ?? [], up)}</td></tr>`;
   }).join("");
 }
 /** compact table of the most important assets (sidebar on asset pages) */
@@ -154,7 +157,9 @@ export function renderTicker(c: Ctx) {
   const keys = ["GOLD", "SILVER", "PLATINUM", "COPPER", "BRENT", "BTC", "ETH", "SP500"];
   const items = ASSETS.filter((a) => keys.includes(a.sym) && hasPrice(data, a)).map((a) => {
     const it = data.items[a.sym];
-    return `<a class="tk-i" href="${assetUrl(lang, country.code, a)}">${assetName(lang, a)} <b class="n">${fmt(lang, it?.price)}</b> <span class="n ${cls(it?.changePct)}">${pct(lang, it?.changePct)}</span></a>`;
+    const href = assetHref(lang, country, a, pricedCore(data));
+    const inner = `${assetName(lang, a)} <b class="n">${fmt(lang, it?.price)}</b> <span class="n ${cls(it?.changePct)}">${pct(lang, it?.changePct)}</span>`;
+    return href ? `<a class="tk-i" href="${href}">${inner}</a>` : `<span class="tk-i">${inner}</span>`;
   }).join("");
   return `<div class="tk-in">${items}</div><div class="tk-in" aria-hidden="true">${items}</div>`;
 }
@@ -169,7 +174,7 @@ export function renderHomeCats(c: Ctx) {
     if (!list.length) return "";
     const tile = (x: Asset, rest = false) => {
       const it = data.items[x.sym];
-      return `<a class="tile htile${rest ? " hx" : ""}"${rest ? " hidden" : ""} href="${assetUrl(lang, country.code, x)}">${iconHtml(x)}<span class="tn">${assetName(lang, x)}</span><b class="n tp">${fmt(lang, local(c, x, defaultUnit(x)))}${x.kind === "precious" || x.kind === "crypto" ? "" : ` <small class="tu">${unitLabel(lang, defaultUnit(x))}</small>`}</b><span class="n tc ${cls(it?.changePct)}">${pct(lang, it?.changePct)}</span></a>`;
+      return `<a class="tile htile${rest ? " hx" : ""}"${rest ? " hidden" : ""} href="${assetHref(lang, country, x, pricedCore(data)) ?? url(lang, country.code, "markets")}">${iconHtml(x)}<span class="tn">${assetName(lang, x)}</span><b class="n tp">${fmt(lang, local(c, x, defaultUnit(x)))}${x.kind === "precious" || x.kind === "crypto" ? "" : ` <small class="tu">${unitLabel(lang, defaultUnit(x))}</small>`}</b><span class="n tc ${cls(it?.changePct)}">${pct(lang, it?.changePct)}</span></a>`;
     };
     const shown = list.slice(0, 8).map((x) => tile(x)).join("");
     const rest = list.slice(8).map((x) => tile(x, true)).join("");
