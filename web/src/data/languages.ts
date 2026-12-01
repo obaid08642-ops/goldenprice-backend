@@ -30,6 +30,13 @@ export const LANGS = [
   { code: "ne", native: "नेपाली", dir: "ltr", bcp: "ne" },
   { code: "si", native: "සිංහල", dir: "ltr", bcp: "si" },
   { code: "fil", native: "Filipino", dir: "ltr", bcp: "fil" },
+  { code: "ps", native: "پښتو", dir: "rtl", bcp: "ps" },
+  { code: "am", native: "አማርኛ", dir: "ltr", bcp: "am" },
+  { code: "my", native: "မြန်မာ", dir: "ltr", bcp: "my" },
+  { code: "ml", native: "മലയാളം", dir: "ltr", bcp: "ml" },
+  { code: "mg", native: "Malagasy", dir: "ltr", bcp: "mg" },
+  { code: "so", native: "Soomaali", dir: "ltr", bcp: "so" },
+  { code: "km", native: "ខ្មែរ", dir: "ltr", bcp: "km" },
   { code: "ta", native: "தமிழ்", dir: "ltr", bcp: "ta" },
 ] as const;
 export type Lang = (typeof LANGS)[number]["code"];
