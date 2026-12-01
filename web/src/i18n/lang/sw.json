@@ -1,471 +1,91 @@
 {
- "ui": {
-  "today": "leo",
-  "updated": "Imesasishwa {t}",
-  "delayed": "Imecheleweshwa",
-  "per": "kwa {u}",
-  "u_gram": "gramu",
-  "u_ounce": "wakia",
-  "u_kilo": "kilo",
-  "u_tola": "tola",
-  "u_ton": "tani ya metric",
-  "u_barrel": "pipa",
-  "u_mmbtu": "MMBtu",
-  "u_gallon": "galoni",
-  "u_bushel": "bushel",
-  "u_lb": "pauni",
-  "u_cwt": "hundredweight",
-  "u_coin": "sarafu",
-  "u_point": "pointi",
-  "global_vs_local": "Bei ya dunia dhidi ya ya ndani",
-  "global_price": "Bei ya dunia",
-  "local_estimate": "Makadirio ya ndani",
-  "est_retail": "Makadirio ya bei ya rejareja ikijumuisha gharama ya utengenezaji",
-  "est_note": "Ni makadirio tu. Maduka hutofautiana kwa kodi, gharama za utengenezaji na faida.",
-  "karat_title": "{a} kwa karati",
-  "karat": "Karati",
-  "purity": "Usafi",
-  "price": "Bei",
-  "currencies_title": "Bei ya {a} kwa sarafu nyingine",
-  "col_ounce": "Kwa wakia",
-  "col_gram": "Kwa gramu",
-  "col_24h": "Saa 24",
-  "col_7d": "Siku 7",
-  "markets_title": "Madini, nishati, kilimo na kripto",
-  "markets_sub": "Bei za moja kwa moja kwa {cur}",
-  "list_title": "Bei za madini, nishati, bidhaa na kripto nchini {country}",
-  "list_desc": "Bei za moja kwa moja za dhahabu, fedha, platinamu, shaba, mafuta, gesi, ngano, kahawa, fahirisi za hisa, Bitcoin na zaidi kwa {cur}.",
-  "alerts_title": "Tahadhari za bei",
-  "alerts_desc": "Pata arifa bei inapofikia lengo lako, kwenye simu yako au kwa barua pepe.",
-  "alerts_cta": "Unda tahadhari",
-  "search_ph": "Tafuta mfano bei ya {a} nchini {country}…",
-  "search_btn": "Tafuta",
-  "r1d": "Siku 1",
-  "r1w": "Wiki 1",
-  "r1m": "Mwezi 1",
-  "r1y": "Mwaka 1",
-  "r5y": "Miaka 5",
-  "rall": "Zote",
-  "geo_ask": "Onyesha bei za {country} kwa {cur}?",
-  "geo_yes": "Ndiyo, badilisha",
-  "geo_no": "Hapana, asante",
-  "footer_note": "Bei ni za kukadiria na zinaweza kucheleweshwa. Si ushauri wa uwekezaji.",
-  "about": "Kuhusu",
-  "privacy": "Sera ya faragha",
-  "contact": "Mawasiliano",
-  "theme": "Mandhari",
-  "language": "Lugha",
-  "country": "Nchi",
-  "faq_title": "Maswali yanayoulizwa mara kwa mara",
-  "q1": "Bei ya {a} nchini {country} leo ni kiasi gani?",
-  "a1": "Bei ya {a} nchini {country} leo ni {p} {cur} kwa {u}. Ni bei ya soko la dunia iliyobadilishwa kwa kiwango cha hivi karibuni cha ubadilishaji na inasasishwa kila dakika chache.",
-  "q2": "Kwa nini bei ya ndani ni tofauti na bei ya dunia?",
-  "a2": "Maduka huongeza gharama za utengenezaji, kodi, ushuru wa uagizaji na faida ya muuzaji juu ya bei ya soko la dunia, kwa hiyo bei ya rejareja nchini {country} huwa juu zaidi.",
-  "q3": "Bei inasasishwa mara ngapi?",
-  "a3": "Bei za soko za moja kwa moja huburudishwa kila dakika chache. Bei zisizo na mlisho wa moja kwa moja husasishwa kwa mkono na huonyesha muda wa sasisho la mwisho.",
-  "title": "Bei ya {a} nchini {country} leo | kwa {u} kwa {cur}",
-  "desc": "Bei ya moja kwa moja ya {a} nchini {country} kwa {cur}: kwa gramu, wakia na kilo, chati ya bei, na bei ya dunia dhidi ya ya ndani. Inasasishwa kila dakika chache.",
-  "title_idx": "Fahirisi ya {a} leo | thamani ya moja kwa moja na chati",
-  "desc_idx": "Thamani ya moja kwa moja ya fahirisi ya {a}, mabadiliko ya kila siku na chati ya bei. Inasasishwa kila dakika chache.",
-  "history_note": "Historia imejengwa kutoka bei za kufunga za kila siku.",
-  "unit_label": "Kipimo",
-  "sample_note": "Data ya mfano",
-  "nav_all": "Masoko",
-  "nav_rates": "Viwango vya ubadilishaji",
-  "nav_calc": "Vikokotoo",
-  "cat_precious": "Madini ya thamani",
-  "cat_industrial": "Madini ya viwandani",
-  "cat_energy": "Nishati",
-  "cat_agri": "Kilimo",
-  "cat_index": "Fahirisi za hisa",
-  "cat_crypto": "Kripto",
-  "bars_title": "Baa na sarafu za {a}: bei ya kununua na kuuza kwa {cur}",
-  "bar_size": "Ukubwa",
-  "bar_buy": "Nunua kwa muuzaji",
-  "bar_sell": "Uza tena",
-  "bar_prem": "Ziada juu ya bei ya soko",
-  "bars_note": "Bei za kawaida za wauzaji zinatokana na bei ya dunia pamoja na ziada ya kawaida. Bei halisi hutofautiana kati ya duka na siku.",
-  "used_title": "{a} zilizotumika na chakavu: bei ya kununuliwa tena kwa gramu kwa {cur}",
-  "used_note": "Vito vilivyotumika kwa kawaida hununuliwa tena chini ya bei mpya. Hizi ni makadirio ya kawaida.",
-  "used_col": "Kununuliwa tena kwa gramu",
-  "rates_title": "Viwango vya ubadilishaji dhidi ya {cur}",
-  "rates_sub": "Viwango vya katikati ya soko, vinasasishwa kila saa",
-  "rates_desc": "Viwango vya moja kwa moja vya sarafu kuu za dunia dhidi ya {cur}, pamoja na kibadilishaji cha sarafu.",
-  "rates_page_title": "Viwango vya ubadilishaji wa sarafu na kibadilishaji nchini {country}",
-  "conv_title": "Kibadilishaji cha sarafu",
-  "conv_amount": "Kiasi",
-  "conv_from": "Kutoka",
-  "conv_to": "Kwenda",
-  "conv_result": "{amount} {from} = {value} {to}",
-  "calc_page_title": "Kikokotoo cha dhahabu na kikokotoo cha zaka nchini {country}",
-  "calc_page_desc": "Kokotoa thamani ya dhahabu yako kwa uzito na karati kwa {cur}, na angalia zaka ya dhahabu na fedha kwa kutumia bei za leo.",
-  "calc_title": "Kikokotoo cha thamani ya dhahabu",
-  "calc_weight": "Uzito",
-  "calc_unit": "Kipimo",
-  "calc_karat": "Karati",
-  "calc_value": "Thamani inayokadiriwa",
-  "calc_note": "Inatokana na bei ya dunia. Maduka hulipa chini ya hii kwa dhahabu iliyotumika.",
-  "zakat_title": "Zaka ya dhahabu na fedha",
-  "zakat_nisab_gold": "Nisabu ya dhahabu (gramu 85)",
-  "zakat_nisab_silver": "Nisabu ya fedha (gramu 595)",
-  "zakat_gold_g": "Dhahabu yako, kwa gramu (sawa na 24K)",
-  "zakat_silver_g": "Fedha yako, kwa gramu",
-  "zakat_due": "Zaka inayodaiwa (2.5%)",
-  "zakat_note": "Zaka hulipwa kwa mali inayoshikiliwa kwa mwaka mmoja wa mwezi na inayozidi nisabu. Huu ni mwongozo tu; muulize mwanazuoni kuhusu hali yako.",
-  "zakat_below": "Chini ya nisabu: hakuna zaka inayolipwa kwa kiasi hiki.",
-  "related_title": "Utafutaji maarufu",
-  "retail_basis": "Kulingana na vyanzo {n} vya ndani, vilivyokaguliwa {d}.",
-  "u_share": "hisa",
-  "u_rate": "kiwango",
-  "u_mbf": "futi 1,000 za bodi",
-  "cat_stock": "Hisa",
-  "cat_forex": "Jozi za sarafu",
-  "cat_construction": "Vifaa vya ujenzi",
-  "perf_title": "Utendaji",
-  "p_7d": "Wiki 1",
-  "p_30d": "Mwezi 1",
-  "p_90d": "Miezi 3",
-  "p_ytd": "Tangu mwanzo wa mwaka",
-  "p_1y": "Mwaka 1",
-  "p_5y": "Miaka 5",
-  "range52": "Kiwango cha wiki 52",
-  "ath": "Kubwa zaidi katika data yetu",
-  "atl": "Ndogo zaidi katika data yetu",
-  "since": "Historia tangu {d}",
-  "about_title": "Kuhusu {a}",
-  "drivers_title": "Kinachosukuma bei",
-  "uses_title": "Matumizi yake",
-  "source_note": "Chanzo: {s}. Bei ni za kukadiria na zinaweza kucheleweshwa.",
-  "about_stock": "Hisa za {a} zinauzwa kwa {c}. Ukurasa huu unaonyesha bei ya hivi karibuni iliyocheleweshwa kidogo, mabadiliko ya leo na ya vipindi virefu zaidi, pamoja na bei hiyo hiyo iliyobadilishwa kuwa sarafu nyingine.",
-  "about_forex": "{a} inaonyesha kiasi cha sarafu ya pili kinachonunuliwa kwa kitengo kimoja cha sarafu ya kwanza. Viwango hubadilika kulingana na riba, mfumuko wa bei, biashara na habari za kiuchumi za nchi zote mbili.",
-  "about_crypto": "{a} ni sarafu ya kidijitali. Bei yake huamuliwa na biashara kwenye mabadilishano yanayofanya kazi saa 24 na inaweza kubadilika haraka. Ukurasa huu unaonyesha bei ya moja kwa moja, mabadiliko katika vipindi tofauti na bei katika sarafu nyingine.",
-  "about_commodity": "{a} ni bidhaa inayouzwa sokoni. Bei yake hufuata ugavi, mahitaji, hali ya hewa, sarafu na habari. Ukurasa huu unaonyesha bei ya hivi karibuni, mabadiliko katika vipindi tofauti na bei katika sarafu nyingine.",
-  "about_index": "{a} hupima utendaji wa kundi la hisa. Thamani yake ni katika pointi za faharasa na hubadilika kulingana na bei za hisa za kampuni zake.",
-  "tail_list_title": "Hisa, kripto, jozi za sarafu na bidhaa zaidi",
-  "tail_list_desc": "Bei za moja kwa moja za hisa za kimataifa, kripto zaidi, jozi za sarafu na bidhaa za ziada, pamoja na chati na utendaji.",
-  "tail_title": "Bei ya {a} leo | thamani ya moja kwa moja na chati",
-  "tail_desc": "Bei ya moja kwa moja ya {a} pamoja na chati na utendaji wa wiki 1, mwezi 1, mwaka 1 na zaidi. Inasasishwa kila dakika chache.",
-  "nav_dev": "Wasanidi",
-  "nav_compare": "Linganisha",
-  "terms": "Masharti ya matumizi",
-  "disclaimer": "Tahadhari",
-  "cookies": "Sera ya vidakuzi",
-  "developers": "API kwa wasanidi",
-  "alert_title": "Pata tahadhari ya bei",
-  "alert_email": "Barua pepe yako",
-  "alert_target": "Bei lengwa ({cur})",
-  "alert_above": "Ipande zaidi ya",
-  "alert_below": "Ishuke chini ya",
-  "alert_submit": "Unda tahadhari",
-  "alert_ok": "Tahadhari imehifadhiwa. Tutakutumia barua pepe mara moja bei itakapofikia lengo lako.",
-  "alert_err": "Haikuweza kuhifadhi tahadhari. Angalia barua pepe na bei kisha ujaribu tena.",
-  "alert_privacy": "Tunatumia barua pepe yako kutuma tahadhari hii pekee.",
-  "contact_title": "Tutumie ujumbe",
-  "contact_name": "Jina lako",
-  "contact_email": "Barua pepe yako",
-  "contact_msg": "Ujumbe",
-  "contact_send": "Tuma",
-  "contact_ok": "Asante. Ujumbe wako umetumwa.",
-  "contact_err": "Haikuweza kutuma ujumbe. Tafadhali jaribu tena baadaye.",
-  "dev_title": "API ya bei bure",
-  "dev_desc": "Tumia bei zetu kwenye programu au tovuti yako. Funguo za bure zina kikomo cha maombi 1,000 kwa siku. Tafadhali taja tovuti yetu.",
-  "dev_endpoints": "Viungo vya API",
-  "dev_request": "Pata funguo ya API bure",
-  "dev_email": "Barua pepe yako",
-  "dev_purpose": "Utajenga nini?",
-  "dev_get": "Pata funguo",
-  "dev_key": "Funguo yako ya API (ihifadhi sasa, huonyeshwa mara moja tu)",
-  "dev_err": "Haikuweza kuunda funguo. Angalia barua pepe na ujaribu tena.",
-  "dev_usage": "Tuma funguo kwenye kichwa cha x-api-key.",
-  "cmp_title": "Linganisha mali mbili",
-  "cmp_a": "Mali ya kwanza",
-  "cmp_b": "Mali ya pili",
-  "cmp_ratio": "Uwiano (ya kwanza kugawanywa na ya pili)",
-  "cmp_now": "Sasa",
-  "cmp_desc": "Linganisha mali yoyote mbili: uwiano kati yake kwa muda, kwa mfano uwiano wa dhahabu na fedha.",
-  "cmp_page_title": "Linganisha bei na uwiano katika {country}",
-  "roi_title": "Kikokotoo cha faida",
-  "roi_buy": "Bei ya kununua",
-  "roi_amount": "Kiasi",
-  "roi_now": "Bei ya sasa",
-  "roi_profit": "Faida au hasara",
-  "roi_pct": "Mapato",
-  "units_title": "Kibadilishaji cha vipimo",
-  "units_value": "Thamani",
-  "units_from": "Kutoka",
-  "units_to": "Kwenda",
-  "calc_tools_desc": "Vikokotoo vya thamani ya dhahabu, zaka, faida na vipimo.",
-  "nav_costs": "Gharama",
-  "costs_title": "Gharama za maisha nchini {country}: bei za mafuta, umeme na Big Mac",
-  "costs_desc": "Bei za hivi karibuni za mafuta kituoni, kiwango cha umeme wa nyumbani na bei ya Big Mac nchini {country}, kwa {cur}, pamoja na vyanzo.",
-  "fuel_h": "Bei za mafuta",
-  "petrol95": "Petroli (oktani 95)",
-  "diesel": "Dizeli",
-  "lpg": "LPG (gesi ya magari)",
-  "per_litre": "kwa lita",
-  "elec_h": "Umeme wa nyumbani",
-  "elec_note": "Wastani wa bei kwa kWh kwa kaya, ikijumuisha kodi zote",
-  "per_kwh": "kwa kWh",
-  "bigmac_h": "Bei ya Big Mac",
-  "bigmac_note": "Big Mac moja nchini {country}, njia rahisi ya kulinganisha gharama za maisha",
-  "costs_asof": "Data ya tarehe {date}",
-  "costs_source": "Chanzo: {src}",
-  "costs_note": "Takwimu hizi hubadilika polepole, husasishwa kila baada ya miezi michache, na huonyeshwa pale tu chanzo kilichochapishwa kipo.",
-  "u_sheet": "karatasi",
-  "u_m3": "mita ya ujazo",
-  "nav_coins": "Sarafu na vipimo",
-  "coins_title": "Sarafu na vipimo vya dhahabu nchini {country}: thamani ya kiasi cha dhahabu",
-  "coins_desc": "Thamani ya kiasi cha dhahabu cha sarafu maarufu na vipimo vya dhahabu vya ndani nchini {country}, kwa {cur}, kulingana na bei ya dhahabu ya moja kwa moja.",
-  "coin_weight": "Uzito",
-  "coin_fine": "Usafi",
-  "coin_pure": "Dhahabu safi",
-  "coin_value": "Thamani ya dhahabu",
-  "coins_note": "Kiasi cha dhahabu pekee, kwa bei ya papo hapo ya soko. Bei za wauzaji huongeza malipo ya ziada, ada za utengenezaji na kodi, hivyo ni za juu zaidi.",
-  "fc_ath": "Bei ya juu zaidi ya wakati wote",
-  "fc_bank": "Benki",
-  "fc_context": "Dhahabu katika muktadha",
-  "fc_current": "Bei ya dhahabu leo",
-  "fc_desc": "Benki kubwa zinatabiri nini kuhusu bei ya dhahabu: kila lengo lililochapishwa pamoja na chanzo na tarehe yake, mabadiliko yanayodokezwa kutoka bei ya leo, na wigo wa wiki 52 wa dhahabu.",
-  "fc_drivers": "Mambo ambayo utabiri unategemea",
-  "fc_faq1_a": "Hakuna utabiri mmoja. Benki zinazofuatiliwa hapo juu huchapisha malengo kuanzia {low} hadi {high} dola za Marekani kwa wakia moja (troy ounce) kwa mwisho wa 2026, kila moja ikiwa na mawazo tofauti kuhusu ununuzi wa benki kuu, viwango vya riba na dola.",
-  "fc_faq1_q": "Utabiri wa bei ya dhahabu kwa 2026 ni upi?",
-  "fc_faq2_a": "Mara nyingi si kwa usahihi kamili. Mnamo 2025, malengo yaliyochapishwa na benki yalikuwa chini ya mahali ambapo dhahabu ilimaliza mwaka kihalisia. Chukulia kila lengo kama mazingira ya benki moja, na uangalie jinsi linavyorekebishwa.",
-  "fc_faq2_q": "Je, utabiri wa benki kuhusu dhahabu hutimia?",
-  "fc_h_end2026": "Mwisho wa 2026",
-  "fc_h_end2027": "Mwisho wa 2027",
-  "fc_h_h22026": "Nusu ya pili ya 2026",
-  "fc_h_q42026": "Wastani wa Q4 2026",
-  "fc_hi52": "Bei ya juu zaidi ya wiki 52",
-  "fc_horizon": "Kipindi",
-  "fc_implied": "Mabadiliko yanayodokezwa",
-  "fc_lo52": "Bei ya chini zaidi ya wiki 52",
-  "fc_note": "Utabiri ni makadirio ya mchapishaji kulingana na mawazo aliyoyataja, si ahadi. Benki hurekebisha malengo haya mwaka mzima, na marekebisho hayo ni sehemu ya picha nzima.",
-  "fc_published": "Ilichapishwa",
-  "fc_source": "Chanzo",
-  "fc_table": "Utabiri wa benki kuhusu bei ya dhahabu",
-  "fc_target": "Lengo",
-  "fc_title": "Utabiri wa bei ya dhahabu",
-  "fc_ytd": "Mwaka huu"
- },
- "assets": {
-  "gold": "Dhahabu",
-  "silver": "Fedha",
-  "platinum": "Platinamu",
-  "palladium": "Paladiamu",
-  "copper": "Shaba",
-  "aluminum": "Alumini",
-  "nickel": "Nikeli",
-  "zinc": "Zinki",
-  "lead": "Risasi",
-  "tin": "Bati",
-  "cobalt": "Kobalti",
-  "lithium": "Lithiamu",
-  "uranium": "Urani",
-  "iron-ore": "Madini ya chuma",
-  "steel": "Chuma",
-  "wti-oil": "Mafuta ghafi WTI",
-  "brent-oil": "Mafuta ghafi ya Brent",
-  "natural-gas": "Gesi asilia",
-  "gasoline": "Petroli",
-  "heating-oil": "Mafuta ya kupasha joto",
-  "wheat": "Ngano",
-  "corn": "Mahindi",
-  "soybeans": "Soya",
-  "rice": "Mchele",
-  "sugar": "Sukari",
-  "coffee": "Kahawa",
-  "cocoa": "Kakao",
-  "cotton": "Pamba",
-  "bitcoin": "Bitcoin",
-  "ethereum": "Ethereum",
-  "bnb": "BNB",
-  "xrp": "XRP",
-  "solana": "Solana",
-  "cardano": "Cardano",
-  "dogecoin": "Dogecoin",
-  "tron": "TRON",
-  "polkadot": "Polkadot",
-  "chainlink": "Chainlink",
-  "litecoin": "Litecoin",
-  "avalanche": "Avalanche",
-  "sp500": "S&P 500",
-  "nasdaq": "Nasdaq Composite",
-  "dow-jones": "Dow Jones",
-  "ftse-100": "FTSE 100",
-  "dax": "DAX",
-  "cac-40": "CAC 40",
-  "nikkei-225": "Nikkei 225",
-  "hang-seng": "Hang Seng",
-  "shanghai": "Shanghai Composite",
-  "nifty-50": "Nifty 50",
-  "sensex": "Sensex",
-  "egx30": "EGX 30",
-  "tasi": "Tadawul All Share (TASI)",
-  "bist-100": "BIST 100",
-  "bovespa": "Bovespa",
-  "asx-200": "ASX 200",
-  "tsx": "S&P/TSX Composite",
-  "kospi": "KOSPI",
-  "euro-stoxx-50": "Euro Stoxx 50",
-  "soybean-oil": "Mafuta ya soya",
-  "soybean-meal": "Unga wa soya",
-  "oats": "Shayiri",
-  "orange-juice": "Juisi ya machungwa",
-  "live-cattle": "Ng'ombe hai",
-  "feeder-cattle": "Ng'ombe wa kunenepesha",
-  "lean-hogs": "Nguruwe hai",
-  "milk": "Maziwa (Class III)",
-  "lumber": "Mbao",
-  "coal": "Makaa ya mawe (Newcastle)",
-  "tea": "Chai",
-  "palm-oil": "Mafuta ya mawese",
-  "coconut-oil": "Mafuta ya nazi",
-  "sunflower-oil": "Mafuta ya alizeti",
-  "rapeseed-oil": "Mafuta ya rapa",
-  "rubber": "Mpira asilia",
-  "urea": "Mbolea ya urea",
-  "dap": "Mbolea ya DAP",
-  "potash": "Potashi (kloridi ya potasiamu)",
-  "phosphate-rock": "Mwamba wa fosfeti",
-  "beef": "Nyama ya ng'ombe",
-  "chicken": "Kuku",
-  "banana": "Ndizi",
-  "orange": "Machungwa",
-  "fish-meal": "Unga wa samaki",
-  "plywood": "Mbao ya plywood",
-  "sawnwood": "Mbao zilizokatwa (Malaysia)"
- },
- "kw": {
-  "price": "bei",
-  "today": "leo",
-  "live": "moja kwa moja",
-  "rate": "kiwango",
-  "per_gram": "kwa gramu",
-  "ounce": "wakia",
-  "bar": "baa",
-  "used": "zilizotumika",
-  "karat": "karati",
-  "chart": "chati",
-  "convert": "kubadilisha",
-  "calculator": "kikokotoo",
-  "zakat": "zaka"
- },
- "legal": {
-  "about": [
-   "{site} inaonyesha bei za moja kwa moja za dhahabu, fedha, madini mengine, nishati, mazao ya kilimo, hisa, faharasa, kripto na sarafu katika sarafu yako mwenyewe, kwa nchi na lugha nyingi.",
-   "Bei hutoka kwenye mipasho ya data ya soko la umma na husasishwa kila dakika chache. Bei nyingine husasishwa kutoka kurasa za umma au kwa mkono, na huonyesha chanzo chake.",
-   "Makadirio ya bei ya rejareja ya ndani huongeza kodi, gharama za utengenezaji na faida ya kawaida ya wauzaji juu ya bei ya kimataifa, pamoja na vyanzo na tarehe vinavyoonyeshwa. Ni makadirio, si nukuu rasmi.",
-   "Pia tunatoa vikokotoo vya thamani ya dhahabu, zaka, faida na vipimo, kibadilishaji cha sarafu na tahadhari za bei."
-  ],
-  "privacy": [
-   "Hatuombi akaunti wala data binafsi. Tunahifadhi tu chaguo lako la lugha, nchi na mandhari kwenye kivinjari chako.",
-   "Matangazo, yanapowezeshwa, yanatolewa na Google AdSense, ambayo inaweza kutumia vidakuzi kuonyesha matangazo yanayofaa. Unaweza kuyasimamia katika mipangilio yako ya matangazo ya Google.",
-   "Takwimu za ziara zisizo na jina na za jumla zinaweza kukusanywa ili kuboresha tovuti."
-  ],
-  "contact": [
-   "Maswali, masahihisho au maombi ya ushirikiano: tafadhali tumia anwani ya mawasiliano iliyochapishwa kwenye ukurasa huu tovuti ikishaanza kutumika.",
-   "Ukiona bei isiyo sahihi, tuambie kipengele, nchi na mahali ulipoona thamani sahihi."
-  ],
-  "terms": [
-   "Kwa kutumia {site} unakubali masharti haya. Tovuti hii imetolewa kwa taarifa za jumla.",
-   "Bei, chati na makadirio ni ya kukadiria, yanaweza kucheleweshwa au kuwa si sahihi, na hayapaswi kutumika kama msingi pekee wa biashara au ununuzi.",
-   "Hairuhusiwi kunakili data kwa wingi au kuiuza tena. Kwa ufikiaji wa kiotomatiki, tumia API yetu ya bure na utaje tovuti.",
-   "Tunaweza kubadilisha au kusimamisha sehemu yoyote ya huduma wakati wowote na hatuwajibiki kwa hasara zinazotokana na matumizi yake."
-  ],
-  "disclaimer": [
-   "{site} si wakala wa biashara, benki wala mshauri wa kifedha na haitoi ushauri wa uwekezaji.",
-   "Makadirio ya bei ya rejareja ya ndani, premium ya baa na takwimu za kununua tena ni makadirio yaliyojengwa kutoka vyanzo vya umma. Maduka hutofautiana; thibitisha bei kila mara na muuzaji.",
-   "Utendaji wa zamani hauonyeshi matokeo ya baadaye. Kuwekeza kwenye metali, hisa na sarafu za kidijitali kuna hatari, ikiwemo kupoteza pesa zilizowekezwa."
-  ],
-  "cookies": [
-   "Tunatumia hifadhi ya kivinjari inayohitajika tu kukumbuka lugha, nchi na mandhari yako.",
-   "Matangazo, yakiwashwa, yanatolewa na Google AdSense, ambayo inaweza kuweka vidakuzi ili kuonyesha matangazo yanayofaa. Unaweza kuyadhibiti kwenye mipangilio yako ya matangazo ya Google.",
-   "Wageni kutoka maeneo yanayohitaji ridhaa wataulizwa kabla ya vidakuzi vya matangazo kutumika."
-  ],
-  "developers": [
-   "API yetu ya bei ni bure kwa miradi midogo. Unda funguo hapa chini na uituma kwenye kichwa cha x-api-key.",
-   "Viungo: /v1/overview kwa bei na utendaji wote, /v1/chart/SYMBOL?days=365 kwa historia, /v1/rates kwa viwango vya ubadilishaji.",
-   "Funguo za bure zinaruhusu maombi 1,000 kwa siku. Majibu huhifadhiwa kwa dakika moja, tafadhali usiite kwa kasi zaidi ya hiyo.",
-   "Tafadhali taja tovuti yetu unapoonyesha bei zetu."
-  ]
- },
  "content": {
-  "gold": {
-   "about": "Dhahabu ni madini ya thamani yanayomilikiwa zaidi duniani na hutumika kama hifadhi ya thamani kwa muda mrefu. Bei yake hutajwa kwa wakia ya troy duniani kote na kwa gramu au tola katika masoko mengi ya ndani, huku vito vikiuzwa kwa karati kuanzia 10K hadi 24K.",
+  "dogecoin": {
    "drivers": [
-    "Viwango vya riba na dola ya Marekani",
-    "Mfumuko wa bei na kutokuwa na uhakika wa kiuchumi au kisiasa",
-    "Ununuzi wa benki kuu na mahitaji ya uwekezaji"
+    "Umakini kwenye mitandao ya kijamii",
+    "Hisia za soko",
+    "Kupitishwa kwa malipo"
    ],
-   "uses": [
-    "Vito na zawadi",
-    "Baa na sarafu za uwekezaji",
-    "Vifaa vya elektroniki na meno"
+   "about": "Dogecoin ilianza kama sarafu ya mzaha na ikawa mojawapo ya sarafu za kidijitali zinazouzwa zaidi."
+  },
+  "sensex": {
+   "about": "Sensex hufuatilia kampuni 30 kubwa kwenye Soko la Hisa la Bombay.",
+   "drivers": [
+    "Faida za kampuni",
+    "Viwango vya riba na mfumuko wa bei",
+    "Habari za kiuchumi na kisiasa"
    ]
   },
-  "silver": {
-   "about": "Fedha ni madini ya thamani na pia madini ya viwandani. Bei yake hutajwa kwa wakia ya troy na huuzwa kama baa, sarafu na vito katika usafi kama 999, 925 na 800.",
+  "egx30": {
    "drivers": [
-    "Mahitaji ya viwandani kutoka paneli za jua na vifaa vya elektroniki",
-    "Bei ya dhahabu na dola ya Marekani",
-    "Mahitaji ya uwekezaji wa baa na sarafu"
+    "Faida za kampuni",
+    "Viwango vya riba na mfumuko wa bei",
+    "Habari za kiuchumi na kisiasa"
+   ],
+   "about": "EGX 30 hufuatilia kampuni 30 zinazofanya biashara zaidi kwenye Soko la Hisa la Misri."
+  },
+  "dow-jones": {
+   "drivers": [
+    "Faida za kampuni",
+    "Viwango vya riba na mfumuko wa bei",
+    "Habari za kiuchumi na kisiasa"
+   ],
+   "about": "Dow Jones Industrial Average hufuatilia kampuni 30 kubwa za Marekani."
+  },
+  "tron": {
+   "drivers": [
+    "Shughuli za uhamishaji wa stablecoin",
+    "Ada za mtandao",
+    "Hisia za soko"
+   ],
+   "about": "TRON ni blockchain inayotumika sana kuhamisha stablecoin, na TRX ndiyo sarafu yake."
+  },
+  "rice": {
+   "about": "Mpunga ni chakula kikuu kwa mabilioni ya watu. Bei yake hutajwa kwa hundredweight kwenye soko la Chicago.",
+   "drivers": [
+    "Hali ya masika na mavuno barani Asia",
+    "Kanuni za usafirishaji za India, Thailand na Vietnam",
+    "Hifadhi na bei ya chakula"
    ],
    "uses": [
-    "Vito na vyombo vya fedha",
-    "Paneli za jua na vifaa vya elektroniki",
-    "Baa na sarafu za uwekezaji"
+    "Chakula"
    ]
   },
-  "platinum": {
-   "about": "Platinamu ni madini ya thamani adimu na mazito ambayo katika vipindi vingi ina thamani kubwa kwa uzito kuliko dhahabu. Bei yake hutajwa kwa wakia ya troy.",
-   "drivers": [
-    "Mahitaji kutoka kwenye vichocheo vya magari",
-    "Ugavi kutoka migodini, hasa Afrika Kusini na Urusi",
-    "Mahitaji ya uwekezaji na bei ya dhahabu"
-   ],
+  "lithium": {
+   "about": "Lithiamu kabonati ni malighafi kuu ya betri zinazochajiwa tena. Bei inayoonyeshwa ni ya kabonati ya daraja la betri nchini China, iliyobadilishwa kuwa dola za Marekani kwa tani ya metriki.",
    "uses": [
-    "Vichocheo vya magari",
-    "Vito",
-    "Sekta ya kemikali na teknolojia ya hidrojeni"
+    "Betri za magari ya umeme",
+    "Simu na kompyuta ndogo",
+    "Hifadhi ya nishati"
+   ],
+   "drivers": [
+    "Mauzo ya magari ya umeme",
+    "Ugavi kutoka migodi na viwanda vipya",
+    "Sera ya serikali kuhusu betri"
    ]
   },
-  "palladium": {
-   "about": "Paladiamu ni madini ya thamani adimu yanayotumika hasa kwenye vichocheo vya magari yanayotumia petroli. Bei yake hutajwa kwa wakia ya troy.",
-   "drivers": [
-    "Uzalishaji wa magari na kanuni za utoaji wa moshi",
-    "Ugavi wa migodi kutoka Urusi na Afrika Kusini",
-    "Kubadilishwa na platinamu"
-   ],
+  "sugar": {
    "uses": [
-    "Vichocheo vya magari",
-    "Vifaa vya elektroniki",
-    "Meno na vito"
-   ]
+    "Chakula na vinywaji",
+    "Ethanoli"
+   ],
+   "drivers": [
+    "Mavuno ya miwa Brazil na India",
+    "Mahitaji ya ethanoli nchini Brazil",
+    "Hali ya hewa na sarafu"
+   ],
+   "about": "Mkataba wa baadaye wa sukari ghafi hufuatilia bei ya sukari duniani, inayonukuliwa kwa dola za Marekani kwa pauni."
   },
-  "copper": {
-   "about": "Shaba ni madini ya viwandani yanayotumika kama kiwango cha kulinganisha. Bei yake hutajwa kwa tani ya metriki na hufuatiliwa kama ishara ya afya ya uchumi wa dunia.",
+  "uranium": {
+   "about": "Urani ni mafuta ya mitambo ya nyuklia ya kuzalisha umeme. Bei yake hutajwa kwa dola za Marekani kwa pauni ya U3O8.",
    "drivers": [
-    "Mahitaji ya ujenzi na utengenezaji, hasa China",
-    "Ugavi wa migodi na hifadhi",
-    "Dola ya Marekani na sera za biashara"
+    "Kuwashwa upya kwa mitambo ya nyuklia na ujenzi wa vinu vipya",
+    "Uzalishaji wa migodi, hasa Kazakhstan na Kanada",
+    "Akiba ya serikali na vikwazo"
    ],
    "uses": [
-    "Nyaya za umeme na gridi za umeme",
-    "Ujenzi na mabomba",
-    "Magari ya umeme na nishati mbadala"
-   ]
-  },
-  "aluminum": {
-   "about": "Alumini ni madini mepesi yanayotumika sana, yanayotengenezwa kutoka bauxite kwa kutumia umeme mwingi. Bei yake hutajwa kwa tani ya metriki.",
-   "drivers": [
-    "Gharama za nishati ya kuyeyusha",
-    "Mahitaji kutoka magari, vifungashio na ujenzi",
-    "Uzalishaji nchini China na ushuru wa biashara"
-   ],
-   "uses": [
-    "Vifungashio na makopo",
-    "Magari na ndege",
-    "Ujenzi"
+    "Umeme wa nyuklia",
+    "Isotopu za kitabibu"
    ]
   },
   "nickel": {
@@ -481,6 +101,217 @@
     "Aloi"
    ]
   },
+  "wheat": {
+   "uses": [
+    "Mkate, tambi na unga",
+    "Chakula cha mifugo"
+   ],
+   "drivers": [
+    "Hali ya hewa katika maeneo makuu ya kilimo",
+    "Usafirishaji kutoka Urusi, Ukraine, Marekani na EU",
+    "Hifadhi, bei ya nishati na dola ya Marekani"
+   ],
+   "about": "Ngano ni mojawapo ya nafaka kuu za chakula duniani. Bei yake hutajwa kwa bushel kwenye soko la Chicago."
+  },
+  "tin": {
+   "uses": [
+    "Solda ya vifaa vya elektroniki",
+    "Makopo ya chakula",
+    "Kemikali"
+   ],
+   "about": "Bati ni madini adimu yanayotumika zaidi kama solda katika vifaa vya elektroniki. Bei yake hutajwa kwa tani ya metriki.",
+   "drivers": [
+    "Mahitaji ya vifaa vya elektroniki na chip",
+    "Ugavi wa migodi kutoka Indonesia, Myanmar na Peru",
+    "Hifadhi na kanuni za biashara"
+   ]
+  },
+  "cocoa": {
+   "about": "Mkataba wa baadaye wa kakao hufuatilia bei ya maharage ya kakao, inayonukuliwa kwa dola za Marekani kwa tani ya metriki.",
+   "uses": [
+    "Chokoleti na peremende",
+    "Vipodozi"
+   ],
+   "drivers": [
+    "Mavuno ya Côte d'Ivoire na Ghana",
+    "Magonjwa na hali ya hewa",
+    "Mahitaji ya chokoleti"
+   ]
+  },
+  "nikkei-225": {
+   "about": "Nikkei 225 hufuatilia kampuni 225 kubwa zilizoorodheshwa Tokyo.",
+   "drivers": [
+    "Faida za kampuni",
+    "Viwango vya riba na mfumuko wa bei",
+    "Habari za kiuchumi na kisiasa"
+   ]
+  },
+  "steel": {
+   "about": "Chuma ni aloi ya chuma inayotumika karibu katika kila sekta. Bei inayoonyeshwa ni ya nondo za chuma nchini China, iliyobadilishwa kuwa dola za Marekani kwa tani ya metriki.",
+   "uses": [
+    "Majengo na madaraja",
+    "Magari na mashine"
+   ],
+   "drivers": [
+    "Mahitaji ya ujenzi",
+    "Gharama za madini ya chuma na makaa ya mawe ya kokuti",
+    "Vikomo vya uzalishaji vya serikali"
+   ]
+  },
+  "bist-100": {
+   "about": "BIST 100 hufuatilia kampuni 100 kubwa zaidi kwenye Borsa Istanbul.",
+   "drivers": [
+    "Faida za kampuni",
+    "Viwango vya riba na mfumuko wa bei",
+    "Habari za kiuchumi na kisiasa"
+   ]
+  },
+  "bitcoin": {
+   "drivers": [
+    "Mahitaji ya wawekezaji na mitiririko ya fedha ya ETF",
+    "Viwango vya riba na hamu ya hatari",
+    "Kanuni na habari"
+   ],
+   "about": "Bitcoin ni sarafu ya kwanza na kubwa zaidi ya kidijitali. Inauzwa saa 24 kwenye mabadilishano na ugavi wake umewekewa kikomo cha sarafu milioni 21."
+  },
+  "cotton": {
+   "drivers": [
+    "Hali ya hewa Marekani, India na China",
+    "Mahitaji ya nguo",
+    "Bei ya mafuta na sarafu"
+   ],
+   "uses": [
+    "Nguo na vitambaa"
+   ],
+   "about": "Mkataba wa baadaye wa pamba hufuatilia bei ya pamba ghafi duniani, inayonukuliwa kwa dola za Marekani kwa pauni."
+  },
+  "brent-oil": {
+   "uses": [
+    "Petroli, dizeli na mafuta ya ndege",
+    "Plastiki na kemikali"
+   ],
+   "drivers": [
+    "Maamuzi ya uzalishaji ya OPEC+",
+    "Mahitaji ya dunia, hasa kutoka China na India",
+    "Migogoro na vikwazo katika nchi zinazozalisha"
+   ],
+   "about": "Brent ni kiwango cha kimataifa cha mafuta ghafi, kinachonukuliwa kwa pipa, na ndicho bei ya mafuta mengi yanayouzwa nje ya Marekani."
+  },
+  "cac-40": {
+   "about": "CAC 40 hufuatilia kampuni 40 kubwa zilizoorodheshwa Paris.",
+   "drivers": [
+    "Faida za kampuni",
+    "Viwango vya riba na mfumuko wa bei",
+    "Habari za kiuchumi na kisiasa"
+   ]
+  },
+  "gasoline": {
+   "uses": [
+    "Mafuta ya magari"
+   ],
+   "about": "Mkataba wa baadaye wa petroli hufuatilia bei ya jumla ya petroli kwa dola za Marekani kwa galoni.",
+   "drivers": [
+    "Bei ya mafuta ghafi",
+    "Uzalishaji wa viwanda vya kusafisha na msimu wa kusafiri wa kiangazi",
+    "Hifadhi na kanuni"
+   ]
+  },
+  "tsx": {
+   "drivers": [
+    "Faida za kampuni",
+    "Viwango vya riba na mfumuko wa bei",
+    "Habari za kiuchumi na kisiasa"
+   ],
+   "about": "S&P/TSX Composite hufuatilia kampuni kuu zilizoorodheshwa kwenye Soko la Hisa la Toronto."
+  },
+  "wti-oil": {
+   "drivers": [
+    "Maamuzi ya uzalishaji ya OPEC na Marekani",
+    "Ukuaji wa uchumi duniani",
+    "Hifadhi, jiografia ya siasa na dola ya Marekani"
+   ],
+   "about": "WTI ni kiwango cha Marekani cha mafuta ghafi, kinachonukuliwa kwa pipa na kukabidhiwa Cushing, Oklahoma.",
+   "uses": [
+    "Petroli, dizeli na mafuta ya ndege",
+    "Plastiki na kemikali"
+   ]
+  },
+  "ethereum": {
+   "about": "Ethereum ni blockchain ya mikataba mahiri na programu, na sarafu yake, ether, ni sarafu ya pili kwa ukubwa wa kidijitali.",
+   "drivers": [
+    "Matumizi ya programu za Ethereum",
+    "Maboresho ya mtandao na ada",
+    "Hisia za soko"
+   ]
+  },
+  "lead": {
+   "drivers": [
+    "Mahitaji ya magari na betri",
+    "Ugavi kutoka urejelezaji",
+    "Uzalishaji wa migodi na kanuni za mazingira"
+   ],
+   "about": "Risasi ni madini mazito yanayotumika zaidi kwenye betri za magari. Bei yake hutajwa kwa tani ya metriki.",
+   "uses": [
+    "Betri za magari",
+    "Kinga dhidi ya mionzi",
+    "Nyaya na aloi"
+   ]
+  },
+  "ftse-100": {
+   "about": "FTSE 100 hufuatilia kampuni 100 kubwa zaidi zilizoorodheshwa London.",
+   "drivers": [
+    "Faida za kampuni",
+    "Viwango vya riba na mfumuko wa bei",
+    "Habari za kiuchumi na kisiasa"
+   ]
+  },
+  "coffee": {
+   "about": "Mkataba wa baadaye wa kahawa ya arabika hufuatilia bei ya maharage ya kahawa duniani, inayonukuliwa kwa dola za Marekani kwa pauni.",
+   "drivers": [
+    "Hali ya hewa Brazil na Colombia",
+    "Hifadhi na usafirishaji",
+    "Sarafu na mahitaji"
+   ],
+   "uses": [
+    "Vinywaji vya kahawa"
+   ]
+  },
+  "xrp": {
+   "drivers": [
+    "Habari za mahakama na wadhibiti",
+    "Ushirikiano na benki na mifumo ya malipo",
+    "Hisia za soko"
+   ],
+   "about": "XRP ni sarafu ya kidijitali inayotumika kwa malipo ya kimataifa ya haraka kwenye XRP Ledger."
+  },
+  "heating-oil": {
+   "uses": [
+    "Kupasha joto nyumbani",
+    "Mafuta ya dizeli"
+   ],
+   "about": "Mkataba wa baadaye wa mafuta ya kupasha joto hufuatilia bei ya jumla ya dizeli na mafuta ya kupasha joto kwa dola za Marekani kwa galoni.",
+   "drivers": [
+    "Bei ya mafuta ghafi",
+    "Hali ya hewa ya msimu wa baridi",
+    "Mahitaji ya dizeli kutoka malori na viwanda"
+   ]
+  },
+  "shanghai": {
+   "about": "Shanghai Composite hufuatilia hisa zote zilizoorodheshwa kwenye Soko la Hisa la Shanghai.",
+   "drivers": [
+    "Faida za kampuni",
+    "Viwango vya riba na mfumuko wa bei",
+    "Habari za kiuchumi na kisiasa"
+   ]
+  },
+  "bnb": {
+   "about": "BNB ni sarafu ya BNB Chain na mfumo ikolojia wa mabadilishano ya Binance.",
+   "drivers": [
+    "Shughuli na ada za mabadilishano",
+    "Uteketezaji wa tokeni",
+    "Kanuni"
+   ]
+  },
   "zinc": {
    "about": "Zinki hutumika zaidi kupaka chuma ili kuzuia kutu. Bei yake hutajwa kwa tani ya metriki.",
    "drivers": [
@@ -494,30 +325,17 @@
     "Betri"
    ]
   },
-  "lead": {
-   "about": "Risasi ni madini mazito yanayotumika zaidi kwenye betri za magari. Bei yake hutajwa kwa tani ya metriki.",
+  "natural-gas": {
+   "about": "Gesi asilia hapa inanukuliwa kama bei ya Henry Hub ya Marekani kwa MMBtu. Hutumika kwa kupasha joto, kuzalisha umeme na viwandani.",
    "drivers": [
-    "Mahitaji ya magari na betri",
-    "Ugavi kutoka urejelezaji",
-    "Uzalishaji wa migodi na kanuni za mazingira"
+    "Hali ya hewa na mahitaji ya kupasha joto",
+    "Viwango vya hifadhi na uzalishaji",
+    "Usafirishaji wa gesi asilia iliyoyeyushwa (LNG)"
    ],
    "uses": [
-    "Betri za magari",
-    "Kinga dhidi ya mionzi",
-    "Nyaya na aloi"
-   ]
-  },
-  "tin": {
-   "about": "Bati ni madini adimu yanayotumika zaidi kama solder katika vifaa vya elektroniki. Bei yake hutajwa kwa tani ya metriki.",
-   "drivers": [
-    "Mahitaji ya vifaa vya elektroniki na chip",
-    "Ugavi wa migodi kutoka Indonesia, Myanmar na Peru",
-    "Hifadhi na kanuni za biashara"
-   ],
-   "uses": [
-    "Solder ya vifaa vya elektroniki",
-    "Makopo ya chakula",
-    "Kemikali"
+    "Uzalishaji wa umeme",
+    "Kupasha joto na kupikia majumbani",
+    "Mbolea na kemikali"
    ]
   },
   "cobalt": {
@@ -533,52 +351,12 @@
     "Sumaku"
    ]
   },
-  "lithium": {
-   "about": "Lithiamu kabonati ni malighafi kuu ya betri zinazochajiwa tena. Bei inayoonyeshwa ni ya kabonati ya daraja la betri nchini China, iliyobadilishwa kuwa dola za Marekani kwa tani ya metriki.",
+  "litecoin": {
+   "about": "Litecoin ni mojawapo ya sarafu kongwe za kidijitali, iliyoundwa kwa malipo ya haraka kuliko Bitcoin.",
    "drivers": [
-    "Mauzo ya magari ya umeme",
-    "Ugavi kutoka migodi na viwanda vipya",
-    "Sera ya serikali kuhusu betri"
-   ],
-   "uses": [
-    "Betri za magari ya umeme",
-    "Simu na kompyuta ndogo",
-    "Hifadhi ya nishati"
-   ]
-  },
-  "uranium": {
-   "about": "Urani ni mafuta ya mitambo ya nyuklia ya kuzalisha umeme. Bei yake hutajwa kwa dola za Marekani kwa pauni ya U3O8.",
-   "drivers": [
-    "Kuwashwa upya kwa mitambo ya nyuklia na ujenzi wa vinu vipya",
-    "Uzalishaji wa migodi, hasa Kazakhstan na Kanada",
-    "Akiba ya serikali na vikwazo"
-   ],
-   "uses": [
-    "Umeme wa nyuklia",
-    "Isotopu za kitabibu"
-   ]
-  },
-  "iron-ore": {
-   "about": "Madini ya chuma ni malighafi kuu ya chuma. Bei inayoonyeshwa ni ya madini yenye asilimia 62 ya chuma yanayosafirishwa hadi China, kwa tani ya metriki.",
-   "drivers": [
-    "Uzalishaji wa chuma nchini China",
-    "Ugavi kutoka Australia na Brazil",
-    "Matumizi ya majengo na miundombinu"
-   ],
-   "uses": [
-    "Utengenezaji wa chuma"
-   ]
-  },
-  "steel": {
-   "about": "Chuma ni aloi ya chuma inayotumika karibu katika kila sekta. Bei inayoonyeshwa ni ya nondo za chuma nchini China, iliyobadilishwa kuwa dola za Marekani kwa tani ya metriki.",
-   "drivers": [
-    "Mahitaji ya ujenzi",
-    "Gharama za madini ya chuma na makaa ya mawe ya kokuti",
-    "Vikomo vya uzalishaji vya serikali"
-   ],
-   "uses": [
-    "Majengo na madaraja",
-    "Magari na mashine"
+    "Bei ya Bitcoin",
+    "Kupitishwa kwa malipo",
+    "Hisia za soko"
    ]
   },
   "steel-hrc": {
@@ -593,387 +371,17 @@
     "Mabomba na ujenzi"
    ]
   },
-  "lumber": {
-   "about": "Mkataba wa baadaye wa mbao hufuatilia bei ya mbao laini zinazotumika kujenga nyumba, unaonukuliwa kwa board feet 1,000.",
-   "drivers": [
-    "Idadi ya nyumba mpya zinazojengwa na viwango vya mikopo ya nyumba",
-    "Uzalishaji wa viwanda vya mbao na moto wa misitu",
-    "Ushuru wa biashara kati ya Marekani na Kanada"
-   ],
+  "copper": {
+   "about": "Shaba ni madini ya viwandani yanayotumika kama kiwango cha kulinganisha. Bei yake hutajwa kwa tani ya metriki na hufuatiliwa kama ishara ya afya ya uchumi wa dunia.",
    "uses": [
-    "Fremu za nyumba",
-    "Samani na vifungashio"
-   ]
-  },
-  "wti-oil": {
-   "about": "WTI ni kiwango cha Marekani cha mafuta ghafi, kinachonukuliwa kwa pipa na kukabidhiwa Cushing, Oklahoma.",
-   "drivers": [
-    "Maamuzi ya uzalishaji ya OPEC na Marekani",
-    "Ukuaji wa uchumi duniani",
-    "Hifadhi, jiografia ya siasa na dola ya Marekani"
+    "Nyaya za umeme na gridi za umeme",
+    "Ujenzi na mabomba",
+    "Magari ya umeme na nishati mbadala"
    ],
-   "uses": [
-    "Petroli, dizeli na mafuta ya ndege",
-    "Plastiki na kemikali"
-   ]
-  },
-  "brent-oil": {
-   "about": "Brent ni kiwango cha kimataifa cha mafuta ghafi, kinachonukuliwa kwa pipa, na ndicho bei ya mafuta mengi yanayouzwa nje ya Marekani.",
    "drivers": [
-    "Maamuzi ya uzalishaji ya OPEC+",
-    "Mahitaji ya dunia, hasa kutoka China na India",
-    "Migogoro na vikwazo katika nchi zinazozalisha"
-   ],
-   "uses": [
-    "Petroli, dizeli na mafuta ya ndege",
-    "Plastiki na kemikali"
-   ]
-  },
-  "natural-gas": {
-   "about": "Gesi asilia hapa inanukuliwa kama bei ya Henry Hub ya Marekani kwa MMBtu. Hutumika kwa kupasha joto, kuzalisha umeme na viwandani.",
-   "drivers": [
-    "Hali ya hewa na mahitaji ya kupasha joto",
-    "Viwango vya hifadhi na uzalishaji",
-    "Usafirishaji wa gesi asilia iliyogandishwa (LNG)"
-   ],
-   "uses": [
-    "Uzalishaji wa umeme",
-    "Kupasha joto na kupikia majumbani",
-    "Mbolea na kemikali"
-   ]
-  },
-  "gasoline": {
-   "about": "Mkataba wa baadaye wa petroli hufuatilia bei ya jumla ya petroli kwa dola za Marekani kwa galoni.",
-   "drivers": [
-    "Bei ya mafuta ghafi",
-    "Uzalishaji wa viwanda vya kusafisha na msimu wa kuendesha",
-    "Hifadhi na kanuni"
-   ],
-   "uses": [
-    "Mafuta ya magari"
-   ]
-  },
-  "heating-oil": {
-   "about": "Mkataba wa baadaye wa mafuta ya kupasha joto hufuatilia bei ya jumla ya dizeli na mafuta ya kupasha joto kwa dola za Marekani kwa galoni.",
-   "drivers": [
-    "Bei ya mafuta ghafi",
-    "Hali ya hewa ya msimu wa baridi",
-    "Mahitaji ya dizeli kutoka malori na viwanda"
-   ],
-   "uses": [
-    "Kupasha joto nyumbani",
-    "Mafuta ya dizeli"
-   ]
-  },
-  "wheat": {
-   "about": "Ngano ni mojawapo ya nafaka kuu za chakula duniani. Bei yake hutajwa kwa bushel kwenye soko la Chicago.",
-   "drivers": [
-    "Hali ya hewa katika maeneo makuu ya kilimo",
-    "Usafirishaji kutoka Urusi, Ukraine, Marekani na EU",
-    "Hifadhi, bei ya nishati na dola ya Marekani"
-   ],
-   "uses": [
-    "Mkate, tambi na unga",
-    "Chakula cha mifugo"
-   ]
-  },
-  "corn": {
-   "about": "Mahindi ni nafaka kuu ya chakula na malisho, pia chanzo cha ethanoli. Bei yake hutajwa kwa bushel kwenye soko la Chicago.",
-   "drivers": [
-    "Mavuno ya Marekani na Brazil",
-    "Mahitaji ya ethanoli na chakula cha mifugo",
-    "Hali ya hewa na usafirishaji"
-   ],
-   "uses": [
-    "Chakula cha mifugo",
-    "Mafuta ya ethanoli",
-    "Chakula na sharubati"
-   ]
-  },
-  "soybeans": {
-   "about": "Soya huchakatwa kuwa mafuta na unga wa mabaki. Bei yake hutajwa kwa bushel kwenye soko la Chicago.",
-   "drivers": [
-    "Mavuno ya Marekani, Brazil na Argentina",
-    "Mahitaji ya uagizaji wa China",
-    "Sera ya nishati ya mimea"
-   ],
-   "uses": [
-    "Mafuta ya kupikia",
-    "Chakula cha mifugo",
-    "Dizeli ya mimea"
-   ]
-  },
-  "rice": {
-   "about": "Mchele wa kwenye ganda ni chakula kikuu kwa mabilioni ya watu. Bei yake hutajwa kwa hundredweight kwenye soko la Chicago.",
-   "drivers": [
-    "Hali ya masika na mavuno barani Asia",
-    "Kanuni za usafirishaji za India, Thailand na Vietnam",
-    "Hifadhi na bei ya chakula"
-   ],
-   "uses": [
-    "Chakula"
-   ]
-  },
-  "sugar": {
-   "about": "Mkataba wa baadaye wa sukari ghafi hufuatilia bei ya sukari duniani, inayonukuliwa kwa dola za Marekani kwa pauni.",
-   "drivers": [
-    "Mavuno ya miwa Brazil na India",
-    "Mahitaji ya ethanoli nchini Brazil",
-    "Hali ya hewa na sarafu"
-   ],
-   "uses": [
-    "Chakula na vinywaji",
-    "Ethanoli"
-   ]
-  },
-  "coffee": {
-   "about": "Mkataba wa baadaye wa kahawa ya arabika hufuatilia bei ya maharage ya kahawa duniani, inayonukuliwa kwa dola za Marekani kwa pauni.",
-   "drivers": [
-    "Hali ya hewa Brazil na Colombia",
-    "Hifadhi na usafirishaji",
-    "Sarafu na mahitaji"
-   ],
-   "uses": [
-    "Vinywaji vya kahawa"
-   ]
-  },
-  "cocoa": {
-   "about": "Mkataba wa baadaye wa kakao hufuatilia bei ya maharage ya kakao, inayonukuliwa kwa dola za Marekani kwa tani ya metriki.",
-   "drivers": [
-    "Mavuno ya Côte d'Ivoire na Ghana",
-    "Magonjwa na hali ya hewa",
-    "Mahitaji ya chokoleti"
-   ],
-   "uses": [
-    "Chokoleti na peremende",
-    "Vipodozi"
-   ]
-  },
-  "cotton": {
-   "about": "Mkataba wa baadaye wa pamba hufuatilia bei ya pamba ghafi duniani, inayonukuliwa kwa dola za Marekani kwa pauni.",
-   "drivers": [
-    "Hali ya hewa Marekani, India na China",
-    "Mahitaji ya nguo",
-    "Bei ya mafuta na sarafu"
-   ],
-   "uses": [
-    "Nguo na vitambaa"
-   ]
-  },
-  "bitcoin": {
-   "about": "Bitcoin ni sarafu ya kwanza na kubwa zaidi ya kidijitali. Inauzwa saa 24 kwenye mabadilishano na ugavi wake umewekewa kikomo cha sarafu milioni 21.",
-   "drivers": [
-    "Mahitaji ya wawekezaji na mitiririko ya fedha ya ETF",
-    "Viwango vya riba na hamu ya hatari",
-    "Kanuni na habari"
-   ]
-  },
-  "ethereum": {
-   "about": "Ethereum ni blockchain ya mikataba mahiri na programu, na sarafu yake, ether, ni sarafu ya pili kwa ukubwa wa kidijitali.",
-   "drivers": [
-    "Matumizi ya programu za Ethereum",
-    "Maboresho ya mtandao na ada",
-    "Hisia za soko"
-   ]
-  },
-  "bnb": {
-   "about": "BNB ni sarafu ya BNB Chain na mfumo ikolojia wa mabadilishano ya Binance.",
-   "drivers": [
-    "Shughuli na ada za mabadilishano",
-    "Uteketezaji wa tokeni",
-    "Kanuni"
-   ]
-  },
-  "xrp": {
-   "about": "XRP ni sarafu ya kidijitali inayotumika kwa malipo ya kimataifa ya haraka kwenye XRP Ledger.",
-   "drivers": [
-    "Habari za mahakama na wadhibiti",
-    "Ushirikiano na benki na mifumo ya malipo",
-    "Hisia za soko"
-   ]
-  },
-  "solana": {
-   "about": "Solana ni blockchain ya haraka kwa programu na malipo, na SOL ndiyo sarafu yake.",
-   "drivers": [
-    "Shughuli za programu na tokeni",
-    "Uaminifu wa mtandao",
-    "Hisia za soko"
-   ]
-  },
-  "cardano": {
-   "about": "Cardano ni blockchain ya proof-of-stake, na ADA ndiyo sarafu yake.",
-   "drivers": [
-    "Maendeleo ya uundaji",
-    "Staking",
-    "Hisia za soko"
-   ]
-  },
-  "dogecoin": {
-   "about": "Dogecoin ilianza kama sarafu ya mzaha na ikawa mojawapo ya sarafu za kidijitali zinazouzwa zaidi.",
-   "drivers": [
-    "Umakini kwenye mitandao ya kijamii",
-    "Hisia za soko",
-    "Kupitishwa kwa malipo"
-   ]
-  },
-  "tron": {
-   "about": "TRON ni blockchain inayotumika sana kuhamisha stablecoin, na TRX ndiyo sarafu yake.",
-   "drivers": [
-    "Shughuli za uhamishaji wa stablecoin",
-    "Ada za mtandao",
-    "Hisia za soko"
-   ]
-  },
-  "polkadot": {
-   "about": "Polkadot huunganisha blockchain nyingi, na DOT ndiyo sarafu yake.",
-   "drivers": [
-    "Maendeleo ya mtandao",
-    "Staking",
-    "Hisia za soko"
-   ]
-  },
-  "chainlink": {
-   "about": "Chainlink hutoa data ya ulimwengu halisi kwa blockchain, na LINK ndiyo sarafu yake.",
-   "drivers": [
-    "Matumizi na programu nyingine",
-    "Ushirikiano",
-    "Hisia za soko"
-   ]
-  },
-  "litecoin": {
-   "about": "Litecoin ni mojawapo ya sarafu kongwe za kidijitali, iliyoundwa kwa malipo ya haraka kuliko Bitcoin.",
-   "drivers": [
-    "Bei ya Bitcoin",
-    "Kupitishwa kwa malipo",
-    "Hisia za soko"
-   ]
-  },
-  "avalanche": {
-   "about": "Avalanche ni jukwaa la haraka la blockchain, na AVAX ndiyo sarafu yake.",
-   "drivers": [
-    "Shughuli za programu",
-    "Maboresho ya mtandao",
-    "Hisia za soko"
-   ]
-  },
-  "sp500": {
-   "about": "S&P 500 hufuatilia kampuni 500 kubwa za Marekani na ndicho kipimo kikuu cha soko la hisa la Marekani.",
-   "drivers": [
-    "Faida za kampuni",
-    "Viwango vya riba na mfumuko wa bei",
-    "Habari za kiuchumi na kisiasa"
-   ]
-  },
-  "nasdaq": {
-   "about": "Nasdaq Composite hufuatilia maelfu ya hisa zilizoorodheshwa Nasdaq, yenye uzito mkubwa kwa kampuni za teknolojia.",
-   "drivers": [
-    "Faida za kampuni",
-    "Viwango vya riba na mfumuko wa bei",
-    "Habari za kiuchumi na kisiasa"
-   ]
-  },
-  "dow-jones": {
-   "about": "Dow Jones Industrial Average hufuatilia kampuni 30 kubwa za Marekani.",
-   "drivers": [
-    "Faida za kampuni",
-    "Viwango vya riba na mfumuko wa bei",
-    "Habari za kiuchumi na kisiasa"
-   ]
-  },
-  "ftse-100": {
-   "about": "FTSE 100 hufuatilia kampuni 100 kubwa zaidi zilizoorodheshwa London.",
-   "drivers": [
-    "Faida za kampuni",
-    "Viwango vya riba na mfumuko wa bei",
-    "Habari za kiuchumi na kisiasa"
-   ]
-  },
-  "dax": {
-   "about": "DAX hufuatilia kampuni 40 kubwa za Ujerumani zilizoorodheshwa Frankfurt.",
-   "drivers": [
-    "Faida za kampuni",
-    "Viwango vya riba na mfumuko wa bei",
-    "Habari za kiuchumi na kisiasa"
-   ]
-  },
-  "cac-40": {
-   "about": "CAC 40 hufuatilia kampuni 40 kubwa zilizoorodheshwa Paris.",
-   "drivers": [
-    "Faida za kampuni",
-    "Viwango vya riba na mfumuko wa bei",
-    "Habari za kiuchumi na kisiasa"
-   ]
-  },
-  "nikkei-225": {
-   "about": "Nikkei 225 hufuatilia kampuni 225 kubwa zilizoorodheshwa Tokyo.",
-   "drivers": [
-    "Faida za kampuni",
-    "Viwango vya riba na mfumuko wa bei",
-    "Habari za kiuchumi na kisiasa"
-   ]
-  },
-  "hang-seng": {
-   "about": "Faharasa ya Hang Seng hufuatilia kampuni kubwa zaidi zilizoorodheshwa Hong Kong.",
-   "drivers": [
-    "Faida za kampuni",
-    "Viwango vya riba na mfumuko wa bei",
-    "Habari za kiuchumi na kisiasa"
-   ]
-  },
-  "shanghai": {
-   "about": "Shanghai Composite hufuatilia hisa zote zilizoorodheshwa kwenye Soko la Hisa la Shanghai.",
-   "drivers": [
-    "Faida za kampuni",
-    "Viwango vya riba na mfumuko wa bei",
-    "Habari za kiuchumi na kisiasa"
-   ]
-  },
-  "nifty-50": {
-   "about": "Nifty 50 hufuatilia kampuni 50 kubwa kwenye Soko la Kitaifa la Hisa la India.",
-   "drivers": [
-    "Faida za kampuni",
-    "Viwango vya riba na mfumuko wa bei",
-    "Habari za kiuchumi na kisiasa"
-   ]
-  },
-  "sensex": {
-   "about": "Sensex hufuatilia kampuni 30 kubwa kwenye Soko la Hisa la Bombay.",
-   "drivers": [
-    "Faida za kampuni",
-    "Viwango vya riba na mfumuko wa bei",
-    "Habari za kiuchumi na kisiasa"
-   ]
-  },
-  "egx30": {
-   "about": "EGX 30 hufuatilia kampuni 30 zinazofanya biashara zaidi kwenye Soko la Hisa la Misri.",
-   "drivers": [
-    "Faida za kampuni",
-    "Viwango vya riba na mfumuko wa bei",
-    "Habari za kiuchumi na kisiasa"
-   ]
-  },
-  "tasi": {
-   "about": "Faharasa ya Tadawul All Share hufuatilia kampuni zote zilizoorodheshwa kwenye soko la hisa la Saudi Arabia.",
-   "drivers": [
-    "Faida za kampuni",
-    "Viwango vya riba na mfumuko wa bei",
-    "Habari za kiuchumi na kisiasa"
-   ]
-  },
-  "bist-100": {
-   "about": "BIST 100 hufuatilia kampuni 100 kubwa zaidi kwenye Borsa Istanbul.",
-   "drivers": [
-    "Faida za kampuni",
-    "Viwango vya riba na mfumuko wa bei",
-    "Habari za kiuchumi na kisiasa"
-   ]
-  },
-  "bovespa": {
-   "about": "Bovespa hufuatilia kampuni kuu zilizoorodheshwa kwenye soko la B3 la Brazil.",
-   "drivers": [
-    "Faida za kampuni",
-    "Viwango vya riba na mfumuko wa bei",
-    "Habari za kiuchumi na kisiasa"
+    "Mahitaji ya ujenzi na utengenezaji, hasa China",
+    "Ugavi wa migodi na hifadhi",
+    "Dola ya Marekani na sera za biashara"
    ]
   },
   "asx-200": {
@@ -984,20 +392,112 @@
     "Habari za kiuchumi na kisiasa"
    ]
   },
-  "tsx": {
-   "about": "S&P/TSX Composite hufuatilia kampuni kuu zilizoorodheshwa kwenye Soko la Hisa la Toronto.",
+  "solana": {
+   "about": "Solana ni blockchain ya haraka kwa programu na malipo, na SOL ndiyo sarafu yake.",
    "drivers": [
-    "Faida za kampuni",
-    "Viwango vya riba na mfumuko wa bei",
-    "Habari za kiuchumi na kisiasa"
+    "Shughuli za programu na tokeni",
+    "Uaminifu wa mtandao",
+    "Hisia za soko"
    ]
   },
-  "kospi": {
-   "about": "KOSPI hufuatilia hisa zote za kawaida kwenye Soko la Hisa la Korea.",
+  "hang-seng": {
    "drivers": [
     "Faida za kampuni",
     "Viwango vya riba na mfumuko wa bei",
     "Habari za kiuchumi na kisiasa"
+   ],
+   "about": "Faharasa ya Hang Seng hufuatilia kampuni kubwa zaidi zilizoorodheshwa Hong Kong."
+  },
+  "dax": {
+   "drivers": [
+    "Faida za kampuni",
+    "Viwango vya riba na mfumuko wa bei",
+    "Habari za kiuchumi na kisiasa"
+   ],
+   "about": "DAX hufuatilia kampuni 40 kubwa za Ujerumani zilizoorodheshwa Frankfurt."
+  },
+  "aluminum": {
+   "drivers": [
+    "Gharama za nishati ya kuyeyusha",
+    "Mahitaji kutoka magari, vifungashio na ujenzi",
+    "Uzalishaji nchini China na ushuru wa biashara"
+   ],
+   "about": "Alumini ni madini mepesi yanayotumika sana, yanayotengenezwa kutoka bauxite kwa kutumia umeme mwingi. Bei yake hutajwa kwa tani ya metriki.",
+   "uses": [
+    "Vifungashio na makopo",
+    "Magari na ndege",
+    "Ujenzi"
+   ]
+  },
+  "bovespa": {
+   "drivers": [
+    "Faida za kampuni",
+    "Viwango vya riba na mfumuko wa bei",
+    "Habari za kiuchumi na kisiasa"
+   ],
+   "about": "Bovespa hufuatilia kampuni kuu zilizoorodheshwa kwenye soko la B3 la Brazil."
+  },
+  "sp500": {
+   "drivers": [
+    "Faida za kampuni",
+    "Viwango vya riba na mfumuko wa bei",
+    "Habari za kiuchumi na kisiasa"
+   ],
+   "about": "S&P 500 hufuatilia kampuni 500 kubwa za Marekani na ndicho kipimo kikuu cha soko la hisa la Marekani."
+  },
+  "chainlink": {
+   "drivers": [
+    "Matumizi na programu nyingine",
+    "Ushirikiano",
+    "Hisia za soko"
+   ],
+   "about": "Chainlink hutoa data ya ulimwengu halisi kwa blockchain, na LINK ndiyo sarafu yake."
+  },
+  "kospi": {
+   "drivers": [
+    "Faida za kampuni",
+    "Viwango vya riba na mfumuko wa bei",
+    "Habari za kiuchumi na kisiasa"
+   ],
+   "about": "KOSPI hufuatilia hisa zote za kawaida kwenye Soko la Hisa la Korea."
+  },
+  "gold": {
+   "about": "Dhahabu ni madini ya thamani yanayomilikiwa zaidi duniani na hutumika kama hifadhi ya thamani kwa muda mrefu. Bei yake hutajwa kwa wakia ya troy duniani kote na kwa gramu au tola katika masoko mengi ya ndani, huku vito vikiuzwa kwa karati kuanzia 10K hadi 24K.",
+   "uses": [
+    "Vito na zawadi",
+    "Baa na sarafu za uwekezaji",
+    "Vifaa vya elektroniki na meno"
+   ],
+   "drivers": [
+    "Viwango vya riba na dola ya Marekani",
+    "Mfumuko wa bei na kutokuwa na uhakika wa kiuchumi au kisiasa",
+    "Ununuzi wa benki kuu na mahitaji ya uwekezaji"
+   ]
+  },
+  "silver": {
+   "drivers": [
+    "Mahitaji ya viwandani kutoka paneli za jua na vifaa vya elektroniki",
+    "Bei ya dhahabu na dola ya Marekani",
+    "Mahitaji ya uwekezaji wa baa na sarafu"
+   ],
+   "about": "Fedha ni madini ya thamani na pia madini ya viwandani. Bei yake hutajwa kwa wakia ya troy na huuzwa kama baa, sarafu na vito katika usafi kama 999, 925 na 800.",
+   "uses": [
+    "Vito na vyombo vya fedha",
+    "Paneli za jua na vifaa vya elektroniki",
+    "Baa na sarafu za uwekezaji"
+   ]
+  },
+  "corn": {
+   "uses": [
+    "Chakula cha mifugo",
+    "Mafuta ya ethanoli",
+    "Chakula na sharubati"
+   ],
+   "about": "Mahindi ni nafaka kuu ya chakula na malisho, pia chanzo cha ethanoli. Bei yake hutajwa kwa bushel kwenye soko la Chicago.",
+   "drivers": [
+    "Mavuno ya Marekani na Brazil",
+    "Mahitaji ya ethanoli na chakula cha mifugo",
+    "Hali ya hewa na usafirishaji"
    ]
   },
   "euro-stoxx-50": {
@@ -1007,6 +507,506 @@
     "Viwango vya riba na mfumuko wa bei",
     "Habari za kiuchumi na kisiasa"
    ]
+  },
+  "polkadot": {
+   "about": "Polkadot huunganisha blockchain nyingi, na DOT ndiyo sarafu yake.",
+   "drivers": [
+    "Maendeleo ya mtandao",
+    "Staking",
+    "Hisia za soko"
+   ]
+  },
+  "palladium": {
+   "about": "Paladiamu ni madini ya thamani adimu yanayotumika hasa kwenye vichocheo vya magari yanayotumia petroli. Bei yake hutajwa kwa wakia ya troy.",
+   "uses": [
+    "Vichocheo vya magari",
+    "Vifaa vya elektroniki",
+    "Meno na vito"
+   ],
+   "drivers": [
+    "Uzalishaji wa magari na kanuni za utoaji wa moshi",
+    "Ugavi wa migodi kutoka Urusi na Afrika Kusini",
+    "Kubadilishwa na platinamu"
+   ]
+  },
+  "soybeans": {
+   "uses": [
+    "Mafuta ya kupikia",
+    "Chakula cha mifugo",
+    "Dizeli ya mimea"
+   ],
+   "drivers": [
+    "Mavuno ya Marekani, Brazil na Argentina",
+    "Mahitaji ya uagizaji wa China",
+    "Sera ya nishati ya mimea"
+   ],
+   "about": "Soya huchakatwa kuwa mafuta na mashudu. Bei yake hutajwa kwa bushel kwenye soko la Chicago."
+  },
+  "iron-ore": {
+   "uses": [
+    "Utengenezaji wa chuma"
+   ],
+   "about": "Madini ya chuma ni malighafi kuu ya chuma. Bei inayoonyeshwa ni ya madini yenye asilimia 62 ya chuma yanayosafirishwa hadi China, kwa tani ya metriki.",
+   "drivers": [
+    "Uzalishaji wa chuma nchini China",
+    "Ugavi kutoka Australia na Brazil",
+    "Matumizi ya majengo na miundombinu"
+   ]
+  },
+  "cardano": {
+   "about": "Cardano ni blockchain ya proof-of-stake, na ADA ndiyo sarafu yake.",
+   "drivers": [
+    "Maendeleo ya uundaji",
+    "Staking",
+    "Hisia za soko"
+   ]
+  },
+  "platinum": {
+   "uses": [
+    "Vichocheo vya magari",
+    "Vito",
+    "Sekta ya kemikali na teknolojia ya hidrojeni"
+   ],
+   "drivers": [
+    "Mahitaji kutoka kwenye vichocheo vya magari",
+    "Ugavi kutoka migodini, hasa Afrika Kusini na Urusi",
+    "Mahitaji ya uwekezaji na bei ya dhahabu"
+   ],
+   "about": "Platinamu ni madini ya thamani adimu na mazito ambayo katika vipindi vingi ina thamani kubwa kwa uzito kuliko dhahabu. Bei yake hutajwa kwa wakia ya troy."
+  },
+  "lumber": {
+   "uses": [
+    "Fremu za nyumba",
+    "Samani na vifungashio"
+   ],
+   "drivers": [
+    "Idadi ya nyumba mpya zinazojengwa na viwango vya mikopo ya nyumba",
+    "Uzalishaji wa viwanda vya mbao na moto wa misitu",
+    "Ushuru wa biashara kati ya Marekani na Kanada"
+   ],
+   "about": "Mkataba wa baadaye wa mbao hufuatilia bei ya mbao laini zinazotumika kujenga nyumba, unaonukuliwa kwa futi 1,000 za bodi."
+  },
+  "nasdaq": {
+   "drivers": [
+    "Faida za kampuni",
+    "Viwango vya riba na mfumuko wa bei",
+    "Habari za kiuchumi na kisiasa"
+   ],
+   "about": "Nasdaq Composite hufuatilia maelfu ya hisa zilizoorodheshwa Nasdaq, yenye uzito mkubwa kwa kampuni za teknolojia."
+  },
+  "avalanche": {
+   "about": "Avalanche ni jukwaa la haraka la blockchain, na AVAX ndiyo sarafu yake.",
+   "drivers": [
+    "Shughuli za programu",
+    "Maboresho ya mtandao",
+    "Hisia za soko"
+   ]
+  },
+  "nifty-50": {
+   "drivers": [
+    "Faida za kampuni",
+    "Viwango vya riba na mfumuko wa bei",
+    "Habari za kiuchumi na kisiasa"
+   ],
+   "about": "Nifty 50 hufuatilia kampuni 50 kubwa kwenye Soko la Kitaifa la Hisa la India."
+  },
+  "tasi": {
+   "drivers": [
+    "Faida za kampuni",
+    "Viwango vya riba na mfumuko wa bei",
+    "Habari za kiuchumi na kisiasa"
+   ],
+   "about": "Faharasa ya Tadawul All Share hufuatilia kampuni zote zilizoorodheshwa kwenye soko la hisa la Saudi Arabia."
   }
+ },
+ "ui": {
+  "uses_title": "Matumizi yake",
+  "global_vs_local": "Bei ya dunia dhidi ya ya ndani",
+  "dev_key": "Funguo yako ya API (ihifadhi sasa, huonyeshwa mara moja tu)",
+  "cmp_a": "Mali ya kwanza",
+  "karat": "Karati",
+  "r5y": "Miaka 5",
+  "rates_desc": "Viwango vya moja kwa moja vya sarafu kuu za dunia dhidi ya {cur}, pamoja na kibadilishaji cha sarafu.",
+  "geo_no": "Hapana, asante",
+  "alerts_title": "Tahadhari za bei",
+  "units_from": "Kutoka",
+  "nav_rates": "Viwango vya ubadilishaji",
+  "cat_industrial": "Madini ya viwandani",
+  "u_share": "hisa",
+  "zakat_nisab_gold": "Nisabu ya dhahabu (gramu 85)",
+  "q1": "Bei ya {a} nchini {country} leo ni kiasi gani?",
+  "u_m3": "mita ya ujazo",
+  "tail_desc": "Bei ya moja kwa moja ya {a} pamoja na chati na utendaji wa wiki 1, mwezi 1, mwaka 1 na zaidi. Inasasishwa kila dakika chache.",
+  "p_90d": "Miezi 3",
+  "rates_sub": "Viwango vya katikati ya soko, vinasasishwa kila saa",
+  "coins_title": "Sarafu na vipimo vya dhahabu nchini {country}: thamani ya kiasi cha dhahabu",
+  "contact_err": "Haikuweza kutuma ujumbe. Tafadhali jaribu tena baadaye.",
+  "diesel": "Dizeli",
+  "fc_ytd": "Mwaka huu",
+  "disclaimer": "Tahadhari",
+  "language": "Lugha",
+  "fc_faq2_q": "Je, utabiri wa benki kuhusu dhahabu hutimia?",
+  "calc_title": "Kikokotoo cha thamani ya dhahabu",
+  "lpg": "LPG (gesi ya magari)",
+  "p_7d": "Wiki 1",
+  "zakat_nisab_silver": "Nisabu ya fedha (gramu 595)",
+  "tail_list_title": "Hisa, kripto, jozi za sarafu na bidhaa zaidi",
+  "contact_ok": "Asante. Ujumbe wako umetumwa.",
+  "dev_title": "API ya bei bure",
+  "q2": "Kwa nini bei ya ndani ni tofauti na bei ya dunia?",
+  "alert_err": "Haikuweza kuhifadhi tahadhari. Angalia barua pepe na bei kisha ujaribu tena.",
+  "col_7d": "Siku 7",
+  "per": "kwa {u}",
+  "updated": "Imesasishwa {t}",
+  "coin_value": "Thamani ya dhahabu",
+  "perf_title": "Utendaji",
+  "u_sheet": "paneli",
+  "q3": "Bei inasasishwa mara ngapi?",
+  "fc_h_h22026": "Nusu ya pili ya 2026",
+  "alert_submit": "Unda tahadhari",
+  "related_title": "Utafutaji maarufu",
+  "fc_h_end2026": "Mwisho wa 2026",
+  "contact_title": "Tutumie ujumbe",
+  "nav_compare": "Linganisha",
+  "currencies_title": "Bei ya {a} kwa sarafu nyingine",
+  "fc_drivers": "Mambo ambayo utabiri unategemea",
+  "fuel_h": "Bei za mafuta",
+  "list_desc": "Bei za moja kwa moja za dhahabu, fedha, platinamu, shaba, mafuta, gesi, ngano, kahawa, fahirisi za hisa, Bitcoin na zaidi kwa {cur}.",
+  "fc_target": "Lengo",
+  "zakat_gold_g": "Dhahabu yako, kwa gramu (sawa na 24K)",
+  "dev_email": "Barua pepe yako",
+  "elec_h": "Umeme wa nyumbani",
+  "roi_now": "Bei ya sasa",
+  "footer_note": "Bei ni za kukadiria na zinaweza kucheleweshwa. Si ushauri wa uwekezaji.",
+  "cat_precious": "Madini ya thamani",
+  "title": "Bei ya {a} nchini {country} leo | kwa {u} kwa {cur}",
+  "desc_idx": "Thamani ya moja kwa moja ya fahirisi ya {a}, mabadiliko ya kila siku na chati ya bei. Inasasishwa kila dakika chache.",
+  "calc_weight": "Uzito",
+  "units_value": "Thamani",
+  "conv_to": "Kwa",
+  "zakat_silver_g": "Fedha yako, kwa gramu",
+  "alert_privacy": "Tunatumia barua pepe yako kutuma tahadhari hii pekee.",
+  "contact": "Mawasiliano",
+  "units_title": "Kibadilishaji cha vipimo",
+  "ath": "Kubwa zaidi katika data yetu",
+  "fc_implied": "Mabadiliko yanayodokezwa",
+  "fc_h_q42026": "Wastani wa Q4 2026",
+  "bigmac_note": "Big Mac moja nchini {country}, njia rahisi ya kulinganisha gharama za maisha",
+  "p_ytd": "Tangu mwanzo wa mwaka",
+  "col_ounce": "Kwa wakia",
+  "calc_note": "Inatokana na bei ya dunia. Maduka hulipa chini ya hii kwa dhahabu iliyotumika.",
+  "about_title": "Kuhusu {a}",
+  "terms": "Masharti ya matumizi",
+  "col_gram": "Kwa gramu",
+  "faq_title": "Maswali yanayoulizwa mara kwa mara",
+  "alerts_cta": "Unda tahadhari",
+  "coin_fine": "Usafi",
+  "costs_desc": "Bei za hivi karibuni za mafuta kituoni, kiwango cha umeme wa nyumbani na bei ya Big Mac nchini {country}, kwa {cur}, pamoja na vyanzo.",
+  "fc_desc": "Benki kubwa zinatabiri nini kuhusu bei ya dhahabu: kila lengo lililochapishwa pamoja na chanzo na tarehe yake, mabadiliko yanayodokezwa kutoka bei ya leo, na wigo wa wiki 52 wa dhahabu.",
+  "cat_crypto": "Kripto",
+  "dev_desc": "Tumia bei zetu kwenye programu au tovuti yako. Funguo za bure zina kikomo cha maombi 1,000 kwa siku. Tafadhali taja tovuti yetu.",
+  "drivers_title": "Kinachosukuma bei",
+  "karat_title": "{a} kwa karati",
+  "calc_tools_desc": "Vikokotoo vya thamani ya dhahabu, zaka, faida na vipimo.",
+  "dev_endpoints": "Viungo vya API",
+  "fc_h_end2027": "Mwisho wa 2027",
+  "u_gallon": "galoni",
+  "costs_source": "Chanzo: {src}",
+  "dev_purpose": "Utajenga nini?",
+  "fc_source": "Chanzo",
+  "u_kilo": "kilo",
+  "theme": "Mandhari",
+  "u_bushel": "bushel",
+  "alert_email": "Barua pepe yako",
+  "fc_title": "Utabiri wa bei ya dhahabu",
+  "zakat_title": "Zaka ya dhahabu na fedha",
+  "rates_page_title": "Viwango vya ubadilishaji wa sarafu na kibadilishaji nchini {country}",
+  "cat_index": "Fahirisi za hisa",
+  "cat_forex": "Jozi za sarafu",
+  "dev_get": "Pata funguo",
+  "petrol95": "Petroli (oktani 95)",
+  "fc_horizon": "Kipindi",
+  "markets_title": "Madini, nishati, kilimo na kripto",
+  "global_price": "Bei ya dunia",
+  "delayed": "Imecheleweshwa",
+  "contact_msg": "Ujumbe",
+  "cat_agri": "Kilimo",
+  "price": "Bei",
+  "per_kwh": "kwa kWh",
+  "u_barrel": "pipa",
+  "fc_ath": "Bei ya juu zaidi ya wakati wote",
+  "conv_amount": "Kiasi",
+  "coin_weight": "Uzito",
+  "about_index": "{a} hupima utendaji wa kundi la hisa. Thamani yake ni katika pointi za faharasa na hubadilika kulingana na bei za hisa za kampuni zake.",
+  "cmp_title": "Linganisha mali mbili",
+  "nav_dev": "Wasanidi",
+  "fc_table": "Utabiri wa benki kuhusu bei ya dhahabu",
+  "zakat_note": "Zaka hulipwa kwa mali inayoshikiliwa kwa mwaka mmoja wa mwezi na inayozidi nisabu. Huu ni mwongozo tu; muulize mwanazuoni kuhusu hali yako.",
+  "u_point": "pointi",
+  "geo_yes": "Ndiyo, badilisha",
+  "about_crypto": "{a} ni sarafu ya kidijitali. Bei yake huamuliwa na biashara kwenye mabadilishano yanayofanya kazi saa 24 na inaweza kubadilika haraka. Ukurasa huu unaonyesha bei ya moja kwa moja, mabadiliko katika vipindi tofauti na bei katika sarafu nyingine.",
+  "roi_amount": "Kiasi",
+  "conv_result": "{amount} {from} = {value} {to}",
+  "alert_title": "Pata tahadhari ya bei",
+  "desc": "Bei ya moja kwa moja ya {a} nchini {country} kwa {cur}: kwa gramu, wakia na kilo, chati ya bei, na bei ya dunia dhidi ya ya ndani. Inasasishwa kila dakika chache.",
+  "bars_note": "Bei za kawaida za wauzaji zinatokana na bei ya dunia pamoja na ziada ya kawaida. Bei halisi hutofautiana kati ya duka na siku.",
+  "used_title": "{a} zilizotumika na chakavu: bei ya kununuliwa tena kwa gramu kwa {cur}",
+  "u_ounce": "wakia",
+  "col_24h": "Saa 24",
+  "u_coin": "sarafu",
+  "about_forex": "{a} inaonyesha kiasi cha sarafu ya pili kinachonunuliwa kwa kitengo kimoja cha sarafu ya kwanza. Viwango hubadilika kulingana na riba, mfumuko wa bei, biashara na habari za kiuchumi za nchi zote mbili.",
+  "calc_page_desc": "Kokotoa thamani ya dhahabu yako kwa uzito na karati kwa {cur}, na angalia zaka ya dhahabu na fedha kwa kutumia bei za leo.",
+  "roi_buy": "Bei ya kununua",
+  "cat_construction": "Vifaa vya ujenzi",
+  "cmp_ratio": "Uwiano (ya kwanza kugawanywa na ya pili)",
+  "search_btn": "Tafuta",
+  "alert_target": "Bei lengwa ({cur})",
+  "bigmac_h": "Bei ya Big Mac",
+  "u_lb": "pauni",
+  "tail_list_desc": "Bei za moja kwa moja za hisa za kimataifa, kripto zaidi, jozi za sarafu na bidhaa za ziada, pamoja na chati na utendaji.",
+  "alert_above": "Ipande zaidi ya",
+  "geo_ask": "Onyesha bei za {country} kwa {cur}?",
+  "coins_note": "Kiasi cha dhahabu pekee, kwa bei ya papo hapo ya soko. Bei za wauzaji huongeza ziada, gharama za utengenezaji na kodi, hivyo ni za juu zaidi.",
+  "cookies": "Sera ya vidakuzi",
+  "dev_request": "Pata funguo ya API bure",
+  "fc_current": "Bei ya dhahabu leo",
+  "alert_ok": "Tahadhari imehifadhiwa. Tutakutumia barua pepe mara moja bei itakapofikia lengo lako.",
+  "u_tola": "tola",
+  "fc_hi52": "Bei ya juu zaidi ya wiki 52",
+  "fc_published": "Ilichapishwa",
+  "fc_faq1_q": "Utabiri wa bei ya dhahabu kwa 2026 ni upi?",
+  "fc_faq1_a": "Hakuna utabiri mmoja. Benki zinazofuatiliwa hapo juu huchapisha malengo kuanzia {low} hadi {high} dola za Marekani kwa wakia moja (troy ounce) kwa mwisho wa 2026, kila moja ikiwa na mawazo tofauti kuhusu ununuzi wa benki kuu, viwango vya riba na dola.",
+  "contact_name": "Jina lako",
+  "about": "Kuhusu",
+  "p_30d": "Mwezi 1",
+  "cmp_b": "Mali ya pili",
+  "nav_all": "Masoko",
+  "calc_karat": "Karati",
+  "cmp_now": "Sasa",
+  "purity": "Usafi",
+  "list_title": "Bei za madini, nishati, bidhaa na kripto nchini {country}",
+  "bar_sell": "Uza kwa muuzaji",
+  "roi_pct": "Mapato",
+  "title_idx": "Fahirisi ya {a} leo | thamani ya moja kwa moja na chati",
+  "markets_sub": "Bei za moja kwa moja kwa {cur}",
+  "bars_title": "Baa na sarafu za {a}: bei ya kununua na kuuza kwa {cur}",
+  "developers": "API kwa wasanidi",
+  "coins_desc": "Thamani ya kiasi cha dhahabu cha sarafu maarufu na vipimo vya dhahabu vya ndani nchini {country}, kwa {cur}, kulingana na bei ya dhahabu ya moja kwa moja.",
+  "calc_page_title": "Kikokotoo cha dhahabu na kikokotoo cha zaka nchini {country}",
+  "fc_note": "Utabiri ni makadirio ya mchapishaji kulingana na mawazo aliyoyataja, si ahadi. Benki hurekebisha malengo haya mwaka mzima, na marekebisho hayo ni sehemu ya picha nzima.",
+  "search_ph": "Tafuta mfano bei ya {a} nchini {country}…",
+  "u_mbf": "futi 1,000 za bodi",
+  "elec_note": "Wastani wa bei kwa kWh kwa kaya, ikijumuisha kodi zote",
+  "u_mmbtu": "MMBtu",
+  "used_col": "Kununuliwa tena kwa gramu",
+  "about_stock": "Hisa za {a} zinauzwa kwa {c}. Ukurasa huu unaonyesha bei ya hivi karibuni iliyocheleweshwa kidogo, mabadiliko ya leo na ya vipindi virefu zaidi, pamoja na bei hiyo hiyo iliyobadilishwa kuwa sarafu nyingine.",
+  "bar_size": "Ukubwa",
+  "a2": "Maduka huongeza gharama za utengenezaji, kodi, ushuru wa uagizaji na faida ya muuzaji juu ya bei ya soko la dunia, kwa hiyo bei ya rejareja nchini {country} huwa juu zaidi.",
+  "fc_faq2_a": "Mara nyingi si kwa usahihi kamili. Mnamo 2025, malengo yaliyochapishwa na benki yalikuwa chini ya mahali ambapo dhahabu ilimaliza mwaka kihalisia. Chukulia kila lengo kama mazingira ya benki moja, na uangalie jinsi linavyorekebishwa.",
+  "calc_value": "Thamani inayokadiriwa",
+  "p_5y": "Miaka 5",
+  "since": "Historia tangu {d}",
+  "retail_basis": "Kulingana na vyanzo {n} vya ndani, vilivyokaguliwa {d}.",
+  "unit_label": "Kipimo",
+  "history_note": "Historia imejengwa kutoka bei za kufunga za kila siku.",
+  "today": "leo",
+  "costs_asof": "Data ya tarehe {date}",
+  "cmp_page_title": "Linganisha bei na uwiano katika {country}",
+  "u_ton": "tani ya metriki",
+  "r1m": "Mwezi 1",
+  "zakat_below": "Chini ya nisabu: hakuna zaka inayolipwa kwa kiasi hiki.",
+  "bar_prem": "Ziada juu ya bei ya soko",
+  "per_litre": "kwa lita",
+  "units_to": "Kwa",
+  "est_retail": "Makadirio ya bei ya rejareja ikijumuisha gharama ya utengenezaji",
+  "nav_coins": "Sarafu na vipimo",
+  "nav_calc": "Vikokotoo",
+  "u_rate": "kiwango",
+  "costs_note": "Takwimu hizi hubadilika polepole, husasishwa kila baada ya miezi michache, na huonyeshwa pale tu chanzo kilichochapishwa kipo.",
+  "local_estimate": "Makadirio ya ndani",
+  "zakat_due": "Zaka inayodaiwa (2.5%)",
+  "costs_title": "Gharama za maisha nchini {country}: bei za mafuta, umeme na Big Mac",
+  "u_gram": "gramu",
+  "sample_note": "Data ya mfano",
+  "range52": "Kiwango cha wiki 52",
+  "cat_stock": "Hisa",
+  "cmp_desc": "Linganisha mali yoyote mbili: uwiano kati yake kwa muda, kwa mfano uwiano wa dhahabu na fedha.",
+  "rates_title": "Viwango vya ubadilishaji dhidi ya {cur}",
+  "fc_lo52": "Bei ya chini zaidi ya wiki 52",
+  "u_cwt": "hundredweight",
+  "conv_title": "Kibadilishaji cha sarafu",
+  "source_note": "Chanzo: {s}. Bei ni za kukadiria na zinaweza kucheleweshwa.",
+  "calc_unit": "Kipimo",
+  "a1": "Bei ya {a} nchini {country} leo ni {p} {cur} kwa {u}. Ni bei ya soko la dunia iliyobadilishwa kwa kiwango cha hivi karibuni cha ubadilishaji na inasasishwa kila dakika chache.",
+  "p_1y": "Mwaka 1",
+  "roi_title": "Kikokotoo cha faida",
+  "conv_from": "Kutoka",
+  "contact_email": "Barua pepe yako",
+  "nav_costs": "Gharama",
+  "a3": "Bei za soko za moja kwa moja huburudishwa kila dakika chache. Bei zisizo na mlisho wa moja kwa moja husasishwa kwa mkono na huonyesha muda wa sasisho la mwisho.",
+  "atl": "Ndogo zaidi katika data yetu",
+  "bar_buy": "Nunua kwa muuzaji",
+  "alerts_desc": "Pata arifa bei inapofikia lengo lako, kwenye simu yako au kwa barua pepe.",
+  "contact_send": "Tuma",
+  "cat_energy": "Nishati",
+  "alert_below": "Ishuke chini ya",
+  "fc_bank": "Benki",
+  "privacy": "Sera ya faragha",
+  "dev_err": "Haikuweza kuunda funguo. Angalia barua pepe na ujaribu tena.",
+  "fc_context": "Dhahabu katika muktadha",
+  "about_commodity": "{a} ni bidhaa inayouzwa sokoni. Bei yake hufuata ugavi, mahitaji, hali ya hewa, sarafu na habari. Ukurasa huu unaonyesha bei ya hivi karibuni, mabadiliko katika vipindi tofauti na bei katika sarafu nyingine.",
+  "country": "Nchi",
+  "tail_title": "Bei ya {a} leo | thamani ya moja kwa moja na chati",
+  "r1w": "Wiki 1",
+  "r1d": "Siku 1",
+  "coin_pure": "Dhahabu safi",
+  "used_note": "Vito vilivyotumika kwa kawaida hununuliwa tena chini ya bei mpya. Hizi ni makadirio ya kawaida.",
+  "est_note": "Ni makadirio tu. Maduka hutofautiana kwa kodi, gharama za utengenezaji na faida.",
+  "dev_usage": "Tuma funguo kwenye kichwa cha x-api-key.",
+  "roi_profit": "Faida au hasara",
+  "rall": "Zote",
+  "r1y": "Mwaka 1"
+ },
+ "assets": {
+  "xrp": "XRP",
+  "cardano": "Cardano",
+  "banana": "Ndizi",
+  "rubber": "Mpira asilia",
+  "soybean-meal": "Mashudu ya soya",
+  "corn": "Mahindi",
+  "wheat": "Ngano",
+  "cobalt": "Kobalti",
+  "lean-hogs": "Nguruwe konda",
+  "egx30": "EGX 30",
+  "sensex": "Sensex",
+  "kospi": "KOSPI",
+  "zinc": "Zinki",
+  "nasdaq": "Nasdaq Composite",
+  "urea": "Mbolea ya urea",
+  "tin": "Bati",
+  "asx-200": "ASX 200",
+  "brent-oil": "Mafuta ghafi ya Brent",
+  "hang-seng": "Hang Seng",
+  "iron-ore": "Madini ya chuma",
+  "soybean-oil": "Mafuta ya soya",
+  "nickel": "Nikeli",
+  "lumber": "Mbao",
+  "orange-juice": "Juisi ya machungwa",
+  "tsx": "S&P/TSX Composite",
+  "soybeans": "Soya",
+  "shanghai": "Shanghai Composite",
+  "chicken": "Kuku",
+  "cocoa": "Kakao",
+  "nikkei-225": "Nikkei 225",
+  "gold": "Dhahabu",
+  "plywood": "Mbao ya plywood",
+  "sp500": "S&P 500",
+  "aluminum": "Alumini",
+  "cotton": "Pamba",
+  "coal": "Makaa ya mawe (Newcastle)",
+  "solana": "Solana",
+  "chainlink": "Chainlink",
+  "rapeseed-oil": "Mafuta ya rapa",
+  "euro-stoxx-50": "Euro Stoxx 50",
+  "ethereum": "Ethereum",
+  "steel": "Chuma",
+  "palladium": "Paladiamu",
+  "feeder-cattle": "Ng'ombe wa kunenepesha",
+  "wti-oil": "Mafuta ghafi WTI",
+  "fish-meal": "Unga wa samaki",
+  "sunflower-oil": "Mafuta ya alizeti",
+  "sawnwood": "Mbao zilizokatwa (Malaysia)",
+  "uranium": "Urani",
+  "polkadot": "Polkadot",
+  "lead": "Risasi",
+  "bist-100": "BIST 100",
+  "tea": "Chai",
+  "gasoline": "Petroli",
+  "cac-40": "CAC 40",
+  "coffee": "Kahawa",
+  "platinum": "Platinamu",
+  "milk": "Maziwa (Daraja la III)",
+  "nifty-50": "Nifty 50",
+  "tasi": "Tadawul All Share (TASI)",
+  "phosphate-rock": "Mwamba wa fosfeti",
+  "dogecoin": "Dogecoin",
+  "heating-oil": "Mafuta ya kupasha joto",
+  "live-cattle": "Ng'ombe hai",
+  "beef": "Nyama ya ng'ombe",
+  "dap": "Mbolea ya DAP",
+  "ftse-100": "FTSE 100",
+  "coconut-oil": "Mafuta ya nazi",
+  "oats": "Shayiri",
+  "litecoin": "Litecoin",
+  "bitcoin": "Bitcoin",
+  "bnb": "BNB",
+  "palm-oil": "Mafuta ya mawese",
+  "rice": "Mchele",
+  "copper": "Shaba",
+  "tron": "TRON",
+  "sugar": "Sukari",
+  "potash": "Potashi (kloridi ya potasiamu)",
+  "orange": "Machungwa",
+  "lithium": "Lithiamu",
+  "dow-jones": "Dow Jones",
+  "bovespa": "Bovespa",
+  "natural-gas": "Gesi asilia",
+  "silver": "Fedha",
+  "avalanche": "Avalanche",
+  "dax": "DAX"
+ },
+ "legal": {
+  "cookies": [
+   "Tunatumia hifadhi ya kivinjari inayohitajika tu kukumbuka lugha, nchi na mandhari yako.",
+   "Matangazo, yakiwashwa, yanatolewa na Google AdSense, ambayo inaweza kuweka vidakuzi ili kuonyesha matangazo yanayofaa. Unaweza kuyadhibiti kwenye mipangilio yako ya matangazo ya Google.",
+   "Wageni kutoka maeneo yanayohitaji ridhaa wataulizwa kabla ya vidakuzi vya matangazo kutumika."
+  ],
+  "disclaimer": [
+   "{site} si wakala wa biashara, benki wala mshauri wa kifedha na haitoi ushauri wa uwekezaji.",
+   "Makadirio ya bei ya rejareja ya ndani, premium ya baa na takwimu za kununua tena ni makadirio yaliyojengwa kutoka vyanzo vya umma. Maduka hutofautiana; thibitisha bei kila mara na muuzaji.",
+   "Utendaji wa zamani hauonyeshi matokeo ya baadaye. Kuwekeza kwenye metali, hisa na sarafu za kidijitali kuna hatari, ikiwemo kupoteza pesa zilizowekezwa."
+  ],
+  "contact": [
+   "Maswali, masahihisho au maombi ya ushirikiano: tafadhali tumia anwani ya mawasiliano iliyochapishwa kwenye ukurasa huu tovuti ikishaanza kutumika.",
+   "Ukiona bei isiyo sahihi, tuambie kipengele, nchi na mahali ulipoona thamani sahihi."
+  ],
+  "privacy": [
+   "Hatuombi akaunti wala data binafsi. Tunahifadhi tu chaguo lako la lugha, nchi na mandhari kwenye kivinjari chako.",
+   "Matangazo, yanapowezeshwa, yanatolewa na Google AdSense, ambayo inaweza kutumia vidakuzi kuonyesha matangazo yanayofaa. Unaweza kuyasimamia katika mipangilio yako ya matangazo ya Google.",
+   "Takwimu za ziara zisizo na jina na za jumla zinaweza kukusanywa ili kuboresha tovuti."
+  ],
+  "terms": [
+   "Kwa kutumia {site} unakubali masharti haya. Tovuti hii imetolewa kwa taarifa za jumla.",
+   "Bei, chati na makadirio ni ya kukadiria, yanaweza kucheleweshwa au kuwa si sahihi, na hayapaswi kutumika kama msingi pekee wa biashara au ununuzi.",
+   "Hairuhusiwi kunakili data kwa wingi au kuiuza tena. Kwa ufikiaji wa kiotomatiki, tumia API yetu ya bure na utaje tovuti.",
+   "Tunaweza kubadilisha au kusimamisha sehemu yoyote ya huduma wakati wowote na hatuwajibiki kwa hasara zinazotokana na matumizi yake."
+  ],
+  "about": [
+   "{site} inaonyesha bei za moja kwa moja za dhahabu, fedha, madini mengine, nishati, mazao ya kilimo, hisa, faharasa, kripto na sarafu katika sarafu yako mwenyewe, kwa nchi na lugha nyingi.",
+   "Bei hutoka kwenye mipasho ya data ya soko la umma na husasishwa kila dakika chache. Bei nyingine husasishwa kutoka kurasa za umma au kwa mkono, na huonyesha chanzo chake.",
+   "Makadirio ya bei ya rejareja ya ndani huongeza kodi, gharama za utengenezaji na faida ya kawaida ya wauzaji juu ya bei ya kimataifa, pamoja na vyanzo na tarehe vinavyoonyeshwa. Ni makadirio, si nukuu rasmi.",
+   "Pia tunatoa vikokotoo vya thamani ya dhahabu, zaka, faida na vipimo, kibadilishaji cha sarafu na tahadhari za bei."
+  ],
+  "developers": [
+   "API yetu ya bei ni bure kwa miradi midogo. Unda funguo hapa chini na uituma kwenye kichwa cha x-api-key.",
+   "Viungo: /v1/overview kwa bei na utendaji wote, /v1/chart/SYMBOL?days=365 kwa historia, /v1/rates kwa viwango vya ubadilishaji.",
+   "Funguo za bure zinaruhusu maombi 1,000 kwa siku. Majibu huhifadhiwa kwa dakika moja, tafadhali usitume maombi kwa kasi zaidi ya hiyo.",
+   "Tafadhali taja tovuti yetu unapoonyesha bei zetu."
+  ]
+ },
+ "kw": {
+  "zakat": "zaka",
+  "chart": "chati",
+  "price": "bei",
+  "per_gram": "kwa gramu",
+  "ounce": "wakia",
+  "rate": "kiwango",
+  "live": "moja kwa moja",
+  "karat": "karati",
+  "used": "zilizotumika",
+  "bar": "baa",
+  "convert": "kubadilisha",
+  "calculator": "kikokotoo",
+  "today": "leo"
  }
 }
