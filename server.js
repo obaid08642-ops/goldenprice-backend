@@ -98,6 +98,15 @@ function loadCache() {
   }
 }
 let saveTimer = null;
+function writeCacheNow() {
+  try {
+    const tmp = CACHE_FILE + ".tmp";
+    fs.writeFileSync(tmp, JSON.stringify(cache, null, 2));
+    fs.renameSync(tmp, CACHE_FILE);
+  } catch (e) {
+    console.error("saveCache error", e.message || e);
+  }
+}
 function saveCache() {
   // Debounced + atomic: price updates arrive in bursts of hundreds; writing the
   // whole cache synchronously on every update blocks the event loop, and a crash
@@ -105,15 +114,23 @@ function saveCache() {
   if (saveTimer) return;
   saveTimer = setTimeout(() => {
     saveTimer = null;
-    try {
-      const tmp = CACHE_FILE + ".tmp";
-      fs.writeFileSync(tmp, JSON.stringify(cache, null, 2));
-      fs.renameSync(tmp, CACHE_FILE);
-    } catch (e) {
-      console.error("saveCache error", e.message || e);
-    }
+    writeCacheNow();
   }, 3000);
   if (saveTimer.unref) saveTimer.unref();
+}
+// Flush a pending debounced save before exiting: without this, a restart
+// inside the 3s window silently loses the newest cached prices (the timer is
+// unref'd, so it never fires on shutdown). Registered once; no other signal
+// handlers exist in this process.
+for (const sig of ["SIGTERM", "SIGINT"]) {
+  process.on(sig, () => {
+    if (saveTimer) {
+      clearTimeout(saveTimer);
+      saveTimer = null;
+      writeCacheNow();
+    }
+    process.exit(0);
+  });
 }
 loadCache();
 
