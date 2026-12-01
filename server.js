@@ -32,7 +32,7 @@ import { getNews } from "./news.js";
 import { fetchIndustrial, fetchFred, FRED } from "./sources.js";
 import { loadMonthly } from "./monthly.js";
 import { sql as dbSql } from "./db.js";
-import { dbEnabled, initDb, recordPrice, pruneTicks, dailyHistory, recentTicks, listSymbols, bulkDaily, overviewStats, saveContact, createKey, keyActive, addAlert, activeAlerts, markAlertFired, cancelAlert } from "./db.js";
+import { dbEnabled, initDb, recordPrice, pruneTicks, dailyHistory, recentTicks, listSymbols, bulkDaily, overviewStats, saveContact, createKey, keyActive, addAlert, activeAlerts, markAlertFired, cancelAlert, recordHit, hitsStats, apiStats } from "./db.js";
 
 // ---------- paths ----------
 const __filename = fileURLToPath(import.meta.url);
@@ -1320,6 +1320,75 @@ function statusReport() {
 app.get("/api/admin/status", (req, res) => {
   if (!okAdmin(req)) return res.status(401).json({ error: "unauthorized" });
   res.json({ db: dbEnabled, emailAlerts: !!(RESEND_API_KEY && ALERT_EMAIL), items: statusReport() });
+});
+
+// ---- Admin reports: data freshness + first-party visit stats ----
+// Freshness of the repo datasets the static site is built from (retail verifiedAt,
+// staples item dates, city files). The Render service runs from the repo root, so
+// web/src/data is readable here; if it is ever absent, available:false is reported.
+const DATA_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), "web", "src", "data");
+function datasetFreshness() {
+  const out = { available: true };
+  const now = Date.now();
+  try {
+    const rdir = path.join(DATA_DIR, "retail"); const rows = [];
+    for (const f of fs.readdirSync(rdir)) {
+      if (!f.endsWith(".json")) continue;
+      try { const j = JSON.parse(fs.readFileSync(path.join(rdir, f), "utf-8")); if (j.verifiedAt) rows.push({ cc: f.slice(0, 2), date: j.verifiedAt, ageDays: Math.floor((now - Date.parse(j.verifiedAt)) / 864e5) }); } catch {}
+    }
+    rows.sort((a, b) => b.ageDays - a.ageDays);
+    out.retail = { countries: rows.length, fresh30: rows.filter((r) => r.ageDays <= 30).length, oldest: rows.slice(0, 15) };
+    const sdir = path.join(DATA_DIR, "staples"); const srows = [];
+    for (const f of fs.readdirSync(sdir)) {
+      if (!f.endsWith(".json")) continue;
+      try { const j = JSON.parse(fs.readFileSync(path.join(sdir, f), "utf-8")); const ds = Object.values(j.items || {}).map((i) => i.date).filter(Boolean).sort(); if (ds.length) srows.push({ cc: f.slice(0, 2), oldestItem: ds[0], newestItem: ds[ds.length - 1] }); } catch {}
+    }
+    out.staples = { countries: srows.length, rows: srows };
+    out.cities = [];
+    const cdir = path.join(DATA_DIR, "cities");
+    for (const f of fs.readdirSync(cdir)) {
+      if (!f.endsWith(".json")) continue;
+      try {
+        const j = JSON.parse(fs.readFileSync(path.join(cdir, f), "utf-8"));
+        let n = 0, d = ""; for (const c of Object.values(j.cities || {})) for (const it of Object.values(c.items || {})) { n++; if (!d && it.date) d = it.date; }
+        out.cities.push({ cc: f.slice(0, 2), date: d, cities: Object.keys(j.cities || {}).length, figures: n });
+      } catch {}
+    }
+  } catch { out.available = false; }
+  return out;
+}
+app.get("/api/admin/health", (req, res) => {
+  if (!okAdmin(req)) return res.status(401).json({ error: "unauthorized" });
+  const items = statusReport();
+  res.json({
+    server: { uptimeMin: Math.round(process.uptime() / 60), db: dbEnabled, time: new Date().toISOString() },
+    prices: { ok: items.filter((i) => i.state === "ok").length, stale: items.filter((i) => i.state === "stale").length, missing: items.filter((i) => i.state === "missing").length, attention: items.filter((i) => i.state !== "ok") },
+    datasets: datasetFreshness(),
+  });
+});
+app.get("/api/admin/stats", async (req, res) => {
+  if (!okAdmin(req)) return res.status(401).json({ error: "unauthorized" });
+  try { res.json({ ...(await hitsStats(30)), api: await apiStats(30) }); } catch (e) { res.status(500).json({ error: e.message || "stats failed" }); }
+});
+// Page-view beacon from the static site (sendBeacon). Stores path + referrer host +
+// Cloudflare country only — no IPs, no cookies, no user agents.
+app.post("/api/hit", (req, res) => {
+  res.status(204).end();
+  try {
+    const ua = String(req.headers["user-agent"] || "");
+    if (/bot|crawler|spider|preview|headless/i.test(ua)) return;
+    if (limited(clientIp(req), "hit", 120, 60000)) return;
+    const b = req.body || {};
+    const pth = typeof b.p === "string" && b.p.startsWith("/") ? b.p.split("?")[0].slice(0, 200) : null;
+    if (!pth) return;
+    let ref = "";
+    try { ref = new URL(String(b.r || "")).hostname.slice(0, 100); } catch {}
+    const cc = String(req.headers["cf-ipcountry"] || "").slice(0, 2).toUpperCase();
+    const device = /ipad|tablet/i.test(ua) ? "tablet" : /mobi|android|iphone/i.test(ua) ? "mobile" : "desktop";
+    const seg = pth.split("/")[1] || "";
+    const lang = /^[a-z]{2,3}$/.test(seg) ? seg : "";
+    recordHit(pth, ref, cc, device, lang).catch(() => {});
+  } catch {}
 });
 
 // Email alert (optional): set RESEND_API_KEY + ALERT_EMAIL. Sent when something is missing/stale, at most once per day per set.
