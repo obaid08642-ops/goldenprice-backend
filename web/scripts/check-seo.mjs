@@ -13,12 +13,10 @@ for (const [label, needle] of [
   ["og:image", 'property="og:image"'], ["twitter card", 'name="twitter:card"'],
   ["JSON-LD hook", "application/ld+json"], ["html lang", "lang={bcpOf(lang)}"],
   ["html dir", "dir={dirOf(lang)}"],
-  ["google verification placeholder", "google-site-verification"],
-  ["bing verification placeholder", "msvalidate.01"],
-  ["yandex verification placeholder", "yandex-verification"],
-  ["baidu verification placeholder", "baidu-site-verification"],
-  ["naver verification placeholder", "naver-site-verification"],
+  ["bing verification (real code)", "msvalidate.01"],
+  ["yandex verification (real code)", "yandex-verification"],
 ]) if (!base.includes(needle)) fail(`Base.astro missing ${label}`);
+if (base.includes("PLACEHOLDER")) fail("Base.astro still carries a PLACEHOLDER verification meta (owner rule: real codes or none)");
 
 const asset = read("src/components/AssetPage.astro");
 for (const [label, needle] of [
