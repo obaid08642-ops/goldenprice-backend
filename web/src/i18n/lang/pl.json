@@ -14,7 +14,7 @@
     "u_gallon": "galon",
     "u_bushel": "buszel",
     "u_lb": "funt",
-    "u_cwt": "cetnar",
+    "u_cwt": "hundredweight",
     "u_coin": "moneta",
     "u_point": "punktów",
     "global_vs_local": "Cena światowa a lokalna",
@@ -82,7 +82,7 @@
     "bars_title": "{a}: sztabki i monety, cena kupna i sprzedaży w {cur}",
     "bar_size": "Waga",
     "bar_buy": "Kup u dealera",
-    "bar_sell": "Sprzedaj z powrotem",
+    "bar_sell": "Sprzedaj dealerowi",
     "bar_prem": "Premia ponad cenę spot",
     "bars_note": "Typowe ceny dealerskie oparte na cenie światowej i zwykłej premii. Rzeczywiste ceny różnią się w zależności od sklepu i dnia.",
     "used_title": "Używane i złom {a}: cena skupu za gram w {cur}",
@@ -220,7 +220,7 @@
     "coin_fine": "Próba",
     "coin_pure": "Czyste złoto",
     "coin_value": "Wartość złota",
-    "coins_note": "Wyłącznie zawartość złota, według bieżącej ceny spot. Ceny dealerów zawierają marże, koszty wytwarzania i podatki, dlatego są wyższe."
+    "coins_note": "Wyłącznie zawartość złota, według bieżącej ceny spot. Ceny dealerów zawierają marże, koszty wykonania i podatki, dlatego są wyższe."
   },
   "assets": {
     "gold": "Złoto",
@@ -288,8 +288,8 @@
     "orange-juice": "Sok pomarańczowy",
     "live-cattle": "Żywiec wołowy",
     "feeder-cattle": "Młode bydło tuczne",
-    "lean-hogs": "Żywiec wieprzowy",
-    "milk": "Mleko (Class III)",
+    "lean-hogs": "Chuda wieprzowina",
+    "milk": "Mleko (klasa III)",
     "lumber": "Tarcica",
     "coal": "Węgiel (Newcastle)",
     "tea": "Herbata",
@@ -621,7 +621,7 @@
       "about": "Kontrakty terminowe na benzynę odzwierciedlają hurtowe ceny benzyny w dolarach amerykańskich za galon.",
       "drivers": [
         "Cena ropy naftowej",
-        "Produkcja rafinerii i sezon jazdy",
+        "Produkcja rafinerii i letni sezon podróży samochodowych",
         "Zapasy i przepisy"
       ],
       "uses": [
@@ -641,7 +641,7 @@
       ]
     },
     "wheat": {
-      "about": "Pszenica to jedno z najważniejszych zbóż na świecie. Cena podawana jest za bushel na giełdzie w Chicago.",
+      "about": "Pszenica to jedno z najważniejszych zbóż na świecie. Cena podawana jest za buszel na giełdzie w Chicago.",
       "drivers": [
         "Pogoda w głównych regionach uprawy",
         "Eksport z Rosji, Ukrainy, USA i UE",
@@ -653,7 +653,7 @@
       ]
     },
     "corn": {
-      "about": "Kukurydza to ważne zboże paszowe i spożywcze, a także źródło etanolu. Cena podawana jest za bushel na giełdzie w Chicago.",
+      "about": "Kukurydza to ważne zboże paszowe i spożywcze, a także źródło etanolu. Cena podawana jest za buszel na giełdzie w Chicago.",
       "drivers": [
         "Zbiory w USA i Brazylii",
         "Popyt na etanol i pasze",
@@ -666,7 +666,7 @@
       ]
     },
     "soybeans": {
-      "about": "Soja jest przetwarzana na olej i śrutę. Cena podawana jest za bushel na giełdzie w Chicago.",
+      "about": "Soja jest przetwarzana na olej i śrutę. Cena podawana jest za buszel na giełdzie w Chicago.",
       "drivers": [
         "Zbiory w USA, Brazylii i Argentynie",
         "Popyt importowy z Chin",
