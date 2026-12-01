@@ -14,7 +14,7 @@
   "u_gallon": "galon",
   "u_bushel": "bušel",
   "u_lb": "funta",
-  "u_cwt": "cental",
+  "u_cwt": "100 funti (cwt)",
   "u_coin": "novčić",
   "u_point": "poena",
   "global_vs_local": "Svetska naspram lokalne cene",
@@ -85,7 +85,7 @@
   "bar_sell": "Otkup nazad",
   "bar_prem": "Premija iznad spot cene",
   "bars_note": "Uobičajene cene trgovaca zasnovane na svetskoj ceni uvećanoj za uobičajenu premiju. Stvarne cene variraju od prodavnice do prodavnice i od dana do dana.",
-  "used_title": "Polovno zlato i otpad {a}: otkupna cena po gramu u {cur}",
+  "used_title": "Polovno i otpadno {a}: otkupna cena po gramu u {cur}",
   "used_note": "Polovni nakit se obično otkupljuje ispod cene novog. Reč je o tipičnim procenama.",
   "used_col": "Otkup po gramu",
   "rates_title": "Kursevi u odnosu na {cur}",
@@ -111,11 +111,11 @@
   "zakat_gold_g": "Vaše zlato u gramima (ekvivalent 24K)",
   "zakat_silver_g": "Vaše srebro u gramima",
   "zakat_due": "Zekat za plaćanje (2,5%)",
-  "zakat_note": "Zekat se duguje na imovinu koja je godinu lunarnih meseci ostala iznad nisaba. Ovo je orijentacija, za vaš slučaj pitajte učenjaka.",
+  "zakat_note": "Zekat se duguje na imovinu držanu jednu lunarnu godinu iznad nisaba. Ovo je orijentacija, za vaš slučaj pitajte učenjaka.",
   "zakat_below": "Ispod nisaba: za ovaj iznos nema zekata za plaćanje.",
   "related_title": "Popularne pretrage",
   "retail_basis": "Zasnovano na {n} lokalnih izvora, provereno {d}.",
-  "u_share": "udeo",
+  "u_share": "akcija",
   "u_rate": "kurs",
   "u_mbf": "1.000 bord-stopa",
   "cat_stock": "Akcije",
@@ -211,7 +211,7 @@
   "costs_asof": "Podaci od {date}",
   "costs_source": "Izvor: {src}",
   "costs_note": "Ove vrednosti se sporo menjaju, osvežavaju se na svakih nekoliko meseci i prikazuju se samo tamo gde postoji objavljen izvor.",
-  "u_sheet": "list",
+  "u_sheet": "ploča",
   "u_m3": "kubni metar",
   "nav_coins": "Novčići i jedinice",
   "coins_title": "Zlatnici i jedinice u {country}: vrednost sadržaja zlata",
@@ -343,7 +343,7 @@
   "cobalt": "Kobalt",
   "lithium": "Litijum",
   "uranium": "Uranijum",
-  "iron-ore": "Gvožđe ruda",
+  "iron-ore": "Gvozdena ruda",
   "steel": "Čelik",
   "wti-oil": "WTI sirova nafta",
   "brent-oil": "Brent sirova nafta",
@@ -395,7 +395,7 @@
   "orange-juice": "Pomorandžin sok",
   "live-cattle": "Živa goveda",
   "feeder-cattle": "Goveda za tov",
-  "lean-hogs": "Svinje (mesnate)",
+  "lean-hogs": "Mršave svinje",
   "milk": "Mleko (klasa III)",
   "lumber": "Građa",
   "coal": "Ugalj (Njukasl)",
@@ -407,7 +407,7 @@
   "rubber": "Prirodna guma",
   "urea": "Ureja đubrivo",
   "dap": "DAP đubrivo",
-  "potash": "Kalijum (kalijum-hlorid)",
+  "potash": "Potaša (kalijum-hlorid)",
   "phosphate-rock": "Fosfatna stena",
   "beef": "Govedina",
   "chicken": "Piletina",
@@ -616,7 +616,7 @@
    ]
   },
   "lithium": {
-   "about": "Litijum karbonat je glavna sirovina za punjive baterije. Prikazana cena odnosi se na karbonat klase za baterije u Kini, preračunat u američke dolare po metričkoj toni.",
+   "about": "Litijum karbonat je glavna sirovina za punjive baterije. Prikazana cena odnosi se na karbonat baterijskog kvaliteta u Kini, preračunat u američke dolare po metričkoj toni.",
    "drivers": [
     "Prodaja električnih vozila",
     "Nova ponuda rudnika i rafinerija",
@@ -631,7 +631,7 @@
   "uranium": {
    "about": "Uranijum je gorivo nuklearnih elektrana. Cena mu se izražava u američkim dolarima po funti U3O8.",
    "drivers": [
-    "Ponovno puštanje nuklearnih elektrana u rad i nove elektrane",
+    "Ponovno pokretanje nuklearnih elektrana i novi reaktori",
     "Proizvodnja rudnika, uglavnom iz Kazahstana i Kanade",
     "Državno skladištenje i sankcije"
    ],
@@ -664,7 +664,7 @@
    ]
   },
   "steel-hrc": {
-   "about": "Vrući valjani čelični svitak je ravan čelični proizvod koji se koristi u proizvodnji. Prikazana cena odnosi se na isporuku na američkom Srednjem zapadu, po metričkoj toni.",
+   "about": "Toplovaljani čelični kotur je ravan čelični proizvod koji se koristi u proizvodnji. Prikazana cena odnosi se na isporuku na američkom Srednjem zapadu, po metričkoj toni.",
    "drivers": [
     "Tražnja iz američke automobilske industrije i građevinarstva",
     "Uvozne carine i konkurencija",
@@ -728,7 +728,7 @@
    "about": "Terminski ugovori za benzin prate veleprodajne cene benzina, izražene u američkim dolarima po galonu.",
    "drivers": [
     "Cena sirove nafte",
-    "Proizvodnja rafinerija i sezona vožnje",
+    "Proizvodnja rafinerija i letnja sezona putovanja",
     "Zalihe i propisi"
    ],
    "uses": [
@@ -776,7 +776,7 @@
    "about": "Soja se prerađuje u ulje i sačmu. Cena se izražava po bušelu na čikaškoj berzi.",
    "drivers": [
     "Žetve u SAD, Brazilu i Argentini",
-    "Tražnja uvoza iz Kine",
+    "Kineska tražnja za uvozom",
     "Politika biogoriva"
    ],
    "uses": [
@@ -786,7 +786,7 @@
    ]
   },
   "rice": {
-   "about": "Neizlušteni pirinač je osnovna hrana za milijarde ljudi. Cena se izražava po centalu na čikaškoj berzi.",
+   "about": "Neizlušteni pirinač je osnovna hrana za milijarde ljudi. Cena se izražava po 100 funti (cwt) na čikaškoj berzi.",
    "drivers": [
     "Monsun i uslovi žetve u Aziji",
     "Pravila izvoza Indije, Tajlanda i Vijetnama",
@@ -851,7 +851,7 @@
    ]
   },
   "ethereum": {
-   "about": "Etereum je blokčejn za pametne ugovore i aplikacije, a njegov novčić, ether, druga je po veličini kriptovaluta.",
+   "about": "Etereum je blokčejn za pametne ugovore i aplikacije, a njegov novčić, eter, druga je po veličini kriptovaluta.",
    "drivers": [
     "Korišćenje aplikacija na Etereumu",
     "Nadogradnje mreže i naknade",
@@ -899,9 +899,9 @@
    ]
   },
   "tron": {
-   "about": "TRON je blokčejn koji se mnogo koristi za prenos stablkoinova, a TRX je njegov novčić.",
+   "about": "TRON je blokčejn koji se mnogo koristi za prenos stejblkoinova, a TRX je njegov novčić.",
    "drivers": [
-    "Aktivnost prenosa stablkoinova",
+    "Aktivnost prenosa stejblkoinova",
     "Mrežne naknade",
     "Raspoloženje tržišta"
    ]
