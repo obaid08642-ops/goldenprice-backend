@@ -56,14 +56,20 @@ const SLX_PAIR_ADDRESS = (process.env.SLX_PAIR_ADDRESS || "0x7c755e961a8d415c407
 // ---------- app ----------
 const app = express();
 app.use(express.json({ limit: "256kb", verify: (req, _res, buf) => { if (String(req.url).startsWith("/api/billing/")) req.rawBody = buf; } }));
-// Baseline security headers for a JSON API + the static admin page.
-app.use((_req, res, next) => {
-  res.set({
-    "X-Content-Type-Options": "nosniff",
-    "X-Frame-Options": "DENY",
-    "Referrer-Policy": "no-referrer",
-    "Cross-Origin-Resource-Policy": "same-site",
-  });
+// Baseline security headers, scoped: the documented embed surfaces must stay
+// loadable from third-party sites — /widget.js is included via <script src> and
+// /embed/:symbol is iframed — so the framing/cross-origin restrictions apply to
+// the API and the admin page only, never to /widget.js or /embed/*.
+app.use((req, res, next) => {
+  res.set("X-Content-Type-Options", "nosniff");
+  const pth = req.path || "";
+  if (pth.startsWith("/api/") || pth === "/admin.html") {
+    res.set({
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Cross-Origin-Resource-Policy": "same-site",
+    });
+  }
   next();
 });
 app.use(express.urlencoded({ extended: true }));
