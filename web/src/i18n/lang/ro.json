@@ -1,445 +1,556 @@
 {
  "ui": {
-  "today": "azi",
-  "updated": "Actualizat {t}",
-  "delayed": "Întârziat",
-  "per": "pe {u}",
-  "u_gram": "gram",
-  "u_ounce": "uncie",
-  "u_kilo": "kilogram",
-  "u_tola": "tola",
-  "u_ton": "tonă metrică",
-  "u_barrel": "baril",
-  "u_mmbtu": "MMBtu",
-  "u_gallon": "galon",
-  "u_bushel": "bushel",
-  "u_lb": "livră",
-  "u_cwt": "chintal",
-  "u_coin": "monedă",
-  "u_point": "puncte",
-  "global_vs_local": "Preț global vs. local",
-  "global_price": "Preț global",
-  "local_estimate": "Estimare locală",
-  "est_retail": "Preț estimat de vânzare cu amănuntul, inclusiv manopera",
-  "est_note": "Doar o estimare. Magazinele diferă la taxe, manoperă și marje.",
-  "karat_title": "{a} după carate",
-  "karat": "Carate",
-  "purity": "Puritate",
-  "price": "Preț",
-  "currencies_title": "Prețul {a} în alte monede",
-  "col_ounce": "Pe uncie",
-  "col_gram": "Pe gram",
-  "col_24h": "24h",
-  "col_7d": "7 zile",
-  "markets_title": "Metale, energie, agricultură și cripto",
-  "markets_sub": "Prețuri live în {cur}",
-  "list_title": "Prețurile metalelor, energiei, mărfurilor și criptomonedelor în {country}",
-  "list_desc": "Prețuri live pentru aur, argint, platină, cupru, petrol, gaze, grâu, cafea, indici bursieri, Bitcoin și altele, în {cur}.",
-  "alerts_title": "Alerte de preț",
-  "alerts_desc": "Primești o notificare când prețul ajunge la ținta ta, pe telefon sau pe e-mail.",
-  "alerts_cta": "Creează alertă",
-  "search_ph": "Caută, ex. preț {a} în {country}…",
-  "search_btn": "Caută",
-  "r1d": "1Z",
-  "r1w": "1S",
-  "r1m": "1L",
-  "r1y": "1A",
-  "r5y": "5A",
-  "rall": "Tot",
-  "geo_ask": "Afișăm prețurile din {country} în {cur}?",
-  "geo_yes": "Da, schimbă",
-  "geo_no": "Nu, mulțumesc",
-  "footer_note": "Prețurile sunt orientative și pot fi întârziate. Nu reprezintă consultanță de investiții.",
-  "about": "Despre",
-  "privacy": "Politica de confidențialitate",
-  "contact": "Contact",
-  "theme": "Temă",
-  "language": "Limbă",
-  "country": "Țară",
-  "faq_title": "Întrebări frecvente",
-  "q1": "Care este prețul {a} în {country} azi?",
-  "a1": "Prețul {a} în {country} azi este de {p} {cur} pe {u}. Este prețul spot global convertit la cursul de schimb cel mai recent și actualizat la câteva minute.",
-  "q2": "De ce prețul local este diferit de cel global?",
-  "a2": "Magazinele adaugă la prețul spot global manopera, taxele, taxele de import și marja dealerului, așa că prețul de vânzare în {country} este de obicei mai mare.",
-  "q3": "Cât de des se actualizează prețul?",
-  "a3": "Prețurile live de piață se actualizează la câteva minute. Prețurile fără flux live se actualizează manual și arată ora ultimei actualizări.",
-  "title": "Prețul {a} în {country} azi | pe {u} în {cur}",
-  "desc": "Prețul live al {a} în {country} în {cur}: pe gram, uncie și kilogram, grafic de preț și preț global vs. local. Actualizat la câteva minute.",
-  "title_idx": "Indicele {a} azi | valoare live și grafic",
-  "desc_idx": "Valoarea live a indicelui {a}, variația zilnică și graficul prețului. Actualizat la câteva minute.",
-  "history_note": "Istoricul se construiește din cursurile de închidere zilnice.",
-  "unit_label": "Unitate",
-  "sample_note": "Date de exemplu",
-  "nav_all": "Piețe",
-  "nav_rates": "Valute",
-  "nav_calc": "Calculatoare",
-  "cat_precious": "Metale prețioase",
-  "cat_industrial": "Metale industriale",
-  "cat_energy": "Energie",
-  "cat_agri": "Agricultură",
-  "cat_index": "Indici bursieri",
-  "cat_crypto": "Cripto",
-  "bars_title": "Lingouri și monede {a}: preț de cumpărare și vânzare în {cur}",
-  "bar_size": "Greutate",
-  "bar_buy": "Cumpărare de la dealer",
-  "bar_sell": "Vânzare înapoi",
-  "bar_prem": "Primă față de spot",
-  "bars_note": "Prețuri tipice ale dealerilor, bazate pe prețul global plus prima obișnuită. Prețurile reale variază în funcție de magazin și zi.",
-  "used_title": "{a} second hand și resturi: preț de răscumpărare pe gram în {cur}",
-  "used_note": "Bijuteriile second hand sunt de obicei răscumpărate sub prețul noii. Sunt estimări orientative.",
-  "used_col": "Răscumpărare pe gram",
-  "rates_title": "Cursuri de schimb față de {cur}",
-  "rates_sub": "Cursuri medii de piață, actualizate din oră în oră",
-  "rates_desc": "Cursuri de schimb live ale principalelor monede ale lumii față de {cur}, plus un convertor valutar.",
-  "rates_page_title": "Cursuri de schimb valutar și convertor în {country}",
-  "conv_title": "Convertor valutar",
-  "conv_amount": "Sumă",
-  "conv_from": "De la",
-  "conv_to": "La",
-  "conv_result": "{amount} {from} = {value} {to}",
-  "calc_page_title": "Calculator aur și zakat în {country}",
-  "calc_page_desc": "Calculează valoarea aurului tău după greutate și carate în {cur} și verifică zakatul pe aur și argint cu prețurile de azi.",
-  "calc_title": "Calculator valoare aur",
-  "calc_weight": "Greutate",
-  "calc_unit": "Unitate",
-  "calc_karat": "Carate",
-  "calc_value": "Valoare estimată",
-  "calc_note": "Bazat pe prețul global. Magazinele plătesc mai puțin decât atât pentru aurul second hand.",
-  "zakat_title": "Zakat pe aur și argint",
-  "zakat_nisab_gold": "Nisab aur (85 de grame)",
-  "zakat_nisab_silver": "Nisab argint (595 de grame)",
-  "zakat_gold_g": "Aurul tău, în grame (echivalent 24K)",
-  "zakat_silver_g": "Argintul tău, în grame",
-  "zakat_due": "Zakat datorat (2.5%)",
-  "zakat_note": "Zakatul se datorează pentru averea deținută un an lunar peste nisab. Este un ghid; consultă un savant pentru cazul tău.",
-  "zakat_below": "Sub nisab: nu se datorează zakat pentru această sumă.",
-  "related_title": "Căutări populare",
-  "retail_basis": "Pe baza a {n} surse locale, verificat {d}.",
-  "u_share": "acțiune",
-  "u_rate": "curs",
-  "u_mbf": "1.000 board feet",
-  "cat_stock": "Acțiuni",
   "cat_forex": "Perechi valutare",
-  "cat_construction": "Materiale de construcții",
-  "perf_title": "Performanță",
-  "p_7d": "1 săptămână",
-  "p_30d": "1 lună",
-  "p_90d": "3 luni",
-  "p_ytd": "De la începutul anului",
-  "p_1y": "1 an",
-  "p_5y": "5 ani",
-  "range52": "Interval pe 52 de săptămâni",
-  "ath": "Maximul din datele noastre",
-  "atl": "Minimul din datele noastre",
-  "since": "Istoric din {d}",
-  "about_title": "Despre {a}",
-  "drivers_title": "Ce influențează prețul",
-  "uses_title": "La ce este folosit",
-  "source_note": "Sursa: {s}. Prețurile sunt orientative și pot fi întârziate.",
-  "about_stock": "Acțiunile {a} sunt cotate în {c}. Pagina arată ultimul preț întârziat, variația de azi și pe perioade mai lungi, precum și același preț convertit în alte monede.",
-  "about_forex": "{a} arată cât din a doua monedă se poate cumpăra cu o unitate din prima. Cursurile se mișcă odată cu dobânzile, inflația, comerțul și știrile economice din ambele țări.",
-  "about_crypto": "{a} este o criptomonedă. Prețul ei se formează prin tranzacționare pe platforme de schimb, non-stop, și se poate schimba rapid. Pagina arată prețul în timp real, variația pe perioade diferite și prețul în alte monede.",
-  "about_commodity": "{a} este o marfă tranzacționată pe piețe. Prețul ei urmărește oferta, cererea, vremea, monedele și știrile. Pagina arată ultimul preț, variația pe perioade diferite și prețul în alte monede.",
-  "about_index": "{a} măsoară evoluția unui coș de acțiuni. Valoarea se exprimă în puncte și se mișcă odată cu prețurile acțiunilor companiilor care îl compun.",
-  "tail_list_title": "Acțiuni, criptomonede, perechi valutare și alte mărfuri",
-  "tail_list_desc": "Prețuri în timp real pentru acțiuni globale, alte criptomonede, perechi valutare și mărfuri suplimentare, cu grafice și performanță.",
-  "tail_title": "Prețul {a} astăzi | valoare și grafic în timp real",
-  "tail_desc": "Prețul {a} în timp real, cu grafic și performanță pe 1 săptămână, 1 lună, 1 an și altele. Actualizat la câteva minute.",
-  "nav_dev": "Dezvoltatori",
-  "nav_compare": "Compară",
-  "terms": "Termeni de utilizare",
+  "zakat_due": "Zakat datorat (2,5%)",
   "disclaimer": "Declinare de responsabilitate",
-  "cookies": "Politica privind cookie-urile",
-  "developers": "API pentru dezvoltatori",
-  "alert_title": "Primește o alertă de preț",
-  "alert_email": "Adresa ta de e-mail",
-  "alert_target": "Preț țintă ({cur})",
-  "alert_above": "Urcă peste",
-  "alert_below": "Scade sub",
-  "alert_submit": "Creează alerta",
-  "alert_ok": "Alertă salvată. Îți vom trimite un e-mail o singură dată, când prețul atinge ținta ta.",
-  "alert_err": "Alerta nu a putut fi salvată. Verifică e-mailul și prețul, apoi încearcă din nou.",
-  "alert_privacy": "Folosim adresa ta de e-mail doar pentru a trimite această alertă.",
-  "contact_title": "Trimite-ne un mesaj",
-  "contact_name": "Numele tău",
-  "contact_email": "Adresa ta de e-mail",
-  "contact_msg": "Mesaj",
-  "contact_send": "Trimite",
-  "contact_ok": "Mulțumim. Mesajul tău a fost trimis.",
-  "contact_err": "Mesajul nu a putut fi trimis. Te rugăm să încerci din nou mai târziu.",
-  "dev_title": "API gratuit pentru prețuri",
-  "dev_desc": "Folosește prețurile noastre în propria aplicație sau pe propriul site. Cheile gratuite sunt limitate la 1.000 de cereri pe zi. Te rugăm să menționezi site-ul.",
-  "dev_endpoints": "Endpoint-uri",
-  "dev_request": "Obține o cheie API gratuită",
-  "dev_email": "Adresa ta de e-mail",
-  "dev_purpose": "Ce vei construi?",
-  "dev_get": "Obține cheia",
-  "dev_key": "Cheia ta API (salvează-o acum, se afișează o singură dată)",
-  "dev_err": "Cheia nu a putut fi creată. Verifică e-mailul și încearcă din nou.",
-  "dev_usage": "Trimite cheia în antetul x-api-key.",
-  "cmp_title": "Compară două active",
+  "calc_weight": "Greutate",
   "cmp_a": "Primul activ",
-  "cmp_b": "Al doilea activ",
-  "cmp_ratio": "Raport (primul împărțit la al doilea)",
-  "cmp_now": "Acum",
-  "cmp_desc": "Compară oricare două active: raportul dintre ele în timp, de exemplu raportul aur/argint.",
-  "cmp_page_title": "Compară prețuri și rapoarte în {country}",
-  "roi_title": "Calculator de profit",
-  "roi_buy": "Preț de cumpărare",
-  "roi_amount": "Cantitate",
-  "roi_now": "Preț actual",
-  "roi_profit": "Profit sau pierdere",
-  "roi_pct": "Randament",
-  "units_title": "Convertor de unități",
-  "units_value": "Valoare",
-  "units_from": "De la",
-  "units_to": "La",
-  "calc_tools_desc": "Calculatoare pentru valoarea aurului, zakat, profit și unități.",
-  "nav_costs": "Costuri",
+  "updated": "Actualizat {t}",
+  "fc_note": "O prognoză este estimarea celui care o publică, conform ipotezelor declarate de acesta, nu o promisiune. Băncile revizuiesc aceste ținte pe parcursul anului, iar revizuirile fac parte din imagine.",
+  "u_bushel": "bushel",
+  "a3": "Prețurile live de piață se actualizează la câteva minute. Prețurile fără flux live se actualizează manual și arată ora ultimei actualizări.",
+  "dev_key": "Cheia ta API (salvează-o acum, se afișează o singură dată)",
+  "delayed": "Întârziat",
+  "rates_desc": "Cursuri de schimb live ale principalelor monede ale lumii față de {cur}, plus un convertor valutar.",
+  "zakat_gold_g": "Aurul tău, în grame (echivalent 24K)",
+  "alerts_desc": "Primești o notificare când prețul ajunge la ținta ta, pe telefon sau pe e-mail.",
+  "geo_ask": "Afișăm prețurile din {country} în {cur}?",
+  "calc_unit": "Unitate",
+  "u_lb": "livră",
+  "alert_target": "Preț țintă ({cur})",
+  "fc_hi52": "Maxim pe 52 de săptămâni",
+  "about_index": "{a} măsoară evoluția unui coș de acțiuni. Valoarea se exprimă în puncte și se mișcă odată cu prețurile acțiunilor companiilor care îl compun.",
+  "rates_sub": "Cursuri medii de piață, actualizate din oră în oră",
+  "fc_horizon": "Orizont",
+  "nav_rates": "Valute",
+  "used_title": "{a} second hand și resturi: preț de răscumpărare pe gram în {cur}",
+  "p_1y": "1 an",
+  "about_stock": "Acțiunile {a} sunt cotate în {c}. Pagina arată ultimul preț întârziat, variația de azi și pe perioade mai lungi, precum și același preț convertit în alte monede.",
+  "bar_size": "Greutate",
+  "contact_title": "Trimite-ne un mesaj",
+  "drivers_title": "Ce influențează prețul",
+  "privacy": "Politica de confidențialitate",
+  "costs_asof": "Date la {date}",
   "costs_title": "Costul vieții în {country}: prețuri la carburanți, energie electrică și Big Mac",
-  "costs_desc": "Cele mai recente prețuri la pompă, tariful la energia electrică pentru gospodării și prețul Big Mac în {country}, în {cur}, cu surse.",
+  "bar_sell": "Vânzare către dealer",
+  "calc_page_title": "Calculator aur și zakat în {country}",
+  "units_to": "La",
+  "roi_title": "Calculator de profit",
+  "per_litre": "pe litru",
+  "fc_context": "Aurul în context",
+  "related_title": "Căutări populare",
+  "fc_source": "Sursă",
+  "u_mbf": "1.000 board feet",
+  "fc_faq2_q": "Se adeveresc prognozele băncilor privind aurul?",
+  "u_gram": "gram",
+  "p_90d": "3 luni",
+  "roi_buy": "Preț de cumpărare",
+  "costs_note": "Aceste cifre se schimbă lent, sunt actualizate la câteva luni și sunt afișate doar acolo unde există o sursă publicată.",
+  "used_col": "Răscumpărare pe gram",
+  "u_sheet": "placă",
+  "dev_request": "Obține o cheie API gratuită",
+  "col_24h": "24h",
+  "nav_costs": "Costuri",
+  "search_btn": "Caută",
+  "bars_note": "Prețuri tipice ale dealerilor, bazate pe prețul global plus prima obișnuită. Prețurile reale variază în funcție de magazin și zi.",
+  "retail_basis": "Pe baza a {n} surse locale, verificat {d}.",
+  "u_cwt": "sută de livre (cwt)",
+  "search_ph": "Caută, ex. preț {a} în {country}…",
+  "conv_result": "{amount} {from} = {value} {to}",
+  "contact_ok": "Mulțumim. Mesajul tău a fost trimis.",
+  "coin_fine": "Puritate",
+  "u_coin": "monedă",
+  "history_note": "Istoricul se construiește din cursurile de închidere zilnice.",
+  "alerts_title": "Alerte de preț",
+  "contact_err": "Mesajul nu a putut fi trimis. Te rugăm să încerci din nou mai târziu.",
+  "contact_name": "Numele tău",
+  "nav_dev": "Dezvoltatori",
+  "uses_title": "La ce este folosit",
+  "col_ounce": "Pe uncie",
+  "ath": "Maximul din datele noastre",
+  "r1y": "1A",
+  "cat_agri": "Agricultură",
+  "about_title": "Despre {a}",
+  "tail_desc": "Prețul {a} în timp real, cu grafic și performanță pe 1 săptămână, 1 lună, 1 an și altele. Actualizat la câteva minute.",
+  "purity": "Puritate",
+  "fc_h_end2026": "Sfârșitul anului 2026",
+  "fc_target": "Țintă",
+  "dev_title": "API gratuit pentru prețuri",
+  "fc_h_q42026": "Media trimestrului IV 2026",
   "fuel_h": "Prețuri carburanți",
-  "petrol95": "Benzină (octanaj 95)",
+  "alert_below": "Scade sub",
+  "coin_weight": "Greutate",
+  "p_7d": "1 săptămână",
+  "since": "Istoric din {d}",
+  "title": "Prețul {a} în {country} azi | pe {u} în {cur}",
+  "alert_submit": "Creează alerta",
+  "geo_no": "Nu, mulțumesc",
+  "about_crypto": "{a} este o criptomonedă. Prețul ei se formează prin tranzacționare pe platforme de schimb, non-stop, și se poate schimba rapid. Pagina arată prețul în timp real, variația pe perioade diferite și prețul în alte monede.",
+  "dev_email": "Adresa ta de e-mail",
+  "calc_title": "Calculator valoare aur",
+  "local_estimate": "Estimare locală",
+  "roi_profit": "Profit sau pierdere",
+  "calc_note": "Bazat pe prețul global. Magazinele plătesc mai puțin decât atât pentru aurul second hand.",
+  "country": "Țară",
+  "q3": "Cât de des se actualizează prețul?",
+  "cmp_now": "Acum",
+  "coin_value": "Valoarea aurului",
+  "fc_desc": "Ce prognozează marile bănci pentru prețul aurului: fiecare țintă publicată cu sursa și data ei, mișcarea implicită față de prețul de azi și intervalul aurului pe 52 de săptămâni.",
+  "u_tola": "tola",
+  "elec_note": "Prețul mediu pe kWh pentru gospodării, cu toate taxele incluse",
+  "col_gram": "Pe gram",
+  "alert_above": "Urcă peste",
+  "u_ton": "tonă metrică",
+  "zakat_title": "Zakat pe aur și argint",
+  "u_point": "puncte",
+  "unit_label": "Unitate",
+  "zakat_silver_g": "Argintul tău, în grame",
+  "cmp_ratio": "Raport (primul împărțit la al doilea)",
+  "fc_published": "Publicat",
+  "roi_amount": "Cantitate",
+  "alerts_cta": "Creează alertă",
+  "bar_prem": "Primă față de spot",
+  "desc": "Prețul live al {a} în {country} în {cur}: pe gram, uncie și kilogram, grafic de preț și preț global vs. local. Actualizat la câteva minute.",
+  "u_kilo": "kilogram",
+  "terms": "Termeni de utilizare",
+  "coin_pure": "Aur pur",
+  "dev_get": "Obține cheia",
+  "cmp_page_title": "Compară prețuri și rapoarte în {country}",
+  "rates_page_title": "Cursuri de schimb valutar și convertor în {country}",
+  "calc_value": "Valoare estimată",
+  "cmp_title": "Compară două active",
+  "sample_note": "Date de exemplu",
+  "atl": "Minimul din datele noastre",
+  "fc_table": "Prognozele băncilor privind prețul aurului",
+  "global_vs_local": "Preț global vs. local",
+  "footer_note": "Prețurile sunt orientative și pot fi întârziate. Nu reprezintă consultanță de investiții.",
+  "about_commodity": "{a} este o marfă tranzacționată pe piețe. Prețul ei urmărește oferta, cererea, vremea, monedele și știrile. Pagina arată ultimul preț, variația pe perioade diferite și prețul în alte monede.",
+  "roi_pct": "Randament",
+  "contact_send": "Trimite",
+  "u_share": "acțiune",
+  "alert_email": "Adresa ta de e-mail",
+  "fc_faq1_q": "Care este prognoza prețului aurului pentru 2026?",
+  "u_mmbtu": "MMBtu",
+  "zakat_nisab_silver": "Nisab argint (595 de grame)",
+  "cat_construction": "Materiale de construcții",
+  "fc_current": "Prețul aurului azi",
+  "calc_tools_desc": "Calculatoare pentru valoarea aurului, zakat, profit și unități.",
+  "currencies_title": "Prețul {a} în alte monede",
+  "cmp_b": "Al doilea activ",
+  "conv_to": "La",
+  "bar_buy": "Cumpărare de la dealer",
+  "cat_stock": "Acțiuni",
+  "contact": "Contact",
+  "alert_err": "Alerta nu a putut fi salvată. Verifică e-mailul și prețul, apoi încearcă din nou.",
+  "p_ytd": "De la începutul anului",
+  "coins_note": "Doar conținutul de aur, la prețul spot în timp real. Prețurile dealerilor includ prime, manoperă și impozite, deci sunt mai mari.",
+  "title_idx": "Indicele {a} azi | valoare live și grafic",
+  "calc_page_desc": "Calculează valoarea aurului tău după greutate și carate în {cur} și verifică zakatul pe aur și argint cu prețurile de azi.",
+  "cat_crypto": "Cripto",
+  "u_barrel": "baril",
+  "zakat_note": "Zakatul se datorează pentru averea deținută un an lunar peste nisab. Este un ghid; consultă un savant pentru cazul tău.",
+  "calc_karat": "Carate",
+  "per_kwh": "pe kWh",
+  "today": "azi",
+  "conv_title": "Convertor valutar",
+  "fc_faq1_a": "Nu există o singură prognoză. Băncile urmărite mai sus publică ținte de la {low} la {high} dolari americani pe uncie troy pentru sfârșitul anului 2026, fiecare cu ipoteze diferite privind achizițiile băncilor centrale, ratele dobânzilor și dolarul.",
+  "list_desc": "Prețuri live pentru aur, argint, platină, cupru, petrol, gaze, grâu, cafea, indici bursieri, Bitcoin și altele, în {cur}.",
+  "coins_title": "Monede și unități de aur în {country}: valoarea conținutului de aur",
+  "karat": "Carate",
+  "markets_sub": "Prețuri live în {cur}",
+  "u_ounce": "uncie",
+  "desc_idx": "Valoarea live a indicelui {a}, variația zilnică și graficul prețului. Actualizat la câteva minute.",
+  "fc_lo52": "Minim pe 52 de săptămâni",
+  "about": "Despre",
+  "cookies": "Politica privind cookie-urile",
+  "list_title": "Prețurile metalelor, energiei, mărfurilor și criptomonedelor în {country}",
+  "r1w": "1S",
+  "bigmac_h": "Prețul Big Mac",
+  "markets_title": "Metale, energie, agricultură și cripto",
+  "u_gallon": "galon",
+  "zakat_nisab_gold": "Nisab aur (85 de grame)",
   "diesel": "Motorină",
   "lpg": "GPL (autogaz)",
-  "per_litre": "pe litru",
-  "elec_h": "Energie electrică pentru gospodării",
-  "elec_note": "Prețul mediu pe kWh pentru gospodării, cu toate taxele incluse",
-  "per_kwh": "pe kWh",
-  "bigmac_h": "Prețul Big Mac",
-  "bigmac_note": "Un Big Mac în {country}, un mod simplu de a compara costul vieții",
-  "costs_asof": "Date la {date}",
+  "col_7d": "7 zile",
+  "p_5y": "5 ani",
   "costs_source": "Sursă: {src}",
-  "costs_note": "Aceste cifre se schimbă lent, sunt actualizate la câteva luni și sunt afișate doar acolo unde există o sursă publicată.",
-  "u_sheet": "foaie",
-  "u_m3": "metru cub",
+  "tail_title": "Prețul {a} astăzi | valoare și grafic în timp real",
+  "faq_title": "Întrebări frecvente",
+  "r1d": "1Z",
+  "tail_list_title": "Acțiuni, criptomonede, perechi valutare și alte mărfuri",
   "nav_coins": "Monede și unități",
-  "coins_title": "Monede și unități de aur în {country}: valoarea conținutului de aur",
-  "coins_desc": "Valoarea conținutului de aur al monedelor populare și al unităților locale de aur din {country}, în {cur}, pe baza prețului aurului în timp real.",
-  "coin_weight": "Greutate",
-  "coin_fine": "Puritate",
-  "coin_pure": "Aur pur",
-  "coin_value": "Valoarea aurului",
-  "coins_note": "Doar conținutul de aur, la prețul spot în timp real. Prețurile dealerilor includ prime, taxe de confecționare și impozite, deci sunt mai mari.",
-  "fc_ath": "Maxim istoric",
-  "fc_bank": "Bancă",
-  "fc_context": "Aurul în context",
-  "fc_current": "Prețul aurului azi",
-  "fc_desc": "Ce prognozează marile bănci pentru prețul aurului: fiecare țintă publicată cu sursa și data ei, mișcarea implicită față de prețul de azi și intervalul aurului pe 52 de săptămâni.",
-  "fc_drivers": "Pe ce se bazează prognozele",
-  "fc_faq1_a": "Nu există o singură prognoză. Băncile urmărite mai sus publică ținte de la {low} la {high} dolari americani pe uncie troy pentru sfârșitul anului 2026, fiecare cu ipoteze diferite privind achizițiile băncilor centrale, ratele dobânzilor și dolarul.",
-  "fc_faq1_q": "Care este prognoza prețului aurului pentru 2026?",
-  "fc_faq2_a": "Adesea nu exact. În 2025, țintele publicate de bănci s-au situat sub nivelul la care aurul a încheiat efectiv anul. Tratați fiecare țintă drept scenariul unei singure bănci și urmăriți cum este revizuită.",
-  "fc_faq2_q": "Se adeveresc prognozele băncilor privind aurul?",
-  "fc_h_end2026": "Sfârșitul anului 2026",
+  "geo_yes": "Da, schimbă",
   "fc_h_end2027": "Sfârșitul anului 2027",
+  "conv_amount": "Sumă",
+  "est_retail": "Preț estimat de vânzare cu amănuntul, inclusiv manoperă",
+  "petrol95": "Benzină (octanaj 95)",
   "fc_h_h22026": "A doua jumătate a anului 2026",
-  "fc_h_q42026": "Media trimestrului IV 2026",
-  "fc_hi52": "Maxim pe 52 de săptămâni",
-  "fc_horizon": "Orizont",
-  "fc_implied": "Mișcare implicită",
-  "fc_lo52": "Minim pe 52 de săptămâni",
-  "fc_note": "O prognoză este estimarea celui care o publică, conform ipotezelor declarate de acesta, nu o promisiune. Băncile revizuiesc aceste ținte pe parcursul anului, iar revizuirile fac parte din imagine.",
-  "fc_published": "Publicat",
-  "fc_source": "Sursă",
-  "fc_table": "Prognozele băncilor privind prețul aurului",
-  "fc_target": "Țintă",
+  "costs_desc": "Cele mai recente prețuri la pompă, tariful la energia electrică pentru gospodării și prețul Big Mac în {country}, în {cur}, cu surse.",
+  "u_m3": "metru cub",
+  "fc_ytd": "De la începutul anului",
+  "rates_title": "Cursuri de schimb față de {cur}",
+  "rall": "Tot",
+  "dev_err": "Cheia nu a putut fi creată. Verifică e-mailul și încearcă din nou.",
+  "cat_industrial": "Metale industriale",
   "fc_title": "Prognoza prețului aurului",
-  "fc_ytd": "De la începutul anului"
- },
- "assets": {
-  "gold": "Aur",
-  "silver": "Argint",
-  "platinum": "Platină",
-  "palladium": "Paladiu",
-  "copper": "Cupru",
-  "aluminum": "Aluminiu",
-  "nickel": "Nichel",
-  "zinc": "Zinc",
-  "lead": "Plumb",
-  "tin": "Cositor",
-  "cobalt": "Cobalt",
-  "lithium": "Litiu",
-  "uranium": "Uraniu",
-  "iron-ore": "Minereu de fier",
-  "steel": "Oțel",
-  "wti-oil": "Petrol WTI",
-  "brent-oil": "Petrol Brent",
-  "natural-gas": "Gaze naturale",
-  "gasoline": "Benzină",
-  "heating-oil": "Combustibil de încălzire",
-  "wheat": "Grâu",
-  "corn": "Porumb",
-  "soybeans": "Soia",
-  "rice": "Orez",
-  "sugar": "Zahăr",
-  "coffee": "Cafea",
-  "cocoa": "Cacao",
-  "cotton": "Bumbac",
-  "bitcoin": "Bitcoin",
-  "ethereum": "Ethereum",
-  "bnb": "BNB",
-  "xrp": "XRP",
-  "solana": "Solana",
-  "cardano": "Cardano",
-  "dogecoin": "Dogecoin",
-  "tron": "TRON",
-  "polkadot": "Polkadot",
-  "chainlink": "Chainlink",
-  "litecoin": "Litecoin",
-  "avalanche": "Avalanche",
-  "sp500": "S&P 500",
-  "nasdaq": "Nasdaq Composite",
-  "dow-jones": "Dow Jones",
-  "ftse-100": "FTSE 100",
-  "dax": "DAX",
-  "cac-40": "CAC 40",
-  "nikkei-225": "Nikkei 225",
-  "hang-seng": "Hang Seng",
-  "shanghai": "Shanghai Composite",
-  "nifty-50": "Nifty 50",
-  "sensex": "Sensex",
-  "egx30": "EGX 30",
-  "tasi": "Tadawul All Share (TASI)",
-  "bist-100": "BIST 100",
-  "bovespa": "Bovespa",
-  "asx-200": "ASX 200",
-  "tsx": "S&P/TSX Composite",
-  "kospi": "KOSPI",
-  "euro-stoxx-50": "Euro Stoxx 50",
-  "soybean-oil": "Ulei de soia",
-  "soybean-meal": "Șrot de soia",
-  "oats": "Ovăz",
-  "orange-juice": "Suc de portocale",
-  "live-cattle": "Bovine vii",
-  "feeder-cattle": "Viței de îngrășat",
-  "lean-hogs": "Porci vii",
-  "milk": "Lapte (Class III)",
-  "lumber": "Cherestea",
-  "coal": "Cărbune (Newcastle)",
-  "tea": "Ceai",
-  "palm-oil": "Ulei de palmier",
-  "coconut-oil": "Ulei de cocos",
-  "sunflower-oil": "Ulei de floarea-soarelui",
-  "rapeseed-oil": "Ulei de rapiță",
-  "rubber": "Cauciuc natural",
-  "urea": "Îngrășământ uree",
-  "dap": "Îngrășământ DAP",
-  "potash": "Potasă (clorură de potasiu)",
-  "phosphate-rock": "Rocă fosfatică",
-  "beef": "Carne de vită",
-  "chicken": "Carne de pui",
-  "banana": "Banane",
-  "orange": "Portocale",
-  "fish-meal": "Făină de pește",
-  "plywood": "Placaj",
-  "sawnwood": "Cherestea (Malaezia)"
- },
- "kw": {
-  "price": "preț",
-  "today": "azi",
-  "live": "live",
-  "rate": "curs",
-  "per_gram": "pe gram",
-  "ounce": "uncie",
-  "bar": "lingou",
-  "used": "second hand",
-  "karat": "carate",
-  "chart": "grafic",
-  "convert": "convertor",
-  "calculator": "calculator",
-  "zakat": "zakat"
- },
- "legal": {
-  "about": [
-   "{site} afișează prețuri live pentru aur, argint, alte metale, petrol, gaze, mărfuri agricole, indici bursieri și criptomonede în propria ta monedă, pentru multe țări și limbi.",
-   "Prețurile provin din fluxuri publice de date de piață și se actualizează la câteva minute. Unele prețuri se actualizează manual și arată ora ultimei actualizări.",
-   "Estimările locale de vânzare adaugă la prețul global taxele, manopera și primele obișnuite ale dealerilor. Sunt estimări, nu oferte.",
-   "Oferim și calculatoare pentru valoarea aurului, zakat, profit și unități, un convertor valutar și alerte de preț."
-  ],
-  "privacy": [
-   "Nu cerem conturi sau date personale. Stocăm în browserul tău doar alegerea de limbă, țară și temă.",
-   "Reclamele, atunci când sunt activate, sunt servite de Google AdSense, care poate folosi cookie-uri pentru a afișa reclame relevante. Poți gestiona acest lucru în setările de reclame Google.",
-   "Pot fi colectate statistici anonime și agregate ale vizitelor pentru a îmbunătăți site-ul."
-  ],
-  "contact": [
-   "Întrebări, corecturi sau solicitări de parteneriat: folosește adresa de contact publicată pe această pagină când site-ul va fi live.",
-   "Dacă vezi un preț greșit, spune-ne activul, țara și unde ai văzut valoarea corectă."
-  ],
-  "terms": [
-   "Prin folosirea {site} accepți acești termeni. Site-ul este oferit pentru informare generală.",
-   "Prețurile, graficele și estimările sunt orientative, pot fi întârziate sau greșite și nu trebuie folosite ca unică bază pentru o tranzacție sau o achiziție.",
-   "Nu poți copia datele în masă și nu le poți revinde. Pentru acces automatizat, folosește API-ul nostru gratuit și menționează site-ul.",
-   "Putem modifica sau opri oricând orice parte a serviciului și nu răspundem pentru pierderile rezultate din utilizarea lui."
-  ],
-  "disclaimer": [
-   "{site} nu este broker, bancă sau consilier financiar și nu oferă consultanță de investiții.",
-   "Estimările locale de vânzare cu amănuntul, primele pentru lingouri și valorile de răscumpărare sunt estimări bazate pe surse publice. Magazinele diferă; confirmă întotdeauna prețul cu vânzătorul.",
-   "Performanța trecută nu prevede rezultatele viitoare. Investițiile în metale, acțiuni și criptomonede comportă riscuri, inclusiv pierderea banilor investiți."
-  ],
-  "cookies": [
-   "Folosim doar stocarea din browser necesară pentru a reține limba, țara și tema ta.",
-   "Reclamele, atunci când sunt active, sunt difuzate de Google AdSense, care poate seta cookie-uri pentru a afișa reclame relevante. Poți gestiona acest lucru în setările de reclame Google.",
-   "Vizitatorilor din regiuni care cer consimțământ li se va cere permisiunea înainte de utilizarea cookie-urilor publicitare."
-  ],
-  "developers": [
-   "API-ul nostru de prețuri este gratuit pentru proiecte mici. Creează o cheie mai jos și trimite-o în antetul x-api-key.",
-   "Endpoint-uri: /v1/overview pentru toate prețurile și performanța, /v1/chart/SYMBOL?days=365 pentru istoric, /v1/rates pentru cursurile valutare.",
-   "Cheile gratuite permit 1.000 de cereri pe zi. Răspunsurile sunt păstrate în cache un minut; te rugăm să nu faci apeluri mai frecvent.",
-   "Menționează site-ul când afișezi prețurile noastre."
-  ]
+  "fc_ath": "Maxim istoric",
+  "r1m": "1L",
+  "dev_endpoints": "Endpoint-uri",
+  "theme": "Temă",
+  "est_note": "Doar o estimare. Magazinele diferă la taxe, manoperă și marje.",
+  "cat_index": "Indici bursieri",
+  "roi_now": "Preț actual",
+  "perf_title": "Performanță",
+  "karat_title": "{a} după carate",
+  "fc_implied": "Mișcare implicită",
+  "alert_ok": "Alertă salvată. Îți vom trimite un e-mail o singură dată, când prețul atinge ținta ta.",
+  "fc_drivers": "Pe ce se bazează prognozele",
+  "bars_title": "Lingouri și monede {a}: preț de cumpărare și vânzare în {cur}",
+  "contact_msg": "Mesaj",
+  "units_value": "Valoare",
+  "dev_usage": "Trimite cheia în antetul x-api-key.",
+  "used_note": "Bijuteriile second hand sunt de obicei răscumpărate sub prețul noii. Sunt estimări orientative.",
+  "a1": "Prețul {a} în {country} azi este de {p} {cur} pe {u}. Este prețul spot global convertit la cursul de schimb cel mai recent și actualizat la câteva minute.",
+  "price": "Preț",
+  "nav_calc": "Calculatoare",
+  "alert_privacy": "Folosim adresa ta de e-mail doar pentru a trimite această alertă.",
+  "alert_title": "Primește o alertă de preț",
+  "cat_energy": "Energie",
+  "elec_h": "Energie electrică pentru gospodării",
+  "zakat_below": "Sub nisab: nu se datorează zakat pentru această sumă.",
+  "tail_list_desc": "Prețuri în timp real pentru acțiuni globale, alte criptomonede, perechi valutare și mărfuri suplimentare, cu grafice și performanță.",
+  "range52": "Interval pe 52 de săptămâni",
+  "bigmac_note": "Un Big Mac în {country}, un mod simplu de a compara costul vieții",
+  "per": "pe {u}",
+  "p_30d": "1 lună",
+  "global_price": "Preț global",
+  "dev_purpose": "Ce vei construi?",
+  "cmp_desc": "Compară oricare două active: raportul dintre ele în timp, de exemplu raportul aur/argint.",
+  "source_note": "Sursa: {s}. Prețurile sunt orientative și pot fi întârziate.",
+  "nav_compare": "Compară",
+  "units_title": "Convertor de unități",
+  "conv_from": "De la",
+  "developers": "API pentru dezvoltatori",
+  "dev_desc": "Folosește prețurile noastre în propria aplicație sau pe propriul site. Cheile gratuite sunt limitate la 1.000 de cereri pe zi. Te rugăm să menționezi site-ul.",
+  "units_from": "De la",
+  "r5y": "5A",
+  "nav_all": "Piețe",
+  "u_rate": "curs",
+  "language": "Limbă",
+  "q2": "De ce prețul local este diferit de cel global?",
+  "contact_email": "Adresa ta de e-mail",
+  "a2": "Magazinele adaugă la prețul spot global manoperă, taxele, taxele de import și marja dealerului, așa că prețul de vânzare în {country} este de obicei mai mare.",
+  "fc_faq2_a": "Adesea nu exact. În 2025, țintele publicate de bănci s-au situat sub nivelul la care aurul a încheiat efectiv anul. Tratați fiecare țintă drept scenariul unei singure bănci și urmăriți cum este revizuită.",
+  "about_forex": "{a} arată cât din a doua monedă se poate cumpăra cu o unitate din prima. Cursurile se mișcă odată cu dobânzile, inflația, comerțul și știrile economice din ambele țări.",
+  "coins_desc": "Valoarea conținutului de aur al monedelor populare și al unităților locale de aur din {country}, în {cur}, pe baza prețului aurului în timp real.",
+  "fc_bank": "Bancă",
+  "cat_precious": "Metale prețioase",
+  "q1": "Care este prețul {a} în {country} azi?"
  },
  "content": {
-  "gold": {
-   "about": "Aurul este cel mai răspândit metal prețios și o formă tradițională de păstrare a valorii. Prețul este cotat pe uncie troy în lume și pe gram sau tola pe multe piețe locale, cu bijuterii vândute după carate, de la 10K la 24K.",
+  "tron": {
    "drivers": [
-    "Dobânzile și dolarul american",
-    "Inflația și incertitudinea economică sau politică",
-    "Cumpărările băncilor centrale și cererea de investiții"
+    "Activitatea de transfer de stablecoinuri",
+    "Comisioanele rețelei",
+    "Sentimentul pieței"
    ],
+   "about": "TRON este o blockchain folosită pe scară largă pentru transferuri de stablecoinuri, iar TRX este moneda sa."
+  },
+  "steel": {
    "uses": [
-    "Bijuterii și cadouri",
-    "Lingouri și monede de investiții",
-    "Electronică și stomatologie"
+    "Clădiri și poduri",
+    "Automobile și mașini"
+   ],
+   "about": "Oțelul este un aliaj de fier folosit în aproape toate industriile. Prețul afișat este pentru armătura de oțel din China, convertit în dolari americani pe tonă metrică.",
+   "drivers": [
+    "Cererea din construcții",
+    "Costurile minereului de fier și ale cocsului",
+    "Limitele de producție impuse de guverne"
    ]
   },
+  "rice": {
+   "uses": [
+    "Alimentație"
+   ],
+   "about": "Orezul brut este un aliment de bază pentru miliarde de oameni. Prețul este cotat pe sută de livre (cwt) la bursa din Chicago.",
+   "drivers": [
+    "Musonul și condițiile de recoltare din Asia",
+    "Regulile de export ale Indiei, Thailandei și Vietnamului",
+    "Stocurile și prețurile alimentelor"
+   ]
+  },
+  "sugar": {
+   "about": "Contractele futures pe zahăr brut urmăresc prețul mondial al zahărului, cotat în dolari americani pe livră.",
+   "uses": [
+    "Alimente și băuturi",
+    "Etanol"
+   ],
+   "drivers": [
+    "Recoltele de trestie din Brazilia și India",
+    "Cererea de etanol din Brazilia",
+    "Vremea și monedele"
+   ]
+  },
+  "brent-oil": {
+   "drivers": [
+    "Deciziile de producție ale OPEC+",
+    "Cererea globală, mai ales din China și India",
+    "Conflictele și sancțiunile din regiunile producătoare"
+   ],
+   "about": "Brent este reperul global pentru petrolul brut, cotat pe baril, și stabilește prețul majorității petrolului tranzacționat în afara SUA.",
+   "uses": [
+    "Benzină, motorină și kerosen pentru avioane",
+    "Materiale plastice și produse chimice"
+   ]
+  },
+  "nickel": {
+   "about": "Nichelul este folosit pentru oțelul inoxidabil și baterii. Prețul este cotat pe tonă metrică la London Metal Exchange.",
+   "uses": [
+    "Oțel inoxidabil",
+    "Baterii",
+    "Aliaje"
+   ],
+   "drivers": [
+    "Cererea de oțel inoxidabil",
+    "Cererea de baterii pentru vehicule electrice",
+    "Oferta din Indonezia și Filipine"
+   ]
+  },
+  "wti-oil": {
+   "uses": [
+    "Benzină, motorină și kerosen pentru avioane",
+    "Materiale plastice și produse chimice"
+   ],
+   "about": "WTI este reperul american pentru petrolul brut, cotat pe baril și livrat la Cushing, Oklahoma.",
+   "drivers": [
+    "Deciziile OPEC și producția din SUA",
+    "Creșterea economică globală",
+    "Stocurile, geopolitica și dolarul american"
+   ]
+  },
+  "tasi": {
+   "drivers": [
+    "Rezultatele financiare ale companiilor",
+    "Dobânzile și inflația",
+    "Știrile economice și politice"
+   ],
+   "about": "Tadawul All Share Index urmărește toate companiile listate la bursa din Arabia Saudită."
+  },
+  "xrp": {
+   "drivers": [
+    "Știrile judiciare și de reglementare",
+    "Parteneriatele cu bănci și procesatori de plăți",
+    "Sentimentul pieței"
+   ],
+   "about": "XRP este o criptomonedă folosită pentru plăți internaționale rapide pe XRP Ledger."
+  },
+  "avalanche": {
+   "about": "Avalanche este o platformă blockchain rapidă, iar AVAX este moneda sa.",
+   "drivers": [
+    "Activitatea aplicațiilor",
+    "Actualizările rețelei",
+    "Sentimentul pieței"
+   ]
+  },
+  "cotton": {
+   "drivers": [
+    "Vremea în SUA, India și China",
+    "Cererea din industria textilă",
+    "Prețurile petrolului și monedele"
+   ],
+   "uses": [
+    "Îmbrăcăminte și textile"
+   ],
+   "about": "Contractele futures pe bumbac urmăresc prețul mondial al bumbacului brut, cotat în dolari americani pe livră."
+  },
+  "ethereum": {
+   "drivers": [
+    "Utilizarea aplicațiilor Ethereum",
+    "Actualizările rețelei și comisioanele",
+    "Sentimentul pieței"
+   ],
+   "about": "Ethereum este o blockchain pentru contracte inteligente și aplicații, iar moneda sa, ether, este a doua cea mai mare criptomonedă."
+  },
+  "cac-40": {
+   "about": "CAC 40 urmărește 40 de mari companii listate la Paris.",
+   "drivers": [
+    "Rezultatele financiare ale companiilor",
+    "Dobânzile și inflația",
+    "Știrile economice și politice"
+   ]
+  },
+  "dow-jones": {
+   "drivers": [
+    "Rezultatele financiare ale companiilor",
+    "Dobânzile și inflația",
+    "Știrile economice și politice"
+   ],
+   "about": "Dow Jones Industrial Average urmărește 30 de mari companii americane."
+  },
   "silver": {
-   "about": "Argintul este atât metal prețios, cât și metal industrial. Este cotat pe uncie troy și vândut sub formă de lingouri, monede și bijuterii în titluri precum 999, 925 și 800.",
    "drivers": [
     "Cererea industrială din panouri solare și electronică",
     "Prețul aurului și dolarul american",
     "Cererea de investiții în lingouri și monede"
    ],
+   "about": "Argintul este atât metal prețios, cât și metal industrial. Este cotat pe uncie troy și vândut sub formă de lingouri, monede și bijuterii în titluri precum 999, 925 și 800.",
    "uses": [
     "Bijuterii și argintărie",
     "Panouri solare și electronică",
     "Lingouri și monede de investiții"
    ]
   },
-  "platinum": {
-   "about": "Platina este un metal prețios rar și dens, care în multe perioade valorează mai mult decât aurul la greutate. Este cotată pe uncie troy.",
+  "cocoa": {
+   "about": "Contractele futures pe cacao urmăresc prețul boabelor de cacao, cotat în dolari americani pe tonă metrică.",
    "drivers": [
-    "Cererea pentru convertoarele catalitice ale mașinilor",
-    "Producția din mine, mai ales din Africa de Sud și Rusia",
-    "Cererea de investiții și prețul aurului"
+    "Recoltele din Coasta de Fildeș și Ghana",
+    "Boli și vreme",
+    "Cererea de ciocolată"
    ],
    "uses": [
-    "Convertoare catalitice",
-    "Bijuterii",
-    "Industria chimică și tehnologia hidrogenului"
+    "Ciocolată și dulciuri",
+    "Cosmetice"
    ]
   },
-  "palladium": {
-   "about": "Paladiul este un metal prețios rar, folosit mai ales în convertoarele catalitice ale mașinilor pe benzină. Este cotat pe uncie troy.",
+  "polkadot": {
+   "about": "Polkadot conectează multe blockchain-uri, iar DOT este moneda sa.",
    "drivers": [
-    "Producția de automobile și regulile privind emisiile",
-    "Producția din mine din Rusia și Africa de Sud",
-    "Înlocuirea cu platină"
+    "Dezvoltarea rețelei",
+    "Staking",
+    "Sentimentul pieței"
+   ]
+  },
+  "tsx": {
+   "about": "S&P/TSX Composite urmărește principalele companii listate la Bursa din Toronto.",
+   "drivers": [
+    "Rezultatele financiare ale companiilor",
+    "Dobânzile și inflația",
+    "Știrile economice și politice"
+   ]
+  },
+  "tin": {
+   "drivers": [
+    "Cererea din electronică și cipuri",
+    "Producția din mine din Indonezia, Myanmar și Peru",
+    "Stocurile și regulile comerciale"
+   ],
+   "about": "Staniul este un metal rar, folosit mai ales ca aliaj de lipit în electronică. Prețul este cotat pe tonă metrică.",
+   "uses": [
+    "Lipire în electronică",
+    "Conserve alimentare",
+    "Produse chimice"
+   ]
+  },
+  "cobalt": {
+   "drivers": [
+    "Cererea de vehicule electrice și baterii",
+    "Producția din Congo și regulile de export",
+    "Schimbările din chimia bateriilor"
+   ],
+   "about": "Cobaltul este un metal pentru baterii, extras mai ales în Republica Democrată Congo. Prețul este cotat pe tonă metrică.",
+   "uses": [
+    "Baterii",
+    "Superaliaje",
+    "Magneți"
+   ]
+  },
+  "ftse-100": {
+   "about": "FTSE 100 urmărește cele mai mari 100 de companii listate la Londra.",
+   "drivers": [
+    "Rezultatele financiare ale companiilor",
+    "Dobânzile și inflația",
+    "Știrile economice și politice"
+   ]
+  },
+  "lithium": {
+   "drivers": [
+    "Vânzările de vehicule electrice",
+    "Noua ofertă din mine și rafinării",
+    "Politica guvernamentală privind bateriile"
+   ],
+   "about": "Carbonatul de litiu este principala materie primă pentru bateriile reîncărcabile. Prețul afișat este pentru carbonatul de calitate pentru baterii din China, convertit în dolari americani pe tonă metrică.",
+   "uses": [
+    "Baterii pentru vehicule electrice",
+    "Telefoane și laptopuri",
+    "Stocarea energiei"
+   ]
+  },
+  "aluminum": {
+   "uses": [
+    "Ambalaje și conserve",
+    "Automobile și avioane",
+    "Construcții"
+   ],
+   "about": "Aluminiul este un metal ușor și foarte folosit, obținut din bauxită cu mari cantități de electricitate. Prețul este cotat pe tonă metrică.",
+   "drivers": [
+    "Costurile energetice ale topirii",
+    "Cererea din industria auto, ambalaje și construcții",
+    "Producția din China și taxele vamale"
+   ]
+  },
+  "steel-hrc": {
+   "about": "Bobina de oțel laminat la cald este un produs plat folosit în industrie. Prețul afișat este pentru livrarea în Midwestul SUA, pe tonă metrică.",
+   "drivers": [
+    "Cererea din SUA pentru automobile și construcții",
+    "Taxele de import și concurența",
+    "Costurile materiilor prime și ale energiei"
    ],
    "uses": [
-    "Convertoare catalitice",
-    "Electronică",
-    "Stomatologie și bijuterii"
+    "Automobile și electrocasnice",
+    "Conducte și construcții"
+   ]
+  },
+  "bnb": {
+   "drivers": [
+    "Activitatea și comisioanele platformei",
+    "Arderea tokenilor",
+    "Reglementările"
+   ],
+   "about": "BNB este moneda BNB Chain și a ecosistemului platformei de schimb Binance."
+  },
+  "chainlink": {
+   "about": "Chainlink aduce date din lumea reală în blockchain-uri, iar LINK este moneda sa.",
+   "drivers": [
+    "Utilizarea de către alte aplicații",
+    "Parteneriate",
+    "Sentimentul pieței"
+   ]
+  },
+  "corn": {
+   "uses": [
+    "Furaje pentru animale",
+    "Etanol drept combustibil",
+    "Alimente și siropuri"
+   ],
+   "about": "Porumbul este un cereal important pentru hrană și furaje, și o sursă de etanol. Prețul este cotat pe bushel la bursa din Chicago.",
+   "drivers": [
+    "Recoltele din SUA și Brazilia",
+    "Cererea de etanol și de furaje",
+    "Vremea și exporturile"
+   ]
+  },
+  "cardano": {
+   "drivers": [
+    "Progresul dezvoltării",
+    "Staking",
+    "Sentimentul pieței"
+   ],
+   "about": "Cardano este o blockchain bazată pe dovada participării, iar ADA este moneda sa."
+  },
+  "kospi": {
+   "about": "KOSPI urmărește toate acțiunile ordinare listate la Bursa din Coreea.",
+   "drivers": [
+    "Rezultatele financiare ale companiilor",
+    "Dobânzile și inflația",
+    "Știrile economice și politice"
+   ]
+  },
+  "sp500": {
+   "about": "S&P 500 urmărește 500 dintre cele mai mari companii din SUA și este principalul indicator al pieței bursiere americane.",
+   "drivers": [
+    "Rezultatele financiare ale companiilor",
+    "Dobânzile și inflația",
+    "Știrile economice și politice"
    ]
   },
   "copper": {
@@ -455,309 +566,17 @@
     "Vehicule electrice și energie regenerabilă"
    ]
   },
-  "aluminum": {
-   "about": "Aluminiul este un metal ușor și foarte folosit, obținut din bauxită cu mari cantități de electricitate. Prețul este cotat pe tonă metrică.",
-   "drivers": [
-    "Costurile energetice ale topirii",
-    "Cererea din industria auto, ambalaje și construcții",
-    "Producția din China și taxele vamale"
-   ],
+  "platinum": {
+   "about": "Platina este un metal prețios rar și dens, care în multe perioade valorează mai mult decât aurul la greutate. Este cotată pe uncie troy.",
    "uses": [
-    "Ambalaje și conserve",
-    "Automobile și avioane",
-    "Construcții"
-   ]
-  },
-  "nickel": {
-   "about": "Nichelul este folosit pentru oțelul inoxidabil și baterii. Prețul este cotat pe tonă metrică la London Metal Exchange.",
-   "drivers": [
-    "Cererea de oțel inoxidabil",
-    "Cererea de baterii pentru vehicule electrice",
-    "Oferta din Indonezia și Filipine"
+    "Convertoare catalitice",
+    "Bijuterii",
+    "Industria chimică și tehnologia hidrogenului"
    ],
-   "uses": [
-    "Oțel inoxidabil",
-    "Baterii",
-    "Aliaje"
-   ]
-  },
-  "zinc": {
-   "about": "Zincul este folosit mai ales pentru zincarea oțelului, ca protecție împotriva ruginii. Prețul este cotat pe tonă metrică.",
    "drivers": [
-    "Cererea de oțel și construcții",
-    "Producția din mine și a topitoriilor",
-    "Prețurile energiei în Europa și China"
-   ],
-   "uses": [
-    "Zincarea oțelului",
-    "Alamă și aliaje",
-    "Baterii"
-   ]
-  },
-  "lead": {
-   "about": "Plumbul este un metal dens, folosit mai ales în bateriile auto. Prețul este cotat pe tonă metrică.",
-   "drivers": [
-    "Cererea din industria auto și a bateriilor",
-    "Oferta din reciclare",
-    "Producția din mine și regulile de mediu"
-   ],
-   "uses": [
-    "Baterii auto",
-    "Protecție împotriva radiațiilor",
-    "Cabluri și aliaje"
-   ]
-  },
-  "tin": {
-   "about": "Staniul este un metal rar, folosit mai ales ca aliaj de lipit în electronică. Prețul este cotat pe tonă metrică.",
-   "drivers": [
-    "Cererea din electronică și cipuri",
-    "Producția din mine din Indonezia, Myanmar și Peru",
-    "Stocurile și regulile comerciale"
-   ],
-   "uses": [
-    "Lipire în electronică",
-    "Conserve alimentare",
-    "Produse chimice"
-   ]
-  },
-  "cobalt": {
-   "about": "Cobaltul este un metal pentru baterii, extras mai ales în Republica Democrată Congo. Prețul este cotat pe tonă metrică.",
-   "drivers": [
-    "Cererea de vehicule electrice și baterii",
-    "Producția din Congo și regulile de export",
-    "Schimbările din chimia bateriilor"
-   ],
-   "uses": [
-    "Baterii",
-    "Superaliaje",
-    "Magneți"
-   ]
-  },
-  "lithium": {
-   "about": "Carbonatul de litiu este principala materie primă pentru bateriile reîncărcabile. Prețul afișat este pentru carbonatul de calitate pentru baterii din China, convertit în dolari americani pe tonă metrică.",
-   "drivers": [
-    "Vânzările de vehicule electrice",
-    "Noua ofertă din mine și rafinării",
-    "Politica guvernamentală privind bateriile"
-   ],
-   "uses": [
-    "Baterii pentru vehicule electrice",
-    "Telefoane și laptopuri",
-    "Stocarea energiei"
-   ]
-  },
-  "uranium": {
-   "about": "Uraniul este combustibilul centralelor nucleare. Prețul este cotat în dolari americani pe livră de U3O8.",
-   "drivers": [
-    "Repornirea centralelor nucleare și reactoarele noi",
-    "Producția din mine, mai ales din Kazahstan și Canada",
-    "Constituirea de rezerve de stat și sancțiunile"
-   ],
-   "uses": [
-    "Energie nucleară",
-    "Izotopi medicali"
-   ]
-  },
-  "iron-ore": {
-   "about": "Minereul de fier este principala materie primă a oțelului. Prețul afișat este pentru minereul cu 62% fier livrat în China, pe tonă metrică.",
-   "drivers": [
-    "Producția de oțel din China",
-    "Oferta din Australia și Brazilia",
-    "Cheltuielile pentru imobiliare și infrastructură"
-   ],
-   "uses": [
-    "Producția de oțel"
-   ]
-  },
-  "steel": {
-   "about": "Oțelul este un aliaj de fier folosit în aproape toate industriile. Prețul afișat este pentru armătura de oțel din China, convertit în dolari americani pe tonă metrică.",
-   "drivers": [
-    "Cererea din construcții",
-    "Costurile minereului de fier și ale cocsului",
-    "Limitele de producție impuse de guverne"
-   ],
-   "uses": [
-    "Clădiri și poduri",
-    "Automobile și mașini"
-   ]
-  },
-  "steel-hrc": {
-   "about": "Bobina de oțel laminat la cald este un produs plat folosit în industrie. Prețul afișat este pentru livrarea în Midwestul SUA, pe tonă metrică.",
-   "drivers": [
-    "Cererea din SUA pentru automobile și construcții",
-    "Taxele de import și concurența",
-    "Costurile materiilor prime și ale energiei"
-   ],
-   "uses": [
-    "Automobile și electrocasnice",
-    "Conducte și construcții"
-   ]
-  },
-  "lumber": {
-   "about": "Contractele futures pe lemn urmăresc prețul lemnului de rășinoase folosit la construcția caselor, cotat pe 1.000 de picioare-placă.",
-   "drivers": [
-    "Începerea construcțiilor de locuințe și ratele ipotecare",
-    "Producția fabricilor de cherestea și incendiile de pădure",
-    "Taxele comerciale dintre SUA și Canada"
-   ],
-   "uses": [
-    "Structura caselor",
-    "Mobilă și ambalaje"
-   ]
-  },
-  "wti-oil": {
-   "about": "WTI este reperul american pentru petrolul brut, cotat pe baril și livrat la Cushing, Oklahoma.",
-   "drivers": [
-    "Deciziile OPEC și producția din SUA",
-    "Creșterea economică globală",
-    "Stocurile, geopolitica și dolarul american"
-   ],
-   "uses": [
-    "Benzină, motorină și kerosen pentru avioane",
-    "Materiale plastice și produse chimice"
-   ]
-  },
-  "brent-oil": {
-   "about": "Brent este reperul global pentru petrolul brut, cotat pe baril, și stabilește prețul majorității petrolului tranzacționat în afara SUA.",
-   "drivers": [
-    "Deciziile de producție ale OPEC+",
-    "Cererea globală, mai ales din China și India",
-    "Conflictele și sancțiunile din regiunile producătoare"
-   ],
-   "uses": [
-    "Benzină, motorină și kerosen pentru avioane",
-    "Materiale plastice și produse chimice"
-   ]
-  },
-  "natural-gas": {
-   "about": "Gazul natural este cotat aici după prețul american Henry Hub, în MMBtu. Este folosit pentru încălzire, producția de energie electrică și industrie.",
-   "drivers": [
-    "Vremea și cererea pentru încălzire",
-    "Nivelurile de stocare și producție",
-    "Exporturile de gaz natural lichefiat"
-   ],
-   "uses": [
-    "Producția de energie electrică",
-    "Încălzirea și gătitul în locuințe",
-    "Îngrășăminte și produse chimice"
-   ]
-  },
-  "gasoline": {
-   "about": "Contractele futures pe benzină urmăresc prețurile en-gros ale benzinei, în dolari americani pe galon.",
-   "drivers": [
-    "Prețul petrolului brut",
-    "Producția rafinăriilor și sezonul de conducere",
-    "Stocurile și reglementările"
-   ],
-   "uses": [
-    "Combustibil pentru mașini"
-   ]
-  },
-  "heating-oil": {
-   "about": "Contractele futures pe păcură de încălzire urmăresc prețurile en-gros ale motorinei și ale combustibilului de încălzire, în dolari americani pe galon.",
-   "drivers": [
-    "Prețul petrolului brut",
-    "Vremea de iarnă",
-    "Cererea de motorină din camioane și industrie"
-   ],
-   "uses": [
-    "Încălzire în locuințe",
-    "Combustibil diesel"
-   ]
-  },
-  "wheat": {
-   "about": "Grâul este unul dintre principalele cereale alimentare ale lumii. Prețul este cotat pe bushel la bursa din Chicago.",
-   "drivers": [
-    "Vremea în principalele zone de cultivare",
-    "Exporturile din Rusia, Ucraina, SUA și UE",
-    "Stocurile, prețurile energiei și dolarul american"
-   ],
-   "uses": [
-    "Pâine, paste și făină",
-    "Hrană pentru animale"
-   ]
-  },
-  "corn": {
-   "about": "Porumbul este un cereal important pentru hrană și furaje, și o sursă de etanol. Prețul este cotat pe bushel la bursa din Chicago.",
-   "drivers": [
-    "Recoltele din SUA și Brazilia",
-    "Cererea de etanol și de furaje",
-    "Vremea și exporturile"
-   ],
-   "uses": [
-    "Furaje pentru animale",
-    "Etanol drept combustibil",
-    "Alimente și siropuri"
-   ]
-  },
-  "soybeans": {
-   "about": "Soia este prelucrată în ulei și șrot. Prețul este cotat pe bushel la bursa din Chicago.",
-   "drivers": [
-    "Recoltele din SUA, Brazilia și Argentina",
-    "Cererea de import din China",
-    "Politica privind biocombustibilii"
-   ],
-   "uses": [
-    "Ulei de gătit",
-    "Furaje pentru animale",
-    "Biodiesel"
-   ]
-  },
-  "rice": {
-   "about": "Orezul brut este un aliment de bază pentru miliarde de oameni. Prețul este cotat pe sută de livre (cwt) la bursa din Chicago.",
-   "drivers": [
-    "Musonul și condițiile de recoltare din Asia",
-    "Regulile de export ale Indiei, Thailandei și Vietnamului",
-    "Stocurile și prețurile alimentelor"
-   ],
-   "uses": [
-    "Alimentație"
-   ]
-  },
-  "sugar": {
-   "about": "Contractele futures pe zahăr brut urmăresc prețul mondial al zahărului, cotat în dolari americani pe livră.",
-   "drivers": [
-    "Recoltele de trestie din Brazilia și India",
-    "Cererea de etanol din Brazilia",
-    "Vremea și monedele"
-   ],
-   "uses": [
-    "Alimente și băuturi",
-    "Etanol"
-   ]
-  },
-  "coffee": {
-   "about": "Contractele futures pe cafea arabica urmăresc prețul mondial al boabelor de cafea, cotat în dolari americani pe livră.",
-   "drivers": [
-    "Vremea în Brazilia și Columbia",
-    "Stocurile și exporturile",
-    "Monedele și cererea"
-   ],
-   "uses": [
-    "Băuturi din cafea"
-   ]
-  },
-  "cocoa": {
-   "about": "Contractele futures pe cacao urmăresc prețul boabelor de cacao, cotat în dolari americani pe tonă metrică.",
-   "drivers": [
-    "Recoltele din Coasta de Fildeș și Ghana",
-    "Boli și vreme",
-    "Cererea de ciocolată"
-   ],
-   "uses": [
-    "Ciocolată și dulciuri",
-    "Cosmetice"
-   ]
-  },
-  "cotton": {
-   "about": "Contractele futures pe bumbac urmăresc prețul mondial al bumbacului brut, cotat în dolari americani pe livră.",
-   "drivers": [
-    "Vremea în SUA, India și China",
-    "Cererea din industria textilă",
-    "Prețurile petrolului și monedele"
-   ],
-   "uses": [
-    "Îmbrăcăminte și textile"
+    "Cererea pentru convertoarele catalitice ale mașinilor",
+    "Producția din mine, mai ales din Africa de Sud și Rusia",
+    "Cererea de investiții și prețul aurului"
    ]
   },
   "bitcoin": {
@@ -768,152 +587,8 @@
     "Reglementările și știrile"
    ]
   },
-  "ethereum": {
-   "about": "Ethereum este o blockchain pentru contracte inteligente și aplicații, iar moneda sa, ether, este a doua cea mai mare criptomonedă.",
-   "drivers": [
-    "Utilizarea aplicațiilor Ethereum",
-    "Actualizările rețelei și comisioanele",
-    "Sentimentul pieței"
-   ]
-  },
-  "bnb": {
-   "about": "BNB este moneda BNB Chain și a ecosistemului platformei de schimb Binance.",
-   "drivers": [
-    "Activitatea și comisioanele platformei",
-    "Arderea tokenilor",
-    "Reglementările"
-   ]
-  },
-  "xrp": {
-   "about": "XRP este o criptomonedă folosită pentru plăți internaționale rapide pe XRP Ledger.",
-   "drivers": [
-    "Știrile judiciare și de reglementare",
-    "Parteneriatele cu bănci și procesatori de plăți",
-    "Sentimentul pieței"
-   ]
-  },
-  "solana": {
-   "about": "Solana este o blockchain rapidă pentru aplicații și plăți, iar SOL este moneda sa.",
-   "drivers": [
-    "Activitatea aplicațiilor și a tokenilor",
-    "Fiabilitatea rețelei",
-    "Sentimentul pieței"
-   ]
-  },
-  "cardano": {
-   "about": "Cardano este o blockchain bazată pe dovada participării, iar ADA este moneda sa.",
-   "drivers": [
-    "Progresul dezvoltării",
-    "Staking",
-    "Sentimentul pieței"
-   ]
-  },
-  "dogecoin": {
-   "about": "Dogecoin a pornit ca o monedă de glumă și a devenit una dintre cele mai tranzacționate criptomonede.",
-   "drivers": [
-    "Atenția din rețelele sociale",
-    "Sentimentul pieței",
-    "Adoptarea în plăți"
-   ]
-  },
-  "tron": {
-   "about": "TRON este o blockchain folosită pe scară largă pentru transferuri de stablecoinuri, iar TRX este moneda sa.",
-   "drivers": [
-    "Activitatea de transfer de stablecoinuri",
-    "Comisioanele rețelei",
-    "Sentimentul pieței"
-   ]
-  },
-  "polkadot": {
-   "about": "Polkadot conectează multe blockchain-uri, iar DOT este moneda sa.",
-   "drivers": [
-    "Dezvoltarea rețelei",
-    "Staking",
-    "Sentimentul pieței"
-   ]
-  },
-  "chainlink": {
-   "about": "Chainlink aduce date din lumea reală în blockchain-uri, iar LINK este moneda sa.",
-   "drivers": [
-    "Utilizarea de către alte aplicații",
-    "Parteneriate",
-    "Sentimentul pieței"
-   ]
-  },
-  "litecoin": {
-   "about": "Litecoin este una dintre cele mai vechi criptomonede, creată pentru plăți mai rapide decât cele cu bitcoin.",
-   "drivers": [
-    "Prețul bitcoinului",
-    "Adoptarea în plăți",
-    "Sentimentul pieței"
-   ]
-  },
-  "avalanche": {
-   "about": "Avalanche este o platformă blockchain rapidă, iar AVAX este moneda sa.",
-   "drivers": [
-    "Activitatea aplicațiilor",
-    "Actualizările rețelei",
-    "Sentimentul pieței"
-   ]
-  },
-  "sp500": {
-   "about": "S&P 500 urmărește 500 dintre cele mai mari companii din SUA și este principalul indicator al pieței bursiere americane.",
-   "drivers": [
-    "Rezultatele financiare ale companiilor",
-    "Dobânzile și inflația",
-    "Știrile economice și politice"
-   ]
-  },
-  "nasdaq": {
-   "about": "Nasdaq Composite urmărește mii de acțiuni listate la Nasdaq, cu o pondere mare a companiilor de tehnologie.",
-   "drivers": [
-    "Rezultatele financiare ale companiilor",
-    "Dobânzile și inflația",
-    "Știrile economice și politice"
-   ]
-  },
-  "dow-jones": {
-   "about": "Dow Jones Industrial Average urmărește 30 de mari companii americane.",
-   "drivers": [
-    "Rezultatele financiare ale companiilor",
-    "Dobânzile și inflația",
-    "Știrile economice și politice"
-   ]
-  },
-  "ftse-100": {
-   "about": "FTSE 100 urmărește cele mai mari 100 de companii listate la Londra.",
-   "drivers": [
-    "Rezultatele financiare ale companiilor",
-    "Dobânzile și inflația",
-    "Știrile economice și politice"
-   ]
-  },
-  "dax": {
-   "about": "DAX urmărește 40 de mari companii germane listate la Frankfurt.",
-   "drivers": [
-    "Rezultatele financiare ale companiilor",
-    "Dobânzile și inflația",
-    "Știrile economice și politice"
-   ]
-  },
-  "cac-40": {
-   "about": "CAC 40 urmărește 40 de mari companii listate la Paris.",
-   "drivers": [
-    "Rezultatele financiare ale companiilor",
-    "Dobânzile și inflația",
-    "Știrile economice și politice"
-   ]
-  },
   "nikkei-225": {
    "about": "Nikkei 225 urmărește 225 de mari companii listate la Tokyo.",
-   "drivers": [
-    "Rezultatele financiare ale companiilor",
-    "Dobânzile și inflația",
-    "Știrile economice și politice"
-   ]
-  },
-  "hang-seng": {
-   "about": "Indicele Hang Seng urmărește cele mai mari companii listate la Hong Kong.",
    "drivers": [
     "Rezultatele financiare ale companiilor",
     "Dobânzile și inflația",
@@ -928,22 +603,6 @@
     "Știrile economice și politice"
    ]
   },
-  "nifty-50": {
-   "about": "Nifty 50 urmărește 50 de mari companii de la Bursa Națională a Indiei.",
-   "drivers": [
-    "Rezultatele financiare ale companiilor",
-    "Dobânzile și inflația",
-    "Știrile economice și politice"
-   ]
-  },
-  "sensex": {
-   "about": "Sensex urmărește 30 de mari companii de la Bursa din Bombay.",
-   "drivers": [
-    "Rezultatele financiare ale companiilor",
-    "Dobânzile și inflația",
-    "Știrile economice și politice"
-   ]
-  },
   "egx30": {
    "about": "EGX 30 urmărește cele mai active 30 de companii de la Bursa din Egipt.",
    "drivers": [
@@ -952,8 +611,199 @@
     "Știrile economice și politice"
    ]
   },
-  "tasi": {
-   "about": "Tadawul All Share Index urmărește toate companiile listate la bursa din Arabia Saudită.",
+  "iron-ore": {
+   "drivers": [
+    "Producția de oțel din China",
+    "Oferta din Australia și Brazilia",
+    "Cheltuielile pentru imobiliare și infrastructură"
+   ],
+   "uses": [
+    "Producția de oțel"
+   ],
+   "about": "Minereul de fier este principala materie primă a oțelului. Prețul afișat este pentru minereul cu 62% fier livrat în China, pe tonă metrică."
+  },
+  "natural-gas": {
+   "about": "Gazul natural este cotat aici după prețul american Henry Hub, în MMBtu. Este folosit pentru încălzire, producția de energie electrică și industrie.",
+   "uses": [
+    "Producția de energie electrică",
+    "Încălzirea și gătitul în locuințe",
+    "Îngrășăminte și produse chimice"
+   ],
+   "drivers": [
+    "Vremea și cererea pentru încălzire",
+    "Nivelurile de stocare și producție",
+    "Exporturile de gaz natural lichefiat"
+   ]
+  },
+  "nifty-50": {
+   "drivers": [
+    "Rezultatele financiare ale companiilor",
+    "Dobânzile și inflația",
+    "Știrile economice și politice"
+   ],
+   "about": "Nifty 50 urmărește 50 de mari companii de la Bursa Națională a Indiei."
+  },
+  "euro-stoxx-50": {
+   "drivers": [
+    "Rezultatele financiare ale companiilor",
+    "Dobânzile și inflația",
+    "Știrile economice și politice"
+   ],
+   "about": "Euro Stoxx 50 urmărește 50 de mari companii din zona euro."
+  },
+  "lumber": {
+   "about": "Contractele futures pe lemn urmăresc prețul lemnului de rășinoase folosit la construcția caselor, cotat pe 1.000 board feet.",
+   "uses": [
+    "Structura caselor",
+    "Mobilă și ambalaje"
+   ],
+   "drivers": [
+    "Începerea construcțiilor de locuințe și ratele ipotecare",
+    "Producția fabricilor de cherestea și incendiile de pădure",
+    "Taxele comerciale dintre SUA și Canada"
+   ]
+  },
+  "dogecoin": {
+   "about": "Dogecoin a pornit ca o monedă de glumă și a devenit una dintre cele mai tranzacționate criptomonede.",
+   "drivers": [
+    "Atenția din rețelele sociale",
+    "Sentimentul pieței",
+    "Adoptarea în plăți"
+   ]
+  },
+  "nasdaq": {
+   "drivers": [
+    "Rezultatele financiare ale companiilor",
+    "Dobânzile și inflația",
+    "Știrile economice și politice"
+   ],
+   "about": "Nasdaq Composite urmărește mii de acțiuni listate la Nasdaq, cu o pondere mare a companiilor de tehnologie."
+  },
+  "zinc": {
+   "drivers": [
+    "Cererea de oțel și construcții",
+    "Producția din mine și a topitoriilor",
+    "Prețurile energiei în Europa și China"
+   ],
+   "about": "Zincul este folosit mai ales pentru zincarea oțelului, ca protecție împotriva ruginii. Prețul este cotat pe tonă metrică.",
+   "uses": [
+    "Zincarea oțelului",
+    "Alamă și aliaje",
+    "Baterii"
+   ]
+  },
+  "coffee": {
+   "uses": [
+    "Băuturi din cafea"
+   ],
+   "drivers": [
+    "Vremea în Brazilia și Columbia",
+    "Stocurile și exporturile",
+    "Monedele și cererea"
+   ],
+   "about": "Contractele futures pe cafea arabica urmăresc prețul mondial al boabelor de cafea, cotat în dolari americani pe livră."
+  },
+  "lead": {
+   "uses": [
+    "Baterii auto",
+    "Protecție împotriva radiațiilor",
+    "Cabluri și aliaje"
+   ],
+   "drivers": [
+    "Cererea din industria auto și a bateriilor",
+    "Oferta din reciclare",
+    "Producția din mine și regulile de mediu"
+   ],
+   "about": "Plumbul este un metal dens, folosit mai ales în bateriile auto. Prețul este cotat pe tonă metrică."
+  },
+  "gasoline": {
+   "drivers": [
+    "Prețul petrolului brut",
+    "Producția rafinăriilor și sezonul de vară al călătoriilor cu mașina",
+    "Stocurile și reglementările"
+   ],
+   "uses": [
+    "Combustibil pentru mașini"
+   ],
+   "about": "Contractele futures pe benzină urmăresc prețurile en-gros ale benzinei, în dolari americani pe galon."
+  },
+  "solana": {
+   "about": "Solana este o blockchain rapidă pentru aplicații și plăți, iar SOL este moneda sa.",
+   "drivers": [
+    "Activitatea aplicațiilor și a tokenilor",
+    "Fiabilitatea rețelei",
+    "Sentimentul pieței"
+   ]
+  },
+  "asx-200": {
+   "drivers": [
+    "Rezultatele financiare ale companiilor",
+    "Dobânzile și inflația",
+    "Știrile economice și politice"
+   ],
+   "about": "ASX 200 urmărește cele mai mari 200 de companii de la bursa australiană."
+  },
+  "soybeans": {
+   "drivers": [
+    "Recoltele din SUA, Brazilia și Argentina",
+    "Cererea de import din China",
+    "Politica privind biocombustibilii"
+   ],
+   "uses": [
+    "Ulei de gătit",
+    "Furaje pentru animale",
+    "Biodiesel"
+   ],
+   "about": "Soia este prelucrată în ulei și șrot. Prețul este cotat pe bushel la bursa din Chicago."
+  },
+  "gold": {
+   "uses": [
+    "Bijuterii și cadouri",
+    "Lingouri și monede de investiții",
+    "Electronică și stomatologie"
+   ],
+   "drivers": [
+    "Dobânzile și dolarul american",
+    "Inflația și incertitudinea economică sau politică",
+    "Cumpărările băncilor centrale și cererea de investiții"
+   ],
+   "about": "Aurul este cel mai răspândit metal prețios și o formă tradițională de păstrare a valorii. Prețul este cotat pe uncie troy în lume și pe gram sau tola pe multe piețe locale, cu bijuterii vândute după carate, de la 10K la 24K."
+  },
+  "litecoin": {
+   "about": "Litecoin este una dintre cele mai vechi criptomonede, creată pentru plăți mai rapide decât cele cu bitcoin.",
+   "drivers": [
+    "Prețul bitcoinului",
+    "Adoptarea în plăți",
+    "Sentimentul pieței"
+   ]
+  },
+  "palladium": {
+   "uses": [
+    "Convertoare catalitice",
+    "Electronică",
+    "Stomatologie și bijuterii"
+   ],
+   "about": "Paladiul este un metal prețios rar, folosit mai ales în convertoarele catalitice ale mașinilor pe benzină. Este cotat pe uncie troy.",
+   "drivers": [
+    "Producția de automobile și regulile privind emisiile",
+    "Producția din mine din Rusia și Africa de Sud",
+    "Înlocuirea cu platină"
+   ]
+  },
+  "heating-oil": {
+   "about": "Contractele futures pe păcură de încălzire urmăresc prețurile en-gros ale motorinei și ale combustibilului de încălzire, în dolari americani pe galon.",
+   "drivers": [
+    "Prețul petrolului brut",
+    "Vremea de iarnă",
+    "Cererea de motorină din camioane și industrie"
+   ],
+   "uses": [
+    "Încălzire în locuințe",
+    "Combustibil diesel"
+   ]
+  },
+  "dax": {
+   "about": "DAX urmărește 40 de mari companii germane listate la Frankfurt.",
    "drivers": [
     "Rezultatele financiare ale companiilor",
     "Dobânzile și inflația",
@@ -961,52 +811,202 @@
    ]
   },
   "bist-100": {
-   "about": "BIST 100 urmărește cele mai mari 100 de companii de la Borsa Istanbul.",
    "drivers": [
     "Rezultatele financiare ale companiilor",
     "Dobânzile și inflația",
     "Știrile economice și politice"
-   ]
+   ],
+   "about": "BIST 100 urmărește cele mai mari 100 de companii de la Borsa Istanbul."
   },
   "bovespa": {
-   "about": "Bovespa urmărește principalele companii listate la B3, bursa din Brazilia.",
    "drivers": [
     "Rezultatele financiare ale companiilor",
     "Dobânzile și inflația",
     "Știrile economice și politice"
+   ],
+   "about": "Bovespa urmărește principalele companii listate la B3, bursa din Brazilia."
+  },
+  "sensex": {
+   "drivers": [
+    "Rezultatele financiare ale companiilor",
+    "Dobânzile și inflația",
+    "Știrile economice și politice"
+   ],
+   "about": "Sensex urmărește 30 de mari companii de la Bursa din Bombay."
+  },
+  "uranium": {
+   "uses": [
+    "Energie nucleară",
+    "Izotopi medicali"
+   ],
+   "drivers": [
+    "Repornirea centralelor nucleare și reactoarele noi",
+    "Producția din mine, mai ales din Kazahstan și Canada",
+    "Constituirea de rezerve de stat și sancțiunile"
+   ],
+   "about": "Uraniul este combustibilul centralelor nucleare. Prețul este cotat în dolari americani pe livră de U3O8."
+  },
+  "wheat": {
+   "about": "Grâul este unul dintre principalele cereale alimentare ale lumii. Prețul este cotat pe bushel la bursa din Chicago.",
+   "drivers": [
+    "Vremea în principalele zone de cultivare",
+    "Exporturile din Rusia, Ucraina, SUA și UE",
+    "Stocurile, prețurile energiei și dolarul american"
+   ],
+   "uses": [
+    "Pâine, paste și făină",
+    "Hrană pentru animale"
    ]
   },
-  "asx-200": {
-   "about": "ASX 200 urmărește cele mai mari 200 de companii de la bursa australiană.",
+  "hang-seng": {
    "drivers": [
     "Rezultatele financiare ale companiilor",
     "Dobânzile și inflația",
     "Știrile economice și politice"
-   ]
-  },
-  "tsx": {
-   "about": "S&P/TSX Composite urmărește principalele companii listate la Bursa din Toronto.",
-   "drivers": [
-    "Rezultatele financiare ale companiilor",
-    "Dobânzile și inflația",
-    "Știrile economice și politice"
-   ]
-  },
-  "kospi": {
-   "about": "KOSPI urmărește toate acțiunile ordinare listate la Bursa din Coreea.",
-   "drivers": [
-    "Rezultatele financiare ale companiilor",
-    "Dobânzile și inflația",
-    "Știrile economice și politice"
-   ]
-  },
-  "euro-stoxx-50": {
-   "about": "Euro Stoxx 50 urmărește 50 de mari companii din zona euro.",
-   "drivers": [
-    "Rezultatele financiare ale companiilor",
-    "Dobânzile și inflația",
-    "Știrile economice și politice"
-   ]
+   ],
+   "about": "Indicele Hang Seng urmărește cele mai mari companii listate la Hong Kong."
   }
+ },
+ "assets": {
+  "lumber": "Cherestea",
+  "palm-oil": "Ulei de palmier",
+  "potash": "Potasă (clorură de potasiu)",
+  "coffee": "Cafea",
+  "wheat": "Grâu",
+  "hang-seng": "Hang Seng",
+  "beef": "Carne de vită",
+  "xrp": "XRP",
+  "rubber": "Cauciuc natural",
+  "cardano": "Cardano",
+  "tea": "Ceai",
+  "avalanche": "Avalanche",
+  "orange-juice": "Suc de portocale",
+  "cotton": "Bumbac",
+  "iron-ore": "Minereu de fier",
+  "brent-oil": "Petrol Brent",
+  "oats": "Ovăz",
+  "platinum": "Platină",
+  "ftse-100": "FTSE 100",
+  "fish-meal": "Făină de pește",
+  "euro-stoxx-50": "Euro Stoxx 50",
+  "coal": "Cărbune (Newcastle)",
+  "silver": "Argint",
+  "bnb": "BNB",
+  "sugar": "Zahăr",
+  "sensex": "Sensex",
+  "palladium": "Paladiu",
+  "soybeans": "Soia",
+  "tron": "TRON",
+  "corn": "Porumb",
+  "zinc": "Zinc",
+  "cac-40": "CAC 40",
+  "solana": "Solana",
+  "coconut-oil": "Ulei de cocos",
+  "milk": "Lapte (Clasa III)",
+  "bitcoin": "Bitcoin",
+  "soybean-meal": "Șrot de soia",
+  "dogecoin": "Dogecoin",
+  "steel": "Oțel",
+  "feeder-cattle": "Bovine de îngrășat",
+  "banana": "Banane",
+  "lean-hogs": "Porci slabi",
+  "rapeseed-oil": "Ulei de rapiță",
+  "ethereum": "Ethereum",
+  "chainlink": "Chainlink",
+  "sp500": "S&P 500",
+  "shanghai": "Shanghai Composite",
+  "cobalt": "Cobalt",
+  "nickel": "Nichel",
+  "litecoin": "Litecoin",
+  "lead": "Plumb",
+  "plywood": "Placaj",
+  "nikkei-225": "Nikkei 225",
+  "urea": "Îngrășământ uree",
+  "dax": "DAX",
+  "bovespa": "Bovespa",
+  "sawnwood": "Cherestea (Malaezia)",
+  "dap": "Îngrășământ DAP",
+  "bist-100": "BIST 100",
+  "uranium": "Uraniu",
+  "live-cattle": "Bovine vii",
+  "wti-oil": "Petrol WTI",
+  "nifty-50": "Nifty 50",
+  "lithium": "Litiu",
+  "kospi": "KOSPI",
+  "chicken": "Carne de pui",
+  "cocoa": "Cacao",
+  "gold": "Aur",
+  "nasdaq": "Nasdaq Composite",
+  "aluminum": "Aluminiu",
+  "natural-gas": "Gaze naturale",
+  "soybean-oil": "Ulei de soia",
+  "egx30": "EGX 30",
+  "asx-200": "ASX 200",
+  "tin": "Cositor",
+  "polkadot": "Polkadot",
+  "tasi": "Tadawul All Share (TASI)",
+  "heating-oil": "Combustibil de încălzire",
+  "copper": "Cupru",
+  "tsx": "S&P/TSX Composite",
+  "sunflower-oil": "Ulei de floarea-soarelui",
+  "gasoline": "Benzină",
+  "dow-jones": "Dow Jones",
+  "rice": "Orez",
+  "phosphate-rock": "Rocă fosfatică",
+  "orange": "Portocale"
+ },
+ "legal": {
+  "terms": [
+   "Prin folosirea {site} accepți acești termeni. Site-ul este oferit pentru informare generală.",
+   "Prețurile, graficele și estimările sunt orientative, pot fi întârziate sau greșite și nu trebuie folosite ca unică bază pentru o tranzacție sau o achiziție.",
+   "Nu poți copia datele în masă și nu le poți revinde. Pentru acces automatizat, folosește API-ul nostru gratuit și menționează site-ul.",
+   "Putem modifica sau opri oricând orice parte a serviciului și nu răspundem pentru pierderile rezultate din utilizarea lui."
+  ],
+  "cookies": [
+   "Folosim doar stocarea din browser necesară pentru a reține limba, țara și tema ta.",
+   "Reclamele, atunci când sunt active, sunt difuzate de Google AdSense, care poate seta cookie-uri pentru a afișa reclame relevante. Poți gestiona acest lucru în setările de reclame Google.",
+   "Vizitatorilor din regiuni care cer consimțământ li se va cere permisiunea înainte de utilizarea cookie-urilor publicitare."
+  ],
+  "developers": [
+   "API-ul nostru de prețuri este gratuit pentru proiecte mici. Creează o cheie mai jos și trimite-o în antetul x-api-key.",
+   "Endpoint-uri: /v1/overview pentru toate prețurile și performanța, /v1/chart/SYMBOL?days=365 pentru istoric, /v1/rates pentru cursurile valutare.",
+   "Cheile gratuite permit 1.000 de cereri pe zi. Răspunsurile sunt păstrate în cache un minut; te rugăm să nu faci apeluri mai frecvent.",
+   "Menționează site-ul când afișezi prețurile noastre."
+  ],
+  "contact": [
+   "Întrebări, corecturi sau solicitări de parteneriat: folosește adresa de contact publicată pe această pagină când site-ul va fi live.",
+   "Dacă vezi un preț greșit, spune-ne activul, țara și unde ai văzut valoarea corectă."
+  ],
+  "about": [
+   "{site} afișează prețuri live pentru aur, argint, alte metale, energie, produse agricole, acțiuni, indici bursieri, criptomonede și valute în propria ta monedă, pentru multe țări și limbi.",
+   "Prețurile provin din fluxuri publice de date de piață și se actualizează la câteva minute. Unele prețuri sunt actualizate din pagini publice sau manual și își arată sursa.",
+   "Estimările locale de vânzare adaugă la prețul global taxele, manoperă și primele obișnuite ale dealerilor, cu sursele și data indicate. Sunt estimări, nu oferte.",
+   "Oferim și calculatoare pentru valoarea aurului, zakat, profit și unități, un convertor valutar și alerte de preț."
+  ],
+  "disclaimer": [
+   "{site} nu este broker, bancă sau consilier financiar și nu oferă consultanță de investiții.",
+   "Estimările locale de vânzare cu amănuntul, primele pentru lingouri și valorile de răscumpărare sunt estimări bazate pe surse publice. Magazinele diferă; confirmă întotdeauna prețul cu vânzătorul.",
+   "Performanța trecută nu prevede rezultatele viitoare. Investițiile în metale, acțiuni și criptomonede comportă riscuri, inclusiv pierderea banilor investiți."
+  ],
+  "privacy": [
+   "Nu cerem conturi sau date personale. Stocăm în browserul tău doar alegerea de limbă, țară și temă.",
+   "Reclamele, atunci când sunt activate, sunt servite de Google AdSense, care poate folosi cookie-uri pentru a afișa reclame relevante. Poți gestiona acest lucru în setările de reclame Google.",
+   "Pot fi colectate statistici anonime și agregate ale vizitelor pentru a îmbunătăți site-ul."
+  ]
+ },
+ "kw": {
+  "per_gram": "pe gram",
+  "used": "second hand",
+  "zakat": "zakat",
+  "today": "azi",
+  "chart": "grafic",
+  "rate": "curs",
+  "karat": "carate",
+  "bar": "lingou",
+  "live": "live",
+  "calculator": "calculator",
+  "ounce": "uncie",
+  "price": "preț",
+  "convert": "convertor"
  }
 }
