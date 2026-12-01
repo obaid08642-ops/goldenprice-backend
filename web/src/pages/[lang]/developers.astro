@@ -10,7 +10,7 @@ import { SITE_NAME } from "../../lib/paths";
 import { PLANS } from "../../../../plans.js";
 export function getStaticPaths() { return LANG_CODES.map((lang) => ({ params: { lang }, props: { lang } })); }
 const { lang } = Astro.props as { lang: Lang };
-const country = COUNTRIES.find((c) => langsFor(c)[0] === lang) ?? COUNTRIES.find((c) => c.code === "US")!;
+const country = COUNTRIES.find((c) => langsFor(c)[0] === lang) ?? COUNTRIES.find((c) => langsFor(c).includes(lang)) ?? COUNTRIES.find((c) => c.code === "US")!;
 const api = (import.meta.env.PUBLIC_API_URL as string) || "https://goldenprice-backend.onrender.com";
 const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
 const title = t(lang, "dv_title");

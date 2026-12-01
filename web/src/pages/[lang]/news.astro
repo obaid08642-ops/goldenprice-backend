@@ -12,7 +12,7 @@ import { SITE_NAME } from "../../lib/paths";
 import FC from "../../data/forecasts.json";
 export function getStaticPaths() { return LANG_CODES.map((lang) => ({ params: { lang }, props: { lang } })); }
 const { lang } = Astro.props as { lang: Lang };
-const country = COUNTRIES.find((c) => langsFor(c)[0] === lang) ?? COUNTRIES.find((c) => c.code === "US")!;
+const country = COUNTRIES.find((c) => langsFor(c)[0] === lang) ?? COUNTRIES.find((c) => langsFor(c).includes(lang)) ?? COUNTRIES.find((c) => c.code === "US")!;
 const data = await getData();
 const HEADLINE = ["GOLD", "SILVER", "PLAT", "COPPER", "BRENT", "WTI", "BTC", "ETH"];
 const rows = HEADLINE.map((sym) => ({ sym, item: data.items?.[sym], asset: ASSETS.find((a) => a.sym === sym) })).filter((r) => r.item && r.asset);

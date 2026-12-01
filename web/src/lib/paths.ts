@@ -17,6 +17,12 @@ export const combos = () => COUNTRIES.flatMap((c) => LANG_CODES.filter((l) => is
 export const litePage = (slug: string) => slug === "" || ["markets", "rates", "calculators", "silver", "platinum", "palladium"].includes(slug);
 export const LIGHT_PAGES = ["", "markets"];
 export const pageExists = (lang: Lang, c: Country, slug: string, assetSlugs: string[]) => slug === "costs" ? isPrimary(lang, c) && hasCosts(c.code) : slug === "coins" ? isPrimary(lang, c) && hasCoins(c.code) : c.lite && !litePage(slug) ? false : isPrimary(lang, c) ? (slug === "" || ["markets", "rates", "calculators", "compare"].includes(slug) || assetSlugs.includes(slug)) : LIGHT_PAGES.includes(slug);
-/** long-tail assets (stocks, extra crypto, pairs...) have one global page per language: /{lang}/p/{slug}/ */
-export const assetUrl = (lang: Lang, cc: string, a: { slug: string; tail: boolean }) => (a.tail ? `/${lang}/p/${a.slug}/` : url(lang, cc, a.slug));
+/** Link target for an asset inside a country context. Country asset pages are
+ * generated only for priced CORE assets (in lite countries only for the
+ * litePage set); long-tail assets live on the global page /{lang}/p/{slug}/.
+ * Returns null when the asset has no page in this country, so callers can
+ * fall back instead of linking to a 404. pricedCore = slugs of CORE assets
+ * that have a price in the current data snapshot (mirrors [page].astro). */
+export const assetHref = (lang: Lang, c: Country, a: { slug: string; tail: boolean }, pricedCore: string[]): string | null =>
+  a.tail ? `/${lang}/p/${a.slug}/` : a.slug === "gold" ? url(lang, c.code) : pageExists(lang, c, a.slug, pricedCore) ? url(lang, c.code, a.slug) : null;
 export { ASSETS };

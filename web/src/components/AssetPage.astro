@@ -10,7 +10,7 @@ import { t } from "../i18n/ui";
 import { countryName, currencyName, fmt } from "../lib/format";
 import { getData } from "../lib/api";
 import { iconFor } from "../lib/icons";
-import { url, assetUrl, isPrimary, pageExists } from "../lib/paths";
+import { url, assetHref, isPrimary, pageExists } from "../lib/paths";
 import { assetName, defaultUnit, hasPrice, local, renderBars, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderSide, renderStats, renderContent, renderTicker, renderHomeCats, renderUsed, unitLabel, type Ctx } from "../lib/render";
 
 interface Props { lang: Lang; country: Country; view: "asset" | "markets" | "rates" | "calc" | "compare"; asset?: Asset | null; tail?: boolean }
@@ -32,6 +32,7 @@ const isFx = a.kind === "forex";
 const title = view === "asset" ? (tail ? t(lang, "tail_title", { a: aName }) : isIdx ? t(lang, "title_idx", { a: aName, country: cn }) : t(lang, "title", { a: aName, country: cn, u: uName, cur: country.cur })) : view === "markets" ? t(lang, "list_title", { country: cn }) : view === "rates" ? t(lang, "rates_page_title", { country: cn }) : view === "compare" ? t(lang, "cmp_page_title", { country: cn }) : t(lang, "calc_page_title", { country: cn });
 const description = view === "asset" ? (tail ? t(lang, "tail_desc", { a: aName }) : isIdx ? t(lang, "desc_idx", { a: aName }) : t(lang, "desc", { a: aName, country: cn, cur: country.cur })) : view === "markets" ? t(lang, "list_desc", { country: cn, cur: country.cur }) : view === "rates" ? t(lang, "rates_desc", { cur: country.cur }) : view === "compare" ? t(lang, "cmp_desc") : t(lang, "calc_page_desc", { cur: country.cur });
 const allSlugs = ASSETS.filter((x) => hasPrice(data, x)).map((x) => x.slug);
+const pricedCoreSlugs = CORE.filter((x) => data.items[x.sym]?.price != null).map((x) => x.slug);
 const primary = tail ? true : isPrimary(lang, country);
 // hreflang: this page in the other indexable languages of the same country, plus x-default
 const alternates = tail ? LANG_CODES.map((l) => ({ hreflang: l, href: `/${l}/p/${asset!.slug}/` })) : langsFor(country).map((l) => ({ hreflang: `${l}-${country.code}`, href: url(l, country.code, slug) }));
@@ -60,7 +61,7 @@ const kw = keywordsFor(lang, country.code);
 // linked — they would point at the page the visitor is already on.
 const related: { text: string; href: string }[] = view === "asset"
   ? (kw ? Object.entries(kw).filter(([k]) => k !== "_general" && k !== a.slug)
-      .flatMap(([k, phrases]) => { const ax = ASSETS.find((x) => x.slug === k); return ax && phrases?.[0] ? [{ text: phrases[0], href: assetUrl(lang, country.code, ax) }] : []; })
+      .flatMap(([k, phrases]) => { const ax = ASSETS.find((x) => x.slug === k); const href = ax && hasPrice(data, ax) ? assetHref(lang, country, ax, pricedCoreSlugs) : null; return ax && phrases?.[0] && href ? [{ text: phrases[0], href }] : []; })
       .slice(0, 10) : [])
   : (kw?._general ?? []).slice(0, 10).map((text) => ({ text, href: url(lang, country.code) }));
 const kwSearch = view === "asset" ? kw?.[a.slug]?.[0] : undefined;
@@ -167,7 +168,7 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
 
     {view !== "calc" && view !== "rates" && view !== "compare" && (
       <div class="tiles">
-        {sameKind.map((x) => <a class:list={["tile", { on: x.slug === a.slug && view === "asset" }]} href={assetUrl(lang, country.code, x)}><i class="ic3" data-k={x.kind}><img src={iconFor(x)} alt="" width="30" height="30" loading="lazy" decoding="async" /></i>{assetName(lang, x)}</a>)}
+        {sameKind.map((x) => <a class:list={["tile", { on: x.slug === a.slug && view === "asset" }]} href={assetHref(lang, country, x, pricedCoreSlugs) ?? url(lang, country.code, "markets")}><i class="ic3" data-k={x.kind}><img src={iconFor(x)} alt="" width="30" height="30" loading="lazy" decoding="async" /></i>{assetName(lang, x)}</a>)}
       </div>
     )}
 
