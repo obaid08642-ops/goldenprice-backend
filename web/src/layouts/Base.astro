@@ -4,9 +4,9 @@ import "../i18n/load";
 import { LANGS, dirOf, bcpOf, type Lang } from "../data/languages";
 import { COUNTRIES, langsFor, type Country } from "../data/countries";
 import { ASSETS } from "../data/assets";
-import { t } from "../i18n/ui";
+import { t, kwOf } from "../i18n/ui";
 import { countryName } from "../lib/format";
-import { url, SITE_NAME, pageExists } from "../lib/paths";
+import { url, SITE_NAME, brandName, pageExists } from "../lib/paths";
 import { hasCosts } from "../data/costs";
 import { hasCoins } from "../data/coins";
 import { assetName } from "../lib/render";
@@ -49,12 +49,12 @@ const fonts = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href={fonts} />
   <script is:inline>try{var s=localStorage.getItem("theme");if(s==="dark"||s==="light")document.documentElement.setAttribute("data-theme",s)}catch(e){}</script>
-  {slug === "" && !tail && <script type="application/ld+json" set:html={JSON.stringify([{ "@context": "https://schema.org", "@type": "Organization", name: SITE_NAME, url: site + "/", logo: site + "/logo.png" }, { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: site + "/" }])} />}
+  {slug === "" && !tail && <script type="application/ld+json" set:html={JSON.stringify([{ "@context": "https://schema.org", "@type": "Organization", name: brandName(lang), url: site + "/", logo: site + "/logo.png" }, { "@context": "https://schema.org", "@type": "WebSite", name: brandName(lang), url: site + "/" }])} />}
   {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
 </head>
 <body>
   <header class="hd"><div class="hd-in">
-    <a class="lg" href={url(lang, country.code)}><img class="lg-img" src="/logo.svg" width="30" height="30" alt="" />{SITE_NAME}</a>
+    <a class="lg" href={url(lang, country.code)}><img class="lg-img" src="/logo.svg" width="30" height="30" alt="" />{brandName(lang)}<span class="lv"><span class="lv-dot"></span>{kwOf(lang, "live")}</span></a>
     <nav class="nav" aria-label="Main">
       {nav.map(([a, s]) => <a href={url(lang, country.code, s)} class:list={{ on: s === slug }}>{assetName(lang, bySlug(a))}</a>)}
       <a href={url(lang, country.code, "markets")} class:list={{ on: slug === "markets" }}>{t(lang, "nav_all")}</a>

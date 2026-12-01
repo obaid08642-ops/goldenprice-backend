@@ -14,13 +14,13 @@
   "u_gallon": "galon",
   "u_bushel": "bushel",
   "u_lb": "livră",
-  "u_cwt": "chintal",
+  "u_cwt": "sută de livre (cwt)",
   "u_coin": "monedă",
   "u_point": "puncte",
   "global_vs_local": "Preț global vs. local",
   "global_price": "Preț global",
   "local_estimate": "Estimare locală",
-  "est_retail": "Preț estimat de vânzare cu amănuntul, inclusiv manopera",
+  "est_retail": "Preț estimat de vânzare cu amănuntul, inclusiv manoperă",
   "est_note": "Doar o estimare. Magazinele diferă la taxe, manoperă și marje.",
   "karat_title": "{a} după carate",
   "karat": "Carate",
@@ -60,7 +60,7 @@
   "q1": "Care este prețul {a} în {country} azi?",
   "a1": "Prețul {a} în {country} azi este de {p} {cur} pe {u}. Este prețul spot global convertit la cursul de schimb cel mai recent și actualizat la câteva minute.",
   "q2": "De ce prețul local este diferit de cel global?",
-  "a2": "Magazinele adaugă la prețul spot global manopera, taxele, taxele de import și marja dealerului, așa că prețul de vânzare în {country} este de obicei mai mare.",
+  "a2": "Magazinele adaugă la prețul spot global manoperă, taxele, taxele de import și marja dealerului, așa că prețul de vânzare în {country} este de obicei mai mare.",
   "q3": "Cât de des se actualizează prețul?",
   "a3": "Prețurile live de piață se actualizează la câteva minute. Prețurile fără flux live se actualizează manual și arată ora ultimei actualizări.",
   "title": "Prețul {a} în {country} azi | pe {u} în {cur}",
@@ -82,7 +82,7 @@
   "bars_title": "Lingouri și monede {a}: preț de cumpărare și vânzare în {cur}",
   "bar_size": "Greutate",
   "bar_buy": "Cumpărare de la dealer",
-  "bar_sell": "Vânzare înapoi",
+  "bar_sell": "Vânzare către dealer",
   "bar_prem": "Primă față de spot",
   "bars_note": "Prețuri tipice ale dealerilor, bazate pe prețul global plus prima obișnuită. Prețurile reale variază în funcție de magazin și zi.",
   "used_title": "{a} second hand și resturi: preț de răscumpărare pe gram în {cur}",
@@ -110,7 +110,7 @@
   "zakat_nisab_silver": "Nisab argint (595 de grame)",
   "zakat_gold_g": "Aurul tău, în grame (echivalent 24K)",
   "zakat_silver_g": "Argintul tău, în grame",
-  "zakat_due": "Zakat datorat (2.5%)",
+  "zakat_due": "Zakat datorat (2,5%)",
   "zakat_note": "Zakatul se datorează pentru averea deținută un an lunar peste nisab. Este un ghid; consultă un savant pentru cazul tău.",
   "zakat_below": "Sub nisab: nu se datorează zakat pentru această sumă.",
   "related_title": "Căutări populare",
@@ -211,7 +211,7 @@
   "costs_asof": "Date la {date}",
   "costs_source": "Sursă: {src}",
   "costs_note": "Aceste cifre se schimbă lent, sunt actualizate la câteva luni și sunt afișate doar acolo unde există o sursă publicată.",
-  "u_sheet": "foaie",
+  "u_sheet": "placă",
   "u_m3": "metru cub",
   "nav_coins": "Monede și unități",
   "coins_title": "Monede și unități de aur în {country}: valoarea conținutului de aur",
@@ -220,7 +220,7 @@
   "coin_fine": "Puritate",
   "coin_pure": "Aur pur",
   "coin_value": "Valoarea aurului",
-  "coins_note": "Doar conținutul de aur, la prețul spot în timp real. Prețurile dealerilor includ prime, taxe de confecționare și impozite, deci sunt mai mari."
+  "coins_note": "Doar conținutul de aur, la prețul spot în timp real. Prețurile dealerilor includ prime, manoperă și impozite, deci sunt mai mari."
  },
  "assets": {
   "gold": "Aur",
@@ -287,9 +287,9 @@
   "oats": "Ovăz",
   "orange-juice": "Suc de portocale",
   "live-cattle": "Bovine vii",
-  "feeder-cattle": "Viței de îngrășat",
-  "lean-hogs": "Porci vii",
-  "milk": "Lapte (Class III)",
+  "feeder-cattle": "Bovine de îngrășat",
+  "lean-hogs": "Porci slabi",
+  "milk": "Lapte (Clasa III)",
   "lumber": "Cherestea",
   "coal": "Cărbune (Newcastle)",
   "tea": "Ceai",
@@ -323,13 +323,20 @@
   "chart": "grafic",
   "convert": "convertor",
   "calculator": "calculator",
-  "zakat": "zakat"
+  "zakat": "zakat",
+  "forecast": "prognoză",
+  "futures": "futures",
+  "history": "istoric",
+  "jewelry": "bijuterii",
+  "news": "știri",
+  "scrap": "fier vechi",
+  "world": "mondial"
  },
  "legal": {
   "about": [
-   "{site} afișează prețuri live pentru aur, argint, alte metale, petrol, gaze, mărfuri agricole, indici bursieri și criptomonede în propria ta monedă, pentru multe țări și limbi.",
-   "Prețurile provin din fluxuri publice de date de piață și se actualizează la câteva minute. Unele prețuri se actualizează manual și arată ora ultimei actualizări.",
-   "Estimările locale de vânzare adaugă la prețul global taxele, manopera și primele obișnuite ale dealerilor. Sunt estimări, nu oferte.",
+   "{site} afișează prețuri live pentru aur, argint, alte metale, energie, produse agricole, acțiuni, indici bursieri, criptomonede și valute în propria ta monedă, pentru multe țări și limbi.",
+   "Prețurile provin din fluxuri publice de date de piață și se actualizează la câteva minute. Unele prețuri sunt actualizate din pagini publice sau manual și își arată sursa.",
+   "Estimările locale de vânzare adaugă la prețul global taxele, manoperă și primele obișnuite ale dealerilor, cu sursele și data indicate. Sunt estimări, nu oferte.",
    "Oferim și calculatoare pentru valoarea aurului, zakat, profit și unități, un convertor valutar și alerte de preț."
   ],
   "privacy": [
@@ -569,7 +576,7 @@
    ]
   },
   "lumber": {
-   "about": "Contractele futures pe lemn urmăresc prețul lemnului de rășinoase folosit la construcția caselor, cotat pe 1.000 de picioare-placă.",
+   "about": "Contractele futures pe lemn urmăresc prețul lemnului de rășinoase folosit la construcția caselor, cotat pe 1.000 board feet.",
    "drivers": [
     "Începerea construcțiilor de locuințe și ratele ipotecare",
     "Producția fabricilor de cherestea și incendiile de pădure",
@@ -621,7 +628,7 @@
    "about": "Contractele futures pe benzină urmăresc prețurile en-gros ale benzinei, în dolari americani pe galon.",
    "drivers": [
     "Prețul petrolului brut",
-    "Producția rafinăriilor și sezonul de conducere",
+    "Producția rafinăriilor și sezonul de vară al călătoriilor cu mașina",
     "Stocurile și reglementările"
    ],
    "uses": [

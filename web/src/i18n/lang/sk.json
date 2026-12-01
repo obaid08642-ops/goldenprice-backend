@@ -79,10 +79,10 @@
   "cat_agri": "Poľnohospodárstvo",
   "cat_index": "Akciové indexy",
   "cat_crypto": "Kryptomeny",
-  "bars_title": "{a} zlatné tehly a mince: kúpna a predajná cena v {cur}",
+  "bars_title": "{a} tehly a mince: kúpna a predajná cena v {cur}",
   "bar_size": "Veľkosť",
   "bar_buy": "Nákup u predajcu",
-  "bar_sell": "Výkup späť",
+  "bar_sell": "Predaj predajcovi",
   "bar_prem": "Prirážka k spotovej cene",
   "bars_note": "Typické ceny predajcov vychádzajú zo svetovej ceny plus obvyklá prirážka. Skutočné ceny sa líšia podľa predajne a dňa.",
   "used_title": "Použité a šrotové {a}: výkupná cena za gram v {cur}",
@@ -138,7 +138,7 @@
   "source_note": "Zdroj: {s}. Ceny sú orientačné a môžu byť oneskorené.",
   "about_stock": "Akcie {a} sa obchodujú v mene {c}. Stránka zobrazuje najnovšiu oneskorenú cenu, zmenu za dnešok a za dlhšie obdobia, a rovnakú cenu prepočítanú do iných mien.",
   "about_forex": "{a} ukazuje, koľko jednotiek druhej meny získate za jednu jednotku prvej meny. Kurzy sa menia podľa úrokových sadzieb, inflácie, obchodu a ekonomických správ oboch krajín.",
-  "about_crypto": "{a} je kryptomena. Jej cenu určuje obchodovanie na burzách počas celého dňa a môže sa rýchlo meniť. Stránka zobrazuje cenu v reálnom čase, zmeny za rôzne obdobia a cenu v iných menách.",
+  "about_crypto": "{a} je kryptomena. Jej cenu určuje obchodovanie na burzách nepretržite (24 hodín denne) a môže sa rýchlo meniť. Stránka zobrazuje cenu v reálnom čase, zmeny za rôzne obdobia a cenu v iných menách.",
   "about_commodity": "{a} je obchodovaná komodita. Jej cena sleduje ponuku, dopyt, počasie, meny a správy. Stránka zobrazuje najnovšiu cenu, zmeny za rôzne obdobia a cenu v iných menách.",
   "about_index": "{a} meria, ako sa darí košíku akcií. Hodnota je v indexových bodoch a mení sa s cenami akcií spoločností, ktoré do neho patria.",
   "tail_list_title": "Akcie, kryptomeny, menové páry a ďalšie komodity",
@@ -211,7 +211,7 @@
   "costs_asof": "Údaje k {date}",
   "costs_source": "Zdroj: {src}",
   "costs_note": "Tieto údaje sa menia pomaly, obnovujú sa každých niekoľko mesiacov a zobrazujú sa iba tam, kde existuje zverejnený zdroj.",
-  "u_sheet": "hárok",
+  "u_sheet": "doska",
   "u_m3": "kubický meter",
   "nav_coins": "Mince a jednotky",
   "coins_title": "Zlaté mince a jednotky v krajine {country}: hodnota obsahu zlata",
@@ -283,12 +283,12 @@
   "kospi": "KOSPI",
   "euro-stoxx-50": "Euro Stoxx 50",
   "soybean-oil": "Sójový olej",
-  "soybean-meal": "Sójová múka",
+  "soybean-meal": "Sójový šrot",
   "oats": "Ovos",
   "orange-juice": "Pomarančový džús",
   "live-cattle": "Živý dobytok",
   "feeder-cattle": "Výkrmový dobytok",
-  "lean-hogs": "Ošípané na výkrm",
+  "lean-hogs": "Chudé bravčové mäso",
   "milk": "Mlieko (trieda III)",
   "lumber": "Drevo",
   "coal": "Uhlie (Newcastle)",
@@ -301,7 +301,7 @@
   "urea": "Močovina (hnojivo)",
   "dap": "DAP (hnojivo)",
   "potash": "Draselná soľ (chlorid draselný)",
-  "phosphate-rock": "Fosforečnan (fosfátová hornina)",
+  "phosphate-rock": "Fosfátová hornina",
   "beef": "Hovädzie mäso",
   "chicken": "Kuracie mäso",
   "banana": "Banány",
@@ -323,7 +323,14 @@
   "chart": "graf",
   "convert": "prevodník",
   "calculator": "kalkulačka",
-  "zakat": "zakát"
+  "zakat": "zakát",
+  "forecast": "prognóza",
+  "futures": "futures",
+  "history": "história",
+  "jewelry": "šperky",
+  "news": "správy",
+  "scrap": "šrot",
+  "world": "svetová"
  },
  "legal": {
   "about": [
@@ -344,7 +351,7 @@
   "terms": [
    "Používaním {site} súhlasíte s týmito podmienkami. Stránka slúži na všeobecné informácie.",
    "Ceny, grafy a odhady sú orientačné, môžu byť oneskorené alebo nesprávne a nesmú sa používať ako jediný podklad pre obchod alebo nákup.",
-   "Údaje nesmiete kopírovať vo veľkom rozsahu ani ich ďalej predávať. Na automatizovaný prístup používajte náše bezplatné API a uveďte zdroj stránky.",
+   "Údaje nesmiete kopírovať vo veľkom rozsahu ani ich ďalej predávať. Na automatizovaný prístup používajte naše bezplatné API a uveďte zdroj stránky.",
    "Kedykoľvek môžeme zmeniť alebo ukončiť ktorúkoľvek časť služby a nezodpovedáme za straty vzniknuté jej použitím."
   ],
   "disclaimer": [
@@ -548,7 +555,7 @@
    "about": "Oceľ je zliatina železa, ktorá sa používa takmer vo všetkých odvetviach. Zobrazená cena platí pre betonársku výstuž v Číne, prepočítanú na americké doláre za metrickú tonu.",
    "drivers": [
     "Dopyt stavebníctva",
-    "Náklady na železnú rudu a koks",
+    "Náklady na železnú rudu a koksovateľné uhlie",
     "Vládne limity výroby"
    ],
    "uses": [
@@ -581,26 +588,26 @@
    ]
   },
   "wti-oil": {
-   "about": "WTI je americký referenčný ukazovateľ pre surovú ropu, uvádzaný za barel a dodávaný v Cushingu v Oklahome.",
+   "about": "WTI je americká referenčná cena surovej ropy, uvádzaná za barel a dodávaná v Cushingu v Oklahome.",
    "drivers": [
     "Rozhodnutia OPEC a americkej produkcie",
     "Globálny hospodársky rast",
     "Zásoby, geopolitika a americký dolár"
    ],
    "uses": [
-    "Benzín, nafta a leteckého petrolej",
+    "Benzín, nafta a letecký petrolej",
     "Plasty a chemikálie"
    ]
   },
   "brent-oil": {
-   "about": "Brent je globálny referenčný ukazovateľ pre surovú ropu, uvádzaný za barel, a určuje cenu väčšiny ropy obchodovanej mimo USA.",
+   "about": "Brent je globálna referenčná cena surovej ropy, uvádzaná za barel, a určuje cenu väčšiny ropy obchodovanej mimo USA.",
    "drivers": [
     "Rozhodnutia OPEC+ o produkcii",
     "Globálny dopyt, najmä z Číny a Indie",
     "Konflikty a sankcie v krajinách producentoch"
    ],
    "uses": [
-    "Benzín, nafta a leteckého petrolej",
+    "Benzín, nafta a letecký petrolej",
     "Plasty a chemikálie"
    ]
   },
@@ -621,7 +628,7 @@
    "about": "Terminové kontrakty na benzín sledujú veľkoobchodné ceny benzínu v amerických dolároch za galón.",
    "drivers": [
     "Cena ropy",
-    "Produkcia rafinérií a sezóna jazdy",
+    "Produkcia rafinérií a letná sezóna cestovania autom",
     "Zásoby a predpisy"
    ],
    "uses": [
@@ -666,7 +673,7 @@
    ]
   },
   "soybeans": {
-   "about": "Sójové bôby sa spracúvajú na olej a múku. Cena sa uvádza za bušel na čikagskej burze.",
+   "about": "Sójové bôby sa spracúvajú na olej a šrot. Cena sa uvádza za bušel na čikagskej burze.",
    "drivers": [
     "Úrody v USA, Brazílii a Argentíne",
     "Dopyt čínskeho dovozu",
@@ -679,7 +686,7 @@
    ]
   },
   "rice": {
-   "about": "Neopracovaná ryža je základnou potravinou pre miliardy ľudí. Cena sa uvádza za cwt na čikagskej burze.",
+   "about": "Nelúpaná ryža je základnou potravinou pre miliardy ľudí. Cena sa uvádza za cwt na čikagskej burze.",
    "drivers": [
     "Podmienky monzúnu a zberu v Ázii",
     "Exportné pravidlá Indie, Thajska a Vietnamu",
@@ -736,7 +743,7 @@
    ]
   },
   "bitcoin": {
-   "about": "Bitcoin je prvá a najväčšia kryptomena. Obchoduje sa na burzách počas celého dňa a jeho ponuka je obmedzená na 21 miliónov mincí.",
+   "about": "Bitcoin je prvá a najväčšia kryptomena. Obchoduje sa na burzách nepretržite (24 hodín denne) a jeho ponuka je obmedzená na 21 miliónov mincí.",
    "drivers": [
     "Dopyt investorov a toky ETF",
     "Úrokové sadzby a chuť podstupovať riziko",
@@ -840,7 +847,7 @@
    ]
   },
   "nasdaq": {
-   "about": "Nasdaq Composite sleduje tisíce akcií kótovaných na Nasdaqu, s silnou váhou technologických spoločností.",
+   "about": "Nasdaq Composite sleduje tisíce akcií kótovaných na Nasdaqu, so silnou váhou technologických spoločností.",
    "drivers": [
     "Zisky spoločností",
     "Úrokové sadzby a inflácia",

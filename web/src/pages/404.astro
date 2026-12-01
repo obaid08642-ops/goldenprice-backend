@@ -1,5 +1,19 @@
 ---
 import { SITE_NAME } from "../lib/paths";
+import { LANG_CODES } from "../data/languages";
+const langs = JSON.stringify(LANG_CODES);
 ---
 <!doctype html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>404 – {SITE_NAME}</title><meta name="robots" content="noindex" /></head>
-<body style="font-family:system-ui;padding:2rem"><h1>Page not found</h1><p><a href="/">Go to the live prices</a></p></body></html>
+<body style="font-family:system-ui;padding:2rem;max-width:40rem;margin:auto">
+<h1 id="h">Page not found</h1>
+<p><a id="home" href="/">Go to the live prices</a></p>
+<script define:vars={{ langs }}>
+  const seg = location.pathname.split("/").filter(Boolean)[0];
+  const lang = langs.includes(seg) ? seg : "en";
+  const ar = lang === "ar" || lang === "fa" || lang === "ur";
+  document.documentElement.lang = lang;
+  if (ar) document.documentElement.dir = "rtl";
+  if (lang === "ar") { document.getElementById("h").textContent = "الصفحة غير موجودة"; document.getElementById("home").textContent = "الذهاب إلى الأسعار المباشرة"; }
+  document.getElementById("home").href = "/" + lang + "/";
+</script>
+</body></html>

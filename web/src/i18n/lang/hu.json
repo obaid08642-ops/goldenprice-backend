@@ -12,9 +12,9 @@
   "u_barrel": "hordó",
   "u_mmbtu": "MMBtu",
   "u_gallon": "gallon",
-  "u_bushel": "busel",
+  "u_bushel": "bushel",
   "u_lb": "font",
-  "u_cwt": "mázsa",
+  "u_cwt": "száz font (cwt)",
   "u_coin": "érme",
   "u_point": "pont",
   "global_vs_local": "Globális és helyi ár",
@@ -115,7 +115,7 @@
   "zakat_below": "A nisszáb alatt: ezen összeg után nem jár zakát.",
   "related_title": "Népszerű keresések",
   "retail_basis": "{n} helyi forrás alapján, ellenőrizve: {d}.",
-  "u_share": "részesedés",
+  "u_share": "részvény",
   "u_rate": "árfolyam",
   "u_mbf": "1000 board feet",
   "cat_stock": "Részvények",
@@ -138,7 +138,7 @@
   "source_note": "Forrás: {s}. Az árak tájékoztató jellegűek, késhetnek.",
   "about_stock": "A(z) {a} részvényeinek ára {c} pénznemben van feltüntetve. Az oldal a legutóbbi, késleltetett árat, a napi és hosszabb távú változást, valamint ugyanezt az árat más pénznemekben mutatja.",
   "about_forex": "A(z) {a} megmutatja, hogy az első pénznem egy egysége mennyi második pénznemet ér. Az árfolyamot a kamatok, az infláció, a kereskedelem és mindkét ország gazdasági hírei mozgatják.",
-  "about_crypto": "A(z) {a} egy kriptovaluta. Árát a tőzsdéken folyó kereskedés szabja meg, egész nap, és gyorsan változhat. Az oldal mutatja az élő árat, a változást különböző időszakokra és az árat más pénznemekben.",
+  "about_crypto": "A(z) {a} egy kriptovaluta. Árát a tőzsdéken folyó, éjjel-nappal zajló kereskedés szabja meg, és gyorsan változhat. Az oldal mutatja az élő árat, a változást különböző időszakokra és az árat más pénznemekben.",
   "about_commodity": "A(z) {a} kereskedett nyersanyag. Árát a kínálat, a kereslet, az időjárás, a pénznemek és a hírek alakítják. Az oldal mutatja a legutóbbi árat, a változást különböző időszakokra és az árat más pénznemekben.",
   "about_index": "A(z) {a} egy részvénykosár teljesítményét méri. Az értéke indexpontban van megadva, és a benne szereplő cégek részvényárfolyamaival együtt mozog.",
   "tail_list_title": "Részvények, kriptovaluták, devizapárok és további nyersanyagok",
@@ -220,7 +220,7 @@
   "coin_fine": "Finomság",
   "coin_pure": "Tiszta arany",
   "coin_value": "Aranyérték",
-  "coins_note": "Csak az aranytartalom, az élő spot áron. A kereskedői árakban felárak, verési díjak és adók szerepelnek, ezért magasabbak."
+  "coins_note": "Csak az aranytartalom, az élő spot áron. A kereskedői árakban felárak, készítési díjak és adók szerepelnek, ezért magasabbak."
  },
  "assets": {
   "gold": "Arany",
@@ -287,9 +287,9 @@
   "oats": "Zab",
   "orange-juice": "Narancslé",
   "live-cattle": "Élő szarvasmarha",
-  "feeder-cattle": "Hízóborjú",
-  "lean-hogs": "Élő sertés",
-  "milk": "Tej (Class III)",
+  "feeder-cattle": "Hízómarha",
+  "lean-hogs": "Sovány sertés",
+  "milk": "Tej (III. osztály)",
   "lumber": "Fűrészáru",
   "coal": "Szén (Newcastle)",
   "tea": "Tea",
@@ -323,13 +323,20 @@
   "chart": "grafikon",
   "convert": "átváltó",
   "calculator": "kalkulátor",
-  "zakat": "zakát"
+  "zakat": "zakát",
+  "forecast": "előrejelzés",
+  "futures": "határidős",
+  "history": "története",
+  "jewelry": "ékszer",
+  "news": "hírek",
+  "scrap": "törtarany",
+  "world": "világpiaci"
  },
  "legal": {
   "about": [
-   "A(z) {site} élő árakat mutat aranyra, ezüstre és más fémekre, olajra, gázra, mezőgazdasági termékekre, tőzsdeindexekre és kriptovalutákra, a saját pénznemében, sok országra és nyelvre.",
-   "Az árak nyilvános piaci adatforrásokból származnak, és néhány percenként frissülnek. Egyes árak kézzel frissülnek, és megmutatják az utolsó frissítés idejét.",
-   "A helyi kiskereskedelmi becslések a globális árhoz hozzáadják a szokásos adókat, készítési díjakat és kereskedői felárakat. Ezek becslések, nem ajánlatok.",
+   "A(z) {site} élő árakat mutat aranyra, ezüstre és más fémekre, energiára, mezőgazdasági termékekre, részvényekre, tőzsdeindexekre, kriptovalutákra és pénznemekre, a saját pénznemében, sok országra és nyelvre.",
+   "Az árak nyilvános piaci adatforrásokból származnak, és néhány percenként frissülnek. Egyes árakat nyilvános oldalakról vagy kézzel frissítünk, és feltüntetjük a forrásukat.",
+   "A helyi kiskereskedelmi becslések a globális árhoz hozzáadják a szokásos adókat, készítési díjakat és kereskedői felárakat, a források és a dátum feltüntetésével. Ezek becslések, nem ajánlatok.",
    "Emellett aranyérték-, zakát-, haszon- és mértékegység-kalkulátort, valutaváltót és árriasztásokat is kínálunk."
   ],
   "privacy": [
@@ -457,7 +464,7 @@
    ]
   },
   "zinc": {
-   "about": "A cinket főleg az acél horganyzásával védik a rozsdától. Árát metrikus tonnánként jegyzik.",
+   "about": "A cinket főleg acél horganyzására használják a rozsda ellen. Árát metrikus tonnánként jegyzik.",
    "drivers": [
     "Acél- és építőipari kereslet",
     "Bányakínálat és olvasztóművek kibocsátása",
@@ -593,7 +600,7 @@
    ]
   },
   "brent-oil": {
-   "about": "A Brent a nyersolaj globális referenciaárfolyama, hordónként jegyzik, és az Egyesült Államokon kívül forgalmazott olaj nagy részének árát adja meg.",
+   "about": "A Brent a nyersolaj globális referenciaára, hordónként jegyzik, és az Egyesült Államokon kívül forgalmazott olaj nagy részének árát adja meg.",
    "drivers": [
     "OPEC+ termelési döntések",
     "Globális kereslet, különösen Kínából és Indiából",
@@ -621,7 +628,7 @@
    "about": "A benzin határidős ügyletei a nagykereskedelmi benzinárakat követik, amerikai dollárban, gallononként.",
    "drivers": [
     "Nyersolaj ára",
-    "Finomítói termelés és vezetési szezon",
+    "Finomítói termelés és nyári autózási szezon",
     "Készletek és szabályozás"
    ],
    "uses": [
@@ -679,7 +686,7 @@
    ]
   },
   "rice": {
-   "about": "A nyers rizs milliárdok alapélelmiszere. Árát centnerenként jegyzik a chicagói tőzsdén.",
+   "about": "A nyers rizs milliárdok alapélelmiszere. Árát száz fontonként (cwt) jegyzik a chicagói tőzsdén.",
    "drivers": [
     "Monszun és betakarítási körülmények Ázsiában",
     "India, Thaiföld és Vietnam exportszabályai",

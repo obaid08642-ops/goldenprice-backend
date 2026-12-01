@@ -1,4 +1,4 @@
-# GoldenPrice Backend
+# RadarPrice Backend
 
 Hybrid backend for Gold, Silver, Crypto, Oil/Gas and 17 Metals with:
 - Rotating providers (TwelveData → MetalPriceAPI → TheStreetGold)

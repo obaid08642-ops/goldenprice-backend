@@ -1,6 +1,6 @@
 import { defineConfig } from "@neon/config/v1";
 
-// Postgres only: prices + history for GoldenPrice.
+// Postgres only: prices + history for RadarPrice.
 export default defineConfig({
   // Branch policy: per-branch tuning
   branch: (branch) => {

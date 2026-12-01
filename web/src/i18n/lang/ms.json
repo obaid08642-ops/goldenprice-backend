@@ -20,8 +20,8 @@
   "global_vs_local": "Harga global vs. tempatan",
   "global_price": "Harga global",
   "local_estimate": "Anggaran tempatan",
-  "est_retail": "Anggaran harga runcit termasuk caj tempaan",
-  "est_note": "Anggaran sahaja. Kedai berbeza dari segi cukai, caj tempaan dan margin.",
+  "est_retail": "Anggaran harga runcit termasuk caj pembuatan",
+  "est_note": "Anggaran sahaja. Kedai berbeza dari segi cukai, caj pembuatan dan margin.",
   "karat_title": "{a} mengikut karat",
   "karat": "Karat",
   "purity": "Ketulenan",
@@ -35,9 +35,9 @@
   "markets_sub": "Harga semasa dalam {cur}",
   "list_title": "Harga logam, tenaga, komoditi dan kripto di {country}",
   "list_desc": "Harga semasa emas, perak, platinum, kuprum, minyak, gas, gandum, kopi, indeks saham, Bitcoin dan lain-lain dalam {cur}.",
-  "alerts_title": "Amaran harga",
+  "alerts_title": "Makluman harga",
   "alerts_desc": "Dapatkan pemberitahuan apabila harga mencapai sasaran anda, melalui telefon atau e-mel.",
-  "alerts_cta": "Cipta amaran",
+  "alerts_cta": "Cipta makluman",
   "search_ph": "Cari cth. harga {a} di {country}…",
   "search_btn": "Cari",
   "r1d": "1 Hari",
@@ -60,7 +60,7 @@
   "q1": "Berapakah harga {a} di {country} hari ini?",
   "a1": "Harga {a} di {country} hari ini ialah {p} {cur} setiap {u}. Ini ialah harga spot global yang ditukar pada kadar pertukaran terkini dan dikemas kini setiap beberapa minit.",
   "q2": "Mengapa harga tempatan berbeza daripada harga global?",
-  "a2": "Kedai menambah caj tempaan, cukai, duti import dan margin peniaga pada harga spot global, jadi harga runcit di {country} biasanya lebih tinggi.",
+  "a2": "Kedai menambah caj pembuatan, cukai, duti import dan margin peniaga pada harga spot global, jadi harga runcit di {country} biasanya lebih tinggi.",
   "q3": "Sekerap manakah harga dikemas kini?",
   "a3": "Harga pasaran semasa disegarkan setiap beberapa minit. Harga tanpa suapan semasa dikemas kini secara manual dan menunjukkan masa kemas kini terakhir.",
   "title": "Harga {a} di {country} hari ini | setiap {u} dalam {cur}",
@@ -287,16 +287,16 @@
   "oats": "Oat",
   "orange-juice": "Jus oren",
   "live-cattle": "Lembu hidup",
-  "feeder-cattle": "Lembu tenusan",
-  "lean-hogs": "Babi hidup",
-  "milk": "Susu (Class III)",
-  "lumber": "Kayu balak",
+  "feeder-cattle": "Lembu penggemuk",
+  "lean-hogs": "Babi tanpa lemak",
+  "milk": "Susu (Kelas III)",
+  "lumber": "Kayu gergaji",
   "coal": "Arang batu (Newcastle)",
   "tea": "Teh",
   "palm-oil": "Minyak sawit",
   "coconut-oil": "Minyak kelapa",
   "sunflower-oil": "Minyak bunga matahari",
-  "rapeseed-oil": "Minyak kanola",
+  "rapeseed-oil": "Minyak biji sesawi",
   "rubber": "Getah asli",
   "urea": "Baja urea",
   "dap": "Baja DAP",
@@ -308,14 +308,14 @@
   "orange": "Oren",
   "fish-meal": "Tepung ikan",
   "plywood": "Papan lapis",
-  "sawnwood": "Kayu balak (Malaysia)"
+  "sawnwood": "Kayu gergaji (Malaysia)"
  },
  "kw": {
   "price": "harga",
   "today": "hari ini",
   "live": "langsung",
   "rate": "kadar",
-  "per_gram": "per gram",
+  "per_gram": "setiap gram",
   "ounce": "auns",
   "bar": "jongkong",
   "used": "terpakai",
@@ -323,7 +323,14 @@
   "chart": "carta",
   "convert": "tukar",
   "calculator": "kalkulator",
-  "zakat": "zakat"
+  "zakat": "zakat",
+  "forecast": "ramalan",
+  "futures": "niaga hadapan",
+  "history": "sejarah",
+  "jewelry": "barang kemas",
+  "news": "berita",
+  "scrap": "sekerap",
+  "world": "dunia"
  },
  "legal": {
   "about": [
@@ -569,7 +576,7 @@
    ]
   },
   "lumber": {
-   "about": "Niaga hadapan kayu balak menjejaki harga kayu lembut yang digunakan untuk membina rumah, dinyatakan per 1,000 board feet.",
+   "about": "Niaga hadapan kayu gergaji menjejaki harga kayu lembut yang digunakan untuk membina rumah, dinyatakan per 1,000 board feet.",
    "drivers": [
     "Permulaan pembinaan rumah dan kadar gadai janji",
     "Output kilang papan dan kebakaran hutan",
@@ -621,7 +628,7 @@
    "about": "Niaga hadapan petrol menjejaki harga borong petrol dalam dolar AS per gelen.",
    "drivers": [
     "Harga minyak mentah",
-    "Output kilang penapisan dan musim memandu",
+    "Output kilang penapisan dan musim perjalanan musim panas",
     "Inventori dan peraturan"
    ],
    "uses": [
@@ -679,7 +686,7 @@
    ]
   },
   "rice": {
-   "about": "Beras kasar ialah makanan asas bagi berbilion orang. Harganya dinyatakan per hundredweight di bursa Chicago.",
+   "about": "Padi ialah makanan asas bagi berbilion orang. Harganya dinyatakan per hundredweight di bursa Chicago.",
    "drivers": [
     "Keadaan monsun dan tuaian di Asia",
     "Peraturan eksport India, Thailand dan Vietnam",
@@ -717,10 +724,10 @@
    "drivers": [
     "Tuaian di Ivory Coast dan Ghana",
     "Penyakit dan cuaca",
-    "Permintaan koko"
+    "Permintaan coklat"
    ],
    "uses": [
-    "Koko dan gula-gula",
+    "Coklat dan gula-gula",
     "Kosmetik"
    ]
   },

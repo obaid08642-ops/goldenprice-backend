@@ -1,12 +1,12 @@
 {
-  "name": "goldenprice-web",
+  "name": "radarprice-web",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "node scripts/check-retail.mjs $(ls src/data/retail | sed 's/\\.json//' | grep -v '^_') && NODE_USE_ENV_PROXY=1 node scripts/check-costs.mjs && NODE_USE_ENV_PROXY=1 node scripts/check-datasets.mjs && node scripts/check-i18n.mjs $(ls src/i18n/lang | sed 's/\\.json//') && node scripts/check-seo.mjs"
+    "check": "node scripts/check-retail.mjs $(ls src/data/retail | sed 's/\\.json//' | grep -v '^_') && NODE_USE_ENV_PROXY=1 node scripts/check-costs.mjs && NODE_USE_ENV_PROXY=1 node scripts/check-datasets.mjs && node scripts/check-i18n.mjs $(ls src/i18n/lang | sed 's/\\.json//') && node scripts/check-seo.mjs && node scripts/check-wiring.mjs"
   },
   "dependencies": {
     "astro": "^5.1.0"

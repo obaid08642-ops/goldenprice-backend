@@ -23,6 +23,7 @@ for (const [label, needle] of [
 const asset = read("src/components/AssetPage.astro");
 for (const [label, needle] of [
   ["BreadcrumbList JSON-LD", "BreadcrumbList"], ["FAQPage JSON-LD", "FAQPage"],
+  ["Dataset JSON-LD", '"Dataset"'], ["direct-answer block", 'class="card ans"'],
   ["x-default alternate", '"x-default"'],
 ]) if (!asset.includes(needle)) fail(`AssetPage.astro missing ${label}`);
 

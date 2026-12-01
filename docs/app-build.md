@@ -1,4 +1,4 @@
-# Mobile apps — build guide (Price Radar)
+# Mobile apps — build guide (Radar Price)
 
 The apps are a Capacitor shell over the live website (prices must always be
 fresh), scaffolded under `app/`. Everything up to signing and store submission
@@ -7,7 +7,7 @@ is prepared in the repo; the steps marked OWNER can only be done by the owner.
 ## What is in the repo
 
 - `app/package.json`, `app/capacitor.config.ts` — Capacitor 6 project config
-  (appId `com.priceradar.app`, name "Price Radar"; change before first
+  (appId `com.radarprice.app`, name "Radar Price"; change before first
   submission — the appId can never change afterwards).
 - `app/www/index.html` — offline placeholder bundled as webDir; at runtime the
   shell loads the production origin set in `capacitor.config.ts` (`server.url`).
@@ -35,7 +35,7 @@ generated native projects at release time.
 
 ## Store listing (draft text)
 
-- **Name:** Price Radar — Gold & Prices
+- **Name:** Radar Price — Gold & Prices
 - **Short description (en):** Live gold, silver, crypto and currency prices in
   your local currency, plus fuel, electricity and cost-of-living data.
 - **Short description (ar):** أسعار الذهب والفضة والعملات لحظة بلحظة بعملتك

@@ -12,9 +12,9 @@
   "u_barrel": "varil",
   "u_mmbtu": "MMBtu",
   "u_gallon": "galon",
-  "u_bushel": "büşel",
+  "u_bushel": "bushel",
   "u_lb": "libre",
-  "u_cwt": "kantar",
+  "u_cwt": "hundredweight",
   "u_coin": "sikke",
   "u_point": "puan",
   "global_vs_local": "Küresel ve yerel fiyat",
@@ -142,7 +142,7 @@
   "about_commodity": "{a} alım satımı yapılan bir emtiadır. Fiyatı arz, talep, hava, para birimleri ve haberlerle hareket eder. Sayfa son fiyatı, farklı dönemlerdeki değişimi ve fiyatın diğer para birimlerindeki karşılığını gösterir.",
   "about_index": "{a}, bir hisse senedi sepetinin performansını ölçer. Değer endeks puanı cinsindendir ve içindeki şirketlerin hisse fiyatlarıyla birlikte hareket eder.",
   "tail_list_title": "Hisseler, kripto paralar, döviz çiftleri ve diğer emtialar",
-  "tail_list_desc": "Küresel hisseler, ek kripto paralar, döviz çiftleri ve ek emtiaların grafikli ve performans bilgili canlı fiyatları.",
+  "tail_list_desc": "Küresel hisseler, ek kripto paralar, döviz çiftleri ve ek emtiaların grafik ve performans verileriyle canlı fiyatları.",
   "tail_title": "Bugün {a} fiyatı | canlı değer ve grafik",
   "tail_desc": "Canlı {a} fiyatı; grafik ve 1 hafta, 1 ay, 1 yıl ve daha uzun dönem performansı ile. Birkaç dakikada bir güncellenir.",
   "nav_dev": "Geliştiriciler",
@@ -204,7 +204,7 @@
   "lpg": "LPG (otogaz)",
   "per_litre": "litre başına",
   "elec_h": "Konut elektriği",
-  "elec_note": "Tüm vergiler dahil, hane başına ortalama kWh fiyatı",
+  "elec_note": "Tüm vergiler dahil, kWh başına ortalama konut elektrik fiyatı",
   "per_kwh": "kWh başına",
   "bigmac_h": "Big Mac fiyatı",
   "bigmac_note": "{country} içinde bir Big Mac, yaşam maliyetini karşılaştırmanın basit bir yolu",
@@ -311,7 +311,7 @@
   "sawnwood": "Kereste (Malezya)"
  },
  "kw": {
-  "price": "fiyat",
+  "price": "fiyatı",
   "today": "bugün",
   "live": "canlı",
   "rate": "kur",
@@ -323,12 +323,19 @@
   "chart": "grafik",
   "convert": "çevirici",
   "calculator": "hesaplayıcı",
-  "zakat": "zekat"
+  "zakat": "zekat",
+  "forecast": "tahmin",
+  "futures": "vadeli işlemler",
+  "history": "geçmişi",
+  "jewelry": "takı",
+  "news": "haberleri",
+  "scrap": "hurda",
+  "world": "dünya"
  },
  "legal": {
   "about": [
    "{site}, altın, gümüş ve diğer metallerin, petrolün, doğalgazın, tarım ürünlerinin, borsa endekslerinin ve kripto paraların canlı fiyatlarını birçok ülke ve dil için kendi para biriminizde gösterir.",
-   "Fiyatlar halka açık piyasa veri akışlarından gelir ve birkaç dakikada bir güncellenir. Bazı fiyatlar elle güncellenir ve son güncelleme zamanını gösterir.",
+   "Fiyatlar halka açık piyasa veri akışlarından gelir ve birkaç dakikada bir güncellenir. Bazı fiyatlar halka açık sayfalardan veya elle güncellenir ve kaynağını gösterir.",
    "Yerel perakende tahminleri küresel fiyata tipik vergileri, işçilik ücretlerini ve bayi primlerini ekler. Bunlar tahmindir, teklif değildir.",
    "Ayrıca altın değeri, zekat, kâr ve birim hesaplayıcıları, döviz çevirici ve fiyat alarmları sunuyoruz."
   ],
@@ -431,7 +438,7 @@
    ]
   },
   "aluminum": {
-   "about": "Alüminyum, bauksitten büyük miktarda elektrik kullanılarak üretilen hafif ve yaygın kullanılan bir metaldir. Fiyatı metrik ton başına verilir.",
+   "about": "Alüminyum, boksitten büyük miktarda elektrik kullanılarak üretilen hafif ve yaygın kullanılan bir metaldir. Fiyatı metrik ton başına verilir.",
    "drivers": [
     "Eritme için enerji maliyetleri",
     "Otomobil, ambalaj ve inşaattan gelen talep",
@@ -509,7 +516,7 @@
    ]
   },
   "lithium": {
-   "about": "Lityum karbonat, şarj edilebilir piller için temel hammaddedir. Gösterilen fiyat, Çin'deki pil sınıfı karbonata aittir ve metrik ton başına ABD doları cinsine çevrilmiştir.",
+   "about": "Lityum karbonat, şarj edilebilir piller için temel hammaddedir. Gösterilen fiyat, Çin'deki pil sınıfı karbonata aittir ve metrik ton başına ABD dolarına çevrilmiştir.",
    "drivers": [
     "Elektrikli araç satışları",
     "Yeni madenler ve rafineri arzı",
@@ -522,7 +529,7 @@
    ]
   },
   "uranium": {
-   "about": "Uranyum nükleer santrallerin yakıtıdır. Fiyatı pound U3O8 başına ABD doları cinsinden verilir.",
+   "about": "Uranyum nükleer santrallerin yakıtıdır. Fiyatı, U3O8'in libresi başına ABD doları cinsinden verilir.",
    "drivers": [
     "Nükleer santrallerin yeniden çalıştırılması ve yeni reaktörler",
     "Başta Kazakistan ve Kanada'dan madencilik üretimi",
@@ -545,7 +552,7 @@
    ]
   },
   "steel": {
-   "about": "Çelik, neredeyse her sektörde kullanılan bir demir alaşımıdır. Gösterilen fiyat, Çin'deki inşaat demiri içindir ve metrik ton başına ABD doları cinsine çevrilmiştir.",
+   "about": "Çelik, neredeyse her sektörde kullanılan bir demir alaşımıdır. Gösterilen fiyat, Çin'deki inşaat demiri içindir ve metrik ton başına ABD dolarına çevrilmiştir.",
    "drivers": [
     "İnşaat talebi",
     "Demir cevheri ve kok kömürü maliyetleri",
@@ -690,7 +697,7 @@
    ]
   },
   "sugar": {
-   "about": "Ham şeker vadeli işlemleri, dünya şeker fiyatını ABD doları cinsinden pound başına izler.",
+   "about": "Ham şeker vadeli işlemleri, dünya şeker fiyatını ABD doları cinsinden libre başına izler.",
    "drivers": [
     "Brezilya ve Hindistan şeker kamışı hasatları",
     "Brezilya'da etanol talebi",
@@ -702,7 +709,7 @@
    ]
   },
   "coffee": {
-   "about": "Arabica kahve vadeli işlemleri, dünya kahve çekirdeği fiyatını ABD doları cinsinden pound başına izler.",
+   "about": "Arabica kahve vadeli işlemleri, dünya kahve çekirdeği fiyatını ABD doları cinsinden libre başına izler.",
    "drivers": [
     "Brezilya ve Kolombiya'da hava durumu",
     "Stoklar ve ihracat",
@@ -725,7 +732,7 @@
    ]
   },
   "cotton": {
-   "about": "Pamuk vadeli işlemleri, ham pamuğun dünya fiyatını ABD doları cinsinden pound başına izler.",
+   "about": "Pamuk vadeli işlemleri, ham pamuğun dünya fiyatını ABD doları cinsinden libre başına izler.",
    "drivers": [
     "ABD, Hindistan ve Çin'de hava durumu",
     "Tekstil talebi",
