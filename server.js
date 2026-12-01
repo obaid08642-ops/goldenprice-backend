@@ -96,12 +96,23 @@ function loadCache() {
     console.error("loadCache error", e.message || e);
   }
 }
+let saveTimer = null;
 function saveCache() {
-  try {
-    fs.writeFileSync(CACHE_FILE, JSON.stringify(cache, null, 2));
-  } catch (e) {
-    console.error("saveCache error", e.message || e);
-  }
+  // Debounced + atomic: price updates arrive in bursts of hundreds; writing the
+  // whole cache synchronously on every update blocks the event loop, and a crash
+  // mid-write corrupts cache.json. Coalesce to one tmp-file + rename per 3s.
+  if (saveTimer) return;
+  saveTimer = setTimeout(() => {
+    saveTimer = null;
+    try {
+      const tmp = CACHE_FILE + ".tmp";
+      fs.writeFileSync(tmp, JSON.stringify(cache, null, 2));
+      fs.renameSync(tmp, CACHE_FILE);
+    } catch (e) {
+      console.error("saveCache error", e.message || e);
+    }
+  }, 3000);
+  if (saveTimer.unref) saveTimer.unref();
 }
 loadCache();
 
@@ -361,22 +372,6 @@ async function fromMetalFallback(name) {
 }
 
 // alpha energy / fx helpers
-async function fromAlphaEnergy(symbol) {
-  if (!ALPHAVANTAGE_KEY) throw new Error("no ALPHAVANTAGE_KEY");
-  // For WTI/Brent/NATGAS assume custom endpoints (Alpha Vantage might not have direct)
-  // Use a generic time series query if available - fallback to error if not present.
-  const url = `https://www.alphavantage.co/query?function=COMMODITY_EXCHANGE_RATE&symbol=${symbol}&apikey=${ALPHAVANTAGE_KEY}`;
-  try {
-    const j = await getJSON(url);
-    // attempt to find a numeric in response
-    const text = JSON.stringify(j);
-    const p = parsePriceCandidates(text, { min: 0.01, max: 1e6 });
-    if (!p) throw new Error("AlphaEnergy parse fail");
-    return p;
-  } catch (e) {
-    throw new Error("AlphaEnergy fail");
-  }
-}
 async function fromAlphaFX(base, quote) {
   if (!ALPHAVANTAGE_KEY) throw new Error("no ALPHAVANTAGE_KEY");
   const j = await getJSON(`https://www.alphavantage.co/query?function=CURRENCY_EXCHANGE_RATE&from_currency=${base}&to_currency=${quote}&apikey=${ALPHAVANTAGE_KEY}`);
@@ -1117,7 +1112,7 @@ async function autoBackfill() {
   const have = Object.fromEntries((await dbSql`SELECT symbol, count(*)::int AS n FROM price_daily GROUP BY symbol`).map((r) => [r.symbol, r.n]));
   for (const [sym, tk] of Object.entries(BACKFILL)) {
     if ((have[sym] || 0) >= 60) continue;
-    try { console.log("auto backfill", sym, await backfillSymbol(sym, tk, "5y")); } catch (e) { console.warn("auto backfill failed", sym, e.message || e); }
+    try { console.log("auto backfill", sym, await backfillSymbol(sym, tk, "max")); } catch (e) { console.warn("auto backfill failed", sym, e.message || e); }
     await new Promise((r) => setTimeout(r, 1500));
   }
 }
