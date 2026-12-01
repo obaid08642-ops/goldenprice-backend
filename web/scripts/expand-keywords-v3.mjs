@@ -50,6 +50,7 @@ const norm = (s) => s.toLowerCase().replace(/\s+/g, " ").trim();
 
 // ---- Verified overlays (human-checked terms only; grows by market) ----
 // City names per country, in the combo's language where verified, else Latin.
+const OCTANE = { EG: [80, 92, 95], SA: [91, 95], AE: [91, 95, 98], KW: [91, 95, 98], QA: [91, 95], OM: [91, 95, 98], BH: [91, 95, 98], US: [87, 89, 93], CA: [87, 89, 91], MX: [87, 91], GB: [95, 99], DE: [95, 98], FR: [95, 98], IT: [95, 98], ES: [95, 98], PT: [95, 98], NL: [95, 98], BE: [95, 98], AT: [95, 98], CH: [95, 98], PL: [95, 98], TR: [95], AU: [91, 95, 98], NZ: [91, 95, 98], ZA: [93, 95] };
 const CITIES = {
   EG: { ar: ["القاهرة", "الإسكندرية", "الجيزة"], en: ["Cairo", "Alexandria", "Giza"] },
   SA: { ar: ["الرياض", "جدة"], en: ["Riyadh", "Jeddah"] },
@@ -201,41 +202,115 @@ function buildStructured({ l, cc, cur }) {
         for (const w of [1, 10, 100]) P.push(barOrd(a, swiss, String(w), gramWord));
         for (const b of SWISS_BRANDS) P.push(barOrd(a, b, "10", gramWord));
       }
-      // Currency + city + country variants.
-      if (curName) P.push(ord(a, kw.today, curName));
-      for (const c of cities) P.push(ord(a, kw.today, c));
+      // Per-gram / per-kilo price forms.
+      if (kw.per_gram) { P.push(ord(a, kw.per_gram)); P.push(ord(a, kw.per_gram, kw.today)); }
+      if (U("u_kilo")) P.push(ord(a, U("u_kilo")));
+      // Ounce + country.
+      if (kw.ounce && countryName) P.push(priceFirst ? [kw.price, kw.ounce, name(a), kw.today, countryName].join(" ") : [name(a), kw.price, kw.ounce, kw.today, countryName].join(" "));
+      // Top bar weights with today / country variants.
+      if (kw.bar && gramWord) for (const w of [1, 5, 10, 20, 50, 100]) {
+        P.push(barOrd(a, wWord(w), gramWord, kw.today));
+        if (countryName) P.push(barOrd(a, wWord(w), gramWord, countryName));
+      }
+      // Zakat + calculator (gold/silver searches).
+      if ((isGold || isSilver) && kw.zakat) P.push([kw.zakat, name(a)].join(" "));
+      if ((isGold || isSilver) && kw.calculator) P.push(ord(a, kw.calculator));
+      // Gram-weight series without the bar word ("price of 10 grams of gold").
+      if (gramWord) for (const w of [1, 5, 10, 20, 50, 100]) P.push(ord(a, `${wWord(w)} ${gramWord}`));
+      // Karat x bar weight (gold): "24-karat 100-gram bar".
+      if (isGold && kw.bar && kw.karat && gramWord) for (const k of [24, 21]) for (const w of [10, 100])
+        P.push(priceFirst ? [kw.price, kw.bar, name(a), `${kw.karat} ${k}`, wWord(w), gramWord].join(" ") : [name(a), kw.price, kw.bar, `${kw.karat} ${k}`, wWord(w), gramWord].join(" "));
+      // Kilo bar (gold/silver).
+      if ((isGold || isSilver) && kw.bar && U("u_kilo")) { P.push(barOrd(a, U("u_kilo"))); P.push(barOrd(a, U("u_kilo"), kw.today)); }
+      // Ounce bars.
+      if (kw.bar && kw.ounce) { P.push(barOrd(a, wWord(1), kw.ounce)); P.push(barOrd(a, wWord(10), kw.ounce)); }
+      // Used x karat and buy/sell x karat (gold).
+      if (isGold && kw.karat) {
+        if (ui.bar_used) for (const k of [21, 18]) P.push(priceFirst ? [kw.price, name(a), ui.bar_used, `${kw.karat} ${k}`].join(" ") : [name(a), kw.price, ui.bar_used, `${kw.karat} ${k}`].join(" "));
+        for (const k of [24, 21]) {
+          if (ui.bar_buy) P.push(priceFirst ? [kw.price, name(a), ui.bar_buy, `${kw.karat} ${k}`].join(" ") : [name(a), kw.price, ui.bar_buy, `${kw.karat} ${k}`].join(" "));
+          if (ui.bar_sell) P.push(priceFirst ? [kw.price, name(a), ui.bar_sell, `${kw.karat} ${k}`].join(" ") : [name(a), kw.price, ui.bar_sell, `${kw.karat} ${k}`].join(" "));
+        }
+      }
+      // Ounce in USD + gram price in country + tola in country.
+      if (kw.ounce) P.push(priceFirst ? [kw.price, kw.ounce, name(a), "USD"].join(" ") : [name(a), kw.price, kw.ounce, "USD"].join(" "));
+      if (gramWord && countryName) P.push(priceFirst ? [kw.price, gramWord, name(a), countryName].join(" ") : [name(a), kw.price, gramWord, countryName].join(" "));
+      if (U("u_tola") && countryName) P.push(priceFirst ? [kw.price, name(a), U("u_tola"), countryName].join(" ") : [name(a), kw.price, U("u_tola"), countryName].join(" "));
       P.push(baseTC);
     } else if (a.kind === "industrial") {
       if (U("u_ton")) { P.push(ord(a, kw.today, U("u_ton"))); P.push(ord(a, U("u_ton"))); }
       if (U("u_kilo")) P.push(ord(a, kw.today, U("u_kilo")));
+      if (kw.live) P.push(ord(a, kw.live));
+      if (kw.chart) P.push(ord(a, kw.chart));
+      if (U("u_lb")) P.push(ord(a, kw.today, U("u_lb")));
+      if (U("u_ton") && countryName) P.push(ord(a, U("u_ton"), countryName));
+      if (U("u_kilo") && countryName) P.push(ord(a, U("u_kilo"), countryName));
       P.push(baseTC);
     } else if (a.kind === "energy") {
       if (U("u_barrel")) { P.push(ord(a, kw.today, U("u_barrel"))); P.push(ord(a, U("u_barrel"))); }
       if (ui.per_litre) P.push(ord(a, ui.per_litre));
       if (U("u_mmbtu")) P.push(ord(a, kw.today, U("u_mmbtu")));
+      if (kw.live) P.push(ord(a, kw.live));
+      if (U("u_gallon")) P.push(ord(a, kw.today, U("u_gallon")));
+      if (ui.per_litre) P.push(ord(a, kw.today, ui.per_litre));
+      if (U("u_barrel") && countryName) P.push(ord(a, U("u_barrel"), countryName));
+      if (ui.per_litre && countryName) P.push(ord(a, ui.per_litre, countryName));
+      if (kw.live && countryName) P.push(ord(a, kw.live, countryName));
       P.push(baseTC);
     } else if (a.kind === "agri") {
       if (U("u_bushel")) P.push(ord(a, kw.today, U("u_bushel")));
       if (U("u_ton")) P.push(ord(a, kw.today, U("u_ton")));
       if (U("u_kilo")) P.push(ord(a, kw.today, U("u_kilo")));
+      if (kw.live) P.push(ord(a, kw.live));
+      if (U("u_lb")) P.push(ord(a, kw.today, U("u_lb")));
+      if (U("u_cwt")) P.push(ord(a, kw.today, U("u_cwt")));
+      if (U("u_bushel") && countryName) P.push(ord(a, U("u_bushel"), countryName));
+      if (U("u_ton") && countryName) P.push(ord(a, U("u_ton"), countryName));
       P.push(baseTC);
     } else if (a.kind === "crypto") {
-      if (curName) P.push(ord(a, kw.today, curName));
       P.push(ord(a, kw.today, "USD"));
+      if (kw.live) P.push(ord(a, kw.live));
+      if (kw.chart) P.push(ord(a, kw.chart));
+      if (kw.calculator) P.push(ord(a, kw.calculator));
       if (kw.convert) P.push(ord(a, kw.convert));
+      if (kw.live && countryName) P.push(ord(a, kw.live, countryName));
       P.push(baseTC);
     } else if (a.kind === "forex") {
       P.push(baseT);
+      if (kw.live) P.push(ord(a, kw.live));
+      if (kw.chart) P.push(ord(a, kw.chart));
+      if (kw.calculator) P.push(ord(a, kw.calculator));
       if (kw.convert) P.push(ord(a, kw.convert));
+      if (kw.live && countryName) P.push(ord(a, kw.live, countryName));
       P.push(baseTC);
     } else { // index, stock
       P.push(baseT);
+      if (kw.live) P.push(ord(a, kw.live));
       if (kw.chart) P.push(ord(a, kw.chart));
       if (U("u_point")) P.push(ord(a, kw.today, U("u_point")));
+      if (kw.live && countryName) P.push(ord(a, kw.live, countryName));
       P.push(baseTC);
     }
+    // v3.3 intent words (dictionary extension: forecast/news/history/futures/
+    // scrap/jewelry/world — present only in dicts that carry the new keys).
+    if (kw.forecast) P.push(ord(a, kw.forecast));
+    if (kw.news) P.push(ord(a, kw.news));
+    if (kw.history) P.push(ord(a, kw.history));
+    if (kw.futures && ["agri", "industrial", "energy"].includes(a.kind)) P.push(ord(a, kw.futures));
+    if (kw.world && ["precious", "crypto", "energy"].includes(a.kind)) P.push(ord(a, kw.world));
+    if (a.kind === "precious" && (a.slug === "gold" || a.slug === "silver")) {
+      if (kw.jewelry) P.push(ord(a, kw.jewelry));
+      if (kw.scrap) P.push(ord(a, kw.scrap));
+      if (U("u_coin")) P.push(ord(a, U("u_coin")));
+    }
+    // Gasoline octane grades retailed in this country.
+    if (a.slug === "gasoline" && OCTANE[cc]) for (const g of OCTANE[cc]) { P.push(ord(a, String(g))); P.push(ord(a, kw.today, String(g))); }
+    // Shared tail for every kind: local-currency + USD + city variants.
+    if (curName) P.push(ord(a, kw.today, curName));
+    if (["precious", "industrial", "energy", "agri", "crypto"].includes(a.kind)) P.push(ord(a, kw.today, "USD"));
+    for (const c of cities) P.push(ord(a, kw.today, c));
     // Caps: precious gets depth, everything else a handful.
-    const cap = a.slug === "gold" ? 72 : a.slug === "silver" ? 36 : a.kind === "precious" ? 22 : a.kind === "crypto" ? 8 : 6;
+    const cap = a.slug === "gold" ? 140 : a.slug === "silver" ? 88 : a.kind === "precious" ? 70 : a.kind === "crypto" ? 16 : a.kind === "industrial" ? 17 : a.kind === "energy" ? 19 : a.kind === "agri" ? 16 : 13;
     add(a.slug + "__structured", P.slice(0, cap));
   }
   return out;
