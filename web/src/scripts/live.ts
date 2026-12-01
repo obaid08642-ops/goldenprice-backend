@@ -10,6 +10,12 @@ import type { Data } from "../lib/api";
 const page = document.getElementById("page");
 if (page) {
   const boot = JSON.parse(page.dataset.boot || "{}");
+  // Search/geo/compare data lives in one cached file per language (/boot/<lang>.json),
+  // not inlined into every page. Loaded lazily, and preloaded when the browser is idle.
+  let staticsP: Promise<any> | null = null;
+  let staticsCache: any = null;
+  const loadStatic = () => (staticsP ??= fetch(boot.statics).then((r) => r.json()).then((j) => (staticsCache = j)).catch(() => (staticsCache = { assets: [], countries: [], currencies: [] })));
+  if (typeof requestIdleCallback === "function") requestIdleCallback(() => loadStatic(), { timeout: 3000 }); else setTimeout(loadStatic, 2500);
   const country = COUNTRIES.find((x) => x.code === boot.cc)!;
   const asset = ASSETS.find((x) => x.slug === boot.slug)!;
   let unit: string = boot.unit;
@@ -42,7 +48,7 @@ if (page) {
     if ($("markets-all")) $("markets-all")!.innerHTML = renderMarketsAll(c);
     if ($("rates-table")) { $("rates-table")!.innerHTML = renderRates(c); convert(); }
     if ($("calc")) calc();
-    if (boot.view === "compare") compare();
+    if (boot.view === "compare") loadStatic().then(() => compare());
     const chip = page!.querySelector("[data-updated]");
     if (chip && updatedAt) chip.textContent = boot.ui.updated.replace("{t}", new Date(updatedAt).toLocaleTimeString(boot.lang, { hour: "2-digit", minute: "2-digit" }));
   }
@@ -50,16 +56,21 @@ if (page) {
   async function load() {
     try {
       const [o, r] = await Promise.all([fetch(`${boot.api}/api/overview`).then((x) => x.json()), fetch(`${boot.api}/api/rates`).then((x) => x.json())]);
-      if (o?.items && r?.rates) { data = { items: o.items, rates: r.rates, live: true }; updatedAt = o.updated || Date.now(); paint(); drawChart(); }
-    } catch { /* keep the server-rendered numbers */ }
+      if (o?.items && r?.rates) { data = { items: o.items, rates: r.rates, live: true, updated: o.updated || undefined }; updatedAt = o.updated || Date.now(); paint(); drawChart(); }
+    } catch { /* keep the server-rendered numbers */ const cb = $("chart"); if (cb) cb.style.display = "none"; }
   }
 
   // ---- converter (rates page) ----
   function convert() {
     const out = $("cv-out");
-    if (!out || !data) return;
-    const from = ($("cv-from") as HTMLSelectElement).value, to = ($("cv-to") as HTMLSelectElement).value, amt = num("cv-amount");
-    const v = (amt / (data.rates[from] || 1)) * (data.rates[to] || 1);
+    if (!out) return;
+    const fromEl = $("cv-from") as HTMLSelectElement, toEl = $("cv-to") as HTMLSelectElement;
+    const from = fromEl.value, to = toEl.value, amt = num("cv-amount");
+    // Live rates when loaded; otherwise the build-time rates carried on the options.
+    const rf = data?.rates[from] ?? parseFloat(fromEl.selectedOptions[0]?.dataset.rate || "");
+    const rt = data?.rates[to] ?? parseFloat(toEl.selectedOptions[0]?.dataset.rate || "");
+    if (!rf || !rt) return;
+    const v = (amt / rf) * rt;
     out.textContent = boot.ui.conv_result.replace("{amount}", fmt(boot.lang, amt)).replace("{from}", from).replace("{value}", fmt(boot.lang, v)).replace("{to}", to);
   }
   // ---- calculators ----
@@ -69,9 +80,12 @@ if (page) {
     const b = num("roi-b"), q = num("roi-q"), n = num("roi-n");
     if ($("roi-p")) { $("roi-p")!.textContent = fmt(boot.lang, (n - b) * q); $("roi-r")!.textContent = b ? `${fmt(boot.lang, ((n - b) / b) * 100)}%` : "—"; }
     if ($("un-out")) { $("un-out")!.textContent = fmt(boot.lang, (num("un-v") * parseFloat(($("un-f") as HTMLSelectElement).value)) / parseFloat(($("un-t") as HTMLSelectElement).value)); }
-    if (!data) return;
-    const rate = data.rates[country.cur] ?? 1;
-    const gold = data.items.GOLD?.price, silver = data.items.SILVER?.price;
+    // Fall back to the build-time values rendered on #calc when the live API has
+    // not answered yet, so the gold/zakat calculators work from first paint.
+    const rate = data?.rates[country.cur] ?? (parseFloat(box.dataset.rate || "") || 1);
+    const gold = data?.items.GOLD?.price ?? (parseFloat(box.dataset.gold || "") || null);
+    const silver = data?.items.SILVER?.price ?? (parseFloat(box.dataset.silver || "") || null);
+    if (gold == null && silver == null) return;
     if (gold != null) {
       const unitsG: Record<string, number> = { gram: 1, ounce: TROY_OZ_G, kilo: 1000, tola: 11.6638 };
       const grams = num("gc-w") * (unitsG[($("gc-u") as HTMLSelectElement).value] ?? 1);
@@ -113,7 +127,8 @@ if (page) {
   }
   const hasFxLocal = () => asset.kind !== "index" && asset.kind !== "forex";
   function render(box: HTMLElement) {
-    if (series.length < 2) { box.innerHTML = ""; return; }
+    if (series.length < 2) { box.innerHTML = ""; box.style.display = "none"; return; }
+    box.style.display = "";
     const W = 700, H = 240, P = 6;
     const xs = series.map((s) => s.x), vs = series.map((s) => s.v);
     const x0 = Math.min(...xs), x1 = Math.max(...xs), mn = Math.min(...vs), mx = Math.max(...vs);
@@ -143,7 +158,7 @@ if (page) {
   async function compare() {
     const box = $("chart");
     if (!box || !data) return;
-    const sa = boot.assets.find((x: any) => x.slug === ($("cmp-a") as HTMLSelectElement).value), sb = boot.assets.find((x: any) => x.slug === ($("cmp-b") as HTMLSelectElement).value);
+    const sa = (staticsCache?.assets ?? []).find((x: any) => x.slug === ($("cmp-a") as HTMLSelectElement).value), sb = (staticsCache?.assets ?? []).find((x: any) => x.slug === ($("cmp-b") as HTMLSelectElement).value);
     if (!sa || !sb) return;
     const pa = data.items[sa.sym]?.price, pb = data.items[sb.sym]?.price;
     $("cmp-now")!.textContent = pa && pb ? fmt(boot.lang, pa / pb) : "—";
@@ -162,6 +177,7 @@ if (page) {
     const fd = Object.fromEntries(new FormData(f)) as Record<string, string>;
     msg.className = "msg"; msg.textContent = "…";
     try {
+      if (!data) await load(); // a slow first load should not fail the alert; retry once
       if (!data) throw new Error("no data");
       const c = ctx(), loc = local(c, asset, unit), usd = data.items[asset.sym]?.price;
       const factor = loc && usd ? loc / usd : 1; // display price per canonical price
@@ -186,12 +202,13 @@ if (page) {
     if (id.startsWith("gc-") || id.startsWith("zk-") || id.startsWith("roi-") || id.startsWith("un-")) calc();
     if (id.startsWith("cmp-")) compare();
   });
-  $("search")?.addEventListener("submit", (e) => {
+  $("search")?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const q = ($("q") as HTMLInputElement).value.trim().toLowerCase();
     if (!q) return;
-    const a = boot.assets.find((x: any) => q.includes(x.name.toLowerCase()) || q.includes(x.en.toLowerCase()) || x.name.toLowerCase().includes(q));
-    const c = boot.countries.find((x: any) => q.includes(x.name.toLowerCase()) || q.includes(x.cur.toLowerCase()));
+    const st = await loadStatic();
+    const a = st.assets.find((x: any) => q.includes(x.name.toLowerCase()) || q.includes(x.en.toLowerCase()) || x.name.toLowerCase().includes(q));
+    const c = st.countries.find((x: any) => q.includes(x.name.toLowerCase()) || q.includes(x.cur.toLowerCase()));
     if (a?.tail) { location.href = `/${boot.lang}/p/${a.slug}/`; return; }
     const slug = a ? (a.slug === "gold" ? "" : a.slug + "/") : "markets/";
     const base = c ? `/${c.lang}/${c.code.toLowerCase()}/` : `/${boot.lang}/${boot.cc.toLowerCase()}/`;
@@ -204,12 +221,13 @@ if (page) {
       if (localStorage.getItem("geo-dismissed") || localStorage.getItem("pref")) return;
       const txt = await fetch("/cdn-cgi/trace").then((r) => r.text());
       const loc = /loc=([A-Z]{2})/.exec(txt)?.[1];
-      const target = boot.countries.find((x: any) => x.code === loc);
+      const target = (await loadStatic()).countries.find((x: any) => x.code === loc);
       if (!target || target.code === boot.cc) return;
       $("geo-text")!.textContent = boot.ui.geo_ask.replace("{country}", target.name).replace("{cur}", target.cur);
       $("geo-yes")!.textContent = boot.ui.geo_yes; $("geo-no")!.textContent = boot.ui.geo_no;
       $("geo")!.classList.add("show");
-      $("geo-yes")!.onclick = () => { localStorage.setItem("pref", JSON.stringify({ path: target.href })); location.href = target.href; };
+      const targetHref = `/${target.lang}/${target.code.toLowerCase()}/${boot.slug ? boot.slug + "/" : ""}`;
+      $("geo-yes")!.onclick = () => { localStorage.setItem("pref", JSON.stringify({ path: targetHref })); location.href = targetHref; };
       $("geo-no")!.onclick = () => { localStorage.setItem("geo-dismissed", "1"); $("geo")!.classList.remove("show"); };
     } catch { /* not on Cloudflare (local dev): no suggestion */ }
   })();
