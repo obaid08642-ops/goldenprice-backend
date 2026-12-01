@@ -4,7 +4,7 @@ import "../i18n/load";
 import { LANGS, dirOf, bcpOf, type Lang } from "../data/languages";
 import { COUNTRIES, langsFor, type Country } from "../data/countries";
 import { ASSETS, KINDS } from "../data/assets";
-import { iconFor } from "../lib/icons";
+import { iconTag } from "../lib/icons";
 import { t, kwOf } from "../i18n/ui";
 import { countryName } from "../lib/format";
 import { url, SITE_NAME, brandName, pageExists } from "../lib/paths";
@@ -88,7 +88,7 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
         <div class="nvp">
           <a class="nvt" href={url(lang, country.code, "markets")}>{t(lang, "cat_" + k)}</a>
           <div class="nvd">
-            {ASSETS.filter((a) => a.kind === k).slice(0, 12).map((a) => <a class="nvi" href={url(lang, country.code, a.slug === "gold" ? "" : a.slug)}><img src={iconFor(a)} alt="" width="22" height="22" loading="lazy" />{assetName(lang, a)}</a>)}
+            {ASSETS.filter((a) => a.kind === k).slice(0, 12).map((a) => <a class="nvi" href={url(lang, country.code, a.slug === "gold" ? "" : a.slug)}><Fragment set:html={iconTag(a, 22)} />{assetName(lang, a)}</a>)}
             <a class="nvi nvall" href={url(lang, country.code, "markets")}>{t(lang, "nav_all")} →</a>
           </div>
         </div>
