@@ -1344,6 +1344,21 @@ async function sendMail(to, subject, text) {
   const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" }, body: JSON.stringify({ from: process.env.MAIL_FROM || "GoldenPrice <onboarding@resend.dev>", to: [to], subject, text }) });
   return r.ok;
 }
+// ---- app push tokens: the bundled store apps register their FCM/APNs token here;
+// sending is done from the admin side once the owner adds the platform keys. ----
+app.post("/api/push/register", async (req, res) => {
+  if (!sql) return res.status(503).json({ ok: false, error: "storage unavailable" });
+  if (limited(clientIp(req), "push", 10, 3600 * 1000)) return res.status(429).json({ ok: false, error: "too many requests" });
+  const b = req.body || {};
+  const token = clean(b.token, 512), platform = clean(b.platform, 10);
+  if (token.length < 20 || !["ios", "android"].includes(platform)) return res.status(400).json({ ok: false, error: "invalid token" });
+  try {
+    await sql`INSERT INTO push_tokens (token, platform, lang, cc) VALUES (${token}, ${platform}, ${clean(b.lang, 5)}, ${clean(b.cc, 2).toUpperCase()})
+      ON CONFLICT (token) DO UPDATE SET platform = EXCLUDED.platform, lang = EXCLUDED.lang, cc = EXCLUDED.cc, updated_at = now()`;
+    res.json({ ok: true });
+  } catch { res.status(500).json({ ok: false, error: "failed" }); }
+});
+
 mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean, getOverview: getOverviewBody, getRates: () => RATES, BY_SYM, CATALOG, sendMail });
 app.post("/api/alerts", async (req, res) => {
   const b = req.body || {};
