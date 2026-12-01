@@ -1,499 +1,38 @@
 {
- "ui": {
-  "today": "ma",
-  "updated": "Frissítve: {t}",
-  "delayed": "Késleltetett",
-  "per": "/ {u}",
-  "u_gram": "gramm",
-  "u_ounce": "uncia",
-  "u_kilo": "kilogramm",
-  "u_tola": "tola",
-  "u_ton": "metrikus tonna",
-  "u_barrel": "hordó",
-  "u_mmbtu": "MMBtu",
-  "u_gallon": "gallon",
-  "u_bushel": "busel",
-  "u_lb": "font",
-  "u_cwt": "mázsa",
-  "u_coin": "érme",
-  "u_point": "pont",
-  "global_vs_local": "Globális és helyi ár",
-  "global_price": "Globális ár",
-  "local_estimate": "Helyi becslés",
-  "est_retail": "Becsült kiskereskedelmi ár készítési díjjal",
-  "est_note": "Csak becslés. Az üzletek adóban, készítési díjban és árrésben eltérhetnek.",
-  "karat_title": "{a} karátonként",
-  "karat": "Karát",
-  "purity": "Tisztaság",
-  "price": "Ár",
-  "currencies_title": "{a} ára más pénznemekben",
-  "col_ounce": "Unciánként",
-  "col_gram": "Grammonként",
-  "col_24h": "24 óra",
-  "col_7d": "7 nap",
-  "markets_title": "Fémek, energia, mezőgazdaság és kripto",
-  "markets_sub": "Élő árak {cur} pénznemben",
-  "list_title": "Fémek, energia, nyersanyagok és kriptovaluták árai: {country}",
-  "list_desc": "Élő árak arany, ezüst, platina, réz, olaj, gáz, búza, kávé, tőzsdeindexek, bitcoin és más eszközök után {cur} pénznemben.",
-  "alerts_title": "Árriasztások",
-  "alerts_desc": "Értesítést kap, amint az ár eléri a célját, telefonon vagy e-mailben.",
-  "alerts_cta": "Riasztás létrehozása",
-  "search_ph": "Pl. {a} ára: {country}…",
-  "search_btn": "Keresés",
-  "r1d": "1N",
-  "r1w": "1H",
-  "r1m": "1HO",
-  "r1y": "1É",
-  "r5y": "5É",
-  "rall": "Mind",
-  "geo_ask": "Megjelenjenek az árak {country} országra {cur} pénznemben?",
-  "geo_yes": "Igen, váltás",
-  "geo_no": "Nem, köszi",
-  "footer_note": "Az árak tájékoztató jellegűek, késhetnek. Nem befektetési tanács.",
-  "about": "Rólunk",
-  "privacy": "Adatvédelmi szabályzat",
-  "contact": "Kapcsolat",
-  "theme": "Téma",
-  "language": "Nyelv",
-  "country": "Ország",
-  "faq_title": "Gyakori kérdések",
-  "q1": "Mennyi a {a} ára ma: {country}?",
-  "a1": "A {a} ára ma {country} területén {p} {cur} / {u}. Ez a globális spot ár, a legfrissebb árfolyamon átszámítva, és néhány percenként frissül.",
-  "q2": "Miért tér el a helyi ár a globálistól?",
-  "a2": "Az üzletek a globális spot árhoz készítési díjat, adókat, importvámot és kereskedői árrést adnak, ezért a kiskereskedelmi ár {country} területén általában magasabb.",
-  "q3": "Milyen gyakran frissül az ár?",
-  "a3": "Az élő piaci árak néhány percenként frissülnek. Az élő adatforrás nélküli árakat kézzel frissítik, és megmutatják az utolsó frissítés idejét.",
-  "title": "{a} ára ma: {country} | {cur} / {u}",
-  "desc": "{a} élő ára {country} területén, {cur} pénznemben: grammonként, unciánként és kilónként, árdiagram és globális vs. helyi ár. Néhány percenként frissül.",
-  "title_idx": "{a} index ma | élő érték és grafikon",
-  "desc_idx": "{a} index élő értéke, napi változás és árdiagram. Néhány percenként frissül.",
-  "history_note": "Az előzmények napi záróárakból készülnek.",
-  "unit_label": "Egység",
-  "sample_note": "Mintaadatok",
-  "nav_all": "Piacok",
-  "nav_rates": "Pénznemek",
-  "nav_calc": "Számológépek",
-  "cat_precious": "Nemesfémek",
-  "cat_industrial": "Ipari fémek",
-  "cat_energy": "Energia",
-  "cat_agri": "Mezőgazdaság",
-  "cat_index": "Tőzsdeindexek",
-  "cat_crypto": "Kripto",
-  "bars_title": "{a} rudak és érmék: vételi és eladási ár {cur} pénznemben",
-  "bar_size": "Méret",
-  "bar_buy": "Vétel kereskedőtől",
-  "bar_sell": "Visszaeladás",
-  "bar_prem": "Felár a spot árhoz",
-  "bars_note": "Tipikus kereskedői árak a globális ár plusz a szokásos felár alapján. A valós árak üzletenként és naponként változnak.",
-  "used_title": "Használt és törött {a}: visszavásárlási ár grammonként, {cur} pénznemben",
-  "used_note": "A használt ékszereket általában az új ár alatt veszik vissza. Ezek tipikus becslések.",
-  "used_col": "Visszavásárlás grammonként",
-  "rates_title": "Árfolyamok {cur} pénznemhez képest",
-  "rates_sub": "Középárfolyamok, óránként frissülnek",
-  "rates_desc": "A világ fő pénznemeinek élő árfolyama {cur} pénznemhez képest, valutaváltóval.",
-  "rates_page_title": "Árfolyamok és valutaváltó: {country}",
-  "conv_title": "Valutaváltó",
-  "conv_amount": "Összeg",
-  "conv_from": "Ebből",
-  "conv_to": "Erre",
-  "conv_result": "{amount} {from} = {value} {to}",
-  "calc_page_title": "Aranykalkulátor és zakát-kalkulátor: {country}",
-  "calc_page_desc": "Számolja ki aranya értékét súly és karát szerint {cur} pénznemben, és ellenőrizze az arany és ezüst zakátját a mai árak alapján.",
-  "calc_title": "Aranyérték-kalkulátor",
-  "calc_weight": "Súly",
-  "calc_unit": "Egység",
-  "calc_karat": "Karát",
-  "calc_value": "Becsült érték",
-  "calc_note": "A globális ár alapján. Az üzletek használt aranyért ennél kevesebbet fizetnek.",
-  "zakat_title": "Zakát az aranyra és ezüstre",
-  "zakat_nisab_gold": "Arany nisszáb (85 gramm)",
-  "zakat_nisab_silver": "Ezüst nisszáb (595 gramm)",
-  "zakat_gold_g": "Az Ön aranya grammban (24K egyenérték)",
-  "zakat_silver_g": "Az Ön ezüstje grammban",
-  "zakat_due": "Fizetendő zakát (2,5%)",
-  "zakat_note": "A zakát a nisszábot meghaladó vagyon után jár, amely egy holdévig megmarad. Ez útmutató; a saját esetével kapcsolatban kérdezzen hitbeli tudóst.",
-  "zakat_below": "A nisszáb alatt: ezen összeg után nem jár zakát.",
-  "related_title": "Népszerű keresések",
-  "retail_basis": "{n} helyi forrás alapján, ellenőrizve: {d}.",
-  "u_share": "részesedés",
-  "u_rate": "árfolyam",
-  "u_mbf": "1000 board feet",
-  "cat_stock": "Részvények",
-  "cat_forex": "Devizapárok",
-  "cat_construction": "Építőanyagok",
-  "perf_title": "Teljesítmény",
-  "p_7d": "1 hét",
-  "p_30d": "1 hónap",
-  "p_90d": "3 hónap",
-  "p_ytd": "Év eleje óta",
-  "p_1y": "1 év",
-  "p_5y": "5 év",
-  "range52": "52 hetes sáv",
-  "ath": "Legmagasabb adataink szerint",
-  "atl": "Legalacsonyabb adataink szerint",
-  "since": "Előzmények: {d} óta",
-  "about_title": "Mi a(z) {a}",
-  "drivers_title": "Mi mozgatja az árat",
-  "uses_title": "Mire használják",
-  "source_note": "Forrás: {s}. Az árak tájékoztató jellegűek, késhetnek.",
-  "about_stock": "A(z) {a} részvényeinek ára {c} pénznemben van feltüntetve. Az oldal a legutóbbi, késleltetett árat, a napi és hosszabb távú változást, valamint ugyanezt az árat más pénznemekben mutatja.",
-  "about_forex": "A(z) {a} megmutatja, hogy az első pénznem egy egysége mennyi második pénznemet ér. Az árfolyamot a kamatok, az infláció, a kereskedelem és mindkét ország gazdasági hírei mozgatják.",
-  "about_crypto": "A(z) {a} egy kriptovaluta. Árát a tőzsdéken folyó kereskedés szabja meg, egész nap, és gyorsan változhat. Az oldal mutatja az élő árat, a változást különböző időszakokra és az árat más pénznemekben.",
-  "about_commodity": "A(z) {a} kereskedett nyersanyag. Árát a kínálat, a kereslet, az időjárás, a pénznemek és a hírek alakítják. Az oldal mutatja a legutóbbi árat, a változást különböző időszakokra és az árat más pénznemekben.",
-  "about_index": "A(z) {a} egy részvénykosár teljesítményét méri. Az értéke indexpontban van megadva, és a benne szereplő cégek részvényárfolyamaival együtt mozog.",
-  "tail_list_title": "Részvények, kriptovaluták, devizapárok és további nyersanyagok",
-  "tail_list_desc": "Globális részvények, további kriptovaluták, devizapárok és extra nyersanyagok élő árai, grafikonokkal és teljesítménnyel.",
-  "tail_title": "{a} ára ma | élő érték és grafikon",
-  "tail_desc": "{a} élő ára grafikonnal és teljesítménnyel 1 hétre, 1 hónapra, 1 évre és tovább. Néhány percenként frissül.",
-  "nav_dev": "Fejlesztőknek",
-  "nav_compare": "Összehasonlítás",
-  "terms": "Felhasználási feltételek",
-  "disclaimer": "Jogi nyilatkozat",
-  "cookies": "Sütikezelési szabályzat",
-  "developers": "API fejlesztőknek",
-  "alert_title": "Árriasztás kérése",
-  "alert_email": "Az Ön e-mail-címe",
-  "alert_target": "Célár ({cur})",
-  "alert_above": "Emelkedik e fölé",
-  "alert_below": "Csökken e alá",
-  "alert_submit": "Riasztás létrehozása",
-  "alert_ok": "A riasztás mentve. Egyszer e-mailben értesítjük, amikor az ár eléri a célját.",
-  "alert_err": "A riasztást nem sikerült menteni. Ellenőrizze az e-mail-címet és az árat, majd próbálja újra.",
-  "alert_privacy": "E-mail-címét csak erre a riasztásra használjuk.",
-  "contact_title": "Írjon nekünk üzenetet",
-  "contact_name": "Az Ön neve",
-  "contact_email": "Az Ön e-mail-címe",
-  "contact_msg": "Üzenet",
-  "contact_send": "Küldés",
-  "contact_ok": "Köszönjük. Üzenetét elküldtük.",
-  "contact_err": "Az üzenetet nem sikerült elküldeni. Próbálja meg később.",
-  "dev_title": "Ingyenes árak API",
-  "dev_desc": "Használja áradatainkat saját alkalmazásában vagy weboldalán. Az ingyenes kulcsok naponta 1000 kéréssel használhatók. Kérjük, tüntesse fel az oldalunkat forrásként.",
-  "dev_endpoints": "Végpontok",
-  "dev_request": "Ingyenes API-kulcs kérése",
-  "dev_email": "Az Ön e-mail-címe",
-  "dev_purpose": "Mit fog építeni?",
-  "dev_get": "Kulcs kérése",
-  "dev_key": "Az Ön API-kulcsa (mentse most, egyszer jelenik meg)",
-  "dev_err": "A kulcsot nem sikerült létrehozni. Ellenőrizze az e-mail-címet, és próbálja újra.",
-  "dev_usage": "A kulcsot az x-api-key fejlécben küldje.",
-  "cmp_title": "Két eszköz összehasonlítása",
-  "cmp_a": "Első eszköz",
-  "cmp_b": "Második eszköz",
-  "cmp_ratio": "Arány (első osztva a második)",
-  "cmp_now": "Most",
-  "cmp_desc": "Hasonlítson össze bármely két eszközt: arányukat az idő függvényében, például az arany–ezüst arányt.",
-  "cmp_page_title": "Árak és arányok összehasonlítása: {country}",
-  "roi_title": "Haszonkalkulátor",
-  "roi_buy": "Vételi ár",
-  "roi_amount": "Mennyiség",
-  "roi_now": "Aktuális ár",
-  "roi_profit": "Nyereség vagy veszteség",
-  "roi_pct": "Hozam",
-  "units_title": "Mértékegység-átváltó",
-  "units_value": "Érték",
-  "units_from": "Ebből",
-  "units_to": "Erre",
-  "calc_tools_desc": "Kalkulátorok aranyérték, zakát, nyereség és mértékegységek számításához.",
-  "nav_costs": "Költségek",
-  "costs_title": "Megélhetési költségek ({country}): üzemanyag-, áram- és Big Mac-árak",
-  "costs_desc": "A legfrissebb üzemanyagárak, a lakossági áramtarifa és a Big Mac ára {country}ban {cur} pénznemben, forrásmegjelöléssel.",
-  "fuel_h": "Üzemanyagárak",
-  "petrol95": "Benzin (95-ös oktán)",
-  "diesel": "Dízel",
-  "lpg": "LPG (autógáz)",
-  "per_litre": "literenként",
-  "elec_h": "Lakossági villamos energia",
-  "elec_note": "Átlagos lakossági ár kWh-nként, az összes adóval együtt",
-  "per_kwh": "kWh-nként",
-  "bigmac_h": "Big Mac ára",
-  "bigmac_note": "Egy Big Mac ({country}): egyszerű módja a megélhetési költségek összehasonlításának",
-  "costs_asof": "Adatok dátuma: {date}",
-  "costs_source": "Forrás: {src}",
-  "costs_note": "Ezek az adatok lassan változnak, néhány havonta frissülnek, és csak akkor jelennek meg, ha van közzétett forrás.",
-  "u_sheet": "lap",
-  "u_m3": "köbméter",
-  "nav_coins": "Érmék és egységek",
-  "coins_title": "Aranyérmék és egységek {country} területén: aranytartalom értéke",
-  "coins_desc": "Népszerű érmék és helyi aranyegységek aranytartalmának értéke {country} területén, {cur} pénznemben, az élő aranyár alapján.",
-  "coin_weight": "Súly",
-  "coin_fine": "Finomság",
-  "coin_pure": "Tiszta arany",
-  "coin_value": "Aranyérték",
-  "coins_note": "Csak az aranytartalom, az élő spot áron. A kereskedői árakban felárak, verési díjak és adók szerepelnek, ezért magasabbak."
- },
- "assets": {
-  "gold": "Arany",
-  "silver": "Ezüst",
-  "platinum": "Platina",
-  "palladium": "Palládium",
-  "copper": "Réz",
-  "aluminum": "Alumínium",
-  "nickel": "Nikkel",
-  "zinc": "Cink",
-  "lead": "Ólom",
-  "tin": "Ón",
-  "cobalt": "Kobalt",
-  "lithium": "Lítium",
-  "uranium": "Urán",
-  "iron-ore": "Vasérc",
-  "steel": "Acél",
-  "wti-oil": "WTI nyersolaj",
-  "brent-oil": "Brent nyersolaj",
-  "natural-gas": "Földgáz",
-  "gasoline": "Benzin",
-  "heating-oil": "Fűtőolaj",
-  "wheat": "Búza",
-  "corn": "Kukorica",
-  "soybeans": "Szója",
-  "rice": "Rizs",
-  "sugar": "Cukor",
-  "coffee": "Kávé",
-  "cocoa": "Kakaó",
-  "cotton": "Gyapot",
-  "bitcoin": "Bitcoin",
-  "ethereum": "Ethereum",
-  "bnb": "BNB",
-  "xrp": "XRP",
-  "solana": "Solana",
-  "cardano": "Cardano",
-  "dogecoin": "Dogecoin",
-  "tron": "TRON",
-  "polkadot": "Polkadot",
-  "chainlink": "Chainlink",
-  "litecoin": "Litecoin",
-  "avalanche": "Avalanche",
-  "sp500": "S&P 500",
-  "nasdaq": "Nasdaq Composite",
-  "dow-jones": "Dow Jones",
-  "ftse-100": "FTSE 100",
-  "dax": "DAX",
-  "cac-40": "CAC 40",
-  "nikkei-225": "Nikkei 225",
-  "hang-seng": "Hang Seng",
-  "shanghai": "Shanghai Composite",
-  "nifty-50": "Nifty 50",
-  "sensex": "Sensex",
-  "egx30": "EGX 30",
-  "tasi": "Tadawul All Share (TASI)",
-  "bist-100": "BIST 100",
-  "bovespa": "Bovespa",
-  "asx-200": "ASX 200",
-  "tsx": "S&P/TSX Composite",
-  "kospi": "KOSPI",
-  "euro-stoxx-50": "Euro Stoxx 50",
-  "soybean-oil": "Szójaolaj",
-  "soybean-meal": "Szójadara",
-  "oats": "Zab",
-  "orange-juice": "Narancslé",
-  "live-cattle": "Élő szarvasmarha",
-  "feeder-cattle": "Hízóborjú",
-  "lean-hogs": "Élő sertés",
-  "milk": "Tej (Class III)",
-  "lumber": "Fűrészáru",
-  "coal": "Szén (Newcastle)",
-  "tea": "Tea",
-  "palm-oil": "Pálmaolaj",
-  "coconut-oil": "Kókuszolaj",
-  "sunflower-oil": "Napraforgóolaj",
-  "rapeseed-oil": "Repceolaj",
-  "rubber": "Természetes gumi",
-  "urea": "Karbamid műtrágya",
-  "dap": "DAP műtrágya",
-  "potash": "Kálium (kálium-klorid)",
-  "phosphate-rock": "Foszfátkő",
-  "beef": "Marhahús",
-  "chicken": "Csirkehús",
-  "banana": "Banán",
-  "orange": "Narancs",
-  "fish-meal": "Halliszt",
-  "plywood": "Rétegelt lemez",
-  "sawnwood": "Fűrészáru (Malajzia)"
- },
- "kw": {
-  "price": "ár",
-  "today": "ma",
-  "live": "élő",
-  "rate": "árfolyam",
-  "per_gram": "grammonként",
-  "ounce": "uncia",
-  "bar": "rúd",
-  "used": "használt",
-  "karat": "karát",
-  "chart": "grafikon",
-  "convert": "átváltó",
-  "calculator": "kalkulátor",
-  "zakat": "zakát"
- },
- "legal": {
-  "about": [
-   "A {site} élőben követi az arany, az ezüst, a platina és más fémek, az energia, az élelmiszer-alapanyagok, a devizák, a kriptovaluták és a tőzsdeindexek árait, és azokat minden ország saját pénznemében és nyelvén jeleníti meg.",
-   "A globális árak néhány percenként frissülnek nyilvános piaci adatforrásokból. A helyi adatok — bolti és kereskedői árak, rúd- és érmepremiumok, üzemanyag, áram és megélhetési költségek — hivatalos és elsődleges forrásokból származnak, például minisztériumoktól, szabályozó hatóságoktól, adó- és vámhatóságoktól, valamint nemzeti statisztikai hivataloktól, és minden adatot a forrásával és dátumával együtt teszünk közzé.",
-   "Ahol egy helyi árat nem lehet pontosan idézni hivatalos forrásból, ott vagy átláthatóan megbecsüljük a globális árból és a közzétett adókból és vámokból, és becslésként jelöljük, vagy kihagyjuk. Soha nem találunk ki adatokat.",
-   "Az oldal használata ingyenes. A fejlesztők ugyanazokat az árakat olvashatják az API-nkon keresztül, az árriasztások és a kalkulátorok pedig fiók nélkül is elérhetők."
-  ],
-  "privacy": [
-   "A {site} nagy része személyes adatok nélkül működik: az árak, grafikonok és kalkulátorok böngészéséhez nincs szükség fiókra, és a nyelvi, ország- és témaválasztása csak a saját böngészőjében tárolódik. Az e-mail címét csak akkor kérjük, amikor olyan funkciót választ, amelyhez szükség van rá — árriasztásokat, API-kulcsot vagy a kapcsolatfelvételi űrlapot —, és csak az adott funkció működtetésére használjuk: a riasztásai elküldésére, a kulcsa kézbesítésére és kezelésére, vagy arra, hogy válaszoljunk Önnek.",
-   "A fizetéseket a PayPal és a NOWPayments dolgozza fel; soha nem látjuk és nem tároljuk a kártya- vagy tárcadatait, csak a megvásárolt csomagot és a fizetési szolgáltató hivatkozását. Az e-maileket a Resenden keresztül küldjük, az oldal a Cloudflare-en, az API pedig a Renderen fut, a hirdetéseket pedig a Google AdSense szolgálja ki, amely sütiket használhat a hirdetések személyre szabásához; a hozzájárulást visszavonhatja, illetve a hirdetések személyre szabását a hozzájárulási sávon és a Google hirdetési beállításaiban kezelheti. Anonim, összesített statisztikák gyűjthetők annak megértéséhez, hogy mely oldalak hasznosak.",
-   "Soha nem adunk el személyes adatokat. A riasztási és API-kulcs-nyilvántartásokat addig őrizzük, amíg a riasztás vagy a kulcs aktív, és töröljük őket, amikor Ön lemondja, vagy kérésre a kapcsolatfelvételi űrlapon keresztül; a kapcsolatfelvételi üzeneteket csak addig őrizzük, ameddig a kezelésükhöz szükséges. Bármikor megkérdezheti tőlünk a kapcsolatfelvételi űrlapon keresztül, hogy milyen adatokat tárolunk az e-mail címéről, és kérheti azok helyesbítését vagy törlését."
-  ],
-  "contact": [
-   "A leggyorsabb módja annak, hogy elérjen minket, az ezen az oldalon található űrlap. Írjon bármilyen nyelven; minden üzenetet elolvasunk, és általában néhány munkanapon belül válaszolunk.",
-   "Ha hibás árat észlel, mondja el nekünk az eszközt, az országot és azt, hogy hol látta a helyes értéket — az olvasói javításokat a hivatalos forrással vetjük össze, és azokat javítjuk ki először."
-  ],
-  "terms": [
-   "A {site} az árakra vonatkozó információkat kizárólag általános tájékoztatás céljából nyújtja. Az árak tájékoztató jellegűek, késleltetettek lehetnek, és eltérhetnek attól az ártól, amelyet bármely kereskedő, bolt vagy tőzsde kínál Önnek; ezen az oldalon semmi nem minősül pénzügyi tanácsadásnak vagy vételi vagy eladási ajánlatnak.",
-   "A helyi adatokat hivatalos és elsődleges forrásokból állítjuk össze, és a forrásukkal és dátumukkal együtt tesszük közzé, de nem tudjuk garantálni, hogy minden adat teljes vagy naprakész abban a pillanatban, amikor olvassa. A fontos árakat ellenőrizze a forrásnál vagy az eladónál, mielőtt azok alapján cselekedne.",
-   "Az API-kulcsokat kérelmezőnként adjuk ki, és nem szabad megosztani, továbbértékesíteni vagy arra használni őket, hogy adatainkat saját szolgáltatásként újra közzétegyék. A fizetős csomagok az aktiválástól számított 30 napig érvényesek, feldolgozásukat a PayPal vagy a NOWPayments végzi, és csak akkor újulnak meg, ha újra vásárol; ha egy fizetős kulcs a mi hibánkból soha nem működik, lépjen kapcsolatba velünk javításért vagy visszatérítésért.",
-   "Hivatkozhat az oldalainkra, és kis részleteket idézhet látható visszautaló hivatkozással. A weboldal szisztematikus lekaparása (scraping) nem megengedett; használja helyette az API-t. A szolgáltatás fejlődésével módosíthatjuk vagy visszavonhatjuk a funkciókat és a jelen feltételeket."
-  ],
-  "disclaimer": [
-   "A(z) {site} nem brókercég, bank vagy pénzügyi tanácsadó, és nem ad befektetési tanácsot.",
-   "A helyi kiskereskedelmi becslések, a rúdfelárak és a visszavásárlási összegek nyilvános forrásokból készült becslések. Az üzletek eltérőek; az árat mindig egyeztesse az eladóval.",
-   "A múltbeli teljesítmény nem jelez előre jövőbeli eredményt. A fémekbe, részvényekbe és kriptovalutákba történő befektetés kockázattal jár, beleértve a befektetett pénz elvesztését is."
-  ],
-  "cookies": [
-   "A {site} maga a böngészője helyi tárhelyét használja — nem nyomkövető sütiket — a nyelve, országa és témája megjegyzésére. Ezek soha nem hagyják el az eszközét, és bármikor törölheti őket a böngészője beállításaiban.",
-   "Amikor a hirdetések engedélyezve vannak, a Google AdSense sütiket állíthat be a hirdetések megjelenítésére és mérésére, valamint az Ön hozzájárulásával azok személyre szabására. Ahol hozzájárulás szükséges, a hirdetések személyre szabás nélkül maradnak, amíg Ön a hozzájárulási sávon keresztül bele nem egyezik.",
-   "Az anonim, összesített látogatási statisztikákat, amikor gyűjtjük őket, kizárólag az oldal fejlesztésére használjuk. Nem készítünk saját hirdetési profilokat, és nem adjuk el a látogatói adatokat."
-  ],
-  "developers": [
-   "Áradat-API-nk kisebb projektek számára ingyenes. Hozzon létre alább kulcsot, és küldje az x-api-key fejlécben.",
-   "Végpontok: /v1/overview minden árhoz és teljesítményhez, /v1/chart/SYMBOL?days=365 az előzményekhez, /v1/rates a devizaárfolyamokhoz.",
-   "Az ingyenes kulcsok naponta 1000 kérést engedélyeznek. A válaszok egy percig gyorsítótárazva vannak, kérjük, ennél gyakrabban ne hívja.",
-   "Kérjük, tüntesse fel az oldalunkat forrásként, amikor áraink megjelennek."
-  ]
- },
  "content": {
-  "gold": {
-   "about": "Az arany a legszélesebb körben birtokolt nemesfém és a hagyományos értéktároló. Árát világszerte troy unciánként, sok helyi piacon grammban vagy tolában jegyzik, az ékszereket pedig 10K-tól 24K-ig terjedő karáttal árulják.",
-   "drivers": [
-    "Kamatlábak és az amerikai dollár",
-    "Infláció és gazdasági vagy politikai bizonytalanság",
-    "Központi bankok vásárlásai és befektetési kereslet"
-   ],
-   "uses": [
-    "Ékszerek és ajándékok",
-    "Befektetési rudak és érmék",
-    "Elektronika és fogászat"
-   ]
-  },
-  "silver": {
-   "about": "Az ezüst egyszerre nemesfém és ipari fém. Árát troy unciánként jegyzik, és rudakban, érmékben és 999, 925 és 800 finomságú ékszerekben értékesítik.",
-   "drivers": [
-    "Ipari kereslet napelemekből és elektronikából",
-    "Az aranyár és az amerikai dollár",
-    "Befektetési kereslet rudakra és érmékre"
-   ],
-   "uses": [
-    "Ékszerek és ezüstnemű",
-    "Napelemek és elektronika",
-    "Befektetési rudak és érmék"
-   ]
-  },
-  "platinum": {
-   "about": "A platina ritka, sűrű nemesfém, amely sok időszakban súlyra nézve többet ér, mint az arany. Árát troy unciánként jegyzik.",
-   "drivers": [
-    "Kereslet autók katalizátoraiból",
-    "Bányakínálat, főleg Dél-Afrikából és Oroszországból",
-    "Befektetési kereslet és az aranyár"
-   ],
-   "uses": [
-    "Katalizátorok",
-    "Ékszerek",
-    "Vegyipar és hidrogéntechnológia"
-   ]
-  },
   "palladium": {
    "about": "A palládium ritka nemesfém, amelyet főleg benzinmotoros autók katalizátoraiban használnak. Árát troy unciánként jegyzik.",
-   "drivers": [
-    "Autógyártás és kibocsátási szabályok",
-    "Bányakínálat Oroszországból és Dél-Afrikából",
-    "Helyettesítés platinával"
-   ],
    "uses": [
     "Katalizátorok",
     "Elektronika",
     "Fogászat és ékszerek"
+   ],
+   "drivers": [
+    "Autógyártás és kibocsátási szabályok",
+    "Bányakínálat Oroszországból és Dél-Afrikából",
+    "Helyettesítés platinával"
    ]
   },
-  "copper": {
-   "about": "A réz a mérvadó ipari fém. Árát metrikus tonnánként jegyzik, és a globális gazdasági egészség jeleként figyelik.",
-   "drivers": [
-    "Építőipari és gyártási kereslet, különösen Kínában",
-    "Bányakínálat és készletek",
-    "Az amerikai dollár és a kereskedelmi politika"
-   ],
+  "corn": {
    "uses": [
-    "Elektromos vezetékek és energiahálózatok",
-    "Építőipar és vízvezetékszerelés",
-    "Elektromos autók és megújuló energia"
+    "Takarmány",
+    "Etanol üzemanyag",
+    "Élelmiszerek és szirupok"
+   ],
+   "about": "A kukorica fontos élelmiszer- és takarmánygabona, és az etanol forrása is. Árát bushelenként jegyzik a chicagói tőzsdén.",
+   "drivers": [
+    "Amerikai és brazil termés",
+    "Etanol- és takarmánykereslet",
+    "Időjárás és export"
    ]
   },
-  "aluminum": {
-   "about": "Az alumínium könnyű, széles körben használt fém, amelyet bauxitból, nagy mennyiségű elektromos energia felhasználásával állítanak elő. Árát metrikus tonnánként jegyzik.",
+  "cardano": {
    "drivers": [
-    "Energiaköltségek az olvasztáshoz",
-    "Kereslet autókból, csomagolásból és építőiparból",
-    "Kínai termelés és kereskedelmi vámok"
+    "Fejlesztési haladás",
+    "Stakelés",
+    "Piaci hangulat"
    ],
-   "uses": [
-    "Csomagolás és dobozok",
-    "Autók és repülőgépek",
-    "Építőipar"
-   ]
-  },
-  "nickel": {
-   "about": "A nikkel rozsdamentes acél és akkumulátorok készítésére használt fém. Árát metrikus tonnánként jegyzik a londoni fémtőzsdén.",
-   "drivers": [
-    "Rozsdamentes acél iránti kereslet",
-    "Elektromos autók akkumulátorainak kereslete",
-    "Indonéziai és fülöp-szigeteki kínálat"
-   ],
-   "uses": [
-    "Rozsdamentes acél",
-    "Akkumulátorok",
-    "Ötvözetek"
-   ]
-  },
-  "zinc": {
-   "about": "A cinket főleg az acél horganyzásával védik a rozsdától. Árát metrikus tonnánként jegyzik.",
-   "drivers": [
-    "Acél- és építőipari kereslet",
-    "Bányakínálat és olvasztóművek kibocsátása",
-    "Energiaárak Európában és Kínában"
-   ],
-   "uses": [
-    "Acél horganyzása",
-    "Sárgaréz és ötvözetek",
-    "Akkumulátorok"
-   ]
-  },
-  "lead": {
-   "about": "Az ólom sűrű fém, amelyet főleg járműakkumulátorokban használnak. Árát metrikus tonnánként jegyzik.",
-   "drivers": [
-    "Autó- és akkumulátorkereslet",
-    "Újrahasznosított kínálat",
-    "Bányakitermelés és környezetvédelmi szabályok"
-   ],
-   "uses": [
-    "Járműakkumulátorok",
-    "Sugárzásvédelem",
-    "Kábelek és ötvözetek"
-   ]
-  },
-  "tin": {
-   "about": "Az ón ritka fém, amelyet főleg forrasztóanyagként használnak az elektronikában. Árát metrikus tonnánként jegyzik.",
-   "drivers": [
-    "Elektronikai és chipkereslet",
-    "Bányakínálat Indonéziából, Mianmarból és Peruból",
-    "Készletek és kereskedelmi szabályok"
-   ],
-   "uses": [
-    "Forrasztóanyag elektronikához",
-    "Konzervdobozok",
-    "Vegyszerek"
-   ]
+   "about": "A Cardano proof-of-stake blokklánc, az ADA pedig az érméje."
   },
   "cobalt": {
    "about": "A kobalt akkumulátorfém, amelyet főleg a Kongói Demokratikus Köztársaságban bányásznak. Árát metrikus tonnánként jegyzik.",
@@ -506,6 +45,139 @@
     "Akkumulátorok",
     "Szuperötvözetek",
     "Mágnesek"
+   ]
+  },
+  "wheat": {
+   "about": "A búza a világ egyik fő élelmiszer-gabonája. Árát bushelenként jegyzik a chicagói tőzsdén.",
+   "drivers": [
+    "Időjárás a fő termesztési régiókban",
+    "Export Oroszországból, Ukrajnából, az USA-ból és az EU-ból",
+    "Készletek, energiaárak és az amerikai dollár"
+   ],
+   "uses": [
+    "Kenyér, tészta és liszt",
+    "Takarmány"
+   ]
+  },
+  "tin": {
+   "uses": [
+    "Forrasztóanyag elektronikához",
+    "Konzervdobozok",
+    "Vegyszerek"
+   ],
+   "drivers": [
+    "Elektronikai és chipkereslet",
+    "Bányakínálat Indonéziából, Mianmarból és Peruból",
+    "Készletek és kereskedelmi szabályok"
+   ],
+   "about": "Az ón ritka fém, amelyet főleg forrasztóanyagként használnak az elektronikában. Árát metrikus tonnánként jegyzik."
+  },
+  "bist-100": {
+   "about": "A BIST 100 az Isztambuli Tőzsde 100 legnagyobb cégét követi.",
+   "drivers": [
+    "Vállalati eredmények",
+    "Kamatlábak és infláció",
+    "Gazdasági és politikai hírek"
+   ]
+  },
+  "steel-hrc": {
+   "uses": [
+    "Autók és háztartási gépek",
+    "Csövek és építőipar"
+   ],
+   "about": "A melegen hengerelt acéltekercs lapos acéltermék, amelyet a gyártásban használnak. A megjelenített ár az amerikai Közép-nyugati szállításra vonatkozik, metrikus tonnánként.",
+   "drivers": [
+    "Amerikai kereslet autókból és építőiparból",
+    "Importvámok és verseny",
+    "Nyersanyag- és energiaköltségek"
+   ]
+  },
+  "gasoline": {
+   "uses": [
+    "Autóbenzin"
+   ],
+   "about": "A benzin határidős ügyletei a nagykereskedelmi benzinárakat követik, amerikai dollárban, gallononként.",
+   "drivers": [
+    "Nyersolaj ára",
+    "Finomítói termelés és nyári autózási szezon",
+    "Készletek és szabályozás"
+   ]
+  },
+  "dow-jones": {
+   "about": "A Dow Jones Ipari Átlag 30 nagy amerikai céget követ.",
+   "drivers": [
+    "Vállalati eredmények",
+    "Kamatlábak és infláció",
+    "Gazdasági és politikai hírek"
+   ]
+  },
+  "cac-40": {
+   "drivers": [
+    "Vállalati eredmények",
+    "Kamatlábak és infláció",
+    "Gazdasági és politikai hírek"
+   ],
+   "about": "A CAC 40 40 nagy, párizsi tőzsdén jegyzett céget követ."
+  },
+  "nifty-50": {
+   "about": "A Nifty 50 az indiai Nemzeti Tőzsde 50 nagy cégét követi.",
+   "drivers": [
+    "Vállalati eredmények",
+    "Kamatlábak és infláció",
+    "Gazdasági és politikai hírek"
+   ]
+  },
+  "gold": {
+   "uses": [
+    "Ékszerek és ajándékok",
+    "Befektetési rudak és érmék",
+    "Elektronika és fogászat"
+   ],
+   "drivers": [
+    "Kamatlábak és az amerikai dollár",
+    "Infláció és gazdasági vagy politikai bizonytalanság",
+    "Központi bankok vásárlásai és befektetési kereslet"
+   ],
+   "about": "Az arany a legszélesebb körben birtokolt nemesfém és a hagyományos értéktároló. Árát világszerte troy unciánként, sok helyi piacon grammban vagy tolában jegyzik, az ékszereket pedig 10K-tól 24K-ig terjedő karáttal árulják."
+  },
+  "hang-seng": {
+   "about": "A Hang Seng index a hongkongi tőzsdén jegyzett legnagyobb cégeket követi.",
+   "drivers": [
+    "Vállalati eredmények",
+    "Kamatlábak és infláció",
+    "Gazdasági és politikai hírek"
+   ]
+  },
+  "lumber": {
+   "uses": [
+    "Házak vázszerkezete",
+    "Bútor és csomagolás"
+   ],
+   "drivers": [
+    "Lakásépítési indulások és jelzáloghitel-kamatok",
+    "Fűrésztelepek termelése és erdőtüzek",
+    "Az USA és Kanada közötti kereskedelmi vámok"
+   ],
+   "about": "A fűrészáru-határidős ügyletek a házépítésben használt lágyfa árát követik, és 1000 board foot egységben jegyzik."
+  },
+  "bovespa": {
+   "drivers": [
+    "Vállalati eredmények",
+    "Kamatlábak és infláció",
+    "Gazdasági és politikai hírek"
+   ],
+   "about": "A Bovespa a brazil B3 tőzsde főbb cégeit követi."
+  },
+  "uranium": {
+   "about": "Az urán az atomerőművek üzemanyaga. Árát amerikai dollárban, fontonként U3O8-ra jegyzik.",
+   "uses": [
+    "Atomenergia",
+    "Orvosi izotópok"
+   ],
+   "drivers": [
+    "Atomerőművek újraindítása és új reaktorok",
+    "Bányatermelés, főleg Kazahsztánból és Kanadából",
+    "Állami készletezés és szankciók"
    ]
   },
   "lithium": {
@@ -521,17 +193,103 @@
     "Energiatárolás"
    ]
   },
-  "uranium": {
-   "about": "Az urán az atomerőművek üzemanyaga. Árát amerikai dollárban, fontonként U3O8-ra jegyzik.",
+  "dogecoin": {
+   "about": "A Dogecoin viccből indult érmeként, és a legtöbbet forgalmazott kriptovaluták egyike lett.",
    "drivers": [
-    "Atomerőművek újraindítása és új reaktorok",
-    "Bányatermelés, főleg Kazahsztánból és Kanadából",
-    "Állami készletezés és szankciók"
-   ],
-   "uses": [
-    "Atomenergia",
-    "Orvosi izotópok"
+    "Közösségi média figyelme",
+    "Piaci hangulat",
+    "Fizetési elfogadás"
    ]
+  },
+  "natural-gas": {
+   "drivers": [
+    "Időjárás és fűtési kereslet",
+    "Készletszintek és termelés",
+    "Cseppfolyósított földgáz exportja"
+   ],
+   "about": "A földgáz itt az amerikai Henry Hub árával, MMBtu-nként szerepel. Fűtésre, villamosenergia-termelésre és iparban használják.",
+   "uses": [
+    "Villamosenergia-termelés",
+    "Otthoni fűtés és főzés",
+    "Műtrágya és vegyszerek"
+   ]
+  },
+  "nasdaq": {
+   "about": "A Nasdaq Composite a Nasdaqon jegyzett ezer részvényt követi, erős súllyal a technológiai cégeknél.",
+   "drivers": [
+    "Vállalati eredmények",
+    "Kamatlábak és infláció",
+    "Gazdasági és politikai hírek"
+   ]
+  },
+  "steel": {
+   "uses": [
+    "Épületek és hidak",
+    "Autók és gépek"
+   ],
+   "about": "Az acél vasötvözet, amelyet szinte minden iparágban használnak. A megjelenített ár kínai betonacélra vonatkozik, amelyet amerikai dollárra, metrikus tonnánként számítottak át.",
+   "drivers": [
+    "Építőipari kereslet",
+    "Vasérc és kokszolható szén költségei",
+    "Állami termelési korlátok"
+   ]
+  },
+  "aluminum": {
+   "uses": [
+    "Csomagolás és dobozok",
+    "Autók és repülőgépek",
+    "Építőipar"
+   ],
+   "drivers": [
+    "Energiaköltségek az olvasztáshoz",
+    "Kereslet autókból, csomagolásból és építőiparból",
+    "Kínai termelés és kereskedelmi vámok"
+   ],
+   "about": "Az alumínium könnyű, széles körben használt fém, amelyet bauxitból, nagy mennyiségű elektromos energia felhasználásával állítanak elő. Árát metrikus tonnánként jegyzik."
+  },
+  "chainlink": {
+   "about": "A Chainlink valós világbeli adatokat juttat a blokkláncokra, a LINK pedig az érméje.",
+   "drivers": [
+    "Más alkalmazások általi használat",
+    "Partnerségek",
+    "Piaci hangulat"
+   ]
+  },
+  "sugar": {
+   "uses": [
+    "Élelmiszerek és italok",
+    "Etanol"
+   ],
+   "about": "A nyers cukor határidős ügyletei a világpiaci cukorárat követik, amelyet amerikai dollárban, fontonként jegyeznek.",
+   "drivers": [
+    "Brazíliai és indiai cukornádtermés",
+    "Etanolkereslet Brazíliában",
+    "Időjárás és devizák"
+   ]
+  },
+  "xrp": {
+   "drivers": [
+    "Bírósági és szabályozási hírek",
+    "Bank- és fizetési partnerségek",
+    "Piaci hangulat"
+   ],
+   "about": "Az XRP kriptovaluta, amelyet gyors nemzetközi fizetésekre használnak az XRP Ledgeren."
+  },
+  "polkadot": {
+   "about": "A Polkadot sok blokkláncot köt össze, a DOT pedig az érméje.",
+   "drivers": [
+    "Hálózatfejlesztés",
+    "Stakelés",
+    "Piaci hangulat"
+   ]
+  },
+  "asx-200": {
+   "drivers": [
+    "Vállalati eredmények",
+    "Kamatlábak és infláció",
+    "Gazdasági és politikai hírek"
+   ],
+   "about": "Az ASX 200 az ausztrál tőzsde 200 legnagyobb cégét követi."
   },
   "iron-ore": {
    "about": "A vasérc az acél fő nyersanyaga. A megjelenített ár 62%-os vastartalmú, Kínába szállított ércre vonatkozik, metrikus tonnánként.",
@@ -544,185 +302,29 @@
     "Acélgyártás"
    ]
   },
-  "steel": {
-   "about": "Az acél vasötvözet, amelyet szinte minden iparágban használnak. A megjelenített ár kínai betonacélra vonatkozik, amelyet amerikai dollárra, metrikus tonnánként számítottak át.",
+  "bitcoin": {
+   "about": "A Bitcoin az első és legnagyobb kriptovaluta. Az egész nap folyamatosan kereskednek vele a tőzsdéken, kínálata pedig 21 millió érmére korlátozott.",
    "drivers": [
-    "Építőipari kereslet",
-    "Vasérc és kokszolható szén költségei",
-    "Állami termelési korlátok"
-   ],
-   "uses": [
-    "Épületek és hidak",
-    "Autók és gépek"
+    "Befektetői kereslet és ETF-es beáramlások",
+    "Kamatlábak és kockázatvállalási hajlandóság",
+    "Szabályozás és hírek"
    ]
   },
-  "steel-hrc": {
-   "about": "A melegen hengerelt acéltekercs lapos acéltermék, amelyet a gyártásban használnak. A megjelenített ár az amerikai Közép-nyugati szállításra vonatkozik, metrikus tonnánként.",
+  "bnb": {
+   "about": "A BNB a BNB Chain és a Binance tőzsdei ökoszisztéma érméje.",
    "drivers": [
-    "Amerikai kereslet autókból és építőiparból",
-    "Importvámok és verseny",
-    "Nyersanyag- és energiaköltségek"
-   ],
-   "uses": [
-    "Autók és háztartási gépek",
-    "Csövek és építőipar"
+    "Tőzsdei aktivitás és díjak",
+    "Tokenégetések",
+    "Szabályozás"
    ]
   },
-  "lumber": {
-   "about": "A fűrészáru-határidős ügyletek a házépítésben használt lágyfa árát követik, és 1000 board foot egységben jegyzik.",
+  "tron": {
    "drivers": [
-    "Lakásépítési indulások és jelzáloghitel-kamatok",
-    "Fűrésztelepek termelése és erdőtüzek",
-    "Az USA és Kanada közötti kereskedelmi vámok"
+    "Stabilcoin-átutalási aktivitás",
+    "Hálózati díjak",
+    "Piaci hangulat"
    ],
-   "uses": [
-    "Házak vázszerkezete",
-    "Bútor és csomagolás"
-   ]
-  },
-  "wti-oil": {
-   "about": "A WTI az amerikai nyersolaj-referencia, hordónként jegyzik, és Cushingban, Oklahomában szállítják.",
-   "drivers": [
-    "OPEC- és amerikai termelési döntések",
-    "Globális gazdasági növekedés",
-    "Készletek, geopolitika és az amerikai dollár"
-   ],
-   "uses": [
-    "Benzin, dízel és repülőgép-üzemanyag",
-    "Műanyagok és vegyszerek"
-   ]
-  },
-  "brent-oil": {
-   "about": "A Brent a nyersolaj globális referenciaárfolyama, hordónként jegyzik, és az Egyesült Államokon kívül forgalmazott olaj nagy részének árát adja meg.",
-   "drivers": [
-    "OPEC+ termelési döntések",
-    "Globális kereslet, különösen Kínából és Indiából",
-    "Konfliktusok és szankciók a termelő régiókban"
-   ],
-   "uses": [
-    "Benzin, dízel és repülőgép-üzemanyag",
-    "Műanyagok és vegyszerek"
-   ]
-  },
-  "natural-gas": {
-   "about": "A földgáz itt az amerikai Henry Hub árával, MMBtu-nként szerepel. Fűtésre, villamosenergia-termelésre és iparban használják.",
-   "drivers": [
-    "Időjárás és fűtési kereslet",
-    "Készletszintek és termelés",
-    "Cseppfolyósított földgáz exportja"
-   ],
-   "uses": [
-    "Villamosenergia-termelés",
-    "Otthoni fűtés és főzés",
-    "Műtrágya és vegyszerek"
-   ]
-  },
-  "gasoline": {
-   "about": "A benzin határidős ügyletei a nagykereskedelmi benzinárakat követik, amerikai dollárban, gallononként.",
-   "drivers": [
-    "Nyersolaj ára",
-    "Finomítói termelés és vezetési szezon",
-    "Készletek és szabályozás"
-   ],
-   "uses": [
-    "Autóbenzin"
-   ]
-  },
-  "heating-oil": {
-   "about": "A fűtőolaj határidős ügyletei a nagykereskedelmi dízel- és fűtőanyag-árakat követik, amerikai dollárban, gallononként.",
-   "drivers": [
-    "Nyersolaj ára",
-    "Téli időjárás",
-    "Kamion- és ipari dízelkereslet"
-   ],
-   "uses": [
-    "Otthoni fűtés",
-    "Dízel üzemanyag"
-   ]
-  },
-  "wheat": {
-   "about": "A búza a világ egyik fő élelmiszer-gabonája. Árát bushelenként jegyzik a chicagói tőzsdén.",
-   "drivers": [
-    "Időjárás a fő termesztési régiókban",
-    "Export Oroszországból, Ukrajnából, az USA-ból és az EU-ból",
-    "Készletek, energiaárak és az amerikai dollár"
-   ],
-   "uses": [
-    "Kenyér, tészta és liszt",
-    "Takarmány"
-   ]
-  },
-  "corn": {
-   "about": "A kukorica fontos élelmiszer- és takarmánygabona, és az etanol forrása is. Árát bushelenként jegyzik a chicagói tőzsdén.",
-   "drivers": [
-    "Amerikai és brazil termés",
-    "Etanol- és takarmánykereslet",
-    "Időjárás és export"
-   ],
-   "uses": [
-    "Takarmány",
-    "Etanol üzemanyag",
-    "Élelmiszerek és szirupok"
-   ]
-  },
-  "soybeans": {
-   "about": "A szójababot olajjá és darává dolgozzák fel. Árát bushelenként jegyzik a chicagói tőzsdén.",
-   "drivers": [
-    "Az USA, Brazília és Argentína termése",
-    "Kínai importkereslet",
-    "Bioüzemanyag-politika"
-   ],
-   "uses": [
-    "Étolaj",
-    "Takarmány",
-    "Biodízel"
-   ]
-  },
-  "rice": {
-   "about": "A nyers rizs milliárdok alapélelmiszere. Árát centnerenként jegyzik a chicagói tőzsdén.",
-   "drivers": [
-    "Monszun és betakarítási körülmények Ázsiában",
-    "India, Thaiföld és Vietnam exportszabályai",
-    "Készletek és élelmiszerárak"
-   ],
-   "uses": [
-    "Élelmiszer"
-   ]
-  },
-  "sugar": {
-   "about": "A nyers cukor határidős ügyletei a világpiaci cukorárat követik, amelyet amerikai dollárban, fontonként jegyeznek.",
-   "drivers": [
-    "Brazíliai és indiai cukornádtermés",
-    "Etanolkereslet Brazíliában",
-    "Időjárás és devizák"
-   ],
-   "uses": [
-    "Élelmiszerek és italok",
-    "Etanol"
-   ]
-  },
-  "coffee": {
-   "about": "Az arabica kávé határidős ügyletei a világpiaci kávébab-árat követik, amelyet amerikai dollárban, fontonként jegyeznek.",
-   "drivers": [
-    "Időjárás Brazíliában és Kolumbiában",
-    "Készletek és export",
-    "Devizák és kereslet"
-   ],
-   "uses": [
-    "Kávéitalok"
-   ]
-  },
-  "cocoa": {
-   "about": "A kakaó határidős ügyletei a kakaóbab árát követik, amelyet amerikai dollárban, metrikus tonnánként jegyeznek.",
-   "drivers": [
-    "Elefántcsontparti és ghánai termés",
-    "Betegségek és időjárás",
-    "Csokoládékereslet"
-   ],
-   "uses": [
-    "Csokoládé és édesség",
-    "Kozmetikumok"
-   ]
+   "about": "A TRON széles körben használt blokklánc stabilcoin-átutalásokhoz, a TRX pedig az érméje."
   },
   "cotton": {
    "about": "A pamut határidős ügyletei a nyers pamut világpiaci árát követik, amelyet amerikai dollárban, fontonként jegyeznek.",
@@ -735,12 +337,135 @@
     "Ruházat és textíliák"
    ]
   },
-  "bitcoin": {
-   "about": "A Bitcoin az első és legnagyobb kriptovaluta. Az egész nap folyamatosan kereskednek vele a tőzsdéken, kínálata pedig 21 millió érmére korlátozott.",
+  "avalanche": {
    "drivers": [
-    "Befektetői kereslet és ETF-es beáramlások",
-    "Kamatlábak és kockázatvállalási hajlandóság",
-    "Szabályozás és hírek"
+    "Alkalmazási aktivitás",
+    "Hálózati frissítések",
+    "Piaci hangulat"
+   ],
+   "about": "Az Avalanche gyors blokklánc-platform, az AVAX pedig az érméje."
+  },
+  "litecoin": {
+   "about": "A Litecoin az egyik legrégebbi kriptovaluta, a Bitcoinnál gyorsabb fizetésekre készült.",
+   "drivers": [
+    "Bitcoin ára",
+    "Fizetési elfogadás",
+    "Piaci hangulat"
+   ]
+  },
+  "heating-oil": {
+   "drivers": [
+    "Nyersolaj ára",
+    "Téli időjárás",
+    "Kamion- és ipari dízelkereslet"
+   ],
+   "about": "A fűtőolaj határidős ügyletei a nagykereskedelmi dízel- és fűtőanyag-árakat követik, amerikai dollárban, gallononként.",
+   "uses": [
+    "Otthoni fűtés",
+    "Dízel üzemanyag"
+   ]
+  },
+  "zinc": {
+   "drivers": [
+    "Acél- és építőipari kereslet",
+    "Bányakínálat és olvasztóművek kibocsátása",
+    "Energiaárak Európában és Kínában"
+   ],
+   "uses": [
+    "Acél horganyzása",
+    "Sárgaréz és ötvözetek",
+    "Akkumulátorok"
+   ],
+   "about": "A cinket főleg acél horganyzására használják a rozsda ellen. Árát metrikus tonnánként jegyzik."
+  },
+  "tasi": {
+   "about": "A Tadawul All Share index a szaúdi tőzsdén jegyzett összes céget követi.",
+   "drivers": [
+    "Vállalati eredmények",
+    "Kamatlábak és infláció",
+    "Gazdasági és politikai hírek"
+   ]
+  },
+  "silver": {
+   "about": "Az ezüst egyszerre nemesfém és ipari fém. Árát troy unciánként jegyzik, és rudakban, érmékben és 999, 925 és 800 finomságú ékszerekben értékesítik.",
+   "uses": [
+    "Ékszerek és ezüstnemű",
+    "Napelemek és elektronika",
+    "Befektetési rudak és érmék"
+   ],
+   "drivers": [
+    "Ipari kereslet napelemekből és elektronikából",
+    "Az aranyár és az amerikai dollár",
+    "Befektetési kereslet rudakra és érmékre"
+   ]
+  },
+  "egx30": {
+   "drivers": [
+    "Vállalati eredmények",
+    "Kamatlábak és infláció",
+    "Gazdasági és politikai hírek"
+   ],
+   "about": "Az EGX 30 az egyiptomi tőzsde 30 legaktívabb cégét követi."
+  },
+  "coffee": {
+   "about": "Az arabica kávé határidős ügyletei a világpiaci kávébab-árat követik, amelyet amerikai dollárban, fontonként jegyeznek.",
+   "uses": [
+    "Kávéitalok"
+   ],
+   "drivers": [
+    "Időjárás Brazíliában és Kolumbiában",
+    "Készletek és export",
+    "Devizák és kereslet"
+   ]
+  },
+  "lead": {
+   "about": "Az ólom sűrű fém, amelyet főleg járműakkumulátorokban használnak. Árát metrikus tonnánként jegyzik.",
+   "drivers": [
+    "Autó- és akkumulátorkereslet",
+    "Újrahasznosított kínálat",
+    "Bányakitermelés és környezetvédelmi szabályok"
+   ],
+   "uses": [
+    "Járműakkumulátorok",
+    "Sugárzásvédelem",
+    "Kábelek és ötvözetek"
+   ]
+  },
+  "nikkei-225": {
+   "drivers": [
+    "Vállalati eredmények",
+    "Kamatlábak és infláció",
+    "Gazdasági és politikai hírek"
+   ],
+   "about": "A Nikkei 225 225 nagy, tokiói tőzsdén jegyzett céget követ."
+  },
+  "sensex": {
+   "drivers": [
+    "Vállalati eredmények",
+    "Kamatlábak és infláció",
+    "Gazdasági és politikai hírek"
+   ],
+   "about": "A Sensex a Bombay-i Tőzsde 30 nagy cégét követi."
+  },
+  "nickel": {
+   "drivers": [
+    "Rozsdamentes acél iránti kereslet",
+    "Elektromos autók akkumulátorainak kereslete",
+    "Indonéziai és fülöp-szigeteki kínálat"
+   ],
+   "about": "A nikkel rozsdamentes acél és akkumulátorok készítésére használt fém. Árát metrikus tonnánként jegyzik a londoni fémtőzsdén.",
+   "uses": [
+    "Rozsdamentes acél",
+    "Akkumulátorok",
+    "Ötvözetek"
+   ]
+  },
+  "kospi": {
+   "about": "A KOSPI a koreai tőzsde összes törzsrészvényét követi.",
+   "drivers": [
+    "Vállalati eredmények",
+    "Kamatlábak és infláció",
+    "Gazdasági és politikai hírek"
    ]
   },
   "ethereum": {
@@ -751,144 +476,8 @@
     "Piaci hangulat"
    ]
   },
-  "bnb": {
-   "about": "A BNB a BNB Chain és a Binance tőzsdei ökoszisztéma érméje.",
-   "drivers": [
-    "Tőzsdei aktivitás és díjak",
-    "Tokenégetések",
-    "Szabályozás"
-   ]
-  },
-  "xrp": {
-   "about": "Az XRP kriptovaluta, amelyet gyors nemzetközi fizetésekre használnak az XRP Ledgeren.",
-   "drivers": [
-    "Bírósági és szabályozási hírek",
-    "Bank- és fizetési partnerségek",
-    "Piaci hangulat"
-   ]
-  },
-  "solana": {
-   "about": "A Solana gyors blokklánc alkalmazásokhoz és fizetésekhez, a SOL pedig az érméje.",
-   "drivers": [
-    "Alkalmazás- és tokenaktivitás",
-    "Hálózati megbízhatóság",
-    "Piaci hangulat"
-   ]
-  },
-  "cardano": {
-   "about": "A Cardano proof-of-stake blokklánc, az ADA pedig az érméje.",
-   "drivers": [
-    "Fejlesztési haladás",
-    "Stakelés",
-    "Piaci hangulat"
-   ]
-  },
-  "dogecoin": {
-   "about": "A Dogecoin viccből indult érmeként, és a legtöbbet forgalmazott kriptovaluták egyike lett.",
-   "drivers": [
-    "Közösségi média figyelme",
-    "Piaci hangulat",
-    "Fizetési elfogadás"
-   ]
-  },
-  "tron": {
-   "about": "A TRON széles körben használt blokklánc stabilcoin-átutalásokhoz, a TRX pedig az érméje.",
-   "drivers": [
-    "Stabilcoin-átutalási aktivitás",
-    "Hálózati díjak",
-    "Piaci hangulat"
-   ]
-  },
-  "polkadot": {
-   "about": "A Polkadot sok blokkláncot köt össze, a DOT pedig az érméje.",
-   "drivers": [
-    "Hálózatfejlesztés",
-    "Stakelés",
-    "Piaci hangulat"
-   ]
-  },
-  "chainlink": {
-   "about": "A Chainlink valós világbeli adatokat juttat a blokkláncokra, a LINK pedig az érméje.",
-   "drivers": [
-    "Más alkalmazások általi használat",
-    "Partnerségek",
-    "Piaci hangulat"
-   ]
-  },
-  "litecoin": {
-   "about": "A Litecoin az egyik legrégebbi kriptovaluta, a Bitcoinnál gyorsabb fizetésekre készült.",
-   "drivers": [
-    "Bitcoin ára",
-    "Fizetési elfogadás",
-    "Piaci hangulat"
-   ]
-  },
-  "avalanche": {
-   "about": "Az Avalanche gyors blokklánc-platform, az AVAX pedig az érméje.",
-   "drivers": [
-    "Alkalmazási aktivitás",
-    "Hálózati frissítések",
-    "Piaci hangulat"
-   ]
-  },
-  "sp500": {
-   "about": "Az S&P 500 az USA 500 legnagyobb cégét követi, és az amerikai részvénypiac fő mutatója.",
-   "drivers": [
-    "Vállalati eredmények",
-    "Kamatlábak és infláció",
-    "Gazdasági és politikai hírek"
-   ]
-  },
-  "nasdaq": {
-   "about": "A Nasdaq Composite a Nasdaqon jegyzett ezer részvényt követi, erős súllyal a technológiai cégeknél.",
-   "drivers": [
-    "Vállalati eredmények",
-    "Kamatlábak és infláció",
-    "Gazdasági és politikai hírek"
-   ]
-  },
-  "dow-jones": {
-   "about": "A Dow Jones Ipari Átlag 30 nagy amerikai céget követ.",
-   "drivers": [
-    "Vállalati eredmények",
-    "Kamatlábak és infláció",
-    "Gazdasági és politikai hírek"
-   ]
-  },
-  "ftse-100": {
-   "about": "A FTSE 100 a londoni tőzsdén jegyzett 100 legnagyobb céget követi.",
-   "drivers": [
-    "Vállalati eredmények",
-    "Kamatlábak és infláció",
-    "Gazdasági és politikai hírek"
-   ]
-  },
-  "dax": {
-   "about": "A DAX 40 nagy német céget követ, amelyeket Frankfurtban jegyeznek.",
-   "drivers": [
-    "Vállalati eredmények",
-    "Kamatlábak és infláció",
-    "Gazdasági és politikai hírek"
-   ]
-  },
-  "cac-40": {
-   "about": "A CAC 40 40 nagy, párizsi tőzsdén jegyzett céget követ.",
-   "drivers": [
-    "Vállalati eredmények",
-    "Kamatlábak és infláció",
-    "Gazdasági és politikai hírek"
-   ]
-  },
-  "nikkei-225": {
-   "about": "A Nikkei 225 225 nagy, tokiói tőzsdén jegyzett céget követ.",
-   "drivers": [
-    "Vállalati eredmények",
-    "Kamatlábak és infláció",
-    "Gazdasági és politikai hírek"
-   ]
-  },
-  "hang-seng": {
-   "about": "A Hang Seng index a hongkongi tőzsdén jegyzett legnagyobb cégeket követi.",
+  "euro-stoxx-50": {
+   "about": "A Euro Stoxx 50 az euróövezet 50 nagy cégét követi.",
    "drivers": [
     "Vállalati eredmények",
     "Kamatlábak és infláció",
@@ -903,60 +492,82 @@
     "Gazdasági és politikai hírek"
    ]
   },
-  "nifty-50": {
-   "about": "A Nifty 50 az indiai Nemzeti Tőzsde 50 nagy cégét követi.",
+  "copper": {
+   "about": "A réz a mérvadó ipari fém. Árát metrikus tonnánként jegyzik, és a globális gazdasági egészség jeleként figyelik.",
+   "uses": [
+    "Elektromos vezetékek és energiahálózatok",
+    "Építőipar és vízvezetékszerelés",
+    "Elektromos autók és megújuló energia"
+   ],
    "drivers": [
-    "Vállalati eredmények",
-    "Kamatlábak és infláció",
-    "Gazdasági és politikai hírek"
+    "Építőipari és gyártási kereslet, különösen Kínában",
+    "Bányakínálat és készletek",
+    "Az amerikai dollár és a kereskedelmi politika"
    ]
   },
-  "sensex": {
-   "about": "A Sensex a Bombay-i Tőzsde 30 nagy cégét követi.",
+  "rice": {
+   "uses": [
+    "Élelmiszer"
+   ],
    "drivers": [
-    "Vállalati eredmények",
-    "Kamatlábak és infláció",
-    "Gazdasági és politikai hírek"
+    "Monszun és betakarítási körülmények Ázsiában",
+    "India, Thaiföld és Vietnam exportszabályai",
+    "Készletek és élelmiszerárak"
+   ],
+   "about": "A nyers rizs milliárdok alapélelmiszere. Árát száz fontonként (cwt) jegyzik a chicagói tőzsdén."
+  },
+  "soybeans": {
+   "uses": [
+    "Étolaj",
+    "Takarmány",
+    "Biodízel"
+   ],
+   "about": "A szójababot olajjá és darává dolgozzák fel. Árát bushelenként jegyzik a chicagói tőzsdén.",
+   "drivers": [
+    "Az USA, Brazília és Argentína termése",
+    "Kínai importkereslet",
+    "Bioüzemanyag-politika"
    ]
   },
-  "egx30": {
-   "about": "Az EGX 30 az egyiptomi tőzsde 30 legaktívabb cégét követi.",
+  "ftse-100": {
    "drivers": [
     "Vállalati eredmények",
     "Kamatlábak és infláció",
     "Gazdasági és politikai hírek"
+   ],
+   "about": "A FTSE 100 a londoni tőzsdén jegyzett 100 legnagyobb céget követi."
+  },
+  "wti-oil": {
+   "uses": [
+    "Benzin, dízel és repülőgép-üzemanyag",
+    "Műanyagok és vegyszerek"
+   ],
+   "about": "A WTI az amerikai nyersolaj-referencia, hordónként jegyzik, és Cushingban, Oklahomában szállítják.",
+   "drivers": [
+    "OPEC- és amerikai termelési döntések",
+    "Globális gazdasági növekedés",
+    "Készletek, geopolitika és az amerikai dollár"
    ]
   },
-  "tasi": {
-   "about": "A Tadawul All Share index a szaúdi tőzsdén jegyzett összes céget követi.",
+  "sp500": {
    "drivers": [
     "Vállalati eredmények",
     "Kamatlábak és infláció",
     "Gazdasági és politikai hírek"
-   ]
+   ],
+   "about": "Az S&P 500 az USA 500 legnagyobb cégét követi, és az amerikai részvénypiac fő mutatója."
   },
-  "bist-100": {
-   "about": "A BIST 100 az Isztambuli Tőzsde 100 legnagyobb cégét követi.",
+  "platinum": {
+   "about": "A platina ritka, sűrű nemesfém, amely sok időszakban súlyra nézve többet ér, mint az arany. Árát troy unciánként jegyzik.",
+   "uses": [
+    "Katalizátorok",
+    "Ékszerek",
+    "Vegyipar és hidrogéntechnológia"
+   ],
    "drivers": [
-    "Vállalati eredmények",
-    "Kamatlábak és infláció",
-    "Gazdasági és politikai hírek"
-   ]
-  },
-  "bovespa": {
-   "about": "A Bovespa a brazil B3 tőzsde főbb cégeit követi.",
-   "drivers": [
-    "Vállalati eredmények",
-    "Kamatlábak és infláció",
-    "Gazdasági és politikai hírek"
-   ]
-  },
-  "asx-200": {
-   "about": "Az ASX 200 az ausztrál tőzsde 200 legnagyobb cégét követi.",
-   "drivers": [
-    "Vállalati eredmények",
-    "Kamatlábak és infláció",
-    "Gazdasági és politikai hírek"
+    "Kereslet autók katalizátoraiból",
+    "Bányakínálat, főleg Dél-Afrikából és Oroszországból",
+    "Befektetési kereslet és az aranyár"
    ]
   },
   "tsx": {
@@ -967,21 +578,410 @@
     "Gazdasági és politikai hírek"
    ]
   },
-  "kospi": {
-   "about": "A KOSPI a koreai tőzsde összes törzsrészvényét követi.",
+  "dax": {
+   "about": "A DAX 40 nagy német céget követ, amelyeket Frankfurtban jegyeznek.",
    "drivers": [
     "Vállalati eredmények",
     "Kamatlábak és infláció",
     "Gazdasági és politikai hírek"
    ]
   },
-  "euro-stoxx-50": {
-   "about": "A Euro Stoxx 50 az euróövezet 50 nagy cégét követi.",
+  "solana": {
    "drivers": [
-    "Vállalati eredmények",
-    "Kamatlábak és infláció",
-    "Gazdasági és politikai hírek"
+    "Alkalmazás- és tokenaktivitás",
+    "Hálózati megbízhatóság",
+    "Piaci hangulat"
+   ],
+   "about": "A Solana gyors blokklánc alkalmazásokhoz és fizetésekhez, a SOL pedig az érméje."
+  },
+  "brent-oil": {
+   "about": "A Brent a nyersolaj globális referenciaára, hordónként jegyzik, és az Egyesült Államokon kívül forgalmazott olaj nagy részének árát adja meg.",
+   "uses": [
+    "Benzin, dízel és repülőgép-üzemanyag",
+    "Műanyagok és vegyszerek"
+   ],
+   "drivers": [
+    "OPEC+ termelési döntések",
+    "Globális kereslet, különösen Kínából és Indiából",
+    "Konfliktusok és szankciók a termelő régiókban"
    ]
+  },
+  "cocoa": {
+   "uses": [
+    "Csokoládé és édesség",
+    "Kozmetikumok"
+   ],
+   "drivers": [
+    "Elefántcsontparti és ghánai termés",
+    "Betegségek és időjárás",
+    "Csokoládékereslet"
+   ],
+   "about": "A kakaó határidős ügyletei a kakaóbab árát követik, amelyet amerikai dollárban, metrikus tonnánként jegyeznek."
   }
+ },
+ "ui": {
+  "markets_sub": "Élő árak {cur} pénznemben",
+  "global_vs_local": "Globális és helyi ár",
+  "alert_above": "Emelkedik e fölé",
+  "cat_precious": "Nemesfémek",
+  "markets_title": "Fémek, energia, mezőgazdaság és kripto",
+  "u_coin": "érme",
+  "local_estimate": "Helyi becslés",
+  "zakat_due": "Fizetendő zakát (2,5%)",
+  "est_note": "Csak becslés. Az üzletek adóban, készítési díjban és árrésben eltérhetnek.",
+  "about_title": "Mi a(z) {a}",
+  "history_note": "Az előzmények napi záróárakból készülnek.",
+  "country": "Ország",
+  "used_col": "Visszavásárlás grammonként",
+  "rates_sub": "Középárfolyamok, óránként frissülnek",
+  "source_note": "Forrás: {s}. Az árak tájékoztató jellegűek, késhetnek.",
+  "alert_err": "A riasztást nem sikerült menteni. Ellenőrizze az e-mail-címet és az árat, majd próbálja újra.",
+  "geo_yes": "Igen, váltás",
+  "cat_forex": "Devizapárok",
+  "cmp_b": "Második eszköz",
+  "p_30d": "1 hónap",
+  "costs_asof": "Adatok dátuma: {date}",
+  "roi_amount": "Mennyiség",
+  "roi_buy": "Vételi ár",
+  "cat_index": "Tőzsdeindexek",
+  "u_point": "pont",
+  "conv_result": "{amount} {from} = {value} {to}",
+  "bars_note": "Tipikus kereskedői árak a globális ár plusz a szokásos felár alapján. A valós árak üzletenként és naponként változnak.",
+  "coin_fine": "Finomság",
+  "rall": "Mind",
+  "u_ounce": "uncia",
+  "alert_submit": "Riasztás létrehozása",
+  "today": "ma",
+  "bar_prem": "Felár a spot árhoz",
+  "alert_title": "Árriasztás kérése",
+  "developers": "API fejlesztőknek",
+  "r1m": "1HO",
+  "calc_page_title": "Aranykalkulátor és zakát-kalkulátor: {country}",
+  "cat_energy": "Energia",
+  "calc_weight": "Súly",
+  "alert_target": "Célár ({cur})",
+  "nav_rates": "Pénznemek",
+  "costs_source": "Forrás: {src}",
+  "coin_value": "Aranyérték",
+  "nav_calc": "Számológépek",
+  "dev_desc": "Használja áradatainkat saját alkalmazásában vagy weboldalán. Az ingyenes kulcsok naponta 1000 kéréssel használhatók. Kérjük, tüntesse fel az oldalunkat forrásként.",
+  "desc_idx": "{a} index élő értéke, napi változás és árdiagram. Néhány percenként frissül.",
+  "contact_msg": "Üzenet",
+  "uses_title": "Mire használják",
+  "dev_request": "Ingyenes API-kulcs kérése",
+  "delayed": "Késleltetett",
+  "zakat_below": "A nisszáb alatt: ezen összeg után nem jár zakát.",
+  "dev_key": "Az Ön API-kulcsa (mentse most, egyszer jelenik meg)",
+  "q3": "Milyen gyakran frissül az ár?",
+  "range52": "52 hetes sáv",
+  "col_7d": "7 nap",
+  "lpg": "LPG (autógáz)",
+  "about_index": "A(z) {a} egy részvénykosár teljesítményét méri. Az értéke indexpontban van megadva, és a benne szereplő cégek részvényárfolyamaival együtt mozog.",
+  "conv_from": "Ebből",
+  "cookies": "Sütikezelési szabályzat",
+  "cat_construction": "Építőanyagok",
+  "col_gram": "Grammonként",
+  "global_price": "Globális ár",
+  "footer_note": "Az árak tájékoztató jellegűek, késhetnek. Nem befektetési tanács.",
+  "faq_title": "Gyakori kérdések",
+  "search_ph": "Pl. {a} ára: {country}…",
+  "coins_title": "Aranyérmék és egységek {country} területén: aranytartalom értéke",
+  "p_ytd": "Év eleje óta",
+  "calc_title": "Aranyérték-kalkulátor",
+  "q2": "Miért tér el a helyi ár a globálistól?",
+  "disclaimer": "Jogi nyilatkozat",
+  "cmp_desc": "Hasonlítson össze bármely két eszközt: arányukat az idő függvényében, például az arany–ezüst arányt.",
+  "geo_ask": "Megjelenjenek az árak {country} országra {cur} pénznemben?",
+  "cat_crypto": "Kripto",
+  "dev_title": "Ingyenes árak API",
+  "nav_compare": "Összehasonlítás",
+  "calc_value": "Becsült érték",
+  "roi_pct": "Hozam",
+  "updated": "Frissítve: {t}",
+  "dev_err": "A kulcsot nem sikerült létrehozni. Ellenőrizze az e-mail-címet, és próbálja újra.",
+  "rates_desc": "A világ fő pénznemeinek élő árfolyama {cur} pénznemhez képest, valutaváltóval.",
+  "contact_send": "Küldés",
+  "coin_pure": "Tiszta arany",
+  "related_title": "Népszerű keresések",
+  "about_stock": "A(z) {a} részvényeinek ára {c} pénznemben van feltüntetve. Az oldal a legutóbbi, késleltetett árat, a napi és hosszabb távú változást, valamint ugyanezt az árat más pénznemekben mutatja.",
+  "zakat_nisab_silver": "Ezüst nisszáb (595 gramm)",
+  "contact_err": "Az üzenetet nem sikerült elküldeni. Próbálja meg később.",
+  "bars_title": "{a} rudak és érmék: vételi és eladási ár {cur} pénznemben",
+  "contact_name": "Az Ön neve",
+  "atl": "Legalacsonyabb adataink szerint",
+  "coins_desc": "Népszerű érmék és helyi aranyegységek aranytartalmának értéke {country} területén, {cur} pénznemben, az élő aranyár alapján.",
+  "karat": "Karát",
+  "title_idx": "{a} index ma | élő érték és grafikon",
+  "fuel_h": "Üzemanyagárak",
+  "q1": "Mennyi a {a} ára ma: {country}?",
+  "p_5y": "5 év",
+  "u_rate": "árfolyam",
+  "bar_sell": "Visszaeladás",
+  "currencies_title": "{a} ára más pénznemekben",
+  "est_retail": "Becsült kiskereskedelmi ár készítési díjjal",
+  "u_kilo": "kilogramm",
+  "rates_title": "Árfolyamok {cur} pénznemhez képest",
+  "alert_below": "Csökken e alá",
+  "tail_desc": "{a} élő ára grafikonnal és teljesítménnyel 1 hétre, 1 hónapra, 1 évre és tovább. Néhány percenként frissül.",
+  "about_forex": "A(z) {a} megmutatja, hogy az első pénznem egy egysége mennyi második pénznemet ér. Az árfolyamot a kamatok, az infláció, a kereskedelem és mindkét ország gazdasági hírei mozgatják.",
+  "nav_coins": "Érmék és egységek",
+  "units_from": "Ebből",
+  "conv_to": "Erre",
+  "zakat_note": "A zakát a nisszábot meghaladó vagyon után jár, amely egy holdévig megmarad. Ez útmutató; a saját esetével kapcsolatban kérdezzen hitbeli tudóst.",
+  "a3": "Az élő piaci árak néhány percenként frissülnek. Az élő adatforrás nélküli árakat kézzel frissítik, és megmutatják az utolsó frissítés idejét.",
+  "u_sheet": "lap",
+  "per_litre": "literenként",
+  "used_note": "A használt ékszereket általában az új ár alatt veszik vissza. Ezek tipikus becslések.",
+  "calc_unit": "Egység",
+  "bar_buy": "Vétel kereskedőtől",
+  "col_24h": "24 óra",
+  "about_commodity": "A(z) {a} kereskedett nyersanyag. Árát a kínálat, a kereslet, az időjárás, a pénznemek és a hírek alakítják. Az oldal mutatja a legutóbbi árat, a változást különböző időszakokra és az árat más pénznemekben.",
+  "theme": "Téma",
+  "dev_get": "Kulcs kérése",
+  "language": "Nyelv",
+  "costs_title": "Megélhetési költségek ({country}): üzemanyag-, áram- és Big Mac-árak",
+  "since": "Előzmények: {d} óta",
+  "contact": "Kapcsolat",
+  "u_bushel": "bushel",
+  "alert_email": "Az Ön e-mail-címe",
+  "bar_size": "Méret",
+  "r5y": "5É",
+  "u_gallon": "gallon",
+  "sample_note": "Mintaadatok",
+  "calc_karat": "Karát",
+  "elec_h": "Lakossági villamos energia",
+  "tail_list_desc": "Globális részvények, további kriptovaluták, devizapárok és extra nyersanyagok élő árai, grafikonokkal és teljesítménnyel.",
+  "dev_email": "Az Ön e-mail-címe",
+  "ath": "Legmagasabb adataink szerint",
+  "karat_title": "{a} karátonként",
+  "zakat_title": "Zakát az aranyra és ezüstre",
+  "a1": "A {a} ára ma {country} területén {p} {cur} / {u}. Ez a globális spot ár, a legfrissebb árfolyamon átszámítva, és néhány percenként frissül.",
+  "u_gram": "gramm",
+  "r1d": "1N",
+  "u_share": "részvény",
+  "calc_note": "A globális ár alapján. Az üzletek használt aranyért ennél kevesebbet fizetnek.",
+  "retail_basis": "{n} helyi forrás alapján, ellenőrizve: {d}.",
+  "dev_usage": "A kulcsot az x-api-key fejlécben küldje.",
+  "about": "Rólunk",
+  "used_title": "Használt és törött {a}: visszavásárlási ár grammonként, {cur} pénznemben",
+  "roi_now": "Aktuális ár",
+  "conv_amount": "Összeg",
+  "u_tola": "tola",
+  "u_mbf": "1000 board feet",
+  "geo_no": "Nem, köszi",
+  "a2": "Az üzletek a globális spot árhoz készítési díjat, adókat, importvámot és kereskedői árrést adnak, ezért a kiskereskedelmi ár {country} területén általában magasabb.",
+  "zakat_nisab_gold": "Arany nisszáb (85 gramm)",
+  "costs_desc": "A legfrissebb üzemanyagárak, a lakossági áramtarifa és a Big Mac ára {country}ban {cur} pénznemben, forrásmegjelöléssel.",
+  "p_90d": "3 hónap",
+  "nav_dev": "Fejlesztőknek",
+  "u_mmbtu": "MMBtu",
+  "nav_costs": "Költségek",
+  "diesel": "Dízel",
+  "calc_tools_desc": "Kalkulátorok aranyérték, zakát, nyereség és mértékegységek számításához.",
+  "cat_industrial": "Ipari fémek",
+  "units_to": "Erre",
+  "rates_page_title": "Árfolyamok és valutaváltó: {country}",
+  "r1w": "1H",
+  "bigmac_note": "Egy Big Mac ({country}): egyszerű módja a megélhetési költségek összehasonlításának",
+  "u_ton": "metrikus tonna",
+  "unit_label": "Egység",
+  "costs_note": "Ezek az adatok lassan változnak, néhány havonta frissülnek, és csak akkor jelennek meg, ha van közzétett forrás.",
+  "per_kwh": "kWh-nként",
+  "conv_title": "Valutaváltó",
+  "about_crypto": "A(z) {a} egy kriptovaluta. Árát a tőzsdéken folyó, éjjel-nappal zajló kereskedés szabja meg, és gyorsan változhat. Az oldal mutatja az élő árat, a változást különböző időszakokra és az árat más pénznemekben.",
+  "zakat_gold_g": "Az Ön aranya grammban (24K egyenérték)",
+  "coin_weight": "Súly",
+  "cmp_a": "Első eszköz",
+  "cat_agri": "Mezőgazdaság",
+  "drivers_title": "Mi mozgatja az árat",
+  "u_barrel": "hordó",
+  "p_7d": "1 hét",
+  "alerts_title": "Árriasztások",
+  "elec_note": "Átlagos lakossági ár kWh-nként, az összes adóval együtt",
+  "search_btn": "Keresés",
+  "p_1y": "1 év",
+  "roi_profit": "Nyereség vagy veszteség",
+  "contact_ok": "Köszönjük. Üzenetét elküldtük.",
+  "perf_title": "Teljesítmény",
+  "calc_page_desc": "Számolja ki aranya értékét súly és karát szerint {cur} pénznemben, és ellenőrizze az arany és ezüst zakátját a mai árak alapján.",
+  "contact_title": "Írjon nekünk üzenetet",
+  "roi_title": "Haszonkalkulátor",
+  "cmp_now": "Most",
+  "list_title": "Fémek, energia, nyersanyagok és kriptovaluták árai: {country}",
+  "alerts_desc": "Értesítést kap, amint az ár eléri a célját, telefonon vagy e-mailben.",
+  "cmp_ratio": "Arány (első osztva a második)",
+  "list_desc": "Élő árak arany, ezüst, platina, réz, olaj, gáz, búza, kávé, tőzsdeindexek, bitcoin és más eszközök után {cur} pénznemben.",
+  "bigmac_h": "Big Mac ára",
+  "cmp_page_title": "Árak és arányok összehasonlítása: {country}",
+  "units_title": "Mértékegység-átváltó",
+  "dev_endpoints": "Végpontok",
+  "u_m3": "köbméter",
+  "u_lb": "font",
+  "tail_title": "{a} ára ma | élő érték és grafikon",
+  "desc": "{a} élő ára {country} területén, {cur} pénznemben: grammonként, unciánként és kilónként, árdiagram és globális vs. helyi ár. Néhány percenként frissül.",
+  "units_value": "Érték",
+  "purity": "Tisztaság",
+  "alert_privacy": "E-mail-címét csak erre a riasztásra használjuk.",
+  "u_cwt": "száz font (cwt)",
+  "alert_ok": "A riasztás mentve. Egyszer e-mailben értesítjük, amikor az ár eléri a célját.",
+  "terms": "Felhasználási feltételek",
+  "cat_stock": "Részvények",
+  "per": "/ {u}",
+  "cmp_title": "Két eszköz összehasonlítása",
+  "privacy": "Adatvédelmi szabályzat",
+  "r1y": "1É",
+  "zakat_silver_g": "Az Ön ezüstje grammban",
+  "title": "{a} ára ma: {country} | {cur} / {u}",
+  "col_ounce": "Unciánként",
+  "nav_all": "Piacok",
+  "contact_email": "Az Ön e-mail-címe",
+  "coins_note": "Csak az aranytartalom, az élő spot áron. A kereskedői árakban felárak, készítési díjak és adók szerepelnek, ezért magasabbak.",
+  "price": "Ár",
+  "petrol95": "Benzin (95-ös oktán)",
+  "tail_list_title": "Részvények, kriptovaluták, devizapárok és további nyersanyagok",
+  "alerts_cta": "Riasztás létrehozása",
+  "dev_purpose": "Mit fog építeni?"
+ },
+ "assets": {
+  "banana": "Banán",
+  "lithium": "Lítium",
+  "lead": "Ólom",
+  "cardano": "Cardano",
+  "rubber": "Természetes gumi",
+  "tea": "Tea",
+  "uranium": "Urán",
+  "coffee": "Kávé",
+  "chainlink": "Chainlink",
+  "soybean-oil": "Szójaolaj",
+  "platinum": "Platina",
+  "bitcoin": "Bitcoin",
+  "natural-gas": "Földgáz",
+  "solana": "Solana",
+  "corn": "Kukorica",
+  "dow-jones": "Dow Jones",
+  "copper": "Réz",
+  "sp500": "S&P 500",
+  "cocoa": "Kakaó",
+  "milk": "Tej (III. osztály)",
+  "aluminum": "Alumínium",
+  "dax": "DAX",
+  "urea": "Karbamid műtrágya",
+  "lumber": "Fűrészáru",
+  "chicken": "Csirkehús",
+  "soybean-meal": "Szójadara",
+  "bist-100": "BIST 100",
+  "palladium": "Palládium",
+  "dogecoin": "Dogecoin",
+  "soybeans": "Szója",
+  "tasi": "Tadawul All Share (TASI)",
+  "heating-oil": "Fűtőolaj",
+  "hang-seng": "Hang Seng",
+  "coal": "Szén (Newcastle)",
+  "polkadot": "Polkadot",
+  "sugar": "Cukor",
+  "cotton": "Gyapot",
+  "nikkei-225": "Nikkei 225",
+  "live-cattle": "Élő szarvasmarha",
+  "cobalt": "Kobalt",
+  "phosphate-rock": "Foszfátkő",
+  "gasoline": "Benzin",
+  "steel": "Acél",
+  "tsx": "S&P/TSX Composite",
+  "nickel": "Nikkel",
+  "gold": "Arany",
+  "sunflower-oil": "Napraforgóolaj",
+  "feeder-cattle": "Hízómarha",
+  "xrp": "XRP",
+  "bovespa": "Bovespa",
+  "asx-200": "ASX 200",
+  "cac-40": "CAC 40",
+  "beef": "Marhahús",
+  "litecoin": "Litecoin",
+  "wti-oil": "WTI nyersolaj",
+  "euro-stoxx-50": "Euro Stoxx 50",
+  "nifty-50": "Nifty 50",
+  "zinc": "Cink",
+  "orange": "Narancs",
+  "dap": "DAP műtrágya",
+  "potash": "Kálium (kálium-klorid)",
+  "tin": "Ón",
+  "oats": "Zab",
+  "nasdaq": "Nasdaq Composite",
+  "coconut-oil": "Kókuszolaj",
+  "brent-oil": "Brent nyersolaj",
+  "avalanche": "Avalanche",
+  "silver": "Ezüst",
+  "kospi": "KOSPI",
+  "ethereum": "Ethereum",
+  "shanghai": "Shanghai Composite",
+  "plywood": "Rétegelt lemez",
+  "wheat": "Búza",
+  "rice": "Rizs",
+  "rapeseed-oil": "Repceolaj",
+  "ftse-100": "FTSE 100",
+  "bnb": "BNB",
+  "sensex": "Sensex",
+  "egx30": "EGX 30",
+  "fish-meal": "Halliszt",
+  "palm-oil": "Pálmaolaj",
+  "iron-ore": "Vasérc",
+  "orange-juice": "Narancslé",
+  "sawnwood": "Fűrészáru (Malajzia)",
+  "tron": "TRON",
+  "lean-hogs": "Sovány sertés"
+ },
+ "kw": {
+  "zakat": "zakát",
+  "convert": "átváltó",
+  "price": "ár",
+  "ounce": "uncia",
+  "bar": "rúd",
+  "today": "ma",
+  "per_gram": "grammonként",
+  "rate": "árfolyam",
+  "karat": "karát",
+  "calculator": "kalkulátor",
+  "used": "használt",
+  "live": "élő",
+  "chart": "grafikon"
+ },
+ "legal": {
+  "cookies": [
+   "A {site} maga a böngészője helyi tárhelyét használja — nem nyomkövető sütiket — a nyelve, országa és témája megjegyzésére. Ezek soha nem hagyják el az eszközét, és bármikor törölheti őket a böngészője beállításaiban.",
+   "Amikor a hirdetések engedélyezve vannak, a Google AdSense sütiket állíthat be a hirdetések megjelenítésére és mérésére, valamint az Ön hozzájárulásával azok személyre szabására. Ahol hozzájárulás szükséges, a hirdetések személyre szabás nélkül maradnak, amíg Ön a hozzájárulási sávon keresztül bele nem egyezik.",
+   "Az anonim, összesített látogatási statisztikákat, amikor gyűjtjük őket, kizárólag az oldal fejlesztésére használjuk. Nem készítünk saját hirdetési profilokat, és nem adjuk el a látogatói adatokat."
+  ],
+  "contact": [
+   "A leggyorsabb módja annak, hogy elérjen minket, az ezen az oldalon található űrlap. Írjon bármilyen nyelven; minden üzenetet elolvasunk, és általában néhány munkanapon belül válaszolunk.",
+   "Ha hibás árat észlel, mondja el nekünk az eszközt, az országot és azt, hogy hol látta a helyes értéket — az olvasói javításokat a hivatalos forrással vetjük össze, és azokat javítjuk ki először."
+  ],
+  "about": [
+   "A {site} élőben követi az arany, az ezüst, a platina és más fémek, az energia, az élelmiszer-alapanyagok, a devizák, a kriptovaluták és a tőzsdeindexek árait, és azokat minden ország saját pénznemében és nyelvén jeleníti meg.",
+   "A globális árak néhány percenként frissülnek nyilvános piaci adatforrásokból. A helyi adatok — bolti és kereskedői árak, rúd- és érmepremiumok, üzemanyag, áram és megélhetési költségek — hivatalos és elsődleges forrásokból származnak, például minisztériumoktól, szabályozó hatóságoktól, adó- és vámhatóságoktól, valamint nemzeti statisztikai hivataloktól, és minden adatot a forrásával és dátumával együtt teszünk közzé.",
+   "Ahol egy helyi árat nem lehet pontosan idézni hivatalos forrásból, ott vagy átláthatóan megbecsüljük a globális árból és a közzétett adókból és vámokból, és becslésként jelöljük, vagy kihagyjuk. Soha nem találunk ki adatokat.",
+   "Az oldal használata ingyenes. A fejlesztők ugyanazokat az árakat olvashatják az API-nkon keresztül, az árriasztások és a kalkulátorok pedig fiók nélkül is elérhetők."
+  ],
+  "terms": [
+   "A {site} az árakra vonatkozó információkat kizárólag általános tájékoztatás céljából nyújtja. Az árak tájékoztató jellegűek, késleltetettek lehetnek, és eltérhetnek attól az ártól, amelyet bármely kereskedő, bolt vagy tőzsde kínál Önnek; ezen az oldalon semmi nem minősül pénzügyi tanácsadásnak vagy vételi vagy eladási ajánlatnak.",
+   "A helyi adatokat hivatalos és elsődleges forrásokból állítjuk össze, és a forrásukkal és dátumukkal együtt tesszük közzé, de nem tudjuk garantálni, hogy minden adat teljes vagy naprakész abban a pillanatban, amikor olvassa. A fontos árakat ellenőrizze a forrásnál vagy az eladónál, mielőtt azok alapján cselekedne.",
+   "Az API-kulcsokat kérelmezőnként adjuk ki, és nem szabad megosztani, továbbértékesíteni vagy arra használni őket, hogy adatainkat saját szolgáltatásként újra közzétegyék. A fizetős csomagok az aktiválástól számított 30 napig érvényesek, feldolgozásukat a PayPal vagy a NOWPayments végzi, és csak akkor újulnak meg, ha újra vásárol; ha egy fizetős kulcs a mi hibánkból soha nem működik, lépjen kapcsolatba velünk javításért vagy visszatérítésért.",
+   "Hivatkozhat az oldalainkra, és kis részleteket idézhet látható visszautaló hivatkozással. A weboldal szisztematikus lekaparása (scraping) nem megengedett; használja helyette az API-t. A szolgáltatás fejlődésével módosíthatjuk vagy visszavonhatjuk a funkciókat és a jelen feltételeket."
+  ],
+  "disclaimer": [
+   "A(z) {site} nem brókercég, bank vagy pénzügyi tanácsadó, és nem ad befektetési tanácsot.",
+   "A helyi kiskereskedelmi becslések, a rúdfelárak és a visszavásárlási összegek nyilvános forrásokból készült becslések. Az üzletek eltérőek; az árat mindig egyeztesse az eladóval.",
+   "A múltbeli teljesítmény nem jelez előre jövőbeli eredményt. A fémekbe, részvényekbe és kriptovalutákba történő befektetés kockázattal jár, beleértve a befektetett pénz elvesztését is."
+  ],
+  "privacy": [
+   "A {site} nagy része személyes adatok nélkül működik: az árak, grafikonok és kalkulátorok böngészéséhez nincs szükség fiókra, és a nyelvi, ország- és témaválasztása csak a saját böngészőjében tárolódik. Az e-mail címét csak akkor kérjük, amikor olyan funkciót választ, amelyhez szükség van rá — árriasztásokat, API-kulcsot vagy a kapcsolatfelvételi űrlapot —, és csak az adott funkció működtetésére használjuk: a riasztásai elküldésére, a kulcsa kézbesítésére és kezelésére, vagy arra, hogy válaszoljunk Önnek.",
+   "A fizetéseket a PayPal és a NOWPayments dolgozza fel; soha nem látjuk és nem tároljuk a kártya- vagy tárcadatait, csak a megvásárolt csomagot és a fizetési szolgáltató hivatkozását. Az e-maileket a Resenden keresztül küldjük, az oldal a Cloudflare-en, az API pedig a Renderen fut, a hirdetéseket pedig a Google AdSense szolgálja ki, amely sütiket használhat a hirdetések személyre szabásához; a hozzájárulást visszavonhatja, illetve a hirdetések személyre szabását a hozzájárulási sávon és a Google hirdetési beállításaiban kezelheti. Anonim, összesített statisztikák gyűjthetők annak megértéséhez, hogy mely oldalak hasznosak.",
+   "Soha nem adunk el személyes adatokat. A riasztási és API-kulcs-nyilvántartásokat addig őrizzük, amíg a riasztás vagy a kulcs aktív, és töröljük őket, amikor Ön lemondja, vagy kérésre a kapcsolatfelvételi űrlapon keresztül; a kapcsolatfelvételi üzeneteket csak addig őrizzük, ameddig a kezelésükhöz szükséges. Bármikor megkérdezheti tőlünk a kapcsolatfelvételi űrlapon keresztül, hogy milyen adatokat tárolunk az e-mail címéről, és kérheti azok helyesbítését vagy törlését."
+  ],
+  "developers": [
+   "Áradat-API-nk kisebb projektek számára ingyenes. Hozzon létre alább kulcsot, és küldje az x-api-key fejlécben.",
+   "Végpontok: /v1/overview minden árhoz és teljesítményhez, /v1/chart/SYMBOL?days=365 az előzményekhez, /v1/rates a devizaárfolyamokhoz.",
+   "Az ingyenes kulcsok naponta 1000 kérést engedélyeznek. A válaszok egy percig gyorsítótárazva vannak, kérjük, ennél gyakrabban ne hívja.",
+   "Kérjük, tüntesse fel az oldalunkat forrásként, amikor áraink megjelennek."
+  ]
  }
 }
