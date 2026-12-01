@@ -4,7 +4,7 @@
   "updated": "Cập nhật {t}",
   "delayed": "Chậm",
   "per": "mỗi {u}",
-  "u_gram": "gram",
+  "u_gram": "mỗi gram",
   "u_ounce": "ounce",
   "u_kilo": "kilogram",
   "u_tola": "tola",
@@ -79,7 +79,7 @@
   "cat_agri": "Nông sản",
   "cat_index": "Chỉ số chứng khoán",
   "cat_crypto": "Tiền số",
-  "bars_title": "Vàng miếng và vàng nén {a}: giá mua và bán theo {cur}",
+  "bars_title": "Thỏi và tiền xu {a}: giá mua và bán theo {cur}",
   "bar_size": "Kích cỡ",
   "bar_buy": "Giá mua từ đại lý",
   "bar_sell": "Giá bán lại",
@@ -313,8 +313,8 @@
   "orange-juice": "Nước cam",
   "live-cattle": "Gia súc sống",
   "feeder-cattle": "Bò thịt vỗ béo",
-  "lean-hogs": "Lợn hơi",
-  "milk": "Sữa (Class III)",
+  "lean-hogs": "Thịt lợn nạc",
+  "milk": "Sữa (Hạng III)",
   "lumber": "Gỗ xẻ",
   "coal": "Than đá (Newcastle)",
   "tea": "Chè",
@@ -342,7 +342,7 @@
   "rate": "tỷ giá",
   "per_gram": "gram",
   "ounce": "ounce",
-  "bar": "vàng miếng",
+  "bar": "thỏi",
   "used": "cũ",
   "karat": "karat",
   "chart": "biểu đồ",
@@ -352,8 +352,8 @@
  },
  "legal": {
   "about": [
-   "{site} hiển thị giá trực tiếp của vàng, bạc, các kim loại khác, dầu, khí đốt, nông sản, chỉ số chứng khoán và tiền số bằng đồng tiền của bạn, cho nhiều quốc gia và ngôn ngữ.",
-   "Giá được lấy từ nguồn dữ liệu thị trường công khai và được cập nhật vài phút một lần. Một số giá được cập nhật thủ công và hiển thị nguồn của chúng.",
+   "{site} hiển thị giá trực tiếp của vàng, bạc, các kim loại khác, năng lượng, nông sản, cổ phiếu, chỉ số chứng khoán, tiền số và tiền tệ bằng đồng tiền của bạn, cho nhiều quốc gia và ngôn ngữ.",
+   "Giá được lấy từ nguồn dữ liệu thị trường công khai và được cập nhật vài phút một lần. Một số giá được cập nhật từ các trang công khai hoặc thủ công và hiển thị nguồn của chúng.",
    "Ước tính giá bán lẻ trong nước cộng thêm thuế, phí gia công và phụ phí đại lý thông thường vào giá thế giới, kèm nguồn và ngày. Đây là ước tính, không phải báo giá.",
    "Chúng tôi cũng cung cấp máy tính giá trị vàng, zakat, lợi nhuận và đơn vị, công cụ quy đổi tiền tệ và cảnh báo giá."
   ],
@@ -374,7 +374,7 @@
   ],
   "disclaimer": [
    "{site} không phải là công ty môi giới, ngân hàng hay cố vấn tài chính và không đưa ra lời khuyên đầu tư.",
-   "Ước tính giá bán lẻ trong nước, phí cộng thêm của vàng miếng và số liệu thu mua lại là ước tính dựa trên nguồn công khai. Các cửa hàng khác nhau, luôn xác nhận giá với người bán.",
+   "Ước tính giá bán lẻ trong nước, phí cộng thêm của thỏi kim loại và số liệu thu mua lại là ước tính dựa trên nguồn công khai. Các cửa hàng khác nhau, luôn xác nhận giá với người bán.",
    "Hiệu suất quá khứ không dự báo kết quả tương lai. Đầu tư vào kim loại, cổ phiếu và tiền số có rủi ro, kể cả mất số tiền đã đầu tư."
   ],
   "cookies": [
@@ -399,21 +399,21 @@
    ],
    "uses": [
     "Trang sức và quà tặng",
-    "Vàng miếng và vàng nén đầu tư",
+    "Vàng miếng và tiền xu đầu tư",
     "Điện tử và nha khoa"
    ]
   },
   "silver": {
-   "about": "Bạc vừa là kim loại quý vừa là kim loại công nghiệp. Giá được niêm yết theo troy ounce và được bán dưới dạng vàng miếng, đồng xu và trang sức với các độ tinh khiết như 999, 925 và 800.",
+   "about": "Bạc vừa là kim loại quý vừa là kim loại công nghiệp. Giá được niêm yết theo troy ounce và được bán dưới dạng bạc miếng, đồng xu và trang sức với các độ tinh khiết như 999, 925 và 800.",
    "drivers": [
     "Nhu cầu công nghiệp từ pin mặt trời và điện tử",
     "Giá vàng và đồng đô la Mỹ",
-    "Nhu cầu đầu tư vào vàng miếng và đồng xu"
+    "Nhu cầu đầu tư vào bạc miếng và đồng xu"
    ],
    "uses": [
     "Trang sức và bộ đồ bạc",
     "Pin mặt trời và điện tử",
-    "Vàng miếng và đồng xu đầu tư"
+    "Bạc miếng và đồng xu đầu tư"
    ]
   },
   "platinum": {
@@ -573,7 +573,7 @@
    "about": "Thép là hợp kim của sắt, được dùng trong hầu hết các ngành công nghiệp. Giá hiển thị là giá thép cây tại Trung Quốc, quy đổi sang đô la Mỹ theo tấn.",
    "drivers": [
     "Nhu cầu xây dựng",
-    "Chi phí quặng sắt và than cốc",
+    "Chi phí quặng sắt và than luyện cốc",
     "Giới hạn sản lượng của chính phủ"
    ],
    "uses": [
@@ -646,7 +646,7 @@
    "about": "Hợp đồng tương lai xăng theo dõi giá xăng bán buôn, tính bằng đô la Mỹ theo gallon.",
    "drivers": [
     "Giá dầu thô",
-    "Sản lượng nhà máy lọc dầu và mùa lái xe",
+    "Sản lượng nhà máy lọc dầu và mùa du lịch hè",
     "Tồn kho và quy định"
    ],
    "uses": [
@@ -704,7 +704,7 @@
    ]
   },
   "rice": {
-   "about": "Gạo thô là lương thực chính của hàng tỷ người. Giá được niêm yết theo cwt trên sàn Chicago.",
+   "about": "Thóc là lương thực chính của hàng tỷ người. Giá được niêm yết theo cwt trên sàn Chicago.",
    "drivers": [
     "Điều kiện gió mùa và thu hoạch tại châu Á",
     "Quy định xuất khẩu của Ấn Độ, Thái Lan và Việt Nam",
