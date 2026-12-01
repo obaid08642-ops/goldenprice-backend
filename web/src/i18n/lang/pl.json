@@ -1,596 +1,200 @@
 {
- "ui": {
-  "today": "dziś",
-  "updated": "Zaktualizowano {t}",
-  "delayed": "Opóźnione",
-  "per": "za {u}",
-  "u_gram": "gram",
-  "u_ounce": "uncja",
-  "u_kilo": "kilogram",
-  "u_tola": "tola",
-  "u_ton": "tona metryczna",
-  "u_barrel": "baryłka",
-  "u_mmbtu": "MMBtu",
-  "u_gallon": "galon",
-  "u_bushel": "buszel",
-  "u_lb": "funt",
-  "u_cwt": "cetnar",
-  "u_coin": "moneta",
-  "u_point": "punktów",
-  "global_vs_local": "Cena światowa a lokalna",
-  "global_price": "Cena światowa",
-  "local_estimate": "Szacunek lokalny",
-  "est_retail": "Szacowana cena detaliczna wraz z kosztem wykonania",
-  "est_note": "To tylko szacunek. Sklepy różnią się podatkami, kosztami wykonania i marżami.",
-  "karat_title": "{a} według próby",
-  "karat": "Próba",
-  "purity": "Czystość",
-  "price": "Cena",
-  "currencies_title": "Cena {a} w innych walutach",
-  "col_ounce": "Za uncję",
-  "col_gram": "Za gram",
-  "col_24h": "24 h",
-  "col_7d": "7 dni",
-  "markets_title": "Metale, energia, rolnictwo i kryptowaluty",
-  "markets_sub": "Aktualne ceny w {cur}",
-  "list_title": "Ceny metali, energii, surowców i kryptowalut w: {country}",
-  "list_desc": "Aktualne ceny złota, srebra, platyny, miedzi, ropy, gazu, pszenicy, kawy, indeksów giełdowych, Bitcoina i innych w {cur}.",
-  "alerts_title": "Alerty cenowe",
-  "alerts_desc": "Otrzymaj powiadomienie, gdy cena osiągnie Twój cel, na telefon lub e-mail.",
-  "alerts_cta": "Utwórz alert",
-  "search_ph": "Szukaj np. cena {a} w {country}…",
-  "search_btn": "Szukaj",
-  "r1d": "1D",
-  "r1w": "1T",
-  "r1m": "1M",
-  "r1y": "1R",
-  "r5y": "5L",
-  "rall": "Wszystko",
-  "geo_ask": "Pokazać ceny dla {country} w {cur}?",
-  "geo_yes": "Tak, zmień",
-  "geo_no": "Nie, dziękuję",
-  "footer_note": "Ceny są orientacyjne i mogą być opóźnione. To nie jest porada inwestycyjna.",
-  "about": "O nas",
-  "privacy": "Polityka prywatności",
-  "contact": "Kontakt",
-  "theme": "Motyw",
-  "language": "Język",
-  "country": "Kraj",
-  "faq_title": "Najczęściej zadawane pytania",
-  "q1": "Jaka jest dziś cena {a} w {country}?",
-  "a1": "Cena {a} w {country} wynosi dziś {p} {cur} za {u}. To globalna cena spot przeliczona według najnowszego kursu wymiany i aktualizowana co kilka minut.",
-  "q2": "Dlaczego cena lokalna różni się od światowej?",
-  "a2": "Sklepy doliczają do globalnej ceny spot koszt wykonania, podatki, cła importowe i marżę dealera, dlatego cena detaliczna w {country} jest zwykle wyższa.",
-  "q3": "Jak często aktualizowana jest cena?",
-  "a3": "Aktualne ceny rynkowe odświeżane są co kilka minut. Ceny bez aktualnego źródła danych są aktualizowane ręcznie i pokazują czas ostatniej aktualizacji.",
-  "title": "Cena {a} w {country} dziś | za {u} w {cur}",
-  "desc": "Aktualna cena {a} w {country} w {cur}: za gram, uncję i kilogram, wykres cen oraz cena światowa i lokalna. Aktualizacja co kilka minut.",
-  "title_idx": "Indeks {a} dziś | aktualna wartość i wykres",
-  "desc_idx": "Aktualna wartość indeksu {a}, dzienna zmiana i wykres cen. Aktualizacja co kilka minut.",
-  "history_note": "Historia oparta jest na dziennych kursach zamknięcia.",
-  "unit_label": "Jednostka",
-  "sample_note": "Dane przykładowe",
-  "nav_all": "Rynki",
-  "nav_rates": "Waluty",
-  "nav_calc": "Kalkulatory",
-  "cat_precious": "Metale szlachetne",
-  "cat_industrial": "Metale przemysłowe",
-  "cat_energy": "Energia",
-  "cat_agri": "Rolnictwo",
-  "cat_index": "Indeksy giełdowe",
-  "cat_crypto": "Kryptowaluty",
-  "bars_title": "{a}: sztabki i monety, cena kupna i sprzedaży w {cur}",
-  "bar_size": "Waga",
-  "bar_buy": "Kup u dealera",
-  "bar_sell": "Sprzedaj z powrotem",
-  "bar_prem": "Premia ponad cenę spot",
-  "bars_note": "Typowe ceny dealerskie oparte na cenie światowej i zwykłej premii. Rzeczywiste ceny różnią się w zależności od sklepu i dnia.",
-  "used_title": "Używane i złom {a}: cena skupu za gram w {cur}",
-  "used_note": "Używana biżuteria jest zwykle skupowana poniżej ceny nowej. To typowe szacunki.",
-  "used_col": "Skup za gram",
-  "rates_title": "Kursy walut w stosunku do {cur}",
-  "rates_sub": "Kursy średnie, aktualizowane co godzinę",
-  "rates_desc": "Aktualne kursy głównych walut świata w stosunku do {cur} oraz kalkulator walutowy.",
-  "rates_page_title": "Kursy walut i kalkulator walutowy w: {country}",
-  "conv_title": "Kalkulator walutowy",
-  "conv_amount": "Kwota",
-  "conv_from": "Z",
-  "conv_to": "Na",
-  "conv_result": "{amount} {from} = {value} {to}",
-  "calc_page_title": "Kalkulator złota i kalkulator zakatu w: {country}",
-  "calc_page_desc": "Oblicz wartość swojego złota według wagi i próby w {cur} oraz sprawdź zakat od złota i srebra według dzisiejszych cen.",
-  "calc_title": "Kalkulator wartości złota",
-  "calc_weight": "Waga",
-  "calc_unit": "Jednostka",
-  "calc_karat": "Próba",
-  "calc_value": "Szacowana wartość",
-  "calc_note": "Oparte na cenie światowej. Sklepy płacą za używane złoto zwykle mniej.",
-  "zakat_title": "Zakat od złota i srebra",
-  "zakat_nisab_gold": "Nisab złota (85 gramów)",
-  "zakat_nisab_silver": "Nisab srebra (595 gramów)",
-  "zakat_gold_g": "Twoje złoto w gramach (ekwiwalent 24K)",
-  "zakat_silver_g": "Twoje srebro w gramach",
-  "zakat_due": "Należny zakat (2,5%)",
-  "zakat_note": "Zakat należy się od majątku powyżej nisabu, przechowywanego przez jeden rok księżycowy. To tylko wskazówka, w swojej sprawie zapytaj uczonego.",
-  "zakat_below": "Poniżej nisabu: od tej kwoty nie jest należny zakat.",
-  "related_title": "Popularne wyszukiwania",
-  "retail_basis": "Na podstawie {n} lokalnych źródeł, sprawdzono {d}.",
-  "u_share": "Udział",
-  "u_rate": "Kurs",
-  "u_mbf": "1000 board feet",
-  "cat_stock": "Akcje",
-  "cat_forex": "Pary walutowe",
-  "cat_construction": "Materiały budowlane",
-  "perf_title": "Wyniki",
-  "p_7d": "1 tydzień",
-  "p_30d": "1 miesiąc",
-  "p_90d": "3 miesiące",
-  "p_ytd": "Od początku roku",
-  "p_1y": "1 rok",
-  "p_5y": "5 lat",
-  "range52": "Zakres 52-tygodniowy",
-  "ath": "Najwyższa wartość w naszych danych",
-  "atl": "Najniższa wartość w naszych danych",
-  "since": "Historia od {d}",
-  "about_title": "O {a}",
-  "drivers_title": "Co wpływa na cenę",
-  "uses_title": "Do czego jest używane",
-  "source_note": "Źródło: {s}. Ceny mają charakter orientacyjny i mogą być opóźnione.",
-  "about_stock": "Akcje {a} są notowane w {c}. Strona pokazuje ostatnią opóźnioną cenę, zmianę dzisiaj i w dłuższych okresach oraz tę samą cenę przeliczoną na inne waluty.",
-  "about_forex": "{a} pokazuje, ile jednostek drugiej waluty kupuje jedna jednostka pierwszej waluty. Kursy zmieniają się wraz ze stopami procentowymi, inflacją, handlem i wiadomościami gospodarczymi obu krajów.",
-  "about_crypto": "{a} to kryptowaluta. Jej cena wynika z handlu na giełdach przez całą dobę i może szybko się zmieniać. Strona pokazuje aktualną cenę, zmianę w różnych okresach oraz cenę w innych walutach.",
-  "about_commodity": "{a} to surowiec będący przedmiotem obrotu. Jego cena zależy od podaży, popytu, pogody, walut i wiadomości. Strona pokazuje ostatnią cenę, zmianę w różnych okresach oraz cenę w innych walutach.",
-  "about_index": "{a} mierzy wyniki koszyka akcji. Wartość podawana jest w punktach indeksu i zmienia się wraz z cenami akcji spółek wchodzących w jego skład.",
-  "tail_list_title": "Akcje, krypto, pary walutowe i więcej surowców",
-  "tail_list_desc": "Aktualne ceny globalnych akcji, kolejnych kryptowalut, par walutowych i dodatkowych surowców, z wykresami i wynikami.",
-  "tail_title": "Cena {a} dzisiaj | wartość na żywo i wykres",
-  "tail_desc": "Aktualna cena {a} z wykresem i wynikami za 1 tydzień, 1 miesiąc, 1 rok i więcej. Aktualizowana co kilka minut.",
-  "nav_dev": "Dla programistów",
-  "nav_compare": "Porównaj",
-  "terms": "Regulamin",
-  "disclaimer": "Zastrzeżenie",
-  "cookies": "Polityka cookies",
-  "developers": "API dla programistów",
-  "alert_title": "Ustaw alert cenowy",
-  "alert_email": "Twój e-mail",
-  "alert_target": "Cena docelowa ({cur})",
-  "alert_above": "Wzrośnie powyżej",
-  "alert_below": "Spadnie poniżej",
-  "alert_submit": "Utwórz alert",
-  "alert_ok": "Alert zapisany. Wyślemy Ci jednego e-maila, gdy cena osiągnie Twój cel.",
-  "alert_err": "Nie udało się zapisać alertu. Sprawdź e-mail i cenę i spróbuj ponownie.",
-  "alert_privacy": "Twojego adresu e-mail używamy wyłącznie do wysłania tego alertu.",
-  "contact_title": "Napisz do nas",
-  "contact_name": "Twoje imię",
-  "contact_email": "Twój e-mail",
-  "contact_msg": "Wiadomość",
-  "contact_send": "Wyślij",
-  "contact_ok": "Dziękujemy. Twoja wiadomość została wysłana.",
-  "contact_err": "Nie udało się wysłać wiadomości. Spróbuj ponownie później.",
-  "dev_title": "Darmowe API cen",
-  "dev_desc": "Wykorzystaj nasze ceny we własnej aplikacji lub na stronie. Darmowe klucze są ograniczone do 1000 zapytań dziennie. Prosimy o podanie strony jako źródła.",
-  "dev_endpoints": "Endpointy",
-  "dev_request": "Uzyskaj darmowy klucz API",
-  "dev_email": "Twój e-mail",
-  "dev_purpose": "Co zamierzasz zbudować?",
-  "dev_get": "Pobierz klucz",
-  "dev_key": "Twój klucz API (zapisz go teraz, jest wyświetlany tylko raz)",
-  "dev_err": "Nie udało się utworzyć klucza. Sprawdź e-mail i spróbuj ponownie.",
-  "dev_usage": "Wyślij klucz w nagłówku x-api-key.",
-  "cmp_title": "Porównaj dwa aktywa",
-  "cmp_a": "Pierwsze aktywo",
-  "cmp_b": "Drugie aktywo",
-  "cmp_ratio": "Stosunek (pierwsze podzielone przez drugie)",
-  "cmp_now": "Teraz",
-  "cmp_desc": "Porównaj dowolne dwa aktywa: stosunek między nimi w czasie, na przykład stosunek złota do srebra.",
-  "cmp_page_title": "Porównanie cen i stosunków: {country}",
-  "roi_title": "Kalkulator zysku",
-  "roi_buy": "Cena zakupu",
-  "roi_amount": "Ilość",
-  "roi_now": "Aktualna cena",
-  "roi_profit": "Zysk lub strata",
-  "roi_pct": "Zwrot",
-  "units_title": "Konwerter jednostek",
-  "units_value": "Wartość",
-  "units_from": "Z",
-  "units_to": "Na",
-  "calc_tools_desc": "Kalkulatory wartości złota, zakat, zysku i jednostek.",
-  "nav_costs": "Koszty",
-  "costs_title": "Koszty życia w {country}: ceny paliw, prądu i Big Mac",
-  "costs_desc": "Najnowsze ceny paliw na stacjach, taryfa za prąd dla gospodarstw domowych i cena Big Maca w {country}, w {cur}, ze źródłami.",
-  "fuel_h": "Ceny paliw",
-  "petrol95": "Benzyna (95 oktanów)",
-  "diesel": "Olej napędowy",
-  "lpg": "LPG (autogaz)",
-  "per_litre": "za litr",
-  "elec_h": "Prąd dla gospodarstw domowych",
-  "elec_note": "Średnia cena za kWh dla gospodarstw domowych, z wszystkimi podatkami",
-  "per_kwh": "za kWh",
-  "bigmac_h": "Cena Big Maca",
-  "bigmac_note": "Jeden Big Mac w {country}, prosty sposób na porównanie kosztów życia",
-  "costs_asof": "Dane z dnia {date}",
-  "costs_source": "Źródło: {src}",
-  "costs_note": "Te dane zmieniają się powoli, są aktualizowane co kilka miesięcy i pokazywane tylko tam, gdzie istnieje opublikowane źródło.",
-  "u_sheet": "arkusz",
-  "u_m3": "metr sześcienny",
-  "nav_coins": "Monety i jednostki",
-  "coins_title": "Monety i jednostki złota w {country}: wartość zawartości złota",
-  "coins_desc": "Wartość zawartości złota popularnych monet i lokalnych jednostek złota w {country}, w {cur}, na podstawie aktualnej ceny złota.",
-  "coin_weight": "Masa",
-  "coin_fine": "Próba",
-  "coin_pure": "Czyste złoto",
-  "coin_value": "Wartość złota",
-  "coins_note": "Wyłącznie zawartość złota, według bieżącej ceny spot. Ceny dealerów zawierają marże, koszty wytwarzania i podatki, dlatego są wyższe.",
-  "fc_ath": "Historyczne maksimum",
-  "fc_bank": "Bank",
-  "fc_context": "Złoto w szerszym kontekście",
-  "fc_current": "Cena złota dziś",
-  "fc_desc": "Co główne banki prognozują dla ceny złota: każdy opublikowany cel wraz ze źródłem i datą, implikowana zmiana względem dzisiejszej ceny oraz 52-tygodniowy przedział cen złota.",
-  "fc_drivers": "Na czym opierają się prognozy",
-  "fc_faq1_a": "Nie ma jednej prognozy. Banki śledzone powyżej publikują cele od {low} do {high} dolarów amerykańskich za uncję trojańską na koniec 2026 roku, każdy przy innych założeniach dotyczących zakupów banków centralnych, stóp procentowych i dolara.",
-  "fc_faq1_q": "Jaka jest prognoza ceny złota na 2026 rok?",
-  "fc_faq2_a": "Często nie do końca. W 2025 roku opublikowane cele banków plasowały się poniżej poziomu, na którym złoto faktycznie zakończyło rok. Traktuj każdy cel jako scenariusz jednego banku i obserwuj, jak jest korygowany.",
-  "fc_faq2_q": "Czy prognozy banków dotyczące złota się sprawdzają?",
-  "fc_h_end2026": "Koniec 2026 r.",
-  "fc_h_end2027": "Koniec 2027 r.",
-  "fc_h_h22026": "Druga połowa 2026 r.",
-  "fc_h_q42026": "Średnia za IV kwartał 2026 r.",
-  "fc_hi52": "Maksimum z 52 tygodni",
-  "fc_horizon": "Horyzont",
-  "fc_implied": "Implikowana zmiana",
-  "fc_lo52": "Minimum z 52 tygodni",
-  "fc_note": "Prognoza to szacunek jej autora oparty na podanych przez niego założeniach, a nie obietnica. Banki w ciągu roku korygują te cele, a korekty są częścią obrazu sytuacji.",
-  "fc_published": "Opublikowano",
-  "fc_source": "Źródło",
-  "fc_table": "Prognozy banków dotyczące ceny złota",
-  "fc_target": "Cel",
-  "fc_title": "Prognoza ceny złota",
-  "fc_ytd": "Od początku roku",
-  "dv_approved": "Zatwierdzono. Twój klucz API:",
-  "dv_assets_col": "Aktywa",
-  "dv_awaiting": "Oczekiwanie na potwierdzenie płatności. Sprawdź ponownie za minutę.",
-  "dv_baseurl": "Adres URL bazy",
-  "dv_card": "Karta / PayPal (na całym świecie)",
-  "dv_cat_agri": "Rolnictwo (pszenica, kawa, cukier...)",
-  "dv_cat_crypto": "Kryptowaluty",
-  "dv_cat_energy": "Energia (ropa naftowa, gaz, paliwa)",
-  "dv_cat_forex": "Pary walutowe",
-  "dv_cat_index": "Indeksy giełdowe",
-  "dv_cat_industrial": "Metale przemysłowe (miedź, nikiel, cynk, lit...)",
-  "dv_cat_precious": "Metale szlachetne (złoto, srebro, platyna, pallad)",
-  "dv_cat_stock": "Akcje",
-  "dv_check": "Sprawdź status",
-  "dv_contact_us": "skontaktuj się z nami",
-  "dv_continue": "Przejdź do płatności",
-  "dv_crypto": "Kryptowaluty (USDT, BTC, ETH...)",
-  "dv_desc": "Darmowe i płatne API JSON z cenami na żywo oraz historią z 5 lat dla złota, srebra, metali przemysłowych, ropy naftowej, upraw, 39 kryptowalut, akcji, indeksów i 166 walut. Poproś o darmowy klucz w minutę.",
-  "dv_email": "E-mail",
-  "dv_endpoint": "Punkt końcowy",
-  "dv_ep_chart": "Historia dzienna (wartość, otwarcie, maksimum, minimum)",
-  "dv_ep_overview": "Najnowsza cena, zmiana dzienna, wyniki (od 1 tyg. do 5 lat), zakres z 52 tygodni i historyczny, wykres przebiegu z 7 dni dla każdego aktywa w Twoim zakresie",
-  "dv_ep_rates": "Kursy 166 walut względem USD, aktualizowane co godzinę",
-  "dv_ep_symbols": "Każdy symbol i informacja, czy Twój klucz go obejmuje",
-  "dv_ep_usage": "Twój plan, zakres i dzisiejsze wykorzystanie",
-  "dv_everything": "Wszystko",
-  "dv_faq1_a": "Tak. Plan Free obejmuje każde aktywo, które śledzimy — w tym niszowe surowce, których większość API cen w ogóle nie oferuje — ze 150 zapytaniami miesięcznie. Darmowe klucze zatwierdzane są ręcznie, zwykle w ciągu jednego dnia, a prosimy o podanie źródła (witryny).",
-  "dv_faq1_q": "Czy API cen jest naprawdę darmowe?",
-  "dv_faq2_a": "Kontrakty terminowe, akcje i indeksy odświeżane są mniej więcej co 15 minut, główne kryptowaluty niemal w czasie rzeczywistym, a niektóre metale przemysłowe co kilka godzin. Żaden plan nie oferuje danych tick po ticku. Każda odpowiedź zawiera czas aktualizacji.",
-  "dv_faq2_q": "Jak aktualne są dane?",
-  "dv_faq3_a": "{n} aktywów: {list}, a także kursy wymiany dla 166 walut.",
-  "dv_faq3_q": "Które aktywa są objęte?",
-  "dv_faq4_a": "Wybierz plan i potrzebne Ci kategorie, zapłać kartą (na całym świecie) lub kryptowalutą, a Twój klucz zostanie aktywowany automatycznie po potwierdzeniu płatności.",
-  "dv_faq4_q": "Jak działają plany płatne?",
-  "dv_faq5_a": "Tak — plan Local dodaje dane detaliczne dla poszczególnych krajów za pośrednictwem /v1/local: podatki od złota i srebra, cła importowe, koszty wytworzenia oraz premie za sztabki, każde z oficjalnym źródłem i datą weryfikacji, dla wybranych przez Ciebie krajów. Większości tych krajów nie sprzedaje żadne inne API.",
-  "dv_faq5_q": "Czy mogę uzyskać lokalne ceny sklepowe zamiast tylko cen światowych?",
-  "dv_faq6_a": "Tak, historia dzienna obejmująca do około 5 lat dla większości aktywów za pośrednictwem /v1/chart.",
-  "dv_faq6_q": "Czy mogę uzyskać dane historyczne?",
-  "dv_faq_title": "Często zadawane pytania",
-  "dv_free_approval": "(darmowy, wymaga zatwierdzenia)",
-  "dv_free_word": "Darmowy",
-  "dv_getkey": "Uzyskaj klucz",
-  "dv_headers_note": "Nagłówki w każdej odpowiedzi: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Po przekroczeniu limitu otrzymasz HTTP 429. Pamiętaj o buforowaniu odpowiedzi i podaniu źródła (witryny).",
-  "dv_intro": "Wykorzystaj nasze ceny w swojej aplikacji, arkuszu kalkulacyjnym, bocie lub witrynie internetowej. JSON przez HTTPS, 5 lat historii dziennej, 166 walut. Poproś o darmowy klucz poniżej; plany płatne podnoszą limity, a Pro, Business i Local odblokowują wszystkie kategorie — w tym ceny przemysłowe, rolne, akcji i indeksów, których większość API w ogóle nie sprzedaje.",
-  "dv_k_agri": "rolnictwo",
-  "dv_k_crypto": "kryptowaluty",
-  "dv_k_energy": "energia",
-  "dv_k_forex": "pary walutowe",
-  "dv_k_index": "indeksy",
-  "dv_k_industrial": "metale przemysłowe",
-  "dv_k_precious": "metale szlachetne",
-  "dv_k_stock": "akcje",
-  "dv_maxage": "Maksymalny wiek danych",
-  "dv_need": "Czego potrzebujesz?",
-  "dv_notfound": "Nie znaleziono. Sprawdź ID i kod.",
-  "dv_paywith": "Zapłać za pomocą",
-  "dv_pending": "Oczekuje na zatwierdzenie. Zapisz ID zgłoszenia {id} oraz kod statusu {token}, aby sprawdzić później.",
-  "dv_permin": "Na minutę",
-  "dv_plan": "Plan",
-  "dv_plan_label": "Plan",
-  "dv_plans": "Plany",
-  "dv_plans_note": "Ceny podane są w USD miesięcznie i mogą ulec zmianie. Darmowe klucze wymagają zatwierdzenia; klucze płatne aktywują się automatycznie po potwierdzeniu płatności. Enterprise lub wyższe limity:",
-  "dv_price": "Cena",
-  "dv_purpose": "Co zamierzasz zbudować? (opcjonalnie)",
-  "dv_quick": "Szybki start",
-  "dv_received": "Zgłoszenie otrzymane.",
-  "dv_rejected": "Odrzucono. {note}",
-  "dv_req_free": "Poproś o darmowy klucz",
-  "dv_req_id": "ID zgłoszenia",
-  "dv_reqmo": "Zapytania / miesiąc",
-  "dv_returns": "Zwraca",
-  "dv_scope_all": "Wszystkie aktywa",
-  "dv_scope_local": "Wszystkie aktywa + ceny lokalne według kraju",
-  "dv_scope_starter": "Metale szlachetne, kryptowaluty, energia i waluty",
-  "dv_spec": "Specyfikacja OpenAPI",
-  "dv_status": "Status: {status}",
-  "dv_status_code": "Kod statusu",
-  "dv_supported": "Obsługiwane aktywa",
-  "dv_syms_label": "Lub konkretne aktywa (symbole oddzielone przecinkami, np. GOLD, SILVER, BTC)",
-  "dv_title": "Darmowe API cen złota, metali, kryptowalut, surowców, akcji i walut",
-  "dv_wrong": "Coś poszło nie tak. Spróbuj ponownie.",
-  "dv_your_request": "Twoje zgłoszenie"
- },
- "assets": {
-  "gold": "Złoto",
-  "silver": "Srebro",
-  "platinum": "Platyna",
-  "palladium": "Pallad",
-  "copper": "Miedź",
-  "aluminum": "Aluminium",
-  "nickel": "Nikiel",
-  "zinc": "Cynk",
-  "lead": "Ołów",
-  "tin": "Cyna",
-  "cobalt": "Kobalt",
-  "lithium": "Lit",
-  "uranium": "Uran",
-  "iron-ore": "Ruda żelaza",
-  "steel": "Stal",
-  "wti-oil": "Ropa WTI",
-  "brent-oil": "Ropa Brent",
-  "natural-gas": "Gaz ziemny",
-  "gasoline": "Benzyna",
-  "heating-oil": "Olej opałowy",
-  "wheat": "Pszenica",
-  "corn": "Kukurydza",
-  "soybeans": "Soja",
-  "rice": "Ryż",
-  "sugar": "Cukier",
-  "coffee": "Kawa",
-  "cocoa": "Kakao",
-  "cotton": "Bawełna",
-  "bitcoin": "Bitcoin",
-  "ethereum": "Ethereum",
-  "bnb": "BNB",
-  "xrp": "XRP",
-  "solana": "Solana",
-  "cardano": "Cardano",
-  "dogecoin": "Dogecoin",
-  "tron": "TRON",
-  "polkadot": "Polkadot",
-  "chainlink": "Chainlink",
-  "litecoin": "Litecoin",
-  "avalanche": "Avalanche",
-  "sp500": "S&P 500",
-  "nasdaq": "Nasdaq Composite",
-  "dow-jones": "Dow Jones",
-  "ftse-100": "FTSE 100",
-  "dax": "DAX",
-  "cac-40": "CAC 40",
-  "nikkei-225": "Nikkei 225",
-  "hang-seng": "Hang Seng",
-  "shanghai": "Shanghai Composite",
-  "nifty-50": "Nifty 50",
-  "sensex": "Sensex",
-  "egx30": "EGX 30",
-  "tasi": "Tadawul All Share (TASI)",
-  "bist-100": "BIST 100",
-  "bovespa": "Bovespa",
-  "asx-200": "ASX 200",
-  "tsx": "S&P/TSX Composite",
-  "kospi": "KOSPI",
-  "euro-stoxx-50": "Euro Stoxx 50",
-  "soybean-oil": "Olej sojowy",
-  "soybean-meal": "Śruta sojowa",
-  "oats": "Owies",
-  "orange-juice": "Sok pomarańczowy",
-  "live-cattle": "Żywiec wołowy",
-  "feeder-cattle": "Młode bydło tuczne",
-  "lean-hogs": "Żywiec wieprzowy",
-  "milk": "Mleko (Class III)",
-  "lumber": "Tarcica",
-  "coal": "Węgiel (Newcastle)",
-  "tea": "Herbata",
-  "palm-oil": "Olej palmowy",
-  "coconut-oil": "Olej kokosowy",
-  "sunflower-oil": "Olej słonecznikowy",
-  "rapeseed-oil": "Olej rzepakowy",
-  "rubber": "Kauczuk naturalny",
-  "urea": "Nawóz mocznikowy",
-  "dap": "Nawóz DAP",
-  "potash": "Potaż (chlorek potasu)",
-  "phosphate-rock": "Fosforyt",
-  "beef": "Wołowina",
-  "chicken": "Kurczak",
-  "banana": "Banany",
-  "orange": "Pomarańcze",
-  "fish-meal": "Mączka rybna",
-  "plywood": "Sklejka",
-  "sawnwood": "Tarcica (Malezja)"
- },
- "kw": {
-  "price": "cena",
-  "today": "dziś",
-  "live": "online",
-  "rate": "kurs",
-  "per_gram": "za gram",
-  "ounce": "uncja",
-  "bar": "sztabka",
-  "used": "używane",
-  "karat": "próba",
-  "chart": "wykres",
-  "convert": "przelicznik",
-  "calculator": "kalkulator",
-  "zakat": "zakat"
- },
- "legal": {
-  "about": [
-   "{site} pokazuje aktualne ceny złota, srebra, innych metali, energii, surowców rolnych, akcji, indeksów, kryptowalut i walut w Twojej walucie, dla wielu krajów i języków.",
-   "Ceny pochodzą z publicznych źródeł danych rynkowych i są aktualizowane co kilka minut. Niektóre ceny są pobierane z publicznych stron lub wprowadzane ręcznie, a ich źródło jest podane.",
-   "Lokalne szacunki detaliczne doliczają typowe podatki, koszty wykonania i marże dealerów do ceny światowej. Podajemy źródła i datę. To szacunki, nie oferty.",
-   "Oferujemy też kalkulatory wartości złota, zakat, zysku i jednostek, przelicznik walut oraz alerty cenowe."
-  ],
-  "privacy": [
-   "Nie wymagamy kont ani danych osobowych. W przeglądarce zapisujemy wyłącznie Twój wybór języka, kraju i motywu.",
-   "Reklamy, jeśli są włączone, wyświetla Google AdSense, który może używać plików cookie, aby pokazywać trafne reklamy. Możesz nimi zarządzać w ustawieniach reklam Google.",
-   "Mogą być zbierane anonimowe, zbiorcze statystyki odwiedzin w celu ulepszania serwisu."
-  ],
-  "contact": [
-   "Pytania, poprawki lub propozycje współpracy: prosimy o kontakt pod adresem podanym na tej stronie po uruchomieniu serwisu.",
-   "Jeśli zauważysz błędną cenę, podaj nam aktywo, kraj i miejsce, w którym widziałeś poprawną wartość."
-  ],
-  "terms": [
-   "Korzystając z {site}, akceptujesz niniejszy regulamin. Serwis jest udostępniany w celach informacyjnych.",
-   "Ceny, wykresy i szacunki mają charakter orientacyjny, mogą być opóźnione lub błędne i nie mogą być jedyną podstawą transakcji ani zakupu.",
-   "Nie wolno kopiować danych na dużą skalę ani ich odsprzedawać. Do zautomatyzowanego dostępu użyj naszego darmowego API i podaj serwis jako źródło.",
-   "Możemy w dowolnym momencie zmienić lub wstrzymać dowolną część usługi i nie odpowiadamy za straty wynikające z jej użycia."
-  ],
-  "disclaimer": [
-   "{site} nie jest biurem maklerskim, bankiem ani doradcą finansowym i nie udziela porad inwestycyjnych.",
-   "Lokalne szacunki detaliczne, premie za sztabki i wartości skupu to szacunki oparte na publicznych źródłach. Sklepy się różnią, dlatego zawsze potwierdź cenę u sprzedawcy.",
-   "Wyniki z przeszłości nie przesądzają o przyszłych wynikach. Inwestowanie w metale, akcje i kryptowaluty wiąże się z ryzykiem, w tym z utratą zainwestowanych pieniędzy."
-  ],
-  "cookies": [
-   "Korzystamy wyłącznie z pamięci przeglądarki potrzebnej do zapamiętania języka, kraju i motywu.",
-   "Reklamy, jeśli są włączone, dostarcza Google AdSense, który może ustawiać pliki cookie, aby wyświetlać trafne reklamy. Możesz tym zarządzać w ustawieniach reklam Google.",
-   "Odwiedzający z regionów, w których wymagana jest zgoda, zostaną o nią poproszeni przed użyciem reklamowych plików cookie."
-  ],
-  "developers": [
-   "Nasze API cen jest bezpłatne dla małych projektów. Utwórz klucz poniżej i wyślij go w nagłówku x-api-key.",
-   "Endpointy: /v1/overview – wszystkie ceny i wyniki, /v1/chart/SYMBOL?days=365 – historia, /v1/rates – kursy walut.",
-   "Darmowe klucze pozwalają na 1000 zapytań dziennie. Odpowiedzi są buforowane przez minutę, dlatego prosimy nie wysyłać zapytań częściej.",
-   "Prosimy o podanie serwisu jako źródła, gdy pokazujesz nasze ceny."
-  ]
- },
  "content": {
-  "gold": {
-   "about": "Złoto to najczęściej posiadany metal szlachetny i tradycyjny środek przechowywania wartości. Na świecie cena podawana jest za uncję trojańską, a na wielu lokalnych rynkach za gram lub tolę. Biżuteria sprzedawana jest według próby karatowej od 10K do 24K.",
+  "solana": {
    "drivers": [
-    "Stopy procentowe i dolar amerykański",
-    "Inflacja oraz niepewność gospodarcza lub polityczna",
-    "Zakupy banków centralnych i popyt inwestycyjny"
+    "Aktywność aplikacji i tokenów",
+    "Niezawodność sieci",
+    "Nastroje na rynku"
    ],
-   "uses": [
-    "Biżuteria i prezenty",
-    "Sztabki i monety inwestycyjne",
-    "Elektronika i stomatologia"
+   "about": "Solana to szybki blockchain dla aplikacji i płatności, a SOL to jego moneta."
+  },
+  "sp500": {
+   "about": "S&P 500 obejmuje 500 największych amerykańskich spółek i jest głównym wskaźnikiem amerykańskiego rynku akcji.",
+   "drivers": [
+    "Wyniki finansowe spółek",
+    "Stopy procentowe i inflacja",
+    "Wiadomości gospodarcze i polityczne"
    ]
   },
-  "silver": {
-   "about": "Srebro jest zarówno metalem szlachetnym, jak i przemysłowym. Cena podawana jest za uncję trojańską, a srebro sprzedaje się jako sztabki, monety i biżuterię o próbach takich jak 999, 925 i 800.",
+  "natural-gas": {
    "drivers": [
-    "Popyt przemysłowy ze strony paneli słonecznych i elektroniki",
-    "Cena złota i dolar amerykański",
-    "Popyt inwestycyjny na sztabki i monety"
+    "Pogoda i zapotrzebowanie na ogrzewanie",
+    "Poziomy zapasów i produkcja",
+    "Eksport skroplonego gazu ziemnego (LNG)"
    ],
+   "about": "Gaz ziemny jest tu podawany jako amerykańska cena Henry Hub za MMBtu. Służy do ogrzewania, produkcji energii elektrycznej i w przemyśle.",
    "uses": [
-    "Biżuteria i srebra stołowe",
-    "Panele słoneczne i elektronika",
-    "Sztabki i monety inwestycyjne"
+    "Produkcja energii elektrycznej",
+    "Ogrzewanie i gotowanie w domach",
+    "Nawozy i chemikalia"
    ]
   },
-  "platinum": {
-   "about": "Platyna to rzadki, gęsty metal szlachetny, który w wielu okresach był cenniejszy na wagę niż złoto. Cena podawana jest za uncję trojańską.",
-   "drivers": [
-    "Popyt ze strony katalizatorów samochodowych",
-    "Podaż z kopalń, głównie z RPA i Rosji",
-    "Popyt inwestycyjny i cena złota"
-   ],
+  "cobalt": {
+   "about": "Kobalt to metal do baterii, wydobywany głównie w Demokratycznej Republice Konga. Cena podawana jest za tonę metryczną.",
    "uses": [
-    "Katalizatory",
-    "Biżuteria",
-    "Przemysł chemiczny i technologie wodorowe"
-   ]
-  },
-  "palladium": {
-   "about": "Pallad to rzadki metal szlachetny, używany głównie w katalizatorach samochodów benzynowych. Cena podawana jest za uncję trojańską.",
-   "drivers": [
-    "Produkcja samochodów i przepisy emisyjne",
-    "Podaż z kopalń w Rosji i RPA",
-    "Zastępowanie platyną"
-   ],
-   "uses": [
-    "Katalizatory",
-    "Elektronika",
-    "Stomatologia i biżuteria"
-   ]
-  },
-  "copper": {
-   "about": "Miedź to wzorcowy metal przemysłowy. Cena podawana jest za tonę metryczną i śledzona jako wskaźnik kondycji światowej gospodarki.",
-   "drivers": [
-    "Popyt z budownictwa i przemysłu, zwłaszcza w Chinach",
-    "Podaż z kopalń i zapasy",
-    "Dolar amerykański i polityka handlowa"
-   ],
-   "uses": [
-    "Okablowanie elektryczne i sieci energetyczne",
-    "Budownictwo i instalacje hydrauliczne",
-    "Samochody elektryczne i odnawialne źródła energii"
-   ]
-  },
-  "aluminum": {
-   "about": "Aluminium to lekki, powszechnie używany metal produkowany z boksytu przy dużym zużyciu energii elektrycznej. Cena podawana jest za tonę metryczną.",
-   "drivers": [
-    "Koszty energii przy wytopie",
-    "Popyt z motoryzacji, opakowań i budownictwa",
-    "Produkcja w Chinach i cła handlowe"
-   ],
-   "uses": [
-    "Opakowania i puszki",
-    "Samochody i samoloty",
-    "Budownictwo"
-   ]
-  },
-  "nickel": {
-   "about": "Nikiel to metal używany do produkcji stali nierdzewnej i baterii. Cena podawana jest za tonę metryczną na London Metal Exchange.",
-   "drivers": [
-    "Popyt na stal nierdzewną",
-    "Popyt na baterie do samochodów elektrycznych",
-    "Podaż z Indonezji i Filipin"
-   ],
-   "uses": [
-    "Stal nierdzewna",
     "Baterie",
-    "Stopy metali"
+    "Superstopy",
+    "Magnesy"
+   ],
+   "drivers": [
+    "Popyt na samochody elektryczne i baterie",
+    "Podaż z kopalń w Kongu i przepisy eksportowe",
+    "Zmiany w chemii baterii"
+   ]
+  },
+  "cocoa": {
+   "drivers": [
+    "Zbiory w Wybrzeżu Kości Słoniowej i Ghanie",
+    "Choroby i pogoda",
+    "Popyt na czekoladę"
+   ],
+   "about": "Kontrakty terminowe na kakao odzwierciedlają cenę ziaren kakaowca, podawaną w dolarach amerykańskich za tonę metryczną.",
+   "uses": [
+    "Czekolada i słodycze",
+    "Kosmetyki"
+   ]
+  },
+  "soybeans": {
+   "about": "Soja jest przetwarzana na olej i śrutę. Cena podawana jest za buszel na giełdzie w Chicago.",
+   "drivers": [
+    "Zbiory w USA, Brazylii i Argentynie",
+    "Popyt importowy z Chin",
+    "Polityka biopaliw"
+   ],
+   "uses": [
+    "Olej spożywczy",
+    "Pasza dla zwierząt",
+    "Biodiesel"
    ]
   },
   "zinc": {
-   "about": "Cynk służy głównie do cynkowania stali, czyli zabezpieczania jej przed rdzą. Cena podawana jest za tonę metryczną.",
    "drivers": [
     "Popyt ze strony stali i budownictwa",
     "Podaż z kopalń i produkcja hut",
     "Ceny energii w Europie i Chinach"
    ],
+   "about": "Cynk służy głównie do cynkowania stali, czyli zabezpieczania jej przed rdzą. Cena podawana jest za tonę metryczną.",
    "uses": [
     "Cynkowanie stali",
     "Mosiądz i stopy",
     "Baterie"
    ]
   },
-  "lead": {
-   "about": "Ołów to ciężki metal wykorzystywany głównie w akumulatorach samochodowych. Cena podawana jest za tonę metryczną.",
+  "bitcoin": {
+   "about": "Bitcoin to pierwsza i największa kryptowaluta. Jest przedmiotem handlu na giełdach przez całą dobę, a liczba monet jest ograniczona do 21 milionów.",
    "drivers": [
-    "Popyt z motoryzacji i produkcji akumulatorów",
-    "Podaż z recyklingu",
-    "Wydobycie i przepisy środowiskowe"
+    "Popyt inwestorów i napływy do funduszy ETF",
+    "Stopy procentowe i apetyt na ryzyko",
+    "Regulacje i wiadomości"
+   ]
+  },
+  "brent-oil": {
+   "uses": [
+    "Benzyna, olej napędowy i paliwo lotnicze",
+    "Tworzywa sztuczne i chemikalia"
+   ],
+   "about": "Brent to światowy wzorzec ropy naftowej. Cena podawana jest za baryłkę i wyznacza cenę większości ropy handlowanej poza USA.",
+   "drivers": [
+    "Decyzje OPEC+ o produkcji",
+    "Globalny popyt, zwłaszcza z Chin i Indii",
+    "Konflikty i sankcje w regionach wydobycia"
+   ]
+  },
+  "aluminum": {
+   "about": "Aluminium to lekki, powszechnie używany metal produkowany z boksytu przy dużym zużyciu energii elektrycznej. Cena podawana jest za tonę metryczną.",
+   "uses": [
+    "Opakowania i puszki",
+    "Samochody i samoloty",
+    "Budownictwo"
+   ],
+   "drivers": [
+    "Koszty energii przy wytopie",
+    "Popyt z motoryzacji, opakowań i budownictwa",
+    "Produkcja w Chinach i cła handlowe"
+   ]
+  },
+  "lumber": {
+   "uses": [
+    "Konstrukcje dachowe i szkielety domów",
+    "Meble i opakowania"
+   ],
+   "drivers": [
+    "Rozpoczęte budowy domów i stopy kredytów hipotecznych",
+    "Produkcja tartaków i pożary lasów",
+    "Cła handlowe między USA a Kanadą"
+   ],
+   "about": "Kontrakty terminowe na drewno odzwierciedlają cenę drewna iglastego używanego do budowy domów, podawaną za 1000 board feet."
+  },
+  "platinum": {
+   "about": "Platyna to rzadki, gęsty metal szlachetny, który w wielu okresach był cenniejszy na wagę niż złoto. Cena podawana jest za uncję trojańską.",
+   "uses": [
+    "Katalizatory",
+    "Biżuteria",
+    "Przemysł chemiczny i technologie wodorowe"
+   ],
+   "drivers": [
+    "Popyt ze strony katalizatorów samochodowych",
+    "Podaż z kopalń, głównie z RPA i Rosji",
+    "Popyt inwestycyjny i cena złota"
+   ]
+  },
+  "cardano": {
+   "about": "Cardano to blockchain oparty na dowodzie stawki (proof-of-stake), a ADA to jego moneta.",
+   "drivers": [
+    "Postęp prac rozwojowych",
+    "Staking",
+    "Nastroje na rynku"
+   ]
+  },
+  "wti-oil": {
+   "drivers": [
+    "Decyzje OPEC i produkcja USA",
+    "Globalny wzrost gospodarczy",
+    "Zapasy, geopolityka i dolar amerykański"
+   ],
+   "about": "WTI to amerykański wzorzec ropy naftowej. Cena podawana jest za baryłkę i dotyczy dostawy w Cushing w stanie Oklahoma.",
+   "uses": [
+    "Benzyna, olej napędowy i paliwo lotnicze",
+    "Tworzywa sztuczne i chemikalia"
+   ]
+  },
+  "palladium": {
+   "uses": [
+    "Katalizatory",
+    "Elektronika",
+    "Stomatologia i biżuteria"
+   ],
+   "drivers": [
+    "Produkcja samochodów i przepisy emisyjne",
+    "Podaż z kopalń w Rosji i RPA",
+    "Zastępowanie platyną"
+   ],
+   "about": "Pallad to rzadki metal szlachetny, używany głównie w katalizatorach samochodów benzynowych. Cena podawana jest za uncję trojańską."
+  },
+  "iron-ore": {
+   "about": "Ruda żelaza to podstawowy surowiec do produkcji stali. Podana cena dotyczy rudy o zawartości 62% żelaza dostarczanej do Chin, za tonę metryczną.",
+   "drivers": [
+    "Produkcja stali w Chinach",
+    "Podaż z Australii i Brazylii",
+    "Wydatki na nieruchomości i infrastrukturę"
    ],
    "uses": [
-    "Akumulatory samochodowe",
-    "Osłony przed promieniowaniem",
-    "Kable i stopy"
+    "Produkcja stali"
+   ]
+  },
+  "sugar": {
+   "about": "Kontrakty terminowe na cukier surowy odzwierciedlają światową cenę cukru, podawaną w dolarach amerykańskich za funt.",
+   "drivers": [
+    "Zbiory trzciny cukrowej w Brazylii i Indiach",
+    "Popyt na etanol w Brazylii",
+    "Pogoda i waluty"
+   ],
+   "uses": [
+    "Żywność i napoje",
+    "Etanol"
    ]
   },
   "tin": {
-   "about": "Cyna to rzadki metal, używany głównie jako lut w elektronice. Cena podawana jest za tonę metryczną.",
    "drivers": [
     "Popyt z elektroniki i produkcji chipów",
     "Podaż z kopalń w Indonezji, Mjanmie i Peru",
@@ -600,19 +204,31 @@
     "Lut do elektroniki",
     "Puszki na żywność",
     "Chemikalia"
+   ],
+   "about": "Cyna to rzadki metal, używany głównie jako lut w elektronice. Cena podawana jest za tonę metryczną."
+  },
+  "shanghai": {
+   "about": "Shanghai Composite obejmuje wszystkie akcje notowane na giełdzie w Szanghaju.",
+   "drivers": [
+    "Wyniki finansowe spółek",
+    "Stopy procentowe i inflacja",
+    "Wiadomości gospodarcze i polityczne"
    ]
   },
-  "cobalt": {
-   "about": "Kobalt to metal do baterii, wydobywany głównie w Demokratycznej Republice Konga. Cena podawana jest za tonę metryczną.",
+  "asx-200": {
    "drivers": [
-    "Popyt na samochody elektryczne i baterie",
-    "Podaż z kopalń w Kongu i przepisy eksportowe",
-    "Zmiany w chemii baterii"
+    "Wyniki finansowe spółek",
+    "Stopy procentowe i inflacja",
+    "Wiadomości gospodarcze i polityczne"
    ],
-   "uses": [
-    "Baterie",
-    "Superstopy",
-    "Magnesy"
+   "about": "ASX 200 obejmuje 200 największych spółek na giełdzie australijskiej."
+  },
+  "euro-stoxx-50": {
+   "about": "Euro Stoxx 50 obejmuje 50 dużych spółek ze strefy euro.",
+   "drivers": [
+    "Wyniki finansowe spółek",
+    "Stopy procentowe i inflacja",
+    "Wiadomości gospodarcze i polityczne"
    ]
   },
   "lithium": {
@@ -628,112 +244,34 @@
     "Magazynowanie energii"
    ]
   },
-  "uranium": {
-   "about": "Uran to paliwo elektrowni jądrowych. Cena podawana jest w dolarach amerykańskich za funt U3O8.",
+  "bist-100": {
    "drivers": [
-    "Ponowne uruchamianie elektrowni i nowe reaktory",
-    "Wydobycie, głównie z Kazachstanu i Kanady",
-    "Rządowe zapasy i sankcje"
+    "Wyniki finansowe spółek",
+    "Stopy procentowe i inflacja",
+    "Wiadomości gospodarcze i polityczne"
    ],
-   "uses": [
-    "Energetyka jądrowa",
-    "Izotopy medyczne"
-   ]
+   "about": "BIST 100 obejmuje 100 największych spółek na giełdzie Borsa Istanbul."
   },
-  "iron-ore": {
-   "about": "Ruda żelaza to podstawowy surowiec do produkcji stali. Podana cena dotyczy rudy o zawartości 62% żelaza dostarczanej do Chin, za tonę metryczną.",
+  "lead": {
    "drivers": [
-    "Produkcja stali w Chinach",
-    "Podaż z Australii i Brazylii",
-    "Wydatki na nieruchomości i infrastrukturę"
+    "Popyt z motoryzacji i produkcji akumulatorów",
+    "Podaż z recyklingu",
+    "Wydobycie i przepisy środowiskowe"
    ],
    "uses": [
-    "Produkcja stali"
-   ]
+    "Akumulatory samochodowe",
+    "Osłony przed promieniowaniem",
+    "Kable i stopy"
+   ],
+   "about": "Ołów to ciężki metal wykorzystywany głównie w akumulatorach samochodowych. Cena podawana jest za tonę metryczną."
   },
-  "steel": {
-   "about": "Stal to stop żelaza używany prawie we wszystkich gałęziach przemysłu. Podana cena dotyczy prętów zbrojeniowych w Chinach, przeliczonych na dolary amerykańskie za tonę metryczną.",
+  "hang-seng": {
    "drivers": [
-    "Popyt budowlany",
-    "Koszty rudy żelaza i węgla koksowego",
-    "Rządowe limity produkcji"
+    "Wyniki finansowe spółek",
+    "Stopy procentowe i inflacja",
+    "Wiadomości gospodarcze i polityczne"
    ],
-   "uses": [
-    "Budynki i mosty",
-    "Samochody i maszyny"
-   ]
-  },
-  "steel-hrc": {
-   "about": "Zwój stali walcowanej na gorąco to płaski wyrób stalowy stosowany w przemyśle. Podana cena dotyczy dostawy na środkowy zachód USA, za tonę metryczną.",
-   "drivers": [
-    "Popyt w USA z motoryzacji i budownictwa",
-    "Cła importowe i konkurencja",
-    "Koszty surowców i energii"
-   ],
-   "uses": [
-    "Samochody i urządzenia AGD",
-    "Rury i budownictwo"
-   ]
-  },
-  "lumber": {
-   "about": "Kontrakty terminowe na drewno odzwierciedlają cenę drewna iglastego używanego do budowy domów, podawaną za 1000 board feet.",
-   "drivers": [
-    "Rozpoczęte budowy domów i stopy kredytów hipotecznych",
-    "Produkcja tartaków i pożary lasów",
-    "Cła handlowe między USA a Kanadą"
-   ],
-   "uses": [
-    "Konstrukcje dachowe i szkielety domów",
-    "Meble i opakowania"
-   ]
-  },
-  "wti-oil": {
-   "about": "WTI to amerykański wzorzec ropy naftowej. Cena podawana jest za baryłkę i dotyczy dostawy w Cushing w stanie Oklahoma.",
-   "drivers": [
-    "Decyzje OPEC i produkcja USA",
-    "Globalny wzrost gospodarczy",
-    "Zapasy, geopolityka i dolar amerykański"
-   ],
-   "uses": [
-    "Benzyna, olej napędowy i paliwo lotnicze",
-    "Tworzywa sztuczne i chemikalia"
-   ]
-  },
-  "brent-oil": {
-   "about": "Brent to światowy wzorzec ropy naftowej. Cena podawana jest za baryłkę i wyznacza cenę większości ropy handlowanej poza USA.",
-   "drivers": [
-    "Decyzje OPEC+ o produkcji",
-    "Globalny popyt, zwłaszcza z Chin i Indii",
-    "Konflikty i sankcje w regionach wydobycia"
-   ],
-   "uses": [
-    "Benzyna, olej napędowy i paliwo lotnicze",
-    "Tworzywa sztuczne i chemikalia"
-   ]
-  },
-  "natural-gas": {
-   "about": "Gaz ziemny jest tu podawany jako amerykańska cena Henry Hub za MMBtu. Służy do ogrzewania, produkcji energii elektrycznej i w przemyśle.",
-   "drivers": [
-    "Pogoda i zapotrzebowanie na ogrzewanie",
-    "Poziomy zapasów i produkcja",
-    "Eksport skroplonego gazu ziemnego (LNG)"
-   ],
-   "uses": [
-    "Produkcja energii elektrycznej",
-    "Ogrzewanie i gotowanie w domach",
-    "Nawozy i chemikalia"
-   ]
-  },
-  "gasoline": {
-   "about": "Kontrakty terminowe na benzynę odzwierciedlają hurtowe ceny benzyny w dolarach amerykańskich za galon.",
-   "drivers": [
-    "Cena ropy naftowej",
-    "Produkcja rafinerii i sezon jazdy",
-    "Zapasy i przepisy"
-   ],
-   "uses": [
-    "Paliwo do samochodów"
-   ]
+   "about": "Indeks Hang Seng obejmuje największe spółki notowane w Hongkongu."
   },
   "heating-oil": {
    "about": "Kontrakty terminowe na olej opałowy odzwierciedlają hurtowe ceny oleju napędowego i opałowego w dolarach amerykańskich za galon.",
@@ -747,223 +285,72 @@
     "Olej napędowy"
    ]
   },
-  "wheat": {
-   "about": "Pszenica to jedno z najważniejszych zbóż na świecie. Cena podawana jest za bushel na giełdzie w Chicago.",
+  "steel-hrc": {
    "drivers": [
-    "Pogoda w głównych regionach uprawy",
-    "Eksport z Rosji, Ukrainy, USA i UE",
-    "Zapasy, ceny energii i dolar amerykański"
+    "Popyt w USA z motoryzacji i budownictwa",
+    "Cła importowe i konkurencja",
+    "Koszty surowców i energii"
    ],
+   "about": "Zwój stali walcowanej na gorąco to płaski wyrób stalowy stosowany w przemyśle. Podana cena dotyczy dostawy na środkowy zachód USA, za tonę metryczną.",
    "uses": [
-    "Chleb, makaron i mąka",
-    "Pasza dla zwierząt"
+    "Samochody i urządzenia AGD",
+    "Rury i budownictwo"
    ]
   },
-  "corn": {
-   "about": "Kukurydza to ważne zboże paszowe i spożywcze, a także źródło etanolu. Cena podawana jest za bushel na giełdzie w Chicago.",
+  "nasdaq": {
    "drivers": [
-    "Zbiory w USA i Brazylii",
-    "Popyt na etanol i pasze",
-    "Pogoda i eksport"
+    "Wyniki finansowe spółek",
+    "Stopy procentowe i inflacja",
+    "Wiadomości gospodarcze i polityczne"
    ],
-   "uses": [
-    "Pasza dla zwierząt",
-    "Paliwo etanolowe",
-    "Żywność i syropy"
-   ]
-  },
-  "soybeans": {
-   "about": "Soja jest przetwarzana na olej i śrutę. Cena podawana jest za bushel na giełdzie w Chicago.",
-   "drivers": [
-    "Zbiory w USA, Brazylii i Argentynie",
-    "Popyt importowy z Chin",
-    "Polityka biopaliw"
-   ],
-   "uses": [
-    "Olej spożywczy",
-    "Pasza dla zwierząt",
-    "Biodiesel"
-   ]
-  },
-  "rice": {
-   "about": "Ryż niełuskany to podstawowy pokarm dla miliardów ludzi. Cena podawana jest za hundredweight (ok. 45 kg) na giełdzie w Chicago.",
-   "drivers": [
-    "Monsun i warunki zbiorów w Azji",
-    "Przepisy eksportowe Indii, Tajlandii i Wietnamu",
-    "Zapasy i ceny żywności"
-   ],
-   "uses": [
-    "Żywność"
-   ]
-  },
-  "sugar": {
-   "about": "Kontrakty terminowe na cukier surowy odzwierciedlają światową cenę cukru, podawaną w dolarach amerykańskich za funt.",
-   "drivers": [
-    "Zbiory trzciny cukrowej w Brazylii i Indiach",
-    "Popyt na etanol w Brazylii",
-    "Pogoda i waluty"
-   ],
-   "uses": [
-    "Żywność i napoje",
-    "Etanol"
-   ]
-  },
-  "coffee": {
-   "about": "Kontrakty terminowe na kawę arabica odzwierciedlają światową cenę ziaren kawy, podawaną w dolarach amerykańskich za funt.",
-   "drivers": [
-    "Pogoda w Brazylii i Kolumbii",
-    "Zapasy i eksport",
-    "Waluty i popyt"
-   ],
-   "uses": [
-    "Napoje kawowe"
-   ]
-  },
-  "cocoa": {
-   "about": "Kontrakty terminowe na kakao odzwierciedlają cenę ziaren kakaowca, podawaną w dolarach amerykańskich za tonę metryczną.",
-   "drivers": [
-    "Zbiory w Wybrzeżu Kości Słoniowej i Ghanie",
-    "Choroby i pogoda",
-    "Popyt na czekoladę"
-   ],
-   "uses": [
-    "Czekolada i słodycze",
-    "Kosmetyki"
-   ]
-  },
-  "cotton": {
-   "about": "Kontrakty terminowe na bawełnę odzwierciedlają światową cenę surowej bawełny, podawaną w dolarach amerykańskich za funt.",
-   "drivers": [
-    "Pogoda w USA, Indiach i Chinach",
-    "Popyt przemysłu tekstylnego",
-    "Ceny ropy i waluty"
-   ],
-   "uses": [
-    "Odzież i tekstylia"
-   ]
-  },
-  "bitcoin": {
-   "about": "Bitcoin to pierwsza i największa kryptowaluta. Jest przedmiotem handlu na giełdach przez całą dobę, a liczba monet jest ograniczona do 21 milionów.",
-   "drivers": [
-    "Popyt inwestorów i napływy do funduszy ETF",
-    "Stopy procentowe i apetyt na ryzyko",
-    "Regulacje i wiadomości"
-   ]
-  },
-  "ethereum": {
-   "about": "Ethereum to blockchain do inteligentnych kontraktów i aplikacji, a jego moneta, ether, jest drugą co do wielkości kryptowalutą.",
-   "drivers": [
-    "Korzystanie z aplikacji Ethereum",
-    "Aktualizacje sieci i opłaty",
-    "Nastroje na rynku"
-   ]
-  },
-  "bnb": {
-   "about": "BNB to moneta BNB Chain i ekosystemu giełdy Binance.",
-   "drivers": [
-    "Aktywność na giełdzie i opłaty",
-    "Spalanie tokenów",
-    "Regulacje"
-   ]
-  },
-  "xrp": {
-   "about": "XRP to kryptowaluta służąca do szybkich międzynarodowych płatności w sieci XRP Ledger.",
-   "drivers": [
-    "Wiadomości z postępowań sądowych i regulacji",
-    "Partnerstwa z bankami i firmami płatniczymi",
-    "Nastroje na rynku"
-   ]
-  },
-  "solana": {
-   "about": "Solana to szybki blockchain dla aplikacji i płatności, a SOL to jego moneta.",
-   "drivers": [
-    "Aktywność aplikacji i tokenów",
-    "Niezawodność sieci",
-    "Nastroje na rynku"
-   ]
-  },
-  "cardano": {
-   "about": "Cardano to blockchain oparty na dowodzie stawki (proof-of-stake), a ADA to jego moneta.",
-   "drivers": [
-    "Postęp prac rozwojowych",
-    "Staking",
-    "Nastroje na rynku"
-   ]
+   "about": "Nasdaq Composite obejmuje tysiące akcji notowanych na Nasdaq, z dużym udziałem spółek technologicznych."
   },
   "dogecoin": {
-   "about": "Dogecoin powstał jako żart, a dziś jest jedną z najczęściej handlowanych kryptowalut.",
    "drivers": [
     "Uwaga w mediach społecznościowych",
     "Nastroje na rynku",
     "Akceptacja jako środek płatniczy"
-   ]
+   ],
+   "about": "Dogecoin powstał jako żart, a dziś jest jedną z najczęściej handlowanych kryptowalut."
   },
-  "tron": {
-   "about": "TRON to blockchain szeroko używany do przelewów stablecoinów, a TRX to jego moneta.",
+  "gasoline": {
+   "about": "Kontrakty terminowe na benzynę odzwierciedlają hurtowe ceny benzyny w dolarach amerykańskich za galon.",
+   "uses": [
+    "Paliwo do samochodów"
+   ],
    "drivers": [
-    "Aktywność przelewów stablecoinów",
-    "Opłaty sieciowe",
-    "Nastroje na rynku"
+    "Cena ropy naftowej",
+    "Produkcja rafinerii i letni sezon podróży samochodowych",
+    "Zapasy i przepisy"
    ]
   },
-  "polkadot": {
-   "about": "Polkadot łączy wiele blockchainów, a DOT to jego moneta.",
+  "steel": {
+   "uses": [
+    "Budynki i mosty",
+    "Samochody i maszyny"
+   ],
+   "about": "Stal to stop żelaza używany prawie we wszystkich gałęziach przemysłu. Podana cena dotyczy prętów zbrojeniowych w Chinach, przeliczonych na dolary amerykańskie za tonę metryczną.",
    "drivers": [
-    "Rozwój sieci",
-    "Staking",
-    "Nastroje na rynku"
+    "Popyt budowlany",
+    "Koszty rudy żelaza i węgla koksowego",
+    "Rządowe limity produkcji"
    ]
   },
-  "chainlink": {
-   "about": "Chainlink dostarcza blockchainom dane z realnego świata, a LINK to jego moneta.",
+  "copper": {
+   "about": "Miedź to wzorcowy metal przemysłowy. Cena podawana jest za tonę metryczną i śledzona jako wskaźnik kondycji światowej gospodarki.",
+   "uses": [
+    "Okablowanie elektryczne i sieci energetyczne",
+    "Budownictwo i instalacje hydrauliczne",
+    "Samochody elektryczne i odnawialne źródła energii"
+   ],
    "drivers": [
-    "Wykorzystanie przez inne aplikacje",
-    "Partnerstwa",
-    "Nastroje na rynku"
+    "Popyt z budownictwa i przemysłu, zwłaszcza w Chinach",
+    "Podaż z kopalń i zapasy",
+    "Dolar amerykański i polityka handlowa"
    ]
   },
-  "litecoin": {
-   "about": "Litecoin to jedna z najstarszych kryptowalut, stworzona z myślą o szybszych płatnościach niż Bitcoin.",
-   "drivers": [
-    "Cena Bitcoina",
-    "Akceptacja jako środek płatniczy",
-    "Nastroje na rynku"
-   ]
-  },
-  "avalanche": {
-   "about": "Avalanche to szybka platforma blockchain, a AVAX to jej moneta.",
-   "drivers": [
-    "Aktywność aplikacji",
-    "Aktualizacje sieci",
-    "Nastroje na rynku"
-   ]
-  },
-  "sp500": {
-   "about": "S&P 500 obejmuje 500 największych amerykańskich spółek i jest głównym wskaźnikiem amerykańskiego rynku akcji.",
-   "drivers": [
-    "Wyniki finansowe spółek",
-    "Stopy procentowe i inflacja",
-    "Wiadomości gospodarcze i polityczne"
-   ]
-  },
-  "nasdaq": {
-   "about": "Nasdaq Composite obejmuje tysiące akcji notowanych na Nasdaq, z dużym udziałem spółek technologicznych.",
-   "drivers": [
-    "Wyniki finansowe spółek",
-    "Stopy procentowe i inflacja",
-    "Wiadomości gospodarcze i polityczne"
-   ]
-  },
-  "dow-jones": {
-   "about": "Dow Jones Industrial Average obejmuje 30 dużych amerykańskich spółek.",
-   "drivers": [
-    "Wyniki finansowe spółek",
-    "Stopy procentowe i inflacja",
-    "Wiadomości gospodarcze i polityczne"
-   ]
-  },
-  "ftse-100": {
-   "about": "FTSE 100 obejmuje 100 największych spółek notowanych w Londynie.",
+  "tasi": {
+   "about": "Tadawul All Share Index obejmuje wszystkie spółki notowane na giełdzie w Arabii Saudyjskiej.",
    "drivers": [
     "Wyniki finansowe spółek",
     "Stopy procentowe i inflacja",
@@ -971,7 +358,40 @@
    ]
   },
   "dax": {
-   "about": "DAX obejmuje 40 dużych niemieckich spółek notowanych we Frankfurcie.",
+   "drivers": [
+    "Wyniki finansowe spółek",
+    "Stopy procentowe i inflacja",
+    "Wiadomości gospodarcze i polityczne"
+   ],
+   "about": "DAX obejmuje 40 dużych niemieckich spółek notowanych we Frankfurcie."
+  },
+  "wheat": {
+   "uses": [
+    "Chleb, makaron i mąka",
+    "Pasza dla zwierząt"
+   ],
+   "drivers": [
+    "Pogoda w głównych regionach uprawy",
+    "Eksport z Rosji, Ukrainy, USA i UE",
+    "Zapasy, ceny energii i dolar amerykański"
+   ],
+   "about": "Pszenica to jedno z najważniejszych zbóż na świecie. Cena podawana jest za buszel na giełdzie w Chicago."
+  },
+  "gold": {
+   "uses": [
+    "Biżuteria i prezenty",
+    "Sztabki i monety inwestycyjne",
+    "Elektronika i stomatologia"
+   ],
+   "about": "Złoto to najczęściej posiadany metal szlachetny i tradycyjny środek przechowywania wartości. Na świecie cena podawana jest za uncję trojańską, a na wielu lokalnych rynkach za gram lub tolę. Biżuteria sprzedawana jest według próby karatowej od 10K do 24K.",
+   "drivers": [
+    "Stopy procentowe i dolar amerykański",
+    "Inflacja oraz niepewność gospodarcza lub polityczna",
+    "Zakupy banków centralnych i popyt inwestycyjny"
+   ]
+  },
+  "ftse-100": {
+   "about": "FTSE 100 obejmuje 100 największych spółek notowanych w Londynie.",
    "drivers": [
     "Wyniki finansowe spółek",
     "Stopy procentowe i inflacja",
@@ -986,36 +406,126 @@
     "Wiadomości gospodarcze i polityczne"
    ]
   },
-  "nikkei-225": {
-   "about": "Nikkei 225 obejmuje 225 dużych spółek notowanych w Tokio.",
+  "uranium": {
+   "uses": [
+    "Energetyka jądrowa",
+    "Izotopy medyczne"
+   ],
+   "about": "Uran to paliwo elektrowni jądrowych. Cena podawana jest w dolarach amerykańskich za funt U3O8.",
+   "drivers": [
+    "Ponowne uruchamianie elektrowni i nowe reaktory",
+    "Wydobycie, głównie z Kazachstanu i Kanady",
+    "Rządowe zapasy i sankcje"
+   ]
+  },
+  "kospi": {
+   "drivers": [
+    "Wyniki finansowe spółek",
+    "Stopy procentowe i inflacja",
+    "Wiadomości gospodarcze i polityczne"
+   ],
+   "about": "KOSPI obejmuje wszystkie zwykłe akcje notowane na giełdzie koreańskiej."
+  },
+  "egx30": {
+   "about": "EGX 30 obejmuje 30 najbardziej aktywnych spółek na giełdzie w Egipcie.",
    "drivers": [
     "Wyniki finansowe spółek",
     "Stopy procentowe i inflacja",
     "Wiadomości gospodarcze i polityczne"
    ]
   },
-  "hang-seng": {
-   "about": "Indeks Hang Seng obejmuje największe spółki notowane w Hongkongu.",
+  "corn": {
+   "drivers": [
+    "Zbiory w USA i Brazylii",
+    "Popyt na etanol i pasze",
+    "Pogoda i eksport"
+   ],
+   "uses": [
+    "Pasza dla zwierząt",
+    "Paliwo etanolowe",
+    "Żywność i syropy"
+   ],
+   "about": "Kukurydza to ważne zboże paszowe i spożywcze, a także źródło etanolu. Cena podawana jest za buszel na giełdzie w Chicago."
+  },
+  "tsx": {
    "drivers": [
     "Wyniki finansowe spółek",
     "Stopy procentowe i inflacja",
     "Wiadomości gospodarcze i polityczne"
+   ],
+   "about": "S&P/TSX Composite obejmuje najważniejsze spółki notowane na Toronto Stock Exchange."
+  },
+  "rice": {
+   "drivers": [
+    "Monsun i warunki zbiorów w Azji",
+    "Przepisy eksportowe Indii, Tajlandii i Wietnamu",
+    "Zapasy i ceny żywności"
+   ],
+   "uses": [
+    "Żywność"
+   ],
+   "about": "Ryż niełuskany to podstawowy pokarm dla miliardów ludzi. Cena podawana jest za hundredweight (ok. 45 kg) na giełdzie w Chicago."
+  },
+  "coffee": {
+   "uses": [
+    "Napoje kawowe"
+   ],
+   "about": "Kontrakty terminowe na kawę arabica odzwierciedlają światową cenę ziaren kawy, podawaną w dolarach amerykańskich za funt.",
+   "drivers": [
+    "Pogoda w Brazylii i Kolumbii",
+    "Zapasy i eksport",
+    "Waluty i popyt"
    ]
   },
-  "shanghai": {
-   "about": "Shanghai Composite obejmuje wszystkie akcje notowane na giełdzie w Szanghaju.",
+  "cotton": {
+   "about": "Kontrakty terminowe na bawełnę odzwierciedlają światową cenę surowej bawełny, podawaną w dolarach amerykańskich za funt.",
    "drivers": [
-    "Wyniki finansowe spółek",
-    "Stopy procentowe i inflacja",
-    "Wiadomości gospodarcze i polityczne"
+    "Pogoda w USA, Indiach i Chinach",
+    "Popyt przemysłu tekstylnego",
+    "Ceny ropy i waluty"
+   ],
+   "uses": [
+    "Odzież i tekstylia"
+   ]
+  },
+  "tron": {
+   "about": "TRON to blockchain szeroko używany do przelewów stablecoinów, a TRX to jego moneta.",
+   "drivers": [
+    "Aktywność przelewów stablecoinów",
+    "Opłaty sieciowe",
+    "Nastroje na rynku"
+   ]
+  },
+  "ethereum": {
+   "about": "Ethereum to blockchain do inteligentnych kontraktów i aplikacji, a jego moneta, ether, jest drugą co do wielkości kryptowalutą.",
+   "drivers": [
+    "Korzystanie z aplikacji Ethereum",
+    "Aktualizacje sieci i opłaty",
+    "Nastroje na rynku"
+   ]
+  },
+  "chainlink": {
+   "about": "Chainlink dostarcza blockchainom dane z realnego świata, a LINK to jego moneta.",
+   "drivers": [
+    "Wykorzystanie przez inne aplikacje",
+    "Partnerstwa",
+    "Nastroje na rynku"
    ]
   },
   "nifty-50": {
-   "about": "Nifty 50 obejmuje 50 dużych spółek notowanych na National Stock Exchange of India.",
    "drivers": [
     "Wyniki finansowe spółek",
     "Stopy procentowe i inflacja",
     "Wiadomości gospodarcze i polityczne"
+   ],
+   "about": "Nifty 50 obejmuje 50 dużych spółek notowanych na National Stock Exchange of India."
+  },
+  "xrp": {
+   "about": "XRP to kryptowaluta służąca do szybkich międzynarodowych płatności w sieci XRP Ledger.",
+   "drivers": [
+    "Wiadomości z postępowań sądowych i regulacji",
+    "Partnerstwa z bankami i firmami płatniczymi",
+    "Nastroje na rynku"
    ]
   },
   "sensex": {
@@ -1026,69 +536,559 @@
     "Wiadomości gospodarcze i polityczne"
    ]
   },
-  "egx30": {
-   "about": "EGX 30 obejmuje 30 najbardziej aktywnych spółek na giełdzie w Egipcie.",
+  "nickel": {
+   "about": "Nikiel to metal używany do produkcji stali nierdzewnej i baterii. Cena podawana jest za tonę metryczną na London Metal Exchange.",
    "drivers": [
-    "Wyniki finansowe spółek",
-    "Stopy procentowe i inflacja",
-    "Wiadomości gospodarcze i polityczne"
+    "Popyt na stal nierdzewną",
+    "Popyt na baterie do samochodów elektrycznych",
+    "Podaż z Indonezji i Filipin"
+   ],
+   "uses": [
+    "Stal nierdzewna",
+    "Baterie",
+    "Stopy metali"
    ]
   },
-  "tasi": {
-   "about": "Tadawul All Share Index obejmuje wszystkie spółki notowane na giełdzie w Arabii Saudyjskiej.",
+  "silver": {
    "drivers": [
-    "Wyniki finansowe spółek",
-    "Stopy procentowe i inflacja",
-    "Wiadomości gospodarcze i polityczne"
+    "Popyt przemysłowy ze strony paneli słonecznych i elektroniki",
+    "Cena złota i dolar amerykański",
+    "Popyt inwestycyjny na sztabki i monety"
+   ],
+   "uses": [
+    "Biżuteria i srebra stołowe",
+    "Panele słoneczne i elektronika",
+    "Sztabki i monety inwestycyjne"
+   ],
+   "about": "Srebro jest zarówno metalem szlachetnym, jak i przemysłowym. Cena podawana jest za uncję trojańską, a srebro sprzedaje się jako sztabki, monety i biżuterię o próbach takich jak 999, 925 i 800."
+  },
+  "polkadot": {
+   "drivers": [
+    "Rozwój sieci",
+    "Staking",
+    "Nastroje na rynku"
+   ],
+   "about": "Polkadot łączy wiele blockchainów, a DOT to jego moneta."
+  },
+  "bnb": {
+   "drivers": [
+    "Aktywność na giełdzie i opłaty",
+    "Spalanie tokenów",
+    "Regulacje"
+   ],
+   "about": "BNB to moneta BNB Chain i ekosystemu giełdy Binance."
+  },
+  "litecoin": {
+   "about": "Litecoin to jedna z najstarszych kryptowalut, stworzona z myślą o szybszych płatnościach niż Bitcoin.",
+   "drivers": [
+    "Cena Bitcoina",
+    "Akceptacja jako środek płatniczy",
+    "Nastroje na rynku"
    ]
   },
-  "bist-100": {
-   "about": "BIST 100 obejmuje 100 największych spółek na giełdzie Borsa Istanbul.",
+  "dow-jones": {
    "drivers": [
     "Wyniki finansowe spółek",
     "Stopy procentowe i inflacja",
     "Wiadomości gospodarcze i polityczne"
-   ]
+   ],
+   "about": "Dow Jones Industrial Average obejmuje 30 dużych amerykańskich spółek."
   },
   "bovespa": {
-   "about": "Bovespa obejmuje najważniejsze spółki na brazylijskiej giełdzie B3.",
+   "drivers": [
+    "Wyniki finansowe spółek",
+    "Stopy procentowe i inflacja",
+    "Wiadomości gospodarcze i polityczne"
+   ],
+   "about": "Bovespa obejmuje najważniejsze spółki na brazylijskiej giełdzie B3."
+  },
+  "nikkei-225": {
+   "about": "Nikkei 225 obejmuje 225 dużych spółek notowanych w Tokio.",
    "drivers": [
     "Wyniki finansowe spółek",
     "Stopy procentowe i inflacja",
     "Wiadomości gospodarcze i polityczne"
    ]
   },
-  "asx-200": {
-   "about": "ASX 200 obejmuje 200 największych spółek na giełdzie australijskiej.",
+  "avalanche": {
+   "about": "Avalanche to szybka platforma blockchain, a AVAX to jej moneta.",
    "drivers": [
-    "Wyniki finansowe spółek",
-    "Stopy procentowe i inflacja",
-    "Wiadomości gospodarcze i polityczne"
-   ]
-  },
-  "tsx": {
-   "about": "S&P/TSX Composite obejmuje najważniejsze spółki notowane na Toronto Stock Exchange.",
-   "drivers": [
-    "Wyniki finansowe spółek",
-    "Stopy procentowe i inflacja",
-    "Wiadomości gospodarcze i polityczne"
-   ]
-  },
-  "kospi": {
-   "about": "KOSPI obejmuje wszystkie zwykłe akcje notowane na giełdzie koreańskiej.",
-   "drivers": [
-    "Wyniki finansowe spółek",
-    "Stopy procentowe i inflacja",
-    "Wiadomości gospodarcze i polityczne"
-   ]
-  },
-  "euro-stoxx-50": {
-   "about": "Euro Stoxx 50 obejmuje 50 dużych spółek ze strefy euro.",
-   "drivers": [
-    "Wyniki finansowe spółek",
-    "Stopy procentowe i inflacja",
-    "Wiadomości gospodarcze i polityczne"
+    "Aktywność aplikacji",
+    "Aktualizacje sieci",
+    "Nastroje na rynku"
    ]
   }
+ },
+ "ui": {
+  "coin_fine": "Próba",
+  "nav_compare": "Porównaj",
+  "bar_sell": "Sprzedaj dealerowi",
+  "nav_calc": "Kalkulatory",
+  "delayed": "Opóźnione",
+  "dv_notfound": "Nie znaleziono. Sprawdź ID i kod.",
+  "dv_baseurl": "Adres URL bazy",
+  "q2": "Dlaczego cena lokalna różni się od światowej?",
+  "desc": "Aktualna cena {a} w {country} w {cur}: za gram, uncję i kilogram, wykres cen oraz cena światowa i lokalna. Aktualizacja co kilka minut.",
+  "dv_faq2_a": "Kontrakty terminowe, akcje i indeksy odświeżane są mniej więcej co 15 minut, główne kryptowaluty niemal w czasie rzeczywistym, a niektóre metale przemysłowe co kilka godzin. Żaden plan nie oferuje danych tick po ticku. Każda odpowiedź zawiera czas aktualizacji.",
+  "fc_bank": "Bank",
+  "u_kilo": "kilogram",
+  "bigmac_h": "Cena Big Maca",
+  "price": "Cena",
+  "theme": "Motyw",
+  "nav_rates": "Waluty",
+  "dv_cat_agri": "Rolnictwo (pszenica, kawa, cukier...)",
+  "roi_profit": "Zysk lub strata",
+  "u_rate": "Kurs",
+  "footer_note": "Ceny są orientacyjne i mogą być opóźnione. To nie jest porada inwestycyjna.",
+  "coins_desc": "Wartość zawartości złota popularnych monet i lokalnych jednostek złota w {country}, w {cur}, na podstawie aktualnej ceny złota.",
+  "desc_idx": "Aktualna wartość indeksu {a}, dzienna zmiana i wykres cen. Aktualizacja co kilka minut.",
+  "dv_ep_overview": "Najnowsza cena, zmiana dzienna, wyniki (od 1 tyg. do 5 lat), zakres z 52 tygodni i historyczny, wykres przebiegu z 7 dni dla każdego aktywa w Twoim zakresie",
+  "dv_reqmo": "Zapytania / miesiąc",
+  "rates_sub": "Kursy średnie, aktualizowane co godzinę",
+  "u_cwt": "hundredweight",
+  "fc_h_h22026": "Druga połowa 2026 r.",
+  "dv_approved": "Zatwierdzono. Twój klucz API:",
+  "u_ounce": "uncja",
+  "dv_returns": "Zwraca",
+  "p_1y": "1 rok",
+  "fc_table": "Prognozy banków dotyczące ceny złota",
+  "calc_tools_desc": "Kalkulatory wartości złota, zakat, zysku i jednostek.",
+  "conv_from": "Z",
+  "dev_request": "Uzyskaj darmowy klucz API",
+  "dv_cat_industrial": "Metale przemysłowe (miedź, nikiel, cynk, lit...)",
+  "alert_submit": "Utwórz alert",
+  "u_ton": "tona metryczna",
+  "costs_source": "Źródło: {src}",
+  "coins_title": "Monety i jednostki złota w {country}: wartość zawartości złota",
+  "zakat_silver_g": "Twoje srebro w gramach",
+  "u_point": "punktów",
+  "dv_headers_note": "Nagłówki w każdej odpowiedzi: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Po przekroczeniu limitu otrzymasz HTTP 429. Pamiętaj o buforowaniu odpowiedzi i podaniu źródła (witryny).",
+  "fc_implied": "Implikowana zmiana",
+  "dv_faq6_q": "Czy mogę uzyskać dane historyczne?",
+  "col_7d": "7 dni",
+  "nav_all": "Rynki",
+  "dv_awaiting": "Oczekiwanie na potwierdzenie płatności. Sprawdź ponownie za minutę.",
+  "p_5y": "5 lat",
+  "geo_no": "Nie, dziękuję",
+  "u_lb": "funt",
+  "bigmac_note": "Jeden Big Mac w {country}, prosty sposób na porównanie kosztów życia",
+  "dv_crypto": "Kryptowaluty (USDT, BTC, ETH...)",
+  "title_idx": "Indeks {a} dziś | aktualna wartość i wykres",
+  "fc_h_q42026": "Średnia za IV kwartał 2026 r.",
+  "title": "Cena {a} w {country} dziś | za {u} w {cur}",
+  "calc_unit": "Jednostka",
+  "per": "za {u}",
+  "dv_faq1_q": "Czy API cen jest naprawdę darmowe?",
+  "range52": "Zakres 52-tygodniowy",
+  "calc_page_title": "Kalkulator złota i kalkulator zakatu w: {country}",
+  "dv_cat_stock": "Akcje",
+  "cmp_page_title": "Porównanie cen i stosunków: {country}",
+  "terms": "Regulamin",
+  "search_btn": "Szukaj",
+  "cat_industrial": "Metale przemysłowe",
+  "contact": "Kontakt",
+  "fc_hi52": "Maksimum z 52 tygodni",
+  "dv_spec": "Specyfikacja OpenAPI",
+  "fc_ytd": "Od początku roku",
+  "dv_quick": "Szybki start",
+  "ath": "Najwyższa wartość w naszych danych",
+  "fc_target": "Cel",
+  "atl": "Najniższa wartość w naszych danych",
+  "costs_title": "Koszty życia w {country}: ceny paliw, prądu i Big Mac",
+  "dv_endpoint": "Punkt końcowy",
+  "dv_wrong": "Coś poszło nie tak. Spróbuj ponownie.",
+  "dv_supported": "Obsługiwane aktywa",
+  "dv_everything": "Wszystko",
+  "r1m": "1M",
+  "fc_context": "Złoto w szerszym kontekście",
+  "dv_permin": "Na minutę",
+  "est_note": "To tylko szacunek. Sklepy różnią się podatkami, kosztami wykonania i marżami.",
+  "alert_email": "Twój e-mail",
+  "dv_k_precious": "metale szlachetne",
+  "cat_stock": "Akcje",
+  "dv_k_agri": "rolnictwo",
+  "alert_title": "Ustaw alert cenowy",
+  "unit_label": "Jednostka",
+  "cat_crypto": "Kryptowaluty",
+  "dv_cat_index": "Indeksy giełdowe",
+  "fc_ath": "Historyczne maksimum",
+  "nav_costs": "Koszty",
+  "u_share": "Udział",
+  "history_note": "Historia oparta jest na dziennych kursach zamknięcia.",
+  "search_ph": "Szukaj np. cena {a} w {country}…",
+  "dv_k_forex": "pary walutowe",
+  "fc_published": "Opublikowano",
+  "conv_result": "{amount} {from} = {value} {to}",
+  "alert_err": "Nie udało się zapisać alertu. Sprawdź e-mail i cenę i spróbuj ponownie.",
+  "roi_pct": "Zwrot",
+  "dv_plans_note": "Ceny podane są w USD miesięcznie i mogą ulec zmianie. Darmowe klucze wymagają zatwierdzenia; klucze płatne aktywują się automatycznie po potwierdzeniu płatności. Enterprise lub wyższe limity:",
+  "dv_k_index": "indeksy",
+  "coin_weight": "Masa",
+  "global_vs_local": "Cena światowa a lokalna",
+  "sample_note": "Dane przykładowe",
+  "global_price": "Cena światowa",
+  "est_retail": "Szacowana cena detaliczna wraz z kosztem wykonania",
+  "dv_faq6_a": "Tak, historia dzienna obejmująca do około 5 lat dla większości aktywów za pośrednictwem /v1/chart.",
+  "tail_list_desc": "Aktualne ceny globalnych akcji, kolejnych kryptowalut, par walutowych i dodatkowych surowców, z wykresami i wynikami.",
+  "source_note": "Źródło: {s}. Ceny mają charakter orientacyjny i mogą być opóźnione.",
+  "dv_scope_starter": "Metale szlachetne, kryptowaluty, energia i waluty",
+  "dv_plan_label": "Plan",
+  "units_to": "Na",
+  "dev_email": "Twój e-mail",
+  "bars_note": "Typowe ceny dealerskie oparte na cenie światowej i zwykłej premii. Rzeczywiste ceny różnią się w zależności od sklepu i dnia.",
+  "conv_title": "Kalkulator walutowy",
+  "bars_title": "{a}: sztabki i monety, cena kupna i sprzedaży w {cur}",
+  "u_mmbtu": "MMBtu",
+  "dv_check": "Sprawdź status",
+  "a1": "Cena {a} w {country} wynosi dziś {p} {cur} za {u}. To globalna cena spot przeliczona według najnowszego kursu wymiany i aktualizowana co kilka minut.",
+  "list_desc": "Aktualne ceny złota, srebra, platyny, miedzi, ropy, gazu, pszenicy, kawy, indeksów giełdowych, Bitcoina i innych w {cur}.",
+  "dv_received": "Zgłoszenie otrzymane.",
+  "contact_send": "Wyślij",
+  "fc_source": "Źródło",
+  "r1d": "1D",
+  "karat": "Próba",
+  "dv_req_free": "Poproś o darmowy klucz",
+  "col_24h": "24 h",
+  "dev_endpoints": "Endpointy",
+  "u_m3": "metr sześcienny",
+  "dev_usage": "Wyślij klucz w nagłówku x-api-key.",
+  "cat_precious": "Metale szlachetne",
+  "cmp_a": "Pierwsze aktywo",
+  "dev_purpose": "Co zamierzasz zbudować?",
+  "coin_value": "Wartość złota",
+  "dv_scope_local": "Wszystkie aktywa + ceny lokalne według kraju",
+  "retail_basis": "Na podstawie {n} lokalnych źródeł, sprawdzono {d}.",
+  "cmp_now": "Teraz",
+  "roi_now": "Aktualna cena",
+  "dv_status": "Status: {status}",
+  "currencies_title": "Cena {a} w innych walutach",
+  "lpg": "LPG (autogaz)",
+  "dv_cat_crypto": "Kryptowaluty",
+  "contact_ok": "Dziękujemy. Twoja wiadomość została wysłana.",
+  "contact_err": "Nie udało się wysłać wiadomości. Spróbuj ponownie później.",
+  "fc_note": "Prognoza to szacunek jej autora oparty na podanych przez niego założeniach, a nie obietnica. Banki w ciągu roku korygują te cele, a korekty są częścią obrazu sytuacji.",
+  "dv_intro": "Wykorzystaj nasze ceny w swojej aplikacji, arkuszu kalkulacyjnym, bocie lub witrynie internetowej. JSON przez HTTPS, 5 lat historii dziennej, 166 walut. Poproś o darmowy klucz poniżej; plany płatne podnoszą limity, a Pro, Business i Local odblokowują wszystkie kategorie — w tym ceny przemysłowe, rolne, akcji i indeksów, których większość API w ogóle nie sprzedaje.",
+  "about_commodity": "{a} to surowiec będący przedmiotem obrotu. Jego cena zależy od podaży, popytu, pogody, walut i wiadomości. Strona pokazuje ostatnią cenę, zmianę w różnych okresach oraz cenę w innych walutach.",
+  "dv_syms_label": "Lub konkretne aktywa (symbole oddzielone przecinkami, np. GOLD, SILVER, BTC)",
+  "dv_your_request": "Twoje zgłoszenie",
+  "dv_card": "Karta / PayPal (na całym świecie)",
+  "calc_weight": "Waga",
+  "p_90d": "3 miesiące",
+  "zakat_below": "Poniżej nisabu: od tej kwoty nie jest należny zakat.",
+  "cat_agri": "Rolnictwo",
+  "dv_status_code": "Kod statusu",
+  "u_coin": "moneta",
+  "roi_title": "Kalkulator zysku",
+  "about_title": "O {a}",
+  "dv_free_word": "Darmowy",
+  "fc_lo52": "Minimum z 52 tygodni",
+  "zakat_note": "Zakat należy się od majątku powyżej nisabu, przechowywanego przez jeden rok księżycowy. To tylko wskazówka, w swojej sprawie zapytaj uczonego.",
+  "rall": "Wszystko",
+  "country": "Kraj",
+  "fc_horizon": "Horyzont",
+  "cat_construction": "Materiały budowlane",
+  "fc_faq2_q": "Czy prognozy banków dotyczące złota się sprawdzają?",
+  "dv_maxage": "Maksymalny wiek danych",
+  "tail_desc": "Aktualna cena {a} z wykresem i wynikami za 1 tydzień, 1 miesiąc, 1 rok i więcej. Aktualizowana co kilka minut.",
+  "rates_page_title": "Kursy walut i kalkulator walutowy w: {country}",
+  "alerts_cta": "Utwórz alert",
+  "about_forex": "{a} pokazuje, ile jednostek drugiej waluty kupuje jedna jednostka pierwszej waluty. Kursy zmieniają się wraz ze stopami procentowymi, inflacją, handlem i wiadomościami gospodarczymi obu krajów.",
+  "fuel_h": "Ceny paliw",
+  "dv_scope_all": "Wszystkie aktywa",
+  "dv_price": "Cena",
+  "about_crypto": "{a} to kryptowaluta. Jej cena wynika z handlu na giełdach przez całą dobę i może szybko się zmieniać. Strona pokazuje aktualną cenę, zmianę w różnych okresach oraz cenę w innych walutach.",
+  "cmp_ratio": "Stosunek (pierwsze podzielone przez drugie)",
+  "p_7d": "1 tydzień",
+  "dev_err": "Nie udało się utworzyć klucza. Sprawdź e-mail i spróbuj ponownie.",
+  "nav_coins": "Monety i jednostki",
+  "bar_buy": "Kup u dealera",
+  "costs_note": "Te dane zmieniają się powoli, są aktualizowane co kilka miesięcy i pokazywane tylko tam, gdzie istnieje opublikowane źródło.",
+  "diesel": "Olej napędowy",
+  "costs_asof": "Dane z dnia {date}",
+  "coin_pure": "Czyste złoto",
+  "units_from": "Z",
+  "fc_faq1_a": "Nie ma jednej prognozy. Banki śledzone powyżej publikują cele od {low} do {high} dolarów amerykańskich za uncję trojańską na koniec 2026 roku, każdy przy innych założeniach dotyczących zakupów banków centralnych, stóp procentowych i dolara.",
+  "dv_k_energy": "energia",
+  "zakat_title": "Zakat od złota i srebra",
+  "dv_contact_us": "skontaktuj się z nami",
+  "u_barrel": "baryłka",
+  "conv_amount": "Kwota",
+  "calc_karat": "Próba",
+  "dv_plan": "Plan",
+  "about_stock": "Akcje {a} są notowane w {c}. Strona pokazuje ostatnią opóźnioną cenę, zmianę dzisiaj i w dłuższych okresach oraz tę samą cenę przeliczoną na inne waluty.",
+  "dv_k_industrial": "metale przemysłowe",
+  "cat_forex": "Pary walutowe",
+  "dv_getkey": "Uzyskaj klucz",
+  "dv_email": "E-mail",
+  "bar_size": "Waga",
+  "fc_faq1_q": "Jaka jest prognoza ceny złota na 2026 rok?",
+  "p_30d": "1 miesiąc",
+  "units_value": "Wartość",
+  "dv_faq3_a": "{n} aktywów: {list}, a także kursy wymiany dla 166 walut.",
+  "alert_ok": "Alert zapisany. Wyślemy Ci jednego e-maila, gdy cena osiągnie Twój cel.",
+  "dv_req_id": "ID zgłoszenia",
+  "alert_above": "Wzrośnie powyżej",
+  "col_ounce": "Za uncję",
+  "dv_free_approval": "(darmowy, wymaga zatwierdzenia)",
+  "tail_list_title": "Akcje, krypto, pary walutowe i więcej surowców",
+  "per_litre": "za litr",
+  "dv_faq4_a": "Wybierz plan i potrzebne Ci kategorie, zapłać kartą (na całym świecie) lub kryptowalutą, a Twój klucz zostanie aktywowany automatycznie po potwierdzeniu płatności.",
+  "dev_title": "Darmowe API cen",
+  "r1w": "1T",
+  "fc_current": "Cena złota dziś",
+  "a2": "Sklepy doliczają do globalnej ceny spot koszt wykonania, podatki, cła importowe i marżę dealera, dlatego cena detaliczna w {country} jest zwykle wyższa.",
+  "privacy": "Polityka prywatności",
+  "alert_below": "Spadnie poniżej",
+  "used_note": "Używana biżuteria jest zwykle skupowana poniżej ceny nowej. To typowe szacunki.",
+  "contact_name": "Twoje imię",
+  "dv_plans": "Plany",
+  "tail_title": "Cena {a} dzisiaj | wartość na żywo i wykres",
+  "fc_title": "Prognoza ceny złota",
+  "dv_faq2_q": "Jak aktualne są dane?",
+  "used_col": "Skup za gram",
+  "dev_key": "Twój klucz API (zapisz go teraz, jest wyświetlany tylko raz)",
+  "dv_faq4_q": "Jak działają plany płatne?",
+  "r5y": "5L",
+  "dv_ep_rates": "Kursy 166 walut względem USD, aktualizowane co godzinę",
+  "fc_h_end2027": "Koniec 2027 r.",
+  "local_estimate": "Szacunek lokalny",
+  "r1y": "1R",
+  "costs_desc": "Najnowsze ceny paliw na stacjach, taryfa za prąd dla gospodarstw domowych i cena Big Maca w {country}, w {cur}, ze źródłami.",
+  "cmp_title": "Porównaj dwa aktywa",
+  "p_ytd": "Od początku roku",
+  "units_title": "Konwerter jednostek",
+  "alert_privacy": "Twojego adresu e-mail używamy wyłącznie do wysłania tego alertu.",
+  "dv_ep_chart": "Historia dzienna (wartość, otwarcie, maksimum, minimum)",
+  "geo_ask": "Pokazać ceny dla {country} w {cur}?",
+  "uses_title": "Do czego jest używane",
+  "fc_desc": "Co główne banki prognozują dla ceny złota: każdy opublikowany cel wraz ze źródłem i datą, implikowana zmiana względem dzisiejszej ceny oraz 52-tygodniowy przedział cen złota.",
+  "petrol95": "Benzyna (95 oktanów)",
+  "dv_k_crypto": "kryptowaluty",
+  "zakat_gold_g": "Twoje złoto w gramach (ekwiwalent 24K)",
+  "cmp_b": "Drugie aktywo",
+  "updated": "Zaktualizowano {t}",
+  "q1": "Jaka jest dziś cena {a} w {country}?",
+  "calc_note": "Oparte na cenie światowej. Sklepy płacą za używane złoto zwykle mniej.",
+  "dv_faq3_q": "Które aktywa są objęte?",
+  "dv_assets_col": "Aktywa",
+  "coins_note": "Wyłącznie zawartość złota, według bieżącej ceny spot. Ceny dealerów zawierają marże, koszty wykonania i podatki, dlatego są wyższe.",
+  "zakat_nisab_silver": "Nisab srebra (595 gramów)",
+  "dv_cat_precious": "Metale szlachetne (złoto, srebro, platyna, pallad)",
+  "elec_h": "Prąd dla gospodarstw domowych",
+  "dv_cat_energy": "Energia (ropa naftowa, gaz, paliwa)",
+  "alert_target": "Cena docelowa ({cur})",
+  "developers": "API dla programistów",
+  "contact_msg": "Wiadomość",
+  "bar_prem": "Premia ponad cenę spot",
+  "dev_desc": "Wykorzystaj nasze ceny we własnej aplikacji lub na stronie. Darmowe klucze są ograniczone do 1000 zapytań dziennie. Prosimy o podanie strony jako źródła.",
+  "roi_buy": "Cena zakupu",
+  "cookies": "Polityka cookies",
+  "u_gram": "gram",
+  "rates_desc": "Aktualne kursy głównych walut świata w stosunku do {cur} oraz kalkulator walutowy.",
+  "list_title": "Ceny metali, energii, surowców i kryptowalut w: {country}",
+  "dv_title": "Darmowe API cen złota, metali, kryptowalut, surowców, akcji i walut",
+  "alerts_title": "Alerty cenowe",
+  "u_gallon": "galon",
+  "u_mbf": "1000 board feet",
+  "markets_title": "Metale, energia, rolnictwo i kryptowaluty",
+  "dev_get": "Pobierz klucz",
+  "contact_email": "Twój e-mail",
+  "zakat_nisab_gold": "Nisab złota (85 gramów)",
+  "disclaimer": "Zastrzeżenie",
+  "faq_title": "Najczęściej zadawane pytania",
+  "u_sheet": "arkusz",
+  "geo_yes": "Tak, zmień",
+  "rates_title": "Kursy walut w stosunku do {cur}",
+  "dv_faq_title": "Często zadawane pytania",
+  "about": "O nas",
+  "elec_note": "Średnia cena za kWh dla gospodarstw domowych, z wszystkimi podatkami",
+  "alerts_desc": "Otrzymaj powiadomienie, gdy cena osiągnie Twój cel, na telefon lub e-mail.",
+  "contact_title": "Napisz do nas",
+  "today": "dziś",
+  "purity": "Czystość",
+  "fc_drivers": "Na czym opierają się prognozy",
+  "dv_cat_forex": "Pary walutowe",
+  "cmp_desc": "Porównaj dowolne dwa aktywa: stosunek między nimi w czasie, na przykład stosunek złota do srebra.",
+  "dv_faq1_a": "Tak. Plan Free obejmuje każde aktywo, które śledzimy — w tym niszowe surowce, których większość API cen w ogóle nie oferuje — ze 150 zapytaniami miesięcznie. Darmowe klucze zatwierdzane są ręcznie, zwykle w ciągu jednego dnia, a prosimy o podanie źródła (witryny).",
+  "u_tola": "tola",
+  "a3": "Aktualne ceny rynkowe odświeżane są co kilka minut. Ceny bez aktualnego źródła danych są aktualizowane ręcznie i pokazują czas ostatniej aktualizacji.",
+  "perf_title": "Wyniki",
+  "markets_sub": "Aktualne ceny w {cur}",
+  "fc_h_end2026": "Koniec 2026 r.",
+  "karat_title": "{a} według próby",
+  "used_title": "Używane i złom {a}: cena skupu za gram w {cur}",
+  "roi_amount": "Ilość",
+  "calc_value": "Szacowana wartość",
+  "calc_title": "Kalkulator wartości złota",
+  "calc_page_desc": "Oblicz wartość swojego złota według wagi i próby w {cur} oraz sprawdź zakat od złota i srebra według dzisiejszych cen.",
+  "dv_need": "Czego potrzebujesz?",
+  "q3": "Jak często aktualizowana jest cena?",
+  "language": "Język",
+  "dv_continue": "Przejdź do płatności",
+  "about_index": "{a} mierzy wyniki koszyka akcji. Wartość podawana jest w punktach indeksu i zmienia się wraz z cenami akcji spółek wchodzących w jego skład.",
+  "dv_purpose": "Co zamierzasz zbudować? (opcjonalnie)",
+  "dv_faq5_q": "Czy mogę uzyskać lokalne ceny sklepowe zamiast tylko cen światowych?",
+  "drivers_title": "Co wpływa na cenę",
+  "dv_paywith": "Zapłać za pomocą",
+  "col_gram": "Za gram",
+  "since": "Historia od {d}",
+  "dv_faq5_a": "Tak — plan Local dodaje dane detaliczne dla poszczególnych krajów za pośrednictwem /v1/local: podatki od złota i srebra, cła importowe, koszty wytworzenia oraz premie za sztabki, każde z oficjalnym źródłem i datą weryfikacji, dla wybranych przez Ciebie krajów. Większości tych krajów nie sprzedaje żadne inne API.",
+  "cat_energy": "Energia",
+  "dv_k_stock": "akcje",
+  "dv_desc": "Darmowe i płatne API JSON z cenami na żywo oraz historią z 5 lat dla złota, srebra, metali przemysłowych, ropy naftowej, upraw, 39 kryptowalut, akcji, indeksów i 166 walut. Poproś o darmowy klucz w minutę.",
+  "nav_dev": "Dla programistów",
+  "cat_index": "Indeksy giełdowe",
+  "u_bushel": "buszel",
+  "fc_faq2_a": "Często nie do końca. W 2025 roku opublikowane cele banków plasowały się poniżej poziomu, na którym złoto faktycznie zakończyło rok. Traktuj każdy cel jako scenariusz jednego banku i obserwuj, jak jest korygowany.",
+  "dv_rejected": "Odrzucono. {note}",
+  "dv_ep_symbols": "Każdy symbol i informacja, czy Twój klucz go obejmuje",
+  "related_title": "Popularne wyszukiwania",
+  "conv_to": "Na",
+  "dv_pending": "Oczekuje na zatwierdzenie. Zapisz ID zgłoszenia {id} oraz kod statusu {token}, aby sprawdzić później.",
+  "dv_ep_usage": "Twój plan, zakres i dzisiejsze wykorzystanie",
+  "zakat_due": "Należny zakat (2,5%)",
+  "per_kwh": "za kWh"
+ },
+ "assets": {
+  "milk": "Mleko (klasa III)",
+  "silver": "Srebro",
+  "bnb": "BNB",
+  "plywood": "Sklejka",
+  "rapeseed-oil": "Olej rzepakowy",
+  "litecoin": "Litecoin",
+  "gold": "Złoto",
+  "bitcoin": "Bitcoin",
+  "polkadot": "Polkadot",
+  "sawnwood": "Tarcica (Malezja)",
+  "lead": "Ołów",
+  "xrp": "XRP",
+  "nickel": "Nikiel",
+  "tin": "Cyna",
+  "solana": "Solana",
+  "iron-ore": "Ruda żelaza",
+  "tsx": "S&P/TSX Composite",
+  "coffee": "Kawa",
+  "dogecoin": "Dogecoin",
+  "egx30": "EGX 30",
+  "kospi": "KOSPI",
+  "lithium": "Lit",
+  "sugar": "Cukier",
+  "cotton": "Bawełna",
+  "potash": "Potaż (chlorek potasu)",
+  "uranium": "Uran",
+  "orange": "Pomarańcze",
+  "sunflower-oil": "Olej słonecznikowy",
+  "chicken": "Kurczak",
+  "tea": "Herbata",
+  "cobalt": "Kobalt",
+  "palm-oil": "Olej palmowy",
+  "rubber": "Kauczuk naturalny",
+  "gasoline": "Benzyna",
+  "euro-stoxx-50": "Euro Stoxx 50",
+  "sensex": "Sensex",
+  "soybean-meal": "Śruta sojowa",
+  "orange-juice": "Sok pomarańczowy",
+  "feeder-cattle": "Młode bydło tuczne",
+  "dax": "DAX",
+  "phosphate-rock": "Fosforyt",
+  "nasdaq": "Nasdaq Composite",
+  "zinc": "Cynk",
+  "beef": "Wołowina",
+  "cocoa": "Kakao",
+  "soybeans": "Soja",
+  "cardano": "Cardano",
+  "corn": "Kukurydza",
+  "lumber": "Tarcica",
+  "fish-meal": "Mączka rybna",
+  "tasi": "Tadawul All Share (TASI)",
+  "natural-gas": "Gaz ziemny",
+  "brent-oil": "Ropa Brent",
+  "copper": "Miedź",
+  "shanghai": "Shanghai Composite",
+  "asx-200": "ASX 200",
+  "hang-seng": "Hang Seng",
+  "wti-oil": "Ropa WTI",
+  "steel": "Stal",
+  "oats": "Owies",
+  "chainlink": "Chainlink",
+  "palladium": "Pallad",
+  "bovespa": "Bovespa",
+  "coal": "Węgiel (Newcastle)",
+  "heating-oil": "Olej opałowy",
+  "sp500": "S&P 500",
+  "aluminum": "Aluminium",
+  "wheat": "Pszenica",
+  "nikkei-225": "Nikkei 225",
+  "cac-40": "CAC 40",
+  "banana": "Banany",
+  "bist-100": "BIST 100",
+  "nifty-50": "Nifty 50",
+  "live-cattle": "Żywiec wołowy",
+  "dow-jones": "Dow Jones",
+  "tron": "TRON",
+  "urea": "Nawóz mocznikowy",
+  "coconut-oil": "Olej kokosowy",
+  "lean-hogs": "Chuda wieprzowina",
+  "ftse-100": "FTSE 100",
+  "platinum": "Platyna",
+  "soybean-oil": "Olej sojowy",
+  "ethereum": "Ethereum",
+  "dap": "Nawóz DAP",
+  "rice": "Ryż",
+  "avalanche": "Avalanche"
+ },
+ "legal": {
+  "developers": [
+   "Nasze API cen jest bezpłatne dla małych projektów. Utwórz klucz poniżej i wyślij go w nagłówku x-api-key.",
+   "Endpointy: /v1/overview – wszystkie ceny i wyniki, /v1/chart/SYMBOL?days=365 – historia, /v1/rates – kursy walut.",
+   "Darmowe klucze pozwalają na 1000 zapytań dziennie. Odpowiedzi są buforowane przez minutę, dlatego prosimy nie wysyłać zapytań częściej.",
+   "Prosimy o podanie serwisu jako źródła, gdy pokazujesz nasze ceny."
+  ],
+  "cookies": [
+   "Korzystamy wyłącznie z pamięci przeglądarki potrzebnej do zapamiętania języka, kraju i motywu.",
+   "Reklamy, jeśli są włączone, dostarcza Google AdSense, który może ustawiać pliki cookie, aby wyświetlać trafne reklamy. Możesz tym zarządzać w ustawieniach reklam Google.",
+   "Odwiedzający z regionów, w których wymagana jest zgoda, zostaną o nią poproszeni przed użyciem reklamowych plików cookie."
+  ],
+  "privacy": [
+   "Nie wymagamy kont ani danych osobowych. W przeglądarce zapisujemy wyłącznie Twój wybór języka, kraju i motywu.",
+   "Reklamy, jeśli są włączone, wyświetla Google AdSense, który może używać plików cookie, aby pokazywać trafne reklamy. Możesz nimi zarządzać w ustawieniach reklam Google.",
+   "Mogą być zbierane anonimowe, zbiorcze statystyki odwiedzin w celu ulepszania serwisu."
+  ],
+  "disclaimer": [
+   "{site} nie jest biurem maklerskim, bankiem ani doradcą finansowym i nie udziela porad inwestycyjnych.",
+   "Lokalne szacunki detaliczne, premie za sztabki i wartości skupu to szacunki oparte na publicznych źródłach. Sklepy się różnią, dlatego zawsze potwierdź cenę u sprzedawcy.",
+   "Wyniki z przeszłości nie przesądzają o przyszłych wynikach. Inwestowanie w metale, akcje i kryptowaluty wiąże się z ryzykiem, w tym z utratą zainwestowanych pieniędzy."
+  ],
+  "terms": [
+   "Korzystając z {site}, akceptujesz niniejszy regulamin. Serwis jest udostępniany w celach informacyjnych.",
+   "Ceny, wykresy i szacunki mają charakter orientacyjny, mogą być opóźnione lub błędne i nie mogą być jedyną podstawą transakcji ani zakupu.",
+   "Nie wolno kopiować danych na dużą skalę ani ich odsprzedawać. Do zautomatyzowanego dostępu użyj naszego darmowego API i podaj serwis jako źródło.",
+   "Możemy w dowolnym momencie zmienić lub wstrzymać dowolną część usługi i nie odpowiadamy za straty wynikające z jej użycia."
+  ],
+  "contact": [
+   "Pytania, poprawki lub propozycje współpracy: prosimy o kontakt pod adresem podanym na tej stronie po uruchomieniu serwisu.",
+   "Jeśli zauważysz błędną cenę, podaj nam aktywo, kraj i miejsce, w którym widziałeś poprawną wartość."
+  ],
+  "about": [
+   "{site} pokazuje aktualne ceny złota, srebra, innych metali, energii, surowców rolnych, akcji, indeksów, kryptowalut i walut w Twojej walucie, dla wielu krajów i języków.",
+   "Ceny pochodzą z publicznych źródeł danych rynkowych i są aktualizowane co kilka minut. Niektóre ceny są pobierane z publicznych stron lub wprowadzane ręcznie, a ich źródło jest podane.",
+   "Lokalne szacunki detaliczne doliczają typowe podatki, koszty wykonania i marże dealerów do ceny światowej. Podajemy źródła i datę. To szacunki, nie oferty.",
+   "Oferujemy też kalkulatory wartości złota, zakat, zysku i jednostek, przelicznik walut oraz alerty cenowe."
+  ]
+ },
+ "kw": {
+  "chart": "wykres",
+  "rate": "kurs",
+  "calculator": "kalkulator",
+  "bar": "sztabka",
+  "zakat": "zakat",
+  "live": "online",
+  "today": "dziś",
+  "used": "używane",
+  "karat": "próba",
+  "convert": "przelicznik",
+  "ounce": "uncja",
+  "per_gram": "za gram",
+  "price": "cena"
  }
 }
