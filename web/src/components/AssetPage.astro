@@ -29,8 +29,13 @@ const priceNow = fmt(lang, local(c, a, unit));
 const isIdx = a.kind === "index";
 
 const isFx = a.kind === "forex";
-const title = view === "asset" ? (tail ? t(lang, "tail_title", { a: aName }) : isIdx ? t(lang, "title_idx", { a: aName, country: cn }) : t(lang, "title", { a: aName, country: cn, u: uName, cur: country.cur })) : view === "markets" ? t(lang, "list_title", { country: cn }) : view === "rates" ? t(lang, "rates_page_title", { country: cn }) : view === "compare" ? t(lang, "cmp_page_title", { country: cn }) : t(lang, "calc_page_title", { country: cn });
-const description = view === "asset" ? (tail ? t(lang, "tail_desc", { a: aName }) : isIdx ? t(lang, "desc_idx", { a: aName }) : t(lang, "desc", { a: aName, country: cn, cur: country.cur })) : view === "markets" ? t(lang, "list_desc", { country: cn, cur: country.cur }) : view === "rates" ? t(lang, "rates_desc", { cur: country.cur }) : view === "compare" ? t(lang, "cmp_desc") : t(lang, "calc_page_desc", { cur: country.cur });
+let title = view === "asset" ? (tail ? t(lang, "tail_title", { a: aName }) : isIdx ? t(lang, "title_idx", { a: aName, country: cn }) : t(lang, "title", { a: aName, country: cn, u: uName, cur: country.cur })) : view === "markets" ? t(lang, "list_title", { country: cn }) : view === "rates" ? t(lang, "rates_page_title", { country: cn }) : view === "compare" ? t(lang, "cmp_page_title", { country: cn }) : t(lang, "calc_page_title", { country: cn });
+let description = view === "asset" ? (tail ? t(lang, "tail_desc", { a: aName }) : isIdx ? t(lang, "desc_idx", { a: aName }) : t(lang, "desc", { a: aName, country: cn, cur: country.cur })) : view === "markets" ? t(lang, "list_desc", { country: cn, cur: country.cur }) : view === "rates" ? t(lang, "rates_desc", { cur: country.cur }) : view === "compare" ? t(lang, "cmp_desc") : t(lang, "calc_page_desc", { cur: country.cur });
+// Some templates (index pages, compare) carry no {country} placeholder, which
+// made every country's page share one title/description in a language.
+// Guarantee per-country uniqueness without touching 51 dictionaries.
+if (!tail && !title.includes(cn)) title += ` | ${cn}`;
+if (!tail && !description.includes(cn)) description += ` — ${cn}.`;
 const allSlugs = ASSETS.filter((x) => hasPrice(data, x)).map((x) => x.slug);
 const pricedCoreSlugs = CORE.filter((x) => data.items[x.sym]?.price != null).map((x) => x.slug);
 const primary = tail ? true : isPrimary(lang, country);

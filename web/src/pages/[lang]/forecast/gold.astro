@@ -10,6 +10,7 @@ import { SITE_NAME } from "../../../lib/paths";
 import FC from "../../../data/forecasts.json";
 export function getStaticPaths() { return LANG_CODES.map((lang) => ({ params: { lang }, props: { lang } })); }
 const { lang } = Astro.props as { lang: Lang };
+const alternates = [...LANG_CODES.map((l) => ({ hreflang: l, href: `/${l}/forecast/gold/` })), { hreflang: "x-default", href: `/en/forecast/gold/` }];
 const country = COUNTRIES.find((c) => langsFor(c)[0] === lang) ?? COUNTRIES.find((c) => langsFor(c).includes(lang)) ?? COUNTRIES.find((c) => c.code === "US")!;
 const data = await getData();
 const gold = data.items?.GOLD;
@@ -33,7 +34,7 @@ const jsonld = [
   { "@context": "https://schema.org", "@type": "Dataset", name: t(lang, "fc_table"), description: t(lang, "fc_note"), dateModified: FC.checkedAt, creator: { "@type": "Organization", name: SITE_NAME } },
 ];
 ---
-<Base lang={lang} country={country} slug="" path={`/${lang}/forecast/gold/`} title={`${t(lang, "fc_title")} | ${SITE_NAME}`} description={t(lang, "fc_desc")} jsonld={jsonld}>
+<Base lang={lang} country={country} slug="" path={`/${lang}/forecast/gold/`} alternates={alternates} title={`${t(lang, "fc_title")} | ${SITE_NAME}`} description={t(lang, "fc_desc")} jsonld={jsonld}>
   <main class="m">
     <section class="card prose"><h1>{t(lang, "fc_title")}</h1><p>{t(lang, "fc_desc")}</p></section>
 
