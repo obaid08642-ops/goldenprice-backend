@@ -10,6 +10,10 @@ const map = COUNTRIES.map((c) => ({ code: c.code, langs: langsFor(c) }));
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>{SITE_NAME} – Gold, silver, metals, crypto and currency prices worldwide</title>
   <meta name="description" content="Live gold, silver, metals, oil, crypto and currency prices for every country, in your language and currency." />
+  {/* Webmaster verification — Bing/Yandex check the ROOT page, which does not use Base.astro, so the owner's codes must live here too. */}
+  <meta name="google-site-verification" content="DX9CzusdB3z5W-ZqIhYq6GMlzpkJQQD668kngYyVcz0" />
+  <meta name="msvalidate.01" content="AE7F547D2F1B5ADD74B09F3E0B22CEC5" />
+  <meta name="yandex-verification" content="2f01b8649ad51afb" />
   <link rel="canonical" href={`${Astro.site ?? ""}en/us/`} />
   <noscript><meta http-equiv="refresh" content="0;url=/en/us/" /></noscript>
   <script is:inline define:vars={{ map }}>
