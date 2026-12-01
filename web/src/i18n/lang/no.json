@@ -1,342 +1,951 @@
 {
- "ui": {
-  "today": "i dag",
-  "updated": "Oppdatert {t}",
-  "delayed": "Forsinket",
-  "per": "per {u}",
-  "u_gram": "gram",
-  "u_ounce": "unse",
-  "u_kilo": "kilo",
-  "u_tola": "tola",
-  "u_ton": "metrisk tonn",
-  "u_barrel": "fat",
-  "u_mmbtu": "MMBtu",
-  "u_gallon": "gallon",
-  "u_bushel": "bushel",
-  "u_lb": "pund",
-  "u_cwt": "hundredvekt",
-  "u_coin": "mynt",
-  "u_point": "poeng",
-  "global_vs_local": "Global vs. lokal pris",
-  "global_price": "Global pris",
-  "local_estimate": "Lokalt anslag",
-  "est_retail": "Anslått utsalgspris inkl. produksjonstillegg",
-  "est_note": "Kun et anslag. Butikker har ulike avgifter, produksjonstillegg og marginer.",
-  "karat_title": "{a} etter karat",
-  "karat": "Karat",
-  "purity": "Renhet",
-  "price": "Pris",
-  "currencies_title": "{a}-pris i andre valutaer",
-  "col_ounce": "Per unse",
-  "col_gram": "Per gram",
-  "col_24h": "24 t",
-  "col_7d": "7 dager",
-  "markets_title": "Metaller, energi, landbruk og krypto",
-  "markets_sub": "Sanntidspriser i {cur}",
-  "list_title": "Priser på metaller, energi, råvarer og krypto i {country}",
-  "list_desc": "Sanntidspriser på gull, sølv, platina, kobber, olje, gass, hvete, kaffe, aksjeindekser, Bitcoin med mer i {cur}.",
-  "alerts_title": "Prisvarsler",
-  "alerts_desc": "Få beskjed når prisen når målet ditt, på mobilen eller via e-post.",
-  "alerts_cta": "Opprett varsel",
-  "search_ph": "Søk f.eks. {a}-pris i {country}…",
-  "search_btn": "Søk",
-  "r1d": "1D",
-  "r1w": "1U",
-  "r1m": "1M",
-  "r1y": "1Å",
-  "r5y": "5Å",
-  "rall": "Alle",
-  "geo_ask": "Vis priser for {country} i {cur}?",
-  "geo_yes": "Ja, bytt",
-  "geo_no": "Nei takk",
-  "footer_note": "Prisene er veiledende og kan være forsinket. Dette er ikke investeringsråd.",
-  "about": "Om",
-  "privacy": "Personvern",
-  "contact": "Kontakt",
-  "theme": "Tema",
-  "language": "Språk",
-  "country": "Land",
-  "faq_title": "Ofte stilte spørsmål",
-  "q1": "Hva er {a}-prisen i {country} i dag?",
-  "a1": "{a}-prisen i {country} i dag er {p} {cur} per {u}. Det er den globale spotprisen omregnet til siste valutakurs og oppdatert hvert par minutt.",
-  "q2": "Hvorfor er den lokale prisen annerledes enn den globale prisen?",
-  "a2": "Butikker legger til produksjonstillegg, avgifter, importtoll og forhandlermargin på den globale spotprisen, så utsalgsprisen i {country} er vanligvis høyere.",
-  "q3": "Hvor ofte oppdateres prisen?",
-  "a3": "Markedspriser i sanntid oppdateres hvert par minutt. Priser uten sanntidsdata oppdateres manuelt og viser når de sist ble oppdatert.",
-  "title": "{a}-pris i {country} i dag | per {u} i {cur}",
-  "desc": "Sanntids {a}-pris i {country} i {cur}: per gram, unse og kilo, prisgraf og global kontra lokal pris. Oppdateres hvert par minutt.",
-  "title_idx": "{a}-indeks i dag | verdi og graf i sanntid",
-  "desc_idx": "Sanntidsverdi for {a}-indeksen, daglig endring og prisgraf. Oppdateres hvert par minutt.",
-  "history_note": "Historikken bygges opp av daglige sluttkurser.",
-  "unit_label": "Enhet",
-  "sample_note": "Eksempeldata",
-  "nav_all": "Markeder",
-  "nav_rates": "Valutaer",
-  "nav_calc": "Kalkulatorer",
-  "cat_precious": "Edle metaller",
-  "cat_industrial": "Industrimetaller",
-  "cat_energy": "Energi",
-  "cat_agri": "Landbruk",
-  "cat_index": "Aksjeindekser",
-  "cat_crypto": "Krypto",
-  "bars_title": "{a}-barrer og -mynter: kjøps- og salgspris i {cur}",
-  "bar_size": "Størrelse",
-  "bar_buy": "Kjøp fra forhandler",
-  "bar_sell": "Selg tilbake",
-  "bar_prem": "Påslag over spotpris",
-  "bars_note": "Typiske forhandlerpriser basert på globalprisen pluss vanlig påslag. Faktiske priser varierer etter butikk og dag.",
-  "used_title": "Brukt og skrap {a}: tilbakekjøpspris per gram i {cur}",
-  "used_note": "Brukte smykker kjøpes vanligvis tilbake under nypris. Dette er typiske anslag.",
-  "used_col": "Tilbakekjøp per gram",
-  "rates_title": "Valutakurser mot {cur}",
-  "rates_sub": "Midtkurser, oppdateres hver time",
-  "rates_desc": "Sanntidskurser for verdens viktigste valutaer mot {cur}, pluss en valutaomregner.",
-  "rates_page_title": "Valutakurser og omregner i {country}",
-  "conv_title": "Valutaomregner",
-  "conv_amount": "Beløp",
-  "conv_from": "Fra",
-  "conv_to": "Til",
-  "conv_result": "{amount} {from} = {value} {to}",
-  "calc_page_title": "Gullkalkulator og zakatkalkulator i {country}",
-  "calc_page_desc": "Beregn verdien av gullet ditt etter vekt og karat i {cur}, og sjekk zakat på gull og sølv med dagens priser.",
-  "calc_title": "Gullverdikalkulator",
-  "calc_weight": "Vekt",
-  "calc_unit": "Enhet",
-  "calc_karat": "Karat",
-  "calc_value": "Anslått verdi",
-  "calc_note": "Basert på globalprisen. Butikker betaler mindre enn dette for brukt gull.",
-  "zakat_title": "Zakat på gull og sølv",
-  "zakat_nisab_gold": "Gull-nisab (85 gram)",
-  "zakat_nisab_silver": "Sølv-nisab (595 gram)",
-  "zakat_gold_g": "Ditt gull, i gram (24K-ekvivalent)",
-  "zakat_silver_g": "Ditt sølv, i gram",
-  "zakat_due": "Zakat som skal betales (2,5 %)",
-  "zakat_note": "Zakat betales av formue som har vært holdt i ett måneår over nisab. Dette er en veiledning, spør en lærd om din egen sak.",
-  "zakat_below": "Under nisab: ingen zakat skal betales av dette beløpet.",
-  "related_title": "Populære søk",
-  "retail_basis": "Basert på {n} lokale kilder, kontrollert {d}.",
-  "u_share": "aksje",
-  "u_rate": "kurs",
-  "u_mbf": "1 000 board feet",
-  "cat_stock": "Aksjer",
-  "cat_forex": "Valutapar",
-  "cat_construction": "Byggematerialer",
-  "perf_title": "Avkastning",
-  "p_7d": "1 uke",
-  "p_30d": "1 måned",
-  "p_90d": "3 måneder",
-  "p_ytd": "Hittil i år",
-  "p_1y": "1 år",
-  "p_5y": "5 år",
-  "range52": "52-ukers område",
-  "ath": "Høyeste i våre data",
-  "atl": "Laveste i våre data",
-  "since": "Historikk fra {d}",
-  "about_title": "Om {a}",
-  "drivers_title": "Hva som påvirker prisen",
-  "uses_title": "Bruksområder",
-  "source_note": "Kilde: {s}. Prisene er veiledende og kan være forsinket.",
-  "about_stock": "Aksjene i {a} prises i {c}. Siden viser siste forsinkede kurs, endringen i dag og over lengre perioder, samt samme pris omregnet til andre valutaer.",
-  "about_forex": "{a} viser hvor mye av den andre valutaen én enhet av den første valutaen kjøper. Kursene beveger seg med renter, inflasjon, handel og økonomiske nyheter i begge land.",
-  "about_crypto": "{a} er en kryptovaluta. Prisen settes gjennom handel på børser døgnet rundt og kan endre seg raskt. Siden viser sanntidsprisen, endringen over ulike perioder og prisen i andre valutaer.",
-  "about_commodity": "{a} er en handlet råvare. Prisen følger tilbud, etterspørsel, været, valutaer og nyhetene. Siden viser siste pris, endringen over ulike perioder og prisen i andre valutaer.",
-  "about_index": "{a} måler hvordan en kurv med aksjer utvikler seg. Verdien er i indekspoeng og beveger seg med aksjekursene til selskapene i indeksen.",
-  "tail_list_title": "Aksjer, krypto, valutapar og flere råvarer",
-  "tail_list_desc": "Sanntidspriser på globale aksjer, flere kryptovalutaer, valutapar og ekstra råvarer, med grafer og avkastning.",
-  "tail_title": "{a}-pris i dag | verdi og graf i sanntid",
-  "tail_desc": "Sanntidspris på {a} med graf og avkastning over 1 uke, 1 måned, 1 år og mer. Oppdateres hvert par minutt.",
-  "nav_dev": "Utviklere",
-  "nav_compare": "Sammenlign",
-  "terms": "Vilkår for bruk",
-  "disclaimer": "Ansvarsfraskrivelse",
-  "cookies": "Informasjonskapsler",
-  "developers": "API for utviklere",
-  "alert_title": "Opprett et prisvarsel",
-  "alert_email": "E-postadressen din",
-  "alert_target": "Målpris ({cur})",
-  "alert_above": "Stiger over",
-  "alert_below": "Faller under",
-  "alert_submit": "Opprett varsel",
-  "alert_ok": "Varselet er lagret. Vi sender deg én e-post når prisen krysser målet ditt.",
-  "alert_err": "Kunne ikke lagre varselet. Sjekk e-postadressen og prisen og prøv igjen.",
-  "alert_privacy": "Vi bruker e-postadressen din kun til å sende dette varselet.",
-  "contact_title": "Send oss en melding",
-  "contact_name": "Navnet ditt",
-  "contact_email": "E-postadressen din",
-  "contact_msg": "Melding",
-  "contact_send": "Send",
-  "contact_ok": "Takk. Meldingen din er sendt.",
-  "contact_err": "Kunne ikke sende meldingen. Prøv igjen senere.",
-  "dev_title": "Gratis pris-API",
-  "dev_desc": "Bruk prisene våre i din egen app eller på din egen nettside. Gratis nøkler er begrenset til 1 000 forespørsler per dag. Husk å oppgi kilden.",
-  "dev_endpoints": "Endepunkter",
-  "dev_request": "Få en gratis API-nøkkel",
-  "dev_email": "E-postadressen din",
-  "dev_purpose": "Hva skal du bygge?",
-  "dev_get": "Hent nøkkel",
-  "dev_key": "API-nøkkelen din (lagre den nå, den vises bare én gang)",
-  "dev_err": "Kunne ikke opprette nøkkel. Sjekk e-postadressen og prøv igjen.",
-  "dev_usage": "Send nøkkelen i headeren x-api-key.",
-  "cmp_title": "Sammenlign to verdipapirer",
-  "cmp_a": "Første verdipapir",
-  "cmp_b": "Andre verdipapir",
-  "cmp_ratio": "Forhold (første delt på andre)",
-  "cmp_now": "Nå",
-  "cmp_desc": "Sammenlign to vilkårlige verdipapirer: forholdet mellom dem over tid, for eksempel forholdet mellom gull og sølv.",
-  "cmp_page_title": "Sammenlign priser og forhold i {country}",
-  "roi_title": "Fortjenestekalkulator",
-  "roi_buy": "Kjøpspris",
-  "roi_amount": "Antall",
-  "roi_now": "Nåværende pris",
-  "roi_profit": "Gevinst eller tap",
-  "roi_pct": "Avkastning",
-  "units_title": "Enhetsomregner",
-  "units_value": "Verdi",
-  "units_from": "Fra",
-  "units_to": "Til",
-  "calc_tools_desc": "Kalkulatorer for gullverdi, zakat, fortjeneste og enheter.",
-  "nav_costs": "Kostnader",
-  "costs_title": "Levekostnader i {country}: drivstoff, strøm og Big Mac-priser",
-  "costs_desc": "Siste pumpepriser, husholdningsstrømtariff og Big Mac-pris i {country}, i {cur}, med kilder.",
-  "fuel_h": "Drivstoffpriser",
-  "petrol95": "Bensin (95 oktan)",
-  "diesel": "Diesel",
-  "lpg": "LPG (autogass)",
-  "per_litre": "per liter",
-  "elec_h": "Husholdningsstrøm",
-  "elec_note": "Gjennomsnittlig husholdningspris per kWh inkludert alle avgifter",
-  "per_kwh": "per kWh",
-  "bigmac_h": "Big Mac-pris",
-  "bigmac_note": "En Big Mac i {country}, en enkel måte å sammenligne levekostnader på",
-  "costs_asof": "Data per {date}",
-  "costs_source": "Kilde: {src}",
-  "costs_note": "Disse tallene endrer seg sakte, oppdateres hver par måned og vises bare der det finnes en publisert kilde.",
-  "u_sheet": "ark",
-  "u_m3": "kubikkmeter",
-  "nav_coins": "Mynter og enheter",
-  "coins_title": "Gullmynter og enheter i {country}: verdi av gullinnholdet",
-  "coins_desc": "Verdien av gullinnholdet i populære mynter og lokale gullenheter i {country}, i {cur}, basert på gullprisen i sanntid.",
-  "coin_weight": "Vekt",
-  "coin_fine": "Finhet",
-  "coin_pure": "Rent gull",
-  "coin_value": "Gullverdi",
-  "coins_note": "Kun gullinnholdet, til sanntidsprisen. Forhandlere legger på påslag, produksjonstillegg og avgifter, så prisene deres er høyere."
- },
  "assets": {
-  "gold": "Gull",
-  "silver": "Sølv",
-  "platinum": "Platina",
-  "palladium": "Palladium",
-  "copper": "Kobber",
-  "aluminum": "Aluminium",
-  "nickel": "Nikkel",
-  "zinc": "Sink",
-  "lead": "Bly",
-  "tin": "Tinn",
-  "cobalt": "Kobolt",
-  "lithium": "Litium",
-  "uranium": "Uran",
-  "iron-ore": "Jernmalm",
   "steel": "Stål",
-  "wti-oil": "WTI råolje",
-  "brent-oil": "Brent råolje",
-  "natural-gas": "Naturgass",
-  "gasoline": "Bensin",
-  "heating-oil": "Fyringsolje",
-  "wheat": "Hvete",
-  "corn": "Mais",
-  "soybeans": "Soyabønner",
-  "rice": "Ris",
-  "sugar": "Sukker",
-  "coffee": "Kaffe",
-  "cocoa": "Kakao",
-  "cotton": "Bomull",
-  "bitcoin": "Bitcoin",
-  "ethereum": "Ethereum",
-  "bnb": "BNB",
-  "xrp": "XRP",
-  "solana": "Solana",
-  "cardano": "Cardano",
-  "dogecoin": "Dogecoin",
-  "tron": "TRON",
-  "polkadot": "Polkadot",
-  "chainlink": "Chainlink",
-  "litecoin": "Litecoin",
-  "avalanche": "Avalanche",
-  "sp500": "S&P 500",
-  "nasdaq": "Nasdaq Composite",
-  "dow-jones": "Dow Jones",
-  "ftse-100": "FTSE 100",
-  "dax": "DAX",
   "cac-40": "CAC 40",
-  "nikkei-225": "Nikkei 225",
-  "hang-seng": "Hang Seng",
-  "shanghai": "Shanghai Composite",
-  "nifty-50": "Nifty 50",
-  "sensex": "Sensex",
-  "egx30": "EGX 30",
-  "tasi": "Tadawul All Share (TASI)",
-  "bist-100": "BIST 100",
-  "bovespa": "Bovespa",
-  "asx-200": "ASX 200",
-  "tsx": "S&P/TSX Composite",
-  "kospi": "KOSPI",
-  "euro-stoxx-50": "Euro Stoxx 50",
-  "soybean-oil": "Soyaolje",
-  "soybean-meal": "Soyamel",
-  "oats": "Havre",
-  "orange-juice": "Appelsinjuice",
-  "live-cattle": "Levende storfe",
-  "feeder-cattle": "Slaktedyr",
-  "lean-hogs": "Slaktegris",
-  "milk": "Melk (klasse III)",
-  "lumber": "Tømmer",
-  "coal": "Kull (Newcastle)",
-  "tea": "Te",
   "palm-oil": "Palmeolje",
-  "coconut-oil": "Kokosolje",
-  "sunflower-oil": "Solsikkeolje",
-  "rapeseed-oil": "Rapsolje",
-  "rubber": "Naturgummi",
-  "urea": "Urea-gjødsel",
+  "soybean-meal": "Soyamel",
+  "soybeans": "Soyabønner",
+  "sensex": "Sensex",
+  "solana": "Solana",
   "dap": "DAP-gjødsel",
-  "potash": "Kalium (kaliumklorid)",
-  "phosphate-rock": "Fosfatstein",
+  "tron": "TRON",
+  "soybean-oil": "Soyaolje",
+  "nickel": "Nikkel",
+  "lithium": "Litium",
+  "orange-juice": "Appelsinjuice",
+  "bitcoin": "Bitcoin",
   "beef": "Storfekjøtt",
   "chicken": "Kylling",
-  "banana": "Bananer",
+  "dow-jones": "Dow Jones",
+  "iron-ore": "Jernmalm",
+  "egx30": "EGX 30",
+  "brent-oil": "Brent råolje",
+  "copper": "Kobber",
+  "urea": "Urea-gjødsel",
+  "tasi": "Tadawul All Share (TASI)",
+  "ftse-100": "FTSE 100",
+  "aluminum": "Aluminium",
+  "cardano": "Cardano",
+  "bnb": "BNB",
+  "phosphate-rock": "Fosfatstein",
+  "wheat": "Hvete",
+  "wti-oil": "WTI råolje",
+  "hang-seng": "Hang Seng",
   "orange": "Appelsiner",
-  "fish-meal": "Fiskemel",
+  "live-cattle": "Levende storfe",
+  "oats": "Havre",
+  "cotton": "Bomull",
+  "gold": "Gull",
+  "asx-200": "ASX 200",
+  "banana": "Bananer",
+  "nasdaq": "Nasdaq Composite",
+  "platinum": "Platina",
+  "nifty-50": "Nifty 50",
+  "bovespa": "Bovespa",
+  "lead": "Bly",
+  "lumber": "Tømmer",
+  "polkadot": "Polkadot",
+  "dax": "DAX",
+  "zinc": "Sink",
+  "dogecoin": "Dogecoin",
   "plywood": "Kryssfiner",
-  "sawnwood": "Sagtømmer (Malaysia)"
+  "kospi": "KOSPI",
+  "chainlink": "Chainlink",
+  "avalanche": "Avalanche",
+  "litecoin": "Litecoin",
+  "rice": "Ris",
+  "rubber": "Naturgummi",
+  "uranium": "Uran",
+  "coffee": "Kaffe",
+  "cobalt": "Kobolt",
+  "palladium": "Palladium",
+  "heating-oil": "Fyringsolje",
+  "euro-stoxx-50": "Euro Stoxx 50",
+  "silver": "Sølv",
+  "fish-meal": "Fiskemel",
+  "cocoa": "Kakao",
+  "tea": "Te",
+  "sugar": "Sukker",
+  "ethereum": "Ethereum",
+  "potash": "Kalium (kaliumklorid)",
+  "natural-gas": "Naturgass",
+  "tsx": "S&P/TSX Composite",
+  "sawnwood": "Skurlast (Malaysia)",
+  "gasoline": "Bensin",
+  "tin": "Tinn",
+  "sunflower-oil": "Solsikkeolje",
+  "coconut-oil": "Kokosolje",
+  "corn": "Mais",
+  "milk": "Melk (klasse III)",
+  "shanghai": "Shanghai Composite",
+  "bist-100": "BIST 100",
+  "feeder-cattle": "Fôringsfe",
+  "coal": "Kull (Newcastle)",
+  "lean-hogs": "Slaktegris",
+  "xrp": "XRP",
+  "nikkei-225": "Nikkei 225",
+  "rapeseed-oil": "Rapsolje",
+  "sp500": "S&P 500"
+ },
+ "ui": {
+  "a3": "Markedspriser i sanntid oppdateres hvert par minutt. Priser uten sanntidsdata oppdateres manuelt og viser når de sist ble oppdatert.",
+  "conv_title": "Valutaomregner",
+  "zakat_title": "Zakat på gull og sølv",
+  "used_title": "Brukt og skrap {a}: tilbakekjøpspris per gram i {cur}",
+  "p_1y": "1 år",
+  "used_col": "Tilbakekjøp per gram",
+  "rates_sub": "Midtkurser, oppdateres hver time",
+  "rall": "Alle",
+  "dev_email": "E-postadressen din",
+  "costs_source": "Kilde: {src}",
+  "conv_to": "Til",
+  "theme": "Tema",
+  "conv_amount": "Beløp",
+  "contact_name": "Navnet ditt",
+  "dev_usage": "Send nøkkelen i headeren x-api-key.",
+  "related_title": "Populære søk",
+  "u_coin": "mynt",
+  "dev_get": "Hent nøkkel",
+  "dev_desc": "Bruk prisene våre i din egen app eller på din egen nettside. Gratis nøkler er begrenset til 1 000 forespørsler per dag. Husk å oppgi kilden.",
+  "contact_title": "Send oss en melding",
+  "u_ounce": "unse",
+  "nav_all": "Markeder",
+  "contact_msg": "Melding",
+  "cat_index": "Aksjeindekser",
+  "search_btn": "Søk",
+  "ath": "Høyeste i våre data",
+  "coin_weight": "Vekt",
+  "language": "Språk",
+  "zakat_below": "Under nisab: ingen zakat skal betales av dette beløpet.",
+  "u_bushel": "bushel",
+  "roi_amount": "Antall",
+  "karat": "Karat",
+  "list_desc": "Sanntidspriser på gull, sølv, platina, kobber, olje, gass, hvete, kaffe, aksjeindekser, Bitcoin med mer i {cur}.",
+  "r1d": "1D",
+  "coins_desc": "Verdien av gullinnholdet i populære mynter og lokale gullenheter i {country}, i {cur}, basert på gullprisen i sanntid.",
+  "calc_karat": "Karat",
+  "cat_agri": "Landbruk",
+  "u_m3": "kubikkmeter",
+  "updated": "Oppdatert {t}",
+  "r1m": "1M",
+  "bar_prem": "Påslag over spotpris",
+  "about_crypto": "{a} er en kryptovaluta. Prisen settes gjennom handel på børser døgnet rundt og kan endre seg raskt. Siden viser sanntidsprisen, endringen over ulike perioder og prisen i andre valutaer.",
+  "about_forex": "{a} viser hvor mye av den andre valutaen én enhet av den første valutaen kjøper. Kursene beveger seg med renter, inflasjon, handel og økonomiske nyheter i begge land.",
+  "est_retail": "Anslått utsalgspris inkl. produksjonstillegg",
+  "contact_email": "E-postadressen din",
+  "cat_precious": "Edle metaller",
+  "alert_title": "Opprett et prisvarsel",
+  "conv_result": "{amount} {from} = {value} {to}",
+  "roi_buy": "Kjøpspris",
+  "cmp_ratio": "Forhold (første delt på andre)",
+  "roi_profit": "Gevinst eller tap",
+  "coins_title": "Gullmynter og enheter i {country}: verdi av gullinnholdet",
+  "costs_asof": "Data per {date}",
+  "faq_title": "Ofte stilte spørsmål",
+  "q3": "Hvor ofte oppdateres prisen?",
+  "desc": "Sanntids {a}-pris i {country} i {cur}: per gram, unse og kilo, prisgraf og global kontra lokal pris. Oppdateres hvert par minutt.",
+  "title_idx": "{a}-indeks i dag | verdi og graf i sanntid",
+  "purity": "Renhet",
+  "calc_unit": "Enhet",
+  "conv_from": "Fra",
+  "elec_h": "Husholdningsstrøm",
+  "costs_desc": "Siste pumpepriser, husholdningsstrømtariff og Big Mac-pris i {country}, i {cur}, med kilder.",
+  "petrol95": "Bensin (95 oktan)",
+  "sample_note": "Eksempeldata",
+  "q1": "Hva er {a}-prisen i {country} i dag?",
+  "cat_energy": "Energi",
+  "cmp_now": "Nå",
+  "dev_key": "API-nøkkelen din (lagre den nå, den vises bare én gang)",
+  "bigmac_note": "En Big Mac i {country}, en enkel måte å sammenligne levekostnader på",
+  "cmp_b": "Andre eiendel",
+  "p_7d": "1 uke",
+  "cat_industrial": "Industrimetaller",
+  "disclaimer": "Ansvarsfraskrivelse",
+  "calc_page_desc": "Beregn verdien av gullet ditt etter vekt og karat i {cur}, og sjekk zakat på gull og sølv med dagens priser.",
+  "uses_title": "Bruksområder",
+  "about_index": "{a} måler hvordan en kurv med aksjer utvikler seg. Verdien er i indekspoeng og beveger seg med aksjekursene til selskapene i indeksen.",
+  "alerts_desc": "Få beskjed når prisen når målet ditt, på mobilen eller via e-post.",
+  "alert_err": "Kunne ikke lagre varselet. Sjekk e-postadressen og prisen og prøv igjen.",
+  "delayed": "Forsinket",
+  "cookies": "Informasjonskapsler",
+  "alert_above": "Stiger over",
+  "alert_email": "E-postadressen din",
+  "coin_pure": "Rent gull",
+  "col_24h": "24 t",
+  "zakat_due": "Zakat som skal betales (2,5 %)",
+  "a1": "{a}-prisen i {country} i dag er {p} {cur} per {u}. Det er den globale spotprisen omregnet til siste valutakurs og oppdatert hvert par minutt.",
+  "u_lb": "pund",
+  "global_price": "Global pris",
+  "country": "Land",
+  "cat_crypto": "Krypto",
+  "u_point": "poeng",
+  "contact_ok": "Takk. Meldingen din er sendt.",
+  "costs_title": "Levekostnader i {country}: drivstoff, strøm og Big Mac-priser",
+  "nav_compare": "Sammenlign",
+  "tail_title": "{a}-pris i dag | verdi og graf i sanntid",
+  "alert_target": "Målpris ({cur})",
+  "calc_value": "Anslått verdi",
+  "title": "{a}-pris i {country} i dag | per {u} i {cur}",
+  "cmp_desc": "Sammenlign to vilkårlige verdipapirer: forholdet mellom dem over tid, for eksempel forholdet mellom gull og sølv.",
+  "costs_note": "Disse tallene endrer seg sakte, oppdateres hver par måned og vises bare der det finnes en publisert kilde.",
+  "p_30d": "1 måned",
+  "privacy": "Personvern",
+  "u_sheet": "plate",
+  "u_gram": "gram",
+  "u_kilo": "kilo",
+  "col_ounce": "Per unse",
+  "zakat_gold_g": "Ditt gull, i gram (24K-ekvivalent)",
+  "currencies_title": "{a}-pris i andre valutaer",
+  "developers": "API for utviklere",
+  "diesel": "Diesel",
+  "dev_endpoints": "Endepunkter",
+  "bar_buy": "Kjøp fra forhandler",
+  "about_title": "Om {a}",
+  "atl": "Laveste i våre data",
+  "alerts_title": "Prisvarsler",
+  "perf_title": "Avkastning",
+  "r1w": "1U",
+  "bigmac_h": "Big Mac-pris",
+  "u_barrel": "fat",
+  "desc_idx": "Sanntidsverdi for {a}-indeksen, daglig endring og prisgraf. Oppdateres hvert par minutt.",
+  "cmp_title": "Sammenlign to eiendeler",
+  "u_tola": "tola",
+  "roi_now": "Nåværende pris",
+  "search_ph": "Søk f.eks. {a}-pris i {country}…",
+  "units_value": "Verdi",
+  "elec_note": "Gjennomsnittlig husholdningspris per kWh inkludert alle avgifter",
+  "u_mmbtu": "MMBtu",
+  "price": "Pris",
+  "since": "Historikk fra {d}",
+  "used_note": "Brukte smykker kjøpes vanligvis tilbake under nypris. Dette er typiske anslag.",
+  "unit_label": "Enhet",
+  "zakat_silver_g": "Ditt sølv, i gram",
+  "contact": "Kontakt",
+  "units_to": "Til",
+  "per": "per {u}",
+  "calc_title": "Gullverdikalkulator",
+  "p_ytd": "Hittil i år",
+  "about_commodity": "{a} er en handlet råvare. Prisen følger tilbud, etterspørsel, været, valutaer og nyhetene. Siden viser siste pris, endringen over ulike perioder og prisen i andre valutaer.",
+  "col_7d": "7 dager",
+  "source_note": "Kilde: {s}. Prisene er veiledende og kan være forsinket.",
+  "terms": "Vilkår for bruk",
+  "units_title": "Enhetsomregner",
+  "nav_rates": "Valutaer",
+  "dev_err": "Kunne ikke opprette nøkkel. Sjekk e-postadressen og prøv igjen.",
+  "about": "Om",
+  "cat_construction": "Byggematerialer",
+  "contact_send": "Send",
+  "col_gram": "Per gram",
+  "alert_ok": "Varselet er lagret. Vi sender deg én e-post når prisen krysser målet ditt.",
+  "zakat_nisab_gold": "Gull-nisab (85 gram)",
+  "rates_desc": "Sanntidskurser for verdens viktigste valutaer mot {cur}, pluss en valutaomregner.",
+  "global_vs_local": "Global vs. lokal pris",
+  "a2": "Butikker legger til produksjonstillegg, avgifter, importtoll og forhandlermargin på den globale spotprisen, så utsalgsprisen i {country} er vanligvis høyere.",
+  "per_kwh": "per kWh",
+  "alert_submit": "Opprett varsel",
+  "nav_coins": "Mynter og enheter",
+  "rates_title": "Valutakurser mot {cur}",
+  "roi_title": "Fortjenestekalkulator",
+  "bar_sell": "Selg tilbake",
+  "geo_ask": "Vis priser for {country} i {cur}?",
+  "u_share": "aksje",
+  "markets_title": "Metaller, energi, landbruk og krypto",
+  "range52": "52-ukers område",
+  "cat_forex": "Valutapar",
+  "r1y": "1Å",
+  "dev_request": "Få en gratis API-nøkkel",
+  "lpg": "LPG (autogass)",
+  "rates_page_title": "Valutakurser og omregner i {country}",
+  "cmp_page_title": "Sammenlign priser og forhold i {country}",
+  "p_5y": "5 år",
+  "alerts_cta": "Opprett varsel",
+  "footer_note": "Prisene er veiledende og kan være forsinket. Dette er ikke investeringsråd.",
+  "fuel_h": "Drivstoffpriser",
+  "drivers_title": "Hva som påvirker prisen",
+  "bar_size": "Størrelse",
+  "history_note": "Historikken bygges opp av daglige sluttkurser.",
+  "zakat_note": "Zakat betales av formue som har vært holdt i ett måneår over nisab. Dette er en veiledning, spør en lærd om din egen sak.",
+  "u_mbf": "1 000 board feet",
+  "u_rate": "kurs",
+  "coin_fine": "Finhet",
+  "calc_note": "Basert på globalprisen. Butikker betaler mindre enn dette for brukt gull.",
+  "zakat_nisab_silver": "Sølv-nisab (595 gram)",
+  "p_90d": "3 måneder",
+  "units_from": "Fra",
+  "nav_dev": "Utviklere",
+  "dev_title": "Gratis pris-API",
+  "calc_page_title": "Gullkalkulator og zakatkalkulator i {country}",
+  "calc_weight": "Vekt",
+  "roi_pct": "Avkastning",
+  "geo_no": "Nei takk",
+  "u_ton": "metrisk tonn",
+  "local_estimate": "Lokalt anslag",
+  "geo_yes": "Ja, bytt",
+  "r5y": "5Å",
+  "u_cwt": "hundredvekt",
+  "coins_note": "Kun gullinnholdet, til sanntidsprisen. Forhandlere legger på påslag, produksjonstillegg og avgifter, så prisene deres er høyere.",
+  "bars_title": "{a}-barrer og -mynter: kjøps- og salgspris i {cur}",
+  "u_gallon": "gallon",
+  "q2": "Hvorfor er den lokale prisen annerledes enn den globale prisen?",
+  "cmp_a": "Første eiendel",
+  "est_note": "Kun et anslag. Butikker har ulike avgifter, produksjonstillegg og marginer.",
+  "dev_purpose": "Hva skal du bygge?",
+  "markets_sub": "Sanntidspriser i {cur}",
+  "list_title": "Priser på metaller, energi, råvarer og krypto i {country}",
+  "alert_below": "Faller under",
+  "karat_title": "{a} etter karat",
+  "nav_costs": "Kostnader",
+  "tail_list_title": "Aksjer, krypto, valutapar og flere råvarer",
+  "calc_tools_desc": "Kalkulatorer for gullverdi, zakat, fortjeneste og enheter.",
+  "bars_note": "Typiske forhandlerpriser basert på globalprisen pluss vanlig påslag. Faktiske priser varierer etter butikk og dag.",
+  "tail_list_desc": "Sanntidspriser på globale aksjer, flere kryptovalutaer, valutapar og ekstra råvarer, med grafer og avkastning.",
+  "per_litre": "per liter",
+  "retail_basis": "Basert på {n} lokale kilder, kontrollert {d}.",
+  "contact_err": "Kunne ikke sende meldingen. Prøv igjen senere.",
+  "coin_value": "Gullverdi",
+  "alert_privacy": "Vi bruker e-postadressen din kun til å sende dette varselet.",
+  "nav_calc": "Kalkulatorer",
+  "about_stock": "Aksjene i {a} prises i {c}. Siden viser siste forsinkede kurs, endringen i dag og over lengre perioder, samt samme pris omregnet til andre valutaer.",
+  "tail_desc": "Sanntidspris på {a} med graf og avkastning over 1 uke, 1 måned, 1 år og mer. Oppdateres hvert par minutt.",
+  "today": "i dag",
+  "cat_stock": "Aksjer"
+ },
+ "content": {
+  "cobalt": {
+   "drivers": [
+    "Etterspørsel etter elbiler og batterier",
+    "Gruveproduksjon og eksportregler i Kongo",
+    "Endringer i batterikjemi"
+   ],
+   "about": "Kobolt er et batterimetall som hovedsakelig utvinnes i Den demokratiske republikken Kongo. Prisen oppgis per metrisk tonn.",
+   "uses": [
+    "Batterier",
+    "Superlegeringer",
+    "Magneter"
+   ]
+  },
+  "cac-40": {
+   "drivers": [
+    "Selskapenes resultater",
+    "Renter og inflasjon",
+    "Økonomiske og politiske nyheter"
+   ],
+   "about": "CAC 40 følger 40 store selskaper notert i Paris."
+  },
+  "heating-oil": {
+   "about": "Fyringsoljekontrakter følger grossistprisen på diesel og fyringsolje, i amerikanske dollar per gallon.",
+   "uses": [
+    "Oppvarming i hjemmet",
+    "Dieselbrensel"
+   ],
+   "drivers": [
+    "Prisen på råolje",
+    "Vinterværet",
+    "Etterspørsel etter diesel fra lastebiler og industri"
+   ]
+  },
+  "gold": {
+   "drivers": [
+    "Renter og den amerikanske dollaren",
+    "Inflasjon og økonomisk eller politisk usikkerhet",
+    "Kjøp fra sentralbanker og investeringsetterspørsel"
+   ],
+   "about": "Gull er det mest utbredte edle metallet og en tradisjonell verdibevarer. Prisen oppgis per troy-unse globalt og per gram eller tola i mange lokale markeder, med smykker solgt etter karat fra 10K til 24K.",
+   "uses": [
+    "Smykker og gaver",
+    "Investeringsbarrer og -mynter",
+    "Elektronikk og tannhelse"
+   ]
+  },
+  "rice": {
+   "about": "Råris er et grunnlag i kostholdet for milliarder av mennesker. Prisen oppgis per hundredvekt på børsen i Chicago.",
+   "drivers": [
+    "Monsun- og innhøstingsforhold i Asia",
+    "Eksportregler i India, Thailand og Vietnam",
+    "Lagre og matvarepriser"
+   ],
+   "uses": [
+    "Mat"
+   ]
+  },
+  "copper": {
+   "about": "Kobber er referansemetallet for industrien. Prisen oppgis per metrisk tonn og følges som et tegn på global økonomisk helse.",
+   "uses": [
+    "Elektriske ledninger og strømnett",
+    "Bygg og rørleggerarbeid",
+    "Elbiler og fornybar energi"
+   ],
+   "drivers": [
+    "Etterspørsel fra bygg og produksjon, særlig i Kina",
+    "Gruveproduksjon og lagerbeholdninger",
+    "Den amerikanske dollaren og handelspolitikk"
+   ]
+  },
+  "coffee": {
+   "drivers": [
+    "Vær i Brasil og Colombia",
+    "Lagre og eksport",
+    "Valutaer og etterspørsel"
+   ],
+   "uses": [
+    "Kaffedrikker"
+   ],
+   "about": "Arabicakaffekontrakter følger verdensprisen på kaffebønner, oppgitt i amerikanske dollar per pund."
+  },
+  "ethereum": {
+   "drivers": [
+    "Bruk av Ethereum-applikasjoner",
+    "Nettverksoppgraderinger og gebyrer",
+    "Markedsstemning"
+   ],
+   "about": "Ethereum er en blokkjede for smarte kontrakter og applikasjoner, og myntet, ether, er den nest største kryptovalutaen."
+  },
+  "litecoin": {
+   "about": "Litecoin er en av de eldste kryptovalutaene, laget for raskere betalinger enn Bitcoin.",
+   "drivers": [
+    "Bitcoin-prisen",
+    "Bruk ved betaling",
+    "Markedsstemning"
+   ]
+  },
+  "asx-200": {
+   "about": "ASX 200 følger de 200 største selskapene på den australske børsen.",
+   "drivers": [
+    "Selskapenes resultater",
+    "Renter og inflasjon",
+    "Økonomiske og politiske nyheter"
+   ]
+  },
+  "avalanche": {
+   "about": "Avalanche er en rask blokkjedeplattform, og AVAX er myntet.",
+   "drivers": [
+    "Aktivitet i applikasjoner",
+    "Nettverksoppgraderinger",
+    "Markedsstemning"
+   ]
+  },
+  "lumber": {
+   "uses": [
+    "Tømmer til bjelkelag",
+    "Møbler og emballasje"
+   ],
+   "drivers": [
+    "Igangsatte boliger og boliglån",
+    "Sagbruksproduksjon og skogbranner",
+    "Handelstoll mellom USA og Canada"
+   ],
+   "about": "Tømmerkontrakter følger prisen på bartre som brukes i husbygging, oppgitt per 1 000 board feet."
+  },
+  "palladium": {
+   "uses": [
+    "Katalysatorer",
+    "Elektronikk",
+    "Tannhelse og smykker"
+   ],
+   "drivers": [
+    "Bilproduksjon og utslippsregler",
+    "Gruveproduksjon fra Russland og Sør-Afrika",
+    "Erstatning med platina"
+   ],
+   "about": "Palladium er et sjeldent edelt metall som hovedsakelig brukes i katalysatorer for bensinbiler. Det prises per troy-unse."
+  },
+  "soybeans": {
+   "about": "Soyabønner foredles til olje og mel. Prisen oppgis per bushel på børsen i Chicago.",
+   "drivers": [
+    "Avlinger i USA, Brasil og Argentina",
+    "Importetterspørsel fra Kina",
+    "Biodrivstoffpolitikk"
+   ],
+   "uses": [
+    "Matolje",
+    "Dyrefôr",
+    "Biodiesel"
+   ]
+  },
+  "tin": {
+   "about": "Tinn er et sjeldent metall som hovedsakelig brukes som loddetinn i elektronikk. Prisen oppgis per metrisk tonn.",
+   "uses": [
+    "Loddetinn for elektronikk",
+    "Matbokser",
+    "Kjemikalier"
+   ],
+   "drivers": [
+    "Etterspørsel fra elektronikk og brikker",
+    "Gruveproduksjon fra Indonesia, Myanmar og Peru",
+    "Lagerbeholdninger og handelsregler"
+   ]
+  },
+  "bitcoin": {
+   "drivers": [
+    "Investoretterspørsel og ETF-strømmer",
+    "Renter og risikovilje",
+    "Regulering og nyheter"
+   ],
+   "about": "Bitcoin er den første og største kryptovalutaen. Den handles døgnet rundt på børser, og tilbudet er begrenset til 21 millioner mynter."
+  },
+  "dow-jones": {
+   "about": "Dow Jones Industrial Average følger 30 store amerikanske selskaper.",
+   "drivers": [
+    "Selskapenes resultater",
+    "Renter og inflasjon",
+    "Økonomiske og politiske nyheter"
+   ]
+  },
+  "euro-stoxx-50": {
+   "drivers": [
+    "Selskapenes resultater",
+    "Renter og inflasjon",
+    "Økonomiske og politiske nyheter"
+   ],
+   "about": "Euro Stoxx 50 følger 50 store selskaper i euroområdet."
+  },
+  "iron-ore": {
+   "uses": [
+    "Stålproduksjon"
+   ],
+   "drivers": [
+    "Stålproduksjon i Kina",
+    "Tilbud fra Australia og Brasil",
+    "Utgifter til bygg og infrastruktur"
+   ],
+   "about": "Jernmalm er hovedråvaren for stål. Prisen gjelder 62 % jerninnhold levert til Kina, per metrisk tonn."
+  },
+  "nasdaq": {
+   "about": "Nasdaq Composite følger tusenvis av aksjer notert på Nasdaq, med stor vekt på teknologiselskaper.",
+   "drivers": [
+    "Selskapenes resultater",
+    "Renter og inflasjon",
+    "Økonomiske og politiske nyheter"
+   ]
+  },
+  "sugar": {
+   "drivers": [
+    "Sukkerrørhøstingen i Brasil og India",
+    "Etterspørsel etter etanol i Brasil",
+    "Vær og valutaer"
+   ],
+   "uses": [
+    "Mat og drikke",
+    "Etanol"
+   ],
+   "about": "Råsukkerkontrakter følger verdensprisen på sukker, oppgitt i amerikanske dollar per pund."
+  },
+  "tsx": {
+   "about": "S&P/TSX Composite følger de viktigste selskapene på Toronto-børsen.",
+   "drivers": [
+    "Selskapenes resultater",
+    "Renter og inflasjon",
+    "Økonomiske og politiske nyheter"
+   ]
+  },
+  "steel-hrc": {
+   "drivers": [
+    "Etterspørsel i USA fra biler og bygg",
+    "Importtoll og konkurranse",
+    "Kostnader for råvarer og energi"
+   ],
+   "uses": [
+    "Biler og hvitevarer",
+    "Rør og bygg"
+   ],
+   "about": "Varmvalset stålrull er et flatt stålprodukt som brukes i produksjon. Prisen gjelder levering til det amerikanske Midtvesten per metrisk tonn."
+  },
+  "ftse-100": {
+   "drivers": [
+    "Selskapenes resultater",
+    "Renter og inflasjon",
+    "Økonomiske og politiske nyheter"
+   ],
+   "about": "FTSE 100 følger de 100 største selskapene notert i London."
+  },
+  "sensex": {
+   "about": "Sensex følger 30 store selskaper på Bombay-børsen.",
+   "drivers": [
+    "Selskapenes resultater",
+    "Renter og inflasjon",
+    "Økonomiske og politiske nyheter"
+   ]
+  },
+  "lead": {
+   "uses": [
+    "Batterier til kjøretøy",
+    "Strålingsskjerming",
+    "Kabler og legeringer"
+   ],
+   "drivers": [
+    "Etterspørsel fra biler og batterier",
+    "Tilbud fra gjenvinning",
+    "Gruveproduksjon og miljøregler"
+   ],
+   "about": "Bly er et tungt metall som hovedsakelig brukes i batterier til kjøretøy. Prisen oppgis per metrisk tonn."
+  },
+  "bnb": {
+   "about": "BNB er myntet i BNB Chain og økosystemet rundt børsen Binance.",
+   "drivers": [
+    "Aktivitet og gebyrer på børsen",
+    "Tokenbrenning",
+    "Regulering"
+   ]
+  },
+  "cardano": {
+   "drivers": [
+    "Utviklingsfremgang",
+    "Staking",
+    "Markedsstemning"
+   ],
+   "about": "Cardano er en blokkjede basert på proof-of-stake, og ADA er myntet."
+  },
+  "silver": {
+   "drivers": [
+    "Industriell etterspørsel fra solcellepaneler og elektronikk",
+    "Gullprisen og den amerikanske dollaren",
+    "Investeringsetterspørsel etter barrer og mynter"
+   ],
+   "about": "Sølv er både et edelt metall og et industrimetall. Det prises per troy-unse og selges som barrer, mynter og smykker i renheter som 999, 925 og 800.",
+   "uses": [
+    "Smykker og sølvtøy",
+    "Solcellepaneler og elektronikk",
+    "Investeringsbarrer og -mynter"
+   ]
+  },
+  "aluminum": {
+   "drivers": [
+    "Energikostnader ved smelting",
+    "Etterspørsel fra biler, emballasje og bygg",
+    "Produksjon i Kina og handelstoll"
+   ],
+   "about": "Aluminium er et lett og mye brukt metall som produseres fra bauksitt med store mengder strøm. Prisen oppgis per metrisk tonn.",
+   "uses": [
+    "Emballasje og bokser",
+    "Biler og fly",
+    "Bygg"
+   ]
+  },
+  "platinum": {
+   "uses": [
+    "Katalysatorer",
+    "Smykker",
+    "Kjemisk industri og hydrogenteknologi"
+   ],
+   "about": "Platina er et sjeldent, tungt edelt metall som i mange perioder er mer verdt per vekt enn gull. Det prises per troy-unse.",
+   "drivers": [
+    "Etterspørsel fra katalysatorer i biler",
+    "Gruveproduksjon, hovedsakelig fra Sør-Afrika og Russland",
+    "Investeringsetterspørsel og gullprisen"
+   ]
+  },
+  "brent-oil": {
+   "drivers": [
+    "Beslutninger om produksjon i OPEC+",
+    "Global etterspørsel, særlig fra Kina og India",
+    "Konflikter og sanksjoner i produserende regioner"
+   ],
+   "about": "Brent er den globale referansen for råolje, oppgitt per fat, og den setter prisen på mesteparten av oljen som handles utenfor USA.",
+   "uses": [
+    "Bensin, diesel og flydrivstoff",
+    "Plast og kjemikalier"
+   ]
+  },
+  "tron": {
+   "about": "TRON er en blokkjede som mye brukes til overføringer av stablecoins, og TRX er myntet.",
+   "drivers": [
+    "Aktivitet med overføring av stablecoins",
+    "Nettverksgebyrer",
+    "Markedsstemning"
+   ]
+  },
+  "hang-seng": {
+   "about": "Hang Seng-indeksen følger de største selskapene notert i Hongkong.",
+   "drivers": [
+    "Selskapenes resultater",
+    "Renter og inflasjon",
+    "Økonomiske og politiske nyheter"
+   ]
+  },
+  "wti-oil": {
+   "uses": [
+    "Bensin, diesel og flydrivstoff",
+    "Plast og kjemikalier"
+   ],
+   "drivers": [
+    "Beslutninger om produksjon i OPEC og USA",
+    "Global økonomisk vekst",
+    "Lagerbeholdninger, geopolitikk og den amerikanske dollaren"
+   ],
+   "about": "WTI er den amerikanske referansen for råolje, oppgitt per fat og levert i Cushing, Oklahoma."
+  },
+  "uranium": {
+   "drivers": [
+    "Gjenoppstart av kraftverk og nye reaktorer",
+    "Gruveproduksjon, hovedsakelig fra Kasakhstan og Canada",
+    "Statlig lagring og sanksjoner"
+   ],
+   "uses": [
+    "Kjernekraft",
+    "Medisinske isotoper"
+   ],
+   "about": "Uran er drivstoffet i kjernekraftverk. Prisen oppgis i amerikanske dollar per pund U3O8."
+  },
+  "cocoa": {
+   "uses": [
+    "Sjokolade og søtsaker",
+    "Kosmetikk"
+   ],
+   "drivers": [
+    "Avlinger i Elfenbenskysten og Ghana",
+    "Sykdom og vær",
+    "Etterspørsel etter sjokolade"
+   ],
+   "about": "Kakaokontrakter følger prisen på kakaobønner, oppgitt i amerikanske dollar per metrisk tonn."
+  },
+  "gasoline": {
+   "uses": [
+    "Drivstoff til biler"
+   ],
+   "drivers": [
+    "Prisen på råolje",
+    "Raffinerines produksjon og kjøresesong",
+    "Lagerbeholdninger og regelverk"
+   ],
+   "about": "Bensinkontrakter følger grossistprisen på bensin, i amerikanske dollar per gallon."
+  },
+  "bist-100": {
+   "about": "BIST 100 følger de 100 største selskapene på Borsa Istanbul.",
+   "drivers": [
+    "Selskapenes resultater",
+    "Renter og inflasjon",
+    "Økonomiske og politiske nyheter"
+   ]
+  },
+  "lithium": {
+   "uses": [
+    "Batterier til elbiler",
+    "Telefoner og bærbare datamaskiner",
+    "Energilagring"
+   ],
+   "about": "Litiumkarbonat er hovedråvaren for oppladbare batterier. Prisen gjelder karbonat i batterikvalitet i Kina, omregnet til amerikanske dollar per metrisk tonn.",
+   "drivers": [
+    "Salg av elbiler",
+    "Ny gruve- og raffineriproduksjon",
+    "Statlig politikk for batterier"
+   ]
+  },
+  "dogecoin": {
+   "about": "Dogecoin startet som en vits-mynt og ble en av de mest handlede kryptovalutaene.",
+   "drivers": [
+    "Oppmerksomhet i sosiale medier",
+    "Markedsstemning",
+    "Bruk ved betaling"
+   ]
+  },
+  "shanghai": {
+   "about": "Shanghai Composite følger alle aksjer notert på børsen i Shanghai.",
+   "drivers": [
+    "Selskapenes resultater",
+    "Renter og inflasjon",
+    "Økonomiske og politiske nyheter"
+   ]
+  },
+  "nickel": {
+   "about": "Nikkel er et metall som brukes til å lage rustfritt stål og batterier. Prisen oppgis per metrisk tonn på London Metal Exchange.",
+   "drivers": [
+    "Etterspørsel etter rustfritt stål",
+    "Etterspørsel etter batterier til elbiler",
+    "Tilbud fra Indonesia og Filippinene"
+   ],
+   "uses": [
+    "Rustfritt stål",
+    "Batterier",
+    "Legeringer"
+   ]
+  },
+  "zinc": {
+   "about": "Sink brukes hovedsakelig til å galvanisere stål mot rust. Prisen oppgis per metrisk tonn.",
+   "uses": [
+    "Galvanisering av stål",
+    "Messing og legeringer",
+    "Batterier"
+   ],
+   "drivers": [
+    "Etterspørsel fra stål og bygg",
+    "Gruveproduksjon og smelteverksproduksjon",
+    "Energipriser i Europa og Kina"
+   ]
+  },
+  "cotton": {
+   "about": "Bomullskontrakter følger verdensprisen på rå bomull, oppgitt i amerikanske dollar per pund.",
+   "drivers": [
+    "Vær i USA, India og Kina",
+    "Etterspørsel fra tekstilindustrien",
+    "Oljepriser og valutaer"
+   ],
+   "uses": [
+    "Klær og tekstiler"
+   ]
+  },
+  "kospi": {
+   "about": "KOSPI følger alle vanlige aksjer på den koreanske børsen.",
+   "drivers": [
+    "Selskapenes resultater",
+    "Renter og inflasjon",
+    "Økonomiske og politiske nyheter"
+   ]
+  },
+  "bovespa": {
+   "about": "Bovespa følger de viktigste selskapene på den brasilianske børsen B3.",
+   "drivers": [
+    "Selskapenes resultater",
+    "Renter og inflasjon",
+    "Økonomiske og politiske nyheter"
+   ]
+  },
+  "corn": {
+   "uses": [
+    "Dyrefôr",
+    "Etanolbrensel",
+    "Mat og sirup"
+   ],
+   "about": "Mais er et viktig kornslag til mat og fôr, og en kilde til etanol. Prisen oppgis per bushel på børsen i Chicago.",
+   "drivers": [
+    "Avlinger i USA og Brasil",
+    "Etterspørsel etter etanol og dyrefôr",
+    "Vær og eksport"
+   ]
+  },
+  "egx30": {
+   "drivers": [
+    "Selskapenes resultater",
+    "Renter og inflasjon",
+    "Økonomiske og politiske nyheter"
+   ],
+   "about": "EGX 30 følger de 30 mest aktive selskapene på den egyptiske børsen."
+  },
+  "natural-gas": {
+   "uses": [
+    "Kraftproduksjon",
+    "Oppvarming og matlaging i hjemmet",
+    "Gjødsel og kjemikalier"
+   ],
+   "drivers": [
+    "Vær og etterspørsel etter oppvarming",
+    "Lagernivåer og produksjon",
+    "Eksport av flytende naturgass"
+   ],
+   "about": "Naturgass oppgis her som den amerikanske Henry Hub-prisen per MMBtu. Den brukes til oppvarming, kraftproduksjon og industri."
+  },
+  "nifty-50": {
+   "about": "Nifty 50 følger 50 store selskaper på India National Stock Exchange.",
+   "drivers": [
+    "Selskapenes resultater",
+    "Renter og inflasjon",
+    "Økonomiske og politiske nyheter"
+   ]
+  },
+  "nikkei-225": {
+   "drivers": [
+    "Selskapenes resultater",
+    "Renter og inflasjon",
+    "Økonomiske og politiske nyheter"
+   ],
+   "about": "Nikkei 225 følger 225 store selskaper notert i Tokyo."
+  },
+  "chainlink": {
+   "drivers": [
+    "Bruk i andre applikasjoner",
+    "Partnerskap",
+    "Markedsstemning"
+   ],
+   "about": "Chainlink leverer data fra den virkelige verden til blokkjeder, og LINK er myntet."
+  },
+  "xrp": {
+   "about": "XRP er en kryptovaluta som brukes til raske internasjonale betalinger på XRP Ledger.",
+   "drivers": [
+    "Rettssaker og regulatoriske nyheter",
+    "Partnerskap med banker og betalingsaktører",
+    "Markedsstemning"
+   ]
+  },
+  "wheat": {
+   "uses": [
+    "Brød, pasta og mel",
+    "Fôr til dyr"
+   ],
+   "about": "Hvete er et av verdens viktigste kornslag. Prisen oppgis per bushel på børsen i Chicago.",
+   "drivers": [
+    "Været i store dyrkingsområder",
+    "Eksport fra Russland, Ukraina, USA og EU",
+    "Lagre, energipriser og den amerikanske dollaren"
+   ]
+  },
+  "tasi": {
+   "about": "Tadawul All Share-indeksen følger alle selskaper notert på den saudiske børsen.",
+   "drivers": [
+    "Selskapenes resultater",
+    "Renter og inflasjon",
+    "Økonomiske og politiske nyheter"
+   ]
+  },
+  "polkadot": {
+   "about": "Polkadot kobler sammen mange blokkjeder, og DOT er myntet.",
+   "drivers": [
+    "Nettverksutvikling",
+    "Staking",
+    "Markedsstemning"
+   ]
+  },
+  "steel": {
+   "about": "Stål er en legering av jern som brukes i nesten alle bransjer. Prisen gjelder armeringsstål i Kina, omregnet til amerikanske dollar per metrisk tonn.",
+   "uses": [
+    "Bygninger og broer",
+    "Biler og maskiner"
+   ],
+   "drivers": [
+    "Etterspørsel fra bygg",
+    "Kostnader for jernmalm og koks",
+    "Statlige begrensninger i produksjonen"
+   ]
+  },
+  "dax": {
+   "about": "DAX følger 40 store tyske selskaper notert i Frankfurt.",
+   "drivers": [
+    "Selskapenes resultater",
+    "Renter og inflasjon",
+    "Økonomiske og politiske nyheter"
+   ]
+  },
+  "sp500": {
+   "drivers": [
+    "Selskapenes resultater",
+    "Renter og inflasjon",
+    "Økonomiske og politiske nyheter"
+   ],
+   "about": "S&P 500 følger 500 av de største amerikanske selskapene og er det viktigste målet for det amerikanske aksjemarkedet."
+  },
+  "solana": {
+   "about": "Solana er en rask blokkjede for applikasjoner og betalinger, og SOL er myntet.",
+   "drivers": [
+    "Aktivitet i applikasjoner og tokens",
+    "Nettverkets pålitelighet",
+    "Markedsstemning"
+   ]
+  }
  },
  "kw": {
-  "price": "pris",
-  "today": "i dag",
-  "live": "sanntid",
   "rate": "kurs",
-  "per_gram": "per gram",
-  "ounce": "unse",
   "bar": "barre",
-  "used": "brukt",
   "karat": "karat",
-  "chart": "graf",
+  "used": "brukt",
+  "zakat": "zakat",
   "convert": "omregner",
+  "live": "sanntid",
   "calculator": "kalkulator",
-  "zakat": "zakat"
+  "per_gram": "per gram",
+  "price": "pris",
+  "chart": "graf",
+  "ounce": "unse",
+  "today": "i dag"
  },
  "legal": {
-  "about": [
-   "{site} følger sanntidspriser for gull, sølv, platina og andre metaller, energi, matråvarer, valutaer, krypto og aksjeindekser, og presenterer dem i hvert lands egen valuta og språk.",
-   "Globale priser oppdateres med noen få minutters mellomrom fra offentlige markedsdatafeeder. Lokale tall — butikk- og forhandlerpriser, premier på barrer og mynter, drivstoff, strøm og levekostnader — samles inn fra offisielle og primære kilder som departementer, tilsynsmyndigheter, skatte- og tollmyndigheter og nasjonale statistikkinstitutter, og hvert tall publiseres med kilde og dato.",
-   "Der en lokal pris ikke kan siteres nøyaktig fra en offisiell kilde, estimerer vi den enten åpent ut fra den globale prisen og de publiserte skattene og avgiftene, og merker den som et estimat, eller vi utelater den helt. Vi finner aldri opp tall.",
-   "Nettstedet er gratis å bruke. Utviklere kan lese de samme prisene gjennom API-et vårt, og prisvarsler og kalkulatorer er tilgjengelige uten konto."
-  ],
-  "privacy": [
-   "Mesteparten av {site} fungerer uten personopplysninger: å se priser, diagrammer og kalkulatorer krever ingen konto, og valgene dine for språk, land og tema lagres bare i din egen nettleser. Vi ber om e-postadressen din bare når du velger å bruke en funksjon som trenger den — prisvarsler, en API-nøkkel eller kontaktskjemaet — og vi bruker den bare til å drive den funksjonen: å sende varslene dine, levere og administrere nøkkelen din, eller svare deg.",
-   "Betalinger behandles av PayPal og NOWPayments; vi ser eller lagrer aldri kort- eller lommebokopplysningene dine, bare abonnementet du kjøpte og betalingstilbyderens referanse. E-poster sendes via Resend, nettstedet driftes på Cloudflare og API-et på Render, og annonser leveres av Google AdSense, som kan bruke informasjonskapsler til å tilpasse annonsering; du kan trekke tilbake samtykket eller administrere annonsetilpasning via samtykkebanneret og Google-annonseinnstillingene dine. Anonym, aggregert statistikk kan samles inn for å forstå hvilke sider som er nyttige.",
-   "Vi selger aldri personopplysninger. Oppføringer om varsler og API-nøkler oppbevares mens varselet eller nøkkelen er aktiv, og slettes når du avslutter, eller på forespørsel via kontaktskjemaet; kontaktmeldinger oppbevares bare så lenge det er nødvendig for å håndtere dem. Du kan når som helst, via kontaktskjemaet, spørre oss hvilke opplysninger vi har om e-postadressen din, og be om å få dem rettet eller slettet."
-  ],
   "contact": [
    "Den raskeste måten å nå oss på er skjemaet på denne siden. Skriv på et hvilket som helst språk; vi leser hver melding og svarer vanligvis innen noen få virkedager.",
    "Hvis du ser en feil pris, fortell oss eiendelen, landet og hvor du så den riktige verdien — rettelser fra lesere sjekkes mot den offisielle kilden og rettes først."
@@ -357,631 +966,22 @@
    "Når annonser er aktivert, kan Google AdSense sette informasjonskapsler for å vise og måle annonsering og, med ditt samtykke, for å tilpasse den. Der samtykke kreves, forblir annonser ikke-tilpassede til du samtykker via samtykkebanneret.",
    "Anonym, aggregert besøksstatistikk, når den samles inn, brukes bare til å forbedre nettstedet. Vi bygger ikke egne annonseprofiler, og vi selger ikke besøksdata."
   ],
+  "privacy": [
+   "Mesteparten av {site} fungerer uten personopplysninger: å se priser, diagrammer og kalkulatorer krever ingen konto, og valgene dine for språk, land og tema lagres bare i din egen nettleser. Vi ber om e-postadressen din bare når du velger å bruke en funksjon som trenger den — prisvarsler, en API-nøkkel eller kontaktskjemaet — og vi bruker den bare til å drive den funksjonen: å sende varslene dine, levere og administrere nøkkelen din, eller svare deg.",
+   "Betalinger behandles av PayPal og NOWPayments; vi ser eller lagrer aldri kort- eller lommebokopplysningene dine, bare abonnementet du kjøpte og betalingstilbyderens referanse. E-poster sendes via Resend, nettstedet driftes på Cloudflare og API-et på Render, og annonser leveres av Google AdSense, som kan bruke informasjonskapsler til å tilpasse annonsering; du kan trekke tilbake samtykket eller administrere annonsetilpasning via samtykkebanneret og Google-annonseinnstillingene dine. Anonym, aggregert statistikk kan samles inn for å forstå hvilke sider som er nyttige.",
+   "Vi selger aldri personopplysninger. Oppføringer om varsler og API-nøkler oppbevares mens varselet eller nøkkelen er aktiv, og slettes når du avslutter, eller på forespørsel via kontaktskjemaet; kontaktmeldinger oppbevares bare så lenge det er nødvendig for å håndtere dem. Du kan når som helst, via kontaktskjemaet, spørre oss hvilke opplysninger vi har om e-postadressen din, og be om å få dem rettet eller slettet."
+  ],
+  "about": [
+   "{site} følger sanntidspriser for gull, sølv, platina og andre metaller, energi, matråvarer, valutaer, krypto og aksjeindekser, og presenterer dem i hvert lands egen valuta og språk.",
+   "Globale priser oppdateres med noen få minutters mellomrom fra offentlige markedsdatafeeder. Lokale tall — butikk- og forhandlerpriser, premier på barrer og mynter, drivstoff, strøm og levekostnader — samles inn fra offisielle og primære kilder som departementer, tilsynsmyndigheter, skatte- og tollmyndigheter og nasjonale statistikkinstitutter, og hvert tall publiseres med kilde og dato.",
+   "Der en lokal pris ikke kan siteres nøyaktig fra en offisiell kilde, estimerer vi den enten åpent ut fra den globale prisen og de publiserte skattene og avgiftene, og merker den som et estimat, eller vi utelater den helt. Vi finner aldri opp tall.",
+   "Nettstedet er gratis å bruke. Utviklere kan lese de samme prisene gjennom API-et vårt, og prisvarsler og kalkulatorer er tilgjengelige uten konto."
+  ],
   "developers": [
    "Pris-API-et vårt er gratis for små prosjekter. Opprett en nøkkel nedenfor og send den i headeren x-api-key.",
    "Endepunkter: /v1/overview for alle priser og avkastning, /v1/chart/SYMBOL?days=365 for historikk, /v1/rates for valutakurser.",
    "Gratis nøkler gir 1 000 forespørsler per dag. Svar lagres i en minutt, så vennligst ikke kall oftere enn det.",
    "Oppgi kilden når du viser prisene våre."
   ]
- },
- "content": {
-  "gold": {
-   "about": "Gull er det mest utbredte edle metallet og en tradisjonell verdibevarer. Prisen oppgis per troy-unse globalt og per gram eller tola i mange lokale markeder, med smykker solgt etter karat fra 10K til 24K.",
-   "drivers": [
-    "Renter og den amerikanske dollaren",
-    "Inflasjon og økonomisk eller politisk usikkerhet",
-    "Kjøp fra sentralbanker og investeringsetterspørsel"
-   ],
-   "uses": [
-    "Smykker og gaver",
-    "Investeringsbarrer og -mynter",
-    "Elektronikk og tannhelse"
-   ]
-  },
-  "silver": {
-   "about": "Sølv er både et edelt metall og et industrimetall. Det prises per troy-unse og selges som barrer, mynter og smykker i renheter som 999, 925 og 800.",
-   "drivers": [
-    "Industriell etterspørsel fra solcellepaneler og elektronikk",
-    "Gullprisen og den amerikanske dollaren",
-    "Investeringsetterspørsel etter barrer og mynter"
-   ],
-   "uses": [
-    "Smykker og sølvtøy",
-    "Solcellepaneler og elektronikk",
-    "Investeringsbarrer og -mynter"
-   ]
-  },
-  "platinum": {
-   "about": "Platina er et sjeldent, tungt edelt metall som i mange perioder er mer verdt per vekt enn gull. Det prises per troy-unse.",
-   "drivers": [
-    "Etterspørsel fra katalysatorer i biler",
-    "Gruveproduksjon, hovedsakelig fra Sør-Afrika og Russland",
-    "Investeringsetterspørsel og gullprisen"
-   ],
-   "uses": [
-    "Katalysatorer",
-    "Smykker",
-    "Kjemisk industri og hydrogenteknologi"
-   ]
-  },
-  "palladium": {
-   "about": "Palladium er et sjeldent edelt metall som hovedsakelig brukes i katalysatorer for bensinbiler. Det prises per troy-unse.",
-   "drivers": [
-    "Bilproduksjon og utslippsregler",
-    "Gruveproduksjon fra Russland og Sør-Afrika",
-    "Erstatning med platina"
-   ],
-   "uses": [
-    "Katalysatorer",
-    "Elektronikk",
-    "Tannhelse og smykker"
-   ]
-  },
-  "copper": {
-   "about": "Kobber er referansemetallet for industrien. Prisen oppgis per metrisk tonn og følges som et tegn på global økonomisk helse.",
-   "drivers": [
-    "Etterspørsel fra bygg og produksjon, særlig i Kina",
-    "Gruveproduksjon og lagerbeholdninger",
-    "Den amerikanske dollaren og handelspolitikk"
-   ],
-   "uses": [
-    "Elektriske ledninger og strømnett",
-    "Bygg og rørleggerarbeid",
-    "Elbiler og fornybar energi"
-   ]
-  },
-  "aluminum": {
-   "about": "Aluminium er et lett og mye brukt metall som produseres fra bauksitt med store mengder strøm. Prisen oppgis per metrisk tonn.",
-   "drivers": [
-    "Energikostnader ved smelting",
-    "Etterspørsel fra biler, emballasje og bygg",
-    "Produksjon i Kina og handelstoll"
-   ],
-   "uses": [
-    "Emballasje og bokser",
-    "Biler og fly",
-    "Bygg"
-   ]
-  },
-  "nickel": {
-   "about": "Nikkel er et metall som brukes til å lage rustfritt stål og batterier. Prisen oppgis per metrisk tonn på London Metal Exchange.",
-   "drivers": [
-    "Etterspørsel etter rustfritt stål",
-    "Etterspørsel etter batterier til elbiler",
-    "Tilbud fra Indonesia og Filippinene"
-   ],
-   "uses": [
-    "Rustfritt stål",
-    "Batterier",
-    "Legeringer"
-   ]
-  },
-  "zinc": {
-   "about": "Sink brukes hovedsakelig til å galvanisere stål mot rust. Prisen oppgis per metrisk tonn.",
-   "drivers": [
-    "Etterspørsel fra stål og bygg",
-    "Gruveproduksjon og smelteverksproduksjon",
-    "Energipriser i Europa og Kina"
-   ],
-   "uses": [
-    "Galvanisering av stål",
-    "Messing og legeringer",
-    "Batterier"
-   ]
-  },
-  "lead": {
-   "about": "Bly er et tungt metall som hovedsakelig brukes i batterier til kjøretøy. Prisen oppgis per metrisk tonn.",
-   "drivers": [
-    "Etterspørsel fra biler og batterier",
-    "Tilbud fra gjenvinning",
-    "Gruveproduksjon og miljøregler"
-   ],
-   "uses": [
-    "Batterier til kjøretøy",
-    "Strålingsskjerming",
-    "Kabler og legeringer"
-   ]
-  },
-  "tin": {
-   "about": "Tinn er et sjeldent metall som hovedsakelig brukes som loddetinn i elektronikk. Prisen oppgis per metrisk tonn.",
-   "drivers": [
-    "Etterspørsel fra elektronikk og brikker",
-    "Gruveproduksjon fra Indonesia, Myanmar og Peru",
-    "Lagerbeholdninger og handelsregler"
-   ],
-   "uses": [
-    "Loddetinn for elektronikk",
-    "Matbokser",
-    "Kjemikalier"
-   ]
-  },
-  "cobalt": {
-   "about": "Kobolt er et batterimetall som hovedsakelig utvinnes i Den demokratiske republikken Kongo. Prisen oppgis per metrisk tonn.",
-   "drivers": [
-    "Etterspørsel etter elbiler og batterier",
-    "Gruveproduksjon og eksportregler i Kongo",
-    "Endringer i batterikjemi"
-   ],
-   "uses": [
-    "Batterier",
-    "Superlegeringer",
-    "Magneter"
-   ]
-  },
-  "lithium": {
-   "about": "Litiumkarbonat er hovedråvaren for oppladbare batterier. Prisen gjelder karbonat i batterikvalitet i Kina, omregnet til amerikanske dollar per metrisk tonn.",
-   "drivers": [
-    "Salg av elbiler",
-    "Ny gruve- og raffineriproduksjon",
-    "Statlig politikk for batterier"
-   ],
-   "uses": [
-    "Batterier til elbiler",
-    "Telefoner og bærbare datamaskiner",
-    "Energilagring"
-   ]
-  },
-  "uranium": {
-   "about": "Uran er drivstoffet i kjernekraftverk. Prisen oppgis i amerikanske dollar per pund U3O8.",
-   "drivers": [
-    "Gjenoppstart av kraftverk og nye reaktorer",
-    "Gruveproduksjon, hovedsakelig fra Kasakhstan og Canada",
-    "Statlig lagring og sanksjoner"
-   ],
-   "uses": [
-    "Kjernekraft",
-    "Medisinske isotoper"
-   ]
-  },
-  "iron-ore": {
-   "about": "Jernmalm er hovedråvaren for stål. Prisen gjelder 62 % jerninnhold levert til Kina, per metrisk tonn.",
-   "drivers": [
-    "Stålproduksjon i Kina",
-    "Tilbud fra Australia og Brasil",
-    "Utgifter til bygg og infrastruktur"
-   ],
-   "uses": [
-    "Stålproduksjon"
-   ]
-  },
-  "steel": {
-   "about": "Stål er en legering av jern som brukes i nesten alle bransjer. Prisen gjelder armeringsstål i Kina, omregnet til amerikanske dollar per metrisk tonn.",
-   "drivers": [
-    "Etterspørsel fra bygg",
-    "Kostnader for jernmalm og koks",
-    "Statlige begrensninger i produksjonen"
-   ],
-   "uses": [
-    "Bygninger og broer",
-    "Biler og maskiner"
-   ]
-  },
-  "steel-hrc": {
-   "about": "Varmvalset stålrull er et flatt stålprodukt som brukes i produksjon. Prisen gjelder levering til det amerikanske Midtvesten per metrisk tonn.",
-   "drivers": [
-    "Etterspørsel i USA fra biler og bygg",
-    "Importtoll og konkurranse",
-    "Kostnader for råvarer og energi"
-   ],
-   "uses": [
-    "Biler og hvitevarer",
-    "Rør og bygg"
-   ]
-  },
-  "lumber": {
-   "about": "Tømmerkontrakter følger prisen på bartre som brukes i husbygging, oppgitt per 1 000 board feet.",
-   "drivers": [
-    "Igangsatte boliger og boliglån",
-    "Sagbruksproduksjon og skogbranner",
-    "Handelstoll mellom USA og Canada"
-   ],
-   "uses": [
-    "Tømmer til bjelkelag",
-    "Møbler og emballasje"
-   ]
-  },
-  "wti-oil": {
-   "about": "WTI er den amerikanske referansen for råolje, oppgitt per fat og levert i Cushing, Oklahoma.",
-   "drivers": [
-    "Beslutninger om produksjon i OPEC og USA",
-    "Global økonomisk vekst",
-    "Lagerbeholdninger, geopolitikk og den amerikanske dollaren"
-   ],
-   "uses": [
-    "Bensin, diesel og flydrivstoff",
-    "Plast og kjemikalier"
-   ]
-  },
-  "brent-oil": {
-   "about": "Brent er den globale referansen for råolje, oppgitt per fat, og den setter prisen på mesteparten av oljen som handles utenfor USA.",
-   "drivers": [
-    "Beslutninger om produksjon i OPEC+",
-    "Global etterspørsel, særlig fra Kina og India",
-    "Konflikter og sanksjoner i produserende regioner"
-   ],
-   "uses": [
-    "Bensin, diesel og flydrivstoff",
-    "Plast og kjemikalier"
-   ]
-  },
-  "natural-gas": {
-   "about": "Naturgass oppgis her som den amerikanske Henry Hub-prisen per MMBtu. Den brukes til oppvarming, kraftproduksjon og industri.",
-   "drivers": [
-    "Vær og etterspørsel etter oppvarming",
-    "Lagernivåer og produksjon",
-    "Eksport av flytende naturgass"
-   ],
-   "uses": [
-    "Kraftproduksjon",
-    "Oppvarming og matlaging i hjemmet",
-    "Gjødsel og kjemikalier"
-   ]
-  },
-  "gasoline": {
-   "about": "Bensinkontrakter følger grossistprisen på bensin, i amerikanske dollar per gallon.",
-   "drivers": [
-    "Prisen på råolje",
-    "Raffinerines produksjon og kjøresesong",
-    "Lagerbeholdninger og regelverk"
-   ],
-   "uses": [
-    "Drivstoff til biler"
-   ]
-  },
-  "heating-oil": {
-   "about": "Fyringsoljekontrakter følger grossistprisen på diesel og fyringsolje, i amerikanske dollar per gallon.",
-   "drivers": [
-    "Prisen på råolje",
-    "Vinterværet",
-    "Etterspørsel etter diesel fra lastebiler og industri"
-   ],
-   "uses": [
-    "Oppvarming i hjemmet",
-    "Dieselbrensel"
-   ]
-  },
-  "wheat": {
-   "about": "Hvete er et av verdens viktigste kornslag. Prisen oppgis per bushel på børsen i Chicago.",
-   "drivers": [
-    "Været i store dyrkingsområder",
-    "Eksport fra Russland, Ukraina, USA og EU",
-    "Lagre, energipriser og den amerikanske dollaren"
-   ],
-   "uses": [
-    "Brød, pasta og mel",
-    "Fôr til dyr"
-   ]
-  },
-  "corn": {
-   "about": "Mais er et viktig kornslag til mat og fôr, og en kilde til etanol. Prisen oppgis per bushel på børsen i Chicago.",
-   "drivers": [
-    "Avlinger i USA og Brasil",
-    "Etterspørsel etter etanol og dyrefôr",
-    "Vær og eksport"
-   ],
-   "uses": [
-    "Dyrefôr",
-    "Etanolbrensel",
-    "Mat og sirup"
-   ]
-  },
-  "soybeans": {
-   "about": "Soyabønner foredles til olje og mel. Prisen oppgis per bushel på børsen i Chicago.",
-   "drivers": [
-    "Avlinger i USA, Brasil og Argentina",
-    "Importetterspørsel fra Kina",
-    "Biodrivstoffpolitikk"
-   ],
-   "uses": [
-    "Matolje",
-    "Dyrefôr",
-    "Biodiesel"
-   ]
-  },
-  "rice": {
-   "about": "Råris er et grunnlag i kostholdet for milliarder av mennesker. Prisen oppgis per hundrevekt på børsen i Chicago.",
-   "drivers": [
-    "Monsun- og innhøstingsforhold i Asia",
-    "Eksportregler i India, Thailand og Vietnam",
-    "Lagre og matvarepriser"
-   ],
-   "uses": [
-    "Mat"
-   ]
-  },
-  "sugar": {
-   "about": "Råsukkerkontrakter følger verdensprisen på sukker, oppgitt i amerikanske dollar per pund.",
-   "drivers": [
-    "Sukkerrørhøstingen i Brasil og India",
-    "Etterspørsel etter etanol i Brasil",
-    "Vær og valutaer"
-   ],
-   "uses": [
-    "Mat og drikke",
-    "Etanol"
-   ]
-  },
-  "coffee": {
-   "about": "Arabicakaffekontrakter følger verdensprisen på kaffebønner, oppgitt i amerikanske dollar per pund.",
-   "drivers": [
-    "Vær i Brasil og Colombia",
-    "Lagre og eksport",
-    "Valutaer og etterspørsel"
-   ],
-   "uses": [
-    "Kaffedrikker"
-   ]
-  },
-  "cocoa": {
-   "about": "Kakaokontrakter følger prisen på kakaobønner, oppgitt i amerikanske dollar per metrisk tonn.",
-   "drivers": [
-    "Avlinger i Elfenbenskysten og Ghana",
-    "Sykdom og vær",
-    "Etterspørsel etter sjokolade"
-   ],
-   "uses": [
-    "Sjokolade og søtsaker",
-    "Kosmetikk"
-   ]
-  },
-  "cotton": {
-   "about": "Bomullskontrakter følger verdensprisen på rå bomull, oppgitt i amerikanske dollar per pund.",
-   "drivers": [
-    "Vær i USA, India og Kina",
-    "Etterspørsel fra tekstilindustrien",
-    "Oljepriser og valutaer"
-   ],
-   "uses": [
-    "Klær og tekstiler"
-   ]
-  },
-  "bitcoin": {
-   "about": "Bitcoin er den første og største kryptovalutaen. Den handles døgnet rundt på børser, og tilbudet er begrenset til 21 millioner mynter.",
-   "drivers": [
-    "Investoretterspørsel og ETF-strømmer",
-    "Renter og risikovilje",
-    "Regulering og nyheter"
-   ]
-  },
-  "ethereum": {
-   "about": "Ethereum er en blokkjede for smarte kontrakter og applikasjoner, og myntet, ether, er den nest største kryptovalutaen.",
-   "drivers": [
-    "Bruk av Ethereum-applikasjoner",
-    "Nettverksoppgraderinger og gebyrer",
-    "Markedsstemning"
-   ]
-  },
-  "bnb": {
-   "about": "BNB er myntet i BNB Chain og økosystemet rundt børsen Binance.",
-   "drivers": [
-    "Aktivitet og gebyrer på børsen",
-    "Tokenbrenning",
-    "Regulering"
-   ]
-  },
-  "xrp": {
-   "about": "XRP er en kryptovaluta som brukes til raske internasjonale betalinger på XRP Ledger.",
-   "drivers": [
-    "Rettssaker og regulatoriske nyheter",
-    "Partnerskap med banker og betalingsaktører",
-    "Markedsstemning"
-   ]
-  },
-  "solana": {
-   "about": "Solana er en rask blokkjede for applikasjoner og betalinger, og SOL er myntet.",
-   "drivers": [
-    "Aktivitet i applikasjoner og tokens",
-    "Nettverkets pålitelighet",
-    "Markedsstemning"
-   ]
-  },
-  "cardano": {
-   "about": "Cardano er en blokkjede basert på proof-of-stake, og ADA er myntet.",
-   "drivers": [
-    "Utviklingsfremgang",
-    "Staking",
-    "Markedsstemning"
-   ]
-  },
-  "dogecoin": {
-   "about": "Dogecoin startet som en vits-mynt og ble en av de mest handlede kryptovalutaene.",
-   "drivers": [
-    "Oppmerksomhet i sosiale medier",
-    "Markedsstemning",
-    "Bruk ved betaling"
-   ]
-  },
-  "tron": {
-   "about": "TRON er en blokkjede som mye brukes til overføringer av stablecoins, og TRX er myntet.",
-   "drivers": [
-    "Aktivitet med overføring av stablecoins",
-    "Nettverksgebyrer",
-    "Markedsstemning"
-   ]
-  },
-  "polkadot": {
-   "about": "Polkadot kobler sammen mange blokkjeder, og DOT er myntet.",
-   "drivers": [
-    "Nettverksutvikling",
-    "Staking",
-    "Markedsstemning"
-   ]
-  },
-  "chainlink": {
-   "about": "Chainlink leverer data fra den virkelige verden til blokkjeder, og LINK er myntet.",
-   "drivers": [
-    "Bruk i andre applikasjoner",
-    "Partnerskap",
-    "Markedsstemning"
-   ]
-  },
-  "litecoin": {
-   "about": "Litecoin er en av de eldste kryptovalutaene, laget for raskere betalinger enn Bitcoin.",
-   "drivers": [
-    "Bitcoin-prisen",
-    "Bruk ved betaling",
-    "Markedsstemning"
-   ]
-  },
-  "avalanche": {
-   "about": "Avalanche er en rask blokkjedeplattform, og AVAX er myntet.",
-   "drivers": [
-    "Aktivitet i applikasjoner",
-    "Nettverksoppgraderinger",
-    "Markedsstemning"
-   ]
-  },
-  "sp500": {
-   "about": "S&P 500 følger 500 av de største amerikanske selskapene og er det viktigste målet for det amerikanske aksjemarkedet.",
-   "drivers": [
-    "Selskapenes resultater",
-    "Renter og inflasjon",
-    "Økonomiske og politiske nyheter"
-   ]
-  },
-  "nasdaq": {
-   "about": "Nasdaq Composite følger tusenvis av aksjer notert på Nasdaq, med stor vekt på teknologiselskaper.",
-   "drivers": [
-    "Selskapenes resultater",
-    "Renter og inflasjon",
-    "Økonomiske og politiske nyheter"
-   ]
-  },
-  "dow-jones": {
-   "about": "Dow Jones Industrial Average følger 30 store amerikanske selskaper.",
-   "drivers": [
-    "Selskapenes resultater",
-    "Renter og inflasjon",
-    "Økonomiske og politiske nyheter"
-   ]
-  },
-  "ftse-100": {
-   "about": "FTSE 100 følger de 100 største selskapene notert i London.",
-   "drivers": [
-    "Selskapenes resultater",
-    "Renter og inflasjon",
-    "Økonomiske og politiske nyheter"
-   ]
-  },
-  "dax": {
-   "about": "DAX følger 40 store tyske selskaper notert i Frankfurt.",
-   "drivers": [
-    "Selskapenes resultater",
-    "Renter og inflasjon",
-    "Økonomiske og politiske nyheter"
-   ]
-  },
-  "cac-40": {
-   "about": "CAC 40 følger 40 store selskaper notert i Paris.",
-   "drivers": [
-    "Selskapenes resultater",
-    "Renter og inflasjon",
-    "Økonomiske og politiske nyheter"
-   ]
-  },
-  "nikkei-225": {
-   "about": "Nikkei 225 følger 225 store selskaper notert i Tokyo.",
-   "drivers": [
-    "Selskapenes resultater",
-    "Renter og inflasjon",
-    "Økonomiske og politiske nyheter"
-   ]
-  },
-  "hang-seng": {
-   "about": "Hang Seng-indeksen følger de største selskapene notert i Hongkong.",
-   "drivers": [
-    "Selskapenes resultater",
-    "Renter og inflasjon",
-    "Økonomiske og politiske nyheter"
-   ]
-  },
-  "shanghai": {
-   "about": "Shanghai Composite følger alle aksjer notert på børsen i Shanghai.",
-   "drivers": [
-    "Selskapenes resultater",
-    "Renter og inflasjon",
-    "Økonomiske og politiske nyheter"
-   ]
-  },
-  "nifty-50": {
-   "about": "Nifty 50 følger 50 store selskaper på India National Stock Exchange.",
-   "drivers": [
-    "Selskapenes resultater",
-    "Renter og inflasjon",
-    "Økonomiske og politiske nyheter"
-   ]
-  },
-  "sensex": {
-   "about": "Sensex følger 30 store selskaper på Bombay-børsen.",
-   "drivers": [
-    "Selskapenes resultater",
-    "Renter og inflasjon",
-    "Økonomiske og politiske nyheter"
-   ]
-  },
-  "egx30": {
-   "about": "EGX 30 følger de 30 mest aktive selskapene på den egyptiske børsen.",
-   "drivers": [
-    "Selskapenes resultater",
-    "Renter og inflasjon",
-    "Økonomiske og politiske nyheter"
-   ]
-  },
-  "tasi": {
-   "about": "Tadawul All Share-indeksen følger alle selskaper notert på den saudiske børsen.",
-   "drivers": [
-    "Selskapenes resultater",
-    "Renter og inflasjon",
-    "Økonomiske og politiske nyheter"
-   ]
-  },
-  "bist-100": {
-   "about": "BIST 100 følger de 100 største selskapene på Borsa Istanbul.",
-   "drivers": [
-    "Selskapenes resultater",
-    "Renter og inflasjon",
-    "Økonomiske og politiske nyheter"
-   ]
-  },
-  "bovespa": {
-   "about": "Bovespa følger de viktigste selskapene på den brasilianske børsen B3.",
-   "drivers": [
-    "Selskapenes resultater",
-    "Renter og inflasjon",
-    "Økonomiske og politiske nyheter"
-   ]
-  },
-  "asx-200": {
-   "about": "ASX 200 følger de 200 største selskapene på den australske børsen.",
-   "drivers": [
-    "Selskapenes resultater",
-    "Renter og inflasjon",
-    "Økonomiske og politiske nyheter"
-   ]
-  },
-  "tsx": {
-   "about": "S&P/TSX Composite følger de viktigste selskapene på Toronto-børsen.",
-   "drivers": [
-    "Selskapenes resultater",
-    "Renter og inflasjon",
-    "Økonomiske og politiske nyheter"
-   ]
-  },
-  "kospi": {
-   "about": "KOSPI følger alle vanlige aksjer på den koreanske børsen.",
-   "drivers": [
-    "Selskapenes resultater",
-    "Renter og inflasjon",
-    "Økonomiske og politiske nyheter"
-   ]
-  },
-  "euro-stoxx-50": {
-   "about": "Euro Stoxx 50 følger 50 store selskaper i euroområdet.",
-   "drivers": [
-    "Selskapenes resultater",
-    "Renter og inflasjon",
-    "Økonomiske og politiske nyheter"
-   ]
-  }
  }
 }
