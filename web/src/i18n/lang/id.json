@@ -1,624 +1,27 @@
 {
- "ui": {
-  "today": "hari ini",
-  "updated": "Diperbarui {t}",
-  "delayed": "Tertunda",
-  "per": "per {u}",
-  "u_gram": "gram",
-  "u_ounce": "ons",
-  "u_kilo": "kilo",
-  "u_tola": "tola",
-  "u_ton": "ton metrik",
-  "u_barrel": "barel",
-  "u_mmbtu": "MMBtu",
-  "u_gallon": "galon",
-  "u_bushel": "bushel",
-  "u_lb": "pon",
-  "u_cwt": "hundredweight",
-  "u_coin": "koin",
-  "u_point": "poin",
-  "global_vs_local": "Harga global vs. lokal",
-  "global_price": "Harga global",
-  "local_estimate": "Estimasi lokal",
-  "est_retail": "Estimasi harga eceran termasuk ongkos pembuatan",
-  "est_note": "Hanya estimasi. Toko berbeda dalam pajak, ongkos pembuatan, dan margin.",
-  "karat_title": "{a} berdasarkan karat",
-  "karat": "Karat",
-  "purity": "Kemurnian",
-  "price": "Harga",
-  "currencies_title": "Harga {a} dalam mata uang lain",
-  "col_ounce": "Per ons",
-  "col_gram": "Per gram",
-  "col_24h": "24 jam",
-  "col_7d": "7 hari",
-  "markets_title": "Logam, energi, pertanian, dan kripto",
-  "markets_sub": "Harga langsung dalam {cur}",
-  "list_title": "Harga logam, energi, komoditas, dan kripto di {country}",
-  "list_desc": "Harga langsung emas, perak, platinum, tembaga, minyak, gas, gandum, kopi, indeks saham, Bitcoin, dan lainnya dalam {cur}.",
-  "alerts_title": "Peringatan harga",
-  "alerts_desc": "Dapatkan notifikasi saat harga mencapai target Anda, lewat ponsel atau email.",
-  "alerts_cta": "Buat peringatan",
-  "search_ph": "Cari misalnya harga {a} di {country}…",
-  "search_btn": "Cari",
-  "r1d": "1 Hari",
-  "r1w": "1 Minggu",
-  "r1m": "1 Bulan",
-  "r1y": "1 Tahun",
-  "r5y": "5 Tahun",
-  "rall": "Semua",
-  "geo_ask": "Tampilkan harga untuk {country} dalam {cur}?",
-  "geo_yes": "Ya, ganti",
-  "geo_no": "Tidak, terima kasih",
-  "footer_note": "Harga bersifat indikatif dan mungkin tertunda. Bukan saran investasi.",
-  "about": "Tentang",
-  "privacy": "Kebijakan privasi",
-  "contact": "Kontak",
-  "theme": "Tema",
-  "language": "Bahasa",
-  "country": "Negara",
-  "faq_title": "Pertanyaan yang sering diajukan",
-  "q1": "Berapa harga {a} di {country} hari ini?",
-  "a1": "Harga {a} di {country} hari ini adalah {p} {cur} per {u}. Ini adalah harga spot global yang dikonversi dengan kurs terbaru dan diperbarui setiap beberapa menit.",
-  "q2": "Mengapa harga lokal berbeda dengan harga global?",
-  "a2": "Toko menambahkan ongkos pembuatan, pajak, bea impor, dan margin penjual di atas harga spot global, sehingga harga eceran di {country} biasanya lebih tinggi.",
-  "q3": "Seberapa sering harga diperbarui?",
-  "a3": "Harga pasar langsung diperbarui setiap beberapa menit. Harga tanpa umpan langsung diperbarui secara manual dan menampilkan waktu pembaruan terakhir.",
-  "title": "Harga {a} di {country} hari ini | per {u} dalam {cur}",
-  "desc": "Harga {a} langsung di {country} dalam {cur}: per gram, ons, dan kilo, grafik harga, serta harga global vs. lokal. Diperbarui setiap beberapa menit.",
-  "title_idx": "Indeks {a} hari ini | nilai langsung dan grafik",
-  "desc_idx": "Nilai indeks {a} langsung, perubahan harian, dan grafik harga. Diperbarui setiap beberapa menit.",
-  "history_note": "Riwayat dibuat dari harga penutupan harian.",
-  "unit_label": "Satuan",
-  "sample_note": "Data contoh",
-  "nav_all": "Pasar",
-  "nav_rates": "Kurs",
-  "nav_calc": "Kalkulator",
-  "cat_precious": "Logam mulia",
-  "cat_industrial": "Logam industri",
-  "cat_energy": "Energi",
-  "cat_agri": "Pertanian",
-  "cat_index": "Indeks saham",
-  "cat_crypto": "Kripto",
-  "bars_title": "Batangan dan koin {a}: harga beli dan jual dalam {cur}",
-  "bar_size": "Ukuran",
-  "bar_buy": "Beli dari toko",
-  "bar_sell": "Jual kembali",
-  "bar_prem": "Premi di atas harga spot",
-  "bars_note": "Harga toko yang umum berdasarkan harga global ditambah premi yang biasa. Harga sebenarnya berbeda tiap toko dan hari.",
-  "used_title": "{a} bekas dan rongsok: harga beli kembali per gram dalam {cur}",
-  "used_note": "Perhiasan bekas biasanya dibeli kembali di bawah harga baru. Ini adalah estimasi umum.",
-  "used_col": "Beli kembali per gram",
-  "rates_title": "Kurs terhadap {cur}",
-  "rates_sub": "Kurs tengah pasar, diperbarui setiap jam",
-  "rates_desc": "Kurs langsung mata uang utama dunia terhadap {cur}, plus konverter mata uang.",
-  "rates_page_title": "Kurs valuta asing dan konverter mata uang di {country}",
-  "conv_title": "Konverter mata uang",
-  "conv_amount": "Jumlah",
-  "conv_from": "Dari",
-  "conv_to": "Ke",
-  "conv_result": "{amount} {from} = {value} {to}",
-  "calc_page_title": "Kalkulator emas dan kalkulator zakat di {country}",
-  "calc_page_desc": "Hitung nilai emas Anda berdasarkan berat dan karat dalam {cur}, dan cek zakat emas serta perak dengan harga hari ini.",
-  "calc_title": "Kalkulator nilai emas",
-  "calc_weight": "Berat",
-  "calc_unit": "Satuan",
-  "calc_karat": "Karat",
-  "calc_value": "Estimasi nilai",
-  "calc_note": "Berdasarkan harga global. Toko membeli emas bekas di bawah angka ini.",
-  "zakat_title": "Zakat emas dan perak",
-  "zakat_nisab_gold": "Nisab emas (85 gram)",
-  "zakat_nisab_silver": "Nisab perak (595 gram)",
-  "zakat_gold_g": "Emas Anda, dalam gram (setara 24K)",
-  "zakat_silver_g": "Perak Anda, dalam gram",
-  "zakat_due": "Zakat yang wajib (2,5%)",
-  "zakat_note": "Zakat wajib atas harta yang dimiliki selama satu tahun hijriah dan melebihi nisab. Ini hanya panduan, tanyakan kepada ulama tentang kasus Anda.",
-  "zakat_below": "Di bawah nisab: tidak ada zakat yang wajib untuk jumlah ini.",
-  "related_title": "Pencarian populer",
-  "retail_basis": "Berdasarkan {n} sumber lokal, diperiksa {d}.",
-  "u_share": "saham",
-  "u_rate": "kurs",
-  "u_mbf": "1.000 board feet",
-  "cat_stock": "Saham",
-  "cat_forex": "Pasangan mata uang",
-  "cat_construction": "Bahan konstruksi",
-  "perf_title": "Kinerja",
-  "p_7d": "1 minggu",
-  "p_30d": "1 bulan",
-  "p_90d": "3 bulan",
-  "p_ytd": "Sejak awal tahun",
-  "p_1y": "1 tahun",
-  "p_5y": "5 tahun",
-  "range52": "Kisaran 52 minggu",
-  "ath": "Tertinggi dalam data kami",
-  "atl": "Terendah dalam data kami",
-  "since": "Riwayat sejak {d}",
-  "about_title": "Tentang {a}",
-  "drivers_title": "Faktor yang menggerakkan harga",
-  "uses_title": "Kegunaannya",
-  "source_note": "Sumber: {s}. Harga bersifat indikatif dan mungkin tertunda.",
-  "about_stock": "Saham {a} diperdagangkan dalam {c}. Halaman ini menampilkan harga terakhir yang mungkin tertunda, perubahan hari ini dan dalam periode lebih panjang, serta harga yang sama dalam mata uang lain.",
-  "about_forex": "{a} menunjukkan berapa unit mata uang kedua yang bisa dibeli dengan satu unit mata uang pertama. Kurs bergerak mengikuti suku bunga, inflasi, perdagangan, dan berita ekonomi kedua negara.",
-  "about_crypto": "{a} adalah aset kripto. Harganya ditentukan oleh perdagangan di bursa yang berlangsung 24 jam dan bisa berubah dengan cepat. Halaman ini menampilkan harga langsung, perubahan dalam berbagai periode, dan harga dalam mata uang lain.",
-  "about_commodity": "{a} adalah komoditas yang diperdagangkan. Harganya mengikuti penawaran, permintaan, cuaca, mata uang, dan berita. Halaman ini menampilkan harga terakhir, perubahan dalam berbagai periode, dan harga dalam mata uang lain.",
-  "about_index": "{a} mengukur kinerja sekelompok saham. Nilainya dalam poin indeks dan bergerak mengikuti harga saham perusahaan-perusahaannya.",
-  "tail_list_title": "Saham, kripto, pasangan mata uang, dan komoditas lainnya",
-  "tail_list_desc": "Harga langsung saham global, lebih banyak kripto, pasangan mata uang, dan komoditas tambahan, lengkap dengan grafik dan kinerja.",
-  "tail_title": "Harga {a} hari ini | nilai langsung dan grafik",
-  "tail_desc": "Harga {a} langsung dengan grafik dan kinerja dalam 1 minggu, 1 bulan, 1 tahun, dan lainnya. Diperbarui setiap beberapa menit.",
-  "nav_dev": "Pengembang",
-  "nav_compare": "Bandingkan",
-  "terms": "Ketentuan penggunaan",
-  "disclaimer": "Penafian",
-  "cookies": "Kebijakan cookie",
-  "developers": "API untuk pengembang",
-  "alert_title": "Dapatkan notifikasi harga",
-  "alert_email": "Email Anda",
-  "alert_target": "Harga target ({cur})",
-  "alert_above": "Naik di atas",
-  "alert_below": "Turun di bawah",
-  "alert_submit": "Buat notifikasi",
-  "alert_ok": "Notifikasi disimpan. Kami akan mengirim email sekali saat harga mencapai target Anda.",
-  "alert_err": "Notifikasi tidak dapat disimpan. Periksa email dan harga, lalu coba lagi.",
-  "alert_privacy": "Kami hanya menggunakan email Anda untuk mengirim notifikasi ini.",
-  "contact_title": "Kirim pesan kepada kami",
-  "contact_name": "Nama Anda",
-  "contact_email": "Email Anda",
-  "contact_msg": "Pesan",
-  "contact_send": "Kirim",
-  "contact_ok": "Terima kasih. Pesan Anda sudah terkirim.",
-  "contact_err": "Pesan tidak dapat dikirim. Silakan coba lagi nanti.",
-  "dev_title": "API harga gratis",
-  "dev_desc": "Gunakan harga kami di aplikasi atau situs Anda sendiri. Kunci gratis dibatasi 1.000 permintaan per hari. Mohon cantumkan nama situs kami.",
-  "dev_endpoints": "Endpoint",
-  "dev_request": "Dapatkan kunci API gratis",
-  "dev_email": "Email Anda",
-  "dev_purpose": "Apa yang akan Anda buat?",
-  "dev_get": "Dapatkan kunci",
-  "dev_key": "Kunci API Anda (simpan sekarang, hanya ditampilkan sekali)",
-  "dev_err": "Kunci tidak dapat dibuat. Periksa email dan coba lagi.",
-  "dev_usage": "Kirim kunci di header x-api-key.",
-  "cmp_title": "Bandingkan dua aset",
-  "cmp_a": "Aset pertama",
-  "cmp_b": "Aset kedua",
-  "cmp_ratio": "Rasio (pertama dibagi kedua)",
-  "cmp_now": "Sekarang",
-  "cmp_desc": "Bandingkan dua aset apa pun: rasio di antara keduanya dari waktu ke waktu, misalnya rasio emas terhadap perak.",
-  "cmp_page_title": "Bandingkan harga dan rasio di {country}",
-  "roi_title": "Kalkulator keuntungan",
-  "roi_buy": "Harga beli",
-  "roi_amount": "Jumlah",
-  "roi_now": "Harga saat ini",
-  "roi_profit": "Untung atau rugi",
-  "roi_pct": "Imbal hasil",
-  "units_title": "Konverter satuan",
-  "units_value": "Nilai",
-  "units_from": "Dari",
-  "units_to": "Ke",
-  "calc_tools_desc": "Kalkulator nilai emas, zakat, keuntungan, dan satuan.",
-  "nav_costs": "Biaya",
-  "costs_title": "Biaya hidup di {country}: harga BBM, listrik, dan Big Mac",
-  "costs_desc": "Harga BBM terbaru, tarif listrik rumah tangga, dan harga Big Mac di {country} dalam {cur}, beserta sumbernya.",
-  "fuel_h": "Harga BBM",
-  "petrol95": "Bensin (oktan 95)",
-  "diesel": "Solar",
-  "lpg": "LPG (autogas)",
-  "per_litre": "per liter",
-  "elec_h": "Listrik rumah tangga",
-  "elec_note": "Rata-rata harga per kWh untuk rumah tangga termasuk semua pajak",
-  "per_kwh": "per kWh",
-  "bigmac_h": "Harga Big Mac",
-  "bigmac_note": "Satu Big Mac di {country}, cara sederhana untuk membandingkan biaya hidup",
-  "costs_asof": "Data per {date}",
-  "costs_source": "Sumber: {src}",
-  "costs_note": "Angka-angka ini berubah perlahan, diperbarui setiap beberapa bulan, dan hanya ditampilkan jika ada sumber yang dipublikasikan.",
-  "u_sheet": "lembar",
-  "u_m3": "meter kubik",
-  "nav_coins": "Koin & satuan",
-  "coins_title": "Koin emas dan satuan di {country}: nilai kandungan emas",
-  "coins_desc": "Nilai kandungan emas dari koin populer dan satuan emas lokal di {country}, dalam {cur}, berdasarkan harga emas langsung.",
-  "coin_weight": "Berat",
-  "coin_fine": "Kemurnian",
-  "coin_pure": "Emas murni",
-  "coin_value": "Nilai emas",
-  "coins_note": "Hanya kandungan emas, pada harga spot langsung. Harga dealer menambahkan premi, biaya pembuatan, dan pajak, sehingga lebih tinggi.",
-  "fc_ath": "Tertinggi sepanjang masa",
-  "fc_bank": "Bank",
-  "fc_context": "Emas dalam konteks",
-  "fc_current": "Harga emas hari ini",
-  "fc_desc": "Apa yang diprakirakan bank-bank besar untuk harga emas: setiap target yang diterbitkan beserta sumber dan tanggalnya, pergerakan tersirat dari harga hari ini, serta rentang 52 minggu emas.",
-  "fc_drivers": "Faktor yang mendasari prakiraan",
-  "fc_faq1_a": "Tidak ada satu prakiraan tunggal. Bank-bank yang dilacak di atas menerbitkan target dari {low} hingga {high} dolar AS per ons troy untuk akhir 2026, masing-masing dengan asumsi berbeda mengenai pembelian oleh bank sentral, suku bunga, dan dolar.",
-  "fc_faq1_q": "Berapa prakiraan harga emas untuk 2026?",
-  "fc_faq2_a": "Sering kali tidak tepat. Pada 2025, target yang diterbitkan bank berada di bawah harga penutupan emas yang sebenarnya pada akhir tahun. Anggap setiap target sebagai skenario dari satu bank, dan perhatikan bagaimana target itu direvisi.",
-  "fc_faq2_q": "Apakah prakiraan emas dari bank menjadi kenyataan?",
-  "fc_h_end2026": "Akhir 2026",
-  "fc_h_end2027": "Akhir 2027",
-  "fc_h_h22026": "Paruh kedua 2026",
-  "fc_h_q42026": "Rata-rata Q4 2026",
-  "fc_hi52": "Tertinggi 52 minggu",
-  "fc_horizon": "Jangka waktu",
-  "fc_implied": "Pergerakan tersirat",
-  "fc_lo52": "Terendah 52 minggu",
-  "fc_note": "Prakiraan adalah estimasi penerbit berdasarkan asumsi yang dinyatakannya, bukan janji. Bank merevisi target ini sepanjang tahun, dan revisi tersebut merupakan bagian dari gambaran keseluruhan.",
-  "fc_published": "Diterbitkan",
-  "fc_source": "Sumber",
-  "fc_table": "Prakiraan harga emas dari bank",
-  "fc_target": "Target",
-  "fc_title": "Prakiraan harga emas",
-  "fc_ytd": "Tahun ini"
- },
- "assets": {
-  "gold": "Emas",
-  "silver": "Perak",
-  "platinum": "Platinum",
-  "palladium": "Paladium",
-  "copper": "Tembaga",
-  "aluminum": "Aluminium",
-  "nickel": "Nikel",
-  "zinc": "Seng",
-  "lead": "Timbal",
-  "tin": "Timah",
-  "cobalt": "Kobalt",
-  "lithium": "Litium",
-  "uranium": "Uranium",
-  "iron-ore": "Bijih besi",
-  "steel": "Baja",
-  "wti-oil": "Minyak mentah WTI",
-  "brent-oil": "Minyak mentah Brent",
-  "natural-gas": "Gas alam",
-  "gasoline": "Bensin",
-  "heating-oil": "Minyak pemanas",
-  "wheat": "Gandum",
-  "corn": "Jagung",
-  "soybeans": "Kedelai",
-  "rice": "Beras",
-  "sugar": "Gula",
-  "coffee": "Kopi",
-  "cocoa": "Kakao",
-  "cotton": "Kapas",
-  "bitcoin": "Bitcoin",
-  "ethereum": "Ethereum",
-  "bnb": "BNB",
-  "xrp": "XRP",
-  "solana": "Solana",
-  "cardano": "Cardano",
-  "dogecoin": "Dogecoin",
-  "tron": "TRON",
-  "polkadot": "Polkadot",
-  "chainlink": "Chainlink",
-  "litecoin": "Litecoin",
-  "avalanche": "Avalanche",
-  "sp500": "S&P 500",
-  "nasdaq": "Nasdaq Composite",
-  "dow-jones": "Dow Jones",
-  "ftse-100": "FTSE 100",
-  "dax": "DAX",
-  "cac-40": "CAC 40",
-  "nikkei-225": "Nikkei 225",
-  "hang-seng": "Hang Seng",
-  "shanghai": "Shanghai Composite",
-  "nifty-50": "Nifty 50",
-  "sensex": "Sensex",
-  "egx30": "EGX 30",
-  "tasi": "Tadawul All Share (TASI)",
-  "bist-100": "BIST 100",
-  "bovespa": "Bovespa",
-  "asx-200": "ASX 200",
-  "tsx": "S&P/TSX Composite",
-  "kospi": "KOSPI",
-  "euro-stoxx-50": "Euro Stoxx 50",
-  "soybean-oil": "Minyak kedelai",
-  "soybean-meal": "Bungkil kedelai",
-  "oats": "Gandum oat",
-  "orange-juice": "Jus jeruk",
-  "live-cattle": "Sapi hidup",
-  "feeder-cattle": "Sapi bakalan",
-  "lean-hogs": "Babi hidup",
-  "milk": "Susu (Class III)",
-  "lumber": "Kayu gergajian",
-  "coal": "Batu bara (Newcastle)",
-  "tea": "Teh",
-  "palm-oil": "Minyak sawit",
-  "coconut-oil": "Minyak kelapa",
-  "sunflower-oil": "Minyak bunga matahari",
-  "rapeseed-oil": "Minyak kanola",
-  "rubber": "Karet alam",
-  "urea": "Pupuk urea",
-  "dap": "Pupuk DAP",
-  "potash": "Potash (kalium klorida)",
-  "phosphate-rock": "Batuan fosfat",
-  "beef": "Daging sapi",
-  "chicken": "Ayam",
-  "banana": "Pisang",
-  "orange": "Jeruk",
-  "fish-meal": "Tepung ikan",
-  "plywood": "Kayu lapis",
-  "sawnwood": "Kayu gergajian (Malaysia)"
- },
- "kw": {
-  "price": "harga",
-  "today": "hari ini",
-  "live": "live",
-  "rate": "kurs",
-  "per_gram": "per gram",
-  "ounce": "ons",
-  "bar": "batangan",
-  "used": "bekas",
-  "karat": "karat",
-  "chart": "grafik",
-  "convert": "konversi",
-  "calculator": "kalkulator",
-  "zakat": "zakat"
- },
- "legal": {
-  "about": [
-   "{site} menampilkan harga langsung emas, perak, logam lain, energi, hasil pertanian, saham, indeks, kripto, dan mata uang dalam mata uang Anda sendiri, untuk banyak negara dan bahasa.",
-   "Harga berasal dari umpan data pasar publik dan diperbarui setiap beberapa menit. Sebagian harga diperbarui dari halaman publik atau secara manual dan menunjukkan sumbernya.",
-   "Estimasi harga eceran lokal menambahkan pajak, biaya pembuatan, dan premi pedagang yang umum ke harga global, dengan sumber dan tanggal yang ditampilkan. Ini adalah estimasi, bukan penawaran harga.",
-   "Kami juga menyediakan kalkulator nilai emas, zakat, keuntungan, dan satuan, konverter mata uang, serta notifikasi harga."
-  ],
-  "privacy": [
-   "Kami tidak meminta akun atau data pribadi. Kami hanya menyimpan pilihan bahasa, negara, dan tema Anda di peramban.",
-   "Iklan, jika diaktifkan, disajikan oleh Google AdSense, yang mungkin menggunakan cookie untuk menampilkan iklan yang relevan. Anda dapat mengaturnya di pengaturan iklan Google.",
-   "Statistik kunjungan anonim dan agregat dapat dikumpulkan untuk meningkatkan situs."
-  ],
-  "contact": [
-   "Pertanyaan, koreksi, atau permintaan kerja sama: gunakan alamat kontak yang dipublikasikan di halaman ini setelah situs aktif.",
-   "Jika Anda melihat harga yang salah, beri tahu kami asetnya, negaranya, dan di mana Anda melihat nilai yang benar."
-  ],
-  "terms": [
-   "Dengan menggunakan {site}, Anda menyetujui ketentuan ini. Situs ini disediakan untuk informasi umum.",
-   "Harga, grafik, dan estimasi bersifat indikatif, dapat tertunda atau keliru, dan tidak boleh dijadikan satu-satunya dasar untuk transaksi atau pembelian.",
-   "Anda tidak boleh menyalin data dalam jumlah besar atau menjualnya kembali. Untuk akses otomatis, gunakan API gratis kami dan cantumkan nama situs.",
-   "Kami dapat mengubah atau menghentikan bagian mana pun dari layanan kapan saja dan kami tidak bertanggung jawab atas kerugian akibat penggunaannya."
-  ],
-  "disclaimer": [
-   "{site} bukan pialang, bank, atau penasihat keuangan dan tidak memberikan saran investasi.",
-   "Estimasi harga eceran lokal, premi batangan, dan angka buyback adalah perkiraan yang disusun dari sumber publik. Toko berbeda-beda, selalu konfirmasi harga dengan penjual.",
-   "Kinerja masa lalu tidak memprediksi hasil di masa depan. Berinvestasi di logam, saham, dan kripto mengandung risiko, termasuk kehilangan uang yang diinvestasikan."
-  ],
-  "cookies": [
-   "Kami hanya menggunakan penyimpanan peramban yang diperlukan untuk mengingat bahasa, negara, dan tema Anda.",
-   "Iklan, jika diaktifkan, ditampilkan oleh Google AdSense, yang dapat memasang cookie untuk menampilkan iklan yang relevan. Anda dapat mengelolanya di pengaturan iklan Google Anda.",
-   "Pengunjung di wilayah yang mewajibkan persetujuan akan diminta izin sebelum cookie iklan digunakan."
-  ],
-  "developers": [
-   "API harga kami gratis untuk proyek kecil. Buat kunci di bawah dan kirimkan di header x-api-key.",
-   "Endpoint: /v1/overview untuk semua harga dan kinerja, /v1/chart/SYMBOL?days=365 untuk riwayat, /v1/rates untuk kurs.",
-   "Kunci gratis mengizinkan 1.000 permintaan per hari. Respons disimpan dalam cache selama satu menit, mohon jangan memanggil lebih sering dari itu.",
-   "Mohon cantumkan nama situs saat Anda menampilkan harga kami."
-  ]
- },
  "content": {
-  "gold": {
-   "about": "Emas adalah logam mulia yang paling banyak dimiliki dan secara tradisional menjadi penyimpan nilai. Harganya dikutip per troy ounce di seluruh dunia dan per gram atau tola di banyak pasar lokal, dengan perhiasan dijual berdasarkan karat dari 10K hingga 24K.",
+  "tron": {
+   "about": "TRON adalah blockchain yang banyak dipakai untuk transfer stablecoin, dan TRX adalah koinnya.",
    "drivers": [
-    "Suku bunga dan dolar AS",
-    "Inflasi serta ketidakpastian ekonomi atau politik",
-    "Pembelian bank sentral dan permintaan investasi"
-   ],
-   "uses": [
-    "Perhiasan dan hadiah",
-    "Batangan dan koin investasi",
-    "Elektronik dan kedokteran gigi"
-   ]
-  },
-  "silver": {
-   "about": "Perak adalah logam mulia sekaligus logam industri. Harganya dikutip per troy ounce dan dijual sebagai batangan, koin, dan perhiasan dalam kemurnian seperti 999, 925, dan 800.",
-   "drivers": [
-    "Permintaan industri dari panel surya dan elektronik",
-    "Harga emas dan dolar AS",
-    "Permintaan investasi untuk batangan dan koin"
-   ],
-   "uses": [
-    "Perhiasan dan peralatan makan dari perak",
-    "Panel surya dan elektronik",
-    "Batangan dan koin investasi"
-   ]
-  },
-  "platinum": {
-   "about": "Platinum adalah logam mulia yang langka dan padat, yang pada banyak periode lebih bernilai per berat dibanding emas. Harganya dikutip per troy ounce.",
-   "drivers": [
-    "Permintaan dari konverter katalitik mobil",
-    "Pasokan tambang, terutama dari Afrika Selatan dan Rusia",
-    "Permintaan investasi dan harga emas"
-   ],
-   "uses": [
-    "Konverter katalitik",
-    "Perhiasan",
-    "Industri kimia dan teknologi hidrogen"
-   ]
-  },
-  "palladium": {
-   "about": "Paladium adalah logam mulia yang langka, terutama digunakan dalam konverter katalitik mobil bensin. Harganya dikutip per troy ounce.",
-   "drivers": [
-    "Produksi mobil dan aturan emisi",
-    "Pasokan tambang dari Rusia dan Afrika Selatan",
-    "Substitusi dengan platinum"
-   ],
-   "uses": [
-    "Konverter katalitik",
-    "Elektronik",
-    "Kedokteran gigi dan perhiasan"
-   ]
-  },
-  "copper": {
-   "about": "Tembaga adalah logam industri acuan. Harganya dikutip per ton metrik dan dipantau sebagai tanda kesehatan ekonomi global.",
-   "drivers": [
-    "Permintaan konstruksi dan manufaktur, terutama di China",
-    "Pasokan tambang dan persediaan",
-    "Dolar AS dan kebijakan perdagangan"
-   ],
-   "uses": [
-    "Kabel listrik dan jaringan listrik",
-    "Konstruksi dan pipa air",
-    "Kendaraan listrik dan energi terbarukan"
-   ]
-  },
-  "aluminum": {
-   "about": "Aluminium adalah logam ringan yang banyak digunakan, dihasilkan dari bauksit dengan jumlah listrik yang besar. Harganya dikutip per ton metrik.",
-   "drivers": [
-    "Biaya energi untuk peleburan",
-    "Permintaan dari mobil, kemasan, dan konstruksi",
-    "Produksi China dan tarif perdagangan"
-   ],
-   "uses": [
-    "Kemasan dan kaleng",
-    "Mobil dan pesawat",
-    "Konstruksi"
-   ]
-  },
-  "nickel": {
-   "about": "Nikel adalah logam yang digunakan untuk membuat baja tahan karat dan baterai. Harganya dikutip per ton metrik di London Metal Exchange.",
-   "drivers": [
-    "Permintaan baja tahan karat",
-    "Permintaan baterai kendaraan listrik",
-    "Pasokan dari Indonesia dan Filipina"
-   ],
-   "uses": [
-    "Baja tahan karat",
-    "Baterai",
-    "Paduan"
+    "Aktivitas transfer stablecoin",
+    "Biaya jaringan",
+    "Sentimen pasar"
    ]
   },
   "zinc": {
-   "about": "Seng terutama digunakan untuk melapisi baja agar tahan karat. Harganya dikutip per ton metrik.",
    "drivers": [
     "Permintaan baja dan konstruksi",
     "Pasokan tambang dan output peleburan",
     "Harga energi di Eropa dan China"
    ],
+   "about": "Seng terutama digunakan untuk melapisi baja agar tahan karat. Harganya dikutip per ton metrik.",
    "uses": [
     "Galvanisasi baja",
     "Kuningan dan paduan",
     "Baterai"
    ]
   },
-  "lead": {
-   "about": "Timbal adalah logam padat yang sebagian besar digunakan dalam baterai kendaraan. Harganya dikutip per ton metrik.",
-   "drivers": [
-    "Permintaan mobil dan baterai",
-    "Pasokan dari daur ulang",
-    "Output tambang dan aturan lingkungan"
-   ],
-   "uses": [
-    "Baterai kendaraan",
-    "Perisai radiasi",
-    "Kabel dan paduan"
-   ]
-  },
-  "tin": {
-   "about": "Timah adalah logam langka yang sebagian besar digunakan sebagai solder dalam elektronik. Harganya dikutip per ton metrik.",
-   "drivers": [
-    "Permintaan elektronik dan chip",
-    "Pasokan tambang dari Indonesia, Myanmar, dan Peru",
-    "Persediaan dan aturan perdagangan"
-   ],
-   "uses": [
-    "Solder untuk elektronik",
-    "Kaleng makanan",
-    "Bahan kimia"
-   ]
-  },
-  "cobalt": {
-   "about": "Kobalt adalah logam baterai yang sebagian besar ditambang di Republik Demokratik Kongo. Harganya dikutip per ton metrik.",
-   "drivers": [
-    "Permintaan kendaraan listrik dan baterai",
-    "Pasokan tambang Kongo dan aturan ekspor",
-    "Perubahan kimia baterai"
-   ],
-   "uses": [
-    "Baterai",
-    "Superalloy",
-    "Magnet"
-   ]
-  },
-  "lithium": {
-   "about": "Litium karbonat adalah bahan baku utama baterai isi ulang. Harga yang ditampilkan adalah untuk karbonat kelas baterai di China, dikonversi ke dolar AS per ton metrik.",
-   "drivers": [
-    "Penjualan kendaraan listrik",
-    "Pasokan dari tambang dan kilang baru",
-    "Kebijakan pemerintah tentang baterai"
-   ],
-   "uses": [
-    "Baterai kendaraan listrik",
-    "Ponsel dan laptop",
-    "Penyimpanan energi"
-   ]
-  },
-  "uranium": {
-   "about": "Uranium adalah bahan bakar pembangkit listrik tenaga nuklir. Harganya dikutip dalam dolar AS per pon U3O8.",
-   "drivers": [
-    "Pengaktifan kembali pembangkit nuklir dan reaktor baru",
-    "Output tambang, terutama dari Kazakhstan dan Kanada",
-    "Penimbunan oleh pemerintah dan sanksi"
-   ],
-   "uses": [
-    "Listrik tenaga nuklir",
-    "Isotop medis"
-   ]
-  },
-  "iron-ore": {
-   "about": "Bijih besi adalah bahan baku utama baja. Harga yang ditampilkan adalah untuk kandungan besi 62% yang dikirim ke China, per ton metrik.",
-   "drivers": [
-    "Produksi baja China",
-    "Pasokan dari Australia dan Brasil",
-    "Belanja properti dan infrastruktur"
-   ],
-   "uses": [
-    "Pembuatan baja"
-   ]
-  },
-  "steel": {
-   "about": "Baja adalah paduan besi yang digunakan hampir di setiap industri. Harga yang ditampilkan adalah untuk batang tulangan baja di China, dikonversi ke dolar AS per ton metrik.",
-   "drivers": [
-    "Permintaan konstruksi",
-    "Biaya bijih besi dan batu bara kokas",
-    "Batas produksi pemerintah"
-   ],
-   "uses": [
-    "Gedung dan jembatan",
-    "Mobil dan mesin"
-   ]
-  },
-  "steel-hrc": {
-   "about": "Gulungan baja canai panas adalah produk baja datar yang digunakan dalam manufaktur. Harga yang ditampilkan adalah untuk pengiriman di Midwest AS per ton metrik.",
-   "drivers": [
-    "Permintaan AS dari mobil dan konstruksi",
-    "Tarif impor dan persaingan",
-    "Biaya bahan baku dan energi"
-   ],
-   "uses": [
-    "Mobil dan peralatan rumah tangga",
-    "Pipa dan konstruksi"
-   ]
-  },
-  "lumber": {
-   "about": "Kontrak berjangka kayu gergajian mengikuti harga kayu lunak yang digunakan untuk membangun rumah, dikutip per 1.000 board feet.",
-   "drivers": [
-    "Jumlah pembangunan rumah dan suku bunga KPR",
-    "Output penggergajian dan kebakaran hutan",
-    "Bea perdagangan antara AS dan Kanada"
-   ],
-   "uses": [
-    "Rangka rumah",
-    "Furnitur dan kemasan"
-   ]
-  },
-  "wti-oil": {
-   "about": "WTI adalah acuan minyak mentah AS, dikutip per barel dan dikirim di Cushing, Oklahoma.",
-   "drivers": [
-    "Keputusan produksi OPEC dan AS",
-    "Pertumbuhan ekonomi global",
-    "Persediaan, geopolitik, dan dolar AS"
-   ],
-   "uses": [
-    "Bensin, solar, dan bahan bakar jet",
-    "Plastik dan bahan kimia"
-   ]
-  },
   "brent-oil": {
-   "about": "Brent adalah acuan global untuk minyak mentah, dikutip per barel, dan menjadi harga bagi sebagian besar minyak yang diperdagangkan di luar AS.",
    "drivers": [
     "Keputusan produksi OPEC+",
     "Permintaan global, terutama dari China dan India",
@@ -627,68 +30,8 @@
    "uses": [
     "Bensin, solar, dan bahan bakar jet",
     "Plastik dan bahan kimia"
-   ]
-  },
-  "natural-gas": {
-   "about": "Gas alam di sini dikutip sebagai harga Henry Hub AS per MMBtu. Gas digunakan untuk pemanas, pembangkit listrik, dan industri.",
-   "drivers": [
-    "Cuaca dan permintaan pemanas",
-    "Tingkat penyimpanan dan produksi",
-    "Ekspor gas alam cair (LNG)"
    ],
-   "uses": [
-    "Pembangkit listrik",
-    "Pemanas dan memasak di rumah",
-    "Pupuk dan bahan kimia"
-   ]
-  },
-  "gasoline": {
-   "about": "Kontrak berjangka bensin mengikuti harga grosir bensin dalam dolar AS per galon.",
-   "drivers": [
-    "Harga minyak mentah",
-    "Output kilang dan musim berkendara",
-    "Persediaan dan regulasi"
-   ],
-   "uses": [
-    "Bahan bakar mobil"
-   ]
-  },
-  "heating-oil": {
-   "about": "Kontrak berjangka minyak pemanas mengikuti harga grosir solar dan bahan bakar pemanas dalam dolar AS per galon.",
-   "drivers": [
-    "Harga minyak mentah",
-    "Cuaca musim dingin",
-    "Permintaan solar dari truk dan industri"
-   ],
-   "uses": [
-    "Pemanas rumah",
-    "Bahan bakar solar"
-   ]
-  },
-  "wheat": {
-   "about": "Gandum adalah salah satu serealia pangan utama dunia. Harganya dikutip per bushel di bursa Chicago.",
-   "drivers": [
-    "Cuaca di wilayah tanam utama",
-    "Ekspor dari Rusia, Ukraina, AS, dan Uni Eropa",
-    "Stok, harga energi, dan dolar AS"
-   ],
-   "uses": [
-    "Roti, pasta, dan tepung",
-    "Pakan ternak"
-   ]
-  },
-  "corn": {
-   "about": "Jagung adalah serealia utama untuk pangan dan pakan, serta sumber etanol. Harganya dikutip per bushel di bursa Chicago.",
-   "drivers": [
-    "Panen AS dan Brasil",
-    "Permintaan etanol dan pakan ternak",
-    "Cuaca dan ekspor"
-   ],
-   "uses": [
-    "Pakan ternak",
-    "Bahan bakar etanol",
-    "Pangan dan sirup"
-   ]
+   "about": "Brent adalah acuan global untuk minyak mentah, dikutip per barel, dan menjadi harga bagi sebagian besar minyak yang diperdagangkan di luar AS."
   },
   "soybeans": {
    "about": "Kedelai diolah menjadi minyak dan bungkil. Harganya dikutip per bushel di bursa Chicago.",
@@ -704,284 +47,27 @@
    ]
   },
   "rice": {
-   "about": "Beras gabah adalah makanan pokok bagi miliaran orang. Harganya dikutip per hundredweight di bursa Chicago.",
+   "uses": [
+    "Pangan"
+   ],
+   "about": "Gabah adalah makanan pokok bagi miliaran orang. Harganya dikutip per hundredweight di bursa Chicago.",
    "drivers": [
     "Kondisi musim hujan dan panen di Asia",
     "Aturan ekspor India, Thailand, dan Vietnam",
     "Stok dan harga pangan"
-   ],
+   ]
+  },
+  "copper": {
    "uses": [
-    "Pangan"
-   ]
-  },
-  "sugar": {
-   "about": "Kontrak berjangka gula mentah mengikuti harga gula dunia, dikutip dalam dolar AS per pon.",
-   "drivers": [
-    "Panen tebu di Brasil dan India",
-    "Permintaan etanol di Brasil",
-    "Cuaca dan mata uang"
+    "Kabel listrik dan jaringan listrik",
+    "Konstruksi dan pipa air",
+    "Kendaraan listrik dan energi terbarukan"
    ],
-   "uses": [
-    "Makanan dan minuman",
-    "Etanol"
-   ]
-  },
-  "coffee": {
-   "about": "Kontrak berjangka kopi arabika mengikuti harga biji kopi dunia, dikutip dalam dolar AS per pon.",
+   "about": "Tembaga adalah logam industri acuan. Harganya dikutip per ton metrik dan dipantau sebagai tanda kesehatan ekonomi global.",
    "drivers": [
-    "Cuaca di Brasil dan Kolombia",
-    "Persediaan dan ekspor",
-    "Mata uang dan permintaan"
-   ],
-   "uses": [
-    "Minuman kopi"
-   ]
-  },
-  "cocoa": {
-   "about": "Kontrak berjangka kakao mengikuti harga biji kakao, dikutip dalam dolar AS per ton metrik.",
-   "drivers": [
-    "Panen di Pantai Gading dan Ghana",
-    "Penyakit dan cuaca",
-    "Permintaan cokelat"
-   ],
-   "uses": [
-    "Cokelat dan permen",
-    "Kosmetik"
-   ]
-  },
-  "cotton": {
-   "about": "Kontrak berjangka kapas mengikuti harga kapas mentah dunia, dikutip dalam dolar AS per pon.",
-   "drivers": [
-    "Cuaca di AS, India, dan China",
-    "Permintaan tekstil",
-    "Harga minyak dan mata uang"
-   ],
-   "uses": [
-    "Pakaian dan tekstil"
-   ]
-  },
-  "bitcoin": {
-   "about": "Bitcoin adalah kripto pertama dan terbesar. Diperdagangkan 24 jam di bursa dan pasokannya dibatasi 21 juta koin.",
-   "drivers": [
-    "Permintaan investor dan arus dana ETF",
-    "Suku bunga dan selera risiko",
-    "Regulasi dan berita"
-   ]
-  },
-  "ethereum": {
-   "about": "Ethereum adalah blockchain untuk kontrak pintar dan aplikasi, dan koinnya, ether, adalah kripto terbesar kedua.",
-   "drivers": [
-    "Penggunaan aplikasi Ethereum",
-    "Peningkatan jaringan dan biaya",
-    "Sentimen pasar"
-   ]
-  },
-  "bnb": {
-   "about": "BNB adalah koin dari BNB Chain dan ekosistem bursa Binance.",
-   "drivers": [
-    "Aktivitas dan biaya bursa",
-    "Pembakaran token",
-    "Regulasi"
-   ]
-  },
-  "xrp": {
-   "about": "XRP adalah kripto yang digunakan untuk pembayaran internasional yang cepat di XRP Ledger.",
-   "drivers": [
-    "Berita pengadilan dan regulator",
-    "Kemitraan dengan bank dan sistem pembayaran",
-    "Sentimen pasar"
-   ]
-  },
-  "solana": {
-   "about": "Solana adalah blockchain cepat untuk aplikasi dan pembayaran, dan SOL adalah koinnya.",
-   "drivers": [
-    "Aktivitas aplikasi dan token",
-    "Keandalan jaringan",
-    "Sentimen pasar"
-   ]
-  },
-  "cardano": {
-   "about": "Cardano adalah blockchain proof-of-stake, dan ADA adalah koinnya.",
-   "drivers": [
-    "Kemajuan pengembangan",
-    "Staking",
-    "Sentimen pasar"
-   ]
-  },
-  "dogecoin": {
-   "about": "Dogecoin dimulai sebagai koin lelucon dan menjadi salah satu kripto yang paling banyak diperdagangkan.",
-   "drivers": [
-    "Perhatian di media sosial",
-    "Sentimen pasar",
-    "Adopsi pembayaran"
-   ]
-  },
-  "tron": {
-   "about": "TRON adalah blockchain yang banyak dipakai untuk transfer stablecoin, dan TRX adalah koinnya.",
-   "drivers": [
-    "Aktivitas transfer stablecoin",
-    "Biaya jaringan",
-    "Sentimen pasar"
-   ]
-  },
-  "polkadot": {
-   "about": "Polkadot menghubungkan banyak blockchain, dan DOT adalah koinnya.",
-   "drivers": [
-    "Pengembangan jaringan",
-    "Staking",
-    "Sentimen pasar"
-   ]
-  },
-  "chainlink": {
-   "about": "Chainlink menyediakan data dunia nyata bagi blockchain, dan LINK adalah koinnya.",
-   "drivers": [
-    "Penggunaan oleh aplikasi lain",
-    "Kemitraan",
-    "Sentimen pasar"
-   ]
-  },
-  "litecoin": {
-   "about": "Litecoin adalah salah satu kripto tertua, dibuat untuk pembayaran yang lebih cepat dibanding Bitcoin.",
-   "drivers": [
-    "Harga Bitcoin",
-    "Adopsi pembayaran",
-    "Sentimen pasar"
-   ]
-  },
-  "avalanche": {
-   "about": "Avalanche adalah platform blockchain yang cepat, dan AVAX adalah koinnya.",
-   "drivers": [
-    "Aktivitas aplikasi",
-    "Peningkatan jaringan",
-    "Sentimen pasar"
-   ]
-  },
-  "sp500": {
-   "about": "S&P 500 melacak 500 perusahaan AS terbesar dan menjadi tolok ukur utama pasar saham AS.",
-   "drivers": [
-    "Laba perusahaan",
-    "Suku bunga dan inflasi",
-    "Berita ekonomi dan politik"
-   ]
-  },
-  "nasdaq": {
-   "about": "Nasdaq Composite melacak ribuan saham yang tercatat di Nasdaq, dengan bobot besar pada perusahaan teknologi.",
-   "drivers": [
-    "Laba perusahaan",
-    "Suku bunga dan inflasi",
-    "Berita ekonomi dan politik"
-   ]
-  },
-  "dow-jones": {
-   "about": "Dow Jones Industrial Average melacak 30 perusahaan besar AS.",
-   "drivers": [
-    "Laba perusahaan",
-    "Suku bunga dan inflasi",
-    "Berita ekonomi dan politik"
-   ]
-  },
-  "ftse-100": {
-   "about": "FTSE 100 melacak 100 perusahaan terbesar yang tercatat di London.",
-   "drivers": [
-    "Laba perusahaan",
-    "Suku bunga dan inflasi",
-    "Berita ekonomi dan politik"
-   ]
-  },
-  "dax": {
-   "about": "DAX melacak 40 perusahaan besar Jerman yang tercatat di Frankfurt.",
-   "drivers": [
-    "Laba perusahaan",
-    "Suku bunga dan inflasi",
-    "Berita ekonomi dan politik"
-   ]
-  },
-  "cac-40": {
-   "about": "CAC 40 melacak 40 perusahaan besar yang tercatat di Paris.",
-   "drivers": [
-    "Laba perusahaan",
-    "Suku bunga dan inflasi",
-    "Berita ekonomi dan politik"
-   ]
-  },
-  "nikkei-225": {
-   "about": "Nikkei 225 melacak 225 perusahaan besar yang tercatat di Tokyo.",
-   "drivers": [
-    "Laba perusahaan",
-    "Suku bunga dan inflasi",
-    "Berita ekonomi dan politik"
-   ]
-  },
-  "hang-seng": {
-   "about": "Indeks Hang Seng melacak perusahaan terbesar yang tercatat di Hong Kong.",
-   "drivers": [
-    "Laba perusahaan",
-    "Suku bunga dan inflasi",
-    "Berita ekonomi dan politik"
-   ]
-  },
-  "shanghai": {
-   "about": "Shanghai Composite melacak semua saham yang tercatat di Bursa Efek Shanghai.",
-   "drivers": [
-    "Laba perusahaan",
-    "Suku bunga dan inflasi",
-    "Berita ekonomi dan politik"
-   ]
-  },
-  "nifty-50": {
-   "about": "Nifty 50 melacak 50 perusahaan besar di Bursa Efek Nasional India.",
-   "drivers": [
-    "Laba perusahaan",
-    "Suku bunga dan inflasi",
-    "Berita ekonomi dan politik"
-   ]
-  },
-  "sensex": {
-   "about": "Sensex melacak 30 perusahaan besar di Bursa Efek Bombay.",
-   "drivers": [
-    "Laba perusahaan",
-    "Suku bunga dan inflasi",
-    "Berita ekonomi dan politik"
-   ]
-  },
-  "egx30": {
-   "about": "EGX 30 melacak 30 perusahaan paling aktif di Bursa Efek Mesir.",
-   "drivers": [
-    "Laba perusahaan",
-    "Suku bunga dan inflasi",
-    "Berita ekonomi dan politik"
-   ]
-  },
-  "tasi": {
-   "about": "Indeks Tadawul All Share melacak semua perusahaan yang tercatat di bursa saham Arab Saudi.",
-   "drivers": [
-    "Laba perusahaan",
-    "Suku bunga dan inflasi",
-    "Berita ekonomi dan politik"
-   ]
-  },
-  "bist-100": {
-   "about": "BIST 100 melacak 100 perusahaan terbesar di Borsa Istanbul.",
-   "drivers": [
-    "Laba perusahaan",
-    "Suku bunga dan inflasi",
-    "Berita ekonomi dan politik"
-   ]
-  },
-  "bovespa": {
-   "about": "Bovespa melacak perusahaan utama yang tercatat di bursa B3 Brasil.",
-   "drivers": [
-    "Laba perusahaan",
-    "Suku bunga dan inflasi",
-    "Berita ekonomi dan politik"
-   ]
-  },
-  "asx-200": {
-   "about": "ASX 200 melacak 200 perusahaan terbesar di bursa Australia.",
-   "drivers": [
-    "Laba perusahaan",
-    "Suku bunga dan inflasi",
-    "Berita ekonomi dan politik"
+    "Permintaan konstruksi dan manufaktur, terutama di China",
+    "Pasokan tambang dan persediaan",
+    "Dolar AS dan kebijakan perdagangan"
    ]
   },
   "tsx": {
@@ -992,21 +78,935 @@
     "Berita ekonomi dan politik"
    ]
   },
-  "kospi": {
-   "about": "KOSPI melacak semua saham biasa di Bursa Korea.",
+  "nasdaq": {
+   "drivers": [
+    "Laba perusahaan",
+    "Suku bunga dan inflasi",
+    "Berita ekonomi dan politik"
+   ],
+   "about": "Nasdaq Composite melacak ribuan saham yang tercatat di Nasdaq, dengan bobot besar pada perusahaan teknologi."
+  },
+  "gold": {
+   "uses": [
+    "Perhiasan dan hadiah",
+    "Batangan dan koin investasi",
+    "Elektronik dan kedokteran gigi"
+   ],
+   "drivers": [
+    "Suku bunga dan dolar AS",
+    "Inflasi serta ketidakpastian ekonomi atau politik",
+    "Pembelian bank sentral dan permintaan investasi"
+   ],
+   "about": "Emas adalah logam mulia yang paling banyak dimiliki dan secara tradisional menjadi penyimpan nilai. Harganya dikutip per troy ounce di seluruh dunia dan per gram atau tola di banyak pasar lokal, dengan perhiasan dijual berdasarkan karat dari 10K hingga 24K."
+  },
+  "lead": {
+   "uses": [
+    "Baterai kendaraan",
+    "Perisai radiasi",
+    "Kabel dan paduan"
+   ],
+   "drivers": [
+    "Permintaan mobil dan baterai",
+    "Pasokan dari daur ulang",
+    "Output tambang dan aturan lingkungan"
+   ],
+   "about": "Timbal adalah logam padat yang sebagian besar digunakan dalam baterai kendaraan. Harganya dikutip per ton metrik."
+  },
+  "polkadot": {
+   "about": "Polkadot menghubungkan banyak blockchain, dan DOT adalah koinnya.",
+   "drivers": [
+    "Pengembangan jaringan",
+    "Staking",
+    "Sentimen pasar"
+   ]
+  },
+  "natural-gas": {
+   "about": "Gas alam di sini dikutip sebagai harga Henry Hub AS per MMBtu. Gas digunakan untuk pemanas, pembangkit listrik, dan industri.",
+   "uses": [
+    "Pembangkit listrik",
+    "Pemanas dan memasak di rumah",
+    "Pupuk dan bahan kimia"
+   ],
+   "drivers": [
+    "Cuaca dan permintaan pemanas",
+    "Tingkat penyimpanan dan produksi",
+    "Ekspor gas alam cair (LNG)"
+   ]
+  },
+  "cac-40": {
+   "drivers": [
+    "Laba perusahaan",
+    "Suku bunga dan inflasi",
+    "Berita ekonomi dan politik"
+   ],
+   "about": "CAC 40 melacak 40 perusahaan besar yang tercatat di Paris."
+  },
+  "platinum": {
+   "drivers": [
+    "Permintaan dari konverter katalitik mobil",
+    "Pasokan tambang, terutama dari Afrika Selatan dan Rusia",
+    "Permintaan investasi dan harga emas"
+   ],
+   "about": "Platina adalah logam mulia yang langka dan padat, yang pada banyak periode lebih bernilai per berat dibanding emas. Harganya dikutip per troy ounce.",
+   "uses": [
+    "Konverter katalitik",
+    "Perhiasan",
+    "Industri kimia dan teknologi hidrogen"
+   ]
+  },
+  "bist-100": {
+   "drivers": [
+    "Laba perusahaan",
+    "Suku bunga dan inflasi",
+    "Berita ekonomi dan politik"
+   ],
+   "about": "BIST 100 melacak 100 perusahaan terbesar di Borsa Istanbul."
+  },
+  "tin": {
+   "drivers": [
+    "Permintaan elektronik dan chip",
+    "Pasokan tambang dari Indonesia, Myanmar, dan Peru",
+    "Persediaan dan aturan perdagangan"
+   ],
+   "about": "Timah adalah logam langka yang sebagian besar digunakan sebagai solder dalam elektronik. Harganya dikutip per ton metrik.",
+   "uses": [
+    "Solder untuk elektronik",
+    "Kaleng makanan",
+    "Bahan kimia"
+   ]
+  },
+  "gasoline": {
+   "about": "Kontrak berjangka bensin mengikuti harga grosir bensin dalam dolar AS per galon.",
+   "uses": [
+    "Bahan bakar mobil"
+   ],
+   "drivers": [
+    "Harga minyak mentah",
+    "Output kilang dan musim berkendara",
+    "Persediaan dan regulasi"
+   ]
+  },
+  "aluminum": {
+   "about": "Aluminium adalah logam ringan yang banyak digunakan, dihasilkan dari bauksit dengan jumlah listrik yang besar. Harganya dikutip per ton metrik.",
+   "uses": [
+    "Kemasan dan kaleng",
+    "Mobil dan pesawat",
+    "Konstruksi"
+   ],
+   "drivers": [
+    "Biaya energi untuk peleburan",
+    "Permintaan dari mobil, kemasan, dan konstruksi",
+    "Produksi China dan tarif perdagangan"
+   ]
+  },
+  "iron-ore": {
+   "about": "Bijih besi adalah bahan baku utama baja. Harga yang ditampilkan adalah untuk kandungan besi 62% yang dikirim ke China, per ton metrik.",
+   "drivers": [
+    "Produksi baja China",
+    "Pasokan dari Australia dan Brasil",
+    "Belanja properti dan infrastruktur"
+   ],
+   "uses": [
+    "Pembuatan baja"
+   ]
+  },
+  "cobalt": {
+   "about": "Kobalt adalah logam baterai yang sebagian besar ditambang di Republik Demokratik Kongo. Harganya dikutip per ton metrik.",
+   "drivers": [
+    "Permintaan kendaraan listrik dan baterai",
+    "Pasokan tambang Kongo dan aturan ekspor",
+    "Perubahan kimia baterai"
+   ],
+   "uses": [
+    "Baterai",
+    "Superalloy",
+    "Magnet"
+   ]
+  },
+  "lumber": {
+   "uses": [
+    "Rangka rumah",
+    "Furnitur dan kemasan"
+   ],
+   "about": "Kontrak berjangka kayu gergajian mengikuti harga kayu lunak yang digunakan untuk membangun rumah, dikutip per 1.000 board feet.",
+   "drivers": [
+    "Jumlah pembangunan rumah dan suku bunga KPR",
+    "Output penggergajian dan kebakaran hutan",
+    "Bea perdagangan antara AS dan Kanada"
+   ]
+  },
+  "coffee": {
+   "drivers": [
+    "Cuaca di Brasil dan Kolombia",
+    "Persediaan dan ekspor",
+    "Mata uang dan permintaan"
+   ],
+   "uses": [
+    "Minuman kopi"
+   ],
+   "about": "Kontrak berjangka kopi arabika mengikuti harga biji kopi dunia, dikutip dalam dolar AS per pon."
+  },
+  "steel-hrc": {
+   "drivers": [
+    "Permintaan AS dari mobil dan konstruksi",
+    "Tarif impor dan persaingan",
+    "Biaya bahan baku dan energi"
+   ],
+   "about": "Gulungan baja canai panas adalah produk baja datar yang digunakan dalam manufaktur. Harga yang ditampilkan adalah untuk pengiriman di Midwest AS per ton metrik.",
+   "uses": [
+    "Mobil dan peralatan rumah tangga",
+    "Pipa dan konstruksi"
+   ]
+  },
+  "cotton": {
+   "about": "Kontrak berjangka kapas mengikuti harga kapas mentah dunia, dikutip dalam dolar AS per pon.",
+   "uses": [
+    "Pakaian dan tekstil"
+   ],
+   "drivers": [
+    "Cuaca di AS, India, dan China",
+    "Permintaan tekstil",
+    "Harga minyak dan mata uang"
+   ]
+  },
+  "solana": {
+   "about": "Solana adalah blockchain cepat untuk aplikasi dan pembayaran, dan SOL adalah koinnya.",
+   "drivers": [
+    "Aktivitas aplikasi dan token",
+    "Keandalan jaringan",
+    "Sentimen pasar"
+   ]
+  },
+  "uranium": {
+   "drivers": [
+    "Pengaktifan kembali pembangkit nuklir dan reaktor baru",
+    "Output tambang, terutama dari Kazakhstan dan Kanada",
+    "Penimbunan oleh pemerintah dan sanksi"
+   ],
+   "about": "Uranium adalah bahan bakar pembangkit listrik tenaga nuklir. Harganya dikutip dalam dolar AS per pon U3O8.",
+   "uses": [
+    "Listrik tenaga nuklir",
+    "Isotop medis"
+   ]
+  },
+  "wti-oil": {
+   "drivers": [
+    "Keputusan produksi OPEC dan AS",
+    "Pertumbuhan ekonomi global",
+    "Persediaan, geopolitik, dan dolar AS"
+   ],
+   "about": "WTI adalah acuan minyak mentah AS, dikutip per barel dan dikirim di Cushing, Oklahoma.",
+   "uses": [
+    "Bensin, solar, dan bahan bakar jet",
+    "Plastik dan bahan kimia"
+   ]
+  },
+  "ethereum": {
+   "about": "Ethereum adalah blockchain untuk kontrak pintar dan aplikasi, dan koinnya, ether, adalah kripto terbesar kedua.",
+   "drivers": [
+    "Penggunaan aplikasi Ethereum",
+    "Peningkatan jaringan dan biaya",
+    "Sentimen pasar"
+   ]
+  },
+  "asx-200": {
+   "about": "ASX 200 melacak 200 perusahaan terbesar di bursa Australia.",
    "drivers": [
     "Laba perusahaan",
     "Suku bunga dan inflasi",
     "Berita ekonomi dan politik"
    ]
   },
+  "xrp": {
+   "about": "XRP adalah kripto yang digunakan untuk pembayaran internasional yang cepat di XRP Ledger.",
+   "drivers": [
+    "Berita pengadilan dan regulator",
+    "Kemitraan dengan bank dan sistem pembayaran",
+    "Sentimen pasar"
+   ]
+  },
+  "nickel": {
+   "about": "Nikel adalah logam yang digunakan untuk membuat baja tahan karat dan baterai. Harganya dikutip per ton metrik di London Metal Exchange.",
+   "uses": [
+    "Baja tahan karat",
+    "Baterai",
+    "Paduan"
+   ],
+   "drivers": [
+    "Permintaan baja tahan karat",
+    "Permintaan baterai kendaraan listrik",
+    "Pasokan dari Indonesia dan Filipina"
+   ]
+  },
   "euro-stoxx-50": {
-   "about": "Euro Stoxx 50 melacak 50 perusahaan besar di kawasan euro.",
+   "drivers": [
+    "Laba perusahaan",
+    "Suku bunga dan inflasi",
+    "Berita ekonomi dan politik"
+   ],
+   "about": "Euro Stoxx 50 melacak 50 perusahaan besar di kawasan euro."
+  },
+  "litecoin": {
+   "drivers": [
+    "Harga Bitcoin",
+    "Adopsi pembayaran",
+    "Sentimen pasar"
+   ],
+   "about": "Litecoin adalah salah satu kripto tertua, dibuat untuk pembayaran yang lebih cepat dibanding Bitcoin."
+  },
+  "hang-seng": {
+   "drivers": [
+    "Laba perusahaan",
+    "Suku bunga dan inflasi",
+    "Berita ekonomi dan politik"
+   ],
+   "about": "Indeks Hang Seng melacak perusahaan terbesar yang tercatat di Hong Kong."
+  },
+  "wheat": {
+   "uses": [
+    "Roti, pasta, dan tepung",
+    "Pakan ternak"
+   ],
+   "drivers": [
+    "Cuaca di wilayah tanam utama",
+    "Ekspor dari Rusia, Ukraina, AS, dan Uni Eropa",
+    "Stok, harga energi, dan dolar AS"
+   ],
+   "about": "Gandum adalah salah satu serealia pangan utama dunia. Harganya dikutip per bushel di bursa Chicago."
+  },
+  "kospi": {
+   "drivers": [
+    "Laba perusahaan",
+    "Suku bunga dan inflasi",
+    "Berita ekonomi dan politik"
+   ],
+   "about": "KOSPI melacak semua saham biasa di Bursa Korea."
+  },
+  "dogecoin": {
+   "drivers": [
+    "Perhatian di media sosial",
+    "Sentimen pasar",
+    "Adopsi pembayaran"
+   ],
+   "about": "Dogecoin dimulai sebagai koin lelucon dan menjadi salah satu kripto yang paling banyak diperdagangkan."
+  },
+  "shanghai": {
+   "drivers": [
+    "Laba perusahaan",
+    "Suku bunga dan inflasi",
+    "Berita ekonomi dan politik"
+   ],
+   "about": "Shanghai Composite melacak semua saham yang tercatat di Bursa Efek Shanghai."
+  },
+  "bnb": {
+   "about": "BNB adalah koin dari BNB Chain dan ekosistem bursa Binance.",
+   "drivers": [
+    "Aktivitas dan biaya bursa",
+    "Pembakaran token",
+    "Regulasi"
+   ]
+  },
+  "sugar": {
+   "uses": [
+    "Makanan dan minuman",
+    "Etanol"
+   ],
+   "drivers": [
+    "Panen tebu di Brasil dan India",
+    "Permintaan etanol di Brasil",
+    "Cuaca dan mata uang"
+   ],
+   "about": "Kontrak berjangka gula mentah mengikuti harga gula dunia, dikutip dalam dolar AS per pon."
+  },
+  "chainlink": {
+   "about": "Chainlink menyediakan data dunia nyata bagi blockchain, dan LINK adalah koinnya.",
+   "drivers": [
+    "Penggunaan oleh aplikasi lain",
+    "Kemitraan",
+    "Sentimen pasar"
+   ]
+  },
+  "steel": {
+   "about": "Baja adalah paduan besi yang digunakan hampir di setiap industri. Harga yang ditampilkan adalah untuk batang tulangan baja di China, dikonversi ke dolar AS per ton metrik.",
+   "drivers": [
+    "Permintaan konstruksi",
+    "Biaya bijih besi dan batu bara kokas",
+    "Batas produksi pemerintah"
+   ],
+   "uses": [
+    "Gedung dan jembatan",
+    "Mobil dan mesin"
+   ]
+  },
+  "dax": {
+   "drivers": [
+    "Laba perusahaan",
+    "Suku bunga dan inflasi",
+    "Berita ekonomi dan politik"
+   ],
+   "about": "DAX melacak 40 perusahaan besar Jerman yang tercatat di Frankfurt."
+  },
+  "avalanche": {
+   "about": "Avalanche adalah platform blockchain yang cepat, dan AVAX adalah koinnya.",
+   "drivers": [
+    "Aktivitas aplikasi",
+    "Peningkatan jaringan",
+    "Sentimen pasar"
+   ]
+  },
+  "silver": {
+   "uses": [
+    "Perhiasan dan peralatan makan dari perak",
+    "Panel surya dan elektronik",
+    "Batangan dan koin investasi"
+   ],
+   "drivers": [
+    "Permintaan industri dari panel surya dan elektronik",
+    "Harga emas dan dolar AS",
+    "Permintaan investasi untuk batangan dan koin"
+   ],
+   "about": "Perak adalah logam mulia sekaligus logam industri. Harganya dikutip per troy ounce dan dijual sebagai batangan, koin, dan perhiasan dalam kemurnian seperti 999, 925, dan 800."
+  },
+  "dow-jones": {
+   "drivers": [
+    "Laba perusahaan",
+    "Suku bunga dan inflasi",
+    "Berita ekonomi dan politik"
+   ],
+   "about": "Dow Jones Industrial Average melacak 30 perusahaan besar AS."
+  },
+  "palladium": {
+   "about": "Paladium adalah logam mulia yang langka, terutama digunakan dalam konverter katalitik mobil bensin. Harganya dikutip per troy ounce.",
+   "drivers": [
+    "Produksi mobil dan aturan emisi",
+    "Pasokan tambang dari Rusia dan Afrika Selatan",
+    "Substitusi dengan platina"
+   ],
+   "uses": [
+    "Konverter katalitik",
+    "Elektronik",
+    "Kedokteran gigi dan perhiasan"
+   ]
+  },
+  "sp500": {
+   "drivers": [
+    "Laba perusahaan",
+    "Suku bunga dan inflasi",
+    "Berita ekonomi dan politik"
+   ],
+   "about": "S&P 500 melacak 500 perusahaan AS terbesar dan menjadi tolok ukur utama pasar saham AS."
+  },
+  "heating-oil": {
+   "drivers": [
+    "Harga minyak mentah",
+    "Cuaca musim dingin",
+    "Permintaan solar dari truk dan industri"
+   ],
+   "about": "Kontrak berjangka minyak pemanas mengikuti harga grosir solar dan bahan bakar pemanas dalam dolar AS per galon.",
+   "uses": [
+    "Pemanas rumah",
+    "Bahan bakar solar"
+   ]
+  },
+  "bitcoin": {
+   "drivers": [
+    "Permintaan investor dan arus dana ETF",
+    "Suku bunga dan selera risiko",
+    "Regulasi dan berita"
+   ],
+   "about": "Bitcoin adalah kripto pertama dan terbesar. Diperdagangkan 24 jam di bursa dan pasokannya dibatasi 21 juta koin."
+  },
+  "corn": {
+   "drivers": [
+    "Panen AS dan Brasil",
+    "Permintaan etanol dan pakan ternak",
+    "Cuaca dan ekspor"
+   ],
+   "about": "Jagung adalah serealia utama untuk pangan dan pakan, serta sumber etanol. Harganya dikutip per bushel di bursa Chicago.",
+   "uses": [
+    "Pakan ternak",
+    "Bahan bakar etanol",
+    "Pangan dan sirup"
+   ]
+  },
+  "ftse-100": {
+   "drivers": [
+    "Laba perusahaan",
+    "Suku bunga dan inflasi",
+    "Berita ekonomi dan politik"
+   ],
+   "about": "FTSE 100 melacak 100 perusahaan terbesar yang tercatat di London."
+  },
+  "nifty-50": {
+   "about": "Nifty 50 melacak 50 perusahaan besar di Bursa Efek Nasional India.",
+   "drivers": [
+    "Laba perusahaan",
+    "Suku bunga dan inflasi",
+    "Berita ekonomi dan politik"
+   ]
+  },
+  "cocoa": {
+   "drivers": [
+    "Panen di Pantai Gading dan Ghana",
+    "Penyakit dan cuaca",
+    "Permintaan cokelat"
+   ],
+   "uses": [
+    "Cokelat dan permen",
+    "Kosmetik"
+   ],
+   "about": "Kontrak berjangka kakao mengikuti harga biji kakao, dikutip dalam dolar AS per ton metrik."
+  },
+  "lithium": {
+   "drivers": [
+    "Penjualan kendaraan listrik",
+    "Pasokan dari tambang dan kilang baru",
+    "Kebijakan pemerintah tentang baterai"
+   ],
+   "about": "Litium karbonat adalah bahan baku utama baterai isi ulang. Harga yang ditampilkan adalah untuk karbonat kelas baterai di China, dikonversi ke dolar AS per ton metrik.",
+   "uses": [
+    "Baterai kendaraan listrik",
+    "Ponsel dan laptop",
+    "Penyimpanan energi"
+   ]
+  },
+  "cardano": {
+   "about": "Cardano adalah blockchain proof-of-stake, dan ADA adalah koinnya.",
+   "drivers": [
+    "Kemajuan pengembangan",
+    "Staking",
+    "Sentimen pasar"
+   ]
+  },
+  "sensex": {
+   "drivers": [
+    "Laba perusahaan",
+    "Suku bunga dan inflasi",
+    "Berita ekonomi dan politik"
+   ],
+   "about": "Sensex melacak 30 perusahaan besar di Bursa Efek Bombay."
+  },
+  "egx30": {
+   "drivers": [
+    "Laba perusahaan",
+    "Suku bunga dan inflasi",
+    "Berita ekonomi dan politik"
+   ],
+   "about": "EGX 30 melacak 30 perusahaan paling aktif di Bursa Efek Mesir."
+  },
+  "bovespa": {
+   "about": "Bovespa melacak perusahaan utama yang tercatat di bursa B3 Brasil.",
+   "drivers": [
+    "Laba perusahaan",
+    "Suku bunga dan inflasi",
+    "Berita ekonomi dan politik"
+   ]
+  },
+  "nikkei-225": {
+   "drivers": [
+    "Laba perusahaan",
+    "Suku bunga dan inflasi",
+    "Berita ekonomi dan politik"
+   ],
+   "about": "Nikkei 225 melacak 225 perusahaan besar yang tercatat di Tokyo."
+  },
+  "tasi": {
+   "about": "Indeks Tadawul All Share melacak semua perusahaan yang tercatat di bursa saham Arab Saudi.",
    "drivers": [
     "Laba perusahaan",
     "Suku bunga dan inflasi",
     "Berita ekonomi dan politik"
    ]
   }
+ },
+ "ui": {
+  "col_7d": "7 hari",
+  "rall": "Semua",
+  "p_90d": "3 bulan",
+  "contact_send": "Kirim",
+  "about_crypto": "{a} adalah aset kripto. Harganya ditentukan oleh perdagangan di bursa yang berlangsung 24 jam dan bisa berubah dengan cepat. Halaman ini menampilkan harga langsung, perubahan dalam berbagai periode, dan harga dalam mata uang lain.",
+  "nav_coins": "Koin & satuan",
+  "est_retail": "Estimasi harga eceran termasuk ongkos pembuatan",
+  "u_sheet": "lembar",
+  "updated": "Diperbarui {t}",
+  "elec_h": "Listrik rumah tangga",
+  "per": "per {u}",
+  "alerts_title": "Peringatan harga",
+  "cmp_page_title": "Bandingkan harga dan rasio di {country}",
+  "roi_profit": "Untung atau rugi",
+  "costs_note": "Angka-angka ini berubah perlahan, diperbarui setiap beberapa bulan, dan hanya ditampilkan jika ada sumber yang dipublikasikan.",
+  "r1y": "1 Tahun",
+  "about": "Tentang",
+  "used_note": "Perhiasan bekas biasanya dibeli kembali di bawah harga baru. Ini adalah estimasi umum.",
+  "related_title": "Pencarian populer",
+  "dev_get": "Dapatkan kunci",
+  "contact_err": "Pesan tidak dapat dikirim. Silakan coba lagi nanti.",
+  "atl": "Terendah dalam data kami",
+  "units_title": "Konverter satuan",
+  "u_ton": "ton metrik",
+  "alert_above": "Naik di atas",
+  "alerts_cta": "Buat peringatan",
+  "cookies": "Kebijakan cookie",
+  "nav_rates": "Kurs",
+  "uses_title": "Kegunaannya",
+  "per_kwh": "per kWh",
+  "fc_h_end2027": "Akhir 2027",
+  "calc_value": "Estimasi nilai",
+  "global_vs_local": "Harga global vs. lokal",
+  "footer_note": "Harga bersifat indikatif dan mungkin tertunda. Bukan saran investasi.",
+  "conv_from": "Dari",
+  "p_7d": "1 minggu",
+  "alert_err": "Notifikasi tidak dapat disimpan. Periksa email dan harga, lalu coba lagi.",
+  "coin_value": "Nilai emas",
+  "q3": "Seberapa sering harga diperbarui?",
+  "u_cwt": "hundredweight",
+  "dev_usage": "Kirim kunci di header x-api-key.",
+  "alert_submit": "Buat notifikasi",
+  "per_litre": "per liter",
+  "range52": "Kisaran 52 minggu",
+  "calc_karat": "Karat",
+  "roi_amount": "Jumlah",
+  "cmp_desc": "Bandingkan dua aset apa pun: rasio di antara keduanya dari waktu ke waktu, misalnya rasio emas terhadap perak.",
+  "contact_title": "Kirim pesan kepada kami",
+  "calc_unit": "Satuan",
+  "developers": "API untuk pengembang",
+  "col_24h": "24 jam",
+  "source_note": "Sumber: {s}. Harga bersifat indikatif dan mungkin tertunda.",
+  "list_title": "Harga logam, energi, komoditas, dan kripto di {country}",
+  "about_index": "{a} mengukur kinerja sekelompok saham. Nilainya dalam poin indeks dan bergerak mengikuti harga saham perusahaan-perusahaannya.",
+  "cmp_b": "Aset kedua",
+  "rates_page_title": "Kurs valuta asing dan konverter mata uang di {country}",
+  "r5y": "5 Tahun",
+  "u_mbf": "1.000 board feet",
+  "fc_implied": "Pergerakan tersirat",
+  "dev_purpose": "Apa yang akan Anda buat?",
+  "title_idx": "Indeks {a} hari ini | nilai langsung dan grafik",
+  "fc_faq2_a": "Sering kali tidak tepat. Pada 2025, target yang diterbitkan bank berada di bawah harga penutupan emas yang sebenarnya pada akhir tahun. Anggap setiap target sebagai skenario dari satu bank, dan perhatikan bagaimana target itu direvisi.",
+  "alert_title": "Dapatkan notifikasi harga",
+  "u_share": "saham",
+  "alerts_desc": "Dapatkan notifikasi saat harga mencapai target Anda, lewat ponsel atau email.",
+  "fc_h_h22026": "Paruh kedua 2026",
+  "geo_ask": "Tampilkan harga untuk {country} dalam {cur}?",
+  "dev_title": "API harga gratis",
+  "ath": "Tertinggi dalam data kami",
+  "est_note": "Hanya estimasi. Toko berbeda dalam pajak, ongkos pembuatan, dan margin.",
+  "fc_table": "Prakiraan harga emas dari bank",
+  "desc_idx": "Nilai indeks {a} langsung, perubahan harian, dan grafik harga. Diperbarui setiap beberapa menit.",
+  "fc_ytd": "Tahun ini",
+  "about_title": "Tentang {a}",
+  "delayed": "Tertunda",
+  "fc_drivers": "Faktor yang mendasari prakiraan",
+  "unit_label": "Satuan",
+  "bigmac_note": "Satu Big Mac di {country}, cara sederhana untuk membandingkan biaya hidup",
+  "alert_below": "Turun di bawah",
+  "calc_page_title": "Kalkulator emas dan kalkulator zakat di {country}",
+  "used_col": "Beli kembali per gram",
+  "fuel_h": "Harga BBM",
+  "markets_sub": "Harga langsung dalam {cur}",
+  "contact_msg": "Pesan",
+  "alert_target": "Harga target ({cur})",
+  "p_5y": "5 tahun",
+  "coins_title": "Koin emas dan satuan di {country}: nilai kandungan emas",
+  "bigmac_h": "Harga Big Mac",
+  "contact_email": "Email Anda",
+  "tail_title": "Harga {a} hari ini | nilai langsung dan grafik",
+  "calc_note": "Berdasarkan harga global. Toko membeli emas bekas di bawah angka ini.",
+  "tail_list_desc": "Harga langsung saham global, lebih banyak kripto, pasangan mata uang, dan komoditas tambahan, lengkap dengan grafik dan kinerja.",
+  "used_title": "{a} bekas dan rongsok: harga beli kembali per gram dalam {cur}",
+  "lpg": "LPG (autogas)",
+  "sample_note": "Data contoh",
+  "coins_desc": "Nilai kandungan emas dari koin populer dan satuan emas lokal di {country}, dalam {cur}, berdasarkan harga emas langsung.",
+  "about_commodity": "{a} adalah komoditas yang diperdagangkan. Harganya mengikuti penawaran, permintaan, cuaca, mata uang, dan berita. Halaman ini menampilkan harga terakhir, perubahan dalam berbagai periode, dan harga dalam mata uang lain.",
+  "u_mmbtu": "MMBtu",
+  "terms": "Ketentuan penggunaan",
+  "fc_desc": "Apa yang diprakirakan bank-bank besar untuk harga emas: setiap target yang diterbitkan beserta sumber dan tanggalnya, pergerakan tersirat dari harga hari ini, serta rentang 52 minggu emas.",
+  "conv_title": "Konverter mata uang",
+  "history_note": "Riwayat dibuat dari harga penutupan harian.",
+  "units_value": "Nilai",
+  "search_ph": "Cari misalnya harga {a} di {country}…",
+  "cmp_a": "Aset pertama",
+  "fc_note": "Prakiraan adalah estimasi penerbit berdasarkan asumsi yang dinyatakannya, bukan janji. Bank merevisi target ini sepanjang tahun, dan revisi tersebut merupakan bagian dari gambaran keseluruhan.",
+  "geo_yes": "Ya, ganti",
+  "markets_title": "Logam, energi, pertanian, dan kripto",
+  "cat_index": "Indeks saham",
+  "fc_title": "Prakiraan harga emas",
+  "cat_energy": "Energi",
+  "calc_tools_desc": "Kalkulator nilai emas, zakat, keuntungan, dan satuan.",
+  "coin_pure": "Emas murni",
+  "zakat_gold_g": "Emas Anda, dalam gram (setara 24K)",
+  "u_ounce": "ons",
+  "nav_all": "Pasar",
+  "cat_stock": "Saham",
+  "u_lb": "pon",
+  "zakat_silver_g": "Perak Anda, dalam gram",
+  "conv_amount": "Jumlah",
+  "dev_request": "Dapatkan kunci API gratis",
+  "alert_ok": "Notifikasi disimpan. Kami akan mengirim email sekali saat harga mencapai target Anda.",
+  "karat": "Karat",
+  "units_to": "Ke",
+  "u_gram": "gram",
+  "petrol95": "Bensin (oktan 95)",
+  "rates_title": "Kurs terhadap {cur}",
+  "conv_result": "{amount} {from} = {value} {to}",
+  "costs_desc": "Harga BBM terbaru, tarif listrik rumah tangga, dan harga Big Mac di {country} dalam {cur}, beserta sumbernya.",
+  "bars_note": "Harga toko yang umum berdasarkan harga global ditambah premi yang biasa. Harga sebenarnya berbeda tiap toko dan hari.",
+  "dev_err": "Kunci tidak dapat dibuat. Periksa email dan coba lagi.",
+  "bar_buy": "Beli dari toko",
+  "fc_faq1_q": "Berapa prakiraan harga emas untuk 2026?",
+  "zakat_note": "Zakat wajib atas harta yang dimiliki selama satu tahun hijriah dan melebihi nisab. Ini hanya panduan, tanyakan kepada ulama tentang kasus Anda.",
+  "theme": "Tema",
+  "p_ytd": "Sejak awal tahun",
+  "fc_lo52": "Terendah 52 minggu",
+  "coin_fine": "Kemurnian",
+  "q2": "Mengapa harga lokal berbeda dengan harga global?",
+  "desc": "Harga {a} langsung di {country} dalam {cur}: per gram, ons, dan kilo, grafik harga, serta harga global vs. lokal. Diperbarui setiap beberapa menit.",
+  "about_forex": "{a} menunjukkan berapa unit mata uang kedua yang bisa dibeli dengan satu unit mata uang pertama. Kurs bergerak mengikuti suku bunga, inflasi, perdagangan, dan berita ekonomi kedua negara.",
+  "roi_buy": "Harga beli",
+  "cmp_ratio": "Rasio (pertama dibagi kedua)",
+  "global_price": "Harga global",
+  "privacy": "Kebijakan privasi",
+  "cat_forex": "Pasangan mata uang",
+  "col_ounce": "Per ons",
+  "geo_no": "Tidak, terima kasih",
+  "costs_asof": "Data per {date}",
+  "language": "Bahasa",
+  "perf_title": "Kinerja",
+  "roi_now": "Harga saat ini",
+  "elec_note": "Rata-rata harga per kWh untuk rumah tangga termasuk semua pajak",
+  "coin_weight": "Berat",
+  "costs_title": "Biaya hidup di {country}: harga BBM, listrik, dan Big Mac",
+  "bars_title": "Batangan dan koin {a}: harga beli dan jual dalam {cur}",
+  "currencies_title": "Harga {a} dalam mata uang lain",
+  "faq_title": "Pertanyaan yang sering diajukan",
+  "costs_source": "Sumber: {src}",
+  "local_estimate": "Estimasi lokal",
+  "price": "Harga",
+  "calc_title": "Kalkulator nilai emas",
+  "drivers_title": "Faktor yang menggerakkan harga",
+  "zakat_nisab_silver": "Nisab perak (595 gram)",
+  "fc_current": "Harga emas hari ini",
+  "fc_faq2_q": "Apakah prakiraan emas dari bank menjadi kenyataan?",
+  "fc_h_end2026": "Akhir 2026",
+  "calc_weight": "Berat",
+  "alert_email": "Email Anda",
+  "title": "Harga {a} di {country} hari ini | per {u} dalam {cur}",
+  "cat_agri": "Pertanian",
+  "q1": "Berapa harga {a} di {country} hari ini?",
+  "nav_compare": "Bandingkan",
+  "since": "Riwayat sejak {d}",
+  "fc_context": "Emas dalam konteks",
+  "dev_key": "Kunci API Anda (simpan sekarang, hanya ditampilkan sekali)",
+  "tail_list_title": "Saham, kripto, pasangan mata uang, dan komoditas lainnya",
+  "r1d": "1 Hari",
+  "contact": "Kontak",
+  "bar_prem": "Premi di atas harga spot",
+  "p_30d": "1 bulan",
+  "today": "hari ini",
+  "nav_costs": "Biaya",
+  "u_gallon": "galon",
+  "dev_email": "Email Anda",
+  "zakat_nisab_gold": "Nisab emas (85 gram)",
+  "about_stock": "Saham {a} diperdagangkan dalam {c}. Halaman ini menampilkan harga terakhir yang mungkin tertunda, perubahan hari ini dan dalam periode lebih panjang, serta harga yang sama dalam mata uang lain.",
+  "cat_crypto": "Kripto",
+  "purity": "Kemurnian",
+  "bar_sell": "Jual kembali",
+  "a1": "Harga {a} di {country} hari ini adalah {p} {cur} per {u}. Ini adalah harga spot global yang dikonversi dengan kurs terbaru dan diperbarui setiap beberapa menit.",
+  "diesel": "Solar",
+  "u_point": "poin",
+  "col_gram": "Per gram",
+  "u_m3": "meter kubik",
+  "cat_construction": "Bahan konstruksi",
+  "fc_hi52": "Tertinggi 52 minggu",
+  "zakat_below": "Di bawah nisab: tidak ada zakat yang wajib untuk jumlah ini.",
+  "fc_source": "Sumber",
+  "fc_published": "Diterbitkan",
+  "a3": "Harga pasar langsung diperbarui setiap beberapa menit. Harga tanpa umpan langsung diperbarui secara manual dan menampilkan waktu pembaruan terakhir.",
+  "cat_precious": "Logam mulia",
+  "tail_desc": "Harga {a} langsung dengan grafik dan kinerja dalam 1 minggu, 1 bulan, 1 tahun, dan lainnya. Diperbarui setiap beberapa menit.",
+  "r1w": "1 Minggu",
+  "country": "Negara",
+  "cat_industrial": "Logam industri",
+  "dev_endpoints": "Endpoint",
+  "u_coin": "koin",
+  "rates_desc": "Kurs langsung mata uang utama dunia terhadap {cur}, plus konverter mata uang.",
+  "u_tola": "tola",
+  "search_btn": "Cari",
+  "rates_sub": "Kurs tengah pasar, diperbarui setiap jam",
+  "p_1y": "1 tahun",
+  "conv_to": "Ke",
+  "nav_calc": "Kalkulator",
+  "fc_horizon": "Jangka waktu",
+  "roi_title": "Kalkulator keuntungan",
+  "units_from": "Dari",
+  "u_rate": "kurs",
+  "coins_note": "Hanya kandungan emas, pada harga spot langsung. Harga toko menambahkan premi, ongkos pembuatan, dan pajak, sehingga lebih tinggi.",
+  "fc_target": "Target",
+  "disclaimer": "Penafian",
+  "cmp_title": "Bandingkan dua aset",
+  "roi_pct": "Imbal hasil",
+  "retail_basis": "Berdasarkan {n} sumber lokal, diperiksa {d}.",
+  "nav_dev": "Pengembang",
+  "fc_faq1_a": "Tidak ada satu prakiraan tunggal. Bank-bank yang dilacak di atas menerbitkan target dari {low} hingga {high} dolar AS per ons troy untuk akhir 2026, masing-masing dengan asumsi berbeda mengenai pembelian oleh bank sentral, suku bunga, dan dolar.",
+  "r1m": "1 Bulan",
+  "u_kilo": "kilo",
+  "u_bushel": "bushel",
+  "zakat_due": "Zakat yang wajib (2,5%)",
+  "fc_ath": "Tertinggi sepanjang masa",
+  "dev_desc": "Gunakan harga kami di aplikasi atau situs Anda sendiri. Kunci gratis dibatasi 1.000 permintaan per hari. Mohon cantumkan nama situs kami.",
+  "contact_name": "Nama Anda",
+  "cmp_now": "Sekarang",
+  "u_barrel": "barel",
+  "alert_privacy": "Kami hanya menggunakan email Anda untuk mengirim notifikasi ini.",
+  "zakat_title": "Zakat emas dan perak",
+  "calc_page_desc": "Hitung nilai emas Anda berdasarkan berat dan karat dalam {cur}, dan cek zakat emas serta perak dengan harga hari ini.",
+  "bar_size": "Ukuran",
+  "fc_h_q42026": "Rata-rata Q4 2026",
+  "a2": "Toko menambahkan ongkos pembuatan, pajak, bea impor, dan margin penjual di atas harga spot global, sehingga harga eceran di {country} biasanya lebih tinggi.",
+  "contact_ok": "Terima kasih. Pesan Anda sudah terkirim.",
+  "fc_bank": "Bank",
+  "karat_title": "{a} berdasarkan karat",
+  "list_desc": "Harga langsung emas, perak, platinum, tembaga, minyak, gas, gandum, kopi, indeks saham, Bitcoin, dan lainnya dalam {cur}."
+ },
+ "assets": {
+  "corn": "Jagung",
+  "brent-oil": "Minyak mentah Brent",
+  "wti-oil": "Minyak mentah WTI",
+  "tron": "TRON",
+  "euro-stoxx-50": "Euro Stoxx 50",
+  "platinum": "Platina",
+  "wheat": "Gandum",
+  "coffee": "Kopi",
+  "shanghai": "Shanghai Composite",
+  "sawnwood": "Kayu gergajian (Malaysia)",
+  "ftse-100": "FTSE 100",
+  "cac-40": "CAC 40",
+  "feeder-cattle": "Sapi bakalan",
+  "silver": "Perak",
+  "live-cattle": "Sapi hidup",
+  "dogecoin": "Dogecoin",
+  "gold": "Emas",
+  "beef": "Daging sapi",
+  "rubber": "Karet alam",
+  "milk": "Susu (Kelas III)",
+  "tsx": "S&P/TSX Composite",
+  "tin": "Timah",
+  "dap": "Pupuk DAP",
+  "nikkei-225": "Nikkei 225",
+  "palladium": "Paladium",
+  "potash": "Pupuk kalium (kalium klorida)",
+  "coal": "Batu bara (Newcastle)",
+  "polkadot": "Polkadot",
+  "bnb": "BNB",
+  "steel": "Baja",
+  "litecoin": "Litecoin",
+  "sugar": "Gula",
+  "plywood": "Kayu lapis",
+  "bist-100": "BIST 100",
+  "aluminum": "Aluminium",
+  "oats": "Gandum oat",
+  "egx30": "EGX 30",
+  "nasdaq": "Nasdaq Composite",
+  "orange": "Jeruk",
+  "tea": "Teh",
+  "tasi": "Tadawul All Share (TASI)",
+  "cotton": "Kapas",
+  "sp500": "S&P 500",
+  "kospi": "KOSPI",
+  "coconut-oil": "Minyak kelapa",
+  "banana": "Pisang",
+  "chainlink": "Chainlink",
+  "lumber": "Kayu gergajian",
+  "chicken": "Ayam",
+  "sunflower-oil": "Minyak bunga matahari",
+  "fish-meal": "Tepung ikan",
+  "uranium": "Uranium",
+  "soybeans": "Kedelai",
+  "cocoa": "Kakao",
+  "lithium": "Litium",
+  "rapeseed-oil": "Minyak kanola",
+  "dax": "DAX",
+  "solana": "Solana",
+  "bovespa": "Bovespa",
+  "avalanche": "Avalanche",
+  "ethereum": "Ethereum",
+  "orange-juice": "Jus jeruk",
+  "palm-oil": "Minyak sawit",
+  "nickel": "Nikel",
+  "nifty-50": "Nifty 50",
+  "urea": "Pupuk urea",
+  "lean-hogs": "Babi potong",
+  "soybean-meal": "Bungkil kedelai",
+  "iron-ore": "Bijih besi",
+  "heating-oil": "Minyak pemanas",
+  "natural-gas": "Gas alam",
+  "zinc": "Seng",
+  "asx-200": "ASX 200",
+  "cobalt": "Kobalt",
+  "lead": "Timbal",
+  "sensex": "Sensex",
+  "copper": "Tembaga",
+  "cardano": "Cardano",
+  "rice": "Beras",
+  "xrp": "XRP",
+  "phosphate-rock": "Batuan fosfat",
+  "dow-jones": "Dow Jones",
+  "bitcoin": "Bitcoin",
+  "soybean-oil": "Minyak kedelai",
+  "gasoline": "Bensin",
+  "hang-seng": "Hang Seng"
+ },
+ "kw": {
+  "used": "bekas",
+  "live": "live",
+  "price": "harga",
+  "today": "hari ini",
+  "rate": "kurs",
+  "chart": "grafik",
+  "bar": "batangan",
+  "convert": "konversi",
+  "ounce": "ons",
+  "karat": "karat",
+  "calculator": "kalkulator",
+  "zakat": "zakat",
+  "per_gram": "per gram"
+ },
+ "legal": {
+  "contact": [
+   "Pertanyaan, koreksi, atau permintaan kerja sama: gunakan alamat kontak yang dipublikasikan di halaman ini setelah situs aktif.",
+   "Jika Anda melihat harga yang salah, beri tahu kami asetnya, negaranya, dan di mana Anda melihat nilai yang benar."
+  ],
+  "cookies": [
+   "Kami hanya menggunakan penyimpanan peramban yang diperlukan untuk mengingat bahasa, negara, dan tema Anda.",
+   "Iklan, jika diaktifkan, ditampilkan oleh Google AdSense, yang dapat memasang cookie untuk menampilkan iklan yang relevan. Anda dapat mengelolanya di pengaturan iklan Google Anda.",
+   "Pengunjung di wilayah yang mewajibkan persetujuan akan diminta izin sebelum cookie iklan digunakan."
+  ],
+  "privacy": [
+   "Kami tidak meminta akun atau data pribadi. Kami hanya menyimpan pilihan bahasa, negara, dan tema Anda di peramban.",
+   "Iklan, jika diaktifkan, disajikan oleh Google AdSense, yang mungkin menggunakan cookie untuk menampilkan iklan yang relevan. Anda dapat mengaturnya di pengaturan iklan Google.",
+   "Statistik kunjungan anonim dan agregat dapat dikumpulkan untuk meningkatkan situs."
+  ],
+  "disclaimer": [
+   "{site} bukan pialang, bank, atau penasihat keuangan dan tidak memberikan saran investasi.",
+   "Estimasi harga eceran lokal, premi batangan, dan angka beli kembali adalah perkiraan yang disusun dari sumber publik. Toko berbeda-beda, selalu konfirmasi harga dengan penjual.",
+   "Kinerja masa lalu tidak memprediksi hasil di masa depan. Berinvestasi di logam, saham, dan kripto mengandung risiko, termasuk kehilangan uang yang diinvestasikan."
+  ],
+  "developers": [
+   "API harga kami gratis untuk proyek kecil. Buat kunci di bawah dan kirimkan di header x-api-key.",
+   "Endpoint: /v1/overview untuk semua harga dan kinerja, /v1/chart/SYMBOL?days=365 untuk riwayat, /v1/rates untuk kurs.",
+   "Kunci gratis mengizinkan 1.000 permintaan per hari. Respons disimpan dalam cache selama satu menit, mohon jangan memanggil lebih sering dari itu.",
+   "Mohon cantumkan nama situs saat Anda menampilkan harga kami."
+  ],
+  "about": [
+   "{site} menampilkan harga langsung emas, perak, logam lain, energi, hasil pertanian, saham, indeks, kripto, dan mata uang dalam mata uang Anda sendiri, untuk banyak negara dan bahasa.",
+   "Harga berasal dari umpan data pasar publik dan diperbarui setiap beberapa menit. Sebagian harga diperbarui dari halaman publik atau secara manual dan menunjukkan sumbernya.",
+   "Estimasi harga eceran lokal menambahkan pajak, ongkos pembuatan, dan premi pedagang yang umum ke harga global, dengan sumber dan tanggal yang ditampilkan. Ini adalah estimasi, bukan penawaran harga.",
+   "Kami juga menyediakan kalkulator nilai emas, zakat, keuntungan, dan satuan, konverter mata uang, serta notifikasi harga."
+  ],
+  "terms": [
+   "Dengan menggunakan {site}, Anda menyetujui ketentuan ini. Situs ini disediakan untuk informasi umum.",
+   "Harga, grafik, dan estimasi bersifat indikatif, dapat tertunda atau keliru, dan tidak boleh dijadikan satu-satunya dasar untuk transaksi atau pembelian.",
+   "Anda tidak boleh menyalin data dalam jumlah besar atau menjualnya kembali. Untuk akses otomatis, gunakan API gratis kami dan cantumkan nama situs.",
+   "Kami dapat mengubah atau menghentikan bagian mana pun dari layanan kapan saja dan kami tidak bertanggung jawab atas kerugian akibat penggunaannya."
+  ]
  }
 }
