@@ -3,7 +3,8 @@
 const CRAWLERS = [
   "Googlebot", "Bingbot", "Applebot", "YandexBot", "Baiduspider", "Naverbot",
   "Seznambot", "DuckDuckBot",
-  "GPTBot", "OAI-SearchBot", "ClaudeBot", "PerplexityBot", "Google-Extended", "CCBot",
+  "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
+  "PerplexityBot", "Perplexity-User", "Google-Extended", "CCBot", "Applebot-Extended", "Meta-ExternalAgent",
 ];
 export function GET({ site }: { site?: URL }) {
   const base = (site?.toString() ?? "").replace(/\/$/, "");

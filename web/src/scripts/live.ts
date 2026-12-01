@@ -251,7 +251,22 @@ if (page) {
       $("geo-text")!.textContent = boot.ui.geo_ask.replace("{country}", target.name).replace("{cur}", target.cur);
       $("geo-yes")!.textContent = boot.ui.geo_yes; $("geo-no")!.textContent = boot.ui.geo_no;
       $("geo")!.classList.add("show");
-      const targetHref = `/${target.lang}/${target.code.toLowerCase()}/${boot.slug ? boot.slug + "/" : ""}`;
+      // Keep the visitor on the same page in the target country ONLY when that
+      // page is actually generated there; otherwise land on the country's home.
+      // (Country pages exist for priced core assets; lite countries only for
+      // silver/platinum/palladium; tail assets live on /{lang}/p/{slug}/;
+      // gold IS the country home, so its slug must never be appended.)
+      const tc = COUNTRIES.find((x) => x.code === target.code);
+      let targetHref = `/${target.lang}/${target.code.toLowerCase()}/`;
+      if (boot.view === "markets") targetHref += "markets/";
+      else if (boot.view === "rates") targetHref += "rates/";
+      else if (boot.view === "calc") targetHref += "calculators/";
+      else if (boot.view === "compare") { if (!tc?.lite) targetHref += "compare/"; }
+      else if (boot.view === "asset") {
+        const cur = ASSETS.find((x) => x.slug === boot.slug);
+        if (cur?.tail) targetHref = `/${target.lang}/p/${cur.slug}/`;
+        else if (cur && cur.slug !== "gold" && (!tc?.lite || ["silver", "platinum", "palladium"].includes(cur.slug))) targetHref += `${cur.slug}/`;
+      }
       $("geo-yes")!.onclick = () => { localStorage.setItem("pref", JSON.stringify({ path: targetHref })); location.href = targetHref; };
       $("geo-no")!.onclick = () => { localStorage.setItem("geo-dismissed", "1"); $("geo")!.classList.remove("show"); };
     } catch { /* not on Cloudflare (local dev): no suggestion */ }

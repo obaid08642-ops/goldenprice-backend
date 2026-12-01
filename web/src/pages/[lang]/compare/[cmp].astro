@@ -1,0 +1,59 @@
+---
+import Base from "../../../layouts/Base.astro";
+import "../../../i18n/load";
+import { COUNTRIES, langsFor } from "../../../data/countries";
+import { SITE_NAME } from "../../../lib/paths";
+import { COMPARISONS, CMP_UI, CHECKED, type Cmp } from "../../../data/comparisons";
+export function getStaticPaths() {
+  return (["en", "ar"] as const).flatMap((lang) =>
+    COMPARISONS.map((c) => ({ params: { lang, cmp: `radar-price-vs-${c.slug}` }, props: { lang, c } })));
+}
+const { lang, c } = Astro.props as { lang: "en" | "ar"; c: Cmp };
+const tx = c[lang];
+const ui = CMP_UI[lang];
+const alternates = [
+  { hreflang: "en", href: `/en/compare/radar-price-vs-${c.slug}/` },
+  { hreflang: "ar", href: `/ar/compare/radar-price-vs-${c.slug}/` },
+  { hreflang: "x-default", href: `/en/compare/radar-price-vs-${c.slug}/` },
+];
+const country = COUNTRIES.find((x) => langsFor(x)[0] === lang) ?? COUNTRIES.find((x) => langsFor(x).includes(lang)) ?? COUNTRIES.find((x) => x.code === "US")!;
+---
+<Base lang={lang} country={country} slug="" path={`/${lang}/compare/radar-price-vs-${c.slug}/`} alternates={alternates} title={`${tx.title} – ${SITE_NAME}`} description={tx.hubLine}>
+  <main class="m" id="page">
+    <section class="card prose">
+      <h1>{tx.title}</h1>
+      <p class="cmp-disc">{ui.disclaimer(c.name)}</p>
+      <h2>{ui.verdictH}</h2>
+      <p>{tx.verdict}</p>
+      <h2>{ui.glance}</h2>
+      <div class="cmp-tblwrap"><table class="cmp-tbl">
+        <thead><tr><th>{ui.factor}</th><th>{ui.radar}</th><th>{c.name}</th></tr></thead>
+        <tbody>{tx.rows.map(([f, r, o]) => <tr><th>{f}</th><td>{r}</td><td>{o}</td></tr>)}</tbody>
+      </table></div>
+      <div class="cmp-pc">
+        <div><h3>{ui.radar} — {ui.pros}</h3><ul>{tx.radarPros.map((x) => <li>{x}</li>)}</ul>
+        <h3>{ui.radar} — {ui.cons}</h3><ul>{tx.radarCons.map((x) => <li>{x}</li>)}</ul></div>
+        <div><h3>{c.name} — {ui.pros}</h3><ul>{tx.compPros.map((x) => <li>{x}</li>)}</ul>
+        <h3>{c.name} — {ui.cons}</h3><ul>{tx.compCons.map((x) => <li>{x}</li>)}</ul></div>
+      </div>
+      <h2>{ui.exampleH}</h2>
+      <p>{tx.example}</p>
+      <h2>{ui.methodH}</h2>
+      <p>{ui.method}</p>
+      <p class="cmp-meta">{ui.byline}<br />{ui.checked} · <a href={`/${lang}/compare/`}>{ui.hubTitle}</a></p>
+      <h2>{ui.sourcesH}</h2>
+      <ul>{c.sources.map((s) => <li><a href={s.href} rel="noopener" target="_blank">{s.label}</a></li>)}
+      <li><a href={c.url} rel="noopener" target="_blank">{c.name}</a></li></ul>
+    </section>
+  </main>
+  <style>
+    .cmp-disc{border-inline-start:3px solid var(--gold,#c9a227);padding-inline-start:.6rem;opacity:.85}
+    .cmp-tblwrap{overflow-x:auto}
+    .cmp-tbl{border-collapse:collapse;width:100%;font-size:.92em}
+    .cmp-tbl th,.cmp-tbl td{border:1px solid var(--line,#8883);padding:.45rem .55rem;text-align:start;vertical-align:top}
+    .cmp-tbl thead th{background:var(--card2,transparent)}
+    .cmp-pc{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+    @media (max-width:640px){.cmp-pc{grid-template-columns:1fr}}
+    .cmp-meta{opacity:.75;font-size:.9em}
+  </style>
+</Base>

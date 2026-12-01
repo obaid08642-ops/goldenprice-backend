@@ -1,0 +1,34 @@
+---
+import Base from "../../../layouts/Base.astro";
+import "../../../i18n/load";
+import { COUNTRIES, langsFor } from "../../../data/countries";
+import { SITE_NAME } from "../../../lib/paths";
+import { COMPARISONS, CMP_UI } from "../../../data/comparisons";
+export function getStaticPaths() {
+  return (["en", "ar"] as const).map((lang) => ({ params: { lang }, props: { lang } }));
+}
+const { lang } = Astro.props as { lang: "en" | "ar" };
+const ui = CMP_UI[lang];
+const alternates = [
+  { hreflang: "en", href: `/en/compare/` },
+  { hreflang: "ar", href: `/ar/compare/` },
+  { hreflang: "x-default", href: `/en/compare/` },
+];
+const country = COUNTRIES.find((x) => langsFor(x)[0] === lang) ?? COUNTRIES.find((x) => langsFor(x).includes(lang)) ?? COUNTRIES.find((x) => x.code === "US")!;
+---
+<Base lang={lang} country={country} slug="" path={`/${lang}/compare/`} alternates={alternates} title={`${ui.hubTitle} – ${SITE_NAME}`} description={ui.hubIntro}>
+  <main class="m" id="page">
+    <section class="card prose">
+      <h1>{ui.hubTitle}</h1>
+      <p>{ui.hubIntro}</p>
+      <ul>
+        {COMPARISONS.map((c) => (
+          <li><a href={`/${lang}/compare/radar-price-vs-${c.slug}/`}><strong>{c[lang].title}</strong></a><br />{c[lang].hubLine}</li>
+        ))}
+      </ul>
+      <h2 id="methodology">{ui.methodH}</h2>
+      <p>{ui.method}</p>
+      <p>{ui.checked}</p>
+    </section>
+  </main>
+</Base>
