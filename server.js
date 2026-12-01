@@ -55,7 +55,17 @@ const SLX_PAIR_ADDRESS = (process.env.SLX_PAIR_ADDRESS || "0x7c755e961a8d415c407
 
 // ---------- app ----------
 const app = express();
-app.use(express.json({ verify: (req, _res, buf) => { if (String(req.url).startsWith("/api/billing/")) req.rawBody = buf; } }));
+app.use(express.json({ limit: "256kb", verify: (req, _res, buf) => { if (String(req.url).startsWith("/api/billing/")) req.rawBody = buf; } }));
+// Baseline security headers for a JSON API + the static admin page.
+app.use((_req, res, next) => {
+  res.set({
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "no-referrer",
+    "Cross-Origin-Resource-Policy": "same-site",
+  });
+  next();
+});
 app.use(express.urlencoded({ extended: true }));
 app.use(
   cors({
