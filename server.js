@@ -1344,6 +1344,8 @@ function datasetFreshness() {
       try { const j = JSON.parse(fs.readFileSync(path.join(sdir, f), "utf-8")); const ds = Object.values(j.items || {}).map((i) => i.date).filter(Boolean).sort(); if (ds.length) srows.push({ cc: f.slice(0, 2), oldestItem: ds[0], newestItem: ds[ds.length - 1] }); } catch {}
     }
     out.staples = { countries: srows.length, rows: srows };
+  } catch { out.available = false; }
+  try {
     out.cities = [];
     const cdir = path.join(DATA_DIR, "cities");
     for (const f of fs.readdirSync(cdir)) {
@@ -1354,7 +1356,7 @@ function datasetFreshness() {
         out.cities.push({ cc: f.slice(0, 2), date: d, cities: Object.keys(j.cities || {}).length, figures: n });
       } catch {}
     }
-  } catch { out.available = false; }
+  } catch { out.cities = []; }
   return out;
 }
 app.get("/api/admin/health", (req, res) => {
