@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import AdSlot from "./AdSlot.astro";
 import "../i18n/load";
 import { ASSETS, CORE, hasFx, type Asset } from "../data/assets";
 import { COUNTRIES, TOP_CURRENCIES, langsFor, type Country } from "../data/countries";
@@ -9,9 +10,9 @@ import { keywordsFor } from "../data/keywords";
 import { t } from "../i18n/ui";
 import { countryName, currencyName, fmt } from "../lib/format";
 import { getData } from "../lib/api";
-import { iconFor } from "../lib/icons";
-import { url, assetUrl, isPrimary, pageExists } from "../lib/paths";
-import { assetName, defaultUnit, hasPrice, local, renderBars, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderSide, renderStats, renderContent, renderTicker, renderUsed, unitLabel, type Ctx } from "../lib/render";
+import { iconHtml } from "../lib/icons";
+import { url, assetHref, isPrimary, pageExists } from "../lib/paths";
+import { assetName, defaultUnit, hasPrice, local, renderBars, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderSide, renderStats, renderContent, renderTicker, renderHomeCats, renderUsed, unitLabel, type Ctx } from "../lib/render";
 
 interface Props { lang: Lang; country: Country; view: "asset" | "markets" | "rates" | "calc" | "compare"; asset?: Asset | null; tail?: boolean }
 const { lang, country, view, asset = null, tail = false } = Astro.props;
@@ -20,7 +21,6 @@ const retail = retailFor(country.code);
 const slug = view === "asset" ? (asset!.slug === "gold" ? "" : asset!.slug) : view === "markets" ? "markets" : view === "rates" ? "rates" : view === "compare" ? "compare" : "calculators";
 const pagePath = tail ? `/${lang}/p/${asset!.slug}/` : url(lang, country.code, slug);
 const cn = countryName(lang, country.code);
-const ads = import.meta.env.PUBLIC_ADS === "1";
 const a = asset ?? ASSETS[0];
 const unit = defaultUnit(a);
 const c: Ctx = { lang, country, asset: a, unit, data, retail };
@@ -30,9 +30,15 @@ const priceNow = fmt(lang, local(c, a, unit));
 const isIdx = a.kind === "index";
 
 const isFx = a.kind === "forex";
-const title = view === "asset" ? (tail ? t(lang, "tail_title", { a: aName }) : isIdx ? t(lang, "title_idx", { a: aName, country: cn }) : t(lang, "title", { a: aName, country: cn, u: uName, cur: country.cur })) : view === "markets" ? t(lang, "list_title", { country: cn }) : view === "rates" ? t(lang, "rates_page_title", { country: cn }) : view === "compare" ? t(lang, "cmp_page_title", { country: cn }) : t(lang, "calc_page_title", { country: cn });
-const description = view === "asset" ? (tail ? t(lang, "tail_desc", { a: aName }) : isIdx ? t(lang, "desc_idx", { a: aName }) : t(lang, "desc", { a: aName, country: cn, cur: country.cur })) : view === "markets" ? t(lang, "list_desc", { country: cn, cur: country.cur }) : view === "rates" ? t(lang, "rates_desc", { cur: country.cur }) : view === "compare" ? t(lang, "cmp_desc") : t(lang, "calc_page_desc", { cur: country.cur });
+let title = view === "asset" ? (tail ? t(lang, "tail_title", { a: aName }) : isIdx ? t(lang, "title_idx", { a: aName, country: cn }) : t(lang, "title", { a: aName, country: cn, u: uName, cur: country.cur })) : view === "markets" ? t(lang, "list_title", { country: cn }) : view === "rates" ? t(lang, "rates_page_title", { country: cn }) : view === "compare" ? t(lang, "cmp_page_title", { country: cn }) : t(lang, "calc_page_title", { country: cn });
+let description = view === "asset" ? (tail ? t(lang, "tail_desc", { a: aName }) : isIdx ? t(lang, "desc_idx", { a: aName }) : t(lang, "desc", { a: aName, country: cn, cur: country.cur })) : view === "markets" ? t(lang, "list_desc", { country: cn, cur: country.cur }) : view === "rates" ? t(lang, "rates_desc", { cur: country.cur }) : view === "compare" ? t(lang, "cmp_desc") : t(lang, "calc_page_desc", { cur: country.cur });
+// Some templates (index pages, compare) carry no {country} placeholder, which
+// made every country's page share one title/description in a language.
+// Guarantee per-country uniqueness without touching 51 dictionaries.
+if (!tail && !title.includes(cn)) title += ` | ${cn}`;
+if (!tail && !description.includes(cn)) description += ` — ${cn}.`;
 const allSlugs = ASSETS.filter((x) => hasPrice(data, x)).map((x) => x.slug);
+const pricedCoreSlugs = CORE.filter((x) => data.items[x.sym]?.price != null).map((x) => x.slug);
 const primary = tail ? true : isPrimary(lang, country);
 // hreflang: this page in the other indexable languages of the same country, plus x-default
 const alternates = tail ? LANG_CODES.map((l) => ({ hreflang: l, href: `/${l}/p/${asset!.slug}/` })) : langsFor(country).map((l) => ({ hreflang: `${l}-${country.code}`, href: url(l, country.code, slug) }));
@@ -45,21 +51,51 @@ const faq = view === "asset" && !isIdx && !isFx && !a.nativeCur ? [
 ] : [];
 const jsonld: unknown[] = [
   { "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: lang, url: site + pagePath },
-  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: cn, item: site + url(lang, country.code) }, ...(slug ? [{ "@type": "ListItem", position: 2, name: title, item: site + url(lang, country.code, slug) }] : [])] },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: cn, item: site + url(lang, country.code) }, ...(slug ? [{ "@type": "ListItem", position: 2, name: title, item: site + pagePath }] : [])] },
 ];
 if (faq.length) jsonld.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, ans]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: ans } })) });
+const it0 = view === "asset" ? data.items[a.sym] : undefined;
+if (it0?.price != null) jsonld.push({ "@context": "https://schema.org", "@type": "Dataset", name: title, description, inLanguage: lang, url: site + pagePath, creator: { "@type": "Organization", name: "Radar Price" }, variableMeasured: { "@type": "PropertyValue", name: aName, value: it0.price, unitText: a.nativeCur ?? "USD" } });
+const buildDate = new Date().toISOString().slice(0, 10);
 
+const isHome = view === "asset" && !!asset && asset.slug === "gold" && !tail;
+const homeCatsHtml = isHome ? renderHomeCats(c) : "";
 const sameKind = (view !== "asset" ? CORE : ASSETS.filter((x) => x.kind === a.kind)).filter((x) => hasPrice(data, x)).slice(0, 14);
 const kw = keywordsFor(lang, country.code);
-const related = (view === "asset" ? kw?.[a.slug] : kw?._general)?.slice(0, 10) ?? [];
-const links = (kw ? Object.entries(kw).filter(([k]) => k !== "_general") : []).map(([k]) => k);
-const kwSearch = view === "asset" ? kw?.[a.slug]?.[0] : undefined;
+// Related searches: on asset pages, link each OTHER asset's top harvested phrase to
+// that asset's own page (real internal links). The current asset's phrases are not
+// linked — they would point at the page the visitor is already on.
+// Layer B fill: assets with no (or empty) harvested layer in this combo fall
+// back to their `<slug>__structured` phrases (composed from the dictionary's
+// own verified components by scripts/expand-keywords-v3.mjs), and assets
+// covered only by layer B are appended after the harvested ones. Where
+// layer A is complete the output is exactly what it was before layer B.
+const relFill: { text: string; href: string }[] = [];
+if (view === "asset" && kw) {
+  const seen = new Set<string>();
+  for (const [k, phrases] of Object.entries(kw)) {
+    if (k === "_general" || k === a.slug || k.endsWith("__structured")) continue;
+    const ax = ASSETS.find((x) => x.slug === k);
+    const ph = phrases?.length ? phrases : kw[`${k}__structured`];
+    const href = ax && hasPrice(data, ax) ? assetHref(lang, country, ax, pricedCoreSlugs) : null;
+    if (ax && ph?.[0] && href && !seen.has(k)) { relFill.push({ text: ph[0], href }); seen.add(k); }
+  }
+  for (const ax of ASSETS) {
+    if (relFill.length >= 10) break;
+    if (ax.slug === a.slug || seen.has(ax.slug)) continue;
+    const ph = kw[`${ax.slug}__structured`];
+    const href = hasPrice(data, ax) ? assetHref(lang, country, ax, pricedCoreSlugs) : null;
+    if (ph?.[0] && href) { relFill.push({ text: ph[0], href }); seen.add(ax.slug); }
+  }
+}
+const related: { text: string; href: string }[] = view === "asset"
+  ? relFill.slice(0, 10)
+  : (kw?._general ?? []).slice(0, 10).map((text) => ({ text, href: url(lang, country.code) }));
+const kwSearch = view === "asset" ? (kw?.[a.slug]?.[0] ?? kw?.[`${a.slug}__structured`]?.[0]) : undefined;
 
 const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, view, slug: a.slug, sym: a.sym, unit, tola: !!country.tola, api: import.meta.env.PUBLIC_API_URL || "https://goldenprice-backend.onrender.com",
   ui: { geo_ask: t(lang, "geo_ask", { country: "{country}", cur: "{cur}" }), geo_yes: t(lang, "geo_yes"), geo_no: t(lang, "geo_no"), updated: t(lang, "updated", { t: "{t}" }), conv_result: t(lang, "conv_result", { amount: "{amount}", from: "{from}", value: "{value}", to: "{to}" }), calc_value: t(lang, "calc_value"), zakat_due: t(lang, "zakat_due"), zakat_below: t(lang, "zakat_below") },
-  assets: ASSETS.filter((x) => hasPrice(data, x)).map((x) => ({ slug: x.slug, sym: x.sym, tail: x.tail, name: assetName(lang, x), en: assetName("en", x) })),
-  countries: COUNTRIES.map((x) => { const l = langsFor(x).includes(lang) ? lang : langsFor(x)[0]; return { code: x.code, name: countryName(lang, x.code), cur: x.cur, href: url(l, x.code, pageExists(l, x, slug, allSlugs) ? slug : ""), lang: l }; }),
-  currencies: TOP_CURRENCIES.filter((x) => data.rates[x]).map((x) => ({ code: x, name: currencyName(lang, x) })) });
+  statics: `/boot/${lang}.json` });
 ---
 <Base lang={lang} country={country} slug={slug} path={pagePath} tail={tail} tailSlug={tail ? asset!.slug : ""} title={title} description={description} alternates={primary ? alternates : []} noindex={!primary} jsonld={jsonld}>
   <main class="m" id="page" data-boot={boot}>
@@ -70,7 +106,7 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
       <input id="q" type="search" autocomplete="off" placeholder={kwSearch ?? t(lang, "search_ph", { country: cn, a: aName })} aria-label={t(lang, "search_btn")} />
       <button type="submit">{t(lang, "search_btn")}</button>
     </form>
-    <h1 class="sr-only">{title}</h1>
+    {view !== "asset" && <h1 class="sr-only">{title}</h1>}
 
     {view === "asset" && (
       <div class:list={["top", { solo: isIdx }]}>
@@ -79,10 +115,18 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
           <div class="rg" id="ranges">
             <button data-days="1" type="button">{t(lang, "r1d")}</button><button data-days="7" type="button">{t(lang, "r1w")}</button><button data-days="30" class="on" type="button">{t(lang, "r1m")}</button><button data-days="365" type="button">{t(lang, "r1y")}</button><button data-days="1825" type="button">{t(lang, "r5y")}</button><button data-days="3650" type="button">{t(lang, "rall")}</button>
           </div>
+          <div class="rg" id="ctypes"><button data-ctype="area" class="on" type="button">{t(lang, "ct_line")}</button><button data-ctype="candles" type="button">{t(lang, "ct_candles")}</button></div>
           <div id="chart" aria-label={aName}></div>
         </section>
         {!isIdx && <aside class="side" id="side" set:html={renderSide(c)} />}
       </div>
+      <section class="card" id="hist" hidden><h2>{t(lang, "hist_title")}</h2><div class="tbl"><table><thead><tr><th>{t(lang, "hist_date")}</th><th>{t(lang, "hist_close")}</th><th>{t(lang, "hist_change")}</th></tr></thead><tbody id="hist-body"></tbody></table></div></section>
+    )}
+
+    {isHome && <div class="stack" id="cats" set:html={homeCatsHtml} />}
+
+    {view === "asset" && faq.length > 0 && (
+      <section class="card ans"><p>{t(lang, "a1", { a: aName, country: cn, p: priceNow, cur: country.cur, u: uName })}</p><div class="k small">{t(lang, "updated", { t: buildDate })}{it0?.src ? ` · ${it0.src}` : ""}</div></section>
     )}
 
     {view === "asset" && (
@@ -92,6 +136,8 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
       </div>
     )}
 
+
+    {view === "asset" && <AdSlot name="afterData" />}
     {view === "asset" && (
       <section class="card" id="alert" data-alert-ok={t(lang, "alert_ok")} data-alert-err={t(lang, "alert_err")}><h2>{t(lang, "alert_title")}</h2>
         <form class="form" id="alert-form" novalidate>
@@ -108,21 +154,25 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
           <label>{t(lang, "cmp_b")}<select id="cmp-b">{CORE.filter((x) => hasPrice(data, x) && hasFx(x)).map((x) => <option value={x.slug} selected={x.slug === "silver"}>{assetName(lang, x)}</option>)}</select></label></div>
         <div class="conv-out"><span class="k">{t(lang, "cmp_ratio")} · {t(lang, "cmp_now")}</span><div class="big n" id="cmp-now"></div></div>
         <div class="rg" id="ranges"><button data-days="30" type="button">{t(lang, "r1m")}</button><button data-days="365" class="on" type="button">{t(lang, "r1y")}</button><button data-days="1825" type="button">{t(lang, "r5y")}</button><button data-days="3650" type="button">{t(lang, "rall")}</button></div>
-        <div id="chart"></div></section>
+        <div id="chart" role="img" aria-label={title}></div></section>
     )}
 
     {view === "markets" && <div class="stack" id="markets-all" set:html={renderMarketsAll(c)} />}
+
+    {view === "markets" && <AdSlot name="listing" />}
 
     {view === "rates" && (
       <>
         <section class="card" id="converter"><h2>{t(lang, "conv_title")}</h2>
           <div class="conv"><label>{t(lang, "conv_amount")}<input id="cv-amount" type="number" inputmode="decimal" value="100" min="0" step="any" /></label>
-            <label>{t(lang, "conv_from")}<select id="cv-from">{TOP_CURRENCIES.filter((x) => data.rates[x]).map((x) => <option value={x} selected={x === country.cur}>{x} · {currencyName(lang, x)}</option>)}</select></label>
-            <label>{t(lang, "conv_to")}<select id="cv-to">{TOP_CURRENCIES.filter((x) => data.rates[x]).map((x) => <option value={x} selected={x === (country.cur === "USD" ? "EUR" : "USD")}>{x} · {currencyName(lang, x)}</option>)}</select></label></div>
+            <label>{t(lang, "conv_from")}<select id="cv-from">{TOP_CURRENCIES.filter((x) => data.rates[x]).map((x) => <option value={x} data-rate={data.rates[x]} selected={x === country.cur}>{x} · {currencyName(lang, x)}</option>)}</select></label>
+            <label>{t(lang, "conv_to")}<select id="cv-to">{TOP_CURRENCIES.filter((x) => data.rates[x]).map((x) => <option value={x} data-rate={data.rates[x]} selected={x === (country.cur === "USD" ? "EUR" : "USD")}>{x} · {currencyName(lang, x)}</option>)}</select></label></div>
           <div class="conv-out n" id="cv-out"></div></section>
         <section class="card"><h2>{t(lang, "rates_title", { cur: country.cur })}</h2><div class="k">{t(lang, "rates_sub")}</div><div class="tbl" id="rates-table" set:html={renderRates(c)} /></section>
       </>
     )}
+
+    {view === "rates" && <AdSlot name="listing" />}
 
     {view === "calc" && (
       <div class="two" id="calc" data-gold={data.items.GOLD?.price ?? ""} data-silver={data.items.SILVER?.price ?? ""} data-rate={data.rates[country.cur] ?? 1}>
@@ -149,13 +199,14 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
       </div>
     )}
 
+
+    <AdSlot name="mid" />
     {view !== "calc" && view !== "rates" && view !== "compare" && (
       <div class="tiles">
-        {sameKind.map((x) => <a class:list={["tile", { on: x.slug === a.slug && view === "asset" }]} href={assetUrl(lang, country.code, x)}><i class="ic3" data-k={x.kind}><img src={iconFor(x)} alt="" width="30" height="30" loading="lazy" decoding="async" /></i>{assetName(lang, x)}</a>)}
+{sameKind.map((x) => <a class:list={["tile", { on: x.slug === a.slug && view === "asset" }]} href={assetHref(lang, country, x, pricedCoreSlugs) ?? url(lang, country.code, "markets")}><Fragment set:html={iconHtml(x)} />{assetName(lang, x)}</a>)}
       </div>
     )}
 
-    {ads && <div class="ad">Ad · 970×90</div>}
 
     {view === "asset" && (a.sym === "GOLD" || a.sym === "SILVER") && (
       <>
@@ -163,6 +214,8 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
         {a.sym === "GOLD" && <div class="stack" id="used" set:html={renderUsed(c)} />}
       </>
     )}
+
+    {view === "asset" && (a.sym === "GOLD" || a.sym === "SILVER") && <AdSlot name="afterBars" />}
 
     {view === "asset" && hasFx(a) && !a.nativeCur && (
       <div class="two">
@@ -173,15 +226,16 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
 
     {related.length > 0 && (
       <section class="card"><h2>{t(lang, "related_title")}</h2>
-        <div class="chipsrow">{related.map((r) => <a class="chip2" href={view === "asset" ? url(lang, country.code, slug) : url(lang, country.code)}>{r}</a>)}</div></section>
+        <div class="chipsrow">{related.map((r) => <a class="chip2" href={r.href}>{r.text}</a>)}</div></section>
     )}
 
     {faq.length > 0 && (
       <section class="card faq"><h2>{t(lang, "faq_title")}</h2>
+        
         {faq.map(([q, ans]) => <details><summary>{q}</summary><p>{ans}</p></details>)}
       </section>
     )}
-    {ads && <div class="ad">Ad · 728×90</div>}
+    <AdSlot name="bottom" />
   </main>
   <script>
     import "../scripts/live.ts";

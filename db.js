@@ -22,13 +22,15 @@ export async function initDb() {
   await sql`CREATE TABLE IF NOT EXISTS contact_messages (id SERIAL PRIMARY KEY, ts TIMESTAMPTZ NOT NULL DEFAULT now(), name TEXT, email TEXT, message TEXT, ip TEXT)`;
   await sql`CREATE TABLE IF NOT EXISTS api_keys (key TEXT PRIMARY KEY, email TEXT NOT NULL, purpose TEXT, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), disabled BOOLEAN NOT NULL DEFAULT false)`;
   await sql`CREATE TABLE IF NOT EXISTS alerts (id SERIAL PRIMARY KEY, email TEXT NOT NULL, sym TEXT NOT NULL, dir TEXT NOT NULL, target DOUBLE PRECISION NOT NULL, label TEXT, lang TEXT, token TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), fired_at TIMESTAMPTZ)`;
+  await sql`CREATE TABLE IF NOT EXISTS push_tokens (token TEXT PRIMARY KEY, platform TEXT, lang TEXT, cc TEXT, updated_at TIMESTAMPTZ NOT NULL DEFAULT now())`;
+  await sql`CREATE TABLE IF NOT EXISTS page_hits (day DATE NOT NULL, path TEXT NOT NULL, ref TEXT NOT NULL DEFAULT '', country TEXT NOT NULL DEFAULT '', device TEXT NOT NULL DEFAULT '', lang TEXT NOT NULL DEFAULT '', hits INT NOT NULL DEFAULT 0, PRIMARY KEY (day, path, ref, country, device, lang))`;
+  await sql`CREATE TABLE IF NOT EXISTS api_hits (day DATE NOT NULL, client_id INT NOT NULL, hits INT NOT NULL DEFAULT 0, PRIMARY KEY (day, client_id))`;
   await sql`CREATE INDEX IF NOT EXISTS alerts_active ON alerts (sym) WHERE fired_at IS NULL`;
   await sql`CREATE TABLE IF NOT EXISTS api_clients (
     id SERIAL PRIMARY KEY, email TEXT NOT NULL, purpose TEXT, requested_plan TEXT NOT NULL DEFAULT 'free', requested_scopes TEXT[] NOT NULL DEFAULT '{}',
     status TEXT NOT NULL DEFAULT 'pending', plan TEXT NOT NULL DEFAULT 'free', scopes TEXT[] NOT NULL DEFAULT '{}', api_key TEXT UNIQUE, status_token TEXT NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(), approved_at TIMESTAMPTZ, expires_at TIMESTAMPTZ, provider TEXT, provider_ref TEXT, note TEXT)`;
   await sql`CREATE INDEX IF NOT EXISTS api_clients_status ON api_clients (status)`;
-  await sql`CREATE TABLE IF NOT EXISTS fx_daily (cur TEXT NOT NULL, day DATE NOT NULL, rate FLOAT8 NOT NULL, src TEXT, PRIMARY KEY (cur, day))`;
   return true;
 }
 
@@ -105,30 +107,34 @@ export async function saveContact(name, email, message, ip) { if (!sql) return f
 export async function createKey(key, email, purpose) { if (!sql) return false; await sql`INSERT INTO api_keys (key, email, purpose) VALUES (${key}, ${email}, ${purpose})`; return true; }
 export async function keyActive(key) { if (!sql) return false; const r = await sql`SELECT 1 FROM api_keys WHERE key = ${key} AND NOT disabled`; return r.length > 0; }
 export async function addAlert(a) { if (!sql) return false; await sql`INSERT INTO alerts (email, sym, dir, target, label, lang, token) VALUES (${a.email}, ${a.sym}, ${a.dir}, ${a.target}, ${a.label}, ${a.lang}, ${a.token})`; return true; }
-export async function activeAlerts() { if (!sql) return []; return sql`SELECT id, email, sym, dir, target, label, lang, token FROM alerts WHERE fired_at IS NULL`; }
+export async function activeAlerts() { if (!sql) return []; return sql`SELECT id, email, sym, dir, target, label, lang, token FROM alerts WHERE fired_at IS NULL AND created_at > now() - interval '90 days'`; } // alerts expire after 90 days
 export async function markAlertFired(id) { if (!sql) return; await sql`UPDATE alerts SET fired_at = now() WHERE id = ${id}`; }
 export async function cancelAlert(token) { if (!sql) return 0; return (await sql`DELETE FROM alerts WHERE token = ${token} AND fired_at IS NULL RETURNING 1`).length; }
 
-// ---- historical exchange rates (units of currency per 1 USD), so local-currency charts use each day's own rate ----
-export async function fxCounts() {
-  if (!sql) return {};
-  return Object.fromEntries((await sql`SELECT cur, count(*)::int AS n FROM fx_daily GROUP BY cur`).map((r) => [r.cur, r.n]));
+// First-party page-view counter (privacy-light: path + referrer HOST + country only, no IPs, no cookies).
+export async function recordHit(p, ref, country, device, lang) {
+  if (!sql) return;
+  await sql`INSERT INTO page_hits (day, path, ref, country, device, lang, hits) VALUES (CURRENT_DATE, ${p}, ${ref || ""}, ${country || ""}, ${device || ""}, ${lang || ""}, 1)
+    ON CONFLICT (day, path, ref, country, device, lang) DO UPDATE SET hits = page_hits.hits + 1`;
 }
-export async function bulkFx(cur, rows, src = "backfill:yahoo") {
-  if (!sql || !rows.length) return 0;
-  const days = rows.map((r) => r.day), rates = rows.map((r) => r.rate);
-  const res = await sql`INSERT INTO fx_daily (cur, day, rate, src) SELECT ${cur}, d::date, r, ${src} FROM unnest(${days}::text[], ${rates}::float8[]) AS t(d, r)
-    ON CONFLICT (cur, day) DO NOTHING RETURNING 1`;
-  return res.length;
+export async function recordApiHit(clientId) {
+  if (!sql || !clientId) return;
+  await sql`INSERT INTO api_hits (day, client_id, hits) VALUES (CURRENT_DATE, ${clientId}, 1)
+    ON CONFLICT (day, client_id) DO UPDATE SET hits = api_hits.hits + 1`;
 }
-export async function upsertFxToday(rates) {
-  if (!sql) return 0;
-  const curs = Object.keys(rates).filter((c) => Number.isFinite(rates[c]) && rates[c] > 0), vals = curs.map((c) => rates[c]);
-  await sql`INSERT INTO fx_daily (cur, day, rate, src) SELECT c, (now() AT TIME ZONE 'UTC')::date, r, 'live' FROM unnest(${curs}::text[], ${vals}::float8[]) AS t(c, r)
-    ON CONFLICT (cur, day) DO UPDATE SET rate = EXCLUDED.rate, src = 'live'`;
-  return curs.length;
+export async function apiStats(days = 30) {
+  if (!sql) return { total: 0, byDay: [], topClients: [] };
+  const byDay = await sql`SELECT day::text AS day, sum(hits)::int AS hits FROM api_hits WHERE day > CURRENT_DATE - ${days}::int GROUP BY day ORDER BY day`;
+  const topClients = await sql`SELECT c.email, c.plan, sum(h.hits)::int AS hits FROM api_hits h JOIN api_clients c ON c.id = h.client_id WHERE h.day > CURRENT_DATE - ${days}::int GROUP BY c.email, c.plan ORDER BY hits DESC LIMIT 10`;
+  return { total: byDay.reduce((s, r) => s + r.hits, 0), byDay, topClients };
 }
-export async function fxSeries(cur, days = 3650) {
-  if (!sql) return [];
-  return sql`SELECT to_char(day,'YYYY-MM-DD') AS day, rate FROM fx_daily WHERE cur = ${cur} AND day >= (now() AT TIME ZONE 'UTC')::date - ${days}::int ORDER BY day`;
+export async function hitsStats(days = 30) {
+  if (!sql) return { total: 0, byDay: [], topPaths: [], topRefs: [], topCountries: [] };
+  const byDay = await sql`SELECT day::text AS day, sum(hits)::int AS hits FROM page_hits WHERE day > CURRENT_DATE - ${days}::int GROUP BY day ORDER BY day`;
+  const topPaths = await sql`SELECT path, sum(hits)::int AS hits FROM page_hits WHERE day > CURRENT_DATE - ${days}::int GROUP BY path ORDER BY hits DESC LIMIT 20`;
+  const topRefs = await sql`SELECT ref, sum(hits)::int AS hits FROM page_hits WHERE day > CURRENT_DATE - ${days}::int AND ref <> '' GROUP BY ref ORDER BY hits DESC LIMIT 10`;
+  const topCountries = await sql`SELECT country, sum(hits)::int AS hits FROM page_hits WHERE day > CURRENT_DATE - ${days}::int AND country <> '' GROUP BY country ORDER BY hits DESC LIMIT 10`;
+  const topLangs = await sql`SELECT lang, sum(hits)::int AS hits FROM page_hits WHERE day > CURRENT_DATE - ${days}::int AND lang <> '' GROUP BY lang ORDER BY hits DESC LIMIT 10`;
+  const devices = await sql`SELECT device, sum(hits)::int AS hits FROM page_hits WHERE day > CURRENT_DATE - ${days}::int AND device <> '' GROUP BY device ORDER BY hits DESC`;
+  return { total: byDay.reduce((s, r) => s + r.hits, 0), byDay, topPaths, topRefs, topCountries, topLangs, devices };
 }

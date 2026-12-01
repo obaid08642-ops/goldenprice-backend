@@ -27,10 +27,12 @@ import crypto from "node:crypto";
 import { mountClients } from "./clients.js";
 import WebSocket from "ws";
 import { CATALOG, BY_SYM } from "./catalog.js";
+import { buildBrief } from "./brief.js";
+import { getNews } from "./news.js";
 import { fetchIndustrial, fetchFred, FRED } from "./sources.js";
 import { loadMonthly } from "./monthly.js";
 import { sql as dbSql } from "./db.js";
-import { fxCounts, bulkFx, upsertFxToday, fxSeries, dbEnabled, initDb, recordPrice, pruneTicks, dailyHistory, recentTicks, listSymbols, bulkDaily, overviewStats, saveContact, createKey, keyActive, addAlert, activeAlerts, markAlertFired, cancelAlert } from "./db.js";
+import { dbEnabled, initDb, recordPrice, pruneTicks, dailyHistory, recentTicks, listSymbols, bulkDaily, overviewStats, saveContact, createKey, keyActive, addAlert, activeAlerts, markAlertFired, cancelAlert, recordHit, hitsStats, apiStats } from "./db.js";
 
 // ---------- paths ----------
 const __filename = fileURLToPath(import.meta.url);
@@ -53,7 +55,23 @@ const SLX_PAIR_ADDRESS = (process.env.SLX_PAIR_ADDRESS || "0x7c755e961a8d415c407
 
 // ---------- app ----------
 const app = express();
-app.use(express.json({ verify: (req, _res, buf) => { if (String(req.url).startsWith("/api/billing/")) req.rawBody = buf; } }));
+app.use(express.json({ limit: "256kb", verify: (req, _res, buf) => { if (String(req.url).startsWith("/api/billing/")) req.rawBody = buf; } }));
+// Baseline security headers, scoped: the documented embed surfaces must stay
+// loadable from third-party sites — /widget.js is included via <script src> and
+// /embed/:symbol is iframed — so the framing/cross-origin restrictions apply to
+// the API and the admin page only, never to /widget.js or /embed/*.
+app.use((req, res, next) => {
+  res.set("X-Content-Type-Options", "nosniff");
+  const pth = req.path || "";
+  if (pth.startsWith("/api/") || pth === "/admin.html") {
+    res.set({
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "no-referrer",
+      "Cross-Origin-Resource-Policy": "same-site",
+    });
+  }
+  next();
+});
 app.use(express.urlencoded({ extended: true }));
 app.use(
   cors({
@@ -95,12 +113,40 @@ function loadCache() {
     console.error("loadCache error", e.message || e);
   }
 }
-function saveCache() {
+let saveTimer = null;
+function writeCacheNow() {
   try {
-    fs.writeFileSync(CACHE_FILE, JSON.stringify(cache, null, 2));
+    const tmp = CACHE_FILE + ".tmp";
+    fs.writeFileSync(tmp, JSON.stringify(cache, null, 2));
+    fs.renameSync(tmp, CACHE_FILE);
   } catch (e) {
     console.error("saveCache error", e.message || e);
   }
+}
+function saveCache() {
+  // Debounced + atomic: price updates arrive in bursts of hundreds; writing the
+  // whole cache synchronously on every update blocks the event loop, and a crash
+  // mid-write corrupts cache.json. Coalesce to one tmp-file + rename per 3s.
+  if (saveTimer) return;
+  saveTimer = setTimeout(() => {
+    saveTimer = null;
+    writeCacheNow();
+  }, 3000);
+  if (saveTimer.unref) saveTimer.unref();
+}
+// Flush a pending debounced save before exiting: without this, a restart
+// inside the 3s window silently loses the newest cached prices (the timer is
+// unref'd, so it never fires on shutdown). Registered once; no other signal
+// handlers exist in this process.
+for (const sig of ["SIGTERM", "SIGINT"]) {
+  process.on(sig, () => {
+    if (saveTimer) {
+      clearTimeout(saveTimer);
+      saveTimer = null;
+      writeCacheNow();
+    }
+    process.exit(0);
+  });
 }
 loadCache();
 
@@ -233,6 +279,28 @@ function putMetal(name, price, src) {
   return true;
 }
 
+// GOLD/SILVER write the flagship prices through scrapers and rotations that bypass
+// putCatalog's bounds (they are live:false in the catalog). Route every write through
+// the same protection: catalog min/max + jump rejection, so a broken scrape (e.g. a
+// per-gram figure or a stray number from a page body) can never publish as USD/oz.
+const FLAGSHIP_RULES = { GOLD: { min: 500, max: 20000 }, SILVER: { min: 5, max: 400 } };
+function putChecked(sym, price, unit, src) {
+  const r = FLAGSHIP_RULES[sym];
+  const v = Number(price);
+  if (!r || !isValidNumber(v)) return false;
+  if (v < r.min || v > r.max) {
+    console.warn(`flagship ${sym} rejected (out of range): ${v} from ${src}`);
+    return false;
+  }
+  const prev = cache.prices[sym];
+  if (prev && prev.src !== "manual" && Math.abs(v - prev.price) / prev.price > MAX_JUMP) {
+    console.warn(`flagship ${sym} rejected (jump >${MAX_JUMP * 100}%): ${prev.price} -> ${v} from ${src}`);
+    return false;
+  }
+  put(sym, v, unit, src);
+  return true;
+}
+
 // text/JSON fetch helpers
 async function getJSON(url, opts = {}, retries = 1) {
   let lastErr;
@@ -338,22 +406,6 @@ async function fromMetalFallback(name) {
 }
 
 // alpha energy / fx helpers
-async function fromAlphaEnergy(symbol) {
-  if (!ALPHAVANTAGE_KEY) throw new Error("no ALPHAVANTAGE_KEY");
-  // For WTI/Brent/NATGAS assume custom endpoints (Alpha Vantage might not have direct)
-  // Use a generic time series query if available - fallback to error if not present.
-  const url = `https://www.alphavantage.co/query?function=COMMODITY_EXCHANGE_RATE&symbol=${symbol}&apikey=${ALPHAVANTAGE_KEY}`;
-  try {
-    const j = await getJSON(url);
-    // attempt to find a numeric in response
-    const text = JSON.stringify(j);
-    const p = parsePriceCandidates(text, { min: 0.01, max: 1e6 });
-    if (!p) throw new Error("AlphaEnergy parse fail");
-    return p;
-  } catch (e) {
-    throw new Error("AlphaEnergy fail");
-  }
-}
 async function fromAlphaFX(base, quote) {
   if (!ALPHAVANTAGE_KEY) throw new Error("no ALPHAVANTAGE_KEY");
   const j = await getJSON(`https://www.alphavantage.co/query?function=CURRENCY_EXCHANGE_RATE&from_currency=${base}&to_currency=${quote}&apikey=${ALPHAVANTAGE_KEY}`);
@@ -551,7 +603,7 @@ async function updateGold() {
     else if (src.startsWith("kitco:")) price = await fromKitco("gold");
     else if (src.startsWith("thestreetgold:")) price = await fromTheStreetGold();
     if (price && isValidNumber(price)) {
-      put("GOLD", price, unit, used);
+      putChecked("GOLD", price, unit, used);
       cache.lastUpdate.gold = now();
       saveCache();
     }
@@ -573,7 +625,7 @@ async function updateSilver_originalRotation() {
     else if (typeof src === "string" && src.startsWith("yahoo:")) price = await fromYahoo(src.split(":")[1]);
     else if (typeof src === "string" && src.startsWith("kitco:")) price = await fromKitco("silver");
     if (price && isValidNumber(price)) {
-      put("SILVER", price, unit, used);
+      putChecked("SILVER", price, unit, used);
       cache.lastUpdate.silver = now();
       saveCache();
     }
@@ -845,7 +897,7 @@ async function updateSilverScrapeOnce() {
     try {
       const price = await src.fn();
       if (isValidNumber(price)) {
-        put("SILVER", price, "usd", `scrape:${src.name}`);
+        putChecked("SILVER", price, "usd", `scrape:${src.name}`);
         cache.lastUpdate.silver = now();
         cache.rotate.silverLoop = (pick + 1) % list.length;
         saveCache();
@@ -863,7 +915,7 @@ async function updateSilverFromMetalsDev() {
       (METALS_DEV_KEY2 && await fromMetalsDevWithKey("silver", 2)) ||
       (METALS_DEV_API_KEY && await fromMetalsDevWithKey("silver", 0));
     if (isValidNumber(price)) {
-      put("SILVER", price, "usd", "metals.dev");
+      putChecked("SILVER", price, "usd", "metals.dev");
       cache.lastUpdate.silver = now();
       saveCache();
     }
@@ -917,6 +969,7 @@ updateEnergy();
 
 // ---------- history / chart / change endpoints ----------
 app.get("/api/history/:symbol", async (req, res) => {
+  if (limited(clientIp(req), "history", 120, 3600 * 1000)) return res.status(429).json({ error: "too many requests" });
   const symbol = String(req.params.symbol || "").toUpperCase();
   const days = Math.min(36500, Number(req.query.days || 365));
   try {
@@ -927,32 +980,21 @@ app.get("/api/history/:symbol", async (req, res) => {
 });
 
 // chart endpoint: /api/chart/:symbol?days=30 (daily points; ?days up to 3650 when DB is on)
-// Exchange-rate sanity: cut the series after a re-denomination (a jump of 8x or more in one day) and drop isolated one-day spikes (bad Yahoo ticks).
-function cleanFx(fx) {
-  let a = fx.filter((x) => x.rate > 0);
-  a = a.filter((x, i) => { if (i === 0 || i === a.length - 1) return true; const p = a[i - 1].rate, n = a[i + 1].rate, q = x.rate / p; return !((q > 1.5 || q < 0.67) && n / p > 0.9 && n / p < 1.1); });
-  for (let i = a.length - 1; i > 0; i--) { const q = a[i].rate / a[i - 1].rate; if (q >= 8 || q <= 1 / 8) { a = a.slice(i); break; } }
-  return a;
-}
 app.get("/api/chart/:symbol", async (req, res) => {
+  if (limited(clientIp(req), "chart", 120, 3600 * 1000)) return res.status(429).json({ error: "too many requests" });
   const symbol = String(req.params.symbol || "").toUpperCase();
   const days = Math.min(dbEnabled ? 3650 : 90, Number(req.query.days || 30));
   try {
     let rows = await dailyHistory(symbol, days);
     const maxPts = Math.min(1500, Number(req.query.points || 400));
     if (rows && rows.length > maxPts) { const step = rows.length / maxPts; rows = rows.filter((_, i) => Math.floor(i % step) === 0 || i === rows.length - 1); }
-    // ?cur=EGP adds the exchange rate of each day (units per USD) so a local-currency chart is not distorted by today's rate
-    const cur = String(req.query.cur || "").toUpperCase();
-    if (rows && rows.length && /^[A-Z]{3}$/.test(cur) && cur !== "USD") {
-      const fx = cleanFx(await fxSeries(cur, days + 7));
-      if (fx.length) { let k = 0, last = fx[0].rate; rows = rows.map((r) => { while (k < fx.length && fx[k].day <= r.date) last = fx[k++].rate; return { ...r, fx: last }; }); }
-    }
     if (rows && rows.length) { res.set("Cache-Control", "public, max-age=300"); return res.json({ symbol, source: "db", data: rows }); }
   } catch (e) { console.error("chart db error", e.message || e); }
   res.json({ symbol, source: "cache", data: ((cache.history && cache.history[symbol]) || []).slice(-days) });
 });
 
 app.get("/api/ticks/:symbol", async (req, res) => {
+  if (limited(clientIp(req), "ticks", 120, 3600 * 1000)) return res.status(429).json({ error: "too many requests" });
   const symbol = String(req.params.symbol || "").toUpperCase();
   try {
     const rows = await recentTicks(symbol, Math.min(720, Number(req.query.hours || 24)));
@@ -970,12 +1012,12 @@ app.get("/api/change/:symbol", (req, res) => {
   const symbol = String(req.params.symbol || "").toUpperCase();
   const period = req.query.period || "24h";
   const hist = (cache.history && cache.history[symbol]) || [];
-  if (!hist.length) return res.json({ symbol, change_percent: 0 });
+  if (!hist.length) return res.json({ symbol, change_percent: null });
   try {
     if (period.endsWith("h")) {
       const hrs = Number(period.slice(0, -1));
       if (hrs <= 24) {
-        if (hist.length < 2) return res.json({ symbol, change_percent: 0 });
+        if (hist.length < 2) return res.json({ symbol, change_percent: null });
         const last = hist[hist.length - 1].value;
         const prev = hist[hist.length - 2].value;
         const change = ((last - prev) / prev) * 100;
@@ -996,7 +1038,7 @@ app.get("/api/change/:symbol", (req, res) => {
       const change = ((last - prev) / prev) * 100;
       return res.json({ symbol, change_percent: Number(change.toFixed(4)) });
     } else {
-      return res.json({ symbol, change_percent: 0 });
+      return res.status(400).json({ error: "period must look like 24h or 30d" });
     }
   } catch (e) {
     return res.json({ symbol, change_percent: 0 });
@@ -1004,8 +1046,43 @@ app.get("/api/change/:symbol", (req, res) => {
 });
 
 // ---------- existing APIs (keep intact) ----------
+// Read-only price endpoints serve from the in-memory cache (refreshed on a
+// minutes cadence): a short shared cache header is safe and cuts origin load.
+app.use("/api", (req, res, next) => {
+  if (req.method === "GET" && !req.path.startsWith("/admin") && req.path !== "/health" && req.path !== "/status" && req.path !== "/cache")
+    res.set("Cache-Control", "public, max-age=60");
+  next();
+});
 app.get("/api/health", (req, res) => res.json({ ok: true, ts: Date.now(), lastUpdate: cache.lastUpdate }));
-app.get("/api/status", (req, res) => res.json({ ok: true, ts: Date.now(), lastUpdate: cache.lastUpdate }));
+// Public freshness: every symbol's source and data age (no admin data exposed).
+// Transparency for users and answer engines: which prices are live, which are stale.
+app.get("/api/freshness", (req, res) => {
+  const now = Date.now();
+  const out = Object.entries(cache.prices || {}).map(([sym, v]) => ({
+    symbol: sym, src: v.src || null, ageSec: v.t ? Math.round((now - v.t) / 1000) : null,
+    stale: v.t ? now - v.t > staleWindowMs(v) : true,
+  })).sort((a, b) => a.symbol.localeCompare(b.symbol));
+  res.json({ ts: now, symbols: out });
+});
+app.get("/api/status", (req, res) => {
+  const stamps = Object.values(cache.lastUpdate || {}).filter((n) => typeof n === "number");
+  res.json({
+    ok: true, ts: Date.now(), lastUpdate: cache.lastUpdate,
+    cacheAgeMs: stamps.length ? Date.now() - Math.max(...stamps) : null,
+    dbEnabled, symbols: Object.keys(cache.prices || {}).length,
+  });
+});
+
+// ---- Daily market brief + bank forecast tracker (public, read-only) ----
+const FORECASTS = (() => { try { return JSON.parse(fs.readFileSync(new URL("./web/src/data/forecasts.json", import.meta.url), "utf-8")); } catch { return { asset: "GOLD", entries: [] }; } })();
+let briefCache = { at: 0, body: null };
+app.get("/api/brief", async (req, res) => {
+app.get("/api/news", async (req, res) => { try { const items = await getNews(); if (!items.length) return res.status(503).json({ ok: false, error: "news unavailable" }); res.json({ ok: true, items }); } catch { res.status(503).json({ ok: false, error: "news unavailable" }); } });
+  if (briefCache.body && Date.now() - briefCache.at < 30 * 60e3) return res.json(briefCache.body);
+  try { const body = await buildBrief({ getOverview: getOverviewBody, dailyHistory, catalog: CATALOG, bySym: BY_SYM }); briefCache = { at: Date.now(), body }; res.json(body); }
+  catch (e) { console.error("brief", e.message || e); res.status(503).json({ error: "brief unavailable" }); }
+});
+app.get("/api/forecasts", (req, res) => res.json(FORECASTS));
 
 app.get("/api/gold", (req, res) => {
   const v = get("GOLD");
@@ -1036,8 +1113,10 @@ app.get("/api/fx", (req, res) => {
   const from = (req.query.from || "USD").toUpperCase();
   const to = (req.query.to || "EGP").toUpperCase();
   const v = get(`FX_${from}_${to}`);
-  if (!v) return res.status(404).json({ error: "Not found" });
-  res.json({ from, to, ...v });
+  if (v) return res.json({ from, to, ...v });
+  const rf = RATES.rates[from], rt = RATES.rates[to];
+  if (rf && rt) return res.json({ from, to, price: rt / rf, unit: "fx", src: "rates-cross", t: RATES.updated || null });
+  return res.status(404).json({ error: "Not found" });
 });
 
 // ---------- all-currency rates (free, no key) ----------
@@ -1053,7 +1132,6 @@ async function updateRates() {
       if (r && r.EUR && r.EGP && Object.keys(r).length > 100) {
         RATES = { base: "USD", rates: r, updated: Date.now(), source: name };
         if (r.EGP) put("FX_USD_EGP", Number(r.EGP), "egp", name);
-        upsertFxToday(r).catch((e) => console.warn("fx store failed:", e.message || e));
         return;
       }
     } catch (e) { console.warn(`rates from ${name} failed: ${e.message || e}`); }
@@ -1069,26 +1147,10 @@ async function autoBackfill() {
   const have = Object.fromEntries((await dbSql`SELECT symbol, count(*)::int AS n FROM price_daily GROUP BY symbol`).map((r) => [r.symbol, r.n]));
   for (const [sym, tk] of Object.entries(BACKFILL)) {
     if ((have[sym] || 0) >= 60) continue;
-    try { console.log("auto backfill", sym, await backfillSymbol(sym, tk, "5y")); } catch (e) { console.warn("auto backfill failed", sym, e.message || e); }
+    try { console.log("auto backfill", sym, await backfillSymbol(sym, tk, "max")); } catch (e) { console.warn("auto backfill failed", sym, e.message || e); }
     await new Promise((r) => setTimeout(r, 1500));
   }
 }
-// 5 years of daily exchange rates for every currency Yahoo has (USD<CUR>=X); missing ones fall back to the current rate in the charts
-async function autoFxBackfill() {
-  if (!dbEnabled) return;
-  const have = await fxCounts();
-  for (const cur of Object.keys(RATES.rates || {})) {
-    if (cur === "USD" || (have[cur] || 0) >= 200) continue;
-    try {
-      const j = await getJSON(`https://query1.finance.yahoo.com/v8/finance/chart/USD${cur}=X?range=5y&interval=1d`, { headers: YAHOO_HEADERS });
-      const r = j?.chart?.result?.[0], ts = r?.timestamp || [], cl = r?.indicators?.quote?.[0]?.close || [], rows = [];
-      for (let i = 0; i < ts.length; i++) if (isValidNumber(cl[i]) && cl[i] > 0) rows.push({ day: new Date(ts[i] * 1000).toISOString().slice(0, 10), rate: Number(cl[i]) });
-      if (rows.length) console.log("fx backfill", cur, await bulkFx(cur, rows));
-    } catch (e) { /* currency not on Yahoo: skip */ }
-    await new Promise((r) => setTimeout(r, 1200));
-  }
-}
-setTimeout(() => autoFxBackfill().catch((e) => console.warn("autoFxBackfill:", e.message || e)), 120000);
 setTimeout(() => autoBackfill().catch((e) => console.warn("autoBackfill:", e.message || e)), 60000);
 setTimeout(runMonthly, 20000); setInterval(runMonthly, 24 * 60 * 60 * 1000);
 app.get("/api/rates", (req, res) => {
@@ -1156,7 +1218,7 @@ async function getOverviewBody() {
     const perf = st ? { d7: pc(st.refs.d7[sym]?.close), d30: pc(st.refs.d30[sym]?.close), d90: pc(st.refs.d90[sym]?.close), ytd: pc(st.refs.ytd[sym]?.close), y1: pc(st.refs.y1[sym]?.close), y5: pc(st.refs.y5[sym]?.close) } : null;
     items[sym] = {
       price, unit: cur?.unit || (BY_SYM[sym]?.index ? "points" : "usd"), src: cur?.src || (closes.length ? "history" : null), t: cur?.t || null,
-      stale: cur ? Date.now() - cur.t > 3 * 24 * 3600 * 1000 : true,
+      stale: cur ? Date.now() - cur.t > staleWindowMs(cur) : true,
       changePct: comparable ? pc(prevRow.value) : null,
       spark: closes.slice(-8),
       perf, hi52: ag?.hi52 ?? null, lo52: ag?.lo52 ?? null, ath: ag?.ath ?? null, athDay: ag?.ath_day ?? null, atl: ag?.atl ?? null, atlDay: ag?.atl_day ?? null, since: ag?.since ?? null,
@@ -1178,7 +1240,7 @@ app.get("/api/metals", (req, res) => {
   const out = {};
   for (const m of list) {
     const v = get(m);
-    out[m] = v ? { ...v, stale: Date.now() - v.t > 3 * 24 * 3600 * 1000 } : { error: "Not found" };
+    out[m] = v ? { ...v, stale: Date.now() - v.t > staleWindowMs(v) } : { error: "Not found" };
   }
   res.json(out);
 });
@@ -1201,17 +1263,32 @@ app.get("/api/oilgas/wti", (req, res) => { const v = get("WTI"); if (!v) return 
 app.get("/api/oilgas/brent", (req, res) => { const v = get("BRENT"); if (!v) return res.status(404).json({ error: "Not found" }); res.json(v); });
 app.get("/api/oilgas/gas", (req, res) => { const v = get("NATGAS"); if (!v) return res.status(404).json({ error: "Not found" }); res.json(v); });
 
+// Monthly series (World Bank Pink Sheet, FRED monthly) are stamped with the data
+// month, so the 3-day staleness window would flag them ~27 days a month. Give
+// monthly-sourced entries 45 days; everything else keeps 3 days.
+const staleWindowMs = (entry) => /pinksheet|monthly/i.test(entry?.src || "") ? 45 * 24 * 3600 * 1000 : 3 * 24 * 3600 * 1000;
+
 // ---------- Admin endpoints ----------
 function okAdmin(req) {
   const t = req.headers["x-admin-token"] || req.query.token || req.body?.token;
-  return !!ADMIN_TOKEN && String(t) === String(ADMIN_TOKEN);
+  if (!ADMIN_TOKEN || !t) return false;
+  const a = Buffer.from(String(t)), b = Buffer.from(String(ADMIN_TOKEN));
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+// Mutating admin routes: header/body token only — a ?token= lands in access logs,
+// proxy logs and browser history, so it is not accepted for POSTs.
+function okAdminPost(req) {
+  const t = req.headers["x-admin-token"] || req.body?.token;
+  if (!ADMIN_TOKEN || !t) return false;
+  const a = Buffer.from(String(t)), b = Buffer.from(String(ADMIN_TOKEN));
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
 }
 app.get("/api/cache", (req, res) => {
   if (!okAdmin(req)) return res.status(401).json({ error: "unauthorized" });
   res.json({ prices: cache.prices, lastUpdate: cache.lastUpdate, historyKeys: Object.keys(cache.history || {}) });
 });
 app.post("/api/admin/set", (req, res) => {
-  if (!okAdmin(req)) return res.status(401).json({ error: "unauthorized" });
+  if (!okAdminPost(req)) return res.status(401).json({ error: "unauthorized" });
   const { symbol, price, unit = "usd", force = false } = req.body || {};
   const sym = String(symbol || "").toUpperCase();
   const num = Number(price);
@@ -1245,6 +1322,77 @@ app.get("/api/admin/status", (req, res) => {
   res.json({ db: dbEnabled, emailAlerts: !!(RESEND_API_KEY && ALERT_EMAIL), items: statusReport() });
 });
 
+// ---- Admin reports: data freshness + first-party visit stats ----
+// Freshness of the repo datasets the static site is built from (retail verifiedAt,
+// staples item dates, city files). The Render service runs from the repo root, so
+// web/src/data is readable here; if it is ever absent, available:false is reported.
+const DATA_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), "web", "src", "data");
+function datasetFreshness() {
+  const out = { available: true };
+  const now = Date.now();
+  try {
+    const rdir = path.join(DATA_DIR, "retail"); const rows = [];
+    for (const f of fs.readdirSync(rdir)) {
+      if (!f.endsWith(".json")) continue;
+      try { const j = JSON.parse(fs.readFileSync(path.join(rdir, f), "utf-8")); if (j.verifiedAt) rows.push({ cc: f.slice(0, 2), date: j.verifiedAt, ageDays: Math.floor((now - Date.parse(j.verifiedAt)) / 864e5) }); } catch {}
+    }
+    rows.sort((a, b) => b.ageDays - a.ageDays);
+    out.retail = { countries: rows.length, fresh30: rows.filter((r) => r.ageDays <= 30).length, oldest: rows.slice(0, 15) };
+    const sdir = path.join(DATA_DIR, "staples"); const srows = [];
+    for (const f of fs.readdirSync(sdir)) {
+      if (!f.endsWith(".json")) continue;
+      try { const j = JSON.parse(fs.readFileSync(path.join(sdir, f), "utf-8")); const ds = Object.values(j.items || {}).map((i) => i.date).filter(Boolean).sort(); if (ds.length) srows.push({ cc: f.slice(0, 2), oldestItem: ds[0], newestItem: ds[ds.length - 1] }); } catch {}
+    }
+    out.staples = { countries: srows.length, rows: srows };
+  } catch { out.available = false; }
+  try {
+    out.cities = [];
+    const cdir = path.join(DATA_DIR, "cities");
+    for (const f of fs.readdirSync(cdir)) {
+      if (!f.endsWith(".json")) continue;
+      try {
+        const j = JSON.parse(fs.readFileSync(path.join(cdir, f), "utf-8"));
+        let n = 0, d = ""; for (const c of Object.values(j.cities || {})) for (const it of Object.values(c.items || {})) { n++; if (!d && it.date) d = it.date; }
+        out.cities.push({ cc: f.slice(0, 2), date: d, cities: Object.keys(j.cities || {}).length, figures: n });
+      } catch {}
+    }
+  } catch { out.cities = []; }
+  return out;
+}
+app.get("/api/admin/health", (req, res) => {
+  if (!okAdmin(req)) return res.status(401).json({ error: "unauthorized" });
+  const items = statusReport();
+  res.json({
+    server: { uptimeMin: Math.round(process.uptime() / 60), db: dbEnabled, time: new Date().toISOString() },
+    prices: { ok: items.filter((i) => i.state === "ok").length, stale: items.filter((i) => i.state === "stale").length, missing: items.filter((i) => i.state === "missing").length, attention: items.filter((i) => i.state !== "ok") },
+    datasets: datasetFreshness(),
+  });
+});
+app.get("/api/admin/stats", async (req, res) => {
+  if (!okAdmin(req)) return res.status(401).json({ error: "unauthorized" });
+  try { res.json({ ...(await hitsStats(30)), api: await apiStats(30) }); } catch (e) { res.status(500).json({ error: e.message || "stats failed" }); }
+});
+// Page-view beacon from the static site (sendBeacon). Stores path + referrer host +
+// Cloudflare country only — no IPs, no cookies, no user agents.
+app.post("/api/hit", (req, res) => {
+  res.status(204).end();
+  try {
+    const ua = String(req.headers["user-agent"] || "");
+    if (/bot|crawler|spider|preview|headless/i.test(ua)) return;
+    if (limited(clientIp(req), "hit", 120, 60000)) return;
+    const b = req.body || {};
+    const pth = typeof b.p === "string" && b.p.startsWith("/") ? b.p.split("?")[0].slice(0, 200) : null;
+    if (!pth) return;
+    let ref = "";
+    try { ref = new URL(String(b.r || "")).hostname.slice(0, 100); } catch {}
+    const cc = String(req.headers["cf-ipcountry"] || "").slice(0, 2).toUpperCase();
+    const device = /ipad|tablet/i.test(ua) ? "tablet" : /mobi|android|iphone/i.test(ua) ? "mobile" : "desktop";
+    const seg = pth.split("/")[1] || "";
+    const lang = /^[a-z]{2,3}$/.test(seg) ? seg : "";
+    recordHit(pth, ref, cc, device, lang).catch(() => {});
+  } catch {}
+});
+
 // Email alert (optional): set RESEND_API_KEY + ALERT_EMAIL. Sent when something is missing/stale, at most once per day per set.
 const RESEND_API_KEY = process.env.RESEND_API_KEY || "";
 const ALERT_EMAIL = process.env.ALERT_EMAIL || "";
@@ -1260,13 +1408,13 @@ async function checkAlerts() {
     await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: "GoldenPrice <onboarding@resend.dev>", to: [ALERT_EMAIL], subject: `GoldenPrice: ${bad.length} price(s) need attention`, text: `These prices are missing or stale. Open the admin page and update them:\n\n${lines}\n` }),
+      body: JSON.stringify({ from: "Radar Price <onboarding@resend.dev>", to: [ALERT_EMAIL], subject: `Radar Price: ${bad.length} price(s) need attention`, text: `These prices are missing or stale. Open the admin page and update them:\n\n${lines}\n` }),
     });
   } catch (e) { console.error("alert email failed", e.message || e); }
 }
 setInterval(() => checkAlerts().catch(() => {}), 60 * 60 * 1000);
 app.post("/api/admin/refresh", (req, res) => {
-  if (!okAdmin(req)) return res.status(401).json({ error: "unauthorized" });
+  if (!okAdminPost(req)) return res.status(401).json({ error: "unauthorized" });
   const what = String(req.body?.what || "all").toLowerCase();
   const tasks = [];
   if (what === "all" || what === "gold") tasks.push(updateGold());
@@ -1278,7 +1426,7 @@ app.post("/api/admin/refresh", (req, res) => {
   Promise.allSettled(tasks).then(() => res.json({ ok: true, lastUpdate: cache.lastUpdate }));
 });
 app.post("/api/admin/cache/clear", (req, res) => {
-  if (!okAdmin(req)) return res.status(401).json({ error: "unauthorized" });
+  if (!okAdminPost(req)) return res.status(401).json({ error: "unauthorized" });
   cache.prices = {};
   saveCache();
   res.json({ ok: true });
@@ -1310,9 +1458,24 @@ app.post("/api/contact", async (req, res) => {
 
 async function sendMail(to, subject, text) {
   if (!RESEND_API_KEY) return false;
-  const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" }, body: JSON.stringify({ from: process.env.MAIL_FROM || "GoldenPrice <onboarding@resend.dev>", to: [to], subject, text }) });
+  const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" }, body: JSON.stringify({ from: process.env.MAIL_FROM || "Radar Price <onboarding@resend.dev>", to: [to], subject, text }) });
   return r.ok;
 }
+// ---- app push tokens: the bundled store apps register their FCM/APNs token here;
+// sending is done from the admin side once the owner adds the platform keys. ----
+app.post("/api/push/register", async (req, res) => {
+  if (!sql) return res.status(503).json({ ok: false, error: "storage unavailable" });
+  if (limited(clientIp(req), "push", 10, 3600 * 1000)) return res.status(429).json({ ok: false, error: "too many requests" });
+  const b = req.body || {};
+  const token = clean(b.token, 512), platform = clean(b.platform, 10);
+  if (token.length < 20 || !["ios", "android"].includes(platform)) return res.status(400).json({ ok: false, error: "invalid token" });
+  try {
+    await sql`INSERT INTO push_tokens (token, platform, lang, cc) VALUES (${token}, ${platform}, ${clean(b.lang, 5)}, ${clean(b.cc, 2).toUpperCase()})
+      ON CONFLICT (token) DO UPDATE SET platform = EXCLUDED.platform, lang = EXCLUDED.lang, cc = EXCLUDED.cc, updated_at = now()`;
+    res.json({ ok: true });
+  } catch { res.status(500).json({ ok: false, error: "failed" }); }
+});
+
 mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean, getOverview: getOverviewBody, getRates: () => RATES, BY_SYM, CATALOG, sendMail });
 app.post("/api/alerts", async (req, res) => {
   const b = req.body || {};
@@ -1325,20 +1488,61 @@ app.post("/api/alerts", async (req, res) => {
   res.json({ ok: true, delivery: RESEND_API_KEY ? "email" : "pending-config" });
 });
 app.get("/api/alerts/cancel", async (req, res) => { const n = await cancelAlert(clean(req.query.token, 64)).catch(() => 0); res.type("text").send(n ? "Alert cancelled." : "Alert not found or already sent."); });
+const alertAttempts = new Map(); // alert id -> failed delivery attempts (in-memory; resets on deploy)
 async function checkPriceAlerts() {
   if (!RESEND_API_KEY) return;
   let list; try { list = await activeAlerts(); } catch { return; }
   for (const a of list) {
     const p = cache.prices[a.sym]?.price;
     if (p == null || !((a.dir === "above" && p >= a.target) || (a.dir === "below" && p <= a.target))) continue;
-    const site = process.env.SITE_URL || "";
-    const ok = await sendMail(a.email, `Price alert: ${BY_SYM[a.sym]?.name || a.sym} ${a.dir === "above" ? "rose above" : "fell below"} ${a.label || a.target}`, `${BY_SYM[a.sym]?.name || a.sym} has crossed your target (${a.label || a.target}).\n\nThis alert will not repeat. Cancel/ignore: ${(process.env.API_PUBLIC_URL || "")}/api/alerts/cancel?token=${a.token}\n${site}`).catch(() => false);
-    if (ok) await markAlertFired(a.id).catch(() => {});
+    if ((alertAttempts.get(a.id) || 0) >= 10) continue; // delivery keeps failing (e.g. unverified sender domain): stop retrying, errors logged below
+    const site = process.env.SITE_URL || "https://radarprice.org";
+    const name = BY_SYM[a.sym]?.name || a.sym;
+    const cancel = `${(process.env.API_PUBLIC_URL || "https://goldenprice-backend.onrender.com")}/api/alerts/cancel?token=${a.token}`;
+    const ar = a.lang === "ar";
+    const subject = ar
+      ? `تنبيه سعر: ${name} ${a.dir === "above" ? "تجاوز" : "انخفض دون"} ${a.label || a.target}`
+      : `Price alert: ${name} ${a.dir === "above" ? "rose above" : "fell below"} ${a.label || a.target}`;
+    const body = ar
+      ? `${name} تجاوز هدفك (${a.label || a.target}).\n\nلن يتكرر هذا التنبيه. للإلغاء: ${cancel}\n${site}`
+      : `${name} has crossed your target (${a.label || a.target}).\n\nThis alert will not repeat. Cancel/ignore: ${cancel}\n${site}`;
+    const ok = await sendMail(a.email, subject, body).catch((e) => { console.error("alert mail error", a.id, e?.message || e); return false; });
+    if (ok) { alertAttempts.delete(a.id); await markAlertFired(a.id).catch(() => {}); }
+    else alertAttempts.set(a.id, (alertAttempts.get(a.id) || 0) + 1);
   }
-}
-setInterval(() => checkPriceAlerts().catch(() => {}), 5 * 60 * 1000);
+}setInterval(() => checkPriceAlerts().catch(() => {}), 5 * 60 * 1000);
 
 // ---------- start ----------
 initDb().then((on) => console.log(on ? "DB ready" : "DB disabled (no DATABASE_URL)")).catch((e) => console.error("DB init failed", e.message || e));
 setInterval(() => pruneTicks().catch(() => {}), 6 * 60 * 60 * 1000);
+// Final error handler: API clients always get JSON, never the Express HTML page.
+// eslint-disable-next-line no-unused-vars
+app.use((err, req, res, next) => {
+  console.error("unhandled error:", err && err.message ? err.message : err);
+  if (res.headersSent) return;
+  res.status(500).json({ error: "internal error" });
+});
+
+// ---------- embeddable price widget ----------
+// A third-party site adds:
+//   <div data-gp-widget="GOLD"></div><script async src="https://<this-backend>/widget.js"></script>
+// and gets a live, self-contained price card (iframe) with a link back to the site.
+app.get("/widget.js", (req, res) => {
+  res.type("application/javascript").set("Cache-Control", "public, max-age=3600").send(
+    `(function(){var me=document.currentScript;var base=me?new URL(me.src).origin:location.origin;document.querySelectorAll("[data-gp-widget]").forEach(function(el){var sym=(el.getAttribute("data-gp-widget")||"GOLD").toUpperCase();var f=document.createElement("iframe");f.src=base+"/embed/"+encodeURIComponent(sym);f.width="300";f.height="118";f.style.border="0";f.style.borderRadius="12px";f.loading="lazy";f.title=sym+" price";el.appendChild(f);});})();`);
+});
+app.get("/embed/:symbol", (req, res) => {
+  const sym = String(req.params.symbol || "").toUpperCase();
+  const meta = BY_SYM[sym];
+  const v = get(sym);
+  if (!meta || !v) return res.status(404).type("html").send("<!doctype html><title>Not found</title><p>Unknown symbol.</p>");
+  const hist = (cache.history && cache.history[sym]) || [];
+  const prev = hist.length > 1 ? hist[hist.length - 2].value : null;
+  const chg = prev ? ((v.price - prev) / prev) * 100 : null;
+  const perGram = meta.kind === "precious" ? `<div class="sub">$${(v.price / 31.1035).toFixed(2)} / gram</div>` : "";
+  const site = process.env.SITE_URL || "#";
+  const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  res.type("html").set("Cache-Control", "public, max-age=300").send(`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(meta.name)} price</title><style>body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f1420;color:#eef2f7} .w{padding:12px 14px} .k{font-size:12px;opacity:.75;letter-spacing:.04em;text-transform:uppercase} .p{font-size:28px;font-weight:700;margin:2px 0} .p small{font-size:13px;font-weight:500;opacity:.7} .up{color:#3fb97f}.dn{color:#e5604f} .sub{font-size:12px;opacity:.8} a{color:#8ab4ff;text-decoration:none;font-size:11px}</style></head><body><div class="w"><div class="k">${esc(meta.name)} \u00b7 USD</div><div class="p">$${Number(v.price).toLocaleString("en-US", { maximumFractionDigits: 2 })}${chg != null ? ` <small class="${chg >= 0 ? "up" : "dn"}">${chg >= 0 ? "\u25b2" : "\u25bc"} ${Math.abs(chg).toFixed(2)}%</small>` : ""}</div>${perGram}<a href="${esc(site)}" target="_blank" rel="noopener">Powered by Radar Price</a></div></body></html>`);
+});
+
 app.listen(PORT, () => console.log(`Backend running on :${PORT}`));

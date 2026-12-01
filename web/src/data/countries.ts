@@ -1,15 +1,15 @@
 import type { Lang } from "./languages";
 // Wave 1: 69 markets chosen by population and search interest for prices. `langs` = the country's own languages; English is always added.
 // Local retail data (VAT, making charges, bar premiums, buyback) is NOT hard-coded here: it lives in ./retail/<CC>.json once researched and sourced.
-export interface Country { code: string; cur: string; langs: Lang[]; tola?: boolean; lite?: boolean; fxParallel?: boolean }
+export interface Country { code: string; cur: string; langs: Lang[]; tola?: boolean; lite?: boolean }
 export const COUNTRIES: Country[] = [
   { code: "EG", cur: "EGP", langs: ["ar"] },
-  { code: "SA", cur: "SAR", langs: ["ar"] },
-  { code: "AE", cur: "AED", langs: ["ar"] },
-  { code: "KW", cur: "KWD", langs: ["ar"] },
-  { code: "QA", cur: "QAR", langs: ["ar"] },
-  { code: "BH", cur: "BHD", langs: ["ar"] },
-  { code: "OM", cur: "OMR", langs: ["ar"] },
+  { code: "SA", cur: "SAR", langs: ["ar", "ur", "hi", "bn", "fil"] },
+  { code: "AE", cur: "AED", langs: ["ar", "ur", "hi", "bn", "fil"] },
+  { code: "KW", cur: "KWD", langs: ["ar", "ur", "hi", "bn", "fil"] },
+  { code: "QA", cur: "QAR", langs: ["ar", "ur", "hi", "bn", "fil"] },
+  { code: "BH", cur: "BHD", langs: ["ar", "ur", "hi", "bn", "fil"] },
+  { code: "OM", cur: "OMR", langs: ["ar", "ur", "hi", "bn", "fil"] },
   { code: "JO", cur: "JOD", langs: ["ar"] },
   { code: "LB", cur: "LBP", langs: ["ar", "fr"] },
   { code: "IQ", cur: "IQD", langs: ["ar"] },
@@ -21,7 +21,8 @@ export const COUNTRIES: Country[] = [
   { code: "YE", cur: "YER", langs: ["ar"] },
   { code: "TR", cur: "TRY", langs: ["tr"] },
   { code: "IR", cur: "IRR", langs: ["fa"] },
-  { code: "IN", cur: "INR", langs: ["hi", "bn"], tola: true },
+  { code: "IN", cur: "INR", langs: ["hi", "bn", "ml"], tola: true },
+  { code: "IN", cur: "INR", langs: ["hi", "bn", "ta"], tola: true },
   { code: "PK", cur: "PKR", langs: ["ur"], tola: true },
   { code: "BD", cur: "BDT", langs: ["bn"], tola: true },
   { code: "LK", cur: "LKR", langs: ["si"] },
@@ -38,17 +39,17 @@ export const COUNTRIES: Country[] = [
   { code: "JP", cur: "JPY", langs: ["ja"] },
   { code: "KR", cur: "KRW", langs: ["ko"] },
   { code: "KZ", cur: "KZT", langs: ["ru"] },
-  { code: "GB", cur: "GBP", langs: [] },
+  { code: "GB", cur: "GBP", langs: ["ur", "hi", "bn", "pl"] },
   { code: "IE", cur: "EUR", langs: [] },
-  { code: "DE", cur: "EUR", langs: ["de"] },
-  { code: "AT", cur: "EUR", langs: ["de"] },
-  { code: "CH", cur: "CHF", langs: ["de", "fr", "it"] },
-  { code: "FR", cur: "EUR", langs: ["fr"] },
-  { code: "BE", cur: "EUR", langs: ["fr", "nl"] },
-  { code: "ES", cur: "EUR", langs: ["es"] },
-  { code: "IT", cur: "EUR", langs: ["it"] },
+  { code: "DE", cur: "EUR", langs: ["de", "tr"] },
+  { code: "AT", cur: "EUR", langs: ["de", "tr"] },
+  { code: "CH", cur: "CHF", langs: ["de", "fr", "it", "pt"] },
+  { code: "FR", cur: "EUR", langs: ["fr", "ar"] },
+  { code: "BE", cur: "EUR", langs: ["fr", "nl", "ar"] },
+  { code: "ES", cur: "EUR", langs: ["es", "ar"] },
+  { code: "IT", cur: "EUR", langs: ["it", "ro"] },
   { code: "PT", cur: "EUR", langs: ["pt"] },
-  { code: "NL", cur: "EUR", langs: ["nl"] },
+  { code: "NL", cur: "EUR", langs: ["nl", "tr", "ar"] },
   { code: "PL", cur: "PLN", langs: ["pl"] },
   { code: "RO", cur: "RON", langs: ["ro"] },
   { code: "GR", cur: "EUR", langs: ["el"] },
@@ -57,8 +58,8 @@ export const COUNTRIES: Country[] = [
   { code: "SE", cur: "SEK", langs: ["sv"] },
   { code: "CZ", cur: "CZK", langs: ["cs"] },
   { code: "HU", cur: "HUF", langs: ["hu"] },
-  { code: "US", cur: "USD", langs: ["es"] },
-  { code: "CA", cur: "CAD", langs: ["fr"] },
+  { code: "US", cur: "USD", langs: ["es", "zh", "vi", "fil"] },
+  { code: "CA", cur: "CAD", langs: ["fr", "zh", "ur", "hi"] },
   { code: "MX", cur: "MXN", langs: ["es"] },
   { code: "BR", cur: "BRL", langs: ["pt"] },
   { code: "AR", cur: "ARS", langs: ["es"] },
@@ -69,12 +70,12 @@ export const COUNTRIES: Country[] = [
   { code: "ZA", cur: "ZAR", langs: [] },
   { code: "KE", cur: "KES", langs: ["sw"] },
   { code: "GH", cur: "GHS", langs: [] },
-  { code: "ET", cur: "ETB", langs: [] },
-  { code: "AU", cur: "AUD", langs: [] },
-  { code: "NZ", cur: "NZD", langs: [] },
+  { code: "ET", cur: "ETB", langs: ["am"] },
+  { code: "AU", cur: "AUD", langs: ["zh", "ar", "hi"] },
+  { code: "NZ", cur: "NZD", langs: ["zh", "hi"] },
 
   // Wave 2 (lite): global prices converted to the local currency; no local retail data, so only the precious-metal pages are built.
-  { code: "IL", cur: "ILS", langs: ["he"], lite: true },
+  { code: "IL", cur: "ILS", langs: ["he", "ru"], lite: true },
   { code: "SK", cur: "EUR", langs: ["sk"], lite: true },
   { code: "BG", cur: "BGN", langs: ["bg"], lite: true },
   { code: "RS", cur: "RSD", langs: ["sr"], lite: true },
@@ -97,9 +98,12 @@ export const COUNTRIES: Country[] = [
   { code: "AM", cur: "AMD", langs: ["hy", "ru"], lite: true },
   { code: "KG", cur: "KGS", langs: ["ru"], lite: true },
   { code: "MN", cur: "MNT", langs: [], lite: true },
-  { code: "AF", cur: "AFN", langs: ["fa"], lite: true },
+  { code: "AF", cur: "AFN", langs: ["fa", "ps"], lite: true },
   { code: "MM", cur: "MMK", langs: [], lite: true },
+  { code: "AF", cur: "AFN", langs: ["fa"], lite: true },
+  { code: "MM", cur: "MMK", langs: ["my"], lite: true },
   { code: "KH", cur: "KHR", langs: [], lite: true },
+  { code: "KH", cur: "KHR", langs: ["km"], lite: true },
   { code: "LA", cur: "LAK", langs: [], lite: true },
   { code: "BN", cur: "BND", langs: ["ms"], lite: true },
   { code: "MV", cur: "MVR", langs: [], lite: true },
@@ -225,6 +229,3 @@ export const countryByCode = (c: string) => COUNTRIES.find((x) => x.code === c.t
 export const langsFor = (c: Country): Lang[] => Array.from(new Set<Lang>([...c.langs, "en"]));
 // Currencies shown in the rates table and converter.
 export const TOP_CURRENCIES = ["USD","EUR","GBP","CHF","JPY","CNY","HKD","SGD","AUD","CAD","NZD","SAR","AED","KWD","QAR","BHD","OMR","JOD","EGP","TRY","INR","PKR","BDT","IDR","MYR","THB","VND","PHP","KRW","RUB","UAH","PLN","CZK","SEK","HUF","RON","BRL","MXN","ARS","COP","CLP","PEN","ZAR","NGN","KES","MAD","DZD","TND"];
-
-// Currencies whose official exchange rate has been far from the street/parallel rate in recent years: a gold price converted with the official rate can be misleading, so local retail data (not world price x official rate) must drive the local price there.
-export const FX_PARALLEL = new Set(["LB", "IR", "SY", "SD", "YE", "VE", "AR", "ET", "NG", "LY", "MM", "ZW", "CU", "SS", "AF"]);

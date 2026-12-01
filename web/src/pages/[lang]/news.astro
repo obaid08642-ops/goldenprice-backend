@@ -1,0 +1,70 @@
+---
+import Base from "../../layouts/Base.astro";
+import "../../i18n/load";
+import { LANG_CODES, type Lang } from "../../data/languages";
+import { COUNTRIES, langsFor } from "../../data/countries";
+import { ASSETS } from "../../data/assets";
+import { assetName } from "../../lib/render";
+import { t } from "../../i18n/ui";
+import { fmt, pct } from "../../lib/format";
+import { getData } from "../../lib/api";
+import { SITE_NAME } from "../../lib/paths";
+import FC from "../../data/forecasts.json";
+export function getStaticPaths() { return LANG_CODES.map((lang) => ({ params: { lang }, props: { lang } })); }
+const { lang } = Astro.props as { lang: Lang };
+const alternates = [...LANG_CODES.map((l) => ({ hreflang: l, href: `/${l}/news/` })), { hreflang: "x-default", href: `/en/news/` }];
+const country = COUNTRIES.find((c) => langsFor(c)[0] === lang) ?? COUNTRIES.find((c) => langsFor(c).includes(lang)) ?? COUNTRIES.find((c) => c.code === "US")!;
+const data = await getData();
+const HEADLINE = ["GOLD", "SILVER", "PLAT", "COPPER", "BRENT", "WTI", "BTC", "ETH"];
+const rows = HEADLINE.map((sym) => ({ sym, item: data.items?.[sym], asset: ASSETS.find((a) => a.sym === sym) })).filter((r) => r.item && r.asset);
+const entries = FC.entries.slice().sort((a, b) => b.targetUSD - a.targetUSD).slice(0, 5);
+const usd = (v: number) => "$" + new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(v);
+const api = (import.meta.env.PUBLIC_API_URL as string) || "https://goldenprice-backend.onrender.com";
+const site = (Astro.site?.toString() ?? "").replace(/\/$/, "");
+const jsonld = [
+  { "@context": "https://schema.org", "@type": "WebPage", name: `${t(lang, "nw_title")} | ${SITE_NAME}`, description: t(lang, "nw_desc"), url: `${site}/${lang}/news/`, dateModified: new Date().toISOString().slice(0, 10) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/${lang}/` }, { "@type": "ListItem", position: 2, name: t(lang, "nw_title"), item: `${site}/${lang}/news/` }] },
+];
+---
+<Base lang={lang} country={country} slug="" path={`/${lang}/news/`} alternates={alternates} title={`${t(lang, "nw_title")} | ${SITE_NAME}`} description={t(lang, "nw_desc")} jsonld={jsonld}>
+  <main class="m">
+    <section class="card prose"><h1>{t(lang, "nw_title")}</h1><p>{t(lang, "nw_desc")}</p></section>
+
+    <section class="card"><h2>{t(lang, "nw_brief_h")}</h2><p class="k">{t(lang, "nw_brief_sub")}</p>
+      <div class="tbl"><table><tbody>
+        {rows.map(({ sym, item, asset }) => (
+          <tr><td>{assetName(lang, asset!)}</td><td class="num">${fmt(lang, item!.price, 2)}</td>
+          <td class={item!.changePct != null && item!.changePct < 0 ? "dn" : "up"}>{item!.changePct != null ? pct(lang, item!.changePct) : "—"}</td></tr>
+        ))}
+      </tbody></table></div>
+      {data.updated && <p class="k">{t(lang, "nw_updated", { t: data.updated })}</p>}
+    </section>
+
+    <section class="card"><h2>{t(lang, "nw_targets_h")}</h2><p class="k">{t(lang, "nw_targets_sub")}</p>
+      <div class="tbl"><table><tbody>
+        {entries.map((e) => (<tr><td>{e.bank}</td><td class="num">{usd(e.targetUSD)}</td><td class="k">{e.published}</td></tr>))}
+      </tbody></table></div>
+      <p><a href={`/${lang}/forecast/gold/`}>{t(lang, "nw_targets_link")} →</a></p>
+    </section>
+
+    <section class="card"><h2>{t(lang, "nw_news_h")}</h2><p class="k">{t(lang, "nw_news_sub")}</p>
+      <ul class="nw" id="nw-list"><li class="k">{t(lang, "nw_empty")}</li></ul>
+    </section>
+  </main>
+  <script is:inline define:vars={{ api, emptyText: t(lang, "nw_empty"), sourceLabel: t(lang, "nw_source") }}>
+    fetch(api + "/api/news").then((r) => r.json()).then((j) => {
+      const ul = document.getElementById("nw-list");
+      if (!ul) return;
+      if (!j || !j.ok || !Array.isArray(j.items) || !j.items.length) return;
+      ul.innerHTML = "";
+      for (const it of j.items.slice(0, 20)) {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = it.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = it.title;
+        const meta = document.createElement("span");
+        meta.className = "k"; meta.textContent = " — " + sourceLabel + ": " + it.source + (it.date ? " · " + String(it.date).slice(0, 10) : "");
+        li.append(a, meta); ul.append(li);
+      }
+    }).catch(() => {});
+  </script>
+</Base>

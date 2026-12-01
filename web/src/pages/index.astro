@@ -10,17 +10,34 @@ const map = COUNTRIES.map((c) => ({ code: c.code, langs: langsFor(c) }));
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>{SITE_NAME} – Gold, silver, metals, crypto and currency prices worldwide</title>
   <meta name="description" content="Live gold, silver, metals, oil, crypto and currency prices for every country, in your language and currency." />
+  {/* Webmaster verification — Bing/Yandex check the ROOT page, which does not use Base.astro, so the owner's codes must live here too. */}
+  <meta name="google-site-verification" content="DX9CzusdB3z5W-ZqIhYq6GMlzpkJQQD668kngYyVcz0" />
+  <meta name="msvalidate.01" content="AE7F547D2F1B5ADD74B09F3E0B22CEC5" />
+  <meta name="yandex-verification" content="2f01b8649ad51afb" />
   <link rel="canonical" href={`${Astro.site ?? ""}en/us/`} />
   <noscript><meta http-equiv="refresh" content="0;url=/en/us/" /></noscript>
   <script is:inline define:vars={{ map }}>
     (async function () {
       var go = function (p) { location.replace(p); };
-      try { var pref = JSON.parse(localStorage.getItem("pref") || "null"); if (pref && pref.path) return go(pref.path); } catch (e) {}
-      var loc = ""; try { loc = (/loc=([A-Z]{2})/.exec(await (await fetch("/cdn-cgi/trace")).text()) || [])[1] || ""; } catch (e) {}
-      var nav = (navigator.language || "en").slice(0, 2).toLowerCase();
-      var c = map.find(function (x) { return x.code === loc; }) || map.find(function (x) { return x.code === "US"; });
-      var lang = c.langs.indexOf(nav) > -1 ? nav : c.langs[0];
-      go("/" + lang + "/" + c.code.toLowerCase() + "/");
+      try { var pref = JSON.parse(localStorage.getItem("pref") || "null"); if (pref && pref.path) { var pm = /^\/([a-z-]+)\/([a-z]{2})\//.exec(pref.path); var pc = pm && map.find(function (x) { return x.code === pm[2].toUpperCase(); }); if (pc && pc.langs.indexOf(pm[1]) > -1) return go(pref.path); } } catch (e) {}
+      // Browser languages, full preference order, normalised (zh-TW -> zh-tw, pt-BR -> pt).
+      var navs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"]).map(function (l) { return String(l).toLowerCase(); });
+      var region = "";
+      for (var i = 0; i < navs.length; i++) { var parts = navs[i].split("-"); if (parts.length > 1 && parts[parts.length - 1].length === 2) { region = parts[parts.length - 1].toUpperCase(); break; } }
+      // Country: Cloudflare's IP location is the strongest signal, then the
+      // browser's region subtag, then US.
+      var loc = "";
+      try { var ctl = new AbortController(); var tm = setTimeout(function () { ctl.abort(); }, 1500); loc = (/loc=([A-Z]{2})/.exec(await (await fetch("/cdn-cgi/trace", { signal: ctl.signal })).text()) || [])[1] || ""; clearTimeout(tm); } catch (e) {}
+      var c = map.find(function (x) { return x.code === loc; }) || map.find(function (x) { return x.code === region; }) || map.find(function (x) { return x.code === "US"; });
+      // Language: the first browser language this country is actually published in
+      // (full locale first, then its base language); if none fits, the country's own
+      // first language wins — the owner's fallback rule.
+      var lang = null;
+      for (var j = 0; j < navs.length && !lang; j++) {
+        if (c.langs.indexOf(navs[j]) > -1) lang = navs[j];
+        else { var base = navs[j].split("-")[0]; if (c.langs.indexOf(base) > -1) lang = base; }
+      }
+      go("/" + (lang || c.langs[0]) + "/" + c.code.toLowerCase() + "/");
     })();
   </script>
 </head>

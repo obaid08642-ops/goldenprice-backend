@@ -1,0 +1,40 @@
+{
+  "country": "ME",
+  "tier": 2,
+  "verifiedAt": "2026-11-28",
+  "confidence": "low",
+  "defaultKarat": 18,
+  "gold": {
+    "vatJewelryPct": 21,
+    "vatBullionPct": 0,
+    "importDutyPct": null,
+    "makingPct": null,
+    "barPremiumPct": {},
+    "barBuybackDiscountPct": null,
+    "usedGoldDiscountPct": null
+  },
+  "silver": {
+    "vatJewelryPct": 21,
+    "vatBullionPct": 21,
+    "importDutyPct": null,
+    "makingPct": null,
+    "barPremiumPct": {},
+    "barBuybackDiscountPct": null,
+    "usedGoldDiscountPct": null
+  },
+  "notes": "Corrected per reviewer: jewellery 21% (Law on VAT, Član 24). Bullion EXEMPT (0), not 21: Član 49a(2) of the same consolidated law provides VAT is not paid on the supply/import of investment gold (>=995 fineness bars/plate and qualifying coins). Silver has no such article and takes 21%.",
+  "sources": [
+    {
+      "name": "Government of Montenegro (wapi.gov.me) - Law on VAT (consolidated), Član 24",
+      "url": "https://wapi.gov.me/download/342db8ef-d4da-486e-9c43-5b18854a8ab9?version=1.0",
+      "what": "Read 2026-11-28: Član 24 sets the general VAT rate at 21% on supplies and imports unless a reduced or zero rate is prescribed.",
+      "quote": "PDV se obračunava i plaća po opštoj stopi od 21% od svakog prometa proizvoda, usluga i uvoza proizvoda"
+    },
+    {
+      "name": "Government of Montenegro (wapi.gov.me) - Law on VAT (consolidated), Član 49a",
+      "url": "https://wapi.gov.me/download/342db8ef-d4da-486e-9c43-5b18854a8ab9?version=1.0",
+      "what": "Read 2026-11-28: Član 49a(2) provides that VAT is not paid on the supply and import of investment gold (bars/plate of fineness >= 995 thousandths, and qualifying coins, per 49a(1)).",
+      "quote": "PDV se ne plaća na: 1) promet i uvoz investicionog zlata"
+    }
+  ]
+}

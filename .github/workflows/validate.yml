@@ -19,8 +19,8 @@ jobs:
         run: cd web && node scripts/check-datasets.mjs
       - name: Illustration set
         run: pip install pillow >/dev/null && cd web && python3 scripts/check-icons.py
-      - name: Page budget (Cloudflare Pages limit is 20,000 files)
+      - name: Page budget (Cloudflare Pages free-plan limit is 20,000 files per site)
         run: |
           cd web && npm install --no-audit --no-fund >/dev/null 2>&1
           SITE=https://example.com npx astro build >/tmp/build.log 2>&1 || { tail -20 /tmp/build.log; exit 1; }
-          n=$(find dist -type f | wc -l); echo "files: $n"; [ "$n" -lt 19000 ] || { echo "too many files"; exit 1; }
+          n=$(find dist -type f | wc -l); echo "files: $n"; [ "$n" -lt 20000 ] || { echo "too many files (Cloudflare Pages free plan limit: 20,000)"; exit 1; }

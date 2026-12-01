@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="robots" content="noindex,nofollow"/>
 <link rel="icon" href="/favicon.ico"/>
-<title>Admin • Price Radar</title>
+<title>Admin • Radar Price</title>
 <style>
   :root{--bg:#fff;--fg:#111;--mut:#666;--line:#e4e4e4;--card:#fafafa;--ok:#0a7;--warn:#b60;--bad:#c00}
   @media (prefers-color-scheme:dark){:root{--bg:#15171c;--fg:#eee;--mut:#9aa;--line:#2b2f38;--card:#1d2027}}
@@ -26,7 +26,7 @@
 </style>
 </head>
 <body>
-<h1>Admin • Price Radar</h1>
+<h1>Admin • Radar Price</h1>
 
 <div class="bar">
   <label for="tok">Admin token</label>
@@ -43,6 +43,11 @@
 <div class="bar"><select id="cl-st" class="sel"><option value="pending">pending</option><option value="approved">approved</option><option value="expired">expired</option><option value="awaiting_payment">awaiting payment</option><option value="rejected">rejected</option><option value="disabled">disabled</option><option value="all">all</option></select><button onclick="loadClients()">Load</button></div>
 <div id="cl-sum" class="muted"></div>
 <div id="clients" class="grid"></div>
+
+<h3>Reports — data freshness</h3>
+<div id="fresh" class="muted">Load to see dataset ages and anything stale.</div>
+<h3>Reports — visits (last 30 days, first-party)</h3>
+<div id="visits" class="muted">Load to see visits, top pages, sources and countries.</div>
 
 <h3>Danger zone</h3>
 <button onclick="clearCache()">Clear live price cache</button>
@@ -88,6 +93,39 @@ async function loadAll() {
     c.appendChild(d);
   }
   c.querySelectorAll("button[data-set]").forEach((b) => b.onclick = () => setManual(b.dataset.set, b.previousElementSibling.value));
+  loadReports();
+}
+
+async function loadReports() {
+  try {
+    const h = await api("/api/admin/health");
+    const d = h.datasets || {};
+    let s = `server uptime: ${h.server.uptimeMin} min · database: ${h.server.db ? "on" : "OFF"} · prices ok: ${h.prices.ok} · stale: ${h.prices.stale} · missing: ${h.prices.missing}<br>`;
+    if (!d.available) s += "datasets: not readable on this service.";
+    else {
+      s += `retail gold data: ${d.retail.countries} countries, ${d.retail.fresh30} verified in the last 30 days. Oldest: ` +
+        d.retail.oldest.map((r) => `${esc(r.cc)} ${esc(r.date)} (${r.ageDays}d)`).join(", ") + "<br>";
+      s += "staples: " + d.staples.rows.map((r) => `${esc(r.cc)} ${esc(r.oldestItem)}..${esc(r.newestItem)}`).join(" · ") + "<br>";
+      if (d.cities.length) s += "cities: " + d.cities.map((c) => `${esc(c.cc)} ${esc(c.date)} — ${c.cities} cities, ${c.figures} figures`).join(" · ");
+    }
+    $("#fresh").innerHTML = s;
+  } catch (e) { $("#fresh").textContent = "freshness error: " + e.message; }
+  try {
+    const v = await api("/api/admin/stats");
+    if (!v.total) { $("#visits").textContent = "No visits recorded yet (the counter starts counting once this is live)."; return; }
+    const rows = v.byDay.map((r) => `${esc(r.day)}: ${r.hits}`).join(" · ");
+    const tops = v.topPaths.map((r) => `${esc(r.path)} (${r.hits})`).join("<br>");
+    const refs = v.topRefs.map((r) => `${esc(r.ref)} (${r.hits})`).join(", ") || "—";
+    const ccs = v.topCountries.map((r) => `${esc(r.country)} (${r.hits})`).join(", ") || "—";
+    const langs = (v.topLangs || []).map((r) => `${esc(r.lang)} (${r.hits})`).join(", ") || "—";
+    const devs = (v.devices || []).map((r) => `${esc(r.device)} (${r.hits})`).join(", ") || "—";
+    let apiHtml = "";
+    if (v.api && v.api.total) {
+      const tc = v.api.topClients.map((r) => `${esc(r.email)} [${esc(r.plan)}] (${r.hits})`).join("<br>");
+      apiHtml = `<br>API requests in 30 days: <b>${v.api.total}</b><br>top API clients:<br>${tc}`;
+    }
+    $("#visits").innerHTML = `total: <b>${v.total}</b> page views in 30 days<br>by day: ${rows}<br>sources: ${refs}<br>countries: ${ccs}<br>languages: ${langs}<br>devices: ${devs}<br>top pages:<br>${tops}${apiHtml}`;
+  } catch (e) { $("#visits").textContent = "visits error: " + e.message; }
 }
 
 async function setManual(symbol, raw, force = false) {
