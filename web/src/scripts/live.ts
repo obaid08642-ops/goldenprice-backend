@@ -10,6 +10,12 @@ import type { Data } from "../lib/api";
 const page = document.getElementById("page");
 if (page) {
   const boot = JSON.parse(page.dataset.boot || "{}");
+  // Search/geo/compare data lives in one cached file per language (/boot/<lang>.json),
+  // not inlined into every page. Loaded lazily, and preloaded when the browser is idle.
+  let staticsP: Promise<any> | null = null;
+  let staticsCache: any = null;
+  const loadStatic = () => (staticsP ??= fetch(boot.statics).then((r) => r.json()).then((j) => (staticsCache = j)).catch(() => (staticsCache = { assets: [], countries: [], currencies: [] })));
+  if (typeof requestIdleCallback === "function") requestIdleCallback(() => loadStatic(), { timeout: 3000 }); else setTimeout(loadStatic, 2500);
   const country = COUNTRIES.find((x) => x.code === boot.cc)!;
   const asset = ASSETS.find((x) => x.slug === boot.slug)!;
   let unit: string = boot.unit;
@@ -42,7 +48,7 @@ if (page) {
     if ($("markets-all")) $("markets-all")!.innerHTML = renderMarketsAll(c);
     if ($("rates-table")) { $("rates-table")!.innerHTML = renderRates(c); convert(); }
     if ($("calc")) calc();
-    if (boot.view === "compare") compare();
+    if (boot.view === "compare") loadStatic().then(() => compare());
     const chip = page!.querySelector("[data-updated]");
     if (chip && updatedAt) chip.textContent = boot.ui.updated.replace("{t}", new Date(updatedAt).toLocaleTimeString(boot.lang, { hour: "2-digit", minute: "2-digit" }));
   }
@@ -50,16 +56,21 @@ if (page) {
   async function load() {
     try {
       const [o, r] = await Promise.all([fetch(`${boot.api}/api/overview`).then((x) => x.json()), fetch(`${boot.api}/api/rates`).then((x) => x.json())]);
-      if (o?.items && r?.rates) { data = { items: o.items, rates: r.rates, live: true }; updatedAt = o.updated || Date.now(); paint(); drawChart(); }
-    } catch { /* keep the server-rendered numbers */ }
+      if (o?.items && r?.rates) { data = { items: o.items, rates: r.rates, live: true, updated: o.updated || undefined }; updatedAt = o.updated || Date.now(); paint(); drawChart(); }
+    } catch { /* keep the server-rendered numbers */ const cb = $("chart"); if (cb) cb.style.display = "none"; }
   }
 
   // ---- converter (rates page) ----
   function convert() {
     const out = $("cv-out");
-    if (!out || !data) return;
-    const from = ($("cv-from") as HTMLSelectElement).value, to = ($("cv-to") as HTMLSelectElement).value, amt = num("cv-amount");
-    const v = (amt / (data.rates[from] || 1)) * (data.rates[to] || 1);
+    if (!out) return;
+    const fromEl = $("cv-from") as HTMLSelectElement, toEl = $("cv-to") as HTMLSelectElement;
+    const from = fromEl.value, to = toEl.value, amt = num("cv-amount");
+    // Live rates when loaded; otherwise the build-time rates carried on the options.
+    const rf = data?.rates[from] ?? parseFloat(fromEl.selectedOptions[0]?.dataset.rate || "");
+    const rt = data?.rates[to] ?? parseFloat(toEl.selectedOptions[0]?.dataset.rate || "");
+    if (!rf || !rt) return;
+    const v = (amt / rf) * rt;
     out.textContent = boot.ui.conv_result.replace("{amount}", fmt(boot.lang, amt)).replace("{from}", from).replace("{value}", fmt(boot.lang, v)).replace("{to}", to);
   }
   // ---- calculators ----
@@ -69,9 +80,12 @@ if (page) {
     const b = num("roi-b"), q = num("roi-q"), n = num("roi-n");
     if ($("roi-p")) { $("roi-p")!.textContent = fmt(boot.lang, (n - b) * q); $("roi-r")!.textContent = b ? `${fmt(boot.lang, ((n - b) / b) * 100)}%` : "—"; }
     if ($("un-out")) { $("un-out")!.textContent = fmt(boot.lang, (num("un-v") * parseFloat(($("un-f") as HTMLSelectElement).value)) / parseFloat(($("un-t") as HTMLSelectElement).value)); }
-    if (!data) return;
-    const rate = data.rates[country.cur] ?? 1;
-    const gold = data.items.GOLD?.price, silver = data.items.SILVER?.price;
+    // Fall back to the build-time values rendered on #calc when the live API has
+    // not answered yet, so the gold/zakat calculators work from first paint.
+    const rate = data?.rates[country.cur] ?? (parseFloat(box.dataset.rate || "") || 1);
+    const gold = data?.items.GOLD?.price ?? (parseFloat(box.dataset.gold || "") || null);
+    const silver = data?.items.SILVER?.price ?? (parseFloat(box.dataset.silver || "") || null);
+    if (gold == null && silver == null) return;
     if (gold != null) {
       const unitsG: Record<string, number> = { gram: 1, ounce: TROY_OZ_G, kilo: 1000, tola: 11.6638 };
       const grams = num("gc-w") * (unitsG[($("gc-u") as HTMLSelectElement).value] ?? 1);
@@ -92,7 +106,8 @@ if (page) {
 
   // ---- chart ----
   let plain = false; // plain = ratio chart (no currency label)
-  let series: { x: number; v: number }[] = [];
+  let series: { x: number; v: number; o?: number; h?: number; l?: number }[] = [];
+  let chartMode: string = (() => { try { return localStorage.getItem("chart-mode") === "candles" ? "candles" : "area"; } catch { return "area"; } })();
   async function drawChart() {
     const box = $("chart");
     if (!box || !data) return;
@@ -105,23 +120,46 @@ if (page) {
         rows = (j.data || []).map((d: any) => ({ x: new Date(d.ts).getTime(), v: d.value }));
       } else {
         const j = await fetch(`${boot.api}/api/chart/${asset.sym}?days=${days}&points=300`).then((x) => x.json());
-        rows = (j.data || []).map((d: any) => ({ x: new Date(d.date).getTime(), v: d.value }));
+        rows = (j.data || []).map((d: any) => ({ x: new Date(d.date).getTime(), v: d.value, o: d.open, h: d.high, l: d.low }));
       }
-      series = rows.map((r) => ({ x: r.x, v: hasFxLocal() ? perUnit(asset, r.v, unit) * rate : r.v }));
+      const cv = (v: any) => (typeof v === "number" ? (hasFxLocal() ? perUnit(asset, v, unit) * rate : v) : undefined);
+      series = rows.map((r) => ({ x: r.x, v: cv(r.v)!, o: cv(r.o), h: cv(r.h), l: cv(r.l) }));
     } catch { series = []; }
     render(box);
   }
   const hasFxLocal = () => asset.kind !== "index" && asset.kind !== "forex";
   function render(box: HTMLElement) {
-    if (series.length < 2) { box.innerHTML = ""; return; }
+    if (series.length < 2) { box.innerHTML = ""; box.style.display = "none"; return; }
+    box.style.display = "";
     const W = 700, H = 240, P = 6;
     const xs = series.map((s) => s.x), vs = series.map((s) => s.v);
     const x0 = Math.min(...xs), x1 = Math.max(...xs), mn = Math.min(...vs), mx = Math.max(...vs);
     const X = (x: number) => P + ((W - 2 * P) * (x - x0)) / (x1 - x0 || 1);
     const Y = (v: number) => H - 22 - ((H - 22 - P) * (v - mn)) / (mx - mn || 1);
-    const d = series.map((s, i) => `${i ? "L" : "M"}${X(s.x).toFixed(1)} ${Y(s.v).toFixed(1)}`).join("");
     const lab = (x: number) => new Date(x).toLocaleDateString(boot.lang, days <= 1 ? { hour: "2-digit", minute: "2-digit" } : { month: "short", year: days > 90 ? "numeric" : undefined, day: days <= 90 ? "numeric" : undefined });
     const unitTxt = !plain && hasFxLocal() ? country.cur : "";
+    const withOhlc = series.filter((s) => s.h != null && s.l != null && s.o != null);
+    if (chartMode === "candles" && withOhlc.length >= 2 && withOhlc.length >= series.length / 2) {
+      const lo = Math.min(...withOhlc.map((s) => s.l!)), hi = Math.max(...withOhlc.map((s) => s.h!));
+      const Yc = (v: number) => H - 22 - ((H - 22 - P) * (v - lo)) / (hi - lo || 1);
+      const bw = Math.max(1.5, ((W - 2 * P) / series.length) * 0.62);
+      const candles = series.map((s) => s.h == null || s.l == null || s.o == null ? "" : `<line x1="${X(s.x).toFixed(1)}" x2="${X(s.x).toFixed(1)}" y1="${Yc(s.h).toFixed(1)}" y2="${Yc(s.l).toFixed(1)}" stroke="${s.v >= s.o ? "var(--up)" : "var(--dn)"}" stroke-width="1"/><rect x="${(X(s.x) - bw / 2).toFixed(1)}" y="${Yc(Math.max(s.o, s.v)).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1, Math.abs(Yc(s.o) - Yc(s.v))).toFixed(1)}" fill="${s.v >= s.o ? "var(--up)" : "var(--dn)"}"/>`).join("");
+      box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img">${candles}<line id="cl" y1="0" y2="${H - 22}" stroke="currentColor" stroke-opacity=".4" style="display:none" vector-effect="non-scaling-stroke"/></svg>
+<div class="tip" id="tip"></div>
+<div class="k n" style="display:flex;justify-content:space-between;margin-top:2px"><span>${lab(series[0].x)}</span><span>${fmt(boot.lang, lo)} – ${fmt(boot.lang, hi)} ${unitTxt}</span><span>${lab(series[series.length - 1].x)}</span></div>`;
+      const svg = box.querySelector("svg")!, tip = $("tip")!, cl = box.querySelector("#cl") as SVGLineElement;
+      svg.addEventListener("pointermove", (e) => {
+        const r = svg.getBoundingClientRect();
+        const fx = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+        const i = Math.round(fx * (series.length - 1)), pt = series[i];
+        cl.setAttribute("x1", String(X(pt.x))); cl.setAttribute("x2", String(X(pt.x))); cl.style.display = "";
+        tip.style.display = "block"; tip.style.left = `${fx * r.width}px`;
+        tip.textContent = pt.o != null ? `${new Date(pt.x).toLocaleDateString(boot.lang)} · O ${fmt(boot.lang, pt.o)} H ${fmt(boot.lang, pt.h!)} L ${fmt(boot.lang, pt.l!)} C ${fmt(boot.lang, pt.v)} ${unitTxt}` : `${new Date(pt.x).toLocaleDateString(boot.lang)} · ${fmt(boot.lang, pt.v)} ${unitTxt}`;
+      });
+      svg.addEventListener("pointerleave", () => { tip.style.display = "none"; cl.style.display = "none"; });
+      return;
+    }
+    const d = series.map((s, i) => `${i ? "L" : "M"}${X(s.x).toFixed(1)} ${Y(s.v).toFixed(1)}`).join("");
     box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img"><defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
 <path d="${d} L${X(x1)} ${H - 22} L${X(x0)} ${H - 22}Z" fill="url(#gf)"/><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
 <line id="cl" y1="0" y2="${H - 22}" stroke="currentColor" stroke-opacity=".4" style="display:none" vector-effect="non-scaling-stroke"/></svg>
@@ -143,7 +181,7 @@ if (page) {
   async function compare() {
     const box = $("chart");
     if (!box || !data) return;
-    const sa = boot.assets.find((x: any) => x.slug === ($("cmp-a") as HTMLSelectElement).value), sb = boot.assets.find((x: any) => x.slug === ($("cmp-b") as HTMLSelectElement).value);
+    const sa = (staticsCache?.assets ?? []).find((x: any) => x.slug === ($("cmp-a") as HTMLSelectElement).value), sb = (staticsCache?.assets ?? []).find((x: any) => x.slug === ($("cmp-b") as HTMLSelectElement).value);
     if (!sa || !sb) return;
     const pa = data.items[sa.sym]?.price, pb = data.items[sb.sym]?.price;
     $("cmp-now")!.textContent = pa && pb ? fmt(boot.lang, pa / pb) : "—";
@@ -162,6 +200,7 @@ if (page) {
     const fd = Object.fromEntries(new FormData(f)) as Record<string, string>;
     msg.className = "msg"; msg.textContent = "…";
     try {
+      if (!data) await load(); // a slow first load should not fail the alert; retry once
       if (!data) throw new Error("no data");
       const c = ctx(), loc = local(c, asset, unit), usd = data.items[asset.sym]?.price;
       const factor = loc && usd ? loc / usd : 1; // display price per canonical price
@@ -178,6 +217,8 @@ if (page) {
     if (!b) return;
     if (b.dataset.unit) { unit = b.dataset.unit; paint(); drawChart(); }
     if (b.dataset.days) { days = +b.dataset.days; $("ranges")!.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); drawChart(); }
+    if (b.classList.contains("catmore")) { const sec = b.closest(".catsec"); const open = sec?.classList.toggle("open"); sec?.querySelectorAll(".hx").forEach((x) => { (x as HTMLElement).hidden = !open; }); b.querySelector(".cm-a")?.toggleAttribute("hidden", !!open); b.querySelector(".cm-b")?.toggleAttribute("hidden", !open); }
+    if (b.dataset.ctype) { chartMode = b.dataset.ctype; try { localStorage.setItem("chart-mode", chartMode); } catch {} $("ctypes")?.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); const box = $("chart"); if (box) render(box); }
   });
   page.addEventListener("change", (e) => { if (((e.target as HTMLElement).id || "").startsWith("cmp-")) compare(); });
   page.addEventListener("input", (e) => {
@@ -186,12 +227,13 @@ if (page) {
     if (id.startsWith("gc-") || id.startsWith("zk-") || id.startsWith("roi-") || id.startsWith("un-")) calc();
     if (id.startsWith("cmp-")) compare();
   });
-  $("search")?.addEventListener("submit", (e) => {
+  $("search")?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const q = ($("q") as HTMLInputElement).value.trim().toLowerCase();
     if (!q) return;
-    const a = boot.assets.find((x: any) => q.includes(x.name.toLowerCase()) || q.includes(x.en.toLowerCase()) || x.name.toLowerCase().includes(q));
-    const c = boot.countries.find((x: any) => q.includes(x.name.toLowerCase()) || q.includes(x.cur.toLowerCase()));
+    const st = await loadStatic();
+    const a = st.assets.find((x: any) => q.includes(x.name.toLowerCase()) || q.includes(x.en.toLowerCase()) || x.name.toLowerCase().includes(q));
+    const c = st.countries.find((x: any) => q.includes(x.name.toLowerCase()) || q.includes(x.cur.toLowerCase()));
     if (a?.tail) { location.href = `/${boot.lang}/p/${a.slug}/`; return; }
     const slug = a ? (a.slug === "gold" ? "" : a.slug + "/") : "markets/";
     const base = c ? `/${c.lang}/${c.code.toLowerCase()}/` : `/${boot.lang}/${boot.cc.toLowerCase()}/`;
@@ -204,18 +246,39 @@ if (page) {
       if (localStorage.getItem("geo-dismissed") || localStorage.getItem("pref")) return;
       const txt = await fetch("/cdn-cgi/trace").then((r) => r.text());
       const loc = /loc=([A-Z]{2})/.exec(txt)?.[1];
-      const target = boot.countries.find((x: any) => x.code === loc);
+      const target = (await loadStatic()).countries.find((x: any) => x.code === loc);
       if (!target || target.code === boot.cc) return;
       $("geo-text")!.textContent = boot.ui.geo_ask.replace("{country}", target.name).replace("{cur}", target.cur);
       $("geo-yes")!.textContent = boot.ui.geo_yes; $("geo-no")!.textContent = boot.ui.geo_no;
       $("geo")!.classList.add("show");
-      $("geo-yes")!.onclick = () => { localStorage.setItem("pref", JSON.stringify({ path: target.href })); location.href = target.href; };
+      const targetHref = `/${target.lang}/${target.code.toLowerCase()}/${boot.slug ? boot.slug + "/" : ""}`;
+      $("geo-yes")!.onclick = () => { localStorage.setItem("pref", JSON.stringify({ path: targetHref })); location.href = targetHref; };
       $("geo-no")!.onclick = () => { localStorage.setItem("geo-dismissed", "1"); $("geo")!.classList.remove("show"); };
     } catch { /* not on Cloudflare (local dev): no suggestion */ }
   })();
 
+  async function loadHistory() {
+    const sec = $("hist"), body = $("hist-body");
+    if (!sec || !body || !data) return;
+    try {
+      const j = await fetch(`${boot.api}/api/chart/${asset.sym}?days=11&points=11`).then((x) => x.json());
+      const rows = (j.data || []).filter((d: any) => typeof d.value === "number");
+      if (rows.length < 2) return;
+      const rate = hasFxLocal() ? data.rates[country.cur] ?? 1 : 1;
+      const cvv = (v: number) => (hasFxLocal() ? perUnit(asset, v, unit) * rate : v);
+      const last = rows.slice(-10).reverse();
+      body.innerHTML = last.map((d: any, i: number) => {
+        const idx = rows.indexOf(d);
+        const prev = idx > 0 ? rows[idx - 1].value : null;
+        const chg = prev ? ((d.value - prev) / prev) * 100 : null;
+        return `<tr><td>${new Date(d.date).toLocaleDateString(boot.lang, { day: "numeric", month: "short", year: "numeric" })}</td><td class="num">${fmt(boot.lang, cvv(d.value))}</td><td class="${chg != null && chg < 0 ? "dn" : "up"}">${chg != null ? (chg >= 0 ? "+" : "") + chg.toFixed(2) + "%" : "—"}</td></tr>`;
+      }).join("");
+      sec.hidden = false;
+    } catch { /* history is an enhancement; the page stands without it */ }
+  }
+  $("ctypes")?.querySelectorAll("button").forEach((x) => x.classList.toggle("on", (x as HTMLElement).dataset.ctype === chartMode || (chartMode === "area" && (x as HTMLElement).dataset.ctype === "area")));
   convert(); calc();
-  loadDicts().then(load);
+  loadDicts().then(async () => { await load(); loadHistory(); });
   setInterval(load, 60_000);
 }
 

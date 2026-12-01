@@ -1,0 +1,66 @@
+---
+import Base from "../../../layouts/Base.astro";
+import "../../../i18n/load";
+import { LANG_CODES, type Lang } from "../../../data/languages";
+import { COUNTRIES, langsFor } from "../../../data/countries";
+import { contentOf, t } from "../../../i18n/ui";
+import { fmt, pct } from "../../../lib/format";
+import { getData } from "../../../lib/api";
+import { SITE_NAME } from "../../../lib/paths";
+import FC from "../../../data/forecasts.json";
+export function getStaticPaths() { return LANG_CODES.map((lang) => ({ params: { lang }, props: { lang } })); }
+const { lang } = Astro.props as { lang: Lang };
+const country = COUNTRIES.find((c) => langsFor(c)[0] === lang) ?? COUNTRIES.find((c) => c.code === "US")!;
+const data = await getData();
+const gold = data.items?.GOLD;
+const price = gold?.price ?? null;
+const entries = FC.entries.slice().sort((a, b) => b.targetUSD - a.targetUSD);
+const end2026 = entries.filter((e) => e.horizonKey === "end2026").map((e) => e.targetUSD);
+const low = end2026.length ? Math.min(...end2026) : null;
+const high = end2026.length ? Math.max(...end2026) : null;
+const usd = (v: number) => "$" + new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(v);
+const implied = (target: number) => (price ? ((target - price) / price) * 100 : null);
+const content = contentOf(lang, "gold");
+const faq = [
+  [t(lang, "fc_faq1_q"), t(lang, "fc_faq1_a", { low: low != null ? usd(low) : "—", high: high != null ? usd(high) : "—" })],
+  [t(lang, "fc_faq2_q"), t(lang, "fc_faq2_a")],
+];
+const site = (Astro.site?.toString() ?? "").replace(/\/$/, "");
+const jsonld = [
+  { "@context": "https://schema.org", "@type": "WebPage", name: `${t(lang, "fc_title")} | ${SITE_NAME}`, description: t(lang, "fc_desc"), url: `${site}/${lang}/forecast/gold/`, dateModified: FC.checkedAt },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/${lang}/` }, { "@type": "ListItem", position: 2, name: t(lang, "fc_title"), item: `${site}/${lang}/forecast/gold/` }] },
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+  { "@context": "https://schema.org", "@type": "Dataset", name: t(lang, "fc_table"), description: t(lang, "fc_note"), dateModified: FC.checkedAt, creator: { "@type": "Organization", name: SITE_NAME } },
+];
+---
+<Base lang={lang} country={country} slug="" path={`/${lang}/forecast/gold/`} title={`${t(lang, "fc_title")} | ${SITE_NAME}`} description={t(lang, "fc_desc")} jsonld={jsonld}>
+  <main class="m">
+    <section class="card prose"><h1>{t(lang, "fc_title")}</h1><p>{t(lang, "fc_desc")}</p></section>
+
+    <section class="card"><h2>{t(lang, "fc_current")}</h2>
+      <div class="bigprice">{price != null ? `$${fmt(lang, price, 2)}` : "—"}<span class="k"> USD / oz</span></div>
+      {gold?.perf?.ytd != null && <div class="k">{t(lang, "fc_ytd")}: <b class={gold.perf.ytd >= 0 ? "up" : "dn"}>{pct(lang, gold.perf.ytd)}</b></div>}
+    </section>
+
+    <section class="card"><h2>{t(lang, "fc_table")}</h2><div class="tbl"><table>
+      <thead><tr><th>{t(lang, "fc_bank")}</th><th>{t(lang, "fc_target")}</th><th>{t(lang, "fc_horizon")}</th><th>{t(lang, "fc_published")}</th><th>{t(lang, "fc_implied")}</th><th>{t(lang, "fc_source")}</th></tr></thead>
+      <tbody>{entries.map((e) => { const im = implied(e.targetUSD); return (
+        <tr><td><b>{e.bank}</b></td><td class="n">{usd(e.targetUSD)}</td><td>{t(lang, "fc_h_" + e.horizonKey)}</td><td class="n">{e.published}</td>
+        <td class={"n " + (im != null && im >= 0 ? "up" : "dn")}>{im != null ? pct(lang, Math.round(im * 10) / 10) : "—"}</td>
+        <td><a href={e.sourceUrl} target="_blank" rel="noopener nofollow">{e.bank}</a></td></tr>); })}
+      </tbody></table></div><p class="k small">{t(lang, "fc_note")}</p></section>
+
+    <section class="card"><h2>{t(lang, "fc_context")}</h2><div class="tbl"><table><tbody>
+      <tr><td>{t(lang, "fc_hi52")}</td><td class="n">{gold?.hi52 != null ? `$${fmt(lang, gold.hi52, 2)}` : "—"}</td></tr>
+      <tr><td>{t(lang, "fc_lo52")}</td><td class="n">{gold?.lo52 != null ? `$${fmt(lang, gold.lo52, 2)}` : "—"}</td></tr>
+      <tr><td>{t(lang, "fc_ath")}</td><td class="n">{gold?.ath != null ? `$${fmt(lang, gold.ath, 2)}` : "—"}{gold?.athDay ? ` (${gold.athDay})` : ""}</td></tr>
+    </tbody></table></div></section>
+
+    {content && (
+      <section class="card prose"><h2>{t(lang, "fc_drivers")}</h2><p>{content.about}</p>
+        <ul>{content.drivers.map((d) => <li>{d}</li>)}</ul></section>
+    )}
+
+    <section class="card prose"><h2>FAQ</h2>{faq.map(([q, a]) => (<><h3>{q}</h3><p>{a}</p></>))}</section>
+  </main>
+</Base>

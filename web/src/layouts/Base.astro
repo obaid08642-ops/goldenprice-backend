@@ -3,7 +3,8 @@ import "../styles/global.css";
 import "../i18n/load";
 import { LANGS, dirOf, bcpOf, type Lang } from "../data/languages";
 import { COUNTRIES, langsFor, type Country } from "../data/countries";
-import { ASSETS } from "../data/assets";
+import { ASSETS, KINDS } from "../data/assets";
+import { iconFor } from "../lib/icons";
 import { t, kwOf } from "../i18n/ui";
 import { countryName } from "../lib/format";
 import { url, SITE_NAME, brandName, pageExists } from "../lib/paths";
@@ -20,11 +21,13 @@ const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
 const path = pathProp ?? url(lang, country.code, slug);
 const canonical = site + path;
 const bySlug = (s: string) => ASSETS.find((a) => a.slug === s)!;
-const nav = [["gold", ""], ["silver", "silver"], ["bitcoin", "bitcoin"]] as const;
 const allSlugs = ASSETS.map((a) => a.slug);
 // country switch keeps the current page; language falls back to the country's first language (or English)
 const countryOpts = COUNTRIES.map((c) => ({ code: c.code, cur: c.cur, name: countryName(lang, c.code), href: url(langsFor(c).includes(lang) ? lang : langsFor(c)[0], c.code, pageExists(langsFor(c).includes(lang) ? lang : langsFor(c)[0], c, slug, allSlugs) ? slug : "") })).sort((a, b) => a.name.localeCompare(b.name, lang));
-const fonts = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+SC:wght@400;600&family=Noto+Sans+JP:wght@400;600&display=swap";
+// Inter Tight + Readex Pro are self-hosted (/fonts/fonts.css, variable woff2 subsets).
+// Only the pages whose script needs a Noto family still load it from Google Fonts.
+const NOTO: Partial<Record<string, string>> = { hi: "Noto+Sans+Devanagari", zh: "Noto+Sans+SC", "zh-tw": "Noto+Sans+SC", ja: "Noto+Sans+JP" };
+const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[lang]}:wght@400;600&display=swap` : null;
 ---
 <!doctype html>
 <html lang={bcpOf(lang)} dir={dirOf(lang)}>
@@ -38,7 +41,7 @@ const fonts = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500
   {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={site + a.href} />)}
   <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:type" content="website" /><meta property="og:url" content={canonical} /><meta property="og:site_name" content={SITE_NAME} />
   <meta property="og:image" content={site + "/og.png"} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content={site + "/og.png"} />
-  <meta name="theme-color" content="#2e2a4a" />
+  <meta name="theme-color" content="#141d33" />
   {/* Search-engine verification: owner replaces PLACEHOLDER values with the real codes from each webmaster console. */}
   <meta name="google-site-verification" content="PLACEHOLDER-google-site-verification" />
   <meta name="msvalidate.01" content="PLACEHOLDER-bing-site-verification" />
@@ -46,8 +49,8 @@ const fonts = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500
   <meta name="baidu-site-verification" content="PLACEHOLDER-baidu-site-verification" />
   <meta name="naver-site-verification" content="PLACEHOLDER-naver-site-verification" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="icon" href="/favicon.ico" sizes="any" /><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="manifest" href="/manifest.webmanifest" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href={fonts} />
+  {notoFont && <link rel="preconnect" href="https://fonts.googleapis.com" />}{notoFont && <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />}
+  <link rel="stylesheet" href="/fonts/fonts.css" />{notoFont && <link rel="stylesheet" href={notoFont} />}
   <script is:inline>try{var s=localStorage.getItem("theme");if(s==="dark"||s==="light")document.documentElement.setAttribute("data-theme",s)}catch(e){}</script>
   {slug === "" && !tail && <script type="application/ld+json" set:html={JSON.stringify([{ "@context": "https://schema.org", "@type": "Organization", name: brandName(lang), url: site + "/", logo: site + "/logo.png" }, { "@context": "https://schema.org", "@type": "WebSite", name: brandName(lang), url: site + "/" }])} />}
   {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
@@ -55,16 +58,24 @@ const fonts = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500
 <body>
   <header class="hd"><div class="hd-in">
     <a class="lg" href={url(lang, country.code)}><img class="lg-img" src="/logo.svg" width="30" height="30" alt="" />{brandName(lang)}<span class="lv"><span class="lv-dot"></span>{kwOf(lang, "live")}</span></a>
-    <nav class="nav" aria-label="Main">
-      {nav.map(([a, s]) => <a href={url(lang, country.code, s)} class:list={{ on: s === slug }}>{assetName(lang, bySlug(a))}</a>)}
-      <a href={url(lang, country.code, "markets")} class:list={{ on: slug === "markets" }}>{t(lang, "nav_all")}</a>
-      <a href={url(lang, country.code, "rates")} class:list={{ on: slug === "rates" }}>{t(lang, "nav_rates")}</a>
-      <a href={url(lang, country.code, "calculators")} class:list={{ on: slug === "calculators" }}>{t(lang, "nav_calc")}</a>
-      <a href={url(lang, country.code, "compare")} class:list={{ on: slug === "compare" }}>{t(lang, "nav_compare")}</a>
-      {hasCosts(country.code) && <a href={url(lang, country.code, "costs")} class:list={{ on: slug === "costs" }}>{t(lang, "nav_costs")}</a>}
-      {hasCoins(country.code) && <a href={url(lang, country.code, "coins")} class:list={{ on: slug === "coins" }}>{t(lang, "nav_coins")}</a>}
-      <a href="/en/developers/">{t(lang, "nav_dev")}</a>
-    </nav>
+
+    <button class="ic mnav" id="mnav-btn" type="button" aria-label={t(lang, "nav_all")} aria-expanded="false">☰</button>
+    <div class="mnavp" id="mnav-panel" hidden>
+      {KINDS.map((k) => (
+        <details class="mnc"><summary>{t(lang, "cat_" + k)}</summary>
+          <div class="mnl">{ASSETS.filter((a) => a.kind === k).map((a) => <a href={url(lang, country.code, a.slug === "gold" ? "" : a.slug)}>{assetName(lang, a)}</a>)}</div>
+        </details>
+      ))}
+      <div class="mnl mnq">
+        <a href={url(lang, country.code, "markets")}>{t(lang, "nav_all")}</a>
+        <a href={url(lang, country.code, "rates")}>{t(lang, "nav_rates")}</a>
+        <a href={url(lang, country.code, "calculators")}>{t(lang, "nav_calc")}</a>
+        <a href={url(lang, country.code, "compare")}>{t(lang, "nav_compare")}</a>
+        {hasCosts(country.code) && <a href={url(lang, country.code, "costs")}>{t(lang, "nav_costs")}</a>}
+        <a href={`/${lang}/news/`}>{t(lang, "nw_title")}</a>
+        <a href="/en/developers/">{t(lang, "nav_dev")}</a>
+      </div>
+    </div>
     <select class="sel" id="sel-country" hidden={tail} aria-label={t(lang, "country")}>
       {countryOpts.map((o) => <option value={o.href} selected={o.code === country.code}>{o.name} · {o.cur}</option>)}
     </select>
@@ -72,11 +83,26 @@ const fonts = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500
       {LANGS.filter((l) => tail || langsFor(country).includes(l.code)).map((l) => <option value={tail ? `/${l.code}/p/${tailSlug}/` : url(l.code, country.code, pageExists(l.code, country, slug, allSlugs) ? slug : "")} selected={l.code === lang}>{l.native}</option>)}
     </select>
     <button class="ic" id="theme-btn" type="button" aria-label={t(lang, "theme")}>◐</button>
-  </div></header>
+  </div><div class="hd-nav"><nav class="nav" aria-label="Main">
+      {KINDS.map((k) => (
+        <div class="nvp">
+          <a class="nvt" href={url(lang, country.code, "markets")}>{t(lang, "cat_" + k)}</a>
+          <div class="nvd">
+            {ASSETS.filter((a) => a.kind === k).slice(0, 12).map((a) => <a class="nvi" href={url(lang, country.code, a.slug === "gold" ? "" : a.slug)}><img src={iconFor(a)} alt="" width="22" height="22" loading="lazy" />{assetName(lang, a)}</a>)}
+            <a class="nvi nvall" href={url(lang, country.code, "markets")}>{t(lang, "nav_all")} →</a>
+          </div>
+        </div>
+      ))}
+      <a href={url(lang, country.code, "rates")} class:list={{ on: slug === "rates" }}>{t(lang, "nav_rates")}</a>
+      <a href={url(lang, country.code, "calculators")} class:list={{ on: slug === "calculators" }}>{t(lang, "nav_calc")}</a>
+      <a href={url(lang, country.code, "compare")} class:list={{ on: slug === "compare" }}>{t(lang, "nav_compare")}</a>
+      {hasCosts(country.code) && <a href={url(lang, country.code, "costs")} class:list={{ on: slug === "costs" }}>{t(lang, "nav_costs")}</a>}
+      {hasCoins(country.code) && <a href={url(lang, country.code, "coins")} class:list={{ on: slug === "coins" }}>{t(lang, "nav_coins")}</a>}
+    </nav></div></header>
   <slot />
   <footer class="ft">
     <span>{t(lang, "footer_note")}</span>
-    <nav><a href={`/${lang}/about/`}>{t(lang, "about")}</a><a href={`/${lang}/terms/`}>{t(lang, "terms")}</a><a href={`/${lang}/privacy/`}>{t(lang, "privacy")}</a><a href={`/${lang}/disclaimer/`}>{t(lang, "disclaimer")}</a><a href={`/${lang}/cookies/`}>{t(lang, "cookies")}</a><a href="/en/developers/">{t(lang, "developers")}</a><a href={`/${lang}/contact/`}>{t(lang, "contact")}</a></nav>
+    <nav><a href={`/${lang}/about/`}>{t(lang, "about")}</a><a href={`/${lang}/terms/`}>{t(lang, "terms")}</a><a href={`/${lang}/privacy/`}>{t(lang, "privacy")}</a><a href={`/${lang}/disclaimer/`}>{t(lang, "disclaimer")}</a><a href={`/${lang}/cookies/`}>{t(lang, "cookies")}</a><a href="/en/developers/">{t(lang, "developers")}</a><a href={`/${lang}/news/`}>{t(lang, "nw_title")}</a><a href={`/${lang}/contact/`}>{t(lang, "contact")}</a></nav>
   </footer>
   <script>
     // theme toggle, language/country switch (any page keeps its place), remembered choice
@@ -87,6 +113,8 @@ const fonts = "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500
       root.setAttribute("data-theme", next);
       try { localStorage.setItem("theme", next); } catch {}
     });
+    const mnavBtn = document.getElementById("mnav-btn"), mnavPanel = document.getElementById("mnav-panel");
+    mnavBtn?.addEventListener("click", () => { const open = mnavPanel!.hidden; mnavPanel!.hidden = !open; mnavBtn.setAttribute("aria-expanded", String(open)); });
     if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/sw.js").catch(() => {});
     for (const id of ["sel-country", "sel-lang"]) {
       document.getElementById(id)?.addEventListener("change", (e) => {
