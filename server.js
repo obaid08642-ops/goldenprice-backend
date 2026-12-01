@@ -27,6 +27,8 @@ import crypto from "node:crypto";
 import { mountClients } from "./clients.js";
 import WebSocket from "ws";
 import { CATALOG, BY_SYM } from "./catalog.js";
+import { buildBrief } from "./brief.js";
+import { getNews } from "./news.js";
 import { fetchIndustrial, fetchFred, FRED } from "./sources.js";
 import { loadMonthly } from "./monthly.js";
 import { sql as dbSql } from "./db.js";
@@ -977,12 +979,12 @@ app.get("/api/change/:symbol", (req, res) => {
   const symbol = String(req.params.symbol || "").toUpperCase();
   const period = req.query.period || "24h";
   const hist = (cache.history && cache.history[symbol]) || [];
-  if (!hist.length) return res.json({ symbol, change_percent: 0 });
+  if (!hist.length) return res.json({ symbol, change_percent: null });
   try {
     if (period.endsWith("h")) {
       const hrs = Number(period.slice(0, -1));
       if (hrs <= 24) {
-        if (hist.length < 2) return res.json({ symbol, change_percent: 0 });
+        if (hist.length < 2) return res.json({ symbol, change_percent: null });
         const last = hist[hist.length - 1].value;
         const prev = hist[hist.length - 2].value;
         const change = ((last - prev) / prev) * 100;
@@ -1037,6 +1039,17 @@ app.get("/api/status", (req, res) => {
     dbEnabled, symbols: Object.keys(cache.prices || {}).length,
   });
 });
+
+// ---- Daily market brief + bank forecast tracker (public, read-only) ----
+const FORECASTS = (() => { try { return JSON.parse(fs.readFileSync(new URL("./web/src/data/forecasts.json", import.meta.url), "utf-8")); } catch { return { asset: "GOLD", entries: [] }; } })();
+let briefCache = { at: 0, body: null };
+app.get("/api/brief", async (req, res) => {
+app.get("/api/news", async (req, res) => { try { const items = await getNews(); if (!items.length) return res.status(503).json({ ok: false, error: "news unavailable" }); res.json({ ok: true, items }); } catch { res.status(503).json({ ok: false, error: "news unavailable" }); } });
+  if (briefCache.body && Date.now() - briefCache.at < 30 * 60e3) return res.json(briefCache.body);
+  try { const body = await buildBrief({ getOverview: getOverviewBody, dailyHistory, catalog: CATALOG, bySym: BY_SYM }); briefCache = { at: Date.now(), body }; res.json(body); }
+  catch (e) { console.error("brief", e.message || e); res.status(503).json({ error: "brief unavailable" }); }
+});
+app.get("/api/forecasts", (req, res) => res.json(FORECASTS));
 
 app.get("/api/gold", (req, res) => {
   const v = get("GOLD");
@@ -1291,7 +1304,7 @@ async function checkAlerts() {
     await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: "Radar Price <onboarding@resend.dev>", to: [ALERT_EMAIL], subject: `GoldenPrice: ${bad.length} price(s) need attention`, text: `These prices are missing or stale. Open the admin page and update them:\n\n${lines}\n` }),
+      body: JSON.stringify({ from: "Radar Price <onboarding@resend.dev>", to: [ALERT_EMAIL], subject: `Radar Price: ${bad.length} price(s) need attention`, text: `These prices are missing or stale. Open the admin page and update them:\n\n${lines}\n` }),
     });
   } catch (e) { console.error("alert email failed", e.message || e); }
 }
@@ -1341,9 +1354,24 @@ app.post("/api/contact", async (req, res) => {
 
 async function sendMail(to, subject, text) {
   if (!RESEND_API_KEY) return false;
-  const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" }, body: JSON.stringify({ from: process.env.MAIL_FROM || "GoldenPrice <onboarding@resend.dev>", to: [to], subject, text }) });
+  const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" }, body: JSON.stringify({ from: process.env.MAIL_FROM || "Radar Price <onboarding@resend.dev>", to: [to], subject, text }) });
   return r.ok;
 }
+// ---- app push tokens: the bundled store apps register their FCM/APNs token here;
+// sending is done from the admin side once the owner adds the platform keys. ----
+app.post("/api/push/register", async (req, res) => {
+  if (!sql) return res.status(503).json({ ok: false, error: "storage unavailable" });
+  if (limited(clientIp(req), "push", 10, 3600 * 1000)) return res.status(429).json({ ok: false, error: "too many requests" });
+  const b = req.body || {};
+  const token = clean(b.token, 512), platform = clean(b.platform, 10);
+  if (token.length < 20 || !["ios", "android"].includes(platform)) return res.status(400).json({ ok: false, error: "invalid token" });
+  try {
+    await sql`INSERT INTO push_tokens (token, platform, lang, cc) VALUES (${token}, ${platform}, ${clean(b.lang, 5)}, ${clean(b.cc, 2).toUpperCase()})
+      ON CONFLICT (token) DO UPDATE SET platform = EXCLUDED.platform, lang = EXCLUDED.lang, cc = EXCLUDED.cc, updated_at = now()`;
+    res.json({ ok: true });
+  } catch { res.status(500).json({ ok: false, error: "failed" }); }
+});
+
 mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean, getOverview: getOverviewBody, getRates: () => RATES, BY_SYM, CATALOG, sendMail });
 app.post("/api/alerts", async (req, res) => {
   const b = req.body || {};
@@ -1364,9 +1392,9 @@ async function checkPriceAlerts() {
     const p = cache.prices[a.sym]?.price;
     if (p == null || !((a.dir === "above" && p >= a.target) || (a.dir === "below" && p <= a.target))) continue;
     if ((alertAttempts.get(a.id) || 0) >= 10) continue; // delivery keeps failing (e.g. unverified sender domain): stop retrying, errors logged below
-    const site = process.env.SITE_URL || "";
+    const site = process.env.SITE_URL || "https://radarprice.org";
     const name = BY_SYM[a.sym]?.name || a.sym;
-    const cancel = `${(process.env.API_PUBLIC_URL || "")}/api/alerts/cancel?token=${a.token}`;
+    const cancel = `${(process.env.API_PUBLIC_URL || "https://goldenprice-backend.onrender.com")}/api/alerts/cancel?token=${a.token}`;
     const ar = a.lang === "ar";
     const subject = ar
       ? `تنبيه سعر: ${name} ${a.dir === "above" ? "تجاوز" : "انخفض دون"} ${a.label || a.target}`
