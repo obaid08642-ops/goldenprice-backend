@@ -14,7 +14,7 @@
   "u_gallon": "gallon",
   "u_bushel": "bushel",
   "u_lb": "funt",
-  "u_cwt": "sentner",
+  "u_cwt": "100 funt",
   "u_coin": "tanga",
   "u_point": "ball",
   "global_vs_local": "Jahon va mahalliy narx",
@@ -82,7 +82,7 @@
   "bars_title": "{a} quymalari va tangalari: {cur} da sotib olish va sotish narxi",
   "bar_size": "Hajmi",
   "bar_buy": "Dilerdan sotib olish",
-  "bar_sell": "Qaytarib sotish",
+  "bar_sell": "Dilerga sotish",
   "bar_prem": "Spot narxdan ustama",
   "bars_note": "Jahon narxi va odatdagi ustamaga asoslangan diler narxlari. Haqiqiy narxlar do‘kon va kunga qarab farq qiladi.",
   "used_title": "Ishlatilgan va chiqindi {a}: {cur} da grammiga qaytarib sotib olish narxi",
@@ -138,7 +138,7 @@
   "source_note": "Manba: {s}. Narxlar taxminiy bo‘lib, kechikishi mumkin.",
   "about_stock": "{a} aksiyalari {c} da narxlanadi. Sahifada so‘nggi kechikkan narx, bugungi o‘zgarish va uzoqroq davrlardagi o‘zgarish, shuningdek, xuddi shu narx boshqa valyutalarda ko‘rsatiladi.",
   "about_forex": "{a} birinchi valyutaning bir birligi ikkinchi valyutadan qancha sotib olishini ko‘rsatadi. Kurslar foiz stavkalari, inflyatsiya, savdo va ikki mamlakatning iqtisodiy yangiliklari bilan o‘zgaradi.",
-  "about_crypto": "{a} — kriptovalyuta. Uning narxini birjalarda kun bo‘yi savdo belgilaydi va u tez o‘zgarishi mumkin. Sahifada jonli narx, turli davrlardagi o‘zgarish va boshqa valyutalardagi narx ko‘rsatiladi.",
+  "about_crypto": "{a} — kriptovalyuta. Uning narxini birjalarda kecha-kunduz savdo belgilaydi va u tez o‘zgarishi mumkin. Sahifada jonli narx, turli davrlardagi o‘zgarish va boshqa valyutalardagi narx ko‘rsatiladi.",
   "about_commodity": "{a} — savdo tovari. Uning narxiga taklif, talab, ob-havo, valyutalar va yangiliklar ta’sir qiladi. Sahifada so‘nggi narx, turli davrlardagi o‘zgarish va boshqa valyutalardagi narx ko‘rsatiladi.",
   "about_index": "{a} aksiyalar savatining ko‘rsatkichini o‘lchaydi. Qiymat indeks punktlarida ifodalanadi va uning kompaniyalari aksiyalari narxlari bilan birga o‘zgaradi.",
   "tail_list_title": "Aksiyalar, kripto, valyuta juftliklari va boshqa tovarlar",
@@ -211,7 +211,7 @@
   "costs_asof": "Ma’lumotlar {date} holatiga ko‘ra",
   "costs_source": "Manba: {src}",
   "costs_note": "Bu ko‘rsatkichlar sekin o‘zgaradi, bir necha oyda bir marta yangilanadi va faqat e’lon qilingan manba mavjud bo‘lgan joylarda ko‘rsatiladi.",
-  "u_sheet": "varaq",
+  "u_sheet": "taxta",
   "u_m3": "kub metr",
   "nav_coins": "Tangalar va birliklar",
   "coins_title": "{country} da oltin tangalar va birliklar: oltin miqdori qiymati",
@@ -390,12 +390,12 @@
   "kospi": "KOSPI",
   "euro-stoxx-50": "Euro Stoxx 50",
   "soybean-oil": "Soya moyi",
-  "soybean-meal": "Soya uni",
+  "soybean-meal": "Soya shroti",
   "oats": "Suli",
   "orange-juice": "Apelsin sharbati",
   "live-cattle": "Tirik mol",
   "feeder-cattle": "Boqiladigan mol",
-  "lean-hogs": "Cho‘chqalar",
+  "lean-hogs": "Yog‘siz cho‘chqa go‘shti",
   "milk": "Sut (III sinf)",
   "lumber": "Yog‘och",
   "coal": "Ko‘mir (Nyukasl)",
@@ -676,7 +676,7 @@
    ]
   },
   "lumber": {
-   "about": "Yog‘och fyuchers kelajakdagi narxlarni kuzatadi, uy qurishda ishlatiladigan yumshoq yog‘och narxi 1 000 fut taxta uchun ko‘rsatiladi.",
+   "about": "Yog‘och fyuchers uy qurishda ishlatiladigan yumshoq yog‘och narxini kuzatadi; narx 1 000 fut taxta uchun ko‘rsatiladi.",
    "drivers": [
     "Uy qurilishi boshlanishi va ipoteka stavkalari",
     "Arra zavodlari chiqarishi va o‘rmon yong‘inlari",
@@ -725,10 +725,10 @@
    ]
   },
   "gasoline": {
-   "about": "Benzin fyuchers chakana benzin narxlarini AQSh dollarida gallon uchun kuzatadi.",
+   "about": "Benzin fyuchers ulgurji benzin narxlarini AQSh dollarida gallon uchun kuzatadi.",
    "drivers": [
     "Xom neft narxi",
-    "Neftni qayta ishlash hajmi va haydash mavsumi",
+    "Neftni qayta ishlash hajmi va yozgi sayohat mavsumi",
     "Zaxiralar va qoidalar"
    ],
    "uses": [
@@ -773,7 +773,7 @@
    ]
   },
   "soybeans": {
-   "about": "Soya moy va unga qayta ishlanadi. Narxi Chikago birjasida bushelda ko‘rsatiladi.",
+   "about": "Soya moy va shrotga qayta ishlanadi. Narxi Chikago birjasida bushelda ko‘rsatiladi.",
    "drivers": [
     "AQSh, Braziliya va Argentina hosili",
     "Xitoy import talabi",
@@ -786,7 +786,7 @@
    ]
   },
   "rice": {
-   "about": "Qayta ishlanmagan guruch milliardlab odamning asosiy oziq-ovqatidir. Narxi Chikago birjasida sentnerda ko‘rsatiladi.",
+   "about": "Sholi milliardlab odamning asosiy oziq-ovqatidir. Narxi Chikago birjasida 100 funt uchun ko‘rsatiladi.",
    "drivers": [
     "Osiyodagi musson va hosil sharoitlari",
     "Hindiston, Tailand va Vyetnam eksport qoidalari",
@@ -843,7 +843,7 @@
    ]
   },
   "bitcoin": {
-   "about": "Bitcoin birinchi va eng yirik kriptovalyuta. U birjalarda kun bo‘yi savdo qilinadi va uning taklifi 21 million tanga bilan cheklangan.",
+   "about": "Bitcoin birinchi va eng yirik kriptovalyuta. U birjalarda kecha-kunduz savdo qilinadi va uning taklifi 21 million tanga bilan cheklangan.",
    "drivers": [
     "Investorlar talabi va ETF oqimlari",
     "Foiz stavkalari va risk ishtiyoqi",
@@ -851,7 +851,7 @@
    ]
   },
   "ethereum": {
-   "about": "Ethereum aqlli shartnomalar va ilovalar uchun blokcheyn bo‘lib, uning tangasi ether ikkinchi yirik kriptovalyuta hisoblanadi.",
+   "about": "Ethereum aqlli shartnomalar va ilovalar uchun blokcheyn bo‘lib, uning tangasi efir ikkinchi yirik kriptovalyuta hisoblanadi.",
    "drivers": [
     "Ethereum ilovalaridan foydalanish",
     "Tarmoq yangilanishlari va to‘lovlar",
