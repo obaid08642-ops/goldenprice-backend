@@ -1,0 +1,987 @@
+{
+ "ui": {
+  "today": "òní",
+  "updated": "A ṣe ìmúdójúìwọ̀n ní {t}",
+  "delayed": "Ó pẹ́ díẹ̀",
+  "per": "fún {u} kọ̀ọ̀kan",
+  "u_gram": "gírámù",
+  "u_ounce": "áùnsì",
+  "u_kilo": "kílò",
+  "u_tola": "tólà",
+  "u_ton": "tọ́ọ̀nù mẹ́tírìkì",
+  "u_barrel": "àgbá",
+  "u_mmbtu": "MMBtu",
+  "u_gallon": "gálọ́nù",
+  "u_bushel": "búṣẹ́lì",
+  "u_lb": "pọ́nǹdù",
+  "u_cwt": "họ́ndrẹ́dwétì",
+  "u_coin": "owó ẹ̀yọ",
+  "u_point": "póìntì",
+  "global_vs_local": "Owó àgbáyé ní ìfiwéra ti ìbílẹ̀",
+  "global_price": "Owó àgbáyé",
+  "local_estimate": "Ìṣirò ti ìbílẹ̀",
+  "est_retail": "Owó títà tí a ṣírò, pẹ̀lú owó iṣẹ́ ọwọ́",
+  "est_note": "Ìṣirò lásán ni. Àwọn ṣọ́ọ̀bù yàtọ̀ ní owó orí, owó iṣẹ́ ọwọ́ àti èrè.",
+  "karat_title": "{a} nípa káràtì",
+  "karat": "Káràtì",
+  "purity": "Ìwẹ̀numọ́",
+  "price": "Owó",
+  "currencies_title": "Owó {a} ní àwọn owó ìlú mìíràn",
+  "col_ounce": "Fún áùnsì kọ̀ọ̀kan",
+  "col_gram": "Fún gírámù kọ̀ọ̀kan",
+  "col_24h": "Wákàtí 24",
+  "col_7d": "Ọjọ́ 7",
+  "markets_title": "Àwọn irin, agbára, iṣẹ́ àgbẹ̀ àti owó kírípítò",
+  "markets_sub": "Àwọn owó láàyè ní {cur}",
+  "list_title": "Àwọn owó irin, agbára, ọjà àti owó kírípítò ní {country}",
+  "list_desc": "Àwọn owó láàyè fún wúrà, fàdákà, pilàtínọ́mù, bàbà, epo, gáàsì, àlìkámà, kọ́fí, àwọn àtọ́ka ọjà ìpín àti Bitcoin àti bẹ́ẹ̀ bẹ́ẹ̀ lọ ní {cur}.",
+  "alerts_title": "Àwọn ìkìlọ̀ owó",
+  "alerts_desc": "Gba ìfitónilétí nígbà tí owó bá dé ibi àfojúsùn rẹ, lórí fóònù rẹ tàbí nípa ímeèlì.",
+  "alerts_cta": "Ṣẹ̀dá ìkìlọ̀",
+  "search_ph": "Wá bí àpẹẹrẹ owó {a} ní {country}…",
+  "search_btn": "Wá",
+  "r1d": "1D",
+  "r1w": "1W",
+  "r1m": "1M",
+  "r1y": "1Y",
+  "r5y": "5Y",
+  "rall": "Gbogbo rẹ̀",
+  "geo_ask": "Ṣe kí a fi àwọn owó fún {country} ní {cur} hàn?",
+  "geo_yes": "Bẹ́ẹ̀ ni, yí padà",
+  "geo_no": "Rárá, o ṣeun",
+  "footer_note": "Àwọn owó jẹ́ àfihàn lásán, ó sì lè pẹ́ díẹ̀. Kì í ṣe ìmọ̀ràn ìdókòwò.",
+  "about": "Nípa wa",
+  "privacy": "Ètò ìpamọ́",
+  "contact": "Kàn sí wa",
+  "theme": "Ìrísí",
+  "language": "Èdè",
+  "country": "Orílẹ̀-èdè",
+  "faq_title": "Àwọn ìbéèrè tí a sábà béèrè",
+  "q1": "Kí ni owó {a} ní {country} lónìí?",
+  "a1": "Owó {a} ní {country} lónìí jẹ́ {p} {cur} fún {u} kọ̀ọ̀kan. Òun ni owó àgbáyé tí a yí padà ní ìwọ̀n pàṣípààrọ̀ tuntun, a sì ń ṣe ìmúdójúìwọ̀n rẹ̀ ní ìṣẹ́jú díẹ̀díẹ̀.",
+  "q2": "Kí ló dé tí owó ìbílẹ̀ fi yàtọ̀ sí ti àgbáyé?",
+  "a2": "Àwọn ṣọ́ọ̀bù máa ń fi owó iṣẹ́ ọwọ́, owó orí, owó orí ìkójọpọ̀ àti èrè oníṣòwò kún owó àgbáyé, nítorí náà owó títà ní ṣọ́ọ̀bù ní {country} sábà máa ń ga jù.",
+  "q3": "Ní ìgbà mélòó ni a ń ṣe ìmúdójúìwọ̀n owó náà?",
+  "a3": "Àwọn owó ọjà láàyè máa ń sọ̀tún ní ìṣẹ́jú díẹ̀díẹ̀. Àwọn owó tí kò ní ìfihàn láàyè ni a ń fi ọwọ́ ṣe ìmúdójúìwọ̀n wọn, wọ́n sì máa ń fi àkókò ìmúdójúìwọ̀n ìkẹyìn wọn hàn.",
+  "title": "Owó {a} ní {country} lónìí | fún {u} kọ̀ọ̀kan ní {cur}",
+  "desc": "Owó {a} láàyè ní {country} ní {cur}: fún gírámù, áùnsì àti kílò, àtẹ owó àti ìfiwéra owó àgbáyé àti ti ìbílẹ̀. A ń ṣe ìmúdójúìwọ̀n ní ìṣẹ́jú díẹ̀díẹ̀.",
+  "title_idx": "Àtọ́ka {a} lónìí | iye láàyè àti àtẹ",
+  "desc_idx": "Iye àtọ́ka {a} láàyè, ìyípadà ojoojúmọ́ àti àtẹ owó. A ń ṣe ìmúdójúìwọ̀n ní ìṣẹ́jú díẹ̀díẹ̀.",
+  "history_note": "A kọ́ ìtàn owó láti inú àwọn ìparí ojoojúmọ́.",
+  "unit_label": "Ìwọ̀n",
+  "sample_note": "Dátà àpẹẹrẹ",
+  "nav_all": "Àwọn Ọjà",
+  "nav_rates": "Àwọn Owó Ìlú",
+  "nav_calc": "Àwọn Ẹ̀rọ Ìṣirò",
+  "cat_precious": "Àwọn irin iyebíye",
+  "cat_industrial": "Àwọn irin ilé-iṣẹ́",
+  "cat_energy": "Agbára",
+  "cat_agri": "Iṣẹ́ àgbẹ̀",
+  "cat_index": "Àwọn àtọ́ka ọjà ìpín",
+  "cat_crypto": "Owó kírípítò",
+  "bars_title": "Àwọn ọ̀pá àti owó ẹ̀yọ {a}: owó rírà àti títà ní {cur}",
+  "bar_size": "Ìtóbi",
+  "bar_buy": "Rà lọ́wọ́ oníṣòwò",
+  "bar_sell": "Tà fún oníṣòwò",
+  "bar_prem": "Àfikún lórí owó àgbáyé",
+  "bars_note": "Àwọn owó oníṣòwò tí ó wọ́pọ̀, tí ó dá lórí owó àgbáyé pẹ̀lú àfikún tí ó wọ́pọ̀. Àwọn owó gidi yàtọ̀ nípa ṣọ́ọ̀bù àti ọjọ́.",
+  "used_title": "{a} tí a lò tẹ́lẹ̀ àti àlòkù: owó ìtàpadà fún gírámù kọ̀ọ̀kan ní {cur}",
+  "used_note": "A sábà máa ń ra ohun ọ̀ṣọ́ tí a lò tẹ́lẹ̀ padà ní owó tí ó kéré sí ti tuntun. Àwọn wọ̀nyí jẹ́ ìṣirò tí ó wọ́pọ̀.",
+  "used_col": "Ìtàpadà fún gírámù",
+  "rates_title": "Àwọn ìwọ̀n pàṣípààrọ̀ sí {cur}",
+  "rates_sub": "Àwọn ìwọ̀n àárín ọjà, a ń ṣe ìmúdójúìwọ̀n ní wákàtí kọ̀ọ̀kan",
+  "rates_desc": "Àwọn ìwọ̀n pàṣípààrọ̀ láàyè ti àwọn owó ìlú pàtàkì ní àgbáyé sí {cur}, pẹ̀lú ẹ̀rọ ìyípadà owó.",
+  "rates_page_title": "Àwọn ìwọ̀n pàṣípààrọ̀ owó àti ẹ̀rọ ìyípadà ní {country}",
+  "conv_title": "Ẹ̀rọ ìyípadà owó",
+  "conv_amount": "Iye",
+  "conv_from": "Láti",
+  "conv_to": "Sí",
+  "conv_result": "{amount} {from} = {value} {to}",
+  "calc_page_title": "Ẹ̀rọ ìṣirò wúrà àti ẹ̀rọ ìṣirò sàká ní {country}",
+  "calc_page_desc": "Ṣe ìṣirò iye wúrà rẹ nípa ìwọ̀n àti káràtì ní {cur}, kí o sì ṣàyẹ̀wò sàká lórí wúrà àti fàdákà nípa lílo àwọn owó òní.",
+  "calc_title": "Ẹ̀rọ ìṣirò iye wúrà",
+  "calc_weight": "Ìwọ̀n",
+  "calc_unit": "Ìwọ̀n",
+  "calc_karat": "Káràtì",
+  "calc_value": "Iye tí a ṣírò",
+  "calc_note": "Dá lórí owó àgbáyé. Àwọn ṣọ́ọ̀bù máa ń san díẹ̀ sí iye yìí fún wúrà tí a lò tẹ́lẹ̀.",
+  "zakat_title": "Sàká lórí wúrà àti fàdákà",
+  "zakat_nisab_gold": "Nísààbù wúrà (gírámù 85)",
+  "zakat_nisab_silver": "Nísààbù fàdákà (gírámù 595)",
+  "zakat_gold_g": "Wúrà rẹ, ní gírámù (ìwọ̀n 24K)",
+  "zakat_silver_g": "Fàdákà rẹ, ní gírámù",
+  "zakat_due": "Sàká tí ó yẹ (2.5%)",
+  "zakat_note": "Sàká yẹ lórí ọrọ̀ tí a tọ́jú fún ọdún òṣùpá kan tí ó bá ju nísààbù lọ. Ìtọ́sọ́nà ni èyí, béèrè lọ́wọ́ ọ̀mọ̀wé nípa ọ̀ràn tìrẹ.",
+  "zakat_below": "Ó wà lábẹ́ nísààbù: kò sí sàká lórí iye yìí.",
+  "related_title": "Àwọn ìwá tí ó gbajúmọ̀",
+  "retail_basis": "Dá lórí orísun ìbílẹ̀ {n}, tí a ṣàyẹ̀wò ní {d}.",
+  "u_share": "ìpín",
+  "u_rate": "ìwọ̀n",
+  "u_mbf": "ẹgbẹ̀rún ẹsẹ̀ pákó",
+  "cat_stock": "Àwọn ìpín",
+  "cat_forex": "Àwọn méjì owó ìlú",
+  "cat_construction": "Àwọn ohun èlò ìkọ́lé",
+  "perf_title": "Iṣẹ́ ṣíṣe",
+  "p_7d": "Ọ̀sẹ̀ 1",
+  "p_30d": "Oṣù 1",
+  "p_90d": "Oṣù 3",
+  "p_ytd": "Láti ìbẹ̀rẹ̀ ọdún",
+  "p_1y": "Ọdún 1",
+  "p_5y": "Ọdún 5",
+  "range52": "Ààlà ọ̀sẹ̀ 52",
+  "ath": "Iye tí ó ga jùlọ nínú dátà wa",
+  "atl": "Iye tí ó kéré jùlọ nínú dátà wa",
+  "since": "Ìtàn láti {d}",
+  "about_title": "Nípa {a}",
+  "drivers_title": "Ohun tí ń gbé owó náà sókè tàbí sísàlẹ̀",
+  "uses_title": "Ohun tí a fi ń ṣe é",
+  "source_note": "Orísun: {s}. Àwọn owó jẹ́ àfihàn lásán, ó sì lè pẹ́ díẹ̀.",
+  "about_stock": "Àwọn ìpín {a} ní owó ní {c}. Ojú ìwé yìí ń fi owó ìkẹyìn tí ó pẹ́ díẹ̀ hàn, ìyípadà òní àti ti àwọn àkókò gígùn, àti owó kan náà tí a yí padà sí àwọn owó ìlú mìíràn.",
+  "about_forex": "{a} ń fi iye tí ẹyọ kan ti owó ìlú àkọ́kọ́ ń rà nínú owó ìlú kejì hàn. Àwọn ìwọ̀n máa ń yí padà pẹ̀lú àwọn ìwọ̀n èrè lórí owó, ìfowópamọ́, òwò àti ìròyìn ọrọ̀ ajé ti àwọn orílẹ̀-èdè méjèèjì.",
+  "about_crypto": "{a} jẹ́ owó kírípítò. Owó rẹ̀ ni a ń pinnu nípa títà àti rírà ní àwọn pàṣípààrọ̀ ní gbogbo ìgbà, ó sì lè yí padà ní kíákíá. Ojú ìwé yìí ń fi owó láàyè hàn, ìyípadà ní àwọn àkókò oríṣiríṣi àti owó ní àwọn owó ìlú mìíràn.",
+  "about_commodity": "{a} jẹ́ ọjà tí a ń tà ní ọjà. Owó rẹ̀ máa ń tẹ̀lé ìpèsè, ìbéèrè, ojú ọjọ́, àwọn owó ìlú àti ìròyìn. Ojú ìwé yìí ń fi owó ìkẹyìn hàn, ìyípadà ní àwọn àkókò oríṣiríṣi àti owó ní àwọn owó ìlú mìíràn.",
+  "about_index": "{a} ń wọn bí àpò ìpín ṣe ń ṣiṣẹ́. Iye rẹ̀ wà ní àwọn póìntì àtọ́ka, ó sì máa ń yí padà pẹ̀lú àwọn owó ìpín ti àwọn ilé-iṣẹ́ rẹ̀.",
+  "tail_list_title": "Àwọn ìpín, owó kírípítò, àwọn méjì owó ìlú àti àwọn ọjà mìíràn",
+  "tail_list_desc": "Àwọn owó láàyè ti àwọn ìpín àgbáyé, àwọn owó kírípítò síwájú sí i, àwọn méjì owó ìlú àti àwọn ọjà àfikún, pẹ̀lú àwọn àtẹ àti iṣẹ́ ṣíṣe.",
+  "tail_title": "Owó {a} lónìí | iye láàyè àti àtẹ",
+  "tail_desc": "Owó {a} láàyè pẹ̀lú àtẹ àti iṣẹ́ ṣíṣe fún ọ̀sẹ̀ 1, oṣù 1, ọdún 1 àti síwájú sí i. A ń ṣe ìmúdójúìwọ̀n ní ìṣẹ́jú díẹ̀díẹ̀.",
+  "nav_dev": "Àwọn Olùgbèjáde",
+  "nav_compare": "Fi wéra",
+  "terms": "Àwọn òfin lílò",
+  "disclaimer": "Ìkọ̀sílẹ̀ ojúṣe",
+  "cookies": "Ètò kúkì",
+  "developers": "API fún àwọn olùgbèjáde",
+  "alert_title": "Gba ìkìlọ̀ owó",
+  "alert_email": "Ímeèlì rẹ",
+  "alert_target": "Owó àfojúsùn ({cur})",
+  "alert_above": "Ó ga ju",
+  "alert_below": "Ó ṣubú lábẹ́",
+  "alert_submit": "Ṣẹ̀dá ìkìlọ̀",
+  "alert_ok": "A ti fi ìkìlọ̀ pamọ́. A ó rán ímeèlì sí ọ lẹ́ẹ̀kan nígbà tí owó bá kọjá ibi àfojúsùn rẹ.",
+  "alert_err": "A kò lè fi ìkìlọ̀ pamọ́. Ṣàyẹ̀wò ímeèlì àti owó náà, kí o sì gbìyànjú sí i.",
+  "alert_privacy": "A máa ń lo ímeèlì rẹ láti rán ìkìlọ̀ yìí nìkan.",
+  "contact_title": "Rán ọ̀rọ̀ sí wa",
+  "contact_name": "Orúkọ rẹ",
+  "contact_email": "Ímeèlì rẹ",
+  "contact_msg": "Ọ̀rọ̀",
+  "contact_send": "Firánṣẹ́",
+  "contact_ok": "O ṣeun. A ti rán ọ̀rọ̀ rẹ.",
+  "contact_err": "A kò lè rán ọ̀rọ̀ náà. Jọ̀wọ́ gbìyànjú lẹ́yìn náà.",
+  "dev_title": "API owó ọ̀fẹ́",
+  "dev_desc": "Lo àwọn owó wa nínú àpù tàbí ojú òpó wẹ́ẹ̀bù tìrẹ. Àwọn kọ́kọ́rọ́ ọ̀fẹ́ jẹ́ kí ìbéèrè 50 fún oṣù kan. Jọ̀wọ́ dárúkọ ojú òpó náà.",
+  "dev_endpoints": "Àwọn ẹ̀ndùpọ́ìntì",
+  "dev_request": "Gba kọ́kọ́rọ́ API ọ̀fẹ́",
+  "dev_email": "Ímeèlì rẹ",
+  "dev_purpose": "Kí ni ìwọ yóò kọ́?",
+  "dev_get": "Gba kọ́kọ́rọ́",
+  "dev_key": "Kọ́kọ́rọ́ API rẹ (fi pamọ́ nísinsìnyí, a ó fi hàn lẹ́ẹ̀kan ṣoṣo)",
+  "dev_err": "A kò lè ṣẹ̀dá kọ́kọ́rọ́. Ṣàyẹ̀wò ímeèlì náà, kí o sì gbìyànjú sí i.",
+  "dev_usage": "Rán kọ́kọ́rọ́ náà nínú àkọlé x-api-key.",
+  "cmp_title": "Fi àwọn ohun ìní méjì wéra",
+  "cmp_a": "Ohun ìní àkọ́kọ́",
+  "cmp_b": "Ohun ìní kejì",
+  "cmp_ratio": "Ìpín (àkọ́kọ́ pín sí kejì)",
+  "cmp_now": "Nísinsìnyí",
+  "cmp_desc": "Fi àwọn ohun ìní méjèèjì wéra: ìpín láàárín wọn ní àkókò, bí àpẹẹrẹ ìpín wúrà sí fàdákà.",
+  "cmp_page_title": "Fi àwọn owó àti ìpín wéra ní {country}",
+  "roi_title": "Ẹ̀rọ ìṣirò èrè",
+  "roi_buy": "Owó rírà",
+  "roi_amount": "Iye ẹyọ",
+  "roi_now": "Owó nísinsìnyí",
+  "roi_profit": "Èrè tàbí àdánù",
+  "roi_pct": "Ìwọ̀n èrè",
+  "units_title": "Ẹ̀rọ ìyípadà ìwọ̀n",
+  "units_value": "Iye",
+  "units_from": "Láti",
+  "units_to": "Sí",
+  "calc_tools_desc": "Àwọn ẹ̀rọ ìṣirò fún iye wúrà, sàká, èrè àti àwọn ìwọ̀n.",
+  "nav_costs": "Àwọn Ìnáwó",
+  "costs_title": "Ìnáwó ìgbésí ayé ní {country}: epo, iná àti owó Big Mac",
+  "costs_desc": "Àwọn owó epo tuntun jùlọ ní ibùdó epo, owó iná ilé àti owó Big Mac ní {country}, ní {cur}, pẹ̀lú àwọn orísun.",
+  "fuel_h": "Àwọn owó epo",
+  "petrol95": "Bẹ̀ntrólù (octane 95)",
+  "diesel": "Dísìlì",
+  "lpg": "LPG (gáàsì ọkọ̀)",
+  "per_litre": "fún lítà kọ̀ọ̀kan",
+  "elec_h": "Iná ilé",
+  "elec_note": "Owó àpapọ̀ ilé fún kWh kọ̀ọ̀kan, pẹ̀lú gbogbo owó orí",
+  "per_kwh": "fún kWh kọ̀ọ̀kan",
+  "bigmac_h": "Owó Big Mac",
+  "bigmac_note": "Big Mac kan ní {country}, ọ̀nà tí ó rọrùn láti fi ìnáwó ìgbésí ayé wéra",
+  "costs_asof": "Dátà ní ọjọ́ {date}",
+  "costs_source": "Orísun: {src}",
+  "costs_note": "Àwọn nọ́mbà wọ̀nyí máa ń yí padà díẹ̀díẹ̀, a ń sọ̀tún wọn ní oṣù díẹ̀díẹ̀, a sì ń fi wọn hàn nìkan níbi tí orísun tí a tẹ̀ jáde wà.",
+  "u_sheet": "pákó",
+  "u_m3": "mítà kíbìkì",
+  "nav_coins": "Owó ẹ̀yọ àti àwọn ìwọ̀n",
+  "coins_title": "Àwọn owó ẹ̀yọ wúrà àti àwọn ìwọ̀n ní {country}: iye ohun tí ó wà nínú wúrà",
+  "coins_desc": "Iye ohun tí ó wà nínú wúrà ti àwọn owó ẹ̀yọ tí ó gbajúmọ̀ àti àwọn ìwọ̀n wúrà ìbílẹ̀ ní {country}, ní {cur}, tí ó dá lórí owó wúrà láàyè.",
+  "coin_weight": "Ìwọ̀n",
+  "coin_fine": "Ìwẹ̀numọ́",
+  "coin_pure": "Wúrà mímọ́",
+  "coin_value": "Iye wúrà",
+  "coins_note": "Ohun tí ó wà nínú wúrà nìkan, ní owó àgbáyé láàyè. Àwọn owó oníṣòwò máa ń fi àfikún, owó iṣẹ́ ọwọ́ àti owó orí kún un, nítorí náà wọ́n ga jù."
+ },
+ "assets": {
+  "gold": "Wúrà",
+  "silver": "Fàdákà",
+  "platinum": "Pilàtínọ́mù",
+  "palladium": "Pàládíọ́mù",
+  "copper": "Bàbà",
+  "aluminum": "Alumínọ́mù",
+  "nickel": "Níkẹ́lì",
+  "zinc": "Síńkì",
+  "lead": "Lédì",
+  "tin": "Tínì",
+  "cobalt": "Kóbáltì",
+  "lithium": "Lítíọ́mù",
+  "uranium": "Juréníọ́mù",
+  "iron-ore": "Òkúta irin",
+  "steel": "Irin líle",
+  "wti-oil": "Epo rọ́bì WTI",
+  "brent-oil": "Epo rọ́bì Brent",
+  "natural-gas": "Gáàsì àdáyébá",
+  "gasoline": "Bẹ̀ntrólù",
+  "heating-oil": "Epo ìgbóná",
+  "wheat": "Àlìkámà",
+  "corn": "Àgbàdo",
+  "soybeans": "Ẹ̀wà sóyà",
+  "rice": "Ìrẹ̀sì",
+  "sugar": "Ṣúgà",
+  "coffee": "Kọ́fí",
+  "cocoa": "Kòkó",
+  "cotton": "Òwú",
+  "bitcoin": "Bitcoin",
+  "ethereum": "Ethereum",
+  "bnb": "BNB",
+  "xrp": "XRP",
+  "solana": "Solana",
+  "cardano": "Cardano",
+  "dogecoin": "Dogecoin",
+  "tron": "TRON",
+  "polkadot": "Polkadot",
+  "chainlink": "Chainlink",
+  "litecoin": "Litecoin",
+  "avalanche": "Avalanche",
+  "sp500": "S&P 500",
+  "nasdaq": "Nasdaq Composite",
+  "dow-jones": "Dow Jones",
+  "ftse-100": "FTSE 100",
+  "dax": "DAX",
+  "cac-40": "CAC 40",
+  "nikkei-225": "Nikkei 225",
+  "hang-seng": "Hang Seng",
+  "shanghai": "Shanghai Composite",
+  "nifty-50": "Nifty 50",
+  "sensex": "Sensex",
+  "egx30": "EGX 30",
+  "tasi": "Tadawul All Share (TASI)",
+  "bist-100": "BIST 100",
+  "bovespa": "Bovespa",
+  "asx-200": "ASX 200",
+  "tsx": "S&P/TSX Composite",
+  "kospi": "KOSPI",
+  "euro-stoxx-50": "Euro Stoxx 50",
+  "soybean-oil": "Òróró sóyà",
+  "soybean-meal": "Oúnjẹ ẹran sóyà",
+  "oats": "Óòtì",
+  "orange-juice": "Omi ọsàn",
+  "live-cattle": "Màlúù láàyè",
+  "feeder-cattle": "Màlúù ìbọ́",
+  "lean-hogs": "Ẹran ẹlẹ́dẹ̀ tínrín",
+  "milk": "Wàrà (Kílásì III)",
+  "lumber": "Igi ìkọ́lé",
+  "coal": "Éèdú (Newcastle)",
+  "tea": "Tíì",
+  "palm-oil": "Epo pupa",
+  "coconut-oil": "Òróró àgbọn",
+  "sunflower-oil": "Òróró sánfúláwà",
+  "rapeseed-oil": "Òróró rápísìdì",
+  "rubber": "Rọ́bà àdáyébá",
+  "urea": "Ajílẹ̀ yúríà",
+  "dap": "Ajílẹ̀ DAP",
+  "potash": "Pótáṣì (pótáṣíọ́mù kílóráìdì)",
+  "phosphate-rock": "Òkúta fósífétì",
+  "beef": "Ẹran màlúù",
+  "chicken": "Ẹran adìyẹ",
+  "banana": "Ọ̀gẹ̀dẹ̀",
+  "orange": "Ọsàn",
+  "fish-meal": "Ìyẹ̀fun ẹja",
+  "plywood": "Púláwúdù",
+  "sawnwood": "Igi gígé (Malaysia)"
+ },
+ "kw": {
+  "price": "owó",
+  "today": "òní",
+  "live": "láàyè",
+  "rate": "ìwọ̀n",
+  "per_gram": "fún gírámù kọ̀ọ̀kan",
+  "ounce": "áùnsì",
+  "bar": "ọ̀pá",
+  "used": "àlòkù",
+  "karat": "káràtì",
+  "chart": "sátì",
+  "convert": "ẹ̀rọ ìyípadà",
+  "calculator": "ẹ̀rọ ìṣirò",
+  "zakat": "sàká"
+ },
+ "legal": {
+  "about": [
+   "{site} ń fi àwọn owó láàyè fún wúrà, fàdákà, àwọn irin mìíràn, agbára, irúgbìn, àwọn ìpín, àwọn àtọ́ka, owó kírípítò àti àwọn owó ìlú hàn ní owó ìlú tìrẹ, fún ọ̀pọ̀lọpọ̀ orílẹ̀-èdè àti èdè.",
+   "Àwọn owó wá láti inú àwọn ìfihàn dátà ọjà gbogbogbò, a sì ń ṣe ìmúdójúìwọ̀n wọn ní ìṣẹ́jú díẹ̀díẹ̀. A máa ń ṣe ìmúdójúìwọ̀n àwọn owó kan láti inú ojú ìwé gbogbogbò tàbí ní ọwọ́, wọ́n sì máa ń fi orísun wọn hàn.",
+   "Àwọn ìṣirò títà ìbílẹ̀ máa ń fi owó orí tí ó wọ́pọ̀, owó iṣẹ́ ọwọ́ àti àfikún oníṣòwò kún owó àgbáyé, pẹ̀lú àwọn orísun àti ọjọ́ tí a fi hàn. Ìṣirò ni wọ́n, kì í ṣe owó tí a dá lójú.",
+   "A tún ń pèsè àwọn ẹ̀rọ ìṣirò fún iye wúrà, sàká, èrè àti àwọn ìwọ̀n, ẹ̀rọ ìyípadà owó àti àwọn ìkìlọ̀ owó."
+  ],
+  "privacy": [
+   "A kì í béèrè fún àkáǹtì tàbí dátà ẹni kọ̀ọ̀kan. A máa ń tọ́jú èdè, orílẹ̀-èdè àti ìrísí tí o yàn nìkan nínú aṣàwákiri rẹ.",
+   "Àwọn ìpolówó, nígbà tí a bá ṣiṣẹ́, ni Google AdSense ń pèsè, èyí tí ó lè lo kúkì láti fi àwọn ìpolówó tí ó yẹ hàn. O lè ṣàkóso èyí nínú ètò ìpolówó Google rẹ.",
+   "A lè kó àwọn ìṣirò ìbẹ̀wò àpapọ̀ aláìdánimọ̀ jọ láti mú ojú òpó náà dára sí i."
+  ],
+  "contact": [
+   "Àwọn ìbéèrè, àtúnṣe tàbí ìbéèrè àjọṣepọ̀: jọ̀wọ́ lo àdírẹ́sì ìbánisọ̀rọ̀ tí a tẹ̀ jáde lórí ojú ìwé yìí nígbà tí ojú òpó náà bá wà láàyè.",
+   "Bí o bá rí owó tí ó ṣìna, sọ ohun ìní, orílẹ̀-èdè àti ibi tí o ti rí iye tí ó tọ́ fún wa."
+  ],
+  "terms": [
+   "Nípa lílo {site} o gba àwọn òfin wọ̀nyí. A pèsè ojú òpó náà fún ìmọ̀ gbogbogbò.",
+   "Àwọn owó, àwọn àtẹ àti àwọn ìṣirò jẹ́ àfihàn lásán, wọ́n lè pẹ́ tàbí ṣìna, a kò sì gbọdọ̀ lò wọ́n gẹ́gẹ́ bí ìpìlẹ̀ kan ṣoṣo fún títà tàbí rírà.",
+   "O kò lè ṣe àdàkọ dátà náà lọ́pọ̀lọpọ̀ tàbí tà á. Fún ìwọ̀lé aláìfọwọ́yí, lo API ọ̀fẹ́ wa, kí o sì dárúkọ ojú òpó náà.",
+   "A lè yí padà tàbí dá apá kan iṣẹ́ náà dúró nígbàkigbà, a kò sì ní ojúṣe fún àwọn àdánù láti inú lílò rẹ̀."
+  ],
+  "disclaimer": [
+   "{site} kì í ṣe aláròbá, báńkì tàbí olùdámọ̀ràn ìṣúná, kò sì fún ni ní ìmọ̀ràn ìdókòwò.",
+   "Àwọn ìṣirò títà ìbílẹ̀, àwọn àfikún ọ̀pá àti àwọn nọ́mbà ìtàpadà jẹ́ ìṣirò tí a kọ́ láti inú àwọn orísun gbogbogbò. Àwọn ṣọ́ọ̀bù yàtọ̀, máa jẹ́rìí sí owó náà lọ́wọ́ olùtà nígbà gbogbo.",
+   "Iṣẹ́ àtijọ́ kò sọ tẹ́lẹ̀ ohun tí yóò ṣẹlẹ̀ lọ́jọ́ iwájú. Ìdókòwò nínú àwọn irin, àwọn ìpín àti owó kírípítò ní ewu, pẹ̀lú píparun owó tí a fi dókòwò."
+  ],
+  "cookies": [
+   "A máa ń lo ìpamọ́ aṣàwákiri tí a nílò nìkan láti rántí èdè, orílẹ̀-èdè àti ìrísí rẹ.",
+   "Àwọn ìpolówó, nígbà tí a bá ṣiṣẹ́, ni Google AdSense ń pèsè, èyí tí ó lè ṣètò kúkì láti fi àwọn ìpolówó tí ó yẹ hàn. O lè ṣàkóso èyí nínú ètò ìpolówó Google rẹ.",
+   "A ó béèrè lọ́wọ́ àwọn àlejò ní àwọn agbègbè tí ó nílò ìfọwọ́sí kí a tó lo kúkì ìpolówó."
+  ],
+  "developers": [
+   "API owó wa jẹ́ ọ̀fẹ́ fún àwọn iṣẹ́ kékeré. Ṣẹ̀dá kọ́kọ́rọ́ ní ìsàlẹ̀, kí o sì rán an nínú àkọlé x-api-key.",
+   "Àwọn ẹ̀ndùpọ́ìntì: /v1/overview fún gbogbo àwọn owó àti iṣẹ́ ṣíṣe, /v1/chart/SYMBOL?days=365 fún ìtàn, /v1/rates fún àwọn ìwọ̀n owó ìlú.",
+   "Àwọn kọ́kọ́rọ́ ọ̀fẹ́ jẹ́ kí ìbéèrè 50 fún oṣù kan (àìpẹ́ jù 10 lójúmọ́). A máa ń tọ́jú ìdáhùn fún ìṣẹ́jú kan, jọ̀wọ́ má ṣe pè kíákíá jù bẹ́ẹ̀ lọ.",
+   "Jọ̀wọ́ dárúkọ ojú òpó náà nígbà tí o bá fi àwọn owó wa hàn."
+  ]
+ },
+ "content": {
+  "gold": {
+   "about": "Wúrà ni irin iyebíye tí ó wọ́pọ̀ jùlọ tí ènìyàn ń tọ́jú, ó sì jẹ́ ibi ìpamọ́ iye ní àṣà. A ń sọ owó rẹ̀ fún áùnsì troy kan ní gbogbo àgbáyé, àti fún gírámù tàbí tólà ní ọ̀pọ̀lọpọ̀ ọjà ìbílẹ̀, a sì ń ta ohun ọ̀ṣọ́ nípa káràtì láti 10K sí 24K.",
+   "drivers": [
+    "Àwọn ìwọ̀n èrè lórí owó àti dọ́là Amẹ́ríkà",
+    "Ìfowópamọ́ àti àìdánilójú ọrọ̀ ajé tàbí òṣèlú",
+    "Rírà láti ọ̀dọ̀ àwọn báńkì àpapọ̀ àti ìbéèrè ìdókòwò"
+   ],
+   "uses": [
+    "Ohun ọ̀ṣọ́ àti ẹ̀bùn",
+    "Àwọn ọ̀pá ìdókòwò àti owó ẹ̀yọ",
+    "Ẹ̀rọ itanna àti iṣẹ́ eyín"
+   ]
+  },
+  "silver": {
+   "about": "Fàdákà jẹ́ irin iyebíye àti irin ilé-iṣẹ́. A ń sọ owó rẹ̀ fún áùnsì troy kan, a sì ń tà á gẹ́gẹ́ bí ọ̀pá, owó ẹ̀yọ àti ohun ọ̀ṣọ́ ní ìwẹ̀numọ́ bí i 999, 925 àti 800.",
+   "drivers": [
+    "Ìbéèrè ilé-iṣẹ́ láti inú àwọn pánẹ́ẹ̀lì oòrùn àti ẹ̀rọ itanna",
+    "Owó wúrà àti dọ́là Amẹ́ríkà",
+    "Ìbéèrè ìdókòwò fún ọ̀pá àti owó ẹ̀yọ"
+   ],
+   "uses": [
+    "Ohun ọ̀ṣọ́ àti ohun èlò fàdákà",
+    "Àwọn pánẹ́ẹ̀lì oòrùn àti ẹ̀rọ itanna",
+    "Àwọn ọ̀pá ìdókòwò àti owó ẹ̀yọ"
+   ]
+  },
+  "platinum": {
+   "about": "Pilàtínọ́mù jẹ́ irin iyebíye tí ó ṣọ̀wọ́n tí ó sì wúwo, tí ó ní iye tí ó ga jù ti wúrà lọ nípa ìwọ̀n ní ọ̀pọ̀lọpọ̀ àkókò. A ń sọ owó rẹ̀ fún áùnsì troy kan.",
+   "drivers": [
+    "Ìbéèrè láti inú àwọn amúdáná ọkọ̀",
+    "Ìpèsè láti inú ibi ìwakùsà, pàápàá láti Gúúsù Áfíríkà àti Rọ́ṣíà",
+    "Ìbéèrè ìdókòwò àti owó wúrà"
+   ],
+   "uses": [
+    "Àwọn amúdáná ọkọ̀",
+    "Ohun ọ̀ṣọ́",
+    "Ilé-iṣẹ́ kẹ́míkà àti ìmọ̀ ẹ̀rọ háídrójìn"
+   ]
+  },
+  "palladium": {
+   "about": "Pàládíọ́mù jẹ́ irin iyebíye tí ó ṣọ̀wọ́n tí a ń lò ní pàápàá nínú àwọn amúdáná ọkọ̀ bẹ̀ntrólù. A ń sọ owó rẹ̀ fún áùnsì troy kan.",
+   "drivers": [
+    "Ṣíṣe ọkọ̀ àti àwọn òfin ìtújáde èéfín",
+    "Ìpèsè láti inú ibi ìwakùsà ní Rọ́ṣíà àti Gúúsù Áfíríkà",
+    "Ìrọ́pò pẹ̀lú pilàtínọ́mù"
+   ],
+   "uses": [
+    "Àwọn amúdáná ọkọ̀",
+    "Ẹ̀rọ itanna",
+    "Iṣẹ́ eyín àti ohun ọ̀ṣọ́"
+   ]
+  },
+  "copper": {
+   "about": "Bàbà ni irin ilé-iṣẹ́ ìwọ̀n. A ń sọ owó rẹ̀ fún tọ́ọ̀nù mẹ́tírìkì kan, a sì ń wò ó gẹ́gẹ́ bí àmì ìlera ọrọ̀ ajé àgbáyé.",
+   "drivers": [
+    "Ìbéèrè ìkọ́lé àti ṣíṣe ohun èlò, pàápàá ní Ṣáínà",
+    "Ìpèsè láti inú ibi ìwakùsà àti àwọn ìpamọ́",
+    "Dọ́là Amẹ́ríkà àti ètò òwò"
+   ],
+   "uses": [
+    "Wáyà iná àti àwọn ẹ̀rọ agbára iná",
+    "Ìkọ́lé àti iṣẹ́ ọ̀nà omi",
+    "Àwọn ọkọ̀ iná àti agbára tí a lè sọ̀tún"
+   ]
+  },
+  "aluminum": {
+   "about": "Alumínọ́mù jẹ́ irin tí ó fẹ́ẹ́rẹ́ tí a ń lò níbi gbogbo, tí a ń ṣe láti inú bọ̀ọ̀sáítì pẹ̀lú iná púpọ̀. A ń sọ owó rẹ̀ fún tọ́ọ̀nù mẹ́tírìkì kan.",
+   "drivers": [
+    "Owó agbára fún yíyọ́ irin",
+    "Ìbéèrè láti inú ọkọ̀, ìdì ohun èlò àti ìkọ́lé",
+    "Ṣíṣe ní Ṣáínà àti owó orí òwò"
+   ],
+   "uses": [
+    "Ìdì ohun èlò àti àwọn agolo",
+    "Ọkọ̀ àti ọkọ̀ òfuurufú",
+    "Ìkọ́lé"
+   ]
+  },
+  "nickel": {
+   "about": "Níkẹ́lì jẹ́ irin tí a fi ń ṣe irin aláìlábùkù àti àwọn bátìrì. A ń sọ owó rẹ̀ fún tọ́ọ̀nù mẹ́tírìkì kan ní Pàṣípààrọ̀ Irin Lọ́ndọ̀nù.",
+   "drivers": [
+    "Ìbéèrè irin aláìlábùkù",
+    "Ìbéèrè bátìrì ọkọ̀ iná",
+    "Ìpèsè láti Índónésíà àti Fílípìnì"
+   ],
+   "uses": [
+    "Irin aláìlábùkù",
+    "Àwọn bátìrì",
+    "Àwọn àdàpọ̀ irin"
+   ]
+  },
+  "zinc": {
+   "about": "Síńkì ni a ń lò ní pàápàá láti fi bo irin kí ó má ba jẹrà. A ń sọ owó rẹ̀ fún tọ́ọ̀nù mẹ́tírìkì kan.",
+   "drivers": [
+    "Ìbéèrè irin àti ìkọ́lé",
+    "Ìpèsè láti inú ibi ìwakùsà àti ìyọ́jú ilé ìyọ́ irin",
+    "Àwọn owó agbára ní Yúróòpù àti Ṣáínà"
+   ],
+   "uses": [
+    "Bíbọ irin lọ́wọ́ ìjẹrà",
+    "Bírásì àti àwọn àdàpọ̀ irin",
+    "Àwọn bátìrì"
+   ]
+  },
+  "lead": {
+   "about": "Lédì jẹ́ irin tí ó wúwo tí a ń lò ní pàápàá nínú àwọn bátìrì ọkọ̀. A ń sọ owó rẹ̀ fún tọ́ọ̀nù mẹ́tírìkì kan.",
+   "drivers": [
+    "Ìbéèrè ọkọ̀ àti bátìrì",
+    "Ìpèsè láti inú àtúnlò",
+    "Ìyọ́jú ibi ìwakùsà àti àwọn òfin àyíká"
+   ],
+   "uses": [
+    "Àwọn bátìrì ọkọ̀",
+    "Ààbò lọ́wọ́ ìtànṣán",
+    "Àwọn wáyà àti àwọn àdàpọ̀ irin"
+   ]
+  },
+  "tin": {
+   "about": "Tínì jẹ́ irin tí ó ṣọ̀wọ́n tí a ń lò ní pàápàá gẹ́gẹ́ bí sọ́dà nínú ẹ̀rọ itanna. A ń sọ owó rẹ̀ fún tọ́ọ̀nù mẹ́tírìkì kan.",
+   "drivers": [
+    "Ìbéèrè ẹ̀rọ itanna àti ṣíìpù",
+    "Ìpèsè láti inú ibi ìwakùsà ní Índónésíà, Míanmà àti Pèrú",
+    "Àwọn ìpamọ́ àti àwọn òfin òwò"
+   ],
+   "uses": [
+    "Sọ́dà fún ẹ̀rọ itanna",
+    "Àwọn agolo oúnjẹ",
+    "Àwọn kẹ́míkà"
+   ]
+  },
+  "cobalt": {
+   "about": "Kóbáltì jẹ́ irin bátìrì tí a ń wa ní pàápàá ní Orílẹ̀-èdè Olómìnira ti Kóngò. A ń sọ owó rẹ̀ fún tọ́ọ̀nù mẹ́tírìkì kan.",
+   "drivers": [
+    "Ìbéèrè ọkọ̀ iná àti bátìrì",
+    "Ìpèsè ibi ìwakùsà Kóngò àti àwọn òfin ìtajàde",
+    "Àwọn ìyípadà kẹ́mísírì bátìrì"
+   ],
+   "uses": [
+    "Àwọn bátìrì",
+    "Àwọn àdàpọ̀ irin alágbára",
+    "Àwọn mágnẹ́ẹ̀tì"
+   ]
+  },
+  "lithium": {
+   "about": "Lítíọ́mù kábónétì ni ohun èlò pàtàkì fún àwọn bátìrì tí a lè gba agbára padà. Owó tí a fi hàn ni ti kábónétì ìpele bátìrì ní Ṣáínà, tí a yí padà sí dọ́là Amẹ́ríkà fún tọ́ọ̀nù mẹ́tírìkì kan.",
+   "drivers": [
+    "Títà ọkọ̀ iná",
+    "Ìpèsè ibi ìwakùsà àti ilé ìtúnṣe tuntun",
+    "Ètò ìjọba lórí àwọn bátìrì"
+   ],
+   "uses": [
+    "Àwọn bátìrì ọkọ̀ iná",
+    "Àwọn fóònù àti láptọ́ọ̀pù",
+    "Ìpamọ́ agbára"
+   ]
+  },
+  "uranium": {
+   "about": "Juréníọ́mù ni epo àwọn ilé-iṣẹ́ agbára núkílíà. A ń sọ owó rẹ̀ ní dọ́là Amẹ́ríkà fún pọ́nǹdù U3O8 kan.",
+   "drivers": [
+    "Àtúnbẹ̀rẹ̀ ilé-iṣẹ́ núkílíà àti àwọn ríátọ̀ tuntun",
+    "Ìyọ́jú ibi ìwakùsà, pàápàá láti Kàzákìstán àti Kánádà",
+    "Ìkójọ ìjọba àti àwọn ìdẹ́kun"
+   ],
+   "uses": [
+    "Agbára núkílíà",
+    "Àwọn áísótópù ìṣègùn"
+   ]
+  },
+  "iron-ore": {
+   "about": "Òkúta irin ni ohun èlò pàtàkì fún irin líle. Owó tí a fi hàn ni ti akoonu irin 62% tí a fi ránṣẹ́ sí Ṣáínà, fún tọ́ọ̀nù mẹ́tírìkì kan.",
+   "drivers": [
+    "Ṣíṣe irin ní Ṣáínà",
+    "Ìpèsè láti Ọsìtìrélíà àti Bràsíl",
+    "Ìnáwó ohun ìní àti amáyédẹrùn"
+   ],
+   "uses": [
+    "Ṣíṣe irin líle"
+   ]
+  },
+  "steel": {
+   "about": "Irin líle jẹ́ àdàpọ̀ irin tí a ń lò ní gbogbo ilé-iṣẹ́. Owó tí a fi hàn ni ti ọ̀pá irin ìkọ́lé ní Ṣáínà, tí a yí padà sí dọ́là Amẹ́ríkà fún tọ́ọ̀nù mẹ́tírìkì kan.",
+   "drivers": [
+    "Ìbéèrè ìkọ́lé",
+    "Owó òkúta irin àti éèdú kókìn",
+    "Àwọn ààlà ìyọ́jú ìjọba"
+   ],
+   "uses": [
+    "Àwọn ilé àti afárá",
+    "Ọkọ̀ àti ẹ̀rọ"
+   ]
+  },
+  "steel-hrc": {
+   "about": "Kóìlì irin gbígbóná jẹ́ ọjà irin pẹ̀lẹ́pẹ̀lẹ́ tí a ń lò nínú ṣíṣe ohun èlò. Owó tí a fi hàn ni ti ìfiránṣẹ́ sí Àárín Ìwọ̀ Oòrùn Amẹ́ríkà fún tọ́ọ̀nù mẹ́tírìkì kan.",
+   "drivers": [
+    "Ìbéèrè Amẹ́ríkà láti inú ọkọ̀ àti ìkọ́lé",
+    "Owó orí ìkójọpọ̀ àti ìdíje",
+    "Owó ohun èlò àti agbára"
+   ],
+   "uses": [
+    "Ọkọ̀ àti àwọn ohun èlò ilé",
+    "Àwọn páìpù àti ìkọ́lé"
+   ]
+  },
+  "lumber": {
+   "about": "Àwọn ọjọ́ iwájú igi ń tọ́pasẹ̀ owó igi rọ̀rọ̀ tí a fi ń kọ́ ilé, tí a ń sọ fún ẹgbẹ̀rún ẹsẹ̀ pákó kan.",
+   "drivers": [
+    "Ìbẹ̀rẹ̀ ìkọ́lé ilé àti àwọn ìwọ̀n mògẹ́jì",
+    "Ìyọ́jú ilé ìgé igi àti iná igbó",
+    "Owó orí òwò láàárín Amẹ́ríkà àti Kánádà"
+   ],
+   "uses": [
+    "Kíkọ́ òkè ilé",
+    "Àwọn àga àti ìdì ohun èlò"
+   ]
+  },
+  "wti-oil": {
+   "about": "WTI ni ìwọ̀n Amẹ́ríkà fún epo rọ́bì, tí a ń sọ fún àgbá kan, tí a sì ń fi ránṣẹ́ ní Cushing, Oklahoma.",
+   "drivers": [
+    "Àwọn ìpinnu OPEC àti ṣíṣe Amẹ́ríkà",
+    "Ìdàgbàsókè ọrọ̀ ajé àgbáyé",
+    "Àwọn ìpamọ́, òṣèlú àgbáyé àti dọ́là Amẹ́ríkà"
+   ],
+   "uses": [
+    "Bẹ̀ntrólù, dísìlì àti epo ọkọ̀ òfuurufú",
+    "Àwọn pilásítìkì àti kẹ́míkà"
+   ]
+  },
+  "brent-oil": {
+   "about": "Brent ni ìwọ̀n àgbáyé fún epo rọ́bì, tí a ń sọ fún àgbá kan, tí ó sì ń ṣe owó fún ọ̀pọ̀lọpọ̀ epo tí a ń tà ní ìta Amẹ́ríkà.",
+   "drivers": [
+    "Àwọn ìpinnu ṣíṣe OPEC+",
+    "Ìbéèrè àgbáyé, pàápàá láti Ṣáínà àti Íńdíà",
+    "Àwọn ìjà àti ìdẹ́kun ní àwọn agbègbè tí ń ṣe epo"
+   ],
+   "uses": [
+    "Bẹ̀ntrólù, dísìlì àti epo ọkọ̀ òfuurufú",
+    "Àwọn pilásítìkì àti kẹ́míkà"
+   ]
+  },
+  "natural-gas": {
+   "about": "A ń sọ gáàsì àdáyébá níbí gẹ́gẹ́ bí owó Henry Hub ti Amẹ́ríkà fún MMBtu kan. A ń lò ó fún ìgbóná, ṣíṣe iná àti ilé-iṣẹ́.",
+   "drivers": [
+    "Ojú ọjọ́ àti ìbéèrè ìgbóná",
+    "Àwọn ìpele ìpamọ́ àti ṣíṣe",
+    "Ìtajàde gáàsì àdáyébá tí a ti yọ omi"
+   ],
+   "uses": [
+    "Ṣíṣe iná",
+    "Ìgbóná ilé àti sísè oúnjẹ",
+    "Ajílẹ̀ àti kẹ́míkà"
+   ]
+  },
+  "gasoline": {
+   "about": "Àwọn ọjọ́ iwájú bẹ̀ntrólù ń tọ́pasẹ̀ àwọn owó bẹ̀ntrólù oníṣòwò ní dọ́là Amẹ́ríkà fún gálọ́nù kan.",
+   "drivers": [
+    "Owó epo rọ́bì",
+    "Ìyọ́jú ilé ìtúnṣe epo àti sáà ìrìn àjò ìgbà ẹ̀ẹ̀rùn",
+    "Àwọn ìpamọ́ àti àwọn òfin"
+   ],
+   "uses": [
+    "Epo ọkọ̀"
+   ]
+  },
+  "heating-oil": {
+   "about": "Àwọn ọjọ́ iwájú epo ìgbóná ń tọ́pasẹ̀ dísìlì oníṣòwò àti epo ìgbóná ní dọ́là Amẹ́ríkà fún gálọ́nù kan.",
+   "drivers": [
+    "Owó epo rọ́bì",
+    "Ojú ọjọ́ ìgbà òtútù",
+    "Ìbéèrè dísìlì láti inú ọkọ̀ akẹ́rù àti ilé-iṣẹ́"
+   ],
+   "uses": [
+    "Ìgbóná ilé",
+    "Epo dísìlì"
+   ]
+  },
+  "wheat": {
+   "about": "Àlìkámà jẹ́ ọ̀kan lára àwọn ọkà oúnjẹ pàtàkì ní àgbáyé. A ń sọ owó rẹ̀ fún búṣẹ́lì kan ní pàṣípààrọ̀ Chicago.",
+   "drivers": [
+    "Ojú ọjọ́ ní àwọn agbègbè ìgbìn pàtàkì",
+    "Ìtajàde láti Rọ́ṣíà, Júkìrẹ́nì, Amẹ́ríkà àti EU",
+    "Àwọn ìpamọ́, àwọn owó agbára àti dọ́là Amẹ́ríkà"
+   ],
+   "uses": [
+    "Búrẹ́dì, pástà àti ìyẹ̀fun",
+    "Oúnjẹ ẹranko"
+   ]
+  },
+  "corn": {
+   "about": "Àgbàdo jẹ́ ọkà oúnjẹ àti oúnjẹ ẹranko pàtàkì àti orísun étánọ́lì. A ń sọ owó rẹ̀ fún búṣẹ́lì kan ní pàṣípààrọ̀ Chicago.",
+   "drivers": [
+    "Àwọn ìkórè Amẹ́ríkà àti Bràsíl",
+    "Ìbéèrè fún étánọ́lì àti oúnjẹ ẹranko",
+    "Ojú ọjọ́ àti ìtajàde"
+   ],
+   "uses": [
+    "Oúnjẹ ẹranko",
+    "Epo étánọ́lì",
+    "Oúnjẹ àti ṣírọ̀pù"
+   ]
+  },
+  "soybeans": {
+   "about": "A ń ṣe ẹ̀wà sóyà sí òróró àti oúnjẹ ẹranko. A ń sọ owó rẹ̀ fún búṣẹ́lì kan ní pàṣípààrọ̀ Chicago.",
+   "drivers": [
+    "Àwọn irúgbìn Amẹ́ríkà, Bràsíl àti Ajẹ̀ntínà",
+    "Ìbéèrè ìkójọpọ̀ Ṣáínà",
+    "Ètò epo àdáyébá"
+   ],
+   "uses": [
+    "Òróró sísè",
+    "Oúnjẹ ẹranko",
+    "Báyódísìlì"
+   ]
+  },
+  "rice": {
+   "about": "Ìrẹ̀sì aláìhọ́ jẹ́ oúnjẹ pàtàkì fún ọ̀pọ̀lọpọ̀ ọ̀nà ènìyàn. A ń sọ owó rẹ̀ fún họ́ndrẹ́dwétì kan ní pàṣípààrọ̀ Chicago.",
+   "drivers": [
+    "Òjò ọ̀dá àti ipò ìkórè ní Éṣíà",
+    "Àwọn òfin ìtajàde ti Íńdíà, Táílàndì àti Víẹ̀tnám",
+    "Àwọn ìpamọ́ àti àwọn owó oúnjẹ"
+   ],
+   "uses": [
+    "Oúnjẹ"
+   ]
+  },
+  "sugar": {
+   "about": "Àwọn ọjọ́ iwájú ṣúgà aìtúnṣe ń tọ́pasẹ̀ owó ṣúgà àgbáyé, tí a ń sọ ní dọ́là Amẹ́ríkà fún pọ́nǹdù kan.",
+   "drivers": [
+    "Àwọn ìkórè irèké Bràsíl àti Íńdíà",
+    "Ìbéèrè étánọ́lì ní Bràsíl",
+    "Ojú ọjọ́ àti àwọn owó ìlú"
+   ],
+   "uses": [
+    "Oúnjẹ àti ohun mímu",
+    "Étánọ́lì"
+   ]
+  },
+  "coffee": {
+   "about": "Àwọn ọjọ́ iwájú kọ́fí Arabica ń tọ́pasẹ̀ owó àgbáyé ti ẹ̀wà kọ́fí, tí a ń sọ ní dọ́là Amẹ́ríkà fún pọ́nǹdù kan.",
+   "drivers": [
+    "Ojú ọjọ́ ní Bràsíl àti Kòlómbìà",
+    "Àwọn ìpamọ́ àti ìtajàde",
+    "Àwọn owó ìlú àti ìbéèrè"
+   ],
+   "uses": [
+    "Àwọn ohun mímu kọ́fí"
+   ]
+  },
+  "cocoa": {
+   "about": "Àwọn ọjọ́ iwájú kòkó ń tọ́pasẹ̀ owó ẹ̀wà kòkó, tí a ń sọ ní dọ́là Amẹ́ríkà fún tọ́ọ̀nù mẹ́tírìkì kan.",
+   "drivers": [
+    "Àwọn ìkórè ní Ivory Coast àti Gánà",
+    "Àrùn àti ojú ọjọ́",
+    "Ìbéèrè ṣokólẹ́ẹ̀tì"
+   ],
+   "uses": [
+    "Ṣokólẹ́ẹ̀tì àti àwọn adùn",
+    "Àwọn ohun ọ̀ṣọ́ ara"
+   ]
+  },
+  "cotton": {
+   "about": "Àwọn ọjọ́ iwájú òwú ń tọ́pasẹ̀ owó àgbáyé ti òwú aìtúnṣe, tí a ń sọ ní dọ́là Amẹ́ríkà fún pọ́nǹdù kan.",
+   "drivers": [
+    "Ojú ọjọ́ ní Amẹ́ríkà, Íńdíà àti Ṣáínà",
+    "Ìbéèrè aṣọ",
+    "Àwọn owó epo àti àwọn owó ìlú"
+   ],
+   "uses": [
+    "Aṣọ àti aṣọ ìrán"
+   ]
+  },
+  "bitcoin": {
+   "about": "Bitcoin ni owó kírípítò àkọ́kọ́ àti tí ó tóbi jùlọ. Ó ń tà ní gbogbo ìgbà ní àwọn pàṣípààrọ̀, ìpèsè rẹ̀ sì ní ààlà mílíọ́nù owó ẹ̀yọ 21.",
+   "drivers": [
+    "Ìbéèrè olùdókòwò àti ṣíṣàn ETF",
+    "Àwọn ìwọ̀n èrè lórí owó àti ìfẹ́ ewu",
+    "Òfin àti ìròyìn"
+   ]
+  },
+  "ethereum": {
+   "about": "Ethereum jẹ́ blockchain fún àwọn àdéhùn ọlọ́gbọ́n àti àwọn àpù, owó ẹ̀yọ rẹ̀, ether, sì ni owó kírípítò kejì tí ó tóbi jùlọ.",
+   "drivers": [
+    "Lílò àwọn àpù Ethereum",
+    "Àwọn ìmúdójúìwọ̀n ẹ̀rọ àti owó ìsanwó",
+    "Ìmọ̀lára ọjà"
+   ]
+  },
+  "bnb": {
+   "about": "BNB ni owó ẹ̀yọ ti BNB Chain àti àyíká pàṣípààrọ̀ Binance.",
+   "drivers": [
+    "Ìgbòkègbodò pàṣípààrọ̀ àti owó ìsanwó",
+    "Jíjó owó ẹ̀yọ",
+    "Òfin"
+   ]
+  },
+  "xrp": {
+   "about": "XRP jẹ́ owó kírípítò tí a fi ń ṣe ìsanwó kíákíá láàárín orílẹ̀-èdè lórí XRP Ledger.",
+   "drivers": [
+    "Ìròyìn ilé-ẹjọ́ àti òfin",
+    "Àjọṣepọ̀ báńkì àti ìsanwó",
+    "Ìmọ̀lára ọjà"
+   ]
+  },
+  "solana": {
+   "about": "Solana jẹ́ blockchain tí ó yára fún àwọn àpù àti ìsanwó, SOL sì ni owó ẹ̀yọ rẹ̀.",
+   "drivers": [
+    "Ìgbòkègbodò àpù àti owó ẹ̀yọ",
+    "Ìgbẹ́kẹ̀lé ẹ̀rọ",
+    "Ìmọ̀lára ọjà"
+   ]
+  },
+  "cardano": {
+   "about": "Cardano jẹ́ blockchain proof-of-stake, ADA sì ni owó ẹ̀yọ rẹ̀.",
+   "drivers": [
+    "Ìlọsíwájú ìgbèjáde",
+    "Sítékìn",
+    "Ìmọ̀lára ọjà"
+   ]
+  },
+  "dogecoin": {
+   "about": "Dogecoin bẹ̀rẹ̀ gẹ́gẹ́ bí owó ẹ̀yọ ẹ̀fẹ̀, ó sì di ọ̀kan lára àwọn owó kírípítò tí a ń tà jùlọ.",
+   "drivers": [
+    "Àfiyèsí lórí ìròyìn àwùjọ",
+    "Ìmọ̀lára ọjà",
+    "Ìgbàwọlé ìsanwó"
+   ]
+  },
+  "tron": {
+   "about": "TRON jẹ́ blockchain tí a ń lò ní gbogbogbò fún gbígbé owó tí ó dúró ṣinṣin, TRX sì ni owó ẹ̀yọ rẹ̀.",
+   "drivers": [
+    "Ìgbòkègbodò gbígbé stablecoin",
+    "Owó ẹ̀rọ",
+    "Ìmọ̀lára ọjà"
+   ]
+  },
+  "polkadot": {
+   "about": "Polkadot ń so ọ̀pọ̀lọpọ̀ blockchain pọ̀, DOT sì ni owó ẹ̀yọ rẹ̀.",
+   "drivers": [
+    "Ìgbèjáde ẹ̀rọ",
+    "Sítékìn",
+    "Ìmọ̀lára ọjà"
+   ]
+  },
+  "chainlink": {
+   "about": "Chainlink ń pèsè dátà ayé gidi sí àwọn blockchain, LINK sì ni owó ẹ̀yọ rẹ̀.",
+   "drivers": [
+    "Lílò láti ọ̀dọ̀ àwọn àpù mìíràn",
+    "Àwọn àjọṣepọ̀",
+    "Ìmọ̀lára ọjà"
+   ]
+  },
+  "litecoin": {
+   "about": "Litecoin jẹ́ ọ̀kan lára àwọn owó kírípítò àtijọ́ jùlọ, tí a ṣẹ̀dá fún ìsanwó tí ó yára jù ti Bitcoin lọ.",
+   "drivers": [
+    "Owó Bitcoin",
+    "Ìgbàwọlé ìsanwó",
+    "Ìmọ̀lára ọjà"
+   ]
+  },
+  "avalanche": {
+   "about": "Avalanche jẹ́ pẹpẹ blockchain tí ó yára, AVAX sì ni owó ẹ̀yọ rẹ̀.",
+   "drivers": [
+    "Ìgbòkègbodò àpù",
+    "Àwọn ìmúdójúìwọ̀n ẹ̀rọ",
+    "Ìmọ̀lára ọjà"
+   ]
+  },
+  "sp500": {
+   "about": "S&P 500 ń tọ́pasẹ̀ àwọn ilé-iṣẹ́ Amẹ́ríkà 500 tí ó tóbi jùlọ, òun sì ni ìwọ̀n pàtàkì ti ọjà ìpín Amẹ́ríkà.",
+   "drivers": [
+    "Àwọn èrè ilé-iṣẹ́",
+    "Àwọn ìwọ̀n èrè lórí owó àti ìfowópamọ́",
+    "Ìròyìn ọrọ̀ ajé àti òṣèlú"
+   ]
+  },
+  "nasdaq": {
+   "about": "Nasdaq Composite ń tọ́pasẹ̀ ẹgbẹẹgbẹ̀rún àwọn ìpín tí a ṣe àkọsílẹ̀ rẹ̀ ní Nasdaq, pẹ̀lú ìwọ̀n tí ó lágbára nínú àwọn ilé-iṣẹ́ ìmọ̀ ẹ̀rọ.",
+   "drivers": [
+    "Àwọn èrè ilé-iṣẹ́",
+    "Àwọn ìwọ̀n èrè lórí owó àti ìfowópamọ́",
+    "Ìròyìn ọrọ̀ ajé àti òṣèlú"
+   ]
+  },
+  "dow-jones": {
+   "about": "Dow Jones Industrial Average ń tọ́pasẹ̀ àwọn ilé-iṣẹ́ Amẹ́ríkà ńlá 30.",
+   "drivers": [
+    "Àwọn èrè ilé-iṣẹ́",
+    "Àwọn ìwọ̀n èrè lórí owó àti ìfowópamọ́",
+    "Ìròyìn ọrọ̀ ajé àti òṣèlú"
+   ]
+  },
+  "ftse-100": {
+   "about": "FTSE 100 ń tọ́pasẹ̀ àwọn ilé-iṣẹ́ 100 tí ó tóbi jùlọ tí a ṣe àkọsílẹ̀ rẹ̀ ní Lọ́ndọ̀nù.",
+   "drivers": [
+    "Àwọn èrè ilé-iṣẹ́",
+    "Àwọn ìwọ̀n èrè lórí owó àti ìfowópamọ́",
+    "Ìròyìn ọrọ̀ ajé àti òṣèlú"
+   ]
+  },
+  "dax": {
+   "about": "DAX ń tọ́pasẹ̀ àwọn ilé-iṣẹ́ Jámánì ńlá 40 tí a ṣe àkọsílẹ̀ rẹ̀ ní Frankfurt.",
+   "drivers": [
+    "Àwọn èrè ilé-iṣẹ́",
+    "Àwọn ìwọ̀n èrè lórí owó àti ìfowópamọ́",
+    "Ìròyìn ọrọ̀ ajé àti òṣèlú"
+   ]
+  },
+  "cac-40": {
+   "about": "CAC 40 ń tọ́pasẹ̀ àwọn ilé-iṣẹ́ ńlá 40 tí a ṣe àkọsílẹ̀ rẹ̀ ní Paris.",
+   "drivers": [
+    "Àwọn èrè ilé-iṣẹ́",
+    "Àwọn ìwọ̀n èrè lórí owó àti ìfowópamọ́",
+    "Ìròyìn ọrọ̀ ajé àti òṣèlú"
+   ]
+  },
+  "nikkei-225": {
+   "about": "Nikkei 225 ń tọ́pasẹ̀ àwọn ilé-iṣẹ́ ńlá 225 tí a ṣe àkọsílẹ̀ rẹ̀ ní Tokyo.",
+   "drivers": [
+    "Àwọn èrè ilé-iṣẹ́",
+    "Àwọn ìwọ̀n èrè lórí owó àti ìfowópamọ́",
+    "Ìròyìn ọrọ̀ ajé àti òṣèlú"
+   ]
+  },
+  "hang-seng": {
+   "about": "Àtọ́ka Hang Seng ń tọ́pasẹ̀ àwọn ilé-iṣẹ́ tí ó tóbi jùlọ tí a ṣe àkọsílẹ̀ rẹ̀ ní Hong Kong.",
+   "drivers": [
+    "Àwọn èrè ilé-iṣẹ́",
+    "Àwọn ìwọ̀n èrè lórí owó àti ìfowópamọ́",
+    "Ìròyìn ọrọ̀ ajé àti òṣèlú"
+   ]
+  },
+  "shanghai": {
+   "about": "Shanghai Composite ń tọ́pasẹ̀ gbogbo àwọn ìpín tí a ṣe àkọsílẹ̀ rẹ̀ ní Pàṣípààrọ̀ Ìpín Shanghai.",
+   "drivers": [
+    "Àwọn èrè ilé-iṣẹ́",
+    "Àwọn ìwọ̀n èrè lórí owó àti ìfowópamọ́",
+    "Ìròyìn ọrọ̀ ajé àti òṣèlú"
+   ]
+  },
+  "nifty-50": {
+   "about": "Nifty 50 ń tọ́pasẹ̀ àwọn ilé-iṣẹ́ ńlá 50 ní Pàṣípààrọ̀ Ìpín Orílẹ̀-èdè Íńdíà.",
+   "drivers": [
+    "Àwọn èrè ilé-iṣẹ́",
+    "Àwọn ìwọ̀n èrè lórí owó àti ìfowópamọ́",
+    "Ìròyìn ọrọ̀ ajé àti òṣèlú"
+   ]
+  },
+  "sensex": {
+   "about": "Sensex ń tọ́pasẹ̀ àwọn ilé-iṣẹ́ ńlá 30 ní Pàṣípààrọ̀ Ìpín Bombay.",
+   "drivers": [
+    "Àwọn èrè ilé-iṣẹ́",
+    "Àwọn ìwọ̀n èrè lórí owó àti ìfowópamọ́",
+    "Ìròyìn ọrọ̀ ajé àti òṣèlú"
+   ]
+  },
+  "egx30": {
+   "about": "EGX 30 ń tọ́pasẹ̀ àwọn ilé-iṣẹ́ 30 tí ó ṣiṣẹ́ jùlọ ní Pàṣípààrọ̀ Íjíbítì.",
+   "drivers": [
+    "Àwọn èrè ilé-iṣẹ́",
+    "Àwọn ìwọ̀n èrè lórí owó àti ìfowópamọ́",
+    "Ìròyìn ọrọ̀ ajé àti òṣèlú"
+   ]
+  },
+  "tasi": {
+   "about": "Àtọ́ka Tadawul All Share ń tọ́pasẹ̀ gbogbo àwọn ilé-iṣẹ́ tí a ṣe àkọsílẹ̀ rẹ̀ ní pàṣípààrọ̀ ìpín Sáúdí.",
+   "drivers": [
+    "Àwọn èrè ilé-iṣẹ́",
+    "Àwọn ìwọ̀n èrè lórí owó àti ìfowópamọ́",
+    "Ìròyìn ọrọ̀ ajé àti òṣèlú"
+   ]
+  },
+  "bist-100": {
+   "about": "BIST 100 ń tọ́pasẹ̀ àwọn ilé-iṣẹ́ 100 tí ó tóbi jùlọ ní Borsa Istanbul.",
+   "drivers": [
+    "Àwọn èrè ilé-iṣẹ́",
+    "Àwọn ìwọ̀n èrè lórí owó àti ìfowópamọ́",
+    "Ìròyìn ọrọ̀ ajé àti òṣèlú"
+   ]
+  },
+  "bovespa": {
+   "about": "Bovespa ń tọ́pasẹ̀ àwọn ilé-iṣẹ́ pàtàkì ní pàṣípààrọ̀ B3 Bràsíl.",
+   "drivers": [
+    "Àwọn èrè ilé-iṣẹ́",
+    "Àwọn ìwọ̀n èrè lórí owó àti ìfowópamọ́",
+    "Ìròyìn ọrọ̀ ajé àti òṣèlú"
+   ]
+  },
+  "asx-200": {
+   "about": "ASX 200 ń tọ́pasẹ̀ àwọn ilé-iṣẹ́ 200 tí ó tóbi jùlọ ní pàṣípààrọ̀ Ọsìtìrélíà.",
+   "drivers": [
+    "Àwọn èrè ilé-iṣẹ́",
+    "Àwọn ìwọ̀n èrè lórí owó àti ìfowópamọ́",
+    "Ìròyìn ọrọ̀ ajé àti òṣèlú"
+   ]
+  },
+  "tsx": {
+   "about": "S&P/TSX Composite ń tọ́pasẹ̀ àwọn ilé-iṣẹ́ pàtàkì ní Pàṣípààrọ̀ Ìpín Toronto.",
+   "drivers": [
+    "Àwọn èrè ilé-iṣẹ́",
+    "Àwọn ìwọ̀n èrè lórí owó àti ìfowópamọ́",
+    "Ìròyìn ọrọ̀ ajé àti òṣèlú"
+   ]
+  },
+  "kospi": {
+   "about": "KOSPI ń tọ́pasẹ̀ gbogbo àwọn ìpín wọ́pọ̀ ní Pàṣípààrọ̀ Kòríà.",
+   "drivers": [
+    "Àwọn èrè ilé-iṣẹ́",
+    "Àwọn ìwọ̀n èrè lórí owó àti ìfowópamọ́",
+    "Ìròyìn ọrọ̀ ajé àti òṣèlú"
+   ]
+  },
+  "euro-stoxx-50": {
+   "about": "Euro Stoxx 50 ń tọ́pasẹ̀ àwọn ilé-iṣẹ́ ńlá 50 ní agbègbè yúrò.",
+   "drivers": [
+    "Àwọn èrè ilé-iṣẹ́",
+    "Àwọn ìwọ̀n èrè lórí owó àti ìfowópamọ́",
+    "Ìròyìn ọrọ̀ ajé àti òṣèlú"
+   ]
+  }
+ }
+}
