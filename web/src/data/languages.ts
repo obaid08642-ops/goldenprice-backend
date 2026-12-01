@@ -1,1 +1,43 @@
-Ly8gVUkgbGFuZ3VhZ2VzIChlYWNoIGhhcyBhIHRyYW5zbGF0ZWQgZGljdGlvbmFyeSBpbiBpMThuL2xhbmcvPGNvZGU+Lmpzb24pLiBSVEw6IGFyLCBmYSwgdXIsIGhlLgpleHBvcnQgY29uc3QgTEFOR1MgPSBbCiAgeyBjb2RlOiAiZW4iLCBuYXRpdmU6ICJFbmdsaXNoIiwgZGlyOiAibHRyIiwgYmNwOiAiZW4iIH0sIHsgY29kZTogImFyIiwgbmF0aXZlOiAi2KfZhNi52LHYqNmK2KkiLCBkaXI6ICJydGwiLCBiY3A6ICJhciIgfSwKICB7IGNvZGU6ICJlcyIsIG5hdGl2ZTogIkVzcGHDsW9sIiwgZGlyOiAibHRyIiwgYmNwOiAiZXMiIH0sIHsgY29kZTogImZyIiwgbmF0aXZlOiAiRnJhbsOnYWlzIiwgZGlyOiAibHRyIiwgYmNwOiAiZnIiIH0sCiAgeyBjb2RlOiAiZGUiLCBuYXRpdmU6ICJEZXV0c2NoIiwgZGlyOiAibHRyIiwgYmNwOiAiZGUiIH0sIHsgY29kZTogInB0IiwgbmF0aXZlOiAiUG9ydHVndcOqcyIsIGRpcjogImx0ciIsIGJjcDogInB0IiB9LAogIHsgY29kZTogInJ1IiwgbmF0aXZlOiAi0KDRg9GB0YHQutC40LkiLCBkaXI6ICJsdHIiLCBiY3A6ICJydSIgfSwgeyBjb2RlOiAidHIiLCBuYXRpdmU6ICJUw7xya8OnZSIsIGRpcjogImx0ciIsIGJjcDogInRyIiB9LAogIHsgY29kZTogImlkIiwgbmF0aXZlOiAiQmFoYXNhIEluZG9uZXNpYSIsIGRpcjogImx0ciIsIGJjcDogImlkIiB9LCB7IGNvZGU6ICJoaSIsIG5hdGl2ZTogIuCkueCkv+CkqOCljeCkpuClgCIsIGRpcjogImx0ciIsIGJjcDogImhpIiB9LAogIHsgY29kZTogInpoIiwgbmF0aXZlOiAi566A5L2T5Lit5paHIiwgZGlyOiAibHRyIiwgYmNwOiAiemgtQ04iIH0sIHsgY29kZTogInpoLXR3IiwgbmF0aXZlOiAi57mB6auU5Lit5paHIiwgZGlyOiAibHRyIiwgYmNwOiAiemgtVFciIH0sCiAgeyBjb2RlOiAiamEiLCBuYXRpdmU6ICLml6XmnKzoqp4iLCBkaXI6ICJsdHIiLCBiY3A6ICJqYSIgfSwgeyBjb2RlOiAia28iLCBuYXRpdmU6ICLtlZzqta3slrQiLCBkaXI6ICJsdHIiLCBiY3A6ICJrbyIgfSwKICB7IGNvZGU6ICJ2aSIsIG5hdGl2ZTogIlRp4bq/bmcgVmnhu4d0IiwgZGlyOiAibHRyIiwgYmNwOiAidmkiIH0sIHsgY29kZTogInRoIiwgbmF0aXZlOiAi4LmE4LiX4LiiIiwgZGlyOiAibHRyIiwgYmNwOiAidGgiIH0sCiAgeyBjb2RlOiAiaXQiLCBuYXRpdmU6ICJJdGFsaWFubyIsIGRpcjogImx0ciIsIGJjcDogIml0IiB9LCB7IGNvZGU6ICJubCIsIG5hdGl2ZTogIk5lZGVybGFuZHMiLCBkaXI6ICJsdHIiLCBiY3A6ICJubCIgfSwKICB7IGNvZGU6ICJwbCIsIG5hdGl2ZTogIlBvbHNraSIsIGRpcjogImx0ciIsIGJjcDogInBsIiB9LCB7IGNvZGU6ICJybyIsIG5hdGl2ZTogIlJvbcOibsSDIiwgZGlyOiAibHRyIiwgYmNwOiAicm8iIH0sCiAgeyBjb2RlOiAiZWwiLCBuYXRpdmU6ICLOlc67zrvOt869zrnOus6sIiwgZGlyOiAibHRyIiwgYmNwOiAiZWwiIH0sIHsgY29kZTogImNzIiwgbmF0aXZlOiAixIxlxaF0aW5hIiwgZGlyOiAibHRyIiwgYmNwOiAiY3MiIH0sCiAgeyBjb2RlOiAiaHUiLCBuYXRpdmU6ICJNYWd5YXIiLCBkaXI6ICJsdHIiLCBiY3A6ICJodSIgfSwgeyBjb2RlOiAic3YiLCBuYXRpdmU6ICJTdmVuc2thIiwgZGlyOiAibHRyIiwgYmNwOiAic3YiIH0sCiAgeyBjb2RlOiAidWsiLCBuYXRpdmU6ICLQo9C60YDQsNGX0L3RgdGM0LrQsCIsIGRpcjogImx0ciIsIGJjcDogInVrIiB9LCB7IGNvZGU6ICJibiIsIG5hdGl2ZTogIuCmrOCmvuCmguCmsuCmviIsIGRpcjogImx0ciIsIGJjcDogImJuIiB9LAogIHsgY29kZTogInVyIiwgbmF0aXZlOiAi2KfYsdiv2YgiLCBkaXI6ICJydGwiLCBiY3A6ICJ1ciIgfSwgeyBjb2RlOiAiZmEiLCBuYXRpdmU6ICLZgdin2LHYs9uMIiwgZGlyOiAicnRsIiwgYmNwOiAiZmEiIH0sCiAgeyBjb2RlOiAibXMiLCBuYXRpdmU6ICJCYWhhc2EgTWVsYXl1IiwgZGlyOiAibHRyIiwgYmNwOiAibXMiIH0sIHsgY29kZTogInN3IiwgbmF0aXZlOiAiS2lzd2FoaWxpIiwgZGlyOiAibHRyIiwgYmNwOiAic3ciIH0sCiAgeyBjb2RlOiAiaGUiLCBuYXRpdmU6ICLXoteR16jXmdeqIiwgZGlyOiAicnRsIiwgYmNwOiAiaGUiIH0sCiAgeyBjb2RlOiAic3IiLCBuYXRpdmU6ICJTcnBza2kiLCBkaXI6ICJsdHIiLCBiY3A6ICJzci1MYXRuIiB9LAogIHsgY29kZTogImJnIiwgbmF0aXZlOiAi0JHRitC70LPQsNGA0YHQutC4IiwgZGlyOiAibHRyIiwgYmNwOiAiYmciIH0sCiAgeyBjb2RlOiAiaHIiLCBuYXRpdmU6ICJIcnZhdHNraSIsIGRpcjogImx0ciIsIGJjcDogImhyIiB9LAogIHsgY29kZTogInNrIiwgbmF0aXZlOiAiU2xvdmVuxI1pbmEiLCBkaXI6ICJsdHIiLCBiY3A6ICJzayIgfSwKICB7IGNvZGU6ICJkYSIsIG5hdGl2ZTogIkRhbnNrIiwgZGlyOiAibHRyIiwgYmNwOiAiZGEiIH0sCiAgeyBjb2RlOiAibm8iLCBuYXRpdmU6ICJOb3JzayIsIGRpcjogImx0ciIsIGJjcDogIm5iIiB9LAogIHsgY29kZTogImZpIiwgbmF0aXZlOiAiU3VvbWkiLCBkaXI6ICJsdHIiLCBiY3A6ICJmaSIgfSwKICB7IGNvZGU6ICJheiIsIG5hdGl2ZTogIkF6yZlyYmF5Y2FuY2EiLCBkaXI6ICJsdHIiLCBiY3A6ICJheiIgfSwKICB7IGNvZGU6ICJrYSIsIG5hdGl2ZTogIuGDpeGDkOGDoOGDl+GDo+GDmuGDmCIsIGRpcjogImx0ciIsIGJjcDogImthIiB9LAogIHsgY29kZTogImh5IiwgbmF0aXZlOiAi1YDVodW11aXWgNWl1bYiLCBkaXI6ICJsdHIiLCBiY3A6ICJoeSIgfSwKICB7IGNvZGU6ICJ1eiIsIG5hdGl2ZTogIk/Ku3piZWtjaGEiLCBkaXI6ICJsdHIiLCBiY3A6ICJ1eiIgfSwKICB7IGNvZGU6ICJuZSIsIG5hdGl2ZTogIuCkqOClh+CkquCkvuCksuClgCIsIGRpcjogImx0ciIsIGJjcDogIm5lIiB9LAogIHsgY29kZTogInNpIiwgbmF0aXZlOiAi4LeD4LeS4LaC4LeE4La9IiwgZGlyOiAibHRyIiwgYmNwOiAic2kiIH0sCiAgeyBjb2RlOiAiZmlsIiwgbmF0aXZlOiAiRmlsaXBpbm8iLCBkaXI6ICJsdHIiLCBiY3A6ICJmaWwiIH0sCiAgeyBjb2RlOiAicHMiLCBuYXRpdmU6ICLZvtqa2KrZiCIsIGRpcjogInJ0bCIsIGJjcDogInBzIiB9LAogIHsgY29kZTogImFtIiwgbmF0aXZlOiAi4Yqg4Yib4Yit4YqbIiwgZGlyOiAibHRyIiwgYmNwOiAiYW0iIH0sCiAgeyBjb2RlOiAibXkiLCBuYXRpdmU6ICLhgJnhgLzhgJThgLrhgJnhgKwiLCBkaXI6ICJsdHIiLCBiY3A6ICJteSIgfSwKICB7IGNvZGU6ICJtbCIsIG5hdGl2ZTogIuC0ruC0suC0r+C0vuC0s+C0giIsIGRpcjogImx0ciIsIGJjcDogIm1sIiB9LAogIHsgY29kZTogImttIiwgbmF0aXZlOiAi4Z6B4Z+S4Z6Y4Z+C4Z6aIiwgZGlyOiAibHRyIiwgYmNwOiAia20iIH0sCiAgeyBjb2RlOiAidGEiLCBuYXRpdmU6ICLgrqTgrq7grr/grrTgr40iLCBkaXI6ICJsdHIiLCBiY3A6ICJ0YSIgfSwKXSBhcyBjb25zdDsKZXhwb3J0IHR5cGUgTGFuZyA9ICh0eXBlb2YgTEFOR1MpW251bWJlcl1bImNvZGUiXTsKZXhwb3J0IGNvbnN0IExBTkdfQ09ERVMgPSBMQU5HUy5tYXAoKGwpID0+IGwuY29kZSkgYXMgTGFuZ1tdOwpleHBvcnQgY29uc3QgZGlyT2YgPSAobDogTGFuZykgPT4gTEFOR1MuZmluZCgoeCkgPT4geC5jb2RlID09PSBsKSEuZGlyOwpleHBvcnQgY29uc3QgYmNwT2YgPSAobDogTGFuZykgPT4gTEFOR1MuZmluZCgoeCkgPT4geC5jb2RlID09PSBsKSEuYmNwOwo=
+// UI languages (each has a translated dictionary in i18n/lang/<code>.json). RTL: ar, fa, ur, he.
+export const LANGS = [
+  { code: "en", native: "English", dir: "ltr", bcp: "en" }, { code: "ar", native: "العربية", dir: "rtl", bcp: "ar" },
+  { code: "es", native: "Español", dir: "ltr", bcp: "es" }, { code: "fr", native: "Français", dir: "ltr", bcp: "fr" },
+  { code: "de", native: "Deutsch", dir: "ltr", bcp: "de" }, { code: "pt", native: "Português", dir: "ltr", bcp: "pt" },
+  { code: "ru", native: "Русский", dir: "ltr", bcp: "ru" }, { code: "tr", native: "Türkçe", dir: "ltr", bcp: "tr" },
+  { code: "id", native: "Bahasa Indonesia", dir: "ltr", bcp: "id" }, { code: "hi", native: "हिन्दी", dir: "ltr", bcp: "hi" },
+  { code: "zh", native: "简体中文", dir: "ltr", bcp: "zh-CN" }, { code: "zh-tw", native: "繁體中文", dir: "ltr", bcp: "zh-TW" },
+  { code: "ja", native: "日本語", dir: "ltr", bcp: "ja" }, { code: "ko", native: "한국어", dir: "ltr", bcp: "ko" },
+  { code: "vi", native: "Tiếng Việt", dir: "ltr", bcp: "vi" }, { code: "th", native: "ไทย", dir: "ltr", bcp: "th" },
+  { code: "it", native: "Italiano", dir: "ltr", bcp: "it" }, { code: "nl", native: "Nederlands", dir: "ltr", bcp: "nl" },
+  { code: "pl", native: "Polski", dir: "ltr", bcp: "pl" }, { code: "ro", native: "Română", dir: "ltr", bcp: "ro" },
+  { code: "el", native: "Ελληνικά", dir: "ltr", bcp: "el" }, { code: "cs", native: "Čeština", dir: "ltr", bcp: "cs" },
+  { code: "hu", native: "Magyar", dir: "ltr", bcp: "hu" }, { code: "sv", native: "Svenska", dir: "ltr", bcp: "sv" },
+  { code: "uk", native: "Українська", dir: "ltr", bcp: "uk" }, { code: "bn", native: "বাংলা", dir: "ltr", bcp: "bn" },
+  { code: "ur", native: "اردو", dir: "rtl", bcp: "ur" }, { code: "fa", native: "فارسی", dir: "rtl", bcp: "fa" },
+  { code: "ms", native: "Bahasa Melayu", dir: "ltr", bcp: "ms" }, { code: "sw", native: "Kiswahili", dir: "ltr", bcp: "sw" },
+  { code: "he", native: "עברית", dir: "rtl", bcp: "he" },
+  { code: "sr", native: "Srpski", dir: "ltr", bcp: "sr-Latn" },
+  { code: "bg", native: "Български", dir: "ltr", bcp: "bg" },
+  { code: "hr", native: "Hrvatski", dir: "ltr", bcp: "hr" },
+  { code: "sk", native: "Slovenčina", dir: "ltr", bcp: "sk" },
+  { code: "da", native: "Dansk", dir: "ltr", bcp: "da" },
+  { code: "no", native: "Norsk", dir: "ltr", bcp: "nb" },
+  { code: "fi", native: "Suomi", dir: "ltr", bcp: "fi" },
+  { code: "az", native: "Azərbaycanca", dir: "ltr", bcp: "az" },
+  { code: "ka", native: "ქართული", dir: "ltr", bcp: "ka" },
+  { code: "hy", native: "Հայերեն", dir: "ltr", bcp: "hy" },
+  { code: "uz", native: "Oʻzbekcha", dir: "ltr", bcp: "uz" },
+  { code: "ne", native: "नेपाली", dir: "ltr", bcp: "ne" },
+  { code: "si", native: "සිංහල", dir: "ltr", bcp: "si" },
+  { code: "fil", native: "Filipino", dir: "ltr", bcp: "fil" },
+  { code: "ps", native: "پښتو", dir: "rtl", bcp: "ps" },
+  { code: "am", native: "አማርኛ", dir: "ltr", bcp: "am" },
+  { code: "my", native: "မြန်မာ", dir: "ltr", bcp: "my" },
+  { code: "ml", native: "മലയാളം", dir: "ltr", bcp: "ml" },
+  { code: "km", native: "ខ្មែរ", dir: "ltr", bcp: "km" },
+  { code: "ta", native: "தமிழ்", dir: "ltr", bcp: "ta" },
+] as const;
+export type Lang = (typeof LANGS)[number]["code"];
+export const LANG_CODES = LANGS.map((l) => l.code) as Lang[];
+export const dirOf = (l: Lang) => LANGS.find((x) => x.code === l)!.dir;
+export const bcpOf = (l: Lang) => LANGS.find((x) => x.code === l)!.bcp;
