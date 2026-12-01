@@ -8,7 +8,7 @@
   "u_ounce": "wakia",
   "u_kilo": "kilo",
   "u_tola": "tola",
-  "u_ton": "tani ya metric",
+  "u_ton": "tani ya metriki",
   "u_barrel": "pipa",
   "u_mmbtu": "MMBtu",
   "u_gallon": "galoni",
@@ -82,7 +82,7 @@
   "bars_title": "Baa na sarafu za {a}: bei ya kununua na kuuza kwa {cur}",
   "bar_size": "Ukubwa",
   "bar_buy": "Nunua kwa muuzaji",
-  "bar_sell": "Uza tena",
+  "bar_sell": "Uza kwa muuzaji",
   "bar_prem": "Ziada juu ya bei ya soko",
   "bars_note": "Bei za kawaida za wauzaji zinatokana na bei ya dunia pamoja na ziada ya kawaida. Bei halisi hutofautiana kati ya duka na siku.",
   "used_title": "{a} zilizotumika na chakavu: bei ya kununuliwa tena kwa gramu kwa {cur}",
@@ -95,7 +95,7 @@
   "conv_title": "Kibadilishaji cha sarafu",
   "conv_amount": "Kiasi",
   "conv_from": "Kutoka",
-  "conv_to": "Kwenda",
+  "conv_to": "Kwa",
   "conv_result": "{amount} {from} = {value} {to}",
   "calc_page_title": "Kikokotoo cha dhahabu na kikokotoo cha zaka nchini {country}",
   "calc_page_desc": "Kokotoa thamani ya dhahabu yako kwa uzito na karati kwa {cur}, na angalia zaka ya dhahabu na fedha kwa kutumia bei za leo.",
@@ -193,7 +193,7 @@
   "units_title": "Kibadilishaji cha vipimo",
   "units_value": "Thamani",
   "units_from": "Kutoka",
-  "units_to": "Kwenda",
+  "units_to": "Kwa",
   "calc_tools_desc": "Vikokotoo vya thamani ya dhahabu, zaka, faida na vipimo.",
   "nav_costs": "Gharama",
   "costs_title": "Gharama za maisha nchini {country}: bei za mafuta, umeme na Big Mac",
@@ -211,7 +211,7 @@
   "costs_asof": "Data ya tarehe {date}",
   "costs_source": "Chanzo: {src}",
   "costs_note": "Takwimu hizi hubadilika polepole, husasishwa kila baada ya miezi michache, na huonyeshwa pale tu chanzo kilichochapishwa kipo.",
-  "u_sheet": "karatasi",
+  "u_sheet": "paneli",
   "u_m3": "mita ya ujazo",
   "nav_coins": "Sarafu na vipimo",
   "coins_title": "Sarafu na vipimo vya dhahabu nchini {country}: thamani ya kiasi cha dhahabu",
@@ -220,7 +220,7 @@
   "coin_fine": "Usafi",
   "coin_pure": "Dhahabu safi",
   "coin_value": "Thamani ya dhahabu",
-  "coins_note": "Kiasi cha dhahabu pekee, kwa bei ya papo hapo ya soko. Bei za wauzaji huongeza malipo ya ziada, ada za utengenezaji na kodi, hivyo ni za juu zaidi."
+  "coins_note": "Kiasi cha dhahabu pekee, kwa bei ya papo hapo ya soko. Bei za wauzaji huongeza ziada, gharama za utengenezaji na kodi, hivyo ni za juu zaidi."
  },
  "assets": {
   "gold": "Dhahabu",
@@ -283,13 +283,13 @@
   "kospi": "KOSPI",
   "euro-stoxx-50": "Euro Stoxx 50",
   "soybean-oil": "Mafuta ya soya",
-  "soybean-meal": "Unga wa soya",
+  "soybean-meal": "Mashudu ya soya",
   "oats": "Shayiri",
   "orange-juice": "Juisi ya machungwa",
   "live-cattle": "Ng'ombe hai",
   "feeder-cattle": "Ng'ombe wa kunenepesha",
-  "lean-hogs": "Nguruwe hai",
-  "milk": "Maziwa (Class III)",
+  "lean-hogs": "Nguruwe konda",
+  "milk": "Maziwa (Daraja la III)",
   "lumber": "Mbao",
   "coal": "Makaa ya mawe (Newcastle)",
   "tea": "Chai",
@@ -360,7 +360,7 @@
   "developers": [
    "API yetu ya bei ni bure kwa miradi midogo. Unda funguo hapa chini na uituma kwenye kichwa cha x-api-key.",
    "Viungo: /v1/overview kwa bei na utendaji wote, /v1/chart/SYMBOL?days=365 kwa historia, /v1/rates kwa viwango vya ubadilishaji.",
-   "Funguo za bure zinaruhusu maombi 1,000 kwa siku. Majibu huhifadhiwa kwa dakika moja, tafadhali usiite kwa kasi zaidi ya hiyo.",
+   "Funguo za bure zinaruhusu maombi 1,000 kwa siku. Majibu huhifadhiwa kwa dakika moja, tafadhali usitume maombi kwa kasi zaidi ya hiyo.",
    "Tafadhali taja tovuti yetu unapoonyesha bei zetu."
   ]
  },
@@ -483,14 +483,14 @@
    ]
   },
   "tin": {
-   "about": "Bati ni madini adimu yanayotumika zaidi kama solder katika vifaa vya elektroniki. Bei yake hutajwa kwa tani ya metriki.",
+   "about": "Bati ni madini adimu yanayotumika zaidi kama solda katika vifaa vya elektroniki. Bei yake hutajwa kwa tani ya metriki.",
    "drivers": [
     "Mahitaji ya vifaa vya elektroniki na chip",
     "Ugavi wa migodi kutoka Indonesia, Myanmar na Peru",
     "Hifadhi na kanuni za biashara"
    ],
    "uses": [
-    "Solder ya vifaa vya elektroniki",
+    "Solda ya vifaa vya elektroniki",
     "Makopo ya chakula",
     "Kemikali"
    ]
@@ -569,7 +569,7 @@
    ]
   },
   "lumber": {
-   "about": "Mkataba wa baadaye wa mbao hufuatilia bei ya mbao laini zinazotumika kujenga nyumba, unaonukuliwa kwa board feet 1,000.",
+   "about": "Mkataba wa baadaye wa mbao hufuatilia bei ya mbao laini zinazotumika kujenga nyumba, unaonukuliwa kwa futi 1,000 za bodi.",
    "drivers": [
     "Idadi ya nyumba mpya zinazojengwa na viwango vya mikopo ya nyumba",
     "Uzalishaji wa viwanda vya mbao na moto wa misitu",
@@ -609,7 +609,7 @@
    "drivers": [
     "Hali ya hewa na mahitaji ya kupasha joto",
     "Viwango vya hifadhi na uzalishaji",
-    "Usafirishaji wa gesi asilia iliyogandishwa (LNG)"
+    "Usafirishaji wa gesi asilia iliyoyeyushwa (LNG)"
    ],
    "uses": [
     "Uzalishaji wa umeme",
@@ -621,7 +621,7 @@
    "about": "Mkataba wa baadaye wa petroli hufuatilia bei ya jumla ya petroli kwa dola za Marekani kwa galoni.",
    "drivers": [
     "Bei ya mafuta ghafi",
-    "Uzalishaji wa viwanda vya kusafisha na msimu wa kuendesha",
+    "Uzalishaji wa viwanda vya kusafisha na msimu wa kusafiri wa kiangazi",
     "Hifadhi na kanuni"
    ],
    "uses": [
@@ -666,7 +666,7 @@
    ]
   },
   "soybeans": {
-   "about": "Soya huchakatwa kuwa mafuta na unga wa mabaki. Bei yake hutajwa kwa bushel kwenye soko la Chicago.",
+   "about": "Soya huchakatwa kuwa mafuta na mashudu. Bei yake hutajwa kwa bushel kwenye soko la Chicago.",
    "drivers": [
     "Mavuno ya Marekani, Brazil na Argentina",
     "Mahitaji ya uagizaji wa China",
@@ -679,7 +679,7 @@
    ]
   },
   "rice": {
-   "about": "Mchele wa kwenye ganda ni chakula kikuu kwa mabilioni ya watu. Bei yake hutajwa kwa hundredweight kwenye soko la Chicago.",
+   "about": "Mpunga ni chakula kikuu kwa mabilioni ya watu. Bei yake hutajwa kwa hundredweight kwenye soko la Chicago.",
    "drivers": [
     "Hali ya masika na mavuno barani Asia",
     "Kanuni za usafirishaji za India, Thailand na Vietnam",
