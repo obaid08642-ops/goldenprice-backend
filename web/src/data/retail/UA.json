@@ -10,15 +10,15 @@
     "barBuybackDiscountPct": null,
     "usedGoldDiscountPct": null,
     "barPremiumPct": {
-      "1g": 38.7,
-      "2g": 36.7,
-      "2.5g": 35.7,
-      "5g": 24,
-      "10g": 21.6,
-      "20g": 17.3,
-      "31.1g": 16.1,
-      "50g": 15.3,
-      "100g": 14.2
+      "1g": 40.5,
+      "2g": 38.4,
+      "2.5g": 37.4,
+      "5g": 30.5,
+      "10g": 27.9,
+      "20g": 19.6,
+      "31.1g": 17.2,
+      "50g": 16.6,
+      "100g": 15.7
     }
   },
   "silver": {
@@ -32,18 +32,18 @@
   },
   "sources": [
     {
+      "name": "PrivatBank bank gold bars",
+      "url": "https://privatbank.ua/banking-metals",
+      "what": "Gold bar ask per gram by size vs live spot, read automatically 2026-12-01",
+      "quote": "PrivatBank bank gold bars price table rows (grams, prices): 1 g 6375 / 7335; 2 g 5870 / 7225; 2.5 g 5850 / 7175"
+    },
+    {
       "name": "Verkhovna Rada (zakon.rada.gov.ua) - Tax Code of Ukraine, arts. 193/197",
       "url": "https://zakon.rada.gov.ua/laws/show/2755-17",
       "what": "Read 2026-11-28: art. 193.1 sets the main VAT rate at 20 percent; art. 197.26 exempts supplies and imports of investment gold as defined in art. 14.1.279 (995+ bars/plates, qualifying coins)",
       "quote": "193.1. Ставки податку встановлюються від бази оподаткування в таких розмірах: а) 20 відсотків; 197.26. Звільняються від оподаткування операції платників податку, які здійснюють: а) постачання на митній території України та/або ввезення на митну територію України інвестиційного золота"
-    },
-    {
-      "name": "PrivatBank bank gold bars",
-      "url": "https://privatbank.ua/banking-metals",
-      "what": "Gold bar ask per gram by size vs live spot, read automatically 2026-11-27",
-      "quote": "PrivatBank bank gold bars table: 1 g buy 6 420.00 / sell 7 380.00 UAH per gram; 100 g buy 5 465.00 / sell 6 080.00"
     }
   ],
   "notes": "VAT main rate 20% (Tax Code art. 193.1); jewellery is in no reduced-rate or exemption list. Investment gold (995+ bars/plates, qualifying coins, art. 14.1.279) is VAT-exempt under art. 197.26; the exemption is gold-only, so silver bullion carries 20%. Supplies of precious metals to the NBU are also exempt (art. 197.19). Bar premiums are PrivatBank asks vs spot (dealer list, read 27 Nov 2026).",
-  "verifiedAt": "2026-11-28"
+  "verifiedAt": "2026-12-01"
 }
