@@ -13,12 +13,18 @@ for (const [label, needle] of [
   ["og:image", 'property="og:image"'], ["twitter card", 'name="twitter:card"'],
   ["JSON-LD hook", "application/ld+json"], ["html lang", "lang={bcpOf(lang)}"],
   ["html dir", "dir={dirOf(lang)}"],
-  ["google verification placeholder", "google-site-verification"],
-  ["bing verification placeholder", "msvalidate.01"],
-  ["yandex verification placeholder", "yandex-verification"],
-  ["baidu verification placeholder", "baidu-site-verification"],
-  ["naver verification placeholder", "naver-site-verification"],
+  ["google verification meta", "google-site-verification"],
+  ["bing verification meta", "msvalidate.01"],
+  ["yandex verification meta", "yandex-verification"],
 ]) if (!base.includes(needle)) fail(`Base.astro missing ${label}`);
+// Baidu/Naver metas are added only if the owner registers with those consoles
+// (deliberate decision when the real Google/Bing/Yandex codes shipped in #265).
+// They are not required — but if one is ever added, it must carry a real code,
+// never a placeholder value.
+for (const name of ["baidu-site-verification", "naver-site-verification"]) {
+  const m = base.match(new RegExp(`name="${name}" content="([^"]*)"`));
+  if (m && (!m[1] || /placeholder/i.test(m[1]))) fail(`Base.astro ${name} meta carries a placeholder value`);
+}
 
 const asset = read("src/components/AssetPage.astro");
 for (const [label, needle] of [
