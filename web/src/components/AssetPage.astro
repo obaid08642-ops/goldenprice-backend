@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import AdSlot from "./AdSlot.astro";
 import "../i18n/load";
-import { ASSETS, CORE, hasFx, type Asset } from "../data/assets";
+import { ASSETS, CORE, KINDS, hasFx, type Asset } from "../data/assets";
 import { COUNTRIES, langsFor, type Country } from "../data/countries";
 import { LANG_CODES, type Lang } from "../data/languages";
 import { retailFor } from "../data/retail";
@@ -76,24 +76,39 @@ if (it0?.price != null) jsonld.push({ "@context": "https://schema.org", "@type":
 const buildDate = new Date().toISOString().slice(0, 10);
 
 const isHome = view === "asset" && !!asset && asset.slug === "gold" && !tail;
-const homeCatsHtml = isHome ? renderHomeCats(c) : "";
+// The home tools band sits between the metals sections and Energy (owner
+// requirement), so the category stack renders in two parts around it.
+const METAL_KINDS = ["precious", "industrial"];
+const homeCatsTop = isHome ? renderHomeCats(c, METAL_KINDS) : "";
+const homeCatsRest = isHome ? renderHomeCats(c, KINDS.filter((k) => !METAL_KINDS.includes(k))) : "";
 // Spot weights table (precious only; renderWeights returns "" for every
 // other kind and when the snapshot has no price for the asset).
 const weightsHtml = view === "asset" ? renderWeights(c) : "";
-// Home tools strip: entry points into the converter and the calculators from
-// the home body (they were only reachable from the header nav). Each card is
-// gated by pageExists so a country/language only links to pages it has.
-const homeTools: { href: string; label: string }[] = [];
+// Home tools band: entry points into the converter and the calculators from
+// the home body (they were only reachable from the header nav), rendered as
+// icon tiles. Each tile is gated by pageExists so a country/language only
+// links to pages it has. Icons are inline stroke SVGs in the feather/lucide
+// style (24 viewBox, currentColor) — the asset sprite system has no tool
+// glyphs, and emoji are not used anywhere in the UI.
+const svgWrap = (inner: string) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+const TOOL_ICONS: Record<string, string> = {
+  conv: svgWrap(`<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>`),
+  gold: svgWrap(`<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/>`),
+  zakat: svgWrap(`<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`),
+  units: svgWrap(`<path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/>`),
+  compare: svgWrap(`<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>`),
+};
+const homeTools: { href: string; label: string; icon: string }[] = [];
 if (isHome) {
   const calcUrl = url(lang, country.code, "calculators");
-  const candidates: [string, string, string][] = [
-    ["rates", url(lang, country.code, "rates"), t(lang, "conv_title")],
-    ["calculators", `${calcUrl}#gold-calc`, t(lang, "calc_title")],
-    ["calculators", `${calcUrl}#zakat`, t(lang, "zakat_title")],
-    ["calculators", `${calcUrl}#units`, t(lang, "units_title")],
-    ["compare", url(lang, country.code, "compare"), t(lang, "cmp_title")],
+  const candidates: [string, string, string, string][] = [
+    ["rates", url(lang, country.code, "rates"), t(lang, "conv_title"), TOOL_ICONS.conv],
+    ["calculators", `${calcUrl}#gold-calc`, t(lang, "calc_title"), TOOL_ICONS.gold],
+    ["calculators", `${calcUrl}#zakat`, t(lang, "zakat_title"), TOOL_ICONS.zakat],
+    ["calculators", `${calcUrl}#units`, t(lang, "units_title"), TOOL_ICONS.units],
+    ["compare", url(lang, country.code, "compare"), t(lang, "cmp_title"), TOOL_ICONS.compare],
   ];
-  for (const [slug, href, label] of candidates) if (pageExists(lang, country, slug, pricedCoreSlugs)) homeTools.push({ href, label });
+  for (const [slug, href, label, icon] of candidates) if (pageExists(lang, country, slug, pricedCoreSlugs)) homeTools.push({ href, label, icon });
 }
 const sameKind = (view !== "asset" ? CORE : ASSETS.filter((x) => x.kind === a.kind)).filter((x) => hasPrice(data, x)).slice(0, 14);
 const kw = keywordsFor(lang, country.code);
@@ -157,11 +172,13 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
       </div>
     )}
 
-    {isHome && <div class="stack" id="cats" set:html={homeCatsHtml} />}
+    {isHome && <div class="stack" id="cats" set:html={homeCatsTop} />}
 
     {isHome && homeTools.length > 0 && (
-      <section class="card" id="tools"><div class="tiles">{homeTools.map((x) => <a class="tile" href={x.href}>{x.label}</a>)}</div></section>
+      <section class="card" id="tools"><div class="ttools">{homeTools.map((x) => <a class="tile ttile" href={x.href}><span class="tic"><Fragment set:html={x.icon} /></span><span class="tlab">{x.label}</span></a>)}</div></section>
     )}
+
+    {isHome && <div class="stack" set:html={homeCatsRest} />}
 
     {view === "asset" && faq.length > 0 && (
       <section class="card ans"><p>{t(lang, "a1", { a: aName, country: cn, p: priceNow, cur: country.cur, u: uName })}</p><div class="k small">{t(lang, "updated", { t: buildDate })}{it0?.src ? ` · ${it0.src}` : ""}</div></section>
@@ -189,7 +206,7 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
     {view === "asset" && <AdSlot name="afterData" />}
 
     {view === "asset" && !isHome && (
-      <section class="card" id="hist" hidden><h2>{t(lang, "hist_title")}</h2><div class="tbl"><table><thead><tr><th>{t(lang, "hist_date")}</th><th>{t(lang, "hist_close")}</th><th>{t(lang, "hist_change")}</th></tr></thead><tbody id="hist-body"></tbody></table></div></section>
+      <section class="card" id="hist" hidden><h2>{t(lang, "hist_title")}</h2><div class="tbl"><table><thead><tr><th>{t(lang, "hist_date")}</th><th>{t(lang, "hist_close")}</th><th>{t(lang, "hist_change")}</th></tr></thead><tbody id="hist-body"></tbody></table></div><button class="btn ghost hist-more" id="hist-more" type="button" hidden aria-expanded="false" data-more={t(lang, "cat_more")} data-less={t(lang, "cat_less")}>{t(lang, "cat_more")}</button></section>
     )}
 
     {view === "asset" && (

@@ -334,6 +334,8 @@
   "dv_plan_label": "Abonnement",
   "dv_plans": "Abonnementer",
   "dv_plans_note": "Priserne er USD pr. måned og kan ændre sig. Gratis nøgler kræver godkendelse; betalte nøgler aktiveres automatisk, når betalingen er bekræftet. Enterprise eller højere grænser:",
+  "dv_app_note": "Betalte abonnementer sælges ikke i appen. For at abonnere eller forny skal du åbne udviklersiden på vores website — dit abonnement og din API-nøgle er præcis de samme der.",
+  "dv_app_btn": "Åbn websitet",
   "dv_price": "Pris",
   "dv_purpose": "Hvad vil du bygge? (valgfrit)",
   "dv_quick": "Hurtig start",
@@ -493,9 +495,11 @@
    "Vi tilbyder også beregnere for guldværdi, zakat, gevinst og enheder, en valutaomregner og prisalarmer."
   ],
   "privacy": [
-   "Vi beder ikke om konti eller personlige data. Vi gemmer kun dit valg af sprog, land og tema i din browser.",
+   "Radar Price leveres af Radar Price. Webstedet har ingen konti eller logins. Hvis du bruger kontaktformularen, indstiller en prisalarm eller anmoder om en API-nøgle, gemmer vi kun de oplysninger, du giver os (såsom din e-mailadresse), for at drive den pågældende funktion. Dit valg af sprog, land og tema gemmes i din browser.",
    "Annoncer, når de er aktiveret, leveres af Google AdSense, som kan bruge cookies til at vise relevante annoncer. Du kan styre dette i dine Google-annonceindstillinger.",
-   "Vi tæller besøg med vores egen tæller. Ved hvert sidevisning gemmer vi kun sidens sti, navnet på det websted, du kom fra, landet, enhedstypen og sproget. Vi gemmer aldrig IP-adresser, cookies eller noget, der identificerer dig, og statistikken bruges kun samlet til at forbedre webstedet."
+   "Vi tæller besøg med vores egen tæller. Ved hvert sidevisning gemmer vi kun sidens sti, navnet på det websted, du kom fra, landet, enhedstypen og sproget. Denne tæller gemmer aldrig IP-adresser, cookies eller noget, der identificerer dig, og statistikken bruges kun samlet til at forbedre webstedet.",
+   "Vi bruger Google Analytics til samlet at forstå, hvordan besøgende bruger webstedet. Google Analytics indsamler brugsdata såsom de besøgte sider, den omtrentlige placering samt enheds- og browsertype og sætter cookies til dette formål i henhold til Googles egen privatlivspolitik. I Det Europæiske Økonomiske Samarbejdsområde, Det Forenede Kongerige og Schweiz er lagring til analyse og annoncering deaktiveret som standard. Vi bruger aldrig disse data til at identificere enkelte besøgende, og du kan til enhver tid fravælge det med browsertilføjelsen til fravalg af Google Analytics.",
+   "Kontaktbeskeder registrerer også den netværksadresse, de blev sendt fra, så vi kan svare og forhindre misbrug. Du kan til enhver tid bede os om at slette dine data — se siden om sletning af data."
   ],
   "contact": [
    "Spørgsmål, rettelser eller henvendelser om samarbejde: brug kontaktadressen, der offentliggøres på denne side, når siden er live.",
@@ -505,7 +509,9 @@
    "Ved at bruge {site} accepterer du disse vilkår. Siden stilles til rådighed som generel information.",
    "Priser, grafer og skøn er vejledende, kan være forsinkede eller forkerte og må ikke bruges som eneste grundlag for en handel eller et køb.",
    "Du må ikke kopiere data i stort omfang eller videresælge dem. Til automatiseret adgang bruger du vores gratis API og angiver kilden til siden.",
-   "Vi kan til enhver tid ændre eller stoppe enhver del af tjenesten, og vi er ikke ansvarlige for tab som følge af brugen."
+   "Vi kan til enhver tid ændre eller stoppe enhver del af tjenesten, og vi er ikke ansvarlige for tab som følge af brugen.",
+   "Tjenesten leveres af Radar Price.",
+   "Hvis du køber et betalt API-abonnement og opsiger det, refunderer vi den ubrugte del af den aktuelle periode i forhold til de dage, der ikke er brugt; den dag, du opsiger, tæller som en brugt dag. Dette gælder ikke, hvis abonnementet blev tilbagekaldt på grund af brud på disse vilkår."
   ],
   "disclaimer": [
    "{site} er ikke en mægler, bank eller finansiel rådgiver og giver ingen investeringsrådgivning.",
@@ -515,7 +521,8 @@
   "cookies": [
    "Vi bruger kun den browserlagring, der er nødvendig for at huske dit sprog, land og tema.",
    "Annoncer, når de er aktiveret, leveres af Google AdSense, som kan sætte cookies for at vise relevante annoncer. Du kan styre dette i dine Google-annonceindstillinger.",
-   "Besøgende i regioner, der kræver samtykke, bliver spurgt, før annoncecookies tages i brug."
+   "Besøgende i regioner, der kræver samtykke, bliver spurgt, før annoncecookies tages i brug.",
+   "Analysecookies: Google Analytics sætter cookies (såsom _ga) for at tælle besøg og måle, hvordan webstedet bruges samlet. I Det Europæiske Økonomiske Samarbejdsområde, Det Forenede Kongerige og Schweiz forbliver disse cookies deaktiveret som standard."
   ],
   "developers": [
    "Vores pris-API er gratis til mindre projekter. Opret en nøgle nedenfor og send den i headeren x-api-key.",

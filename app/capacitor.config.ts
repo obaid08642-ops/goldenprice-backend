@@ -1,16 +1,24 @@
 import type { CapacitorConfig } from "@capacitor/cli";
 
-// Store apps are BUNDLED, not a remote WebView: the production web build is
-// copied into app/www (see the "app:prep" script in web/package.json) and the
-// app serves it locally, so it starts instantly, works offline as a shell and
-// passes store review as a real app. Prices stay live because the web layer
-// fetches them from the API at runtime (PUBLIC_API_URL), exactly like the site.
+// Architecture (owner decision, 2026-12-02): the store apps are a native shell
+// around the live website — the app must behave exactly like the website for
+// every country and every language, always current. A bundled build cannot do
+// that: the full site is ~19,947 files / ~1.3 GB against a 200 MB store limit.
+// So the shell loads https://radarprice.org (server.url below) and app/www
+// holds only the offline fallback page. Native value comes from the plugins
+// (push notifications, splash, status bar), not from copied pages.
+// App rules that follow from this (implemented in the web layer):
+// - No payments or paid subscriptions inside the app: the developers page in
+//   the app offers the free API plan and links out to the website for paid
+//   plans (store billing rules and fees do not apply to the website checkout).
+// - The AdSense loader and the GA4 config call are skipped under Capacitor.
 // Push notifications use the Capacitor plugin; the platform keys (FCM/APNs)
 // are owner-side credentials added at signing time, never in the repo.
 const config: CapacitorConfig = {
   appId: "com.radarprice.app",
   appName: "Radar Price",
   webDir: "www",
+  server: { url: "https://radarprice.org", cleartext: false },
   backgroundColor: "#12131c",
   plugins: {
     SplashScreen: { launchShowDuration: 400, backgroundColor: "#12131c", showSpinner: false },
