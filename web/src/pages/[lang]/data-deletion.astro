@@ -1,0 +1,44 @@
+---
+import Base from "../../layouts/Base.astro";
+import "../../i18n/load";
+import { COUNTRIES, langsFor } from "../../data/countries";
+import { SITE_NAME } from "../../lib/paths";
+import { DELETION } from "../../data/deletion";
+export function getStaticPaths() {
+  return (["en", "ar"] as const).map((lang) => ({ params: { lang }, props: { lang } }));
+}
+const { lang } = Astro.props as { lang: "en" | "ar" };
+const d = DELETION[lang];
+const alternates = [
+  { hreflang: "en", href: `/en/data-deletion/` },
+  { hreflang: "ar", href: `/ar/data-deletion/` },
+  { hreflang: "x-default", href: `/en/data-deletion/` },
+];
+const country = COUNTRIES.find((x) => langsFor(x)[0] === lang) ?? COUNTRIES.find((x) => langsFor(x).includes(lang)) ?? COUNTRIES.find((x) => x.code === "US")!;
+---
+<Base lang={lang} country={country} slug="" path={`/${lang}/data-deletion/`} alternates={alternates} title={`${d.title} – ${SITE_NAME}`} description={d.intro}>
+  <main class="m" id="page">
+    <section class="card prose">
+      <h1>{d.title}</h1>
+      <p>{d.intro}</p>
+      <h2>{d.holdH}</h2>
+      <ul>
+        {d.items.map((it) => (
+          <li><strong>{it.h}</strong> — {it.p}</li>
+        ))}
+      </ul>
+      <p>{d.stats}</p>
+      <h2>{d.howH}</h2>
+      <p>{d.how}</p>
+      <p><a href={`/${lang}/contact/`}>{d.contactLink}</a></p>
+      <h2>{d.nextH}</h2>
+      <p>{d.next}</p>
+      <p>{d.excIntro}</p>
+      <ul>
+        {d.exceptions.map((x) => (
+          <li>{x}</li>
+        ))}
+      </ul>
+    </section>
+  </main>
+</Base>

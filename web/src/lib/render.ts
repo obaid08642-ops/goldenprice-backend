@@ -93,9 +93,14 @@ export function renderWeights(c: Ctx) {
     { label: `2.5 ${t(lang, "u_gram")}`, g: 2.5 },
     { label: `5 ${t(lang, "u_gram")}`, g: 5 },
     { label: `10 ${t(lang, "u_gram")}`, g: 10 },
+    { label: `50 ${t(lang, "u_gram")}`, g: 50 },
     { label: `1 ${t(lang, "u_ounce")}`, g: TROY_OZ_G },
     { label: `100 ${t(lang, "u_gram")}`, g: 100 },
+    { label: `500 ${t(lang, "u_gram")}`, g: 500 },
     { label: `1 ${t(lang, "u_kilo")}`, g: 1000 },
+    // The 5 kg bar is a gold/silver market size; platinum and palladium are
+    // not traded in 5 kg bars, so the row stops at 1 kg for them.
+    ...(asset.sym === "GOLD" || asset.sym === "SILVER" ? [{ label: `5 ${t(lang, "u_kilo")}`, g: 5000 }] : []),
   ];
   const rows = rowsDef.map(({ label, g }) => `<tr><td>${label}</td><td class="n">${fmt(lang, perGramUsd * g)}</td><td class="n">${fmt(lang, perGramLocal * g)}</td></tr>`).join("");
   return `<div class="tbl"><table><thead><tr><th>${t(lang, "bar_size")}</th><th>${t(lang, "global_price")} · USD</th><th>${country.cur}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -226,9 +231,9 @@ const homeTile = (c: Ctx, x: Asset, rest: boolean) => {
     page in the sitemap, the markets page lists all of them with links, and each
     section keeps a crawlable link to that markets page. Prices are the same
     locally converted figures the markets table shows. */
-export function renderHomeCats(c: Ctx) {
+export function renderHomeCats(c: Ctx, kinds: readonly string[] = KINDS) {
   const { lang, country, data } = c;
-  return KINDS.map((k) => {
+  return KINDS.filter((k) => kinds.includes(k)).map((k) => {
     const list = ASSETS.filter((a) => a.kind === k && hasPrice(data, a));
     if (!list.length) return "";
     const shown = list.slice(0, 8).map((x) => homeTile(c, x, false)).join("");

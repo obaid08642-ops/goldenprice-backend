@@ -96,7 +96,7 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
           <a class="nvt" href={url(lang, country.code, "markets")}>{t(lang, "cat_" + k)}</a>
           <div class="nvd">
             {ASSETS.filter((a) => a.kind === k && priced(a)).slice(0, 12).map((a) => <a class="nvi" href={navHref(a)}><Fragment set:html={iconTag(a, 22)} />{assetName(lang, a)}</a>)}
-            <a class="nvi nvall" href={url(lang, country.code, "markets")}>{t(lang, "nav_all")} →</a>
+            <a class="nvi nvall" href={url(lang, country.code, "markets")}>{t(lang, "nav_all")} <span class="nvarr" aria-hidden="true">→</span></a>
           </div>
         </div>
       ))}

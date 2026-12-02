@@ -4,6 +4,7 @@ import "../../i18n/load";
 import { LANG_CODES } from "../../data/languages";
 import { COUNTRIES, langsFor } from "../../data/countries";
 import { legalOf, t } from "../../i18n/ui";
+import { DELETION } from "../../data/deletion";
 import { SITE_NAME } from "../../lib/paths";
 export function getStaticPaths() {
   const PAGES = ["about", "terms", "privacy", "disclaimer", "cookies", "contact"];
@@ -20,6 +21,9 @@ const ui = { ok: t(lang, legal === "contact" ? "contact_ok" : "dev_key"), err: t
 <Base lang={lang} country={country} slug="" path={`/${lang}/${legal}/`} alternates={alternates} title={`${title} – ${SITE_NAME}`} description={paras[0] ?? title}>
   <main class="m" id="page" data-api={api} data-ui={JSON.stringify(ui)}>
     <section class="card prose"><h1>{title}</h1>{paras.map((p) => <p>{p}</p>)}</section>
+    {legal === "privacy" && (lang === "en" || lang === "ar") && (
+      <section class="card prose"><p><a href={`/${lang}/data-deletion/`}>{DELETION[lang].privacyLinkLabel}</a> — {DELETION[lang].privacyLinkLine}</p></section>
+    )}
     {legal === "contact" && (
       <section class="card"><h2>{t(lang, "contact_title")}</h2>
         <form class="form" id="contact-form" novalidate>
