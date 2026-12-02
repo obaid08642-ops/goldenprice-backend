@@ -1,0 +1,84 @@
+---
+import Base from "../../layouts/Base.astro";
+import "../../i18n/load";
+import { COUNTRIES, langsFor } from "../../data/countries";
+import { SITE_NAME } from "../../lib/paths";
+import { WIDGET, WIDGET_SYMBOLS } from "../../data/widget";
+export function getStaticPaths() {
+  return (["en", "ar"] as const).map((lang) => ({ params: { lang }, props: { lang } }));
+}
+const { lang } = Astro.props as { lang: "en" | "ar" };
+const w = WIDGET[lang];
+const alternates = [
+  { hreflang: "en", href: `/en/widget/` },
+  { hreflang: "ar", href: `/ar/widget/` },
+  { hreflang: "x-default", href: `/en/widget/` },
+];
+const country = COUNTRIES.find((x) => langsFor(x)[0] === lang) ?? COUNTRIES.find((x) => langsFor(x).includes(lang)) ?? COUNTRIES.find((x) => x.code === "US")!;
+const api = import.meta.env.PUBLIC_API_URL || "https://goldenprice-backend.onrender.com";
+const names = Object.fromEntries(WIDGET_SYMBOLS.map((s) => [s.sym, s[lang]]));
+---
+<Base lang={lang} country={country} slug="" path={`/${lang}/widget/`} alternates={alternates} title={`${w.title} – ${SITE_NAME}`} description={w.intro}>
+  <main class="m" id="page" data-api={api} data-names={JSON.stringify(names)}>
+    <section class="card prose">
+      <h1>{w.title}</h1>
+      <p>{w.intro}</p>
+      <h2>{w.demoH}</h2>
+      <p>{w.demoNote}</p>
+      <p><iframe id="wg-demo" src={`${api}/embed/GOLD`} width="300" height="118" style="border:0;border-radius:12px" loading="lazy" title="Radar Price widget demo"></iframe></p>
+      <h2>{w.builderH}</h2>
+      <form class="form" id="wg-form">
+        <div class="conv">
+          <label>{w.symbolLabel}
+            <select id="wg-sym">
+              {WIDGET_SYMBOLS.map((s) => (
+                <option value={s.sym}>{s[lang]}</option>
+              ))}
+            </select>
+          </label>
+          <label>{w.methodLabel}
+            <select id="wg-method">
+              <option value="script">{w.methodScript}</option>
+              <option value="iframe">{w.methodIframe}</option>
+            </select>
+          </label>
+        </div>
+        <label>{w.codeLabel}<textarea id="wg-code" rows="4" readonly dir="ltr"></textarea></label>
+        <button class="btn" type="button" id="wg-copy" data-copied={w.copiedLabel}>{w.copyLabel}</button>
+      </form>
+      <h2>{w.noteH}</h2>
+      <ul>
+        {w.notes.map((n) => (
+          <li>{n}</li>
+        ))}
+      </ul>
+    </section>
+  </main>
+  <script>
+    const page = document.getElementById("page")!;
+    const api = page.dataset.api!;
+    const names = JSON.parse(page.dataset.names || "{}");
+    const sym = document.getElementById("wg-sym") as HTMLSelectElement;
+    const method = document.getElementById("wg-method") as HTMLSelectElement;
+    const code = document.getElementById("wg-code") as HTMLTextAreaElement;
+    const demo = document.getElementById("wg-demo") as HTMLIFrameElement;
+    const build = () => {
+      const s = sym.value;
+      code.value = method.value === "script"
+        ? `<div data-gp-widget="${s}"></div>\n<script async src="${api}/widget.js"><\/script>`
+        : `<iframe src="${api}/embed/${s}" width="300" height="118" style="border:0;border-radius:12px" loading="lazy" title="${names[s] || s} price"></iframe>`;
+      demo.src = `${api}/embed/${s}`;
+    };
+    sym.addEventListener("change", build);
+    method.addEventListener("change", build);
+    build();
+    const btn = document.getElementById("wg-copy") as HTMLButtonElement;
+    btn.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(code.value); }
+      catch { code.select(); document.execCommand("copy"); }
+      const old = btn.textContent;
+      btn.textContent = btn.dataset.copied || old;
+      setTimeout(() => { btn.textContent = old; }, 1600);
+    });
+  </script>
+</Base>

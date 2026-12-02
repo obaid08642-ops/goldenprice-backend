@@ -248,6 +248,15 @@ export function renderHomeCats(c: Ctx, kinds: readonly string[] = KINDS) {
   }).join("");
 }
 
+/** watchlist tiles for the home strip: the same tile markup as the category
+    sections, for the symbols the visitor saved (localStorage rp_watch, read by
+    live.ts — the server never knows the list). Symbols without a price in the
+    current snapshot are skipped. */
+export function renderWatchlist(c: Ctx, syms: string[]) {
+  const { data } = c;
+  return syms.map((s) => ASSETS.find((a) => a.sym === s)).filter((x): x is Asset => !!x && hasPrice(data, x)).map((x) => homeTile(c, x, false)).join("");
+}
+
 /** the past-8 tiles of one kind, for the client-side Show more build in live.ts.
     Same markup the server used to ship hidden; prices come from the caller's
     (live) data snapshot. */

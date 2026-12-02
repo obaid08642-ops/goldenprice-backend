@@ -8,6 +8,8 @@ import { t } from "../../i18n/ui";
 import { fmt } from "../../lib/format";
 import { SITE_NAME } from "../../lib/paths";
 import { PLANS } from "../../../../plans.js";
+import { WIDGET } from "../../data/widget";
+import { STATUS } from "../../data/status";
 export function getStaticPaths() { return LANG_CODES.map((lang) => ({ params: { lang }, props: { lang } })); }
 const { lang } = Astro.props as { lang: Lang };
 const alternates = [...LANG_CODES.map((l) => ({ hreflang: l, href: `/${l}/developers/` })), { hreflang: "x-default", href: `/en/developers/` }];
@@ -72,6 +74,13 @@ curl -H "x-api-key: YOUR_KEY" ${api}/v1/rates`}</pre>
 
     <section class="card"><h2>{t(lang, "dv_supported")}</h2>
       {KINDS.map((k) => <><h3>{catNames[k]}</h3><p class="syms">{ASSETS.filter((a) => a.kind === k).map((a) => `${a.name} (${a.sym})`).join(" · ")}</p></>)}</section>
+
+    {(lang === "en" || lang === "ar") && (
+      <section class="card prose">
+        <p><a href={`/${lang}/widget/`}>{WIDGET[lang].linkLabel}</a> — {WIDGET[lang].linkLine}</p>
+        <p><a href={`/${lang}/status/`}>{STATUS[lang].linkLabel}</a> — {STATUS[lang].linkLine}</p>
+      </section>
+    )}
 
     <section class="card faq"><h2>{t(lang, "dv_faq_title")}</h2>{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</section>
   </main>
