@@ -217,13 +217,45 @@ if (page) {
     return [...out.values()].sort((a, b) => a.x - b.x);
   }
 
+  // Long ranges: fold daily rows into calendar buckets (ISO weeks for 5Y,
+  // calendar months for ALL) so hundreds of daily rows do not squeeze into
+  // unreadable slivers. A bucket carries only real values — open is the first
+  // row's open (its close when the source is close-only), high/low are the
+  // real extremes across the bucket (a close-only row contributes its close,
+  // which is a real traded price inside the bucket), close is the last row's
+  // close. Nothing is interpolated or invented.
+  function bucketize(rows: Pt[], mode: "week" | "month"): Pt[] {
+    const keyOf = (x: number) => {
+      const d = new Date(x);
+      if (mode === "month") return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1);
+      const sinceMonday = (d.getUTCDay() + 6) % 7;
+      return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - sinceMonday);
+    };
+    const map = new Map<number, { x: number; v: number; o: number; h: number; l: number; has: boolean }>();
+    for (const r of rows) {
+      const k = keyOf(r.x), b = map.get(k);
+      if (!b) map.set(k, { x: r.x, v: r.v, o: r.o ?? r.v, h: r.h ?? r.v, l: r.l ?? r.v, has: r.o != null && r.h != null && r.l != null });
+      else {
+        b.h = Math.max(b.h, r.h ?? r.v);
+        b.l = Math.min(b.l, r.l ?? r.v);
+        b.v = r.v;
+        b.has = b.has || (r.o != null && r.h != null && r.l != null);
+      }
+    }
+    return [...map.values()].sort((a, b) => a.x - b.x).map((b) => (b.has ? { x: b.x, v: b.v, o: b.o, h: b.h, l: b.l } : { x: b.x, v: b.v }));
+  }
+
   function applySeries() {
     if (days === 1 && tickPts.length) {
       series = chartMode === "candles"
         ? aggregateCandles(tickPts).map((c) => ({ x: c.x, v: cvFn(c.v)!, o: cvFn(c.o), h: cvFn(c.h), l: cvFn(c.l) }))
         : tickPts.map((p) => ({ x: p.x, v: cvFn(p.v)! }));
     } else {
-      series = dayRows.map((r) => ({ x: r.x, v: cvFn(r.v)!, o: cvFn(r.o), h: cvFn(r.h), l: cvFn(r.l) }));
+      // 5Y/ALL: aggregate to weekly/monthly buckets when that actually
+      // thins the series (already-sparse sources pass through untouched).
+      const bucketed = days >= 1825 ? bucketize(dayRows, days >= 3650 ? "month" : "week") : dayRows;
+      const rows = bucketed.length >= 8 && bucketed.length < dayRows.length ? bucketed : dayRows;
+      series = rows.map((r) => ({ x: r.x, v: cvFn(r.v)!, o: cvFn(r.o), h: cvFn(r.h), l: cvFn(r.l) }));
     }
   }
 
@@ -270,7 +302,7 @@ if (page) {
     const gridFor = (Y: (v: number) => number, lo: number, hi: number) => {
       const vals = [0.25, 0.5, 0.75, 1].map((f) => lo + (hi - lo) * f);
       return {
-        lines: vals.map((v) => `<line x1="0" x2="${W}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke"/>`).join(""),
+        lines: vals.map((v) => `<line x1="0" x2="${W}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--grid)" stroke-width="1" vector-effect="non-scaling-stroke"/>`).join(""),
         labels: vals.map((v) => `<span class="axy" style="top:${((Y(v) / H) * 100).toFixed(1)}%">${fmt(boot.lang, v)}</span>`).join(""),
       };
     };
@@ -281,6 +313,13 @@ if (page) {
       let lo = 0, hi = series.length - 1;
       while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (series[mid].x <= tx) lo = mid; else hi = mid; }
       return tx - series[lo].x <= series[hi].x - tx ? lo : hi;
+    };
+    // Date axis under the plot: four ticks across the span (start, thirds,
+    // end) in the range-appropriate format (times on 1D, dates beyond) —
+    // previously only the first and last dates were shown.
+    const axisRow = (loV: number, hiV: number) => {
+      const tk = [0, 1 / 3, 2 / 3, 1].map((f) => lab(series[nearest(f)].x));
+      return `<div class="k n" style="display:flex;justify-content:space-between;margin-top:2px"><span>${tk[0]}</span><span>${tk[1]}</span><span>${fmt(boot.lang, loV)} - ${fmt(boot.lang, hiV)} ${unitTxt}</span><span>${tk[2]}</span><span>${tk[3]}</span></div>`;
     };
     const wire = (tipText: (pt: Pt) => string, dotY: (pt: Pt) => number) => {
       const svg = box.querySelector("svg")!, tip = $("tip")!, cl = box.querySelector("#cl") as SVGLineElement, hd = box.querySelector("#hdot") as HTMLElement;
@@ -311,7 +350,7 @@ if (page) {
       }).join("");
       box.innerHTML = `<div class="plot"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img">${g.lines}${candles}<line id="cl" y1="0" y2="${H - 22}" stroke="currentColor" stroke-opacity=".4" style="display:none" vector-effect="non-scaling-stroke"/></svg>
 <div class="tip" id="tip"></div><span class="pdot" id="hdot" style="display:none"></span></div>${g.labels}
-<div class="k n" style="display:flex;justify-content:space-between;margin-top:2px"><span>${lab(series[0].x)}</span><span>${fmt(boot.lang, lo)} - ${fmt(boot.lang, hi)} ${unitTxt}</span><span>${lab(series[series.length - 1].x)}</span></div>`;
+${axisRow(lo, hi)}`;
       wire((pt) => pt.o != null ? `${new Date(pt.x).toLocaleDateString(boot.lang)} · O ${fmt(boot.lang, pt.o)} H ${fmt(boot.lang, pt.h!)} L ${fmt(boot.lang, pt.l!)} C ${fmt(boot.lang, pt.v)} ${unitTxt}` : `${new Date(pt.x).toLocaleDateString(boot.lang)} · ${fmt(boot.lang, pt.v)} ${unitTxt}`, (pt) => Yc(pt.v));
       return;
     }
@@ -325,7 +364,7 @@ if (page) {
 ${g.lines}<path d="${d} L${X(x1).toFixed(1)} ${H - 22} L${X(x0).toFixed(1)} ${H - 22}Z" fill="url(#gf)"/><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
 <line id="cl" y1="0" y2="${H - 22}" stroke="currentColor" stroke-opacity=".4" style="display:none" vector-effect="non-scaling-stroke"/></svg>
 <div class="tip" id="tip"></div><span class="pdot" id="hdot" style="display:none"></span><span class="pdot last" style="left:${((X(last.x) / W) * 100).toFixed(1)}%;top:${((Y(last.v) / H) * 100).toFixed(1)}%"></span></div>${g.labels}
-<div class="k n" style="display:flex;justify-content:space-between;margin-top:2px"><span>${lab(x0)}</span><span>${fmt(boot.lang, mn)} - ${fmt(boot.lang, mx)} ${unitTxt}</span><span>${lab(x1)}</span></div>`;
+${axisRow(mn, mx)}`;
     wire((pt) => `${new Date(pt.x).toLocaleDateString(boot.lang)} · ${fmt(boot.lang, pt.v)} ${unitTxt}`, (pt) => Y(pt.v));
   }
 
@@ -450,23 +489,40 @@ ${g.lines}<path d="${d} L${X(x1).toFixed(1)} ${H - 22} L${X(x0).toFixed(1)} ${H 
     } catch { /* not on Cloudflare (local dev): no suggestion */ }
   })();
 
+  let histWired = false;
   async function loadHistory() {
-    const sec = $("hist"), body = $("hist-body");
+    const sec = $("hist"), body = $("hist-body"), more = $("hist-more") as HTMLButtonElement | null;
     if (!sec || !body || !data) return;
     try {
-      const j = await fetch(`${boot.api}/api/chart/${asset.sym}?days=11&points=11`).then((x) => x.json());
+      // 31 days are fetched so the table can show 10 rows and expand to 30
+      // (the 31st close is the previous close the oldest row's change needs).
+      // Expanding re-uses this one response — no extra request is made.
+      const j = await fetch(`${boot.api}/api/chart/${asset.sym}?days=31&points=31`).then((x) => x.json());
       const rows = (j.data || []).filter((d: any) => typeof d.value === "number");
       if (rows.length < 2) return;
       const rate = hasFxLocal() ? data.rates[country.cur] ?? 1 : 1;
       const cvv = (v: number) => (hasFxLocal() ? perUnit(asset, v, unit) * rate : v);
-      const last = rows.slice(-10).reverse();
+      const last = rows.slice(-30).reverse();
       body.innerHTML = last.map((d: any, i: number) => {
         const idx = rows.indexOf(d);
         const prev = idx > 0 ? rows[idx - 1].value : null;
         const chg = prev ? ((d.value - prev) / prev) * 100 : null;
-        return `<tr><td>${new Date(d.date).toLocaleDateString(boot.lang, { day: "numeric", month: "short", year: "numeric" })}</td><td class="num">${fmt(boot.lang, cvv(d.value))}</td><td class="${chg != null && chg < 0 ? "dn" : "up"}">${chg != null ? (chg >= 0 ? "+" : "") + chg.toFixed(2) + "%" : "—"}</td></tr>`;
+        return `<tr${i >= 10 ? " hidden" : ""}><td>${new Date(d.date).toLocaleDateString(boot.lang, { day: "numeric", month: "short", year: "numeric" })}</td><td class="num">${fmt(boot.lang, cvv(d.value))}</td><td class="${chg != null && chg < 0 ? "dn" : "up"}">${chg != null ? (chg >= 0 ? "+" : "") + chg.toFixed(2) + "%" : "—"}</td></tr>`;
       }).join("");
       sec.hidden = false;
+      if (more) {
+        // The control only exists when there is more to show.
+        more.hidden = last.length <= 10;
+        if (!histWired) {
+          histWired = true;
+          more.addEventListener("click", () => {
+            const open = more.getAttribute("aria-expanded") !== "true";
+            body.querySelectorAll("tr").forEach((tr, i) => { if (i >= 10) tr.toggleAttribute("hidden", !open); });
+            more.setAttribute("aria-expanded", String(open));
+            more.textContent = open ? more.dataset.less! : more.dataset.more!;
+          });
+        }
+      }
     } catch { /* history is an enhancement; the page stands without it */ }
   }
   const onRange = document.querySelector("#ranges button.on") as HTMLElement | null;

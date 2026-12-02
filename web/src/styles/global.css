@@ -1,8 +1,8 @@
 /* Design system: calm light/dark surfaces, one brand accent, big readable numbers. Tokens first, components after. */
 /* Design system B (owner pick, 2026-11-30): navy + gold on warm ivory; dark = deep navy with gold. Tokens first, components after. */
-:root{--bg:#faf8f2;--card:#fff;--fg:#1c1a14;--mut:#6f6a5c;--line:#e9e2d2;--acc:#7d621b;--chartln:#664d0b;--accbg:#f5ecd2;--onacc:#ffffff;--ink:#141d33;--onink:#f3e9cf;--hd:#141d33;--onhd:#f3e9cf;--hdmut:#b9ac8d;--hdon:#2a3350;--hdonfg:#e9c766;--hdsel:#232c47;--hdline:#232c47;--up:#0b7d51;--dn:#c02735;--c1:#c9a227;--c1b:#f7ecd0;--c2:#2a3350;--c2b:#e3e7f2;--c3:#b0793f;--c3b:#f3e4d3;--c4:#5b7290;--c4b:#e2e9f0;--c5:#5f7d5a;--c5b:#e6eee1;--sh:0 6px 24px rgba(20,29,51,.08);--r:22px}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1120;--card:#151c30;--fg:#f0ead8;--mut:#a79e8a;--line:#26304a;--acc:#e9c766;--chartln:#e9c766;--accbg:#2a3350;--onacc:#141d33;--ink:#e9c766;--onink:#141d33;--hd:#080d1a;--onhd:#f3e9cf;--hdmut:#9a8f74;--hdon:#232c47;--hdonfg:#e9c766;--hdsel:#1a2338;--hdline:#232c47;--up:#34c98a;--dn:#ff7a85;--c1:#e9c766;--c1b:#38301a;--c2:#93a5cc;--c2b:#232c47;--c3:#dfa668;--c3b:#3a2c1c;--c4:#9db8d6;--c4b:#243144;--c5:#a8c69a;--c5b:#26331f;--sh:none;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0c1120;--card:#151c30;--fg:#f0ead8;--mut:#a79e8a;--line:#26304a;--acc:#e9c766;--chartln:#e9c766;--accbg:#2a3350;--onacc:#141d33;--ink:#e9c766;--onink:#141d33;--hd:#080d1a;--onhd:#f3e9cf;--hdmut:#9a8f74;--hdon:#232c47;--hdonfg:#e9c766;--hdsel:#1a2338;--hdline:#232c47;--up:#34c98a;--dn:#ff7a85;--c1:#e9c766;--c1b:#38301a;--c2:#93a5cc;--c2b:#232c47;--c3:#dfa668;--c3b:#3a2c1c;--c4:#9db8d6;--c4b:#243144;--c5:#a8c69a;--c5b:#26331f;--sh:none;color-scheme:dark}
+:root{--bg:#faf8f2;--card:#fff;--fg:#1c1a14;--mut:#655f51;--line:#e9e2d2;--grid:#8f8261;--acc:#7d621b;--chartln:#664d0b;--accbg:#f5ecd2;--onacc:#ffffff;--ink:#141d33;--onink:#f3e9cf;--hd:#141d33;--onhd:#f3e9cf;--hdmut:#c4b696;--hdon:#2a3350;--hdonfg:#e9c766;--hdsel:#232c47;--hdline:#232c47;--up:#0b7d51;--dn:#c02735;--c1:#c9a227;--c1b:#f7ecd0;--c2:#2a3350;--c2b:#e3e7f2;--c3:#b0793f;--c3b:#f3e4d3;--c4:#5b7290;--c4b:#e2e9f0;--c5:#5f7d5a;--c5b:#e6eee1;--sh:0 6px 24px rgba(20,29,51,.08);--r:22px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1120;--card:#151c30;--fg:#f0ead8;--mut:#b5ac97;--line:#26304a;--grid:#6f83ab;--acc:#e9c766;--chartln:#e9c766;--accbg:#2a3350;--onacc:#141d33;--ink:#e9c766;--onink:#141d33;--hd:#080d1a;--onhd:#f3e9cf;--hdmut:#a89c80;--hdon:#232c47;--hdonfg:#e9c766;--hdsel:#1a2338;--hdline:#232c47;--up:#34c98a;--dn:#ff7a85;--c1:#e9c766;--c1b:#38301a;--c2:#93a5cc;--c2b:#232c47;--c3:#dfa668;--c3b:#3a2c1c;--c4:#9db8d6;--c4b:#243144;--c5:#a8c69a;--c5b:#26331f;--sh:none;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1120;--card:#151c30;--fg:#f0ead8;--mut:#b5ac97;--line:#26304a;--grid:#6f83ab;--acc:#e9c766;--chartln:#e9c766;--accbg:#2a3350;--onacc:#141d33;--ink:#e9c766;--onink:#141d33;--hd:#080d1a;--onhd:#f3e9cf;--hdmut:#a89c80;--hdon:#232c47;--hdonfg:#e9c766;--hdsel:#1a2338;--hdline:#232c47;--up:#34c98a;--dn:#ff7a85;--c1:#e9c766;--c1b:#38301a;--c2:#93a5cc;--c2b:#232c47;--c3:#dfa668;--c3b:#3a2c1c;--c4:#9db8d6;--c4b:#243144;--c5:#a8c69a;--c5b:#26331f;--sh:none;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%}
 body{font:16px/1.6 "Inter Tight","Readex Pro",system-ui,sans-serif;background:var(--bg);color:var(--fg)}
@@ -22,6 +22,9 @@ a{color:inherit;text-decoration:none}
 .hd-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:0 20px;height:64px}
 .lg{flex:none;font-weight:700;font-size:20px;display:flex;align-items:center;gap:8px;white-space:nowrap}
 .lv{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin-inline-start:2px}
+/* The header's Live label sits on the navy bar, not on a card: --mut is tuned
+   for light surfaces (3.11:1 on --hd in light mode). Use the header token. */
+.hd .lg .lv{color:var(--hdmut)}
 .lv-dot{width:8px;height:8px;border-radius:50%;background:var(--up);box-shadow:0 0 0 0 color-mix(in srgb,var(--up) 55%,transparent);animation:lvpulse 2.4s ease-in-out infinite}
 @keyframes lvpulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--up) 50%,transparent);transform:scale(1)}50%{box-shadow:0 0 0 6px transparent;transform:scale(1.18)}100%{box-shadow:0 0 0 0 transparent;transform:scale(1)}}
 /* status page feed dots */
@@ -169,12 +172,16 @@ code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px;direction:lt
 
 /* home-v2: category dropdown nav, mobile menu, marquee ticker, homepage category sections */
 .nvp{position:relative}
-.nvd{position:absolute;top:calc(100% + 6px);inset-inline-start:0;min-width:236px;max-height:72vh;overflow:auto;background:var(--card);border-radius:14px;box-shadow:var(--sh);padding:8px;display:none;z-index:40}
+.nvd{position:absolute;top:calc(100% + 6px);inset-inline-start:0;min-width:236px;max-height:72vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:8px;display:none;z-index:40}
 .nvp:hover .nvd,.nvp:focus-within .nvd{display:grid}
-.nvi{display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:9px;color:var(--fg);font-size:14px;font-weight:500;white-space:nowrap}
-.nvi:hover{background:var(--accbg);color:var(--fg)}
-.nvi img{border-radius:6px}
-.nvall{color:var(--acc);font-weight:600}
+/* Menu items must use the surface text token: the generic .nav a rule (header
+   muted on navy) out-specifies a bare .nvi, which left dropdown text in
+   --hdmut on --card (2.25:1 light / 5.28:1 dark). Scoping under .nvd wins. */
+.nvd .nvi{display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:9px;color:var(--fg);font-size:14px;font-weight:500;white-space:nowrap}
+.nvd .nvi:hover{background:var(--accbg);color:var(--fg)}
+.nvd .nvi img{border-radius:6px}
+.nvd .nvall{color:var(--fg);font-weight:600}
+.nvd .nvarr{color:var(--acc);font-weight:700}
 .mnav{display:none}
 .mnavp{position:absolute;top:100%;inset-inline:0;background:var(--hd);color:var(--onhd);padding:10px 18px 16px;max-height:74vh;overflow:auto;z-index:39;border-bottom:1px solid var(--hdline)}
 .mnc{border-bottom:1px solid var(--hdline);padding:7px 0}
@@ -200,6 +207,16 @@ code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px;direction:lt
 .htile[hidden]{display:none}
 .catmore{margin-top:12px}
 .catall{display:inline-block;margin-top:12px;margin-inline-start:14px;font-size:13.5px;font-weight:600}
+/* home tools band: full-width icon tiles between the metals sections and
+   Energy — a tinted card so the band reads as its own feature, not a table */
+#tools{background-image:linear-gradient(135deg,var(--accbg),var(--card) 78%)}
+.ttools{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px}
+.ttile{display:flex;flex-direction:column;align-items:center;gap:9px;padding:18px 10px 14px;font-size:14.5px}
+.ttile .tic{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--card);color:var(--acc);box-shadow:inset 0 0 0 1px var(--line)}
+.ttile .tic svg{width:26px;height:26px}
+.ttile:hover .tic{background:var(--acc);color:var(--onacc);box-shadow:none}
+.ttile .tlab{font-weight:600;text-align:center}
+.hist-more{margin-top:12px}
 .fxstrip{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .fxstrip .fxh{font-weight:700}
 .fxstrip .fxi{font-size:13.5px;color:var(--mut);white-space:nowrap}
