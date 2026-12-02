@@ -1,0 +1,58 @@
+---
+import Base from "../../layouts/Base.astro";
+import "../../i18n/load";
+import { COUNTRIES, langsFor } from "../../data/countries";
+import { SITE_NAME } from "../../lib/paths";
+import { STATUS, FEED_NAMES } from "../../data/status";
+export function getStaticPaths() {
+  return (["en", "ar"] as const).map((lang) => ({ params: { lang }, props: { lang } }));
+}
+const { lang } = Astro.props as { lang: "en" | "ar" };
+const s = STATUS[lang];
+const alternates = [
+  { hreflang: "en", href: `/en/status/` },
+  { hreflang: "ar", href: `/ar/status/` },
+  { hreflang: "x-default", href: `/en/status/` },
+];
+const country = COUNTRIES.find((x) => langsFor(x)[0] === lang) ?? COUNTRIES.find((x) => langsFor(x).includes(lang)) ?? COUNTRIES.find((x) => x.code === "US")!;
+const api = import.meta.env.PUBLIC_API_URL || "https://goldenprice-backend.onrender.com";
+const feedNames = Object.fromEntries(Object.entries(FEED_NAMES).map(([k, v]) => [k, v[lang]]));
+const ui = { fresh: s.fresh, stale: s.stale, error: s.error, feedNames };
+---
+<Base lang={lang} country={country} slug="" path={`/${lang}/status/`} alternates={alternates} title={`${s.title} – ${SITE_NAME}`} description={s.intro}>
+  <main class="m" id="page" data-api={api} data-ui={JSON.stringify(ui)}>
+    <section class="card prose">
+      <h1>{s.title}</h1>
+      <p>{s.intro}</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>{s.feedCol}</th><th>{s.ageCol}</th><th>{s.stateCol}</th></tr></thead>
+          <tbody id="st-body"><tr><td colspan="3" class="k">{s.loading}</td></tr></tbody>
+        </table>
+      </div>
+      <p class="k small">{s.note}</p>
+    </section>
+  </main>
+  <script>
+    const page = document.getElementById("page")!;
+    const api = page.dataset.api!;
+    const ui = JSON.parse(page.dataset.ui || "{}");
+    const body = document.getElementById("st-body")!;
+    const age = (sec: number) => (sec < 60 ? `${sec}s` : sec < 3600 ? `${Math.floor(sec / 60)}m` : sec < 86400 ? `${Math.floor(sec / 3600)}h` : `${Math.floor(sec / 86400)}d`);
+    async function load() {
+      try {
+        const j = await fetch(`${api}/api/status`).then((r) => r.json());
+        if (!j?.ok || !Array.isArray(j.feeds)) throw new Error("bad");
+        body.innerHTML = j.feeds.map((f: any) => {
+          const fresh = f.ageSec <= 900;
+          const name = (ui.feedNames && ui.feedNames[f.name]) || f.name;
+          return `<tr><td>${name}</td><td class="n">${age(f.ageSec)}</td><td><span class="sdot ${fresh ? "fresh" : "stale"}"></span>${fresh ? ui.fresh : ui.stale}</td></tr>`;
+        }).join("");
+      } catch {
+        body.innerHTML = `<tr><td colspan="3" class="k">${ui.error}</td></tr>`;
+      }
+    }
+    load();
+    setInterval(load, 60_000);
+  </script>
+</Base>

@@ -129,7 +129,7 @@ const related: { text: string; href: string }[] = view === "asset"
 const kwSearch = view === "asset" ? (kw?.[a.slug]?.[0] ?? kw?.[`${a.slug}__structured`]?.[0]) : undefined;
 
 const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, view, slug: a.slug, sym: a.sym, unit, tola: !!country.tola, api: import.meta.env.PUBLIC_API_URL || "https://goldenprice-backend.onrender.com",
-  ui: { geo_ask: t(lang, "geo_ask", { country: "{country}", cur: "{cur}" }), geo_yes: t(lang, "geo_yes"), geo_no: t(lang, "geo_no"), updated: t(lang, "updated", { t: "{t}" }), conv_result: t(lang, "conv_result", { amount: "{amount}", from: "{from}", value: "{value}", to: "{to}" }), calc_value: t(lang, "calc_value"), zakat_due: t(lang, "zakat_due"), zakat_below: t(lang, "zakat_below") },
+  ui: { geo_ask: t(lang, "geo_ask", { country: "{country}", cur: "{cur}" }), geo_yes: t(lang, "geo_yes"), geo_no: t(lang, "geo_no"), updated: t(lang, "updated", { t: "{t}" }), conv_result: t(lang, "conv_result", { amount: "{amount}", from: "{from}", value: "{value}", to: "{to}" }), calc_value: t(lang, "calc_value"), zakat_due: t(lang, "zakat_due"), zakat_below: t(lang, "zakat_below"), wl_add: t(lang, "wl_add"), wl_remove: t(lang, "wl_remove") },
   statics: `/boot/${lang}.json` });
 ---
 <Base lang={lang} country={country} slug={slug} path={pagePath} tail={tail} tailSlug={tail ? asset!.slug : ""} title={title} description={description} alternates={primary ? alternates : []} noindex={!primary} jsonld={jsonld}>
@@ -146,12 +146,16 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
     {view === "asset" && (
       <div class:list={["top", { solo: isIdx }]}>
         <section class="card hero">
+          <button id="wl-star" class="wl-star" type="button" aria-pressed="false" aria-label={t(lang, "wl_add")} title={t(lang, "wl_add")} data-add={t(lang, "wl_add")} data-remove={t(lang, "wl_remove")} hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z" /></svg>
+          </button>
           <div id="hero" set:html={renderHero(c)} />
           <div class="rg" id="ranges">
             <button data-days="1" class="on" type="button">{t(lang, "r1d")}</button><button data-days="7" type="button">{t(lang, "r1w")}</button><button data-days="30" type="button">{t(lang, "r1m")}</button><button data-days="365" type="button">{t(lang, "r1y")}</button><button data-days="1825" type="button">{t(lang, "r5y")}</button><button data-days="3650" type="button">{t(lang, "rall")}</button>
           </div>
           <div class="rg" id="ctypes"><button data-ctype="area" class="on" type="button">{t(lang, "ct_line")}</button><button data-ctype="candles" type="button">{t(lang, "ct_candles")}</button></div>
           <div id="chart" aria-label={aName}></div>
+          <div class="pollbar" id="pollbar" aria-hidden="true"><i></i></div>
         </section>
         {!isIdx && <aside class="side" id="side" set:html={renderSide(c)} />}
       </div>
@@ -161,6 +165,14 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
 
     {isHome && homeTools.length > 0 && (
       <section class="card" id="tools"><div class="ttools">{homeTools.map((x) => <a class="tile ttile" href={x.href}><span class="tic"><Fragment set:html={x.icon} /></span><span class="tlab">{x.label}</span></a>)}</div></section>
+    )}
+
+    {isHome && (
+      <section class="card" id="watchlist" hidden>
+        <h2>{t(lang, "wl_title")}</h2>
+        <div class="tiles htiles" id="wl-tiles"></div>
+        <p class="k" id="wl-empty">{t(lang, "wl_empty")}</p>
+      </section>
     )}
 
     {isHome && <div class="stack" set:html={homeCatsRest} />}

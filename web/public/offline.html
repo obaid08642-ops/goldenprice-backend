@@ -5,17 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Radar Price — offline</title>
 <style>
-  body { font-family: system-ui, sans-serif; background: #2e2a4a; color: #fff; display: grid; place-items: center; min-height: 100vh; margin: 0; }
+  body { font-family: system-ui, sans-serif; background: #141d33; color: #f0ead8; display: grid; place-items: center; min-height: 100vh; margin: 0; }
   main { text-align: center; padding: 2rem; max-width: 26rem; }
-  h1 { font-size: 1.4rem; } p { opacity: .85; line-height: 1.5; }
-  button { background: #f5b301; border: 0; border-radius: .6rem; padding: .7rem 1.4rem; font-size: 1rem; cursor: pointer; }
+  .mark { width: 54px; height: 54px; margin: 0 auto 1rem; border-radius: 50%; border: 2px solid #e9c766; display: grid; place-items: center; color: #e9c766; font-weight: 700; font-size: 1.05rem; letter-spacing: .02em; }
+  h1 { font-size: 1.4rem; margin: .2rem 0 .6rem; }
+  p { opacity: .85; line-height: 1.5; margin: 0 0 1.4rem; }
+  button { background: #e9c766; color: #141d33; border: 0; border-radius: .6rem; padding: .7rem 1.4rem; font-size: 1rem; font-weight: 600; cursor: pointer; }
+  a { color: #e9c766; }
+  .home { margin-top: 1.1rem; font-size: .95rem; }
 </style>
 </head>
 <body>
 <main>
+  <div class="mark">RP</div>
   <h1>You are offline</h1>
   <p>Live prices need a connection. Pages you already visited may still open; everything else will load as soon as you are back online.</p>
   <button onclick="location.reload()">Try again</button>
+  <div class="home"><a href="/">Go to the homepage</a></div>
 </main>
 </body>
 </html>
