@@ -48,9 +48,31 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
   <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:type" content="website" /><meta property="og:url" content={canonical} /><meta property="og:site_name" content={SITE_NAME} />
   <meta property="og:image" content={site + "/og.png"} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content={site + "/og.png"} />
   <meta name="theme-color" content="#141d33" />
+  {/* Google Analytics 4 (owner property, measurement ID G-VHDQWFSFRM) with Consent
+      Mode v2: ad/analytics storage denied by default in the EEA, UK and Switzerland
+      until the visitor consents (the owner's Funding Choices CMP sends the update),
+      granted elsewhere. The config call is skipped inside the Capacitor app shell. */}
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', region: ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'], wait_for_update: 500 });
+    gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+    if (!window.Capacitor) { gtag('js', new Date()); gtag('config', 'G-VHDQWFSFRM'); }
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VHDQWFSFRM"></script>
   {/* Google AdSense loader (owner account). Manual ad units only — placements are
-      fixed in the templates via AdSlot; no pop-ups or vignettes are ever injected. */}
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3802691403744261" crossorigin="anonymous"></script>
+      fixed in the templates via AdSlot; no pop-ups or vignettes are ever injected.
+      The loader is injected only on the website: inside the store apps (Capacitor)
+      it must not run — AdSense is a web product; app advertising would be AdMob. */}
+  <script is:inline>
+    if (!window.Capacitor) {
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3802691403744261";
+      s.crossOrigin = "anonymous";
+      document.head.appendChild(s);
+    }
+  </script>
   {/* Search-engine verification — the owner's real codes (sent 2026-11-29). Google is also verified via the Cloudflare DNS TXT record carrying the same token. Baidu/Naver metas are added only if the owner registers there. */}
   <meta name="google-site-verification" content="DX9CzusdB3z5W-ZqIhYq6GMlzpkJQQD668kngYyVcz0" />
   <meta name="msvalidate.01" content="AE7F547D2F1B5ADD74B09F3E0B22CEC5" />
