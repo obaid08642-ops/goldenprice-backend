@@ -20,12 +20,21 @@ const nf = (v: number, d = 3) => new Intl.NumberFormat(loc, { maximumFractionDig
 const title = t(lang, "coins_title", { country: name }) + " | " + SITE_NAME;
 const description = t(lang, "coins_desc", { country: name, cur: country.cur });
 const alternates = [...langsFor(country).map((l) => ({ hreflang: `${l}-${country.code}`, href: url(l, country.code, "coins") })), { hreflang: "x-default", href: url("en", country.code, "coins") }];
+const faq: [string, string][] = [
+  [t(lang, "cn_faq1_q", { country: name }), t(lang, "cn_faq1_a", { country: name, gram: money(gramVal) })],
+  [t(lang, "cn_faq2_q"), t(lang, "cn_faq2_a")],
+  [t(lang, "cn_faq3_q"), t(lang, "cn_faq3_a")],
+];
+const jsonld = [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }];
 ---
-<Base lang={lang} country={country} slug="coins" title={title} description={description} alternates={alternates}>
+<Base lang={lang} country={country} slug="coins" title={title} description={description} alternates={alternates} jsonld={jsonld}>
   <main class="m">
     <section class="card prose"><h1>{t(lang, "coins_title", { country: name })}</h1><p>{description}</p></section>
     <section class="card"><div class="tbl"><table><thead><tr><th></th><th>{t(lang, "coin_weight")}</th><th>{t(lang, "coin_fine")}</th><th>{t(lang, "coin_pure")}</th><th>{t(lang, "coin_value")}</th></tr></thead><tbody>
       {coins.map((c) => <tr><td>{c.name}</td><td class="n">{nf(c.grams)} g</td><td class="n">{nf(c.fine * 1000, 1)}‰</td><td class="n">{nf(c.grams * c.fine)} g</td><td class="n"><b>{money(c.grams * c.fine * gramVal)}</b></td></tr>)}
     </tbody></table></div><div class="k small">{t(lang, "coins_note")}</div></section>
+    <section class="card faq"><h2>{t(lang, "faq_title")}</h2>
+      {faq.map(([q, ans]) => <details><summary>{q}</summary><p>{ans}</p></details>)}
+    </section>
   </main>
 </Base>

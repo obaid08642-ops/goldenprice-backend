@@ -23,8 +23,16 @@ if (c.fuel) for (const [k, key] of [["petrol95", "petrol95"], ["diesel", "diesel
 const title = t(lang, "costs_title", { country: name }) + " | " + SITE_NAME;
 const description = t(lang, "costs_desc", { country: name, cur: country.cur });
 const alternates = [...langsFor(country).map((l) => ({ hreflang: `${l}-${country.code}`, href: url(l, country.code, "costs") })), { hreflang: "x-default", href: url("en", country.code, "costs") }];
+// FAQ mirrors the data blocks actually published for this country: one entry
+// per present block (fuel / electricity / Big Mac), plus a freshness entry.
+const faq: [string, string][] = [];
+if (c.fuel?.petrol95) faq.push([t(lang, "cs_faq1_q", { country: name }), t(lang, "cs_faq1_a", { country: name, petrol: money(conv(c.fuel.petrol95, c.fuel.cur)), usd: usd(c.fuel.petrol95 / (data.rates[c.fuel.cur] ?? NaN)), src: c.fuel.src, date: c.fuel.date })]);
+if (c.electricity) faq.push([t(lang, "cs_faq2_q", { country: name }), t(lang, "cs_faq2_a", { country: name, elec: money(conv(c.electricity.kwh, c.electricity.cur), 3), period: c.electricity.period, src: c.electricity.src })]);
+if (c.bigmac) faq.push([t(lang, "cs_faq3_q", { country: name }), t(lang, "cs_faq3_a", { country: name, price: new Intl.NumberFormat(loc, { style: "currency", currency: c.bigmac.cur, maximumFractionDigits: 2 }).format(c.bigmac.local), usd: usd(c.bigmac.usd), date: c.bigmac.date })]);
+faq.push([t(lang, "cs_faq4_q"), t(lang, "cs_faq4_a")]);
 const jsonld = [{ "@context": "https://schema.org", "@type": "Dataset", name: title, description: `${description} ${t(lang, "costs_note")}`, license: `${(Astro.site?.toString() ?? "").replace(/\/$/, "")}/${lang}/terms/`, inLanguage: lang, creator: { "@type": "Organization", name: SITE_NAME },
-  ...(c.fuel ? { dateModified: c.fuel.date, isBasedOn: c.fuel.url } : c.electricity ? { dateModified: c.electricity.period, isBasedOn: c.electricity.url } : {}) }];
+  ...(c.fuel ? { dateModified: c.fuel.date, isBasedOn: c.fuel.url } : c.electricity ? { dateModified: c.electricity.period, isBasedOn: c.electricity.url } : {}) },
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }];
 ---
 <Base lang={lang} country={country} slug="costs" title={title} description={description} alternates={alternates} jsonld={jsonld}>
   <main class="m">
@@ -38,6 +46,9 @@ const jsonld = [{ "@context": "https://schema.org", "@type": "Dataset", name: ti
     {c.bigmac && <section class="card"><h2>{t(lang, "bigmac_h")}</h2>
       <div class="big">{new Intl.NumberFormat(loc, { style: "currency", currency: c.bigmac.cur, maximumFractionDigits: 2 }).format(c.bigmac.local)} <span class="k">≈ {usd(c.bigmac.usd)}</span></div><p class="k">{t(lang, "bigmac_note", { country: name })}</p>
       <div class="k small">{t(lang, "costs_asof", { date: c.bigmac.date })} · {t(lang, "costs_source", { src: "The Economist Big Mac index (CC BY 4.0)" })}</div></section>}
+    <section class="card faq"><h2>{t(lang, "faq_title")}</h2>
+      {faq.map(([q, ans]) => <details><summary>{q}</summary><p>{ans}</p></details>)}
+    </section>
     <p class="k small">{t(lang, "costs_note")}</p>
   </main>
 </Base>

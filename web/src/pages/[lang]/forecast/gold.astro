@@ -62,6 +62,6 @@ const jsonld = [
         <ul>{content.drivers.map((d) => <li>{d}</li>)}</ul></section>
     )}
 
-    <section class="card prose"><h2>FAQ</h2>{faq.map(([q, a]) => (<><h3>{q}</h3><p>{a}</p></>))}</section>
+    <section class="card prose"><h2>{t(lang, "faq_title")}</h2>{faq.map(([q, a]) => (<><h3>{q}</h3><p>{a}</p></>))}</section>
   </main>
 </Base>
