@@ -109,7 +109,7 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
   <slot />
   <footer class="ft">
     <span>{t(lang, "footer_note")}</span>
-    <nav><a href={`/${lang}/about/`}>{t(lang, "about")}</a><a href={`/${lang}/terms/`}>{t(lang, "terms")}</a><a href={`/${lang}/privacy/`}>{t(lang, "privacy")}</a><a href={`/${lang}/disclaimer/`}>{t(lang, "disclaimer")}</a><a href={`/${lang}/cookies/`}>{t(lang, "cookies")}</a><a href="/en/developers/">{t(lang, "developers")}</a><a href={`/${lang}/news/`}>{t(lang, "nw_title")}</a>{(lang === "en" || lang === "ar") && <a href={`/${lang}/compare/`}>{lang === "ar" ? "المقارنات" : "Comparisons"}</a>}<a href={`/${lang}/contact/`}>{t(lang, "contact")}</a></nav>
+    <nav><a href={`/${lang}/about/`}>{t(lang, "about")}</a><a href={`/${lang}/terms/`}>{t(lang, "terms")}</a><a href={`/${lang}/privacy/`}>{t(lang, "privacy")}</a><a href={`/${lang}/disclaimer/`}>{t(lang, "disclaimer")}</a><a href={`/${lang}/cookies/`}>{t(lang, "cookies")}</a><a href={`/${lang}/developers/`}>{t(lang, "developers")}</a><a href={`/${lang}/news/`}>{t(lang, "nw_title")}</a>{(lang === "en" || lang === "ar") && <a href={`/${lang}/compare/`}>{lang === "ar" ? "المقارنات" : "Comparisons"}</a>}<a href={`/${lang}/contact/`}>{t(lang, "contact")}</a></nav>
   </footer>
   <script>
     // theme toggle, language/country switch (any page keeps its place), remembered choice
