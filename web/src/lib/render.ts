@@ -1,10 +1,10 @@
 // Pure HTML renderers used at build time (first paint for SEO) and again in the browser (live updates).
-import { ASSETS, CORE, CONSTRUCTION, KINDS, hasFx, perUnit, unitsFor, type Asset } from "../data/assets";
+import { ASSETS, CORE, CONSTRUCTION, KINDS, TROY_OZ_G, hasFx, perUnit, unitsFor, type Asset } from "../data/assets";
 import { TOP_CURRENCIES, type Country } from "../data/countries";
 import type { Lang } from "../data/languages";
 import { iconHtml } from "./icons";
 import type { Retail } from "../data/retail";
-import { assetLabel, contentOf, t } from "../i18n/ui";
+import { assetLabel, contentOf, kwOf, t } from "../i18n/ui";
 import { countryName, currencyName, fmt, pct } from "./format";
 import { assetHref, url } from "./paths";
 import type { Data } from "./api";
@@ -46,12 +46,59 @@ export function renderHero(c: Ctx) {
   const seg = units.length > 1
     ? `<div class="seg" role="group">${units.map((u) => `<button type="button" data-unit="${u}" class="${u === unit ? "on" : ""}">${unitLabel(lang, u)}</button>`).join("")}</div>` : "";
   const usd = it?.price;
-  const ref = asset.nativeCur && usd ? `<span class="chip n">${asset.nativeCur} ${fmt(lang, usd)}</span>` : asset.kind === "precious" && usd ? `<span class="chip n">${t(lang, "u_ounce")} · $${fmt(lang, usd)}</span>` : usd && hasFx(asset) && country.cur !== "USD" ? `<span class="chip n">USD $${fmt(lang, usd)}</span>` : "";
   const upd = c.data.updated ? t(lang, "updated", { t: new Intl.DateTimeFormat(lang, { hour: "2-digit", minute: "2-digit" }).format(new Date(c.data.updated)) }) : "";
   const per = hasFx(asset) && !asset.nativeCur ? ` · ${t(lang, "per", { u: unitLabel(lang, unit) })}` : "";
+  // Live pulse at the price itself (the same .lv-dot the header badge uses).
+  const live = `<span class="chip lv"><span class="lv-dot"></span>${kwOf(lang, "live")}</span>`;
+  const todayChip = `<span class="chip n ${cls(it?.changePct)}">${arrow(it?.changePct)}${pct(lang, it?.changePct)} ${t(lang, "today")}</span>`;
+  const updChip = `<span class="chip k" data-updated>${upd}</span>`;
+  let second = "", chips: string;
+  if (asset.kind === "precious" && usd != null) {
+    // Dual big lines in the selected unit (ounce by default for precious):
+    // local currency on top, the global USD price directly beneath. The other
+    // anchor unit (gram when ounce is showing, ounce when gram is) is demoted
+    // to the chips row.
+    if (country.cur !== "USD") second = `<div class="p2 n">$${fmt(lang, perUnit(asset, usd, unit))}<small>${t(lang, "global_price")} · ${unitLabel(lang, unit)}</small></div>`;
+    const alt = unit === "gram" ? "ounce" : "gram";
+    chips = `${todayChip}<span class="chip n">${t(lang, "per", { u: unitLabel(lang, alt) })} ${fmt(lang, local(c, asset, alt))} ${country.cur}</span>${live}${updChip}`;
+  } else if (hasFx(asset) && !asset.nativeCur && usd != null) {
+    // Other converted kinds: the USD reference is promoted from a small chip
+    // to a visible second line under the big local price.
+    if (country.cur !== "USD") second = `<div class="p2 n">$${fmt(lang, perUnit(asset, usd, unit))}<small>USD · ${unitLabel(lang, unit)}</small></div>`;
+    chips = `${todayChip}${live}${updChip}`;
+  } else {
+    const ref = asset.nativeCur && usd ? `<span class="chip n">${asset.nativeCur} ${fmt(lang, usd)}</span>` : "";
+    chips = `${todayChip}${ref}${live}${updChip}`;
+  }
   return `<div class="hh"><h1 class="k">${assetName(lang, asset)}${per} · ${countryName(lang, country.code)}</h1>${seg}</div>
-<div class="p n" data-price>${fmt(lang, price)}<small>${curLabel(c)}</small></div>
-<div class="chips"><span class="chip n ${cls(it?.changePct)}">${arrow(it?.changePct)}${pct(lang, it?.changePct)} ${t(lang, "today")}</span>${ref}<span class="chip k" data-updated>${upd}</span></div>`;
+<div class="p n" data-price>${fmt(lang, price)}<small>${curLabel(c)}</small></div>${second}
+<div class="chips">${chips}</div>`;
+}
+
+/** spot price by weight for the precious metals (the only assets quoted per
+    gram/ounce/kilo): pure spot in USD and in the page currency, computed from
+    the page snapshot — no retail data involved, so it renders in every
+    country. No section title: the table speaks through its column headers
+    (bar_size / global_price / currency code), so no new dict key is needed. */
+export function renderWeights(c: Ctx) {
+  const { lang, country, asset, data } = c;
+  const keys = asset.units.map((u) => u.key);
+  if (!keys.includes("gram") || !keys.includes("ounce") || !keys.includes("kilo")) return "";
+  const usd = data.items[asset.sym]?.price;
+  const perGramUsd = usd != null ? perUnit(asset, usd, "gram") : null;
+  const perGramLocal = local(c, asset, "gram");
+  if (perGramUsd == null || perGramLocal == null) return "";
+  const rowsDef: { label: string; g: number }[] = [
+    { label: `1 ${t(lang, "u_gram")}`, g: 1 },
+    { label: `2.5 ${t(lang, "u_gram")}`, g: 2.5 },
+    { label: `5 ${t(lang, "u_gram")}`, g: 5 },
+    { label: `10 ${t(lang, "u_gram")}`, g: 10 },
+    { label: `1 ${t(lang, "u_ounce")}`, g: TROY_OZ_G },
+    { label: `100 ${t(lang, "u_gram")}`, g: 100 },
+    { label: `1 ${t(lang, "u_kilo")}`, g: 1000 },
+  ];
+  const rows = rowsDef.map(({ label, g }) => `<tr><td>${label}</td><td class="n">${fmt(lang, perGramUsd * g)}</td><td class="n">${fmt(lang, perGramLocal * g)}</td></tr>`).join("");
+  return `<div class="tbl"><table><thead><tr><th>${t(lang, "bar_size")}</th><th>${t(lang, "global_price")} · USD</th><th>${country.cur}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 const gramsOf = (k: string) => parseFloat(k);
@@ -187,7 +234,12 @@ export function renderHomeCats(c: Ctx) {
     const shown = list.slice(0, 8).map((x) => homeTile(c, x, false)).join("");
     const more = list.length > 8 ? `<button class="btn ghost catmore" type="button" data-kind="${k}"><span class="cm-a">${t(lang, "cat_more")}</span><span class="cm-b" hidden>${t(lang, "cat_less")}</span></button>` : "";
     const all = `<a class="catall" href="${url(lang, country.code, "markets")}">${t(lang, "nav_all")}</a>`;
-    return `<section class="card catsec"><h2>${t(lang, "cat_" + k)}</h2><div class="tiles htiles">${shown}</div>${more}${all}</section>`;
+    // Forex section only: a compact "USD today" strip (USD vs the top 12
+    // currencies) plus the door to the full ~160-currency rates page. The
+    // full table deliberately stays on the rates page — the home just had a
+    // weight diet and 160 rows would hand much of it back.
+    const strip = k === "forex" ? `<div class="fxstrip"><span class="fxh">1 USD =</span>${TOP_CURRENCIES.filter((x) => x !== "USD" && data.rates[x]).slice(0, 12).map((cur) => `<span class="fxi"><b class="n">${fmt(lang, data.rates[cur])}</b> ${cur}</span>`).join("")}</div><a class="catall" href="${url(lang, country.code, "rates")}">${t(lang, "rates_title", { cur: country.cur })}</a>` : "";
+    return `<section class="card catsec"><h2>${t(lang, "cat_" + k)}</h2><div class="tiles htiles">${shown}</div>${more}${all}${strip}</section>`;
   }).join("");
 }
 
@@ -199,11 +251,20 @@ export function renderHomeCatRest(c: Ctx, kind: string) {
   return ASSETS.filter((a) => a.kind === kind && hasPrice(data, a)).slice(8).map((x) => homeTile(c, x, true)).join("");
 }
 
+/** every currency the backend holds rates for (~160): the familiar
+    TOP_CURRENCIES first in their established order, the rest alphabetical.
+    The backend has always served the full list — only the display was capped. */
+export const allCurrencies = (data: Data) => {
+  const top = TOP_CURRENCIES.filter((x) => data.rates[x]);
+  const rest = Object.keys(data.rates).filter((x) => !TOP_CURRENCIES.includes(x)).sort();
+  return [...top, ...rest];
+};
+
 /** exchange rates against the page currency: "1 X = Y local" */
 export function renderRates(c: Ctx) {
   const { lang, country, data } = c;
   const local1 = data.rates[country.cur] ?? 1;
-  const rows = TOP_CURRENCIES.filter((x) => x !== country.cur && data.rates[x]).map((cur) => `<tr><td>${currencyName(lang, cur)} <span class="k">${cur}</span></td><td class="n">1 ${cur} = ${fmt(lang, local1 / data.rates[cur])} ${country.cur}</td><td class="n">1 ${country.cur} = ${fmt(lang, data.rates[cur] / local1)} ${cur}</td></tr>`).join("");
+  const rows = allCurrencies(data).filter((x) => x !== country.cur).map((cur) => `<tr><td>${currencyName(lang, cur)} <span class="k">${cur}</span></td><td class="n">1 ${cur} = ${fmt(lang, local1 / data.rates[cur])} ${country.cur}</td><td class="n">1 ${country.cur} = ${fmt(lang, data.rates[cur] / local1)} ${cur}</td></tr>`).join("");
   return `<table><thead><tr><th></th><th>${cur(country)}</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 const cur = (c: Country) => c.cur;

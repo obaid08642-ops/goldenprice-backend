@@ -4,7 +4,7 @@ import { ASSETS, perUnit, TROY_OZ_G } from "../data/assets";
 import { COUNTRIES } from "../data/countries";
 import { registerDict } from "../i18n/ui";
 import { fmt } from "../lib/format";
-import { renderBars, renderCurrencies, renderHero, renderHomeCatRest, renderMarkets, renderMarketsAll, renderRates, renderSide, renderStats, renderTicker, renderUsed, local, type Ctx } from "../lib/render";
+import { renderBars, renderCurrencies, renderHero, renderHomeCatRest, renderMarkets, renderMarketsAll, renderRates, renderSide, renderStats, renderTicker, renderUsed, renderWeights, local, type Ctx } from "../lib/render";
 import { assetHref } from "../lib/paths";
 import type { Data } from "../lib/api";
 
@@ -20,7 +20,7 @@ if (page) {
   const country = COUNTRIES.find((x) => x.code === boot.cc)!;
   const asset = ASSETS.find((x) => x.slug === boot.slug)!;
   let unit: string = boot.unit;
-  let days = 30;
+  let days = 1; // default range is 1D (owner requirement); synced to the markup .on button at init below
   let data: Data | null = null;
   let updatedAt = 0;
   const $ = (id: string) => document.getElementById(id);
@@ -39,6 +39,7 @@ if (page) {
     $("ticker")!.innerHTML = renderTicker(c);
     if (boot.view === "asset") {
       $("hero")!.innerHTML = renderHero(c);
+      if ($("weights")) $("weights")!.innerHTML = renderWeights(c);
       if ($("side")) $("side")!.innerHTML = renderSide(c);
       if ($("stats")) $("stats")!.innerHTML = renderStats(c);
       if ($("currencies")) $("currencies")!.innerHTML = renderCurrencies(c);
@@ -107,25 +108,70 @@ if (page) {
 
   // ---- chart ----
   let plain = false; // plain = ratio chart (no currency label)
-  let series: { x: number; v: number; o?: number; h?: number; l?: number }[] = [];
+  type Pt = { x: number; v: number; o?: number; h?: number; l?: number };
+  let series: Pt[] = [];
+  // Canonical (unconverted) rows behind the current view, kept so unit and
+  // chart-type toggles re-derive the series without refetching: daily rows for
+  // ranges over 1D, raw intraday ticks for 1D.
+  let dayRows: Pt[] = [];
+  let tickPts: { x: number; v: number }[] = [];
+  let cvFn: (v: any) => number | undefined = () => undefined;
   let chartMode: string = (() => { try { return localStorage.getItem("chart-mode") === "candles" ? "candles" : "area"; } catch { return "area"; } })();
+
+  // Aggregate real intraday ticks into honest OHLC candles: the bucket width
+  // targets ~36 candles across the tick span (15-120 min buckets). Open is the
+  // first tick in the bucket, close the last, high/low the extremes - nothing
+  // is interpolated or invented.
+  function aggregateCandles(pts: { x: number; v: number }[]) {
+    const span = pts[pts.length - 1].x - pts[0].x;
+    const bucket = Math.max(15 * 60_000, Math.min(120 * 60_000, Math.round(span / 36 / (15 * 60_000)) * (15 * 60_000)));
+    const out = new Map<number, Required<Pt>>();
+    for (const p of pts) {
+      const k = Math.floor(p.x / bucket) * bucket;
+      const b = out.get(k);
+      if (!b) out.set(k, { x: k, o: p.v, h: p.v, l: p.v, v: p.v });
+      else { b.h = Math.max(b.h, p.v); b.l = Math.min(b.l, p.v); b.v = p.v; }
+    }
+    return [...out.values()].sort((a, b) => a.x - b.x);
+  }
+
+  function applySeries() {
+    if (days === 1 && tickPts.length) {
+      series = chartMode === "candles"
+        ? aggregateCandles(tickPts).map((c) => ({ x: c.x, v: cvFn(c.v)!, o: cvFn(c.o), h: cvFn(c.h), l: cvFn(c.l) }))
+        : tickPts.map((p) => ({ x: p.x, v: cvFn(p.v)! }));
+    } else {
+      series = dayRows.map((r) => ({ x: r.x, v: cvFn(r.v)!, o: cvFn(r.o), h: cvFn(r.h), l: cvFn(r.l) }));
+    }
+  }
+
   async function drawChart() {
     const box = $("chart");
     if (!box || !data) return;
     if (boot.view === "compare") return compare();
     const rate = hasFxLocal() ? data.rates[country.cur] ?? 1 : 1;
+    cvFn = (v: any) => (typeof v === "number" ? (hasFxLocal() ? perUnit(asset, v, unit) * rate : v) : undefined);
     try {
-      let rows: { x: number; v: number }[];
       if (days === 1) {
         const j = await fetch(`${boot.api}/api/ticks/${asset.sym}?hours=24`).then((x) => x.json());
-        rows = (j.data || []).map((d: any) => ({ x: new Date(d.ts).getTime(), v: d.value }));
+        tickPts = (j.data || []).filter((d: any) => typeof d.value === "number").map((d: any) => ({ x: new Date(d.ts).getTime(), v: d.value }));
+        dayRows = [];
+        if (tickPts.length < 2) {
+          // No intraday ticks exist for this symbol yet (DB off, or the symbol
+          // is newly tracked): fall back to the 1M daily view - real data, and
+          // the range buttons are re-marked so the UI never claims a 1D chart
+          // it cannot honestly draw.
+          days = 30;
+          $("ranges")?.querySelectorAll("button").forEach((x) => x.classList.toggle("on", (x as HTMLElement).dataset.days === "30"));
+          return drawChart();
+        }
       } else {
         const j = await fetch(`${boot.api}/api/chart/${asset.sym}?days=${days}&points=300`).then((x) => x.json());
-        rows = (j.data || []).map((d: any) => ({ x: new Date(d.date).getTime(), v: d.value, o: d.open, h: d.high, l: d.low }));
+        dayRows = (j.data || []).filter((d: any) => typeof d.value === "number").map((d: any) => ({ x: new Date(d.date).getTime(), v: d.value, o: d.open, h: d.high, l: d.low }));
+        tickPts = [];
       }
-      const cv = (v: any) => (typeof v === "number" ? (hasFxLocal() ? perUnit(asset, v, unit) * rate : v) : undefined);
-      series = rows.map((r) => ({ x: r.x, v: cv(r.v)!, o: cv(r.o), h: cv(r.h), l: cv(r.l) }));
-    } catch { series = []; }
+    } catch { dayRows = []; tickPts = []; }
+    applySeries();
     render(box);
   }
   const hasFxLocal = () => asset.kind !== "index" && asset.kind !== "forex";
@@ -134,48 +180,71 @@ if (page) {
     box.style.display = "";
     const W = 700, H = 240, P = 6;
     const xs = series.map((s) => s.x), vs = series.map((s) => s.v);
-    const x0 = Math.min(...xs), x1 = Math.max(...xs), mn = Math.min(...vs), mx = Math.max(...vs);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs);
     const X = (x: number) => P + ((W - 2 * P) * (x - x0)) / (x1 - x0 || 1);
-    const Y = (v: number) => H - 22 - ((H - 22 - P) * (v - mn)) / (mx - mn || 1);
     const lab = (x: number) => new Date(x).toLocaleDateString(boot.lang, days <= 1 ? { hour: "2-digit", minute: "2-digit" } : { month: "short", year: days > 90 ? "numeric" : undefined, day: days <= 90 ? "numeric" : undefined });
     const unitTxt = !plain && hasFxLocal() ? country.cur : "";
-    const withOhlc = series.filter((s) => s.h != null && s.l != null && s.o != null);
-    if (chartMode === "candles" && withOhlc.length >= 2 && withOhlc.length >= series.length / 2) {
-      const lo = Math.min(...withOhlc.map((s) => s.l!)), hi = Math.max(...withOhlc.map((s) => s.h!));
-      const Yc = (v: number) => H - 22 - ((H - 22 - P) * (v - lo)) / (hi - lo || 1);
-      const bw = Math.max(1.5, ((W - 2 * P) / series.length) * 0.62);
-      const candles = series.map((s) => s.h == null || s.l == null || s.o == null ? "" : `<line x1="${X(s.x).toFixed(1)}" x2="${X(s.x).toFixed(1)}" y1="${Yc(s.h).toFixed(1)}" y2="${Yc(s.l).toFixed(1)}" stroke="${s.v >= s.o ? "var(--up)" : "var(--dn)"}" stroke-width="1"/><rect x="${(X(s.x) - bw / 2).toFixed(1)}" y="${Yc(Math.max(s.o, s.v)).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1, Math.abs(Yc(s.o) - Yc(s.v))).toFixed(1)}" fill="${s.v >= s.o ? "var(--up)" : "var(--dn)"}"/>`).join("");
-      box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img">${candles}<line id="cl" y1="0" y2="${H - 22}" stroke="currentColor" stroke-opacity=".4" style="display:none" vector-effect="non-scaling-stroke"/></svg>
-<div class="tip" id="tip"></div>
-<div class="k n" style="display:flex;justify-content:space-between;margin-top:2px"><span>${lab(series[0].x)}</span><span>${fmt(boot.lang, lo)} – ${fmt(boot.lang, hi)} ${unitTxt}</span><span>${lab(series[series.length - 1].x)}</span></div>`;
-      const svg = box.querySelector("svg")!, tip = $("tip")!, cl = box.querySelector("#cl") as SVGLineElement;
+    // Gridlines + value axis labels for a padded domain, shared by both modes.
+    const gridFor = (Y: (v: number) => number, lo: number, hi: number) => {
+      const vals = [0.25, 0.5, 0.75, 1].map((f) => lo + (hi - lo) * f);
+      return {
+        lines: vals.map((v) => `<line x1="0" x2="${W}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--line)" stroke-width="1" vector-effect="non-scaling-stroke"/>`).join(""),
+        labels: vals.map((v) => `<span class="axy" style="top:${((Y(v) / H) * 100).toFixed(1)}%">${fmt(boot.lang, v)}</span>`).join(""),
+      };
+    };
+    // Index of the point nearest a plot fraction (tick x-spacing is irregular,
+    // so the old round(fx * n) snap drifted on the 1D view).
+    const nearest = (fx: number) => {
+      const tx = x0 + fx * (x1 - x0);
+      let lo = 0, hi = series.length - 1;
+      while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (series[mid].x <= tx) lo = mid; else hi = mid; }
+      return tx - series[lo].x <= series[hi].x - tx ? lo : hi;
+    };
+    const wire = (tipText: (pt: Pt) => string, dotY: (pt: Pt) => number) => {
+      const svg = box.querySelector("svg")!, tip = $("tip")!, cl = box.querySelector("#cl") as SVGLineElement, hd = box.querySelector("#hdot") as HTMLElement;
       svg.addEventListener("pointermove", (e) => {
         const r = svg.getBoundingClientRect();
         const fx = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-        const i = Math.round(fx * (series.length - 1)), pt = series[i];
+        const pt = series[nearest(fx)];
         cl.setAttribute("x1", String(X(pt.x))); cl.setAttribute("x2", String(X(pt.x))); cl.style.display = "";
-        tip.style.display = "block"; tip.style.left = `${fx * r.width}px`;
-        tip.textContent = pt.o != null ? `${new Date(pt.x).toLocaleDateString(boot.lang)} · O ${fmt(boot.lang, pt.o)} H ${fmt(boot.lang, pt.h!)} L ${fmt(boot.lang, pt.l!)} C ${fmt(boot.lang, pt.v)} ${unitTxt}` : `${new Date(pt.x).toLocaleDateString(boot.lang)} · ${fmt(boot.lang, pt.v)} ${unitTxt}`;
+        hd.style.display = ""; hd.style.left = `${((X(pt.x) / W) * 100).toFixed(1)}%`; hd.style.top = `${((dotY(pt) / H) * 100).toFixed(1)}%`;
+        tip.style.display = "block"; tip.style.left = `${((X(pt.x) / W) * 100).toFixed(1)}%`;
+        tip.textContent = tipText(pt);
       });
-      svg.addEventListener("pointerleave", () => { tip.style.display = "none"; cl.style.display = "none"; });
+      svg.addEventListener("pointerleave", () => { tip.style.display = "none"; cl.style.display = "none"; hd.style.display = "none"; });
+    };
+    const withOhlc = series.filter((s) => s.h != null && s.l != null && s.o != null);
+    if (chartMode === "candles" && withOhlc.length >= 2 && withOhlc.length >= series.length / 2) {
+      const lo = Math.min(...withOhlc.map((s) => s.l!)), hi = Math.max(...withOhlc.map((s) => s.h!));
+      const pad = (hi - lo) * 0.06 || Math.abs(hi) * 0.01 || 1, dLo = lo - pad, dHi = hi + pad;
+      const Yc = (v: number) => H - 22 - ((H - 22 - P) * (v - dLo)) / (dHi - dLo || 1);
+      const g = gridFor(Yc, dLo, dHi);
+      const bw = Math.max(1.5, ((W - 2 * P) / series.length) * 0.62);
+      const candles = series.map((s) => {
+        if (s.h == null || s.l == null || s.o == null) return "";
+        const col = s.v >= s.o ? "var(--up)" : "var(--dn)", cx = X(s.x);
+        if (s.h === s.l) // flat row (close-only source): an honest tick mark at the close - no invented body or wick
+          return `<line x1="${(cx - bw / 2).toFixed(1)}" x2="${(cx + bw / 2).toFixed(1)}" y1="${Yc(s.v).toFixed(1)}" y2="${Yc(s.v).toFixed(1)}" stroke="var(--mut)" stroke-width="1.4" vector-effect="non-scaling-stroke"/>`;
+        return `<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${Yc(s.h).toFixed(1)}" y2="${Yc(s.l).toFixed(1)}" stroke="${col}" stroke-width="1.2" vector-effect="non-scaling-stroke"/><rect x="${(cx - bw / 2).toFixed(1)}" y="${Yc(Math.max(s.o, s.v)).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1, Math.abs(Yc(s.o) - Yc(s.v))).toFixed(1)}" fill="${col}"/>`;
+      }).join("");
+      box.innerHTML = `<div class="plot"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img">${g.lines}${candles}<line id="cl" y1="0" y2="${H - 22}" stroke="currentColor" stroke-opacity=".4" style="display:none" vector-effect="non-scaling-stroke"/></svg>
+<div class="tip" id="tip"></div><span class="pdot" id="hdot" style="display:none"></span></div>${g.labels}
+<div class="k n" style="display:flex;justify-content:space-between;margin-top:2px"><span>${lab(series[0].x)}</span><span>${fmt(boot.lang, lo)} - ${fmt(boot.lang, hi)} ${unitTxt}</span><span>${lab(series[series.length - 1].x)}</span></div>`;
+      wire((pt) => pt.o != null ? `${new Date(pt.x).toLocaleDateString(boot.lang)} · O ${fmt(boot.lang, pt.o)} H ${fmt(boot.lang, pt.h!)} L ${fmt(boot.lang, pt.l!)} C ${fmt(boot.lang, pt.v)} ${unitTxt}` : `${new Date(pt.x).toLocaleDateString(boot.lang)} · ${fmt(boot.lang, pt.v)} ${unitTxt}`, (pt) => Yc(pt.v));
       return;
     }
+    const mn = Math.min(...vs), mx = Math.max(...vs);
+    const pad = (mx - mn) * 0.08 || Math.abs(mx) * 0.01 || 1, dLo = mn - pad, dHi = mx + pad;
+    const Y = (v: number) => H - 22 - ((H - 22 - P) * (v - dLo)) / (dHi - dLo || 1);
+    const g = gridFor(Y, dLo, dHi);
     const d = series.map((s, i) => `${i ? "L" : "M"}${X(s.x).toFixed(1)} ${Y(s.v).toFixed(1)}`).join("");
-    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img"><defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
-<path d="${d} L${X(x1)} ${H - 22} L${X(x0)} ${H - 22}Z" fill="url(#gf)"/><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+    const last = series[series.length - 1];
+    box.innerHTML = `<div class="plot"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img"><defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
+${g.lines}<path d="${d} L${X(x1).toFixed(1)} ${H - 22} L${X(x0).toFixed(1)} ${H - 22}Z" fill="url(#gf)"/><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
 <line id="cl" y1="0" y2="${H - 22}" stroke="currentColor" stroke-opacity=".4" style="display:none" vector-effect="non-scaling-stroke"/></svg>
-<div class="tip" id="tip"></div>
-<div class="k n" style="display:flex;justify-content:space-between;margin-top:2px"><span>${lab(x0)}</span><span>${fmt(boot.lang, mn)} – ${fmt(boot.lang, mx)} ${unitTxt}</span><span>${lab(x1)}</span></div>`;
-    const svg = box.querySelector("svg")!, tip = $("tip")!, cl = box.querySelector("#cl") as SVGLineElement;
-    svg.addEventListener("pointermove", (e) => {
-      const r = svg.getBoundingClientRect();
-      const fx = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-      const i = Math.round(fx * (series.length - 1)), s = series[i];
-      cl.setAttribute("x1", String(X(s.x))); cl.setAttribute("x2", String(X(s.x))); cl.style.display = "";
-      tip.style.display = "block"; tip.style.left = `${fx * r.width}px`;
-      tip.textContent = `${new Date(s.x).toLocaleDateString(boot.lang)} · ${fmt(boot.lang, s.v)} ${unitTxt}`;
-    });
-    svg.addEventListener("pointerleave", () => { tip.style.display = "none"; cl.style.display = "none"; });
+<div class="tip" id="tip"></div><span class="pdot" id="hdot" style="display:none"></span><span class="pdot last" style="left:${((X(last.x) / W) * 100).toFixed(1)}%;top:${((Y(last.v) / H) * 100).toFixed(1)}%"></span></div>${g.labels}
+<div class="k n" style="display:flex;justify-content:space-between;margin-top:2px"><span>${lab(x0)}</span><span>${fmt(boot.lang, mn)} - ${fmt(boot.lang, mx)} ${unitTxt}</span><span>${lab(x1)}</span></div>`;
+    wire((pt) => `${new Date(pt.x).toLocaleDateString(boot.lang)} · ${fmt(boot.lang, pt.v)} ${unitTxt}`, (pt) => Y(pt.v));
   }
 
   // ---- compare two assets: ratio over time ----
@@ -233,7 +302,7 @@ if (page) {
       b.querySelector(".cm-a")?.toggleAttribute("hidden", !!open);
       b.querySelector(".cm-b")?.toggleAttribute("hidden", !open);
     }
-    if (b.dataset.ctype) { chartMode = b.dataset.ctype; try { localStorage.setItem("chart-mode", chartMode); } catch {} $("ctypes")?.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); const box = $("chart"); if (box) render(box); }
+    if (b.dataset.ctype) { chartMode = b.dataset.ctype; try { localStorage.setItem("chart-mode", chartMode); } catch {} $("ctypes")?.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); const box = $("chart"); if (box) { applySeries(); render(box); } }
   });
   page.addEventListener("change", (e) => { if (((e.target as HTMLElement).id || "").startsWith("cmp-")) compare(); });
   page.addEventListener("input", (e) => {
@@ -318,6 +387,8 @@ if (page) {
       sec.hidden = false;
     } catch { /* history is an enhancement; the page stands without it */ }
   }
+  const onRange = document.querySelector("#ranges button.on") as HTMLElement | null;
+  if (onRange?.dataset.days) days = +onRange.dataset.days;
   $("ctypes")?.querySelectorAll("button").forEach((x) => x.classList.toggle("on", (x as HTMLElement).dataset.ctype === chartMode || (chartMode === "area" && (x as HTMLElement).dataset.ctype === "area")));
   convert(); calc();
   loadDicts().then(async () => { await load(); loadHistory(); });

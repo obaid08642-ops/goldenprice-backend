@@ -74,13 +74,30 @@ export async function listSymbols() {
   return (await sql`SELECT DISTINCT symbol FROM price_daily ORDER BY symbol`).map((r) => r.symbol);
 }
 
-// Bulk-insert daily closes (used for history backfill). Never overwrites days already recorded live.
+// Bulk-insert daily rows (used for history backfill). Never overwrites days
+// already recorded live. Rows may carry real open/high/low; any leg a source
+// does not provide falls back to that day's close.
 export async function bulkDaily(symbol, rows, src = "backfill") {
   if (!sql || !rows.length) return 0;
   const days = rows.map((r) => r.day), closes = rows.map((r) => r.close);
+  const opens = rows.map((r) => r.open ?? r.close), highs = rows.map((r) => r.high ?? r.close), lows = rows.map((r) => r.low ?? r.close);
   const res = await sql`INSERT INTO price_daily (symbol, day, open, high, low, close, src)
-    SELECT ${symbol}, d::date, c, c, c, c, ${src} FROM unnest(${days}::text[], ${closes}::float8[]) AS t(d, c)
+    SELECT ${symbol}, d::date, o, h, l, c, ${src} FROM unnest(${days}::text[], ${opens}::float8[], ${highs}::float8[], ${lows}::float8[], ${closes}::float8[]) AS t(d, o, h, l, c)
     ON CONFLICT (symbol, day) DO NOTHING RETURNING 1`;
+  return res.length;
+}
+
+// Heal rows an older close-only backfill stored as flat candles
+// (open = high = low = close): overwrite their OHLC with real values.
+// The flatness + backfill-src guards mean live-recorded rows are never touched.
+export async function repairDailyOhlc(symbol, rows) {
+  if (!sql || !rows.length) return 0;
+  const real = rows.filter((r) => r.open != null && r.high != null && r.low != null && r.high > r.low);
+  if (!real.length) return 0;
+  const days = real.map((r) => r.day), opens = real.map((r) => r.open), highs = real.map((r) => r.high), lows = real.map((r) => r.low), closes = real.map((r) => r.close);
+  const res = await sql`UPDATE price_daily p SET open = t.o, high = t.h, low = t.l, close = t.c
+    FROM unnest(${days}::text[], ${opens}::float8[], ${highs}::float8[], ${lows}::float8[], ${closes}::float8[]) AS t(d, o, h, l, c)
+    WHERE p.symbol = ${symbol} AND p.day = t.d::date AND p.open = p.high AND p.high = p.low AND p.low = p.close AND p.src LIKE 'backfill%' RETURNING 1`;
   return res.length;
 }
 
