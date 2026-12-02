@@ -289,6 +289,8 @@
   "dv_scope_local": "All assets + local prices by country",
   "dv_scope_all": "All assets",
   "dv_plans_note": "Prices are USD per month and can change. Free keys need approval; paid keys activate automatically after the payment is confirmed. Enterprise or higher limits:",
+  "dv_app_note": "Paid plans are not sold inside the app. To subscribe or renew, open the developers page on our website — your plan and API key are exactly the same there.",
+  "dv_app_btn": "Open the website",
   "dv_contact_us": "contact us",
   "dv_getkey": "Get a key",
   "dv_email": "Email",
@@ -493,9 +495,11 @@
    "We also offer calculators for gold value, zakat, profit and units, a currency converter and price alerts."
   ],
   "privacy": [
-   "We do not ask for accounts or personal data. We store only your language, country and theme choice in your browser.",
+   "Radar Price is provided by Radar Price. The site has no accounts or logins. If you use the contact form, set a price alert or request an API key, we store the details you give us (such as your email address) only to run that feature. Your language, country and theme choices are stored in your browser.",
    "Ads, when enabled, are served by Google AdSense, which may use cookies to show relevant ads. You can manage this in your Google ad settings.",
-   "We count visits with our own first-party counter. For each page view we store only the page path, the name of the referring site, the country, the device type and the language. We never store IP addresses, cookies or anything that identifies you, and these statistics are used only in aggregate to improve the site."
+   "We count visits with our own first-party counter. For each page view we store only the page path, the name of the referring site, the country, the device type and the language. This counter never stores IP addresses, cookies or anything that identifies you, and these statistics are used only in aggregate to improve the site.",
+   "We use Google Analytics to understand, in aggregate, how visitors use the site. Google Analytics collects usage data such as the pages visited, approximate location, and device and browser type, and sets cookies for this purpose, under Google's own privacy policy. In the European Economic Area, the United Kingdom and Switzerland, analytics and advertising storage are disabled by default. We never use this data to identify individual visitors, and you can opt out at any time with the Google Analytics opt-out browser add-on.",
+   "Contact messages also record the network address they were sent from, so we can reply and prevent abuse. You can ask us to delete your data at any time — see the data deletion page."
   ],
   "contact": [
    "Questions, corrections or partnership requests: please use the contact address published on this page once the site is live.",
@@ -505,7 +509,9 @@
    "By using {site} you agree to these terms. The site is provided for general information.",
    "Prices, charts and estimates are indicative, may be delayed or wrong, and must not be used as the only basis for a trade or purchase.",
    "You may not copy the data in bulk or resell it. For automated access use our free API and credit the site.",
-   "We may change or stop any part of the service at any time and we are not liable for losses from its use."
+   "We may change or stop any part of the service at any time and we are not liable for losses from its use.",
+   "The service is provided by Radar Price.",
+   "If you buy a paid API plan and cancel, we refund the unused part of the current period in proportion to the days not used; the day you cancel counts as a used day. This does not apply if the plan was revoked for breaching these terms."
   ],
   "disclaimer": [
    "{site} is not a broker, bank or financial adviser and gives no investment advice.",
@@ -515,7 +521,8 @@
   "cookies": [
    "We use only the browser storage needed to remember your language, country and theme.",
    "Ads, when enabled, are served by Google AdSense, which may set cookies to show relevant ads. You can manage this in your Google ad settings.",
-   "Visitors in regions that require consent will be asked before advertising cookies are used."
+   "Visitors in regions that require consent will be asked before advertising cookies are used.",
+   "Analytics cookies: Google Analytics sets cookies (such as _ga) to count visits and measure how the site is used in aggregate. In the European Economic Area, the United Kingdom and Switzerland, these cookies stay disabled by default."
   ],
   "developers": [
    "Our price API is free for small projects. Create a key below and send it in the x-api-key header.",

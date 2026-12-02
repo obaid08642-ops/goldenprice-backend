@@ -334,6 +334,8 @@
   "dv_plan_label": "Plano",
   "dv_plans": "Mga plano",
   "dv_plans_note": "Ang mga presyo ay USD bawat buwan at maaaring magbago. Kailangan ng pag-apruba ang mga libreng key; awtomatikong maa-activate ang mga bayad na key pagkatapos makumpirma ang bayad. Enterprise o mas mataas na limit:",
+  "dv_app_note": "Hindi ibinebenta ang mga bayad na plano sa loob ng app. Para mag-subscribe o mag-renew, buksan ang pahina ng mga developer sa aming website — eksaktong pareho ang iyong plano at API key doon.",
+  "dv_app_btn": "Buksan ang website",
   "dv_price": "Presyo",
   "dv_purpose": "Ano ang bubuuin mo? (opsyonal)",
   "dv_quick": "Mabilis na pagsisimula",
@@ -493,9 +495,11 @@
    "Nag-aalok din kami ng calculator para sa halaga ng ginto, zakat, kita at unit, currency converter, at price alert."
   ],
   "privacy": [
-   "Hindi kami humihingi ng account o personal na datos. Itinatago lamang namin sa browser mo ang pinili mong wika, bansa at tema.",
+   "Ang Radar Price ay ibinibigay ng Radar Price. Walang account o login ang site. Kung gagamitin mo ang contact form, magtatakda ng price alert o hihingi ng API key, iimbakin lamang namin ang mga detalyeng ibinigay mo (gaya ng email address mo) upang patakbuhin ang feature na iyon. Ang mga pinili mong wika, bansa at tema ay iniimbak sa browser mo.",
    "Kapag naka-enable ang ads, ipinapakita ang mga ito ng Google AdSense, na maaaring gumamit ng cookies para magpakita ng kaugnay na ads. Mapamamahalaan mo ito sa iyong Google ad settings.",
-   "Binibilang namin ang mga pagbisita gamit ang sarili naming counter. Sa bawat pagtingin sa pahina, iniimbak lamang namin ang landas ng pahina, ang pangalan ng site na pinanggalingan mo, ang bansa, ang uri ng device at ang wika. Hindi kami kailanman nag-iimbak ng mga IP address, cookies o anumang bagay na kumikilala sa iyo, at ang mga estadistikang ito ay ginagamit lamang nang pinagsama-sama upang mapabuti ang site."
+   "Binibilang namin ang mga pagbisita gamit ang sarili naming counter. Sa bawat pagtingin sa pahina, iniimbak lamang namin ang landas ng pahina, ang pangalan ng site na pinanggalingan mo, ang bansa, ang uri ng device at ang wika. Hindi kailanman nag-iimbak ang counter na ito ng mga IP address, cookies o anumang bagay na kumikilala sa iyo, at ang mga estadistikang ito ay ginagamit lamang nang pinagsama-sama upang mapabuti ang site.",
+   "Gumagamit kami ng Google Analytics upang maunawaan, nang pinagsama-sama, kung paano ginagamit ng mga bisita ang site. Nangongolekta ang Google Analytics ng datos sa paggamit gaya ng mga pahinang binisita, tinatayang lokasyon, at uri ng device at browser, at nagtatakda ng cookies para sa layuning ito, sa ilalim ng sariling patakaran sa privacy ng Google. Sa European Economic Area, United Kingdom at Switzerland, naka-disable bilang default ang analytics at advertising storage. Hindi namin kailanman ginagamit ang datos na ito upang kilalanin ang mga indibidwal na bisita, at maaari kang mag-opt out anumang oras gamit ang Google Analytics opt-out browser add-on.",
+   "Itinatala rin ng mga mensahe sa contact ang network address kung saan ipinadala ang mga ito, upang makasagot kami at maiwasan ang pang-aabuso. Maaari mong hilingin sa amin na burahin ang datos mo anumang oras — tingnan ang pahina ng pagbura ng datos."
   ],
   "contact": [
    "Mga tanong, pagwawasto o kahilingan sa partnership: gamitin ang contact address na nakalathala sa pahinang ito kapag live na ang site.",
@@ -505,7 +509,9 @@
    "Sa paggamit ng {site}, sumasang-ayon ka sa mga tuntuning ito. Ibinibigay ang site para sa pangkalahatang impormasyon.",
    "Ang mga presyo, chart at tantiya ay tinatayang lamang, maaaring may pagkaantala o mali, at hindi dapat gamitin bilang tanging batayan sa anumang kalakalan o pagbili.",
    "Hindi ka maaaring kopyahin nang maramihan o ibenta muli ang datos. Para sa automated na access, gamitin ang libreng API namin at pakilagay ang credit sa site.",
-   "Maaari naming baguhin o itigil ang anumang bahagi ng serbisyo anumang oras, at hindi kami mananagot sa pagkalugi mula sa paggamit nito."
+   "Maaari naming baguhin o itigil ang anumang bahagi ng serbisyo anumang oras, at hindi kami mananagot sa pagkalugi mula sa paggamit nito.",
+   "Ang serbisyo ay ibinibigay ng Radar Price.",
+   "Kung bibili ka ng bayad na API plan at kakanselahin mo ito, ibabalik namin ang hindi pa nagamit na bahagi ng kasalukuyang panahon nang proporsyonal sa mga araw na hindi nagamit; ang araw ng pagkansela ay binibilang bilang araw na nagamit na. Hindi ito nalalapat kung binawi ang plan dahil sa paglabag sa mga tuntuning ito."
   ],
   "disclaimer": [
    "Hindi broker, bangko, o financial adviser ang {site} at hindi nagbibigay ng payo sa pamumuhunan.",
@@ -515,7 +521,8 @@
   "cookies": [
    "Gumagamit lamang kami ng browser storage na kailangan para maalala ang iyong wika, bansa at tema.",
    "Kapag naka-enable ang ads, maaaring magtakda ng cookies ang Google AdSense para magpakita ng kaugnay na ads. Mapamamahalaan mo ito sa iyong Google ad settings.",
-   "Hihingin ang pahintulot ng mga bisita sa mga rehiyong nangangailangan nito bago gamitin ang advertising cookies."
+   "Hihingin ang pahintulot ng mga bisita sa mga rehiyong nangangailangan nito bago gamitin ang advertising cookies.",
+   "Analytics cookies: nagtatakda ang Google Analytics ng cookies (gaya ng _ga) upang bilangin ang mga pagbisita at sukatin kung paano ginagamit ang site nang pinagsama-sama. Sa European Economic Area, United Kingdom at Switzerland, nananatiling naka-disable bilang default ang mga cookie na ito."
   ],
   "developers": [
    "Libre ang aming price API para sa maliliit na proyekto. Gumawa ng key sa ibaba at ipadala ito sa x-api-key header.",
