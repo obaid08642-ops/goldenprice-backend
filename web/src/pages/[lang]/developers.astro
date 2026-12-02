@@ -53,6 +53,7 @@ const boot = JSON.stringify({ api, kinds: KINDS, catNames, ui, assets: ASSETS.ma
         <label>{t(lang, "dv_purpose")}<input name="purpose" /></label>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <button class="btn" type="submit" id="req-btn">{t(lang, "dv_req_free")}</button><div class="msg" id="req-msg" role="status"></div></form>
+      <div class="k" id="app-note" hidden><p>{t(lang, "dv_app_note")}</p><p><a class="btn" href={`https://radarprice.org/${lang}/developers/`} target="_system" rel="noopener">{t(lang, "dv_app_btn")}</a></p></div>
       <div id="status-box" hidden><h3>{t(lang, "dv_your_request")}</h3><div id="status-text" class="msg"></div><pre id="key-out" hidden></pre></div>
       <form class="form" id="chk-form"><div class="conv"><label>{t(lang, "dv_req_id")}<input name="id" inputmode="numeric" /></label><label>{t(lang, "dv_status_code")}<input name="token" /></label></div><button class="btn" type="submit">{t(lang, "dv_check")}</button></form>
     </section>
@@ -82,6 +83,14 @@ curl -H "x-api-key: YOUR_KEY" ${api}/v1/rates`}</pre>
     const plan = $("plan") as HTMLSelectElement;
     const sync = () => { const free = plan.value === "free"; $("pay-row").hidden = free; $("all-row").hidden = !(plan.value === "pro" || plan.value === "business"); $("req-btn").textContent = free ? ui.reqFree : ui.cont; };
     plan.addEventListener("change", sync); sync();
+    // Store apps (owner decision 2026-12-02): no payments inside the app — paid
+    // plans leave the select entirely, the free plan stays fully usable, and a
+    // note links out to the website developers page for subscriptions.
+    if ((window as any).Capacitor) {
+      for (const o of [...plan.options]) if (o.value !== "free") o.remove();
+      plan.value = "free"; sync();
+      $("app-note").hidden = false;
+    }
     // only offer payment methods the server has switched on
     fetch(`${boot.api}/v1/plans`).then((r) => r.json()).then((j) => { const sel = document.querySelector('select[name="provider"]') as HTMLSelectElement; for (const o of [...sel.options]) if (j.providers && !j.providers[o.value]) o.remove(); if (j.providers && !sel.options.length) { for (const o of [...plan.options]) if (o.value !== "free") o.remove(); } }).catch(() => {});
     const fill = (s: string, v: Record<string, string | number>) => String(s || "").replace(/\{(\w+)\}/g, (_m, n) => String(v[n] ?? ""));
