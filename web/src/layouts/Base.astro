@@ -80,7 +80,7 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
         {pageExists(lang, country, "compare", allSlugs) && <a href={url(lang, country.code, "compare")}>{t(lang, "nav_compare")}</a>}
         {hasCosts(country.code) && <a href={url(lang, country.code, "costs")}>{t(lang, "nav_costs")}</a>}
         <a href={`/${lang}/news/`}>{t(lang, "nw_title")}</a>
-        <a href="/en/developers/">{t(lang, "nav_dev")}</a>
+        <a href={`/${lang}/developers/`}>{t(lang, "nav_dev")}</a>
       </div>
     </div>
     <select class="sel" id="sel-country" hidden={tail} aria-label={t(lang, "country")}>
