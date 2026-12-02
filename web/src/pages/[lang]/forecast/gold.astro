@@ -31,7 +31,7 @@ const jsonld = [
   { "@context": "https://schema.org", "@type": "WebPage", name: `${t(lang, "fc_title")} | ${SITE_NAME}`, description: t(lang, "fc_desc"), url: `${site}/${lang}/forecast/gold/`, dateModified: FC.checkedAt },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/${lang}/` }, { "@type": "ListItem", position: 2, name: t(lang, "fc_title"), item: `${site}/${lang}/forecast/gold/` }] },
   { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
-  { "@context": "https://schema.org", "@type": "Dataset", name: t(lang, "fc_table"), description: t(lang, "fc_note"), dateModified: FC.checkedAt, creator: { "@type": "Organization", name: SITE_NAME } },
+  { "@context": "https://schema.org", "@type": "Dataset", name: t(lang, "fc_table"), description: `${t(lang, "fc_desc")} ${t(lang, "fc_note")}`, license: `${site}/${lang}/terms/`, dateModified: FC.checkedAt, creator: { "@type": "Organization", name: SITE_NAME } },
 ];
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/forecast/gold/`} alternates={alternates} title={`${t(lang, "fc_title")} | ${SITE_NAME}`} description={t(lang, "fc_desc")} jsonld={jsonld}>
