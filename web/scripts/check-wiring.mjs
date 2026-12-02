@@ -34,14 +34,20 @@ const combos = new Set();
 for (const c of countries) for (const l of [...c.langs, "en"]) combos.add(`${l}-${c.code.toLowerCase()}`);
 const kwDir = path.join(root, "src/data/keywords");
 const kwFiles = fs.readdirSync(kwDir).filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5));
+// Since the Round-2 keyword rebuild, a combo's data is stored as one or more
+// CHUNK files ("<lang>-<cc>.json", "<lang>-<cc>.x1.json", "<lang>-<cc>.x2.json", …)
+// that web/src/data/keywords.ts merges at load. The combo a file belongs to is
+// its name with any ".xN" chunk suffix stripped.
+const comboOf = (f) => f.replace(/\.x\d+$/, "");
 for (const f of kwFiles) {
-  if (!combos.has(f)) fail(`keywords/${f}.json is not a language-country combo in the matrix`);
+  if (!combos.has(comboOf(f))) fail(`keywords/${f}.json is not a language-country combo in the matrix`);
   try {
     const d = JSON.parse(fs.readFileSync(path.join(kwDir, f + ".json"), "utf8"));
     if (!d || typeof d !== "object" || !Object.keys(d).length) fail(`keywords/${f}.json is empty or not an object`);
   } catch (e) { fail(`keywords/${f}.json is not valid JSON: ${e.message}`); }
 }
-for (const c of combos) if (!kwFiles.includes(c)) fail(`matrix combo ${c} has no keyword file`);
+const coveredCombos = new Set(kwFiles.map(comboOf));
+for (const c of combos) if (!coveredCombos.has(c)) fail(`matrix combo ${c} has no keyword file`);
 
 // --- 4. template keys exist in en.json ---
 const en = JSON.parse(read("src/i18n/lang/en.json"));
