@@ -61,8 +61,18 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
   </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VHDQWFSFRM"></script>
   {/* Google AdSense loader (owner account). Manual ad units only — placements are
-      fixed in the templates via AdSlot; no pop-ups or vignettes are ever injected. */}
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3802691403744261" crossorigin="anonymous"></script>
+      fixed in the templates via AdSlot; no pop-ups or vignettes are ever injected.
+      The loader is injected only on the website: inside the store apps (Capacitor)
+      it must not run — AdSense is a web product; app advertising would be AdMob. */}
+  <script is:inline>
+    if (!window.Capacitor) {
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3802691403744261";
+      s.crossOrigin = "anonymous";
+      document.head.appendChild(s);
+    }
+  </script>
   {/* Search-engine verification — the owner's real codes (sent 2026-11-29). Google is also verified via the Cloudflare DNS TXT record carrying the same token. Baidu/Naver metas are added only if the owner registers there. */}
   <meta name="google-site-verification" content="DX9CzusdB3z5W-ZqIhYq6GMlzpkJQQD668kngYyVcz0" />
   <meta name="msvalidate.01" content="AE7F547D2F1B5ADD74B09F3E0B22CEC5" />
