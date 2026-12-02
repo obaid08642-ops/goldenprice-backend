@@ -25,6 +25,8 @@ const ui = { ok: t(lang, legal === "contact" ? "contact_ok" : "dev_key"), err: t
       <section class="card prose"><p><a href={`/${lang}/data-deletion/`}>{DELETION[lang].privacyLinkLabel}</a> — {DELETION[lang].privacyLinkLine}</p></section>
     )}
     {legal === "contact" && (
+      <>
+      <section class="card prose"><p>{t(lang, "contact")}: <a href="mailto:support@radarprice.org">support@radarprice.org</a></p></section>
       <section class="card"><h2>{t(lang, "contact_title")}</h2>
         <form class="form" id="contact-form" novalidate>
           <label>{t(lang, "contact_name")}<input name="name" required autocomplete="name" /></label>
@@ -32,6 +34,7 @@ const ui = { ok: t(lang, legal === "contact" ? "contact_ok" : "dev_key"), err: t
           <label>{t(lang, "contact_msg")}<textarea name="message" required></textarea></label>
           <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <button class="btn" type="submit">{t(lang, "contact_send")}</button><div class="msg" id="form-msg" role="status"></div></form></section>
+      </>
     )}
 
   </main>
