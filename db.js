@@ -23,6 +23,10 @@ export async function initDb() {
   await sql`CREATE TABLE IF NOT EXISTS api_keys (key TEXT PRIMARY KEY, email TEXT NOT NULL, purpose TEXT, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), disabled BOOLEAN NOT NULL DEFAULT false)`;
   await sql`CREATE TABLE IF NOT EXISTS alerts (id SERIAL PRIMARY KEY, email TEXT NOT NULL, sym TEXT NOT NULL, dir TEXT NOT NULL, target DOUBLE PRECISION NOT NULL, label TEXT, lang TEXT, token TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), fired_at TIMESTAMPTZ)`;
   await sql`CREATE TABLE IF NOT EXISTS push_tokens (token TEXT PRIMARY KEY, platform TEXT, lang TEXT, cc TEXT, updated_at TIMESTAMPTZ NOT NULL DEFAULT now())`;
+  await sql`CREATE TABLE IF NOT EXISTS push_subscriptions (endpoint TEXT PRIMARY KEY, p256dh TEXT NOT NULL, auth TEXT NOT NULL, lang TEXT, cc TEXT, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), updated_at TIMESTAMPTZ NOT NULL DEFAULT now())`;
+  await sql`CREATE TABLE IF NOT EXISTS push_alerts (id SERIAL PRIMARY KEY, endpoint TEXT NOT NULL, sub_hash TEXT NOT NULL, sym TEXT NOT NULL, dir TEXT NOT NULL, target DOUBLE PRECISION NOT NULL, label TEXT, currency TEXT, lang TEXT, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), last_fired_at TIMESTAMPTZ, active BOOLEAN NOT NULL DEFAULT true)`;
+  await sql`CREATE INDEX IF NOT EXISTS push_alerts_active ON push_alerts (sym) WHERE active`;
+  await sql`CREATE INDEX IF NOT EXISTS push_alerts_sub ON push_alerts (sub_hash) WHERE active`;
   await sql`CREATE TABLE IF NOT EXISTS page_hits (day DATE NOT NULL, path TEXT NOT NULL, ref TEXT NOT NULL DEFAULT '', country TEXT NOT NULL DEFAULT '', device TEXT NOT NULL DEFAULT '', lang TEXT NOT NULL DEFAULT '', hits INT NOT NULL DEFAULT 0, PRIMARY KEY (day, path, ref, country, device, lang))`;
   await sql`CREATE TABLE IF NOT EXISTS api_hits (day DATE NOT NULL, client_id INT NOT NULL, hits INT NOT NULL DEFAULT 0, PRIMARY KEY (day, client_id))`;
   await sql`CREATE INDEX IF NOT EXISTS alerts_active ON alerts (sym) WHERE fired_at IS NULL`;
@@ -127,6 +131,20 @@ export async function addAlert(a) { if (!sql) return false; await sql`INSERT INT
 export async function activeAlerts() { if (!sql) return []; return sql`SELECT id, email, sym, dir, target, label, lang, token FROM alerts WHERE fired_at IS NULL AND created_at > now() - interval '90 days'`; } // alerts expire after 90 days
 export async function markAlertFired(id) { if (!sql) return; await sql`UPDATE alerts SET fired_at = now() WHERE id = ${id}`; }
 export async function cancelAlert(token) { if (!sql) return 0; return (await sql`DELETE FROM alerts WHERE token = ${token} AND fired_at IS NULL RETURNING 1`).length; }
+
+// ---- web push alerts: browser PushManager subscriptions + one-shot threshold alerts.
+// Targets are stored in the canonical (USD) price, exactly like email alerts; label
+// keeps the visitor-facing "amount CUR" text for the notification body. sub_hash is
+// sha256(endpoint) — the only handle the client needs for list/delete, so the raw
+// endpoint never travels in a URL.
+export async function savePushSubscription(s) { if (!sql) return false; await sql`INSERT INTO push_subscriptions (endpoint, p256dh, auth, lang, cc) VALUES (${s.endpoint}, ${s.p256dh}, ${s.auth}, ${s.lang}, ${s.cc}) ON CONFLICT (endpoint) DO UPDATE SET p256dh = EXCLUDED.p256dh, auth = EXCLUDED.auth, lang = EXCLUDED.lang, cc = EXCLUDED.cc, updated_at = now()`; return true; }
+export async function addPushAlert(a) { if (!sql) return false; await sql`INSERT INTO push_alerts (endpoint, sub_hash, sym, dir, target, label, currency, lang) VALUES (${a.endpoint}, ${a.subHash}, ${a.sym}, ${a.dir}, ${a.target}, ${a.label}, ${a.currency}, ${a.lang})`; return true; }
+export async function countPushAlerts(endpoint) { if (!sql) return 0; const r = await sql`SELECT count(*)::int AS n FROM push_alerts WHERE endpoint = ${endpoint} AND active`; return r[0]?.n || 0; }
+export async function activePushAlerts() { if (!sql) return []; return sql`SELECT a.id, a.sym, a.dir, a.target, a.label, a.currency, a.lang, s.endpoint, s.p256dh, s.auth, s.cc FROM push_alerts a JOIN push_subscriptions s ON s.endpoint = a.endpoint WHERE a.active AND a.created_at > now() - interval '90 days'`; } // same 90-day expiry as email alerts
+export async function markPushAlertFired(id) { if (!sql) return; await sql`UPDATE push_alerts SET active = false, last_fired_at = now() WHERE id = ${id}`; }
+export async function listPushAlerts(subHash) { if (!sql) return []; return sql`SELECT id, sym, dir, target, label, currency, created_at FROM push_alerts WHERE sub_hash = ${subHash} AND active ORDER BY id DESC LIMIT 20`; }
+export async function deletePushAlert(id, subHash) { if (!sql) return 0; return (await sql`DELETE FROM push_alerts WHERE id = ${id} AND sub_hash = ${subHash} RETURNING 1`).length; }
+export async function deletePushSubscription(endpoint) { if (!sql) return; await sql`DELETE FROM push_alerts WHERE endpoint = ${endpoint}`; await sql`DELETE FROM push_subscriptions WHERE endpoint = ${endpoint}`; }
 
 // First-party page-view counter (privacy-light: path + referrer HOST + country only, no IPs, no cookies).
 export async function recordHit(p, ref, country, device, lang) {

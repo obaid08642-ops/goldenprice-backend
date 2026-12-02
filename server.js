@@ -32,7 +32,8 @@ import { getNews } from "./news.js";
 import { fetchIndustrial, fetchFred, FRED } from "./sources.js";
 import { loadMonthly } from "./monthly.js";
 import { sql as dbSql } from "./db.js";
-import { dbEnabled, initDb, recordPrice, pruneTicks, dailyHistory, recentTicks, listSymbols, bulkDaily, repairDailyOhlc, overviewStats, saveContact, createKey, keyActive, addAlert, activeAlerts, markAlertFired, cancelAlert, recordHit, hitsStats, apiStats } from "./db.js";
+import { dbEnabled, initDb, recordPrice, pruneTicks, dailyHistory, recentTicks, listSymbols, bulkDaily, repairDailyOhlc, overviewStats, saveContact, createKey, keyActive, addAlert, activeAlerts, markAlertFired, cancelAlert, savePushSubscription, addPushAlert, countPushAlerts, activePushAlerts, markPushAlertFired, listPushAlerts, deletePushAlert, deletePushSubscription, recordHit, hitsStats, apiStats } from "./db.js";
+import webpush from "web-push";
 
 // ---------- paths ----------
 const __filename = fileURLToPath(import.meta.url);
@@ -1504,6 +1505,96 @@ app.post("/api/push/register", async (req, res) => {
   } catch { res.status(500).json({ ok: false, error: "failed" }); }
 });
 
+// ---- web push alerts: browsers subscribe via PushManager (the service worker
+// shows the notification); one-shot threshold alerts, the push twin of the email
+// alerts below. Ships dark: without VAPID_PUBLIC_KEY/VAPID_PRIVATE_KEY the send
+// path no-ops and /api/push/key answers 204 so the site hides the control. ----
+const VAPID_PUBLIC_KEY = process.env.VAPID_PUBLIC_KEY || "";
+const VAPID_PRIVATE_KEY = process.env.VAPID_PRIVATE_KEY || "";
+const VAPID_SUBJECT = process.env.VAPID_SUBJECT || "mailto:support@radarprice.org";
+let pushReady = false;
+if (VAPID_PUBLIC_KEY && VAPID_PRIVATE_KEY) {
+  try { webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY); pushReady = true; console.log("push alerts: VAPID configured — web push sending enabled"); }
+  catch (e) { console.error("push alerts: invalid VAPID config — sending disabled:", e.message || e); }
+}
+if (!pushReady) console.log("push alerts: VAPID keys not set — web push sending disabled (feature dark)");
+const subHashOf = (endpoint) => crypto.createHash("sha256").update(String(endpoint)).digest("hex");
+const validEndpoint = (u) => typeof u === "string" && u.startsWith("https://") && u.length >= 32 && u.length <= 1024;
+
+app.get("/api/push/key", (req, res) => {
+  if (!VAPID_PUBLIC_KEY) return res.status(204).end();
+  res.set("Cache-Control", "no-store").json({ ok: true, key: VAPID_PUBLIC_KEY });
+});
+app.post("/api/push/subscribe", async (req, res) => {
+  if (!dbSql) return res.status(503).json({ ok: false, error: "storage unavailable" });
+  if (limited(clientIp(req), "pushsub", 10, 3600 * 1000)) return res.status(429).json({ ok: false, error: "too many requests" });
+  const b = req.body || {}, s = b.subscription || b, keys = s.keys || {};
+  const endpoint = clean(s.endpoint, 1024), p256dh = clean(keys.p256dh, 256), auth = clean(keys.auth, 256);
+  if (!validEndpoint(endpoint) || p256dh.length < 16 || auth.length < 8) return res.status(400).json({ ok: false, error: "invalid subscription" });
+  try { await savePushSubscription({ endpoint, p256dh, auth, lang: clean(b.lang, 5), cc: clean(b.cc, 2).toUpperCase() }); res.json({ ok: true, sub: subHashOf(endpoint) }); }
+  catch { res.status(500).json({ ok: false, error: "failed" }); }
+});
+app.post("/api/push/alerts", async (req, res) => {
+  const b = req.body || {};
+  if (b.website) return res.json({ ok: true });
+  if (!dbSql) return res.status(503).json({ ok: false, error: "storage unavailable" });
+  if (limited(clientIp(req), "pushalerts", 10, 3600 * 1000)) return res.status(429).json({ ok: false, error: "too many requests" });
+  const endpoint = clean(b.endpoint, 1024), sym = clean(b.sym, 20).toUpperCase(), dir = b.dir === "below" ? "below" : "above", target = Number(b.target);
+  if (!validEndpoint(endpoint) || !BY_SYM[sym] || !Number.isFinite(target) || target <= 0) return res.status(400).json({ ok: false, error: "invalid input" });
+  try {
+    const keys = b.keys || {}; // a create may carry the subscription keys (first visit): upsert so the alert can actually fire
+    if (clean(keys.p256dh, 256).length >= 16 && clean(keys.auth, 256).length >= 8) await savePushSubscription({ endpoint, p256dh: clean(keys.p256dh, 256), auth: clean(keys.auth, 256), lang: clean(b.lang, 5), cc: clean(b.cc, 2).toUpperCase() });
+    if ((await countPushAlerts(endpoint)) >= 10) return res.status(400).json({ ok: false, error: "alert limit reached" });
+    if (!(await addPushAlert({ endpoint, subHash: subHashOf(endpoint), sym, dir, target, label: clean(b.label, 60), currency: clean(b.currency, 8).toUpperCase(), lang: clean(b.lang, 8) }))) return res.status(503).json({ ok: false, error: "storage unavailable" });
+  } catch { return res.status(500).json({ ok: false, error: "failed" }); }
+  res.json({ ok: true });
+});
+app.get("/api/push/alerts", async (req, res) => {
+  if (!dbSql) return res.status(503).json({ ok: false, error: "storage unavailable" });
+  const sub = clean(req.query.sub, 64);
+  if (!/^[a-f0-9]{64}$/.test(sub)) return res.status(400).json({ ok: false, error: "invalid sub" });
+  try { res.json({ ok: true, alerts: await listPushAlerts(sub) }); } catch { res.status(500).json({ ok: false, error: "failed" }); }
+});
+app.delete("/api/push/alerts/:id", async (req, res) => {
+  if (!dbSql) return res.status(503).json({ ok: false, error: "storage unavailable" });
+  const sub = clean(req.query.sub, 64), id = Number(req.params.id);
+  if (!/^[a-f0-9]{64}$/.test(sub) || !Number.isInteger(id) || id <= 0) return res.status(400).json({ ok: false, error: "invalid input" });
+  try { const n = await deletePushAlert(id, sub); res.json({ ok: true, deleted: n }); } catch { res.status(500).json({ ok: false, error: "failed" }); }
+});
+const pushAttempts = new Map(); // push alert id -> failed delivery attempts (in-memory; resets on deploy)
+async function checkPushAlerts() {
+  if (!pushReady || !dbSql) return; // dark until the owner sets the VAPID keys
+  let list; try { list = await activePushAlerts(); } catch { return; }
+  for (const a of list) {
+    const p = cache.prices[a.sym]?.price;
+    if (p == null || !((a.dir === "above" && p >= a.target) || (a.dir === "below" && p <= a.target))) continue;
+    if ((pushAttempts.get(a.id) || 0) >= 10) continue;
+    const site = process.env.SITE_URL || "https://radarprice.org";
+    const name = BY_SYM[a.sym]?.name || a.sym;
+    const lang = /^[a-z-]{2,8}$/.test(a.lang || "") ? a.lang : "en";
+    const ar = lang === "ar";
+    const title = ar
+      ? `تنبيه سعر: ${name} ${a.dir === "above" ? "تجاوز" : "انخفض دون"} ${a.label || a.target}`
+      : `Price alert: ${name} ${a.dir === "above" ? "rose above" : "fell below"} ${a.label || a.target}`;
+    const body = ar
+      ? `${name} تجاوز هدفك (${a.label || a.target}). لن يتكرر هذا التنبيه.`
+      : `${name} has crossed your target (${a.label || a.target}). This alert will not repeat.`;
+    // Deep link mirrors the site's own URL rules (paths.ts): tail assets live on
+    // /{lang}/p/{slug}/, gold IS the country home, other core assets live under
+    // the subscriber's country — the page the alert was created from.
+    const meta = BY_SYM[a.sym], cc = String(a.cc || "").toLowerCase();
+    const path = meta?.tail ? `/${lang}/p/${meta.slug}/` : a.sym === "GOLD" && cc ? `/${lang}/${cc}/` : cc && meta?.slug ? `/${lang}/${cc}/${meta.slug}/` : `/${lang}/`;
+    const payload = JSON.stringify({ title, body, url: `${site}${path}` });
+    try {
+      await webpush.sendNotification({ endpoint: a.endpoint, keys: { p256dh: a.p256dh, auth: a.auth } }, payload);
+      pushAttempts.delete(a.id); await markPushAlertFired(a.id).catch(() => {});
+    } catch (e) {
+      if (e && (e.statusCode === 404 || e.statusCode === 410)) { pushAttempts.delete(a.id); await deletePushSubscription(a.endpoint).catch(() => {}); } // subscription is gone for good
+      else { pushAttempts.set(a.id, (pushAttempts.get(a.id) || 0) + 1); console.error("push alert send error", a.id, e?.statusCode || "", e?.message || e); }
+    }
+  }
+}
+
 mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean, getOverview: getOverviewBody, getRates: () => RATES, BY_SYM, CATALOG, sendMail });
 app.post("/api/alerts", async (req, res) => {
   const b = req.body || {};
@@ -1538,7 +1629,7 @@ async function checkPriceAlerts() {
     if (ok) { alertAttempts.delete(a.id); await markAlertFired(a.id).catch(() => {}); }
     else alertAttempts.set(a.id, (alertAttempts.get(a.id) || 0) + 1);
   }
-}setInterval(() => checkPriceAlerts().catch(() => {}), 5 * 60 * 1000);
+}setInterval(() => { checkPriceAlerts().catch(() => {}); checkPushAlerts().catch(() => {}); }, 5 * 60 * 1000);
 
 // ---------- start ----------
 initDb().then((on) => console.log(on ? "DB ready" : "DB disabled (no DATABASE_URL)")).catch((e) => console.error("DB init failed", e.message || e));

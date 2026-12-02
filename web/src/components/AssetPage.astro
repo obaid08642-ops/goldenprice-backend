@@ -164,6 +164,9 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
           <button id="wl-star" class="wl-star" type="button" aria-pressed="false" aria-label={t(lang, "wl_add")} title={t(lang, "wl_add")} data-add={t(lang, "wl_add")} data-remove={t(lang, "wl_remove")} hidden>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z" /></svg>
           </button>
+          <button id="push-bell" class="wl-star al-bell" type="button" aria-label={t(lang, "push_btn")} title={t(lang, "push_btn")} hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.73 21a2 2 0 0 1-3.46 0" /></svg>
+          </button>
           <div id="hero" set:html={renderHero(c)} />
           <div class="rg" id="ranges">
             <button data-days="1" class="on" type="button">{t(lang, "r1d")}</button><button data-days="7" type="button">{t(lang, "r1w")}</button><button data-days="30" type="button">{t(lang, "r1m")}</button><button data-days="365" type="button">{t(lang, "r1y")}</button><button data-days="1825" type="button">{t(lang, "r5y")}</button><button data-days="3650" type="button">{t(lang, "rall")}</button>
@@ -174,6 +177,17 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
         </section>
         {!isIdx && <aside class="side" id="side" set:html={renderSide(c)} />}
       </div>
+    )}
+
+    {view === "asset" && (
+      <section class="card" id="push-alert" data-push-saved={t(lang, "push_saved")} data-push-err={t(lang, "push_err")} data-push-denied={t(lang, "push_denied")} data-push-unsupported={t(lang, "push_unsupported")} data-push-del={t(lang, "push_del")} hidden>
+        <h2>{t(lang, "push_btn")}</h2>
+        <form class="form" id="push-form" novalidate>
+          <div class="conv"><label>{t(lang, "alert_target", { cur: isFx ? a.code : isIdx ? t(lang, "u_point") : a.nativeCur ? country.cur : country.cur })}<input name="target" id="push-target" type="number" inputmode="decimal" step="any" required /></label>
+            <label>&nbsp;<select name="dir" id="push-dir"><option value="above">{t(lang, "alert_above")}</option><option value="below">{t(lang, "alert_below")}</option></select></label></div>
+          <button class="btn" type="submit">{t(lang, "alert_submit")}</button><div class="msg" id="push-msg" role="status"></div><div class="k small">{t(lang, "push_note")}</div></form>
+        <div id="push-mine" hidden><h3>{t(lang, "push_mine")}</h3><ul class="palist" id="push-list"></ul></div>
+      </section>
     )}
 
     {isHome && <div class="stack" id="cats" set:html={homeCatsTop} />}
