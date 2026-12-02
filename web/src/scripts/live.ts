@@ -4,7 +4,7 @@ import { ASSETS, perUnit, TROY_OZ_G } from "../data/assets";
 import { COUNTRIES } from "../data/countries";
 import { registerDict } from "../i18n/ui";
 import { fmt } from "../lib/format";
-import { renderBars, renderCurrencies, renderHero, renderHomeCatRest, renderMarkets, renderMarketsAll, renderRates, renderSide, renderStats, renderTicker, renderUsed, local, type Ctx } from "../lib/render";
+import { renderBars, renderCurrencies, renderHero, renderHomeCatRest, renderMarkets, renderMarketsAll, renderRates, renderSide, renderStats, renderTicker, renderUsed, renderWeights, local, type Ctx } from "../lib/render";
 import { assetHref } from "../lib/paths";
 import type { Data } from "../lib/api";
 
@@ -39,6 +39,7 @@ if (page) {
     $("ticker")!.innerHTML = renderTicker(c);
     if (boot.view === "asset") {
       $("hero")!.innerHTML = renderHero(c);
+      if ($("weights")) $("weights")!.innerHTML = renderWeights(c);
       if ($("side")) $("side")!.innerHTML = renderSide(c);
       if ($("stats")) $("stats")!.innerHTML = renderStats(c);
       if ($("currencies")) $("currencies")!.innerHTML = renderCurrencies(c);
