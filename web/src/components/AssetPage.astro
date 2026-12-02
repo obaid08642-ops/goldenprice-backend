@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import AdSlot from "./AdSlot.astro";
 import "../i18n/load";
 import { ASSETS, CORE, hasFx, type Asset } from "../data/assets";
-import { COUNTRIES, TOP_CURRENCIES, langsFor, type Country } from "../data/countries";
+import { COUNTRIES, langsFor, type Country } from "../data/countries";
 import { LANG_CODES, type Lang } from "../data/languages";
 import { retailFor } from "../data/retail";
 import { keywordsFor } from "../data/keywords";
@@ -12,7 +12,7 @@ import { countryName, currencyName, fmt } from "../lib/format";
 import { getData } from "../lib/api";
 import { iconHtml } from "../lib/icons";
 import { url, assetHref, isPrimary, pageExists } from "../lib/paths";
-import { assetName, defaultUnit, hasPrice, local, renderBars, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderSide, renderStats, renderContent, renderTicker, renderHomeCats, renderUsed, unitLabel, type Ctx } from "../lib/render";
+import { allCurrencies, assetName, defaultUnit, hasPrice, local, renderBars, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderSide, renderStats, renderContent, renderTicker, renderHomeCats, renderUsed, renderWeights, unitLabel, type Ctx } from "../lib/render";
 
 interface Props { lang: Lang; country: Country; view: "asset" | "markets" | "rates" | "calc" | "compare"; asset?: Asset | null; tail?: boolean }
 const { lang, country, view, asset = null, tail = false } = Astro.props;
@@ -22,7 +22,9 @@ const slug = view === "asset" ? (asset!.slug === "gold" ? "" : asset!.slug) : vi
 const pagePath = tail ? `/${lang}/p/${asset!.slug}/` : url(lang, country.code, slug);
 const cn = countryName(lang, country.code);
 const a = asset ?? ASSETS[0];
-const unit = defaultUnit(a);
+// Precious metals open on the ounce (the unit their hero headlines, per the
+// owner's requirement); every other asset keeps its catalog default unit.
+const unit = a.kind === "precious" ? "ounce" : defaultUnit(a);
 const c: Ctx = { lang, country, asset: a, unit, data, retail };
 const aName = assetName(lang, a);
 const uName = unitLabel(lang, unit);
@@ -60,6 +62,24 @@ const buildDate = new Date().toISOString().slice(0, 10);
 
 const isHome = view === "asset" && !!asset && asset.slug === "gold" && !tail;
 const homeCatsHtml = isHome ? renderHomeCats(c) : "";
+// Spot weights table (precious only; renderWeights returns "" for every
+// other kind and when the snapshot has no price for the asset).
+const weightsHtml = view === "asset" ? renderWeights(c) : "";
+// Home tools strip: entry points into the converter and the calculators from
+// the home body (they were only reachable from the header nav). Each card is
+// gated by pageExists so a country/language only links to pages it has.
+const homeTools: { href: string; label: string }[] = [];
+if (isHome) {
+  const calcUrl = url(lang, country.code, "calculators");
+  const candidates: [string, string, string][] = [
+    ["rates", url(lang, country.code, "rates"), t(lang, "conv_title")],
+    ["calculators", `${calcUrl}#gold-calc`, t(lang, "calc_title")],
+    ["calculators", `${calcUrl}#zakat`, t(lang, "zakat_title")],
+    ["calculators", `${calcUrl}#units`, t(lang, "units_title")],
+    ["compare", url(lang, country.code, "compare"), t(lang, "cmp_title")],
+  ];
+  for (const [slug, href, label] of candidates) if (pageExists(lang, country, slug, pricedCoreSlugs)) homeTools.push({ href, label });
+}
 const sameKind = (view !== "asset" ? CORE : ASSETS.filter((x) => x.kind === a.kind)).filter((x) => hasPrice(data, x)).slice(0, 14);
 const kw = keywordsFor(lang, country.code);
 // Related searches: on asset pages, link each OTHER asset's top harvested phrase to
@@ -120,14 +140,28 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
         </section>
         {!isIdx && <aside class="side" id="side" set:html={renderSide(c)} />}
       </div>
-      <section class="card" id="hist" hidden><h2>{t(lang, "hist_title")}</h2><div class="tbl"><table><thead><tr><th>{t(lang, "hist_date")}</th><th>{t(lang, "hist_close")}</th><th>{t(lang, "hist_change")}</th></tr></thead><tbody id="hist-body"></tbody></table></div></section>
     )}
 
     {isHome && <div class="stack" id="cats" set:html={homeCatsHtml} />}
 
+    {isHome && homeTools.length > 0 && (
+      <section class="card" id="tools"><div class="tiles">{homeTools.map((x) => <a class="tile" href={x.href}>{x.label}</a>)}</div></section>
+    )}
+
     {view === "asset" && faq.length > 0 && (
       <section class="card ans"><p>{t(lang, "a1", { a: aName, country: cn, p: priceNow, cur: country.cur, u: uName })}</p><div class="k small">{t(lang, "updated", { t: buildDate })}{it0?.src ? ` · ${it0.src}` : ""}</div></section>
     )}
+
+    {weightsHtml && <section class="card" id="weights" set:html={weightsHtml} />}
+
+    {view === "asset" && (a.sym === "GOLD" || a.sym === "SILVER") && (
+      <>
+        <div class="stack" id="bars" set:html={renderBars(c)} />
+        {a.sym === "GOLD" && <div class="stack" id="used" set:html={renderUsed(c)} />}
+      </>
+    )}
+
+    {view === "asset" && (a.sym === "GOLD" || a.sym === "SILVER") && <AdSlot name="afterBars" />}
 
     {view === "asset" && (
       <div class="two">
@@ -138,6 +172,11 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
 
 
     {view === "asset" && <AdSlot name="afterData" />}
+
+    {view === "asset" && !isHome && (
+      <section class="card" id="hist" hidden><h2>{t(lang, "hist_title")}</h2><div class="tbl"><table><thead><tr><th>{t(lang, "hist_date")}</th><th>{t(lang, "hist_close")}</th><th>{t(lang, "hist_change")}</th></tr></thead><tbody id="hist-body"></tbody></table></div></section>
+    )}
+
     {view === "asset" && (
       <section class="card" id="alert" data-alert-ok={t(lang, "alert_ok")} data-alert-err={t(lang, "alert_err")}><h2>{t(lang, "alert_title")}</h2>
         <form class="form" id="alert-form" novalidate>
@@ -165,8 +204,8 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
       <>
         <section class="card" id="converter"><h2>{t(lang, "conv_title")}</h2>
           <div class="conv"><label>{t(lang, "conv_amount")}<input id="cv-amount" type="number" inputmode="decimal" value="100" min="0" step="any" /></label>
-            <label>{t(lang, "conv_from")}<select id="cv-from">{TOP_CURRENCIES.filter((x) => data.rates[x]).map((x) => <option value={x} data-rate={data.rates[x]} selected={x === country.cur}>{x} · {currencyName(lang, x)}</option>)}</select></label>
-            <label>{t(lang, "conv_to")}<select id="cv-to">{TOP_CURRENCIES.filter((x) => data.rates[x]).map((x) => <option value={x} data-rate={data.rates[x]} selected={x === (country.cur === "USD" ? "EUR" : "USD")}>{x} · {currencyName(lang, x)}</option>)}</select></label></div>
+            <label>{t(lang, "conv_from")}<select id="cv-from">{allCurrencies(data).map((x) => <option value={x} data-rate={data.rates[x]} selected={x === country.cur}>{x} · {currencyName(lang, x)}</option>)}</select></label>
+            <label>{t(lang, "conv_to")}<select id="cv-to">{allCurrencies(data).map((x) => <option value={x} data-rate={data.rates[x]} selected={x === (country.cur === "USD" ? "EUR" : "USD")}>{x} · {currencyName(lang, x)}</option>)}</select></label></div>
           <div class="conv-out n" id="cv-out"></div></section>
         <section class="card"><h2>{t(lang, "rates_title", { cur: country.cur })}</h2><div class="k">{t(lang, "rates_sub")}</div><div class="tbl" id="rates-table" set:html={renderRates(c)} /></section>
       </>
@@ -176,22 +215,22 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
 
     {view === "calc" && (
       <div class="two" id="calc" data-gold={data.items.GOLD?.price ?? ""} data-silver={data.items.SILVER?.price ?? ""} data-rate={data.rates[country.cur] ?? 1}>
-        <section class="card"><h2>{t(lang, "calc_title")}</h2>
+        <section class="card" id="gold-calc"><h2>{t(lang, "calc_title")}</h2>
           <div class="conv"><label>{t(lang, "calc_weight")}<input id="gc-w" type="number" inputmode="decimal" value="10" min="0" step="any" /></label>
             <label>{t(lang, "calc_unit")}<select id="gc-u"><option value="gram">{t(lang, "u_gram")}</option><option value="ounce">{t(lang, "u_ounce")}</option><option value="kilo">{t(lang, "u_kilo")}</option>{country.tola && <option value="tola">{t(lang, "u_tola")}</option>}</select></label>
             <label>{t(lang, "calc_karat")}<select id="gc-k">{ASSETS[0].karats!.map((k) => <option value={k} selected={k === 21}>{k}K</option>)}</select></label></div>
           <div class="conv-out"><span class="k">{t(lang, "calc_value")}</span><div class="big n" id="gc-out"></div></div><div class="k small">{t(lang, "calc_note")}</div></section>
-        <section class="card"><h2>{t(lang, "zakat_title")}</h2>
+        <section class="card" id="zakat"><h2>{t(lang, "zakat_title")}</h2>
           <div class="conv"><label>{t(lang, "zakat_gold_g")}<input id="zk-g" type="number" inputmode="decimal" value="0" min="0" step="any" /></label>
             <label>{t(lang, "zakat_silver_g")}<input id="zk-s" type="number" inputmode="decimal" value="0" min="0" step="any" /></label></div>
           <div class="row"><span>{t(lang, "zakat_nisab_gold")}</span><b class="n" id="zk-ng"></b></div><div class="row"><span>{t(lang, "zakat_nisab_silver")}</span><b class="n" id="zk-ns"></b></div>
           <div class="conv-out"><span class="k">{t(lang, "zakat_due")}</span><div class="big n" id="zk-out"></div></div><div class="k small">{t(lang, "zakat_note")}</div></section>
-        <section class="card"><h2>{t(lang, "roi_title")}</h2>
+        <section class="card" id="roi"><h2>{t(lang, "roi_title")}</h2>
           <div class="conv"><label>{t(lang, "roi_buy")}<input id="roi-b" type="number" inputmode="decimal" value="100" min="0" step="any" /></label>
             <label>{t(lang, "roi_amount")}<input id="roi-q" type="number" inputmode="decimal" value="1" min="0" step="any" /></label>
             <label>{t(lang, "roi_now")}<input id="roi-n" type="number" inputmode="decimal" value="120" min="0" step="any" /></label></div>
           <div class="row"><span>{t(lang, "roi_profit")}</span><b class="n" id="roi-p"></b></div><div class="row"><span>{t(lang, "roi_pct")}</span><b class="n" id="roi-r"></b></div></section>
-        <section class="card"><h2>{t(lang, "units_title")}</h2>
+        <section class="card" id="units"><h2>{t(lang, "units_title")}</h2>
           <div class="conv"><label>{t(lang, "units_value")}<input id="un-v" type="number" inputmode="decimal" value="1" min="0" step="any" /></label>
             <label>{t(lang, "units_from")}<select id="un-f"><option value="31.1035">{t(lang, "u_ounce")} (troy)</option><option value="1" selected>{t(lang, "u_gram")}</option><option value="1000">{t(lang, "u_kilo")}</option><option value="11.6638">{t(lang, "u_tola")}</option><option value="453.592">{t(lang, "u_lb")}</option></select></label>
             <label>{t(lang, "units_to")}<select id="un-t"><option value="31.1035">{t(lang, "u_ounce")} (troy)</option><option value="1">{t(lang, "u_gram")}</option><option value="1000">{t(lang, "u_kilo")}</option><option value="11.6638" selected>{t(lang, "u_tola")}</option><option value="453.592">{t(lang, "u_lb")}</option></select></label></div>
@@ -200,27 +239,17 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
     )}
 
 
-    <AdSlot name="mid" />
-    {view !== "calc" && view !== "rates" && view !== "compare" && (
-      <div class="tiles">
-{sameKind.map((x) => <a class:list={["tile", { on: x.slug === a.slug && view === "asset" }]} href={assetHref(lang, country, x, pricedCoreSlugs) ?? url(lang, country.code, "markets")}><Fragment set:html={iconHtml(x)} />{assetName(lang, x)}</a>)}
-      </div>
-    )}
-
-
-    {view === "asset" && (a.sym === "GOLD" || a.sym === "SILVER") && (
-      <>
-        <div class="stack" id="bars" set:html={renderBars(c)} />
-        {a.sym === "GOLD" && <div class="stack" id="used" set:html={renderUsed(c)} />}
-      </>
-    )}
-
-    {view === "asset" && (a.sym === "GOLD" || a.sym === "SILVER") && <AdSlot name="afterBars" />}
-
     {view === "asset" && hasFx(a) && !a.nativeCur && (
       <div class="two">
         <section class="card"><h2>{t(lang, "currencies_title", { a: aName })}</h2><div class="tbl" id="currencies" set:html={renderCurrencies(c)} /></section>
         <section class="card"><h2>{t(lang, "nav_all")}</h2><div class="k">{t(lang, "markets_sub", { cur: country.cur })}</div><div class="tbl" id="markets" set:html={renderMarkets(c)} /></section>
+      </div>
+    )}
+
+    <AdSlot name="mid" />
+    {!isHome && view !== "calc" && view !== "rates" && view !== "compare" && (
+      <div class="tiles">
+{sameKind.map((x) => <a class:list={["tile", { on: x.slug === a.slug && view === "asset" }]} href={assetHref(lang, country, x, pricedCoreSlugs) ?? url(lang, country.code, "markets")}><Fragment set:html={iconHtml(x)} />{assetName(lang, x)}</a>)}
       </div>
     )}
 
