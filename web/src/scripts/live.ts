@@ -4,7 +4,7 @@ import { ASSETS, perUnit, TROY_OZ_G } from "../data/assets";
 import { COUNTRIES } from "../data/countries";
 import { registerDict } from "../i18n/ui";
 import { fmt } from "../lib/format";
-import { renderBars, renderCurrencies, renderHero, renderHomeCatRest, renderMarkets, renderMarketsAll, renderRates, renderSide, renderStats, renderTicker, renderUsed, renderWeights, local, type Ctx } from "../lib/render";
+import { renderBars, renderCurrencies, renderHero, renderHomeCatRest, renderMarkets, renderMarketsAll, renderRates, renderSide, renderStats, renderTicker, renderUsed, renderWatchlist, renderWeights, local, type Ctx } from "../lib/render";
 import { assetHref } from "../lib/paths";
 import type { Data } from "../lib/api";
 
@@ -51,15 +51,97 @@ if (page) {
     if ($("rates-table")) { $("rates-table")!.innerHTML = renderRates(c); convert(); }
     if ($("calc")) calc();
     if (boot.view === "compare") loadStatic().then(() => compare());
-    const chip = page!.querySelector("[data-updated]");
-    if (chip && updatedAt) chip.textContent = boot.ui.updated.replace("{t}", new Date(updatedAt).toLocaleTimeString(boot.lang, { hour: "2-digit", minute: "2-digit" }));
+    renderWlStrip();
+    stampChip();
   }
 
+  // ---- freshness stamp (F2): the hero chip shows the age of THIS asset's
+  // price, from the price's own timestamp in the overview payload (items[sym].t)
+  // when the feed carries one, else the payload's assembly time. The age only
+  // ever grows between polls — the stamp can never look fresher than the data.
+  const stampMs = () => {
+    const it: any = data?.items?.[asset.sym];
+    return typeof it?.t === "number" && it.t ? it.t : updatedAt;
+  };
+  const relAge = (ms: number) => {
+    const s = Math.max(0, Math.floor((Date.now() - ms) / 1000));
+    return s < 60 ? `${s}s` : s < 3600 ? `${Math.floor(s / 60)}m` : `${Math.floor(s / 3600)}h`;
+  };
+  function stampChip() {
+    const chip = page!.querySelector("[data-updated]");
+    if (chip && stampMs()) chip.textContent = boot.ui.updated.replace("{t}", relAge(stampMs()));
+  }
+
+  // ---- poll progress (F6): a thin bar under the hero fills across the 60 s
+  // poll interval and resets whenever a poll completes. It visualises the
+  // refresh cycle only; it never touches the displayed values. Pauses while
+  // the tab is hidden.
+  let pollElapsed = 0;
+  const paintPollBar = () => {
+    const fill = document.querySelector("#pollbar i") as HTMLElement | null;
+    if (fill) fill.style.width = `${Math.min(100, (pollElapsed / 60_000) * 100)}%`;
+  };
+
+  // ---- watchlist (F3): localStorage rp_watch = array of symbols. The star
+  // lives on the asset hero; the home strip renders tiles from live data.
+  const wlRead = (): string[] => {
+    try { const v = JSON.parse(localStorage.getItem("rp_watch") || "[]"); return Array.isArray(v) ? v.filter((x) => typeof x === "string") : []; } catch { return []; }
+  };
+  const wlWrite = (list: string[]) => { try { localStorage.setItem("rp_watch", JSON.stringify(list)); } catch { /* private mode */ } };
+  function renderWlStrip() {
+    const sec = $("watchlist");
+    if (!sec) return;
+    const list = wlRead();
+    sec.hidden = list.length === 0;
+    if (!list.length) return;
+    // The visitor HAS saved assets, so the empty-state line must never show —
+    // tiles fill in as soon as the first poll lands.
+    ($("wl-empty") as HTMLElement).hidden = true;
+    if (!data) return;
+    $("wl-tiles")!.innerHTML = renderWatchlist(ctx(), list);
+  }
+  const star = $("wl-star") as HTMLButtonElement | null;
+  if (star && boot.view === "asset") {
+    const syncStar = () => {
+      const on = wlRead().includes(asset.sym);
+      star.classList.toggle("on", on);
+      star.setAttribute("aria-pressed", String(on));
+      const label = on ? star.dataset.remove : star.dataset.add;
+      if (label) { star.setAttribute("aria-label", label); star.title = label; }
+    };
+    star.hidden = false;
+    syncStar();
+    star.addEventListener("click", () => {
+      const list = wlRead();
+      const i = list.indexOf(asset.sym);
+      if (i >= 0) list.splice(i, 1); else list.push(asset.sym);
+      wlWrite(list);
+      syncStar();
+      renderWlStrip();
+    });
+  }
+  renderWlStrip();
+
   async function load() {
+    // F6: remember the hero price so a REAL change can flash after the paint.
+    // The displayed value itself only ever changes here, from poll data.
+    const prevPrice = data?.items?.[asset.sym]?.price;
     try {
       const [o, r] = await Promise.all([fetch(`${boot.api}/api/overview`).then((x) => x.json()), fetch(`${boot.api}/api/rates`).then((x) => x.json())]);
-      if (o?.items && r?.rates) { data = { items: o.items, rates: r.rates, live: true, updated: o.updated || undefined }; updatedAt = o.updated || Date.now(); paint(); drawChart(); }
+      if (o?.items && r?.rates) {
+        data = { items: o.items, rates: r.rates, live: true, updated: o.updated || undefined }; updatedAt = o.updated || Date.now(); paint(); drawChart();
+        const newPrice = data.items?.[asset.sym]?.price;
+        if (typeof prevPrice === "number" && typeof newPrice === "number" && newPrice !== prevPrice) {
+          const el = page!.querySelector("[data-price]") as HTMLElement | null;
+          if (el) {
+            el.classList.add(newPrice > prevPrice ? "flash-up" : "flash-dn", "bump");
+            setTimeout(() => el.classList.remove("bump"), 260);
+            setTimeout(() => el.classList.remove("flash-up", "flash-dn"), 1000);
+          }
+        }
+      }
     } catch { /* keep the server-rendered numbers */ const cb = $("chart"); if (cb) cb.style.display = "none"; }
+    pollElapsed = 0; paintPollBar();
   }
 
   // ---- converter (rates page) ----
@@ -393,6 +475,9 @@ ${g.lines}<path d="${d} L${X(x1).toFixed(1)} ${H - 22} L${X(x0).toFixed(1)} ${H 
   convert(); calc();
   loadDicts().then(async () => { await load(); loadHistory(); });
   setInterval(load, 60_000);
+  // 1 s ticker: freshness-stamp ageing (F2) + poll progress bar (F6). Frozen
+  // while the tab is hidden so neither display overstates elapsed time.
+  setInterval(() => { if (!document.hidden) { pollElapsed += 1000; paintPollBar(); } stampChip(); }, 1000);
 }
 
 // Store-app push registration (no-op in browsers).

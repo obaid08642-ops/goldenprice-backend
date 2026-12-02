@@ -22,8 +22,34 @@ a{color:inherit;text-decoration:none}
 .hd-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:0 20px;height:64px}
 .lg{flex:none;font-weight:700;font-size:20px;display:flex;align-items:center;gap:8px;white-space:nowrap}
 .lv{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin-inline-start:2px}
-.lv-dot{width:8px;height:8px;border-radius:50%;background:var(--up);box-shadow:0 0 0 0 color-mix(in srgb,var(--up) 55%,transparent);animation:lvpulse 1.8s ease-out infinite}
-@keyframes lvpulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--up) 55%,transparent)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.lv-dot{width:8px;height:8px;border-radius:50%;background:var(--up);box-shadow:0 0 0 0 color-mix(in srgb,var(--up) 55%,transparent);animation:lvpulse 2.4s ease-in-out infinite}
+@keyframes lvpulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--up) 50%,transparent);transform:scale(1)}50%{box-shadow:0 0 0 6px transparent;transform:scale(1.18)}100%{box-shadow:0 0 0 0 transparent;transform:scale(1)}}
+/* status page feed dots */
+.sdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:7px;vertical-align:baseline}
+.sdot.fresh{background:var(--up)}.sdot.stale{background:var(--dn)}
+/* live-feel: one-shot background flash on the hero price when a poll actually
+   changes it (classes are added by live.ts only on a real change) */
+.p[data-price]{border-radius:12px;transition:transform .2s ease,background-color .9s ease}
+.p.flash-up{animation:pflash-up .95s ease}
+.p.flash-dn{animation:pflash-dn .95s ease}
+@keyframes pflash-up{0%{background:color-mix(in srgb,var(--up) 22%,transparent)}100%{background:transparent}}
+@keyframes pflash-dn{0%{background:color-mix(in srgb,var(--dn) 22%,transparent)}100%{background:transparent}}
+.p.bump{transform:scale(1.012)}
+/* 60 s poll progress: fills between polls, reset by live.ts on each poll */
+.pollbar{height:3px;border-radius:99px;background:color-mix(in srgb,var(--acc) 18%,transparent);overflow:hidden;margin-top:10px}
+.pollbar i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px}
+/* watchlist star on the asset hero */
+.hero{position:relative}
+.wl-star{position:absolute;top:14px;inset-inline-end:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mut);cursor:pointer;display:grid;place-items:center;padding:0}
+.wl-star svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.wl-star.on{color:var(--acc);border-color:var(--acc)}
+.wl-star.on svg{fill:var(--acc);stroke:var(--acc)}
+/* PWA install banner */
+.pwa{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;background:var(--hd);color:var(--onhd);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 34px rgb(0 0 0/.35)}
+.pwa[hidden]{display:none}
+.pwa .pw-t{flex:1;min-width:0}.pwa .pw-t span{font-size:14px;color:var(--onhd)}
+.pwa button{flex:none}
+.pwa .pw-x{background:none;border:0;color:var(--hdmut);font-size:19px;cursor:pointer;padding:4px 8px}
 .lg i{width:28px;height:28px;border-radius:9px;background:var(--acc);display:grid;place-items:center;color:var(--onacc);font:normal 700 14px "Inter Tight"}
 .nav{display:flex;gap:2px;margin-inline:12px auto;flex:1;min-width:0;align-items:center}
 .nav a{padding:7px 14px;border-radius:99px;color:var(--hdmut);font-weight:500;font-size:14px;white-space:nowrap}
@@ -139,7 +165,7 @@ code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px;direction:lt
 .ic3[data-k=precious]{background:var(--c2b)}.ic3[data-k=industrial]{background:var(--c4b)}.ic3[data-k=energy]{background:var(--c1b)}.ic3[data-k=agri]{background:var(--c5b)}.ic3[data-k=crypto]{background:var(--c4b)}.ic3[data-k=index],.ic3[data-k=stock],.ic3[data-k=forex]{background:var(--c3b)}.ic3[data-k=construction]{background:var(--c2b)}
 .as i.ic3{width:44px;height:44px}.as i.ic3 img,.as i.ic3 .ics{width:36px;height:36px}
 
-@media(prefers-reduced-motion:reduce){.lv-dot{animation:none}}
+@media(prefers-reduced-motion:reduce){.lv-dot{animation:none}.p.flash-up,.p.flash-dn{animation:none}.p[data-price]{transition:none}.p.bump{transform:none}}
 
 /* home-v2: category dropdown nav, mobile menu, marquee ticker, homepage category sections */
 .nvp{position:relative}
