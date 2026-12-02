@@ -49,7 +49,7 @@ export const DELETION: Record<"en" | "ar", DeletionText> = {
     stats:
       "Our visit statistics cannot be deleted per person because they are never stored per person: they are anonymous daily totals (page, country, device type, language) with no address, cookie or identifier attached.",
     howH: "How to request deletion",
-    how: "Send the request from the same email address you used for the key, alert or message, using the contact form on our contact page, and simply say \u201cdelete my data\u201d. If you are asking about an API key, quoting your request ID helps us find it faster.",
+    how: "Send the request from the same email address you used for the key, alert or message, using the contact form on our contact page or by emailing support@radarprice.org, and simply say \u201cdelete my data\u201d. If you are asking about an API key, quoting your request ID helps us find it faster.",
     contactLink: "Go to the contact page",
     nextH: "What happens next",
     next: "We verify the request came from the address on file, delete the records listed above, and email you a confirmation naming what was deleted. We complete requests within 30 days, and usually much sooner.",
@@ -87,7 +87,7 @@ export const DELETION: Record<"en" | "ar", DeletionText> = {
     stats:
       "لا يمكن حذف إحصاءات الزيارات لكل شخص على حدة، لأنها لا تُخزَّن لكل شخص أصلاً: فهي مجاميع يومية مجهولة الهوية (الصفحة، والبلد، ونوع الجهاز، واللغة) دون أي عنوان أو ملف تعريف أو معرّف مرتبط بها.",
     howH: "كيف تطلب الحذف",
-    how: "أرسل الطلب من نفس عنوان البريد الإلكتروني الذي استخدمته للمفتاح أو التنبيه أو الرسالة، عبر نموذج التواصل في صفحة التواصل لدينا، واكتب ببساطة: «احذف بياناتي». وإذا كان طلبك يخص مفتاح API، فإن ذكر رقم الطلب يساعدنا على العثور عليه أسرع.",
+    how: "أرسل الطلب من نفس عنوان البريد الإلكتروني الذي استخدمته للمفتاح أو التنبيه أو الرسالة، عبر نموذج التواصل في صفحة التواصل لدينا أو بالبريد إلى support@radarprice.org، واكتب ببساطة: «احذف بياناتي». وإذا كان طلبك يخص مفتاح API، فإن ذكر رقم الطلب يساعدنا على العثور عليه أسرع.",
     contactLink: "اذهب إلى صفحة التواصل",
     nextH: "ماذا يحدث بعد ذلك",
     next: "نتحقق من أن الطلب جاء من العنوان المسجّل لدينا، ثم نحذف السجلات المذكورة أعلاه، ونرسل إليك بريداً يؤكد الحذف ويذكر ما تم حذفه. ننجز الطلبات خلال 30 يوماً، وعادة قبل ذلك بكثير.",
