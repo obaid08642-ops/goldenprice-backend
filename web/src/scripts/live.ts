@@ -4,7 +4,8 @@ import { ASSETS, perUnit, TROY_OZ_G } from "../data/assets";
 import { COUNTRIES } from "../data/countries";
 import { registerDict } from "../i18n/ui";
 import { fmt } from "../lib/format";
-import { renderBars, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderSide, renderStats, renderTicker, renderUsed, local, type Ctx } from "../lib/render";
+import { renderBars, renderCurrencies, renderHero, renderHomeCatRest, renderMarkets, renderMarketsAll, renderRates, renderSide, renderStats, renderTicker, renderUsed, local, type Ctx } from "../lib/render";
+import { assetHref } from "../lib/paths";
 import type { Data } from "../lib/api";
 
 const page = document.getElementById("page");
@@ -212,12 +213,26 @@ if (page) {
   });
 
   // ---- controls ----
-  page.addEventListener("click", (e) => {
+  page.addEventListener("click", async (e) => {
     const b = (e.target as HTMLElement).closest("button");
     if (!b) return;
     if (b.dataset.unit) { unit = b.dataset.unit; paint(); drawChart(); }
     if (b.dataset.days) { days = +b.dataset.days; $("ranges")!.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); drawChart(); }
-    if (b.classList.contains("catmore")) { const sec = b.closest(".catsec"); const open = sec?.classList.toggle("open"); sec?.querySelectorAll(".hx").forEach((x) => { (x as HTMLElement).hidden = !open; }); b.querySelector(".cm-a")?.toggleAttribute("hidden", !!open); b.querySelector(".cm-b")?.toggleAttribute("hidden", !open); }
+    if (b.classList.contains("catmore")) {
+      const sec = b.closest(".catsec");
+      const open = sec?.classList.toggle("open");
+      if (open && sec && b.dataset.kind && !sec.classList.contains("loaded")) {
+        // First open: the server renders only the first 8 tiles per kind, so
+        // build the rest now from the live data already on the device — same
+        // markup, zero extra requests. If the data never arrived, leave the
+        // section unmarked so the next open retries.
+        if (!data) await load();
+        if (data) { sec.querySelector(".tiles")?.insertAdjacentHTML("beforeend", renderHomeCatRest(ctx(), b.dataset.kind)); sec.classList.add("loaded"); }
+      }
+      sec?.querySelectorAll(".hx").forEach((x) => { (x as HTMLElement).hidden = !open; });
+      b.querySelector(".cm-a")?.toggleAttribute("hidden", !!open);
+      b.querySelector(".cm-b")?.toggleAttribute("hidden", !open);
+    }
     if (b.dataset.ctype) { chartMode = b.dataset.ctype; try { localStorage.setItem("chart-mode", chartMode); } catch {} $("ctypes")?.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); const box = $("chart"); if (box) render(box); }
   });
   page.addEventListener("change", (e) => { if (((e.target as HTMLElement).id || "").startsWith("cmp-")) compare(); });
@@ -235,16 +250,28 @@ if (page) {
     const a = st.assets.find((x: any) => q.includes(x.name.toLowerCase()) || q.includes(x.en.toLowerCase()) || x.name.toLowerCase().includes(q));
     const c = st.countries.find((x: any) => q.includes(x.name.toLowerCase()) || q.includes(x.cur.toLowerCase()));
     if (a?.tail) { location.href = `/${boot.lang}/p/${a.slug}/`; return; }
-    const slug = a ? (a.slug === "gold" ? "" : a.slug + "/") : "markets/";
-    const base = c ? `/${c.lang}/${c.code.toLowerCase()}/` : `/${boot.lang}/${boot.cc.toLowerCase()}/`;
-    location.href = base + slug;
+    // Route through the same page-existence check the tiles use (assetHref):
+    // a core asset with no page in the target country (e.g. an unpriced asset
+    // in a lite country) lands on that country's markets page, not a 404.
+    // The statics asset list is the build snapshot's priced set, so its
+    // non-tail slugs are exactly the pricedCore list assetHref expects.
+    const tLang = c ? c.lang : boot.lang;
+    const tCode = c ? c.code : boot.cc;
+    const tc = COUNTRIES.find((x) => x.code === tCode);
+    const asset = a ? ASSETS.find((x) => x.slug === a.slug) : undefined;
+    const priced = st.assets.filter((x: any) => !x.tail).map((x: any) => x.slug);
+    location.href = (asset && tc ? assetHref(tLang, tc, asset, priced) : null) ?? `/${tLang}/${tCode.toLowerCase()}/markets/`;
   });
 
   // ---- geo suggestion (never a forced redirect, so search engines and users keep the page they asked for) ----
   (async () => {
     try {
       if (localStorage.getItem("geo-dismissed") || localStorage.getItem("pref")) return;
-      const txt = await fetch("/cdn-cgi/trace").then((r) => r.text());
+      // Same 1.5 s abort discipline as the root router's trace fetch: a stalled
+      // trace endpoint must not leave this hanging forever.
+      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 1500);
+      const txt = await fetch("/cdn-cgi/trace", { signal: ctl.signal }).then((r) => r.text());
+      clearTimeout(tm);
       const loc = /loc=([A-Z]{2})/.exec(txt)?.[1];
       const target = (await loadStatic()).countries.find((x: any) => x.code === loc);
       if (!target || target.code === boot.cc) return;
