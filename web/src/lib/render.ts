@@ -164,23 +164,39 @@ export function renderTicker(c: Ctx) {
   return `<div class="tk-in">${items}</div><div class="tk-in" aria-hidden="true">${items}</div>`;
 }
 
-/** homepage discovery: one tile section per asset kind, first 8 shown, the rest
-    behind a Show more toggle (owner's homepage structure). Prices are the same
+/** one homepage category tile; `rest` marks the past-8 tiles that used to ship
+    hidden in the HTML and are now built client-side on first Show more click. */
+const homeTile = (c: Ctx, x: Asset, rest: boolean) => {
+  const { lang, country, data } = c;
+  const it = data.items[x.sym];
+  return `<a class="tile htile${rest ? " hx" : ""}"${rest ? " hidden" : ""} href="${assetHref(lang, country, x, pricedCore(data)) ?? url(lang, country.code, "markets")}">${iconHtml(x)}<span class="tn">${assetName(lang, x)}</span><b class="n tp">${fmt(lang, local(c, x, defaultUnit(x)))}${x.kind === "precious" || x.kind === "crypto" ? "" : ` <small class="tu">${unitLabel(lang, defaultUnit(x))}</small>`}</b><span class="n tc ${cls(it?.changePct)}">${pct(lang, it?.changePct)}</span></a>`;
+};
+
+/** homepage discovery: one tile section per asset kind, first 8 rendered by the
+    server (owner's homepage structure). The rest are NOT in the HTML any more:
+    live.ts builds them on first Show more click (renderHomeCatRest) from data
+    already on the device. Discovery is preserved — every asset keeps its own
+    page in the sitemap, the markets page lists all of them with links, and each
+    section keeps a crawlable link to that markets page. Prices are the same
     locally converted figures the markets table shows. */
 export function renderHomeCats(c: Ctx) {
   const { lang, country, data } = c;
   return KINDS.map((k) => {
     const list = ASSETS.filter((a) => a.kind === k && hasPrice(data, a));
     if (!list.length) return "";
-    const tile = (x: Asset, rest = false) => {
-      const it = data.items[x.sym];
-      return `<a class="tile htile${rest ? " hx" : ""}"${rest ? " hidden" : ""} href="${assetHref(lang, country, x, pricedCore(data)) ?? url(lang, country.code, "markets")}">${iconHtml(x)}<span class="tn">${assetName(lang, x)}</span><b class="n tp">${fmt(lang, local(c, x, defaultUnit(x)))}${x.kind === "precious" || x.kind === "crypto" ? "" : ` <small class="tu">${unitLabel(lang, defaultUnit(x))}</small>`}</b><span class="n tc ${cls(it?.changePct)}">${pct(lang, it?.changePct)}</span></a>`;
-    };
-    const shown = list.slice(0, 8).map((x) => tile(x)).join("");
-    const rest = list.slice(8).map((x) => tile(x, true)).join("");
-    const more = list.length > 8 ? `<button class="btn ghost catmore" type="button"><span class="cm-a">${t(lang, "cat_more")}</span><span class="cm-b" hidden>${t(lang, "cat_less")}</span></button>` : "";
-    return `<section class="card catsec"><h2>${t(lang, "cat_" + k)}</h2><div class="tiles htiles">${shown}${rest}</div>${more}</section>`;
+    const shown = list.slice(0, 8).map((x) => homeTile(c, x, false)).join("");
+    const more = list.length > 8 ? `<button class="btn ghost catmore" type="button" data-kind="${k}"><span class="cm-a">${t(lang, "cat_more")}</span><span class="cm-b" hidden>${t(lang, "cat_less")}</span></button>` : "";
+    const all = `<a class="catall" href="${url(lang, country.code, "markets")}">${t(lang, "nav_all")}</a>`;
+    return `<section class="card catsec"><h2>${t(lang, "cat_" + k)}</h2><div class="tiles htiles">${shown}</div>${more}${all}</section>`;
   }).join("");
+}
+
+/** the past-8 tiles of one kind, for the client-side Show more build in live.ts.
+    Same markup the server used to ship hidden; prices come from the caller's
+    (live) data snapshot. */
+export function renderHomeCatRest(c: Ctx, kind: string) {
+  const { data } = c;
+  return ASSETS.filter((a) => a.kind === kind && hasPrice(data, a)).slice(8).map((x) => homeTile(c, x, true)).join("");
 }
 
 /** exchange rates against the page currency: "1 X = Y local" */
