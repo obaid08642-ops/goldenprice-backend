@@ -123,6 +123,18 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
     const mnavBtn = document.getElementById("mnav-btn"), mnavPanel = document.getElementById("mnav-panel");
     mnavBtn?.addEventListener("click", () => { const open = mnavPanel!.hidden; mnavPanel!.hidden = !open; mnavBtn.setAttribute("aria-expanded", String(open)); });
     if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/sw.js").catch(() => {});
+    // PWA install banner: shown only when the browser offers an install
+    // prompt — never inside the store-app shell, never when already
+    // installed, and never again after the visitor dismisses it.
+    (() => {
+      if ((window as any).Capacitor) return;
+      if (matchMedia("(display-mode: standalone)").matches) return;
+      try { if (localStorage.getItem("rp_pwa_x")) return; } catch { return; }
+      let deferred: any = null;
+      addEventListener("beforeinstallprompt", (e: any) => { e.preventDefault(); deferred = e; const b = document.getElementById("pwa"); if (b) b.hidden = false; });
+      document.getElementById("pwa-go")?.addEventListener("click", async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; const b = document.getElementById("pwa"); if (b) b.hidden = true; });
+      document.getElementById("pwa-x")?.addEventListener("click", () => { const b = document.getElementById("pwa"); if (b) b.hidden = true; try { localStorage.setItem("rp_pwa_x", "1"); } catch {} });
+    })();
     for (const id of ["sel-country", "sel-lang"]) {
       document.getElementById(id)?.addEventListener("change", (e) => {
         const v = (e.target as HTMLSelectElement).value;
@@ -134,5 +146,10 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
   <script is:inline>
     try { var bd = JSON.stringify({ p: location.pathname, r: document.referrer || "" }); var bu = "https://goldenprice-backend.onrender.com/api/hit"; if (!(navigator.sendBeacon && navigator.sendBeacon(bu, new Blob([bd], { type: "application/json" })))) fetch(bu, { method: "POST", body: bd, headers: { "Content-Type": "application/json" }, keepalive: true }).catch(function () {}); } catch (e) {}
   </script>
+  <div class="pwa" id="pwa" hidden>
+    <div class="pw-t"><span>{t(lang, "pwa_install_line")}</span></div>
+    <button class="btn" id="pwa-go" type="button">{t(lang, "pwa_install")}</button>
+    <button class="pw-x" id="pwa-x" type="button" aria-label="Dismiss">×</button>
+  </div>
 </body>
 </html>
