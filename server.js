@@ -32,7 +32,7 @@ import { getNews } from "./news.js";
 import { fetchIndustrial, fetchFred, FRED } from "./sources.js";
 import { loadMonthly } from "./monthly.js";
 import { sql as dbSql } from "./db.js";
-import { dbEnabled, initDb, recordPrice, pruneTicks, dailyHistory, recentTicks, listSymbols, bulkDaily, overviewStats, saveContact, createKey, keyActive, addAlert, activeAlerts, markAlertFired, cancelAlert, recordHit, hitsStats, apiStats } from "./db.js";
+import { dbEnabled, initDb, recordPrice, pruneTicks, dailyHistory, recentTicks, listSymbols, bulkDaily, overviewStats, saveContact, addAlert, activeAlerts, markAlertFired, cancelAlert, recordHit, hitsStats, apiStats } from "./db.js";
 
 // ---------- paths ----------
 const __filename = fileURLToPath(import.meta.url);
@@ -77,10 +77,11 @@ app.use(
   cors({
     origin: "*",
     methods: ["GET", "POST", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "x-admin-token"],
+    allowedHeaders: ["Content-Type", "x-admin-token", "x-api-key"],
   })
 );
 app.options("*", cors());
+app.disable("x-powered-by");
 // Serve only ./public (admin page). Never expose server.js, cache.json or sites.json.
 app.use(express.static(path.join(__dirname, "public")));
 
@@ -1049,7 +1050,7 @@ app.get("/api/change/:symbol", (req, res) => {
 // Read-only price endpoints serve from the in-memory cache (refreshed on a
 // minutes cadence): a short shared cache header is safe and cuts origin load.
 app.use("/api", (req, res, next) => {
-  if (req.method === "GET" && !req.path.startsWith("/admin") && req.path !== "/health" && req.path !== "/status" && req.path !== "/cache")
+  if (req.method === "GET" && !req.path.startsWith("/admin") && !req.path.startsWith("/keys/") && req.path !== "/health" && req.path !== "/status" && req.path !== "/cache")
     res.set("Cache-Control", "public, max-age=60");
   next();
 });
@@ -1077,11 +1078,11 @@ app.get("/api/status", (req, res) => {
 const FORECASTS = (() => { try { return JSON.parse(fs.readFileSync(new URL("./web/src/data/forecasts.json", import.meta.url), "utf-8")); } catch { return { asset: "GOLD", entries: [] }; } })();
 let briefCache = { at: 0, body: null };
 app.get("/api/brief", async (req, res) => {
-app.get("/api/news", async (req, res) => { try { const items = await getNews(); if (!items.length) return res.status(503).json({ ok: false, error: "news unavailable" }); res.json({ ok: true, items }); } catch { res.status(503).json({ ok: false, error: "news unavailable" }); } });
   if (briefCache.body && Date.now() - briefCache.at < 30 * 60e3) return res.json(briefCache.body);
   try { const body = await buildBrief({ getOverview: getOverviewBody, dailyHistory, catalog: CATALOG, bySym: BY_SYM }); briefCache = { at: Date.now(), body }; res.json(body); }
   catch (e) { console.error("brief", e.message || e); res.status(503).json({ error: "brief unavailable" }); }
 });
+app.get("/api/news", async (req, res) => { try { const items = await getNews(); if (!items.length) return res.status(503).json({ ok: false, error: "news unavailable" }); res.json({ ok: true, items }); } catch { res.status(503).json({ ok: false, error: "news unavailable" }); } });
 app.get("/api/forecasts", (req, res) => res.json(FORECASTS));
 
 app.get("/api/gold", (req, res) => {
@@ -1370,7 +1371,7 @@ app.get("/api/admin/health", (req, res) => {
 });
 app.get("/api/admin/stats", async (req, res) => {
   if (!okAdmin(req)) return res.status(401).json({ error: "unauthorized" });
-  try { res.json({ ...(await hitsStats(30)), api: await apiStats(30) }); } catch (e) { res.status(500).json({ error: e.message || "stats failed" }); }
+  try { res.json({ ...(await hitsStats(30)), api: await apiStats(30) }); } catch (e) { console.error("admin stats", e.message || e); res.status(500).json({ error: "stats failed" }); }
 });
 // Page-view beacon from the static site (sendBeacon). Stores path + referrer host +
 // Cloudflare country only — no IPs, no cookies, no user agents.
@@ -1441,7 +1442,7 @@ function limited(ip, name, max, windowMs) {
   b.push(now0); buckets.set(k, b); return false;
 }
 setInterval(() => { for (const [k, v] of buckets) if (!v.length || Date.now() - v[v.length - 1] > 24 * 3600 * 1000) buckets.delete(k); }, 3600 * 1000);
-const clientIp = (req) => String(req.headers["cf-connecting-ip"] || req.headers["x-forwarded-for"] || req.ip || "").split(",")[0].trim();
+const clientIp = (req) => String(req.headers["x-forwarded-for"] || req.ip || "").split(",")[0].trim(); // no cf-connecting-ip: the backend is reached via Render, not Cloudflare, so that header would be client-spoofable
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const clean = (v, n) => String(v ?? "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n);
 
@@ -1464,13 +1465,13 @@ async function sendMail(to, subject, text) {
 // ---- app push tokens: the bundled store apps register their FCM/APNs token here;
 // sending is done from the admin side once the owner adds the platform keys. ----
 app.post("/api/push/register", async (req, res) => {
-  if (!sql) return res.status(503).json({ ok: false, error: "storage unavailable" });
+  if (!dbSql) return res.status(503).json({ ok: false, error: "storage unavailable" });
   if (limited(clientIp(req), "push", 10, 3600 * 1000)) return res.status(429).json({ ok: false, error: "too many requests" });
   const b = req.body || {};
   const token = clean(b.token, 512), platform = clean(b.platform, 10);
   if (token.length < 20 || !["ios", "android"].includes(platform)) return res.status(400).json({ ok: false, error: "invalid token" });
   try {
-    await sql`INSERT INTO push_tokens (token, platform, lang, cc) VALUES (${token}, ${platform}, ${clean(b.lang, 5)}, ${clean(b.cc, 2).toUpperCase()})
+    await dbSql`INSERT INTO push_tokens (token, platform, lang, cc) VALUES (${token}, ${platform}, ${clean(b.lang, 5)}, ${clean(b.cc, 2).toUpperCase()})
       ON CONFLICT (token) DO UPDATE SET platform = EXCLUDED.platform, lang = EXCLUDED.lang, cc = EXCLUDED.cc, updated_at = now()`;
     res.json({ ok: true });
   } catch { res.status(500).json({ ok: false, error: "failed" }); }

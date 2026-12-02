@@ -39,6 +39,7 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     const r = id ? await sql`SELECT status, plan, scopes, api_key, expires_at, note FROM api_clients WHERE id = ${id} AND status_token = ${token}`.catch(() => []) : [];
     if (!r.length) return res.status(404).json({ ok: false, error: "not found" });
     const c = r[0];
+    res.set("Cache-Control", "no-store");
     res.json({ ok: true, status: c.status, plan: c.plan, scopes: c.scopes, expiresAt: c.expires_at, note: c.status === "rejected" ? c.note : undefined, key: c.status === "approved" ? c.api_key : undefined });
   });
 
@@ -124,8 +125,10 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
       if (ev === "PAYMENT.CAPTURE.COMPLETED" && r.status === "COMPLETED") {
         const [id, plan] = String(r.custom_id || "").split(":"), ref = String(r.id || "");
         if (!PLANS[plan] || !Number(id)) return res.json({ ok: true });
-        const row = (await sql`SELECT provider_ref, expires_at FROM api_clients WHERE id = ${Number(id)}`)[0];
-        if (!row || row.provider_ref === ref) return res.json({ ok: true }); // unknown client or capture already counted
+        const row = (await sql`SELECT provider_ref, expires_at, status FROM api_clients WHERE id = ${Number(id)}`)[0];
+        if (!row || row.provider_ref === ref || row.status === "rejected") return res.json({ ok: true }); // unknown client, capture already counted, or admin-rejected
+        const amt = r.amount || {};
+        if (amt.currency_code !== "USD" || Number(amt.value) < PLANS[plan].price) { console.error("paypal webhook amount mismatch", id, amt.value, amt.currency_code); return res.json({ ok: true }); }
         const base0 = row.expires_at && new Date(row.expires_at) > new Date() ? new Date(row.expires_at) : new Date();
         await activate(Number(id), plan, new Date(base0.getTime() + 30 * 864e5), "paypal", ref);
       }
@@ -140,8 +143,9 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     try {
       const [id, plan] = String(req.body.order_id || "").split(":"), ref = String(req.body.payment_id || "");
       if (req.body.payment_status !== "finished" || !PLANS[plan] || !Number(id)) return res.json({ ok: true });
-      const row = (await sql`SELECT provider_ref, expires_at FROM api_clients WHERE id = ${Number(id)}`)[0];
-      if (!row || row.provider_ref === ref) return res.json({ ok: true }); // unknown client or payment already counted
+      const row = (await sql`SELECT provider_ref, expires_at, status FROM api_clients WHERE id = ${Number(id)}`)[0];
+      if (!row || row.provider_ref === ref || row.status === "rejected") return res.json({ ok: true }); // unknown client, payment already counted, or admin-rejected
+      if (Number(req.body.price_amount) !== PLANS[plan].price) { console.error("nowpayments ipn amount mismatch", id, req.body.price_amount); return res.json({ ok: true }); }
       const base = row.expires_at && new Date(row.expires_at) > new Date() ? new Date(row.expires_at) : new Date();
       await activate(Number(id), plan, new Date(base.getTime() + 30 * 864e5), "crypto", ref);
       res.json({ ok: true });
@@ -149,15 +153,24 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
   });
 
   // ---- /v1: key required, scopes and limits enforced ----
-  const keyCache = new Map(), minute = new Map(), day = new Map(), month = new Map();
-  setInterval(() => { const d = new Date().toISOString().slice(0, 10), mo = d.slice(0, 7); for (const k of day.keys()) if (!k.endsWith(d)) day.delete(k); for (const k of month.keys()) if (!k.endsWith(mo)) month.delete(k); for (const [k, v] of minute) if (!v.length || Date.now() - v[v.length - 1] > 120000) minute.delete(k); }, 3600 * 1000);
+  const keyCache = new Map(), minute = new Map(), dayMem = new Map(), monthMem = new Map();
+  setInterval(() => { for (const k of dayMem.keys()) if (!keyCache.has(k)) dayMem.delete(k); for (const k of monthMem.keys()) if (!keyCache.has(k)) monthMem.delete(k); for (const [k, v] of minute) if (!v.length || Date.now() - v[v.length - 1] > 120000) minute.delete(k); }, 3600 * 1000);
   async function requireKey(req, res, next) {
-    const key = String(req.headers["x-api-key"] || req.query.key || "");
+    const key = String(req.headers["x-api-key"] || "");
     if (!/^gp_[0-9a-f]{36}$/.test(key)) return res.status(401).json({ error: "missing or invalid x-api-key" });
     let c = keyCache.get(key);
     if (!c || Date.now() - c.t > 60000) {
       const r = sql ? await sql`SELECT id, plan, scopes, status, expires_at FROM api_clients WHERE api_key = ${key}`.catch(() => []) : [];
-      c = { t: Date.now(), row: r[0] || null }; keyCache.set(key, c);
+      const row = r[0] || null;
+      // Day/month limits are enforced in memory but re-based on the persistent
+      // api_hits totals at every refresh, so a restart can no longer reset them.
+      let dayBase = 0, monthBase = 0;
+      if (row && sql) {
+        const h = await sql`SELECT COALESCE(sum(hits) FILTER (WHERE day = CURRENT_DATE), 0)::int AS d, COALESCE(sum(hits), 0)::int AS m FROM api_hits WHERE client_id = ${row.id} AND day >= date_trunc('month', CURRENT_DATE)::date`.catch(() => []);
+        if (h.length) { dayBase = h[0].d; monthBase = h[0].m; }
+      }
+      c = { t: Date.now(), row, dayBase, monthBase }; keyCache.set(key, c);
+      dayMem.set(key, 0); monthMem.set(key, 0);
     }
     const row = c.row;
     if (!row || row.status !== "approved" || (row.expires_at && new Date(row.expires_at) < new Date())) return res.status(401).json({ error: "key not active (pending, expired or disabled)" });
@@ -165,10 +178,10 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     const m = (minute.get(key) || []).filter((t) => now0 - t < 60000);
     if (m.length >= p.perMin) { minute.set(key, m); return res.status(429).json({ error: `rate limit: ${p.perMin} requests per minute on the ${p.name} plan` }); }
     m.push(now0); minute.set(key, m);
-    const dk = `${key}:${new Date().toISOString().slice(0, 10)}`, n = (day.get(dk) || 0) + 1; day.set(dk, n);
+    const dn = (dayMem.get(key) || 0) + 1; dayMem.set(key, dn); const n = (c.dayBase || 0) + dn;
     if (n > p.daily) return res.status(429).json({ error: `daily limit of ${p.daily} requests reached on the ${p.name} plan` });
     let usedMonth = null;
-    if (p.monthly) { const mk = `${key}:${new Date().toISOString().slice(0, 7)}`; usedMonth = (month.get(mk) || 0) + 1; month.set(mk, usedMonth); if (usedMonth > p.monthly) return res.status(429).json({ error: `monthly limit of ${p.monthly} requests reached on the ${p.name} plan` }); }
+    if (p.monthly) { const mn = (monthMem.get(key) || 0) + 1; monthMem.set(key, mn); usedMonth = (c.monthBase || 0) + mn; if (usedMonth > p.monthly) return res.status(429).json({ error: `monthly limit of ${p.monthly} requests reached on the ${p.name} plan` }); }
     res.set({ "X-Plan": p.name, "X-RateLimit-Limit-Day": String(p.daily), "X-RateLimit-Remaining-Day": String(p.daily - n), "Cache-Control": `private, max-age=${p.freshnessSec}` });
     req.apiClient = { ...row, p, used: n, usedMonth };
     recordApiHit(row.id).catch(() => {});
@@ -191,6 +204,44 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
   app.get("/v1/rates", requireKey, (req, res) => { const r = getRates(); r.updated ? res.json(r) : res.status(503).json({ error: "rates not ready" }); });
   app.get("/v1/symbols", requireKey, (req, res) => res.json({ symbols: CATALOG.map((c) => ({ symbol: c.sym, name: c.name, kind: c.kind, inScope: inScope(req.apiClient.scopes, c) })) }));
   app.get("/v1/usage", requireKey, (req, res) => res.json({ plan: req.apiClient.plan, scopes: req.apiClient.scopes, usedToday: req.apiClient.used, dailyLimit: req.apiClient.p.daily, usedThisMonth: req.apiClient.usedMonth, monthlyLimit: req.apiClient.p.monthly || null, perMinute: req.apiClient.p.perMin, expiresAt: req.apiClient.expires_at }));
+  // ---- MCP (Model Context Protocol): same key gate, scopes and limits as /v1.
+  // Stateless JSON-RPC over POST /mcp: initialize / ping / tools/list / tools/call.
+  const MCP_TOOLS = [
+    { name: "list_symbols", description: "List every asset in the catalogue with its category and whether the key's scopes include it.", inputSchema: { type: "object", properties: {} } },
+    { name: "get_prices", description: "Current prices for all assets included in the key's scopes.", inputSchema: { type: "object", properties: {} } },
+    { name: "get_price", description: "Current price for one asset by symbol (e.g. GOLD).", inputSchema: { type: "object", properties: { symbol: { type: "string" } }, required: ["symbol"] } },
+    { name: "get_history", description: "Daily price history for one asset.", inputSchema: { type: "object", properties: { symbol: { type: "string" }, days: { type: "number" } }, required: ["symbol"] } },
+    { name: "get_rates", description: "Current FX rates used across the API.", inputSchema: { type: "object", properties: {} } },
+  ];
+  app.post("/mcp", requireKey, async (req, res) => {
+    const b = req.body || {}, id = b.id ?? null;
+    const reply = (result) => res.json({ jsonrpc: "2.0", id, result });
+    const fail = (code, message) => res.json({ jsonrpc: "2.0", id, error: { code, message } });
+    try {
+      if (b.method === "initialize") return reply({ protocolVersion: b.params?.protocolVersion || "2025-03-26", capabilities: { tools: {} }, serverInfo: { name: "radar-price", version: "1.0.0" } });
+      if (b.method === "ping") return reply({});
+      if (typeof b.method === "string" && b.method.startsWith("notifications/")) return res.status(202).end();
+      if (b.method === "tools/list") return reply({ tools: MCP_TOOLS });
+      if (b.method === "tools/call") {
+        const name = b.params?.name, args = b.params?.arguments || {};
+        const text = (v) => ({ content: [{ type: "text", text: JSON.stringify(v) }] });
+        if (name === "list_symbols") return reply(text({ symbols: CATALOG.map((c) => ({ symbol: c.sym, name: c.name, kind: c.kind, inScope: inScope(req.apiClient.scopes, c) })) }));
+        if (name === "get_rates") { const r = getRates(); return r.updated ? reply(text(r)) : fail(-32000, "rates not ready"); }
+        if (name === "get_prices") { const body = await getOverview(), items = {}; for (const [sym, v] of Object.entries(body.items)) if (BY_SYM[sym] && inScope(req.apiClient.scopes, BY_SYM[sym])) items[sym] = v; return reply(text({ updated: body.updated, items })); }
+        if (name === "get_price" || name === "get_history") {
+          const sym = String(args.symbol || "").toUpperCase(), c = BY_SYM[sym];
+          if (!c) return fail(-32602, `unknown symbol ${args.symbol || ""}`);
+          if (!inScope(req.apiClient.scopes, c)) return fail(-32602, `${sym} is not included in this key's scopes`);
+          if (name === "get_price") { const body = await getOverview(); const v = body.items[sym]; return v ? reply(text({ symbol: sym, ...v })) : fail(-32000, `no price available for ${sym}`); }
+          const days = Math.min(3650, Math.max(1, Number(args.days) || 365));
+          const rows = (await dailyHistory(sym, days)) || [];
+          return reply(text({ symbol: sym, kind: c.kind, data: rows.map(({ date, value, open, high, low }) => ({ date, value, open, high, low })) }));
+        }
+        return fail(-32602, `unknown tool ${name || ""}`);
+      }
+      return fail(-32601, `method not found: ${b.method || ""}`);
+    } catch (e) { console.error("mcp", e.message || e); return fail(-32000, "internal error"); }
+  });
   // ---- Local retail data (Local plan): the per-country tax/duty/making/premium dataset the website renders from ----
   app.get("/v1/local", requireKey, (req, res) => {
     if (req.apiClient.plan !== "local") return res.status(403).json({ error: "local data needs the Local plan" });

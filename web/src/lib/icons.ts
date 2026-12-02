@@ -26,7 +26,10 @@ export const iconTag = (a: { slug: string; kind: string }, px?: number) => {
     const [kind, idx, n] = cell;
     const pos = n > 1 ? (idx / (n - 1)) * 100 : 0;
     const size = px ? `width:${px}px;height:${px}px;` : "";
-    return `<span class="ics" aria-hidden="true" style="${size}background-image:url(/icons-vec/sprite-${kind}.svg);background-size:100% ${n * 100}%;background-position:0 ${pos}%"></span>`;
+    // Only the cell position travels inline (as a --bp custom property, rounded
+    // to 2 decimals); the image/size/repeat parts live in global.css, one rule
+    // per kind (.ics.k-<kind>), instead of a full inline style per span.
+    return `<span class="ics k-${kind}" aria-hidden="true" style="${size}--bp:${pos.toFixed(2)}%"></span>`;
   }
   return `<img src="${iconFor(a)}" alt=""${px ? ` width="${px}" height="${px}"` : ""} loading="lazy" decoding="async">`;
 };
