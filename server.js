@@ -1067,8 +1067,22 @@ app.get("/api/freshness", (req, res) => {
 });
 app.get("/api/status", (req, res) => {
   const stamps = Object.values(cache.lastUpdate || {}).filter((n) => typeof n === "number");
+  // Feed freshness for the public /status page: feed names + the age of each
+  // feed's freshest price — no prices, no keys, no other internals. The price
+  // cache is in-memory, so this works with the DB off; an empty cache yields
+  // an empty feeds list, still 200.
+  const bySrc = new Map();
+  for (const v of Object.values(cache.prices || {})) {
+    if (!v || !v.src || !v.t) continue;
+    // Sources are named "provider" or "provider:detail" (e.g. "yahoo:CL=F") —
+    // the feed is the provider, so group on the part before the first colon.
+    const name = String(v.src).split(":")[0];
+    const ageSec = Math.max(0, Math.floor((Date.now() - v.t) / 1000));
+    if (!bySrc.has(name) || ageSec < bySrc.get(name)) bySrc.set(name, ageSec);
+  }
+  const feeds = [...bySrc.entries()].map(([name, ageSec]) => ({ name, ageSec })).sort((a, b) => a.name.localeCompare(b.name));
   res.json({
-    ok: true, ts: Date.now(), lastUpdate: cache.lastUpdate,
+    ok: true, ts: Date.now(), generatedAt: new Date().toISOString(), feeds, lastUpdate: cache.lastUpdate,
     cacheAgeMs: stamps.length ? Date.now() - Math.max(...stamps) : null,
     dbEnabled, symbols: Object.keys(cache.prices || {}).length,
   });
@@ -1334,6 +1348,7 @@ app.get("/api/admin/status", (req, res) => {
   if (!okAdmin(req)) return res.status(401).json({ error: "unauthorized" });
   res.json({ db: dbEnabled, emailAlerts: !!(RESEND_API_KEY && ALERT_EMAIL), items: statusReport() });
 });
+
 
 // ---- Admin reports: data freshness + first-party visit stats ----
 // Freshness of the repo datasets the static site is built from (retail verifiedAt,
