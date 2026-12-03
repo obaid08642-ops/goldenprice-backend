@@ -9,8 +9,9 @@
     "check": "node scripts/check-retail.mjs $(ls src/data/retail | sed 's/\\.json//' | grep -v '^_') && NODE_USE_ENV_PROXY=1 node scripts/check-costs.mjs && NODE_USE_ENV_PROXY=1 node scripts/check-datasets.mjs && node scripts/check-i18n.mjs $(ls src/i18n/lang | sed 's/\\.json//') && node scripts/check-seo.mjs && node scripts/check-wiring.mjs"
   },
   "dependencies": {
-    "astro": "^5.1.0",
     "@capacitor/core": "^6.0.0",
-    "@capacitor/push-notifications": "^6.0.0"
+    "@capacitor/push-notifications": "^6.0.0",
+    "astro": "^5.1.0",
+    "lightweight-charts": "^5.3.0"
   }
 }

@@ -6,6 +6,7 @@ import { registerDict } from "../i18n/ui";
 import { fmt } from "../lib/format";
 import { renderBars, renderCurrencies, renderHero, renderHomeCatRest, renderMarkets, renderMarketsAll, renderRates, renderSide, renderStats, renderTicker, renderUsed, renderWatchlist, renderWeights, local, type Ctx } from "../lib/render";
 import { assetHref } from "../lib/paths";
+import { showChart, hideChart } from "./chart";
 import type { Data } from "../lib/api";
 
 const page = document.getElementById("page");
@@ -323,86 +324,25 @@ if (page) {
       }
     } catch { dayRows = []; tickPts = []; }
     applySeries();
-    render(box);
+    paintChart(box);
   }
   const hasFxLocal = () => asset.kind !== "index" && asset.kind !== "forex";
-  function render(box: HTMLElement) {
-    if (series.length < 2) { box.innerHTML = ""; box.style.display = "none"; return; }
-    box.style.display = "";
-    const W = 700, H = 240, P = 6;
-    const xs = series.map((s) => s.x), vs = series.map((s) => s.v);
-    const x0 = Math.min(...xs), x1 = Math.max(...xs);
-    const X = (x: number) => P + ((W - 2 * P) * (x - x0)) / (x1 - x0 || 1);
-    const lab = (x: number) => new Date(x).toLocaleDateString(boot.lang, days <= 1 ? { hour: "2-digit", minute: "2-digit" } : { month: "short", year: days > 90 ? "numeric" : undefined, day: days <= 90 ? "numeric" : undefined });
-    const unitTxt = !plain && hasFxLocal() ? country.cur : "";
-    // Gridlines + value axis labels for a padded domain, shared by both modes.
-    const gridFor = (Y: (v: number) => number, lo: number, hi: number) => {
-      const vals = [0.25, 0.5, 0.75, 1].map((f) => lo + (hi - lo) * f);
-      return {
-        lines: vals.map((v) => `<line x1="0" x2="${W}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="var(--grid)" stroke-width="1" vector-effect="non-scaling-stroke"/>`).join(""),
-        labels: vals.map((v) => `<span class="axy" style="top:${((Y(v) / H) * 100).toFixed(1)}%">${fmt(boot.lang, v)}</span>`).join(""),
-      };
-    };
-    // Index of the point nearest a plot fraction (tick x-spacing is irregular,
-    // so the old round(fx * n) snap drifted on the 1D view).
-    const nearest = (fx: number) => {
-      const tx = x0 + fx * (x1 - x0);
-      let lo = 0, hi = series.length - 1;
-      while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (series[mid].x <= tx) lo = mid; else hi = mid; }
-      return tx - series[lo].x <= series[hi].x - tx ? lo : hi;
-    };
-    // Date axis under the plot: four ticks across the span (start, thirds,
-    // end) in the range-appropriate format (times on 1D, dates beyond) —
-    // previously only the first and last dates were shown.
-    const axisRow = (loV: number, hiV: number) => {
-      const tk = [0, 1 / 3, 2 / 3, 1].map((f) => lab(series[nearest(f)].x));
-      return `<div class="k n" style="display:flex;justify-content:space-between;margin-top:2px"><span>${tk[0]}</span><span>${tk[1]}</span><span>${fmt(boot.lang, loV)} - ${fmt(boot.lang, hiV)} ${unitTxt}</span><span>${tk[2]}</span><span>${tk[3]}</span></div>`;
-    };
-    const wire = (tipText: (pt: Pt) => string, dotY: (pt: Pt) => number) => {
-      const svg = box.querySelector("svg")!, tip = $("tip")!, cl = box.querySelector("#cl") as SVGLineElement, hd = box.querySelector("#hdot") as HTMLElement;
-      svg.addEventListener("pointermove", (e) => {
-        const r = svg.getBoundingClientRect();
-        const fx = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-        const pt = series[nearest(fx)];
-        cl.setAttribute("x1", String(X(pt.x))); cl.setAttribute("x2", String(X(pt.x))); cl.style.display = "";
-        hd.style.display = ""; hd.style.left = `${((X(pt.x) / W) * 100).toFixed(1)}%`; hd.style.top = `${((dotY(pt) / H) * 100).toFixed(1)}%`;
-        tip.style.display = "block"; tip.style.left = `${((X(pt.x) / W) * 100).toFixed(1)}%`;
-        tip.textContent = tipText(pt);
-      });
-      svg.addEventListener("pointerleave", () => { tip.style.display = "none"; cl.style.display = "none"; hd.style.display = "none"; });
-    };
-    const withOhlc = series.filter((s) => s.h != null && s.l != null && s.o != null);
-    if (chartMode === "candles" && withOhlc.length >= 2 && withOhlc.length >= series.length / 2) {
-      const lo = Math.min(...withOhlc.map((s) => s.l!)), hi = Math.max(...withOhlc.map((s) => s.h!));
-      const pad = (hi - lo) * 0.06 || Math.abs(hi) * 0.01 || 1, dLo = lo - pad, dHi = hi + pad;
-      const Yc = (v: number) => H - 22 - ((H - 22 - P) * (v - dLo)) / (dHi - dLo || 1);
-      const g = gridFor(Yc, dLo, dHi);
-      const bw = Math.max(1.5, ((W - 2 * P) / series.length) * 0.62);
-      const candles = series.map((s) => {
-        if (s.h == null || s.l == null || s.o == null) return "";
-        const col = s.v >= s.o ? "var(--up)" : "var(--dn)", cx = X(s.x);
-        if (s.h === s.l) // flat row (close-only source): an honest tick mark at the close - no invented body or wick
-          return `<line x1="${(cx - bw / 2).toFixed(1)}" x2="${(cx + bw / 2).toFixed(1)}" y1="${Yc(s.v).toFixed(1)}" y2="${Yc(s.v).toFixed(1)}" stroke="var(--mut)" stroke-width="1.4" vector-effect="non-scaling-stroke"/>`;
-        return `<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${Yc(s.h).toFixed(1)}" y2="${Yc(s.l).toFixed(1)}" stroke="${col}" stroke-width="1.2" vector-effect="non-scaling-stroke"/><rect x="${(cx - bw / 2).toFixed(1)}" y="${Yc(Math.max(s.o, s.v)).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1, Math.abs(Yc(s.o) - Yc(s.v))).toFixed(1)}" fill="${col}"/>`;
-      }).join("");
-      box.innerHTML = `<div class="plot"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img">${g.lines}${candles}<line id="cl" y1="0" y2="${H - 22}" stroke="currentColor" stroke-opacity=".4" style="display:none" vector-effect="non-scaling-stroke"/></svg>
-<div class="tip" id="tip"></div><span class="pdot" id="hdot" style="display:none"></span></div>${g.labels}
-${axisRow(lo, hi)}`;
-      wire((pt) => pt.o != null ? `${new Date(pt.x).toLocaleDateString(boot.lang)} · O ${fmt(boot.lang, pt.o)} H ${fmt(boot.lang, pt.h!)} L ${fmt(boot.lang, pt.l!)} C ${fmt(boot.lang, pt.v)} ${unitTxt}` : `${new Date(pt.x).toLocaleDateString(boot.lang)} · ${fmt(boot.lang, pt.v)} ${unitTxt}`, (pt) => Yc(pt.v));
-      return;
-    }
-    const mn = Math.min(...vs), mx = Math.max(...vs);
-    const pad = (mx - mn) * 0.08 || Math.abs(mx) * 0.01 || 1, dLo = mn - pad, dHi = mx + pad;
-    const Y = (v: number) => H - 22 - ((H - 22 - P) * (v - dLo)) / (dHi - dLo || 1);
-    const g = gridFor(Y, dLo, dHi);
-    const d = series.map((s, i) => `${i ? "L" : "M"}${X(s.x).toFixed(1)} ${Y(s.v).toFixed(1)}`).join("");
-    const last = series[series.length - 1];
-    box.innerHTML = `<div class="plot"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img"><defs><linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>
-${g.lines}<path d="${d} L${X(x1).toFixed(1)} ${H - 22} L${X(x0).toFixed(1)} ${H - 22}Z" fill="url(#gf)"/><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-<line id="cl" y1="0" y2="${H - 22}" stroke="currentColor" stroke-opacity=".4" style="display:none" vector-effect="non-scaling-stroke"/></svg>
-<div class="tip" id="tip"></div><span class="pdot" id="hdot" style="display:none"></span><span class="pdot last" style="left:${((X(last.x) / W) * 100).toFixed(1)}%;top:${((Y(last.v) / H) * 100).toFixed(1)}%"></span></div>${g.labels}
-${axisRow(mn, mx)}`;
-    wire((pt) => `${new Date(pt.x).toLocaleDateString(boot.lang)} · ${fmt(boot.lang, pt.v)} ${unitTxt}`, (pt) => Y(pt.v));
+  // The renderer itself lives in ./chart (Lightweight Charts). This bridge
+  // hands it the derived series plus everything it needs to localize: the
+  // page language, the currency label (empty on the ratio chart) and the
+  // site's own number formatter.
+  function paintChart(box: HTMLElement, force = false) {
+    if (series.length < 2) { hideChart(box); return; }
+    showChart(box, {
+      points: series,
+      mode: chartMode === "candles" ? "candles" : "area",
+      forceMode: force,
+      plain,
+      intraday: days === 1,
+      lang: boot.lang,
+      unitLabel: !plain && hasFxLocal() ? country.cur : "",
+      format: (v: number) => fmt(boot.lang, v),
+    });
   }
 
   // ---- compare two assets: ratio over time ----
@@ -418,7 +358,7 @@ ${axisRow(mn, mx)}`;
       const mb = new Map<string, number>((jb.data || []).map((d: any) => [d.date, d.value]));
       series = (ja.data || []).filter((d: any) => mb.has(d.date)).map((d: any) => ({ x: new Date(d.date).getTime(), v: d.value / mb.get(d.date)! }));
     } catch { series = []; }
-    plain = true; render(box);
+    plain = true; paintChart(box);
   }
 
   // ---- price alert ----
@@ -554,7 +494,7 @@ ${axisRow(mn, mx)}`;
       b.querySelector(".cm-a")?.toggleAttribute("hidden", !!open);
       b.querySelector(".cm-b")?.toggleAttribute("hidden", !open);
     }
-    if (b.dataset.ctype) { chartMode = b.dataset.ctype; try { localStorage.setItem("chart-mode", chartMode); } catch {} $("ctypes")?.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); const box = $("chart"); if (box) { applySeries(); render(box); } }
+    if (b.dataset.ctype) { chartMode = b.dataset.ctype; try { localStorage.setItem("chart-mode", chartMode); } catch {} $("ctypes")?.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); const box = $("chart"); if (box) { applySeries(); paintChart(box, true); } }
   });
   page.addEventListener("change", (e) => { if (((e.target as HTMLElement).id || "").startsWith("cmp-")) compare(); });
   page.addEventListener("input", (e) => {

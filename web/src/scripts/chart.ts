@@ -1,0 +1,345 @@
+// TradingView-grade chart renderer built on Lightweight Charts (TradingView's
+// own Apache-2.0 library, bundled by Vite — no CDN, no iframe widget, so it
+// runs on OUR data: local currencies, karat prices, ratio charts).
+//
+// Replaces the old hand-rolled SVG renderer in live.ts, whose candles turned
+// into scattered dashes on sparse ranges, whose axis labels overlapped, and
+// which had no crosshair readout, zoom, pan or fullscreen.
+//
+// What this module owns:
+//  - candlestick + area series with the page's existing خط/شموع toggle
+//  - crosshair readout (O/H/L/C or price, with date AND time, localized)
+//  - mouse-wheel zoom + drag pan (library built-ins, deliberately enabled)
+//  - last-price dashed line + a pulsing dot on the latest point
+//  - live updates: a 60 s poll that only moves the last point goes through
+//    series.update(); a range/mode switch refits; a unit switch re-sets the
+//    data but preserves the visitor's zoom
+//  - an expand button toggling fullscreen on the chart card (with a
+//    fixed-overlay fallback where the Fullscreen API is unavailable)
+//  - theme-aware colours read from the site's CSS variables (light + dark,
+//    re-applied when the theme toggle flips data-theme)
+//  - RTL: the price axis mirrors to the left on RTL pages
+import {
+  createChart,
+  CandlestickSeries,
+  AreaSeries,
+  ColorType,
+  LineStyle,
+  TickMarkType,
+  type IChartApi,
+  type ISeriesApi,
+  type UTCTimestamp,
+} from "lightweight-charts";
+
+export interface ChartPoint { x: number; v: number; o?: number; h?: number; l?: number }
+export interface ChartView {
+  points: ChartPoint[];
+  mode: "area" | "candles";
+  // The visitor explicitly clicked the candles toggle: honour it even for a
+  // sparse series. Without it, a range with <15 real candles defaults to the
+  // area series (monthly-source metals have only a handful of points, and a
+  // page of dashes reads as broken).
+  forceMode?: boolean;
+  plain: boolean;      // ratio chart (compare view): no currency label
+  intraday: boolean;   // 1D tick view: axis + readout show times
+  lang: string;
+  unitLabel: string;   // e.g. "EGP", "" when plain
+  format: (v: number) => string;
+}
+
+type LinePt = { time: UTCTimestamp; value: number };
+type CandlePt = { time: UTCTimestamp; open: number; high: number; low: number; close: number };
+
+const $css = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const rgba = (hex: string, a: number): string => {
+  const m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(hex || "");
+  if (!m) return hex;
+  let h = m[1];
+  if (h.length === 3) h = h.split("").map((c) => c + c).join("");
+  const n = parseInt(h, 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+};
+const palette = () => ({
+  fg: $css("--fg"), mut: $css("--mut"), line: $css("--line"),
+  up: $css("--up"), dn: $css("--dn"), ln: $css("--chartln"),
+});
+
+let chart: IChartApi | null = null;
+let series: ISeriesApi<"Candlestick" | "Area"> | null = null;
+let container: HTMLElement | null = null;
+let effMode: "area" | "candles" = "area";
+let cur: ChartView | null = null;
+let curLine: LinePt[] = [];
+let curCandles: CandlePt[] = [];
+let dotEl: HTMLElement | null = null;
+let readoutEl: HTMLElement | null = null;
+let fsWired = false;
+let themeWired = false;
+let crossChart: IChartApi | null = null;
+
+// ---- data shaping: LW Charts needs ascending, unique, second-resolution times
+function shape(points: ChartPoint[]): { line: LinePt[]; candles: CandlePt[] } {
+  const byTime = new Map<number, ChartPoint>();
+  for (const p of points) if (Number.isFinite(p.v)) byTime.set(Math.floor(p.x / 1000), p);
+  const sorted = [...byTime.entries()].sort((a, b) => a[0] - b[0]);
+  const line: LinePt[] = sorted.map(([t, p]) => ({ time: t as UTCTimestamp, value: p.v }));
+  const candles: CandlePt[] = sorted
+    .filter(([, p]) => p.o != null && p.h != null && p.l != null)
+    .map(([t, p]) => ({ time: t as UTCTimestamp, open: p.o!, high: p.h!, low: p.l!, close: p.v }));
+  return { line, candles };
+}
+
+const dateFmt = (lang: string, intraday: boolean) =>
+  new Intl.DateTimeFormat(lang, intraday
+    ? { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }
+    : { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+
+function tickFormatter(time: number, type: TickMarkType): string {
+  const lang = cur?.lang ?? "en";
+  const d = new Date(time * 1000);
+  switch (type) {
+    case TickMarkType.Time:
+    case TickMarkType.TimeWithSeconds:
+      return new Intl.DateTimeFormat(lang, { hour: "2-digit", minute: "2-digit" }).format(d);
+    case TickMarkType.DayOfMonth:
+      return new Intl.DateTimeFormat(lang, { day: "numeric", month: "short", timeZone: "UTC" }).format(d);
+    case TickMarkType.Month:
+      return new Intl.DateTimeFormat(lang, { month: "short", year: "numeric", timeZone: "UTC" }).format(d);
+    case TickMarkType.Year:
+      return new Intl.DateTimeFormat(lang, { year: "numeric", timeZone: "UTC" }).format(d);
+    default:
+      return new Intl.DateTimeFormat(lang, { day: "numeric", month: "short", timeZone: "UTC" }).format(d);
+  }
+}
+
+// ---- pulsing dot on the latest point --------------------------------------
+function placeDot() {
+  if (!chart || !series || !dotEl || !container) return;
+  const data = effMode === "candles" ? curCandles : curLine;
+  const last = data[data.length - 1] as (LinePt & CandlePt) | undefined;
+  if (!last) { dotEl.style.display = "none"; return; }
+  const x = chart.timeScale().timeToCoordinate(last.time);
+  const y = series.priceToCoordinate(effMode === "candles" ? last.close : last.value);
+  if (x == null || y == null) { dotEl.style.display = "none"; return; }
+  const prev = data[data.length - 2] as (LinePt & CandlePt) | undefined;
+  const lastV = effMode === "candles" ? last.close : last.value;
+  const prevV = prev ? (effMode === "candles" ? prev.close : prev.value) : (effMode === "candles" ? last.open : lastV);
+  const col = lastV > prevV ? "var(--up)" : lastV < prevV ? "var(--dn)" : "var(--chartln)";
+  dotEl.style.display = "";
+  dotEl.style.left = `${x}px`;
+  dotEl.style.top = `${y}px`;
+  dotEl.style.background = col;
+  dotEl.style.color = col;
+}
+const placeDotSoon = () => requestAnimationFrame(placeDot);
+
+// ---- crosshair readout ------------------------------------------------------
+function wireCrosshair() {
+  if (!chart || crossChart === chart) return;
+  crossChart = chart;
+  chart.subscribeCrosshairMove((param) => {
+    if (!readoutEl || !series || !cur || !param.time || !param.point) { if (readoutEl) readoutEl.style.display = "none"; return; }
+    const d: any = param.seriesData.get(series as any);
+    if (!d) { readoutEl.style.display = "none"; return; }
+    const f = cur.format;
+    const when = dateFmt(cur.lang, cur.intraday).format(new Date((param.time as number) * 1000));
+    let values: string;
+    if (effMode === "candles" && typeof d.open === "number") {
+      values = `O ${f(d.open)} · H ${f(d.high)} · L ${f(d.low)} · C ${f(d.close)}${cur.unitLabel ? ` ${cur.unitLabel}` : ""}`;
+    } else {
+      const v = typeof d.value === "number" ? d.value : d.close;
+      if (typeof v !== "number") { readoutEl.style.display = "none"; return; }
+      values = `${f(v)}${cur.unitLabel ? ` ${cur.unitLabel}` : ""}`;
+    }
+    readoutEl.innerHTML = "";
+    const dl = document.createElement("div");
+    dl.className = "cr-d";
+    dl.textContent = when;
+    const vl = document.createElement("div");
+    vl.textContent = values;
+    readoutEl.append(dl, vl);
+    readoutEl.style.display = "block";
+    readoutEl.style.left = `${param.point.x}px`;
+    readoutEl.style.top = `${param.point.y}px`;
+    readoutEl.classList.toggle("flip", param.point.x > (container?.clientWidth ?? 0) / 2);
+  });
+}
+
+// ---- theme ------------------------------------------------------------------
+function applyTheme() {
+  if (!chart || !series) return;
+  const p = palette();
+  chart.applyOptions({
+    layout: { textColor: p.mut },
+    grid: { vertLines: { color: p.line }, horzLines: { color: p.line } },
+    rightPriceScale: { borderColor: p.line },
+    leftPriceScale: { borderColor: p.line },
+    crosshair: {
+      vertLine: { color: p.mut, labelBackgroundColor: p.mut },
+      horzLine: { color: p.mut, labelBackgroundColor: p.mut },
+    },
+  });
+  if (effMode === "candles") {
+    series.applyOptions({ upColor: p.up, downColor: p.dn, wickUpColor: p.up, wickDownColor: p.dn });
+  } else {
+    series.applyOptions({ lineColor: p.ln, topColor: rgba(p.ln, 0.22), bottomColor: rgba(p.ln, 0), priceLineColor: p.ln });
+  }
+  placeDotSoon();
+}
+function wireTheme() {
+  if (themeWired) return;
+  themeWired = true;
+  new MutationObserver(applyTheme).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme); } catch { /* older browser */ }
+}
+
+// ---- fullscreen ---------------------------------------------------------------
+function wireFullscreen() {
+  if (fsWired) return;
+  const btn = document.getElementById("chart-expand");
+  const target = document.getElementById("chartbox");
+  if (!btn || !target) return;
+  fsWired = true;
+  const sync = () => {
+    const fs = document.fullscreenElement === target || target.classList.contains("fsx");
+    const label = fs ? btn.dataset.close || "" : btn.dataset.expand || "";
+    if (label) { btn.setAttribute("aria-label", label); btn.title = label; }
+    btn.classList.toggle("on", fs);
+    placeDotSoon();
+  };
+  btn.addEventListener("click", async () => {
+    if (document.fullscreenElement) { try { await document.exitFullscreen(); } catch { /* noop */ } }
+    else if (target.classList.contains("fsx")) target.classList.remove("fsx");
+    else {
+      try { await target.requestFullscreen(); }
+      catch { target.classList.add("fsx"); } // Fullscreen API unavailable (iframe/embed): fixed overlay
+    }
+    sync();
+  });
+  document.addEventListener("fullscreenchange", sync);
+}
+
+// ---- series lifecycle -----------------------------------------------------------
+function buildSeries(mode: "area" | "candles") {
+  if (!chart) return;
+  if (series) { chart.removeSeries(series); series = null; }
+  const p = palette();
+  const rtl = document.documentElement.dir === "rtl";
+  const common = {
+    priceScaleId: rtl ? "left" : "right",
+    lastValueVisible: true,
+    priceLineVisible: true,
+    priceLineWidth: 1 as const,
+    priceLineStyle: LineStyle.Dashed,
+  };
+  series = mode === "candles"
+    ? chart.addSeries(CandlestickSeries, { ...common, upColor: p.up, downColor: p.dn, wickUpColor: p.up, wickDownColor: p.dn, borderVisible: false, priceLineColor: p.mut })
+    : chart.addSeries(AreaSeries, { ...common, lineColor: p.ln, topColor: rgba(p.ln, 0.22), bottomColor: rgba(p.ln, 0), lineWidth: 2, priceLineColor: p.ln });
+  wireCrosshair();
+}
+
+function ensureChart(box: HTMLElement) {
+  if (chart && container === box) return;
+  if (chart) { try { chart.remove(); } catch { /* noop */ } chart = null; series = null; crossChart = null; }
+  container = box;
+  box.innerHTML = "";
+  dotEl = document.createElement("span");
+  dotEl.className = "c-dot";
+  dotEl.style.display = "none";
+  readoutEl = document.createElement("div");
+  readoutEl.className = "c-readout";
+  readoutEl.style.display = "none";
+  const p = palette();
+  const rtl = document.documentElement.dir === "rtl";
+  chart = createChart(box, {
+    autoSize: true,
+    layout: {
+      background: { type: ColorType.Solid, color: "transparent" },
+      textColor: p.mut,
+      fontSize: 11,
+      fontFamily: getComputedStyle(box).fontFamily,
+    },
+    grid: { vertLines: { color: p.line }, horzLines: { color: p.line } },
+    rightPriceScale: { visible: !rtl, borderColor: p.line },
+    leftPriceScale: { visible: rtl, borderColor: p.line },
+    timeScale: { borderColor: p.line, timeVisible: false, secondsVisible: false, tickMarkFormatter: tickFormatter },
+    crosshair: {
+      vertLine: { color: p.mut, labelBackgroundColor: p.mut },
+      horzLine: { color: p.mut, labelBackgroundColor: p.mut },
+    },
+    // Wheel zoom + drag pan are the library defaults — enabled, not disabled.
+    handleScroll: true,
+    handleScale: true,
+    localization: { locale: "en", priceFormatter: (v: number) => (cur ? cur.format(v) : String(v)) },
+  });
+  box.append(dotEl, readoutEl);
+  chart.timeScale().subscribeVisibleLogicalRangeChange(placeDotSoon);
+  new ResizeObserver(placeDotSoon).observe(box);
+  wireTheme();
+  wireFullscreen();
+}
+
+// sameTimesPrefix: every previous timestamp reappears, in order, at the head
+// of the next series — the poll case, where only the tail can have moved.
+function firstDiffIndex<T extends { time: UTCTimestamp }>(prev: T[], next: T[]): number {
+  const n = Math.min(prev.length, next.length);
+  for (let i = 0; i < n; i++) if (JSON.stringify(prev[i]) !== JSON.stringify(next[i])) return i;
+  return prev.length === next.length ? -1 : n;
+}
+
+export function showChart(box: HTMLElement, view: ChartView) {
+  box.style.display = "";
+  ensureChart(box);
+  if (!chart) return;
+  cur = view;
+  chart.applyOptions({ localization: { locale: view.lang }, timeScale: { timeVisible: view.intraday } });
+  const { line, candles } = shape(view.points);
+  const want: "area" | "candles" =
+    view.mode === "candles" && candles.length >= 2 && candles.length >= line.length / 2 && (view.forceMode || candles.length >= 15)
+      ? "candles"
+      : "area";
+  const next = want === "candles" ? candles : line;
+  if (!series || want !== effMode) {
+    effMode = want;
+    buildSeries(want);
+    (series as any).setData(next);
+    chart.timeScale().fitContent();
+  } else {
+    const prev = effMode === "candles" ? curCandles : curLine;
+    const diff = firstDiffIndex(prev as any, next as any);
+    if (!prev.length) { (series as any).setData(next); chart.timeScale().fitContent(); }
+    else if (diff === -1) { /* identical: nothing to do */ }
+    else if (diff >= prev.length - 1) {
+      // Poll path: only the last point moved (or new points appended) — move
+      // the live point instead of redrawing the whole series.
+      for (let i = diff; i < next.length; i++) (series as any).update(next[i]);
+    } else if (prev.length && prev[0].time === (next[0] as any)?.time) {
+      // Same window, values changed throughout (unit switch): re-set the data
+      // but keep the visitor's zoom/pan exactly where it was.
+      const vr = chart.timeScale().getVisibleLogicalRange();
+      (series as any).setData(next);
+      if (vr) chart.timeScale().setVisibleLogicalRange(vr);
+    } else {
+      (series as any).setData(next);
+      chart.timeScale().fitContent();
+    }
+  }
+  curLine = line;
+  curCandles = candles;
+  // The dashed last-price line follows the direction of the latest move.
+  if (series && next.length) {
+    const p = palette();
+    const last: any = next[next.length - 1];
+    const prevP: any = next[next.length - 2];
+    const lv = effMode === "candles" ? last.close : last.value;
+    const pv = prevP ? (effMode === "candles" ? prevP.close : prevP.value) : lv;
+    series.applyOptions({ priceLineColor: lv > pv ? p.up : lv < pv ? p.dn : p.mut });
+  }
+  placeDotSoon();
+}
+
+export function hideChart(box: HTMLElement) {
+  box.style.display = "none";
+  if (readoutEl) readoutEl.style.display = "none";
+  if (dotEl) dotEl.style.display = "none";
+}
