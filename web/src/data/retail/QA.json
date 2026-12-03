@@ -5,10 +5,14 @@
     "vatJewelryPct": null,
     "vatBullionPct": null,
     "importDutyPct": null,
-    "makingPct": null,
+    "makingPct": {
+      "typical": 26
+    },
     "barPremiumPct": {},
     "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+    "usedGoldDiscountPct": {
+      "typical": 1.2
+    }
   },
   "silver": {
     "vatJewelryPct": null,
@@ -19,16 +23,34 @@
     "barBuybackDiscountPct": null,
     "usedGoldDiscountPct": null
   },
-  "notes": "Qatar has no VAT in force, but no General Tax Authority page stating this could be opened, so the VAT fields are null rather than 0 (the previous 0 rested on PwC and a price aggregator, neither primary). Making, buyback, used-gold and bar-premium figures are not coded: their only sources were the same aggregator, and the one official dealer's page states prices only against its own board rate.",
+  "notes": "Qatar has no VAT in force (no VAT law enacted), but no GTA page stating this could be opened, so VAT fields stay null rather than 0. Making charges are disputed and high in Dec 2026 press (QR 80-150/g, about 21-39% of the 21K gram); typical coded 26, used discount ~1.2%. Low confidence: no dealer tariff and no per-size bar ladder is evidenced.",
   "sources": [
     {
       "name": "Al Sulaiman Jewellers (alsulaimanjewellers.com) - gold bars category page",
       "url": "https://alsulaimanjewellers.com/product-category/gold/gold-bars/",
       "what": "Read 2026-11-28: the dealer's own store lists PAMP minted bars (2.5g QAR 1,203.00, 5g QAR 2,359.00) and its own board rate (Gold Price 24K: 441.50 QAR/g). Premiums are not coded from this page: they would rest on the dealer's own board rate, which is not an accepted spot basis.",
       "quote": "2.50g 999.9 Lady Fortuna Pamp Gold Minted Bar QAR 1,203.00 · 5g 999.9 Lady Fortuna Pamp Gold Minted Bar QAR 2,359.00"
+    },
+    {
+      "name": "Gulf Times - High making charges deny buyers profits when gold rates drop, 24 Nov 2026",
+      "url": "https://www.gulf-times.com/article/738903/business/high-making-charges-deny-buyers-profits-when-gold-rates-drop/amp",
+      "what": "Read 2026-12-03: national-press report that Qatar making charges range QR 100-120 per gram, reaching QR 150 at some shops, with no legal cap (Consumer Protection Law No. 8 of 2008 requires disclosure only). At the 21K gram of QAR 384.95 that is 26-39%. Co-basis for gold.makingPct typical 26.",
+      "quote": "The rising cost of craftsmanship fees on gold jewellery in Qatar, which reportedly ranges from QR100 to QR120 and reaches as high as QR150 per gram at some shops"
+    },
+    {
+      "name": "The Peninsula Qatar - Gold buyers raise concerns over making charges, 3 Dec 2026",
+      "url": "https://thepeninsulaqatar.com/article/03/12/2026/gold-buyers-raise-concerns-over-making-charges-payment-practices-as-moci-warns-of-fines-up-to-qr1-million",
+      "what": "Read 2026-12-03: investigation reporting a QR 80/g making quote for a basic piece at Doha's Gold Souq (about 21% of the 21K gram) and MoCI's warning of fines up to QR 1 million for making-charge manipulation. Co-basis for gold.makingPct typical 26.",
+      "quote": "one customer reported being quoted a making charge of QR80 per gram for a basic piece of jewellery at Doha's Gold Souq, despite the absence of intricate designs."
+    },
+    {
+      "name": "qatargoldratestoday - Used Gold Price in Qatar, 3 Dec 2026",
+      "url": "https://qatargoldratestoday.com/en/used-gold",
+      "what": "Read 2026-12-03: same-day observed pairs - 22K raw QAR 403.28 vs shops pay 398.43 (1.20% discount); 21K 384.95 vs 380.10 (1.26%); 24K 439.94 vs 437.03 (0.66%). Basis for gold.usedGoldDiscountPct typical 1.2.",
+      "quote": "Shops in Qatar buy used 21K at about 380.10 QAR per gram today — the raw price (384.95) minus a small deduction for melting, testing and the shop's margin."
     }
   ],
   "country": "QA",
   "tier": 2,
-  "verifiedAt": "2026-11-27"
+  "verifiedAt": "2026-12-03"
 }
