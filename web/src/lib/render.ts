@@ -9,7 +9,7 @@ import { countryName, currencyName, fmt, pct } from "./format";
 import { assetHref, url } from "./paths";
 import type { Data } from "./api";
 
-export interface Ctx { lang: Lang; country: Country; asset: Asset; unit: string; data: Data; retail: Retail | null }
+export interface Ctx { lang: Lang; country: Country; asset: Asset; unit: string; data: Data; retail: Retail | null; heroHref?: string }
 const UNIT_KEY: Record<string, string> = { gram: "u_gram", ounce: "u_ounce", kilo: "u_kilo", tola: "u_tola", ton: "u_ton", lb: "u_lb", share: "u_share", rate: "u_rate", mbf: "u_mbf", barrel: "u_barrel", mmbtu: "u_mmbtu", gallon: "u_gallon", bushel: "u_bushel", cwt: "u_cwt", coin: "u_coin", point: "u_point" };
 export const assetName = (lang: Lang, a: Asset) => assetLabel(lang, a.slug, a.name);
 export const unitLabel = (lang: Lang, unit: string) => t(lang, UNIT_KEY[unit] ?? "u_coin");
@@ -70,8 +70,13 @@ export function renderHero(c: Ctx) {
     const ref = asset.nativeCur && usd ? `<span class="chip n">${asset.nativeCur} ${fmt(lang, usd)}</span>` : "";
     chips = `${todayChip}${ref}${live}${updChip}`;
   }
-  return `<div class="hh"><h1 class="k">${assetName(lang, asset)}${per} · ${countryName(lang, country.code)}</h1>${seg}</div>
-<div class="p n" data-price>${fmt(lang, price)}<small>${curLabel(c)}</small></div>${second}
+  // On the home view the hero is a doorway to the full gold page: the asset
+  // name and the price itself link to /{lang}/{cc}/gold/. The [data-price]
+  // flash logic in live.ts targets the attribute, so it works on the anchor.
+  const nameHtml = `${assetName(lang, asset)}${per} · ${countryName(lang, country.code)}`;
+  const priceInner = `${fmt(lang, price)}<small>${curLabel(c)}</small>`;
+  return `<div class="hh"><h1 class="k">${c.heroHref ? `<a class="hname" href="${c.heroHref}">${nameHtml}</a>` : nameHtml}</h1>${seg}</div>
+${c.heroHref ? `<a class="p n plink" data-price href="${c.heroHref}">${priceInner}</a>` : `<div class="p n" data-price>${priceInner}</div>`}${second}
 <div class="chips">${chips}</div>`;
 }
 
@@ -221,16 +226,16 @@ export function renderTicker(c: Ctx) {
 const homeTile = (c: Ctx, x: Asset, rest: boolean) => {
   const { lang, country, data } = c;
   const it = data.items[x.sym];
-  return `<a class="tile htile${rest ? " hx" : ""}"${rest ? " hidden" : ""} href="${assetHref(lang, country, x, pricedCore(data)) ?? url(lang, country.code, "markets")}">${iconHtml(x)}<span class="tn">${assetName(lang, x)}</span><b class="n tp">${fmt(lang, local(c, x, defaultUnit(x)))}${x.kind === "precious" || x.kind === "crypto" ? "" : ` <small class="tu">${unitLabel(lang, defaultUnit(x))}</small>`}</b><span class="n tc ${cls(it?.changePct)}">${pct(lang, it?.changePct)}</span></a>`;
+  return `<a class="tile htile${rest ? " hx" : ""}"${rest ? " hidden" : ""} href="${assetHref(lang, country, x, pricedCore(data)) ?? url(lang, country.code)}">${iconHtml(x)}<span class="tn">${assetName(lang, x)}</span><b class="n tp">${fmt(lang, local(c, x, defaultUnit(x)))}${x.kind === "precious" || x.kind === "crypto" ? "" : ` <small class="tu">${unitLabel(lang, defaultUnit(x))}</small>`}</b><span class="n tc ${cls(it?.changePct)}">${pct(lang, it?.changePct)}</span></a>`;
 };
 
 /** homepage discovery: one tile section per asset kind, first 8 rendered by the
     server (owner's homepage structure). The rest are NOT in the HTML any more:
     live.ts builds them on first Show more click (renderHomeCatRest) from data
     already on the device. Discovery is preserved — every asset keeps its own
-    page in the sitemap, the markets page lists all of them with links, and each
-    section keeps a crawlable link to that markets page. Prices are the same
-    locally converted figures the markets table shows. */
+    page in the sitemap, and the home sections themselves are the all-assets
+    listing (each section carries id="cat-<kind>" so the header nav can anchor
+    to it). Prices are the same locally converted figures the asset pages show. */
 export function renderHomeCats(c: Ctx, kinds: readonly string[] = KINDS) {
   const { lang, country, data } = c;
   return KINDS.filter((k) => kinds.includes(k)).map((k) => {
@@ -238,13 +243,12 @@ export function renderHomeCats(c: Ctx, kinds: readonly string[] = KINDS) {
     if (!list.length) return "";
     const shown = list.slice(0, 8).map((x) => homeTile(c, x, false)).join("");
     const more = list.length > 8 ? `<button class="btn ghost catmore" type="button" data-kind="${k}"><span class="cm-a">${t(lang, "cat_more")}</span><span class="cm-b" hidden>${t(lang, "cat_less")}</span></button>` : "";
-    const all = `<a class="catall" href="${url(lang, country.code, "markets")}">${t(lang, "nav_all")}</a>`;
     // Forex section only: a compact "USD today" strip (USD vs the top 12
     // currencies) plus the door to the full ~160-currency rates page. The
     // full table deliberately stays on the rates page — the home just had a
     // weight diet and 160 rows would hand much of it back.
     const strip = k === "forex" ? `<div class="fxstrip"><span class="fxh">1 USD =</span>${TOP_CURRENCIES.filter((x) => x !== "USD" && data.rates[x]).slice(0, 12).map((cur) => `<span class="fxi"><b class="n">${fmt(lang, data.rates[cur])}</b> ${cur}</span>`).join("")}</div><a class="catall" href="${url(lang, country.code, "rates")}">${t(lang, "rates_title", { cur: country.cur })}</a>` : "";
-    return `<section class="card catsec"><h2>${t(lang, "cat_" + k)}</h2><div class="tiles htiles">${shown}</div>${more}${all}${strip}</section>`;
+    return `<section class="card catsec" id="cat-${k}"><h2>${t(lang, "cat_" + k)}</h2><div class="tiles htiles">${shown}</div>${more}${strip}</section>`;
   }).join("");
 }
 
