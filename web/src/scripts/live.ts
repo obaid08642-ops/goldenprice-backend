@@ -439,6 +439,88 @@ ${axisRow(mn, mx)}`;
     } catch { msg.className = "msg err"; msg.textContent = (document.querySelector("[data-alert-err]") as HTMLElement)?.dataset.alertErr || "Error"; }
   });
 
+  // ---- web push price alerts: the bell next to the watchlist star. The whole
+  // control stays hidden until the backend reports a VAPID key (the feature
+  // ships dark) and the browser supports PushManager. Targets use the exact
+  // math of the email form above: the visitor types the displayed (local)
+  // price, we store target/factor so the backend compares canonical prices.
+  const pushSec = $("push-alert") as HTMLElement | null, bell = $("push-bell") as HTMLButtonElement | null;
+  if (pushSec && bell && boot.view === "asset") {
+    const pmsg = $("push-msg")!;
+    const ptxt = (name: string, fb: string) => (pushSec.dataset as Record<string, string>)[name] || fb;
+    const vapidBytes = (s: string) => { const pad = "=".repeat((4 - (s.length % 4)) % 4); const raw = atob((s + pad).replace(/-/g, "+").replace(/_/g, "/")); const out = new Uint8Array(raw.length); for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i); return out; };
+    const sha256Hex = async (text: string) => { const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)); return [...new Uint8Array(buf)].map((x) => x.toString(16).padStart(2, "0")).join(""); };
+    let vapid = "", psub: PushSubscription | null = null, psubHash = "";
+    const renderMine = async () => {
+      const box = $("push-mine"), list = $("push-list");
+      if (!box || !list || !psubHash) return;
+      try {
+        const r = await fetch(`${boot.api}/api/push/alerts?sub=${psubHash}`); const j = await r.json();
+        const rows = (j.alerts || []) as { id: number; sym: string; dir: string; target: number; label?: string }[];
+        box.hidden = !rows.length;
+        list.innerHTML = rows.map((a) => `<li><span>${a.sym} · ${a.dir === "below" ? "↓" : "↑"} ${a.label || a.target}</span><button class="btn ghost" type="button" data-del="${a.id}" aria-label="${ptxt("pushDel", "Delete")}">×</button></li>`).join("");
+      } catch { /* the list is a nicety; saving still works without it */ }
+    };
+    const ensureSub = async (): Promise<PushSubscription | null> => {
+      if (psub) return psub;
+      if (!("Notification" in window)) { pmsg.className = "msg err"; pmsg.textContent = ptxt("pushUnsupported", "Unsupported"); return null; }
+      const perm = Notification.permission === "default" ? await Notification.requestPermission() : Notification.permission;
+      if (perm !== "granted") { pmsg.className = "msg err"; pmsg.textContent = ptxt("pushDenied", "Blocked"); return null; }
+      const reg = await navigator.serviceWorker.ready;
+      psub = await reg.pushManager.getSubscription();
+      if (!psub) psub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: vapidBytes(vapid) });
+      psubHash = await sha256Hex(psub.endpoint);
+      await fetch(`${boot.api}/api/push/subscribe`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ subscription: psub.toJSON(), lang: boot.lang, cc: boot.cc }) }).catch(() => {});
+      return psub;
+    };
+    (async () => {
+      try {
+        if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return;
+        if (Notification.permission === "denied") return;
+        const r = await fetch(`${boot.api}/api/push/key`);
+        if (r.status !== 200) return; // no VAPID key configured: stay dark
+        const j = await r.json(); if (!j.key) return;
+        vapid = j.key; bell.hidden = false;
+        const reg = await navigator.serviceWorker.ready;
+        psub = await reg.pushManager.getSubscription();
+        if (psub) psubHash = await sha256Hex(psub.endpoint);
+      } catch { /* push is optional; never break the page for it */ }
+    })();
+    bell.addEventListener("click", async () => {
+      pushSec.hidden = !pushSec.hidden;
+      if (pushSec.hidden) return;
+      try {
+        if (!data) await load();
+        const loc = data ? local(ctx(), asset, unit) : null, inp = $("push-target") as HTMLInputElement | null;
+        if (inp && loc && !inp.value) inp.value = String(Math.round(loc * 100) / 100);
+      } catch { /* leave the target empty */ }
+      if (psubHash) renderMine();
+    });
+    $("push-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const f = e.target as HTMLFormElement, fd = Object.fromEntries(new FormData(f)) as Record<string, string>;
+      pmsg.className = "msg"; pmsg.textContent = "…";
+      try {
+        const s = await ensureSub(); if (!s) return; // ensureSub already explained in the msg area
+        if (!data) await load();
+        if (!data) throw new Error("no data");
+        const c = ctx(), loc = local(c, asset, unit), usd = data.items[asset.sym]?.price;
+        const factor = loc && usd ? loc / usd : 1;
+        const r = await fetch(`${boot.api}/api/push/alerts`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ endpoint: s.endpoint, keys: s.toJSON().keys, sym: asset.sym, dir: fd.dir, target: Number(fd.target) / factor, label: `${fd.target} ${hasFxLocal() ? country.cur : ""}`.trim(), currency: country.cur, lang: boot.lang }) });
+        const j = await r.json();
+        if (!r.ok || !j.ok) throw new Error(j.error || "failed");
+        pmsg.className = "msg ok"; pmsg.textContent = ptxt("pushSaved", "OK");
+        renderMine();
+      } catch { pmsg.className = "msg err"; pmsg.textContent = ptxt("pushErr", "Error"); }
+    });
+    $("push-list")?.addEventListener("click", async (e) => {
+      const b = (e.target as HTMLElement).closest("[data-del]") as HTMLElement | null;
+      if (!b || !psubHash) return;
+      try { await fetch(`${boot.api}/api/push/alerts/${b.dataset.del}?sub=${psubHash}`, { method: "DELETE" }); } catch { /* ignore */ }
+      renderMine();
+    });
+  }
+
   // ---- controls ----
   page.addEventListener("click", async (e) => {
     const b = (e.target as HTMLElement).closest("button");
