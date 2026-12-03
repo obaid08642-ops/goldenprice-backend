@@ -12,7 +12,7 @@ import { countryName, currencyName, fmt } from "../lib/format";
 import { getData } from "../lib/api";
 import { iconHtml } from "../lib/icons";
 import { url, assetHref, isPrimary, pageExists } from "../lib/paths";
-import { allCurrencies, assetName, defaultUnit, hasPrice, local, renderBarLadder, renderBars, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderShopTable, renderSide, renderStats, renderContent, renderTicker, renderHomeCats, renderUsed, renderWeights, unitLabel, type Ctx } from "../lib/render";
+import { allCurrencies, assetName, defaultUnit, hasPrice, local, renderBarLadder, renderBars, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderShopTable, renderSide, renderStats, renderContent, renderTicker, renderHomeCats, renderUsed, renderWeights, unitLabel, type Ctx, renderBrief } from "../lib/render";
 
 interface Props { lang: Lang; country: Country; view: "asset" | "home" | "markets" | "rates" | "calc" | "compare"; asset?: Asset | null; tail?: boolean }
 const { lang, country, view, asset = null, tail = false } = Astro.props;
@@ -97,6 +97,12 @@ const isHome = view === "home";
 const METAL_KINDS = ["precious", "industrial"];
 const homeCatsTop = isHome ? renderHomeCats(c, METAL_KINDS) : "";
 const homeCatsRest = isHome ? renderHomeCats(c, KINDS.filter((k) => !METAL_KINDS.includes(k))) : "";
+// Share card (og:image): the backend renders a live 1200x630 PNG per
+// country+asset at /api/card/<cc>/<slug>.png — the same URL the Share
+// button hands to navigator.share / the clipboard.
+const apiBase = import.meta.env.PUBLIC_API_URL || "https://goldenprice-backend.onrender.com";
+const cardUrl = view === "asset" ? `${apiBase}/api/card/${country.code.toLowerCase()}/${asset!.slug}.png` : undefined;
+const briefHtml = isHome ? renderBrief(c) : "";
 // Spot weights table (precious only; renderWeights returns "" for every
 // other kind and when the snapshot has no price for the asset).
 const weightsHtml = view === "asset" ? renderWeights(c) : "";
@@ -167,7 +173,7 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
   ui: { geo_ask: t(lang, "geo_ask", { country: "{country}", cur: "{cur}" }), geo_yes: t(lang, "geo_yes"), geo_no: t(lang, "geo_no"), updated: t(lang, "updated", { t: "{t}" }), conv_result: t(lang, "conv_result", { amount: "{amount}", from: "{from}", value: "{value}", to: "{to}" }), calc_value: t(lang, "calc_value"), zakat_due: t(lang, "zakat_due"), zakat_below: t(lang, "zakat_below"), tax_nodata: t(lang, "tax_nodata"), wl_add: t(lang, "wl_add"), wl_remove: t(lang, "wl_remove") },
   statics: `/boot/${lang}.json` });
 ---
-<Base lang={lang} country={country} slug={slug} path={pagePath} tail={tail} tailSlug={tail ? asset!.slug : ""} title={title} description={description} alternates={primary ? alternates : []} noindex={!primary} jsonld={jsonld}>
+<Base lang={lang} country={country} slug={slug} path={pagePath} tail={tail} tailSlug={tail ? asset!.slug : ""} title={title} description={description} alternates={primary ? alternates : []} noindex={!primary} jsonld={jsonld} ogImage={cardUrl}>
   <main class="m" id="page" data-boot={boot}>
     <div class="geo" id="geo" role="status"><span id="geo-text"></span><button class="y" id="geo-yes" type="button"></button><button id="geo-no" type="button"></button></div>
     <div class="tk" id="ticker" set:html={renderTicker(c)} />
@@ -183,6 +189,10 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
         <section class="card hero">
           {view === "asset" && (
             <div class="hacts">
+              <button id="share-btn" class="wl-star share-btn" type="button" aria-label={t(lang, "share_btn")} title={t(lang, "share_btn")} data-card={cardUrl} data-title={title}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.6" /><circle cx="18" cy="5.5" r="2.6" /><circle cx="18" cy="18.5" r="2.6" /><path d="M8.3 10.8l7.4-4.1M8.3 13.2l7.4 4.1" /></svg>
+                <span>{t(lang, "share_btn")}</span>
+              </button>
               <button id="wl-star" class="wl-star" type="button" aria-pressed="false" aria-label={t(lang, "wl_add")} title={t(lang, "wl_add")} data-add={t(lang, "wl_add")} data-remove={t(lang, "wl_remove")} hidden>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z" /></svg>
               </button>
@@ -219,6 +229,8 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
         <div class="push-digest"><label><input type="checkbox" id="push-digest" /> {t(lang, "push_digest")}</label><div class="k small">{t(lang, "push_digest_note")}</div></div>
       </section>
     )}
+
+    {isHome && briefHtml && <section class="card" id="brief" set:html={briefHtml} />}
 
     {isHome && <div class="stack" id="cats" set:html={homeCatsTop} />}
 

@@ -1,7 +1,7 @@
 // Pure HTML renderers used at build time (first paint for SEO) and again in the browser (live updates).
 import { ASSETS, CORE, CONSTRUCTION, KINDS, TROY_OZ_G, hasFx, perUnit, unitsFor, type Asset } from "../data/assets";
 import { TOP_CURRENCIES, type Country } from "../data/countries";
-import type { Lang } from "../data/languages";
+import { bcpOf, type Lang } from "../data/languages";
 import { iconHtml } from "./icons";
 import { GOLD_ESTIMATE_BASIS, type Retail } from "../data/retail";
 import { COINS } from "../data/coins";
@@ -360,6 +360,31 @@ const homeTile = (c: Ctx, x: Asset, rest: boolean) => {
     page in the sitemap, and the home sections themselves are the all-assets
     listing (each section carries id="cat-<kind>" so the header nav can anchor
     to it). Prices are the same locally converted figures the asset pages show. */
+/** Today's market brief (country home): the gold headline for this country,
+ * the five biggest movers by |24h change| and the snapshot time — computed
+ * from the same overview data as everything else on the page. Server-rendered
+ * for the first paint; live.ts re-renders it on every poll. */
+export function renderBrief(c: Ctx) {
+  const { lang, country, data } = c;
+  const gold = ASSETS[0];
+  const gi = data.items[gold.sym];
+  const goldPrice = local(c, gold, "ounce");
+  const movers = ASSETS.filter((a) => data.items[a.sym]?.price != null && data.items[a.sym]?.changePct != null)
+    .sort((x, y) => Math.abs(data.items[y.sym]!.changePct!) - Math.abs(data.items[x.sym]!.changePct!))
+    .slice(0, 5);
+  if (goldPrice == null && !movers.length) return "";
+  const row = (a: Asset) => {
+    const it = data.items[a.sym]!;
+    const lbl = curLabel(c, a);
+    return `<div class="row"><span>${assetName(lang, a)}</span><span class="n">${fmt(lang, local(c, a, defaultUnit(a)))}${lbl ? " " + lbl : ""}</span><span class="n ${cls(it.changePct)}">${arrow(it.changePct)}${pct(lang, it.changePct)}</span></div>`;
+  };
+  const when = data.updated ? new Intl.DateTimeFormat(bcpOf(lang), { hour: "2-digit", minute: "2-digit" }).format(new Date(data.updated)) : "";
+  return `<h2>${t(lang, "nw_brief_h")}</h2>`
+    + (goldPrice != null ? `<div class="row"><span>${assetName(lang, gold)}</span><span class="n">${fmt(lang, goldPrice)} ${country.cur}</span><span class="n ${cls(gi?.changePct)}">${arrow(gi?.changePct)}${pct(lang, gi?.changePct)}</span></div>` : "")
+    + (movers.length ? `<h3>${t(lang, "brief_movers")}</h3>` + movers.map(row).join("") : "")
+    + (when ? `<div class="k small">${t(lang, "updated", { t: when })}</div>` : "");
+}
+
 export function renderHomeCats(c: Ctx, kinds: readonly string[] = KINDS) {
   const { lang, country, data } = c;
   return KINDS.filter((k) => kinds.includes(k)).map((k) => {
