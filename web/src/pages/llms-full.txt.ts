@@ -24,7 +24,7 @@ export function GET({ site }: { site?: URL }) {
   ];
   for (const c of COUNTRIES) {
     const l = langsFor(c)[0];
-    lines.push(`- ${c.code} (${c.cur}): [gold](${base}${url(l, c.code)}) · [silver](${base}${url(l, c.code, "silver")}) · [markets](${base}${url(l, c.code, "markets")}) · [currencies](${base}${url(l, c.code, "rates")}) · [calculators](${base}${url(l, c.code, "calculators")}) · [compare](${base}${url(l, c.code, "compare")}) · [costs](${base}${url(l, c.code, "costs")})`);
+    lines.push(`- ${c.code} (${c.cur}): [gold](${base}${url(l, c.code, "gold")}) · [silver](${base}${url(l, c.code, "silver")}) · [all prices](${base}${url(l, c.code)}) · [currencies](${base}${url(l, c.code, "rates")}) · [calculators](${base}${url(l, c.code, "calculators")}) · [compare](${base}${url(l, c.code, "compare")}) · [costs](${base}${url(l, c.code, "costs")})`);
   }
   lines.push("", `Sitemap: ${base}/sitemap.xml`, "");
   return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
