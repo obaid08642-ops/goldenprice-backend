@@ -73,14 +73,32 @@ app.use((req, res, next) => {
   next();
 });
 app.use(express.urlencoded({ extended: true }));
-app.use(
-  cors({
-    origin: "*",
-    methods: ["GET", "POST", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "x-admin-token", "x-api-key"],
-  })
-);
-app.options("*", cors());
+// CORS policy: the key-gated developer API (/v1) and the public embed
+// surfaces stay open to every origin — the API key and the embed product are
+// their control. Everything else (the public /api data that feeds our own
+// site, app and widget, plus billing and admin) answers only to our own
+// origins, so another website's browser cannot call our data endpoints from
+// its pages. Non-browser clients send no Origin; they are governed by the
+// per-IP rate limits on each endpoint instead.
+const OUR_ORIGINS = new Set(["https://radarprice.org", "https://www.radarprice.org", "capacitor://localhost", "https://localhost", "http://localhost", "http://localhost:4321", "https://goldenprice-backend.onrender.com"]);
+if (process.env.API_PUBLIC_URL) OUR_ORIGINS.add(process.env.API_PUBLIC_URL.replace(/\/$/, ""));
+const CORS_METHODS = ["GET", "POST", "OPTIONS"], CORS_HEADERS = ["Content-Type", "x-admin-token", "x-api-key"];
+const openCors = cors({ origin: "*", methods: CORS_METHODS, allowedHeaders: CORS_HEADERS });
+const ownCors = cors({ origin: (o, cb) => cb(null, !o || OUR_ORIGINS.has(o)), methods: CORS_METHODS, allowedHeaders: CORS_HEADERS });
+const pickCors = (req, res, next) => (req.path.startsWith("/v1/") || req.path.startsWith("/embed") || req.path === "/widget.js" ? openCors : ownCors)(req, res, next);
+app.use(pickCors);
+app.options("*", pickCors);
+// Origin gate for the public data endpoints: when a browser does send an
+// Origin that is not ours, the call did not come from our site, app or
+// widget — refuse it. Requests without an Origin (servers, curl, health
+// checks, the site's own build) pass through to the rate limits.
+const DATA_PATHS = ["/api/overview", "/api/rates", "/api/history/", "/api/chart/", "/api/ticks/"];
+app.use((req, res, next) => {
+  if (!DATA_PATHS.some((p) => req.path.startsWith(p))) return next();
+  const o = req.headers.origin;
+  if (o && !OUR_ORIGINS.has(o)) return res.status(403).json({ error: "origin not allowed" });
+  next();
+});
 app.disable("x-powered-by");
 // Serve only ./public (admin page). Never expose server.js, cache.json or sites.json.
 app.use(express.static(path.join(__dirname, "public")));
@@ -1169,6 +1187,7 @@ async function autoBackfill() {
 setTimeout(() => autoBackfill().catch((e) => console.warn("autoBackfill:", e.message || e)), 60000);
 setTimeout(runMonthly, 20000); setInterval(runMonthly, 24 * 60 * 60 * 1000);
 app.get("/api/rates", (req, res) => {
+  if (limited(clientIp(req), "rates", 3000, 3600 * 1000)) return res.status(429).json({ error: "too many requests" });
   res.set("Cache-Control", "public, max-age=300");
   if (!RATES.updated) return res.status(503).json({ error: "rates not ready" });
   res.json(RATES);
@@ -1256,6 +1275,7 @@ async function getOverviewBody() {
   return body;
 }
 app.get("/api/overview", async (req, res) => {
+  if (limited(clientIp(req), "overview", 3000, 3600 * 1000)) return res.status(429).json({ error: "too many requests" });
   res.set("Cache-Control", "public, max-age=60");
   res.json(await getOverviewBody());
 });
