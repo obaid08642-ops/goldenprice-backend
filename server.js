@@ -25,6 +25,7 @@ import * as cheerio from "cheerio";
 import cors from "cors";
 import crypto from "node:crypto";
 import { mountClients } from "./clients.js";
+import { mountTelegram } from "./telegram.js";
 import WebSocket from "ws";
 import { CATALOG, BY_SYM } from "./catalog.js";
 import { buildBrief } from "./brief.js";
@@ -1703,6 +1704,7 @@ async function checkPushDigests() {
 }
 
 mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean, getOverview: getOverviewBody, getRates: () => RATES, BY_SYM, CATALOG, sendMail });
+const telegram = mountTelegram({ app, limited, clientIp, getOverview: getOverviewBody, getRates: () => RATES, CATALOG });
 app.post("/api/alerts", async (req, res) => {
   const b = req.body || {};
   if (b.website) return res.json({ ok: true });
@@ -1736,7 +1738,7 @@ async function checkPriceAlerts() {
     if (ok) { alertAttempts.delete(a.id); await markAlertFired(a.id).catch(() => {}); }
     else alertAttempts.set(a.id, (alertAttempts.get(a.id) || 0) + 1);
   }
-}setInterval(() => { checkPriceAlerts().catch(() => {}); checkPushAlerts().catch(() => {}); checkPushDigests().catch(() => {}); }, 5 * 60 * 1000);
+}setInterval(() => { checkPriceAlerts().catch(() => {}); checkPushAlerts().catch(() => {}); checkPushDigests().catch(() => {}); telegram.checkBrief().catch(() => {}); }, 5 * 60 * 1000);
 
 // ---------- start ----------
 initDb().then((on) => console.log(on ? "DB ready" : "DB disabled (no DATABASE_URL)")).catch((e) => console.error("DB init failed", e.message || e));
