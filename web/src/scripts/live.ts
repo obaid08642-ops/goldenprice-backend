@@ -170,8 +170,8 @@ if (page) {
     const gold = data?.items.GOLD?.price ?? (parseFloat(box.dataset.gold || "") || null);
     const silver = data?.items.SILVER?.price ?? (parseFloat(box.dataset.silver || "") || null);
     if (gold == null && silver == null) return;
-    const unitsG: Record<string, number> = { gram: 1, ounce: TROY_OZ_G, kilo: 1000, tola: 11.6638 };
     if (gold != null) {
+      const unitsG: Record<string, number> = { gram: 1, ounce: TROY_OZ_G, kilo: 1000, tola: 11.6638 };
       const grams = num("gc-w") * (unitsG[($("gc-u") as HTMLSelectElement).value] ?? 1);
       const k = parseFloat(($("gc-k") as HTMLSelectElement).value);
       $("gc-out")!.textContent = `${fmt(boot.lang, (gold / TROY_OZ_G) * rate * grams * (k / 24))} ${country.cur}`;
@@ -185,43 +185,6 @@ if (page) {
       // nisab is the lower of the two thresholds (silver) when mixing; gold only uses the gold threshold
       const nisab = num("zk-g") > 0 && num("zk-s") === 0 ? nisabG : num("zk-s") > 0 && num("zk-g") === 0 ? nisabS : Math.min(nisabG, nisabS);
       $("zk-out")!.textContent = total >= nisab && total > 0 ? `${fmt(boot.lang, total * 0.025)} ${country.cur}` : boot.ui.zakat_below;
-    }
-    // ---- scrap metal: melt value from weight x purity, minus the dealer's discount ----
-    if ($("sc-out")) {
-      const [metal, pur] = (($("sc-p") as HTMLSelectElement).value || "g:0.875").split(":");
-      const price = metal === "s" ? silver : gold;
-      if (price != null) {
-        const grams = num("sc-w") * (unitsG[($("sc-u") as HTMLSelectElement).value] ?? 1);
-        const melt = (price / TROY_OZ_G) * rate * grams * parseFloat(pur);
-        const disc = Math.min(90, Math.max(0, num("sc-d")));
-        $("sc-melt")!.textContent = `${fmt(boot.lang, melt)} ${country.cur}`;
-        $("sc-out")!.textContent = `${fmt(boot.lang, melt * (1 - disc / 100))} ${country.cur}`;
-      }
-    }
-    // ---- tax & duty: researched per-country gold taxes on the melt value ----
-    const txBox = $("tax");
-    if (txBox && gold != null) {
-      try {
-        const td = JSON.parse(txBox.dataset.tax || "{}");
-        const sel = td[($("tx-c") as HTMLSelectElement).value];
-        if (sel) {
-          const rC = data?.rates[sel.cur] ?? sel.rate;
-          const grams = num("tx-w") * (unitsG[($("tx-u") as HTMLSelectElement).value] ?? 1);
-          const k = parseFloat(($("tx-k") as HTMLSelectElement).value);
-          const base = (gold / TROY_OZ_G) * rC * grams * (k / 24);
-          const dutyAmt = sel.duty != null ? (base * sel.duty) / 100 : null;
-          const vatPct = ($("tx-t") as HTMLSelectElement).value === "bullion" ? sel.vb : sel.vj;
-          const vatAmt = vatPct != null ? ((base + (dutyAmt ?? 0)) * vatPct) / 100 : null;
-          $("tx-base")!.textContent = `${fmt(boot.lang, base)} ${sel.cur}`;
-          $("tx-duty-row")!.style.display = dutyAmt == null ? "none" : "";
-          $("tx-vat-row")!.style.display = vatAmt == null ? "none" : "";
-          if (dutyAmt != null) $("tx-duty")!.textContent = `${fmt(boot.lang, dutyAmt)} ${sel.cur} (${fmt(boot.lang, sel.duty)}%)`;
-          if (vatAmt != null) $("tx-vat")!.textContent = `${fmt(boot.lang, vatAmt)} ${sel.cur} (${fmt(boot.lang, vatPct)}%)`;
-          const noData = dutyAmt == null && vatAmt == null;
-          $("tx-nodata")!.hidden = !noData;
-          $("tx-out")!.textContent = noData ? "—" : `${fmt(boot.lang, base + (dutyAmt ?? 0) + (vatAmt ?? 0))} ${sel.cur}`;
-        }
-      } catch { /* keep the server-rendered state */ }
     }
   }
 
@@ -447,6 +410,7 @@ ${axisRow(mn, mx)}`;
   const pushSec = $("push-alert") as HTMLElement | null, bell = $("push-bell") as HTMLButtonElement | null;
   if (pushSec && bell && boot.view === "asset") {
     const pmsg = $("push-msg")!;
+    const digestBox = $("push-digest") as HTMLInputElement | null;
     const ptxt = (name: string, fb: string) => (pushSec.dataset as Record<string, string>)[name] || fb;
     const vapidBytes = (s: string) => { const pad = "=".repeat((4 - (s.length % 4)) % 4); const raw = atob((s + pad).replace(/-/g, "+").replace(/_/g, "/")); const out = new Uint8Array(raw.length); for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i); return out; };
     const sha256Hex = async (text: string) => { const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)); return [...new Uint8Array(buf)].map((x) => x.toString(16).padStart(2, "0")).join(""); };
@@ -456,6 +420,7 @@ ${axisRow(mn, mx)}`;
       if (!box || !list || !psubHash) return;
       try {
         const r = await fetch(`${boot.api}/api/push/alerts?sub=${psubHash}`); const j = await r.json();
+        if (digestBox && typeof j.digest === "boolean") digestBox.checked = j.digest;
         const rows = (j.alerts || []) as { id: number; sym: string; dir: string; target: number; label?: string }[];
         box.hidden = !rows.length;
         list.innerHTML = rows.map((a) => `<li><span>${a.sym} · ${a.dir === "below" ? "↓" : "↑"} ${a.label || a.target}</span><button class="btn ghost" type="button" data-del="${a.id}" aria-label="${ptxt("pushDel", "Delete")}">×</button></li>`).join("");
@@ -513,6 +478,16 @@ ${axisRow(mn, mx)}`;
         renderMine();
       } catch { pmsg.className = "msg err"; pmsg.textContent = ptxt("pushErr", "Error"); }
     });
+    digestBox?.addEventListener("change", async () => {
+      const want = digestBox.checked;
+      try {
+        const s = await ensureSub(); if (!s) { digestBox.checked = false; return; } // ensureSub already explained in the msg area
+        const r = await fetch(`${boot.api}/api/push/digest`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sub: psubHash, on: want }) });
+        const j = await r.json();
+        if (!r.ok || !j.ok) throw new Error(j.error || "failed");
+        pmsg.className = "msg ok"; pmsg.textContent = ptxt("pushSaved", "OK");
+      } catch { digestBox.checked = !want; pmsg.className = "msg err"; pmsg.textContent = ptxt("pushErr", "Error"); }
+    });
     $("push-list")?.addEventListener("click", async (e) => {
       const b = (e.target as HTMLElement).closest("[data-del]") as HTMLElement | null;
       if (!b || !psubHash) return;
@@ -548,7 +523,7 @@ ${axisRow(mn, mx)}`;
   page.addEventListener("input", (e) => {
     const id = (e.target as HTMLElement).id;
     if (id.startsWith("cv-")) convert();
-    if (id.startsWith("gc-") || id.startsWith("zk-") || id.startsWith("roi-") || id.startsWith("un-") || id.startsWith("sc-") || id.startsWith("tx-")) calc();
+    if (id.startsWith("gc-") || id.startsWith("zk-") || id.startsWith("roi-") || id.startsWith("un-")) calc();
     if (id.startsWith("cmp-")) compare();
   });
   $("search")?.addEventListener("submit", async (e) => {
