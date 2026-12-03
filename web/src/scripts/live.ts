@@ -4,7 +4,7 @@ import { ASSETS, perUnit, TROY_OZ_G } from "../data/assets";
 import { COUNTRIES } from "../data/countries";
 import { registerDict } from "../i18n/ui";
 import { fmt, pct } from "../lib/format";
-import { renderBars, renderCurrencies, renderHero, renderHomeCatRest, renderMarkets, renderMarketsAll, renderRates, renderSide, renderStats, renderTicker, renderUsed, renderWatchlist, renderWeights, local, type Ctx } from "../lib/render";
+import { renderBars, renderBrief, renderCurrencies, renderHero, renderHomeCatRest, renderMarkets, renderMarketsAll, renderRates, renderSide, renderStats, renderTicker, renderUsed, renderWatchlist, renderWeights, local, type Ctx } from "../lib/render";
 import { assetHref } from "../lib/paths";
 import { showChart, hideChart } from "./chart";
 import type { Data } from "../lib/api";
@@ -55,6 +55,7 @@ if (page) {
       if ($("bars")) $("bars")!.innerHTML = renderBars(c);
       if ($("used")) $("used")!.innerHTML = renderUsed(c);
     }
+    if ($("brief")) $("brief")!.innerHTML = renderBrief(c);
     if ($("markets-all")) $("markets-all")!.innerHTML = renderMarketsAll(c);
     if ($("rates-table")) { $("rates-table")!.innerHTML = renderRates(c); convert(); }
     if ($("calc")) calc();
@@ -129,6 +130,26 @@ if (page) {
     });
   }
   renderWlStrip();
+
+  // Share button (asset pages): share the live price-card image URL — the
+  // same PNG the page's og:image points at. Native share sheet where
+  // available, clipboard copy with a brief ✓ confirmation otherwise.
+  const shareBtn = $("share-btn") as HTMLButtonElement | null;
+  if (shareBtn && boot.view === "asset") {
+    shareBtn.addEventListener("click", async () => {
+      const card = shareBtn.dataset.card || location.href;
+      const title = shareBtn.dataset.title || document.title;
+      if (navigator.share) {
+        try { await navigator.share({ title, text: title, url: card }); } catch { /* user dismissed */ }
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(card);
+        const span = shareBtn.querySelector("span");
+        if (span) { const old = span.textContent; span.textContent = "✓"; setTimeout(() => { span.textContent = old; }, 1600); }
+      } catch { /* clipboard unavailable */ }
+    });
+  }
 
   async function load() {
     // F6: remember the hero price so a REAL change can flash after the paint.

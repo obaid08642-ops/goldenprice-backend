@@ -26,6 +26,7 @@ import cors from "cors";
 import crypto from "node:crypto";
 import { mountClients } from "./clients.js";
 import { mountTelegram } from "./telegram.js";
+import { mountCard } from "./card.js";
 import WebSocket from "ws";
 import { CATALOG, BY_SYM } from "./catalog.js";
 import { buildBrief } from "./brief.js";
@@ -1705,6 +1706,7 @@ async function checkPushDigests() {
 
 mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean, getOverview: getOverviewBody, getRates: () => RATES, BY_SYM, CATALOG, sendMail });
 const telegram = mountTelegram({ app, limited, clientIp, getOverview: getOverviewBody, getRates: () => RATES, CATALOG });
+mountCard({ app, limited, clientIp, getOverview: getOverviewBody, getRates: () => RATES, dailyHistory, getCacheHistory: () => cache.history });
 app.post("/api/alerts", async (req, res) => {
   const b = req.body || {};
   if (b.website) return res.json({ ok: true });
