@@ -7,7 +7,10 @@
 // which had no crosshair readout, zoom, pan or fullscreen.
 //
 // What this module owns:
-//  - candlestick + area series with the page's existing خط/شموع toggle
+//  - candlestick + area series with the page's existing خط/شموع toggle; the
+//    chosen type persists across range switches and polls
+//  - full-history series with a per-range visible window: zoom/pan travel
+//    beyond the selected range into the rest of the loaded data
 //  - crosshair readout (O/H/L/C or price, with date AND time, localized)
 //  - mouse-wheel zoom + drag pan (library built-ins, deliberately enabled)
 //  - last-price dashed line + a pulsing dot on the latest point
@@ -35,16 +38,26 @@ export interface ChartPoint { x: number; v: number; o?: number; h?: number; l?: 
 export interface ChartView {
   points: ChartPoint[];
   mode: "area" | "candles";
-  // The visitor explicitly clicked the candles toggle: honour it even for a
-  // sparse series. Without it, a range with <15 real candles defaults to the
-  // area series (monthly-source metals have only a handful of points, and a
-  // page of dashes reads as broken).
+  // Legacy hint, no longer a gate: the visitor's chosen mode is honoured
+  // whenever the data can honestly draw it (>=2 real OHLC candles covering
+  // at least half the series). A close-only series has no candles to draw
+  // and falls back to the area series — never invented candle bodies.
   forceMode?: boolean;
   plain: boolean;      // ratio chart (compare view): no currency label
   intraday: boolean;   // 1D tick view: axis + readout show times
   lang: string;
   unitLabel: string;   // e.g. "EGP", "" when plain
   format: (v: number) => string;
+  // Dataset identity: when it changes (range switch, compare pair switch)
+  // the series is re-set and the visible window re-applied; while it stays
+  // the same, polls take the tail-update path and the visitor's zoom/pan —
+  // which may travel anywhere in the loaded history — is preserved.
+  viewKey: string;
+  // The range button's window in days. The series itself carries the FULL
+  // loaded history, so zooming/panning out of the window reveals the rest
+  // of the data (TradingView behaviour) instead of empty space. Undefined
+  // (or a window wider than the data) fits the whole series.
+  visibleDays?: number;
 }
 
 type LinePt = { time: UTCTimestamp; value: number };
@@ -73,6 +86,7 @@ let curLine: LinePt[] = [];
 let curCandles: CandlePt[] = [];
 let dotEl: HTMLElement | null = null;
 let readoutEl: HTMLElement | null = null;
+let curKey = "";
 let fsWired = false;
 let themeWired = false;
 let crossChart: IChartApi | null = null;
@@ -256,8 +270,13 @@ function ensureChart(box: HTMLElement) {
     layout: {
       background: { type: ColorType.Solid, color: "transparent" },
       textColor: p.mut,
-      fontSize: 11,
+      fontSize: 12,
       fontFamily: getComputedStyle(box).fontFamily,
+      // The licence's linking requirement is met by the visible footer link
+      // under the chart ("Chart by TradingView Lightweight Charts™"), which
+      // the typings for this official option explicitly allow as the
+      // alternative to the on-pane logo.
+      attributionLogo: false,
     },
     grid: { vertLines: { color: p.line }, horzLines: { color: p.line } },
     rightPriceScale: { visible: !rtl, borderColor: p.line },
@@ -287,27 +306,67 @@ function firstDiffIndex<T extends { time: UTCTimestamp }>(prev: T[], next: T[]):
   return prev.length === next.length ? -1 : n;
 }
 
+// Position the visible window on the last `visibleDays` of the series. The
+// series holds the full loaded history, so this is a window, not a wall:
+// the visitor can zoom/pan out of it into everything else that is loaded.
+function applyWindow(next: { time: UTCTimestamp }[], visibleDays?: number) {
+  if (!chart) return;
+  const ts = chart.timeScale();
+  if (!visibleDays || next.length < 2) { ts.fitContent(); return; }
+  const first = next[0].time as number, last = next[next.length - 1].time as number;
+  const spacing = (last - first) / (next.length - 1);
+  if (!(spacing > 0)) { ts.fitContent(); return; }
+  const bars = Math.ceil((visibleDays * 86_400) / spacing);
+  if (bars >= next.length) { ts.fitContent(); return; }
+  ts.setVisibleLogicalRange({ from: next.length - bars, to: next.length + 2 });
+}
+
+let sizeRetries = 0;
 export function showChart(box: HTMLElement, view: ChartView) {
   box.style.display = "";
+  // Mobile first paint can reach here before the container has a layout
+  // size (slow CSS/fonts on a phone): creating or fitting a chart at zero
+  // width leaves a blank pane. Wait for a real size, with a hard cap so a
+  // genuinely hidden box still draws (autoSize resizes it when shown).
+  if (box.clientWidth < 10 && sizeRetries < 60) {
+    sizeRetries++;
+    requestAnimationFrame(() => showChart(box, view));
+    return;
+  }
+  sizeRetries = 0;
   ensureChart(box);
   if (!chart) return;
   cur = view;
   chart.applyOptions({ localization: { locale: view.lang }, timeScale: { timeVisible: view.intraday } });
   const { line, candles } = shape(view.points);
+  // The visitor's chosen type persists across range switches and polls: it
+  // is honoured whenever the series carries real OHLC for at least half
+  // its points. Close-only series (no real candles exist) stay area.
   const want: "area" | "candles" =
-    view.mode === "candles" && candles.length >= 2 && candles.length >= line.length / 2 && (view.forceMode || candles.length >= 15)
+    view.mode === "candles" && candles.length >= 2 && candles.length >= line.length / 2
       ? "candles"
       : "area";
   const next = want === "candles" ? candles : line;
-  if (!series || want !== effMode) {
+  if (!series || view.viewKey !== curKey) {
+    // New dataset (first draw, range switch, compare switch): re-set the
+    // data and place the visible window on the selected range — the rest
+    // of the loaded history stays one zoom/pan away.
+    if (!series || want !== effMode) { effMode = want; buildSeries(want); }
+    (series as any).setData(next);
+    applyWindow(next, view.visibleDays);
+    curKey = view.viewKey;
+  } else if (want !== effMode) {
+    // Type toggle on the same data: rebuild the series, keep the exact
+    // visible range the visitor is looking at.
+    const vr = chart.timeScale().getVisibleLogicalRange();
     effMode = want;
     buildSeries(want);
     (series as any).setData(next);
-    chart.timeScale().fitContent();
+    if (vr) chart.timeScale().setVisibleLogicalRange(vr);
   } else {
     const prev = effMode === "candles" ? curCandles : curLine;
     const diff = firstDiffIndex(prev as any, next as any);
-    if (!prev.length) { (series as any).setData(next); chart.timeScale().fitContent(); }
+    if (!prev.length) { (series as any).setData(next); applyWindow(next, view.visibleDays); }
     else if (diff === -1) { /* identical: nothing to do */ }
     else if (diff >= prev.length - 1) {
       // Poll path: only the last point moved (or new points appended) — move
@@ -321,7 +380,7 @@ export function showChart(box: HTMLElement, view: ChartView) {
       if (vr) chart.timeScale().setVisibleLogicalRange(vr);
     } else {
       (series as any).setData(next);
-      chart.timeScale().fitContent();
+      applyWindow(next, view.visibleDays);
     }
   }
   curLine = line;
