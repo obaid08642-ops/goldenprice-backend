@@ -32,7 +32,7 @@ import { getNews } from "./news.js";
 import { fetchIndustrial, fetchFred, FRED } from "./sources.js";
 import { loadMonthly } from "./monthly.js";
 import { sql as dbSql } from "./db.js";
-import { dbEnabled, initDb, recordPrice, pruneTicks, dailyHistory, recentTicks, listSymbols, bulkDaily, repairDailyOhlc, overviewStats, saveContact, createKey, keyActive, addAlert, activeAlerts, markAlertFired, cancelAlert, savePushSubscription, addPushAlert, countPushAlerts, activePushAlerts, markPushAlertFired, listPushAlerts, deletePushAlert, deletePushSubscription, recordHit, hitsStats, apiStats } from "./db.js";
+import { dbEnabled, initDb, recordPrice, pruneTicks, dailyHistory, recentTicks, listSymbols, bulkDaily, repairDailyOhlc, overviewStats, saveContact, createKey, keyActive, addAlert, activeAlerts, markAlertFired, cancelAlert, savePushSubscription, addPushAlert, countPushAlerts, activePushAlerts, markPushAlertFired, listPushAlerts, deletePushAlert, deletePushSubscription, setPushDigest, pushDigestState, digestSubscribers, pushAlertSyms, markDigestSent, recordHit, hitsStats, apiStats } from "./db.js";
 import webpush from "web-push";
 
 // ---------- paths ----------
@@ -1553,7 +1553,19 @@ app.get("/api/push/alerts", async (req, res) => {
   if (!dbSql) return res.status(503).json({ ok: false, error: "storage unavailable" });
   const sub = clean(req.query.sub, 64);
   if (!/^[a-f0-9]{64}$/.test(sub)) return res.status(400).json({ ok: false, error: "invalid sub" });
-  try { res.json({ ok: true, alerts: await listPushAlerts(sub) }); } catch { res.status(500).json({ ok: false, error: "failed" }); }
+  try { res.json({ ok: true, alerts: await listPushAlerts(sub), digest: !!(await pushDigestState(sub)) }); } catch { res.status(500).json({ ok: false, error: "failed" }); }
+});
+app.post("/api/push/digest", async (req, res) => {
+  const b = req.body || {};
+  if (b.website) return res.json({ ok: true });
+  if (!dbSql) return res.status(503).json({ ok: false, error: "storage unavailable" });
+  if (limited(clientIp(req), "pushdigest", 10, 3600 * 1000)) return res.status(429).json({ ok: false, error: "too many requests" });
+  const sub = clean(b.sub, 64), on = b.on === true || b.on === 1 || b.on === "1";
+  if (!/^[a-f0-9]{64}$/.test(sub)) return res.status(400).json({ ok: false, error: "invalid sub" });
+  try {
+    if (!(await setPushDigest(sub, on))) return res.status(404).json({ ok: false, error: "unknown subscription" });
+    res.json({ ok: true, digest: on });
+  } catch { res.status(500).json({ ok: false, error: "failed" }); }
 });
 app.delete("/api/push/alerts/:id", async (req, res) => {
   if (!dbSql) return res.status(503).json({ ok: false, error: "storage unavailable" });
@@ -1561,6 +1573,13 @@ app.delete("/api/push/alerts/:id", async (req, res) => {
   if (!/^[a-f0-9]{64}$/.test(sub) || !Number.isInteger(id) || id <= 0) return res.status(400).json({ ok: false, error: "invalid input" });
   try { const n = await deletePushAlert(id, sub); res.json({ ok: true, deleted: n }); } catch { res.status(500).json({ ok: false, error: "failed" }); }
 });
+// Deep links mirror the site's own URL rules (paths.ts): tail assets live on
+// /{lang}/p/{slug}/, gold IS the country home, other core assets live under
+// the subscriber's country — the page the alert was created from.
+const pushPath = (lang, cc0, sym) => {
+  const meta = BY_SYM[sym], cc = String(cc0 || "").toLowerCase();
+  return meta?.tail ? `/${lang}/p/${meta.slug}/` : sym === "GOLD" && cc ? `/${lang}/${cc}/` : cc && meta?.slug ? `/${lang}/${cc}/${meta.slug}/` : `/${lang}/`;
+};
 const pushAttempts = new Map(); // push alert id -> failed delivery attempts (in-memory; resets on deploy)
 async function checkPushAlerts() {
   if (!pushReady || !dbSql) return; // dark until the owner sets the VAPID keys
@@ -1579,18 +1598,74 @@ async function checkPushAlerts() {
     const body = ar
       ? `${name} تجاوز هدفك (${a.label || a.target}). لن يتكرر هذا التنبيه.`
       : `${name} has crossed your target (${a.label || a.target}). This alert will not repeat.`;
-    // Deep link mirrors the site's own URL rules (paths.ts): tail assets live on
-    // /{lang}/p/{slug}/, gold IS the country home, other core assets live under
-    // the subscriber's country — the page the alert was created from.
-    const meta = BY_SYM[a.sym], cc = String(a.cc || "").toLowerCase();
-    const path = meta?.tail ? `/${lang}/p/${meta.slug}/` : a.sym === "GOLD" && cc ? `/${lang}/${cc}/` : cc && meta?.slug ? `/${lang}/${cc}/${meta.slug}/` : `/${lang}/`;
-    const payload = JSON.stringify({ title, body, url: `${site}${path}` });
+    const payload = JSON.stringify({ title, body, url: `${site}${pushPath(lang, a.cc, a.sym)}` });
     try {
       await webpush.sendNotification({ endpoint: a.endpoint, keys: { p256dh: a.p256dh, auth: a.auth } }, payload);
       pushAttempts.delete(a.id); await markPushAlertFired(a.id).catch(() => {});
     } catch (e) {
       if (e && (e.statusCode === 404 || e.statusCode === 410)) { pushAttempts.delete(a.id); await deletePushSubscription(a.endpoint).catch(() => {}); } // subscription is gone for good
       else { pushAttempts.set(a.id, (pushAttempts.get(a.id) || 0) + 1); console.error("push alert send error", a.id, e?.statusCode || "", e?.message || e); }
+    }
+  }
+}
+
+// ---- daily digest (v2): one short morning notification for opted-in
+// subscriptions — the prices of the symbols the device follows (its push
+// alerts, active or fired), or the day's top movers when it follows none.
+// Text comes from the site's own dictionaries (push_digest_title /
+// push_digest_body in web/src/i18n/lang) so it lands in the subscription's
+// language; English + a hardcoded Arabic fallback cover a missing file. ----
+const digestDictCache = new Map();
+function digestUi(lang) {
+  if (digestDictCache.has(lang)) return digestDictCache.get(lang);
+  let ui = null;
+  try { ui = JSON.parse(fs.readFileSync(path.join(__dirname, "web", "src", "i18n", "lang", `${lang}.json`), "utf-8"))?.ui || null; } catch {}
+  digestDictCache.set(lang, ui);
+  return ui;
+}
+function digestText(lang, itemsText) {
+  const ui = digestUi(lang) || (lang !== "en" ? digestUi("en") : null);
+  const title = ui?.push_digest_title || (lang === "ar" ? "موجزك اليومي" : "Your daily digest");
+  const tpl = ui?.push_digest_body || (lang === "ar" ? "الأسعار الآن: {items}" : "Prices now: {items}");
+  return { title, body: tpl.replace("{items}", itemsText) };
+}
+const fmtDigestPrice = (v) => v.toLocaleString("en-US", { maximumFractionDigits: v >= 100 ? 2 : v >= 1 ? 3 : 6 });
+const digestAttempts = new Map(); // endpoint:UTC-date -> failed delivery attempts (in-memory; resets on deploy)
+async function checkPushDigests() {
+  if (!pushReady || !dbSql) return; // dark until the owner sets the VAPID keys
+  if (new Date().getUTCHours() < 6) return; // morning digest: the first run at/after 06:00 UTC sends it
+  let subs; try { subs = await digestSubscribers(); } catch { return; }
+  if (!subs.length) return;
+  let overview; try { overview = await getOverviewBody(); } catch { return; }
+  const items = overview?.items || {};
+  const movers = Object.entries(items)
+    .filter(([, v]) => v && v.price != null && v.changePct != null)
+    .sort((x, y) => Math.abs(y[1].changePct) - Math.abs(x[1].changePct))
+    .slice(0, 3).map(([sym]) => sym);
+  const site = process.env.SITE_URL || "https://radarprice.org";
+  const todayKey = new Date().toISOString().slice(0, 10);
+  for (const s of subs) {
+    const akey = `${s.endpoint}:${todayKey}`;
+    if ((digestAttempts.get(akey) || 0) >= 10) continue;
+    let syms = [];
+    try { syms = (await pushAlertSyms(s.endpoint)).map((r) => r.sym); } catch {}
+    const use = syms.length ? syms : movers;
+    const parts = use.map((sym) => {
+      const it = items[sym];
+      if (!it || it.price == null) return null;
+      const chg = it.changePct != null ? ` (${it.changePct >= 0 ? "+" : ""}${it.changePct}%)` : "";
+      return `${BY_SYM[sym]?.name || sym} ${fmtDigestPrice(it.price)}${chg}`;
+    }).filter(Boolean);
+    if (!parts.length) continue;
+    const lang = /^[a-z-]{2,8}$/.test(s.lang || "") ? s.lang : "en";
+    const { title, body } = digestText(lang, parts.join(" · "));
+    const payload = JSON.stringify({ title, body, url: `${site}${pushPath(lang, s.cc, use[0])}` });
+    try {
+      await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload);
+      digestAttempts.delete(akey); await markDigestSent(s.endpoint).catch(() => {});
+    } catch (e) {
+      if (e && (e.statusCode === 404 || e.statusCode === 410)) { digestAttempts.delete(akey); await deletePushSubscription(s.endpoint).catch(() => {}); } // subscription is gone for good
+      else { digestAttempts.set(akey, (digestAttempts.get(akey) || 0) + 1); console.error("push digest send error", e?.statusCode || "", e?.message || e); }
     }
   }
 }
@@ -1629,7 +1704,7 @@ async function checkPriceAlerts() {
     if (ok) { alertAttempts.delete(a.id); await markAlertFired(a.id).catch(() => {}); }
     else alertAttempts.set(a.id, (alertAttempts.get(a.id) || 0) + 1);
   }
-}setInterval(() => { checkPriceAlerts().catch(() => {}); checkPushAlerts().catch(() => {}); }, 5 * 60 * 1000);
+}setInterval(() => { checkPriceAlerts().catch(() => {}); checkPushAlerts().catch(() => {}); checkPushDigests().catch(() => {}); }, 5 * 60 * 1000);
 
 // ---------- start ----------
 initDb().then((on) => console.log(on ? "DB ready" : "DB disabled (no DATABASE_URL)")).catch((e) => console.error("DB init failed", e.message || e));

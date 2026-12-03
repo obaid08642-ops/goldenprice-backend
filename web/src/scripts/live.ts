@@ -410,6 +410,7 @@ ${axisRow(mn, mx)}`;
   const pushSec = $("push-alert") as HTMLElement | null, bell = $("push-bell") as HTMLButtonElement | null;
   if (pushSec && bell && boot.view === "asset") {
     const pmsg = $("push-msg")!;
+    const digestBox = $("push-digest") as HTMLInputElement | null;
     const ptxt = (name: string, fb: string) => (pushSec.dataset as Record<string, string>)[name] || fb;
     const vapidBytes = (s: string) => { const pad = "=".repeat((4 - (s.length % 4)) % 4); const raw = atob((s + pad).replace(/-/g, "+").replace(/_/g, "/")); const out = new Uint8Array(raw.length); for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i); return out; };
     const sha256Hex = async (text: string) => { const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)); return [...new Uint8Array(buf)].map((x) => x.toString(16).padStart(2, "0")).join(""); };
@@ -419,6 +420,7 @@ ${axisRow(mn, mx)}`;
       if (!box || !list || !psubHash) return;
       try {
         const r = await fetch(`${boot.api}/api/push/alerts?sub=${psubHash}`); const j = await r.json();
+        if (digestBox && typeof j.digest === "boolean") digestBox.checked = j.digest;
         const rows = (j.alerts || []) as { id: number; sym: string; dir: string; target: number; label?: string }[];
         box.hidden = !rows.length;
         list.innerHTML = rows.map((a) => `<li><span>${a.sym} · ${a.dir === "below" ? "↓" : "↑"} ${a.label || a.target}</span><button class="btn ghost" type="button" data-del="${a.id}" aria-label="${ptxt("pushDel", "Delete")}">×</button></li>`).join("");
@@ -475,6 +477,16 @@ ${axisRow(mn, mx)}`;
         pmsg.className = "msg ok"; pmsg.textContent = ptxt("pushSaved", "OK");
         renderMine();
       } catch { pmsg.className = "msg err"; pmsg.textContent = ptxt("pushErr", "Error"); }
+    });
+    digestBox?.addEventListener("change", async () => {
+      const want = digestBox.checked;
+      try {
+        const s = await ensureSub(); if (!s) { digestBox.checked = false; return; } // ensureSub already explained in the msg area
+        const r = await fetch(`${boot.api}/api/push/digest`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sub: psubHash, on: want }) });
+        const j = await r.json();
+        if (!r.ok || !j.ok) throw new Error(j.error || "failed");
+        pmsg.className = "msg ok"; pmsg.textContent = ptxt("pushSaved", "OK");
+      } catch { digestBox.checked = !want; pmsg.className = "msg err"; pmsg.textContent = ptxt("pushErr", "Error"); }
     });
     $("push-list")?.addEventListener("click", async (e) => {
       const b = (e.target as HTMLElement).closest("[data-del]") as HTMLElement | null;

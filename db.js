@@ -1,5 +1,6 @@
 // db.js - Neon Postgres storage for price history (optional: no-op without DATABASE_URL)
 import { neon } from "@neondatabase/serverless";
+import crypto from "node:crypto";
 
 const URL = process.env.DATABASE_URL || "";
 const sql = URL ? neon(URL) : null;
@@ -27,6 +28,15 @@ export async function initDb() {
   await sql`CREATE TABLE IF NOT EXISTS push_alerts (id SERIAL PRIMARY KEY, endpoint TEXT NOT NULL, sub_hash TEXT NOT NULL, sym TEXT NOT NULL, dir TEXT NOT NULL, target DOUBLE PRECISION NOT NULL, label TEXT, currency TEXT, lang TEXT, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), last_fired_at TIMESTAMPTZ, active BOOLEAN NOT NULL DEFAULT true)`;
   await sql`CREATE INDEX IF NOT EXISTS push_alerts_active ON push_alerts (sym) WHERE active`;
   await sql`CREATE INDEX IF NOT EXISTS push_alerts_sub ON push_alerts (sub_hash) WHERE active`;
+  // Daily digest (v2): opt-in flag + last-sent day on the subscription, and a
+  // stored sub_hash so management endpoints can address a subscription without
+  // the raw endpoint (same hash the alerts rows already carry).
+  await sql`ALTER TABLE push_subscriptions ADD COLUMN IF NOT EXISTS digest BOOLEAN NOT NULL DEFAULT false`;
+  await sql`ALTER TABLE push_subscriptions ADD COLUMN IF NOT EXISTS last_digest_date DATE`;
+  await sql`ALTER TABLE push_subscriptions ADD COLUMN IF NOT EXISTS sub_hash TEXT`;
+  await sql`CREATE INDEX IF NOT EXISTS push_subscriptions_sub ON push_subscriptions (sub_hash)`;
+  const unhashed = await sql`SELECT endpoint FROM push_subscriptions WHERE sub_hash IS NULL`;
+  for (const r of unhashed) await sql`UPDATE push_subscriptions SET sub_hash = ${crypto.createHash("sha256").update(String(r.endpoint)).digest("hex")} WHERE endpoint = ${r.endpoint}`;
   await sql`CREATE TABLE IF NOT EXISTS page_hits (day DATE NOT NULL, path TEXT NOT NULL, ref TEXT NOT NULL DEFAULT '', country TEXT NOT NULL DEFAULT '', device TEXT NOT NULL DEFAULT '', lang TEXT NOT NULL DEFAULT '', hits INT NOT NULL DEFAULT 0, PRIMARY KEY (day, path, ref, country, device, lang))`;
   await sql`CREATE TABLE IF NOT EXISTS api_hits (day DATE NOT NULL, client_id INT NOT NULL, hits INT NOT NULL DEFAULT 0, PRIMARY KEY (day, client_id))`;
   await sql`CREATE INDEX IF NOT EXISTS alerts_active ON alerts (sym) WHERE fired_at IS NULL`;
@@ -137,7 +147,12 @@ export async function cancelAlert(token) { if (!sql) return 0; return (await sql
 // keeps the visitor-facing "amount CUR" text for the notification body. sub_hash is
 // sha256(endpoint) — the only handle the client needs for list/delete, so the raw
 // endpoint never travels in a URL.
-export async function savePushSubscription(s) { if (!sql) return false; await sql`INSERT INTO push_subscriptions (endpoint, p256dh, auth, lang, cc) VALUES (${s.endpoint}, ${s.p256dh}, ${s.auth}, ${s.lang}, ${s.cc}) ON CONFLICT (endpoint) DO UPDATE SET p256dh = EXCLUDED.p256dh, auth = EXCLUDED.auth, lang = EXCLUDED.lang, cc = EXCLUDED.cc, updated_at = now()`; return true; }
+export async function savePushSubscription(s) { if (!sql) return false; const subHash = crypto.createHash("sha256").update(String(s.endpoint)).digest("hex"); await sql`INSERT INTO push_subscriptions (endpoint, p256dh, auth, lang, cc, sub_hash) VALUES (${s.endpoint}, ${s.p256dh}, ${s.auth}, ${s.lang}, ${s.cc}, ${subHash}) ON CONFLICT (endpoint) DO UPDATE SET p256dh = EXCLUDED.p256dh, auth = EXCLUDED.auth, lang = EXCLUDED.lang, cc = EXCLUDED.cc, sub_hash = EXCLUDED.sub_hash, updated_at = now()`; return true; }
+export async function setPushDigest(subHash, on) { if (!sql) return 0; return (await sql`UPDATE push_subscriptions SET digest = ${!!on} WHERE sub_hash = ${subHash} RETURNING 1`).length; }
+export async function pushDigestState(subHash) { if (!sql) return null; const r = await sql`SELECT digest FROM push_subscriptions WHERE sub_hash = ${subHash}`; return r.length ? !!r[0].digest : null; }
+export async function digestSubscribers() { if (!sql) return []; return sql`SELECT endpoint, p256dh, auth, lang, cc FROM push_subscriptions WHERE digest AND (last_digest_date IS NULL OR last_digest_date < (now() AT TIME ZONE 'UTC')::date)`; }
+export async function pushAlertSyms(endpoint) { if (!sql) return []; return sql`SELECT DISTINCT sym FROM push_alerts WHERE endpoint = ${endpoint} AND created_at > now() - interval '90 days' ORDER BY sym LIMIT 8`; } // active or fired — the symbols this device follows
+export async function markDigestSent(endpoint) { if (!sql) return; await sql`UPDATE push_subscriptions SET last_digest_date = (now() AT TIME ZONE 'UTC')::date WHERE endpoint = ${endpoint}`; }
 export async function addPushAlert(a) { if (!sql) return false; await sql`INSERT INTO push_alerts (endpoint, sub_hash, sym, dir, target, label, currency, lang) VALUES (${a.endpoint}, ${a.subHash}, ${a.sym}, ${a.dir}, ${a.target}, ${a.label}, ${a.currency}, ${a.lang})`; return true; }
 export async function countPushAlerts(endpoint) { if (!sql) return 0; const r = await sql`SELECT count(*)::int AS n FROM push_alerts WHERE endpoint = ${endpoint} AND active`; return r[0]?.n || 0; }
 export async function activePushAlerts() { if (!sql) return []; return sql`SELECT a.id, a.sym, a.dir, a.target, a.label, a.currency, a.lang, s.endpoint, s.p256dh, s.auth, s.cc FROM push_alerts a JOIN push_subscriptions s ON s.endpoint = a.endpoint WHERE a.active AND a.created_at > now() - interval '90 days'`; } // same 90-day expiry as email alerts
