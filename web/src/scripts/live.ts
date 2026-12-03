@@ -25,7 +25,7 @@ if (page) {
   let data: Data | null = null;
   let updatedAt = 0;
   const $ = (id: string) => document.getElementById(id);
-  const ctx = (): Ctx => ({ lang: boot.lang, country, asset, unit, data: data!, retail: boot.retail });
+  const ctx = (): Ctx => ({ lang: boot.lang, country, asset, unit, data: data!, retail: boot.retail, heroHref: boot.heroHref });
   const num = (id: string) => parseFloat(($(id) as HTMLInputElement)?.value || "0") || 0;
 
   async function loadDicts() {
@@ -38,7 +38,7 @@ if (page) {
     if (!data) return;
     const c = ctx();
     $("ticker")!.innerHTML = renderTicker(c);
-    if (boot.view === "asset") {
+    if (boot.view === "asset" || boot.view === "home") {
       $("hero")!.innerHTML = renderHero(c);
       if ($("weights")) $("weights")!.innerHTML = renderWeights(c);
       if ($("side")) $("side")!.innerHTML = renderSide(c);
@@ -387,6 +387,7 @@ if (page) {
   const pushSec = $("push-alert") as HTMLElement | null, bell = $("push-bell") as HTMLButtonElement | null;
   if (pushSec && bell && boot.view === "asset") {
     const pmsg = $("push-msg")!;
+    const digestBox = $("push-digest") as HTMLInputElement | null;
     const ptxt = (name: string, fb: string) => (pushSec.dataset as Record<string, string>)[name] || fb;
     const vapidBytes = (s: string) => { const pad = "=".repeat((4 - (s.length % 4)) % 4); const raw = atob((s + pad).replace(/-/g, "+").replace(/_/g, "/")); const out = new Uint8Array(raw.length); for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i); return out; };
     const sha256Hex = async (text: string) => { const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)); return [...new Uint8Array(buf)].map((x) => x.toString(16).padStart(2, "0")).join(""); };
@@ -396,6 +397,7 @@ if (page) {
       if (!box || !list || !psubHash) return;
       try {
         const r = await fetch(`${boot.api}/api/push/alerts?sub=${psubHash}`); const j = await r.json();
+        if (digestBox && typeof j.digest === "boolean") digestBox.checked = j.digest;
         const rows = (j.alerts || []) as { id: number; sym: string; dir: string; target: number; label?: string }[];
         box.hidden = !rows.length;
         list.innerHTML = rows.map((a) => `<li><span>${a.sym} · ${a.dir === "below" ? "↓" : "↑"} ${a.label || a.target}</span><button class="btn ghost" type="button" data-del="${a.id}" aria-label="${ptxt("pushDel", "Delete")}">×</button></li>`).join("");
@@ -453,6 +455,16 @@ if (page) {
         renderMine();
       } catch { pmsg.className = "msg err"; pmsg.textContent = ptxt("pushErr", "Error"); }
     });
+    digestBox?.addEventListener("change", async () => {
+      const want = digestBox.checked;
+      try {
+        const s = await ensureSub(); if (!s) { digestBox.checked = false; return; } // ensureSub already explained in the msg area
+        const r = await fetch(`${boot.api}/api/push/digest`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sub: psubHash, on: want }) });
+        const j = await r.json();
+        if (!r.ok || !j.ok) throw new Error(j.error || "failed");
+        pmsg.className = "msg ok"; pmsg.textContent = ptxt("pushSaved", "OK");
+      } catch { digestBox.checked = !want; pmsg.className = "msg err"; pmsg.textContent = ptxt("pushErr", "Error"); }
+    });
     $("push-list")?.addEventListener("click", async (e) => {
       const b = (e.target as HTMLElement).closest("[data-del]") as HTMLElement | null;
       if (!b || !psubHash) return;
@@ -501,7 +513,7 @@ if (page) {
     if (a?.tail) { location.href = `/${boot.lang}/p/${a.slug}/`; return; }
     // Route through the same page-existence check the tiles use (assetHref):
     // a core asset with no page in the target country (e.g. an unpriced asset
-    // in a lite country) lands on that country's markets page, not a 404.
+    // in a lite country) lands on that country's home page, not a 404.
     // The statics asset list is the build snapshot's priced set, so its
     // non-tail slugs are exactly the pricedCore list assetHref expects.
     const tLang = c ? c.lang : boot.lang;
@@ -509,7 +521,7 @@ if (page) {
     const tc = COUNTRIES.find((x) => x.code === tCode);
     const asset = a ? ASSETS.find((x) => x.slug === a.slug) : undefined;
     const priced = st.assets.filter((x: any) => !x.tail).map((x: any) => x.slug);
-    location.href = (asset && tc ? assetHref(tLang, tc, asset, priced) : null) ?? `/${tLang}/${tCode.toLowerCase()}/markets/`;
+    location.href = (asset && tc ? assetHref(tLang, tc, asset, priced) : null) ?? `/${tLang}/${tCode.toLowerCase()}/`;
   });
 
   // ---- geo suggestion (never a forced redirect, so search engines and users keep the page they asked for) ----
@@ -530,18 +542,18 @@ if (page) {
       // Keep the visitor on the same page in the target country ONLY when that
       // page is actually generated there; otherwise land on the country's home.
       // (Country pages exist for priced core assets; lite countries only for
-      // silver/platinum/palladium; tail assets live on /{lang}/p/{slug}/;
-      // gold IS the country home, so its slug must never be appended.)
+      // the precious metals — gold included, it has its own page now; tail
+      // assets live on /{lang}/p/{slug}/. The home view matches no branch, so
+      // a home visitor simply lands on the target country's home.)
       const tc = COUNTRIES.find((x) => x.code === target.code);
       let targetHref = `/${target.lang}/${target.code.toLowerCase()}/`;
-      if (boot.view === "markets") targetHref += "markets/";
-      else if (boot.view === "rates") targetHref += "rates/";
+      if (boot.view === "rates") targetHref += "rates/";
       else if (boot.view === "calc") targetHref += "calculators/";
       else if (boot.view === "compare") { if (!tc?.lite) targetHref += "compare/"; }
       else if (boot.view === "asset") {
         const cur = ASSETS.find((x) => x.slug === boot.slug);
         if (cur?.tail) targetHref = `/${target.lang}/p/${cur.slug}/`;
-        else if (cur && cur.slug !== "gold" && (!tc?.lite || ["silver", "platinum", "palladium"].includes(cur.slug))) targetHref += `${cur.slug}/`;
+        else if (cur && (cur.slug === "gold" || !tc?.lite || ["silver", "platinum", "palladium"].includes(cur.slug))) targetHref += `${cur.slug}/`;
       }
       $("geo-yes")!.onclick = () => { localStorage.setItem("pref", JSON.stringify({ path: targetHref })); location.href = targetHref; };
       $("geo-no")!.onclick = () => { localStorage.setItem("geo-dismissed", "1"); $("geo")!.classList.remove("show"); };
@@ -569,6 +581,19 @@ if (page) {
         return `<tr${i >= 10 ? " hidden" : ""}><td>${new Date(d.date).toLocaleDateString(boot.lang, { day: "numeric", month: "short", year: "numeric" })}</td><td class="num">${fmt(boot.lang, cvv(d.value))}</td><td class="${chg != null && chg < 0 ? "dn" : "up"}">${chg != null ? (chg >= 0 ? "+" : "") + chg.toFixed(2) + "%" : "—"}</td></tr>`;
       }).join("");
       sec.hidden = false;
+      // Gold page only: the per-karat previous-days table reuses this same
+      // dated response (no extra request). Gram price per karat = the local
+      // close per troy ounce / 31.1035 × k/24, from the real dated closes.
+      const kb = $("khist-body"), ksec = $("khist");
+      if (kb && ksec) {
+        kb.innerHTML = rows.slice(-7).reverse().map((d: any) => {
+          const oz = hasFxLocal() ? perUnit(asset, d.value, "ounce") * rate : d.value;
+          const g24 = oz / 31.1035;
+          const cells = [24, 22, 21, 18].map((k) => `<td class="num">${fmt(boot.lang, g24 * (k / 24))}</td>`).join("");
+          return `<tr><td>${new Date(d.date).toLocaleDateString(boot.lang, { day: "numeric", month: "short", year: "numeric" })}</td>${cells}</tr>`;
+        }).join("");
+        ksec.hidden = false;
+      }
       if (more) {
         // The control only exists when there is more to show.
         more.hidden = last.length <= 10;

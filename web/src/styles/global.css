@@ -240,3 +240,19 @@ code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px;direction:lt
 .hd-nav{max-width:1240px;margin:0 auto;padding:0 20px 9px}
 .hd-nav .nav{margin-inline:0}
 @media(max-width:900px){.hd-nav{display:none}}
+
+/* home/gold split: the home hero's name + price link to the full gold page */
+.hname{color:inherit;text-decoration:none}
+.hname:hover{text-decoration:underline}
+.plink{display:block;color:inherit;text-decoration:none}
+/* home category sections ease in with a small stagger */
+@keyframes catin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.catsec{animation:catin .5s ease both}
+.catsec:nth-of-type(2){animation-delay:.05s}
+.catsec:nth-of-type(3){animation-delay:.1s}
+.catsec:nth-of-type(4){animation-delay:.15s}
+.catsec:nth-of-type(5){animation-delay:.2s}
+.catsec:nth-of-type(6){animation-delay:.25s}
+.catsec:nth-of-type(7){animation-delay:.3s}
+.catsec:nth-of-type(8){animation-delay:.35s}
+@media(prefers-reduced-motion:reduce){.catsec{animation:none}}

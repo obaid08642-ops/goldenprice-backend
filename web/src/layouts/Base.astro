@@ -27,7 +27,7 @@ const priced = (a: (typeof ASSETS)[number]) => data.items[a.sym]?.price != null;
 // country pages exist only for priced CORE assets (mirrors [page].astro) —
 // every nav/switcher target below is checked against this set via pageExists
 const allSlugs = CORE.filter(priced).map((a) => a.slug);
-const navHref = (a: (typeof ASSETS)[number]) => assetHref(lang, country, a, allSlugs) ?? url(lang, country.code, "markets");
+const navHref = (a: (typeof ASSETS)[number]) => assetHref(lang, country, a, allSlugs) ?? url(lang, country.code);
 // country switch keeps the current page; language falls back to the country's first language (or English)
 const countryOpts = COUNTRIES.map((c) => ({ code: c.code, cur: c.cur, name: countryName(lang, c.code), href: url(langsFor(c).includes(lang) ? lang : langsFor(c)[0], c.code, pageExists(langsFor(c).includes(lang) ? lang : langsFor(c)[0], c, slug, allSlugs) ? slug : "") })).sort((a, b) => a.name.localeCompare(b.name, lang));
 // Inter Tight + Readex Pro are self-hosted (/fonts/fonts.css, variable woff2 subsets).
@@ -98,7 +98,7 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
         </details>
       ))}
       <div class="mnl mnq">
-        <a href={url(lang, country.code, "markets")}>{t(lang, "nav_all")}</a>
+        <a href={url(lang, country.code)}>{t(lang, "nav_all")}</a>
         {pageExists(lang, country, "rates", allSlugs) && <a href={url(lang, country.code, "rates")}>{t(lang, "nav_rates")}</a>}
         {pageExists(lang, country, "calculators", allSlugs) && <a href={url(lang, country.code, "calculators")}>{t(lang, "nav_calc")}</a>}
         {pageExists(lang, country, "compare", allSlugs) && <a href={url(lang, country.code, "compare")}>{t(lang, "nav_compare")}</a>}
@@ -117,10 +117,10 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
   </div><div class="hd-nav"><nav class="nav" aria-label="Main">
       {KINDS.map((k) => (
         <div class="nvp">
-          <a class="nvt" href={url(lang, country.code, "markets")}>{t(lang, "cat_" + k)}</a>
+          <a class="nvt" href={url(lang, country.code) + "#cat-" + k}>{t(lang, "cat_" + k)}</a>
           <div class="nvd">
             {ASSETS.filter((a) => a.kind === k && priced(a)).slice(0, 12).map((a) => <a class="nvi" href={navHref(a)}><Fragment set:html={iconTag(a, 22)} />{assetName(lang, a)}</a>)}
-            <a class="nvi nvall" href={url(lang, country.code, "markets")}>{t(lang, "nav_all")} <span class="nvarr" aria-hidden="true">→</span></a>
+            <a class="nvi nvall" href={url(lang, country.code)}>{t(lang, "nav_all")} <span class="nvarr" aria-hidden="true">→</span></a>
           </div>
         </div>
       ))}

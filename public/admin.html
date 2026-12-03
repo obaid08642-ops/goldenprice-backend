@@ -12,7 +12,7 @@
   body{font-family:system-ui,Arial,sans-serif;margin:16px;background:var(--bg);color:var(--fg);max-width:1100px}
   h1{margin:0 0 12px} h3{margin:20px 0 8px}
   .bar,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
-  input,button{padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
+  input,button,select{padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
   button{cursor:pointer}
   .grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
   .card{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card)}
@@ -33,6 +33,14 @@
   <input id="tok" type="password" autocomplete="off" placeholder="paste ADMIN_TOKEN">
   <button onclick="loadAll()">Load</button>
   <button onclick="refreshAll()">Update all now</button>
+  <select id="bf-range" title="History range to backfill">
+    <option value="1y">1y</option>
+    <option value="2y">2y</option>
+    <option value="5y" selected>5y</option>
+    <option value="10y">10y</option>
+    <option value="max">max</option>
+  </select>
+  <button id="bf-btn" onclick="backfill()">Backfill history</button>
   <span id="info" class="muted"></span>
 </div>
 
@@ -168,6 +176,22 @@ async function refreshAll() {
     await api("/api/admin/refresh", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ what: "all" }) });
     log("refresh done"); await loadAll();
   } catch (e) { log("refresh error: " + e.message); }
+}
+
+async function backfill() {
+  if (!confirm("Backfill price history and heal flat stored candles? This runs once over every symbol and can take a few minutes. Safe to re-run.")) return;
+  const btn = document.getElementById("bf-btn");
+  const range = document.getElementById("bf-range").value;
+  btn.disabled = true; btn.textContent = "Backfilling…";
+  try {
+    const r = await api("/api/admin/backfill", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ range }) });
+    const entries = Object.entries(r.inserted || {});
+    const errs = entries.filter(([, v]) => String(v).startsWith("error"));
+    const healed = entries.filter(([, v]) => String(v).includes("ohlc healed")).length;
+    log(`backfill ${r.range} done: ${entries.length} symbols, ${healed} with healed candles` + (errs.length ? `, ${errs.length} errors: ` + errs.map(([k]) => k).join(", ") : ", no errors"));
+    await loadAll();
+  } catch (e) { log("backfill error: " + e.message); }
+  btn.disabled = false; btn.textContent = "Backfill history";
 }
 
 async function clearCache() {
