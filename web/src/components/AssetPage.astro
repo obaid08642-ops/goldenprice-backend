@@ -193,11 +193,15 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
             </button>
           )}
           <div id="hero" set:html={renderHero(c)} />
-          <div class="rg" id="ranges">
-            <button data-days="1" class="on" type="button">{t(lang, "r1d")}</button><button data-days="7" type="button">{t(lang, "r1w")}</button><button data-days="30" type="button">{t(lang, "r1m")}</button><button data-days="365" type="button">{t(lang, "r1y")}</button><button data-days="1825" type="button">{t(lang, "r5y")}</button><button data-days="3650" type="button">{t(lang, "rall")}</button>
+          <div class="chartbox" id="chartbox">
+            <div class="rg" id="ranges">
+              <button data-days="1" class="on" type="button">{t(lang, "r1d")}</button><button data-days="7" type="button">{t(lang, "r1w")}</button><button data-days="30" type="button">{t(lang, "r1m")}</button><button data-days="365" type="button">{t(lang, "r1y")}</button><button data-days="1825" type="button">{t(lang, "r5y")}</button><button data-days="3650" type="button">{t(lang, "rall")}</button>
+            </div>
+            <div class="rg" id="ctypes"><button data-ctype="area" class="on" type="button">{t(lang, "ct_line")}</button><button data-ctype="candles" type="button">{t(lang, "ct_candles")}</button></div>
+            <button id="chart-expand" class="chart-expand" type="button" data-expand={t(lang, "chart_expand")} data-close={t(lang, "chart_close")} aria-label={t(lang, "chart_expand")} title={t(lang, "chart_expand")}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg></button>
+            <div id="chart" aria-label={aName}></div>
+            <div class="chartfoot"><a href="https://www.tradingview.com/" target="_blank" rel="noopener">Chart by TradingView Lightweight Charts™</a></div>
           </div>
-          <div class="rg" id="ctypes"><button data-ctype="area" class="on" type="button">{t(lang, "ct_line")}</button><button data-ctype="candles" type="button">{t(lang, "ct_candles")}</button></div>
-          <div id="chart" aria-label={aName}></div>
           <div class="pollbar" id="pollbar" aria-hidden="true"><i></i></div>
         </section>
         {!isIdx && <aside class="side" id="side" set:html={renderSide(c)} />}
