@@ -1075,6 +1075,27 @@ app.use("/api", (req, res, next) => {
     res.set("Cache-Control", "public, max-age=60");
   next();
 });
+// Admin brute-force throttle: after 10 failed (401) admin attempts from one
+// IP inside 15 minutes, that IP gets 429 on admin paths for the rest of the
+// window. Legit admin traffic (header token, first-try success) never counts.
+const adminFails = new Map(); // ip -> { n, until }
+app.use("/api", (req, res, next) => {
+  if (!req.path.startsWith("/admin") && req.path !== "/cache") return next();
+  const ip = clientIp(req);
+  const rec = adminFails.get(ip);
+  if (rec && rec.n >= 10) {
+    if (Date.now() < rec.until) return res.status(429).json({ error: "too many failed admin attempts" });
+    adminFails.delete(ip);
+  }
+  res.on("finish", () => {
+    if (res.statusCode !== 401) return;
+    const r = adminFails.get(ip) || { n: 0, until: Date.now() + 15 * 60 * 1000 };
+    r.n += 1;
+    if (r.n === 1) r.until = Date.now() + 15 * 60 * 1000;
+    adminFails.set(ip, r);
+  });
+  next();
+});
 app.get("/api/health", (req, res) => res.json({ ok: true, ts: Date.now(), lastUpdate: cache.lastUpdate }));
 // Public freshness: every symbol's source and data age (no admin data exposed).
 // Transparency for users and answer engines: which prices are live, which are stale.
@@ -1226,7 +1247,7 @@ async function backfillSymbol(sym, tk, range = "5y") {
   return healed ? `${inserted} (+${healed} ohlc healed)` : inserted;
 }
 app.post("/api/admin/backfill", async (req, res) => {
-  if (!okAdmin(req)) return res.status(401).json({ error: "unauthorized" });
+  if (!okAdminPost(req)) return res.status(401).json({ error: "unauthorized" });
   if (!dbEnabled) return res.status(400).json({ error: "database is not configured" });
   const range = ["1y", "2y", "5y", "10y", "max"].includes(req.body?.range) ? req.body.range : "5y";
   const out = {};
@@ -1332,7 +1353,11 @@ const staleWindowMs = (entry) => /pinksheet|monthly/i.test(entry?.src || "") ? 4
 
 // ---------- Admin endpoints ----------
 function okAdmin(req) {
-  const t = req.headers["x-admin-token"] || req.query.token || req.body?.token;
+  // Header or body only — a ?token= in the URL lands in access logs, proxy
+  // logs and browser history, so query tokens are not accepted anywhere.
+  // (The admin dashboard sends the header; per-alert email cancel links use
+  // their own per-alert tokens, not the admin token.)
+  const t = req.headers["x-admin-token"] || req.body?.token;
   if (!ADMIN_TOKEN || !t) return false;
   const a = Buffer.from(String(t)), b = Buffer.from(String(ADMIN_TOKEN));
   return a.length === b.length && crypto.timingSafeEqual(a, b);
