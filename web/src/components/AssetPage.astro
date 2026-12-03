@@ -12,7 +12,7 @@ import { countryName, currencyName, fmt } from "../lib/format";
 import { getData } from "../lib/api";
 import { iconHtml } from "../lib/icons";
 import { url, assetHref, isPrimary, pageExists } from "../lib/paths";
-import { allCurrencies, assetName, defaultUnit, hasPrice, local, renderBars, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderSide, renderStats, renderContent, renderTicker, renderHomeCats, renderUsed, renderWeights, unitLabel, type Ctx } from "../lib/render";
+import { allCurrencies, assetName, defaultUnit, hasPrice, local, renderBarLadder, renderBars, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderShopTable, renderSide, renderStats, renderContent, renderTicker, renderHomeCats, renderUsed, renderWeights, unitLabel, type Ctx } from "../lib/render";
 
 interface Props { lang: Lang; country: Country; view: "asset" | "home" | "markets" | "rates" | "calc" | "compare"; asset?: Asset | null; tail?: boolean }
 const { lang, country, view, asset = null, tail = false } = Astro.props;
@@ -246,6 +246,8 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
       <>
         <div class="stack" id="bars" set:html={renderBars(c)} />
         {a.sym === "GOLD" && <div class="stack" id="used" set:html={renderUsed(c)} />}
+        {a.sym === "GOLD" && <div class="stack" id="barladder" set:html={renderBarLadder(c)} />}
+        {a.sym === "GOLD" && <div class="stack" id="shoptable" set:html={renderShopTable(c)} />}
       </>
     )}
 

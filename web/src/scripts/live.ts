@@ -4,7 +4,7 @@ import { ASSETS, perUnit, TROY_OZ_G } from "../data/assets";
 import { COUNTRIES } from "../data/countries";
 import { registerDict } from "../i18n/ui";
 import { fmt } from "../lib/format";
-import { renderBars, renderCurrencies, renderHero, renderHomeCatRest, renderMarkets, renderMarketsAll, renderRates, renderSide, renderStats, renderTicker, renderUsed, renderWatchlist, renderWeights, local, type Ctx } from "../lib/render";
+import { renderBarLadder, renderBars, renderCurrencies, renderHero, renderHomeCatRest, renderMarkets, renderMarketsAll, renderRates, renderShopTable, renderSide, renderStats, renderTicker, renderUsed, renderWatchlist, renderWeights, local, type Ctx } from "../lib/render";
 import { assetHref } from "../lib/paths";
 import { showChart, hideChart } from "./chart";
 import type { Data } from "../lib/api";
@@ -47,6 +47,8 @@ if (page) {
       if ($("markets")) $("markets")!.innerHTML = renderMarkets(c);
       if ($("bars")) $("bars")!.innerHTML = renderBars(c);
       if ($("used")) $("used")!.innerHTML = renderUsed(c);
+      if ($("barladder")) $("barladder")!.innerHTML = renderBarLadder(c);
+      if ($("shoptable")) $("shoptable")!.innerHTML = renderShopTable(c);
     }
     if ($("markets-all")) $("markets-all")!.innerHTML = renderMarketsAll(c);
     if ($("rates-table")) { $("rates-table")!.innerHTML = renderRates(c); convert(); }
