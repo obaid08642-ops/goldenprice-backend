@@ -18,6 +18,21 @@ interface Props { lang: Lang; country: Country; view: "asset" | "markets" | "rat
 const { lang, country, view, asset = null, tail = false } = Astro.props;
 const data = await getData();
 const retail = retailFor(country.code);
+// Tax-calculator payload: every country with researched gold tax data (any of
+// bullion VAT / jewelry VAT / import duty), so the visitor can switch country
+// without leaving the calculators page. Rates ride along so the client can
+// price in the selected country's currency before the live API answers.
+const taxData: Record<string, { cur: string; vb: number | null; vj: number | null; duty: number | null; rate: number }> = {};
+if (view === "calc") {
+  for (const co of COUNTRIES) {
+    const g = retailFor(co.code)?.gold;
+    if (!g || (g.vatBullionPct == null && g.vatJewelryPct == null && g.importDutyPct == null)) continue;
+    const rate = data.rates[co.cur];
+    if (!rate) continue;
+    taxData[co.code] = { cur: co.cur, vb: g.vatBullionPct, vj: g.vatJewelryPct, duty: g.importDutyPct, rate };
+  }
+}
+const taxCountries = Object.keys(taxData).sort((x, y) => countryName(lang, x).localeCompare(countryName(lang, y)));
 const slug = view === "asset" ? (asset!.slug === "gold" ? "" : asset!.slug) : view === "markets" ? "markets" : view === "rates" ? "rates" : view === "compare" ? "compare" : "calculators";
 const pagePath = tail ? `/${lang}/p/${asset!.slug}/` : url(lang, country.code, slug);
 const cn = countryName(lang, country.code);
@@ -97,6 +112,8 @@ const TOOL_ICONS: Record<string, string> = {
   conv: svgWrap(`<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>`),
   gold: svgWrap(`<rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/>`),
   zakat: svgWrap(`<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`),
+  scrap: svgWrap(`<polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>`),
+  tax: svgWrap(`<line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>`),
   units: svgWrap(`<path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/>`),
   compare: svgWrap(`<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>`),
 };
@@ -106,8 +123,10 @@ if (isHome) {
   const candidates: [string, string, string, string][] = [
     ["rates", url(lang, country.code, "rates"), t(lang, "conv_title"), TOOL_ICONS.conv],
     ["calculators", `${calcUrl}#gold-calc`, t(lang, "calc_title"), TOOL_ICONS.gold],
+    ["calculators", `${calcUrl}#scrap`, t(lang, "scrap_title"), TOOL_ICONS.scrap],
     ["calculators", `${calcUrl}#zakat`, t(lang, "zakat_title"), TOOL_ICONS.zakat],
     ["calculators", `${calcUrl}#units`, t(lang, "units_title"), TOOL_ICONS.units],
+    ["calculators", `${calcUrl}#tax`, t(lang, "tax_title"), TOOL_ICONS.tax],
     ["compare", url(lang, country.code, "compare"), t(lang, "cmp_title"), TOOL_ICONS.compare],
   ];
   for (const [slug, href, label, icon] of candidates) if (pageExists(lang, country, slug, pricedCoreSlugs)) homeTools.push({ href, label, icon });
@@ -146,7 +165,7 @@ const related: { text: string; href: string }[] = view === "asset"
 const kwSearch = view === "asset" ? (kw?.[a.slug]?.[0] ?? kw?.[`${a.slug}__structured`]?.[0]) : undefined;
 
 const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, view, slug: a.slug, sym: a.sym, unit, tola: !!country.tola, api: import.meta.env.PUBLIC_API_URL || "https://goldenprice-backend.onrender.com",
-  ui: { geo_ask: t(lang, "geo_ask", { country: "{country}", cur: "{cur}" }), geo_yes: t(lang, "geo_yes"), geo_no: t(lang, "geo_no"), updated: t(lang, "updated", { t: "{t}" }), conv_result: t(lang, "conv_result", { amount: "{amount}", from: "{from}", value: "{value}", to: "{to}" }), calc_value: t(lang, "calc_value"), zakat_due: t(lang, "zakat_due"), zakat_below: t(lang, "zakat_below"), wl_add: t(lang, "wl_add"), wl_remove: t(lang, "wl_remove") },
+  ui: { geo_ask: t(lang, "geo_ask", { country: "{country}", cur: "{cur}" }), geo_yes: t(lang, "geo_yes"), geo_no: t(lang, "geo_no"), updated: t(lang, "updated", { t: "{t}" }), conv_result: t(lang, "conv_result", { amount: "{amount}", from: "{from}", value: "{value}", to: "{to}" }), calc_value: t(lang, "calc_value"), zakat_due: t(lang, "zakat_due"), zakat_below: t(lang, "zakat_below"), tax_nodata: t(lang, "tax_nodata"), wl_add: t(lang, "wl_add"), wl_remove: t(lang, "wl_remove") },
   statics: `/boot/${lang}.json` });
 ---
 <Base lang={lang} country={country} slug={slug} path={pagePath} tail={tail} tailSlug={tail ? asset!.slug : ""} title={title} description={description} alternates={primary ? alternates : []} noindex={!primary} jsonld={jsonld}>
@@ -281,6 +300,23 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
             <label>{t(lang, "units_from")}<select id="un-f"><option value="31.1035">{t(lang, "u_ounce")} (troy)</option><option value="1" selected>{t(lang, "u_gram")}</option><option value="1000">{t(lang, "u_kilo")}</option><option value="11.6638">{t(lang, "u_tola")}</option><option value="453.592">{t(lang, "u_lb")}</option></select></label>
             <label>{t(lang, "units_to")}<select id="un-t"><option value="31.1035">{t(lang, "u_ounce")} (troy)</option><option value="1">{t(lang, "u_gram")}</option><option value="1000">{t(lang, "u_kilo")}</option><option value="11.6638" selected>{t(lang, "u_tola")}</option><option value="453.592">{t(lang, "u_lb")}</option></select></label></div>
           <div class="conv-out"><div class="big n" id="un-out"></div></div></section>
+        <section class="card" id="scrap"><h2>{t(lang, "scrap_title")}</h2>
+          <div class="conv"><label>{t(lang, "calc_weight")}<input id="sc-w" type="number" inputmode="decimal" value="10" min="0" step="any" /></label>
+            <label>{t(lang, "calc_unit")}<select id="sc-u"><option value="gram">{t(lang, "u_gram")}</option><option value="ounce">{t(lang, "u_ounce")}</option><option value="kilo">{t(lang, "u_kilo")}</option>{country.tola && <option value="tola">{t(lang, "u_tola")}</option>}</select></label>
+            <label>{t(lang, "purity")}<select id="sc-p"><optgroup label={assetName(lang, ASSETS[0])}><option value="g:0.999">999 (24K)</option><option value="g:0.958">958 (23K)</option><option value="g:0.916">916 (22K)</option><option value="g:0.875" selected>875 (21K)</option><option value="g:0.750">750 (18K)</option><option value="g:0.585">585 (14K)</option></optgroup><optgroup label={assetName(lang, ASSETS.find((x) => x.slug === "silver")!)}><option value="s:0.999">999</option><option value="s:0.925">925</option><option value="s:0.900">900</option><option value="s:0.800">800</option></optgroup></select></label>
+            <label>{t(lang, "scrap_discount")}<input id="sc-d" type="number" inputmode="decimal" value="5" min="0" max="90" step="any" /></label></div>
+          <div class="row"><span>{t(lang, "scrap_melt")}</span><b class="n" id="sc-melt"></b></div>
+          <div class="conv-out"><span class="k">{t(lang, "calc_value")}</span><div class="big n" id="sc-out"></div></div><div class="k small">{t(lang, "calc_note")}</div></section>
+        <section class="card" id="tax" data-tax={JSON.stringify(taxData)}><h2>{t(lang, "tax_title")}</h2>
+          <div class="conv"><label>{t(lang, "country")}<select id="tx-c">{taxCountries.map((cc) => <option value={cc} selected={cc === country.code}>{countryName(lang, cc)}</option>)}</select></label>
+            <label>{t(lang, "tax_type")}<select id="tx-t"><option value="bullion">{t(lang, "tax_bullion")}</option><option value="jewelry" selected>{t(lang, "tax_jewelry")}</option></select></label>
+            <label>{t(lang, "calc_weight")}<input id="tx-w" type="number" inputmode="decimal" value="10" min="0" step="any" /></label>
+            <label>{t(lang, "calc_unit")}<select id="tx-u"><option value="gram">{t(lang, "u_gram")}</option><option value="ounce">{t(lang, "u_ounce")}</option><option value="kilo">{t(lang, "u_kilo")}</option>{country.tola && <option value="tola">{t(lang, "u_tola")}</option>}</select></label>
+            <label>{t(lang, "calc_karat")}<select id="tx-k">{ASSETS[0].karats!.map((k) => <option value={k} selected={k === (retail?.defaultKarat ?? 21)}>{k}K</option>)}</select></label></div>
+          <div class="row"><span>{t(lang, "scrap_melt")}</span><b class="n" id="tx-base"></b></div>
+          <div class="row" id="tx-duty-row"><span>{t(lang, "tax_duty")}</span><b class="n" id="tx-duty"></b></div>
+          <div class="row" id="tx-vat-row"><span>{t(lang, "tax_vat")}</span><b class="n" id="tx-vat"></b></div>
+          <div class="conv-out"><span class="k">{t(lang, "tax_total")}</span><div class="big n" id="tx-out"></div></div><div class="k small" id="tx-nodata" hidden>{t(lang, "tax_nodata")}</div></section>
       </div>
     )}
 
