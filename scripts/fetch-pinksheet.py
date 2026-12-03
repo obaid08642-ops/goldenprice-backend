@@ -21,7 +21,7 @@ for n, r in re.findall(r'<row [^>]*r="(\d+)"[^>]*>(.*?)</row>', x, re.S):
     rows[int(n)] = d
 clean = lambda s: re.sub(r"[\s*]+", " ", s).strip()
 head = {clean(v): k for k, v in rows[5].items() if k != "A"}
-WANT = {"TEA": "Tea, avg 3 auctions", "PALMOIL": "Palm oil", "COCONUTOIL": "Coconut oil", "SUNFLOWEROIL": "Sunflower oil", "RAPESEEDOIL": "Rapeseed oil", "RUBBER": "Rubber, RSS3", "UREA": "Urea", "DAP": "DAP", "POTASH": "Potassium chloride", "PHOSPHATE": "Phosphate rock", "BEEF": "Beef", "CHICKEN": "Chicken", "BANANA": "Banana, US", "ORANGE": "Orange", "FISHMEAL": "Fish meal", "PLYWOOD": "Plywood", "SAWNWOOD": "Sawnwood, Malaysian"}
+WANT = {"TEA": "Tea, avg 3 auctions", "PALMOIL": "Palm oil", "COCONUTOIL": "Coconut oil", "SUNFLOWEROIL": "Sunflower oil", "RAPESEEDOIL": "Rapeseed oil", "RUBBER": "Rubber, RSS3", "UREA": "Urea", "DAP": "DAP", "POTASH": "Potassium chloride", "PHOSPHATE": "Phosphate rock", "BEEF": "Beef", "CHICKEN": "Chicken", "BANANA": "Banana, US", "ORANGE": "Orange", "FISHMEAL": "Fish meal", "PLYWOOD": "Plywood", "SAWNWOOD": "Sawnwood, Malaysian", "NICKEL": "Nickel", "ZINC": "Zinc", "LEAD": "Lead", "TIN": "Tin", "IRON": "Iron ore, cfr spot"}
 out = {"updated": datetime.date.today().isoformat(), "source": "World Bank Commodity Price Data (Pink Sheet), nominal US$", "series": {}}
 for sym, name in WANT.items():
     col = head.get(name)

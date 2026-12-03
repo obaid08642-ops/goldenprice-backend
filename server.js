@@ -29,7 +29,7 @@ import WebSocket from "ws";
 import { CATALOG, BY_SYM } from "./catalog.js";
 import { buildBrief } from "./brief.js";
 import { getNews } from "./news.js";
-import { fetchIndustrial, fetchFred, FRED } from "./sources.js";
+import { fetchIndustrial, fetchFred, fetchPinksheetMonthly, FRED } from "./sources.js";
 import { loadMonthly } from "./monthly.js";
 import { sql as dbSql } from "./db.js";
 import { dbEnabled, initDb, recordPrice, pruneTicks, dailyHistory, recentTicks, listSymbols, bulkDaily, repairDailyOhlc, overviewStats, saveContact, createKey, keyActive, addAlert, activeAlerts, markAlertFired, cancelAlert, savePushSubscription, addPushAlert, countPushAlerts, activePushAlerts, markPushAlertFired, listPushAlerts, deletePushAlert, deletePushSubscription, setPushDigest, pushDigestState, digestSubscribers, pushAlertSyms, markDigestSent, recordHit, hitsStats, apiStats } from "./db.js";
@@ -1236,7 +1236,19 @@ app.post("/api/admin/backfill", async (req, res) => {
   // metals without a futures feed: monthly IMF series (FRED) so their charts have 5 years of context
   for (const [sym, id] of Object.entries(FRED)) {
     if (only && !only.includes(sym)) continue;
-    try { out[sym] = await bulkDaily(sym, await fetchFred(id), "backfill:fred-monthly"); } catch (e) { out[sym] = "error: " + (e.message || e); }
+    try {
+      let rows, via = "backfill:fred-monthly";
+      try { rows = await fetchFred(id); } catch (fredErr) {
+        // fred.stlouisfed.org stalls from some networks (Yahoo keeps working):
+        // fall back to the World Bank Pink Sheet monthly series — same honest
+        // monthly closes — and only give up when neither source answers.
+        rows = await fetchPinksheetMonthly(sym).catch(() => null);
+        if (!rows || !rows.length) { out[sym] = `skipped: ${fredErr.message || fredErr}; no pink-sheet fallback series`; continue; }
+        via = "backfill:worldbank-pinksheet";
+      }
+      const n = await bulkDaily(sym, rows, via);
+      out[sym] = via === "backfill:fred-monthly" ? n : `${n} (worldbank-pinksheet fallback)`;
+    } catch (e) { out[sym] = "error: " + (e.message || e); }
   }
   res.json({ ok: true, range, inserted: out });
 });

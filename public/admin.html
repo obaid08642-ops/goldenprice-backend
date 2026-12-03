@@ -187,8 +187,9 @@ async function backfill() {
     const r = await api("/api/admin/backfill", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ range }) });
     const entries = Object.entries(r.inserted || {});
     const errs = entries.filter(([, v]) => String(v).startsWith("error"));
+    const skips = entries.filter(([, v]) => String(v).startsWith("skipped"));
     const healed = entries.filter(([, v]) => String(v).includes("ohlc healed")).length;
-    log(`backfill ${r.range} done: ${entries.length} symbols, ${healed} with healed candles` + (errs.length ? `, ${errs.length} errors: ` + errs.map(([k]) => k).join(", ") : ", no errors"));
+    log(`backfill ${r.range} done: ${entries.length} symbols, ${healed} with healed candles` + (errs.length ? `, ${errs.length} errors: ` + errs.map(([k]) => k).join(", ") : ", no errors") + (skips.length ? `, ${skips.length} skipped (monthly source unreachable): ` + skips.map(([k, v]) => `${k} (${v})`).join("; ") : ""));
     await loadAll();
   } catch (e) { log("backfill error: " + e.message); }
   btn.disabled = false; btn.textContent = "Backfill history";
