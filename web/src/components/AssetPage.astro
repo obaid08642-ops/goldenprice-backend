@@ -7,7 +7,7 @@ import { COUNTRIES, langsFor, type Country } from "../data/countries";
 import { LANG_CODES, type Lang } from "../data/languages";
 import { retailFor } from "../data/retail";
 import { keywordsFor } from "../data/keywords";
-import { t } from "../i18n/ui";
+import { kwOf, t } from "../i18n/ui";
 import { countryName, currencyName, fmt } from "../lib/format";
 import { getData } from "../lib/api";
 import { iconHtml } from "../lib/icons";
@@ -90,7 +90,6 @@ if (faq.length) jsonld.push({ "@context": "https://schema.org", "@type": "FAQPag
 const it0 = view === "asset" ? data.items[a.sym] : undefined;
 const itemDate = it0?.t ? new Date(it0.t).toISOString() : dataDate;
 if (it0?.price != null) jsonld.push({ "@context": "https://schema.org", "@type": "Dataset", name: title, description: `${description} ${t(lang, "a3")}`, license: `${site}/${lang}/terms/`, inLanguage: lang, url: site + pagePath, creator: { "@type": "Organization", name: "Radar Price" }, ...(itemDate ? { dateModified: itemDate } : {}), ...(it0.since && itemDate ? { temporalCoverage: `${it0.since}/${itemDate.slice(0, 10)}` } : {}), ...(!tail ? { spatialCoverage: { "@type": "Place", name: cn, address: { "@type": "PostalAddress", addressCountry: country.code } } } : {}), variableMeasured: [...(!tail && !isIdx ? [{ "@type": "PropertyValue", name: aName, value: local(c, a, unit), unitText: country.cur }] : []), { "@type": "PropertyValue", name: aName, value: it0.price, unitText: a.nativeCur ?? "USD" }] });
-const buildDate = new Date().toISOString().slice(0, 10);
 
 const isHome = view === "home";
 // The home tools band sits between the metals sections and Energy (owner
@@ -183,14 +182,14 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
       <div class:list={["top", { solo: isIdx }]}>
         <section class="card hero">
           {view === "asset" && (
-            <button id="wl-star" class="wl-star" type="button" aria-pressed="false" aria-label={t(lang, "wl_add")} title={t(lang, "wl_add")} data-add={t(lang, "wl_add")} data-remove={t(lang, "wl_remove")} hidden>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z" /></svg>
-            </button>
-          )}
-          {view === "asset" && (
-            <button id="push-bell" class="wl-star al-bell" type="button" aria-label={t(lang, "push_btn")} title={t(lang, "push_btn")} hidden>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.73 21a2 2 0 0 1-3.46 0" /></svg>
-            </button>
+            <div class="hacts">
+              <button id="wl-star" class="wl-star" type="button" aria-pressed="false" aria-label={t(lang, "wl_add")} title={t(lang, "wl_add")} data-add={t(lang, "wl_add")} data-remove={t(lang, "wl_remove")} hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z" /></svg>
+              </button>
+              <button id="push-bell" class="wl-star al-bell" type="button" aria-label={t(lang, "push_btn")} title={t(lang, "push_btn")} hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.73 21a2 2 0 0 1-3.46 0" /></svg>
+              </button>
+            </div>
           )}
           <div id="hero" set:html={renderHero(c)} />
           <div class="chartbox" id="chartbox">
@@ -200,6 +199,7 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
             <div class="rg" id="ctypes"><button data-ctype="area" class="on" type="button">{t(lang, "ct_line")}</button><button data-ctype="candles" type="button">{t(lang, "ct_candles")}</button></div>
             <button id="chart-expand" class="chart-expand" type="button" data-expand={t(lang, "chart_expand")} data-close={t(lang, "chart_close")} aria-label={t(lang, "chart_expand")} title={t(lang, "chart_expand")}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg></button>
             <div id="chart" aria-label={aName}></div>
+            <div class="fs-price" id="fs-price" aria-hidden="true"></div>
             <div class="chartfoot"><a href="https://www.tradingview.com/" target="_blank" rel="noopener">Chart by TradingView Lightweight Charts™</a></div>
           </div>
           <div class="pollbar" id="pollbar" aria-hidden="true"><i></i></div>
@@ -237,7 +237,7 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
     {isHome && <div class="stack" set:html={homeCatsRest} />}
 
     {view === "asset" && faq.length > 0 && (
-      <section class="card ans"><p>{t(lang, "a1", { a: aName, country: cn, p: priceNow, cur: country.cur, u: uName })}</p><div class="k small">{t(lang, "updated", { t: dataDate ? dataDate.slice(0, 10) : buildDate })}{it0?.src ? ` · ${it0.src}` : ""}</div></section>
+      <section class="card ans"><p>{t(lang, "a1", { a: aName, country: cn, p: priceNow, cur: country.cur, u: uName })}</p><div class="k small"><span class="chip lv"><span class="lv-dot"></span>{kwOf(lang, "live")}</span></div></section>
     )}
 
     {weightsHtml && <section class="card" id="weights" set:html={weightsHtml} />}
@@ -262,7 +262,9 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
           <div class="conv-out"><span class="k">{t(lang, "calc_value")}</span><div class="big n" id="gc-out"></div></div><div class="k small">{t(lang, "calc_note")}</div></section>
         <section class="card" id="zakat"><h2>{t(lang, "zakat_title")}</h2>
           <div class="conv"><label>{t(lang, "zakat_gold_g")}<input id="zk-g" type="number" inputmode="decimal" value="0" min="0" step="any" /></label>
-            <label>{t(lang, "zakat_silver_g")}<input id="zk-s" type="number" inputmode="decimal" value="0" min="0" step="any" /></label></div>
+            <label>{t(lang, "calc_karat")}<select id="zk-gk"><option value="24" selected>24K</option><option value="22">22K</option><option value="21">21K</option><option value="18">18K</option></select></label>
+            <label>{t(lang, "zakat_silver_g")}<input id="zk-s" type="number" inputmode="decimal" value="0" min="0" step="any" /></label>
+            <label>{t(lang, "purity")}<select id="zk-sk"><option value="999" selected>999</option><option value="958">958</option><option value="925">925</option><option value="900">900</option><option value="800">800</option></select></label></div>
           <div class="row"><span>{t(lang, "zakat_nisab_gold")}</span><b class="n" id="zk-ng"></b></div><div class="row"><span>{t(lang, "zakat_nisab_silver")}</span><b class="n" id="zk-ns"></b></div>
           <div class="conv-out"><span class="k">{t(lang, "zakat_due")}</span><div class="big n" id="zk-out"></div></div><div class="k small">{t(lang, "zakat_note")}</div></section>
         <section class="card" id="scrap"><h2>{t(lang, "scrap_title")}</h2>
@@ -338,7 +340,9 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
           <div class="conv-out"><span class="k">{t(lang, "calc_value")}</span><div class="big n" id="gc-out"></div></div><div class="k small">{t(lang, "calc_note")}</div></section>
         <section class="card" id="zakat"><h2>{t(lang, "zakat_title")}</h2>
           <div class="conv"><label>{t(lang, "zakat_gold_g")}<input id="zk-g" type="number" inputmode="decimal" value="0" min="0" step="any" /></label>
-            <label>{t(lang, "zakat_silver_g")}<input id="zk-s" type="number" inputmode="decimal" value="0" min="0" step="any" /></label></div>
+            <label>{t(lang, "calc_karat")}<select id="zk-gk"><option value="24" selected>24K</option><option value="22">22K</option><option value="21">21K</option><option value="18">18K</option></select></label>
+            <label>{t(lang, "zakat_silver_g")}<input id="zk-s" type="number" inputmode="decimal" value="0" min="0" step="any" /></label>
+            <label>{t(lang, "purity")}<select id="zk-sk"><option value="999" selected>999</option><option value="958">958</option><option value="925">925</option><option value="900">900</option><option value="800">800</option></select></label></div>
           <div class="row"><span>{t(lang, "zakat_nisab_gold")}</span><b class="n" id="zk-ng"></b></div><div class="row"><span>{t(lang, "zakat_nisab_silver")}</span><b class="n" id="zk-ns"></b></div>
           <div class="conv-out"><span class="k">{t(lang, "zakat_due")}</span><div class="big n" id="zk-out"></div></div><div class="k small">{t(lang, "zakat_note")}</div></section>
         <section class="card" id="roi"><h2>{t(lang, "roi_title")}</h2>

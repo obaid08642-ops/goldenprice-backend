@@ -47,25 +47,29 @@ export function renderHero(c: Ctx) {
   const seg = units.length > 1
     ? `<div class="seg" role="group">${units.map((u) => `<button type="button" data-unit="${u}" class="${u === unit ? "on" : ""}">${unitLabel(lang, u)}</button>`).join("")}</div>` : "";
   const usd = it?.price;
-  const upd = c.data.updated ? t(lang, "updated", { t: new Intl.DateTimeFormat(lang, { hour: "2-digit", minute: "2-digit" }).format(new Date(c.data.updated)) }) : "";
+  // Freshness text is a relative age — the same string live.ts's stampChip
+  // maintains after the first poll — never a clock time.
+  const ageS = c.data.updated ? Math.max(0, Math.floor((Date.now() - c.data.updated) / 1000)) : 0;
+  const upd = c.data.updated ? t(lang, "updated", { t: ageS < 60 ? `${ageS}s` : ageS < 3600 ? `${Math.floor(ageS / 60)}m` : `${Math.floor(ageS / 3600)}h` }) : "";
   const per = hasFx(asset) && !asset.nativeCur ? ` · ${t(lang, "per", { u: unitLabel(lang, unit) })}` : "";
   // Live pulse at the price itself (the same .lv-dot the header badge uses).
   const live = `<span class="chip lv"><span class="lv-dot"></span>${kwOf(lang, "live")}</span>`;
   const todayChip = `<span class="chip n ${cls(it?.changePct)}">${arrow(it?.changePct)}${pct(lang, it?.changePct)} ${t(lang, "today")}</span>`;
   const updChip = `<span class="chip k" data-updated>${upd}</span>`;
-  let second = "", chips: string;
+  // Local vs global, side by side (stacked on mobile via .prices): the local
+  // price in the primary text colour, the global USD price in its own
+  // distinct colour, each under an unambiguous label. In a USD country the
+  // local price IS the global price, so no second block is shown.
+  const second = hasFx(asset) && !asset.nativeCur && usd != null && country.cur !== "USD"
+    ? `<div class="pwrap"><span class="plabel glob">${t(lang, "global_price")} · USD · ${unitLabel(lang, unit)}</span><div class="p2 n globv">$${fmt(lang, perUnit(asset, usd, unit))}</div></div>`
+    : "";
+  let chips: string;
   if (asset.kind === "precious" && usd != null) {
-    // Dual big lines in the selected unit (ounce by default for precious):
-    // local currency on top, the global USD price directly beneath. The other
-    // anchor unit (gram when ounce is showing, ounce when gram is) is demoted
-    // to the chips row.
-    if (country.cur !== "USD") second = `<div class="p2 n">$${fmt(lang, perUnit(asset, usd, unit))}<small>${t(lang, "global_price")} · ${unitLabel(lang, unit)}</small></div>`;
+    // The other anchor unit (gram when ounce is showing, ounce when gram
+    // is) is demoted to the chips row.
     const alt = unit === "gram" ? "ounce" : "gram";
     chips = `${todayChip}<span class="chip n">${t(lang, "per", { u: unitLabel(lang, alt) })} ${fmt(lang, local(c, asset, alt))} ${country.cur}</span>${live}${updChip}`;
   } else if (hasFx(asset) && !asset.nativeCur && usd != null) {
-    // Other converted kinds: the USD reference is promoted from a small chip
-    // to a visible second line under the big local price.
-    if (country.cur !== "USD") second = `<div class="p2 n">$${fmt(lang, perUnit(asset, usd, unit))}<small>USD · ${unitLabel(lang, unit)}</small></div>`;
     chips = `${todayChip}${live}${updChip}`;
   } else {
     const ref = asset.nativeCur && usd ? `<span class="chip n">${asset.nativeCur} ${fmt(lang, usd)}</span>` : "";
@@ -76,8 +80,9 @@ export function renderHero(c: Ctx) {
   // flash logic in live.ts targets the attribute, so it works on the anchor.
   const nameHtml = `${assetName(lang, asset)}${per} · ${countryName(lang, country.code)}`;
   const priceInner = `${fmt(lang, price)}<small>${curLabel(c)}</small>`;
+  const priceBlock = c.heroHref ? `<a class="p n plink" data-price href="${c.heroHref}">${priceInner}</a>` : `<div class="p n" data-price>${priceInner}</div>`;
   return `<div class="hh"><h1 class="k">${c.heroHref ? `<a class="hname" href="${c.heroHref}">${nameHtml}</a>` : nameHtml}</h1>${seg}</div>
-${c.heroHref ? `<a class="p n plink" data-price href="${c.heroHref}">${priceInner}</a>` : `<div class="p n" data-price>${priceInner}</div>`}${second}
+<div class="prices"><div class="pwrap"><span class="plabel">${curLabel(c) || asset.code}</span>${priceBlock}</div>${second}</div>
 <div class="chips">${chips}</div>`;
 }
 

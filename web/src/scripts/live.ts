@@ -3,7 +3,7 @@
 import { ASSETS, perUnit, TROY_OZ_G } from "../data/assets";
 import { COUNTRIES } from "../data/countries";
 import { registerDict } from "../i18n/ui";
-import { fmt } from "../lib/format";
+import { fmt, pct } from "../lib/format";
 import { renderBarLadder, renderBars, renderCurrencies, renderHero, renderHomeCatRest, renderMarkets, renderMarketsAll, renderRates, renderShopTable, renderSide, renderStats, renderTicker, renderUsed, renderWatchlist, renderWeights, local, type Ctx } from "../lib/render";
 import { assetHref } from "../lib/paths";
 import { showChart, hideChart } from "./chart";
@@ -40,6 +40,13 @@ if (page) {
     $("ticker")!.innerHTML = renderTicker(c);
     if (boot.view === "asset" || boot.view === "home") {
       $("hero")!.innerHTML = renderHero(c);
+      // Fullscreen chart overlay: the big live price that stays readable
+      // while the chart is expanded (CSS shows it only in fullscreen).
+      const fp = $("fs-price");
+      if (fp) {
+        const p = local(c, asset, unit), chg = data.items[asset.sym]?.changePct;
+        fp.innerHTML = p != null ? `<span class="n">${fmt(boot.lang, p)} <small>${country.cur}</small></span>${chg != null ? `<span class="n ${chg >= 0 ? "up" : "dn"}">${chg >= 0 ? "▲" : "▼"} ${pct(boot.lang, chg)}</span>` : ""}` : "";
+      }
       if ($("weights")) $("weights")!.innerHTML = renderWeights(c);
       if ($("side")) $("side")!.innerHTML = renderSide(c);
       if ($("stats")) $("stats")!.innerHTML = renderStats(c);
@@ -143,7 +150,9 @@ if (page) {
           }
         }
       }
-    } catch { /* keep the server-rendered numbers */ const cb = $("chart"); if (cb) cb.style.display = "none"; }
+    } catch { /* keep the server-rendered numbers; never blank a chart that
+      already drew — on a flaky mobile connection the first poll often fails
+      while the chart is the one thing already on screen */ if (!chartDrawn) { const cb = $("chart"); if (cb) cb.style.display = "none"; } }
     pollElapsed = 0; paintPollBar();
   }
 
@@ -182,11 +191,18 @@ if (page) {
     }
     if (silver != null) $("zk-ns")!.textContent = `${fmt(boot.lang, (silver / TROY_OZ_G) * rate * 595)} ${country.cur}`;
     if (gold != null && silver != null) {
-      const gv = (gold / TROY_OZ_G) * rate * num("zk-g"), sv = (silver / TROY_OZ_G) * rate * num("zk-s");
+      // Purity-corrected: the visitor's grams are at the karat / fineness
+      // they picked (zk-gk, zk-sk), while the nisab — 85 g of gold, 595 g of
+      // silver — is defined on PURE metal. Convert to pure-equivalent grams
+      // first, then value those at the live pure price.
+      const gk = parseFloat(($("zk-gk") as HTMLSelectElement | null)?.value || "24");
+      const sk = parseFloat(($("zk-sk") as HTMLSelectElement | null)?.value || "999");
+      const pureG = num("zk-g") * (gk / 24), pureS = num("zk-s") * (sk / 1000);
+      const gv = (gold / TROY_OZ_G) * rate * pureG, sv = (silver / TROY_OZ_G) * rate * pureS;
       const nisabG = (gold / TROY_OZ_G) * rate * 85, nisabS = (silver / TROY_OZ_G) * rate * 595;
       const total = gv + sv;
       // nisab is the lower of the two thresholds (silver) when mixing; gold only uses the gold threshold
-      const nisab = num("zk-g") > 0 && num("zk-s") === 0 ? nisabG : num("zk-s") > 0 && num("zk-g") === 0 ? nisabS : Math.min(nisabG, nisabS);
+      const nisab = pureG > 0 && pureS === 0 ? nisabG : pureS > 0 && pureG === 0 ? nisabS : Math.min(nisabG, nisabS);
       $("zk-out")!.textContent = total >= nisab && total > 0 ? `${fmt(boot.lang, total * 0.025)} ${country.cur}` : boot.ui.zakat_below;
     }
     // ---- scrap metal: melt value from weight x purity, minus the dealer's discount ----
@@ -230,11 +246,14 @@ if (page) {
 
   // ---- chart ----
   let plain = false; // plain = ratio chart (no currency label)
+  let chartDrawn = false; // a chart is on screen: transient fetch failures must not blank it
   type Pt = { x: number; v: number; o?: number; h?: number; l?: number };
   let series: Pt[] = [];
   // Canonical (unconverted) rows behind the current view, kept so unit and
-  // chart-type toggles re-derive the series without refetching: daily rows for
-  // ranges over 1D, raw intraday ticks for 1D.
+  // chart-type toggles re-derive the series without refetching: the FULL
+  // daily history for ranges over 1D (every range is a window onto it, so
+  // zooming out of a range reveals the surrounding days), raw intraday
+  // ticks for 1D.
   let dayRows: Pt[] = [];
   let tickPts: { x: number; v: number }[] = [];
   let cvFn: (v: any) => number | undefined = () => undefined;
@@ -299,32 +318,56 @@ if (page) {
     }
   }
 
+  // ---- the symbol's full daily history, fetched once and kept: ranges are
+  // windows onto this one dataset, never separate loads, so wheel-zoom out
+  // of the 1W window flows into the surrounding months (TradingView
+  // behaviour) instead of empty space. The endpoint thins to at most 1500
+  // REAL rows (sampled rows keep their real OHLC) and answers with a 300 s
+  // cache header, so the refetch cadence below costs a few requests/hour.
+  let fullRows: Pt[] = [];
+  let fullAt = 0;
+  let fullLoading: Promise<void> | null = null;
+  function ensureFull(): Promise<void> {
+    if (fullRows.length && Date.now() - fullAt < 240_000) return Promise.resolve();
+    if (fullLoading) return fullLoading;
+    fullLoading = (async () => {
+      try {
+        const j = await fetch(`${boot.api}/api/chart/${asset.sym}?days=3650&points=1500`).then((x) => x.json());
+        const rows = (j.data || []).filter((d: any) => typeof d.value === "number").map((d: any) => ({ x: new Date(d.date).getTime(), v: d.value, o: d.open, h: d.high, l: d.low }));
+        if (rows.length) { fullRows = rows; fullAt = Date.now(); }
+      } catch { /* keep whatever history is already loaded */ }
+      fullLoading = null;
+    })();
+    return fullLoading;
+  }
+
   async function drawChart() {
     const box = $("chart");
     if (!box || !data) return;
     if (boot.view === "compare") return compare();
     const rate = hasFxLocal() ? data.rates[country.cur] ?? 1 : 1;
     cvFn = (v: any) => (typeof v === "number" ? (hasFxLocal() ? perUnit(asset, v, unit) * rate : v) : undefined);
-    try {
-      if (days === 1) {
+    if (days === 1) {
+      try {
         const j = await fetch(`${boot.api}/api/ticks/${asset.sym}?hours=24`).then((x) => x.json());
-        tickPts = (j.data || []).filter((d: any) => typeof d.value === "number").map((d: any) => ({ x: new Date(d.ts).getTime(), v: d.value }));
-        dayRows = [];
-        if (tickPts.length < 2) {
-          // No intraday ticks exist for this symbol yet (DB off, or the symbol
-          // is newly tracked): fall back to the 1M daily view - real data, and
-          // the range buttons are re-marked so the UI never claims a 1D chart
-          // it cannot honestly draw.
-          days = 30;
-          $("ranges")?.querySelectorAll("button").forEach((x) => x.classList.toggle("on", (x as HTMLElement).dataset.days === "30"));
-          return drawChart();
-        }
-      } else {
-        const j = await fetch(`${boot.api}/api/chart/${asset.sym}?days=${days}&points=300`).then((x) => x.json());
-        dayRows = (j.data || []).filter((d: any) => typeof d.value === "number").map((d: any) => ({ x: new Date(d.date).getTime(), v: d.value, o: d.open, h: d.high, l: d.low }));
-        tickPts = [];
+        const pts = (j.data || []).filter((d: any) => typeof d.value === "number").map((d: any) => ({ x: new Date(d.ts).getTime(), v: d.value }));
+        if (pts.length) tickPts = pts; // a failed/empty poll keeps the ticks already on screen
+      } catch { /* keep previous ticks */ }
+      dayRows = [];
+      if (tickPts.length < 2) {
+        // No intraday ticks exist for this symbol yet (DB off, or the symbol
+        // is newly tracked): fall back to the 1M daily view - real data, and
+        // the range buttons are re-marked so the UI never claims a 1D chart
+        // it cannot honestly draw.
+        days = 30;
+        $("ranges")?.querySelectorAll("button").forEach((x) => x.classList.toggle("on", (x as HTMLElement).dataset.days === "30"));
+        return drawChart();
       }
-    } catch { dayRows = []; tickPts = []; }
+    } else {
+      await ensureFull();
+      dayRows = fullRows;
+      tickPts = [];
+    }
     applySeries();
     paintChart(box);
   }
@@ -335,6 +378,7 @@ if (page) {
   // site's own number formatter.
   function paintChart(box: HTMLElement, force = false) {
     if (series.length < 2) { hideChart(box); return; }
+    chartDrawn = true;
     showChart(box, {
       points: series,
       mode: chartMode === "candles" ? "candles" : "area",
@@ -344,6 +388,12 @@ if (page) {
       lang: boot.lang,
       unitLabel: !plain && hasFxLocal() ? country.cur : "",
       format: (v: number) => fmt(boot.lang, v),
+      // A range switch is a new dataset identity (re-window); a poll, unit
+      // switch or type toggle on the same range keeps the identity, so the
+      // visitor's zoom — which may sit anywhere in the full history — and
+      // the chosen chart type both survive it.
+      viewKey: `${plain ? "cmp" : "a"}:${days}`,
+      visibleDays: !plain && days > 1 && days < 3650 ? days : undefined,
     });
   }
 
@@ -427,11 +477,14 @@ if (page) {
         vapid = j.key; bell.hidden = false;
         const reg = await navigator.serviceWorker.ready;
         psub = await reg.pushManager.getSubscription();
-        if (psub) psubHash = await sha256Hex(psub.endpoint);
+        if (psub) { psubHash = await sha256Hex(psub.endpoint); bell.classList.add("on"); }
       } catch { /* push is optional; never break the page for it */ }
     })();
     bell.addEventListener("click", async () => {
       pushSec.hidden = !pushSec.hidden;
+      // The bell lights its sky accent while the panel is open, and stays
+      // lit once this browser holds a subscription.
+      if (!pushSec.hidden) bell.classList.add("on"); else if (!psub) bell.classList.remove("on");
       if (pushSec.hidden) return;
       try {
         if (!data) await load();
@@ -454,6 +507,7 @@ if (page) {
         const j = await r.json();
         if (!r.ok || !j.ok) throw new Error(j.error || "failed");
         pmsg.className = "msg ok"; pmsg.textContent = ptxt("pushSaved", "OK");
+        bell.classList.add("on");
         renderMine();
       } catch { pmsg.className = "msg err"; pmsg.textContent = ptxt("pushErr", "Error"); }
     });
