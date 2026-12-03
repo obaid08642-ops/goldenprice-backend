@@ -1,17 +1,17 @@
 {
   "country": "AE",
   "tier": 2,
-  "verifiedAt": "2026-11-28",
+  "verifiedAt": "2026-12-03",
   "confidence": "low",
   "defaultKarat": 22,
   "gold": {
     "vatJewelryPct": 5,
     "vatBullionPct": 0,
     "importDutyPct": null,
-    "makingPct": null,
+    "makingPct": { "typical": 12 },
     "barPremiumPct": {},
     "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+    "usedGoldDiscountPct": { "typical": 1.2 }
   },
   "silver": {
     "vatJewelryPct": 5,
@@ -22,7 +22,7 @@
     "barBuybackDiscountPct": null,
     "usedGoldDiscountPct": null
   },
-  "notes": "Jewellery VAT 5% on full value (UAE Government portal: the VAT rate is 5%); investment precious metals (99%+, tradeable form) zero-rated (MoF Executive Regulation art. 36). Bar premiums removed in this pass: the only available reference was a dealer-published retail board rate, not a spot read on a primary page. Making % null: no dealer's own page states one.",
+  "notes": "Jewellery VAT 5% on the FULL selling price incl. making and stones; investment metals (99%+, tradeable form) zero-rated (MoF Exec. Reg. art. 36); B2B precious goods under reverse charge since 25 Feb 2025. Making ~12%, used discount ~1.2% from 3 Dec 2026 guide evidence; low confidence: no dealer tariff and no per-size bar ladder exists.",
   "sources": [
     {
       "name": "UAE Ministry of Finance - Executive Regulation of Federal Decree-Law No. 8 of 2017 (Cabinet Decision No. 52 of 2017), Article 36",
@@ -34,6 +34,24 @@
       "url": "https://beta.government.ae/en/information-and-services/finance-and-investment/taxation/valueaddedtaxvat",
       "what": "Read 2026-11-28: VAT was introduced on 1 Jan 2018 and the rate of VAT is 5 per cent - jewellery, which does not meet the investment-metal test, is taxed at 5%",
       "quote": "Value Added Tax (VAT) was introduced in the UAE on 1 January 2018. The rate of VAT is 5 per cent."
+    },
+    {
+      "name": "OwnYourCFO - VAT on Gold and Jewellery in the UAE (2026)",
+      "url": "https://www.ownyourcfo.com/blog/vat-on-gold-jewellery-uae",
+      "what": "Read 2026-12-03: professional tax guide confirming the retail base - jewellery carries 5% on the FULL selling price including making charges and stones; B2B precious-goods supplies between registrants fall under the Cabinet Decision 127 of 2024 reverse charge. Basis for the full-base statement in notes.",
+      "quote": "Jewellery carries 5% on the full selling price, including making charges and stones."
+    },
+    {
+      "name": "gold24.ae - Gold Making Charges Dubai & UAE 2026, by jeweller and type",
+      "url": "https://gold24.ae/making-charges",
+      "what": "Read 2026-12-03: compiled retailer rate cards (May 2026) - machine-made chains 5-8%, simple bangles/rings 8-12%, standard earrings 8-15%; Malabar 8-20%, Joyalukkas 8-22%, Kalyan 8-20%, Damas 10-25%. Basis for gold.makingPct typical 12 (centre of the standard-piece cluster).",
+      "quote": "A fair making charge for machine-made gold chains is 5–8%. For regular rings and bangles, 8–12% is reasonable. Handcrafted or designer pieces at 15–25% is standard."
+    },
+    {
+      "name": "uaegoldratetoday - Used Gold Price in UAE, 3 Dec 2026",
+      "url": "https://uaegoldratetoday.com/en/used-gold",
+      "what": "Read 2026-12-03: same-day observed pairs - 22K raw AED 406.36 vs shops pay 401.36 (1.23% discount); 21K 387.89 vs 382.89 (1.29%); 24K 443.30 vs 440.30 (0.68%). Basis for gold.usedGoldDiscountPct typical 1.2. The same board's modelled average making of AED 75/g (18.5% at 22K) is disclosed in the research file.",
+      "quote": "Shops in UAE buy used 21K at about 382.89 AED per gram today — the raw price (387.89) minus a small deduction for melting, testing and the shop's margin."
     }
   ]
 }
