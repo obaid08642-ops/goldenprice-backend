@@ -208,6 +208,7 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
             <label>&nbsp;<select name="dir" id="push-dir"><option value="above">{t(lang, "alert_above")}</option><option value="below">{t(lang, "alert_below")}</option></select></label></div>
           <button class="btn" type="submit">{t(lang, "alert_submit")}</button><div class="msg" id="push-msg" role="status"></div><div class="k small">{t(lang, "push_note")}</div></form>
         <div id="push-mine" hidden><h3>{t(lang, "push_mine")}</h3><ul class="palist" id="push-list"></ul></div>
+        <div class="push-digest"><label><input type="checkbox" id="push-digest" /> {t(lang, "push_digest")}</label><div class="k small">{t(lang, "push_digest_note")}</div></div>
       </section>
     )}
 
