@@ -250,8 +250,9 @@ if (page) {
           const k = parseFloat(($("tx-k") as HTMLSelectElement).value);
           const base = (gold / TROY_OZ_G) * rC * grams * (k / 24);
           const dutyAmt = sel.duty != null ? (base * sel.duty) / 100 : null;
-          const vatPct = ($("tx-t") as HTMLSelectElement).value === "bullion" ? sel.vb : sel.vj;
-          const vatAmt = vatPct != null ? ((base + (dutyAmt ?? 0)) * vatPct) / 100 : null;
+          const isBullion = ($("tx-t") as HTMLSelectElement).value === "bullion";
+          const vatPct = isBullion ? sel.vb : sel.vj;
+          const vatAmt = vatPct != null ? (!isBullion && sel.vm ? (sel.mk != null ? ((base * sel.mk) / 100) * vatPct / 100 : null) : ((base + (dutyAmt ?? 0)) * vatPct) / 100) : null;
           $("tx-base")!.textContent = `${fmt(boot.lang, base)} ${sel.cur}`;
           $("tx-duty-row")!.style.display = dutyAmt == null ? "none" : "";
           $("tx-vat-row")!.style.display = vatAmt == null ? "none" : "";

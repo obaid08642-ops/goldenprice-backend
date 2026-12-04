@@ -248,9 +248,10 @@ export function renderShopTable(c: Ctx) {
   const g = local(c, asset, "gram");
   if (g == null) return "";
   const vat = b.gold.vatJewelryPct ?? 0;
+  const vatOnMaking = b.gold.vatJewelryOnMakingOnly === true;
   const rows = [24, 22, 21, 18, 14].map((k) => {
     const melt = g * (k / 24);
-    const nw = b.newPrem != null ? fmt(lang, melt * (1 + b.newPrem / 100) * (1 + vat / 100)) : "—";
+    const nw = b.newPrem != null ? fmt(lang, vatOnMaking ? melt * (1 + b.newPrem / 100) + melt * (b.newPrem / 100) * (vat / 100) : melt * (1 + b.newPrem / 100) * (1 + vat / 100)) : "—";
     const us = b.usedDisc != null ? fmt(lang, melt * (1 - b.usedDisc / 100)) : "—";
     return `<tr><td>${k}K</td><td class="n">${nw}</td><td class="n">${us}</td></tr>`;
   }).join("");
@@ -273,7 +274,7 @@ export function renderSide(c: Ctx) {
     if (g != null) {
       const karat = asset.sym === "GOLD" ? retail!.defaultKarat ?? 21 : 0;
       const purity = asset.sym === "GOLD" ? karat / 24 : 0.925;
-      const glob = g * purity, making = glob * (1 + rule.makingPct.typical / 100), est = making * (1 + (rule.vatJewelryPct ?? 0) / 100);
+      const glob = g * purity, making = glob * (1 + rule.makingPct.typical / 100), est = rule.vatJewelryOnMakingOnly === true ? making + glob * (rule.makingPct.typical / 100) * ((rule.vatJewelryPct ?? 0) / 100) : making * (1 + (rule.vatJewelryPct ?? 0) / 100);
       out += `<div class="card"><div class="k">${t(lang, "global_vs_local")} · ${asset.sym === "GOLD" ? karat + "K" : "925"}</div>
 <div class="kv"><div><span class="k">${t(lang, "global_price")}</span><b class="n">${fmt(lang, glob)}</b></div><div><span class="k">${t(lang, "local_estimate")}</span><b class="n">${fmt(lang, making)}</b></div></div>
 <div class="est"><span class="k">${t(lang, "est_retail")}</span><div><b class="n">${fmt(lang, est)} ${country.cur}</b></div></div><div class="k small">${t(lang, "est_note")} ${t(lang, "retail_basis", { n: retail!.sources.length, d: retail!.verifiedAt })}</div></div>`;
