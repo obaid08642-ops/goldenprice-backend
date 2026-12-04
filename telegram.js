@@ -317,8 +317,8 @@ export function buildBriefTexts({ overview, rates, site = SITE, now = new Date()
     moverAr = `\n📊 أكبر حركة اليوم: ${sym} ${v.changePct >= 0 ? "▲ +" : "▼ "}${v.changePct}%`;
     moverEn = `\n📊 Top mover today: ${sym} ${v.changePct >= 0 ? "▲ +" : "▼ "}${v.changePct}%`;
   }
-  const dateAr = new Intl.DateTimeFormat("ar", { weekday: "long", day: "numeric", month: "long" }).format(now);
-  const dateEn = new Intl.DateTimeFormat("en", { weekday: "long", day: "numeric", month: "long" }).format(now);
+  const dateAr = new Intl.DateTimeFormat("ar", { timeZone: "Asia/Riyadh", weekday: "long", day: "numeric", month: "long" }).format(now);
+  const dateEn = new Intl.DateTimeFormat("en", { timeZone: "Asia/Riyadh", weekday: "long", day: "numeric", month: "long" }).format(now);
   const gChg = chgText(g.changePct), sChg = chgText(s.changePct);
   const ar = [
     `☀️ أسعار الذهب — صباح ${dateAr}`,
@@ -334,7 +334,9 @@ export function buildBriefTexts({ overview, rates, site = SITE, now = new Date()
     `🥈 Silver: $${fmtNum(s.price)} / ounce${sChg}${moverEn}`,
     `\nFull details, every karat and currency:\n${site}/en/eg/gold/`,
   ].join("\n\n");
-  return { ar, en };
+  // One bilingual post (owner's call): Arabic on top, English below the
+  // divider — the channel gets a single message, not an AR/EN pair.
+  return { ar, en, combined: `${ar}\n\n➖ ➖ ➖\n\n${en}` };
 }
 
 // ---------- Bot API ----------
@@ -432,25 +434,30 @@ export function mountTelegram(deps) {
 
   // Daily channel brief: rides the server's existing 5-minute alert/digest
   // cycle (server.js calls checkBrief from that interval). Fires at most once
-  // per UTC day, at/after 05:00 UTC = 08:00 Asia/Riyadh (the kit's morning
-  // bulletin slot). A skipped post (missing prices) does not consume the day.
+  // per Riyadh day, inside the 08:00-12:00 Asia/Riyadh morning window only.
+  // A skipped post (missing prices) does not consume the day.
   async function postDailyBrief() {
     if (!CHANNEL) return false;
     let overview = null;
     try { overview = await getOverview(); } catch { return false; }
     const texts = buildBriefTexts({ overview, rates: getRates()?.rates || {} });
     if (!texts) { console.warn("telegram brief skipped: gold/silver price unavailable"); return false; }
-    const kb = (lang) => ({ inline_keyboard: [[{ text: lang === "ar" ? "📈 السعر المباشر" : "📈 Live prices", url: `${SITE}/${lang}/eg/gold/` }], [{ text: lang === "ar" ? "🔔 تنبيهات الأسعار" : "🔔 Price alerts", url: `${SITE}/${lang}/eg/gold/` }]] });
-    await tgApi("sendMessage", { chat_id: CHANNEL, text: texts.ar, parse_mode: "HTML", disable_web_page_preview: false, reply_markup: kb("ar") });
-    await tgApi("sendMessage", { chat_id: CHANNEL, text: texts.en, parse_mode: "HTML", disable_web_page_preview: false, reply_markup: kb("en") });
+    const kb = { inline_keyboard: [[{ text: "📈 السعر المباشر", url: `${SITE}/ar/eg/gold/` }], [{ text: "📈 Live prices", url: `${SITE}/en/eg/gold/` }]] };
+    await tgApi("sendMessage", { chat_id: CHANNEL, text: texts.combined, parse_mode: "HTML", disable_web_page_preview: false, reply_markup: kb });
     console.log("telegram brief posted to", CHANNEL);
     return true;
   }
   async function checkBrief() {
     if (!CHANNEL) return;
-    const now = new Date();
-    if (now.getUTCHours() < 5) return; // 08:00 Asia/Riyadh
-    const today = now.toISOString().slice(0, 10);
+    // Riyadh wall-clock window: the brief is a MORNING bulletin, so it may
+    // only fire 08:00–12:00 Asia/Riyadh, and its "day" is the Riyadh date.
+    // (The old gate — any time after 05:00 UTC — let a late-evening first
+    // run post a "good morning" at 23:00 Riyadh.)
+    const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Riyadh", hour: "2-digit", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+    const get = (t) => parts.find((p) => p.type === t)?.value;
+    const hour = Number(get("hour"));
+    if (!(hour >= 8 && hour < 12)) return;
+    const today = `${get("year")}-${get("month")}-${get("day")}`;
     if (state.lastBriefDay === today) return;
     if (await postDailyBrief().catch((e) => { console.error("telegram brief error", e.message || e); return false; })) {
       state.lastBriefDay = today; saveState();
