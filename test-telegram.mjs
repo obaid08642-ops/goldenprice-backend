@@ -2,7 +2,7 @@
 // Run from the repo root AFTER applying the patch:  node test-telegram.mjs
 // No network, no token: only parser / formatter / brief-builder behaviour.
 import assert from "node:assert";
-import { telegramSecret, mapSiteLang, parseCommand, findAsset, formatPriceReply, buildBriefTexts, sendChannelVideo } from "./telegram.js";
+import { telegramSecret, mapSiteLang, parseCommand, findAsset, formatPriceReply, buildBriefTexts, sendChannelVideo, buildCategoryKeyboard, buildAssetKeyboard, parseMenuCallback, MENU_KINDS, MENU_PAGE_SIZE } from "./telegram.js";
 
 let n = 0;
 const ok = (name, fn) => { fn(); n++; console.log("PASS", name); };
@@ -19,6 +19,14 @@ const CATALOG = [
 ];
 const GOLD = CATALOG[0], BTC = CATALOG[5], SPX = CATALOG[6];
 const RATES = { EGP: 50, SAR: 3.75, AED: 3.6725 };
+
+// Menu fixture: the shipped kinds, with 15 extra crypto entries (16 total)
+// so the asset pagination actually bites.
+const MENU_CATALOG = [
+  ...CATALOG,
+  ...Array.from({ length: 15 }, (_, i) => ({ sym: `C${i}`, slug: `coin-${i}`, kind: "crypto", code: `C${i}`, name: `Coin ${i}`, units: [{ key: "coin", f: 1 }], tail: true })),
+  { sym: "EURUSD", slug: "eur-usd", kind: "forex", code: "EUR/USD", name: "Euro / US Dollar", units: [{ key: "rate", f: 1 }], tail: true },
+];
 
 ok("telegramSecret is a deterministic 32-char hex", () => {
   const s = telegramSecret("123456:ABC-DEF");
@@ -97,6 +105,46 @@ ok("buildBriefTexts renders AR + EN and refuses missing prices", () => {
   const noSilver = buildBriefTexts({ overview: { items: { GOLD: { price: 2654.3 }, SILVER: { price: null } } }, rates: RATES });
   assert.equal(noSilver, null);
 });
+
+ok("menu: category keyboard lists all 8 kinds + the costs site link", () => {
+  const kb = buildCategoryKeyboard("en", "EG");
+  const flat = kb.inline_keyboard.flat();
+  assert.deepEqual(flat.filter((b) => b.callback_data).map((b) => b.callback_data), MENU_KINDS.map((k) => `c:${k}:0`));
+  assert.equal(MENU_KINDS.length, 8);
+  const costs = flat.find((b) => b.url);
+  assert.ok(costs && costs.url === "https://radarprice.org/en/eg/costs/", "costs row links to the site costs page");
+});
+
+ok("menu: asset pages paginate at 12 with next/prev navigation", () => {
+  const p0 = buildAssetKeyboard("en", MENU_CATALOG, "crypto", 0).inline_keyboard.flat();
+  const a0 = p0.filter((b) => b.callback_data && b.callback_data.startsWith("a:"));
+  assert.equal(a0.length, MENU_PAGE_SIZE);
+  assert.ok(p0.some((b) => b.callback_data === "c:crypto:1"), "next-page button on page 1");
+  assert.ok(!p0.some((b) => b.callback_data === "c:crypto:-1" || b.text === "◀"), "no prev button on page 1");
+  const p1 = buildAssetKeyboard("en", MENU_CATALOG, "crypto", 1).inline_keyboard.flat();
+  const a1 = p1.filter((b) => b.callback_data && b.callback_data.startsWith("a:"));
+  assert.equal(a1.length, 4, "16 crypto entries - 12 on page 1 = 4 on page 2");
+  assert.ok(p1.some((b) => b.callback_data === "c:crypto:0"), "prev-page button on page 2");
+  assert.ok(p1.some((b) => b.callback_data === "m"), "back-to-categories button present");
+});
+
+ok("menu: every callback_data fits the 64-byte limit and parses back", () => {
+  const kbs = [buildCategoryKeyboard("ar", "SA"), buildCategoryKeyboard("en", null)];
+  for (const k of MENU_KINDS) for (let p = 0; p < 4; p++) kbs.push(buildAssetKeyboard("ar", MENU_CATALOG, k, p));
+  for (const kb of kbs) for (const b of kb.inline_keyboard.flat()) {
+    if (!b.callback_data) continue;
+    assert.ok(Buffer.byteLength(b.callback_data, "utf8") <= 64, `callback too long: ${b.callback_data}`);
+    assert.ok(parseMenuCallback(b.callback_data), `callback parses: ${b.callback_data}`);
+  }
+  assert.deepEqual(parseMenuCallback("m"), { type: "cats" });
+  assert.deepEqual(parseMenuCallback("c:energy:2"), { type: "cat", kind: "energy", page: 2 });
+  assert.deepEqual(parseMenuCallback("a:natural-gas"), { type: "asset", slug: "natural-gas" });
+  assert.equal(parseMenuCallback("c:bogus:0"), null);
+  assert.equal(parseMenuCallback(""), null);
+  assert.equal(parseCommand("/menu").cmd, "menu");
+  assert.equal(parseCommand("/start menu").query, "menu");
+});
+
 
 // sendChannelVideo is async: with no TELEGRAM_BOT_TOKEN in the test env it
 // must resolve to the dark reason without touching the network.

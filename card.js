@@ -17,6 +17,17 @@ import { FONT_REGULAR_B64, FONT_BOLD_B64 } from "./card-fonts.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const BY_SLUG = Object.fromEntries(CATALOG.map((c) => [c.slug, c]));
+const BY_SYM = Object.fromEntries(CATALOG.map((c) => [c.sym, c]));
+const OZ_G = 31.1035; // grams per troy ounce (same constant as telegram.js)
+
+// The site's QR (web/public/qr.svg, generated for the app hub), read once at
+// boot and embedded in the brief card as a data-URI <img>. A backend-only
+// checkout without the web tree simply renders the card without the QR.
+let qrDataUri = null;
+try {
+  const qrSvg = fs.readFileSync(path.join(__dirname, "web", "public", "qr.svg"), "utf-8");
+  qrDataUri = `data:image/svg+xml;base64,${Buffer.from(qrSvg).toString("base64")}`;
+} catch { qrDataUri = null; }
 const hasFx = (a) => a.kind !== "index" && a.kind !== "forex";
 
 // Country code -> currency. Mirror of web/src/data/countries.ts (the site's
@@ -168,6 +179,123 @@ export function mountCard({ app, limited, clientIp, getOverview, getRates, daily
       res.send(buf);
     } catch (e) {
       console.error("card render failed", key, e.message || e);
+      res.status(500).json({ error: "card failed" });
+    }
+  });
+}
+
+// ---------- daily brief card (square; the Telegram channel post image) ----------
+// GET /api/card/brief/today.png renders a 1080x1080 PNG: gold + silver ounce
+// prices with their 24h badges, EG + SA gram rows (24K/21K), the top-3 movers
+// and the site QR. Same data discipline as the asset cards — overview + RATES
+// only, English labels (the subset fonts are Latin-only, like the og cards),
+// 404 while gold is unpriced; nothing is ever fabricated.
+function chgBadge(changePct, big) {
+  if (changePct == null) return null;
+  const up = changePct >= 0;
+  const color = up ? UP : DN;
+  return div(
+    { display: "flex", alignItems: "center", backgroundColor: up ? "#34c98a26" : "#ff7a8526", borderRadius: 999, padding: big ? "8px 18px" : "5px 12px", marginLeft: big ? 24 : 16 },
+    [
+      { type: "svg", props: { width: big ? 18 : 14, height: big ? 16 : 13, viewBox: "0 0 20 18", children: [{ type: "polygon", props: { points: up ? "10,1 19,17 1,17" : "10,17 19,1 1,1", fill: color } }] } },
+      txt({ fontSize: big ? 28 : 22, fontWeight: 700, color, marginLeft: 8 }, `${up ? "+" : "-"}${Math.abs(changePct).toFixed(2)}%`),
+    ],
+  );
+}
+
+export async function renderBriefCardPng({ gold, silver, eg, sa, movers, dateText }) {
+  const gramRow = (label, row) => row ? div({ marginTop: 20 }, [
+    txt({ fontSize: 25, color: MUT }, label),
+    txt({ fontSize: 36, fontWeight: 700, color: "#ffffff", marginTop: 4 }, `24K ${fmtNum(row.v24)} · 21K ${fmtNum(row.v21)} ${row.cur}`),
+  ]) : null;
+  const tree = div(
+    // Root width/height are the CONTENT box (see renderCardPng): 1080 minus padding.
+    { width: 968, height: 992, display: "flex", flexDirection: "column", backgroundColor: INK, padding: "48px 56px 40px", fontFamily: "Noto Sans", color: PAPER },
+    [
+      div({ display: "flex", justifyContent: "space-between", alignItems: "center" }, [
+        div({ display: "flex", alignItems: "center" }, [
+          div({ width: 18, height: 18, borderRadius: 5, backgroundColor: LIME, marginRight: 14 }, ""),
+          txt({ fontSize: 34, fontWeight: 700, color: PAPER }, "Radar Price"),
+        ]),
+        txt({ fontSize: 25, color: MUT }, dateText),
+      ]),
+      div({ height: 6, backgroundColor: LIME, borderRadius: 3, marginTop: 22, opacity: 0.9 }, ""),
+      txt({ fontSize: 27, color: MUT, marginTop: 24 }, "Daily market brief"),
+      txt({ fontSize: 30, fontWeight: 700, color: GOLD, marginTop: 20 }, "Gold — per ounce (USD)"),
+      div({ display: "flex", alignItems: "center", marginTop: 6 }, [
+        txt({ fontSize: 80, fontWeight: 700, color: "#ffffff" }, fmtNum(gold.price)),
+        chgBadge(gold.changePct, true),
+      ].filter(Boolean)),
+      silver ? div({ marginTop: 24 }, [
+        txt({ fontSize: 26, fontWeight: 700, color: MUT }, "Silver — per ounce (USD)"),
+        div({ display: "flex", alignItems: "center", marginTop: 4 }, [
+          txt({ fontSize: 52, fontWeight: 700, color: "#ffffff" }, fmtNum(silver.price)),
+          chgBadge(silver.changePct, false),
+        ].filter(Boolean)),
+      ]) : null,
+      div({ height: 2, backgroundColor: "#ffffff22", marginTop: 28 }, ""),
+      gramRow("Egypt — EGP / gram", eg),
+      gramRow("Saudi Arabia — SAR / gram", sa),
+      movers && movers.length ? div({ marginTop: 28 }, [
+        txt({ fontSize: 25, color: MUT }, "Top movers today"),
+        ...movers.map((m) => div({ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 10 }, [
+          txt({ fontSize: 32, fontWeight: 700, color: PAPER }, m.name),
+          chgBadge(m.changePct, false),
+        ])),
+      ]) : null,
+      div({ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginTop: "auto" }, [
+        div({}, [
+          txt({ fontSize: 32, fontWeight: 700, color: LIME }, "radarprice.org"),
+          txt({ fontSize: 23, color: MUT, marginTop: 6 }, "Live prices · 164 assets · 219 countries"),
+        ]),
+        qrDataUri ? div({ backgroundColor: "#ffffff", borderRadius: 14, padding: 10, display: "flex" }, [
+          { type: "img", props: { src: qrDataUri, width: 108, height: 108 } },
+        ]) : null,
+      ].filter(Boolean)),
+    ].filter(Boolean),
+  );
+  const svg = await satori(tree, { width: 1080, height: 1080, fonts: loadFonts() });
+  return new Resvg(svg, { fitTo: { mode: "width", value: 1080 }, font: { loadSystemFonts: false } }).render().asPng();
+}
+
+// Registered from server.js BEFORE mountCard: this literal route must win
+// over /api/card/:cc/:file (which would read "brief" as a country code).
+export function mountBriefCard({ app, limited, clientIp, getOverview, getRates }) {
+  let hit = null; // { t, buf } — single card, 5-minute render cache
+  app.get("/api/card/brief/today.png", async (req, res) => {
+    if (limited(clientIp(req), "card", 600, 3600 * 1000)) return res.status(429).json({ error: "too many requests" });
+    if (hit && Date.now() - hit.t < 300 * 1000) {
+      res.set({ "Content-Type": "image/png", "Cache-Control": "public, max-age=300" });
+      return res.send(hit.buf);
+    }
+    try {
+      const overview = await getOverview();
+      const items = overview?.items || {};
+      const g = items.GOLD, s = items.SILVER;
+      if (!g || g.price == null) return res.status(404).json({ error: "no price" });
+      const rates = getRates()?.rates || {};
+      const gramRow = (cur) => {
+        const r = Number(rates[cur]);
+        if (!r || !Number.isFinite(r) || r <= 0) return null;
+        const v24 = (Number(g.price) / OZ_G) * r;
+        return { cur, v24, v21: v24 * (21 / 24) };
+      };
+      const movers = Object.entries(items)
+        .filter(([, v]) => v && v.price != null && v.changePct != null)
+        .sort((a, b) => Math.abs(b[1].changePct) - Math.abs(a[1].changePct))
+        .slice(0, 3)
+        .map(([sym, v]) => ({ name: BY_SYM[sym]?.name || sym, changePct: v.changePct }));
+      const dateText = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long" }).format(new Date(g.t || Date.now()));
+      const buf = await renderBriefCardPng({
+        gold: { price: g.price, changePct: g.changePct ?? null },
+        silver: s && s.price != null ? { price: s.price, changePct: s.changePct ?? null } : null,
+        eg: gramRow("EGP"), sa: gramRow("SAR"), movers, dateText,
+      });
+      hit = { t: Date.now(), buf };
+      res.set({ "Content-Type": "image/png", "Cache-Control": "public, max-age=300" });
+      res.send(buf);
+    } catch (e) {
+      console.error("brief card render failed", e.message || e);
       res.status(500).json({ error: "card failed" });
     }
   });
