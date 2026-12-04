@@ -27,6 +27,7 @@ import crypto from "node:crypto";
 import { mountClients } from "./clients.js";
 import { mountTelegram, buildBriefTexts, sendChannelVideo } from "./telegram.js";
 import { mountCard, mountBriefCard } from "./card.js";
+import { signSession, verifySession, SESSION_COOKIE, SESSION_TTL_SEC } from "./admin-session.js";
 import WebSocket from "ws";
 import { CATALOG, BY_SYM } from "./catalog.js";
 import { buildBrief } from "./brief.js";
@@ -1471,24 +1472,71 @@ app.get("/api/oilgas/gas", (req, res) => { const v = get("NATGAS"); if (!v) retu
 const staleWindowMs = (entry) => /pinksheet|monthly/i.test(entry?.src || "") ? 45 * 24 * 3600 * 1000 : 3 * 24 * 3600 * 1000;
 
 // ---------- Admin endpoints ----------
+// The raw token check, shared by both gates below: header or body only — a
+// ?token= in the URL lands in access logs, proxy logs and browser history,
+// so query tokens are not accepted anywhere. (The admin dashboard sends the
+// header; per-alert email cancel links use their own per-alert tokens, not
+// the admin token.)
+function adminTokenOk(req) {
+  const t = req.headers["x-admin-token"] || req.body?.token;
+  if (!ADMIN_TOKEN || !t) return false;
+  const a = Buffer.from(String(t)), b = Buffer.from(String(ADMIN_TOKEN));
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
 function okAdmin(req) {
-  // Header or body only — a ?token= in the URL lands in access logs, proxy
-  // logs and browser history, so query tokens are not accepted anywhere.
-  // (The admin dashboard sends the header; per-alert email cancel links use
-  // their own per-alert tokens, not the admin token.)
-  const t = req.headers["x-admin-token"] || req.body?.token;
-  if (!ADMIN_TOKEN || !t) return false;
-  const a = Buffer.from(String(t)), b = Buffer.from(String(ADMIN_TOKEN));
-  return a.length === b.length && crypto.timingSafeEqual(a, b);
+  return adminTokenOk(req) || okAdminSession(req);
 }
-// Mutating admin routes: header/body token only — a ?token= lands in access logs,
-// proxy logs and browser history, so it is not accepted for POSTs.
+// Mutating admin routes: the same credentials as okAdmin (the token, or the
+// device-session cookie the token minted) — a ?token= is not accepted for
+// POSTs either way.
 function okAdminPost(req) {
-  const t = req.headers["x-admin-token"] || req.body?.token;
-  if (!ADMIN_TOKEN || !t) return false;
-  const a = Buffer.from(String(t)), b = Buffer.from(String(ADMIN_TOKEN));
-  return a.length === b.length && crypto.timingSafeEqual(a, b);
+  return adminTokenOk(req) || okAdminSession(req);
 }
+
+// ---- Admin device sessions (see admin-session.js) ----
+// A successful token sign-in on the dashboard mints a 30-day httpOnly
+// cookie, so the owner stops retyping the token on his own device. The
+// cookie is minted ONLY by presenting the token (the mint and revoke-all
+// endpoints below stay token-only, so a cookie can never renew or extend
+// itself), and bumping the epoch revokes every minted cookie at once. The
+// epoch is in-memory: a server restart resets it to 0, which revives any
+// still-unexpired pre-restart cookies — rotating ADMIN_TOKEN is the hard
+// kill (it changes the HMAC key). Acceptable v1: the codebase has no
+// settings table to persist the epoch in.
+let adminSessionEpoch = 0;
+function adminCookieValue(req) {
+  const raw = req.headers.cookie || "";
+  for (const part of raw.split(";")) {
+    const i = part.indexOf("=");
+    if (i > 0 && part.slice(0, i).trim() === SESSION_COOKIE) return part.slice(i + 1).trim();
+  }
+  return "";
+}
+function okAdminSession(req) {
+  return verifySession(ADMIN_TOKEN, adminSessionEpoch, adminCookieValue(req), Date.now());
+}
+function sessionCookieHeader(req, value, maxAgeSec) {
+  const secure = req.secure || String(req.headers["x-forwarded-proto"] || "").split(",")[0].trim() === "https";
+  return `${SESSION_COOKIE}=${value}; HttpOnly; SameSite=Lax; Path=/api/admin; Max-Age=${maxAgeSec}${maxAgeSec === 0 ? "; Expires=Thu, 01 Jan 1970 00:00:00 GMT" : ""}${secure ? "; Secure" : ""}`;
+}
+app.post("/api/admin/session", (req, res) => {
+  if (!adminTokenOk(req)) return res.status(401).json({ error: "unauthorized" });
+  res.set("Set-Cookie", sessionCookieHeader(req, signSession(ADMIN_TOKEN, adminSessionEpoch, Date.now()), SESSION_TTL_SEC));
+  res.json({ ok: true });
+});
+app.get("/api/admin/session", (req, res) => {
+  if (adminTokenOk(req) || okAdminSession(req)) return res.json({ ok: true });
+  return res.status(401).json({ error: "unauthorized" });
+});
+app.post("/api/admin/session/logout", (req, res) => {
+  res.set("Set-Cookie", sessionCookieHeader(req, "", 0));
+  res.json({ ok: true });
+});
+app.post("/api/admin/session/revoke-all", (req, res) => {
+  if (!adminTokenOk(req)) return res.status(401).json({ error: "unauthorized" });
+  adminSessionEpoch += 1;
+  res.json({ ok: true, epoch: adminSessionEpoch });
+});
 app.get("/api/cache", (req, res) => {
   if (!okAdmin(req)) return res.status(401).json({ error: "unauthorized" });
   res.json({ prices: cache.prices, lastUpdate: cache.lastUpdate, historyKeys: Object.keys(cache.history || {}) });
