@@ -3,7 +3,8 @@ import { ASSETS, CORE, CONSTRUCTION, KINDS, TROY_OZ_G, hasFx, perUnit, unitsFor,
 import { TOP_CURRENCIES, type Country } from "../data/countries";
 import { bcpOf, type Lang } from "../data/languages";
 import { iconHtml } from "./icons";
-import type { Retail } from "../data/retail";
+import { GOLD_ESTIMATE_BASIS, type Retail } from "../data/retail";
+import { COINS } from "../data/coins";
 import { assetLabel, contentOf, kwOf, t } from "../i18n/ui";
 import { countryName, currencyName, fmt, pct } from "./format";
 import { assetHref, url } from "./paths";
@@ -136,7 +137,10 @@ export function renderBars(c: Ctx) {
 
 export function renderUsed(c: Ctx) {
   const { lang, country, asset, retail } = c;
-  if (asset.sym !== "GOLD" || !usable(retail) || !retail.gold.usedGoldDiscountPct) return "";
+  // Wherever the combined shop table renders, it presents the used buyback
+  // figures itself — this table steps aside (exactly one presentation of
+  // each number).
+  if (asset.sym !== "GOLD" || !usable(retail) || !retail.gold.usedGoldDiscountPct || shopBases(c) != null) return "";
   const g = local(c, asset, "gram");
   if (g == null) return "";
   const d = retail.gold.usedGoldDiscountPct.typical;
@@ -144,12 +148,127 @@ export function renderUsed(c: Ctx) {
   return `<section class="card"><h2>${t(lang, "used_title", { a: assetName(lang, asset), cur: country.cur })}</h2><div class="tbl"><table><thead><tr><th>${t(lang, "karat")}</th><th>${t(lang, "price")}</th><th>${t(lang, "used_col")}</th></tr></thead><tbody>${rows}</tbody></table></div><div class="k small">${t(lang, "used_note")}</div></section>`;
 }
 
+/** gold bar ladder by weight: melt (pure spot) in USD and in the page
+    currency for every gold country, plus an estimated shop price column
+    that renders everywhere. Estimate basis, in order: the researched
+    per-size premium (usable countries only — renderBars' exact math),
+    else the country's own researched making charge, else the global
+    median making charge across researched countries. The footnote states
+    which basis was used; a median figure is never presented as local
+    researched data. Premiums are never interpolated for sizes without a
+    researched key (half-ounce, tola) — they use the making-charge bases
+    above or show melt only, as the footnote's size note states. */
+export function renderBarLadder(c: Ctx) {
+  const { lang, country, asset, data, retail } = c;
+  if (asset.sym !== "GOLD") return "";
+  const g = local(c, asset, "gram");
+  const usd = data.items[asset.sym]?.price;
+  const perGramUsd = usd != null ? perUnit(asset, usd, "gram") : null;
+  if (g == null || perGramUsd == null) return "";
+  const rule = usable(retail) ? retail.gold : null;
+  const sizes: { label: string; grams: number; premiumKey: string | null }[] = [
+    { label: `0.25 ${t(lang, "u_gram")}`, grams: 0.25, premiumKey: "0.25g" },
+    { label: `0.5 ${t(lang, "u_gram")}`, grams: 0.5, premiumKey: "0.5g" },
+    { label: `1 ${t(lang, "u_gram")}`, grams: 1, premiumKey: "1g" },
+    { label: `2.5 ${t(lang, "u_gram")}`, grams: 2.5, premiumKey: "2.5g" },
+    { label: `5 ${t(lang, "u_gram")}`, grams: 5, premiumKey: "5g" },
+    { label: `10 ${t(lang, "u_gram")}`, grams: 10, premiumKey: "10g" },
+    ...(country.tola ? [{ label: `1 ${t(lang, "u_tola")}`, grams: 11.6638, premiumKey: null }] : []),
+    { label: `½ ${t(lang, "u_ounce")}`, grams: TROY_OZ_G / 2, premiumKey: null },
+    { label: `20 ${t(lang, "u_gram")}`, grams: 20, premiumKey: "20g" },
+    { label: `1 ${t(lang, "u_ounce")}`, grams: TROY_OZ_G, premiumKey: "31.1g" },
+    { label: `50 ${t(lang, "u_gram")}`, grams: 50, premiumKey: "50g" },
+    { label: `100 ${t(lang, "u_gram")}`, grams: 100, premiumKey: "100g" },
+    { label: `500 ${t(lang, "u_gram")}`, grams: 500, premiumKey: "500g" },
+    { label: `1 ${t(lang, "u_kilo")}`, grams: 1000, premiumKey: "1000g" },
+  ];
+  let countryBasis = false, medianBasis = false, plainSizeNoBasis = false, anyEstimate = false;
+  const rows = sizes.map(({ label, grams, premiumKey }) => {
+    const meltLocal = g * grams;
+    let prem: number | null = null;
+    if (rule && premiumKey && rule.barPremiumPct?.[premiumKey] != null) { prem = rule.barPremiumPct[premiumKey]; countryBasis = true; }
+    else if (retail?.gold.makingPct) { prem = retail.gold.makingPct.typical; countryBasis = true; }
+    else if (GOLD_ESTIMATE_BASIS.makingMedianPct != null) { prem = GOLD_ESTIMATE_BASIS.makingMedianPct; medianBasis = true; }
+    if (prem == null && premiumKey == null) plainSizeNoBasis = true;
+    if (prem != null) anyEstimate = true;
+    const est = prem != null ? meltLocal * (1 + prem / 100) : null;
+    return `<tr><td>${label}</td><td class="n">${fmt(lang, perGramUsd * grams)}</td><td class="n">${fmt(lang, meltLocal)}</td><td class="n">${est != null ? fmt(lang, est) : "—"}</td></tr>`;
+  }).join("");
+  // Local gold-pound coin (8 g at 21K = 7 g pure) where the coins dataset
+  // carries that exact specification (today: Egypt). Melt columns show the
+  // gold-content value, the same basis as the coins page; the estimate
+  // column stays "—" — no researched coin premium exists in the data and
+  // the bar/making bases do not honestly cover a coin. The label is
+  // composed from existing unit vocabulary only (u_gram + u_coin).
+  const pound = COINS[country.code]?.find((cn) => cn.grams === 8 && cn.fine === 0.875);
+  const coinRow = pound ? `<tr><td>8 ${t(lang, "u_gram")} · 21K ${t(lang, "u_coin")}</td><td class="n">${fmt(lang, perGramUsd * 8 * 0.875)}</td><td class="n">${fmt(lang, g * 8 * 0.875)}</td><td class="n">—</td></tr>` : "";
+  let note = t(lang, "est_note");
+  if (countryBasis) note += ` ${t(lang, "bars_note")} ${t(lang, "retail_basis", { n: retail!.sources.length, d: retail!.verifiedAt })}`;
+  if (medianBasis) note += ` ${t(lang, "est_median_making", { p: fmt(lang, GOLD_ESTIMATE_BASIS.makingMedianPct!, 1) })}`;
+  if (plainSizeNoBasis && anyEstimate) note += ` ${t(lang, "est_size_note")}`;
+  return `<section class="card"><h2>${t(lang, "ladder_title", { a: assetName(lang, asset), cur: country.cur })}</h2><div class="tbl"><table class="ptbl"><thead><tr><th>${t(lang, "bar_size")}</th><th>${t(lang, "scrap_melt")} · USD</th><th>${t(lang, "scrap_melt")} · ${country.cur}</th><th>${t(lang, "local_estimate")} · ${country.cur}</th></tr></thead><tbody>${rows}${coinRow}</tbody></table></div><div class="k small">${note}</div></section>`;
+}
+
+/** Estimate bases for the combined shop table: the country's own researched
+    figures first; where a figure is missing, the global median across
+    researched countries (GOLD_ESTIMATE_BASIS), flagged via the *FromMedian
+    markers so the footnote discloses it. Returns null when the country has
+    no gold retail data in any form, or when neither side has any basis at
+    all — the table then does not render. */
+function shopBases(c: Ctx) {
+  const { asset, retail } = c;
+  if (asset.sym !== "GOLD" || !retail?.gold) return null;
+  const gold = retail.gold;
+  const hasGoldData = gold.makingPct != null || gold.usedGoldDiscountPct != null || Object.keys(gold.barPremiumPct ?? {}).length > 0 || gold.vatJewelryPct != null;
+  if (!hasGoldData) return null;
+  const newPrem = gold.makingPct?.typical ?? GOLD_ESTIMATE_BASIS.makingMedianPct;
+  const usedDisc = gold.usedGoldDiscountPct?.typical ?? GOLD_ESTIMATE_BASIS.usedMedianPct;
+  if (newPrem == null && usedDisc == null) return null;
+  return {
+    gold,
+    newPrem,
+    usedDisc,
+    newFromMedian: gold.makingPct == null && newPrem != null,
+    usedFromMedian: gold.usedGoldDiscountPct == null && usedDisc != null,
+    countryFigure: gold.makingPct != null || gold.usedGoldDiscountPct != null,
+  };
+}
+
+/** combined shop table for gold: the price of buying new (melt + making
+    charge + jewellery VAT — the sidebar estimate-card formula per karat)
+    next to the buyback price of used gold (renderUsed's formula), per
+    karat. Renders wherever the country has gold retail data in any form;
+    each side falls back to the disclosed global median basis when the
+    country lacks the figure. Where it renders it supersedes the used
+    table and the sidebar estimate card. */
+export function renderShopTable(c: Ctx) {
+  const { lang, country, asset, retail } = c;
+  const b = shopBases(c);
+  if (!b) return "";
+  const g = local(c, asset, "gram");
+  if (g == null) return "";
+  const vat = b.gold.vatJewelryPct ?? 0;
+  const rows = [24, 22, 21, 18, 14].map((k) => {
+    const melt = g * (k / 24);
+    const nw = b.newPrem != null ? fmt(lang, melt * (1 + b.newPrem / 100) * (1 + vat / 100)) : "—";
+    const us = b.usedDisc != null ? fmt(lang, melt * (1 - b.usedDisc / 100)) : "—";
+    return `<tr><td>${k}K</td><td class="n">${nw}</td><td class="n">${us}</td></tr>`;
+  }).join("");
+  let note = `${t(lang, "est_note")} ${t(lang, "used_note")}`;
+  if (b.countryFigure) note += ` ${t(lang, "retail_basis", { n: retail!.sources.length, d: retail!.verifiedAt })}`;
+  if (b.newFromMedian) note += ` ${t(lang, "est_median_making", { p: fmt(lang, GOLD_ESTIMATE_BASIS.makingMedianPct!, 1) })}`;
+  if (b.usedFromMedian) note += ` ${t(lang, "est_median_used", { p: fmt(lang, GOLD_ESTIMATE_BASIS.usedMedianPct!, 1) })}`;
+  return `<section class="card"><h2>${t(lang, "shop_title", { a: assetName(lang, asset), cur: country.cur })}</h2><div class="tbl"><table class="ptbl"><thead><tr><th>${t(lang, "karat")}</th><th>${t(lang, "est_retail")} · ${country.cur}</th><th>${t(lang, "used_col")} · ${country.cur}</th></tr></thead><tbody>${rows}</tbody></table></div><div class="k small">${note}</div></section>`;
+}
+
 export function renderSide(c: Ctx) {
   const { lang, country, asset, retail } = c;
   const name = assetName(lang, asset);
   let out = "";
   const rule = usable(retail) && (asset.sym === "GOLD" ? retail.gold : asset.sym === "SILVER" ? retail.silver : null);
-  if (rule && rule.makingPct) {
+  // For gold, wherever the combined shop table renders it presents the
+  // retail estimate per karat — the sidebar card steps aside there.
+  if (rule && rule.makingPct && !(asset.sym === "GOLD" && shopBases(c) != null)) {
     const g = local(c, asset, "gram");
     if (g != null) {
       const karat = asset.sym === "GOLD" ? retail!.defaultKarat ?? 21 : 0;
