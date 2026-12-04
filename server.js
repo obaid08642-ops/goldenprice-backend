@@ -26,7 +26,7 @@ import cors from "cors";
 import crypto from "node:crypto";
 import { mountClients } from "./clients.js";
 import { mountTelegram, buildBriefTexts, sendChannelVideo } from "./telegram.js";
-import { mountCard } from "./card.js";
+import { mountCard, mountBriefCard } from "./card.js";
 import WebSocket from "ws";
 import { CATALOG, BY_SYM } from "./catalog.js";
 import { buildBrief } from "./brief.js";
@@ -1850,6 +1850,8 @@ async function checkPushDigests() {
 
 mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean, getOverview: getOverviewBody, getRates: () => RATES, BY_SYM, CATALOG, sendMail });
 const telegram = mountTelegram({ app, limited, clientIp, getOverview: getOverviewBody, getRates: () => RATES, CATALOG });
+// Brief card first: its literal /api/card/brief/today.png route must win over /api/card/:cc/:file.
+mountBriefCard({ app, limited, clientIp, getOverview: getOverviewBody, getRates: () => RATES });
 mountCard({ app, limited, clientIp, getOverview: getOverviewBody, getRates: () => RATES, dailyHistory, getCacheHistory: () => cache.history });
 app.post("/api/alerts", async (req, res) => {
   const b = req.body || {};

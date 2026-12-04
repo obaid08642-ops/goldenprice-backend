@@ -108,7 +108,7 @@ export function mapSiteLang(code, langs = siteLangs()) {
 // ---------- bot UI strings (compact dictionary; EN fallback) ----------
 const UI = {
   en: {
-    help: "👋 Welcome to <b>Radar Price</b> — live gold, silver, metals, crypto and forex prices in 219 countries.\n\n<b>Commands</b>\n/price gold — any asset (e.g. /price bitcoin, /price copper eg)\n/gold [country] — gold by karat, e.g. /gold sa\n/silver [country]\n/country eg — set your country\n/lang ar — set your language\n/help — this menu\n\nYou can also just type an asset name, e.g. <i>bitcoin</i>.",
+    help: "👋 Welcome to <b>Radar Price</b> — live gold, silver, metals, crypto and forex prices in 219 countries.\n\n<b>Commands</b>\n/price gold — any asset (e.g. /price bitcoin, /price copper eg)\n/gold [country] — gold by karat, e.g. /gold sa\n/silver [country]\n/country eg — set your country\n/lang ar — set your language\n/help — this menu\n\nYou can also just type an asset name, e.g. <i>bitcoin</i>.\n/menu — browse every asset by category",
     unavailable: "⏳ That price is not available right now — please try again in a few minutes.",
     unknown: "I couldn't find “{q}”. Try /price gold, /price bitcoin or /price copper.",
     usage: "Usage: /price &lt;asset&gt; [country] — e.g. /price gold eg",
@@ -118,9 +118,13 @@ const UI = {
     country_unknown: "I don't know that country yet. Try a two-letter code like eg, sa, ae, tr, in.",
     lang_set: "✅ Language set.",
     delayed: "⏳ This price may be delayed.",
+    menu_title: "📊 Pick a category:", menu_pick: "Pick an asset:",
+    cat_precious: "🥇 Precious metals", cat_industrial: "🏭 Industrial metals", cat_energy: "🛢 Energy", cat_agri: "🌾 Agriculture",
+    cat_crypto: "🪙 Crypto", cat_index: "📈 Indices", cat_stock: "🏢 Stocks", cat_forex: "💱 Forex", cat_costs: "🧾 Cost of living",
+    menu_back: "« Categories", menu_refresh: "🔄 Refresh", menu_open_site: "🌐 Open on site",
   },
   ar: {
-    help: "👋 أهلاً بك في <b>رادار الأسعار</b> — أسعار مباشرة للذهب والفضة والمعادن والعملات الرقمية والفوركس في 219 دولة.\n\n<b>الأوامر</b>\n/price gold — أي أصل (مثال: /price bitcoin أو /price copper eg)\n/gold [الدولة] — الذهب بالعيارات، مثال: /gold sa\n/silver [الدولة]\n/country eg — تعيين دولتك\n/lang ar — تعيين اللغة\n/help — هذه القائمة\n\nويمكنك كتابة اسم الأصل مباشرة، مثل <i>bitcoin</i>.",
+    help: "👋 أهلاً بك في <b>رادار الأسعار</b> — أسعار مباشرة للذهب والفضة والمعادن والعملات الرقمية والفوركس في 219 دولة.\n\n<b>الأوامر</b>\n/price gold — أي أصل (مثال: /price bitcoin أو /price copper eg)\n/gold [الدولة] — الذهب بالعيارات، مثال: /gold sa\n/silver [الدولة]\n/country eg — تعيين دولتك\n/lang ar — تعيين اللغة\n/help — هذه القائمة\n\nويمكنك كتابة اسم الأصل مباشرة، مثل <i>bitcoin</i>.\n/menu — تصفح كل الأصول حسب الفئة",
     unavailable: "⏳ هذا السعر غير متاح الآن — حاول مرة أخرى بعد دقائق.",
     unknown: "لم أجد «{q}». جرّب /price gold أو /price bitcoin أو /price copper.",
     usage: "الاستخدام: /price &lt;الأصل&gt; [الدولة] — مثال: /price gold eg",
@@ -130,6 +134,10 @@ const UI = {
     country_unknown: "لا أعرف هذه الدولة بعد. جرّب رمزًا من حرفين مثل eg أو sa أو ae أو tr أو in.",
     lang_set: "✅ تم تعيين اللغة.",
     delayed: "⏳ قد يكون هذا السعر متأخرًا.",
+    menu_title: "📊 اختر فئة:", menu_pick: "اختر الأصل:",
+    cat_precious: "🥇 المعادن الثمينة", cat_industrial: "🏭 المعادن الصناعية", cat_energy: "🛢 الطاقة", cat_agri: "🌾 الزراعة",
+    cat_crypto: "🪙 العملات الرقمية", cat_index: "📈 المؤشرات", cat_stock: "🏢 الأسهم", cat_forex: "💱 الفوركس", cat_costs: "🧾 تكاليف المعيشة",
+    menu_back: "« الفئات", menu_refresh: "🔄 تحديث", menu_open_site: "🌐 على الموقع",
   },
   es: {
     help: "👋 Bienvenido a <b>Radar Price</b>: precios en vivo de oro, plata, metales, criptomonedas y divisas en 219 países.\n\n<b>Comandos</b>\n/price gold — cualquier activo (p. ej. /price bitcoin, /price copper eg)\n/gold [país] — oro por quilates, p. ej. /gold sa\n/silver [país]\n/country eg — define tu país\n/lang es — define el idioma\n/help — este menú",
@@ -210,7 +218,7 @@ export function parseCommand(text) {
     const parts = raw.slice(1).split(/\s+/);
     cmd = (parts.shift() || "").toLowerCase().split("@")[0];
     rest = parts.join(" ");
-    if (["start", "help", "country", "lang"].includes(cmd)) return { cmd, query: rest.trim(), cc: null };
+    if (["start", "help", "country", "lang", "menu"].includes(cmd)) return { cmd, query: rest.trim(), cc: null };
     if (cmd === "gold" || cmd === "silver") {
       return { cmd: "price", query: cmd, cc: resolveCountry(rest.trim().split(/\s+/)[0]) };
     }
@@ -288,6 +296,52 @@ export function formatPriceReply({ lang, meta, item, rates, cc }) {
   return { text: lines.join("\n"), url };
 }
 
+// ---------- category menu (inline keyboards) ----------
+// /menu — or the persistent "📊 الأسعار / Prices" reply-keyboard button, or
+// the channel brief's deep link (?start=menu) — walks: categories -> the
+// assets of one kind (paginated, MENU_PAGE_SIZE per page) -> the same price
+// reply /price builds, with Refresh / Back / Open-on-site buttons. Callback
+// data stays compact — "m" (menu root), "c:<kind>:<page>", "a:<slug>" — far
+// under Telegram's 64-byte limit even for the longest catalog slug. The last
+// category row is cost of living: there is no in-bot costs picker, so it
+// links straight to the site's costs page for the user's country.
+export const MENU_KINDS = ["precious", "industrial", "energy", "agri", "crypto", "index", "stock", "forex"];
+export const MENU_PAGE_SIZE = 12;
+export const MENU_BUTTON_TEXT = "📊 الأسعار / Prices";
+const pairRows = (btns) => { const rows = []; for (let i = 0; i < btns.length; i += 2) rows.push(btns.slice(i, i + 2)); return rows; };
+
+export function buildCategoryKeyboard(lang, cc) {
+  const ui = uiFor(lang);
+  const rows = pairRows(MENU_KINDS.map((k) => ({ text: ui["cat_" + k] || k, callback_data: `c:${k}:0` })));
+  rows.push([{ text: ui.cat_costs, url: `${SITE}/${lang}/${String(cc || "eg").toLowerCase()}/costs/` }]);
+  return { inline_keyboard: rows };
+}
+
+export function buildAssetKeyboard(lang, catalog, kind, page = 0) {
+  const ui = uiFor(lang);
+  const list = (catalog || []).filter((c) => c.kind === kind);
+  const pages = Math.max(1, Math.ceil(list.length / MENU_PAGE_SIZE));
+  const p = Math.min(Math.max(0, page | 0), pages - 1);
+  const slice = list.slice(p * MENU_PAGE_SIZE, (p + 1) * MENU_PAGE_SIZE);
+  const rows = pairRows(slice.map((a) => ({ text: a.name, callback_data: `a:${a.slug}` })));
+  const nav = [];
+  if (p > 0) nav.push({ text: "◀", callback_data: `c:${kind}:${p - 1}` });
+  if (p < pages - 1) nav.push({ text: "▶", callback_data: `c:${kind}:${p + 1}` });
+  if (nav.length) rows.push(nav);
+  rows.push([{ text: ui.menu_back, callback_data: "m" }]);
+  return { inline_keyboard: rows };
+}
+
+export function parseMenuCallback(data) {
+  const d = String(data || "");
+  if (d === "m") return { type: "cats" };
+  let m = /^c:([a-z]+):(\d+)$/.exec(d);
+  if (m && MENU_KINDS.includes(m[1])) return { type: "cat", kind: m[1], page: Number(m[2]) };
+  m = /^a:([a-z0-9-]+)$/.exec(d);
+  if (m) return { type: "asset", slug: m[1] };
+  return null;
+}
+
 // ---------- daily channel brief ----------
 // Morning bulletin in the TELEGRAM-KIT format (AR) + an EN twin, built only
 // from overview prices the site itself shows. Returns null when gold or
@@ -337,6 +391,17 @@ export function buildBriefTexts({ overview, rates, site = SITE, now = new Date()
   return { ar, en };
 }
 
+// Bilingual caption for the brief photo: the combined brief text
+// (texts.combined when the caller provides one, else AR + divider + EN) plus
+// the live-asset-count footer. Telegram caps photo captions at 1024 chars,
+// so the body is trimmed to whatever leaves the footer intact.
+export function buildBriefCaption(texts, assetCount) {
+  if (!texts) return "";
+  const body = texts.combined || `${texts.ar}\n\n➖ ➖ ➖\n\n${texts.en}`;
+  const foot = assetCount ? `\n\n📊 +${assetCount} أصل تاني على الموقع\n📊 +${assetCount} more assets on the site` : "";
+  return body.length + foot.length <= 1024 ? body + foot : body.slice(0, 1024 - foot.length) + foot;
+}
+
 // ---------- Bot API ----------
 async function tgApi(method, payload) {
   const r = await fetch(`https://api.telegram.org/bot${TOKEN}/${method}`, {
@@ -376,6 +441,22 @@ export async function sendChannelVideo(fileBuffer, filename, caption) {
   return { ok: true, messageId: j.result?.message_id ?? null };
 }
 
+// sendPhoto with an in-memory PNG (the daily brief card): a multipart upload
+// through the GLOBAL fetch/FormData — the node-fetch imported above does not
+// accept web FormData bodies. Only the channel brief uses it; any failure
+// makes postDailyBrief fall back to its text posts.
+async function tgSendPhoto(chatId, buf, caption, replyMarkup) {
+  const form = new globalThis.FormData();
+  form.append("chat_id", String(chatId));
+  form.append("photo", new globalThis.Blob([buf], { type: "image/png" }), "brief.png");
+  if (caption) { form.append("caption", caption); form.append("parse_mode", "HTML"); }
+  if (replyMarkup) form.append("reply_markup", JSON.stringify(replyMarkup));
+  const r = await globalThis.fetch(`https://api.telegram.org/bot${TOKEN}/sendPhoto`, { method: "POST", body: form });
+  const j = await r.json().catch(() => null);
+  if (!j || !j.ok) throw new Error(`telegram sendPhoto failed: ${j?.description || r.status}`);
+  return j.result;
+}
+
 // ---------- mount ----------
 export function mountTelegram(deps) {
   const { app, limited, clientIp, getOverview, getRates, CATALOG } = deps;
@@ -405,6 +486,10 @@ export function mountTelegram(deps) {
     ...(url ? { reply_markup: { inline_keyboard: [[{ text: ui.open_page, url }], [{ text: ui.alerts_btn, url }]] } } : {}),
   });
 
+  const openMenu = (chatId, lang, cc) => tgApi("sendMessage", {
+    chat_id: chatId, text: uiFor(lang).menu_title, reply_markup: buildCategoryKeyboard(lang, cc),
+  });
+
   async function handleUpdate(update) {
     const msg = update?.message;
     if (!msg || !msg.chat || msg.chat.id == null) return;
@@ -416,11 +501,25 @@ export function mountTelegram(deps) {
     const ui = uiFor(lang);
     const parsed = parseCommand(msg.text || "");
 
+    if ((msg.text || "").trim() === MENU_BUTTON_TEXT) { await openMenu(chatId, lang, prefs.cc); return; }
+
     if (parsed.cmd === "start" || parsed.cmd === "help") {
       if (parsed.cmd === "start" && detected !== lang) { prefs.lang = detected; saveState(); }
+      if (parsed.cmd === "start") {
+        // Persistent reply keyboard: the Prices button opens the category
+        // menu without typing a command. The brief's deep link (?start=menu)
+        // opens the menu immediately, under the help text.
+        await tgApi("sendMessage", {
+          chat_id: chatId, text: uiFor(prefs.lang).help, parse_mode: "HTML",
+          reply_markup: { keyboard: [[{ text: MENU_BUTTON_TEXT }]], resize_keyboard: true, is_persistent: true },
+        });
+        if (parsed.query === "menu") await openMenu(chatId, prefs.lang, prefs.cc);
+        return;
+      }
       await send(chatId, uiFor(prefs.lang).help);
       return;
     }
+    if (parsed.cmd === "menu") { await openMenu(chatId, lang, prefs.cc); return; }
     if (parsed.cmd === "country") {
       const cc = resolveCountry(parsed.query.split(/\s+/)[0]);
       if (!cc) { await send(chatId, ui.country_unknown); return; }
@@ -449,12 +548,46 @@ export function mountTelegram(deps) {
     await send(chatId, reply.text, reply.url, ui);
   }
 
+  // Inline-keyboard taps (the category menu). Sends fresh messages rather
+  // than editing in place, so a Refresh tap always shows a newly fetched
+  // price and the menu history stays in the chat.
+  async function handleCallback(cq) {
+    tgApi("answerCallbackQuery", { callback_query_id: cq.id }).catch(() => {});
+    const chatId = cq?.message?.chat?.id;
+    if (chatId == null) return;
+    const parsed = parseMenuCallback(cq.data);
+    if (!parsed) return;
+    const prefs = state.chats[chatId] || (state.chats[chatId] = {});
+    if (!prefs.lang) { prefs.lang = mapSiteLang(cq.from?.language_code); saveState(); }
+    const lang = prefs.lang || "en";
+    const ui = uiFor(lang);
+    if (parsed.type === "cats") { await openMenu(chatId, lang, prefs.cc); return; }
+    if (parsed.type === "cat") {
+      await tgApi("sendMessage", { chat_id: chatId, text: ui.menu_pick, reply_markup: buildAssetKeyboard(lang, CATALOG, parsed.kind, parsed.page) });
+      return;
+    }
+    const meta = CATALOG.find((c) => c.slug === parsed.slug);
+    if (!meta) return;
+    let overview = null;
+    try { overview = await getOverview(); } catch (e) { console.error("telegram overview error", e.message || e); }
+    const reply = formatPriceReply({ lang, meta, item: overview?.items?.[meta.sym], rates: getRates()?.rates || {}, cc: prefs.cc || null });
+    if (!reply) { await send(chatId, ui.unavailable); return; }
+    await tgApi("sendMessage", {
+      chat_id: chatId, text: reply.text, parse_mode: "HTML",
+      reply_markup: { inline_keyboard: [
+        [{ text: ui.menu_refresh, callback_data: `a:${meta.slug}` }, { text: ui.menu_back, callback_data: `c:${meta.kind}:0` }],
+        [{ text: ui.menu_open_site, url: reply.url }],
+      ] },
+    });
+  }
+
   app.post("/api/telegram/webhook", (req, res) => {
     const secret = req.headers["x-telegram-bot-api-secret-token"];
     if (!secret || !safeEq(secret, SECRET)) return res.status(403).json({ error: "forbidden" });
     if (limited(clientIp(req), "telegram", 1200, 3600 * 1000)) return res.status(429).json({ error: "too many requests" });
     res.json({ ok: true }); // ack first — Telegram only needs the 200
-    handleUpdate(req.body).catch((e) => console.error("telegram update error", e.message || e));
+    if (req.body?.callback_query) handleCallback(req.body.callback_query).catch((e) => console.error("telegram callback error", e.message || e));
+    else handleUpdate(req.body).catch((e) => console.error("telegram update error", e.message || e));
   });
 
   // Daily channel brief: rides the server's existing 5-minute alert/digest
@@ -467,10 +600,26 @@ export function mountTelegram(deps) {
     try { overview = await getOverview(); } catch { return false; }
     const texts = buildBriefTexts({ overview, rates: getRates()?.rates || {} });
     if (!texts) { console.warn("telegram brief skipped: gold/silver price unavailable"); return false; }
-    const kb = (lang) => ({ inline_keyboard: [[{ text: lang === "ar" ? "📈 السعر المباشر" : "📈 Live prices", url: `${SITE}/${lang}/eg/gold/` }], [{ text: lang === "ar" ? "🔔 تنبيهات الأسعار" : "🔔 Price alerts", url: `${SITE}/${lang}/eg/gold/` }]] });
-    await tgApi("sendMessage", { chat_id: CHANNEL, text: texts.ar, parse_mode: "HTML", disable_web_page_preview: false, reply_markup: kb("ar") });
-    await tgApi("sendMessage", { chat_id: CHANNEL, text: texts.en, parse_mode: "HTML", disable_web_page_preview: false, reply_markup: kb("en") });
-    console.log("telegram brief posted to", CHANNEL);
+    const kb = (lang) => ({ inline_keyboard: [[{ text: lang === "ar" ? "📈 السعر المباشر" : "📈 Live prices", url: `${SITE}/${lang}/eg/gold/` }], [{ text: lang === "ar" ? "🔔 تنبيهات الأسعار" : "🔔 Price alerts", url: `${SITE}/${lang}/eg/gold/` }], [{ text: "🌐 radarprice.org", url: SITE }], [{ text: "🤖 قائمة الأسعار / Price menu", url: "https://t.me/RadarPriceGoldBot?start=menu" }]] });
+    const kbPhoto = { inline_keyboard: [[{ text: "📈 السعر المباشر", url: `${SITE}/ar/eg/gold/` }, { text: "📈 Live prices", url: `${SITE}/en/eg/gold/` }], [{ text: "🌐 radarprice.org", url: SITE }], [{ text: "🤖 قائمة الأسعار / Price menu", url: "https://t.me/RadarPriceGoldBot?start=menu" }]] };
+    // Preferred form: the daily brief card (our own /api/card/brief/today.png)
+    // as a photo, the bilingual brief as its caption. Any failure — the card
+    // route erroring, the upload being rejected — falls back to the original
+    // text-only posts, so the brief itself is never lost.
+    const assetCount = Object.values(overview?.items || {}).filter((v) => v && v.price != null).length;
+    let posted = false;
+    try {
+      const r = await fetch(`${API_BASE}/api/card/brief/today.png`);
+      if (r.ok) {
+        const buf = Buffer.from(await r.arrayBuffer());
+        if (buf.length > 1000) { await tgSendPhoto(CHANNEL, buf, buildBriefCaption(texts, assetCount), kbPhoto); posted = true; }
+      }
+    } catch (e) { console.warn("telegram brief photo failed, falling back to text:", e.message || e); }
+    if (!posted) {
+      await tgApi("sendMessage", { chat_id: CHANNEL, text: texts.ar, parse_mode: "HTML", disable_web_page_preview: false, reply_markup: kb("ar") });
+      await tgApi("sendMessage", { chat_id: CHANNEL, text: texts.en, parse_mode: "HTML", disable_web_page_preview: false, reply_markup: kb("en") });
+    }
+    console.log("telegram brief posted to", CHANNEL, posted ? "(photo)" : "(text)");
     return true;
   }
   async function checkBrief() {
@@ -491,7 +640,7 @@ export function mountTelegram(deps) {
   (async () => {
     try {
       const url = `${API_BASE}/api/telegram/webhook`;
-      await tgApi("setWebhook", { url, secret_token: SECRET, allowed_updates: ["message"], drop_pending_updates: false });
+      await tgApi("setWebhook", { url, secret_token: SECRET, allowed_updates: ["message", "callback_query"], drop_pending_updates: false });
       console.log("telegram bot: webhook registered at", url);
     } catch (e) { console.error("telegram bot: webhook registration failed:", e.message || e); }
   })();
