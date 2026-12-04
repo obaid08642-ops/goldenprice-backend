@@ -317,8 +317,8 @@ export function buildBriefTexts({ overview, rates, site = SITE, now = new Date()
     moverAr = `\n📊 أكبر حركة اليوم: ${sym} ${v.changePct >= 0 ? "▲ +" : "▼ "}${v.changePct}%`;
     moverEn = `\n📊 Top mover today: ${sym} ${v.changePct >= 0 ? "▲ +" : "▼ "}${v.changePct}%`;
   }
-  const dateAr = new Intl.DateTimeFormat("ar", { timeZone: "Asia/Riyadh", weekday: "long", day: "numeric", month: "long" }).format(now);
-  const dateEn = new Intl.DateTimeFormat("en", { timeZone: "Asia/Riyadh", weekday: "long", day: "numeric", month: "long" }).format(now);
+  const dateAr = new Intl.DateTimeFormat("ar", { weekday: "long", day: "numeric", month: "long" }).format(now);
+  const dateEn = new Intl.DateTimeFormat("en", { weekday: "long", day: "numeric", month: "long" }).format(now);
   const gChg = chgText(g.changePct), sChg = chgText(s.changePct);
   const ar = [
     `☀️ أسعار الذهب — صباح ${dateAr}`,
@@ -334,9 +334,7 @@ export function buildBriefTexts({ overview, rates, site = SITE, now = new Date()
     `🥈 Silver: $${fmtNum(s.price)} / ounce${sChg}${moverEn}`,
     `\nFull details, every karat and currency:\n${site}/en/eg/gold/`,
   ].join("\n\n");
-  // One bilingual post (owner's call): Arabic on top, English below the
-  // divider — the channel gets a single message, not an AR/EN pair.
-  return { ar, en, combined: `${ar}\n\n➖ ➖ ➖\n\n${en}` };
+  return { ar, en };
 }
 
 // ---------- Bot API ----------
@@ -349,6 +347,33 @@ async function tgApi(method, payload) {
   const j = await r.json().catch(() => null);
   if (!j || !j.ok) throw new Error(`telegram ${method} failed: ${j?.description || r.status}`);
   return j.result;
+}
+
+// Post one video file to the channel (the daily brief video). Multipart
+// goes through the runtime's global fetch + FormData/Blob (Node 18+):
+// node-fetch, which this file otherwise uses, does not speak web-standard
+// FormData. Ships dark exactly like the rest of the bot: no token or no
+// channel configured returns { ok: false, reason } and nothing is sent.
+// On success returns the Telegram message_id so the caller can build the
+// public t.me link.
+export async function sendChannelVideo(fileBuffer, filename, caption) {
+  if (!TOKEN) return { ok: false, reason: "TELEGRAM_BOT_TOKEN not set" };
+  if (!CHANNEL) return { ok: false, reason: "TELEGRAM_CHANNEL_ID not set" };
+  if (!fileBuffer || !fileBuffer.length) return { ok: false, reason: "empty video file" };
+  const form = new FormData();
+  form.append("chat_id", CHANNEL);
+  form.append("supports_streaming", "true");
+  if (caption) form.append("caption", String(caption).slice(0, 1000));
+  form.append("video", new Blob([fileBuffer], { type: "video/mp4" }), filename || "brief.mp4");
+  let j = null;
+  try {
+    const r = await globalThis.fetch(`https://api.telegram.org/bot${TOKEN}/sendVideo`, { method: "POST", body: form });
+    j = await r.json().catch(() => null);
+    if (!j || !j.ok) return { ok: false, reason: `telegram sendVideo failed: ${j?.description || r.status}` };
+  } catch (e) {
+    return { ok: false, reason: `telegram sendVideo failed: ${e.message || e}` };
+  }
+  return { ok: true, messageId: j.result?.message_id ?? null };
 }
 
 // ---------- mount ----------
@@ -434,30 +459,25 @@ export function mountTelegram(deps) {
 
   // Daily channel brief: rides the server's existing 5-minute alert/digest
   // cycle (server.js calls checkBrief from that interval). Fires at most once
-  // per Riyadh day, inside the 08:00-12:00 Asia/Riyadh morning window only.
-  // A skipped post (missing prices) does not consume the day.
+  // per UTC day, at/after 05:00 UTC = 08:00 Asia/Riyadh (the kit's morning
+  // bulletin slot). A skipped post (missing prices) does not consume the day.
   async function postDailyBrief() {
     if (!CHANNEL) return false;
     let overview = null;
     try { overview = await getOverview(); } catch { return false; }
     const texts = buildBriefTexts({ overview, rates: getRates()?.rates || {} });
     if (!texts) { console.warn("telegram brief skipped: gold/silver price unavailable"); return false; }
-    const kb = { inline_keyboard: [[{ text: "📈 السعر المباشر", url: `${SITE}/ar/eg/gold/` }], [{ text: "📈 Live prices", url: `${SITE}/en/eg/gold/` }]] };
-    await tgApi("sendMessage", { chat_id: CHANNEL, text: texts.combined, parse_mode: "HTML", disable_web_page_preview: false, reply_markup: kb });
+    const kb = (lang) => ({ inline_keyboard: [[{ text: lang === "ar" ? "📈 السعر المباشر" : "📈 Live prices", url: `${SITE}/${lang}/eg/gold/` }], [{ text: lang === "ar" ? "🔔 تنبيهات الأسعار" : "🔔 Price alerts", url: `${SITE}/${lang}/eg/gold/` }]] });
+    await tgApi("sendMessage", { chat_id: CHANNEL, text: texts.ar, parse_mode: "HTML", disable_web_page_preview: false, reply_markup: kb("ar") });
+    await tgApi("sendMessage", { chat_id: CHANNEL, text: texts.en, parse_mode: "HTML", disable_web_page_preview: false, reply_markup: kb("en") });
     console.log("telegram brief posted to", CHANNEL);
     return true;
   }
   async function checkBrief() {
     if (!CHANNEL) return;
-    // Riyadh wall-clock window: the brief is a MORNING bulletin, so it may
-    // only fire 08:00–12:00 Asia/Riyadh, and its "day" is the Riyadh date.
-    // (The old gate — any time after 05:00 UTC — let a late-evening first
-    // run post a "good morning" at 23:00 Riyadh.)
-    const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Riyadh", hour: "2-digit", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
-    const get = (t) => parts.find((p) => p.type === t)?.value;
-    const hour = Number(get("hour"));
-    if (!(hour >= 8 && hour < 12)) return;
-    const today = `${get("year")}-${get("month")}-${get("day")}`;
+    const now = new Date();
+    if (now.getUTCHours() < 5) return; // 08:00 Asia/Riyadh
+    const today = now.toISOString().slice(0, 10);
     if (state.lastBriefDay === today) return;
     if (await postDailyBrief().catch((e) => { console.error("telegram brief error", e.message || e); return false; })) {
       state.lastBriefDay = today; saveState();
