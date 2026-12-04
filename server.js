@@ -83,7 +83,7 @@ app.use(express.urlencoded({ extended: true }));
 // origins, so another website's browser cannot call our data endpoints from
 // its pages. Non-browser clients send no Origin; they are governed by the
 // per-IP rate limits on each endpoint instead.
-const OUR_ORIGINS = new Set(["https://radarprice.org", "https://www.radarprice.org", "capacitor://localhost", "https://localhost", "http://localhost", "http://localhost:4321", "https://goldenprice-backend.onrender.com"]);
+const OUR_ORIGINS = new Set(["https://radarprice.org", "https://www.radarprice.org", "capacitor://localhost", "https://localhost", "http://localhost", "http://localhost:4321", "https://goldenprice-backend.onrender.com", "https://goldenprice-backend.pages.dev"]);
 if (process.env.API_PUBLIC_URL) OUR_ORIGINS.add(process.env.API_PUBLIC_URL.replace(/\/$/, ""));
 const CORS_METHODS = ["GET", "POST", "OPTIONS"], CORS_HEADERS = ["Content-Type", "x-admin-token", "x-api-key"];
 const openCors = cors({ origin: "*", methods: CORS_METHODS, allowedHeaders: CORS_HEADERS });

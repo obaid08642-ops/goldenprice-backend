@@ -65,7 +65,16 @@ a{color:inherit;text-decoration:none}
 .pwa .pw-t{flex:1;min-width:0}.pwa .pw-t span{font-size:14px;color:var(--onhd)}
 .pwa button{flex:none}
 .pwa .btn{background:var(--lime);color:var(--onlime)}
-.pwa .pw-x{background:none;border:0;color:var(--hdmut);font-size:19px;cursor:pointer;padding:4px 8px}
+.pwa .pw-x{background:none;border:0;color:var(--hdmut);font-size:19px;cursor:pointer;padding:4px 8px;min-width:38px;min-height:38px;flex:none}
+/* While the install card is up it must never cover the footer app strip:
+   the strip grows bottom padding so its buttons stay reachable. */
+body.pwa-on .appstrip{padding-bottom:104px}
+/* Chart status overlay: spinner while the first data load runs, retry
+   button when it failed — the chart box never sits silently blank. */
+.c-status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:6}
+.c-spin{width:26px;height:26px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--acc);animation:cspin .9s linear infinite}
+@keyframes cspin{to{transform:rotate(360deg)}}
+.c-retry{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--acc);font-size:22px;line-height:1;cursor:pointer}
 .lg i{width:28px;height:28px;border-radius:9px;background:var(--acc);display:grid;place-items:center;color:var(--onacc);font:normal 700 14px "Inter Tight"}
 .nav{display:flex;gap:2px;margin-inline:12px auto;flex:1;min-width:0;align-items:center}
 .nav a{padding:10px 14px;border-radius:99px;color:var(--hdmut);font-weight:500;font-size:14px;white-space:nowrap}

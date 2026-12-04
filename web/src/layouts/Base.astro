@@ -203,11 +203,13 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
           const go = document.getElementById("pwa-go"); if (go) go.hidden = true;
         }
         bar.hidden = false;
+        document.body.classList.add("pwa-on");
       };
+      const hideBar = () => { if (bar) bar.hidden = true; document.body.classList.remove("pwa-on"); };
       addEventListener("beforeinstallprompt", (e: any) => { e.preventDefault(); deferred = e; showBar(false); });
       if (ios) showBar(true);
-      document.getElementById("pwa-go")?.addEventListener("click", async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; if (bar) bar.hidden = true; });
-      document.getElementById("pwa-x")?.addEventListener("click", () => { if (bar) bar.hidden = true; try { localStorage.setItem("rp_pwa_x", "1"); } catch {} });
+      document.getElementById("pwa-go")?.addEventListener("click", async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; hideBar(); });
+      document.getElementById("pwa-x")?.addEventListener("click", () => { hideBar(); try { localStorage.setItem("rp_pwa_x", "1"); } catch {} });
       const mine = ios ? "app-ios" : huawei ? "app-huawei" : android ? "app-android" : "app-desktop";
       document.getElementById(mine)?.classList.add("on");
       for (const btn of document.querySelectorAll<HTMLElement>("[data-appbtn]")) {
