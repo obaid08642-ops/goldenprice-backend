@@ -31,6 +31,7 @@
 <div class="bar">
   <label for="tok">Admin token</label>
   <input id="tok" type="password" autocomplete="off" placeholder="paste ADMIN_TOKEN">
+  <button id="forget-tok" type="button" onclick="forgetToken()">Forget token on this device</button>
   <button onclick="loadAll()">Load</button>
   <button onclick="refreshAll()">Update all now</button>
   <select id="bf-range" title="History range to backfill">
@@ -42,6 +43,11 @@
   </select>
   <button id="bf-btn" onclick="backfill()">Backfill history</button>
   <span id="info" class="muted"></span>
+</div>
+
+<div class="bar" id="sessbar" hidden>
+  <span class="muted">Signed in on this device — no token needed here for 30 days.</span>
+  <button type="button" onclick="signOut()">Sign out</button>
 </div>
 
 <div id="attn"></div>
@@ -67,15 +73,44 @@
 <script>
 const $ = (s) => document.querySelector(s);
 const log = (m) => { const el = $("#log"); el.textContent += m + "\n"; el.scrollTop = el.scrollHeight; };
-try { $("#tok").value = sessionStorage.getItem("adm") || ""; } catch {}
+try { $("#tok").value = localStorage.getItem("adm") || ""; } catch {}
+
+// Device session: a valid rp_admin cookie (minted by a past token sign-in)
+// means this browser needs no token at all. Probe before asking for one.
+let sessionMinted = false;
+(async () => {
+  try {
+    const r = await fetch("/api/admin/session", { credentials: "same-origin" });
+    if (!r.ok) return;
+    $("#sessbar").hidden = false;
+    for (const el of [document.querySelector('label[for="tok"]'), $("#tok"), $("#forget-tok")]) if (el) el.style.display = "none";
+  } catch {}
+})();
+
+function forgetToken() {
+  try { localStorage.removeItem("adm"); } catch {}
+  $("#tok").value = "";
+  log("token forgotten on this device");
+}
+
+async function signOut() {
+  try { await fetch("/api/admin/session/logout", { method: "POST", credentials: "same-origin" }); } catch {}
+  location.reload();
+}
 
 async function api(path, opts = {}) {
   const tok = $("#tok").value.trim();
-  try { sessionStorage.setItem("adm", tok); } catch {}
+  try { localStorage.setItem("adm", tok); } catch {}
   const headers = { ...(opts.headers || {}), "X-Admin-Token": tok };
-  const r = await fetch(path, { ...opts, headers });
+  const r = await fetch(path, { ...opts, headers, credentials: "same-origin" });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) { const e = new Error(j.error || "HTTP " + r.status); e.status = r.status; e.body = j; throw e; }
+  // First successful call with a typed token: mint the device cookie once
+  // per page load, so the next visit on this device needs no typing.
+  if (tok && !sessionMinted) {
+    sessionMinted = true;
+    fetch("/api/admin/session", { method: "POST", headers: { "X-Admin-Token": tok }, credentials: "same-origin" }).catch(() => {});
+  }
   return j;
 }
 
