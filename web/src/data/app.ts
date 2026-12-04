@@ -9,7 +9,7 @@
 // direct store link on the next build — nothing else needs to change.
 export const APP_LINKS = {
   // https://play.google.com/store/apps/details?id=com.radarprice.app
-  play: "",
+  play: "https://play.google.com/store/apps/details?id=com.radarprice.app",
   // https://apps.apple.com/app/id<APP_STORE_ID> — no listing planned yet;
   // iPhone keeps the PWA route while this is empty.
   appStore: "",
