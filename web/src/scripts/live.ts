@@ -58,6 +58,7 @@ if (page) {
       if ($("shoptable")) $("shoptable")!.innerHTML = renderShopTable(c);
     }
     if ($("brief")) $("brief")!.innerHTML = renderBrief(c);
+    fillVslot(); // paint() re-renders the brief block on every poll, wiping the injected widget: re-embed it
     if ($("markets-all")) $("markets-all")!.innerHTML = renderMarketsAll(c);
     if ($("rates-table")) { $("rates-table")!.innerHTML = renderRates(c); convert(); }
     if ($("calc")) calc();
@@ -152,6 +153,40 @@ if (page) {
       } catch { /* clipboard unavailable */ }
     });
   }
+
+  // ---- daily video post: the newest Telegram channel video, embedded
+  // with Telegram's official post widget inside the .vslot that the home
+  // brief block and the gold hero ship empty + hidden. Fetched ONCE per
+  // page view; any failure (no post on record, network, malformed URL)
+  // leaves every slot hidden — no placeholder, ever. paint() re-renders
+  // the brief block every 60 s poll, so fillVslot() also runs from paint.
+  let videoPost: string | null = null; // "<channel>/<message_id>"
+  function fillVslot() {
+    if (!videoPost) return;
+    document.querySelectorAll<HTMLElement>(".vslot").forEach((slot) => {
+      if (slot.querySelector("iframe, script")) { slot.hidden = false; return; }
+      slot.innerHTML = "";
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = "https://telegram.org/js/telegram-widget.js?22";
+      s.setAttribute("data-telegram-post", videoPost!);
+      s.setAttribute("data-width", "100%");
+      slot.appendChild(s);
+      slot.hidden = false;
+    });
+  }
+  (async () => {
+    if (!document.querySelector(".vslot")) return;
+    try {
+      const r = await fetch(`${boot.api}/api/video/latest`);
+      if (!r.ok) return;
+      const j = await r.json();
+      const m = /t\.me\/([^/]+)\/(\d+)/.exec(String(j?.url || ""));
+      if (!m) return;
+      videoPost = `${m[1]}/${m[2]}`;
+      fillVslot();
+    } catch { /* no video post: the slots stay hidden */ }
+  })();
 
   async function load() {
     // F6: remember the hero price so a REAL change can flash after the paint.
@@ -349,50 +384,15 @@ if (page) {
   let fullRows: Pt[] = [];
   let fullAt = 0;
   let fullLoading: Promise<void> | null = null;
-  let fullFails = 0;
-  // Chart status overlay (spinner while the first data load is in flight, a
-  // retry button when it failed): the box must never sit silently blank —
-  // a hidden/empty chart reads to the visitor as "there is no chart".
-  let statusEl: HTMLElement | null = null;
-  function chartStatus(box: HTMLElement, mode: "loading" | "retry" | null) {
-    if (!mode) { statusEl?.remove(); statusEl = null; return; }
-    if (!statusEl || statusEl.parentElement !== box) {
-      statusEl = document.createElement("div");
-      statusEl.className = "c-status";
-      box.append(statusEl);
-    }
-    statusEl.innerHTML = "";
-    if (mode === "loading") {
-      const sp = document.createElement("span");
-      sp.className = "c-spin";
-      statusEl.append(sp);
-    } else {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "c-retry";
-      b.textContent = "↻";
-      b.setAttribute("aria-label", "Retry");
-      b.addEventListener("click", () => { fullRows = []; fullAt = 0; fullFails = 0; tickPts = []; chartStatus(box, "loading"); void drawChart(); });
-      statusEl.append(b);
-    }
-  }
   function ensureFull(): Promise<void> {
     if (fullRows.length && Date.now() - fullAt < 240_000) return Promise.resolve();
     if (fullLoading) return fullLoading;
     fullLoading = (async () => {
-      // Retry with backoff: on a cold backend (free-tier wake-up) or a flaky
-      // mobile connection the first attempt can fail or come back empty, and
-      // a single silent failure used to leave the chart box blank/hidden
-      // until the next poll. Three attempts over ~5 s ride out a wake-up.
-      for (let attempt = 0; attempt < 3 && !fullRows.length; attempt++) {
-        try {
-          const j = await fetch(`${boot.api}/api/chart/${asset.sym}?days=3650&points=1500`).then((x) => x.json());
-          const rows = (j.data || []).filter((d: any) => typeof d.value === "number").map((d: any) => ({ x: new Date(d.date).getTime(), v: d.value, o: d.open, h: d.high, l: d.low }));
-          if (rows.length) { fullRows = rows; fullAt = Date.now(); fullFails = 0; break; }
-        } catch { /* fall through to the retry */ }
-        if (attempt < 2) await new Promise((r) => setTimeout(r, 2500));
-      }
-      if (!fullRows.length) fullFails++;
+      try {
+        const j = await fetch(`${boot.api}/api/chart/${asset.sym}?days=3650&points=1500`).then((x) => x.json());
+        const rows = (j.data || []).filter((d: any) => typeof d.value === "number").map((d: any) => ({ x: new Date(d.date).getTime(), v: d.value, o: d.open, h: d.high, l: d.low }));
+        if (rows.length) { fullRows = rows; fullAt = Date.now(); }
+      } catch { /* keep whatever history is already loaded */ }
       fullLoading = null;
     })();
     return fullLoading;
@@ -427,10 +427,6 @@ if (page) {
     }
     applySeries();
     paintChart(box);
-    // Still nothing after a full load cycle (backend unreachable): offer a
-    // manual retry instead of leaving a silent blank. The 60 s poll keeps
-    // trying in the background and clears this as soon as data arrives.
-    if (!chartDrawn && !fullRows.length && tickPts.length < 2) chartStatus(box, "retry");
   }
   const hasFxLocal = () => asset.kind !== "index" && asset.kind !== "forex";
   // The renderer itself lives in ./chart (Lightweight Charts). This bridge
@@ -438,14 +434,7 @@ if (page) {
   // page language, the currency label (empty on the ratio chart) and the
   // site's own number formatter.
   function paintChart(box: HTMLElement, force = false) {
-    if (series.length < 2) {
-      // Nothing to draw YET: while the chart has never been drawn, keep the
-      // box visible with a loading status instead of hiding it outright —
-      // hiding is what made the mobile chart look like it did not exist.
-      if (!chartDrawn) { box.style.display = ""; chartStatus(box, "loading"); } else hideChart(box);
-      return;
-    }
-    chartStatus(box, null);
+    if (series.length < 2) { hideChart(box); return; }
     chartDrawn = true;
     showChart(box, {
       points: series,

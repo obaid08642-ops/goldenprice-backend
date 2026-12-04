@@ -25,7 +25,7 @@ import * as cheerio from "cheerio";
 import cors from "cors";
 import crypto from "node:crypto";
 import { mountClients } from "./clients.js";
-import { mountTelegram } from "./telegram.js";
+import { mountTelegram, buildBriefTexts, sendChannelVideo } from "./telegram.js";
 import { mountCard } from "./card.js";
 import WebSocket from "ws";
 import { CATALOG, BY_SYM } from "./catalog.js";
@@ -83,7 +83,7 @@ app.use(express.urlencoded({ extended: true }));
 // origins, so another website's browser cannot call our data endpoints from
 // its pages. Non-browser clients send no Origin; they are governed by the
 // per-IP rate limits on each endpoint instead.
-const OUR_ORIGINS = new Set(["https://radarprice.org", "https://www.radarprice.org", "capacitor://localhost", "https://localhost", "http://localhost", "http://localhost:4321", "https://goldenprice-backend.onrender.com", "https://goldenprice-backend.pages.dev"]);
+const OUR_ORIGINS = new Set(["https://radarprice.org", "https://www.radarprice.org", "capacitor://localhost", "https://localhost", "http://localhost", "http://localhost:4321", "https://goldenprice-backend.onrender.com"]);
 if (process.env.API_PUBLIC_URL) OUR_ORIGINS.add(process.env.API_PUBLIC_URL.replace(/\/$/, ""));
 const CORS_METHODS = ["GET", "POST", "OPTIONS"], CORS_HEADERS = ["Content-Type", "x-admin-token", "x-api-key"];
 const openCors = cors({ origin: "*", methods: CORS_METHODS, allowedHeaders: CORS_HEADERS });
@@ -1316,6 +1316,125 @@ app.get("/api/overview", async (req, res) => {
   res.json(await getOverviewBody());
 });
 
+// ---------- daily video post (Telegram channel -> site embed) ----------
+// The admin posts the rendered daily-brief MP4 (file upload or a URL the
+// server fetches itself); the server sends it to the Telegram channel via
+// the bot and stores a pointer row. The site's brief block and gold page
+// read /api/video/latest and embed the post with Telegram's official
+// widget. No row = no embed (no placeholder, per the owner's rule).
+let videoTableReady = false;
+async function ensureVideoPosts() {
+  if (!dbSql) return false;
+  if (!videoTableReady) {
+    await dbSql`CREATE TABLE IF NOT EXISTS video_posts (channel TEXT, message_id BIGINT, url TEXT, at TIMESTAMPTZ DEFAULT now())`;
+    videoTableReady = true;
+  }
+  return true;
+}
+// Minimal multipart reader for the one file field of an admin upload: the
+// JSON / urlencoded parsers leave a multipart body unread, so the raw
+// stream is collected here (the size cap is enforced while reading) and
+// the first part carrying a filename is taken as the video.
+function readRawBody(req, maxBytes) {
+  return new Promise((resolve, reject) => {
+    const chunks = []; let n = 0, dead = false;
+    req.on("data", (c) => {
+      if (dead) return;
+      n += c.length;
+      if (n > maxBytes) { dead = true; reject(Object.assign(new Error("file too large"), { status: 413 })); req.destroy(); return; }
+      chunks.push(c);
+    });
+    req.on("end", () => { if (!dead) resolve(Buffer.concat(chunks)); });
+    req.on("error", (e) => { if (!dead) { dead = true; reject(e); } });
+  });
+}
+function extractMultipartFile(body, contentType) {
+  const m = /boundary=(?:"([^"]+)"|([^;]+))/.exec(String(contentType || ""));
+  if (!m) return null;
+  const boundary = Buffer.from(`--${m[1] || m[2]}`);
+  let pos = 0;
+  while (pos < body.length) {
+    const start = body.indexOf(boundary, pos);
+    if (start < 0) return null;
+    const headEnd = body.indexOf("\r\n\r\n", start);
+    if (headEnd < 0) return null;
+    const head = body.subarray(start + boundary.length, headEnd).toString("utf8");
+    const dataStart = headEnd + 4;
+    const next = body.indexOf(boundary, dataStart);
+    if (next < 0) return null;
+    if (/filename=/.test(head)) {
+      const filename = /filename="([^"]*)"/.exec(head)?.[1] || "brief.mp4";
+      const type = (/content-type:\s*([^\r\n]+)/i.exec(head)?.[1] || "").trim().toLowerCase();
+      return { buf: body.subarray(dataStart, Math.max(dataStart, next - 2)), filename, type };
+    }
+    pos = next;
+  }
+  return null;
+}
+app.post("/api/admin/telegram-video", async (req, res) => {
+  if (!okAdminPost(req)) return res.status(401).json({ error: "unauthorized" });
+  if (!dbSql) return res.status(503).json({ error: "storage unavailable" });
+  const MAX_VIDEO = 50 * 1024 * 1024;
+  try {
+    let buf = null, filename = "brief.mp4";
+    const ct = String(req.headers["content-type"] || "");
+    if (ct.includes("multipart/form-data")) {
+      const body = await readRawBody(req, MAX_VIDEO + 1024 * 1024);
+      const part = extractMultipartFile(body, ct);
+      if (!part) return res.status(400).json({ ok: false, error: "no file part in upload" });
+      if (part.type && !part.type.startsWith("video/")) return res.status(400).json({ ok: false, error: "uploaded part is not a video" });
+      buf = part.buf; filename = part.filename || filename;
+    } else if (req.body && req.body.url) {
+      let u;
+      try { u = new URL(String(req.body.url)); } catch { return res.status(400).json({ ok: false, error: "invalid url" }); }
+      if (u.protocol !== "https:") return res.status(400).json({ ok: false, error: "https url required" });
+      const r = await fetch(u.href);
+      if (!r.ok) return res.status(502).json({ ok: false, error: `fetch failed: ${r.status}` });
+      const type = String(r.headers.get("content-type") || "").toLowerCase();
+      if (!type.startsWith("video/") && !type.includes("mp4")) return res.status(400).json({ ok: false, error: "url did not return a video" });
+      if (Number(r.headers.get("content-length") || 0) > MAX_VIDEO) return res.status(413).json({ ok: false, error: "file too large" });
+      buf = Buffer.from(await r.arrayBuffer());
+      const base = path.basename(u.pathname).replace(/[^\w.\-]+/g, "");
+      if (base.toLowerCase().endsWith(".mp4")) filename = base;
+    } else {
+      return res.status(400).json({ ok: false, error: "send a multipart video upload or a JSON {url}" });
+    }
+    if (!buf || !buf.length) return res.status(400).json({ ok: false, error: "empty video" });
+    if (buf.length > MAX_VIDEO) return res.status(413).json({ ok: false, error: "file too large" });
+    // The t.me link needs the channel's public @username; validate BEFORE
+    // posting so a numeric channel id fails without a channel post.
+    const uname = String(process.env.TELEGRAM_CHANNEL_ID || "").replace(/^@/, "").trim();
+    if (!/^[A-Za-z0-9_]{5,}$/.test(uname)) return res.status(400).json({ ok: false, error: "TELEGRAM_CHANNEL_ID must be a public @username to build the t.me link" });
+    // Caption: the bilingual daily brief (the combined text when the
+    // brief builder provides one), truncated to the caption budget.
+    let caption = "";
+    try {
+      const texts = buildBriefTexts({ overview: await getOverviewBody(), rates: RATES.rates || {} });
+      if (texts) caption = String(texts.combined || `${texts.ar}\n\n➖ ➖ ➖\n\n${texts.en}`).slice(0, 1000);
+    } catch { /* a missing caption never blocks the video */ }
+    const sent = await sendChannelVideo(buf, filename, caption);
+    if (!sent.ok) return res.status(502).json({ ok: false, error: sent.reason || "telegram send failed" });
+    if (sent.messageId == null) return res.status(502).json({ ok: false, error: "telegram returned no message_id" });
+    const url = `https://t.me/${uname}/${sent.messageId}`;
+    await ensureVideoPosts();
+    await dbSql`INSERT INTO video_posts (channel, message_id, url) VALUES (${process.env.TELEGRAM_CHANNEL_ID || ""}, ${sent.messageId}, ${url})`;
+    res.json({ ok: true, url });
+  } catch (e) {
+    if (e && e.status === 413) return res.status(413).json({ ok: false, error: "file too large" });
+    console.error("telegram-video error", e.message || e);
+    res.status(500).json({ ok: false, error: "failed" });
+  }
+});
+app.get("/api/video/latest", async (req, res) => {
+  if (limited(clientIp(req), "video", 3000, 3600 * 1000)) return res.status(429).json({ error: "too many requests" });
+  if (!dbSql) return res.status(404).json({ error: "no video" });
+  try {
+    await ensureVideoPosts();
+    const rows = await dbSql`SELECT url, at FROM video_posts WHERE url IS NOT NULL ORDER BY at DESC LIMIT 1`;
+    if (!rows.length) return res.status(404).json({ error: "no video" });
+    res.json({ url: rows[0].url, at: rows[0].at });
+  } catch (e) { console.error("video latest error", e.message || e); res.status(404).json({ error: "no video" }); }
+});
 app.get("/api/metals", (req, res) => {
   const list = (req.query.list || "platinum,palladium,copper,aluminum,nickel,zinc,lead,tin,iron,steel,cobalt,lithium,uranium")
     .split(",")

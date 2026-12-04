@@ -101,7 +101,7 @@ const homeCatsRest = isHome ? renderHomeCats(c, KINDS.filter((k) => !METAL_KINDS
 // country+asset at /api/card/<cc>/<slug>.png — the same URL the Share
 // button hands to navigator.share / the clipboard.
 const apiBase = import.meta.env.PUBLIC_API_URL || "https://goldenprice-backend.onrender.com";
-const cardUrl = view === "asset" ? `https://radarprice.org/api/card/${country.code.toLowerCase()}/${asset!.slug}.png` : undefined;
+const cardUrl = view === "asset" ? `${apiBase}/api/card/${country.code.toLowerCase()}/${asset!.slug}.png` : undefined;
 const briefHtml = isHome ? renderBrief(c) : "";
 // Spot weights table (precious only; renderWeights returns "" for every
 // other kind and when the snapshot has no price for the asset).
@@ -217,6 +217,8 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
         {!isIdx && <aside class="side" id="side" set:html={renderSide(c)} />}
       </div>
     )}
+
+    {view === "asset" && a.slug === "gold" && <div class="vslot" hidden></div>}
 
     {view === "asset" && (
       <section class="card" id="push-alert" data-push-saved={t(lang, "push_saved")} data-push-err={t(lang, "push_err")} data-push-denied={t(lang, "push_denied")} data-push-unsupported={t(lang, "push_unsupported")} data-push-del={t(lang, "push_del")} hidden>

@@ -383,7 +383,8 @@ export function renderBrief(c: Ctx) {
   return `<h2>${t(lang, "nw_brief_h")}</h2>`
     + (goldPrice != null ? `<div class="row"><span>${assetName(lang, gold)}</span><span class="n">${fmt(lang, goldPrice)} ${country.cur}</span><span class="n ${cls(gi?.changePct)}">${arrow(gi?.changePct)}${pct(lang, gi?.changePct)}</span></div>` : "")
     + (movers.length ? `<h3>${t(lang, "brief_movers")}</h3>` + movers.map(row).join("") : "")
-    + (when ? `<div class="k small">${t(lang, "updated", { t: when })}</div>` : "");
+    + (when ? `<div class="k small">${t(lang, "updated", { t: when })}</div>` : "")
+    + `<div class="vslot" hidden></div>`;
 }
 
 export function renderHomeCats(c: Ctx, kinds: readonly string[] = KINDS) {

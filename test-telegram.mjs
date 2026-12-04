@@ -2,7 +2,7 @@
 // Run from the repo root AFTER applying the patch:  node test-telegram.mjs
 // No network, no token: only parser / formatter / brief-builder behaviour.
 import assert from "node:assert";
-import { telegramSecret, mapSiteLang, parseCommand, findAsset, formatPriceReply, buildBriefTexts } from "./telegram.js";
+import { telegramSecret, mapSiteLang, parseCommand, findAsset, formatPriceReply, buildBriefTexts, sendChannelVideo } from "./telegram.js";
 
 let n = 0;
 const ok = (name, fn) => { fn(); n++; console.log("PASS", name); };
@@ -97,5 +97,14 @@ ok("buildBriefTexts renders AR + EN and refuses missing prices", () => {
   const noSilver = buildBriefTexts({ overview: { items: { GOLD: { price: 2654.3 }, SILVER: { price: null } } }, rates: RATES });
   assert.equal(noSilver, null);
 });
+
+// sendChannelVideo is async: with no TELEGRAM_BOT_TOKEN in the test env it
+// must resolve to the dark reason without touching the network.
+{
+  const r = await sendChannelVideo(Buffer.from("x"), "brief.mp4", "caption");
+  assert.equal(r.ok, false);
+  assert.match(r.reason, /TELEGRAM_BOT_TOKEN/);
+  n++; console.log("PASS", "sendChannelVideo dark without token");
+}
 
 console.log(`\n${n} test groups passed`);
