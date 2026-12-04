@@ -12,7 +12,7 @@ import { countryName, currencyName, fmt } from "../lib/format";
 import { getData } from "../lib/api";
 import { iconHtml } from "../lib/icons";
 import { url, assetHref, isPrimary, pageExists } from "../lib/paths";
-import { allCurrencies, assetName, defaultUnit, hasPrice, local, renderBars, renderBrief, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderSide, renderStats, renderContent, renderTicker, renderHomeCats, renderUsed, renderWeights, unitLabel, type Ctx } from "../lib/render";
+import { allCurrencies, assetName, defaultUnit, hasPrice, local, renderBarLadder, renderBars, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderShopTable, renderSide, renderStats, renderContent, renderTicker, renderHomeCats, renderUsed, renderWeights, unitLabel, type Ctx, renderBrief } from "../lib/render";
 
 interface Props { lang: Lang; country: Country; view: "asset" | "home" | "markets" | "rates" | "calc" | "compare"; asset?: Asset | null; tail?: boolean }
 const { lang, country, view, asset = null, tail = false } = Astro.props;
@@ -22,14 +22,14 @@ const retail = retailFor(country.code);
 // bullion VAT / jewelry VAT / import duty), so the visitor can switch country
 // without leaving the calculators page. Rates ride along so the client can
 // price in the selected country's currency before the live API answers.
-const taxData: Record<string, { cur: string; vb: number | null; vj: number | null; duty: number | null; rate: number }> = {};
+const taxData: Record<string, { cur: string; vb: number | null; vj: number | null; duty: number | null; rate: number; vm?: number; mk?: number | null }> = {};
 if (view === "calc") {
   for (const co of COUNTRIES) {
     const g = retailFor(co.code)?.gold;
     if (!g || (g.vatBullionPct == null && g.vatJewelryPct == null && g.importDutyPct == null)) continue;
     const rate = data.rates[co.cur];
     if (!rate) continue;
-    taxData[co.code] = { cur: co.cur, vb: g.vatBullionPct, vj: g.vatJewelryPct, duty: g.importDutyPct, rate };
+    taxData[co.code] = { cur: co.cur, vb: g.vatBullionPct, vj: g.vatJewelryPct, duty: g.importDutyPct, rate, vm: g.vatJewelryOnMakingOnly === true ? 1 : 0, mk: g.makingPct?.typical ?? null };
   }
 }
 const taxCountries = Object.keys(taxData).sort((x, y) => countryName(lang, x).localeCompare(countryName(lang, y)));
@@ -258,6 +258,8 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
       <>
         <div class="stack" id="bars" set:html={renderBars(c)} />
         {a.sym === "GOLD" && <div class="stack" id="used" set:html={renderUsed(c)} />}
+        {a.sym === "GOLD" && <div class="stack" id="barladder" set:html={renderBarLadder(c)} />}
+        {a.sym === "GOLD" && <div class="stack" id="shoptable" set:html={renderShopTable(c)} />}
       </>
     )}
 

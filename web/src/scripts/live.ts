@@ -4,7 +4,7 @@ import { ASSETS, perUnit, TROY_OZ_G } from "../data/assets";
 import { COUNTRIES } from "../data/countries";
 import { registerDict } from "../i18n/ui";
 import { fmt, pct } from "../lib/format";
-import { renderBars, renderBrief, renderCurrencies, renderHero, renderHomeCatRest, renderMarkets, renderMarketsAll, renderRates, renderSide, renderStats, renderTicker, renderUsed, renderWatchlist, renderWeights, local, type Ctx } from "../lib/render";
+import { renderBarLadder, renderBars, renderCurrencies, renderHero, renderHomeCatRest, renderMarkets, renderMarketsAll, renderRates, renderShopTable, renderSide, renderStats, renderTicker, renderUsed, renderWatchlist, renderWeights, local, type Ctx, renderBrief } from "../lib/render";
 import { assetHref } from "../lib/paths";
 import { showChart, hideChart } from "./chart";
 import type { Data } from "../lib/api";
@@ -54,6 +54,8 @@ if (page) {
       if ($("markets")) $("markets")!.innerHTML = renderMarkets(c);
       if ($("bars")) $("bars")!.innerHTML = renderBars(c);
       if ($("used")) $("used")!.innerHTML = renderUsed(c);
+      if ($("barladder")) $("barladder")!.innerHTML = renderBarLadder(c);
+      if ($("shoptable")) $("shoptable")!.innerHTML = renderShopTable(c);
     }
     if ($("brief")) $("brief")!.innerHTML = renderBrief(c);
     if ($("markets-all")) $("markets-all")!.innerHTML = renderMarketsAll(c);
@@ -248,8 +250,9 @@ if (page) {
           const k = parseFloat(($("tx-k") as HTMLSelectElement).value);
           const base = (gold / TROY_OZ_G) * rC * grams * (k / 24);
           const dutyAmt = sel.duty != null ? (base * sel.duty) / 100 : null;
-          const vatPct = ($("tx-t") as HTMLSelectElement).value === "bullion" ? sel.vb : sel.vj;
-          const vatAmt = vatPct != null ? ((base + (dutyAmt ?? 0)) * vatPct) / 100 : null;
+          const isBullion = ($("tx-t") as HTMLSelectElement).value === "bullion";
+          const vatPct = isBullion ? sel.vb : sel.vj;
+          const vatAmt = vatPct != null ? (!isBullion && sel.vm ? (sel.mk != null ? ((base * sel.mk) / 100) * vatPct / 100 : null) : ((base + (dutyAmt ?? 0)) * vatPct) / 100) : null;
           $("tx-base")!.textContent = `${fmt(boot.lang, base)} ${sel.cur}`;
           $("tx-duty-row")!.style.display = dutyAmt == null ? "none" : "";
           $("tx-vat-row")!.style.display = vatAmt == null ? "none" : "";
