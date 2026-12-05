@@ -1,5 +1,8 @@
 import { CATALOG } from "../../../catalog.js";
-const api = (import.meta.env.PUBLIC_API_URL as string) || "https://goldenprice-backend.onrender.com";
+// The spec's server URL is the public API base on the site domain: /v1 is
+// proxied through radarprice.org (web/functions/v1/[[path]].js) to the
+// backend, so tools importing this spec call the proxied base directly.
+const api = "https://radarprice.org";
 // OpenAPI 3 description of the public /v1 API (keeps docs, SDK generators and search engines in sync with the code).
 export function GET() {
   const key = [{ ApiKey: [] }];

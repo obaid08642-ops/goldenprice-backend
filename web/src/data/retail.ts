@@ -5,6 +5,7 @@ const files = import.meta.glob("./retail/[A-Z][A-Z].json", { eager: true, import
 const byCc: Record<string, Retail> = {};
 for (const [p, d] of Object.entries(files)) byCc[p.match(/retail\/(\w\w)\.json$/)![1]] = d;
 export const retailFor = (cc: string): Retail | null => byCc[cc.toUpperCase()] ?? null;
+export const RETAIL_COUNTRY_COUNT = Object.keys(byCc).length;
 
 const medianOf = (xs: number[]): number | null => {
   if (!xs.length) return null;
