@@ -41,7 +41,28 @@ const flagOf = (cc: string) => String.fromCodePoint(...[...cc.toUpperCase()].map
 const curNameOf = (cur: string) => { try { return new Intl.DisplayNames([bcpOf(lang)], { type: "currency" }).of(cur) ?? cur; } catch { return cur; } };
 const countryOpts = COUNTRIES.map((c) => ({ code: c.code, cur: c.cur, curName: curNameOf(c.cur), name: countryName(lang, c.code), href: url(langsFor(c).includes(lang) ? lang : langsFor(c)[0], c.code, pageExists(langsFor(c).includes(lang) ? lang : langsFor(c)[0], c, slug, allSlugs) ? slug : "") })).sort((a, b) => a.name.localeCompare(b.name, lang));
 const curCountry = countryOpts.find((o) => o.code === country.code);
-const langOpts = LANGS.filter((l) => tail || langsFor(country).includes(l.code)).map((l) => ({ code: l.code, native: l.native, href: tail ? (tailSlug ? `/${l.code}/p/${tailSlug}/` : `/${l.code}/p/`) : url(l.code, country.code, pageExists(l.code, country, slug, allSlugs) ? slug : "") }));
+// Language switcher (owner spec 2026-12-05): the panel lists the FULL
+// 51-language catalogue on every page, not just the current country's
+// published languages, so the breadth of the catalogue is visible and any
+// visitor can jump to any language. A language published for the current
+// country keeps the current country (as before); any other language lands
+// on the same page type under its home country — the first country in
+// COUNTRIES order whose published list starts with that language, else the
+// first country that publishes it at all (hi → IN, ps → AF). Three homes
+// are pinned explicitly in HOME_OVERRIDE because raw COUNTRIES order would
+// land them on a secondary market (zh → SG, zh-tw → HK, ru → KZ); the
+// natural homes win instead: zh → CN, zh-tw → TW, ru → RU. pageExists
+// still guards the slug, falling back to the target country's home page
+// when that page type is not built there (e.g. a long-tail asset under a
+// lite home country). The pick still writes the target path to the same
+// `pref` (data-pref in the panel markup below).
+const HOME_OVERRIDE: Partial<Record<Lang, string>> = { zh: "CN", "zh-tw": "TW", ru: "RU" };
+const homeOf = (code: Lang): Country => { const ov = HOME_OVERRIDE[code]; if (ov) { const pinned = COUNTRIES.find((c) => c.code === ov); if (pinned) return pinned; } return COUNTRIES.find((c) => langsFor(c)[0] === code) ?? COUNTRIES.find((c) => langsFor(c).includes(code)) ?? country; };
+const langOpts = LANGS.map((l) => {
+  if (tail) return { code: l.code, native: l.native, href: tailSlug ? `/${l.code}/p/${tailSlug}/` : `/${l.code}/p/` };
+  const target = langsFor(country).includes(l.code) ? country : homeOf(l.code);
+  return { code: l.code, native: l.native, href: url(l.code, target.code, pageExists(l.code, target, slug, allSlugs) ? slug : "") };
+});
 const curLang = langOpts.find((l) => l.code === lang) ?? LANGS.find((l) => l.code === lang);
 // Inter Tight + Readex Pro are self-hosted (/fonts/fonts.css, variable woff2 subsets).
 // Only the pages whose script needs a Noto family still load it from Google Fonts.
@@ -101,7 +122,7 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
       loading-splash overlay below can display. Web visitors never get the
       class and never see the overlay. */}
   <script is:inline>if (window.Capacitor) document.documentElement.classList.add("rp-app");</script>
-  {slug === "" && !tail && <script type="application/ld+json" set:html={JSON.stringify([{ "@context": "https://schema.org", "@type": "Organization", name: brandName(lang), url: site + "/", logo: site + "/logo.png", sameAs: ["https://github.com/obaid08642-ops/goldenprice-backend", SOCIAL_LINKS.telegram, SOCIAL_LINKS.whatsapp, "https://www.wikidata.org/wiki/Q142381375"] }, { "@context": "https://schema.org", "@type": "WebSite", name: brandName(lang), url: site + "/" }])} />}
+  {slug === "" && !tail && <script type="application/ld+json" set:html={JSON.stringify([{ "@context": "https://schema.org", "@type": "Organization", name: brandName(lang), url: site + "/", logo: site + "/logo.png", sameAs: [SOCIAL_LINKS.telegram, SOCIAL_LINKS.whatsapp, "https://www.wikidata.org/wiki/Q142381375"] }, { "@context": "https://schema.org", "@type": "WebSite", name: brandName(lang), url: site + "/" }])} />}
   {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
 </head>
 <body>
@@ -133,13 +154,13 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
     })();
   </script>
   <script is:inline>
-    /* App-shell splash animation — the owner-approved v3.3 sphere (the
+    {/* App-shell splash animation — the owner-approved v3.3 sphere (the
         logo's own coloured dots x128 on a Fibonacci sphere, real 3D
         rotation) + radar sweep, drawn on the canvases above. Runs ONLY
         inside the Capacitor app: for web visitors the overlay node is
         already removed by the script above and this exits immediately.
         The loop stops once the overlay is removed. prefers-reduced-motion
-        draws one static frame. Dataset: gen_sphere_v3.py (v3.3). */
+        draws one static frame. Dataset: gen_sphere_v3.py (v3.3). */}
     (function () {
       if (!window.Capacitor) return;
       "use strict";
