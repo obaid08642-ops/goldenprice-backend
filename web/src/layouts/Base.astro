@@ -133,13 +133,13 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
     })();
   </script>
   <script is:inline>
-    {/* App-shell splash animation — the owner-approved v3.3 sphere (the
+    /* App-shell splash animation — the owner-approved v3.3 sphere (the
         logo's own coloured dots x128 on a Fibonacci sphere, real 3D
         rotation) + radar sweep, drawn on the canvases above. Runs ONLY
         inside the Capacitor app: for web visitors the overlay node is
         already removed by the script above and this exits immediately.
         The loop stops once the overlay is removed. prefers-reduced-motion
-        draws one static frame. Dataset: gen_sphere_v3.py (v3.3). */}
+        draws one static frame. Dataset: gen_sphere_v3.py (v3.3). */
     (function () {
       if (!window.Capacitor) return;
       "use strict";
