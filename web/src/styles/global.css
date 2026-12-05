@@ -389,3 +389,21 @@ code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px;direction:lt
 .apppop-msg{margin-top:14px;font-size:13.5px;color:var(--mut);background:var(--accbg);border-radius:12px;padding:10px 14px}
 .apppop-msg[hidden]{display:none}
 @media(max-width:719px){.apppop{place-items:end center}.apppop-c{max-width:100%}}
+
+/* App-shell loading splash (Base.astro #rp-splash): the owner-approved v3.3
+   sphere — the logo's own coloured dots (x128) distributed on a Fibonacci
+   sphere, rotating in real 3D on canvas over a light warm gradient, with the
+   Radar Price wordmark (EN large, AR below) and a radar sweep under it.
+   Displayed ONLY under html.rp-app (set by the head gate when window.Capacitor
+   exists — the same detection as the GA/AdSense gates); the base rule keeps
+   it display:none for every web visitor, and the inline script also removes
+   the node for them. Animation honours prefers-reduced-motion (the inline
+   script draws one static frame). Colours sampled from logo.png. */
+#rp-splash{display:none}
+html.rp-app #rp-splash{position:fixed;inset:0;z-index:2000;background:linear-gradient(180deg,#fefcf8 0%,#f7f2e7 55%,#f3ecdd 100%);color:#141d33;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .45s ease}
+#rp-splash.rp-hide{opacity:0;pointer-events:none}
+#rp-splash .rp-sphere{width:min(50vw,216px);height:min(50vw,216px);display:block}
+#rp-splash .rp-wm{margin-top:12px;text-align:center;line-height:1.3}
+#rp-splash .rp-wm-en{display:block;font-size:31px;font-weight:700;letter-spacing:.3px;color:#141d33}
+#rp-splash .rp-wm-ar{display:block;font-size:20px;font-weight:600;color:#3d4a68}
+#rp-splash .rp-radar{width:118px;height:118px;margin-top:20px;display:block}

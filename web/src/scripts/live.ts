@@ -197,6 +197,9 @@ if (page) {
       const [o, r] = await Promise.all([fetch(`${boot.api}/api/overview`).then((x) => x.json()), fetch(`${boot.api}/api/rates`).then((x) => x.json())]);
       if (o?.items && r?.rates) {
         data = { items: o.items, rates: r.rates, live: true, updated: o.updated || undefined }; updatedAt = o.updated || Date.now(); paint(); drawChart();
+        // App-shell splash (Base.astro #rp-splash): the first live paint is on
+        // screen — signal the overlay to fade out. Fires once per page load.
+        if (!(window as any).__rpBooted) { (window as any).__rpBooted = true; window.dispatchEvent(new Event("rp:boot")); }
         const newPrice = data.items?.[asset.sym]?.price;
         if (typeof prevPrice === "number" && typeof newPrice === "number" && newPrice !== prevPrice) {
           const el = page!.querySelector("[data-price]") as HTMLElement | null;
