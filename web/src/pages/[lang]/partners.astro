@@ -1,0 +1,49 @@
+---
+import Base from "../../layouts/Base.astro";
+import "../../i18n/load";
+import { COUNTRIES, langsFor } from "../../data/countries";
+import { SITE_NAME } from "../../lib/paths";
+import { PARTNERS } from "../../data/partners";
+export function getStaticPaths() {
+  return (["en", "ar"] as const).map((lang) => ({ params: { lang }, props: { lang } }));
+}
+const { lang } = Astro.props as { lang: "en" | "ar" };
+const p = PARTNERS[lang];
+const alternates = [
+  { hreflang: "en", href: `/en/partners/` },
+  { hreflang: "ar", href: `/ar/partners/` },
+  { hreflang: "x-default", href: `/en/partners/` },
+];
+const country = COUNTRIES.find((x) => langsFor(x)[0] === lang) ?? COUNTRIES.find((x) => langsFor(x).includes(lang)) ?? COUNTRIES.find((x) => x.code === "US")!;
+---
+<Base lang={lang} country={country} slug="" path={`/${lang}/partners/`} alternates={alternates} title={`${p.title} – ${SITE_NAME}`} description={p.intro}>
+  <main class="m" id="page">
+    <section class="card prose">
+      <h1>{p.title}</h1>
+      <p>{p.intro}</p>
+      <h2>{p.whoH}</h2>
+      <ul>
+        {p.who.map((w) => (
+          <li><strong>{w.h}</strong> — {w.p}</li>
+        ))}
+      </ul>
+      <h2>{p.getH}</h2>
+      <h3>{p.widgetH}</h3>
+      <p>{p.widgetP}</p>
+      <p><a href={`/${lang}/widget/`}>{p.widgetLink}</a></p>
+      <h3>{p.apiH}</h3>
+      <p>{p.apiP}</p>
+      <p><a href={`/${lang}/developers/`}>{p.apiLink}</a></p>
+      <h3>{p.tablesH}</h3>
+      <p>{p.tablesP}</p>
+      <h2>{p.joinH}</h2>
+      <p>{p.joinP}</p>
+      <p><a href="mailto:support@radarprice.org">support@radarprice.org</a> · <a href={`/${lang}/contact/`}>{p.contactLink}</a></p>
+      <h2>{p.badgeH}</h2>
+      <p>{p.badgeP}</p>
+      <p><a href="https://radarprice.org" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid #c9ced6;border-radius:999px;text-decoration:none;font-family:sans-serif;font-size:14px;color:#0b1f3a"><img src="/logo.png" alt={lang === "ar" ? "الأسعار من رادار الأسعار" : "Prices by Radar Price"} width="24" height="24" style="border:0" /> {lang === "ar" ? "الأسعار من رادار الأسعار" : "Prices by Radar Price"}</a></p>
+      <textarea readonly dir="ltr" rows="4" style="width:100%">{p.badgeCode}</textarea>
+      <p>{p.badgeNote}</p>
+    </section>
+  </main>
+</Base>
