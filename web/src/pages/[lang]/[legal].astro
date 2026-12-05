@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import "../../i18n/load";
-import { LANG_CODES } from "../../data/languages";
+import { LANG_CODES, ALL_LANGS } from "../../data/languages";
 import { COUNTRIES, langsFor } from "../../data/countries";
 import { legalOf, t } from "../../i18n/ui";
 import { DELETION } from "../../data/deletion";
@@ -11,7 +11,7 @@ export function getStaticPaths() {
   return LANG_CODES.flatMap((lang) => PAGES.map((legal) => ({ params: { lang, legal }, props: { lang, legal } })));
 }
 const { lang, legal } = Astro.props;
-const alternates = [...LANG_CODES.map((l) => ({ hreflang: l, href: `/${l}/${legal}/` })), { hreflang: "x-default", href: `/en/${legal}/` }];
+const alternates = [...ALL_LANGS.map((l) => ({ hreflang: l.code, href: `/${l.code}/${legal}/` })), { hreflang: "x-default", href: `/en/${legal}/` }];
 const country = COUNTRIES.find((c) => langsFor(c)[0] === lang) ?? COUNTRIES.find((c) => langsFor(c).includes(lang)) ?? COUNTRIES.find((c) => c.code === "US")!;
 const title = t(lang, legal);
 const paras = legalOf(lang, legal, SITE_NAME);

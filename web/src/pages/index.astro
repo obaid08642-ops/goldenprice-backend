@@ -1,8 +1,12 @@
 ---
 // Root: pick a language + country from the saved choice, the visitor's country (Cloudflare) or the browser language; fall back to English/US.
 import { COUNTRIES, langsFor } from "../data/countries";
+import { LANG_CODES } from "../data/languages";
 import { SITE_NAME } from "../lib/paths";
-const map = COUNTRIES.map((c) => ({ code: c.code, langs: langsFor(c) }));
+// Only languages this build actually ships (a no-op filter on the main build,
+// where every country language is in LANG_CODES; on the world build it keeps
+// the root redirect from sending visitors to main-only language paths).
+const map = COUNTRIES.map((c) => ({ code: c.code, langs: langsFor(c).filter((l) => LANG_CODES.includes(l)) }));
 ---
 <!doctype html>
 <html lang="en">
