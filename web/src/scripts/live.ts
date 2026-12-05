@@ -135,20 +135,23 @@ if (page) {
   }
   renderWlStrip();
 
-  // Share button (asset pages): share the live price-card image URL — the
-  // same PNG the page's og:image points at. Native share sheet where
-  // available, clipboard copy with a brief ✓ confirmation otherwise.
+  // Share button (asset pages): share the PAGE URL — the page's og:image
+  // is the live price card, so recipients get the card as the preview AND
+  // a page they can actually browse. (This used to share the raw PNG URL:
+  // recipients landed on a bare image with no way into the site.) Native
+  // share sheet where available, clipboard copy with a brief ✓
+  // confirmation otherwise.
   const shareBtn = $("share-btn") as HTMLButtonElement | null;
   if (shareBtn && boot.view === "asset") {
     shareBtn.addEventListener("click", async () => {
-      const card = shareBtn.dataset.card || location.href;
+      const pageUrl = location.href;
       const title = shareBtn.dataset.title || document.title;
       if (navigator.share) {
-        try { await navigator.share({ title, text: title, url: card }); } catch { /* user dismissed */ }
+        try { await navigator.share({ title, text: title, url: pageUrl }); } catch { /* user dismissed */ }
         return;
       }
       try {
-        await navigator.clipboard.writeText(card);
+        await navigator.clipboard.writeText(pageUrl);
         const span = shareBtn.querySelector("span");
         if (span) { const old = span.textContent; span.textContent = "✓"; setTimeout(() => { span.textContent = old; }, 1600); }
       } catch { /* clipboard unavailable */ }
