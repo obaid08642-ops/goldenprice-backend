@@ -1,8 +1,8 @@
 /* Design system: calm light/dark surfaces, one brand accent, big readable numbers. Tokens first, components after. */
 /* Design system B (owner pick, 2026-11-30): navy + gold on warm ivory; dark = deep navy with gold. Tokens first, components after. */
-:root{--bg:#faf8f2;--card:#fff;--fg:#1c1a14;--mut:#565040;--glob:#1f5fa8;--sky:#0284c7;--onsky:#ffffff;--line:#e9e2d2;--grid:#8f8261;--acc:#7d621b;--chartln:#664d0b;--accbg:#f5ecd2;--onacc:#ffffff;--ink:#141d33;--onink:#f3e9cf;--hd:#141d33;--onhd:#f3e9cf;--hdmut:#c4b696;--hdon:#2a3350;--hdonfg:#e9c766;--hdsel:#232c47;--hdline:#232c47;--up:#0b7d51;--dn:#c02735;--c1:#c9a227;--c1b:#f7ecd0;--c2:#2a3350;--c2b:#e3e7f2;--c3:#b0793f;--c3b:#f3e4d3;--c4:#5b7290;--c4b:#e2e9f0;--c5:#5f7d5a;--c5b:#e6eee1;--sh:0 6px 24px rgba(20,29,51,.08);--r:22px;--lime:#6f8f06;--onlime:#131a02;--glass:rgba(255,255,255,.82);--glassline:rgba(20,29,51,.1);--glasssh:0 18px 50px rgba(20,29,51,.2)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lime:#d0f010;--onlime:#131a02;--bg:#0c1120;--card:#151c30;--fg:#f0ead8;--mut:#c2bba6;--glob:#8ec7ee;--sky:#38bdf8;--onsky:#082f49;--line:#26304a;--grid:#6f83ab;--acc:#e9c766;--chartln:#e9c766;--accbg:#2a3350;--onacc:#141d33;--ink:#e9c766;--onink:#141d33;--hd:#080d1a;--onhd:#f3e9cf;--hdmut:#a89c80;--hdon:#232c47;--hdonfg:#e9c766;--hdsel:#1a2338;--hdline:#232c47;--up:#34c98a;--dn:#ff7a85;--c1:#e9c766;--c1b:#38301a;--c2:#93a5cc;--c2b:#232c47;--c3:#dfa668;--c3b:#3a2c1c;--c4:#9db8d6;--c4b:#243144;--c5:#a8c69a;--c5b:#26331f;--sh:none;--glass:rgba(19,25,44,.82);--glassline:rgba(243,233,207,.14);--glasssh:0 18px 50px rgba(0,0,0,.55);color-scheme:dark}}
-:root[data-theme="dark"]{--lime:#d0f010;--onlime:#131a02;--bg:#0c1120;--card:#151c30;--fg:#f0ead8;--mut:#c2bba6;--glob:#8ec7ee;--sky:#38bdf8;--onsky:#082f49;--line:#26304a;--grid:#6f83ab;--acc:#e9c766;--chartln:#e9c766;--accbg:#2a3350;--onacc:#141d33;--ink:#e9c766;--onink:#141d33;--hd:#080d1a;--onhd:#f3e9cf;--hdmut:#a89c80;--hdon:#232c47;--hdonfg:#e9c766;--hdsel:#1a2338;--hdline:#232c47;--up:#34c98a;--dn:#ff7a85;--c1:#e9c766;--c1b:#38301a;--c2:#93a5cc;--c2b:#232c47;--c3:#dfa668;--c3b:#3a2c1c;--c4:#9db8d6;--c4b:#243144;--c5:#a8c69a;--c5b:#26331f;--sh:none;--glass:rgba(19,25,44,.82);--glassline:rgba(243,233,207,.14);--glasssh:0 18px 50px rgba(0,0,0,.55);color-scheme:dark}
+:root{--bg:#faf8f2;--card:#fff;--fg:#1c1a14;--mut:#565040;--glob:#1f5fa8;--sky:#0284c7;--onsky:#ffffff;--line:#e9e2d2;--grid:#8f8261;--acc:#7d621b;--chartln:#664d0b;--accbg:#f5ecd2;--thbg:linear-gradient(180deg,#fbf3d9,#f5e5b8);--thfg:#141d33;--onacc:#ffffff;--ink:#141d33;--onink:#f3e9cf;--hd:#141d33;--onhd:#f3e9cf;--hdmut:#c4b696;--hdon:#2a3350;--hdonfg:#e9c766;--hdsel:#232c47;--hdline:#232c47;--up:#0b7d51;--dn:#c02735;--c1:#c9a227;--c1b:#f7ecd0;--c2:#2a3350;--c2b:#e3e7f2;--c3:#b0793f;--c3b:#f3e4d3;--c4:#5b7290;--c4b:#e2e9f0;--c5:#5f7d5a;--c5b:#e6eee1;--sh:0 6px 24px rgba(20,29,51,.08);--r:22px;--lime:#6f8f06;--onlime:#131a02;--glass:rgba(255,255,255,.82);--glassline:rgba(20,29,51,.1);--glasssh:0 18px 50px rgba(20,29,51,.2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lime:#d0f010;--onlime:#131a02;--bg:#0c1120;--card:#151c30;--fg:#f0ead8;--mut:#c2bba6;--glob:#8ec7ee;--sky:#38bdf8;--onsky:#082f49;--line:#26304a;--grid:#6f83ab;--acc:#e9c766;--chartln:#e9c766;--accbg:#2a3350;--thbg:linear-gradient(180deg,#3b3117,#2c2511);--thfg:#f3e9cf;--onacc:#141d33;--ink:#e9c766;--onink:#141d33;--hd:#080d1a;--onhd:#f3e9cf;--hdmut:#a89c80;--hdon:#232c47;--hdonfg:#e9c766;--hdsel:#1a2338;--hdline:#232c47;--up:#34c98a;--dn:#ff7a85;--c1:#e9c766;--c1b:#38301a;--c2:#93a5cc;--c2b:#232c47;--c3:#dfa668;--c3b:#3a2c1c;--c4:#9db8d6;--c4b:#243144;--c5:#a8c69a;--c5b:#26331f;--sh:none;--glass:rgba(19,25,44,.82);--glassline:rgba(243,233,207,.14);--glasssh:0 18px 50px rgba(0,0,0,.55);color-scheme:dark}}
+:root[data-theme="dark"]{--lime:#d0f010;--onlime:#131a02;--bg:#0c1120;--card:#151c30;--fg:#f0ead8;--mut:#c2bba6;--glob:#8ec7ee;--sky:#38bdf8;--onsky:#082f49;--line:#26304a;--grid:#6f83ab;--acc:#e9c766;--chartln:#e9c766;--accbg:#2a3350;--thbg:linear-gradient(180deg,#3b3117,#2c2511);--thfg:#f3e9cf;--onacc:#141d33;--ink:#e9c766;--onink:#141d33;--hd:#080d1a;--onhd:#f3e9cf;--hdmut:#a89c80;--hdon:#232c47;--hdonfg:#e9c766;--hdsel:#1a2338;--hdline:#232c47;--up:#34c98a;--dn:#ff7a85;--c1:#e9c766;--c1b:#38301a;--c2:#93a5cc;--c2b:#232c47;--c3:#dfa668;--c3b:#3a2c1c;--c4:#9db8d6;--c4b:#243144;--c5:#a8c69a;--c5b:#26331f;--sh:none;--glass:rgba(19,25,44,.82);--glassline:rgba(243,233,207,.14);--glasssh:0 18px 50px rgba(0,0,0,.55);color-scheme:dark}
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%}
 body{font:16px/1.6 "Inter Tight","Readex Pro",system-ui,sans-serif;background:var(--bg);color:var(--fg)}
@@ -147,16 +147,21 @@ a{color:inherit;text-decoration:none}
 /* the per-karat history table keeps readable columns on a phone and
    scrolls sideways inside .tbl instead of crushing or vanishing */
 #khist table{min-width:470px}
+/* dense multi-column tables (API plans, forecast) keep readable columns
+   and scroll sideways inside .tbl instead of crushing on narrow screens */
+table.twide{min-width:640px}
 table{width:100%;border-collapse:collapse}
 th{font-size:12px;color:var(--mut);font-weight:600;padding:8px 6px;text-align:start;border-bottom:1px solid var(--line);white-space:nowrap}
-/* Premium tables (gold ladder + shop table): navy header band with cream
-   text and a gold rule, in the site's header tokens — readable in both
-   themes and unambiguous against the muted default table headers. */
-table.ptbl thead th{background:var(--hd);color:var(--onhd);font-size:12.5px;font-weight:600;padding:10px 8px;border-bottom:3px solid var(--acc)}
+/* Header band on EVERY table (owner rule): navy band with cream text and
+   a gold rule, in the site's header tokens — the header row is visually
+   distinct from body rows on all tables, not only the premium ones that
+   used to be the sole carriers of it (the ptbl class is now redundant). */
+table thead th{background:var(--thbg);color:var(--thfg);font-size:12.5px;font-weight:600;padding:10px 6px;border-bottom:3px solid var(--acc)}
 td{padding:11px 6px;border-bottom:1px solid var(--line);font-size:14px;font-weight:500}
 tr:last-child td{border:0}
 tbody tr:hover td{background:color-mix(in srgb,var(--lime) 7%,transparent)}
-td.n,th:not(:first-child){text-align:end}
+tr.adrow td{padding:6px}
+th.n,td.n{text-align:end}
 .as{display:flex;align-items:center;gap:10px}.as i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font:normal 700 11px "Inter Tight";background:var(--accbg);color:var(--acc);flex:none}
 .sp{width:92px;height:28px;display:inline-block;vertical-align:middle}
 .ad{border:1px dashed var(--line);border-radius:16px;color:var(--mut);font-size:11px;letter-spacing:.1em;display:grid;place-items:center;min-height:90px;text-transform:uppercase}
