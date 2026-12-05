@@ -3,8 +3,8 @@ import Base from "../layouts/Base.astro";
 import AdSlot from "./AdSlot.astro";
 import "../i18n/load";
 import { ASSETS, CORE, KINDS, hasFx, type Asset } from "../data/assets";
-import { COUNTRIES, langsFor, type Country } from "../data/countries";
-import { LANG_CODES, type Lang } from "../data/languages";
+import { COUNTRIES, langsFor, allLangsFor, type Country } from "../data/countries";
+import { ALL_LANGS, type Lang } from "../data/languages";
 import { retailFor } from "../data/retail";
 import { keywordsFor } from "../data/keywords";
 import { kwOf, t } from "../i18n/ui";
@@ -57,8 +57,11 @@ if (!tail && !description.includes(cn)) description += ` — ${cn}.`;
 const allSlugs = ASSETS.filter((x) => hasPrice(data, x)).map((x) => x.slug);
 const pricedCoreSlugs = CORE.filter((x) => data.items[x.sym]?.price != null).map((x) => x.slug);
 const primary = tail ? true : isPrimary(lang, country);
-// hreflang: this page in the other indexable languages of the same country, plus x-default
-const alternates = tail ? LANG_CODES.map((l) => ({ hreflang: l, href: `/${l}/p/${asset!.slug}/` })) : langsFor(country).map((l) => ({ hreflang: `${l}-${country.code}`, href: url(l, country.code, slug) }));
+// hreflang: this page in the other indexable languages of the same country, plus x-default.
+// The combined (both-hosts) catalogue is used, and Base.astro addresses each
+// alternate at its language's canonical host, so the two subdomains present
+// one multilingual site to search engines.
+const alternates = tail ? ALL_LANGS.map((l) => ({ hreflang: l.code, href: `/${l.code}/p/${asset!.slug}/` })) : allLangsFor(country).map((l) => ({ hreflang: `${l}-${country.code}`, href: url(l, country.code, slug) }));
 alternates.push({ hreflang: "x-default", href: tail ? `/en/p/${asset!.slug}/` : url("en", country.code, slug) });
 const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
 let faq: [string, string][] = [];

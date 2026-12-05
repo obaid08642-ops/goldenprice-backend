@@ -1,4 +1,4 @@
-import type { Lang } from "./languages";
+import { IS_WORLD, WORLD_FULL_LANGS, type Lang } from "./languages";
 // Wave 1: 69 markets chosen by population and search interest for prices. `langs` = the country's own languages; English is always added.
 // Local retail data (VAT, making charges, bar premiums, buyback) is NOT hard-coded here: it lives in ./retail/<CC>.json once researched and sourced.
 export interface Country { code: string; cur: string; langs: Lang[]; tola?: boolean; lite?: boolean }
@@ -224,7 +224,28 @@ export const COUNTRIES: Country[] = [
   { code: "VG", cur: "USD", langs: [], lite: true },
   { code: "FO", cur: "DKK", langs: ["da"], lite: true },
 ];
+// World build only (world.radarprice.org): publish each reserve language on its
+// home country, and every WORLD_FULL_LANGS language (Georgian) on EVERY
+// country — the full country set, like English. These codes are not in the main
+// build's LANG_CODES, so the main build's combos() never sees them and its
+// output is unchanged (the main host's /ka/* URLs 301 to the world host).
+const WORLD_HOME_LANGS: Record<string, Lang[]> = {
+  HT: ["ht"], RW: ["rw"], MG: ["mg"], SO: ["so"], LA: ["lo"], AL: ["sq"],
+  TM: ["tk"], KG: ["ky"], TJ: ["tg"], MN: ["mn"], GN: ["gn"], KZ: ["kk"],
+  ET: ["ti", "om"], NG: ["ha", "ig", "yo"], PE: ["qu"], PK: ["sd"], ID: ["jv"],
+  IN: ["as", "gu", "kn", "mr", "or", "pa", "te"],
+  ES: ["ca"], SI: ["sl"], LT: ["lt"], LV: ["lv"], EE: ["et"],
+  IQ: ["ku", "ckb"], TR: ["ku"], ZA: ["zu", "xh"], MW: ["ny"], ZW: ["sn"],
+};
+if (IS_WORLD) for (const c of COUNTRIES) { const extra = [...(WORLD_HOME_LANGS[c.code] ?? []), ...WORLD_FULL_LANGS]; c.langs = Array.from(new Set([...c.langs, ...extra])); }
 export const countryByCode = (c: string) => COUNTRIES.find((x) => x.code === c.toUpperCase());
 export const langsFor = (c: Country): Lang[] => Array.from(new Set<Lang>([...c.langs, "en"]));
+/** The country's languages across BOTH build sets (its base langs + the world
+ * home-language overlay + the world full-set languages + English), whichever
+ * build is running. Route building
+ * keeps using langsFor() gated by LANG_CODES; the language switcher and the
+ * hreflang builders use this combined view so the two hosts present one
+ * catalogue (each language is then addressed at its canonical host). */
+export const allLangsFor = (c: Country): Lang[] => Array.from(new Set<Lang>([...c.langs, ...(WORLD_HOME_LANGS[c.code] ?? []), ...WORLD_FULL_LANGS, "en"]));
 // Currencies shown in the rates table and converter.
 export const TOP_CURRENCIES = ["USD","EUR","GBP","CHF","JPY","CNY","HKD","SGD","AUD","CAD","NZD","SAR","AED","KWD","QAR","BHD","OMR","JOD","EGP","TRY","INR","PKR","BDT","IDR","MYR","THB","VND","PHP","KRW","RUB","UAH","PLN","CZK","SEK","HUF","RON","BRL","MXN","ARS","COP","CLP","PEN","ZAR","NGN","KES","MAD","DZD","TND"];

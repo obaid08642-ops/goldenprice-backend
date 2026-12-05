@@ -1,9 +1,19 @@
 // Wiring consistency checks the other checkers miss:
-//  1. languages.ts codes == i18n/lang/*.json files (both directions)
-//  2. every registered language is wired into at least one country (and vice versa)
+//  1. languages.ts codes == dict files (both directions, per build set:
+//     MAIN_LANGS ↔ i18n/lang/*.json, WORLD_LANGS ↔ i18n/lang-world/*.json)
+//  2. every registered language is wired into at least one country (base
+//     country langs, the WORLD_HOME_LANGS overlay, or WORLD_FULL_LANGS)
 //  3. every keywords/*.json is valid JSON and its (lang, country) is a real matrix combo;
 //     every matrix combo has a keyword file
 //  4. every i18n key used in templates (t(lang, "…") / kwOf(lang, "…")) exists in en.json
+//
+// Two-set model: the registry in languages.ts is the union of the main set
+// (radarprice.org) and the world set (world.radarprice.org). This checker
+// validates the union against BOTH dictionary directories by parsing the
+// registry source, so it is correct on the world branch whatever BUILD_SET
+// the caller runs with (CI runs it unset). Check 3 stays scoped to the base
+// country languages on purpose: the harvested keyword layer is a main-set
+// artefact and world combos consume none of it.
 import fs from "node:fs";
 import path from "node:path";
 
@@ -17,17 +27,36 @@ const countriesSrc = read("src/data/countries.ts");
 const countries = [...countriesSrc.matchAll(/\{ code: "([A-Z]{2})",[^}]*?langs: \[([^\]]*)\]/g)]
   .map((m) => ({ code: m[1], langs: [...m[2].matchAll(/"([a-z-]+)"/g)].map((x) => x[1]) }));
 if (countries.length < 200) fail(`countries.ts parse found only ${countries.length} countries`);
-const langCodes = [...read("src/data/languages.ts").matchAll(/\{ code: "([a-z-]+)"/g)].map((m) => m[1]);
+const langSrc = read("src/data/languages.ts");
+const mainPart = langSrc.split("const WORLD_LANGS")[0];
+const worldPart = langSrc.split("const WORLD_LANGS")[1] ?? "";
+const codesOf = (s) => [...s.matchAll(/\{ code: "([a-z-]+)"/g)].map((m) => m[1]);
+const mainCodes = codesOf(mainPart);
+const worldCodes = codesOf(worldPart);
+const worldOnlyCodes = worldCodes.filter((c) => !mainCodes.includes(c));
+const langCodes = [...new Set([...mainCodes, ...worldCodes])];
+if (mainCodes.length < 40 || worldOnlyCodes.length < 30) fail(`languages.ts parse looks wrong (main ${mainCodes.length}, world-only ${worldOnlyCodes.length})`);
+const fullLangs = [...(langSrc.match(/WORLD_FULL_LANGS[^=]*=\s*\[([^\]]*)\]/)?.[1].matchAll(/"([a-z-]+)"/g) ?? [])].map((x) => x[1]);
+const homeBlock = countriesSrc.match(/WORLD_HOME_LANGS[^=]*=\s*\{([\s\S]*?)\n\};/)?.[1] ?? "";
+const homeLangs = [...homeBlock.matchAll(/"([a-z-]+)"/g)].map((x) => x[1]);
 
-// --- 1. dict files == registered languages ---
-const dictFiles = fs.readdirSync(path.join(root, "src/i18n/lang")).filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5));
-for (const c of langCodes) if (!dictFiles.includes(c)) fail(`language ${c} registered in languages.ts but src/i18n/lang/${c}.json is missing`);
-for (const f of dictFiles) if (!langCodes.includes(f)) fail(`dictionary ${f}.json exists but ${f} is not registered in languages.ts`);
+// --- 1. dict files == registered languages, per set directory ---
+const dictFilesIn = (dir) => { try { return fs.readdirSync(path.join(root, dir)).filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5)); } catch { return []; } };
+const dictFiles = dictFilesIn("src/i18n/lang");
+const worldDictFiles = dictFilesIn("src/i18n/lang-world");
+for (const c of mainCodes) if (!dictFiles.includes(c)) fail(`language ${c} registered in MAIN_LANGS but src/i18n/lang/${c}.json is missing`);
+for (const f of dictFiles) if (!mainCodes.includes(f)) fail(`dictionary ${f}.json exists in src/i18n/lang but ${f} is not registered in MAIN_LANGS`);
+for (const c of worldOnlyCodes) if (!worldDictFiles.includes(c)) fail(`language ${c} registered in WORLD_LANGS but src/i18n/lang-world/${c}.json is missing`);
+for (const f of worldDictFiles) if (!worldCodes.includes(f)) fail(`dictionary ${f}.json exists in src/i18n/lang-world but ${f} is not registered in WORLD_LANGS`);
+for (const f of worldDictFiles) { try { JSON.parse(fs.readFileSync(path.join(root, "src/i18n/lang-world", f + ".json"), "utf8")); } catch (e) { fail(`lang-world/${f}.json is not valid JSON: ${e.message}`); } }
 
 // --- 2. wiring both directions ---
-const wired = new Set(countries.flatMap((c) => c.langs));
-for (const c of langCodes) if (c !== "en" && !wired.has(c)) fail(`language ${c} is registered but no country lists it in langs`);
-for (const l of wired) if (!langCodes.includes(l)) fail(`a country lists language ${l} which is not registered in languages.ts`);
+// A language is wired when a country lists it in its base langs, the world
+// home-language overlay publishes it on its home country, or it belongs to
+// the world full set (published for every country on the world build).
+const wired = new Set([...countries.flatMap((c) => c.langs), ...homeLangs, ...fullLangs]);
+for (const c of langCodes) if (c !== "en" && !wired.has(c)) fail(`language ${c} is registered but no country lists it in langs, the world overlay, or the world full set`);
+for (const l of wired) if (!langCodes.includes(l)) fail(`a country (or the world overlay/full set) lists language ${l} which is not registered in languages.ts`);
 
 // --- 3. keyword files ---
 const combos = new Set();
