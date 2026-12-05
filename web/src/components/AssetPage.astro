@@ -100,8 +100,11 @@ const homeCatsRest = isHome ? renderHomeCats(c, KINDS.filter((k) => !METAL_KINDS
 // Share card (og:image): the backend renders a live 1200x630 PNG per
 // country+asset at /api/card/<cc>/<slug>.png — the same URL the Share
 // button hands to navigator.share / the clipboard.
-const apiBase = import.meta.env.PUBLIC_API_URL || "https://goldenprice-backend.onrender.com";
-const cardUrl = view === "asset" ? `${apiBase}/api/card/${country.code.toLowerCase()}/${asset!.slug}.png` : undefined;
+// The card URL is ALWAYS on the site's own domain: the Pages Function at
+// radarprice.org/api/card/* proxies the backend renderer (PR #329). Building
+// it from the API base leaked goldenprice-backend.onrender.com into og:image
+// and every share (owner report 2026-12-05) — do not parameterise this.
+const cardUrl = view === "asset" ? `https://radarprice.org/api/card/${country.code.toLowerCase()}/${asset!.slug}.png` : undefined;
 const briefHtml = isHome ? renderBrief(c) : "";
 // Spot weights table (precious only; renderWeights returns "" for every
 // other kind and when the snapshot has no price for the asset).
