@@ -107,6 +107,11 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
       document.head.appendChild(s);
     }
   </script>
+  {/* App-shell gate: mark the document when running inside the Capacitor app
+      (same window.Capacitor detection as the GA/AdSense gates above) so the
+      loading-splash overlay below can display. Web visitors never get the
+      class and never see the overlay. */}
+  <script is:inline>if (window.Capacitor) document.documentElement.classList.add("rp-app");</script>
   {/* Search-engine verification — the owner's real codes (sent 2026-11-29). Google is also verified via the Cloudflare DNS TXT record carrying the same token. Baidu/Naver metas are added only if the owner registers there. */}
   <meta name="google-site-verification" content="DX9CzusdB3z5W-ZqIhYq6GMlzpkJQQD668kngYyVcz0" />
   <meta name="msvalidate.01" content="AE7F547D2F1B5ADD74B09F3E0B22CEC5" />
@@ -117,11 +122,6 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
   {notoFont && <link rel="preconnect" href="https://fonts.googleapis.com" />}{notoFont && <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />}
   <link rel="stylesheet" href="/fonts/fonts.css" />{notoFont && <link rel="stylesheet" href={notoFont} />}
   <script is:inline>try{var s=localStorage.getItem("theme");if(s==="dark"||s==="light")document.documentElement.setAttribute("data-theme",s)}catch(e){}</script>
-  {/* App-shell gate: mark the document when running inside the Capacitor app
-      (same window.Capacitor detection as the GA/AdSense gates above) so the
-      loading-splash overlay below can display. Web visitors never get the
-      class and never see the overlay. */}
-  <script is:inline>if (window.Capacitor) document.documentElement.classList.add("rp-app");</script>
   {slug === "" && !tail && <script type="application/ld+json" set:html={JSON.stringify([{ "@context": "https://schema.org", "@type": "Organization", name: brandName(lang), url: site + "/", logo: site + "/logo.png", sameAs: [SOCIAL_LINKS.telegram, SOCIAL_LINKS.whatsapp, "https://www.wikidata.org/wiki/Q142381375"] }, { "@context": "https://schema.org", "@type": "WebSite", name: brandName(lang), url: site + "/" }])} />}
   {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
 </head>
