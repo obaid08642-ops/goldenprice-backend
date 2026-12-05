@@ -43,8 +43,8 @@ const jsonld = [
       {gold?.perf?.ytd != null && <div class="k">{t(lang, "fc_ytd")}: <b class={gold.perf.ytd >= 0 ? "up" : "dn"}>{pct(lang, gold.perf.ytd)}</b></div>}
     </section>
 
-    <section class="card"><h2>{t(lang, "fc_table")}</h2><div class="tbl"><table>
-      <thead><tr><th>{t(lang, "fc_bank")}</th><th>{t(lang, "fc_target")}</th><th>{t(lang, "fc_horizon")}</th><th>{t(lang, "fc_published")}</th><th>{t(lang, "fc_implied")}</th><th>{t(lang, "fc_source")}</th></tr></thead>
+    <section class="card"><h2>{t(lang, "fc_table")}</h2><div class="tbl"><table class="twide">
+      <thead><tr><th>{t(lang, "fc_bank")}</th><th class="n">{t(lang, "fc_target")}</th><th>{t(lang, "fc_horizon")}</th><th class="n">{t(lang, "fc_published")}</th><th class="n">{t(lang, "fc_implied")}</th><th>{t(lang, "fc_source")}</th></tr></thead>
       <tbody>{entries.map((e) => { const im = implied(e.targetUSD); return (
         <tr><td><b>{e.bank}</b></td><td class="n">{usd(e.targetUSD)}</td><td>{t(lang, "fc_h_" + e.horizonKey)}</td><td class="n">{e.published}</td>
         <td class={"n " + (im != null && im >= 0 ? "up" : "dn")}>{im != null ? pct(lang, Math.round(im * 10) / 10) : "—"}</td>

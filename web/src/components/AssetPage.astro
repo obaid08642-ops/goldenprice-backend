@@ -305,11 +305,11 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
     {view === "asset" && <AdSlot name="afterData" />}
 
     {view === "asset" && !isHome && (
-      <section class="card" id="hist" hidden><h2>{t(lang, "hist_title")}</h2><div class="tbl"><table><thead><tr><th>{t(lang, "hist_date")}</th><th>{t(lang, "hist_close")}</th><th>{t(lang, "hist_change")}</th></tr></thead><tbody id="hist-body"></tbody></table></div><button class="btn ghost hist-more" id="hist-more" type="button" hidden aria-expanded="false" data-more={t(lang, "cat_more")} data-less={t(lang, "cat_less")}>{t(lang, "cat_more")}</button></section>
+      <section class="card" id="hist" hidden><h2>{t(lang, "hist_title")}</h2><div class="tbl"><table><thead><tr><th>{t(lang, "hist_date")}</th><th class="n">{t(lang, "hist_close")}</th><th class="n">{t(lang, "hist_change")}</th></tr></thead><tbody id="hist-body"></tbody></table></div><AdSlot name="afterTable" /><button class="btn ghost hist-more" id="hist-more" type="button" hidden aria-expanded="false" data-more={t(lang, "cat_more")} data-less={t(lang, "cat_less")}>{t(lang, "cat_more")}</button></section>
     )}
 
     {view === "asset" && a.slug === "gold" && (
-      <section class="card" id="khist" hidden><h2>{t(lang, "hist_title")} · {t(lang, "karat")}</h2><div class="tbl"><table><thead><tr><th>{t(lang, "hist_date")}</th><th>24K</th><th>22K</th><th>21K</th><th>18K</th></tr></thead><tbody id="khist-body"></tbody></table></div></section>
+      <section class="card" id="khist" hidden><h2>{t(lang, "hist_title")} · {t(lang, "karat")}</h2><div class="tbl"><table><thead><tr><th>{t(lang, "hist_date")}</th><th class="n">24K</th><th class="n">22K</th><th class="n">21K</th><th class="n">18K</th></tr></thead><tbody id="khist-body"></tbody></table></div></section>
     )}
 
     {view === "asset" && (

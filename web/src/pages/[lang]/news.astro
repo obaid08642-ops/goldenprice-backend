@@ -33,8 +33,8 @@ const jsonld = [
     <section class="card"><h2>{t(lang, "nw_brief_h")}</h2><p class="k">{t(lang, "nw_brief_sub")}</p>
       <div class="tbl"><table><tbody>
         {rows.map(({ sym, item, asset }) => (
-          <tr><td>{assetName(lang, asset!)}</td><td class="num">${fmt(lang, item!.price, 2)}</td>
-          <td class={item!.changePct != null && item!.changePct < 0 ? "dn" : "up"}>{item!.changePct != null ? pct(lang, item!.changePct) : "—"}</td></tr>
+          <tr><td>{assetName(lang, asset!)}</td><td class="n">${fmt(lang, item!.price, 2)}</td>
+          <td class={"n " + (item!.changePct != null && item!.changePct < 0 ? "dn" : "up")}>{item!.changePct != null ? pct(lang, item!.changePct) : "—"}</td></tr>
         ))}
       </tbody></table></div>
       {data.updated && <p class="k">{t(lang, "nw_updated", { t: data.updated })}</p>}
@@ -42,7 +42,7 @@ const jsonld = [
 
     <section class="card"><h2>{t(lang, "nw_targets_h")}</h2><p class="k">{t(lang, "nw_targets_sub")}</p>
       <div class="tbl"><table><tbody>
-        {entries.map((e) => (<tr><td>{e.bank}</td><td class="num">{usd(e.targetUSD)}</td><td class="k">{e.published}</td></tr>))}
+        {entries.map((e) => (<tr><td>{e.bank}</td><td class="n">{usd(e.targetUSD)}</td><td class="n k">{e.published}</td></tr>))}
       </tbody></table></div>
       <p><a href={`/${lang}/forecast/gold/`}>{t(lang, "nw_targets_link")} →</a></p>
     </section>

@@ -17,6 +17,23 @@ export const AD_SLOTS = {
   listing: "",
   // Every page type: bottom of the content, after the FAQ.
   bottom: "",
+  // Long tables (weights, shop, price history): one full-width ad row inside
+  // the table, after the 8th-9th data row. Owner creates a unit named
+  // "In Table" and pastes its id here.
+  inTable: "",
+  // The same long tables: a slot directly under the table. Owner creates a
+  // unit named "After Table" and pastes its id here.
+  afterTable: "",
 } as const;
 
 export type AdSlotName = keyof typeof AD_SLOTS;
+
+/** The exact markup AdSlot.astro renders, for string-built tables and rows
+    (lib/render.ts, scripts/live.ts) that cannot mount the Astro component.
+    Returns "" while the unit id is unconfigured — no placeholder, ever. */
+export const adSlotHtml = (name: AdSlotName): string => {
+  const slot = AD_SLOTS[name];
+  return slot
+    ? `<div class="adslot" role="complementary" aria-label="Advertisement"><ins class="adsbygoogle" style="display:block" data-ad-client="${ADSENSE_CLIENT}" data-ad-slot="${slot}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>`
+    : "";
+};

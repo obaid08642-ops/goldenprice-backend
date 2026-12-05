@@ -30,7 +30,7 @@ const jsonld = [{ "@context": "https://schema.org", "@type": "FAQPage", mainEnti
 <Base lang={lang} country={country} slug="coins" title={title} description={description} alternates={alternates} jsonld={jsonld}>
   <main class="m">
     <section class="card prose"><h1>{t(lang, "coins_title", { country: name })}</h1><p>{description}</p></section>
-    <section class="card"><div class="tbl"><table><thead><tr><th></th><th>{t(lang, "coin_weight")}</th><th>{t(lang, "coin_fine")}</th><th>{t(lang, "coin_pure")}</th><th>{t(lang, "coin_value")}</th></tr></thead><tbody>
+    <section class="card"><div class="tbl"><table><thead><tr><th></th><th class="n">{t(lang, "coin_weight")}</th><th class="n">{t(lang, "coin_fine")}</th><th class="n">{t(lang, "coin_pure")}</th><th class="n">{t(lang, "coin_value")}</th></tr></thead><tbody>
       {coins.map((c) => <tr><td>{c.name}</td><td class="n">{nf(c.grams)} g</td><td class="n">{nf(c.fine * 1000, 1)}‰</td><td class="n">{nf(c.grams * c.fine)} g</td><td class="n"><b>{money(c.grams * c.fine * gramVal)}</b></td></tr>)}
     </tbody></table></div><div class="k small">{t(lang, "coins_note")}</div></section>
     <section class="card faq"><h2>{t(lang, "faq_title")}</h2>

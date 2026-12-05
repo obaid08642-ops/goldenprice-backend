@@ -4,6 +4,7 @@ import { ASSETS, perUnit, TROY_OZ_G } from "../data/assets";
 import { COUNTRIES } from "../data/countries";
 import { registerDict } from "../i18n/ui";
 import { fmt, pct } from "../lib/format";
+import { adSlotHtml } from "../lib/ads";
 import { renderBarLadder, renderBars, renderCurrencies, renderHero, renderHomeCatRest, renderMarkets, renderMarketsAll, renderRates, renderShopTable, renderSide, renderStats, renderTicker, renderUsed, renderWatchlist, renderWeights, local, type Ctx, renderBrief } from "../lib/render";
 import { assetHref } from "../lib/paths";
 import { showChart, hideChart } from "./chart";
@@ -687,12 +688,15 @@ if (page) {
       const rate = hasFxLocal() ? data.rates[country.cur] ?? 1 : 1;
       const cvv = (v: number) => (hasFxLocal() ? perUnit(asset, v, unit) * rate : v);
       const last = rows.slice(-30).reverse();
-      body.innerHTML = last.map((d: any, i: number) => {
+      const histRows = last.map((d: any, i: number) => {
         const idx = rows.indexOf(d);
         const prev = idx > 0 ? rows[idx - 1].value : null;
         const chg = prev ? ((d.value - prev) / prev) * 100 : null;
-        return `<tr${i >= 10 ? " hidden" : ""}><td>${new Date(d.date).toLocaleDateString(boot.lang, { day: "numeric", month: "short", year: "numeric" })}</td><td class="num">${fmt(boot.lang, cvv(d.value))}</td><td class="${chg != null && chg < 0 ? "dn" : "up"}">${chg != null ? (chg >= 0 ? "+" : "") + chg.toFixed(2) + "%" : "—"}</td></tr>`;
-      }).join("");
+        return `<tr${i >= 10 ? " hidden" : ""}><td>${new Date(d.date).toLocaleDateString(boot.lang, { day: "numeric", month: "short", year: "numeric" })}</td><td class="n">${fmt(boot.lang, cvv(d.value))}</td><td class="n ${chg != null && chg < 0 ? "dn" : "up"}">${chg != null ? (chg >= 0 ? "+" : "") + chg.toFixed(2) + "%" : "—"}</td></tr>`;
+      });
+      const histAd = adSlotHtml("inTable");
+      if (histAd && histRows.length > 9) histRows.splice(9, 0, `<tr class="adrow"><td colspan="3">${histAd}</td></tr>`);
+      body.innerHTML = histRows.join("");
       sec.hidden = false;
       // Gold page only: the per-karat previous-days table reuses this same
       // dated response (no extra request). Gram price per karat = the local
@@ -702,7 +706,7 @@ if (page) {
         kb.innerHTML = rows.slice(-7).reverse().map((d: any) => {
           const oz = hasFxLocal() ? perUnit(asset, d.value, "ounce") * rate : d.value;
           const g24 = oz / 31.1035;
-          const cells = [24, 22, 21, 18].map((k) => `<td class="num">${fmt(boot.lang, g24 * (k / 24))}</td>`).join("");
+          const cells = [24, 22, 21, 18].map((k) => `<td class="n">${fmt(boot.lang, g24 * (k / 24))}</td>`).join("");
           return `<tr><td>${new Date(d.date).toLocaleDateString(boot.lang, { day: "numeric", month: "short", year: "numeric" })}</td>${cells}</tr>`;
         }).join("");
         ksec.hidden = false;
