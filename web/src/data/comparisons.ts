@@ -51,7 +51,7 @@ export const CMP_UI = {
 
 const R_EN = {
   assets: "164 assets — precious and industrial metals, energy, agriculture, crypto, indices, stocks, forex",
-  countries: "Live prices for 219 countries in local currency; local retail datasets for 199 countries",
+  countries: "Live prices for 215 countries in local currency; local retail datasets for 199 countries",
   local: "Yes — shop and dealer gold prices collected from official sources, with taxes and making charges where the source publishes them",
   bars: "Yes — bars and coins by karat and weight, including local products (gold pound, tola, baht)",
   langs: "51 languages",
@@ -62,7 +62,7 @@ const R_EN = {
 };
 const R_AR = {
   assets: "164 أصلًا — معادن نفيسة وصناعية، طاقة، سلع زراعية، عملات رقمية، مؤشرات، أسهم، عملات",
-  countries: "أسعار حية لـ219 دولة بالعملة المحلية؛ وبيانات بيع بالتجزئة محلية لـ199 دولة",
+  countries: "أسعار حية لـ215 دولة بالعملة المحلية؛ وبيانات بيع بالتجزئة محلية لـ199 دولة",
   local: "نعم — أسعار محلات وتجار الذهب من مصادر رسمية، مع الضرائب والمصنعية حيث ينشرها المصدر",
   bars: "نعم — سبائك وعملات حسب العيار والوزن، بما فيها منتجات محلية (الجنيه الذهب، التولة، الباهت)",
   langs: "51 لغة",
@@ -130,8 +130,8 @@ export const COMPARISONS: Cmp[] = [
     ],
     en: {
       title: "Radar Price vs Kitco: Local Prices and Languages vs News and a Dealer",
-      hubLine: "A precious-metals institution: deep newsroom, its own bullion shop and 2.9M app installs — against a 219-country local price reference.",
-      verdict: "Choose Kitco if you want market news, analysis and video with your prices, or you are buying physical metal from a long-established North American dealer. Choose Radar Price if you need the local price picture in your own country and language — shop gold prices, fuel and staples — across 219 countries, or an API to build on.",
+      hubLine: "A precious-metals institution: deep newsroom, its own bullion shop and 2.9M app installs — against a 215-country local price reference.",
+      verdict: "Choose Kitco if you want market news, analysis and video with your prices, or you are buying physical metal from a long-established North American dealer. Choose Radar Price if you need the local price picture in your own country and language — shop gold prices, fuel and staples — across 215 countries, or an API to build on.",
       rows: [
         ["Assets covered", R_EN.assets, "Precious and base metals, mining equities, crypto and FX quotes"],
         ["Countries and currencies", R_EN.countries, "Multi-currency quotes, centred on North America"],
@@ -151,8 +151,8 @@ export const COMPARISONS: Cmp[] = [
     },
     ar: {
       title: "رادار الأسعار مقابل Kitco: الأسعار المحلية واللغات مقابل الأخبار ومتجر السبائك",
-      hubLine: "مؤسسة في عالم المعادن النفيسة: غرفة أخبار عميقة ومتجر سبائك خاص وتطبيق بـ2.9 مليون تثبيت — مقابل مرجع أسعار محلية لـ219 دولة.",
-      verdict: "اختر Kitco إذا أردت أخبار السوق وتحليلاته وفيديوهاته مع الأسعار، أو كنت تشتري معدنًا فعليًا من تاجر عريق في أمريكا الشمالية. واختر رادار الأسعار إذا احتجت صورة السعر المحلي في دولتك وبلغتك — أسعار ذهب المحلات والوقود والسلع الأساسية — عبر 219 دولة، أو واجهة برمجية تبني عليها.",
+      hubLine: "مؤسسة في عالم المعادن النفيسة: غرفة أخبار عميقة ومتجر سبائك خاص وتطبيق بـ2.9 مليون تثبيت — مقابل مرجع أسعار محلية لـ215 دولة.",
+      verdict: "اختر Kitco إذا أردت أخبار السوق وتحليلاته وفيديوهاته مع الأسعار، أو كنت تشتري معدنًا فعليًا من تاجر عريق في أمريكا الشمالية. واختر رادار الأسعار إذا احتجت صورة السعر المحلي في دولتك وبلغتك — أسعار ذهب المحلات والوقود والسلع الأساسية — عبر 215 دولة، أو واجهة برمجية تبني عليها.",
       rows: [
         ["الأصول المغطاة", R_AR.assets, "معادن نفيسة وأساسية وأسهم تعدين وعملات رقمية وأسعار عملات"],
         ["الدول والعملات", R_AR.countries, "أسعار بعملات متعددة، بتركيز على أمريكا الشمالية"],
@@ -324,8 +324,8 @@ export const COMPARISONS: Cmp[] = [
     ],
     en: {
       title: "Radar Price vs BullionVault: A Price Reference vs Buying and Vaulting Real Metal",
-      hubLine: "A dealer for buying, selling and vaulting physical gold and silver — a different service from a 219-country price reference.",
-      verdict: "Choose BullionVault if you want to actually buy, sell and vault physical gold, silver or platinum with an established dealer — that transaction business is its core, and Radar Price does not offer it. Choose Radar Price if you are not transacting but informing a decision: local prices across 219 countries and 51 languages, from official sources, free to read, with calculators and an API.",
+      hubLine: "A dealer for buying, selling and vaulting physical gold and silver — a different service from a 215-country price reference.",
+      verdict: "Choose BullionVault if you want to actually buy, sell and vault physical gold, silver or platinum with an established dealer — that transaction business is its core, and Radar Price does not offer it. Choose Radar Price if you are not transacting but informing a decision: local prices across 215 countries and 51 languages, from official sources, free to read, with calculators and an API.",
       rows: [
         ["Assets covered", R_EN.assets, "Gold, silver, platinum (physical, vaulted) plus price charts"],
         ["Countries and currencies", R_EN.countries, "Prices in major currencies (USD, EUR, GBP and a few more); vaults in Zurich, London, New York, Toronto, Singapore"],
@@ -337,7 +337,7 @@ export const COMPARISONS: Cmp[] = [
         ["Mobile", R_EN.mobile, "Native apps for account holders"],
         ["Price history", R_EN.history, "Long-running charts and editorial forecasts"],
       ],
-      radarPros: ["Free price reference for 219 countries in 51 languages — no account or funds needed", "Local retail and official-source data BullionVault does not publish", "Covers fuel, food, energy, crypto and more beyond bullion", "API and widget for developers and publishers"],
+      radarPros: ["Free price reference for 215 countries in 51 languages — no account or funds needed", "Local retail and official-source data BullionVault does not publish", "Covers fuel, food, energy, crypto and more beyond bullion", "API and widget for developers and publishers"],
       radarCons: ["You cannot buy, sell or store metal on Radar Price", "No investment account or custody service", "New service; no editorial forecast tradition yet"],
       compPros: ["Established physical-metal dealer with vaulting in five cities", "You transact at its published prices", "Editorial and forecast content with a long track record", "Regulated, insured storage proposition"],
       compCons: ["Requires an account and funds to be useful beyond charts", "Few languages and currencies compared with a global price reference", "No per-country local retail prices, fuel or living-cost data"],
@@ -345,8 +345,8 @@ export const COMPARISONS: Cmp[] = [
     },
     ar: {
       title: "رادار الأسعار مقابل BullionVault: مرجع أسعار مقابل شراء معدن حقيقي وتخزينه",
-      hubLine: "تاجر لشراء الذهب والفضة الفعليين وبيعهما وتخزينهما في خزائن — خدمة مختلفة عن مرجع أسعار لـ219 دولة.",
-      verdict: "اختر BullionVault إذا أردت فعليًا شراء الذهب أو الفضة أو البلاتين وبيعها وتخزينها لدى تاجر راسخ — فهذا النشاط التجاري هو قلبه، ورادار الأسعار لا يقدمه. واختر رادار الأسعار إذا لم تكن تتعامل بل تُعدّ قرارًا: أسعار محلية عبر 219 دولة و51 لغة، من مصادر رسمية، مجانية القراءة، مع حاسبات وواجهة برمجية.",
+      hubLine: "تاجر لشراء الذهب والفضة الفعليين وبيعهما وتخزينهما في خزائن — خدمة مختلفة عن مرجع أسعار لـ215 دولة.",
+      verdict: "اختر BullionVault إذا أردت فعليًا شراء الذهب أو الفضة أو البلاتين وبيعها وتخزينها لدى تاجر راسخ — فهذا النشاط التجاري هو قلبه، ورادار الأسعار لا يقدمه. واختر رادار الأسعار إذا لم تكن تتعامل بل تُعدّ قرارًا: أسعار محلية عبر 215 دولة و51 لغة، من مصادر رسمية، مجانية القراءة، مع حاسبات وواجهة برمجية.",
       rows: [
         ["الأصول المغطاة", R_AR.assets, "ذهب وفضة وبلاتين (فعلي، مخزّن) مع رسوم أسعار"],
         ["الدول والعملات", R_AR.countries, "أسعار بعملات رئيسية (دولار، يورو، جنيه إسترليني وقليل غيرها)؛ وخزائن في زيورخ ولندن ونيويورك وتورونتو وسنغافورة"],
@@ -358,7 +358,7 @@ export const COMPARISONS: Cmp[] = [
         ["الهاتف", R_AR.mobile, "تطبيقات أصلية لأصحاب الحسابات"],
         ["أرشيف الأسعار", R_AR.history, "رسوم طويلة الأمد ومحتوى توقعات تحريري"],
       ],
-      radarPros: ["مرجع أسعار مجاني لـ219 دولة بـ51 لغة — بلا حساب أو أموال", "بيانات تجزئة محلية ومصادر رسمية لا ينشرها BullionVault", "يغطي الوقود والغذاء والطاقة والعملات الرقمية وأكثر، لا السبائك فقط", "واجهة برمجية وودجت للمطورين والناشرين"],
+      radarPros: ["مرجع أسعار مجاني لـ215 دولة بـ51 لغة — بلا حساب أو أموال", "بيانات تجزئة محلية ومصادر رسمية لا ينشرها BullionVault", "يغطي الوقود والغذاء والطاقة والعملات الرقمية وأكثر، لا السبائك فقط", "واجهة برمجية وودجت للمطورين والناشرين"],
       radarCons: ["لا يمكنك شراء معدن أو بيعه أو تخزينه على رادار الأسعار", "لا حساب استثمار أو خدمة حفظ", "خدمة جديدة؛ ولا تقليد تحريري للتوقعات بعد"],
       compPros: ["تاجر معدن فعلي راسخ بتخزين في خمس مدن", "تتعامل بأسعاره المنشورة مباشرة", "محتوى تحريري وتوقعات بسجل طويل", "عرض تخزين منظم ومؤمّن"],
       compCons: ["يتطلب حسابًا وأموالًا ليكون مفيدًا فيما يتجاوز الرسوم", "لغات وعملات قليلة مقارنة بمرجع أسعار عالمي", "لا أسعار تجزئة محلية لكل دولة ولا بيانات وقود أو تكاليف معيشة"],
@@ -376,7 +376,7 @@ export const COMPARISONS: Cmp[] = [
       verdict: "Choose GoldAPI.io if you need only the four precious metals, want an unlimited request plan or WebSocket streaming today, or need LBMA benchmark history back to 1968 — it is a mature, focused feed. Choose the Radar Price API if your product needs breadth (164 assets: metals, energy, agriculture, crypto, indices, stocks, forex) or the dataset nobody else sells — local retail prices by country — at $7–$49 instead of $99–$169, with MCP included on standard plans.",
       rows: [
         ["Assets covered", "164 assets across 8 market families, plus a local retail dataset for 188 countries", "4 metals only: gold, silver, platinum, palladium"],
-        ["Countries and currencies", "Prices in the local currency of 219 countries; retail data for 199", "72 currencies"],
+        ["Countries and currencies", "Prices in the local currency of 215 countries; retail data for 199", "72 currencies"],
         ["Local shop / dealer prices", "Yes — a dedicated local-data API serves shop/dealer retail prices by country", "No — spot prices only"],
         ["Bars and coins", "Retail bar and coin prices by karat and weight in the local dataset", "Karat melt values derived from spot"],
         ["Languages", "Documentation in English; data labelled for 51 languages", "English"],
@@ -397,7 +397,7 @@ export const COMPARISONS: Cmp[] = [
       verdict: "اختر GoldAPI.io إذا احتجت المعادن النفيسة الأربعة فقط، أو أردت خطة طلبات غير محدودة أو بث WebSocket اليوم، أو احتجت تاريخ معايير LBMA حتى 1968 — فهي تغذية ناضجة ومركزة. واختر واجهة رادار الأسعار إذا احتاج منتجك الاتساع (164 أصلًا: معادن وطاقة وزراعة وعملات رقمية ومؤشرات وأسهم وعملات) أو مجموعة البيانات التي لا يبيعها غيره — أسعار التجزئة المحلية حسب الدولة — بسعر 7–49 دولارًا بدل 99–169، مع MCP مشمول في الخطط القياسية.",
       rows: [
         ["الأصول المغطاة", "164 أصلًا عبر 8 عائلات أسواق، مع مجموعة بيانات تجزئة محلية لـ188 دولة", "4 معادن فقط: الذهب والفضة والبلاتين والبلاديوم"],
-        ["الدول والعملات", "أسعار بعملة 219 دولة المحلية؛ وبيانات تجزئة لـ199", "72 عملة"],
+        ["الدول والعملات", "أسعار بعملة 215 دولة المحلية؛ وبيانات تجزئة لـ199", "72 عملة"],
         ["أسعار المحلات والتجار المحليين", "نعم — واجهة بيانات محلية مخصصة تخدم أسعار تجزئة المحلات والتجار حسب الدولة", "لا — أسعار عالمية فقط"],
         ["السبائك والعملات", "أسعار تجزئة للسبائك والعملات حسب العيار والوزن في البيانات المحلية", "قيم صهر حسب العيار مستمدة من السعر العالمي"],
         ["اللغات", "وثائق بالإنجليزية؛ وبيانات موسومة لـ51 لغة", "الإنجليزية"],

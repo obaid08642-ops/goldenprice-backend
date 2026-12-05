@@ -259,6 +259,10 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
       <section class="card ans"><p>{t(lang, "a1", { a: aName, country: cn, p: priceNow, cur: country.cur, u: uName })}</p><div class="k small"><span class="chip lv"><span class="lv-dot"></span>{kwOf(lang, "live")}</span></div></section>
     )}
 
+    {view === "asset" && a.slug === "gold" && (
+      <p class="k"><a href={`/${lang}/forecast/gold/`}>{t(lang, "nw_targets_link")} →</a></p>
+    )}
+
     {weightsHtml && <section class="card" id="weights" set:html={weightsHtml} />}
 
     {view === "asset" && (a.sym === "GOLD" || a.sym === "SILVER") && (

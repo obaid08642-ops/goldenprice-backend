@@ -15,7 +15,13 @@ const alternates = [
   { hreflang: "x-default", href: `/en/widget/` },
 ];
 const country = COUNTRIES.find((x) => langsFor(x)[0] === lang) ?? COUNTRIES.find((x) => langsFor(x).includes(lang)) ?? COUNTRIES.find((x) => x.code === "US")!;
-const api = import.meta.env.PUBLIC_API_URL || "https://goldenprice-backend.onrender.com";
+// Embed base is the site domain on purpose: /embed/* and /widget.js are
+// proxied to the backend by Pages Functions (web/functions/embed/[symbol].js
+// and web/functions/widget.js.js), so the code this page shows third
+// parties — and its own demo iframe — must never carry the backend
+// hostname. This page's only use of the base is the embed surface, so
+// PUBLIC_API_URL does not apply here.
+const api = "https://radarprice.org";
 const names = Object.fromEntries(WIDGET_SYMBOLS.map((s) => [s.sym, s[lang]]));
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/widget/`} alternates={alternates} title={`${w.title} – ${SITE_NAME}`} description={w.intro}>
