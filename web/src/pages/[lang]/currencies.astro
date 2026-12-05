@@ -1,0 +1,147 @@
+---
+import Base from "../../layouts/Base.astro";
+import "../../i18n/load";
+import { LANG_CODES, bcpOf, type Lang } from "../../data/languages";
+import { COUNTRIES, langsFor } from "../../data/countries";
+import { t } from "../../i18n/ui";
+import { fmt, currencyName } from "../../lib/format";
+import { getData } from "../../lib/api";
+import { allCurrencies } from "../../lib/render";
+import { SITE_NAME } from "../../lib/paths";
+export function getStaticPaths() { return LANG_CODES.map((lang) => ({ params: { lang }, props: { lang } })); }
+const { lang } = Astro.props as { lang: Lang };
+const alternates = [...LANG_CODES.map((l) => ({ hreflang: l, href: `/${l}/currencies/` })), { hreflang: "x-default", href: "/en/currencies/" }];
+const country = COUNTRIES.find((c) => langsFor(c)[0] === lang) ?? COUNTRIES.find((c) => langsFor(c).includes(lang)) ?? COUNTRIES.find((c) => c.code === "US")!;
+const data = await getData();
+// Every currency the rates feed carries (the country rates page already lists
+// them all per country via allCurrencies — this page is the per-language index
+// against USD). Build-time values are the first paint; the inline script below
+// refreshes them from /api/rates exactly like the status page refreshes its
+// endpoint (data-api on <main>, 60s poll).
+const codes = allCurrencies(data).filter((x) => (data.rates[x] ?? 0) > 0);
+const local = country.cur;
+const localRate = data.rates[local] ?? 1;
+// USD is the unit of account of the whole page (H1/intro), so it stays in the
+// ItemList but gets no "1 USD = 1.00 USD" card in the grid.
+const rows = codes.filter((x) => x !== "USD").map((code) => ({
+  code,
+  name: currencyName(lang, code),
+  rate: data.rates[code],
+  perLocal: local !== "USD" && local !== code ? localRate / data.rates[code] : null,
+}));
+const api = (import.meta.env.PUBLIC_API_URL as string) || "https://goldenprice-backend.onrender.com";
+// Converter (owner amendment): defaults USD -> the page's local currency
+// (EUR when local IS USD). First paint uses build-time rates; the inline
+// script recomputes live from the same /api/rates payload the cards use.
+// Labels reuse the existing conv_* dict keys (already in all 51 dicts).
+const convFrom = "USD";
+const convTo = local === "USD" ? "EUR" : local;
+const convInit = (data.rates[convTo] ?? 1) / (data.rates[convFrom] ?? 1);
+const site = (Astro.site?.toString() ?? "").replace(/\/$/, "");
+const title = `${t(lang, "rates_title", { cur: "USD" })} – ${SITE_NAME}`;
+const description = t(lang, "rates_desc", { cur: "USD" });
+const jsonld = [
+  { "@context": "https://schema.org", "@type": "WebPage", name: title, description, url: `${site}/${lang}/currencies/`, dateModified: new Date().toISOString().slice(0, 10) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/${lang}/` }, { "@type": "ListItem", position: 2, name: t(lang, "nav_rates"), item: `${site}/${lang}/currencies/` }] },
+  { "@context": "https://schema.org", "@type": "ItemList", name: t(lang, "rates_title", { cur: "USD" }), numberOfItems: codes.length, itemListElement: codes.map((code, i) => ({ "@type": "ListItem", position: i + 1, name: `${currencyName(lang, code)} (${code})` })) },
+];
+---
+<Base lang={lang} country={country} slug="" path={`/${lang}/currencies/`} alternates={alternates} title={title} description={description} jsonld={jsonld}>
+  <main class="m" id="page" data-api={api} data-cur={local} data-bcp={bcpOf(lang)}>
+    <section class="card prose">
+      <h1>{t(lang, "rates_title", { cur: "USD" })}</h1>
+      <p>{description}</p>
+      <div class="k">{t(lang, "rates_sub")} · <span class="n">{rows.length}</span></div>
+    </section>
+    <section class="card fxconv" id="fx-conv" data-conv-result={t(lang, "conv_result")}>
+      <h2>{t(lang, "conv_title")}</h2>
+      <div class="fxconv-row">
+        <label class="fxconv-f"><span>{t(lang, "conv_amount")}</span><input class="fxq" id="fxc-amt" type="number" value="1" min="0" step="any" inputmode="decimal" /></label>
+        <label class="fxconv-f"><span>{t(lang, "conv_from")}</span><select class="fxq" id="fxc-from">{codes.map((c) => (<option value={c} selected={c === convFrom}>{c} — {currencyName(lang, c)}</option>))}</select></label>
+        <button class="fxconv-swap" id="fxc-swap" type="button" aria-label={`${t(lang, "conv_from")} ⇄ ${t(lang, "conv_to")}`}>⇄</button>
+        <label class="fxconv-f"><span>{t(lang, "conv_to")}</span><select class="fxq" id="fxc-to">{codes.map((c) => (<option value={c} selected={c === convTo}>{c} — {currencyName(lang, c)}</option>))}</select></label>
+      </div>
+      <div class="fxconv-out n" id="fxc-out">{t(lang, "conv_result", { amount: "1", from: convFrom, value: fmt(lang, convInit), to: convTo })}</div>
+      <script type="application/json" id="fxc-rates" set:html={JSON.stringify(data.rates)}></script>
+    </section>
+    <section class="card">
+      <input class="fxq" id="fx-q" type="search" placeholder={t(lang, "nav_rates")} aria-label={t(lang, "nav_rates")} autocomplete="off" />
+      <div class="fxgrid" id="fx-grid">
+        {rows.map((r) => (
+          <div class="fxc" data-s={`${r.code.toLowerCase()} ${r.name.toLowerCase()}`}>
+            <div class="fn">{r.name} <span class="fc">{r.code}</span></div>
+            <div class="fv n" data-usd={r.code}>1 USD = {fmt(lang, r.rate)} {r.code}</div>
+            {r.perLocal != null && <div class="fl n" data-loc={r.code}>1 {r.code} = {fmt(lang, r.perLocal)} {local}</div>}
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+  <script>
+    const page = document.getElementById("page")!;
+    const api = page.dataset.api!;
+    const cur = page.dataset.cur!;
+    const loc = `${page.dataset.bcp}-u-nu-latn`;
+    const digits = (v: number) => (v >= 100000 ? 0 : v >= 1 ? 2 : 4);
+    const fmt = (v: number) => new Intl.NumberFormat(loc, { minimumFractionDigits: digits(Math.abs(v)), maximumFractionDigits: digits(Math.abs(v)) }).format(v);
+    async function load() {
+      try {
+        const j = await fetch(`${api}/api/rates`).then((r) => r.json());
+        if (!j?.rates) return;
+        const lr = j.rates[cur] ?? 1;
+        document.querySelectorAll<HTMLElement>("[data-usd]").forEach((el) => {
+          const code = el.dataset.usd!;
+          const rate = j.rates[code];
+          if (rate) el.textContent = `1 USD = ${fmt(rate)} ${code}`;
+        });
+        document.querySelectorAll<HTMLElement>("[data-loc]").forEach((el) => {
+          const code = el.dataset.loc!;
+          const rate = j.rates[code];
+          if (rate) el.textContent = `1 ${code} = ${fmt(lr / rate)} ${cur}`;
+        });
+        const convHook = (window as unknown as { __fxConv?: (rates: Record<string, number>) => void }).__fxConv;
+        if (convHook) convHook(j.rates);
+      } catch { /* keep the build-time values */ }
+    }
+    load();
+    setInterval(load, 60_000);
+    const q = document.getElementById("fx-q") as HTMLInputElement;
+    q.addEventListener("input", () => {
+      const v = q.value.trim().toLowerCase();
+      document.querySelectorAll<HTMLElement>(".fxc").forEach((el) => {
+        el.hidden = !!v && !(el.dataset.s || "").includes(v);
+      });
+    });
+    // Converter: cross rate from the same per-1-USD rates map (build-time
+    // JSON first, then the live payload load() fetches every 60s).
+    let convRates: Record<string, number> = {};
+    try { convRates = JSON.parse(document.getElementById("fxc-rates")!.textContent || "{}"); } catch { /* build-time rates unavailable */ }
+    const convBox = document.getElementById("fx-conv")!;
+    const convTpl = convBox.dataset.convResult || "{amount} {from} = {value} {to}";
+    const amtEl = document.getElementById("fxc-amt") as HTMLInputElement;
+    const fromEl = document.getElementById("fxc-from") as HTMLSelectElement;
+    const toEl = document.getElementById("fxc-to") as HTMLSelectElement;
+    const outEl = document.getElementById("fxc-out")!;
+    function convert() {
+      const amt = parseFloat(amtEl.value) || 0;
+      const rf = convRates[fromEl.value];
+      const rt = convRates[toEl.value];
+      if (!rf || !rt) { outEl.textContent = ""; return; }
+      const val = (amt * rt) / rf;
+      outEl.textContent = convTpl.replace("{amount}", fmt(amt)).replace("{from}", fromEl.value).replace("{value}", fmt(val)).replace("{to}", toEl.value);
+    }
+    [amtEl, fromEl, toEl].forEach((el) => el.addEventListener("input", convert));
+    document.getElementById("fxc-swap")!.addEventListener("click", () => { const v = fromEl.value; fromEl.value = toEl.value; toEl.value = v; convert(); });
+    // load() (above) calls this hook with every fresh /api/rates payload.
+    (window as unknown as { __fxConv?: (rates: Record<string, number>) => void }).__fxConv = (rates) => { convRates = rates; convert(); };
+    convert();
+  </script>
+  <style>
+    .fxconv h2{margin:0 0 10px;font-size:19px}
+    .fxconv-row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+    .fxconv-f{display:flex;flex-direction:column;gap:5px;flex:1 1 130px;font-size:12.5px;color:var(--mut)}
+    .fxconv-f .fxq{width:100%}
+    .fxconv-swap{flex:0 0 auto;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--accbg);color:var(--fg);font-size:19px;cursor:pointer}
+    .fxconv-out{margin-top:12px;font-size:19px;font-weight:700}
+  </style>
+</Base>
