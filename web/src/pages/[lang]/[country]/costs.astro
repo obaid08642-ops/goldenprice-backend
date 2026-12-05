@@ -2,7 +2,7 @@
 import Base from "../../../layouts/Base.astro";
 import "../../../i18n/load";
 import { combos, url, SITE_NAME } from "../../../lib/paths";
-import { langsFor } from "../../../data/countries";
+import { langsFor, allLangsFor } from "../../../data/countries";
 import { costsFor, hasCosts } from "../../../data/costs";
 import { getData } from "../../../lib/api";
 import { t } from "../../../i18n/ui";
@@ -22,7 +22,7 @@ const rows: { label: string; unit: string; value: string; sub?: string }[] = [];
 if (c.fuel) for (const [k, key] of [["petrol95", "petrol95"], ["diesel", "diesel"], ["lpg", "lpg"]] as const) { const v = (c.fuel as any)[k]; if (v) rows.push({ label: t(lang, key), unit: t(lang, "per_litre"), value: money(conv(v, c.fuel.cur)), sub: usd(v / (data.rates[c.fuel.cur] ?? NaN)) }); }
 const title = t(lang, "costs_title", { country: name }) + " | " + SITE_NAME;
 const description = t(lang, "costs_desc", { country: name, cur: country.cur });
-const alternates = [...langsFor(country).map((l) => ({ hreflang: `${l}-${country.code}`, href: url(l, country.code, "costs") })), { hreflang: "x-default", href: url("en", country.code, "costs") }];
+const alternates = [...allLangsFor(country).map((l) => ({ hreflang: `${l}-${country.code}`, href: url(l, country.code, "costs") })), { hreflang: "x-default", href: url("en", country.code, "costs") }];
 // FAQ mirrors the data blocks actually published for this country: one entry
 // per present block (fuel / electricity / Big Mac), plus a freshness entry.
 const faq: [string, string][] = [];

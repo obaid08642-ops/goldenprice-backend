@@ -1,27 +1,38 @@
 ---
 import "../styles/global.css";
 import "../i18n/load";
-import { LANGS, dirOf, bcpOf, type Lang } from "../data/languages";
+import { ALL_LANGS, HOST_BASE, IS_WORLD, absLangUrl, dirOf, bcpOf, type Lang } from "../data/languages";
 import { COUNTRIES, langsFor, type Country } from "../data/countries";
 import { ASSETS, CORE, KINDS } from "../data/assets";
 import { iconTag } from "../lib/icons";
 import { t, kwOf } from "../i18n/ui";
 import { countryName } from "../lib/format";
-import { url, assetHref, SITE_NAME, brandName, pageExists } from "../lib/paths";
+import { url, assetHref, SITE_NAME, brandName, pageExists, switcherHref } from "../lib/paths";
 import { getData } from "../lib/api";
 import { APP_LINKS, SOCIAL_LINKS } from "../data/app";
 import { hasCosts } from "../data/costs";
 import { hasCoins } from "../data/coins";
+import { hasCityPage } from "../data/cities";
+import { cstr } from "../data/city-strings";
 import { assetName } from "../lib/render";
 
 interface Props {
   lang: Lang; country: Country; slug: string; title: string; description: string;
-  alternates?: { hreflang: string; href: string }[]; noindex?: boolean; jsonld?: unknown[]; path?: string; tail?: boolean; tailSlug?: string; ogImage?: string;
+  alternates?: { hreflang: string; href: string }[]; canonicalHost?: "main" | "world"; noindex?: boolean; jsonld?: unknown[]; path?: string; tail?: boolean; tailSlug?: string; ogImage?: string;
 }
-const { lang, country, slug, title, description, alternates = [], noindex = false, jsonld = [], path: pathProp, tail = false, tailSlug = "", ogImage } = Astro.props;
+const { lang, country, slug, title, description, alternates = [], canonicalHost, noindex = false, jsonld = [], path: pathProp, tail = false, tailSlug = "", ogImage } = Astro.props;
 const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
+// Alternates point at each language's canonical host (the catalogue spans the
+// main and world subdomains); on the main build this equals site + href.
+const altHref = (href: string) => { const seg = href.split("/")[1] as Lang; return ALL_LANGS.some((x) => x.code === seg) ? absLangUrl(seg, href) : site + href; };
 const path = pathProp ?? url(lang, country.code, slug);
-const canonical = site + path;
+// The canonical lives on the language's canonical host (the catalogue spans
+// radarprice.org + world.radarprice.org), not on whichever host served the
+// build: a page built on the "other" host for its language (e.g. English on
+// the world build) canonicalises to its language's host, exactly matching
+// the hreflang cluster altHref() emits below. World-only page families
+// (cities) pass canonicalHost="world" to override their language's host.
+const canonical = canonicalHost ? HOST_BASE[canonicalHost] + path : absLangUrl(lang, path);
 const bySlug = (s: string) => ASSETS.find((a) => a.slug === s)!;
 const data = await getData();
 const priced = (a: (typeof ASSETS)[number]) => data.items[a.sym]?.price != null;
@@ -41,29 +52,8 @@ const flagOf = (cc: string) => String.fromCodePoint(...[...cc.toUpperCase()].map
 const curNameOf = (cur: string) => { try { return new Intl.DisplayNames([bcpOf(lang)], { type: "currency" }).of(cur) ?? cur; } catch { return cur; } };
 const countryOpts = COUNTRIES.map((c) => ({ code: c.code, cur: c.cur, curName: curNameOf(c.cur), name: countryName(lang, c.code), href: url(langsFor(c).includes(lang) ? lang : langsFor(c)[0], c.code, pageExists(langsFor(c).includes(lang) ? lang : langsFor(c)[0], c, slug, allSlugs) ? slug : "") })).sort((a, b) => a.name.localeCompare(b.name, lang));
 const curCountry = countryOpts.find((o) => o.code === country.code);
-// Language switcher (owner spec 2026-12-05): the panel lists the FULL
-// 51-language catalogue on every page, not just the current country's
-// published languages, so the breadth of the catalogue is visible and any
-// visitor can jump to any language. A language published for the current
-// country keeps the current country (as before); any other language lands
-// on the same page type under its home country — the first country in
-// COUNTRIES order whose published list starts with that language, else the
-// first country that publishes it at all (hi → IN, ps → AF). Three homes
-// are pinned explicitly in HOME_OVERRIDE because raw COUNTRIES order would
-// land them on a secondary market (zh → SG, zh-tw → HK, ru → KZ); the
-// natural homes win instead: zh → CN, zh-tw → TW, ru → RU. pageExists
-// still guards the slug, falling back to the target country's home page
-// when that page type is not built there (e.g. a long-tail asset under a
-// lite home country). The pick still writes the target path to the same
-// `pref` (data-pref in the panel markup below).
-const HOME_OVERRIDE: Partial<Record<Lang, string>> = { zh: "CN", "zh-tw": "TW", ru: "RU" };
-const homeOf = (code: Lang): Country => { const ov = HOME_OVERRIDE[code]; if (ov) { const pinned = COUNTRIES.find((c) => c.code === ov); if (pinned) return pinned; } return COUNTRIES.find((c) => langsFor(c)[0] === code) ?? COUNTRIES.find((c) => langsFor(c).includes(code)) ?? country; };
-const langOpts = LANGS.map((l) => {
-  if (tail) return { code: l.code, native: l.native, href: tailSlug ? `/${l.code}/p/${tailSlug}/` : `/${l.code}/p/` };
-  const target = langsFor(country).includes(l.code) ? country : homeOf(l.code);
-  return { code: l.code, native: l.native, href: url(l.code, target.code, pageExists(l.code, target, slug, allSlugs) ? slug : "") };
-});
-const curLang = langOpts.find((l) => l.code === lang) ?? LANGS.find((l) => l.code === lang);
+const langOpts = ALL_LANGS.map((l) => ({ code: l.code, native: l.native, href: switcherHref(l.code, country, slug, allSlugs, tail, tailSlug) }));
+const curLang = langOpts.find((l) => l.code === lang) ?? ALL_LANGS.find((l) => l.code === lang);
 // Inter Tight + Readex Pro are self-hosted (/fonts/fonts.css, variable woff2 subsets).
 // Only the pages whose script needs a Noto family still load it from Google Fonts.
 const NOTO: Partial<Record<string, string>> = { hi: "Noto+Sans+Devanagari", zh: "Noto+Sans+SC", "zh-tw": "Noto+Sans+SC", ja: "Noto+Sans+JP" };
@@ -78,7 +68,7 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
   <meta name="robots" content={noindex ? "noindex,follow,max-image-preview:large" : "max-image-preview:large"} />
-  {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={site + a.href} />)}
+  {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={altHref(a.href)} />)}
   <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:type" content="website" /><meta property="og:url" content={canonical} /><meta property="og:site_name" content={SITE_NAME} />
   <meta property="og:image" content={ogImage ?? site + "/og.png"} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content={ogImage ?? site + "/og.png"} />
   <meta name="theme-color" content="#141d33" />
@@ -188,6 +178,7 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
       {pageExists(lang, country, "compare", allSlugs) && <a href={url(lang, country.code, "compare")} class:list={{ on: slug === "compare" }}>{t(lang, "nav_compare")}</a>}
       {hasCosts(country.code) && <a href={url(lang, country.code, "costs")} class:list={{ on: slug === "costs" }}>{t(lang, "nav_costs")}</a>}
       {hasCoins(country.code) && <a href={url(lang, country.code, "coins")} class:list={{ on: slug === "coins" }}>{t(lang, "nav_coins")}</a>}
+      {IS_WORLD && hasCityPage(lang, country.code) && <a href={url(lang, country.code, "cities")} class:list={{ on: slug === "cities" }}>{cstr(lang, "nav_cities")}</a>}
     </nav></div></header>
   <slot />
   {/* "Get the app" hub: store URLs come from src/data/app.ts — while a store
@@ -339,7 +330,7 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
       document.addEventListener("click", (e) => { if (!dd.contains(e.target as Node)) setOpen(false); });
       panel.addEventListener("click", (e) => {
         const a = (e.target as HTMLElement).closest<HTMLElement>(".dd-i");
-        if (a?.dataset.pref) { try { localStorage.setItem("pref", JSON.stringify({ path: a.dataset.pref })); } catch {} }
+        if (a?.dataset.pref?.startsWith("/")) { try { localStorage.setItem("pref", JSON.stringify({ path: a.dataset.pref })); } catch {} }
       });
       dd.addEventListener("keydown", (e) => {
         if (e.key === "Escape") { setOpen(false); btn.focus(); return; }

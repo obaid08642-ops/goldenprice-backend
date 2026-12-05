@@ -1,5 +1,5 @@
-import { COUNTRIES, langsFor, type Country } from "../data/countries";
-import { LANG_CODES, type Lang } from "../data/languages";
+import { COUNTRIES, langsFor, allLangsFor, type Country } from "../data/countries";
+import { LANG_CODES, absLangUrl, CURRENT_HOST, hostOf, type Lang } from "../data/languages";
 import { ASSETS } from "../data/assets";
 import { hasCosts } from "../data/costs";
 import { hasCoins } from "../data/coins";
@@ -16,7 +16,33 @@ export const isPrimary = (lang: Lang, c: Country) => langsFor(c).includes(lang);
 export const combos = () => COUNTRIES.flatMap((c) => LANG_CODES.filter((l) => isPrimary(l, c)).map((l) => ({ lang: l, country: c, primary: isPrimary(l, c) })));
 export const litePage = (slug: string) => slug === "" || ["gold", "rates", "calculators", "silver", "platinum", "palladium"].includes(slug);
 export const LIGHT_PAGES = ["", "gold"];
-export const pageExists = (lang: Lang, c: Country, slug: string, assetSlugs: string[]) => slug === "costs" ? isPrimary(lang, c) && hasCosts(c.code) : slug === "coins" ? isPrimary(lang, c) && hasCoins(c.code) : c.lite && !litePage(slug) ? false : isPrimary(lang, c) ? (slug === "" || ["gold", "rates", "calculators", "compare"].includes(slug) || assetSlugs.includes(slug)) : LIGHT_PAGES.includes(slug);
+export const pageExistsIn = (langs: Lang[], lang: Lang, c: Country, slug: string, assetSlugs: string[]) => slug === "costs" ? langs.includes(lang) && hasCosts(c.code) : slug === "coins" ? langs.includes(lang) && hasCoins(c.code) : c.lite && !litePage(slug) ? false : langs.includes(lang) ? (slug === "" || ["gold", "rates", "calculators", "compare"].includes(slug) || assetSlugs.includes(slug)) : LIGHT_PAGES.includes(slug);
+export const pageExists = (lang: Lang, c: Country, slug: string, assetSlugs: string[]) => pageExistsIn(langsFor(c), lang, c, slug, assetSlugs);
+/** A language's home country in the combined (both-hosts) catalogue: the first
+ * country whose own first language it is, else any country publishing it.
+ * Three homes are pinned explicitly (owner decision 2026-12-05, first shipped
+ * in the main-host dropdown PR) because raw COUNTRIES order would land them
+ * on secondary markets (zh → SG, zh-tw → HK, ru → KZ); the natural homes win
+ * instead: zh → CN, zh-tw → TW, ru → RU. */
+const HOME_OVERRIDE: Partial<Record<Lang, string>> = { zh: "CN", "zh-tw": "TW", ru: "RU" };
+export const langHomeCountry = (l: Lang): Country | undefined => { const ov = HOME_OVERRIDE[l]; if (ov) { const pinned = COUNTRIES.find((c) => c.code === ov); if (pinned) return pinned; } return COUNTRIES.find((c) => allLangsFor(c)[0] === l) || COUNTRIES.find((c) => allLangsFor(c).includes(l)); };
+/**
+ * Where the language switcher sends a visitor who picks language `l` on a
+ * country page: the same page, at l's canonical host, when that host publishes
+ * it for this country; else this country's home in `l`; else the same page in
+ * l's home country; else l's global index (/{l}/p/), which both sets build.
+ * Returns a plain path when `l` lives on this host and an absolute URL when it
+ * lives on the other one — never a 404. (Tail pages exist for every language
+ * in the catalogue, so they always keep their path.)
+ */
+export const switcherHref = (l: Lang, country: Country, slug: string, assetSlugs: string[], tail = false, tailSlug = ""): string => {
+  let path: string;
+  if (tail) path = tailSlug ? `/${l}/p/${tailSlug}/` : `/${l}/p/`;
+  else if (allLangsFor(country).includes(l) && pageExistsIn(allLangsFor(country), l, country, slug, assetSlugs)) path = url(l, country.code, slug);
+  else if (allLangsFor(country).includes(l)) path = url(l, country.code);
+  else { const h = langHomeCountry(l); path = h ? (pageExistsIn(allLangsFor(h), l, h, slug, assetSlugs) ? url(l, h.code, slug) : url(l, h.code)) : `/${l}/p/`; }
+  return hostOf(l) === CURRENT_HOST ? path : absLangUrl(l, path);
+};
 /** Link target for an asset inside a country context. Country asset pages are
  * generated only for priced CORE assets (in lite countries only for the
  * litePage set); long-tail assets live on the global page /{lang}/p/{slug}/.

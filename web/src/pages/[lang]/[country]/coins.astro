@@ -2,7 +2,7 @@
 import Base from "../../../layouts/Base.astro";
 import "../../../i18n/load";
 import { combos, url, SITE_NAME } from "../../../lib/paths";
-import { langsFor } from "../../../data/countries";
+import { langsFor, allLangsFor } from "../../../data/countries";
 import { COINS, hasCoins } from "../../../data/coins";
 import { getData } from "../../../lib/api";
 import { t } from "../../../i18n/ui";
@@ -19,7 +19,7 @@ const money = (v: number) => Number.isFinite(v) ? new Intl.NumberFormat(loc, { s
 const nf = (v: number, d = 3) => new Intl.NumberFormat(loc, { maximumFractionDigits: d }).format(v);
 const title = t(lang, "coins_title", { country: name }) + " | " + SITE_NAME;
 const description = t(lang, "coins_desc", { country: name, cur: country.cur });
-const alternates = [...langsFor(country).map((l) => ({ hreflang: `${l}-${country.code}`, href: url(l, country.code, "coins") })), { hreflang: "x-default", href: url("en", country.code, "coins") }];
+const alternates = [...allLangsFor(country).map((l) => ({ hreflang: `${l}-${country.code}`, href: url(l, country.code, "coins") })), { hreflang: "x-default", href: url("en", country.code, "coins") }];
 const faq: [string, string][] = [
   [t(lang, "cn_faq1_q", { country: name }), t(lang, "cn_faq1_a", { country: name, gram: money(gramVal) })],
   [t(lang, "cn_faq2_q"), t(lang, "cn_faq2_a")],
