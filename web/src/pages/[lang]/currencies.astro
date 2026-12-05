@@ -38,8 +38,8 @@ const convFrom = "USD";
 const convTo = local === "USD" ? "EUR" : local;
 const convInit = (data.rates[convTo] ?? 1) / (data.rates[convFrom] ?? 1);
 const site = (Astro.site?.toString() ?? "").replace(/\/$/, "");
-const title = `${t(lang, "rates_title", { cur: "USD" })} – ${SITE_NAME}`;
-const description = t(lang, "rates_desc", { cur: "USD" });
+const title = `${t(lang, "curr_title", { cur: "USD" })} – ${SITE_NAME}`;
+const description = t(lang, "curr_desc", { cur: "USD" });
 const jsonld = [
   { "@context": "https://schema.org", "@type": "WebPage", name: title, description, url: `${site}/${lang}/currencies/`, dateModified: new Date().toISOString().slice(0, 10) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/${lang}/` }, { "@type": "ListItem", position: 2, name: t(lang, "nav_rates"), item: `${site}/${lang}/currencies/` }] },
