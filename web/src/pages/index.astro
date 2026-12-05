@@ -32,7 +32,16 @@ const map = COUNTRIES.map((c) => ({ code: c.code, langs: langsFor(c) }));
       // Country: Cloudflare's IP location is the strongest signal, then the
       // browser's region subtag, then US.
       var loc = "";
-      try { var ctl = new AbortController(); var tm = setTimeout(function () { ctl.abort(); }, 1500); loc = (/loc=([A-Z]{2})/.exec(await (await fetch("/cdn-cgi/trace", { signal: ctl.signal })).text()) || [])[1] || ""; clearTimeout(tm); } catch (e) {}
+      // One trace attempt can die to a transient stall on a slow network, and
+      // the region fallback below is only a locale guess — so allow 2.5s and
+      // one retry before giving up on the real signal. Signal order unchanged.
+      var grabLoc = async function () {
+        var ctl = new AbortController(); var tm = setTimeout(function () { ctl.abort(); }, 2500);
+        var t = await (await fetch("/cdn-cgi/trace", { signal: ctl.signal })).text(); clearTimeout(tm);
+        return (/loc=([A-Z]{2})/.exec(t) || [])[1] || "";
+      };
+      try { loc = await grabLoc(); } catch (e) {}
+      if (!loc) { try { loc = await grabLoc(); } catch (e) {} }
       var c = map.find(function (x) { return x.code === loc; }) || map.find(function (x) { return x.code === region; }) || map.find(function (x) { return x.code === "US"; });
       // Language: the first browser language this country is actually published in
       // (full locale first, then its base language); if none fits, the country's own
