@@ -342,6 +342,15 @@ export function parseMenuCallback(data) {
   return null;
 }
 
+// Riyadh calendar day + hour for an instant, via Intl so the tz database —
+// not hand-rolled UTC offsets — decides. Asia/Riyadh is UTC+3 year-round,
+// but the brief gate keys on the Riyadh DATE, which flips at 21:00 UTC.
+export function riyadhDayHour(d = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Riyadh", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" }).formatToParts(d);
+  const pick = (t) => (parts.find((p) => p.type === t) || {}).value || "";
+  return { day: `${pick("year")}-${pick("month")}-${pick("day")}`, hour: Number(pick("hour")) % 24 };
+}
+
 // ---------- daily channel brief ----------
 // Morning bulletin in the TELEGRAM-KIT format (AR) + an EN twin, built only
 // from overview prices the site itself shows. Returns null when gold or
@@ -444,7 +453,7 @@ export async function sendChannelVideo(fileBuffer, filename, caption) {
 // sendPhoto with an in-memory PNG (the daily brief card): a multipart upload
 // through the GLOBAL fetch/FormData — the node-fetch imported above does not
 // accept web FormData bodies. Only the channel brief uses it; any failure
-// makes postDailyBrief fall back to its text posts.
+// makes postDailyBrief fall back to its combined text post.
 async function tgSendPhoto(chatId, buf, caption, replyMarkup) {
   const form = new globalThis.FormData();
   form.append("chat_id", String(chatId));
@@ -459,7 +468,10 @@ async function tgSendPhoto(chatId, buf, caption, replyMarkup) {
 
 // ---------- mount ----------
 export function mountTelegram(deps) {
-  const { app, limited, clientIp, getOverview, getRates, CATALOG } = deps;
+  const { app, limited, clientIp, getOverview, getRates, CATALOG, kvGet, kvSet } = deps;
+  // Optional clock override (used by the fixture tests); production
+  // callers omit it and get the real clock.
+  const nowFn = typeof deps.now === "function" ? deps.now : () => new Date();
   const noop = { checkBrief: async () => {}, postDailyBrief: async () => false };
   if (!TOKEN) {
     console.log("telegram bot: TELEGRAM_BOT_TOKEN not set — bot disabled (feature dark)");
@@ -592,20 +604,22 @@ export function mountTelegram(deps) {
 
   // Daily channel brief: rides the server's existing 5-minute alert/digest
   // cycle (server.js calls checkBrief from that interval). Fires at most once
-  // per UTC day, at/after 05:00 UTC = 08:00 Asia/Riyadh (the kit's morning
-  // bulletin slot). A skipped post (missing prices) does not consume the day.
+  // per RIYADH calendar day, inside the Riyadh morning window [08:00, 12:00).
+  // The dedupe day lives in Postgres (deps kvGet/kvSet -> app_kv) because the
+  // state file sits on an ephemeral filesystem that every redeploy wipes —
+  // the old file-only, UTC-day check re-fired the brief several times a day.
+  // A skipped post (missing prices) does not consume the day.
   async function postDailyBrief() {
     if (!CHANNEL) return false;
     let overview = null;
     try { overview = await getOverview(); } catch { return false; }
     const texts = buildBriefTexts({ overview, rates: getRates()?.rates || {} });
     if (!texts) { console.warn("telegram brief skipped: gold/silver price unavailable"); return false; }
-    const kb = (lang) => ({ inline_keyboard: [[{ text: lang === "ar" ? "📈 السعر المباشر" : "📈 Live prices", url: `${SITE}/${lang}/eg/gold/` }], [{ text: lang === "ar" ? "🔔 تنبيهات الأسعار" : "🔔 Price alerts", url: `${SITE}/${lang}/eg/gold/` }], [{ text: "🌐 radarprice.org", url: SITE }], [{ text: "🤖 قائمة الأسعار / Price menu", url: "https://t.me/RadarPriceGoldBot?start=menu" }]] });
     const kbPhoto = { inline_keyboard: [[{ text: "📈 السعر المباشر", url: `${SITE}/ar/eg/gold/` }, { text: "📈 Live prices", url: `${SITE}/en/eg/gold/` }], [{ text: "🌐 radarprice.org", url: SITE }], [{ text: "🤖 قائمة الأسعار / Price menu", url: "https://t.me/RadarPriceGoldBot?start=menu" }]] };
     // Preferred form: the daily brief card (our own /api/card/brief/today.png)
     // as a photo, the bilingual brief as its caption. Any failure — the card
-    // route erroring, the upload being rejected — falls back to the original
-    // text-only posts, so the brief itself is never lost.
+    // route erroring, the upload being rejected — falls back to the combined
+    // text post, so the brief itself is never lost.
     const assetCount = Object.values(overview?.items || {}).filter((v) => v && v.price != null).length;
     let posted = false;
     try {
@@ -616,21 +630,43 @@ export function mountTelegram(deps) {
       }
     } catch (e) { console.warn("telegram brief photo failed, falling back to text:", e.message || e); }
     if (!posted) {
-      await tgApi("sendMessage", { chat_id: CHANNEL, text: texts.ar, parse_mode: "HTML", disable_web_page_preview: false, reply_markup: kb("ar") });
-      await tgApi("sendMessage", { chat_id: CHANNEL, text: texts.en, parse_mode: "HTML", disable_web_page_preview: false, reply_markup: kb("en") });
+      // ONE combined bilingual message — Arabic block, divider, English
+      // block (the same composition buildBriefCaption uses for the photo
+      // caption) with the bilingual kbPhoto keyboard. The owner's format is
+      // a single combined post, never two separate language posts.
+      const combined = texts.combined || `${texts.ar}\n\n➖ ➖ ➖\n\n${texts.en}`;
+      await tgApi("sendMessage", { chat_id: CHANNEL, text: combined, parse_mode: "HTML", disable_web_page_preview: false, reply_markup: kbPhoto });
     }
     console.log("telegram brief posted to", CHANNEL, posted ? "(photo)" : "(text)");
     return true;
   }
+  // The dedupe day's key in app_kv (server.js), mirrored into the state file.
+  const BRIEF_DAY_KEY = "telegram:lastBriefDay";
+  let briefInFlight = false;
   async function checkBrief() {
     if (!CHANNEL) return;
-    const now = new Date();
-    if (now.getUTCHours() < 5) return; // 08:00 Asia/Riyadh
-    const today = now.toISOString().slice(0, 10);
-    if (state.lastBriefDay === today) return;
-    if (await postDailyBrief().catch((e) => { console.error("telegram brief error", e.message || e); return false; })) {
-      state.lastBriefDay = today; saveState();
-    }
+    if (briefInFlight) return; // a previous cycle's post is still in flight
+    briefInFlight = true;
+    try {
+      const { day, hour } = riyadhDayHour(nowFn());
+      if (hour < 8 || hour >= 12) return; // Riyadh morning window only
+      // Postgres wins over the state file: after a redeploy the file is
+      // empty, but the DB still knows today's brief already went out.
+      let storedDay = state.lastBriefDay || "";
+      if (typeof kvGet === "function") {
+        try { const v = await kvGet(BRIEF_DAY_KEY); if (v) storedDay = v; }
+        catch (e) { console.error("telegram brief kv read error", e.message || e); }
+      }
+      if (storedDay === day) return;
+      const posted = await postDailyBrief().catch((e) => { console.error("telegram brief error", e.message || e); return false; });
+      if (posted) {
+        state.lastBriefDay = day; saveState();
+        if (typeof kvSet === "function") {
+          try { await kvSet(BRIEF_DAY_KEY, day); }
+          catch (e) { console.error("telegram brief kv write error", e.message || e); }
+        }
+      }
+    } finally { briefInFlight = false; }
   }
 
   // Self-register the webhook on boot (idempotent): Telegram delivers updates
