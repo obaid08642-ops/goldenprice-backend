@@ -1982,14 +1982,37 @@ app.get("/widget.js", (req, res) => {
   res.type("application/javascript").set("Cache-Control", "public, max-age=3600").send(
     `(function(){var me=document.currentScript;var base=me?new URL(me.src).origin:location.origin;document.querySelectorAll("[data-gp-widget]").forEach(function(el){var sym=(el.getAttribute("data-gp-widget")||"GOLD").toUpperCase();var f=document.createElement("iframe");f.src=base+"/embed/"+encodeURIComponent(sym);f.width="300";f.height="118";f.style.border="0";f.style.borderRadius="12px";f.loading="lazy";f.title=sym+" price";el.appendChild(f);});})();`);
 });
-app.get("/embed/:symbol", (req, res) => {
+// Response contract for /embed/:symbol:
+//   known symbol, live price cached   -> 200, live render
+//   known symbol, live entry missing  -> 200, last-known render (overview history tier)
+//   known symbol, no price anywhere   -> 503 "Price temporarily unavailable."
+//   symbol not in the catalog         -> 404 "Unknown symbol." (the ONLY 404 case)
+app.get("/embed/:symbol", async (req, res) => {
   const sym = String(req.params.symbol || "").toUpperCase();
   const meta = BY_SYM[sym];
-  const v = get(sym);
-  if (!meta || !v) return res.status(404).type("html").send("<!doctype html><title>Not found</title><p>Unknown symbol.</p>");
-  const hist = (cache.history && cache.history[sym]) || [];
-  const prev = hist.length > 1 ? hist[hist.length - 2].value : null;
-  const chg = prev ? ((v.price - prev) / prev) * 100 : null;
+  // The 404 is reserved for symbols genuinely absent from the catalog (e.g. XAU).
+  if (!meta) return res.status(404).type("html").send("<!doctype html><title>Not found</title><p>Unknown symbol.</p>");
+  let v = get(sym);
+  let chg = null;
+  if (v) {
+    const hist = (cache.history && cache.history[sym]) || [];
+    const prev = hist.length > 1 ? hist[hist.length - 2].value : null;
+    chg = prev ? ((v.price - prev) / prev) * 100 : null;
+  } else {
+    // Known symbol whose live cache entry is missing (feed hiccup, admin
+    // cache clear, fresh restart): serve the overview's last-known price —
+    // the same history fallback the site and the share cards use — instead
+    // of killing the widget with a misleading "Unknown symbol." 404. The
+    // overview's changePct already applies the spot-vs-futures guard for
+    // gold/silver, so reuse it rather than recomputing from cache history.
+    const body = await getOverviewBody().catch(() => null);
+    const item = body && body.items ? body.items[sym] : null;
+    if (item && item.price != null) {
+      v = { price: item.price };
+      chg = item.changePct != null ? item.changePct : null;
+    }
+  }
+  if (!v) return res.status(503).type("html").send("<!doctype html><title>Price unavailable</title><p>Price temporarily unavailable.</p>");
   const perGram = meta.kind === "precious" ? `<div class="sub">$${(v.price / 31.1035).toFixed(2)} / gram</div>` : "";
   const site = process.env.SITE_URL || "#";
   const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
