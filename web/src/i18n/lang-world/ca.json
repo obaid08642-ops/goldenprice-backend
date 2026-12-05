@@ -1,0 +1,1201 @@
+{
+ "ui": {
+  "today": "avui",
+  "updated": "Actualitzat {t}",
+  "wl_title": "Llista de seguiment",
+  "wl_add": "Afegeix a la llista de seguiment",
+  "wl_remove": "Treu de la llista de seguiment",
+  "wl_empty": "Encara no segueixes cap actiu. Obre qualsevol pàgina de preus i toca l'estrella per afegir-lo aquí.",
+  "pwa_install": "Instal·la Radar Price",
+  "pwa_install_line": "Afegeix l'aplicació a la pantalla d'inici per accedir-hi més ràpid.",
+  "app_title": "Descarrega l'aplicació",
+  "app_sub": "Preus en directe, alertes i gràfics — directament a la pantalla d'inici.",
+  "app_ios_steps": "A Safari, toca la icona de compartir i després «Afegeix a la pantalla d'inici».",
+  "app_android_steps": "Al menú del navegador (⋮), toca «Instal·la l'aplicació» o «Afegeix a la pantalla d'inici».",
+  "push_btn": "Avisa'm",
+  "push_note": "Enviarem una notificació a aquest dispositiu quan el preu superi el teu objectiu. No cal compte ni correu electrònic.",
+  "push_saved": "Alerta desada. Avisarem aquest dispositiu una vegada quan el preu superi el teu objectiu.",
+  "push_err": "No s'ha pogut desar l'alerta. Comprova el preu i torna-ho a provar.",
+  "push_denied": "Les notificacions estan bloquejades. Permet les notificacions d'aquest lloc a la configuració del navegador i torna-ho a provar.",
+  "push_unsupported": "Aquest navegador no admet notificacions del dispositiu.",
+  "push_mine": "Les alertes del teu dispositiu",
+  "push_del": "Suprimeix l'alerta",
+  "push_digest": "Resum diari de preus",
+  "push_digest_note": "Una notificació curta cada matí amb els preus que segueixes — o amb els principals moviments del dia si encara no tens alertes.",
+  "push_digest_title": "El teu resum diari",
+  "push_digest_body": "Preus ara: {items}",
+  "delayed": "Amb retard",
+  "per": "per {u}",
+  "u_gram": "gram",
+  "u_ounce": "unça",
+  "u_kilo": "quilo",
+  "u_tola": "tola",
+  "u_ton": "tona mètrica",
+  "u_barrel": "barril",
+  "u_mmbtu": "MMBtu",
+  "u_gallon": "galó",
+  "u_bushel": "bushel",
+  "u_lb": "lliura",
+  "u_cwt": "hundredweight",
+  "u_coin": "moneda",
+  "u_point": "punts",
+  "global_vs_local": "Preu global vs. preu local",
+  "global_price": "Preu global",
+  "local_estimate": "Estimació local",
+  "est_retail": "Preu de venda estimat, cost de fabricació inclòs",
+  "est_note": "Només una estimació. Les botigues difereixen en impostos, costos de fabricació i marges.",
+  "karat_title": "{a} per quirat",
+  "karat": "Quirat",
+  "purity": "Puresa",
+  "price": "Preu",
+  "currencies_title": "Preu de {a} en altres monedes",
+  "col_ounce": "Per unça",
+  "col_gram": "Per gram",
+  "col_24h": "24 h",
+  "col_7d": "7 dies",
+  "markets_title": "Metalls, energia, agricultura i criptomonedes",
+  "markets_sub": "Preus en directe en {cur}",
+  "list_title": "Preus de metalls, energia, matèries primeres i criptomonedes a {country}",
+  "list_desc": "Preus en directe d'or, plata, platí, coure, petroli, gas, blat, cafè, índexs borsaris, Bitcoin i més en {cur}.",
+  "alerts_title": "Alertes de preu",
+  "alerts_desc": "Rep un avís quan el preu arribi al teu objectiu, al telèfon o per correu electrònic.",
+  "alerts_cta": "Crea una alerta",
+  "search_ph": "Cerca, p. ex., preu de {a} a {country}…",
+  "search_btn": "Cerca",
+  "r1d": "1D",
+  "r1w": "1S",
+  "r1m": "1M",
+  "r1y": "1A",
+  "r5y": "5A",
+  "rall": "Tot",
+  "geo_ask": "Vols mostrar els preus de {country} en {cur}?",
+  "geo_yes": "Sí, canvia",
+  "geo_no": "No, gràcies",
+  "footer_note": "Els preus són indicatius i poden tenir retard. No és assessorament d'inversió.",
+  "about": "Quant a",
+  "privacy": "Política de privadesa",
+  "contact": "Contacte",
+  "theme": "Tema",
+  "language": "Idioma",
+  "country": "País",
+  "faq_title": "Preguntes freqüents",
+  "q1": "Quin és el preu de {a} a {country} avui?",
+  "a1": "El preu de {a} a {country} avui és de {p} {cur} per {u}. És el preu global al comptat convertit al tipus de canvi més recent i s'actualitza cada pocs minuts.",
+  "q2": "Per què el preu local és diferent del preu global?",
+  "a2": "Les botigues afegeixen costos de fabricació, impostos, drets d'importació i un marge del venedor sobre el preu global al comptat, de manera que el preu de venda a {country} sol ser més alt.",
+  "q3": "Amb quina freqüència s'actualitza el preu?",
+  "a3": "Els preus de mercat en directe s'actualitzen cada pocs minuts. Els preus sense font en directe s'actualitzen manualment i mostren l'hora de la darrera actualització.",
+  "cs_faq1_q": "Quant costa la benzina a {country}?",
+  "cs_faq1_a": "Un litre de benzina (95 octans) costa {petrol} a {country} — uns {usd} dòlars americans. La xifra és de {src}, a data de {date}, convertida al tipus de canvi actual.",
+  "cs_faq2_q": "Quant costa l'electricitat domèstica a {country}?",
+  "cs_faq2_a": "Les llars de {country} paguen una mitjana de {elec} per kWh, amb tots els impostos inclosos ({period}; font: {src}).",
+  "cs_faq3_q": "Quant costa un Big Mac a {country}?",
+  "cs_faq3_a": "Un Big Mac costa {price} a {country} — uns {usd} dòlars americans (índex Big Mac de The Economist, {date}). És una manera senzilla de comparar el cost de la vida entre països.",
+  "cs_faq4_q": "Amb quina freqüència s'actualitzen aquests preus?",
+  "cs_faq4_a": "Els preus del combustible, l'electricitat i el Big Mac canvien lentament, de manera que s'actualitzen cada pocs mesos — i cada xifra només es mostra on existeix una font publicada, amb la data i la font indicades en aquesta pàgina.",
+  "cn_faq1_q": "Quin és avui el valor en or de les monedes a {country}?",
+  "cn_faq1_a": "Cada moneda de dalt es valora pel seu contingut d'or pur al preu al comptat en directe. Un gram d'or pur val avui {gram} a {country}, i la taula multiplica el pes d'or pur de cada moneda per aquest valor.",
+  "cn_faq2_q": "Per què els venedors cobren més que els valors que es mostren aquí?",
+  "cn_faq2_a": "Els valors d'aquesta pàgina compten només el contingut d'or, al preu al comptat en directe. Els preus dels venedors afegeixen primes, costos de fabricació i impostos, de manera que són més alts.",
+  "cn_faq3_q": "Com es calcula el valor en or d'una moneda?",
+  "cn_faq3_a": "El pes de la moneda es multiplica per la seva llei per obtenir el seu contingut d'or pur en grams, i aquest pes es valora al preu en directe de l'or per gram.",
+  "rt_faq1_q": "Quin és avui el tipus de canvi del dòlar americà a {country}?",
+  "rt_faq1_a": "Un dòlar americà equival a {usd} {cur} al tipus de canvi mitjà de mercat d'avui. Fes servir el convertidor de dalt per convertir qualsevol import entre les monedes d'aquesta pàgina.",
+  "rt_faq2_q": "Què és el tipus de canvi mitjà de mercat?",
+  "rt_faq2_a": "És el punt mitjà entre els preus de compra i de venda d'una moneda al mercat global — el tipus al qual els bancs comercien entre ells. Els bancs i les cases de canvi afegeixen un marge, de manera que el tipus que obtens quan canvies diners de veritat és menys favorable.",
+  "rt_faq3_q": "Amb quina freqüència s'actualitzen aquests tipus de canvi?",
+  "rt_faq3_a": "Els tipus de canvi d'aquesta pàgina són tipus mitjans de mercat i s'actualitzen cada hora.",
+  "cl_faq1_q": "Com calculo el valor del meu or a {country}?",
+  "cl_faq1_a": "Introdueix el pes i el quirat a la calculadora d'or de dalt. Valora el teu or a partir del preu global en directe — actualment {p} {cur} per {u} per a l'or de 24 quirats — escalat segons la puresa del quirat que triïs.",
+  "cl_faq2_q": "Quant zakat s'ha de pagar per l'or i la plata?",
+  "cl_faq2_a": "El zakat és el 2,5% del valor, a pagar quan el teu or arriba al nisab de 85 grams — 595 grams per a la plata — i l'has tingut durant un any lunar. La calculadora de zakat de dalt ho calcula a partir dels preus d'avui. Això és una guia; consulta un erudit sobre el teu cas.",
+  "cl_faq3_q": "Per què una botiga ofereix menys que el valor de la calculadora?",
+  "cl_faq3_a": "La calculadora es basa en el preu global al comptat. Les botigues paguen menys que això per l'or usat, perquè dedueixen els costos de fabricació i el seu propi marge.",
+  "title": "Preu de {a} a {country} avui | per {u} en {cur}",
+  "desc": "Preu en directe de {a} a {country} en {cur}: per gram, unça i quilo, gràfic de preus i el preu global vs. local. S'actualitza cada pocs minuts.",
+  "title_idx": "Índex {a} avui | valor en directe i gràfic",
+  "desc_idx": "Valor en directe de l'índex {a}, canvi diari i gràfic de preus. S'actualitza cada pocs minuts.",
+  "history_note": "L'historial es construeix a partir dels tancaments diaris.",
+  "unit_label": "Unitat",
+  "sample_note": "Dades de mostra",
+  "nav_all": "Mercats",
+  "nav_rates": "Divises",
+  "nav_calc": "Calculadores",
+  "cat_precious": "Metalls preciosos",
+  "cat_industrial": "Metalls industrials",
+  "cat_energy": "Energia",
+  "cat_agri": "Agricultura",
+  "cat_index": "Índexs borsaris",
+  "cat_crypto": "Criptomonedes",
+  "bars_title": "Lingots i monedes de {a}: preu de compra i de venda en {cur}",
+  "bar_size": "Mida",
+  "bar_buy": "Compra al venedor",
+  "bar_sell": "Revenda",
+  "bar_prem": "Prima sobre el preu al comptat",
+  "bars_note": "Preus típics de venedor basats en el preu global més la prima habitual. Els preus reals varien segons la botiga i el dia.",
+  "used_title": "{a} usat i de rebuig: preu de recompra per gram en {cur}",
+  "used_note": "Les joies usades solen recomprar-se per sota del preu de nou. Aquestes són estimacions típiques.",
+  "used_col": "Recompra per gram",
+  "ladder_title": "Lingots de {a} per pes: valor de fusió i preu de botiga estimat en {cur}",
+  "shop_title": "Comprar {a} nou vs. vendre'l usat: preus de botiga per gram en {cur}",
+  "est_median_making": "Base d'estimació global: cost de fabricació mitjà del {p}%.",
+  "est_median_used": "Base d'estimació global: descompte mitjà de l'or usat del {p}%.",
+  "est_size_note": "Les mides sense prima investigada (mitja unça, tola) mostren només el valor de fusió.",
+  "rates_title": "Tipus de canvi contra {cur}",
+  "rates_sub": "Tipus mitjans de mercat, actualitzats cada hora",
+  "rates_desc": "Tipus de canvi en directe de les principals monedes del món contra {cur}, més un convertidor de moneda.",
+  "rates_page_title": "Tipus de canvi i convertidor de moneda a {country}",
+  "conv_title": "Convertidor de moneda",
+  "conv_amount": "Import",
+  "conv_from": "De",
+  "conv_to": "A",
+  "conv_result": "{amount} {from} = {value} {to}",
+  "calc_page_title": "Calculadora d'or i calculadora de zakat a {country}",
+  "calc_page_desc": "Calcula el valor del teu or per pes i quirat en {cur}, i comprova el zakat sobre l'or i la plata amb els preus d'avui.",
+  "calc_title": "Calculadora del valor de l'or",
+  "calc_weight": "Pes",
+  "calc_unit": "Unitat",
+  "calc_karat": "Quirat",
+  "calc_value": "Valor estimat",
+  "calc_note": "Basat en el preu global. Les botigues paguen menys que això per l'or usat.",
+  "scrap_title": "Calculadora d'or de rebuig",
+  "scrap_discount": "Descompte del venedor %",
+  "scrap_melt": "Valor de fusió",
+  "tax_title": "Calculadora d'impostos i drets sobre l'or",
+  "tax_type": "Tipus d'article",
+  "tax_bullion": "Lingots (barres i monedes)",
+  "tax_jewelry": "Joieria",
+  "tax_duty": "Dret d'importació",
+  "tax_vat": "IVA / GST",
+  "tax_total": "Total amb impostos inclosos",
+  "tax_nodata": "Encara no hi ha dades fiscals investigades per a aquesta selecció.",
+  "zakat_title": "Zakat sobre l'or i la plata",
+  "zakat_nisab_gold": "Nisab d'or (85 grams)",
+  "zakat_nisab_silver": "Nisab de plata (595 grams)",
+  "zakat_gold_g": "El teu or, en grams (equivalent a 24K)",
+  "zakat_silver_g": "La teva plata, en grams",
+  "zakat_due": "Zakat a pagar (2,5%)",
+  "zakat_note": "El zakat es paga sobre la riquesa tinguda durant un any lunar per sobre del nisab. Això és una guia; consulta un erudit sobre el teu cas.",
+  "zakat_below": "Per sota del nisab: no s'ha de pagar zakat per aquest import.",
+  "related_title": "Cerques populars",
+  "retail_basis": "Basat en {n} fonts locals, comprovat el {d}.",
+  "u_share": "acció",
+  "u_rate": "tipus",
+  "u_mbf": "1.000 peus taula",
+  "cat_stock": "Accions",
+  "cat_forex": "Parells de divises",
+  "cat_construction": "Materials de construcció",
+  "perf_title": "Rendiment",
+  "p_7d": "1 setmana",
+  "p_30d": "1 mes",
+  "p_90d": "3 mesos",
+  "p_ytd": "Des de principi d'any",
+  "p_1y": "1 any",
+  "p_5y": "5 anys",
+  "range52": "Interval de 52 setmanes",
+  "ath": "El més alt de les nostres dades",
+  "atl": "El més baix de les nostres dades",
+  "since": "Historial des del {d}",
+  "about_title": "Quant a {a}",
+  "drivers_title": "Què mou el preu",
+  "uses_title": "Per a què es fa servir",
+  "source_note": "Font: {s}. Els preus són indicatius i poden tenir retard.",
+  "about_stock": "Les accions de {a} cotitzen en {c}. La pàgina mostra el darrer preu amb retard, el canvi d'avui i en períodes més llargs, i el mateix preu convertit a altres monedes.",
+  "about_forex": "{a} mostra quant de la segona moneda compra una unitat de la primera. Els tipus es mouen amb els tipus d'interès, la inflació, el comerç i les notícies econòmiques dels dos països.",
+  "about_crypto": "{a} és una criptomoneda. El seu preu el fixa la negociació a les borses les 24 hores i pot canviar ràpidament. La pàgina mostra el preu en directe, el canvi en diferents períodes i el preu en altres monedes.",
+  "about_commodity": "{a} és una matèria primera negociada. El seu preu segueix l'oferta, la demanda, el temps, les monedes i les notícies. La pàgina mostra el preu més recent, el canvi en diferents períodes i el preu en altres monedes.",
+  "about_index": "{a} mesura el rendiment d'una cistella d'accions. El valor és en punts de l'índex i es mou amb els preus de les accions de les seves empreses.",
+  "tail_list_title": "Accions, criptomonedes, parells de divises i més matèries primeres",
+  "tail_list_desc": "Preus en directe d'accions globals, més criptomonedes, parells de divises i matèries primeres addicionals, amb gràfics i rendiment.",
+  "tail_title": "Preu de {a} avui | valor en directe i gràfic",
+  "tail_desc": "Preu en directe de {a} amb gràfic i rendiment a 1 setmana, 1 mes, 1 any i més. S'actualitza cada pocs minuts.",
+  "nav_dev": "Desenvolupadors",
+  "nav_compare": "Compara",
+  "terms": "Condicions d'ús",
+  "disclaimer": "Avís legal",
+  "cookies": "Política de galetes",
+  "developers": "API per a desenvolupadors",
+  "alert_title": "Rep una alerta de preu",
+  "alert_email": "El teu correu electrònic",
+  "alert_target": "Preu objectiu ({cur})",
+  "alert_above": "Puja per sobre de",
+  "alert_below": "Baixa per sota de",
+  "alert_submit": "Crea l'alerta",
+  "alert_ok": "Alerta desada. T'enviarem un correu una vegada quan el preu superi el teu objectiu.",
+  "alert_err": "No s'ha pogut desar l'alerta. Comprova el correu i el preu i torna-ho a provar.",
+  "alert_privacy": "Només fem servir el teu correu per enviar-te aquesta alerta.",
+  "contact_title": "Envia'ns un missatge",
+  "contact_name": "El teu nom",
+  "contact_email": "El teu correu electrònic",
+  "contact_msg": "Missatge",
+  "contact_send": "Envia",
+  "contact_ok": "Gràcies. El teu missatge s'ha enviat.",
+  "contact_err": "No s'ha pogut enviar el missatge. Torna-ho a provar més tard.",
+  "dev_title": "API de preus gratuïta",
+  "dev_desc": "Fes servir els nostres preus a la teva pròpia aplicació o lloc web. Les claus gratuïtes cobreixen tots els actius que seguim i estan limitades a 150 sol·licituds al mes. Si us plau, cita el lloc.",
+  "dev_endpoints": "Punts de connexió (Endpoints)",
+  "dev_request": "Obtén una clau d'API gratuïta",
+  "dev_email": "El teu correu electrònic",
+  "dev_purpose": "Què construiràs?",
+  "dev_get": "Obtén la clau",
+  "dev_key": "La teva clau d'API (desa-la ara, es mostra una sola vegada)",
+  "dev_err": "No s'ha pogut crear una clau. Comprova el correu i torna-ho a provar.",
+  "dev_usage": "Envia la clau a la capçalera x-api-key.",
+  "cmp_title": "Compara dos actius",
+  "cmp_a": "Primer actiu",
+  "cmp_b": "Segon actiu",
+  "cmp_ratio": "Ràtio (el primer dividit pel segon)",
+  "cmp_now": "Ara",
+  "cmp_desc": "Compara dos actius qualssevol: la ràtio entre ells al llarg del temps, per exemple la ràtio or/plata.",
+  "cmp_page_title": "Compara preus i ràtios a {country}",
+  "roi_title": "Calculadora de beneficis",
+  "roi_buy": "Preu de compra",
+  "roi_amount": "Quantitat",
+  "roi_now": "Preu actual",
+  "roi_profit": "Benefici o pèrdua",
+  "roi_pct": "Rendibilitat",
+  "units_title": "Convertidor d'unitats",
+  "units_value": "Valor",
+  "units_from": "De",
+  "units_to": "A",
+  "calc_tools_desc": "Calculadores per al valor de l'or, el zakat, el benefici i les unitats.",
+  "nav_costs": "Costos",
+  "costs_title": "Cost de la vida a {country}: preus de combustible, electricitat i Big Mac",
+  "costs_desc": "Darrers preus de carburant, tarifa d'electricitat domèstica i preu del Big Mac a {country}, en {cur}, amb les fonts.",
+  "fuel_h": "Preus del combustible",
+  "petrol95": "Benzina (95 octans)",
+  "diesel": "Dièsel",
+  "lpg": "GLP (gas liquat)",
+  "per_litre": "per litre",
+  "elec_h": "Electricitat domèstica",
+  "elec_note": "Preu mitjà domèstic per kWh amb tots els impostos inclosos",
+  "per_kwh": "per kWh",
+  "bigmac_h": "Preu del Big Mac",
+  "bigmac_note": "Un Big Mac a {country}, una manera senzilla de comparar el cost de la vida",
+  "costs_asof": "Dades a data de {date}",
+  "costs_source": "Font: {src}",
+  "costs_note": "Aquestes xifres canvien lentament, s'actualitzen cada pocs mesos i només es mostren on existeix una font publicada.",
+  "u_sheet": "làmina",
+  "u_m3": "metre cúbic",
+  "nav_coins": "Monedes i unitats",
+  "coins_title": "Monedes d'or i unitats a {country}: valor del contingut d'or",
+  "coins_desc": "Valor del contingut d'or de monedes populars i unitats d'or locals a {country}, en {cur}, basat en el preu en directe de l'or.",
+  "coin_weight": "Pes",
+  "coin_fine": "Llei",
+  "coin_pure": "Or pur",
+  "coin_value": "Valor en or",
+  "coins_note": "Només el contingut d'or, al preu al comptat en directe. Els preus dels venedors afegeixen primes, costos de fabricació i impostos, de manera que són més alts.",
+  "fc_title": "Previsió del preu de l'or",
+  "fc_desc": "Què preveuen els principals bancs per al preu de l'or: cada objectiu publicat amb la seva font i data, el moviment implícit des del preu d'avui i l'interval de 52 setmanes de l'or.",
+  "fc_table": "Previsions dels bancs per al preu de l'or",
+  "fc_bank": "Banc",
+  "fc_target": "Objectiu",
+  "fc_horizon": "Horitzó",
+  "fc_published": "Publicat",
+  "fc_implied": "Moviment implícit",
+  "fc_current": "Preu de l'or avui",
+  "fc_note": "Una previsió és l'estimació de qui la publica segons les seves hipòtesis declarades, no una promesa. Els bancs revisen aquests objectius durant l'any, i les revisions formen part del panorama.",
+  "fc_context": "L'or en context",
+  "fc_hi52": "Màxim de 52 setmanes",
+  "fc_lo52": "Mínim de 52 setmanes",
+  "fc_ath": "Màxim històric",
+  "fc_ytd": "Aquest any",
+  "fc_source": "Font",
+  "fc_drivers": "En què es basen les previsions",
+  "fc_h_end2026": "Finals del 2026",
+  "fc_h_q42026": "Mitjana del Q4 del 2026",
+  "fc_h_end2027": "Finals del 2027",
+  "fc_h_h22026": "Segona meitat del 2026",
+  "fc_faq1_q": "Quina és la previsió del preu de l'or per al 2026?",
+  "fc_faq1_a": "No hi ha una única previsió. Els bancs seguits a dalt publiquen objectius de {low} a {high} dòlars americans per unça per a finals del 2026, cadascun amb hipòtesis diferents sobre les compres dels bancs centrals, els tipus d'interès i el dòlar.",
+  "fc_faq2_q": "Les previsions dels bancs sobre l'or es compleixen?",
+  "fc_faq2_a": "Sovint no exactament. El 2025 els objectius publicats dels bancs van quedar per sota d'on l'or va acabar realment l'any. Tracta cada objectiu com l'escenari d'un banc i observa com es revisa.",
+  "dv_title": "API de preus gratuïta per a or, metalls, cripto, matèries primeres, accions i divises",
+  "dv_desc": "API JSON gratuïta i de pagament amb preus en directe i historial de 5 anys per a or, plata, metalls industrials, petroli, cultius, 39 criptomonedes, accions, índexs i 166 monedes. Demana una clau gratuïta en un minut.",
+  "dv_intro": "Fes servir els nostres preus a la teva aplicació, full de càlcul, bot o lloc web. JSON sobre HTTPS, 5 anys d'historial diari, 166 monedes. Demana una clau gratuïta a sota; els plans de pagament augmenten els límits, i Pro, Business i Local desbloquegen totes les categories — inclosos els preus industrials, agrícoles, d'accions i d'índexs que la majoria d'API no venen.",
+  "dv_baseurl": "URL base",
+  "dv_spec": "Especificació OpenAPI",
+  "dv_plans": "Plans",
+  "dv_plan": "Pla",
+  "dv_price": "Preu",
+  "dv_reqmo": "Sol·licituds / mes",
+  "dv_permin": "Per minut",
+  "dv_assets_col": "Actius",
+  "dv_maxage": "Antiguitat màxima de les dades",
+  "dv_free_word": "Gratuït",
+  "dv_scope_starter": "Metalls preciosos, cripto, energia i divises",
+  "dv_scope_local": "Tots els actius + preus locals per país",
+  "dv_scope_all": "Tots els actius",
+  "dv_plans_note": "Preus en USD al mes i poden canviar. Les claus gratuïtes necessiten aprovació; les claus de pagament s'activen automàticament després de confirmar-se el pagament. Límits empresarials o superiors:",
+  "dv_app_note": "Els plans de pagament no es venen dins de l'aplicació. Per subscriure't o renovar, obre la pàgina de desenvolupadors al nostre lloc web — el teu pla i la teva clau d'API hi són exactament iguals.",
+  "dv_app_btn": "Obre el lloc web",
+  "dv_contact_us": "contacta'ns",
+  "dv_getkey": "Obtén una clau",
+  "dv_email": "Correu electrònic",
+  "dv_plan_label": "Pla",
+  "dv_free_approval": "(gratuït, cal aprovació)",
+  "dv_paywith": "Paga amb",
+  "dv_card": "Targeta / PayPal (a tot el món)",
+  "dv_crypto": "Cripto (USDT, BTC, ETH...)",
+  "dv_need": "Què necessites?",
+  "dv_everything": "Tot",
+  "dv_syms_label": "O actius concrets (símbols separats per comes, p. ex. GOLD, SILVER, BTC)",
+  "dv_purpose": "Què construiràs? (opcional)",
+  "dv_req_free": "Demana la clau gratuïta",
+  "dv_continue": "Continua cap al pagament",
+  "dv_your_request": "La teva sol·licitud",
+  "dv_req_id": "ID de sol·licitud",
+  "dv_status_code": "Codi d'estat",
+  "dv_check": "Comprova l'estat",
+  "dv_approved": "Aprovada. La teva clau d'API:",
+  "dv_pending": "Pendent d'aprovació. Desa l'ID de sol·licitud {id} i el codi d'estat {token} per comprovar-ho més tard.",
+  "dv_awaiting": "S'està esperant la confirmació del pagament. Torna-ho a comprovar d'aquí a un minut.",
+  "dv_rejected": "Rebutjada. {note}",
+  "dv_status": "Estat: {status}",
+  "dv_notfound": "No s'ha trobat. Comprova l'ID i el codi.",
+  "dv_received": "Sol·licitud rebuda.",
+  "dv_wrong": "Alguna cosa ha anat malament. Torna-ho a provar.",
+  "dv_quick": "Inici ràpid",
+  "dv_endpoint": "Punt de connexió (Endpoint)",
+  "dv_returns": "Retorna",
+  "dv_ep_overview": "Darrer preu, canvi diari, rendiment (1 setmana a 5 anys), interval de 52 setmanes i de tots els temps, i minigràfic de 7 dies per a cada actiu del teu abast",
+  "dv_ep_chart": "Historial diari (valor, obertura, màxim, mínim)",
+  "dv_ep_rates": "166 tipus de canvi contra USD, actualitzats cada hora",
+  "dv_ep_symbols": "Cada símbol i si la teva clau el cobreix",
+  "dv_ep_usage": "El teu pla, abast i ús d'avui",
+  "dv_headers_note": "Capçaleres a cada resposta: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Si superes el límit reps un HTTP 429. Si us plau, desa les respostes a la memòria cau i cita el lloc.",
+  "dv_supported": "Actius admesos",
+  "dv_faq_title": "Preguntes freqüents",
+  "dv_cat_precious": "Metalls preciosos (or, plata, platí, pal·ladi)",
+  "dv_cat_industrial": "Metalls industrials (coure, níquel, zinc, liti...)",
+  "dv_cat_energy": "Energia (petroli, gas, combustibles)",
+  "dv_cat_agri": "Agricultura (blat, cafè, sucre...)",
+  "dv_cat_crypto": "Criptomonedes",
+  "dv_cat_stock": "Accions",
+  "dv_cat_index": "Índexs borsaris",
+  "dv_cat_forex": "Parells de divises",
+  "dv_k_precious": "metalls preciosos",
+  "dv_k_industrial": "metalls industrials",
+  "dv_k_energy": "energia",
+  "dv_k_agri": "agricultura",
+  "dv_k_crypto": "criptomonedes",
+  "dv_k_stock": "accions",
+  "dv_k_index": "índexs",
+  "dv_k_forex": "parells de divises",
+  "dv_faq1_q": "L'API de preus és realment gratuïta?",
+  "dv_faq1_a": "Sí. El pla Gratuït cobreix tots els actius que seguim — incloses matèries primeres de cua llarga que la majoria d'API de preus no ofereixen en absolut — amb 150 sol·licituds al mes. Les claus gratuïtes s'aproven manualment, normalment en un dia, i et demanem que citis el lloc.",
+  "dv_faq2_q": "Com de fresques són les dades?",
+  "dv_faq2_a": "Els futurs, les accions i els índexs s'actualitzen aproximadament cada 15 minuts, les criptomonedes principals gairebé en temps real, i alguns metalls industrials cada poques hores. Cap pla ofereix dades tic a tic. Cada resposta inclou l'hora d'actualització.",
+  "dv_faq3_q": "Quins actius es cobreixen?",
+  "dv_faq3_a": "{n} actius: {list}, més els tipus de canvi de 166 monedes.",
+  "dv_faq4_q": "Com funcionen els plans de pagament?",
+  "dv_faq4_a": "Tria un pla i les categories que necessites, paga amb targeta (a tot el món) o amb cripto, i la teva clau s'activa automàticament quan es confirma el pagament.",
+  "dv_faq5_q": "Puc obtenir preus de botigues locals en lloc de només preus mundials?",
+  "dv_faq5_a": "Sí — el pla Local afegeix dades de venda per país a través de /v1/local: impostos sobre l'or i la plata, drets d'importació, costos de fabricació i primes de lingots, cadascun amb la seva font oficial i data de verificació, per als països que triïs. La majoria d'aquests països no els ven cap altra API.",
+  "dv_faq6_q": "Puc obtenir dades històriques?",
+  "dv_faq6_a": "Sí, historial diari de fins a uns 5 anys per a la majoria d'actius a través de /v1/chart.",
+  "nw_title": "Notícies de mercat i resum diari",
+  "nw_desc": "Resum diari de mercat calculat a partir de preus en directe, previsions dels bancs per a l'or i titulars del World Gold Council, la LBMA i el Silver Institute.",
+  "nw_brief_h": "Resum de mercat d'avui",
+  "share_btn": "Comparteix",
+  "brief_movers": "Els que més es mouen",
+  "nw_brief_sub": "Calculat a partir de les nostres pròpies dades de preus — sense opinions, només els números.",
+  "nw_targets_h": "Previsions dels bancs per a l'or",
+  "nw_targets_sub": "Què esperen els principals bancs per a l'or — seguit amb fonts i dates.",
+  "nw_targets_link": "Pàgina completa de previsions",
+  "nw_news_h": "Des del sector",
+  "nw_news_sub": "Titulars del World Gold Council, la LBMA i el Silver Institute, cadascun enllaçat a la seva font.",
+  "nw_source": "Font",
+  "nw_empty": "Els titulars no estan disponibles ara mateix — torna-ho a comprovar d'aquí a una estona.",
+  "nw_updated": "Actualitzat {t}",
+  "ct_line": "Línia",
+  "ct_candles": "Espelmes",
+  "chart_expand": "Amplia el gràfic",
+  "chart_close": "Surt de la pantalla completa",
+  "hist_title": "Historial de preus",
+  "hist_date": "Data",
+  "hist_close": "Tancament",
+  "hist_change": "Canvi",
+  "cat_more": "Mostra'n més",
+  "cat_less": "Mostra'n menys",
+  "app_dl_cta": "Descarrega l'aplicació — toca aquí",
+  "app_dl_pc": "Per a aquest ordinador",
+  "app_dl_phone": "Versió mòbil",
+  "app_dl_pc_steps": "Per instal·lar en aquest ordinador: obre el menú del navegador i tria «Instal·la l'aplicació» — o fes clic a la icona d'instal·lació a l'extrem dret de la barra d'adreces.",
+  "app_dl_qr": "Apunta la càmera del telèfon al codi per obtenir l'aplicació"
+ },
+ "assets": {
+  "gold": "Or",
+  "silver": "Plata",
+  "platinum": "Platí",
+  "palladium": "Pal·ladi",
+  "copper": "Coure",
+  "aluminum": "Alumini",
+  "nickel": "Níquel",
+  "zinc": "Zinc",
+  "lead": "Plom",
+  "tin": "Estany",
+  "cobalt": "Cobalt",
+  "lithium": "Liti",
+  "uranium": "Urani",
+  "iron-ore": "Mineral de ferro",
+  "steel": "Acer",
+  "wti-oil": "Petroli cru WTI",
+  "brent-oil": "Petroli cru Brent",
+  "natural-gas": "Gas natural",
+  "gasoline": "Benzina",
+  "heating-oil": "Gasoli de calefacció",
+  "wheat": "Blat",
+  "corn": "Blat de moro",
+  "soybeans": "Soja",
+  "rice": "Arròs",
+  "sugar": "Sucre",
+  "coffee": "Cafè",
+  "cocoa": "Cacau",
+  "cotton": "Cotó",
+  "bitcoin": "Bitcoin",
+  "ethereum": "Ethereum",
+  "bnb": "BNB",
+  "xrp": "XRP",
+  "solana": "Solana",
+  "cardano": "Cardano",
+  "dogecoin": "Dogecoin",
+  "tron": "TRON",
+  "polkadot": "Polkadot",
+  "chainlink": "Chainlink",
+  "litecoin": "Litecoin",
+  "avalanche": "Avalanche",
+  "sp500": "S&P 500",
+  "nasdaq": "Nasdaq Composite",
+  "dow-jones": "Dow Jones",
+  "ftse-100": "FTSE 100",
+  "dax": "DAX",
+  "cac-40": "CAC 40",
+  "nikkei-225": "Nikkei 225",
+  "hang-seng": "Hang Seng",
+  "shanghai": "Shanghai Composite",
+  "nifty-50": "Nifty 50",
+  "sensex": "Sensex",
+  "egx30": "EGX 30",
+  "tasi": "Tadawul All Share (TASI)",
+  "bist-100": "BIST 100",
+  "bovespa": "Bovespa",
+  "asx-200": "ASX 200",
+  "tsx": "S&P/TSX Composite",
+  "kospi": "KOSPI",
+  "euro-stoxx-50": "Euro Stoxx 50",
+  "soybean-oil": "Oli de soja",
+  "soybean-meal": "Farina de soja",
+  "oats": "Civada",
+  "orange-juice": "Suc de taronja",
+  "live-cattle": "Bestiar viu",
+  "feeder-cattle": "Bestiar d'engreix",
+  "lean-hogs": "Porcs magres",
+  "milk": "Llet (Classe III)",
+  "lumber": "Fusta",
+  "coal": "Carbó (Newcastle)",
+  "tea": "Te",
+  "palm-oil": "Oli de palma",
+  "coconut-oil": "Oli de coco",
+  "sunflower-oil": "Oli de gira-sol",
+  "rapeseed-oil": "Oli de colza",
+  "rubber": "Cautxú natural",
+  "urea": "Fertilitzant d'urea",
+  "dap": "Fertilitzant DAP",
+  "potash": "Potassa (clorur de potassi)",
+  "phosphate-rock": "Roca fosfàtica",
+  "beef": "Carn de vedella",
+  "chicken": "Pollastre",
+  "banana": "Plàtans",
+  "orange": "Taronges",
+  "fish-meal": "Farina de peix",
+  "plywood": "Contraxapat",
+  "sawnwood": "Fusta serrada (Malàisia)"
+ },
+ "kw": {
+  "price": "preu",
+  "today": "avui",
+  "live": "en directe",
+  "rate": "tipus",
+  "per_gram": "per gram",
+  "ounce": "unça",
+  "bar": "lingot",
+  "used": "usat",
+  "karat": "quirat",
+  "chart": "gràfic",
+  "convert": "convertidor",
+  "calculator": "calculadora",
+  "zakat": "zakat",
+  "forecast": "previsió",
+  "futures": "futurs",
+  "history": "historial",
+  "jewelry": "joieria",
+  "news": "notícies",
+  "scrap": "rebuig",
+  "world": "món"
+ },
+ "legal": {
+  "about": [
+   "{site} mostra preus en directe d'or, plata, altres metalls, energia, cultius, accions, índexs, criptomonedes i divises en la teva pròpia moneda, per a molts països i idiomes.",
+   "Els preus provenen de fonts de dades de mercat públiques i s'actualitzen cada pocs minuts. Alguns preus s'actualitzen des de pàgines públiques o manualment i mostren la seva font.",
+   "Les estimacions locals de venda afegeixen impostos típics, costos de fabricació i primes dels venedors al preu global, amb les fonts i la data indicades. Són estimacions, no ofertes.",
+   "També oferim calculadores per al valor de l'or, el zakat, el benefici i les unitats, un convertidor de moneda i alertes de preu."
+  ],
+  "privacy": [
+   "Radar Price és proporcionat per Radar Price. El lloc no té comptes ni inicis de sessió. Si fas servir el formulari de contacte, configures una alerta de preu o demanes una clau d'API, desem les dades que ens dones (com ara la teva adreça de correu electrònic) només per fer funcionar aquella funció. Les teves eleccions d'idioma, país i tema es desen al teu navegador.",
+   "Els anuncis, quan estan activats, els serveix Google AdSense, que pot fer servir galetes per mostrar anuncis rellevants. Pots gestionar-ho a la configuració d'anuncis de Google.",
+   "Comptem les visites amb el nostre propi comptador de primera part. Per a cada visualització de pàgina desem només la ruta de la pàgina, el nom del lloc de referència, el país, el tipus de dispositiu i l'idioma. Aquest comptador mai no desa adreces IP, galetes ni res que t'identifiqui, i aquestes estadístiques només es fan servir de manera agregada per millorar el lloc.",
+   "Fem servir Google Analytics per entendre, de manera agregada, com els visitants fan servir el lloc. Google Analytics recull dades d'ús com ara les pàgines visitades, la ubicació aproximada i el tipus de dispositiu i de navegador, i estableix galetes amb aquesta finalitat, segons la pròpia política de privadesa de Google. A l'Espai Econòmic Europeu, el Regne Unit i Suïssa, l'emmagatzematge d'analítica i de publicitat està desactivat per defecte. Mai no fem servir aquestes dades per identificar visitants individuals, i pots desactivar-ho en qualsevol moment amb el complement de navegador de desactivació de Google Analytics.",
+   "Els missatges de contacte també registren l'adreça de xarxa des de la qual s'han enviat, perquè puguem respondre i evitar abusos. Pots demanar-nos que suprimim les teves dades en qualsevol moment — consulta la pàgina de supressió de dades."
+  ],
+  "contact": [
+   "Preguntes, correccions o sol·licituds de col·laboració: escriu-nos a support@radarprice.org o fes servir el formulari de sota.",
+   "Si veus un preu incorrecte, digue'ns l'actiu, el país i on has vist el valor correcte."
+  ],
+  "terms": [
+   "En fer servir {site} acceptes aquestes condicions. El lloc es proporciona per a informació general.",
+   "Els preus, els gràfics i les estimacions són indicatius, poden tenir retard o ser incorrectes, i no s'han de fer servir com a única base per a una operació o una compra.",
+   "No pots copiar les dades en massa ni revendre-les. Per a l'accés automatitzat fes servir la nostra API gratuïta i cita el lloc.",
+   "Podem canviar o aturar qualsevol part del servei en qualsevol moment i no som responsables de les pèrdues derivades del seu ús.",
+   "El servei és proporcionat per Radar Price.",
+   "Si compres un pla d'API de pagament i el cancel·les, et reembossem la part no utilitzada del període actual en proporció als dies no utilitzats; el dia que cancel·les compta com a dia utilitzat. Això no s'aplica si el pla s'ha revocat per incomplir aquestes condicions."
+  ],
+  "disclaimer": [
+   "{site} no és un corredor, un banc ni un assessor financer i no dona assessorament d'inversió.",
+   "Les estimacions locals de venda, les primes de lingots i les xifres de recompra són estimacions construïdes a partir de fonts públiques. Les botigues difereixen; confirma sempre el preu amb el venedor.",
+   "El rendiment passat no prediu els resultats futurs. Invertir en metalls, accions i criptomonedes comporta risc, inclosa la pèrdua dels diners invertits."
+  ],
+  "cookies": [
+   "Només fem servir l'emmagatzematge del navegador necessari per recordar el teu idioma, país i tema.",
+   "Els anuncis, quan estan activats, els serveix Google AdSense, que pot establir galetes per mostrar anuncis rellevants. Pots gestionar-ho a la configuració d'anuncis de Google.",
+   "Els visitants de les regions que requereixen consentiment seran consultats abans que es facin servir galetes publicitàries.",
+   "Galetes d'analítica: Google Analytics estableix galetes (com ara _ga) per comptar visites i mesurar com es fa servir el lloc de manera agregada. A l'Espai Econòmic Europeu, el Regne Unit i Suïssa, aquestes galetes romanen desactivades per defecte."
+  ],
+  "developers": [
+   "La nostra API de preus és gratuïta per a projectes petits. Crea una clau a sota i envia-la a la capçalera x-api-key.",
+   "Punts de connexió: /v1/overview per a tots els preus i el rendiment, /v1/chart/SYMBOL?days=365 per a l'historial, /v1/rates per als tipus de canvi.",
+   "Les claus gratuïtes permeten 150 sol·licituds al mes. Les respostes es desen breument a la memòria cau; si us plau, no facis crides més ràpid que això.",
+   "Si us plau, cita el lloc quan mostris els nostres preus."
+  ]
+ },
+ "content": {
+  "gold": {
+   "about": "L'or és el metall preciós més estès i una reserva de valor tradicional. El seu preu es cotitza per unça troy a tot el món i per gram o tola en molts mercats locals, i la joieria es ven per quirats, de 10K a 24K.",
+   "drivers": [
+    "Els tipus d'interès i el dòlar americà",
+    "La inflació i la incertesa econòmica o política",
+    "Les compres dels bancs centrals i la demanda d'inversió"
+   ],
+   "uses": [
+    "Joieria i regals",
+    "Lingots i monedes d'inversió",
+    "Electrònica i odontologia"
+   ]
+  },
+  "silver": {
+   "about": "La plata és alhora un metall preciós i un metall industrial. Es cotitza per unça troy i es ven en lingots, monedes i joieria en lleis com 999, 925 i 800.",
+   "drivers": [
+    "La demanda industrial de panells solars i electrònica",
+    "El preu de l'or i el dòlar americà",
+    "La demanda d'inversió en lingots i monedes"
+   ],
+   "uses": [
+    "Joieria i argenteria",
+    "Panells solars i electrònica",
+    "Lingots i monedes d'inversió"
+   ]
+  },
+  "platinum": {
+   "about": "El platí és un metall preciós rar i dens que en molts períodes val més per pes que l'or. Es cotitza per unça troy.",
+   "drivers": [
+    "La demanda de catalitzadors d'automòbils",
+    "L'oferta minera, sobretot de Sud-àfrica i Rússia",
+    "La demanda d'inversió i el preu de l'or"
+   ],
+   "uses": [
+    "Catalitzadors",
+    "Joieria",
+    "Indústria química i tecnologia de l'hidrogen"
+   ]
+  },
+  "palladium": {
+   "about": "El pal·ladi és un metall preciós rar que es fa servir principalment en catalitzadors de cotxes de gasolina. Es cotitza per unça troy.",
+   "drivers": [
+    "La producció d'automòbils i les normes d'emissions",
+    "L'oferta minera de Rússia i Sud-àfrica",
+    "La substitució per platí"
+   ],
+   "uses": [
+    "Catalitzadors",
+    "Electrònica",
+    "Odontologia i joieria"
+   ]
+  },
+  "copper": {
+   "about": "El coure és el metall industrial de referència. El seu preu es cotitza per tona mètrica i es vigila com a senyal de la salut econòmica global.",
+   "drivers": [
+    "La demanda de la construcció i la manufactura, especialment a la Xina",
+    "L'oferta minera i els inventaris",
+    "El dòlar americà i la política comercial"
+   ],
+   "uses": [
+    "Cablejat elèctric i xarxes elèctriques",
+    "Construcció i fontaneria",
+    "Vehicles elèctrics i energies renovables"
+   ]
+  },
+  "aluminum": {
+   "about": "L'alumini és un metall lleuger i molt utilitzat que es produeix a partir de la bauxita amb grans quantitats d'electricitat. El seu preu es cotitza per tona mètrica.",
+   "drivers": [
+    "Els costos energètics de la fusió",
+    "La demanda d'automòbils, envasos i construcció",
+    "La producció a la Xina i els aranzels comercials"
+   ],
+   "uses": [
+    "Envasos i llaunes",
+    "Automòbils i avions",
+    "Construcció"
+   ]
+  },
+  "nickel": {
+   "about": "El níquel és un metall que es fa servir per fabricar acer inoxidable i bateries. El seu preu es cotitza per tona mètrica a la Borsa de Metalls de Londres.",
+   "drivers": [
+    "La demanda d'acer inoxidable",
+    "La demanda de bateries de vehicles elèctrics",
+    "L'oferta d'Indonèsia i les Filipines"
+   ],
+   "uses": [
+    "Acer inoxidable",
+    "Bateries",
+    "Aliatges"
+   ]
+  },
+  "zinc": {
+   "about": "El zinc es fa servir principalment per galvanitzar l'acer contra l'òxid. El seu preu es cotitza per tona mètrica.",
+   "drivers": [
+    "La demanda d'acer i construcció",
+    "L'oferta minera i la producció de les foses",
+    "Els preus de l'energia a Europa i la Xina"
+   ],
+   "uses": [
+    "Galvanització de l'acer",
+    "Llautó i aliatges",
+    "Bateries"
+   ]
+  },
+  "lead": {
+   "about": "El plom és un metall dens que es fa servir sobretot en bateries de vehicles. El seu preu es cotitza per tona mètrica.",
+   "drivers": [
+    "La demanda d'automòbils i bateries",
+    "L'oferta de reciclatge",
+    "La producció minera i les normes ambientals"
+   ],
+   "uses": [
+    "Bateries de vehicles",
+    "Blindatge contra radiacions",
+    "Cables i aliatges"
+   ]
+  },
+  "tin": {
+   "about": "L'estany és un metall rar que es fa servir sobretot com a soldadura en electrònica. El seu preu es cotitza per tona mètrica.",
+   "drivers": [
+    "La demanda d'electrònica i xips",
+    "L'oferta minera d'Indonèsia, Myanmar i el Perú",
+    "Els inventaris i les normes comercials"
+   ],
+   "uses": [
+    "Soldadura per a electrònica",
+    "Llaunes d'aliments",
+    "Productes químics"
+   ]
+  },
+  "cobalt": {
+   "about": "El cobalt és un metall de bateries que s'extreu principalment a la República Democràtica del Congo. El seu preu es cotitza per tona mètrica.",
+   "drivers": [
+    "La demanda de vehicles elèctrics i bateries",
+    "L'oferta minera del Congo i les normes d'exportació",
+    "Els canvis en la química de les bateries"
+   ],
+   "uses": [
+    "Bateries",
+    "Superaliatges",
+    "Imants"
+   ]
+  },
+  "lithium": {
+   "about": "El carbonat de liti és la matèria primera principal de les bateries recarregables. El preu que es mostra és el del carbonat de grau bateria a la Xina, convertit a dòlars americans per tona mètrica.",
+   "drivers": [
+    "Les vendes de vehicles elèctrics",
+    "La nova oferta de mines i refineries",
+    "La política governamental sobre bateries"
+   ],
+   "uses": [
+    "Bateries de vehicles elèctrics",
+    "Telèfons i portàtils",
+    "Emmagatzematge d'energia"
+   ]
+  },
+  "uranium": {
+   "about": "L'urani és el combustible de les centrals nuclears. El seu preu es cotitza en dòlars americans per lliura d'U3O8.",
+   "drivers": [
+    "Les reactivacions de centrals nuclears i els nous reactors",
+    "La producció minera, sobretot del Kazakhstan i el Canadà",
+    "L'emmagatzematge governamental i les sancions"
+   ],
+   "uses": [
+    "Energia nuclear",
+    "Isòtops mèdics"
+   ]
+  },
+  "iron-ore": {
+   "about": "El mineral de ferro és la matèria primera principal de l'acer. El preu que es mostra és el del contingut de ferro del 62% lliurat a la Xina, per tona mètrica.",
+   "drivers": [
+    "La producció d'acer de la Xina",
+    "L'oferta d'Austràlia i el Brasil",
+    "La despesa en propietat i infraestructures"
+   ],
+   "uses": [
+    "Fabricació d'acer"
+   ]
+  },
+  "steel": {
+   "about": "L'acer és un aliatge de ferro que es fa servir en gairebé totes les indústries. El preu que es mostra és el de la barra corrugada d'acer a la Xina, convertit a dòlars americans per tona mètrica.",
+   "drivers": [
+    "La demanda de la construcció",
+    "Els costos del mineral de ferro i del carbó de coc",
+    "Els límits de producció governamentals"
+   ],
+   "uses": [
+    "Edificis i ponts",
+    "Automòbils i maquinària"
+   ]
+  },
+  "steel-hrc": {
+   "about": "La bobina d'acer laminat en calent és un producte d'acer pla que es fa servir en la manufactura. El preu que es mostra és el del lliurament al Midwest dels EUA per tona mètrica.",
+   "drivers": [
+    "La demanda dels EUA d'automòbils i construcció",
+    "Els aranzels d'importació i la competència",
+    "Els costos de matèries primeres i energia"
+   ],
+   "uses": [
+    "Automòbils i electrodomèstics",
+    "Tubs i construcció"
+   ]
+  },
+  "lumber": {
+   "about": "Els futurs de la fusta segueixen el preu de la fusta tova que es fa servir per construir cases, cotitzat per 1.000 peus taula.",
+   "drivers": [
+    "Les construccions d'habitatges i els tipus hipotecaris",
+    "La producció de les serradores i els incendis forestals",
+    "Els drets comercials entre els EUA i el Canadà"
+   ],
+   "uses": [
+    "Estructures de cases",
+    "Mobles i envasos"
+   ]
+  },
+  "wti-oil": {
+   "about": "El WTI és la referència nord-americana del petroli cru, cotitzat per barril i lliurat a Cushing, Oklahoma.",
+   "drivers": [
+    "Les decisions de producció de l'OPEP i dels EUA",
+    "El creixement econòmic global",
+    "Els inventaris, la geopolítica i el dòlar americà"
+   ],
+   "uses": [
+    "Benzina, dièsel i combustible d'aviació",
+    "Plàstics i productes químics"
+   ]
+  },
+  "brent-oil": {
+   "about": "El Brent és la referència global del petroli cru, cotitzat per barril, i fixa el preu de la major part del petroli negociat fora dels EUA.",
+   "drivers": [
+    "Les decisions de producció de l'OPEP+",
+    "La demanda global, especialment de la Xina i l'Índia",
+    "Els conflictes i les sancions a les regions productores"
+   ],
+   "uses": [
+    "Benzina, dièsel i combustible d'aviació",
+    "Plàstics i productes químics"
+   ]
+  },
+  "natural-gas": {
+   "about": "El gas natural es cotitza aquí com el preu Henry Hub dels EUA per MMBtu. Es fa servir per a calefacció, generació d'electricitat i indústria.",
+   "drivers": [
+    "El temps i la demanda de calefacció",
+    "Els nivells d'emmagatzematge i la producció",
+    "Les exportacions de gas natural liquat"
+   ],
+   "uses": [
+    "Generació d'electricitat",
+    "Calefacció i cuina domèstica",
+    "Fertilitzants i productes químics"
+   ]
+  },
+  "gasoline": {
+   "about": "Els futurs de la gasolina segueixen els preus majoristes de la benzina en dòlars americans per galó.",
+   "drivers": [
+    "El preu del petroli cru",
+    "La producció de les refineries i la temporada de conducció",
+    "Els inventaris i la regulació"
+   ],
+   "uses": [
+    "Combustible per a automòbils"
+   ]
+  },
+  "heating-oil": {
+   "about": "Els futurs del gasoli de calefacció segueixen el dièsel majorista i el combustible de calefacció en dòlars americans per galó.",
+   "drivers": [
+    "El preu del petroli cru",
+    "El temps hivernal",
+    "La demanda de dièsel de camions i la indústria"
+   ],
+   "uses": [
+    "Calefacció domèstica",
+    "Combustible dièsel"
+   ]
+  },
+  "wheat": {
+   "about": "El blat és un dels principals cereals alimentaris del món. El preu es cotitza per bushel a la borsa de Chicago.",
+   "drivers": [
+    "El temps a les principals regions productores",
+    "Les exportacions de Rússia, Ucraïna, els EUA i la UE",
+    "Les existències, els preus de l'energia i el dòlar americà"
+   ],
+   "uses": [
+    "Pa, pasta i farina",
+    "Pinso per a animals"
+   ]
+  },
+  "corn": {
+   "about": "El blat de moro és un cereal important per a alimentació i pinso i una font d'etanol. El preu es cotitza per bushel a la borsa de Chicago.",
+   "drivers": [
+    "Les collites dels EUA i el Brasil",
+    "La demanda d'etanol i de pinso",
+    "El temps i les exportacions"
+   ],
+   "uses": [
+    "Pinso per a animals",
+    "Combustible d'etanol",
+    "Aliments i xarops"
+   ]
+  },
+  "soybeans": {
+   "about": "La soja es processa per obtenir-ne oli i farina. El preu es cotitza per bushel a la borsa de Chicago.",
+   "drivers": [
+    "Les collites dels EUA, el Brasil i l'Argentina",
+    "La demanda d'importació de la Xina",
+    "La política de biocombustibles"
+   ],
+   "uses": [
+    "Oli de cuina",
+    "Pinso per a animals",
+    "Biodièsel"
+   ]
+  },
+  "rice": {
+   "about": "L'arròs amb closca és un aliment bàsic per a milers de milions de persones. El preu es cotitza per hundredweight a la borsa de Chicago.",
+   "drivers": [
+    "Les condicions del monsó i de la collita a Àsia",
+    "Les normes d'exportació de l'Índia, Tailàndia i el Vietnam",
+    "Les existències i els preus dels aliments"
+   ],
+   "uses": [
+    "Aliment"
+   ]
+  },
+  "sugar": {
+   "about": "Els futurs del sucre cru segueixen el preu mundial del sucre, cotitzat en dòlars americans per lliura.",
+   "drivers": [
+    "Les collites de canya del Brasil i l'Índia",
+    "La demanda d'etanol al Brasil",
+    "El temps i les monedes"
+   ],
+   "uses": [
+    "Aliments i begudes",
+    "Etanol"
+   ]
+  },
+  "coffee": {
+   "about": "Els futurs del cafè aràbica segueixen el preu mundial dels grans de cafè, cotitzat en dòlars americans per lliura.",
+   "drivers": [
+    "El temps al Brasil i Colòmbia",
+    "Les existències i les exportacions",
+    "Les monedes i la demanda"
+   ],
+   "uses": [
+    "Begudes de cafè"
+   ]
+  },
+  "cocoa": {
+   "about": "Els futurs del cacau segueixen el preu de les faves de cacau, cotitzat en dòlars americans per tona mètrica.",
+   "drivers": [
+    "Les collites de la Costa d'Ivori i Ghana",
+    "Les malalties i el temps",
+    "La demanda de xocolata"
+   ],
+   "uses": [
+    "Xocolata i dolços",
+    "Cosmètica"
+   ]
+  },
+  "cotton": {
+   "about": "Els futurs del cotó segueixen el preu mundial del cotó cru, cotitzat en dòlars americans per lliura.",
+   "drivers": [
+    "El temps als EUA, l'Índia i la Xina",
+    "La demanda tèxtil",
+    "Els preus del petroli i les monedes"
+   ],
+   "uses": [
+    "Roba i tèxtils"
+   ]
+  },
+  "bitcoin": {
+   "about": "Bitcoin és la primera i més gran criptomoneda. Es negocia les 24 hores a les borses i la seva oferta està limitada a 21 milions de monedes.",
+   "drivers": [
+    "La demanda dels inversors i els fluxos d'ETF",
+    "Els tipus d'interès i l'apetit pel risc",
+    "La regulació i les notícies"
+   ]
+  },
+  "ethereum": {
+   "about": "Ethereum és una cadena de blocs per a contractes intel·ligents i aplicacions, i la seva moneda, l'ether, és la segona criptomoneda més gran.",
+   "drivers": [
+    "L'ús de les aplicacions d'Ethereum",
+    "Les actualitzacions de la xarxa i les comissions",
+    "El sentiment del mercat"
+   ]
+  },
+  "bnb": {
+   "about": "BNB és la moneda de la BNB Chain i de l'ecosistema de la borsa Binance.",
+   "drivers": [
+    "L'activitat i les comissions de la borsa",
+    "Les cremes de tokens",
+    "La regulació"
+   ]
+  },
+  "xrp": {
+   "about": "XRP és una criptomoneda que es fa servir per a pagaments internacionals ràpids a l'XRP Ledger.",
+   "drivers": [
+    "Les notícies judicials i reguladores",
+    "Les aliances amb bancs i pagaments",
+    "El sentiment del mercat"
+   ]
+  },
+  "solana": {
+   "about": "Solana és una cadena de blocs ràpida per a aplicacions i pagaments, i SOL és la seva moneda.",
+   "drivers": [
+    "L'activitat d'aplicacions i tokens",
+    "La fiabilitat de la xarxa",
+    "El sentiment del mercat"
+   ]
+  },
+  "cardano": {
+   "about": "Cardano és una cadena de blocs de prova de participació, i ADA és la seva moneda.",
+   "drivers": [
+    "El progrés del desenvolupament",
+    "L'staking",
+    "El sentiment del mercat"
+   ]
+  },
+  "dogecoin": {
+   "about": "Dogecoin va començar com una moneda de broma i es va convertir en una de les criptomonedes més negociades.",
+   "drivers": [
+    "L'atenció a les xarxes socials",
+    "El sentiment del mercat",
+    "L'adopció en pagaments"
+   ]
+  },
+  "tron": {
+   "about": "TRON és una cadena de blocs molt utilitzada per a transferències de stablecoins, i TRX és la seva moneda.",
+   "drivers": [
+    "L'activitat de transferències de stablecoins",
+    "Les comissions de la xarxa",
+    "El sentiment del mercat"
+   ]
+  },
+  "polkadot": {
+   "about": "Polkadot connecta moltes cadenes de blocs, i DOT és la seva moneda.",
+   "drivers": [
+    "El desenvolupament de la xarxa",
+    "L'staking",
+    "El sentiment del mercat"
+   ]
+  },
+  "chainlink": {
+   "about": "Chainlink subministra dades del món real a les cadenes de blocs, i LINK és la seva moneda.",
+   "drivers": [
+    "L'ús per part d'altres aplicacions",
+    "Les aliances",
+    "El sentiment del mercat"
+   ]
+  },
+  "litecoin": {
+   "about": "Litecoin és una de les criptomonedes més antigues, creada per a pagaments més ràpids que Bitcoin.",
+   "drivers": [
+    "El preu de Bitcoin",
+    "L'adopció en pagaments",
+    "El sentiment del mercat"
+   ]
+  },
+  "avalanche": {
+   "about": "Avalanche és una plataforma de cadena de blocs ràpida, i AVAX és la seva moneda.",
+   "drivers": [
+    "L'activitat d'aplicacions",
+    "Les actualitzacions de la xarxa",
+    "El sentiment del mercat"
+   ]
+  },
+  "sp500": {
+   "about": "L'S&P 500 segueix 500 de les empreses més grans dels EUA i és el principal indicador del mercat borsari nord-americà.",
+   "drivers": [
+    "Els guanys de les empreses",
+    "Els tipus d'interès i la inflació",
+    "Les notícies econòmiques i polítiques"
+   ]
+  },
+  "nasdaq": {
+   "about": "El Nasdaq Composite segueix milers d'accions cotitzades al Nasdaq, amb un pes fort en empreses tecnològiques.",
+   "drivers": [
+    "Els guanys de les empreses",
+    "Els tipus d'interès i la inflació",
+    "Les notícies econòmiques i polítiques"
+   ]
+  },
+  "dow-jones": {
+   "about": "El Dow Jones Industrial Average segueix 30 grans empreses dels EUA.",
+   "drivers": [
+    "Els guanys de les empreses",
+    "Els tipus d'interès i la inflació",
+    "Les notícies econòmiques i polítiques"
+   ]
+  },
+  "ftse-100": {
+   "about": "El FTSE 100 segueix les 100 empreses més grans cotitzades a Londres.",
+   "drivers": [
+    "Els guanys de les empreses",
+    "Els tipus d'interès i la inflació",
+    "Les notícies econòmiques i polítiques"
+   ]
+  },
+  "dax": {
+   "about": "El DAX segueix 40 grans empreses alemanyes cotitzades a Frankfurt.",
+   "drivers": [
+    "Els guanys de les empreses",
+    "Els tipus d'interès i la inflació",
+    "Les notícies econòmiques i polítiques"
+   ]
+  },
+  "cac-40": {
+   "about": "El CAC 40 segueix 40 grans empreses cotitzades a París.",
+   "drivers": [
+    "Els guanys de les empreses",
+    "Els tipus d'interès i la inflació",
+    "Les notícies econòmiques i polítiques"
+   ]
+  },
+  "nikkei-225": {
+   "about": "El Nikkei 225 segueix 225 grans empreses cotitzades a Tòquio.",
+   "drivers": [
+    "Els guanys de les empreses",
+    "Els tipus d'interès i la inflació",
+    "Les notícies econòmiques i polítiques"
+   ]
+  },
+  "hang-seng": {
+   "about": "L'índex Hang Seng segueix les empreses més grans cotitzades a Hong Kong.",
+   "drivers": [
+    "Els guanys de les empreses",
+    "Els tipus d'interès i la inflació",
+    "Les notícies econòmiques i polítiques"
+   ]
+  },
+  "shanghai": {
+   "about": "El Shanghai Composite segueix totes les accions cotitzades a la Borsa de Xangai.",
+   "drivers": [
+    "Els guanys de les empreses",
+    "Els tipus d'interès i la inflació",
+    "Les notícies econòmiques i polítiques"
+   ]
+  },
+  "nifty-50": {
+   "about": "El Nifty 50 segueix 50 grans empreses de la Borsa Nacional de l'Índia.",
+   "drivers": [
+    "Els guanys de les empreses",
+    "Els tipus d'interès i la inflació",
+    "Les notícies econòmiques i polítiques"
+   ]
+  },
+  "sensex": {
+   "about": "El Sensex segueix 30 grans empreses de la Borsa de Bombai.",
+   "drivers": [
+    "Els guanys de les empreses",
+    "Els tipus d'interès i la inflació",
+    "Les notícies econòmiques i polítiques"
+   ]
+  },
+  "egx30": {
+   "about": "L'EGX 30 segueix les 30 empreses més actives de la Borsa d'Egipte.",
+   "drivers": [
+    "Els guanys de les empreses",
+    "Els tipus d'interès i la inflació",
+    "Les notícies econòmiques i polítiques"
+   ]
+  },
+  "tasi": {
+   "about": "El Tadawul All Share Index segueix totes les empreses cotitzades a la borsa saudita.",
+   "drivers": [
+    "Els guanys de les empreses",
+    "Els tipus d'interès i la inflació",
+    "Les notícies econòmiques i polítiques"
+   ]
+  },
+  "bist-100": {
+   "about": "El BIST 100 segueix les 100 empreses més grans de Borsa Istanbul.",
+   "drivers": [
+    "Els guanys de les empreses",
+    "Els tipus d'interès i la inflació",
+    "Les notícies econòmiques i polítiques"
+   ]
+  },
+  "bovespa": {
+   "about": "El Bovespa segueix les principals empreses de la borsa B3 del Brasil.",
+   "drivers": [
+    "Els guanys de les empreses",
+    "Els tipus d'interès i la inflació",
+    "Les notícies econòmiques i polítiques"
+   ]
+  },
+  "asx-200": {
+   "about": "L'ASX 200 segueix les 200 empreses més grans de la borsa australiana.",
+   "drivers": [
+    "Els guanys de les empreses",
+    "Els tipus d'interès i la inflació",
+    "Les notícies econòmiques i polítiques"
+   ]
+  },
+  "tsx": {
+   "about": "L'S&P/TSX Composite segueix les principals empreses de la Borsa de Toronto.",
+   "drivers": [
+    "Els guanys de les empreses",
+    "Els tipus d'interès i la inflació",
+    "Les notícies econòmiques i polítiques"
+   ]
+  },
+  "kospi": {
+   "about": "El KOSPI segueix totes les accions ordinàries de la Borsa de Corea.",
+   "drivers": [
+    "Els guanys de les empreses",
+    "Els tipus d'interès i la inflació",
+    "Les notícies econòmiques i polítiques"
+   ]
+  },
+  "euro-stoxx-50": {
+   "about": "L'Euro Stoxx 50 segueix 50 grans empreses de la zona euro.",
+   "drivers": [
+    "Els guanys de les empreses",
+    "Els tipus d'interès i la inflació",
+    "Les notícies econòmiques i polítiques"
+   ]
+  }
+ }
+}

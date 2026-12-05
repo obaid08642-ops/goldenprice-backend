@@ -1,0 +1,1201 @@
+{
+ "ui": {
+  "today": "šiandien",
+  "updated": "Atnaujinta {t}",
+  "wl_title": "Stebėjimo sąrašas",
+  "wl_add": "Pridėti prie stebėjimo sąrašo",
+  "wl_remove": "Pašalinti iš stebėjimo sąrašo",
+  "wl_empty": "Dar nestebite jokio turto. Atidarykite bet kurį kainų puslapį ir bakstelėkite žvaigždutę, kad pridėtumėte jį čia.",
+  "pwa_install": "Įdiegti „Radar Price“",
+  "pwa_install_line": "Pridėkite programą prie pagrindinio ekrano, kad pasiektumėte greičiau.",
+  "app_title": "Atsisiųskite programą",
+  "app_sub": "Tiesioginės kainos, įspėjimai ir grafikai — tiesiai jūsų pagrindiniame ekrane.",
+  "app_ios_steps": "„Safari“ naršyklėje bakstelėkite bendrinimo piktogramą, tada „Pridėti prie pagrindinio ekrano“.",
+  "app_android_steps": "Naršyklės meniu (⋮) bakstelėkite „Įdiegti programą“ arba „Pridėti prie pagrindinio ekrano“.",
+  "push_btn": "Pranešti man",
+  "push_note": "Šiam įrenginiui atsiųsime vieną pranešimą, kai kaina perkops jūsų tikslą. Paskyra ar el. paštas nereikalingi.",
+  "push_saved": "Įspėjimas išsaugotas. Šiam įrenginiui vieną kartą pranešime, kai kaina perkops jūsų tikslą.",
+  "push_err": "Nepavyko išsaugoti įspėjimo. Patikrinkite kainą ir bandykite dar kartą.",
+  "push_denied": "Pranešimai užblokuoti. Naršyklės nustatymuose leiskite šios svetainės pranešimus ir bandykite dar kartą.",
+  "push_unsupported": "Ši naršyklė nepalaiko įrenginio pranešimų.",
+  "push_mine": "Jūsų įrenginio įspėjimai",
+  "push_del": "Ištrinti įspėjimą",
+  "push_digest": "Dienos kainų suvestinė",
+  "push_digest_note": "Vienas trumpas pranešimas kiekvieną rytą su kainomis, kurias stebite — arba su didžiausiais dienos judėjimais, jei dar neturite įspėjimų.",
+  "push_digest_title": "Jūsų dienos suvestinė",
+  "push_digest_body": "Kainos dabar: {items}",
+  "delayed": "Su vėlavimu",
+  "per": "už {u}",
+  "u_gram": "gramas",
+  "u_ounce": "uncija",
+  "u_kilo": "kilogramas",
+  "u_tola": "tola",
+  "u_ton": "metrinė tona",
+  "u_barrel": "barelis",
+  "u_mmbtu": "MMBtu",
+  "u_gallon": "galonas",
+  "u_bushel": "bušelis",
+  "u_lb": "svaras",
+  "u_cwt": "centneris",
+  "u_coin": "moneta",
+  "u_point": "taškai",
+  "global_vs_local": "Pasaulinė ir vietinė kaina",
+  "global_price": "Pasaulinė kaina",
+  "local_estimate": "Vietinė sąmata",
+  "est_retail": "Numatoma mažmeninė kaina su pagaminimo mokesčiu",
+  "est_note": "Tik sąmata. Parduotuvės skiriasi mokesčiais, pagaminimo mokesčiais ir maržomis.",
+  "karat_title": "{a} pagal karatus",
+  "karat": "Karatai",
+  "purity": "Praba",
+  "price": "Kaina",
+  "currencies_title": "{a} kaina kitomis valiutomis",
+  "col_ounce": "Už unciją",
+  "col_gram": "Už gramą",
+  "col_24h": "24 val.",
+  "col_7d": "7 dienos",
+  "markets_title": "Metalai, energetika, žemės ūkis ir kripto",
+  "markets_sub": "Tiesioginės kainos {cur}",
+  "list_title": "Metalų, energetikos, žaliavų ir kriptovaliutų kainos {country}",
+  "list_desc": "Tiesioginės aukso, sidabro, platinos, vario, naftos, dujų, kviečių, kavos kainos, akcijų indeksai, bitkoinas ir daugiau {cur}.",
+  "alerts_title": "Kainų įspėjimai",
+  "alerts_desc": "Gaukite pranešimą, kai kaina pasieks jūsų tikslą — į telefoną arba el. paštu.",
+  "alerts_cta": "Sukurti įspėjimą",
+  "search_ph": "Ieškokite, pvz., {a} kaina {country}…",
+  "search_btn": "Ieškoti",
+  "r1d": "1 d.",
+  "r1w": "1 sav.",
+  "r1m": "1 mėn.",
+  "r1y": "1 m.",
+  "r5y": "5 m.",
+  "rall": "Visi",
+  "geo_ask": "Rodyti {country} kainas {cur}?",
+  "geo_yes": "Taip, perjungti",
+  "geo_no": "Ne, ačiū",
+  "footer_note": "Kainos yra orientacinės ir gali vėluoti. Tai nėra investavimo patarimas.",
+  "about": "Apie",
+  "privacy": "Privatumo politika",
+  "contact": "Kontaktai",
+  "theme": "Tema",
+  "language": "Kalba",
+  "country": "Šalis",
+  "faq_title": "Dažniausiai užduodami klausimai",
+  "q1": "Kokia {a} kaina {country} šiandien?",
+  "a1": "{a} kaina {country} šiandien yra {p} {cur} už {u}. Tai pasaulinė spot kaina, perskaičiuota pagal naujausią valiutos kursą ir atnaujinama kas kelias minutes.",
+  "q2": "Kodėl vietinė kaina skiriasi nuo pasaulinės?",
+  "a2": "Parduotuvės prie pasaulinės spot kainos prideda pagaminimo mokestį, mokesčius, importo muitus ir pardavėjo maržą, todėl mažmeninė kaina {country} paprastai yra didesnė.",
+  "q3": "Kaip dažnai kaina atnaujinama?",
+  "a3": "Tiesioginės rinkos kainos atnaujinamos kas kelias minutes. Kainos be tiesioginio srauto atnaujinamos rankiniu būdu ir rodo paskutinio atnaujinimo laiką.",
+  "cs_faq1_q": "Kiek kainuoja benzinas {country}?",
+  "cs_faq1_a": "Litras benzino (95 oktanų) {country} kainuoja {petrol} — apie {usd} JAV dolerius. Duomenys iš {src}, {date} duomenimis, perskaičiuota pagal dabartinį valiutos kursą.",
+  "cs_faq2_q": "Kiek kainuoja elektra namų ūkiams {country}?",
+  "cs_faq2_a": "Namų ūkiai {country} moka vidutiniškai {elec} už kWh, įskaitant visus mokesčius ({period}; šaltinis: {src}).",
+  "cs_faq3_q": "Kiek kainuoja „Big Mac“ {country}?",
+  "cs_faq3_a": "Vienas „Big Mac“ {country} kainuoja {price} — apie {usd} JAV dolerius („The Economist“ „Big Mac“ indeksas, {date}). Tai paprastas būdas palyginti pragyvenimo išlaidas tarp šalių.",
+  "cs_faq4_q": "Kaip dažnai šios kainos atnaujinamos?",
+  "cs_faq4_a": "Degalų, elektros ir „Big Mac“ kainos keičiasi lėtai, todėl atnaujinamos kas kelis mėnesius — o kiekvienas skaičius rodomas tik ten, kur yra paskelbtas šaltinis, su data ir šaltiniu, nurodytais šiame puslapyje.",
+  "cn_faq1_q": "Kokia monetų aukso vertė {country} šiandien?",
+  "cn_faq1_a": "Kiekviena moneta aukščiau įvertinama pagal jos gryno aukso kiekį tiesiogine spot kaina. Vienas gramas gryno aukso šiandien {country} vertas {gram}, o lentelė padaugina kiekvienos monetos gryno aukso svorį iš šios vertės.",
+  "cn_faq2_q": "Kodėl pardavėjai ima daugiau nei čia rodomos vertės?",
+  "cn_faq2_a": "Šiame puslapyje pateikiamos vertės skaičiuoja tik aukso kiekį tiesiogine spot kaina. Pardavėjų kainos prideda priemokas, pagaminimo mokestį ir mokesčius, todėl yra didesnės.",
+  "cn_faq3_q": "Kaip apskaičiuojama monetos aukso vertė?",
+  "cn_faq3_a": "Monetos svoris dauginamas iš jos prabos ir gaunamas gryno aukso kiekis gramais, o tas svoris įvertinamas tiesiogine aukso kaina už gramą.",
+  "rt_faq1_q": "Koks JAV dolerio kursas {country} šiandien?",
+  "rt_faq1_a": "Vienas JAV doleris šiandien lygus {usd} {cur} pagal vidutinį rinkos kursą. Aukščiau esančiu keitikliu konvertuokite bet kokią sumą tarp šiame puslapyje išvardytų valiutų.",
+  "rt_faq2_q": "Kas yra vidutinis rinkos kursas?",
+  "rt_faq2_a": "Tai valiutos pirkimo ir pardavimo kainų pasaulinėje rinkoje vidurkis — kursas, kuriuo bankai prekiauja tarpusavyje. Bankai ir keityklos prideda maržą, todėl kursas, kurį faktiškai gaunate keisdami pinigus, yra mažiau palankus.",
+  "rt_faq3_q": "Kaip dažnai šie kursai atnaujinami?",
+  "rt_faq3_a": "Šiame puslapyje pateikiami vidutiniai rinkos kursai, atnaujinami kas valandą.",
+  "cl_faq1_q": "Kaip apskaičiuoti savo aukso vertę {country}?",
+  "cl_faq1_a": "Įveskite svorį ir karatus į aukščiau esančią aukso skaičiuoklę. Ji įvertina jūsų auksą pagal tiesioginę pasaulinę kainą — šiuo metu {p} {cur} už {u} 24 karatų auksui — perskaičiuotą pagal jūsų pasirinktų karatų prabą.",
+  "cl_faq2_q": "Kiek zakato reikia mokėti už auksą ir sidabrą?",
+  "cl_faq2_a": "Zakatas sudaro 2,5 % vertės ir mokamas, kai jūsų auksas pasiekia 85 gramų nisabą — sidabrui 595 gramus — ir jį laikėte vienerius mėnulio metus. Aukščiau esanti zakato skaičiuoklė jį apskaičiuoja pagal šiandienos kainas. Tai tik orientyras; dėl savo atvejo pasitarkite su mokslininku.",
+  "cl_faq3_q": "Kodėl parduotuvė siūlo mažiau nei skaičiuoklės vertė?",
+  "cl_faq3_a": "Skaičiuoklė pagrįsta pasauline spot kaina. Už naudotą auksą parduotuvės moka mažiau, nes atskaičiuoja pagaminimo mokestį ir savo maržą.",
+  "title": "{a} kaina {country} šiandien | už {u} {cur}",
+  "desc": "Tiesioginė {a} kaina {country} {cur}: už gramą, unciją ir kilogramą, kainų grafikas bei pasaulinė ir vietinė kaina. Atnaujinama kas kelias minutes.",
+  "title_idx": "{a} indeksas šiandien | tiesioginė vertė ir grafikas",
+  "desc_idx": "Tiesioginė {a} indekso vertė, dienos pokytis ir kainų grafikas. Atnaujinama kas kelias minutes.",
+  "history_note": "Istorija sudaryta iš dienos uždarymo kainų.",
+  "unit_label": "Vienetas",
+  "sample_note": "Pavyzdiniai duomenys",
+  "nav_all": "Rinkos",
+  "nav_rates": "Valiutos",
+  "nav_calc": "Skaičiuoklės",
+  "cat_precious": "Taurieji metalai",
+  "cat_industrial": "Pramoniniai metalai",
+  "cat_energy": "Energetika",
+  "cat_agri": "Žemės ūkis",
+  "cat_index": "Akcijų indeksai",
+  "cat_crypto": "Kripto",
+  "bars_title": "{a} luitai ir monetos: pirkimo ir pardavimo kaina {cur}",
+  "bar_size": "Dydis",
+  "bar_buy": "Pirkimas iš pardavėjo",
+  "bar_sell": "Atgalinis supirkimas",
+  "bar_prem": "Priemoka virš spot kainos",
+  "bars_note": "Tipinės pardavėjų kainos, pagrįstos pasauline kaina ir įprasta priemoka. Tikros kainos skiriasi priklausomai nuo parduotuvės ir dienos.",
+  "used_title": "Naudotas ir laužo {a}: supirkimo kaina už gramą {cur}",
+  "used_note": "Naudoti papuošalai paprastai superkami pigiau nei naujų kaina. Tai tipinės sąmatos.",
+  "used_col": "Supirkimas už gramą",
+  "ladder_title": "{a} luitai pagal svorį: lydinio vertė ir numatoma parduotuvės kaina {cur}",
+  "shop_title": "Naujo pirkimas ir naudoto pardavimas {a}: parduotuvių kainos už gramą {cur}",
+  "est_median_making": "Pasaulinės sąmatos pagrindas: pagaminimo mokesčio mediana {p} %.",
+  "est_median_used": "Pasaulinės sąmatos pagrindas: naudoto aukso nuolaidos mediana {p} %.",
+  "est_size_note": "Dydžiai be ištirtos priemokos (pusė uncijos, tola) rodo tik lydinio vertę.",
+  "rates_title": "Valiutų kursai {cur} atžvilgiu",
+  "rates_sub": "Vidutiniai rinkos kursai, atnaujinami kas valandą",
+  "rates_desc": "Tiesioginiai pagrindinių pasaulio valiutų kursai {cur} atžvilgiu ir valiutų keitiklis.",
+  "rates_page_title": "Valiutų kursai ir keitiklis {country}",
+  "conv_title": "Valiutų keitiklis",
+  "conv_amount": "Suma",
+  "conv_from": "Iš",
+  "conv_to": "Į",
+  "conv_result": "{amount} {from} = {value} {to}",
+  "calc_page_title": "Aukso skaičiuoklė ir zakato skaičiuoklė {country}",
+  "calc_page_desc": "Apskaičiuokite savo aukso vertę pagal svorį ir karatus {cur} ir patikrinkite zakatą už auksą ir sidabrą pagal šiandienos kainas.",
+  "calc_title": "Aukso vertės skaičiuoklė",
+  "calc_weight": "Svoris",
+  "calc_unit": "Vienetas",
+  "calc_karat": "Karatai",
+  "calc_value": "Numatoma vertė",
+  "calc_note": "Pagrįsta pasauline kaina. Už naudotą auksą parduotuvės moka mažiau.",
+  "scrap_title": "Aukso laužo skaičiuoklė",
+  "scrap_discount": "Pardavėjo nuolaida %",
+  "scrap_melt": "Lydinio vertė",
+  "tax_title": "Aukso mokesčių ir muitų skaičiuoklė",
+  "tax_type": "Prekės tipas",
+  "tax_bullion": "Investicinis auksas (luitai ir monetos)",
+  "tax_jewelry": "Juvelyriniai dirbiniai",
+  "tax_duty": "Importo muitas",
+  "tax_vat": "PVM",
+  "tax_total": "Iš viso su mokesčiais",
+  "tax_nodata": "Šiam pasirinkimui ištirtų mokesčių duomenų dar nėra.",
+  "zakat_title": "Zakatas už auksą ir sidabrą",
+  "zakat_nisab_gold": "Aukso nisabas (85 gramai)",
+  "zakat_nisab_silver": "Sidabro nisabas (595 gramai)",
+  "zakat_gold_g": "Jūsų auksas gramais (24K ekvivalentu)",
+  "zakat_silver_g": "Jūsų sidabras gramais",
+  "zakat_due": "Mokėtinas zakatas (2,5 %)",
+  "zakat_note": "Zakatas mokamas už turtą, laikomą vienerius mėnulio metus virš nisabo. Tai tik orientyras; dėl savo atvejo pasitarkite su mokslininku.",
+  "zakat_below": "Žemiau nisabo: už šią sumą zakatas nemokamas.",
+  "related_title": "Populiarios paieškos",
+  "retail_basis": "Pagrįsta {n} vietiniais šaltiniais, patikrinta {d}.",
+  "u_share": "akcija",
+  "u_rate": "kursas",
+  "u_mbf": "1,000 board feet",
+  "cat_stock": "Akcijos",
+  "cat_forex": "Valiutų poros",
+  "cat_construction": "Statybinės medžiagos",
+  "perf_title": "Rezultatai",
+  "p_7d": "1 savaitė",
+  "p_30d": "1 mėnuo",
+  "p_90d": "3 mėnesiai",
+  "p_ytd": "Nuo metų pradžios",
+  "p_1y": "1 metai",
+  "p_5y": "5 metai",
+  "range52": "52 savaičių intervalas",
+  "ath": "Didžiausia mūsų duomenyse",
+  "atl": "Mažiausia mūsų duomenyse",
+  "since": "Istorija nuo {d}",
+  "about_title": "Apie {a}",
+  "drivers_title": "Kas lemia kainą",
+  "uses_title": "Kam naudojama",
+  "source_note": "Šaltinis: {s}. Kainos yra orientacinės ir gali vėluoti.",
+  "about_stock": "{a} akcijų kaina nustatoma {c}. Puslapyje rodoma naujausia kaina su vėlavimu, pokytis šiandien ir per ilgesnius laikotarpius bei ta pati kaina, perskaičiuota kitomis valiutomis.",
+  "about_forex": "{a} rodo, kiek antrosios valiutos galima nusipirkti už vieną pirmosios valiutos vienetą. Kursai kinta dėl palūkanų normų, infliacijos, prekybos ir abiejų šalių ekonominių naujienų.",
+  "about_crypto": "{a} yra kriptovaliuta. Jos kainą nustato prekyba biržose visą parą, ir ji gali greitai keistis. Puslapyje rodoma tiesioginė kaina, pokytis per skirtingus laikotarpius ir kaina kitomis valiutomis.",
+  "about_commodity": "{a} yra biržoje prekiaujama žaliava. Jos kaina priklauso nuo pasiūlos, paklausos, oro, valiutų ir naujienų. Puslapyje rodoma naujausia kaina, pokytis per skirtingus laikotarpius ir kaina kitomis valiutomis.",
+  "about_index": "{a} matuoja akcijų krepšelio rezultatus. Vertė išreiškiama indekso taškais ir kinta kartu su jį sudarančių įmonių akcijų kainomis.",
+  "tail_list_title": "Akcijos, kripto, valiutų poros ir daugiau žaliavų",
+  "tail_list_desc": "Tiesioginės pasaulio akcijų, daugiau kriptovaliutų, valiutų porų ir papildomų žaliavų kainos su grafikais ir rezultatais.",
+  "tail_title": "{a} kaina šiandien | tiesioginė vertė ir grafikas",
+  "tail_desc": "Tiesioginė {a} kaina su grafiku ir rezultatais už 1 savaitę, 1 mėnesį, 1 metus ir daugiau. Atnaujinama kas kelias minutes.",
+  "nav_dev": "Kūrėjams",
+  "nav_compare": "Palyginimas",
+  "terms": "Naudojimo sąlygos",
+  "disclaimer": "Atsakomybės apribojimas",
+  "cookies": "Slapukų politika",
+  "developers": "API kūrėjams",
+  "alert_title": "Gaukite kainos įspėjimą",
+  "alert_email": "Jūsų el. paštas",
+  "alert_target": "Tikslinė kaina ({cur})",
+  "alert_above": "Pakils virš",
+  "alert_below": "Nukris žemiau",
+  "alert_submit": "Sukurti įspėjimą",
+  "alert_ok": "Įspėjimas išsaugotas. Vieną kartą atsiųsime el. laišką, kai kaina perkops jūsų tikslą.",
+  "alert_err": "Nepavyko išsaugoti įspėjimo. Patikrinkite el. paštą ir kainą bei bandykite dar kartą.",
+  "alert_privacy": "Jūsų el. paštą naudojame tik šiam įspėjimui siųsti.",
+  "contact_title": "Parašykite mums",
+  "contact_name": "Jūsų vardas",
+  "contact_email": "Jūsų el. paštas",
+  "contact_msg": "Žinutė",
+  "contact_send": "Siųsti",
+  "contact_ok": "Ačiū. Jūsų žinutė buvo išsiųsta.",
+  "contact_err": "Nepavyko išsiųsti žinutės. Bandykite dar kartą vėliau.",
+  "dev_title": "Nemokama kainų API",
+  "dev_desc": "Naudokite mūsų kainas savo programoje ar svetainėje. Nemokami raktai apima kiekvieną mūsų stebimą turtą ir yra apriboti iki 150 užklausų per mėnesį. Nurodykite svetainę kaip šaltinį.",
+  "dev_endpoints": "Galutiniai taškai",
+  "dev_request": "Gaukite nemokamą API raktą",
+  "dev_email": "Jūsų el. paštas",
+  "dev_purpose": "Ką kursite?",
+  "dev_get": "Gauti raktą",
+  "dev_key": "Jūsų API raktas (išsaugokite jį dabar, jis rodomas tik vieną kartą)",
+  "dev_err": "Nepavyko sukurti rakto. Patikrinkite el. paštą ir bandykite dar kartą.",
+  "dev_usage": "Siųskite raktą x-api-key antraštėje.",
+  "cmp_title": "Palyginti du turtus",
+  "cmp_a": "Pirmasis turtas",
+  "cmp_b": "Antrasis turtas",
+  "cmp_ratio": "Santykis (pirmasis padalytas iš antrojo)",
+  "cmp_now": "Dabar",
+  "cmp_desc": "Palyginkite bet kuriuos du turtus: jų santykį per laiką, pavyzdžiui, aukso ir sidabro santykį.",
+  "cmp_page_title": "Kainų ir santykių palyginimas {country}",
+  "roi_title": "Pelno skaičiuoklė",
+  "roi_buy": "Pirkimo kaina",
+  "roi_amount": "Kiekis",
+  "roi_now": "Dabartinė kaina",
+  "roi_profit": "Pelnas arba nuostolis",
+  "roi_pct": "Grąža",
+  "units_title": "Vienetų keitiklis",
+  "units_value": "Vertė",
+  "units_from": "Iš",
+  "units_to": "Į",
+  "calc_tools_desc": "Aukso vertės, zakato, pelno ir vienetų skaičiuoklės.",
+  "nav_costs": "Išlaidos",
+  "costs_title": "Pragyvenimo išlaidos {country}: degalų, elektros ir „Big Mac“ kainos",
+  "costs_desc": "Naujausios degalinių kainos, namų ūkių elektros tarifas ir „Big Mac“ kaina {country}, {cur}, su šaltiniais.",
+  "fuel_h": "Degalų kainos",
+  "petrol95": "Benzinas (95 oktanų)",
+  "diesel": "Dyzelinas",
+  "lpg": "SND (suskystintos naftos dujos)",
+  "per_litre": "už litrą",
+  "elec_h": "Elektra namų ūkiams",
+  "elec_note": "Vidutinė namų ūkių kaina už kWh su visais mokesčiais",
+  "per_kwh": "už kWh",
+  "bigmac_h": "„Big Mac“ kaina",
+  "bigmac_note": "Vienas „Big Mac“ {country} — paprastas būdas palyginti pragyvenimo išlaidas",
+  "costs_asof": "Duomenys {date}",
+  "costs_source": "Šaltinis: {src}",
+  "costs_note": "Šie skaičiai keičiasi lėtai, atnaujinami kas kelis mėnesius ir rodomi tik ten, kur yra paskelbtas šaltinis.",
+  "u_sheet": "lakštas",
+  "u_m3": "kubinis metras",
+  "nav_coins": "Monetos ir vienetai",
+  "coins_title": "Auksinės monetos ir vienetai {country}: aukso kiekio vertė",
+  "coins_desc": "Populiarių monetų ir vietinių aukso vienetų aukso kiekio vertė {country}, {cur}, pagal tiesioginę aukso kainą.",
+  "coin_weight": "Svoris",
+  "coin_fine": "Praba",
+  "coin_pure": "Grynas auksas",
+  "coin_value": "Aukso vertė",
+  "coins_note": "Tik aukso kiekis pagal tiesioginę spot kainą. Pardavėjų kainos prideda priemokas, pagaminimo mokestį ir mokesčius, todėl yra didesnės.",
+  "fc_title": "Aukso kainos prognozė",
+  "fc_desc": "Ką didžiausi bankai prognozuoja aukso kainai: kiekvienas paskelbtas tikslas su šaltiniu ir data, numanomas judėjimas nuo šiandienos kainos ir aukso 52 savaičių intervalas.",
+  "fc_table": "Bankų aukso kainos prognozės",
+  "fc_bank": "Bankas",
+  "fc_target": "Tikslas",
+  "fc_horizon": "Laikotarpis",
+  "fc_published": "Paskelbta",
+  "fc_implied": "Numanomas judėjimas",
+  "fc_current": "Aukso kaina šiandien",
+  "fc_note": "Prognozė yra leidėjo įvertinimas pagal jo nurodytas prielaidas, o ne pažadas. Bankai šiuos tikslus per metus keičia, ir pakeitimai yra vaizdo dalis.",
+  "fc_context": "Auksas kontekste",
+  "fc_hi52": "52 savaičių aukščiausia",
+  "fc_lo52": "52 savaičių žemiausia",
+  "fc_ath": "Visų laikų aukščiausia",
+  "fc_ytd": "Šiemet",
+  "fc_source": "Šaltinis",
+  "fc_drivers": "Kuo grindžiamos prognozės",
+  "fc_h_end2026": "2026 m. pabaiga",
+  "fc_h_q42026": "2026 m. IV ketv. vidurkis",
+  "fc_h_end2027": "2027 m. pabaiga",
+  "fc_h_h22026": "Antroji 2026 m. pusė",
+  "fc_faq1_q": "Kokia aukso kainos prognozė 2026 metams?",
+  "fc_faq1_a": "Vienos prognozės nėra. Aukščiau stebimi bankai 2026 m. pabaigai skelbia tikslus nuo {low} iki {high} JAV dolerių už unciją, kiekvienas su skirtingomis prielaidomis apie centrinių bankų pirkimus, palūkanų normas ir dolerį.",
+  "fc_faq2_q": "Ar bankų aukso prognozės išsipildo?",
+  "fc_faq2_a": "Dažnai ne visai tiksliai. 2025 m. paskelbti bankų tikslai buvo žemiau lygio, kuriuo auksas faktiškai baigė metus. Kiekvieną tikslą vertinkite kaip vieno banko scenarijų ir stebėkite, kaip jis keičiamas.",
+  "dv_title": "Nemokama aukso, metalų, kripto, žaliavų, akcijų ir valiutų kainų API",
+  "dv_desc": "Nemokama ir mokama JSON API su tiesioginėmis ir 5 metų istorinėmis aukso, sidabro, pramoninių metalų, naftos, pasėlių, 39 kriptovaliutų, akcijų, indeksų ir 166 valiutų kainomis. Nemokamą raktą užsisakykite per minutę.",
+  "dv_intro": "Naudokite mūsų kainas savo programoje, skaičiuoklėje, bote ar svetainėje. JSON per HTTPS, 5 metų dienos istorija, 166 valiutos. Žemiau užsisakykite nemokamą raktą; mokami planai padidina limitus, o „Pro“, „Business“ ir „Local“ atrakina visas kategorijas — įskaitant pramoninių metalų, žemės ūkio, akcijų ir indeksų kainas, kurių dauguma API neparduoda.",
+  "dv_baseurl": "Bazinis URL",
+  "dv_spec": "„OpenAPI“ specifikacija",
+  "dv_plans": "Planai",
+  "dv_plan": "Planas",
+  "dv_price": "Kaina",
+  "dv_reqmo": "Užklausos / mėn.",
+  "dv_permin": "Per minutę",
+  "dv_assets_col": "Turtas",
+  "dv_maxage": "Maksimalus duomenų amžius",
+  "dv_free_word": "Nemokama",
+  "dv_scope_starter": "Taurieji metalai, kripto, energetika ir valiutos",
+  "dv_scope_local": "Visas turtas + vietinės kainos pagal šalį",
+  "dv_scope_all": "Visas turtas",
+  "dv_plans_note": "Kainos nurodytos USD per mėnesį ir gali keistis. Nemokamiems raktams reikia patvirtinimo; mokami raktai suaktyvinami automatiškai, patvirtinus mokėjimą. Įmonių ar didesni limitai:",
+  "dv_app_note": "Mokami planai programoje neparduodami. Norėdami užsiprenumeruoti ar pratęsti, atidarykite kūrėjų puslapį mūsų svetainėje — jūsų planas ir API raktas ten yra lygiai tokie patys.",
+  "dv_app_btn": "Atidaryti svetainę",
+  "dv_contact_us": "susisiekite su mumis",
+  "dv_getkey": "Gauti raktą",
+  "dv_email": "El. paštas",
+  "dv_plan_label": "Planas",
+  "dv_free_approval": "(nemokama, reikia patvirtinimo)",
+  "dv_paywith": "Mokėti su",
+  "dv_card": "Kortelė / „PayPal“ (visame pasaulyje)",
+  "dv_crypto": "Kripto (USDT, BTC, ETH...)",
+  "dv_need": "Ko jums reikia?",
+  "dv_everything": "Viskas",
+  "dv_syms_label": "Arba konkretus turtas (simboliai, atskirti kableliais, pvz., GOLD, SILVER, BTC)",
+  "dv_purpose": "Ką kursite? (neprivaloma)",
+  "dv_req_free": "Užsakyti nemokamą raktą",
+  "dv_continue": "Tęsti į mokėjimą",
+  "dv_your_request": "Jūsų užklausa",
+  "dv_req_id": "Užklausos ID",
+  "dv_status_code": "Būsenos kodas",
+  "dv_check": "Tikrinti būseną",
+  "dv_approved": "Patvirtinta. Jūsų API raktas:",
+  "dv_pending": "Laukiama patvirtinimo. Išsaugokite užklausos ID {id} ir būsenos kodą {token}, kad galėtumėte patikrinti vėliau.",
+  "dv_awaiting": "Laukiama mokėjimo patvirtinimo. Patikrinkite dar kartą po minutės.",
+  "dv_rejected": "Atmesta. {note}",
+  "dv_status": "Būsena: {status}",
+  "dv_notfound": "Nerasta. Patikrinkite ID ir kodą.",
+  "dv_received": "Užklausa gauta.",
+  "dv_wrong": "Kažkas nepavyko. Bandykite dar kartą.",
+  "dv_quick": "Greita pradžia",
+  "dv_endpoint": "Galutinis taškas",
+  "dv_returns": "Grąžina",
+  "dv_ep_overview": "Naujausia kaina, dienos pokytis, rezultatai (nuo 1 sav. iki 5 m.), 52 savaičių ir visų laikų intervalas, 7 dienų mini grafikas kiekvienam jūsų aprėpties turtui",
+  "dv_ep_chart": "Dienos istorija (vertė, atidarymas, aukščiausia, žemiausia)",
+  "dv_ep_rates": "166 valiutų kursai USD atžvilgiu, atnaujinami kas valandą",
+  "dv_ep_symbols": "Kiekvienas simbolis ir ar jūsų raktas jį apima",
+  "dv_ep_usage": "Jūsų planas, aprėptis ir šiandienos naudojimas",
+  "dv_headers_note": "Antraštės kiekviename atsakyme: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Viršijus limitą gaunate HTTP 429. Talpinkite atsakymus į talpyklą ir nurodykite svetainę kaip šaltinį.",
+  "dv_supported": "Palaikomas turtas",
+  "dv_faq_title": "Dažniausiai užduodami klausimai",
+  "dv_cat_precious": "Taurieji metalai (auksas, sidabras, platina, paladis)",
+  "dv_cat_industrial": "Pramoniniai metalai (varis, nikelis, cinkas, litis...)",
+  "dv_cat_energy": "Energetika (nafta, dujos, degalai)",
+  "dv_cat_agri": "Žemės ūkis (kviečiai, kava, cukrus...)",
+  "dv_cat_crypto": "Kriptovaliutos",
+  "dv_cat_stock": "Akcijos",
+  "dv_cat_index": "Akcijų indeksai",
+  "dv_cat_forex": "Valiutų poros",
+  "dv_k_precious": "taurieji metalai",
+  "dv_k_industrial": "pramoniniai metalai",
+  "dv_k_energy": "energetika",
+  "dv_k_agri": "žemės ūkis",
+  "dv_k_crypto": "kriptovaliutos",
+  "dv_k_stock": "akcijos",
+  "dv_k_index": "indeksai",
+  "dv_k_forex": "valiutų poros",
+  "dv_faq1_q": "Ar kainų API tikrai nemokama?",
+  "dv_faq1_a": "Taip. Nemokamas planas apima kiekvieną mūsų stebimą turtą — įskaitant nišines žaliavas, kurių dauguma kainų API visai neturi — su 150 užklausų per mėnesį. Nemokami raktai tvirtinami rankiniu būdu, paprastai per dieną, ir prašome nurodyti svetainę kaip šaltinį.",
+  "dv_faq2_q": "Kiek švieži yra duomenys?",
+  "dv_faq2_a": "Ateities sandoriai, akcijos ir indeksai atnaujinami maždaug kas 15 minučių, pagrindinės kriptovaliutos beveik realiuoju laiku, o kai kurie pramoniniai metalai — kas kelias valandas. Joks planas nesiūlo duomenų pagal kiekvieną sandorį. Kiekviename atsakyme nurodomas atnaujinimo laikas.",
+  "dv_faq3_q": "Koks turtas apimamas?",
+  "dv_faq3_a": "{n} turtai: {list}, be to, 166 valiutų kursai.",
+  "dv_faq4_q": "Kaip veikia mokami planai?",
+  "dv_faq4_a": "Pasirinkite planą ir reikalingas kategorijas, sumokėkite kortele (visame pasaulyje) arba kriptovaliuta, ir jūsų raktas bus automatiškai suaktyvintas, kai mokėjimas bus patvirtintas.",
+  "dv_faq5_q": "Ar galiu gauti vietinių parduotuvių kainas, o ne tik pasaulines?",
+  "dv_faq5_a": "Taip — „Local“ planas per /v1/local prideda mažmeninius duomenis pagal šalį: aukso ir sidabro mokesčius, importo muitus, pagaminimo mokesčius ir luitų priemokas, kiekvieną su oficialiu šaltiniu ir patikrinimo data, jūsų pasirinktoms šalims. Daugumos šių šalių neparduoda jokia kita API.",
+  "dv_faq6_q": "Ar galiu gauti istorinius duomenis?",
+  "dv_faq6_a": "Taip, daugumos turto dienos istoriją iki maždaug 5 metų per /v1/chart.",
+  "nw_title": "Rinkos naujienos ir dienos apžvalga",
+  "nw_desc": "Dienos rinkos apžvalga, apskaičiuota iš tiesioginių kainų, bankų aukso prognozių ir Pasaulio aukso tarybos, LBMA bei Sidabro instituto antraščių.",
+  "nw_brief_h": "Šiandienos rinkos apžvalga",
+  "share_btn": "Dalytis",
+  "brief_movers": "Didžiausi judėjimai",
+  "nw_brief_sub": "Apskaičiuota iš mūsų pačių kainų duomenų — jokių nuomonių, tik skaičiai.",
+  "nw_targets_h": "Bankų aukso prognozės",
+  "nw_targets_sub": "Ko didžiausi bankai tikisi iš aukso — stebima su šaltiniais ir datomis.",
+  "nw_targets_link": "Visas prognozių puslapis",
+  "nw_news_h": "Iš pramonės",
+  "nw_news_sub": "Pasaulio aukso tarybos, LBMA ir Sidabro instituto antraštės, kiekviena su nuoroda į šaltinį.",
+  "nw_source": "Šaltinis",
+  "nw_empty": "Antraštės šiuo metu nepasiekiamos — patikrinkite netrukus dar kartą.",
+  "nw_updated": "Atnaujinta {t}",
+  "ct_line": "Linija",
+  "ct_candles": "Žvakės",
+  "chart_expand": "Išskleisti grafiką",
+  "chart_close": "Išeiti iš viso ekrano",
+  "hist_title": "Kainų istorija",
+  "hist_date": "Data",
+  "hist_close": "Uždarymas",
+  "hist_change": "Pokytis",
+  "cat_more": "Rodyti daugiau",
+  "cat_less": "Rodyti mažiau",
+  "app_dl_cta": "Atsisiųskite programą — bakstelėkite čia",
+  "app_dl_pc": "Šiam kompiuteriui",
+  "app_dl_phone": "Mobilioji versija",
+  "app_dl_pc_steps": "Norėdami įdiegti šiame kompiuteryje: atidarykite naršyklės meniu ir pasirinkite „Įdiegti programą“ — arba spustelėkite diegimo piktogramą dešiniajame adreso juostos gale.",
+  "app_dl_qr": "Nukreipkite telefono kamerą į kodą, kad gautumėte programą"
+ },
+ "assets": {
+  "gold": "Auksas",
+  "silver": "Sidabras",
+  "platinum": "Platina",
+  "palladium": "Paladis",
+  "copper": "Varis",
+  "aluminum": "Aliuminis",
+  "nickel": "Nikelis",
+  "zinc": "Cinkas",
+  "lead": "Švinas",
+  "tin": "Alavas",
+  "cobalt": "Kobaltas",
+  "lithium": "Litis",
+  "uranium": "Uranas",
+  "iron-ore": "Geležies rūda",
+  "steel": "Plienas",
+  "wti-oil": "WTI rūšies nafta",
+  "brent-oil": "„Brent“ rūšies nafta",
+  "natural-gas": "Gamtinės dujos",
+  "gasoline": "Benzinas",
+  "heating-oil": "Šildymo alyva",
+  "wheat": "Kviečiai",
+  "corn": "Kukurūzai",
+  "soybeans": "Sojos",
+  "rice": "Ryžiai",
+  "sugar": "Cukrus",
+  "coffee": "Kava",
+  "cocoa": "Kakava",
+  "cotton": "Medvilnė",
+  "bitcoin": "Bitcoin",
+  "ethereum": "Ethereum",
+  "bnb": "BNB",
+  "xrp": "XRP",
+  "solana": "Solana",
+  "cardano": "Cardano",
+  "dogecoin": "Dogecoin",
+  "tron": "TRON",
+  "polkadot": "Polkadot",
+  "chainlink": "Chainlink",
+  "litecoin": "Litecoin",
+  "avalanche": "Avalanche",
+  "sp500": "S&P 500",
+  "nasdaq": "Nasdaq Composite",
+  "dow-jones": "Dow Jones",
+  "ftse-100": "FTSE 100",
+  "dax": "DAX",
+  "cac-40": "CAC 40",
+  "nikkei-225": "Nikkei 225",
+  "hang-seng": "Hang Seng",
+  "shanghai": "Shanghai Composite",
+  "nifty-50": "Nifty 50",
+  "sensex": "Sensex",
+  "egx30": "EGX 30",
+  "tasi": "Tadawul All Share (TASI)",
+  "bist-100": "BIST 100",
+  "bovespa": "Bovespa",
+  "asx-200": "ASX 200",
+  "tsx": "S&P/TSX Composite",
+  "kospi": "KOSPI",
+  "euro-stoxx-50": "Euro Stoxx 50",
+  "soybean-oil": "Sojų aliejus",
+  "soybean-meal": "Sojų rupiniai",
+  "oats": "Avižos",
+  "orange-juice": "Apelsinų sultys",
+  "live-cattle": "Gyvi galvijai",
+  "feeder-cattle": "Penimi galvijai",
+  "lean-hogs": "Liesos kiaulės",
+  "milk": "Pienas (III klasė)",
+  "lumber": "Mediena",
+  "coal": "Anglis (Niukaslas)",
+  "tea": "Arbata",
+  "palm-oil": "Palmių aliejus",
+  "coconut-oil": "Kokosų aliejus",
+  "sunflower-oil": "Saulėgrąžų aliejus",
+  "rapeseed-oil": "Rapsų aliejus",
+  "rubber": "Natūralus kaučiukas",
+  "urea": "Karbamido trąšos",
+  "dap": "DAP trąšos",
+  "potash": "Potašas (kalio chloridas)",
+  "phosphate-rock": "Fosforo uoliena",
+  "beef": "Jautiena",
+  "chicken": "Vištiena",
+  "banana": "Bananai",
+  "orange": "Apelsinai",
+  "fish-meal": "Žuvų miltai",
+  "plywood": "Fanera",
+  "sawnwood": "Pjautinė mediena (Malaizija)"
+ },
+ "kw": {
+  "price": "kaina",
+  "today": "šiandien",
+  "live": "tiesiogiai",
+  "rate": "kursas",
+  "per_gram": "už gramą",
+  "ounce": "uncija",
+  "bar": "luitas",
+  "used": "naudota",
+  "karat": "karatai",
+  "chart": "grafikas",
+  "convert": "keitiklis",
+  "calculator": "skaičiuoklė",
+  "zakat": "zakat",
+  "forecast": "prognozė",
+  "futures": "ateities sandoriai",
+  "history": "istorija",
+  "jewelry": "juvelyriniai dirbiniai",
+  "news": "naujienos",
+  "scrap": "laužas",
+  "world": "pasaulis"
+ },
+ "legal": {
+  "about": [
+   "{site} rodo tiesiogines aukso, sidabro, kitų metalų, energetikos, pasėlių, akcijų, indeksų, kriptovaliutų ir valiutų kainas jūsų valiuta, daugeliui šalių ir kalbų.",
+   "Kainos gaunamos iš viešų rinkos duomenų srautų ir atnaujinamos kas kelias minutes. Kai kurios kainos atnaujinamos iš viešų puslapių arba rankiniu būdu ir rodo savo šaltinį.",
+   "Vietinės mažmeninės sąmatos prie pasaulinės kainos prideda tipinius mokesčius, pagaminimo mokesčius ir pardavėjų priemokas, su nurodytais šaltiniais ir data. Tai yra sąmatos, o ne pasiūlymai.",
+   "Taip pat siūlome aukso vertės, zakato, pelno ir vienetų skaičiuokles, valiutų keitiklį ir kainų įspėjimus."
+  ],
+  "privacy": [
+   "„Radar Price“ teikia „Radar Price“. Svetainėje nėra paskyrų ar prisijungimų. Jei naudojate kontaktų formą, nustatote kainos įspėjimą arba užsisakote API raktą, jūsų pateiktus duomenis (pvz., el. pašto adresą) saugome tik tai funkcijai veikti. Jūsų kalbos, šalies ir temos pasirinkimai saugomi jūsų naršyklėje.",
+   "Skelbimus, kai jie įjungti, teikia „Google AdSense“, kuri gali naudoti slapukus, kad rodytų tinkamus skelbimus. Tai galite tvarkyti „Google“ skelbimų nustatymuose.",
+   "Apsilankymus skaičiuojame savo pirmosios šalies skaitikliu. Kiekvienam puslapio peržiūrėjimui saugome tik puslapio kelią, nukreipusios svetainės pavadinimą, šalį, įrenginio tipą ir kalbą. Šis skaitiklis niekada nesaugo IP adresų, slapukų ar nieko, kas jus identifikuotų, o ši statistika naudojama tik bendrai svetainei tobulinti.",
+   "„Google Analytics“ naudojame, kad bendrai suprastume, kaip lankytojai naudoja svetainę. „Google Analytics“ renka naudojimo duomenis, pvz., aplankytus puslapius, apytikslę buvimo vietą bei įrenginio ir naršyklės tipą, ir šiam tikslui nustato slapukus pagal savo privatumo politiką. Europos ekonominėje erdvėje, Jungtinėje Karalystėje ir Šveicarijoje analitikos ir reklamos saugykla pagal numatytuosius nustatymus yra išjungta. Šių duomenų niekada nenaudojame atskiriems lankytojams identifikuoti, o atsisakyti galite bet kada naudodami „Google Analytics“ atsisakymo naršyklės priedą.",
+   "Kontaktinės žinutės taip pat įrašo tinklo adresą, iš kurio buvo išsiųstos, kad galėtume atsakyti ir užkirsti kelią piktnaudžiavimui. Bet kada galite paprašyti ištrinti savo duomenis — žr. duomenų ištrynimo puslapį."
+  ],
+  "contact": [
+   "Klausimai, pataisymai ar partnerystės užklausos: rašykite mums adresu support@radarprice.org arba naudokite žemiau esančią formą.",
+   "Jei pastebėjote neteisingą kainą, praneškite mums turtą, šalį ir kur matėte teisingą vertę."
+  ],
+  "terms": [
+   "Naudodamiesi {site} sutinkate su šiomis sąlygomis. Svetainė skirta bendrai informacijai.",
+   "Kainos, grafikai ir sąmatos yra orientaciniai, gali vėluoti arba būti neteisingi ir negali būti vienintelis prekybos ar pirkimo pagrindas.",
+   "Negalite kopijuoti duomenų dideliais kiekiais ar jų perparduoti. Automatinei prieigai naudokite mūsų nemokamą API ir nurodykite svetainę kaip šaltinį.",
+   "Galime bet kada pakeisti arba nutraukti bet kurią paslaugos dalį ir neatsakome už nuostolius dėl jos naudojimo.",
+   "Paslaugą teikia „Radar Price“.",
+   "Jei perkate mokamą API planą ir jį atšaukiate, grąžiname nepanaudotą dabartinio laikotarpio dalį proporcingai nepanaudotoms dienoms; atšaukimo diena skaičiuojama kaip panaudota diena. Tai netaikoma, jei planas buvo atšauktas dėl šių sąlygų pažeidimo."
+  ],
+  "disclaimer": [
+   "{site} nėra brokeris, bankas ar finansų patarėjas ir neteikia investavimo patarimų.",
+   "Vietinės mažmeninės sąmatos, luitų priemokos ir supirkimo skaičiai yra sąmatos, sudarytos iš viešų šaltinių. Parduotuvės skiriasi — kainą visada patvirtinkite su pardavėju.",
+   "Ankstesni rezultatai neprognozuoja būsimų rezultatų. Investavimas į metalus, akcijas ir kriptovaliutas yra rizikingas, įskaitant investuotų pinigų praradimą."
+  ],
+  "cookies": [
+   "Naudojame tik naršyklės saugyklą, reikalingą jūsų kalbai, šaliai ir temai įsiminti.",
+   "Skelbimus, kai jie įjungti, teikia „Google AdSense“, kuri gali nustatyti slapukus, kad rodytų tinkamus skelbimus. Tai galite tvarkyti „Google“ skelbimų nustatymuose.",
+   "Lankytojų regionuose, kuriuose reikalingas sutikimas, bus klausiama prieš naudojant reklaminius slapukus.",
+   "Analitiniai slapukai: „Google Analytics“ nustato slapukus (pvz., _ga), kad skaičiuotų apsilankymus ir bendrai matuotų, kaip svetainė naudojama. Europos ekonominėje erdvėje, Jungtinėje Karalystėje ir Šveicarijoje šie slapukai pagal numatytuosius nustatymus lieka išjungti."
+  ],
+  "developers": [
+   "Mūsų kainų API yra nemokama mažiems projektams. Sukurkite raktą žemiau ir siųskite jį x-api-key antraštėje.",
+   "Galutiniai taškai: /v1/overview visoms kainoms ir rezultatams, /v1/chart/SYMBOL?days=365 istorijai, /v1/rates valiutų kursams.",
+   "Nemokami raktai leidžia 150 užklausų per mėnesį. Atsakymai trumpai talpinami į talpyklą, todėl neskambinkite dažniau.",
+   "Rodant mūsų kainas, nurodykite svetainę kaip šaltinį."
+  ]
+ },
+ "content": {
+  "gold": {
+   "about": "Auksas yra plačiausiai laikomas taurusis metalas ir tradicinė vertės saugykla. Jo kaina visame pasaulyje kotiruojama už Trojos unciją, o daugelyje vietinių rinkų — už gramą arba tolą, o papuošalai parduodami pagal karatus nuo 10K iki 24K.",
+   "drivers": [
+    "Palūkanų normos ir JAV doleris",
+    "Infliacija bei ekonominis ar politinis neapibrėžtumas",
+    "Centrinių bankų pirkimai ir investicinė paklausa"
+   ],
+   "uses": [
+    "Papuošalai ir dovanos",
+    "Investiciniai luitai ir monetos",
+    "Elektronika ir odontologija"
+   ]
+  },
+  "silver": {
+   "about": "Sidabras yra ir taurusis, ir pramoninis metalas. Jo kaina kotiruojama už Trojos unciją, o parduodamas kaip luitai, monetos ir papuošalai, kurių praba yra, pvz., 999, 925 ir 800.",
+   "drivers": [
+    "Pramoninė saulės baterijų ir elektronikos paklausa",
+    "Aukso kaina ir JAV doleris",
+    "Investicinė luitų ir monetų paklausa"
+   ],
+   "uses": [
+    "Papuošalai ir sidabro dirbiniai",
+    "Saulės baterijos ir elektronika",
+    "Investiciniai luitai ir monetos"
+   ]
+  },
+  "platinum": {
+   "about": "Platina yra retas, tankus taurusis metalas, kuris daugeliu laikotarpių pagal svorį yra vertingesnis už auksą. Jos kaina kotiruojama už Trojos unciją.",
+   "drivers": [
+    "Automobilių katalizatorių paklausa",
+    "Kasyklų pasiūla, daugiausia iš Pietų Afrikos ir Rusijos",
+    "Investicinė paklausa ir aukso kaina"
+   ],
+   "uses": [
+    "Katalizatoriai",
+    "Papuošalai",
+    "Chemijos pramonė ir vandenilio technologijos"
+   ]
+  },
+  "palladium": {
+   "about": "Paladis yra retas taurusis metalas, daugiausia naudojamas benzininių automobilių katalizatoriuose. Jo kaina kotiruojama už Trojos unciją.",
+   "drivers": [
+    "Automobilių gamyba ir išmetamųjų teršalų taisyklės",
+    "Kasyklų pasiūla iš Rusijos ir Pietų Afrikos",
+    "Pakeitimas platina"
+   ],
+   "uses": [
+    "Katalizatoriai",
+    "Elektronika",
+    "Odontologija ir papuošalai"
+   ]
+  },
+  "copper": {
+   "about": "Varis yra etaloninis pramoninis metalas. Jo kaina kotiruojama už metrinę toną ir stebima kaip pasaulio ekonomikos sveikatos ženklas.",
+   "drivers": [
+    "Statybos ir gamybos paklausa, ypač Kinijoje",
+    "Kasyklų pasiūla ir atsargos",
+    "JAV doleris ir prekybos politika"
+   ],
+   "uses": [
+    "Elektros laidai ir elektros tinklai",
+    "Statyba ir santechnika",
+    "Elektrinės transporto priemonės ir atsinaujinanti energija"
+   ]
+  },
+  "aluminum": {
+   "about": "Aliuminis yra lengvas, plačiai naudojamas metalas, gaminamas iš boksito sunaudojant daug elektros energijos. Jo kaina nurodoma už metrinę toną.",
+   "drivers": [
+    "Energijos sąnaudos lydymui",
+    "Automobilių, pakuočių ir statybos paklausa",
+    "Gamyba Kinijoje ir prekybos tarifai"
+   ],
+   "uses": [
+    "Pakuotės ir skardinės",
+    "Automobiliai ir orlaiviai",
+    "Statyba"
+   ]
+  },
+  "nickel": {
+   "about": "Nikelis yra metalas, naudojamas nerūdijančiam plienui ir baterijoms gaminti. Jo kaina kotiruojama už metrinę toną Londono metalų biržoje.",
+   "drivers": [
+    "Nerūdijančio plieno paklausa",
+    "Elektrinių transporto priemonių baterijų paklausa",
+    "Pasiūla iš Indonezijos ir Filipinų"
+   ],
+   "uses": [
+    "Nerūdijantis plienas",
+    "Baterijos",
+    "Lydiniai"
+   ]
+  },
+  "zinc": {
+   "about": "Cinkas daugiausia naudojamas plienui cinkuoti nuo rūdžių. Jo kaina kotiruojama už metrinę toną.",
+   "drivers": [
+    "Plieno ir statybos paklausa",
+    "Kasyklų pasiūla ir lydyklų gamyba",
+    "Energijos kainos Europoje ir Kinijoje"
+   ],
+   "uses": [
+    "Plieno cinkavimas",
+    "Žalvaris ir lydiniai",
+    "Baterijos"
+   ]
+  },
+  "lead": {
+   "about": "Švinas yra tankus metalas, daugiausia naudojamas transporto priemonių akumuliatoriuose. Jo kaina kotiruojama už metrinę toną.",
+   "drivers": [
+    "Automobilių ir akumuliatorių paklausa",
+    "Perdirbimo pasiūla",
+    "Kasyklų gamyba ir aplinkosaugos taisyklės"
+   ],
+   "uses": [
+    "Transporto priemonių akumuliatoriai",
+    "Apsauga nuo spinduliuotės",
+    "Kabeliai ir lydiniai"
+   ]
+  },
+  "tin": {
+   "about": "Alavas yra retas metalas, daugiausia naudojamas kaip lydmetalis elektronikoje. Jo kaina kotiruojama už metrinę toną.",
+   "drivers": [
+    "Elektronikos ir lustų paklausa",
+    "Kasyklų pasiūla iš Indonezijos, Mianmaro ir Peru",
+    "Atsargos ir prekybos taisyklės"
+   ],
+   "uses": [
+    "Lydmetalis elektronikai",
+    "Maisto skardinės",
+    "Chemikalai"
+   ]
+  },
+  "cobalt": {
+   "about": "Kobaltas yra baterijų metalas, daugiausia kasamas Kongo Demokratinėje Respublikoje. Jo kaina nurodoma už metrinę toną.",
+   "drivers": [
+    "Elektrinių transporto priemonių ir baterijų paklausa",
+    "Kongo kasyklų pasiūla ir eksporto taisyklės",
+    "Baterijų chemijos pokyčiai"
+   ],
+   "uses": [
+    "Baterijos",
+    "Superlydiniai",
+    "Magnetai"
+   ]
+  },
+  "lithium": {
+   "about": "Ličio karbonatas yra pagrindinė įkraunamų baterijų žaliava. Rodoma kaina yra už baterijų kokybės karbonatą Kinijoje, perskaičiuotą į JAV dolerius už metrinę toną.",
+   "drivers": [
+    "Elektrinių transporto priemonių pardavimai",
+    "Naujų kasyklų ir perdirbimo gamyklų pasiūla",
+    "Vyriausybės baterijų politika"
+   ],
+   "uses": [
+    "Elektrinių transporto priemonių baterijos",
+    "Telefonai ir nešiojamieji kompiuteriai",
+    "Energijos kaupimas"
+   ]
+  },
+  "uranium": {
+   "about": "Uranas yra branduolinių elektrinių kuras. Jo kaina kotiruojama JAV doleriais už svarą U3O8.",
+   "drivers": [
+    "Branduolinių elektrinių paleidimas iš naujo ir nauji reaktoriai",
+    "Kasyklų gamyba, daugiausia iš Kazachstano ir Kanados",
+    "Vyriausybių kaupimas ir sankcijos"
+   ],
+   "uses": [
+    "Branduolinė energija",
+    "Medicininiai izotopai"
+   ]
+  },
+  "iron-ore": {
+   "about": "Geležies rūda yra pagrindinė plieno žaliava. Rodoma kaina yra už 62 % geležies kiekį, pristatomą į Kiniją, už metrinę toną.",
+   "drivers": [
+    "Kinijos plieno gamyba",
+    "Pasiūla iš Australijos ir Brazilijos",
+    "Nekilnojamojo turto ir infrastruktūros išlaidos"
+   ],
+   "uses": [
+    "Plieno gamyba"
+   ]
+  },
+  "steel": {
+   "about": "Plienas yra geležies lydinys, naudojamas beveik kiekvienoje pramonės šakoje. Rodoma kaina yra už plieno armatūrą Kinijoje, perskaičiuotą į JAV dolerius už metrinę toną.",
+   "drivers": [
+    "Statybos paklausa",
+    "Geležies rūdos ir koksinės anglies sąnaudos",
+    "Vyriausybės gamybos ribojimai"
+   ],
+   "uses": [
+    "Pastatai ir tiltai",
+    "Automobiliai ir mašinos"
+   ]
+  },
+  "steel-hrc": {
+   "about": "Karštai valcuota plieno ritė yra plokščias plieno produktas, naudojamas gamyboje. Rodoma kaina yra už pristatymą JAV Vidurio Vakaruose už metrinę toną.",
+   "drivers": [
+    "JAV paklausa iš automobilių ir statybos",
+    "Importo tarifai ir konkurencija",
+    "Žaliavų ir energijos sąnaudos"
+   ],
+   "uses": [
+    "Automobiliai ir buitinė technika",
+    "Vamzdžiai ir statyba"
+   ]
+  },
+  "lumber": {
+   "about": "Medienos ateities sandoriai seka minkštosios medienos, naudojamos namams statyti, kainą, kotiruojamą už 1 000 lentpėdžių (board feet).",
+   "drivers": [
+    "Būsto statybos pradžios ir hipotekos palūkanų normos",
+    "Lentpjūvių gamyba ir miškų gaisrai",
+    "Prekybos muitai tarp JAV ir Kanados"
+   ],
+   "uses": [
+    "Namų karkasai",
+    "Baldai ir pakuotės"
+   ]
+  },
+  "wti-oil": {
+   "about": "WTI yra JAV žalios naftos etalonas, kotiruojamas už barelį ir pristatomas Kušinge, Oklahomoje.",
+   "drivers": [
+    "OPEC ir JAV gavybos sprendimai",
+    "Pasaulio ekonomikos augimas",
+    "Atsargos, geopolitika ir JAV doleris"
+   ],
+   "uses": [
+    "Benzinas, dyzelinas ir aviacinis kuras",
+    "Plastikai ir chemikalai"
+   ]
+  },
+  "brent-oil": {
+   "about": "„Brent“ yra pasaulinis žalios naftos etalonas, kotiruojamas už barelį, ir pagal jį nustatoma daugumos naftos, kuria prekiaujama už JAV ribų, kaina.",
+   "drivers": [
+    "OPEC+ gavybos sprendimai",
+    "Pasaulinė paklausa, ypač iš Kinijos ir Indijos",
+    "Konfliktai ir sankcijos gavybos regionuose"
+   ],
+   "uses": [
+    "Benzinas, dyzelinas ir aviacinis kuras",
+    "Plastikai ir chemikalai"
+   ]
+  },
+  "natural-gas": {
+   "about": "Gamtinės dujos čia kotiruojamos kaip JAV „Henry Hub“ kaina už MMBtu. Jos naudojamos šildymui, elektros gamybai ir pramonei.",
+   "drivers": [
+    "Oras ir šildymo paklausa",
+    "Saugyklų lygiai ir gamyba",
+    "Suskystintų gamtinių dujų eksportas"
+   ],
+   "uses": [
+    "Elektros gamyba",
+    "Namų šildymas ir maisto gaminimas",
+    "Trąšos ir chemikalai"
+   ]
+  },
+  "gasoline": {
+   "about": "Benzino ateities sandoriai seka didmenines benzino kainas JAV doleriais už galoną.",
+   "drivers": [
+    "Žalios naftos kaina",
+    "Rafinerijų gamyba ir vairavimo sezonas",
+    "Atsargos ir reglamentai"
+   ],
+   "uses": [
+    "Automobilių kuras"
+   ]
+  },
+  "heating-oil": {
+   "about": "Šildymo alyvos ateities sandoriai seka didmenines dyzelino ir šildymo kuro kainas JAV doleriais už galoną.",
+   "drivers": [
+    "Žalios naftos kaina",
+    "Žiemos oras",
+    "Dyzelino paklausa iš sunkvežimių ir pramonės"
+   ],
+   "uses": [
+    "Namų šildymas",
+    "Dyzelinis kuras"
+   ]
+  },
+  "wheat": {
+   "about": "Kviečiai yra vieni pagrindinių pasaulio maistinių grūdų. Kaina kotiruojama už bušelį Čikagos biržoje.",
+   "drivers": [
+    "Oras pagrindiniuose auginimo regionuose",
+    "Eksportas iš Rusijos, Ukrainos, JAV ir ES",
+    "Atsargos, energijos kainos ir JAV doleris"
+   ],
+   "uses": [
+    "Duona, makaronai ir miltai",
+    "Gyvulių pašarai"
+   ]
+  },
+  "corn": {
+   "about": "Kukurūzai yra svarbūs maistiniai ir pašariniai grūdai bei etanolio šaltinis. Kaina kotiruojama už bušelį Čikagos biržoje.",
+   "drivers": [
+    "JAV ir Brazilijos derliai",
+    "Etanolio ir gyvulių pašarų paklausa",
+    "Oras ir eksportas"
+   ],
+   "uses": [
+    "Gyvulių pašarai",
+    "Etanolio kuras",
+    "Maistas ir sirupai"
+   ]
+  },
+  "soybeans": {
+   "about": "Sojos perdirbamos į aliejų ir rupinius. Kaina kotiruojama už bušelį Čikagos biržoje.",
+   "drivers": [
+    "JAV, Brazilijos ir Argentinos derliai",
+    "Kinijos importo paklausa",
+    "Biokuro politika"
+   ],
+   "uses": [
+    "Kepimo aliejus",
+    "Gyvulių pašarai",
+    "Biodyzelinas"
+   ]
+  },
+  "rice": {
+   "about": "Neapdoroti ryžiai yra pagrindinis maistas milijardams žmonių. Kaina kotiruojama už centnerį Čikagos biržoje.",
+   "drivers": [
+    "Musonas ir derliaus sąlygos Azijoje",
+    "Indijos, Tailando ir Vietnamo eksporto taisyklės",
+    "Atsargos ir maisto kainos"
+   ],
+   "uses": [
+    "Maistas"
+   ]
+  },
+  "sugar": {
+   "about": "Žaliojo cukraus ateities sandoriai seka pasaulinę cukraus kainą, kotiruojamą JAV doleriais už svarą.",
+   "drivers": [
+    "Cukranendrių derliai Brazilijoje ir Indijoje",
+    "Etanolio paklausa Brazilijoje",
+    "Oras ir valiutos"
+   ],
+   "uses": [
+    "Maistas ir gėrimai",
+    "Etanolis"
+   ]
+  },
+  "coffee": {
+   "about": "Arabikos kavos ateities sandoriai seka pasaulinę kavos pupelių kainą, kotiruojamą JAV doleriais už svarą.",
+   "drivers": [
+    "Oras Brazilijoje ir Kolumbijoje",
+    "Atsargos ir eksportas",
+    "Valiutos ir paklausa"
+   ],
+   "uses": [
+    "Kavos gėrimai"
+   ]
+  },
+  "cocoa": {
+   "about": "Kakavos ateities sandoriai seka kakavos pupelių kainą, kotiruojamą JAV doleriais už metrinę toną.",
+   "drivers": [
+    "Derliai Dramblio Kaulo Krante ir Ganoje",
+    "Ligos ir oras",
+    "Šokolado paklausa"
+   ],
+   "uses": [
+    "Šokoladas ir saldumynai",
+    "Kosmetika"
+   ]
+  },
+  "cotton": {
+   "about": "Medvilnės ateities sandoriai seka pasaulinę žalios medvilnės kainą, kotiruojamą JAV doleriais už svarą.",
+   "drivers": [
+    "Oras JAV, Indijoje ir Kinijoje",
+    "Tekstilės paklausa",
+    "Naftos kainos ir valiutos"
+   ],
+   "uses": [
+    "Drabužiai ir tekstilė"
+   ]
+  },
+  "bitcoin": {
+   "about": "Bitkoinas yra pirmoji ir didžiausia kriptovaliuta. Ja prekiaujama visą parą biržose, o jos pasiūla apribota iki 21 milijono monetų.",
+   "drivers": [
+    "Investuotojų paklausa ir ETF srautai",
+    "Palūkanų normos ir polinkis į riziką",
+    "Reguliavimas ir naujienos"
+   ]
+  },
+  "ethereum": {
+   "about": "„Ethereum“ yra blokų grandinė išmaniosioms sutartims ir programoms, o jos moneta eteris yra antra pagal dydį kriptovaliuta.",
+   "drivers": [
+    "„Ethereum“ programų naudojimas",
+    "Tinklo atnaujinimai ir mokesčiai",
+    "Rinkos nuotaikos"
+   ]
+  },
+  "bnb": {
+   "about": "BNB yra „BNB Chain“ ir „Binance“ biržos ekosistemos moneta.",
+   "drivers": [
+    "Biržos veikla ir mokesčiai",
+    "Žetonų deginimas",
+    "Reguliavimas"
+   ]
+  },
+  "xrp": {
+   "about": "XRP yra kriptovaliuta, naudojama greitiems tarptautiniams mokėjimams „XRP Ledger“ tinkle.",
+   "drivers": [
+    "Teismų ir reguliavimo naujienos",
+    "Bankų ir mokėjimų partnerystės",
+    "Rinkos nuotaikos"
+   ]
+  },
+  "solana": {
+   "about": "„Solana“ yra greita blokų grandinė programoms ir mokėjimams, o SOL — jos moneta.",
+   "drivers": [
+    "Programų ir žetonų veikla",
+    "Tinklo patikimumas",
+    "Rinkos nuotaikos"
+   ]
+  },
+  "cardano": {
+   "about": "„Cardano“ yra statymo įrodymu (proof-of-stake) pagrįsta blokų grandinė, o ADA — jos moneta.",
+   "drivers": [
+    "Kūrimo pažanga",
+    "Statymas (staking)",
+    "Rinkos nuotaikos"
+   ]
+  },
+  "dogecoin": {
+   "about": "„Dogecoin“ prasidėjo kaip juokų moneta ir tapo viena labiausiai prekiaujamų kriptovaliutų.",
+   "drivers": [
+    "Socialinių tinklų dėmesys",
+    "Rinkos nuotaikos",
+    "Pritaikymas mokėjimams"
+   ]
+  },
+  "tron": {
+   "about": "TRON yra blokų grandinė, plačiai naudojama stabiliųjų monetų pervedimams, o TRX — jos moneta.",
+   "drivers": [
+    "Stabiliųjų monetų pervedimų veikla",
+    "Tinklo mokesčiai",
+    "Rinkos nuotaikos"
+   ]
+  },
+  "polkadot": {
+   "about": "„Polkadot“ jungia daug blokų grandinių, o DOT — jos moneta.",
+   "drivers": [
+    "Tinklo kūrimas",
+    "Statymas (staking)",
+    "Rinkos nuotaikos"
+   ]
+  },
+  "chainlink": {
+   "about": "„Chainlink“ tiekia realaus pasaulio duomenis blokų grandinėms, o LINK — jos moneta.",
+   "drivers": [
+    "Kitų programų naudojimas",
+    "Partnerystės",
+    "Rinkos nuotaikos"
+   ]
+  },
+  "litecoin": {
+   "about": "„Litecoin“ yra viena seniausių kriptovaliutų, sukurta greitesniems mokėjimams nei bitkoinas.",
+   "drivers": [
+    "Bitkoino kaina",
+    "Pritaikymas mokėjimams",
+    "Rinkos nuotaikos"
+   ]
+  },
+  "avalanche": {
+   "about": "„Avalanche“ yra greita blokų grandinės platforma, o AVAX — jos moneta.",
+   "drivers": [
+    "Programų veikla",
+    "Tinklo atnaujinimai",
+    "Rinkos nuotaikos"
+   ]
+  },
+  "sp500": {
+   "about": "„S&P 500“ seka 500 didžiausių JAV įmonių ir yra pagrindinis JAV akcijų rinkos matas.",
+   "drivers": [
+    "Įmonių pelnas",
+    "Palūkanų normos ir infliacija",
+    "Ekonominės ir politinės naujienos"
+   ]
+  },
+  "nasdaq": {
+   "about": "„Nasdaq Composite“ seka tūkstančius „Nasdaq“ kotiruojamų akcijų, kuriose didelį svorį turi technologijų įmonės.",
+   "drivers": [
+    "Įmonių pelnas",
+    "Palūkanų normos ir infliacija",
+    "Ekonominės ir politinės naujienos"
+   ]
+  },
+  "dow-jones": {
+   "about": "„Dow Jones Industrial Average“ seka 30 didelių JAV įmonių.",
+   "drivers": [
+    "Įmonių pelnas",
+    "Palūkanų normos ir infliacija",
+    "Ekonominės ir politinės naujienos"
+   ]
+  },
+  "ftse-100": {
+   "about": "„FTSE 100“ seka 100 didžiausių įmonių, kotiruojamų Londone.",
+   "drivers": [
+    "Įmonių pelnas",
+    "Palūkanų normos ir infliacija",
+    "Ekonominės ir politinės naujienos"
+   ]
+  },
+  "dax": {
+   "about": "DAX seka 40 didelių Vokietijos įmonių, kotiruojamų Frankfurte.",
+   "drivers": [
+    "Įmonių pelnas",
+    "Palūkanų normos ir infliacija",
+    "Ekonominės ir politinės naujienos"
+   ]
+  },
+  "cac-40": {
+   "about": "„CAC 40“ seka 40 didelių įmonių, kotiruojamų Paryžiuje.",
+   "drivers": [
+    "Įmonių pelnas",
+    "Palūkanų normos ir infliacija",
+    "Ekonominės ir politinės naujienos"
+   ]
+  },
+  "nikkei-225": {
+   "about": "„Nikkei 225“ seka 225 dideles įmones, kotiruojamas Tokijuje.",
+   "drivers": [
+    "Įmonių pelnas",
+    "Palūkanų normos ir infliacija",
+    "Ekonominės ir politinės naujienos"
+   ]
+  },
+  "hang-seng": {
+   "about": "„Hang Seng“ indeksas seka didžiausias įmones, kotiruojamas Honkonge.",
+   "drivers": [
+    "Įmonių pelnas",
+    "Palūkanų normos ir infliacija",
+    "Ekonominės ir politinės naujienos"
+   ]
+  },
+  "shanghai": {
+   "about": "„Shanghai Composite“ seka visas akcijas, kotiruojamas Šanchajaus vertybinių popierių biržoje.",
+   "drivers": [
+    "Įmonių pelnas",
+    "Palūkanų normos ir infliacija",
+    "Ekonominės ir politinės naujienos"
+   ]
+  },
+  "nifty-50": {
+   "about": "„Nifty 50“ seka 50 didelių įmonių Indijos nacionalinėje vertybinių popierių biržoje.",
+   "drivers": [
+    "Įmonių pelnas",
+    "Palūkanų normos ir infliacija",
+    "Ekonominės ir politinės naujienos"
+   ]
+  },
+  "sensex": {
+   "about": "„Sensex“ seka 30 didelių įmonių Bombėjaus vertybinių popierių biržoje.",
+   "drivers": [
+    "Įmonių pelnas",
+    "Palūkanų normos ir infliacija",
+    "Ekonominės ir politinės naujienos"
+   ]
+  },
+  "egx30": {
+   "about": "„EGX 30“ seka 30 aktyviausių Egipto biržos įmonių.",
+   "drivers": [
+    "Įmonių pelnas",
+    "Palūkanų normos ir infliacija",
+    "Ekonominės ir politinės naujienos"
+   ]
+  },
+  "tasi": {
+   "about": "„Tadawul All Share“ indeksas seka visas įmones, kotiruojamas Saudo Arabijos vertybinių popierių biržoje.",
+   "drivers": [
+    "Įmonių pelnas",
+    "Palūkanų normos ir infliacija",
+    "Ekonominės ir politinės naujienos"
+   ]
+  },
+  "bist-100": {
+   "about": "„BIST 100“ seka 100 didžiausių „Borsa Istanbul“ įmonių.",
+   "drivers": [
+    "Įmonių pelnas",
+    "Palūkanų normos ir infliacija",
+    "Ekonominės ir politinės naujienos"
+   ]
+  },
+  "bovespa": {
+   "about": "„Bovespa“ seka pagrindines Brazilijos B3 biržos įmones.",
+   "drivers": [
+    "Įmonių pelnas",
+    "Palūkanų normos ir infliacija",
+    "Ekonominės ir politinės naujienos"
+   ]
+  },
+  "asx-200": {
+   "about": "„ASX 200“ seka 200 didžiausių Australijos biržos įmonių.",
+   "drivers": [
+    "Įmonių pelnas",
+    "Palūkanų normos ir infliacija",
+    "Ekonominės ir politinės naujienos"
+   ]
+  },
+  "tsx": {
+   "about": "„S&P/TSX Composite“ seka pagrindines Toronto vertybinių popierių biržos įmones.",
+   "drivers": [
+    "Įmonių pelnas",
+    "Palūkanų normos ir infliacija",
+    "Ekonominės ir politinės naujienos"
+   ]
+  },
+  "kospi": {
+   "about": "KOSPI seka visas paprastąsias akcijas Korėjos biržoje.",
+   "drivers": [
+    "Įmonių pelnas",
+    "Palūkanų normos ir infliacija",
+    "Ekonominės ir politinės naujienos"
+   ]
+  },
+  "euro-stoxx-50": {
+   "about": "„Euro Stoxx 50“ seka 50 didelių euro zonos įmonių.",
+   "drivers": [
+    "Įmonių pelnas",
+    "Palūkanų normos ir infliacija",
+    "Ekonominės ir politinės naujienos"
+   ]
+  }
+ }
+}

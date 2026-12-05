@@ -1,0 +1,52 @@
+---
+import Base from "../../../../layouts/Base.astro";
+import "../../../../i18n/load";
+import { combos, url, SITE_NAME } from "../../../../lib/paths";
+import { citiesFor, hasCities, cityList, cityLangs, sortedItems, citySources, cityDate, type CityEntry } from "../../../../data/cities";
+import { cstr, itemLabel, unitLabel } from "../../../../data/city-strings";
+import { getData } from "../../../../lib/api";
+import { t } from "../../../../i18n/ui";
+import { countryName } from "../../../../lib/format";
+import { bcpOf, hostOf } from "../../../../data/languages";
+// World build only: cityLangs() is empty on the main build, so this route
+// generates nothing there (the main build is at the hosting file cap).
+export function getStaticPaths() {
+  return combos().filter((c) => hasCities(c.country.code) && cityLangs(c.country.code).includes(c.lang)).flatMap((c) =>
+    cityList(c.country.code).map((city) => ({ params: { lang: c.lang, country: c.country.code.toLowerCase(), city: city.slug }, props: { lang: c.lang, country: c.country, city } })));
+}
+const { lang, country, city } = Astro.props as { lang: any; country: any; city: CityEntry };
+const d = citiesFor(country.code)!;
+const data = await getData();
+const name = countryName(lang, country.code), loc = `${bcpOf(lang)}-u-nu-latn`;
+const money = (v: number) => new Intl.NumberFormat(loc, { style: "currency", currency: d.cur, maximumFractionDigits: 2, minimumFractionDigits: 2 }).format(v);
+const usd = (v: number) => { const u = v / (data.rates[d.cur] ?? NaN); return Number.isFinite(u) ? new Intl.NumberFormat(loc, { style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(u) : ""; };
+const rows = sortedItems(city.items);
+const sources = citySources([city.items]);
+const modified = cityDate([city.items]);
+const title = cstr(lang, "city_title", { city: city.name, country: name }) + " | " + SITE_NAME;
+const description = cstr(lang, "city_desc", { city: city.name, country: name, cur: d.cur });
+// Alternates: only the languages whose canonical host is the world host —
+// Base resolves each alternate at its language's canonical host, and the
+// main host does not carry city pages (an "en" alternate would 404 there).
+const alternates = cityLangs(country.code).filter((l) => hostOf(l) === "world").map((l) => ({ hreflang: `${l}-${country.code}`, href: url(l, country.code, `cities/${city.slug}`) }));
+const siteRoot = (Astro.site?.toString() ?? "").replace(/\/$/, "");
+const pagePath = url(lang, country.code, `cities/${city.slug}`);
+const pageUrl = siteRoot + pagePath;
+const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: lang, url: pageUrl, ...(modified ? { dateModified: modified } : {}) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name, item: siteRoot + url(lang, country.code) }, { "@type": "ListItem", position: 2, name: cstr(lang, "index_title", { country: name }), item: siteRoot + url(lang, country.code, "cities") }, { "@type": "ListItem", position: 3, name: title, item: pageUrl }] },
+  { "@context": "https://schema.org", "@type": "Dataset", name: title, description, license: `${siteRoot}/${lang}/terms/`, inLanguage: lang, url: pageUrl, creator: { "@type": "Organization", name: SITE_NAME }, ...(modified ? { dateModified: modified } : {}), ...(sources[0] ? { isBasedOn: sources[0].url } : {}),
+    variableMeasured: rows.map(([k, x]) => ({ "@type": "PropertyValue", name: itemLabel(lang, k), value: x.value, unitText: x.unit })) }];
+---
+<Base lang={lang} country={country} slug="cities" canonicalHost="world" path={pagePath} title={title} description={description} alternates={alternates} jsonld={jsonld}>
+  <main class="m">
+    <section class="card prose"><h1>{cstr(lang, "city_title", { city: city.name, country: name })}</h1><p>{description}</p></section>
+    <section class="card">
+      <div class="tbl"><table><thead><tr><th>{cstr(lang, "col_item")}</th><th>{t(lang, "price")}</th><th></th></tr></thead>
+      <tbody>{rows.map(([k, x]) => <tr><td>{itemLabel(lang, k)}</td><td class="n">{money(x.value)} <span class="k">{unitLabel(lang, x.unit)}</span></td><td class="n k">{usd(x.value)}</td></tr>)}</tbody></table></div>
+    </section>
+    <section class="card"><h2>{cstr(lang, "sources_h")}</h2>
+      {sources.map((s) => <div class="k small">{t(lang, "costs_asof", { date: s.date })} · {t(lang, "costs_source", { src: s.src })} · <a href={s.url} rel="nofollow noopener" target="_blank">{s.url}</a></div>)}
+    </section>
+    <p class="k small"><a href={url(lang, country.code, "cities")}>{cstr(lang, "all_cities", { country: name })}</a> · {t(lang, "costs_note")}</p>
+  </main>
+</Base>
