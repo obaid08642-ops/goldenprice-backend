@@ -58,6 +58,13 @@ export interface ChartView {
   // of the data (TradingView behaviour) instead of empty space. Undefined
   // (or a window wider than the data) fits the whole series.
   visibleDays?: number;
+  // 1D mixed series (live.ts): the timestamp the visible window opens
+  // at — the first intraday tick. The series also carries the daily
+  // history before it, which zoom-out escalates into; the window still
+  // opens on the day itself. The bar-count math behind visibleDays
+  // assumes a uniform series, which a tick+daily mix is not, so this
+  // window is anchored by time instead. Undefined for the daily ranges.
+  windowStartMs?: number;
 }
 
 type LinePt = { time: UTCTimestamp; value: number };
@@ -309,9 +316,21 @@ function firstDiffIndex<T extends { time: UTCTimestamp }>(prev: T[], next: T[]):
 // Position the visible window on the last `visibleDays` of the series. The
 // series holds the full loaded history, so this is a window, not a wall:
 // the visitor can zoom/pan out of it into everything else that is loaded.
-function applyWindow(next: { time: UTCTimestamp }[], visibleDays?: number) {
+function applyWindow(next: { time: UTCTimestamp }[], visibleDays?: number, windowStartMs?: number) {
   if (!chart) return;
   const ts = chart.timeScale();
+  if (windowStartMs != null && next.length >= 2) {
+    // Time-anchored window (the 1D mixed tick+daily series): find the
+    // first point at or after the anchor by time. An anchor landing on
+    // the very first point means the window IS the whole series (no
+    // daily history was available) — fall through to the normal fit.
+    let lo = 0, hi = next.length - 1, ans = next.length - 1;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if ((next[mid].time as number) * 1000 >= windowStartMs) { ans = mid; hi = mid - 1; } else lo = mid + 1;
+    }
+    if (ans > 0) { ts.setVisibleLogicalRange({ from: ans, to: next.length + 2 }); return; }
+  }
   if (!visibleDays || next.length < 2) { ts.fitContent(); return; }
   const first = next[0].time as number, last = next[next.length - 1].time as number;
   const spacing = (last - first) / (next.length - 1);
@@ -353,7 +372,7 @@ export function showChart(box: HTMLElement, view: ChartView) {
     // of the loaded history stays one zoom/pan away.
     if (!series || want !== effMode) { effMode = want; buildSeries(want); }
     (series as any).setData(next);
-    applyWindow(next, view.visibleDays);
+    applyWindow(next, view.visibleDays, view.windowStartMs);
     curKey = view.viewKey;
   } else if (want !== effMode) {
     // Type toggle on the same data: rebuild the series, keep the exact
@@ -366,7 +385,7 @@ export function showChart(box: HTMLElement, view: ChartView) {
   } else {
     const prev = effMode === "candles" ? curCandles : curLine;
     const diff = firstDiffIndex(prev as any, next as any);
-    if (!prev.length) { (series as any).setData(next); applyWindow(next, view.visibleDays); }
+    if (!prev.length) { (series as any).setData(next); applyWindow(next, view.visibleDays, view.windowStartMs); }
     else if (diff === -1) { /* identical: nothing to do */ }
     else if (diff >= prev.length - 1) {
       // Poll path: only the last point moved (or new points appended) — move
@@ -380,7 +399,7 @@ export function showChart(box: HTMLElement, view: ChartView) {
       if (vr) chart.timeScale().setVisibleLogicalRange(vr);
     } else {
       (series as any).setData(next);
-      applyWindow(next, view.visibleDays);
+      applyWindow(next, view.visibleDays, view.windowStartMs);
     }
   }
   curLine = line;

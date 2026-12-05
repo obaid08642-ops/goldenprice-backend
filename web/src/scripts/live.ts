@@ -320,6 +320,11 @@ if (page) {
   // ticks for 1D.
   let dayRows: Pt[] = [];
   let tickPts: { x: number; v: number }[] = [];
+  // 1D window anchor: the first tick's timestamp, set by applySeries when
+  // it builds the mixed tick+daily series (0 on every other range). The
+  // chart opens on the day; the prepended daily history is what zoom-out
+  // escalates into.
+  let dayViewStart = 0;
   let cvFn: (v: any) => number | undefined = () => undefined;
   let chartMode: string = (() => { try { return localStorage.getItem("chart-mode") === "candles" ? "candles" : "area"; } catch { return "area"; } })();
 
@@ -370,10 +375,31 @@ if (page) {
 
   function applySeries() {
     if (days === 1 && tickPts.length) {
-      series = chartMode === "candles"
+      const ticks = chartMode === "candles"
         ? aggregateCandles(tickPts).map((c) => ({ x: c.x, v: cvFn(c.v)!, o: cvFn(c.o), h: cvFn(c.h), l: cvFn(c.l) }))
         : tickPts.map((p) => ({ x: p.x, v: cvFn(p.v)! }));
+      // Zooming OUT of the 1D view must escalate like every other range
+      // (day -> days -> weeks -> months -> all). The wider ranges can do
+      // it because their series IS the full daily history with only the
+      // visible window set to the range; the 1D series used to hold the
+      // day's ticks alone, so zoom-out hit the edge of the loaded data
+      // and stopped. Prepend the daily rows that end before the tick day
+      // starts — complete prior days only, so the two datasets never
+      // overlap and nothing is fabricated — and anchor the window on the
+      // first tick (paintChart passes dayViewStart), so the initial view
+      // is the day exactly as before while the history sits one zoom-out
+      // away. Candles mode takes only rows carrying real OHLC: a
+      // close-only day has no honest candle body to draw, and keeping
+      // every prepended point OHLC-complete is what chart.ts's candle
+      // gate expects.
+      const dayStart = Math.floor(tickPts[0].x / 86_400_000) * 86_400_000;
+      const prior = dayRows
+        .filter((r) => r.x < dayStart && (chartMode !== "candles" || (r.o != null && r.h != null && r.l != null)))
+        .map((r) => ({ x: r.x, v: cvFn(r.v)!, o: cvFn(r.o), h: cvFn(r.h), l: cvFn(r.l) }));
+      dayViewStart = tickPts[0].x;
+      series = [...prior, ...ticks];
     } else {
+      dayViewStart = 0;
       // 5Y/ALL: aggregate to weekly/monthly buckets when that actually
       // thins the series (already-sparse sources pass through untouched).
       const bucketed = days >= 1825 ? bucketize(dayRows, days >= 3650 ? "month" : "week") : dayRows;
@@ -412,12 +438,19 @@ if (page) {
     const rate = hasFxLocal() ? data.rates[country.cur] ?? 1 : 1;
     cvFn = (v: any) => (typeof v === "number" ? (hasFxLocal() ? perUnit(asset, v, unit) * rate : v) : undefined);
     if (days === 1) {
+      // The daily history loads alongside the ticks (same cached fetch
+      // the other ranges use): applySeries prepends it to the 1D series
+      // so wheel-zoom out of the day escalates into days/weeks/months
+      // instead of stopping at the edge of the tick window. If it is
+      // unavailable the 1D view simply keeps its previous ticks-only
+      // behaviour — no placeholder data is ever drawn.
+      await ensureFull();
+      dayRows = fullRows;
       try {
         const j = await fetch(`${boot.api}/api/ticks/${asset.sym}?hours=24`).then((x) => x.json());
         const pts = (j.data || []).filter((d: any) => typeof d.value === "number").map((d: any) => ({ x: new Date(d.ts).getTime(), v: d.value }));
         if (pts.length) tickPts = pts; // a failed/empty poll keeps the ticks already on screen
       } catch { /* keep previous ticks */ }
-      dayRows = [];
       if (tickPts.length < 2) {
         // No intraday ticks exist for this symbol yet (DB off, or the symbol
         // is newly tracked): fall back to the 1M daily view - real data, and
@@ -458,6 +491,10 @@ if (page) {
       // the chosen chart type both survive it.
       viewKey: `${plain ? "cmp" : "a"}:${days}`,
       visibleDays: !plain && days > 1 && days < 3650 ? days : undefined,
+      // 1D only (set by applySeries; 0 elsewhere, and the compare path
+      // never calls applySeries): open the window on the first tick —
+      // the daily history prepended before it is what zoom-out reveals.
+      windowStartMs: dayViewStart || undefined,
     });
   }
 
