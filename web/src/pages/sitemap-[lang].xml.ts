@@ -39,7 +39,7 @@ export async function GET({ site, params }: { site?: URL; params: { lang: string
   const delExtra = lang === "en" || lang === "ar" ? [`/${lang}/data-deletion/`] : [];
   const svcExtra = lang === "en" || lang === "ar" ? [`/${lang}/widget/`, `/${lang}/status/`] : [];
   const ptnExtra = lang === "en" || lang === "ar" ? [`/${lang}/partners/`] : [];
-  const extra = [`/${lang}/p/`, `/${lang}/forecast/gold/`, `/${lang}/developers/`, `/${lang}/news/`, ...TAIL.filter(has).map((a) => `/${lang}/p/${a.slug}/`), ...["about", "terms", "privacy", "disclaimer", "cookies", "contact"].map((p) => `/${lang}/${p}/`), ...cmpExtra, ...delExtra, ...svcExtra, ...ptnExtra];
+  const extra = [`/${lang}/p/`, `/${lang}/forecast/gold/`, `/${lang}/developers/`, `/${lang}/currencies/`, `/${lang}/news/`, ...TAIL.filter(has).map((a) => `/${lang}/p/${a.slug}/`), ...["about", "terms", "privacy", "disclaimer", "cookies", "contact"].map((p) => `/${lang}/${p}/`), ...cmpExtra, ...delExtra, ...svcExtra, ...ptnExtra];
   for (const e of extra) out.push(`<url><loc>${absLangUrl(lang, e)}</loc><lastmod>${lastmod}</lastmod></url>`);
   return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${out.join("")}</urlset>`, { headers: { "Content-Type": "application/xml" } });
 }

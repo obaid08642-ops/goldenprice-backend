@@ -407,3 +407,12 @@ html.rp-app #rp-splash{position:fixed;inset:0;z-index:2000;background:linear-gra
 #rp-splash .rp-wm-en{display:block;font-size:31px;font-weight:700;letter-spacing:.3px;color:#141d33}
 #rp-splash .rp-wm-ar{display:block;font-size:20px;font-weight:600;color:#3d4a68}
 #rp-splash .rp-radar{width:118px;height:118px;margin-top:20px;display:block}
+
+/* all-currencies page (/{lang}/currencies/): search box + card grid of every rate the feed carries */
+.fxq{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:14px}
+.fxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}
+.fxc{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.fxc .fn{font-weight:600;font-size:14.5px}
+.fxc .fc{color:var(--mut);font-size:12px;font-weight:600;letter-spacing:.03em}
+.fxc .fv{font-size:19px;font-weight:700;margin-top:5px}
+.fxc .fl{color:var(--mut);font-size:13px;margin-top:2px}
