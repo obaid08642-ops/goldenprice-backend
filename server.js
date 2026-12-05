@@ -1982,6 +1982,11 @@ app.get("/widget.js", (req, res) => {
   res.type("application/javascript").set("Cache-Control", "public, max-age=3600").send(
     `(function(){var me=document.currentScript;var base=me?new URL(me.src).origin:location.origin;document.querySelectorAll("[data-gp-widget]").forEach(function(el){var sym=(el.getAttribute("data-gp-widget")||"GOLD").toUpperCase();var f=document.createElement("iframe");f.src=base+"/embed/"+encodeURIComponent(sym);f.width="300";f.height="118";f.style.border="0";f.style.borderRadius="12px";f.loading="lazy";f.title=sym+" price";el.appendChild(f);});})();`);
 });
+// Response contract for /embed/:symbol:
+//   known symbol, live price cached   -> 200, live render
+//   known symbol, live entry missing  -> 200, last-known render (overview history tier)
+//   known symbol, no price anywhere   -> 503 "Price temporarily unavailable."
+//   symbol not in the catalog         -> 404 "Unknown symbol." (the ONLY 404 case)
 app.get("/embed/:symbol", async (req, res) => {
   const sym = String(req.params.symbol || "").toUpperCase();
   const meta = BY_SYM[sym];
