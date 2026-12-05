@@ -30,7 +30,19 @@ const priced = (a: (typeof ASSETS)[number]) => data.items[a.sym]?.price != null;
 const allSlugs = CORE.filter(priced).map((a) => a.slug);
 const navHref = (a: (typeof ASSETS)[number]) => assetHref(lang, country, a, allSlugs) ?? url(lang, country.code);
 // country switch keeps the current page; language falls back to the country's first language (or English)
-const countryOpts = COUNTRIES.map((c) => ({ code: c.code, cur: c.cur, name: countryName(lang, c.code), href: url(langsFor(c).includes(lang) ? lang : langsFor(c)[0], c.code, pageExists(langsFor(c).includes(lang) ? lang : langsFor(c)[0], c, slug, allSlugs) ? slug : "") })).sort((a, b) => a.name.localeCompare(b.name, lang));
+// Rich header dropdowns (owner spec 2026-12-05): every country row shows a
+// flag, the country name and its currency (localized name + code). Flags are
+// emoji derived from the ISO code (regional-indicator pairs) — no assets to
+// ship; on Windows, where emoji flags do not render, the pair degrades to
+// the two code letters inside the styled .dd-fl chip (see global.css), so
+// the row still reads as a deliberate country badge. Currency names come
+// from ICU via Intl.DisplayNames in the page language — no data files.
+const flagOf = (cc: string) => String.fromCodePoint(...[...cc.toUpperCase()].map((c) => 127397 + c.charCodeAt(0)));
+const curNameOf = (cur: string) => { try { return new Intl.DisplayNames([bcpOf(lang)], { type: "currency" }).of(cur) ?? cur; } catch { return cur; } };
+const countryOpts = COUNTRIES.map((c) => ({ code: c.code, cur: c.cur, curName: curNameOf(c.cur), name: countryName(lang, c.code), href: url(langsFor(c).includes(lang) ? lang : langsFor(c)[0], c.code, pageExists(langsFor(c).includes(lang) ? lang : langsFor(c)[0], c, slug, allSlugs) ? slug : "") })).sort((a, b) => a.name.localeCompare(b.name, lang));
+const curCountry = countryOpts.find((o) => o.code === country.code);
+const langOpts = LANGS.filter((l) => tail || langsFor(country).includes(l.code)).map((l) => ({ code: l.code, native: l.native, href: tail ? (tailSlug ? `/${l.code}/p/${tailSlug}/` : `/${l.code}/p/`) : url(l.code, country.code, pageExists(l.code, country, slug, allSlugs) ? slug : "") }));
+const curLang = langOpts.find((l) => l.code === lang) ?? LANGS.find((l) => l.code === lang);
 // Inter Tight + Readex Pro are self-hosted (/fonts/fonts.css, variable woff2 subsets).
 // Only the pages whose script needs a Noto family still load it from Google Fonts.
 const NOTO: Partial<Record<string, string>> = { hi: "Noto+Sans+Devanagari", zh: "Noto+Sans+SC", "zh-tw": "Noto+Sans+SC", ja: "Noto+Sans+JP" };
@@ -40,7 +52,7 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
 <html lang={bcpOf(lang)} dir={dirOf(lang)}>
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
@@ -108,12 +120,37 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
         <a href={`/${lang}/developers/`}>{t(lang, "nav_dev")}</a>
       </div>
     </div>
-    <select class="sel" id="sel-country" hidden={tail} aria-label={t(lang, "country")}>
-      {countryOpts.map((o) => <option value={o.href} selected={o.code === country.code}>{o.name} · {o.cur}</option>)}
-    </select>
-    <select class="sel" id="sel-lang" aria-label={t(lang, "language")}>
-      {LANGS.filter((l) => tail || langsFor(country).includes(l.code)).map((l) => <option value={tail ? (tailSlug ? `/${l.code}/p/${tailSlug}/` : `/${l.code}/p/`) : url(l.code, country.code, pageExists(l.code, country, slug, allSlugs) ? slug : "")} selected={l.code === lang}>{l.native}</option>)}
-    </select>
+    <div class="dd" hidden={tail}>
+      <button class="dd-b" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label={t(lang, "country")}>
+        <span class="dd-fl" aria-hidden="true">{flagOf(country.code)}</span>
+        <span class="dd-bt">{curCountry?.name}</span>
+        <span class="dd-bc">{country.cur}</span>
+        <span class="dd-cv" aria-hidden="true">▾</span>
+      </button>
+      <div class="dd-p" role="listbox" aria-label={t(lang, "country")} hidden>
+        {countryOpts.map((o) => (
+          <a class="dd-i" role="option" aria-selected={o.code === country.code} href={o.href} data-pref={o.href}>
+            <span class="dd-fl" aria-hidden="true">{flagOf(o.code)}</span>
+            <span class="dd-tx"><span class="dd-nm">{o.name}</span><span class="dd-cu">{o.curName} · {o.cur}</span></span>
+            {o.code === country.code && <span class="dd-ck" aria-hidden="true">✓</span>}
+          </a>
+        ))}
+      </div>
+    </div>
+    <div class="dd">
+      <button class="dd-b" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label={t(lang, "language")}>
+        <span class="dd-bt">{curLang?.native}</span>
+        <span class="dd-cv" aria-hidden="true">▾</span>
+      </button>
+      <div class="dd-p" role="listbox" aria-label={t(lang, "language")} hidden>
+        {langOpts.map((l) => (
+          <a class="dd-i" role="option" aria-selected={l.code === lang} href={l.href} data-pref={l.href}>
+            <span class="dd-tx"><span class="dd-nm">{l.native}</span></span>
+            {l.code === lang && <span class="dd-ck" aria-hidden="true">✓</span>}
+          </a>
+        ))}
+      </div>
+    </div>
     <button class="ic" id="theme-btn" type="button" aria-label={t(lang, "theme")}>◐</button>
   </div><div class="hd-nav"><nav class="nav" aria-label="Main">
       {KINDS.map((k) => (
@@ -136,7 +173,7 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
       URL is empty its button falls back to the PWA flow (the hub script
       below); when the owner fills a URL in, the button becomes a direct
       store link with no other change. */}
-  <section class="appstrip" id="app" aria-label={t(lang, "app_title")} data-ios={t(lang, "app_ios_steps")} data-android={t(lang, "app_android_steps")}>
+  <section class="appstrip" id="app" aria-label={t(lang, "app_title")} data-ios={t(lang, "app_ios_steps")} data-android={t(lang, "app_android_steps")} data-pcsteps={t(lang, "app_dl_pc_steps")}>
     <div class="app-main">
       <div class="app-h">{t(lang, "app_title")}</div>
       <p class="app-sub">{t(lang, "app_sub")}</p>
@@ -173,16 +210,18 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
     const mnavBtn = document.getElementById("mnav-btn"), mnavPanel = document.getElementById("mnav-panel");
     mnavBtn?.addEventListener("click", () => { const open = mnavPanel!.hidden; mnavPanel!.hidden = !open; mnavBtn.setAttribute("aria-expanded", String(open)); });
     if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/sw.js").catch(() => {});
-    // "Get the app" hub + corner install prompt. The prompt is the slim
-    // bottom-corner card (#pwa): it appears only when the browser offers an
-    // install prompt (Chromium) or on iOS with Add-to-Home-Screen
-    // instructions — never inside the store-app shell, never when already
-    // installed, never again after dismissal (rp_pwa_x). The footer strip
-    // buttons share the same captured beforeinstallprompt; while a store
-    // URL in src/data/app.ts is empty the button runs the PWA flow, and
-    // once the owner fills the URL in the anchor simply navigates there.
-    // iOS has no programmatic install — instructions are all any site can
-    // offer there.
+    // "Get the app" hub + corner download card. The card (#pwa) is a slim
+    // bottom-corner call-to-action ("download the app — tap here") shown to
+    // every web visitor — never inside the store-app shell, never when
+    // already installed, never again after dismissal (rp_pwa_x). Tapping
+    // it routes by device (openApp below): a phone goes straight to its
+    // store link or PWA steps; a desktop gets the glass chooser popup
+    // (#apppop) — install on this computer, or the QR panel that sends
+    // the phone to the app. The footer strip buttons share the same
+    // captured beforeinstallprompt; while a store URL in src/data/app.ts
+    // is empty the button runs the PWA flow, and once the owner fills the
+    // URL in the anchor simply navigates there. iOS has no programmatic
+    // install — instructions are all any site can offer there.
     (() => {
       const strip = document.querySelector(".appstrip") as HTMLElement | null;
       const bar = document.getElementById("pwa");
@@ -195,20 +234,56 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
       const showPanel = (msg?: string) => { if (panel && msg) { panel.textContent = msg; panel.hidden = false; } };
       const dismissed = () => { try { return !!localStorage.getItem("rp_pwa_x"); } catch { return true; } };
       let deferred: any = null;
-      const showBar = (forIos: boolean) => {
+      const showBar = () => {
         if (!bar || dismissed()) return;
-        if (forIos) {
-          const line = document.getElementById("pwa-line");
-          if (line && strip?.dataset.ios) line.textContent = strip.dataset.ios;
-          const go = document.getElementById("pwa-go"); if (go) go.hidden = true;
-        }
         bar.hidden = false;
         document.body.classList.add("pwa-on");
       };
       const hideBar = () => { if (bar) bar.hidden = true; document.body.classList.remove("pwa-on"); };
-      addEventListener("beforeinstallprompt", (e: any) => { e.preventDefault(); deferred = e; showBar(false); });
-      if (ios) showBar(true);
-      document.getElementById("pwa-go")?.addEventListener("click", async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; hideBar(); });
+      addEventListener("beforeinstallprompt", (e: any) => { e.preventDefault(); deferred = e; });
+      // Download routing: the strip buttons carry each store URL in
+      // data-store (from src/data/app.ts), so reading it here means
+      // filling a URL in app.ts later flips the phone flow from PWA steps
+      // to the live store link with no further code change.
+      const pop = document.getElementById("apppop");
+      const popCh = document.getElementById("apppop-ch");
+      const popQr = document.getElementById("apppop-qr");
+      const popMsg = document.getElementById("apppop-msg");
+      const storeOf = (id: string) => document.getElementById(id)?.dataset.store || "";
+      const openPop = (mode: "choose" | "ios" | "android") => {
+        if (!pop) return;
+        if (popCh) popCh.hidden = mode !== "choose";
+        if (popQr) popQr.hidden = true;
+        if (popMsg) {
+          const msg = mode === "ios" ? strip?.dataset.ios : mode === "android" ? strip?.dataset.android : undefined;
+          popMsg.textContent = msg ?? "";
+          popMsg.hidden = !msg;
+        }
+        pop.hidden = false;
+        document.getElementById("apppop-x")?.focus();
+      };
+      const closePop = () => { if (pop) pop.hidden = true; };
+      const openApp = async () => {
+        const desktop = !ios && !android && !huawei;
+        if (desktop) { openPop("choose"); return; }
+        if (ios) { const st = storeOf("app-ios"); if (st) { location.href = st; return; } openPop("ios"); return; }
+        if (huawei) { const st = storeOf("app-huawei"); if (st) { location.href = st; return; } openPop("android"); return; }
+        const st = storeOf("app-android");
+        if (st) { location.href = st; return; }
+        if (deferred) { deferred.prompt(); await deferred.userChoice; hideBar(); return; }
+        openPop("android");
+      };
+      document.getElementById("pwa-go")?.addEventListener("click", openApp);
+      document.querySelector(".pw-t")?.addEventListener("click", openApp);
+      document.getElementById("apppop-x")?.addEventListener("click", closePop);
+      pop?.addEventListener("click", (e) => { if (e.target === pop) closePop(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && pop && !pop.hidden) closePop(); });
+      document.getElementById("apppop-pc")?.addEventListener("click", async () => {
+        if (deferred) { deferred.prompt(); await deferred.userChoice; closePop(); return; }
+        if (popMsg && strip?.dataset.pcsteps) { popMsg.textContent = strip.dataset.pcsteps; popMsg.hidden = false; }
+      });
+      document.getElementById("apppop-phone")?.addEventListener("click", () => { if (popQr) popQr.hidden = false; if (popMsg) popMsg.hidden = true; });
+      showBar();
       document.getElementById("pwa-x")?.addEventListener("click", () => { hideBar(); try { localStorage.setItem("rp_pwa_x", "1"); } catch {} });
       const mine = ios ? "app-ios" : huawei ? "app-huawei" : android ? "app-android" : "app-desktop";
       document.getElementById(mine)?.classList.add("on");
@@ -224,11 +299,39 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
         });
       }
     })();
-    for (const id of ["sel-country", "sel-lang"]) {
-      document.getElementById(id)?.addEventListener("change", (e) => {
-        const v = (e.target as HTMLSelectElement).value;
-        try { localStorage.setItem("pref", JSON.stringify({ path: v })); } catch {}
-        location.href = v;
+    // Header dropdowns: button + listbox of plain anchors, so navigation
+    // is native (and works with JS off); the click handler only records
+    // the remembered choice — the same pref the old <select>s wrote.
+    // Keyboard: arrows/Home/End move between options, Escape closes and
+    // returns focus to the button; Enter/Space follow the focused anchor.
+    for (const dd of document.querySelectorAll<HTMLElement>(".dd")) {
+      const btn = dd.querySelector<HTMLElement>(".dd-b");
+      const panel = dd.querySelector<HTMLElement>(".dd-p");
+      if (!btn || !panel) continue;
+      const items = [...panel.querySelectorAll<HTMLElement>(".dd-i")];
+      const setOpen = (open: boolean) => {
+        panel.hidden = !open;
+        btn.setAttribute("aria-expanded", String(open));
+        if (open) panel.querySelector<HTMLElement>('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" });
+      };
+      btn.addEventListener("click", () => setOpen(panel.hidden));
+      document.addEventListener("click", (e) => { if (!dd.contains(e.target as Node)) setOpen(false); });
+      panel.addEventListener("click", (e) => {
+        const a = (e.target as HTMLElement).closest<HTMLElement>(".dd-i");
+        if (a?.dataset.pref) { try { localStorage.setItem("pref", JSON.stringify({ path: a.dataset.pref })); } catch {} }
+      });
+      dd.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { setOpen(false); btn.focus(); return; }
+        const idx = items.indexOf(document.activeElement as HTMLElement);
+        if (panel.hidden) {
+          if (e.key === "ArrowDown" || e.key === "ArrowUp") { setOpen(true); (panel.querySelector<HTMLElement>('[aria-selected="true"]') ?? items[0])?.focus(); e.preventDefault(); }
+          return;
+        }
+        if (idx < 0) return;
+        if (e.key === "ArrowDown") { (items[idx + 1] ?? items[0]).focus(); e.preventDefault(); }
+        else if (e.key === "ArrowUp") { (items[idx - 1] ?? items[items.length - 1]).focus(); e.preventDefault(); }
+        else if (e.key === "Home") { items[0].focus(); e.preventDefault(); }
+        else if (e.key === "End") { items[items.length - 1].focus(); e.preventDefault(); }
       });
     }
   </script>
@@ -236,9 +339,28 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
     try { var bd = JSON.stringify({ p: location.pathname, r: document.referrer || "" }); var bu = "https://goldenprice-backend.onrender.com/api/hit"; if (!(navigator.sendBeacon && navigator.sendBeacon(bu, new Blob([bd], { type: "application/json" })))) fetch(bu, { method: "POST", body: bd, headers: { "Content-Type": "application/json" }, keepalive: true }).catch(function () {}); } catch (e) {}
   </script>
   <div class="pwa" id="pwa" hidden>
-    <div class="pw-t"><span id="pwa-line">{t(lang, "pwa_install_line")}</span></div>
-    <button class="btn" id="pwa-go" type="button">{t(lang, "pwa_install")}</button>
+    <div class="pw-t"><span id="pwa-line">{t(lang, "app_dl_cta")}</span></div>
+    <button class="btn" id="pwa-go" type="button">{t(lang, "app_title")}</button>
     <button class="pw-x" id="pwa-x" type="button" aria-label="Dismiss">×</button>
+  </div>
+  {/* App download chooser (glass popup): opened from the corner card. A
+      desktop visitor gets the two choices; the QR block and the steps
+      message are shown by the hub script. A phone never sees the choices —
+      the script routes it straight to its store link or steps. */}
+  <div class="apppop" id="apppop" hidden>
+    <div class="apppop-c" role="dialog" aria-modal="true" aria-label={t(lang, "app_title")}>
+      <div class="apppop-h"><span>{t(lang, "app_title")}</span><button class="apppop-x" id="apppop-x" type="button" aria-label="Dismiss">×</button></div>
+      <p class="app-sub">{t(lang, "app_sub")}</p>
+      <div class="apppop-ch" id="apppop-ch">
+        <button class="appbtn" id="apppop-pc" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-1.99.9-1.99 2v10c0 1.1.89 2 1.99 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg><span>{t(lang, "app_dl_pc")}</span></button>
+        <button class="appbtn" id="apppop-phone" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 1H7c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm0 18H7V5h10v14z"/></svg><span>{t(lang, "app_dl_phone")}</span></button>
+      </div>
+      <figure class="apppop-qr" id="apppop-qr" hidden>
+        <img src="/qr.svg" width="148" height="148" alt="QR — radarprice.org" loading="lazy" />
+        <figcaption>{t(lang, "app_dl_qr")}</figcaption>
+      </figure>
+      <p class="apppop-msg" id="apppop-msg" hidden></p>
+    </div>
   </div>
 </body>
 </html>
