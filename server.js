@@ -1332,6 +1332,33 @@ async function ensureVideoPosts() {
   }
   return true;
 }
+
+// ---------- durable key/value store (app_kv) ----------
+// Lazily created, mirroring ensureVideoPosts above. First consumer: the
+// Telegram brief's dedupe day — telegram.js receives kvGet/kvSet through
+// its mount deps. The brief used to dedupe on telegram-state.json, which
+// sits on this host's ephemeral filesystem and is wiped by every redeploy
+// (the data bot's price commits auto-deploy several times a day), so the
+// brief re-fired repeatedly. Postgres survives deploys; the state file
+// remains telegram.js's fallback when the DB is unconfigured.
+let kvTableReady = false;
+async function ensureAppKv() {
+  if (!dbSql) return false;
+  if (!kvTableReady) {
+    await dbSql`CREATE TABLE IF NOT EXISTS app_kv (key TEXT PRIMARY KEY, value TEXT)`;
+    kvTableReady = true;
+  }
+  return true;
+}
+async function kvGet(key) {
+  if (!(await ensureAppKv())) return null;
+  const rows = await dbSql`SELECT value FROM app_kv WHERE key = ${key}`;
+  return rows.length ? rows[0].value : null;
+}
+async function kvSet(key, value) {
+  if (!(await ensureAppKv())) return;
+  await dbSql`INSERT INTO app_kv (key, value) VALUES (${key}, ${value}) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`;
+}
 // Minimal multipart reader for the one file field of an admin upload: the
 // JSON / urlencoded parsers leave a multipart body unread, so the raw
 // stream is collected here (the size cap is enforced while reading) and
@@ -1897,7 +1924,7 @@ async function checkPushDigests() {
 }
 
 mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean, getOverview: getOverviewBody, getRates: () => RATES, BY_SYM, CATALOG, sendMail });
-const telegram = mountTelegram({ app, limited, clientIp, getOverview: getOverviewBody, getRates: () => RATES, CATALOG });
+const telegram = mountTelegram({ app, limited, clientIp, getOverview: getOverviewBody, getRates: () => RATES, CATALOG, kvGet, kvSet });
 // Brief card first: its literal /api/card/brief/today.png route must win over /api/card/:cc/:file.
 mountBriefCard({ app, limited, clientIp, getOverview: getOverviewBody, getRates: () => RATES });
 mountCard({ app, limited, clientIp, getOverview: getOverviewBody, getRates: () => RATES, dailyHistory, getCacheHistory: () => cache.history });

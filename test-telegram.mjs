@@ -2,7 +2,7 @@
 // Run from the repo root AFTER applying the patch:  node test-telegram.mjs
 // No network, no token: only parser / formatter / brief-builder behaviour.
 import assert from "node:assert";
-import { telegramSecret, mapSiteLang, parseCommand, findAsset, formatPriceReply, buildBriefTexts, sendChannelVideo, buildCategoryKeyboard, buildAssetKeyboard, parseMenuCallback, MENU_KINDS, MENU_PAGE_SIZE } from "./telegram.js";
+import { telegramSecret, mapSiteLang, parseCommand, findAsset, formatPriceReply, buildBriefTexts, buildBriefCaption, riyadhDayHour, sendChannelVideo, buildCategoryKeyboard, buildAssetKeyboard, parseMenuCallback, MENU_KINDS, MENU_PAGE_SIZE } from "./telegram.js";
 
 let n = 0;
 const ok = (name, fn) => { fn(); n++; console.log("PASS", name); };
@@ -106,6 +106,18 @@ ok("buildBriefTexts renders AR + EN and refuses missing prices", () => {
   assert.equal(noSilver, null);
 });
 
+ok("riyadhDayHour resolves the Riyadh calendar day and hour", () => {
+  assert.deepEqual(riyadhDayHour(new Date("2026-12-07T06:30:00Z")), { day: "2026-12-07", hour: 9 });
+  assert.deepEqual(riyadhDayHour(new Date("2026-12-07T04:59:00Z")), { day: "2026-12-07", hour: 7 });
+  assert.deepEqual(riyadhDayHour(new Date("2026-12-07T09:00:00Z")), { day: "2026-12-07", hour: 12 });
+  assert.deepEqual(riyadhDayHour(new Date("2026-12-07T21:30:00Z")), { day: "2026-12-08", hour: 0 });
+});
+
+ok("buildBriefCaption composes AR + divider + EN (the fallback composition)", () => {
+  const cap = buildBriefCaption({ ar: "AR-TEXT", en: "EN-TEXT" }, 0);
+  assert.equal(cap, "AR-TEXT\n\n➖ ➖ ➖\n\nEN-TEXT");
+});
+
 ok("menu: category keyboard lists all 8 kinds + the costs site link", () => {
   const kb = buildCategoryKeyboard("en", "EG");
   const flat = kb.inline_keyboard.flat();
@@ -153,6 +165,86 @@ ok("menu: every callback_data fits the 64-byte limit and parses back", () => {
   assert.equal(r.ok, false);
   assert.match(r.reason, /TELEGRAM_BOT_TOKEN/);
   n++; console.log("PASS", "sendChannelVideo dark without token");
+}
+
+// Brief reliability — Riyadh window gate, Postgres (kv) dedupe and the ONE
+// combined fallback message. telegram.js is re-imported under cache-busting
+// queries after a module hook swaps its "node-fetch" import for a recording
+// stub, so a mounted bot runs with a test token/channel and zero network.
+// The stub fails the brief-card fetch on purpose, forcing the text fallback.
+{
+  const fsx = await import("node:fs");
+  const { register } = await import("node:module");
+  const stateFile = new URL("./telegram-state.json", import.meta.url);
+  const stubSrc = [
+    "export const calls = [];",
+    "export default async function fetch(url, opts = {}) {",
+    "  const u = String(url);",
+    "  if (u.includes('/api/card/brief/today.png')) return { ok: false, status: 404, json: async () => ({}), arrayBuffer: async () => new ArrayBuffer(0) };",
+    "  calls.push({ url: u, payload: JSON.parse(opts.body || '{}') });",
+    "  return { ok: true, status: 200, json: async () => ({ ok: true, result: { message_id: 1 } }), arrayBuffer: async () => new ArrayBuffer(0) };",
+    "}",
+  ].join("\n");
+  const stubUrl = "data:text/javascript," + encodeURIComponent(stubSrc);
+  const stub = await import(stubUrl);
+  const hookSrc = "export async function resolve(specifier, context, next) {\n" +
+    "  if (specifier === \"node-fetch\") return { url: " + JSON.stringify(stubUrl) + ", shortCircuit: true };\n" +
+    "  return next(specifier, context);\n" +
+    "}\n";
+  register("data:text/javascript," + encodeURIComponent(hookSrc));
+
+  process.env.TELEGRAM_BOT_TOKEN = "123456:test-token";
+  process.env.TELEGRAM_CHANNEL_ID = "@testchan";
+  const briefPosts = () => stub.calls.filter((c) => c.url.includes("/sendMessage") || c.url.includes("/sendPhoto"));
+  const kvStore = new Map();
+  const kv = { kvGet: async (k) => (kvStore.has(k) ? kvStore.get(k) : null), kvSet: async (k, v) => { kvStore.set(k, v); } };
+  const overviewFx = { items: { GOLD: { price: 2654.3, changePct: 0.84 }, SILVER: { price: 31.25, changePct: -0.4 } } };
+  const depsFor = (nowIso) => ({
+    app: { post: () => {} }, limited: () => false, clientIp: () => "127.0.0.1",
+    getOverview: async () => overviewFx, getRates: () => ({ rates: RATES }), CATALOG,
+    ...kv, now: () => new Date(nowIso),
+  });
+  const IN_WINDOW = "2026-12-07T06:30:00Z"; // 09:30 Asia/Riyadh
+  const OUT_WINDOW = "2026-12-07T00:30:00Z"; // 03:30 Asia/Riyadh
+
+  // First post of the day (kv empty, no state file): the photo path fails,
+  // so exactly ONE combined bilingual sendMessage goes out — (c).
+  fsx.rmSync(stateFile, { force: true });
+  const tgA = (await import("./telegram.js?brief-a")).mountTelegram(depsFor(IN_WINDOW));
+  await tgA.checkBrief();
+  const sent1 = briefPosts();
+  assert.equal(sent1.length, 1, "exactly one brief post");
+  assert.ok(sent1[0].url.includes("/sendMessage"), "the fallback is a single sendMessage");
+  assert.equal(sent1[0].payload.chat_id, "@testchan");
+  const txt = sent1[0].payload.text;
+  const iAr = txt.indexOf("أسعار الذهب"), iDiv = txt.indexOf("➖ ➖ ➖"), iEn = txt.indexOf("Gold prices");
+  assert.ok(iAr > -1 && iDiv > iAr && iEn > iDiv, "AR block, divider, EN block — in that order, one message");
+  const kbJson = JSON.stringify(sent1[0].payload.reply_markup || {});
+  assert.ok(kbJson.includes("السعر المباشر") && kbJson.includes("Live prices"), "bilingual kbPhoto keyboard attached");
+  assert.equal(kvStore.get("telegram:lastBriefDay"), "2026-12-07", "the Riyadh day is written to kv after posting");
+  await tgA.checkBrief();
+  assert.equal(briefPosts().length, 1, "a second cycle the same day does not repost");
+  n++; console.log("PASS", "brief: fallback is ONE combined bilingual message; kv written; no same-day repost");
+
+  // Redeploy simulation — (a): the state file is wiped and a FRESH module
+  // instance mounts (empty in-memory + file state). Only the kv day can
+  // stop the repost, and it does.
+  await new Promise((r) => setTimeout(r, 1200)); // let instance A's debounced state flush land first
+  fsx.rmSync(stateFile, { force: true });
+  const tgB = (await import("./telegram.js?brief-b")).mountTelegram(depsFor(IN_WINDOW));
+  await tgB.checkBrief();
+  assert.equal(briefPosts().length, 1, "no repost after a redeploy when kv holds the day");
+  n++; console.log("PASS", "brief: redeploy with empty file state does not repost (kv wins over file)");
+
+  // Window gate — (b): outside [08:00, 12:00) Riyadh nothing posts, even
+  // with an empty kv and no state file (dedupe cannot explain the silence).
+  kvStore.clear();
+  fsx.rmSync(stateFile, { force: true });
+  const tgC = (await import("./telegram.js?brief-c")).mountTelegram(depsFor(OUT_WINDOW));
+  await tgC.checkBrief();
+  assert.equal(briefPosts().length, 1, "no post outside the Riyadh morning window");
+  fsx.rmSync(stateFile, { force: true });
+  n++; console.log("PASS", "brief: outside the Riyadh window nothing posts");
 }
 
 console.log(`\n${n} test groups passed`);
