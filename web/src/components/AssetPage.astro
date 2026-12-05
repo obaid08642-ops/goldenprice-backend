@@ -349,7 +349,7 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
             <label>{t(lang, "conv_from")}<select id="cv-from">{allCurrencies(data).map((x) => <option value={x} data-rate={data.rates[x]} selected={x === country.cur}>{x} · {currencyName(lang, x)}</option>)}</select></label>
             <label>{t(lang, "conv_to")}<select id="cv-to">{allCurrencies(data).map((x) => <option value={x} data-rate={data.rates[x]} selected={x === (country.cur === "USD" ? "EUR" : "USD")}>{x} · {currencyName(lang, x)}</option>)}</select></label></div>
           <div class="conv-out n" id="cv-out"></div></section>
-        <section class="card"><h2>{t(lang, "rates_title", { cur: country.cur })}</h2><div class="k">{t(lang, "rates_sub")}</div><div class="tbl" id="rates-table" set:html={renderRates(c)} /></section>
+        <section class="card"><h2>{t(lang, "rates_title", { cur: country.cur })}</h2><div class="k">{t(lang, "rates_sub")}</div><div class="tbl" id="rates-table" set:html={renderRates(c)} /><p class="k small"><a href={`/${lang}/currencies/`}>{t(lang, "rates_title", { cur: "USD" })} →</a></p></section>
       </>
     )}
 
