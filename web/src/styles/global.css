@@ -217,7 +217,8 @@ code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px;direction:lt
 
 /* home-v2: category dropdown nav, mobile menu, marquee ticker, homepage category sections */
 .nvp{position:relative}
-.nvd{position:absolute;top:calc(100% + 6px);inset-inline-start:0;min-width:236px;max-height:72vh;overflow:auto;background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid var(--glassline);border-radius:14px;box-shadow:var(--glasssh);padding:8px;display:none;z-index:40}
+.nvd{position:absolute;top:calc(100% + 6px);inset-inline-start:0;min-width:min(236px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:72vh;overflow:auto;background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid var(--glassline);border-radius:14px;box-shadow:var(--glasssh);padding:8px;display:none;z-index:40}
+.nvp:nth-last-of-type(-n+2) .nvd{inset-inline-start:auto;inset-inline-end:0}
 .nvp:hover .nvd,.nvp:focus-within .nvd{display:grid}
 /* Menu items must use the surface text token: the generic .nav a rule (header
    muted on navy) out-specifies a bare .nvi, which left dropdown text in
@@ -331,7 +332,7 @@ code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px;direction:lt
 .dd-b .dd-bt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dd-bc{color:var(--hdmut);font-size:12px;font-weight:600;flex:none}
 .dd-cv{font-size:10px;color:var(--hdmut);flex:none}
-.dd-p{position:absolute;top:calc(100% + 8px);inset-inline-end:0;min-width:min(330px,calc(100vw - 24px));max-height:min(68vh,470px);overflow:auto;background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid var(--glassline);border-radius:16px;box-shadow:var(--glasssh);padding:6px;z-index:60}
+.dd-p{position:absolute;top:calc(100% + 8px);inset-inline-end:0;width:min(288px,calc(100vw - 24px));max-height:min(68vh,470px);overflow:auto;background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid var(--glassline);border-radius:16px;box-shadow:var(--glasssh);padding:6px;z-index:60}
 .dd-p[hidden]{display:none}
 .dd-i{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;color:var(--fg);font-size:14px;font-weight:500}
 .dd-i:hover,.dd-i:focus-visible{background:var(--accbg);color:var(--fg)}
@@ -342,6 +343,17 @@ code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px;direction:lt
 .dd-nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dd-cu{font-size:12px;color:var(--mut);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dd-ck{flex:none;color:var(--acc);font-weight:700}
+/* Mobile: the .dd wrappers sit mid-header (the logo's auto inline-end margin
+   and flex wrapping push them away from the viewport's inline-end edge), so a
+   panel anchored to the wrapper runs off the inline-start edge of the screen.
+   Below 900px the panel anchors to the header bar instead: the wrapper stops
+   being the containing block, .hd-in becomes it, and the panel's inline-end
+   inset matches the header's 12px mobile side padding — with the width cap
+   above (100vw - 24px) the panel then keeps a margin on both screen edges in
+   LTR and RTL alike. .mnavp already anchors to .hd, whose bottom edge and
+   full width coincide with .hd-in's on mobile (.hd-nav is display:none), so
+   the mobile menu panel is unaffected. */
+@media(max-width:900px){.dd{position:static}.hd-in{position:relative}.dd-p{inset-inline-end:12px}}
 .pwa .pw-t{cursor:pointer}
 /* app download chooser popup: bottom sheet on small screens, centred card
    on desktop; the popup padding carries the safe-area insets */
