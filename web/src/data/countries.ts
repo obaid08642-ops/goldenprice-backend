@@ -227,9 +227,9 @@ export const COUNTRIES: Country[] = [
 // build's LANG_CODES, so the main build's combos() never sees them and its
 // output is unchanged (the main host's /ka/* URLs 301 to the world host).
 const WORLD_HOME_LANGS: Record<string, Lang[]> = {
-  HT: ["ht"], RW: ["rw"], MG: ["mg"], SO: ["so"], LA: ["lo"], AL: ["sq"],
+  HT: ["ht"], RU: ["tt"], PH: ["ceb", "ilo", "hil"], RW: ["rw"], MG: ["mg"], SO: ["so"], LA: ["lo"], AL: ["sq"],
   TM: ["tk"], KG: ["ky"], TJ: ["tg"], MN: ["mn"], GN: ["gn"], KZ: ["kk"],
-  ET: ["ti", "om"], NG: ["ha", "ig", "yo"], PE: ["qu"], PK: ["sd"], ID: ["jv"],
+  ET: ["ti", "om"], NG: ["ha", "ig", "yo"], PE: ["qu"], PK: ["sd", "bal"], ID: ["jv", "su", "mad", "min"],
   IN: ["as", "gu", "kn", "mr", "or", "pa", "te"],
   ES: ["ca"], SI: ["sl"], LT: ["lt"], LV: ["lv"], EE: ["et"],
   IQ: ["ku", "ckb"], TR: ["ku"], ZA: ["zu", "xh"], MW: ["ny"], ZW: ["sn"],
