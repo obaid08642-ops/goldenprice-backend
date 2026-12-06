@@ -138,6 +138,21 @@ const LANG_META = {
   xh: { bcp: "xh", dir: "ltr", font: "base" },
 };
 
+// Canonical host per language — mirror of web/src/data/languages.ts
+// (HOST_BASE / hostOf / absLangUrl): languages whose registry entry carries
+// host "world" are served from world.radarprice.org, everything else from
+// the apex. Landing-page targets must address a language at its OWN host
+// directly: linking a world language at the apex costs an extra 301 hop to
+// the world host (and a wrong-host first impression). Keep this set in sync
+// with the registry's host:"world" entries in ALL_LANGS (47 codes).
+const WORLD_LANGS = new Set([
+  "ka", "as", "gn", "gu", "ha", "ht", "ig", "jv", "su", "ceb", "mad", "min",
+  "ilo", "hil", "tt", "bal", "kk", "kn", "ky", "lo", "mg", "mn", "mr", "or",
+  "pa", "qu", "rw", "sd", "so", "sq", "te", "tg", "ti", "tk", "yo", "om",
+  "ca", "sl", "lt", "lv", "et", "ku", "ckb", "zu", "ny", "sn", "xh",
+]);
+const hostBase = (lang) => (WORLD_LANGS.has(lang.code) ? "https://world.radarprice.org" : "https://radarprice.org");
+
 const DICT_DIRS = [path.join(__dirname, "web", "src", "i18n", "lang"), path.join(__dirname, "web", "src", "i18n", "lang-world")];
 const dictCache = new Map();
 function loadDict(code) {
@@ -384,8 +399,8 @@ export function mountCard({ app, limited, clientIp, getOverview, getRates, daily
           title: `${assetName} — ${countryNameL(lang, cc)}`,
           contextLine: `${fmtNumL(lang, value)}${curLabel ? ` ${curLabel}` : ""}${chg}`,
           imgUrl,
-          targetUrl: `https://radarprice.org/${lang.code}/${cc.toLowerCase()}/${slug}/`,
-          browseUrl: `https://radarprice.org/${lang.code}/${cc.toLowerCase()}/`,
+          targetUrl: `${hostBase(lang)}/${lang.code}/${cc.toLowerCase()}/${slug}/`,
+          browseUrl: `${hostBase(lang)}/${lang.code}/${cc.toLowerCase()}/`,
         });
         renders.set(key, { t: Date.now(), buf: page, html: true });
         res.set({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300", "Vary": "Accept" });
@@ -535,16 +550,17 @@ export function mountBriefCard({ app, limited, clientIp, getOverview, getRates }
         const imgUrl = `https://radarprice.org/api/card/brief/today.png${lang.code === "en" ? "" : `?lang=${lang.code}`}`;
         // The brief is gold-led with EG/SA gram rows; EG publishes ar+en, so
         // those two land on the EG gold page in-language, and every other
-        // language lands on the site root, whose redirect resolves the
-        // visitor's own country/language home (never a 404).
-        const targetUrl = lang.code === "ar" || lang.code === "en" ? `https://radarprice.org/${lang.code}/eg/gold/` : "https://radarprice.org/";
+        // language lands on the root OF ITS OWN HOST (world languages on
+        // world.radarprice.org), whose redirect resolves the visitor's own
+        // country/language home (never a 404).
+        const targetUrl = lang.code === "ar" || lang.code === "en" ? `https://radarprice.org/${lang.code}/eg/gold/` : `${hostBase(lang)}/`;
         const page = landingHtml({
           lang,
           title: `${assetNameL(lang, BY_SLUG.gold)} — ${countryNameL(lang, "EG")}`,
           contextLine: `${fmtNumL(lang, g.price)} USD${g.changePct != null ? ` · ${g.changePct >= 0 ? "▲" : "▼"} ${Math.abs(g.changePct).toFixed(2)}%` : ""}`,
           imgUrl,
           targetUrl,
-          browseUrl: "https://radarprice.org/",
+          browseUrl: `${hostBase(lang)}/`,
           imgW: 1080, imgH: 1080,
         });
         renders.set(key, { t: Date.now(), buf: page, html: true });
