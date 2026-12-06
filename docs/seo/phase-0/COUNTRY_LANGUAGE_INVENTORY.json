@@ -1,0 +1,5732 @@
+{
+  "_provenance": {
+    "sources": [
+      "/home/hatch/workspace/gp-wt-navfix/web/src/data/countries.ts (COUNTRIES array + WORLD_HOME_LANGS overlay)",
+      "/home/hatch/workspace/gp-wt-navfix/web/src/data/languages.ts (MAIN_LANGS / WORLD_LANGS / WORLD_FULL_LANGS=['ka'])",
+      "/home/hatch/workspace/gp-wt-navfix/web/src/i18n/lang/*.json and /home/hatch/workspace/gp-wt-navfix/web/src/i18n/lang-world/*.json (dict file counts)",
+      "/home/hatch/workspace/gp-wt-navfix/web/src/data/retail/<CC>.json (retail-local-data presence)",
+      "/home/hatch/workspace/gp-wt-navfix/web/src/lib/format.ts countryName() — the repo carries NO static country-name table; English names here are produced by the same mechanism the site uses, Intl.DisplayNames('en', {type:'region'})"
+    ],
+    "notes": [
+      "countries.ts raw entry count = 215; duplicate codes dropped (first occurrence kept): none in this worktree; unique countries = 215.",
+      "languages_published per country = allLangsFor() view from countries.ts: base langs + WORLD_HOME_LANGS overlay (world build) + WORLD_FULL_LANGS (ka, every country) + English (always added by langsFor()). languages_main_host = the subset in MAIN_LANGS + en; languages_world_host = world-set langs + home overlay + ka + en (the world build also builds en pages locally; en canonical host stays main).",
+      "Language split actually in source: MAIN_LANGS = 50 codes with 50 dict files in i18n/lang/; world-only = 47 codes with 47 dict files in i18n/lang-world/; total unique = 97. This differs from the brief's expected 51 main / 46 world split by one language (total 97 matches)."
+    ]
+  },
+  "country_count_unique": 215,
+  "country_entries_raw_in_file": 215,
+  "duplicate_codes_dropped": [],
+  "retail_local_data_country_count": 198,
+  "countries": [
+    {
+      "code": "EG",
+      "name_en": "Egypt",
+      "currency": "EGP",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "ar",
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "ar",
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "SA",
+      "name_en": "Saudi Arabia",
+      "currency": "SAR",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "ar",
+        "bn",
+        "en",
+        "fil",
+        "hi",
+        "ka",
+        "ur"
+      ],
+      "languages_main_host": [
+        "ar",
+        "bn",
+        "en",
+        "fil",
+        "hi",
+        "ur"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "AE",
+      "name_en": "United Arab Emirates",
+      "currency": "AED",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "ar",
+        "bn",
+        "en",
+        "fil",
+        "hi",
+        "ka",
+        "ur"
+      ],
+      "languages_main_host": [
+        "ar",
+        "bn",
+        "en",
+        "fil",
+        "hi",
+        "ur"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "KW",
+      "name_en": "Kuwait",
+      "currency": "KWD",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "ar",
+        "bn",
+        "en",
+        "fil",
+        "hi",
+        "ka",
+        "ur"
+      ],
+      "languages_main_host": [
+        "ar",
+        "bn",
+        "en",
+        "fil",
+        "hi",
+        "ur"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "QA",
+      "name_en": "Qatar",
+      "currency": "QAR",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "ar",
+        "bn",
+        "en",
+        "fil",
+        "hi",
+        "ka",
+        "ur"
+      ],
+      "languages_main_host": [
+        "ar",
+        "bn",
+        "en",
+        "fil",
+        "hi",
+        "ur"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "BH",
+      "name_en": "Bahrain",
+      "currency": "BHD",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "ar",
+        "bn",
+        "en",
+        "fil",
+        "hi",
+        "ka",
+        "ur"
+      ],
+      "languages_main_host": [
+        "ar",
+        "bn",
+        "en",
+        "fil",
+        "hi",
+        "ur"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "OM",
+      "name_en": "Oman",
+      "currency": "OMR",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "ar",
+        "bn",
+        "en",
+        "fil",
+        "hi",
+        "ka",
+        "ur"
+      ],
+      "languages_main_host": [
+        "ar",
+        "bn",
+        "en",
+        "fil",
+        "hi",
+        "ur"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "JO",
+      "name_en": "Jordan",
+      "currency": "JOD",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "ar",
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "ar",
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "LB",
+      "name_en": "Lebanon",
+      "currency": "LBP",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "ar",
+        "en",
+        "fr",
+        "ka"
+      ],
+      "languages_main_host": [
+        "ar",
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "IQ",
+      "name_en": "Iraq",
+      "currency": "IQD",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "ar",
+        "ckb",
+        "en",
+        "ka",
+        "ku"
+      ],
+      "languages_main_host": [
+        "ar",
+        "en"
+      ],
+      "languages_world_host": [
+        "ckb",
+        "en",
+        "ka",
+        "ku"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "LY",
+      "name_en": "Libya",
+      "currency": "LYD",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "ar",
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "ar",
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "TN",
+      "name_en": "Tunisia",
+      "currency": "TND",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "ar",
+        "en",
+        "fr",
+        "ka"
+      ],
+      "languages_main_host": [
+        "ar",
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "DZ",
+      "name_en": "Algeria",
+      "currency": "DZD",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "ar",
+        "en",
+        "fr",
+        "ka"
+      ],
+      "languages_main_host": [
+        "ar",
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "MA",
+      "name_en": "Morocco",
+      "currency": "MAD",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "ar",
+        "en",
+        "fr",
+        "ka"
+      ],
+      "languages_main_host": [
+        "ar",
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "SD",
+      "name_en": "Sudan",
+      "currency": "SDG",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "ar",
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "ar",
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "YE",
+      "name_en": "Yemen",
+      "currency": "YER",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "ar",
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "ar",
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "TR",
+      "name_en": "Türkiye",
+      "currency": "TRY",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "ku",
+        "tr"
+      ],
+      "languages_main_host": [
+        "en",
+        "tr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka",
+        "ku"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "IR",
+      "name_en": "Iran",
+      "currency": "IRR",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "fa",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "fa"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "IN",
+      "name_en": "India",
+      "currency": "INR",
+      "lite": false,
+      "tola": true,
+      "languages_published": [
+        "as",
+        "bn",
+        "en",
+        "gu",
+        "hi",
+        "ka",
+        "kn",
+        "ml",
+        "mr",
+        "or",
+        "pa",
+        "ta",
+        "te"
+      ],
+      "languages_main_host": [
+        "bn",
+        "en",
+        "hi",
+        "ml",
+        "ta"
+      ],
+      "languages_world_host": [
+        "as",
+        "en",
+        "gu",
+        "ka",
+        "kn",
+        "mr",
+        "or",
+        "pa",
+        "te"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "PK",
+      "name_en": "Pakistan",
+      "currency": "PKR",
+      "lite": false,
+      "tola": true,
+      "languages_published": [
+        "bal",
+        "en",
+        "ka",
+        "sd",
+        "ur"
+      ],
+      "languages_main_host": [
+        "en",
+        "ur"
+      ],
+      "languages_world_host": [
+        "bal",
+        "en",
+        "ka",
+        "sd"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "BD",
+      "name_en": "Bangladesh",
+      "currency": "BDT",
+      "lite": false,
+      "tola": true,
+      "languages_published": [
+        "bn",
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "bn",
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "LK",
+      "name_en": "Sri Lanka",
+      "currency": "LKR",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "si"
+      ],
+      "languages_main_host": [
+        "en",
+        "si"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "NP",
+      "name_en": "Nepal",
+      "currency": "NPR",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "ne"
+      ],
+      "languages_main_host": [
+        "en",
+        "ne"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "ID",
+      "name_en": "Indonesia",
+      "currency": "IDR",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "id",
+        "jv",
+        "ka",
+        "mad",
+        "min",
+        "su"
+      ],
+      "languages_main_host": [
+        "en",
+        "id"
+      ],
+      "languages_world_host": [
+        "en",
+        "jv",
+        "ka",
+        "mad",
+        "min",
+        "su"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "MY",
+      "name_en": "Malaysia",
+      "currency": "MYR",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "ms",
+        "zh"
+      ],
+      "languages_main_host": [
+        "en",
+        "ms",
+        "zh"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "SG",
+      "name_en": "Singapore",
+      "currency": "SGD",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "ms",
+        "zh"
+      ],
+      "languages_main_host": [
+        "en",
+        "ms",
+        "zh"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "TH",
+      "name_en": "Thailand",
+      "currency": "THB",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "th"
+      ],
+      "languages_main_host": [
+        "en",
+        "th"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "VN",
+      "name_en": "Vietnam",
+      "currency": "VND",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "vi"
+      ],
+      "languages_main_host": [
+        "en",
+        "vi"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "PH",
+      "name_en": "Philippines",
+      "currency": "PHP",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "ceb",
+        "en",
+        "fil",
+        "hil",
+        "ilo",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "fil"
+      ],
+      "languages_world_host": [
+        "ceb",
+        "en",
+        "hil",
+        "ilo",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "CN",
+      "name_en": "China",
+      "currency": "CNY",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "zh"
+      ],
+      "languages_main_host": [
+        "en",
+        "zh"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "HK",
+      "name_en": "Hong Kong SAR China",
+      "currency": "HKD",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "zh-tw"
+      ],
+      "languages_main_host": [
+        "en",
+        "zh-tw"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "TW",
+      "name_en": "Taiwan",
+      "currency": "TWD",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "zh-tw"
+      ],
+      "languages_main_host": [
+        "en",
+        "zh-tw"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "JP",
+      "name_en": "Japan",
+      "currency": "JPY",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ja",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "ja"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "KR",
+      "name_en": "South Korea",
+      "currency": "KRW",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "ko"
+      ],
+      "languages_main_host": [
+        "en",
+        "ko"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "KZ",
+      "name_en": "Kazakhstan",
+      "currency": "KZT",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "kk",
+        "ru"
+      ],
+      "languages_main_host": [
+        "en",
+        "ru"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka",
+        "kk"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "GB",
+      "name_en": "United Kingdom",
+      "currency": "GBP",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "bn",
+        "en",
+        "hi",
+        "ka",
+        "pl",
+        "ur"
+      ],
+      "languages_main_host": [
+        "bn",
+        "en",
+        "hi",
+        "pl",
+        "ur"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "IE",
+      "name_en": "Ireland",
+      "currency": "EUR",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "DE",
+      "name_en": "Germany",
+      "currency": "EUR",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "de",
+        "en",
+        "ka",
+        "tr"
+      ],
+      "languages_main_host": [
+        "de",
+        "en",
+        "tr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "AT",
+      "name_en": "Austria",
+      "currency": "EUR",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "de",
+        "en",
+        "ka",
+        "tr"
+      ],
+      "languages_main_host": [
+        "de",
+        "en",
+        "tr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "CH",
+      "name_en": "Switzerland",
+      "currency": "CHF",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "de",
+        "en",
+        "fr",
+        "it",
+        "ka",
+        "pt"
+      ],
+      "languages_main_host": [
+        "de",
+        "en",
+        "fr",
+        "it",
+        "pt"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "FR",
+      "name_en": "France",
+      "currency": "EUR",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "ar",
+        "en",
+        "fr",
+        "ka"
+      ],
+      "languages_main_host": [
+        "ar",
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "BE",
+      "name_en": "Belgium",
+      "currency": "EUR",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "ar",
+        "en",
+        "fr",
+        "ka",
+        "nl"
+      ],
+      "languages_main_host": [
+        "ar",
+        "en",
+        "fr",
+        "nl"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "ES",
+      "name_en": "Spain",
+      "currency": "EUR",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "ar",
+        "ca",
+        "en",
+        "es",
+        "ka"
+      ],
+      "languages_main_host": [
+        "ar",
+        "en",
+        "es"
+      ],
+      "languages_world_host": [
+        "ca",
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "IT",
+      "name_en": "Italy",
+      "currency": "EUR",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "it",
+        "ka",
+        "ro"
+      ],
+      "languages_main_host": [
+        "en",
+        "it",
+        "ro"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "PT",
+      "name_en": "Portugal",
+      "currency": "EUR",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "pt"
+      ],
+      "languages_main_host": [
+        "en",
+        "pt"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "NL",
+      "name_en": "Netherlands",
+      "currency": "EUR",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "ar",
+        "en",
+        "ka",
+        "nl",
+        "tr"
+      ],
+      "languages_main_host": [
+        "ar",
+        "en",
+        "nl",
+        "tr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "PL",
+      "name_en": "Poland",
+      "currency": "PLN",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "pl"
+      ],
+      "languages_main_host": [
+        "en",
+        "pl"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "RO",
+      "name_en": "Romania",
+      "currency": "RON",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "ro"
+      ],
+      "languages_main_host": [
+        "en",
+        "ro"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "GR",
+      "name_en": "Greece",
+      "currency": "EUR",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "el",
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "el",
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "UA",
+      "name_en": "Ukraine",
+      "currency": "UAH",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "ru",
+        "uk"
+      ],
+      "languages_main_host": [
+        "en",
+        "ru",
+        "uk"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "RU",
+      "name_en": "Russia",
+      "currency": "RUB",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "ru",
+        "tt"
+      ],
+      "languages_main_host": [
+        "en",
+        "ru"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka",
+        "tt"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "SE",
+      "name_en": "Sweden",
+      "currency": "SEK",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "sv"
+      ],
+      "languages_main_host": [
+        "en",
+        "sv"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "CZ",
+      "name_en": "Czechia",
+      "currency": "CZK",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "cs",
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "cs",
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "HU",
+      "name_en": "Hungary",
+      "currency": "HUF",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "hu",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "hu"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "US",
+      "name_en": "United States",
+      "currency": "USD",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "es",
+        "fil",
+        "ka",
+        "vi",
+        "zh"
+      ],
+      "languages_main_host": [
+        "en",
+        "es",
+        "fil",
+        "vi",
+        "zh"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "CA",
+      "name_en": "Canada",
+      "currency": "CAD",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "fr",
+        "hi",
+        "ka",
+        "ur",
+        "zh"
+      ],
+      "languages_main_host": [
+        "en",
+        "fr",
+        "hi",
+        "ur",
+        "zh"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "MX",
+      "name_en": "Mexico",
+      "currency": "MXN",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "es",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "es"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "BR",
+      "name_en": "Brazil",
+      "currency": "BRL",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "pt"
+      ],
+      "languages_main_host": [
+        "en",
+        "pt"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "AR",
+      "name_en": "Argentina",
+      "currency": "ARS",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "es",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "es"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "CO",
+      "name_en": "Colombia",
+      "currency": "COP",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "es",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "es"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "CL",
+      "name_en": "Chile",
+      "currency": "CLP",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "es",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "es"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "PE",
+      "name_en": "Peru",
+      "currency": "PEN",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "es",
+        "ka",
+        "qu"
+      ],
+      "languages_main_host": [
+        "en",
+        "es"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka",
+        "qu"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "NG",
+      "name_en": "Nigeria",
+      "currency": "NGN",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ha",
+        "ig",
+        "ka",
+        "yo"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ha",
+        "ig",
+        "ka",
+        "yo"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "ZA",
+      "name_en": "South Africa",
+      "currency": "ZAR",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "xh",
+        "zu"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka",
+        "xh",
+        "zu"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "KE",
+      "name_en": "Kenya",
+      "currency": "KES",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "sw"
+      ],
+      "languages_main_host": [
+        "en",
+        "sw"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "GH",
+      "name_en": "Ghana",
+      "currency": "GHS",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "ET",
+      "name_en": "Ethiopia",
+      "currency": "ETB",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "am",
+        "en",
+        "ka",
+        "om",
+        "ti"
+      ],
+      "languages_main_host": [
+        "am",
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka",
+        "om",
+        "ti"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "AU",
+      "name_en": "Australia",
+      "currency": "AUD",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "ar",
+        "en",
+        "hi",
+        "ka",
+        "zh"
+      ],
+      "languages_main_host": [
+        "ar",
+        "en",
+        "hi",
+        "zh"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "NZ",
+      "name_en": "New Zealand",
+      "currency": "NZD",
+      "lite": false,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "hi",
+        "ka",
+        "zh"
+      ],
+      "languages_main_host": [
+        "en",
+        "hi",
+        "zh"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "IL",
+      "name_en": "Israel",
+      "currency": "ILS",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "he",
+        "ka",
+        "ru"
+      ],
+      "languages_main_host": [
+        "en",
+        "he",
+        "ru"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "SK",
+      "name_en": "Slovakia",
+      "currency": "EUR",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "sk"
+      ],
+      "languages_main_host": [
+        "en",
+        "sk"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "BG",
+      "name_en": "Bulgaria",
+      "currency": "BGN",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "bg",
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "bg",
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "RS",
+      "name_en": "Serbia",
+      "currency": "RSD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "sr"
+      ],
+      "languages_main_host": [
+        "en",
+        "sr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "HR",
+      "name_en": "Croatia",
+      "currency": "EUR",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "hr",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "hr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "DK",
+      "name_en": "Denmark",
+      "currency": "DKK",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "da",
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "da",
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "NO",
+      "name_en": "Norway",
+      "currency": "NOK",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "no"
+      ],
+      "languages_main_host": [
+        "en",
+        "no"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "FI",
+      "name_en": "Finland",
+      "currency": "EUR",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "fi",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "fi"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "LT",
+      "name_en": "Lithuania",
+      "currency": "EUR",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "lt"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka",
+        "lt"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "LV",
+      "name_en": "Latvia",
+      "currency": "EUR",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "lv"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka",
+        "lv"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "EE",
+      "name_en": "Estonia",
+      "currency": "EUR",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "et",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "et",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "SI",
+      "name_en": "Slovenia",
+      "currency": "EUR",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "sl"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka",
+        "sl"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "LU",
+      "name_en": "Luxembourg",
+      "currency": "EUR",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "de",
+        "en",
+        "fr",
+        "ka"
+      ],
+      "languages_main_host": [
+        "de",
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "CY",
+      "name_en": "Cyprus",
+      "currency": "EUR",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "el",
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "el",
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "MT",
+      "name_en": "Malta",
+      "currency": "EUR",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "IS",
+      "name_en": "Iceland",
+      "currency": "ISK",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "BY",
+      "name_en": "Belarus",
+      "currency": "BYN",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "ru"
+      ],
+      "languages_main_host": [
+        "en",
+        "ru"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "UZ",
+      "name_en": "Uzbekistan",
+      "currency": "UZS",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "ru",
+        "uz"
+      ],
+      "languages_main_host": [
+        "en",
+        "ru",
+        "uz"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "AZ",
+      "name_en": "Azerbaijan",
+      "currency": "AZN",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "az",
+        "en",
+        "ka",
+        "ru"
+      ],
+      "languages_main_host": [
+        "az",
+        "en",
+        "ru"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "GE",
+      "name_en": "Georgia",
+      "currency": "GEL",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "ru"
+      ],
+      "languages_main_host": [
+        "en",
+        "ru"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "AM",
+      "name_en": "Armenia",
+      "currency": "AMD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "hy",
+        "ka",
+        "ru"
+      ],
+      "languages_main_host": [
+        "en",
+        "hy",
+        "ru"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "KG",
+      "name_en": "Kyrgyzstan",
+      "currency": "KGS",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "ky",
+        "ru"
+      ],
+      "languages_main_host": [
+        "en",
+        "ru"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka",
+        "ky"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "MN",
+      "name_en": "Mongolia",
+      "currency": "MNT",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "mn"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka",
+        "mn"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "AF",
+      "name_en": "Afghanistan",
+      "currency": "AFN",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "fa",
+        "ka",
+        "ps"
+      ],
+      "languages_main_host": [
+        "en",
+        "fa",
+        "ps"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "no"
+    },
+    {
+      "code": "MM",
+      "name_en": "Myanmar (Burma)",
+      "currency": "MMK",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "my"
+      ],
+      "languages_main_host": [
+        "en",
+        "my"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "KH",
+      "name_en": "Cambodia",
+      "currency": "KHR",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "km"
+      ],
+      "languages_main_host": [
+        "en",
+        "km"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "no"
+    },
+    {
+      "code": "LA",
+      "name_en": "Laos",
+      "currency": "LAK",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "lo"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka",
+        "lo"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "BN",
+      "name_en": "Brunei",
+      "currency": "BND",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "ms"
+      ],
+      "languages_main_host": [
+        "en",
+        "ms"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "MV",
+      "name_en": "Maldives",
+      "currency": "MVR",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "UG",
+      "name_en": "Uganda",
+      "currency": "UGX",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "sw"
+      ],
+      "languages_main_host": [
+        "en",
+        "sw"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "TZ",
+      "name_en": "Tanzania",
+      "currency": "TZS",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "sw"
+      ],
+      "languages_main_host": [
+        "en",
+        "sw"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "ZM",
+      "name_en": "Zambia",
+      "currency": "ZMW",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "ZW",
+      "name_en": "Zimbabwe",
+      "currency": "USD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "sn"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka",
+        "sn"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "RW",
+      "name_en": "Rwanda",
+      "currency": "RWF",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "fr",
+        "ka",
+        "rw",
+        "sw"
+      ],
+      "languages_main_host": [
+        "en",
+        "fr",
+        "sw"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka",
+        "rw"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "SN",
+      "name_en": "Senegal",
+      "currency": "XOF",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "fr",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "CI",
+      "name_en": "Côte d’Ivoire",
+      "currency": "XOF",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "fr",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "CM",
+      "name_en": "Cameroon",
+      "currency": "XAF",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "fr",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "AO",
+      "name_en": "Angola",
+      "currency": "AOA",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "pt"
+      ],
+      "languages_main_host": [
+        "en",
+        "pt"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "MZ",
+      "name_en": "Mozambique",
+      "currency": "MZN",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "pt"
+      ],
+      "languages_main_host": [
+        "en",
+        "pt"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "NA",
+      "name_en": "Namibia",
+      "currency": "NAD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "BW",
+      "name_en": "Botswana",
+      "currency": "BWP",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "MU",
+      "name_en": "Mauritius",
+      "currency": "MUR",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "fr",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "SO",
+      "name_en": "Somalia",
+      "currency": "SOS",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "ar",
+        "en",
+        "ka",
+        "so"
+      ],
+      "languages_main_host": [
+        "ar",
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka",
+        "so"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "SY",
+      "name_en": "Syria",
+      "currency": "SYP",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "ar",
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "ar",
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "no"
+    },
+    {
+      "code": "PS",
+      "name_en": "Palestinian Territories",
+      "currency": "ILS",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "ar",
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "ar",
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "VE",
+      "name_en": "Venezuela",
+      "currency": "VES",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "es",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "es"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "no"
+    },
+    {
+      "code": "EC",
+      "name_en": "Ecuador",
+      "currency": "USD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "es",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "es"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "BO",
+      "name_en": "Bolivia",
+      "currency": "BOB",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "es",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "es"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "PY",
+      "name_en": "Paraguay",
+      "currency": "PYG",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "es",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "es"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "UY",
+      "name_en": "Uruguay",
+      "currency": "UYU",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "es",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "es"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "CR",
+      "name_en": "Costa Rica",
+      "currency": "CRC",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "es",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "es"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "PA",
+      "name_en": "Panama",
+      "currency": "USD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "es",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "es"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "GT",
+      "name_en": "Guatemala",
+      "currency": "GTQ",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "es",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "es"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "DO",
+      "name_en": "Dominican Republic",
+      "currency": "DOP",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "es",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "es"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "HN",
+      "name_en": "Honduras",
+      "currency": "HNL",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "es",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "es"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "NI",
+      "name_en": "Nicaragua",
+      "currency": "NIO",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "es",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "es"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "JM",
+      "name_en": "Jamaica",
+      "currency": "JMD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "TT",
+      "name_en": "Trinidad & Tobago",
+      "currency": "TTD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "MG",
+      "name_en": "Madagascar",
+      "currency": "MGA",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "fr",
+        "ka",
+        "mg"
+      ],
+      "languages_main_host": [
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka",
+        "mg"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "CD",
+      "name_en": "Congo - Kinshasa",
+      "currency": "CDF",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "fr",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "ML",
+      "name_en": "Mali",
+      "currency": "XOF",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "fr",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "BF",
+      "name_en": "Burkina Faso",
+      "currency": "XOF",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "fr",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "GN",
+      "name_en": "Guinea",
+      "currency": "GNF",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "fr",
+        "gn",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "gn",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "TG",
+      "name_en": "Togo",
+      "currency": "XOF",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "fr",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "no"
+    },
+    {
+      "code": "BJ",
+      "name_en": "Benin",
+      "currency": "XOF",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "fr",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "SL",
+      "name_en": "Sierra Leone",
+      "currency": "SLE",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "LR",
+      "name_en": "Liberia",
+      "currency": "LRD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "MW",
+      "name_en": "Malawi",
+      "currency": "MWK",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "ny"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka",
+        "ny"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "PG",
+      "name_en": "Papua New Guinea",
+      "currency": "PGK",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "FJ",
+      "name_en": "Fiji",
+      "currency": "FJD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "BS",
+      "name_en": "Bahamas",
+      "currency": "BSD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "AD",
+      "name_en": "Andorra",
+      "currency": "EUR",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "es",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "es"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "AG",
+      "name_en": "Antigua & Barbuda",
+      "currency": "XCD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "AL",
+      "name_en": "Albania",
+      "currency": "ALL",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "sq"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka",
+        "sq"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "BA",
+      "name_en": "Bosnia & Herzegovina",
+      "currency": "BAM",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "BB",
+      "name_en": "Barbados",
+      "currency": "BBD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "BT",
+      "name_en": "Bhutan",
+      "currency": "BTN",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "BZ",
+      "name_en": "Belize",
+      "currency": "BZD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "BI",
+      "name_en": "Burundi",
+      "currency": "BIF",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "fr",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "no"
+    },
+    {
+      "code": "CV",
+      "name_en": "Cape Verde",
+      "currency": "CVE",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "pt"
+      ],
+      "languages_main_host": [
+        "en",
+        "pt"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "CF",
+      "name_en": "Central African Republic",
+      "currency": "XAF",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "fr",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "TD",
+      "name_en": "Chad",
+      "currency": "XAF",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "ar",
+        "en",
+        "fr",
+        "ka"
+      ],
+      "languages_main_host": [
+        "ar",
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "no"
+    },
+    {
+      "code": "KM",
+      "name_en": "Comoros",
+      "currency": "KMF",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "ar",
+        "en",
+        "fr",
+        "ka"
+      ],
+      "languages_main_host": [
+        "ar",
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "CG",
+      "name_en": "Congo - Brazzaville",
+      "currency": "XAF",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "fr",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "CU",
+      "name_en": "Cuba",
+      "currency": "CUP",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "es",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "es"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "DJ",
+      "name_en": "Djibouti",
+      "currency": "DJF",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "ar",
+        "en",
+        "fr",
+        "ka"
+      ],
+      "languages_main_host": [
+        "ar",
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "DM",
+      "name_en": "Dominica",
+      "currency": "XCD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "GQ",
+      "name_en": "Equatorial Guinea",
+      "currency": "XAF",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "es",
+        "fr",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "es",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "ER",
+      "name_en": "Eritrea",
+      "currency": "ERN",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "no"
+    },
+    {
+      "code": "SZ",
+      "name_en": "Eswatini",
+      "currency": "SZL",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "GA",
+      "name_en": "Gabon",
+      "currency": "XAF",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "fr",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "GM",
+      "name_en": "Gambia",
+      "currency": "GMD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "GD",
+      "name_en": "Grenada",
+      "currency": "XCD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "GW",
+      "name_en": "Guinea-Bissau",
+      "currency": "XOF",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "pt"
+      ],
+      "languages_main_host": [
+        "en",
+        "pt"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "no"
+    },
+    {
+      "code": "GY",
+      "name_en": "Guyana",
+      "currency": "GYD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "HT",
+      "name_en": "Haiti",
+      "currency": "HTG",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "fr",
+        "ht",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ht",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "KI",
+      "name_en": "Kiribati",
+      "currency": "AUD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "XK",
+      "name_en": "Kosovo",
+      "currency": "EUR",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "LS",
+      "name_en": "Lesotho",
+      "currency": "LSL",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "LI",
+      "name_en": "Liechtenstein",
+      "currency": "CHF",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "de",
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "de",
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "MH",
+      "name_en": "Marshall Islands",
+      "currency": "USD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "no"
+    },
+    {
+      "code": "FM",
+      "name_en": "Micronesia",
+      "currency": "USD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "MD",
+      "name_en": "Moldova",
+      "currency": "MDL",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "ro",
+        "ru"
+      ],
+      "languages_main_host": [
+        "en",
+        "ro",
+        "ru"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "MC",
+      "name_en": "Monaco",
+      "currency": "EUR",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "fr",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "ME",
+      "name_en": "Montenegro",
+      "currency": "EUR",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "sr"
+      ],
+      "languages_main_host": [
+        "en",
+        "sr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "MK",
+      "name_en": "North Macedonia",
+      "currency": "MKD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "NR",
+      "name_en": "Nauru",
+      "currency": "AUD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "no"
+    },
+    {
+      "code": "NE",
+      "name_en": "Niger",
+      "currency": "XOF",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "fr",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "PW",
+      "name_en": "Palau",
+      "currency": "USD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "KN",
+      "name_en": "St. Kitts & Nevis",
+      "currency": "XCD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "LC",
+      "name_en": "St. Lucia",
+      "currency": "XCD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "no"
+    },
+    {
+      "code": "VC",
+      "name_en": "St. Vincent & Grenadines",
+      "currency": "XCD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "WS",
+      "name_en": "Samoa",
+      "currency": "WST",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "SM",
+      "name_en": "San Marino",
+      "currency": "EUR",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "it",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "it"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "ST",
+      "name_en": "São Tomé & Príncipe",
+      "currency": "STN",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "pt"
+      ],
+      "languages_main_host": [
+        "en",
+        "pt"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "SC",
+      "name_en": "Seychelles",
+      "currency": "SCR",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "fr",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "SB",
+      "name_en": "Solomon Islands",
+      "currency": "SBD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "SS",
+      "name_en": "South Sudan",
+      "currency": "SSP",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "ar",
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "ar",
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "no"
+    },
+    {
+      "code": "SR",
+      "name_en": "Suriname",
+      "currency": "SRD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "nl"
+      ],
+      "languages_main_host": [
+        "en",
+        "nl"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "TJ",
+      "name_en": "Tajikistan",
+      "currency": "TJS",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "ru",
+        "tg"
+      ],
+      "languages_main_host": [
+        "en",
+        "ru"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka",
+        "tg"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "TL",
+      "name_en": "Timor-Leste",
+      "currency": "USD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "pt"
+      ],
+      "languages_main_host": [
+        "en",
+        "pt"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "TO",
+      "name_en": "Tonga",
+      "currency": "TOP",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "TM",
+      "name_en": "Turkmenistan",
+      "currency": "TMT",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "ru",
+        "tk"
+      ],
+      "languages_main_host": [
+        "en",
+        "ru"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka",
+        "tk"
+      ],
+      "retail_local_data": "no"
+    },
+    {
+      "code": "TV",
+      "name_en": "Tuvalu",
+      "currency": "AUD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "VU",
+      "name_en": "Vanuatu",
+      "currency": "VUV",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "fr",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "VA",
+      "name_en": "Vatican City",
+      "currency": "EUR",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "it",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "it"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "no"
+    },
+    {
+      "code": "MR",
+      "name_en": "Mauritania",
+      "currency": "MRU",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "ar",
+        "en",
+        "fr",
+        "ka"
+      ],
+      "languages_main_host": [
+        "ar",
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "PR",
+      "name_en": "Puerto Rico",
+      "currency": "USD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "es",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "es"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "MO",
+      "name_en": "Macao SAR China",
+      "currency": "MOP",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "zh-tw"
+      ],
+      "languages_main_host": [
+        "en",
+        "zh-tw"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "GL",
+      "name_en": "Greenland",
+      "currency": "DKK",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "da",
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "da",
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "no"
+    },
+    {
+      "code": "BM",
+      "name_en": "Bermuda",
+      "currency": "BMD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "KY",
+      "name_en": "Cayman Islands",
+      "currency": "KYD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "RE",
+      "name_en": "Réunion",
+      "currency": "EUR",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "fr",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "NC",
+      "name_en": "New Caledonia",
+      "currency": "XPF",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "fr",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "PF",
+      "name_en": "French Polynesia",
+      "currency": "XPF",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "fr",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "GP",
+      "name_en": "Guadeloupe",
+      "currency": "EUR",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "fr",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "MQ",
+      "name_en": "Martinique",
+      "currency": "EUR",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "fr",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "GF",
+      "name_en": "French Guiana",
+      "currency": "EUR",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "fr",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en",
+        "fr"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "AW",
+      "name_en": "Aruba",
+      "currency": "AWG",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "nl"
+      ],
+      "languages_main_host": [
+        "en",
+        "nl"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "CW",
+      "name_en": "Curaçao",
+      "currency": "ANG",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka",
+        "nl"
+      ],
+      "languages_main_host": [
+        "en",
+        "nl"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "GI",
+      "name_en": "Gibraltar",
+      "currency": "GIP",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "JE",
+      "name_en": "Jersey",
+      "currency": "GBP",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "IM",
+      "name_en": "Isle of Man",
+      "currency": "GBP",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "GU",
+      "name_en": "Guam",
+      "currency": "USD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    },
+    {
+      "code": "VG",
+      "name_en": "British Virgin Islands",
+      "currency": "USD",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "no"
+    },
+    {
+      "code": "FO",
+      "name_en": "Faroe Islands",
+      "currency": "DKK",
+      "lite": true,
+      "tola": false,
+      "languages_published": [
+        "da",
+        "en",
+        "ka"
+      ],
+      "languages_main_host": [
+        "da",
+        "en"
+      ],
+      "languages_world_host": [
+        "en",
+        "ka"
+      ],
+      "retail_local_data": "yes"
+    }
+  ],
+  "language_layer": {
+    "total_languages": 97,
+    "main_host_count": 50,
+    "world_only_count": 47,
+    "main_dict_files": 50,
+    "world_dict_files": 47,
+    "languages": [
+      {
+        "code": "en",
+        "native_name": "English",
+        "bcp47": "en",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main",
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang/en.json"
+      },
+      {
+        "code": "ar",
+        "native_name": "العربية",
+        "bcp47": "ar",
+        "dir": "rtl",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/ar.json"
+      },
+      {
+        "code": "es",
+        "native_name": "Español",
+        "bcp47": "es",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/es.json"
+      },
+      {
+        "code": "fr",
+        "native_name": "Français",
+        "bcp47": "fr",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/fr.json"
+      },
+      {
+        "code": "de",
+        "native_name": "Deutsch",
+        "bcp47": "de",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/de.json"
+      },
+      {
+        "code": "pt",
+        "native_name": "Português",
+        "bcp47": "pt",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/pt.json"
+      },
+      {
+        "code": "ru",
+        "native_name": "Русский",
+        "bcp47": "ru",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/ru.json"
+      },
+      {
+        "code": "tr",
+        "native_name": "Türkçe",
+        "bcp47": "tr",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/tr.json"
+      },
+      {
+        "code": "id",
+        "native_name": "Bahasa Indonesia",
+        "bcp47": "id",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/id.json"
+      },
+      {
+        "code": "hi",
+        "native_name": "हिन्दी",
+        "bcp47": "hi",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/hi.json"
+      },
+      {
+        "code": "zh",
+        "native_name": "简体中文",
+        "bcp47": "zh-CN",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/zh.json"
+      },
+      {
+        "code": "zh-tw",
+        "native_name": "繁體中文",
+        "bcp47": "zh-TW",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/zh-tw.json"
+      },
+      {
+        "code": "ja",
+        "native_name": "日本語",
+        "bcp47": "ja",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/ja.json"
+      },
+      {
+        "code": "ko",
+        "native_name": "한국어",
+        "bcp47": "ko",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/ko.json"
+      },
+      {
+        "code": "vi",
+        "native_name": "Tiếng Việt",
+        "bcp47": "vi",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/vi.json"
+      },
+      {
+        "code": "th",
+        "native_name": "ไทย",
+        "bcp47": "th",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/th.json"
+      },
+      {
+        "code": "it",
+        "native_name": "Italiano",
+        "bcp47": "it",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/it.json"
+      },
+      {
+        "code": "nl",
+        "native_name": "Nederlands",
+        "bcp47": "nl",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/nl.json"
+      },
+      {
+        "code": "pl",
+        "native_name": "Polski",
+        "bcp47": "pl",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/pl.json"
+      },
+      {
+        "code": "ro",
+        "native_name": "Română",
+        "bcp47": "ro",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/ro.json"
+      },
+      {
+        "code": "el",
+        "native_name": "Ελληνικά",
+        "bcp47": "el",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/el.json"
+      },
+      {
+        "code": "cs",
+        "native_name": "Čeština",
+        "bcp47": "cs",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/cs.json"
+      },
+      {
+        "code": "hu",
+        "native_name": "Magyar",
+        "bcp47": "hu",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/hu.json"
+      },
+      {
+        "code": "sv",
+        "native_name": "Svenska",
+        "bcp47": "sv",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/sv.json"
+      },
+      {
+        "code": "uk",
+        "native_name": "Українська",
+        "bcp47": "uk",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/uk.json"
+      },
+      {
+        "code": "bn",
+        "native_name": "বাংলা",
+        "bcp47": "bn",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/bn.json"
+      },
+      {
+        "code": "ur",
+        "native_name": "اردو",
+        "bcp47": "ur",
+        "dir": "rtl",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/ur.json"
+      },
+      {
+        "code": "fa",
+        "native_name": "فارسی",
+        "bcp47": "fa",
+        "dir": "rtl",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/fa.json"
+      },
+      {
+        "code": "ms",
+        "native_name": "Bahasa Melayu",
+        "bcp47": "ms",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/ms.json"
+      },
+      {
+        "code": "sw",
+        "native_name": "Kiswahili",
+        "bcp47": "sw",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/sw.json"
+      },
+      {
+        "code": "he",
+        "native_name": "עברית",
+        "bcp47": "he",
+        "dir": "rtl",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/he.json"
+      },
+      {
+        "code": "sr",
+        "native_name": "Srpski",
+        "bcp47": "sr-Latn",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/sr.json"
+      },
+      {
+        "code": "bg",
+        "native_name": "Български",
+        "bcp47": "bg",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/bg.json"
+      },
+      {
+        "code": "hr",
+        "native_name": "Hrvatski",
+        "bcp47": "hr",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/hr.json"
+      },
+      {
+        "code": "sk",
+        "native_name": "Slovenčina",
+        "bcp47": "sk",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/sk.json"
+      },
+      {
+        "code": "da",
+        "native_name": "Dansk",
+        "bcp47": "da",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/da.json"
+      },
+      {
+        "code": "no",
+        "native_name": "Norsk",
+        "bcp47": "nb",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/no.json"
+      },
+      {
+        "code": "fi",
+        "native_name": "Suomi",
+        "bcp47": "fi",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/fi.json"
+      },
+      {
+        "code": "az",
+        "native_name": "Azərbaycanca",
+        "bcp47": "az",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/az.json"
+      },
+      {
+        "code": "hy",
+        "native_name": "Հայերեն",
+        "bcp47": "hy",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/hy.json"
+      },
+      {
+        "code": "uz",
+        "native_name": "Oʻzbekcha",
+        "bcp47": "uz",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/uz.json"
+      },
+      {
+        "code": "ne",
+        "native_name": "नेपाली",
+        "bcp47": "ne",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/ne.json"
+      },
+      {
+        "code": "si",
+        "native_name": "සිංහල",
+        "bcp47": "si",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/si.json"
+      },
+      {
+        "code": "fil",
+        "native_name": "Filipino",
+        "bcp47": "fil",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/fil.json"
+      },
+      {
+        "code": "ps",
+        "native_name": "پښتو",
+        "bcp47": "ps",
+        "dir": "rtl",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/ps.json"
+      },
+      {
+        "code": "am",
+        "native_name": "አማርኛ",
+        "bcp47": "am",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/am.json"
+      },
+      {
+        "code": "my",
+        "native_name": "မြန်မာ",
+        "bcp47": "my",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/my.json"
+      },
+      {
+        "code": "ml",
+        "native_name": "മലയാളം",
+        "bcp47": "ml",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/ml.json"
+      },
+      {
+        "code": "km",
+        "native_name": "ខ្មែរ",
+        "bcp47": "km",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/km.json"
+      },
+      {
+        "code": "ta",
+        "native_name": "தமிழ்",
+        "bcp47": "ta",
+        "dir": "ltr",
+        "canonical_host": "main",
+        "hosts_serving": [
+          "main"
+        ],
+        "dict_file": "web/src/i18n/lang/ta.json"
+      },
+      {
+        "code": "ka",
+        "native_name": "ქართული",
+        "bcp47": "ka",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/ka.json"
+      },
+      {
+        "code": "as",
+        "native_name": "অসমীয়া",
+        "bcp47": "as",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/as.json"
+      },
+      {
+        "code": "gn",
+        "native_name": "Avañe'ẽ",
+        "bcp47": "gn",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/gn.json"
+      },
+      {
+        "code": "gu",
+        "native_name": "ગુજરાતી",
+        "bcp47": "gu",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/gu.json"
+      },
+      {
+        "code": "ha",
+        "native_name": "Hausa",
+        "bcp47": "ha",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/ha.json"
+      },
+      {
+        "code": "ht",
+        "native_name": "Kreyòl Ayisyen",
+        "bcp47": "ht",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/ht.json"
+      },
+      {
+        "code": "ig",
+        "native_name": "Igbo",
+        "bcp47": "ig",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/ig.json"
+      },
+      {
+        "code": "jv",
+        "native_name": "Basa Jawa",
+        "bcp47": "jv",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/jv.json"
+      },
+      {
+        "code": "su",
+        "native_name": "Basa Sunda",
+        "bcp47": "su",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/su.json"
+      },
+      {
+        "code": "ceb",
+        "native_name": "Bisaya",
+        "bcp47": "ceb",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/ceb.json"
+      },
+      {
+        "code": "mad",
+        "native_name": "Bhâsa Madhurâ",
+        "bcp47": "mad",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/mad.json"
+      },
+      {
+        "code": "min",
+        "native_name": "Baso Minangkabau",
+        "bcp47": "min",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/min.json"
+      },
+      {
+        "code": "ilo",
+        "native_name": "Ilokano",
+        "bcp47": "ilo",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/ilo.json"
+      },
+      {
+        "code": "hil",
+        "native_name": "Hiligaynon",
+        "bcp47": "hil",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/hil.json"
+      },
+      {
+        "code": "tt",
+        "native_name": "Татарча",
+        "bcp47": "tt",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/tt.json"
+      },
+      {
+        "code": "bal",
+        "native_name": "بلوچی",
+        "bcp47": "bal",
+        "dir": "rtl",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/bal.json"
+      },
+      {
+        "code": "kk",
+        "native_name": "Қазақша",
+        "bcp47": "kk",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/kk.json"
+      },
+      {
+        "code": "kn",
+        "native_name": "ಕನ್ನಡ",
+        "bcp47": "kn",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/kn.json"
+      },
+      {
+        "code": "ky",
+        "native_name": "Кыргызча",
+        "bcp47": "ky",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/ky.json"
+      },
+      {
+        "code": "lo",
+        "native_name": "ລາວ",
+        "bcp47": "lo",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/lo.json"
+      },
+      {
+        "code": "mg",
+        "native_name": "Malagasy",
+        "bcp47": "mg",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/mg.json"
+      },
+      {
+        "code": "mn",
+        "native_name": "Монгол",
+        "bcp47": "mn",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/mn.json"
+      },
+      {
+        "code": "mr",
+        "native_name": "मराठी",
+        "bcp47": "mr",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/mr.json"
+      },
+      {
+        "code": "or",
+        "native_name": "ଓଡ଼ିଆ",
+        "bcp47": "or",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/or.json"
+      },
+      {
+        "code": "pa",
+        "native_name": "ਪੰਜਾਬੀ",
+        "bcp47": "pa",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/pa.json"
+      },
+      {
+        "code": "qu",
+        "native_name": "Runasimi",
+        "bcp47": "qu",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/qu.json"
+      },
+      {
+        "code": "rw",
+        "native_name": "Kinyarwanda",
+        "bcp47": "rw",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/rw.json"
+      },
+      {
+        "code": "sd",
+        "native_name": "سنڌي",
+        "bcp47": "sd",
+        "dir": "rtl",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/sd.json"
+      },
+      {
+        "code": "so",
+        "native_name": "Soomaali",
+        "bcp47": "so",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/so.json"
+      },
+      {
+        "code": "sq",
+        "native_name": "Shqip",
+        "bcp47": "sq",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/sq.json"
+      },
+      {
+        "code": "te",
+        "native_name": "తెలుగు",
+        "bcp47": "te",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/te.json"
+      },
+      {
+        "code": "tg",
+        "native_name": "Тоҷикӣ",
+        "bcp47": "tg",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/tg.json"
+      },
+      {
+        "code": "ti",
+        "native_name": "ትግርኛ",
+        "bcp47": "ti",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/ti.json"
+      },
+      {
+        "code": "tk",
+        "native_name": "Türkmençe",
+        "bcp47": "tk",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/tk.json"
+      },
+      {
+        "code": "yo",
+        "native_name": "Yorùbá",
+        "bcp47": "yo",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/yo.json"
+      },
+      {
+        "code": "om",
+        "native_name": "Afaan Oromoo",
+        "bcp47": "om",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/om.json"
+      },
+      {
+        "code": "ca",
+        "native_name": "Català",
+        "bcp47": "ca",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/ca.json"
+      },
+      {
+        "code": "sl",
+        "native_name": "Slovenščina",
+        "bcp47": "sl",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/sl.json"
+      },
+      {
+        "code": "lt",
+        "native_name": "Lietuvių",
+        "bcp47": "lt",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/lt.json"
+      },
+      {
+        "code": "lv",
+        "native_name": "Latviešu",
+        "bcp47": "lv",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/lv.json"
+      },
+      {
+        "code": "et",
+        "native_name": "Eesti",
+        "bcp47": "et",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/et.json"
+      },
+      {
+        "code": "ku",
+        "native_name": "Kurdî (Kurmanji)",
+        "bcp47": "ku",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/ku.json"
+      },
+      {
+        "code": "ckb",
+        "native_name": "کوردی (سۆرانی)",
+        "bcp47": "ckb",
+        "dir": "rtl",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/ckb.json"
+      },
+      {
+        "code": "zu",
+        "native_name": "isiZulu",
+        "bcp47": "zu",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/zu.json"
+      },
+      {
+        "code": "ny",
+        "native_name": "Chichewa",
+        "bcp47": "ny",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/ny.json"
+      },
+      {
+        "code": "sn",
+        "native_name": "chiShona",
+        "bcp47": "sn",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/sn.json"
+      },
+      {
+        "code": "xh",
+        "native_name": "isiXhosa",
+        "bcp47": "xh",
+        "dir": "ltr",
+        "canonical_host": "world",
+        "hosts_serving": [
+          "world"
+        ],
+        "dict_file": "web/src/i18n/lang-world/xh.json"
+      }
+    ]
+  }
+}
