@@ -21,8 +21,9 @@ const entries = FC.entries.slice().sort((a, b) => b.targetUSD - a.targetUSD).sli
 const usd = (v: number) => "$" + new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(v);
 const api = (import.meta.env.PUBLIC_API_URL as string) || "https://goldenprice-backend.onrender.com";
 const site = (Astro.site?.toString() ?? "").replace(/\/$/, "");
+const dataDate = data.updated ? new Date(data.updated).toISOString() : null;
 const jsonld = [
-  { "@context": "https://schema.org", "@type": "WebPage", name: `${t(lang, "nw_title")} | ${SITE_NAME}`, description: t(lang, "nw_desc"), url: `${site}/${lang}/news/`, dateModified: new Date().toISOString().slice(0, 10) },
+  { "@context": "https://schema.org", "@type": "WebPage", name: `${t(lang, "nw_title")} | ${SITE_NAME}`, description: t(lang, "nw_desc"), url: `${site}/${lang}/news/`, ...(dataDate ? { dateModified: dataDate } : {}) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/${lang}/` }, { "@type": "ListItem", position: 2, name: t(lang, "nw_title"), item: `${site}/${lang}/news/` }] },
 ];
 ---
