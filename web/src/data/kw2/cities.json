@@ -1,0 +1,18 @@
+{
+  "_note": "Layer C cities: retail city names per country, in the combo language where verified (same verified set as scripts/expand-keywords-v3.mjs CITIES, plus the Phase-1-researched IN/PK city tables). verified=true means the names were human/research verified for that language; Latin fallback entries are marked verified=false and are only used for en.",
+  "EG": { "ar": { "verified": true, "names": ["القاهرة", "الإسكندرية", "الجيزة"] }, "en": { "verified": true, "names": ["Cairo", "Alexandria", "Giza"] } },
+  "SA": { "ar": { "verified": true, "names": ["الرياض", "جدة"] }, "en": { "verified": true, "names": ["Riyadh", "Jeddah"] } },
+  "AE": { "ar": { "verified": true, "names": ["دبي", "أبوظبي"] }, "en": { "verified": true, "names": ["Dubai", "Abu Dhabi"] } },
+  "TR": { "tr": { "verified": true, "names": ["İstanbul", "Ankara", "İzmir"] }, "en": { "verified": true, "names": ["Istanbul", "Ankara", "Izmir"] } },
+  "US": { "en": { "verified": true, "names": ["New York", "Los Angeles", "Chicago"] } },
+  "IN": { "en": { "verified": true, "names": ["Mumbai", "Delhi", "Chennai", "Kolkata"] }, "hi": { "verified": false, "names": ["Mumbai", "Delhi", "Chennai", "Kolkata"] } },
+  "PK": { "en": { "verified": true, "names": ["Karachi", "Lahore", "Islamabad"] }, "ur": { "verified": true, "names": ["Karachi"] } },
+  "NG": { "en": { "verified": true, "names": ["Lagos", "Abuja", "Kano"] } },
+  "BR": { "pt": { "verified": true, "names": ["São Paulo", "Rio de Janeiro", "Salvador"] } },
+  "MX": { "es": { "verified": true, "names": ["Ciudad de México", "Guadalajara", "Monterrey"] } },
+  "ID": { "id": { "verified": true, "names": ["Jakarta", "Surabaya", "Bandung"] } },
+  "IQ": { "ar": { "verified": true, "names": ["بغداد", "البصرة", "أربيل"] } },
+  "MA": { "fr": { "verified": true, "names": ["Casablanca", "Rabat", "Marrakech"] }, "ar": { "verified": true, "names": ["الدار البيضاء", "الرباط", "مراكش"] } },
+  "DZ": { "fr": { "verified": true, "names": ["Alger", "Oran", "Constantine"] }, "ar": { "verified": true, "names": ["الجزائر", "وهران", "قسنطينة"] } },
+  "TN": { "fr": { "verified": true, "names": ["Tunis", "Sfax", "Sousse"] }, "ar": { "verified": true, "names": ["تونس", "صفاقس", "سوسة"] } }
+}
