@@ -64,7 +64,12 @@ const countryOpts = COUNTRIES.map((c) => ({ code: c.code, cur: c.cur, curName: c
 const curCountry = countryOpts.find((o) => o.code === country.code);
 const langOpts = ALL_LANGS.map((l) => ({ code: l.code, native: l.native, href: switcherHref(l.code, country, slug, allSlugs, tail, tailSlug) }));
 const curLang = langOpts.find((l) => l.code === lang) ?? ALL_LANGS.find((l) => l.code === lang);
-// Inter Tight + Readex Pro are self-hosted (/fonts/fonts.css, variable woff2 subsets).
+// Inter Tight + Readex Pro load from the Google Fonts CDN (variable woff2
+// subsets), linked directly in <head> below: the previous chain — a
+// /fonts/fonts.css stylesheet whose only job was an @import of the same
+// Google CSS — made the font CSS a two-hop render-blocking dependency
+// (~0.8 s wasted in the Phase 1 §1.9 render-blocking audit). Self-hosting
+// the woff2 files stays blocked on a binary upload route (see git history).
 // Only the pages whose script needs a Noto family still load it from Google Fonts.
 const NOTO: Partial<Record<string, string>> = { hi: "Noto+Sans+Devanagari", zh: "Noto+Sans+SC", "zh-tw": "Noto+Sans+SC", ja: "Noto+Sans+JP" };
 const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[lang]}:wght@400;600&display=swap` : null;
@@ -120,7 +125,7 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
   <meta name="monetag" content="3f521c5f488e066ecf2242ec4963bcaf" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="icon" href="/favicon.ico" sizes="any" /><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="manifest" href="/manifest.webmanifest" />
   {notoFont && <link rel="preconnect" href="https://fonts.googleapis.com" />}{notoFont && <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />}
-  <link rel="stylesheet" href="/fonts/fonts.css" />{notoFont && <link rel="stylesheet" href={notoFont} />}
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Readex+Pro:wght@160..700&display=swap" />{notoFont && <link rel="stylesheet" href={notoFont} />}
   <script is:inline>try{var s=localStorage.getItem("theme");if(s==="dark"||s==="light")document.documentElement.setAttribute("data-theme",s)}catch(e){}</script>
   {slug === "" && !tail && <script type="application/ld+json" set:html={JSON.stringify([{ "@context": "https://schema.org", "@type": "Organization", name: brandName(lang), url: site + "/", logo: site + "/logo.png", sameAs: [SOCIAL_LINKS.telegram, SOCIAL_LINKS.whatsapp, "https://www.wikidata.org/wiki/Q142381375"] }, { "@context": "https://schema.org", "@type": "WebSite", name: brandName(lang), url: site + "/" }])} />}
   {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}

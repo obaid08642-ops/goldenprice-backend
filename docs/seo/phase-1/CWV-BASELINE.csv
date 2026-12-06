@@ -8,3 +8,35 @@ world-country-home,world,https://world.radarprice.org/en/om/,56,2.1,0.167,4210,1
 world-asset-gold,world,https://world.radarprice.org/en/om/gold/,55,2.9,0.148,4070,190,1.9,4.6,FAIL,FAIL,lab-unmeasurable (field/RUM = Phase 13)
 world-asset-gold-ka,world,https://world.radarprice.org/ka/ge/gold/,47,3.9,0.155,2400,220,1.9,5.3,FAIL,FAIL,lab-unmeasurable (field/RUM = Phase 13)
 apex-asset-gold-api-blocked (A/B control),apex,https://radarprice.org/en/eg/gold/,86,3.0,0.000,260,210,1.9,,PASS,PASS,control run: backend API blocked via --blocked-url-patterns
+#
+# ---- After-fix re-measurement (2026-12-06, §1.9 closure work; shipped as a follow-up PR — #382 merged while the work was in flight) ----
+# Method: the fixed code was built in full (dist 19,945 files as measured;
+# the pushed tree additionally restores the comment-only fonts.css, which
+# nothing loads, for 19,946) and served locally; measured with the SAME
+# harness as the baseline above (Lighthouse
+# 13.7.0, chrome-headless-shell 158, mobile, simulated throttling) plus CDP
+# LayoutShift traces (Moto-G 412x915, 4x CPU). Local caveats: HTML TTFB ~0
+# locally (live: 130-420 ms), while font-CSS and API traffic pay the
+# sandbox's chained egress proxy — so local SIMULATED LCP is not directly
+# comparable to the live rows above; the observed subparts and traces are.
+# Local BEFORE rows (same local harness, pre-fix build) for the delta:
+# home 80/2.6/0.151/320 · asset-gold 73/5.7/0.017/180 · asset-gold-ar
+# 70/5.7/0.010/280 · currencies 91/2.7/0/0 (score/lcp_s/cls/tbt_ms).
+# CDP trace, pre-fix build, asset gold: CLS 0.1541 = geo banner in-flow
+# insertion 0.1138 at 2,665 ms + chart-box collapse 0.0403 at 2,767 ms.
+# CDP traces, fixed build: asset gold CLS 0.0000 (hero LCP entry 1,244 ms,
+# geo shown as position:fixed overlay at 1,847 ms, chart box intact at its
+# reserved 240 px); home CLS 0.0000 (hero LCP entry 1,168 ms).
+# LCP breakdown (observed, fixed build): TTFB ~15 ms + element render delay
+# 879-1,095 ms on the hero price — vs 1.4-2.9 s render delay in the live
+# baseline. The EN-gold simulated LCP below stays >2.5 s in this harness
+# while its AR twin (identical template/bundle, identical observed
+# subparts and network timings) reads 2.3 s: a Lantern simulation artifact
+# of the proxy chain, recorded as such — NOT claimed as met. Definitive
+# confirmation = re-run the baseline's own live sweep (cwv-run.sh) after
+# this PR merges and the batched cadence deploys it.
+page,host,url,perf_score,lcp_s,cls,tbt_ms,ttfb_root_ms,fcp_s,si_s,lcp_target_2_5,cls_target_0_1,inp_note
+local-country-home,local,http://127.0.0.1:8901/en/eg/,82,2.4,0.000,530,10,2.1,2.6,PASS,PASS,lab-unmeasurable (field/RUM = Phase 13)
+local-asset-gold,local,http://127.0.0.1:8901/en/eg/gold/,80,4.7,0.000,40,0,2.3,2.3,FAIL-simulated-only (observed subparts: TTFB 15 ms + render delay 879 ms; repeats 4.9/4.8),PASS,lab-unmeasurable (field/RUM = Phase 13)
+local-asset-gold-ar,local,http://127.0.0.1:8901/ar/eg/gold/,92,2.3,0.000,210,0,2.3,2.4,PASS,PASS,lab-unmeasurable (field/RUM = Phase 13)
+local-currencies,local,http://127.0.0.1:8901/en/currencies/,93,2.6,0.000,0,10,2.6,2.6,FAIL-simulated-only (live baseline for this untouched template: 1.9 PASS; local harness offset),PASS,lab-unmeasurable (field/RUM = Phase 13)

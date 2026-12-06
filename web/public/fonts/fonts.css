@@ -6,5 +6,12 @@
    The css2 response carries the same subsets as the self-hosted set
    (latin, latin-ext, arabic, plus cyrillic/greek/vietnamese for Inter Tight).
    When a binary upload route exists, restore the local @font-face rules
-   (in git history on muse/d-design-b) and delete this import. */
-@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Readex+Pro:wght@160..700&display=swap');
+   (in git history on muse/d-design-b).
+
+   2026-12-06 (§1.9 CWV fix): this file no longer carries the @import. The
+   stylesheet chain HTML -> fonts.css -> @import -> Google CSS made the
+   font CSS a two-hop render-blocking dependency (~780 ms in the Phase 1
+   render-blocking audit). Base.astro now links the same css2 URL directly
+   in <head> with preconnects. This file is kept, comment-only, so any
+   stale reference loads an empty stylesheet instead of a 404; nothing
+   links it any more. */

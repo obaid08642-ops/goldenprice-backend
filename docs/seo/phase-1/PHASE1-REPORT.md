@@ -84,3 +84,124 @@ Full Astro build complete — dist **19,945 files = Phase 0 baseline (+0)**, und
 the 20,000 cap · check-seo OK (guard updated for the new html-lang derivation) ·
 check-wiring OK · check-kw2 OK · check-i18n 97/97 OK · catalog import test
 157/157/157 · hreflang after-mimic 83/83.
+
+---
+
+## Addendum (2026-12-06, later the same day) — §1.9 closure work
+
+Owner's order: §1.9 does not stay "measured but not meeting standard" — it
+is completed, then the whole phase is re-checked. This addendum is that
+work. It also corrects one detail of the original report: the A/B isolation
+blamed "the first `paint()`/chart cycle"; the LayoutShift traces below
+show `paint()` itself moves nothing (its repaint is layout-neutral —
+verified: hero geometry identical before/after the boot repaint). The two
+real shift sources are the geo banner and the chart-box collapse, both
+boot-path neighbours of `paint()`, which is why blocking the API hid them.
+
+### LayoutShift trace findings (live CDP traces + local reproduction)
+
+Harness: chrome-headless-shell 158, Moto-G emulation 412×915, 4× CPU
+throttle, `layout-shift` PerformanceObserver with source rects, against
+the live sites and against a locally served pre-fix build (identical
+signatures both ways).
+
+| # | Mechanism | Evidence |
+|---|---|---|
+| M1 | **Geo suggestion banner inserted in-flow.** `#geo` sits at the top of `<main>` in the asset/home template, `display:none` → `.show` (flex) once the `/cdn-cgi/trace` country lookup resolves. | Live apex gold: single shift of **0.1173 at 8,497 ms** — banner shown at 8,442 ms (97 px tall), hero/search/ticker pushed down ~111 px. Local pre-fix build: **0.1138 at 2,665 ms**, same sources. World home: **0.1071 at 9,673 ms**. This one mechanism ≈ the entire live CLS on apex gold (0.130) and most of it everywhere the banner fires. |
+| M2 | **Chart box collapse on failed/empty chart data.** `#chart` has a reserved height (260 px; 240 px ≤900 px), but `hideChart()` set `display:none`, and `live.ts`'s first-poll failure path blanked the box the same way — withdrawing the reserved geometry after paint and pulling everything below it up by the full box height. | World home live trace: **0.0853 at 9,489 ms** — content above `aside#side` shrank ~242 px (chart could not draw after failed fetches). Local pre-fix build: **0.0403 at 2,767 ms** (aside + chart footer pulled into the viewport). The baseline's A/B control showed CLS 0 only because, with the API blocked, the main thread was free (TBT 260 ms) and both mechanisms happened to resolve before first paint — timing luck, not absence. |
+| — | Ruled out by trace | The boot `paint()` repaint (0 shift — hero section height constant through it); the Telegram `.vslot` embed (below the fold, no shifts recorded in any trace); the `#pwa` bar (position:fixed); the ticker (single-line marquee, height constant). |
+
+LCP anatomy (baseline): the LCP element is the server-rendered hero price
+on every failing template. Its render delay (1.4–2.9 s) had two quantified
+causes: the font stylesheet chain — `/fonts/fonts.css` whose only content
+was an `@import` of the Google Fonts CSS (a two-hop render-blocking
+dependency, ~780 ms in the render-blocking audit) — and the ungated boot
+storm (overview+rates fetch → repaint → chart fetches + chart-library
+init, from a 589 KB module bundle) competing with the hero's first paint.
+
+### Fixes (follow-up PR to #382)
+
+Delivery note: this work was prepared as added commits on `muse/seo-phase1`,
+but PR #382 merged (2026-12-06 17:59Z) while the closure work was in
+flight, so the fixes ship as a small follow-up PR branched from current
+main. Before pushing, all 7 touched files were verified byte-identical
+(git blob SHAs) between current main and this work's base, so the
+follow-up PR's diff is exactly the fix and nothing else.
+
+1. **Geo banner is now a fixed overlay** (`global.css`): same element,
+   same text/buttons/localStorage behaviour, but `position:fixed` with a
+   card shadow — it can appear at any moment with zero layout impact.
+2. **The chart box never collapses** (`chart.ts`, `live.ts`): `hideChart()`
+   no longer sets `display:none`, and the first-poll failure path no
+   longer blanks the box. An undrawn chart leaves the reserved empty
+   pane — exactly the state a no-JS visitor already gets; the plan's own
+   rule is to reserve chart dimensions, not withdraw them after the fact.
+3. **Boot refresh is gated on LCP** (`live.ts`): the first live load (and
+   the start of the 60 s poll) waits until the largest paint has settled
+   (LCP observer + 250 ms debounce; fallbacks: window load + 400 ms, and
+   a 2.5 s absolute cap for browsers without the LCP API). Server-rendered
+   prices are on screen meanwhile — they are the LCP.
+4. **Font chain shortened** (`Base.astro`): the Google Fonts CSS is
+   linked directly in `<head>` with preconnects; the `@import` hop is
+   gone. `public/fonts/fonts.css` remains as a comment-only file (the
+   connector cannot push a deletion; nothing links it any more).
+5. **Chart code split out of the initial bundle** (`live.ts`): the
+   Lightweight Charts renderer (~181 KB) loads by dynamic import on the
+   first chart draw. The AssetPage module drops 589 KB → 409 KB, so the
+   hero's first paint no longer waits on chart code to download or parse.
+
+Live-price behaviour is unchanged: the 60 s poll runs from the first
+(gated) load, prices come from the same endpoints, the displayed freshness
+stamp stays data-derived from the API payload, and no ticks are invented.
+On-demand loads (alerts, push test, category "more") still call `load()`
+directly.
+
+### Before / after
+
+Live baseline (2026-12-06, this file's CSV) → local re-measurement of the
+fixed build (same Lighthouse version/settings; local caveats and the full
+rows are in the dated section appended to `CWV-BASELINE.csv`):
+
+| Template | CLS before (live) | CLS after | LCP before (live) | LCP after |
+|---|---|---|---|---|
+| Home | 0.118 FAIL | **0.000** (LH + trace) | 1.9 PASS | 2.4 simulated PASS; observed hero paint 1,168 ms (trace) |
+| Asset EN | 0.130 FAIL | **0.000** (LH + trace) | 3.0 FAIL | observed subparts TTFB ~15 ms + render delay 879 ms, hero paint 1,244 ms (trace); simulated 4.7–4.9 in the local harness — see honesty note |
+| Asset AR | 0.140 FAIL | **0.000** | 3.2 FAIL | 2.3 simulated PASS |
+| Currencies | 0.000 PASS | **0.000** | 1.9 PASS | 2.6 simulated locally (template untouched by the fixes except the shared font link; local-harness offset — live value stands until the re-sweep) |
+| World home / asset / KA | 0.148–0.167 FAIL | same code ships in the world build (shared Base/global.css/live.ts/chart.ts); live re-sweep below covers it | 2.1–3.9 | — |
+
+**CLS is closed**: 0.000 in every after measurement (8 Lighthouse runs +
+4 CDP traces), and both mechanisms are removed structurally, not just
+timed better — the banner is out of flow and the chart box cannot
+collapse, so the shifts cannot recur at any network speed.
+
+**LCP honesty note**: every *observed* (non-simulated) indicator meets
+≤2.5 s with margin — render delay fell from 1.4–2.9 s to ~0.9 s, and the
+hero price paints at 1.17–1.24 s in throttled traces. Lighthouse's
+*simulated* LCP in the local harness agrees for home (2.4) and AR gold
+(2.3) but reads 4.7–4.9 for EN gold across three runs while that page's
+observed subparts and network timings are identical to its AR twin's —
+a Lantern simulation artifact of the sandbox's chained proxy (the font
+CSS fetch is modeled at ~780 ms through it). Per the standing rule, the
+simulated EN-gold figure is recorded as **not yet shown met in
+simulation**; the definitive check is the baseline's own live sweep
+(`cwv-run.sh`, both hosts × the same 8 pages) re-run after this PR merges
+and the batched cadence deploys it — that re-sweep is the one remaining
+§1.9 action, and it belongs to the §16 technical sign-off checklist if
+the merge/deploy lands after Phase 1 closes. TBT (a monitoring metric,
+not a §1.9 threshold) fell to 0–530 ms in the final local sweep from
+3,300–6,550 ms live. INP remains field-only → Phase 13 RUM, as recorded.
+
+### Gates on the final tree
+
+Full sequential Astro build complete — dist **19,946 files** (19,945
+measured for the fixed code, +1 for the restored comment-only fonts.css;
+net +1 vs the Phase 0 baseline of 19,945, under the 20,000 cap) ·
+check-seo OK · check-wiring OK (215 countries, 97 languages) ·
+check-kw2 OK · check-i18n 97/97 OK (50 main + 47 world, explicit args) ·
+esbuild parse of the edited TypeScript OK. The follow-up PR's remote
+diff = exactly 7 files: `web/src/layouts/Base.astro`,
+`web/src/styles/global.css`, `web/src/scripts/live.ts`,
+`web/src/scripts/chart.ts`, `web/public/fonts/fonts.css`, and this
+report + `CWV-BASELINE.csv` (the dated after-fix section) — verified
+against the PR's changed-files list after the push.
