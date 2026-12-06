@@ -1,0 +1,384 @@
+{
+ "code": "DZD",
+ "kind": "currency",
+ "names_reference": {
+  "en": "Algerian Dinar",
+  "ar": "دينار جزائري",
+  "fr": "dinar algérien",
+  "es": "dinar argelino",
+  "pt": "Dinar argelino",
+  "ru": "алжирский динар",
+  "tr": "Cezayir dinarı",
+  "id": "Dinar Aljazair",
+  "hi": "अल्जीरियाई दिनार",
+  "de": "Algerischer Dinar",
+  "zh": "阿尔及利亚第纳尔",
+  "ur": "الجیریائی دینار"
+ },
+ "names_note": "Names via Intl.DisplayNames (the same mechanism as web/src/lib/format.ts currencyName) per language — referenced, not re-typed from dicts; dicts carry no per-currency name table.",
+ "base_pair": "USD/DZD",
+ "phrases": [
+  {
+   "text": "USD to DZD",
+   "lang": "en",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "pair phrase, en head form; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "1 USD to DZD",
+   "lang": "en",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "pair phrase with amount (converter surface); provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "dollar to Algerian Dinar rate",
+   "lang": "en",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "en name-based pair phrase; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "USD DZD converter",
+   "lang": "en",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "converter-intent pair phrase; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "Algerian Dinar rate today",
+   "lang": "en",
+   "intent": "F1",
+   "source": "composer",
+   "evidence": "rate-today phrase for the currency (currencies-page row); provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate)"
+  },
+  {
+   "text": "USD DZD",
+   "lang": "ar",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "pair-as-token (ISO codes) — language-neutral form; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "1 USD to DZD",
+   "lang": "ar",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "en pair form carried in harvest for forex pairs; composed for the class; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "DZD سعر",
+   "lang": "ar",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "composed from dict kw.rate='سعر' for lang ar; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "USD DZD",
+   "lang": "es",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "pair-as-token (ISO codes) — language-neutral form; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "1 USD to DZD",
+   "lang": "es",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "en pair form carried in harvest for forex pairs; composed for the class; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "DZD cotización",
+   "lang": "es",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "composed from dict kw.rate='cotización' for lang es; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "USD DZD",
+   "lang": "fr",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "pair-as-token (ISO codes) — language-neutral form; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "1 USD to DZD",
+   "lang": "fr",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "en pair form carried in harvest for forex pairs; composed for the class; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "DZD taux",
+   "lang": "fr",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "composed from dict kw.rate='taux' for lang fr; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "USD DZD",
+   "lang": "de",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "pair-as-token (ISO codes) — language-neutral form; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "1 USD to DZD",
+   "lang": "de",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "en pair form carried in harvest for forex pairs; composed for the class; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "DZD kurs",
+   "lang": "de",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "composed from dict kw.rate='kurs' for lang de; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "USD DZD",
+   "lang": "pt",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "pair-as-token (ISO codes) — language-neutral form; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "1 USD to DZD",
+   "lang": "pt",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "en pair form carried in harvest for forex pairs; composed for the class; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "DZD cotação",
+   "lang": "pt",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "composed from dict kw.rate='cotação' for lang pt; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "USD DZD",
+   "lang": "ru",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "pair-as-token (ISO codes) — language-neutral form; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "1 USD to DZD",
+   "lang": "ru",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "en pair form carried in harvest for forex pairs; composed for the class; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "DZD курс",
+   "lang": "ru",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "composed from dict kw.rate='курс' for lang ru; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "USD DZD",
+   "lang": "tr",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "pair-as-token (ISO codes) — language-neutral form; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "1 USD to DZD",
+   "lang": "tr",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "en pair form carried in harvest for forex pairs; composed for the class; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "DZD kur",
+   "lang": "tr",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "composed from dict kw.rate='kur' for lang tr; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "USD DZD",
+   "lang": "id",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "pair-as-token (ISO codes) — language-neutral form; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "1 USD to DZD",
+   "lang": "id",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "en pair form carried in harvest for forex pairs; composed for the class; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "DZD kurs",
+   "lang": "id",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "composed from dict kw.rate='kurs' for lang id; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "USD DZD",
+   "lang": "hi",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "pair-as-token (ISO codes) — language-neutral form; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "1 USD to DZD",
+   "lang": "hi",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "en pair form carried in harvest for forex pairs; composed for the class; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "DZD दर",
+   "lang": "hi",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "composed from dict kw.rate='दर' for lang hi; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "USD DZD",
+   "lang": "ur",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "pair-as-token (ISO codes) — language-neutral form; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "1 USD to DZD",
+   "lang": "ur",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "en pair form carried in harvest for forex pairs; composed for the class; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "DZD ریٹ",
+   "lang": "ur",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "composed from dict kw.rate='ریٹ' for lang ur; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "USD DZD",
+   "lang": "zh",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "pair-as-token (ISO codes) — language-neutral form; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "1 USD to DZD",
+   "lang": "zh",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "en pair form carried in harvest for forex pairs; composed for the class; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "DZD 汇率",
+   "lang": "zh",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "composed from dict kw.rate='汇率' for lang zh; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  }
+ ],
+ "intents": {
+  "F1": "covered — currencies page row (rate today, refreshed from /api/rates)",
+  "F3": "covered — currencies page row IS the per-unit surface (1 USD = X DZD; 1 DZD = Y local)",
+  "F8": "covered — pair phrases wire to currencies page + converter surface only (standards §3.2 reduced set)",
+  "F7f": "DENIED — no forecast surface for currency pairs outside the forex-asset records (B6); forecast phrasing for this class is denied by the denylist",
+  "others": "gap by design — reduced record set (standards §3.2 last paragraph): F2/F4/F5/F6/F9/F11/F12/F13/F14 are not carried for the currencies class"
+ },
+ "surfaces": {
+  "currencies_page": "row per currency (existing)",
+  "converter": "existing #fx-conv on currencies page",
+  "asset_page": "n/a — currencies are not catalog assets (the 15 forex catalog assets get full records in B6)"
+ },
+ "status": {
+  "mined": "composed-not-mined except S1 pair phrases where a Layer A forex harvest exists (see phrases[].source)",
+  "screened": "2026-12-06",
+  "wired": "not wired — record-building only (this batch)",
+  "refresh_due": "2027-03-06"
+ },
+ "slug": "usd-dzd",
+ "local_forms": []
+}
