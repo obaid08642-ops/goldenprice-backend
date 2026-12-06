@@ -65,5 +65,54 @@ if (!kw2.includes("limit ?? 12")) fail("kw2.ts composePhrases default limit is n
 const llms = read("src/pages/llms-full.txt.ts");
 if (!llms.includes("composePhrases") || !llms.includes("Common questions")) fail("llms-full.txt.ts missing the Layer-C common-questions digest");
 
+
+// --- 7. Lane-1 keyword safety guard (2026-12-06) ---
+// (a) The universal denylist must keep the audited harmful classes: competitor
+//     brands, prediction/forecast/price-target promises, "near me" intent,
+//     entity-collision noise and download bait. Removing one re-opens the class.
+// (b) Surfaces that render WITHOUT denylist filtering (dict kw phrases and the
+//     title/description templates) must not contain denylisted patterns, and
+//     title templates must not repeat a word 3+ times (keyword stuffing).
+// (c) kw2 local-forms/questions render as FAQ questions: they must be clean
+//     outright, not merely filterable.
+// (d) Layer A: counts how many harvested top phrases the denylist drops at
+//     render (AssetPage drops them; Layer C fills the row) — reported, not
+//     failed, because the drop IS the fix.
+const REQUIRED_STAR = ["bloomberg", "tradingview", "prediction", "forecast", "price target", "near me", "today show", "pdf download"];
+for (const pat of REQUIRED_STAR) if (!(deny["*"] ?? []).includes(pat)) fail(`denylist["*"] missing required safety pattern: ${pat}`);
+const deniedHit = (lang, s) => { const p = s.toLowerCase(); return [...(deny["*"] ?? []), ...(deny[lang] ?? [])].some((pat) => pat && p.includes(String(pat).toLowerCase())); };
+// A kw atom that IS the vocabulary word itself (e.g. ur kw.forecast = the Urdu
+// word for forecast) is vocabulary, not a phrase: composed phrases built from
+// it are still filtered at compose/render time by isDenied in kw2.ts.
+const deniedPhraseHit = (lang, s) => { const p = s.toLowerCase().trim(); return [...(deny["*"] ?? []), ...(deny[lang] ?? [])].some((pat) => pat && String(pat).toLowerCase() !== p && p.includes(String(pat).toLowerCase())); };
+const titleKeys = ["title", "desc", "title_idx", "desc_idx", "tail_title", "tail_desc", "list_title", "list_desc"];
+for (const dir of ["src/i18n/lang", "src/i18n/lang-world"]) {
+  const abs = path.join(root, dir);
+  if (!fs.existsSync(abs)) continue;
+  for (const f of fs.readdirSync(abs).filter((x) => x.endsWith(".json"))) {
+    const lang = f.replace(/\.json$/, "");
+    let d; try { d = JSON.parse(read(`${dir}/${f}`)); } catch { continue; }
+    for (const [k, v] of Object.entries(d.kw ?? {})) if (typeof v === "string" && v.includes(" ") && deniedPhraseHit(lang, v)) fail(`dict ${lang} kw.${k} contains a denylisted pattern: ${v}`);
+    for (const k of titleKeys) {
+      const v = d.ui?.[k]; if (typeof v !== "string") continue;
+      if (deniedHit(lang, v)) fail(`dict ${lang} ui.${k} contains a denylisted pattern: ${v}`);
+      if (!["title", "title_idx", "tail_title", "list_title"].includes(k)) continue;
+      const words = v.toLowerCase().replace(/[{}|]/g, " ").split(/\s+/).filter((w) => w.length > 3);
+      const counts = {}; for (const w of words) counts[w] = (counts[w] ?? 0) + 1;
+      if (Object.values(counts).some((c) => c >= 3)) fail(`dict ${lang} ui.${k} looks keyword-stuffed (a word repeats 3+ times): ${v}`);
+    }
+  }
+}
+for (const [combo, bySlug] of Object.entries(forms)) { if (combo.startsWith("_")) continue; const lang = combo.split("-")[0]; for (const arr of Object.values(bySlug)) for (const s of arr) if (deniedHit(lang, s)) fail(`local-forms ${combo}: denylisted phrase survives: ${s}`); }
+for (const [lang, arr] of Object.entries(qs)) { if (lang.startsWith("_")) continue; for (const s of arr) if (deniedHit(lang, s)) fail(`questions ${lang}: denylisted stem: ${s}`); }
+let deniedTops = 0, totalTops = 0;
+const kwDir = path.join(root, "src/data/keywords");
+if (fs.existsSync(kwDir)) for (const f of fs.readdirSync(kwDir).filter((x) => x.endsWith(".json"))) {
+  const lang = f.split("-")[0];
+  let d; try { d = JSON.parse(read(`src/data/keywords/${f}`)); } catch { continue; }
+  for (const [k, arr] of Object.entries(d)) { if (k.endsWith("__structured") || k === "_general" || !Array.isArray(arr) || !arr[0]) continue; totalTops++; if (deniedHit(lang, arr[0])) deniedTops++; }
+}
+console.log(`check-kw2 safety: ${deniedTops}/${totalTops} harvested top phrases are denylist-dropped at render`);
+
 console.log(bad ? `check-kw2: ${bad} problem(s)` : `check-kw2: OK (${kw2Files.length} kw2 tables, SKIP=${skipA}, ${Object.keys(qs).filter((k) => !k.startsWith("_")).length} question-stem languages)`);
 process.exit(bad ? 1 : 0);
