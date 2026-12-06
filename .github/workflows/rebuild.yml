@@ -1,13 +1,80 @@
-name: Rebuild site hourly
+name: Scheduled batched deploys (build-budget sized)
 on:
-  schedule: [{ cron: "7 * * * *" }]
+  schedule:
+    # Batched deployments: automatic deployments are DISABLED on both
+    # Cloudflare Pages projects (see PR body — required companion step),
+    # so pushes/merges accumulate on main with zero builds. This workflow
+    # is the ONLY routine build trigger: at each slot it fires BOTH
+    # projects' deploy hooks, and one build per project picks up
+    # everything accumulated since the previous slot.
+    #
+    # Grid: every 2.5 hours, as two alternating lines (10 slots/day):
+    - cron: "7 0,5,10,15,20 * * *"
+    - cron: "37 2,7,12,17,22 * * *"
+    # Closed-window light slots: candidates for 06:00 / 18:00
+    # America/New_York (two UTC hours each, covering EST and EDT; the
+    # gate fires at most one of each pair, and only while the market is
+    # closed). Minute 52 marks these lines — the gate uses it to tell
+    # light runs from grid runs (grid minutes are 07 and 37).
+    - cron: "52 10,11 * * *"
+    - cron: "52 22,23 * * *"
   workflow_dispatch:
 jobs:
-  hook:
+  deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Trigger Cloudflare Pages deploy hook
+      - name: Gate — trigger class and CME market hours (America/New_York)
+        id: gate
+        run: |
+          # Trigger class: manual dispatch always fires (emergency path).
+          # Scheduled runs at minute 52 are the light lines; all other
+          # scheduled runs are grid slots.
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            CLASS=manual
+          elif [ "$(date -u +%M)" = "52" ]; then
+            CLASS=light
+          else
+            CLASS=grid
+          fi
+          read -r DOW HOUR <<< "$(TZ=America/New_York date '+%u %H')"
+          HOUR=$((10#$HOUR))
+          # CME metals week: Sun 18:00 ET -> Fri 17:00 ET (daily 1h break
+          # ignored). DOW: 1=Mon .. 7=Sun.
+          OPEN=0
+          case "$DOW" in
+            7) [ "$HOUR" -ge 18 ] && OPEN=1 ;;
+            1|2|3|4) OPEN=1 ;;
+            5) [ "$HOUR" -lt 17 ] && OPEN=1 ;;
+            6) OPEN=0 ;;
+          esac
+          FIRE=0; REASON="skipped"
+          case "$CLASS" in
+            manual) FIRE=1; REASON="manual dispatch" ;;
+            grid)
+              if [ "$OPEN" = 1 ]; then FIRE=1; REASON="market open"; else REASON="market closed - grid slot skipped"; fi ;;
+            light)
+              if [ "$OPEN" = 0 ] && { [ "$HOUR" -eq 6 ] || [ "$HOUR" -eq 18 ]; }; then
+                FIRE=1; REASON="closed-window light slot (06/18 ET)"
+              elif [ "$OPEN" = 1 ]; then
+                REASON="light line but market open - grid covers freshness"
+              else
+                REASON="closed, not a 06/18 ET light slot"
+              fi ;;
+          esac
+          echo "class=$CLASS et_dow=$DOW et_hour=$HOUR market_open=$OPEN -> fire=$FIRE ($REASON)"
+          echo "fire=$FIRE" >> "$GITHUB_OUTPUT"
+      - name: Trigger apex deploy hook (goldenprice-backend)
+        if: steps.gate.outputs.fire == '1'
         env: { HOOK: "${{ secrets.CF_DEPLOY_HOOK }}" }
         run: |
-          if [ -z "$HOOK" ]; then echo "CF_DEPLOY_HOOK not set; skipping"; exit 0; fi
+          if [ -z "$HOOK" ]; then echo "CF_DEPLOY_HOOK not set; skipping apex"; exit 0; fi
           curl -fsS -X POST "$HOOK"
+      - name: Trigger world deploy hook (radarprice-world)
+        if: steps.gate.outputs.fire == '1'
+        env: { HOOK: "${{ secrets.CF_WORLD_DEPLOY_HOOK }}" }
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::warning::CF_WORLD_DEPLOY_HOOK is not set - the world project was NOT triggered (apex only). Create a deploy hook on the radarprice-world project and add its URL as the CF_WORLD_DEPLOY_HOOK repository secret to enable batched world deploys."
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK" || echo "::warning::world deploy hook POST failed; continuing (apex unaffected)"
