@@ -1,50 +1,210 @@
 {
-  "_note": "Layer C local forms: product/brand/coin phrasing verified by the Phase-1 research (plan section 1.3) or already shipped as verified OVERLAYS in scripts/expand-keywords-v3.mjs. Keyed by <lang>-<cc> then asset slug. NEVER add a form here without a research source; generic composition covers the rest. B0 nickel batch (2026-12-06): every nickel form carries a research citation in kw2/records/nickel.json.",
-  "ar-eg": {
-    "gold": ["سعر الجنيه الذهب اليوم في مصر", "سعر جنيه ذهب عيار 21", "سعر نصف جنيه ذهب", "سعر ربع جنيه ذهب", "سعر الذهب اليوم بالمصنعية", "سعر شراء الذهب المستعمل اليوم"],
-    "nickel": ["سعر النيكل الخردة", "سعر كيلو النيكل اليوم"]
-  },
-  "id-id": {
-    "gold": ["harga emas Antam hari ini", "harga emas Antam per gram", "harga buyback emas Antam", "harga emas perhiasan hari ini", "harga emas batangan hari ini"],
-    "silver": ["harga perak per gram hari ini", "harga perak Antam"],
-    "gasoline": ["harga Pertamax hari ini", "harga Pertalite hari ini"],
-    "nickel": ["harga nikel per kilo", "harga nikel dalam rupiah"]
-  },
-  "tr-tr": {
-    "gold": ["gram altın fiyatı", "çeyrek altın fiyatı", "yarım altın fiyatı", "tam altın fiyatı", "Cumhuriyet altını fiyatı", "22 ayar bilezik fiyatı", "altın fiyatları alış satış", "Kapalıçarşı altın fiyatları"],
-    "silver": ["gram gümüş fiyatı"],
-    "nickel": ["nikel hurda fiyatı", "nikel kg fiyatı", "nikel anot fiyatı", "saf nikel fiyatları", "nikel şablon fiyatı", "nikel levha fiyatı"]
-  },
-  "es-mx": {
-    "gasoline": ["precio gasolina magna hoy", "precio gasolina premium hoy", "precio gasolina cdmx"],
-    "bitcoin": ["precio bitcoin hoy en dólares"],
-    "nickel": ["precio níquel chatarra", "precio níquel kilo chatarra"]
-  },
-  "hi-in": {
-    "gold": ["आज सोने का भाव", "सोना चांदी का भाव आज"],
-    "silver": ["आज चांदी का भाव", "चांदी का भाव प्रति किलो"]
-  },
-  "ur-pk": {
-    "gold": ["آج سونے کا ریٹ فی تولہ", "سونے کی قیمت آج پاکستان میں", "آج سونے کا ریٹ 10 گرام"],
-    "silver": ["چاندی کا ریٹ فی تولہ"]
-  },
-  "pt-br": {
-    "gasoline": ["preço gasolina São Paulo", "preço gasolina Podium hoje"],
-    "gold": ["preço do ouro hoje"],
-    "bitcoin": ["preço bitcoin hoje em reais"],
-    "nickel": ["preço do níquel no ferro velho", "preço niquel lme"]
-  },
-  "fr-fr": {
-    "gold": ["cours de l'or aujourd'hui", "prix or gramme", "prix or 18 carats"],
-    "nickel": ["prix nickel chez ferrailleur", "prix nickel au kilo"]
-  },
-  "en-pk": { "gold": ["gold price per tola today in Pakistan"], "nickel": ["nickel price per kg in pakistan", "nickel plate price in pakistan", "nickel scrap price per kg in pakistan"] },
-  "en-in": { "gold": ["gold rate today in India", "gold price per 10 gram today in India"], "nickel": ["nickel mcx price today", "mcx nickel rate today"] },
-  "en-bd": { "silver": ["silver price in bangladesh today per vori", "silver price per vori in bangladesh"] },
-  "en-np": { "gold": ["gold price in nepal today per tola", "gold price in nepal tola today"], "silver": ["silver price in nepal today 1 tola"] },
-  "en-bt": { "gold": ["gold price in bhutan per tola"], "silver": ["silver price in bhutan per tola", "silver price per tola today"] },
-  "en-gy": { "gold": ["gold price in guyana per pennyweight"] },
-  "en-au": { "nickel": ["nickel price per kg australia", "nickel price aud", "nickel scrap price per kg"] },
-  "ar-sa": { "nickel": ["سعر النيكل الخردة"] },
-  "zh-cn": { "nickel": ["镍价格", "伦镍价格", "沪镍价格", "电解镍价格"] }
+ "_note": "Layer C local forms: product/brand/coin phrasing verified by the Phase-1 research (plan section 1.3) or already shipped as verified OVERLAYS in scripts/expand-keywords-v3.mjs. Keyed by <lang>-<cc> then asset slug. NEVER add a form here without a research source; generic composition covers the rest. B0 nickel batch (2026-12-06): every nickel form carries a research citation in kw2/records/nickel.json.",
+ "ar-eg": {
+  "gold": [
+   "سعر الجنيه الذهب اليوم في مصر",
+   "سعر جنيه ذهب عيار 21",
+   "سعر نصف جنيه ذهب",
+   "سعر ربع جنيه ذهب",
+   "سعر الذهب اليوم بالمصنعية",
+   "سعر شراء الذهب المستعمل اليوم"
+  ],
+  "nickel": [
+   "سعر النيكل الخردة",
+   "سعر كيلو النيكل اليوم"
+  ]
+ },
+ "id-id": {
+  "gold": [
+   "harga emas Antam hari ini",
+   "harga emas Antam per gram",
+   "harga buyback emas Antam",
+   "harga emas perhiasan hari ini",
+   "harga emas batangan hari ini"
+  ],
+  "silver": [
+   "harga perak per gram hari ini",
+   "harga perak Antam"
+  ],
+  "gasoline": [
+   "harga Pertamax hari ini",
+   "harga Pertalite hari ini"
+  ],
+  "nickel": [
+   "harga nikel per kilo",
+   "harga nikel dalam rupiah"
+  ]
+ },
+ "tr-tr": {
+  "gold": [
+   "gram altın fiyatı",
+   "çeyrek altın fiyatı",
+   "yarım altın fiyatı",
+   "tam altın fiyatı",
+   "Cumhuriyet altını fiyatı",
+   "22 ayar bilezik fiyatı",
+   "altın fiyatları alış satış",
+   "Kapalıçarşı altın fiyatları"
+  ],
+  "silver": [
+   "gram gümüş fiyatı"
+  ],
+  "nickel": [
+   "nikel hurda fiyatı",
+   "nikel kg fiyatı",
+   "nikel anot fiyatı",
+   "saf nikel fiyatları",
+   "nikel şablon fiyatı",
+   "nikel levha fiyatı"
+  ]
+ },
+ "es-mx": {
+  "gasoline": [
+   "precio gasolina magna hoy",
+   "precio gasolina premium hoy",
+   "precio gasolina cdmx"
+  ],
+  "bitcoin": [
+   "precio bitcoin hoy en dólares"
+  ],
+  "nickel": [
+   "precio níquel chatarra",
+   "precio níquel kilo chatarra"
+  ],
+  "gold": [
+   "precio oro 14k hoy",
+   "precio oro 10k hoy"
+  ],
+  "silver": [
+   "precio plata 925 hoy"
+  ]
+ },
+ "hi-in": {
+  "gold": [
+   "आज सोने का भाव",
+   "सोना चांदी का भाव आज"
+  ],
+  "silver": [
+   "आज चांदी का भाव",
+   "चांदी का भाव प्रति किलो"
+  ]
+ },
+ "ur-pk": {
+  "gold": [
+   "آج سونے کا ریٹ فی تولہ",
+   "سونے کی قیمت آج پاکستان میں",
+   "آج سونے کا ریٹ 10 گرام"
+  ],
+  "silver": [
+   "چاندی کا ریٹ فی تولہ"
+  ]
+ },
+ "pt-br": {
+  "gasoline": [
+   "preço gasolina São Paulo",
+   "preço gasolina Podium hoje"
+  ],
+  "gold": [
+   "preço do ouro hoje",
+   "preço ouro 18k hoje",
+   "preço ouro 24k hoje"
+  ],
+  "bitcoin": [
+   "preço bitcoin hoje em reais"
+  ],
+  "nickel": [
+   "preço do níquel no ferro velho",
+   "preço niquel lme"
+  ]
+ },
+ "fr-fr": {
+  "gold": [
+   "cours de l'or aujourd'hui",
+   "prix or gramme",
+   "prix or 18 carats"
+  ],
+  "nickel": [
+   "prix nickel chez ferrailleur",
+   "prix nickel au kilo"
+  ]
+ },
+ "en-pk": {
+  "gold": [
+   "gold price per tola today in Pakistan"
+  ],
+  "nickel": [
+   "nickel price per kg in pakistan",
+   "nickel plate price in pakistan",
+   "nickel scrap price per kg in pakistan"
+  ]
+ },
+ "en-in": {
+  "gold": [
+   "gold rate today in India",
+   "gold price per 10 gram today in India",
+   "gold price today 22 carat",
+   "gold price today mcx"
+  ],
+  "nickel": [
+   "nickel mcx price today",
+   "mcx nickel rate today"
+  ],
+  "silver": [
+   "silver price mcx"
+  ]
+ },
+ "en-bd": {
+  "silver": [
+   "silver price in bangladesh today per vori",
+   "silver price per vori in bangladesh"
+  ]
+ },
+ "en-np": {
+  "gold": [
+   "gold price in nepal today per tola",
+   "gold price in nepal tola today"
+  ],
+  "silver": [
+   "silver price in nepal today 1 tola"
+  ]
+ },
+ "en-bt": {
+  "gold": [
+   "gold price in bhutan per tola"
+  ],
+  "silver": [
+   "silver price in bhutan per tola",
+   "silver price per tola today"
+  ]
+ },
+ "en-gy": {
+  "gold": [
+   "gold price in guyana per pennyweight"
+  ]
+ },
+ "en-au": {
+  "nickel": [
+   "nickel price per kg australia",
+   "nickel price aud",
+   "nickel scrap price per kg"
+  ]
+ },
+ "ar-sa": {
+  "nickel": [
+   "سعر النيكل الخردة"
+  ]
+ },
+ "zh-cn": {
+  "nickel": [
+   "镍价格",
+   "伦镍价格",
+   "沪镍价格",
+   "电解镍价格"
+  ]
+ },
+ "ro-ro": {
+  "platinum": [
+   "pret platina 950"
+  ]
+ }
 }
