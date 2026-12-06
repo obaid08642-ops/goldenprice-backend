@@ -1,0 +1,3178 @@
+{
+ "_provenance": {
+  "sources": [
+   "/home/hatch/workspace/gp-growth/kw-records/<asset>.json (archive copies: B0 nickel, B1 precious, B2 industrial)",
+   "/home/hatch/workspace/gp-growth/kw-batches/B3..B6/<asset>.json (prepared batch records, top level of each batch dir)",
+   "/home/hatch/workspace/gp-growth/kw-batches/B7/records/usd-<code>.json (166 currency records)",
+   "/home/hatch/workspace/gp-growth/kw-batches/B8/*.json, /home/hatch/workspace/gp-growth/kw-batches/B9/*.json (record files in batch dirs)",
+   "/home/hatch/workspace/gp-growth/kw-batches/B10/records/*.json (26 agri records)",
+   "/home/hatch/workspace/gp-growth/KW-BATCH-B0..B6-*.md (top-level batch reports with PR numbers)",
+   "memory 2026-12-06: PR #363 (B0) and PR #366 (B1) verified merged; B2-B10 PRs had not landed at flush time"
+  ],
+  "_notes": [
+   "Phrase/denied counts are computed by parsing each record file's phrases[] array (denied = phrases with intent 'DENIED'). They are the PREPARED record counts; for in-flight batches the integrated/shipped counts in the PR reports differ slightly where integration reclassified phrases (e.g. B3 report total 6,031 vs prepared-record sum; B4 9,250; B6 8,077) — both figures are given in the batch summary below.",
+   "B2-B6: PRs #369-#373 were raised on 2026-12-06 and the reports state 'Never merged (reviewer's call)'. No local record proves a later merge, so state = 'in-flight' (NOT 'merged'). Only B0 (#363) and B1 (#366) are marked merged, per the task anchors + memory verification.",
+   "B7 is the currencies CLASS (166 reduced records keyed by currency code), not catalog assets; it is listed under batches.B7 and excluded from per_asset coverage.",
+   "Coverage check: batches B0-B6 + B8 + B9 + B10 cover all 157 unique catalog slugs; not-started list is therefore empty if every prepared record is counted. Assets whose batch is only prepared/in-flight have no merged record yet.",
+   "B7 currency records carry denied=0 in phrases[]: forecast (F7f) phrases were excluded by design at record level and the denial is documented in each record's intents section (see kw-batches/B7/REPORT.md), not stored as DENIED phrases."
+  ],
+  "signoff_addendum": "2026-12-06 evening (Phase 0 sign-off pass): batch map finalised to B0–B10 with PR numbers and merge states fresh-read via the GitHub connector; main tip 18d23d51."
+ },
+ "batches": {
+  "B0": {
+   "state": "merged",
+   "pr": 363,
+   "evidence": "KW-BATCH-B0-NICKEL.md; PR #363 merged",
+   "record_count": 1,
+   "records": {
+    "nickel": {
+     "phrases": 1013,
+     "denied": 11,
+     "record_file": "workspace/gp-growth/kw-records/nickel.json"
+    }
+   },
+   "phrases_total": 1013
+  },
+  "B1": {
+   "state": "merged",
+   "pr": 366,
+   "evidence": "KW-BATCH-B1-PRECIOUS.md; PR #366 merged",
+   "record_count": 4,
+   "records": {
+    "gold": {
+     "phrases": 2788,
+     "denied": 38,
+     "record_file": "workspace/gp-growth/kw-records/gold.json"
+    },
+    "silver": {
+     "phrases": 2190,
+     "denied": 20,
+     "record_file": "workspace/gp-growth/kw-records/silver.json"
+    },
+    "platinum": {
+     "phrases": 1546,
+     "denied": 11,
+     "record_file": "workspace/gp-growth/kw-records/platinum.json"
+    },
+    "palladium": {
+     "phrases": 1328,
+     "denied": 11,
+     "record_file": "workspace/gp-growth/kw-records/palladium.json"
+    }
+   },
+   "phrases_total": 7852
+  },
+  "B2": {
+   "state": "merged",
+   "pr": 369,
+   "evidence": "KW-BATCH-B2-INDUSTRIAL.md; PR #369 merged (main b4823343)",
+   "record_count": 19,
+   "records": {
+    "aluminum": {
+     "phrases": 1221,
+     "denied": 3,
+     "record_file": "workspace/gp-growth/kw-records/aluminum.json"
+    },
+    "cobalt": {
+     "phrases": 906,
+     "denied": 1,
+     "record_file": "workspace/gp-growth/kw-records/cobalt.json"
+    },
+    "copper": {
+     "phrases": 1529,
+     "denied": 5,
+     "record_file": "workspace/gp-growth/kw-records/copper.json"
+    },
+    "dap": {
+     "phrases": 753,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-records/dap.json"
+    },
+    "iron-ore": {
+     "phrases": 860,
+     "denied": 7,
+     "record_file": "workspace/gp-growth/kw-records/iron-ore.json"
+    },
+    "lead": {
+     "phrases": 1073,
+     "denied": 1,
+     "record_file": "workspace/gp-growth/kw-records/lead.json"
+    },
+    "lithium": {
+     "phrases": 988,
+     "denied": 7,
+     "record_file": "workspace/gp-growth/kw-records/lithium.json"
+    },
+    "lumber": {
+     "phrases": 950,
+     "denied": 1,
+     "record_file": "workspace/gp-growth/kw-records/lumber.json"
+    },
+    "phosphate-rock": {
+     "phrases": 678,
+     "denied": 1,
+     "record_file": "workspace/gp-growth/kw-records/phosphate-rock.json"
+    },
+    "plywood": {
+     "phrases": 1044,
+     "denied": 3,
+     "record_file": "workspace/gp-growth/kw-records/plywood.json"
+    },
+    "potash": {
+     "phrases": 645,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-records/potash.json"
+    },
+    "rubber": {
+     "phrases": 714,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-records/rubber.json"
+    },
+    "sawnwood": {
+     "phrases": 645,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-records/sawnwood.json"
+    },
+    "steel-hrc": {
+     "phrases": 651,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-records/steel-hrc.json"
+    },
+    "steel": {
+     "phrases": 1219,
+     "denied": 5,
+     "record_file": "workspace/gp-growth/kw-records/steel.json"
+    },
+    "tin": {
+     "phrases": 1082,
+     "denied": 12,
+     "record_file": "workspace/gp-growth/kw-records/tin.json"
+    },
+    "uranium": {
+     "phrases": 990,
+     "denied": 4,
+     "record_file": "workspace/gp-growth/kw-records/uranium.json"
+    },
+    "urea": {
+     "phrases": 845,
+     "denied": 1,
+     "record_file": "workspace/gp-growth/kw-records/urea.json"
+    },
+    "zinc": {
+     "phrases": 1123,
+     "denied": 2,
+     "record_file": "workspace/gp-growth/kw-records/zinc.json"
+    }
+   },
+   "phrases_total": 17916
+  },
+  "B3": {
+   "state": "merged",
+   "pr": 376,
+   "evidence": "KW-BATCH-B3-ENERGY.md; original #370 closed as superseded (wiring conflict); replacement PR #376 merged (main 7a79b4a6)",
+   "record_count": 6,
+   "records": {
+    "brent-oil": {
+     "phrases": 868,
+     "denied": 107,
+     "record_file": "workspace/gp-growth/kw-batches/B3/brent-oil.json"
+    },
+    "coal": {
+     "phrases": 673,
+     "denied": 94,
+     "record_file": "workspace/gp-growth/kw-batches/B3/coal.json"
+    },
+    "gasoline": {
+     "phrases": 1795,
+     "denied": 123,
+     "record_file": "workspace/gp-growth/kw-batches/B3/gasoline.json"
+    },
+    "heating-oil": {
+     "phrases": 869,
+     "denied": 103,
+     "record_file": "workspace/gp-growth/kw-batches/B3/heating-oil.json"
+    },
+    "natural-gas": {
+     "phrases": 1096,
+     "denied": 107,
+     "record_file": "workspace/gp-growth/kw-batches/B3/natural-gas.json"
+    },
+    "wti-oil": {
+     "phrases": 730,
+     "denied": 107,
+     "record_file": "workspace/gp-growth/kw-batches/B3/wti-oil.json"
+    }
+   },
+   "phrases_total": 6031
+  },
+  "B4": {
+   "state": "pr-open",
+   "pr": 378,
+   "evidence": "KW-BATCH-B4-CRYPTO-HEADS.md; original #371 closed as superseded (wiring conflict); replacement PR #378 open",
+   "record_count": 10,
+   "records": {
+    "bitcoin": {
+     "phrases": 1207,
+     "denied": 234,
+     "record_file": "workspace/gp-growth/kw-batches/B4/bitcoin.json"
+    },
+    "bnb": {
+     "phrases": 909,
+     "denied": 128,
+     "record_file": "workspace/gp-growth/kw-batches/B4/bnb.json"
+    },
+    "cardano": {
+     "phrases": 806,
+     "denied": 123,
+     "record_file": "workspace/gp-growth/kw-batches/B4/cardano.json"
+    },
+    "chainlink": {
+     "phrases": 757,
+     "denied": 131,
+     "record_file": "workspace/gp-growth/kw-batches/B4/chainlink.json"
+    },
+    "dogecoin": {
+     "phrases": 852,
+     "denied": 133,
+     "record_file": "workspace/gp-growth/kw-batches/B4/dogecoin.json"
+    },
+    "ethereum": {
+     "phrases": 957,
+     "denied": 166,
+     "record_file": "workspace/gp-growth/kw-batches/B4/ethereum.json"
+    },
+    "polkadot": {
+     "phrases": 722,
+     "denied": 123,
+     "record_file": "workspace/gp-growth/kw-batches/B4/polkadot.json"
+    },
+    "solana": {
+     "phrases": 1012,
+     "denied": 159,
+     "record_file": "workspace/gp-growth/kw-batches/B4/solana.json"
+    },
+    "tron": {
+     "phrases": 956,
+     "denied": 136,
+     "record_file": "workspace/gp-growth/kw-batches/B4/tron.json"
+    },
+    "xrp": {
+     "phrases": 1072,
+     "denied": 175,
+     "record_file": "workspace/gp-growth/kw-batches/B4/xrp.json"
+    }
+   },
+   "phrases_total": 9250
+  },
+  "B5": {
+   "state": "pr-open-conflicted",
+   "pr": 372,
+   "evidence": "KW-BATCH-B5-CRYPTO-TAIL.md; PR #372 open; merge conflict in kw2 denylist.json + local-forms.json diagnosed 2026-12-06; repair pending the owner explicit go-ahead for flagged-tree processing",
+   "record_count": 29,
+   "records": {
+    "aave": {
+     "phrases": 39,
+     "denied": 10,
+     "record_file": "workspace/gp-growth/kw-batches/B5/aave.json"
+    },
+    "algorand": {
+     "phrases": 37,
+     "denied": 8,
+     "record_file": "workspace/gp-growth/kw-batches/B5/algorand.json"
+    },
+    "aptos": {
+     "phrases": 33,
+     "denied": 13,
+     "record_file": "workspace/gp-growth/kw-batches/B5/aptos.json"
+    },
+    "arbitrum": {
+     "phrases": 33,
+     "denied": 10,
+     "record_file": "workspace/gp-growth/kw-batches/B5/arbitrum.json"
+    },
+    "avalanche": {
+     "phrases": 36,
+     "denied": 9,
+     "record_file": "workspace/gp-growth/kw-batches/B5/avalanche.json"
+    },
+    "bitcoin-cash": {
+     "phrases": 32,
+     "denied": 7,
+     "record_file": "workspace/gp-growth/kw-batches/B5/bitcoin-cash.json"
+    },
+    "cosmos": {
+     "phrases": 40,
+     "denied": 13,
+     "record_file": "workspace/gp-growth/kw-batches/B5/cosmos.json"
+    },
+    "cronos": {
+     "phrases": 38,
+     "denied": 11,
+     "record_file": "workspace/gp-growth/kw-batches/B5/cronos.json"
+    },
+    "decentraland": {
+     "phrases": 25,
+     "denied": 5,
+     "record_file": "workspace/gp-growth/kw-batches/B5/decentraland.json"
+    },
+    "ethereum-classic": {
+     "phrases": 32,
+     "denied": 8,
+     "record_file": "workspace/gp-growth/kw-batches/B5/ethereum-classic.json"
+    },
+    "filecoin": {
+     "phrases": 38,
+     "denied": 9,
+     "record_file": "workspace/gp-growth/kw-batches/B5/filecoin.json"
+    },
+    "hedera": {
+     "phrases": 39,
+     "denied": 7,
+     "record_file": "workspace/gp-growth/kw-batches/B5/hedera.json"
+    },
+    "injective": {
+     "phrases": 31,
+     "denied": 9,
+     "record_file": "workspace/gp-growth/kw-batches/B5/injective.json"
+    },
+    "internet-computer": {
+     "phrases": 30,
+     "denied": 6,
+     "record_file": "workspace/gp-growth/kw-batches/B5/internet-computer.json"
+    },
+    "litecoin": {
+     "phrases": 58,
+     "denied": 14,
+     "record_file": "workspace/gp-growth/kw-batches/B5/litecoin.json"
+    },
+    "monero": {
+     "phrases": 36,
+     "denied": 3,
+     "record_file": "workspace/gp-growth/kw-batches/B5/monero.json"
+    },
+    "multiversx": {
+     "phrases": 20,
+     "denied": 5,
+     "record_file": "workspace/gp-growth/kw-batches/B5/multiversx.json"
+    },
+    "near-protocol": {
+     "phrases": 34,
+     "denied": 9,
+     "record_file": "workspace/gp-growth/kw-batches/B5/near-protocol.json"
+    },
+    "optimism": {
+     "phrases": 34,
+     "denied": 11,
+     "record_file": "workspace/gp-growth/kw-batches/B5/optimism.json"
+    },
+    "pepe": {
+     "phrases": 48,
+     "denied": 14,
+     "record_file": "workspace/gp-growth/kw-batches/B5/pepe.json"
+    },
+    "shiba-inu": {
+     "phrases": 66,
+     "denied": 9,
+     "record_file": "workspace/gp-growth/kw-batches/B5/shiba-inu.json"
+    },
+    "stellar": {
+     "phrases": 33,
+     "denied": 10,
+     "record_file": "workspace/gp-growth/kw-batches/B5/stellar.json"
+    },
+    "sui": {
+     "phrases": 52,
+     "denied": 14,
+     "record_file": "workspace/gp-growth/kw-batches/B5/sui.json"
+    },
+    "the-graph": {
+     "phrases": 31,
+     "denied": 13,
+     "record_file": "workspace/gp-growth/kw-batches/B5/the-graph.json"
+    },
+    "the-sandbox": {
+     "phrases": 27,
+     "denied": 8,
+     "record_file": "workspace/gp-growth/kw-batches/B5/the-sandbox.json"
+    },
+    "thorchain": {
+     "phrases": 22,
+     "denied": 6,
+     "record_file": "workspace/gp-growth/kw-batches/B5/thorchain.json"
+    },
+    "toncoin": {
+     "phrases": 38,
+     "denied": 6,
+     "record_file": "workspace/gp-growth/kw-batches/B5/toncoin.json"
+    },
+    "uniswap": {
+     "phrases": 39,
+     "denied": 11,
+     "record_file": "workspace/gp-growth/kw-batches/B5/uniswap.json"
+    },
+    "vechain": {
+     "phrases": 38,
+     "denied": 11,
+     "record_file": "workspace/gp-growth/kw-batches/B5/vechain.json"
+    }
+   },
+   "phrases_total": 1059
+  },
+  "B6": {
+   "state": "pr-open-conflicted",
+   "pr": 373,
+   "evidence": "KW-BATCH-B6-FOREX.md; PR #373 open; merge conflict in kw2 denylist.json diagnosed 2026-12-06; repair pending the owner explicit go-ahead for flagged-tree processing",
+   "record_count": 15,
+   "records": {
+    "aud-usd": {
+     "phrases": 569,
+     "denied": 117,
+     "record_file": "workspace/gp-growth/kw-batches/B6/aud-usd.json"
+    },
+    "dollar-index": {
+     "phrases": 493,
+     "denied": 105,
+     "record_file": "workspace/gp-growth/kw-batches/B6/dollar-index.json"
+    },
+    "eur-gbp": {
+     "phrases": 536,
+     "denied": 107,
+     "record_file": "workspace/gp-growth/kw-batches/B6/eur-gbp.json"
+    },
+    "eur-jpy": {
+     "phrases": 522,
+     "denied": 121,
+     "record_file": "workspace/gp-growth/kw-batches/B6/eur-jpy.json"
+    },
+    "eur-usd": {
+     "phrases": 711,
+     "denied": 136,
+     "record_file": "workspace/gp-growth/kw-batches/B6/eur-usd.json"
+    },
+    "gbp-usd": {
+     "phrases": 598,
+     "denied": 117,
+     "record_file": "workspace/gp-growth/kw-batches/B6/gbp-usd.json"
+    },
+    "nzd-usd": {
+     "phrases": 488,
+     "denied": 109,
+     "record_file": "workspace/gp-growth/kw-batches/B6/nzd-usd.json"
+    },
+    "usd-cad": {
+     "phrases": 585,
+     "denied": 121,
+     "record_file": "workspace/gp-growth/kw-batches/B6/usd-cad.json"
+    },
+    "usd-chf": {
+     "phrases": 554,
+     "denied": 111,
+     "record_file": "workspace/gp-growth/kw-batches/B6/usd-chf.json"
+    },
+    "usd-cny": {
+     "phrases": 492,
+     "denied": 99,
+     "record_file": "workspace/gp-growth/kw-batches/B6/usd-cny.json"
+    },
+    "usd-egp": {
+     "phrases": 460,
+     "denied": 99,
+     "record_file": "workspace/gp-growth/kw-batches/B6/usd-egp.json"
+    },
+    "usd-inr": {
+     "phrases": 525,
+     "denied": 113,
+     "record_file": "workspace/gp-growth/kw-batches/B6/usd-inr.json"
+    },
+    "usd-jpy": {
+     "phrases": 619,
+     "denied": 121,
+     "record_file": "workspace/gp-growth/kw-batches/B6/usd-jpy.json"
+    },
+    "usd-sar": {
+     "phrases": 418,
+     "denied": 92,
+     "record_file": "workspace/gp-growth/kw-batches/B6/usd-sar.json"
+    },
+    "usd-try": {
+     "phrases": 507,
+     "denied": 111,
+     "record_file": "workspace/gp-growth/kw-batches/B6/usd-try.json"
+    }
+   },
+   "phrases_total": 8077
+  },
+  "B7": {
+   "state": "merged",
+   "pr": 374,
+   "evidence": "KW-BATCH-B7-CURRENCIES.md; PR #374 merged (main 18d23d51); records-only, 166 currency records",
+   "record_count": 166,
+   "records": {
+    "AED": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-aed.json"
+    },
+    "AFN": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-afn.json"
+    },
+    "ALL": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-all.json"
+    },
+    "AMD": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-amd.json"
+    },
+    "ANG": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-ang.json"
+    },
+    "AOA": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-aoa.json"
+    },
+    "ARS": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-ars.json"
+    },
+    "AUD": {
+     "phrases": 41,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-aud.json"
+    },
+    "AWG": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-awg.json"
+    },
+    "AZN": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-azn.json"
+    },
+    "BAM": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-bam.json"
+    },
+    "BBD": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-bbd.json"
+    },
+    "BDT": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-bdt.json"
+    },
+    "BGN": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-bgn.json"
+    },
+    "BHD": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-bhd.json"
+    },
+    "BIF": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-bif.json"
+    },
+    "BMD": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-bmd.json"
+    },
+    "BND": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-bnd.json"
+    },
+    "BOB": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-bob.json"
+    },
+    "BRL": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-brl.json"
+    },
+    "BSD": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-bsd.json"
+    },
+    "BTN": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-btn.json"
+    },
+    "BWP": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-bwp.json"
+    },
+    "BYN": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-byn.json"
+    },
+    "BZD": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-bzd.json"
+    },
+    "CAD": {
+     "phrases": 39,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-cad.json"
+    },
+    "CDF": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-cdf.json"
+    },
+    "CHF": {
+     "phrases": 39,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-chf.json"
+    },
+    "CLF": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-clf.json"
+    },
+    "CLP": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-clp.json"
+    },
+    "CNH": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-cnh.json"
+    },
+    "CNY": {
+     "phrases": 39,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-cny.json"
+    },
+    "COP": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-cop.json"
+    },
+    "CRC": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-crc.json"
+    },
+    "CUP": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-cup.json"
+    },
+    "CVE": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-cve.json"
+    },
+    "CZK": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-czk.json"
+    },
+    "DJF": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-djf.json"
+    },
+    "DKK": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-dkk.json"
+    },
+    "DOP": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-dop.json"
+    },
+    "DZD": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-dzd.json"
+    },
+    "EGP": {
+     "phrases": 44,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-egp.json"
+    },
+    "ERN": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-ern.json"
+    },
+    "ETB": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-etb.json"
+    },
+    "EUR": {
+     "phrases": 46,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-eur.json"
+    },
+    "FJD": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-fjd.json"
+    },
+    "FKP": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-fkp.json"
+    },
+    "FOK": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-fok.json"
+    },
+    "GBP": {
+     "phrases": 43,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-gbp.json"
+    },
+    "GEL": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-gel.json"
+    },
+    "GGP": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-ggp.json"
+    },
+    "GHS": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-ghs.json"
+    },
+    "GIP": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-gip.json"
+    },
+    "GMD": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-gmd.json"
+    },
+    "GNF": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-gnf.json"
+    },
+    "GTQ": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-gtq.json"
+    },
+    "GYD": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-gyd.json"
+    },
+    "HKD": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-hkd.json"
+    },
+    "HNL": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-hnl.json"
+    },
+    "HRK": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-hrk.json"
+    },
+    "HTG": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-htg.json"
+    },
+    "HUF": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-huf.json"
+    },
+    "IDR": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-idr.json"
+    },
+    "ILS": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-ils.json"
+    },
+    "IMP": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-imp.json"
+    },
+    "INR": {
+     "phrases": 44,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-inr.json"
+    },
+    "IQD": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-iqd.json"
+    },
+    "IRR": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-irr.json"
+    },
+    "ISK": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-isk.json"
+    },
+    "JEP": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-jep.json"
+    },
+    "JMD": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-jmd.json"
+    },
+    "JOD": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-jod.json"
+    },
+    "JPY": {
+     "phrases": 46,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-jpy.json"
+    },
+    "KES": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-kes.json"
+    },
+    "KGS": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-kgs.json"
+    },
+    "KHR": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-khr.json"
+    },
+    "KID": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-kid.json"
+    },
+    "KMF": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-kmf.json"
+    },
+    "KRW": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-krw.json"
+    },
+    "KWD": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-kwd.json"
+    },
+    "KYD": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-kyd.json"
+    },
+    "KZT": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-kzt.json"
+    },
+    "LAK": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-lak.json"
+    },
+    "LBP": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-lbp.json"
+    },
+    "LKR": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-lkr.json"
+    },
+    "LRD": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-lrd.json"
+    },
+    "LSL": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-lsl.json"
+    },
+    "LYD": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-lyd.json"
+    },
+    "MAD": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-mad.json"
+    },
+    "MDL": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-mdl.json"
+    },
+    "MGA": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-mga.json"
+    },
+    "MKD": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-mkd.json"
+    },
+    "MMK": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-mmk.json"
+    },
+    "MNT": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-mnt.json"
+    },
+    "MOP": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-mop.json"
+    },
+    "MRU": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-mru.json"
+    },
+    "MUR": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-mur.json"
+    },
+    "MVR": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-mvr.json"
+    },
+    "MWK": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-mwk.json"
+    },
+    "MXN": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-mxn.json"
+    },
+    "MYR": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-myr.json"
+    },
+    "MZN": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-mzn.json"
+    },
+    "NAD": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-nad.json"
+    },
+    "NGN": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-ngn.json"
+    },
+    "NIO": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-nio.json"
+    },
+    "NOK": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-nok.json"
+    },
+    "NPR": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-npr.json"
+    },
+    "NZD": {
+     "phrases": 39,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-nzd.json"
+    },
+    "OMR": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-omr.json"
+    },
+    "PAB": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-pab.json"
+    },
+    "PEN": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-pen.json"
+    },
+    "PGK": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-pgk.json"
+    },
+    "PHP": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-php.json"
+    },
+    "PKR": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-pkr.json"
+    },
+    "PLN": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-pln.json"
+    },
+    "PYG": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-pyg.json"
+    },
+    "QAR": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-qar.json"
+    },
+    "RON": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-ron.json"
+    },
+    "RSD": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-rsd.json"
+    },
+    "RUB": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-rub.json"
+    },
+    "RWF": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-rwf.json"
+    },
+    "SAR": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-sar.json"
+    },
+    "SBD": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-sbd.json"
+    },
+    "SCR": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-scr.json"
+    },
+    "SDG": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-sdg.json"
+    },
+    "SEK": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-sek.json"
+    },
+    "SGD": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-sgd.json"
+    },
+    "SHP": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-shp.json"
+    },
+    "SLE": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-sle.json"
+    },
+    "SLL": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-sll.json"
+    },
+    "SOS": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-sos.json"
+    },
+    "SRD": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-srd.json"
+    },
+    "SSP": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-ssp.json"
+    },
+    "STN": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-stn.json"
+    },
+    "SYP": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-syp.json"
+    },
+    "SZL": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-szl.json"
+    },
+    "THB": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-thb.json"
+    },
+    "TJS": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-tjs.json"
+    },
+    "TMT": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-tmt.json"
+    },
+    "TND": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-tnd.json"
+    },
+    "TOP": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-top.json"
+    },
+    "TRY": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-try.json"
+    },
+    "TTD": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-ttd.json"
+    },
+    "TVD": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-tvd.json"
+    },
+    "TWD": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-twd.json"
+    },
+    "TZS": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-tzs.json"
+    },
+    "UAH": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-uah.json"
+    },
+    "UGX": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-ugx.json"
+    },
+    "UYU": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-uyu.json"
+    },
+    "UZS": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-uzs.json"
+    },
+    "VES": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-ves.json"
+    },
+    "VND": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-vnd.json"
+    },
+    "VUV": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-vuv.json"
+    },
+    "WST": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-wst.json"
+    },
+    "XAF": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-xaf.json"
+    },
+    "XCD": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-xcd.json"
+    },
+    "XCG": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-xcg.json"
+    },
+    "XDR": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-xdr.json"
+    },
+    "XOF": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-xof.json"
+    },
+    "XPF": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-xpf.json"
+    },
+    "YER": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-yer.json"
+    },
+    "ZAR": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-zar.json"
+    },
+    "ZMW": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-zmw.json"
+    },
+    "ZWG": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-zwg.json"
+    },
+    "ZWL": {
+     "phrases": 38,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd-zwl.json"
+    },
+    "USD": {
+     "phrases": 1,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B7/records/usd.json"
+    }
+   },
+   "phrases_total": 6311
+  },
+  "B8": {
+   "state": "pr-open",
+   "pr": 377,
+   "evidence": "KW-BATCH-B8-STOCKS.md; PR #377 open, clean vs its base; re-integration after sibling wiring PRs land",
+   "record_count": 28,
+   "records": {
+    "al-rajhi-bank": {
+     "phrases": 450,
+     "denied": 4,
+     "record_file": "workspace/gp-growth/kw-batches/B8/al-rajhi-bank.json"
+    },
+    "alibaba": {
+     "phrases": 640,
+     "denied": 25,
+     "record_file": "workspace/gp-growth/kw-batches/B8/alibaba.json"
+    },
+    "alphabet": {
+     "phrases": 424,
+     "denied": 13,
+     "record_file": "workspace/gp-growth/kw-batches/B8/alphabet.json"
+    },
+    "amazon": {
+     "phrases": 919,
+     "denied": 188,
+     "record_file": "workspace/gp-growth/kw-batches/B8/amazon.json"
+    },
+    "apple": {
+     "phrases": 1021,
+     "denied": 613,
+     "record_file": "workspace/gp-growth/kw-batches/B8/apple.json"
+    },
+    "asml": {
+     "phrases": 636,
+     "denied": 20,
+     "record_file": "workspace/gp-growth/kw-batches/B8/asml.json"
+    },
+    "berkshire-hathaway": {
+     "phrases": 518,
+     "denied": 2,
+     "record_file": "workspace/gp-growth/kw-batches/B8/berkshire-hathaway.json"
+    },
+    "cib-egypt": {
+     "phrases": 408,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B8/cib-egypt.json"
+    },
+    "exxonmobil": {
+     "phrases": 474,
+     "denied": 3,
+     "record_file": "workspace/gp-growth/kw-batches/B8/exxonmobil.json"
+    },
+    "garanti-bbva": {
+     "phrases": 404,
+     "denied": 1,
+     "record_file": "workspace/gp-growth/kw-batches/B8/garanti-bbva.json"
+    },
+    "jpmorgan": {
+     "phrases": 430,
+     "denied": 20,
+     "record_file": "workspace/gp-growth/kw-batches/B8/jpmorgan.json"
+    },
+    "lvmh": {
+     "phrases": 540,
+     "denied": 24,
+     "record_file": "workspace/gp-growth/kw-batches/B8/lvmh.json"
+    },
+    "meta": {
+     "phrases": 456,
+     "denied": 10,
+     "record_file": "workspace/gp-growth/kw-batches/B8/meta.json"
+    },
+    "microsoft": {
+     "phrases": 828,
+     "denied": 20,
+     "record_file": "workspace/gp-growth/kw-batches/B8/microsoft.json"
+    },
+    "nestle": {
+     "phrases": 557,
+     "denied": 11,
+     "record_file": "workspace/gp-growth/kw-batches/B8/nestle.json"
+    },
+    "novo-nordisk": {
+     "phrases": 568,
+     "denied": 5,
+     "record_file": "workspace/gp-growth/kw-batches/B8/novo-nordisk.json"
+    },
+    "nvidia": {
+     "phrases": 821,
+     "denied": 41,
+     "record_file": "workspace/gp-growth/kw-batches/B8/nvidia.json"
+    },
+    "petrobras": {
+     "phrases": 469,
+     "denied": 16,
+     "record_file": "workspace/gp-growth/kw-batches/B8/petrobras.json"
+    },
+    "reliance-industries": {
+     "phrases": 467,
+     "denied": 8,
+     "record_file": "workspace/gp-growth/kw-batches/B8/reliance-industries.json"
+    },
+    "samsung-electronics": {
+     "phrases": 450,
+     "denied": 22,
+     "record_file": "workspace/gp-growth/kw-batches/B8/samsung-electronics.json"
+    },
+    "sap": {
+     "phrases": 800,
+     "denied": 117,
+     "record_file": "workspace/gp-growth/kw-batches/B8/sap.json"
+    },
+    "saudi-aramco": {
+     "phrases": 478,
+     "denied": 8,
+     "record_file": "workspace/gp-growth/kw-batches/B8/saudi-aramco.json"
+    },
+    "tencent": {
+     "phrases": 475,
+     "denied": 2,
+     "record_file": "workspace/gp-growth/kw-batches/B8/tencent.json"
+    },
+    "tesla": {
+     "phrases": 1053,
+     "denied": 611,
+     "record_file": "workspace/gp-growth/kw-batches/B8/tesla.json"
+    },
+    "toyota": {
+     "phrases": 1117,
+     "denied": 741,
+     "record_file": "workspace/gp-growth/kw-batches/B8/toyota.json"
+    },
+    "tsmc": {
+     "phrases": 579,
+     "denied": 16,
+     "record_file": "workspace/gp-growth/kw-batches/B8/tsmc.json"
+    },
+    "vale": {
+     "phrases": 750,
+     "denied": 190,
+     "record_file": "workspace/gp-growth/kw-batches/B8/vale.json"
+    },
+    "visa": {
+     "phrases": 942,
+     "denied": 563,
+     "record_file": "workspace/gp-growth/kw-batches/B8/visa.json"
+    }
+   },
+   "phrases_total": 17674
+  },
+  "B9": {
+   "state": "pr-open",
+   "pr": 379,
+   "evidence": "KW-BATCH-B9-INDICES.md; PR #379 open, clean vs its base; re-integration after sibling wiring PRs land",
+   "record_count": 19,
+   "records": {
+    "asx-200": {
+     "phrases": 495,
+     "denied": 11,
+     "record_file": "workspace/gp-growth/kw-batches/B9/asx-200.json"
+    },
+    "bist-100": {
+     "phrases": 498,
+     "denied": 6,
+     "record_file": "workspace/gp-growth/kw-batches/B9/bist-100.json"
+    },
+    "bovespa": {
+     "phrases": 481,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B9/bovespa.json"
+    },
+    "cac-40": {
+     "phrases": 469,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B9/cac-40.json"
+    },
+    "dax": {
+     "phrases": 766,
+     "denied": 5,
+     "record_file": "workspace/gp-growth/kw-batches/B9/dax.json"
+    },
+    "dow-jones": {
+     "phrases": 709,
+     "denied": 9,
+     "record_file": "workspace/gp-growth/kw-batches/B9/dow-jones.json"
+    },
+    "egx30": {
+     "phrases": 409,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B9/egx30.json"
+    },
+    "euro-stoxx-50": {
+     "phrases": 492,
+     "denied": 2,
+     "record_file": "workspace/gp-growth/kw-batches/B9/euro-stoxx-50.json"
+    },
+    "ftse-100": {
+     "phrases": 534,
+     "denied": 10,
+     "record_file": "workspace/gp-growth/kw-batches/B9/ftse-100.json"
+    },
+    "hang-seng": {
+     "phrases": 557,
+     "denied": 24,
+     "record_file": "workspace/gp-growth/kw-batches/B9/hang-seng.json"
+    },
+    "kospi": {
+     "phrases": 599,
+     "denied": 6,
+     "record_file": "workspace/gp-growth/kw-batches/B9/kospi.json"
+    },
+    "nasdaq": {
+     "phrases": 514,
+     "denied": 11,
+     "record_file": "workspace/gp-growth/kw-batches/B9/nasdaq.json"
+    },
+    "nifty-50": {
+     "phrases": 567,
+     "denied": 16,
+     "record_file": "workspace/gp-growth/kw-batches/B9/nifty-50.json"
+    },
+    "nikkei-225": {
+     "phrases": 492,
+     "denied": 9,
+     "record_file": "workspace/gp-growth/kw-batches/B9/nikkei-225.json"
+    },
+    "sensex": {
+     "phrases": 498,
+     "denied": 14,
+     "record_file": "workspace/gp-growth/kw-batches/B9/sensex.json"
+    },
+    "shanghai": {
+     "phrases": 448,
+     "denied": 7,
+     "record_file": "workspace/gp-growth/kw-batches/B9/shanghai.json"
+    },
+    "sp500": {
+     "phrases": 748,
+     "denied": 12,
+     "record_file": "workspace/gp-growth/kw-batches/B9/sp500.json"
+    },
+    "tasi": {
+     "phrases": 383,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B9/tasi.json"
+    },
+    "tsx": {
+     "phrases": 461,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B9/tsx.json"
+    }
+   },
+   "phrases_total": 10120
+  },
+  "B10": {
+   "state": "pr-open",
+   "pr": 380,
+   "evidence": "KW-BATCH-B10-AGRI.md; PR #380 open, records-only, cannot conflict",
+   "record_count": 26,
+   "records": {
+    "banana": {
+     "phrases": 1008,
+     "denied": 1,
+     "record_file": "workspace/gp-growth/kw-batches/B10/records/banana.json"
+    },
+    "beef": {
+     "phrases": 1068,
+     "denied": 3,
+     "record_file": "workspace/gp-growth/kw-batches/B10/records/beef.json"
+    },
+    "chicken": {
+     "phrases": 1343,
+     "denied": 2,
+     "record_file": "workspace/gp-growth/kw-batches/B10/records/chicken.json"
+    },
+    "cocoa": {
+     "phrases": 1144,
+     "denied": 7,
+     "record_file": "workspace/gp-growth/kw-batches/B10/records/cocoa.json"
+    },
+    "coconut-oil": {
+     "phrases": 855,
+     "denied": 1,
+     "record_file": "workspace/gp-growth/kw-batches/B10/records/coconut-oil.json"
+    },
+    "coffee": {
+     "phrases": 1386,
+     "denied": 7,
+     "record_file": "workspace/gp-growth/kw-batches/B10/records/coffee.json"
+    },
+    "corn": {
+     "phrases": 1121,
+     "denied": 6,
+     "record_file": "workspace/gp-growth/kw-batches/B10/records/corn.json"
+    },
+    "cotton": {
+     "phrases": 1035,
+     "denied": 2,
+     "record_file": "workspace/gp-growth/kw-batches/B10/records/cotton.json"
+    },
+    "feeder-cattle": {
+     "phrases": 604,
+     "denied": 2,
+     "record_file": "workspace/gp-growth/kw-batches/B10/records/feeder-cattle.json"
+    },
+    "fish-meal": {
+     "phrases": 697,
+     "denied": 2,
+     "record_file": "workspace/gp-growth/kw-batches/B10/records/fish-meal.json"
+    },
+    "lean-hogs": {
+     "phrases": 654,
+     "denied": 3,
+     "record_file": "workspace/gp-growth/kw-batches/B10/records/lean-hogs.json"
+    },
+    "live-cattle": {
+     "phrases": 660,
+     "denied": 1,
+     "record_file": "workspace/gp-growth/kw-batches/B10/records/live-cattle.json"
+    },
+    "milk": {
+     "phrases": 566,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B10/records/milk.json"
+    },
+    "oats": {
+     "phrases": 1004,
+     "denied": 2,
+     "record_file": "workspace/gp-growth/kw-batches/B10/records/oats.json"
+    },
+    "orange-juice": {
+     "phrases": 764,
+     "denied": 3,
+     "record_file": "workspace/gp-growth/kw-batches/B10/records/orange-juice.json"
+    },
+    "orange": {
+     "phrases": 880,
+     "denied": 1,
+     "record_file": "workspace/gp-growth/kw-batches/B10/records/orange.json"
+    },
+    "palm-oil": {
+     "phrases": 814,
+     "denied": 3,
+     "record_file": "workspace/gp-growth/kw-batches/B10/records/palm-oil.json"
+    },
+    "rapeseed-oil": {
+     "phrases": 706,
+     "denied": 1,
+     "record_file": "workspace/gp-growth/kw-batches/B10/records/rapeseed-oil.json"
+    },
+    "rice": {
+     "phrases": 1332,
+     "denied": 2,
+     "record_file": "workspace/gp-growth/kw-batches/B10/records/rice.json"
+    },
+    "soybean-meal": {
+     "phrases": 736,
+     "denied": 2,
+     "record_file": "workspace/gp-growth/kw-batches/B10/records/soybean-meal.json"
+    },
+    "soybean-oil": {
+     "phrases": 740,
+     "denied": 1,
+     "record_file": "workspace/gp-growth/kw-batches/B10/records/soybean-oil.json"
+    },
+    "soybeans": {
+     "phrases": 948,
+     "denied": 2,
+     "record_file": "workspace/gp-growth/kw-batches/B10/records/soybeans.json"
+    },
+    "sugar": {
+     "phrases": 1318,
+     "denied": 3,
+     "record_file": "workspace/gp-growth/kw-batches/B10/records/sugar.json"
+    },
+    "sunflower-oil": {
+     "phrases": 837,
+     "denied": 1,
+     "record_file": "workspace/gp-growth/kw-batches/B10/records/sunflower-oil.json"
+    },
+    "tea": {
+     "phrases": 1089,
+     "denied": 0,
+     "record_file": "workspace/gp-growth/kw-batches/B10/records/tea.json"
+    },
+    "wheat": {
+     "phrases": 1127,
+     "denied": 5,
+     "record_file": "workspace/gp-growth/kw-batches/B10/records/wheat.json"
+    }
+   },
+   "phrases_total": 24436
+  }
+ },
+ "per_asset": [
+  {
+   "asset": "aave",
+   "category": "crypto",
+   "batch": "B5",
+   "state": "pr-open-conflicted",
+   "phrases": 39,
+   "denied": 10,
+   "pr": 372
+  },
+  {
+   "asset": "al-rajhi-bank",
+   "category": "stock",
+   "batch": "B8",
+   "state": "pr-open",
+   "phrases": 450,
+   "denied": 4,
+   "pr": 377
+  },
+  {
+   "asset": "algorand",
+   "category": "crypto",
+   "batch": "B5",
+   "state": "pr-open-conflicted",
+   "phrases": 37,
+   "denied": 8,
+   "pr": 372
+  },
+  {
+   "asset": "alibaba",
+   "category": "stock",
+   "batch": "B8",
+   "state": "pr-open",
+   "phrases": 640,
+   "denied": 25,
+   "pr": 377
+  },
+  {
+   "asset": "alphabet",
+   "category": "stock",
+   "batch": "B8",
+   "state": "pr-open",
+   "phrases": 424,
+   "denied": 13,
+   "pr": 377
+  },
+  {
+   "asset": "aluminum",
+   "category": "industrial",
+   "batch": "B2",
+   "state": "merged",
+   "phrases": 1221,
+   "denied": 3,
+   "pr": 369
+  },
+  {
+   "asset": "amazon",
+   "category": "stock",
+   "batch": "B8",
+   "state": "pr-open",
+   "phrases": 919,
+   "denied": 188,
+   "pr": 377
+  },
+  {
+   "asset": "apple",
+   "category": "stock",
+   "batch": "B8",
+   "state": "pr-open",
+   "phrases": 1021,
+   "denied": 613,
+   "pr": 377
+  },
+  {
+   "asset": "aptos",
+   "category": "crypto",
+   "batch": "B5",
+   "state": "pr-open-conflicted",
+   "phrases": 33,
+   "denied": 13,
+   "pr": 372
+  },
+  {
+   "asset": "arbitrum",
+   "category": "crypto",
+   "batch": "B5",
+   "state": "pr-open-conflicted",
+   "phrases": 33,
+   "denied": 10,
+   "pr": 372
+  },
+  {
+   "asset": "asml",
+   "category": "stock",
+   "batch": "B8",
+   "state": "pr-open",
+   "phrases": 636,
+   "denied": 20,
+   "pr": 377
+  },
+  {
+   "asset": "asx-200",
+   "category": "index",
+   "batch": "B9",
+   "state": "pr-open",
+   "phrases": 495,
+   "denied": 11,
+   "pr": 379
+  },
+  {
+   "asset": "aud-usd",
+   "category": "forex",
+   "batch": "B6",
+   "state": "pr-open-conflicted",
+   "phrases": 569,
+   "denied": 117,
+   "pr": 373
+  },
+  {
+   "asset": "avalanche",
+   "category": "crypto",
+   "batch": "B5",
+   "state": "pr-open-conflicted",
+   "phrases": 36,
+   "denied": 9,
+   "pr": 372
+  },
+  {
+   "asset": "banana",
+   "category": "agri",
+   "batch": "B10",
+   "state": "pr-open",
+   "phrases": 1008,
+   "denied": 1,
+   "pr": 380
+  },
+  {
+   "asset": "beef",
+   "category": "agri",
+   "batch": "B10",
+   "state": "pr-open",
+   "phrases": 1068,
+   "denied": 3,
+   "pr": 380
+  },
+  {
+   "asset": "berkshire-hathaway",
+   "category": "stock",
+   "batch": "B8",
+   "state": "pr-open",
+   "phrases": 518,
+   "denied": 2,
+   "pr": 377
+  },
+  {
+   "asset": "bist-100",
+   "category": "index",
+   "batch": "B9",
+   "state": "pr-open",
+   "phrases": 498,
+   "denied": 6,
+   "pr": 379
+  },
+  {
+   "asset": "bitcoin",
+   "category": "crypto",
+   "batch": "B4",
+   "state": "pr-open",
+   "phrases": 1207,
+   "denied": 234,
+   "pr": 378
+  },
+  {
+   "asset": "bitcoin-cash",
+   "category": "crypto",
+   "batch": "B5",
+   "state": "pr-open-conflicted",
+   "phrases": 32,
+   "denied": 7,
+   "pr": 372
+  },
+  {
+   "asset": "bnb",
+   "category": "crypto",
+   "batch": "B4",
+   "state": "pr-open",
+   "phrases": 909,
+   "denied": 128,
+   "pr": 378
+  },
+  {
+   "asset": "bovespa",
+   "category": "index",
+   "batch": "B9",
+   "state": "pr-open",
+   "phrases": 481,
+   "denied": 0,
+   "pr": 379
+  },
+  {
+   "asset": "brent-oil",
+   "category": "energy",
+   "batch": "B3",
+   "state": "merged",
+   "phrases": 868,
+   "denied": 107,
+   "pr": 376
+  },
+  {
+   "asset": "cac-40",
+   "category": "index",
+   "batch": "B9",
+   "state": "pr-open",
+   "phrases": 469,
+   "denied": 0,
+   "pr": 379
+  },
+  {
+   "asset": "cardano",
+   "category": "crypto",
+   "batch": "B4",
+   "state": "pr-open",
+   "phrases": 806,
+   "denied": 123,
+   "pr": 378
+  },
+  {
+   "asset": "chainlink",
+   "category": "crypto",
+   "batch": "B4",
+   "state": "pr-open",
+   "phrases": 757,
+   "denied": 131,
+   "pr": 378
+  },
+  {
+   "asset": "chicken",
+   "category": "agri",
+   "batch": "B10",
+   "state": "pr-open",
+   "phrases": 1343,
+   "denied": 2,
+   "pr": 380
+  },
+  {
+   "asset": "cib-egypt",
+   "category": "stock",
+   "batch": "B8",
+   "state": "pr-open",
+   "phrases": 408,
+   "denied": 0,
+   "pr": 377
+  },
+  {
+   "asset": "coal",
+   "category": "energy",
+   "batch": "B3",
+   "state": "merged",
+   "phrases": 673,
+   "denied": 94,
+   "pr": 376
+  },
+  {
+   "asset": "cobalt",
+   "category": "industrial",
+   "batch": "B2",
+   "state": "merged",
+   "phrases": 906,
+   "denied": 1,
+   "pr": 369
+  },
+  {
+   "asset": "cocoa",
+   "category": "agri",
+   "batch": "B10",
+   "state": "pr-open",
+   "phrases": 1144,
+   "denied": 7,
+   "pr": 380
+  },
+  {
+   "asset": "coconut-oil",
+   "category": "agri",
+   "batch": "B10",
+   "state": "pr-open",
+   "phrases": 855,
+   "denied": 1,
+   "pr": 380
+  },
+  {
+   "asset": "coffee",
+   "category": "agri",
+   "batch": "B10",
+   "state": "pr-open",
+   "phrases": 1386,
+   "denied": 7,
+   "pr": 380
+  },
+  {
+   "asset": "copper",
+   "category": "industrial",
+   "batch": "B2",
+   "state": "merged",
+   "phrases": 1529,
+   "denied": 5,
+   "pr": 369
+  },
+  {
+   "asset": "corn",
+   "category": "agri",
+   "batch": "B10",
+   "state": "pr-open",
+   "phrases": 1121,
+   "denied": 6,
+   "pr": 380
+  },
+  {
+   "asset": "cosmos",
+   "category": "crypto",
+   "batch": "B5",
+   "state": "pr-open-conflicted",
+   "phrases": 40,
+   "denied": 13,
+   "pr": 372
+  },
+  {
+   "asset": "cotton",
+   "category": "agri",
+   "batch": "B10",
+   "state": "pr-open",
+   "phrases": 1035,
+   "denied": 2,
+   "pr": 380
+  },
+  {
+   "asset": "cronos",
+   "category": "crypto",
+   "batch": "B5",
+   "state": "pr-open-conflicted",
+   "phrases": 38,
+   "denied": 11,
+   "pr": 372
+  },
+  {
+   "asset": "dap",
+   "category": "industrial",
+   "batch": "B2",
+   "state": "merged",
+   "phrases": 753,
+   "denied": 0,
+   "pr": 369
+  },
+  {
+   "asset": "dax",
+   "category": "index",
+   "batch": "B9",
+   "state": "pr-open",
+   "phrases": 766,
+   "denied": 5,
+   "pr": 379
+  },
+  {
+   "asset": "decentraland",
+   "category": "crypto",
+   "batch": "B5",
+   "state": "pr-open-conflicted",
+   "phrases": 25,
+   "denied": 5,
+   "pr": 372
+  },
+  {
+   "asset": "dogecoin",
+   "category": "crypto",
+   "batch": "B4",
+   "state": "pr-open",
+   "phrases": 852,
+   "denied": 133,
+   "pr": 378
+  },
+  {
+   "asset": "dollar-index",
+   "category": "forex",
+   "batch": "B6",
+   "state": "pr-open-conflicted",
+   "phrases": 493,
+   "denied": 105,
+   "pr": 373
+  },
+  {
+   "asset": "dow-jones",
+   "category": "index",
+   "batch": "B9",
+   "state": "pr-open",
+   "phrases": 709,
+   "denied": 9,
+   "pr": 379
+  },
+  {
+   "asset": "egx30",
+   "category": "index",
+   "batch": "B9",
+   "state": "pr-open",
+   "phrases": 409,
+   "denied": 0,
+   "pr": 379
+  },
+  {
+   "asset": "ethereum",
+   "category": "crypto",
+   "batch": "B4",
+   "state": "pr-open",
+   "phrases": 957,
+   "denied": 166,
+   "pr": 378
+  },
+  {
+   "asset": "ethereum-classic",
+   "category": "crypto",
+   "batch": "B5",
+   "state": "pr-open-conflicted",
+   "phrases": 32,
+   "denied": 8,
+   "pr": 372
+  },
+  {
+   "asset": "eur-gbp",
+   "category": "forex",
+   "batch": "B6",
+   "state": "pr-open-conflicted",
+   "phrases": 536,
+   "denied": 107,
+   "pr": 373
+  },
+  {
+   "asset": "eur-jpy",
+   "category": "forex",
+   "batch": "B6",
+   "state": "pr-open-conflicted",
+   "phrases": 522,
+   "denied": 121,
+   "pr": 373
+  },
+  {
+   "asset": "eur-usd",
+   "category": "forex",
+   "batch": "B6",
+   "state": "pr-open-conflicted",
+   "phrases": 711,
+   "denied": 136,
+   "pr": 373
+  },
+  {
+   "asset": "euro-stoxx-50",
+   "category": "index",
+   "batch": "B9",
+   "state": "pr-open",
+   "phrases": 492,
+   "denied": 2,
+   "pr": 379
+  },
+  {
+   "asset": "exxonmobil",
+   "category": "stock",
+   "batch": "B8",
+   "state": "pr-open",
+   "phrases": 474,
+   "denied": 3,
+   "pr": 377
+  },
+  {
+   "asset": "feeder-cattle",
+   "category": "agri",
+   "batch": "B10",
+   "state": "pr-open",
+   "phrases": 604,
+   "denied": 2,
+   "pr": 380
+  },
+  {
+   "asset": "filecoin",
+   "category": "crypto",
+   "batch": "B5",
+   "state": "pr-open-conflicted",
+   "phrases": 38,
+   "denied": 9,
+   "pr": 372
+  },
+  {
+   "asset": "fish-meal",
+   "category": "agri",
+   "batch": "B10",
+   "state": "pr-open",
+   "phrases": 697,
+   "denied": 2,
+   "pr": 380
+  },
+  {
+   "asset": "ftse-100",
+   "category": "index",
+   "batch": "B9",
+   "state": "pr-open",
+   "phrases": 534,
+   "denied": 10,
+   "pr": 379
+  },
+  {
+   "asset": "garanti-bbva",
+   "category": "stock",
+   "batch": "B8",
+   "state": "pr-open",
+   "phrases": 404,
+   "denied": 1,
+   "pr": 377
+  },
+  {
+   "asset": "gasoline",
+   "category": "energy",
+   "batch": "B3",
+   "state": "merged",
+   "phrases": 1795,
+   "denied": 123,
+   "pr": 376
+  },
+  {
+   "asset": "gbp-usd",
+   "category": "forex",
+   "batch": "B6",
+   "state": "pr-open-conflicted",
+   "phrases": 598,
+   "denied": 117,
+   "pr": 373
+  },
+  {
+   "asset": "gold",
+   "category": "precious",
+   "batch": "B1",
+   "state": "merged",
+   "phrases": 2788,
+   "denied": 38,
+   "pr": 366
+  },
+  {
+   "asset": "hang-seng",
+   "category": "index",
+   "batch": "B9",
+   "state": "pr-open",
+   "phrases": 557,
+   "denied": 24,
+   "pr": 379
+  },
+  {
+   "asset": "heating-oil",
+   "category": "energy",
+   "batch": "B3",
+   "state": "merged",
+   "phrases": 869,
+   "denied": 103,
+   "pr": 376
+  },
+  {
+   "asset": "hedera",
+   "category": "crypto",
+   "batch": "B5",
+   "state": "pr-open-conflicted",
+   "phrases": 39,
+   "denied": 7,
+   "pr": 372
+  },
+  {
+   "asset": "injective",
+   "category": "crypto",
+   "batch": "B5",
+   "state": "pr-open-conflicted",
+   "phrases": 31,
+   "denied": 9,
+   "pr": 372
+  },
+  {
+   "asset": "internet-computer",
+   "category": "crypto",
+   "batch": "B5",
+   "state": "pr-open-conflicted",
+   "phrases": 30,
+   "denied": 6,
+   "pr": 372
+  },
+  {
+   "asset": "iron-ore",
+   "category": "industrial",
+   "batch": "B2",
+   "state": "merged",
+   "phrases": 860,
+   "denied": 7,
+   "pr": 369
+  },
+  {
+   "asset": "jpmorgan",
+   "category": "stock",
+   "batch": "B8",
+   "state": "pr-open",
+   "phrases": 430,
+   "denied": 20,
+   "pr": 377
+  },
+  {
+   "asset": "kospi",
+   "category": "index",
+   "batch": "B9",
+   "state": "pr-open",
+   "phrases": 599,
+   "denied": 6,
+   "pr": 379
+  },
+  {
+   "asset": "lead",
+   "category": "industrial",
+   "batch": "B2",
+   "state": "merged",
+   "phrases": 1073,
+   "denied": 1,
+   "pr": 369
+  },
+  {
+   "asset": "lean-hogs",
+   "category": "agri",
+   "batch": "B10",
+   "state": "pr-open",
+   "phrases": 654,
+   "denied": 3,
+   "pr": 380
+  },
+  {
+   "asset": "litecoin",
+   "category": "crypto",
+   "batch": "B5",
+   "state": "pr-open-conflicted",
+   "phrases": 58,
+   "denied": 14,
+   "pr": 372
+  },
+  {
+   "asset": "lithium",
+   "category": "industrial",
+   "batch": "B2",
+   "state": "merged",
+   "phrases": 988,
+   "denied": 7,
+   "pr": 369
+  },
+  {
+   "asset": "live-cattle",
+   "category": "agri",
+   "batch": "B10",
+   "state": "pr-open",
+   "phrases": 660,
+   "denied": 1,
+   "pr": 380
+  },
+  {
+   "asset": "lumber",
+   "category": "industrial",
+   "batch": "B2",
+   "state": "merged",
+   "phrases": 950,
+   "denied": 1,
+   "pr": 369
+  },
+  {
+   "asset": "lvmh",
+   "category": "stock",
+   "batch": "B8",
+   "state": "pr-open",
+   "phrases": 540,
+   "denied": 24,
+   "pr": 377
+  },
+  {
+   "asset": "meta",
+   "category": "stock",
+   "batch": "B8",
+   "state": "pr-open",
+   "phrases": 456,
+   "denied": 10,
+   "pr": 377
+  },
+  {
+   "asset": "microsoft",
+   "category": "stock",
+   "batch": "B8",
+   "state": "pr-open",
+   "phrases": 828,
+   "denied": 20,
+   "pr": 377
+  },
+  {
+   "asset": "milk",
+   "category": "agri",
+   "batch": "B10",
+   "state": "pr-open",
+   "phrases": 566,
+   "denied": 0,
+   "pr": 380
+  },
+  {
+   "asset": "monero",
+   "category": "crypto",
+   "batch": "B5",
+   "state": "pr-open-conflicted",
+   "phrases": 36,
+   "denied": 3,
+   "pr": 372
+  },
+  {
+   "asset": "multiversx",
+   "category": "crypto",
+   "batch": "B5",
+   "state": "pr-open-conflicted",
+   "phrases": 20,
+   "denied": 5,
+   "pr": 372
+  },
+  {
+   "asset": "nasdaq",
+   "category": "index",
+   "batch": "B9",
+   "state": "pr-open",
+   "phrases": 514,
+   "denied": 11,
+   "pr": 379
+  },
+  {
+   "asset": "natural-gas",
+   "category": "energy",
+   "batch": "B3",
+   "state": "merged",
+   "phrases": 1096,
+   "denied": 107,
+   "pr": 376
+  },
+  {
+   "asset": "near-protocol",
+   "category": "crypto",
+   "batch": "B5",
+   "state": "pr-open-conflicted",
+   "phrases": 34,
+   "denied": 9,
+   "pr": 372
+  },
+  {
+   "asset": "nestle",
+   "category": "stock",
+   "batch": "B8",
+   "state": "pr-open",
+   "phrases": 557,
+   "denied": 11,
+   "pr": 377
+  },
+  {
+   "asset": "nickel",
+   "category": "industrial",
+   "batch": "B0",
+   "state": "merged",
+   "phrases": 1013,
+   "denied": 11,
+   "pr": 363
+  },
+  {
+   "asset": "nifty-50",
+   "category": "index",
+   "batch": "B9",
+   "state": "pr-open",
+   "phrases": 567,
+   "denied": 16,
+   "pr": 379
+  },
+  {
+   "asset": "nikkei-225",
+   "category": "index",
+   "batch": "B9",
+   "state": "pr-open",
+   "phrases": 492,
+   "denied": 9,
+   "pr": 379
+  },
+  {
+   "asset": "novo-nordisk",
+   "category": "stock",
+   "batch": "B8",
+   "state": "pr-open",
+   "phrases": 568,
+   "denied": 5,
+   "pr": 377
+  },
+  {
+   "asset": "nvidia",
+   "category": "stock",
+   "batch": "B8",
+   "state": "pr-open",
+   "phrases": 821,
+   "denied": 41,
+   "pr": 377
+  },
+  {
+   "asset": "nzd-usd",
+   "category": "forex",
+   "batch": "B6",
+   "state": "pr-open-conflicted",
+   "phrases": 488,
+   "denied": 109,
+   "pr": 373
+  },
+  {
+   "asset": "oats",
+   "category": "agri",
+   "batch": "B10",
+   "state": "pr-open",
+   "phrases": 1004,
+   "denied": 2,
+   "pr": 380
+  },
+  {
+   "asset": "optimism",
+   "category": "crypto",
+   "batch": "B5",
+   "state": "pr-open-conflicted",
+   "phrases": 34,
+   "denied": 11,
+   "pr": 372
+  },
+  {
+   "asset": "orange",
+   "category": "agri",
+   "batch": "B10",
+   "state": "pr-open",
+   "phrases": 880,
+   "denied": 1,
+   "pr": 380
+  },
+  {
+   "asset": "orange-juice",
+   "category": "agri",
+   "batch": "B10",
+   "state": "pr-open",
+   "phrases": 764,
+   "denied": 3,
+   "pr": 380
+  },
+  {
+   "asset": "palladium",
+   "category": "precious",
+   "batch": "B1",
+   "state": "merged",
+   "phrases": 1328,
+   "denied": 11,
+   "pr": 366
+  },
+  {
+   "asset": "palm-oil",
+   "category": "agri",
+   "batch": "B10",
+   "state": "pr-open",
+   "phrases": 814,
+   "denied": 3,
+   "pr": 380
+  },
+  {
+   "asset": "pepe",
+   "category": "crypto",
+   "batch": "B5",
+   "state": "pr-open-conflicted",
+   "phrases": 48,
+   "denied": 14,
+   "pr": 372
+  },
+  {
+   "asset": "petrobras",
+   "category": "stock",
+   "batch": "B8",
+   "state": "pr-open",
+   "phrases": 469,
+   "denied": 16,
+   "pr": 377
+  },
+  {
+   "asset": "phosphate-rock",
+   "category": "industrial",
+   "batch": "B2",
+   "state": "merged",
+   "phrases": 678,
+   "denied": 1,
+   "pr": 369
+  },
+  {
+   "asset": "platinum",
+   "category": "precious",
+   "batch": "B1",
+   "state": "merged",
+   "phrases": 1546,
+   "denied": 11,
+   "pr": 366
+  },
+  {
+   "asset": "plywood",
+   "category": "industrial",
+   "batch": "B2",
+   "state": "merged",
+   "phrases": 1044,
+   "denied": 3,
+   "pr": 369
+  },
+  {
+   "asset": "polkadot",
+   "category": "crypto",
+   "batch": "B4",
+   "state": "pr-open",
+   "phrases": 722,
+   "denied": 123,
+   "pr": 378
+  },
+  {
+   "asset": "potash",
+   "category": "industrial",
+   "batch": "B2",
+   "state": "merged",
+   "phrases": 645,
+   "denied": 0,
+   "pr": 369
+  },
+  {
+   "asset": "rapeseed-oil",
+   "category": "agri",
+   "batch": "B10",
+   "state": "pr-open",
+   "phrases": 706,
+   "denied": 1,
+   "pr": 380
+  },
+  {
+   "asset": "reliance-industries",
+   "category": "stock",
+   "batch": "B8",
+   "state": "pr-open",
+   "phrases": 467,
+   "denied": 8,
+   "pr": 377
+  },
+  {
+   "asset": "rice",
+   "category": "agri",
+   "batch": "B10",
+   "state": "pr-open",
+   "phrases": 1332,
+   "denied": 2,
+   "pr": 380
+  },
+  {
+   "asset": "rubber",
+   "category": "industrial",
+   "batch": "B2",
+   "state": "merged",
+   "phrases": 714,
+   "denied": 0,
+   "pr": 369
+  },
+  {
+   "asset": "samsung-electronics",
+   "category": "stock",
+   "batch": "B8",
+   "state": "pr-open",
+   "phrases": 450,
+   "denied": 22,
+   "pr": 377
+  },
+  {
+   "asset": "sap",
+   "category": "stock",
+   "batch": "B8",
+   "state": "pr-open",
+   "phrases": 800,
+   "denied": 117,
+   "pr": 377
+  },
+  {
+   "asset": "saudi-aramco",
+   "category": "stock",
+   "batch": "B8",
+   "state": "pr-open",
+   "phrases": 478,
+   "denied": 8,
+   "pr": 377
+  },
+  {
+   "asset": "sawnwood",
+   "category": "industrial",
+   "batch": "B2",
+   "state": "merged",
+   "phrases": 645,
+   "denied": 0,
+   "pr": 369
+  },
+  {
+   "asset": "sensex",
+   "category": "index",
+   "batch": "B9",
+   "state": "pr-open",
+   "phrases": 498,
+   "denied": 14,
+   "pr": 379
+  },
+  {
+   "asset": "shanghai",
+   "category": "index",
+   "batch": "B9",
+   "state": "pr-open",
+   "phrases": 448,
+   "denied": 7,
+   "pr": 379
+  },
+  {
+   "asset": "shiba-inu",
+   "category": "crypto",
+   "batch": "B5",
+   "state": "pr-open-conflicted",
+   "phrases": 66,
+   "denied": 9,
+   "pr": 372
+  },
+  {
+   "asset": "silver",
+   "category": "precious",
+   "batch": "B1",
+   "state": "merged",
+   "phrases": 2190,
+   "denied": 20,
+   "pr": 366
+  },
+  {
+   "asset": "solana",
+   "category": "crypto",
+   "batch": "B4",
+   "state": "pr-open",
+   "phrases": 1012,
+   "denied": 159,
+   "pr": 378
+  },
+  {
+   "asset": "soybean-meal",
+   "category": "agri",
+   "batch": "B10",
+   "state": "pr-open",
+   "phrases": 736,
+   "denied": 2,
+   "pr": 380
+  },
+  {
+   "asset": "soybean-oil",
+   "category": "agri",
+   "batch": "B10",
+   "state": "pr-open",
+   "phrases": 740,
+   "denied": 1,
+   "pr": 380
+  },
+  {
+   "asset": "soybeans",
+   "category": "agri",
+   "batch": "B10",
+   "state": "pr-open",
+   "phrases": 948,
+   "denied": 2,
+   "pr": 380
+  },
+  {
+   "asset": "sp500",
+   "category": "index",
+   "batch": "B9",
+   "state": "pr-open",
+   "phrases": 748,
+   "denied": 12,
+   "pr": 379
+  },
+  {
+   "asset": "steel",
+   "category": "industrial",
+   "batch": "B2",
+   "state": "merged",
+   "phrases": 1219,
+   "denied": 5,
+   "pr": 369
+  },
+  {
+   "asset": "steel-hrc",
+   "category": "industrial",
+   "batch": "B2",
+   "state": "merged",
+   "phrases": 651,
+   "denied": 0,
+   "pr": 369
+  },
+  {
+   "asset": "stellar",
+   "category": "crypto",
+   "batch": "B5",
+   "state": "pr-open-conflicted",
+   "phrases": 33,
+   "denied": 10,
+   "pr": 372
+  },
+  {
+   "asset": "sugar",
+   "category": "agri",
+   "batch": "B10",
+   "state": "pr-open",
+   "phrases": 1318,
+   "denied": 3,
+   "pr": 380
+  },
+  {
+   "asset": "sui",
+   "category": "crypto",
+   "batch": "B5",
+   "state": "pr-open-conflicted",
+   "phrases": 52,
+   "denied": 14,
+   "pr": 372
+  },
+  {
+   "asset": "sunflower-oil",
+   "category": "agri",
+   "batch": "B10",
+   "state": "pr-open",
+   "phrases": 837,
+   "denied": 1,
+   "pr": 380
+  },
+  {
+   "asset": "tasi",
+   "category": "index",
+   "batch": "B9",
+   "state": "pr-open",
+   "phrases": 383,
+   "denied": 0,
+   "pr": 379
+  },
+  {
+   "asset": "tea",
+   "category": "agri",
+   "batch": "B10",
+   "state": "pr-open",
+   "phrases": 1089,
+   "denied": 0,
+   "pr": 380
+  },
+  {
+   "asset": "tencent",
+   "category": "stock",
+   "batch": "B8",
+   "state": "pr-open",
+   "phrases": 475,
+   "denied": 2,
+   "pr": 377
+  },
+  {
+   "asset": "tesla",
+   "category": "stock",
+   "batch": "B8",
+   "state": "pr-open",
+   "phrases": 1053,
+   "denied": 611,
+   "pr": 377
+  },
+  {
+   "asset": "the-graph",
+   "category": "crypto",
+   "batch": "B5",
+   "state": "pr-open-conflicted",
+   "phrases": 31,
+   "denied": 13,
+   "pr": 372
+  },
+  {
+   "asset": "the-sandbox",
+   "category": "crypto",
+   "batch": "B5",
+   "state": "pr-open-conflicted",
+   "phrases": 27,
+   "denied": 8,
+   "pr": 372
+  },
+  {
+   "asset": "thorchain",
+   "category": "crypto",
+   "batch": "B5",
+   "state": "pr-open-conflicted",
+   "phrases": 22,
+   "denied": 6,
+   "pr": 372
+  },
+  {
+   "asset": "tin",
+   "category": "industrial",
+   "batch": "B2",
+   "state": "merged",
+   "phrases": 1082,
+   "denied": 12,
+   "pr": 369
+  },
+  {
+   "asset": "toncoin",
+   "category": "crypto",
+   "batch": "B5",
+   "state": "pr-open-conflicted",
+   "phrases": 38,
+   "denied": 6,
+   "pr": 372
+  },
+  {
+   "asset": "toyota",
+   "category": "stock",
+   "batch": "B8",
+   "state": "pr-open",
+   "phrases": 1117,
+   "denied": 741,
+   "pr": 377
+  },
+  {
+   "asset": "tron",
+   "category": "crypto",
+   "batch": "B4",
+   "state": "pr-open",
+   "phrases": 956,
+   "denied": 136,
+   "pr": 378
+  },
+  {
+   "asset": "tsmc",
+   "category": "stock",
+   "batch": "B8",
+   "state": "pr-open",
+   "phrases": 579,
+   "denied": 16,
+   "pr": 377
+  },
+  {
+   "asset": "tsx",
+   "category": "index",
+   "batch": "B9",
+   "state": "pr-open",
+   "phrases": 461,
+   "denied": 0,
+   "pr": 379
+  },
+  {
+   "asset": "uniswap",
+   "category": "crypto",
+   "batch": "B5",
+   "state": "pr-open-conflicted",
+   "phrases": 39,
+   "denied": 11,
+   "pr": 372
+  },
+  {
+   "asset": "uranium",
+   "category": "industrial",
+   "batch": "B2",
+   "state": "merged",
+   "phrases": 990,
+   "denied": 4,
+   "pr": 369
+  },
+  {
+   "asset": "urea",
+   "category": "industrial",
+   "batch": "B2",
+   "state": "merged",
+   "phrases": 845,
+   "denied": 1,
+   "pr": 369
+  },
+  {
+   "asset": "usd-cad",
+   "category": "forex",
+   "batch": "B6",
+   "state": "pr-open-conflicted",
+   "phrases": 585,
+   "denied": 121,
+   "pr": 373
+  },
+  {
+   "asset": "usd-chf",
+   "category": "forex",
+   "batch": "B6",
+   "state": "pr-open-conflicted",
+   "phrases": 554,
+   "denied": 111,
+   "pr": 373
+  },
+  {
+   "asset": "usd-cny",
+   "category": "forex",
+   "batch": "B6",
+   "state": "pr-open-conflicted",
+   "phrases": 492,
+   "denied": 99,
+   "pr": 373
+  },
+  {
+   "asset": "usd-egp",
+   "category": "forex",
+   "batch": "B6",
+   "state": "pr-open-conflicted",
+   "phrases": 460,
+   "denied": 99,
+   "pr": 373
+  },
+  {
+   "asset": "usd-inr",
+   "category": "forex",
+   "batch": "B6",
+   "state": "pr-open-conflicted",
+   "phrases": 525,
+   "denied": 113,
+   "pr": 373
+  },
+  {
+   "asset": "usd-jpy",
+   "category": "forex",
+   "batch": "B6",
+   "state": "pr-open-conflicted",
+   "phrases": 619,
+   "denied": 121,
+   "pr": 373
+  },
+  {
+   "asset": "usd-sar",
+   "category": "forex",
+   "batch": "B6",
+   "state": "pr-open-conflicted",
+   "phrases": 418,
+   "denied": 92,
+   "pr": 373
+  },
+  {
+   "asset": "usd-try",
+   "category": "forex",
+   "batch": "B6",
+   "state": "pr-open-conflicted",
+   "phrases": 507,
+   "denied": 111,
+   "pr": 373
+  },
+  {
+   "asset": "vale",
+   "category": "stock",
+   "batch": "B8",
+   "state": "pr-open",
+   "phrases": 750,
+   "denied": 190,
+   "pr": 377
+  },
+  {
+   "asset": "vechain",
+   "category": "crypto",
+   "batch": "B5",
+   "state": "pr-open-conflicted",
+   "phrases": 38,
+   "denied": 11,
+   "pr": 372
+  },
+  {
+   "asset": "visa",
+   "category": "stock",
+   "batch": "B8",
+   "state": "pr-open",
+   "phrases": 942,
+   "denied": 563,
+   "pr": 377
+  },
+  {
+   "asset": "wheat",
+   "category": "agri",
+   "batch": "B10",
+   "state": "pr-open",
+   "phrases": 1127,
+   "denied": 5,
+   "pr": 380
+  },
+  {
+   "asset": "wti-oil",
+   "category": "energy",
+   "batch": "B3",
+   "state": "merged",
+   "phrases": 730,
+   "denied": 107,
+   "pr": 376
+  },
+  {
+   "asset": "xrp",
+   "category": "crypto",
+   "batch": "B4",
+   "state": "pr-open",
+   "phrases": 1072,
+   "denied": 175,
+   "pr": 378
+  },
+  {
+   "asset": "zinc",
+   "category": "industrial",
+   "batch": "B2",
+   "state": "merged",
+   "phrases": 1123,
+   "denied": 2,
+   "pr": 369
+  }
+ ],
+ "not_started_assets": [],
+ "currency_records_B7_count": 166,
+ "programme_summary": {
+  "records_total": 323,
+  "unique_asset_records": 157,
+  "currency_records": 166,
+  "phrases_total_all_batches": 109739,
+  "batches_merged": [
+   "B0",
+   "B1",
+   "B2",
+   "B3",
+   "B7"
+  ],
+  "batches_pr_open": [
+   "B4",
+   "B8",
+   "B9",
+   "B10"
+  ],
+  "batches_pr_open_conflicted": [
+   "B5",
+   "B6"
+  ],
+  "note": "Every phrase carries lang/markets/intent/source/satisfiability; DENIED and GAP carry reasons; no search volumes exist and none were invented (free-only rule)."
+ }
+}
