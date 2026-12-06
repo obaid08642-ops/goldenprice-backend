@@ -335,6 +335,10 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
 
     {view === "asset" && (a.sym === "GOLD" || a.sym === "SILVER") && <AdSlot name="afterBars" />}
 
+    {view === "asset" && a.sym === "GOLD" && (
+      <section class="card prose"><h2>{t(lang, "mg_nav")}</h2><p>{t(lang, "mg_tag")}</p><p><a class="btn" href={`/${lang}/my-gold/`}>{t(lang, "mg_nav")}</a></p></section>
+    )}
+
     {view === "asset" && a.slug === "gold" && (
       <div class="two" id="calc" data-gold={data.items.GOLD?.price ?? ""} data-silver={data.items.SILVER?.price ?? ""} data-rate={data.rates[country.cur] ?? 1}>
         <section class="card" id="gold-calc"><h2>{t(lang, "calc_title")}</h2>
@@ -454,6 +458,7 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
           <div class="row" id="tx-duty-row"><span>{t(lang, "tax_duty")}</span><b class="n" id="tx-duty"></b></div>
           <div class="row" id="tx-vat-row"><span>{t(lang, "tax_vat")}</span><b class="n" id="tx-vat"></b></div>
           <div class="conv-out"><span class="k">{t(lang, "tax_total")}</span><div class="big n" id="tx-out"></div></div><div class="k small" id="tx-nodata" hidden>{t(lang, "tax_nodata")}</div></section>
+        <section class="card prose"><h2>{t(lang, "mg_nav")}</h2><p>{t(lang, "mg_tag")}</p><p><a class="btn" href={`/${lang}/my-gold/`}>{t(lang, "mg_nav")}</a></p></section>
       </div>
     )}
 
