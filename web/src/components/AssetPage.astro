@@ -227,6 +227,12 @@ const kwSearch = view === "asset" ? (kw?.[a.slug]?.[0] ?? kw?.[`${a.slug}__struc
 // deduped against its harvested/structured phrases. Links stay on this page
 // (weights/karat anchors where the page renders them) — never a 404.
 const ownSeen = new Set([...(kw?.[a.slug] ?? []), ...(kw?.[`${a.slug}__structured`] ?? [])].map((s) => s.toLowerCase()));
+// Registered local forms are the curated, cited set for this combo: they must
+// not be deduped out of the Popular block by their Layer A twins. Own-asset
+// harvested phrases have no full rendering surface on this page (only the
+// top-3 placeholder rotation), so the dedupe erased the forms from EVERY
+// surface (B1 finding; root-caused and fixed in Phase 2).
+for (const f of localFormsFor(lang, country.code, a.slug)) ownSeen.delete(f.toLowerCase().replace(/\s+/g, " ").trim());
 const popular: string[] = view === "asset" ? composePhrases(lang, country, a, { limit: 12, exclude: ownSeen }) : [];
 const popularHref = pagePath + (a.kind === "precious" ? "#weights" : "");
 // Search placeholder rotation: the asset's top-3 phrases (harvested first,

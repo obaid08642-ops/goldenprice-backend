@@ -3,8 +3,14 @@
 // Extends harvest-keywords.mjs: per-kind intent seeds from each language's own
 // kw vocabulary (today / per-gram / ounce / bar / chart), and a country filter
 // that drops phrases naming a DIFFERENT country (localized names via Intl).
-// Usage (from web/): NODE_USE_ENV_PROXY=1 node scripts/harvest-keywords-v2.mjs [--only=lang-cc,...] [--force]
+// Usage (from web/): NODE_USE_ENV_PROXY=1 node scripts/harvest-keywords-v2.mjs [--only=lang-cc,...] [--force] [--pools=google,yahoo,bing]
 // Resumable: combos whose file already covers >=150 asset keys are skipped.
+// Pools (Phase 2, KW-EXPANSION-SOURCES wiring order #1): google is the default
+// and the historical behaviour; yahoo (independent Bing-powered pool) and bing
+// (osjson variant — needs a browser UA + market param; the AS/Suggestions
+// variant returns empty and is NOT used) are opt-in additions. All three are
+// undocumented web-UI endpoints: keep rates human-scale, expect throttling,
+// and treat every phrase as a candidate (evidence class: autocomplete).
 import fs from "node:fs";
 import { CATALOG } from "../../catalog.js";
 const root = new URL("..", import.meta.url).pathname;
@@ -14,6 +20,7 @@ const BCP = { zh: "zh-CN", "zh-tw": "zh-TW" };
 const args = process.argv.slice(2);
 const only = ((args.find((a) => a.startsWith("--only=")) || "").replace("--only=", "")).split(",").filter(Boolean);
 const force = args.includes("--force");
+const pools = ((args.find((a) => a.startsWith("--pools=")) || "--pools=google").replace("--pools=", "")).split(",").map((s) => s.trim()).filter(Boolean);
 const dict = (l) => JSON.parse(fs.readFileSync(`${root}src/i18n/lang/${l}.json`, "utf8"));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function suggest(q, hl, gl) {
@@ -25,6 +32,35 @@ async function suggest(q, hl, gl) {
     await sleep(700 * (i + 1));
   }
   return [];
+}
+const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36";
+async function suggestYahoo(q) {
+  for (let i = 0; i < 3; i++) {
+    try {
+      const r = await fetch(`https://search.yahoo.com/sugg/gossip/gossip-us-ura/?output=sd1&command=${encodeURIComponent(q)}`, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(15000) });
+      if (r.ok) { const j = await r.json(); return (j.r || []).map((x) => x.k).filter(Boolean); }
+    } catch {}
+    await sleep(700 * (i + 1));
+  }
+  return [];
+}
+async function suggestBing(q, hl, gl) {
+  const market = hl.includes("-") ? hl : `${hl}-${gl.toUpperCase()}`;
+  for (let i = 0; i < 3; i++) {
+    try {
+      const r = await fetch(`https://api.bing.com/osjson.aspx?query=${encodeURIComponent(q)}&market=${market}`, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(15000) });
+      if (r.ok) { const j = await r.json(); return j[1] || []; }
+    } catch {}
+    await sleep(700 * (i + 1));
+  }
+  return [];
+}
+async function suggestAll(q, hl, gl) {
+  const out = [];
+  if (pools.includes("google")) out.push(...await suggest(q, hl, gl));
+  if (pools.includes("yahoo")) out.push(...await suggestYahoo(q));
+  if (pools.includes("bing")) out.push(...await suggestBing(q, hl, gl));
+  return out;
 }
 const jobs = [];
 for (const c of COUNTRIES) for (const l of new Set([...c.langs, "en"])) if (!only.length || only.includes(`${l}-${c.code.toLowerCase()}`)) jobs.push({ l, cc: c.code });
@@ -53,7 +89,7 @@ async function run({ l, cc }) {
     }
     if (kw.chart && (a.kind === "crypto" || a.kind === "index" || a.kind === "forex")) seeds.push(`${name} ${kw.chart}`);
     const seen = new Set();
-    for (const q of seeds) for (const s of await suggest(q, hl, gl)) {
+    for (const q of seeds) for (const s of await suggestAll(q, hl, gl)) {
       const t = s.trim(); if (!t || t.toLowerCase() === q.toLowerCase()) continue;
       const low = t.toLowerCase();
       if (others.some((n) => low.includes(n)) && !(mine && low.includes(mine))) continue; // names another country, not ours

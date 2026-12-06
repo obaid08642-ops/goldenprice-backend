@@ -60,7 +60,7 @@ for (const [label, needle] of [
   ["denylist at render", "isDenied"],
 ]) if (!page.includes(needle)) fail(`AssetPage.astro missing ${label} (${needle})`);
 const kw2 = read("src/data/kw2.ts");
-if (!kw2.includes("isDenied(lang, v)")) fail("kw2.ts composePhrases does not apply the denylist");
+if (!kw2.includes("isDenied(lang, v, asset.slug)")) fail("kw2.ts composePhrases does not apply the denylist (asset-scoped)");
 if (!kw2.includes("limit ?? 12")) fail("kw2.ts composePhrases default limit is not 12 (per-page phrase-block budget)");
 const llms = read("src/pages/llms-full.txt.ts");
 if (!llms.includes("composePhrases") || !llms.includes("Common questions")) fail("llms-full.txt.ts missing the Layer-C common-questions digest");
@@ -80,11 +80,16 @@ if (!llms.includes("composePhrases") || !llms.includes("Common questions")) fail
 //     failed, because the drop IS the fix.
 const REQUIRED_STAR = ["bloomberg", "tradingview", "prediction", "forecast", "price target", "near me", "today show", "pdf download"];
 for (const pat of REQUIRED_STAR) if (!(deny["*"] ?? []).includes(pat)) fail(`denylist["*"] missing required safety pattern: ${pat}`);
-const deniedHit = (lang, s) => { const p = s.toLowerCase(); return [...(deny["*"] ?? []), ...(deny[lang] ?? [])].some((pat) => pat && p.includes(String(pat).toLowerCase())); };
+// Normalization is IDENTICAL to kw2.ts norm() (lowercase, collapse \s+, trim)
+// on BOTH the phrase and the pattern side — guard and engine must never
+// diverge (Phase 2: the old lowercase-only form here missed phrase-initial
+// matches the engine caught, e.g. the leading-space year patterns).
+const normS = (s) => String(s).toLowerCase().replace(/\s+/g, " ").trim();
+const deniedHit = (lang, s) => { const p = normS(s); return [...(deny["*"] ?? []), ...(deny[lang] ?? [])].some((pat) => pat && p.includes(normS(pat))); };
 // A kw atom that IS the vocabulary word itself (e.g. ur kw.forecast = the Urdu
 // word for forecast) is vocabulary, not a phrase: composed phrases built from
 // it are still filtered at compose/render time by isDenied in kw2.ts.
-const deniedPhraseHit = (lang, s) => { const p = s.toLowerCase().trim(); return [...(deny["*"] ?? []), ...(deny[lang] ?? [])].some((pat) => pat && String(pat).toLowerCase() !== p && p.includes(String(pat).toLowerCase())); };
+const deniedPhraseHit = (lang, s) => { const p = normS(s); return [...(deny["*"] ?? []), ...(deny[lang] ?? [])].some((pat) => pat && normS(pat) !== p && p.includes(normS(pat))); };
 const titleKeys = ["title", "desc", "title_idx", "desc_idx", "tail_title", "tail_desc", "list_title", "list_desc"];
 for (const dir of ["src/i18n/lang", "src/i18n/lang-world"]) {
   const abs = path.join(root, dir);
@@ -131,6 +136,47 @@ if (fs.existsSync(recDir)) for (const f of fs.readdirSync(recDir).filter((x) => 
     const wired = forms[lf.combo]?.[rec.slug] ?? [];
     if (!wired.includes(lf.form)) fail(`records/${f}: local form declared but not wired in local-forms.json (${lf.combo}): ${lf.form}`);
   }
+}
+
+// --- 10. Phase-2 engine guards (2026-12-06) ---
+// (a) Every denylist pattern is stored in normalized form (normS): a pattern
+//     that differs from its normalization is a silent semantics drift between
+//     the data file, this checker and the runtime engine.
+// (b) The "_f7f" forecast-class index is integral: its keys are "*" or
+//     registered languages, and every pattern it lists exists verbatim in the
+//     corresponding deny list (the index may only narrow, never invent).
+// (c) The gold-scoped exception behaves exactly as kw2.ts specifies: gold's
+//     recorded F7f phrases are NOT denied when scoped to gold, and the scoped
+//     result for any other asset equals the unscoped result (no leakage).
+// (d) The uranium F6-scrap composition exclusion stays wired in kw2.ts and
+//     anchored to the uranium record's disposition.
+for (const [k, pats] of Object.entries(deny)) {
+  if (k.startsWith("_")) continue;
+  for (const pat of pats) if (normS(pat) !== pat) fail(`denylist[${k}]: pattern not in normalized form: ${JSON.stringify(pat)}`);
+}
+const f7fIdx = deny["_f7f"] ?? {};
+if (!deny["_f7f"]) fail(`denylist: "_f7f" forecast-class index missing`);
+for (const [k, pats] of Object.entries(f7fIdx)) {
+  if (k !== "*" && !langCodes.includes(k)) fail(`denylist _f7f: unregistered language key: ${k}`);
+  for (const pat of pats) if (!(deny[k] ?? []).includes(pat)) fail(`denylist _f7f[${k}]: pattern not present in deny[${k}]: ${pat}`);
+}
+const deniedHitScoped = (lang, s, slug) => {
+  const p = normS(s);
+  const skip = slug === "gold" ? new Set([...(f7fIdx["*"] ?? []), ...(f7fIdx[lang] ?? [])].map(normS)) : null;
+  return [...(deny["*"] ?? []), ...(deny[lang] ?? [])].some((pat) => pat && !(skip && skip.has(normS(pat))) && p.includes(normS(pat)));
+};
+{
+  let goldRec; try { goldRec = JSON.parse(read("src/data/kw2/records/gold.json")); } catch { goldRec = null; }
+  const f7fPhrases = (goldRec?.phrases ?? []).filter((p) => p.intent === "F7f");
+  if (!f7fPhrases.length) fail("records/gold.json: no F7f phrases found (guard anchor lost)");
+  for (const p of f7fPhrases) {
+    if (deniedHitScoped(p.lang, p.text, "gold")) fail(`records/gold.json: F7f phrase denied even under gold scope (${p.lang}): ${p.text}`);
+    if (deniedHitScoped(p.lang, p.text, "silver") !== deniedHit(p.lang, p.text)) fail(`records/gold.json: gold exception leaks to other assets (${p.lang}): ${p.text}`);
+  }
+  const kw2Src = read("src/data/kw2.ts");
+  if (!kw2Src.includes('uranium: ["F6:price,asset,scrap"]')) fail("kw2.ts: uranium F6-scrap composition exclusion missing");
+  let urRec; try { urRec = JSON.parse(read("src/data/kw2/records/uranium.json")); } catch { urRec = null; }
+  if (!String(urRec?.intents?.F6 ?? "").includes("never")) fail("records/uranium.json: F6 disposition no longer records the never-render policy (guard anchor lost)");
 }
 
 console.log(bad ? `check-kw2: ${bad} problem(s)` : `check-kw2: OK (${kw2Files.length} kw2 tables, SKIP=${skipA}, ${Object.keys(qs).filter((k) => !k.startsWith("_")).length} question-stem languages)`);
