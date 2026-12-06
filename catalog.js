@@ -36,7 +36,6 @@ export const CATALOG = [
   a("IRON", "iron-ore", "industrial", "Fe", "Iron ore", U.ton(), { manual: true, min: 50, max: 250 }),
   a("STEEL", "steel", "industrial", "St", "Steel rebar (China)", U.ton(), { manual: true, min: 300, max: 1500 }),
   a("STEELHRC", "steel-hrc", "industrial", "HRC", "Hot-rolled steel coil (US)", U.ton(), { yahoo: "HRC=F", min: 300, max: 3000, tail: true }),
-  a("LUMBER", "lumber", "industrial", "LBR", "Lumber", U.one("mbf"), { yahoo: "LBR=F", min: 200, max: 2000, tail: true }),
   // energy
   a("WTI", "wti-oil", "energy", "WTI", "WTI crude oil", U.one("barrel"), { yahoo: "CL=F", min: 20, max: 250 }),
   a("BRENT", "brent-oil", "energy", "BRT", "Brent crude oil", U.one("barrel"), { yahoo: "BZ=F", min: 20, max: 250 }),
@@ -52,12 +51,6 @@ export const CATALOG = [
   a("COFFEE", "coffee", "agri", "KC", "Coffee", U.lb(), { yahoo: "KC=F", factor: 0.01, min: 0.4, max: 7 }),
   a("COCOA", "cocoa", "agri", "CC", "Cocoa", U.ton(), { yahoo: "CC=F", min: 1000, max: 20000 }),
   a("COTTON", "cotton", "agri", "CT", "Cotton", U.lb(), { yahoo: "CT=F", factor: 0.01, min: 0.3, max: 2.5 }),
-  a("OATS", "oats", "agri", "ZO", "Oats", U.one("bushel"), { yahoo: "ZO=F", factor: 0.01, min: 1, max: 8, tail: true }),
-  a("OJ", "orange-juice", "agri", "OJ", "Orange juice", U.lb(), { yahoo: "OJ=F", factor: 0.01, min: 0.5, max: 6, tail: true }),
-  a("CATTLE", "live-cattle", "agri", "LE", "Live cattle", U.lb(), { yahoo: "LE=F", factor: 0.01, min: 0.5, max: 4, tail: true }),
-  a("FEEDER", "feeder-cattle", "agri", "GF", "Feeder cattle", U.lb(), { yahoo: "GF=F", factor: 0.01, min: 0.5, max: 5, tail: true }),
-  a("HOGS", "lean-hogs", "agri", "HE", "Lean hogs", U.lb(), { yahoo: "HE=F", factor: 0.01, min: 0.3, max: 2.5, tail: true }),
-  a("MILK", "milk", "agri", "DC", "Milk (Class III)", U.one("cwt"), { yahoo: "DC=F", min: 8, max: 40, tail: true }),
   // crypto (top 12 get a page in every country, the rest one page per language)
   crypto("BTC", "bitcoin", "₿", "Bitcoin", "BTC-USD", false, { live: false }), crypto("ETH", "ethereum", "Ξ", "Ethereum", "ETH-USD", false, { live: false }),
   crypto("BNB", "bnb", "BNB", "BNB", "BNB-USD", false), crypto("XRP", "xrp", "XRP", "XRP", "XRP-USD", false), crypto("SOL", "solana", "SOL", "Solana", "SOL-USD", false),
@@ -127,5 +120,18 @@ export const CATALOG = [
   a("PLYWOOD", "plywood", "industrial", "Pw", "Plywood", U.one("sheet"), { manual: true, monthly: true, factor: 0.01, min: 1, max: 30, tail: true }),
   a("SAWNWOOD", "sawnwood", "industrial", "Sw", "Sawnwood (Malaysia)", U.one("m3"), { manual: true, monthly: true, factor: 1, min: 200, max: 2500, tail: true }),
 ];
+// Guard (Phase-0 gap 1.11): symbols and slugs must be unique. A duplicated
+// definition silently shadows in BY_SYM/BY_SLUG (last wins), double-fetches
+// in the live loops, and duplicates the web ASSETS list — fail at import
+// time instead. (Seven agri/lumber entries were defined twice until
+// 2026-12-06; the surviving copies are the wider sanity ranges that the
+// keyed lookups already resolved to.)
+for (const key of ["sym", "slug"]) {
+  const seen = new Set();
+  for (const c of CATALOG) {
+    if (seen.has(c[key])) throw new Error(`catalog.js: duplicate ${key} "${c[key]}"`);
+    seen.add(c[key]);
+  }
+}
 export const BY_SYM = Object.fromEntries(CATALOG.map((c) => [c.sym, c]));
 export const BY_SLUG = Object.fromEntries(CATALOG.map((c) => [c.slug, c]));

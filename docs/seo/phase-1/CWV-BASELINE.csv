@@ -1,0 +1,10 @@
+page,host,url,perf_score,lcp_s,cls,tbt_ms,ttfb_root_ms,fcp_s,si_s,lcp_target_2_5,cls_target_0_1,inp_note
+apex-country-home,apex,https://radarprice.org/en/eg/,57,1.9,0.118,6550,280,1.9,8.0,PASS,FAIL,lab-unmeasurable (field/RUM = Phase 13)
+apex-asset-gold,apex,https://radarprice.org/en/eg/gold/,54,3.0,0.130,6160,210,1.9,5.6,FAIL,FAIL,lab-unmeasurable (field/RUM = Phase 13)
+apex-asset-gold-ar,apex,https://radarprice.org/ar/eg/gold/,54,3.2,0.140,3300,190,2.0,4.7,FAIL,FAIL,lab-unmeasurable (field/RUM = Phase 13)
+apex-currencies,apex,https://radarprice.org/en/currencies/,98,1.9,0.000,30,150,1.9,3.2,PASS,PASS,lab-unmeasurable (field/RUM = Phase 13)
+apex-category,apex,https://radarprice.org/en/p/,65,1.9,0.000,4090,420,1.9,5.2,PASS,PASS,lab-unmeasurable (field/RUM = Phase 13)
+world-country-home,world,https://world.radarprice.org/en/om/,56,2.1,0.167,4210,130,1.9,5.5,PASS,FAIL,lab-unmeasurable (field/RUM = Phase 13)
+world-asset-gold,world,https://world.radarprice.org/en/om/gold/,55,2.9,0.148,4070,190,1.9,4.6,FAIL,FAIL,lab-unmeasurable (field/RUM = Phase 13)
+world-asset-gold-ka,world,https://world.radarprice.org/ka/ge/gold/,47,3.9,0.155,2400,220,1.9,5.3,FAIL,FAIL,lab-unmeasurable (field/RUM = Phase 13)
+apex-asset-gold-api-blocked (A/B control),apex,https://radarprice.org/en/eg/gold/,86,3.0,0.000,260,210,1.9,,PASS,PASS,control run: backend API blocked via --blocked-url-patterns
