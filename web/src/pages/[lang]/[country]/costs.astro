@@ -32,12 +32,20 @@ if (c.bigmac) faq.push([t(lang, "cs_faq3_q", { country: name }), t(lang, "cs_faq
 faq.push([t(lang, "cs_faq4_q"), t(lang, "cs_faq4_a")]);
 const siteRoot = (Astro.site?.toString() ?? "").replace(/\/$/, "");
 const pageUrl = siteRoot + url(lang, country.code, "costs");
-const costsModified = c.fuel?.date ?? c.electricity?.period ?? c.bigmac?.date;
+// dateModified must be a full ISO day (YYYY-MM-DD): electricity "period"
+// values are reporting periods ("2026-S1", "2026-01"), not dates — emitting
+// one as dateModified makes the Dataset invalid in Google's validation.
+// A non-day value is omitted, never reformatted into a fabricated date.
+const isoDay = (v?: string | null) => (v && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : undefined);
+const costsModified = [c.fuel?.date, c.electricity?.period, c.bigmac?.date].map(isoDay).find(Boolean);
+const costsMeasured = [...(c.fuel?.petrol95 ? [{ "@type": "PropertyValue", name: t(lang, "petrol95"), value: Math.round(conv(c.fuel.petrol95, c.fuel.cur) * 100) / 100, unitText: country.cur }] : []), ...(c.electricity ? [{ "@type": "PropertyValue", name: t(lang, "elec_h"), value: Number(conv(c.electricity.kwh, c.electricity.cur).toFixed(3)), unitText: country.cur }] : [])];
 const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: lang, url: pageUrl, ...(costsModified ? { dateModified: costsModified } : {}) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name, item: siteRoot + url(lang, country.code) }, { "@type": "ListItem", position: 2, name: title, item: pageUrl }] },
   { "@context": "https://schema.org", "@type": "Dataset", name: title, description: `${description} ${t(lang, "costs_note")}`, license: `${(Astro.site?.toString() ?? "").replace(/\/$/, "")}/${lang}/terms/`, inLanguage: lang, url: pageUrl, creator: { "@type": "Organization", name: SITE_NAME },
-  ...(c.fuel ? { dateModified: c.fuel.date, isBasedOn: c.fuel.url } : c.electricity ? { dateModified: c.electricity.period, isBasedOn: c.electricity.url } : c.bigmac ? { dateModified: c.bigmac.date } : {}),
-  variableMeasured: [...(c.fuel?.petrol95 ? [{ "@type": "PropertyValue", name: t(lang, "petrol95"), value: Math.round(conv(c.fuel.petrol95, c.fuel.cur) * 100) / 100, unitText: country.cur }] : []), ...(c.electricity ? [{ "@type": "PropertyValue", name: t(lang, "elec_h"), value: Number(conv(c.electricity.kwh, c.electricity.cur).toFixed(3)), unitText: country.cur }] : [])] },
+  ...(costsModified ? { dateModified: costsModified } : {}), ...(c.fuel ? { isBasedOn: c.fuel.url } : {}),
+  // An empty variableMeasured array is an invalid empty value — omit the
+  // property entirely when this country has no petrol/electricity figure.
+  ...(costsMeasured.length ? { variableMeasured: costsMeasured } : {}) },
   { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }];
 ---
 <Base lang={lang} country={country} slug="costs" title={title} description={description} alternates={alternates} jsonld={jsonld}>
