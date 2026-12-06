@@ -77,7 +77,7 @@ a{color:inherit;text-decoration:none}
 .m{max-width:1240px;margin:16px auto 40px;padding:0 20px;display:grid;gap:14px}
 .tk{display:flex;overflow:hidden;white-space:nowrap;font-size:13px;color:var(--mut);padding:2px 4px}
 .tk b{color:var(--fg);font-weight:600}
-.sr{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:7px 8px 7px 16px;box-shadow:var(--sh)}
+.sr{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:7px 8px;padding-inline-start:16px;box-shadow:var(--sh)}
 .sr input{flex:1;border:0;background:transparent;font:inherit;color:var(--fg);padding:6px 0;min-width:0}.sr input:focus{outline:none}
 .sr button{background:var(--acc);color:var(--onacc);border:0;border-radius:11px;padding:8px 20px;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
 .geo{display:none;align-items:center;gap:12px;flex-wrap:wrap;background:var(--accbg);border-radius:14px;padding:10px 16px;font-size:14px}
@@ -416,3 +416,30 @@ html.rp-app #rp-splash{position:fixed;inset:0;z-index:2000;background:linear-gra
 .fxc .fc{color:var(--mut);font-size:12px;font-weight:600;letter-spacing:.03em}
 .fxc .fv{font-size:19px;font-weight:700;margin-top:5px}
 .fxc .fl{color:var(--mut);font-size:13px;margin-top:2px}
+/* Mobile header: deliberate two-row grid (owner report 2026-12-06, iPhone
+   Chrome). The old flex header wrapped by intrinsic width: brand (flex:none,
+   nowrap, ~205px) + hamburger 40px + country pill ~150px ≈ the full 390px
+   viewport, so the country pill squeezed onto row 1 while the language pill
+   and theme button spilled into a second row clustered at inline-start with
+   a large empty gap — and the wrap point moved with webfont metrics, which
+   is why Safari and iOS Chrome disagreed. The grid removes the sensitivity:
+   row 1 = brand | menu button; row 2 = country pill and language pill at
+   equal width + the 40px theme circle; every control is 40px tall. The
+   .mnavp panel is position:absolute (out of flow) and still anchors to
+   .hd-in, whose position:relative at this breakpoint is set earlier in this
+   file. Desktop and tablet widths are untouched. */
+@media(max-width:900px){
+.hd-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;grid-template-areas:"brand brand menu" "country lang theme";align-items:center;column-gap:8px;row-gap:8px;height:auto;min-height:0;padding:10px 12px}
+.lg{grid-area:brand;margin:0;min-width:0}
+.mnav{grid-area:menu;justify-self:end}
+.dd-cc{grid-area:country}
+.dd-lg{grid-area:lang}
+#theme-btn{grid-area:theme}
+.hd .dd{min-width:0}
+.hd .dd-b{width:100%;max-width:none;height:40px;justify-content:center;padding:6px 10px}
+/* Chart range row: six range buttons share one guaranteed row as equal
+   segments instead of wrapping mid-row on narrow screens (the type toggle
+   below it is a separate control row by design and is unchanged). */
+.chartbox #ranges{flex-wrap:nowrap}
+.chartbox #ranges button{flex:1 1 0;min-width:0;padding-inline:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
