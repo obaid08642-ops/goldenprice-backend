@@ -135,23 +135,27 @@ if (page) {
   }
   renderWlStrip();
 
-  // Share button (asset pages): share the PAGE URL — the page's og:image
-  // is the live price card, so recipients get the card as the preview AND
-  // a page they can actually browse. (This used to share the raw PNG URL:
-  // recipients landed on a bare image with no way into the site.) Native
-  // share sheet where available, clipboard copy with a brief ✓
-  // confirmation otherwise.
+  // Share button (asset pages): share the live price-card URL
+  // (data-card — the same URL the page's og:image points at). That URL
+  // content-negotiates on the backend (card.js, Vary: Accept): messaging
+  // crawlers receive the pure PNG in this page's language and currency,
+  // while a human opening the link in a browser gets the card landing
+  // page — the image plus a clear button back into the site. Do NOT
+  // "simplify" this to location.href: sharing the page URL made shares
+  // arrive as a bare link with no card at all (owner-reported live,
+  // 2026-12-06). Native share sheet where available, clipboard copy with
+  // a brief ✓ confirmation otherwise.
   const shareBtn = $("share-btn") as HTMLButtonElement | null;
   if (shareBtn && boot.view === "asset") {
     shareBtn.addEventListener("click", async () => {
-      const pageUrl = location.href;
+      const card = shareBtn.dataset.card || location.href;
       const title = shareBtn.dataset.title || document.title;
       if (navigator.share) {
-        try { await navigator.share({ title, text: title, url: pageUrl }); } catch { /* user dismissed */ }
+        try { await navigator.share({ title, text: title, url: card }); } catch { /* user dismissed */ }
         return;
       }
       try {
-        await navigator.clipboard.writeText(pageUrl);
+        await navigator.clipboard.writeText(card);
         const span = shareBtn.querySelector("span");
         if (span) { const old = span.textContent; span.textContent = "✓"; setTimeout(() => { span.textContent = old; }, 1600); }
       } catch { /* clipboard unavailable */ }
