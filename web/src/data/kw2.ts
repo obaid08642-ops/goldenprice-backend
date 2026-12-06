@@ -28,9 +28,26 @@ const cities = citiesTable as unknown as Rec;
 const deny = denylist as unknown as Record<string, string[]>;
 const stems = questions as unknown as Record<string, string[]>;
 
-export const isDenied = (lang: string, phrase: string): boolean => {
+// Asset-scoped denylist exception (Phase 2, 2026-12-06): the forecast /
+// prediction / price-target class (indexed per language in denylist.json
+// "_f7f") is denied for every asset EXCEPT gold — the one asset with a real
+// forecast surface (/{lang}/forecast/gold/, bank-target table). The exception
+// applies only when the caller scopes the check to gold; unscoped calls and
+// every other asset keep the universal denial, byte-for-byte. Guarded by
+// check-kw2 section 10 against the gold record's F7f phrases.
+const f7f = (denylist as unknown as Rec)["_f7f"] as Record<string, string[]> | undefined;
+const F7F_OK_ASSETS = new Set(["gold"]);
+export const isDenied = (lang: string, phrase: string, slug?: string): boolean => {
   const p = norm(phrase);
-  for (const pat of [...(deny["*"] ?? []), ...(deny[lang] ?? [])]) if (pat && p.includes(norm(pat))) return true;
+  const skip = slug && F7F_OK_ASSETS.has(slug)
+    ? new Set([...(f7f?.["*"] ?? []), ...(f7f?.[lang] ?? [])].map(norm))
+    : null;
+  for (const pat of [...(deny["*"] ?? []), ...(deny[lang] ?? [])]) {
+    if (!pat) continue;
+    const np = norm(pat);
+    if (skip?.has(np)) continue;
+    if (p.includes(np)) return true;
+  }
   return false;
 };
 export const localFormsFor = (lang: string, cc: string, slug: string): string[] =>
@@ -53,6 +70,13 @@ const priceFirst = (lang: Lang): boolean => {
   return pi >= 0 && ai >= 0 && pi < ai;
 };
 
+/** Per-asset intent exclusions from composition, keyed "intentId:token,token".
+ * Each entry must trace to the asset's mastery record disposition
+ * (kw2/records/<slug>.json) — check-kw2 section 10 guards the uranium entry. */
+export const ASSET_INTENT_EXCLUDE: Record<string, string[]> = {
+  uranium: ["F6:price,asset,scrap"],
+};
+
 export interface ComposeOpts { limit?: number; exclude?: Set<string> }
 /** Compose Layer-C phrases for one asset in one combo. Deduped against
  * `exclude` (normalised Layer A+B phrases) and denylist-filtered. */
@@ -64,7 +88,7 @@ export function composePhrases(lang: Lang, country: Country, asset: Asset, opts:
   const push = (s: string) => {
     const v = s.replace(/\s+/g, " ").trim();
     const n = norm(v);
-    if (!v || seen.has(n) || isDenied(lang, v)) return;
+    if (!v || seen.has(n) || isDenied(lang, v, asset.slug)) return;
     seen.add(n); out.push(v);
   };
   // F5/F6 local forms first: verified product phrasing outranks generic composition.
@@ -91,7 +115,13 @@ export function composePhrases(lang: Lang, country: Country, asset: Asset, opts:
     }
     return rest.join(" ");
   };
-  for (const intent of INTENTS_BY_KIND[asset.kind] ?? INTENTS_BY_KIND.stock) { push(build(intent.tokens)); if (out.length >= limit) return out; }
+  for (const intent of INTENTS_BY_KIND[asset.kind] ?? INTENTS_BY_KIND.stock) {
+    // Per-asset intent exclusions: uranium has no legal retail scrap market
+    // (its mastery record dispositions F6 scrap as never-render), so the
+    // industrial kind's scrap intent must not compose for it.
+    if ((ASSET_INTENT_EXCLUDE[asset.slug] ?? []).includes(`${intent.id}:${intent.tokens.join(",")}`)) continue;
+    push(build(intent.tokens)); if (out.length >= limit) return out;
+  }
   // F4 grade variants from the catalog dimensions (gold karats / silver fineness).
   if (asset.slug === "gold" && asset.karats) for (const k of asset.karats.slice(0, 4)) { push(build(["price", "asset", "today", "karat"]) + " " + k); if (out.length >= limit) return out; }
   if (asset.slug === "silver" && asset.purities) for (const p of asset.purities.filter((x) => x === 999 || x === 925)) { push(build(["price", "asset", "today"]) + " " + p); if (out.length >= limit) return out; }
@@ -114,7 +144,7 @@ export function composeGeneral(lang: Lang, country: Country, assets: Asset[]): {
       const parts = intent.tokens.map((tk) => (tk === "asset" ? name : tk === "price" ? kwOf(lang, "price") : tk === "today" ? kwOf(lang, "today") : ""));
       const v = (pf ? parts : [parts[1], parts[0], parts[2]]).filter(Boolean).join(" ").replace(/\s+/g, " ").trim();
       const n = norm(v);
-      if (v && !seen.has(n) && !isDenied(lang, v)) { seen.add(n); out.push({ text: v, slug: asset.slug }); break; }
+      if (v && !seen.has(n) && !isDenied(lang, v, asset.slug)) { seen.add(n); out.push({ text: v, slug: asset.slug }); break; }
     }
     if (out.length >= 10) break;
   }
