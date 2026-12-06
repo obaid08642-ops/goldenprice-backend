@@ -1,0 +1,106 @@
+---
+import Base from "../../layouts/Base.astro";
+import "../../i18n/load";
+import { LANG_CODES, bcpOf, type Lang } from "../../data/languages";
+import { COUNTRIES, langsFor } from "../../data/countries";
+import { t, assetLabel } from "../../i18n/ui";
+import { COINS } from "../../data/coins";
+import { API } from "../../lib/api";
+export function getStaticPaths() { return LANG_CODES.map((lang) => ({ params: { lang }, props: { lang } })); }
+const { lang } = Astro.props as { lang: Lang };
+const alternates = [...LANG_CODES.map((l) => ({ hreflang: l, href: `/${l}/my-gold/` })), { hreflang: "x-default", href: "/en/my-gold/" }];
+const country = COUNTRIES.find((c) => langsFor(c)[0] === lang) ?? COUNTRIES.find((c) => langsFor(c).includes(lang)) ?? COUNTRIES.find((c) => c.code === "US")!;
+const title = t(lang, "mg_title");
+const description = t(lang, "mg_desc");
+const jsonld = [{ "@context": "https://schema.org", "@type": "WebApplication", name: title, description, applicationCategory: "FinanceApplication", operatingSystem: "Any", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } }];
+// Coin presets come from the site's own coin specifications (weight x fineness);
+// bar presets are standard bullion sizes at .9999 fine. A preset only fills the
+// form's weight + purity — the visitor's own numbers always win.
+const seen = new Set<string>();
+const coinPresets = Object.values(COINS).flat().filter((c) => !seen.has(c.name) && seen.add(c.name)).map((c) => ({ label: c.name, sym: "GOLD", grams: c.grams, fine: c.fine }));
+const bar = (sym: string, grams: number, fine: number) => ({ label: `${grams} g ${t(lang, "mg_bar")}`, sym, grams, fine });
+const presets = [
+  ...coinPresets,
+  ...[1, 5, 10, 20, 50, 100].map((w) => bar("GOLD", w, 0.9999)),
+  { label: `1 oz ${t(lang, "mg_bar")}`, sym: "SILVER", grams: 31.1035, fine: 0.999 },
+  ...[100, 1000].map((w) => bar("SILVER", w, 0.999)),
+  { label: `1 oz ${t(lang, "mg_bar")}`, sym: "PLATINUM", grams: 31.1035, fine: 0.9995 },
+  { label: `1 oz ${t(lang, "mg_bar")}`, sym: "PALLADIUM", grams: 31.1035, fine: 0.9995 },
+];
+const uiKeys = ["mg_total_value", "mg_total_cost", "mg_gain", "mg_add", "mg_edit", "mg_delete", "mg_asset", "mg_preset", "mg_preset_custom", "mg_weight", "mg_unit_g", "mg_unit_oz", "mg_karat", "mg_buy_price", "mg_buy_cur", "mg_buy_date", "mg_label", "mg_empty", "mg_cost_unknown", "mg_unavailable", "mg_partial", "mg_import_err", "mg_bar"];
+const boot = {
+  lang, api: API, bcp: bcpOf(lang),
+  ui: Object.fromEntries(uiKeys.map((k) => [k, t(lang, k)])),
+  countries: COUNTRIES.map((c) => [c.code, c.cur]),
+  presets,
+  metalNames: { GOLD: assetLabel(lang, "gold", "Gold"), SILVER: assetLabel(lang, "silver", "Silver"), PLATINUM: assetLabel(lang, "platinum", "Platinum"), PALLADIUM: assetLabel(lang, "palladium", "Palladium") },
+};
+const KARATS = [24, 21, 18, 14];
+---
+<Base lang={lang} country={country} slug="" path={`/${lang}/my-gold/`} alternates={alternates} title={title} description={description} jsonld={jsonld}>
+  <main class="m" id="mg-page" data-api={API} data-boot={JSON.stringify(boot)}>
+    <section class="card prose">
+      <h1>{t(lang, "mg_nav")}</h1>
+      <p>{t(lang, "mg_tag")}</p>
+      <p class="k">{t(lang, "mg_privacy")}</p>
+    </section>
+
+    <section class="card">
+      <div class="mg-sum">
+        <div><div class="k">{t(lang, "mg_total_value")}</div><div class="big" id="mg-total">—</div></div>
+        <div><div class="k">{t(lang, "mg_total_cost")}</div><div class="big" id="mg-cost">—</div></div>
+        <div><div class="k">{t(lang, "mg_gain")}</div><div class="big" id="mg-gain">—</div></div>
+        <div><div class="k">{t(lang, "mg_display_cur")}</div><select class="sel" id="mg-cur" aria-label={t(lang, "mg_display_cur")}><option value="USD">USD</option></select></div>
+      </div>
+      <p class="k" id="mg-ratio-row" style="display:none">{t(lang, "mg_ratio")}: <strong class="n" id="mg-ratio">—</strong></p>
+      <p class="k" id="mg-partial" style="display:none"></p>
+      <p class="k">{t(lang, "mg_melt_note")} <a href={`/${lang}/${country.code.toLowerCase()}/`}>{t(lang, "mg_prices_link")}</a></p>
+      <div class="mg-tools">
+        <button type="button" class="btn" id="mg-export">{t(lang, "mg_export")}</button>
+        <label class="btn" for="mg-import-file">{t(lang, "mg_import")}</label>
+        <input type="file" id="mg-import-file" accept="application/json" hidden />
+      </div>
+      <p class="k dn" id="mg-import-err" style="display:none"></p>
+    </section>
+
+    <section class="card">
+      <h2 id="mg-add-title">{t(lang, "mg_add")}</h2>
+      <form class="form mg-form" id="mg-form">
+        <label><span>{t(lang, "mg_asset")}</span>
+          <select class="sel" id="mg-sym"><option value="GOLD">{boot.metalNames.GOLD}</option><option value="SILVER">{boot.metalNames.SILVER}</option><option value="PLATINUM">{boot.metalNames.PLATINUM}</option><option value="PALLADIUM">{boot.metalNames.PALLADIUM}</option></select></label>
+        <label><span>{t(lang, "mg_preset")}</span><select class="sel" id="mg-preset"><option value="">{t(lang, "mg_preset_custom")}</option></select></label>
+        <label><span>{t(lang, "mg_weight")}</span>
+          <span class="mg-wrow"><input type="number" id="mg-qty" min="0" step="any" inputmode="decimal" required /><select class="sel" id="mg-unit"><option value="g">{t(lang, "mg_unit_g")}</option><option value="oz">{t(lang, "mg_unit_oz")}</option></select></span></label>
+        <label id="mg-karat-row"><span>{t(lang, "mg_karat")}</span>
+          <select class="sel" id="mg-karat">{KARATS.map((k) => <option value={k}>{k}K</option>)}</select></label>
+        <label><span>{t(lang, "mg_buy_price")}</span>
+          <span class="mg-wrow"><input type="number" id="mg-price" min="0" step="any" inputmode="decimal" /><select class="sel" id="mg-buycur"><option value="USD">USD</option></select></span></label>
+        <label><span>{t(lang, "mg_buy_date")}</span><input type="date" id="mg-date" /></label>
+        <label><span>{t(lang, "mg_label")}</span><input type="text" id="mg-label" maxlength="80" placeholder={t(lang, "mg_label_ph")} /></label>
+        <div class="mg-tools">
+          <button type="submit" class="btn">{t(lang, "mg_save")}</button>
+          <button type="button" class="btn" id="mg-cancel">{t(lang, "mg_cancel")}</button>
+        </div>
+      </form>
+    </section>
+
+    <section>
+      <h2>{t(lang, "mg_holdings")}</h2>
+      <p class="k" id="mg-empty">{t(lang, "mg_empty")}</p>
+      <div class="stack" id="mg-list"></div>
+    </section>
+  </main>
+  <script>import "../../scripts/mygold.ts";</script>
+  <style>
+    .mg-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+    .mg-row { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; }
+    .mg-row-main { flex: 1 1 auto; min-width: 0; }
+    .mg-row-val { text-align: end; }
+    .mg-row-act { display: flex; gap: 6px; flex-wrap: wrap; }
+    .mg-wrow { display: flex; gap: 8px; }
+    .mg-wrow input { flex: 1 1 auto; min-width: 0; }
+    .mg-tools { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .mg-form { display: grid; gap: 10px; }
+    @media (max-width: 640px) { .mg-row { flex-direction: column; } .mg-row-val { text-align: start; } }
+  </style>
+</Base>
