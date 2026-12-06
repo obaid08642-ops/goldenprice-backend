@@ -40,10 +40,15 @@ const convInit = (data.rates[convTo] ?? 1) / (data.rates[convFrom] ?? 1);
 const site = (Astro.site?.toString() ?? "").replace(/\/$/, "");
 const title = `${t(lang, "curr_title", { cur: "USD" })} – ${SITE_NAME}`;
 const description = t(lang, "curr_desc", { cur: "USD" });
+// Freshness stamp = the rates feed's own update time (same pattern as
+// AssetPage.astro's dataDate), never the build date: a rebuild with stale
+// cached data must not claim a fresher stamp than the data carries.
+const dataDate = data.updated ? new Date(data.updated).toISOString() : null;
 const jsonld = [
-  { "@context": "https://schema.org", "@type": "WebPage", name: title, description, url: `${site}/${lang}/currencies/`, dateModified: new Date().toISOString().slice(0, 10) },
+  { "@context": "https://schema.org", "@type": "WebPage", name: title, description, url: `${site}/${lang}/currencies/`, ...(dataDate ? { dateModified: dataDate } : {}) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/${lang}/` }, { "@type": "ListItem", position: 2, name: t(lang, "nav_rates"), item: `${site}/${lang}/currencies/` }] },
   { "@context": "https://schema.org", "@type": "ItemList", name: t(lang, "rates_title", { cur: "USD" }), numberOfItems: codes.length, itemListElement: codes.map((code, i) => ({ "@type": "ListItem", position: i + 1, name: `${currencyName(lang, code)} (${code})` })) },
+  { "@context": "https://schema.org", "@type": "Dataset", name: t(lang, "rates_title", { cur: "USD" }), description, license: `${site}/${lang}/terms/`, inLanguage: lang, url: `${site}/${lang}/currencies/`, creator: { "@type": "Organization", name: SITE_NAME }, ...(dataDate ? { dateModified: dataDate } : {}), variableMeasured: rows.slice(0, 12).map((r) => ({ "@type": "PropertyValue", name: `${r.code}/USD`, value: r.rate, unitText: r.code })) },
 ];
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/currencies/`} alternates={alternates} title={title} description={description} jsonld={jsonld}>
