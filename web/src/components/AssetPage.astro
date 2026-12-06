@@ -7,6 +7,7 @@ import { COUNTRIES, langsFor, allLangsFor, type Country } from "../data/countrie
 import { ALL_LANGS, type Lang } from "../data/languages";
 import { retailFor } from "../data/retail";
 import { keywordsFor } from "../data/keywords";
+import { composePhrases, composeGeneral, questionStemsFor, isDenied, localFormsFor } from "../data/kw2";
 import { kwOf, t } from "../i18n/ui";
 import { countryName, currencyName, fmt } from "../lib/format";
 import { getData } from "../lib/api";
@@ -83,6 +84,24 @@ if (view === "asset" && !isIdx && !isFx && !a.nativeCur) {
     [t(lang, "cl_faq2_q"), t(lang, "cl_faq2_a")],
     [t(lang, "cl_faq3_q"), t(lang, "cl_faq3_a")],
   ];
+}
+// Keyword Layer v2 (Layer C): +2 keyword-phrased FAQ questions on asset
+// pages, from the verified question stems (data/kw2/questions.json), answered
+// with the live interpolated price. Languages without a verified stem keep
+// the dict FAQ exactly as it was; SKIP languages never reach this code.
+if (view === "asset" && faq.length) {
+  const stemsQ = questionStemsFor(lang);
+  if (stemsQ) {
+    const ans = (u: string, p: string) => t(lang, "a1", { a: aName, country: cn, p, cur: country.cur, u });
+    const cand: [string, string][] = [];
+    const form = localFormsFor(lang, country.code, a.slug)[0];
+    if (form) cand.push([form.endsWith("?") || form.endsWith("؟") ? form : form + (lang === "ar" ? "؟" : "?"), ans(uName, priceNow)]);
+    if (stemsQ[0]) cand.push([stemsQ[0].replace("{a}", aName).replace("{country}", cn).replace("{u}", uName), ans(uName, priceNow)]);
+    const unit2 = country.tola && a.units.some((x) => x.key === "tola") ? "tola" : a.units.some((x) => x.key === "gram") ? "gram" : null;
+    if (stemsQ[1] && unit2) cand.push([stemsQ[1].replace("{a}", aName).replace("{country}", cn).replace("{u}", unitLabel(lang, unit2)), ans(unitLabel(lang, unit2), fmt(lang, local(c, a, unit2)))]);
+    const seenQ = new Set(faq.map(([q]) => q));
+    for (const qa of cand) { if (faq.length >= 5) break; if (!seenQ.has(qa[0])) { faq.push(qa); seenQ.add(qa[0]); } }
+  }
 }
 const dataDate = data.updated ? new Date(data.updated).toISOString() : null;
 const jsonld: unknown[] = [
@@ -162,20 +181,57 @@ if (view === "asset" && kw) {
     const ax = ASSETS.find((x) => x.slug === k);
     const ph = phrases?.length ? phrases : kw[`${k}__structured`];
     const href = ax && hasPrice(data, ax) ? assetHref(lang, country, ax, pricedCoreSlugs) : null;
-    if (ax && ph?.[0] && href && !seen.has(k)) { relFill.push({ text: ph[0], href }); seen.add(k); }
+    if (ax && ph?.[0] && href && !seen.has(k) && !isDenied(lang, ph[0])) { relFill.push({ text: ph[0], href }); seen.add(k); }
   }
   for (const ax of ASSETS) {
-    if (relFill.length >= 10) break;
+    if (relFill.length >= 12) break;
     if (ax.slug === a.slug || seen.has(ax.slug)) continue;
     const ph = kw[`${ax.slug}__structured`];
     const href = hasPrice(data, ax) ? assetHref(lang, country, ax, pricedCoreSlugs) : null;
-    if (ph?.[0] && href) { relFill.push({ text: ph[0], href }); seen.add(ax.slug); }
+    if (ph?.[0] && href && !isDenied(lang, ph[0])) { relFill.push({ text: ph[0], href }); seen.add(ax.slug); }
+  }
+  // Layer C fill (Keyword Layer v2): assets with neither harvested nor
+  // structured phrases get a composed F1 phrase, so the row reaches 12 and
+  // tail assets stop dropping off. Fill order is A -> B -> C by construction.
+  const seenText = new Set(relFill.map((r) => r.text.toLowerCase()));
+  for (const ax of ASSETS) {
+    if (relFill.length >= 12) break;
+    if (ax.slug === a.slug || seen.has(ax.slug) || !hasPrice(data, ax)) continue;
+    const href = assetHref(lang, country, ax, pricedCoreSlugs);
+    const ph = href ? composePhrases(lang, country, ax, { limit: 1, exclude: seenText })[0] : undefined;
+    if (ph && href) { relFill.push({ text: ph, href }); seen.add(ax.slug); seenText.add(ph.toLowerCase()); }
   }
 }
+if (view === "asset" && !kw) {
+  // No harvested file for this combo (world-set languages): the related row
+  // is composed entirely from Layer C.
+  const seenText = new Set<string>();
+  for (const ax of ASSETS) {
+    if (relFill.length >= 12) break;
+    if (ax.slug === a.slug || !hasPrice(data, ax)) continue;
+    const href = assetHref(lang, country, ax, pricedCoreSlugs);
+    const ph = href ? composePhrases(lang, country, ax, { limit: 1, exclude: seenText })[0] : undefined;
+    if (ph && href) { relFill.push({ text: ph, href }); seenText.add(ph.toLowerCase()); }
+  }
+}
+// Home _general (Layer C): the harvested _general arrays are ~empty, so the
+// home row is composed from the F10/F1 heads of the country's priced assets.
+const generalC: { text: string; href: string }[] = view === "home"
+  ? composeGeneral(lang, country, ASSETS.filter((x) => hasPrice(data, x))).flatMap((g) => { const ax = ASSETS.find((x) => x.slug === g.slug)!; const href = assetHref(lang, country, ax, pricedCoreSlugs); return href ? [{ text: g.text, href }] : []; })
+  : [];
 const related: { text: string; href: string }[] = view === "asset"
-  ? relFill.slice(0, 10)
-  : (kw?._general ?? []).slice(0, 10).map((text) => ({ text, href: url(lang, country.code) }));
+  ? relFill.slice(0, 12)
+  : kw?._general?.length ? kw._general.slice(0, 10).map((text) => ({ text, href: url(lang, country.code) })) : generalC;
 const kwSearch = view === "asset" ? (kw?.[a.slug]?.[0] ?? kw?.[`${a.slug}__structured`]?.[0]) : undefined;
+// Popular Searches block (Layer C): this asset's own composed phrases,
+// deduped against its harvested/structured phrases. Links stay on this page
+// (weights/karat anchors where the page renders them) — never a 404.
+const ownSeen = new Set([...(kw?.[a.slug] ?? []), ...(kw?.[`${a.slug}__structured`] ?? [])].map((s) => s.toLowerCase()));
+const popular: string[] = view === "asset" ? composePhrases(lang, country, a, { limit: 12, exclude: ownSeen }) : [];
+const popularHref = pagePath + (a.kind === "precious" ? "#weights" : "");
+// Search placeholder rotation: the asset's top-3 phrases (harvested first,
+// composed as fill), cycled client-side by the inline script below.
+const kwRot: string[] = view === "asset" ? [...(kw?.[a.slug] ?? []), ...(kw?.[`${a.slug}__structured`] ?? []), ...popular].filter((s) => !isDenied(lang, s)).slice(0, 3) : [];
 
 const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, view, slug: a.slug, sym: a.sym, unit, tola: !!country.tola, heroHref: view === "home" ? url(lang, country.code, "gold") : undefined, api: import.meta.env.PUBLIC_API_URL || "https://goldenprice-backend.onrender.com",
   ui: { geo_ask: t(lang, "geo_ask", { country: "{country}", cur: "{cur}" }), geo_yes: t(lang, "geo_yes"), geo_no: t(lang, "geo_no"), updated: t(lang, "updated", { t: "{t}" }), conv_result: t(lang, "conv_result", { amount: "{amount}", from: "{from}", value: "{value}", to: "{to}" }), calc_value: t(lang, "calc_value"), zakat_due: t(lang, "zakat_due"), zakat_below: t(lang, "zakat_below"), tax_nodata: t(lang, "tax_nodata"), wl_add: t(lang, "wl_add"), wl_remove: t(lang, "wl_remove") },
@@ -187,7 +243,7 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
     <div class="tk" id="ticker" set:html={renderTicker(c)} />
     <form class="sr" id="search" role="search">
       <span aria-hidden="true">🔍</span>
-      <input id="q" type="search" autocomplete="off" placeholder={kwSearch ?? t(lang, "search_ph", { country: cn, a: aName })} aria-label={t(lang, "search_btn")} />
+      <input id="q" type="search" autocomplete="off" placeholder={kwSearch ?? kwRot[0] ?? t(lang, "search_ph", { country: cn, a: aName })} data-kwrot={kwRot.length > 1 ? JSON.stringify(kwRot) : undefined} aria-label={t(lang, "search_btn")} />
       <button type="submit">{t(lang, "search_btn")}</button>
     </form>
     {view !== "asset" && <h1 class="sr-only">{title}</h1>}
@@ -421,6 +477,11 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
         <div class="chipsrow">{related.map((r) => <a class="chip2" href={r.href}>{r.text}</a>)}</div></section>
     )}
 
+    {popular.length > 0 && (
+      <section class="card" id="kw2-popular"><h2>{t(lang, "related_title")} · {aName}</h2>
+        <div class="chipsrow">{popular.map((p) => <a class="chip2" href={popularHref}>{p}</a>)}</div></section>
+    )}
+
     {faq.length > 0 && (
       <section class="card faq"><h2>{t(lang, "faq_title")}</h2>
         
@@ -431,5 +492,10 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
   </main>
   <script>
     import "../scripts/live.ts";
+  </script>
+  <script is:inline>
+    // Keyword Layer v2: rotate the search placeholder through the asset's
+    // top-3 phrases (data already in the page; no extra requests).
+    (function () { var qi = document.getElementById("q"); if (!qi) return; try { var ph = JSON.parse(qi.getAttribute("data-kwrot") || "[]"); if (ph.length > 1) { var i = 0; setInterval(function () { i = (i + 1) % ph.length; qi.placeholder = ph[i]; }, 4000); } } catch (e) {} })();
   </script>
 </Base>
