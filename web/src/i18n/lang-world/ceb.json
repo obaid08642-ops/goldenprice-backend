@@ -1,0 +1,1205 @@
+{
+ "ui": {
+  "today": "karon",
+  "updated": "Gi-update {t}",
+  "wl_title": "Listahan sa Bantayan",
+  "wl_add": "Idugang sa listahan sa bantayan",
+  "wl_remove": "Kuhaa gikan sa listahan sa bantayan",
+  "wl_empty": "Wala ka pa nagbantay og bisan unsang asset. Ablihi ang bisan unsang panid sa presyo ug i-tap ang bituon aron idugang kini dinhi.",
+  "pwa_install": "I-install ang Radar Price",
+  "pwa_install_line": "Idugang ang app sa imong home screen alang sa mas paspas nga access.",
+  "app_title": "Kuhaa ang app",
+  "app_sub": "Live nga presyo, mga alerto ug mga tsart — diretso sa imong home screen.",
+  "app_ios_steps": "Sa Safari, i-tap ang Share icon, dayon “Idugang sa Home Screen”.",
+  "app_android_steps": "Sa menu sa browser (⋮), i-tap ang “I-install ang app” o “Idugang sa home screen”.",
+  "push_btn": "Pahibaloi ko",
+  "push_note": "Magpadala mi og usa ka pahibalo niini nga device kung molapas ang presyo sa imong target. Dili kinahanglan og account o email.",
+  "push_saved": "Na-save ang alerto. Pahibaloon namo kini nga device kausa kung molapas ang presyo sa imong target.",
+  "push_err": "Dili ma-save ang alerto. Susiha ang presyo ug sulayi pag-usab.",
+  "push_denied": "Gibabagan ang mga pahibalo. Tugoti ang mga pahibalo alang niini nga site sa imong browser settings, dayon sulayi pag-usab.",
+  "push_unsupported": "Kini nga browser dili mosuporta og device notifications.",
+  "push_mine": "Imong mga alerto sa device",
+  "push_del": "Papasa ang alerto",
+  "push_digest": "Adlaw-adlaw nga summary sa presyo",
+  "push_digest_note": "Usa ka mubo nga pahibalo matag buntag uban sa mga presyo nga imong gisunod — o ang pinakadakong ningsaka sa adlaw kung wala ka pa'y alerto.",
+  "push_digest_title": "Imong adlaw-adlaw nga summary",
+  "push_digest_body": "Mga presyo karon: {items}",
+  "delayed": "Nalangan",
+  "per": "kada {u}",
+  "u_gram": "gramo",
+  "u_ounce": "onsa",
+  "u_kilo": "kilo",
+  "u_tola": "tola",
+  "u_ton": "metrikong tonelada",
+  "u_barrel": "bariles",
+  "u_mmbtu": "MMBtu",
+  "u_gallon": "galon",
+  "u_bushel": "bushel",
+  "u_lb": "libra",
+  "u_cwt": "hundredweight",
+  "u_coin": "sensilyo",
+  "u_point": "puntos",
+  "global_vs_local": "Global vs. lokal nga presyo",
+  "global_price": "Global nga presyo",
+  "local_estimate": "Lokal nga banabana",
+  "est_retail": "Gibanabanang retail nga presyo apil ang bayad sa paghimo",
+  "est_note": "Banabana lamang. Nagkalainlain ang mga tindahan sa buhis, bayad sa paghimo ug margin.",
+  "karat_title": "{a} sumala sa karat",
+  "karat": "Karat",
+  "purity": "Kaputli",
+  "price": "Presyo",
+  "currencies_title": "Presyo sa {a} sa ubang mga currency",
+  "col_ounce": "Kada onsa",
+  "col_gram": "Kada gramo",
+  "col_24h": "24 oras",
+  "col_7d": "7 ka adlaw",
+  "markets_title": "Mga metal, enerhiya, agrikultura ug crypto",
+  "markets_sub": "Live nga mga presyo sa {cur}",
+  "list_title": "Mga presyo sa metal, enerhiya, komodidad ug crypto sa {country}",
+  "list_desc": "Live nga mga presyo sa bulawan, pilak, platinum, tumbaga, lana, gas, trigo, kape, stock indices, Bitcoin ug uban pa sa {cur}.",
+  "alerts_title": "Mga alerto sa presyo",
+  "alerts_desc": "Makadawat og pahibalo kung moabot ang presyo sa imong target, sa imong telepono o pinaagi sa email.",
+  "alerts_cta": "Paghimo og alerto",
+  "search_ph": "Pangitaa pananglitan presyo sa {a} sa {country}…",
+  "search_btn": "Pangitaa",
+  "r1d": "1A",
+  "r1w": "1S",
+  "r1m": "1B",
+  "r1y": "1T",
+  "r5y": "5T",
+  "rall": "Tanan",
+  "geo_ask": "Ipakita ang mga presyo alang sa {country} sa {cur}?",
+  "geo_yes": "Oo, ibalhin",
+  "geo_no": "Dili, salamat",
+  "footer_note": "Ang mga presyo indikasyon lamang ug mahimong nalangan. Dili kini tambag sa pagpamuhunan.",
+  "about": "Bahin",
+  "privacy": "Patakaran sa privacy",
+  "contact": "Kontak",
+  "theme": "Tema",
+  "language": "Pinulongan",
+  "country": "Nasod",
+  "faq_title": "Kanunay nga gipangutana",
+  "q1": "Pila ang presyo sa {a} sa {country} karon?",
+  "a1": "Ang presyo sa {a} sa {country} karon mao ang {p} {cur} kada {u}. Kini ang global spot price nga gikabig sa pinakabag-ong exchange rate ug gi-update matag pipila ka minuto.",
+  "q2": "Ngano lahi ang lokal nga presyo sa global nga presyo?",
+  "a2": "Ang mga tindahan modugang og bayad sa paghimo, buhis, import duties ug margin sa dealer ibabaw sa global spot price, busa ang retail nga presyo sa {country} kasagaran mas taas.",
+  "q3": "Kapila ma-update ang presyo?",
+  "a3": "Ang live nga mga presyo sa merkado gi-refresh matag pipila ka minuto. Ang mga presyo nga walay live feed gi-update sa kamut ug gipakita ang ilang kataposang oras sa pag-update.",
+  "cs_faq1_q": "Pila ang gasolina sa {country}?",
+  "cs_faq1_a": "Ang usa ka litro sa gasolina (95 octane) nagkantidad og {petrol} sa {country} — mga {usd} US dollars. Ang numero gikan sa {src}, sukad sa {date}, gikabig sa kasamtangang exchange rate.",
+  "cs_faq2_q": "Pila ang gasto sa kuryente sa panimalay sa {country}?",
+  "cs_faq2_a": "Ang mga panimalay sa {country} mobayad og aberids nga {elec} kada kWh, apil ang tanang buhis ({period}; tinubdan: {src}).",
+  "cs_faq3_q": "Pila ang Big Mac sa {country}?",
+  "cs_faq3_a": "Ang usa ka Big Mac nagkantidad og {price} sa {country} — mga {usd} US dollars (The Economist Big Mac index, {date}). Kini usa ka sayon nga paagi sa pagtandi sa gasto sa panginabuhi tali sa mga nasod.",
+  "cs_faq4_q": "Kapila ma-update kini nga mga presyo?",
+  "cs_faq4_a": "Ang mga presyo sa gasolina, kuryente ug Big Mac hinay nga mausab, busa gi-refresh kini matag pipila ka bulan — ug ang matag numero gipakita lamang kung adunay gimantala nga tinubdan, uban sa petsa ug tinubdan nga ginganlan niini nga panid.",
+  "cn_faq1_q": "Pila ang bili sa bulawan sa mga sensilyo sa {country} karon?",
+  "cn_faq1_a": "Ang matag sensilyo sa ibabaw gibili sumala sa putli nga bulawan nga sulod niini sa live spot price. Ang usa ka gramo sa putli nga bulawan nagkantidad og {gram} sa {country} karon, ug ang talaan nagpadaghan sa gibug-aton sa putli nga bulawan sa matag sensilyo sa maong bili.",
+  "cn_faq2_q": "Ngano mas dako ang singil sa mga dealer kay sa mga bili nga gipakita dinhi?",
+  "cn_faq2_a": "Ang mga bili niini nga panid nag-ihap lamang sa sulod nga bulawan, sa live spot price. Ang mga presyo sa dealer modugang og premium, bayad sa paghimo ug buhis, busa mas taas kini.",
+  "cn_faq3_q": "Giunsa pagkwenta ang bili sa bulawan sa usa ka sensilyo?",
+  "cn_faq3_a": "Ang gibug-aton sa sensilyo gipadaghan sa kaputli niini aron makuha ang putli nga bulawan nga sulod sa gramo, ug ang maong gibug-aton gibili sa live nga presyo sa bulawan kada gramo.",
+  "rt_faq1_q": "Pila ang exchange rate sa US dollar sa {country} karon?",
+  "rt_faq1_a": "Ang usa ka US dollar katumbas sa {usd} {cur} sa mid-market rate karon. Gamita ang converter sa ibabaw aron ikabig ang bisan unsang kantidad tali sa mga currency nga nalista niini nga panid.",
+  "rt_faq2_q": "Unsa ang mid-market exchange rate?",
+  "rt_faq2_a": "Kini ang tunga-tunga tali sa presyo sa pagpalit ug pagbaligya sa usa ka currency sa global nga merkado — ang rate nga ginagamit sa mga bangko sa pagbaligya sa usag usa. Ang mga bangko ug money changer modugang og margin, busa ang rate nga imong makuha kung mobalhin ka gyud og kuwarta dili kaayo pabor.",
+  "rt_faq3_q": "Kapila ma-update kini nga mga exchange rate?",
+  "rt_faq3_a": "Ang mga exchange rate niini nga panid mid-market rates, gi-update matag oras.",
+  "cl_faq1_q": "Giunsa nako pagkwenta ang bili sa akong bulawan sa {country}?",
+  "cl_faq1_a": "Isulod ang gibug-aton ug karat sa gold calculator sa ibabaw. Gibili niini ang imong bulawan gikan sa live global nga presyo — karon {p} {cur} kada {u} alang sa 24-karat nga bulawan — giskala sumala sa kaputli sa karat nga imong gipili.",
+  "cl_faq2_q": "Pila ang zakat nga angay bayran sa bulawan ug pilak?",
+  "cl_faq2_a": "Ang zakat 2.5% sa bili, angay bayran kung ang imong bulawan moabot sa nisab nga 85 gramos — 595 gramos alang sa pilak — ug imong gigunitan kini sulod sa usa ka tuig nga lunar. Ang zakat calculator sa ibabaw nagkwenta niini gikan sa mga presyo karon. Kini usa ka giya; pangutana sa usa ka eskolar bahin sa imong kaugalingong kaso.",
+  "cl_faq3_q": "Ngano mas ubos ang tanyag sa tindahan kay sa bili sa calculator?",
+  "cl_faq3_a": "Ang calculator gibase sa global spot price. Ang mga tindahan mobayad og mas ubos kay niini alang sa gigamit nga bulawan, kay gikuhaan nila ang bayad sa paghimo ug ang ilang kaugalingong margin.",
+  "title": "Presyo sa {a} sa {country} karon | kada {u} sa {cur}",
+  "desc": "Live nga presyo sa {a} sa {country} sa {cur}: kada gramo, onsa ug kilo, tsart sa presyo ug ang global vs. lokal nga presyo. Gi-update matag pipila ka minuto.",
+  "title_idx": "Index sa {a} karon | live nga bili ug tsart",
+  "desc_idx": "Live nga bili sa index sa {a}, kausaban sa adlaw ug tsart sa presyo. Gi-update matag pipila ka minuto.",
+  "history_note": "Ang kasaysayan gitukod gikan sa adlaw-adlaw nga pagsira.",
+  "unit_label": "Yunit",
+  "sample_note": "Sample nga datos",
+  "nav_all": "Mga Merkado",
+  "nav_rates": "Mga Currency",
+  "nav_calc": "Mga Calculator",
+  "cat_precious": "Bililhong mga metal",
+  "cat_industrial": "Industriyal nga mga metal",
+  "cat_energy": "Enerhiya",
+  "cat_agri": "Agrikultura",
+  "cat_index": "Mga stock index",
+  "cat_crypto": "Crypto",
+  "bars_title": "Mga bar ug sensilyo sa {a}: presyo sa pagpalit ug pagbaligya sa {cur}",
+  "bar_size": "Gidak-on",
+  "bar_buy": "Palit gikan sa dealer",
+  "bar_sell": "Ibaligya pagbalik",
+  "bar_prem": "Premium ibabaw sa spot",
+  "bars_note": "Kasagarang mga presyo sa dealer base sa global nga presyo dugang ang naandang premium. Ang tinuod nga mga presyo nagkalainlain sumala sa tindahan ug adlaw.",
+  "used_title": "Gigamit ug scrap nga {a}: presyo sa pagpalit pagbalik kada gramo sa {cur}",
+  "used_note": "Ang gigamit nga alahas kasagaran paliton pagbalik nga mas ubos kay sa bag-ong presyo. Kini kasagarang mga banabana.",
+  "used_col": "Pagpalit pagbalik kada gramo",
+  "ladder_title": "Mga bar sa {a} sumala sa gibug-aton: bili sa pagtunaw ug gibanabanang presyo sa tindahan sa {cur}",
+  "shop_title": "Pagpalit og bag-o vs pagbaligya og gigamit nga {a}: mga presyo sa tindahan kada gramo sa {cur}",
+  "est_median_making": "Base sa global nga banabana: median nga bayad sa paghimo {p}%.",
+  "est_median_used": "Base sa global nga banabana: median nga diskwento sa gigamit nga bulawan {p}%.",
+  "est_size_note": "Ang mga gidak-on nga walay giresearch nga premium (tunga sa onsa, tola) nagpakita lamang sa bili sa pagtunaw.",
+  "rates_title": "Mga exchange rate batok sa {cur}",
+  "rates_sub": "Mid-market rates, gi-update matag oras",
+  "rates_desc": "Live nga mga exchange rate sa mga nag-unang currency sa kalibotan batok sa {cur}, dugang usa ka currency converter.",
+  "curr_title": "Live nga mga Exchange Rate — Tanan 166 ka Currency vs USD",
+  "curr_desc": "Live nga mga exchange rate alang sa tanang 166 ka currency batok sa US dollar, dugang usa ka currency converter.",
+  "rates_page_title": "Mga exchange rate sa currency ug converter sa {country}",
+  "conv_title": "Currency converter",
+  "conv_amount": "Kantidad",
+  "conv_from": "Gikan",
+  "conv_to": "Ngadto",
+  "conv_result": "{amount} {from} = {value} {to}",
+  "calc_page_title": "Gold calculator ug zakat calculator sa {country}",
+  "calc_page_desc": "Kwentaha ang bili sa imong bulawan sumala sa gibug-aton ug karat sa {cur}, ug susiha ang zakat sa bulawan ug pilak gamit ang mga presyo karon.",
+  "calc_title": "Calculator sa bili sa bulawan",
+  "calc_weight": "Gibug-aton",
+  "calc_unit": "Yunit",
+  "calc_karat": "Karat",
+  "calc_value": "Gibanabanang bili",
+  "calc_note": "Base sa global nga presyo. Ang mga tindahan mobayad og mas ubos kay niini alang sa gigamit nga bulawan.",
+  "scrap_title": "Scrap gold calculator",
+  "scrap_discount": "Diskwento sa dealer %",
+  "scrap_melt": "Bili sa pagtunaw",
+  "tax_title": "Calculator sa buhis ug duty sa bulawan",
+  "tax_type": "Matang sa butang",
+  "tax_bullion": "Bullion (mga bar ug sensilyo)",
+  "tax_jewelry": "Alahas",
+  "tax_duty": "Import duty",
+  "tax_vat": "VAT / GST",
+  "tax_total": "Total apil ang mga buhis",
+  "tax_nodata": "Wala pa'y giresearch nga datos sa buhis alang niini nga pagpili.",
+  "zakat_title": "Zakat sa bulawan ug pilak",
+  "zakat_nisab_gold": "Nisab sa bulawan (85 gramos)",
+  "zakat_nisab_silver": "Nisab sa pilak (595 gramos)",
+  "zakat_gold_g": "Imong bulawan, sa gramos (katumbas sa 24K)",
+  "zakat_silver_g": "Imong pilak, sa gramos",
+  "zakat_due": "Angay bayrang zakat (2.5%)",
+  "zakat_note": "Ang zakat angay bayran sa katigayonan nga gigunitan sulod sa usa ka tuig nga lunar ibabaw sa nisab. Kini usa ka giya, pangutana sa usa ka eskolar bahin sa imong kaugalingong kaso.",
+  "zakat_below": "Ubos sa nisab: walay angay bayrang zakat alang niini nga kantidad.",
+  "related_title": "Popular nga mga pagpangita",
+  "retail_basis": "Base sa {n} ka lokal nga tinubdan, gisusi {d}.",
+  "u_share": "share",
+  "u_rate": "rate",
+  "u_mbf": "1,000 board feet",
+  "cat_stock": "Mga Stock",
+  "cat_forex": "Mga pares sa currency",
+  "cat_construction": "Mga materyales sa konstruksyon",
+  "perf_title": "Pasundayag",
+  "p_7d": "1 ka semana",
+  "p_30d": "1 ka bulan",
+  "p_90d": "3 ka bulan",
+  "p_ytd": "Sukad sa sinugdanan sa tuig",
+  "p_1y": "1 ka tuig",
+  "p_5y": "5 ka tuig",
+  "range52": "Sakup sa 52 ka semana",
+  "ath": "Pinakataas sa among datos",
+  "atl": "Pinakaubos sa among datos",
+  "since": "Kasaysayan sukad {d}",
+  "about_title": "Bahin sa {a}",
+  "drivers_title": "Unsa ang nagpalihok sa presyo",
+  "uses_title": "Para asa kini gigamit",
+  "source_note": "Tinubdan: {s}. Ang mga presyo indikasyon lamang ug mahimong nalangan.",
+  "about_stock": "Ang mga share sa {a} gipresyohan sa {c}. Ang panid nagpakita sa pinakabag-ong nalangan nga presyo, ang kausaban karon ug sa mas taas nga mga panahon, ug ang samang presyo nga gikabig ngadto sa ubang mga currency.",
+  "about_forex": "Ang {a} nagpakita kung pila sa ikaduhang currency ang mapalit sa usa ka yunit sa unang currency. Ang mga rate molihok uban sa interest rates, inflation, patigayon ug mga balita sa ekonomiya sa duha ka nasod.",
+  "about_crypto": "Ang {a} usa ka cryptocurrency. Ang presyo niini gitakda sa patigayon sa mga exchange sa tibuok adlaw ug mahimong mausab dayon. Ang panid nagpakita sa live nga presyo, ang kausaban sa lainlaing mga panahon ug ang presyo sa ubang mga currency.",
+  "about_commodity": "Ang {a} usa ka gipamaligya nga komodidad. Ang presyo niini nagsunod sa suplay, panginahanglan, panahon, mga currency ug mga balita. Ang panid nagpakita sa pinakabag-ong presyo, ang kausaban sa lainlaing mga panahon ug ang presyo sa ubang mga currency.",
+  "about_index": "Ang {a} nagsukod kung giunsa pagpasundayag ang usa ka pundok sa mga share. Ang bili naa sa index points ug molihok uban sa mga presyo sa share sa mga kompanya niini.",
+  "tail_list_title": "Mga stock, crypto, pares sa currency ug dugang komodidad",
+  "tail_list_desc": "Live nga mga presyo sa global nga mga stock, dugang cryptocurrencies, mga pares sa currency ug dugang komodidad, uban sa mga tsart ug pasundayag.",
+  "tail_title": "Presyo sa {a} karon | live nga bili ug tsart",
+  "tail_desc": "Live nga presyo sa {a} uban sa tsart ug pasundayag sa 1 ka semana, 1 ka bulan, 1 ka tuig ug labaw pa. Gi-update matag pipila ka minuto.",
+  "nav_dev": "Mga Developer",
+  "nav_compare": "Itandi",
+  "terms": "Mga termino sa paggamit",
+  "disclaimer": "Disclaimer",
+  "cookies": "Patakaran sa cookie",
+  "developers": "API alang sa mga developer",
+  "alert_title": "Pagkuha og alerto sa presyo",
+  "alert_email": "Imong email",
+  "alert_target": "Target nga presyo ({cur})",
+  "alert_above": "Mosaka ibabaw",
+  "alert_below": "Monaog ubos",
+  "alert_submit": "Paghimo og alerto",
+  "alert_ok": "Na-save ang alerto. Mag-email mi kausa kung molapas ang presyo sa imong target.",
+  "alert_err": "Dili ma-save ang alerto. Susiha ang email ug presyo ug sulayi pag-usab.",
+  "alert_privacy": "Gigamit lamang namo ang imong email aron ipadala kini nga alerto.",
+  "contact_title": "Padalhi mi og mensahe",
+  "contact_name": "Imong ngalan",
+  "contact_email": "Imong email",
+  "contact_msg": "Mensahe",
+  "contact_send": "Ipadala",
+  "contact_ok": "Salamat. Napadala ang imong mensahe.",
+  "contact_err": "Dili mapadala ang mensahe. Palihog sulayi pag-usab sa ulahi.",
+  "dev_title": "Libre nga price API",
+  "dev_desc": "Gamita ang among mga presyo sa imong kaugalingong app o website. Ang libre nga mga key naglangkob sa matag asset nga among gisubay ug gilimitahan sa 150 ka request matag bulan. Palihog isulti ang site.",
+  "dev_endpoints": "Mga Endpoint",
+  "dev_request": "Pagkuha og libre nga API key",
+  "dev_email": "Imong email",
+  "dev_purpose": "Unsa ang imong tukoron?",
+  "dev_get": "Kuhaa ang key",
+  "dev_key": "Imong API key (tipigi kini karon, ipakita kini kausa lamang)",
+  "dev_err": "Dili makahimo og key. Susiha ang email ug sulayi pag-usab.",
+  "dev_usage": "Ipadala ang key sa x-api-key header.",
+  "cmp_title": "Itandi ang duha ka asset",
+  "cmp_a": "Unang asset",
+  "cmp_b": "Ikaduhang asset",
+  "cmp_ratio": "Ratio (una gibahin sa ikaduha)",
+  "cmp_now": "Karon",
+  "cmp_desc": "Itandi ang bisan unsang duha ka asset: ang ratio tali nila sa paglabay sa panahon, pananglitan ang ratio sa bulawan ngadto sa pilak.",
+  "cmp_page_title": "Itandi ang mga presyo ug ratio sa {country}",
+  "roi_title": "Calculator sa ginansya",
+  "roi_buy": "Presyo sa pagpalit",
+  "roi_amount": "Kantidad",
+  "roi_now": "Presyo karon",
+  "roi_profit": "Ginansya o kapildihan",
+  "roi_pct": "Balik",
+  "units_title": "Unit converter",
+  "units_value": "Bili",
+  "units_from": "Gikan",
+  "units_to": "Ngadto",
+  "calc_tools_desc": "Mga calculator alang sa bili sa bulawan, zakat, ginansya ug mga yunit.",
+  "nav_costs": "Mga Gasto",
+  "costs_title": "Gasto sa panginabuhi sa {country}: mga presyo sa gasolina, kuryente ug Big Mac",
+  "costs_desc": "Pinakabag-ong mga presyo sa pump, taripa sa kuryente sa panimalay ug presyo sa Big Mac sa {country}, sa {cur}, uban sa mga tinubdan.",
+  "fuel_h": "Mga presyo sa gasolina",
+  "petrol95": "Gasolina (95 octane)",
+  "diesel": "Diesel",
+  "lpg": "LPG (autogas)",
+  "per_litre": "kada litro",
+  "elec_h": "Kuryente sa panimalay",
+  "elec_note": "Aberids nga presyo sa panimalay kada kWh apil ang tanang buhis",
+  "per_kwh": "kada kWh",
+  "bigmac_h": "Presyo sa Big Mac",
+  "bigmac_note": "Usa ka Big Mac sa {country}, usa ka sayon nga paagi sa pagtandi sa gasto sa panginabuhi",
+  "costs_asof": "Datos sukad sa {date}",
+  "costs_source": "Tinubdan: {src}",
+  "costs_note": "Kini nga mga numero hinay nga mausab, gi-refresh matag pipila ka bulan ug gipakita lamang kung adunay gimantala nga tinubdan.",
+  "u_sheet": "palid",
+  "u_m3": "metro kubiko",
+  "nav_coins": "Mga sensilyo & yunit",
+  "coins_title": "Mga sensilyong bulawan ug yunit sa {country}: bili sa sulod nga bulawan",
+  "coins_desc": "Bili sa sulod nga bulawan sa popular nga mga sensilyo ug lokal nga mga yunit sa bulawan sa {country}, sa {cur}, base sa live nga presyo sa bulawan.",
+  "coin_weight": "Gibug-aton",
+  "coin_fine": "Kaputli",
+  "coin_pure": "Putli nga bulawan",
+  "coin_value": "Bili sa bulawan",
+  "coins_note": "Sulod nga bulawan lamang, sa live spot price. Ang mga presyo sa dealer modugang og premium, bayad sa paghimo ug buhis, busa mas taas kini.",
+  "fc_title": "Banabana sa presyo sa bulawan",
+  "fc_desc": "Unsa ang gibanabana sa dagkong mga bangko alang sa presyo sa bulawan: ang matag gimantala nga target uban sa tinubdan ug petsa niini, ang gipasabot nga lihok gikan sa presyo karon, ug ang sakup sa 52 ka semana sa bulawan.",
+  "fc_table": "Mga banabana sa bangko sa presyo sa bulawan",
+  "fc_bank": "Bangko",
+  "fc_target": "Target",
+  "fc_horizon": "Panahon",
+  "fc_published": "Gimantala",
+  "fc_implied": "Gipasabot nga lihok",
+  "fc_current": "Presyo sa bulawan karon",
+  "fc_note": "Ang banabana mao ang banabana sa nagmantala ubos sa iyang gisulti nga mga pangagpas, dili usa ka saad. Ang mga bangko nag-usab niini nga mga target sulod sa tuig, ug ang mga kausaban kabahin sa hulagway.",
+  "fc_context": "Bulawan sa konteksto",
+  "fc_hi52": "Pinakataas sa 52 ka semana",
+  "fc_lo52": "Pinakaubos sa 52 ka semana",
+  "fc_ath": "Pinakataas sa tanang panahon",
+  "fc_ytd": "Karong tuiga",
+  "fc_source": "Tinubdan",
+  "fc_drivers": "Unsa ang gibasehan sa mga banabana",
+  "fc_h_end2026": "Kataposan sa 2026",
+  "fc_h_q42026": "Aberids sa Q4 2026",
+  "fc_h_end2027": "Kataposan sa 2027",
+  "fc_h_h22026": "Ikaduhang tunga sa 2026",
+  "fc_faq1_q": "Unsa ang banabana sa presyo sa bulawan alang sa 2026?",
+  "fc_faq1_a": "Walay usa lamang ka banabana. Ang mga bangko nga gisubay sa ibabaw nagmantala og mga target gikan sa {low} ngadto sa {high} US dollars kada onsa alang sa kataposan sa 2026, ang matag usa ubos sa lainlaing mga pangagpas bahin sa pagpalit sa central bank, interest rates ug sa dolyar.",
+  "fc_faq2_q": "Matuman ba ang mga banabana sa bulawan sa bangko?",
+  "fc_faq2_a": "Kasagaran dili eksakto. Sa 2025 ang gimantala nga mga target sa bangko ubos kay sa aktuwal nga pagtapos sa bulawan sa tuig. Isipa ang matag target isip senaryo sa usa ka bangko, ug bantayi kung giunsa kini pag-usab.",
+  "dv_title": "Libre nga price API alang sa bulawan, mga metal, crypto, komodidad, mga stock ug mga currency",
+  "dv_desc": "Libre ug bayad nga JSON API uban sa live ug 5 ka tuig nga kasaysayan sa mga presyo alang sa bulawan, pilak, industriyal nga mga metal, lana, mga tanom, 39 ka cryptocurrencies, mga stock, mga index ug 166 ka currency. Pangayo og libre nga key sulod sa usa ka minuto.",
+  "dv_intro": "Gamita ang among mga presyo sa imong app, spreadsheet, bot o website. JSON pinaagi sa HTTPS, 5 ka tuig nga adlaw-adlaw nga kasaysayan, 166 ka currency. Pangayo og libre nga key sa ubos; ang bayad nga mga plano mopataas sa mga limit, ug ang Pro, Business ug Local moabli sa matag kategoriya — apil ang industriyal, panguma, stock ug index nga mga presyo nga dili ibaligya sa kadaghanang API.",
+  "dv_baseurl": "Base URL",
+  "dv_spec": "OpenAPI spec",
+  "dv_plans": "Mga Plano",
+  "dv_plan": "Plano",
+  "dv_price": "Presyo",
+  "dv_reqmo": "Mga request / bulan",
+  "dv_permin": "Kada minuto",
+  "dv_assets_col": "Mga Asset",
+  "dv_maxage": "Pinakataas nga edad sa datos",
+  "dv_free_word": "Libre",
+  "dv_scope_starter": "Bililhong mga metal, crypto, enerhiya & mga currency",
+  "dv_scope_local": "Tanan nga asset + lokal nga mga presyo sumala sa nasod",
+  "dv_scope_all": "Tanan nga asset",
+  "dv_plans_note": "Ang mga presyo USD kada bulan ug mahimong mausab. Ang libre nga mga key nagkinahanglan og pag-aprobar; ang bayad nga mga key moaktibo awtomatiko human makonpirma ang bayad. Enterprise o mas taas nga mga limit:",
+  "dv_app_note": "Ang bayad nga mga plano dili ibaligya sulod sa app. Aron mag-subscribe o mag-renew, ablihi ang panid sa mga developer sa among website — ang imong plano ug API key pareho ra didto.",
+  "dv_app_btn": "Ablihi ang website",
+  "dv_contact_us": "kontaka mi",
+  "dv_getkey": "Pagkuha og key",
+  "dv_email": "Email",
+  "dv_plan_label": "Plano",
+  "dv_free_approval": "(libre, nagkinahanglan og pag-aprobar)",
+  "dv_paywith": "Bayad pinaagi sa",
+  "dv_card": "Card / PayPal (tibuok kalibotan)",
+  "dv_crypto": "Crypto (USDT, BTC, ETH...)",
+  "dv_need": "Unsa ang imong gikinahanglan?",
+  "dv_everything": "Tanan",
+  "dv_syms_label": "O piho nga mga asset (mga simbolo nga gibulag sa koma, pananglitan GOLD, SILVER, BTC)",
+  "dv_purpose": "Unsa ang imong tukoron? (opsyonal)",
+  "dv_req_free": "Pangayo og libre nga key",
+  "dv_continue": "Padayon sa pagbayad",
+  "dv_your_request": "Imong request",
+  "dv_req_id": "Request ID",
+  "dv_status_code": "Status code",
+  "dv_check": "Susiha ang status",
+  "dv_approved": "Gi-aprobahan. Imong API key:",
+  "dv_pending": "Naghulat og pag-aprobar. Tipigi ang imong request ID {id} ug status code {token} aron masusi sa ulahi.",
+  "dv_awaiting": "Naghulat sa kumpirmasyon sa bayad. Susiha pag-usab sa usa ka minuto.",
+  "dv_rejected": "Gibalibaran. {note}",
+  "dv_status": "Status: {status}",
+  "dv_notfound": "Wala makit-i. Susiha ang ID ug code.",
+  "dv_received": "Nadawat ang request.",
+  "dv_wrong": "Adunay nasayop. Palihog sulayi pag-usab.",
+  "dv_quick": "Dali nga pagsugod",
+  "dv_endpoint": "Endpoint",
+  "dv_returns": "Nagbalik",
+  "dv_ep_overview": "Pinakabag-ong presyo, kausaban sa adlaw, pasundayag (1s hangtod 5t), sakup sa 52 ka semana ug sa tanang panahon, 7 ka adlaw nga sparkline alang sa matag asset sa imong sakup",
+  "dv_ep_chart": "Adlaw-adlaw nga kasaysayan (bili, abli, taas, ubos)",
+  "dv_ep_rates": "166 ka currency rates batok sa USD, gi-update matag oras",
+  "dv_ep_symbols": "Matag simbolo ug kung ang imong key naglangkob ba niini",
+  "dv_ep_usage": "Imong plano, sakup ug paggamit karon",
+  "dv_headers_note": "Mga header sa matag tubag: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Ibabaw sa limit makadawat ka og HTTP 429. Palihog i-cache ang mga tubag ug isulti ang site.",
+  "dv_supported": "Gisuportahan nga mga asset",
+  "dv_faq_title": "Kanunay nga gipangutana",
+  "dv_cat_precious": "Bililhong mga metal (bulawan, pilak, platinum, palladium)",
+  "dv_cat_industrial": "Industriyal nga mga metal (tumbaga, nickel, zinc, lithium...)",
+  "dv_cat_energy": "Enerhiya (lana, gas, mga sugnod)",
+  "dv_cat_agri": "Agrikultura (trigo, kape, asukar...)",
+  "dv_cat_crypto": "Mga Cryptocurrency",
+  "dv_cat_stock": "Mga Stock",
+  "dv_cat_index": "Mga stock index",
+  "dv_cat_forex": "Mga pares sa currency",
+  "dv_k_precious": "bililhong mga metal",
+  "dv_k_industrial": "industriyal nga mga metal",
+  "dv_k_energy": "enerhiya",
+  "dv_k_agri": "agrikultura",
+  "dv_k_crypto": "mga cryptocurrency",
+  "dv_k_stock": "mga stock",
+  "dv_k_index": "mga index",
+  "dv_k_forex": "mga pares sa currency",
+  "dv_faq1_q": "Tinuod ba nga libre ang price API?",
+  "dv_faq1_a": "Oo. Ang Libre nga plano naglangkob sa matag asset nga among gisubay — apil ang talagsaong mga komodidad nga dili dad-on sa kadaghanang price API — uban sa 150 ka request matag bulan. Ang libre nga mga key gi-aprobahan sa kamut, kasagaran sulod sa usa ka adlaw, ug among gihangyo nga isulti nimo ang site.",
+  "dv_faq2_q": "Unsa ka-presko ang datos?",
+  "dv_faq2_a": "Ang futures, mga stock ug mga index gi-refresh mga matag 15 ka minuto, ang dagkong crypto hapit real time, ug ang ubang industriyal nga mga metal matag pipila ka oras. Walay plano nga nagtanyag og tick-by-tick nga datos. Ang matag tubag naglakip sa oras sa pag-update.",
+  "dv_faq3_q": "Unsang mga asset ang gilangkob?",
+  "dv_faq3_a": "{n} ka asset: {list}, dugang mga exchange rate alang sa 166 ka currency.",
+  "dv_faq4_q": "Giunsa pagtrabaho ang bayad nga mga plano?",
+  "dv_faq4_a": "Pagpili og plano ug ang mga kategoriya nga imong gikinahanglan, bayad pinaagi sa card (tibuok kalibotan) o crypto, ug ang imong key moaktibo awtomatiko kung makonpirma ang bayad.",
+  "dv_faq5_q": "Makakuha ba ko og mga presyo sa lokal nga tindahan imbes sa mga presyo sa kalibotan lamang?",
+  "dv_faq5_a": "Oo — ang Local nga plano modugang og retail nga datos kada nasod pinaagi sa /v1/local: mga buhis sa bulawan ug pilak, import duties, bayad sa paghimo ug mga premium sa bar, ang matag usa uban sa opisyal nga tinubdan ug petsa sa pagmatuod, alang sa mga nasod nga imong gipili. Kadaghanan niini nga mga nasod dili ibaligya sa bisan unsang ubang API.",
+  "dv_faq6_q": "Makakuha ba ko og datos sa kasaysayan?",
+  "dv_faq6_a": "Oo, adlaw-adlaw nga kasaysayan hangtod sa mga 5 ka tuig alang sa kadaghanang asset pinaagi sa /v1/chart.",
+  "nw_title": "Balita sa merkado & adlaw-adlaw nga summary",
+  "nw_desc": "Adlaw-adlaw nga summary sa merkado nga gikwenta gikan sa live nga mga presyo, mga banabana sa bangko sa bulawan, ug mga ulohan gikan sa World Gold Council, LBMA ug sa Silver Institute.",
+  "nw_brief_h": "Summary sa merkado karon",
+  "share_btn": "I-share",
+  "brief_movers": "Pinakadakong ningsaka",
+  "card_visit": "Bisitaha ang Radar Price",
+  "card_browse": "Tan-awa ang tanang live nga presyo",
+  "nw_brief_sub": "Gikwenta gikan sa among kaugalingong datos sa presyo — walay mga opinyon, mga numero lamang.",
+  "nw_targets_h": "Mga banabana sa bangko sa bulawan",
+  "nw_targets_sub": "Unsa ang gipaabot sa dagkong mga bangko alang sa bulawan — gisubay uban sa mga tinubdan ug petsa.",
+  "nw_targets_link": "Tibuok panid sa banabana",
+  "nw_news_h": "Gikan sa industriya",
+  "nw_news_sub": "Mga ulohan gikan sa World Gold Council, sa LBMA ug sa Silver Institute, ang matag usa nalambigit sa tinubdan niini.",
+  "nw_source": "Tinubdan",
+  "nw_empty": "Ang mga ulohan dili available karon — palihog susiha pag-usab sa makadiyot.",
+  "nw_updated": "Gi-update {t}",
+  "ct_line": "Linya",
+  "ct_candles": "Mga kandila",
+  "chart_expand": "Padak-a ang tsart",
+  "chart_close": "Gawas sa full screen",
+  "hist_title": "Kasaysayan sa presyo",
+  "hist_date": "Petsa",
+  "hist_close": "Pagsira",
+  "hist_change": "Kausaban",
+  "cat_more": "Ipakita ang dugang",
+  "cat_less": "Ipakita ang gamay",
+  "app_dl_cta": "I-download ang app — i-tap dinhi",
+  "app_dl_pc": "Alang niini nga computer",
+  "app_dl_phone": "Mobile nga bersyon",
+  "app_dl_pc_steps": "Aron i-install niini nga computer: ablihi ang menu sa imong browser ug pilia ang “I-install ang app” — o i-klik ang install icon sa tuo nga tumoy sa address bar.",
+  "app_dl_qr": "Itudlo ang camera sa imong telepono sa code aron makuha ang app"
+ },
+ "assets": {
+  "gold": "Bulawan",
+  "silver": "Pilak",
+  "platinum": "Platinum",
+  "palladium": "Palladium",
+  "copper": "Tumbaga",
+  "aluminum": "Aluminum",
+  "nickel": "Nickel",
+  "zinc": "Zinc",
+  "lead": "Tingga",
+  "tin": "Lata",
+  "cobalt": "Cobalt",
+  "lithium": "Lithium",
+  "uranium": "Uranium",
+  "iron-ore": "Iron ore",
+  "steel": "Asero",
+  "wti-oil": "WTI crude oil",
+  "brent-oil": "Brent crude oil",
+  "natural-gas": "Natural gas",
+  "gasoline": "Gasolina",
+  "heating-oil": "Heating oil",
+  "wheat": "Trigo",
+  "corn": "Mais",
+  "soybeans": "Soybeans",
+  "rice": "Bugas",
+  "sugar": "Asukar",
+  "coffee": "Kape",
+  "cocoa": "Cacao",
+  "cotton": "Gapas",
+  "bitcoin": "Bitcoin",
+  "ethereum": "Ethereum",
+  "bnb": "BNB",
+  "xrp": "XRP",
+  "solana": "Solana",
+  "cardano": "Cardano",
+  "dogecoin": "Dogecoin",
+  "tron": "TRON",
+  "polkadot": "Polkadot",
+  "chainlink": "Chainlink",
+  "litecoin": "Litecoin",
+  "avalanche": "Avalanche",
+  "sp500": "S&P 500",
+  "nasdaq": "Nasdaq Composite",
+  "dow-jones": "Dow Jones",
+  "ftse-100": "FTSE 100",
+  "dax": "DAX",
+  "cac-40": "CAC 40",
+  "nikkei-225": "Nikkei 225",
+  "hang-seng": "Hang Seng",
+  "shanghai": "Shanghai Composite",
+  "nifty-50": "Nifty 50",
+  "sensex": "Sensex",
+  "egx30": "EGX 30",
+  "tasi": "Tadawul All Share (TASI)",
+  "bist-100": "BIST 100",
+  "bovespa": "Bovespa",
+  "asx-200": "ASX 200",
+  "tsx": "S&P/TSX Composite",
+  "kospi": "KOSPI",
+  "euro-stoxx-50": "Euro Stoxx 50",
+  "soybean-oil": "Soybean oil",
+  "soybean-meal": "Soybean meal",
+  "oats": "Oats",
+  "orange-juice": "Orange juice",
+  "live-cattle": "Buhi nga baka",
+  "feeder-cattle": "Feeder cattle",
+  "lean-hogs": "Lean hogs",
+  "milk": "Gatas (Class III)",
+  "lumber": "Tabla",
+  "coal": "Uling (Newcastle)",
+  "tea": "Tsa",
+  "palm-oil": "Palm oil",
+  "coconut-oil": "Lana sa lubi",
+  "sunflower-oil": "Sunflower oil",
+  "rapeseed-oil": "Rapeseed oil",
+  "rubber": "Natural nga goma",
+  "urea": "Urea fertilizer",
+  "dap": "DAP fertilizer",
+  "potash": "Potash (potassium chloride)",
+  "phosphate-rock": "Phosphate rock",
+  "beef": "Karne sa baka",
+  "chicken": "Manok",
+  "banana": "Saging",
+  "orange": "Kahel",
+  "fish-meal": "Fish meal",
+  "plywood": "Plywood",
+  "sawnwood": "Sawnwood (Malaysia)"
+ },
+ "kw": {
+  "price": "presyo",
+  "today": "karon",
+  "live": "live",
+  "rate": "rate",
+  "per_gram": "kada gramo",
+  "ounce": "onsa",
+  "bar": "bar",
+  "used": "gigamit",
+  "karat": "karat",
+  "chart": "tsart",
+  "convert": "converter",
+  "calculator": "calculator",
+  "zakat": "zakat",
+  "forecast": "banabana",
+  "futures": "futures",
+  "history": "kasaysayan",
+  "jewelry": "alahas",
+  "news": "balita",
+  "scrap": "scrap",
+  "world": "kalibotan"
+ },
+ "legal": {
+  "about": [
+   "{site} nagpakita og live nga mga presyo alang sa bulawan, pilak, ubang mga metal, enerhiya, mga tanom, mga stock, mga index, mga cryptocurrency ug mga currency sa imong kaugalingong currency, alang sa daghang nasod ug pinulongan.",
+   "Ang mga presyo gikan sa mga feed sa datos sa merkado nga publiko ug gi-update matag pipila ka minuto. Ang ubang mga presyo gi-update gikan sa mga panid nga publiko o sa kamut ug gipakita ang ilang tinubdan.",
+   "Ang lokal nga retail nga mga banabana modugang og kasagarang buhis, bayad sa paghimo ug mga premium sa dealer sa global nga presyo, uban sa mga tinubdan ug petsa nga gipakita. Kini mga banabana, dili mga tanyag.",
+   "Nagtanyag usab kami og mga calculator alang sa bili sa bulawan, zakat, ginansya ug mga yunit, usa ka currency converter ug mga alerto sa presyo."
+  ],
+  "privacy": [
+   "Ang Radar Price gihatag sa Radar Price. Ang site walay mga account o login. Kung mogamit ka sa contact form, magbutang og alerto sa presyo o mangayo og API key, among gitipigan ang mga detalye nga imong gihatag (sama sa imong email address) aron lamang padaganon ang maong feature. Ang imong mga pagpili sa pinulongan, nasod ug tema gitipigan sa imong browser.",
+   "Ang mga ad, kung gi-enable, gihatag sa Google AdSense, nga mahimong mogamit og cookies aron ipakita ang may kalabotan nga mga ad. Mahimo nimo kini dumalahon sa imong Google ad settings.",
+   "Among giihap ang mga pagbisita gamit ang among kaugalingong first-party counter. Alang sa matag pagtan-aw sa panid among gitipigan lamang ang agianan sa panid, ang ngalan sa nag-refer nga site, ang nasod, ang matang sa device ug ang pinulongan. Kini nga counter dili gyud magtipig og IP addresses, cookies o bisan unsa nga moila kanimo, ug kini nga mga estadistika gigamit lamang sa kinatibuk-an aron mapaayo ang site.",
+   "Gigamit namo ang Google Analytics aron masabtan, sa kinatibuk-an, kung giunsa paggamit sa mga bisita ang site. Ang Google Analytics nagkolekta og datos sa paggamit sama sa mga panid nga gibisita, gibanabanang lokasyon, ug matang sa device ug browser, ug nagbutang og cookies alang niini nga katuyoan, ubos sa kaugalingong privacy policy sa Google. Sa European Economic Area, United Kingdom ug Switzerland, ang analytics ug advertising storage gi-disable pinaagi sa default. Dili namo gyud gamiton kini nga datos aron maila ang tagsa-tagsa ka bisita, ug mahimo ka mo-opt out bisan kanus-a gamit ang Google Analytics opt-out browser add-on.",
+   "Ang mga mensahe sa kontak nagrekord usab sa network address diin kini gipadala, aron makatubag kami ug mapugngan ang pag-abuso. Mahimo nimo kami hangyoon nga papason ang imong datos bisan kanus-a — tan-awa ang panid sa pagpapas sa datos."
+  ],
+  "contact": [
+   "Mga pangutana, mga pagtul-id o mga hangyo sa pakigtambayayong: sulati kami sa support@radarprice.org o gamita ang porma sa ubos.",
+   "Kung makakita ka og sayop nga presyo, sultihi kami sa asset, sa nasod ug asa nimo nakita ang sakto nga bili."
+  ],
+  "terms": [
+   "Pinaagi sa paggamit sa {site} miuyon ka niini nga mga termino. Ang site gihatag alang sa kinatibuk-ang impormasyon.",
+   "Ang mga presyo, mga tsart ug mga banabana indikasyon lamang, mahimong nalangan o sayop, ug dili angay gamiton isip bugtong basehan sa usa ka patigayon o pagpalit.",
+   "Dili ka mahimong mokopya sa datos sa kinabag-an o ibaligya kini pag-usab. Alang sa awtomatikong access gamita ang among libre nga API ug isulti ang site.",
+   "Mahimo namo usbon o hunongon ang bisan unsang bahin sa serbisyo bisan kanus-a ug dili kami responsable sa mga kapildihan gikan sa paggamit niini.",
+   "Ang serbisyo gihatag sa Radar Price.",
+   "Kung mopalit ka og bayad nga API plan ug mokansela, among iuli ang wala magamit nga bahin sa kasamtangang panahon sumala sa proporsyon sa mga adlaw nga wala magamit; ang adlaw sa imong pagkansela isipon nga nagamit nga adlaw. Dili kini magamit kung ang plano gikansela tungod sa paglapas niini nga mga termino."
+  ],
+  "disclaimer": [
+   "Ang {site} dili usa ka broker, bangko o financial adviser ug dili mohatag og tambag sa pagpamuhunan.",
+   "Ang lokal nga retail nga mga banabana, mga premium sa bar ug mga numero sa pagpalit pagbalik mga banabana nga gitukod gikan sa mga tinubdan nga publiko. Nagkalainlain ang mga tindahan, kanunay kumpirmaha ang presyo sa namaligya.",
+   "Ang nangaging pasundayag dili motagna sa umaabot nga mga resulta. Ang pagpamuhunan sa mga metal, mga share ug mga cryptocurrency nagdala og risgo, apil ang pagkawala sa kuwarta nga gipuhunan."
+  ],
+  "cookies": [
+   "Gigamit lamang namo ang browser storage nga gikinahanglan aron mahinumdoman ang imong pinulongan, nasod ug tema.",
+   "Ang mga ad, kung gi-enable, gihatag sa Google AdSense, nga mahimong magbutang og cookies aron ipakita ang may kalabotan nga mga ad. Mahimo nimo kini dumalahon sa imong Google ad settings.",
+   "Ang mga bisita sa mga rehiyon nga nagkinahanglan og pagtugot pagapangayoon una sa dili pa gamiton ang advertising cookies.",
+   "Analytics cookies: ang Google Analytics nagbutang og cookies (sama sa _ga) aron maihap ang mga pagbisita ug masukod kung giunsa paggamit ang site sa kinatibuk-an. Sa European Economic Area, United Kingdom ug Switzerland, kini nga mga cookie magpabilin nga disabled pinaagi sa default."
+  ],
+  "developers": [
+   "Ang among price API libre alang sa gagmay nga mga proyekto. Paghimo og key sa ubos ug ipadala kini sa x-api-key header.",
+   "Mga endpoint: /v1/overview alang sa tanang mga presyo ug pasundayag, /v1/chart/SYMBOL?days=365 alang sa kasaysayan, /v1/rates alang sa mga rate sa currency.",
+   "Ang libre nga mga key motugot og 150 ka request matag bulan. Ang mga tubag gi-cache sa makadiyot, palihog ayaw pagtawag og mas paspas kay niana.",
+   "Palihog isulti ang site kung ipakita nimo ang among mga presyo."
+  ]
+ },
+ "content": {
+  "gold": {
+   "about": "Ang bulawan mao ang labing kaylap nga gigunitan nga bililhong metal ug usa ka tradisyonal nga tipiganan sa bili. Ang presyo niini gikutlo kada troy ounce sa tibuok kalibotan ug kada gramo o tola sa daghang lokal nga merkado, uban sa mga alahas nga gibaligya sumala sa karat gikan sa 10K hangtod 24K.",
+   "drivers": [
+    "Mga interest rate ug ang US dollar",
+    "Inflation ug kawalay kasiguroan sa ekonomiya o politika",
+    "Pagpalit sa central bank ug panginahanglan sa pagpamuhunan"
+   ],
+   "uses": [
+    "Mga alahas ug mga regalo",
+    "Mga bar ug sensilyo sa pagpamuhunan",
+    "Electronics ug dentistry"
+   ]
+  },
+  "silver": {
+   "about": "Ang pilak usa ka bililhong metal ug usa usab ka industriyal nga metal. Gipresyohan kini kada troy ounce ug gibaligya isip mga bar, sensilyo ug alahas sa mga kaputli sama sa 999, 925 ug 800.",
+   "drivers": [
+    "Industriyal nga panginahanglan gikan sa solar panels ug electronics",
+    "Ang presyo sa bulawan ug ang US dollar",
+    "Panginahanglan sa pagpamuhunan alang sa mga bar ug sensilyo"
+   ],
+   "uses": [
+    "Mga alahas ug silverware",
+    "Solar panels ug electronics",
+    "Mga bar ug sensilyo sa pagpamuhunan"
+   ]
+  },
+  "platinum": {
+   "about": "Ang platinum usa ka talagsaon, dasok nga bililhong metal nga sa daghang panahon mas bililhon sumala sa gibug-aton kay sa bulawan. Gipresyohan kini kada troy ounce.",
+   "drivers": [
+    "Panginahanglan gikan sa car catalytic converters",
+    "Suplay sa minahan, kasagaran gikan sa South Africa ug Russia",
+    "Panginahanglan sa pagpamuhunan ug ang presyo sa bulawan"
+   ],
+   "uses": [
+    "Mga catalytic converter",
+    "Mga alahas",
+    "Industriya sa kemikal ug teknolohiya sa hydrogen"
+   ]
+  },
+  "palladium": {
+   "about": "Ang palladium usa ka talagsaon nga bililhong metal nga kasagaran gigamit sa petrol car catalytic converters. Gipresyohan kini kada troy ounce.",
+   "drivers": [
+    "Produksyon sa sakyanan ug mga lagda sa emisyon",
+    "Suplay sa minahan gikan sa Russia ug South Africa",
+    "Pagpuli sa platinum"
+   ],
+   "uses": [
+    "Mga catalytic converter",
+    "Electronics",
+    "Dentistry ug mga alahas"
+   ]
+  },
+  "copper": {
+   "about": "Ang tumbaga mao ang sukaranan nga industriyal nga metal. Ang presyo niini gikutlo kada metrikong tonelada ug gibantayan isip timaan sa kahimsog sa ekonomiya sa kalibotan.",
+   "drivers": [
+    "Panginahanglan sa konstruksyon ug manufacturing, ilabi na sa China",
+    "Suplay sa minahan ug mga imbentaryo",
+    "Ang US dollar ug palisiya sa patigayon"
+   ],
+   "uses": [
+    "Electrical wiring ug mga power grid",
+    "Konstruksyon ug plumbing",
+    "Mga electric vehicle ug renewable energy"
+   ]
+  },
+  "aluminum": {
+   "about": "Ang aluminum usa ka gaan, kaylap nga gigamit nga metal nga gihimo gikan sa bauxite uban sa daghang kuryente. Ang presyo niini gikutlo kada metrikong tonelada.",
+   "drivers": [
+    "Gasto sa enerhiya alang sa pagtunaw",
+    "Panginahanglan gikan sa mga sakyanan, packaging ug konstruksyon",
+    "Produksyon sa China ug mga taripa sa patigayon"
+   ],
+   "uses": [
+    "Packaging ug mga lata",
+    "Mga sakyanan ug eroplano",
+    "Konstruksyon"
+   ]
+  },
+  "nickel": {
+   "about": "Ang nickel usa ka metal nga gigamit sa paghimo og stainless steel ug mga baterya. Ang presyo niini gikutlo kada metrikong tonelada sa London Metal Exchange.",
+   "drivers": [
+    "Panginahanglan sa stainless steel",
+    "Panginahanglan sa baterya sa electric vehicle",
+    "Suplay gikan sa Indonesia ug Pilipinas"
+   ],
+   "uses": [
+    "Stainless steel",
+    "Mga baterya",
+    "Mga alloy"
+   ]
+  },
+  "zinc": {
+   "about": "Ang zinc kasagaran gigamit sa pag-galvanize sa asero batok sa taya. Ang presyo niini gikutlo kada metrikong tonelada.",
+   "drivers": [
+    "Panginahanglan sa asero ug konstruksyon",
+    "Suplay sa minahan ug output sa smelter",
+    "Mga presyo sa enerhiya sa Europe ug China"
+   ],
+   "uses": [
+    "Pag-galvanize sa asero",
+    "Brass ug mga alloy",
+    "Mga baterya"
+   ]
+  },
+  "lead": {
+   "about": "Ang tingga usa ka dasok nga metal nga kasagaran gigamit sa mga baterya sa sakyanan. Ang presyo niini gikutlo kada metrikong tonelada.",
+   "drivers": [
+    "Panginahanglan sa sakyanan ug baterya",
+    "Suplay gikan sa pag-recycle",
+    "Output sa minahan ug mga lagda sa kinaiyahan"
+   ],
+   "uses": [
+    "Mga baterya sa sakyanan",
+    "Radiation shielding",
+    "Mga kable ug alloy"
+   ]
+  },
+  "tin": {
+   "about": "Ang lata usa ka talagsaon nga metal nga kasagaran gigamit isip solder sa electronics. Ang presyo niini gikutlo kada metrikong tonelada.",
+   "drivers": [
+    "Panginahanglan sa electronics ug chip",
+    "Suplay sa minahan gikan sa Indonesia, Myanmar ug Peru",
+    "Mga imbentaryo ug mga lagda sa patigayon"
+   ],
+   "uses": [
+    "Solder alang sa electronics",
+    "Mga lata sa pagkaon",
+    "Mga kemikal"
+   ]
+  },
+  "cobalt": {
+   "about": "Ang cobalt usa ka metal sa baterya nga kasagaran gimina sa Democratic Republic of the Congo. Ang presyo niini gikutlo kada metrikong tonelada.",
+   "drivers": [
+    "Panginahanglan sa electric vehicle ug baterya",
+    "Suplay sa minahan sa Congo ug mga lagda sa export",
+    "Mga kausaban sa chemistry sa baterya"
+   ],
+   "uses": [
+    "Mga baterya",
+    "Mga superalloy",
+    "Mga magnet"
+   ]
+  },
+  "lithium": {
+   "about": "Ang lithium carbonate mao ang nag-unang hilaw nga materyal alang sa rechargeable nga mga baterya. Ang presyo nga gipakita alang sa battery-grade carbonate sa China, gikabig ngadto sa US dollars kada metrikong tonelada.",
+   "drivers": [
+    "Pagbaligya sa electric vehicle",
+    "Bag-ong suplay sa minahan ug refinery",
+    "Palisiya sa gobyerno bahin sa mga baterya"
+   ],
+   "uses": [
+    "Mga baterya sa electric vehicle",
+    "Mga telepono ug laptop",
+    "Pagtipig sa enerhiya"
+   ]
+  },
+  "uranium": {
+   "about": "Ang uranium mao ang sugnod sa mga nuclear power plant. Ang presyo niini gikutlo sa US dollars kada libra sa U3O8.",
+   "drivers": [
+    "Mga pagpaandar pag-usab sa nuclear plant ug bag-ong mga reactor",
+    "Output sa minahan, kasagaran gikan sa Kazakhstan ug Canada",
+    "Pagtipig sa gobyerno ug mga silot"
+   ],
+   "uses": [
+    "Nuclear power",
+    "Medical isotopes"
+   ]
+  },
+  "iron-ore": {
+   "about": "Ang iron ore mao ang nag-unang hilaw nga materyal alang sa asero. Ang presyo nga gipakita alang sa 62% nga iron content nga gihatod sa China, kada metrikong tonelada.",
+   "drivers": [
+    "Produksyon sa asero sa China",
+    "Suplay gikan sa Australia ug Brazil",
+    "Paggasto sa propyedad ug imprastruktura"
+   ],
+   "uses": [
+    "Paghimo og asero"
+   ]
+  },
+  "steel": {
+   "about": "Ang asero usa ka alloy sa puthaw nga gigamit sa hapit tanang industriya. Ang presyo nga gipakita alang sa steel rebar sa China, gikabig ngadto sa US dollars kada metrikong tonelada.",
+   "drivers": [
+    "Panginahanglan sa konstruksyon",
+    "Mga gasto sa iron ore ug coking coal",
+    "Mga limit sa output sa gobyerno"
+   ],
+   "uses": [
+    "Mga bilding ug mga tulay",
+    "Mga sakyanan ug makina"
+   ]
+  },
+  "steel-hrc": {
+   "about": "Ang hot-rolled steel coil usa ka patag nga produkto sa asero nga gigamit sa manufacturing. Ang presyo nga gipakita alang sa US Midwest delivery kada metrikong tonelada.",
+   "drivers": [
+    "Panginahanglan sa US gikan sa mga sakyanan ug konstruksyon",
+    "Mga taripa sa import ug kompetisyon",
+    "Mga gasto sa hilaw nga materyal ug enerhiya"
+   ],
+   "uses": [
+    "Mga sakyanan ug appliances",
+    "Mga tubo ug konstruksyon"
+   ]
+  },
+  "lumber": {
+   "about": "Ang lumber futures nagsubay sa presyo sa softwood nga gigamit sa pagtukod og mga balay, gikutlo kada 1,000 board feet.",
+   "drivers": [
+    "Mga pagsugod sa pabalay ug mga mortgage rate",
+    "Output sa sawmill ug mga sunog sa lasang",
+    "Mga duty sa patigayon tali sa US ug Canada"
+   ],
+   "uses": [
+    "Pag-frame sa balay",
+    "Mga muwebles ug packaging"
+   ]
+  },
+  "wti-oil": {
+   "about": "Ang WTI mao ang sukaranan sa US alang sa crude oil, gikutlo kada bariles ug gihatod sa Cushing, Oklahoma.",
+   "drivers": [
+    "Mga desisyon sa produksyon sa OPEC ug US",
+    "Pagtubo sa ekonomiya sa kalibotan",
+    "Mga imbentaryo, geopolitics ug ang US dollar"
+   ],
+   "uses": [
+    "Gasolina, diesel ug jet fuel",
+    "Mga plastik ug kemikal"
+   ]
+  },
+  "brent-oil": {
+   "about": "Ang Brent mao ang internasyonal nga sukaranan alang sa crude oil, gikutlo kada bariles.",
+   "drivers": [
+    "Mga desisyon sa produksyon sa OPEC ug mga kaalyado",
+    "Pagtubo sa ekonomiya sa kalibotan",
+    "Mga imbentaryo ug geopolitics"
+   ],
+   "uses": [
+    "Gasolina, diesel ug jet fuel",
+    "Mga plastik ug kemikal"
+   ]
+  },
+  "natural-gas": {
+   "about": "Ang natural gas gikutlo dinhi isip ang US Henry Hub nga presyo kada MMBtu. Gigamit kini alang sa pagpainit, pagmugna og kuryente ug industriya.",
+   "drivers": [
+    "Panahon ug panginahanglan sa pagpainit",
+    "Mga lebel sa pagtipig ug produksyon",
+    "Mga export sa liquefied natural gas"
+   ],
+   "uses": [
+    "Pagmugna og kuryente",
+    "Pagpainit ug pagluto sa balay",
+    "Abono ug mga kemikal"
+   ]
+  },
+  "gasoline": {
+   "about": "Ang gasoline futures nagsubay sa wholesale nga mga presyo sa gasolina sa US dollars kada galon.",
+   "drivers": [
+    "Presyo sa crude oil",
+    "Output sa refinery ug panahon sa pagdrayb",
+    "Mga imbentaryo ug mga regulasyon"
+   ],
+   "uses": [
+    "Sugnod sa sakyanan"
+   ]
+  },
+  "heating-oil": {
+   "about": "Ang heating oil futures nagsubay sa wholesale nga diesel ug heating fuel sa US dollars kada galon.",
+   "drivers": [
+    "Presyo sa crude oil",
+    "Panahon sa tingtugnaw",
+    "Panginahanglan sa diesel gikan sa mga trak ug industriya"
+   ],
+   "uses": [
+    "Pagpainit sa balay",
+    "Diesel fuel"
+   ]
+  },
+  "wheat": {
+   "about": "Ang trigo usa sa mga nag-unang lugas sa pagkaon sa kalibotan. Ang presyo gikutlo kada bushel sa Chicago exchange.",
+   "drivers": [
+    "Panahon sa mga nag-unang rehiyon sa pagtanom",
+    "Mga export gikan sa Russia, Ukraine, US ug EU",
+    "Mga stock, mga presyo sa enerhiya ug ang US dollar"
+   ],
+   "uses": [
+    "Pan, pasta ug harina",
+    "Bahog sa hayop"
+   ]
+  },
+  "corn": {
+   "about": "Ang mais usa ka dakong lugas sa pagkaon ug bahog ug usa ka tinubdan sa ethanol. Ang presyo gikutlo kada bushel sa Chicago exchange.",
+   "drivers": [
+    "Mga ani sa US ug Brazil",
+    "Panginahanglan sa ethanol ug bahog sa hayop",
+    "Panahon ug mga export"
+   ],
+   "uses": [
+    "Bahog sa hayop",
+    "Ethanol fuel",
+    "Pagkaon ug mga syrup"
+   ]
+  },
+  "soybeans": {
+   "about": "Ang soybeans giproseso ngadto sa lana ug meal. Ang presyo gikutlo kada bushel sa Chicago exchange.",
+   "drivers": [
+    "Mga tanom sa US, Brazil ug Argentina",
+    "Panginahanglan sa import sa China",
+    "Palisiya sa biofuel"
+   ],
+   "uses": [
+    "Lana sa pagluto",
+    "Bahog sa hayop",
+    "Biodiesel"
+   ]
+  },
+  "rice": {
+   "about": "Ang rough rice usa ka pangunang pagkaon alang sa binilyon ka tawo. Ang presyo gikutlo kada hundredweight sa Chicago exchange.",
+   "drivers": [
+    "Mga kahimtang sa monsoon ug ani sa Asia",
+    "Mga lagda sa export sa India, Thailand ug Vietnam",
+    "Mga stock ug mga presyo sa pagkaon"
+   ],
+   "uses": [
+    "Pagkaon"
+   ]
+  },
+  "sugar": {
+   "about": "Ang raw sugar futures nagsubay sa presyo sa asukar sa kalibotan, gikutlo sa US dollars kada libra.",
+   "drivers": [
+    "Mga ani sa tubo sa Brazil ug India",
+    "Panginahanglan sa ethanol sa Brazil",
+    "Panahon ug mga currency"
+   ],
+   "uses": [
+    "Pagkaon ug mga ilimnon",
+    "Ethanol"
+   ]
+  },
+  "coffee": {
+   "about": "Ang Arabica coffee futures nagsubay sa presyo sa mga liso sa kape sa kalibotan, gikutlo sa US dollars kada libra.",
+   "drivers": [
+    "Panahon sa Brazil ug Colombia",
+    "Mga stock ug mga export",
+    "Mga currency ug panginahanglan"
+   ],
+   "uses": [
+    "Mga ilimnong kape"
+   ]
+  },
+  "cocoa": {
+   "about": "Ang cocoa futures nagsubay sa presyo sa mga liso sa cacao, gikutlo sa US dollars kada metrikong tonelada.",
+   "drivers": [
+    "Mga ani sa Ivory Coast ug Ghana",
+    "Sakit ug panahon",
+    "Panginahanglan sa tsokolate"
+   ],
+   "uses": [
+    "Tsokolate ug mga tam-is",
+    "Mga kosmetiko"
+   ]
+  },
+  "cotton": {
+   "about": "Ang cotton futures nagsubay sa presyo sa hilaw nga gapas sa kalibotan, gikutlo sa US dollars kada libra.",
+   "drivers": [
+    "Panahon sa US, India ug China",
+    "Panginahanglan sa tela",
+    "Mga presyo sa lana ug mga currency"
+   ],
+   "uses": [
+    "Sinina ug mga tela"
+   ]
+  },
+  "bitcoin": {
+   "about": "Ang Bitcoin mao ang una ug pinakadakong cryptocurrency. Gipamaligya kini sa tibuok adlaw sa mga exchange ug ang suplay niini gilimitahan sa 21 milyon ka sensilyo.",
+   "drivers": [
+    "Panginahanglan sa investor ug mga dagan sa ETF",
+    "Mga interest rate ug gana sa risgo",
+    "Regulasyon ug mga balita"
+   ]
+  },
+  "ethereum": {
+   "about": "Ang Ethereum usa ka blockchain alang sa smart contracts ug mga aplikasyon, ug ang sensilyo niini, ang ether, mao ang ikaduhang pinakadakong cryptocurrency.",
+   "drivers": [
+    "Paggamit sa mga aplikasyon sa Ethereum",
+    "Mga pag-upgrade sa network ug mga bayad",
+    "Sentimento sa merkado"
+   ]
+  },
+  "bnb": {
+   "about": "Ang BNB mao ang sensilyo sa BNB Chain ug sa ekosistema sa Binance exchange.",
+   "drivers": [
+    "Kalihokan sa exchange ug mga bayad",
+    "Mga pagsunog sa token",
+    "Regulasyon"
+   ]
+  },
+  "xrp": {
+   "about": "Ang XRP usa ka cryptocurrency nga gigamit alang sa paspas nga internasyonal nga mga bayad sa XRP Ledger.",
+   "drivers": [
+    "Mga balita sa korte ug regulasyon",
+    "Mga pakigtambayayong sa bangko ug bayad",
+    "Sentimento sa merkado"
+   ]
+  },
+  "solana": {
+   "about": "Ang Solana usa ka paspas nga blockchain alang sa mga aplikasyon ug bayad, ug ang SOL mao ang sensilyo niini.",
+   "drivers": [
+    "Kalihokan sa aplikasyon ug token",
+    "Kasaligan sa network",
+    "Sentimento sa merkado"
+   ]
+  },
+  "cardano": {
+   "about": "Ang Cardano usa ka proof-of-stake nga blockchain, ug ang ADA mao ang sensilyo niini.",
+   "drivers": [
+    "Kauswagan sa pag-develop",
+    "Staking",
+    "Sentimento sa merkado"
+   ]
+  },
+  "dogecoin": {
+   "about": "Ang Dogecoin nagsugod isip usa ka kataw-anan nga sensilyo ug nahimong usa sa labing gipamaligya nga mga cryptocurrency.",
+   "drivers": [
+    "Atensyon sa social media",
+    "Sentimento sa merkado",
+    "Pagsagop sa bayad"
+   ]
+  },
+  "tron": {
+   "about": "Ang TRON usa ka blockchain nga kaylap nga gigamit alang sa mga pagbalhin sa stablecoin, ug ang TRX mao ang sensilyo niini.",
+   "drivers": [
+    "Kalihokan sa pagbalhin sa stablecoin",
+    "Mga bayad sa network",
+    "Sentimento sa merkado"
+   ]
+  },
+  "polkadot": {
+   "about": "Ang Polkadot nagkonektar sa daghang mga blockchain, ug ang DOT mao ang sensilyo niini.",
+   "drivers": [
+    "Pag-develop sa network",
+    "Staking",
+    "Sentimento sa merkado"
+   ]
+  },
+  "chainlink": {
+   "about": "Ang Chainlink nagsuplay og datos sa tinuod nga kalibotan ngadto sa mga blockchain, ug ang LINK mao ang sensilyo niini.",
+   "drivers": [
+    "Paggamit sa ubang mga aplikasyon",
+    "Mga pakigtambayayong",
+    "Sentimento sa merkado"
+   ]
+  },
+  "litecoin": {
+   "about": "Ang Litecoin usa sa labing karaan nga mga cryptocurrency, gihimo alang sa mas paspas nga mga bayad kay sa Bitcoin.",
+   "drivers": [
+    "Presyo sa Bitcoin",
+    "Pagsagop sa bayad",
+    "Sentimento sa merkado"
+   ]
+  },
+  "avalanche": {
+   "about": "Ang Avalanche usa ka paspas nga platform sa blockchain, ug ang AVAX mao ang sensilyo niini.",
+   "drivers": [
+    "Kalihokan sa aplikasyon",
+    "Mga pag-upgrade sa network",
+    "Sentimento sa merkado"
+   ]
+  },
+  "sp500": {
+   "about": "Ang S&P 500 nagsubay sa 500 sa pinakadakong mga kompanya sa US ug mao ang nag-unang sukdanan sa stock market sa US.",
+   "drivers": [
+    "Mga kita sa kompanya",
+    "Mga interest rate ug inflation",
+    "Mga balita sa ekonomiya ug politika"
+   ]
+  },
+  "nasdaq": {
+   "about": "Ang Nasdaq Composite nagsubay sa linibo ka mga share nga nalista sa Nasdaq, uban sa kusog nga gibug-aton sa mga kompanya sa teknolohiya.",
+   "drivers": [
+    "Mga kita sa kompanya",
+    "Mga interest rate ug inflation",
+    "Mga balita sa ekonomiya ug politika"
+   ]
+  },
+  "dow-jones": {
+   "about": "Ang Dow Jones Industrial Average nagsubay sa 30 ka dagkong mga kompanya sa US.",
+   "drivers": [
+    "Mga kita sa kompanya",
+    "Mga interest rate ug inflation",
+    "Mga balita sa ekonomiya ug politika"
+   ]
+  },
+  "ftse-100": {
+   "about": "Ang FTSE 100 nagsubay sa 100 ka pinakadakong mga kompanya nga nalista sa London.",
+   "drivers": [
+    "Mga kita sa kompanya",
+    "Mga interest rate ug inflation",
+    "Mga balita sa ekonomiya ug politika"
+   ]
+  },
+  "dax": {
+   "about": "Ang DAX nagsubay sa 40 ka dagkong mga kompanya sa Alemanya nga nalista sa Frankfurt.",
+   "drivers": [
+    "Mga kita sa kompanya",
+    "Mga interest rate ug inflation",
+    "Mga balita sa ekonomiya ug politika"
+   ]
+  },
+  "cac-40": {
+   "about": "Ang CAC 40 nagsubay sa 40 ka dagkong mga kompanya nga nalista sa Paris.",
+   "drivers": [
+    "Mga kita sa kompanya",
+    "Mga interest rate ug inflation",
+    "Mga balita sa ekonomiya ug politika"
+   ]
+  },
+  "nikkei-225": {
+   "about": "Ang Nikkei 225 nagsubay sa 225 ka dagkong mga kompanya nga nalista sa Tokyo.",
+   "drivers": [
+    "Mga kita sa kompanya",
+    "Mga interest rate ug inflation",
+    "Mga balita sa ekonomiya ug politika"
+   ]
+  },
+  "hang-seng": {
+   "about": "Ang Hang Seng Index nagsubay sa pinakadakong mga kompanya nga nalista sa Hong Kong.",
+   "drivers": [
+    "Mga kita sa kompanya",
+    "Mga interest rate ug inflation",
+    "Mga balita sa ekonomiya ug politika"
+   ]
+  },
+  "shanghai": {
+   "about": "Ang Shanghai Composite nagsubay sa tanang mga share nga nalista sa Shanghai Stock Exchange.",
+   "drivers": [
+    "Mga kita sa kompanya",
+    "Mga interest rate ug inflation",
+    "Mga balita sa ekonomiya ug politika"
+   ]
+  },
+  "nifty-50": {
+   "about": "Ang Nifty 50 nagsubay sa 50 ka dagkong mga kompanya sa National Stock Exchange sa India.",
+   "drivers": [
+    "Mga kita sa kompanya",
+    "Mga interest rate ug inflation",
+    "Mga balita sa ekonomiya ug politika"
+   ]
+  },
+  "sensex": {
+   "about": "Ang Sensex nagsubay sa 30 ka dagkong mga kompanya sa Bombay Stock Exchange.",
+   "drivers": [
+    "Mga kita sa kompanya",
+    "Mga interest rate ug inflation",
+    "Mga balita sa ekonomiya ug politika"
+   ]
+  },
+  "egx30": {
+   "about": "Ang EGX 30 nagsubay sa 30 ka labing aktibo nga mga kompanya sa Egyptian Exchange.",
+   "drivers": [
+    "Mga kita sa kompanya",
+    "Mga interest rate ug inflation",
+    "Mga balita sa ekonomiya ug politika"
+   ]
+  },
+  "tasi": {
+   "about": "Ang Tadawul All Share Index nagsubay sa tanang mga kompanya nga nalista sa Saudi stock exchange.",
+   "drivers": [
+    "Mga kita sa kompanya",
+    "Mga interest rate ug inflation",
+    "Mga balita sa ekonomiya ug politika"
+   ]
+  },
+  "bist-100": {
+   "about": "Ang BIST 100 nagsubay sa 100 ka pinakadakong mga kompanya sa Borsa Istanbul.",
+   "drivers": [
+    "Mga kita sa kompanya",
+    "Mga interest rate ug inflation",
+    "Mga balita sa ekonomiya ug politika"
+   ]
+  },
+  "bovespa": {
+   "about": "Ang Bovespa nagsubay sa mga nag-unang kompanya sa B3 exchange sa Brazil.",
+   "drivers": [
+    "Mga kita sa kompanya",
+    "Mga interest rate ug inflation",
+    "Mga balita sa ekonomiya ug politika"
+   ]
+  },
+  "asx-200": {
+   "about": "Ang ASX 200 nagsubay sa 200 ka pinakadakong mga kompanya sa Australian exchange.",
+   "drivers": [
+    "Mga kita sa kompanya",
+    "Mga interest rate ug inflation",
+    "Mga balita sa ekonomiya ug politika"
+   ]
+  },
+  "tsx": {
+   "about": "Ang S&P/TSX Composite nagsubay sa mga nag-unang kompanya sa Toronto Stock Exchange.",
+   "drivers": [
+    "Mga kita sa kompanya",
+    "Mga interest rate ug inflation",
+    "Mga balita sa ekonomiya ug politika"
+   ]
+  },
+  "kospi": {
+   "about": "Ang KOSPI nagsubay sa tanang common shares sa Korea Exchange.",
+   "drivers": [
+    "Mga kita sa kompanya",
+    "Mga interest rate ug inflation",
+    "Mga balita sa ekonomiya ug politika"
+   ]
+  },
+  "euro-stoxx-50": {
+   "about": "Ang Euro Stoxx 50 nagsubay sa 50 ka dagkong mga kompanya sa euro area.",
+   "drivers": [
+    "Mga kita sa kompanya",
+    "Mga interest rate ug inflation",
+    "Mga balita sa ekonomiya ug politika"
+   ]
+  }
+ }
+}
