@@ -342,7 +342,7 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
         <a href={`/${lang}/developers/`}>{t(lang, "nav_dev")}</a>
       </div>
     </div>
-    <div class="dd" hidden={tail}>
+    <div class="dd dd-cc" hidden={tail}>
       <button class="dd-b" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label={t(lang, "country")}>
         <span class="dd-fl" aria-hidden="true">{flagOf(country.code)}</span>
         <span class="dd-bt">{curCountry?.name}</span>
@@ -359,7 +359,7 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
         ))}
       </div>
     </div>
-    <div class="dd">
+    <div class="dd dd-lg">
       <button class="dd-b" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label={t(lang, "language")}>
         <span class="dd-bt">{curLang?.native}</span>
         <span class="dd-cv" aria-hidden="true">▾</span>
