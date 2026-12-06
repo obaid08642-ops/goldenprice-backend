@@ -7,7 +7,14 @@ import { fmt, pct } from "../lib/format";
 import { adSlotHtml } from "../lib/ads";
 import { renderBarLadder, renderBars, renderCurrencies, renderHero, renderHomeCatRest, renderMarkets, renderMarketsAll, renderRates, renderShopTable, renderSide, renderStats, renderTicker, renderUsed, renderWatchlist, renderWeights, local, type Ctx, renderBrief } from "../lib/render";
 import { assetHref } from "../lib/paths";
-import { showChart, hideChart } from "./chart";
+// The chart renderer (./chart — Lightweight Charts, ~190 KB of this page's
+// bundle) loads on first use instead of with the page: the hero price is
+// the LCP element and must not wait on chart code to download or parse
+// (§1.9). First use is the first paintChart() call, which the boot gate
+// below already places after LCP; until then the reserved chart box stays
+// empty — the same state a no-JS visitor sees.
+let chartModulePromise: Promise<typeof import("./chart")> | null = null;
+function loadChartModule() { return (chartModulePromise ??= import("./chart")); }
 import type { Data } from "../lib/api";
 
 const page = document.getElementById("page");
@@ -219,7 +226,9 @@ if (page) {
       }
     } catch { /* keep the server-rendered numbers; never blank a chart that
       already drew — on a flaky mobile connection the first poll often fails
-      while the chart is the one thing already on screen */ if (!chartDrawn) { const cb = $("chart"); if (cb) cb.style.display = "none"; } }
+      while the chart is the one thing already on screen. And never collapse
+      the undrawn chart box either: its height is reserved at first paint,
+      and removing it after a failed poll shifted the whole page (§1.9). */ }
     pollElapsed = 0; paintPollBar();
   }
 
@@ -470,17 +479,20 @@ if (page) {
       tickPts = [];
     }
     applySeries();
-    paintChart(box);
+    await paintChart(box);
   }
   const hasFxLocal = () => asset.kind !== "index" && asset.kind !== "forex";
   // The renderer itself lives in ./chart (Lightweight Charts). This bridge
   // hands it the derived series plus everything it needs to localize: the
   // page language, the currency label (empty on the ratio chart) and the
   // site's own number formatter.
-  function paintChart(box: HTMLElement, force = false) {
-    if (series.length < 2) { hideChart(box); return; }
+  async function paintChart(box: HTMLElement, force = false) {
+    let mod: typeof import("./chart");
+    try { mod = await loadChartModule(); }
+    catch { return; } // chart code unreachable (offline): the reserved pane stays; prices are unaffected
+    if (series.length < 2) { mod.hideChart(box); return; }
     chartDrawn = true;
-    showChart(box, {
+    mod.showChart(box, {
       points: series,
       mode: chartMode === "candles" ? "candles" : "area",
       forceMode: force,
@@ -515,7 +527,7 @@ if (page) {
       const mb = new Map<string, number>((jb.data || []).map((d: any) => [d.date, d.value]));
       series = (ja.data || []).filter((d: any) => mb.has(d.date)).map((d: any) => ({ x: new Date(d.date).getTime(), v: d.value / mb.get(d.date)! }));
     } catch { series = []; }
-    plain = true; paintChart(box);
+    plain = true; await paintChart(box);
   }
 
   // ---- price alert ----
@@ -777,8 +789,33 @@ if (page) {
   if (onRange?.dataset.days) days = +onRange.dataset.days;
   $("ctypes")?.querySelectorAll("button").forEach((x) => x.classList.toggle("on", (x as HTMLElement).dataset.ctype === chartMode || (chartMode === "area" && (x as HTMLElement).dataset.ctype === "area")));
   convert(); calc();
-  loadDicts().then(async () => { await load(); loadHistory(); });
-  setInterval(load, 60_000);
+  // Boot refresh gate (§1.9): the first live load waits until the page's
+  // largest paint has settled, so the fetch + repaint + chart cycle never
+  // competes with the hero price's first paint — the Phase 1 baseline
+  // measured that element's render delay at 1.4–2.9 s with the ungated
+  // boot. The server-rendered values are on screen meanwhile (they are
+  // the LCP), the repaint itself is layout-neutral (verified by trace:
+  // the first paint() changes no geometry), and the 60 s poll cadence
+  // starts with the first load exactly as before. Fallbacks cap the wait
+  // on browsers without the LCP API: window load + 400 ms, 2.5 s absolute.
+  let bootStarted = false;
+  const startBoot = () => {
+    if (bootStarted) return;
+    bootStarted = true;
+    loadDicts().then(async () => { await load(); loadHistory(); });
+    setInterval(load, 60_000);
+  };
+  try {
+    let lcpTimer: ReturnType<typeof setTimeout> | undefined;
+    const po = new PerformanceObserver((list) => {
+      if (!list.getEntries().length) return;
+      clearTimeout(lcpTimer);
+      lcpTimer = setTimeout(() => { po.disconnect(); startBoot(); }, 250);
+    });
+    po.observe({ type: "largest-contentful-paint", buffered: true });
+  } catch { /* no LCP API — the timers below still gate the boot */ }
+  window.addEventListener("load", () => setTimeout(startBoot, 400));
+  setTimeout(startBoot, 2500);
   // 1 s ticker: freshness-stamp ageing (F2) + poll progress bar (F6). Frozen
   // while the tab is hidden so neither display overstates elapsed time.
   setInterval(() => { if (!document.hidden) { pollElapsed += 1000; paintPollBar(); } stampChip(); }, 1000);

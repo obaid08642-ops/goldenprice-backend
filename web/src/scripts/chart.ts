@@ -417,7 +417,13 @@ export function showChart(box: HTMLElement, view: ChartView) {
 }
 
 export function hideChart(box: HTMLElement) {
-  box.style.display = "none";
+  // The box deliberately keeps its reserved geometry: #chart's height is
+  // fixed at first paint, and collapsing the box when a series cannot be
+  // drawn (failed/empty chart fetch) pulled everything below it up by the
+  // full box height — a measured CLS source in the Phase 1 §1.9 traces.
+  // An undrawn chart leaves the empty reserved pane, which is exactly the
+  // state a no-JS visitor already sees; the plan's rule is to reserve
+  // dimensions for charts, not to withdraw them after the fact.
   if (readoutEl) readoutEl.style.display = "none";
   if (dotEl) dotEl.style.display = "none";
 }
