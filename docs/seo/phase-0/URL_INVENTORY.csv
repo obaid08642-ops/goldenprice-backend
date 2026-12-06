@@ -1,0 +1,35 @@
+page_type,route_pattern,host_main,host_world,notes
+home_root,/,yes,yes,pages/index.astro — root redirect/landing; language homes at /{lang}/{country}/
+home_country,/{lang}/{country}/,yes,yes,pages/[lang]/[country]/index.astro — per-country home (all 215 countries x published langs)
+asset_page,/{lang}/{country}/{asset-slug}/,yes,yes,pages/[lang]/[country]/[page].astro view=asset — one per catalog asset; tail assets render one global page per language instead of per-country (catalog tail flag)
+rates_page,/{lang}/{country}/rates/,yes,yes,[page].astro view=rates (primary countries only)
+calculators_page,/{lang}/{country}/calculators/,yes,yes,[page].astro view=calc — includes the currency converter surface for country context
+compare_in_country,/{lang}/{country}/compare/,yes,yes,[page].astro view=compare (primary countries only)
+gold_hub_my_gold,/{lang}/{country}/gold/,yes,yes,"pages/[lang]/[country]/gold.astro — gold hub page (retail gold data, karats, coins links). No literal 'my-gold' route exists in the pages tree"
+coins_page,/{lang}/{country}/coins/,yes,yes,pages/[lang]/[country]/coins.astro — gold/silver coin prices per country
+costs_page,/{lang}/{country}/costs/,yes,yes,pages/[lang]/[country]/costs.astro — cost-of-living / retail country data page (backed by data/costs*.json + costs-extra/<CC>.json)
+cities_index,/{lang}/{country}/cities/,yes,yes,"pages/[lang]/[country]/cities/index.astro — only countries with city data (data/cities/<CC>.json: ID, IN, PK, TR in this worktree)"
+city_page,/{lang}/{country}/cities/{city}/,yes,yes,pages/[lang]/[country]/cities/[city].astro
+category_hub,/{lang}/p/,yes,yes,pages/[lang]/p/index.astro — programme/category hub index; individual programme pages at /{lang}/p/{slug}/ (pages/[lang]/p/[slug].astro). No separate per-category hub route file exists; category sections also render on country home
+currencies_index,/{lang}/currencies/,yes,yes,pages/[lang]/currencies.astro — all-currencies rates table (166 feed currencies) + converter
+currency_converter,/{lang}/currencies/ (converter surface on the currencies page),yes,yes,No standalone converter route file; conversion is a surface of pages/[lang]/currencies.astro and the calculators view
+forecast_gold,/{lang}/forecast/gold/,yes,yes,pages/[lang]/forecast/gold.astro — gold only; no forecast route exists for any other asset
+news,/{lang}/news/,yes,yes,pages/[lang]/news.astro — daily brief / news page
+compare_index,/{lang}/compare/,yes,yes,pages/[lang]/compare/index.astro
+compare_pair,/{lang}/compare/{cmp}/,yes,yes,pages/[lang]/compare/[cmp].astro — asset-vs-asset comparison pages
+legal,/{lang}/{legal}/,yes,yes,pages/[lang]/[legal].astro — privacy/terms class pages
+data_deletion,/{lang}/data-deletion/,yes,yes,pages/[lang]/data-deletion.astro
+developers_api,/{lang}/developers/,yes,yes,pages/[lang]/developers.astro — API/product page; machine spec at /openapi.json
+partners,/{lang}/partners/,yes,yes,pages/[lang]/partners.astro
+status,/{lang}/status/,yes,yes,pages/[lang]/status.astro
+widget_page,/{lang}/widget/,yes,yes,pages/[lang]/widget.astro — embeddable-widget landing/instructions page
+embed_widget_backend,/embed/{SYMBOL} (+ /widget.js loader),no,no,"Backend (server.js in repo root, goldenprice-backend on Render): GET /widget.js injects an iframe to GET /embed/:symbol — live price card for third-party sites. Not an Astro route; served by the API host and proxied where configured"
+share_card_image,/api/card/{cc}/{asset-slug}.png?lang={lang},yes,yes,"Backend card renderer (card.js, mountCard in server.js) proxied at radarprice.org/api/card/* (see components/AssetPage.astro). Daily brief card at /api/card/brief/today.png (mountBriefCard, literal route wins over /api/card/:cc/:file)"
+boot_data,/boot/{lang}.json,yes,yes,pages/boot/[lang].json.ts — per-language boot data endpoint
+i18n_data,/i18n-data/{lang}.json,yes,yes,pages/i18n-data/[lang].json.ts — dictionary data endpoint
+openapi_spec,/openapi.json,yes,yes,pages/openapi.json.ts
+llms,/llms.txt and /llms-full.txt,yes,yes,"pages/llms.txt.ts, pages/llms-full.txt.ts — AI-crawler digests"
+sitemap_index,/sitemap.xml,yes,yes,pages/sitemap.xml.ts; per-language sitemaps at /sitemap-{lang}.xml (pages/sitemap-[lang].xml.ts)
+robots,/robots.txt,yes,yes,pages/robots.txt.ts
+not_found,/404,yes,yes,pages/404.astro
+api_backend,"/api/* (gold, silver, crypto, metals, energy, oilgas/*, overview, rates, fx, chart, alerts, ...)",no,no,Backend API on the Render service (repo-root server.js + endpoints.json); the static hosts proxy selected /api/* paths (e.g. /api/card/*). Not part of either Astro build's route tree
