@@ -26,6 +26,16 @@ const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
 // main and world subdomains); on the main build this equals site + href.
 const altHref = (href: string) => { const seg = href.split("/")[1] as Lang; return ALL_LANGS.some((x) => x.code === seg) ? absLangUrl(seg, href) : site + href; };
 const path = pathProp ?? url(lang, country.code, slug);
+// The document language is the page's own self-referencing hreflang locale
+// when the page carries region-qualified alternates (e.g. "en-EG" on
+// /en/eg/gold/): <html lang> and the self hreflang then agree exactly, and
+// assistive technology gets the regional variant (ar-EG dialect etc.).
+// Language-only pages (legal, compare) keep their bare BCP tag — their
+// alternates are language-only too, so the two stay consistent there as
+// well. (Phase-0 gap 1.12: the mismatch class behind the 41 SEOnaut
+// ERROR_HREFLANG_MISMATCHING_LANG alerts.)
+const selfAlt = alternates.find((a) => a.href === path && a.hreflang !== "x-default");
+const htmlLang = selfAlt ? selfAlt.hreflang : bcpOf(lang);
 // The canonical lives on the language's canonical host (the catalogue spans
 // radarprice.org + world.radarprice.org), not on whichever host served the
 // build: a page built on the "other" host for its language (e.g. English on
@@ -60,7 +70,7 @@ const NOTO: Partial<Record<string, string>> = { hi: "Noto+Sans+Devanagari", zh: 
 const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[lang]}:wght@400;600&display=swap` : null;
 ---
 <!doctype html>
-<html lang={bcpOf(lang)} dir={dirOf(lang)}>
+<html lang={htmlLang} dir={dirOf(lang)}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
