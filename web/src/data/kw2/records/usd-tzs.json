@@ -1,0 +1,384 @@
+{
+ "code": "TZS",
+ "kind": "currency",
+ "names_reference": {
+  "en": "Tanzanian Shilling",
+  "ar": "شلن تنزاني",
+  "fr": "shilling tanzanien",
+  "es": "chelín tanzano",
+  "pt": "Xelim tanzaniano",
+  "ru": "танзанийский шиллинг",
+  "tr": "Tanzanya şilini",
+  "id": "Shilling Tanzania",
+  "hi": "तंज़ानियाई शिलिंग",
+  "de": "Tansania-Schilling",
+  "zh": "坦桑尼亚先令",
+  "ur": "تنزانیائی شلنگ"
+ },
+ "names_note": "Names via Intl.DisplayNames (the same mechanism as web/src/lib/format.ts currencyName) per language — referenced, not re-typed from dicts; dicts carry no per-currency name table.",
+ "base_pair": "USD/TZS",
+ "phrases": [
+  {
+   "text": "USD to TZS",
+   "lang": "en",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "pair phrase, en head form; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "1 USD to TZS",
+   "lang": "en",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "pair phrase with amount (converter surface); provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "dollar to Tanzanian Shilling rate",
+   "lang": "en",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "en name-based pair phrase; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "USD TZS converter",
+   "lang": "en",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "converter-intent pair phrase; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "Tanzanian Shilling rate today",
+   "lang": "en",
+   "intent": "F1",
+   "source": "composer",
+   "evidence": "rate-today phrase for the currency (currencies-page row); provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate)"
+  },
+  {
+   "text": "USD TZS",
+   "lang": "ar",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "pair-as-token (ISO codes) — language-neutral form; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "1 USD to TZS",
+   "lang": "ar",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "en pair form carried in harvest for forex pairs; composed for the class; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "TZS سعر",
+   "lang": "ar",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "composed from dict kw.rate='سعر' for lang ar; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "USD TZS",
+   "lang": "es",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "pair-as-token (ISO codes) — language-neutral form; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "1 USD to TZS",
+   "lang": "es",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "en pair form carried in harvest for forex pairs; composed for the class; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "TZS cotización",
+   "lang": "es",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "composed from dict kw.rate='cotización' for lang es; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "USD TZS",
+   "lang": "fr",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "pair-as-token (ISO codes) — language-neutral form; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "1 USD to TZS",
+   "lang": "fr",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "en pair form carried in harvest for forex pairs; composed for the class; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "TZS taux",
+   "lang": "fr",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "composed from dict kw.rate='taux' for lang fr; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "USD TZS",
+   "lang": "de",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "pair-as-token (ISO codes) — language-neutral form; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "1 USD to TZS",
+   "lang": "de",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "en pair form carried in harvest for forex pairs; composed for the class; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "TZS kurs",
+   "lang": "de",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "composed from dict kw.rate='kurs' for lang de; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "USD TZS",
+   "lang": "pt",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "pair-as-token (ISO codes) — language-neutral form; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "1 USD to TZS",
+   "lang": "pt",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "en pair form carried in harvest for forex pairs; composed for the class; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "TZS cotação",
+   "lang": "pt",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "composed from dict kw.rate='cotação' for lang pt; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "USD TZS",
+   "lang": "ru",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "pair-as-token (ISO codes) — language-neutral form; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "1 USD to TZS",
+   "lang": "ru",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "en pair form carried in harvest for forex pairs; composed for the class; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "TZS курс",
+   "lang": "ru",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "composed from dict kw.rate='курс' for lang ru; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "USD TZS",
+   "lang": "tr",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "pair-as-token (ISO codes) — language-neutral form; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "1 USD to TZS",
+   "lang": "tr",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "en pair form carried in harvest for forex pairs; composed for the class; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "TZS kur",
+   "lang": "tr",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "composed from dict kw.rate='kur' for lang tr; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "USD TZS",
+   "lang": "id",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "pair-as-token (ISO codes) — language-neutral form; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "1 USD to TZS",
+   "lang": "id",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "en pair form carried in harvest for forex pairs; composed for the class; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "TZS kurs",
+   "lang": "id",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "composed from dict kw.rate='kurs' for lang id; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "USD TZS",
+   "lang": "hi",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "pair-as-token (ISO codes) — language-neutral form; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "1 USD to TZS",
+   "lang": "hi",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "en pair form carried in harvest for forex pairs; composed for the class; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "TZS दर",
+   "lang": "hi",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "composed from dict kw.rate='दर' for lang hi; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "USD TZS",
+   "lang": "ur",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "pair-as-token (ISO codes) — language-neutral form; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "1 USD to TZS",
+   "lang": "ur",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "en pair form carried in harvest for forex pairs; composed for the class; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "TZS ریٹ",
+   "lang": "ur",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "composed from dict kw.rate='ریٹ' for lang ur; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "USD TZS",
+   "lang": "zh",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "pair-as-token (ISO codes) — language-neutral form; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "1 USD to TZS",
+   "lang": "zh",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "en pair form carried in harvest for forex pairs; composed for the class; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "TZS 汇率",
+   "lang": "zh",
+   "intent": "F8",
+   "source": "composer",
+   "evidence": "composed from dict kw.rate='汇率' for lang zh; provenance: composed-not-mined (standards §3.2 reduced currency record)",
+   "mined_at": "2026-12-06",
+   "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  }
+ ],
+ "intents": {
+  "F1": "covered — currencies page row (rate today, refreshed from /api/rates)",
+  "F3": "covered — currencies page row IS the per-unit surface (1 USD = X TZS; 1 TZS = Y local)",
+  "F8": "covered — pair phrases wire to currencies page + converter surface only (standards §3.2 reduced set)",
+  "F7f": "DENIED — no forecast surface for currency pairs outside the forex-asset records (B6); forecast phrasing for this class is denied by the denylist",
+  "others": "gap by design — reduced record set (standards §3.2 last paragraph): F2/F4/F5/F6/F9/F11/F12/F13/F14 are not carried for the currencies class"
+ },
+ "surfaces": {
+  "currencies_page": "row per currency (existing)",
+  "converter": "existing #fx-conv on currencies page",
+  "asset_page": "n/a — currencies are not catalog assets (the 15 forex catalog assets get full records in B6)"
+ },
+ "status": {
+  "mined": "composed-not-mined except S1 pair phrases where a Layer A forex harvest exists (see phrases[].source)",
+  "screened": "2026-12-06",
+  "wired": "not wired — record-building only (this batch)",
+  "refresh_due": "2027-03-06"
+ },
+ "slug": "usd-tzs",
+ "local_forms": []
+}
