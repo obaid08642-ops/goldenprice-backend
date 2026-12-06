@@ -114,5 +114,24 @@ if (fs.existsSync(kwDir)) for (const f of fs.readdirSync(kwDir).filter((x) => x.
 }
 console.log(`check-kw2 safety: ${deniedTops}/${totalTops} harvested top phrases are denylist-dropped at render`);
 
+// --- 8/9. Keyword-mastery record guards (B0, standards section 3.5) ---
+// 8. Every phrase a mastery record (kw2/records/*.json) marks DENIED must
+//    actually be dropped by the denylist for its language — record and engine
+//    can never silently disagree about a denial.
+// 9. Every local-forms addition a record declares must carry a citation and
+//    must be present in local-forms.json — no citation, no wiring.
+const recDir = path.join(root, "src/data/kw2/records");
+if (fs.existsSync(recDir)) for (const f of fs.readdirSync(recDir).filter((x) => x.endsWith(".json"))) {
+  let rec; try { rec = JSON.parse(read(`src/data/kw2/records/${f}`)); } catch { fail(`records/${f} is not valid JSON`); continue; }
+  for (const p of rec.phrases ?? []) {
+    if (typeof p.satisfiable_by === "string" && p.satisfiable_by.startsWith("DENIED") && !deniedHit(p.lang, p.text)) fail(`records/${f}: phrase marked DENIED is not denylist-dropped (${p.lang}): ${p.text}`);
+  }
+  for (const lf of rec.local_forms ?? []) {
+    if (!lf.citation) fail(`records/${f}: local form without citation (${lf.combo}): ${lf.form}`);
+    const wired = forms[lf.combo]?.[rec.slug] ?? [];
+    if (!wired.includes(lf.form)) fail(`records/${f}: local form declared but not wired in local-forms.json (${lf.combo}): ${lf.form}`);
+  }
+}
+
 console.log(bad ? `check-kw2: ${bad} problem(s)` : `check-kw2: OK (${kw2Files.length} kw2 tables, SKIP=${skipA}, ${Object.keys(qs).filter((k) => !k.startsWith("_")).length} question-stem languages)`);
 process.exit(bad ? 1 : 0);
