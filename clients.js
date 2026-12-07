@@ -3,6 +3,7 @@
 import crypto from "node:crypto";
 import { sql, dailyHistory, recordApiHit } from "./db.js";
 import { PLANS, KINDS, validateScopes, inScope } from "./plans.js";
+import { TOOL_DEFS, validateArgs, searchCatalog, convertCurrencyAmount, convertQuantity, convertCatalogQuantity, priceInUnit, compareRows, sourceDescriptor, freshnessDescriptor } from "./mcp-tools.js";
 import { LOCAL_COUNTRIES, loadLocalCountry, localCoverage } from "./local-data.js";
 
 const sha = (algo, secret, data) => crypto.createHmac(algo, secret).update(data).digest("hex");
@@ -204,40 +205,155 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
   app.get("/v1/rates", requireKey, (req, res) => { const r = getRates(); r.updated ? res.json(r) : res.status(503).json({ error: "rates not ready" }); });
   app.get("/v1/symbols", requireKey, (req, res) => res.json({ symbols: CATALOG.map((c) => ({ symbol: c.sym, name: c.name, kind: c.kind, inScope: inScope(req.apiClient.scopes, c) })) }));
   app.get("/v1/usage", requireKey, (req, res) => res.json({ plan: req.apiClient.plan, scopes: req.apiClient.scopes, usedToday: req.apiClient.used, dailyLimit: req.apiClient.p.daily, usedThisMonth: req.apiClient.usedMonth, monthlyLimit: req.apiClient.p.monthly || null, perMinute: req.apiClient.p.perMin, expiresAt: req.apiClient.expires_at }));
+  app.get("/v1/price/:sym", requireKey, async (req, res) => {
+    const sym = String(req.params.sym).toUpperCase(), c = BY_SYM[sym];
+    if (!c) return res.status(404).json({ error: "unknown symbol" });
+    if (!inScope(req.apiClient.scopes, c)) return res.status(403).json({ error: "symbol not included in your key scope" });
+    const body = await getOverview(), v = body.items[sym];
+    if (!v || v.price == null) return res.status(503).json({ error: `no price available for ${sym}` });
+    const out = { symbol: sym, kind: c.kind, updated: body.updated, ...v };
+    const unit = String(req.query.unit || ""), cur = String(req.query.currency || "").toUpperCase();
+    if (unit) { const p = priceInUnit(v.price, c, unit); if (p == null) return res.status(400).json({ error: `${sym} has no unit ${unit}` }); out.pricePerUnit = { unit, price: p, currency: "USD" }; }
+    if (cur && cur !== "USD") {
+      const r = getRates();
+      if (!r.updated) return res.status(503).json({ error: "rates not ready" });
+      try { const cv = convertCurrencyAmount(v.price, "USD", cur, r.rates); out.priceInCurrency = { currency: cur, price: cv.converted, rate: cv.rate }; if (out.pricePerUnit) out.pricePerUnit = { unit, price: convertCurrencyAmount(out.pricePerUnit.price, "USD", cur, r.rates).converted, currency: cur }; }
+      catch (e) { return res.status(400).json({ error: e.message }); }
+    }
+    res.json(out);
+  });
   // ---- MCP (Model Context Protocol): same key gate, scopes and limits as /v1.
   // Stateless JSON-RPC over POST /mcp: initialize / ping / tools/list / tools/call.
-  const MCP_TOOLS = [
-    { name: "list_symbols", description: "List every asset in the catalogue with its category and whether the key's scopes include it.", inputSchema: { type: "object", properties: {} } },
-    { name: "get_prices", description: "Current prices for all assets included in the key's scopes.", inputSchema: { type: "object", properties: {} } },
-    { name: "get_price", description: "Current price for one asset by symbol (e.g. GOLD).", inputSchema: { type: "object", properties: { symbol: { type: "string" } }, required: ["symbol"] } },
-    { name: "get_history", description: "Daily price history for one asset.", inputSchema: { type: "object", properties: { symbol: { type: "string" }, days: { type: "number" } }, required: ["symbol"] } },
-    { name: "get_rates", description: "Current FX rates used across the API.", inputSchema: { type: "object", properties: {} } },
-  ];
+  // Phase 9 (§9.3): the tool catalogue lives in mcp-tools.js (TOOL_DEFS) and
+  // carries the plan's full read-only set — search, current + historical
+  // prices, FX rates, currency + unit conversion, comparison, data-source and
+  // freshness tools. Every tools/call is validated against the advertised
+  // inputSchema (validateArgs) and audit-logged (client id + tool + duration
+  // + outcome; never the key, never argument values). There is no write path:
+  // no tool mutates state, touches the database directly or reaches an admin
+  // function — handlers only read the same in-memory surfaces /v1 serves.
+  const mcpText = (v) => ({ content: [{ type: "text", text: JSON.stringify(v) }] });
+  const mcpErr = (code, message) => Object.assign(new Error(message), { rpc: code });
+  const scopeGate = (req, sym) => {
+    const c = BY_SYM[sym];
+    if (!c) return `unknown symbol ${sym}`;
+    if (!inScope(req.apiClient.scopes, c)) return `${sym} is not included in this key's scopes`;
+    return null;
+  };
+  async function mcpCall(req, name, args) {
+    const def = TOOL_DEFS.find((t) => t.name === name);
+    if (!def) throw mcpErr(-32602, `unknown tool ${name || ""}`);
+    const bad = validateArgs(def.inputSchema, args);
+    if (bad) throw mcpErr(-32602, bad);
+    const sym0 = args.symbol ? String(args.symbol).toUpperCase() : null;
+    const gate = (s) => { const g = scopeGate(req, s); if (g) throw mcpErr(-32602, g); };
+    switch (name) {
+      case "list_symbols":
+        return { symbols: CATALOG.map((c) => ({ symbol: c.sym, name: c.name, kind: c.kind, inScope: inScope(req.apiClient.scopes, c) })) };
+      case "search_assets":
+        return { query: args.query, matches: searchCatalog(CATALOG, args.query).map((c) => ({ symbol: c.sym, name: c.name, kind: c.kind, slug: c.slug, inScope: inScope(req.apiClient.scopes, c) })) };
+      case "get_rates": {
+        const r = getRates();
+        if (!r.updated) throw mcpErr(-32000, "rates not ready");
+        return r;
+      }
+      case "get_prices": {
+        const body = await getOverview(), items = {};
+        for (const [sym, v] of Object.entries(body.items)) if (BY_SYM[sym] && inScope(req.apiClient.scopes, BY_SYM[sym])) items[sym] = v;
+        return { updated: body.updated, items };
+      }
+      case "get_price": {
+        gate(sym0);
+        const body = await getOverview(), v = body.items[sym0];
+        if (!v || v.price == null) throw mcpErr(-32000, `no price available for ${sym0}`);
+        const out = { symbol: sym0, ...v };
+        if (args.unit) {
+          const p = priceInUnit(v.price, BY_SYM[sym0], args.unit);
+          if (p == null) throw mcpErr(-32602, `${sym0} has no unit ${args.unit}; its units are ${(BY_SYM[sym0].units || []).map((u) => u.key).join(", ")}`);
+          out.pricePerUnit = { unit: args.unit, price: p, currency: "USD" };
+        }
+        const cur = args.currency ? args.currency.toUpperCase() : null;
+        if (cur && cur !== "USD") {
+          const r = getRates();
+          if (!r.updated) throw mcpErr(-32000, "rates not ready");
+          try {
+            const cv = convertCurrencyAmount(v.price, "USD", cur, r.rates);
+            out.priceInCurrency = { currency: cur, price: cv.converted, rate: cv.rate };
+            if (out.pricePerUnit) out.pricePerUnit = { unit: args.unit, price: convertCurrencyAmount(out.pricePerUnit.price, "USD", cur, r.rates).converted, currency: cur };
+          } catch (e) { throw mcpErr(-32602, e.message); }
+        }
+        return out;
+      }
+      case "get_history": {
+        gate(sym0);
+        const days = Math.min(3650, Math.max(1, Number(args.days) || 365));
+        const rows = (await dailyHistory(sym0, days)) || [];
+        return { symbol: sym0, kind: BY_SYM[sym0].kind, data: rows.map(({ date, value, open, high, low }) => ({ date, value, open, high, low })) };
+      }
+      case "convert_currency": {
+        const r = getRates();
+        if (!r.updated) throw mcpErr(-32000, "rates not ready");
+        try {
+          const from = args.from.toUpperCase(), to = args.to.toUpperCase();
+          const cv = convertCurrencyAmount(Number(args.amount), from, to, r.rates);
+          return { amount: Number(args.amount), from, to, converted: cv.converted, rate: cv.rate, ratesUpdated: r.updated };
+        } catch (e) { throw mcpErr(-32602, e.message); }
+      }
+      case "convert_units": {
+        let result = null, via = "generic";
+        if (sym0) {
+          gate(sym0);
+          result = convertCatalogQuantity(BY_SYM[sym0], Number(args.amount), args.from_unit, args.to_unit);
+          if (result != null) via = "catalog";
+        }
+        if (result == null) {
+          try { result = convertQuantity(Number(args.amount), args.from_unit, args.to_unit); }
+          catch (e) { throw mcpErr(-32602, e.message); }
+        }
+        return { amount: Number(args.amount), from_unit: args.from_unit, to_unit: args.to_unit, converted: result, via };
+      }
+      case "compare_assets": {
+        const syms = [...new Set(args.symbols.map((s) => String(s).toUpperCase()))];
+        for (const s of syms) gate(s);
+        const body = await getOverview();
+        return { updated: body.updated, assets: compareRows(syms, body.items) };
+      }
+      case "get_source": {
+        gate(sym0);
+        const body = await getOverview();
+        return sourceDescriptor(BY_SYM[sym0], body.items[sym0]);
+      }
+      case "get_freshness": {
+        const body = await getOverview();
+        if (sym0) {
+          gate(sym0);
+          return { symbol: sym0, ...freshnessDescriptor(body.items[sym0], body.updated) };
+        }
+        const items = Object.entries(body.items).filter(([s]) => BY_SYM[s] && inScope(req.apiClient.scopes, BY_SYM[s]));
+        return { updated: body.updated, total: items.length, staleCount: items.filter(([, v]) => v.stale).length, ratesUpdated: getRates().updated || null };
+      }
+    }
+    throw mcpErr(-32602, `unknown tool ${name || ""}`);
+  }
   app.post("/mcp", requireKey, async (req, res) => {
     const b = req.body || {}, id = b.id ?? null;
     const reply = (result) => res.json({ jsonrpc: "2.0", id, result });
     const fail = (code, message) => res.json({ jsonrpc: "2.0", id, error: { code, message } });
     try {
-      if (b.method === "initialize") return reply({ protocolVersion: b.params?.protocolVersion || "2025-03-26", capabilities: { tools: {} }, serverInfo: { name: "radar-price", version: "1.0.0" } });
+      if (b.method === "initialize") return reply({ protocolVersion: b.params?.protocolVersion || "2025-03-26", capabilities: { tools: {} }, serverInfo: { name: "radar-price", version: "1.1.0" }, instructions: "Read-only Radar Price market data. Tools: search and list assets, current and historical prices, FX rates, currency and unit conversion, asset comparison, data-source and freshness metadata. Prices are USD per each asset's canonical unit unless a tool converts them. Your API key's plan scopes and rate limits apply to every call." });
       if (b.method === "ping") return reply({});
       if (typeof b.method === "string" && b.method.startsWith("notifications/")) return res.status(202).end();
-      if (b.method === "tools/list") return reply({ tools: MCP_TOOLS });
+      if (b.method === "tools/list") return reply({ tools: TOOL_DEFS });
       if (b.method === "tools/call") {
-        const name = b.params?.name, args = b.params?.arguments || {};
-        const text = (v) => ({ content: [{ type: "text", text: JSON.stringify(v) }] });
-        if (name === "list_symbols") return reply(text({ symbols: CATALOG.map((c) => ({ symbol: c.sym, name: c.name, kind: c.kind, inScope: inScope(req.apiClient.scopes, c) })) }));
-        if (name === "get_rates") { const r = getRates(); return r.updated ? reply(text(r)) : fail(-32000, "rates not ready"); }
-        if (name === "get_prices") { const body = await getOverview(), items = {}; for (const [sym, v] of Object.entries(body.items)) if (BY_SYM[sym] && inScope(req.apiClient.scopes, BY_SYM[sym])) items[sym] = v; return reply(text({ updated: body.updated, items })); }
-        if (name === "get_price" || name === "get_history") {
-          const sym = String(args.symbol || "").toUpperCase(), c = BY_SYM[sym];
-          if (!c) return fail(-32602, `unknown symbol ${args.symbol || ""}`);
-          if (!inScope(req.apiClient.scopes, c)) return fail(-32602, `${sym} is not included in this key's scopes`);
-          if (name === "get_price") { const body = await getOverview(); const v = body.items[sym]; return v ? reply(text({ symbol: sym, ...v })) : fail(-32000, `no price available for ${sym}`); }
-          const days = Math.min(3650, Math.max(1, Number(args.days) || 365));
-          const rows = (await dailyHistory(sym, days)) || [];
-          return reply(text({ symbol: sym, kind: c.kind, data: rows.map(({ date, value, open, high, low }) => ({ date, value, open, high, low })) }));
+        const t0 = Date.now(), name = b.params?.name;
+        try {
+          const out = await mcpCall(req, name, b.params?.arguments || {});
+          console.log(JSON.stringify({ mcp_audit: 1, client: req.apiClient.id, tool: name, ms: Date.now() - t0, ok: true }));
+          return reply(mcpText(out));
+        } catch (e) {
+          console.log(JSON.stringify({ mcp_audit: 1, client: req.apiClient.id, tool: name, ms: Date.now() - t0, ok: false }));
+          return fail(e.rpc || -32000, e.message || "internal error");
         }
-        return fail(-32602, `unknown tool ${name || ""}`);
       }
       return fail(-32601, `method not found: ${b.method || ""}`);
     } catch (e) { console.error("mcp", e.message || e); return fail(-32000, "internal error"); }

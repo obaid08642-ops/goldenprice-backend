@@ -1,0 +1,164 @@
+// Pure helpers for the MCP endpoint (POST /mcp in clients.js) and the
+// /v1 price conversions. No I/O, no database, no credentials: every function
+// works on data the caller already holds (catalog entries, overview items,
+// the FX rates map), so the whole module is unit-testable offline
+// (tests/mcp-tools.test.mjs) and the MCP surface stays read-only by
+// construction — there is simply no write path in here.
+
+// ---- generic unit conversion (quantities) ----
+// Factors to the dimension base (gram / litre / MMBtu). Standard constants;
+// price conversions do NOT use this table — they use the catalog's own
+// per-asset unit factors below, so a price the API quotes always converts
+// exactly the way the website converts it.
+export const GLOBAL_UNITS = {
+  mass: { gram: 1, kilogram: 1000, tonne: 1_000_000, ounce: 28.349523125, troy_ounce: 31.1034768, pound: 453.59237, tola: 11.6638038, pennyweight: 1.55517384 },
+  volume: { litre: 1, millilitre: 0.001, gallon_us: 3.785411784, barrel_oil: 158.987294928, cubic_meter: 1000, cubic_foot: 28.316846592 },
+  energy: { mmbtu: 1, btu: 0.000001, therm: 0.1, kwh: 0.003412141633, gigajoule: 0.94781712 },
+};
+const unitDimension = (u) => Object.keys(GLOBAL_UNITS).find((d) => u in GLOBAL_UNITS[d]) || null;
+
+/** Convert a quantity between two generic units of one dimension. Throws Error with a stable message on unknown units or a dimension mismatch. */
+export function convertQuantity(amount, fromUnit, toUnit) {
+  const df = unitDimension(fromUnit), dt = unitDimension(toUnit);
+  if (!df) throw new Error(`unknown unit ${fromUnit}`);
+  if (!dt) throw new Error(`unknown unit ${toUnit}`);
+  if (df !== dt) throw new Error(`cannot convert ${fromUnit} (${df}) to ${toUnit} (${dt})`);
+  return (amount * GLOBAL_UNITS[df][fromUnit]) / GLOBAL_UNITS[df][toUnit];
+}
+
+// ---- catalog unit factors (prices) ----
+// A catalog entry's `units` list maps unit key -> f, where f is how many
+// canonical units one of that unit is (catalog.js: price is USD per
+// canonical unit — troy ounce for precious, tonne for industrial, ...).
+// Price per unit u = canonical price * f(u).
+export function catalogUnitFactor(entry, unitKey) {
+  const u = (entry?.units || []).find((x) => x.key === unitKey);
+  return u ? u.f : null;
+}
+export function priceInUnit(canonicalPrice, entry, unitKey) {
+  const f = catalogUnitFactor(entry, unitKey);
+  return f == null ? null : canonicalPrice * f;
+}
+/** Quantity conversion using an asset's own catalog units (e.g. GOLD gram <-> tola). Returns null when either unit is not one of the asset's units. */
+export function convertCatalogQuantity(entry, amount, fromUnit, toUnit) {
+  const ff = catalogUnitFactor(entry, fromUnit), ft = catalogUnitFactor(entry, toUnit);
+  if (ff == null || ft == null) return null;
+  return (amount * ff) / ft;
+}
+
+// ---- currency conversion ----
+// rates: { CODE: units per 1 USD } with USD itself = 1 (the /v1/rates map).
+export function convertCurrencyAmount(amount, from, to, rates) {
+  const rf = from === "USD" ? 1 : rates?.[from], rt = to === "USD" ? 1 : rates?.[to];
+  if (!rf) throw new Error(`unknown currency ${from}`);
+  if (!rt) throw new Error(`unknown currency ${to}`);
+  return { converted: (amount / rf) * rt, rate: rt / rf };
+}
+
+// ---- catalogue search ----
+/** Ranked substring/exact search over symbol, name, slug, code and kind. Returns at most `limit` entries. */
+export function searchCatalog(catalog, query, limit = 25) {
+  const q = String(query || "").trim().toLowerCase();
+  if (!q) return [];
+  const scored = [];
+  for (const c of catalog) {
+    const sym = c.sym.toLowerCase(), name = c.name.toLowerCase();
+    let s = -1;
+    if (sym === q) s = 0;
+    else if (sym.startsWith(q)) s = 1;
+    else if (name.startsWith(q)) s = 2;
+    else if (sym.includes(q) || name.includes(q)) s = 3;
+    else if ((c.slug || "").includes(q) || (c.code || "").toLowerCase() === q || c.kind === q) s = 4;
+    if (s >= 0) scored.push([s, c]);
+  }
+  return scored.sort((a, b) => a[0] - b[0] || a[1].sym.localeCompare(b[1].sym)).slice(0, limit).map(([, c]) => c);
+}
+
+// ---- compare ----
+/** Rows for compare_assets: each symbol's price/change plus its price ratio to the first symbol that has a price. */
+export function compareRows(symbols, items) {
+  const rows = symbols.map((sym) => {
+    const v = items?.[sym];
+    return { symbol: sym, price: v?.price ?? null, changePct: v?.changePct ?? null, unit: v?.unit ?? null, stale: v?.stale ?? null };
+  });
+  const base = rows.find((r) => r.price != null)?.price ?? null;
+  for (const r of rows) r.ratioToFirst = base && r.price != null ? r.price / base : null;
+  return rows;
+}
+
+// ---- source + freshness descriptors (from data the overview already carries) ----
+/** Where an asset's price comes from, using only catalog facts + the live item's src tag. No invented provenance. */
+export function sourceDescriptor(entry, item) {
+  const feedType = entry.manual ? "manual" : entry.live === false ? "dedicated" : entry.yahoo ? "yahoo" : "dedicated";
+  return {
+    symbol: entry.sym, name: entry.name, kind: entry.kind, code: entry.code,
+    feedType, // dedicated = a live feed writes the symbol directly · yahoo = exchange feed via Yahoo (ticker below) · manual = scraped/admin-entered series
+    yahooTicker: entry.yahoo || null,
+    priceSource: item?.src ?? null, // the src tag on the current price itself (e.g. the feed that produced this value)
+    canonicalUnit: (entry.units || []).find((u) => u.f === 1)?.key ?? null,
+  };
+}
+/** Freshness of one price (or of the whole overview when item is null): age of the price timestamp + the stale flag the pipeline computed. */
+export function freshnessDescriptor(item, overviewUpdated, now = Date.now()) {
+  const t = item ? item.t ?? null : overviewUpdated ?? null;
+  return {
+    updated: overviewUpdated ?? null,
+    priceTimestamp: t,
+    ageSeconds: t ? Math.max(0, Math.round((now - t) / 1000)) : null,
+    stale: item ? !!item.stale : null,
+  };
+}
+
+// ---- argument validation (JSON-Schema-lite, matching the advertised inputSchemas) ----
+const TYPE_OK = {
+  string: (v) => typeof v === "string",
+  number: (v) => typeof v === "number" && Number.isFinite(v),
+  integer: (v) => Number.isInteger(v),
+  boolean: (v) => typeof v === "boolean",
+  array: (v) => Array.isArray(v),
+  object: (v) => v != null && typeof v === "object" && !Array.isArray(v),
+};
+/** Returns null when valid, else a human-readable error string. Rejects unknown keys when the schema sets additionalProperties:false. */
+export function validateArgs(schema, args) {
+  if (args == null || typeof args !== "object" || Array.isArray(args)) return "arguments must be an object";
+  const props = schema?.properties || {};
+  if (schema?.additionalProperties === false) for (const k of Object.keys(args)) if (!(k in props)) return `unknown argument ${k}`;
+  for (const k of schema?.required || []) if (args[k] === undefined) return `missing required argument ${k}`;
+  for (const [k, spec] of Object.entries(props)) {
+    const v = args[k];
+    if (v === undefined) continue;
+    if (spec.type && TYPE_OK[spec.type] && !TYPE_OK[spec.type](v)) return `argument ${k} must be ${spec.type}`;
+    if (typeof v === "string") {
+      if (v.length > (spec.maxLength ?? 64)) return `argument ${k} is too long`;
+      if (spec.pattern && !(new RegExp(spec.pattern)).test(v)) return `argument ${k} has an invalid format`;
+    }
+    if (typeof v === "number") {
+      if (spec.minimum != null && v < spec.minimum) return `argument ${k} must be >= ${spec.minimum}`;
+      if (spec.maximum != null && v > spec.maximum) return `argument ${k} must be <= ${spec.maximum}`;
+    }
+    if (Array.isArray(v)) {
+      if (spec.minItems != null && v.length < spec.minItems) return `argument ${k} needs at least ${spec.minItems} items`;
+      if (spec.maxItems != null && v.length > spec.maxItems) return `argument ${k} allows at most ${spec.maxItems} items`;
+      if (spec.items?.type === "string" && !v.every((x) => typeof x === "string" && x.length <= 64)) return `argument ${k} must be an array of short strings`;
+    }
+  }
+  return null;
+}
+
+// ---- the tool catalogue (single source for tools/list + validation + docs) ----
+const RO = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
+const SYM = { type: "string", maxLength: 12, pattern: "^[A-Za-z0-9]{1,12}$" };
+export const TOOL_DEFS = [
+  { name: "list_symbols", description: "List every asset in the catalogue with its category and whether the key's scopes include it.", inputSchema: { type: "object", properties: {}, additionalProperties: false }, annotations: RO },
+  { name: "search_assets", description: "Search the catalogue by symbol, name, slug, code or category (e.g. 'gold', 'oil', 'crypto'). Returns matching assets and whether the key's scopes include them.", inputSchema: { type: "object", properties: { query: { type: "string", maxLength: 64 } }, required: ["query"], additionalProperties: false }, annotations: RO },
+  { name: "get_prices", description: "Current prices for all assets included in the key's scopes.", inputSchema: { type: "object", properties: {}, additionalProperties: false }, annotations: RO },
+  { name: "get_price", description: "Current price for one asset by symbol (e.g. GOLD). Optional currency (ISO 4217, converted at the current /v1 rates) and unit (one of the asset's own units, e.g. gram or tola for GOLD) convert the quoted price.", inputSchema: { type: "object", properties: { symbol: SYM, currency: { type: "string", maxLength: 3, pattern: "^[A-Za-z]{3}$" }, unit: { type: "string", maxLength: 16 } }, required: ["symbol"], additionalProperties: false }, annotations: RO },
+  { name: "get_history", description: "Daily price history for one asset (date, value, open, high, low).", inputSchema: { type: "object", properties: { symbol: SYM, days: { type: "number", minimum: 1, maximum: 3650 } }, required: ["symbol"], additionalProperties: false }, annotations: RO },
+  { name: "get_rates", description: "Current FX rates (units per 1 USD) used across the API.", inputSchema: { type: "object", properties: {}, additionalProperties: false }, annotations: RO },
+  { name: "convert_currency", description: "Convert an amount between two currencies at the current /v1 rates. Returns the converted amount and the applied cross rate.", inputSchema: { type: "object", properties: { amount: { type: "number", minimum: 0, maximum: 1e12 }, from: { type: "string", maxLength: 3, pattern: "^[A-Za-z]{3}$" }, to: { type: "string", maxLength: 3, pattern: "^[A-Za-z]{3}$" } }, required: ["amount", "from", "to"], additionalProperties: false }, annotations: RO },
+  { name: "convert_units", description: "Convert a quantity between units. With a symbol, the asset's own units are used (e.g. GOLD: gram/ounce/kilo/tola); without one, generic mass (gram…troy_ounce…tola), volume (litre, gallon_us, barrel_oil…) and energy (mmbtu, kwh, therm…) units convert within their dimension.", inputSchema: { type: "object", properties: { amount: { type: "number", minimum: 0, maximum: 1e15 }, from_unit: { type: "string", maxLength: 16 }, to_unit: { type: "string", maxLength: 16 }, symbol: SYM }, required: ["amount", "from_unit", "to_unit"], additionalProperties: false }, annotations: RO },
+  { name: "compare_assets", description: "Side-by-side current price and daily change for 2 to 5 assets, with each price as a ratio of the first asset's price.", inputSchema: { type: "object", properties: { symbols: { type: "array", items: { type: "string" }, minItems: 2, maxItems: 5 } }, required: ["symbols"], additionalProperties: false }, annotations: RO },
+  { name: "get_source", description: "Data-source metadata for one asset: feed type (dedicated live feed, Yahoo exchange feed or manual series), the Yahoo ticker when applicable, the source tag on the current price and the asset's canonical unit.", inputSchema: { type: "object", properties: { symbol: SYM }, required: ["symbol"], additionalProperties: false }, annotations: RO },
+  { name: "get_freshness", description: "Data freshness: with a symbol, that price's timestamp, age in seconds and stale flag; without one, the overview's update time and how many in-scope prices are currently stale.", inputSchema: { type: "object", properties: { symbol: SYM }, additionalProperties: false }, annotations: RO },
+];
+export const TOOL_NAMES = TOOL_DEFS.map((t) => t.name);
