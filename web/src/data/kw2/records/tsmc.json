@@ -12897,7 +12897,8 @@
   "localised": "2026-12-06",
   "wired": "NOT wired — record-building only per task; wiring-delta.json carries the proposals",
   "verified": "record-internal: 0 DENIED-classified phrases lack a denial reason; §8-style self-check run in assemble (see REPORT.md)",
-  "refresh_due": "2027-03-06 or on home-exchange/corporate-action events"
+  "refresh_due": "2027-03-06 or on home-exchange/corporate-action events",
+  "country_layer": "2026-12-07 — per-country layer generated (S2): every published (country x language) cell covered or its emptiness reason recorded in the programme coverage report"
  },
  "notes": [
   "Layer A harvest arrays replicate per language across that language's country combos; phrases[] groups by (lang, text) with markets[] listing every combo carrying the phrase (B0 convention).",
@@ -12905,5 +12906,20 @@
   "No search-volume figures appear anywhere in this record (standards honesty rule): all ranking evidence is relative (autocomplete/harvest rank, SERP incumbency).",
   "Tier-1 markets for this asset: US, TW (home market US first). Tier-2/3 markets inherit via Layer A + composition — stated as inheritance, not mining.",
   "HOME-COMBO HARVEST GAP (verified 2026-12-06): home combo(s) zh-tw carry NO Layer A array for this asset — home-market coverage in this record is Layer C composition + the S2/S7 live-mined forms in local_forms."
- ]
+ ],
+ "country_layer": {
+  "generated": "2026-12-07",
+  "cells_total": 704,
+  "cells_covered_before": 703,
+  "cells_covered_after": 703,
+  "phrases_added": 0,
+  "markets_extended": 0,
+  "names_completed": 0
+ },
+ "gap_denied_reaudit": {
+  "date": "2026-12-07",
+  "gap_wired": {},
+  "gap_kept": 5,
+  "denied_restored": 0
+ }
 }
