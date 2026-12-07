@@ -14,7 +14,7 @@ import { countryName, currencyName, fmt } from "../lib/format";
 import { API, getData } from "../lib/api";
 import { iconHtml } from "../lib/icons";
 import { url, assetHref, isPrimary, pageExists } from "../lib/paths";
-import { allCurrencies, assetName, defaultUnit, hasPrice, local, renderBarLadder, renderBars, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderShopTable, renderSide, renderStats, renderContent, renderTicker, renderHomeCats, renderUsed, renderWeights, unitLabel, type Ctx, renderBrief } from "../lib/render";
+import { allCurrencies, assetName, defaultUnit, hasPrice, local, renderBarLadder, renderBars, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderShopTable, renderSide, renderStats, renderContent, renderTicker, renderHomeCats, renderUsed, renderWeights, statusChipHtml, unitLabel, type Ctx, renderBrief } from "../lib/render";
 
 interface Props { lang: Lang; country: Country; view: "asset" | "home" | "markets" | "rates" | "calc" | "compare"; asset?: Asset | null; tail?: boolean }
 const { lang, country, view, asset = null, tail = false } = Astro.props;
@@ -327,7 +327,7 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
     {isHome && <div class="stack" set:html={homeCatsRest} />}
 
     {view === "asset" && faq.length > 0 && (
-      <section class="card ans"><p>{t(lang, "a1", { a: aName, country: cn, p: priceNow, cur: country.cur, u: uName })}</p><div class="k small"><span class="chip lv"><span class="lv-dot"></span>{kwOf(lang, "live")}</span></div></section>
+      <section class="card ans"><p>{t(lang, "a1", { a: aName, country: cn, p: priceNow, cur: country.cur, u: uName })}</p><div class="k small" set:html={statusChipHtml(lang, it0)} /></section>
     )}
 
     {view === "asset" && a.slug === "gold" && (
