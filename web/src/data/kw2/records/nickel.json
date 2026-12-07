@@ -8760,7 +8760,8 @@
    "source": "S5",
    "evidence": "Google autocomplete hl=hi gl=IN, seed 'निकेल एमसीएक्स', position 6, 2026-12-06",
    "mined_at": "2026-12-06",
-   "satisfiable_by": "GAP: contract-spec facts (lot size) are not stated on the asset page"
+   "satisfiable_by": "GAP: contract-spec facts (lot size) are not stated on the asset page",
+   "gap_reaudit": "2026-12-07: re-audited — the Phase 4 spec block ships for nickel but states the LME lot (6 t); the MCX lot this phrase asks for is not stated, so the phrase stays GAP (wiring it would fail satisfiability)"
   },
   {
    "text": "Nickel price",
@@ -20881,7 +20882,8 @@
   "localised": "2026-12-06",
   "wired": "2026-12-06 (this PR)",
   "verified": "2026-12-06 — check-kw2 OK incl. new §8/§9 record guards (safety line: 10024/56770 harvested tops denylist-dropped), check-wiring OK (215 countries, 97 languages), check-seo OK; full sequential build complete, dist 19,893 files (+0 vs baseline); spot-renders verified on tr-tr (şablon/levha forms in Popular Searches), ar-eg (scrap form renders, نيكل كروم renders nowhere), en-au (AUD + per-kg-Australia forms), id-id (per-kilo form)",
-  "refresh_due": "2027-03-06 or on LME/ID-policy events"
+  "refresh_due": "2027-03-06 or on LME/ID-policy events",
+  "country_layer": "2026-12-07 — per-country layer generated (S2): every published (country x language) cell covered or its emptiness reason recorded in the programme coverage report"
  },
  "notes": [
   "ur-pk Layer A cell is empty and fresh mining (2026-12-06) returned ZERO Urdu-script autocomplete suggestions for 4 seeds (نکل کی قیمت / نکل قیمت / نکل ریٹ آج / نکل پلیٹ, hl=ur gl=PK). Pakistani nickel demand expresses itself in English (en-pk Layer A + S5 are rich: per-kg, plate, scrap forms). ur-pk coverage = ur dict-vocabulary composition (below) + en-pk harvest; no Urdu-script local form was invented.",
@@ -20889,5 +20891,19 @@
   "40 of 443 combos have an empty/missing nickel Layer A cell (fil-* diaspora combos, hi-* diaspora, he-il, am-et, en-au, ur-pk + others). en-au and ur-pk were mined live in this run per the task; the rest inherit Layer C composition and are recorded here as known-empty cells, not silently skipped.",
   "SKIP languages (ru, uk, pl, cs, el) stay dark in both layers by design (kw2.ts SKIP parity); they carry no composed phrases in this record — their disposition is 'dark pending native review', which is a disposition, not an omission.",
   "No search-volume figures appear anywhere in this record (standards honesty rule): all ranking evidence is relative (autocomplete position, harvest rank, SERP incumbency)."
- ]
+ ],
+ "country_layer": {
+  "generated": "2026-12-07",
+  "cells_total": 704,
+  "cells_covered_before": 704,
+  "cells_covered_after": 704,
+  "phrases_added": 0,
+  "markets_extended": 0,
+  "names_completed": 0
+ },
+ "gap_denied_reaudit": {
+  "date": "2026-12-07",
+  "gap_kept": 8,
+  "denied_restored": 0
+ }
 }
