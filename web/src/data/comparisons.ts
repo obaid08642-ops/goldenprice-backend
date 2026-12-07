@@ -34,6 +34,9 @@ export const CMP_UI = {
     byline: "By the Radar Price editorial team · Fact-checked against the sources linked on this page",
     sourcesH: "Sources",
     checked: "Information checked on 1 December 2026",
+    pairH: "Compare two asset prices",
+    pairText: "For asset-against-asset questions, the comparison tool puts any two priced assets side by side: the live ratio between them and their relative performance over 30 days, one year, five years or the full history, in your market's currency. Popular pairs include gold vs silver (the tool's default), Brent vs WTI crude, gold vs Bitcoin and copper vs aluminium.",
+    pairCta: "Open the comparison tool",
   },
   ar: {
     hubTitle: "مقارنة رادار الأسعار مع خدمات الأسعار الأخرى",
@@ -46,6 +49,9 @@ export const CMP_UI = {
     byline: "بقلم فريق تحرير رادار الأسعار · تم التحقق من الحقائق مقابل المصادر المرتبطة في هذه الصفحة",
     sourcesH: "المصادر",
     checked: "تم التحقق من المعلومات في 1 ديسمبر 2026",
+    pairH: "قارن بين سعرَي أصلين",
+    pairText: "لأسئلة أصل مقابل أصل، تضع أداة المقارنة أي أصلين مُسعّرين جنبًا إلى جنب: النسبة الحية بينهما وأداءهما النسبي عبر 30 يومًا أو سنة أو خمس سنوات أو كامل السجل التاريخي، بعملة سوقك. من الأزواج الشائعة: الذهب مقابل الفضة (الافتراضي في الأداة)، خام برنت مقابل خام غرب تكساس، الذهب مقابل بيتكوين، والنحاس مقابل الألومنيوم.",
+    pairCta: "افتح أداة المقارنة",
   },
 } as const;
 
