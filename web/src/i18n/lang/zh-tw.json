@@ -1142,7 +1142,15 @@
   "spec_title": "市場與合約規格",
   "spec_venue": "交易所與交易場所",
   "spec_size": "合約規模",
-  "spec_hours": "交易時間"
+  "spec_hours": "交易時間",
+  "dv_mcp_title": "MCP 伺服器（供 AI 工具使用）",
+  "dv_mcp_intro": "AI 助理和其他 MCP 用戶端可透過模型上下文協定（MCP）直接查詢 Radar Price。該端點使用與 REST API 相同的 API 金鑰，所有工具皆為唯讀。",
+  "dv_mcp_tools": "工具：符號清單、資產搜尋、目前價格、每日歷史、貨幣與單位換算、資產比較，以及資料來源與資料新鮮度後設資料。",
+  "dataset_technique": "價格從公開交易所和市場資料饋送中自動收集，並按參考匯率換算；沒有即時饋送的數據則從所引用的官方來源研究獲得。",
+  "dataset_technique_researched": "數據從所引用的官方來源研究獲得，與每個來源的最新發布進行核對，並在需要貨幣換算時按參考匯率換算。",
+  "u_litre": "公升",
+  "units_weight": "重量",
+  "units_volume": "體積"
  },
  "assets": {
   "solana": "Solana",

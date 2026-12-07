@@ -98,7 +98,10 @@ export function sourceDescriptor(entry, item) {
     canonicalUnit: (entry.units || []).find((u) => u.f === 1)?.key ?? null,
   };
 }
-/** Freshness of one price (or of the whole overview when item is null): age of the price timestamp + the stale flag the pipeline computed. */
+/** Freshness of one price (or of the whole overview when item is null): age of the price timestamp + the stale flag the pipeline computed.
+ * §16 deepening: the Phase 5 data status (near-real-time / periodic / delayed)
+ * and the expected update interval the overview item carries ride along, so a
+ * client can tell a monthly series from a broken feed. */
 export function freshnessDescriptor(item, overviewUpdated, now = Date.now()) {
   const t = item ? item.t ?? null : overviewUpdated ?? null;
   return {
@@ -106,6 +109,22 @@ export function freshnessDescriptor(item, overviewUpdated, now = Date.now()) {
     priceTimestamp: t,
     ageSeconds: t ? Math.max(0, Math.round((now - t) / 1000)) : null,
     stale: item ? !!item.stale : null,
+    status: item?.status ?? null,
+    expectedIntervalSec: item?.updateIntervalSec ?? null,
+  };
+}
+/** The Phase 5 source-registry record for an asset (the record GET /api/sources
+ * serves and the asset page's source line renders), shaped for MCP output.
+ * Input is a data-sources.js assetSource() record; null in → null out. */
+export function registryDescriptor(reg) {
+  if (!reg) return null;
+  return {
+    primarySource: reg.primarySource ?? null,
+    backupSource: reg.backupSource ?? null,
+    sourceUrl: reg.sourceUrl ?? null,
+    updateFrequency: reg.updateFrequency ?? null,
+    licensing: reg.licensing ?? null,
+    transformation: reg.transformation ?? null,
   };
 }
 
@@ -158,7 +177,7 @@ export const TOOL_DEFS = [
   { name: "convert_currency", description: "Convert an amount between two currencies at the current /v1 rates. Returns the converted amount and the applied cross rate.", inputSchema: { type: "object", properties: { amount: { type: "number", minimum: 0, maximum: 1e12 }, from: { type: "string", maxLength: 3, pattern: "^[A-Za-z]{3}$" }, to: { type: "string", maxLength: 3, pattern: "^[A-Za-z]{3}$" } }, required: ["amount", "from", "to"], additionalProperties: false }, annotations: RO },
   { name: "convert_units", description: "Convert a quantity between units. With a symbol, the asset's own units are used (e.g. GOLD: gram/ounce/kilo/tola); without one, generic mass (gram…troy_ounce…tola), volume (litre, gallon_us, barrel_oil…) and energy (mmbtu, kwh, therm…) units convert within their dimension.", inputSchema: { type: "object", properties: { amount: { type: "number", minimum: 0, maximum: 1e15 }, from_unit: { type: "string", maxLength: 16 }, to_unit: { type: "string", maxLength: 16 }, symbol: SYM }, required: ["amount", "from_unit", "to_unit"], additionalProperties: false }, annotations: RO },
   { name: "compare_assets", description: "Side-by-side current price and daily change for 2 to 5 assets, with each price as a ratio of the first asset's price.", inputSchema: { type: "object", properties: { symbols: { type: "array", items: { type: "string" }, minItems: 2, maxItems: 5 } }, required: ["symbols"], additionalProperties: false }, annotations: RO },
-  { name: "get_source", description: "Data-source metadata for one asset: feed type (dedicated live feed, Yahoo exchange feed or manual series), the Yahoo ticker when applicable, the source tag on the current price and the asset's canonical unit.", inputSchema: { type: "object", properties: { symbol: SYM }, required: ["symbol"], additionalProperties: false }, annotations: RO },
-  { name: "get_freshness", description: "Data freshness: with a symbol, that price's timestamp, age in seconds and stale flag; without one, the overview's update time and how many in-scope prices are currently stale.", inputSchema: { type: "object", properties: { symbol: SYM }, additionalProperties: false }, annotations: RO },
+  { name: "get_source", description: "Data-source metadata for one asset: feed type (dedicated live feed, Yahoo exchange feed or manual series), the Yahoo ticker when applicable, the source tag on the current price, the asset's canonical unit, and the Phase 5 source-registry record (primary and backup source names, source URL, update frequency, licensing and transformation).", inputSchema: { type: "object", properties: { symbol: SYM }, required: ["symbol"], additionalProperties: false }, annotations: RO },
+  { name: "get_freshness", description: "Data freshness: with a symbol, that price's timestamp, age in seconds, stale flag, Phase 5 data status and expected update interval; without one, the overview's update time and how many in-scope prices are currently stale.", inputSchema: { type: "object", properties: { symbol: SYM }, additionalProperties: false }, annotations: RO },
 ];
 export const TOOL_NAMES = TOOL_DEFS.map((t) => t.name);

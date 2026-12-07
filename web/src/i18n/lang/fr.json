@@ -469,7 +469,15 @@
   "spec_title": "Spécifications du marché et du contrat",
   "spec_venue": "Bourse et lieu de négociation",
   "spec_size": "Taille du contrat",
-  "spec_hours": "Heures de négociation"
+  "spec_hours": "Heures de négociation",
+  "dv_mcp_title": "Serveur MCP (pour les outils d'IA)",
+  "dv_mcp_intro": "Les assistants IA et autres clients MCP peuvent interroger Radar Price directement via le Model Context Protocol (MCP). Le point d'accès utilise la même clé API que l'API REST, et tous les outils sont en lecture seule.",
+  "dv_mcp_tools": "Outils : liste des symboles, recherche d'actifs, prix actuels, historique quotidien, conversion de devises et d'unités, comparaison d'actifs, et métadonnées de source et de fraîcheur des données.",
+  "dataset_technique": "Les prix sont collectés automatiquement auprès de bourses publiques et de flux de données de marché, puis convertis aux taux de change de référence ; les chiffres sans flux en direct sont recherchés dans la source officielle citée.",
+  "dataset_technique_researched": "Les chiffres sont recherchés dans les sources officielles citées, vérifiés par rapport à la dernière publication de chaque source et convertis aux taux de change de référence lorsqu'une conversion de devise s'applique.",
+  "u_litre": "litre",
+  "units_weight": "Poids",
+  "units_volume": "Volume"
  },
  "content": {
   "cobalt": {

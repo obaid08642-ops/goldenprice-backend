@@ -1,6 +1,6 @@
 import { ASSETS, CORE, TAIL } from "../data/assets";
 import { COUNTRIES, langsFor, allLangsFor } from "../data/countries";
-import { HOST_BASE, IS_WORLD, LANG_CODES, absLangUrl } from "../data/languages";
+import { CURRENT_HOST, HOST_BASE, IS_WORLD, LANG_CODES, absLangUrl, hostOf } from "../data/languages";
 import { getData } from "../lib/api";
 import { url, pageExists } from "../lib/paths";
 import { COMPARISONS } from "../data/comparisons";
@@ -28,7 +28,19 @@ export async function GET({ site, params }: { site?: URL; params: { lang: string
   };
   const lm = (d: string) => (d ? `<lastmod>${d}</lastmod>` : "");
   const out: string[] = [];
-  for (const c of COUNTRIES) {
+  // Host rule (S5 audit fix): a sitemap file lists only URLs whose
+  // canonical host is THIS build's host. English's canonical host is the
+  // apex, yet the world build still generates sitemap-en.xml (the file
+  // must exist — the world sitemap index lists it, and the world's
+  // English city pages belong in it), so for a language owned by the
+  // other host every absLangUrl-based section below is skipped and only
+  // the city block — whose <loc>s are this host's by construction —
+  // remains. Cross-host URLs still appear as xhtml:link hreflang
+  // alternates inside entries, per the Phase 7 reciprocity rules; only
+  // <loc> ownership changes. On the main build every language is
+  // main-owned, so nothing changes there.
+  const ownHost = hostOf(lang) === CURRENT_HOST;
+  for (const c of ownHost ? COUNTRIES : []) {
     if (!langsFor(c).includes(lang)) continue;
     for (const s of slugs.filter((x) => pageExists(lang, c, x, slugs))) {
       const alts = allLangsFor(c).map((l) => `<xhtml:link rel="alternate" hreflang="${l}-${c.code}" href="${absLangUrl(l, url(l, c.code, s))}"/>`).join("") + `<xhtml:link rel="alternate" hreflang="x-default" href="${absLangUrl("en", url("en", c.code, s))}"/>`;
@@ -55,14 +67,14 @@ export async function GET({ site, params }: { site?: URL; params: { lang: string
   const ptnExtra = lang === "en" || lang === "ar" ? [`/${lang}/partners/`] : [];
   // Data-driven global pages follow the data pages' lastmod rule; TAIL asset
   // pages use their own asset date, like the country asset pages above.
-  for (const e of [`/${lang}/p/`, `/${lang}/forecast/gold/`, `/${lang}/currencies/`, `/${lang}/news/`])
+  if (ownHost) for (const e of [`/${lang}/p/`, `/${lang}/forecast/gold/`, `/${lang}/currencies/`, `/${lang}/news/`])
     out.push(`<url><loc>${absLangUrl(lang, e)}</loc>${lm(dataDay)}</url>`);
-  for (const a of TAIL.filter(has))
+  if (ownHost) for (const a of TAIL.filter(has))
     out.push(`<url><loc>${absLangUrl(lang, `/${lang}/p/${a.slug}/`)}</loc>${lm(assetDay(a.slug))}</url>`);
   // Editorial pages carry no lastmod (the §7.2 policy above). "methodology"
   // ships in the Phase 4 delta; this entry takes effect on the combined
   // tree, where Phase 4 merges ahead of this change (phase merge order).
   const extra = [`/${lang}/developers/`, `/${lang}/my-gold/`, ...["about", "terms", "privacy", "disclaimer", "cookies", "contact", "methodology"].map((p) => `/${lang}/${p}/`), ...cmpExtra, ...delExtra, ...svcExtra, ...ptnExtra];
-  for (const e of extra) out.push(`<url><loc>${absLangUrl(lang, e)}</loc></url>`);
+  if (ownHost) for (const e of extra) out.push(`<url><loc>${absLangUrl(lang, e)}</loc></url>`);
   return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${out.join("")}</urlset>`, { headers: { "Content-Type": "application/xml" } });
 }

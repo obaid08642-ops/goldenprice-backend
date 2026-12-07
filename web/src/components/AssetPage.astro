@@ -12,6 +12,8 @@ import { SPECS, VENUE_HOURS } from "../data/specs";
 import { kwOf, t } from "../i18n/ui";
 import { countryName, currencyName, fmt } from "../lib/format";
 import { API, getData } from "../lib/api";
+import { CATALOG } from "../../../catalog.js";
+import { assetSource } from "../../../data-sources.js";
 import { iconHtml } from "../lib/icons";
 import { url, assetHref, isPrimary, pageExists } from "../lib/paths";
 import { allCurrencies, assetName, defaultUnit, hasPrice, local, renderBarLadder, renderBars, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderShopTable, renderSide, renderStats, renderContent, renderTicker, renderHomeCats, renderUsed, renderWeights, statusChipHtml, unitLabel, type Ctx, renderBrief } from "../lib/render";
@@ -109,6 +111,14 @@ if (view === "asset" && faq.length) {
 // the keyword records' mined venue facts; contract size renders only where
 // the asset's own record states the figure.
 const spec = view === "asset" ? SPECS[a.slug] : undefined;
+// §8.4 / P4-a: the asset's primary source, from the Phase 5 source registry
+// (data-sources.js — the same module GET /api/sources serves, generated from
+// the catalog, so the page line cannot drift from the registry). Rendered as
+// a source line under the hero; the hero itself already carries the live
+// "updated" age chip. The registry is used rather than the overview item's
+// raw src tag, whose vocabulary includes non-provider tags (history,
+// backfill) that are not display-grade source names.
+const srcInfo = view === "asset" ? assetSource((CATALOG as any[]).find((x) => x.sym === a.sym)!) : null;
 const dataDate = data.updated ? new Date(data.updated).toISOString() : null;
 const jsonld: unknown[] = [
   { "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: lang, url: site + pagePath, ...(dataDate ? { dateModified: dataDate } : {}) },
@@ -117,7 +127,7 @@ const jsonld: unknown[] = [
 if (faq.length) jsonld.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, ans]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: ans } })) });
 const it0 = view === "asset" ? data.items[a.sym] : undefined;
 const itemDate = it0?.t ? new Date(it0.t).toISOString() : dataDate;
-if (it0?.price != null) jsonld.push({ "@context": "https://schema.org", "@type": "Dataset", name: title, description: `${description} ${t(lang, "a3")}`, license: `${site}/${lang}/terms/`, inLanguage: lang, url: site + pagePath, creator: { "@type": "Organization", name: "Radar Price" }, ...(itemDate ? { dateModified: itemDate } : {}), ...(it0.since && itemDate ? { temporalCoverage: `${it0.since}/${itemDate.slice(0, 10)}` } : {}), ...(!tail ? { spatialCoverage: { "@type": "Place", name: cn, address: { "@type": "PostalAddress", addressCountry: country.code } } } : {}), variableMeasured: [...(!tail && !isIdx ? [{ "@type": "PropertyValue", name: aName, value: local(c, a, unit), unitText: country.cur }] : []), { "@type": "PropertyValue", name: aName, value: it0.price, unitText: a.nativeCur ?? "USD" }], distribution: { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${API}/api/history/${a.sym}` } });
+if (it0?.price != null) jsonld.push({ "@context": "https://schema.org", "@type": "Dataset", name: title, description: `${description} ${t(lang, "a3")}`, license: `${site}/${lang}/terms/`, inLanguage: lang, url: site + pagePath, creator: { "@type": "Organization", name: "Radar Price" }, measurementTechnique: t(lang, "dataset_technique"), ...(itemDate ? { dateModified: itemDate } : {}), ...(it0.since && itemDate ? { temporalCoverage: `${it0.since}/${itemDate.slice(0, 10)}` } : {}), ...(!tail ? { spatialCoverage: { "@type": "Place", name: cn, address: { "@type": "PostalAddress", addressCountry: country.code } } } : {}), variableMeasured: [...(!tail && !isIdx ? [{ "@type": "PropertyValue", name: aName, value: local(c, a, unit), unitText: country.cur }] : []), { "@type": "PropertyValue", name: aName, value: it0.price, unitText: a.nativeCur ?? "USD" }], distribution: { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${API}/api/history/${a.sym}` } });
 
 const isHome = view === "home";
 // The home tools band sits between the metals sections and Energy (owner
@@ -326,6 +336,10 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
 
     {isHome && <div class="stack" set:html={homeCatsRest} />}
 
+    {view === "asset" && srcInfo && (
+      <p class="k small">{t(lang, "source_note", { s: srcInfo.primarySource })}</p>
+    )}
+
     {view === "asset" && faq.length > 0 && (
       <section class="card ans"><p>{t(lang, "a1", { a: aName, country: cn, p: priceNow, cur: country.cur, u: uName })}</p><div class="k small" set:html={statusChipHtml(lang, it0)} /></section>
     )}
@@ -458,8 +472,8 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
           <div class="row"><span>{t(lang, "roi_profit")}</span><b class="n" id="roi-p"></b></div><div class="row"><span>{t(lang, "roi_pct")}</span><b class="n" id="roi-r"></b></div></section>
         <section class="card" id="units"><h2>{t(lang, "units_title")}</h2>
           <div class="conv"><label>{t(lang, "units_value")}<input id="un-v" type="number" inputmode="decimal" value="1" min="0" step="any" /></label>
-            <label>{t(lang, "units_from")}<select id="un-f"><option value="31.1035">{t(lang, "u_ounce")} (troy)</option><option value="1" selected>{t(lang, "u_gram")}</option><option value="1000">{t(lang, "u_kilo")}</option><option value="11.6638">{t(lang, "u_tola")}</option><option value="453.592">{t(lang, "u_lb")}</option></select></label>
-            <label>{t(lang, "units_to")}<select id="un-t"><option value="31.1035">{t(lang, "u_ounce")} (troy)</option><option value="1">{t(lang, "u_gram")}</option><option value="1000">{t(lang, "u_kilo")}</option><option value="11.6638" selected>{t(lang, "u_tola")}</option><option value="453.592">{t(lang, "u_lb")}</option></select></label></div>
+            <label>{t(lang, "units_from")}<select id="un-f"><optgroup label={t(lang, "units_weight")}><option value="31.1035" data-dim="w">{t(lang, "u_ounce")} (troy)</option><option value="1" data-dim="w" selected>{t(lang, "u_gram")}</option><option value="1000" data-dim="w">{t(lang, "u_kilo")}</option><option value="11.6638" data-dim="w">{t(lang, "u_tola")}</option><option value="453.592" data-dim="w">{t(lang, "u_lb")}</option></optgroup><optgroup label={t(lang, "units_volume")}><option value="158.987294928" data-dim="v">{t(lang, "u_barrel")}</option><option value="1" data-dim="v">{t(lang, "u_litre")}</option><option value="3.785411784" data-dim="v">{t(lang, "u_gallon")}</option></optgroup></select></label>
+            <label>{t(lang, "units_to")}<select id="un-t"><optgroup label={t(lang, "units_weight")}><option value="31.1035" data-dim="w">{t(lang, "u_ounce")} (troy)</option><option value="1" data-dim="w">{t(lang, "u_gram")}</option><option value="1000" data-dim="w">{t(lang, "u_kilo")}</option><option value="11.6638" data-dim="w">{t(lang, "u_tola")}</option><option value="453.592" data-dim="w">{t(lang, "u_lb")}</option></optgroup><optgroup label={t(lang, "units_volume")}><option value="158.987294928" data-dim="v">{t(lang, "u_barrel")}</option><option value="1" data-dim="v">{t(lang, "u_litre")}</option><option value="3.785411784" data-dim="v">{t(lang, "u_gallon")}</option></optgroup></select></label></div>
           <div class="conv-out"><div class="big n" id="un-out"></div></div></section>
         <section class="card" id="scrap"><h2>{t(lang, "scrap_title")}</h2>
           <div class="conv"><label>{t(lang, "calc_weight")}<input id="sc-w" type="number" inputmode="decimal" value="10" min="0" step="any" /></label>

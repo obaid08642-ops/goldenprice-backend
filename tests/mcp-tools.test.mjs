@@ -2,7 +2,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { CATALOG } from "../catalog.js";
-import { TOOL_DEFS, TOOL_NAMES, convertQuantity, convertCatalogQuantity, priceInUnit, convertCurrencyAmount, searchCatalog, compareRows, sourceDescriptor, freshnessDescriptor, validateArgs } from "../mcp-tools.js";
+import { TOOL_DEFS, TOOL_NAMES, convertQuantity, convertCatalogQuantity, priceInUnit, convertCurrencyAmount, searchCatalog, compareRows, sourceDescriptor, freshnessDescriptor, registryDescriptor, validateArgs } from "../mcp-tools.js";
+import { assetSource } from "../data-sources.js";
 
 const BY = Object.fromEntries(CATALOG.map((c) => [c.sym, c]));
 const GOLD = BY.GOLD, NICKEL = BY.NICKEL;
@@ -89,4 +90,26 @@ test("validateArgs: required, patterns, ranges, unknown keys", () => {
   assert.match(validateArgs(def.compare_assets, { symbols: ["GOLD", 7] }), /short strings/);
   assert.equal(validateArgs(def.get_history, { symbol: "GOLD", days: 30 }), null);
   assert.match(validateArgs(def.get_history, { symbol: "GOLD", days: 99999 }), /<= 3650/);
+});
+
+test("freshnessDescriptor: Phase 5 status + expected interval ride along (§16 deepening)", () => {
+  const now = 1_700_000_000_000;
+  const f = freshnessDescriptor({ t: now - 90_000, stale: false, status: "periodic", updateIntervalSec: 2592000 }, now - 60_000, now);
+  assert.equal(f.status, "periodic");
+  assert.equal(f.expectedIntervalSec, 2592000);
+  const bare = freshnessDescriptor({ t: now, stale: false }, now, now);
+  assert.equal(bare.status, null);
+  assert.equal(bare.expectedIntervalSec, null);
+});
+
+test("registryDescriptor: shapes the Phase 5 registry record, null-safe (§16 deepening)", () => {
+  const reg = registryDescriptor(assetSource(GOLD));
+  assert.equal(reg.primarySource, "Twelve Data");
+  assert.equal(reg.backupSource, "Yahoo Finance");
+  assert.equal(reg.sourceUrl, "https://twelvedata.com");
+  assert.match(reg.updateFrequency, /Twelve Data/);
+  assert.ok(reg.licensing.length > 0);
+  assert.ok(reg.transformation.length > 0);
+  assert.equal(registryDescriptor(assetSource(NICKEL)).backupSource, "Trading Economics (public page scrape)");
+  assert.equal(registryDescriptor(null), null);
 });
