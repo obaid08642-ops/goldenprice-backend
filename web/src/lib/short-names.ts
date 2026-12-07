@@ -1,7 +1,7 @@
 import { countryName, currencyName } from "./format";
 import type { Lang } from "../data/languages";
 
-// Switcher-only short display names (owner request 2026-12-07).
+// Switcher-only short display names (owner requests 2026-12-07, two passes).
 //
 // The header country switcher (layouts/Base.astro) renders one row per
 // country: flag, country name, and a second line "currency name · CODE".
@@ -9,7 +9,7 @@ import type { Lang } from "../data/languages";
 // ICU names are far too long for that row — BAM's name exceeds 28 chars in
 // 75 of the 97 shipped languages (Arabic: «مارك البوسنة والهرسك قابل
 // للتحويل», 33), and Hong Kong / Macao carry a spelled-out "SAR China"
-// qualifier in 19 / 13 languages. The rows truncated mid-phrase and the
+// qualifier in dozens of languages. The rows truncated mid-phrase and the
 // panel had to be sized for the longest sentence.
 //
 // The maps below swap ONLY those names, ONLY for the switcher, for the
@@ -17,7 +17,8 @@ import type { Lang } from "../data/languages";
 // place name without the SAR qualifier). Everything else — page content,
 // tables, titles, JSON-LD, the /boot statics, SEO text — keeps the full
 // official Intl names via lib/format.ts, which this module never changes:
-// the wrappers consult the map first and fall back to format.ts untouched.
+// the wrappers consult the map first, then the parenthetical rule below,
+// and otherwise fall back to format.ts untouched.
 //
 // Keyed by ISO code, then by site language code. A missing entry is the
 // normal case (ICU name already fits) — not an error. Locales whose ICU
@@ -26,6 +27,21 @@ import type { Lang } from "../data/languages";
 // short form of the string they actually render. Languages with no entry
 // here keep the full ICU name and the row's ellipsis handles it (see
 // .dd-nm / .dd-cu in styles/global.css).
+//
+// PASS 2 (owner's second round, same day) adds:
+//  - his named trims: AE «الإمارات العربية المتحدة» → «الإمارات العربية»,
+//    SA «المملكة العربية السعودية» → «السعودية», PGK dropping «الجديدة»,
+//    TTD dropping "and Tobago" from the CURRENCY name, CF in Arabic with
+//    جمهورية abbreviated, MO dropping «الخاصة», HK dropping its
+//    parenthetical — each applied in Arabic + English + every language
+//    where the same long form measurably appears and a genuinely used
+//    short form can be stated (never an invented name; the two Congos and
+//    the two Koreas stay fully distinguishable — see the rule guard).
+//  - Hong Kong / Macao bare-stem overrides for EVERY language whose CLDR
+//    form carries a parenthetical or an SAR suffix/abbreviation (pass 1
+//    covered only the over-threshold ones). Each value is the place-name
+//    stem exactly as it appears inside that language's CLDR string.
+//  - a trailing-parenthetical rule in the wrappers (below).
 export const SHORT_CURRENCY_NAMES: Record<string, Partial<Record<Lang, string>>> = {
   // Bosnia-Herzegovina Convertible Mark — over 28 chars in 75 languages.
   BAM: {
@@ -55,7 +71,8 @@ export const SHORT_CURRENCY_NAMES: Record<string, Partial<Record<Lang, string>>>
     ny: "Convertible Mark",
   },
   // São Tomé & Príncipe Dobra — the currency is simply "the dobra".
-  STN: { ar: "دوبرا", en: "Dobra", pt: "Dobra", pl: "Dobra" },
+  // (my: the stem «ဒိုဘရာ» is the last word of the CLDR string.)
+  STN: { ar: "دوبرا", en: "Dobra", pt: "Dobra", pl: "Dobra", my: "ဒိုဘရာ" },
   // Netherlands Antillean Guilder — common short name drops "Netherlands".
   ANG: {
     en: "Antillean Guilder",
@@ -84,48 +101,213 @@ export const SHORT_CURRENCY_NAMES: Record<string, Partial<Record<Lang, string>>>
   // CFP Franc — Russian/Ukrainian CLDR spell out "French Pacific franc";
   // «Франк КФП» is the standard short name. Hungarian mirrors the CFP form.
   XPF: { ru: "Франк КФП", uk: "Франк КФП", hu: "CFP frank" },
+  // Papua New Guinea Kina — pass 2, owner-directed: drop the "New"
+  // qualifier from the CURRENCY name («كينا بابوا غينيا الجديدة» →
+  // «كينا بابوا غينيا»), applied where the qualifier is a separable word
+  // and the result still names the country. English is deliberately NOT
+  // overridden: at 22 chars it fits, and "Papua Guinean" without "New"
+  // would point at the Indonesian province of Papua — a different place.
+  PGK: {
+    ar: "كينا بابوا غينيا",
+    ha: "Kina na ƙasar Papua Guinea",
+    ig: "Ego Kina obodo Papua Guinea",
+    lt: "Papua Gvinėjos kina",
+  },
+  // Trinidad & Tobago Dollar — pass 2, owner-directed: drop the second
+  // island from the CURRENCY name («دولار ترينداد وتوباغو» →
+  // «دولار ترينيداد»); the COUNTRY name keeps both islands. Applied in
+  // Arabic + English + every over-threshold language where "and Tobago"
+  // is a separable phrase (Polish/Czech CLDR already use the
+  // Trinidad-only adjective unaided). Each value is the CLDR string with
+  // the "and Tobago" segment removed, in the string's own spelling.
+  // Fused adjectival forms (de, sr, hr, sk, …) and under-threshold forms
+  // keep the full name — rewriting their morphology would invent names.
+  TTD: {
+    ar: "دولار ترينداد",
+    en: "Trinidad Dollar",
+    el: "Δολάριο Τρινιντάντ",
+    sq: "Dollari i Trinidadit",
+    my: "ထရီနီဒတ် ဒေါ်လာ",
+    ha: "Dalar ƙasar Trinidad",
+    ta: "டிரினிடாட் டாலர்",
+    fi: "Trinidadin dollari",
+    fil: "Dolyar ng Trinidad",
+    km: "ដុល្លារ​ទ្រីនីដាដ",
+    kn: "ಟ್ರಿನಿಡಾಡ್ ಡಾಲರ್",
+    mn: "Тринидад доллар",
+    so: "Doolarka Tirinidad",
+    te: "ట్రినిడాడ్ డాలర్",
+    ml: "ട്രിനിഡാഡ് ഡോളർ",
+  },
 };
 
 export const SHORT_COUNTRY_NAMES: Record<string, Partial<Record<Lang, string>>> = {
-  // Hong Kong — CLDR appends a spelled-out "SAR China" qualifier in 19
-  // languages; the bare place name (the CLDR stem, unchanged) is the
-  // universally used short form.
+  // Hong Kong — bare place name in EVERY language whose CLDR form carries
+  // a parenthetical, an SAR abbreviation (SAR/RAE/SRA/DAK/ZAO/…) or a
+  // spelled-out SAR qualifier (pass 1: the 19 over-threshold languages;
+  // pass 2: the rest). Each value is the place-name stem exactly as it
+  // appears inside that language's CLDR string. Languages not listed
+  // (zh, ja, ko, ru, tg, uz, ca, my, …) reach the same bare stem through
+  // the parenthetical rule in the wrapper below, or are already bare.
   HK: {
     ar: "هونغ كونغ",
+    en: "Hong Kong",
+    es: "Hong Kong",
+    fr: "Hong Kong",
     de: "Hongkong",
+    pt: "Hong Kong",
+    id: "Hong Kong",
     hi: "हाँग काँग",
     vi: "Hồng Kông",
     th: "ฮ่องกง",
+    nl: "Hongkong",
+    pl: "Hongkong",
+    ro: "Hong Kong",
+    el: "Χονγκ Κονγκ",
+    cs: "Hongkong",
+    uk: "Гонконг",
     fa: "هنگ‌کنگ",
+    ms: "Hong Kong",
+    sw: "Hong Kong",
     he: "הונג קונג",
+    sr: "Hongkong",
+    bg: "Хонконг",
+    hr: "Hong Kong",
+    sk: "Hongkong",
     fi: "Hongkong",
     az: "Honq Konq",
     ne: "हङकङ",
     si: "හොංකොං",
+    fil: "Hong Kong",
+    am: "ሆንግ ኮንግ",
+    ml: "ഹോങ്കോങ്",
+    km: "ហុងកុង",
+    ta: "ஹாங்காங்",
     ka: "ჰონკონგი",
+    as: "হং কং",
+    gn: "Hong Kong",
     ha: "Hong Kong",
+    ht: "Hong Kong",
     jv: "Hong Kong",
+    ceb: "Hong Kong",
+    mad: "Hong Kong",
+    min: "Hong Kong",
+    ilo: "Hong Kong",
+    hil: "Hong Kong",
+    tt: "Гонконг",
+    bal: "Hong Kong",
+    kn: "ಹಾಂಗ್ ಕಾಂಗ್",
+    lo: "ຮົງກົງ",
     mn: "Хонг-Конг",
+    mr: "हाँगकाँग",
+    or: "ହଂ କଂ",
+    pa: "ਹਾਂਗ ਕਾਂਗ",
+    qu: "Hong Kong",
+    ti: "ሆንግ ኮንግ",
     yo: "Hong Kong",
+    om: "Hoong Koong",
     sl: "Hongkong",
     lt: "Honkongas",
     lv: "Honkonga",
+    // Second marker sweep: short forms that still carried an "SAR"
+    // suffix/prefix or a spelled-out SAR word (several are under the
+    // length thresholds, which is why the first sweep missed them).
+    // Stems as spelled inside each CLDR string (zu/xh keep their noun
+    // prefix; et takes the nominative of its genitive stem).
+    sv: "Hongkong",
+    da: "Hongkong",
+    no: "Hongkong",
+    et: "Hongkong",
+    ur: "ہانگ کانگ",
+    ps: "هانګ کانګ",
+    sd: "هانگ ڪانگ",
+    gu: "હોંગકોંગ",
+    ku: "Hong Kong",
+    te: "హాంకాంగ్",
+    ig: "Hong Kong",
+    ny: "Hong Kong",
+    zu: "i-Hong Kong",
+    xh: "EHong Kong",
   },
-  // Macao — same SAR-qualifier pattern in 13 languages; bare place name.
+  // Macao — same SAR-qualifier pattern; same stem treatment as HK.
+  // Arabic follows the owner's pass-2 form: the CLDR string
+  // «منطقة ماكاو الإدارية الخاصة» with «الخاصة» dropped (CLDR's own
+  // spelling «ماكاو» kept). Languages not listed reach the bare stem via
+  // the parenthetical rule or are already bare.
   MO: {
+    ar: "منطقة ماكاو الإدارية",
+    en: "Macao",
+    es: "Macao",
+    fr: "Macao",
+    de: "Macau",
+    pt: "Macau",
+    id: "Makau",
     hi: "मकाऊ",
     vi: "Macao",
     th: "มาเก๊า",
+    nl: "Macau",
+    pl: "Makau",
+    ro: "Macao",
+    sr: "Makao",
+    fa: "ماکائو",
+    he: "מקאו",
+    bg: "Макао",
     fi: "Macao",
+    hy: "Մակաո",
     ne: "मकाउ",
     si: "මැකාවු",
+    am: "ማካኦ",
+    ml: "മക്കാവു",
+    km: "ម៉ាកាវ",
+    ta: "மகாவ்",
     ka: "მაკაო",
+    as: "মাকাও",
     ha: "Macao",
     jv: "Makau",
+    tt: "Макао",
+    kn: "ಮಕಾವು",
+    lo: "ມາກາວ",
     mn: "Макао",
+    or: "ମାକାଉ",
+    ti: "ማካው",
+    yo: "Macao",
+    om: "Maka’oo",
     sl: "Makav",
     lt: "Makao",
     lv: "Makao",
+    et: "Macau",
+    // Second marker sweep, same treatment as HK (stems as spelled in
+    // each CLDR string; zu/xh keep their noun prefix).
+    el: "Μακάο",
+    cs: "Macao",
+    sv: "Macao",
+    sk: "Macao",
+    da: "Macao",
+    no: "Macao",
+    uk: "Макао",
+    ur: "مکاؤ",
+    ps: "مکاو",
+    sd: "مڪائو",
+    gu: "મકાઉ",
+    ku: "Makao",
+    te: "మకావ్",
+    ms: "Macau",
+    sw: "Makau",
+    hr: "Makao",
+    fil: "Macau",
+    gn: "Macao",
+    ht: "Macao",
+    ig: "Macao",
+    ceb: "Macao",
+    mad: "Macao",
+    min: "Macao",
+    ilo: "Macao",
+    hil: "Macao",
+    bal: "Macao",
+    ny: "Macao",
+    qu: "Macao",
+    zu: "i-Macau",
+    xh: "EMacao",
   },
   // St. Vincent & Grenadines — over 30 chars in 14 languages; short forms
   // exist for these four (the rest keep the full name + ellipsis).
@@ -135,20 +317,83 @@ export const SHORT_COUNTRY_NAMES: Record<string, Partial<Record<Lang, string>>> 
     hu: "Saint Vincent",
     lt: "Šventasis Vincentas",
   },
+  // United Arab Emirates — pass 2, owner-directed: drop «المتحدة»
+  // (Arabic only; the other languages' forms fit or have no statable
+  // short — hy/ka at 31 chars are listed in the PR body as left).
+  AE: { ar: "الإمارات العربية" },
+  // Saudi Arabia — pass 2, owner-directed: «المملكة العربية السعودية» →
+  // «السعودية», the standard Arabic short name (Arabic only; every other
+  // language's form is already short — en "Saudi Arabia" is 12 chars).
+  SA: { ar: "السعودية" },
+  // Central African Republic — pass 2. Arabic takes the owner's
+  // abbreviation «ج. أفريقيا الوسطى» (جمهورية → ج.) rather than the bare
+  // «أفريقيا الوسطى», which also names the wider Central Africa region —
+  // the abbreviation keeps the country unambiguous. Russian/Ukrainian
+  // take «ЦАР», the standard abbreviation in both languages' media.
+  CF: { ar: "ج. أفريقيا الوسطى", ru: "ЦАР", uk: "ЦАР" },
+};
+
+// Trailing-parenthetical rule (pass 2): CLDR appends a parenthesised
+// gloss to a handful of names — "(Burma)" after Myanmar in ~85 languages,
+// "(SAR)"/"(China)" after Hong Kong and Macao, "(BCEAO)"/"(BEAC)" after
+// the CFA francs, the ISO code itself after BAM (ja) and VES (bg). In the
+// switcher row the gloss is noise (the row's flag + code carry the
+// identity), so the wrappers strip a TRAILING parenthetical when no
+// override is registered. The strip never fires for the pairs below,
+// where the parenthetical is load-bearing:
+//  - CD/CG (bg, lv, si, tt, or, qu): stripping would leave BOTH Congos as
+//    bare "Конго"/"Kongo" (or CD bare against CG's already-bare qu form)
+//    — the two Congos must stay distinguishable. Japanese is NOT excluded:
+//    there the results stay full distinct names («コンゴ民主共和国» vs
+//    «コンゴ共和国»).
+//  - VG (ru, ky): "(UK)" is the only distinguisher from the US Virgin
+//    Islands; a bare «Виргинские о-ва» would misidentify the country.
+//  - PF (ky): "(French)" is the country's distinguishing qualifier —
+//    bare «Полинезия» names the wider region, not the country.
+//  - XPF (ta, pa): "(CFP)" is the currency's own defining acronym, part
+//    of its name (and the forms are short already).
+// The exhaustive smoke test re-verifies the guard mechanically: after
+// overrides + rule, no two countries share a switcher name in any
+// language, and no two currencies do either — except XOF/XAF, whose
+// stripped forms coincide at "franc CFA"/"CFA-Franc" because both
+// currencies genuinely carry that one common name (the row's ISO code
+// distinguishes them, exactly as in real-world usage and in the pass-1
+// Spanish overrides).
+const PAREN_STRIP_OFF_COUNTRIES: Record<string, readonly string[]> = {
+  CD: ["bg", "lv", "si", "tt", "or", "qu"],
+  CG: ["bg", "lv"],
+  VG: ["ru", "ky"],
+  PF: ["ky"],
+};
+const PAREN_STRIP_OFF_CURRENCIES: Record<string, readonly string[]> = {
+  XPF: ["ta", "pa"],
+};
+
+const stripTrailingParen = (name: string): string => {
+  const s = name.replace(/\s*\([^()]*\)\s*$/, "").trim();
+  return s.length > 0 ? s : name;
 };
 
 /** Currency name for the header country switcher ONLY: short-name override
- * when one is registered, otherwise the full Intl name from format.ts. */
+ * when one is registered, else the Intl name with a trailing parenthetical
+ * gloss stripped (unless excluded above), else the full Intl name. */
 export const switcherCurrencyName = (lang: Lang, cur: string): string => {
   const short = SHORT_CURRENCY_NAMES[cur]?.[lang];
   if (short) return short;
-  try { return currencyName(lang, cur); } catch { return cur; }
+  try {
+    const n = currencyName(lang, cur);
+    return PAREN_STRIP_OFF_CURRENCIES[cur]?.includes(lang) ? n : stripTrailingParen(n);
+  } catch { return cur; }
 };
 
 /** Country name for the header country switcher ONLY: short-name override
- * when one is registered, otherwise the full Intl name from format.ts. */
+ * when one is registered, else the Intl name with a trailing parenthetical
+ * gloss stripped (unless excluded above), else the full Intl name. */
 export const switcherCountryName = (lang: Lang, code: string): string => {
   const short = SHORT_COUNTRY_NAMES[code]?.[lang];
   if (short) return short;
-  try { return countryName(lang, code); } catch { return code; }
+  try {
+    const n = countryName(lang, code);
+    return PAREN_STRIP_OFF_COUNTRIES[code]?.includes(lang) ? n : stripTrailingParen(n);
+  } catch { return code; }
 };
