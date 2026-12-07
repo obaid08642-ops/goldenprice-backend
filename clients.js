@@ -3,7 +3,8 @@
 import crypto from "node:crypto";
 import { sql, dailyHistory, recordApiHit } from "./db.js";
 import { PLANS, KINDS, validateScopes, inScope } from "./plans.js";
-import { TOOL_DEFS, validateArgs, searchCatalog, convertCurrencyAmount, convertQuantity, convertCatalogQuantity, priceInUnit, compareRows, sourceDescriptor, freshnessDescriptor } from "./mcp-tools.js";
+import { TOOL_DEFS, validateArgs, searchCatalog, convertCurrencyAmount, convertQuantity, convertCatalogQuantity, priceInUnit, compareRows, sourceDescriptor, freshnessDescriptor, registryDescriptor } from "./mcp-tools.js";
+import { assetSource } from "./data-sources.js";
 import { LOCAL_COUNTRIES, loadLocalCountry, localCoverage } from "./local-data.js";
 
 const sha = (algo, secret, data) => crypto.createHmac(algo, secret).update(data).digest("hex");
@@ -324,7 +325,9 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
       case "get_source": {
         gate(sym0);
         const body = await getOverview();
-        return sourceDescriptor(BY_SYM[sym0], body.items[sym0]);
+        // §16 deepening: the Phase 5 registry record (the same assetSource()
+        // data GET /api/sources serves) rides along as `registry`.
+        return { ...sourceDescriptor(BY_SYM[sym0], body.items[sym0]), registry: registryDescriptor(assetSource(BY_SYM[sym0])) };
       }
       case "get_freshness": {
         const body = await getOverview();
