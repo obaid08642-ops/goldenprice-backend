@@ -62,7 +62,7 @@ a{color:inherit;text-decoration:none}
 /* PWA install banner */
 .pwa{position:fixed;inset-inline-end:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;max-width:min(350px,calc(100vw - 24px));background:var(--hd);color:var(--onhd);border-radius:14px;border-top:3px solid var(--lime);padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 34px rgb(0 0 0/.35)}
 .pwa[hidden]{display:none}
-.pwa .pw-t{flex:1;min-width:0}.pwa .pw-t span{font-size:14px;color:var(--onhd)}
+.pwa .pw-ics{flex:1;min-width:0;display:flex;align-items:center;gap:4px}.pwa .pw-ic{display:inline-flex;align-items:center;justify-content:center;background:none;border:0;border-radius:10px;color:var(--onhd);cursor:pointer;padding:7px}.pwa .pw-ic svg{width:21px;height:21px}.pwa .pw-ic:hover{background:rgb(255 255 255/.08);color:var(--lime)}
 .pwa button{flex:none}
 .pwa .btn{background:var(--lime);color:var(--onlime)}
 .pwa .pw-x{background:none;border:0;color:var(--hdmut);font-size:19px;cursor:pointer;padding:4px 8px}
@@ -354,7 +354,7 @@ code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px;direction:lt
 .dd-b .dd-bt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dd-bc{color:var(--hdmut);font-size:12px;font-weight:600;flex:none}
 .dd-cv{font-size:10px;color:var(--hdmut);flex:none}
-.dd-p{position:absolute;top:calc(100% + 8px);inset-inline-end:0;width:min(288px,calc(100vw - 24px));max-height:min(68vh,470px);overflow:auto;background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid var(--glassline);border-radius:16px;box-shadow:var(--glasssh);padding:6px;z-index:60}
+.dd-p{position:absolute;top:calc(100% + 8px);inset-inline-end:0;width:min(264px,calc(100vw - 24px));max-height:min(68vh,470px);overflow:auto;background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid var(--glassline);border-radius:16px;box-shadow:var(--glasssh);padding:6px;z-index:60}
 .dd-p[hidden]{display:none}
 .dd-i{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;color:var(--fg);font-size:14px;font-weight:500}
 .dd-i:hover,.dd-i:focus-visible{background:var(--accbg);color:var(--fg)}
@@ -376,7 +376,6 @@ code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px;direction:lt
    full width coincide with .hd-in's on mobile (.hd-nav is display:none), so
    the mobile menu panel is unaffected. */
 @media(max-width:900px){.dd{position:static}.hd-in{position:relative}.dd-p{inset-inline-end:12px}}
-.pwa .pw-t{cursor:pointer}
 /* app download chooser popup: bottom sheet on small screens, centred card
    on desktop; the popup padding carries the safe-area insets */
 .apppop{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));background:rgba(9,13,24,.48)}

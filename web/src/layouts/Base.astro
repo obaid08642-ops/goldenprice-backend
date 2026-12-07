@@ -6,7 +6,7 @@ import { COUNTRIES, langsFor, type Country } from "../data/countries";
 import { ASSETS, CORE, KINDS } from "../data/assets";
 import { iconTag } from "../lib/icons";
 import { t, kwOf } from "../i18n/ui";
-import { countryName } from "../lib/format";
+import { switcherCountryName, switcherCurrencyName } from "../lib/short-names";
 import { url, assetHref, SITE_NAME, brandName, pageExists, switcherHref } from "../lib/paths";
 import { getData } from "../lib/api";
 import { APP_LINKS, SOCIAL_LINKS } from "../data/app";
@@ -58,9 +58,13 @@ const navHref = (a: (typeof ASSETS)[number]) => assetHref(lang, country, a, allS
 // the two code letters inside the styled .dd-fl chip (see global.css), so
 // the row still reads as a deliberate country badge. Currency names come
 // from ICU via Intl.DisplayNames in the page language — no data files.
+// Both names pass through lib/short-names first (owner request 2026-12-07):
+// a small override map swaps the few ICU names too long for a switcher row
+// (BAM in most languages, the SAR qualifiers on HK/MO, …) for their common
+// short forms — switcher only; page content keeps the full ICU names.
 const flagOf = (cc: string) => String.fromCodePoint(...[...cc.toUpperCase()].map((c) => 127397 + c.charCodeAt(0)));
-const curNameOf = (cur: string) => { try { return new Intl.DisplayNames([bcpOf(lang)], { type: "currency" }).of(cur) ?? cur; } catch { return cur; } };
-const countryOpts = COUNTRIES.map((c) => ({ code: c.code, cur: c.cur, curName: curNameOf(c.cur), name: countryName(lang, c.code), href: url(langsFor(c).includes(lang) ? lang : langsFor(c)[0], c.code, pageExists(langsFor(c).includes(lang) ? lang : langsFor(c)[0], c, slug, allSlugs) ? slug : "") })).sort((a, b) => a.name.localeCompare(b.name, lang));
+const curNameOf = (cur: string) => switcherCurrencyName(lang, cur);
+const countryOpts = COUNTRIES.map((c) => ({ code: c.code, cur: c.cur, curName: curNameOf(c.cur), name: switcherCountryName(lang, c.code), href: url(langsFor(c).includes(lang) ? lang : langsFor(c)[0], c.code, pageExists(langsFor(c).includes(lang) ? lang : langsFor(c)[0], c, slug, allSlugs) ? slug : "") })).sort((a, b) => a.name.localeCompare(b.name, lang));
 const curCountry = countryOpts.find((o) => o.code === country.code);
 const langOpts = ALL_LANGS.map((l) => ({ code: l.code, native: l.native, href: switcherHref(l.code, country, slug, allSlugs, tail, tailSlug) }));
 const curLang = langOpts.find((l) => l.code === lang) ?? ALL_LANGS.find((l) => l.code === lang);
@@ -450,7 +454,9 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
     mnavBtn?.addEventListener("click", () => { const open = mnavPanel!.hidden; mnavPanel!.hidden = !open; mnavBtn.setAttribute("aria-expanded", String(open)); });
     if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/sw.js").catch(() => {});
     // "Get the app" hub + corner download card. The card (#pwa) is a slim
-    // bottom-corner call-to-action ("download the app — tap here") shown to
+    // bottom-corner call-to-action (three platform icons + the lime
+    // "get the app" button; the icons replaced the old "download the
+    // app — tap here" text at the owner's request, 2026-12-07) shown to
     // every web visitor — never inside the store-app shell, never when
     // already installed, never again after dismissal (rp_pwa_x). Tapping
     // it routes by device (openApp below): a phone goes straight to its
@@ -513,7 +519,24 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
         openPop("android");
       };
       document.getElementById("pwa-go")?.addEventListener("click", openApp);
-      document.querySelector(".pw-t")?.addEventListener("click", openApp);
+      // Corner-card platform icons: each runs the SAME flow as its
+      // footer-strip counterpart — a live store URL (read from the strip
+      // button's data-store, i.e. src/data/app.ts) navigates; otherwise
+      // the platform's PWA route. iOS has no store listing yet
+      // (APP_LINKS.appStore is empty), so its icon opens the iOS
+      // Add-to-Home-Screen steps popup, exactly what the strip's iPhone
+      // button offers; if the owner ever fills appStore in, the icon
+      // starts navigating there with no further change.
+      document.getElementById("pwa-ios")?.addEventListener("click", () => {
+        const st = storeOf("app-ios"); if (st) { location.href = st; return; }
+        openPop("ios");
+      });
+      document.getElementById("pwa-android")?.addEventListener("click", async () => {
+        const st = storeOf("app-android"); if (st) { location.href = st; return; }
+        if (deferred) { deferred.prompt(); await deferred.userChoice; hideBar(); return; }
+        openPop("android");
+      });
+      document.getElementById("pwa-desktop")?.addEventListener("click", () => openPop("choose"));
       document.getElementById("apppop-x")?.addEventListener("click", closePop);
       pop?.addEventListener("click", (e) => { if (e.target === pop) closePop(); });
       document.addEventListener("keydown", (e) => { if (e.key === "Escape" && pop && !pop.hidden) closePop(); });
@@ -578,7 +601,16 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
     try { var bd = JSON.stringify({ p: location.pathname, r: document.referrer || "" }); var bu = "https://goldenprice-backend.onrender.com/api/hit"; if (!(navigator.sendBeacon && navigator.sendBeacon(bu, new Blob([bd], { type: "application/json" })))) fetch(bu, { method: "POST", body: bd, headers: { "Content-Type": "application/json" }, keepalive: true }).catch(function () {}); } catch (e) {}
   </script>
   <div class="pwa" id="pwa" hidden>
-    <div class="pw-t"><span id="pwa-line">{t(lang, "app_dl_cta")}</span></div>
+    {/* Platform icons replace the old "download the app — tap here" text
+        (owner request 2026-12-07): the lime "get the app" button stays as
+        it was; each icon runs the same flow as its footer-strip
+        counterpart (see the pwa-ios / pwa-android / pwa-desktop handlers
+        in the hub script). Glyphs are the strip buttons' own SVGs. */}
+    <div class="pw-ics">
+      <button class="pw-ic" id="pwa-ios" type="button" aria-label="iPhone"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103.402 12.09 1.029 2.01 2.254 4.267 3.864 4.182 1.549-.065 2.137-.999 4.008-.999 1.872 0 2.46.999 4.127.94 1.71-.066 2.793-1.545 3.84-3.56.605-1.185.853-2.333.87-2.393-.04-.017-1.67-.64-2.29-2.532-.495-1.514.404-3.757 1.13-4.76-1.325-1.943-3.38-2.16-4.116-2.19-1.833-.155-3.347.999-4.213.999zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.702"/></svg></button>
+      <button class="pw-ic" id="pwa-android" type="button" aria-label="Android"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 18c0 .55.45 1 1 1h1v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h2v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h1c.55 0 1-.45 1-1V8H6v10zM3.5 8C2.67 8 2 8.67 2 9.5v7c0 .83.67 1.5 1.5 1.5S5 17.33 5 16.5v-7C5 8.67 4.33 8 3.5 8zm17 0c-.83 0-1.5.67-1.5 1.5v7c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5zm-4.97-5.84l1.3-1.3c.2-.2.2-.51 0-.71-.2-.2-.51-.2-.71 0l-1.48 1.48C13.85 1.23 12.95 1 12 1c-.96 0-1.86.23-2.66.63L7.85.15c-.2-.2-.51-.2-.71 0-.2.2-.2.51 0 .71l1.31 1.31C6.97 3.26 6 5.01 6 7h12c0-1.99-.97-3.75-2.47-4.84zM10 5H9V4h1v1zm5 0h-1V4h1v1z"/></svg></button>
+      <button class="pw-ic" id="pwa-desktop" type="button" aria-label="Desktop"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-1.99.9-1.99 2v10c0 1.1.89 2 1.99 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg></button>
+    </div>
     <button class="btn" id="pwa-go" type="button">{t(lang, "app_title")}</button>
     <button class="pw-x" id="pwa-x" type="button" aria-label="Dismiss">×</button>
   </div>
