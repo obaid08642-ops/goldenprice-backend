@@ -33,6 +33,7 @@ import {
   type ISeriesApi,
   type UTCTimestamp,
 } from "lightweight-charts";
+import { track } from "./analytics";
 
 export interface ChartPoint { x: number; v: number; o?: number; h?: number; l?: number }
 export interface ChartView {
@@ -236,6 +237,7 @@ function wireFullscreen() {
       catch { target.classList.add("fsx"); } // Fullscreen API unavailable (iframe/embed): fixed overlay
     }
     sync();
+    track("chart_fullscreen");
   });
   document.addEventListener("fullscreenchange", sync);
 }

@@ -4,6 +4,7 @@
 // All valuation maths is in ../lib/mygold-math.ts (unit-tested); a holding
 // whose price or FX rate is missing renders "unavailable", never a number.
 import { fmt, pct } from "../lib/format";
+import { track } from "./analytics";
 import { METALS, karatToPurity, purityToKarat, summarize, sanitizeHoldings, type Holding, type MetalSym } from "../lib/mygold-math";
 
 interface Preset { label: string; sym: MetalSym; grams: number; fine: number }
@@ -185,6 +186,7 @@ if (bootEl) {
     if (editingId) holdings = holdings.map((x) => (x.id === editingId ? h : x));
     else holdings.push(h);
     save(); resetForm(); render();
+    track(editingId ? "holding_edit" : "holding_add", { asset: sym });
   });
   $("mg-cancel")?.addEventListener("click", resetForm);
   $("mg-sym")?.addEventListener("change", syncFormMode);
@@ -205,6 +207,7 @@ if (bootEl) {
     displayCur = (f("mg-cur") as HTMLSelectElement).value;
     try { localStorage.setItem(LS_CUR, displayCur); } catch { /* ignore */ }
     render();
+    track("currency_switch", { currency: displayCur, context: "my_gold" });
   });
 
   // ---- export / import ----
