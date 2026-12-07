@@ -26,6 +26,9 @@ const country = COUNTRIES.find((x) => langsFor(x)[0] === lang) ?? COUNTRIES.find
           <li><a href={`/${lang}/compare/radar-price-vs-${c.slug}/`}><strong>{c[lang].title}</strong></a><br />{c[lang].hubLine}</li>
         ))}
       </ul>
+      <h2>{ui.pairH}</h2>
+      <p>{ui.pairText}</p>
+      <p><a class="btn" href={`/${lang}/${country.code.toLowerCase()}/compare/`}>{ui.pairCta}</a></p>
       <h2 id="methodology">{ui.methodH}</h2>
       <p>{ui.method}</p>
       <p>{ui.checked}</p>
