@@ -1,0 +1,33 @@
+name: GEO readiness gate
+# Master Plan §14 (Annex 1 tooling table): GEO Optimizer as the pre-merge
+# GEO/AEO regression watch. The action audits LIVE urls, so on a pull request
+# this measures the currently deployed site — it is a regression watch on
+# production, not a test of the PR's own build (the PR's build is gated by
+# validate.yml). Floors are set 2 points under the 2026-12-06 baselines
+# (apex /en/eg/gold/ = 77, world /en/om/ = 80): a drop of more than 2 points
+# on either reference page fails the step. Ratchet rule: when a deployment
+# raises a baseline, raise the floor with it in the same PR; floors only
+# ever move up. Threshold history lives in docs/seo/phase-14/GATE-INVENTORY.md.
+on:
+  pull_request:
+    paths:
+      - "web/**"
+  workflow_dispatch: {}
+jobs:
+  geo-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Apex reference page (baseline 77, floor 75)
+        uses: Auriti-Labs/geo-optimizer-skill@v4.31.2
+        with:
+          url: https://radarprice.org/en/eg/gold/
+          min-score: "75"
+          format: json
+          output-file: geo-apex
+      - name: World reference page (baseline 80, floor 78)
+        uses: Auriti-Labs/geo-optimizer-skill@v4.31.2
+        with:
+          url: https://world.radarprice.org/en/om/
+          min-score: "78"
+          format: json
+          output-file: geo-world
