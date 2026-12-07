@@ -8,12 +8,13 @@ import { ALL_LANGS, type Lang } from "../data/languages";
 import { retailFor } from "../data/retail";
 import { keywordsFor } from "../data/keywords";
 import { composePhrases, composeGeneral, questionStemsFor, isDenied, localFormsFor } from "../data/kw2";
+import { SPECS, VENUE_HOURS } from "../data/specs";
 import { kwOf, t } from "../i18n/ui";
 import { countryName, currencyName, fmt } from "../lib/format";
 import { getData } from "../lib/api";
 import { iconHtml } from "../lib/icons";
 import { url, assetHref, isPrimary, pageExists } from "../lib/paths";
-import { allCurrencies, assetName, defaultUnit, hasPrice, local, renderBarLadder, renderBars, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderShopTable, renderSide, renderStats, renderContent, renderTicker, renderHomeCats, renderUsed, renderWeights, unitLabel, type Ctx, renderBrief } from "../lib/render";
+import { allCurrencies, assetName, defaultUnit, hasPrice, local, renderBarLadder, renderBars, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderShopTable, renderSide, renderStats, renderContent, renderTicker, renderHomeCats, renderUsed, renderWeights, statusChipHtml, unitLabel, type Ctx, renderBrief } from "../lib/render";
 
 interface Props { lang: Lang; country: Country; view: "asset" | "home" | "markets" | "rates" | "calc" | "compare"; asset?: Asset | null; tail?: boolean }
 const { lang, country, view, asset = null, tail = false } = Astro.props;
@@ -103,6 +104,11 @@ if (view === "asset" && faq.length) {
     for (const qa of cand) { if (faq.length >= 5) break; if (!seenQ.has(qa[0])) { faq.push(qa); seenQ.add(qa[0]); } }
   }
 }
+// Market & contract specifications (Phase 4: the Phase 2 F14 carry + the
+// Phase 3 §3.4 market-hours carry). Data: src/data/specs.ts, generated from
+// the keyword records' mined venue facts; contract size renders only where
+// the asset's own record states the figure.
+const spec = view === "asset" ? SPECS[a.slug] : undefined;
 const dataDate = data.updated ? new Date(data.updated).toISOString() : null;
 const jsonld: unknown[] = [
   { "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: lang, url: site + pagePath, ...(dataDate ? { dateModified: dataDate } : {}) },
@@ -321,7 +327,7 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
     {isHome && <div class="stack" set:html={homeCatsRest} />}
 
     {view === "asset" && faq.length > 0 && (
-      <section class="card ans"><p>{t(lang, "a1", { a: aName, country: cn, p: priceNow, cur: country.cur, u: uName })}</p><div class="k small"><span class="chip lv"><span class="lv-dot"></span>{kwOf(lang, "live")}</span></div></section>
+      <section class="card ans"><p>{t(lang, "a1", { a: aName, country: cn, p: priceNow, cur: country.cur, u: uName })}</p><div class="k small" set:html={statusChipHtml(lang, it0)} /></section>
     )}
 
     {view === "asset" && a.slug === "gold" && (
@@ -374,6 +380,14 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
         <section class="card" id="stats" set:html={renderStats(c)} />
         <section class="card about" set:html={renderContent(c)} />
       </div>
+    )}
+
+    {view === "asset" && spec && (
+      <section class="card" id="specs"><h2>{t(lang, "spec_title")}</h2><div class="tbl"><table><tbody>
+        <tr><th scope="row">{t(lang, "spec_venue")}</th><td>{spec.venue}</td></tr>
+        {spec.size && <tr><th scope="row">{t(lang, "spec_size")}</th><td class="n">{spec.size[0]} {unitLabel(lang, spec.size[1])}</td></tr>}
+        {spec.hours && VENUE_HOURS[spec.hours] && <tr><th scope="row">{t(lang, "spec_hours")}</th><td>{VENUE_HOURS[spec.hours]}</td></tr>}
+      </tbody></table></div></section>
     )}
 
 

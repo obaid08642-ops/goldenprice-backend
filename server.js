@@ -30,6 +30,8 @@ import { mountCard, mountBriefCard } from "./card.js";
 import { signSession, verifySession, SESSION_COOKIE, SESSION_TTL_SEC } from "./admin-session.js";
 import WebSocket from "ws";
 import { CATALOG, BY_SYM } from "./catalog.js";
+import { classifyStatus, priceModel, validatePrice, validTimestamp } from "./data-quality.js";
+import { sourceRegistry } from "./data-sources.js";
 import { buildBrief } from "./brief.js";
 import { getNews } from "./news.js";
 import { fetchIndustrial, fetchFred, fetchPinksheetMonthly, FRED } from "./sources.js";
@@ -247,6 +249,15 @@ function put(symbol, price, unit = "usd", src = "unknown", force = false) {
   try {
     if (!isValidNumber(price)) return;
     const num = Number(price);
+    // Phase 5 (§5.4): put() is the single write gate — every feed path
+    // ends here, so the catalog range check lives here too and no loop
+    // can publish an out-of-range value by calling put() directly.
+    // Manual admin entry is exempt (it is the correction path).
+    const cat = BY_SYM[symbol];
+    if (cat && src !== "manual" && cat.min != null && (num < cat.min || num > cat.max)) {
+      console.warn(`${symbol} rejected at write gate (out of range): ${num} from ${src}`);
+      return;
+    }
     cache.prices[symbol] = { price: num, unit, src, t: now() };
     // history: append one entry per day (if latest entry date !== today)
     cache.history = cache.history || {};
@@ -823,16 +834,22 @@ async function updateCatalogLive() {
 const jumpRejects = {};
 function putCatalog(c, price, src) {
   const v = Number(price);
-  if (!isValidNumber(v)) return false;
-  if (c.min != null && (v < c.min || v > c.max)) { console.warn(`${c.sym} rejected (out of range): ${v} from ${src}`); return false; }
+  const unit = c.kind === "forex" ? "rate" : c.index ? "points" : c.nativeCur ? c.nativeCur.toLowerCase() : "usd";
   const prev = cache.prices[c.sym];
-  // a >30% jump is usually a bad tick; accept it if the feed keeps reporting it (real crashes/gaps)
-  if (prev && prev.src !== "manual" && Math.abs(v - prev.price) / prev.price > 0.3) {
+  // Phase 5 (§5.4): the unified validation rules live in data-quality.js;
+  // this gate keeps its long-standing jump semantics on top of them — a
+  // >30% jump is usually a bad tick, accepted only if the feed keeps
+  // reporting it (real crashes/gaps), while range/unit/missing reject
+  // immediately.
+  const verdict = validatePrice(c, v, { prev, src, unit, maxJump: 0.3 });
+  const hard = verdict.reasons.filter((r) => r !== "abnormal-jump");
+  if (hard.length) { console.warn(`${c.sym} rejected (${hard.join(", ")}): ${v} from ${src}`); return false; }
+  if (verdict.reasons.includes("abnormal-jump")) {
     const n = (jumpRejects[c.sym] = (jumpRejects[c.sym] || 0) + 1);
     if (n < 3) { console.warn(`${c.sym} rejected (jump >30%): ${prev.price} -> ${v} from ${src}`); return false; }
   }
   jumpRejects[c.sym] = 0;
-  put(c.sym, v, c.kind === "forex" ? "rate" : c.index ? "points" : c.nativeCur ? c.nativeCur.toLowerCase() : "usd", src);
+  put(c.sym, v, unit, src);
   return true;
 }
 async function updateMetalsLive() { return updateCatalogLive(); }
@@ -1102,11 +1119,23 @@ app.get("/api/health", (req, res) => res.json({ ok: true, ts: Date.now(), lastUp
 // Transparency for users and answer engines: which prices are live, which are stale.
 app.get("/api/freshness", (req, res) => {
   const now = Date.now();
-  const out = Object.entries(cache.prices || {}).map(([sym, v]) => ({
-    symbol: sym, src: v.src || null, ageSec: v.t ? Math.round((now - v.t) / 1000) : null,
-    stale: v.t ? now - v.t > staleWindowMs(v) : true,
-  })).sort((a, b) => a.symbol.localeCompare(b.symbol));
+  const out = Object.entries(cache.prices || {}).map(([sym, v]) => {
+    const m = priceModel(sym, v, now);
+    return {
+      symbol: sym, src: v.src || null, ageSec: v.t ? Math.round((now - v.t) / 1000) : null,
+      stale: v.t ? now - v.t > staleWindowMs(v) : true,
+      status: m.dataStatus, delayStatus: m.delayStatus, exchangeStatus: m.exchangeStatus, updateIntervalSec: m.updateIntervalSec,
+    };
+  }).sort((a, b) => a.symbol.localeCompare(b.symbol));
   res.json({ ts: now, symbols: out });
+});
+// Phase 5 (§5.3): the per-asset source attribution registry — primary and
+// backup source, source URL, licensing, update frequency, transformation,
+// conversion and rounding rules, missing-data behaviour — generated from
+// the catalog and the feed rotations, so it cannot drift from the data.
+app.get("/api/sources", (req, res) => {
+  res.set("Cache-Control", "public, max-age=300");
+  res.json(sourceRegistry());
 });
 app.get("/api/status", (req, res) => {
   const stamps = Object.values(cache.lastUpdate || {}).filter((n) => typeof n === "number");
@@ -1229,6 +1258,7 @@ async function backfillSymbol(sym, tk, range = "5y") {
   for (let i = 0; i < ts.length; i++) {
     let v = cl[i];
     if (!isValidNumber(v)) continue;
+    if (!validTimestamp(ts[i] * 1000)) continue; // Phase 5 (§5.4): never store a row on an invalid timestamp
     const c = BY_SYM[sym];
     v *= c.factor || 1;
     if (c.min != null && (v < c.min * 0.4 || v > c.max * 2.5)) continue; // skip obviously broken points
@@ -1299,9 +1329,15 @@ async function getOverviewBody() {
     const pc = (ref) => (price && ref ? Number((((price - ref) / ref) * 100).toFixed(2)) : null);
     const ag = st?.agg[sym];
     const perf = st ? { d7: pc(st.refs.d7[sym]?.close), d30: pc(st.refs.d30[sym]?.close), d90: pc(st.refs.d90[sym]?.close), ytd: pc(st.refs.ytd[sym]?.close), y1: pc(st.refs.y1[sym]?.close), y5: pc(st.refs.y5[sym]?.close) } : null;
+    // Phase 5 (§5.1/§5.2): every overview price carries the standard
+    // data model — status taxonomy, delay and exchange status, expected
+    // update interval, provider and validation timestamp (data-quality.js).
+    const model = priceModel(sym, cur || (closes.length ? { price, src: "history", t: null } : null));
     items[sym] = {
       price, unit: cur?.unit || (BY_SYM[sym]?.index ? "points" : "usd"), src: cur?.src || (closes.length ? "history" : null), t: cur?.t || null,
       stale: cur ? Date.now() - cur.t > staleWindowMs(cur) : true,
+      status: model.dataStatus, delayStatus: model.delayStatus, exchangeStatus: model.exchangeStatus,
+      updateIntervalSec: model.updateIntervalSec, provider: model.provider, validated: model.validatedTimestamp,
       changePct: comparable ? pc(prevRow.value) : null,
       spark: closes.slice(-8),
       perf, hi52: ag?.hi52 ?? null, lo52: ag?.lo52 ?? null, ath: ag?.ath ?? null, athDay: ag?.ath_day ?? null, atl: ag?.atl ?? null, atlDay: ag?.atl_day ?? null, since: ag?.since ?? null,
@@ -1600,8 +1636,59 @@ function statusReport() {
 }
 app.get("/api/admin/status", (req, res) => {
   if (!okAdmin(req)) return res.status(401).json({ error: "unauthorized" });
-  res.json({ db: dbEnabled, emailAlerts: !!(RESEND_API_KEY && ALERT_EMAIL), items: statusReport() });
+  res.json({ db: dbEnabled, emailAlerts: !!(RESEND_API_KEY && ALERT_EMAIL), items: statusReport(), freshnessMonitor: lastMonitor });
 });
+
+// ---------- Phase 5 (§5.6): freshness monitoring + alerting ----------
+// Every 15 minutes the monitor re-evaluates the same statusReport the
+// admin reads: an expected symbol missing or stale beyond its class
+// limit, the FX basket (the conversion source) stale, or a whole
+// provider dark are alertable incidents. A dark provider on a weekday
+// means an outage OR an unexpected market closure — the alert names
+// both, because this platform cannot tell them apart and does not
+// pretend to. Incidents are always written to the server log; when
+// mail is configured (RESEND_API_KEY + ALERT_EMAIL) they are also
+// emailed, deduped per incident for 6 hours so one outage is one
+// email, not a flood. Data mismatches are handled upstream: the
+// industrial cross-check rejects any value >12% from the LME
+// reference before it can be stored (sources.js), and conversion
+// failures surface here as the FX-basket incident.
+const ALERT_DEDUPE_MS = 6 * 3600 * 1000;
+const alertSentAt = new Map(); // incident key -> epoch ms of last email
+let lastMonitor = { at: null, incidents: [] };
+function freshnessIncidents() {
+  const t = Date.now();
+  const out = [];
+  const rows = statusReport();
+  for (const row of rows) {
+    if (row.state === "missing") out.push({ key: `missing:${row.symbol}`, text: `${row.symbol}: no price stored at all` });
+    else if (row.state === "stale") out.push({ key: `stale:${row.symbol}`, text: `${row.symbol}: stale ${row.ageHours}h (src ${row.src})` });
+  }
+  if (!RATES.updated || t - RATES.updated > 2 * 3600 * 1000) out.push({ key: "rates-basket", text: "FX rate basket stale (>2h) — currency conversion at risk" });
+  const byProvider = new Map();
+  for (const row of rows) {
+    if (!row.src) continue;
+    const p = String(row.src).split(":")[0];
+    if (!byProvider.has(p)) byProvider.set(p, []);
+    byProvider.get(p).push(row);
+  }
+  for (const [p, list] of byProvider) {
+    if (list.length >= 3 && list.every((r) => r.state !== "ok")) out.push({ key: `feed:${p}`, text: `provider ${p}: all ${list.length} symbols stale/missing — outage or unexpected market closure` });
+  }
+  return out;
+}
+async function checkFreshnessMonitor() {
+  const incidents = freshnessIncidents();
+  lastMonitor = { at: Date.now(), incidents: incidents.map((i) => i.text) };
+  if (!incidents.length) return;
+  for (const i of incidents) console.error(`[freshness-alert] ${i.text}`);
+  const due = incidents.filter((i) => Date.now() - (alertSentAt.get(i.key) || 0) > ALERT_DEDUPE_MS);
+  if (due.length && RESEND_API_KEY && ALERT_EMAIL) {
+    const ok = await sendMail(ALERT_EMAIL, `Radar Price data alert: ${due.length} freshness incident(s)`, due.map((i) => `- ${i.text}`).join("\n")).catch(() => false);
+    if (ok) for (const i of due) alertSentAt.set(i.key, Date.now());
+  }
+}
+setInterval(() => { checkFreshnessMonitor().catch((e) => console.error("freshness monitor", e.message || e)); }, 15 * 60 * 1000);
 
 
 // ---- Admin reports: data freshness + first-party visit stats ----

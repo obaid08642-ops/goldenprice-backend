@@ -8,7 +8,7 @@ import { COINS } from "../data/coins";
 import { assetLabel, contentOf, kwOf, t } from "../i18n/ui";
 import { countryName, currencyName, fmt, pct } from "./format";
 import { adSlotHtml } from "./ads";
-import { assetHref, url } from "./paths";
+import { assetHref, brandName, url } from "./paths";
 import type { Data } from "./api";
 
 export interface Ctx { lang: Lang; country: Country; asset: Asset; unit: string; data: Data; retail: Retail | null; heroHref?: string }
@@ -40,6 +40,26 @@ export function spark(vals: number[], up: boolean, w = 92, h = 28) {
   return `<svg class="sp ${up ? "up" : "dn"}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
 
+/** Phase 5 (§5.2) — the data-status chip. Until this phase every hero
+ * asserted LIVE unconditionally, including monthly Pink Sheet series,
+ * manual entries and stale values; the plan's taxonomy forbids calling
+ * indicative or estimated data a live quote. The backend now ships an
+ * explicit `status` per price (data-quality.js); this renderer also
+ * derives the same verdict from src/stale so a build against an older
+ * backend snapshot stays honest. Labels reuse the dict keys that exist
+ * in all 97 languages: kw.live for a fresh feed value, ui.delayed for
+ * everything that is not one (the monthly loader's own contract is
+ * "shown as delayed rather than live"). */
+export function statusChipHtml(lang: Lang, it: Data["items"][string] | undefined): string {
+  if (!it || it.price == null) return "";
+  const src = String(it.src || "");
+  const delayed = it.stale === true || src === "manual" || src.startsWith("history") || /pinksheet|monthly/i.test(src)
+    || it.status === "periodic" || it.status === "delayed" || it.status === "indicative" || it.status === "estimated";
+  return delayed
+    ? `<span class="chip k">${t(lang, "delayed")}</span>`
+    : `<span class="chip lv"><span class="lv-dot"></span>${kwOf(lang, "live")}</span>`;
+}
+
 export function renderHero(c: Ctx) {
   const { lang, country, asset, unit } = c;
   const it = c.data.items[asset.sym];
@@ -53,8 +73,9 @@ export function renderHero(c: Ctx) {
   const ageS = c.data.updated ? Math.max(0, Math.floor((Date.now() - c.data.updated) / 1000)) : 0;
   const upd = c.data.updated ? t(lang, "updated", { t: ageS < 60 ? `${ageS}s` : ageS < 3600 ? `${Math.floor(ageS / 60)}m` : `${Math.floor(ageS / 3600)}h` }) : "";
   const per = hasFx(asset) && !asset.nativeCur ? ` · ${t(lang, "per", { u: unitLabel(lang, unit) })}` : "";
-  // Live pulse at the price itself (the same .lv-dot the header badge uses).
-  const live = `<span class="chip lv"><span class="lv-dot"></span>${kwOf(lang, "live")}</span>`;
+  // Phase 5 (§5.2): the status chip states the price's actual data
+  // status — the LIVE pulse is earned only by a fresh feed value.
+  const live = statusChipHtml(lang, it);
   const todayChip = `<span class="chip n ${cls(it?.changePct)}">${arrow(it?.changePct)}${pct(lang, it?.changePct)} ${t(lang, "today")}</span>`;
   const updChip = `<span class="chip k" data-updated>${upd}</span>`;
   // Local vs global, side by side (stacked on mobile via .prices): the local
@@ -82,9 +103,20 @@ export function renderHero(c: Ctx) {
   const nameHtml = `${assetName(lang, asset)}${per} · ${countryName(lang, country.code)}`;
   const priceInner = `${fmt(lang, price)}<small>${curLabel(c)}</small>`;
   const priceBlock = c.heroHref ? `<a class="p n plink" data-price href="${c.heroHref}">${priceInner}</a>` : `<div class="p n" data-price>${priceInner}</div>`;
-  return `<div class="hh"><h1 class="k">${c.heroHref ? `<a class="hname" href="${c.heroHref}">${nameHtml}</a>` : nameHtml}</h1>${seg}</div>
+  // Visible byline + full publication date in the hero (Phase 4, §4.5 /
+  // gap 2.3): publisher name and the data's own date, not a relative age.
+  // Moved here from the Phase-8-staged ai_discovery patch, whose render.ts
+  // hunk is spent — Phase 8 must not re-apply it.
+  const updDate = c.data.updated ? new Intl.DateTimeFormat(bcpOf(lang), { day: "numeric", month: "long", year: "numeric" }).format(new Date(c.data.updated)) : "";
+  const byline = updDate ? `<div class="k small byline">${brandName(lang)} · ${t(lang, "updated", { t: updDate })}</div>` : "";
+  // Exactly one <h1> per page (Phase 4, §4.2): on the home view AssetPage
+  // already emits the page's sr-only <h1> (its title), so the hero name —
+  // a doorway link to the gold page there — renders as a plain div. On
+  // asset views the hero name IS the page's <h1>.
+  const nameTag = c.heroHref ? "div" : "h1";
+  return `<div class="hh"><${nameTag} class="k">${c.heroHref ? `<a class="hname" href="${c.heroHref}">${nameHtml}</a>` : nameHtml}</${nameTag}>${seg}</div>
 <div class="prices"><div class="pwrap"><span class="plabel">${curLabel(c) || asset.code}</span>${priceBlock}</div>${second}</div>
-<div class="chips">${chips}</div>`;
+<div class="chips">${chips}</div>${byline}`;
 }
 
 /** spot price by weight for the precious metals (the only assets quoted per
