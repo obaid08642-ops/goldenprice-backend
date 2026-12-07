@@ -13,7 +13,86 @@
   "hi": "सोलोमन द्वीपसमूह डॉलर",
   "de": "Salomonen-Dollar",
   "zh": "所罗门群岛元",
-  "ur": "سولومن آئلینڈز ڈالر"
+  "ur": "سولومن آئلینڈز ڈالر",
+  "am": "የሰለሞን ደሴቶች ዶላር",
+  "as": "চোলোমোন দ্বীপপুঞ্জৰ ডলাৰ",
+  "az": "Solomon Adaları Dolları",
+  "bal": "Solomon Islands Dollar",
+  "bg": "Долар на Соломоновите острови",
+  "bn": "সলোমন দ্বীপপুঞ্জ ডলার",
+  "ca": "dòlar de les illes Salomó",
+  "ceb": "Solomon Islands Dollar",
+  "cs": "šalamounský dolar",
+  "da": "salomonsk dollar",
+  "el": "Δολάριο Νήσων Σολομώντος",
+  "et": "Saalomoni Saarte dollar",
+  "fa": "دلار جزایر سلیمان",
+  "fi": "Salomonsaarten dollari",
+  "fil": "Dolyar ng Solomon Islands",
+  "gn": "Solomon Islands Dollar",
+  "gu": "સોલોમન આઇલૅન્ડ્સ ડૉલર",
+  "ha": "Dalar Tsibiran Solomon",
+  "he": "דולר איי שלמה",
+  "hil": "Solomon Islands Dollar",
+  "hr": "solmonskootočni dolar",
+  "ht": "Solomon Islands Dollar",
+  "hu": "salamon-szigeteki dollár",
+  "hy": "Սողոմոնյան կղզիների դոլար",
+  "ig": "Ego Dollar obodo Solomon Islands",
+  "ilo": "Solomon Islands Dollar",
+  "it": "dollaro delle Isole Salomone",
+  "ja": "ソロモン諸島 ドル",
+  "jv": "Dolar Kepuloan Solomon",
+  "ka": "სოლომონის კუნძულების დოლარი",
+  "kk": "Соломон аралдары доллары",
+  "km": "ដុល្លារ​កោះ​សូឡូម៉ុង",
+  "kn": "ಸೊಲೊಮನ್ ದ್ವೀಪಗಳ ಡಾಲರ್",
+  "ko": "솔로몬 제도 달러",
+  "ku": "dolarê giravên solomonî",
+  "ky": "Соломон аралдарынын доллары",
+  "lo": "ໂຊ​ໂລມອນ ໄອ​ແລນ ໂດ​ລ່າ",
+  "lt": "Saliamono salų doleris",
+  "lv": "Zālamana Salu dolārs",
+  "mad": "Solomon Islands Dollar",
+  "min": "Solomon Islands Dollar",
+  "ml": "സോളമൻ ദ്വീപ് ഡോളർ",
+  "mn": "Соломоны арлуудын доллар",
+  "mr": "सोलोमन आयलँड्स डॉलर",
+  "ms": "Dolar Kepulauan Solomon",
+  "my": "ဆော်လမွန်ကျွန်းစု ဒေါ်လာ",
+  "ne": "सोलोमन टापुहरूका डलर",
+  "nl": "Salomon-dollar",
+  "no": "salomonske dollar",
+  "ny": "Solomon Islands Dollar",
+  "or": "ସୋଲୋମୋନ୍ ଦ୍ଵୀପପୁଞ୍ଜ ଡଲାର୍",
+  "pa": "ਸੋਲੋਮਨ ਆਈਲੈਂਡਸ ਡਾਲਰ",
+  "pl": "dolar Wysp Salomona",
+  "ps": "سولومن ټاپوګانو ډالر",
+  "qu": "Dólar de las Islas Salomón",
+  "ro": "dolar din Insulele Solomon",
+  "sd": "سولومان ٻيٽ ڊالر",
+  "si": "සොලමන් දූපත් ඩොලර්",
+  "sk": "šalamúnsky dolár",
+  "sl": "solomonski dolar",
+  "so": "Doolarka Solomon Aylaanis",
+  "sq": "Dollari i Ishujve Solomonë",
+  "sr": "solomonski dolar",
+  "sv": "Salomondollar",
+  "sw": "Dola ya Visiwa vya Solomon",
+  "ta": "சாலமன் தீவுகள் டாலர்",
+  "te": "సోలోమన్ దీవుల డాలర్",
+  "tg": "Доллари Ҷазираҳои Соломон",
+  "th": "ดอลลาร์หมู่เกาะโซโลมอน",
+  "ti": "ደሴታት ሰሎሞን ዶላር",
+  "tk": "Solomon adalarynyň dollary",
+  "tt": "Соломон утраулары доллары",
+  "uk": "долар Соломонових Островів",
+  "uz": "Solomon orollari dollari",
+  "vi": "Đô la quần đảo Solomon",
+  "xh": "IDola yaseSolomon Islands",
+  "yo": "Dọ́là Erékùsù Sọ́lómọ́nì",
+  "zh-tw": "索羅門群島元",
+  "zu": "i-Solomon Islands Dollar"
  },
  "names_note": "Names via Intl.DisplayNames (the same mechanism as web/src/lib/format.ts currencyName) per language — referenced, not re-typed from dicts; dicts carry no per-currency name table.",
  "base_pair": "USD/SBD",
@@ -359,6 +438,2343 @@
    "evidence": "composed from dict kw.rate='汇率' for lang zh; provenance: composed-not-mined (standards §3.2 reduced currency record)",
    "mined_at": "2026-12-06",
    "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "am",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "am",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD ተመን",
+   "lang": "am",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "as",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "as",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD হাৰ",
+   "lang": "as",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "az",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "az",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD məzənnə",
+   "lang": "az",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "bal",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "bal",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD ریٹ",
+   "lang": "bal",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "bg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "bg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD курс",
+   "lang": "bg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "bn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "bn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD দর",
+   "lang": "bn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "ca",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "ca",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD tipus",
+   "lang": "ca",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "ceb",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "ceb",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD rate",
+   "lang": "ceb",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "ckb",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "ckb",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD نرخ",
+   "lang": "ckb",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "cs",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "cs",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD kurz",
+   "lang": "cs",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "da",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "da",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD kurs",
+   "lang": "da",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "el",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "el",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD ισοτιμία",
+   "lang": "el",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "en",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD rate",
+   "lang": "en",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "et",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "et",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD kurss",
+   "lang": "et",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "fa",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "fa",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD نرخ",
+   "lang": "fa",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "fi",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "fi",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD kurssi",
+   "lang": "fi",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "fil",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "fil",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD rate",
+   "lang": "fil",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "gn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "gn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD tasa",
+   "lang": "gn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "gu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "gu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD દર",
+   "lang": "gu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "ha",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "ha",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD farashi",
+   "lang": "ha",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "he",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "he",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD שער",
+   "lang": "he",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "hil",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "hil",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD rate",
+   "lang": "hil",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "hr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "hr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD tečaj",
+   "lang": "hr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "ht",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "ht",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD to",
+   "lang": "ht",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "hu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "hu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD árfolyam",
+   "lang": "hu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "hy",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "hy",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD փոխարժեք",
+   "lang": "hy",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "ig",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "ig",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD ọnụego",
+   "lang": "ig",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "ilo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "ilo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD rate",
+   "lang": "ilo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "it",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "it",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD cambio",
+   "lang": "it",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "ja",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "ja",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD レート",
+   "lang": "ja",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "jv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "jv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD kurs",
+   "lang": "jv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "ka",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "ka",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD კურსი",
+   "lang": "ka",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "kk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "kk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD бағам",
+   "lang": "kk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "km",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "km",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD អត្រា",
+   "lang": "km",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "kn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "kn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD ದರ",
+   "lang": "kn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "ko",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "ko",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD 환율",
+   "lang": "ko",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "ku",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "ku",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD rêje",
+   "lang": "ku",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "ky",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "ky",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD курс",
+   "lang": "ky",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "lo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "lo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD ອັດຕາ",
+   "lang": "lo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "lt",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "lt",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD kursas",
+   "lang": "lt",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "lv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "lv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD kurss",
+   "lang": "lv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "mad",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "mad",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD kurs",
+   "lang": "mad",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "mg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "mg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD taha",
+   "lang": "mg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "min",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "min",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD kurs",
+   "lang": "min",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "ml",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "ml",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD നിരക്ക്",
+   "lang": "ml",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "mn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "mn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD ханш",
+   "lang": "mn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "mr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "mr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD दर",
+   "lang": "mr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "ms",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "ms",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD kadar",
+   "lang": "ms",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "my",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "my",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD နှုန်း",
+   "lang": "my",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "ne",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "ne",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD दर",
+   "lang": "ne",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "nl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "nl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD koers",
+   "lang": "nl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "no",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "no",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD kurs",
+   "lang": "no",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "ny",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "ny",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD chiwerengero",
+   "lang": "ny",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "om",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "om",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD sharafa",
+   "lang": "om",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "or",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "or",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD ହାର",
+   "lang": "or",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "pa",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "pa",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD ਦਰ",
+   "lang": "pa",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "pl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "pl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD kurs",
+   "lang": "pl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "ps",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "ps",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD نرخ",
+   "lang": "ps",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "qu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "qu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD tasa",
+   "lang": "qu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "ro",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "ro",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD curs",
+   "lang": "ro",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "rw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "rw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD igipimo",
+   "lang": "rw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "sd",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "sd",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD اگهه",
+   "lang": "sd",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "si",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "si",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD අනුපාතය",
+   "lang": "si",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "sk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "sk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD kurz",
+   "lang": "sk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "sl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "sl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD tečaj",
+   "lang": "sl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "sn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "sn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD reyiti",
+   "lang": "sn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "so",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "so",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD sicirka",
+   "lang": "so",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "sq",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "sq",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD kursi",
+   "lang": "sq",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "sr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "sr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD kurs",
+   "lang": "sr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "su",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "su",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD kurs",
+   "lang": "su",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "sv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "sv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD kurs",
+   "lang": "sv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "sw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "sw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD kiwango",
+   "lang": "sw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "ta",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "ta",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD விலை",
+   "lang": "ta",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "te",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "te",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD రేటు",
+   "lang": "te",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "tg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "tg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD қурб",
+   "lang": "tg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "th",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "th",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD อัตราแลกเปลี่ยน",
+   "lang": "th",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "ti",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "ti",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD ሸርፊ",
+   "lang": "ti",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "tk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "tk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD kursy",
+   "lang": "tk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "tt",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "tt",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD курс",
+   "lang": "tt",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "uk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "uk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD курс",
+   "lang": "uk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "uz",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "uz",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD kurs",
+   "lang": "uz",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "vi",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "vi",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD tỷ giá",
+   "lang": "vi",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "xh",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "xh",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD ireyithi",
+   "lang": "xh",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "yo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "yo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD ìwọ̀n",
+   "lang": "yo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "zh-tw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "zh-tw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD 匯率",
+   "lang": "zh-tw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD",
+   "lang": "zu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SBD",
+   "lang": "zu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SBD isilinganiso",
+   "lang": "zu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SBD სოლომონის კუნძულები",
+   "lang": "ka",
+   "markets": [
+    "SB"
+   ],
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: home-country form — SB publishes ka and its currency is SBD (LANGUAGE_MARKET_MATRIX)",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (/ka/sb/currencies/)"
+  },
+  {
+   "text": "USD SBD Solomon Islands",
+   "lang": "en",
+   "markets": [
+    "SB"
+   ],
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: home-country form — SB publishes en and its currency is SBD (LANGUAGE_MARKET_MATRIX)",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (/en/sb/currencies/)"
   }
  ],
  "intents": {
@@ -377,8 +2793,18 @@
   "mined": "composed-not-mined except S1 pair phrases where a Layer A forex harvest exists (see phrases[].source)",
   "screened": "2026-12-06",
   "wired": "not wired — record-building only (this batch)",
-  "refresh_due": "2027-03-06"
+  "refresh_due": "2027-03-06",
+  "country_layer": "2026-12-07 — per-country layer generated (S2): every published (country x language) cell covered or its emptiness reason recorded in the programme coverage report"
  },
  "slug": "usd-sbd",
- "local_forms": []
+ "local_forms": [],
+ "country_layer": {
+  "generated": "2026-12-07",
+  "cells_total": 704,
+  "cells_covered_before": 366,
+  "cells_covered_after": 704,
+  "phrases_added": 259,
+  "markets_extended": 0,
+  "names_completed": 79
+ }
 }

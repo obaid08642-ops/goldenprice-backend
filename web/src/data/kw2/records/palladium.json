@@ -1068,7 +1068,8 @@
    "source": "S1",
    "evidence": "Layer A da-dk rank 2",
    "mined_at": "2026-12-06",
-   "satisfiable_by": "GAP: comparison pages exist (comparisons.ts) but carry no keyword layer yet (standards §3.4 item 8); phrase recorded, not wired"
+   "satisfiable_by": "compare tool (/{lang}/{cc}/compare/) — pair selectable in the live comparison tool (Phase 10); per-pair static pages still pending",
+   "gap_reaudit": "2026-12-07: wired — F11 surface (compare tool) is live in all languages"
   },
   {
    "text": "palladium pris graf",
@@ -2779,7 +2780,8 @@
    "source": "S1",
    "evidence": "Layer A en-ad rank 6",
    "mined_at": "2026-12-06",
-   "satisfiable_by": "GAP: comparison pages exist (comparisons.ts) but carry no keyword layer yet (standards §3.4 item 8); phrase recorded, not wired"
+   "satisfiable_by": "compare tool (/{lang}/{cc}/compare/) — pair selectable in the live comparison tool (Phase 10); per-pair static pages still pending",
+   "gap_reaudit": "2026-12-07: wired — F11 surface (compare tool) is live in all languages"
   },
   {
    "text": "palladium price forecast",
@@ -4585,7 +4587,8 @@
    "source": "S1",
    "evidence": "Layer A en-ph rank 9",
    "mined_at": "2026-12-06",
-   "satisfiable_by": "GAP: comparison pages exist (comparisons.ts) but carry no keyword layer yet (standards §3.4 item 8); phrase recorded, not wired"
+   "satisfiable_by": "compare tool (/{lang}/{cc}/compare/) — pair selectable in the live comparison tool (Phase 10); per-pair static pages still pending",
+   "gap_reaudit": "2026-12-07: wired — F11 surface (compare tool) is live in all languages"
   },
   {
    "text": "palladium price in pakistan",
@@ -4805,7 +4808,8 @@
    "source": "S1",
    "evidence": "Layer A es-ad rank 3",
    "mined_at": "2026-12-06",
-   "satisfiable_by": "GAP: comparison pages exist (comparisons.ts) but carry no keyword layer yet (standards §3.4 item 8); phrase recorded, not wired"
+   "satisfiable_by": "compare tool (/{lang}/{cc}/compare/) — pair selectable in the live comparison tool (Phase 10); per-pair static pages still pending",
+   "gap_reaudit": "2026-12-07: wired — F11 surface (compare tool) is live in all languages"
   },
   {
    "text": "precio paladio hoy gramo",
@@ -5663,7 +5667,8 @@
    "source": "S1",
    "evidence": "Layer A fr-be rank 1",
    "mined_at": "2026-12-06",
-   "satisfiable_by": "GAP: comparison pages exist (comparisons.ts) but carry no keyword layer yet (standards §3.4 item 8); phrase recorded, not wired"
+   "satisfiable_by": "compare tool (/{lang}/{cc}/compare/) — pair selectable in the live comparison tool (Phase 10); per-pair static pages still pending",
+   "gap_reaudit": "2026-12-07: wired — F11 surface (compare tool) is live in all languages"
   },
   {
    "text": "prix palladium kg",
@@ -7279,7 +7284,8 @@
    "source": "S1",
    "evidence": "Layer A ms-bn rank 4",
    "mined_at": "2026-12-06",
-   "satisfiable_by": "GAP: comparison pages exist (comparisons.ts) but carry no keyword layer yet (standards §3.4 item 8); phrase recorded, not wired"
+   "satisfiable_by": "compare tool (/{lang}/{cc}/compare/) — pair selectable in the live comparison tool (Phase 10); per-pair static pages still pending",
+   "gap_reaudit": "2026-12-07: wired — F11 surface (compare tool) is live in all languages"
   },
   {
    "text": "harga paladium 1 gram",
@@ -7471,7 +7477,8 @@
    "source": "S1",
    "evidence": "Layer A nl-aw rank 5",
    "mined_at": "2026-12-06",
-   "satisfiable_by": "GAP: comparison pages exist (comparisons.ts) but carry no keyword layer yet (standards §3.4 item 8); phrase recorded, not wired"
+   "satisfiable_by": "compare tool (/{lang}/{cc}/compare/) — pair selectable in the live comparison tool (Phase 10); per-pair static pages still pending",
+   "gap_reaudit": "2026-12-07: wired — F11 surface (compare tool) is live in all languages"
   },
   {
    "text": "palladium prijs koers",
@@ -8615,7 +8622,8 @@
    "source": "S1",
    "evidence": "Layer A sv-se rank 2",
    "mined_at": "2026-12-06",
-   "satisfiable_by": "GAP: comparison pages exist (comparisons.ts) but carry no keyword layer yet (standards §3.4 item 8); phrase recorded, not wired"
+   "satisfiable_by": "compare tool (/{lang}/{cc}/compare/) — pair selectable in the live comparison tool (Phase 10); per-pair static pages still pending",
+   "gap_reaudit": "2026-12-07: wired — F11 surface (compare tool) is live in all languages"
   },
   {
    "text": "palladium pris graf",
@@ -26260,12 +26268,30 @@
   "localised": "2026-12-06",
   "wired": "2026-12-06 (this PR)",
   "verified": "pending checks + build (see batch report)",
-  "refresh_due": "2027-03-06"
+  "refresh_due": "2027-03-06",
+  "country_layer": "2026-12-07 — per-country layer generated (S2): every published (country x language) cell covered or its emptiness reason recorded in the programme coverage report"
  },
  "notes": [
   "Layer A harvest arrays replicate per language across that language's country combos; phrases[] groups by (lang, text) with markets[] listing every combo carrying the phrase.",
   "Composed phrases are the ACTUAL composePhrases output (kw2.ts run under node/esbuild with dicts registered, both build sets), provenance marked per phrase; local forms for the representative combo are recorded under local_forms instead of being double-counted as composed.",
   "SKIP languages (ru, uk, pl, cs, el) stay dark in both layers by design (kw2.ts SKIP parity); they carry no composed phrases — disposition 'dark pending native review'. Their mined phrases are still recorded and screened (cs platinum F11 phrase included).",
   "No search-volume figures appear anywhere in this record (standards honesty rule): evidence is relative (harvest rank, SERP incumbency)."
- ]
+ ],
+ "country_layer": {
+  "generated": "2026-12-07",
+  "cells_total": 704,
+  "cells_covered_before": 702,
+  "cells_covered_after": 702,
+  "phrases_added": 0,
+  "markets_extended": 0,
+  "names_completed": 0
+ },
+ "gap_denied_reaudit": {
+  "date": "2026-12-07",
+  "gap_wired": {
+   "F11": 8
+  },
+  "gap_kept": 5,
+  "denied_restored": 0
+ }
 }

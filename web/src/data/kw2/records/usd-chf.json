@@ -13372,11 +13372,21 @@
   "localised": "2026-12-06 (head_words from dict kw vocab, provenance per local_forms citation)",
   "wired": "no — record-building only (task scope)",
   "verified": "record-level self-checks in REPORT.md",
-  "refresh_due": "2027-03-06"
+  "refresh_due": "2027-03-06",
+  "country_layer": "2026-12-07 — per-country layer generated (S2): every published (country x language) cell covered or its emptiness reason recorded in the programme coverage report"
  },
  "notes": [
   "Layer A harvest arrays replicate per language across that language's country combos; phrases[] groups by (lang, text) with markets[] listing every combo carrying the phrase (B0 method).",
   "SKIP languages (ru, uk, pl, cs, el) carry harvested phrases in the record (the harvest exists) but no composed phrases — kw2.ts keeps them dark pending native review; that is a disposition, not an omission.",
   "No search-volume figures appear anywhere in this record (standards honesty rule)."
- ]
+ ],
+ "country_layer": {
+  "generated": "2026-12-07",
+  "cells_total": 704,
+  "cells_covered_before": 704,
+  "cells_covered_after": 704,
+  "phrases_added": 0,
+  "markets_extended": 0,
+  "names_completed": 0
+ }
 }

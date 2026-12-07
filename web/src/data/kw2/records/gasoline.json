@@ -30168,7 +30168,8 @@
   "localised": "record-level (dict names referenced, never re-typed)",
   "wired": "NOT wired — record-building only per task",
   "verified": "pending (no build run in this batch)",
-  "refresh_due": "2027-03-06 or on benchmark/regime events"
+  "refresh_due": "2027-03-06 or on benchmark/regime events",
+  "country_layer": "2026-12-07 — per-country layer generated (S2): every published (country x language) cell covered or its emptiness reason recorded in the programme coverage report"
  },
  "notes": [
   "Layer A harvest arrays replicate per language across that language's country combos; phrases[] groups by (lang, text) with markets[] listing every combo carrying the phrase (B0 convention).",
@@ -30176,5 +30177,20 @@
   "SKIP languages (ru, uk, pl, cs, el) stay dark in both layers by design (kw2.ts SKIP parity); they carry no composed phrases in this record — disposition 'dark pending native review'.",
   "No search-volume figures appear anywhere in this record (standards honesty rule): all ranking evidence is relative (autocomplete/harvest rank, SERP incumbency).",
   "F1C country-variant and (crypto) F8 currency-code compositions are per-country render outputs of composePhrases; the country-free record carries the base intents, as in B0 — the country variants are not separately enumerated."
- ]
+ ],
+ "country_layer": {
+  "generated": "2026-12-07",
+  "cells_total": 704,
+  "cells_covered_before": 704,
+  "cells_covered_after": 704,
+  "phrases_added": 0,
+  "markets_extended": 0,
+  "names_completed": 0
+ },
+ "gap_denied_reaudit": {
+  "date": "2026-12-07",
+  "gap_wired": {},
+  "gap_kept": 10,
+  "denied_restored": 0
+ }
 }

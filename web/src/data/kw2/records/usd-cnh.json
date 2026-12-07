@@ -13,7 +13,86 @@
   "hi": "चीनी युआन (ऑफ़शोर)",
   "de": "Renminbi-Yuan (Offshore)",
   "zh": "人民币（离岸）",
-  "ur": "چینی یوآن (آف شور)"
+  "ur": "چینی یوآن (آف شور)",
+  "am": "የቻይና ዩዋን (የውጭ ምንዛሪ)",
+  "as": "চীনা ইউৱান (অফশ্ব’ৰ)",
+  "az": "Çin Yuanı (ofşor)",
+  "bal": "Chinese Yuan (offshore)",
+  "bg": "Китайски юан (офшорен)",
+  "bn": "চাইনিজ ইউয়ান (অফশোর)",
+  "ca": "iuan xinès extracontinental",
+  "ceb": "Chinese Yuan (offshore)",
+  "cs": "čínský jüan (offshore)",
+  "da": "kinesisk yuan (offshore)",
+  "el": "Γουάν Κίνας (υπεράκτιο)",
+  "et": "Hiina jüaan (välismaine turg)",
+  "fa": "یوآن چین (برون‌مرزی)",
+  "fi": "Kiinan juan (offshore)",
+  "fil": "Chinese Yuan (offshore)",
+  "gn": "Chinese Yuan (offshore)",
+  "gu": "ચાઇનીઝ યુઆન (ઑફશોર)",
+  "ha": "Yuwan na ƙasar Sin (na wajen ƙasa)",
+  "he": "יואן סיני (CNH)",
+  "hil": "Chinese Yuan (offshore)",
+  "hr": "kineski juan (offshore)",
+  "ht": "Chinese Yuan (offshore)",
+  "hu": "kínai jüan (offshore)",
+  "hy": "չինական օֆշորային յուան",
+  "ig": "Ego Yuan Obodo China (ndị bi na mmiri)",
+  "ilo": "Chinese Yuan (offshore)",
+  "it": "renmimbi cinese offshore",
+  "ja": "中国人民元(オフショア)",
+  "jv": "Yuan Tyongkok (Jaban Rangkah)",
+  "ka": "ჩინური იუანი (ოფშორი)",
+  "kk": "Қытай юані (офшор)",
+  "km": "យ័នចិន (ក្រៅប្រទេស)",
+  "kn": "ಚೈನೀಸ್ ಯುವಾನ್ (ಆಫ್‌ಶೋರ್)",
+  "ko": "중국 위안화(역외)",
+  "ku": "yûanê çînî (offshore)",
+  "ky": "Кытай юаны (оффшор)",
+  "lo": "ຢວນຈີນ (ນອກປະເທດ)",
+  "lt": "Kinijos Užsienio juanis",
+  "lv": "Ķīnas juaņa (ofšors)",
+  "mad": "Chinese Yuan (offshore)",
+  "min": "Chinese Yuan (offshore)",
+  "ml": "ചൈനീസ് യുവാൻ (ഓഫ്‌ഷോർ)",
+  "mn": "Хятадын юань (офшор)",
+  "mr": "चिनी युआन (ऑफशोर)",
+  "ms": "Yuan China (luar pesisir)",
+  "my": "တရုတ် ယွမ် (ဟောင်ကောင်)",
+  "ne": "चिनियाँ युआन(तटवर्ती)",
+  "nl": "Chinese yuan (offshore)",
+  "no": "kinesiske yuan (offshore)",
+  "ny": "Chinese Yuan (offshore)",
+  "or": "ଚିନୀ ୟୁଆନ୍ (ଅଫସୋର୍)",
+  "pa": "ਚੀਨੀ ਯੁਆਨ (ਔਫ਼ਸ਼ੋਰ)",
+  "pl": "juan chiński (rynek zewnętrzny)",
+  "ps": "چيني يوان (آف شور)",
+  "qu": "Yuan Chino (offshore)",
+  "ro": "yuan chinezesc (offshore)",
+  "sd": "چيني يوآن (غير ملڪي)",
+  "si": "චීන යුආන් (එතෙර)",
+  "sk": "čínsky jüan (pobrežný)",
+  "sl": "kitajski juan (offshore)",
+  "so": "Yuwanta Shiinaha (Ofshoor)",
+  "sq": "Juani kinez (për treg të jashtëm)",
+  "sr": "kineski juan (ostrvski)",
+  "sv": "kinesisk yuan (offshore)",
+  "sw": "Yuan ya Uchina (huru)",
+  "ta": "சீன யுவான் (ஆஃப்ஷோர்)",
+  "te": "చైనీస్ యువాన్ (ఆఫ్‌షోర్)",
+  "tg": "Юани Хитой (офшорӣ)",
+  "th": "หยวน",
+  "ti": "ቻይናዊ ዩዋን (ካብ ባሕሪ ወጻኢ)",
+  "tk": "Hytaý ýuany (ofşor)",
+  "tt": "Кытай Юане (оффшор)",
+  "uk": "китайський офшорний юань",
+  "uz": "Xitoy yuani (ofshor)",
+  "vi": "Nhân dân tệ (hải ngoại)",
+  "xh": "I-Chinese Yuan (offshore)",
+  "yo": "Yúànì Sháínà",
+  "zh-tw": "人民幣（離岸）",
+  "zu": "i-CNH"
  },
  "names_note": "Names via Intl.DisplayNames (the same mechanism as web/src/lib/format.ts currencyName) per language — referenced, not re-typed from dicts; dicts carry no per-currency name table.",
  "base_pair": "USD/CNH",
@@ -359,6 +438,2319 @@
    "evidence": "composed from dict kw.rate='汇率' for lang zh; provenance: composed-not-mined (standards §3.2 reduced currency record)",
    "mined_at": "2026-12-06",
    "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "am",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "am",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH ተመን",
+   "lang": "am",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "as",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "as",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH হাৰ",
+   "lang": "as",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "az",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "az",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH məzənnə",
+   "lang": "az",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "bal",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "bal",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH ریٹ",
+   "lang": "bal",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "bg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "bg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH курс",
+   "lang": "bg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "bn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "bn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH দর",
+   "lang": "bn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "ca",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "ca",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH tipus",
+   "lang": "ca",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "ceb",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "ceb",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH rate",
+   "lang": "ceb",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "ckb",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "ckb",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH نرخ",
+   "lang": "ckb",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "cs",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "cs",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH kurz",
+   "lang": "cs",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "da",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "da",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH kurs",
+   "lang": "da",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "el",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "el",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH ισοτιμία",
+   "lang": "el",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "en",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH rate",
+   "lang": "en",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "et",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "et",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH kurss",
+   "lang": "et",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "fa",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "fa",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH نرخ",
+   "lang": "fa",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "fi",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "fi",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH kurssi",
+   "lang": "fi",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "fil",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "fil",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH rate",
+   "lang": "fil",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "gn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "gn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH tasa",
+   "lang": "gn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "gu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "gu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH દર",
+   "lang": "gu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "ha",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "ha",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH farashi",
+   "lang": "ha",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "he",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "he",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH שער",
+   "lang": "he",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "hil",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "hil",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH rate",
+   "lang": "hil",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "hr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "hr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH tečaj",
+   "lang": "hr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "ht",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "ht",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH to",
+   "lang": "ht",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "hu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "hu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH árfolyam",
+   "lang": "hu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "hy",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "hy",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH փոխարժեք",
+   "lang": "hy",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "ig",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "ig",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH ọnụego",
+   "lang": "ig",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "ilo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "ilo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH rate",
+   "lang": "ilo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "it",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "it",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH cambio",
+   "lang": "it",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "ja",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "ja",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH レート",
+   "lang": "ja",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "jv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "jv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH kurs",
+   "lang": "jv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "ka",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "ka",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH კურსი",
+   "lang": "ka",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "kk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "kk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH бағам",
+   "lang": "kk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "km",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "km",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH អត្រា",
+   "lang": "km",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "kn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "kn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH ದರ",
+   "lang": "kn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "ko",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "ko",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH 환율",
+   "lang": "ko",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "ku",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "ku",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH rêje",
+   "lang": "ku",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "ky",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "ky",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH курс",
+   "lang": "ky",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "lo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "lo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH ອັດຕາ",
+   "lang": "lo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "lt",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "lt",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH kursas",
+   "lang": "lt",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "lv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "lv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH kurss",
+   "lang": "lv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "mad",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "mad",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH kurs",
+   "lang": "mad",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "mg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "mg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH taha",
+   "lang": "mg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "min",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "min",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH kurs",
+   "lang": "min",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "ml",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "ml",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH നിരക്ക്",
+   "lang": "ml",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "mn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "mn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH ханш",
+   "lang": "mn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "mr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "mr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH दर",
+   "lang": "mr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "ms",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "ms",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH kadar",
+   "lang": "ms",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "my",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "my",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH နှုန်း",
+   "lang": "my",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "ne",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "ne",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH दर",
+   "lang": "ne",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "nl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "nl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH koers",
+   "lang": "nl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "no",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "no",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH kurs",
+   "lang": "no",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "ny",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "ny",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH chiwerengero",
+   "lang": "ny",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "om",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "om",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH sharafa",
+   "lang": "om",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "or",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "or",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH ହାର",
+   "lang": "or",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "pa",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "pa",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH ਦਰ",
+   "lang": "pa",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "pl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "pl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH kurs",
+   "lang": "pl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "ps",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "ps",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH نرخ",
+   "lang": "ps",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "qu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "qu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH tasa",
+   "lang": "qu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "ro",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "ro",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH curs",
+   "lang": "ro",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "rw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "rw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH igipimo",
+   "lang": "rw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "sd",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "sd",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH اگهه",
+   "lang": "sd",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "si",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "si",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH අනුපාතය",
+   "lang": "si",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "sk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "sk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH kurz",
+   "lang": "sk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "sl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "sl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH tečaj",
+   "lang": "sl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "sn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "sn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH reyiti",
+   "lang": "sn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "so",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "so",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH sicirka",
+   "lang": "so",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "sq",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "sq",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH kursi",
+   "lang": "sq",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "sr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "sr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH kurs",
+   "lang": "sr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "su",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "su",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH kurs",
+   "lang": "su",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "sv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "sv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH kurs",
+   "lang": "sv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "sw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "sw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH kiwango",
+   "lang": "sw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "ta",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "ta",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH விலை",
+   "lang": "ta",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "te",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "te",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH రేటు",
+   "lang": "te",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "tg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "tg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH қурб",
+   "lang": "tg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "th",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "th",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH อัตราแลกเปลี่ยน",
+   "lang": "th",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "ti",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "ti",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH ሸርፊ",
+   "lang": "ti",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "tk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "tk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH kursy",
+   "lang": "tk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "tt",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "tt",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH курс",
+   "lang": "tt",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "uk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "uk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH курс",
+   "lang": "uk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "uz",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "uz",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH kurs",
+   "lang": "uz",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "vi",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "vi",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH tỷ giá",
+   "lang": "vi",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "xh",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "xh",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH ireyithi",
+   "lang": "xh",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "yo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "yo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH ìwọ̀n",
+   "lang": "yo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "zh-tw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "zh-tw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH 匯率",
+   "lang": "zh-tw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD CNH",
+   "lang": "zu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to CNH",
+   "lang": "zu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "CNH isilinganiso",
+   "lang": "zu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
   }
  ],
  "intents": {
@@ -377,8 +2769,18 @@
   "mined": "composed-not-mined except S1 pair phrases where a Layer A forex harvest exists (see phrases[].source)",
   "screened": "2026-12-06",
   "wired": "not wired — record-building only (this batch)",
-  "refresh_due": "2027-03-06"
+  "refresh_due": "2027-03-06",
+  "country_layer": "2026-12-07 — per-country layer generated (S2): every published (country x language) cell covered or its emptiness reason recorded in the programme coverage report"
  },
  "slug": "usd-cnh",
- "local_forms": []
+ "local_forms": [],
+ "country_layer": {
+  "generated": "2026-12-07",
+  "cells_total": 704,
+  "cells_covered_before": 366,
+  "cells_covered_after": 704,
+  "phrases_added": 257,
+  "markets_extended": 0,
+  "names_completed": 79
+ }
 }

@@ -20503,7 +20503,8 @@
   "localised": "2026-12-06 (record-level; local-forms proposals in wiring-delta.json)",
   "wired": "not wired — B2 is record-building only per task; proposals live in wiring-delta.json",
   "verified": "record-level self-checks only (denied/admitted consistency re-run at assembly); no build run in B2",
-  "refresh_due": "2027-03-06 or on venue/benchmark events"
+  "refresh_due": "2027-03-06 or on venue/benchmark events",
+  "country_layer": "2026-12-07 — per-country layer generated (S2): every published (country x language) cell covered or its emptiness reason recorded in the programme coverage report"
  },
  "notes": [
   "Layer A harvest arrays replicate per language across that language's country combos; phrases[] groups by (lang, text) with markets[] listing every combo carrying the phrase.",
@@ -20511,5 +20512,20 @@
   "SKIP languages (ru, uk, pl, cs, el) stay dark in both layers by design (kw2.ts SKIP parity); they carry harvested phrases in this record for audit but no composed phrases — disposition 'dark pending native review'.",
   "No search-volume figures appear anywhere in this record (standards honesty rule): all ranking evidence is relative (harvest rank, SERP incumbency).",
   "Asset class: core (page per country) per catalog tail flag."
- ]
+ ],
+ "country_layer": {
+  "generated": "2026-12-07",
+  "cells_total": 704,
+  "cells_covered_before": 704,
+  "cells_covered_after": 704,
+  "phrases_added": 0,
+  "markets_extended": 0,
+  "names_completed": 0
+ },
+ "gap_denied_reaudit": {
+  "date": "2026-12-07",
+  "gap_wired": {},
+  "gap_kept": 1,
+  "denied_restored": 0
+ }
 }

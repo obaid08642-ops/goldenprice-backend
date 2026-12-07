@@ -13,7 +13,86 @@
   "hi": "कैमेन द्वीपसमूह डॉलर",
   "de": "Kaiman-Dollar",
   "zh": "开曼元",
-  "ur": "کیمین آئلینڈز ڈالر"
+  "ur": "کیمین آئلینڈز ڈالر",
+  "am": "የካይማን ደሴቶች ዶላር",
+  "as": "কেইমেন দ্বীপপুঞ্জৰ ডলাৰ",
+  "az": "Kayman Adaları Dolları",
+  "bal": "Cayman Islands Dollar",
+  "bg": "Кайманов долар",
+  "bn": "কেম্যান দ্বীপপুঞ্জের ডলার",
+  "ca": "dòlar de les illes Caiman",
+  "ceb": "Cayman Islands Dollar",
+  "cs": "kajmanský dolar",
+  "da": "caymansk dollar",
+  "el": "Δολάριο Νήσων Κέιμαν",
+  "et": "Kaimanisaarte dollar",
+  "fa": "دلار جزایر کِیمن",
+  "fi": "Caymansaarten dollari",
+  "fil": "Dolyar ng Cayman Islands",
+  "gn": "Cayman Islands Dollar",
+  "gu": "કેયમેન આઇલેંડ્સ ડોલર",
+  "ha": "Dalar ƙasar Tsibirai na Cayman",
+  "he": "דולר קיימני",
+  "hil": "Cayman Islands Dollar",
+  "hr": "kajmanski dolar",
+  "ht": "Cayman Islands Dollar",
+  "hu": "kajmán-szigeteki dollár",
+  "hy": "Կայմանյան կղզիների դոլար",
+  "ig": "Ego Dollar obodo Cayman Islands",
+  "ilo": "Cayman Islands Dollar",
+  "it": "dollaro delle Isole Cayman",
+  "ja": "ケイマン諸島 ドル",
+  "jv": "Dolar Kepuloan Caiman",
+  "ka": "კაიმანის კუნძულების დოლარი",
+  "kk": "Кайман аралдары доллары",
+  "km": "ដុល្លារ​កោះ​កៃម៉ែន",
+  "kn": "ಕೆಮ್ಯಾನ್‌ ಐಲ್ಯಾಂಡ್‌ನ ಡಾಲರ್‌",
+  "ko": "케이맨 제도 달러",
+  "ku": "dolarê giravên keymanî",
+  "ky": "кайман доллары",
+  "lo": "ເຄ​ແມນ ໄອ​ແລນ ໂດ​ລ່າ",
+  "lt": "Kaimanų salų doleris",
+  "lv": "Kaimanu salu dolārs",
+  "mad": "Cayman Islands Dollar",
+  "min": "Cayman Islands Dollar",
+  "ml": "കേമാൻ ഐലൻഡ്‌സ് ഡോളർ",
+  "mn": "Кайманы арлуудын доллар",
+  "mr": "केमन आयलंड डॉलर",
+  "ms": "Dolar Kepulauan Cayman",
+  "my": "ကေမန် ကျွန်းစု ဒေါ်လာ",
+  "ne": "केम्यान टापुहरूका डलर",
+  "nl": "Kaaimaneilandse dollar",
+  "no": "caymanske dollar",
+  "ny": "Cayman Islands Dollar",
+  "or": "କେମେନ୍ ଦ୍ଵୀପପୁଞ୍ଜ ଡଲାର୍",
+  "pa": "ਕੇਮੈਨ ਆਈਲੈਂਡਸ ਡਾਲਰ",
+  "pl": "dolar kajmański",
+  "ps": "کيمن ټاپوګانو ډالر",
+  "qu": "Dólar de las Islas Caimán",
+  "ro": "dolar din Insulele Cayman",
+  "sd": "ڪيمين ٻيٽ ڊالر",
+  "si": "කේමන් දූපත් ඩොලර්",
+  "sk": "kajmanský dolár",
+  "sl": "kajmanski dolar",
+  "so": "Doolarka Kayman Aylaanis",
+  "sq": "Dollari i Ishujve Kajman",
+  "sr": "kajmanski dolar",
+  "sv": "caymansk dollar",
+  "sw": "Dola ya Visiwa vya Cayman",
+  "ta": "கேமன் தீவுகள் டாலர்",
+  "te": "కేమాన్ దీవుల డాలర్",
+  "tg": "Доллари Ҷазираҳои Кайман",
+  "th": "ดอลลาร์หมู่เกาะเคย์แมน",
+  "ti": "ደሴታት ካይመን ዶላር",
+  "tk": "Kaýman adalarynyň dollary",
+  "tt": "Кайман утраулары доллары",
+  "uk": "долар Кайманових островів",
+  "uz": "Kayman orollari dollari",
+  "vi": "Đô la Quần đảo Cayman",
+  "xh": "Cayman Islands Dollar",
+  "yo": "Dọ́là Erékùsù Cayman",
+  "zh-tw": "開曼群島元",
+  "zu": "i-Cayman Islands Dollar"
  },
  "names_note": "Names via Intl.DisplayNames (the same mechanism as web/src/lib/format.ts currencyName) per language — referenced, not re-typed from dicts; dicts carry no per-currency name table.",
  "base_pair": "USD/KYD",
@@ -359,6 +438,2343 @@
    "evidence": "composed from dict kw.rate='汇率' for lang zh; provenance: composed-not-mined (standards §3.2 reduced currency record)",
    "mined_at": "2026-12-06",
    "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "am",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "am",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD ተመን",
+   "lang": "am",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "as",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "as",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD হাৰ",
+   "lang": "as",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "az",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "az",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD məzənnə",
+   "lang": "az",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "bal",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "bal",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD ریٹ",
+   "lang": "bal",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "bg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "bg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD курс",
+   "lang": "bg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "bn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "bn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD দর",
+   "lang": "bn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "ca",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "ca",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD tipus",
+   "lang": "ca",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "ceb",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "ceb",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD rate",
+   "lang": "ceb",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "ckb",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "ckb",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD نرخ",
+   "lang": "ckb",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "cs",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "cs",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD kurz",
+   "lang": "cs",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "da",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "da",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD kurs",
+   "lang": "da",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "el",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "el",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD ισοτιμία",
+   "lang": "el",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "en",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD rate",
+   "lang": "en",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "et",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "et",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD kurss",
+   "lang": "et",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "fa",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "fa",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD نرخ",
+   "lang": "fa",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "fi",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "fi",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD kurssi",
+   "lang": "fi",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "fil",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "fil",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD rate",
+   "lang": "fil",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "gn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "gn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD tasa",
+   "lang": "gn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "gu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "gu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD દર",
+   "lang": "gu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "ha",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "ha",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD farashi",
+   "lang": "ha",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "he",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "he",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD שער",
+   "lang": "he",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "hil",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "hil",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD rate",
+   "lang": "hil",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "hr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "hr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD tečaj",
+   "lang": "hr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "ht",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "ht",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD to",
+   "lang": "ht",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "hu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "hu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD árfolyam",
+   "lang": "hu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "hy",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "hy",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD փոխարժեք",
+   "lang": "hy",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "ig",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "ig",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD ọnụego",
+   "lang": "ig",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "ilo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "ilo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD rate",
+   "lang": "ilo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "it",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "it",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD cambio",
+   "lang": "it",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "ja",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "ja",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD レート",
+   "lang": "ja",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "jv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "jv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD kurs",
+   "lang": "jv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "ka",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "ka",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD კურსი",
+   "lang": "ka",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "kk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "kk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD бағам",
+   "lang": "kk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "km",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "km",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD អត្រា",
+   "lang": "km",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "kn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "kn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD ದರ",
+   "lang": "kn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "ko",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "ko",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD 환율",
+   "lang": "ko",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "ku",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "ku",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD rêje",
+   "lang": "ku",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "ky",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "ky",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD курс",
+   "lang": "ky",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "lo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "lo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD ອັດຕາ",
+   "lang": "lo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "lt",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "lt",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD kursas",
+   "lang": "lt",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "lv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "lv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD kurss",
+   "lang": "lv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "mad",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "mad",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD kurs",
+   "lang": "mad",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "mg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "mg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD taha",
+   "lang": "mg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "min",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "min",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD kurs",
+   "lang": "min",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "ml",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "ml",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD നിരക്ക്",
+   "lang": "ml",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "mn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "mn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD ханш",
+   "lang": "mn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "mr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "mr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD दर",
+   "lang": "mr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "ms",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "ms",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD kadar",
+   "lang": "ms",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "my",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "my",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD နှုန်း",
+   "lang": "my",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "ne",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "ne",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD दर",
+   "lang": "ne",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "nl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "nl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD koers",
+   "lang": "nl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "no",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "no",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD kurs",
+   "lang": "no",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "ny",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "ny",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD chiwerengero",
+   "lang": "ny",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "om",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "om",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD sharafa",
+   "lang": "om",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "or",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "or",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD ହାର",
+   "lang": "or",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "pa",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "pa",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD ਦਰ",
+   "lang": "pa",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "pl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "pl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD kurs",
+   "lang": "pl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "ps",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "ps",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD نرخ",
+   "lang": "ps",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "qu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "qu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD tasa",
+   "lang": "qu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "ro",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "ro",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD curs",
+   "lang": "ro",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "rw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "rw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD igipimo",
+   "lang": "rw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "sd",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "sd",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD اگهه",
+   "lang": "sd",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "si",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "si",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD අනුපාතය",
+   "lang": "si",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "sk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "sk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD kurz",
+   "lang": "sk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "sl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "sl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD tečaj",
+   "lang": "sl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "sn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "sn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD reyiti",
+   "lang": "sn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "so",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "so",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD sicirka",
+   "lang": "so",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "sq",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "sq",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD kursi",
+   "lang": "sq",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "sr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "sr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD kurs",
+   "lang": "sr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "su",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "su",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD kurs",
+   "lang": "su",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "sv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "sv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD kurs",
+   "lang": "sv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "sw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "sw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD kiwango",
+   "lang": "sw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "ta",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "ta",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD விலை",
+   "lang": "ta",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "te",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "te",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD రేటు",
+   "lang": "te",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "tg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "tg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD қурб",
+   "lang": "tg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "th",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "th",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD อัตราแลกเปลี่ยน",
+   "lang": "th",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "ti",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "ti",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD ሸርፊ",
+   "lang": "ti",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "tk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "tk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD kursy",
+   "lang": "tk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "tt",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "tt",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD курс",
+   "lang": "tt",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "uk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "uk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD курс",
+   "lang": "uk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "uz",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "uz",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD kurs",
+   "lang": "uz",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "vi",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "vi",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD tỷ giá",
+   "lang": "vi",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "xh",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "xh",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD ireyithi",
+   "lang": "xh",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "yo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "yo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD ìwọ̀n",
+   "lang": "yo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "zh-tw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "zh-tw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD 匯率",
+   "lang": "zh-tw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD",
+   "lang": "zu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to KYD",
+   "lang": "zu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "KYD isilinganiso",
+   "lang": "zu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD KYD კაიმანის კუნძულები",
+   "lang": "ka",
+   "markets": [
+    "KY"
+   ],
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: home-country form — KY publishes ka and its currency is KYD (LANGUAGE_MARKET_MATRIX)",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (/ka/ky/currencies/)"
+  },
+  {
+   "text": "USD KYD Cayman Islands",
+   "lang": "en",
+   "markets": [
+    "KY"
+   ],
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: home-country form — KY publishes en and its currency is KYD (LANGUAGE_MARKET_MATRIX)",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (/en/ky/currencies/)"
   }
  ],
  "intents": {
@@ -377,8 +2793,18 @@
   "mined": "composed-not-mined except S1 pair phrases where a Layer A forex harvest exists (see phrases[].source)",
   "screened": "2026-12-06",
   "wired": "not wired — record-building only (this batch)",
-  "refresh_due": "2027-03-06"
+  "refresh_due": "2027-03-06",
+  "country_layer": "2026-12-07 — per-country layer generated (S2): every published (country x language) cell covered or its emptiness reason recorded in the programme coverage report"
  },
  "slug": "usd-kyd",
- "local_forms": []
+ "local_forms": [],
+ "country_layer": {
+  "generated": "2026-12-07",
+  "cells_total": 704,
+  "cells_covered_before": 366,
+  "cells_covered_after": 704,
+  "phrases_added": 259,
+  "markets_extended": 0,
+  "names_completed": 79
+ }
 }

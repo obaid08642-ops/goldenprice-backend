@@ -1,200 +1,1155 @@
 {
-  "_note": "Layer C denylist: harvest-noise patterns from the Phase-1 research (plan sections 1.3/2.5) + Lane-1 keyword safety audit 2026-12-06 (gp-growth/KEYWORD-SAFETY-COVERAGE-2026-12-06.md). A phrase is dropped at render when it contains any pattern for its language or for '*'. Patterns are substrings, matched case-insensitively. Classes: competitor/retailer brands, prediction/forecast/price-target promises (the site publishes no per-asset predictions; the only forecast surface is the gold bank-forecast page), 'near me' intent the pages cannot satisfy, entity-collision noise, pre-2020 year queries. B0 nickel batch (2026-12-06): the 97-language completion of this file was pushed to muse/kw-safety-denylist after PR #358 had merged (orphaned commits) and is restored by the B0 PR; B0 also adds nickel collision patterns (ar nichrome/plating, fr nickelodeon + Compte Nickel neobank + nickel chrome, pt niquel para cromo, es hoy el sábado). B1 precious batch (2026-12-06): fr turntable collisions for platinum (platine vinyle/dj/musique — 'platine' is also French for turntable), fr 'orient express' (gold seed-prefix noise), ja retailer brands (大吉 Daikichi buyback chain, 田中 Tanaka Kikinzoku), tr 'harem' (Harem Altın dealer brand), es 'banco azteca' (retail bank brand in silver phrases), en 'palladium price shoes' (Palladium footwear). Integration B2 (2026-12-06): collision/forecast patterns mined from the batch's own DENIED phrases and verified against the full harvest (a pattern was admitted only if every harvest phrase it matches is itself a denied-class phrase). Integration B3 (2026-12-06): collision/forecast patterns mined from the batch's own DENIED phrases and verified against the full harvest (a pattern was admitted only if every harvest phrase it matches is itself a denied-class phrase). Consolidated integration B4+B5+B6+B8+B9 (2026-12-06): the five batches' collision/forecast patterns (each mined from the batch's own DENIED phrases and verified against the full harvest — a pattern was admitted only if every harvest phrase it matches is itself a denied-class phrase) applied together onto current main in one consolidated PR superseding the five stale per-batch PRs.",
-  "_f7f_note": "Phase 2 (2026-12-06): index of the forecast/prediction/price-target pattern class per language, derived from the keyword-mastery records (a pattern is listed iff every record phrase it matches is a forecast-class phrase; list hand-reviewed). kw2.ts isDenied() skips these patterns ONLY when the checked phrase is scoped to gold — the one asset with a forecast surface (/{lang}/forecast/gold/). Denial for every other asset and every unscoped call is unchanged. check-kw2 section 10 guards this index.",
-  "_f7f": {
-    "*": ["prediction", "forecast", "price target"],
-    "am": ["ትንበያ"],
-    "ar": ["توقع", "توقعات"],
-    "as": ["পূৰ্বাভাস"],
-    "az": ["proqnoz"],
-    "bal": ["پیش گویی"],
-    "bg": ["прогноза"],
-    "bn": ["ভবিষ্যদ্বাণী", "পূর্বাভাস"],
-    "ca": ["previsió"],
-    "ceb": ["banabana"],
-    "ckb": ["پێشبینی"],
-    "cs": ["prognóza"],
-    "da": ["prognose"],
-    "de": ["prognose"],
-    "es": ["predicción", "pronóstico"],
-    "et": ["prognoos"],
-    "fa": ["پیش‌بینی"],
-    "fi": ["ennuste"],
-    "fil": ["prediksyon"],
-    "fr": ["prévision"],
-    "gn": ["ñeha'arõ"],
-    "gu": ["આગાહી"],
-    "ha": ["hasashe"],
-    "he": ["תחזית"],
-    "hi": ["भविष्यवाणी", "पूर्वानुमान"],
-    "hil": ["banabana"],
-    "hr": ["prognoza"],
-    "ht": ["previzyon"],
-    "hu": ["előrejelzés"],
-    "hy": ["կանխատեսում"],
-    "id": ["prediksi"],
-    "ig": ["amụma"],
-    "ilo": ["pattapatta"],
-    "it": ["previsioni"],
-    "ja": ["予測", "予想"],
-    "jv": ["prakiraan"],
-    "ka": ["პროგნოზი"],
-    "kk": ["болжам"],
-    "km": ["ការព្យាករណ៍"],
-    "kn": ["ಮುನ್ಸೂಚನೆ"],
-    "ko": ["전망"],
-    "ku": ["pêşbînî"],
-    "ky": ["болжол"],
-    "lo": ["ຄາດຄະເນ"],
-    "lt": ["prognozė"],
-    "lv": ["prognoze"],
-    "mad": ["ramalan"],
-    "mg": ["faminaniana"],
-    "min": ["ramalan"],
-    "ml": ["പ്രവചനം"],
-    "mn": ["таамаглал"],
-    "mr": ["अंदाज"],
-    "ms": ["ramalan"],
-    "my": ["ခန့်မှန်း"],
-    "ne": ["पूर्वानुमान", "भविष्यवाणी"],
-    "nl": ["voorspelling", "verwachting"],
-    "no": ["prognose"],
-    "ny": ["zanenedweratu"],
-    "om": ["tilmaama"],
-    "or": ["ପୂର୍ବାନୁମାନ"],
-    "pa": ["ਪੂਰਵ-ਅਨੁਮਾਨ"],
-    "pl": ["prognoza"],
-    "ps": ["وړاندوینه"],
-    "pt": ["previsão"],
-    "qu": ["watuy"],
-    "ro": ["prognoză"],
-    "ru": ["прогноз"],
-    "rw": ["iteganya"],
-    "sd": ["اڳڪٿي"],
-    "si": ["පුරෝකථනය"],
-    "sk": ["prognóza"],
-    "sl": ["napoved"],
-    "sn": ["kufungidzira"],
-    "so": ["saadaal"],
-    "sq": ["parashikim"],
-    "sr": ["prognoza"],
-    "su": ["ramalan"],
-    "sv": ["prognos"],
-    "sw": ["utabiri"],
-    "ta": ["கணிப்பு"],
-    "te": ["అంచనా"],
-    "tg": ["пешгӯӣ"],
-    "th": ["พยากรณ์"],
-    "ti": ["ትንቢት"],
-    "tk": ["çaklama"],
-    "tr": ["tahmin"],
-    "tt": ["фараз"],
-    "uk": ["прогноз"],
-    "ur": ["پیش گوئی"],
-    "uz": ["prognoz"],
-    "vi": ["dự đoán", "dự báo"],
-    "xh": ["qikelelo"],
-    "yo": ["àsọtẹ́lẹ̀"],
-    "zh": ["预测"],
-    "zh-tw": ["預測"],
-    "zu": ["bikezel"]
-  },
-  "*": ["bloomberg", "tradingview", "moneycontrol", "investing.com", "goldprice.org", "google finance", "coindesk", "coinmarketcap", "prediction", "forecast", "price target", "near me", "today show", "pdf download", "gold era", "btc gold", "tanishq", "buying opportunity", "2009", "2010", "2011", "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "apple watch", "apple tv", "apple pencil", "apple care", "vision pro", "iphone", "airpods", "apple music", "apple store", "apple pay", "apple id", "apple support", "earpods", "homepod", "homeview", "apple air", "ipad", "مؤتمر", "apple duo", "apple güncelleme", "pro max", "todays deals", "today offer", "amazon prime", "برايم", "kindle", "fire tv", "meta quest", "meta ai", "metaverse", "model 3", "model y", "model x", "model s", "cybertruck", "roadster", "on road", "tesla prices", "günstigstes modell", "tesla güncelleme", "güneşlik", "tesla phone", "visanne", "visage", "visa update", "visa jobs", "priceless", "güneş paneli", "aliexpress", "bakımevi", "günstiger versand", "price chopper", "tcode", "sugarcane", "sapphire", "saphnelo", "sapero", "sapofen", "full form", "كورس sap", "port vale", "valentino", "valerian", "vale score", "etf 2828"],
-  "fr": ["ordinateur portable", "ordinateur", "prévision", "leclerc", "autour de moi", "nickelodeon", "nickel chrome", "nickel maintenance", "problème nickel", "platine vinyle", "platine dj", "platine musique", "orient express", "gasoil", "de france", "toyota hilux", "toyota yaris", "samsung tv", "corolla", "hybride", "cross", "neuve", "cruiser", "toyota rav4", "tesla y", "cfao", "toyota fortuner", "visa france", "toyota chr", "toyota starlet", "egypte", "omra", "carte visa", "schengen", "visa cameroun", "tesla maroc", "toyota ouvert", "prado", "vitz", "4x4", "visa usa", "uk", "turquie algérie", "espagne", "visa madagascar", "visa dubai", "visa mali", "île", "visa togo"],
-  "hi": ["सोनाचा भाव", "मराठी", "भविष्यवाणी", "पूर्वानुमान", "mcx", "वीडियो", "वाला", "असम", "लव", "आजाद", "वीजा", "apple bhav", "apple aaj", "एप्पल", "सपना", "सफेद", "सब", "भावना सांप", "टेस्ट आज", "टोयोटा", "वाले"],
-  "en": ["price 2009", "price 2010", "price in 2009", "price in 2010", "palladium price shoes", "in binance", "stellar today", "optimist charter", "aptos tide", "cronos stock", "pepe's", "price from", "toyota prices", "from india", "jack", "jp morgan", "launch", "and prices", "arabia price", "for dubai", "from pakistan", "release", "riyasewana", "nepal 2026", "pakistan 2026", "for usa", "today visa", "for turkey", "from sri", "india from", "for umrah"],
-  "id": ["prediksi", "ramalan", "bensin bp", "visa umroh", "rush", "raize", "toyota hilux"],
-  "ar": ["توقع", "توقعات", "نيكل كروم", "البابايا", "toyota hilux", "الباباظ", "سب اليوم", "cruiser", "corolla", "supra", "yaris", "تويوتا اليوم", "toyota gr", "فال اليوم"],
-  "tr": ["tahmin", "yakınımda", "harem", "hedef fiyat", "2019 bnb", "apple fiyatları", "tesla bugün", "listesi 2025", "sıfır", "kampanya", "visa fiyatları"],
-  "ur": ["پیش گوئی"],
-  "es": ["predicción", "pronóstico", "cerca de mí", "hoy el sábado", "banco azteca", "shell", "binance", "cross", "americana", "corolla", "toyota hilux", "yaris", "toyota rav4", "rush", "raize", "toyota agya", "apple house", "prado", "turista", "visa mexicana", "toyota fortuner", "avanza", "visa usa", "precio visado", "apple houston", "sequoia", "toyota tacoma", "highlander", "chr", "supra", "visa eeuu", "canadiense", "schengen", "precio visalia", "para venezolanos"],
-  "pt": ["previsão", "predição", "perto de mim", "niquel para cromo", "cross", "toyota yaris", "preço visagismo", "hoje nasdaq", "toyota rav4"],
-  "fa": ["پیش‌بینی", "پیش بینی", "قیمت دوچرخه", "corolla"],
-  "ms": ["ramalan", "jangkaan", "yaris", "saham tesla", "cross", "visa umrah", "ke malaysia", "saham apple", "kabar", "suami", "visa umroh"],
-  "vi": ["dự đoán", "dự báo", "sập", "visa nhật", "phiếu tesla", "cross", "hiace", "toyota hilux"],
-  "th": ["ทำนาย", "คาดการณ์", "พยากรณ์", "wti กับ", "cross", "yaris", "seng bank"],
-  "bn": ["ভবিষ্যদ্বাণী", "পূর্বাভাস", "তুমি", "ভিডিও", "ভিসা", "আপেল", "লাইভ আজকের", "সাপ", "ভালো দামি", "রাজি", "কাল", "আজান", "দাম্মাম টয়োটা", "apple dam", "আমল", "লাইভ আজ", "গাড়ির দাম", "tesla dam", "toyota alphard", "toyota dam"],
-  "de": ["prognose", "vorhersage", "tesla preise", "preis visa", "apple preise", "toyota preisliste", "toyota preise", "preissler", "apple heute", "vorstellung", "tesla preisliste", "neuwagen"],
-  "it": ["previsione", "previsioni", "yaris", "toyota aygo", "nuova", "circuito visa"],
-  "ja": ["予測", "大吉", "田中", "予想", "e-tr", "トヨ", "豊田", "一覧", "ビザ"],
-  "ko": ["예측", "전망"],
-  "zh": ["预测", "e-", "a今", "sa价", "le价", "价格表", "ple今", "ta价", "价格 2026", "稼働", "今日刷卡", "刷卡", "匯率", "越南"],
-  "zh-tw": ["預測", "e-", "a價", "價格調", "價格表", "價格 調整", "越南", "今日刷卡", "刷卡"],
-  "nl": ["voorspelling", "verwachting", "prijs 2030", "prijslijst", "prijs visa", "tesla vandaag", "apple prijsverhoging", "onderhoud"],
-  "sv": ["prognos", "polka dot", "prius", "visa prison", "samsung tv", "tv prisjakt", "val idag", "apple priser", "prishöjning", "reparation", "apple prislista", "etb", "office", "tv pris", "tesla priser", "toyota privatleasing", "prise en"],
-  "da": ["prognose", "audi e", "visa prisma", "toyota priser", "apple priser", "apple price", "tesla priser", "prisliste", "prismata", "visa prison"],
-  "fi": ["ennuste", "audi e", "arvio", "tesla hintakehitys", "visa hintatakuu", "op visa"],
-  "no": ["prognose", "audi e", "visa prisma", "prismata", "toyota prius", "apple priser", "apple dagbok", "tesla prisliste", "dagupan", "visa prison"],
-  "am": ["ትንበያ", "የመኪና", "ዋጋ visa"],
-  "as": ["পূৰ্বাভাস", "ভৱিষ্যদ্বাণী"],
-  "az": ["proqnoz", "toyota prius"],
-  "bal": ["پیش گویی"],
-  "bg": ["прогноза", "практикер", "бриколаж", "corolla", "seng bank"],
-  "ca": ["previsió", "predicció", "pronòstic"],
-  "ceb": ["banabana", "tagna"],
-  "ckb": ["پێشبینی"],
-  "cs": ["prognóza", "předpověď", "binance", "visanja", "yaris", "toyota proace"],
-  "el": ["πρόβλεψη", "πρόγνωση", "yaris", "price toyota", "cross", "hilux", "seng bank"],
-  "et": ["prognoos", "ennustus"],
-  "fil": ["prediksyon", "hulaan", "ng toyota", "ng apple"],
-  "gn": ["ñeha'arõ"],
-  "gu": ["આગાહી", "ભવિષ્યવાણી"],
-  "ha": ["hasashe"],
-  "he": ["תחזית", "ניבוי", "tesla מחיר", "toyota מחיר", "yaris"],
-  "hil": ["banabana", "tagna"],
-  "hr": ["prognoza", "predviđanje", "visanja", "yaris", "nikola", "cross", "corolla"],
-  "ht": ["previzyon", "prediksyon"],
-  "hu": ["előrejelzés", "jóslat", "polka dot", "jp morgan", "tesla árak", "toyota árak", "visa árfolyam", "apple árkád", "apple ar", "árcsökkenés", "toyota árlista", "toyota mayer"],
-  "hy": ["կանխատեսում"],
-  "ig": ["amụma"],
-  "ilo": ["padto", "pattapatta"],
-  "jv": ["prakiraan", "ramalan"],
-  "ka": ["პროგნოზი"],
-  "kk": ["болжам"],
-  "km": ["ការព្យាករណ៍", "ទស្សន៍ទាយ", "ឡាន"],
-  "kn": ["ಮುನ್ಸೂಚನೆ", "ಭವಿಷ್ಯವಾಣಿ"],
-  "ku": ["pêşbînî"],
-  "ky": ["болжол"],
-  "lo": ["ຄາດຄະເນ"],
-  "lt": ["prognozė"],
-  "lv": ["prognoze"],
-  "mad": ["ramalan"],
-  "mg": ["faminaniana", "prévision"],
-  "min": ["ramalan"],
-  "ml": ["പ്രവചനം", "toyota vila", "മഴ", "apple vila", "tesla vila", "visa vila", "apple villa", "വില കൊടുക്കേണ്ടി"],
-  "mn": ["таамаглал"],
-  "mr": ["अंदाज", "भविष्यवाणी"],
-  "my": ["ခန့်မှန်း"],
-  "ne": ["पूर्वानुमान", "भविष्यवाणी", "सब"],
-  "ny": ["kulosera", "zanenedweratu"],
-  "om": ["tilmaama", "raaga"],
-  "or": ["ପୂର୍ବାନୁମାନ", "ଭବିଷ୍ୟବାଣୀ"],
-  "pa": ["ਪੂਰਵ-ਅਨੁਮਾਨ", "ਭਵਿੱਖਬਾਣੀ"],
-  "pl": ["prognoza", "przewidywanie", "cross", "yaris", "corolla", "visanja", "apple 18", "toyota rav4", "chr"],
-  "ps": ["وړاندوینه"],
-  "qu": ["watuy"],
-  "ro": ["prognoză", "predicție", "previziune", "audi e", "tesla azioni", "viza", "pret apple", "cross", "yaris", "corolla", "toyota rav4", "pret visa", "visa azioni"],
-  "ru": ["прогноз", "предсказание", "в 2030", "амазон", "виза", "nescafe", "цена сапфира", "цена валерьянки", "сбой", "майкрософт", "цена сапсан", "supra", "cruiser", "toyota yaris", "цена валенок"],
-  "rw": ["ubuhanuzi", "iteganya"],
-  "sd": ["اڳڪٿي", "پيشنگوئي"],
-  "si": ["පුරෝකථනය", "අනාවැකි"],
-  "sk": ["prognóza", "predpoveď", "binance", "yaris", "visanja", "cross", "hybrid", "corolla", "apple 17"],
-  "sl": ["napoved"],
-  "sn": ["kufembera", "chiporofita", "kufungidzira"],
-  "so": ["saadaal"],
-  "sq": ["parashikim"],
-  "sr": ["prognoza", "прогноза", "cena višnje", "cross", "yaris", "visanja", "apple 17", "tesla 3", "nikola", "corolla", "hybrid", "toyota rav4", "bz4x"],
-  "su": ["ramalan"],
-  "sw": ["utabiri", "laden", "ya toyota", "toyota hilux", "visa bei", "baruch", "visa leon"],
-  "ta": ["கணிப்பு", "ஆப்பிள்", "அமேசான்", "டொயோட்டா"],
-  "te": ["అంచనా"],
-  "tg": ["пешгӯӣ", "пешбинӣ"],
-  "ti": ["ትንቢት"],
-  "tk": ["çaklama"],
-  "tt": ["фараз"],
-  "uk": ["прогноз", "передбачення", "ціна амазон", "тесла", "toyota rav4", "cruiser", "prado"],
-  "uz": ["prognoz", "bashorat", "tesla narxi", "toyota narxlari", "visa narxi", "apple narxlari", "narxlari 2025", "tesla bugün", "apple burgundy", "gpu", "tesla narxlari", "visa karta"],
-  "xh": ["bikezel", "qikelelo"],
-  "yo": ["àsọtẹ́lẹ̀"],
-  "zu": ["bikezel"]
+ "_note": "Layer C denylist: harvest-noise patterns from the Phase-1 research (plan sections 1.3/2.5) + Lane-1 keyword safety audit 2026-12-06 (gp-growth/KEYWORD-SAFETY-COVERAGE-2026-12-06.md). A phrase is dropped at render when it contains any pattern for its language or for '*'. Patterns are substrings, matched case-insensitively. Classes: competitor/retailer brands, prediction/forecast/price-target promises (the site publishes no per-asset predictions; the only forecast surface is the gold bank-forecast page), 'near me' intent the pages cannot satisfy, entity-collision noise, pre-2020 year queries. B0 nickel batch (2026-12-06): the 97-language completion of this file was pushed to muse/kw-safety-denylist after PR #358 had merged (orphaned commits) and is restored by the B0 PR; B0 also adds nickel collision patterns (ar nichrome/plating, fr nickelodeon + Compte Nickel neobank + nickel chrome, pt niquel para cromo, es hoy el sábado). B1 precious batch (2026-12-06): fr turntable collisions for platinum (platine vinyle/dj/musique — 'platine' is also French for turntable), fr 'orient express' (gold seed-prefix noise), ja retailer brands (大吉 Daikichi buyback chain, 田中 Tanaka Kikinzoku), tr 'harem' (Harem Altın dealer brand), es 'banco azteca' (retail bank brand in silver phrases), en 'palladium price shoes' (Palladium footwear). Integration B2 (2026-12-06): collision/forecast patterns mined from the batch's own DENIED phrases and verified against the full harvest (a pattern was admitted only if every harvest phrase it matches is itself a denied-class phrase). Integration B3 (2026-12-06): collision/forecast patterns mined from the batch's own DENIED phrases and verified against the full harvest (a pattern was admitted only if every harvest phrase it matches is itself a denied-class phrase). Consolidated integration B4+B5+B6+B8+B9 (2026-12-06): the five batches' collision/forecast patterns (each mined from the batch's own DENIED phrases and verified against the full harvest — a pattern was admitted only if every harvest phrase it matches is itself a denied-class phrase) applied together onto current main in one consolidated PR superseding the five stale per-batch PRs.",
+ "_f7f_note": "Phase 2 (2026-12-06): index of the forecast/prediction/price-target pattern class per language, derived from the keyword-mastery records (a pattern is listed iff every record phrase it matches is a forecast-class phrase; list hand-reviewed). kw2.ts isDenied() skips these patterns ONLY when the checked phrase is scoped to gold — the one asset with a forecast surface (/{lang}/forecast/gold/). Denial for every other asset and every unscoped call is unchanged. check-kw2 section 10 guards this index.",
+ "_f7f": {
+  "*": [
+   "prediction",
+   "forecast",
+   "price target"
+  ],
+  "am": [
+   "ትንበያ"
+  ],
+  "ar": [
+   "توقع",
+   "توقعات"
+  ],
+  "as": [
+   "পূৰ্বাভাস"
+  ],
+  "az": [
+   "proqnoz"
+  ],
+  "bal": [
+   "پیش گویی"
+  ],
+  "bg": [
+   "прогноза"
+  ],
+  "bn": [
+   "ভবিষ্যদ্বাণী",
+   "পূর্বাভাস"
+  ],
+  "ca": [
+   "previsió"
+  ],
+  "ceb": [
+   "banabana"
+  ],
+  "ckb": [
+   "پێشبینی"
+  ],
+  "cs": [
+   "prognóza"
+  ],
+  "da": [
+   "prognose"
+  ],
+  "de": [
+   "prognose"
+  ],
+  "es": [
+   "predicción",
+   "pronóstico"
+  ],
+  "et": [
+   "prognoos"
+  ],
+  "fa": [
+   "پیش‌بینی"
+  ],
+  "fi": [
+   "ennuste"
+  ],
+  "fil": [
+   "prediksyon"
+  ],
+  "fr": [
+   "prévision"
+  ],
+  "gn": [
+   "ñeha'arõ"
+  ],
+  "gu": [
+   "આગાહી"
+  ],
+  "ha": [
+   "hasashe"
+  ],
+  "he": [
+   "תחזית"
+  ],
+  "hi": [
+   "भविष्यवाणी",
+   "पूर्वानुमान"
+  ],
+  "hil": [
+   "banabana"
+  ],
+  "hr": [
+   "prognoza"
+  ],
+  "ht": [
+   "previzyon"
+  ],
+  "hu": [
+   "előrejelzés"
+  ],
+  "hy": [
+   "կանխատեսում"
+  ],
+  "id": [
+   "prediksi"
+  ],
+  "ig": [
+   "amụma"
+  ],
+  "ilo": [
+   "pattapatta"
+  ],
+  "it": [
+   "previsioni"
+  ],
+  "ja": [
+   "予測",
+   "予想"
+  ],
+  "jv": [
+   "prakiraan"
+  ],
+  "ka": [
+   "პროგნოზი"
+  ],
+  "kk": [
+   "болжам"
+  ],
+  "km": [
+   "ការព្យាករណ៍"
+  ],
+  "kn": [
+   "ಮುನ್ಸೂಚನೆ"
+  ],
+  "ko": [
+   "전망"
+  ],
+  "ku": [
+   "pêşbînî"
+  ],
+  "ky": [
+   "болжол"
+  ],
+  "lo": [
+   "ຄາດຄະເນ"
+  ],
+  "lt": [
+   "prognozė"
+  ],
+  "lv": [
+   "prognoze"
+  ],
+  "mad": [
+   "ramalan"
+  ],
+  "mg": [
+   "faminaniana"
+  ],
+  "min": [
+   "ramalan"
+  ],
+  "ml": [
+   "പ്രവചനം"
+  ],
+  "mn": [
+   "таамаглал"
+  ],
+  "mr": [
+   "अंदाज"
+  ],
+  "ms": [
+   "ramalan"
+  ],
+  "my": [
+   "ခန့်မှန်း"
+  ],
+  "ne": [
+   "पूर्वानुमान",
+   "भविष्यवाणी"
+  ],
+  "nl": [
+   "voorspelling",
+   "verwachting"
+  ],
+  "no": [
+   "prognose"
+  ],
+  "ny": [
+   "zanenedweratu"
+  ],
+  "om": [
+   "tilmaama"
+  ],
+  "or": [
+   "ପୂର୍ବାନୁମାନ"
+  ],
+  "pa": [
+   "ਪੂਰਵ-ਅਨੁਮਾਨ"
+  ],
+  "pl": [
+   "prognoza"
+  ],
+  "ps": [
+   "وړاندوینه"
+  ],
+  "pt": [
+   "previsão"
+  ],
+  "qu": [
+   "watuy"
+  ],
+  "ro": [
+   "prognoză"
+  ],
+  "ru": [
+   "прогноз"
+  ],
+  "rw": [
+   "iteganya"
+  ],
+  "sd": [
+   "اڳڪٿي"
+  ],
+  "si": [
+   "පුරෝකථනය"
+  ],
+  "sk": [
+   "prognóza"
+  ],
+  "sl": [
+   "napoved"
+  ],
+  "sn": [
+   "kufungidzira"
+  ],
+  "so": [
+   "saadaal"
+  ],
+  "sq": [
+   "parashikim"
+  ],
+  "sr": [
+   "prognoza"
+  ],
+  "su": [
+   "ramalan"
+  ],
+  "sv": [
+   "prognos"
+  ],
+  "sw": [
+   "utabiri"
+  ],
+  "ta": [
+   "கணிப்பு"
+  ],
+  "te": [
+   "అంచనా"
+  ],
+  "tg": [
+   "пешгӯӣ"
+  ],
+  "th": [
+   "พยากรณ์"
+  ],
+  "ti": [
+   "ትንቢት"
+  ],
+  "tk": [
+   "çaklama"
+  ],
+  "tr": [
+   "tahmin"
+  ],
+  "tt": [
+   "фараз"
+  ],
+  "uk": [
+   "прогноз"
+  ],
+  "ur": [
+   "پیش گوئی"
+  ],
+  "uz": [
+   "prognoz"
+  ],
+  "vi": [
+   "dự đoán",
+   "dự báo"
+  ],
+  "xh": [
+   "qikelelo"
+  ],
+  "yo": [
+   "àsọtẹ́lẹ̀"
+  ],
+  "zh": [
+   "预测"
+  ],
+  "zh-tw": [
+   "預測"
+  ],
+  "zu": [
+   "bikezel"
+  ]
+ },
+ "*": [
+  "bloomberg",
+  "tradingview",
+  "moneycontrol",
+  "investing.com",
+  "goldprice.org",
+  "google finance",
+  "coindesk",
+  "coinmarketcap",
+  "prediction",
+  "forecast",
+  "price target",
+  "near me",
+  "today show",
+  "pdf download",
+  "gold era",
+  "btc gold",
+  "tanishq",
+  "buying opportunity",
+  "2009",
+  "2010",
+  "2011",
+  "2012",
+  "2013",
+  "2014",
+  "2015",
+  "2016",
+  "2017",
+  "2018",
+  "2019",
+  "apple watch",
+  "apple tv",
+  "apple pencil",
+  "apple care",
+  "vision pro",
+  "iphone",
+  "airpods",
+  "apple music",
+  "apple store",
+  "apple pay",
+  "apple id",
+  "apple support",
+  "earpods",
+  "homepod",
+  "homeview",
+  "apple air",
+  "ipad",
+  "مؤتمر",
+  "apple duo",
+  "apple güncelleme",
+  "pro max",
+  "todays deals",
+  "today offer",
+  "amazon prime",
+  "برايم",
+  "kindle",
+  "fire tv",
+  "meta quest",
+  "meta ai",
+  "metaverse",
+  "model 3",
+  "model y",
+  "model x",
+  "model s",
+  "cybertruck",
+  "roadster",
+  "on road",
+  "tesla prices",
+  "günstigstes modell",
+  "tesla güncelleme",
+  "güneşlik",
+  "tesla phone",
+  "visanne",
+  "visage",
+  "visa update",
+  "visa jobs",
+  "priceless",
+  "güneş paneli",
+  "aliexpress",
+  "bakımevi",
+  "günstiger versand",
+  "price chopper",
+  "tcode",
+  "sugarcane",
+  "sapphire",
+  "saphnelo",
+  "sapero",
+  "sapofen",
+  "full form",
+  "كورس sap",
+  "port vale",
+  "valentino",
+  "valerian",
+  "vale score",
+  "etf 2828"
+ ],
+ "fr": [
+  "ordinateur portable",
+  "ordinateur",
+  "prévision",
+  "leclerc",
+  "autour de moi",
+  "nickelodeon",
+  "nickel chrome",
+  "nickel maintenance",
+  "problème nickel",
+  "platine vinyle",
+  "platine dj",
+  "platine musique",
+  "orient express",
+  "gasoil",
+  "de france",
+  "toyota hilux",
+  "toyota yaris",
+  "samsung tv",
+  "corolla",
+  "hybride",
+  "cross",
+  "neuve",
+  "cruiser",
+  "toyota rav4",
+  "tesla y",
+  "cfao",
+  "toyota fortuner",
+  "visa france",
+  "toyota chr",
+  "toyota starlet",
+  "egypte",
+  "omra",
+  "carte visa",
+  "schengen",
+  "visa cameroun",
+  "tesla maroc",
+  "toyota ouvert",
+  "prado",
+  "vitz",
+  "4x4",
+  "visa usa",
+  "uk",
+  "turquie algérie",
+  "espagne",
+  "visa madagascar",
+  "visa dubai",
+  "visa mali",
+  "île",
+  "visa togo"
+ ],
+ "hi": [
+  "सोनाचा भाव",
+  "मराठी",
+  "भविष्यवाणी",
+  "पूर्वानुमान",
+  "mcx",
+  "वीडियो",
+  "वाला",
+  "असम",
+  "लव",
+  "आजाद",
+  "वीजा",
+  "apple bhav",
+  "apple aaj",
+  "एप्पल",
+  "सपना",
+  "सफेद",
+  "सब",
+  "भावना सांप",
+  "टेस्ट आज",
+  "टोयोटा",
+  "वाले"
+ ],
+ "en": [
+  "price 2009",
+  "price 2010",
+  "price in 2009",
+  "price in 2010",
+  "palladium price shoes",
+  "in binance",
+  "stellar today",
+  "optimist charter",
+  "aptos tide",
+  "cronos stock",
+  "pepe's",
+  "price from",
+  "toyota prices",
+  "from india",
+  "jack",
+  "jp morgan",
+  "launch",
+  "and prices",
+  "arabia price",
+  "for dubai",
+  "from pakistan",
+  "release",
+  "riyasewana",
+  "nepal 2026",
+  "pakistan 2026",
+  "for usa",
+  "today visa",
+  "for turkey",
+  "from sri",
+  "india from",
+  "for umrah"
+ ],
+ "id": [
+  "prediksi",
+  "ramalan",
+  "bensin bp",
+  "visa umroh",
+  "rush",
+  "raize",
+  "toyota hilux"
+ ],
+ "ar": [
+  "توقع",
+  "توقعات",
+  "نيكل كروم",
+  "البابايا",
+  "toyota hilux",
+  "الباباظ",
+  "سب اليوم",
+  "cruiser",
+  "corolla",
+  "supra",
+  "yaris",
+  "تويوتا اليوم",
+  "toyota gr",
+  "فال اليوم"
+ ],
+ "tr": [
+  "tahmin",
+  "yakınımda",
+  "harem",
+  "hedef fiyat",
+  "2019 bnb",
+  "apple fiyatları",
+  "tesla bugün",
+  "listesi 2025",
+  "sıfır",
+  "kampanya",
+  "visa fiyatları"
+ ],
+ "ur": [
+  "پیش گوئی"
+ ],
+ "es": [
+  "predicción",
+  "pronóstico",
+  "cerca de mí",
+  "hoy el sábado",
+  "banco azteca",
+  "shell",
+  "binance",
+  "cross",
+  "americana",
+  "corolla",
+  "toyota hilux",
+  "yaris",
+  "toyota rav4",
+  "rush",
+  "raize",
+  "toyota agya",
+  "apple house",
+  "prado",
+  "turista",
+  "visa mexicana",
+  "toyota fortuner",
+  "avanza",
+  "visa usa",
+  "precio visado",
+  "apple houston",
+  "sequoia",
+  "toyota tacoma",
+  "highlander",
+  "chr",
+  "supra",
+  "visa eeuu",
+  "canadiense",
+  "schengen",
+  "precio visalia",
+  "para venezolanos"
+ ],
+ "pt": [
+  "previsão",
+  "predição",
+  "perto de mim",
+  "niquel para cromo",
+  "cross",
+  "toyota yaris",
+  "preço visagismo",
+  "hoje nasdaq",
+  "toyota rav4"
+ ],
+ "fa": [
+  "پیش‌بینی",
+  "پیش بینی",
+  "قیمت دوچرخه",
+  "corolla"
+ ],
+ "ms": [
+  "ramalan",
+  "jangkaan",
+  "yaris",
+  "saham tesla",
+  "cross",
+  "visa umrah",
+  "ke malaysia",
+  "saham apple",
+  "kabar",
+  "suami",
+  "visa umroh"
+ ],
+ "vi": [
+  "dự đoán",
+  "dự báo",
+  "sập",
+  "visa nhật",
+  "phiếu tesla",
+  "cross",
+  "hiace",
+  "toyota hilux"
+ ],
+ "th": [
+  "ทำนาย",
+  "คาดการณ์",
+  "พยากรณ์",
+  "wti กับ",
+  "cross",
+  "yaris",
+  "seng bank"
+ ],
+ "bn": [
+  "ভবিষ্যদ্বাণী",
+  "পূর্বাভাস",
+  "তুমি",
+  "ভিডিও",
+  "ভিসা",
+  "আপেল",
+  "লাইভ আজকের",
+  "সাপ",
+  "ভালো দামি",
+  "রাজি",
+  "কাল",
+  "আজান",
+  "দাম্মাম টয়োটা",
+  "apple dam",
+  "আমল",
+  "লাইভ আজ",
+  "গাড়ির দাম",
+  "tesla dam",
+  "toyota alphard",
+  "toyota dam"
+ ],
+ "de": [
+  "prognose",
+  "vorhersage",
+  "tesla preise",
+  "preis visa",
+  "apple preise",
+  "toyota preisliste",
+  "toyota preise",
+  "preissler",
+  "apple heute",
+  "vorstellung",
+  "tesla preisliste",
+  "neuwagen"
+ ],
+ "it": [
+  "previsione",
+  "previsioni",
+  "yaris",
+  "toyota aygo",
+  "nuova",
+  "circuito visa"
+ ],
+ "ja": [
+  "予測",
+  "大吉",
+  "田中",
+  "予想",
+  "e-tr",
+  "トヨ",
+  "豊田",
+  "一覧",
+  "ビザ"
+ ],
+ "ko": [
+  "예측",
+  "전망"
+ ],
+ "zh": [
+  "预测",
+  "e-",
+  "a今",
+  "sa价",
+  "le价",
+  "价格表",
+  "ple今",
+  "ta价",
+  "价格 2026",
+  "稼働",
+  "今日刷卡",
+  "刷卡",
+  "匯率",
+  "越南"
+ ],
+ "zh-tw": [
+  "預測",
+  "e-",
+  "a價",
+  "價格調",
+  "價格表",
+  "價格 調整",
+  "越南",
+  "今日刷卡",
+  "刷卡"
+ ],
+ "nl": [
+  "voorspelling",
+  "verwachting",
+  "prijs 2030",
+  "prijslijst",
+  "prijs visa",
+  "tesla vandaag",
+  "apple prijsverhoging",
+  "onderhoud"
+ ],
+ "sv": [
+  "prognos",
+  "polka dot",
+  "prius",
+  "visa prison",
+  "samsung tv",
+  "tv prisjakt",
+  "val idag",
+  "apple priser",
+  "prishöjning",
+  "reparation",
+  "apple prislista",
+  "office",
+  "tv pris",
+  "tesla priser",
+  "toyota privatleasing",
+  "prise en",
+  "prismatic etb",
+  "evolutions etb"
+ ],
+ "da": [
+  "prognose",
+  "audi e",
+  "visa prisma",
+  "toyota priser",
+  "apple priser",
+  "apple price",
+  "tesla priser",
+  "prisliste",
+  "prismata",
+  "visa prison"
+ ],
+ "fi": [
+  "ennuste",
+  "audi e",
+  "arvio",
+  "tesla hintakehitys",
+  "visa hintatakuu",
+  "op visa"
+ ],
+ "no": [
+  "prognose",
+  "audi e",
+  "visa prisma",
+  "prismata",
+  "toyota prius",
+  "apple priser",
+  "apple dagbok",
+  "tesla prisliste",
+  "dagupan",
+  "visa prison"
+ ],
+ "am": [
+  "ትንበያ",
+  "የመኪና",
+  "ዋጋ visa"
+ ],
+ "as": [
+  "পূৰ্বাভাস",
+  "ভৱিষ্যদ্বাণী"
+ ],
+ "az": [
+  "proqnoz",
+  "toyota prius"
+ ],
+ "bal": [
+  "پیش گویی"
+ ],
+ "bg": [
+  "прогноза",
+  "практикер",
+  "бриколаж",
+  "corolla",
+  "seng bank"
+ ],
+ "ca": [
+  "previsió",
+  "predicció",
+  "pronòstic"
+ ],
+ "ceb": [
+  "banabana",
+  "tagna"
+ ],
+ "ckb": [
+  "پێشبینی"
+ ],
+ "cs": [
+  "prognóza",
+  "předpověď",
+  "binance",
+  "visanja",
+  "yaris",
+  "toyota proace"
+ ],
+ "el": [
+  "πρόβλεψη",
+  "πρόγνωση",
+  "yaris",
+  "price toyota",
+  "cross",
+  "hilux",
+  "seng bank"
+ ],
+ "et": [
+  "prognoos",
+  "ennustus"
+ ],
+ "fil": [
+  "prediksyon",
+  "hulaan",
+  "ng toyota",
+  "ng apple"
+ ],
+ "gn": [
+  "ñeha'arõ"
+ ],
+ "gu": [
+  "આગાહી",
+  "ભવિષ્યવાણી"
+ ],
+ "ha": [
+  "hasashe"
+ ],
+ "he": [
+  "תחזית",
+  "ניבוי",
+  "tesla מחיר",
+  "toyota מחיר",
+  "yaris"
+ ],
+ "hil": [
+  "banabana",
+  "tagna"
+ ],
+ "hr": [
+  "prognoza",
+  "predviđanje",
+  "visanja",
+  "yaris",
+  "nikola",
+  "cross",
+  "corolla"
+ ],
+ "ht": [
+  "previzyon",
+  "prediksyon"
+ ],
+ "hu": [
+  "előrejelzés",
+  "jóslat",
+  "polka dot",
+  "jp morgan",
+  "tesla árak",
+  "toyota árak",
+  "visa árfolyam",
+  "apple árkád",
+  "apple ar",
+  "árcsökkenés",
+  "toyota árlista",
+  "toyota mayer"
+ ],
+ "hy": [
+  "կանխատեսում"
+ ],
+ "ig": [
+  "amụma"
+ ],
+ "ilo": [
+  "padto",
+  "pattapatta"
+ ],
+ "jv": [
+  "prakiraan",
+  "ramalan"
+ ],
+ "ka": [
+  "პროგნოზი"
+ ],
+ "kk": [
+  "болжам"
+ ],
+ "km": [
+  "ការព្យាករណ៍",
+  "ទស្សន៍ទាយ",
+  "ឡាន"
+ ],
+ "kn": [
+  "ಮುನ್ಸೂಚನೆ",
+  "ಭವಿಷ್ಯವಾಣಿ"
+ ],
+ "ku": [
+  "pêşbînî"
+ ],
+ "ky": [
+  "болжол"
+ ],
+ "lo": [
+  "ຄາດຄະເນ"
+ ],
+ "lt": [
+  "prognozė"
+ ],
+ "lv": [
+  "prognoze"
+ ],
+ "mad": [
+  "ramalan"
+ ],
+ "mg": [
+  "faminaniana",
+  "prévision"
+ ],
+ "min": [
+  "ramalan"
+ ],
+ "ml": [
+  "പ്രവചനം",
+  "toyota vila",
+  "മഴ",
+  "apple vila",
+  "tesla vila",
+  "visa vila",
+  "apple villa",
+  "വില കൊടുക്കേണ്ടി"
+ ],
+ "mn": [
+  "таамаглал"
+ ],
+ "mr": [
+  "अंदाज",
+  "भविष्यवाणी"
+ ],
+ "my": [
+  "ခန့်မှန်း"
+ ],
+ "ne": [
+  "पूर्वानुमान",
+  "भविष्यवाणी",
+  "सब"
+ ],
+ "ny": [
+  "kulosera",
+  "zanenedweratu"
+ ],
+ "om": [
+  "tilmaama",
+  "raaga"
+ ],
+ "or": [
+  "ପୂର୍ବାନୁମାନ",
+  "ଭବିଷ୍ୟବାଣୀ"
+ ],
+ "pa": [
+  "ਪੂਰਵ-ਅਨੁਮਾਨ",
+  "ਭਵਿੱਖਬਾਣੀ"
+ ],
+ "pl": [
+  "prognoza",
+  "przewidywanie",
+  "cross",
+  "yaris",
+  "corolla",
+  "visanja",
+  "apple 18",
+  "toyota rav4",
+  "chr"
+ ],
+ "ps": [
+  "وړاندوینه"
+ ],
+ "qu": [
+  "watuy"
+ ],
+ "ro": [
+  "prognoză",
+  "predicție",
+  "previziune",
+  "audi e",
+  "tesla azioni",
+  "viza",
+  "pret apple",
+  "cross",
+  "yaris",
+  "corolla",
+  "toyota rav4",
+  "pret visa",
+  "visa azioni"
+ ],
+ "ru": [
+  "прогноз",
+  "предсказание",
+  "в 2030",
+  "амазон",
+  "виза",
+  "nescafe",
+  "цена сапфира",
+  "цена валерьянки",
+  "сбой",
+  "майкрософт",
+  "цена сапсан",
+  "supra",
+  "cruiser",
+  "toyota yaris",
+  "цена валенок"
+ ],
+ "rw": [
+  "ubuhanuzi",
+  "iteganya"
+ ],
+ "sd": [
+  "اڳڪٿي",
+  "پيشنگوئي"
+ ],
+ "si": [
+  "පුරෝකථනය",
+  "අනාවැකි"
+ ],
+ "sk": [
+  "prognóza",
+  "predpoveď",
+  "binance",
+  "yaris",
+  "visanja",
+  "cross",
+  "hybrid",
+  "corolla",
+  "apple 17"
+ ],
+ "sl": [
+  "napoved"
+ ],
+ "sn": [
+  "kufembera",
+  "chiporofita",
+  "kufungidzira"
+ ],
+ "so": [
+  "saadaal"
+ ],
+ "sq": [
+  "parashikim"
+ ],
+ "sr": [
+  "prognoza",
+  "прогноза",
+  "cena višnje",
+  "cross",
+  "yaris",
+  "visanja",
+  "apple 17",
+  "tesla 3",
+  "nikola",
+  "corolla",
+  "hybrid",
+  "toyota rav4",
+  "bz4x"
+ ],
+ "su": [
+  "ramalan"
+ ],
+ "sw": [
+  "utabiri",
+  "laden",
+  "ya toyota",
+  "toyota hilux",
+  "visa bei",
+  "baruch",
+  "visa leon"
+ ],
+ "ta": [
+  "கணிப்பு",
+  "ஆப்பிள்",
+  "அமேசான்",
+  "டொயோட்டா"
+ ],
+ "te": [
+  "అంచనా"
+ ],
+ "tg": [
+  "пешгӯӣ",
+  "пешбинӣ"
+ ],
+ "ti": [
+  "ትንቢት"
+ ],
+ "tk": [
+  "çaklama"
+ ],
+ "tt": [
+  "фараз"
+ ],
+ "uk": [
+  "прогноз",
+  "передбачення",
+  "ціна амазон",
+  "тесла",
+  "toyota rav4",
+  "cruiser",
+  "prado"
+ ],
+ "uz": [
+  "prognoz",
+  "bashorat",
+  "tesla narxi",
+  "toyota narxlari",
+  "visa narxi",
+  "apple narxlari",
+  "narxlari 2025",
+  "tesla bugün",
+  "apple burgundy",
+  "gpu",
+  "tesla narxlari",
+  "visa karta"
+ ],
+ "xh": [
+  "bikezel",
+  "qikelelo"
+ ],
+ "yo": [
+  "àsọtẹ́lẹ̀"
+ ],
+ "zu": [
+  "bikezel"
+ ]
 }

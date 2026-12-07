@@ -11534,12 +11534,28 @@
   "localised": "2026-12-06",
   "wired": "NOT wired — record-building only per task; wiring-delta.json carries the proposals",
   "verified": "record-internal: 0 DENIED-classified phrases lack a denial reason; §8-style self-check run in assemble (see REPORT.md)",
-  "refresh_due": "2027-03-06 or on home-exchange/corporate-action events"
+  "refresh_due": "2027-03-06 or on home-exchange/corporate-action events",
+  "country_layer": "2026-12-07 — per-country layer generated (S2): every published (country x language) cell covered or its emptiness reason recorded in the programme coverage report"
  },
  "notes": [
   "Layer A harvest arrays replicate per language across that language's country combos; phrases[] groups by (lang, text) with markets[] listing every combo carrying the phrase (B0 convention).",
   "SKIP languages (ru, uk, pl, cs, el) stay dark in both layers by design (kw2.ts SKIP parity); they carry harvested phrases in this record for audit but no composed phrases — disposition 'dark pending native review'.",
   "No search-volume figures appear anywhere in this record (standards honesty rule): all ranking evidence is relative (autocomplete/harvest rank, SERP incumbency).",
   "Tier-1 markets for this asset: FR, BE (home market FR first). Tier-2/3 markets inherit via Layer A + composition — stated as inheritance, not mining."
- ]
+ ],
+ "country_layer": {
+  "generated": "2026-12-07",
+  "cells_total": 704,
+  "cells_covered_before": 688,
+  "cells_covered_after": 688,
+  "phrases_added": 0,
+  "markets_extended": 0,
+  "names_completed": 0
+ },
+ "gap_denied_reaudit": {
+  "date": "2026-12-07",
+  "gap_wired": {},
+  "gap_kept": 2,
+  "denied_restored": 0
+ }
 }

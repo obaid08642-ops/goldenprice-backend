@@ -13,7 +13,88 @@
   "hi": "सेशेल्सियाई रुपया",
   "de": "Seychellen-Rupie",
   "zh": "塞舌尔卢比",
-  "ur": "سشلی کا روپیہ"
+  "ur": "سشلی کا روپیہ",
+  "am": "የሲሼል ሩፒ",
+  "as": "ছেচেলৱা ৰুপী",
+  "az": "Seyşel Rupisi",
+  "bal": "Seychellois Rupee",
+  "bg": "Сейшелска рупия",
+  "bn": "সেয়চেল্লোইস রুপি",
+  "ca": "rupia de les Seychelles",
+  "ceb": "Seychellois Rupee",
+  "cs": "seychelská rupie",
+  "da": "seychellisk rupee",
+  "el": "Ρουπία Σεϋχελλών",
+  "et": "Seišelli ruupia",
+  "fa": "روپیهٔ سیشل",
+  "fi": "Seychellien rupia",
+  "fil": "Seychellois Rupee",
+  "gn": "Seychellois Rupee",
+  "gu": "સેશેલોઈ રૂપી",
+  "ha": "Rupee na Seychellois",
+  "he": "רופי סיישלי",
+  "hil": "Seychellois Rupee",
+  "hr": "sejšelska rupija",
+  "ht": "Seychellois Rupee",
+  "hu": "seychelle-szigeteki rúpia",
+  "hy": "սեյշելյան ռուփի",
+  "ig": "Ego Rupee obodo Seychelles",
+  "ilo": "Seychellois Rupee",
+  "it": "rupia delle Seychelles",
+  "ja": "セーシェル ルピー",
+  "jv": "Rupee Seichelles",
+  "ka": "სეიშელური რუპია",
+  "kk": "Сейшель рупиясы",
+  "km": "រូពី​សីស្ហែល",
+  "kn": "ಸೆಚೊಲಿಯೊಸ್ ರುಪಿ",
+  "ko": "세이셸 루피",
+  "ku": "rûpîyê seyşelerî",
+  "ky": "Сейшел руписи",
+  "lo": "ເຊ​ເຊວ​ລອຍ​ສ໌ ຣູ​ປີ",
+  "lt": "Seišelių rupija",
+  "lv": "Seišelu salu rūpija",
+  "mad": "Seychellois Rupee",
+  "mg": "Ropia Seysheloà",
+  "min": "Seychellois Rupee",
+  "ml": "സീഷെലോയിസ് റുപ്പീ",
+  "mn": "Сейшелийн рупи",
+  "mr": "सेशेलोईस रुपी",
+  "ms": "Rupee Seychelles",
+  "my": "ဆေးရှဲ ရူပီး",
+  "ne": "सेचेलोइस रूपी",
+  "nl": "Seychelse roepie",
+  "no": "seychelliske rupier",
+  "ny": "Seychellois Rupee",
+  "or": "ସେୟଚେଲୋଇସ୍ ରୁପି",
+  "pa": "ਸੇਸ਼ਲਸ ਰੁਪਇਆ",
+  "pl": "rupia seszelska",
+  "ps": "سيچيليسي روپۍ",
+  "qu": "Rupia de Seychelles",
+  "ro": "rupie seychelleză",
+  "sd": "سشلي رپي",
+  "si": "සීෂෙලියානු රුපියල",
+  "sk": "seychelská rupia",
+  "sl": "sejšelska rupija",
+  "sn": "Rupi re Seyisheri",
+  "so": "Rubiga Siisalis",
+  "sq": "Rupia e Ishujve Sishelë",
+  "sr": "sejšelska rupija",
+  "sv": "seychellisk rupie",
+  "sw": "Rupia ya Ushelisheli",
+  "ta": "சிசீலோயிஸ் ருபீ",
+  "te": "సెయిచెల్లోయిస్ రూపాయి",
+  "tg": "Рупии Сейшел",
+  "th": "รูปีเซเชลส์",
+  "ti": "ሲሸሎ ሩፒ",
+  "tk": "Seýşel rupiýasy",
+  "tt": "Сейшел утраулары рупиясы",
+  "uk": "сейшельська рупія",
+  "uz": "Seyshel rupiyasi",
+  "vi": "Rupee Seychelles",
+  "xh": "I-Rupee yaseSeychelles",
+  "yo": "Rúpì Sayiselesi",
+  "zh-tw": "塞席爾盧比",
+  "zu": "i-Seychellois Rupee"
  },
  "names_note": "Names via Intl.DisplayNames (the same mechanism as web/src/lib/format.ts currencyName) per language — referenced, not re-typed from dicts; dicts carry no per-currency name table.",
  "base_pair": "USD/SCR",
@@ -359,6 +440,2355 @@
    "evidence": "composed from dict kw.rate='汇率' for lang zh; provenance: composed-not-mined (standards §3.2 reduced currency record)",
    "mined_at": "2026-12-06",
    "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "am",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "am",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR ተመን",
+   "lang": "am",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "as",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "as",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR হাৰ",
+   "lang": "as",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "az",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "az",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR məzənnə",
+   "lang": "az",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "bal",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "bal",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR ریٹ",
+   "lang": "bal",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "bg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "bg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR курс",
+   "lang": "bg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "bn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "bn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR দর",
+   "lang": "bn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "ca",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "ca",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR tipus",
+   "lang": "ca",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "ceb",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "ceb",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR rate",
+   "lang": "ceb",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "ckb",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "ckb",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR نرخ",
+   "lang": "ckb",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "cs",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "cs",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR kurz",
+   "lang": "cs",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "da",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "da",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR kurs",
+   "lang": "da",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "el",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "el",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR ισοτιμία",
+   "lang": "el",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "en",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR rate",
+   "lang": "en",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "et",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "et",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR kurss",
+   "lang": "et",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "fa",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "fa",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR نرخ",
+   "lang": "fa",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "fi",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "fi",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR kurssi",
+   "lang": "fi",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "fil",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "fil",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR rate",
+   "lang": "fil",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "gn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "gn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR tasa",
+   "lang": "gn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "gu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "gu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR દર",
+   "lang": "gu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "ha",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "ha",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR farashi",
+   "lang": "ha",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "he",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "he",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR שער",
+   "lang": "he",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "hil",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "hil",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR rate",
+   "lang": "hil",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "hr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "hr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR tečaj",
+   "lang": "hr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "ht",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "ht",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR to",
+   "lang": "ht",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "hu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "hu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR árfolyam",
+   "lang": "hu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "hy",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "hy",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR փոխարժեք",
+   "lang": "hy",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "ig",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "ig",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR ọnụego",
+   "lang": "ig",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "ilo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "ilo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR rate",
+   "lang": "ilo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "it",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "it",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR cambio",
+   "lang": "it",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "ja",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "ja",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR レート",
+   "lang": "ja",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "jv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "jv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR kurs",
+   "lang": "jv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "ka",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "ka",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR კურსი",
+   "lang": "ka",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "kk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "kk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR бағам",
+   "lang": "kk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "km",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "km",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR អត្រា",
+   "lang": "km",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "kn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "kn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR ದರ",
+   "lang": "kn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "ko",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "ko",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR 환율",
+   "lang": "ko",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "ku",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "ku",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR rêje",
+   "lang": "ku",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "ky",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "ky",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR курс",
+   "lang": "ky",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "lo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "lo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR ອັດຕາ",
+   "lang": "lo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "lt",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "lt",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR kursas",
+   "lang": "lt",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "lv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "lv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR kurss",
+   "lang": "lv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "mad",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "mad",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR kurs",
+   "lang": "mad",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "mg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "mg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR taha",
+   "lang": "mg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "min",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "min",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR kurs",
+   "lang": "min",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "ml",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "ml",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR നിരക്ക്",
+   "lang": "ml",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "mn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "mn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR ханш",
+   "lang": "mn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "mr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "mr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR दर",
+   "lang": "mr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "ms",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "ms",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR kadar",
+   "lang": "ms",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "my",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "my",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR နှုန်း",
+   "lang": "my",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "ne",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "ne",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR दर",
+   "lang": "ne",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "nl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "nl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR koers",
+   "lang": "nl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "no",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "no",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR kurs",
+   "lang": "no",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "ny",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "ny",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR chiwerengero",
+   "lang": "ny",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "om",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "om",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR sharafa",
+   "lang": "om",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "or",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "or",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR ହାର",
+   "lang": "or",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "pa",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "pa",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR ਦਰ",
+   "lang": "pa",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "pl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "pl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR kurs",
+   "lang": "pl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "ps",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "ps",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR نرخ",
+   "lang": "ps",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "qu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "qu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR tasa",
+   "lang": "qu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "ro",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "ro",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR curs",
+   "lang": "ro",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "rw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "rw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR igipimo",
+   "lang": "rw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "sd",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "sd",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR اگهه",
+   "lang": "sd",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "si",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "si",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR අනුපාතය",
+   "lang": "si",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "sk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "sk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR kurz",
+   "lang": "sk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "sl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "sl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR tečaj",
+   "lang": "sl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "sn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "sn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR reyiti",
+   "lang": "sn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "so",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "so",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR sicirka",
+   "lang": "so",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "sq",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "sq",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR kursi",
+   "lang": "sq",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "sr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "sr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR kurs",
+   "lang": "sr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "su",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "su",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR kurs",
+   "lang": "su",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "sv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "sv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR kurs",
+   "lang": "sv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "sw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "sw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR kiwango",
+   "lang": "sw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "ta",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "ta",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR விலை",
+   "lang": "ta",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "te",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "te",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR రేటు",
+   "lang": "te",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "tg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "tg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR қурб",
+   "lang": "tg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "th",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "th",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR อัตราแลกเปลี่ยน",
+   "lang": "th",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "ti",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "ti",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR ሸርፊ",
+   "lang": "ti",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "tk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "tk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR kursy",
+   "lang": "tk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "tt",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "tt",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR курс",
+   "lang": "tt",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "uk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "uk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR курс",
+   "lang": "uk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "uz",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "uz",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR kurs",
+   "lang": "uz",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "vi",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "vi",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR tỷ giá",
+   "lang": "vi",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "xh",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "xh",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR ireyithi",
+   "lang": "xh",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "yo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "yo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR ìwọ̀n",
+   "lang": "yo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "zh-tw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "zh-tw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR 匯率",
+   "lang": "zh-tw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR",
+   "lang": "zu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to SCR",
+   "lang": "zu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "SCR isilinganiso",
+   "lang": "zu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD SCR Seychelles",
+   "lang": "fr",
+   "markets": [
+    "SC"
+   ],
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: home-country form — SC publishes fr and its currency is SCR (LANGUAGE_MARKET_MATRIX)",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (/fr/sc/currencies/)"
+  },
+  {
+   "text": "USD SCR სეიშელის კუნძულები",
+   "lang": "ka",
+   "markets": [
+    "SC"
+   ],
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: home-country form — SC publishes ka and its currency is SCR (LANGUAGE_MARKET_MATRIX)",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (/ka/sc/currencies/)"
+  },
+  {
+   "text": "USD SCR Seychelles",
+   "lang": "en",
+   "markets": [
+    "SC"
+   ],
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: home-country form — SC publishes en and its currency is SCR (LANGUAGE_MARKET_MATRIX)",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (/en/sc/currencies/)"
   }
  ],
  "intents": {
@@ -377,8 +2807,18 @@
   "mined": "composed-not-mined except S1 pair phrases where a Layer A forex harvest exists (see phrases[].source)",
   "screened": "2026-12-06",
   "wired": "not wired — record-building only (this batch)",
-  "refresh_due": "2027-03-06"
+  "refresh_due": "2027-03-06",
+  "country_layer": "2026-12-07 — per-country layer generated (S2): every published (country x language) cell covered or its emptiness reason recorded in the programme coverage report"
  },
  "slug": "usd-scr",
- "local_forms": []
+ "local_forms": [],
+ "country_layer": {
+  "generated": "2026-12-07",
+  "cells_total": 704,
+  "cells_covered_before": 366,
+  "cells_covered_after": 704,
+  "phrases_added": 260,
+  "markets_extended": 0,
+  "names_completed": 81
+ }
 }

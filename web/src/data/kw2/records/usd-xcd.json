@@ -13,7 +13,86 @@
   "hi": "पूर्वी कैरिबियाई डॉलर",
   "de": "Ostkaribischer Dollar",
   "zh": "东加勒比元",
-  "ur": "مشرقی کریبیا کا ڈالر"
+  "ur": "مشرقی کریبیا کا ڈالر",
+  "am": "የምዕራብ ካሪብያን ዶላር",
+  "as": "ইষ্ট কেৰিবিয়ান ডলাৰ",
+  "az": "Şərqi Karib Dolları",
+  "bal": "East Caribbean Dollar",
+  "bg": "Източнокарибски долар",
+  "bn": "পূর্ব ক্যারাবিয়ান ডলার",
+  "ca": "dòlar del Carib Oriental",
+  "ceb": "East Caribbean Dollar",
+  "cs": "východokaribský dolar",
+  "da": "østkaribisk dollar",
+  "el": "Δολάριο Ανατολικής Καραϊβικής",
+  "et": "Ida-Kariibi dollar",
+  "fa": "دلار شرق کارائیب",
+  "fi": "Itä-Karibian dollari",
+  "fil": "Dolyar ng Silangang Caribbean",
+  "gn": "East Caribbean Dollar",
+  "gu": "ઇસ્ટ કેરિબિયન ડૉલર",
+  "ha": "Dalar Gabashin Karebiyan",
+  "he": "דולר מזרח קריבי",
+  "hil": "East Caribbean Dollar",
+  "hr": "istočnokaripski dolar",
+  "ht": "East Caribbean Dollar",
+  "hu": "kelet-karibi dollár",
+  "hy": "արևելակարիբյան դոլար",
+  "ig": "Ego Dollar obodo East Carribbean",
+  "ilo": "East Caribbean Dollar",
+  "it": "dollaro dei Caraibi orientali",
+  "ja": "東カリブ ドル",
+  "jv": "Dolar Karibia Wetan",
+  "ka": "აღმოსავლეთ კარიბიული დოლარი",
+  "kk": "Шығыс Кариб доллары",
+  "km": "ដុល្លារ​ការ៉ាប៊ីន​ខាង​កើត",
+  "kn": "ಪೂರ್ವ ಕೆರೀಬಿಯನ್ ಡಾಲರ್",
+  "ko": "동카리브 달러",
+  "ku": "dolarê karayîba rojhilatî",
+  "ky": "чыгыш кариб доллары",
+  "lo": "ອີ​ສ ຄາ​ຣິ​ບຽນ ໂດ​ລ່າ",
+  "lt": "Rytų Karibų doleris",
+  "lv": "Austrumkarību dolārs",
+  "mad": "East Caribbean Dollar",
+  "min": "East Caribbean Dollar",
+  "ml": "കിഴക്കൻ കരീബിയൻ ഡോളർ",
+  "mn": "Зүүн Карибийн доллар",
+  "mr": "पूर्व कॅरीबियन डॉलर",
+  "ms": "Dolar Caribbean Timur",
+  "my": "အရှေ့ကာရစ်ဘီယံ ဒေါ်လာ",
+  "ne": "पूर्वी क्यारिबियन डलर",
+  "nl": "Oost-Caribische dollar",
+  "no": "østkaribiske dollar",
+  "ny": "East Caribbean Dollar",
+  "or": "ପୂର୍ବ କାରିବୀୟ ଡଲାର୍",
+  "pa": "ਪੂਰਬੀ ਕੈਰੇਬੀਅਨ ਡਾਲਰ",
+  "pl": "dolar wschodniokaraibski",
+  "ps": "ختيځ کربين ډالر",
+  "qu": "Dólar del Caribe Oriental",
+  "ro": "dolar est-caraib",
+  "sd": "اوڀر ڪيريبين ڊالر",
+  "si": "නැගෙනහිර කැරිබියානු ඩොලර්",
+  "sk": "východokaribský dolár",
+  "sl": "vzhodnokaribski dolar",
+  "so": "Doolarka Iist Kaaribyan",
+  "sq": "Dollari i Karaibeve Lindore",
+  "sr": "istočnokaripski dolar",
+  "sv": "östkaribisk dollar",
+  "sw": "Dola ya Karibi Mashariki",
+  "ta": "கிழக்கு கரீபியன் டாலர்",
+  "te": "తూర్పు కరీబియన్ డాలర్",
+  "tg": "Доллари Кариби Шарқӣ",
+  "th": "ดอลลาร์แคริบเบียนตะวันออก",
+  "ti": "ምብራቕ ካሪብያን ዶላር",
+  "tk": "Gündogar karib dollary",
+  "tt": "Көнчыгыш Кариб доллары",
+  "uk": "східнокарибський долар",
+  "uz": "Sharqiy Karib dollari",
+  "vi": "Đô la Đông Caribê",
+  "xh": "East Caribbean Dollar",
+  "yo": "Dọ́là Ilà Oòrùn Karíbíà",
+  "zh-tw": "格瑞那達元",
+  "zu": "i-East Caribbean Dollar"
  },
  "names_note": "Names via Intl.DisplayNames (the same mechanism as web/src/lib/format.ts currencyName) per language — referenced, not re-typed from dicts; dicts carry no per-currency name table.",
  "base_pair": "USD/XCD",
@@ -359,6 +438,2463 @@
    "evidence": "composed from dict kw.rate='汇率' for lang zh; provenance: composed-not-mined (standards §3.2 reduced currency record)",
    "mined_at": "2026-12-06",
    "satisfiable_by": "currencies page row (per-currency USD rate) + converter surface"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "am",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "am",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD ተመን",
+   "lang": "am",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "as",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "as",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD হাৰ",
+   "lang": "as",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "az",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "az",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD məzənnə",
+   "lang": "az",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "bal",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "bal",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD ریٹ",
+   "lang": "bal",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "bg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "bg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD курс",
+   "lang": "bg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "bn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "bn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD দর",
+   "lang": "bn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "ca",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "ca",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD tipus",
+   "lang": "ca",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "ceb",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "ceb",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD rate",
+   "lang": "ceb",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "ckb",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "ckb",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD نرخ",
+   "lang": "ckb",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "cs",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "cs",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD kurz",
+   "lang": "cs",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "da",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "da",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD kurs",
+   "lang": "da",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "el",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "el",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD ισοτιμία",
+   "lang": "el",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "en",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD rate",
+   "lang": "en",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "et",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "et",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD kurss",
+   "lang": "et",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "fa",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "fa",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD نرخ",
+   "lang": "fa",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "fi",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "fi",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD kurssi",
+   "lang": "fi",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "fil",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "fil",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD rate",
+   "lang": "fil",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "gn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "gn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD tasa",
+   "lang": "gn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "gu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "gu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD દર",
+   "lang": "gu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "ha",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "ha",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD farashi",
+   "lang": "ha",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "he",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "he",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD שער",
+   "lang": "he",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "hil",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "hil",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD rate",
+   "lang": "hil",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "hr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "hr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD tečaj",
+   "lang": "hr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "ht",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "ht",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD to",
+   "lang": "ht",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "hu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "hu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD árfolyam",
+   "lang": "hu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "hy",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "hy",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD փոխարժեք",
+   "lang": "hy",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "ig",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "ig",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD ọnụego",
+   "lang": "ig",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "ilo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "ilo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD rate",
+   "lang": "ilo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "it",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "it",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD cambio",
+   "lang": "it",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "ja",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "ja",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD レート",
+   "lang": "ja",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "jv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "jv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD kurs",
+   "lang": "jv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "ka",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "ka",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD კურსი",
+   "lang": "ka",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "kk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "kk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD бағам",
+   "lang": "kk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "km",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "km",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD អត្រា",
+   "lang": "km",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "kn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "kn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD ದರ",
+   "lang": "kn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "ko",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "ko",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD 환율",
+   "lang": "ko",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "ku",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "ku",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD rêje",
+   "lang": "ku",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "ky",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "ky",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD курс",
+   "lang": "ky",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "lo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "lo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD ອັດຕາ",
+   "lang": "lo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "lt",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "lt",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD kursas",
+   "lang": "lt",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "lv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "lv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD kurss",
+   "lang": "lv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "mad",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "mad",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD kurs",
+   "lang": "mad",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "mg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "mg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD taha",
+   "lang": "mg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "min",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "min",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD kurs",
+   "lang": "min",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "ml",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "ml",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD നിരക്ക്",
+   "lang": "ml",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "mn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "mn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD ханш",
+   "lang": "mn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "mr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "mr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD दर",
+   "lang": "mr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "ms",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "ms",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD kadar",
+   "lang": "ms",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "my",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "my",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD နှုန်း",
+   "lang": "my",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "ne",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "ne",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD दर",
+   "lang": "ne",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "nl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "nl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD koers",
+   "lang": "nl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "no",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "no",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD kurs",
+   "lang": "no",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "ny",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "ny",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD chiwerengero",
+   "lang": "ny",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "om",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "om",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD sharafa",
+   "lang": "om",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "or",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "or",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD ହାର",
+   "lang": "or",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "pa",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "pa",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD ਦਰ",
+   "lang": "pa",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "pl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "pl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD kurs",
+   "lang": "pl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "ps",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "ps",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD نرخ",
+   "lang": "ps",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "qu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "qu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD tasa",
+   "lang": "qu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "ro",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "ro",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD curs",
+   "lang": "ro",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "rw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "rw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD igipimo",
+   "lang": "rw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "sd",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "sd",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD اگهه",
+   "lang": "sd",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "si",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "si",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD අනුපාතය",
+   "lang": "si",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "sk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "sk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD kurz",
+   "lang": "sk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "sl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "sl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD tečaj",
+   "lang": "sl",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "sn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "sn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD reyiti",
+   "lang": "sn",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "so",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "so",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD sicirka",
+   "lang": "so",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "sq",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "sq",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD kursi",
+   "lang": "sq",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "sr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "sr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD kurs",
+   "lang": "sr",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "su",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "su",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD kurs",
+   "lang": "su",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "sv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "sv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD kurs",
+   "lang": "sv",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "sw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "sw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD kiwango",
+   "lang": "sw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "ta",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "ta",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD விலை",
+   "lang": "ta",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "te",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "te",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD రేటు",
+   "lang": "te",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "tg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "tg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD қурб",
+   "lang": "tg",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "th",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "th",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD อัตราแลกเปลี่ยน",
+   "lang": "th",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "ti",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "ti",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD ሸርፊ",
+   "lang": "ti",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "tk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "tk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD kursy",
+   "lang": "tk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "tt",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "tt",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD курс",
+   "lang": "tt",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "uk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "uk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD курс",
+   "lang": "uk",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "uz",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "uz",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD kurs",
+   "lang": "uz",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "vi",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "vi",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD tỷ giá",
+   "lang": "vi",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "xh",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "xh",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD ireyithi",
+   "lang": "xh",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "yo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "yo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD ìwọ̀n",
+   "lang": "yo",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "zh-tw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "zh-tw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD 匯率",
+   "lang": "zh-tw",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD",
+   "lang": "zu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "1 USD to XCD",
+   "lang": "zu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "XCD isilinganiso",
+   "lang": "zu",
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: class core form (pair-token / amount / code+rate) per standards §3.2 reduced currency record",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (per-country currencies page)"
+  },
+  {
+   "text": "USD XCD ანტიგუა და ბარბუდა",
+   "lang": "ka",
+   "markets": [
+    "AG"
+   ],
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: home-country form — AG publishes ka and its currency is XCD (LANGUAGE_MARKET_MATRIX)",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (/ka/ag/currencies/)"
+  },
+  {
+   "text": "USD XCD Antigua & Barbuda",
+   "lang": "en",
+   "markets": [
+    "AG"
+   ],
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: home-country form — AG publishes en and its currency is XCD (LANGUAGE_MARKET_MATRIX)",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (/en/ag/currencies/)"
+  },
+  {
+   "text": "USD XCD დომინიკა",
+   "lang": "ka",
+   "markets": [
+    "DM"
+   ],
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: home-country form — DM publishes ka and its currency is XCD (LANGUAGE_MARKET_MATRIX)",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (/ka/dm/currencies/)"
+  },
+  {
+   "text": "USD XCD Dominica",
+   "lang": "en",
+   "markets": [
+    "DM"
+   ],
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: home-country form — DM publishes en and its currency is XCD (LANGUAGE_MARKET_MATRIX)",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (/en/dm/currencies/)"
+  },
+  {
+   "text": "USD XCD გრენადა",
+   "lang": "ka",
+   "markets": [
+    "GD"
+   ],
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: home-country form — GD publishes ka and its currency is XCD (LANGUAGE_MARKET_MATRIX)",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (/ka/gd/currencies/)"
+  },
+  {
+   "text": "USD XCD Grenada",
+   "lang": "en",
+   "markets": [
+    "GD"
+   ],
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: home-country form — GD publishes en and its currency is XCD (LANGUAGE_MARKET_MATRIX)",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (/en/gd/currencies/)"
+  },
+  {
+   "text": "USD XCD სენტ-კიტსი და ნევისი",
+   "lang": "ka",
+   "markets": [
+    "KN"
+   ],
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: home-country form — KN publishes ka and its currency is XCD (LANGUAGE_MARKET_MATRIX)",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (/ka/kn/currencies/)"
+  },
+  {
+   "text": "USD XCD St. Kitts & Nevis",
+   "lang": "en",
+   "markets": [
+    "KN"
+   ],
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: home-country form — KN publishes en and its currency is XCD (LANGUAGE_MARKET_MATRIX)",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (/en/kn/currencies/)"
+  },
+  {
+   "text": "USD XCD სენტ-ლუსია",
+   "lang": "ka",
+   "markets": [
+    "LC"
+   ],
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: home-country form — LC publishes ka and its currency is XCD (LANGUAGE_MARKET_MATRIX)",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (/ka/lc/currencies/)"
+  },
+  {
+   "text": "USD XCD St. Lucia",
+   "lang": "en",
+   "markets": [
+    "LC"
+   ],
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: home-country form — LC publishes en and its currency is XCD (LANGUAGE_MARKET_MATRIX)",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (/en/lc/currencies/)"
+  },
+  {
+   "text": "USD XCD სენტ-ვინსენტი და გრენადინები",
+   "lang": "ka",
+   "markets": [
+    "VC"
+   ],
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: home-country form — VC publishes ka and its currency is XCD (LANGUAGE_MARKET_MATRIX)",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (/ka/vc/currencies/)"
+  },
+  {
+   "text": "USD XCD St. Vincent & Grenadines",
+   "lang": "en",
+   "markets": [
+    "VC"
+   ],
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "currency country layer 2026-12-07: home-country form — VC publishes en and its currency is XCD (LANGUAGE_MARKET_MATRIX)",
+   "mined_at": "2026-12-07",
+   "satisfiable_by": "currencies page + converter (/en/vc/currencies/)"
   }
  ],
  "intents": {
@@ -377,8 +2913,18 @@
   "mined": "composed-not-mined except S1 pair phrases where a Layer A forex harvest exists (see phrases[].source)",
   "screened": "2026-12-06",
   "wired": "not wired — record-building only (this batch)",
-  "refresh_due": "2027-03-06"
+  "refresh_due": "2027-03-06",
+  "country_layer": "2026-12-07 — per-country layer generated (S2): every published (country x language) cell covered or its emptiness reason recorded in the programme coverage report"
  },
  "slug": "usd-xcd",
- "local_forms": []
+ "local_forms": [],
+ "country_layer": {
+  "generated": "2026-12-07",
+  "cells_total": 704,
+  "cells_covered_before": 366,
+  "cells_covered_after": 704,
+  "phrases_added": 269,
+  "markets_extended": 0,
+  "names_completed": 79
+ }
 }
