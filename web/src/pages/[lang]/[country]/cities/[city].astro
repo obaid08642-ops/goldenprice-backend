@@ -35,7 +35,7 @@ const pageUrl = siteRoot + pagePath;
 const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: lang, url: pageUrl, ...(modified ? { dateModified: modified } : {}) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name, item: siteRoot + url(lang, country.code) }, { "@type": "ListItem", position: 2, name: cstr(lang, "index_title", { country: name }), item: siteRoot + url(lang, country.code, "cities") }, { "@type": "ListItem", position: 3, name: title, item: pageUrl }] },
   { "@context": "https://schema.org", "@type": "Dataset", name: title, description, license: `${siteRoot}/${lang}/terms/`, inLanguage: lang, url: pageUrl, creator: { "@type": "Organization", name: SITE_NAME }, ...(modified ? { dateModified: modified } : {}), ...(sources[0] ? { isBasedOn: sources[0].url } : {}),
-    variableMeasured: rows.map(([k, x]) => ({ "@type": "PropertyValue", name: itemLabel(lang, k), value: x.value, unitText: x.unit })) }];
+    variableMeasured: rows.map(([k, x]) => ({ "@type": "PropertyValue", name: itemLabel(lang, k), value: x.value, unitText: x.unit })), distribution: { "@type": "DataDownload", encodingFormat: "text/html", contentUrl: pageUrl } }];
 ---
 <Base lang={lang} country={country} slug="cities" canonicalHost="world" path={pagePath} title={title} description={description} alternates={alternates} jsonld={jsonld}>
   <main class="m">

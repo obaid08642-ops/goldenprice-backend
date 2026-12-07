@@ -47,7 +47,7 @@ const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: ti
   ...(costsModified ? { dateModified: costsModified } : {}), ...(c.fuel ? { isBasedOn: c.fuel.url } : {}),
   // An empty variableMeasured array is an invalid empty value — omit the
   // property entirely when this country has no petrol/electricity figure.
-  ...(costsMeasured.length ? { variableMeasured: costsMeasured } : {}) },
+  ...(costsMeasured.length ? { variableMeasured: costsMeasured } : {}), distribution: { "@type": "DataDownload", encodingFormat: "text/html", contentUrl: pageUrl } },
   { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }];
 ---
 <Base lang={lang} country={country} slug="costs" title={title} description={description} alternates={alternates} jsonld={jsonld}>

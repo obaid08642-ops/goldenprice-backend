@@ -1,0 +1,152 @@
+// Structured-data gate (Master Plan §6.1 + §6.4): validates every JSON-LD
+// block in the built dist — parse validity, a closed per-type property
+// contract, and visible-content consistency (FAQ text must be on the page,
+// breadcrumb must end on the page itself, WebPage name must match <title>).
+// Also enforces the §6.1 fabrication guard: no reviews / aggregateRating
+// anywhere in any block. New schema types must be added to ALLOWED here
+// deliberately — that is the §6.2 evaluation made executable.
+// Usage (from web/): node scripts/check-schema.mjs [distDir]
+import fs from "node:fs";
+import path from "node:path";
+
+const DIST = process.argv[2] || "dist";
+const ALLOWED = new Set(["Organization", "WebSite", "WebPage", "BreadcrumbList", "FAQPage", "Dataset", "DataCatalog", "ItemList", "Product", "WebAPI", "WebApplication", "MobileApplication"]);
+const ISO_DAY = /^\d{4}-\d{2}-\d{2}/;
+const errs = [];
+const typeCount = {};
+let pages = 0, blocks = 0, nodes = 0;
+
+const fail = (page, msg) => { if (errs.length < 400) errs.push(`${page}: ${msg}`); };
+
+function decodeEntities(s) {
+  return s.replace(/&(#x?[0-9a-fA-F]+|amp|lt|gt|quot|apos|nbsp);/g, (m, g) => {
+    if (g === "amp") return "&"; if (g === "lt") return "<"; if (g === "gt") return ">";
+    if (g === "quot") return '"'; if (g === "apos") return "'"; if (g === "nbsp") return " ";
+    const code = g[1] === "x" || g[1] === "X" ? parseInt(g.slice(2), 16) : parseInt(g.slice(1), 10);
+    return Number.isFinite(code) ? String.fromCodePoint(code) : m;
+  });
+}
+const norm = (s) => decodeEntities(String(s ?? "")).replace(/\s+/g, " ").trim();
+
+function visibleText(html) {
+  return norm(html.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " "));
+}
+
+function deepScan(node, page, trail) {
+  if (Array.isArray(node)) { node.forEach((n, i) => deepScan(n, page, `${trail}[${i}]`)); return; }
+  if (node && typeof node === "object") {
+    for (const [k, v] of Object.entries(node)) {
+      if (k === "aggregateRating" || k === "review") fail(page, `fabrication guard: "${k}" present at ${trail} (§6.1 forbids review markup)`);
+      if (k === "@type" && (v === "AggregateRating" || v === "Review")) fail(page, `fabrication guard: @type ${v} at ${trail}`);
+      if ((k === "dateModified" || k === "datePublished") && v != null && !ISO_DAY.test(String(v))) fail(page, `${k} not ISO-dated at ${trail}: ${v}`);
+      deepScan(v, page, `${trail}.${k}`);
+    }
+  }
+}
+
+function pagePathOf(file) {
+  const rel = path.relative(DIST, file).replace(/\\/g, "/");
+  if (rel === "index.html") return "/";
+  if (rel.endsWith("/index.html")) return "/" + rel.slice(0, -"index.html".length);
+  return "/" + rel.replace(/\.html$/, "/");
+}
+
+function checkNode(node, page, ctx) {
+  const t = node["@type"];
+  if (!t) { fail(page, "top-level node without @type"); return; }
+  if (!ALLOWED.has(t)) { fail(page, `schema type not in the evaluated vocabulary: ${t} (§6.2 — evaluate and add deliberately)`); return; }
+  typeCount[t] = (typeCount[t] || 0) + 1;
+  const need = (...ks) => { for (const k of ks) if (node[k] == null || node[k] === "") fail(page, `${t} missing ${k}`); };
+  if (t === "Organization" || t === "WebSite") need("name", "url");
+  if (t === "WebPage") {
+    need("name");
+    if (ctx.title && node.name) {
+      const nm = norm(node.name), ti = norm(ctx.title);
+      if (!(ti === nm || ti.startsWith(nm) || nm.startsWith(ti))) fail(page, `WebPage name does not match <title>: "${nm}" vs "${ti}"`);
+    }
+  }
+  if (t === "BreadcrumbList") {
+    const el = node.itemListElement;
+    if (!Array.isArray(el) || !el.length) { fail(page, "BreadcrumbList empty"); return; }
+    el.forEach((li, i) => { if (li.position !== i + 1) fail(page, `BreadcrumbList position ${li.position} at index ${i}`); });
+    const last = el[el.length - 1];
+    if (last?.item) {
+      let p; try { p = new URL(last.item).pathname; } catch { p = last.item; }
+      if (decodeURIComponent(p) !== ctx.pagePath) fail(page, `BreadcrumbList ends at ${p}, page is ${ctx.pagePath}`);
+    }
+  }
+  if (t === "FAQPage") {
+    const el = node.mainEntity;
+    if (!Array.isArray(el) || !el.length) { fail(page, "FAQPage without questions"); return; }
+    for (const q of el) {
+      if (!q.name || !q.acceptedAnswer?.text) { fail(page, "FAQPage question missing name/answer"); continue; }
+      if (!ctx.text.includes(norm(q.name))) fail(page, `FAQ question not in visible content: ${norm(q.name).slice(0, 80)}`);
+      if (!ctx.text.includes(norm(q.acceptedAnswer.text))) fail(page, `FAQ answer not in visible content: ${norm(q.acceptedAnswer.text).slice(0, 80)}`);
+    }
+  }
+  if (t === "Dataset") {
+    need("name", "license", "creator");
+    if (typeof node.description !== "string" || node.description.length < 50) fail(page, `Dataset description under the 50-char standard (${node.description?.length ?? 0})`);
+    if (node.variableMeasured != null && (!Array.isArray(node.variableMeasured) || !node.variableMeasured.length)) fail(page, "Dataset variableMeasured present but empty");
+    if (Array.isArray(node.variableMeasured)) for (const vm of node.variableMeasured) if (typeof vm.value !== "number") fail(page, `Dataset variableMeasured non-numeric value: ${vm.name}`);
+    if (node.distribution != null) {
+      if (!node.distribution.contentUrl || !node.distribution.encodingFormat) fail(page, "Dataset distribution missing contentUrl/encodingFormat");
+    }
+  }
+  if (t === "DataCatalog") {
+    if (!Array.isArray(node.dataset) || !node.dataset.length) fail(page, "DataCatalog without dataset entries");
+    else for (const d of node.dataset) if (!d.name || !d.url) fail(page, "DataCatalog entry missing name/url");
+  }
+  if (t === "ItemList") {
+    if (node.itemListElement != null && (!Array.isArray(node.itemListElement) || !node.itemListElement.length)) fail(page, "ItemList present but empty");
+    if (Array.isArray(node.itemListElement)) for (const el of node.itemListElement) {
+      if (el?.["@type"] === "ExchangeRateSpecification") {
+        if (!/^[A-Z]{3}$/.test(el.currency ?? "")) fail(page, `ExchangeRateSpecification bad currency: ${el.currency}`);
+        const r = el.currentExchangeRate;
+        if (!r || typeof r.price !== "number" || !(r.price > 0) || !/^[A-Z]{3}$/.test(r.priceCurrency ?? "")) fail(page, "ExchangeRateSpecification bad currentExchangeRate");
+      }
+    }
+  }
+  if (t === "Product") { need("name"); if (node.offers != null && typeof node.offers.price !== "number") fail(page, "Product offers.price not numeric"); }
+  if (t === "MobileApplication") { need("operatingSystem", "applicationCategory"); if (node.offers != null && node.offers.price == null) fail(page, "MobileApplication offers missing price"); }
+  if (t === "WebApplication") need("name", "applicationCategory");
+  if (t === "WebAPI") need("name", "provider");
+}
+
+function walk(dir) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const f = path.join(dir, e.name);
+    if (e.isDirectory()) walk(f);
+    else if (e.name.endsWith(".html")) checkFile(f);
+  }
+}
+
+function checkFile(file) {
+  pages++;
+  const html = fs.readFileSync(file, "utf8");
+  const page = pagePathOf(file);
+  const title = (html.match(/<title>([\s\S]*?)<\/title>/) || [])[1] ?? "";
+  const ctx = { title, text: null, pagePath: page };
+  const re = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;
+  let m;
+  while ((m = re.exec(html))) {
+    blocks++;
+    let parsed;
+    try { parsed = JSON.parse(m[1]); } catch (e) { fail(page, `JSON-LD does not parse: ${e.message.slice(0, 60)}`); continue; }
+    const list = Array.isArray(parsed) ? parsed : [parsed];
+    for (const node of list) {
+      nodes++;
+      if (!String(node["@context"] ?? "").startsWith("https://schema.org")) fail(page, `node @context is not schema.org: ${node["@context"]}`);
+      deepScan(node, page, node["@type"] ?? "?");
+      if (node["@type"] === "FAQPage" && ctx.text === null) ctx.text = visibleText(html);
+      checkNode(node, page, ctx);
+    }
+  }
+}
+
+if (!fs.existsSync(DIST)) { console.log(`check-schema: no dist at ${DIST} — build first`); process.exit(1); }
+walk(DIST);
+const census = Object.entries(typeCount).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(" · ");
+console.log(`check-schema: ${pages} pages, ${blocks} blocks, ${nodes} nodes — ${census}`);
+if (errs.length) { console.log("FAIL\n" + errs.slice(0, 40).join("\n") + (errs.length > 40 ? `\n… and ${errs.length - 40} more` : "")); process.exit(1); }
+console.log("OK");

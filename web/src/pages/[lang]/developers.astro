@@ -4,8 +4,9 @@ import "../../i18n/load";
 import { COUNTRIES, langsFor } from "../../data/countries";
 import { LANG_CODES, type Lang } from "../../data/languages";
 import { ASSETS, KINDS } from "../../data/assets";
+import { assetName } from "../../lib/render";
 import { t } from "../../i18n/ui";
-import { fmt } from "../../lib/format";
+import { countryName, fmt } from "../../lib/format";
 import { SITE_NAME } from "../../lib/paths";
 import { PLANS } from "../../../../plans.js";
 import { WIDGET } from "../../data/widget";
@@ -32,8 +33,15 @@ const ui = {
   pending: t(lang, "dv_pending"), awaiting: t(lang, "dv_awaiting"), rejected: t(lang, "dv_rejected"),
   status: t(lang, "dv_status"), notfound: t(lang, "dv_notfound"), received: t(lang, "dv_received"), wrong: t(lang, "dv_wrong"),
 };
+const goldAsset = ASSETS.find((a) => a.sym === "GOLD")!;
+const cc = country.code.toLowerCase();
 const jsonld = [
   { "@context": "https://schema.org", "@type": "WebAPI", name: `${SITE_NAME} price API`, description, documentation: `${site}/${lang}/developers/`, provider: { "@type": "Organization", name: SITE_NAME }, termsOfService: `${site}/${lang}/terms/` },
+  { "@context": "https://schema.org", "@type": "DataCatalog", name: `${SITE_NAME} data catalog`, description, url: `${site}/${lang}/developers/`, inLanguage: lang, creator: { "@type": "Organization", name: SITE_NAME }, dataset: [
+    { "@type": "Dataset", name: assetName(lang, goldAsset), url: `${site}/${lang}/${cc}/gold/` },
+    { "@type": "Dataset", name: t(lang, "rates_title", { cur: "USD" }), url: `${site}/${lang}/currencies/` },
+    { "@type": "Dataset", name: t(lang, "costs_title", { country: countryName(lang, country.code) }), url: `${site}/${lang}/${cc}/costs/` },
+    { "@type": "Dataset", name: t(lang, "fc_table"), url: `${site}/${lang}/forecast/gold/` } ] },
   { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   ...Object.values(PLANS).map((p: any) => ({ "@context": "https://schema.org", "@type": "Product", name: `${SITE_NAME} API ${p.name}`, description: `${(p.monthly || 0).toLocaleString("en")} ${t(lang, "dv_reqmo")}`, offers: { "@type": "Offer", price: p.price, priceCurrency: "USD", availability: "https://schema.org/InStock" } })),
 ];
