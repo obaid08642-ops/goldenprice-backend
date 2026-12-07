@@ -6611,7 +6611,8 @@
    "source": "S1",
    "evidence": "Layer A en-cg rank 3",
    "mined_at": "2026-12-06",
-   "satisfiable_by": "GAP: city-level price data is not served for this asset (national market page only); phrase recorded, not wired"
+   "satisfiable_by": "city page (world host) — verified city table for IN",
+   "gap_reaudit": "2026-12-07: wired — F9 city data verified for IN (kw2/cities.json)"
   },
   {
    "text": "gold price mcx",
@@ -11939,7 +11940,8 @@
    "source": "S1",
    "evidence": "Layer A fi-fi rank 5",
    "mined_at": "2026-12-06",
-   "satisfiable_by": "DENIED: denylist class (forecast/prediction promise for a non-gold asset, competitor/retailer brand, near-me, stale year, or B1 collision pattern)"
+   "satisfiable_by": "forecast page (/fi/forecast/gold/) — bank-target table",
+   "denied_reaudit": "2026-12-07: RESTORED — false positive. Gold forecast phrase; the engine's gold F7f exception applies and the gold forecast page satisfies it. Denial reason was: DENIED: denylist class (forecast/prediction promise for a non-gold asset, competitor/retailer brand, near-me, stale year, or B1 collision pa"
   },
   {
    "text": "kulta hinta kurssi",
@@ -14993,7 +14995,8 @@
    "source": "S1",
    "evidence": "Layer A hu-hu rank 7",
    "mined_at": "2026-12-06",
-   "satisfiable_by": "DENIED: denylist class (forecast/prediction promise for a non-gold asset, competitor/retailer brand, near-me, stale year, or B1 collision pattern)"
+   "satisfiable_by": "forecast page (/hu/forecast/gold/) — bank-target table",
+   "denied_reaudit": "2026-12-07: RESTORED — false positive. Gold forecast phrase; the engine's gold F7f exception applies and the gold forecast page satisfies it. Denial reason was: DENIED: denylist class (forecast/prediction promise for a non-gold asset, competitor/retailer brand, near-me, stale year, or B1 collision pa"
   },
   {
    "text": "arany árfolyam ma",
@@ -21243,7 +21246,8 @@
    "source": "S1",
    "evidence": "Layer A zh-tw-hk rank 5",
    "mined_at": "2026-12-06",
-   "satisfiable_by": "DENIED: denylist class (forecast/prediction promise for a non-gold asset, competitor/retailer brand, near-me, stale year, or B1 collision pattern)"
+   "satisfiable_by": "forecast page (/zh-tw/forecast/gold/) — bank-target table",
+   "denied_reaudit": "2026-12-07: RESTORED — false positive. Gold forecast phrase; the engine's gold F7f exception applies and the gold forecast page satisfies it. Denial reason was: DENIED: denylist class (forecast/prediction promise for a non-gold asset, competitor/retailer brand, near-me, stale year, or B1 collision pa"
   },
   {
    "text": "黃金 價格 美元",
@@ -45834,12 +45838,30 @@
   "localised": "2026-12-06",
   "wired": "2026-12-06 (this PR)",
   "verified": "pending checks + build (see batch report)",
-  "refresh_due": "2027-03-06"
+  "refresh_due": "2027-03-06",
+  "country_layer": "2026-12-07 — per-country layer generated (S2): every published (country x language) cell covered or its emptiness reason recorded in the programme coverage report"
  },
  "notes": [
   "Layer A harvest arrays replicate per language across that language's country combos; phrases[] groups by (lang, text) with markets[] listing every combo carrying the phrase.",
   "Composed phrases are the ACTUAL composePhrases output (kw2.ts run under node/esbuild with dicts registered, both build sets), provenance marked per phrase; local forms for the representative combo are recorded under local_forms instead of being double-counted as composed.",
   "SKIP languages (ru, uk, pl, cs, el) stay dark in both layers by design (kw2.ts SKIP parity); they carry no composed phrases — disposition 'dark pending native review'. Their mined phrases are still recorded and screened (cs platinum F11 phrase included).",
   "No search-volume figures appear anywhere in this record (standards honesty rule): evidence is relative (harvest rank, SERP incumbency)."
- ]
+ ],
+ "country_layer": {
+  "generated": "2026-12-07",
+  "cells_total": 704,
+  "cells_covered_before": 704,
+  "cells_covered_after": 704,
+  "phrases_added": 0,
+  "markets_extended": 0,
+  "names_completed": 0
+ },
+ "gap_denied_reaudit": {
+  "date": "2026-12-07",
+  "gap_wired": {
+   "F9": 1
+  },
+  "gap_kept": 23,
+  "denied_restored": 3
+ }
 }
