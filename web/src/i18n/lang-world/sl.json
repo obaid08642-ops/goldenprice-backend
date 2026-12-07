@@ -464,7 +464,12 @@
   "app_dl_pc": "Za ta računalnik",
   "app_dl_phone": "Mobilna različica",
   "app_dl_pc_steps": "Za namestitev na ta računalnik: odprite meni brskalnika in izberite »Namesti aplikacijo« — ali kliknite ikono za namestitev na desnem koncu naslovne vrstice.",
-  "app_dl_qr": "Kamero telefona usmerite v kodo, da pridobite aplikacijo"
+  "app_dl_qr": "Kamero telefona usmerite v kodo, da pridobite aplikacijo",
+  "methodology": "Metodologija in viri podatkov",
+  "spec_title": "Specifikacije trga in pogodbe",
+  "spec_venue": "Borza in prizorišče trgovanja",
+  "spec_size": "Velikost pogodbe",
+  "spec_hours": "Trgovalne ure"
  },
  "assets": {
   "gold": "Zlato",
@@ -552,7 +557,8 @@
   "orange": "Pomaranče",
   "fish-meal": "Ribja moka",
   "plywood": "Vezana plošča",
-  "sawnwood": "Žagan les (Malezija)"
+  "sawnwood": "Žagan les (Malezija)",
+  "steel-hrc": "Vroče valjano jeklo (HRC)"
  },
  "kw": {
   "price": "cena",
@@ -618,6 +624,15 @@
    "Končne točke: /v1/overview za vse cene in uspešnost, /v1/chart/SYMBOL?days=365 za zgodovino, /v1/rates za menjalne tečaje.",
    "Brezplačni ključi dovoljujejo 150 zahtev na mesec. Odgovori se na kratko shranijo v predpomnilnik, zato ne kličite hitreje od tega.",
    "Prosimo, navedite vir spletnega mesta, ko prikazujete naše cene."
+  ],
+  "methodology": [
+   "{site} objavlja cene kovin, energije, kmetijskih surovin, kriptovalut, delniških indeksov, delnic in valut v 215 državah in 97 jezikih. Ta stran pojasnjuje, od kod prihajajo številke, kako se izračunajo lokalne cene in kako obravnavamo zamude, ocene in napake — ista pravila, na katerih je zgrajena sama stran.",
+   "Svetovne referenčne cene prihajajo iz javnih virov tržnih podatkov (borzne terminske pogodbe in promptne reference). Cene industrijskih kovin se pred prikazom navzkrižno preverijo pri več kot enem javnem viru, cene kriptovalut pa prihajajo iz javnih borznih podatkov. Če vir sporoči vrednost zunaj verjetnega razpona za sredstvo, se vrednost samodejno zavrne in zadnja preverjena cena ostane na mestu.",
+   "Zgodovina cen je trajno shranjena v naši lastni bazi podatkov. Zgodovinske serije so zgrajene iz baze podatkov FRED ameriške centralne banke Federal Reserve in iz mesečnih podatkov Svetovne banke o cenah surovin (Pink Sheet) ter se dan za dnem podaljšujejo iz istih virov v živo, ki jih prikazujemo — zgodovine nikoli ne prerisujemo iz grafa tretje osebe.",
+   "Lokalna cena je svetovna referenčna cena, preračunana po trenutnem menjalnem tečaju in izražena v enoti, ki se uporablja na tem trgu (gram, unča, tola, kilogram, sodček, liter in druge). Zlato se preračuna pri natančni trojski unči 31.1034768 grama, karatne cene pa so cena čiste kovine, preračunana glede na čistost (24, 21, 18 in 14 karatov). Menjalni tečaji se zbirajo skupaj s samimi cenami, zato lokalna in svetovna številka vedno pripadata istemu trenutku.",
+   "Za 198 držav raziskujemo, kaj lokalni trgovci in uradni viri dejansko zaračunavajo — vključno z davki, stroški izdelave in običajnimi pribitki — in te številke prikazujemo skupaj z njihovim virom. Za preostale države ter za cene palic in kovancev, kjer raziskana številka ne obstaja, prikazujemo oceno na podlagi mediane raziskanih držav in jo označimo kot oceno. Ocena se nikoli ne predstavi kot raziskana lokalna cena.",
+   "Cene se osvežujejo vsakih nekaj minut, ko so trgi odprti, strani pa se znova zgradijo po fiksnem urniku; v vašem brskalniku odprte strani vsakih 60 sekund preverijo najnovejšo ceno. Trgi se zaprejo ob koncih tedna in praznikih, nekatere serije pa so po naravi mesečne — v teh primerih je prikazana najnovejša razpoložljiva vrednost z njenim datumom. Če cene ne moremo pridobiti iz vira, jo prikažemo kot nerazpoložljivo: cene nikoli ne izumimo, je ne zapolnimo ali ne prenesemo stare cene naprej in je predstavimo kot trenutno.",
+   "Napovedi ne objavljamo kot dejstva. Edina stran z napovedmi na strani navaja ciljne cene, ki so jih objavile imenovane banke in institucije, vsako s svojim virom in datumom preverjanja. Če opazite napako, pišite na support@radarprice.org — potrjene napake se popravijo v podatkih, in ker je vsaka številka na strani ustvarjena iz teh podatkov, se popravek pojavi povsod, kjer je ta številka prikazana."
   ]
  },
  "content": {

@@ -464,7 +464,12 @@
   "app_dl_pc": "Šim datoram",
   "app_dl_phone": "Mobilā versija",
   "app_dl_pc_steps": "Lai instalētu šajā datorā: atveriet pārlūka izvēlni un izvēlieties “Instalēt lietotni” — vai noklikšķiniet instalēšanas ikonu adreses joslas labajā galā.",
-  "app_dl_qr": "Pavērsiet tālruņa kameru pret kodu, lai iegūtu lietotni"
+  "app_dl_qr": "Pavērsiet tālruņa kameru pret kodu, lai iegūtu lietotni",
+  "methodology": "Metodoloģija un datu avoti",
+  "spec_title": "Tirgus un līguma specifikācijas",
+  "spec_venue": "Birža un tirdzniecības vieta",
+  "spec_size": "Līguma apjoms",
+  "spec_hours": "Tirdzniecības laiks"
  },
  "assets": {
   "gold": "Zelts",
@@ -552,7 +557,8 @@
   "orange": "Apelsīni",
   "fish-meal": "Zivju milti",
   "plywood": "Saplāksnis",
-  "sawnwood": "Zāģmateriāli (Malaizija)"
+  "sawnwood": "Zāģmateriāli (Malaizija)",
+  "steel-hrc": "Karsti velmēts tērauds (HRC)"
  },
  "kw": {
   "price": "cena",
@@ -618,6 +624,15 @@
    "Galapunkti: /v1/overview visām cenām un veiktspējai, /v1/chart/SYMBOL?days=365 vēsturei, /v1/rates valūtu kursiem.",
    "Bezmaksas atslēgas atļauj 150 pieprasījumus mēnesī. Atbildes tiek īslaicīgi kešotas; lūdzu, neveiciet pieprasījumus biežāk.",
    "Lūdzu, norādiet vietni kā avotu, kad rādāt mūsu cenas."
+  ],
+  "methodology": [
+   "{site} publicē metālu, enerģijas, lauksaimniecības preču, kriptovalūtu, akciju indeksu, akciju un valūtu cenas 215 valstīs un 97 valodās. Šajā lapā ir paskaidrots, no kurienes nāk skaitļi, kā tiek aprēķinātas vietējās cenas un kā mēs rīkojamies ar kavējumiem, aplēsēm un kļūdām — tie paši noteikumi, uz kuriem ir balstīta pati vietne.",
+   "Globālās etalona cenas nāk no publiskiem tirgus datu plūsmām (biržas fjūčeri un tūlītējās cenas atsauces). Rūpniecisko metālu cenas pirms parādīšanas tiek salīdzinātas ar vairāk nekā vienu publisku avotu, un kriptovalūtu cenas nāk no publiskiem biržas datiem. Ja plūsma ziņo par vērtību ārpus ticamā diapazona aktīvam, vērtība tiek automātiski noraidīta un paliek pēdējā pārbaudītā cena.",
+   "Cenu vēsture tiek pastāvīgi glabāta mūsu pašu datubāzē. Vēsturiskās rindas ir veidotas no ASV Federālo rezervju FRED datubāzes un Pasaules Bankas ikmēneša preču cenu datiem (Pink Sheet) un tiek pagarinātas katru dienu no tām pašām tiešajām plūsmām, kuras mēs rādām — mēs nekad nepārzīmējam vēsturi no trešās puses diagrammas.",
+   "Vietējā cena ir globālais etalons, kas pārrēķināts pēc pašreizējā valūtas kursa un izteikts vienībā, kas tiek izmantota attiecīgajā tirgū (grams, unce, tola, kilograms, barelis, litrs un citi). Zelts tiek pārrēķināts pēc precīzas Trojas unces — 31.1034768 grami, un karātu cenas ir tīra metāla cena, kas mērogota pēc raudzes (24, 21, 18 un 14 karāti). Valūtas kursi tiek vākti kopā ar pašām cenām, tāpēc vietējais skaitlis un tā globālais skaitlis vienmēr pieder vienam un tam pašam brīdim.",
+   "198 valstīs mēs pētām, ko vietējie tirgotāji un oficiālie avoti patiesībā prasa — tostarp nodokļus, izgatavošanas maksas un tipiskās piemaksas — un rādām šos skaitļus kopā ar to avotu. Pārējām valstīm un stieņu un monētu cenām, kur nav izpētīta skaitļa, mēs rādām aplēsi, kas balstīta uz izpētīto valstu mediānu, un apzīmējam to kā aplēsi. Aplēse nekad netiek pasniegta kā izpētīta vietējā cena.",
+   "Cenas tiek atsvaidzinātas ik pēc dažām minūtēm, kamēr tirgi ir atvērti, un lapas tiek pārbūvētas pēc fiksēta grafika; jūsu pārlūkprogrammā atvērtās lapas pārbauda jaunāko cenu ik pēc 60 sekundēm. Tirgi ir slēgti brīvdienās un svētku dienās, un dažas rindas pēc savas būtības ir ikmēneša — šajos gadījumos tiek rādīta jaunākā pieejamā vērtība ar tās datumu. Ja mēs nevaram atrast cenas avotu, mēs to rādām kā nepieejamu: mēs nekad neizdomājam cenu, neaizpildām to un nepārnēsājam vecu cenu uz priekšu, pasniedzot to kā pašreizējo.",
+   "Mēs nepublicējam prognozes kā faktus. Vienīgā prognožu lapa vietnē uzskaita cenu mērķus, ko publicējušas nosauktas bankas un iestādes, katru ar tā avotu un datumu, kad tas tika pārbaudīts. Ja pamanāt kļūdu, rakstiet uz support@radarprice.org — apstiprinātās kļūdas tiek labotas datos, un, tā kā katrs skaitlis vietnē tiek ģenerēts no šiem datiem, labojums parādās visur, kur šis skaitlis tiek rādīts."
   ]
  },
  "content": {
