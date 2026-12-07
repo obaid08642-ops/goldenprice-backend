@@ -10,11 +10,12 @@
 // delta is submitted:
 //   - added:   in the new sitemap, not in the live one
 //   - removed: live, but no longer in the new sitemap (IndexNow deletion signal)
-//   - changed: <lastmod> genuinely differs. Our generator stamps most URLs
-//     with the build date, so a lastmod that merely equals its own file's
-//     modal (most common) value is normalised away on BOTH sides before
-//     comparing — a pure stamp rollover is not a change. Entries carrying a
-//     real data date (city pages) keep theirs and diff for real.
+//   - changed: <lastmod> genuinely differs. Since the §7.2 lastmod policy
+//     (Phase 7) the generator stamps only data-derived content dates, never
+//     the build date, so lastmod differences are real change signals and
+//     are compared exactly. Expect ONE sitewide "changed" diff on the first
+//     deployment after that policy lands (old live build stamps vs the new
+//     data dates); after that, diffs track data rollovers only.
 // If the live sitemap cannot be fetched, NOTHING is submitted and the reason
 // is logged — never fall back to a bulk send. Any failure is swallowed: a
 // ping must never fail a deploy.
@@ -33,21 +34,18 @@ if (!ARMED && !DRY) {
 }
 
 const parseSitemap = (xml) => {
-  // Map loc -> effective lastmod. The effective lastmod is "" when the value
-  // is just the file's uniform build stamp (its modal value), so stamp-only
-  // differences vanish; real per-URL dates survive.
-  const entries = [];
+  // Map loc -> lastmod, compared exactly. The pre-§7.2 generator stamped
+  // the build date on most URLs, so this parser used to blank each file's
+  // modal (most common) date to suppress stamp-rollover noise. The §7.2
+  // policy removed build stamps — every lastmod is now a data-derived
+  // content date — so modal blanking would hide genuine data-date
+  // rollovers and is gone.
+  const map = new Map();
   for (const m of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
     const loc = m[1].match(/<loc>([^<]+)<\/loc>/)?.[1];
     if (!loc) continue;
-    entries.push([loc, m[1].match(/<lastmod>([^<]+)<\/lastmod>/)?.[1] || ""]);
+    map.set(loc, m[1].match(/<lastmod>([^<]+)<\/lastmod>/)?.[1] || "");
   }
-  const freq = new Map();
-  for (const [, lm] of entries) if (lm) freq.set(lm, (freq.get(lm) || 0) + 1);
-  let modal = "", best = 0;
-  for (const [lm, n] of freq) if (n > best) { best = n; modal = lm; }
-  const map = new Map();
-  for (const [loc, lm] of entries) map.set(loc, lm === modal ? "" : lm);
   return map;
 };
 
