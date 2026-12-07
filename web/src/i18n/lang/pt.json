@@ -1084,7 +1084,12 @@
   "app_dl_pc": "Para este computador",
   "app_dl_phone": "Versão para celular",
   "app_dl_pc_steps": "Para instalar neste computador: abra o menu do seu navegador e escolha “Instalar app” — ou clique no ícone de instalação na extremidade direita da barra de endereços.",
-  "app_dl_qr": "Aponte a câmera do seu celular para o código para baixar o app"
+  "app_dl_qr": "Aponte a câmera do seu celular para o código para baixar o app",
+  "methodology": "Metodologia e fontes de dados",
+  "spec_title": "Especificações de mercado e contrato",
+  "spec_venue": "Bolsa e local de negociação",
+  "spec_size": "Tamanho do contrato",
+  "spec_hours": "Horário de negociação"
  },
  "assets": {
   "lithium": "Lítio",
@@ -1172,7 +1177,8 @@
   "litecoin": "Litecoin",
   "rubber": "Borracha natural",
   "cocoa": "Cacau",
-  "bitcoin": "Bitcoin"
+  "bitcoin": "Bitcoin",
+  "steel-hrc": "Aço laminado a quente (HRC)"
  },
  "legal": {
   "contact": [
@@ -1216,6 +1222,15 @@
    "Contamos as visitas com o nosso próprio contador. Em cada visualização de página guardamos apenas o caminho da página, o nome do site de onde veio, o país, o tipo de dispositivo e o idioma. Este contador nunca guarda endereços IP, cookies ou qualquer coisa que o identifique, e estas estatísticas são usadas apenas de forma agregada para melhorar o site.",
    "Usamos o Google Analytics para entender, de forma agregada, como os visitantes usam o site. O Google Analytics coleta dados de uso, como as páginas visitadas, a localização aproximada e o tipo de dispositivo e navegador, e define cookies para essa finalidade, de acordo com a própria política de privacidade do Google. No Espaço Econômico Europeu, no Reino Unido e na Suíça, o armazenamento de análise e de publicidade está desativado por padrão. Nunca usamos esses dados para identificar visitantes individuais, e você pode optar por desativá-lo a qualquer momento com o complemento do navegador para desativação do Google Analytics.",
    "As mensagens de contato também registram o endereço de rede de onde foram enviadas, para que possamos responder e evitar abusos. Você pode nos pedir para excluir seus dados a qualquer momento — consulte a página de exclusão de dados."
+  ],
+  "methodology": [
+   "O {site} publica preços de metais, energia, produtos agrícolas, criptomoedas, índices de ações, ações e moedas em 215 países e 97 idiomas. Esta página explica de onde vêm os números, como os preços locais são calculados e como tratamos atrasos, estimativas e erros — as mesmas regras sobre as quais o próprio site é construído.",
+   "Os preços globais de referência vêm de feeds públicos de dados de mercado (futuros de bolsa e referências à vista). Os preços de metais industriais são conferidos com mais de uma fonte pública antes de serem exibidos, e os preços de criptomoedas vêm de dados públicos de bolsas. Se um feed reportar um valor fora do intervalo plausível para um ativo, o valor é rejeitado automaticamente e o último preço verificado permanece no lugar.",
+   "O histórico de preços é armazenado permanentemente em nosso próprio banco de dados. As séries históricas são construídas a partir do banco de dados FRED do Federal Reserve dos EUA e dos dados mensais de preços de commodities do Banco Mundial (a Pink Sheet), e são estendidas dia após dia a partir dos mesmos feeds ao vivo que exibimos — nunca redesenhamos o histórico a partir do gráfico de um terceiro.",
+   "Um preço local é a referência global convertida à taxa de câmbio atual e expressa na unidade usada naquele mercado (grama, onça, tola, quilo, barril, litro e outras). O ouro é convertido pela onça troy exata de 31.1034768 gramas, e os preços em quilates são o preço do metal puro escalado pela finura (quilates 24, 21, 18 e 14). As taxas de câmbio são coletadas junto com os próprios preços, de modo que um valor local e seu valor global pertencem sempre ao mesmo momento.",
+   "Para 198 países, pesquisamos o que revendedores locais e fontes oficiais realmente cobram — incluindo impostos, custos de fabricação e prêmios típicos — e mostramos esses valores junto com sua fonte. Para os demais países, e para preços de barras e moedas onde não existe um valor pesquisado, mostramos uma estimativa baseada na mediana dos países pesquisados e a rotulamos como estimativa. Uma estimativa nunca é apresentada como um preço local pesquisado.",
+   "Os preços são atualizados a cada poucos minutos enquanto os mercados estão abertos, e as páginas são reconstruídas em um cronograma fixo; em seu navegador, as páginas abertas verificam o preço mais recente a cada 60 segundos. Os mercados fecham nos fins de semana e feriados, e algumas séries são mensais por natureza — nesses casos, o valor mais recente disponível é mostrado com sua data. Se não conseguirmos obter um preço de uma fonte, nós o mostramos como indisponível: nunca inventamos um preço, preenchemos um ou mantemos um preço antigo apresentando-o como atual.",
+   "Não publicamos previsões como fatos. A única página de previsões do site lista metas de preço publicadas por bancos e instituições nomeados, cada uma com sua fonte e a data em que foi verificada. Se você identificar um erro, escreva para support@radarprice.org — erros confirmados são corrigidos nos dados e, como cada número do site é gerado a partir desses dados, a correção aparece em todos os lugares onde o número é exibido."
   ]
  },
  "kw": {

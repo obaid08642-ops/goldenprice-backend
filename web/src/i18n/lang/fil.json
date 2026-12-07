@@ -464,7 +464,12 @@
   "app_dl_pc": "Para sa computer na ito",
   "app_dl_phone": "Bersyon para sa mobile",
   "app_dl_pc_steps": "Para i-install sa computer na ito: buksan ang menu ng iyong browser at piliin ang “I-install ang app” — o i-click ang install icon sa kanang dulo ng address bar.",
-  "app_dl_qr": "Itutok ang camera ng iyong telepono sa code para makuha ang app"
+  "app_dl_qr": "Itutok ang camera ng iyong telepono sa code para makuha ang app",
+  "methodology": "Pamamaraan at mga pinagmulan ng datos",
+  "spec_title": "Mga detalye ng merkado at kontrata",
+  "spec_venue": "Palitan at lugar ng kalakalan",
+  "spec_size": "Laki ng kontrata",
+  "spec_hours": "Oras ng kalakalan"
  },
  "assets": {
   "gold": "Ginto",
@@ -552,7 +557,8 @@
   "orange": "Dalandan",
   "fish-meal": "Fish meal",
   "plywood": "Plywood",
-  "sawnwood": "Sawnwood (Malaysia)"
+  "sawnwood": "Sawnwood (Malaysia)",
+  "steel-hrc": "Bakal na hot-rolled (HRC)"
  },
  "kw": {
   "price": "presyo",
@@ -618,6 +624,15 @@
    "Mga endpoint: /v1/overview para sa lahat ng presyo at performance, /v1/chart/SYMBOL?days=365 para sa kasaysayan, /v1/rates para sa exchange rate ng pera.",
    "Pinapayagan ng libreng key ang 150 request kada buwan. Panandaliang naka-cache ang mga sagot, huwag tumawag nang mas mabilis kaysa rito.",
    "Pakilagay ang credit sa site kapag ipinapakita mo ang aming presyo."
+  ],
+  "methodology": [
+   "Inilalathala ng {site} ang mga presyo ng mga metal, enerhiya, mga produktong agrikultural, mga cryptocurrency, mga indeks ng stock, mga share at mga pera sa 215 bansa at 97 wika. Ipinapaliwanag ng pahinang ito kung saan nagmumula ang mga numero, kung paano kinukuwenta ang mga lokal na presyo, at kung paano namin hinahawakan ang mga pagkaantala, mga pagtatantya at mga pagkakamali — ang parehong mga patakarang pinagbatayan ng mismong site.",
+   "Ang mga pandaigdigang presyong sanggunian ay nagmumula sa mga pampublikong feed ng datos ng merkado (mga futures ng palitan at mga sangguniang spot). Ang mga presyo ng mga industriyal na metal ay ikinukumpara sa higit sa isang pampublikong pinagmulan bago ipakita, at ang mga presyo ng cryptocurrency ay nagmumula sa pampublikong datos ng mga palitan. Kung ang isang feed ay mag-ulat ng halagang nasa labas ng kapani-paniwalang saklaw para sa isang asset, awtomatikong tinatanggihan ang halaga at nananatili ang huling beripikadong presyo.",
+   "Permanenteng iniimbak ang kasaysayan ng presyo sa sarili naming database. Ang mga makasaysayang serye ay binubuo mula sa FRED database ng U.S. Federal Reserve at mula sa buwanang datos ng presyo ng mga kalakal ng World Bank (Pink Sheet), at pinapalawak araw-araw mula sa parehong mga live feed na ipinapakita namin — hindi namin kailanman muling iginuguhit ang kasaysayan mula sa tsart ng ikatlong partido.",
+   "Ang lokal na presyo ay ang pandaigdigang presyong sanggunian na ikinonberte sa kasalukuyang halaga ng palitan at ipinahayag sa yunit na ginagamit sa merkadong iyon (gramo, onsa, tola, kilo, bariles, litro at iba pa). Ang ginto ay ikinokonberte gamit ang eksaktong troy ounce na 31.1034768 gramo, at ang mga presyo ng karat ay ang presyo ng purong metal na iniskala ayon sa pinong antas (24, 21, 18 at 14 karat). Kinokolekta ang mga halaga ng palitan kasama ng mismong mga presyo, kaya ang lokal na numero at ang pandaigdigang numero nito ay laging nabibilang sa iisang sandali.",
+   "Para sa 198 bansa, sinasaliksik namin kung ano talaga ang sinisingil ng mga lokal na dealer at opisyal na pinagmulan — kabilang ang mga buwis, mga bayad sa paggawa at karaniwang mga premium — at ipinapakita namin ang mga numerong iyon kasama ng kanilang pinagmulan. Para sa natitirang mga bansa, at para sa mga presyo ng bar at barya kung saan walang sinaliksik na numero, nagpapakita kami ng pagtatantyang batay sa median ng mga sinaliksik na bansa at nilalagyan namin ito ng tatak bilang pagtatantya. Ang pagtatantya ay hindi kailanman inihaharap bilang sinaliksik na lokal na presyo.",
+   "Nire-refresh ang mga presyo bawat ilang minuto habang bukas ang mga merkado, at muling binubuo ang mga pahina sa isang nakatakdang iskedyul; sa iyong browser, sinusuri ng mga bukas na pahina ang pinakabagong presyo bawat 60 segundo. Nagsasara ang mga merkado tuwing katapusan ng linggo at mga pista opisyal, at ang ilang serye ay buwanan sa likas na katangian — sa mga kasong iyon ipinapakita ang pinakabagong makukuhang halaga kasama ng petsa nito. Kung hindi kami makakuha ng presyo mula sa isang pinagmulan, ipinapakita namin ito bilang hindi makukuha: hindi kami kailanman gumagawa ng presyo, pumupuno nito, o nagdadala ng lumang presyo pasulong at inihaharap ito bilang kasalukuyan.",
+   "Hindi namin inilalathala ang mga hula bilang mga katotohanan. Ang tanging pahina ng pagtataya sa site ay naglilista ng mga target na presyo na inilathala ng mga pinangalanang bangko at institusyon, bawat isa kasama ng pinagmulan nito at ang petsa kung kailan ito sinuri. Kung may makita kang pagkakamali, sumulat sa support@radarprice.org — ang mga kumpirmadong pagkakamali ay itinatama sa datos, at dahil ang bawat numero sa site ay nabubuo mula sa datos na iyon, lumilitaw ang pagtatama sa lahat ng lugar kung saan ipinapakita ang numero."
   ]
  },
  "content": {
