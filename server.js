@@ -28,6 +28,7 @@ import { mountClients } from "./clients.js";
 import { mountTelegram, buildBriefTexts, sendChannelVideo } from "./telegram.js";
 import { mountCard, mountBriefCard } from "./card.js";
 import { signSession, verifySession, SESSION_COOKIE, SESSION_TTL_SEC } from "./admin-session.js";
+import { b64url as waB64url, fromB64url as waFromB64url, verifyRegistration, verifyAssertion, createChallengeStore } from "./webauthn.js";
 import WebSocket from "ws";
 import { CATALOG, BY_SYM } from "./catalog.js";
 import { classifyStatus, priceModel, validatePrice, validTimestamp } from "./data-quality.js";
@@ -37,7 +38,7 @@ import { getNews } from "./news.js";
 import { fetchIndustrial, fetchFred, fetchPinksheetMonthly, FRED } from "./sources.js";
 import { loadMonthly } from "./monthly.js";
 import { sql as dbSql } from "./db.js";
-import { dbEnabled, initDb, recordPrice, pruneTicks, dailyHistory, recentTicks, listSymbols, bulkDaily, repairDailyOhlc, overviewStats, saveContact, createKey, keyActive, addAlert, activeAlerts, markAlertFired, cancelAlert, savePushSubscription, addPushAlert, countPushAlerts, activePushAlerts, markPushAlertFired, listPushAlerts, deletePushAlert, deletePushSubscription, setPushDigest, pushDigestState, digestSubscribers, pushAlertSyms, markDigestSent, recordHit, hitsStats, apiStats } from "./db.js";
+import { dbEnabled, initDb, recordPrice, pruneTicks, dailyHistory, recentTicks, listSymbols, bulkDaily, repairDailyOhlc, overviewStats, saveContact, createKey, keyActive, addAlert, activeAlerts, markAlertFired, cancelAlert, savePushSubscription, addPushAlert, countPushAlerts, activePushAlerts, markPushAlertFired, listPushAlerts, deletePushAlert, deletePushSubscription, setPushDigest, pushDigestState, digestSubscribers, pushAlertSyms, markDigestSent, recordHit, hitsStats, apiStats, recordBackfillRun, latestBackfillRun, saveWebauthnCredential, listWebauthnCredentials, getWebauthnCredential, updateWebauthnCounter, deleteWebauthnCredential } from "./db.js";
 import webpush from "web-push";
 
 // ---------- paths ----------
@@ -1228,18 +1229,10 @@ updateRates().then(() => updateIndustrial());
 setInterval(() => updateRates(), 60 * 60 * 1000);
 setInterval(() => updateIndustrial(), 3 * 60 * 60 * 1000);
 const runMonthly = () => loadMonthly({ bulkDaily, cache, saveCache }).catch((e) => console.warn("monthly update failed:", e.message || e));
-// new Yahoo-backed assets get their 5-year history automatically (no admin call needed): any symbol with fewer than 60 daily rows
-async function autoBackfill() {
-  if (!dbEnabled || !dbSql) return;
-  const have = Object.fromEntries((await dbSql`SELECT symbol, count(*)::int AS n FROM price_daily GROUP BY symbol`).map((r) => [r.symbol, r.n]));
-  for (const [sym, tk] of Object.entries(BACKFILL)) {
-    if ((have[sym] || 0) >= 60) continue;
-    try { console.log("auto backfill", sym, await backfillSymbol(sym, tk, "max")); } catch (e) { console.warn("auto backfill failed", sym, e.message || e); }
-    await new Promise((r) => setTimeout(r, 1500));
-  }
-}
-setTimeout(() => autoBackfill().catch((e) => console.warn("autoBackfill:", e.message || e)), 60000);
 setTimeout(runMonthly, 20000); setInterval(runMonthly, 24 * 60 * 60 * 1000);
+// History backfill is automatic now: the coverage-driven scheduler sits
+// right below the manual /api/admin/backfill route and runs a heal pass on
+// boot and every 24 hours (thin symbols, stale tails, interior holes).
 app.get("/api/rates", (req, res) => {
   if (limited(clientIp(req), "rates", 3000, 3600 * 1000)) return res.status(429).json({ error: "too many requests" });
   res.set("Cache-Control", "public, max-age=300");
@@ -1281,31 +1274,181 @@ app.post("/api/admin/backfill", async (req, res) => {
   if (!okAdminPost(req)) return res.status(401).json({ error: "unauthorized" });
   if (!dbEnabled) return res.status(400).json({ error: "database is not configured" });
   const range = ["1y", "2y", "5y", "10y", "max"].includes(req.body?.range) ? req.body.range : "5y";
-  const out = {};
   const only = Array.isArray(req.body?.only) ? req.body.only : null;
-  for (const [sym, tk] of Object.entries(BACKFILL)) {
-    if (only && !only.includes(sym)) continue;
-    try { out[sym] = await backfillSymbol(sym, tk, range); } catch (e) { out[sym] = "error: " + (e.message || e); }
-  }
-  // metals without a futures feed: monthly IMF series (FRED) so their charts have 5 years of context
-  for (const [sym, id] of Object.entries(FRED)) {
-    if (only && !only.includes(sym)) continue;
-    try {
-      let rows, via = "backfill:fred-monthly";
-      try { rows = await fetchFred(id); } catch (fredErr) {
-        // fred.stlouisfed.org stalls from some networks (Yahoo keeps working):
-        // fall back to the World Bank Pink Sheet monthly series — same honest
-        // monthly closes — and only give up when neither source answers.
-        rows = await fetchPinksheetMonthly(sym).catch(() => null);
-        if (!rows || !rows.length) { out[sym] = `skipped: ${fredErr.message || fredErr}; no pink-sheet fallback series`; continue; }
-        via = "backfill:worldbank-pinksheet";
-      }
-      const n = await bulkDaily(sym, rows, via);
-      out[sym] = via === "backfill:fred-monthly" ? n : `${n} (worldbank-pinksheet fallback)`;
-    } catch (e) { out[sym] = "error: " + (e.message || e); }
-  }
+  // Manual override: a full pass over the requested symbols at the chosen
+  // range, exactly as this endpoint always behaved — it now runs through
+  // the same pass the automatic scheduler uses, so both paths heal (and
+  // log) identically. The response shape is unchanged.
+  const out = await runBackfillPass({ trigger: "manual", only, range });
+  if (out === null) return res.status(409).json({ error: "a backfill pass is already running" });
   res.json({ ok: true, range, inserted: out });
 });
+
+// ---------- automatic history backfill (scheduler) ----------
+// What "backfill" means in this codebase: the live feeds write TODAY's
+// candle into price_daily as prices arrive (recordPrice in db.js), so the
+// day-to-day series builds itself. Backfill is the other half — the
+// historical depth behind today (years of daily candles for the charts,
+// /v1/chart and the overview performance figures) plus healing: the days
+// a feed outage, a deploy or a stalled source left missing inside a
+// series. Until now the depth pass effectively waited for the owner to
+// press the admin button (a boot-time top-up covered only symbols under
+// 60 rows), so a hole could sit unhealed for weeks. This scheduler removes
+// the human from that loop: a coverage check on boot and every 24 hours
+// finds thin symbols, stale tails and interior holes, and heals each one
+// through the SAME sources the manual pass uses — Yahoo daily history for
+// the catalog symbols that carry a Yahoo ticker, FRED monthly (World Bank
+// Pink Sheet fallback) for the six metals without a futures feed, and the
+// daily Pink Sheet load for the 17 monthly series. Every pass is logged
+// to backfill_runs and surfaced on /api/admin/status. The manual endpoint
+// above stays as an override.
+// Licensing note: the Yahoo leg is the existing pipeline the Phase 11
+// audit flagged (R1). This change automates that pipeline; it adds NO new
+// Yahoo flow and no new source of any kind.
+const backfillState = { running: false, lastRunAt: null, lastTrigger: null, nextCheckAt: Date.now() + 60000, unhealable: [] };
+const backfillSkipUntil = new Map(); // sym -> { holeFrom, until }: a hole that already refused one heal is not retried daily
+// Symbols with no history source anywhere in this codebase (no Yahoo
+// ticker, no FRED series, not a monthly Pink Sheet series): their rows
+// exist only from live recording, so a hole there can be REPORTED on the
+// admin status surface but never honestly filled after the fact.
+const NO_HEAL_SOURCE = CATALOG.filter((c) => !c.yahoo && !FRED[c.sym] && !c.monthly).map((c) => c.sym);
+
+// Per-symbol row count, span and interior holes (consecutive stored days
+// more than 10 calendar days apart) in one pass over price_daily.
+async function historyCoverage() {
+  const rows = await dbSql`
+    WITH agg AS (
+      SELECT symbol, count(*)::int AS n, to_char(min(day), 'YYYY-MM-DD') AS first_day, to_char(max(day), 'YYYY-MM-DD') AS last_day
+      FROM price_daily GROUP BY symbol
+    ), gaps AS (
+      SELECT symbol, to_char(lag(day) OVER (PARTITION BY symbol ORDER BY day), 'YYYY-MM-DD') AS gap_from,
+             to_char(day, 'YYYY-MM-DD') AS gap_to,
+             (day - lag(day) OVER (PARTITION BY symbol ORDER BY day))::int AS span
+      FROM price_daily
+    )
+    SELECT a.symbol, a.n, a.first_day, a.last_day, g.gap_from, g.gap_to, g.span
+    FROM agg a LEFT JOIN gaps g ON g.symbol = a.symbol AND g.gap_from IS NOT NULL AND g.span > 10`;
+  const bySym = new Map();
+  for (const r of rows) {
+    if (!bySym.has(r.symbol)) bySym.set(r.symbol, { n: r.n, firstDay: r.first_day, lastDay: r.last_day, holes: [] });
+    if (r.gap_from) bySym.get(r.symbol).holes.push({ from: r.gap_from, to: r.gap_to, span: r.span });
+  }
+  return bySym;
+}
+
+function rangeForAge(days) {
+  if (days <= 366) return "1y";
+  if (days <= 731) return "2y";
+  if (days <= 1827) return "5y";
+  if (days <= 3653) return "10y";
+  return "max";
+}
+
+// The manual route's FRED leg, extracted unchanged: FRED monthly series,
+// with the World Bank Pink Sheet monthly series as the fallback when the
+// FRED host stalls — same honest monthly closes either way.
+async function healFredSymbol(sym, id) {
+  let rows, via = "backfill:fred-monthly";
+  try { rows = await fetchFred(id); } catch (fredErr) {
+    rows = await fetchPinksheetMonthly(sym).catch(() => null);
+    if (!rows || !rows.length) return `skipped: ${fredErr.message || fredErr}; no pink-sheet fallback series`;
+    via = "backfill:worldbank-pinksheet";
+  }
+  const n = await bulkDaily(sym, rows, via);
+  return via === "backfill:fred-monthly" ? n : `${n} (worldbank-pinksheet fallback)`;
+}
+
+// One heal pass. Manual: every requested symbol at the caller's range (the
+// historical behaviour). Auto: only what the coverage check flags, each at
+// the smallest range covering the damage. Returns the per-symbol results
+// map, or null when another pass is already running.
+async function runBackfillPass({ trigger = "auto", only = null, range = null } = {}) {
+  if (!dbEnabled || !dbSql || backfillState.running) return null;
+  backfillState.running = true;
+  const startedAt = Date.now();
+  const out = {};
+  try {
+    let yahooTargets = null; // Map sym -> range (auto mode)
+    const targetHoles = new Map(); // sym -> hole.from the auto target was aimed at
+    let fredTargets = Object.keys(FRED);
+    if (trigger !== "manual") {
+      let cov;
+      try { cov = await historyCoverage(); } catch (e) {
+        // Without a trustworthy coverage read an auto pass would treat
+        // every symbol as empty and refetch the world — skip the pass.
+        console.warn("backfill coverage check failed — auto pass skipped:", e.message || e);
+        return out;
+      }
+      const today = new Date().toISOString().slice(0, 10);
+      const ageDays = (d) => Math.floor((Date.parse(today) - Date.parse(d)) / 86400000);
+      yahooTargets = new Map();
+      for (const sym of Object.keys(BACKFILL)) {
+        const c = cov.get(sym);
+        if (!c) { yahooTargets.set(sym, "max"); continue; } // no rows at all: full history
+        if (c.n < 60) { yahooTargets.set(sym, "max"); continue; } // thin (e.g. a new asset): the old boot rule
+        const hole = c.holes[0] || null;
+        const skip = backfillSkipUntil.get(sym);
+        if (hole) {
+          if (!(skip && skip.until > Date.now() && skip.holeFrom === hole.from)) { yahooTargets.set(sym, rangeForAge(ageDays(hole.from))); targetHoles.set(sym, hole.from); }
+        } else if (ageDays(c.lastDay) > 10) {
+          yahooTargets.set(sym, rangeForAge(ageDays(c.lastDay))); // stale tail: the series stops early
+        }
+      }
+      fredTargets = Object.keys(FRED).filter((sym) => {
+        const c = cov.get(sym);
+        return !c || c.n < 12 || ageDays(c.lastDay) > 70 || c.holes.some((h) => h.span > 70);
+      });
+      backfillState.unhealable = NO_HEAL_SOURCE.filter((sym) => (cov.get(sym)?.holes || []).length > 0);
+      // The 17 monthly Pink Sheet series heal through the daily load
+      // itself; if one has no rows at all, run that load now instead of
+      // waiting for its next daily tick.
+      if (CATALOG.some((c) => c.monthly && !cov.get(c.sym))) runMonthly();
+    }
+    const yahooEntries = trigger === "manual" ? Object.entries(BACKFILL).map(([sym, tk]) => [sym, tk, range]) : [...yahooTargets.entries()].map(([sym, r]) => [sym, BACKFILL[sym], r]);
+    for (const [sym, tk, r] of yahooEntries) {
+      if (only && !only.includes(sym)) continue;
+      try { out[sym] = await backfillSymbol(sym, tk, r); } catch (e) { out[sym] = "error: " + (e.message || e); }
+      // A targeted hole that inserted nothing is a market closure, not a
+      // defect: do not refetch it every day for a week.
+      if (trigger !== "manual" && targetHoles.has(sym) && parseInt(String(out[sym]), 10) === 0) {
+        backfillSkipUntil.set(sym, { holeFrom: targetHoles.get(sym), until: Date.now() + 7 * 24 * 3600 * 1000 });
+      }
+      await new Promise((res2) => setTimeout(res2, 1500));
+    }
+    for (const sym of fredTargets) {
+      if (only && !only.includes(sym)) continue;
+      try { out[sym] = await healFredSymbol(sym, FRED[sym]); } catch (e) { out[sym] = "error: " + (e.message || e); }
+    }
+    backfillState.lastRunAt = startedAt;
+    backfillState.lastTrigger = trigger;
+    await recordBackfillRun(trigger, { startedAt, durationMs: Date.now() - startedAt, healed: out, unhealable: backfillState.unhealable }).catch(() => {});
+    console.log(`backfill pass (${trigger}) done in ${Date.now() - startedAt}ms:`, out);
+    return out;
+  } finally {
+    backfillState.running = false;
+  }
+}
+
+async function backfillStatusView() {
+  let last = null;
+  try { last = await latestBackfillRun(); } catch { /* the status surface must not fail on the log read */ }
+  return {
+    automatic: true,
+    running: backfillState.running,
+    lastRunAt: backfillState.lastRunAt,
+    lastTrigger: backfillState.lastTrigger,
+    nextCheckAt: backfillState.nextCheckAt,
+    lastPersistedRun: last ? { ts: last.ts, trigger: last.trigger, summary: last.summary } : null,
+    unhealableHoles: backfillState.unhealable,
+  };
+}
+
+async function scheduledBackfill(trigger) {
+  backfillState.nextCheckAt = Date.now() + 24 * 3600 * 1000;
+  try { await runBackfillPass({ trigger }); } catch (e) { console.warn("backfill pass failed:", e.message || e); }
+}
+setTimeout(() => scheduledBackfill("boot"), 60000);
+setInterval(() => scheduledBackfill("daily"), 24 * 3600 * 1000);
 
 // ---------- one-call overview for the website (prices + 24h change + 7-day sparkline) ----------
 const OVERVIEW = CATALOG.map((c) => c.sym);
@@ -1600,6 +1743,94 @@ app.post("/api/admin/session/revoke-all", (req, res) => {
   adminSessionEpoch += 1;
   res.json({ ok: true, epoch: adminSessionEpoch });
 });
+
+// ---- Admin passkeys (WebAuthn, webauthn.js) ----
+// A second sign-in path for the owner: after one token sign-in he can
+// register this device's fingerprint / Face ID as a passkey, and later
+// sign in with it instead of pasting the token. Registration stays gated
+// on an existing sign-in (the token, or the session cookie it minted) —
+// a passkey can never be enrolled by anyone who does not already hold
+// the token. A successful passkey sign-in mints the SAME 30-day
+// device-session cookie the token mints, so everything downstream
+// (okAdmin, revoke-all, the epoch) is unchanged. Only credential PUBLIC
+// keys live in the database (admin_webauthn).
+// RP id / expected origin: the admin page is served by THIS backend, so
+// the relying party is the backend's own public origin — API_PUBLIC_URL,
+// defaulting to the Render origin, exactly as clients.js resolves it.
+const ADMIN_PUBLIC_ORIGIN = (process.env.API_PUBLIC_URL || "https://goldenprice-backend.onrender.com").replace(/\/$/, "");
+const ADMIN_RP_ID = new URL(ADMIN_PUBLIC_ORIGIN).hostname;
+const waChallenges = createChallengeStore(5 * 60 * 1000);
+setInterval(() => waChallenges.sweep(), 10 * 60 * 1000).unref?.();
+app.post("/api/admin/webauthn/register/options", async (req, res) => {
+  if (!okAdminPost(req)) return res.status(401).json({ error: "unauthorized" });
+  if (!dbEnabled) return res.status(400).json({ error: "database is not configured" });
+  const { txId, challenge } = waChallenges.issue("register");
+  const existing = await listWebauthnCredentials().catch(() => []);
+  res.json({ txId, publicKey: {
+    challenge, rp: { id: ADMIN_RP_ID, name: "Radar Price Admin" },
+    user: { id: waB64url(crypto.createHash("sha256").update("radar-price-admin").digest()), name: "admin", displayName: "Radar Price Admin" },
+    pubKeyCredParams: [{ type: "public-key", alg: -7 }],
+    attestation: "none", timeout: 60000,
+    authenticatorSelection: { userVerification: "preferred", residentKey: "preferred" },
+    excludeCredentials: existing.map((c) => ({ type: "public-key", id: c.id })),
+  } });
+});
+app.post("/api/admin/webauthn/register/verify", async (req, res) => {
+  if (!okAdminPost(req)) return res.status(401).json({ error: "unauthorized" });
+  if (!dbEnabled) return res.status(400).json({ error: "database is not configured" });
+  const { txId, credential, label } = req.body || {};
+  const challenge = waChallenges.take(txId, "register");
+  if (!challenge) return res.status(400).json({ error: "registration challenge expired — start again" });
+  try {
+    const out = verifyRegistration({
+      attestationObject: waFromB64url(credential?.response?.attestationObject || ""),
+      clientDataJSON: waFromB64url(credential?.response?.clientDataJSON || ""),
+      challenge, origin: ADMIN_PUBLIC_ORIGIN, rpId: ADMIN_RP_ID,
+    });
+    if (credential?.id && credential.id !== out.credId) return res.status(400).json({ error: "credential id mismatch" });
+    await saveWebauthnCredential({ id: out.credId, jwk: out.jwk, counter: out.signCount, label: String(label || "").slice(0, 80) || null });
+    res.json({ ok: true, id: out.credId });
+  } catch (e) { res.status(400).json({ error: String(e.message || e) }); }
+});
+app.post("/api/admin/webauthn/login/options", async (req, res) => {
+  if (!dbEnabled) return res.status(400).json({ error: "database is not configured" });
+  const creds = await listWebauthnCredentials().catch(() => []);
+  if (!creds.length) return res.status(404).json({ error: "no passkey registered yet" });
+  const { txId, challenge } = waChallenges.issue("login");
+  res.json({ txId, publicKey: { challenge, rpId: ADMIN_RP_ID, timeout: 60000, userVerification: "preferred", allowCredentials: creds.map((c) => ({ type: "public-key", id: c.id })) } });
+});
+app.post("/api/admin/webauthn/login/verify", async (req, res) => {
+  if (!dbEnabled) return res.status(400).json({ error: "database is not configured" });
+  const { txId, credential } = req.body || {};
+  const challenge = waChallenges.take(txId, "login");
+  if (!challenge) return res.status(400).json({ error: "sign-in challenge expired — start again" });
+  try {
+    const cred = await getWebauthnCredential(String(credential?.id || ""));
+    if (!cred) return res.status(401).json({ error: "unknown passkey" });
+    const { signCount } = verifyAssertion({
+      jwk: cred.pubkey_jwk,
+      authenticatorData: waFromB64url(credential?.response?.authenticatorData || ""),
+      clientDataJSON: waFromB64url(credential?.response?.clientDataJSON || ""),
+      signature: waFromB64url(credential?.response?.signature || ""),
+      challenge, origin: ADMIN_PUBLIC_ORIGIN, rpId: ADMIN_RP_ID,
+    });
+    // Clone guard: a genuine authenticator's counter only moves forward.
+    if ((cred.counter > 0 || signCount > 0) && signCount <= cred.counter) return res.status(401).json({ error: "passkey counter did not advance" });
+    await updateWebauthnCounter(cred.id, signCount);
+    res.set("Set-Cookie", sessionCookieHeader(req, signSession(ADMIN_TOKEN, adminSessionEpoch, Date.now()), SESSION_TTL_SEC));
+    res.json({ ok: true });
+  } catch (e) { res.status(401).json({ error: String(e.message || e) }); }
+});
+app.get("/api/admin/webauthn/credentials", async (req, res) => {
+  if (!okAdmin(req)) return res.status(401).json({ error: "unauthorized" });
+  const creds = await listWebauthnCredentials().catch(() => []);
+  res.json({ credentials: creds.map((c) => ({ id: c.id, label: c.label, counter: Number(c.counter), createdAt: c.created_at })) });
+});
+app.post("/api/admin/webauthn/credentials/delete", async (req, res) => {
+  if (!okAdminPost(req)) return res.status(401).json({ error: "unauthorized" });
+  const gone = await deleteWebauthnCredential(String(req.body?.id || "")).catch(() => false);
+  res.json({ ok: gone });
+});
 app.get("/api/cache", (req, res) => {
   if (!okAdmin(req)) return res.status(401).json({ error: "unauthorized" });
   res.json({ prices: cache.prices, lastUpdate: cache.lastUpdate, historyKeys: Object.keys(cache.history || {}) });
@@ -1634,9 +1865,9 @@ function statusReport() {
     return { symbol: sym, price: v.price, unit: v.unit, src: v.src, ageHours: Number(ageH.toFixed(1)), state: ageH > limit ? "stale" : "ok" };
   });
 }
-app.get("/api/admin/status", (req, res) => {
+app.get("/api/admin/status", async (req, res) => {
   if (!okAdmin(req)) return res.status(401).json({ error: "unauthorized" });
-  res.json({ db: dbEnabled, emailAlerts: !!(RESEND_API_KEY && ALERT_EMAIL), items: statusReport(), freshnessMonitor: lastMonitor });
+  res.json({ db: dbEnabled, emailAlerts: !!(RESEND_API_KEY && ALERT_EMAIL), items: statusReport(), freshnessMonitor: lastMonitor, backfill: await backfillStatusView() });
 });
 
 // ---------- Phase 5 (§5.6): freshness monitoring + alerting ----------

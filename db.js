@@ -45,6 +45,16 @@ export async function initDb() {
     status TEXT NOT NULL DEFAULT 'pending', plan TEXT NOT NULL DEFAULT 'free', scopes TEXT[] NOT NULL DEFAULT '{}', api_key TEXT UNIQUE, status_token TEXT NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(), approved_at TIMESTAMPTZ, expires_at TIMESTAMPTZ, provider TEXT, provider_ref TEXT, note TEXT)`;
   await sql`CREATE INDEX IF NOT EXISTS api_clients_status ON api_clients (status)`;
+  // History-backfill automation: one row per scheduler/manual pass, so the
+  // admin status surface can show what the healer did and when.
+  await sql`CREATE TABLE IF NOT EXISTS backfill_runs (
+    id SERIAL PRIMARY KEY, ts TIMESTAMPTZ NOT NULL DEFAULT now(), trigger TEXT NOT NULL, summary JSONB NOT NULL DEFAULT '{}')`;
+  // Admin passkeys (WebAuthn): only PUBLIC keys are stored (as JWK) plus
+  // the authenticator's signature counter — a database leak yields no
+  // usable credential. See webauthn.js.
+  await sql`CREATE TABLE IF NOT EXISTS admin_webauthn (
+    id TEXT PRIMARY KEY, pubkey_jwk JSONB NOT NULL, counter BIGINT NOT NULL DEFAULT 0,
+    label TEXT, created_at TIMESTAMPTZ NOT NULL DEFAULT now())`;
   return true;
 }
 
@@ -187,4 +197,41 @@ export async function hitsStats(days = 30) {
   const topLangs = await sql`SELECT lang, sum(hits)::int AS hits FROM page_hits WHERE day > CURRENT_DATE - ${days}::int AND lang <> '' GROUP BY lang ORDER BY hits DESC LIMIT 10`;
   const devices = await sql`SELECT device, sum(hits)::int AS hits FROM page_hits WHERE day > CURRENT_DATE - ${days}::int AND device <> '' GROUP BY device ORDER BY hits DESC`;
   return { total: byDay.reduce((s, r) => s + r.hits, 0), byDay, topPaths, topRefs, topCountries, topLangs, devices };
+}
+
+// ---- history-backfill run log (backfill automation, server.js) ----
+export async function recordBackfillRun(trigger, summary) {
+  if (!sql) return;
+  await sql`INSERT INTO backfill_runs (trigger, summary) VALUES (${trigger}, ${JSON.stringify(summary)}::jsonb)`;
+}
+export async function latestBackfillRun() {
+  if (!sql) return null;
+  const r = await sql`SELECT ts, trigger, summary FROM backfill_runs ORDER BY id DESC LIMIT 1`;
+  return r[0] || null;
+}
+
+// ---- admin WebAuthn credentials (passkeys, webauthn.js) ----
+export async function saveWebauthnCredential({ id, jwk, counter, label }) {
+  if (!sql) return false;
+  await sql`INSERT INTO admin_webauthn (id, pubkey_jwk, counter, label) VALUES (${id}, ${JSON.stringify(jwk)}::jsonb, ${counter}, ${label})
+    ON CONFLICT (id) DO UPDATE SET pubkey_jwk = EXCLUDED.pubkey_jwk, counter = EXCLUDED.counter, label = EXCLUDED.label`;
+  return true;
+}
+export async function listWebauthnCredentials() {
+  if (!sql) return [];
+  return sql`SELECT id, counter, label, created_at FROM admin_webauthn ORDER BY created_at`;
+}
+export async function getWebauthnCredential(id) {
+  if (!sql) return null;
+  const r = await sql`SELECT id, pubkey_jwk, counter FROM admin_webauthn WHERE id = ${id}`;
+  return r[0] || null;
+}
+export async function updateWebauthnCounter(id, counter) {
+  if (!sql) return;
+  await sql`UPDATE admin_webauthn SET counter = ${counter} WHERE id = ${id}`;
+}
+export async function deleteWebauthnCredential(id) {
+  if (!sql) return false;
+  const r = await sql`DELETE FROM admin_webauthn WHERE id = ${id} RETURNING id`;
+  return r.length > 0;
 }
