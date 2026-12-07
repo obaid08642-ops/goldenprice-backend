@@ -469,7 +469,15 @@
   "spec_title": "Market & contract specifications",
   "spec_venue": "Exchange & venue",
   "spec_size": "Contract size",
-  "spec_hours": "Trading hours"
+  "spec_hours": "Trading hours",
+  "dv_mcp_title": "MCP server (for AI tools)",
+  "dv_mcp_intro": "AI assistants and other MCP clients can query Radar Price directly over the Model Context Protocol (MCP). The endpoint takes the same API key as the REST API, and every tool is read-only.",
+  "dv_mcp_tools": "Tools: list symbols, search assets, current prices, daily history, currency and unit conversion, asset comparison, and data-source and freshness metadata.",
+  "dataset_technique": "Prices are collected automatically from public exchange and market-data feeds and converted at reference exchange rates; figures without a live feed are researched from the cited official source.",
+  "dataset_technique_researched": "Figures are researched from the cited official sources, checked against each source's latest publication, and converted at reference exchange rates where a currency conversion applies.",
+  "u_litre": "litre",
+  "units_weight": "Weight",
+  "units_volume": "Volume"
  },
  "assets": {
   "gold": "Gold",
