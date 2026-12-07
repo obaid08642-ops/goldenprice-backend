@@ -433,10 +433,13 @@ export function renderHomeCats(c: Ctx, kinds: readonly string[] = KINDS) {
     const shown = list.slice(0, 8).map((x) => homeTile(c, x, false)).join("");
     const more = list.length > 8 ? `<button class="btn ghost catmore" type="button" data-kind="${k}"><span class="cm-a">${t(lang, "cat_more")}</span><span class="cm-b" hidden>${t(lang, "cat_less")}</span></button>` : "";
     // Forex section only: a compact "USD today" strip (USD vs the top 12
-    // currencies) plus the door to the full ~160-currency rates page. The
-    // full table deliberately stays on the rates page — the home just had a
-    // weight diet and 160 rows would hand much of it back.
-    const strip = k === "forex" ? `<div class="fxstrip"><span class="fxh">1 USD =</span>${TOP_CURRENCIES.filter((x) => x !== "USD" && data.rates[x]).slice(0, 12).map((cur) => `<span class="fxi"><b class="n">${fmt(lang, data.rates[cur])}</b> ${cur}</span>`).join("")}</div><a class="catall" href="${url(lang, country.code, "rates")}">${t(lang, "rates_title", { cur: country.cur })}</a>` : "";
+    // currencies — the strip deliberately stays at 12) plus a clear button
+    // to the ONE canonical all-currencies page (/{lang}/currencies/: every
+    // currency vs USD + the converter). The country rates page keeps its
+    // per-country local-currency table (nav_rates) and links onward to the
+    // same canonical page; the home just had a weight diet and 160 rows
+    // would hand much of it back.
+    const strip = k === "forex" ? `<div class="fxstrip"><span class="fxh">1 USD =</span>${TOP_CURRENCIES.filter((x) => x !== "USD" && data.rates[x]).slice(0, 12).map((cur) => `<span class="fxi"><b class="n">${fmt(lang, data.rates[cur])}</b> ${cur}</span>`).join("")}</div><a class="btn fxall" href="/${lang}/currencies/">${t(lang, "rates_title", { cur: "USD" })} →</a>` : "";
     return `<section class="card catsec" id="cat-${k}"><h2>${t(lang, "cat_" + k)}</h2><div class="tiles htiles">${shown}</div>${more}${strip}</section>`;
   }).join("");
 }

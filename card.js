@@ -2,7 +2,7 @@
 // 1200x630 PNG (og:image / twitter:image) for one asset in one country, from
 // the same live data the site serves: the overview snapshot for the price and
 // 24h change, and the stored daily candles (price_daily via dailyHistory,
-// cache history as fallback) for the 7-day sparkline. Missing price, missing
+// cache history as fallback) for the 30-day mini-candlestick chart. Missing price, missing
 // FX rate or unknown country/asset -> 404; nothing is ever fabricated.
 // Rendering: satori (element tree -> SVG) + @resvg/resvg-js (SVG -> PNG),
 // with subset Noto Sans embedded in card-fonts.js so the render is
@@ -70,21 +70,82 @@ function loadFonts() {
 const div = (style, children) => ({ type: "div", props: { style, children } });
 const txt = (style, text) => ({ type: "div", props: { style, children: text } });
 
-function sparkElements(values, color) {
-  const w = 1088, h = 118, p = 8;
-  const mn = Math.min(...values), mx = Math.max(...values);
-  const pts = values.map((v, i) => [(p + ((w - 2 * p) * i) / (values.length - 1)).toFixed(1), (h - p - ((h - 2 * p) * (v - mn)) / (mx - mn || 1)).toFixed(1)]);
+// ---------- the 30-day chart ----------
+// Real daily candlesticks when the stored history carries OHLC —
+// price_daily does, and dailyHistory returns open/high/low next to the
+// close: one candle per day, green/red by the day's own move, wick and
+// body, over two dashed gridlines. Close-only history (the in-memory
+// cache fallback has no OHLC to draw) keeps the line+area plot. Either
+// way the block carries its own axis furniture — the period high/low as
+// value labels in a side column and the first/last dates under the
+// plot — so the strip reads as a chart, not a decoration. All values
+// arrive in the card's display units (mountCard scales the raw rows).
+const CHART_W = 952, CHART_H = 118;
+function chartGeom(values) {
+  const p = 8;
+  let mn = Math.min(...values), mx = Math.max(...values);
+  if (!(mx > mn)) { const pad = Math.abs(mx) * 0.01 || 1; mx += pad; mn -= pad; }
+  const y = (v) => Number((CHART_H - p - ((CHART_H - 2 * p) * (v - mn)) / (mx - mn)).toFixed(1));
+  return { p, mn, mx, y };
+}
+const gridLines = (geom) => [0.25, 0.75].map((f) => {
+  const gy = (geom.p + (CHART_H - 2 * geom.p) * f).toFixed(1);
+  return { type: "line", props: { x1: 0, y1: gy, x2: CHART_W, y2: gy, stroke: "#ffffff", strokeOpacity: 0.13, strokeWidth: 1.5, strokeDasharray: "4 6" } };
+});
+function candleElements(candles) {
+  const geom = chartGeom(candles.flatMap((cd) => [cd.h, cd.l]));
+  const slot = (CHART_W - 2 * geom.p) / candles.length;
+  const bodyW = Math.max(12, Math.min(34, slot * 0.52));
+  const kids = [...gridLines(geom)];
+  candles.forEach((cd, i) => {
+    const cx = geom.p + slot * (i + 0.5);
+    const col = cd.c >= cd.o ? UP : DN;
+    kids.push({ type: "line", props: { x1: cx.toFixed(1), y1: geom.y(cd.h), x2: cx.toFixed(1), y2: geom.y(cd.l), stroke: col, strokeWidth: 3, strokeLinecap: "round" } });
+    const yTop = Math.min(geom.y(cd.o), geom.y(cd.c));
+    kids.push({ type: "rect", props: { x: (cx - bodyW / 2).toFixed(1), y: yTop.toFixed(1), width: bodyW.toFixed(1), height: Math.max(3, Math.abs(geom.y(cd.o) - geom.y(cd.c))).toFixed(1), rx: 2, fill: col } });
+  });
+  const lastCd = candles[candles.length - 1];
+  const lastCol = lastCd.c >= lastCd.o ? UP : DN;
+  const lastCx = geom.p + slot * (candles.length - 0.5);
+  kids.push({ type: "circle", props: { cx: lastCx.toFixed(1), cy: geom.y(lastCd.c), r: 5.5, fill: lastCol, stroke: PAPER, strokeWidth: 2 } });
+  return { svg: { type: "svg", props: { width: CHART_W, height: CHART_H, viewBox: `0 0 ${CHART_W} ${CHART_H}`, children: kids } }, hi: geom.mx, lo: geom.mn, last: lastCd.c, lastColor: lastCol };
+}
+function lineElements(values, color) {
+  const geom = chartGeom(values);
+  const pts = values.map((v, i) => [(geom.p + ((CHART_W - 2 * geom.p) * i) / (values.length - 1)).toFixed(1), geom.y(v)]);
   const line = pts.map((q, i) => `${i ? "L" : "M"}${q[0]} ${q[1]}`).join(" ");
   return {
-    type: "svg",
-    props: {
-      width: w, height: h, viewBox: `0 0 ${w} ${h}`,
-      children: [
-        { type: "path", props: { d: `${line} L${pts[pts.length - 1][0]} ${h} L${pts[0][0]} ${h} Z`, fill: color, fillOpacity: 0.16 } },
-        { type: "path", props: { d: line, fill: "none", stroke: color, strokeWidth: 4, strokeLinejoin: "round", strokeLinecap: "round" } },
-      ],
+    svg: {
+      type: "svg",
+      props: {
+        width: CHART_W, height: CHART_H, viewBox: `0 0 ${CHART_W} ${CHART_H}`,
+        children: [
+          ...gridLines(geom),
+          { type: "path", props: { d: `${line} L${pts[pts.length - 1][0]} ${CHART_H} L${pts[0][0]} ${CHART_H} Z`, fill: color, fillOpacity: 0.16 } },
+          { type: "path", props: { d: line, fill: "none", stroke: color, strokeWidth: 4, strokeLinejoin: "round", strokeLinecap: "round" } },
+          { type: "circle", props: { cx: pts[pts.length - 1][0], cy: pts[pts.length - 1][1], r: 5.5, fill: color, stroke: PAPER, strokeWidth: 2 } },
+        ],
+      },
     },
+    hi: geom.mx, lo: geom.mn, last: values[values.length - 1], lastColor: color,
   };
+}
+function chartBlock(chart, firstDate, lastDate, lang, rtl) {
+  const mGap = rtl ? "marginRight" : "marginLeft";
+  return div({ display: "flex", flexDirection: "column", marginTop: 22 }, [
+    div({ display: "flex" }, [
+      chart.svg,
+      div({ display: "flex", flexDirection: "column", justifyContent: "space-between", [mGap]: 18, paddingTop: 2, paddingBottom: 2 }, [
+        txt({ fontSize: 20, fontWeight: 700, color: MUT }, fmtNumL(lang, chart.hi)),
+        txt({ fontSize: 20, fontWeight: 700, color: chart.lastColor }, fmtNumL(lang, chart.last)),
+        txt({ fontSize: 20, fontWeight: 700, color: MUT }, fmtNumL(lang, chart.lo)),
+      ]),
+    ]),
+    firstDate || lastDate ? div({ display: "flex", justifyContent: "space-between", marginTop: 6, width: CHART_W, alignSelf: "flex-start" }, [
+      txt({ fontSize: 19, color: MUT }, firstDate || ""),
+      txt({ fontSize: 19, color: MUT }, lastDate || ""),
+    ]) : null,
+  ].filter(Boolean));
 }
 
 // ---------- localization plumbing ----------
@@ -302,7 +363,7 @@ function landingHtml({ lang, title, contextLine, imgUrl, targetUrl, browseUrl, i
 </html>`;
 }
 
-export async function renderCardPng({ assetName, countryName, unitKey, value, curLabel, changePct, spark, dateText, lang = EN_LANG }) {
+export async function renderCardPng({ assetName, countryName, unitKey, value, curLabel, changePct, spark, sparkDates = null, candles = null, dateText, lang = EN_LANG }) {
   const rtl = lang.dir === "rtl";
   const { fonts, family } = fontStack(lang);
   const mStart = rtl ? "marginRight" : "marginLeft"; // inline-start margin key
@@ -336,9 +397,11 @@ export async function renderCardPng({ assetName, countryName, unitKey, value, cu
         curLabel ? txt({ fontSize: 40, fontWeight: 700, color: GOLD, [mStart]: 18 }, curLabel) : null,
         badge,
       ].filter(Boolean)),
-      spark && spark.length >= 2
-        ? div({ marginTop: 22, display: "flex" }, [sparkElements(spark, chgColor)])
-        : div({ height: 140 }, ""),
+      candles && candles.length >= 2
+        ? chartBlock(candleElements(candles), candles[0].d, candles[candles.length - 1].d, lang, rtl)
+        : spark && spark.length >= 2
+          ? chartBlock(lineElements(spark, chgColor), sparkDates?.[0], sparkDates?.[1], lang, rtl)
+          : div({ height: 140 }, ""),
       div({ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "auto" }, [
         txt({ fontSize: 26, fontWeight: 700, color: LIME }, "radarprice.org"),
         txt({ fontSize: 23, color: MUT }, dateText),
@@ -407,12 +470,26 @@ export function mountCard({ app, limited, clientIp, getOverview, getRates, daily
         return res.send(page);
       }
       // Stored daily candles: DB first (same source as /api/history), the
-      // in-memory cache history as fallback. Last 7 closes draw the sparkline.
+      // in-memory cache history as fallback. The last 30 stored days draw
+      // the chart — as real candlesticks when the rows carry OHLC (the DB
+      // rows do), as a line over the closes when they do not (the cache
+      // fallback is close-only). 45 days are requested so market holidays
+      // still leave ~30 rows.
       let rows = null;
-      try { rows = await dailyHistory(asset.sym, 10); } catch { rows = null; }
-      let closes = rows && rows.length ? rows.map((r) => ({ date: r.date, value: Number(r.value) })) : (getCacheHistory()?.[asset.sym] || []).map((h) => ({ date: h.date, value: Number(h.value) }));
+      try { rows = await dailyHistory(asset.sym, 45); } catch { rows = null; }
+      const numOrNull = (x) => { const n = Number(x); return Number.isFinite(n) ? n : null; };
+      let closes = rows && rows.length ? rows.map((r) => ({ date: r.date, value: Number(r.value), o: numOrNull(r.open), h: numOrNull(r.high), l: numOrNull(r.low) })) : (getCacheHistory()?.[asset.sym] || []).map((h) => ({ date: h.date, value: Number(h.value), o: null, h: null, l: null }));
       closes = closes.filter((r) => Number.isFinite(r.value));
-      const spark = closes.slice(-7).map((r) => r.value);
+      const last30 = closes.slice(-30);
+      const spark = last30.map((r) => r.value);
+      // The hero value is linear in the raw price on every branch above,
+      // so one scale factor converts the stored rows into the units the
+      // card prints (the headline unit in the card's currency).
+      const scale = item.price > 0 && Number.isFinite(value) ? value / item.price : 1;
+      const dayLabel = (d) => { try { return dateTextL(lang, { day: "numeric", month: "short" }, new Date(`${d}T00:00:00Z`)); } catch { return ""; } };
+      const ohlcRows = last30.filter((r) => r.o != null && r.h != null && r.l != null && r.h >= r.l);
+      const candles = ohlcRows.length >= 2 ? ohlcRows.map((r) => ({ o: r.o * scale, h: r.h * scale, l: r.l * scale, c: r.value * scale, d: dayLabel(r.date) })) : null;
+      const sparkDates = last30.length >= 2 ? [dayLabel(last30[0].date), dayLabel(last30[last30.length - 1].date)] : null;
       // 24h change: the overview's figure. Its gold/silver comparability rule
       // is mirrored for the fallback (spot price vs futures closes would
       // misstate the move), so those two show no badge until the overview
@@ -425,7 +502,7 @@ export function mountCard({ app, limited, clientIp, getOverview, getRates, daily
       }
       const countryName = countryNameL(lang, cc);
       const dateText = dateTextL(lang, { day: "numeric", month: "short", year: "numeric" }, new Date(item.t || Date.now()));
-      const buf = await renderCardPng({ assetName, countryName, unitKey, value, curLabel, changePct, spark: spark.length >= 2 ? spark : null, dateText, lang });
+      const buf = await renderCardPng({ assetName, countryName, unitKey, value, curLabel, changePct, spark: spark.length >= 2 ? spark : null, sparkDates, candles, dateText, lang });
       renders.set(key, { t: Date.now(), buf });
       res.set({ "Content-Type": "image/png", "Cache-Control": "public, max-age=300", "Vary": "Accept" });
       res.send(buf);
