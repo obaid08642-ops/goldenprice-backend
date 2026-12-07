@@ -464,7 +464,12 @@
   "app_dl_pc": "Bu bilgisayar için",
   "app_dl_phone": "Mobil sürüm",
   "app_dl_pc_steps": "Bu bilgisayara yüklemek için: tarayıcınızın menüsünü açın ve “Uygulamayı yükle” seçeneğini belirleyin — ya da adres çubuğunun sağ ucundaki yükleme simgesine tıklayın.",
-  "app_dl_qr": "Uygulamayı almak için telefonunuzun kamerasını koda doğrultun"
+  "app_dl_qr": "Uygulamayı almak için telefonunuzun kamerasını koda doğrultun",
+  "methodology": "Metodoloji ve veri kaynakları",
+  "spec_title": "Piyasa ve sözleşme özellikleri",
+  "spec_venue": "Borsa ve işlem yeri",
+  "spec_size": "Sözleşme büyüklüğü",
+  "spec_hours": "İşlem saatleri"
  },
  "assets": {
   "gold": "Altın",
@@ -552,7 +557,8 @@
   "orange": "Portakal",
   "fish-meal": "Balık unu",
   "plywood": "Kontrplak",
-  "sawnwood": "Kereste (Malezya)"
+  "sawnwood": "Kereste (Malezya)",
+  "steel-hrc": "Sıcak haddelenmiş çelik (HRC)"
  },
  "kw": {
   "price": "fiyatı",
@@ -618,6 +624,15 @@
    "Uç noktalar: tüm fiyatlar ve performans için /v1/overview, geçmiş için /v1/chart/SYMBOL?days=365, döviz kurları için /v1/rates.",
    "Ücretsiz anahtarlar ayda 150 isteğe izin verir. Yanıtlar kısa süreliğine önbelleğe alınır, lütfen bundan daha hızlı çağrı yapmayın.",
    "Fiyatlarımızı gösterirken lütfen sitemize kaynak olarak yer verin."
+  ],
+  "methodology": [
+   "{site}, 215 ülkede ve 97 dilde metaller, enerji, tarım ürünleri, kripto paralar, borsa endeksleri, hisseler ve para birimleri için fiyatlar yayımlar. Bu sayfa, rakamların nereden geldiğini, yerel fiyatların nasıl hesaplandığını ve gecikmeleri, tahminleri ve hataları nasıl ele aldığımızı açıklar — bunlar, sitenin kendisinin de üzerine kurulduğu kuralların aynısıdır.",
+   "Küresel gösterge fiyatlar, kamuya açık piyasa veri akışlarından gelir (borsa vadeli işlemleri ve spot referanslar). Endüstriyel metal fiyatları gösterilmeden önce birden fazla kamuya açık kaynakla çapraz kontrol edilir ve kripto para fiyatları kamuya açık borsa verilerinden gelir. Bir akış, bir varlık için makul aralığın dışında bir değer bildirirse, değer otomatik olarak reddedilir ve son doğrulanmış fiyat yerinde kalır.",
+   "Fiyat geçmişi kendi veritabanımızda kalıcı olarak saklanır. Tarihsel seriler, ABD Merkez Bankası'nın FRED veritabanından ve Dünya Bankası'nın aylık emtia fiyat verilerinden (Pink Sheet) oluşturulur ve gösterdiğimiz aynı canlı akışlardan gün gün genişletilir — geçmişi asla üçüncü bir tarafın grafiğinden yeniden çizmayız.",
+   "Yerel fiyat, küresel göstergenin güncel döviz kuruyla çevrilmiş ve o piyasada kullanılan birimle (gram, ons, tola, kilo, varil, litre ve diğerleri) ifade edilmiş halidir. Altın, tam olarak 31.1034768 gramlık troy ons ile çevrilir ve karat fiyatları, saflığa göre ölçeklendirilmiş saf metal fiyatıdır (24, 21, 18 ve 14 karat). Döviz kurları fiyatların kendileriyle birlikte toplanır, böylece yerel bir rakam ile küresel karşılığı her zaman aynı ana ait olur.",
+   "198 ülke için yerel satıcıların ve resmi kaynakların gerçekte ne ücret aldığını — vergiler, işçilik ücretleri ve tipik primler dahil — araştırıyoruz ve bu rakamları kaynaklarıyla birlikte gösteriyoruz. Kalan ülkeler için ve araştırılmış bir rakamın bulunmadığı külçe ve madeni para fiyatları için, araştırılan ülkelerin medyanına dayalı bir tahmin gösterir ve bunu tahmin olarak etiketleriz. Bir tahmin asla araştırılmış bir yerel fiyat olarak sunulmaz.",
+   "Fiyatlar piyasalar açıkken birkaç dakikada bir yenilenir ve sayfalar sabit bir programa göre yeniden oluşturulur; tarayıcınızda açık sayfalar en son fiyatı her 60 saniyede bir kontrol eder. Piyasalar hafta sonları ve tatillerde kapalıdır ve bazı seriler doğası gereği aylıktır — bu durumlarda mevcut en son değer, tarihiyle birlikte gösterilir. Bir fiyatı kaynak gösteremezsek, onu kullanılamıyor olarak gösteririz: asla bir fiyat uydurmayız, doldurmayız veya eski bir fiyatı ileriye taşıyıp güncel olarak sunmayız.",
+   "Tahminleri gerçek olarak yayımlamayız. Sitedeki tek tahmin sayfası, adı belirtilen bankalar ve kurumlar tarafından yayımlanan fiyat hedeflerini, her biri kaynağı ve kontrol edildiği tarihle birlikte listeler. Bir hata fark ederseniz support@radarprice.org adresine yazın — doğrulanan hatalar verilerde düzeltilir ve sitedeki her rakam o verilerden üretildiği için düzeltme, rakamın gösterildiği her yerde görünür."
   ]
  },
  "content": {

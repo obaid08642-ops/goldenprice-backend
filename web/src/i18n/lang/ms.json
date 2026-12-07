@@ -464,7 +464,12 @@
   "app_dl_pc": "Untuk komputer ini",
   "app_dl_phone": "Versi mudah alih",
   "app_dl_pc_steps": "Untuk memasang pada komputer ini: buka menu pelayar anda dan pilih “Pasang aplikasi” — atau klik ikon pasang di hujung kanan bar alamat.",
-  "app_dl_qr": "Halakan kamera telefon anda pada kod untuk mendapatkan aplikasi"
+  "app_dl_qr": "Halakan kamera telefon anda pada kod untuk mendapatkan aplikasi",
+  "methodology": "Metodologi & sumber data",
+  "spec_title": "Spesifikasi pasaran & kontrak",
+  "spec_venue": "Bursa & tempat dagangan",
+  "spec_size": "Saiz kontrak",
+  "spec_hours": "Waktu dagangan"
  },
  "assets": {
   "gold": "Emas",
@@ -552,7 +557,8 @@
   "orange": "Oren",
   "fish-meal": "Tepung ikan",
   "plywood": "Papan lapis",
-  "sawnwood": "Kayu gergaji (Malaysia)"
+  "sawnwood": "Kayu gergaji (Malaysia)",
+  "steel-hrc": "Keluli gelek panas (HRC)"
  },
  "kw": {
   "price": "harga",
@@ -618,6 +624,15 @@
    "Titik akhir: /v1/overview untuk semua harga dan prestasi, /v1/chart/SYMBOL?days=365 untuk sejarah, /v1/rates untuk kadar pertukaran.",
    "Kunci percuma membenarkan 150 permintaan sebulan. Respons dicache sebentar, sila jangan panggil lebih laju daripada itu.",
    "Sila nyatakan sumber laman apabila anda memaparkan harga kami."
+  ],
+  "methodology": [
+   "{site} menerbitkan harga logam, tenaga, komoditi pertanian, mata wang kripto, indeks saham, saham dan mata wang di 215 negara dan 97 bahasa. Halaman ini menerangkan dari mana angka itu diperoleh, cara harga tempatan dikira, dan cara kami mengendalikan kelewatan, anggaran dan kesilapan — peraturan yang sama yang menjadi asas laman ini dibina.",
+   "Harga penanda aras global diperoleh daripada suapan data pasaran awam (niaga hadapan bursa dan rujukan spot). Harga logam perindustrian disemak silang dengan lebih daripada satu sumber awam sebelum dipaparkan, dan harga mata wang kripto diperoleh daripada data bursa awam. Jika sesuatu suapan melaporkan nilai di luar julat munasabah bagi sesuatu aset, nilai itu ditolak secara automatik dan harga terakhir yang disahkan kekal dipaparkan.",
+   "Sejarah harga disimpan secara kekal dalam pangkalan data kami sendiri. Siri sejarah dibina daripada pangkalan data FRED Rizab Persekutuan A.S. dan data harga komoditi bulanan Bank Dunia (Pink Sheet), dan dilanjutkan hari demi hari daripada suapan langsung yang sama yang kami paparkan — kami tidak pernah melukis semula sejarah daripada carta pihak ketiga.",
+   "Harga tempatan ialah penanda aras global yang ditukar pada kadar pertukaran semasa dan dinyatakan dalam unit yang digunakan di pasaran itu (gram, auns, tola, kilo, tong, liter dan lain-lain). Emas ditukar pada auns troy tepat 31.1034768 gram, dan harga karat ialah harga logam tulen yang diskalakan mengikut kehalusan (karat 24, 21, 18 dan 14). Kadar pertukaran dikumpulkan bersama-sama dengan harga itu sendiri, jadi angka tempatan dan angka globalnya sentiasa merujuk kepada saat yang sama.",
+   "Bagi 198 negara kami menyelidik apa yang sebenarnya dikenakan oleh peniaga tempatan dan sumber rasmi — termasuk cukai, caj pembuatan dan premium biasa — dan memaparkan angka tersebut bersama sumbernya. Bagi negara yang selebihnya, dan bagi harga jongkong dan syiling yang tiada angka yang diselidik, kami memaparkan anggaran berdasarkan median negara yang diselidik dan melabelkannya sebagai anggaran. Anggaran tidak pernah dipersembahkan sebagai harga tempatan yang diselidik.",
+   "Harga disegarkan semula setiap beberapa minit semasa pasaran dibuka, dan halaman dibina semula mengikut jadual tetap; dalam pelayar anda, halaman yang terbuka menyemak harga terkini setiap 60 saat. Pasaran ditutup pada hujung minggu dan cuti umum, dan sesetengah siri bersifat bulanan — dalam kes itu nilai terkini yang tersedia dipaparkan bersama tarikhnya. Jika kami tidak dapat memperoleh harga daripada sumber, kami memaparkannya sebagai tidak tersedia: kami tidak pernah mereka harga, mengisinya, atau membawa harga lama ke hadapan dan mempersembahkannya sebagai harga semasa.",
+   "Kami tidak menerbitkan ramalan sebagai fakta. Satu-satunya halaman ramalan di laman ini menyenaraikan sasaran harga yang diterbitkan oleh bank dan institusi yang dinamakan, masing-masing dengan sumber dan tarikh ia disemak. Jika anda mengesan kesilapan, tulis ke support@radarprice.org — kesilapan yang disahkan diperbetulkan dalam data, dan kerana setiap angka di laman ini dijana daripada data itu, pembetulan itu muncul di mana-mana angka itu dipaparkan."
   ]
  },
  "content": {

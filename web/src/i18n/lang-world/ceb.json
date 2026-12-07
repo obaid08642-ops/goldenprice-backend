@@ -464,7 +464,12 @@
   "app_dl_pc": "Alang niini nga computer",
   "app_dl_phone": "Mobile nga bersyon",
   "app_dl_pc_steps": "Aron i-install niini nga computer: ablihi ang menu sa imong browser ug pilia ang “I-install ang app” — o i-klik ang install icon sa tuo nga tumoy sa address bar.",
-  "app_dl_qr": "Itudlo ang camera sa imong telepono sa code aron makuha ang app"
+  "app_dl_qr": "Itudlo ang camera sa imong telepono sa code aron makuha ang app",
+  "methodology": "Pamaagi ug mga tinubdan sa datos",
+  "spec_title": "Mga detalye sa merkado ug kontrata",
+  "spec_venue": "Palitan ug lugar",
+  "spec_size": "Gidak-on sa kontrata",
+  "spec_hours": "Mga oras sa patigayon"
  },
  "assets": {
   "gold": "Bulawan",
@@ -552,7 +557,8 @@
   "orange": "Kahel",
   "fish-meal": "Fish meal",
   "plywood": "Plywood",
-  "sawnwood": "Sawnwood (Malaysia)"
+  "sawnwood": "Sawnwood (Malaysia)",
+  "steel-hrc": "Asero (HRC)"
  },
  "kw": {
   "price": "presyo",
@@ -618,6 +624,15 @@
    "Mga endpoint: /v1/overview alang sa tanang mga presyo ug pasundayag, /v1/chart/SYMBOL?days=365 alang sa kasaysayan, /v1/rates alang sa mga rate sa currency.",
    "Ang libre nga mga key motugot og 150 ka request matag bulan. Ang mga tubag gi-cache sa makadiyot, palihog ayaw pagtawag og mas paspas kay niana.",
    "Palihog isulti ang site kung ipakita nimo ang among mga presyo."
+  ],
+  "methodology": [
+   "{site} nagmantala og mga presyo sa mga metal, enerhiya, mga produkto sa agrikultura, mga cryptocurrency, mga indeks sa stock, mga bahin ug mga kuwarta sa 215 ka nasod ug 97 ka pinulongan. Kini nga panid nagpatin-aw diin gikan ang mga numero, giunsa pagkwenta ang lokal nga mga presyo, ug giunsa namo pagdumala ang mga pagkalangay, banabana ug mga sayop — ang samang mga lagda nga gibasehan sa site mismo.",
+   "Ang mga presyo sa global nga sukaranan gikan sa mga feed sa datos sa merkado nga publiko (mga kaugmaon sa palitan ug mga reperensya sa spot). Ang mga presyo sa industriyal nga metal gisusi batok sa labaw sa usa ka tinubdan nga publiko sa dili pa ipakita, ug ang mga presyo sa cryptocurrency gikan sa datos sa palitan nga publiko. Kon ang usa ka feed magtaho og bili nga gawas sa katuohan nga sakop alang sa usa ka asset, ang bili awtomatikong isalikway ug ang katapusang napamatud-an nga presyo magpabilin.",
+   "Ang kasaysayan sa presyo permanente nga gitipigan sa among kaugalingong database. Ang mga serye sa kasaysayan gitukod gikan sa database sa FRED sa U.S. Federal Reserve ug gikan sa binuwan nga datos sa presyo sa mga palaliton sa World Bank (ang Pink Sheet), ug gipalapdan adlaw-adlaw gikan sa samang mga live feed nga among gipakita — dili gayud namo idibuho pag-usab ang kasaysayan gikan sa tsart sa ikatulo nga partido.",
+   "Ang lokal nga presyo mao ang global nga sukaranan nga gi-convert sa kasamtangang exchange rate ug gipahayag sa yunit nga gigamit sa maong merkado (gramo, onsa, tola, kilo, baril, litro ug uban pa). Ang bulawan gi-convert sa eksaktong troy ounce nga 31.1034768 ka gramo, ug ang mga presyo sa karat mao ang presyo sa lunsay nga metal nga gi-scale sumala sa kaputli (24, 21, 18 ug 14 ka karat). Ang mga exchange rate gikuha uban sa mga presyo mismo, busa ang lokal nga numero ug ang global nga numero niini kanunay nga iya sa samang higayon.",
+   "Alang sa 198 ka nasod among gisusi kon pila gayud ang gisingil sa lokal nga mga negosyante ug opisyal nga mga tinubdan — lakip ang mga buhis, bayad sa paghimo ug kasagarang mga premium — ug gipakita namo kadtong mga numero uban sa ilang tinubdan. Alang sa nahibilin nga mga nasod, ug alang sa mga presyo sa bar ug sensilyo diin walay gisusi nga numero, nagpakita kami og banabana base sa median sa mga nasud nga gisusi ug gimarkahan kini ingong banabana. Ang banabana dili gayud ipresentar ingong gisusi nga lokal nga presyo.",
+   "Ang mga presyo gi-refresh matag pipila ka minuto samtang bukas ang mga merkado, ug ang mga panid gitukod pag-usab sa gitakdang iskedyul; sa imong browser, ang bukas nga mga panid nagsusi sa pinakabag-ong presyo matag 60 ka segundo. Ang mga merkado nagsira sa mga katapusan sa semana ug mga holiday, ug ang ubang mga serye binuwan sa kinaiyahan — niadtong mga kaso ang pinakabag-ong anaa nga bili gipakita uban sa petsa niini. Kon dili namo makuha ang usa ka presyo, gipakita namo kini ingong dili anaa: dili gayud kami mag-imbento og presyo, mopuno niini, o modala sa daan nga presyo ug ipresentar kini ingong kasamtangan.",
+   "Dili kami magmantala og mga panagna ingong mga kamatuoran. Ang bugtong panid sa panagna sa site naglista sa mga target sa presyo nga gipatik sa ginganlan nga mga bangko ug institusyon, ang matag usa uban sa tinubdan niini ug sa petsa nga kini gisusi. Kon makakita ka og sayop, pagsulat sa support@radarprice.org — ang nakumpirma nga mga sayop gitul-id sa datos, ug tungod kay ang matag numero sa site gihimo gikan niana nga datos, ang pagtul-id makita bisan asa ipakita ang numero."
   ]
  },
  "content": {

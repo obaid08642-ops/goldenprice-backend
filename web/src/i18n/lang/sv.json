@@ -1084,7 +1084,12 @@
   "app_dl_pc": "För den här datorn",
   "app_dl_phone": "Mobilversion",
   "app_dl_pc_steps": "Så installerar du på den här datorn: öppna webbläsarens meny och välj ”Installera app” – eller klicka på installationsikonen längst till höger i adressfältet.",
-  "app_dl_qr": "Rikta telefonens kamera mot koden för att hämta appen"
+  "app_dl_qr": "Rikta telefonens kamera mot koden för att hämta appen",
+  "methodology": "Metodik och datakällor",
+  "spec_title": "Marknads- och kontraktsspecifikationer",
+  "spec_venue": "Börs och handelsplats",
+  "spec_size": "Kontraktsstorlek",
+  "spec_hours": "Handelstider"
  },
  "legal": {
   "developers": [
@@ -1128,6 +1133,15 @@
    "{site} är varken mäklare, bank eller finansiell rådgivare och ger inga investeringsråd.",
    "Lokala detaljhandelspriser, barrpremier och återköpsvärden är uppskattningar baserade på offentliga källor. Butiker skiljer sig åt; bekräfta alltid priset med säljaren.",
    "Tidigare utveckling är ingen garanti för framtida resultat. Investeringar i metaller, aktier och kryptovalutor innebär risker, inklusive förlust av det investerade kapitalet."
+  ],
+  "methodology": [
+   "{site} publicerar priser för metaller, energi, jordbruksråvaror, kryptovalutor, aktieindex, aktier och valutor i 215 länder och på 97 språk. Den här sidan förklarar var siffrorna kommer ifrån, hur lokala priser beräknas och hur vi hanterar fördröjningar, uppskattningar och fel — samma regler som själva webbplatsen bygger på.",
+   "Globala referenspriser kommer från offentliga marknadsdataflöden (börsterminer och spotreferenser). Priser på industrimetaller korskontrolleras mot mer än en offentlig källa innan de visas, och kryptovalutapriser kommer från offentliga börsdata. Om ett flöde rapporterar ett värde utanför det rimliga intervallet för en tillgång avvisas värdet automatiskt och det senaste verifierade priset ligger kvar.",
+   "Prishistoriken lagras permanent i vår egen databas. Historiska serier byggs från den amerikanska centralbankens FRED-databas och från Världsbankens månatliga råvaruprisdata (Pink Sheet), och utökas dag för dag från samma liveflöden som vi visar — vi ritar aldrig om historiken från en tredje parts diagram.",
+   "Ett lokalt pris är det globala referenspriset omräknat till aktuell växelkurs och uttryckt i den enhet som används på den marknaden (gram, uns, tola, kilo, fat, liter med flera). Guld räknas om med det exakta troyunset på 31.1034768 gram, och karatpriser är priset på ren metall skalat efter finhalt (24, 21, 18 och 14 karat). Växelkurser samlas in tillsammans med själva priserna, så en lokal siffra och dess globala siffra alltid hör till samma tidpunkt.",
+   "För 198 länder undersöker vi vad lokala handlare och officiella källor faktiskt tar betalt — inklusive skatter, tillverkningsavgifter och typiska premier — och visar dessa siffror tillsammans med deras källa. För övriga länder, och för tack- och myntpriser där ingen undersökt siffra finns, visar vi en uppskattning baserad på medianen av de undersökta länderna och märker den som en uppskattning. En uppskattning presenteras aldrig som ett undersökt lokalt pris.",
+   "Priser uppdateras med några minuters mellanrum medan marknaderna är öppna, och sidorna byggs om enligt ett fast schema; i din webbläsare kontrollerar öppna sidor det senaste priset var 60:e sekund. Marknaderna är stängda på helger och helgdagar, och vissa serier är månatliga till sin natur — i dessa fall visas det senaste tillgängliga värdet med dess datum. Om vi inte kan hämta ett pris från en källa visar vi det som otillgängligt: vi hittar aldrig på ett pris, fyller i ett eller för ett gammalt pris vidare och presenterar det som aktuellt.",
+   "Vi publicerar inte förutsägelser som fakta. Den enda prognossidan på webbplatsen listar prismål publicerade av namngivna banker och institutioner, var och en med sin källa och datumet då den kontrollerades. Om du upptäcker ett fel, skriv till support@radarprice.org — bekräftade fel rättas i data, och eftersom varje siffra på webbplatsen genereras från dessa data visas rättelsen överallt där siffran visas."
   ]
  },
  "assets": {
@@ -1216,7 +1230,8 @@
   "bovespa": "Bovespa",
   "coconut-oil": "Kokosolja",
   "bnb": "BNB",
-  "milk": "Mjölk (klass III)"
+  "milk": "Mjölk (klass III)",
+  "steel-hrc": "Varmvalsat stål (HRC)"
  },
  "kw": {
   "scrap": "skrot",

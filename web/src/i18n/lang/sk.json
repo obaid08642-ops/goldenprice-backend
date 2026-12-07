@@ -464,7 +464,12 @@
   "app_dl_pc": "Pre tento počítač",
   "app_dl_phone": "Mobilná verzia",
   "app_dl_pc_steps": "Inštalácia do tohto počítača: otvorte ponuku prehliadača a zvoľte „Nainštalovať aplikáciu“ — alebo kliknite na ikonu inštalácie na pravom konci panela s adresou.",
-  "app_dl_qr": "Namierte fotoaparát telefónu na kód a získajte aplikáciu"
+  "app_dl_qr": "Namierte fotoaparát telefónu na kód a získajte aplikáciu",
+  "methodology": "Metodika a zdroje údajov",
+  "spec_title": "Špecifikácie trhu a kontraktu",
+  "spec_venue": "Burza a miesto obchodovania",
+  "spec_size": "Veľkosť kontraktu",
+  "spec_hours": "Obchodné hodiny"
  },
  "assets": {
   "gold": "Zlato",
@@ -552,7 +557,8 @@
   "orange": "Pomaranče",
   "fish-meal": "Rybia múka",
   "plywood": "Preglejka",
-  "sawnwood": "Rezivo (Malajzia)"
+  "sawnwood": "Rezivo (Malajzia)",
+  "steel-hrc": "Oceľ valcovaná za tepla (HRC)"
  },
  "kw": {
   "price": "cena",
@@ -618,6 +624,15 @@
    "Koncové body: /v1/overview pre všetky ceny a výkonnosť, /v1/chart/SYMBOL?days=365 pre históriu, /v1/rates pre výmenné kurzy.",
    "Bezplatné kľúče umožňujú 150 požiadaviek mesačne. Odpovede sa krátko ukladajú do vyrovnávacej pamäte, nevolajte prosím rýchlejšie.",
    "Keď zobrazujete naše ceny, uveďte prosím zdroj stránky."
+  ],
+  "methodology": [
+   "{site} zverejňuje ceny kovov, energií, poľnohospodárskych komodít, kryptomien, akciových indexov, akcií a mien v 215 krajinách a 97 jazykoch. Táto stránka vysvetľuje, odkiaľ čísla pochádzajú, ako sa počítajú miestne ceny a ako narábame s oneskoreniami, odhadmi a chybami — sú to tie isté pravidlá, na ktorých je postavená samotná stránka.",
+   "Globálne referenčné ceny pochádzajú z verejných dátových kanálov trhu (burzové futures a referenčné spotové ceny). Ceny priemyselných kovov sa pred zobrazením krížovo overujú vo viac ako jednom verejnom zdroji a ceny kryptomien pochádzajú z verejných údajov búrz. Ak kanál nahlási hodnotu mimo pravdepodobného rozsahu pre dané aktívum, hodnota sa automaticky odmietne a posledná overená cena zostáva na svojom mieste.",
+   "História cien je trvalo uložená v našej vlastnej databáze. Historické rady sú zostavené z databázy FRED amerického Federálneho rezervného systému a z mesačných údajov Svetovej banky o cenách komodít (Pink Sheet) a deň za dňom sa rozširujú z tých istých živých kanálov, ktoré zobrazujeme — históriu nikdy neprekresľujeme z grafu tretej strany.",
+   "Miestna cena je globálna referenčná cena prepočítaná aktuálnym výmenným kurzom a vyjadrená v jednotke používanej na danom trhu (gram, unca, tola, kilo, barel, liter a ďalšie). Zlato sa prepočítava presnou trójskou uncou 31.1034768 gramu a ceny karátov sú cenou čistého kovu prepočítanou podľa rýdzosti (24, 21, 18 a 14 karátov). Výmenné kurzy sa zbierajú spolu so samotnými cenami, takže miestny údaj a jeho globálny údaj vždy patria k tomu istému okamihu.",
+   "Pre 198 krajín skúmame, čo miestni predajcovia a oficiálne zdroje skutočne účtujú — vrátane daní, poplatkov za spracovanie a typických prirážok — a tieto údaje zobrazujeme spolu s ich zdrojom. Pre ostatné krajiny a pre ceny tehličiek a mincí, kde neexistuje preskúmaný údaj, zobrazujeme odhad založený na mediáne preskúmaných krajín a označujeme ho ako odhad. Odhad sa nikdy neprezentuje ako preskúmaná miestna cena.",
+   "Ceny sa obnovujú každých niekoľko minút, kým sú trhy otvorené, a stránky sa prestavujú podľa pevného harmonogramu; vo vašom prehliadači otvorené stránky kontrolujú najnovšiu cenu každých 60 sekúnd. Trhy sú cez víkendy a sviatky zatvorené a niektoré rady sú zo svojej povahy mesačné — v takých prípadoch sa zobrazuje najnovšia dostupná hodnota s jej dátumom. Ak cenu nevieme získať zo zdroja, zobrazíme ju ako nedostupnú: cenu nikdy nevymýšľame, nedopĺňame ani neprenášame starú cenu ďalej a neprezentujeme ju ako aktuálnu.",
+   "Predpovede nezverejňujeme ako fakty. Jediná stránka s prognózami na stránke uvádza cenové ciele zverejnené menovanými bankami a inštitúciami, každý so svojím zdrojom a dátumom kontroly. Ak spozorujete chybu, napíšte na support@radarprice.org — potvrdené chyby sa opravia v údajoch a keďže každý údaj na stránke sa generuje z týchto údajov, oprava sa objaví všade, kde sa údaj zobrazuje."
   ]
  },
  "content": {

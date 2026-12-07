@@ -464,7 +464,12 @@
   "app_dl_pc": "Erre a számítógépre",
   "app_dl_phone": "Mobilverzió",
   "app_dl_pc_steps": "Telepítés erre a számítógépre: nyissa meg a böngésző menüjét, és válassza az „Alkalmazás telepítése” lehetőséget – vagy kattintson a címsor jobb végén található telepítési ikonra.",
-  "app_dl_qr": "Irányítsa a telefon kameráját a kódra az alkalmazás letöltéséhez"
+  "app_dl_qr": "Irányítsa a telefon kameráját a kódra az alkalmazás letöltéséhez",
+  "methodology": "Módszertan és adatforrások",
+  "spec_title": "Piaci és szerződési specifikációk",
+  "spec_venue": "Tőzsde és kereskedési helyszín",
+  "spec_size": "Szerződés mérete",
+  "spec_hours": "Kereskedési órák"
  },
  "content": {
   "bovespa": {
@@ -1172,7 +1177,8 @@
   "lead": "Ólom",
   "cac-40": "CAC 40",
   "sawnwood": "Fűrészáru (Malajzia)",
-  "wti-oil": "WTI nyersolaj"
+  "wti-oil": "WTI nyersolaj",
+  "steel-hrc": "Melegen hengerelt acél (HRC)"
  },
  "kw": {
   "price": "ár",
@@ -1238,6 +1244,15 @@
    "A(z) {site} nem brókercég, bank vagy pénzügyi tanácsadó, és nem ad befektetési tanácsot.",
    "A helyi kiskereskedelmi becslések, a rúdfelárak és a visszavásárlási összegek nyilvános forrásokból készült becslések. Az üzletek eltérőek; az árat mindig egyeztesse az eladóval.",
    "A múltbeli teljesítmény nem jelez előre jövőbeli eredményt. A fémekbe, részvényekbe és kriptovalutákba történő befektetés kockázattal jár, beleértve a befektetett pénz elvesztését is."
+  ],
+  "methodology": [
+   "A {site} fémek, energia, mezőgazdasági termékek, kriptovaluták, részvényindexek, részvények és devizák árait teszi közzé 215 országban és 97 nyelven. Ez az oldal elmagyarázza, honnan származnak a számok, hogyan számítjuk a helyi árakat, és hogyan kezeljük a késéseket, becsléseket és hibákat — ugyanazokat a szabályokat, amelyekre maga az oldal is épül.",
+   "A globális referenciaárak nyilvános piaci adatcsatornákból származnak (tőzsdei határidős és azonnali referenciaárak). Az ipari fémek árait megjelenítés előtt több nyilvános forrással is összevetjük, a kriptovaluták árai pedig nyilvános tőzsdei adatokból származnak. Ha egy adatcsatorna egy eszköz esetében a valószínű tartományon kívül eső értéket jelent, az értéket a rendszer automatikusan elutasítja, és az utolsó ellenőrzött ár marad érvényben.",
+   "Az ártörténetet tartósan a saját adatbázisunkban tároljuk. A történeti idősorok az amerikai Federal Reserve FRED adatbázisából és a Világbank havi nyersanyagár-adataiból (Pink Sheet) épülnek fel, és napról napra ugyanazokból az élő adatcsatornákból bővülnek, amelyeket megjelenítünk — a történetet soha nem rajzoljuk újra harmadik fél grafikonjából.",
+   "A helyi ár a globális referenciaár aktuális árfolyamon átváltva, az adott piacon használt mértékegységben kifejezve (gramm, uncia, tola, kiló, hordó, liter és mások). Az aranyat a pontos, 31.1034768 grammos troy uncia alapján váltjuk át, a karátárak pedig a tiszta fém árának finomsággal arányos értékei (24, 21, 18 és 14 karát). Az árfolyamokat magukkal az árakkal együtt gyűjtjük, így a helyi adat és a globális adata mindig ugyanahhoz a pillanathoz tartozik.",
+   "198 ország esetében megvizsgáljuk, hogy a helyi kereskedők és hivatalos források ténylegesen mennyit számítanak fel — az adókat, a készítési díjakat és a szokásos felárakat is beleértve —, és ezeket a számokat a forrásukkal együtt tüntetjük fel. A többi ország esetében, valamint a rudak és érmék árainál, ahol nem áll rendelkezésre vizsgált adat, a vizsgált országok mediánján alapuló becslést mutatunk, és becslésként jelöljük meg. A becslést soha nem tüntetjük fel vizsgált helyi árként.",
+   "Az árak a piacok nyitvatartása alatt néhány percenként frissülnek, az oldalak pedig rögzített ütemterv szerint épülnek újra; a böngésződben a megnyitott oldalak 60 másodpercenként ellenőrzik a legfrissebb árat. A piacok hétvégén és ünnepnapokon zárva tartanak, egyes idősorok pedig természetüknél fogva haviak — ilyen esetekben a legfrissebb elérhető értéket a dátumával együtt mutatjuk. Ha egy árat nem tudunk forrásból beszerezni, elérhetetlenként jelenítjük meg: soha nem találunk ki árat, nem töltjük ki, és régi árat sem viszünk tovább úgy, mintha aktuális lenne.",
+   "Az előrejelzéseket nem tesszük közzé tényekként. Az oldal egyetlen előrejelzési oldala megnevezett bankok és intézmények által közzétett árcélokat sorol fel, mindegyiket a forrásával és az ellenőrzés dátumával. Ha hibát észlelsz, írj a support@radarprice.org címre — a megerősített hibákat kijavítjuk az adatokban, és mivel az oldal minden száma ezekből az adatokból származik, a javítás mindenhol megjelenik, ahol az adott szám szerepel."
   ]
  }
 }

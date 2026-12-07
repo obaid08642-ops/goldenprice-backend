@@ -20,7 +20,9 @@ const money = (v: number, d = 2) => Number.isFinite(v) ? new Intl.NumberFormat(l
 const usd = (v: number) => new Intl.NumberFormat(loc, { style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(v);
 const rows: { label: string; unit: string; value: string; sub?: string }[] = [];
 if (c.fuel) for (const [k, key] of [["petrol95", "petrol95"], ["diesel", "diesel"], ["lpg", "lpg"]] as const) { const v = (c.fuel as any)[k]; if (v) rows.push({ label: t(lang, key), unit: t(lang, "per_litre"), value: money(conv(v, c.fuel.cur)), sub: usd(v / (data.rates[c.fuel.cur] ?? NaN)) }); }
-const title = t(lang, "costs_title", { country: name }) + " | " + SITE_NAME;
+// No brand suffix: the template is already the longest title on the site
+// (Phase 4, §4.1 long-title fix) and asset-page titles carry no suffix either.
+const title = t(lang, "costs_title", { country: name });
 const description = t(lang, "costs_desc", { country: name, cur: country.cur });
 const alternates = [...allLangsFor(country).map((l) => ({ hreflang: `${l}-${country.code}`, href: url(l, country.code, "costs") })), { hreflang: "x-default", href: url("en", country.code, "costs") }];
 // FAQ mirrors the data blocks actually published for this country: one entry

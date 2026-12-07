@@ -464,7 +464,12 @@
   "app_dl_pc": "Ushbu kompyuter uchun",
   "app_dl_phone": "Mobil versiya",
   "app_dl_pc_steps": "Ushbu kompyuterga o'rnatish uchun: brauzeringiz menyusini oching va “Ilovani o'rnatish”ni tanlang — yoki manzil qatorining o'ng chetidagi o'rnatish belgisini bosing.",
-  "app_dl_qr": "Ilovani olish uchun telefoningiz kamerasini kodga qarating"
+  "app_dl_qr": "Ilovani olish uchun telefoningiz kamerasini kodga qarating",
+  "methodology": "Metodologiya va ma'lumot manbalari",
+  "spec_title": "Bozor va shartnoma xususiyatlari",
+  "spec_venue": "Birja va savdo maydoni",
+  "spec_size": "Shartnoma hajmi",
+  "spec_hours": "Savdo soatlari"
  },
  "assets": {
   "gold": "Oltin",
@@ -552,7 +557,8 @@
   "orange": "Apelsin",
   "fish-meal": "Baliq uni",
   "plywood": "Fanera",
-  "sawnwood": "Arralangan yog‘och (Malayziya)"
+  "sawnwood": "Arralangan yog‘och (Malayziya)",
+  "steel-hrc": "Issiq prokatlangan po'lat (HRC)"
  },
  "kw": {
   "price": "narx",
@@ -618,6 +624,15 @@
    "Endpointlar: barcha narxlar va ko‘rsatkichlar uchun /v1/overview, tarix uchun /v1/chart/SYMBOL?days=365, valyuta kurslari uchun /v1/rates.",
    "Bepul kalitlar oyiga 150 ta so‘rovga ruxsat beradi. Javoblar qisqa muddatga keshlanadi, iltimos, bundan tezroq chaqirmang.",
    "Narxlarimizni ko‘rsatganda, iltimos, saytni ko‘rsating."
+  ],
+  "methodology": [
+   "{site} 215 mamlakatda va 97 tilda metallar, energiya, qishloq xo'jaligi tovarlari, kriptovalyutalar, fond indekslari, aksiyalar va valyutalar narxlarini e'lon qiladi. Bu sahifada raqamlar qayerdan olinishi, mahalliy narxlar qanday hisoblanishi hamda kechikishlar, taxminlar va xatolarga qanday munosabatda bo'lishimiz tushuntiriladi — bular saytning o'zi qurilgan qoidalardir.",
+   "Global etalon narxlar ommaviy bozor ma'lumotlari lentalari (birja fyucherslari va spot ko'rsatkichlar)dan olinadi. Sanoat metallari narxlari ko'rsatilishidan oldin bir nechta ommaviy manbalar bilan solishtiriladi, kriptovalyuta narxlari esa ommaviy birja ma'lumotlaridan keladi. Agar lenta biror aktiv uchun ehtimoliy diapazondan tashqaridagi qiymatni xabar qilsa, bu qiymat avtomatik rad etiladi va oxirgi tekshirilgan narx o'z o'rnida qoladi.",
+   "Narxlar tarixi o'z ma'lumotlar bazamizda doimiy saqlanadi. Tarixiy qatorlar AQSh Federal zaxira tizimining FRED bazasi va Jahon bankining oylik tovar narxlari ma'lumotlari (Pink Sheet) asosida quriladi hamda biz ko'rsatadigan jonli lentalar orqali kundan kunga kengaytiriladi — biz tarixni hech qachon uchinchi tomon grafigidan qayta chizmaymiz.",
+   "Mahalliy narx — bu joriy valyuta kursi bo'yicha konvertatsiya qilingan va shu bozorda ishlatiladigan birlikda (gramm, unsiya, tola, kilo, barrel, litr va boshqalar) ifodalangan global etalon narxdir. Oltin aniq troya unsiyasi — 31.1034768 gramm bo'yicha konvertatsiya qilinadi, karat narxlari esa toza metall narxining probaga (24, 21, 18 va 14 karat) ko'paytirilganidir. Valyuta kurslari narxlarning o'zi bilan birga yig'iladi, shuning uchun mahalliy raqam va uning global raqami doimo bir vaqtga tegishli bo'ladi.",
+   "198 mamlakat bo'yicha biz mahalliy dilerlar va rasmiy manbalar amalda qancha undirishini — soliqlar, yasash xarajatlari va odatiy ustamalarni ham — tadqiq qilamiz va bu raqamlarni manbalari bilan birga ko'rsatamiz. Qolgan mamlakatlar uchun, shuningdek tadqiq qilingan raqam mavjud bo'lmagan quyma va tanga narxlari uchun biz tadqiq qilingan mamlakatlar medianasiga asoslangan taxminni ko'rsatamiz va uni taxmin deb belgilaymiz. Taxmin hech qachon tadqiq qilingan mahalliy narx sifatida taqdim etilmaydi.",
+   "Narxlar bozorlar ochiq paytda har bir necha daqiqada yangilanadi, sahifalar esa belgilangan jadval bo'yicha qayta quriladi; brauzeringizda ochiq sahifalar eng so'nggi narxni har 60 soniyada tekshiradi. Bozorlar dam olish kunlari va bayramlarda yopiladi, ayrim qatorlar esa tabiatan oylik bo'ladi — bunday hollarda eng so'nggi mavjud qiymat sanasi bilan ko'rsatiladi. Agar narxni manbadan ola olmasak, uni mavjud emas deb ko'rsatamiz: biz hech qachon narx o'ylab topmaymiz, bo'sh joyni to'ldirmaymiz yoki eski narxni joriy deb taqdim etmaymiz.",
+   "Biz bashoratlarni fakt sifatida e'lon qilmaymiz. Saytdagi yagona prognoz sahifasida nomlari ko'rsatilgan banklar va institutlar e'lon qilgan narx maqsadlari — har biri manbai va tekshirilgan sanasi bilan — keltiriladi. Agar xato topsangiz, support@radarprice.org manziliga yozing — tasdiqlangan xatolar ma'lumotlarda tuzatiladi va saytdagi har bir raqam shu ma'lumotlardan hosil qilingani uchun tuzatish raqam ko'rsatilgan hamma joyda paydo bo'ladi."
   ]
  },
  "content": {

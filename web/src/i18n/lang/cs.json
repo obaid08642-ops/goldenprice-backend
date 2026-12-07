@@ -464,7 +464,12 @@
   "app_dl_pc": "Pro tento počítač",
   "app_dl_phone": "Mobilní verze",
   "app_dl_pc_steps": "Instalace do tohoto počítače: otevřete nabídku prohlížeče a zvolte „Nainstalovat aplikaci“ — nebo klikněte na ikonu instalace na pravém konci adresního řádku.",
-  "app_dl_qr": "Namiřte fotoaparát telefonu na kód a získejte aplikaci"
+  "app_dl_qr": "Namiřte fotoaparát telefonu na kód a získejte aplikaci",
+  "methodology": "Metodika a zdroje dat",
+  "spec_title": "Specifikace trhu a kontraktu",
+  "spec_venue": "Burza a místo obchodování",
+  "spec_size": "Velikost kontraktu",
+  "spec_hours": "Obchodní hodiny"
  },
  "content": {
   "asx-200": {
@@ -1194,7 +1199,8 @@
   "banana": "Banány",
   "uranium": "Uran",
   "dow-jones": "Dow Jones",
-  "oats": "Oves"
+  "oats": "Oves",
+  "steel-hrc": "Ocel válcovaná za tepla (HRC)"
  },
  "legal": {
   "about": [
@@ -1238,6 +1244,15 @@
   "contact": [
    "Dotazy, opravy nebo žádosti o spolupráci: použijte kontaktní adresu zveřejněnou na této stránce, jakmile bude web spuštěn.",
    "Pokud vidíte chybnou cenu, sdělte nám aktivum, zemi a místo, kde jste viděli správnou hodnotu."
+  ],
+  "methodology": [
+   "{site} zveřejňuje ceny kovů, energií, zemědělských komodit, kryptoměn, akciových indexů, akcií a měn ve 215 zemích a 97 jazycích. Tato stránka vysvětluje, odkud čísla pocházejí, jak se počítají místní ceny a jak nakládáme se zpožděními, odhady a chybami — stejná pravidla, na nichž je postaven samotný web.",
+   "Globální referenční ceny pocházejí z veřejných tržních datových kanálů (burzovní futures a spotové reference). Ceny průmyslových kovů se před zobrazením ověřují u více než jednoho veřejného zdroje a ceny kryptoměn pocházejí z veřejných burzovních dat. Pokud kanál nahlásí hodnotu mimo věrohodný rozsah pro dané aktivum, hodnota se automaticky odmítne a zůstává poslední ověřená cena.",
+   "Historie cen je trvale uložena v naší vlastní databázi. Historické řady se sestavují z databáze FRED americké centrální banky Federal Reserve a z měsíčních údajů Světové banky o cenách komodit (Pink Sheet) a den za dnem se rozšiřují ze stejných živých kanálů, které zobrazujeme — historii nikdy nepřekreslujeme z grafu třetí strany.",
+   "Místní cena je globální referenční cena přepočtená aktuálním směnným kurzem a vyjádřená v jednotce používané na daném trhu (gram, unce, tola, kilo, barel, litr a další). Zlato se přepočítává přesnou trojskou uncí 31.1034768 gramu a ceny podle karátů jsou cenou čistého kovu škálovanou podle ryzosti (24, 21, 18 a 14 karátů). Směnné kurzy se sbírají spolu se samotnými cenami, takže místní údaj a jeho globální protějšek vždy patří ke stejnému okamžiku.",
+   "Pro 198 zemí zkoumáme, co místní obchodníci a oficiální zdroje skutečně účtují — včetně daní, výrobních poplatků a obvyklých přirážek — a tyto údaje zobrazujeme spolu s jejich zdrojem. Pro ostatní země a pro ceny slitků a mincí, kde zkoumaný údaj neexistuje, zobrazujeme odhad založený na mediánu zkoumaných zemí a označujeme jej jako odhad. Odhad se nikdy neprezentuje jako zkoumaná místní cena.",
+   "Ceny se obnovují každých pár minut, když jsou trhy otevřené, a stránky se přestavují podle pevného plánu; ve vašem prohlížeči otevřené stránky kontrolují nejnovější cenu každých 60 sekund. Trhy zavírají o víkendech a svátcích a některé řady jsou ze své povahy měsíční — v těchto případech se zobrazuje poslední dostupná hodnota s jejím datem. Pokud cenu nemůžeme získat ze zdroje, zobrazíme ji jako nedostupnou: nikdy cenu nevymýšlíme, nedoplňujeme ani nepřenášíme starou cenu dál a neprezentujeme ji jako aktuální.",
+   "Prognózy nezveřejňujeme jako fakta. Jediná stránka s prognózami na webu uvádí cenové cíle zveřejněné jmenovanými bankami a institucemi, každý se zdrojem a datem ověření. Pokud objevíte chybu, napište na support@radarprice.org — potvrzené chyby se opraví v datech, a protože každé číslo na webu se generuje z těchto dat, oprava se objeví všude, kde se číslo zobrazuje."
   ]
  }
 }

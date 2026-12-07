@@ -464,7 +464,12 @@
   "app_dl_pc": "Pa kompyuta iyi",
   "app_dl_phone": "Mtundu wa foni",
   "app_dl_pc_steps": "Kuti muyike pa kompyuta iyi: tsegulani menyu ya msakatuli wanu ndipo sankhani “Ikani pulogalamu” — kapena dinani chizindikiro choyika kumapeto kwakumanja kwa bala ya adilesi.",
-  "app_dl_qr": "Lozani kamera ya foni yanu ku khodi kuti mupeze pulogalamu"
+  "app_dl_qr": "Lozani kamera ya foni yanu ku khodi kuti mupeze pulogalamu",
+  "methodology": "Njira yogwirira ntchito & magwero a deta",
+  "spec_title": "Zambiri za msika & mgwirizano",
+  "spec_venue": "Msika wogulitsira & malo",
+  "spec_size": "Kukula kwa mgwirizano",
+  "spec_hours": "Maola ogulitsira"
  },
  "assets": {
   "gold": "Golide",
@@ -552,7 +557,8 @@
   "orange": "Malalanje",
   "fish-meal": "Chakudya cha nsomba",
   "plywood": "Plywood",
-  "sawnwood": "Matabwa odulidwa (Malaysia)"
+  "sawnwood": "Matabwa odulidwa (Malaysia)",
+  "steel-hrc": "Chitsulo chokulungidwa chotentha (HRC)"
  },
  "kw": {
   "price": "mtengo",
@@ -618,6 +624,15 @@
    "Ma-endpoint: /v1/overview ya mitengo yonse ndi kachitidwe, /v1/chart/SYMBOL?days=365 ya mbiri, /v1/rates ya mitengo ya ndalama.",
    "Makiyi aulere amalola zopempha 150 pa mwezi. Mayankho amasungidwa mu cache kwakanthawi, chonde musayitane mwachangu kuposa pamenepo.",
    "Chonde tchulani tsambali mukamaonetsa mitengo yathu."
+  ],
+  "methodology": [
+   "{site} imafalitsa mitengo ya zitsulo, mphamvu, katundu wa ulimi, ndalama za digito, zizindikiro za masheya, masheya ndi ndalama m'maiko 215 ndi zilankhulo 97. Tsambali limafotokoza komwe manambala amachokera, momwe mitengo ya m'deralo imawerengedwera, ndi momwe timasamalira kuchedwa, kuyerekeza ndi zolakwika — malamulo omwewo omwe tsambali linamangidwira.",
+   "Mitengo ya padziko lonse yoyerekeza imachokera ku ma feed a deta ya msika wa anthu onse (ma futures a msika wogulitsira ndi maumboni a spot). Mitengo ya zitsulo za mafakitale imafananizidwa ndi magwero oposa amodzi a anthu onse isanaonetsedwe, ndipo mitengo ya ndalama za digito imachokera ku deta ya msika wogulitsira wa anthu onse. Ngati feed ifotokoza mtengo wosakhala m'mipaka yoyenera ya katundu, mtengowo umakanidwa okha ndipo mtengo womaliza wotsimikiziridwa umakhalabe.",
+   "Mbiri ya mitengo imasungidwa kwamuyaya mu database yathu. Ma series a mbiri amamangidwa kuchokera ku database ya FRED ya U.S. Federal Reserve ndi kuchokera ku deta ya mitengo ya katundu ya pamwezi ya World Bank (Pink Sheet), ndipo amakulitsidwa tsiku ndi tsiku kuchokera ku ma feed omwewo omwe timasonyeza — sitijambulanso mbiri kuchokera ku tchati ya gulu lina.",
+   "Mtengo wa m'deralo ndi muyeso wa padziko lonse wosinthidwa pa mtengo wosinthira wamakono ndi kufotokozedwa mu unit yomwe imagwiritsidwa ntchito pamsika umenewo (gramu, aunsi, tola, kilo, mbiya, lita ndi zina). Golide amasinthidwa pa aunsi ya troy yeniyeni ya magalamu 31.1034768, ndipo mitengo ya karati ndi mtengo wa chitsulo choyera wowerengedwa malinga ndi kuyera (makarati 24, 21, 18 ndi 14). Mitengo yosinthira imasonkhanitsidwa pamodzi ndi mitengo yomweyo, kotero kuti nambala ya m'deralo ndi nambala yake ya padziko lonse nthawi zonse zimakhala za mphindi yomweyo.",
+   "Kwa maiko 198 timafufuza zomwe ogulitsa am'deralo ndi magwero ovomerezeka amachita ndalama kwenikweni — kuphatikiza misonkho, ndalama zopangira ndi ma premium wamba — ndi kusonyeza manambala amenewo pamodzi ndi gwero lawo. Kwa maiko otsala, ndi kwa mitengo ya mipiringidzo ndi ndalama zakale zomwe palibe nambala yofufuzidwa, timasonyeza kuyerekeza kutengera median ya maiko ofufuzidwa ndi kuyitcha kuyerekeza. Kuyerekeza sikumaperekedwa ngati mtengo wa m'deralo wofufuzidwa.",
+   "Mitengo imatsitsimutsidwa mphindi zochepa zilizonse msika uli otseguka, ndipo masamba amamangidwanso pa ndandanda yokhazikika; mu msakatuli wanu, masamba otseguka amayang'ana mtengo waposachedwa mphindi 60 zilizonse. Misika imatseka kumapeto kwa sabata ndi pa maholide, ndipo ma series ena ndi a pamwezi mwachilengedwe — mu zochitika zotero mtengo waposachedwa wopezeka umasonyezedwa ndi tsiku lake. Ngati sitingapeze mtengo, timawusonyeza ngati palibe: sitipanga mtengo, sitikuudzaza, kapena kunyamula mtengo wakale kutsogolo ndi kuwupereka ngati wamakono.",
+   "Sitimasindikiza zolosera ngati zoona. Tsamba lokhalo la zolosera patsambali limalemba zolinga za mitengo zomwe zafalitsidwa ndi mabanki ndi mabungwe otchulidwa, iliyonse ndi gwero lake ndi tsiku lomwe idayang'aniridwa. Ngati muwona cholakwika, lembani ku support@radarprice.org — zolakwika zotsimikiziridwa zimakonzedwa mu deta, ndipo chifukwa nambala iliyonse patsambali imapangidwa kuchokera ku deta imeneyo, kukonza kumeneko kumawonekera kulikonse komwe nambala imeneyo imasonyezedwa."
   ]
  },
  "content": {

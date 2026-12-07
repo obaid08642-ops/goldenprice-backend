@@ -464,7 +464,12 @@
   "app_dl_pc": "Per a aquest ordinador",
   "app_dl_phone": "Versió mòbil",
   "app_dl_pc_steps": "Per instal·lar en aquest ordinador: obre el menú del navegador i tria «Instal·la l'aplicació» — o fes clic a la icona d'instal·lació a l'extrem dret de la barra d'adreces.",
-  "app_dl_qr": "Apunta la càmera del telèfon al codi per obtenir l'aplicació"
+  "app_dl_qr": "Apunta la càmera del telèfon al codi per obtenir l'aplicació",
+  "methodology": "Metodologia i fonts de dades",
+  "spec_title": "Especificacions del mercat i del contracte",
+  "spec_venue": "Borsa i mercat",
+  "spec_size": "Mida del contracte",
+  "spec_hours": "Horari de negociació"
  },
  "assets": {
   "gold": "Or",
@@ -552,7 +557,8 @@
   "orange": "Taronges",
   "fish-meal": "Farina de peix",
   "plywood": "Contraxapat",
-  "sawnwood": "Fusta serrada (Malàisia)"
+  "sawnwood": "Fusta serrada (Malàisia)",
+  "steel-hrc": "Acer laminat en calent (HRC)"
  },
  "kw": {
   "price": "preu",
@@ -618,6 +624,15 @@
    "Punts de connexió: /v1/overview per a tots els preus i el rendiment, /v1/chart/SYMBOL?days=365 per a l'historial, /v1/rates per als tipus de canvi.",
    "Les claus gratuïtes permeten 150 sol·licituds al mes. Les respostes es desen breument a la memòria cau; si us plau, no facis crides més ràpid que això.",
    "Si us plau, cita el lloc quan mostris els nostres preus."
+  ],
+  "methodology": [
+   "{site} publica preus de metalls, energia, productes agrícoles, criptomonedes, índexs borsaris, accions i divises en 215 països i 97 idiomes. Aquesta pàgina explica d'on surten les xifres, com es calculen els preus locals i com tractem els retards, les estimacions i els errors: les mateixes regles sobre les quals es construeix el lloc.",
+   "Els preus de referència globals provenen de fonts públiques de dades de mercat (futurs de borsa i referències al comptat). Els preus dels metalls industrials es contrasten amb més d'una font pública abans de mostrar-se, i els preus de les criptomonedes provenen de dades públiques de les borses. Si una font informa d'un valor fora de l'interval plausible d'un actiu, el valor es rebutja automàticament i es manté l'últim preu verificat.",
+   "L'historial de preus s'emmagatzema permanentment a la nostra pròpia base de dades. Les sèries històriques es construeixen a partir de la base de dades FRED de la Reserva Federal dels Estats Units i de les dades mensuals de preus de matèries primeres del Banc Mundial (la Pink Sheet), i s'amplien dia a dia a partir de les mateixes fonts en directe que mostrem: mai no tornem a dibuixar l'historial a partir del gràfic d'un tercer.",
+   "Un preu local és la referència global convertida al tipus de canvi actual i expressada en la unitat utilitzada en aquell mercat (gram, unça, tola, quilo, barril, litre i altres). L'or es converteix a l'unça troy exacta de 31.1034768 grams, i els preus per quirats són el preu del metall pur escalat segons la puresa (24, 21, 18 i 14 quirats). Els tipus de canvi es recullen juntament amb els mateixos preus, de manera que una xifra local i la seva xifra global sempre pertanyen al mateix moment.",
+   "Per a 198 països investiguem què cobren realment els comerciants locals i les fonts oficials —inclosos impostos, despeses de fabricació i primes habituals— i mostrem aquestes xifres juntament amb la seva font. Per a la resta de països, i per als preus de lingots i monedes quan no existeix cap xifra investigada, mostrem una estimació basada en la mediana dels països investigats i l'etiquetem com a estimació. Una estimació mai no es presenta com un preu local investigat.",
+   "Els preus s'actualitzen cada pocs minuts mentre els mercats són oberts, i les pàgines es reconstrueixen segons un calendari fix; al vostre navegador, les pàgines obertes comproven l'últim preu cada 60 segons. Els mercats tanquen els caps de setmana i els festius, i algunes sèries són mensuals per naturalesa: en aquests casos es mostra l'últim valor disponible amb la seva data. Si no podem obtenir un preu, el mostrem com a no disponible: mai no inventem un preu, no l'omplim ni traslladem un preu antic presentant-lo com a actual.",
+   "No publiquem prediccions com a fets. L'única pàgina de previsions del lloc enumera els objectius de preu publicats per bancs i institucions amb nom, cadascun amb la seva font i la data en què es va comprovar. Si detecteu un error, escriviu a support@radarprice.org: els errors confirmats es corregeixen a les dades i, com que cada xifra del lloc es genera a partir d'aquestes dades, la correcció apareix a tot arreu on es mostra la xifra."
   ]
  },
  "content": {

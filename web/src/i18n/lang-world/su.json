@@ -464,7 +464,12 @@
   "app_dl_pc": "Pikeun komputer ieu",
   "app_dl_phone": "Vérsi telepon",
   "app_dl_pc_steps": "Pikeun masang dina komputer ieu: buka ménu panyungsi anjeun teras pilih “Pasang aplikasi” — atanapi klik ikon pasang di tungtung katuhu bilah alamat.",
-  "app_dl_qr": "Arahkeun kaméra telepon anjeun kana kode pikeun kéngingkeun aplikasina"
+  "app_dl_qr": "Arahkeun kaméra telepon anjeun kana kode pikeun kéngingkeun aplikasina",
+  "methodology": "Métodologi & sumber data",
+  "spec_title": "Spésifikasi pasar & kontrak",
+  "spec_venue": "Bursa & tempat dagang",
+  "spec_size": "Ukuran kontrak",
+  "spec_hours": "Jam dagang"
  },
  "assets": {
   "gold": "Emas",
@@ -552,7 +557,8 @@
   "orange": "Jeruk",
   "fish-meal": "Tepung lauk",
   "plywood": "Kayu lapis",
-  "sawnwood": "Kai gergajian (Malaysia)"
+  "sawnwood": "Kai gergajian (Malaysia)",
+  "steel-hrc": "Baja gulung panas (HRC)"
  },
  "kw": {
   "price": "harga",
@@ -618,6 +624,15 @@
    "Endpoint: /v1/overview pikeun sadaya harga sareng kinerja, /v1/chart/SYMBOL?days=365 pikeun riwayat, /v1/rates pikeun kurs mata uang.",
    "Konci gratis ngidinan 150 pamundut per bulan. Réspon di-cache sakedap, mangga ulah nelepon langkung gancang tibatan éta.",
    "Mangga sebatkeun situsna nalika anjeun némbongkeun harga kami."
+  ],
+  "methodology": [
+   "{site} medalkeun harga logam, énergi, komoditas tatanén, mata uang kripto, indéks saham, saham jeung mata uang di 215 nagara jeung 97 basa. Kaca ieu ngajelaskeun ti mana asalna angka-angka éta, kumaha harga lokal diitung, jeung kumaha kami nanganan katerlambatan, perkiraan jeung kasalahan — aturan anu sarua anu jadi dadasar situs ieu sorangan.",
+   "Harga patokan global asalna tina aliran data pasar umum (kontrak berjangka bursa jeung rujukan harga spot). Harga logam industri diparios deui kana leuwih ti hiji sumber umum saméméh ditingalikeun, jeung harga mata uang kripto asalna tina data bursa umum. Lamun hiji aliran ngalaporkeun nilai di luar rentang anu masuk akal pikeun hiji asét, nilai éta otomatis ditolak jeung harga terakhir anu geus diverifikasi tetep dipaké.",
+   "Riwayat harga disimpen sacara permanén dina basis data kami sorangan. Runtuyan sajarah diwangun tina basis data FRED milik Federal Reserve AS jeung tina data harga komoditas bulanan Bank Dunia (Pink Sheet), jeung dipanjangan poé ka poé tina aliran langsung anu sarua anu kami tingalikeun — kami henteu pernah ngagambar deui sajarah tina grafik pihak katilu.",
+   "Harga lokal nyaéta harga patokan global anu dirobih ku kurs ayeuna jeung dinyatakeun dina unit anu dipaké di pasar éta (gram, ons, tola, kilo, tong, liter jeung sajabana). Emas dirobih ku ons troy anu pasti 31.1034768 gram, jeung harga karat nyaéta harga logam murni anu diskalakeun dumasar kana kamurnian (24, 21, 18 jeung 14 karat). Kurs dikumpulkeun babarengan jeung harga éta sorangan, ku kituna angka lokal jeung angka globalna salawasna asalna tina waktu anu sarua.",
+   "Pikeun 198 nagara kami nalungtik naon anu sabenerna ditagihkeun ku padagang lokal jeung sumber resmi — kaasup pajak, biaya pembuatan jeung premi anu biasana — jeung mintonkeun angka-angka éta babarengan jeung sumberna. Pikeun nagara sésana, jeung pikeun harga batang jeung koin anu teu aya angka hasil panalungtikan, kami mintonkeun perkiraan dumasar kana median nagara-nagara anu ditalungtik jeung méré labél perkiraan. Perkiraan henteu pernah dipidangkeun salaku harga lokal hasil panalungtikan.",
+   "Harga dianyarkeun unggal sababaraha menit salila pasar muka, jeung kaca-kaca diwangun deui dina jadwal anu tetep; dina browser anjeun, kaca anu muka mariksa harga panganyarna unggal 60 detik. Pasar tutup dina ahir minggu jeung poé libur, jeung sababaraha runtuyan sipatna bulanan — dina kaayaan éta nilai panganyarna anu sadia ditingalikeun jeung tanggalna. Lamun kami teu bisa manggihan harga, kami mintonkeunana salaku teu sadia: kami henteu pernah nyiptakeun harga, ngeusian harga, atawa mawa harga heubeul ka hareup jeung midangkeunana salaku harga ayeuna.",
+   "Kami henteu medalkeun ramalan salaku fakta. Hiji-hijina kaca ramalan dina situs ieu daptar target harga anu dimedalkeun ku bank jeung lembaga anu dingaranan, masing-masing jeung sumberna jeung tanggal dipariosna. Lamun anjeun manggihan kasalahan, tulis ka support@radarprice.org — kasalahan anu geus dikonfirmasi dilereskeun dina data, jeung kusabab unggal angka dina situs dihasilkeun tina data éta, leresanana némbongan di mana waé angka éta ditingalikeun."
   ]
  },
  "content": {

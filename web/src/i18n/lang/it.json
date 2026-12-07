@@ -85,7 +85,8 @@
   "chainlink": "Chainlink",
   "gold": "Oro",
   "nasdaq": "Nasdaq Composite",
-  "bnb": "BNB"
+  "bnb": "BNB",
+  "steel-hrc": "Acciaio laminato a caldo (HRC)"
  },
  "ui": {
   "dv_received": "Richiesta ricevuta.",
@@ -552,7 +553,12 @@
   "app_dl_pc": "Per questo computer",
   "app_dl_phone": "Versione mobile",
   "app_dl_pc_steps": "Per installarla su questo computer: apri il menu del browser e scegli «Installa app», oppure fai clic sull’icona di installazione all’estremità destra della barra degli indirizzi.",
-  "app_dl_qr": "Punta la fotocamera del telefono sul codice per scaricare l’app"
+  "app_dl_qr": "Punta la fotocamera del telefono sul codice per scaricare l’app",
+  "methodology": "Metodologia e fonti dei dati",
+  "spec_title": "Specifiche di mercato e del contratto",
+  "spec_venue": "Borsa e sede di negoziazione",
+  "spec_size": "Dimensione del contratto",
+  "spec_hours": "Orari di negoziazione"
  },
  "content": {
   "polkadot": {
@@ -1238,6 +1244,15 @@
    "Contiamo le visite con un nostro contatore. A ogni visualizzazione di pagina salviamo solo il percorso della pagina, il nome del sito da cui provieni, il paese, il tipo di dispositivo e la lingua. Questo contatore non salva mai indirizzi IP, cookie o qualsiasi cosa che ti identifichi, e le statistiche sono usate solo in forma aggregata per migliorare il sito.",
    "Utilizziamo Google Analytics per capire, in forma aggregata, come i visitatori usano il sito. Google Analytics raccoglie dati di utilizzo come le pagine visitate, la posizione approssimativa e il tipo di dispositivo e browser, e imposta cookie a questo scopo, in base alla propria informativa sulla privacy di Google. Nello Spazio economico europeo, nel Regno Unito e in Svizzera, l'archiviazione analitica e pubblicitaria è disattivata per impostazione predefinita. Non utilizziamo mai questi dati per identificare i singoli visitatori e puoi disattivarlo in qualsiasi momento con il componente aggiuntivo del browser per la disattivazione di Google Analytics.",
    "I messaggi di contatto registrano anche l'indirizzo di rete da cui sono stati inviati, in modo che possiamo rispondere e prevenire abusi. Puoi chiederci di eliminare i tuoi dati in qualsiasi momento — vedi la pagina di eliminazione dei dati."
+  ],
+  "methodology": [
+   "{site} pubblica i prezzi di metalli, energia, materie prime agricole, criptovalute, indici azionari, azioni e valute in 215 paesi e 97 lingue. Questa pagina spiega da dove provengono i numeri, come vengono calcolati i prezzi locali e come gestiamo ritardi, stime ed errori — le stesse regole su cui è costruito il sito stesso.",
+   "I prezzi di riferimento globali provengono da flussi pubblici di dati di mercato (futures di borsa e riferimenti spot). I prezzi dei metalli industriali vengono verificati incrociando più di una fonte pubblica prima di essere mostrati, e i prezzi delle criptovalute provengono dai dati pubblici delle borse. Se un flusso segnala un valore al di fuori dell'intervallo plausibile per un'attività, il valore viene rifiutato automaticamente e resta in vigore l'ultimo prezzo verificato.",
+   "Lo storico dei prezzi è conservato in modo permanente nel nostro database. Le serie storiche sono costruite a partire dal database FRED della Federal Reserve statunitense e dai dati mensili sui prezzi delle materie prime della Banca Mondiale (il Pink Sheet), e vengono estese giorno dopo giorno dagli stessi flussi in tempo reale che mostriamo — non ridisegniamo mai lo storico dal grafico di un terzo.",
+   "Un prezzo locale è il riferimento globale convertito al tasso di cambio corrente ed espresso nell'unità usata in quel mercato (grammo, oncia, tola, chilo, barile, litro e altre). L'oro è convertito all'oncia troy esatta di 31.1034768 grammi, e i prezzi per carato sono il prezzo del metallo puro scalato in base alla finezza (24, 21, 18 e 14 carati). I tassi di cambio vengono raccolti insieme ai prezzi stessi, così una cifra locale e la sua cifra globale appartengono sempre allo stesso momento.",
+   "Per 198 paesi ricerchiamo quanto addebitano effettivamente i rivenditori locali e le fonti ufficiali — incluse tasse, costi di lavorazione e premi tipici — e mostriamo quelle cifre insieme alla loro fonte. Per i paesi rimanenti, e per i prezzi di lingotti e monete per i quali non esiste una cifra ricercata, mostriamo una stima basata sulla mediana dei paesi ricercati e la etichettiamo come stima. Una stima non viene mai presentata come un prezzo locale ricercato.",
+   "I prezzi vengono aggiornati ogni pochi minuti mentre i mercati sono aperti e le pagine vengono ricostruite secondo un calendario fisso; nel tuo browser, le pagine aperte controllano il prezzo più recente ogni 60 secondi. I mercati chiudono nei fine settimana e nei giorni festivi, e alcune serie sono mensili per natura — in questi casi viene mostrato l'ultimo valore disponibile con la sua data. Se non riusciamo a reperire un prezzo, lo mostriamo come non disponibile: non inventiamo mai un prezzo, non lo completiamo e non riportiamo un vecchio prezzo presentandolo come attuale.",
+   "Non pubblichiamo previsioni come fatti. L'unica pagina di previsioni del sito elenca obiettivi di prezzo pubblicati da banche e istituzioni nominate, ciascuno con la sua fonte e la data in cui è stato verificato. Se noti un errore, scrivi a support@radarprice.org — gli errori confermati vengono corretti nei dati e, poiché ogni cifra del sito è generata da quei dati, la correzione appare ovunque la cifra venga mostrata."
   ]
  }
 }

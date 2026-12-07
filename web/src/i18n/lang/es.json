@@ -464,7 +464,12 @@
   "app_dl_pc": "Para este ordenador",
   "app_dl_phone": "Versión móvil",
   "app_dl_pc_steps": "Para instalarla en este ordenador: abre el menú de tu navegador y elige «Instalar aplicación», o haz clic en el icono de instalación situado en el extremo derecho de la barra de direcciones.",
-  "app_dl_qr": "Apunta la cámara de tu teléfono al código para obtener la app"
+  "app_dl_qr": "Apunta la cámara de tu teléfono al código para obtener la app",
+  "methodology": "Metodología y fuentes de datos",
+  "spec_title": "Especificaciones del mercado y del contrato",
+  "spec_venue": "Bolsa y centro de negociación",
+  "spec_size": "Tamaño del contrato",
+  "spec_hours": "Horario de negociación"
  },
  "assets": {
   "feeder-cattle": "Ganado de engorda",
@@ -552,7 +557,8 @@
   "milk": "Leche (Clase III)",
   "copper": "Cobre",
   "cotton": "Algodón",
-  "banana": "Plátanos"
+  "banana": "Plátanos",
+  "steel-hrc": "Acero laminado en caliente (HRC)"
  },
  "content": {
   "nasdaq": {
@@ -1238,6 +1244,15 @@
    "Endpoints: /v1/overview para todos los precios y rendimientos, /v1/chart/SYMBOL?days=365 para el historial, /v1/rates para los tipos de cambio.",
    "Las claves gratuitas permiten 150 solicitudes al mes. Las respuestas se guardan en caché brevemente, no llames más rápido que eso.",
    "Cita el sitio cuando muestres nuestros precios."
+  ],
+  "methodology": [
+   "{site} publica precios de metales, energía, materias primas agrícolas, criptomonedas, índices bursátiles, acciones y divisas en 215 países y 97 idiomas. Esta página explica de dónde proceden las cifras, cómo se calculan los precios locales y cómo tratamos los retrasos, las estimaciones y los errores: las mismas reglas sobre las que se construye el propio sitio.",
+   "Los precios de referencia mundiales proceden de fuentes públicas de datos de mercado (futuros de bolsa y referencias al contado). Los precios de los metales industriales se contrastan con más de una fuente pública antes de mostrarse, y los precios de las criptomonedas proceden de datos públicos de bolsas. Si una fuente informa de un valor fuera del rango plausible para un activo, el valor se rechaza automáticamente y se mantiene el último precio verificado.",
+   "El historial de precios se guarda de forma permanente en nuestra propia base de datos. Las series históricas se construyen a partir de la base de datos FRED de la Reserva Federal de EE. UU. y de los datos mensuales de precios de materias primas del Banco Mundial (Pink Sheet), y se amplían día a día a partir de las mismas fuentes en directo que mostramos: nunca volvemos a trazar el historial a partir del gráfico de un tercero.",
+   "Un precio local es el precio de referencia mundial convertido al tipo de cambio actual y expresado en la unidad utilizada en ese mercado (gramo, onza, tola, kilo, barril, litro y otras). El oro se convierte con la onza troy exacta de 31.1034768 gramos, y los precios por quilates son el precio del metal puro ajustado según su pureza (24, 21, 18 y 14 quilates). Los tipos de cambio se recogen junto con los propios precios, de modo que una cifra local y su cifra mundial pertenecen siempre al mismo momento.",
+   "En 198 países investigamos lo que realmente cobran los comerciantes locales y las fuentes oficiales —incluidos impuestos, cargos de fabricación y primas habituales— y mostramos esas cifras junto con su fuente. Para los demás países, y para los precios de lingotes y monedas cuando no existe una cifra investigada, mostramos una estimación basada en la mediana de los países investigados y la etiquetamos como estimación. Una estimación nunca se presenta como un precio local investigado.",
+   "Los precios se actualizan cada pocos minutos mientras los mercados están abiertos, y las páginas se reconstruyen con una periodicidad fija; en tu navegador, las páginas abiertas comprueban el precio más reciente cada 60 segundos. Los mercados cierran los fines de semana y los días festivos, y algunas series son mensuales por naturaleza: en esos casos se muestra el último valor disponible con su fecha. Si no podemos obtener un precio de una fuente, lo mostramos como no disponible: nunca inventamos un precio, ni lo completamos, ni arrastramos un precio antiguo presentándolo como actual.",
+   "No publicamos previsiones como si fueran hechos. La única página de previsiones del sitio enumera objetivos de precio publicados por bancos e instituciones identificados, cada uno con su fuente y la fecha en que se comprobó. Si detectas un error, escribe a support@radarprice.org: los errores confirmados se corrigen en los datos y, como cada cifra del sitio se genera a partir de esos datos, la corrección aparece en todos los lugares donde se muestra la cifra."
   ]
  }
 }

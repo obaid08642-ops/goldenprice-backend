@@ -464,7 +464,12 @@
   "app_dl_pc": "Untuk komputer ini",
   "app_dl_phone": "Versi seluler",
   "app_dl_pc_steps": "Untuk memasang di komputer ini: buka menu browser Anda dan pilih “Instal aplikasi” — atau klik ikon instal di ujung kanan kolom alamat.",
-  "app_dl_qr": "Arahkan kamera ponsel Anda ke kode untuk mendapatkan aplikasi"
+  "app_dl_qr": "Arahkan kamera ponsel Anda ke kode untuk mendapatkan aplikasi",
+  "methodology": "Metodologi & sumber data",
+  "spec_title": "Spesifikasi pasar & kontrak",
+  "spec_venue": "Bursa & tempat perdagangan",
+  "spec_size": "Ukuran kontrak",
+  "spec_hours": "Jam perdagangan"
  },
  "assets": {
   "tea": "Teh",
@@ -552,7 +557,8 @@
   "coconut-oil": "Minyak kelapa",
   "dax": "DAX",
   "aluminum": "Aluminium",
-  "heating-oil": "Minyak pemanas"
+  "heating-oil": "Minyak pemanas",
+  "steel-hrc": "Baja canai panas (HRC)"
  },
  "content": {
   "uranium": {
@@ -1216,6 +1222,15 @@
    "Kami dapat mengubah atau menghentikan bagian mana pun dari layanan kapan saja dan kami tidak bertanggung jawab atas kerugian akibat penggunaannya.",
    "Layanan ini disediakan oleh Radar Price.",
    "Jika Anda membeli paket API berbayar dan membatalkannya, kami mengembalikan bagian yang belum terpakai dari periode berjalan secara proporsional berdasarkan jumlah hari yang tidak digunakan; hari pembatalan dihitung sebagai hari yang telah digunakan. Hal ini tidak berlaku jika paket dicabut karena melanggar ketentuan ini."
+  ],
+  "methodology": [
+   "{site} menerbitkan harga logam, energi, komoditas pertanian, mata uang kripto, indeks saham, saham, dan mata uang di 215 negara dan 97 bahasa. Halaman ini menjelaskan dari mana angka-angka itu berasal, bagaimana harga lokal dihitung, dan bagaimana kami menangani keterlambatan, estimasi, dan kesalahan — aturan yang sama yang menjadi dasar situs ini dibangun.",
+   "Harga acuan global berasal dari umpan data pasar publik (kontrak berjangka bursa dan referensi spot). Harga logam industri diperiksa silang terhadap lebih dari satu sumber publik sebelum ditampilkan, dan harga mata uang kripto berasal dari data bursa publik. Jika sebuah umpan melaporkan nilai di luar kisaran yang masuk akal untuk suatu aset, nilai tersebut ditolak secara otomatis dan harga terverifikasi terakhir tetap berlaku.",
+   "Riwayat harga disimpan secara permanen di basis data kami sendiri. Rangkaian historis dibangun dari basis data FRED milik Federal Reserve AS dan dari data harga komoditas bulanan Bank Dunia (Pink Sheet), dan diperpanjang hari demi hari dari umpan langsung yang sama yang kami tampilkan — kami tidak pernah menggambar ulang riwayat dari grafik pihak ketiga.",
+   "Harga lokal adalah acuan global yang dikonversi pada nilai tukar saat ini dan dinyatakan dalam satuan yang digunakan di pasar tersebut (gram, ons, tola, kilo, barel, liter, dan lainnya). Emas dikonversi pada ons troy yang tepat sebesar 31.1034768 gram, dan harga karat adalah harga logam murni yang diskalakan menurut kemurniannya (24, 21, 18, dan 14 karat). Nilai tukar dikumpulkan bersamaan dengan harga itu sendiri, sehingga angka lokal dan angka globalnya selalu berasal dari momen yang sama.",
+   "Untuk 198 negara kami meneliti apa yang sebenarnya dikenakan oleh dealer lokal dan sumber resmi — termasuk pajak, biaya pembuatan, dan premi yang lazim — dan menampilkan angka-angka tersebut beserta sumbernya. Untuk negara lainnya, dan untuk harga batangan dan koin yang tidak memiliki angka hasil riset, kami menampilkan estimasi berdasarkan median negara-negara yang diteliti dan melabelinya sebagai estimasi. Estimasi tidak pernah disajikan sebagai harga lokal hasil riset.",
+   "Harga diperbarui setiap beberapa menit selama pasar buka, dan halaman dibangun ulang menurut jadwal tetap; di peramban Anda, halaman yang terbuka memeriksa harga terbaru setiap 60 detik. Pasar tutup pada akhir pekan dan hari libur, dan beberapa rangkaian bersifat bulanan — dalam kasus tersebut nilai terakhir yang tersedia ditampilkan beserta tanggalnya. Jika kami tidak dapat memperoleh harga dari sumber mana pun, kami menampilkannya sebagai tidak tersedia: kami tidak pernah mengarang harga, mengisinya, atau meneruskan harga lama dan menyajikannya sebagai harga terkini.",
+   "Kami tidak menerbitkan prediksi sebagai fakta. Satu-satunya halaman perkiraan di situs ini mencantumkan target harga yang diterbitkan oleh bank dan lembaga yang disebutkan namanya, masing-masing dengan sumbernya dan tanggal pemeriksaannya. Jika Anda menemukan kesalahan, tulis ke support@radarprice.org — kesalahan yang terkonfirmasi diperbaiki dalam data, dan karena setiap angka di situs dihasilkan dari data tersebut, perbaikan itu muncul di mana pun angka tersebut ditampilkan."
   ]
  },
  "kw": {

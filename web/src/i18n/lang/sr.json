@@ -464,7 +464,12 @@
   "app_dl_pc": "За овај рачунар",
   "app_dl_phone": "Мобилна верзија",
   "app_dl_pc_steps": "Да бисте инсталирали на овај рачунар: отворите мени прегледача и изаберите „Инсталирај апликацију” — или кликните на икону за инсталацију на десном крају адресне траке.",
-  "app_dl_qr": "Усмерите камеру телефона ка коду да бисте преузели апликацију"
+  "app_dl_qr": "Усмерите камеру телефона ка коду да бисте преузели апликацију",
+  "methodology": "Metodologija i izvori podataka",
+  "spec_title": "Specifikacije tržišta i ugovora",
+  "spec_venue": "Berza i mesto trgovanja",
+  "spec_size": "Veličina ugovora",
+  "spec_hours": "Vreme trgovanja"
  },
  "assets": {
   "gold": "Zlato",
@@ -552,7 +557,8 @@
   "orange": "Pomorandže",
   "fish-meal": "Riblje brašno",
   "plywood": "Šperploča",
-  "sawnwood": "Rezana građa (Malezija)"
+  "sawnwood": "Rezana građa (Malezija)",
+  "steel-hrc": "Toplo valjani čelik (HRC)"
  },
  "kw": {
   "price": "cena",
@@ -618,6 +624,15 @@
    "Krajnje tačke: /v1/overview za sve cene i učinak, /v1/chart/SYMBOL?days=365 za istoriju, /v1/rates za kurseve valuta.",
    "Besplatni ključevi dozvoljavaju 150 zahteva mesečno. Odgovori se nakratko keširaju, nemojte pozivati brže od toga.",
    "Navedite sajt kada prikazujete naše cene."
+  ],
+  "methodology": [
+   "{site} objavljuje cene metala, energije, poljoprivrednih proizvoda, kriptovaluta, berzanskih indeksa, akcija i valuta u 215 zemalja i na 97 jezika. Ova stranica objašnjava odakle brojevi potiču, kako se izračunavaju lokalne cene i kako postupamo sa kašnjenjima, procenama i greškama — to su ista pravila na kojima je sam sajt izgrađen.",
+   "Globalne referentne cene potiču iz javnih kanala tržišnih podataka (berzanski fjučersi i referentne spot cene). Cene industrijskih metala se pre prikazivanja unakrsno proveravaju u više od jednog javnog izvora, a cene kriptovaluta potiču iz javnih podataka berzi. Ako kanal prijavi vrednost izvan verovatnog opsega za neku imovinu, vrednost se automatski odbija i poslednja proverena cena ostaje na snazi.",
+   "Istorija cena se trajno čuva u našoj sopstvenoj bazi podataka. Istorijske serije su izgrađene iz baze podataka FRED američkih Federalnih rezervi i iz mesečnih podataka Svetske banke o cenama robe (Pink Sheet), a iz dana u dan se proširuju iz istih živih kanala koje prikazujemo — istoriju nikada ne iscrtavamo ponovo iz grafikona treće strane.",
+   "Lokalna cena je globalna referentna cena preračunata po trenutnom kursu i izražena u jedinici koja se koristi na tom tržištu (gram, unca, tola, kilo, bure, litar i druge). Zlato se preračunava tačnom trojskom uncom od 31.1034768 grama, a cene karata su cena čistog metala umanjena ili uvećana prema finoći (24, 21, 18 i 14 karata). Kursevi se prikupljaju zajedno sa samim cenama, tako da lokalna cifra i njena globalna cifra uvek pripadaju istom trenutku.",
+   "Za 198 zemalja istražujemo šta lokalni prodavci i zvanični izvori zaista naplaćuju — uključujući poreze, troškove izrade i uobičajene premije — i te cifre prikazujemo zajedno sa njihovim izvorom. Za preostale zemlje, i za cene poluga i kovanica gde ne postoji istražena cifra, prikazujemo procenu zasnovanu na medijani istraženih zemalja i označavamo je kao procenu. Procena se nikada ne predstavlja kao istražena lokalna cena.",
+   "Cene se osvežavaju na nekoliko minuta dok su tržišta otvorena, a stranice se ponovo izrađuju po fiksnom rasporedu; u vašem pregledaču otvorene stranice proveravaju najnoviju cenu svakih 60 sekundi. Tržišta su zatvorena vikendom i praznicima, a neke serije su po prirodi mesečne — u tim slučajevima prikazuje se najnovija dostupna vrednost sa njenim datumom. Ako cenu ne možemo da nabavimo iz izvora, prikazujemo je kao nedostupnu: cenu nikada ne izmišljamo, ne popunjavamo je niti staru cenu prenosimo dalje i predstavljamo je kao trenutnu.",
+   "Predviđanja ne objavljujemo kao činjenice. Jedina stranica sa prognozama na sajtu navodi ciljeve cena koje su objavile imenovane banke i institucije, svaki sa svojim izvorom i datumom provere. Ako uočite grešku, pišite na support@radarprice.org — potvrđene greške se ispravljaju u podacima, a pošto se svaka cifra na sajtu generiše iz tih podataka, ispravka se pojavljuje svuda gde se cifra prikazuje."
   ]
  },
  "content": {
