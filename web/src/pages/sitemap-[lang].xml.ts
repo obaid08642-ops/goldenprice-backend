@@ -12,13 +12,27 @@ export async function GET({ site, params }: { site?: URL; params: { lang: string
   const data = await getData();
   const has = (a: { sym: string }) => data.items[a.sym]?.price != null;
   const slugs = ["", "gold", "rates", "calculators", "compare", "costs", "coins", ...CORE.filter((a) => a.slug !== "gold" && has(a)).map((a) => a.slug)];
-  const lastmod = new Date().toISOString().slice(0, 10);
+  // §7.2 lastmod policy: a sitemap date is a CONTENT date, never the build
+  // date. Price/data pages carry the date their underlying data last changed
+  // (a single-asset page uses the asset's own data timestamp — the same
+  // source as its Dataset dateModified; aggregate pages use the data
+  // snapshot date). Editorial pages carry no lastmod rather than a
+  // fabricated one. When no data date exists, lastmod is omitted — a
+  // rebuild with unchanged data must not move any date.
+  const dayOf = (ms?: number | null) => (ms ? new Date(ms).toISOString().slice(0, 10) : "");
+  const dataDay = dayOf(data.updated);
+  const assetSlugs = new Set(ASSETS.map((a) => a.slug));
+  const assetDay = (slug: string) => {
+    const a = ASSETS.find((x) => x.slug === slug);
+    return (a && dayOf(data.items[a.sym]?.t)) || dataDay;
+  };
+  const lm = (d: string) => (d ? `<lastmod>${d}</lastmod>` : "");
   const out: string[] = [];
   for (const c of COUNTRIES) {
     if (!langsFor(c).includes(lang)) continue;
     for (const s of slugs.filter((x) => pageExists(lang, c, x, slugs))) {
       const alts = allLangsFor(c).map((l) => `<xhtml:link rel="alternate" hreflang="${l}-${c.code}" href="${absLangUrl(l, url(l, c.code, s))}"/>`).join("") + `<xhtml:link rel="alternate" hreflang="x-default" href="${absLangUrl("en", url("en", c.code, s))}"/>`;
-      out.push(`<url><loc>${absLangUrl(lang, url(lang, c.code, s))}</loc><lastmod>${lastmod}</lastmod><changefreq>hourly</changefreq>${alts}</url>`);
+      out.push(`<url><loc>${absLangUrl(lang, url(lang, c.code, s))}</loc>${lm(assetSlugs.has(s) ? assetDay(s) : dataDay)}<changefreq>hourly</changefreq>${alts}</url>`);
     }
   }
   // City pages exist only in the world build (gated in src/data/cities.ts);
@@ -28,10 +42,10 @@ export async function GET({ site, params }: { site?: URL; params: { lang: string
       const cls = cityLangs(cc);
       if (!cls.includes(lang)) continue;
       const cities = cityList(cc);
-      const mod = cityDate(cities.map((x) => x.items)) || lastmod;
+      const mod = cityDate(cities.map((x) => x.items)) || dataDay;
       const altFor = (p: (l: (typeof cls)[number]) => string) => cls.map((l) => `<xhtml:link rel="alternate" hreflang="${l}-${cc}" href="${l === "en" ? HOST_BASE.world + p(l) : absLangUrl(l, p(l))}"/>`).join("") + `<xhtml:link rel="alternate" hreflang="x-default" href="${HOST_BASE.world}${url("en", cc, "cities")}"/>`;
-      out.push(`<url><loc>${HOST_BASE.world}${url(lang, cc, "cities")}</loc><lastmod>${mod}</lastmod><changefreq>weekly</changefreq>${altFor((l) => url(l, cc, "cities"))}</url>`);
-      for (const city of cities) out.push(`<url><loc>${HOST_BASE.world}${url(lang, cc, `cities/${city.slug}`)}</loc><lastmod>${mod}</lastmod><changefreq>weekly</changefreq>${altFor((l) => url(l, cc, `cities/${city.slug}`))}</url>`);
+      out.push(`<url><loc>${HOST_BASE.world}${url(lang, cc, "cities")}</loc>${lm(mod)}<changefreq>weekly</changefreq>${altFor((l) => url(l, cc, "cities"))}</url>`);
+      for (const city of cities) out.push(`<url><loc>${HOST_BASE.world}${url(lang, cc, `cities/${city.slug}`)}</loc>${lm(mod)}<changefreq>weekly</changefreq>${altFor((l) => url(l, cc, `cities/${city.slug}`))}</url>`);
     }
   }
   // global pages (stocks, extra crypto, currency pairs, more commodities) + legal pages exist once per language
@@ -39,7 +53,16 @@ export async function GET({ site, params }: { site?: URL; params: { lang: string
   const delExtra = lang === "en" || lang === "ar" ? [`/${lang}/data-deletion/`] : [];
   const svcExtra = lang === "en" || lang === "ar" ? [`/${lang}/widget/`, `/${lang}/status/`] : [];
   const ptnExtra = lang === "en" || lang === "ar" ? [`/${lang}/partners/`] : [];
-  const extra = [`/${lang}/p/`, `/${lang}/forecast/gold/`, `/${lang}/developers/`, `/${lang}/currencies/`, `/${lang}/my-gold/`, `/${lang}/news/`, ...TAIL.filter(has).map((a) => `/${lang}/p/${a.slug}/`), ...["about", "terms", "privacy", "disclaimer", "cookies", "contact"].map((p) => `/${lang}/${p}/`), ...cmpExtra, ...delExtra, ...svcExtra, ...ptnExtra];
-  for (const e of extra) out.push(`<url><loc>${absLangUrl(lang, e)}</loc><lastmod>${lastmod}</lastmod></url>`);
+  // Data-driven global pages follow the data pages' lastmod rule; TAIL asset
+  // pages use their own asset date, like the country asset pages above.
+  for (const e of [`/${lang}/p/`, `/${lang}/forecast/gold/`, `/${lang}/currencies/`, `/${lang}/news/`])
+    out.push(`<url><loc>${absLangUrl(lang, e)}</loc>${lm(dataDay)}</url>`);
+  for (const a of TAIL.filter(has))
+    out.push(`<url><loc>${absLangUrl(lang, `/${lang}/p/${a.slug}/`)}</loc>${lm(assetDay(a.slug))}</url>`);
+  // Editorial pages carry no lastmod (the §7.2 policy above). "methodology"
+  // ships in the Phase 4 delta; this entry takes effect on the combined
+  // tree, where Phase 4 merges ahead of this change (phase merge order).
+  const extra = [`/${lang}/developers/`, `/${lang}/my-gold/`, ...["about", "terms", "privacy", "disclaimer", "cookies", "contact", "methodology"].map((p) => `/${lang}/${p}/`), ...cmpExtra, ...delExtra, ...svcExtra, ...ptnExtra];
+  for (const e of extra) out.push(`<url><loc>${absLangUrl(lang, e)}</loc></url>`);
   return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${out.join("")}</urlset>`, { headers: { "Content-Type": "application/xml" } });
 }
