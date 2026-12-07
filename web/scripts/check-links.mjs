@@ -61,7 +61,13 @@ for (const file of walk(DIST)) {
     links++;
     if (!h || h.startsWith("#") || /^(mailto|tel|sms|javascript|data):/i.test(h)) continue;
     let p = null;
-    if (h.startsWith("/")) p = h;
+    if (h.startsWith("/")) {
+      // Root-relative href: reduce to a pure pathname like the other two
+      // branches (which go through URL parsing). A fragment or query is
+      // not part of the target file's path — checking for a file literally
+      // named "#cat-…" made every in-page anchor link a false positive.
+      try { p = new URL(h, "https://local.invalid").pathname; } catch { fail(page, `unparseable href: ${h}`); }
+    }
     else if (/^https?:\/\//i.test(h)) {
       try { const u = new URL(h); if (hosts.has(u.origin)) p = u.pathname; } catch { fail(page, `unparseable href: ${h}`); }
     } else {
