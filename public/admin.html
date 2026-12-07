@@ -50,6 +50,12 @@
   <button type="button" onclick="signOut()">Sign out</button>
 </div>
 
+<div class="bar" id="pkbar" hidden>
+  <button type="button" onclick="signInPasskey()">Sign in with a passkey</button>
+  <button type="button" onclick="registerPasskey()">Register a passkey on this device</button>
+  <span class="muted">Passkey = this device's fingerprint / Face ID. Registering needs a token sign-in first; afterwards the passkey signs you in on this device instead of the token.</span>
+</div>
+
 <div id="attn"></div>
 <div class="grid" id="cards"></div>
 
@@ -96,6 +102,43 @@ function forgetToken() {
 async function signOut() {
   try { await fetch("/api/admin/session/logout", { method: "POST", credentials: "same-origin" }); } catch {}
   location.reload();
+}
+
+// ---- Passkeys (WebAuthn): register after a token sign-in, then sign in
+// with the device biometric instead of pasting the token. The server
+// verifies the ES256 assertion and mints the same device-session cookie.
+const b64ToBuf = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(s.length / 4) * 4, "=")), (c) => c.charCodeAt(0));
+const bufToB64 = (b) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+if (window.PublicKeyCredential) $("#pkbar").hidden = false;
+
+async function registerPasskey() {
+  try {
+    const o = await api("/api/admin/webauthn/register/options", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+    const pk = o.publicKey;
+    pk.challenge = b64ToBuf(pk.challenge);
+    pk.user.id = b64ToBuf(pk.user.id);
+    pk.excludeCredentials = (pk.excludeCredentials || []).map((c) => ({ ...c, id: b64ToBuf(c.id) }));
+    const cred = await navigator.credentials.create({ publicKey: pk });
+    const r = await api("/api/admin/webauthn/register/verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ txId: o.txId, label: navigator.userAgent.slice(0, 80), credential: { id: cred.id, response: { attestationObject: bufToB64(cred.response.attestationObject), clientDataJSON: bufToB64(cred.response.clientDataJSON) } } }) });
+    log("passkey registered: " + r.id);
+  } catch (e) { log("passkey register error: " + e.message); }
+}
+
+async function signInPasskey() {
+  try {
+    const or = await fetch("/api/admin/webauthn/login/options", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}", credentials: "same-origin" });
+    const o = await or.json().catch(() => ({}));
+    if (!or.ok || !o.publicKey) throw new Error(o.error || "no passkey available");
+    const pk = o.publicKey;
+    pk.challenge = b64ToBuf(pk.challenge);
+    pk.allowCredentials = (pk.allowCredentials || []).map((c) => ({ ...c, id: b64ToBuf(c.id) }));
+    const cred = await navigator.credentials.get({ publicKey: pk });
+    const r = await fetch("/api/admin/webauthn/login/verify", { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "same-origin", body: JSON.stringify({ txId: o.txId, credential: { id: cred.id, response: { authenticatorData: bufToB64(cred.response.authenticatorData), clientDataJSON: bufToB64(cred.response.clientDataJSON), signature: bufToB64(cred.response.signature) } } }) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || "HTTP " + r.status);
+    log("signed in with passkey");
+    location.reload();
+  } catch (e) { log("passkey sign-in error: " + e.message); }
 }
 
 async function api(path, opts = {}) {
