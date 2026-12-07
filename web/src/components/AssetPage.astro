@@ -10,7 +10,7 @@ import { keywordsFor } from "../data/keywords";
 import { composePhrases, composeGeneral, questionStemsFor, isDenied, localFormsFor } from "../data/kw2";
 import { kwOf, t } from "../i18n/ui";
 import { countryName, currencyName, fmt } from "../lib/format";
-import { getData } from "../lib/api";
+import { API, getData } from "../lib/api";
 import { iconHtml } from "../lib/icons";
 import { url, assetHref, isPrimary, pageExists } from "../lib/paths";
 import { allCurrencies, assetName, defaultUnit, hasPrice, local, renderBarLadder, renderBars, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderShopTable, renderSide, renderStats, renderContent, renderTicker, renderHomeCats, renderUsed, renderWeights, unitLabel, type Ctx, renderBrief } from "../lib/render";
@@ -111,7 +111,7 @@ const jsonld: unknown[] = [
 if (faq.length) jsonld.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, ans]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: ans } })) });
 const it0 = view === "asset" ? data.items[a.sym] : undefined;
 const itemDate = it0?.t ? new Date(it0.t).toISOString() : dataDate;
-if (it0?.price != null) jsonld.push({ "@context": "https://schema.org", "@type": "Dataset", name: title, description: `${description} ${t(lang, "a3")}`, license: `${site}/${lang}/terms/`, inLanguage: lang, url: site + pagePath, creator: { "@type": "Organization", name: "Radar Price" }, ...(itemDate ? { dateModified: itemDate } : {}), ...(it0.since && itemDate ? { temporalCoverage: `${it0.since}/${itemDate.slice(0, 10)}` } : {}), ...(!tail ? { spatialCoverage: { "@type": "Place", name: cn, address: { "@type": "PostalAddress", addressCountry: country.code } } } : {}), variableMeasured: [...(!tail && !isIdx ? [{ "@type": "PropertyValue", name: aName, value: local(c, a, unit), unitText: country.cur }] : []), { "@type": "PropertyValue", name: aName, value: it0.price, unitText: a.nativeCur ?? "USD" }] });
+if (it0?.price != null) jsonld.push({ "@context": "https://schema.org", "@type": "Dataset", name: title, description: `${description} ${t(lang, "a3")}`, license: `${site}/${lang}/terms/`, inLanguage: lang, url: site + pagePath, creator: { "@type": "Organization", name: "Radar Price" }, ...(itemDate ? { dateModified: itemDate } : {}), ...(it0.since && itemDate ? { temporalCoverage: `${it0.since}/${itemDate.slice(0, 10)}` } : {}), ...(!tail ? { spatialCoverage: { "@type": "Place", name: cn, address: { "@type": "PostalAddress", addressCountry: country.code } } } : {}), variableMeasured: [...(!tail && !isIdx ? [{ "@type": "PropertyValue", name: aName, value: local(c, a, unit), unitText: country.cur }] : []), { "@type": "PropertyValue", name: aName, value: it0.price, unitText: a.nativeCur ?? "USD" }], distribution: { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${API}/api/history/${a.sym}` } });
 
 const isHome = view === "home";
 // The home tools band sits between the metals sections and Energy (owner
