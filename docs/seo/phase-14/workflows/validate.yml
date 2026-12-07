@@ -1,0 +1,42 @@
+name: Validate data and translations
+on:
+  pull_request:
+  workflow_dispatch: {}
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Translations
+        run: cd web && node scripts/check-i18n.mjs $(ls src/i18n/lang | sed 's/.json//' | grep -v '^en$')
+      - name: Retail data
+        run: cd web && node scripts/check-retail.mjs $(ls src/data/retail | grep -v '^_' | grep '\.json$' | sed 's/.json//')
+      - name: Fuel and electricity data
+        run: cd web && node scripts/check-costs.mjs
+      - name: Staples and construction data
+        run: cd web && node scripts/check-datasets.mjs
+      - name: Illustration set
+        run: pip install pillow >/dev/null && cd web && python3 scripts/check-icons.py
+      # Phase 14 (§14.1/§14.2/§14.5): run the FULL source-level check chain,
+      # not only the five steps above — this adds check-seo (title/canonical/
+      # hreflang surface), check-wiring (registry consistency) and check-kw2
+      # (keyword-layer guards) as PR gates.
+      - name: Full check chain (seo, wiring, keywords)
+        run: cd web && npm run check
+      # Phase 14 (§14.3): backend data-validation tests gate PRs too. Covers
+      # tests/mygold-math.test.mjs today; Phase 5's data-quality tests and
+      # Phase 9's mcp-tools tests join automatically once those PRs merge.
+      - name: Backend tests
+        run: node --test tests/
+      - name: Page budget (Cloudflare Pages free-plan limit is 20,000 files per site)
+        run: |
+          cd web && npm install --no-audit --no-fund >/dev/null 2>&1
+          # Phase 14: `npm run build`, NOT bare `npx astro build` — the npm
+          # chain runs the post-build gates (check-card-domain, world-redirects,
+          # check-schema once Phase 6 merges, check-pages + check-links from
+          # Phase 14). indexnow-ping self-skips outside production builds
+          # (it arms only on CF_PAGES=1 / INDEXNOW_PING=1), so this is safe.
+          SITE=https://example.com npm run build >/tmp/build.log 2>&1 || { tail -20 /tmp/build.log; exit 1; }
+          n=$(find dist -type f | wc -l); echo "files: $n"; [ "$n" -lt 20000 ] || { echo "too many files (Cloudflare Pages free plan limit: 20,000)"; exit 1; }
