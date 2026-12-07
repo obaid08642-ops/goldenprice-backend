@@ -464,7 +464,12 @@
   "app_dl_pc": "Til denne computer",
   "app_dl_phone": "Mobilversion",
   "app_dl_pc_steps": "Sådan installerer du på denne computer: Åbn browserens menu, og vælg ”Installer app” — eller klik på installationsikonet i højre ende af adresselinjen.",
-  "app_dl_qr": "Ret telefonens kamera mod koden for at hente appen"
+  "app_dl_qr": "Ret telefonens kamera mod koden for at hente appen",
+  "methodology": "Metodologi og datakilder",
+  "spec_title": "Markeds- og kontraktspecifikationer",
+  "spec_venue": "Børs og handelsplads",
+  "spec_size": "Kontraktstørrelse",
+  "spec_hours": "Handelstider"
  },
  "assets": {
   "gold": "Guld",
@@ -552,7 +557,8 @@
   "orange": "Appelsiner",
   "fish-meal": "Fiskemel",
   "plywood": "Krydsfiner",
-  "sawnwood": "Savet træ (Malaysia)"
+  "sawnwood": "Savet træ (Malaysia)",
+  "steel-hrc": "Varmvalset stål (HRC)"
  },
  "kw": {
   "price": "pris",
@@ -618,6 +624,15 @@
    "Endpoints: /v1/overview for alle priser og udvikling, /v1/chart/SYMBOL?days=365 for historik, /v1/rates for valutakurser.",
    "Gratis nøgler giver 150 anmodninger om måneden. Svar caches kortvarigt, så kald venligst ikke hurtigere end det.",
    "Angiv venligst kilden til siden, når du viser vores priser."
+  ],
+  "methodology": [
+   "{site} offentliggør priser på metaller, energi, landbrugsråvarer, kryptovalutaer, aktieindeks, aktier og valutaer i 215 lande og på 97 sprog. Denne side forklarer, hvor tallene kommer fra, hvordan lokale priser beregnes, og hvordan vi håndterer forsinkelser, skøn og fejl — de samme regler, som selve webstedet er bygget på.",
+   "Globale referencepriser kommer fra offentlige markedsdatafeeds (børsfutures og spotreferencer). Priser på industrimetaller krydstjekkes mod mere end én offentlig kilde, før de vises, og kryptovalutapriser kommer fra offentlige børsdata. Hvis et feed rapporterer en værdi uden for det plausible interval for et aktiv, afvises værdien automatisk, og den senest verificerede pris bliver stående.",
+   "Prishistorikken gemmes permanent i vores egen database. Historiske serier bygges ud fra den amerikanske centralbanks FRED-database og Verdensbankens månedlige råvareprisdata (Pink Sheet) og udvides dag for dag fra de samme livefeeds, som vi viser — vi gentegner aldrig historikken ud fra en tredjeparts diagram.",
+   "En lokal pris er den globale referencepris omregnet til den aktuelle valutakurs og udtrykt i den enhed, der bruges på det pågældende marked (gram, ounce, tola, kilo, tønde, liter og andre). Guld omregnes med den nøjagtige troy-ounce på 31.1034768 gram, og karatpriser er prisen på det rene metal skaleret efter finhed (24, 21, 18 og 14 karat). Valutakurser indsamles sammen med selve priserne, så et lokalt tal og dets globale tal altid hører til samme tidspunkt.",
+   "For 198 lande undersøger vi, hvad lokale forhandlere og officielle kilder faktisk tager — inklusive skatter, fremstillingsgebyrer og sædvanlige tillæg — og viser disse tal sammen med deres kilde. For de øvrige lande, og for barre- og møntpriser, hvor der ikke findes et undersøgt tal, viser vi et skøn baseret på medianen af de undersøgte lande og mærker det som et skøn. Et skøn præsenteres aldrig som en undersøgt lokal pris.",
+   "Priserne opdateres med få minutters mellemrum, mens markederne er åbne, og siderne genopbygges efter en fast tidsplan; i din browser tjekker åbne sider den seneste pris hvert 60. sekund. Markederne lukker i weekender og på helligdage, og nogle serier er månedlige af natur — i de tilfælde vises den senest tilgængelige værdi med dens dato. Hvis vi ikke kan skaffe en pris fra en kilde, viser vi den som utilgængelig: vi opfinder aldrig en pris, udfylder den ikke og fører ikke en gammel pris frem og præsenterer den som aktuel.",
+   "Vi offentliggør ikke forudsigelser som fakta. Den eneste prognoseside på webstedet viser kursmål offentliggjort af navngivne banker og institutioner, hver med sin kilde og den dato, den blev tjekket. Hvis du opdager en fejl, så skriv til support@radarprice.org — bekræftede fejl rettes i dataene, og fordi hvert tal på webstedet genereres ud fra disse data, vises rettelsen overalt, hvor tallet vises."
   ]
  },
  "content": {

@@ -113,7 +113,7 @@
   "cl_faq3_a": "The calculator is based on the global spot price. Shops pay less than this for used gold, because they deduct making charges and their own margin.",
   "title": "{a} price in {country} today | per {u} in {cur}",
   "desc": "Live {a} price in {country} in {cur}: per gram, ounce and kilo, price chart and the global vs. local price. Updated every few minutes.",
-  "title_idx": "{a} index today | live value and chart",
+  "title_idx": "{a} index today | live chart",
   "desc_idx": "Live {a} index value, daily change and price chart. Updated every few minutes.",
   "history_note": "History is built from daily closes.",
   "unit_label": "Unit",
@@ -464,7 +464,12 @@
   "app_dl_pc": "For this computer",
   "app_dl_phone": "Mobile version",
   "app_dl_pc_steps": "To install on this computer: open your browser's menu and choose “Install app” — or click the install icon at the right end of the address bar.",
-  "app_dl_qr": "Point your phone's camera at the code to get the app"
+  "app_dl_qr": "Point your phone's camera at the code to get the app",
+  "methodology": "Methodology & data sources",
+  "spec_title": "Market & contract specifications",
+  "spec_venue": "Exchange & venue",
+  "spec_size": "Contract size",
+  "spec_hours": "Trading hours"
  },
  "assets": {
   "gold": "Gold",
@@ -552,7 +557,8 @@
   "orange": "Oranges",
   "fish-meal": "Fish meal",
   "plywood": "Plywood",
-  "sawnwood": "Sawnwood (Malaysia)"
+  "sawnwood": "Sawnwood (Malaysia)",
+  "steel-hrc": "Steel (HRC)"
  },
  "kw": {
   "price": "price",
@@ -618,6 +624,15 @@
    "Endpoints: /v1/overview for all prices and performance, /v1/chart/SYMBOL?days=365 for history, /v1/rates for currency rates.",
    "Free keys allow 150 requests per month. Responses are cached briefly, please do not call faster than that.",
    "Please credit the site when you show our prices."
+  ],
+  "methodology": [
+   "{site} publishes prices for metals, energy, agricultural commodities, cryptocurrencies, stock indices, shares and currencies in 215 countries and 97 languages. This page explains where the numbers come from, how local prices are calculated, and how we handle delays, estimates and errors — the same rules the site itself is built on.",
+   "Global benchmark prices come from public market data feeds (exchange futures and spot references). Industrial metal prices are cross-checked against more than one public source before they are shown, and cryptocurrency prices come from public exchange data. If a feed reports a value outside the plausible range for an asset, the value is rejected automatically and the last verified price stays in place.",
+   "Price history is stored permanently in our own database. Historical series are built from the U.S. Federal Reserve's FRED database and from the World Bank's monthly commodity price data (the Pink Sheet), and are extended day by day from the same live feeds we display — we never re-draw history from a third party's chart.",
+   "A local price is the global benchmark converted at the current exchange rate and expressed in the unit used in that market (gram, ounce, tola, kilo, barrel, litre and others). Gold is converted at the exact troy ounce of 31.1034768 grams, and karat prices are the pure-metal price scaled by fineness (24, 21, 18 and 14 karats). Exchange rates are collected together with the prices themselves, so a local figure and its global figure always belong to the same moment.",
+   "For 198 countries we research what local dealers and official sources actually charge — including taxes, making charges and typical premiums — and show those figures together with their source. For the remaining countries, and for bar and coin prices where no researched figure exists, we show an estimate based on the median of the researched countries and label it as an estimate. An estimate is never presented as a researched local price.",
+   "Prices are refreshed every few minutes while markets are open, and the pages are rebuilt on a fixed schedule; in your browser, open pages check for the latest price every 60 seconds. Markets close on weekends and holidays, and some series are monthly by nature — in those cases the latest available value is shown with its date. If we cannot source a price, we show it as unavailable: we never invent a price, fill one in, or carry an old price forward and present it as current.",
+   "We do not publish predictions as facts. The one forecast page on the site lists price targets published by named banks and institutions, each with its source and the date it was checked. If you spot an error, write to support@radarprice.org — confirmed errors are corrected in the data, and because every figure on the site is generated from that data, the correction appears everywhere the figure is shown."
   ]
  },
  "content": {

@@ -464,7 +464,12 @@
   "app_dl_pc": "Tälle tietokoneelle",
   "app_dl_phone": "Mobiiliversio",
   "app_dl_pc_steps": "Asenna tälle tietokoneelle: avaa selaimesi valikko ja valitse ”Asenna sovellus” – tai napsauta asennuskuvaketta osoiterivin oikeassa päässä.",
-  "app_dl_qr": "Osoita puhelimesi kameralla koodia saadaksesi sovelluksen"
+  "app_dl_qr": "Osoita puhelimesi kameralla koodia saadaksesi sovelluksen",
+  "methodology": "Menetelmät ja tietolähteet",
+  "spec_title": "Markkina- ja sopimuserittelyt",
+  "spec_venue": "Pörssi ja kauppapaikka",
+  "spec_size": "Sopimuskoko",
+  "spec_hours": "Kaupankäyntiajat"
  },
  "assets": {
   "gold": "Kulta",
@@ -552,7 +557,8 @@
   "orange": "Appelsiinit",
   "fish-meal": "Kalajauho",
   "plywood": "Vaneri",
-  "sawnwood": "Sahatavara (Malesia)"
+  "sawnwood": "Sahatavara (Malesia)",
+  "steel-hrc": "Kuumavalssattu teräs (HRC)"
  },
  "kw": {
   "price": "hinta",
@@ -618,6 +624,15 @@
    "Päätepisteet: /v1/overview kaikille hinnoille ja kehitykselle, /v1/chart/SYMBOL?days=365 historialle, /v1/rates valuuttakursseille.",
    "Ilmaiset avaimet sallivat 150 pyyntöä kuukaudessa. Vastaukset tallennetaan hetkeksi välimuistiin, älä kutsu tätä nopeammin.",
    "Mainitse sivusto lähteenä, kun näytät hintojamme."
+  ],
+  "methodology": [
+   "{site} julkaisee metallien, energian, maataloushyödykkeiden, kryptovaluuttojen, osakeindeksien, osakkeiden ja valuuttojen hinnat 215 maassa ja 97 kielellä. Tällä sivulla kerrotaan, mistä luvut tulevat, miten paikalliset hinnat lasketaan ja miten käsittelemme viiveitä, arvioita ja virheitä — samat säännöt, joille itse sivusto on rakennettu.",
+   "Maailmanlaajuiset viitehinnat tulevat julkisista markkinatietosyötteistä (pörssifutuurit ja spot-viitehinnat). Teollisuusmetallien hinnat tarkistetaan useammasta kuin yhdestä julkisesta lähteestä ennen niiden näyttämistä, ja kryptovaluuttojen hinnat tulevat julkisista pörssitiedoista. Jos syöte ilmoittaa arvon, joka on omaisuuserän uskottavan vaihteluvälin ulkopuolella, arvo hylätään automaattisesti ja viimeisin vahvistettu hinta jää voimaan.",
+   "Hintahistoria tallennetaan pysyvästi omaan tietokantaamme. Historialliset sarjat rakennetaan Yhdysvaltain keskuspankin FRED-tietokannasta ja Maailmanpankin kuukausittaisista hyödykehintatiedoista (Pink Sheet), ja niitä jatketaan päivä päivältä samoista reaaliaikaisista syötteistä, joita näytämme — emme koskaan piirrä historiaa uudelleen kolmannen osapuolen kaaviosta.",
+   "Paikallinen hinta on maailmanlaajuinen viitehinta muunnettuna nykyisellä valuuttakurssilla ja ilmaistuna kyseisellä markkinalla käytetyssä yksikössä (gramma, unssi, tola, kilo, tynnyri, litra ja muut). Kulta muunnetaan tarkalla troy-unssilla, joka on 31.1034768 grammaa, ja karaattihinnat ovat puhtaan metallin hinta skaalattuna pitoisuuden mukaan (24, 21, 18 ja 14 karaattia). Valuuttakurssit kerätään yhdessä itse hintojen kanssa, joten paikallinen luku ja sen maailmanlaajuinen vastine kuuluvat aina samaan hetkeen.",
+   "215 maan joukosta tutkimme 198 maassa, mitä paikalliset kauppiaat ja viralliset lähteet todella veloittavat — mukaan lukien verot, valmistusmaksut ja tavanomaiset lisät — ja näytämme nämä luvut lähteineen. Muissa maissa sekä harkko- ja kolikkohinnoissa, joista ei ole tutkittua lukua, näytämme arvion, joka perustuu tutkittujen maiden mediaaniin, ja merkitsemme sen arvioksi. Arviota ei koskaan esitetä tutkittuna paikallisena hintana.",
+   "Hinnat päivitetään muutaman minuutin välein markkinoiden ollessa auki, ja sivut rakennetaan uudelleen kiinteän aikataulun mukaan; selaimessasi avoimet sivut tarkistavat uusimman hinnan 60 sekunnin välein. Markkinat sulkeutuvat viikonloppuisin ja pyhäpäivinä, ja jotkin sarjat ovat luonteeltaan kuukausittaisia — näissä tapauksissa näytetään viimeisin saatavilla oleva arvo päivämäärineen. Jos emme saa hintaa mistään lähteestä, näytämme sen ei-saatavilla olevana: emme koskaan keksi hintaa, täydennä sitä tai siirrä vanhaa hintaa eteenpäin esittäen sen ajankohtaisena.",
+   "Emme julkaise ennusteita tosiasioina. Sivuston ainoa ennustesivu luettelee nimettyjen pankkien ja laitosten julkaisemat hintatavoitteet, kukin lähteineen ja tarkistuspäivämäärineen. Jos huomaat virheen, kirjoita osoitteeseen support@radarprice.org — vahvistetut virheet korjataan tietoihin, ja koska jokainen sivuston luku luodaan näistä tiedoista, korjaus näkyy kaikkialla, missä luku näytetään."
   ]
  },
  "content": {

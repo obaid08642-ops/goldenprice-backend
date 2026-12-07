@@ -464,7 +464,12 @@
   "app_dl_pc": "Bu kompüter üçün",
   "app_dl_phone": "Mobil versiya",
   "app_dl_pc_steps": "Bu kompüterə quraşdırmaq üçün: brauzerinizin menyusunu açın və “Tətbiqi quraşdır” seçimini edin — və ya ünvan çubuğunun sağ ucundakı quraşdırma işarəsinə klikləyin.",
-  "app_dl_qr": "Tətbiqi əldə etmək üçün telefonunuzun kamerasını koda yönəldin"
+  "app_dl_qr": "Tətbiqi əldə etmək üçün telefonunuzun kamerasını koda yönəldin",
+  "methodology": "Metodologiya və məlumat mənbələri",
+  "spec_title": "Bazar və müqavilə spesifikasiyaları",
+  "spec_venue": "Birja və ticarət yeri",
+  "spec_size": "Müqavilənin həcmi",
+  "spec_hours": "Ticarət saatları"
  },
  "assets": {
   "gold": "Qızıl",
@@ -552,7 +557,8 @@
   "orange": "Portağal",
   "fish-meal": "Balıq unu",
   "plywood": "Faner",
-  "sawnwood": "Mişar ağacı (Malayziya)"
+  "sawnwood": "Mişar ağacı (Malayziya)",
+  "steel-hrc": "İsti haddələnmiş polad (HRC)"
  },
  "kw": {
   "price": "qiymət",
@@ -618,6 +624,15 @@
    "Son nöqtələr: bütün qiymət və göstəricilər üçün /v1/overview, tarixçə üçün /v1/chart/SYMBOL?days=365, valyuta məzənnələri üçün /v1/rates.",
    "Pulsuz açarlar ayda 150 sorğuya icazə verir. Cavablar qısa müddətə keşlənir, zəhmət olmasa bundan sürətli zəng etməyin.",
    "Qiymətlərimizi göstərərkən saytı mənbə kimi qeyd edin."
+  ],
+  "methodology": [
+   "{site} 215 ölkədə və 97 dildə metalların, enerjinin, kənd təsərrüfatı məhsullarının, kriptovalyutaların, fond indekslərinin, səhmlərin və valyutaların qiymətlərini dərc edir. Bu səhifə rəqəmlərin haradan gəldiyini, yerli qiymətlərin necə hesablandığını və gecikmələri, qiymətləndirmələri və səhvləri necə idarə etdiyimizi izah edir — saytın özünün də üzərində qurulduğu eyni qaydalar.",
+   "Qlobal etalon qiymətlər ictimai bazar məlumat axınlarından gəlir (birja fyuçersləri və spot istinadları). Sənaye metallarının qiymətləri göstərilməzdən əvvəl birdən çox ictimai mənbə ilə yoxlanılır, kriptovalyuta qiymətləri isə ictimai birja məlumatlarından gəlir. Əgər axın bir aktiv üçün ağlabatan diapazondan kənar dəyər bildirərsə, dəyər avtomatik rədd edilir və son yoxlanılmış qiymət yerində qalır.",
+   "Qiymət tarixçəsi öz məlumat bazamızda daimi saxlanılır. Tarixi sıralar ABŞ Federal Ehtiyat Sisteminin FRED məlumat bazasından və Dünya Bankının aylıq əmtəə qiymətləri məlumatlarından (Pink Sheet) qurulur və göstərdiyimiz eyni canlı axınlardan günbəgün genişləndirilir — tarixçəni heç vaxt üçüncü tərəfin qrafikindən yenidən çəkmirik.",
+   "Yerli qiymət qlobal etalon qiymətin cari məzənnə ilə çevrilmiş və həmin bazarda istifadə olunan vahidlə ifadə olunmuş formasıdır (qram, unsiya, tola, kilo, barel, litr və digərləri). Qızıl dəqiq troya unsiyası olan 31.1034768 qramla çevrilir, əyar qiymətləri isə təmiz metalın qiymətinin əyara görə miqyaslanmış formasıdır (24, 21, 18 və 14 əyar). Valyuta məzənnələri qiymətlərin özü ilə birlikdə toplanır, beləliklə yerli rəqəm və onun qlobal qarşılığı həmişə eyni ana aid olur.",
+   "198 ölkə üçün yerli satıcıların və rəsmi mənbələrin əslində nə qədər haqq aldığını — vergilər, hazırlanma haqları və adi əlavələr daxil olmaqla — araşdırırıq və bu rəqəmləri mənbələri ilə birlikdə göstəririk. Qalan ölkələr üçün, eləcə də araşdırılmış rəqəmi olmayan külçə və sikkə qiymətləri üçün araşdırılmış ölkələrin medianına əsaslanan qiymətləndirmə göstəririk və onu qiymətləndirmə kimi işarələyirik. Qiymətləndirmə heç vaxt araşdırılmış yerli qiymət kimi təqdim edilmir.",
+   "Qiymətlər bazarlar açıq olduğu müddətdə hər bir neçə dəqiqədən bir yenilənir və səhifələr sabit cədvəl üzrə yenidən qurulur; brauzerinizdə açıq səhifələr ən son qiyməti hər 60 saniyədən bir yoxlayır. Bazarlar həftə sonları və bayram günlərində bağlanır, bəzi sıralar isə təbiətcə aylıqdır — bu hallarda ən son mövcud dəyər tarixi ilə birlikdə göstərilir. Qiyməti mənbədən əldə edə bilməsək, onu mövcud deyil kimi göstəririk: heç vaxt qiymət uydurmuruq, doldurmuruq və köhnə qiyməti irəli daşıyıb cari kimi təqdim etmirik.",
+   "Proqnozları fakt kimi dərc etmirik. Saytdakı yeganə proqnoz səhifəsi adı çəkilən bank və qurumların dərc etdiyi qiymət hədəflərini, hər birini mənbəyi və yoxlanılma tarixi ilə birlikdə sadalayır. Səhv görsəniz, support@radarprice.org ünvanına yazın — təsdiqlənmiş səhvlər məlumatlarda düzəldilir və saytdakı hər rəqəm həmin məlumatlardan yaradıldığı üçün düzəliş rəqəmin göstərildiyi hər yerdə görünür."
   ]
  },
  "content": {
