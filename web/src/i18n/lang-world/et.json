@@ -464,7 +464,12 @@
   "app_dl_pc": "Selle arvuti jaoks",
   "app_dl_phone": "Mobiiliversioon",
   "app_dl_pc_steps": "Selle arvuti installimiseks: avage brauseri menüü ja valige „Installi rakendus” — või klõpsake aadressiriba paremas otsas olevat installimise ikooni.",
-  "app_dl_qr": "Suunake telefoni kaamera koodile, et rakendus hankida"
+  "app_dl_qr": "Suunake telefoni kaamera koodile, et rakendus hankida",
+  "methodology": "Metoodika ja andmeallikad",
+  "spec_title": "Turu ja lepingu spetsifikatsioon",
+  "spec_venue": "Börs ja kauplemiskoht",
+  "spec_size": "Lepingu suurus",
+  "spec_hours": "Kauplemisajad"
  },
  "assets": {
   "gold": "Kuld",
@@ -552,7 +557,8 @@
   "orange": "Apelsinid",
   "fish-meal": "Kalajahu",
   "plywood": "Vineer",
-  "sawnwood": "Saematerjal (Malaisia)"
+  "sawnwood": "Saematerjal (Malaisia)",
+  "steel-hrc": "Kuumvaltsitud teras (HRC)"
  },
  "kw": {
   "price": "hind",
@@ -618,6 +624,15 @@
    "Otspunktid: /v1/overview kõigi hindade ja tulemuslikkuse jaoks, /v1/chart/SYMBOL?days=365 ajaloo jaoks, /v1/rates valuutakursside jaoks.",
    "Tasuta võtmed lubavad 150 päringut kuus. Vastused salvestatakse lühidalt vahemällu, palun ärge kutsuge kiiremini.",
    "Palun viidake saidile, kui näitate meie hindu."
+  ],
+  "methodology": [
+   "{site} avaldab metallide, energia, põllumajandussaaduste, krüptovaluutade, aktsiaindeksite, aktsiate ja valuutade hinnad 215 riigis ja 97 keeles. See leht selgitab, kust numbrid pärinevad, kuidas kohalikke hindu arvutatakse ning kuidas käsitleme viivitusi, hinnanguid ja vigu — samad reeglid, millele sait ise on üles ehitatud.",
+   "Globaalsed võrdlushinnad pärinevad avalikest turuandmete voogudest (börsi futuurid ja hetkeviited). Tööstusmetallide hindu kontrollitakse enne näitamist rohkem kui ühe avaliku allika vastu ning krüptovaluutade hinnad pärinevad avalikest börsiandmetest. Kui voog teatab vara jaoks usutavast vahemikust väljaspool oleva väärtuse, lükatakse väärtus automaatselt tagasi ja viimane kontrollitud hind jääb paigale.",
+   "Hinnajalugu säilitatakse püsivalt meie enda andmebaasis. Ajaloolised seeriad on koostatud USA Föderaalreservi FRED andmebaasist ja Maailmapanga igakuistest kaubahindade andmetest (Pink Sheet) ning neid pikendatakse päev-päevalt samadest reaalajas voogudest, mida kuvame — me ei joonista ajalugu kunagi uuesti kolmanda osapoole graafiku põhjal.",
+   "Kohalik hind on globaalne võrdlushind, mis on konverteeritud praeguse vahetuskursiga ja väljendatud sellel turul kasutatavas ühikus (gramm, unts, tola, kilo, barrel, liiter ja muud). Kuld konverteeritakse täpse troiuntsiga 31.1034768 grammi ning karaadihinnad on puhta metalli hind, mis on skaleeritud puhtuse järgi (24, 21, 18 ja 14 karaati). Vahetuskursid kogutakse koos hindade endiga, nii et kohalik näitaja ja selle globaalne näitaja kuuluvad alati samasse hetke.",
+   "198 riigi puhul uurime, mida kohalikud edasimüüjad ja ametlikud allikad tegelikult küsivad — sealhulgas maksud, valmistamistasud ja tavalised lisatasud — ning näitame neid numbreid koos nende allikaga. Ülejäänud riikide puhul ning kangide ja müntide hindade puhul, kus uuritud näitajat ei ole, näitame uuritud riikide mediaanil põhinevat hinnangut ja märgime selle hinnanguna. Hinnangut ei esitata kunagi uuritud kohaliku hinnana.",
+   "Hindu värskendatakse iga paari minuti järel, kui turud on avatud, ja lehed koostatakse fikseeritud ajakava järgi uuesti; teie brauseris kontrollivad avatud lehed uusimat hinda iga 60 sekundi järel. Turud suletakse nädalavahetustel ja pühadel ning mõned seeriad on oma olemuselt igakuised — sellistel juhtudel näidatakse viimast saadaolevat väärtust koos selle kuupäevaga. Kui me ei saa hinna allikat leida, näitame seda kättesaamatuna: me ei leiuta kunagi hinda, ei täida seda ega kanna vana hinda edasi, esitades seda praegusena.",
+   "Me ei avalda ennustusi faktidena. Saidi ainus prognoosileht loetleb nimetatud pankade ja institutsioonide avaldatud hinnasihid, igaüks koos allika ja kontrollimise kuupäevaga. Kui märkate viga, kirjutage aadressile support@radarprice.org — kinnitatud vead parandatakse andmetes ja kuna iga näitaja saidil genereeritakse nendest andmetest, ilmub parandus kõikjal, kus näitajat kuvatakse."
   ]
  },
  "content": {

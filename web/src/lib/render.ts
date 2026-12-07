@@ -8,7 +8,7 @@ import { COINS } from "../data/coins";
 import { assetLabel, contentOf, kwOf, t } from "../i18n/ui";
 import { countryName, currencyName, fmt, pct } from "./format";
 import { adSlotHtml } from "./ads";
-import { assetHref, url } from "./paths";
+import { assetHref, brandName, url } from "./paths";
 import type { Data } from "./api";
 
 export interface Ctx { lang: Lang; country: Country; asset: Asset; unit: string; data: Data; retail: Retail | null; heroHref?: string }
@@ -82,9 +82,20 @@ export function renderHero(c: Ctx) {
   const nameHtml = `${assetName(lang, asset)}${per} · ${countryName(lang, country.code)}`;
   const priceInner = `${fmt(lang, price)}<small>${curLabel(c)}</small>`;
   const priceBlock = c.heroHref ? `<a class="p n plink" data-price href="${c.heroHref}">${priceInner}</a>` : `<div class="p n" data-price>${priceInner}</div>`;
-  return `<div class="hh"><h1 class="k">${c.heroHref ? `<a class="hname" href="${c.heroHref}">${nameHtml}</a>` : nameHtml}</h1>${seg}</div>
+  // Visible byline + full publication date in the hero (Phase 4, §4.5 /
+  // gap 2.3): publisher name and the data's own date, not a relative age.
+  // Moved here from the Phase-8-staged ai_discovery patch, whose render.ts
+  // hunk is spent — Phase 8 must not re-apply it.
+  const updDate = c.data.updated ? new Intl.DateTimeFormat(bcpOf(lang), { day: "numeric", month: "long", year: "numeric" }).format(new Date(c.data.updated)) : "";
+  const byline = updDate ? `<div class="k small byline">${brandName(lang)} · ${t(lang, "updated", { t: updDate })}</div>` : "";
+  // Exactly one <h1> per page (Phase 4, §4.2): on the home view AssetPage
+  // already emits the page's sr-only <h1> (its title), so the hero name —
+  // a doorway link to the gold page there — renders as a plain div. On
+  // asset views the hero name IS the page's <h1>.
+  const nameTag = c.heroHref ? "div" : "h1";
+  return `<div class="hh"><${nameTag} class="k">${c.heroHref ? `<a class="hname" href="${c.heroHref}">${nameHtml}</a>` : nameHtml}</${nameTag}>${seg}</div>
 <div class="prices"><div class="pwrap"><span class="plabel">${curLabel(c) || asset.code}</span>${priceBlock}</div>${second}</div>
-<div class="chips">${chips}</div>`;
+<div class="chips">${chips}</div>${byline}`;
 }
 
 /** spot price by weight for the precious metals (the only assets quoted per

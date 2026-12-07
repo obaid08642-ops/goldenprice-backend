@@ -7,7 +7,7 @@ import { legalOf, t } from "../../i18n/ui";
 import { DELETION } from "../../data/deletion";
 import { SITE_NAME } from "../../lib/paths";
 export function getStaticPaths() {
-  const PAGES = ["about", "terms", "privacy", "disclaimer", "cookies", "contact"];
+  const PAGES = ["about", "terms", "privacy", "disclaimer", "cookies", "contact", "methodology"];
   return LANG_CODES.flatMap((lang) => PAGES.map((legal) => ({ params: { lang, legal }, props: { lang, legal } })));
 }
 const { lang, legal } = Astro.props;
