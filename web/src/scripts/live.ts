@@ -7,6 +7,7 @@ import { fmt, pct } from "../lib/format";
 import { adSlotHtml } from "../lib/ads";
 import { renderBarLadder, renderBars, renderCurrencies, renderHero, renderHomeCatRest, renderMarkets, renderMarketsAll, renderRates, renderShopTable, renderSide, renderStats, renderTicker, renderUsed, renderWatchlist, renderWeights, local, type Ctx, renderBrief } from "../lib/render";
 import { assetHref } from "../lib/paths";
+import { track, trackOnce } from "./analytics";
 // The chart renderer (./chart — Lightweight Charts, ~190 KB of this page's
 // bundle) loads on first use instead of with the page: the hero price is
 // the LCP element and must not wait on chart code to download or parse
@@ -138,6 +139,7 @@ if (page) {
       wlWrite(list);
       syncStar();
       renderWlStrip();
+      track(i >= 0 ? "watchlist_remove" : "watchlist_add", { asset: asset.sym });
     });
   }
   renderWlStrip();
@@ -158,11 +160,12 @@ if (page) {
       const card = shareBtn.dataset.card || location.href;
       const title = shareBtn.dataset.title || document.title;
       if (navigator.share) {
-        try { await navigator.share({ title, text: title, url: card }); } catch { /* user dismissed */ }
+        try { await navigator.share({ title, text: title, url: card }); track("share", { method: "web_share", asset: asset.sym }); } catch { /* user dismissed */ }
         return;
       }
       try {
         await navigator.clipboard.writeText(card);
+        track("share", { method: "clipboard", asset: asset.sym });
         const span = shareBtn.querySelector("span");
         if (span) { const old = span.textContent; span.textContent = "✓"; setTimeout(() => { span.textContent = old; }, 1600); }
       } catch { /* clipboard unavailable */ }
@@ -544,6 +547,7 @@ if (page) {
       const r = await fetch(`${boot.api}/api/alerts`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: fd.email, sym: asset.sym, dir: fd.dir, target: Number(fd.target) / factor, label: `${fd.target} ${hasFxLocal() ? country.cur : ""}`.trim(), lang: boot.lang, website: fd.website }) });
       const j = await r.json();
       if (!r.ok || !j.ok) throw new Error(j.error || "failed");
+      track("alert_create", { method: "email", asset: asset.sym });
       msg.className = "msg ok"; msg.textContent = (document.querySelector("[data-alert-ok]") as HTMLElement)?.dataset.alertOk || "OK"; f.reset();
     } catch { msg.className = "msg err"; msg.textContent = (document.querySelector("[data-alert-err]") as HTMLElement)?.dataset.alertErr || "Error"; }
   });
@@ -623,6 +627,7 @@ if (page) {
         const r = await fetch(`${boot.api}/api/push/alerts`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ endpoint: s.endpoint, keys: s.toJSON().keys, sym: asset.sym, dir: fd.dir, target: Number(fd.target) / factor, label: `${fd.target} ${hasFxLocal() ? country.cur : ""}`.trim(), currency: country.cur, lang: boot.lang }) });
         const j = await r.json();
         if (!r.ok || !j.ok) throw new Error(j.error || "failed");
+        track("alert_create", { method: "push", asset: asset.sym });
         pmsg.className = "msg ok"; pmsg.textContent = ptxt("pushSaved", "OK");
         bell.classList.add("on");
         renderMine();
@@ -650,8 +655,8 @@ if (page) {
   page.addEventListener("click", async (e) => {
     const b = (e.target as HTMLElement).closest("button");
     if (!b) return;
-    if (b.dataset.unit) { unit = b.dataset.unit; paint(); drawChart(); }
-    if (b.dataset.days) { days = +b.dataset.days; $("ranges")!.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); drawChart(); }
+    if (b.dataset.unit) { unit = b.dataset.unit; paint(); drawChart(); track("unit_switch", { unit: b.dataset.unit, asset: asset.sym }); }
+    if (b.dataset.days) { days = +b.dataset.days; $("ranges")!.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); drawChart(); track("chart_range", { range_days: +b.dataset.days, asset: asset.sym }); }
     if (b.classList.contains("catmore")) {
       const sec = b.closest(".catsec");
       const open = sec?.classList.toggle("open");
@@ -667,19 +672,25 @@ if (page) {
       b.querySelector(".cm-a")?.toggleAttribute("hidden", !!open);
       b.querySelector(".cm-b")?.toggleAttribute("hidden", !open);
     }
-    if (b.dataset.ctype) { chartMode = b.dataset.ctype; try { localStorage.setItem("chart-mode", chartMode); } catch {} $("ctypes")?.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); const box = $("chart"); if (box) { applySeries(); paintChart(box, true); } }
+    if (b.dataset.ctype) { chartMode = b.dataset.ctype; try { localStorage.setItem("chart-mode", chartMode); } catch {} $("ctypes")?.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); const box = $("chart"); if (box) { applySeries(); paintChart(box, true); } track("chart_type", { chart_type: b.dataset.ctype, asset: asset.sym }); }
   });
-  page.addEventListener("change", (e) => { if (((e.target as HTMLElement).id || "").startsWith("cmp-")) compare(); });
+  page.addEventListener("change", (e) => { if (((e.target as HTMLElement).id || "").startsWith("cmp-")) { compare(); track("compare_use", { asset: asset.sym }); } });
   page.addEventListener("input", (e) => {
     const id = (e.target as HTMLElement).id;
-    if (id.startsWith("cv-")) convert();
-    if (id.startsWith("gc-") || id.startsWith("zk-") || id.startsWith("roi-") || id.startsWith("un-") || id.startsWith("sc-") || id.startsWith("tx-")) calc();
+    if (id.startsWith("cv-")) { convert(); trackOnce("converter", "converter_use", { asset: asset.sym }); }
+    if (id.startsWith("gc-") || id.startsWith("zk-") || id.startsWith("roi-") || id.startsWith("un-") || id.startsWith("sc-") || id.startsWith("tx-")) {
+      calc();
+      const prefix = id.slice(0, id.indexOf("-"));
+      const tool = ({ gc: "gold_calculator", zk: "zakat_calculator", roi: "roi_calculator", un: "unit_converter", sc: "silver_calculator", tx: "tax_calculator" } as Record<string, string>)[prefix] || prefix;
+      trackOnce(`calc:${prefix}`, "calculator_use", { calculator: tool, asset: asset.sym });
+    }
     if (id.startsWith("cmp-")) compare();
   });
   $("search")?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const q = ($("q") as HTMLInputElement).value.trim().toLowerCase();
     if (!q) return;
+    track("search", { search_term: q });
     const st = await loadStatic();
     const a = st.assets.find((x: any) => q.includes(x.name.toLowerCase()) || q.includes(x.en.toLowerCase()) || x.name.toLowerCase().includes(q));
     const c = st.countries.find((x: any) => q.includes(x.name.toLowerCase()) || q.includes(x.cur.toLowerCase()));
