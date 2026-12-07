@@ -85,6 +85,11 @@ curl -H "x-api-key: YOUR_KEY" ${pubApi}/v1/rates`}</pre>
         <tr><td><code>/v1/usage</code></td><td>{t(lang, "dv_ep_usage")}</td></tr></tbody></table></div>
       <div class="k small">{t(lang, "dv_headers_note")}</div></section>
 
+    <section class="card"><h2>{t(lang, "dv_mcp_title")}</h2>
+      <p>{t(lang, "dv_mcp_intro")}</p>
+      <pre>{`curl -H "x-api-key: YOUR_KEY" -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' ${pubApi}/mcp`}</pre>
+      <p>{t(lang, "dv_mcp_tools")}</p></section>
+
     <section class="card"><h2>{t(lang, "dv_supported")}</h2>
       {KINDS.map((k) => <><h3>{catNames[k]}</h3><p class="syms">{ASSETS.filter((a) => a.kind === k).map((a) => `${a.name} (${a.sym})`).join(" · ")}</p></>)}</section>
 

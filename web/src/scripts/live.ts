@@ -254,7 +254,17 @@ if (page) {
     if (!box) return;
     const b = num("roi-b"), q = num("roi-q"), n = num("roi-n");
     if ($("roi-p")) { $("roi-p")!.textContent = fmt(boot.lang, (n - b) * q); $("roi-r")!.textContent = b ? `${fmt(boot.lang, ((n - b) / b) * 100)}%` : "—"; }
-    if ($("un-out")) { $("un-out")!.textContent = fmt(boot.lang, (num("un-v") * parseFloat(($("un-f") as HTMLSelectElement).value)) / parseFloat(($("un-t") as HTMLSelectElement).value)); }
+    if ($("un-out")) {
+      // Units converter (P2-a): weight and volume groups convert inside
+      // their own dimension only — option factors are grams within Weight
+      // and litres within Volume (barrel = 158.987294928 L, US gallon =
+      // 3.785411784 L, the mcp-tools GLOBAL_UNITS constants). A cross-
+      // dimension pair has no honest conversion, so it shows "—" like the
+      // ROI row does for a zero base.
+      const fEl = $("un-f") as HTMLSelectElement, tEl = $("un-t") as HTMLSelectElement;
+      const fd = fEl.selectedOptions[0]?.dataset.dim ?? "w", td = tEl.selectedOptions[0]?.dataset.dim ?? "w";
+      $("un-out")!.textContent = fd === td ? fmt(boot.lang, (num("un-v") * parseFloat(fEl.value)) / parseFloat(tEl.value)) : "—";
+    }
     // Fall back to the build-time values rendered on #calc when the live API has
     // not answered yet, so the gold/zakat calculators work from first paint.
     const rate = data?.rates[country.cur] ?? (parseFloat(box.dataset.rate || "") || 1);
