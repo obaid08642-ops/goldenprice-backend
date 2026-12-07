@@ -1,7 +1,7 @@
 ---
 import "../styles/global.css";
 import "../i18n/load";
-import { ALL_LANGS, HOST_BASE, IS_WORLD, absLangUrl, dirOf, bcpOf, type Lang } from "../data/languages";
+import { ALL_LANGS, HOST_BASE, IS_WORLD, absLangUrl, CURRENT_HOST, hostOf, dirOf, bcpOf, type Lang } from "../data/languages";
 import { COUNTRIES, langsFor, type Country } from "../data/countries";
 import { ASSETS, CORE, KINDS } from "../data/assets";
 import { iconTag } from "../lib/icons";
@@ -64,7 +64,11 @@ const navHref = (a: (typeof ASSETS)[number]) => assetHref(lang, country, a, allS
 // short forms — switcher only; page content keeps the full ICU names.
 const flagOf = (cc: string) => String.fromCodePoint(...[...cc.toUpperCase()].map((c) => 127397 + c.charCodeAt(0)));
 const curNameOf = (cur: string) => switcherCurrencyName(lang, cur);
-const countryOpts = COUNTRIES.map((c) => ({ code: c.code, cur: c.cur, curName: curNameOf(c.cur), name: switcherCountryName(lang, c.code), href: url(langsFor(c).includes(lang) ? lang : langsFor(c)[0], c.code, pageExists(langsFor(c).includes(lang) ? lang : langsFor(c)[0], c, slug, allSlugs) ? slug : "") })).sort((a, b) => a.name.localeCompare(b.name, lang));
+// The fallback language is the country's first own language, which can live
+// on the OTHER host (Georgian ka is world-hosted): apply the same host rule
+// as switcherHref — a plain path for this host, an absolute URL for the
+// other one — never a same-host path to a page this build does not have.
+const countryOpts = COUNTRIES.map((c) => { const l = langsFor(c).includes(lang) ? lang : langsFor(c)[0]; const p = url(l, c.code, pageExists(l, c, slug, allSlugs) ? slug : ""); return { code: c.code, cur: c.cur, curName: curNameOf(c.cur), name: switcherCountryName(lang, c.code), href: hostOf(l) === CURRENT_HOST ? p : absLangUrl(l, p) }; }).sort((a, b) => a.name.localeCompare(b.name, lang));
 const curCountry = countryOpts.find((o) => o.code === country.code);
 const langOpts = ALL_LANGS.map((l) => ({ code: l.code, native: l.native, href: switcherHref(l.code, country, slug, allSlugs, tail, tailSlug) }));
 const curLang = langOpts.find((l) => l.code === lang) ?? ALL_LANGS.find((l) => l.code === lang);
