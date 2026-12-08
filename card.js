@@ -21,6 +21,22 @@
 //   above the card image — while image fetchers and og scrapers (Accept
 //   image/* or */*) get the PNG exactly as before. Both variants send
 //   Vary: Accept.
+//
+// v3 — share context + honest rate limiting (owner report 2026-12-08):
+// * ?unit=<key> (validated against the asset's catalog units) and, for
+//   gold, ?karat=<k> render the card in the unit the SHARER had selected
+//   on the page — v2 always rendered the default unit. A karat quote is a
+//   per-gram price scaled by karat/24 (the brief card's gram-row math),
+//   so a valid karat pins the display unit to gram.
+// * The bare /api/card/:cc/:slug route (no .png) is the share endpoint:
+//   it always answers the OG landing document (the Pages Function only
+//   forwards preview crawlers here; human taps are 302'd to the asset
+//   page at the edge). The landing's title is the asset page's own title
+//   template, so the preview names the selected unit.
+// * The rate limiter runs AFTER the render cache and keys on the real
+//   client IP (the Function forwards CF-Connecting-IP as
+//   X-Forwarded-For): cached responses never consume budget, and a
+//   limited HTML client still receives the landing instead of bare JSON.
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -132,6 +148,12 @@ function lineElements(values, color) {
 }
 function chartBlock(chart, firstDate, lastDate, lang, rtl) {
   const mGap = rtl ? "marginRight" : "marginLeft";
+  // The candles are drawn in SVG coordinates — always LTR: first candle at
+  // the left, last-close dot at the right. But a space-between flex row
+  // under direction:rtl mirrors its children (verified with a satori ink
+  // probe, 2026-12-08: unswapped, firstDate rendered at the RIGHT in RTL,
+  // under the last candle). So in RTL the labels are fed in reverse —
+  // firstDate ends up under the FIRST candle in both directions.
   return div({ display: "flex", flexDirection: "column", marginTop: 22 }, [
     div({ display: "flex" }, [
       chart.svg,
@@ -142,8 +164,8 @@ function chartBlock(chart, firstDate, lastDate, lang, rtl) {
       ]),
     ]),
     firstDate || lastDate ? div({ display: "flex", justifyContent: "space-between", marginTop: 6, width: CHART_W, alignSelf: "flex-start" }, [
-      txt({ fontSize: 19, color: MUT }, firstDate || ""),
-      txt({ fontSize: 19, color: MUT }, lastDate || ""),
+      txt({ fontSize: 19, color: MUT }, (rtl ? lastDate : firstDate) || ""),
+      txt({ fontSize: 19, color: MUT }, (rtl ? firstDate : lastDate) || ""),
     ]) : null,
   ].filter(Boolean));
 }
@@ -323,7 +345,22 @@ const BROWSE_LABEL = { en: "or browse all live prices on Radar Price", ar: "أو
 const visitLabel = (lang) => t(lang, "card_visit") ?? VISIT_LABEL[lang.code] ?? VISIT_LABEL.en;
 const browseLabel = (lang) => t(lang, "card_browse") ?? BROWSE_LABEL[lang.code] ?? BROWSE_LABEL.en;
 
-function landingHtml({ lang, title, contextLine, imgUrl, targetUrl, browseUrl, imgW = 1200, imgH = 630 }) {
+// The document title for card landings and the share endpoint: the same
+// template the asset page itself uses (AssetPage.astro — title /
+// title_idx / tail_title), so a shared link's preview names the asset,
+// the country and the unit the sharer had selected (the karat appended
+// for karat shares). Falls back to the v2 "Asset — Country" shape when a
+// dictionary lacks the template.
+function pageTitle(lang, asset, cc, unitKey, karat, curLabel) {
+  const a = assetNameL(lang, asset);
+  const country = countryNameL(lang, cc);
+  const tpl = asset.tail ? t(lang, "tail_title") : asset.kind === "index" ? t(lang, "title_idx") : t(lang, "title");
+  if (!tpl) return `${a} — ${country}`;
+  const u = karat != null ? `${unitLabel(lang, "gram")} · ${karat}K` : unitLabel(lang, unitKey);
+  return tpl.split("{a}").join(a).split("{country}").join(country).split("{u}").join(u).split("{cur}").join(curLabel || "");
+}
+
+function landingHtml({ lang, title, contextLine, imgUrl, targetUrl, browseUrl, ogUrl, imgW = 1200, imgH = 630 }) {
   return `<!doctype html>
 <html lang="${esc(lang.bcp)}" dir="${lang.dir}">
 <head>
@@ -331,7 +368,7 @@ function landingHtml({ lang, title, contextLine, imgUrl, targetUrl, browseUrl, i
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} — Radar Price</title>
 <meta property="og:title" content="${esc(title)} — Radar Price">
-<meta property="og:image" content="${esc(imgUrl)}">
+${ogUrl ? `<meta property="og:url" content="${esc(ogUrl)}">\n` : ""}<meta property="og:image" content="${esc(imgUrl)}">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${esc(imgUrl)}">
@@ -363,8 +400,11 @@ function landingHtml({ lang, title, contextLine, imgUrl, targetUrl, browseUrl, i
 </html>`;
 }
 
-export async function renderCardPng({ assetName, countryName, unitKey, value, curLabel, changePct, spark, sparkDates = null, candles = null, dateText, lang = EN_LANG }) {
+export async function renderCardPng({ assetName, countryName, unitKey, value, curLabel, changePct, spark, sparkDates = null, candles = null, dateText, lang = EN_LANG, karat = null }) {
   const rtl = lang.dir === "rtl";
+  // A karat card quotes per gram at the karat's purity: the "per …" line
+  // names the gram and the karat (e.g. "per gram · 21K").
+  const perText = karat != null ? `${perLine(lang, "gram")} · ${karat}K` : perLine(lang, unitKey);
   const { fonts, family } = fontStack(lang);
   const mStart = rtl ? "marginRight" : "marginLeft"; // inline-start margin key
   const up = changePct != null && changePct >= 0;
@@ -391,7 +431,7 @@ export async function renderCardPng({ assetName, countryName, unitKey, value, cu
       ]),
       div({ height: 6, backgroundColor: LIME, borderRadius: 3, marginTop: 22, opacity: 0.9 }, ""),
       txt({ fontSize: 46, fontWeight: 700, color: "#ffffff", marginTop: 30 }, assetName),
-      txt({ fontSize: 26, color: MUT, marginTop: 4 }, unitKey === "point" && lang.code === "en" ? "index points" : `${perLine(lang, unitKey)}${curLabel ? ` · ${curLabel}` : ""}`),
+      txt({ fontSize: 26, color: MUT, marginTop: 4 }, unitKey === "point" && lang.code === "en" ? "index points" : `${perText}${curLabel ? ` · ${curLabel}` : ""}`),
       div({ display: "flex", alignItems: "center", marginTop: 12 }, [
         txt({ fontSize: 92, fontWeight: 700, color: "#ffffff" }, fmtNumL(lang, value)),
         curLabel ? txt({ fontSize: 40, fontWeight: 700, color: GOLD, [mStart]: 18 }, curLabel) : null,
@@ -413,31 +453,60 @@ export async function renderCardPng({ assetName, countryName, unitKey, value, cu
 }
 
 export function mountCard({ app, limited, clientIp, getOverview, getRates, dailyHistory, getCacheHistory }) {
-  const renders = new Map(); // "CC/slug/lang[#html]" -> { t, buf } — 5-minute render cache
+  const renders = new Map(); // "CC/slug/lang/unit[#html]" -> { t, buf, html? } — 5-minute render cache
   app.get("/api/card/:cc/:file", async (req, res) => {
-    if (limited(clientIp(req), "card", 600, 3600 * 1000)) return res.status(429).json({ error: "too many requests" });
     const cc = String(req.params.cc || "").toUpperCase();
     const file = String(req.params.file || "");
-    const slug = file.endsWith(".png") ? file.slice(0, -4) : "";
+    // Two shapes share this route: "<slug>.png" (the card image and its
+    // human landing) and the bare "<slug>" — the share endpoint the site's
+    // Share button points at since 2026-12-08. The share endpoint always
+    // answers the OG landing document: the Pages Function forwards only
+    // preview crawlers here, and 302s human taps to the asset page at the
+    // edge, so no human ever reads this document directly.
+    const share = !file.endsWith(".png");
+    const slug = share ? file : file.slice(0, -4);
     const asset = BY_SLUG[slug];
     const cur = CC_CUR[cc];
     if (!asset || !cur) return res.status(404).json({ error: "not found" });
     const lang = resolveLang(req.query.lang);
-    const html = prefersHtml(req);
-    const key = `${cc}/${slug}/${lang.code}${html ? "#html" : ""}`;
+    const html = share || prefersHtml(req);
+    // Share context: ?unit= is honoured only when it names one of the
+    // asset's catalog units (anything else falls back to the default —
+    // the unit the site's hero headlines: ounce for precious metals, the
+    // catalog default for everything else; web AssetPage +
+    // render.defaultUnit). ?karat= is honoured only for assets that carry
+    // karats (gold): a karat quote is per-gram × karat/24, so a valid
+    // karat pins the display unit to gram.
+    const unitParam = asset.units.find((u) => u.key === String(req.query.unit || "").toLowerCase())?.key ?? null;
+    const karatRaw = Number(req.query.karat);
+    const karat = asset.karats && asset.karats.includes(karatRaw) ? karatRaw : null;
+    const unitKey = karat != null ? "gram" : unitParam ?? (asset.kind === "precious" ? "ounce" : asset.units[0].key);
+    // The cache key carries the REQUESTED context, not just the effective
+    // unit: an explicit ?unit=ounce landing declares that unit in its
+    // og:image URL, the default landing declares none — same card image,
+    // different documents, so they must not share an entry.
+    const key = `${cc}/${slug}/${lang.code}/${unitParam ?? "def"}${karat != null ? `k${karat}` : ""}${html ? "#html" : ""}`;
     const hit = renders.get(key);
     if (hit && Date.now() - hit.t < 300 * 1000) {
       res.set(hit.html ? { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300", "Vary": "Accept" } : { "Content-Type": "image/png", "Cache-Control": "public, max-age=300", "Vary": "Accept" });
       return res.send(hit.buf);
     }
+    // Rate limiting AFTER the render cache (owner report 2026-12-08: the
+    // limiter ran first, so cached cards still burned budget — and every
+    // proxied request shared the Cloudflare egress IPs' single bucket, so
+    // recipients opened shares into a bare 429 JSON). Cached responses
+    // never consume budget; the key is now the real client IP (the card
+    // Function forwards CF-Connecting-IP as X-Forwarded-For and
+    // clientIp() prefers it), so the budget is 2,000/hr per person, sized
+    // for social-preview traffic. A limited HTML client falls through and
+    // still gets the landing document below — it costs no PNG render;
+    // only image/JSON clients see the 429.
+    if (limited(clientIp(req), "card", 2000, 3600 * 1000) && !html) return res.status(429).json({ error: "too many requests" });
     try {
       const overview = await getOverview();
       const item = overview?.items?.[asset.sym];
       if (!item || item.price == null) return res.status(404).json({ error: "no price" });
       const rates = getRates()?.rates || {};
-      // The unit the site's hero headlines: ounce for precious metals, the
-      // catalog default for everything else (web AssetPage + render.defaultUnit).
-      const unitKey = asset.kind === "precious" ? "ounce" : asset.units[0].key;
       const factor = asset.units.find((u) => u.key === unitKey)?.f ?? 1;
       let value, curLabel;
       if (asset.kind === "index") { value = item.price; curLabel = ""; }
@@ -448,22 +517,38 @@ export function mountCard({ app, limited, clientIp, getOverview, getRates, daily
         curLabel = cur;
       } else {
         if (!rates[cur]) return res.status(404).json({ error: "no fx rate" });
-        value = item.price * factor * rates[cur];
+        // Karat (gold only, validated above) scales the per-gram value by
+        // karat/24 — the brief card's gram-row math. Gold has no
+        // nativeCur, so this branch is the only one a karat can reach.
+        value = item.price * factor * rates[cur] * (karat != null ? karat / 24 : 1);
         curLabel = cur;
       }
       const assetName = assetNameL(lang, asset);
       if (html) {
-        // Human landing: no PNG render needed — the page's <img> re-requests
-        // this same URL with an image Accept and gets the PNG variant.
-        const imgUrl = `https://radarprice.org/api/card/${cc.toLowerCase()}/${slug}.png${lang.code === "en" ? "" : `?lang=${lang.code}`}`;
+        // Human landing / share document: no PNG render needed — the
+        // page's <img> re-requests the PNG URL with an image Accept and
+        // gets the PNG variant. The image URL carries the same share
+        // context (unit/karat) as this document, so the preview image a
+        // crawler extracts matches the context the document declares.
+        // With no context requested it stays byte-identical to v2.
+        const iq = new URLSearchParams();
+        if (lang.code !== "en") iq.set("lang", lang.code);
+        if (unitParam) iq.set("unit", unitParam);
+        if (karat != null) iq.set("karat", String(karat));
+        const iqs = iq.toString();
+        const imgUrl = `https://radarprice.org/api/card/${cc.toLowerCase()}/${slug}.png${iqs ? `?${iqs}` : ""}`;
         const chg = item.changePct != null ? ` · ${item.changePct >= 0 ? "▲" : "▼"} ${Math.abs(item.changePct).toFixed(2)}%` : "";
+        // Tail assets live at /<lang>/p/<slug>/ — the per-country path
+        // does not exist for them (the v2 landing's button 404'd there).
+        const pageUrl = asset.tail ? `${hostBase(lang)}/${lang.code}/p/${slug}/` : `${hostBase(lang)}/${lang.code}/${cc.toLowerCase()}/${slug}/`;
         const page = landingHtml({
           lang,
-          title: `${assetName} — ${countryNameL(lang, cc)}`,
+          title: pageTitle(lang, asset, cc, unitKey, karat, curLabel),
           contextLine: `${fmtNumL(lang, value)}${curLabel ? ` ${curLabel}` : ""}${chg}`,
           imgUrl,
-          targetUrl: `${hostBase(lang)}/${lang.code}/${cc.toLowerCase()}/${slug}/`,
+          targetUrl: pageUrl,
           browseUrl: `${hostBase(lang)}/${lang.code}/${cc.toLowerCase()}/`,
+          ogUrl: pageUrl,
         });
         renders.set(key, { t: Date.now(), buf: page, html: true });
         res.set({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300", "Vary": "Accept" });
@@ -502,7 +587,7 @@ export function mountCard({ app, limited, clientIp, getOverview, getRates, daily
       }
       const countryName = countryNameL(lang, cc);
       const dateText = dateTextL(lang, { day: "numeric", month: "short", year: "numeric" }, new Date(item.t || Date.now()));
-      const buf = await renderCardPng({ assetName, countryName, unitKey, value, curLabel, changePct, spark: spark.length >= 2 ? spark : null, sparkDates, candles, dateText, lang });
+      const buf = await renderCardPng({ assetName, countryName, unitKey, value, curLabel, changePct, spark: spark.length >= 2 ? spark : null, sparkDates, candles, dateText, lang, karat });
       renders.set(key, { t: Date.now(), buf });
       res.set({ "Content-Type": "image/png", "Cache-Control": "public, max-age=300", "Vary": "Accept" });
       res.send(buf);
@@ -602,7 +687,6 @@ export async function renderBriefCardPng({ gold, silver, eg, sa, movers, dateTex
 export function mountBriefCard({ app, limited, clientIp, getOverview, getRates }) {
   const renders = new Map(); // lang[#html] -> { t, buf, html? } — 5-minute render cache
   app.get("/api/card/brief/today.png", async (req, res) => {
-    if (limited(clientIp(req), "card", 600, 3600 * 1000)) return res.status(429).json({ error: "too many requests" });
     const lang = resolveLang(req.query.lang);
     const html = prefersHtml(req);
     const key = `${lang.code}${html ? "#html" : ""}`;
@@ -611,6 +695,10 @@ export function mountBriefCard({ app, limited, clientIp, getOverview, getRates }
       res.set(hit.html ? { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300", "Vary": "Accept" } : { "Content-Type": "image/png", "Cache-Control": "public, max-age=300", "Vary": "Accept" });
       return res.send(hit.buf);
     }
+    // Same limiter discipline as the asset card (see mountCard): after
+    // the render cache, real-client-IP key, 2,000/hr, and a limited HTML
+    // client still receives the landing instead of bare JSON.
+    if (limited(clientIp(req), "card", 2000, 3600 * 1000) && !html) return res.status(429).json({ error: "too many requests" });
     try {
       const overview = await getOverview();
       const items = overview?.items || {};
