@@ -265,6 +265,22 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
 <Base lang={lang} country={country} slug={slug} path={pagePath} tail={tail} tailSlug={tail ? asset!.slug : ""} title={title} description={description} alternates={primary ? alternates : []} noindex={!primary} jsonld={jsonld} ogImage={cardUrl}>
   <main class="m" id="page" data-boot={boot}>
     <div class="geo" id="geo" role="status"><span id="geo-text"></span><button class="y" id="geo-yes" type="button"></button><button id="geo-no" type="button"></button></div>
+    <script is:inline>
+      // Start the geo-suggestion country lookup during parse. live.ts is a
+      // deferred module: when it started this fetch itself — and then waited
+      // on /boot/<lang>.json as well — the banner painted seconds after first
+      // paint, and the banner is the largest painted element on
+      // long-sentence languages, so it became the LCP (3.0 s on /ka/ge/gold/
+      // while sibling pages passed). Same single request as before, guarded
+      // by the same localStorage checks live.ts makes (returning visitors
+      // with a stored preference fire nothing); live.ts consumes the promise.
+      try {
+        if (!localStorage.getItem("geo-dismissed") && !localStorage.getItem("pref")) {
+          window.__rpGeoTrace = fetch("/cdn-cgi/trace").then(function (r) { return r.text(); });
+          window.__rpGeoTrace.catch(function () {});
+        }
+      } catch (e) { /* storage/fetch unavailable: live.ts falls back to its own fetch */ }
+    </script>
     <div class="tk" id="ticker" set:html={renderTicker(c)} />
     <form class="sr" id="search" role="search">
       <span aria-hidden="true">🔍</span>

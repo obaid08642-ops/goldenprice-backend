@@ -1,9 +1,9 @@
 // Browser side: live prices, unit switch, chart, converter, calculators, search, geo suggestion.
 // The page is already complete HTML without this script (first paint = build-time data).
 import { ASSETS, perUnit, TROY_OZ_G } from "../data/assets";
-import { COUNTRIES } from "../data/countries";
+import { COUNTRIES, langsFor } from "../data/countries";
 import { registerDict, t, assetLabel } from "../i18n/ui";
-import { fmt, pct } from "../lib/format";
+import { countryName, fmt, pct } from "../lib/format";
 import { adSlotHtml } from "../lib/ads";
 import { renderBarLadder, renderBars, renderCurrencies, renderHero, renderHomeCatRest, renderMarkets, renderMarketsAll, renderRates, renderShopTable, renderSide, renderStats, renderTicker, renderUsed, renderWatchlist, renderWeights, local, type Ctx, renderBrief } from "../lib/render";
 import { assetHref } from "../lib/paths";
@@ -36,6 +36,58 @@ if (page) {
   const $ = (id: string) => document.getElementById(id);
   const ctx = (): Ctx => ({ lang: boot.lang, country, asset, unit, data: data!, retail: boot.retail, heroHref: boot.heroHref });
   const num = (id: string) => parseFloat(($(id) as HTMLInputElement)?.value || "0") || 0;
+
+  // ---- geo suggestion (never a forced redirect, so search engines and users keep the page they asked for) ----
+  // Hoisted to the top of init and fed by the parse-time prefetch in
+  // AssetPage.astro (window.__rpGeoTrace): this banner is the largest painted
+  // element on long-sentence languages (e.g. ka), so every sequential wait
+  // before showing it used to land directly in LCP (3.0 s on /ka/ge/gold/
+  // while sibling pages passed). The target row is computed from the bundled
+  // catalogue with the exact expressions the /boot/<lang>.json generator
+  // uses (countryName + the langsFor rule), so the banner no longer waits on
+  // the statics download either; text and target hrefs are unchanged.
+  (async () => {
+    try {
+      if (localStorage.getItem("geo-dismissed") || localStorage.getItem("pref")) return;
+      // Same 1.5 s budget as the root router's trace fetch: a stalled trace
+      // endpoint must not leave this hanging forever. The prefetched promise
+      // cannot be aborted, so it is raced against the budget instead; the
+      // fallback path keeps the original abort-controlled fetch (local dev,
+      // prefetch blocked).
+      const early = (window as any).__rpGeoTrace as Promise<string> | undefined;
+      const txt = early
+        ? await Promise.race([early, new Promise<never>((_, rej) => setTimeout(() => rej(new Error("geo trace timeout")), 1500))])
+        : await (async () => {
+            const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 1500);
+            try { return await fetch("/cdn-cgi/trace", { signal: ctl.signal }).then((r) => r.text()); } finally { clearTimeout(tm); }
+          })();
+      const loc = /loc=([A-Z]{2})/.exec(txt)?.[1];
+      const found = COUNTRIES.find((x) => x.code === loc);
+      if (!found || found.code === boot.cc) return;
+      const target = { code: found.code, name: countryName(boot.lang, found.code), cur: found.cur, lang: langsFor(found).includes(boot.lang) ? boot.lang : langsFor(found)[0] };
+      $("geo-text")!.textContent = boot.ui.geo_ask.replace("{country}", target.name).replace("{cur}", target.cur);
+      $("geo-yes")!.textContent = boot.ui.geo_yes; $("geo-no")!.textContent = boot.ui.geo_no;
+      $("geo")!.classList.add("show");
+      // Keep the visitor on the same page in the target country ONLY when that
+      // page is actually generated there; otherwise land on the country's home.
+      // (Country pages exist for priced core assets; lite countries only for
+      // the precious metals — gold included, it has its own page now; tail
+      // assets live on /{lang}/p/{slug}/. The home view matches no branch, so
+      // a home visitor simply lands on the target country's home.)
+      const tc = COUNTRIES.find((x) => x.code === target.code);
+      let targetHref = `/${target.lang}/${target.code.toLowerCase()}/`;
+      if (boot.view === "rates") targetHref += "rates/";
+      else if (boot.view === "calc") targetHref += "calculators/";
+      else if (boot.view === "compare") { if (!tc?.lite) targetHref += "compare/"; }
+      else if (boot.view === "asset") {
+        const cur = ASSETS.find((x) => x.slug === boot.slug);
+        if (cur?.tail) targetHref = `/${target.lang}/p/${cur.slug}/`;
+        else if (cur && (cur.slug === "gold" || !tc?.lite || ["silver", "platinum", "palladium"].includes(cur.slug))) targetHref += `${cur.slug}/`;
+      }
+      $("geo-yes")!.onclick = () => { localStorage.setItem("pref", JSON.stringify({ path: targetHref })); location.href = targetHref; };
+      $("geo-no")!.onclick = () => { localStorage.setItem("geo-dismissed", "1"); $("geo")!.classList.remove("show"); };
+    } catch { /* not on Cloudflare (local dev): no suggestion */ }
+  })();
 
   async function loadDicts() {
     for (const l of new Set(["en", boot.lang])) {
@@ -747,41 +799,9 @@ if (page) {
     location.href = (asset && tc ? assetHref(tLang, tc, asset, priced) : null) ?? `/${tLang}/${tCode.toLowerCase()}/`;
   });
 
-  // ---- geo suggestion (never a forced redirect, so search engines and users keep the page they asked for) ----
-  (async () => {
-    try {
-      if (localStorage.getItem("geo-dismissed") || localStorage.getItem("pref")) return;
-      // Same 1.5 s abort discipline as the root router's trace fetch: a stalled
-      // trace endpoint must not leave this hanging forever.
-      const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 1500);
-      const txt = await fetch("/cdn-cgi/trace", { signal: ctl.signal }).then((r) => r.text());
-      clearTimeout(tm);
-      const loc = /loc=([A-Z]{2})/.exec(txt)?.[1];
-      const target = (await loadStatic()).countries.find((x: any) => x.code === loc);
-      if (!target || target.code === boot.cc) return;
-      $("geo-text")!.textContent = boot.ui.geo_ask.replace("{country}", target.name).replace("{cur}", target.cur);
-      $("geo-yes")!.textContent = boot.ui.geo_yes; $("geo-no")!.textContent = boot.ui.geo_no;
-      $("geo")!.classList.add("show");
-      // Keep the visitor on the same page in the target country ONLY when that
-      // page is actually generated there; otherwise land on the country's home.
-      // (Country pages exist for priced core assets; lite countries only for
-      // the precious metals — gold included, it has its own page now; tail
-      // assets live on /{lang}/p/{slug}/. The home view matches no branch, so
-      // a home visitor simply lands on the target country's home.)
-      const tc = COUNTRIES.find((x) => x.code === target.code);
-      let targetHref = `/${target.lang}/${target.code.toLowerCase()}/`;
-      if (boot.view === "rates") targetHref += "rates/";
-      else if (boot.view === "calc") targetHref += "calculators/";
-      else if (boot.view === "compare") { if (!tc?.lite) targetHref += "compare/"; }
-      else if (boot.view === "asset") {
-        const cur = ASSETS.find((x) => x.slug === boot.slug);
-        if (cur?.tail) targetHref = `/${target.lang}/p/${cur.slug}/`;
-        else if (cur && (cur.slug === "gold" || !tc?.lite || ["silver", "platinum", "palladium"].includes(cur.slug))) targetHref += `${cur.slug}/`;
-      }
-      $("geo-yes")!.onclick = () => { localStorage.setItem("pref", JSON.stringify({ path: targetHref })); location.href = targetHref; };
-      $("geo-no")!.onclick = () => { localStorage.setItem("geo-dismissed", "1"); $("geo")!.classList.remove("show"); };
-    } catch { /* not on Cloudflare (local dev): no suggestion */ }
-  })();
+  // ---- geo suggestion lives at the top of init (see the hoisted block after
+  // the helpers above): it is LCP-critical on long-sentence languages, so it
+  // must not queue behind the rest of init or behind the statics download. ----
 
   let histWired = false;
   async function loadHistory() {
