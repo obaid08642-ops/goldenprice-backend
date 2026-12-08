@@ -11304,6 +11304,678 @@
    "evidence": "Layer C composePhrases output from the language's own dict kw vocabulary (kw2.ts stock/index intent set F1/F1C/F2/F7C/F7N; country-free variants recorded here, F1C country variant composes per-combo at render); provenance: composed-not-mined",
    "mined_at": "2026-12-06",
    "satisfiable_by": "chart/history surfaces (asset page)"
+  },
+  {
+   "text": "цена Petrobras сегодня Казахстан",
+   "lang": "ru",
+   "markets": [
+    "KZ"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/kz/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras Казахстан",
+   "lang": "ru",
+   "markets": [
+    "KZ"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/kz/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras онлайн Казахстан",
+   "lang": "ru",
+   "markets": [
+    "KZ"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/kz/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras график Казахстан",
+   "lang": "ru",
+   "markets": [
+    "KZ"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/kz/petrobras/)"
+  },
+  {
+   "text": "ціна Petrobras сьогодні Україна",
+   "lang": "uk",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo uk-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/uk/ua/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "ціна Petrobras Україна",
+   "lang": "uk",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo uk-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/uk/ua/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "ціна Petrobras онлайн Україна",
+   "lang": "uk",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo uk-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/uk/ua/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "ціна Petrobras графік Україна",
+   "lang": "uk",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo uk-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/uk/ua/petrobras/)"
+  },
+  {
+   "text": "цена Petrobras сегодня Украина",
+   "lang": "ru",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ua/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras Украина",
+   "lang": "ru",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ua/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras онлайн Украина",
+   "lang": "ru",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ua/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras график Украина",
+   "lang": "ru",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/ua/petrobras/)"
+  },
+  {
+   "text": "цена Petrobras сегодня Россия",
+   "lang": "ru",
+   "markets": [
+    "RU"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ru per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ru/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras Россия",
+   "lang": "ru",
+   "markets": [
+    "RU"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ru per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ru/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras онлайн Россия",
+   "lang": "ru",
+   "markets": [
+    "RU"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ru per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ru/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras график Россия",
+   "lang": "ru",
+   "markets": [
+    "RU"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ru per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/ru/petrobras/)"
+  },
+  {
+   "text": "цена Petrobras сегодня Израиль",
+   "lang": "ru",
+   "markets": [
+    "IL"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-il per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/il/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras Израиль",
+   "lang": "ru",
+   "markets": [
+    "IL"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-il per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/il/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras онлайн Израиль",
+   "lang": "ru",
+   "markets": [
+    "IL"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-il per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/il/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras график Израиль",
+   "lang": "ru",
+   "markets": [
+    "IL"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-il per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/il/petrobras/)"
+  },
+  {
+   "text": "цена Petrobras сегодня Беларусь",
+   "lang": "ru",
+   "markets": [
+    "BY"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-by per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/by/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras Беларусь",
+   "lang": "ru",
+   "markets": [
+    "BY"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-by per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/by/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras онлайн Беларусь",
+   "lang": "ru",
+   "markets": [
+    "BY"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-by per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/by/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras график Беларусь",
+   "lang": "ru",
+   "markets": [
+    "BY"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-by per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/by/petrobras/)"
+  },
+  {
+   "text": "цена Petrobras сегодня Узбекистан",
+   "lang": "ru",
+   "markets": [
+    "UZ"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-uz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/uz/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras Узбекистан",
+   "lang": "ru",
+   "markets": [
+    "UZ"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-uz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/uz/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras онлайн Узбекистан",
+   "lang": "ru",
+   "markets": [
+    "UZ"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-uz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/uz/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras график Узбекистан",
+   "lang": "ru",
+   "markets": [
+    "UZ"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-uz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/uz/petrobras/)"
+  },
+  {
+   "text": "цена Petrobras сегодня Азербайджан",
+   "lang": "ru",
+   "markets": [
+    "AZ"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-az per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/az/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras Азербайджан",
+   "lang": "ru",
+   "markets": [
+    "AZ"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-az per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/az/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras онлайн Азербайджан",
+   "lang": "ru",
+   "markets": [
+    "AZ"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-az per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/az/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras график Азербайджан",
+   "lang": "ru",
+   "markets": [
+    "AZ"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-az per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/az/petrobras/)"
+  },
+  {
+   "text": "цена Petrobras сегодня Грузия",
+   "lang": "ru",
+   "markets": [
+    "GE"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ge per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ge/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras Грузия",
+   "lang": "ru",
+   "markets": [
+    "GE"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ge per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ge/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras онлайн Грузия",
+   "lang": "ru",
+   "markets": [
+    "GE"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ge per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ge/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras график Грузия",
+   "lang": "ru",
+   "markets": [
+    "GE"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ge per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/ge/petrobras/)"
+  },
+  {
+   "text": "цена Petrobras сегодня Армения",
+   "lang": "ru",
+   "markets": [
+    "AM"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-am per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/am/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras Армения",
+   "lang": "ru",
+   "markets": [
+    "AM"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-am per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/am/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras онлайн Армения",
+   "lang": "ru",
+   "markets": [
+    "AM"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-am per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/am/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras график Армения",
+   "lang": "ru",
+   "markets": [
+    "AM"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-am per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/am/petrobras/)"
+  },
+  {
+   "text": "цена Petrobras сегодня Киргизия",
+   "lang": "ru",
+   "markets": [
+    "KG"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kg per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/kg/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras Киргизия",
+   "lang": "ru",
+   "markets": [
+    "KG"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kg per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/kg/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras онлайн Киргизия",
+   "lang": "ru",
+   "markets": [
+    "KG"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kg per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/kg/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras график Киргизия",
+   "lang": "ru",
+   "markets": [
+    "KG"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kg per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/kg/petrobras/)"
+  },
+  {
+   "text": "цена Petrobras сегодня Молдова",
+   "lang": "ru",
+   "markets": [
+    "MD"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-md per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/md/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras Молдова",
+   "lang": "ru",
+   "markets": [
+    "MD"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-md per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/md/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras онлайн Молдова",
+   "lang": "ru",
+   "markets": [
+    "MD"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-md per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/md/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras график Молдова",
+   "lang": "ru",
+   "markets": [
+    "MD"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-md per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/md/petrobras/)"
+  },
+  {
+   "text": "цена Petrobras сегодня Таджикистан",
+   "lang": "ru",
+   "markets": [
+    "TJ"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tj per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/tj/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras Таджикистан",
+   "lang": "ru",
+   "markets": [
+    "TJ"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tj per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/tj/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras онлайн Таджикистан",
+   "lang": "ru",
+   "markets": [
+    "TJ"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tj per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/tj/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras график Таджикистан",
+   "lang": "ru",
+   "markets": [
+    "TJ"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tj per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/tj/petrobras/)"
+  },
+  {
+   "text": "цена Petrobras сегодня Туркменистан",
+   "lang": "ru",
+   "markets": [
+    "TM"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tm per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/tm/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras Туркменистан",
+   "lang": "ru",
+   "markets": [
+    "TM"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tm per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/tm/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras онлайн Туркменистан",
+   "lang": "ru",
+   "markets": [
+    "TM"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tm per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/tm/petrobras/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Petrobras график Туркменистан",
+   "lang": "ru",
+   "markets": [
+    "TM"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tm per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/tm/petrobras/)"
   }
  ],
  "local_forms": [
@@ -11376,10 +12048,11 @@
   "generated": "2026-12-07",
   "cells_total": 704,
   "cells_covered_before": 690,
-  "cells_covered_after": 690,
-  "phrases_added": 0,
+  "cells_covered_after": 704,
+  "phrases_added": 56,
   "markets_extended": 0,
-  "names_completed": 0
+  "names_completed": 0,
+  "composition_opened": "2026-12-08 — composition opened for ru/uk/pl/cs/el (owner decision 2026-12-08); five-language cells filled with the engine's existing composition families"
  },
  "gap_denied_reaudit": {
   "date": "2026-12-07",
