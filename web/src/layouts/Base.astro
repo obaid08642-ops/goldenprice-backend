@@ -7,6 +7,7 @@ import { ASSETS, CORE, KINDS } from "../data/assets";
 import { iconTag } from "../lib/icons";
 import { t, kwOf } from "../i18n/ui";
 import { switcherCountryName, switcherCurrencyName } from "../lib/short-names";
+import { countryName } from "../lib/format";
 import { url, assetHref, SITE_NAME, brandName, pageExists, switcherHref } from "../lib/paths";
 import { getData } from "../lib/api";
 import { APP_LINKS, SOCIAL_LINKS } from "../data/app";
@@ -68,7 +69,7 @@ const curNameOf = (cur: string) => switcherCurrencyName(lang, cur);
 // on the OTHER host (Georgian ka is world-hosted): apply the same host rule
 // as switcherHref — a plain path for this host, an absolute URL for the
 // other one — never a same-host path to a page this build does not have.
-const countryOpts = COUNTRIES.map((c) => { const l = langsFor(c).includes(lang) ? lang : langsFor(c)[0]; const p = url(l, c.code, pageExists(l, c, slug, allSlugs) ? slug : ""); return { code: c.code, cur: c.cur, curName: curNameOf(c.cur), name: switcherCountryName(lang, c.code), href: hostOf(l) === CURRENT_HOST ? p : absLangUrl(l, p) }; }).sort((a, b) => a.name.localeCompare(b.name, lang));
+const countryOpts = COUNTRIES.map((c) => { const l = langsFor(c).includes(lang) ? lang : langsFor(c)[0]; const p = url(l, c.code, pageExists(l, c, slug, allSlugs) ? slug : ""); return { code: c.code, cur: c.cur, curName: curNameOf(c.cur), name: switcherCountryName(lang, c.code), full: countryName(lang, c.code), href: hostOf(l) === CURRENT_HOST ? p : absLangUrl(l, p) }; }).sort((a, b) => a.name.localeCompare(b.name, lang));
 const curCountry = countryOpts.find((o) => o.code === country.code);
 const langOpts = ALL_LANGS.map((l) => ({ code: l.code, native: l.native, href: switcherHref(l.code, country, slug, allSlugs, tail, tailSlug) }));
 const curLang = langOpts.find((l) => l.code === lang) ?? ALL_LANGS.find((l) => l.code === lang);
@@ -373,8 +374,9 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
         <span class="dd-cv" aria-hidden="true">▾</span>
       </button>
       <div class="dd-p" role="listbox" aria-label={t(lang, "country")} hidden>
+        <div class="dd-s"><input class="dd-si" type="search" placeholder={t(lang, "search_country")} aria-label={t(lang, "search_country")} autocomplete="off" /></div>
         {countryOpts.map((o) => (
-          <a class="dd-i" role="option" aria-selected={o.code === country.code} href={o.href} data-pref={o.href}>
+          <a class="dd-i" role="option" aria-selected={o.code === country.code} href={o.href} data-pref={o.href} data-search={`${o.name} ${o.full} ${o.code} ${o.cur} ${o.curName}`}>
             <span class="dd-fl" aria-hidden="true">{flagOf(o.code)}</span>
             <span class="dd-tx"><span class="dd-nm">{o.name}</span><span class="dd-cu">{o.curName} · {o.cur}</span></span>
             {o.code === country.code && <span class="dd-ck" aria-hidden="true">✓</span>}
@@ -575,10 +577,21 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
       const panel = dd.querySelector<HTMLElement>(".dd-p");
       if (!btn || !panel) continue;
       const items = [...panel.querySelectorAll<HTMLElement>(".dd-i")];
+      // Country panel only: a search box that live-filters the rendered
+      // rows by their data-search text (short name + full name + country
+      // and currency codes, in the page's own language — the filter reads
+      // rendered data, so it works identically in all 97 languages).
+      const search = panel.querySelector<HTMLInputElement>(".dd-si");
+      const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+      const visible = () => items.filter((i) => !i.classList.contains("dd-hide"));
+      const resetFilter = () => { if (search) search.value = ""; for (const i of items) i.classList.remove("dd-hide"); };
       const setOpen = (open: boolean) => {
         panel.hidden = !open;
         btn.setAttribute("aria-expanded", String(open));
-        if (open) panel.querySelector<HTMLElement>('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" });
+        if (open) {
+          panel.querySelector<HTMLElement>('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" });
+          if (search) search.focus({ preventScroll: true });
+        } else resetFilter();
       };
       btn.addEventListener("click", () => setOpen(panel.hidden));
       document.addEventListener("click", (e) => { if (!dd.contains(e.target as Node)) setOpen(false); });
@@ -586,18 +599,31 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
         const a = (e.target as HTMLElement).closest<HTMLElement>(".dd-i");
         if (a?.dataset.pref?.startsWith("/")) { try { localStorage.setItem("pref", JSON.stringify({ path: a.dataset.pref })); } catch {} }
       });
+      search?.addEventListener("input", () => {
+        const q = norm(search.value.trim());
+        for (const i of items) i.classList.toggle("dd-hide", !!q && !norm(i.dataset.search ?? "").includes(q));
+      });
       dd.addEventListener("keydown", (e) => {
         if (e.key === "Escape") { setOpen(false); btn.focus(); return; }
-        const idx = items.indexOf(document.activeElement as HTMLElement);
         if (panel.hidden) {
-          if (e.key === "ArrowDown" || e.key === "ArrowUp") { setOpen(true); (panel.querySelector<HTMLElement>('[aria-selected="true"]') ?? items[0])?.focus(); e.preventDefault(); }
+          if (e.key === "ArrowDown" || e.key === "ArrowUp") { setOpen(true); if (!search) (panel.querySelector<HTMLElement>('[aria-selected="true"]') ?? items[0])?.focus(); e.preventDefault(); }
           return;
         }
+        // Arrow/Home/End move between the rows the filter leaves visible;
+        // from the search box, ArrowDown enters the list and Enter follows
+        // the first visible row (its click also records the preference).
+        const vis = visible();
+        if (search && document.activeElement === search) {
+          if (e.key === "ArrowDown") { vis[0]?.focus(); e.preventDefault(); }
+          else if (e.key === "Enter") { vis[0]?.click(); e.preventDefault(); }
+          return;
+        }
+        const idx = vis.indexOf(document.activeElement as HTMLElement);
         if (idx < 0) return;
-        if (e.key === "ArrowDown") { (items[idx + 1] ?? items[0]).focus(); e.preventDefault(); }
-        else if (e.key === "ArrowUp") { (items[idx - 1] ?? items[items.length - 1]).focus(); e.preventDefault(); }
-        else if (e.key === "Home") { items[0].focus(); e.preventDefault(); }
-        else if (e.key === "End") { items[items.length - 1].focus(); e.preventDefault(); }
+        if (e.key === "ArrowDown") { (vis[idx + 1] ?? vis[0])?.focus(); e.preventDefault(); }
+        else if (e.key === "ArrowUp") { (vis[idx - 1] ?? vis[vis.length - 1])?.focus(); e.preventDefault(); }
+        else if (e.key === "Home") { vis[0]?.focus(); e.preventDefault(); }
+        else if (e.key === "End") { vis[vis.length - 1]?.focus(); e.preventDefault(); }
       });
     }
   </script>

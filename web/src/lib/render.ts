@@ -1,5 +1,5 @@
 // Pure HTML renderers used at build time (first paint for SEO) and again in the browser (live updates).
-import { ASSETS, CORE, CONSTRUCTION, KINDS, TROY_OZ_G, hasFx, perUnit, unitsFor, type Asset } from "../data/assets";
+import { ASSETS, CORE, CONSTRUCTION, KINDS, TROY_OZ_G, defaultUnitFor, hasFx, perUnit, unitsFor, type Asset } from "../data/assets";
 import { TOP_CURRENCIES, type Country } from "../data/countries";
 import { bcpOf, type Lang } from "../data/languages";
 import { iconHtml } from "./icons";
@@ -12,7 +12,7 @@ import { assetHref, brandName, url } from "./paths";
 import type { Data } from "./api";
 
 export interface Ctx { lang: Lang; country: Country; asset: Asset; unit: string; data: Data; retail: Retail | null; heroHref?: string }
-const UNIT_KEY: Record<string, string> = { gram: "u_gram", ounce: "u_ounce", kilo: "u_kilo", tola: "u_tola", ton: "u_ton", lb: "u_lb", share: "u_share", rate: "u_rate", mbf: "u_mbf", barrel: "u_barrel", mmbtu: "u_mmbtu", gallon: "u_gallon", bushel: "u_bushel", cwt: "u_cwt", coin: "u_coin", point: "u_point" };
+const UNIT_KEY: Record<string, string> = { gram: "u_gram", ounce: "u_ounce", kilo: "u_kilo", tola: "u_tola", g10: "u_g10", ton: "u_ton", lb: "u_lb", share: "u_share", rate: "u_rate", mbf: "u_mbf", barrel: "u_barrel", mmbtu: "u_mmbtu", gallon: "u_gallon", bushel: "u_bushel", cwt: "u_cwt", coin: "u_coin", point: "u_point" };
 export const assetName = (lang: Lang, a: Asset) => assetLabel(lang, a.slug, a.name);
 export const unitLabel = (lang: Lang, unit: string) => t(lang, UNIT_KEY[unit] ?? "u_coin");
 export const defaultUnit = (a: Asset) => a.units[0].key;
@@ -64,7 +64,7 @@ export function renderHero(c: Ctx) {
   const { lang, country, asset, unit } = c;
   const it = c.data.items[asset.sym];
   const price = local(c, asset, unit);
-  const units = unitsFor(asset, country.tola);
+  const units = unitsFor(asset, country);
   const seg = units.length > 1
     ? `<div class="seg" role="group">${units.map((u) => `<button type="button" data-unit="${u}" class="${u === unit ? "on" : ""}">${unitLabel(lang, u)}</button>`).join("")}</div>` : "";
   const usd = it?.price;
@@ -319,13 +319,22 @@ export function renderSide(c: Ctx) {
     }
   }
   if (asset.karats || asset.purities) {
-    const rows = (asset.karats ?? asset.purities!).map((k) => {
-      const f = asset.karats ? k / 24 : k / 1000;
-      return `<div class="row"><span>${asset.karats ? k + "K" : k}</span><span class="k n">${asset.karats ? ((k / 24) * 100).toFixed(1) + "%" : ""}</span><b class="n">${fmt(lang, (local(c, asset, "gram") ?? 0) * f)}</b></div>`;
-    }).join("");
-    out += `<div class="card"><div class="k">${asset.karats ? t(lang, "karat_title", { a: name }) : `${name} · ${t(lang, "purity")}`} · ${country.cur}/${t(lang, "u_gram")}</div>${rows}</div>`;
+    // A real table with a headed price column (owner screenshot defect:
+    // this card used to be a headerless flex pseudo-table whose title's
+    // "· CUR/gram" suffix visually floated over the purity column). The
+    // global thead band now applies, and the CUR/gram qualifier lives in
+    // the price header where it belongs.
+    const priceHead = `${t(lang, "price")} · ${country.cur}/${t(lang, "u_gram")}`;
+    const gramPrice = local(c, asset, "gram") ?? 0;
+    if (asset.karats) {
+      const rows = asset.karats.map((k) => `<tr><td>${k}K</td><td class="n">${((k / 24) * 100).toFixed(1)}%</td><td class="n">${fmt(lang, gramPrice * (k / 24))}</td></tr>`).join("");
+      out += `<div class="card"><div class="k">${t(lang, "karat_title", { a: name })}</div><div class="tbl"><table><thead><tr><th>${t(lang, "karat")}</th><th class="n">${t(lang, "purity")}</th><th class="n">${priceHead}</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+    } else {
+      const rows = asset.purities!.map((k) => `<tr><td>${k}</td><td class="n">${fmt(lang, gramPrice * (k / 1000))}</td></tr>`).join("");
+      out += `<div class="card"><div class="k">${name} · ${t(lang, "purity")}</div><div class="tbl"><table><thead><tr><th>${t(lang, "purity")}</th><th class="n">${priceHead}</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+    }
   } else if (hasFx(asset)) {
-    const units = unitsFor(asset, country.tola);
+    const units = unitsFor(asset, country);
     out += `<div class="card"><div class="k">${name} · ${country.cur}</div>${units.map((u) => `<div class="row"><span>${t(lang, "per", { u: unitLabel(lang, u) })}</span><b class="n">${fmt(lang, local(c, asset, u))}</b></div>`).join("")}</div>`;
   }
   return out;
@@ -389,7 +398,10 @@ export function renderTicker(c: Ctx) {
 const homeTile = (c: Ctx, x: Asset, rest: boolean) => {
   const { lang, country, data } = c;
   const it = data.items[x.sym];
-  return `<a class="tile htile${rest ? " hx" : ""}"${rest ? " hidden" : ""} href="${assetHref(lang, country, x, pricedCore(data)) ?? url(lang, country.code)}">${iconHtml(x)}<span class="tn">${assetName(lang, x)}</span><b class="n tp">${fmt(lang, local(c, x, defaultUnit(x)))}${x.kind === "precious" || x.kind === "crypto" ? "" : ` <small class="tu">${unitLabel(lang, defaultUnit(x))}</small>`}</b><span class="n tc ${cls(it?.changePct)}">${pct(lang, it?.changePct)}</span></a>`;
+  // Precious tiles price in the country's default unit, agreeing with the
+  // asset page the tile links to; every other kind keeps its catalog unit.
+  const du = x.kind === "precious" ? defaultUnitFor(country.code, x) : defaultUnit(x);
+  return `<a class="tile htile${rest ? " hx" : ""}"${rest ? " hidden" : ""} href="${assetHref(lang, country, x, pricedCore(data)) ?? url(lang, country.code)}">${iconHtml(x)}<span class="tn">${assetName(lang, x)}</span><b class="n tp">${fmt(lang, local(c, x, du))}${x.kind === "precious" || x.kind === "crypto" ? "" : ` <small class="tu">${unitLabel(lang, du)}</small>`}</b><span class="n tc ${cls(it?.changePct)}">${pct(lang, it?.changePct)}</span></a>`;
 };
 
 /** homepage discovery: one tile section per asset kind, first 8 rendered by the

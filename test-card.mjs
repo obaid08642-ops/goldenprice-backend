@@ -25,7 +25,7 @@ const getOverview = async () => ({
     SILVER: { price: 30, changePct: -0.5, t: T },
   },
 });
-const getRates = () => ({ rates: { EGP: 50, SAR: 3.75, GEL: 2.7, ETB: 120 } });
+const getRates = () => ({ rates: { EGP: 50, SAR: 3.75, GEL: 2.7, ETB: 120, PKR: 280, INR: 83, NPR: 133, BDT: 110, GBP: 0.79, KES: 129, USD: 1 } });
 const dailyHistory = async () => [
   { date: "2026-12-01", value: 2350 }, { date: "2026-12-02", value: 2360 },
   { date: "2026-12-03", value: 2370 }, { date: "2026-12-04", value: 2380 },
@@ -176,11 +176,12 @@ await okAsync("unit=gram renders the gram price and names it", async () => {
   assert.ok(!html.includes(`${EG_OUNCE} EGP`), "ounce value absent");
 });
 
-await okAsync("no params keeps the v2 default exactly (ounce, bare og:image)", async () => {
+await okAsync("no params renders the country default (EG gram, bare og:image)", async () => {
   const res = await callAssetQ({ lang: "en" }, HTML_ACCEPT);
   const html = String(res.body);
-  assert.ok(html.includes(`${EG_OUNCE} EGP`), "default ounce value");
-  assert.ok(html.includes(`content="https://radarprice.org/api/card/eg/gold.png"`), "og:image byte-identical to v2");
+  assert.ok(html.includes(`${EG_GRAM} EGP`), "default gram value for EG");
+  assert.ok(html.includes("per gram in EGP"), "og:title names the country default");
+  assert.ok(html.includes(`content="https://radarprice.org/api/card/eg/gold.png"`), "og:image stays bare without context");
 });
 
 await okAsync("unit variants render different PNGs; repeats are byte-identical", async () => {
@@ -202,14 +203,14 @@ await okAsync("karat=21 prices per gram x 21/24 and names the karat", async () =
   assert.ok(String(withUnit.body).includes(`${EG_GRAM_21K} EGP`), "unit=gram&karat=21 agrees with karat alone");
 });
 
-await okAsync("invalid unit / karat fall back to the default, never honoured blindly", async () => {
+await okAsync("invalid unit / karat fall back to the country default, never honoured blindly", async () => {
   const badUnit = await callAssetQ({ lang: "en", unit: "parsec" }, HTML_ACCEPT);
-  assert.ok(String(badUnit.body).includes(`${EG_OUNCE} EGP`), "unit=parsec -> ounce default");
+  assert.ok(String(badUnit.body).includes(`${EG_GRAM} EGP`), "unit=parsec -> EG gram default");
   const badKarat = await callAssetQ({ lang: "en", karat: "99" }, HTML_ACCEPT);
-  assert.ok(String(badKarat.body).includes(`${EG_OUNCE} EGP`), "karat=99 -> ounce default");
+  assert.ok(String(badKarat.body).includes(`${EG_GRAM} EGP`), "karat=99 -> EG gram default");
   assert.ok(!String(badKarat.body).includes("karat=99"), "invalid karat not propagated to og:image");
   const silverKarat = await callAssetQ({ lang: "en", karat: "21" }, HTML_ACCEPT, "silver.png");
-  assert.ok(String(silverKarat.body).includes(`${fmtEn(30 * 50)} EGP`), "karat ignored for silver (purities, not karats)");
+  assert.ok(String(silverKarat.body).includes(`${fmtEn((30 / OZ_G) * 50)} EGP`), "karat ignored for silver (purities, not karats); EG silver defaults to gram");
 });
 
 await okAsync("share route (bare slug) always answers the OG document", async () => {
@@ -224,6 +225,64 @@ await okAsync("share route (bare slug) always answers the OG document", async ()
   }
   const missing = await callAssetQ({ lang: "en" }, HTML_ACCEPT, "nope");
   assert.equal(missing.statusCode, 404, "unknown share slug 404s");
+});
+
+// ---------- per-country default units + tola / g10 (2026-12-08) ----------
+// ?unit= validates against the units available in the requested country;
+// no ?unit= renders that country's default (catalog.js defaultUnitFor).
+const PK_TOLA = fmtEn(2400 * (11.6638 / OZ_G) * 280); // GOLD 2400 USD/oz, PKR 280
+const IN_G10 = fmtEn(2400 * (10 / OZ_G) * 83); // INR 83
+const IN_SILVER_KILO = fmtEn(30 * (1000 / OZ_G) * 83);
+const GB_GRAM = fmtEn((2400 / OZ_G) * 0.79);
+
+await okAsync("unit=tola renders for PK gold and names tola", async () => {
+  const res = await callAssetQ({ lang: "en", unit: "tola" }, HTML_ACCEPT, "gold.png", "PK");
+  const html = String(res.body);
+  assert.ok(html.includes(`${PK_TOLA} PKR`), "tola value in context line");
+  assert.ok(html.includes("per tola in PKR"), "og:title names tola");
+  assert.ok(html.includes("api/card/pk/gold.png?unit=tola"), "og:image carries tola");
+});
+
+await okAsync("no-param PK card defaults to tola", async () => {
+  const res = await callAssetQ({ lang: "en" }, HTML_ACCEPT, "gold.png", "PK");
+  const html = String(res.body);
+  assert.ok(html.includes(`${PK_TOLA} PKR`), "PK default is the tola value");
+  assert.ok(html.includes("per tola in PKR"), "og:title names tola by default");
+  assert.ok(html.includes(`content="https://radarprice.org/api/card/pk/gold.png"`), "og:image bare without context");
+});
+
+await okAsync("unit=g10 renders for IN gold; no-param IN gold defaults to g10", async () => {
+  const res = await callAssetQ({ lang: "en", unit: "g10" }, HTML_ACCEPT, "gold.png", "IN");
+  const html = String(res.body);
+  assert.ok(html.includes(`${IN_G10} INR`), "g10 value in context line");
+  assert.ok(html.includes("per 10 grams in INR"), "og:title names 10 grams");
+  assert.ok(html.includes("api/card/in/gold.png?unit=g10"), "og:image carries g10");
+  const def = await callAssetQ({ lang: "en" }, HTML_ACCEPT, "gold.png", "IN");
+  assert.ok(String(def.body).includes(`${IN_G10} INR`), "IN gold default is g10");
+});
+
+await okAsync("IN silver defaults to kilo and honours unit=kilo", async () => {
+  const def = await callAssetQ({ lang: "en" }, HTML_ACCEPT, "silver.png", "IN");
+  assert.ok(String(def.body).includes(`${IN_SILVER_KILO} INR`), "IN silver default is the kilo value");
+  const res = await callAssetQ({ lang: "en", unit: "kilo" }, HTML_ACCEPT, "silver.png", "IN");
+  assert.ok(String(res.body).includes(`${IN_SILVER_KILO} INR`), "unit=kilo agrees with the default");
+});
+
+await okAsync("unit=tola / unit=g10 outside their countries fall back to the country default", async () => {
+  const tolaEg = await callAssetQ({ lang: "en", unit: "tola" }, HTML_ACCEPT, "gold.png", "EG");
+  const html = String(tolaEg.body);
+  assert.ok(html.includes(`${EG_GRAM} EGP`), "unit=tola on EG -> gram default value");
+  assert.ok(!html.includes("unit=tola"), "unavailable unit not propagated to og:image");
+  const g10Eg = await callAssetQ({ lang: "en", unit: "g10" }, HTML_ACCEPT, "gold.png", "EG");
+  assert.ok(String(g10Eg.body).includes(`${EG_GRAM} EGP`), "unit=g10 on EG -> gram default value");
+});
+
+await okAsync("no-param US gold defaults to ounce; GB gold to gram", async () => {
+  const us = await callAssetQ({ lang: "en" }, HTML_ACCEPT, "gold.png", "US");
+  assert.ok(String(us.body).includes(`${fmtEn(2400 * 1)} USD`), "US default is the ounce value");
+  assert.ok(String(us.body).includes("per ounce in USD"), "og:title names ounce for US");
+  const gb = await callAssetQ({ lang: "en" }, HTML_ACCEPT, "gold.png", "GB");
+  assert.ok(String(gb.body).includes(`${GB_GRAM} GBP`), "GB default is the gram value");
 });
 
 // ---------- rate limiter: after the render cache, per real IP ----------
