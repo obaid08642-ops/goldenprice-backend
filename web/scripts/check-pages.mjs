@@ -14,12 +14,26 @@
 // description, canonical and sitemap-presence requirements — they must
 // stay OUT of every sitemap instead. Also fails on sitemap
 // inconsistencies: a sitemap URL with no file in dist, and an indexable
-// content page missing from every sitemap.
+// content page whose canonical host is THIS build's host missing from
+// every sitemap. The catalogue is one multilingual site split across
+// two hosts (see src/data/languages.ts): each build also emits pages
+// whose canonical lives on the OTHER host — the world build builds
+// English and the en/ar-only routes for the apex, and world-only city
+// pages self-canonicalise to the world host via Base's canonicalHost
+// override (the only override in the codebase). A foreign-canonical
+// page is absent from this build's sitemaps by design, and listing one
+// would be the real host-mix defect; presence is therefore judged
+// against the page's own canonical host, and the canonical host itself
+// against the language registry parsed below — never against a host
+// derived from the sitemaps, whose per-language files list this build's
+// host by construction (the §7.2/#406 city block) and so cannot testify
+// about a language's canonical host.
 // Expanded census (same gate, wider field): duplicate meta descriptions
 // within one language fail (cross-language twins are warnings, same
 // policy as titles); a canonical whose host is not the canonical host
-// of the page's language — the host that language's own sitemap uses —
-// fails (host-mix defect class); a language sitemap mixing hosts fails;
+// the language registry assigns to the page's language (city pages:
+// the world host, per the canonicalHost override) fails (host-mix
+// defect class); a language sitemap mixing hosts fails;
 // an <img> with no alt attribute at all fails (an explicit alt="" for
 // decorative images is fine). Title length over 70 chars is a warning
 // count only. The h1-count and empty-title/empty-description rules
@@ -30,12 +44,46 @@
 // check-links' job (§14.1). Usage (from web/): node scripts/check-pages.mjs [distDir]
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const DIST = process.argv[2] || "dist";
 const errs = [];
 const fail = (page, msg) => { if (errs.length < 400) errs.push(`${page}: ${msg}`); };
 
 if (!fs.existsSync(DIST)) { console.log(`check-pages: no dist at ${DIST} — build first`); process.exit(1); }
+
+// --- language registry: the canonical host of every language ---
+// The single source of truth is src/data/languages.ts: each language
+// carries a fixed canonical `host` ("main" | "world") in the language
+// tables, and HOST_BASE maps the two host keys to hostnames. Both are
+// parsed out of the source so this gate enforces the registry itself
+// and cannot drift from it. The build chain always runs inside the
+// repo checkout; if the registry cannot be read, fail loudly rather
+// than let the canonical-host gate pass silently.
+const REGISTRY = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "src", "data", "languages.ts");
+const hostBase = {}; // "main" | "world" -> hostname
+const langHost = new Map(); // language code -> canonical hostname
+try {
+  const src = fs.readFileSync(REGISTRY, "utf8");
+  const hb = src.match(/HOST_BASE[^=]*=\s*\{\s*main:\s*"https:\/\/([^"/]+)",\s*world:\s*"https:\/\/([^"/]+)"/);
+  if (!hb) throw new Error("HOST_BASE not parsed");
+  hostBase.main = hb[1]; hostBase.world = hb[2];
+  for (const m of src.matchAll(/\{\s*code:\s*"([a-z-]+)",[^}]*?host:\s*"(main|world)"/g)) {
+    const host = hostBase[m[2]];
+    if (langHost.has(m[1]) && langHost.get(m[1]) !== host) throw new Error(`language "${m[1]}" is assigned to two hosts`);
+    langHost.set(m[1], host);
+  }
+  if (!langHost.size) throw new Error("no language entries parsed");
+} catch (e) {
+  console.log(`check-pages: cannot read the language registry (${e.message}) — run from the repo checkout`);
+  process.exit(1);
+}
+// City pages are the one class that overrides its language's canonical
+// host: the two city routes pass canonicalHost="world" to Base (they
+// exist only in the world build), so their expected host is the world
+// host whatever their language's registry host is.
+const isCityPath = (url) => /^\/[^/]+\/[^/]+\/cities(\/|$)/.test(url);
+const expectedHostOf = (url) => isCityPath(url) ? hostBase.world : langHost.get(langOf(url));
 
 function walk(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -82,6 +130,16 @@ collectSitemaps(DIST);
 for (const [lang, hosts] of langHosts) {
   if (hosts.size > 1) fail(`sitemap-${lang}.xml`, `language sitemap mixes hosts: ${[...hosts].join(", ")}`);
 }
+// Every <loc> in a build's per-language sitemaps sits on this build's
+// own host by construction (own-host sections plus the world build's
+// city block), so their union also names the build host — the
+// reference for the sitemap-presence rule below. (The sitemap INDEX is
+// a pointer file built from the deployment's SITE base, not a page
+// census, so it plays no part here.) A per-language census spanning
+// two hosts (or none) is itself a host-mix defect.
+const langLocHosts = new Set([...langHosts.values()].flatMap((s) => [...s]));
+if (langLocHosts.size !== 1) fail("sitemaps", `per-language sitemap <loc>s span ${langLocHosts.size} hosts (${[...langLocHosts].join(", ") || "none"}) — one build's language sitemaps must use exactly one host`);
+const buildHost = langLocHosts.size === 1 ? [...langLocHosts][0] : null;
 
 const attr = (tag, name) => {
   const m = tag.match(new RegExp(`${name}\\s*=\\s*"([^"]*)"`, "i")) || tag.match(new RegExp(`${name}\\s*=\\s*'([^']*)'`, "i"));
@@ -131,6 +189,7 @@ for (const file of walk(DIST)) {
     if ((attr(t, "name") || "").toLowerCase() === "robots" && /noindex/i.test(attr(t, "content") || "")) noindex = true;
   }
   if (noindex) noindexPages++;
+  let pageCanonicalHost = null;
   if (!noindex) {
     if (!hasDesc) fail(url, "missing meta description");
     else {
@@ -152,15 +211,22 @@ for (const file of walk(DIST)) {
       catch { fail(url, `canonical is not an absolute URL: ${canonical}`); }
       if (cpath && cpath !== url) fail(url, `canonical points elsewhere: ${cpath}`);
       if (chost) {
-        const langHostsForPage = langHosts.get(langOf(url));
-        const expected = langHostsForPage && langHostsForPage.size === 1 ? [...langHostsForPage][0]
-          : sitemapHosts.size === 1 ? [...sitemapHosts][0] : null;
-        if (expected && chost !== expected) fail(url, `canonical host ${chost} is not this language's canonical host (${expected})`);
+        pageCanonicalHost = chost;
+        const expected = expectedHostOf(url);
+        if (expected && chost !== expected) fail(url, `canonical host ${chost} is not the registry canonical host of "${langOf(url)}" (${expected})`);
       }
     }
   }
   if (noindex && sitemapUrls.has(url)) fail(url, "noindex page is listed in a sitemap (noindex conflict)");
-  if (!noindex && !sitemapUrls.has(url)) fail(url, "indexable page is missing from every sitemap");
+  if (!noindex) {
+    if (pageCanonicalHost && buildHost && pageCanonicalHost !== buildHost) {
+      // Foreign-canonical page: its canonical lives on the other host,
+      // so it is absent from this build's sitemaps by design — but
+      // being listed here would hand this host's sitemap a URL whose
+      // canonical belongs elsewhere (the real host-mix defect).
+      if (sitemapUrls.has(url)) fail(url, `page canonicalises to ${pageCanonicalHost} but is listed in this build's sitemap (host mix)`);
+    } else if (!sitemapUrls.has(url)) fail(url, "indexable page is missing from every sitemap");
+  }
 }
 for (const u of sitemapUrls) {
   const candidates = [path.join(DIST, u), path.join(DIST, u, "index.html"), path.join(DIST, u + ".html")];
