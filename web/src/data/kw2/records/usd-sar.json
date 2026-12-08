@@ -10841,6 +10841,186 @@
    "evidence": "Layer C composePhrases output (forex intents include F7F in intents.ts); provenance: composed-not-mined",
    "mined_at": "2026-12-06",
    "satisfiable_by": "DENIED: no forecast surface for forex assets (gold-only F7f exception); isDenied verified"
+  },
+  {
+   "text": "cena USD/SAR kurs Wielka Brytania",
+   "lang": "pl",
+   "markets": [
+    "GB"
+   ],
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-gb per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/pl/gb/usd-sar/) — Popular Searches/related"
+  },
+  {
+   "text": "cena USD/SAR kurs dziś Wielka Brytania",
+   "lang": "pl",
+   "markets": [
+    "GB"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,today,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-gb per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/pl/gb/usd-sar/) — Popular Searches/related"
+  },
+  {
+   "text": "cena USD/SAR kurs wykres Wielka Brytania",
+   "lang": "pl",
+   "markets": [
+    "GB"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-gb per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/pl/gb/usd-sar/)"
+  },
+  {
+   "text": "cena USD/SAR kurs Polska",
+   "lang": "pl",
+   "markets": [
+    "PL"
+   ],
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-pl per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/pl/pl/usd-sar/) — Popular Searches/related"
+  },
+  {
+   "text": "cena USD/SAR kurs dziś Polska",
+   "lang": "pl",
+   "markets": [
+    "PL"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,today,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-pl per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/pl/pl/usd-sar/) — Popular Searches/related"
+  },
+  {
+   "text": "cena USD/SAR kurs wykres Polska",
+   "lang": "pl",
+   "markets": [
+    "PL"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-pl per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/pl/pl/usd-sar/)"
+  },
+  {
+   "text": "τιμή USD/SAR ισοτιμία Ελλάδα",
+   "lang": "el",
+   "markets": [
+    "GR"
+   ],
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,country) over dict kw vocab + Intl.DisplayNames country name; combo el-gr per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/el/gr/usd-sar/) — Popular Searches/related"
+  },
+  {
+   "text": "τιμή USD/SAR ισοτιμία σήμερα Ελλάδα",
+   "lang": "el",
+   "markets": [
+    "GR"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,today,country) over dict kw vocab + Intl.DisplayNames country name; combo el-gr per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/el/gr/usd-sar/) — Popular Searches/related"
+  },
+  {
+   "text": "τιμή USD/SAR ισοτιμία γράφημα Ελλάδα",
+   "lang": "el",
+   "markets": [
+    "GR"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo el-gr per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/el/gr/usd-sar/)"
+  },
+  {
+   "text": "ціна USD/SAR курс Україна",
+   "lang": "uk",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,country) over dict kw vocab + Intl.DisplayNames country name; combo uk-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/uk/ua/usd-sar/) — Popular Searches/related"
+  },
+  {
+   "text": "ціна USD/SAR курс сьогодні Україна",
+   "lang": "uk",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,today,country) over dict kw vocab + Intl.DisplayNames country name; combo uk-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/uk/ua/usd-sar/) — Popular Searches/related"
+  },
+  {
+   "text": "ціна USD/SAR курс графік Україна",
+   "lang": "uk",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo uk-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/uk/ua/usd-sar/)"
+  },
+  {
+   "text": "τιμή USD/SAR ισοτιμία Κύπρος",
+   "lang": "el",
+   "markets": [
+    "CY"
+   ],
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,country) over dict kw vocab + Intl.DisplayNames country name; combo el-cy per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/el/cy/usd-sar/) — Popular Searches/related"
+  },
+  {
+   "text": "τιμή USD/SAR ισοτιμία σήμερα Κύπρος",
+   "lang": "el",
+   "markets": [
+    "CY"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,today,country) over dict kw vocab + Intl.DisplayNames country name; combo el-cy per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/el/cy/usd-sar/) — Popular Searches/related"
+  },
+  {
+   "text": "τιμή USD/SAR ισοτιμία γράφημα Κύπρος",
+   "lang": "el",
+   "markets": [
+    "CY"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo el-cy per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/el/cy/usd-sar/)"
   }
  ],
  "local_forms": [],
@@ -10898,10 +11078,11 @@
   "generated": "2026-12-07",
   "cells_total": 704,
   "cells_covered_before": 699,
-  "cells_covered_after": 699,
-  "phrases_added": 0,
+  "cells_covered_after": 704,
+  "phrases_added": 15,
   "markets_extended": 0,
-  "names_completed": 0
+  "names_completed": 0,
+  "composition_opened": "2026-12-08 — composition opened for ru/uk/pl/cs/el (owner decision 2026-12-08); five-language cells filled with the engine's existing composition families"
  },
  "gap_denied_reaudit": {
   "date": "2026-12-07",

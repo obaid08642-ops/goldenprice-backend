@@ -11836,6 +11836,186 @@
    "evidence": "Layer C composePhrases output (forex intents include F7F in intents.ts); provenance: composed-not-mined",
    "mined_at": "2026-12-06",
    "satisfiable_by": "DENIED: no forecast surface for forex assets (gold-only F7f exception); isDenied verified"
+  },
+  {
+   "text": "cena USD/EGP kurs Wielka Brytania",
+   "lang": "pl",
+   "markets": [
+    "GB"
+   ],
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-gb per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/pl/gb/usd-egp/) — Popular Searches/related"
+  },
+  {
+   "text": "cena USD/EGP kurs dziś Wielka Brytania",
+   "lang": "pl",
+   "markets": [
+    "GB"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,today,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-gb per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/pl/gb/usd-egp/) — Popular Searches/related"
+  },
+  {
+   "text": "cena USD/EGP kurs wykres Wielka Brytania",
+   "lang": "pl",
+   "markets": [
+    "GB"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-gb per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/pl/gb/usd-egp/)"
+  },
+  {
+   "text": "cena USD/EGP kurs Polska",
+   "lang": "pl",
+   "markets": [
+    "PL"
+   ],
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-pl per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/pl/pl/usd-egp/) — Popular Searches/related"
+  },
+  {
+   "text": "cena USD/EGP kurs dziś Polska",
+   "lang": "pl",
+   "markets": [
+    "PL"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,today,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-pl per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/pl/pl/usd-egp/) — Popular Searches/related"
+  },
+  {
+   "text": "cena USD/EGP kurs wykres Polska",
+   "lang": "pl",
+   "markets": [
+    "PL"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-pl per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/pl/pl/usd-egp/)"
+  },
+  {
+   "text": "ціна USD/EGP курс Україна",
+   "lang": "uk",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,country) over dict kw vocab + Intl.DisplayNames country name; combo uk-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/uk/ua/usd-egp/) — Popular Searches/related"
+  },
+  {
+   "text": "ціна USD/EGP курс сьогодні Україна",
+   "lang": "uk",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,today,country) over dict kw vocab + Intl.DisplayNames country name; combo uk-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/uk/ua/usd-egp/) — Popular Searches/related"
+  },
+  {
+   "text": "ціна USD/EGP курс графік Україна",
+   "lang": "uk",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo uk-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/uk/ua/usd-egp/)"
+  },
+  {
+   "text": "cena USD/EGP kurz Česko",
+   "lang": "cs",
+   "markets": [
+    "CZ"
+   ],
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,country) over dict kw vocab + Intl.DisplayNames country name; combo cs-cz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/cs/cz/usd-egp/) — Popular Searches/related"
+  },
+  {
+   "text": "cena USD/EGP kurz dnes Česko",
+   "lang": "cs",
+   "markets": [
+    "CZ"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,today,country) over dict kw vocab + Intl.DisplayNames country name; combo cs-cz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/cs/cz/usd-egp/) — Popular Searches/related"
+  },
+  {
+   "text": "cena USD/EGP kurz graf Česko",
+   "lang": "cs",
+   "markets": [
+    "CZ"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo cs-cz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/cs/cz/usd-egp/)"
+  },
+  {
+   "text": "цена USD/EGP курс Азербайджан",
+   "lang": "ru",
+   "markets": [
+    "AZ"
+   ],
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-az per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/az/usd-egp/) — Popular Searches/related"
+  },
+  {
+   "text": "цена USD/EGP курс сегодня Азербайджан",
+   "lang": "ru",
+   "markets": [
+    "AZ"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-az per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/az/usd-egp/) — Popular Searches/related"
+  },
+  {
+   "text": "цена USD/EGP курс график Азербайджан",
+   "lang": "ru",
+   "markets": [
+    "AZ"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-az per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/az/usd-egp/)"
   }
  ],
  "local_forms": [],
@@ -11893,10 +12073,11 @@
   "generated": "2026-12-07",
   "cells_total": 704,
   "cells_covered_before": 699,
-  "cells_covered_after": 699,
-  "phrases_added": 0,
+  "cells_covered_after": 704,
+  "phrases_added": 15,
   "markets_extended": 0,
-  "names_completed": 0
+  "names_completed": 0,
+  "composition_opened": "2026-12-08 — composition opened for ru/uk/pl/cs/el (owner decision 2026-12-08); five-language cells filled with the engine's existing composition families"
  },
  "gap_denied_reaudit": {
   "date": "2026-12-07",
