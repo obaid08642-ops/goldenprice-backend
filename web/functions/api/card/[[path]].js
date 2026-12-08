@@ -4,14 +4,122 @@
 // so share-card PNGs are served through this Function instead — og:image
 // and share links stay on radarprice.org while the renderer stays on the
 // backend.
-export async function onRequest(context) {
-  const url = new URL(context.request.url);
-  const target = "https://goldenprice-backend.onrender.com" + url.pathname + url.search;
-  const res = await fetch(target, {
-    method: context.request.method,
-    headers: { accept: context.request.headers.get("accept") || "image/png,*/*" },
+//
+// Share flow (2026-12-08): the site's Share button points at the bare
+// /api/card/<cc>/<slug> URL (no .png) carrying the sharer's live context
+// (?lang=&unit=&karat=&back=<page path>). Two audiences fetch it:
+//   * preview crawlers (WhatsApp, facebookexternalhit, Twitterbot, …)
+//     are forwarded to the backend's share document for that context —
+//     og:image is the card PNG in the same context and og:title names
+//     the selected unit, so the share renders as the premium card;
+//   * human taps get a 302 straight to the asset page itself (the
+//     validated `back` path the button captured, else the canonical
+//     /<lang>/<cc>/<slug>/), so a tap lands on the page — never on an
+//     intermediate document, and the redirect costs no backend call.
+// The .png URL keeps the backend's own negotiation (browsers → landing
+// HTML, image fetchers → PNG); this Function adds two things to every
+// proxied request:
+//   * x-forwarded-for set from CF-Connecting-IP (edge-set by Cloudflare,
+//     not spoofable through it). The backend's card limiter keys on it —
+//     before this, proxied requests arrived from shared Cloudflare
+//     egress IPs, one 600/hr bucket throttled ALL card traffic, and
+//     recipients opened shares into {"error":"too many requests"}
+//     (owner report 2026-12-08).
+//   * Cache API edge caching, variant-keyed, 300 s (the backend's own
+//     TTL): the variant split mirrors the backend's Accept negotiation
+//     (and the share UA split) exactly, so a cached body can never cross
+//     variants. Repeat og:image fetches by platform crawlers are served
+//     at the edge instead of re-rendering on the backend.
+// Quota discipline: this Function runs ONLY on /api/card/* — page views
+// stay fully static and cost zero invocations. Putting a function on
+// the page paths themselves (to rewrite og: tags per request) was
+// rejected: it would invoke on every asset-page view, and one
+// multi-crawler sweep of the ~19.7k-page catalogue would burn the
+// 100k/day Workers quota that /v1 and /mcp also live on — the failure
+// mode that deleted the old always-on _middleware.
+const BACKEND = "https://goldenprice-backend.onrender.com";
+const CRAWLER_UA = /whatsapp|facebookexternalhit|facebookcatalog|meta-externalagent|twitterbot|telegrambot|slackbot|discordbot|linkedinbot|pinterestbot|redditbot|skypeuripreview|vkshare|embedly|iframely|bluesky|mastodon/i;
+
+// Mirror of the backend's prefersHtml (card.js): HTML only when
+// text/html is the request's preferred media type. The cache variant
+// must split exactly where the backend's negotiation splits.
+function prefersHtml(accept) {
+  if (!accept) return false;
+  let html = null, img = null;
+  accept.split(",").forEach((part, i) => {
+    const [type, ...params] = part.trim().split(";");
+    let q = 1;
+    for (const p of params) { const m = /q=([0-9.]+)/.exec(p.trim()); if (m) q = parseFloat(m[1]); }
+    const ty = type.trim().toLowerCase();
+    const better = (cur) => !cur || q > cur.q || (q === cur.q && i < cur.i);
+    if (ty === "text/html") { if (better(html)) html = { q, i }; }
+    else if (ty === "image/*" || ty === "image/png" || ty === "*/*") { if (better(img)) img = { q, i }; }
   });
-  const headers = new Headers(res.headers);
-  if (!headers.has("cache-control")) headers.set("cache-control", "public, max-age=300");
-  return new Response(res.body, { status: res.status, headers });
+  if (!html) return false;
+  if (!img) return true;
+  return html.q > img.q || (html.q === img.q && html.i < img.i);
+}
+
+export async function onRequest(context) {
+  const { request } = context;
+  const url = new URL(request.url);
+  const cfIp = request.headers.get("cf-connecting-ip");
+  const shareMatch = /^\/api\/card\/([a-z]{2})\/([a-z0-9-]+)$/.exec(url.pathname);
+
+  if (shareMatch && request.method === "GET") {
+    const [, cc, slug] = shareMatch;
+    const ua = request.headers.get("user-agent") || "";
+    if (!CRAWLER_UA.test(ua)) {
+      // Human tap → the asset page itself. `back` is the exact path the
+      // sharer was on (tail assets live at /<lang>/p/<slug>/); it is
+      // honoured only when it is a same-site path inside the share's own
+      // language tree — anything else falls back to the canonical
+      // per-country asset path. No scheme, host or dot segments can
+      // pass the pattern, so this cannot become an open redirect.
+      const langRaw = url.searchParams.get("lang") || "";
+      const lang = /^[a-z]{2}(-[a-z]{2})?$/.test(langRaw) ? langRaw : "en";
+      const back = url.searchParams.get("back") || "";
+      const backOk = /^\/[a-z]{2}(-[a-z]{2})?\/[a-z0-9][a-z0-9\-/]*\/$/.test(back) && !back.includes("//") && back.startsWith(`/${lang}/`);
+      const target = backOk ? back : `/${lang}/${cc}/${slug}/`;
+      return new Response(null, {
+        status: 302,
+        headers: { location: new URL(target, url.origin).toString(), "cache-control": "no-store", vary: "User-Agent" },
+      });
+    }
+    // Preview crawler: fall through to the proxy below, which fetches
+    // the backend's share document (Accept forced to text/html, the
+    // function-only `back` parameter stripped).
+  }
+
+  const isShareCrawler = !!shareMatch && request.method === "GET";
+  const upstream = new URL(url.pathname, BACKEND);
+  for (const [k, v] of url.searchParams) if (!(isShareCrawler && k === "back")) upstream.searchParams.append(k, v);
+  const accept = isShareCrawler ? "text/html" : request.headers.get("accept") || "image/png,*/*";
+  const headers = { accept };
+  if (cfIp) headers["x-forwarded-for"] = cfIp;
+
+  // Edge cache: GET only, one entry per negotiation variant. The share
+  // key drops `back` (a function-only parameter the document ignores).
+  const variant = isShareCrawler ? "share" : prefersHtml(accept) ? "html" : "img";
+  let cache = null, cacheKey = null;
+  if (request.method === "GET" && typeof caches !== "undefined" && caches.default) {
+    cache = caches.default;
+    const keyParams = new URLSearchParams(url.search);
+    if (isShareCrawler) keyParams.delete("back");
+    const keyQs = keyParams.toString();
+    cacheKey = new Request(`https://card-cache.internal/${variant}${url.pathname}${keyQs ? `?${keyQs}` : ""}`, { method: "GET" });
+    const hit = await cache.match(cacheKey);
+    if (hit) return hit;
+  }
+
+  const res = await fetch(upstream.toString(), { method: request.method, headers });
+  const out = new Headers(res.headers);
+  if (!out.has("cache-control")) out.set("cache-control", "public, max-age=300");
+  if (isShareCrawler) out.set("vary", "User-Agent");
+  const response = new Response(res.body, { status: res.status, headers: out });
+  if (cache && res.status === 200) {
+    const put = cache.put(cacheKey, response.clone());
+    if (typeof context.waitUntil === "function") context.waitUntil(put); else await put;
+  }
+  return response;
 }

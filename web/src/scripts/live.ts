@@ -2,7 +2,7 @@
 // The page is already complete HTML without this script (first paint = build-time data).
 import { ASSETS, perUnit, TROY_OZ_G } from "../data/assets";
 import { COUNTRIES } from "../data/countries";
-import { registerDict } from "../i18n/ui";
+import { registerDict, t, assetLabel } from "../i18n/ui";
 import { fmt, pct } from "../lib/format";
 import { adSlotHtml } from "../lib/ads";
 import { renderBarLadder, renderBars, renderCurrencies, renderHero, renderHomeCatRest, renderMarkets, renderMarketsAll, renderRates, renderShopTable, renderSide, renderStats, renderTicker, renderUsed, renderWatchlist, renderWeights, local, type Ctx, renderBrief } from "../lib/render";
@@ -144,27 +144,56 @@ if (page) {
   }
   renderWlStrip();
 
-  // Share button (asset pages): share the live price-card URL
-  // (data-card — the same URL the page's og:image points at). That URL
-  // content-negotiates on the backend (card.js, Vary: Accept): messaging
-  // crawlers receive the pure PNG in this page's language and currency,
-  // while a human opening the link in a browser gets the card landing
-  // page — the image plus a clear button back into the site. Do NOT
-  // "simplify" this to location.href: sharing the page URL made shares
-  // arrive as a bare link with no card at all (owner-reported live,
-  // 2026-12-06). Native share sheet where available, clipboard copy with
-  // a brief ✓ confirmation otherwise.
+  // Share button (asset pages): shares the card route's share endpoint
+  // for this page — /api/card/<cc>/<slug> on this page's own host,
+  // carrying the visitor's LIVE context built at click time: the page
+  // language, the unit selected right now (the `unit` state the toggle
+  // buttons maintain), the gold calculator's karat when the visitor
+  // changed it away from its 21K markup default, and `back` = this
+  // page's path. The Pages Function at that route splits the audience:
+  // preview crawlers (WhatsApp, X, Telegram…) receive an OG document
+  // whose og:image is the card PNG in exactly this context and whose
+  // og:title names the selected unit, so the share renders as the
+  // premium card; a human tap is 302'd to `back`, so recipients land on
+  // this very page — never on a bare image or an intermediate document.
+  // The share title is rebuilt from the dictionary title template with
+  // the live unit, so the message text matches the card.
+  // History: sharing the raw .png URL (the v2 behaviour) stranded
+  // recipients on a bare image, and on a {"error":"too many requests"}
+  // JSON once the shared-egress card limiter filled (owner report
+  // 2026-12-08); sharing the page URL (pre-2026-12-06) lost the
+  // sharer's unit context, because the page's og:image is the
+  // default-unit card.
   const shareBtn = $("share-btn") as HTMLButtonElement | null;
   if (shareBtn && boot.view === "asset") {
     shareBtn.addEventListener("click", async () => {
-      const card = shareBtn.dataset.card || location.href;
-      const title = shareBtn.dataset.title || document.title;
+      const q = new URLSearchParams({ lang: boot.lang });
+      // Karat context (gold only — the only asset with karats): #gc-k is
+      // the gold calculator's karat select, markup-defaulted to 21K, so
+      // only a deliberate change counts as share context. A karat quote
+      // is per-gram, so it pins the URL's unit too (the backend applies
+      // the same rule).
+      const kSel = $("gc-k") as HTMLSelectElement | null;
+      const karat = asset.karats && kSel && kSel.value !== "21" ? kSel.value : null;
+      q.set("unit", karat ? "gram" : unit);
+      if (karat) q.set("karat", karat);
+      q.set("back", location.pathname);
+      const shareUrl = `${location.origin}/api/card/${boot.cc.toLowerCase()}/${asset.slug}?${q}`;
+      let title = shareBtn.dataset.title || document.title;
+      try {
+        const tplKey = asset.tail ? "tail_title" : asset.kind === "index" ? "title_idx" : "title";
+        const st = await loadStatic().catch(() => null);
+        const cn = st?.countries?.find((x: any) => x.code === boot.cc)?.name ?? country.name;
+        const uLabel = karat ? `${t(boot.lang, "u_gram")} · ${karat}K` : t(boot.lang, `u_${unit}`);
+        const built = t(boot.lang, tplKey, { a: assetLabel(boot.lang, asset.slug, asset.name), country: cn, u: uLabel, cur: country.cur });
+        if (built && built !== tplKey) title = built;
+      } catch { /* dicts/statics unavailable: keep the build-time title */ }
       if (navigator.share) {
-        try { await navigator.share({ title, text: title, url: card }); track("share", { method: "web_share", asset: asset.sym }); } catch { /* user dismissed */ }
+        try { await navigator.share({ title, text: title, url: shareUrl }); track("share", { method: "web_share", asset: asset.sym }); } catch { /* user dismissed */ }
         return;
       }
       try {
-        await navigator.clipboard.writeText(card);
+        await navigator.clipboard.writeText(shareUrl);
         track("share", { method: "clipboard", asset: asset.sym });
         const span = shareBtn.querySelector("span");
         if (span) { const old = span.textContent; span.textContent = "✓"; setTimeout(() => { span.textContent = old; }, 1600); }
