@@ -14613,6 +14613,822 @@
    "evidence": "Layer C composePhrases output from the language's own dict kw vocabulary (kw2.ts agri intent set: F1,F1C,F2,F3U,F7U,F7C — country variant F1C excluded here as it is combo-rendered); provenance: composed-not-mined",
    "mined_at": "2026-12-06",
    "satisfiable_by": "chart/history surfaces (asset page)"
+  },
+  {
+   "text": "цена Живой скот сегодня Казахстан",
+   "lang": "ru",
+   "markets": [
+    "KZ"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/kz/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот Казахстан",
+   "lang": "ru",
+   "markets": [
+    "KZ"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/kz/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот онлайн Казахстан",
+   "lang": "ru",
+   "markets": [
+    "KZ"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/kz/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот график Казахстан",
+   "lang": "ru",
+   "markets": [
+    "KZ"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/kz/live-cattle/)"
+  },
+  {
+   "text": "τιμή Ζωντανά βοοειδή σήμερα Ελλάδα",
+   "lang": "el",
+   "markets": [
+    "GR"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo el-gr per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/el/gr/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "τιμή Ζωντανά βοοειδή Ελλάδα",
+   "lang": "el",
+   "markets": [
+    "GR"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo el-gr per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/el/gr/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "τιμή Ζωντανά βοοειδή ζωντανή Ελλάδα",
+   "lang": "el",
+   "markets": [
+    "GR"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo el-gr per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/el/gr/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "τιμή Ζωντανά βοοειδή γράφημα Ελλάδα",
+   "lang": "el",
+   "markets": [
+    "GR"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo el-gr per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/el/gr/live-cattle/)"
+  },
+  {
+   "text": "ціна Живий скот сьогодні Україна",
+   "lang": "uk",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo uk-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/uk/ua/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "ціна Живий скот Україна",
+   "lang": "uk",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo uk-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/uk/ua/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "ціна Живий скот онлайн Україна",
+   "lang": "uk",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo uk-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/uk/ua/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "ціна Живий скот графік Україна",
+   "lang": "uk",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo uk-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/uk/ua/live-cattle/)"
+  },
+  {
+   "text": "цена Живой скот сегодня Украина",
+   "lang": "ru",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ua/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот Украина",
+   "lang": "ru",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ua/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот онлайн Украина",
+   "lang": "ru",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ua/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот график Украина",
+   "lang": "ru",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/ua/live-cattle/)"
+  },
+  {
+   "text": "цена Живой скот сегодня Россия",
+   "lang": "ru",
+   "markets": [
+    "RU"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ru per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ru/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот Россия",
+   "lang": "ru",
+   "markets": [
+    "RU"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ru per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ru/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот онлайн Россия",
+   "lang": "ru",
+   "markets": [
+    "RU"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ru per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ru/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот график Россия",
+   "lang": "ru",
+   "markets": [
+    "RU"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ru per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/ru/live-cattle/)"
+  },
+  {
+   "text": "cena Živý skot dnes Česko",
+   "lang": "cs",
+   "markets": [
+    "CZ"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo cs-cz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/cs/cz/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "cena Živý skot Česko",
+   "lang": "cs",
+   "markets": [
+    "CZ"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo cs-cz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/cs/cz/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "cena Živý skot živě Česko",
+   "lang": "cs",
+   "markets": [
+    "CZ"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo cs-cz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/cs/cz/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "cena Živý skot graf Česko",
+   "lang": "cs",
+   "markets": [
+    "CZ"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo cs-cz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/cs/cz/live-cattle/)"
+  },
+  {
+   "text": "цена Живой скот сегодня Израиль",
+   "lang": "ru",
+   "markets": [
+    "IL"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-il per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/il/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот Израиль",
+   "lang": "ru",
+   "markets": [
+    "IL"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-il per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/il/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот онлайн Израиль",
+   "lang": "ru",
+   "markets": [
+    "IL"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-il per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/il/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот график Израиль",
+   "lang": "ru",
+   "markets": [
+    "IL"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-il per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/il/live-cattle/)"
+  },
+  {
+   "text": "τιμή Ζωντανά βοοειδή σήμερα Κύπρος",
+   "lang": "el",
+   "markets": [
+    "CY"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo el-cy per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/el/cy/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "τιμή Ζωντανά βοοειδή Κύπρος",
+   "lang": "el",
+   "markets": [
+    "CY"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo el-cy per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/el/cy/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "τιμή Ζωντανά βοοειδή ζωντανή Κύπρος",
+   "lang": "el",
+   "markets": [
+    "CY"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo el-cy per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/el/cy/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "τιμή Ζωντανά βοοειδή γράφημα Κύπρος",
+   "lang": "el",
+   "markets": [
+    "CY"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo el-cy per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/el/cy/live-cattle/)"
+  },
+  {
+   "text": "цена Живой скот сегодня Беларусь",
+   "lang": "ru",
+   "markets": [
+    "BY"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-by per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/by/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот Беларусь",
+   "lang": "ru",
+   "markets": [
+    "BY"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-by per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/by/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот онлайн Беларусь",
+   "lang": "ru",
+   "markets": [
+    "BY"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-by per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/by/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот график Беларусь",
+   "lang": "ru",
+   "markets": [
+    "BY"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-by per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/by/live-cattle/)"
+  },
+  {
+   "text": "цена Живой скот сегодня Узбекистан",
+   "lang": "ru",
+   "markets": [
+    "UZ"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-uz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/uz/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот Узбекистан",
+   "lang": "ru",
+   "markets": [
+    "UZ"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-uz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/uz/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот онлайн Узбекистан",
+   "lang": "ru",
+   "markets": [
+    "UZ"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-uz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/uz/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот график Узбекистан",
+   "lang": "ru",
+   "markets": [
+    "UZ"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-uz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/uz/live-cattle/)"
+  },
+  {
+   "text": "цена Живой скот сегодня Азербайджан",
+   "lang": "ru",
+   "markets": [
+    "AZ"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-az per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/az/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот Азербайджан",
+   "lang": "ru",
+   "markets": [
+    "AZ"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-az per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/az/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот онлайн Азербайджан",
+   "lang": "ru",
+   "markets": [
+    "AZ"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-az per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/az/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот график Азербайджан",
+   "lang": "ru",
+   "markets": [
+    "AZ"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-az per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/az/live-cattle/)"
+  },
+  {
+   "text": "цена Живой скот сегодня Грузия",
+   "lang": "ru",
+   "markets": [
+    "GE"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ge per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ge/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот Грузия",
+   "lang": "ru",
+   "markets": [
+    "GE"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ge per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ge/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот онлайн Грузия",
+   "lang": "ru",
+   "markets": [
+    "GE"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ge per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ge/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот график Грузия",
+   "lang": "ru",
+   "markets": [
+    "GE"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ge per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/ge/live-cattle/)"
+  },
+  {
+   "text": "цена Живой скот сегодня Армения",
+   "lang": "ru",
+   "markets": [
+    "AM"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-am per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/am/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот Армения",
+   "lang": "ru",
+   "markets": [
+    "AM"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-am per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/am/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот онлайн Армения",
+   "lang": "ru",
+   "markets": [
+    "AM"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-am per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/am/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот график Армения",
+   "lang": "ru",
+   "markets": [
+    "AM"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-am per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/am/live-cattle/)"
+  },
+  {
+   "text": "цена Живой скот сегодня Киргизия",
+   "lang": "ru",
+   "markets": [
+    "KG"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kg per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/kg/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот Киргизия",
+   "lang": "ru",
+   "markets": [
+    "KG"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kg per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/kg/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот онлайн Киргизия",
+   "lang": "ru",
+   "markets": [
+    "KG"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kg per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/kg/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот график Киргизия",
+   "lang": "ru",
+   "markets": [
+    "KG"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kg per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/kg/live-cattle/)"
+  },
+  {
+   "text": "цена Живой скот сегодня Молдова",
+   "lang": "ru",
+   "markets": [
+    "MD"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-md per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/md/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот Молдова",
+   "lang": "ru",
+   "markets": [
+    "MD"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-md per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/md/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот онлайн Молдова",
+   "lang": "ru",
+   "markets": [
+    "MD"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-md per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/md/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот график Молдова",
+   "lang": "ru",
+   "markets": [
+    "MD"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-md per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/md/live-cattle/)"
+  },
+  {
+   "text": "цена Живой скот сегодня Таджикистан",
+   "lang": "ru",
+   "markets": [
+    "TJ"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tj per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/tj/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот Таджикистан",
+   "lang": "ru",
+   "markets": [
+    "TJ"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tj per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/tj/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот онлайн Таджикистан",
+   "lang": "ru",
+   "markets": [
+    "TJ"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tj per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/tj/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот график Таджикистан",
+   "lang": "ru",
+   "markets": [
+    "TJ"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tj per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/tj/live-cattle/)"
+  },
+  {
+   "text": "цена Живой скот сегодня Туркменистан",
+   "lang": "ru",
+   "markets": [
+    "TM"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tm per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/tm/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот Туркменистан",
+   "lang": "ru",
+   "markets": [
+    "TM"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tm per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/tm/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот онлайн Туркменистан",
+   "lang": "ru",
+   "markets": [
+    "TM"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tm per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/tm/live-cattle/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Живой скот график Туркменистан",
+   "lang": "ru",
+   "markets": [
+    "TM"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tm per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/tm/live-cattle/)"
   }
  ],
  "local_forms": [],
@@ -14671,9 +15487,10 @@
   "generated": "2026-12-07",
   "cells_total": 704,
   "cells_covered_before": 687,
-  "cells_covered_after": 687,
-  "phrases_added": 0,
+  "cells_covered_after": 704,
+  "phrases_added": 68,
   "markets_extended": 0,
-  "names_completed": 0
+  "names_completed": 0,
+  "composition_opened": "2026-12-08 — composition opened for ru/uk/pl/cs/el (owner decision 2026-12-08); five-language cells filled with the engine's existing composition families"
  }
 }
