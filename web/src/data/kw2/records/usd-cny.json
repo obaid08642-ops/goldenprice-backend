@@ -11938,6 +11938,150 @@
    "evidence": "Layer C composePhrases output (forex intents include F7F in intents.ts); provenance: composed-not-mined",
    "mined_at": "2026-12-06",
    "satisfiable_by": "DENIED: no forecast surface for forex assets (gold-only F7f exception); isDenied verified"
+  },
+  {
+   "text": "cena USD/CNY kurs Wielka Brytania",
+   "lang": "pl",
+   "markets": [
+    "GB"
+   ],
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-gb per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/pl/gb/usd-cny/) — Popular Searches/related"
+  },
+  {
+   "text": "cena USD/CNY kurs dziś Wielka Brytania",
+   "lang": "pl",
+   "markets": [
+    "GB"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,today,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-gb per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/pl/gb/usd-cny/) — Popular Searches/related"
+  },
+  {
+   "text": "cena USD/CNY kurs wykres Wielka Brytania",
+   "lang": "pl",
+   "markets": [
+    "GB"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-gb per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/pl/gb/usd-cny/)"
+  },
+  {
+   "text": "cena USD/CNY kurs Polska",
+   "lang": "pl",
+   "markets": [
+    "PL"
+   ],
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-pl per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/pl/pl/usd-cny/) — Popular Searches/related"
+  },
+  {
+   "text": "cena USD/CNY kurs dziś Polska",
+   "lang": "pl",
+   "markets": [
+    "PL"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,today,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-pl per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/pl/pl/usd-cny/) — Popular Searches/related"
+  },
+  {
+   "text": "cena USD/CNY kurs wykres Polska",
+   "lang": "pl",
+   "markets": [
+    "PL"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-pl per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/pl/pl/usd-cny/)"
+  },
+  {
+   "text": "τιμή USD/CNY ισοτιμία Ελλάδα",
+   "lang": "el",
+   "markets": [
+    "GR"
+   ],
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,country) over dict kw vocab + Intl.DisplayNames country name; combo el-gr per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/el/gr/usd-cny/) — Popular Searches/related"
+  },
+  {
+   "text": "τιμή USD/CNY ισοτιμία σήμερα Ελλάδα",
+   "lang": "el",
+   "markets": [
+    "GR"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,today,country) over dict kw vocab + Intl.DisplayNames country name; combo el-gr per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/el/gr/usd-cny/) — Popular Searches/related"
+  },
+  {
+   "text": "τιμή USD/CNY ισοτιμία γράφημα Ελλάδα",
+   "lang": "el",
+   "markets": [
+    "GR"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo el-gr per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/el/gr/usd-cny/)"
+  },
+  {
+   "text": "τιμή USD/CNY ισοτιμία Κύπρος",
+   "lang": "el",
+   "markets": [
+    "CY"
+   ],
+   "intent": "F8",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,country) over dict kw vocab + Intl.DisplayNames country name; combo el-cy per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/el/cy/usd-cny/) — Popular Searches/related"
+  },
+  {
+   "text": "τιμή USD/CNY ισοτιμία σήμερα Κύπρος",
+   "lang": "el",
+   "markets": [
+    "CY"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,today,country) over dict kw vocab + Intl.DisplayNames country name; combo el-cy per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/el/cy/usd-cny/) — Popular Searches/related"
+  },
+  {
+   "text": "τιμή USD/CNY ισοτιμία γράφημα Κύπρος",
+   "lang": "el",
+   "markets": [
+    "CY"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,rate,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo el-cy per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/el/cy/usd-cny/)"
   }
  ],
  "local_forms": [],
@@ -11995,9 +12139,10 @@
   "generated": "2026-12-07",
   "cells_total": 704,
   "cells_covered_before": 700,
-  "cells_covered_after": 700,
-  "phrases_added": 0,
+  "cells_covered_after": 704,
+  "phrases_added": 12,
   "markets_extended": 0,
-  "names_completed": 0
+  "names_completed": 0,
+  "composition_opened": "2026-12-08 — composition opened for ru/uk/pl/cs/el (owner decision 2026-12-08); five-language cells filled with the engine's existing composition families"
  }
 }

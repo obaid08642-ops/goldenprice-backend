@@ -10158,6 +10158,918 @@
    "evidence": "Layer C composePhrases output from the language's own dict kw vocabulary (kw2.ts stock/index intent set F1/F1C/F2/F7C/F7N; country-free variants recorded here, F1C country variant composes per-combo at render); provenance: composed-not-mined",
    "mined_at": "2026-12-06",
    "satisfiable_by": "chart/history surfaces (asset page)"
+  },
+  {
+   "text": "цена EGX 30 сегодня Казахстан",
+   "lang": "ru",
+   "markets": [
+    "KZ"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/kz/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 Казахстан",
+   "lang": "ru",
+   "markets": [
+    "KZ"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/kz/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 онлайн Казахстан",
+   "lang": "ru",
+   "markets": [
+    "KZ"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/kz/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 график Казахстан",
+   "lang": "ru",
+   "markets": [
+    "KZ"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/kz/egx30/)"
+  },
+  {
+   "text": "cena EGX 30 dziś Wielka Brytania",
+   "lang": "pl",
+   "markets": [
+    "GB"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-gb per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/pl/gb/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "cena EGX 30 Wielka Brytania",
+   "lang": "pl",
+   "markets": [
+    "GB"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-gb per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/pl/gb/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "cena EGX 30 online Wielka Brytania",
+   "lang": "pl",
+   "markets": [
+    "GB"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-gb per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/pl/gb/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "cena EGX 30 wykres Wielka Brytania",
+   "lang": "pl",
+   "markets": [
+    "GB"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-gb per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/pl/gb/egx30/)"
+  },
+  {
+   "text": "cena EGX 30 dziś Polska",
+   "lang": "pl",
+   "markets": [
+    "PL"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-pl per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/pl/pl/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "cena EGX 30 Polska",
+   "lang": "pl",
+   "markets": [
+    "PL"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-pl per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/pl/pl/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "cena EGX 30 online Polska",
+   "lang": "pl",
+   "markets": [
+    "PL"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-pl per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/pl/pl/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "cena EGX 30 wykres Polska",
+   "lang": "pl",
+   "markets": [
+    "PL"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-pl per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/pl/pl/egx30/)"
+  },
+  {
+   "text": "τιμή EGX 30 σήμερα Ελλάδα",
+   "lang": "el",
+   "markets": [
+    "GR"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo el-gr per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/el/gr/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "τιμή EGX 30 Ελλάδα",
+   "lang": "el",
+   "markets": [
+    "GR"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo el-gr per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/el/gr/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "τιμή EGX 30 ζωντανή Ελλάδα",
+   "lang": "el",
+   "markets": [
+    "GR"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo el-gr per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/el/gr/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "τιμή EGX 30 γράφημα Ελλάδα",
+   "lang": "el",
+   "markets": [
+    "GR"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo el-gr per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/el/gr/egx30/)"
+  },
+  {
+   "text": "ціна EGX 30 сьогодні Україна",
+   "lang": "uk",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo uk-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/uk/ua/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "ціна EGX 30 Україна",
+   "lang": "uk",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo uk-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/uk/ua/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "ціна EGX 30 онлайн Україна",
+   "lang": "uk",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo uk-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/uk/ua/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "ціна EGX 30 графік Україна",
+   "lang": "uk",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo uk-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/uk/ua/egx30/)"
+  },
+  {
+   "text": "цена EGX 30 сегодня Украина",
+   "lang": "ru",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ua/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 Украина",
+   "lang": "ru",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ua/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 онлайн Украина",
+   "lang": "ru",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ua/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 график Украина",
+   "lang": "ru",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/ua/egx30/)"
+  },
+  {
+   "text": "цена EGX 30 сегодня Россия",
+   "lang": "ru",
+   "markets": [
+    "RU"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ru per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ru/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 Россия",
+   "lang": "ru",
+   "markets": [
+    "RU"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ru per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ru/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 онлайн Россия",
+   "lang": "ru",
+   "markets": [
+    "RU"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ru per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ru/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 график Россия",
+   "lang": "ru",
+   "markets": [
+    "RU"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ru per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/ru/egx30/)"
+  },
+  {
+   "text": "cena EGX 30 dnes Česko",
+   "lang": "cs",
+   "markets": [
+    "CZ"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo cs-cz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/cs/cz/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "cena EGX 30 Česko",
+   "lang": "cs",
+   "markets": [
+    "CZ"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo cs-cz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/cs/cz/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "cena EGX 30 živě Česko",
+   "lang": "cs",
+   "markets": [
+    "CZ"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo cs-cz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/cs/cz/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "cena EGX 30 graf Česko",
+   "lang": "cs",
+   "markets": [
+    "CZ"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo cs-cz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/cs/cz/egx30/)"
+  },
+  {
+   "text": "цена EGX 30 сегодня Израиль",
+   "lang": "ru",
+   "markets": [
+    "IL"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-il per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/il/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 Израиль",
+   "lang": "ru",
+   "markets": [
+    "IL"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-il per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/il/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 онлайн Израиль",
+   "lang": "ru",
+   "markets": [
+    "IL"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-il per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/il/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 график Израиль",
+   "lang": "ru",
+   "markets": [
+    "IL"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-il per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/il/egx30/)"
+  },
+  {
+   "text": "τιμή EGX 30 σήμερα Κύπρος",
+   "lang": "el",
+   "markets": [
+    "CY"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo el-cy per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/el/cy/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "τιμή EGX 30 Κύπρος",
+   "lang": "el",
+   "markets": [
+    "CY"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo el-cy per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/el/cy/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "τιμή EGX 30 ζωντανή Κύπρος",
+   "lang": "el",
+   "markets": [
+    "CY"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo el-cy per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/el/cy/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "τιμή EGX 30 γράφημα Κύπρος",
+   "lang": "el",
+   "markets": [
+    "CY"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo el-cy per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/el/cy/egx30/)"
+  },
+  {
+   "text": "цена EGX 30 сегодня Беларусь",
+   "lang": "ru",
+   "markets": [
+    "BY"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-by per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/by/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 Беларусь",
+   "lang": "ru",
+   "markets": [
+    "BY"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-by per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/by/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 онлайн Беларусь",
+   "lang": "ru",
+   "markets": [
+    "BY"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-by per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/by/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 график Беларусь",
+   "lang": "ru",
+   "markets": [
+    "BY"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-by per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/by/egx30/)"
+  },
+  {
+   "text": "цена EGX 30 сегодня Узбекистан",
+   "lang": "ru",
+   "markets": [
+    "UZ"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-uz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/uz/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 Узбекистан",
+   "lang": "ru",
+   "markets": [
+    "UZ"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-uz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/uz/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 онлайн Узбекистан",
+   "lang": "ru",
+   "markets": [
+    "UZ"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-uz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/uz/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 график Узбекистан",
+   "lang": "ru",
+   "markets": [
+    "UZ"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-uz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/uz/egx30/)"
+  },
+  {
+   "text": "цена EGX 30 сегодня Азербайджан",
+   "lang": "ru",
+   "markets": [
+    "AZ"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-az per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/az/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 Азербайджан",
+   "lang": "ru",
+   "markets": [
+    "AZ"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-az per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/az/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 онлайн Азербайджан",
+   "lang": "ru",
+   "markets": [
+    "AZ"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-az per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/az/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 график Азербайджан",
+   "lang": "ru",
+   "markets": [
+    "AZ"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-az per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/az/egx30/)"
+  },
+  {
+   "text": "цена EGX 30 сегодня Грузия",
+   "lang": "ru",
+   "markets": [
+    "GE"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ge per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ge/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 Грузия",
+   "lang": "ru",
+   "markets": [
+    "GE"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ge per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ge/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 онлайн Грузия",
+   "lang": "ru",
+   "markets": [
+    "GE"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ge per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ge/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 график Грузия",
+   "lang": "ru",
+   "markets": [
+    "GE"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ge per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/ge/egx30/)"
+  },
+  {
+   "text": "цена EGX 30 сегодня Армения",
+   "lang": "ru",
+   "markets": [
+    "AM"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-am per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/am/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 Армения",
+   "lang": "ru",
+   "markets": [
+    "AM"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-am per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/am/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 онлайн Армения",
+   "lang": "ru",
+   "markets": [
+    "AM"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-am per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/am/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 график Армения",
+   "lang": "ru",
+   "markets": [
+    "AM"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-am per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/am/egx30/)"
+  },
+  {
+   "text": "цена EGX 30 сегодня Киргизия",
+   "lang": "ru",
+   "markets": [
+    "KG"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kg per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/kg/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 Киргизия",
+   "lang": "ru",
+   "markets": [
+    "KG"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kg per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/kg/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 онлайн Киргизия",
+   "lang": "ru",
+   "markets": [
+    "KG"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kg per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/kg/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 график Киргизия",
+   "lang": "ru",
+   "markets": [
+    "KG"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kg per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/kg/egx30/)"
+  },
+  {
+   "text": "цена EGX 30 сегодня Молдова",
+   "lang": "ru",
+   "markets": [
+    "MD"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-md per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/md/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 Молдова",
+   "lang": "ru",
+   "markets": [
+    "MD"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-md per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/md/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 онлайн Молдова",
+   "lang": "ru",
+   "markets": [
+    "MD"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-md per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/md/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 график Молдова",
+   "lang": "ru",
+   "markets": [
+    "MD"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-md per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/md/egx30/)"
+  },
+  {
+   "text": "цена EGX 30 сегодня Таджикистан",
+   "lang": "ru",
+   "markets": [
+    "TJ"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tj per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/tj/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 Таджикистан",
+   "lang": "ru",
+   "markets": [
+    "TJ"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tj per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/tj/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 онлайн Таджикистан",
+   "lang": "ru",
+   "markets": [
+    "TJ"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tj per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/tj/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 график Таджикистан",
+   "lang": "ru",
+   "markets": [
+    "TJ"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tj per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/tj/egx30/)"
+  },
+  {
+   "text": "цена EGX 30 сегодня Туркменистан",
+   "lang": "ru",
+   "markets": [
+    "TM"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tm per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/tm/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 Туркменистан",
+   "lang": "ru",
+   "markets": [
+    "TM"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tm per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/tm/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 онлайн Туркменистан",
+   "lang": "ru",
+   "markets": [
+    "TM"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tm per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/tm/egx30/) — Popular Searches/related"
+  },
+  {
+   "text": "цена EGX 30 график Туркменистан",
+   "lang": "ru",
+   "markets": [
+    "TM"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tm per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/tm/egx30/)"
   }
  ],
  "local_forms": [
@@ -10232,10 +11144,11 @@
   "generated": "2026-12-07",
   "cells_total": 704,
   "cells_covered_before": 685,
-  "cells_covered_after": 685,
-  "phrases_added": 0,
+  "cells_covered_after": 704,
+  "phrases_added": 76,
   "markets_extended": 0,
-  "names_completed": 0
+  "names_completed": 0,
+  "composition_opened": "2026-12-08 — composition opened for ru/uk/pl/cs/el (owner decision 2026-12-08); five-language cells filled with the engine's existing composition families"
  },
  "gap_denied_reaudit": {
   "date": "2026-12-07",

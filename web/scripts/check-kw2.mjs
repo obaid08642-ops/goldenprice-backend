@@ -31,10 +31,13 @@ for (const f of kw2Files) if (/^[a-z]{2,3}-[a-z]{2}\.(json|ts)$/.test(f)) fail(`
 for (const f of ["intents.ts", "local-forms.json", "cities.json", "denylist.json", "questions.json"]) if (!kw2Files.includes(f)) fail(`kw2/${f} missing`);
 
 // --- 2. SKIP parity ---
-const skipOf = (src) => { const m = src.match(/SKIP\s*=\s*new Set\(\[([^\]]*)\]\)/) || src.match(/KW2_SKIP\s*=\s*new Set\(\[([^\]]*)\]\)/); return m ? [...m[1].matchAll(/"([a-z-]+)"/g)].map((x) => x[1]).sort().join(",") : null; };
+const skipOf = (src) => { const m = src.match(/SKIP\s*=\s*new Set(?:<[^>]*>)?\(\[([^\]]*)\]\)/) || src.match(/KW2_SKIP\s*=\s*new Set(?:<[^>]*>)?\(\[([^\]]*)\]\)/); return m ? [...m[1].matchAll(/"([a-z-]+)"/g)].map((x) => x[1]).sort().join(",") : null; };
 const skipA = skipOf(read("src/data/keywords.ts"));
 const skipB = skipOf(read("src/data/kw2.ts"));
-if (!skipA || skipA !== skipB) fail(`SKIP sets differ: keywords.ts=${skipA} kw2.ts=${skipB}`);
+// Parity is the guard; an empty set on BOTH sides is a legitimate state
+// (all languages opened 2026-12-08) — only a missing declaration or a
+// mismatch fails.
+if (skipA === null || skipB === null || skipA !== skipB) fail(`SKIP sets differ: keywords.ts=${skipA} kw2.ts=${skipB}`);
 
 // --- 3. tables parse + keys are real ---
 const load = (f) => { try { return JSON.parse(read(`src/data/kw2/${f}`)); } catch (e) { fail(`kw2/${f} is not valid JSON: ${e.message}`); return {}; } };
@@ -179,5 +182,5 @@ const deniedHitScoped = (lang, s, slug) => {
   if (!String(urRec?.intents?.F6 ?? "").includes("never")) fail("records/uranium.json: F6 disposition no longer records the never-render policy (guard anchor lost)");
 }
 
-console.log(bad ? `check-kw2: ${bad} problem(s)` : `check-kw2: OK (${kw2Files.length} kw2 tables, SKIP=${skipA}, ${Object.keys(qs).filter((k) => !k.startsWith("_")).length} question-stem languages)`);
+console.log(bad ? `check-kw2: ${bad} problem(s)` : `check-kw2: OK (${kw2Files.length} kw2 tables, SKIP=${skipA || "(none)"}, ${Object.keys(qs).filter((k) => !k.startsWith("_")).length} question-stem languages)`);
 process.exit(bad ? 1 : 0);

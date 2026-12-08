@@ -19248,6 +19248,774 @@
    "evidence": "Layer C composePhrases output from the language's own dict kw vocabulary (kw2.ts stock/index intent set F1/F1C/F2/F7C/F7N; country-free variants recorded here, F1C country variant composes per-combo at render); provenance: composed-not-mined",
    "mined_at": "2026-12-06",
    "satisfiable_by": "chart/history surfaces (asset page)"
+  },
+  {
+   "text": "цена Apple сегодня Казахстан",
+   "lang": "ru",
+   "markets": [
+    "KZ"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/kz/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple Казахстан",
+   "lang": "ru",
+   "markets": [
+    "KZ"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/kz/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple онлайн Казахстан",
+   "lang": "ru",
+   "markets": [
+    "KZ"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/kz/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple график Казахстан",
+   "lang": "ru",
+   "markets": [
+    "KZ"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/kz/apple/)"
+  },
+  {
+   "text": "cena Apple dziś Wielka Brytania",
+   "lang": "pl",
+   "markets": [
+    "GB"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-gb per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/pl/gb/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "cena Apple Wielka Brytania",
+   "lang": "pl",
+   "markets": [
+    "GB"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-gb per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/pl/gb/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "cena Apple online Wielka Brytania",
+   "lang": "pl",
+   "markets": [
+    "GB"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-gb per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/pl/gb/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "cena Apple wykres Wielka Brytania",
+   "lang": "pl",
+   "markets": [
+    "GB"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-gb per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/pl/gb/apple/)"
+  },
+  {
+   "text": "cena Apple dziś Polska",
+   "lang": "pl",
+   "markets": [
+    "PL"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-pl per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/pl/pl/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "cena Apple Polska",
+   "lang": "pl",
+   "markets": [
+    "PL"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-pl per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/pl/pl/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "cena Apple online Polska",
+   "lang": "pl",
+   "markets": [
+    "PL"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-pl per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/pl/pl/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "cena Apple wykres Polska",
+   "lang": "pl",
+   "markets": [
+    "PL"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-pl per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/pl/pl/apple/)"
+  },
+  {
+   "text": "ціна Apple сьогодні Україна",
+   "lang": "uk",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo uk-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/uk/ua/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "ціна Apple Україна",
+   "lang": "uk",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo uk-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/uk/ua/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "ціна Apple онлайн Україна",
+   "lang": "uk",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo uk-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/uk/ua/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "ціна Apple графік Україна",
+   "lang": "uk",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo uk-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/uk/ua/apple/)"
+  },
+  {
+   "text": "цена Apple сегодня Украина",
+   "lang": "ru",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ua/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple Украина",
+   "lang": "ru",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ua/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple онлайн Украина",
+   "lang": "ru",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ua/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple график Украина",
+   "lang": "ru",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/ua/apple/)"
+  },
+  {
+   "text": "цена Apple сегодня Россия",
+   "lang": "ru",
+   "markets": [
+    "RU"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ru per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ru/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple Россия",
+   "lang": "ru",
+   "markets": [
+    "RU"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ru per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ru/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple онлайн Россия",
+   "lang": "ru",
+   "markets": [
+    "RU"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ru per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ru/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple график Россия",
+   "lang": "ru",
+   "markets": [
+    "RU"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ru per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/ru/apple/)"
+  },
+  {
+   "text": "цена Apple сегодня Израиль",
+   "lang": "ru",
+   "markets": [
+    "IL"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-il per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/il/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple Израиль",
+   "lang": "ru",
+   "markets": [
+    "IL"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-il per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/il/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple онлайн Израиль",
+   "lang": "ru",
+   "markets": [
+    "IL"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-il per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/il/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple график Израиль",
+   "lang": "ru",
+   "markets": [
+    "IL"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-il per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/il/apple/)"
+  },
+  {
+   "text": "цена Apple сегодня Беларусь",
+   "lang": "ru",
+   "markets": [
+    "BY"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-by per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/by/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple Беларусь",
+   "lang": "ru",
+   "markets": [
+    "BY"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-by per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/by/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple онлайн Беларусь",
+   "lang": "ru",
+   "markets": [
+    "BY"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-by per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/by/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple график Беларусь",
+   "lang": "ru",
+   "markets": [
+    "BY"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-by per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/by/apple/)"
+  },
+  {
+   "text": "цена Apple сегодня Узбекистан",
+   "lang": "ru",
+   "markets": [
+    "UZ"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-uz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/uz/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple Узбекистан",
+   "lang": "ru",
+   "markets": [
+    "UZ"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-uz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/uz/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple онлайн Узбекистан",
+   "lang": "ru",
+   "markets": [
+    "UZ"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-uz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/uz/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple график Узбекистан",
+   "lang": "ru",
+   "markets": [
+    "UZ"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-uz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/uz/apple/)"
+  },
+  {
+   "text": "цена Apple сегодня Азербайджан",
+   "lang": "ru",
+   "markets": [
+    "AZ"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-az per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/az/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple Азербайджан",
+   "lang": "ru",
+   "markets": [
+    "AZ"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-az per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/az/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple онлайн Азербайджан",
+   "lang": "ru",
+   "markets": [
+    "AZ"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-az per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/az/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple график Азербайджан",
+   "lang": "ru",
+   "markets": [
+    "AZ"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-az per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/az/apple/)"
+  },
+  {
+   "text": "цена Apple сегодня Грузия",
+   "lang": "ru",
+   "markets": [
+    "GE"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ge per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ge/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple Грузия",
+   "lang": "ru",
+   "markets": [
+    "GE"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ge per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ge/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple онлайн Грузия",
+   "lang": "ru",
+   "markets": [
+    "GE"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ge per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ge/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple график Грузия",
+   "lang": "ru",
+   "markets": [
+    "GE"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ge per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/ge/apple/)"
+  },
+  {
+   "text": "цена Apple сегодня Армения",
+   "lang": "ru",
+   "markets": [
+    "AM"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-am per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/am/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple Армения",
+   "lang": "ru",
+   "markets": [
+    "AM"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-am per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/am/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple онлайн Армения",
+   "lang": "ru",
+   "markets": [
+    "AM"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-am per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/am/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple график Армения",
+   "lang": "ru",
+   "markets": [
+    "AM"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-am per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/am/apple/)"
+  },
+  {
+   "text": "цена Apple сегодня Киргизия",
+   "lang": "ru",
+   "markets": [
+    "KG"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kg per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/kg/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple Киргизия",
+   "lang": "ru",
+   "markets": [
+    "KG"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kg per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/kg/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple онлайн Киргизия",
+   "lang": "ru",
+   "markets": [
+    "KG"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kg per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/kg/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple график Киргизия",
+   "lang": "ru",
+   "markets": [
+    "KG"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kg per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/kg/apple/)"
+  },
+  {
+   "text": "цена Apple сегодня Молдова",
+   "lang": "ru",
+   "markets": [
+    "MD"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-md per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/md/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple Молдова",
+   "lang": "ru",
+   "markets": [
+    "MD"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-md per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/md/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple онлайн Молдова",
+   "lang": "ru",
+   "markets": [
+    "MD"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-md per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/md/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple график Молдова",
+   "lang": "ru",
+   "markets": [
+    "MD"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-md per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/md/apple/)"
+  },
+  {
+   "text": "цена Apple сегодня Таджикистан",
+   "lang": "ru",
+   "markets": [
+    "TJ"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tj per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/tj/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple Таджикистан",
+   "lang": "ru",
+   "markets": [
+    "TJ"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tj per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/tj/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple онлайн Таджикистан",
+   "lang": "ru",
+   "markets": [
+    "TJ"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tj per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/tj/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple график Таджикистан",
+   "lang": "ru",
+   "markets": [
+    "TJ"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tj per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/tj/apple/)"
+  },
+  {
+   "text": "цена Apple сегодня Туркменистан",
+   "lang": "ru",
+   "markets": [
+    "TM"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tm per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/tm/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple Туркменистан",
+   "lang": "ru",
+   "markets": [
+    "TM"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tm per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/tm/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple онлайн Туркменистан",
+   "lang": "ru",
+   "markets": [
+    "TM"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tm per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/tm/apple/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Apple график Туркменистан",
+   "lang": "ru",
+   "markets": [
+    "TM"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tm per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/tm/apple/)"
   }
  ],
  "local_forms": [
@@ -19338,10 +20106,11 @@
   "generated": "2026-12-07",
   "cells_total": 704,
   "cells_covered_before": 688,
-  "cells_covered_after": 688,
-  "phrases_added": 0,
+  "cells_covered_after": 704,
+  "phrases_added": 64,
   "markets_extended": 0,
-  "names_completed": 0
+  "names_completed": 0,
+  "composition_opened": "2026-12-08 — composition opened for ru/uk/pl/cs/el (owner decision 2026-12-08); five-language cells filled with the engine's existing composition families"
  },
  "gap_denied_reaudit": {
   "date": "2026-12-07",

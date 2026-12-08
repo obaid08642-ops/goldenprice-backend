@@ -9214,6 +9214,918 @@
    "evidence": "Layer C composePhrases output from the language's own dict kw vocabulary (kw2.ts stock/index intent set F1/F1C/F2/F7C/F7N; country-free variants recorded here, F1C country variant composes per-combo at render); provenance: composed-not-mined",
    "mined_at": "2026-12-06",
    "satisfiable_by": "chart/history surfaces (asset page)"
+  },
+  {
+   "text": "цена Garanti BBVA сегодня Казахстан",
+   "lang": "ru",
+   "markets": [
+    "KZ"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/kz/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA Казахстан",
+   "lang": "ru",
+   "markets": [
+    "KZ"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/kz/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA онлайн Казахстан",
+   "lang": "ru",
+   "markets": [
+    "KZ"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/kz/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA график Казахстан",
+   "lang": "ru",
+   "markets": [
+    "KZ"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/kz/garanti-bbva/)"
+  },
+  {
+   "text": "cena Garanti BBVA dziś Wielka Brytania",
+   "lang": "pl",
+   "markets": [
+    "GB"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-gb per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/pl/gb/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "cena Garanti BBVA Wielka Brytania",
+   "lang": "pl",
+   "markets": [
+    "GB"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-gb per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/pl/gb/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "cena Garanti BBVA online Wielka Brytania",
+   "lang": "pl",
+   "markets": [
+    "GB"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-gb per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/pl/gb/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "cena Garanti BBVA wykres Wielka Brytania",
+   "lang": "pl",
+   "markets": [
+    "GB"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-gb per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/pl/gb/garanti-bbva/)"
+  },
+  {
+   "text": "cena Garanti BBVA dziś Polska",
+   "lang": "pl",
+   "markets": [
+    "PL"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-pl per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/pl/pl/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "cena Garanti BBVA Polska",
+   "lang": "pl",
+   "markets": [
+    "PL"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-pl per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/pl/pl/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "cena Garanti BBVA online Polska",
+   "lang": "pl",
+   "markets": [
+    "PL"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-pl per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/pl/pl/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "cena Garanti BBVA wykres Polska",
+   "lang": "pl",
+   "markets": [
+    "PL"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo pl-pl per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/pl/pl/garanti-bbva/)"
+  },
+  {
+   "text": "τιμή Garanti BBVA σήμερα Ελλάδα",
+   "lang": "el",
+   "markets": [
+    "GR"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo el-gr per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/el/gr/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "τιμή Garanti BBVA Ελλάδα",
+   "lang": "el",
+   "markets": [
+    "GR"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo el-gr per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/el/gr/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "τιμή Garanti BBVA ζωντανή Ελλάδα",
+   "lang": "el",
+   "markets": [
+    "GR"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo el-gr per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/el/gr/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "τιμή Garanti BBVA γράφημα Ελλάδα",
+   "lang": "el",
+   "markets": [
+    "GR"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo el-gr per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/el/gr/garanti-bbva/)"
+  },
+  {
+   "text": "ціна Garanti BBVA сьогодні Україна",
+   "lang": "uk",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo uk-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/uk/ua/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "ціна Garanti BBVA Україна",
+   "lang": "uk",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo uk-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/uk/ua/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "ціна Garanti BBVA онлайн Україна",
+   "lang": "uk",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo uk-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/uk/ua/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "ціна Garanti BBVA графік Україна",
+   "lang": "uk",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo uk-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/uk/ua/garanti-bbva/)"
+  },
+  {
+   "text": "цена Garanti BBVA сегодня Украина",
+   "lang": "ru",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ua/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA Украина",
+   "lang": "ru",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ua/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA онлайн Украина",
+   "lang": "ru",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ua/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA график Украина",
+   "lang": "ru",
+   "markets": [
+    "UA"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ua per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/ua/garanti-bbva/)"
+  },
+  {
+   "text": "цена Garanti BBVA сегодня Россия",
+   "lang": "ru",
+   "markets": [
+    "RU"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ru per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ru/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA Россия",
+   "lang": "ru",
+   "markets": [
+    "RU"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ru per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ru/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA онлайн Россия",
+   "lang": "ru",
+   "markets": [
+    "RU"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ru per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ru/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA график Россия",
+   "lang": "ru",
+   "markets": [
+    "RU"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ru per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/ru/garanti-bbva/)"
+  },
+  {
+   "text": "cena Garanti BBVA dnes Česko",
+   "lang": "cs",
+   "markets": [
+    "CZ"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo cs-cz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/cs/cz/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "cena Garanti BBVA Česko",
+   "lang": "cs",
+   "markets": [
+    "CZ"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo cs-cz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/cs/cz/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "cena Garanti BBVA živě Česko",
+   "lang": "cs",
+   "markets": [
+    "CZ"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo cs-cz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/cs/cz/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "cena Garanti BBVA graf Česko",
+   "lang": "cs",
+   "markets": [
+    "CZ"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo cs-cz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/cs/cz/garanti-bbva/)"
+  },
+  {
+   "text": "цена Garanti BBVA сегодня Израиль",
+   "lang": "ru",
+   "markets": [
+    "IL"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-il per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/il/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA Израиль",
+   "lang": "ru",
+   "markets": [
+    "IL"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-il per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/il/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA онлайн Израиль",
+   "lang": "ru",
+   "markets": [
+    "IL"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-il per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/il/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA график Израиль",
+   "lang": "ru",
+   "markets": [
+    "IL"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-il per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/il/garanti-bbva/)"
+  },
+  {
+   "text": "τιμή Garanti BBVA σήμερα Κύπρος",
+   "lang": "el",
+   "markets": [
+    "CY"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo el-cy per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/el/cy/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "τιμή Garanti BBVA Κύπρος",
+   "lang": "el",
+   "markets": [
+    "CY"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo el-cy per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/el/cy/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "τιμή Garanti BBVA ζωντανή Κύπρος",
+   "lang": "el",
+   "markets": [
+    "CY"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo el-cy per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/el/cy/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "τιμή Garanti BBVA γράφημα Κύπρος",
+   "lang": "el",
+   "markets": [
+    "CY"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo el-cy per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/el/cy/garanti-bbva/)"
+  },
+  {
+   "text": "цена Garanti BBVA сегодня Беларусь",
+   "lang": "ru",
+   "markets": [
+    "BY"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-by per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/by/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA Беларусь",
+   "lang": "ru",
+   "markets": [
+    "BY"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-by per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/by/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA онлайн Беларусь",
+   "lang": "ru",
+   "markets": [
+    "BY"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-by per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/by/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA график Беларусь",
+   "lang": "ru",
+   "markets": [
+    "BY"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-by per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/by/garanti-bbva/)"
+  },
+  {
+   "text": "цена Garanti BBVA сегодня Узбекистан",
+   "lang": "ru",
+   "markets": [
+    "UZ"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-uz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/uz/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA Узбекистан",
+   "lang": "ru",
+   "markets": [
+    "UZ"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-uz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/uz/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA онлайн Узбекистан",
+   "lang": "ru",
+   "markets": [
+    "UZ"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-uz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/uz/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA график Узбекистан",
+   "lang": "ru",
+   "markets": [
+    "UZ"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-uz per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/uz/garanti-bbva/)"
+  },
+  {
+   "text": "цена Garanti BBVA сегодня Азербайджан",
+   "lang": "ru",
+   "markets": [
+    "AZ"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-az per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/az/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA Азербайджан",
+   "lang": "ru",
+   "markets": [
+    "AZ"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-az per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/az/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA онлайн Азербайджан",
+   "lang": "ru",
+   "markets": [
+    "AZ"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-az per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/az/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA график Азербайджан",
+   "lang": "ru",
+   "markets": [
+    "AZ"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-az per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/az/garanti-bbva/)"
+  },
+  {
+   "text": "цена Garanti BBVA сегодня Грузия",
+   "lang": "ru",
+   "markets": [
+    "GE"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ge per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ge/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA Грузия",
+   "lang": "ru",
+   "markets": [
+    "GE"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ge per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ge/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA онлайн Грузия",
+   "lang": "ru",
+   "markets": [
+    "GE"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ge per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/ge/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA график Грузия",
+   "lang": "ru",
+   "markets": [
+    "GE"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-ge per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/ge/garanti-bbva/)"
+  },
+  {
+   "text": "цена Garanti BBVA сегодня Армения",
+   "lang": "ru",
+   "markets": [
+    "AM"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-am per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/am/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA Армения",
+   "lang": "ru",
+   "markets": [
+    "AM"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-am per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/am/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA онлайн Армения",
+   "lang": "ru",
+   "markets": [
+    "AM"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-am per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/am/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA график Армения",
+   "lang": "ru",
+   "markets": [
+    "AM"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-am per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/am/garanti-bbva/)"
+  },
+  {
+   "text": "цена Garanti BBVA сегодня Киргизия",
+   "lang": "ru",
+   "markets": [
+    "KG"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kg per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/kg/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA Киргизия",
+   "lang": "ru",
+   "markets": [
+    "KG"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kg per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/kg/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA онлайн Киргизия",
+   "lang": "ru",
+   "markets": [
+    "KG"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kg per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/kg/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA график Киргизия",
+   "lang": "ru",
+   "markets": [
+    "KG"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-kg per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/kg/garanti-bbva/)"
+  },
+  {
+   "text": "цена Garanti BBVA сегодня Молдова",
+   "lang": "ru",
+   "markets": [
+    "MD"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-md per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/md/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA Молдова",
+   "lang": "ru",
+   "markets": [
+    "MD"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-md per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/md/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA онлайн Молдова",
+   "lang": "ru",
+   "markets": [
+    "MD"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-md per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/md/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA график Молдова",
+   "lang": "ru",
+   "markets": [
+    "MD"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-md per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/md/garanti-bbva/)"
+  },
+  {
+   "text": "цена Garanti BBVA сегодня Таджикистан",
+   "lang": "ru",
+   "markets": [
+    "TJ"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tj per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/tj/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA Таджикистан",
+   "lang": "ru",
+   "markets": [
+    "TJ"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tj per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/tj/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA онлайн Таджикистан",
+   "lang": "ru",
+   "markets": [
+    "TJ"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tj per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/tj/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA график Таджикистан",
+   "lang": "ru",
+   "markets": [
+    "TJ"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tj per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/tj/garanti-bbva/)"
+  },
+  {
+   "text": "цена Garanti BBVA сегодня Туркменистан",
+   "lang": "ru",
+   "markets": [
+    "TM"
+   ],
+   "intent": "F1",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,today,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tm per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/tm/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA Туркменистан",
+   "lang": "ru",
+   "markets": [
+    "TM"
+   ],
+   "intent": "F10",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tm per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/tm/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA онлайн Туркменистан",
+   "lang": "ru",
+   "markets": [
+    "TM"
+   ],
+   "intent": "F2",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (price,asset,live,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tm per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page (/ru/tm/garanti-bbva/) — Popular Searches/related"
+  },
+  {
+   "text": "цена Garanti BBVA график Туркменистан",
+   "lang": "ru",
+   "markets": [
+    "TM"
+   ],
+   "intent": "F7",
+   "source": "country-layer",
+   "evidence": "country layer L2 2026-12-08 (composition opened for ru/uk/pl/cs/el — owner decision 2026-12-08): engine token pattern (asset,price,chart,country) over dict kw vocab + Intl.DisplayNames country name; combo ru-tm per LANGUAGE_MARKET_MATRIX",
+   "mined_at": "2026-12-08",
+   "satisfiable_by": "country asset page chart/history section (/ru/tm/garanti-bbva/)"
   }
  ],
  "local_forms": [
@@ -9287,10 +10199,11 @@
   "generated": "2026-12-07",
   "cells_total": 704,
   "cells_covered_before": 685,
-  "cells_covered_after": 685,
-  "phrases_added": 0,
+  "cells_covered_after": 704,
+  "phrases_added": 76,
   "markets_extended": 0,
-  "names_completed": 0
+  "names_completed": 0,
+  "composition_opened": "2026-12-08 — composition opened for ru/uk/pl/cs/el (owner decision 2026-12-08); five-language cells filled with the engine's existing composition families"
  },
  "gap_denied_reaudit": {
   "date": "2026-12-07",
