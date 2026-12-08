@@ -146,7 +146,7 @@
   "F6": "not applicable — an index is not bought/scrapped directly; no phrases of this class were admitted (ETF/brokerage intent, if harvested, is recorded under collisions/gaps)",
   "F7": "covered (chart/history/news/futures phrases mined + composed)",
   "F7f": "DENIED — no forecast surface for any index; isDenied per language + record-level token screen (escapes proposed in wiring-delta)",
-  "F8": "gap — indices are point-quoted and hasFx=false (assets.ts); currency-conversion phrases recorded as gaps, never wired",
+  "F8": "covered — wired 2026-12-08: the index converted-value block (AssetPage #idxfx) converts the point level to USD and the visitor currency at the live FX rate; this record's 'price in usd' phrases are admitted (other index records keep their gap status until re-audited)",
   "F9": "gap — the index IS the market level; sub-market/city multiplication prohibited (standards §1.3.2)",
   "F10": "covered — incl. national home-language framing for home-market indices (see local_forms)",
   "F11": "gap — comparison pages carry no keyword layer yet (standards §3.4 item 8)",
@@ -3598,7 +3598,8 @@
    "source": "S1",
    "evidence": "Layer A en-in rank 3",
    "mined_at": "2026-12-06",
-   "satisfiable_by": "GAP: indices are point-quoted (hasFx=false in assets.ts); no currency-conversion surface exists for index pages"
+   "satisfiable_by": "index converted-value block (AssetPage #idxfx section: level converted at the live FX rate, wired 2026-12-08)",
+   "gap_reaudit": "2026-12-08: wired — the index converted-value block ships on index pages (AssetPage #idxfx): the point level converted to USD and the visitor currency at the live FX rate; phrase admitted"
   },
   {
    "text": "s&p 500 price today live",

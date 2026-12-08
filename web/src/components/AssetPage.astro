@@ -114,6 +114,17 @@ if (view === "asset" && faq.length) {
 // the keyword records' mined venue facts; contract size renders only where
 // the asset's own record states the figure.
 const spec = view === "asset" ? SPECS[a.slug] : undefined;
+// Index conversion surface (Keyword Layer v2, F8): indices are point-quoted
+// with no catalog nativeCur — the points are denominated in the listing
+// exchange's currency (KRX → KRW, JPX → JPY, LSE → GBP, …), mapped here from
+// the same venue facts the spec block states. The converted values below are
+// computed from the baked snapshot (index level x the baked FX rates), the
+// same freshness class as the baked hero price and the answer card.
+const IDX_CUR: Record<string, string> = { "sp500": "USD", "nasdaq": "USD", "dow-jones": "USD", "ftse-100": "GBP", "dax": "EUR", "cac-40": "EUR", "euro-stoxx-50": "EUR", "nikkei-225": "JPY", "hang-seng": "HKD", "shanghai": "CNY", "nifty-50": "INR", "sensex": "INR", "egx30": "EGP", "tasi": "SAR", "bist-100": "TRY", "bovespa": "BRL", "asx-200": "AUD", "tsx": "CAD", "kospi": "KRW" };
+const idxQuote = view === "asset" && isIdx ? IDX_CUR[a.slug] : undefined;
+const idxLevel = view === "asset" ? data.items[a.sym]?.price : undefined;
+const idxUsd = idxQuote && idxLevel != null && data.rates[idxQuote] ? (idxQuote === "USD" ? idxLevel : idxLevel / data.rates[idxQuote]) : null;
+const idxLocal = idxUsd != null && data.rates[country.cur] ? idxUsd * data.rates[country.cur] : null;
 // §8.4 / P4-a: the asset's primary source, from the Phase 5 source registry
 // (data-sources.js — the same module GET /api/sources serves, generated from
 // the catalog, so the page line cannot drift from the registry). Rendered as
@@ -403,8 +414,25 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
       <section class="card" id="specs"><h2>{t(lang, "spec_title")}</h2><div class="tbl"><table><tbody>
         <tr><th scope="row">{t(lang, "spec_venue")}</th><td>{spec.venue}</td></tr>
         {spec.size && <tr><th scope="row">{t(lang, "spec_size")}</th><td class="n">{spec.size[0]} {unitLabel(lang, spec.size[1])}</td></tr>}
+        {spec.extraSizes?.map((xs) => <tr><th scope="row">{t(lang, "spec_size")} · {xs[0]}</th><td class="n">{xs[1]} {unitLabel(lang, xs[2])}</td></tr>)}
         {spec.hours && VENUE_HOURS[spec.hours] && <tr><th scope="row">{t(lang, "spec_hours")}</th><td>{VENUE_HOURS[spec.hours]}</td></tr>}
       </tbody></table></div></section>
+    )}
+
+    {view === "asset" && isIdx && idxUsd != null && (
+      <section class="card" id="idxfx"><h2>{t(lang, "idxfx_title", { a: aName })}</h2><div class="tbl"><table><tbody>
+        <tr><th scope="row">USD</th><td class="n">{fmt(lang, idxUsd)} USD</td></tr>
+        {country.cur !== "USD" && idxLocal != null && <tr><th scope="row">{country.cur}</th><td class="n">{fmt(lang, idxLocal)} {country.cur}</td></tr>}
+      </tbody></table></div>
+      {idxQuote !== "USD" && <p class="k small">{t(lang, "idxfx_note", { r: `${fmt(lang, data.rates[idxQuote!])} ${idxQuote}` })}</p>}</section>
+    )}
+
+    {view === "asset" && a.slug === "nickel" && (lang === "id" || lang === "ms") && (
+      <section class="card" id="hma"><h2>{t(lang, "ni_hma_title")}</h2><p>{t(lang, "ni_hma_note", { p: fmt(lang, local(c, a, "kilo")), cur: country.cur, u: unitLabel(lang, "kilo") })}</p></section>
+    )}
+
+    {view === "asset" && a.slug === "platinum" && (
+      <section class="card" id="ptmed"><h2>{t(lang, "pt_med_title")}</h2><p>{t(lang, "pt_med_note", { p: fmt(lang, local(c, a, "gram")), cur: country.cur, u: unitLabel(lang, "gram") })}</p></section>
     )}
 
 
