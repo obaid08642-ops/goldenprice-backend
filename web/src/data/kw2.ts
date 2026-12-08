@@ -16,9 +16,12 @@ import citiesTable from "./kw2/cities.json";
 import denylist from "./kw2/denylist.json";
 import questions from "./kw2/questions.json";
 
-// Same SKIP set as src/data/keywords.ts: inflected languages stay dark until
-// native review (check-kw2 asserts the two sets stay identical).
-export const KW2_SKIP = new Set(["ru", "uk", "pl", "cs", "el"]);
+// Same SKIP set as src/data/keywords.ts (check-kw2 asserts the two sets stay
+// identical). The last five harvest-only languages (ru, uk, pl, cs, el) were
+// opened to composition by owner decision 2026-12-08: the set is empty and
+// all 97 languages now compose under the same satisfiability + denylist
+// standards that govern the rest of the corpus.
+export const KW2_SKIP = new Set<string>([]);
 export const kw2Enabled = (lang: string) => !KW2_SKIP.has(lang);
 
 const norm = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();

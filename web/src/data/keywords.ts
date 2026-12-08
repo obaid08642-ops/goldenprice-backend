@@ -14,6 +14,8 @@ for (const [path, data] of Object.entries(rawFiles)) {
   const key = `./keywords/${combo}.json`;
   files[key] = files[key] ? Object.assign(files[key], data) : { ...data };
 }
-// Inflected languages (case endings change the asset name) would show ungrammatical seed echoes, so they are skipped until a native review.
-const SKIP = new Set(["ru", "uk", "pl", "cs", "el"]);
+// Formerly skipped inflected languages (ru, uk, pl, cs, el) were opened by
+// owner decision 2026-12-08. The SKIP set is empty and must stay identical
+// to KW2_SKIP in src/data/kw2.ts (check-kw2 asserts parity).
+const SKIP = new Set<string>([]);
 export const keywordsFor = (lang: string, cc: string): KwFile | null => (SKIP.has(lang) ? null : files[`./keywords/${lang}-${cc.toLowerCase()}.json`] ?? null);
