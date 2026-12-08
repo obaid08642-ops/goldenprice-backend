@@ -1,7 +1,7 @@
 import { IS_WORLD, WORLD_FULL_LANGS, type Lang } from "./languages";
 // Wave 1: 69 markets chosen by population and search interest for prices. `langs` = the country's own languages; English is always added.
 // Local retail data (VAT, making charges, bar premiums, buyback) is NOT hard-coded here: it lives in ./retail/<CC>.json once researched and sourced.
-export interface Country { code: string; cur: string; langs: Lang[]; tola?: boolean; lite?: boolean }
+export interface Country { code: string; cur: string; langs: Lang[]; tola?: boolean; g10?: boolean; lite?: boolean }
 export const COUNTRIES: Country[] = [
   { code: "EG", cur: "EGP", langs: ["ar"] },
   { code: "SA", cur: "SAR", langs: ["ar", "ur", "hi", "bn", "fil"] },
@@ -21,11 +21,11 @@ export const COUNTRIES: Country[] = [
   { code: "YE", cur: "YER", langs: ["ar"] },
   { code: "TR", cur: "TRY", langs: ["tr"] },
   { code: "IR", cur: "IRR", langs: ["fa"] },
-  { code: "IN", cur: "INR", langs: ["hi", "bn", "ml", "ta"], tola: true },
+  { code: "IN", cur: "INR", langs: ["hi", "bn", "ml", "ta"], tola: true, g10: true },
   { code: "PK", cur: "PKR", langs: ["ur"], tola: true },
   { code: "BD", cur: "BDT", langs: ["bn"], tola: true },
   { code: "LK", cur: "LKR", langs: ["si"] },
-  { code: "NP", cur: "NPR", langs: ["ne"] },
+  { code: "NP", cur: "NPR", langs: ["ne"], tola: true },
   { code: "ID", cur: "IDR", langs: ["id"] },
   { code: "MY", cur: "MYR", langs: ["ms", "zh"] },
   { code: "SG", cur: "SGD", langs: ["zh", "ms"] },

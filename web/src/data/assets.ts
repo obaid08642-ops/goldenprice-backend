@@ -1,5 +1,5 @@
 // The asset list comes from the backend catalog (single source of truth, ../../../catalog.js).
-import { CATALOG } from "../../../catalog.js";
+import { CATALOG, defaultUnitFor as catalogDefaultUnitFor } from "../../../catalog.js";
 export type Kind = "precious" | "industrial" | "energy" | "agri" | "crypto" | "stock" | "index" | "forex";
 export interface Unit { key: string; f: number } // price per unit = canonical USD price x f
 export interface Asset { slug: string; sym: string; kind: Kind; code: string; name: string; units: Unit[]; karats?: number[]; purities?: number[]; tail: boolean; nativeCur?: string }
@@ -10,7 +10,17 @@ export const assetBySlug = (s: string) => ASSETS.find((a) => a.slug === s)!;
 export const KINDS: Kind[] = ["precious", "industrial", "energy", "agri", "crypto", "stock", "index", "forex"];
 export const CONSTRUCTION = ["iron-ore", "steel", "steel-hrc", "lumber", "aluminum", "copper"];
 export const TROY_OZ_G = 31.1035;
-export const unitsFor = (a: Asset, tola?: boolean) => a.units.filter((u) => u.key !== "tola" || tola).map((u) => u.key);
+/** unit keys offered for `a` in a country: the catalog set with the tola /
+    g10 extras gated by the country's flags (catalog.js TOLA_COUNTRIES /
+    G10_COUNTRIES are the same sets). Accepts the Country or, for legacy
+    call sites, a bare tola boolean. */
+export const unitsFor = (a: Asset, country?: { tola?: boolean; g10?: boolean } | boolean) => {
+  const flags = typeof country === "boolean" ? { tola: country } : country ?? {};
+  return a.units.filter((u) => (u.key !== "tola" || flags.tola) && (u.key !== "g10" || flags.g10)).map((u) => u.key);
+};
+/** the unit a page for `a` in country `cc` opens on (catalog.js is the
+    single source of truth — the share card resolves the same default). */
+export const defaultUnitFor = (cc: string, a: Asset): string => catalogDefaultUnitFor(cc, a as any);
 export const perUnit = (a: Asset, usd: number, unit: string) => usd * (a.units.find((u) => u.key === unit)?.f ?? 1);
 /** true when the quote is converted into the visitor's currency (indices are points, currency pairs are rates) */
 export const hasFx = (a: Asset) => a.kind !== "index" && a.kind !== "forex";

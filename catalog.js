@@ -6,7 +6,14 @@
 // nativeCur: stocks and forex quote in their own currency (converted for display) · index: points, no currency
 const OZ = 31.1035, LB_KG = 0.45359237;
 export const U = {
-  precious: (tola = false) => [{ key: "gram", f: 1 / OZ }, { key: "ounce", f: 1 }, { key: "kilo", f: 1000 / OZ }, ...(tola ? [{ key: "tola", f: 11.6638 / OZ }] : [])],
+  // All four precious metals carry the full unit set (gram/ounce/kilo plus
+  // the tola and 10-gram extras); whether an extra unit is OFFERED in a
+  // country is a gating concern (TOLA_COUNTRIES / G10_COUNTRIES below, the
+  // web unitsFor filter, and card.js validation), exactly how tola already
+  // behaved when only gold/silver defined it. Canonical price is USD per
+  // troy ounce and perUnit = usd x f, so tola = gram x 11.6638 and
+  // g10 = gram x 10 exactly.
+  precious: (extra = {}) => [{ key: "gram", f: 1 / OZ }, { key: "ounce", f: 1 }, { key: "kilo", f: 1000 / OZ }, ...(extra.tola ? [{ key: "tola", f: 11.6638 / OZ }] : []), ...(extra.g10 ? [{ key: "g10", f: 10 / OZ }] : [])],
   ton: () => [{ key: "ton", f: 1 }, { key: "kilo", f: 1 / 1000 }],
   lb: () => [{ key: "lb", f: 1 }, { key: "kilo", f: 1 / LB_KG }],
   one: (key) => [{ key, f: 1 }],
@@ -19,10 +26,10 @@ const fx = (sym, slug, code, name, yahoo) => a(sym, slug, "forex", code, name, U
 
 export const CATALOG = [
   // precious
-  a("GOLD", "gold", "precious", "Au", "Gold", U.precious(true), { yahoo: "GC=F", live: false, min: 500, max: 20000, karats: [24, 22, 21, 18, 14, 12, 10] }),
-  a("SILVER", "silver", "precious", "Ag", "Silver", U.precious(true), { yahoo: "SI=F", live: false, min: 5, max: 400, purities: [999, 958, 925, 900, 800] }),
-  a("PLATINUM", "platinum", "precious", "Pt", "Platinum", U.precious(), { yahoo: "PL=F", min: 500, max: 3500 }),
-  a("PALLADIUM", "palladium", "precious", "Pd", "Palladium", U.precious(), { yahoo: "PA=F", min: 500, max: 4000 }),
+  a("GOLD", "gold", "precious", "Au", "Gold", U.precious({ tola: true, g10: true }), { yahoo: "GC=F", live: false, min: 500, max: 20000, karats: [24, 22, 21, 18, 14, 12, 10] }),
+  a("SILVER", "silver", "precious", "Ag", "Silver", U.precious({ tola: true, g10: true }), { yahoo: "SI=F", live: false, min: 5, max: 400, purities: [999, 958, 925, 900, 800] }),
+  a("PLATINUM", "platinum", "precious", "Pt", "Platinum", U.precious({ tola: true, g10: true }), { yahoo: "PL=F", min: 500, max: 3500 }),
+  a("PALLADIUM", "palladium", "precious", "Pd", "Palladium", U.precious({ tola: true, g10: true }), { yahoo: "PA=F", min: 500, max: 4000 }),
   // industrial
   a("COPPER", "copper", "industrial", "Cu", "Copper", U.ton(), { yahoo: "HG=F", factor: 2204.62, min: 5000, max: 20000 }),
   a("ALUMINUM", "aluminum", "industrial", "Al", "Aluminum", U.ton(), { yahoo: "ALI=F", min: 1500, max: 5000 }),
@@ -135,3 +142,62 @@ for (const key of ["sym", "slug"]) {
 }
 export const BY_SYM = Object.fromEntries(CATALOG.map((c) => [c.sym, c]));
 export const BY_SLUG = Object.fromEntries(CATALOG.map((c) => [c.slug, c]));
+
+// ---------- per-country default units for precious metals ----------
+// A precious-metals page (and its share card) opens on the unit people in
+// that country actually quote and search by. Evidence: the per-country
+// retail-convention research (UNIT-CONVENTIONS-RESEARCH.md, high-confidence
+// rows) plus the 2026-12-08 promotion addendum — 9 medium->high promotions
+// on central-bank / national-press / local dealer-board / jeweller-trade
+// sources (MN ET UA PL AR PE DZ LY LB, all gram) — and GB on the owner's
+// binding decision (retail gram). Nothing is removed anywhere: every unit
+// stays selectable; only the opening default changes. Countries without
+// established evidence fall back to gram, the researched global fallback.
+// ZA is deliberately absent: its convention is genuinely split (media
+// ounce vs dealer gram boards) and unresolved by local sources.
+export const DEFAULT_UNIT_FALLBACK = "gram";
+export const COUNTRY_DEFAULT_UNIT = {
+  EG: "gram", SA: "gram", AE: "gram", KW: "gram", QA: "gram", JO: "gram",
+  TR: "gram", CN: "gram", JP: "gram", ID: "gram", MY: "gram", PH: "gram",
+  SG: "gram", DE: "gram", FR: "gram", IT: "gram", ES: "gram", RU: "gram",
+  KZ: "gram", UZ: "gram", MA: "gram", TN: "gram", NG: "gram", GH: "gram",
+  MX: "gram", BR: "gram", CO: "gram",
+  // promoted 2026-12-08 (see RESEARCH-ADDENDUM.md)
+  MN: "gram", ET: "gram", UA: "gram", PL: "gram", AR: "gram", PE: "gram",
+  DZ: "gram", LY: "gram", LB: "gram",
+  GB: "gram", // owner decision (retail convention)
+  US: "ounce", AU: "ounce", CA: "ounce",
+  PK: "tola", NP: "tola", BD: "tola",
+};
+// Per-asset overrides win over the country map. India: gold is quoted per
+// 10 grams and silver per kilo (researched); platinum/palladium follow
+// gold's 10-gram convention — a documented judgement call, as the research
+// evidences only gold and silver for India.
+export const COUNTRY_ASSET_DEFAULT_UNIT = {
+  IN: { gold: "g10", silver: "kilo", platinum: "g10", palladium: "g10" },
+};
+// Where the extra units are offered at all (toggle + card validation).
+export const TOLA_COUNTRIES = new Set(["PK", "NP", "BD", "IN"]);
+export const G10_COUNTRIES = new Set(["IN"]);
+/** units of `asset` that are offered in country `cc` (catalog units with
+    the tola/g10 extras gated by country; non-precious assets ungated). */
+export function availableUnits(cc, asset) {
+  if (!asset || asset.kind !== "precious") return (asset?.units ?? []).map((u) => u.key);
+  return asset.units.map((u) => u.key).filter((k) =>
+    (k !== "tola" || TOLA_COUNTRIES.has(cc)) && (k !== "g10" || G10_COUNTRIES.has(cc)));
+}
+/** the unit a page/card for `asset` in country `cc` opens on. Non-precious
+    assets keep their catalog default (units[0]); precious assets resolve
+    per-asset override -> country map -> gram fallback, validated against
+    the country-available set (gram -> ounce -> units[0] if ever needed). */
+export function defaultUnitFor(cc, asset) {
+  if (!asset) return DEFAULT_UNIT_FALLBACK;
+  if (asset.kind !== "precious") return asset.units[0]?.key ?? DEFAULT_UNIT_FALLBACK;
+  const wanted = COUNTRY_ASSET_DEFAULT_UNIT[cc]?.[asset.slug]
+    ?? COUNTRY_DEFAULT_UNIT[cc]
+    ?? DEFAULT_UNIT_FALLBACK;
+  const avail = availableUnits(cc, asset);
+  if (avail.includes(wanted)) return wanted;
+  for (const k of ["gram", "ounce"]) if (avail.includes(k)) return k;
+  return avail[0] ?? DEFAULT_UNIT_FALLBACK;
+}

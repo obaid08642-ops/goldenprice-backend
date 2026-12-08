@@ -37,12 +37,21 @@
 //   client IP (the Function forwards CF-Connecting-IP as
 //   X-Forwarded-For): cached responses never consume budget, and a
 //   limited HTML client still receives the landing instead of bare JSON.
+//
+// v4 — per-country default units (2026-12-08): ?unit= is validated against
+// the units available in the REQUESTED COUNTRY (catalog.js availableUnits:
+// the tola extra only in PK/NP/BD/IN, the 10-gram extra only in IN), and a
+// card with no ?unit= renders the country's default unit (catalog.js
+// defaultUnitFor — gram in Egypt, ounce in the US, tola in Pakistan,
+// 10 grams for Indian gold, kilo for Indian silver) instead of always
+// ounce for precious metals. The site resolves the same defaults, so a
+// shared card matches the page it was shared from.
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import satori from "satori";
 import { Resvg } from "@resvg/resvg-js";
-import { CATALOG } from "./catalog.js";
+import { CATALOG, availableUnits, defaultUnitFor } from "./catalog.js";
 import { FONT_REGULAR_B64, FONT_BOLD_B64 } from "./card-fonts.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -65,7 +74,7 @@ const hasFx = (a) => a.kind !== "index" && a.kind !== "forex";
 const CC_CUR = {"EG": "EGP", "SA": "SAR", "AE": "AED", "KW": "KWD", "QA": "QAR", "BH": "BHD", "OM": "OMR", "JO": "JOD", "LB": "LBP", "IQ": "IQD", "LY": "LYD", "TN": "TND", "DZ": "DZD", "MA": "MAD", "SD": "SDG", "YE": "YER", "TR": "TRY", "IR": "IRR", "IN": "INR", "PK": "PKR", "BD": "BDT", "LK": "LKR", "NP": "NPR", "ID": "IDR", "MY": "MYR", "SG": "SGD", "TH": "THB", "VN": "VND", "PH": "PHP", "CN": "CNY", "HK": "HKD", "TW": "TWD", "JP": "JPY", "KR": "KRW", "KZ": "KZT", "GB": "GBP", "IE": "EUR", "DE": "EUR", "AT": "EUR", "CH": "CHF", "FR": "EUR", "BE": "EUR", "ES": "EUR", "IT": "EUR", "PT": "EUR", "NL": "EUR", "PL": "PLN", "RO": "RON", "GR": "EUR", "UA": "UAH", "RU": "RUB", "SE": "SEK", "CZ": "CZK", "HU": "HUF", "US": "USD", "CA": "CAD", "MX": "MXN", "BR": "BRL", "AR": "ARS", "CO": "COP", "CL": "CLP", "PE": "PEN", "NG": "NGN", "ZA": "ZAR", "KE": "KES", "GH": "GHS", "ET": "ETB", "AU": "AUD", "NZ": "NZD", "IL": "ILS", "SK": "EUR", "BG": "BGN", "RS": "RSD", "HR": "EUR", "DK": "DKK", "NO": "NOK", "FI": "EUR", "LT": "EUR", "LV": "EUR", "EE": "EUR", "SI": "EUR", "LU": "EUR", "CY": "EUR", "MT": "EUR", "IS": "ISK", "BY": "BYN", "UZ": "UZS", "AZ": "AZN", "GE": "GEL", "AM": "AMD", "KG": "KGS", "MN": "MNT", "AF": "AFN", "MM": "MMK", "KH": "KHR", "LA": "LAK", "BN": "BND", "MV": "MVR", "UG": "UGX", "TZ": "TZS", "ZM": "ZMW", "ZW": "USD", "RW": "RWF", "SN": "XOF", "CI": "XOF", "CM": "XAF", "AO": "AOA", "MZ": "MZN", "NA": "NAD", "BW": "BWP", "MU": "MUR", "SO": "SOS", "SY": "SYP", "PS": "ILS", "VE": "VES", "EC": "USD", "BO": "BOB", "PY": "PYG", "UY": "UYU", "CR": "CRC", "PA": "USD", "GT": "GTQ", "DO": "DOP", "HN": "HNL", "NI": "NIO", "JM": "JMD", "TT": "TTD", "MG": "MGA", "CD": "CDF", "ML": "XOF", "BF": "XOF", "GN": "GNF", "TG": "XOF", "BJ": "XOF", "SL": "SLE", "LR": "LRD", "MW": "MWK", "PG": "PGK", "FJ": "FJD", "BS": "BSD", "AD": "EUR", "AG": "XCD", "AL": "ALL", "BA": "BAM", "BB": "BBD", "BT": "BTN", "BZ": "BZD", "BI": "BIF", "CV": "CVE", "CF": "XAF", "TD": "XAF", "KM": "KMF", "CG": "XAF", "CU": "CUP", "DJ": "DJF", "DM": "XCD", "GQ": "XAF", "ER": "ERN", "SZ": "SZL", "GA": "XAF", "GM": "GMD", "GD": "XCD", "GW": "XOF", "GY": "GYD", "HT": "HTG", "KI": "AUD", "XK": "EUR", "LS": "LSL", "LI": "CHF", "MH": "USD", "FM": "USD", "MD": "MDL", "MC": "EUR", "ME": "EUR", "MK": "MKD", "NR": "AUD", "NE": "XOF", "PW": "USD", "KN": "XCD", "LC": "XCD", "VC": "XCD", "WS": "WST", "SM": "EUR", "ST": "STN", "SC": "SCR", "SB": "SBD", "SS": "SSP", "SR": "SRD", "TJ": "TJS", "TL": "USD", "TO": "TOP", "TM": "TMT", "TV": "AUD", "VU": "VUV", "VA": "EUR", "MR": "MRU", "PR": "USD", "MO": "MOP", "GL": "DKK", "BM": "BMD", "KY": "KYD", "RE": "EUR", "NC": "XPF", "PF": "XPF", "GP": "EUR", "MQ": "EUR", "GF": "EUR", "AW": "AWG", "CW": "ANG", "GI": "GIP", "JE": "GBP", "IM": "GBP", "GU": "USD", "VG": "USD", "FO": "DKK"};
 
 // English unit labels (mirror of the en dict's u_* keys) for the "per …" line.
-const UNIT_EN = { gram: "gram", ounce: "ounce", kilo: "kilogram", tola: "tola", ton: "tonne", lb: "pound", share: "share", rate: "rate", mbf: "1,000 board feet", barrel: "barrel", mmbtu: "MMBtu", gallon: "gallon", bushel: "bushel", cwt: "hundredweight", coin: "coin", point: "points" };
+const UNIT_EN = { gram: "gram", ounce: "ounce", kilo: "kilogram", tola: "tola", g10: "10 grams", ton: "tonne", lb: "pound", share: "share", rate: "rate", mbf: "1,000 board feet", barrel: "barrel", mmbtu: "MMBtu", gallon: "gallon", bushel: "bushel", cwt: "hundredweight", coin: "coin", point: "points" };
 
 const INK = "#141d33", PAPER = "#f3e9cf", MUT = "#c4b696", GOLD = "#e9c766", LIME = "#D0F010", UP = "#34c98a", DN = "#ff7a85";
 
@@ -471,16 +480,17 @@ export function mountCard({ app, limited, clientIp, getOverview, getRates, daily
     const lang = resolveLang(req.query.lang);
     const html = share || prefersHtml(req);
     // Share context: ?unit= is honoured only when it names one of the
-    // asset's catalog units (anything else falls back to the default —
-    // the unit the site's hero headlines: ounce for precious metals, the
-    // catalog default for everything else; web AssetPage +
-    // render.defaultUnit). ?karat= is honoured only for assets that carry
+    // units available in the requested country (catalog.js
+    // availableUnits — anything else falls back to the country's default
+    // unit, catalog.js defaultUnitFor: the unit the site's page for this
+    // country opens on). ?karat= is honoured only for assets that carry
     // karats (gold): a karat quote is per-gram × karat/24, so a valid
     // karat pins the display unit to gram.
-    const unitParam = asset.units.find((u) => u.key === String(req.query.unit || "").toLowerCase())?.key ?? null;
+    const unitReq = String(req.query.unit || "").toLowerCase();
+    const unitParam = availableUnits(cc, asset).includes(unitReq) ? unitReq : null;
     const karatRaw = Number(req.query.karat);
     const karat = asset.karats && asset.karats.includes(karatRaw) ? karatRaw : null;
-    const unitKey = karat != null ? "gram" : unitParam ?? (asset.kind === "precious" ? "ounce" : asset.units[0].key);
+    const unitKey = karat != null ? "gram" : unitParam ?? defaultUnitFor(cc, asset);
     // The cache key carries the REQUESTED context, not just the effective
     // unit: an explicit ?unit=ounce landing declares that unit in its
     // og:image URL, the default landing declares none — same card image,

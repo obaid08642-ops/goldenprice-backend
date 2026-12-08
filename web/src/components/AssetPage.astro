@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import AdSlot from "./AdSlot.astro";
 import "../i18n/load";
-import { ASSETS, CORE, KINDS, hasFx, type Asset } from "../data/assets";
+import { ASSETS, CORE, KINDS, defaultUnitFor, hasFx, type Asset } from "../data/assets";
 import { COUNTRIES, langsFor, allLangsFor, type Country } from "../data/countries";
 import { ALL_LANGS, type Lang } from "../data/languages";
 import { retailFor } from "../data/retail";
@@ -16,7 +16,7 @@ import { CATALOG } from "../../../catalog.js";
 import { assetSource } from "../../../data-sources.js";
 import { iconHtml } from "../lib/icons";
 import { url, assetHref, isPrimary, pageExists } from "../lib/paths";
-import { allCurrencies, assetName, defaultUnit, hasPrice, local, renderBarLadder, renderBars, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderShopTable, renderSide, renderStats, renderContent, renderTicker, renderHomeCats, renderUsed, renderWeights, statusChipHtml, unitLabel, type Ctx, renderBrief } from "../lib/render";
+import { allCurrencies, assetName, hasPrice, local, renderBarLadder, renderBars, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderShopTable, renderSide, renderStats, renderContent, renderTicker, renderHomeCats, renderUsed, renderWeights, statusChipHtml, unitLabel, type Ctx, renderBrief } from "../lib/render";
 
 interface Props { lang: Lang; country: Country; view: "asset" | "home" | "markets" | "rates" | "calc" | "compare"; asset?: Asset | null; tail?: boolean }
 const { lang, country, view, asset = null, tail = false } = Astro.props;
@@ -41,9 +41,12 @@ const slug = view === "asset" ? asset!.slug : view === "home" ? "" : view === "m
 const pagePath = tail ? `/${lang}/p/${asset!.slug}/` : url(lang, country.code, slug);
 const cn = countryName(lang, country.code);
 const a = asset ?? ASSETS[0];
-// Precious metals open on the ounce (the unit their hero headlines, per the
-// owner's requirement); every other asset keeps its catalog default unit.
-const unit = a.kind === "precious" ? "ounce" : defaultUnit(a);
+// Every asset opens on its per-country default unit (catalog.js
+// defaultUnitFor): precious metals on the unit people in this country
+// quote — gram in Egypt, ounce in the US, tola in Pakistan, 10 grams for
+// Indian gold — and every other asset on its catalog default, which is
+// what defaultUnitFor returns for non-precious kinds.
+const unit = defaultUnitFor(country.code, a);
 const c: Ctx = { lang, country, asset: a, unit, data, retail, heroHref: view === "home" ? url(lang, country.code, "gold") : undefined };
 const aName = assetName(lang, a);
 const uName = unitLabel(lang, unit);
