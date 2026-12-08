@@ -3,19 +3,52 @@
 // hreflang alternate hrefs (a broken alternate is a broken hreflang, §14.5).
 // Cross-host links (the other build set's host, used by the language
 // switchers) are external to this build and are skipped — registry-level
-// consistency for them is check-wiring's job. Routes served by Pages
+// consistency for them is check-wiring's job. That skip covers both
+// absolute other-host URLs and root-relative paths whose first segment
+// is a language the registry (src/data/languages.ts) assigns to the
+// other host: the catalogue is one site split across two builds, so a
+// foreign-language path's target lives in the sister build's dist,
+// which this gate cannot see (the world build, e.g., carries Arabic
+// fallback pages whose chrome links at Arabic paths served by the
+// apex). Own-host language paths and all non-language paths must still
+// resolve in this dist, at full strength. Routes served by Pages
 // Functions / the API rather than static files are listed in DYNAMIC on
 // purpose: extend that list when adding a Function, never silence a real
 // broken link by adding its page path here.
 // Usage (from web/): node scripts/check-links.mjs [distDir]
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const DIST = process.argv[2] || "dist";
 const errs = [];
 const fail = (page, msg) => { if (errs.length < 400) errs.push(`${page}: ${msg}`); };
 
 if (!fs.existsSync(DIST)) { console.log(`check-links: no dist at ${DIST} — build first`); process.exit(1); }
+
+// --- language registry: the canonical host of every language ---
+// Parsed out of src/data/languages.ts exactly as in check-pages: each
+// language's fixed `host` plus the HOST_BASE hostnames. If the registry
+// cannot be read, fail loudly rather than guess which paths are
+// cross-host.
+const REGISTRY = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "src", "data", "languages.ts");
+const hostBase = {}; // "main" | "world" -> hostname
+const langHost = new Map(); // language code -> canonical hostname
+try {
+  const src = fs.readFileSync(REGISTRY, "utf8");
+  const hb = src.match(/HOST_BASE[^=]*=\s*\{\s*main:\s*"https:\/\/([^"/]+)",\s*world:\s*"https:\/\/([^"/]+)"/);
+  if (!hb) throw new Error("HOST_BASE not parsed");
+  hostBase.main = hb[1]; hostBase.world = hb[2];
+  for (const m of src.matchAll(/\{\s*code:\s*"([a-z-]+)",[^}]*?host:\s*"(main|world)"/g)) {
+    const host = hostBase[m[2]];
+    if (langHost.has(m[1]) && langHost.get(m[1]) !== host) throw new Error(`language "${m[1]}" is assigned to two hosts`);
+    langHost.set(m[1], host);
+  }
+  if (!langHost.size) throw new Error("no language entries parsed");
+} catch (e) {
+  console.log(`check-links: cannot read the language registry (${e.message}) — run from the repo checkout`);
+  process.exit(1);
+}
 
 // Pages Functions / proxied API surfaces — not static files.
 const DYNAMIC = [/^\/api(\/|$)/, /^\/v1(\/|$)/, /^\/embed(\/|$)/, /^\/mcp$/, /^\/widget\.js$/];
@@ -46,8 +79,9 @@ const hosts = new Set();
   const idx = path.join(DIST, "sitemap.xml");
   if (fs.existsSync(idx)) for (const m of fs.readFileSync(idx, "utf8").matchAll(/<loc>(https?:\/\/[^/<]+)/g)) hosts.add(m[1]);
 }
+const thisHost = hosts.size === 1 ? new URL([...hosts][0]).hostname : null;
 
-let pages = 0, links = 0, checked = 0;
+let pages = 0, links = 0, checked = 0, crossHost = 0;
 const broken = new Map();
 for (const file of walk(DIST)) {
   const page = urlOf(file);
@@ -77,6 +111,10 @@ for (const file of walk(DIST)) {
     if (p === null) continue;
     try { p = decodeURIComponent(p); } catch { /* keep raw path */ }
     if (DYNAMIC.some((re) => re.test(p))) continue;
+    // Cross-host by design: the path's language belongs to the sister
+    // build, so its target is a file in the sister dist, not this one.
+    const segHost = langHost.get(p.split("/").filter(Boolean)[0] || "");
+    if (segHost && thisHost && segHost !== thisHost) { crossHost++; continue; }
     checked++;
     if (!exists(p)) {
       const key = `${page} -> ${p}`;
@@ -85,6 +123,6 @@ for (const file of walk(DIST)) {
   }
 }
 
-console.log(`check-links: ${pages} pages, ${links} hrefs scanned, ${checked} internal targets checked, ${broken.size} broken`);
+console.log(`check-links: ${pages} pages, ${links} hrefs scanned, ${checked} internal targets checked, ${crossHost} cross-host targets skipped (sister build's catalogue), ${broken.size} broken`);
 if (errs.length) { console.log("FAIL\n" + errs.slice(0, 40).join("\n") + (errs.length > 40 ? `\n… and ${errs.length - 40} more` : "")); process.exit(1); }
 console.log("OK");
