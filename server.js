@@ -38,7 +38,7 @@ import { getNews } from "./news.js";
 import { fetchIndustrial, fetchFred, fetchPinksheetMonthly, FRED } from "./sources.js";
 import { loadMonthly } from "./monthly.js";
 import { sql as dbSql } from "./db.js";
-import { dbEnabled, initDb, recordPrice, pruneTicks, dailyHistory, recentTicks, listSymbols, bulkDaily, repairDailyOhlc, overviewStats, saveContact, createKey, keyActive, addAlert, activeAlerts, markAlertFired, cancelAlert, savePushSubscription, addPushAlert, countPushAlerts, activePushAlerts, markPushAlertFired, listPushAlerts, deletePushAlert, deletePushSubscription, setPushDigest, pushDigestState, digestSubscribers, pushAlertSyms, markDigestSent, recordHit, hitsStats, apiStats, recordBackfillRun, latestBackfillRun, saveWebauthnCredential, listWebauthnCredentials, getWebauthnCredential, updateWebauthnCounter, deleteWebauthnCredential } from "./db.js";
+import { dbEnabled, initDb, recordPrice, pruneTicks, dailyHistory, recentTicks, listSymbols, bulkDaily, repairDailyOhlc, overviewStats, saveContact, createKey, keyActive, addAlert, activeAlerts, markAlertFired, cancelAlert, savePushSubscription, addPushAlert, countPushAlerts, activePushAlerts, markPushAlertFired, listPushAlerts, deletePushAlert, deletePushSubscription, addTgAlert, countTgAlerts, activeTgAlerts, markTgAlertFired, listTgAlerts, deleteTgAlert, setPushDigest, pushDigestState, digestSubscribers, pushAlertSyms, markDigestSent, recordHit, hitsStats, apiStats, recordBackfillRun, latestBackfillRun, saveWebauthnCredential, listWebauthnCredentials, getWebauthnCredential, updateWebauthnCounter, deleteWebauthnCredential } from "./db.js";
 import webpush from "web-push";
 
 // ---------- paths ----------
@@ -2242,7 +2242,7 @@ async function checkPushDigests() {
 }
 
 mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean, getOverview: getOverviewBody, getRates: () => RATES, BY_SYM, CATALOG, sendMail });
-const telegram = mountTelegram({ app, limited, clientIp, getOverview: getOverviewBody, getRates: () => RATES, CATALOG, kvGet, kvSet });
+const telegram = mountTelegram({ app, limited, clientIp, getOverview: getOverviewBody, getRates: () => RATES, CATALOG, kvGet, kvSet, tgAlerts: { add: addTgAlert, count: countTgAlerts, active: activeTgAlerts, markFired: markTgAlertFired, list: listTgAlerts, remove: deleteTgAlert } });
 // Brief card first: its literal /api/card/brief/today.png route must win over /api/card/:cc/:file.
 mountBriefCard({ app, limited, clientIp, getOverview: getOverviewBody, getRates: () => RATES });
 mountCard({ app, limited, clientIp, getOverview: getOverviewBody, getRates: () => RATES, dailyHistory, getCacheHistory: () => cache.history });
@@ -2279,7 +2279,7 @@ async function checkPriceAlerts() {
     if (ok) { alertAttempts.delete(a.id); await markAlertFired(a.id).catch(() => {}); }
     else alertAttempts.set(a.id, (alertAttempts.get(a.id) || 0) + 1);
   }
-}setInterval(() => { checkPriceAlerts().catch(() => {}); checkPushAlerts().catch(() => {}); checkPushDigests().catch(() => {}); telegram.checkBrief().catch(() => {}); }, 5 * 60 * 1000);
+}setInterval(() => { checkPriceAlerts().catch(() => {}); checkPushAlerts().catch(() => {}); checkPushDigests().catch(() => {}); telegram.checkBrief().catch(() => {}); telegram.checkTgAlerts().catch(() => {}); }, 5 * 60 * 1000);
 
 // ---------- start ----------
 initDb().then((on) => console.log(on ? "DB ready" : "DB disabled (no DATABASE_URL)")).catch((e) => console.error("DB init failed", e.message || e));
