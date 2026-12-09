@@ -128,21 +128,20 @@ if (page) {
     stampChip();
   }
 
-  // ---- freshness stamp (F2): the hero chip shows the age of THIS asset's
-  // price, from the price's own timestamp in the overview payload (items[sym].t)
-  // when the feed carries one, else the payload's assembly time. The age only
-  // ever grows between polls — the stamp can never look fresher than the data.
+  // ---- freshness stamp (F2): the hero chip carries the plain "Updated"
+  // label only. It used to show the price's elapsed age ("5m", "xh"),
+  // re-rendered every second from THIS asset's timestamp in the overview
+  // payload (items[sym].t) or the payload's assembly time; the owner
+  // removed every elapsed-age rendering site-wide, so the stamp now just
+  // re-asserts the plain label after each poll (the server render already
+  // shows it — this keeps the chip stable across paints).
   const stampMs = () => {
     const it: any = data?.items?.[asset.sym];
     return typeof it?.t === "number" && it.t ? it.t : updatedAt;
   };
-  const relAge = (ms: number) => {
-    const s = Math.max(0, Math.floor((Date.now() - ms) / 1000));
-    return s < 60 ? `${s}s` : s < 3600 ? `${Math.floor(s / 60)}m` : `${Math.floor(s / 3600)}h`;
-  };
   function stampChip() {
     const chip = page!.querySelector("[data-updated]");
-    if (chip && stampMs()) chip.textContent = boot.ui.updated.replace("{t}", relAge(stampMs()));
+    if (chip && stampMs()) chip.textContent = boot.ui.updated;
   }
 
   // ---- poll progress (F6): a thin bar under the hero fills across the 60 s

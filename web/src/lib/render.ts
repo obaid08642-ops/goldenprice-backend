@@ -68,22 +68,26 @@ export function renderHero(c: Ctx) {
   const seg = units.length > 1
     ? `<div class="seg" role="group">${units.map((u) => `<button type="button" data-unit="${u}" class="${u === unit ? "on" : ""}">${unitLabel(lang, u)}</button>`).join("")}</div>` : "";
   const usd = it?.price;
-  // Freshness text is a relative age — the same string live.ts's stampChip
-  // maintains after the first poll — never a clock time.
-  const ageS = c.data.updated ? Math.max(0, Math.floor((Date.now() - c.data.updated) / 1000)) : 0;
-  const upd = c.data.updated ? t(lang, "updated", { t: ageS < 60 ? `${ageS}s` : ageS < 3600 ? `${Math.floor(ageS / 60)}m` : `${Math.floor(ageS / 3600)}h` }) : "";
+  // Freshness chip is the plain "Updated" label only — every elapsed-age
+  // rendering ("5m", "xh ago") was removed site-wide at the owner's order;
+  // live.ts's stampChip maintains the same plain label after each poll.
+  const upd = c.data.updated ? t(lang, "updated_label") : "";
   const per = hasFx(asset) && !asset.nativeCur ? ` · ${t(lang, "per", { u: unitLabel(lang, unit) })}` : "";
   // Phase 5 (§5.2): the status chip states the price's actual data
   // status — the LIVE pulse is earned only by a fresh feed value.
   const live = statusChipHtml(lang, it);
   const todayChip = `<span class="chip n ${cls(it?.changePct)}">${arrow(it?.changePct)}${pct(lang, it?.changePct)} ${t(lang, "today")}</span>`;
   const updChip = `<span class="chip k" data-updated>${upd}</span>`;
-  // Local vs global, side by side (stacked on mobile via .prices): the local
-  // price in the primary text colour, the global USD price in its own
-  // distinct colour, each under an unambiguous label. In a USD country the
-  // local price IS the global price, so no second block is shown.
+  // Local vs global (stacked on mobile via .prices): the local price in the
+  // primary text colour with a "local price" caption under it; the global
+  // USD price in its own dark-navy box (.globox) — label + unit in one meta
+  // column, the lime value nowrap beside them, so the value can never wrap
+  // away from its label (the old free-flow layout let it drift to the far
+  // side in RTL and readers mistook the local number for the global price).
+  // In a USD country the local price IS the global price, so no second
+  // block is shown.
   const second = hasFx(asset) && !asset.nativeCur && usd != null && country.cur !== "USD"
-    ? `<div class="pwrap"><span class="plabel glob">${t(lang, "global_price")} · USD · ${unitLabel(lang, unit)}</span><div class="p2 n globv">$${fmt(lang, perUnit(asset, usd, unit))}</div></div>`
+    ? `<div class="pwrap globox"><div class="gmeta"><span class="plabel glob">${t(lang, "global_price")}</span><span class="gunit">${t(lang, "per", { u: unitLabel(lang, unit) })} · USD</span></div><div class="p2 n globv">$${fmt(lang, perUnit(asset, usd, unit))}</div></div>`
     : "";
   let chips: string;
   if (asset.kind === "precious" && usd != null) {
@@ -103,19 +107,26 @@ export function renderHero(c: Ctx) {
   const nameHtml = `${assetName(lang, asset)}${per} · ${countryName(lang, country.code)}`;
   const priceInner = `${fmt(lang, price)}<small>${curLabel(c)}</small>`;
   const priceBlock = c.heroHref ? `<a class="p n plink" data-price href="${c.heroHref}">${priceInner}</a>` : `<div class="p n" data-price>${priceInner}</div>`;
-  // Visible byline + full publication date in the hero (Phase 4, §4.5 /
-  // gap 2.3): publisher name and the data's own date, not a relative age.
+  // Visible byline in the hero (Phase 4, §4.5 / gap 2.3): publisher name +
+  // the plain "Updated" label. The full publication date that used to ride
+  // here was removed with every other update timestamp at the owner's
+  // order — the dateline carries no date and no age any more.
   // Moved here from the Phase-8-staged ai_discovery patch, whose render.ts
   // hunk is spent — Phase 8 must not re-apply it.
-  const updDate = c.data.updated ? new Intl.DateTimeFormat(bcpOf(lang), { day: "numeric", month: "long", year: "numeric" }).format(new Date(c.data.updated)) : "";
-  const byline = updDate ? `<div class="k small byline">${brandName(lang)} · ${t(lang, "updated", { t: updDate })}</div>` : "";
+  const byline = c.data.updated ? `<div class="k small byline">${brandName(lang)} · ${t(lang, "updated_label")}</div>` : "";
   // Exactly one <h1> per page (Phase 4, §4.2): on the home view AssetPage
   // already emits the page's sr-only <h1> (its title), so the hero name —
   // a doorway link to the gold page there — renders as a plain div. On
   // asset views the hero name IS the page's <h1>.
+  // The local price's currency code rides inside the price itself (the
+  // <small> in priceInner); the old free-floating code label above the
+  // number duplicated it and read as a stray line. The code stays on top
+  // only where it IS the pair identifier (forex, where curLabel is empty),
+  // and the local price is captioned under the number instead.
+  const topLabel = curLabel(c) ? "" : `<span class="plabel">${asset.code}</span>`;
   const nameTag = c.heroHref ? "div" : "h1";
   return `<div class="hh"><${nameTag} class="k">${c.heroHref ? `<a class="hname" href="${c.heroHref}">${nameHtml}</a>` : nameHtml}</${nameTag}>${seg}</div>
-<div class="prices"><div class="pwrap"><span class="plabel">${curLabel(c) || asset.code}</span>${priceBlock}</div>${second}</div>
+<div class="prices"><div class="pwrap">${topLabel}${priceBlock}<span class="plabel loc">${t(lang, "local_price")}</span></div>${second}</div>
 <div class="chips">${chips}</div>${byline}`;
 }
 
