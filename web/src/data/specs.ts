@@ -3,7 +3,7 @@
 // Venue strings are the keyword records' mined venue facts, shortened;
 // contract sizes exist only where an asset's own record states the figure;
 // hours keys map to the venue classes' published regular sessions below.
-export interface Spec { venue: string; size?: [string, string]; hours?: string }
+export interface Spec { venue: string; size?: [string, string]; extraSizes?: [string, string, string][]; hours?: string }
 export const VENUE_HOURS: Record<string, string> = {
   lme: "Mon–Fri · 01:00–19:00 London (LMEselect)",
   cme: "Sun–Fri · 18:00–17:00 ET, daily break 17:00–18:00 (CME Globex)",
@@ -384,6 +384,13 @@ export const SPECS: Record<string, Spec> = {
   "size": [
    "6",
    "ton"
+  ],
+  "extraSizes": [
+   [
+    "MCX",
+    "250",
+    "kilo"
+   ]
   ]
  },
  "nifty-50": {

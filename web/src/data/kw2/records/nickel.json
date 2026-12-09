@@ -236,8 +236,8 @@
   "F10": "covered",
   "F11": "gap — nickel vs stainless steel / Class 1 vs Class 2: no keyword layer on comparison pages yet (standards §3.4 item 8); no phrases wired",
   "F12": "covered-by-news — causality phrases recorded (tr 'nikel fiyatları neden düştü', 4 combos); routed to news/brief by disposition, never a price-page promise",
-  "F13": "gap — ID HMA/HPM phrases mined (S1 'hpm nikel hari ini' + pilot S7 'harga mineral acuan nikel') but NOT wired: no reference-price note surface exists on the id nickel page; follow-up spec in the batch report",
-  "F14": "partially covered — LME/SHFE venue phrases satisfiable by the LME-priced asset page; GAP for contract-spec facts (MCX lot size) not stated on the page"
+  "F13": "covered — ID HMA/HPM phrases wired 2026-12-08 to the HMA/HPM reference-price note on the id/ms nickel pages (AssetPage #hma) and declared in local-forms (id-id, ms-my, ms-bn, ms-sg)",
+  "F14": "covered — LME/SHFE venue phrases satisfiable by the LME-priced asset page; contract-spec facts wired 2026-12-08: the spec block states per-venue sizes including the MCX lot (250 kg)"
  },
  "phrases": [
   {
@@ -6017,7 +6017,8 @@
    "source": "S1",
    "evidence": "Layer A id-id rank 11",
    "mined_at": "2026-12-06",
-   "satisfiable_by": "GAP: no HMA/HPM reference-price note exists on the id nickel page yet; phrase held out of local-forms until that surface ships (follow-up spec in batch report)"
+   "satisfiable_by": "HMA/HPM reference-price note on the id/ms nickel page (AssetPage #hma section, wired 2026-12-08)",
+   "gap_reaudit": "2026-12-08: wired — the HMA/HPM reference-price note ships on the id/ms nickel pages (AssetPage #hma) and the forms are declared in local-forms (id-id, ms-my, ms-bn, ms-sg); phrase admitted"
   },
   {
    "text": "berita nikel hari ini",
@@ -6600,7 +6601,8 @@
    "source": "S1",
    "evidence": "Layer A ms-bn rank 11",
    "mined_at": "2026-12-06",
-   "satisfiable_by": "GAP: no HMA/HPM reference-price note exists on the id nickel page yet; phrase held out of local-forms until that surface ships (follow-up spec in batch report)"
+   "satisfiable_by": "HMA/HPM reference-price note on the id/ms nickel page (AssetPage #hma section, wired 2026-12-08)",
+   "gap_reaudit": "2026-12-08: wired — the HMA/HPM reference-price note ships on the id/ms nickel pages (AssetPage #hma) and the forms are declared in local-forms (id-id, ms-my, ms-bn, ms-sg); phrase admitted"
   },
   {
    "text": "berita nikel hari ini",
@@ -8760,8 +8762,8 @@
    "source": "S5",
    "evidence": "Google autocomplete hl=hi gl=IN, seed 'निकेल एमसीएक्स', position 6, 2026-12-06",
    "mined_at": "2026-12-06",
-   "satisfiable_by": "GAP: contract-spec facts (lot size) are not stated on the asset page",
-   "gap_reaudit": "2026-12-07: re-audited — the Phase 4 spec block ships for nickel but states the LME lot (6 t); the MCX lot this phrase asks for is not stated, so the phrase stays GAP (wiring it would fail satisfiability)"
+   "satisfiable_by": "spec block per-venue sizes (AssetPage specs section: MCX 250 kg lot row, wired 2026-12-08)",
+   "gap_reaudit": "2026-12-08: wired — the spec block now states the MCX lot (250 kg per the MCX contract specification, September-2025 contracts onwards, circular MCX/TRD/391/2025) as a per-venue size row alongside the LME 6 t lot; phrase admitted"
   },
   {
    "text": "Nickel price",
@@ -20652,7 +20654,8 @@
    "source": "S7",
    "evidence": "ESDM HMA coverage headlines (CNBC Indonesia via lapor.co.id, Antara) mined in the pilot 2026-12-06: 'Harga Mineral Acuan (HMA) nikel' — the twice-monthly government reference price",
    "mined_at": "2026-12-06",
-   "satisfiable_by": "GAP: no HMA/HPM reference-price note exists on the id nickel page yet; phrase held out of local-forms until that surface ships (follow-up spec in batch report)"
+   "satisfiable_by": "HMA/HPM reference-price note on the id/ms nickel page (AssetPage #hma section, wired 2026-12-08)",
+   "gap_reaudit": "2026-12-08: wired — the HMA/HPM reference-price note ships on the id/ms nickel pages (AssetPage #hma) and the forms are declared in local-forms (id-id, ms-my, ms-bn, ms-sg); phrase admitted"
   }
  ],
  "local_forms": [
@@ -20780,6 +20783,31 @@
    "combo": "id-id",
    "form": "harga nikel dalam rupiah",
    "citation": "S1 id-id rank 8"
+  },
+  {
+   "combo": "id-id",
+   "form": "hpm nikel hari ini",
+   "citation": "S1 Layer A id-id rank 11 (kw2 B0 nickel batch, 2026-12-06); wired 2026-12-08 with the HMA/HPM note surface (AssetPage #hma)"
+  },
+  {
+   "combo": "id-id",
+   "form": "harga mineral acuan nikel",
+   "citation": "S7 ESDM HMA coverage headlines (CNBC Indonesia via lapor.co.id, Antara) mined in the pilot 2026-12-06; wired 2026-12-08 with the HMA/HPM note surface (AssetPage #hma)"
+  },
+  {
+   "combo": "ms-bn",
+   "form": "hpm nikel hari ini",
+   "citation": "S1 Layer A ms-bn rank 11 (kw2 B0 nickel batch, 2026-12-06); wired 2026-12-08 with the HMA/HPM note surface (AssetPage #hma)"
+  },
+  {
+   "combo": "ms-my",
+   "form": "hpm nikel hari ini",
+   "citation": "S1 Layer A ms rank 11, markets BN/MY/SG (kw2 B0 nickel batch, 2026-12-06); wired 2026-12-08 with the HMA/HPM note surface (AssetPage #hma)"
+  },
+  {
+   "combo": "ms-sg",
+   "form": "hpm nikel hari ini",
+   "citation": "S1 Layer A ms rank 11, markets BN/MY/SG (kw2 B0 nickel batch, 2026-12-06); wired 2026-12-08 with the HMA/HPM note surface (AssetPage #hma)"
   },
   {
    "combo": "zh-cn",
