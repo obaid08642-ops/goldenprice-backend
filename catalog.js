@@ -4,6 +4,10 @@
 // live:false -> a dedicated live feed already writes this symbol (Yahoo is used for history only) · manual:true -> no exchange feed (scraped sources or admin entry)
 // tail:true -> long-tail asset: one global page per language instead of a page per country
 // nativeCur: stocks and forex quote in their own currency (converted for display) · index: points, no currency
+// pricing: "market" (factory default — a global price converted by FX is the truth) | "administered" — the consumer
+// price is set locally (state committee / regulated retail) and diverges from the global benchmark by multiples, so
+// pages must label the converted figure as a benchmark reference, never as the country's price (Phase B;
+// enforced by web/scripts/check-administered.mjs)
 const OZ = 31.1035, LB_KG = 0.45359237;
 export const U = {
   // All four precious metals carry the full unit set (gram/ounce/kilo plus
@@ -27,7 +31,7 @@ export const U = {
   // defaultUnitFor below, exactly as precious metals resolve theirs.
   fuel: () => [{ key: "gallon", f: 1 }, { key: "litre", f: 1 / 3.785411784 }],
 };
-const a = (sym, slug, kind, code, name, units, extra = {}) => ({ sym, slug, kind, code, name, units, ...extra });
+const a = (sym, slug, kind, code, name, units, extra = {}) => ({ sym, slug, kind, code, name, units, pricing: "market", ...extra });
 const crypto = (sym, slug, code, name, yahoo, tail = true, extra = {}) => a(sym, slug, "crypto", code, name, U.one("coin"), { yahoo, tail, ...extra });
 const index = (sym, slug, code, name, yahoo) => a(sym, slug, "index", code, name, U.one("point"), { yahoo, index: true });
 const stock = (sym, slug, code, name, yahoo, nativeCur) => a(sym, slug, "stock", code, name, U.one("share"), { yahoo, nativeCur, tail: true });
@@ -56,8 +60,8 @@ export const CATALOG = [
   a("WTI", "wti-oil", "energy", "WTI", "WTI crude oil", U.one("barrel"), { yahoo: "CL=F", min: 20, max: 250 }),
   a("BRENT", "brent-oil", "energy", "BRT", "Brent crude oil", U.one("barrel"), { yahoo: "BZ=F", min: 20, max: 250 }),
   a("NATGAS", "natural-gas", "energy", "NG", "Natural gas", U.one("mmbtu"), { yahoo: "NG=F", min: 0.5, max: 30 }),
-  a("GASOLINE", "gasoline", "energy", "RB", "Gasoline", U.fuel(), { yahoo: "RB=F", min: 0.5, max: 8 }),
-  a("HEATOIL", "heating-oil", "energy", "HO", "Heating oil", U.fuel(), { yahoo: "HO=F", min: 0.5, max: 8 }),
+  a("GASOLINE", "gasoline", "energy", "RB", "Gasoline", U.fuel(), { yahoo: "RB=F", pricing: "administered", min: 0.5, max: 8 }),
+  a("HEATOIL", "heating-oil", "energy", "HO", "Heating oil", U.fuel(), { yahoo: "HO=F", pricing: "administered", min: 0.5, max: 8 }),
   // agriculture
   a("WHEAT", "wheat", "agri", "ZW", "Wheat", U.one("bushel"), { yahoo: "ZW=F", factor: 0.01, min: 2, max: 20 }),
   a("CORN", "corn", "agri", "ZC", "Corn", U.one("bushel"), { yahoo: "ZC=F", factor: 0.01, min: 1.5, max: 12 }),
@@ -148,6 +152,15 @@ for (const key of ["sym", "slug"]) {
     if (seen.has(c[key])) throw new Error(`catalog.js: duplicate ${key} "${c[key]}"`);
     seen.add(c[key]);
   }
+}
+// Pricing-class guard (Phase B): every asset must carry a valid pricing
+// class. "market" is the factory default; an asset whose consumer price is
+// set locally must opt into "administered" explicitly, which switches its
+// pages to benchmark labelling (web/src/lib/render.ts) under the
+// check-administered build guard. An unknown value is a typo that would
+// silently restore the false local-price framing — fail at import time.
+for (const c of CATALOG) {
+  if (c.pricing !== "market" && c.pricing !== "administered") throw new Error(`catalog.js: asset "${c.slug}" has invalid pricing "${c.pricing}" (expected "market" | "administered")`);
 }
 export const BY_SYM = Object.fromEntries(CATALOG.map((c) => [c.sym, c]));
 export const BY_SLUG = Object.fromEntries(CATALOG.map((c) => [c.slug, c]));

@@ -4,6 +4,7 @@ import { TOP_CURRENCIES, type Country } from "../data/countries";
 import { bcpOf, type Lang } from "../data/languages";
 import { iconHtml } from "./icons";
 import { GOLD_ESTIMATE_BASIS, type Retail } from "../data/retail";
+import type { Costs } from "../data/costs";
 import { COINS } from "../data/coins";
 import { assetLabel, contentOf, kwOf, t } from "../i18n/ui";
 import { countryName, currencyName, fmt, pct } from "./format";
@@ -11,7 +12,7 @@ import { adSlotHtml } from "./ads";
 import { assetHref, brandName, url } from "./paths";
 import type { Data } from "./api";
 
-export interface Ctx { lang: Lang; country: Country; asset: Asset; unit: string; data: Data; retail: Retail | null; heroHref?: string }
+export interface Ctx { lang: Lang; country: Country; asset: Asset; unit: string; data: Data; retail: Retail | null; fuel?: Costs["fuel"] | null; heroHref?: string }
 const UNIT_KEY: Record<string, string> = { gram: "u_gram", ounce: "u_ounce", kilo: "u_kilo", tola: "u_tola", g10: "u_g10", ton: "u_ton", lb: "u_lb", share: "u_share", rate: "u_rate", mbf: "u_mbf", barrel: "u_barrel", mmbtu: "u_mmbtu", gallon: "u_gallon", litre: "u_litre", bushel: "u_bushel", cwt: "u_cwt", coin: "u_coin", point: "u_point" };
 export const assetName = (lang: Lang, a: Asset) => assetLabel(lang, a.slug, a.name);
 export const unitLabel = (lang: Lang, unit: string) => t(lang, UNIT_KEY[unit] ?? "u_coin");
@@ -78,6 +79,29 @@ export function renderHero(c: Ctx) {
   const live = statusChipHtml(lang, it);
   const todayChip = `<span class="chip n ${cls(it?.changePct)}">${arrow(it?.changePct)}${pct(lang, it?.changePct)} ${t(lang, "today")}</span>`;
   const updChip = `<span class="chip k" data-updated>${upd}</span>`;
+  // Phase B (honesty labelling): an administered asset's converted figure
+  // is a wholesale futures benchmark (RBOB / heating-oil futures), not the
+  // country's price — its hero caption is the benchmark-reference label,
+  // never "local price". Where the costs track holds a VERIFIED local fuel
+  // price for this country it leads the hero as the real local price
+  // (source + as-of date, the costs-page pattern) and the benchmark is
+  // demoted under it. Enforced at build time by
+  // scripts/check-administered.mjs.
+  const administered = asset.pricing === "administered";
+  const fuelRow = administered && asset.slug === "gasoline" ? c.fuel : null;
+  let localFuelHtml = "";
+  if (fuelRow?.petrol95 != null) {
+    // costs petrol95 is per litre in the row's own currency. Convert to the
+    // page currency (the costs.astro conv), then express it per the
+    // catalog's canonical fuel unit (US gallon = 3.785411784 litres, the
+    // constant the unit converter uses) so perUnit() reaches the selected
+    // unit exactly through the Phase A litre/gallon unit factors.
+    const perLitre = (fuelRow.petrol95 / (c.data.rates[fuelRow.cur] ?? NaN)) * rateOf(c);
+    const v = perUnit(asset, perLitre * 3.785411784, unit);
+    if (Number.isFinite(v)) {
+      localFuelHtml = `<div class="pwrap lfuel" data-local-fuel><div class="p n">${fmt(lang, v)}<small>${curLabel(c)}</small></div><span class="plabel loc">${t(lang, "local_price")}</span><div class="k small lsrc">${t(lang, "costs_asof", { date: fuelRow.date })} · ${t(lang, "costs_source", { src: fuelRow.src })}</div></div>`;
+    }
+  }
   // Local vs global (stacked on mobile via .prices): the local price in the
   // primary text colour with a "local price" caption under it; the global
   // USD price in its own dark-navy box (.globox) — label + unit in one meta
@@ -85,8 +109,10 @@ export function renderHero(c: Ctx) {
   // away from its label (the old free-flow layout let it drift to the far
   // side in RTL and readers mistook the local number for the global price).
   // In a USD country the local price IS the global price, so no second
-  // block is shown.
-  const second = hasFx(asset) && !asset.nativeCur && usd != null && country.cur !== "USD"
+  // block is shown. Administered assets get no globox: a second global
+  // expression beside the benchmark caption (or a real local price) would
+  // re-blur exactly the hierarchy Phase B fixes.
+  const second = hasFx(asset) && !asset.nativeCur && usd != null && country.cur !== "USD" && !administered
     ? `<div class="pwrap globox"><div class="gmeta"><span class="plabel glob">${t(lang, "global_price")}</span><span class="gunit">${t(lang, "per", { u: unitLabel(lang, unit) })} · USD</span></div><div class="p2 n globv">$${fmt(lang, perUnit(asset, usd, unit))}</div></div>`
     : "";
   let chips: string;
@@ -126,7 +152,7 @@ export function renderHero(c: Ctx) {
   const topLabel = curLabel(c) ? "" : `<span class="plabel">${asset.code}</span>`;
   const nameTag = c.heroHref ? "div" : "h1";
   return `<div class="hh"><${nameTag} class="k">${c.heroHref ? `<a class="hname" href="${c.heroHref}">${nameHtml}</a>` : nameHtml}</${nameTag}>${seg}</div>
-<div class="prices"><div class="pwrap">${topLabel}${priceBlock}<span class="plabel loc">${t(lang, "local_price")}</span></div>${second}</div>
+<div class="prices">${localFuelHtml}<div class="pwrap">${topLabel}${priceBlock}${administered ? `<span class="plabel bench">${t(lang, "benchmark_reference")}</span>` : `<span class="plabel loc">${t(lang, "local_price")}</span>`}</div>${second}</div>
 <div class="chips">${chips}</div>${byline}`;
 }
 
