@@ -1,6 +1,6 @@
 /* Design system: calm light/dark surfaces, one brand accent, big readable numbers. Tokens first, components after. */
 /* Design system B (owner pick, 2026-11-30): navy + gold on warm ivory; dark = deep navy with gold. Tokens first, components after. */
-:root{--bg:#faf8f2;--card:#fff;--fg:#1c1a14;--mut:#565040;--glob:#1f5fa8;--sky:#0284c7;--onsky:#ffffff;--line:#e9e2d2;--grid:#8f8261;--acc:#7d621b;--chartln:#664d0b;--accbg:#f5ecd2;--thbg:linear-gradient(180deg,#fbf3d9,#f5e5b8);--thfg:#141d33;--onacc:#ffffff;--ink:#141d33;--onink:#f3e9cf;--hd:#141d33;--onhd:#f3e9cf;--hdmut:#c4b696;--hdon:#2a3350;--hdonfg:#e9c766;--hdsel:#232c47;--hdline:#232c47;--up:#0b7d51;--dn:#c02735;--c1:#c9a227;--c1b:#f7ecd0;--c2:#2a3350;--c2b:#e3e7f2;--c3:#b0793f;--c3b:#f3e4d3;--c4:#5b7290;--c4b:#e2e9f0;--c5:#5f7d5a;--c5b:#e6eee1;--sh:0 6px 24px rgba(20,29,51,.08);--r:22px;--lime:#6f8f06;--onlime:#131a02;--glass:rgba(255,255,255,.82);--glassline:rgba(20,29,51,.1);--glasssh:0 18px 50px rgba(20,29,51,.2)}
+:root{--bg:#faf8f2;--card:#fff;--fg:#1c1a14;--mut:#565040;--glob:#1f5fa8;--sky:#0284c7;--onsky:#ffffff;--line:#e9e2d2;--grid:#8f8261;--acc:#7d621b;--chartln:#664d0b;--accbg:#f5ecd2;--thbg:linear-gradient(180deg,#fbf3d9,#f5e5b8);--thfg:#141d33;--onacc:#ffffff;--ink:#141d33;--onink:#f3e9cf;--hd:#141d33;--onhd:#f3e9cf;--hdmut:#c4b696;--hdon:#2a3350;--hdonfg:#e9c766;--hdsel:#232c47;--hdline:#232c47;--up:#0b7d51;--dn:#c02735;--c1:#c9a227;--c1b:#f7ecd0;--c2:#2a3350;--c2b:#e3e7f2;--c3:#b0793f;--c3b:#f3e4d3;--c4:#5b7290;--c4b:#e2e9f0;--c5:#5f7d5a;--c5b:#e6eee1;--sh:0 6px 24px rgba(20,29,51,.08);--r:22px;--lime:#6f8f06;--onlime:#131a02;--appbtn:#d0f010;--onappbtn:#131a02;--glass:rgba(255,255,255,.82);--glassline:rgba(20,29,51,.1);--glasssh:0 18px 50px rgba(20,29,51,.2)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lime:#d0f010;--onlime:#131a02;--bg:#0c1120;--card:#151c30;--fg:#f0ead8;--mut:#c2bba6;--glob:#8ec7ee;--sky:#38bdf8;--onsky:#082f49;--line:#26304a;--grid:#6f83ab;--acc:#e9c766;--chartln:#e9c766;--accbg:#2a3350;--thbg:linear-gradient(180deg,#3b3117,#2c2511);--thfg:#f3e9cf;--onacc:#141d33;--ink:#e9c766;--onink:#141d33;--hd:#080d1a;--onhd:#f3e9cf;--hdmut:#a89c80;--hdon:#232c47;--hdonfg:#e9c766;--hdsel:#1a2338;--hdline:#232c47;--up:#34c98a;--dn:#ff7a85;--c1:#e9c766;--c1b:#38301a;--c2:#93a5cc;--c2b:#232c47;--c3:#dfa668;--c3b:#3a2c1c;--c4:#9db8d6;--c4b:#243144;--c5:#a8c69a;--c5b:#26331f;--sh:none;--glass:rgba(19,25,44,.82);--glassline:rgba(243,233,207,.14);--glasssh:0 18px 50px rgba(0,0,0,.55);color-scheme:dark}}
 :root[data-theme="dark"]{--lime:#d0f010;--onlime:#131a02;--bg:#0c1120;--card:#151c30;--fg:#f0ead8;--mut:#c2bba6;--glob:#8ec7ee;--sky:#38bdf8;--onsky:#082f49;--line:#26304a;--grid:#6f83ab;--acc:#e9c766;--chartln:#e9c766;--accbg:#2a3350;--thbg:linear-gradient(180deg,#3b3117,#2c2511);--thfg:#f3e9cf;--onacc:#141d33;--ink:#e9c766;--onink:#141d33;--hd:#080d1a;--onhd:#f3e9cf;--hdmut:#a89c80;--hdon:#232c47;--hdonfg:#e9c766;--hdsel:#1a2338;--hdline:#232c47;--up:#34c98a;--dn:#ff7a85;--c1:#e9c766;--c1b:#38301a;--c2:#93a5cc;--c2b:#232c47;--c3:#dfa668;--c3b:#3a2c1c;--c4:#9db8d6;--c4b:#243144;--c5:#a8c69a;--c5b:#26331f;--sh:none;--glass:rgba(19,25,44,.82);--glassline:rgba(243,233,207,.14);--glasssh:0 18px 50px rgba(0,0,0,.55);color-scheme:dark}
 *{box-sizing:border-box;margin:0}
@@ -60,11 +60,15 @@ a{color:inherit;text-decoration:none}
 .palist li{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
 .palist .btn{padding:2px 10px}
 /* PWA install banner */
-.pwa{position:fixed;inset-inline-end:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;max-width:min(350px,calc(100vw - 24px));background:var(--hd);color:var(--onhd);border-radius:14px;border-top:3px solid var(--lime);padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 34px rgb(0 0 0/.35)}
+.pwa{position:fixed;inset-inline-end:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;max-width:min(350px,calc(100vw - 24px));background:var(--hd);color:var(--onhd);border-radius:14px;border-top:3px solid var(--appbtn);padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 34px rgb(0 0 0/.35)}
 .pwa[hidden]{display:none}
 .pwa .pw-ics{flex:1;min-width:0;display:flex;align-items:center;gap:4px}.pwa .pw-ic{display:inline-flex;align-items:center;justify-content:center;background:none;border:0;border-radius:10px;color:var(--onhd);cursor:pointer;padding:7px}.pwa .pw-ic svg{width:21px;height:21px}.pwa .pw-ic:hover{background:rgb(255 255 255/.08);color:var(--lime)}
 .pwa button{flex:none}
-.pwa .btn{background:var(--lime);color:var(--onlime)}
+/* the app banner sits on the dark --hd bar in BOTH themes, so its button
+   keeps the vivid phosphor lime via the theme-invariant --appbtn token —
+   the shared --lime is a muted olive in light mode (it is tuned for light
+   surfaces) and made this button look washed out there */
+.pwa .btn{background:var(--appbtn);color:var(--onappbtn)}
 .pwa .pw-x{background:none;border:0;color:var(--hdmut);font-size:19px;cursor:pointer;padding:4px 8px}
 .lg i{width:28px;height:28px;border-radius:9px;background:var(--acc);display:grid;place-items:center;color:var(--onacc);font:normal 700 14px "Inter Tight"}
 .nav{display:flex;gap:2px;margin-inline:12px auto;flex:1;min-width:0;align-items:center}
@@ -107,6 +111,15 @@ a{color:inherit;text-decoration:none}
 .plabel.glob{color:var(--glob)}
 .p2{font-size:clamp(26px,3.6vw,40px);font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:6px 0 2px}
 .globv{color:var(--glob)}
+/* global-price box: dark navy in both themes; label + unit stacked in one
+   meta column, value nowrap beside them — label and value can never wrap
+   apart (the RTL drift that made readers misread the local price) */
+.globox{display:flex;align-items:center;gap:6px 16px;background:#141d33;border:1px solid var(--hdline);border-radius:14px;padding:10px 16px}
+.globox .gmeta{display:grid;gap:1px;min-width:0}
+.globox .plabel.glob{color:#e9c766}
+.globox .gunit{font-size:12px;color:#c4b696}
+.globox .globv{color:#d0f010;white-space:nowrap;margin:0}
+.plabel.loc{margin-top:2px}
 @media(max-width:900px){.prices{flex-direction:column;align-items:stretch;gap:2px}}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 8px}
 .chip{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:13px;font-weight:500}
