@@ -3,7 +3,9 @@ import Base from "../../layouts/Base.astro";
 import "../../i18n/load";
 import { COUNTRIES, langsFor } from "../../data/countries";
 import { SITE_NAME } from "../../lib/paths";
-import { WIDGET, WIDGET_SYMBOLS } from "../../data/widget";
+import { WIDGET, WIDGET_FEATURED, WIDGET_PICKER_EXTRA } from "../../data/widget";
+import { ASSETS, CORE, KINDS, type Asset } from "../../data/assets";
+import { assetLabel } from "../../i18n/ui";
 export function getStaticPaths() {
   return (["en", "ar"] as const).map((lang) => ({ params: { lang }, props: { lang } }));
 }
@@ -22,23 +24,52 @@ const country = COUNTRIES.find((x) => langsFor(x)[0] === lang) ?? COUNTRIES.find
 // hostname. This page's only use of the base is the embed surface, so
 // PUBLIC_API_URL does not apply here.
 const api = "https://radarprice.org";
-const names = Object.fromEntries(WIDGET_SYMBOLS.map((s) => [s.sym, s[lang]]));
+// Gallery + picker composition, from the catalog itself (single source of
+// truth): the picker lists the CORE assets grouped by kind, supplemented by
+// WIDGET_PICKER_EXTRA (major forex pairs + headline stocks the catalog
+// flags as tail). Labels are the dicts' asset names for this page's
+// language. Every featured symbol is in the picker by construction, so a
+// gallery "use" button can always select it in the builder.
+const bySym = new Map(ASSETS.map((a) => [a.sym, a]));
+const label = (a: Asset) => assetLabel(lang, a.slug, a.name);
+const extra = WIDGET_PICKER_EXTRA.map((s) => bySym.get(s)).filter((a): a is Asset => !!a);
+const groups = KINDS.map((kind) => ({
+  kind,
+  items: [...CORE.filter((a) => a.kind === kind), ...extra.filter((a) => a.kind === kind)],
+})).filter((g) => g.items.length > 0);
+const featured = WIDGET_FEATURED.map((s) => bySym.get(s)).filter((a): a is Asset => !!a);
+const pickerSyms = new Set(groups.flatMap((g) => g.items.map((a) => a.sym)));
+const names = Object.fromEntries([...pickerSyms].map((s) => { const a = bySym.get(s)!; return [s, label(a)]; }));
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/widget/`} alternates={alternates} title={`${w.title} – ${SITE_NAME}`} description={w.intro}>
   <main class="m" id="page" data-api={api} data-names={JSON.stringify(names)}>
     <section class="card prose">
       <h1>{w.title}</h1>
       <p>{w.intro}</p>
-      <h2>{w.demoH}</h2>
-      <p>{w.demoNote}</p>
-      <p><iframe id="wg-demo" src={`${api}/embed/GOLD`} width="300" height="118" style="border:0;border-radius:12px" loading="lazy" title="Radar Price widget demo"></iframe></p>
+      <h2>{w.galleryH}</h2>
+      <p>{w.galleryNote}</p>
+      <div class="wg-grid">
+        {featured.map((a) => (
+          <div class="wg-tile">
+            <iframe src={`${api}/embed/${a.sym}`} width="300" height="118" style="border:0;border-radius:12px;max-width:100%" loading="lazy" title={`${label(a)} price widget`}></iframe>
+            <div class="wg-row">
+              <span>{label(a)}</span>
+              <button class="btn wg-use" type="button" data-sym={a.sym}>{w.useLabel}</button>
+            </div>
+          </div>
+        ))}
+      </div>
       <h2>{w.builderH}</h2>
       <form class="form" id="wg-form">
         <div class="conv">
           <label>{w.symbolLabel}
             <select id="wg-sym">
-              {WIDGET_SYMBOLS.map((s) => (
-                <option value={s.sym}>{s[lang]}</option>
+              {groups.map((g) => (
+                <optgroup label={w.kindNames[g.kind]}>
+                  {g.items.map((a) => (
+                    <option value={a.sym}>{label(a)}</option>
+                  ))}
+                </optgroup>
               ))}
             </select>
           </label>
@@ -49,6 +80,8 @@ const names = Object.fromEntries(WIDGET_SYMBOLS.map((s) => [s.sym, s[lang]]));
             </select>
           </label>
         </div>
+        <p>{w.demoNote}</p>
+        <p><iframe id="wg-demo" src={`${api}/embed/GOLD`} width="300" height="118" style="border:0;border-radius:12px;max-width:100%" loading="lazy" title="Radar Price widget demo"></iframe></p>
         <label>{w.codeLabel}<textarea id="wg-code" rows="4" readonly dir="ltr"></textarea></label>
         <button class="btn" type="button" id="wg-copy" data-copied={w.copiedLabel}>{w.copyLabel}</button>
       </form>
@@ -60,6 +93,11 @@ const names = Object.fromEntries(WIDGET_SYMBOLS.map((s) => [s.sym, s[lang]]));
       </ul>
     </section>
   </main>
+  <style>
+    .wg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 14px; margin: 12px 0 6px; }
+    .wg-tile { border: 1px solid var(--glassline); border-radius: 12px; padding: 10px; background: var(--card); }
+    .wg-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+  </style>
   <script>
     const page = document.getElementById("page")!;
     const api = page.dataset.api!;
@@ -78,6 +116,11 @@ const names = Object.fromEntries(WIDGET_SYMBOLS.map((s) => [s.sym, s[lang]]));
     sym.addEventListener("change", build);
     method.addEventListener("change", build);
     build();
+    document.querySelectorAll(".wg-use").forEach((b) => b.addEventListener("click", () => {
+      sym.value = (b as HTMLButtonElement).dataset.sym!;
+      build();
+      document.getElementById("wg-form")!.scrollIntoView({ behavior: "smooth", block: "start" });
+    }));
     const btn = document.getElementById("wg-copy") as HTMLButtonElement;
     btn.addEventListener("click", async () => {
       try { await navigator.clipboard.writeText(code.value); }
