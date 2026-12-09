@@ -12,7 +12,7 @@ import { assetHref, brandName, url } from "./paths";
 import type { Data } from "./api";
 
 export interface Ctx { lang: Lang; country: Country; asset: Asset; unit: string; data: Data; retail: Retail | null; heroHref?: string }
-const UNIT_KEY: Record<string, string> = { gram: "u_gram", ounce: "u_ounce", kilo: "u_kilo", tola: "u_tola", g10: "u_g10", ton: "u_ton", lb: "u_lb", share: "u_share", rate: "u_rate", mbf: "u_mbf", barrel: "u_barrel", mmbtu: "u_mmbtu", gallon: "u_gallon", bushel: "u_bushel", cwt: "u_cwt", coin: "u_coin", point: "u_point" };
+const UNIT_KEY: Record<string, string> = { gram: "u_gram", ounce: "u_ounce", kilo: "u_kilo", tola: "u_tola", g10: "u_g10", ton: "u_ton", lb: "u_lb", share: "u_share", rate: "u_rate", mbf: "u_mbf", barrel: "u_barrel", mmbtu: "u_mmbtu", gallon: "u_gallon", litre: "u_litre", bushel: "u_bushel", cwt: "u_cwt", coin: "u_coin", point: "u_point" };
 export const assetName = (lang: Lang, a: Asset) => assetLabel(lang, a.slug, a.name);
 export const unitLabel = (lang: Lang, unit: string) => t(lang, UNIT_KEY[unit] ?? "u_coin");
 export const defaultUnit = (a: Asset) => a.units[0].key;

@@ -17,6 +17,15 @@ export const U = {
   ton: () => [{ key: "ton", f: 1 }, { key: "kilo", f: 1 / 1000 }],
   lb: () => [{ key: "lb", f: 1 }, { key: "kilo", f: 1 / LB_KG }],
   one: (key) => [{ key, f: 1 }],
+  // Retail fuels (gasoline, heating oil): the canonical price is USD per
+  // US gallon (the NYMEX contract denomination), so gallon keeps f:1 and
+  // stays units[0]; the litre factor is the exact reciprocal of the US
+  // gallon in litres (1 gal = 3.785411784 L — the same constant the
+  // AssetPage converter uses), i.e. per-litre = per-gallon / 3.785411784
+  // through perUnit, never ad-hoc math in templates. Which of the two a
+  // country OPENS on is resolved per country by FUEL_UNIT_BY_COUNTRY /
+  // defaultUnitFor below, exactly as precious metals resolve theirs.
+  fuel: () => [{ key: "gallon", f: 1 }, { key: "litre", f: 1 / 3.785411784 }],
 };
 const a = (sym, slug, kind, code, name, units, extra = {}) => ({ sym, slug, kind, code, name, units, ...extra });
 const crypto = (sym, slug, code, name, yahoo, tail = true, extra = {}) => a(sym, slug, "crypto", code, name, U.one("coin"), { yahoo, tail, ...extra });
@@ -47,8 +56,8 @@ export const CATALOG = [
   a("WTI", "wti-oil", "energy", "WTI", "WTI crude oil", U.one("barrel"), { yahoo: "CL=F", min: 20, max: 250 }),
   a("BRENT", "brent-oil", "energy", "BRT", "Brent crude oil", U.one("barrel"), { yahoo: "BZ=F", min: 20, max: 250 }),
   a("NATGAS", "natural-gas", "energy", "NG", "Natural gas", U.one("mmbtu"), { yahoo: "NG=F", min: 0.5, max: 30 }),
-  a("GASOLINE", "gasoline", "energy", "RB", "Gasoline", U.one("gallon"), { yahoo: "RB=F", min: 0.5, max: 8 }),
-  a("HEATOIL", "heating-oil", "energy", "HO", "Heating oil", U.one("gallon"), { yahoo: "HO=F", min: 0.5, max: 8 }),
+  a("GASOLINE", "gasoline", "energy", "RB", "Gasoline", U.fuel(), { yahoo: "RB=F", min: 0.5, max: 8 }),
+  a("HEATOIL", "heating-oil", "energy", "HO", "Heating oil", U.fuel(), { yahoo: "HO=F", min: 0.5, max: 8 }),
   // agriculture
   a("WHEAT", "wheat", "agri", "ZW", "Wheat", U.one("bushel"), { yahoo: "ZW=F", factor: 0.01, min: 2, max: 20 }),
   a("CORN", "corn", "agri", "ZC", "Corn", U.one("bushel"), { yahoo: "ZC=F", factor: 0.01, min: 1.5, max: 12 }),
@@ -176,6 +185,59 @@ export const COUNTRY_DEFAULT_UNIT = {
 export const COUNTRY_ASSET_DEFAULT_UNIT = {
   IN: { gold: "g10", silver: "kilo", platinum: "g10", palladium: "g10" },
 };
+// ---------- per-country default units for retail fuels ----------
+// A gasoline / heating-oil page (and its share card) opens on the unit
+// drivers in that country actually buy fuel by. Evidence:
+// UNITS-AND-LOCALPRICE-AUDIT-2026-12-09 §3 — official price publications
+// only (EU Weekly Oil Bulletin, OGRA, ministries, regulators, national
+// oil companies), never aggregators. The litre is verified for the 57
+// countries listed below (audit §3.1: the EU-27 + GB, the 12 priority
+// administered markets, Pakistan, and the official-source countries of
+// the costs dataset); the US gallon is verified for 6 (audit §3.2).
+// The audit's §3.3 secondary-survey gallon countries (LR, BZ, HT, HN, NI
+// and the imperial-gallon Caribbean set AG, GD, LC, VC, AI, VG, KY, MS)
+// are deliberately NOT in this map: unverified against an official
+// source, they stay on the fallback until each is verified. Every
+// unlisted country falls back to litre — the researched global fallback
+// for fuels, as gram was for metals. Nothing is removed anywhere: both
+// units stay selectable on every fuel page; only the opening default
+// changes. (The map is keyed by unit VALUE so a future verified third
+// unit, e.g. an imperial gallon at 4.54609 L, slots in without a
+// resolver change.)
+export const FUEL_DEFAULT_UNIT_FALLBACK = "litre";
+export const FUEL_UNIT_BY_COUNTRY = {
+  // verified litre — EU Weekly Oil Bulletin (audit §3.1)
+  AT: "litre", BE: "litre", BG: "litre", CY: "litre", CZ: "litre",
+  DE: "litre", DK: "litre", EE: "litre", ES: "litre", FI: "litre",
+  FR: "litre", GR: "litre", HR: "litre", HU: "litre", IE: "litre",
+  IT: "litre", LT: "litre", LU: "litre", LV: "litre", MT: "litre",
+  NL: "litre", PL: "litre", PT: "litre", RO: "litre", SE: "litre",
+  SI: "litre", SK: "litre",
+  // verified litre — UK (legal primary unit for fuel since 1995)
+  GB: "litre",
+  // verified litre — the 12 priority administered markets, official
+  // schedules all quote per litre (audit §3.1 / §4)
+  EG: "litre", SA: "litre", AE: "litre", KW: "litre", QA: "litre",
+  BH: "litre", OM: "litre", JO: "litre", MA: "litre", DZ: "litre",
+  LY: "litre", IQ: "litre",
+  // verified litre — Pakistan (OGRA price build-up is computed per litre)
+  PK: "litre",
+  // verified litre — costs dataset, official sources quoting per litre
+  // (audit §3.1)
+  LK: "litre", MY: "litre", TW: "litre", HK: "litre", MX: "litre",
+  CR: "litre", ME: "litre", MK: "litre", MU: "litre", NE: "litre",
+  RW: "litre", SL: "litre", SN: "litre", TZ: "litre", UY: "litre",
+  ZW: "litre",
+  // verified US gallon (audit §3.2): EIA (US), MinMinas (CO), ARCH (EC),
+  // Osinergmin (PE), MEM (GT), MICM (DO) all publish per US gallon
+  US: "gallon", CO: "gallon", EC: "gallon", PE: "gallon",
+  GT: "gallon", DO: "gallon",
+};
+// The retail-fuel assets the map applies to — the administered-exposed
+// pair of audit §1.4. The other energy assets (WTI, Brent, natural gas,
+// coal) are wholesale benchmarks quoted in their contract unit in every
+// country and are NOT fuel-map assets.
+export const FUEL_ASSETS = new Set(["gasoline", "heating-oil"]);
 // Where the extra units are offered at all (toggle + card validation).
 export const TOLA_COUNTRIES = new Set(["PK", "NP", "BD", "IN"]);
 export const G10_COUNTRIES = new Set(["IN"]);
@@ -187,12 +249,24 @@ export function availableUnits(cc, asset) {
     (k !== "tola" || TOLA_COUNTRIES.has(cc)) && (k !== "g10" || G10_COUNTRIES.has(cc)));
 }
 /** the unit a page/card for `asset` in country `cc` opens on. Non-precious
-    assets keep their catalog default (units[0]); precious assets resolve
-    per-asset override -> country map -> gram fallback, validated against
-    the country-available set (gram -> ounce -> units[0] if ever needed). */
+    assets keep their catalog default (units[0]) — except the retail fuels
+    (FUEL_ASSETS), which resolve country map -> litre fallback, validated
+    against the available set (litre -> gallon -> units[0] if ever
+    needed); precious assets resolve per-asset override -> country map ->
+    gram fallback, validated against the country-available set (gram ->
+    ounce -> units[0] if ever needed). */
 export function defaultUnitFor(cc, asset) {
   if (!asset) return DEFAULT_UNIT_FALLBACK;
-  if (asset.kind !== "precious") return asset.units[0]?.key ?? DEFAULT_UNIT_FALLBACK;
+  if (asset.kind !== "precious") {
+    if (FUEL_ASSETS.has(asset.slug)) {
+      const wanted = FUEL_UNIT_BY_COUNTRY[cc] ?? FUEL_DEFAULT_UNIT_FALLBACK;
+      const avail = availableUnits(cc, asset);
+      if (avail.includes(wanted)) return wanted;
+      for (const k of ["litre", "gallon"]) if (avail.includes(k)) return k;
+      return avail[0] ?? FUEL_DEFAULT_UNIT_FALLBACK;
+    }
+    return asset.units[0]?.key ?? DEFAULT_UNIT_FALLBACK;
+  }
   const wanted = COUNTRY_ASSET_DEFAULT_UNIT[cc]?.[asset.slug]
     ?? COUNTRY_DEFAULT_UNIT[cc]
     ?? DEFAULT_UNIT_FALLBACK;
