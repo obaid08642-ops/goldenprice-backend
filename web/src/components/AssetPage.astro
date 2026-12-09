@@ -6,6 +6,7 @@ import { ASSETS, CORE, KINDS, defaultUnitFor, hasFx, type Asset } from "../data/
 import { COUNTRIES, langsFor, allLangsFor, type Country } from "../data/countries";
 import { ALL_LANGS, type Lang } from "../data/languages";
 import { retailFor } from "../data/retail";
+import { costsFor } from "../data/costs";
 import { keywordsFor } from "../data/keywords";
 import { composePhrases, composeGeneral, questionStemsFor, isDenied, localFormsFor } from "../data/kw2";
 import { SPECS, VENUE_HOURS } from "../data/specs";
@@ -22,6 +23,9 @@ interface Props { lang: Lang; country: Country; view: "asset" | "home" | "market
 const { lang, country, view, asset = null, tail = false } = Astro.props;
 const data = await getData();
 const retail = retailFor(country.code);
+// Verified local fuel price (costs track), when one exists for this
+// country: the administered-asset hero (Phase B) leads with it.
+const fuel = costsFor(country.code)?.fuel ?? null;
 // Tax-calculator payload: every country with researched gold tax data (any of
 // bullion VAT / jewelry VAT / import duty), so the visitor can switch country
 // without leaving the calculators page. Rates ride along so the client can
@@ -47,7 +51,7 @@ const a = asset ?? ASSETS[0];
 // Indian gold — and every other asset on its catalog default, which is
 // what defaultUnitFor returns for non-precious kinds.
 const unit = defaultUnitFor(country.code, a);
-const c: Ctx = { lang, country, asset: a, unit, data, retail, heroHref: view === "home" ? url(lang, country.code, "gold") : undefined };
+const c: Ctx = { lang, country, asset: a, unit, data, retail, fuel, heroHref: view === "home" ? url(lang, country.code, "gold") : undefined };
 const aName = assetName(lang, a);
 const uName = unitLabel(lang, unit);
 const priceNow = fmt(lang, local(c, a, unit));
@@ -271,7 +275,7 @@ const popularHref = pagePath + (a.kind === "precious" ? "#weights" : "");
 // composed as fill), cycled client-side by the inline script below.
 const kwRot: string[] = view === "asset" ? [...(kw?.[a.slug] ?? []), ...(kw?.[`${a.slug}__structured`] ?? []), ...popular].filter((s) => !isDenied(lang, s)).slice(0, 3) : [];
 
-const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, view, slug: a.slug, sym: a.sym, unit, tola: !!country.tola, heroHref: view === "home" ? url(lang, country.code, "gold") : undefined, api: import.meta.env.PUBLIC_API_URL || "https://goldenprice-backend.onrender.com",
+const boot = JSON.stringify({ retail, fuel, lang, cc: country.code, cur: country.cur, view, slug: a.slug, sym: a.sym, unit, tola: !!country.tola, heroHref: view === "home" ? url(lang, country.code, "gold") : undefined, api: import.meta.env.PUBLIC_API_URL || "https://goldenprice-backend.onrender.com",
   ui: { geo_ask: t(lang, "geo_ask", { country: "{country}", cur: "{cur}" }), geo_yes: t(lang, "geo_yes"), geo_no: t(lang, "geo_no"), updated: t(lang, "updated_label"), conv_result: t(lang, "conv_result", { amount: "{amount}", from: "{from}", value: "{value}", to: "{to}" }), calc_value: t(lang, "calc_value"), zakat_due: t(lang, "zakat_due"), zakat_below: t(lang, "zakat_below"), tax_nodata: t(lang, "tax_nodata"), wl_add: t(lang, "wl_add"), wl_remove: t(lang, "wl_remove") },
   statics: `/boot/${lang}.json` });
 ---

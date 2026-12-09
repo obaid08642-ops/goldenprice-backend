@@ -34,7 +34,7 @@ if (page) {
   let data: Data | null = null;
   let updatedAt = 0;
   const $ = (id: string) => document.getElementById(id);
-  const ctx = (): Ctx => ({ lang: boot.lang, country, asset, unit, data: data!, retail: boot.retail, heroHref: boot.heroHref });
+  const ctx = (): Ctx => ({ lang: boot.lang, country, asset, unit, data: data!, retail: boot.retail, fuel: boot.fuel ?? null, heroHref: boot.heroHref });
   const num = (id: string) => parseFloat(($(id) as HTMLInputElement)?.value || "0") || 0;
 
   // ---- geo suggestion (never a forced redirect, so search engines and users keep the page they asked for) ----
