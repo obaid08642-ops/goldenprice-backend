@@ -189,6 +189,8 @@ if (isHome) {
     ["calculators", `${calcUrl}#zakat`, t(lang, "zakat_title"), TOOL_ICONS.zakat],
     ["calculators", `${calcUrl}#units`, t(lang, "units_title"), TOOL_ICONS.units],
     ["calculators", `${calcUrl}#tax`, t(lang, "tax_title"), TOOL_ICONS.tax],
+    ["calculators", `${calcUrl}#roi`, t(lang, "roi_title"), TOOL_ICONS.gold],
+    ["calculators", `${calcUrl}#vat`, t(lang, "vat_title"), TOOL_ICONS.tax],
     ["compare", url(lang, country.code, "compare"), t(lang, "cmp_title"), TOOL_ICONS.compare],
   ];
   for (const [slug, href, label, icon] of candidates) if (pageExists(lang, country, slug, pricedCoreSlugs)) homeTools.push({ href, label, icon });
@@ -499,6 +501,18 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
     {view === "rates" && <AdSlot name="listing" />}
 
     {view === "calc" && (
+      <section class="card" id="calc-index"><div class="chipsrow">
+        <a class="chip2" href="#gold-calc">{t(lang, "calc_title")}</a>
+        <a class="chip2" href="#zakat">{t(lang, "zakat_title")}</a>
+        <a class="chip2" href="#roi">{t(lang, "roi_title")}</a>
+        <a class="chip2" href="#units">{t(lang, "units_title")}</a>
+        <a class="chip2" href="#scrap">{t(lang, "scrap_title")}</a>
+        <a class="chip2" href="#tax">{t(lang, "tax_title")}</a>
+        <a class="chip2" href="#vat">{t(lang, "vat_title")}</a>
+      </div></section>
+    )}
+
+    {view === "calc" && (
       <div class="two" id="calc" data-gold={data.items.GOLD?.price ?? ""} data-silver={data.items.SILVER?.price ?? ""} data-rate={data.rates[country.cur] ?? 1}>
         <section class="card" id="gold-calc"><h2>{t(lang, "calc_title")}</h2>
           <div class="conv"><label>{t(lang, "calc_weight")}<input id="gc-w" type="number" inputmode="decimal" value="10" min="0" step="any" /></label>
@@ -539,6 +553,13 @@ const boot = JSON.stringify({ retail, lang, cc: country.code, cur: country.cur, 
           <div class="row" id="tx-duty-row"><span>{t(lang, "tax_duty")}</span><b class="n" id="tx-duty"></b></div>
           <div class="row" id="tx-vat-row"><span>{t(lang, "tax_vat")}</span><b class="n" id="tx-vat"></b></div>
           <div class="conv-out"><span class="k">{t(lang, "tax_total")}</span><div class="big n" id="tx-out"></div></div><div class="k small" id="tx-nodata" hidden>{t(lang, "tax_nodata")}</div></section>
+        <section class="card" id="vat"><h2>{t(lang, "vat_title")}</h2>
+          <div class="conv"><label>{t(lang, "conv_amount")}<input id="vt-a" type="number" inputmode="decimal" value="100" min="0" step="any" /></label>
+            <label>{t(lang, "vat_rate")}<input id="vt-r" type="number" inputmode="decimal" value={retail?.gold?.vatJewelryPct ?? 15} min="0" max="100" step="any" /></label>
+            <label>{t(lang, "vat_mode")}<select id="vt-m"><option value="excl" selected>{t(lang, "vat_excl")}</option><option value="incl">{t(lang, "vat_incl")}</option></select></label></div>
+          <div class="row"><span>{t(lang, "vat_net")}</span><b class="n" id="vt-net"></b></div>
+          <div class="row"><span>{t(lang, "tax_vat")}</span><b class="n" id="vt-vat"></b></div>
+          <div class="conv-out"><span class="k">{t(lang, "vat_gross")}</span><div class="big n" id="vt-out"></div></div></section>
         <section class="card prose"><h2>{t(lang, "mg_nav")}</h2><p>{t(lang, "mg_tag")}</p><p><a class="btn" href={`/${lang}/my-gold/`}>{t(lang, "mg_nav")}</a></p></section>
       </div>
     )}
