@@ -28,6 +28,9 @@ export async function initDb() {
   await sql`CREATE TABLE IF NOT EXISTS push_alerts (id SERIAL PRIMARY KEY, endpoint TEXT NOT NULL, sub_hash TEXT NOT NULL, sym TEXT NOT NULL, dir TEXT NOT NULL, target DOUBLE PRECISION NOT NULL, label TEXT, currency TEXT, lang TEXT, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), last_fired_at TIMESTAMPTZ, active BOOLEAN NOT NULL DEFAULT true)`;
   await sql`CREATE INDEX IF NOT EXISTS push_alerts_active ON push_alerts (sym) WHERE active`;
   await sql`CREATE INDEX IF NOT EXISTS push_alerts_sub ON push_alerts (sub_hash) WHERE active`;
+  await sql`CREATE TABLE IF NOT EXISTS tg_alerts (id SERIAL PRIMARY KEY, chat_id BIGINT NOT NULL, sym TEXT NOT NULL, dir TEXT NOT NULL, target DOUBLE PRECISION NOT NULL, label TEXT, lang TEXT, cc TEXT, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), last_fired_at TIMESTAMPTZ, active BOOLEAN NOT NULL DEFAULT true)`;
+  await sql`CREATE INDEX IF NOT EXISTS tg_alerts_active ON tg_alerts (sym) WHERE active`;
+  await sql`CREATE INDEX IF NOT EXISTS tg_alerts_chat ON tg_alerts (chat_id) WHERE active`;
   // Daily digest (v2): opt-in flag + last-sent day on the subscription, and a
   // stored sub_hash so management endpoints can address a subscription without
   // the raw endpoint (same hash the alerts rows already carry).
@@ -170,6 +173,18 @@ export async function markPushAlertFired(id) { if (!sql) return; await sql`UPDAT
 export async function listPushAlerts(subHash) { if (!sql) return []; return sql`SELECT id, sym, dir, target, label, currency, created_at FROM push_alerts WHERE sub_hash = ${subHash} AND active ORDER BY id DESC LIMIT 20`; }
 export async function deletePushAlert(id, subHash) { if (!sql) return 0; return (await sql`DELETE FROM push_alerts WHERE id = ${id} AND sub_hash = ${subHash} RETURNING 1`).length; }
 export async function deletePushSubscription(endpoint) { if (!sql) return; await sql`DELETE FROM push_alerts WHERE endpoint = ${endpoint}`; await sql`DELETE FROM push_subscriptions WHERE endpoint = ${endpoint}`; }
+
+// ---- telegram alerts: bot-chat subscriptions + one-shot threshold alerts, the
+// Telegram twin of the email/push alerts above (same one-shot semantics, same
+// 90-day expiry). Targets are stored in the canonical (USD) price, exactly like
+// the other twins; label keeps the user-facing amount text the subscriber
+// typed (e.g. "4,300 EGP/gram" or "$3,000 / ounce").
+export async function addTgAlert(a) { if (!sql) return false; await sql`INSERT INTO tg_alerts (chat_id, sym, dir, target, label, lang, cc) VALUES (${a.chatId}, ${a.sym}, ${a.dir}, ${a.target}, ${a.label}, ${a.lang}, ${a.cc})`; return true; }
+export async function countTgAlerts(chatId) { if (!sql) return 0; const r = await sql`SELECT count(*)::int AS n FROM tg_alerts WHERE chat_id = ${chatId} AND active`; return r[0]?.n || 0; }
+export async function activeTgAlerts() { if (!sql) return []; return sql`SELECT id, chat_id, sym, dir, target, label, lang, cc FROM tg_alerts WHERE active AND created_at > now() - interval '90 days'`; } // same 90-day expiry as the other alert twins
+export async function markTgAlertFired(id) { if (!sql) return; await sql`UPDATE tg_alerts SET active = false, last_fired_at = now() WHERE id = ${id}`; }
+export async function listTgAlerts(chatId) { if (!sql) return []; return sql`SELECT id, sym, dir, target, label, created_at FROM tg_alerts WHERE chat_id = ${chatId} AND active ORDER BY id DESC LIMIT 20`; }
+export async function deleteTgAlert(id, chatId) { if (!sql) return 0; return (await sql`DELETE FROM tg_alerts WHERE id = ${id} AND chat_id = ${chatId} RETURNING 1`).length; }
 
 // First-party page-view counter (privacy-light: path + referrer HOST + country only, no IPs, no cookies).
 export async function recordHit(p, ref, country, device, lang) {

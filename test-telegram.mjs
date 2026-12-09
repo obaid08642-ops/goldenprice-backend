@@ -2,7 +2,7 @@
 // Run from the repo root AFTER applying the patch:  node test-telegram.mjs
 // No network, no token: only parser / formatter / brief-builder behaviour.
 import assert from "node:assert";
-import { telegramSecret, mapSiteLang, parseCommand, findAsset, formatPriceReply, buildBriefTexts, buildBriefCaption, riyadhDayHour, sendChannelVideo, buildCategoryKeyboard, buildAssetKeyboard, parseMenuCallback, MENU_KINDS, MENU_PAGE_SIZE } from "./telegram.js";
+import { telegramSecret, mapSiteLang, parseCommand, findAsset, formatPriceReply, buildBriefTexts, buildBriefCaption, riyadhDayHour, sendChannelVideo, buildCategoryKeyboard, buildAssetKeyboard, parseMenuCallback, MENU_KINDS, MENU_PAGE_SIZE, parseAlertCommand, resolveAlertTarget, alertCrossed, TG_ALERT_LIMIT } from "./telegram.js";
 
 let n = 0;
 const ok = (name, fn) => { fn(); n++; console.log("PASS", name); };
@@ -158,6 +158,61 @@ ok("menu: every callback_data fits the 64-byte limit and parses back", () => {
 });
 
 
+ok("parseCommand routes the alert commands with their raw tail", () => {
+  assert.deepEqual(parseCommand("/alert gold above 3000"), { cmd: "alert", query: "gold above 3000", cc: null });
+  assert.deepEqual(parseCommand("/alerts"), { cmd: "alerts", query: "", cc: null });
+  assert.deepEqual(parseCommand("/unalert 3"), { cmd: "unalert", query: "3", cc: null });
+  assert.equal(parseCommand("/alert gold above 3000").cmd, "alert");
+});
+
+ok("parseAlertCommand extracts asset, direction, amount and country", () => {
+  assert.deepEqual(parseAlertCommand("gold above 3000"), { query: "gold", dir: "above", amount: 3000, cc: null });
+  assert.deepEqual(parseAlertCommand("gold eg above 4,300"), { query: "gold", dir: "above", amount: 4300, cc: "EG" });
+  assert.deepEqual(parseAlertCommand("silver below $31.50"), { query: "silver", dir: "below", amount: 31.5, cc: null });
+  assert.deepEqual(parseAlertCommand("natural gas above 3.25"), { query: "natural gas", dir: "above", amount: 3.25, cc: null });
+  // the amount is the LAST numeric token, so "sp 500" keeps its number
+  assert.deepEqual(parseAlertCommand("sp 500 above 6000"), { query: "sp 500", dir: "above", amount: 6000, cc: null });
+  // Arabic direction words + Arabic-Indic digits
+  assert.deepEqual(parseAlertCommand("gold فوق ٣٠٠٠"), { query: "gold", dir: "above", amount: 3000, cc: null });
+  assert.deepEqual(parseAlertCommand("gold تحت 2500"), { query: "gold", dir: "below", amount: 2500, cc: null });
+  // missing pieces come back null (the caller answers with the usage text)
+  assert.equal(parseAlertCommand("gold 3000").dir, null);
+  assert.equal(parseAlertCommand("gold above").amount, null);
+  assert.equal(parseAlertCommand("gold above 0").amount, null);
+  assert.equal(parseAlertCommand("").amount, null);
+});
+
+ok("resolveAlertTarget stores canonical targets with user-facing labels", () => {
+  // no country: precious = USD per ounce, the canonical overview price
+  assert.deepEqual(resolveAlertTarget({ meta: GOLD, amount: 3000, cc: null, rates: RATES }), { target: 3000, label: "$3,000 / ounce" });
+  // with a country: the amount is local per gram (the bot's own display) and
+  // converts back to the canonical USD/ounce at the RATES rate
+  const eg = resolveAlertTarget({ meta: GOLD, amount: 4266.6, cc: "EG", rates: RATES });
+  assert.ok(Math.abs(eg.target - (4266.6 / 50) * 31.1035) < 1e-9, `EGP/gram converts to USD/oz, got ${eg.target}`);
+  assert.equal(eg.label, "4,266.6 EGP/gram");
+  // a currency missing from RATES falls back to the canonical reading
+  assert.deepEqual(resolveAlertTarget({ meta: GOLD, amount: 3000, cc: "EG", rates: {} }), { target: 3000, label: "$3,000 / ounce" });
+  // non-precious: plain canonical USD; indices stay in points
+  assert.deepEqual(resolveAlertTarget({ meta: BTC, amount: 100000, cc: "EG", rates: RATES }), { target: 100000, label: "$100,000" });
+  assert.deepEqual(resolveAlertTarget({ meta: SPX, amount: 6000, cc: null, rates: RATES }), { target: 6000, label: "6,000 points" });
+  assert.equal(resolveAlertTarget({ meta: GOLD, amount: 0, cc: null, rates: RATES }), null);
+  assert.equal(resolveAlertTarget({ meta: null, amount: 5, cc: null, rates: RATES }), null);
+});
+
+ok("alertCrossed: fires at the cross, never on a missing price, never early", () => {
+  assert.equal(alertCrossed("above", 3000, 2999.99), false);
+  assert.equal(alertCrossed("above", 3000, 3000), true);
+  assert.equal(alertCrossed("above", 3000, 3000.01), true);
+  assert.equal(alertCrossed("below", 30, 30.01), false);
+  assert.equal(alertCrossed("below", 30, 30), true);
+  assert.equal(alertCrossed("below", 30, 29.99), true);
+  assert.equal(alertCrossed("above", 3000, null), false);
+  assert.equal(alertCrossed("above", 3000, undefined), false);
+  assert.equal(alertCrossed("above", 3000, NaN), false);
+  assert.equal(alertCrossed("sideways", 3000, 3000), false);
+  assert.equal(TG_ALERT_LIMIT, 10);
+});
+
 // sendChannelVideo is async: with no TELEGRAM_BOT_TOKEN in the test env it
 // must resolve to the dark reason without touching the network.
 {
@@ -245,6 +300,127 @@ ok("menu: every callback_data fits the 64-byte limit and parses back", () => {
   assert.equal(briefPosts().length, 1, "no post outside the Riyadh morning window");
   fsx.rmSync(stateFile, { force: true });
   n++; console.log("PASS", "brief: outside the Riyadh window nothing posts");
+}
+
+// Price alerts end-to-end: a mounted bot with its own recording node-fetch
+// stub (registered after the brief block's hook, so it wins for this import)
+// and an in-memory tgAlerts store. Drives the real webhook handler through
+// create -> no-fire -> fire-once -> no-repeat, the EGP/gram conversion, the
+// list/delete commands, the per-chat cap and a below-direction alert.
+{
+  const fsx = await import("node:fs");
+  const { register } = await import("node:module");
+  const stateFile = new URL("./telegram-state.json", import.meta.url);
+  const stubSrc = [
+    "export const calls = [];",
+    "export default async function fetch(url, opts = {}) {",
+    "  calls.push({ url: String(url), payload: JSON.parse(opts?.body || '{}') });",
+    "  return { ok: true, status: 200, json: async () => ({ ok: true, result: { message_id: 1 } }), arrayBuffer: async () => new ArrayBuffer(0) };",
+    "}",
+  ].join("\n");
+  const stubUrl = "data:text/javascript," + encodeURIComponent(stubSrc);
+  const stub = await import(stubUrl);
+  const hookSrc = "export async function resolve(specifier, context, next) {\n" +
+    "  if (specifier === \"node-fetch\") return { url: " + JSON.stringify(stubUrl) + ", shortCircuit: true };\n" +
+    "  return next(specifier, context);\n" +
+    "}\n";
+  register("data:text/javascript," + encodeURIComponent(hookSrc));
+
+  const rows = [];
+  let nextId = 1;
+  const store = {
+    add: async (a) => { rows.push({ id: nextId++, active: true, ...a }); return true; },
+    count: async (chatId) => rows.filter((r) => r.chatId === chatId && r.active).length,
+    active: async () => rows.filter((r) => r.active).map((r) => ({ ...r, chat_id: r.chatId })),
+    markFired: async (id) => { const r = rows.find((x) => x.id === id); if (r) r.active = false; },
+    list: async (chatId) => rows.filter((r) => r.chatId === chatId && r.active),
+    remove: async (id, chatId) => { const i = rows.findIndex((r) => r.id === id && r.chatId === chatId && r.active); if (i < 0) return 0; rows.splice(i, 1); return 1; },
+  };
+  let goldPrice = 2900, silverPrice = 31;
+  const handlers = {};
+  fsx.rmSync(stateFile, { force: true });
+  const tg = (await import("./telegram.js?alerts-a")).mountTelegram({
+    app: { post: (p, h) => { handlers[p] = h; } }, limited: () => false, clientIp: () => "127.0.0.1",
+    getOverview: async () => ({ items: { GOLD: { price: goldPrice, changePct: 0.5, unit: "oz", stale: false }, SILVER: { price: silverPrice, changePct: -0.2, unit: "oz", stale: false } } }),
+    getRates: () => ({ rates: RATES }), CATALOG, tgAlerts: store,
+  });
+  const tick = () => new Promise((r) => setTimeout(r, 150));
+  await tick();
+  assert.ok(stub.calls.some((c) => c.url.includes("/setWebhook")), "the mounted bot registered its webhook through this stub");
+  const sendsTo = (chatId) => stub.calls.filter((c) => c.url.includes("/sendMessage") && c.payload.chat_id === chatId);
+  const say = async (chatId, text) => {
+    handlers["/api/telegram/webhook"](
+      { headers: { "x-telegram-bot-api-secret-token": telegramSecret(process.env.TELEGRAM_BOT_TOKEN) }, body: { message: { chat: { id: chatId }, from: { language_code: "en" }, text } } },
+      { status: () => ({ json: () => {} }), json: () => {} },
+    );
+    await tick();
+  };
+
+  // create: canonical USD/ounce target, confirmation echoes the label
+  await say(4242, "/alert gold above 3000");
+  assert.equal(rows.length, 1);
+  assert.deepEqual([rows[0].sym, rows[0].dir, rows[0].target], ["GOLD", "above", 3000]);
+  assert.equal(sendsTo(4242).length, 1);
+  assert.ok(sendsTo(4242)[0].payload.text.includes("Alert set") && sendsTo(4242)[0].payload.text.includes("$3,000 / ounce"), "confirmation sent");
+
+  // no cross -> no fire
+  await tg.checkTgAlerts();
+  assert.equal(sendsTo(4242).length, 1, "no fire while the price is below the target");
+  assert.equal(rows[0].active, true);
+
+  // cross -> fires exactly once, with the full price reply, then deactivates
+  goldPrice = 3000;
+  await tg.checkTgAlerts();
+  assert.equal(sendsTo(4242).length, 2, "fires on the cross");
+  const fired = sendsTo(4242)[1].payload.text;
+  assert.ok(fired.includes("Price alert") && fired.includes("rose above") && fired.includes("will not repeat"), "fired message shape");
+  assert.equal(rows[0].active, false, "one-shot: deactivated after firing");
+  await tg.checkTgAlerts();
+  assert.equal(sendsTo(4242).length, 2, "no repeat spam on later cycles");
+
+  // create with a country: the amount is EGP per gram, stored canonically
+  await say(4242, "/alert gold eg above 4300");
+  assert.equal(rows.length, 2);
+  assert.ok(Math.abs(rows[1].target - (4300 / 50) * 31.1035) < 1e-9, "EGP/gram amount converted to USD/oz");
+  assert.equal(rows[1].label, "4,300 EGP/gram");
+  assert.equal(rows[1].cc, "EG");
+
+  // list + delete by number
+  await say(4242, "/alerts");
+  const listMsg = sendsTo(4242).at(-1).payload.text;
+  assert.ok(listMsg.includes("#2") && listMsg.includes("EGP/gram"), "list shows the active alert with its label");
+  await say(4242, "/unalert 2");
+  assert.ok(sendsTo(4242).at(-1).payload.text.includes("removed"), "delete confirmed");
+  assert.equal(await store.count(4242), 0);
+  await say(4242, "/unalert 2");
+  assert.ok(sendsTo(4242).at(-1).payload.text.includes("couldn't find"), "deleting twice says not found");
+
+  // usage + unknown asset answers
+  await say(4242, "/alert gold 3000");
+  assert.ok(sendsTo(4242).at(-1).payload.text.includes("Usage:"), "missing direction -> usage");
+  await say(4242, "/alert zzzz above 5");
+  assert.ok(sendsTo(4242).at(-1).payload.text.includes("couldn't find"), "unknown asset -> unknown reply");
+
+  // per-chat cap: 10 active alerts, the 11th is refused
+  for (let i = 0; i < TG_ALERT_LIMIT; i++) await store.add({ chatId: 777, sym: "BTC", dir: "above", target: 1, label: "$1", lang: "en", cc: null });
+  await say(777, "/alert silver above 40");
+  assert.ok(sendsTo(777).at(-1).payload.text.includes("10 active alerts"), "cap reply at the limit");
+  assert.equal(await store.count(777), TG_ALERT_LIMIT, "nothing stored past the cap");
+
+  // below direction: quiet above the target, fires once at/below it
+  await say(555, "/alert silver below 30");
+  await tg.checkTgAlerts();
+  assert.equal(sendsTo(555).length, 1, "below alert quiet while price is above target (only the confirmation)");
+  silverPrice = 30;
+  await tg.checkTgAlerts();
+  assert.equal(sendsTo(555).length, 2, "below alert fires at the target");
+  assert.ok(sendsTo(555)[1].payload.text.includes("fell below"), "below wording in the fired message");
+  await tg.checkTgAlerts();
+  assert.equal(sendsTo(555).length, 2, "below alert does not repeat");
+
+  await new Promise((r) => setTimeout(r, 1200)); // let the debounced state flush land, then remove it
+  fsx.rmSync(stateFile, { force: true });
+  n++; console.log("PASS", "alerts end-to-end: create/convert/fire-once/list/delete/cap/below");
 }
 
 console.log(`\n${n} test groups passed`);

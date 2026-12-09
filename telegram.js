@@ -108,12 +108,25 @@ export function mapSiteLang(code, langs = siteLangs()) {
 // ---------- bot UI strings (compact dictionary; EN fallback) ----------
 const UI = {
   en: {
-    help: "👋 Welcome to <b>Radar Price</b> — live gold, silver, metals, crypto and forex prices in 219 countries.\n\n<b>Commands</b>\n/price gold — any asset (e.g. /price bitcoin, /price copper eg)\n/gold [country] — gold by karat, e.g. /gold sa\n/silver [country]\n/country eg — set your country\n/lang ar — set your language\n/help — this menu\n\nYou can also just type an asset name, e.g. <i>bitcoin</i>.\n/menu — browse every asset by category",
+    help: "👋 Welcome to <b>Radar Price</b> — live gold, silver, metals, crypto and forex prices in 219 countries.\n\n<b>Commands</b>\n/price gold — any asset (e.g. /price bitcoin, /price copper eg)\n/gold [country] — gold by karat, e.g. /gold sa\n/silver [country]\n/country eg — set your country\n/lang ar — set your language\n/help — this menu\n/alert gold above 3000 — one-shot price alert · /alerts — your alerts · /unalert 3 — remove an alert\n\nYou can also just type an asset name, e.g. <i>bitcoin</i>.\n/menu — browse every asset by category",
     unavailable: "⏳ That price is not available right now — please try again in a few minutes.",
     unknown: "I couldn't find “{q}”. Try /price gold, /price bitcoin or /price copper.",
     usage: "Usage: /price &lt;asset&gt; [country] — e.g. /price gold eg",
     per_gram: "/ gram", per_ounce: "/ ounce", points: "points", karat: "K",
     open_page: "🌐 Open the page", alerts_btn: "🔔 Set a price alert",
+    alert_usage: "Usage: /alert &lt;asset&gt; [country] above|below &lt;price&gt; — e.g. /alert gold above 3000 or /alert gold eg above 4300. With a country, precious metals are priced per gram in its currency (as /price shows them); otherwise USD per ounce.",
+    alert_created: "🔔 Alert set: <b>{name}</b> {dir} {label}. I'll message you here the moment the price crosses — it fires once.",
+    alert_above: "above", alert_below: "below",
+    alert_limit: "You already have 10 active alerts. /alerts lists them; /unalert &lt;number&gt; removes one.",
+    alert_unavailable: "⏳ Price alerts are not available right now — please try again later.",
+    alert_list_title: "🔔 <b>Your active alerts</b>",
+    alert_list_hint: "Remove one: /unalert &lt;number&gt;",
+    alert_list_empty: "You have no active alerts. Create one: /alert gold above 3000",
+    alert_deleted: "✅ Alert #{id} removed.",
+    alert_not_found: "I couldn't find an active alert with that number. /alerts lists yours.",
+    alert_fired_above: "🔔 <b>Price alert</b> — {name} rose above your target ({label}).",
+    alert_fired_below: "🔔 <b>Price alert</b> — {name} fell below your target ({label}).",
+    alert_once: "This alert will not repeat.",
     country_set: "✅ Your country is set to {country}. Prices will show in {cur}.",
     country_unknown: "I don't know that country yet. Try a two-letter code like eg, sa, ae, tr, in.",
     lang_set: "✅ Language set.",
@@ -124,12 +137,25 @@ const UI = {
     menu_back: "« Categories", menu_refresh: "🔄 Refresh", menu_open_site: "🌐 Open on site",
   },
   ar: {
-    help: "👋 أهلاً بك في <b>رادار الأسعار</b> — أسعار مباشرة للذهب والفضة والمعادن والعملات الرقمية والفوركس في 219 دولة.\n\n<b>الأوامر</b>\n/price gold — أي أصل (مثال: /price bitcoin أو /price copper eg)\n/gold [الدولة] — الذهب بالعيارات، مثال: /gold sa\n/silver [الدولة]\n/country eg — تعيين دولتك\n/lang ar — تعيين اللغة\n/help — هذه القائمة\n\nويمكنك كتابة اسم الأصل مباشرة، مثل <i>bitcoin</i>.\n/menu — تصفح كل الأصول حسب الفئة",
+    help: "👋 أهلاً بك في <b>رادار الأسعار</b> — أسعار مباشرة للذهب والفضة والمعادن والعملات الرقمية والفوركس في 219 دولة.\n\n<b>الأوامر</b>\n/price gold — أي أصل (مثال: /price bitcoin أو /price copper eg)\n/gold [الدولة] — الذهب بالعيارات، مثال: /gold sa\n/silver [الدولة]\n/country eg — تعيين دولتك\n/lang ar — تعيين اللغة\n/help — هذه القائمة\n/alert gold above 3000 — تنبيه سعر لمرة واحدة · /alerts — تنبيهاتك · /unalert 3 — حذف تنبيه\n\nويمكنك كتابة اسم الأصل مباشرة، مثل <i>bitcoin</i>.\n/menu — تصفح كل الأصول حسب الفئة",
     unavailable: "⏳ هذا السعر غير متاح الآن — حاول مرة أخرى بعد دقائق.",
     unknown: "لم أجد «{q}». جرّب /price gold أو /price bitcoin أو /price copper.",
     usage: "الاستخدام: /price &lt;الأصل&gt; [الدولة] — مثال: /price gold eg",
     per_gram: "/ جرام", per_ounce: "/ أونصة", points: "نقطة", karat: "عيار",
     open_page: "🌐 افتح الصفحة", alerts_btn: "🔔 فعّل تنبيه سعر",
+    alert_usage: "الاستخدام: /alert &lt;الأصل&gt; [الدولة] above|below &lt;السعر&gt; — مثال: /alert gold above 3000 أو /alert gold eg above 4300. عند وجود دولة، تكون أسعار المعادن الثمينة بالجرام بعملتها (كما يعرضها /price)؛ وإلا بالدولار للأونصة.",
+    alert_created: "🔔 تم إنشاء التنبيه: <b>{name}</b> {dir} {label}. سأرسل لك هنا لحظة تجاوز السعر — يعمل مرة واحدة فقط.",
+    alert_above: "أعلى من", alert_below: "أقل من",
+    alert_limit: "لديك 10 تنبيهات نشطة بالفعل. /alerts يعرضها؛ و/unalert &lt;الرقم&gt; يحذف واحدًا.",
+    alert_unavailable: "⏳ تنبيهات الأسعار غير متاحة الآن — حاول مرة أخرى لاحقًا.",
+    alert_list_title: "🔔 <b>تنبيهاتك النشطة</b>",
+    alert_list_hint: "لحذف واحد: /unalert &lt;الرقم&gt;",
+    alert_list_empty: "ليس لديك تنبيهات نشطة. أنشئ واحدًا: /alert gold above 3000",
+    alert_deleted: "✅ تم حذف التنبيه #{id}.",
+    alert_not_found: "لم أجد تنبيهًا نشطًا بهذا الرقم. /alerts يعرض تنبيهاتك.",
+    alert_fired_above: "🔔 <b>تنبيه سعر</b> — ارتفع {name} فوق هدفك ({label}).",
+    alert_fired_below: "🔔 <b>تنبيه سعر</b> — انخفض {name} تحت هدفك ({label}).",
+    alert_once: "لن يتكرر هذا التنبيه.",
     country_set: "✅ دولتك الآن {country} — ستظهر الأسعار بـ{cur}.",
     country_unknown: "لا أعرف هذه الدولة بعد. جرّب رمزًا من حرفين مثل eg أو sa أو ae أو tr أو in.",
     lang_set: "✅ تم تعيين اللغة.",
@@ -140,48 +166,100 @@ const UI = {
     menu_back: "« الفئات", menu_refresh: "🔄 تحديث", menu_open_site: "🌐 على الموقع",
   },
   es: {
-    help: "👋 Bienvenido a <b>Radar Price</b>: precios en vivo de oro, plata, metales, criptomonedas y divisas en 219 países.\n\n<b>Comandos</b>\n/price gold — cualquier activo (p. ej. /price bitcoin, /price copper eg)\n/gold [país] — oro por quilates, p. ej. /gold sa\n/silver [país]\n/country eg — define tu país\n/lang es — define el idioma\n/help — este menú",
+    help: "👋 Bienvenido a <b>Radar Price</b>: precios en vivo de oro, plata, metales, criptomonedas y divisas en 219 países.\n\n<b>Comandos</b>\n/price gold — cualquier activo (p. ej. /price bitcoin, /price copper eg)\n/gold [país] — oro por quilates, p. ej. /gold sa\n/silver [país]\n/country eg — define tu país\n/lang es — define el idioma\n/help — este menú\n/alert gold above 3000 — alerta de precio única · /alerts — tus alertas · /unalert 3 — eliminar una alerta",
     unavailable: "⏳ Ese precio no está disponible ahora; inténtalo en unos minutos.",
     unknown: "No encontré «{q}». Prueba /price gold, /price bitcoin o /price copper.",
     usage: "Uso: /price &lt;activo&gt; [país] — p. ej. /price gold eg",
     per_gram: "/ gramo", per_ounce: "/ onza", points: "puntos", karat: "K",
     open_page: "🌐 Abrir la página", alerts_btn: "🔔 Crear una alerta de precio",
+    alert_usage: "Uso: /alert &lt;activo&gt; [país] above|below &lt;precio&gt; — p. ej. /alert gold above 3000 o /alert gold eg above 4300. Con un país, los metales preciosos se cotizan por gramo en su moneda (como en /price); si no, en USD por onza.",
+    alert_created: "🔔 Alerta creada: <b>{name}</b> {dir} {label}. Te avisaré aquí en cuanto cruce el precio; se activa una sola vez.",
+    alert_above: "por encima de", alert_below: "por debajo de",
+    alert_limit: "Ya tienes 10 alertas activas. /alerts las muestra; /unalert &lt;número&gt; elimina una.",
+    alert_unavailable: "⏳ Las alertas de precio no están disponibles ahora; inténtalo más tarde.",
+    alert_list_title: "🔔 <b>Tus alertas activas</b>",
+    alert_list_hint: "Eliminar una: /unalert &lt;número&gt;",
+    alert_list_empty: "No tienes alertas activas. Crea una: /alert gold above 3000",
+    alert_deleted: "✅ Alerta #{id} eliminada.",
+    alert_not_found: "No encontré una alerta activa con ese número. /alerts muestra las tuyas.",
+    alert_fired_above: "🔔 <b>Alerta de precio</b> — {name} superó tu objetivo ({label}).",
+    alert_fired_below: "🔔 <b>Alerta de precio</b> — {name} cayó bajo tu objetivo ({label}).",
+    alert_once: "Esta alerta no se repetirá.",
     country_set: "✅ Tu país es {country}; los precios se mostrarán en {cur}.",
     country_unknown: "Aún no conozco ese país. Prueba un código de dos letras como eg, sa, ae, tr, in.",
     lang_set: "✅ Idioma actualizado.",
     delayed: "⏳ Este precio puede estar retrasado.",
   },
   tr: {
-    help: "👋 <b>Radar Price</b>'a hoş geldiniz — 219 ülkede canlı altın, gümüş, metal, kripto ve döviz fiyatları.\n\n<b>Komutlar</b>\n/price gold — herhangi bir varlık (örn. /price bitcoin, /price copper eg)\n/gold [ülke] — ayara göre altın, örn. /gold sa\n/silver [ülke]\n/country eg — ülkenizi ayarlayın\n/lang tr — dili ayarlayın\n/help — bu menü",
+    help: "👋 <b>Radar Price</b>'a hoş geldiniz — 219 ülkede canlı altın, gümüş, metal, kripto ve döviz fiyatları.\n\n<b>Komutlar</b>\n/price gold — herhangi bir varlık (örn. /price bitcoin, /price copper eg)\n/gold [ülke] — ayara göre altın, örn. /gold sa\n/silver [ülke]\n/country eg — ülkenizi ayarlayın\n/lang tr — dili ayarlayın\n/help — bu menü\n/alert gold above 3000 — tek seferlik fiyat alarmı · /alerts — alarmlarınız · /unalert 3 — bir alarmı silin",
     unavailable: "⏳ Bu fiyat şu anda mevcut değil; birkaç dakika sonra tekrar deneyin.",
     unknown: "«{q}» bulunamadı. /price gold, /price bitcoin veya /price copper deneyin.",
     usage: "Kullanım: /price &lt;varlık&gt; [ülke] — örn. /price gold eg",
     per_gram: "/ gram", per_ounce: "/ ons", points: "puan", karat: "K",
     open_page: "🌐 Sayfayı aç", alerts_btn: "🔔 Fiyat alarmı kur",
+    alert_usage: "Kullanım: /alert &lt;varlık&gt; [ülke] above|below &lt;fiyat&gt; — örn. /alert gold above 3000 veya /alert gold eg above 4300. Ülke varsa değerli metaller o para biriminde gram başına fiyatlanır (/price gibi); yoksa ons başına USD.",
+    alert_created: "🔔 Alarm kuruldu: <b>{name}</b> {dir} {label}. Fiyat eşiği aştığı an buradan haber vereceğim — yalnızca bir kez çalışır.",
+    alert_above: "üzerinde", alert_below: "altında",
+    alert_limit: "Zaten 10 aktif alarmınız var. /alerts listeler; /unalert &lt;numara&gt; birini siler.",
+    alert_unavailable: "⏳ Fiyat alarmları şu anda kullanılamıyor; daha sonra tekrar deneyin.",
+    alert_list_title: "🔔 <b>Aktif alarmlarınız</b>",
+    alert_list_hint: "Birini silmek için: /unalert &lt;numara&gt;",
+    alert_list_empty: "Aktif alarmınız yok. Bir tane oluşturun: /alert gold above 3000",
+    alert_deleted: "✅ #{id} numaralı alarm silindi.",
+    alert_not_found: "Bu numarada aktif bir alarm bulamadım. /alerts sizinkileri listeler.",
+    alert_fired_above: "🔔 <b>Fiyat alarmı</b> — {name}, hedefinizin ({label}) üzerine çıktı.",
+    alert_fired_below: "🔔 <b>Fiyat alarmı</b> — {name}, hedefinizin ({label}) altına düştü.",
+    alert_once: "Bu alarm tekrarlanmayacak.",
     country_set: "✅ Ülkeniz {country} olarak ayarlandı; fiyatlar {cur} cinsinden gösterilecek.",
     country_unknown: "Bu ülkeyi henüz tanımıyorum. eg, sa, ae, tr, in gibi iki harfli bir kod deneyin.",
     lang_set: "✅ Dil ayarlandı.",
     delayed: "⏳ Bu fiyat gecikmeli olabilir.",
   },
   id: {
-    help: "👋 Selamat datang di <b>Radar Price</b> — harga emas, perak, logam, kripto, dan valas secara langsung di 219 negara.\n\n<b>Perintah</b>\n/price gold — aset apa pun (mis. /price bitcoin, /price copper eg)\n/gold [negara] — emas per karat, mis. /gold sa\n/silver [negara]\n/country id — atur negara Anda\n/lang id — atur bahasa\n/help — menu ini",
+    help: "👋 Selamat datang di <b>Radar Price</b> — harga emas, perak, logam, kripto, dan valas secara langsung di 219 negara.\n\n<b>Perintah</b>\n/price gold — aset apa pun (mis. /price bitcoin, /price copper eg)\n/gold [negara] — emas per karat, mis. /gold sa\n/silver [negara]\n/country id — atur negara Anda\n/lang id — atur bahasa\n/help — menu ini\n/alert gold above 3000 — pengingat harga sekali pakai · /alerts — pengingat Anda · /unalert 3 — hapus satu pengingat",
     unavailable: "⏳ Harga itu belum tersedia saat ini — coba lagi dalam beberapa menit.",
     unknown: "Saya tidak menemukan «{q}». Coba /price gold, /price bitcoin, atau /price copper.",
     usage: "Format: /price &lt;aset&gt; [negara] — mis. /price gold eg",
     per_gram: "/ gram", per_ounce: "/ ons", points: "poin", karat: "K",
     open_page: "🌐 Buka halaman", alerts_btn: "🔔 Pasang pengingat harga",
+    alert_usage: "Format: /alert &lt;aset&gt; [negara] above|below &lt;harga&gt; — mis. /alert gold above 3000 atau /alert gold eg above 4300. Jika ada negara, logam mulia dihargai per gram dalam mata uang itu (seperti /price); jika tidak, USD per ons.",
+    alert_created: "🔔 Pengingat dibuat: <b>{name}</b> {dir} {label}. Saya akan mengabari Anda di sini saat harga melewatinya — hanya berlaku sekali.",
+    alert_above: "di atas", alert_below: "di bawah",
+    alert_limit: "Anda sudah punya 10 pengingat aktif. /alerts menampilkannya; /unalert &lt;nomor&gt; menghapus satu.",
+    alert_unavailable: "⏳ Pengingat harga belum tersedia saat ini — coba lagi nanti.",
+    alert_list_title: "🔔 <b>Pengingat aktif Anda</b>",
+    alert_list_hint: "Hapus satu: /unalert &lt;nomor&gt;",
+    alert_list_empty: "Anda belum punya pengingat aktif. Buat satu: /alert gold above 3000",
+    alert_deleted: "✅ Pengingat #{id} dihapus.",
+    alert_not_found: "Saya tidak menemukan pengingat aktif dengan nomor itu. /alerts menampilkan milik Anda.",
+    alert_fired_above: "🔔 <b>Pengingat harga</b> — {name} naik melewati target Anda ({label}).",
+    alert_fired_below: "🔔 <b>Pengingat harga</b> — {name} turun di bawah target Anda ({label}).",
+    alert_once: "Pengingat ini tidak akan terulang.",
     country_set: "✅ Negara Anda diatur ke {country}; harga akan tampil dalam {cur}.",
     country_unknown: "Saya belum mengenal negara itu. Coba kode dua huruf seperti eg, sa, ae, tr, in.",
     lang_set: "✅ Bahasa diatur.",
     delayed: "⏳ Harga ini mungkin tertunda.",
   },
   hi: {
-    help: "👋 <b>Radar Price</b> में आपका स्वागत है — 219 देशों में सोना, चांदी, धातु, क्रिप्टो और फ़ॉरेक्स के लाइव दाम।\n\n<b>कमांड</b>\n/price gold — कोई भी एसेट (उदा. /price bitcoin या /price copper eg)\n/gold [देश] — कैरेट के अनुसार सोना, उदा. /gold sa\n/silver [देश]\n/country in — अपना देश सेट करें\n/lang hi — भाषा सेट करें\n/help — यह मेनू",
+    help: "👋 <b>Radar Price</b> में आपका स्वागत है — 219 देशों में सोना, चांदी, धातु, क्रिप्टो और फ़ॉरेक्स के लाइव दाम।\n\n<b>कमांड</b>\n/price gold — कोई भी एसेट (उदा. /price bitcoin या /price copper eg)\n/gold [देश] — कैरेट के अनुसार सोना, उदा. /gold sa\n/silver [देश]\n/country in — अपना देश सेट करें\n/lang hi — भाषा सेट करें\n/help — यह मेनू\n/alert gold above 3000 — एक बार का प्राइस अलर्ट · /alerts — आपके अलर्ट · /unalert 3 — एक अलर्ट हटाएँ",
     unavailable: "⏳ यह दाम अभी उपलब्ध नहीं है — कुछ मिनट बाद फिर कोशिश करें।",
     unknown: "«{q}» नहीं मिला। /price gold, /price bitcoin या /price copper आज़माएँ।",
     usage: "उपयोग: /price &lt;एसेट&gt; [देश] — उदा. /price gold eg",
     per_gram: "/ ग्राम", per_ounce: "/ औंस", points: "अंक", karat: "K",
     open_page: "🌐 पेज खोलें", alerts_btn: "🔔 प्राइस अलर्ट लगाएँ",
+    alert_usage: "उपयोग: /alert &lt;एसेट&gt; [देश] above|below &lt;दाम&gt; — उदा. /alert gold above 3000 या /alert gold eg above 4300. देश होने पर कीमती धातुएँ उस मुद्रा में प्रति ग्राम होती हैं (/price की तरह); वरना USD प्रति औंस।",
+    alert_created: "🔔 अलर्ट लग गया: <b>{name}</b> {dir} {label}। दाम पार करते ही मैं यहाँ संदेश भेजूँगा — यह सिर्फ़ एक बार चलेगा।",
+    alert_above: "से ऊपर", alert_below: "से नीचे",
+    alert_limit: "आपके पास पहले से 10 सक्रिय अलर्ट हैं। /alerts उन्हें दिखाता है; /unalert &lt;नंबर&gt; एक हटाता है।",
+    alert_unavailable: "⏳ प्राइस अलर्ट अभी उपलब्ध नहीं हैं — बाद में फिर कोशिश करें।",
+    alert_list_title: "🔔 <b>आपके सक्रिय अलर्ट</b>",
+    alert_list_hint: "एक हटाएँ: /unalert &lt;नंबर&gt;",
+    alert_list_empty: "आपके पास कोई सक्रिय अलर्ट नहीं है। एक बनाएँ: /alert gold above 3000",
+    alert_deleted: "✅ अलर्ट #{id} हटा दिया गया।",
+    alert_not_found: "इस नंबर का कोई सक्रिय अलर्ट नहीं मिला। /alerts आपके अलर्ट दिखाता है।",
+    alert_fired_above: "🔔 <b>प्राइस अलर्ट</b> — {name} आपके लक्ष्य ({label}) से ऊपर गया।",
+    alert_fired_below: "🔔 <b>प्राइस अलर्ट</b> — {name} आपके लक्ष्य ({label}) से नीचे गया।",
+    alert_once: "यह अलर्ट दोबारा नहीं आएगा।",
     country_set: "✅ आपका देश {country} सेट हो गया; दाम {cur} में दिखेंगे।",
     country_unknown: "मैं यह देश अभी नहीं पहचानता। eg, sa, ae, tr, in जैसा दो-अक्षर कोड आज़माएँ।",
     lang_set: "✅ भाषा सेट हो गई।",
@@ -218,7 +296,7 @@ export function parseCommand(text) {
     const parts = raw.slice(1).split(/\s+/);
     cmd = (parts.shift() || "").toLowerCase().split("@")[0];
     rest = parts.join(" ");
-    if (["start", "help", "country", "lang", "menu"].includes(cmd)) return { cmd, query: rest.trim(), cc: null };
+    if (["start", "help", "country", "lang", "menu", "alert", "alerts", "unalert"].includes(cmd)) return { cmd, query: rest.trim(), cc: null };
     if (cmd === "gold" || cmd === "silver") {
       return { cmd: "price", query: cmd, cc: resolveCountry(rest.trim().split(/\s+/)[0]) };
     }
@@ -249,6 +327,70 @@ export function findAsset(query, catalog) {
     catalog.find((c) => c.name.toLowerCase().includes(q)) ||
     null
   );
+}
+
+// ---------- price alerts ----------
+// /alert — the Telegram twin of the site's email + web-push alerts: ONE-SHOT
+// threshold alerts with the same semantics as both twins (fire once on the
+// cross, then deactivate; 90-day expiry in the store; the fired message says
+// it will not repeat). The stored target is always the canonical overview
+// price (USD), exactly like the twins; the amount the user types follows the
+// bot's own price display — with a country in play, precious metals are
+// quoted per gram in that country's currency (see formatPriceReply), so the
+// typed amount is local per gram and is converted here; otherwise it is the
+// canonical price itself (USD per ounce for precious metals). The label
+// keeps the user-facing amount text for the confirmation + fired messages.
+export const TG_ALERT_LIMIT = 10; // active alerts per chat — the push twin's cap
+const ALERT_DIRS = {
+  above: "above", over: "above", ">": "above", "فوق": "above", "أعلى": "above", "اعلى": "above",
+  below: "below", under: "below", "<": "below", "تحت": "below", "أقل": "below", "اقل": "below",
+};
+// Parse the tail of an /alert command: "/alert gold eg above 4,300" ->
+// { query: "gold", dir: "above", amount: 4300, cc: "EG" }. The amount is the
+// LAST numeric token, so asset names carrying numbers ("sp 500") survive;
+// Arabic-Indic digits are normalised first. Missing pieces come back null
+// and the caller answers with the usage text.
+export function parseAlertCommand(text) {
+  const norm = String(text || "").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+  const tokens = norm.trim().split(/\s+/).filter(Boolean);
+  let amountIdx = -1;
+  tokens.forEach((t, i) => { if (/^\$?\d[\d,]*(\.\d+)?$/.test(t)) amountIdx = i; });
+  let dir = null, cc = null;
+  const kept = [];
+  tokens.forEach((t, i) => {
+    if (i === amountIdx) return;
+    const low = t.toLowerCase();
+    if (!dir && ALERT_DIRS[low]) { dir = ALERT_DIRS[low]; return; }
+    const r = resolveCountry(t);
+    if (r && !cc) { cc = r; return; }
+    kept.push(t);
+  });
+  const amount = amountIdx >= 0 ? Number(tokens[amountIdx].replace(/[$,]/g, "")) : null;
+  return { query: kept.join(" ").trim(), dir, amount: amount != null && Number.isFinite(amount) && amount > 0 ? amount : null, cc };
+}
+
+// The user's amount -> the canonical stored target + its display label, or
+// null when the amount is unusable. A country whose currency is missing
+// from RATES falls back to the canonical (USD) reading — the same fallback
+// formatPriceReply uses for display, never an invented rate.
+export function resolveAlertTarget({ meta, amount, cc, rates }) {
+  if (!meta || !(amount > 0)) return null;
+  const entry = cc ? TG_COUNTRIES[cc] : null;
+  const rate = entry && rates ? Number(rates[entry[0]]) : null;
+  if (meta.kind === "precious" && entry && rate && Number.isFinite(rate) && rate > 0) {
+    return { target: (amount / rate) * OZ_G, label: `${fmtNum(amount)} ${entry[0]}/gram` };
+  }
+  if (meta.kind === "precious") return { target: amount, label: `$${fmtNum(amount)} / ounce` };
+  if (meta.index) return { target: amount, label: `${fmtNum(amount)} points` };
+  return { target: amount, label: `$${fmtNum(amount)}` };
+}
+
+// The twins' crossing rule, verbatim: above fires at price >= target, below
+// at price <= target; a missing/non-finite price never fires.
+export function alertCrossed(dir, target, price) {
+  const p = Number(price);
+  if (!Number.isFinite(p) || !(target > 0)) return false;
+  return dir === "above" ? p >= target : dir === "below" ? p <= target : false;
 }
 
 // ---------- price replies ----------
@@ -472,7 +614,7 @@ export function mountTelegram(deps) {
   // Optional clock override (used by the fixture tests); production
   // callers omit it and get the real clock.
   const nowFn = typeof deps.now === "function" ? deps.now : () => new Date();
-  const noop = { checkBrief: async () => {}, postDailyBrief: async () => false };
+  const noop = { checkBrief: async () => {}, postDailyBrief: async () => false, checkTgAlerts: async () => {} };
   if (!TOKEN) {
     console.log("telegram bot: TELEGRAM_BOT_TOKEN not set — bot disabled (feature dark)");
     app.post("/api/telegram/webhook", (req, res) => res.status(404).json({ error: "not found" }));
@@ -501,6 +643,54 @@ export function mountTelegram(deps) {
   const openMenu = (chatId, lang, cc) => tgApi("sendMessage", {
     chat_id: chatId, text: uiFor(lang).menu_title, reply_markup: buildCategoryKeyboard(lang, cc),
   });
+
+  // Price alerts (/alert, /alerts, /unalert). Storage is injected
+  // (deps.tgAlerts -> db.js tg_alerts, the same one-shot store shape as the
+  // email/push twins); without it — or with the DB off, whose helpers answer
+  // false/0/[] — creation replies "unavailable" and the checker no-ops, so
+  // the feature ships dark exactly like the other alert twins.
+  const alertStore = deps.tgAlerts || null;
+  async function handleAlertCommand(parsed, chatId, prefs, lang, ui) {
+    if (!alertStore) { await send(chatId, ui.alert_unavailable); return; }
+    if (parsed.cmd === "alerts") {
+      let rows = [];
+      try { rows = await alertStore.list(chatId); } catch (e) { console.error("telegram alerts list error", e.message || e); }
+      if (!rows.length) { await send(chatId, ui.alert_list_empty); return; }
+      const lines = [ui.alert_list_title];
+      for (const a of rows) {
+        const name = CATALOG.find((c) => c.sym === a.sym)?.name || a.sym;
+        lines.push(`#${a.id} · ${esc(name)} ${a.dir === "above" ? ui.alert_above : ui.alert_below} ${esc(a.label || fmtNum(Number(a.target)))}`);
+      }
+      lines.push(ui.alert_list_hint);
+      await send(chatId, lines.join("\n"));
+      return;
+    }
+    if (parsed.cmd === "unalert") {
+      const id = Number(String(parsed.query).trim());
+      let n = 0;
+      if (Number.isInteger(id) && id > 0) {
+        try { n = await alertStore.remove(id, chatId); } catch (e) { console.error("telegram alert delete error", e.message || e); }
+      }
+      await send(chatId, n ? ui.alert_deleted.replace("{id}", String(id)) : ui.alert_not_found);
+      return;
+    }
+    // create
+    const pa = parseAlertCommand(parsed.query);
+    if (!pa.query || !pa.dir || pa.amount == null) { await send(chatId, ui.alert_usage); return; }
+    const meta = findAsset(pa.query, CATALOG);
+    if (!meta) { await send(chatId, ui.unknown.replace("{q}", esc(pa.query.slice(0, 60)))); return; }
+    const cc = pa.cc || prefs.cc || null;
+    const rt = resolveAlertTarget({ meta, amount: pa.amount, cc, rates: getRates()?.rates || {} });
+    if (!rt) { await send(chatId, ui.alert_usage); return; }
+    let count = 0;
+    try { count = await alertStore.count(chatId); } catch (e) { console.error("telegram alerts count error", e.message || e); }
+    if (count >= TG_ALERT_LIMIT) { await send(chatId, ui.alert_limit); return; }
+    let added = false;
+    try { added = await alertStore.add({ chatId, sym: meta.sym, dir: pa.dir, target: rt.target, label: rt.label, lang, cc }); }
+    catch (e) { console.error("telegram alert create error", e.message || e); }
+    if (!added) { await send(chatId, ui.alert_unavailable); return; }
+    await send(chatId, ui.alert_created.replace("{name}", esc(meta.name)).replace("{dir}", pa.dir === "above" ? ui.alert_above : ui.alert_below).replace("{label}", esc(rt.label)));
+  }
 
   async function handleUpdate(update) {
     const msg = update?.message;
@@ -544,6 +734,10 @@ export function mountTelegram(deps) {
       const want = mapSiteLang(parsed.query.split(/\s+/)[0], siteLangs());
       prefs.lang = want; saveState();
       await send(chatId, uiFor(want).lang_set);
+      return;
+    }
+    if (parsed.cmd === "alert" || parsed.cmd === "alerts" || parsed.cmd === "unalert") {
+      await handleAlertCommand(parsed, chatId, prefs, lang, ui);
       return;
     }
     if (parsed.cmd === "unknown") { await send(chatId, ui.help); return; }
@@ -669,6 +863,54 @@ export function mountTelegram(deps) {
     } finally { briefInFlight = false; }
   }
 
+  // Price-alert checker: rides the server's existing 5-minute alert/digest
+  // cycle (server.js calls checkTgAlerts from the same interval as
+  // checkBrief). One-shot, like both twins: a crossed alert is messaged once
+  // and deactivated in the store. A failed send is retried on later cycles
+  // (in-memory attempt counter, cap 10 — the twins' pattern); a chat that
+  // blocked the bot (Telegram 403) retires the alert instead, the way the
+  // push twin retires a dead subscription on 404/410.
+  const tgAlertAttempts = new Map(); // tg alert id -> failed delivery attempts (in-memory; resets on deploy)
+  async function checkTgAlerts() {
+    if (!alertStore) return;
+    let list; try { list = await alertStore.active(); } catch { return; }
+    if (!list.length) return;
+    let overview = null;
+    try { overview = await getOverview(); } catch { return; }
+    const items = overview?.items || {};
+    const rates = getRates()?.rates || {};
+    for (const a of list) {
+      const item = items[a.sym];
+      if (!alertCrossed(a.dir, Number(a.target), item?.price)) continue;
+      if ((tgAlertAttempts.get(a.id) || 0) >= 10) continue;
+      const meta = CATALOG.find((c) => c.sym === a.sym);
+      const lang = a.lang || "en";
+      const ui = uiFor(lang);
+      const header = (a.dir === "above" ? ui.alert_fired_above : ui.alert_fired_below)
+        .replace("{name}", esc(meta?.name || a.sym)).replace("{label}", esc(a.label || fmtNum(Number(a.target))));
+      const reply = meta ? formatPriceReply({ lang, meta, item, rates, cc: a.cc || null }) : null;
+      const text = `${header}${reply ? `\n\n${reply.text}` : ""}\n\n${ui.alert_once}`;
+      try {
+        await tgApi("sendMessage", {
+          chat_id: Number(a.chat_id), text, parse_mode: "HTML", disable_web_page_preview: false,
+          ...(reply ? { reply_markup: { inline_keyboard: [[{ text: ui.open_page, url: reply.url }]] } } : {}),
+        });
+        tgAlertAttempts.delete(a.id);
+        await alertStore.markFired(a.id).catch(() => {});
+      } catch (e) {
+        const m = String(e?.message || e);
+        if (/forbidden|blocked|chat not found/i.test(m)) { // the chat is gone for good — retire the alert
+          tgAlertAttempts.delete(a.id);
+          await alertStore.markFired(a.id).catch(() => {});
+          console.error("telegram alert retired (chat unreachable)", a.id, m);
+        } else {
+          tgAlertAttempts.set(a.id, (tgAlertAttempts.get(a.id) || 0) + 1);
+          console.error("telegram alert send error", a.id, m);
+        }
+      }
+    }
+  }
+
   // Self-register the webhook on boot (idempotent): Telegram delivers updates
   // to API_PUBLIC_URL + /api/telegram/webhook, authenticated by the derived
   // secret token. Fire-and-forget — a failed registration is logged, and the
@@ -681,5 +923,5 @@ export function mountTelegram(deps) {
     } catch (e) { console.error("telegram bot: webhook registration failed:", e.message || e); }
   })();
 
-  return { checkBrief, postDailyBrief };
+  return { checkBrief, postDailyBrief, checkTgAlerts };
 }
