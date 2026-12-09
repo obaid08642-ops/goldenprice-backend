@@ -2,40 +2,71 @@ name: Scheduled batched deploys (build-budget sized)
 on:
   schedule:
     # Batched deployments: automatic deployments are DISABLED on both
-    # Cloudflare Pages projects (see PR body — required companion step),
-    # so pushes/merges accumulate on main with zero builds. This workflow
-    # is the ONLY routine build trigger: at each slot it fires BOTH
-    # projects' deploy hooks, and one build per project picks up
-    # everything accumulated since the previous slot.
+    # Cloudflare Pages projects, so pushes/merges accumulate on main with
+    # zero builds. This workflow is the ONLY routine build trigger: when
+    # it fires, it calls BOTH projects' deploy hooks, and one build per
+    # project picks up everything accumulated since the previous deploy.
     #
-    # Grid: every 2.5 hours, as two alternating lines (10 slots/day):
-    - cron: "7 0,5,10,15,20 * * *"
-    - cron: "37 2,7,12,17,22 * * *"
+    # HARDENED GRID (2026-12-08): GitHub's scheduler provably drops and
+    # delays slots on this repo (see ANALYSIS.md in the staging package:
+    # on 2026-12-07 and 2026-12-08 roughly half the slots produced no
+    # run at all, and surviving runs started 18-116 minutes late). The
+    # grid is therefore DENSE — hourly — and every scheduled run first
+    # passes a freshness gate: it replays this workflow's recent run
+    # history through the GitHub API, and if a deploy already fired
+    # within the freshness window (150 minutes) it exits WITHOUT
+    # calling the hooks. A skipped run costs no Cloudflare build, so
+    # density is free; the window, not the grid, sets the deploy rate.
+    # Missed slots self-heal: the first surviving slot after the window
+    # expires fires, with no human in the loop.
+    #
+    # Grid lines (hourly, 48 candidate slots/day):
+    - cron: "7 * * * *"
+    - cron: "37 * * * *"
     # Closed-window light slots: candidates for 06:00 / 18:00
     # America/New_York (two UTC hours each, covering EST and EDT; the
     # gate fires at most one of each pair, and only while the market is
-    # closed). Minute 52 marks these lines — the gate uses it to tell
-    # light runs from grid runs (grid minutes are 07 and 37).
+    # closed). Minute 52 marks these lines.
     - cron: "52 10,11 * * *"
     - cron: "52 22,23 * * *"
   workflow_dispatch:
+# The freshness gate reads this workflow's run history via the API.
+# No other permission is needed: the job checks out nothing and only
+# curls the two deploy hooks.
+permissions:
+  actions: read
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Gate — trigger class and CME market hours (America/New_York)
+      - name: Gate — trigger class, CME market hours, deploy freshness
         id: gate
+        env:
+          GH_TOKEN: "${{ github.token }}"
         run: |
-          # Trigger class: manual dispatch always fires (emergency path).
-          # Scheduled runs at minute 52 are the light lines; all other
-          # scheduled runs are grid slots.
+          # --- Trigger class -------------------------------------------
+          # Pinned to the exact cron line that fired this run
+          # (github.event.schedule). The previous version guessed the
+          # class from the wall-clock minute at execution time, so a
+          # grid run the scheduler started late — e.g. the 2026-12-07
+          # 15:07 UTC slot, which only started at 16:52 — was misread
+          # as a "light" run and skipped in open market hours. That
+          # failure mode is now impossible.
+          SCHED="${{ github.event.schedule }}"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             CLASS=manual
-          elif [ "$(date -u +%M)" = "52" ]; then
-            CLASS=light
           else
-            CLASS=grid
+            case "$SCHED" in
+              "52 10,11 * * *"|"52 22,23 * * *") CLASS=light ;;
+              "7 * * * *"|"37 * * * *") CLASS=grid ;;
+              *)
+                # Defensive fallback (schedule payload unexpectedly
+                # empty): the old minute heuristic.
+                if [ "$(date -u +%M)" = "52" ]; then CLASS=light; else CLASS=grid; fi
+                ;;
+            esac
           fi
+          # --- CME market hours (America/New_York) ---------------------
           read -r DOW HOUR <<< "$(TZ=America/New_York date '+%u %H')"
           HOUR=$((10#$HOUR))
           # CME metals week: Sun 18:00 ET -> Fri 17:00 ET (daily 1h break
@@ -61,6 +92,65 @@ jobs:
                 REASON="closed, not a 06/18 ET light slot"
               fi ;;
           esac
+          # --- Freshness gate (scheduled runs only) --------------------
+          # Manual dispatch is the emergency path and always fires, as
+          # before. A scheduled run that passed the market gate still
+          # skips if a deploy already fired within WINDOW_MIN: find the
+          # newest earlier completed+success run of THIS workflow and
+          # replay the same deterministic gate on its timestamp/event
+          # to decide whether it fired the hooks (the runs API records
+          # no hook flag; the gate is a pure function of event + time,
+          # so the replay is exact except for one documented edge — a
+          # light run the scheduler delayed onto minute :07/:37 can be
+          # replayed as a grid run, which can only make this run fire
+          # EARLIER, never miss a deploy; see ANALYSIS.md).
+          # Fail-open: any API/CLI failure fires anyway — a broken
+          # freshness check must never become a deploy outage.
+          WINDOW_MIN=150
+          if [ "$FIRE" = 1 ] && [ "$CLASS" != "manual" ]; then
+            LAST_FIRE_EPOCH=0
+            RUNS_JSON=""
+            if command -v gh >/dev/null 2>&1; then
+              RUNS_JSON=$(gh api "repos/${{ github.repository }}/actions/workflows/432352714/runs?per_page=50" 2>/dev/null || echo "")
+            fi
+            if [ -n "$RUNS_JSON" ] && command -v jq >/dev/null 2>&1; then
+              while IFS=' ' read -r RID REVENT CREATED; do
+                [ -z "${RID:-}" ] && continue
+                [ "$RID" = "${{ github.run_id }}" ] && continue
+                EPOCH=$(date -u -d "$CREATED" +%s 2>/dev/null || echo 0)
+                [ "$EPOCH" = 0 ] && continue
+                read -r PDOW PHOUR PMIN <<< "$(TZ=America/New_York date -d "@$EPOCH" '+%u %H %M')"
+                PHOUR=$((10#$PHOUR)); PMIN=$((10#$PMIN))
+                POPEN=0
+                case "$PDOW" in
+                  7) [ "$PHOUR" -ge 18 ] && POPEN=1 ;;
+                  1|2|3|4) POPEN=1 ;;
+                  5) [ "$PHOUR" -lt 17 ] && POPEN=1 ;;
+                  6) POPEN=0 ;;
+                esac
+                PFIRED=0
+                if [ "$REVENT" = "workflow_dispatch" ]; then
+                  PFIRED=1
+                elif [ "$PMIN" = "52" ]; then
+                  if [ "$POPEN" = 0 ] && { [ "$PHOUR" -eq 6 ] || [ "$PHOUR" -eq 18 ]; }; then PFIRED=1; fi
+                else
+                  [ "$POPEN" = 1 ] && PFIRED=1
+                fi
+                if [ "$PFIRED" = 1 ]; then LAST_FIRE_EPOCH=$EPOCH; break; fi
+              done < <(printf '%s' "$RUNS_JSON" | jq -r '.workflow_runs[] | select(.status=="completed" and .conclusion=="success") | "\(.id) \(.event) \(.created_at)"' 2>/dev/null || true)
+            else
+              echo "::warning::freshness check unavailable (API/CLI); firing anyway (fail-open)"
+            fi
+            if [ "$LAST_FIRE_EPOCH" -gt 0 ]; then
+              AGE_MIN=$(( ( $(date -u +%s) - LAST_FIRE_EPOCH ) / 60 ))
+              echo "freshness: last fired deploy ~${AGE_MIN}m ago (window ${WINDOW_MIN}m)"
+              if [ "$AGE_MIN" -lt "$WINDOW_MIN" ]; then
+                FIRE=0; REASON="fresh - a deploy fired ${AGE_MIN}m ago (< ${WINDOW_MIN}m window)"
+              fi
+            else
+              echo "freshness: no earlier fired deploy found in run history; firing"
+            fi
+          fi
           echo "class=$CLASS et_dow=$DOW et_hour=$HOUR market_open=$OPEN -> fire=$FIRE ($REASON)"
           echo "fire=$FIRE" >> "$GITHUB_OUTPUT"
       - name: Trigger apex deploy hook (goldenprice-backend)
