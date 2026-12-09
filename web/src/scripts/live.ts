@@ -413,6 +413,20 @@ if (page) {
         }
       } catch { /* keep the server-rendered state */ }
     }
+    // ---- VAT converter: one amount + a visitor-supplied rate, shown both
+    // ways (net / VAT / gross). Currency-agnostic arithmetic; the page's
+    // country currency is appended like every other calculator here. The
+    // rate input is prefilled from the page country's researched VAT where
+    // we have it, but the visitor's own rate always wins. ----
+    if ($("vt-out")) {
+      const amt = num("vt-a"), r = Math.min(100, Math.max(0, num("vt-r")));
+      const incl = (($("vt-m") as HTMLSelectElement | null)?.value || "excl") === "incl";
+      const gross = incl ? amt : amt * (1 + r / 100);
+      const net = incl ? amt / (1 + r / 100) : amt;
+      $("vt-net")!.textContent = `${fmt(boot.lang, net)} ${country.cur}`;
+      $("vt-vat")!.textContent = `${fmt(boot.lang, gross - net)} ${country.cur}`;
+      $("vt-out")!.textContent = `${fmt(boot.lang, gross)} ${country.cur}`;
+    }
   }
 
   // ---- chart ----
@@ -769,10 +783,10 @@ if (page) {
   page.addEventListener("input", (e) => {
     const id = (e.target as HTMLElement).id;
     if (id.startsWith("cv-")) { convert(); trackOnce("converter", "converter_use", { asset: asset.sym }); }
-    if (id.startsWith("gc-") || id.startsWith("zk-") || id.startsWith("roi-") || id.startsWith("un-") || id.startsWith("sc-") || id.startsWith("tx-")) {
+    if (id.startsWith("gc-") || id.startsWith("zk-") || id.startsWith("roi-") || id.startsWith("un-") || id.startsWith("sc-") || id.startsWith("tx-") || id.startsWith("vt-")) {
       calc();
       const prefix = id.slice(0, id.indexOf("-"));
-      const tool = ({ gc: "gold_calculator", zk: "zakat_calculator", roi: "roi_calculator", un: "unit_converter", sc: "silver_calculator", tx: "tax_calculator" } as Record<string, string>)[prefix] || prefix;
+      const tool = ({ gc: "gold_calculator", zk: "zakat_calculator", roi: "roi_calculator", un: "unit_converter", sc: "silver_calculator", tx: "tax_calculator", vt: "vat_calculator" } as Record<string, string>)[prefix] || prefix;
       trackOnce(`calc:${prefix}`, "calculator_use", { calculator: tool, asset: asset.sym });
     }
     if (id.startsWith("cmp-")) compare();
