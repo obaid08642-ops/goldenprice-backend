@@ -642,7 +642,7 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
       <button class="pw-ic" id="pwa-desktop" type="button" aria-label="Desktop"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-1.99.9-1.99 2v10c0 1.1.89 2 1.99 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg></button>
     </div>
     <button class="btn" id="pwa-go" type="button">{t(lang, "app_title")}</button>
-    <button class="pw-x" id="pwa-x" type="button" aria-label="Dismiss">×</button>
+    <button class="pw-x" id="pwa-x" type="button" aria-label={t(lang, "dismiss")}>×</button>
   </div>
   {/* App download chooser (glass popup): opened from the corner card. A
       desktop visitor gets the two choices; the QR block and the steps
@@ -650,7 +650,7 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
       the script routes it straight to its store link or steps. */}
   <div class="apppop" id="apppop" hidden>
     <div class="apppop-c" role="dialog" aria-modal="true" aria-label={t(lang, "app_title")}>
-      <div class="apppop-h"><span>{t(lang, "app_title")}</span><button class="apppop-x" id="apppop-x" type="button" aria-label="Dismiss">×</button></div>
+      <div class="apppop-h"><span>{t(lang, "app_title")}</span><button class="apppop-x" id="apppop-x" type="button" aria-label={t(lang, "dismiss")}>×</button></div>
       <p class="app-sub">{t(lang, "app_sub")}</p>
       <div class="apppop-ch" id="apppop-ch">
         <button class="appbtn" id="apppop-pc" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-1.99.9-1.99 2v10c0 1.1.89 2 1.99 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg><span>{t(lang, "app_dl_pc")}</span></button>

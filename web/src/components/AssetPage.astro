@@ -281,7 +281,7 @@ const boot = JSON.stringify({ retail, fuel, lang, cc: country.code, cur: country
 ---
 <Base lang={lang} country={country} slug={slug} path={pagePath} tail={tail} tailSlug={tail ? asset!.slug : ""} title={title} description={description} alternates={primary ? alternates : []} noindex={!primary} jsonld={jsonld} ogImage={cardUrl}>
   <main class="m" id="page" data-boot={boot}>
-    <div class="geo" id="geo" role="status"><span id="geo-text"></span><button class="y" id="geo-yes" type="button"></button><button id="geo-no" type="button"></button></div>
+    <div class="geo" id="geo" role="status"><span id="geo-text"></span><button class="y" id="geo-yes" type="button">{t(lang, "geo_yes")}</button><button id="geo-no" type="button">{t(lang, "geo_no")}</button></div>
     <script is:inline>
       // Start the geo-suggestion country lookup during parse. live.ts is a
       // deferred module: when it started this fetch itself — and then waited
@@ -347,7 +347,7 @@ const boot = JSON.stringify({ retail, fuel, lang, cc: country.code, cur: country
         <h2>{t(lang, "push_btn")}</h2>
         <form class="form" id="push-form" novalidate>
           <div class="conv"><label>{t(lang, "alert_target", { cur: isFx ? a.code : isIdx ? t(lang, "u_point") : a.nativeCur ? country.cur : country.cur })}<input name="target" id="push-target" type="number" inputmode="decimal" step="any" required /></label>
-            <label>&nbsp;<select name="dir" id="push-dir"><option value="above">{t(lang, "alert_above")}</option><option value="below">{t(lang, "alert_below")}</option></select></label></div>
+            <label>{t(lang, "alert_dir")}<select name="dir" id="push-dir"><option value="above">{t(lang, "alert_above")}</option><option value="below">{t(lang, "alert_below")}</option></select></label></div>
           <button class="btn" type="submit">{t(lang, "alert_submit")}</button><div class="msg" id="push-msg" role="status"></div><div class="k small">{t(lang, "push_note")}</div></form>
         <div id="push-mine" hidden><h3>{t(lang, "push_mine")}</h3><ul class="palist" id="push-list"></ul></div>
         <div class="push-digest"><label><input type="checkbox" id="push-digest" /> {t(lang, "push_digest")}</label><div class="k small">{t(lang, "push_digest_note")}</div></div>
@@ -473,7 +473,7 @@ const boot = JSON.stringify({ retail, fuel, lang, cc: country.code, cur: country
         <form class="form" id="alert-form" novalidate>
           <div class="conv"><label>{t(lang, "alert_email")}<input name="email" type="email" required autocomplete="email" /></label>
             <label>{t(lang, "alert_target", { cur: isFx ? a.code : isIdx ? t(lang, "u_point") : a.nativeCur ? country.cur : country.cur })}<input name="target" type="number" inputmode="decimal" step="any" required /></label>
-            <label>&nbsp;<select name="dir"><option value="above">{t(lang, "alert_above")}</option><option value="below">{t(lang, "alert_below")}</option></select></label></div>
+            <label>{t(lang, "alert_dir")}<select name="dir"><option value="above">{t(lang, "alert_above")}</option><option value="below">{t(lang, "alert_below")}</option></select></label></div>
           <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <button class="btn" type="submit">{t(lang, "alert_submit")}</button><div class="msg" id="alert-msg" role="status"></div><div class="k small">{t(lang, "alert_privacy")}</div></form></section>
     )}
