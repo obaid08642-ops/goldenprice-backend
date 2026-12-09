@@ -124,6 +124,7 @@ let cache = {
     metalsLoop: {}, // per-metal index
   },
   history: {}, // symbol -> [{date, value}] (daily snapshots up to N days)
+  lastChange: {}, // symbol -> { price, since } — when the stored value last actually changed (flat-line detection; persisted so a restart cannot mask a frozen feed)
 };
 
 function loadCache() {
@@ -134,6 +135,7 @@ function loadCache() {
       cache.rotate = cache.rotate || {};
       cache.rotate.metalsLoop = cache.rotate.metalsLoop || {};
       cache.history = cache.history || {};
+      cache.lastChange = cache.lastChange || {};
     }
   } catch (e) {
     console.error("loadCache error", e.message || e);
@@ -259,7 +261,16 @@ function put(symbol, price, unit = "usd", src = "unknown", force = false) {
       console.warn(`${symbol} rejected at write gate (out of range): ${num} from ${src}`);
       return;
     }
+    const prevStored = cache.prices[symbol];
     cache.prices[symbol] = { price: num, unit, src, t: now() };
+    // Flat-line detection (data-integrity): remember when each symbol's value
+    // last actually changed. put() is the single write gate, so every feed —
+    // scrapes, Yahoo, rotations — is tracked here, and the record persists in
+    // cache.json so a process restart cannot reset the clock on a frozen feed.
+    if (!prevStored || prevStored.price !== num) {
+      cache.lastChange = cache.lastChange || {};
+      cache.lastChange[symbol] = { price: num, since: now() };
+    }
     // history: append one entry per day (if latest entry date !== today)
     cache.history = cache.history || {};
     const hist = cache.history[symbol] || [];
@@ -1115,7 +1126,7 @@ app.use("/api", (req, res, next) => {
   });
   next();
 });
-app.get("/api/health", (req, res) => res.json({ ok: true, ts: Date.now(), lastUpdate: cache.lastUpdate }));
+app.get("/api/health", (req, res) => res.json({ ok: true, ts: Date.now(), lastUpdate: cache.lastUpdate, alerts: { fxTripwire: lastFxCheck, staleSeries: flatlineReport() } }));
 // Public freshness: every symbol's source and data age (no admin data exposed).
 // Transparency for users and answer engines: which prices are live, which are stale.
 app.get("/api/freshness", (req, res) => {
@@ -1208,6 +1219,10 @@ app.get("/api/fx", (req, res) => {
 });
 
 // ---------- all-currency rates (free, no key) ----------
+// Data-integrity: result of the last FX deviation cross-check (see
+// checkFxTripwire below); exposed on /api/health and via the freshness
+// monitor. Declared here so the health route can read it at request time.
+let lastFxCheck = { at: 0, breaches: [] };
 let RATES = { base: "USD", rates: {}, updated: 0, source: "" };
 async function updateRates() {
   const sources = [
@@ -1220,6 +1235,7 @@ async function updateRates() {
       if (r && r.EUR && r.EGP && Object.keys(r).length > 100) {
         RATES = { base: "USD", rates: r, updated: Date.now(), source: name };
         if (r.EGP) put("FX_USD_EGP", Number(r.EGP), "egp", name);
+        checkFxTripwire(r).catch(() => {}); // alarm-only cross-check; never gates the accepted table
         return;
       }
     } catch (e) { console.warn(`rates from ${name} failed: ${e.message || e}`); }
@@ -1227,6 +1243,51 @@ async function updateRates() {
 }
 updateRates().then(() => updateIndustrial());
 setInterval(() => updateRates(), 60 * 60 * 1000);
+// ---------- data-integrity: FX deviation tripwire ----------
+// The er-api table multiplies into every local price on ~38K pages and into
+// the paid /v1 API, yet updateRates() accepts any table that merely contains
+// EUR, EGP and >100 keys — a corrupted upstream would flow through unchecked.
+// After each accepted table, cross-check it here. ALARM ONLY — availability
+// first: a failing or alarming reference never blocks or rolls back the
+// update. Legs:
+//  - EUR, GBP, JPY, INR, TRY against the ECB reference via Frankfurter
+//    (free, keyless, already used by the legacy pair rotation). Frankfurter
+//    does not publish EGP or the Gulf currencies, so those are covered by:
+//  - SAR / AED against their hard USD pegs (3.75 / 3.6725 — any real move
+//    is a regime break), and KWD against the Central Bank of Kuwait
+//    reference (0.3094 on 2026-12-09; the basket peg drifts only ±~0.25%,
+//    so the 1% band is ~4x its observed movement).
+// A deviation >1% on any leg is logged as [fx-tripwire], stored in
+// lastFxCheck (exposed on /api/health), and surfaced by the freshness
+// monitor below. EGP has no free machine-readable official reference; it
+// stays covered by the acceptance test in updateRates() and the audit's
+// CBE-band verification (FX-AND-SOURCE-INTEGRITY-AUDIT-2026-12-09).
+const FX_TRIPWIRE_BAND = 0.01;
+const FX_PEG_REFERENCE = { SAR: 3.75, AED: 3.6725, KWD: 0.3094 };
+function fxBreaches(mine, ref) {
+  const out = [];
+  const legs = [
+    ...["EUR", "GBP", "JPY", "INR", "TRY"].map((cur) => [cur, ref ? ref[cur] : null, "ECB/Frankfurter"]),
+    ...Object.entries(FX_PEG_REFERENCE).map(([cur, peg]) => [cur, peg, "USD peg/reference"]),
+  ];
+  for (const [cur, theirs, label] of legs) {
+    const m = mine ? mine[cur] : null;
+    if (!m || !theirs) continue;
+    const dev = (m - theirs) / theirs;
+    if (Math.abs(dev) > FX_TRIPWIRE_BAND) out.push(`${cur}: er-api ${m} vs ${label} ${theirs} (${dev >= 0 ? "+" : ""}${(dev * 100).toFixed(2)}%)`);
+  }
+  return out;
+}
+async function checkFxTripwire(rates) {
+  let ref = null;
+  try {
+    const j = await getJSON("https://api.frankfurter.app/latest?from=USD");
+    if (j && j.rates) ref = j.rates;
+  } catch (e) { console.warn(`[fx-tripwire] Frankfurter reference fetch failed: ${e.message || e}`); }
+  const breaches = fxBreaches(rates, ref);
+  lastFxCheck = { at: Date.now(), breaches };
+  if (breaches.length) console.error(`[fx-tripwire] accepted FX table deviates >1% from reference — ${breaches.join("; ")}`);
+}
 setInterval(() => updateIndustrial(), 3 * 60 * 60 * 1000);
 const runMonthly = () => loadMonthly({ bulkDaily, cache, saveCache }).catch((e) => console.warn("monthly update failed:", e.message || e));
 setTimeout(runMonthly, 20000); setInterval(runMonthly, 24 * 60 * 60 * 1000);
@@ -1887,10 +1948,36 @@ app.get("/api/admin/status", async (req, res) => {
 const ALERT_DEDUPE_MS = 6 * 3600 * 1000;
 const alertSentAt = new Map(); // incident key -> epoch ms of last email
 let lastMonitor = { at: null, incidents: [] };
+// ---------- data-integrity: flat-line (staleness) alarms ----------
+// statusReport() ages a price by its last WRITE, but a frozen feed keeps
+// writing the same value — cobalt's TradingEconomics scrape served an
+// identical 49,585 USD/t for days while looking "fresh" (audit, 2026-12-09).
+// put() records when each symbol's value last actually changed
+// (cache.lastChange, persisted across restarts), and this watch list alarms
+// when a single-source series has not moved beyond its expected cadence.
+// The five TradingEconomics scrapes below are the ones with NO cross-check
+// in sources.js (NICKEL/ZINC/LEAD/TIN are LME-cross-checked and excluded).
+// COAL (Yahoo MTF=F, an illiquid ICE series) flat-lines the same way and
+// gets a wider limit because futures do not trade on weekends.
+const FLATLINE_WATCH = { COBALT: 48, URANIUM: 48, IRON: 48, STEEL: 48, LITHIUM: 48, COAL: 72 }; // hours without a value change
+function flatlineBreaches(prices, lastChange, t) {
+  const out = [];
+  for (const [sym, limitHours] of Object.entries(FLATLINE_WATCH)) {
+    const lc = lastChange ? lastChange[sym] : null;
+    const v = prices ? prices[sym] : null;
+    if (!lc || !v) continue;
+    const ageH = (t - lc.since) / 3600000;
+    if (ageH > limitHours) out.push({ symbol: sym, price: v.price, src: v.src || null, unchangedHours: Number(ageH.toFixed(1)), limitHours });
+  }
+  return out;
+}
+function flatlineReport() { return flatlineBreaches(cache.prices, cache.lastChange, Date.now()); }
 function freshnessIncidents() {
   const t = Date.now();
   const out = [];
   const rows = statusReport();
+  for (const f of flatlineReport()) out.push({ key: `flatline:${f.symbol}`, text: `[stale-series] ${f.symbol}: price unchanged at ${f.price} for ${f.unchangedHours}h (limit ${f.limitHours}h, src ${f.src}) — single-source feed may be frozen` });
+  if (lastFxCheck.at && t - lastFxCheck.at < 3 * 3600 * 1000 && lastFxCheck.breaches.length) out.push({ key: "fx-tripwire", text: `[fx-tripwire] accepted FX table deviates >1% from reference — ${lastFxCheck.breaches.join("; ")}` });
   for (const row of rows) {
     if (row.state === "missing") out.push({ key: `missing:${row.symbol}`, text: `${row.symbol}: no price stored at all` });
     else if (row.state === "stale") out.push({ key: `stale:${row.symbol}`, text: `${row.symbol}: stale ${row.ageHours}h (src ${row.src})` });
