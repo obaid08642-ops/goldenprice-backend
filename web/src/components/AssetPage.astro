@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import AdSlot from "./AdSlot.astro";
 import "../i18n/load";
-import { ASSETS, CORE, KINDS, defaultUnitFor, hasFx, type Asset } from "../data/assets";
+import { ASSETS, CORE, KINDS, defaultUnitFor, hasFx, perUnit, type Asset } from "../data/assets";
 import { COUNTRIES, langsFor, allLangsFor, type Country } from "../data/countries";
 import { ALL_LANGS, type Lang } from "../data/languages";
 import { retailFor } from "../data/retail";
@@ -55,6 +55,25 @@ const c: Ctx = { lang, country, asset: a, unit, data, retail, fuel, heroHref: vi
 const aName = assetName(lang, a);
 const uName = unitLabel(lang, unit);
 const priceNow = fmt(lang, local(c, a, unit));
+// Phase C-3 (copy honesty): the a1 answer must tell the same truth as the
+// Phase B hero. For an administered asset the converted figure is a
+// wholesale benchmark, not the country's price — so the answer either
+// leads with the verified local fuel price (the hero's own computation:
+// costs petrol95 per litre -> page currency -> the selected unit through
+// the catalog's exact gallon factor) or names the converted figure a
+// benchmark reference (a1_bench). Market assets keep the original a1
+// byte-identical: a1For with the market branch reproduces exactly the
+// values the three call sites passed before.
+const administered = a.pricing === "administered";
+const fuelRow = administered && a.slug === "gasoline" ? fuel : null;
+const localFuelFor = (u: string): number | null => {
+  if (!fuelRow || fuelRow.petrol95 == null) return null;
+  const perLitre = (fuelRow.petrol95 / (data.rates[fuelRow.cur] ?? NaN)) * (data.rates[country.cur] ?? 1);
+  const v = perUnit(a, perLitre * 3.785411784, u);
+  return Number.isFinite(v) ? v : null;
+};
+const a1Key = administered ? (localFuelFor(unit) != null ? "a1_local" : "a1_bench") : "a1";
+const a1For = (u: string, label: string) => t(lang, a1Key, { a: aName, country: cn, p: fmt(lang, a1Key === "a1_local" ? localFuelFor(u) : local(c, a, u)), cur: country.cur, u: label });
 const isIdx = a.kind === "index";
 
 const isFx = a.kind === "forex";
@@ -78,7 +97,7 @@ const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
 let faq: [string, string][] = [];
 if (view === "asset" && !isIdx && !isFx && !a.nativeCur) {
   faq = [
-    [t(lang, "q1", { a: aName, country: cn }), t(lang, "a1", { a: aName, country: cn, p: priceNow, cur: country.cur, u: uName })],
+    [t(lang, "q1", { a: aName, country: cn }), a1For(unit, uName)],
     [t(lang, "q2"), t(lang, "a2", { country: cn })],
     [t(lang, "q3"), t(lang, "a3")],
   ];
@@ -102,13 +121,13 @@ if (view === "asset" && !isIdx && !isFx && !a.nativeCur) {
 if (view === "asset" && faq.length) {
   const stemsQ = questionStemsFor(lang);
   if (stemsQ) {
-    const ans = (u: string, p: string) => t(lang, "a1", { a: aName, country: cn, p, cur: country.cur, u });
+    const ans = (uk: string) => a1For(uk, unitLabel(lang, uk));
     const cand: [string, string][] = [];
     const form = localFormsFor(lang, country.code, a.slug)[0];
-    if (form) cand.push([form.endsWith("?") || form.endsWith("؟") ? form : form + (lang === "ar" ? "؟" : "?"), ans(uName, priceNow)]);
-    if (stemsQ[0]) cand.push([stemsQ[0].replace("{a}", aName).replace("{country}", cn).replace("{u}", uName), ans(uName, priceNow)]);
+    if (form) cand.push([form.endsWith("?") || form.endsWith("؟") ? form : form + (lang === "ar" ? "؟" : "?"), ans(unit)]);
+    if (stemsQ[0]) cand.push([stemsQ[0].replace("{a}", aName).replace("{country}", cn).replace("{u}", uName), ans(unit)]);
     const unit2 = country.tola && a.units.some((x) => x.key === "tola") ? "tola" : a.units.some((x) => x.key === "gram") ? "gram" : null;
-    if (stemsQ[1] && unit2) cand.push([stemsQ[1].replace("{a}", aName).replace("{country}", cn).replace("{u}", unitLabel(lang, unit2)), ans(unitLabel(lang, unit2), fmt(lang, local(c, a, unit2)))]);
+    if (stemsQ[1] && unit2) cand.push([stemsQ[1].replace("{a}", aName).replace("{country}", cn).replace("{u}", unitLabel(lang, unit2)), ans(unit2)]);
     const seenQ = new Set(faq.map(([q]) => q));
     for (const qa of cand) { if (faq.length >= 5) break; if (!seenQ.has(qa[0])) { faq.push(qa); seenQ.add(qa[0]); } }
   }
@@ -377,7 +396,7 @@ const boot = JSON.stringify({ retail, fuel, lang, cc: country.code, cur: country
     )}
 
     {view === "asset" && faq.length > 0 && (
-      <section class="card ans"><p>{t(lang, "a1", { a: aName, country: cn, p: priceNow, cur: country.cur, u: uName })}</p><div class="k small" set:html={statusChipHtml(lang, it0)} /></section>
+      <section class="card ans"><p>{a1For(unit, uName)}</p><div class="k small" set:html={statusChipHtml(lang, it0)} /></section>
     )}
 
     {view === "asset" && a.slug === "gold" && (
