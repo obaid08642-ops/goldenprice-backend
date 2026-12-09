@@ -5,10 +5,22 @@
 // price, the day change and — for precious metals — a per-gram line; there are
 // NO theme/size/currency parameters, so the builder offers none. The
 // "Powered by Radar Price" link is baked into the card itself.
+//
+// Gallery extension (2026-12-09): the page is a gallery — a grid of live
+// cards for the featured symbols below, plus a builder whose picker covers
+// the catalog's core assets grouped by kind (composed in widget.astro from
+// data/assets CORE) supplemented by WIDGET_PICKER_EXTRA (the most requested
+// forex pairs and headline stocks, which the catalog flags as tail). Picker
+// labels come from the dicts' asset names via assetLabel, so this module
+// keeps only the editorial strings and the symbol lists. Every symbol named
+// here was verified against the backend catalog (BY_SYM, 157 symbols) and
+// the live /embed/:symbol route.
 export interface WidgetText {
   title: string;
   intro: string;
-  demoH: string;
+  galleryH: string;
+  galleryNote: string;
+  useLabel: string;
   demoNote: string;
   builderH: string;
   symbolLabel: string;
@@ -20,17 +32,52 @@ export interface WidgetText {
   copiedLabel: string;
   noteH: string;
   notes: string[];
+  kindNames: Record<string, string>;
   linkLabel: string;
   linkLine: string;
 }
 
-export const WIDGET_SYMBOLS: { sym: string; en: string; ar: string }[] = [
-  { sym: "GOLD", en: "Gold", ar: "الذهب" },
-  { sym: "SILVER", en: "Silver", ar: "الفضة" },
-  { sym: "PLATINUM", en: "Platinum", ar: "البلاتين" },
-  { sym: "PALLADIUM", en: "Palladium", ar: "البلاديوم" },
-  { sym: "BTC", en: "Bitcoin", ar: "بيتكوين" },
-  { sym: "ETH", en: "Ethereum", ar: "إيثيريوم" },
+// Live-preview grid, in display order: the assets a site owner most often
+// embeds, spanning every kind. All are also present in the builder picker.
+export const WIDGET_FEATURED: string[] = [
+  "GOLD",
+  "SILVER",
+  "PLATINUM",
+  "COPPER",
+  "WTI",
+  "BRENT",
+  "BTC",
+  "ETH",
+  "SP500",
+  "NASDAQ",
+  "EURUSD",
+  "AAPL",
+];
+
+// Picker supplement: tail-flagged symbols that belong in a widget picker
+// regardless — the major and most-traded currency pairs and the headline
+// stocks. Kind grouping is resolved from the catalog in widget.astro.
+export const WIDGET_PICKER_EXTRA: string[] = [
+  "EURUSD",
+  "GBPUSD",
+  "USDJPY",
+  "USDCHF",
+  "AUDUSD",
+  "USDCAD",
+  "NZDUSD",
+  "USDCNY",
+  "USDINR",
+  "USDTRY",
+  "USDEGP",
+  "USDSAR",
+  "AAPL",
+  "MSFT",
+  "NVDA",
+  "GOOGL",
+  "AMZN",
+  "META",
+  "TSLA",
+  "ARAMCO",
 ];
 
 export const WIDGET: Record<"en" | "ar", WidgetText> = {
@@ -38,8 +85,11 @@ export const WIDGET: Record<"en" | "ar", WidgetText> = {
     title: "Free price widget",
     intro:
       "Add a live price card to your own website or blog — free, no API key and no sign-up. Pick a symbol, copy the code, and the card keeps itself up to date.",
-    demoH: "Live demo",
-    demoNote: "This is the real widget, showing the live gold price exactly as it will appear on your site:",
+    galleryH: "Live gallery",
+    galleryNote:
+      "Every card below is the real widget running live, exactly as it will appear on your site. Choose one to build your embed code.",
+    useLabel: "Use this widget",
+    demoNote: "Live preview — the card updates as you change the symbol:",
     builderH: "Build your widget",
     symbolLabel: "Symbol",
     methodLabel: "Embed method",
@@ -52,9 +102,20 @@ export const WIDGET: Record<"en" | "ar", WidgetText> = {
     notes: [
       "The card is a fixed size (300 × 118) with a dark design and prices in US dollars; precious metals also show the price per gram.",
       "Every widget carries a small “Powered by Radar Price” link — that link is part of the free widget and cannot be removed.",
-      "Any symbol on Radar Price works, not just the ones in the list above: use its code (for example COPPER or EURUSD) in the embed code.",
+      "The picker covers the main assets. Any other symbol on Radar Price works too — for example SHIB or XLM: just replace the symbol in the embed code.",
+      "You can place several widgets on one page: with the script method, add one block per symbol and include the script only once.",
       "The price on the card refreshes automatically; your page does not need to reload.",
     ],
+    kindNames: {
+      precious: "Precious metals",
+      industrial: "Industrial metals",
+      energy: "Energy",
+      agri: "Agriculture",
+      crypto: "Cryptocurrencies",
+      stock: "Stocks",
+      index: "Stock indices",
+      forex: "Currency pairs",
+    },
     linkLabel: "Free price widget",
     linkLine: "put a live price card on your own site.",
   },
@@ -62,8 +123,11 @@ export const WIDGET: Record<"en" | "ar", WidgetText> = {
     title: "ودجت الأسعار المجاني",
     intro:
       "أضف بطاقة سعر حية إلى موقعك أو مدونتك — مجاناً، دون مفتاح API ودون تسجيل. اختر رمزاً، وانسخ الكود، وستُحدِّث البطاقة نفسها بنفسها.",
-    demoH: "عرض حي",
-    demoNote: "هذا هو الودجت الحقيقي، يعرض سعر الذهب الحي بالضبط كما سيظهر في موقعك:",
+    galleryH: "المعرض الحي",
+    galleryNote:
+      "كل بطاقة بالأسفل هي الودجت الحقيقي يعمل مباشرة، بالضبط كما سيظهر في موقعك. اختر واحدة لبناء كود التضمين الخاص بك.",
+    useLabel: "استخدم هذا الودجت",
+    demoNote: "معاينة حية — تتحدث البطاقة كلما غيّرت الرمز:",
     builderH: "ابنِ الودجت الخاص بك",
     symbolLabel: "الرمز",
     methodLabel: "طريقة التضمين",
@@ -76,9 +140,20 @@ export const WIDGET: Record<"en" | "ar", WidgetText> = {
     notes: [
       "البطاقة بحجم ثابت (300 × 118) وبتصميم داكن والأسعار بالدولار الأمريكي؛ والمعادن الثمينة تعرض أيضاً السعر لكل غرام.",
       "كل ودجت يحمل رابطاً صغيراً «Powered by Radar Price» — هذا الرابط جزء من الودجت المجاني ولا يمكن إزالته.",
-      "أي رمز موجود في رادار الأسعار يعمل، لا الرموز في القائمة أعلاه فقط: استخدم رمزه (مثل COPPER أو EURUSD) في كود التضمين.",
+      "القائمة تغطي الأصول الرئيسية. وأي رمز آخر موجود في رادار الأسعار يعمل أيضاً — مثل SHIB أو XLM: بدّل الرمز في كود التضمين فقط.",
+      "يمكنك وضع عدة ودجتات في صفحة واحدة: بطريقة السكربت، أضف كتلة لكل رمز وأدرج السكربت مرة واحدة فقط.",
       "السعر على البطاقة يتجدد تلقائياً؛ صفحة موقعك لا تحتاج إلى إعادة تحميل.",
     ],
+    kindNames: {
+      precious: "المعادن الثمينة",
+      industrial: "المعادن الصناعية",
+      energy: "الطاقة",
+      agri: "الزراعة",
+      crypto: "العملات الرقمية",
+      stock: "الأسهم",
+      index: "مؤشرات الأسهم",
+      forex: "أزواج العملات",
+    },
     linkLabel: "ودجت الأسعار المجاني",
     linkLine: "ضع بطاقة سعر حية في موقعك.",
   },
