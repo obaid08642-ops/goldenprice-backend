@@ -175,8 +175,14 @@ export const BY_SLUG = Object.fromEntries(CATALOG.map((c) => [c.slug, c]));
 // binding decision (retail gram). Nothing is removed anywhere: every unit
 // stays selectable; only the opening default changes. Countries without
 // established evidence fall back to gram, the researched global fallback.
-// ZA is deliberately absent: its convention is genuinely split (media
-// ounce vs dealer gram boards) and unresolved by local sources.
+// Second promotion pass, 2026-12-10 (RESEARCH-ADDENDUM-2.md): 12 more
+// countries promoted on the same source classes — OM BH CL KE RO NL AT
+// CZ AM (gram) and NZ AZ (ounce) — plus ZA resolved to ounce as a
+// documented judgement call: ZA's convention is genuinely split (media
+// and dealer reference boards headline rand per troy ounce; gram is the
+// scrap / jewellery-melt unit), and the headline convention wins, as it
+// did for GB/UA. KG was examined in the same pass and stays unestablished
+// (NBKR gram-bar range vs ounce-framed press — no headline hierarchy).
 export const DEFAULT_UNIT_FALLBACK = "gram";
 export const COUNTRY_DEFAULT_UNIT = {
   EG: "gram", SA: "gram", AE: "gram", KW: "gram", QA: "gram", JO: "gram",
@@ -187,8 +193,12 @@ export const COUNTRY_DEFAULT_UNIT = {
   // promoted 2026-12-08 (see RESEARCH-ADDENDUM.md)
   MN: "gram", ET: "gram", UA: "gram", PL: "gram", AR: "gram", PE: "gram",
   DZ: "gram", LY: "gram", LB: "gram",
+  // promoted 2026-12-10 (see RESEARCH-ADDENDUM-2.md)
+  OM: "gram", BH: "gram", CL: "gram", KE: "gram", RO: "gram", NL: "gram",
+  AT: "gram", CZ: "gram", AM: "gram",
   GB: "gram", // owner decision (retail convention)
   US: "ounce", AU: "ounce", CA: "ounce",
+  NZ: "ounce", AZ: "ounce", ZA: "ounce", // promoted 2026-12-10 (ZA: documented split, headline convention)
   PK: "tola", NP: "tola", BD: "tola",
 };
 // Per-asset overrides win over the country map. India: gold is quoted per
