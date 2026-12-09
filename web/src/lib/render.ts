@@ -1,7 +1,7 @@
 // Pure HTML renderers used at build time (first paint for SEO) and again in the browser (live updates).
 import { ASSETS, CORE, CONSTRUCTION, KINDS, TROY_OZ_G, defaultUnitFor, hasFx, perUnit, unitsFor, type Asset } from "../data/assets";
 import { TOP_CURRENCIES, type Country } from "../data/countries";
-import { bcpOf, type Lang } from "../data/languages";
+import { type Lang } from "../data/languages";
 import { iconHtml } from "./icons";
 import { GOLD_ESTIMATE_BASIS, type Retail } from "../data/retail";
 import type { Costs } from "../data/costs";
@@ -448,10 +448,13 @@ const homeTile = (c: Ctx, x: Asset, rest: boolean) => {
     page in the sitemap, and the home sections themselves are the all-assets
     listing (each section carries id="cat-<kind>" so the header nav can anchor
     to it). Prices are the same locally converted figures the asset pages show. */
-/** Today's market brief (country home): the gold headline for this country,
- * the five biggest movers by |24h change| and the snapshot time — computed
- * from the same overview data as everything else on the page. Server-rendered
- * for the first paint; live.ts re-renders it on every poll. */
+/** Today's market brief (country home): the gold headline for this country
+ * and the five biggest movers by |24h change| — computed from the same
+ * overview data as everything else on the page. Server-rendered for the
+ * first paint; live.ts re-renders it on every poll. The brief closes with
+ * the plain "Updated" label: the snapshot clock time that used to ride
+ * here was removed under the owner's no-update-times rule (Phase C-3),
+ * the same rule the hero chip and byline already follow. */
 export function renderBrief(c: Ctx) {
   const { lang, country, data } = c;
   const gold = ASSETS[0];
@@ -466,11 +469,10 @@ export function renderBrief(c: Ctx) {
     const lbl = curLabel(c, a);
     return `<div class="row"><span>${assetName(lang, a)}</span><span class="n">${fmt(lang, local(c, a, defaultUnit(a)))}${lbl ? " " + lbl : ""}</span><span class="n ${cls(it.changePct)}">${arrow(it.changePct)}${pct(lang, it.changePct)}</span></div>`;
   };
-  const when = data.updated ? new Intl.DateTimeFormat(bcpOf(lang), { hour: "2-digit", minute: "2-digit" }).format(new Date(data.updated)) : "";
   return `<h2>${t(lang, "nw_brief_h")}</h2>`
     + (goldPrice != null ? `<div class="row"><span>${assetName(lang, gold)}</span><span class="n">${fmt(lang, goldPrice)} ${country.cur}</span><span class="n ${cls(gi?.changePct)}">${arrow(gi?.changePct)}${pct(lang, gi?.changePct)}</span></div>` : "")
     + (movers.length ? `<h3>${t(lang, "brief_movers")}</h3>` + movers.map(row).join("") : "")
-    + (when ? `<div class="k small">${t(lang, "updated", { t: when })}</div>` : "")
+    + (data.updated ? `<div class="k small">${t(lang, "updated_label")}</div>` : "")
     + `<div class="vslot" hidden></div>`;
 }
 

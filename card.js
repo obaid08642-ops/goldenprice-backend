@@ -67,6 +67,32 @@ try {
   const qrSvg = fs.readFileSync(path.join(__dirname, "web", "public", "qr.svg"), "utf-8");
   qrDataUri = `data:image/svg+xml;base64,${Buffer.from(qrSvg).toString("base64")}`;
 } catch { qrDataUri = null; }
+
+// Verified local fuel prices (the site's costs track), read once at boot
+// from the same files web/src/data/costs.ts merges: the automated
+// costs.json wins per country, else costs-manual.json with
+// costs-extra/<CC>.json overriding it country by country. Used only for
+// the administered-asset card honesty (Phase C-3): a gasoline card in a
+// country with a verified local price leads with it, exactly like the
+// site hero. A backend-only checkout without the web tree simply has no
+// rows, and administered cards fall back to the labelled benchmark.
+let costsFuel = {};
+try {
+  const dataDir = path.join(__dirname, "web", "src", "data");
+  const readJson = (p) => { try { return JSON.parse(fs.readFileSync(p, "utf8")); } catch { return null; } };
+  const auto = readJson(path.join(dataDir, "costs.json"));
+  const merged = { ...(readJson(path.join(dataDir, "costs-manual.json")) ?? {}) };
+  try {
+    for (const f of fs.readdirSync(path.join(dataDir, "costs-extra"))) {
+      const m = f.match(/^([A-Z]{2})\.json$/);
+      if (m) { const v = readJson(path.join(dataDir, "costs-extra", f)); if (v) merged[m[1]] = v; }
+    }
+  } catch { /* no costs-extra dir in this checkout */ }
+  for (const cc of new Set([...Object.keys(auto?.fuel ?? {}), ...Object.keys(merged)])) {
+    const row = auto?.fuel?.[cc] ?? merged[cc]?.fuel;
+    if (row) costsFuel[cc] = row;
+  }
+} catch { costsFuel = {}; }
 const hasFx = (a) => a.kind !== "index" && a.kind !== "forex";
 
 // Country code -> currency. Mirror of web/src/data/countries.ts (the site's
@@ -409,7 +435,7 @@ ${ogUrl ? `<meta property="og:url" content="${esc(ogUrl)}">\n` : ""}<meta proper
 </html>`;
 }
 
-export async function renderCardPng({ assetName, countryName, unitKey, value, curLabel, changePct, spark, sparkDates = null, candles = null, dateText, lang = EN_LANG, karat = null }) {
+export async function renderCardPng({ assetName, countryName, unitKey, value, curLabel, changePct, spark, sparkDates = null, candles = null, dateText, lang = EN_LANG, karat = null, caption = null, captionSub = null }) {
   const rtl = lang.dir === "rtl";
   // A karat card quotes per gram at the karat's purity: the "per …" line
   // names the gram and the karat (e.g. "per gram · 21K").
@@ -446,6 +472,8 @@ export async function renderCardPng({ assetName, countryName, unitKey, value, cu
         curLabel ? txt({ fontSize: 40, fontWeight: 700, color: GOLD, [mStart]: 18 }, curLabel) : null,
         badge,
       ].filter(Boolean)),
+      ...(caption ? [txt({ fontSize: 23, fontWeight: 700, color: GOLD, marginTop: 10 }, caption)] : []),
+      ...(captionSub ? [txt({ fontSize: 20, color: MUT, marginTop: 4 }, captionSub)] : []),
       candles && candles.length >= 2
         ? chartBlock(candleElements(candles), candles[0].d, candles[candles.length - 1].d, lang, rtl)
         : spark && spark.length >= 2
@@ -533,6 +561,31 @@ export function mountCard({ app, limited, clientIp, getOverview, getRates, daily
         value = item.price * factor * rates[cur] * (karat != null ? karat / 24 : 1);
         curLabel = cur;
       }
+      // Phase C-3 (copy honesty): an administered asset's converted figure
+      // is a wholesale benchmark, not the country's price — the card tells
+      // the same truth as the Phase B hero. Where the costs track holds a
+      // verified local fuel price for this country (gasoline only), the
+      // card leads with it — costs petrol95 per litre -> card currency ->
+      // the selected unit through the catalog's exact gallon factor — and
+      // the benchmark's chart and 24h badge are suppressed below (they are
+      // the benchmark's series, not the local price's). Everywhere else an
+      // administered card captions its figure with the benchmark-reference
+      // label. Market assets are untouched (caption stays null).
+      const administered = asset.pricing === "administered";
+      let caption = null, captionSub = null, localFuel = false;
+      if (administered && asset.slug === "gasoline") {
+        const row = costsFuel[cc];
+        if (row && row.petrol95 != null && rates[row.cur] && rates[cur]) {
+          const lv = (row.petrol95 / rates[row.cur]) * rates[cur] * 3.785411784 * factor;
+          if (Number.isFinite(lv)) {
+            value = lv; localFuel = true;
+            caption = t(lang, "local_price");
+            const asof = t(lang, "costs_asof"), srcT = t(lang, "costs_source");
+            captionSub = [asof ? asof.split("{date}").join(row.date) : null, srcT ? srcT.split("{src}").join(row.src) : null].filter(Boolean).join(" · ") || null;
+          }
+        }
+      }
+      if (administered && !localFuel) caption = t(lang, "benchmark_reference");
       const assetName = assetNameL(lang, asset);
       if (html) {
         // Human landing / share document: no PNG render needed — the
@@ -554,7 +607,7 @@ export function mountCard({ app, limited, clientIp, getOverview, getRates, daily
         const page = landingHtml({
           lang,
           title: pageTitle(lang, asset, cc, unitKey, karat, curLabel),
-          contextLine: `${fmtNumL(lang, value)}${curLabel ? ` ${curLabel}` : ""}${chg}`,
+          contextLine: `${fmtNumL(lang, value)}${curLabel ? ` ${curLabel}` : ""}${localFuel ? "" : chg}${caption ? ` · ${caption}` : ""}`,
           imgUrl,
           targetUrl: pageUrl,
           browseUrl: `${hostBase(lang)}/${lang.code}/${cc.toLowerCase()}/`,
@@ -597,7 +650,8 @@ export function mountCard({ app, limited, clientIp, getOverview, getRates, daily
       }
       const countryName = countryNameL(lang, cc);
       const dateText = dateTextL(lang, { day: "numeric", month: "short", year: "numeric" }, new Date(item.t || Date.now()));
-      const buf = await renderCardPng({ assetName, countryName, unitKey, value, curLabel, changePct, spark: spark.length >= 2 ? spark : null, sparkDates, candles, dateText, lang, karat });
+      const shownDate = localFuel ? dateTextL(lang, { day: "numeric", month: "short", year: "numeric" }, new Date(`${costsFuel[cc].date}T00:00:00Z`)) : dateText;
+      const buf = await renderCardPng({ assetName, countryName, unitKey, value, curLabel, changePct: localFuel ? null : changePct, spark: localFuel ? null : (spark.length >= 2 ? spark : null), sparkDates: localFuel ? null : sparkDates, candles: localFuel ? null : candles, dateText: shownDate, lang, karat, caption, captionSub });
       renders.set(key, { t: Date.now(), buf });
       res.set({ "Content-Type": "image/png", "Cache-Control": "public, max-age=300", "Vary": "Accept" });
       res.send(buf);

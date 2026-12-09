@@ -38,7 +38,7 @@ const jsonld = [
           <td class={"n " + (item!.changePct != null && item!.changePct < 0 ? "dn" : "up")}>{item!.changePct != null ? pct(lang, item!.changePct) : "—"}</td></tr>
         ))}
       </tbody></table></div>
-      {data.updated && <p class="k">{t(lang, "nw_updated", { t: data.updated })}</p>}
+      {data.updated && <p class="k">{t(lang, "updated_label")}</p>}
     </section>
 
     <section class="card"><h2>{t(lang, "nw_targets_h")}</h2><p class="k">{t(lang, "nw_targets_sub")}</p>
