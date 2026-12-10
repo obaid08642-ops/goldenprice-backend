@@ -4,7 +4,7 @@ import { TOP_CURRENCIES, type Country } from "../data/countries";
 import { type Lang } from "../data/languages";
 import { iconHtml } from "./icons";
 import { GOLD_ESTIMATE_BASIS, type Retail } from "../data/retail";
-import type { Costs } from "../data/costs";
+import type { Costs, FuelTier } from "../data/costs";
 import type { GoldPremium } from "../data/gold-premium";
 import type { AdminNotice } from "../data/admin-notices";
 import { COINS } from "../data/coins";
@@ -23,6 +23,22 @@ export const hasPrice = (data: Data, a: Asset) => data.items[a.sym]?.price != nu
 /** slugs of CORE assets with a price in this snapshot — the set that gets country pages */
 export const pricedCore = (data: Data) => CORE.filter((a) => data.items[a.sym]?.price != null).map((a) => a.slug);
 const rateOf = (c: Ctx) => c.data.rates[c.country.cur] ?? 1;
+/** Multi-tier local fuel prices (Iran/Venezuela): the lead tier is the
+ * row's petrol95 hero figure; every tier is also named in the FAQ/card
+ * note so no surface presents one tier as the country's only price.
+ * Tier values are per litre in the tier's own currency (row currency
+ * when `cur` is absent); a range is used only where the source itself
+ * publishes an approximate range, never as an invented exact figure. */
+export const fuelTierLabel = (lang: Lang, tier: FuelTier) =>
+  t(lang, `fuel_tier_${tier.label}`, tier.volume != null ? { volume: fmt(lang, tier.volume, 0) } : {});
+export const fuelTierText = (lang: Lang, row: NonNullable<Costs["fuel"]>, tier: FuelTier) => {
+  const cur = tier.cur ?? row.cur;
+  const value = tier.range ? `${fmt(lang, tier.range[0])}–${fmt(lang, tier.range[1])}` : fmt(lang, tier.value);
+  return `${fuelTierLabel(lang, tier)}: ${value} ${cur}`;
+};
+export const fuelTierNote = (lang: Lang, row: NonNullable<Costs["fuel"]> | null | undefined) =>
+  row?.tiers?.length ? t(lang, "fuel_tiers_note", { tiers: row.tiers.map((tier) => fuelTierText(lang, row, tier)).join("; ") }) : "";
+
 /** price of asset `a` in the page currency per `unit` (indices stay in points) */
 export function local(c: Ctx, a: Asset, unit: string): number | null {
   const u = c.data.items[a.sym]?.price;
@@ -96,18 +112,37 @@ export function renderHero(c: Ctx) {
   // local price. Unlike administered assets it keeps the USD globox: the
   // benchmark in USD beside its conversion is exactly the honest pair.
   const benchmark = asset.pricing === "benchmark";
-  const fuelRow = administered && asset.slug === "gasoline" ? c.fuel : null;
+  // Local-fuel promotion parity: gasoline promotes the verified petrol95
+  // price, heating-oil the verified kerosene/heating-gas-oil price (EU
+  // Weekly Oil Bulletin heating gas oil via fetch-costs.py, Jordan
+  // kerosene via costs-extra). Per-country conditional: no field, no
+  // local block, benchmark labelling stands.
+  const fuelField = administered ? ({ gasoline: "petrol95", "heating-oil": "kerosene" } as const)[asset.slug as "gasoline" | "heating-oil"] : undefined;
+  const fuelRow = fuelField ? c.fuel : null;
+  const localVal = fuelRow && fuelField ? fuelRow[fuelField] : null;
   let localFuelHtml = "";
-  if (fuelRow?.petrol95 != null) {
-    // costs petrol95 is per litre in the row's own currency. Convert to the
+  if (fuelRow && localVal != null) {
+    // costs fuel values are per litre in the row's own currency. Convert to the
     // page currency (the costs.astro conv), then express it per the
     // catalog's canonical fuel unit (US gallon = 3.785411784 litres, the
     // constant the unit converter uses) so perUnit() reaches the selected
     // unit exactly through the Phase A litre/gallon unit factors.
-    const perLitre = (fuelRow.petrol95 / (c.data.rates[fuelRow.cur] ?? NaN)) * rateOf(c);
+    const perLitre = (localVal / (c.data.rates[fuelRow.cur] ?? NaN)) * rateOf(c);
     const v = perUnit(asset, perLitre * 3.785411784, unit);
     if (Number.isFinite(v)) {
-      localFuelHtml = `<div class="pwrap lfuel" data-local-fuel><div class="p n">${fmt(lang, v)}<small>${curLabel(c)}</small></div><span class="plabel loc">${t(lang, "local_price")}</span><div class="k small lsrc">${t(lang, "costs_asof", { date: fuelRow.date })} · ${t(lang, "costs_source", { src: fuelRow.src })}</div></div>`;
+      const tiers = fuelRow.tiers ?? [];
+      const leadTier = tiers.find((tier) => tier.lead);
+      const tierValue = (tier: FuelTier, value: number) =>
+        perUnit(asset, ((value / (c.data.rates[tier.cur ?? fuelRow.cur] ?? NaN)) * rateOf(c)) * 3.785411784, unit);
+      const otherTiers = tiers.filter((tier) => !tier.lead).map((tier) => {
+        const shown = tier.range
+          ? `${fmt(lang, tierValue(tier, tier.range[0]))}–${fmt(lang, tierValue(tier, tier.range[1]))}`
+          : fmt(lang, tierValue(tier, tier.value ?? NaN));
+        return `<li>${fuelTierLabel(lang, tier)}: <span class="n">${shown} ${curLabel(c)}</span></li>`;
+      }).join("");
+      const tierList = otherTiers ? `<ul class="k small" data-fuel-tiers style="margin:4px 0 0;padding-inline-start:18px">${otherTiers}</ul>` : "";
+      const leadLabel = leadTier ? ` · ${fuelTierLabel(lang, leadTier)}` : "";
+      localFuelHtml = `<div class="pwrap lfuel" data-local-fuel><div class="p n">${fmt(lang, v)}<small>${curLabel(c)}</small></div><span class="plabel loc">${t(lang, "local_price")}${leadLabel}</span>${tierList}<div class="k small lsrc">${t(lang, "costs_asof", { date: fuelRow.date })} · ${t(lang, "costs_source", { src: fuelRow.src })}</div></div>`;
     }
   }
   // Local vs global (stacked on mobile via .prices): the local price in the
