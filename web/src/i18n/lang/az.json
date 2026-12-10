@@ -563,7 +563,12 @@
     "cs_gas_a": "{country} ev təsərrüfatları vergilər daxil olmaqla hər kWh üçün {gas} ödəyir ({period}; mənbə: {src}).",
     "an_list_h": "{country} ölkəsində rəsmi tənzimlənən qiymətlər",
     "disc_h": "{country} üçün yerli bazar qeydi",
-    "elec_method": "Əsas: bu, mənbə sətrində göstərilən dərc olunmuş tarifdir. Tariflər pilləli olduqda ilk və ya adi blok göstərilir və adı çəkilir; ayda 300 kWh işlədən ailə fərqli effektiv qiymət ödəyə bilər."
+    "elec_method": "Əsas: bu, mənbə sətrində göstərilən dərc olunmuş tarifdir. Tariflər pilləli olduqda ilk və ya adi blok göstərilir və adı çəkilir; ayda 300 kWh işlədən ailə fərqli effektiv qiymət ödəyə bilər.",
+    "crypto_title": "Bu gün kripto qiymətləri — 39 sikkə",
+    "crypto_desc": "39 kriptovalyutanın ABŞ dolları və {cur} qarşısında canlı qiymətləri, 24 saatlıq dəyişiklik, axtarış və kripto çevirici ilə.",
+    "crypto_sub": "Açıq səhifələr sürətli bazarlarda (qızıl, gümüş, enerji, kriptovalyutalar) hər 30 saniyədə ən son qiyməti yoxlayır. Bitcoin və Ethereum hər 15 saniyədə yenilənir. Digər qiymətlər bəzən gecikə bilər; canlı məlumatı olmayan qiymətlər son yenilənmə tarixini göstərir.",
+    "crypto_search": "Sikkə axtar",
+    "crypto_conv_title": "Kripto çevirici"
   },
   "assets": {
     "gold": "Qızıl",
@@ -1117,7 +1122,7 @@
       ]
     },
     "bnb": {
-      "about": "BNB BNB Chain və BNB birja ekosisteminin sikkəsidir.",
+      "about": "BNB, BNB Chain-in sikkəsidir, şəbəkə haqlarını ödəmək və tətbiqləri işlətmək üçün istifadə olunur.",
       "drivers": [
         "Birja fəaliyyəti və haqlar",
         "Tokenlərin yandırılması",
@@ -1347,6 +1352,87 @@
         "Faiz dərəcələri və inflyasiya",
         "İqtisadi və siyasi xəbərlər"
       ]
+    },
+    "shiba-inu": {
+      "about": "Shiba Inu, Dogecoin-dən ilhamlanan və çox böyük token təklifinə malik mem sikkəsidir."
+    },
+    "toncoin": {
+      "about": "Toncoin, sürətli ödənişlər və tətbiqlər üçün qurulan TON zəncirinin sikkəsidir."
+    },
+    "bitcoin-cash": {
+      "about": "Bitcoin Cash, daha ucuz gündəlik ödənişlər üçün Bitcoin-in budaqlanmasıdır."
+    },
+    "stellar": {
+      "about": "Stellar sürətli və ucuz beynəlxalq ödənişlər şəbəkəsidir və XLM onun sikkəsidir."
+    },
+    "cosmos": {
+      "about": "Cosmos müstəqil zəncirləri məlumat və token mübadiləsi üçün birləşdirir və ATOM onun sikkəsidir."
+    },
+    "ethereum-classic": {
+      "about": "Ethereum Classic 2016-cı il parçalanmasından sonra orijinal Ethereum zəncirini saxladı və ETC onun sikkəsidir."
+    },
+    "monero": {
+      "about": "Monero hər ödənişin göndərəni, alanı və məbləğini gizlədən məxfilik sikkəsidir."
+    },
+    "near-protocol": {
+      "about": "NEAR Protocol tətbiqlər üçün sürətli zəncirdir və NEAR onun sikkəsidir."
+    },
+    "uniswap": {
+      "about": "Uniswap token mübadiləsi üçün mərkəzləşdirilməmiş birjadır və UNI onun idarəetmə sikkəsidir."
+    },
+    "internet-computer": {
+      "about": "Internet Computer tərtibatçılara sayt və tətbiqləri tamamilə zəncirdə işlətməyə imkan verir və ICP onun sikkəsidir."
+    },
+    "aptos": {
+      "about": "Aptos ödənişlər və tətbiqlər üçün sürətli zəncirdir və APT onun sikkəsidir."
+    },
+    "filecoin": {
+      "about": "Filecoin boş saxlama yerini icarəyə verənlərə ödəniş edir və FIL onun sikkəsidir."
+    },
+    "hedera": {
+      "about": "Hedera sürətli və ucuz əməliyyatlar üçün ictimai şəbəkədir və HBAR onun sikkəsidir."
+    },
+    "vechain": {
+      "about": "VeChain məhsulları təchizat zəncirlərində izləyir və VET onun sikkəsidir."
+    },
+    "algorand": {
+      "about": "Algorand ödənişlər və tətbiqlər üçün sürətli və ucuz zəncirdir və ALGO onun sikkəsidir."
+    },
+    "aave": {
+      "about": "Aave istifadəçilərin kripto borc alıb verdiyi kredit protokoludur və AAVE onun sikkəsidir."
+    },
+    "arbitrum": {
+      "about": "Arbitrum Ethereum əməliyyatlarını daha sürətli və ucuz edir və ARB onun idarəetmə sikkəsidir."
+    },
+    "optimism": {
+      "about": "Optimism Ethereum üzərində haqları azaldan və əməliyyatları sürətləndirən ikinci qatdır və OP onun idarəetmə sikkəsidir."
+    },
+    "injective": {
+      "about": "Injective ticarət və maliyyə tətbiqləri üçün qurulan zəncirdir və INJ onun sikkəsidir."
+    },
+    "sui": {
+      "about": "Sui tətbiqlər və oyunlar üçün sürətli zəncirdir və SUI onun sikkəsidir."
+    },
+    "pepe": {
+      "about": "Pepe, Pepe the Frog obrazına əsaslanan mem sikkəsidir."
+    },
+    "cronos": {
+      "about": "Cronos tətbiqlər və ödənişlər üçün zəncirdir və CRO onun sikkəsidir."
+    },
+    "thorchain": {
+      "about": "THORChain müxtəlif zəncirlər arasında sikkə mübadiləsinə imkan verir və RUNE onun sikkəsidir."
+    },
+    "the-sandbox": {
+      "about": "The Sandbox oyunçuların rəqəmsal torpaq tikib sahib olduğu virtual dünyadır və SAND onun sikkəsidir."
+    },
+    "decentraland": {
+      "about": "Decentraland istifadəçilərinə məxsus virtual dünyadır və MANA onun sikkəsidir."
+    },
+    "the-graph": {
+      "about": "The Graph tətbiqlərin axtara bilməsi üçün zəncir məlumatlarını indeksləyir və GRT onun sikkəsidir."
+    },
+    "multiversx": {
+      "about": "MultiversX tətbiqlər və ödənişlər üçün sürətli zəncirdir və EGLD onun sikkəsidir."
     }
   }
 }

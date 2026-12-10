@@ -563,7 +563,12 @@
     "cs_gas_a": "Amakhaya e{country} ahlawula {gas} nge kWh, kubandakanya iirhafu ({period}; umthombo: {src}).",
     "an_list_h": "Amaxabiso asemthethweni alawulwayo e-{country}",
     "disc_h": "Inqaku lemarike yasekuhlaleni ye-{country}",
-    "elec_method": "Isiseko: esi sisirhafu esipapashiweyo esichazwe kumgca womthombo. Xa iirhafu zisekwe kwiibhloko, ibhloko yokuqala okanye eqhelekileyo iboniswa kwaye ichazwe; ikhaya elisebenzisa i-300 kWh ngenyanga linokuhlawula ixabiso elisebenzayo elahlukileyo."
+    "elec_method": "Isiseko: esi sisirhafu esipapashiweyo esichazwe kumgca womthombo. Xa iirhafu zisekwe kwiibhloko, ibhloko yokuqala okanye eqhelekileyo iboniswa kwaye ichazwe; ikhaya elisebenzisa i-300 kWh ngenyanga linokuhlawula ixabiso elisebenzayo elahlukileyo.",
+    "crypto_title": "Amamaxabiso e-Crypto Namhlanje — Iingqekembe Ezingama-39",
+    "crypto_desc": "Amamaxabiso aphilayo e-crypto engama-39 ngokuchasene nedola laseMelika kunye ne-{cur}, notshintsho lweeyure ezingama-24, ukukhangela kunye nesiguquli se-crypto.",
+    "crypto_sub": "Amaphepha avuliweyo ahlola ixabiso lamva nje rhoqo ngemizuzwana engama-30 kwiimarike ezikhawulezayo (igolide, isilivere, amandla, iimali ze-crypto). I-Bitcoin ne-Ethereum zihlaziywa rhoqo ngemizuzwana eli-15. Amanye amaxabiso ngamanye amaxesha anokulibaziseka; amaxabiso angenadatha ephilayo abonisa umhla wohlaziyo lokugqibela.",
+    "crypto_search": "Khangela iingqekembe",
+    "crypto_conv_title": "Isiguquli se-crypto"
   },
   "assets": {
     "gold": "Igolide",
@@ -1117,7 +1122,7 @@
       ]
     },
     "bnb": {
-      "about": "IBNB yingqekembe yeBNB Chain kunye ne-ecosystem ye exchange yeBNB.",
+      "about": "I-BNB yingqekembe ye-BNB Chain, esetyenziselwa ukuhlawula iimali zenethiwekhi kunye nokuqhuba ii-apps.",
       "drivers": [
         "Umsebenzi we-exchange kunye neentlawulo",
         "Ukutshiswa kweengqekembe",
@@ -1347,6 +1352,87 @@
         "Amazinga enzala kunye nokunyuka kwamaxabiso",
         "Iindaba zoqoqosho kunye nezopolitiko"
       ]
+    },
+    "shiba-inu": {
+      "about": "I-Shiba Inu yingqekembe ye-meme ephefumlelwe yi-Dogecoin, enonikezelo olukhulu kakhulu lwee-token."
+    },
+    "toncoin": {
+      "about": "I-Toncoin yingqekembe ye-blockchain ye-TON, eyakhelwe iintlawulo ezikhawulezayo kunye nee-apps."
+    },
+    "bitcoin-cash": {
+      "about": "I-Bitcoin Cash lisebe le-Bitcoin leentlawulo zemihla ngemihla ezixabiso lisezantsi."
+    },
+    "stellar": {
+      "about": "I-Stellar yinethiwekhi yeentlawulo zamazwe ngamazwe ezikhawulezayo nezixabiso lisezantsi, i-XLM yingqekembe yayo."
+    },
+    "cosmos": {
+      "about": "I-Cosmos idibanisa ii-blockchain ezizimeleyo ukuze zitshintshiselane ngedatha kunye nee-token, i-ATOM yingqekembe yayo."
+    },
+    "ethereum-classic": {
+      "about": "I-Ethereum Classic igcine ityathanga lokuqala le-Ethereum emva kokwahlukana kuka-2016, i-ETC yingqekembe yayo."
+    },
+    "monero": {
+      "about": "I-Monero yingqekembe yabucala efihla umthumeli, umamkeli kunye nesixa sentlawulo nganye."
+    },
+    "near-protocol": {
+      "about": "I-NEAR Protocol yi-blockchain ekhawulezayo yee-apps, i-NEAR yingqekembe yayo."
+    },
+    "uniswap": {
+      "about": "I-Uniswap yimarike engahlanganiswanga yokutshintshiselana ngee-token, i-UNI yingqekembe yayo yolawulo."
+    },
+    "internet-computer": {
+      "about": "I-Internet Computer ivumela abaphuhlisi baqhube iiwebhusayithi kunye nee-apps ngokupheleleyo kwi-blockchain, i-ICP yingqekembe yayo."
+    },
+    "aptos": {
+      "about": "I-Aptos yi-blockchain ekhawulezayo yeentlawulo kunye nee-apps, i-APT yingqekembe yayo."
+    },
+    "filecoin": {
+      "about": "I-Filecoin ihlawula abantu abaqeshisa indawo yokugcina engenanto, i-FIL yingqekembe yayo."
+    },
+    "hedera": {
+      "about": "I-Hedera yinethiwekhi yoluntu yeentengiselwano ezikhawulezayo nezixabiso lisezantsi, i-HBAR yingqekembe yayo."
+    },
+    "vechain": {
+      "about": "I-VeChain ilandelela iimveliso kumatyathanga onikezelo, i-VET yingqekembe yayo."
+    },
+    "algorand": {
+      "about": "I-Algorand yi-blockchain ekhawulezayo nexabiso lisezantsi yeentlawulo kunye nee-apps, i-ALGO yingqekembe yayo."
+    },
+    "aave": {
+      "about": "I-Aave yiprothokholi yokuboleka apho abasebenzisi baboleka khona i-crypto, i-AAVE yingqekembe yayo."
+    },
+    "arbitrum": {
+      "about": "I-Arbitrum yenza iintengiselwano ze-Ethereum zikhawuleze kwaye zixabiso lisezantsi, i-ARB yingqekembe yayo yolawulo."
+    },
+    "optimism": {
+      "about": "I-Optimism ngumaleko wesibini kwi-Ethereum onciphisa iimali kwaye ukhawulezisa iintengiselwano, i-OP yingqekembe yayo yolawulo."
+    },
+    "injective": {
+      "about": "I-Injective yi-blockchain eyakhelwe ii-apps zorhwebo nezemali, i-INJ yingqekembe yayo."
+    },
+    "sui": {
+      "about": "I-Sui yi-blockchain ekhawulezayo yee-apps kunye nemidlalo, i-SUI yingqekembe yayo."
+    },
+    "pepe": {
+      "about": "I-Pepe yingqekembe ye-meme esekelwe kumlinganiswa u-Pepe the Frog."
+    },
+    "cronos": {
+      "about": "I-Cronos yi-blockchain yee-apps kunye neentlawulo, i-CRO yingqekembe yayo."
+    },
+    "thorchain": {
+      "about": "I-THORChain ivumela ukutshintshiselana ngeengqekembe phakathi kwee-blockchain ezahlukeneyo, i-RUNE yingqekembe yayo."
+    },
+    "the-sandbox": {
+      "about": "I-The Sandbox lihlabathi elibonakalayo apho abadlali bakha kwaye babe nomhlaba wedijithali, i-SAND yingqekembe yayo."
+    },
+    "decentraland": {
+      "about": "I-Decentraland lihlabathi elibonakalayo labantu abalisebenzisayo, i-MANA yingqekembe yayo."
+    },
+    "the-graph": {
+      "about": "I-The Graph yenza isalathiso sedatha ye-blockchain ukuze ii-apps zikwazi ukukhangela, i-GRT yingqekembe yayo."
+    },
+    "multiversx": {
+      "about": "I-MultiversX yi-blockchain ekhawulezayo yee-apps kunye neentlawulo, i-EGLD yingqekembe yayo."
     }
   }
 }
