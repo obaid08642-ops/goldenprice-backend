@@ -559,7 +559,12 @@
     "cs_gas_a": "Mājsaimniecības valstī {country} maksā {gas} par kWh, ieskaitot nodokļus ({period}; avots: {src}).",
     "an_list_h": "Oficiālās regulētās cenas valstī {country}",
     "disc_h": "Piezīme par vietējo tirgu valstī {country}",
-    "elec_method": "Pamats: šis ir avota rindā nosauktais publicētais tarifs. Bloktarifu gadījumā tiek parādīts un nosaukts pirmais vai parastais bloks; mājsaimniecība, kas mēnesī patērē 300 kWh, var maksāt citu efektīvo cenu."
+    "elec_method": "Pamats: šis ir avota rindā nosauktais publicētais tarifs. Bloktarifu gadījumā tiek parādīts un nosaukts pirmais vai parastais bloks; mājsaimniecība, kas mēnesī patērē 300 kWh, var maksāt citu efektīvo cenu.",
+    "crypto_title": "Kriptovalūtu cenas šodien — 39 monētas",
+    "crypto_desc": "39 kriptovalūtu dzīvās cenas pret ASV dolāru un {cur}, ar 24 stundu izmaiņām, meklēšanu un kripto pārveidotāju.",
+    "crypto_sub": "Atvērtās lapas ik pēc 30 sekundēm pārbauda jaunāko cenu ātrajos tirgos (zelts, sudrabs, enerģija, kriptovalūtas). Bitcoin un Ethereum tiek atjaunināti ik pēc 15 sekundēm. Citas cenas dažreiz var kavēties; cenas bez tiešajiem datiem rāda pēdējās atjaunināšanas datumu.",
+    "crypto_search": "Meklēt monētas",
+    "crypto_conv_title": "Kripto pārveidotājs"
   },
   "assets": {
     "gold": "Zelts",
@@ -1113,7 +1118,7 @@
       ]
     },
     "bnb": {
-      "about": "BNB ir BNB Chain un Binance biržas ekosistēmas monēta.",
+      "about": "BNB ir BNB Chain monēta, ko izmanto tīkla maksām un lietotņu palaišanai.",
       "drivers": [
         "Biržas aktivitāte un maksas",
         "Žetonu dedzināšana",
@@ -1343,6 +1348,87 @@
         "Procentu likmes un inflācija",
         "Ekonomikas un politikas ziņas"
       ]
+    },
+    "shiba-inu": {
+      "about": "Shiba Inu ir Dogecoin iedvesmota mēmu monēta ar milzīgu žetonu piedāvājumu."
+    },
+    "toncoin": {
+      "about": "Toncoin ir TON ķēdes monēta, radīta ātriem maksājumiem un lietotnēm."
+    },
+    "bitcoin-cash": {
+      "about": "Bitcoin Cash ir Bitcoin atzars lētākiem ikdienas maksājumiem."
+    },
+    "stellar": {
+      "about": "Stellar ir ātru un lētu starptautisku maksājumu tīkls, XLM ir tā monēta."
+    },
+    "cosmos": {
+      "about": "Cosmos savieno neatkarīgas ķēdes datu un žetonu apmaiņai, ATOM ir tā monēta."
+    },
+    "ethereum-classic": {
+      "about": "Ethereum Classic pēc 2016. gada šķelšanās saglabāja sākotnējo Ethereum ķēdi, ETC ir tā monēta."
+    },
+    "monero": {
+      "about": "Monero ir privātuma monēta, kas slēpj katra maksājuma sūtītāju, saņēmēju un summu."
+    },
+    "near-protocol": {
+      "about": "NEAR Protocol ir ātra ķēde lietotnēm, NEAR ir tā monēta."
+    },
+    "uniswap": {
+      "about": "Uniswap ir decentralizēta birža žetonu apmaiņai, UNI ir tās pārvaldības monēta."
+    },
+    "internet-computer": {
+      "about": "Internet Computer ļauj izstrādātājiem vietnes un lietotnes pilnībā darbināt ķēdē, ICP ir tā monēta."
+    },
+    "aptos": {
+      "about": "Aptos ir ātra ķēde maksājumiem un lietotnēm, APT ir tā monēta."
+    },
+    "filecoin": {
+      "about": "Filecoin maksā cilvēkiem, kuri iznomā brīvu glabāšanas vietu, FIL ir tā monēta."
+    },
+    "hedera": {
+      "about": "Hedera ir publisks tīkls ātriem un lētiem darījumiem, HBAR ir tā monēta."
+    },
+    "vechain": {
+      "about": "VeChain izseko produktus piegādes ķēdēs, VET ir tā monēta."
+    },
+    "algorand": {
+      "about": "Algorand ir ātra un lēta ķēde maksājumiem un lietotnēm, ALGO ir tā monēta."
+    },
+    "aave": {
+      "about": "Aave ir aizdevumu protokols, kur lietotāji aizņemas un aizdod kripto, AAVE ir tā monēta."
+    },
+    "arbitrum": {
+      "about": "Arbitrum padara Ethereum darījumus ātrākus un lētākus, ARB ir tā pārvaldības monēta."
+    },
+    "optimism": {
+      "about": "Optimism ir otrs slānis Ethereum tīklā, kas samazina maksas un paātrina darījumus, OP ir tā pārvaldības monēta."
+    },
+    "injective": {
+      "about": "Injective ir ķēde tirdzniecības un finanšu lietotnēm, INJ ir tā monēta."
+    },
+    "sui": {
+      "about": "Sui ir ātra ķēde lietotnēm un spēlēm, SUI ir tā monēta."
+    },
+    "pepe": {
+      "about": "Pepe ir mēmu monēta, balstīta uz Pepe the Frog tēlu."
+    },
+    "cronos": {
+      "about": "Cronos ir ķēde lietotnēm un maksājumiem, CRO ir tā monēta."
+    },
+    "thorchain": {
+      "about": "THORChain ļauj mainīt monētas starp dažādām ķēdēm, RUNE ir tā monēta."
+    },
+    "the-sandbox": {
+      "about": "The Sandbox ir virtuāla pasaule, kur spēlētāji būvē un īpašumā tur digitālu zemi, SAND ir tā monēta."
+    },
+    "decentraland": {
+      "about": "Decentraland ir lietotājiem piederoša virtuāla pasaule, MANA ir tā monēta."
+    },
+    "the-graph": {
+      "about": "The Graph indeksē ķēžu datus, lai lietotnes varētu meklēt, GRT ir tā monēta."
+    },
+    "multiversx": {
+      "about": "MultiversX ir ātra ķēde lietotnēm un maksājumiem, EGLD ir tā monēta."
     }
   }
 }
