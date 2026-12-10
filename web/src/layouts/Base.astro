@@ -399,7 +399,7 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
       </div>
     </div>
     <button class="ic" id="theme-btn" type="button" aria-label={t(lang, "theme")}>◐</button>
-  </div><div class="hd-nav"><nav class="nav" aria-label="Main">
+  </div><div class="hd-nav"><nav class="nav" aria-label={t(lang, "nav_main")}>
       {KINDS.map((k) => (
         <div class="nvp">
           <a class="nvt" href={url(lang, country.code) + "#cat-" + k}>{t(lang, "cat_" + k)}</a>
