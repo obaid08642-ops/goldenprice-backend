@@ -1,1316 +1,1333 @@
 {
- "ui": {
-  "calc_value": "Odhadovaná hodnota",
-  "search_ph": "Hledejte např. cena {a} v {country}…",
-  "u_coin": "mince",
-  "fc_target": "Cíl",
-  "q1": "Jaká je dnes cena {a} v {country}?",
-  "bar_size": "Velikost",
-  "costs_desc": "Aktuální ceny pohonných hmot, tarif za elektřinu pro domácnosti a cena Big Macu v zemi {country} v měně {cur}, se zdroji.",
-  "dv_awaiting": "Čeká se na potvrzení platby. Zkontrolujte to znovu za minutu.",
-  "units_title": "Převodník jednotek",
-  "u_gallon": "galon",
-  "p_7d": "1 týden",
-  "calc_page_title": "Kalkulačka zlata a zakátu v zemi {country}",
-  "nw_title": "Novinky z trhu a denní přehled",
-  "per": "za {u}",
-  "u_lb": "libra",
-  "hist_date": "Datum",
-  "contact_title": "Napište nám",
-  "bars_note": "Typické ceny prodejců vycházejí ze světové ceny plus obvyklá přirážka. Skutečné ceny se liší podle prodejny a dne.",
-  "p_30d": "1 měsíc",
-  "dv_maxage": "Maximální stáří dat",
-  "u_gram": "gram",
-  "dv_purpose": "Co budete vytvářet? (nepovinné)",
-  "dv_faq_title": "Často kladené otázky",
-  "calc_page_desc": "Spočítejte hodnotu svého zlata podle hmotnosti a ryzosti v {cur} a zkontrolujte zakát ze zlata a stříbra podle dnešních cen.",
-  "u_cwt": "hundredweight",
-  "coin_weight": "Hmotnost",
-  "tail_title": "Cena {a} dnes | aktuální hodnota a graf",
-  "coins_desc": "Hodnota zlata v oblíbených mincích a místních zlatých jednotkách v zemi {country}, v měně {cur}, podle aktuální ceny zlata.",
-  "rates_sub": "Střední kurzy, aktualizováno každou hodinu",
-  "desc": "Aktuální cena {a} v {country} v {cur}: za gram, unci a kilogram, graf vývoje ceny a světová vs. místní cena. Aktualizováno každých pár minut.",
-  "delayed": "Zpožděno",
-  "dev_title": "Bezplatné API cen",
-  "fc_horizon": "Horizont",
-  "bar_buy": "Koupit od prodejce",
-  "coin_pure": "Čisté zlato",
-  "dv_free_approval": "(bezplatné, vyžaduje schválení)",
-  "zakat_nisab_gold": "Nisáb zlata (85 gramů)",
-  "uses_title": "K čemu se používá",
-  "nw_targets_h": "Prognózy cen zlata od bank",
-  "q2": "Proč se místní cena liší od světové?",
-  "p_1y": "1 rok",
-  "cmp_title": "Porovnat dvě aktiva",
-  "used_title": "Použité a šrotové {a}: výkupní cena za gram v {cur}",
-  "dv_assets_col": "Aktiva",
-  "r1m": "1M",
-  "diesel": "Nafta",
-  "ath": "Nejvyšší hodnota v našich datech",
-  "list_desc": "Aktuální ceny zlata, stříbra, platiny, mědi, ropy, plynu, pšenice, kávy, akciových indexů, Bitcoinu a dalších v {cur}.",
-  "p_5y": "5 let",
-  "alert_err": "Upozornění se nepodařilo uložit. Zkontrolujte e-mail a cenu a zkuste to znovu.",
-  "zakat_below": "Pod nisáb: z této částky se zakát neplatí.",
-  "p_ytd": "Od začátku roku",
-  "dv_plan_label": "Plán",
-  "dv_baseurl": "Základní adresa URL",
-  "dv_ep_symbols": "Každý symbol a informace, zda ho váš klíč pokrývá",
-  "dv_faq4_a": "Vyberte si plán a kategorie, které potřebujete, zaplaťte kartou (celosvětově) nebo kryptoměnami a váš klíč se aktivuje automaticky po potvrzení platby.",
-  "dv_syms_label": "Nebo konkrétní aktiva (symboly oddělené čárkou, např. GOLD, SILVER, BTC)",
-  "used_col": "Výkup za gram",
-  "ladder_title": "Slitky {a} podle hmotnosti: hodnota taveniny a odhadovaná cena v obchodě v {cur}",
-  "shop_title": "Nákup nového a prodej použitého {a}: ceny v obchodě za gram v {cur}",
-  "gp_title": "Místní tržní cena gramu zlata v {country}",
-  "gp_board": "Místní tržní cena",
-  "gp_diff": "Rozdíl oproti spotové ceně",
-  "gp_note_excl": "Ceny na tabuli nezahrnují {term} — poplatek za výrobu, který obchody připočítávají za kus — ani daň. Rozdíl porovnává cenu na tabuli s dnešní cenou gramu odvozenou od spotové ceny.",
-  "gp_note_incl": "Ceny na tabuli zahrnují {term} (poplatek za výrobu). Rozdíl porovnává cenu na tabuli s dnešní cenou gramu odvozenou od spotové ceny.",
-  "gp_range": "Obvyklý {term}: {range}.",
-  "gp_faq_q": "Jaká je místní tržní cena gramu zlata v {country}?",
-  "gp_faq_a": "Cena gramu {k}K na tabuli v {country} je {p} {cur} k {date} ({src}), před {term} a daní.",
-  "cs_fuel_q": "Kolik stojí {fuel} v zemi {country}?",
-  "cs_fuel_a": "Litr {fuel} stojí v zemi {country} {price} — asi {usd} amerických dolarů. Údaj pochází z {src}, k datu {date}, přepočtený aktuálním kurzem.",
-  "cs_fuel_h": "Ceny paliv v zemi {country} podle druhu",
-  "an_title": "Oficiální regulovaná cena {asset} v zemi {country}",
-  "an_line": "{label}: {price} {cur} za {unit} ({season}). Zdroj: {src}, {date}.",
-  "an_note": "Jde o regulovanou cenu stanovenou úřady, nikoli o tržní cenu. Globální benchmark výše je velkoobchodní reference přepočtená pro srovnání; není to cena v zemi {country}.",
-  "an_faq_q": "Jaká je oficiální cena {asset} v zemi {country}?",
-  "u_quintal": "kvintál (100 kg)",
-  "u_ardeb": "ardeb (150 kg)",
-  "kerosene": "Petrolej",
-  "est_median_making": "Globální základ odhadu: medián poplatku za výrobu {p} %.",
-  "est_median_used": "Globální základ odhadu: medián slevy za použité zlato {p} %.",
-  "est_size_note": "Velikosti bez prozkoumané přirážky (půl unce, tola) ukazují pouze hodnotu taveniny.",
-  "fc_table": "Prognózy bank pro cenu zlata",
-  "cmp_page_title": "Porovnání cen a poměrů: {country}",
-  "tail_list_title": "Akcie, kryptoměny, měnové páry a další komodity",
-  "dv_k_forex": "měnové páry",
-  "calc_unit": "Jednotka",
-  "dv_scope_local": "Všechna aktiva + místní ceny podle země",
-  "dv_desc": "Bezplatné a placené JSON API s aktuálními cenami a 5letou historií pro zlato, stříbro, průmyslové kovy, ropu, plodiny, 39 kryptoměn, akcie, indexy a 166 měn. Požádejte o bezplatný klíč do minuty.",
-  "roi_profit": "Zisk nebo ztráta",
-  "about_forex": "{a} ukazuje, kolik jednotek druhé měny se koupí za jednu jednotku první měny. Kurzy se pohybují s úrokovými sazbami, inflací, obchodem a ekonomickými zprávami obou zemí.",
-  "dev_email": "Váš e-mail",
-  "dv_intro": "Použijte naše ceny ve své aplikaci, tabulce, botovi nebo na webových stránkách. JSON přes HTTPS, 5 let denní historie, 166 měn. Požádejte níže o bezplatný klíč; placené plány zvyšují limity a plány Pro, Business a Local odemykají všechny kategorie — včetně cen průmyslových kovů, zemědělských plodin, akcií a indexů, které většina API neprodává.",
-  "local_estimate": "Místní odhad",
-  "dev_err": "Klíč se nepodařilo vytvořit. Zkontrolujte e-mail a zkuste to znovu.",
-  "nav_calc": "Kalkulačky",
-  "bars_title": "{a} slitky a mince: nákupní a prodejní cena v {cur}",
-  "calc_tools_desc": "Kalkulačky hodnoty zlata, zakátu, zisku a jednotek.",
-  "dv_ep_overview": "Nejnovější cena, denní změna, výkonnost (1 týden až 5 let), 52týdenní a historické rozpětí, 7denní minigraf pro každé aktivum ve vašem rozsahu",
-  "coin_value": "Hodnota zlata",
-  "roi_buy": "Nákupní cena",
-  "dv_email": "E-mail",
-  "faq_title": "Často kladené otázky",
-  "alert_email": "Váš e-mail",
-  "dv_returns": "Vrací",
-  "dv_cat_forex": "Měnové páry",
-  "cat_energy": "Energie",
-  "u_ton": "metrická tuna",
-  "costs_note": "Tyto údaje se mění pomalu, aktualizují se každých několik měsíců a zobrazují se jen tam, kde existuje publikovaný zdroj.",
-  "dv_approved": "Schváleno. Váš API klíč:",
-  "units_to": "Na",
-  "rates_page_title": "Směnné kurzy a převodník měn v zemi {country}",
-  "calc_title": "Kalkulačka hodnoty zlata",
-  "dv_faq1_a": "Ano. Plán Free pokrývá každé aktivum, které sledujeme — včetně okrajových komodit, které většina cenových API vůbec nenabízí — se 150 požadavky měsíčně. Bezplatné klíče schvalujeme ručně, obvykle do jednoho dne, a prosíme vás, abyste uvedli zdroj stránky.",
-  "hist_title": "Historie cen",
-  "dv_wrong": "Něco se pokazilo. Zkuste to znovu.",
-  "alert_title": "Nastavit cenové upozornění",
-  "a3": "Tržní ceny v reálném čase se obnovují každých pár minut. Ceny bez živého zdroje se aktualizují ručně a zobrazují čas poslední aktualizace.",
-  "cs_faq1_q": "Kolik stojí benzín v {country}?",
-  "cs_faq1_a": "Litr benzínu (oktanové číslo 95) stojí v {country} {petrol} — asi {usd} amerických dolarů. Údaj pochází od {src}, k datu {date}, přepočtený aktuálním směnným kurzem.",
-  "cs_faq2_q": "Kolik stojí elektřina pro domácnosti v {country}?",
-  "cs_faq2_a": "Domácnosti v zemi {country} platí v průměru {elec} za kWh, včetně všech daní ({period}; zdroj: {src}).",
-  "cs_faq3_q": "Kolik stojí Big Mac v {country}?",
-  "cs_faq3_a": "Jeden Big Mac stojí v {country} {price} — asi {usd} amerických dolarů (index Big Mac časopisu The Economist, {date}). Je to jednoduchý způsob, jak porovnat životní náklady mezi zeměmi.",
-  "cs_faq4_q": "Jak často se tyto ceny aktualizují?",
-  "cs_faq4_a": "Ceny paliv, elektřiny a Big Macu se mění pomalu, proto se obnovují každých několik měsíců — a každý údaj se zobrazuje jen tam, kde existuje publikovaný zdroj, s uvedeným datem a zdrojem na této stránce.",
-  "cn_faq1_q": "Jaká je dnes hodnota zlata v mincích v zemi {country}?",
-  "cn_faq1_a": "Každá mince výše je oceněna podle obsahu čistého zlata za aktuální spotovou cenu. Jeden gram čistého zlata má dnes v zemi {country} hodnotu {gram} a tabulka násobí hmotnost čistého zlata každé mince touto hodnotou.",
-  "cn_faq2_q": "Proč si prodejci účtují více, než jsou hodnoty uvedené zde?",
-  "cn_faq2_a": "Hodnoty na této stránce počítají pouze obsah zlata za aktuální spotovou cenu. Ceny prodejců připočítávají příplatky, zpracovatelské přirážky a daně, proto jsou vyšší.",
-  "cn_faq3_q": "Jak se počítá hodnota zlata v minci?",
-  "cn_faq3_a": "Hmotnost mince se násobí její ryzostí, čímž se získá obsah čistého zlata v gramech, a tato hmotnost se ocení aktuální cenou zlata za gram.",
-  "rt_faq1_q": "Jaký je dnes směnný kurz amerického dolaru v zemi {country}?",
-  "rt_faq1_a": "Jeden americký dolar se rovná {usd} {cur} podle dnešního středního tržního kurzu. Pomocí převodníku výše převedete libovolnou částku mezi měnami uvedenými na této stránce.",
-  "rt_faq2_q": "Co je střední tržní směnný kurz?",
-  "rt_faq2_a": "Je to střed mezi nákupní a prodejní cenou měny na světovém trhu — kurz, za který spolu banky obchodují. Banky a směnárny si připočítávají marži, takže kurz, který při skutečné směně peněz dostanete, je méně výhodný.",
-  "rt_faq3_q": "Jak často se tyto směnné kurzy aktualizují?",
-  "rt_faq3_a": "Směnné kurzy na této stránce jsou střední tržní kurzy a aktualizují se každou hodinu.",
-  "cl_faq1_q": "Jak vypočítám hodnotu svého zlata v zemi {country}?",
-  "cl_faq1_a": "Zadejte hmotnost a karát do kalkulačky zlata výše. Ocení vaše zlato podle aktuální světové ceny — nyní {p} {cur} za {u} u 24karátového zlata — přepočtené podle ryzosti zvoleného karátu.",
-  "cl_faq2_q": "Kolik činí zakát ze zlata a stříbra?",
-  "cl_faq2_a": "Zakát činí 2,5 % hodnoty a je splatný, když vaše zlato dosáhne nisábu 85 gramů — 595 gramů u stříbra — a držíte je jeden lunární rok. Kalkulačka zakátu výše jej vypočítá z dnešních cen. Jde o orientační pomůcku; ve vlastním případě se poraďte s učencem.",
-  "cl_faq3_q": "Proč prodejna nabízí méně, než je hodnota z kalkulačky?",
-  "cl_faq3_a": "Kalkulačka vychází ze světové spotové ceny. Prodejny za použité zlato platí méně, protože odečítají zpracovatelské přirážky a vlastní marži.",
-  "dv_endpoint": "Endpoint",
-  "dv_contact_us": "kontaktujte nás",
-  "fc_ytd": "Letos",
-  "dv_your_request": "Vaše žádost",
-  "dv_status": "Stav: {status}",
-  "dv_price": "Cena",
-  "cat_stock": "Akcie",
-  "cat_industrial": "Průmyslové kovy",
-  "zakat_silver_g": "Vaše stříbro v gramech",
-  "fc_source": "Zdroj",
-  "updated": "Aktualizováno {t}",
-  "updated_label": "Aktualizováno",
-  "wl_title": "Seznam sledovaných",
-  "wl_add": "Přidat do sledovaných",
-  "wl_remove": "Odebrat ze sledovaných",
-  "wl_empty": "Zatím nesledujete žádné aktivum. Otevřete libovolnou stránku s cenou a klepněte na hvězdičku, čímž aktivum přidáte sem.",
-  "pwa_install": "Instalovat Radar Price",
-  "pwa_install_line": "Přidejte si aplikaci na domovskou obrazovku pro rychlejší přístup.",
-  "dismiss": "Zavřít",
-  "app_title": "Stáhnout aplikaci",
-  "app_sub": "Živé ceny, upozornění a grafy — rovnou na vaší domovské obrazovce.",
-  "app_ios_steps": "V Safari klepněte na ikonu sdílení a poté na «Přidat na plochu».",
-  "app_android_steps": "V nabídce prohlížeče (⋮) klepněte na «Instalovat aplikaci» nebo «Přidat na plochu».",
-  "push_btn": "Upozornit mě",
-  "push_note": "Když cena překročí váš cíl, pošleme do tohoto zařízení jedno upozornění. Účet ani e-mail nejsou potřeba.",
-  "push_saved": "Upozornění uloženo. Když cena překročí váš cíl, toto zařízení jednou upozorníme.",
-  "push_err": "Upozornění se nepodařilo uložit. Zkontrolujte cenu a zkuste to znovu.",
-  "push_denied": "Upozornění jsou blokována. Povolte upozornění pro tento web v nastavení prohlížeče a zkuste to znovu.",
-  "push_unsupported": "Tento prohlížeč nepodporuje upozornění zařízení.",
-  "push_mine": "Vaše upozornění na zařízení",
-  "push_del": "Smazat upozornění",
-  "push_digest": "Denní přehled cen",
-  "push_digest_note": "Jedno krátké oznámení každé ráno s cenami, které sledujete — nebo s největšími pohyby dne, pokud zatím nemáte žádná upozornění.",
-  "push_digest_title": "Váš denní přehled",
-  "push_digest_body": "Aktuální ceny: {items}",
-  "rall": "Vše",
-  "dv_getkey": "Získat klíč",
-  "cat_precious": "Drahé kovy",
-  "dv_paywith": "Platba přes",
-  "about_index": "{a} měří, jak si vede koš akcií. Hodnota je v indexových bodech a pohybuje se spolu s cenami akcií firem, které do něj patří.",
-  "hist_close": "Závěr",
-  "dv_pending": "Čeká na schválení. Uložte si ID žádosti {id} a stavový kód {token}, abyste si to mohli později zkontrolovat.",
-  "elec_note": "Průměrná cena za kWh pro domácnosti včetně všech daní",
-  "water_h": "Voda pro domácnosti",
-  "per_m3": "za metr krychlový (m³)",
-  "water_note": "Zveřejněný rezidenční tarif za metr krychlový; základ (blok, stočné, daně) je uveden v řádku zdroje",
-  "cs_water_q": "Kolik stojí voda pro domácnosti v {country}?",
-  "cs_water_a": "Domácnosti v zemi {country} platí {water} za metr krychlový podle zveřejněného rezidenčního tarifu ({period}; zdroj: {src}).",
-  "lpg_cyl_h": "Láhev zkapalněného plynu na vaření",
-  "per_cylinder": "za láhev {kg} kg",
-  "lpg_cyl_note": "Zveřejněná cena jedné náhradní láhve uvedené velikosti; záloha a doprava mohou být navíc",
-  "cs_lpgcyl_q": "Kolik stojí láhev zkapalněného plynu v {country}?",
-  "cs_lpgcyl_a": "Láhev zkapalněného plynu o hmotnosti {kg} kg v zemi {country} stojí podle zveřejněné ceny {price} ({period}; zdroj: {src}).",
-  "dv_need": "Co potřebujete?",
-  "cat_construction": "Stavební materiály",
-  "elec_h": "Elektřina pro domácnosti",
-  "nav_compare": "Porovnat",
-  "currencies_title": "Cena {a} v jiných měnách",
-  "u_kilo": "kilogram",
-  "roi_pct": "Výnos",
-  "dv_quick": "Rychlý start",
-  "u_share": "Podíl",
-  "alert_privacy": "Vaši e-mailovou adresu použijeme pouze pro toto upozornění.",
-  "cmp_ratio": "Poměr (první dělený druhým)",
-  "bigmac_note": "Jeden Big Mac v zemi {country}, jednoduchý způsob srovnání životních nákladů",
-  "est_retail": "Odhadovaná maloobchodní cena vč. zpracovatelské přirážky",
-  "dv_free_word": "Free",
-  "dv_plan": "Plán",
-  "about_commodity": "{a} je obchodovaná komodita. Cena sleduje nabídku, poptávku, počasí, měny a zprávy. Stránka ukazuje poslední cenu, změnu za různá období a cenu v jiných měnách.",
-  "disclaimer": "Prohlášení o odpovědnosti",
-  "dv_k_precious": "drahé kovy",
-  "cat_agri": "Zemědělské komodity",
-  "alerts_cta": "Vytvořit upozornění",
-  "karat": "Ryzost",
-  "alert_ok": "Upozornění uloženo. Jednou vám pošleme e-mail, až cena dosáhne vašeho cíle.",
-  "cat_forex": "Měnové páry",
-  "nw_targets_sub": "Co od zlata očekávají velké banky — sledováno se zdroji a daty.",
-  "dv_check": "Zkontrolovat stav",
-  "nw_updated": "Aktualizováno {t}",
-  "calc_weight": "Hmotnost",
-  "zakat_nisab_silver": "Nisáb stříbra (595 gramů)",
-  "dv_cat_energy": "Energie (ropa, plyn, paliva)",
-  "since": "Historie od {d}",
-  "zakat_gold_g": "Vaše zlato v gramech (ekvivalent 24K)",
-  "about": "O nás",
-  "dev_endpoints": "Koncové body",
-  "dv_headers_note": "Hlavičky u každé odpovědi: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Při překročení limitu dostanete HTTP 429. Ukládejte odpovědi do mezipaměti a uveďte zdroj stránky.",
-  "markets_sub": "Aktuální ceny v {cur}",
-  "purity": "Čistota",
-  "fc_drivers": "Na čem prognózy stojí",
-  "alerts_title": "Cenová upozornění",
-  "calc_note": "Vychází ze světové ceny. Prodejny za použité zlato obvykle platí méně.",
-  "scrap_title": "Kalkulačka zlomkového zlata",
-  "scrap_discount": "Sleva obchodníka %",
-  "scrap_melt": "Hodnota taveniny",
-  "tax_title": "Kalkulačka daní a cel na zlato",
-  "tax_type": "Typ položky",
-  "tax_bullion": "Slitky (pruty a mince)",
-  "tax_jewelry": "Šperky",
-  "tax_duty": "Dovozní clo",
-  "tax_vat": "DPH",
-  "tax_total": "Celkem včetně daní",
-  "tax_nodata": "Pro tento výběr zatím nejsou k dispozici ověřené daňové údaje.",
-  "vat_title": "Kalkulačka DPH",
-  "vat_rate": "Sazba DPH %",
-  "vat_mode": "Typ ceny",
-  "vat_incl": "Zahrnuje DPH",
-  "vat_excl": "Nezahrnuje DPH",
-  "vat_net": "Cena bez DPH",
-  "vat_gross": "Cena s DPH",
-  "dv_cat_industrial": "Průmyslové kovy (měď, nikl, zinek, lithium...)",
-  "dv_scope_all": "Všechna aktiva",
-  "costs_title": "Životní náklady v zemi {country}: ceny pohonných hmot, elektřiny a Big Mac",
-  "dv_faq5_q": "Mohu získat ceny z místních obchodů místo pouze světových cen?",
-  "contact": "Kontakt",
-  "conv_to": "Na",
-  "dv_k_energy": "energie",
-  "u_ounce": "unce",
-  "per_litre": "za litr",
-  "fc_published": "Zveřejněno",
-  "fc_faq2_q": "Vycházejí prognózy bank pro zlato?",
-  "nav_costs": "Náklady",
-  "costs_asof": "Údaje k {date}",
-  "about_crypto": "{a} je kryptoměna. Její cena se utváří obchodováním na burzách nepřetržitě a může se rychle měnit. Stránka ukazuje aktuální cenu, změnu za různá období a cenu v jiných měnách.",
-  "dv_faq3_a": "{n} aktiv: {list}, a navíc směnné kurzy pro 166 měn.",
-  "fc_current": "Cena zlata dnes",
-  "zakat_note": "Zakát se platí z majetku nad nisáb, který je držen jeden měsíční rok. Jde o orientační pomůcku, ve vlastním případě se poraďte s učencem.",
-  "zakat_title": "Zakát ze zlata a stříbra",
-  "ct_line": "Čára",
-  "col_gram": "Za gram",
-  "bar_sell": "Prodat zpět",
-  "bar_prem": "Přirážka k spotové ceně",
-  "developers": "API pro vývojáře",
-  "conv_title": "Převodník měn",
-  "dv_k_stock": "akcie",
-  "fc_bank": "Banka",
-  "contact_err": "Zprávu se nepodařilo odeslat. Zkuste to prosím později.",
-  "fc_h_end2027": "Konec roku 2027",
-  "dv_notfound": "Nenalezeno. Zkontrolujte ID a kód.",
-  "fc_ath": "Historické maximum",
-  "u_point": "bodů",
-  "cmp_b": "Druhé aktivum",
-  "ct_candles": "Svíčky",
-  "chart_expand": "Rozbalit graf",
-  "chart_close": "Ukončit celou obrazovku",
-  "dv_req_free": "Požádat o bezplatný klíč",
-  "nav_dev": "Vývojáři",
-  "dv_received": "Žádost byla přijata.",
-  "dv_k_agri": "zemědělství",
-  "dv_continue": "Pokračovat k platbě",
-  "alerts_desc": "Dostaňte upozornění, až cena dosáhne vaší cílové hodnoty, do telefonu nebo e-mailem.",
-  "fc_lo52": "Minimum za 52 týdnů",
-  "col_ounce": "Za unci",
-  "dv_faq5_a": "Ano — plán Local přidává maloobchodní data podle jednotlivých zemí prostřednictvím /v1/local: daně na zlato a stříbro, dovozní cla, poplatky za výrobu a přirážky na slitky, každé s oficiálním zdrojem a datem ověření, pro země, které si vyberete. Většinu těchto zemí neprodává žádné jiné API.",
-  "rates_title": "Směnné kurzy vůči {cur}",
-  "contact_msg": "Zpráva",
-  "unit_label": "Jednotka",
-  "nw_targets_link": "Celá stránka prognóz",
-  "conv_from": "Z",
-  "nw_news_h": "Z oboru",
-  "dv_ep_chart": "Denní historie (hodnota, otevírací, nejvyšší, nejnižší)",
-  "coins_note": "Pouze obsah zlata podle aktuální spotové ceny. Ceny prodejců zahrnují příplatky, zpracovatelské přirážky a daně, proto jsou vyšší.",
-  "geo_ask": "Zobrazit ceny pro {country} v {cur}?",
-  "nav_coins": "Mince a jednotky",
-  "conv_amount": "Částka",
-  "dv_cat_agri": "Zemědělství (pšenice, káva, cukr...)",
-  "p_90d": "3 měsíce",
-  "cat_more": "Zobrazit více",
-  "global_price": "Světová cena",
-  "local_price": "Místní cena",
-  "benchmark_reference": "Světový benchmark (velkoobchod) — přepočteno pro referenci",
-  "privacy": "Zásady ochrany osobních údajů",
-  "petrol95": "Benzín (95 oktanů)",
-  "dv_cat_precious": "Drahé kovy (zlato, stříbro, platina, palladium)",
-  "contact_name": "Vaše jméno",
-  "dev_usage": "Pošlete klíč v hlavičce x-api-key.",
-  "dev_get": "Získat klíč",
-  "dev_request": "Získat bezplatný API klíč",
-  "roi_now": "Aktuální cena",
-  "alert_target": "Cílová cena ({cur})",
-  "source_note": "Zdroj: {s}. Ceny jsou orientační a mohou být zpožděné.",
-  "u_rate": "Kurz",
-  "roi_title": "Kalkulačka zisku",
-  "price": "Cena",
-  "dev_key": "Váš API klíč (uložte si jej hned, zobrazí se pouze jednou)",
-  "dv_title": "Bezplatné cenové API pro zlato, kovy, kryptoměny, komodity, akcie a měny",
-  "sample_note": "Ukázková data",
-  "a2": "Prodejny k globální spotové ceně připočítávají zpracovatelské přirážky, daně, dovozní cla a marži prodejce, proto je maloobchodní cena v zemi {country} obvykle vyšší.",
-  "fc_title": "Prognóza ceny zlata",
-  "fc_hi52": "Maximum za 52 týdnů",
-  "geo_no": "Ne, díky",
-  "cat_index": "Akciové indexy",
-  "nav_rates": "Měny",
-  "theme": "Motiv",
-  "cmp_a": "První aktivum",
-  "today": "dnes",
-  "fc_h_q42026": "Průměr za 4. čtvrtletí 2026",
-  "dv_plans_note": "Ceny jsou v USD za měsíc a mohou se změnit. Bezplatné klíče vyžadují schválení; placené klíče se aktivují automaticky po potvrzení platby. Enterprise nebo vyšší limity:",
-  "dv_app_note": "Placené plány se v aplikaci neprodávají. Chcete-li se předplatit nebo předplatné obnovit, otevřete stránku pro vývojáře na našem webu — váš plán a API klíč jsou tam naprosto stejné.",
-  "dv_app_btn": "Otevřít web",
-  "alert_above": "Vzroste nad",
-  "bigmac_h": "Cena Big Macu",
-  "contact_send": "Odeslat",
-  "u_tola": "tola",
-  "u_g10": "10 gram",
-  "dv_reqmo": "Požadavky / měsíc",
-  "about_stock": "Akcie {a} se obchodují v {c}. Stránka ukazuje poslední zpožděnou cenu, změnu dnes a za delší období a stejnou cenu přepočtenou do jiných měn.",
-  "tail_list_desc": "Aktuální ceny globálních akcií, dalších kryptoměn, měnových párů a dalších komodit s grafy a výkonností.",
-  "nw_news_sub": "Titulky od World Gold Council, LBMA a Silver Institute, každý s odkazem na svůj zdroj.",
-  "rates_desc": "Aktuální směnné kurzy hlavních světových měn vůči {cur} a také převodník měn.",
-  "curr_title": "Živé směnné kurzy — všech 166 měn vůči americkému dolaru",
-  "curr_desc": "Aktuální směnné kurzy všech 166 měn vůči americkému dolaru a také převodník měn.",
-  "mg_add": "Přidat položku",
-  "mg_asset": "Kov",
-  "mg_bar": "slitek",
-  "mg_buy_cur": "Měna nákupu",
-  "mg_buy_date": "Datum nákupu (volitelné)",
-  "mg_buy_price": "Kupní cena (volitelné)",
-  "mg_cancel": "Zrušit",
-  "mg_cost_unknown": "Není zaznamenána žádná kupní cena",
-  "mg_delete": "Smazat",
-  "mg_desc": "Sledujte své zásoby zlata, stříbra, platiny a palladia za živé ceny: celková hodnota, pořizovací náklady a zisk nebo ztráta. Uloženo pouze ve vašem zařízení — bez účtu, bez nahrávání.",
-  "mg_display_cur": "Zobrazit hodnoty v",
-  "mg_edit": "Upravit",
-  "mg_empty": "Zatím žádné položky. Přidejte výše svůj první kus zlata nebo stříbra a zjistěte, jakou má dnes hodnotu.",
-  "mg_export": "Exportovat",
-  "mg_gain": "Zisk / ztráta",
-  "mg_holdings": "Vaše položky",
-  "mg_import": "Importovat",
-  "mg_import_err": "Soubor nebylo možné přečíst jako export Moje zlato.",
-  "mg_karat": "Karát",
-  "mg_label": "Štítek (volitelné)",
-  "mg_label_ph": "např. babiččin náramek",
-  "mg_melt_note": "Hodnoty používají živou cenu taveniny (spot), před přirážkami prodejců, výrobními náklady a daněmi.",
-  "mg_nav": "Moje zlato",
-  "mg_partial": "Některé ceny nejsou k dispozici, takže celková částka pokrývá {n} z {m} položek.",
-  "mg_preset": "Mince / slitek",
-  "mg_preset_custom": "Vlastní hmotnost",
-  "mg_prices_link": "Zobrazit dnešní ceny v obchodech pro vaši zemi",
-  "mg_privacy": "Soukromé ze své podstaty: vaše položky jsou uloženy pouze v tomto prohlížeči na tomto zařízení. Nic se neodesílá na naše servery a neexistuje žádný účet.",
-  "mg_ratio": "Poměr hodnoty zlato : stříbro",
-  "mg_save": "Uložit položku",
-  "mg_tag": "Jakou hodnotu má dnes vaše zlato? Přidejte kusy, které vlastníte, a uvidíte jejich živou hodnotu, kolik jste zaplatili a svůj zisk nebo ztrátu — aktualizováno každou minutu.",
-  "mg_title": "Moje zlato — Živá hodnota vašich zásob zlata a stříbra",
-  "mg_total_cost": "Pořizovací náklady",
-  "mg_total_value": "Celková hodnota",
-  "mg_unavailable": "Cena není k dispozici",
-  "mg_unit_g": "gramy",
-  "mg_unit_oz": "trojské unce",
-  "mg_weight": "Hmotnost",
-  "dv_k_index": "indexy",
-  "fc_h_h22026": "Druhá polovina roku 2026",
-  "fc_faq2_a": "Často ne zcela. V roce 2025 byly zveřejněné cíle bank pod úrovní, na které zlato rok skutečně ukončilo. Každý cíl berte jako scénář jedné banky a sledujte, jak se reviduje.",
-  "est_note": "Pouze odhad. Prodejny se liší v daních, zpracovatelských přirážkách a marží.",
-  "alert_below": "Klesne pod",
-  "alert_dir": "Směr",
-  "retail_basis": "Založeno na {n} místních zdrojích, ověřeno {d}.",
-  "list_title": "Ceny kovů, energií, komodit a kryptoměn v zemi {country}",
-  "roi_amount": "Množství",
-  "karat_title": "{a} podle ryzosti",
-  "u_mmbtu": "MMBtu",
-  "desc_idx": "Aktuální hodnota indexu {a}, denní změna a graf vývoje ceny. Aktualizováno každých pár minut.",
-  "dv_ep_usage": "Váš plán, rozsah a dnešní využití",
-  "dv_faq4_q": "Jak fungují placené plány?",
-  "dv_scope_starter": "Drahé kovy, kryptoměny, energie a měny",
-  "u_mbf": "1 000 board feet",
-  "related_title": "Oblíbená hledání",
-  "per_kwh": "za kWh",
-  "fc_faq1_q": "Jaká je prognóza ceny zlata na rok 2026?",
-  "dv_supported": "Podporovaná aktiva",
-  "fc_context": "Zlato v kontextu",
-  "col_7d": "7 dní",
-  "cat_crypto": "Kryptoměny",
-  "dv_faq3_q": "Která aktiva jsou pokryta?",
-  "coin_fine": "Ryzost",
-  "history_note": "Historie je sestavena z denních uzavíracích cen.",
-  "dv_cat_stock": "Akcie",
-  "terms": "Podmínky použití",
-  "dv_faq2_a": "Futures, akcie a indexy se obnovují přibližně každých 15 minut, hlavní kryptoměny téměř v reálném čase a některé průmyslové kovy každých několik hodin. Žádný plán nenabízí data tick po ticku. Každá odpověď obsahuje čas aktualizace.",
-  "cmp_now": "Nyní",
-  "tail_desc": "Aktuální cena {a} s grafem a výkonností za 1 týden, 1 měsíc, 1 rok a déle. Aktualizováno každých několik minut.",
-  "atl": "Nejnižší hodnota v našich datech",
-  "cmp_desc": "Porovnejte libovolná dvě aktiva: poměr mezi nimi v čase, například poměr zlata a stříbra.",
-  "hist_change": "Změna",
-  "dv_k_industrial": "průmyslové kovy",
-  "about_title": "O {a}",
-  "global_vs_local": "Světová vs. místní cena",
-  "conv_result": "{amount} {from} = {value} {to}",
-  "contact_ok": "Děkujeme. Vaše zpráva byla odeslána.",
-  "fc_faq1_a": "Neexistuje jediná prognóza. Výše sledované banky zveřejňují cíle na konec roku 2026 od {low} do {high} amerických dolarů za trojskou unci, každý za jiných předpokladů o nákupu centrálních bank, úrokových sazbách a dolaru.",
-  "col_24h": "24 h",
-  "contact_email": "Váš e-mail",
-  "r5y": "5R",
-  "country": "Země",
-  "dv_cat_index": "Akciové indexy",
-  "dv_faq6_a": "Ano, denní historii až přibližně 5 let pro většinu aktiv prostřednictvím /v1/chart.",
-  "fc_implied": "Implikovaný pohyb",
-  "geo_yes": "Ano, přepnout",
-  "u_m3": "krychlový metr",
-  "coins_title": "Zlaté mince a jednotky v zemi {country}: hodnota zlata",
-  "drivers_title": "Co ovlivňuje cenu",
-  "dv_status_code": "Stavový kód",
-  "used_note": "Použité šperky se obvykle vykupují pod cenou nového zboží. Jde o běžné odhady.",
-  "nw_source": "Zdroj",
-  "r1d": "1D",
-  "lpg": "LPG (autoplyn)",
-  "fc_note": "Prognóza je odhad vydavatele za jím uvedených předpokladů, nikoli slib. Banky tyto cíle během roku revidují a revize jsou součástí obrazu.",
-  "nw_desc": "Denní přehled trhu počítaný z aktuálních cen, prognóz cen zlata od bank a titulků od World Gold Council, LBMA a Silver Institute.",
-  "a1": "Cena {a} v {country} je dnes {p} {cur} za {u}. Jde o globální spotovou cenu přepočtenou podle nejnovějšího směnného kurzu a aktualizovanou každých pár minut.",
-  "a1_bench": "Cena {a} zobrazená pro {country} je globální velkoobchodní benchmark přepočtený nejnovějším kurzem: {p} {cur} za {u}. Jde pouze o referenční údaj, nikoli o místní maloobchodní cenu, která se určuje lokálně.",
-  "a1_local": "Cena {a} v {country} je dnes {p} {cur} za {u}. Jde o ověřenou místní cenu z oficiálních místních cenových údajů; globální benchmark přepočtený pro orientaci je na této stránce uveden samostatně.",
-  "fc_h_end2026": "Konec roku 2026",
-  "cat_less": "Zobrazit méně",
-  "dv_ep_rates": "Kurzy 166 měn vůči USD, aktualizované každou hodinu",
-  "language": "Jazyk",
-  "r1w": "1T",
-  "markets_title": "Kovy, energie, zemědělské komodity a krypto",
-  "alert_submit": "Vytvořit upozornění",
-  "footer_note": "Ceny jsou orientační a mohou být zpožděné. Nejde o investiční poradenství.",
-  "nw_brief_h": "Dnešní přehled trhu",
-  "share_btn": "Sdílet",
-  "brief_movers": "Největší pohyby",
-  "card_visit": "Navštivte Radar Price",
-  "card_browse": "Prohlédněte si všechny živé ceny",
-  "dv_k_crypto": "kryptoměny",
-  "dv_everything": "Všechno",
-  "dv_card": "Karta / PayPal (celosvětově)",
-  "dv_crypto": "Kryptoměny (USDT, BTC, ETH...)",
-  "dv_permin": "Za minutu",
-  "fuel_h": "Ceny pohonných hmot",
-  "range52": "52týdenní rozpětí",
-  "r1y": "1R",
-  "costs_source": "Zdroj: {src}",
-  "nw_empty": "Titulky jsou momentálně nedostupné — zkuste to prosím za chvíli znovu.",
-  "dv_cat_crypto": "Kryptoměny",
-  "search_btn": "Hledat",
-  "search_country": "Hledat Země",
-  "q3": "Jak často se cena aktualizuje?",
-  "dev_desc": "Použijte naše ceny ve vlastní aplikaci nebo na webu. Bezplatné klíče pokrývají každé aktivum, které sledujeme, a jsou omezeny na 150 požadavků měsíčně. Uveďte prosím web jako zdroj.",
-  "dv_plans": "Plány",
-  "title_idx": "Index {a} dnes | aktuální hodnota a graf",
-  "nav_all": "Trhy",
-  "perf_title": "Výkonnost",
-  "nw_brief_sub": "Počítáno z našich vlastních cenových dat — žádné názory, jen čísla.",
-  "calc_karat": "Ryzost",
-  "cookies": "Zásady cookies",
-  "fc_desc": "Co velké banky předpovídají pro cenu zlata: každý zveřejněný cíl se zdrojem a datem, implikovaný pohyb oproti dnešní ceně a 52týdenní rozpětí zlata.",
-  "dv_faq6_q": "Mohu získat historická data?",
-  "dev_purpose": "Co budete vytvářet?",
-  "u_bushel": "bušl",
-  "zakat_due": "Splatný zakát (2,5 %)",
-  "dv_faq2_q": "Jak aktuální jsou data?",
-  "units_value": "Hodnota",
-  "units_from": "Z",
-  "dv_req_id": "ID žádosti",
-  "u_sheet": "list",
-  "dv_rejected": "Zamítnuto. {note}",
-  "title": "Cena {a} v {country} dnes | za {u} v {cur}",
-  "dv_spec": "Specifikace OpenAPI",
-  "dv_faq1_q": "Je cenové API opravdu bezplatné?",
-  "u_barrel": "barel",
-  "app_dl_cta": "Stáhněte si aplikaci — klepněte sem",
-  "app_dl_pc": "Pro tento počítač",
-  "app_dl_phone": "Mobilní verze",
-  "app_dl_pc_steps": "Instalace do tohoto počítače: otevřete nabídku prohlížeče a zvolte „Nainstalovat aplikaci“ — nebo klikněte na ikonu instalace na pravém konci adresního řádku.",
-  "app_dl_qr": "Namiřte fotoaparát telefonu na kód a získejte aplikaci",
-  "methodology": "Metodika a zdroje dat",
-  "spec_title": "Specifikace trhu a kontraktu",
-  "spec_venue": "Burza a místo obchodování",
-  "spec_size": "Velikost kontraktu",
-  "spec_hours": "Obchodní hodiny",
-  "idxfx_title": "{a} v jiných měnách",
-  "idxfx_note": "Kotováno v bodech. Přepočteno aktuálním směnným kurzem: 1 USD = {r}.",
-  "ni_hma_title": "Indonéská referenční cena HMA/HPM niklu",
-  "ni_hma_note": "Indonéské ministerstvo ESDM stanovuje referenční cenu HMA/HPM pro nikl dvakrát měsíčně, vypočtenou z průměrů cen LME. Tato stránka sleduje živou cenu založenou na LME: {p} {cur} za {u}.",
-  "pt_med_title": "Lékařská a dentální platina",
-  "pt_med_note": "Lékařská platina je slitina platiny používaná ve stomatologii a zdravotnických prostředcích. Neobchoduje se jako samostatná jakost — její hodnota sleduje aktuální spotovou cenu platiny ({p} {cur} za {u} zde) plus výrobní přirážku stanovenou výrobcem nebo prodejcem.",
-  "dv_mcp_title": "Server MCP (pro nástroje AI)",
-  "dv_mcp_intro": "Asistenti AI a další klienti MCP mohou Radar Price dotazovat přímo přes Model Context Protocol (MCP). Koncový bod používá stejný klíč API jako REST API a všechny nástroje jsou pouze pro čtení.",
-  "dv_mcp_tools": "Nástroje: seznam symbolů, vyhledávání aktiv, aktuální ceny, denní historie, převod měn a jednotek, porovnání aktiv a metadata o zdroji a čerstvosti dat.",
-  "dataset_technique": "Ceny se shromažďují automaticky z veřejných burz a tržních datových kanálů a přepočítávají se referenčními směnnými kurzy; údaje bez živého kanálu se zjišťují z uvedeného oficiálního zdroje.",
-  "dataset_technique_researched": "Údaje se zjišťují z uvedených oficiálních zdrojů, ověřují se oproti nejnovější publikaci každého zdroje a přepočítávají se referenčními směnnými kurzy, pokud se použije převod měny.",
-  "u_litre": "litr",
-  "units_weight": "Hmotnost",
-  "units_volume": "Objem"
- },
- "content": {
-  "asx-200": {
-   "about": "ASX 200 sleduje 200 největších firem na australské burze.",
-   "drivers": [
-    "Zisky firem",
-    "Úrokové sazby a inflace",
-    "Ekonomické a politické zprávy"
-   ]
+  "ui": {
+    "calc_value": "Odhadovaná hodnota",
+    "search_ph": "Hledejte např. cena {a} v {country}…",
+    "u_coin": "mince",
+    "fc_target": "Cíl",
+    "q1": "Jaká je dnes cena {a} v {country}?",
+    "bar_size": "Velikost",
+    "costs_desc": "Aktuální ceny pohonných hmot, tarif za elektřinu pro domácnosti a cena Big Macu v zemi {country} v měně {cur}, se zdroji.",
+    "dv_awaiting": "Čeká se na potvrzení platby. Zkontrolujte to znovu za minutu.",
+    "units_title": "Převodník jednotek",
+    "u_gallon": "galon",
+    "p_7d": "1 týden",
+    "calc_page_title": "Kalkulačka zlata a zakátu v zemi {country}",
+    "nw_title": "Novinky z trhu a denní přehled",
+    "per": "za {u}",
+    "u_lb": "libra",
+    "hist_date": "Datum",
+    "contact_title": "Napište nám",
+    "bars_note": "Typické ceny prodejců vycházejí ze světové ceny plus obvyklá přirážka. Skutečné ceny se liší podle prodejny a dne.",
+    "p_30d": "1 měsíc",
+    "dv_maxage": "Maximální stáří dat",
+    "u_gram": "gram",
+    "dv_purpose": "Co budete vytvářet? (nepovinné)",
+    "dv_faq_title": "Často kladené otázky",
+    "calc_page_desc": "Spočítejte hodnotu svého zlata podle hmotnosti a ryzosti v {cur} a zkontrolujte zakát ze zlata a stříbra podle dnešních cen.",
+    "u_cwt": "hundredweight",
+    "coin_weight": "Hmotnost",
+    "tail_title": "Cena {a} dnes | aktuální hodnota a graf",
+    "coins_desc": "Hodnota zlata v oblíbených mincích a místních zlatých jednotkách v zemi {country}, v měně {cur}, podle aktuální ceny zlata.",
+    "rates_sub": "Střední kurzy, aktualizováno každou hodinu",
+    "desc": "Aktuální cena {a} v {country} v {cur}: za gram, unci a kilogram, graf vývoje ceny a světová vs. místní cena. Aktualizováno každých pár minut.",
+    "delayed": "Zpožděno",
+    "dev_title": "Bezplatné API cen",
+    "fc_horizon": "Horizont",
+    "bar_buy": "Koupit od prodejce",
+    "coin_pure": "Čisté zlato",
+    "dv_free_approval": "(bezplatné, vyžaduje schválení)",
+    "zakat_nisab_gold": "Nisáb zlata (85 gramů)",
+    "uses_title": "K čemu se používá",
+    "nw_targets_h": "Prognózy cen zlata od bank",
+    "q2": "Proč se místní cena liší od světové?",
+    "p_1y": "1 rok",
+    "cmp_title": "Porovnat dvě aktiva",
+    "used_title": "Použité a šrotové {a}: výkupní cena za gram v {cur}",
+    "dv_assets_col": "Aktiva",
+    "r1m": "1M",
+    "diesel": "Nafta",
+    "ath": "Nejvyšší hodnota v našich datech",
+    "list_desc": "Aktuální ceny zlata, stříbra, platiny, mědi, ropy, plynu, pšenice, kávy, akciových indexů, Bitcoinu a dalších v {cur}.",
+    "p_5y": "5 let",
+    "alert_err": "Upozornění se nepodařilo uložit. Zkontrolujte e-mail a cenu a zkuste to znovu.",
+    "zakat_below": "Pod nisáb: z této částky se zakát neplatí.",
+    "p_ytd": "Od začátku roku",
+    "dv_plan_label": "Plán",
+    "dv_baseurl": "Základní adresa URL",
+    "dv_ep_symbols": "Každý symbol a informace, zda ho váš klíč pokrývá",
+    "dv_faq4_a": "Vyberte si plán a kategorie, které potřebujete, zaplaťte kartou (celosvětově) nebo kryptoměnami a váš klíč se aktivuje automaticky po potvrzení platby.",
+    "dv_syms_label": "Nebo konkrétní aktiva (symboly oddělené čárkou, např. GOLD, SILVER, BTC)",
+    "used_col": "Výkup za gram",
+    "ladder_title": "Slitky {a} podle hmotnosti: hodnota taveniny a odhadovaná cena v obchodě v {cur}",
+    "shop_title": "Nákup nového a prodej použitého {a}: ceny v obchodě za gram v {cur}",
+    "gp_title": "Místní tržní cena gramu zlata v {country}",
+    "gp_board": "Místní tržní cena",
+    "gp_diff": "Rozdíl oproti spotové ceně",
+    "gp_note_excl": "Ceny na tabuli nezahrnují {term} — poplatek za výrobu, který obchody připočítávají za kus — ani daň. Rozdíl porovnává cenu na tabuli s dnešní cenou gramu odvozenou od spotové ceny.",
+    "gp_note_incl": "Ceny na tabuli zahrnují {term} (poplatek za výrobu). Rozdíl porovnává cenu na tabuli s dnešní cenou gramu odvozenou od spotové ceny.",
+    "gp_range": "Obvyklý {term}: {range}.",
+    "gp_faq_q": "Jaká je místní tržní cena gramu zlata v {country}?",
+    "gp_faq_a": "Cena gramu {k}K na tabuli v {country} je {p} {cur} k {date} ({src}), před {term} a daní.",
+    "cs_fuel_q": "Kolik stojí {fuel} v zemi {country}?",
+    "cs_fuel_a": "Litr {fuel} stojí v zemi {country} {price} — asi {usd} amerických dolarů. Údaj pochází z {src}, k datu {date}, přepočtený aktuálním kurzem.",
+    "cs_fuel_h": "Ceny paliv v zemi {country} podle druhu",
+    "an_title": "Oficiální regulovaná cena {asset} v zemi {country}",
+    "an_line": "{label}: {price} {cur} za {unit} ({season}). Zdroj: {src}, {date}.",
+    "an_note": "Jde o regulovanou cenu stanovenou úřady, nikoli o tržní cenu. Globální benchmark výše je velkoobchodní reference přepočtená pro srovnání; není to cena v zemi {country}.",
+    "an_faq_q": "Jaká je oficiální cena {asset} v zemi {country}?",
+    "u_quintal": "kvintál (100 kg)",
+    "u_ardeb": "ardeb (150 kg)",
+    "kerosene": "Petrolej",
+    "est_median_making": "Globální základ odhadu: medián poplatku za výrobu {p} %.",
+    "est_median_used": "Globální základ odhadu: medián slevy za použité zlato {p} %.",
+    "est_size_note": "Velikosti bez prozkoumané přirážky (půl unce, tola) ukazují pouze hodnotu taveniny.",
+    "fc_table": "Prognózy bank pro cenu zlata",
+    "cmp_page_title": "Porovnání cen a poměrů: {country}",
+    "tail_list_title": "Akcie, kryptoměny, měnové páry a další komodity",
+    "dv_k_forex": "měnové páry",
+    "calc_unit": "Jednotka",
+    "dv_scope_local": "Všechna aktiva + místní ceny podle země",
+    "dv_desc": "Bezplatné a placené JSON API s aktuálními cenami a 5letou historií pro zlato, stříbro, průmyslové kovy, ropu, plodiny, 39 kryptoměn, akcie, indexy a 166 měn. Požádejte o bezplatný klíč do minuty.",
+    "roi_profit": "Zisk nebo ztráta",
+    "about_forex": "{a} ukazuje, kolik jednotek druhé měny se koupí za jednu jednotku první měny. Kurzy se pohybují s úrokovými sazbami, inflací, obchodem a ekonomickými zprávami obou zemí.",
+    "dev_email": "Váš e-mail",
+    "dv_intro": "Použijte naše ceny ve své aplikaci, tabulce, botovi nebo na webových stránkách. JSON přes HTTPS, 5 let denní historie, 166 měn. Požádejte níže o bezplatný klíč; placené plány zvyšují limity a plány Pro, Business a Local odemykají všechny kategorie — včetně cen průmyslových kovů, zemědělských plodin, akcií a indexů, které většina API neprodává.",
+    "local_estimate": "Místní odhad",
+    "dev_err": "Klíč se nepodařilo vytvořit. Zkontrolujte e-mail a zkuste to znovu.",
+    "nav_calc": "Kalkulačky",
+    "bars_title": "{a} slitky a mince: nákupní a prodejní cena v {cur}",
+    "calc_tools_desc": "Kalkulačky hodnoty zlata, zakátu, zisku a jednotek.",
+    "dv_ep_overview": "Nejnovější cena, denní změna, výkonnost (1 týden až 5 let), 52týdenní a historické rozpětí, 7denní minigraf pro každé aktivum ve vašem rozsahu",
+    "coin_value": "Hodnota zlata",
+    "roi_buy": "Nákupní cena",
+    "dv_email": "E-mail",
+    "faq_title": "Často kladené otázky",
+    "alert_email": "Váš e-mail",
+    "dv_returns": "Vrací",
+    "dv_cat_forex": "Měnové páry",
+    "cat_energy": "Energie",
+    "u_ton": "metrická tuna",
+    "costs_note": "Tyto údaje se mění pomalu, aktualizují se každých několik měsíců a zobrazují se jen tam, kde existuje publikovaný zdroj.",
+    "dv_approved": "Schváleno. Váš API klíč:",
+    "units_to": "Na",
+    "rates_page_title": "Směnné kurzy a převodník měn v zemi {country}",
+    "calc_title": "Kalkulačka hodnoty zlata",
+    "dv_faq1_a": "Ano. Plán Free pokrývá každé aktivum, které sledujeme — včetně okrajových komodit, které většina cenových API vůbec nenabízí — se 150 požadavky měsíčně. Bezplatné klíče schvalujeme ručně, obvykle do jednoho dne, a prosíme vás, abyste uvedli zdroj stránky.",
+    "hist_title": "Historie cen",
+    "dv_wrong": "Něco se pokazilo. Zkuste to znovu.",
+    "alert_title": "Nastavit cenové upozornění",
+    "a3": "Tržní ceny v reálném čase se obnovují každých pár minut. Ceny bez živého zdroje se aktualizují ručně a zobrazují čas poslední aktualizace.",
+    "cs_faq1_q": "Kolik stojí benzín v {country}?",
+    "cs_faq1_a": "Litr benzínu (oktanové číslo 95) stojí v {country} {petrol} — asi {usd} amerických dolarů. Údaj pochází od {src}, k datu {date}, přepočtený aktuálním směnným kurzem.",
+    "cs_faq2_q": "Kolik stojí elektřina pro domácnosti v {country}?",
+    "cs_faq2_a": "Domácnosti v zemi {country} platí v průměru {elec} za kWh, včetně všech daní ({period}; zdroj: {src}).",
+    "cs_faq3_q": "Kolik stojí Big Mac v {country}?",
+    "cs_faq3_a": "Jeden Big Mac stojí v {country} {price} — asi {usd} amerických dolarů (index Big Mac časopisu The Economist, {date}). Je to jednoduchý způsob, jak porovnat životní náklady mezi zeměmi.",
+    "cs_faq4_q": "Jak často se tyto ceny aktualizují?",
+    "cs_faq4_a": "Ceny paliv, elektřiny a Big Macu se mění pomalu, proto se obnovují každých několik měsíců — a každý údaj se zobrazuje jen tam, kde existuje publikovaný zdroj, s uvedeným datem a zdrojem na této stránce.",
+    "cn_faq1_q": "Jaká je dnes hodnota zlata v mincích v zemi {country}?",
+    "cn_faq1_a": "Každá mince výše je oceněna podle obsahu čistého zlata za aktuální spotovou cenu. Jeden gram čistého zlata má dnes v zemi {country} hodnotu {gram} a tabulka násobí hmotnost čistého zlata každé mince touto hodnotou.",
+    "cn_faq2_q": "Proč si prodejci účtují více, než jsou hodnoty uvedené zde?",
+    "cn_faq2_a": "Hodnoty na této stránce počítají pouze obsah zlata za aktuální spotovou cenu. Ceny prodejců připočítávají příplatky, zpracovatelské přirážky a daně, proto jsou vyšší.",
+    "cn_faq3_q": "Jak se počítá hodnota zlata v minci?",
+    "cn_faq3_a": "Hmotnost mince se násobí její ryzostí, čímž se získá obsah čistého zlata v gramech, a tato hmotnost se ocení aktuální cenou zlata za gram.",
+    "rt_faq1_q": "Jaký je dnes směnný kurz amerického dolaru v zemi {country}?",
+    "rt_faq1_a": "Jeden americký dolar se rovná {usd} {cur} podle dnešního středního tržního kurzu. Pomocí převodníku výše převedete libovolnou částku mezi měnami uvedenými na této stránce.",
+    "rt_faq2_q": "Co je střední tržní směnný kurz?",
+    "rt_faq2_a": "Je to střed mezi nákupní a prodejní cenou měny na světovém trhu — kurz, za který spolu banky obchodují. Banky a směnárny si připočítávají marži, takže kurz, který při skutečné směně peněz dostanete, je méně výhodný.",
+    "rt_faq3_q": "Jak často se tyto směnné kurzy aktualizují?",
+    "rt_faq3_a": "Směnné kurzy na této stránce jsou střední tržní kurzy a aktualizují se každou hodinu.",
+    "cl_faq1_q": "Jak vypočítám hodnotu svého zlata v zemi {country}?",
+    "cl_faq1_a": "Zadejte hmotnost a karát do kalkulačky zlata výše. Ocení vaše zlato podle aktuální světové ceny — nyní {p} {cur} za {u} u 24karátového zlata — přepočtené podle ryzosti zvoleného karátu.",
+    "cl_faq2_q": "Kolik činí zakát ze zlata a stříbra?",
+    "cl_faq2_a": "Zakát činí 2,5 % hodnoty a je splatný, když vaše zlato dosáhne nisábu 85 gramů — 595 gramů u stříbra — a držíte je jeden lunární rok. Kalkulačka zakátu výše jej vypočítá z dnešních cen. Jde o orientační pomůcku; ve vlastním případě se poraďte s učencem.",
+    "cl_faq3_q": "Proč prodejna nabízí méně, než je hodnota z kalkulačky?",
+    "cl_faq3_a": "Kalkulačka vychází ze světové spotové ceny. Prodejny za použité zlato platí méně, protože odečítají zpracovatelské přirážky a vlastní marži.",
+    "dv_endpoint": "Endpoint",
+    "dv_contact_us": "kontaktujte nás",
+    "fc_ytd": "Letos",
+    "dv_your_request": "Vaše žádost",
+    "dv_status": "Stav: {status}",
+    "dv_price": "Cena",
+    "cat_stock": "Akcie",
+    "cat_industrial": "Průmyslové kovy",
+    "zakat_silver_g": "Vaše stříbro v gramech",
+    "fc_source": "Zdroj",
+    "updated": "Aktualizováno {t}",
+    "updated_label": "Aktualizováno",
+    "wl_title": "Seznam sledovaných",
+    "wl_add": "Přidat do sledovaných",
+    "wl_remove": "Odebrat ze sledovaných",
+    "wl_empty": "Zatím nesledujete žádné aktivum. Otevřete libovolnou stránku s cenou a klepněte na hvězdičku, čímž aktivum přidáte sem.",
+    "pwa_install": "Instalovat Radar Price",
+    "pwa_install_line": "Přidejte si aplikaci na domovskou obrazovku pro rychlejší přístup.",
+    "dismiss": "Zavřít",
+    "app_title": "Stáhnout aplikaci",
+    "app_sub": "Živé ceny, upozornění a grafy — rovnou na vaší domovské obrazovce.",
+    "app_ios_steps": "V Safari klepněte na ikonu sdílení a poté na «Přidat na plochu».",
+    "app_android_steps": "V nabídce prohlížeče (⋮) klepněte na «Instalovat aplikaci» nebo «Přidat na plochu».",
+    "push_btn": "Upozornit mě",
+    "push_note": "Když cena překročí váš cíl, pošleme do tohoto zařízení jedno upozornění. Účet ani e-mail nejsou potřeba.",
+    "push_saved": "Upozornění uloženo. Když cena překročí váš cíl, toto zařízení jednou upozorníme.",
+    "push_err": "Upozornění se nepodařilo uložit. Zkontrolujte cenu a zkuste to znovu.",
+    "push_denied": "Upozornění jsou blokována. Povolte upozornění pro tento web v nastavení prohlížeče a zkuste to znovu.",
+    "push_unsupported": "Tento prohlížeč nepodporuje upozornění zařízení.",
+    "push_mine": "Vaše upozornění na zařízení",
+    "push_del": "Smazat upozornění",
+    "push_digest": "Denní přehled cen",
+    "push_digest_note": "Jedno krátké oznámení každé ráno s cenami, které sledujete — nebo s největšími pohyby dne, pokud zatím nemáte žádná upozornění.",
+    "push_digest_title": "Váš denní přehled",
+    "push_digest_body": "Aktuální ceny: {items}",
+    "rall": "Vše",
+    "dv_getkey": "Získat klíč",
+    "cat_precious": "Drahé kovy",
+    "dv_paywith": "Platba přes",
+    "about_index": "{a} měří, jak si vede koš akcií. Hodnota je v indexových bodech a pohybuje se spolu s cenami akcií firem, které do něj patří.",
+    "hist_close": "Závěr",
+    "dv_pending": "Čeká na schválení. Uložte si ID žádosti {id} a stavový kód {token}, abyste si to mohli později zkontrolovat.",
+    "elec_note": "Průměrná cena za kWh pro domácnosti včetně všech daní",
+    "water_h": "Voda pro domácnosti",
+    "per_m3": "za metr krychlový (m³)",
+    "water_note": "Zveřejněný rezidenční tarif za metr krychlový; základ (blok, stočné, daně) je uveden v řádku zdroje",
+    "cs_water_q": "Kolik stojí voda pro domácnosti v {country}?",
+    "cs_water_a": "Domácnosti v zemi {country} platí {water} za metr krychlový podle zveřejněného rezidenčního tarifu ({period}; zdroj: {src}).",
+    "lpg_cyl_h": "Láhev zkapalněného plynu na vaření",
+    "per_cylinder": "za láhev {kg} kg",
+    "lpg_cyl_note": "Zveřejněná cena jedné náhradní láhve uvedené velikosti; záloha a doprava mohou být navíc",
+    "cs_lpgcyl_q": "Kolik stojí láhev zkapalněného plynu v {country}?",
+    "cs_lpgcyl_a": "Láhev zkapalněného plynu o hmotnosti {kg} kg v zemi {country} stojí podle zveřejněné ceny {price} ({period}; zdroj: {src}).",
+    "dv_need": "Co potřebujete?",
+    "cat_construction": "Stavební materiály",
+    "elec_h": "Elektřina pro domácnosti",
+    "nav_compare": "Porovnat",
+    "currencies_title": "Cena {a} v jiných měnách",
+    "u_kilo": "kilogram",
+    "roi_pct": "Výnos",
+    "dv_quick": "Rychlý start",
+    "u_share": "Podíl",
+    "alert_privacy": "Vaši e-mailovou adresu použijeme pouze pro toto upozornění.",
+    "cmp_ratio": "Poměr (první dělený druhým)",
+    "bigmac_note": "Jeden Big Mac v zemi {country}, jednoduchý způsob srovnání životních nákladů",
+    "est_retail": "Odhadovaná maloobchodní cena vč. zpracovatelské přirážky",
+    "dv_free_word": "Free",
+    "dv_plan": "Plán",
+    "about_commodity": "{a} je obchodovaná komodita. Cena sleduje nabídku, poptávku, počasí, měny a zprávy. Stránka ukazuje poslední cenu, změnu za různá období a cenu v jiných měnách.",
+    "disclaimer": "Prohlášení o odpovědnosti",
+    "dv_k_precious": "drahé kovy",
+    "cat_agri": "Zemědělské komodity",
+    "alerts_cta": "Vytvořit upozornění",
+    "karat": "Ryzost",
+    "alert_ok": "Upozornění uloženo. Jednou vám pošleme e-mail, až cena dosáhne vašeho cíle.",
+    "cat_forex": "Měnové páry",
+    "nw_targets_sub": "Co od zlata očekávají velké banky — sledováno se zdroji a daty.",
+    "dv_check": "Zkontrolovat stav",
+    "nw_updated": "Aktualizováno {t}",
+    "calc_weight": "Hmotnost",
+    "zakat_nisab_silver": "Nisáb stříbra (595 gramů)",
+    "dv_cat_energy": "Energie (ropa, plyn, paliva)",
+    "since": "Historie od {d}",
+    "zakat_gold_g": "Vaše zlato v gramech (ekvivalent 24K)",
+    "about": "O nás",
+    "dev_endpoints": "Koncové body",
+    "dv_headers_note": "Hlavičky u každé odpovědi: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Při překročení limitu dostanete HTTP 429. Ukládejte odpovědi do mezipaměti a uveďte zdroj stránky.",
+    "markets_sub": "Aktuální ceny v {cur}",
+    "purity": "Čistota",
+    "fc_drivers": "Na čem prognózy stojí",
+    "alerts_title": "Cenová upozornění",
+    "calc_note": "Vychází ze světové ceny. Prodejny za použité zlato obvykle platí méně.",
+    "scrap_title": "Kalkulačka zlomkového zlata",
+    "scrap_discount": "Sleva obchodníka %",
+    "scrap_melt": "Hodnota taveniny",
+    "tax_title": "Kalkulačka daní a cel na zlato",
+    "tax_type": "Typ položky",
+    "tax_bullion": "Slitky (pruty a mince)",
+    "tax_jewelry": "Šperky",
+    "tax_duty": "Dovozní clo",
+    "tax_vat": "DPH",
+    "tax_total": "Celkem včetně daní",
+    "tax_nodata": "Pro tento výběr zatím nejsou k dispozici ověřené daňové údaje.",
+    "vat_title": "Kalkulačka DPH",
+    "vat_rate": "Sazba DPH %",
+    "vat_mode": "Typ ceny",
+    "vat_incl": "Zahrnuje DPH",
+    "vat_excl": "Nezahrnuje DPH",
+    "vat_net": "Cena bez DPH",
+    "vat_gross": "Cena s DPH",
+    "dv_cat_industrial": "Průmyslové kovy (měď, nikl, zinek, lithium...)",
+    "dv_scope_all": "Všechna aktiva",
+    "costs_title": "Životní náklady v zemi {country}: ceny pohonných hmot, elektřiny a Big Mac",
+    "dv_faq5_q": "Mohu získat ceny z místních obchodů místo pouze světových cen?",
+    "contact": "Kontakt",
+    "conv_to": "Na",
+    "dv_k_energy": "energie",
+    "u_ounce": "unce",
+    "per_litre": "za litr",
+    "fc_published": "Zveřejněno",
+    "fc_faq2_q": "Vycházejí prognózy bank pro zlato?",
+    "nav_costs": "Náklady",
+    "costs_asof": "Údaje k {date}",
+    "about_crypto": "{a} je kryptoměna. Její cena se utváří obchodováním na burzách nepřetržitě a může se rychle měnit. Stránka ukazuje aktuální cenu, změnu za různá období a cenu v jiných měnách.",
+    "dv_faq3_a": "{n} aktiv: {list}, a navíc směnné kurzy pro 166 měn.",
+    "fc_current": "Cena zlata dnes",
+    "zakat_note": "Zakát se platí z majetku nad nisáb, který je držen jeden měsíční rok. Jde o orientační pomůcku, ve vlastním případě se poraďte s učencem.",
+    "zakat_title": "Zakát ze zlata a stříbra",
+    "ct_line": "Čára",
+    "col_gram": "Za gram",
+    "bar_sell": "Prodat zpět",
+    "bar_prem": "Přirážka k spotové ceně",
+    "developers": "API pro vývojáře",
+    "conv_title": "Převodník měn",
+    "dv_k_stock": "akcie",
+    "fc_bank": "Banka",
+    "contact_err": "Zprávu se nepodařilo odeslat. Zkuste to prosím později.",
+    "fc_h_end2027": "Konec roku 2027",
+    "dv_notfound": "Nenalezeno. Zkontrolujte ID a kód.",
+    "fc_ath": "Historické maximum",
+    "u_point": "bodů",
+    "cmp_b": "Druhé aktivum",
+    "ct_candles": "Svíčky",
+    "chart_expand": "Rozbalit graf",
+    "chart_close": "Ukončit celou obrazovku",
+    "dv_req_free": "Požádat o bezplatný klíč",
+    "nav_dev": "Vývojáři",
+    "dv_received": "Žádost byla přijata.",
+    "dv_k_agri": "zemědělství",
+    "dv_continue": "Pokračovat k platbě",
+    "alerts_desc": "Dostaňte upozornění, až cena dosáhne vaší cílové hodnoty, do telefonu nebo e-mailem.",
+    "fc_lo52": "Minimum za 52 týdnů",
+    "col_ounce": "Za unci",
+    "dv_faq5_a": "Ano — plán Local přidává maloobchodní data podle jednotlivých zemí prostřednictvím /v1/local: daně na zlato a stříbro, dovozní cla, poplatky za výrobu a přirážky na slitky, každé s oficiálním zdrojem a datem ověření, pro země, které si vyberete. Většinu těchto zemí neprodává žádné jiné API.",
+    "rates_title": "Směnné kurzy vůči {cur}",
+    "contact_msg": "Zpráva",
+    "unit_label": "Jednotka",
+    "nw_targets_link": "Celá stránka prognóz",
+    "conv_from": "Z",
+    "nw_news_h": "Z oboru",
+    "dv_ep_chart": "Denní historie (hodnota, otevírací, nejvyšší, nejnižší)",
+    "coins_note": "Pouze obsah zlata podle aktuální spotové ceny. Ceny prodejců zahrnují příplatky, zpracovatelské přirážky a daně, proto jsou vyšší.",
+    "geo_ask": "Zobrazit ceny pro {country} v {cur}?",
+    "nav_coins": "Mince a jednotky",
+    "conv_amount": "Částka",
+    "dv_cat_agri": "Zemědělství (pšenice, káva, cukr...)",
+    "p_90d": "3 měsíce",
+    "cat_more": "Zobrazit více",
+    "global_price": "Světová cena",
+    "local_price": "Místní cena",
+    "benchmark_reference": "Světový benchmark (velkoobchod) — přepočteno pro referenci",
+    "privacy": "Zásady ochrany osobních údajů",
+    "petrol95": "Benzín (95 oktanů)",
+    "dv_cat_precious": "Drahé kovy (zlato, stříbro, platina, palladium)",
+    "contact_name": "Vaše jméno",
+    "dev_usage": "Pošlete klíč v hlavičce x-api-key.",
+    "dev_get": "Získat klíč",
+    "dev_request": "Získat bezplatný API klíč",
+    "roi_now": "Aktuální cena",
+    "alert_target": "Cílová cena ({cur})",
+    "source_note": "Zdroj: {s}. Ceny jsou orientační a mohou být zpožděné.",
+    "u_rate": "Kurz",
+    "roi_title": "Kalkulačka zisku",
+    "price": "Cena",
+    "dev_key": "Váš API klíč (uložte si jej hned, zobrazí se pouze jednou)",
+    "dv_title": "Bezplatné cenové API pro zlato, kovy, kryptoměny, komodity, akcie a měny",
+    "sample_note": "Ukázková data",
+    "a2": "Prodejny k globální spotové ceně připočítávají zpracovatelské přirážky, daně, dovozní cla a marži prodejce, proto je maloobchodní cena v zemi {country} obvykle vyšší.",
+    "fc_title": "Prognóza ceny zlata",
+    "fc_hi52": "Maximum za 52 týdnů",
+    "geo_no": "Ne, díky",
+    "cat_index": "Akciové indexy",
+    "nav_rates": "Měny",
+    "theme": "Motiv",
+    "cmp_a": "První aktivum",
+    "today": "dnes",
+    "fc_h_q42026": "Průměr za 4. čtvrtletí 2026",
+    "dv_plans_note": "Ceny jsou v USD za měsíc a mohou se změnit. Bezplatné klíče vyžadují schválení; placené klíče se aktivují automaticky po potvrzení platby. Enterprise nebo vyšší limity:",
+    "dv_app_note": "Placené plány se v aplikaci neprodávají. Chcete-li se předplatit nebo předplatné obnovit, otevřete stránku pro vývojáře na našem webu — váš plán a API klíč jsou tam naprosto stejné.",
+    "dv_app_btn": "Otevřít web",
+    "alert_above": "Vzroste nad",
+    "bigmac_h": "Cena Big Macu",
+    "contact_send": "Odeslat",
+    "u_tola": "tola",
+    "u_g10": "10 gram",
+    "dv_reqmo": "Požadavky / měsíc",
+    "about_stock": "Akcie {a} se obchodují v {c}. Stránka ukazuje poslední zpožděnou cenu, změnu dnes a za delší období a stejnou cenu přepočtenou do jiných měn.",
+    "tail_list_desc": "Aktuální ceny globálních akcií, dalších kryptoměn, měnových párů a dalších komodit s grafy a výkonností.",
+    "nw_news_sub": "Titulky od World Gold Council, LBMA a Silver Institute, každý s odkazem na svůj zdroj.",
+    "rates_desc": "Aktuální směnné kurzy hlavních světových měn vůči {cur} a také převodník měn.",
+    "curr_title": "Živé směnné kurzy — všech 166 měn vůči americkému dolaru",
+    "curr_desc": "Aktuální směnné kurzy všech 166 měn vůči americkému dolaru a také převodník měn.",
+    "mg_add": "Přidat položku",
+    "mg_asset": "Kov",
+    "mg_bar": "slitek",
+    "mg_buy_cur": "Měna nákupu",
+    "mg_buy_date": "Datum nákupu (volitelné)",
+    "mg_buy_price": "Kupní cena (volitelné)",
+    "mg_cancel": "Zrušit",
+    "mg_cost_unknown": "Není zaznamenána žádná kupní cena",
+    "mg_delete": "Smazat",
+    "mg_desc": "Sledujte své zásoby zlata, stříbra, platiny a palladia za živé ceny: celková hodnota, pořizovací náklady a zisk nebo ztráta. Uloženo pouze ve vašem zařízení — bez účtu, bez nahrávání.",
+    "mg_display_cur": "Zobrazit hodnoty v",
+    "mg_edit": "Upravit",
+    "mg_empty": "Zatím žádné položky. Přidejte výše svůj první kus zlata nebo stříbra a zjistěte, jakou má dnes hodnotu.",
+    "mg_export": "Exportovat",
+    "mg_gain": "Zisk / ztráta",
+    "mg_holdings": "Vaše položky",
+    "mg_import": "Importovat",
+    "mg_import_err": "Soubor nebylo možné přečíst jako export Moje zlato.",
+    "mg_karat": "Karát",
+    "mg_label": "Štítek (volitelné)",
+    "mg_label_ph": "např. babiččin náramek",
+    "mg_melt_note": "Hodnoty používají živou cenu taveniny (spot), před přirážkami prodejců, výrobními náklady a daněmi.",
+    "mg_nav": "Moje zlato",
+    "mg_partial": "Některé ceny nejsou k dispozici, takže celková částka pokrývá {n} z {m} položek.",
+    "mg_preset": "Mince / slitek",
+    "mg_preset_custom": "Vlastní hmotnost",
+    "mg_prices_link": "Zobrazit dnešní ceny v obchodech pro vaši zemi",
+    "mg_privacy": "Soukromé ze své podstaty: vaše položky jsou uloženy pouze v tomto prohlížeči na tomto zařízení. Nic se neodesílá na naše servery a neexistuje žádný účet.",
+    "mg_ratio": "Poměr hodnoty zlato : stříbro",
+    "mg_save": "Uložit položku",
+    "mg_tag": "Jakou hodnotu má dnes vaše zlato? Přidejte kusy, které vlastníte, a uvidíte jejich živou hodnotu, kolik jste zaplatili a svůj zisk nebo ztrátu — aktualizováno každou minutu.",
+    "mg_title": "Moje zlato — Živá hodnota vašich zásob zlata a stříbra",
+    "mg_total_cost": "Pořizovací náklady",
+    "mg_total_value": "Celková hodnota",
+    "mg_unavailable": "Cena není k dispozici",
+    "mg_unit_g": "gramy",
+    "mg_unit_oz": "trojské unce",
+    "mg_weight": "Hmotnost",
+    "dv_k_index": "indexy",
+    "fc_h_h22026": "Druhá polovina roku 2026",
+    "fc_faq2_a": "Často ne zcela. V roce 2025 byly zveřejněné cíle bank pod úrovní, na které zlato rok skutečně ukončilo. Každý cíl berte jako scénář jedné banky a sledujte, jak se reviduje.",
+    "est_note": "Pouze odhad. Prodejny se liší v daních, zpracovatelských přirážkách a marží.",
+    "alert_below": "Klesne pod",
+    "alert_dir": "Směr",
+    "retail_basis": "Založeno na {n} místních zdrojích, ověřeno {d}.",
+    "list_title": "Ceny kovů, energií, komodit a kryptoměn v zemi {country}",
+    "roi_amount": "Množství",
+    "karat_title": "{a} podle ryzosti",
+    "u_mmbtu": "MMBtu",
+    "desc_idx": "Aktuální hodnota indexu {a}, denní změna a graf vývoje ceny. Aktualizováno každých pár minut.",
+    "dv_ep_usage": "Váš plán, rozsah a dnešní využití",
+    "dv_faq4_q": "Jak fungují placené plány?",
+    "dv_scope_starter": "Drahé kovy, kryptoměny, energie a měny",
+    "u_mbf": "1 000 board feet",
+    "related_title": "Oblíbená hledání",
+    "per_kwh": "za kWh",
+    "fc_faq1_q": "Jaká je prognóza ceny zlata na rok 2026?",
+    "dv_supported": "Podporovaná aktiva",
+    "fc_context": "Zlato v kontextu",
+    "col_7d": "7 dní",
+    "cat_crypto": "Kryptoměny",
+    "dv_faq3_q": "Která aktiva jsou pokryta?",
+    "coin_fine": "Ryzost",
+    "history_note": "Historie je sestavena z denních uzavíracích cen.",
+    "dv_cat_stock": "Akcie",
+    "terms": "Podmínky použití",
+    "dv_faq2_a": "Futures, akcie a indexy se obnovují přibližně každých 15 minut, hlavní kryptoměny téměř v reálném čase a některé průmyslové kovy každých několik hodin. Žádný plán nenabízí data tick po ticku. Každá odpověď obsahuje čas aktualizace.",
+    "cmp_now": "Nyní",
+    "tail_desc": "Aktuální cena {a} s grafem a výkonností za 1 týden, 1 měsíc, 1 rok a déle. Aktualizováno každých několik minut.",
+    "atl": "Nejnižší hodnota v našich datech",
+    "cmp_desc": "Porovnejte libovolná dvě aktiva: poměr mezi nimi v čase, například poměr zlata a stříbra.",
+    "hist_change": "Změna",
+    "dv_k_industrial": "průmyslové kovy",
+    "about_title": "O {a}",
+    "global_vs_local": "Světová vs. místní cena",
+    "conv_result": "{amount} {from} = {value} {to}",
+    "contact_ok": "Děkujeme. Vaše zpráva byla odeslána.",
+    "fc_faq1_a": "Neexistuje jediná prognóza. Výše sledované banky zveřejňují cíle na konec roku 2026 od {low} do {high} amerických dolarů za trojskou unci, každý za jiných předpokladů o nákupu centrálních bank, úrokových sazbách a dolaru.",
+    "col_24h": "24 h",
+    "contact_email": "Váš e-mail",
+    "r5y": "5R",
+    "country": "Země",
+    "dv_cat_index": "Akciové indexy",
+    "dv_faq6_a": "Ano, denní historii až přibližně 5 let pro většinu aktiv prostřednictvím /v1/chart.",
+    "fc_implied": "Implikovaný pohyb",
+    "geo_yes": "Ano, přepnout",
+    "u_m3": "krychlový metr",
+    "coins_title": "Zlaté mince a jednotky v zemi {country}: hodnota zlata",
+    "drivers_title": "Co ovlivňuje cenu",
+    "dv_status_code": "Stavový kód",
+    "used_note": "Použité šperky se obvykle vykupují pod cenou nového zboží. Jde o běžné odhady.",
+    "nw_source": "Zdroj",
+    "r1d": "1D",
+    "lpg": "LPG (autoplyn)",
+    "fc_note": "Prognóza je odhad vydavatele za jím uvedených předpokladů, nikoli slib. Banky tyto cíle během roku revidují a revize jsou součástí obrazu.",
+    "nw_desc": "Denní přehled trhu počítaný z aktuálních cen, prognóz cen zlata od bank a titulků od World Gold Council, LBMA a Silver Institute.",
+    "a1": "Cena {a} v {country} je dnes {p} {cur} za {u}. Jde o globální spotovou cenu přepočtenou podle nejnovějšího směnného kurzu a aktualizovanou každých pár minut.",
+    "a1_bench": "Cena {a} zobrazená pro {country} je globální velkoobchodní benchmark přepočtený nejnovějším kurzem: {p} {cur} za {u}. Jde pouze o referenční údaj, nikoli o místní maloobchodní cenu, která se určuje lokálně.",
+    "a1_local": "Cena {a} v {country} je dnes {p} {cur} za {u}. Jde o ověřenou místní cenu z oficiálních místních cenových údajů; globální benchmark přepočtený pro orientaci je na této stránce uveden samostatně.",
+    "fc_h_end2026": "Konec roku 2026",
+    "cat_less": "Zobrazit méně",
+    "dv_ep_rates": "Kurzy 166 měn vůči USD, aktualizované každou hodinu",
+    "language": "Jazyk",
+    "r1w": "1T",
+    "markets_title": "Kovy, energie, zemědělské komodity a krypto",
+    "alert_submit": "Vytvořit upozornění",
+    "footer_note": "Ceny jsou orientační a mohou být zpožděné. Nejde o investiční poradenství.",
+    "nw_brief_h": "Dnešní přehled trhu",
+    "share_btn": "Sdílet",
+    "brief_movers": "Největší pohyby",
+    "card_visit": "Navštivte Radar Price",
+    "card_browse": "Prohlédněte si všechny živé ceny",
+    "dv_k_crypto": "kryptoměny",
+    "dv_everything": "Všechno",
+    "dv_card": "Karta / PayPal (celosvětově)",
+    "dv_crypto": "Kryptoměny (USDT, BTC, ETH...)",
+    "dv_permin": "Za minutu",
+    "fuel_h": "Ceny pohonných hmot",
+    "range52": "52týdenní rozpětí",
+    "r1y": "1R",
+    "costs_source": "Zdroj: {src}",
+    "nw_empty": "Titulky jsou momentálně nedostupné — zkuste to prosím za chvíli znovu.",
+    "dv_cat_crypto": "Kryptoměny",
+    "search_btn": "Hledat",
+    "search_country": "Hledat Země",
+    "q3": "Jak často se cena aktualizuje?",
+    "dev_desc": "Použijte naše ceny ve vlastní aplikaci nebo na webu. Bezplatné klíče pokrývají každé aktivum, které sledujeme, a jsou omezeny na 150 požadavků měsíčně. Uveďte prosím web jako zdroj.",
+    "dv_plans": "Plány",
+    "title_idx": "Index {a} dnes | aktuální hodnota a graf",
+    "nav_all": "Trhy",
+    "perf_title": "Výkonnost",
+    "nw_brief_sub": "Počítáno z našich vlastních cenových dat — žádné názory, jen čísla.",
+    "calc_karat": "Ryzost",
+    "cookies": "Zásady cookies",
+    "fc_desc": "Co velké banky předpovídají pro cenu zlata: každý zveřejněný cíl se zdrojem a datem, implikovaný pohyb oproti dnešní ceně a 52týdenní rozpětí zlata.",
+    "dv_faq6_q": "Mohu získat historická data?",
+    "dev_purpose": "Co budete vytvářet?",
+    "u_bushel": "bušl",
+    "zakat_due": "Splatný zakát (2,5 %)",
+    "dv_faq2_q": "Jak aktuální jsou data?",
+    "units_value": "Hodnota",
+    "units_from": "Z",
+    "dv_req_id": "ID žádosti",
+    "u_sheet": "list",
+    "dv_rejected": "Zamítnuto. {note}",
+    "title": "Cena {a} v {country} dnes | za {u} v {cur}",
+    "dv_spec": "Specifikace OpenAPI",
+    "dv_faq1_q": "Je cenové API opravdu bezplatné?",
+    "u_barrel": "barel",
+    "app_dl_cta": "Stáhněte si aplikaci — klepněte sem",
+    "app_dl_pc": "Pro tento počítač",
+    "app_dl_phone": "Mobilní verze",
+    "app_dl_pc_steps": "Instalace do tohoto počítače: otevřete nabídku prohlížeče a zvolte „Nainstalovat aplikaci“ — nebo klikněte na ikonu instalace na pravém konci adresního řádku.",
+    "app_dl_qr": "Namiřte fotoaparát telefonu na kód a získejte aplikaci",
+    "methodology": "Metodika a zdroje dat",
+    "spec_title": "Specifikace trhu a kontraktu",
+    "spec_venue": "Burza a místo obchodování",
+    "spec_size": "Velikost kontraktu",
+    "spec_hours": "Obchodní hodiny",
+    "idxfx_title": "{a} v jiných měnách",
+    "idxfx_note": "Kotováno v bodech. Přepočteno aktuálním směnným kurzem: 1 USD = {r}.",
+    "ni_hma_title": "Indonéská referenční cena HMA/HPM niklu",
+    "ni_hma_note": "Indonéské ministerstvo ESDM stanovuje referenční cenu HMA/HPM pro nikl dvakrát měsíčně, vypočtenou z průměrů cen LME. Tato stránka sleduje živou cenu založenou na LME: {p} {cur} za {u}.",
+    "pt_med_title": "Lékařská a dentální platina",
+    "pt_med_note": "Lékařská platina je slitina platiny používaná ve stomatologii a zdravotnických prostředcích. Neobchoduje se jako samostatná jakost — její hodnota sleduje aktuální spotovou cenu platiny ({p} {cur} za {u} zde) plus výrobní přirážku stanovenou výrobcem nebo prodejcem.",
+    "dv_mcp_title": "Server MCP (pro nástroje AI)",
+    "dv_mcp_intro": "Asistenti AI a další klienti MCP mohou Radar Price dotazovat přímo přes Model Context Protocol (MCP). Koncový bod používá stejný klíč API jako REST API a všechny nástroje jsou pouze pro čtení.",
+    "dv_mcp_tools": "Nástroje: seznam symbolů, vyhledávání aktiv, aktuální ceny, denní historie, převod měn a jednotek, porovnání aktiv a metadata o zdroji a čerstvosti dat.",
+    "dataset_technique": "Ceny se shromažďují automaticky z veřejných burz a tržních datových kanálů a přepočítávají se referenčními směnnými kurzy; údaje bez živého kanálu se zjišťují z uvedeného oficiálního zdroje.",
+    "dataset_technique_researched": "Údaje se zjišťují z uvedených oficiálních zdrojů, ověřují se oproti nejnovější publikaci každého zdroje a přepočítávají se referenčními směnnými kurzy, pokud se použije převod měny.",
+    "u_litre": "litr",
+    "units_weight": "Hmotnost",
+    "units_volume": "Objem",
+    "fuel_tier_quota_first": "První kvóta ({volume} l/měsíc)",
+    "fuel_tier_quota_second": "Druhá kvóta ({volume} l/měsíc)",
+    "fuel_tier_unrestricted": "Bez omezení",
+    "fuel_tier_subsidised": "Dotovaná kvóta ({volume} l/měsíc)",
+    "fuel_tier_international": "Mezinárodní cena",
+    "fuel_tier_super_premium": "Super Premium 97",
+    "fuel_tiers_note": "Všechny cenové úrovně za litr: {tiers}.",
+    "mb_title": "Místní tržní cena {metal} v {country}",
+    "mb_note": "Cena z tabule za {unit}, bez GST a poplatků za výrobu. Rozdíl porovnává cenu z tabule s dnešní cenou odvozenou od spotu.",
+    "gp_wedge": "Proč se cena z tabule liší od spotu: {why} ({date}; zdroj: {src}).",
+    "gas_h": "Zemní plyn pro domácnosti",
+    "gas_note": "Průměrná cena za kWh pro domácnosti včetně daní, poplatků a DPH (střední pásmo spotřeby Eurostatu, 20–200 GJ ročně), pokud řádek zdroje neuvádí jinak.",
+    "cs_gas_q": "Kolik stojí zemní plyn pro domácnosti v zemi {country}?",
+    "cs_gas_a": "Domácnosti v zemi {country} platí {gas} za kWh včetně daní ({period}; zdroj: {src}).",
+    "an_list_h": "Oficiální regulované ceny v zemi {country}",
+    "disc_h": "Poznámka k místnímu trhu v zemi {country}",
+    "elec_method": "Základ: jde o zveřejněný tarif uvedený v řádku zdroje. U pásmových tarifů je zobrazen a pojmenován první nebo obvyklý blok; domácnost se spotřebou 300 kWh měsíčně může platit jinou efektivní sazbu."
   },
-  "steel-hrc": {
-   "about": "Válcovaný plech za tepla je plochý ocelový výrobek pro průmysl. Zobrazená cena platí pro dodávku na americký Střední západ, za metrickou tunu.",
-   "drivers": [
-    "Poptávka v USA z automobilového průmyslu a stavebnictví",
-    "Dovozní cla a konkurence",
-    "Náklady na suroviny a energii"
-   ],
-   "uses": [
-    "Automobily a spotřebiče",
-    "Trubky a stavebnictví"
-   ]
+  "content": {
+    "asx-200": {
+      "about": "ASX 200 sleduje 200 největších firem na australské burze.",
+      "drivers": [
+        "Zisky firem",
+        "Úrokové sazby a inflace",
+        "Ekonomické a politické zprávy"
+      ]
+    },
+    "steel-hrc": {
+      "about": "Válcovaný plech za tepla je plochý ocelový výrobek pro průmysl. Zobrazená cena platí pro dodávku na americký Střední západ, za metrickou tunu.",
+      "drivers": [
+        "Poptávka v USA z automobilového průmyslu a stavebnictví",
+        "Dovozní cla a konkurence",
+        "Náklady na suroviny a energii"
+      ],
+      "uses": [
+        "Automobily a spotřebiče",
+        "Trubky a stavebnictví"
+      ]
+    },
+    "bist-100": {
+      "about": "BIST 100 sleduje 100 největších firem na burze Borsa Istanbul.",
+      "drivers": [
+        "Zisky firem",
+        "Úrokové sazby a inflace",
+        "Ekonomické a politické zprávy"
+      ]
+    },
+    "litecoin": {
+      "drivers": [
+        "Cena Bitcoinu",
+        "Přijetí jako platební prostředek",
+        "Nálada na trhu"
+      ],
+      "about": "Litecoin patří mezi nejstarší kryptoměny a vznikl pro rychlejší platby než Bitcoin."
+    },
+    "zinc": {
+      "drivers": [
+        "Poptávka z oceli a stavebnictví",
+        "Těžba a výkon tavíren",
+        "Ceny energií v Evropě a Číně"
+      ],
+      "about": "Zinek se používá hlavně ke galvanizaci oceli proti korozi. Cena se uvádí za metrickou tunu.",
+      "uses": [
+        "Galvanizace oceli",
+        "Mosaz a slitiny",
+        "Baterie"
+      ]
+    },
+    "aluminum": {
+      "uses": [
+        "Obaly a plechovky",
+        "Automobily a letadla",
+        "Stavebnictví"
+      ],
+      "about": "Hliník je lehký, široce používaný kov vyráběný z bauxitu s velkou spotřebou elektřiny. Cena se uvádí za metrickou tunu.",
+      "drivers": [
+        "Náklady na energii při tavení",
+        "Poptávka z automobilového průmyslu, obalů a stavebnictví",
+        "Výroba v Číně a obchodní cla"
+      ]
+    },
+    "avalanche": {
+      "about": "Avalanche je rychlá blockchainová platforma a AVAX je jeho mince.",
+      "drivers": [
+        "Aktivita aplikací",
+        "Aktualizace sítě",
+        "Nálada na trhu"
+      ]
+    },
+    "gasoline": {
+      "uses": [
+        "Palivo do automobilů"
+      ],
+      "drivers": [
+        "Cena ropy",
+        "Výkon rafinerií a sezóna jízdy",
+        "Zásoby a předpisy"
+      ],
+      "about": "Benzínové termínové kontrakty sledují velkoobchodní ceny benzínu v amerických dolarech za galon."
+    },
+    "tin": {
+      "uses": [
+        "Pájka pro elektroniku",
+        "Konzervy",
+        "Chemikálie"
+      ],
+      "drivers": [
+        "Poptávka z elektroniky a čipů",
+        "Těžba z Indonésie, Myanmaru a Peru",
+        "Zásoby a obchodní pravidla"
+      ],
+      "about": "Cín je vzácný kov používaný hlavně jako pájka v elektronice. Cena se uvádí za metrickou tunu."
+    },
+    "coffee": {
+      "drivers": [
+        "Počasí v Brazílii a Kolumbii",
+        "Zásoby a export",
+        "Měny a poptávka"
+      ],
+      "about": "Termínové kontrakty na arabiku sledují světovou cenu kávových zrn, uváděnou v amerických dolarech za libru.",
+      "uses": [
+        "Kávové nápoje"
+      ]
+    },
+    "wti-oil": {
+      "about": "WTI je americký referenční ukazatel pro ropu. Cena se uvádí za barel a dodává se v Cushingu v Oklahomě.",
+      "drivers": [
+        "Rozhodnutí OPEC a produkce USA",
+        "Globální hospodářský růst",
+        "Zásoby, geopolitika a americký dolar"
+      ],
+      "uses": [
+        "Benzín, nafta a letecké palivo",
+        "Plasty a chemikálie"
+      ]
+    },
+    "heating-oil": {
+      "drivers": [
+        "Cena ropy",
+        "Zimní počasí",
+        "Poptávka po naftě od kamionů a průmyslu"
+      ],
+      "about": "Termínové kontrakty na topný olej sledují velkoobchodní ceny nafty a topného oleje v amerických dolarech za galon.",
+      "uses": [
+        "Vytápění domů",
+        "Motorová nafta"
+      ]
+    },
+    "wheat": {
+      "drivers": [
+        "Počasí v hlavních pěstitelských oblastech",
+        "Export z Ruska, Ukrajiny, USA a EU",
+        "Zásoby, ceny energií a americký dolar"
+      ],
+      "uses": [
+        "Chléb, těstoviny a mouka",
+        "Krmivo pro zvířata"
+      ],
+      "about": "Pšenice je jedna z hlavních světových potravinářských obilovin. Cena se uvádí za bušl na burze v Chicagu."
+    },
+    "soybeans": {
+      "drivers": [
+        "Sklizně v USA, Brazílii a Argentině",
+        "Dovozní poptávka z Číny",
+        "Politika biopaliv"
+      ],
+      "about": "Sójové boby se zpracovávají na olej a šrot. Cena se uvádí za bušl na burze v Chicagu.",
+      "uses": [
+        "Jedlý olej",
+        "Krmivo pro zvířata",
+        "Bionafta"
+      ]
+    },
+    "chainlink": {
+      "drivers": [
+        "Využití jinými aplikacemi",
+        "Partnerství",
+        "Nálada na trhu"
+      ],
+      "about": "Chainlink dodává blockchainům data z reálného světa a LINK je jeho mince."
+    },
+    "cocoa": {
+      "uses": [
+        "Čokoláda a cukrovinky",
+        "Kosmetika"
+      ],
+      "drivers": [
+        "Sklizně v Pobřeží Slonoviny a Ghaně",
+        "Nemoci a počasí",
+        "Poptávka po čokoládě"
+      ],
+      "about": "Termínové kontrakty na kakao sledují cenu kakaových bobů, uváděnou v amerických dolarech za metrickou tunu."
+    },
+    "brent-oil": {
+      "drivers": [
+        "Rozhodnutí OPEC+ o produkci",
+        "Globální poptávka, zejména z Číny a Indie",
+        "Konflikty a sankce v těžebních regionech"
+      ],
+      "about": "Brent je globální referenční ukazatel pro ropu. Cena se uvádí za barel a určuje cenu většiny ropy obchodované mimo USA.",
+      "uses": [
+        "Benzín, nafta a letecké palivo",
+        "Plasty a chemikálie"
+      ]
+    },
+    "natural-gas": {
+      "drivers": [
+        "Počasí a poptávka po vytápění",
+        "Úrovně zásob a těžba",
+        "Export zkapalněného zemního plynu (LNG)"
+      ],
+      "about": "Zemní plyn je zde uváděn jako americká cena Henry Hub za MMBtu. Slouží k vytápění, výrobě elektřiny a v průmyslu.",
+      "uses": [
+        "Výroba elektřiny",
+        "Vytápění a vaření v domácnostech",
+        "Hnojiva a chemikálie"
+      ]
+    },
+    "rice": {
+      "about": "Neloupaná rýže je základní potravina pro miliardy lidí. Cena se uvádí za hundredweight (asi 45 kg) na burze v Chicagu.",
+      "drivers": [
+        "Monzunové počasí a podmínky sklizně v Asii",
+        "Exportní pravidla Indie, Thajska a Vietnamu",
+        "Zásoby a ceny potravin"
+      ],
+      "uses": [
+        "Potraviny"
+      ]
+    },
+    "silver": {
+      "drivers": [
+        "Průmyslová poptávka od solárních panelů a elektroniky",
+        "Cena zlata a americký dolar",
+        "Investiční poptávka po slitcích a mincích"
+      ],
+      "uses": [
+        "Šperky a stříbrné příbory",
+        "Solární panely a elektronika",
+        "Investiční slitky a mince"
+      ],
+      "about": "Stříbro je zároveň drahý i průmyslový kov. Cena se uvádí za trojskou unci a prodává se jako slitky, mince a šperky v ryzostech jako 999, 925 a 800."
+    },
+    "ethereum": {
+      "about": "Ethereum je blockchain pro chytré smlouvy a aplikace a jeho mince ether je druhou největší kryptoměnou.",
+      "drivers": [
+        "Využívání aplikací Ethereum",
+        "Aktualizace sítě a poplatky",
+        "Nálada na trhu"
+      ]
+    },
+    "dax": {
+      "drivers": [
+        "Zisky firem",
+        "Úrokové sazby a inflace",
+        "Ekonomické a politické zprávy"
+      ],
+      "about": "DAX sleduje 40 velkých německých firem kotovaných ve Frankfurtu."
+    },
+    "sp500": {
+      "about": "S&P 500 sleduje 500 největších amerických firem a je hlavním měřítkem amerického akciového trhu.",
+      "drivers": [
+        "Zisky firem",
+        "Úrokové sazby a inflace",
+        "Ekonomické a politické zprávy"
+      ]
+    },
+    "tsx": {
+      "drivers": [
+        "Zisky firem",
+        "Úrokové sazby a inflace",
+        "Ekonomické a politické zprávy"
+      ],
+      "about": "S&P/TSX Composite sleduje hlavní firmy kotované na Torontské burze."
+    },
+    "lead": {
+      "drivers": [
+        "Poptávka z automobilů a baterií",
+        "Nabídka z recyklace",
+        "Těžba a environmentální předpisy"
+      ],
+      "uses": [
+        "Autobaterie",
+        "Stínění proti záření",
+        "Kabely a slitiny"
+      ],
+      "about": "Olovo je těžký kov používaný hlavně v autobateriích. Cena se uvádí za metrickou tunu."
+    },
+    "cardano": {
+      "drivers": [
+        "Pokrok ve vývoji",
+        "Stakování",
+        "Nálada na trhu"
+      ],
+      "about": "Cardano je blockchain s proof-of-stake a ADA je jeho mince."
+    },
+    "gold": {
+      "uses": [
+        "Šperky a dárky",
+        "Investiční slitky a mince",
+        "Elektronika a zubní lékařství"
+      ],
+      "drivers": [
+        "Úrokové sazby a americký dolar",
+        "Inflace a ekonomická nebo politická nejistota",
+        "Nákupy centrálních bank a investiční poptávka"
+      ],
+      "about": "Zlato je nejrozšířenější drahý kov a tradiční úložiště hodnoty. Cena se celosvětově uvádí za trojskou unci a na mnoha místních trzích za gram nebo tolu. Šperky se prodávají podle ryzosti v karátech, od 10K do 24K."
+    },
+    "nikkei-225": {
+      "about": "Nikkei 225 sleduje 225 velkých firem kotovaných v Tokiu.",
+      "drivers": [
+        "Zisky firem",
+        "Úrokové sazby a inflace",
+        "Ekonomické a politické zprávy"
+      ]
+    },
+    "dogecoin": {
+      "about": "Dogecoin vznikl jako vtip a stal se jednou z nejobchodovanějších kryptoměn.",
+      "drivers": [
+        "Pozornost na sociálních sítích",
+        "Nálada na trhu",
+        "Přijetí jako platební prostředek"
+      ]
+    },
+    "shanghai": {
+      "about": "Shanghai Composite sleduje všechny akcie kotované na šanghajské burze.",
+      "drivers": [
+        "Zisky firem",
+        "Úrokové sazby a inflace",
+        "Ekonomické a politické zprávy"
+      ]
+    },
+    "bnb": {
+      "drivers": [
+        "Aktivita na burze a poplatky",
+        "Spalování tokenů",
+        "Regulace"
+      ],
+      "about": "BNB je mince řetězce BNB Chain a ekosystému burzy Binance."
+    },
+    "palladium": {
+      "drivers": [
+        "Výroba aut a emisní předpisy",
+        "Těžba z Ruska a Jižní Afriky",
+        "Nahrazování platinou"
+      ],
+      "uses": [
+        "Katalyzátory",
+        "Elektronika",
+        "Zubní lékařství a šperky"
+      ],
+      "about": "Palladium je vzácný drahý kov používaný hlavně v katalyzátorech benzinových aut. Cena se uvádí za trojskou unci."
+    },
+    "bitcoin": {
+      "about": "Bitcoin je první a největší kryptoměna. Obchoduje se nepřetržitě na burzách a jeho množství je omezeno na 21 milionů mincí.",
+      "drivers": [
+        "Poptávka investorů a toky do ETF",
+        "Úrokové sazby a apetit k riziku",
+        "Regulace a zprávy"
+      ]
+    },
+    "tasi": {
+      "drivers": [
+        "Zisky firem",
+        "Úrokové sazby a inflace",
+        "Ekonomické a politické zprávy"
+      ],
+      "about": "Tadawul All Share Index sleduje všechny firmy kotované na saúdskoarabské burze."
+    },
+    "cotton": {
+      "drivers": [
+        "Počasí v USA, Indii a Číně",
+        "Poptávka textilního průmyslu",
+        "Ceny ropy a měny"
+      ],
+      "uses": [
+        "Oblečení a textil"
+      ],
+      "about": "Termínové kontrakty na bavlnu sledují světovou cenu surové bavlny, uváděnou v amerických dolarech za libru."
+    },
+    "solana": {
+      "drivers": [
+        "Aktivita aplikací a tokenů",
+        "Spolehlivost sítě",
+        "Nálada na trhu"
+      ],
+      "about": "Solana je rychlý blockchain pro aplikace a platby a SOL je jeho mince."
+    },
+    "kospi": {
+      "drivers": [
+        "Zisky firem",
+        "Úrokové sazby a inflace",
+        "Ekonomické a politické zprávy"
+      ],
+      "about": "KOSPI sleduje všechny kmenové akcie na korejské burze."
+    },
+    "cobalt": {
+      "drivers": [
+        "Poptávka po elektromobilech a bateriích",
+        "Těžba v Kongu a exportní pravidla",
+        "Změny v chemii baterií"
+      ],
+      "about": "Kobalt je kov pro baterie, těžený hlavně v Demokratické republice Kongo. Cena se uvádí za metrickou tunu.",
+      "uses": [
+        "Baterie",
+        "Superslitiny",
+        "Magnety"
+      ]
+    },
+    "xrp": {
+      "drivers": [
+        "Soudní a regulační zprávy",
+        "Partnerství s bankami a platebními firmami",
+        "Nálada na trhu"
+      ],
+      "about": "XRP je kryptoměna pro rychlé mezinárodní platby v síti XRP Ledger."
+    },
+    "nasdaq": {
+      "about": "Nasdaq Composite sleduje tisíce akcií kotovaných na Nasdaqu, s velkou váhou technologických firem.",
+      "drivers": [
+        "Zisky firem",
+        "Úrokové sazby a inflace",
+        "Ekonomické a politické zprávy"
+      ]
+    },
+    "platinum": {
+      "uses": [
+        "Katalyzátory",
+        "Šperky",
+        "Chemický průmysl a vodíkové technologie"
+      ],
+      "drivers": [
+        "Poptávka po katalyzátorech v automobilech",
+        "Těžba, hlavně v Jižní Africe a Rusku",
+        "Investiční poptávka a cena zlata"
+      ],
+      "about": "Platina je vzácný, hustý drahý kov, který byl v mnoha obdobích na váhu cennější než zlato. Cena se uvádí za trojskou unci."
+    },
+    "lithium": {
+      "about": "Uhličitan lithný je hlavní surovina pro dobíjecí baterie. Zobrazená cena platí pro uhličitan bateriové kvality v Číně, přepočtená na americké dolary za metrickou tunu.",
+      "uses": [
+        "Baterie elektromobilů",
+        "Telefony a notebooky",
+        "Ukládání energie"
+      ],
+      "drivers": [
+        "Prodeje elektromobilů",
+        "Nová těžba a rafinérie",
+        "Vládní politika k bateriím"
+      ]
+    },
+    "dow-jones": {
+      "about": "Dow Jones Industrial Average sleduje 30 velkých amerických firem.",
+      "drivers": [
+        "Zisky firem",
+        "Úrokové sazby a inflace",
+        "Ekonomické a politické zprávy"
+      ]
+    },
+    "iron-ore": {
+      "drivers": [
+        "Výroba oceli v Číně",
+        "Nabídka z Austrálie a Brazílie",
+        "Výdaje na nemovitosti a infrastrukturu"
+      ],
+      "uses": [
+        "Výroba oceli"
+      ],
+      "about": "Železná ruda je hlavní surovina pro výrobu oceli. Zobrazená cena platí pro rudu s obsahem 62 % železa dodanou do Číny, za metrickou tunu."
+    },
+    "bovespa": {
+      "about": "Bovespa sleduje hlavní firmy na brazilské burze B3.",
+      "drivers": [
+        "Zisky firem",
+        "Úrokové sazby a inflace",
+        "Ekonomické a politické zprávy"
+      ]
+    },
+    "euro-stoxx-50": {
+      "about": "Euro Stoxx 50 sleduje 50 velkých firem z eurozóny.",
+      "drivers": [
+        "Zisky firem",
+        "Úrokové sazby a inflace",
+        "Ekonomické a politické zprávy"
+      ]
+    },
+    "uranium": {
+      "uses": [
+        "Jaderná energie",
+        "Lékařské izotopy"
+      ],
+      "about": "Uran je palivo jaderných elektráren. Cena se uvádí v amerických dolarech za libru U3O8.",
+      "drivers": [
+        "Znovuspouštění elektráren a nové reaktory",
+        "Těžba, hlavně v Kazachstánu a Kanadě",
+        "Státní zásoby a sankce"
+      ]
+    },
+    "corn": {
+      "drivers": [
+        "Sklizně v USA a Brazílii",
+        "Poptávka po etanolu a krmivu",
+        "Počasí a export"
+      ],
+      "about": "Kukuřice je hlavní krmná a potravinářská obilovina a zdroj etanolu. Cena se uvádí za bušl na burze v Chicagu.",
+      "uses": [
+        "Krmivo pro zvířata",
+        "Etanolové palivo",
+        "Potraviny a sirupy"
+      ]
+    },
+    "ftse-100": {
+      "drivers": [
+        "Zisky firem",
+        "Úrokové sazby a inflace",
+        "Ekonomické a politické zprávy"
+      ],
+      "about": "FTSE 100 sleduje 100 největších firem kotovaných v Londýně."
+    },
+    "copper": {
+      "drivers": [
+        "Poptávka ze stavebnictví a výroby, zejména v Číně",
+        "Těžba a zásoby",
+        "Americký dolar a obchodní politika"
+      ],
+      "about": "Měď je hlavní průmyslový kov. Cena se uvádí za metrickou tunu a sleduje se jako ukazatel zdraví globální ekonomiky.",
+      "uses": [
+        "Elektrické vedení a rozvodné sítě",
+        "Stavebnictví a instalace",
+        "Elektromobily a obnovitelné zdroje"
+      ]
+    },
+    "steel": {
+      "uses": [
+        "Budovy a mosty",
+        "Automobily a stroje"
+      ],
+      "drivers": [
+        "Poptávka ze stavebnictví",
+        "Náklady na železnou rudu a koks",
+        "Vládní limity výroby"
+      ],
+      "about": "Ocel je slitina železa používaná prakticky ve všech odvětvích. Zobrazená cena platí pro betonářskou výztuž v Číně, přepočtenou na americké dolary za metrickou tunu."
+    },
+    "lumber": {
+      "about": "Termínové kontrakty na řezivo sledují cenu měkkého dřeva používaného ke stavbě domů, uváděnou za 1 000 board feet.",
+      "drivers": [
+        "Zahájené stavby domů a hypoteční sazby",
+        "Výroba pil a lesní požáry",
+        "Obchodní cla mezi USA a Kanadou"
+      ],
+      "uses": [
+        "Krovy a konstrukce domů",
+        "Nábytek a obaly"
+      ]
+    },
+    "tron": {
+      "drivers": [
+        "Aktivita převodů stablecoinů",
+        "Poplatky v síti",
+        "Nálada na trhu"
+      ],
+      "about": "TRON je blockchain široce používaný pro převody stablecoinů a TRX je jeho mince."
+    },
+    "cac-40": {
+      "drivers": [
+        "Zisky firem",
+        "Úrokové sazby a inflace",
+        "Ekonomické a politické zprávy"
+      ],
+      "about": "CAC 40 sleduje 40 velkých firem kotovaných v Paříži."
+    },
+    "polkadot": {
+      "drivers": [
+        "Vývoj sítě",
+        "Stakování",
+        "Nálada na trhu"
+      ],
+      "about": "Polkadot propojuje mnoho blockchainů a DOT je jeho mince."
+    },
+    "nickel": {
+      "about": "Nikl je kov používaný k výrobě nerezavé oceli a baterií. Cena se uvádí za metrickou tunu na London Metal Exchange.",
+      "drivers": [
+        "Poptávka po nerezavé oceli",
+        "Poptávka po bateriích pro elektromobily",
+        "Nabídka z Indonésie a Filipín"
+      ],
+      "uses": [
+        "Nerezavá ocel",
+        "Baterie",
+        "Slitiny"
+      ]
+    },
+    "egx30": {
+      "about": "EGX 30 sleduje 30 nejaktivnějších firem na egyptské burze.",
+      "drivers": [
+        "Zisky firem",
+        "Úrokové sazby a inflace",
+        "Ekonomické a politické zprávy"
+      ]
+    },
+    "sugar": {
+      "drivers": [
+        "Sklizně cukrové třtiny v Brazílii a Indii",
+        "Poptávka po etanolu v Brazílii",
+        "Počasí a měny"
+      ],
+      "uses": [
+        "Potraviny a nápoje",
+        "Etanol"
+      ],
+      "about": "Termínové kontrakty na surový cukr sledují světovou cenu cukru, uváděnou v amerických dolarech za libru."
+    },
+    "nifty-50": {
+      "drivers": [
+        "Zisky firem",
+        "Úrokové sazby a inflace",
+        "Ekonomické a politické zprávy"
+      ],
+      "about": "Nifty 50 sleduje 50 velkých firem na National Stock Exchange of India."
+    },
+    "sensex": {
+      "drivers": [
+        "Zisky firem",
+        "Úrokové sazby a inflace",
+        "Ekonomické a politické zprávy"
+      ],
+      "about": "Sensex sleduje 30 velkých firem na Bombay Stock Exchange."
+    },
+    "hang-seng": {
+      "about": "Index Hang Seng sleduje největší firmy kotované v Hongkongu.",
+      "drivers": [
+        "Zisky firem",
+        "Úrokové sazby a inflace",
+        "Ekonomické a politické zprávy"
+      ]
+    }
   },
-  "bist-100": {
-   "about": "BIST 100 sleduje 100 největších firem na burze Borsa Istanbul.",
-   "drivers": [
-    "Zisky firem",
-    "Úrokové sazby a inflace",
-    "Ekonomické a politické zprávy"
-   ]
+  "kw": {
+    "world": "světová",
+    "price": "cena",
+    "convert": "převodník",
+    "live": "živě",
+    "used": "použité",
+    "per_gram": "za gram",
+    "chart": "graf",
+    "rate": "kurz",
+    "history": "historie",
+    "today": "dnes",
+    "forecast": "prognóza",
+    "calculator": "kalkulačka",
+    "bar": "slitek",
+    "karat": "ryzost",
+    "ounce": "unce",
+    "zakat": "zakát",
+    "news": "zprávy",
+    "scrap": "šrot",
+    "jewelry": "šperky",
+    "futures": "futures"
   },
-  "litecoin": {
-   "drivers": [
-    "Cena Bitcoinu",
-    "Přijetí jako platební prostředek",
-    "Nálada na trhu"
-   ],
-   "about": "Litecoin patří mezi nejstarší kryptoměny a vznikl pro rychlejší platby než Bitcoin."
+  "assets": {
+    "tsx": "S&P/TSX Composite",
+    "nifty-50": "Nifty 50",
+    "dax": "DAX",
+    "euro-stoxx-50": "Euro Stoxx 50",
+    "coconut-oil": "Kokosový olej",
+    "aluminum": "Hliník",
+    "iron-ore": "Železná ruda",
+    "soybeans": "Sójové boby",
+    "plywood": "Překližka",
+    "lead": "Olovo",
+    "gasoline": "Benzín",
+    "rapeseed-oil": "Řepkový olej",
+    "fish-meal": "Rybí moučka",
+    "cocoa": "Kakao",
+    "asx-200": "ASX 200",
+    "zinc": "Zinek",
+    "soybean-meal": "Sójový šrot",
+    "tasi": "Tadawul All Share (TASI)",
+    "natural-gas": "Zemní plyn",
+    "milk": "Mléko (třída III)",
+    "lean-hogs": "Libové vepřové",
+    "live-cattle": "Živý skot",
+    "tea": "Čaj",
+    "dap": "Hnojivo DAP",
+    "silver": "Stříbro",
+    "rubber": "Přírodní kaučuk",
+    "heating-oil": "Topný olej",
+    "urea": "Močovinové hnojivo",
+    "corn": "Kukuřice",
+    "wti-oil": "Ropa WTI",
+    "bist-100": "BIST 100",
+    "orange-juice": "Pomerančový džus",
+    "wheat": "Pšenice",
+    "kospi": "KOSPI",
+    "potash": "Draslík (chlorid draselný)",
+    "cardano": "Cardano",
+    "brent-oil": "Ropa Brent",
+    "sugar": "Cukr",
+    "lithium": "Lithium",
+    "litecoin": "Litecoin",
+    "bnb": "BNB",
+    "coffee": "Káva",
+    "orange": "Pomeranče",
+    "tron": "TRON",
+    "egx30": "EGX 30",
+    "chainlink": "Chainlink",
+    "palladium": "Paladium",
+    "copper": "Měď",
+    "chicken": "Kuřecí maso",
+    "dogecoin": "Dogecoin",
+    "coal": "Uhlí (Newcastle)",
+    "xrp": "XRP",
+    "sunflower-oil": "Slunečnicový olej",
+    "sp500": "S&P 500",
+    "nikkei-225": "Nikkei 225",
+    "avalanche": "Avalanche",
+    "cac-40": "CAC 40",
+    "sensex": "Sensex",
+    "sawnwood": "Řezivo (Malajsie)",
+    "platinum": "Platina",
+    "tin": "Cín",
+    "ethereum": "Ethereum",
+    "ftse-100": "FTSE 100",
+    "rice": "Rýže",
+    "nickel": "Nikl",
+    "feeder-cattle": "Krmný skot",
+    "beef": "Hovězí maso",
+    "gold": "Zlato",
+    "steel": "Ocel",
+    "cobalt": "Kobalt",
+    "nasdaq": "Nasdaq Composite",
+    "soybean-oil": "Sójový olej",
+    "polkadot": "Polkadot",
+    "palm-oil": "Palmový olej",
+    "shanghai": "Shanghai Composite",
+    "hang-seng": "Hang Seng",
+    "bitcoin": "Bitcoin",
+    "bovespa": "Bovespa",
+    "cotton": "Bavlna",
+    "lumber": "Řezivo",
+    "solana": "Solana",
+    "phosphate-rock": "Fosfátová hornina",
+    "banana": "Banány",
+    "uranium": "Uran",
+    "dow-jones": "Dow Jones",
+    "oats": "Oves",
+    "steel-hrc": "Ocel válcovaná za tepla (HRC)"
   },
-  "zinc": {
-   "drivers": [
-    "Poptávka z oceli a stavebnictví",
-    "Těžba a výkon tavíren",
-    "Ceny energií v Evropě a Číně"
-   ],
-   "about": "Zinek se používá hlavně ke galvanizaci oceli proti korozi. Cena se uvádí za metrickou tunu.",
-   "uses": [
-    "Galvanizace oceli",
-    "Mosaz a slitiny",
-    "Baterie"
-   ]
-  },
-  "aluminum": {
-   "uses": [
-    "Obaly a plechovky",
-    "Automobily a letadla",
-    "Stavebnictví"
-   ],
-   "about": "Hliník je lehký, široce používaný kov vyráběný z bauxitu s velkou spotřebou elektřiny. Cena se uvádí za metrickou tunu.",
-   "drivers": [
-    "Náklady na energii při tavení",
-    "Poptávka z automobilového průmyslu, obalů a stavebnictví",
-    "Výroba v Číně a obchodní cla"
-   ]
-  },
-  "avalanche": {
-   "about": "Avalanche je rychlá blockchainová platforma a AVAX je jeho mince.",
-   "drivers": [
-    "Aktivita aplikací",
-    "Aktualizace sítě",
-    "Nálada na trhu"
-   ]
-  },
-  "gasoline": {
-   "uses": [
-    "Palivo do automobilů"
-   ],
-   "drivers": [
-    "Cena ropy",
-    "Výkon rafinerií a sezóna jízdy",
-    "Zásoby a předpisy"
-   ],
-   "about": "Benzínové termínové kontrakty sledují velkoobchodní ceny benzínu v amerických dolarech za galon."
-  },
-  "tin": {
-   "uses": [
-    "Pájka pro elektroniku",
-    "Konzervy",
-    "Chemikálie"
-   ],
-   "drivers": [
-    "Poptávka z elektroniky a čipů",
-    "Těžba z Indonésie, Myanmaru a Peru",
-    "Zásoby a obchodní pravidla"
-   ],
-   "about": "Cín je vzácný kov používaný hlavně jako pájka v elektronice. Cena se uvádí za metrickou tunu."
-  },
-  "coffee": {
-   "drivers": [
-    "Počasí v Brazílii a Kolumbii",
-    "Zásoby a export",
-    "Měny a poptávka"
-   ],
-   "about": "Termínové kontrakty na arabiku sledují světovou cenu kávových zrn, uváděnou v amerických dolarech za libru.",
-   "uses": [
-    "Kávové nápoje"
-   ]
-  },
-  "wti-oil": {
-   "about": "WTI je americký referenční ukazatel pro ropu. Cena se uvádí za barel a dodává se v Cushingu v Oklahomě.",
-   "drivers": [
-    "Rozhodnutí OPEC a produkce USA",
-    "Globální hospodářský růst",
-    "Zásoby, geopolitika a americký dolar"
-   ],
-   "uses": [
-    "Benzín, nafta a letecké palivo",
-    "Plasty a chemikálie"
-   ]
-  },
-  "heating-oil": {
-   "drivers": [
-    "Cena ropy",
-    "Zimní počasí",
-    "Poptávka po naftě od kamionů a průmyslu"
-   ],
-   "about": "Termínové kontrakty na topný olej sledují velkoobchodní ceny nafty a topného oleje v amerických dolarech za galon.",
-   "uses": [
-    "Vytápění domů",
-    "Motorová nafta"
-   ]
-  },
-  "wheat": {
-   "drivers": [
-    "Počasí v hlavních pěstitelských oblastech",
-    "Export z Ruska, Ukrajiny, USA a EU",
-    "Zásoby, ceny energií a americký dolar"
-   ],
-   "uses": [
-    "Chléb, těstoviny a mouka",
-    "Krmivo pro zvířata"
-   ],
-   "about": "Pšenice je jedna z hlavních světových potravinářských obilovin. Cena se uvádí za bušl na burze v Chicagu."
-  },
-  "soybeans": {
-   "drivers": [
-    "Sklizně v USA, Brazílii a Argentině",
-    "Dovozní poptávka z Číny",
-    "Politika biopaliv"
-   ],
-   "about": "Sójové boby se zpracovávají na olej a šrot. Cena se uvádí za bušl na burze v Chicagu.",
-   "uses": [
-    "Jedlý olej",
-    "Krmivo pro zvířata",
-    "Bionafta"
-   ]
-  },
-  "chainlink": {
-   "drivers": [
-    "Využití jinými aplikacemi",
-    "Partnerství",
-    "Nálada na trhu"
-   ],
-   "about": "Chainlink dodává blockchainům data z reálného světa a LINK je jeho mince."
-  },
-  "cocoa": {
-   "uses": [
-    "Čokoláda a cukrovinky",
-    "Kosmetika"
-   ],
-   "drivers": [
-    "Sklizně v Pobřeží Slonoviny a Ghaně",
-    "Nemoci a počasí",
-    "Poptávka po čokoládě"
-   ],
-   "about": "Termínové kontrakty na kakao sledují cenu kakaových bobů, uváděnou v amerických dolarech za metrickou tunu."
-  },
-  "brent-oil": {
-   "drivers": [
-    "Rozhodnutí OPEC+ o produkci",
-    "Globální poptávka, zejména z Číny a Indie",
-    "Konflikty a sankce v těžebních regionech"
-   ],
-   "about": "Brent je globální referenční ukazatel pro ropu. Cena se uvádí za barel a určuje cenu většiny ropy obchodované mimo USA.",
-   "uses": [
-    "Benzín, nafta a letecké palivo",
-    "Plasty a chemikálie"
-   ]
-  },
-  "natural-gas": {
-   "drivers": [
-    "Počasí a poptávka po vytápění",
-    "Úrovně zásob a těžba",
-    "Export zkapalněného zemního plynu (LNG)"
-   ],
-   "about": "Zemní plyn je zde uváděn jako americká cena Henry Hub za MMBtu. Slouží k vytápění, výrobě elektřiny a v průmyslu.",
-   "uses": [
-    "Výroba elektřiny",
-    "Vytápění a vaření v domácnostech",
-    "Hnojiva a chemikálie"
-   ]
-  },
-  "rice": {
-   "about": "Neloupaná rýže je základní potravina pro miliardy lidí. Cena se uvádí za hundredweight (asi 45 kg) na burze v Chicagu.",
-   "drivers": [
-    "Monzunové počasí a podmínky sklizně v Asii",
-    "Exportní pravidla Indie, Thajska a Vietnamu",
-    "Zásoby a ceny potravin"
-   ],
-   "uses": [
-    "Potraviny"
-   ]
-  },
-  "silver": {
-   "drivers": [
-    "Průmyslová poptávka od solárních panelů a elektroniky",
-    "Cena zlata a americký dolar",
-    "Investiční poptávka po slitcích a mincích"
-   ],
-   "uses": [
-    "Šperky a stříbrné příbory",
-    "Solární panely a elektronika",
-    "Investiční slitky a mince"
-   ],
-   "about": "Stříbro je zároveň drahý i průmyslový kov. Cena se uvádí za trojskou unci a prodává se jako slitky, mince a šperky v ryzostech jako 999, 925 a 800."
-  },
-  "ethereum": {
-   "about": "Ethereum je blockchain pro chytré smlouvy a aplikace a jeho mince ether je druhou největší kryptoměnou.",
-   "drivers": [
-    "Využívání aplikací Ethereum",
-    "Aktualizace sítě a poplatky",
-    "Nálada na trhu"
-   ]
-  },
-  "dax": {
-   "drivers": [
-    "Zisky firem",
-    "Úrokové sazby a inflace",
-    "Ekonomické a politické zprávy"
-   ],
-   "about": "DAX sleduje 40 velkých německých firem kotovaných ve Frankfurtu."
-  },
-  "sp500": {
-   "about": "S&P 500 sleduje 500 největších amerických firem a je hlavním měřítkem amerického akciového trhu.",
-   "drivers": [
-    "Zisky firem",
-    "Úrokové sazby a inflace",
-    "Ekonomické a politické zprávy"
-   ]
-  },
-  "tsx": {
-   "drivers": [
-    "Zisky firem",
-    "Úrokové sazby a inflace",
-    "Ekonomické a politické zprávy"
-   ],
-   "about": "S&P/TSX Composite sleduje hlavní firmy kotované na Torontské burze."
-  },
-  "lead": {
-   "drivers": [
-    "Poptávka z automobilů a baterií",
-    "Nabídka z recyklace",
-    "Těžba a environmentální předpisy"
-   ],
-   "uses": [
-    "Autobaterie",
-    "Stínění proti záření",
-    "Kabely a slitiny"
-   ],
-   "about": "Olovo je těžký kov používaný hlavně v autobateriích. Cena se uvádí za metrickou tunu."
-  },
-  "cardano": {
-   "drivers": [
-    "Pokrok ve vývoji",
-    "Stakování",
-    "Nálada na trhu"
-   ],
-   "about": "Cardano je blockchain s proof-of-stake a ADA je jeho mince."
-  },
-  "gold": {
-   "uses": [
-    "Šperky a dárky",
-    "Investiční slitky a mince",
-    "Elektronika a zubní lékařství"
-   ],
-   "drivers": [
-    "Úrokové sazby a americký dolar",
-    "Inflace a ekonomická nebo politická nejistota",
-    "Nákupy centrálních bank a investiční poptávka"
-   ],
-   "about": "Zlato je nejrozšířenější drahý kov a tradiční úložiště hodnoty. Cena se celosvětově uvádí za trojskou unci a na mnoha místních trzích za gram nebo tolu. Šperky se prodávají podle ryzosti v karátech, od 10K do 24K."
-  },
-  "nikkei-225": {
-   "about": "Nikkei 225 sleduje 225 velkých firem kotovaných v Tokiu.",
-   "drivers": [
-    "Zisky firem",
-    "Úrokové sazby a inflace",
-    "Ekonomické a politické zprávy"
-   ]
-  },
-  "dogecoin": {
-   "about": "Dogecoin vznikl jako vtip a stal se jednou z nejobchodovanějších kryptoměn.",
-   "drivers": [
-    "Pozornost na sociálních sítích",
-    "Nálada na trhu",
-    "Přijetí jako platební prostředek"
-   ]
-  },
-  "shanghai": {
-   "about": "Shanghai Composite sleduje všechny akcie kotované na šanghajské burze.",
-   "drivers": [
-    "Zisky firem",
-    "Úrokové sazby a inflace",
-    "Ekonomické a politické zprávy"
-   ]
-  },
-  "bnb": {
-   "drivers": [
-    "Aktivita na burze a poplatky",
-    "Spalování tokenů",
-    "Regulace"
-   ],
-   "about": "BNB je mince řetězce BNB Chain a ekosystému burzy Binance."
-  },
-  "palladium": {
-   "drivers": [
-    "Výroba aut a emisní předpisy",
-    "Těžba z Ruska a Jižní Afriky",
-    "Nahrazování platinou"
-   ],
-   "uses": [
-    "Katalyzátory",
-    "Elektronika",
-    "Zubní lékařství a šperky"
-   ],
-   "about": "Palladium je vzácný drahý kov používaný hlavně v katalyzátorech benzinových aut. Cena se uvádí za trojskou unci."
-  },
-  "bitcoin": {
-   "about": "Bitcoin je první a největší kryptoměna. Obchoduje se nepřetržitě na burzách a jeho množství je omezeno na 21 milionů mincí.",
-   "drivers": [
-    "Poptávka investorů a toky do ETF",
-    "Úrokové sazby a apetit k riziku",
-    "Regulace a zprávy"
-   ]
-  },
-  "tasi": {
-   "drivers": [
-    "Zisky firem",
-    "Úrokové sazby a inflace",
-    "Ekonomické a politické zprávy"
-   ],
-   "about": "Tadawul All Share Index sleduje všechny firmy kotované na saúdskoarabské burze."
-  },
-  "cotton": {
-   "drivers": [
-    "Počasí v USA, Indii a Číně",
-    "Poptávka textilního průmyslu",
-    "Ceny ropy a měny"
-   ],
-   "uses": [
-    "Oblečení a textil"
-   ],
-   "about": "Termínové kontrakty na bavlnu sledují světovou cenu surové bavlny, uváděnou v amerických dolarech za libru."
-  },
-  "solana": {
-   "drivers": [
-    "Aktivita aplikací a tokenů",
-    "Spolehlivost sítě",
-    "Nálada na trhu"
-   ],
-   "about": "Solana je rychlý blockchain pro aplikace a platby a SOL je jeho mince."
-  },
-  "kospi": {
-   "drivers": [
-    "Zisky firem",
-    "Úrokové sazby a inflace",
-    "Ekonomické a politické zprávy"
-   ],
-   "about": "KOSPI sleduje všechny kmenové akcie na korejské burze."
-  },
-  "cobalt": {
-   "drivers": [
-    "Poptávka po elektromobilech a bateriích",
-    "Těžba v Kongu a exportní pravidla",
-    "Změny v chemii baterií"
-   ],
-   "about": "Kobalt je kov pro baterie, těžený hlavně v Demokratické republice Kongo. Cena se uvádí za metrickou tunu.",
-   "uses": [
-    "Baterie",
-    "Superslitiny",
-    "Magnety"
-   ]
-  },
-  "xrp": {
-   "drivers": [
-    "Soudní a regulační zprávy",
-    "Partnerství s bankami a platebními firmami",
-    "Nálada na trhu"
-   ],
-   "about": "XRP je kryptoměna pro rychlé mezinárodní platby v síti XRP Ledger."
-  },
-  "nasdaq": {
-   "about": "Nasdaq Composite sleduje tisíce akcií kotovaných na Nasdaqu, s velkou váhou technologických firem.",
-   "drivers": [
-    "Zisky firem",
-    "Úrokové sazby a inflace",
-    "Ekonomické a politické zprávy"
-   ]
-  },
-  "platinum": {
-   "uses": [
-    "Katalyzátory",
-    "Šperky",
-    "Chemický průmysl a vodíkové technologie"
-   ],
-   "drivers": [
-    "Poptávka po katalyzátorech v automobilech",
-    "Těžba, hlavně v Jižní Africe a Rusku",
-    "Investiční poptávka a cena zlata"
-   ],
-   "about": "Platina je vzácný, hustý drahý kov, který byl v mnoha obdobích na váhu cennější než zlato. Cena se uvádí za trojskou unci."
-  },
-  "lithium": {
-   "about": "Uhličitan lithný je hlavní surovina pro dobíjecí baterie. Zobrazená cena platí pro uhličitan bateriové kvality v Číně, přepočtená na americké dolary za metrickou tunu.",
-   "uses": [
-    "Baterie elektromobilů",
-    "Telefony a notebooky",
-    "Ukládání energie"
-   ],
-   "drivers": [
-    "Prodeje elektromobilů",
-    "Nová těžba a rafinérie",
-    "Vládní politika k bateriím"
-   ]
-  },
-  "dow-jones": {
-   "about": "Dow Jones Industrial Average sleduje 30 velkých amerických firem.",
-   "drivers": [
-    "Zisky firem",
-    "Úrokové sazby a inflace",
-    "Ekonomické a politické zprávy"
-   ]
-  },
-  "iron-ore": {
-   "drivers": [
-    "Výroba oceli v Číně",
-    "Nabídka z Austrálie a Brazílie",
-    "Výdaje na nemovitosti a infrastrukturu"
-   ],
-   "uses": [
-    "Výroba oceli"
-   ],
-   "about": "Železná ruda je hlavní surovina pro výrobu oceli. Zobrazená cena platí pro rudu s obsahem 62 % železa dodanou do Číny, za metrickou tunu."
-  },
-  "bovespa": {
-   "about": "Bovespa sleduje hlavní firmy na brazilské burze B3.",
-   "drivers": [
-    "Zisky firem",
-    "Úrokové sazby a inflace",
-    "Ekonomické a politické zprávy"
-   ]
-  },
-  "euro-stoxx-50": {
-   "about": "Euro Stoxx 50 sleduje 50 velkých firem z eurozóny.",
-   "drivers": [
-    "Zisky firem",
-    "Úrokové sazby a inflace",
-    "Ekonomické a politické zprávy"
-   ]
-  },
-  "uranium": {
-   "uses": [
-    "Jaderná energie",
-    "Lékařské izotopy"
-   ],
-   "about": "Uran je palivo jaderných elektráren. Cena se uvádí v amerických dolarech za libru U3O8.",
-   "drivers": [
-    "Znovuspouštění elektráren a nové reaktory",
-    "Těžba, hlavně v Kazachstánu a Kanadě",
-    "Státní zásoby a sankce"
-   ]
-  },
-  "corn": {
-   "drivers": [
-    "Sklizně v USA a Brazílii",
-    "Poptávka po etanolu a krmivu",
-    "Počasí a export"
-   ],
-   "about": "Kukuřice je hlavní krmná a potravinářská obilovina a zdroj etanolu. Cena se uvádí za bušl na burze v Chicagu.",
-   "uses": [
-    "Krmivo pro zvířata",
-    "Etanolové palivo",
-    "Potraviny a sirupy"
-   ]
-  },
-  "ftse-100": {
-   "drivers": [
-    "Zisky firem",
-    "Úrokové sazby a inflace",
-    "Ekonomické a politické zprávy"
-   ],
-   "about": "FTSE 100 sleduje 100 největších firem kotovaných v Londýně."
-  },
-  "copper": {
-   "drivers": [
-    "Poptávka ze stavebnictví a výroby, zejména v Číně",
-    "Těžba a zásoby",
-    "Americký dolar a obchodní politika"
-   ],
-   "about": "Měď je hlavní průmyslový kov. Cena se uvádí za metrickou tunu a sleduje se jako ukazatel zdraví globální ekonomiky.",
-   "uses": [
-    "Elektrické vedení a rozvodné sítě",
-    "Stavebnictví a instalace",
-    "Elektromobily a obnovitelné zdroje"
-   ]
-  },
-  "steel": {
-   "uses": [
-    "Budovy a mosty",
-    "Automobily a stroje"
-   ],
-   "drivers": [
-    "Poptávka ze stavebnictví",
-    "Náklady na železnou rudu a koks",
-    "Vládní limity výroby"
-   ],
-   "about": "Ocel je slitina železa používaná prakticky ve všech odvětvích. Zobrazená cena platí pro betonářskou výztuž v Číně, přepočtenou na americké dolary za metrickou tunu."
-  },
-  "lumber": {
-   "about": "Termínové kontrakty na řezivo sledují cenu měkkého dřeva používaného ke stavbě domů, uváděnou za 1 000 board feet.",
-   "drivers": [
-    "Zahájené stavby domů a hypoteční sazby",
-    "Výroba pil a lesní požáry",
-    "Obchodní cla mezi USA a Kanadou"
-   ],
-   "uses": [
-    "Krovy a konstrukce domů",
-    "Nábytek a obaly"
-   ]
-  },
-  "tron": {
-   "drivers": [
-    "Aktivita převodů stablecoinů",
-    "Poplatky v síti",
-    "Nálada na trhu"
-   ],
-   "about": "TRON je blockchain široce používaný pro převody stablecoinů a TRX je jeho mince."
-  },
-  "cac-40": {
-   "drivers": [
-    "Zisky firem",
-    "Úrokové sazby a inflace",
-    "Ekonomické a politické zprávy"
-   ],
-   "about": "CAC 40 sleduje 40 velkých firem kotovaných v Paříži."
-  },
-  "polkadot": {
-   "drivers": [
-    "Vývoj sítě",
-    "Stakování",
-    "Nálada na trhu"
-   ],
-   "about": "Polkadot propojuje mnoho blockchainů a DOT je jeho mince."
-  },
-  "nickel": {
-   "about": "Nikl je kov používaný k výrobě nerezavé oceli a baterií. Cena se uvádí za metrickou tunu na London Metal Exchange.",
-   "drivers": [
-    "Poptávka po nerezavé oceli",
-    "Poptávka po bateriích pro elektromobily",
-    "Nabídka z Indonésie a Filipín"
-   ],
-   "uses": [
-    "Nerezavá ocel",
-    "Baterie",
-    "Slitiny"
-   ]
-  },
-  "egx30": {
-   "about": "EGX 30 sleduje 30 nejaktivnějších firem na egyptské burze.",
-   "drivers": [
-    "Zisky firem",
-    "Úrokové sazby a inflace",
-    "Ekonomické a politické zprávy"
-   ]
-  },
-  "sugar": {
-   "drivers": [
-    "Sklizně cukrové třtiny v Brazílii a Indii",
-    "Poptávka po etanolu v Brazílii",
-    "Počasí a měny"
-   ],
-   "uses": [
-    "Potraviny a nápoje",
-    "Etanol"
-   ],
-   "about": "Termínové kontrakty na surový cukr sledují světovou cenu cukru, uváděnou v amerických dolarech za libru."
-  },
-  "nifty-50": {
-   "drivers": [
-    "Zisky firem",
-    "Úrokové sazby a inflace",
-    "Ekonomické a politické zprávy"
-   ],
-   "about": "Nifty 50 sleduje 50 velkých firem na National Stock Exchange of India."
-  },
-  "sensex": {
-   "drivers": [
-    "Zisky firem",
-    "Úrokové sazby a inflace",
-    "Ekonomické a politické zprávy"
-   ],
-   "about": "Sensex sleduje 30 velkých firem na Bombay Stock Exchange."
-  },
-  "hang-seng": {
-   "about": "Index Hang Seng sleduje největší firmy kotované v Hongkongu.",
-   "drivers": [
-    "Zisky firem",
-    "Úrokové sazby a inflace",
-    "Ekonomické a politické zprávy"
-   ]
+  "legal": {
+    "about": [
+      "{site} zobrazuje aktuální ceny zlata, stříbra, dalších kovů, energií, zemědělských komodit, akcií, indexů, kryptoměn a měn ve vaší měně, pro mnoho zemí a jazyků.",
+      "Ceny pocházejí z veřejných zdrojů tržních dat a aktualizují se každých několik minut. Některé ceny se přebírají z veřejných stránek nebo ručně a jejich zdroj je uveden.",
+      "Místní maloobchodní odhady přičítají k světové ceně typické daně, zpracovatelské přirážky a marže prodejců. Zdroje a datum jsou uvedeny. Jde o odhady, nikoli o nabídky.",
+      "Nabízíme také kalkulačky hodnoty zlata, zakátu, zisku a jednotek, převodník měn a cenová upozornění."
+    ],
+    "disclaimer": [
+      "{site} není makléř, banka ani finanční poradce a neposkytuje investiční doporučení.",
+      "Místní maloobchodní ceny, prémie za slitky a výkupní částky jsou odhady sestavené z veřejných zdrojů. Prodejny se liší, cenu vždy ověřte u prodejce.",
+      "Minulé výnosy nepředpovídají budoucí výsledky. Investice do kovů, akcií a kryptoměn nesou riziko, včetně ztráty investovaných peněz."
+    ],
+    "privacy": [
+      "Službu Radar Price poskytuje Radar Price. Web nemá žádné účty ani přihlašování. Pokud použijete kontaktní formulář, nastavíte upozornění na cenu nebo si vyžádáte klíč API, ukládáme údaje, které nám poskytnete (například vaši e-mailovou adresu), pouze za účelem provozování dané funkce. Vaše volba jazyka, země a motivu je uložena ve vašem prohlížeči.",
+      "Reklamy, pokud jsou zapnuty, zobrazuje Google AdSense, který může používat cookies k zobrazování relevantních reklam. Můžete je spravovat v nastavení reklam Google.",
+      "Návštěvy počítáme vlastním počítadlem. Při každém zobrazení stránky ukládáme pouze cestu stránky, název webu, ze kterého přicházíte, zemi, typ zařízení a jazyk. Toto počítadlo nikdy neukládá IP adresy, soubory cookie ani nic, co by vás identifikovalo, a statistiky slouží pouze souhrnně ke zlepšení webu.",
+      "Používáme Google Analytics, abychom v souhrnu porozuměli tomu, jak návštěvníci web používají. Google Analytics shromažďuje údaje o používání, jako jsou navštívené stránky, přibližná poloha a typ zařízení a prohlížeče, a pro tento účel nastavuje soubory cookie, a to podle vlastních zásad ochrany osobních údajů společnosti Google. V Evropském hospodářském prostoru, Spojeném království a Švýcarsku je úložiště pro analýzu a reklamu ve výchozím nastavení deaktivováno. Tyto údaje nikdy nepoužíváme k identifikaci jednotlivých návštěvníků a kdykoli se můžete odhlásit pomocí doplňku prohlížeče pro deaktivaci Google Analytics.",
+      "Kontaktní zprávy zaznamenávají také síťovou adresu, ze které byly odeslány, abychom na ně mohli odpovědět a zabránit zneužití. Kdykoli nás můžete požádat o smazání svých údajů — viz stránka pro smazání údajů."
+    ],
+    "cookies": [
+      "Používáme pouze úložiště prohlížeče potřebné k zapamatování jazyka, země a motivu.",
+      "Reklamy, pokud jsou zapnuty, zajišťuje Google AdSense, který může nastavovat cookies k zobrazování relevantních reklam. Můžete to spravovat v nastavení reklam Google.",
+      "Návštěvníkům z regionů, kde je vyžadován souhlas, bude před použitím reklamních cookies položen dotaz.",
+      "Analytické soubory cookie: Google Analytics nastavuje soubory cookie (například _ga) k počítání návštěv a měření toho, jak je web v souhrnu používán. V Evropském hospodářském prostoru, Spojeném království a Švýcarsku zůstávají tyto soubory cookie ve výchozím nastavení deaktivovány."
+    ],
+    "developers": [
+      "Naše API cen je pro malé projekty zdarma. Níže si vytvořte klíč a odešlete jej v hlavičce x-api-key.",
+      "Koncové body: /v1/overview pro všechny ceny a výkonnost, /v1/chart/SYMBOL?days=365 pro historii, /v1/rates pro kurzy měn.",
+      "Bezplatné klíče umožňují 150 požadavků měsíčně. Odpovědi se krátce ukládají do mezipaměti, nevolejte prosím rychleji.",
+      "Při zobrazování našich cen prosím uveďte web jako zdroj."
+    ],
+    "terms": [
+      "Používáním {site} souhlasíte s těmito podmínkami. Web slouží k obecnému informování.",
+      "Ceny, grafy a odhady jsou orientační, mohou být zpožděné nebo chybné a nesmí být jediným podkladem pro obchod nebo nákup.",
+      "Údaje nesmíte kopírovat ve velkém rozsahu ani dále prodávat. Pro automatizovaný přístup použijte naše bezplatné API a uveďte web jako zdroj.",
+      "Kteroukoli část služby můžeme kdykoli změnit nebo ukončit a neodpovídáme za ztráty vzniklé jejím používáním.",
+      "Službu poskytuje Radar Price.",
+      "Pokud si zakoupíte placený tarif API a zrušíte jej, vrátíme vám nevyužitou část aktuálního období v poměru k počtu nevyužitých dnů; den zrušení se počítá jako využitý den. To neplatí, pokud byl tarif odebrán z důvodu porušení těchto podmínek."
+    ],
+    "contact": [
+      "Dotazy, opravy nebo žádosti o spolupráci: použijte kontaktní adresu zveřejněnou na této stránce, jakmile bude web spuštěn.",
+      "Pokud vidíte chybnou cenu, sdělte nám aktivum, zemi a místo, kde jste viděli správnou hodnotu."
+    ],
+    "methodology": [
+      "{site} zveřejňuje ceny kovů, energií, zemědělských komodit, kryptoměn, akciových indexů, akcií a měn ve 215 zemích a 97 jazycích. Tato stránka vysvětluje, odkud čísla pocházejí, jak se počítají místní ceny a jak nakládáme se zpožděními, odhady a chybami — stejná pravidla, na nichž je postaven samotný web.",
+      "Globální referenční ceny pocházejí z veřejných tržních datových kanálů (burzovní futures a spotové reference). Ceny průmyslových kovů se před zobrazením ověřují u více než jednoho veřejného zdroje a ceny kryptoměn pocházejí z veřejných burzovních dat. Pokud kanál nahlásí hodnotu mimo věrohodný rozsah pro dané aktivum, hodnota se automaticky odmítne a zůstává poslední ověřená cena.",
+      "Historie cen je trvale uložena v naší vlastní databázi.",
+      "Místní cena je globální referenční cena přepočtená aktuálním směnným kurzem a vyjádřená v jednotce používané na daném trhu (gram, unce, tola, kilo, barel, litr a další). Zlato se přepočítává přesnou trojskou uncí 31.1034768 gramu a ceny podle karátů jsou cenou čistého kovu škálovanou podle ryzosti (24, 21, 18 a 14 karátů). Směnné kurzy se sbírají spolu se samotnými cenami, takže místní údaj a jeho globální protějšek vždy patří ke stejnému okamžiku.",
+      "Pro 198 zemí zkoumáme, co místní obchodníci a oficiální zdroje skutečně účtují — včetně daní, výrobních poplatků a obvyklých přirážek — a tyto údaje zobrazujeme spolu s jejich zdrojem. Pro ostatní země a pro ceny slitků a mincí, kde zkoumaný údaj neexistuje, zobrazujeme odhad založený na mediánu zkoumaných zemí a označujeme jej jako odhad. Odhad se nikdy neprezentuje jako zkoumaná místní cena.",
+      "Ceny se obnovují každých pár minut, když jsou trhy otevřené, a stránky se přestavují podle pevného plánu; ve vašem prohlížeči otevřené stránky kontrolují nejnovější cenu každých 60 sekund. Trhy zavírají o víkendech a svátcích a některé řady jsou ze své povahy měsíční — v těchto případech se zobrazuje poslední dostupná hodnota s jejím datem. Pokud cenu nemůžeme získat ze zdroje, zobrazíme ji jako nedostupnou: nikdy cenu nevymýšlíme, nedoplňujeme ani nepřenášíme starou cenu dál a neprezentujeme ji jako aktuální.",
+      "Prognózy nezveřejňujeme jako fakta. Jediná stránka s prognózami na webu uvádí cenové cíle zveřejněné jmenovanými bankami a institucemi, každý se zdrojem a datem ověření. Pokud objevíte chybu, napište na support@radarprice.org — potvrzené chyby se opraví v datech, a protože každé číslo na webu se generuje z těchto dat, oprava se objeví všude, kde se číslo zobrazuje."
+    ]
   }
- },
- "kw": {
-  "world": "světová",
-  "price": "cena",
-  "convert": "převodník",
-  "live": "živě",
-  "used": "použité",
-  "per_gram": "za gram",
-  "chart": "graf",
-  "rate": "kurz",
-  "history": "historie",
-  "today": "dnes",
-  "forecast": "prognóza",
-  "calculator": "kalkulačka",
-  "bar": "slitek",
-  "karat": "ryzost",
-  "ounce": "unce",
-  "zakat": "zakát",
-  "news": "zprávy",
-  "scrap": "šrot",
-  "jewelry": "šperky",
-  "futures": "futures"
- },
- "assets": {
-  "tsx": "S&P/TSX Composite",
-  "nifty-50": "Nifty 50",
-  "dax": "DAX",
-  "euro-stoxx-50": "Euro Stoxx 50",
-  "coconut-oil": "Kokosový olej",
-  "aluminum": "Hliník",
-  "iron-ore": "Železná ruda",
-  "soybeans": "Sójové boby",
-  "plywood": "Překližka",
-  "lead": "Olovo",
-  "gasoline": "Benzín",
-  "rapeseed-oil": "Řepkový olej",
-  "fish-meal": "Rybí moučka",
-  "cocoa": "Kakao",
-  "asx-200": "ASX 200",
-  "zinc": "Zinek",
-  "soybean-meal": "Sójový šrot",
-  "tasi": "Tadawul All Share (TASI)",
-  "natural-gas": "Zemní plyn",
-  "milk": "Mléko (třída III)",
-  "lean-hogs": "Libové vepřové",
-  "live-cattle": "Živý skot",
-  "tea": "Čaj",
-  "dap": "Hnojivo DAP",
-  "silver": "Stříbro",
-  "rubber": "Přírodní kaučuk",
-  "heating-oil": "Topný olej",
-  "urea": "Močovinové hnojivo",
-  "corn": "Kukuřice",
-  "wti-oil": "Ropa WTI",
-  "bist-100": "BIST 100",
-  "orange-juice": "Pomerančový džus",
-  "wheat": "Pšenice",
-  "kospi": "KOSPI",
-  "potash": "Draslík (chlorid draselný)",
-  "cardano": "Cardano",
-  "brent-oil": "Ropa Brent",
-  "sugar": "Cukr",
-  "lithium": "Lithium",
-  "litecoin": "Litecoin",
-  "bnb": "BNB",
-  "coffee": "Káva",
-  "orange": "Pomeranče",
-  "tron": "TRON",
-  "egx30": "EGX 30",
-  "chainlink": "Chainlink",
-  "palladium": "Paladium",
-  "copper": "Měď",
-  "chicken": "Kuřecí maso",
-  "dogecoin": "Dogecoin",
-  "coal": "Uhlí (Newcastle)",
-  "xrp": "XRP",
-  "sunflower-oil": "Slunečnicový olej",
-  "sp500": "S&P 500",
-  "nikkei-225": "Nikkei 225",
-  "avalanche": "Avalanche",
-  "cac-40": "CAC 40",
-  "sensex": "Sensex",
-  "sawnwood": "Řezivo (Malajsie)",
-  "platinum": "Platina",
-  "tin": "Cín",
-  "ethereum": "Ethereum",
-  "ftse-100": "FTSE 100",
-  "rice": "Rýže",
-  "nickel": "Nikl",
-  "feeder-cattle": "Krmný skot",
-  "beef": "Hovězí maso",
-  "gold": "Zlato",
-  "steel": "Ocel",
-  "cobalt": "Kobalt",
-  "nasdaq": "Nasdaq Composite",
-  "soybean-oil": "Sójový olej",
-  "polkadot": "Polkadot",
-  "palm-oil": "Palmový olej",
-  "shanghai": "Shanghai Composite",
-  "hang-seng": "Hang Seng",
-  "bitcoin": "Bitcoin",
-  "bovespa": "Bovespa",
-  "cotton": "Bavlna",
-  "lumber": "Řezivo",
-  "solana": "Solana",
-  "phosphate-rock": "Fosfátová hornina",
-  "banana": "Banány",
-  "uranium": "Uran",
-  "dow-jones": "Dow Jones",
-  "oats": "Oves",
-  "steel-hrc": "Ocel válcovaná za tepla (HRC)"
- },
- "legal": {
-  "about": [
-   "{site} zobrazuje aktuální ceny zlata, stříbra, dalších kovů, energií, zemědělských komodit, akcií, indexů, kryptoměn a měn ve vaší měně, pro mnoho zemí a jazyků.",
-   "Ceny pocházejí z veřejných zdrojů tržních dat a aktualizují se každých několik minut. Některé ceny se přebírají z veřejných stránek nebo ručně a jejich zdroj je uveden.",
-   "Místní maloobchodní odhady přičítají k světové ceně typické daně, zpracovatelské přirážky a marže prodejců. Zdroje a datum jsou uvedeny. Jde o odhady, nikoli o nabídky.",
-   "Nabízíme také kalkulačky hodnoty zlata, zakátu, zisku a jednotek, převodník měn a cenová upozornění."
-  ],
-  "disclaimer": [
-   "{site} není makléř, banka ani finanční poradce a neposkytuje investiční doporučení.",
-   "Místní maloobchodní ceny, prémie za slitky a výkupní částky jsou odhady sestavené z veřejných zdrojů. Prodejny se liší, cenu vždy ověřte u prodejce.",
-   "Minulé výnosy nepředpovídají budoucí výsledky. Investice do kovů, akcií a kryptoměn nesou riziko, včetně ztráty investovaných peněz."
-  ],
-  "privacy": [
-   "Službu Radar Price poskytuje Radar Price. Web nemá žádné účty ani přihlašování. Pokud použijete kontaktní formulář, nastavíte upozornění na cenu nebo si vyžádáte klíč API, ukládáme údaje, které nám poskytnete (například vaši e-mailovou adresu), pouze za účelem provozování dané funkce. Vaše volba jazyka, země a motivu je uložena ve vašem prohlížeči.",
-   "Reklamy, pokud jsou zapnuty, zobrazuje Google AdSense, který může používat cookies k zobrazování relevantních reklam. Můžete je spravovat v nastavení reklam Google.",
-   "Návštěvy počítáme vlastním počítadlem. Při každém zobrazení stránky ukládáme pouze cestu stránky, název webu, ze kterého přicházíte, zemi, typ zařízení a jazyk. Toto počítadlo nikdy neukládá IP adresy, soubory cookie ani nic, co by vás identifikovalo, a statistiky slouží pouze souhrnně ke zlepšení webu.",
-   "Používáme Google Analytics, abychom v souhrnu porozuměli tomu, jak návštěvníci web používají. Google Analytics shromažďuje údaje o používání, jako jsou navštívené stránky, přibližná poloha a typ zařízení a prohlížeče, a pro tento účel nastavuje soubory cookie, a to podle vlastních zásad ochrany osobních údajů společnosti Google. V Evropském hospodářském prostoru, Spojeném království a Švýcarsku je úložiště pro analýzu a reklamu ve výchozím nastavení deaktivováno. Tyto údaje nikdy nepoužíváme k identifikaci jednotlivých návštěvníků a kdykoli se můžete odhlásit pomocí doplňku prohlížeče pro deaktivaci Google Analytics.",
-   "Kontaktní zprávy zaznamenávají také síťovou adresu, ze které byly odeslány, abychom na ně mohli odpovědět a zabránit zneužití. Kdykoli nás můžete požádat o smazání svých údajů — viz stránka pro smazání údajů."
-  ],
-  "cookies": [
-   "Používáme pouze úložiště prohlížeče potřebné k zapamatování jazyka, země a motivu.",
-   "Reklamy, pokud jsou zapnuty, zajišťuje Google AdSense, který může nastavovat cookies k zobrazování relevantních reklam. Můžete to spravovat v nastavení reklam Google.",
-   "Návštěvníkům z regionů, kde je vyžadován souhlas, bude před použitím reklamních cookies položen dotaz.",
-   "Analytické soubory cookie: Google Analytics nastavuje soubory cookie (například _ga) k počítání návštěv a měření toho, jak je web v souhrnu používán. V Evropském hospodářském prostoru, Spojeném království a Švýcarsku zůstávají tyto soubory cookie ve výchozím nastavení deaktivovány."
-  ],
-  "developers": [
-   "Naše API cen je pro malé projekty zdarma. Níže si vytvořte klíč a odešlete jej v hlavičce x-api-key.",
-   "Koncové body: /v1/overview pro všechny ceny a výkonnost, /v1/chart/SYMBOL?days=365 pro historii, /v1/rates pro kurzy měn.",
-   "Bezplatné klíče umožňují 150 požadavků měsíčně. Odpovědi se krátce ukládají do mezipaměti, nevolejte prosím rychleji.",
-   "Při zobrazování našich cen prosím uveďte web jako zdroj."
-  ],
-  "terms": [
-   "Používáním {site} souhlasíte s těmito podmínkami. Web slouží k obecnému informování.",
-   "Ceny, grafy a odhady jsou orientační, mohou být zpožděné nebo chybné a nesmí být jediným podkladem pro obchod nebo nákup.",
-   "Údaje nesmíte kopírovat ve velkém rozsahu ani dále prodávat. Pro automatizovaný přístup použijte naše bezplatné API a uveďte web jako zdroj.",
-   "Kteroukoli část služby můžeme kdykoli změnit nebo ukončit a neodpovídáme za ztráty vzniklé jejím používáním.",
-   "Službu poskytuje Radar Price.",
-   "Pokud si zakoupíte placený tarif API a zrušíte jej, vrátíme vám nevyužitou část aktuálního období v poměru k počtu nevyužitých dnů; den zrušení se počítá jako využitý den. To neplatí, pokud byl tarif odebrán z důvodu porušení těchto podmínek."
-  ],
-  "contact": [
-   "Dotazy, opravy nebo žádosti o spolupráci: použijte kontaktní adresu zveřejněnou na této stránce, jakmile bude web spuštěn.",
-   "Pokud vidíte chybnou cenu, sdělte nám aktivum, zemi a místo, kde jste viděli správnou hodnotu."
-  ],
-  "methodology": [
-   "{site} zveřejňuje ceny kovů, energií, zemědělských komodit, kryptoměn, akciových indexů, akcií a měn ve 215 zemích a 97 jazycích. Tato stránka vysvětluje, odkud čísla pocházejí, jak se počítají místní ceny a jak nakládáme se zpožděními, odhady a chybami — stejná pravidla, na nichž je postaven samotný web.",
-   "Globální referenční ceny pocházejí z veřejných tržních datových kanálů (burzovní futures a spotové reference). Ceny průmyslových kovů se před zobrazením ověřují u více než jednoho veřejného zdroje a ceny kryptoměn pocházejí z veřejných burzovních dat. Pokud kanál nahlásí hodnotu mimo věrohodný rozsah pro dané aktivum, hodnota se automaticky odmítne a zůstává poslední ověřená cena.",
-   "Historie cen je trvale uložena v naší vlastní databázi. Historické řady se sestavují z databáze FRED americké centrální banky Federal Reserve a z měsíčních údajů Světové banky o cenách komodit (Pink Sheet) a den za dnem se rozšiřují ze stejných živých kanálů, které zobrazujeme — historii nikdy nepřekreslujeme z grafu třetí strany.",
-   "Místní cena je globální referenční cena přepočtená aktuálním směnným kurzem a vyjádřená v jednotce používané na daném trhu (gram, unce, tola, kilo, barel, litr a další). Zlato se přepočítává přesnou trojskou uncí 31.1034768 gramu a ceny podle karátů jsou cenou čistého kovu škálovanou podle ryzosti (24, 21, 18 a 14 karátů). Směnné kurzy se sbírají spolu se samotnými cenami, takže místní údaj a jeho globální protějšek vždy patří ke stejnému okamžiku.",
-   "Pro 198 zemí zkoumáme, co místní obchodníci a oficiální zdroje skutečně účtují — včetně daní, výrobních poplatků a obvyklých přirážek — a tyto údaje zobrazujeme spolu s jejich zdrojem. Pro ostatní země a pro ceny slitků a mincí, kde zkoumaný údaj neexistuje, zobrazujeme odhad založený na mediánu zkoumaných zemí a označujeme jej jako odhad. Odhad se nikdy neprezentuje jako zkoumaná místní cena.",
-   "Ceny se obnovují každých pár minut, když jsou trhy otevřené, a stránky se přestavují podle pevného plánu; ve vašem prohlížeči otevřené stránky kontrolují nejnovější cenu každých 60 sekund. Trhy zavírají o víkendech a svátcích a některé řady jsou ze své povahy měsíční — v těchto případech se zobrazuje poslední dostupná hodnota s jejím datem. Pokud cenu nemůžeme získat ze zdroje, zobrazíme ji jako nedostupnou: nikdy cenu nevymýšlíme, nedoplňujeme ani nepřenášíme starou cenu dál a neprezentujeme ji jako aktuální.",
-   "Prognózy nezveřejňujeme jako fakta. Jediná stránka s prognózami na webu uvádí cenové cíle zveřejněné jmenovanými bankami a institucemi, každý se zdrojem a datem ověření. Pokud objevíte chybu, napište na support@radarprice.org — potvrzené chyby se opraví v datech, a protože každé číslo na webu se generuje z těchto dat, oprava se objeví všude, kde se číslo zobrazuje."
-  ]
- }
 }

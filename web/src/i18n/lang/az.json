@@ -1,1316 +1,1333 @@
 {
- "ui": {
-  "today": "bu gün",
-  "updated": "Yenilənib: {t}",
-  "updated_label": "Yenilənib",
-  "wl_title": "İzləmə siyahısı",
-  "wl_add": "İzləmə siyahısına əlavə et",
-  "wl_remove": "İzləmə siyahısından sil",
-  "wl_empty": "Hələ heç bir aktivi izləmirsiniz. İstənilən qiymət səhifəsini açın və buraya əlavə etmək üçün ulduza toxunun.",
-  "pwa_install": "Radar Price-ı quraşdırın",
-  "pwa_install_line": "Daha sürətli giriş üçün tətbiqi əsas ekranınıza əlavə edin.",
-  "dismiss": "Rədd et",
-  "app_title": "Tətbiqi endirin",
-  "app_sub": "Canlı qiymətlər, bildirişlər və qrafiklər — birbaşa ana ekranınızda.",
-  "app_ios_steps": "Safari-də Paylaş simgesinə, sonra «Əsas ekrana əlavə et» düyməsinə toxunun.",
-  "app_android_steps": "Brauzer menyusunda (⋮) «Tətbiqi quraşdır» və ya «Əsas ekrana əlavə et» düyməsinə toxunun.",
-  "push_btn": "Mənə bildir",
-  "push_note": "Qiymət hədəfinizi keçəndə bu cihaza bir bildiriş göndərəcəyik. Hesab və ya e-poçt lazım deyil.",
-  "push_saved": "Xəbərdarlıq yadda saxlanıldı. Qiymət hədəfinizi keçəndə bu cihazı bir dəfə xəbərdar edəcəyik.",
-  "push_err": "Xəbərdarlıq yadda saxlanıla bilmədi. Qiyməti yoxlayıb yenidən cəhd edin.",
-  "push_denied": "Bildirişlər bloklanıb. Brauzer ayarlarında bu sayt üçün bildirişlərə icazə verin və yenidən cəhd edin.",
-  "push_unsupported": "Bu brauzer cihaz bildirişlərini dəstəkləmir.",
-  "push_mine": "Cihaz xəbərdarlıqlarınız",
-  "push_del": "Xəbərdarlığı sil",
-  "push_digest": "Gündəlik qiymət icmalı",
-  "push_digest_note": "Hər səhər izlədiyiniz qiymətlərlə — hələ xəbərdarlığınız yoxdursa, günün ən çox hərəkət edənləri ilə — bir qısa bildiriş.",
-  "push_digest_title": "Gündəlik icmalınız",
-  "push_digest_body": "Hazırkı qiymətlər: {items}",
-  "delayed": "Gecikmə ilə",
-  "per": "{u} üzrə",
-  "u_gram": "qram",
-  "u_ounce": "unsiya",
-  "u_kilo": "kilo",
-  "u_tola": "tola",
-  "u_g10": "10 qram",
-  "u_ton": "metrik ton",
-  "u_barrel": "barel",
-  "u_mmbtu": "MMBtu",
-  "u_gallon": "qallon",
-  "u_bushel": "buşel",
-  "u_lb": "funt",
-  "u_cwt": "sentner",
-  "u_coin": "sikkə",
-  "u_point": "bal",
-  "global_vs_local": "Qlobal və yerli qiymət",
-  "global_price": "Qlobal qiymət",
-  "local_price": "Yerli qiymət",
-  "benchmark_reference": "Qlobal bençmark (topdan) — istinad üçün çevrilib",
-  "local_estimate": "Yerli təxmin",
-  "est_retail": "Məmulat haqqı daxil olmaqla təxmini pərakəndə qiymət",
-  "est_note": "Yalnız təxmindir. Mağazalar vergi, məmulat haqqı və marjaya görə fərqlənir.",
-  "karat_title": "{a} karata görə",
-  "karat": "Karat",
-  "purity": "Təmizlik",
-  "price": "Qiymət",
-  "currencies_title": "Digər valyutalarda {a} qiyməti",
-  "col_ounce": "Unsiya üzrə",
-  "col_gram": "Qram üzrə",
-  "col_24h": "24 saat",
-  "col_7d": "7 gün",
-  "markets_title": "Metallar, enerji, kənd təsərrüfatı və kriptovalyuta",
-  "markets_sub": "{cur} ilə canlı qiymətlər",
-  "list_title": "{country} üzrə metalların, enerjinin, əmtəələrin və kriptovalyutanın qiymətləri",
-  "list_desc": "{cur} ilə qızılın, gümüşün, platinin, misin, neftin, qazın, buğdanın, kofenin, səhm indekslərinin, Bitcoinin və digərlərinin canlı qiymətləri.",
-  "alerts_title": "Qiymət bildirişləri",
-  "alerts_desc": "Qiymət hədəfinizə çatanda telefonunuza və ya e-poçtunuza bildiriş alın.",
-  "alerts_cta": "Bildiriş yarat",
-  "search_ph": "Məs. {country} üzrə {a} qiyməti…",
-  "search_btn": "Axtar",
-  "search_country": "Axtar Ölkə",
-  "r1d": "1G",
-  "r1w": "1H",
-  "r1m": "1A",
-  "r1y": "1İ",
-  "r5y": "5İ",
-  "rall": "Hamısı",
-  "geo_ask": "{country} üzrə qiymətləri {cur} ilə göstərək?",
-  "geo_yes": "Bəli, keç",
-  "geo_no": "Xeyr, təşəkkür",
-  "footer_note": "Qiymətlər təxminidir və gecikə bilər. Investisiya məsləhəti deyil.",
-  "about": "Haqqında",
-  "privacy": "Məxfilik siyasəti",
-  "contact": "Əlaqə",
-  "theme": "Mövzu",
-  "language": "Dil",
-  "country": "Ölkə",
-  "faq_title": "Tez-tez verilən suallar",
-  "q1": "Bu gün {country} üzrə {a} qiyməti nə qədərdir?",
-  "a1": "Bu gün {country} üzrə {a} qiyməti hər {u} üçün {p} {cur}-dir. Bu, qlobal spot qiymətin ən son məzənnə ilə çevrilmiş dəyəridir və hər bir neçə dəqiqədən bir yenilənir.",
-  "a1_bench": "{country} üçün göstərilən {a} qiyməti ən son valyuta məzənnəsi ilə çevrilmiş qlobal topdansatış benchmarkıdır: {u} üçün {p} {cur}. Bu, yalnız istinad rəqəmidir, yerli qaydada müəyyən edilən yerli pərakəndə qiymət deyil.",
-  "a1_local": "{a} qiyməti {country}də bu gün {u} üçün {p} {cur} təşkil edir. Bu, rəsmi yerli qiymət məlumatlarından təsdiqlənmiş yerli qiymətdir; istinad üçün çevrilmiş qlobal benchmark bu səhifədə ayrıca göstərilir.",
-  "q2": "Yerli qiymət niyə qlobal qiymətdən fərqlidir?",
-  "a2": "Mağazalar qlobal spot qiymətin üzərinə məmulat haqqı, vergilər, idxal rüsumları və diler marjası əlavə edir, buna görə {country} üzrə pərakəndə qiymət adətən daha yüksək olur.",
-  "q3": "Qiymət nə qədər tez-tez yenilənir?",
-  "a3": "Canlı bazar qiymətləri hər bir neçə dəqiqədən bir yenilənir. Canlı axını olmayan qiymətlər əl ilə yenilənir və son yenilənmə vaxtını göstərir.",
-  "cs_faq1_q": "{country} benzinin qiyməti nə qədərdir?",
-  "cs_faq1_a": "{country} bir litr benzin (95 oktan) {petrol} qiymətinədir — təxminən {usd} ABŞ dolları. Bu rəqəm {src} mənbəsindəndir, {date} tarixinə aiddir və cari məzənnə ilə çevrilib.",
-  "cs_faq2_q": "{country} məişət elektrikinin qiyməti nə qədərdir?",
-  "cs_faq2_a": "{country} ev təsərrüfatları bütün vergilər daxil olmaqla hər kWh üçün orta hesabla {elec} ödəyir ({period}; mənbə: {src}).",
-  "cs_faq3_q": "{country} Big Mac nə qədərdir?",
-  "cs_faq3_a": "{country} bir Big Mac {price} qiymətinədir — təxminən {usd} ABŞ dolları (The Economist Big Mac indeksi, {date}). Bu, ölkələr arasında yaşayış xərclərini müqayisə etməyin sadə üsuludur.",
-  "cs_faq4_q": "Bu qiymətlər nə qədər tez-tez yenilənir?",
-  "cs_faq4_a": "Yanacaq, elektrik və Big Mac qiymətləri yavaş dəyişdiyi üçün bir neçə ayda bir yenilənir — və hər bir rəqəm yalnız dərc olunmuş mənbə olduğu halda, tarixi və mənbəyi bu səhifədə göstərilməklə təqdim olunur.",
-  "cn_faq1_q": "Bu gün {country} sikkələrdəki qızılın dəyəri nə qədərdir?",
-  "cn_faq1_a": "Yuxarıdakı hər bir sikkə canlı spot qiymətlə xalis qızıl tərkibinə görə qiymətləndirilir. Bu gün {country} bir qram xalis qızıl {gram} dəyərindədir və cədvəl hər sikkənin xalis qızıl çəkisini bu dəyərlə vurur.",
-  "cn_faq2_q": "Dilerlər niyə burada göstərilən dəyərlərdən daha çox alır?",
-  "cn_faq2_a": "Bu səhifədəki dəyərlər yalnız canlı spot qiymətlə qızıl tərkibini nəzərə alır. Diler qiymətlərinə əlavə olaraq premium, məmulat haqqı və vergilər daxil olduğu üçün onlar daha yüksəkdir.",
-  "cn_faq3_q": "Sikkənin qızıl dəyəri necə hesablanır?",
-  "cn_faq3_a": "Sikkənin çəkisi onun əyarına vurularaq qramla xalis qızıl tərkibi tapılır və bu çəki qızılın qram üzrə canlı qiyməti ilə qiymətləndirilir.",
-  "rt_faq1_q": "Bu gün {country} ABŞ dollarının məzənnəsi nə qədərdir?",
-  "rt_faq1_a": "Bir ABŞ dolları bu günün orta bazar məzənnəsi ilə {usd} {cur} təşkil edir. Bu səhifədə sadalanan valyutalar arasında istənilən məbləği çevirmək üçün yuxarıdakı konvertordan istifadə edin.",
-  "rt_faq2_q": "Orta bazar məzənnəsi nədir?",
-  "rt_faq2_a": "Bu, valyutanın qlobal bazardakı alış və satış qiymətlərinin orta nöqtəsidir — bankların bir-biri ilə ticarət etdiyi məzənnədir. Banklar və valyutadəyişmə məntəqələri öz marjalarını əlavə edir, ona görə də pulu həqiqətən dəyişəndə əldə etdiyiniz məzənnə daha az sərfəli olur.",
-  "rt_faq3_q": "Bu məzənnələr nə qədər tez-tez yenilənir?",
-  "rt_faq3_a": "Bu səhifədəki məzənnələr orta bazar məzənnələridir və hər saat yenilənir.",
-  "cl_faq1_q": "{country} qızılımın dəyərini necə hesablaya bilərəm?",
-  "cl_faq1_a": "Yuxarıdakı qızıl kalkulyatoruna çəkini və əyarı daxil edin. Kalkulyator qızılınızı canlı qlobal qiymətlə qiymətləndirir — hazırda 24 əyar qızıl üçün hər {u} üzrə {p} {cur} — və seçdiyiniz əyarın saflığına görə miqyaslandırır.",
-  "cl_faq2_q": "Qızıl və gümüşə nə qədər zəkat düşür?",
-  "cl_faq2_a": "Zəkat dəyərin 2.5%-ni təşkil edir və qızılınız 85 qramlıq nisaba — gümüş üçün 595 qram — çatdıqda və bir qəməri il ərzində sizdə qaldıqda ödənilməlidir. Yuxarıdakı zəkat kalkulyatoru bunu bu günün qiymətləri ilə hesablayır. Bu bir bələdçidir; öz halınız barədə alimə müraciət edin.",
-  "cl_faq3_q": "Mağaza niyə kalkulyatorun dəyərindən az təklif edir?",
-  "cl_faq3_a": "Kalkulyator qlobal spot qiymətə əsaslanır. Mağazalar işlənmiş qızıl üçün bundan az ödəyir, çünki məmulat haqqını və öz marjalarını çıxırlar.",
-  "title": "Bu gün {country} üzrə {a} qiyməti | {cur} ilə hər {u} üçün",
-  "desc": "{country} üzrə canlı {a} qiyməti {cur} ilə: qram, unsiya və kilo üzrə, qiymət qrafiki və qlobal və yerli qiymət. Hər bir neçə dəqiqədən bir yenilənir.",
-  "title_idx": "Bu gün {a} indeksi | canlı dəyər və qrafik",
-  "desc_idx": "Canlı {a} indeksinin dəyəri, gündəlik dəyişiklik və qiymət qrafiki. Hər bir neçə dəqiqədən bir yenilənir.",
-  "history_note": "Tarixçə gündəlik bağlanış qiymətlərindən qurulur.",
-  "unit_label": "Vahid",
-  "sample_note": "Nümunə məlumatlar",
-  "nav_all": "Bazarlar",
-  "nav_rates": "Valyutalar",
-  "nav_calc": "Kalkulyatorlar",
-  "cat_precious": "Qiymətli metallar",
-  "cat_industrial": "Sənaye metalları",
-  "cat_energy": "Enerji",
-  "cat_agri": "Kənd təsərrüfatı",
-  "cat_index": "Səhm indeksləri",
-  "cat_crypto": "Kriptovalyuta",
-  "bars_title": "{a} külçələri və sikkələri: {cur} ilə alış və satış qiyməti",
-  "bar_size": "Ölçü",
-  "bar_buy": "Diler və ya satıcıdan alış",
-  "bar_sell": "Geri satış",
-  "bar_prem": "Spot qiymətdən artıq",
-  "bars_note": "Qlobal qiymət və adi premium əsasında tipik diler qiymətləri. Faktiki qiymətlər mağazaya və günə görə dəyişir.",
-  "used_title": "İşlənmiş və qırıq {a}: {cur} ilə qramın geri alış qiyməti",
-  "used_note": "İşlənmiş zinət əşyaları adətən yeni qiymətdən aşağı geri alınır. Bunlar tipik təxminlərdir.",
-  "used_col": "Qramın geri alış qiyməti",
-  "ladder_title": "{a} külçələri çəkiyə görə: ərimə dəyəri və təxmini mağaza qiyməti {cur} ilə",
-  "shop_title": "Yeni {a} almaq və işlənmişi satmaq: {cur} ilə qram üzrə mağaza qiymətləri",
-  "gp_title": "{country} yerli bazarında qızılın qram qiyməti",
-  "gp_board": "Yerli bazar qiyməti",
-  "gp_diff": "Spot qiymətdən fərq",
-  "gp_note_excl": "Lövhə qiymətlərinə {term} — mağazaların hər məmulata əlavə etdiyi hazırlanma haqqı — və vergi daxil deyil. Fərq lövhə qiymətini bugünkü spot qiymətdən çıxarılan qram qiyməti ilə müqayisə edir.",
-  "gp_note_incl": "Lövhə qiymətlərinə {term} (hazırlanma haqqı) daxildir. Fərq lövhə qiymətini bugünkü spot qiymətdən çıxarılan qram qiyməti ilə müqayisə edir.",
-  "gp_range": "Tipik {term}: {range}.",
-  "gp_faq_q": "{country} yerli bazarında qızılın qram qiyməti nə qədərdir?",
-  "gp_faq_a": "{country} ölkəsində {k}K qramın lövhə qiyməti {date} tarixinə {p} {cur} təşkil edir ({src}), {term} və vergidən əvvəl.",
-  "cs_fuel_q": "{country} ölkəsində {fuel} neçəyədir?",
-  "cs_fuel_a": "{country} ölkəsində bir litr {fuel} {price} dəyərindədir — təxminən {usd} ABŞ dolları. Rəqəm {src} mənbəyindəndir, {date} tarixinə, cari məzənnə ilə çevrilib.",
-  "cs_fuel_h": "{country} ölkəsində növə görə yanacaq qiymətləri",
-  "an_title": "{country} ölkəsində {asset} üçün rəsmi tənzimlənən qiymət",
-  "an_line": "{label}: {unit} başına {price} {cur} ({season}). Mənbə: {src}, {date}.",
-  "an_note": "Bu, hakimiyyət orqanlarının müəyyən etdiyi tənzimlənən qiymətdir, bazar qiyməti deyil. Yuxarıdakı qlobal göstərici müqayisə üçün çevrilmiş topdan istinaddır; {country} ölkəsindəki qiymət deyil.",
-  "an_faq_q": "{country} ölkəsində {asset} üçün rəsmi qiymət nədir?",
-  "u_quintal": "kintal (100 kq)",
-  "u_ardeb": "ardəb (150 kq)",
-  "kerosene": "Kerosin",
-  "est_median_making": "Qlobal qiymətləndirmə əsası: orta istehsal haqqı {p}%.",
-  "est_median_used": "Qlobal qiymətləndirmə əsası: işlənmiş qızıla orta endirim {p}%.",
-  "est_size_note": "Tədqiq edilmiş əlavəsi olmayan ölçülər (yarım unsiya, tola) yalnız ərimə dəyərini göstərir.",
-  "rates_title": "{cur} ilə müqayisədə məzənnələr",
-  "rates_sub": "Orta bazar məzənnələri, hər saat yenilənir",
-  "rates_desc": "Dünyanın əsas valyutalarının {cur} ilə canlı məzənnələri və valyuta çeviricisi.",
-  "curr_title": "Canlı məzənnələr — 166 valyutanın hamısı ABŞ dollarına qarşı",
-  "curr_desc": "Bütün 166 valyutanın ABŞ dollarına qarşı canlı məzənnələri və valyuta çeviricisi.",
-  "mg_add": "Aktiv əlavə et",
-  "mg_asset": "Metal",
-  "mg_bar": "külçə",
-  "mg_buy_cur": "Alış valyutası",
-  "mg_buy_date": "Alış tarixi (istəyə bağlı)",
-  "mg_buy_price": "Alış qiyməti (istəyə bağlı)",
-  "mg_cancel": "Ləğv et",
-  "mg_cost_unknown": "Alış qiyməti qeyd edilməyib",
-  "mg_delete": "Sil",
-  "mg_desc": "Qızıl, gümüş, platin və palladium aktivlərinizi canlı qiymətlərlə izləyin: ümumi dəyər, alış dəyəri və mənfəət və ya zərər. Yalnız cihazınızda saxlanılır — hesab yoxdur, heç nə yüklənmir.",
-  "mg_display_cur": "Dəyərləri göstər",
-  "mg_edit": "Redaktə et",
-  "mg_empty": "Hələ aktiv yoxdur. İlk qızıl və ya gümüş parçanızı yuxarıda əlavə edin və bu gün nə qədər dəyərində olduğunu görün.",
-  "mg_export": "İxrac et",
-  "mg_gain": "Mənfəət / zərər",
-  "mg_holdings": "Aktivləriniz",
-  "mg_import": "İdxal et",
-  "mg_import_err": "Bu fayl “Mənim Qızılım” ixracı kimi oxuna bilmədi.",
-  "mg_karat": "Əyar",
-  "mg_label": "Etiket (istəyə bağlı)",
-  "mg_label_ph": "məs., nənənin bilərziyi",
-  "mg_melt_note": "Dəyərlər diler əlavələri, istehsal xərcləri və vergilərdən əvvəl canlı ərimə (spot) qiymətini istifadə edir.",
-  "mg_nav": "Mənim Qızılım",
-  "mg_partial": "Bəzi qiymətlər mövcud deyil, ona görə də cəm {m} aktivdən {n} sayını əhatə edir.",
-  "mg_preset": "Sikkə / külçə",
-  "mg_preset_custom": "Fərdi çəki",
-  "mg_prices_link": "Ölkəniz üçün bugünkü mağaza qiymətlərinə baxın",
-  "mg_privacy": "Dizaynı ilə məxfi: aktivləriniz yalnız bu brauzerdə, bu cihazda saxlanılır. Serverlərimizə heç nə göndərilmir və hesab yoxdur.",
-  "mg_ratio": "Qızıl : gümüş dəyər nisbəti",
-  "mg_save": "Aktivi saxla",
-  "mg_tag": "Qızılınız bu gün nə qədər dəyərindədir? Sahib olduğunuz parçaları əlavə edin və onların canlı dəyərini, nə ödədiyinizi və mənfəətinizi və ya zərərinizi görün — hər dəqiqə yenilənir.",
-  "mg_title": "Mənim Qızılım — Qızıl və Gümüş Aktivlərinizin Canlı Dəyəri",
-  "mg_total_cost": "Alış dəyəri",
-  "mg_total_value": "Ümumi dəyər",
-  "mg_unavailable": "Qiymət mövcud deyil",
-  "mg_unit_g": "qram",
-  "mg_unit_oz": "troya unsiyası",
-  "mg_weight": "Çəki",
-  "rates_page_title": "{country} üzrə valyuta məzənnələri və çevirici",
-  "conv_title": "Valyuta çeviricisi",
-  "conv_amount": "Məbləğ",
-  "conv_from": "Haradan",
-  "conv_to": "Hara",
-  "conv_result": "{amount} {from} = {value} {to}",
-  "calc_page_title": "{country} üzrə qızıl kalkulyatoru və zəkat kalkulyatoru",
-  "calc_page_desc": "Qızılınızın çəkisinə və karatına görə dəyərini {cur} ilə hesablayın və bu günkü qiymətlərlə qızıl və gümüş üzrə zəkatı yoxlayın.",
-  "calc_title": "Qızıl dəyəri kalkulyatoru",
-  "calc_weight": "Çəki",
-  "calc_unit": "Vahid",
-  "calc_karat": "Karat",
-  "calc_value": "Təxmini dəyər",
-  "calc_note": "Qlobal qiymət əsasındadır. Mağazalar işlənmiş qızıl üçün bundan az ödəyir.",
-  "scrap_title": "Qızıl qırıntıları kalkulyatoru",
-  "scrap_discount": "Diler endirimi %",
-  "scrap_melt": "Ərimə dəyəri",
-  "tax_title": "Qızıl vergisi və idxal rüsumu kalkulyatoru",
-  "tax_type": "Məhsul növü",
-  "tax_bullion": "Külçə (külçələr və sikkələr)",
-  "tax_jewelry": "Zərgərlik məmulatları",
-  "tax_duty": "İdxal rüsumu",
-  "tax_vat": "ƏDV",
-  "tax_total": "Vergilər daxil olmaqla cəmi",
-  "tax_nodata": "Bu seçim üçün araşdırılmış vergi məlumatı yoxdur.",
-  "vat_title": "ƏDV kalkulyatoru",
-  "vat_rate": "ƏDV dərəcəsi %",
-  "vat_mode": "Qiymət növü",
-  "vat_incl": "ƏDV daxildir",
-  "vat_excl": "ƏDV daxil deyil",
-  "vat_net": "ƏDV-siz qiymət",
-  "vat_gross": "ƏDV ilə qiymət",
-  "zakat_title": "Qızıl və gümüş üzrə zəkat",
-  "zakat_nisab_gold": "Qızıl nisabı (85 qram)",
-  "zakat_nisab_silver": "Gümüş nisabı (595 qram)",
-  "zakat_gold_g": "Qızılınız, qramla (24K ekvivalent)",
-  "zakat_silver_g": "Gümüşünüz, qramla",
-  "zakat_due": "Ödənilməli zəkat (2,5%)",
-  "zakat_note": "Zəkat nisabdan artıq, bir qəməri il ərzində saxlanılan var-dövlətdən ödənilir. Bu bir bələdçidir, öz halınız barədə alimə müraciət edin.",
-  "zakat_below": "Nisabdan aşağıdır: bu məbləğdən zəkat ödənilmir.",
-  "related_title": "Populyar axtarışlar",
-  "retail_basis": "{n} yerli mənbə əsasında, {d} yoxlanılıb.",
-  "u_share": "səhm",
-  "u_rate": "məzənnə",
-  "u_mbf": "1000 board feet",
-  "cat_stock": "Səhmlər",
-  "cat_forex": "Valyuta cütləri",
-  "cat_construction": "Tikinti materialları",
-  "perf_title": "Göstəricilər",
-  "p_7d": "1 həftə",
-  "p_30d": "1 ay",
-  "p_90d": "3 ay",
-  "p_ytd": "İlin əvvəlindən",
-  "p_1y": "1 il",
-  "p_5y": "5 il",
-  "range52": "52 həftəlik diapazon",
-  "ath": "Məlumatlarımızda ən yüksək",
-  "atl": "Məlumatlarımızda ən aşağı",
-  "since": "{d} tarixindən tarixçə",
-  "about_title": "{a} haqqında",
-  "drivers_title": "Qiyməti nə hərəkətə gətirir",
-  "uses_title": "Hansı məqsədlərlə istifadə olunur",
-  "source_note": "Mənbə: {s}. Qiymətlər təxminidir və gecikə bilər.",
-  "about_stock": "{a} səhmləri {c} ilə qiymətləndirilir. Səhifədə ən son gecikmiş qiymət, bu günkü və daha uzun dövrlər üzrə dəyişiklik və eyni qiymət digər valyutalara çevrilmiş şəkildə göstərilir.",
-  "about_forex": "{a} birinci valyutanın bir vahidinin ikinci valyutanın nə qədərini aldığını göstərir. Məzənnələr hər iki ölkənin faiz dərəcələri, inflyasiya, ticarət və iqtisadi xəbərləri ilə hərəkət edir.",
-  "about_crypto": "{a} kriptovalyutadır. Qiyməti birjalarda fasiləsiz aparılan ticarətlə müəyyən edilir və sürətlə dəyişə bilər. Səhifədə canlı qiymət, müxtəlif dövrlər üzrə dəyişiklik və digər valyutalarda qiymət göstərilir.",
-  "about_commodity": "{a} ticarət olunan əmtəədir. Qiyməti təklif, tələb, hava, valyutalar və xəbərlər ilə hərəkət edir. Səhifədə ən son qiymət, müxtəlif dövrlər üzrə dəyişiklik və digər valyutalarda qiymət göstərilir.",
-  "about_index": "{a} səhm səbətinin necə inkişaf etdiyini ölçür. Dəyər indeks balları ilə ifadə olunur və onun şirkətlərinin səhm qiymətləri ilə hərəkət edir.",
-  "tail_list_title": "Səhmlər, kriptovalyuta, valyuta cütləri və daha çox əmtəə",
-  "tail_list_desc": "Qlobal səhmlərin, daha çox kriptovalyutanın, valyuta cütlərinin və əlavə əmtəələrin canlı qiymətləri, qrafiklər və göstəricilərlə.",
-  "tail_title": "Bu gün {a} qiyməti | canlı dəyər və qrafik",
-  "tail_desc": "Canlı {a} qiyməti, qrafik və 1 həftə, 1 ay, 1 il və daha çox dövr üzrə göstəricilər. Hər bir neçə dəqiqədən bir yenilənir.",
-  "nav_dev": "Developerlər",
-  "nav_compare": "Müqayisə",
-  "terms": "İstifadə şərtləri",
-  "disclaimer": "Məsuliyyətdən imtina",
-  "cookies": "Kuki siyasəti",
-  "developers": "Developerlər üçün API",
-  "alert_title": "Qiymət bildirişi alın",
-  "alert_email": "E-poçtunuz",
-  "alert_target": "Hədəf qiymət ({cur})",
-  "alert_above": "Yuxarı qalxır",
-  "alert_below": "Aşağı düşür",
-  "alert_dir": "İstiqamət",
-  "alert_submit": "Bildiriş yarat",
-  "alert_ok": "Bildiriş yadda saxlanıldı. Qiymət hədəfinizi keçəndə sizə bir dəfə e-poçt göndərəcəyik.",
-  "alert_err": "Bildirişi yadda saxlamaq olmadı. E-poçtu və qiyməti yoxlayıb yenidən cəhd edin.",
-  "alert_privacy": "E-poçtunuzu yalnız bu bildirişi göndərmək üçün istifadə edirik.",
-  "contact_title": "Bizə mesaj göndərin",
-  "contact_name": "Adınız",
-  "contact_email": "E-poçtunuz",
-  "contact_msg": "Mesaj",
-  "contact_send": "Göndər",
-  "contact_ok": "Təşəkkür edirik. Mesajınız göndərildi.",
-  "contact_err": "Mesajı göndərmək olmadı. Bir az sonra yenidən cəhd edin.",
-  "dev_title": "Pulsuz qiymət API-si",
-  "dev_desc": "Qiymətlərimizdən öz tətbiqinizdə və ya saytınızda istifadə edin. Pulsuz açarlar izlədiyimiz bütün aktivləri əhatə edir və ayda 150 sorğu ilə məhdudlaşır. Zəhmət olmasa saytı mənbə kimi göstərin.",
-  "dev_endpoints": "Son nöqtələr",
-  "dev_request": "Pulsuz API açarı alın",
-  "dev_email": "E-poçtunuz",
-  "dev_purpose": "Nə qurmaq istəyirsiniz?",
-  "dev_get": "Açar al",
-  "dev_key": "API açarınız (indi yadda saxlayın, yalnız bir dəfə göstərilir)",
-  "dev_err": "Açarı yaratmaq olmadı. E-poçtu yoxlayıb yenidən cəhd edin.",
-  "dev_usage": "Açarı x-api-key başlığında göndərin.",
-  "cmp_title": "İki aktivi müqayisə edin",
-  "cmp_a": "Birinci aktiv",
-  "cmp_b": "İkinci aktiv",
-  "cmp_ratio": "Nisbət (birinci ikinciyə bölünür)",
-  "cmp_now": "İndi",
-  "cmp_desc": "İstənilən iki aktivi müqayisə edin: onlar arasındakı nisbəti zaman üzrə, məsələn qızıl-gümüş nisbətini.",
-  "cmp_page_title": "{country} üzrə qiymətləri və nisbətləri müqayisə edin",
-  "roi_title": "Mənfəət kalkulyatoru",
-  "roi_buy": "Alış qiyməti",
-  "roi_amount": "Miqdar",
-  "roi_now": "Cari qiymət",
-  "roi_profit": "Mənfəət və ya zərər",
-  "roi_pct": "Gəlirlilik",
-  "units_title": "Vahid çeviricisi",
-  "units_value": "Dəyər",
-  "units_from": "Haradan",
-  "units_to": "Hara",
-  "calc_tools_desc": "Qızıl dəyəri, zəkat, mənfəət və vahidlər üçün kalkulyatorlar.",
-  "nav_costs": "Xərclər",
-  "costs_title": "{country} üzrə yaşayış xərcləri: yanacaq, elektrik və Big Mac qiymətləri",
-  "costs_desc": "{country} üzrə ən son yanacaq qiymətləri, məişət elektrik tarifi və Big Mac qiyməti, {cur} ilə və mənbələri ilə.",
-  "fuel_h": "Yanacaq qiymətləri",
-  "petrol95": "Benzin (95 oktan)",
-  "diesel": "Dizel",
-  "lpg": "LPG (avtogaz)",
-  "per_litre": "litr üzrə",
-  "elec_h": "Məişət elektriki",
-  "elec_note": "Bütün vergilər daxil olmaqla kWh üzrə orta məişət qiyməti",
-  "water_h": "Məişət suyu",
-  "per_m3": "kub metr üzrə (m³)",
-  "water_note": "Hər kub metr üçün dərc edilmiş yaşayış tarifi; əsas (blok, kanalizasiya, vergilər) mənbə sətrində göstərilir",
-  "cs_water_q": "{country} məişət suyunun qiyməti nə qədərdir?",
-  "cs_water_a": "{country} ev təsərrüfatları dərc edilmiş yaşayış tarifi ilə hər kub metr üçün {water} ödəyir ({period}; mənbə: {src}).",
-  "lpg_cyl_h": "LPG bişirmə qazı balonu",
-  "per_cylinder": "{kg} kq balon üzrə",
-  "lpg_cyl_note": "Göstərilən ölçülü bir doldurma balonunun dərc edilmiş qiyməti; depozit və çatdırılma əlavə ola bilər",
-  "cs_lpgcyl_q": "{country} LPG balonunun qiyməti nə qədərdir?",
-  "cs_lpgcyl_a": "{country} {kg} kq LPG balonu dərc edilmiş qiymətlə {price} təşkil edir ({period}; mənbə: {src}).",
-  "per_kwh": "kWh üzrə",
-  "bigmac_h": "Big Mac qiyməti",
-  "bigmac_note": "{country} üzrə bir Big Mac, yaşayış xərclərini müqayisə etmək üçün sadə bir yol",
-  "costs_asof": "Məlumatlar {date} tarixinə aiddir",
-  "costs_source": "Mənbə: {src}",
-  "costs_note": "Bu rəqəmlər yavaş dəyişir, bir neçə ayda bir yenilənir və yalnız dərc olunmuş mənbə olan yerlərdə göstərilir.",
-  "u_sheet": "vərəq",
-  "u_m3": "kub metr",
-  "nav_coins": "Sikkələr və vahidlər",
-  "coins_title": "{country} üzrə qızıl sikkələr və vahidlər: qızıl tərkibinin dəyəri",
-  "coins_desc": "{country} üzrə məşhur sikkələrin və yerli qızıl vahidlərinin qızıl tərkibinin dəyəri, {cur} ilə, canlı qızıl qiymətinə əsasən.",
-  "coin_weight": "Çəki",
-  "coin_fine": "Əyarı",
-  "coin_pure": "Təmiz qızıl",
-  "coin_value": "Qızılın dəyəri",
-  "coins_note": "Yalnız qızıl tərkibi, canlı spot qiymətlə. Diler qiymətlərinə premium, məmulat haqqı və vergilər əlavə olunduğu üçün onlar daha yüksəkdir.",
-  "fc_ath": "Tarixi maksimum",
-  "fc_bank": "Bank",
-  "fc_context": "Qızıl kontekstdə",
-  "fc_current": "Qızılın bugünkü qiyməti",
-  "fc_desc": "Böyük banklar qızılın qiyməti üçün nə proqnozlaşdırır: hər dərc olunmuş hədəf mənbəyi və tarixi ilə, bugünkü qiymətdən nəzərdə tutulan hərəkət və qızılın 52 həftəlik diapazonu.",
-  "fc_drivers": "Proqnozlar nəyə əsaslanır",
-  "fc_faq1_a": "Vahid proqnoz yoxdur. Yuxarıda izlənilən banklar 2026-cı ilin sonu üçün unsiya başına {low} ABŞ dollarından {high} ABŞ dollarına qədər hədəflər dərc edirlər və hər biri mərkəzi bankların alışları, faiz dərəcələri və dollarla bağlı fərqli fərziyyələrə əsaslanır.",
-  "fc_faq1_q": "2026-cı il üçün qızılın qiymət proqnozu necədir?",
-  "fc_faq2_a": "Çox vaxt dəqiq şəkildə yox. 2025-ci ildə bankların dərc etdiyi hədəflər qızılın ili faktiki başa vurduğu səviyyədən aşağı idi. Hər hədəfə bir bankın ssenarisi kimi baxın və onun necə yenidən nəzərdən keçirildiyini izləyin.",
-  "fc_faq2_q": "Bankların qızıl proqnozları özünü doğruldurmu?",
-  "fc_h_end2026": "2026-cı ilin sonu",
-  "fc_h_end2027": "2027-ci ilin sonu",
-  "fc_h_h22026": "2026-cı ilin ikinci yarısı",
-  "fc_h_q42026": "2026-cı ilin 4-cü rübünün ortalaması",
-  "fc_hi52": "52 həftəlik maksimum",
-  "fc_horizon": "Müddət",
-  "fc_implied": "Nəzərdə tutulan hərəkət",
-  "fc_lo52": "52 həftəlik minimum",
-  "fc_note": "Proqnoz nəşriyyatın bəyan etdiyi fərziyyələrə əsaslanan qiymətləndirməsidir, vəd deyil. Banklar bu hədəfləri il ərzində yenidən nəzərdən keçirirlər və bu düzəlişlər mənzərənin bir hissəsidir.",
-  "fc_published": "Dərc olunub",
-  "fc_source": "Mənbə",
-  "fc_table": "Bankların qızıl qiyməti proqnozları",
-  "fc_target": "Hədəf",
-  "fc_title": "Qızılın qiymət proqnozu",
-  "fc_ytd": "Bu il",
-  "dv_approved": "Təsdiqləndi. API açarınız:",
-  "dv_assets_col": "Aktivlər",
-  "dv_awaiting": "Ödəniş təsdiqi gözlənilir. Bir dəqiqədən sonra yenidən yoxlayın.",
-  "dv_baseurl": "Baza URL",
-  "dv_card": "Kart / PayPal (bütün dünyada)",
-  "dv_cat_agri": "Kənd təsərrüfatı (buğda, qəhvə, şəkər...)",
-  "dv_cat_crypto": "Kriptovalyutalar",
-  "dv_cat_energy": "Enerji (neft, qaz, yanacaqlar)",
-  "dv_cat_forex": "Valyuta cütləri",
-  "dv_cat_index": "Səhm indeksləri",
-  "dv_cat_industrial": "Sənaye metalları (mis, nikel, sink, litium...)",
-  "dv_cat_precious": "Qiymətli metallar (qızıl, gümüş, platin, palladium)",
-  "dv_cat_stock": "Səhmlər",
-  "dv_check": "Statusu yoxlayın",
-  "dv_contact_us": "bizimlə əlaqə saxlayın",
-  "dv_continue": "Ödənişə davam edin",
-  "dv_crypto": "Kripto (USDT, BTC, ETH...)",
-  "dv_desc": "Qızıl, gümüş, sənaye metalları, neft, məhsullar, 39 kriptovalyuta, səhmlər, indekslər və 166 valyuta üçün canlı və 5 illik tarix qiymətləri ilə pulsuz və ödənişli JSON API. Bir dəqiqəyə pulsuz açar tələb edin.",
-  "dv_email": "E-poçt",
-  "dv_endpoint": "Son nöqtə",
-  "dv_ep_chart": "Gündəlik tarixçə (dəyər, açılış, maksimum, minimum)",
-  "dv_ep_overview": "Əhatə dairənizdəki hər aktiv üçün son qiymət, gündəlik dəyişiklik, performans (1 həftədən 5 ilə), 52 həftəlik və bütün zamanların diapazonu, 7 günlük kiçik qrafik",
-  "dv_ep_rates": "USD qarşısında 166 valyutanın məzənnəsi, saatda bir yenilənir",
-  "dv_ep_symbols": "Hər simvol və açarınızın onu əhatə edib-etmədiyi",
-  "dv_ep_usage": "Planınız, əhatə dairəniz və bugünkü istifadəniz",
-  "dv_everything": "Hər şey",
-  "dv_faq1_a": "Bəli. Free planı izlədiyimiz hər aktivi əhatə edir — o cümlədən əksər qiymət API-lərinin ümumiyyətlə daşımadığı uzun quyruqlu əmtəələri — ayda 150 sorğu ilə. Pulsuz açarlar əl ilə təsdiqlənir, adətən bir gün ərzində, və sizdən saytı mənbə kimi göstərməyinizi xahiş edirik.",
-  "dv_faq1_q": "Qiymət API həqiqətən pulsuzdur?",
-  "dv_faq2_a": "Fyuçerslər, səhmlər və indekslər təxminən hər 15 dəqiqədən bir, əsas kriptovalyutalar demək olar ki, real vaxtda, bəzi sənaye metalları isə bir neçə saatdan bir yenilənir. Heç bir plan tik-tik məlumat təklif etmir. Hər cavab yeniləmə vaxtını ehtiva edir.",
-  "dv_faq2_q": "Məlumatlar nə qədər təzədir?",
-  "dv_faq3_a": "{n} aktiv: {list}, üstəgəl 166 valyuta üçün məzənnələr.",
-  "dv_faq3_q": "Hansı aktivlər əhatə olunur?",
-  "dv_faq4_a": "Plan və lazım olan kateqoriyaları seçin, kartla (bütün dünyada) və ya kripto ilə ödəyin, ödəniş təsdiqlənəndə açarınız avtomatik aktivləşəcək.",
-  "dv_faq4_q": "Ödənişli planlar necə işləyir?",
-  "dv_faq5_a": "Bəli — Local planı /v1/local vasitəsilə ölkə üzrə pərakəndə məlumat əlavə edir: qızıl və gümüş vergiləri, idxal rüsumları, hazırlanma haqları və külçə əlavələri, hər biri rəsmi mənbəyi və yoxlanma tarixi ilə, seçdiyiniz ölkələr üçün. Bu ölkələrin əksəriyyəti başqa heç bir API tərəfindən satılmır.",
-  "dv_faq5_q": "Yalnız dünya qiymətləri əvəzinə yerli mağaza qiymətlərini ala bilərəm?",
-  "dv_faq6_a": "Bəli, əksər aktivlər üçün /v1/chart vasitəsilə təxminən 5 ilə qədər gündəlik tarixçə.",
-  "dv_faq6_q": "Tarixi məlumat ala bilərəm?",
-  "dv_faq_title": "Tez-tez verilən suallar",
-  "dv_free_approval": "(pulsuz, təsdiq tələb olunur)",
-  "dv_free_word": "Free",
-  "dv_getkey": "Açar alın",
-  "dv_headers_note": "Hər cavabda başlıqlar: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Limiti aşsanız HTTP 429 alırsınız. Zəhmət olmasa cavabları keşləyin və saytı mənbə kimi göstərin.",
-  "dv_intro": "Qiymətlərimizi tətbiqinizdə, cədvəlinizdə, botunuzda və ya veb saytınızda istifadə edin. HTTPS üzərindən JSON, 5 illik gündəlik tarixçə, 166 valyuta. Aşağıda pulsuz açar tələb edin; ödənişli planlar limitləri artırır, Pro, Business və Local isə bütün kateqoriyaları açır — o cümlədən əksər API-lərin satmadığı sənaye, kənd təsərrüfatı, səhm və indeks qiymətlərini.",
-  "dv_k_agri": "kənd təsərrüfatı",
-  "dv_k_crypto": "kriptovalyutalar",
-  "dv_k_energy": "enerji",
-  "dv_k_forex": "valyuta cütləri",
-  "dv_k_index": "indekslər",
-  "dv_k_industrial": "sənaye metalları",
-  "dv_k_precious": "qiymətli metallar",
-  "dv_k_stock": "səhmlər",
-  "dv_maxage": "Məlumatın maksimum yaşı",
-  "dv_need": "Sizə nə lazımdır?",
-  "dv_notfound": "Tapılmadı. ID və kodu yoxlayın.",
-  "dv_paywith": "Bununla ödəyin",
-  "dv_pending": "Təsdiq gözlənilir. Sonra yoxlamaq üçün sorğu ID-nizi {id} və status kodunuzu {token} saxlayın.",
-  "dv_permin": "Dəqiqədə",
-  "dv_plan": "Plan",
-  "dv_plan_label": "Plan",
-  "dv_plans": "Planlar",
-  "dv_plans_note": "Qiymətlər ayda USD-dir və dəyişə bilər. Pulsuz açarlar təsdiq tələb edir; ödənişli açarlar ödəniş təsdiqləndikdən sonra avtomatik aktivləşir. Müəssisə və ya daha yüksək limitlər üçün:",
-  "dv_app_note": "Ödənişli planlar tətbiq daxilində satılmır. Abunə olmaq və ya yeniləmək üçün veb saytımızdakı tərtibatçılar səhifəsini açın — planınız və API açarınız orada tam olaraq eynidir.",
-  "dv_app_btn": "Veb saytı açın",
-  "dv_price": "Qiymət",
-  "dv_purpose": "Nə quracaqsınız? (istəyə bağlı)",
-  "dv_quick": "Sürətli başlanğıc",
-  "dv_received": "Sorğu qəbul edildi.",
-  "dv_rejected": "Rədd edildi. {note}",
-  "dv_req_free": "Pulsuz açar tələb edin",
-  "dv_req_id": "Sorğu ID",
-  "dv_reqmo": "Sorğu / ay",
-  "dv_returns": "Qaytarır",
-  "dv_scope_all": "Bütün aktivlər",
-  "dv_scope_local": "Bütün aktivlər + ölkə üzrə yerli qiymətlər",
-  "dv_scope_starter": "Qiymətli metallar, kripto, enerji və valyutalar",
-  "dv_spec": "OpenAPI spesifikasiyası",
-  "dv_status": "Status: {status}",
-  "dv_status_code": "Status kodu",
-  "dv_supported": "Dəstəklənən aktivlər",
-  "dv_syms_label": "Və ya konkret aktivlər (vergüllə ayrılmış simvollar, məs. GOLD, SILVER, BTC)",
-  "dv_title": "Qızıl, metallar, kripto, əmtəələr, səhmlər və valyutalar üçün pulsuz qiymət API",
-  "dv_wrong": "Nəsə yanlış getdi. Zəhmət olmasa yenidən cəhd edin.",
-  "dv_your_request": "Sorğunuz",
-  "nw_brief_h": "Bugünkü bazar icmalı",
-  "share_btn": "Paylaş",
-  "brief_movers": "Ən çox hərəkət edənlər",
-  "card_visit": "Radar Price-ə keçin",
-  "card_browse": "Bütün canlı qiymətlərə baxın",
-  "nw_brief_sub": "Öz qiymət məlumatlarımız əsasında hesablanır — heç bir rəy yoxdur, yalnız rəqəmlər.",
-  "nw_desc": "Canlı qiymətlər əsasında hesablanan gündəlik bazar icmalı, bankların qızıl proqnozları, həmçinin Dünya Qızıl Şurası, LBMA və Gümüş İnstitutunun başlıqları.",
-  "nw_empty": "Başlıqlar hazırda əlçatan deyil — zəhmət olmasa, bir azdan yenidən yoxlayın.",
-  "nw_news_h": "Sahədən xəbərlər",
-  "nw_news_sub": "Dünya Qızıl Şurası, LBMA və Gümüş İnstitutunun başlıqları — hər biri öz mənbəsinə keçidlə verilir.",
-  "nw_source": "Mənbə",
-  "nw_targets_h": "Bankların qızıl proqnozları",
-  "nw_targets_link": "Proqnoz səhifəsinin tam versiyası",
-  "nw_targets_sub": "İri bankların qızıl üzrə gözləntiləri — mənbə və tarixlərlə izlənilir.",
-  "nw_title": "Bazar xəbərləri və gündəlik icmal",
-  "nw_updated": "Yeniləndi: {t}",
-  "ct_candles": "Şamlar",
-  "chart_expand": "Qrafiki genişləndir",
-  "chart_close": "Tam ekrandan çıx",
-  "ct_line": "Xətt",
-  "hist_change": "Dəyişiklik",
-  "hist_close": "Bağlanış",
-  "hist_date": "Tarix",
-  "hist_title": "Qiymət tarixçəsi",
-  "cat_less": "Daha az göstər",
-  "cat_more": "Daha çox göstər",
-  "app_dl_cta": "Tətbiqi yükləyin — bura toxunun",
-  "app_dl_pc": "Bu kompüter üçün",
-  "app_dl_phone": "Mobil versiya",
-  "app_dl_pc_steps": "Bu kompüterə quraşdırmaq üçün: brauzerinizin menyusunu açın və “Tətbiqi quraşdır” seçimini edin — və ya ünvan çubuğunun sağ ucundakı quraşdırma işarəsinə klikləyin.",
-  "app_dl_qr": "Tətbiqi əldə etmək üçün telefonunuzun kamerasını koda yönəldin",
-  "methodology": "Metodologiya və məlumat mənbələri",
-  "spec_title": "Bazar və müqavilə spesifikasiyaları",
-  "spec_venue": "Birja və ticarət yeri",
-  "spec_size": "Müqavilənin həcmi",
-  "spec_hours": "Ticarət saatları",
-  "idxfx_title": "{a} digər valyutalarda",
-  "idxfx_note": "Ballarla göstərilir. Canlı məzənnə ilə çevrilib: 1 USD = {r}.",
-  "ni_hma_title": "İndoneziya HMA/HPM nikel istinad qiyməti",
-  "ni_hma_note": "İndoneziyanın ESDM nazirliyi nikel üçün HMA/HPM istinad qiymətini ayda iki dəfə, LME qiymətlərinin ortalamalarından hesablayaraq müəyyən edir. Bu səhifə LME əsaslı canlı qiyməti göstərir: hər {u} üçün {p} {cur}.",
-  "pt_med_title": "Tibbi və stomatoloji platin",
-  "pt_med_note": "Tibbi platin stomatologiyada və tibbi cihazlarda istifadə olunan platin ərintisidir. Ayrı bir növ kimi ticarət olunmur — dəyəri canlı platin spot qiymətini izləyir (burada hər {u} üçün {p} {cur}), üstəlik istehsalçı və ya satıcı tərəfindən müəyyən edilən istehsal əlavəsi.",
-  "dv_mcp_title": "MCP serveri (AI alətləri üçün)",
-  "dv_mcp_intro": "AI köməkçiləri və digər MCP müştəriləri Model Context Protocol (MCP) vasitəsilə Radar Price-a birbaşa sorğu göndərə bilər. Son nöqtə REST API ilə eyni API açarını istifadə edir və bütün alətlər yalnız oxumaq üçündür.",
-  "dv_mcp_tools": "Alətlər: simvollar siyahısı, aktiv axtarışı, cari qiymətlər, gündəlik tarixçə, valyuta və vahid çevrilməsi, aktiv müqayisəsi, məlumat mənbəyi və təzəliyi metadatası.",
-  "dataset_technique": "Qiymətlər açıq birjalardan və bazar məlumat axınlarından avtomatik toplanır və istinad məzənnələri ilə çevrilir; canlı axını olmayan rəqəmlər göstərilən rəsmi mənbədən araşdırılır.",
-  "dataset_technique_researched": "Rəqəmlər göstərilən rəsmi mənbələrdən araşdırılır, hər mənbənin ən son nəşri ilə yoxlanılır və valyuta çevrilməsi tətbiq olunduqda istinad məzənnələri ilə çevrilir.",
-  "u_litre": "litr",
-  "units_weight": "Çəki",
-  "units_volume": "Həcm"
- },
- "assets": {
-  "gold": "Qızıl",
-  "silver": "Gümüş",
-  "platinum": "Platin",
-  "palladium": "Palladium",
-  "copper": "Mis",
-  "aluminum": "Alüminium",
-  "nickel": "Nikel",
-  "zinc": "Sink",
-  "lead": "Qurğuşun",
-  "tin": "Qalay",
-  "cobalt": "Kobalt",
-  "lithium": "Litium",
-  "uranium": "Uran",
-  "iron-ore": "Dəmir filizi",
-  "steel": "Polad",
-  "wti-oil": "WTI xam neft",
-  "brent-oil": "Brent xam neft",
-  "natural-gas": "Təbii qaz",
-  "gasoline": "Benzin",
-  "heating-oil": "İsitmə yanacağı",
-  "wheat": "Buğda",
-  "corn": "Qarğıdalı",
-  "soybeans": "Soya paxlası",
-  "rice": "Düyü",
-  "sugar": "Şəkər",
-  "coffee": "Kofe",
-  "cocoa": "Kakao",
-  "cotton": "Pambıq",
-  "bitcoin": "Bitcoin",
-  "ethereum": "Ethereum",
-  "bnb": "BNB",
-  "xrp": "XRP",
-  "solana": "Solana",
-  "cardano": "Cardano",
-  "dogecoin": "Dogecoin",
-  "tron": "TRON",
-  "polkadot": "Polkadot",
-  "chainlink": "Chainlink",
-  "litecoin": "Litecoin",
-  "avalanche": "Avalanche",
-  "sp500": "S&P 500",
-  "nasdaq": "Nasdaq Composite",
-  "dow-jones": "Dow Jones",
-  "ftse-100": "FTSE 100",
-  "dax": "DAX",
-  "cac-40": "CAC 40",
-  "nikkei-225": "Nikkei 225",
-  "hang-seng": "Hang Seng",
-  "shanghai": "Shanghai Composite",
-  "nifty-50": "Nifty 50",
-  "sensex": "Sensex",
-  "egx30": "EGX 30",
-  "tasi": "Tadavul All Share (TASI)",
-  "bist-100": "BIST 100",
-  "bovespa": "Bovespa",
-  "asx-200": "ASX 200",
-  "tsx": "S&P/TSX Composite",
-  "kospi": "KOSPI",
-  "euro-stoxx-50": "Euro Stoxx 50",
-  "soybean-oil": "Soya yağı",
-  "soybean-meal": "Soya küncüsü",
-  "oats": "Yulaf",
-  "orange-juice": "Portağal şirəsi",
-  "live-cattle": "Diri mal-qara",
-  "feeder-cattle": "Tərbiyə olunan mal-qara",
-  "lean-hogs": "Yağsız donuz əti",
-  "milk": "Süd (III sinif)",
-  "lumber": "Taxta-şalban",
-  "coal": "Kömür (Nyukasl)",
-  "tea": "Çay",
-  "palm-oil": "Palma yağı",
-  "coconut-oil": "Kokos yağı",
-  "sunflower-oil": "Günəbaxan yağı",
-  "rapeseed-oil": "Kolza yağı",
-  "rubber": "Təbii kauçuk",
-  "urea": "Karbamid gübrəsi",
-  "dap": "DAP gübrəsi",
-  "potash": "Kalium (kalium xlorid)",
-  "phosphate-rock": "Fosfat daşı",
-  "beef": "Mal əti",
-  "chicken": "Toyuq",
-  "banana": "Banan",
-  "orange": "Portağal",
-  "fish-meal": "Balıq unu",
-  "plywood": "Faner",
-  "sawnwood": "Mişar ağacı (Malayziya)",
-  "steel-hrc": "İsti haddələnmiş polad (HRC)"
- },
- "kw": {
-  "price": "qiymət",
-  "today": "bu gün",
-  "live": "canlı",
-  "rate": "məzənnə",
-  "per_gram": "qram üzrə",
-  "ounce": "unsiya",
-  "bar": "külçə",
-  "used": "işlənmiş",
-  "karat": "karat",
-  "chart": "qrafik",
-  "convert": "çevirici",
-  "calculator": "kalkulyator",
-  "zakat": "zəkat",
-  "forecast": "proqnoz",
-  "futures": "fyuçers",
-  "history": "tarix",
-  "jewelry": "zərgərlik",
-  "news": "xəbərlər",
-  "scrap": "qırıntı",
-  "world": "dünya"
- },
- "legal": {
-  "about": [
-   "{site} qlobal qiymətlərlə, dünyanın bir çox ölkəsi və dili üçün öz valyutanızla qızılın, gümüşün, digər metalların, enerjinin, əkinçilik məhsullarının, səhmlərin, indekslərin, kriptovalyutaların və valyutaların canlı qiymətlərini göstərir.",
-   "Qiymətlər açıq bazar məlumat axınlarından gəlir və hər bir neçə dəqiqədən bir yenilənir. Bəzi qiymətlər açıq səhifələrdən və ya əl ilə yenilənir və mənbəsini göstərir.",
-   "Yerli pərakəndə təxminləri qlobal qiymətə tipik vergiləri, məmulat haqqını və diler premiumlarını əlavə edir, mənbə və tarix göstərilir. Bunlar təxminlərdir, təklif deyil.",
-   "Həmçinin qızıl dəyəri, zəkat, mənfəət və vahidlər üzrə kalkulyatorlar, valyuta çeviricisi və qiymət bildirişləri təklif edirik."
-  ],
-  "privacy": [
-   "Radar Price Radar Price tərəfindən təqdim olunur. Saytda hesablar və ya giriş yoxdur. Əlaqə formasından istifadə etsəniz, qiymət xəbərdarlığı təyin etsəniz və ya API açarı tələb etsəniz, bizə verdiyiniz məlumatları (məsələn, e-poçt ünvanınızı) yalnız həmin funksiyanı işlətmək üçün saxlayırıq. Dil, ölkə və mövzu seçimləriniz brauzerinizdə saxlanılır.",
-   "Aktivləşdirildikdə reklamlar Google AdSense tərəfindən göstərilir, o, uyğun reklamları göstərmək üçün kukilərdən istifadə edə bilər. Bunu Google reklam parametrlərinizdən idarə edə bilərsiniz.",
-   "Ziyarətləri öz sayğacımızla sayırıq. Hər səhifə baxışında yalnız səhifənin yolunu, gəldiyiniz saytın adını, ölkəni, cihaz növünü və dili saxlayırıq. Bu sayğac IP ünvanlarını, kukiləri və ya sizi müəyyən edən heç nəyi heç vaxt saxlamır və bu statistika yalnız saytı təkmilləşdirmək üçün ümumi şəkildə istifadə olunur.",
-   "Ziyarətçilərin saytdan necə istifadə etdiyini ümumi şəkildə başa düşmək üçün Google Analytics-dən istifadə edirik. Google Analytics ziyarət edilən səhifələr, təxmini yer, cihaz və brauzer növü kimi istifadə məlumatlarını toplayır və bu məqsədlə, Google-un öz məxfilik siyasətinə əsasən kukilər qoyur. Avropa İqtisadi Zonasında, Birləşmiş Krallıqda və İsveçrədə analitika və reklam yaddaşı defolt olaraq deaktivdir. Bu məlumatlardan fərdi ziyarətçiləri müəyyən etmək üçün heç vaxt istifadə etmirik və siz istənilən vaxt Google Analytics-dən imtina brauzer əlavəsi ilə bundan imtina edə bilərsiniz.",
-   "Əlaqə mesajlarında həmçinin onların göndərildiyi şəbəkə ünvanı da qeyd olunur ki, cavab verə və sui-istifadənin qarşısını ala bilək. İstənilən vaxt bizdən məlumatlarınızın silinməsini xahiş edə bilərsiniz — məlumatların silinməsi səhifəsinə baxın."
-  ],
-  "contact": [
-   "Suallar, düzəlişlər və ya əməkdaşlıq təklifləri: sayt işə düşdükdən sonra bu səhifədə dərc olunan əlaqə ünvanından istifadə edin.",
-   "Yanlış qiymət görsəniz, aktivi, ölkəni və düzgün dəyəri harada gördüyünüzü bizə bildirin."
-  ],
-  "terms": [
-   "{site} saytından istifadə etməklə bu şərtləri qəbul edirsiniz. Sayt ümumi məlumat üçün təqdim olunur.",
-   "Qiymətlər, qrafiklər və təxminlər təxminidir, gecikə və ya səhv ola bilər və yeganə ticarət və ya alış əsası kimi istifadə edilməməlidir.",
-   "Məlumatları kütləvi şəkildə köçürmək və ya yenidən satmaq olmaz. Avtomatik giriş üçün pulsuz API-mizdən istifadə edin və saytı mənbə kimi göstərin.",
-   "Xidmətin istənilən hissəsini istənilən vaxt dəyişə və ya dayandıra bilərik və onun istifadəsindən yaranan zərərlərə görə məsuliyyət daşımırıq.",
-   "Xidmət Radar Price tərəfindən təqdim olunur.",
-   "Ödənişli API planı alıb ləğv etsəniz, cari dövrün istifadə olunmamış hissəsini istifadə olunmamış günlərə mütənasib olaraq geri qaytarırıq; ləğv etdiyiniz gün istifadə olunmuş gün sayılır. Plan bu şərtləri pozduğunuza görə tərəfimizdən ləğv edilibsə, bu tətbiq olunmur."
-  ],
-  "disclaimer": [
-   "{site} broker, bank və ya maliyyə məsləhətçisi deyil və investisiya məsləhəti vermir.",
-   "Yerli pərakəndə təxminlər, külçə premiumları və geri alış rəqəmləri açıq mənbələrə əsaslanan təxminlərdir. Mağazalar fərqlənir, qiyməti həmişə satıcı ilə təsdiqləyin.",
-   "Keçmiş göstəricilər gələcək nəticələri proqnozlaşdırmır. Metallara, səhmlərə və kriptovalyutaya investisiya riskli olur, investisiya edilən pulun itirilməsi də daxil olmaqla."
-  ],
-  "cookies": [
-   "Yalnız dil, ölkə və mövzu seçiminizi yadda saxlamaq üçün lazım olan brauzer yaddaşından istifadə edirik.",
-   "Aktivləşdirildikdə reklamlar Google AdSense tərəfindən göstərilir, o, uyğun reklamları göstərmək üçün kukilər qoya bilər. Bunu Google reklam parametrlərinizdən idarə edə bilərsiniz.",
-   "Razılıq tələb edən regionlarda ziyarətçilərdən reklam kukiləri istifadə olunmazdan əvvəl icazə istənəcək.",
-   "Analitika kukiləri: Google Analytics ziyarətləri saymaq və saytın ümumi şəkildə necə istifadə edildiyini ölçmək üçün kukilər (məsələn, _ga) qoyur. Avropa İqtisadi Zonasında, Birləşmiş Krallıqda və İsveçrədə bu kukilər defolt olaraq deaktiv qalır."
-  ],
-  "developers": [
-   "Qiymət API-miz kiçik layihələr üçün pulsuzdur. Aşağıda açar yaradın və onu x-api-key başlığında göndərin.",
-   "Son nöqtələr: bütün qiymət və göstəricilər üçün /v1/overview, tarixçə üçün /v1/chart/SYMBOL?days=365, valyuta məzənnələri üçün /v1/rates.",
-   "Pulsuz açarlar ayda 150 sorğuya icazə verir. Cavablar qısa müddətə keşlənir, zəhmət olmasa bundan sürətli zəng etməyin.",
-   "Qiymətlərimizi göstərərkən saytı mənbə kimi qeyd edin."
-  ],
-  "methodology": [
-   "{site} 215 ölkədə və 97 dildə metalların, enerjinin, kənd təsərrüfatı məhsullarının, kriptovalyutaların, fond indekslərinin, səhmlərin və valyutaların qiymətlərini dərc edir. Bu səhifə rəqəmlərin haradan gəldiyini, yerli qiymətlərin necə hesablandığını və gecikmələri, qiymətləndirmələri və səhvləri necə idarə etdiyimizi izah edir — saytın özünün də üzərində qurulduğu eyni qaydalar.",
-   "Qlobal etalon qiymətlər ictimai bazar məlumat axınlarından gəlir (birja fyuçersləri və spot istinadları). Sənaye metallarının qiymətləri göstərilməzdən əvvəl birdən çox ictimai mənbə ilə yoxlanılır, kriptovalyuta qiymətləri isə ictimai birja məlumatlarından gəlir. Əgər axın bir aktiv üçün ağlabatan diapazondan kənar dəyər bildirərsə, dəyər avtomatik rədd edilir və son yoxlanılmış qiymət yerində qalır.",
-   "Qiymət tarixçəsi öz məlumat bazamızda daimi saxlanılır. Tarixi sıralar ABŞ Federal Ehtiyat Sisteminin FRED məlumat bazasından və Dünya Bankının aylıq əmtəə qiymətləri məlumatlarından (Pink Sheet) qurulur və göstərdiyimiz eyni canlı axınlardan günbəgün genişləndirilir — tarixçəni heç vaxt üçüncü tərəfin qrafikindən yenidən çəkmirik.",
-   "Yerli qiymət qlobal etalon qiymətin cari məzənnə ilə çevrilmiş və həmin bazarda istifadə olunan vahidlə ifadə olunmuş formasıdır (qram, unsiya, tola, kilo, barel, litr və digərləri). Qızıl dəqiq troya unsiyası olan 31.1034768 qramla çevrilir, əyar qiymətləri isə təmiz metalın qiymətinin əyara görə miqyaslanmış formasıdır (24, 21, 18 və 14 əyar). Valyuta məzənnələri qiymətlərin özü ilə birlikdə toplanır, beləliklə yerli rəqəm və onun qlobal qarşılığı həmişə eyni ana aid olur.",
-   "198 ölkə üçün yerli satıcıların və rəsmi mənbələrin əslində nə qədər haqq aldığını — vergilər, hazırlanma haqları və adi əlavələr daxil olmaqla — araşdırırıq və bu rəqəmləri mənbələri ilə birlikdə göstəririk. Qalan ölkələr üçün, eləcə də araşdırılmış rəqəmi olmayan külçə və sikkə qiymətləri üçün araşdırılmış ölkələrin medianına əsaslanan qiymətləndirmə göstəririk və onu qiymətləndirmə kimi işarələyirik. Qiymətləndirmə heç vaxt araşdırılmış yerli qiymət kimi təqdim edilmir.",
-   "Qiymətlər bazarlar açıq olduğu müddətdə hər bir neçə dəqiqədən bir yenilənir və səhifələr sabit cədvəl üzrə yenidən qurulur; brauzerinizdə açıq səhifələr ən son qiyməti hər 60 saniyədən bir yoxlayır. Bazarlar həftə sonları və bayram günlərində bağlanır, bəzi sıralar isə təbiətcə aylıqdır — bu hallarda ən son mövcud dəyər tarixi ilə birlikdə göstərilir. Qiyməti mənbədən əldə edə bilməsək, onu mövcud deyil kimi göstəririk: heç vaxt qiymət uydurmuruq, doldurmuruq və köhnə qiyməti irəli daşıyıb cari kimi təqdim etmirik.",
-   "Proqnozları fakt kimi dərc etmirik. Saytdakı yeganə proqnoz səhifəsi adı çəkilən bank və qurumların dərc etdiyi qiymət hədəflərini, hər birini mənbəyi və yoxlanılma tarixi ilə birlikdə sadalayır. Səhv görsəniz, support@radarprice.org ünvanına yazın — təsdiqlənmiş səhvlər məlumatlarda düzəldilir və saytdakı hər rəqəm həmin məlumatlardan yaradıldığı üçün düzəliş rəqəmin göstərildiyi hər yerdə görünür."
-  ]
- },
- "content": {
-  "gold": {
-   "about": "Qızıl ən geniş yayılmış qiymətli metal və ənənəvi dəyər saxlayıcısıdır. Qiyməti dünyada troy unsiyası üzrə, bir çox yerli bazarda isə qram və ya tola üzrə göstərilir, zinət əşyaları isə 10K-dan 24K-ya qədər karat üzrə satılır.",
-   "drivers": [
-    "Faiz dərəcələri və ABŞ dolları",
-    "İnflyasiya və iqtisadi və ya siyasi qeyri-müəyyənlik",
-    "Mərkəzi bankların alışları və investisiya tələbi"
-   ],
-   "uses": [
-    "Zinət əşyaları və hədiyyələr",
-    "İnvestisiya külçələri və sikkələri",
-    "Elektronika və stomatologiya"
-   ]
+  "ui": {
+    "today": "bu gün",
+    "updated": "Yenilənib: {t}",
+    "updated_label": "Yenilənib",
+    "wl_title": "İzləmə siyahısı",
+    "wl_add": "İzləmə siyahısına əlavə et",
+    "wl_remove": "İzləmə siyahısından sil",
+    "wl_empty": "Hələ heç bir aktivi izləmirsiniz. İstənilən qiymət səhifəsini açın və buraya əlavə etmək üçün ulduza toxunun.",
+    "pwa_install": "Radar Price-ı quraşdırın",
+    "pwa_install_line": "Daha sürətli giriş üçün tətbiqi əsas ekranınıza əlavə edin.",
+    "dismiss": "Rədd et",
+    "app_title": "Tətbiqi endirin",
+    "app_sub": "Canlı qiymətlər, bildirişlər və qrafiklər — birbaşa ana ekranınızda.",
+    "app_ios_steps": "Safari-də Paylaş simgesinə, sonra «Əsas ekrana əlavə et» düyməsinə toxunun.",
+    "app_android_steps": "Brauzer menyusunda (⋮) «Tətbiqi quraşdır» və ya «Əsas ekrana əlavə et» düyməsinə toxunun.",
+    "push_btn": "Mənə bildir",
+    "push_note": "Qiymət hədəfinizi keçəndə bu cihaza bir bildiriş göndərəcəyik. Hesab və ya e-poçt lazım deyil.",
+    "push_saved": "Xəbərdarlıq yadda saxlanıldı. Qiymət hədəfinizi keçəndə bu cihazı bir dəfə xəbərdar edəcəyik.",
+    "push_err": "Xəbərdarlıq yadda saxlanıla bilmədi. Qiyməti yoxlayıb yenidən cəhd edin.",
+    "push_denied": "Bildirişlər bloklanıb. Brauzer ayarlarında bu sayt üçün bildirişlərə icazə verin və yenidən cəhd edin.",
+    "push_unsupported": "Bu brauzer cihaz bildirişlərini dəstəkləmir.",
+    "push_mine": "Cihaz xəbərdarlıqlarınız",
+    "push_del": "Xəbərdarlığı sil",
+    "push_digest": "Gündəlik qiymət icmalı",
+    "push_digest_note": "Hər səhər izlədiyiniz qiymətlərlə — hələ xəbərdarlığınız yoxdursa, günün ən çox hərəkət edənləri ilə — bir qısa bildiriş.",
+    "push_digest_title": "Gündəlik icmalınız",
+    "push_digest_body": "Hazırkı qiymətlər: {items}",
+    "delayed": "Gecikmə ilə",
+    "per": "{u} üzrə",
+    "u_gram": "qram",
+    "u_ounce": "unsiya",
+    "u_kilo": "kilo",
+    "u_tola": "tola",
+    "u_g10": "10 qram",
+    "u_ton": "metrik ton",
+    "u_barrel": "barel",
+    "u_mmbtu": "MMBtu",
+    "u_gallon": "qallon",
+    "u_bushel": "buşel",
+    "u_lb": "funt",
+    "u_cwt": "sentner",
+    "u_coin": "sikkə",
+    "u_point": "bal",
+    "global_vs_local": "Qlobal və yerli qiymət",
+    "global_price": "Qlobal qiymət",
+    "local_price": "Yerli qiymət",
+    "benchmark_reference": "Qlobal bençmark (topdan) — istinad üçün çevrilib",
+    "local_estimate": "Yerli təxmin",
+    "est_retail": "Məmulat haqqı daxil olmaqla təxmini pərakəndə qiymət",
+    "est_note": "Yalnız təxmindir. Mağazalar vergi, məmulat haqqı və marjaya görə fərqlənir.",
+    "karat_title": "{a} karata görə",
+    "karat": "Karat",
+    "purity": "Təmizlik",
+    "price": "Qiymət",
+    "currencies_title": "Digər valyutalarda {a} qiyməti",
+    "col_ounce": "Unsiya üzrə",
+    "col_gram": "Qram üzrə",
+    "col_24h": "24 saat",
+    "col_7d": "7 gün",
+    "markets_title": "Metallar, enerji, kənd təsərrüfatı və kriptovalyuta",
+    "markets_sub": "{cur} ilə canlı qiymətlər",
+    "list_title": "{country} üzrə metalların, enerjinin, əmtəələrin və kriptovalyutanın qiymətləri",
+    "list_desc": "{cur} ilə qızılın, gümüşün, platinin, misin, neftin, qazın, buğdanın, kofenin, səhm indekslərinin, Bitcoinin və digərlərinin canlı qiymətləri.",
+    "alerts_title": "Qiymət bildirişləri",
+    "alerts_desc": "Qiymət hədəfinizə çatanda telefonunuza və ya e-poçtunuza bildiriş alın.",
+    "alerts_cta": "Bildiriş yarat",
+    "search_ph": "Məs. {country} üzrə {a} qiyməti…",
+    "search_btn": "Axtar",
+    "search_country": "Axtar Ölkə",
+    "r1d": "1G",
+    "r1w": "1H",
+    "r1m": "1A",
+    "r1y": "1İ",
+    "r5y": "5İ",
+    "rall": "Hamısı",
+    "geo_ask": "{country} üzrə qiymətləri {cur} ilə göstərək?",
+    "geo_yes": "Bəli, keç",
+    "geo_no": "Xeyr, təşəkkür",
+    "footer_note": "Qiymətlər təxminidir və gecikə bilər. Investisiya məsləhəti deyil.",
+    "about": "Haqqında",
+    "privacy": "Məxfilik siyasəti",
+    "contact": "Əlaqə",
+    "theme": "Mövzu",
+    "language": "Dil",
+    "country": "Ölkə",
+    "faq_title": "Tez-tez verilən suallar",
+    "q1": "Bu gün {country} üzrə {a} qiyməti nə qədərdir?",
+    "a1": "Bu gün {country} üzrə {a} qiyməti hər {u} üçün {p} {cur}-dir. Bu, qlobal spot qiymətin ən son məzənnə ilə çevrilmiş dəyəridir və hər bir neçə dəqiqədən bir yenilənir.",
+    "a1_bench": "{country} üçün göstərilən {a} qiyməti ən son valyuta məzənnəsi ilə çevrilmiş qlobal topdansatış benchmarkıdır: {u} üçün {p} {cur}. Bu, yalnız istinad rəqəmidir, yerli qaydada müəyyən edilən yerli pərakəndə qiymət deyil.",
+    "a1_local": "{a} qiyməti {country}də bu gün {u} üçün {p} {cur} təşkil edir. Bu, rəsmi yerli qiymət məlumatlarından təsdiqlənmiş yerli qiymətdir; istinad üçün çevrilmiş qlobal benchmark bu səhifədə ayrıca göstərilir.",
+    "q2": "Yerli qiymət niyə qlobal qiymətdən fərqlidir?",
+    "a2": "Mağazalar qlobal spot qiymətin üzərinə məmulat haqqı, vergilər, idxal rüsumları və diler marjası əlavə edir, buna görə {country} üzrə pərakəndə qiymət adətən daha yüksək olur.",
+    "q3": "Qiymət nə qədər tez-tez yenilənir?",
+    "a3": "Canlı bazar qiymətləri hər bir neçə dəqiqədən bir yenilənir. Canlı axını olmayan qiymətlər əl ilə yenilənir və son yenilənmə vaxtını göstərir.",
+    "cs_faq1_q": "{country} benzinin qiyməti nə qədərdir?",
+    "cs_faq1_a": "{country} bir litr benzin (95 oktan) {petrol} qiymətinədir — təxminən {usd} ABŞ dolları. Bu rəqəm {src} mənbəsindəndir, {date} tarixinə aiddir və cari məzənnə ilə çevrilib.",
+    "cs_faq2_q": "{country} məişət elektrikinin qiyməti nə qədərdir?",
+    "cs_faq2_a": "{country} ev təsərrüfatları bütün vergilər daxil olmaqla hər kWh üçün orta hesabla {elec} ödəyir ({period}; mənbə: {src}).",
+    "cs_faq3_q": "{country} Big Mac nə qədərdir?",
+    "cs_faq3_a": "{country} bir Big Mac {price} qiymətinədir — təxminən {usd} ABŞ dolları (The Economist Big Mac indeksi, {date}). Bu, ölkələr arasında yaşayış xərclərini müqayisə etməyin sadə üsuludur.",
+    "cs_faq4_q": "Bu qiymətlər nə qədər tez-tez yenilənir?",
+    "cs_faq4_a": "Yanacaq, elektrik və Big Mac qiymətləri yavaş dəyişdiyi üçün bir neçə ayda bir yenilənir — və hər bir rəqəm yalnız dərc olunmuş mənbə olduğu halda, tarixi və mənbəyi bu səhifədə göstərilməklə təqdim olunur.",
+    "cn_faq1_q": "Bu gün {country} sikkələrdəki qızılın dəyəri nə qədərdir?",
+    "cn_faq1_a": "Yuxarıdakı hər bir sikkə canlı spot qiymətlə xalis qızıl tərkibinə görə qiymətləndirilir. Bu gün {country} bir qram xalis qızıl {gram} dəyərindədir və cədvəl hər sikkənin xalis qızıl çəkisini bu dəyərlə vurur.",
+    "cn_faq2_q": "Dilerlər niyə burada göstərilən dəyərlərdən daha çox alır?",
+    "cn_faq2_a": "Bu səhifədəki dəyərlər yalnız canlı spot qiymətlə qızıl tərkibini nəzərə alır. Diler qiymətlərinə əlavə olaraq premium, məmulat haqqı və vergilər daxil olduğu üçün onlar daha yüksəkdir.",
+    "cn_faq3_q": "Sikkənin qızıl dəyəri necə hesablanır?",
+    "cn_faq3_a": "Sikkənin çəkisi onun əyarına vurularaq qramla xalis qızıl tərkibi tapılır və bu çəki qızılın qram üzrə canlı qiyməti ilə qiymətləndirilir.",
+    "rt_faq1_q": "Bu gün {country} ABŞ dollarının məzənnəsi nə qədərdir?",
+    "rt_faq1_a": "Bir ABŞ dolları bu günün orta bazar məzənnəsi ilə {usd} {cur} təşkil edir. Bu səhifədə sadalanan valyutalar arasında istənilən məbləği çevirmək üçün yuxarıdakı konvertordan istifadə edin.",
+    "rt_faq2_q": "Orta bazar məzənnəsi nədir?",
+    "rt_faq2_a": "Bu, valyutanın qlobal bazardakı alış və satış qiymətlərinin orta nöqtəsidir — bankların bir-biri ilə ticarət etdiyi məzənnədir. Banklar və valyutadəyişmə məntəqələri öz marjalarını əlavə edir, ona görə də pulu həqiqətən dəyişəndə əldə etdiyiniz məzənnə daha az sərfəli olur.",
+    "rt_faq3_q": "Bu məzənnələr nə qədər tez-tez yenilənir?",
+    "rt_faq3_a": "Bu səhifədəki məzənnələr orta bazar məzənnələridir və hər saat yenilənir.",
+    "cl_faq1_q": "{country} qızılımın dəyərini necə hesablaya bilərəm?",
+    "cl_faq1_a": "Yuxarıdakı qızıl kalkulyatoruna çəkini və əyarı daxil edin. Kalkulyator qızılınızı canlı qlobal qiymətlə qiymətləndirir — hazırda 24 əyar qızıl üçün hər {u} üzrə {p} {cur} — və seçdiyiniz əyarın saflığına görə miqyaslandırır.",
+    "cl_faq2_q": "Qızıl və gümüşə nə qədər zəkat düşür?",
+    "cl_faq2_a": "Zəkat dəyərin 2.5%-ni təşkil edir və qızılınız 85 qramlıq nisaba — gümüş üçün 595 qram — çatdıqda və bir qəməri il ərzində sizdə qaldıqda ödənilməlidir. Yuxarıdakı zəkat kalkulyatoru bunu bu günün qiymətləri ilə hesablayır. Bu bir bələdçidir; öz halınız barədə alimə müraciət edin.",
+    "cl_faq3_q": "Mağaza niyə kalkulyatorun dəyərindən az təklif edir?",
+    "cl_faq3_a": "Kalkulyator qlobal spot qiymətə əsaslanır. Mağazalar işlənmiş qızıl üçün bundan az ödəyir, çünki məmulat haqqını və öz marjalarını çıxırlar.",
+    "title": "Bu gün {country} üzrə {a} qiyməti | {cur} ilə hər {u} üçün",
+    "desc": "{country} üzrə canlı {a} qiyməti {cur} ilə: qram, unsiya və kilo üzrə, qiymət qrafiki və qlobal və yerli qiymət. Hər bir neçə dəqiqədən bir yenilənir.",
+    "title_idx": "Bu gün {a} indeksi | canlı dəyər və qrafik",
+    "desc_idx": "Canlı {a} indeksinin dəyəri, gündəlik dəyişiklik və qiymət qrafiki. Hər bir neçə dəqiqədən bir yenilənir.",
+    "history_note": "Tarixçə gündəlik bağlanış qiymətlərindən qurulur.",
+    "unit_label": "Vahid",
+    "sample_note": "Nümunə məlumatlar",
+    "nav_all": "Bazarlar",
+    "nav_rates": "Valyutalar",
+    "nav_calc": "Kalkulyatorlar",
+    "cat_precious": "Qiymətli metallar",
+    "cat_industrial": "Sənaye metalları",
+    "cat_energy": "Enerji",
+    "cat_agri": "Kənd təsərrüfatı",
+    "cat_index": "Səhm indeksləri",
+    "cat_crypto": "Kriptovalyuta",
+    "bars_title": "{a} külçələri və sikkələri: {cur} ilə alış və satış qiyməti",
+    "bar_size": "Ölçü",
+    "bar_buy": "Diler və ya satıcıdan alış",
+    "bar_sell": "Geri satış",
+    "bar_prem": "Spot qiymətdən artıq",
+    "bars_note": "Qlobal qiymət və adi premium əsasında tipik diler qiymətləri. Faktiki qiymətlər mağazaya və günə görə dəyişir.",
+    "used_title": "İşlənmiş və qırıq {a}: {cur} ilə qramın geri alış qiyməti",
+    "used_note": "İşlənmiş zinət əşyaları adətən yeni qiymətdən aşağı geri alınır. Bunlar tipik təxminlərdir.",
+    "used_col": "Qramın geri alış qiyməti",
+    "ladder_title": "{a} külçələri çəkiyə görə: ərimə dəyəri və təxmini mağaza qiyməti {cur} ilə",
+    "shop_title": "Yeni {a} almaq və işlənmişi satmaq: {cur} ilə qram üzrə mağaza qiymətləri",
+    "gp_title": "{country} yerli bazarında qızılın qram qiyməti",
+    "gp_board": "Yerli bazar qiyməti",
+    "gp_diff": "Spot qiymətdən fərq",
+    "gp_note_excl": "Lövhə qiymətlərinə {term} — mağazaların hər məmulata əlavə etdiyi hazırlanma haqqı — və vergi daxil deyil. Fərq lövhə qiymətini bugünkü spot qiymətdən çıxarılan qram qiyməti ilə müqayisə edir.",
+    "gp_note_incl": "Lövhə qiymətlərinə {term} (hazırlanma haqqı) daxildir. Fərq lövhə qiymətini bugünkü spot qiymətdən çıxarılan qram qiyməti ilə müqayisə edir.",
+    "gp_range": "Tipik {term}: {range}.",
+    "gp_faq_q": "{country} yerli bazarında qızılın qram qiyməti nə qədərdir?",
+    "gp_faq_a": "{country} ölkəsində {k}K qramın lövhə qiyməti {date} tarixinə {p} {cur} təşkil edir ({src}), {term} və vergidən əvvəl.",
+    "cs_fuel_q": "{country} ölkəsində {fuel} neçəyədir?",
+    "cs_fuel_a": "{country} ölkəsində bir litr {fuel} {price} dəyərindədir — təxminən {usd} ABŞ dolları. Rəqəm {src} mənbəyindəndir, {date} tarixinə, cari məzənnə ilə çevrilib.",
+    "cs_fuel_h": "{country} ölkəsində növə görə yanacaq qiymətləri",
+    "an_title": "{country} ölkəsində {asset} üçün rəsmi tənzimlənən qiymət",
+    "an_line": "{label}: {unit} başına {price} {cur} ({season}). Mənbə: {src}, {date}.",
+    "an_note": "Bu, hakimiyyət orqanlarının müəyyən etdiyi tənzimlənən qiymətdir, bazar qiyməti deyil. Yuxarıdakı qlobal göstərici müqayisə üçün çevrilmiş topdan istinaddır; {country} ölkəsindəki qiymət deyil.",
+    "an_faq_q": "{country} ölkəsində {asset} üçün rəsmi qiymət nədir?",
+    "u_quintal": "kintal (100 kq)",
+    "u_ardeb": "ardəb (150 kq)",
+    "kerosene": "Kerosin",
+    "est_median_making": "Qlobal qiymətləndirmə əsası: orta istehsal haqqı {p}%.",
+    "est_median_used": "Qlobal qiymətləndirmə əsası: işlənmiş qızıla orta endirim {p}%.",
+    "est_size_note": "Tədqiq edilmiş əlavəsi olmayan ölçülər (yarım unsiya, tola) yalnız ərimə dəyərini göstərir.",
+    "rates_title": "{cur} ilə müqayisədə məzənnələr",
+    "rates_sub": "Orta bazar məzənnələri, hər saat yenilənir",
+    "rates_desc": "Dünyanın əsas valyutalarının {cur} ilə canlı məzənnələri və valyuta çeviricisi.",
+    "curr_title": "Canlı məzənnələr — 166 valyutanın hamısı ABŞ dollarına qarşı",
+    "curr_desc": "Bütün 166 valyutanın ABŞ dollarına qarşı canlı məzənnələri və valyuta çeviricisi.",
+    "mg_add": "Aktiv əlavə et",
+    "mg_asset": "Metal",
+    "mg_bar": "külçə",
+    "mg_buy_cur": "Alış valyutası",
+    "mg_buy_date": "Alış tarixi (istəyə bağlı)",
+    "mg_buy_price": "Alış qiyməti (istəyə bağlı)",
+    "mg_cancel": "Ləğv et",
+    "mg_cost_unknown": "Alış qiyməti qeyd edilməyib",
+    "mg_delete": "Sil",
+    "mg_desc": "Qızıl, gümüş, platin və palladium aktivlərinizi canlı qiymətlərlə izləyin: ümumi dəyər, alış dəyəri və mənfəət və ya zərər. Yalnız cihazınızda saxlanılır — hesab yoxdur, heç nə yüklənmir.",
+    "mg_display_cur": "Dəyərləri göstər",
+    "mg_edit": "Redaktə et",
+    "mg_empty": "Hələ aktiv yoxdur. İlk qızıl və ya gümüş parçanızı yuxarıda əlavə edin və bu gün nə qədər dəyərində olduğunu görün.",
+    "mg_export": "İxrac et",
+    "mg_gain": "Mənfəət / zərər",
+    "mg_holdings": "Aktivləriniz",
+    "mg_import": "İdxal et",
+    "mg_import_err": "Bu fayl “Mənim Qızılım” ixracı kimi oxuna bilmədi.",
+    "mg_karat": "Əyar",
+    "mg_label": "Etiket (istəyə bağlı)",
+    "mg_label_ph": "məs., nənənin bilərziyi",
+    "mg_melt_note": "Dəyərlər diler əlavələri, istehsal xərcləri və vergilərdən əvvəl canlı ərimə (spot) qiymətini istifadə edir.",
+    "mg_nav": "Mənim Qızılım",
+    "mg_partial": "Bəzi qiymətlər mövcud deyil, ona görə də cəm {m} aktivdən {n} sayını əhatə edir.",
+    "mg_preset": "Sikkə / külçə",
+    "mg_preset_custom": "Fərdi çəki",
+    "mg_prices_link": "Ölkəniz üçün bugünkü mağaza qiymətlərinə baxın",
+    "mg_privacy": "Dizaynı ilə məxfi: aktivləriniz yalnız bu brauzerdə, bu cihazda saxlanılır. Serverlərimizə heç nə göndərilmir və hesab yoxdur.",
+    "mg_ratio": "Qızıl : gümüş dəyər nisbəti",
+    "mg_save": "Aktivi saxla",
+    "mg_tag": "Qızılınız bu gün nə qədər dəyərindədir? Sahib olduğunuz parçaları əlavə edin və onların canlı dəyərini, nə ödədiyinizi və mənfəətinizi və ya zərərinizi görün — hər dəqiqə yenilənir.",
+    "mg_title": "Mənim Qızılım — Qızıl və Gümüş Aktivlərinizin Canlı Dəyəri",
+    "mg_total_cost": "Alış dəyəri",
+    "mg_total_value": "Ümumi dəyər",
+    "mg_unavailable": "Qiymət mövcud deyil",
+    "mg_unit_g": "qram",
+    "mg_unit_oz": "troya unsiyası",
+    "mg_weight": "Çəki",
+    "rates_page_title": "{country} üzrə valyuta məzənnələri və çevirici",
+    "conv_title": "Valyuta çeviricisi",
+    "conv_amount": "Məbləğ",
+    "conv_from": "Haradan",
+    "conv_to": "Hara",
+    "conv_result": "{amount} {from} = {value} {to}",
+    "calc_page_title": "{country} üzrə qızıl kalkulyatoru və zəkat kalkulyatoru",
+    "calc_page_desc": "Qızılınızın çəkisinə və karatına görə dəyərini {cur} ilə hesablayın və bu günkü qiymətlərlə qızıl və gümüş üzrə zəkatı yoxlayın.",
+    "calc_title": "Qızıl dəyəri kalkulyatoru",
+    "calc_weight": "Çəki",
+    "calc_unit": "Vahid",
+    "calc_karat": "Karat",
+    "calc_value": "Təxmini dəyər",
+    "calc_note": "Qlobal qiymət əsasındadır. Mağazalar işlənmiş qızıl üçün bundan az ödəyir.",
+    "scrap_title": "Qızıl qırıntıları kalkulyatoru",
+    "scrap_discount": "Diler endirimi %",
+    "scrap_melt": "Ərimə dəyəri",
+    "tax_title": "Qızıl vergisi və idxal rüsumu kalkulyatoru",
+    "tax_type": "Məhsul növü",
+    "tax_bullion": "Külçə (külçələr və sikkələr)",
+    "tax_jewelry": "Zərgərlik məmulatları",
+    "tax_duty": "İdxal rüsumu",
+    "tax_vat": "ƏDV",
+    "tax_total": "Vergilər daxil olmaqla cəmi",
+    "tax_nodata": "Bu seçim üçün araşdırılmış vergi məlumatı yoxdur.",
+    "vat_title": "ƏDV kalkulyatoru",
+    "vat_rate": "ƏDV dərəcəsi %",
+    "vat_mode": "Qiymət növü",
+    "vat_incl": "ƏDV daxildir",
+    "vat_excl": "ƏDV daxil deyil",
+    "vat_net": "ƏDV-siz qiymət",
+    "vat_gross": "ƏDV ilə qiymət",
+    "zakat_title": "Qızıl və gümüş üzrə zəkat",
+    "zakat_nisab_gold": "Qızıl nisabı (85 qram)",
+    "zakat_nisab_silver": "Gümüş nisabı (595 qram)",
+    "zakat_gold_g": "Qızılınız, qramla (24K ekvivalent)",
+    "zakat_silver_g": "Gümüşünüz, qramla",
+    "zakat_due": "Ödənilməli zəkat (2,5%)",
+    "zakat_note": "Zəkat nisabdan artıq, bir qəməri il ərzində saxlanılan var-dövlətdən ödənilir. Bu bir bələdçidir, öz halınız barədə alimə müraciət edin.",
+    "zakat_below": "Nisabdan aşağıdır: bu məbləğdən zəkat ödənilmir.",
+    "related_title": "Populyar axtarışlar",
+    "retail_basis": "{n} yerli mənbə əsasında, {d} yoxlanılıb.",
+    "u_share": "səhm",
+    "u_rate": "məzənnə",
+    "u_mbf": "1000 board feet",
+    "cat_stock": "Səhmlər",
+    "cat_forex": "Valyuta cütləri",
+    "cat_construction": "Tikinti materialları",
+    "perf_title": "Göstəricilər",
+    "p_7d": "1 həftə",
+    "p_30d": "1 ay",
+    "p_90d": "3 ay",
+    "p_ytd": "İlin əvvəlindən",
+    "p_1y": "1 il",
+    "p_5y": "5 il",
+    "range52": "52 həftəlik diapazon",
+    "ath": "Məlumatlarımızda ən yüksək",
+    "atl": "Məlumatlarımızda ən aşağı",
+    "since": "{d} tarixindən tarixçə",
+    "about_title": "{a} haqqında",
+    "drivers_title": "Qiyməti nə hərəkətə gətirir",
+    "uses_title": "Hansı məqsədlərlə istifadə olunur",
+    "source_note": "Mənbə: {s}. Qiymətlər təxminidir və gecikə bilər.",
+    "about_stock": "{a} səhmləri {c} ilə qiymətləndirilir. Səhifədə ən son gecikmiş qiymət, bu günkü və daha uzun dövrlər üzrə dəyişiklik və eyni qiymət digər valyutalara çevrilmiş şəkildə göstərilir.",
+    "about_forex": "{a} birinci valyutanın bir vahidinin ikinci valyutanın nə qədərini aldığını göstərir. Məzənnələr hər iki ölkənin faiz dərəcələri, inflyasiya, ticarət və iqtisadi xəbərləri ilə hərəkət edir.",
+    "about_crypto": "{a} kriptovalyutadır. Qiyməti birjalarda fasiləsiz aparılan ticarətlə müəyyən edilir və sürətlə dəyişə bilər. Səhifədə canlı qiymət, müxtəlif dövrlər üzrə dəyişiklik və digər valyutalarda qiymət göstərilir.",
+    "about_commodity": "{a} ticarət olunan əmtəədir. Qiyməti təklif, tələb, hava, valyutalar və xəbərlər ilə hərəkət edir. Səhifədə ən son qiymət, müxtəlif dövrlər üzrə dəyişiklik və digər valyutalarda qiymət göstərilir.",
+    "about_index": "{a} səhm səbətinin necə inkişaf etdiyini ölçür. Dəyər indeks balları ilə ifadə olunur və onun şirkətlərinin səhm qiymətləri ilə hərəkət edir.",
+    "tail_list_title": "Səhmlər, kriptovalyuta, valyuta cütləri və daha çox əmtəə",
+    "tail_list_desc": "Qlobal səhmlərin, daha çox kriptovalyutanın, valyuta cütlərinin və əlavə əmtəələrin canlı qiymətləri, qrafiklər və göstəricilərlə.",
+    "tail_title": "Bu gün {a} qiyməti | canlı dəyər və qrafik",
+    "tail_desc": "Canlı {a} qiyməti, qrafik və 1 həftə, 1 ay, 1 il və daha çox dövr üzrə göstəricilər. Hər bir neçə dəqiqədən bir yenilənir.",
+    "nav_dev": "Developerlər",
+    "nav_compare": "Müqayisə",
+    "terms": "İstifadə şərtləri",
+    "disclaimer": "Məsuliyyətdən imtina",
+    "cookies": "Kuki siyasəti",
+    "developers": "Developerlər üçün API",
+    "alert_title": "Qiymət bildirişi alın",
+    "alert_email": "E-poçtunuz",
+    "alert_target": "Hədəf qiymət ({cur})",
+    "alert_above": "Yuxarı qalxır",
+    "alert_below": "Aşağı düşür",
+    "alert_dir": "İstiqamət",
+    "alert_submit": "Bildiriş yarat",
+    "alert_ok": "Bildiriş yadda saxlanıldı. Qiymət hədəfinizi keçəndə sizə bir dəfə e-poçt göndərəcəyik.",
+    "alert_err": "Bildirişi yadda saxlamaq olmadı. E-poçtu və qiyməti yoxlayıb yenidən cəhd edin.",
+    "alert_privacy": "E-poçtunuzu yalnız bu bildirişi göndərmək üçün istifadə edirik.",
+    "contact_title": "Bizə mesaj göndərin",
+    "contact_name": "Adınız",
+    "contact_email": "E-poçtunuz",
+    "contact_msg": "Mesaj",
+    "contact_send": "Göndər",
+    "contact_ok": "Təşəkkür edirik. Mesajınız göndərildi.",
+    "contact_err": "Mesajı göndərmək olmadı. Bir az sonra yenidən cəhd edin.",
+    "dev_title": "Pulsuz qiymət API-si",
+    "dev_desc": "Qiymətlərimizdən öz tətbiqinizdə və ya saytınızda istifadə edin. Pulsuz açarlar izlədiyimiz bütün aktivləri əhatə edir və ayda 150 sorğu ilə məhdudlaşır. Zəhmət olmasa saytı mənbə kimi göstərin.",
+    "dev_endpoints": "Son nöqtələr",
+    "dev_request": "Pulsuz API açarı alın",
+    "dev_email": "E-poçtunuz",
+    "dev_purpose": "Nə qurmaq istəyirsiniz?",
+    "dev_get": "Açar al",
+    "dev_key": "API açarınız (indi yadda saxlayın, yalnız bir dəfə göstərilir)",
+    "dev_err": "Açarı yaratmaq olmadı. E-poçtu yoxlayıb yenidən cəhd edin.",
+    "dev_usage": "Açarı x-api-key başlığında göndərin.",
+    "cmp_title": "İki aktivi müqayisə edin",
+    "cmp_a": "Birinci aktiv",
+    "cmp_b": "İkinci aktiv",
+    "cmp_ratio": "Nisbət (birinci ikinciyə bölünür)",
+    "cmp_now": "İndi",
+    "cmp_desc": "İstənilən iki aktivi müqayisə edin: onlar arasındakı nisbəti zaman üzrə, məsələn qızıl-gümüş nisbətini.",
+    "cmp_page_title": "{country} üzrə qiymətləri və nisbətləri müqayisə edin",
+    "roi_title": "Mənfəət kalkulyatoru",
+    "roi_buy": "Alış qiyməti",
+    "roi_amount": "Miqdar",
+    "roi_now": "Cari qiymət",
+    "roi_profit": "Mənfəət və ya zərər",
+    "roi_pct": "Gəlirlilik",
+    "units_title": "Vahid çeviricisi",
+    "units_value": "Dəyər",
+    "units_from": "Haradan",
+    "units_to": "Hara",
+    "calc_tools_desc": "Qızıl dəyəri, zəkat, mənfəət və vahidlər üçün kalkulyatorlar.",
+    "nav_costs": "Xərclər",
+    "costs_title": "{country} üzrə yaşayış xərcləri: yanacaq, elektrik və Big Mac qiymətləri",
+    "costs_desc": "{country} üzrə ən son yanacaq qiymətləri, məişət elektrik tarifi və Big Mac qiyməti, {cur} ilə və mənbələri ilə.",
+    "fuel_h": "Yanacaq qiymətləri",
+    "petrol95": "Benzin (95 oktan)",
+    "diesel": "Dizel",
+    "lpg": "LPG (avtogaz)",
+    "per_litre": "litr üzrə",
+    "elec_h": "Məişət elektriki",
+    "elec_note": "Bütün vergilər daxil olmaqla kWh üzrə orta məişət qiyməti",
+    "water_h": "Məişət suyu",
+    "per_m3": "kub metr üzrə (m³)",
+    "water_note": "Hər kub metr üçün dərc edilmiş yaşayış tarifi; əsas (blok, kanalizasiya, vergilər) mənbə sətrində göstərilir",
+    "cs_water_q": "{country} məişət suyunun qiyməti nə qədərdir?",
+    "cs_water_a": "{country} ev təsərrüfatları dərc edilmiş yaşayış tarifi ilə hər kub metr üçün {water} ödəyir ({period}; mənbə: {src}).",
+    "lpg_cyl_h": "LPG bişirmə qazı balonu",
+    "per_cylinder": "{kg} kq balon üzrə",
+    "lpg_cyl_note": "Göstərilən ölçülü bir doldurma balonunun dərc edilmiş qiyməti; depozit və çatdırılma əlavə ola bilər",
+    "cs_lpgcyl_q": "{country} LPG balonunun qiyməti nə qədərdir?",
+    "cs_lpgcyl_a": "{country} {kg} kq LPG balonu dərc edilmiş qiymətlə {price} təşkil edir ({period}; mənbə: {src}).",
+    "per_kwh": "kWh üzrə",
+    "bigmac_h": "Big Mac qiyməti",
+    "bigmac_note": "{country} üzrə bir Big Mac, yaşayış xərclərini müqayisə etmək üçün sadə bir yol",
+    "costs_asof": "Məlumatlar {date} tarixinə aiddir",
+    "costs_source": "Mənbə: {src}",
+    "costs_note": "Bu rəqəmlər yavaş dəyişir, bir neçə ayda bir yenilənir və yalnız dərc olunmuş mənbə olan yerlərdə göstərilir.",
+    "u_sheet": "vərəq",
+    "u_m3": "kub metr",
+    "nav_coins": "Sikkələr və vahidlər",
+    "coins_title": "{country} üzrə qızıl sikkələr və vahidlər: qızıl tərkibinin dəyəri",
+    "coins_desc": "{country} üzrə məşhur sikkələrin və yerli qızıl vahidlərinin qızıl tərkibinin dəyəri, {cur} ilə, canlı qızıl qiymətinə əsasən.",
+    "coin_weight": "Çəki",
+    "coin_fine": "Əyarı",
+    "coin_pure": "Təmiz qızıl",
+    "coin_value": "Qızılın dəyəri",
+    "coins_note": "Yalnız qızıl tərkibi, canlı spot qiymətlə. Diler qiymətlərinə premium, məmulat haqqı və vergilər əlavə olunduğu üçün onlar daha yüksəkdir.",
+    "fc_ath": "Tarixi maksimum",
+    "fc_bank": "Bank",
+    "fc_context": "Qızıl kontekstdə",
+    "fc_current": "Qızılın bugünkü qiyməti",
+    "fc_desc": "Böyük banklar qızılın qiyməti üçün nə proqnozlaşdırır: hər dərc olunmuş hədəf mənbəyi və tarixi ilə, bugünkü qiymətdən nəzərdə tutulan hərəkət və qızılın 52 həftəlik diapazonu.",
+    "fc_drivers": "Proqnozlar nəyə əsaslanır",
+    "fc_faq1_a": "Vahid proqnoz yoxdur. Yuxarıda izlənilən banklar 2026-cı ilin sonu üçün unsiya başına {low} ABŞ dollarından {high} ABŞ dollarına qədər hədəflər dərc edirlər və hər biri mərkəzi bankların alışları, faiz dərəcələri və dollarla bağlı fərqli fərziyyələrə əsaslanır.",
+    "fc_faq1_q": "2026-cı il üçün qızılın qiymət proqnozu necədir?",
+    "fc_faq2_a": "Çox vaxt dəqiq şəkildə yox. 2025-ci ildə bankların dərc etdiyi hədəflər qızılın ili faktiki başa vurduğu səviyyədən aşağı idi. Hər hədəfə bir bankın ssenarisi kimi baxın və onun necə yenidən nəzərdən keçirildiyini izləyin.",
+    "fc_faq2_q": "Bankların qızıl proqnozları özünü doğruldurmu?",
+    "fc_h_end2026": "2026-cı ilin sonu",
+    "fc_h_end2027": "2027-ci ilin sonu",
+    "fc_h_h22026": "2026-cı ilin ikinci yarısı",
+    "fc_h_q42026": "2026-cı ilin 4-cü rübünün ortalaması",
+    "fc_hi52": "52 həftəlik maksimum",
+    "fc_horizon": "Müddət",
+    "fc_implied": "Nəzərdə tutulan hərəkət",
+    "fc_lo52": "52 həftəlik minimum",
+    "fc_note": "Proqnoz nəşriyyatın bəyan etdiyi fərziyyələrə əsaslanan qiymətləndirməsidir, vəd deyil. Banklar bu hədəfləri il ərzində yenidən nəzərdən keçirirlər və bu düzəlişlər mənzərənin bir hissəsidir.",
+    "fc_published": "Dərc olunub",
+    "fc_source": "Mənbə",
+    "fc_table": "Bankların qızıl qiyməti proqnozları",
+    "fc_target": "Hədəf",
+    "fc_title": "Qızılın qiymət proqnozu",
+    "fc_ytd": "Bu il",
+    "dv_approved": "Təsdiqləndi. API açarınız:",
+    "dv_assets_col": "Aktivlər",
+    "dv_awaiting": "Ödəniş təsdiqi gözlənilir. Bir dəqiqədən sonra yenidən yoxlayın.",
+    "dv_baseurl": "Baza URL",
+    "dv_card": "Kart / PayPal (bütün dünyada)",
+    "dv_cat_agri": "Kənd təsərrüfatı (buğda, qəhvə, şəkər...)",
+    "dv_cat_crypto": "Kriptovalyutalar",
+    "dv_cat_energy": "Enerji (neft, qaz, yanacaqlar)",
+    "dv_cat_forex": "Valyuta cütləri",
+    "dv_cat_index": "Səhm indeksləri",
+    "dv_cat_industrial": "Sənaye metalları (mis, nikel, sink, litium...)",
+    "dv_cat_precious": "Qiymətli metallar (qızıl, gümüş, platin, palladium)",
+    "dv_cat_stock": "Səhmlər",
+    "dv_check": "Statusu yoxlayın",
+    "dv_contact_us": "bizimlə əlaqə saxlayın",
+    "dv_continue": "Ödənişə davam edin",
+    "dv_crypto": "Kripto (USDT, BTC, ETH...)",
+    "dv_desc": "Qızıl, gümüş, sənaye metalları, neft, məhsullar, 39 kriptovalyuta, səhmlər, indekslər və 166 valyuta üçün canlı və 5 illik tarix qiymətləri ilə pulsuz və ödənişli JSON API. Bir dəqiqəyə pulsuz açar tələb edin.",
+    "dv_email": "E-poçt",
+    "dv_endpoint": "Son nöqtə",
+    "dv_ep_chart": "Gündəlik tarixçə (dəyər, açılış, maksimum, minimum)",
+    "dv_ep_overview": "Əhatə dairənizdəki hər aktiv üçün son qiymət, gündəlik dəyişiklik, performans (1 həftədən 5 ilə), 52 həftəlik və bütün zamanların diapazonu, 7 günlük kiçik qrafik",
+    "dv_ep_rates": "USD qarşısında 166 valyutanın məzənnəsi, saatda bir yenilənir",
+    "dv_ep_symbols": "Hər simvol və açarınızın onu əhatə edib-etmədiyi",
+    "dv_ep_usage": "Planınız, əhatə dairəniz və bugünkü istifadəniz",
+    "dv_everything": "Hər şey",
+    "dv_faq1_a": "Bəli. Free planı izlədiyimiz hər aktivi əhatə edir — o cümlədən əksər qiymət API-lərinin ümumiyyətlə daşımadığı uzun quyruqlu əmtəələri — ayda 150 sorğu ilə. Pulsuz açarlar əl ilə təsdiqlənir, adətən bir gün ərzində, və sizdən saytı mənbə kimi göstərməyinizi xahiş edirik.",
+    "dv_faq1_q": "Qiymət API həqiqətən pulsuzdur?",
+    "dv_faq2_a": "Fyuçerslər, səhmlər və indekslər təxminən hər 15 dəqiqədən bir, əsas kriptovalyutalar demək olar ki, real vaxtda, bəzi sənaye metalları isə bir neçə saatdan bir yenilənir. Heç bir plan tik-tik məlumat təklif etmir. Hər cavab yeniləmə vaxtını ehtiva edir.",
+    "dv_faq2_q": "Məlumatlar nə qədər təzədir?",
+    "dv_faq3_a": "{n} aktiv: {list}, üstəgəl 166 valyuta üçün məzənnələr.",
+    "dv_faq3_q": "Hansı aktivlər əhatə olunur?",
+    "dv_faq4_a": "Plan və lazım olan kateqoriyaları seçin, kartla (bütün dünyada) və ya kripto ilə ödəyin, ödəniş təsdiqlənəndə açarınız avtomatik aktivləşəcək.",
+    "dv_faq4_q": "Ödənişli planlar necə işləyir?",
+    "dv_faq5_a": "Bəli — Local planı /v1/local vasitəsilə ölkə üzrə pərakəndə məlumat əlavə edir: qızıl və gümüş vergiləri, idxal rüsumları, hazırlanma haqları və külçə əlavələri, hər biri rəsmi mənbəyi və yoxlanma tarixi ilə, seçdiyiniz ölkələr üçün. Bu ölkələrin əksəriyyəti başqa heç bir API tərəfindən satılmır.",
+    "dv_faq5_q": "Yalnız dünya qiymətləri əvəzinə yerli mağaza qiymətlərini ala bilərəm?",
+    "dv_faq6_a": "Bəli, əksər aktivlər üçün /v1/chart vasitəsilə təxminən 5 ilə qədər gündəlik tarixçə.",
+    "dv_faq6_q": "Tarixi məlumat ala bilərəm?",
+    "dv_faq_title": "Tez-tez verilən suallar",
+    "dv_free_approval": "(pulsuz, təsdiq tələb olunur)",
+    "dv_free_word": "Free",
+    "dv_getkey": "Açar alın",
+    "dv_headers_note": "Hər cavabda başlıqlar: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Limiti aşsanız HTTP 429 alırsınız. Zəhmət olmasa cavabları keşləyin və saytı mənbə kimi göstərin.",
+    "dv_intro": "Qiymətlərimizi tətbiqinizdə, cədvəlinizdə, botunuzda və ya veb saytınızda istifadə edin. HTTPS üzərindən JSON, 5 illik gündəlik tarixçə, 166 valyuta. Aşağıda pulsuz açar tələb edin; ödənişli planlar limitləri artırır, Pro, Business və Local isə bütün kateqoriyaları açır — o cümlədən əksər API-lərin satmadığı sənaye, kənd təsərrüfatı, səhm və indeks qiymətlərini.",
+    "dv_k_agri": "kənd təsərrüfatı",
+    "dv_k_crypto": "kriptovalyutalar",
+    "dv_k_energy": "enerji",
+    "dv_k_forex": "valyuta cütləri",
+    "dv_k_index": "indekslər",
+    "dv_k_industrial": "sənaye metalları",
+    "dv_k_precious": "qiymətli metallar",
+    "dv_k_stock": "səhmlər",
+    "dv_maxage": "Məlumatın maksimum yaşı",
+    "dv_need": "Sizə nə lazımdır?",
+    "dv_notfound": "Tapılmadı. ID və kodu yoxlayın.",
+    "dv_paywith": "Bununla ödəyin",
+    "dv_pending": "Təsdiq gözlənilir. Sonra yoxlamaq üçün sorğu ID-nizi {id} və status kodunuzu {token} saxlayın.",
+    "dv_permin": "Dəqiqədə",
+    "dv_plan": "Plan",
+    "dv_plan_label": "Plan",
+    "dv_plans": "Planlar",
+    "dv_plans_note": "Qiymətlər ayda USD-dir və dəyişə bilər. Pulsuz açarlar təsdiq tələb edir; ödənişli açarlar ödəniş təsdiqləndikdən sonra avtomatik aktivləşir. Müəssisə və ya daha yüksək limitlər üçün:",
+    "dv_app_note": "Ödənişli planlar tətbiq daxilində satılmır. Abunə olmaq və ya yeniləmək üçün veb saytımızdakı tərtibatçılar səhifəsini açın — planınız və API açarınız orada tam olaraq eynidir.",
+    "dv_app_btn": "Veb saytı açın",
+    "dv_price": "Qiymət",
+    "dv_purpose": "Nə quracaqsınız? (istəyə bağlı)",
+    "dv_quick": "Sürətli başlanğıc",
+    "dv_received": "Sorğu qəbul edildi.",
+    "dv_rejected": "Rədd edildi. {note}",
+    "dv_req_free": "Pulsuz açar tələb edin",
+    "dv_req_id": "Sorğu ID",
+    "dv_reqmo": "Sorğu / ay",
+    "dv_returns": "Qaytarır",
+    "dv_scope_all": "Bütün aktivlər",
+    "dv_scope_local": "Bütün aktivlər + ölkə üzrə yerli qiymətlər",
+    "dv_scope_starter": "Qiymətli metallar, kripto, enerji və valyutalar",
+    "dv_spec": "OpenAPI spesifikasiyası",
+    "dv_status": "Status: {status}",
+    "dv_status_code": "Status kodu",
+    "dv_supported": "Dəstəklənən aktivlər",
+    "dv_syms_label": "Və ya konkret aktivlər (vergüllə ayrılmış simvollar, məs. GOLD, SILVER, BTC)",
+    "dv_title": "Qızıl, metallar, kripto, əmtəələr, səhmlər və valyutalar üçün pulsuz qiymət API",
+    "dv_wrong": "Nəsə yanlış getdi. Zəhmət olmasa yenidən cəhd edin.",
+    "dv_your_request": "Sorğunuz",
+    "nw_brief_h": "Bugünkü bazar icmalı",
+    "share_btn": "Paylaş",
+    "brief_movers": "Ən çox hərəkət edənlər",
+    "card_visit": "Radar Price-ə keçin",
+    "card_browse": "Bütün canlı qiymətlərə baxın",
+    "nw_brief_sub": "Öz qiymət məlumatlarımız əsasında hesablanır — heç bir rəy yoxdur, yalnız rəqəmlər.",
+    "nw_desc": "Canlı qiymətlər əsasında hesablanan gündəlik bazar icmalı, bankların qızıl proqnozları, həmçinin Dünya Qızıl Şurası, LBMA və Gümüş İnstitutunun başlıqları.",
+    "nw_empty": "Başlıqlar hazırda əlçatan deyil — zəhmət olmasa, bir azdan yenidən yoxlayın.",
+    "nw_news_h": "Sahədən xəbərlər",
+    "nw_news_sub": "Dünya Qızıl Şurası, LBMA və Gümüş İnstitutunun başlıqları — hər biri öz mənbəsinə keçidlə verilir.",
+    "nw_source": "Mənbə",
+    "nw_targets_h": "Bankların qızıl proqnozları",
+    "nw_targets_link": "Proqnoz səhifəsinin tam versiyası",
+    "nw_targets_sub": "İri bankların qızıl üzrə gözləntiləri — mənbə və tarixlərlə izlənilir.",
+    "nw_title": "Bazar xəbərləri və gündəlik icmal",
+    "nw_updated": "Yeniləndi: {t}",
+    "ct_candles": "Şamlar",
+    "chart_expand": "Qrafiki genişləndir",
+    "chart_close": "Tam ekrandan çıx",
+    "ct_line": "Xətt",
+    "hist_change": "Dəyişiklik",
+    "hist_close": "Bağlanış",
+    "hist_date": "Tarix",
+    "hist_title": "Qiymət tarixçəsi",
+    "cat_less": "Daha az göstər",
+    "cat_more": "Daha çox göstər",
+    "app_dl_cta": "Tətbiqi yükləyin — bura toxunun",
+    "app_dl_pc": "Bu kompüter üçün",
+    "app_dl_phone": "Mobil versiya",
+    "app_dl_pc_steps": "Bu kompüterə quraşdırmaq üçün: brauzerinizin menyusunu açın və “Tətbiqi quraşdır” seçimini edin — və ya ünvan çubuğunun sağ ucundakı quraşdırma işarəsinə klikləyin.",
+    "app_dl_qr": "Tətbiqi əldə etmək üçün telefonunuzun kamerasını koda yönəldin",
+    "methodology": "Metodologiya və məlumat mənbələri",
+    "spec_title": "Bazar və müqavilə spesifikasiyaları",
+    "spec_venue": "Birja və ticarət yeri",
+    "spec_size": "Müqavilənin həcmi",
+    "spec_hours": "Ticarət saatları",
+    "idxfx_title": "{a} digər valyutalarda",
+    "idxfx_note": "Ballarla göstərilir. Canlı məzənnə ilə çevrilib: 1 USD = {r}.",
+    "ni_hma_title": "İndoneziya HMA/HPM nikel istinad qiyməti",
+    "ni_hma_note": "İndoneziyanın ESDM nazirliyi nikel üçün HMA/HPM istinad qiymətini ayda iki dəfə, LME qiymətlərinin ortalamalarından hesablayaraq müəyyən edir. Bu səhifə LME əsaslı canlı qiyməti göstərir: hər {u} üçün {p} {cur}.",
+    "pt_med_title": "Tibbi və stomatoloji platin",
+    "pt_med_note": "Tibbi platin stomatologiyada və tibbi cihazlarda istifadə olunan platin ərintisidir. Ayrı bir növ kimi ticarət olunmur — dəyəri canlı platin spot qiymətini izləyir (burada hər {u} üçün {p} {cur}), üstəlik istehsalçı və ya satıcı tərəfindən müəyyən edilən istehsal əlavəsi.",
+    "dv_mcp_title": "MCP serveri (AI alətləri üçün)",
+    "dv_mcp_intro": "AI köməkçiləri və digər MCP müştəriləri Model Context Protocol (MCP) vasitəsilə Radar Price-a birbaşa sorğu göndərə bilər. Son nöqtə REST API ilə eyni API açarını istifadə edir və bütün alətlər yalnız oxumaq üçündür.",
+    "dv_mcp_tools": "Alətlər: simvollar siyahısı, aktiv axtarışı, cari qiymətlər, gündəlik tarixçə, valyuta və vahid çevrilməsi, aktiv müqayisəsi, məlumat mənbəyi və təzəliyi metadatası.",
+    "dataset_technique": "Qiymətlər açıq birjalardan və bazar məlumat axınlarından avtomatik toplanır və istinad məzənnələri ilə çevrilir; canlı axını olmayan rəqəmlər göstərilən rəsmi mənbədən araşdırılır.",
+    "dataset_technique_researched": "Rəqəmlər göstərilən rəsmi mənbələrdən araşdırılır, hər mənbənin ən son nəşri ilə yoxlanılır və valyuta çevrilməsi tətbiq olunduqda istinad məzənnələri ilə çevrilir.",
+    "u_litre": "litr",
+    "units_weight": "Çəki",
+    "units_volume": "Həcm",
+    "fuel_tier_quota_first": "Birinci kvota ({volume} l/ay)",
+    "fuel_tier_quota_second": "İkinci kvota ({volume} l/ay)",
+    "fuel_tier_unrestricted": "Məhdudiyyətsiz",
+    "fuel_tier_subsidised": "Subsidiyalı kvota ({volume} l/ay)",
+    "fuel_tier_international": "Beynəlxalq qiymət",
+    "fuel_tier_super_premium": "Super Premium 97",
+    "fuel_tiers_note": "Litir üzrə bütün qiymət səviyyələri: {tiers}.",
+    "mb_title": "{country} yerli bazarında {metal} qiyməti",
+    "mb_note": "{unit} üzrə lövhə qiyməti, GST və emal xərcləri olmadan. Fərq lövhə qiymətini bugünkü spot qiymətlə müqayisə edir.",
+    "gp_wedge": "Lövhə qiyməti spotdan niyə fərqlənir: {why} ({date}; mənbə: {src}).",
+    "gas_h": "Məişət təbii qazı",
+    "gas_note": "Vergilər, rüsumlar və ƏDV daxil olmaqla kWh üzrə orta məişət qiyməti (Eurostat orta istehlak aralığı, ildə 20–200 GJ), mənbə sətrində başqa cür göstərilmədikdə.",
+    "cs_gas_q": "{country} ölkəsində məişət təbii qazı nə qədərdir?",
+    "cs_gas_a": "{country} ev təsərrüfatları vergilər daxil olmaqla hər kWh üçün {gas} ödəyir ({period}; mənbə: {src}).",
+    "an_list_h": "{country} ölkəsində rəsmi tənzimlənən qiymətlər",
+    "disc_h": "{country} üçün yerli bazar qeydi",
+    "elec_method": "Əsas: bu, mənbə sətrində göstərilən dərc olunmuş tarifdir. Tariflər pilləli olduqda ilk və ya adi blok göstərilir və adı çəkilir; ayda 300 kWh işlədən ailə fərqli effektiv qiymət ödəyə bilər."
   },
-  "silver": {
-   "about": "Gümüş həm qiymətli, həm də sənaye metalıdır. Troy unsiyası üzrə qiymətləndirilir və 999, 925 və 800 kimi əyarlarda külçə, sikkə və zinət əşyaları kimi satılır.",
-   "drivers": [
-    "Günəş panellərindən və elektronikadan gələn sənaye tələbi",
-    "Qızıl qiyməti və ABŞ dolları",
-    "Külçə və sikkələr üçün investisiya tələbi"
-   ],
-   "uses": [
-    "Zinət əşyaları və gümüş qab-qacaq",
-    "Günəş panelləri və elektronika",
-    "İnvestisiya külçələri və sikkələri"
-   ]
+  "assets": {
+    "gold": "Qızıl",
+    "silver": "Gümüş",
+    "platinum": "Platin",
+    "palladium": "Palladium",
+    "copper": "Mis",
+    "aluminum": "Alüminium",
+    "nickel": "Nikel",
+    "zinc": "Sink",
+    "lead": "Qurğuşun",
+    "tin": "Qalay",
+    "cobalt": "Kobalt",
+    "lithium": "Litium",
+    "uranium": "Uran",
+    "iron-ore": "Dəmir filizi",
+    "steel": "Polad",
+    "wti-oil": "WTI xam neft",
+    "brent-oil": "Brent xam neft",
+    "natural-gas": "Təbii qaz",
+    "gasoline": "Benzin",
+    "heating-oil": "İsitmə yanacağı",
+    "wheat": "Buğda",
+    "corn": "Qarğıdalı",
+    "soybeans": "Soya paxlası",
+    "rice": "Düyü",
+    "sugar": "Şəkər",
+    "coffee": "Kofe",
+    "cocoa": "Kakao",
+    "cotton": "Pambıq",
+    "bitcoin": "Bitcoin",
+    "ethereum": "Ethereum",
+    "bnb": "BNB",
+    "xrp": "XRP",
+    "solana": "Solana",
+    "cardano": "Cardano",
+    "dogecoin": "Dogecoin",
+    "tron": "TRON",
+    "polkadot": "Polkadot",
+    "chainlink": "Chainlink",
+    "litecoin": "Litecoin",
+    "avalanche": "Avalanche",
+    "sp500": "S&P 500",
+    "nasdaq": "Nasdaq Composite",
+    "dow-jones": "Dow Jones",
+    "ftse-100": "FTSE 100",
+    "dax": "DAX",
+    "cac-40": "CAC 40",
+    "nikkei-225": "Nikkei 225",
+    "hang-seng": "Hang Seng",
+    "shanghai": "Shanghai Composite",
+    "nifty-50": "Nifty 50",
+    "sensex": "Sensex",
+    "egx30": "EGX 30",
+    "tasi": "Tadavul All Share (TASI)",
+    "bist-100": "BIST 100",
+    "bovespa": "Bovespa",
+    "asx-200": "ASX 200",
+    "tsx": "S&P/TSX Composite",
+    "kospi": "KOSPI",
+    "euro-stoxx-50": "Euro Stoxx 50",
+    "soybean-oil": "Soya yağı",
+    "soybean-meal": "Soya küncüsü",
+    "oats": "Yulaf",
+    "orange-juice": "Portağal şirəsi",
+    "live-cattle": "Diri mal-qara",
+    "feeder-cattle": "Tərbiyə olunan mal-qara",
+    "lean-hogs": "Yağsız donuz əti",
+    "milk": "Süd (III sinif)",
+    "lumber": "Taxta-şalban",
+    "coal": "Kömür (Nyukasl)",
+    "tea": "Çay",
+    "palm-oil": "Palma yağı",
+    "coconut-oil": "Kokos yağı",
+    "sunflower-oil": "Günəbaxan yağı",
+    "rapeseed-oil": "Kolza yağı",
+    "rubber": "Təbii kauçuk",
+    "urea": "Karbamid gübrəsi",
+    "dap": "DAP gübrəsi",
+    "potash": "Kalium (kalium xlorid)",
+    "phosphate-rock": "Fosfat daşı",
+    "beef": "Mal əti",
+    "chicken": "Toyuq",
+    "banana": "Banan",
+    "orange": "Portağal",
+    "fish-meal": "Balıq unu",
+    "plywood": "Faner",
+    "sawnwood": "Mişar ağacı (Malayziya)",
+    "steel-hrc": "İsti haddələnmiş polad (HRC)"
   },
-  "platinum": {
-   "about": "Platin nadir, sıx qiymətli metaldır və bir çox dövrlərdə çəkisinə görə qızıldan daha qiymətlidir. Troy unsiyası üzrə qiymətləndirilir.",
-   "drivers": [
-    "Avtomobil katalizatorlarından gələn tələb",
-    "Mədən təchizatı, əsasən Cənubi Afrika və Rusiyadan",
-    "İnvestisiya tələbi və qızıl qiyməti"
-   ],
-   "uses": [
-    "Katalizatorlar",
-    "Zinət əşyaları",
-    "Kimya sənayesi və hidrogen texnologiyası"
-   ]
+  "kw": {
+    "price": "qiymət",
+    "today": "bu gün",
+    "live": "canlı",
+    "rate": "məzənnə",
+    "per_gram": "qram üzrə",
+    "ounce": "unsiya",
+    "bar": "külçə",
+    "used": "işlənmiş",
+    "karat": "karat",
+    "chart": "qrafik",
+    "convert": "çevirici",
+    "calculator": "kalkulyator",
+    "zakat": "zəkat",
+    "forecast": "proqnoz",
+    "futures": "fyuçers",
+    "history": "tarix",
+    "jewelry": "zərgərlik",
+    "news": "xəbərlər",
+    "scrap": "qırıntı",
+    "world": "dünya"
   },
-  "palladium": {
-   "about": "Palladium əsasən benzinli avtomobillərin katalizatorlarında istifadə olunan nadir qiymətli metaldır. Troy unsiyası üzrə qiymətləndirilir.",
-   "drivers": [
-    "Avtomobil istehsalı və emissiya qaydaları",
-    "Rusiya və Cənubi Afrikadan mədən təchizatı",
-    "Platinlə əvəzlənmə"
-   ],
-   "uses": [
-    "Katalizatorlar",
-    "Elektronika",
-    "Stomatologiya və zinət əşyaları"
-   ]
+  "legal": {
+    "about": [
+      "{site} qlobal qiymətlərlə, dünyanın bir çox ölkəsi və dili üçün öz valyutanızla qızılın, gümüşün, digər metalların, enerjinin, əkinçilik məhsullarının, səhmlərin, indekslərin, kriptovalyutaların və valyutaların canlı qiymətlərini göstərir.",
+      "Qiymətlər açıq bazar məlumat axınlarından gəlir və hər bir neçə dəqiqədən bir yenilənir. Bəzi qiymətlər açıq səhifələrdən və ya əl ilə yenilənir və mənbəsini göstərir.",
+      "Yerli pərakəndə təxminləri qlobal qiymətə tipik vergiləri, məmulat haqqını və diler premiumlarını əlavə edir, mənbə və tarix göstərilir. Bunlar təxminlərdir, təklif deyil.",
+      "Həmçinin qızıl dəyəri, zəkat, mənfəət və vahidlər üzrə kalkulyatorlar, valyuta çeviricisi və qiymət bildirişləri təklif edirik."
+    ],
+    "privacy": [
+      "Radar Price Radar Price tərəfindən təqdim olunur. Saytda hesablar və ya giriş yoxdur. Əlaqə formasından istifadə etsəniz, qiymət xəbərdarlığı təyin etsəniz və ya API açarı tələb etsəniz, bizə verdiyiniz məlumatları (məsələn, e-poçt ünvanınızı) yalnız həmin funksiyanı işlətmək üçün saxlayırıq. Dil, ölkə və mövzu seçimləriniz brauzerinizdə saxlanılır.",
+      "Aktivləşdirildikdə reklamlar Google AdSense tərəfindən göstərilir, o, uyğun reklamları göstərmək üçün kukilərdən istifadə edə bilər. Bunu Google reklam parametrlərinizdən idarə edə bilərsiniz.",
+      "Ziyarətləri öz sayğacımızla sayırıq. Hər səhifə baxışında yalnız səhifənin yolunu, gəldiyiniz saytın adını, ölkəni, cihaz növünü və dili saxlayırıq. Bu sayğac IP ünvanlarını, kukiləri və ya sizi müəyyən edən heç nəyi heç vaxt saxlamır və bu statistika yalnız saytı təkmilləşdirmək üçün ümumi şəkildə istifadə olunur.",
+      "Ziyarətçilərin saytdan necə istifadə etdiyini ümumi şəkildə başa düşmək üçün Google Analytics-dən istifadə edirik. Google Analytics ziyarət edilən səhifələr, təxmini yer, cihaz və brauzer növü kimi istifadə məlumatlarını toplayır və bu məqsədlə, Google-un öz məxfilik siyasətinə əsasən kukilər qoyur. Avropa İqtisadi Zonasında, Birləşmiş Krallıqda və İsveçrədə analitika və reklam yaddaşı defolt olaraq deaktivdir. Bu məlumatlardan fərdi ziyarətçiləri müəyyən etmək üçün heç vaxt istifadə etmirik və siz istənilən vaxt Google Analytics-dən imtina brauzer əlavəsi ilə bundan imtina edə bilərsiniz.",
+      "Əlaqə mesajlarında həmçinin onların göndərildiyi şəbəkə ünvanı da qeyd olunur ki, cavab verə və sui-istifadənin qarşısını ala bilək. İstənilən vaxt bizdən məlumatlarınızın silinməsini xahiş edə bilərsiniz — məlumatların silinməsi səhifəsinə baxın."
+    ],
+    "contact": [
+      "Suallar, düzəlişlər və ya əməkdaşlıq təklifləri: sayt işə düşdükdən sonra bu səhifədə dərc olunan əlaqə ünvanından istifadə edin.",
+      "Yanlış qiymət görsəniz, aktivi, ölkəni və düzgün dəyəri harada gördüyünüzü bizə bildirin."
+    ],
+    "terms": [
+      "{site} saytından istifadə etməklə bu şərtləri qəbul edirsiniz. Sayt ümumi məlumat üçün təqdim olunur.",
+      "Qiymətlər, qrafiklər və təxminlər təxminidir, gecikə və ya səhv ola bilər və yeganə ticarət və ya alış əsası kimi istifadə edilməməlidir.",
+      "Məlumatları kütləvi şəkildə köçürmək və ya yenidən satmaq olmaz. Avtomatik giriş üçün pulsuz API-mizdən istifadə edin və saytı mənbə kimi göstərin.",
+      "Xidmətin istənilən hissəsini istənilən vaxt dəyişə və ya dayandıra bilərik və onun istifadəsindən yaranan zərərlərə görə məsuliyyət daşımırıq.",
+      "Xidmət Radar Price tərəfindən təqdim olunur.",
+      "Ödənişli API planı alıb ləğv etsəniz, cari dövrün istifadə olunmamış hissəsini istifadə olunmamış günlərə mütənasib olaraq geri qaytarırıq; ləğv etdiyiniz gün istifadə olunmuş gün sayılır. Plan bu şərtləri pozduğunuza görə tərəfimizdən ləğv edilibsə, bu tətbiq olunmur."
+    ],
+    "disclaimer": [
+      "{site} broker, bank və ya maliyyə məsləhətçisi deyil və investisiya məsləhəti vermir.",
+      "Yerli pərakəndə təxminlər, külçə premiumları və geri alış rəqəmləri açıq mənbələrə əsaslanan təxminlərdir. Mağazalar fərqlənir, qiyməti həmişə satıcı ilə təsdiqləyin.",
+      "Keçmiş göstəricilər gələcək nəticələri proqnozlaşdırmır. Metallara, səhmlərə və kriptovalyutaya investisiya riskli olur, investisiya edilən pulun itirilməsi də daxil olmaqla."
+    ],
+    "cookies": [
+      "Yalnız dil, ölkə və mövzu seçiminizi yadda saxlamaq üçün lazım olan brauzer yaddaşından istifadə edirik.",
+      "Aktivləşdirildikdə reklamlar Google AdSense tərəfindən göstərilir, o, uyğun reklamları göstərmək üçün kukilər qoya bilər. Bunu Google reklam parametrlərinizdən idarə edə bilərsiniz.",
+      "Razılıq tələb edən regionlarda ziyarətçilərdən reklam kukiləri istifadə olunmazdan əvvəl icazə istənəcək.",
+      "Analitika kukiləri: Google Analytics ziyarətləri saymaq və saytın ümumi şəkildə necə istifadə edildiyini ölçmək üçün kukilər (məsələn, _ga) qoyur. Avropa İqtisadi Zonasında, Birləşmiş Krallıqda və İsveçrədə bu kukilər defolt olaraq deaktiv qalır."
+    ],
+    "developers": [
+      "Qiymət API-miz kiçik layihələr üçün pulsuzdur. Aşağıda açar yaradın və onu x-api-key başlığında göndərin.",
+      "Son nöqtələr: bütün qiymət və göstəricilər üçün /v1/overview, tarixçə üçün /v1/chart/SYMBOL?days=365, valyuta məzənnələri üçün /v1/rates.",
+      "Pulsuz açarlar ayda 150 sorğuya icazə verir. Cavablar qısa müddətə keşlənir, zəhmət olmasa bundan sürətli zəng etməyin.",
+      "Qiymətlərimizi göstərərkən saytı mənbə kimi qeyd edin."
+    ],
+    "methodology": [
+      "{site} 215 ölkədə və 97 dildə metalların, enerjinin, kənd təsərrüfatı məhsullarının, kriptovalyutaların, fond indekslərinin, səhmlərin və valyutaların qiymətlərini dərc edir. Bu səhifə rəqəmlərin haradan gəldiyini, yerli qiymətlərin necə hesablandığını və gecikmələri, qiymətləndirmələri və səhvləri necə idarə etdiyimizi izah edir — saytın özünün də üzərində qurulduğu eyni qaydalar.",
+      "Qlobal etalon qiymətlər ictimai bazar məlumat axınlarından gəlir (birja fyuçersləri və spot istinadları). Sənaye metallarının qiymətləri göstərilməzdən əvvəl birdən çox ictimai mənbə ilə yoxlanılır, kriptovalyuta qiymətləri isə ictimai birja məlumatlarından gəlir. Əgər axın bir aktiv üçün ağlabatan diapazondan kənar dəyər bildirərsə, dəyər avtomatik rədd edilir və son yoxlanılmış qiymət yerində qalır.",
+      "Qiymət tarixçəsi öz məlumat bazamızda daimi saxlanılır.",
+      "Yerli qiymət qlobal etalon qiymətin cari məzənnə ilə çevrilmiş və həmin bazarda istifadə olunan vahidlə ifadə olunmuş formasıdır (qram, unsiya, tola, kilo, barel, litr və digərləri). Qızıl dəqiq troya unsiyası olan 31.1034768 qramla çevrilir, əyar qiymətləri isə təmiz metalın qiymətinin əyara görə miqyaslanmış formasıdır (24, 21, 18 və 14 əyar). Valyuta məzənnələri qiymətlərin özü ilə birlikdə toplanır, beləliklə yerli rəqəm və onun qlobal qarşılığı həmişə eyni ana aid olur.",
+      "198 ölkə üçün yerli satıcıların və rəsmi mənbələrin əslində nə qədər haqq aldığını — vergilər, hazırlanma haqları və adi əlavələr daxil olmaqla — araşdırırıq və bu rəqəmləri mənbələri ilə birlikdə göstəririk. Qalan ölkələr üçün, eləcə də araşdırılmış rəqəmi olmayan külçə və sikkə qiymətləri üçün araşdırılmış ölkələrin medianına əsaslanan qiymətləndirmə göstəririk və onu qiymətləndirmə kimi işarələyirik. Qiymətləndirmə heç vaxt araşdırılmış yerli qiymət kimi təqdim edilmir.",
+      "Qiymətlər bazarlar açıq olduğu müddətdə hər bir neçə dəqiqədən bir yenilənir və səhifələr sabit cədvəl üzrə yenidən qurulur; brauzerinizdə açıq səhifələr ən son qiyməti hər 60 saniyədən bir yoxlayır. Bazarlar həftə sonları və bayram günlərində bağlanır, bəzi sıralar isə təbiətcə aylıqdır — bu hallarda ən son mövcud dəyər tarixi ilə birlikdə göstərilir. Qiyməti mənbədən əldə edə bilməsək, onu mövcud deyil kimi göstəririk: heç vaxt qiymət uydurmuruq, doldurmuruq və köhnə qiyməti irəli daşıyıb cari kimi təqdim etmirik.",
+      "Proqnozları fakt kimi dərc etmirik. Saytdakı yeganə proqnoz səhifəsi adı çəkilən bank və qurumların dərc etdiyi qiymət hədəflərini, hər birini mənbəyi və yoxlanılma tarixi ilə birlikdə sadalayır. Səhv görsəniz, support@radarprice.org ünvanına yazın — təsdiqlənmiş səhvlər məlumatlarda düzəldilir və saytdakı hər rəqəm həmin məlumatlardan yaradıldığı üçün düzəliş rəqəmin göstərildiyi hər yerdə görünür."
+    ]
   },
-  "copper": {
-   "about": "Mis sənaye metallarının etalonudur. Qiyməti metrik ton üzrə göstərilir və qlobal iqtisadi sağlamlığın göstəricisi kimi izlənilir.",
-   "drivers": [
-    "Tikinti və istehsal tələbi, xüsusilə Çində",
-    "Mədən təchizatı və ehtiyatlar",
-    "ABŞ dolları və ticarət siyasəti"
-   ],
-   "uses": [
-    "Elektrik kabelləri və enerji şəbəkələri",
-    "Tikinti və santexnika",
-    "Elektrik avtomobilləri və bərpa olunan enerji"
-   ]
-  },
-  "aluminum": {
-   "about": "Alüminium bauksitdən çox miqdarda elektrik enerjisi ilə istehsal olunan yüngül və geniş istifadə olunan metaldır. Qiyməti metrik ton üzrə göstərilir.",
-   "drivers": [
-    "Əritmə üçün enerji xərcləri",
-    "Avtomobil, qablaşdırma və tikinti tələbi",
-    "Çində istehsal və ticarət tarifləri"
-   ],
-   "uses": [
-    "Qablaşdırma və qutular",
-    "Avtomobillər və təyyarələr",
-    "Tikinti"
-   ]
-  },
-  "nickel": {
-   "about": "Nikel paslanmayan polad və batareyaların istehsalında istifadə olunan metaldır. Qiyməti London Metal Exchange-də metrik ton üzrə göstərilir.",
-   "drivers": [
-    "Paslanmayan polad tələbi",
-    "Elektrik avtomobil batareyalarına tələb",
-    "İndoneziya və Filippindən təchizat"
-   ],
-   "uses": [
-    "Paslanmayan polad",
-    "Batareyalar",
-    "Ərintilər"
-   ]
-  },
-  "zinc": {
-   "about": "Sink əsasən poladı pasdan qorumaq üçün sinkləməkdə istifadə olunur. Qiyməti metrik ton üzrə göstərilir.",
-   "drivers": [
-    "Polad və tikinti tələbi",
-    "Mədən təchizatı və əridici istehsalı",
-    "Avropa və Çində enerji qiymətləri"
-   ],
-   "uses": [
-    "Poladın sinklənməsi",
-    "Latun və ərintilər",
-    "Batareyalar"
-   ]
-  },
-  "lead": {
-   "about": "Qurğuşun əsasən nəqliyyat vasitələrinin batareyalarında istifadə olunan sıx metaldır. Qiyməti metrik ton üzrə göstərilir.",
-   "drivers": [
-    "Avtomobil və batareya tələbi",
-    "Təkrar emal təchizatı",
-    "Mədən istehsalı və ekoloji qaydalar"
-   ],
-   "uses": [
-    "Nəqliyyat vasitələrinin batareyaları",
-    "Radiasiyadan qorunma",
-    "Kabellər və ərintilər"
-   ]
-  },
-  "tin": {
-   "about": "Qalay əsasən elektronikada lehim kimi istifadə olunan nadir metaldır. Qiyməti metrik ton üzrə göstərilir.",
-   "drivers": [
-    "Elektronika və çip tələbi",
-    "İndoneziya, Myanma və Perudan mədən təchizatı",
-    "Ehtiyatlar və ticarət qaydaları"
-   ],
-   "uses": [
-    "Elektronika üçün lehim",
-    "Konserv qutuları",
-    "Kimyəvi maddələr"
-   ]
-  },
-  "cobalt": {
-   "about": "Kobalt əsasən Konqo Demokratik Respublikasında çıxarılan batareya metalıdır. Qiyməti metrik ton üzrə göstərilir.",
-   "drivers": [
-    "Elektrik avtomobilləri və batareya tələbi",
-    "Konqo mədən təchizatı və ixrac qaydaları",
-    "Batareya kimyasında dəyişikliklər"
-   ],
-   "uses": [
-    "Batareyalar",
-    "Superərintilər",
-    "Maqnitlər"
-   ]
-  },
-  "lithium": {
-   "about": "Litium karbonat şarj olunan batareyaların əsas xammalıdır. Göstərilən qiymət Çində batareya dərəcəli karbonat üçündür, metrik ton üzrə ABŞ dollarına çevrilmişdir.",
-   "drivers": [
-    "Elektrik avtomobillərinin satışı",
-    "Yeni mədən və emal zavodlarının təchizatı",
-    "Batareyalar üzrə dövlət siyasəti"
-   ],
-   "uses": [
-    "Elektrik avtomobillərinin batareyaları",
-    "Telefonlar və noutbuklar",
-    "Enerji saxlanması"
-   ]
-  },
-  "uranium": {
-   "about": "Uran atom elektrik stansiyalarının yanacağıdır. Qiyməti U3O8 funt üzrə ABŞ dolları ilə göstərilir.",
-   "drivers": [
-    "Atom stansiyalarının yenidən işə salınması və yeni reaktorlar",
-    "Əsasən Qazaxıstan və Kanadadan mədən istehsalı",
-    "Dövlət ehtiyatları və sanksiyalar"
-   ],
-   "uses": [
-    "Atom enerjisi",
-    "Tibbi izotoplar"
-   ]
-  },
-  "iron-ore": {
-   "about": "Dəmir filizi polad üçün əsas xammaldır. Göstərilən qiymət Çinə çatdırılan 62% dəmir tərkibli filiz üçündür, metrik ton üzrə.",
-   "drivers": [
-    "Çin polad istehsalı",
-    "Avstraliya və Braziliyadan təchizat",
-    "Əmlak və infrastruktur xərcləri"
-   ],
-   "uses": [
-    "Polad istehsalı"
-   ]
-  },
-  "steel": {
-   "about": "Polad demək olar ki, hər sənaye sahəsində istifadə olunan dəmir ərintisidir. Göstərilən qiymət Çində armatur poladı üçündür, metrik ton üzrə ABŞ dollarına çevrilmişdir.",
-   "drivers": [
-    "Tikinti tələbi",
-    "Dəmir filizi və koks kömürünün xərcləri",
-    "Hökumətin istehsal limitləri"
-   ],
-   "uses": [
-    "Binalar və körpülər",
-    "Avtomobillər və maşınlar"
-   ]
-  },
-  "steel-hrc": {
-   "about": "İsti yuvarlanmış polad rulon istehsalda istifadə olunan yastı polad məhsuludur. Göstərilən qiymət ABŞ-ın Orta Qərbinə metrik ton üzrə çatdırılma üçündür.",
-   "drivers": [
-    "ABŞ-da avtomobil və tikinti tələbi",
-    "İdxal tarifləri və rəqabət",
-    "Xammal və enerji xərcləri"
-   ],
-   "uses": [
-    "Avtomobillər və məişət texnikası",
-    "Borular və tikinti"
-   ]
-  },
-  "lumber": {
-   "about": "Taxta-şalban fyuçersləri evlərin tikintisində istifadə olunan yumşaq ağacın qiymətini izləyir, 1000 board feet üzrə göstərilir.",
-   "drivers": [
-    "Yeni evlərin tikintisi və ipoteka dərəcələri",
-    "Mişarçılıq istehsalı və meşə yanğınları",
-    "ABŞ və Kanada arasında ticarət rüsumları"
-   ],
-   "uses": [
-    "Evin karkası",
-    "Mebel və qablaşdırma"
-   ]
-  },
-  "wti-oil": {
-   "about": "WTI xam neft üçün ABŞ etalonudur, barel üzrə göstərilir və Oklahoma ştatının Kushing şəhərində çatdırılır.",
-   "drivers": [
-    "OPEC və ABŞ istehsal qərarları",
-    "Qlobal iqtisadi artım",
-    "Ehtiyatlar, geosiyasət və ABŞ dolları"
-   ],
-   "uses": [
-    "Benzin, dizel və təyyarə yanacağı",
-    "Plastik və kimyəvi maddələr"
-   ]
-  },
-  "brent-oil": {
-   "about": "Brent xam neft üçün qlobal etalondur, barel üzrə göstərilir və ABŞ-dan kənarda ticarət olunan neftin çoxunun qiymətini müəyyən edir.",
-   "drivers": [
-    "OPEC+ istehsal qərarları",
-    "Qlobal tələb, xüsusilə Çin və Hindistandan",
-    "İstehsal edən regionlarda münaqişələr və sanksiyalar"
-   ],
-   "uses": [
-    "Benzin, dizel və təyyarə yanacağı",
-    "Plastik və kimyəvi maddələr"
-   ]
-  },
-  "natural-gas": {
-   "about": "Təbii qaz burada ABŞ Henry Hub qiyməti ilə MMBtu üzrə göstərilir. İsitmə, enerji istehsalı və sənaye üçün istifadə olunur.",
-   "drivers": [
-    "Hava və isitmə tələbi",
-    "Ehtiyat səviyyələri və istehsal",
-    "Maye təbii qazın ixracı"
-   ],
-   "uses": [
-    "Enerji istehsalı",
-    "Evlərdə isitmə və yemək bişirmə",
-    "Gübrələr və kimyəvi maddələr"
-   ]
-  },
-  "gasoline": {
-   "about": "Benzin fyuçersləri topdan benzin qiymətlərini izləyir, ABŞ dolları ilə gallon üzrə.",
-   "drivers": [
-    "Xam neftin qiyməti",
-    "Neft emalı istehsalı və sürücülük mövsümü",
-    "Ehtiyatlar və qaydalar"
-   ],
-   "uses": [
-    "Avtomobil yanacağı"
-   ]
-  },
-  "heating-oil": {
-   "about": "İsitmə yanacağı fyuçersləri topdan dizel və isitmə yanacağı qiymətlərini izləyir, ABŞ dolları ilə gallon üzrə.",
-   "drivers": [
-    "Xam neftin qiyməti",
-    "Qış havası",
-    "Yük maşınları və sənayedən dizel tələbi"
-   ],
-   "uses": [
-    "Evlərin isidilməsi",
-    "Dizel yanacağı"
-   ]
-  },
-  "wheat": {
-   "about": "Buğda dünyanın əsas taxıl məhsullarından biridir. Qiyməti Çikaqo birjasında buşel üzrə göstərilir.",
-   "drivers": [
-    "Əsas becərmə regionlarında hava",
-    "Rusiya, Ukrayna, ABŞ və Aİ ixracı",
-    "Ehtiyatlar, enerji qiymətləri və ABŞ dolları"
-   ],
-   "uses": [
-    "Çörək, makaron və un",
-    "Heyvan yemi"
-   ]
-  },
-  "corn": {
-   "about": "Qarğıdalı əsas qida və yem taxılı, həmçinin etanol mənbəyidir. Qiyməti Çikaqo birjasında buşel üzrə göstərilir.",
-   "drivers": [
-    "ABŞ və Braziliya məhsulları",
-    "Etanol və heyvan yemi tələbi",
-    "Hava və ixrac"
-   ],
-   "uses": [
-    "Heyvan yemi",
-    "Etanol yanacağı",
-    "Qida və şirələr"
-   ]
-  },
-  "soybeans": {
-   "about": "Soya paxlası yağa və küncüyə emal olunur. Qiyməti Çikaqo birjasında buşel üzrə göstərilir.",
-   "drivers": [
-    "ABŞ, Braziliya və Argentina məhsulları",
-    "Çinin idxal tələbi",
-    "Bioyanacaq siyasəti"
-   ],
-   "uses": [
-    "Bitki yağı",
-    "Heyvan yemi",
-    "Biodizel"
-   ]
-  },
-  "rice": {
-   "about": "Qabıqlı düyü milyardlarla insan üçün əsas qidadır. Qiyməti Çikaqo birjasında sentner üzrə göstərilir.",
-   "drivers": [
-    "Asiyada musson və məhsul şəraiti",
-    "Hindistan, Tailand və Vyetnamın ixrac qaydaları",
-    "Ehtiyatlar və ərzaq qiymətləri"
-   ],
-   "uses": [
-    "Qida"
-   ]
-  },
-  "sugar": {
-   "about": "Xam şəkər fyuçersləri dünya şəkər qiymətini izləyir, funt üzrə ABŞ dolları ilə göstərilir.",
-   "drivers": [
-    "Braziliya və Hindistanda şəkər qamışı məhsulları",
-    "Braziliyada etanola tələb",
-    "Hava və valyutalar"
-   ],
-   "uses": [
-    "Qida və içkilər",
-    "Etanol"
-   ]
-  },
-  "coffee": {
-   "about": "Arabika kofe fyuçersləri dünya kofe paxlası qiymətini izləyir, funt üzrə ABŞ dolları ilə göstərilir.",
-   "drivers": [
-    "Braziliya və Kolumbiyada hava",
-    "Ehtiyatlar və ixrac",
-    "Valyutalar və tələb"
-   ],
-   "uses": [
-    "Kofe içkiləri"
-   ]
-  },
-  "cocoa": {
-   "about": "Kakao fyuçersləri kakao paxlasının qiymətini izləyir, metrik ton üzrə ABŞ dolları ilə göstərilir.",
-   "drivers": [
-    "Fil Dişi Sahili və Qanada məhsullar",
-    "Xəstəlik və hava",
-    "Şokolad tələbi"
-   ],
-   "uses": [
-    "Şokolad və şirniyyat",
-    "Kosmetika"
-   ]
-  },
-  "cotton": {
-   "about": "Pambıq fyuçersləri xam pambığın dünya qiymətini izləyir, funt üzrə ABŞ dolları ilə göstərilir.",
-   "drivers": [
-    "ABŞ, Hindistan və Çində hava",
-    "Tekstil tələbi",
-    "Neft qiymətləri və valyutalar"
-   ],
-   "uses": [
-    "Geyim və tekstil"
-   ]
-  },
-  "bitcoin": {
-   "about": "Bitcoin ilk və ən böyük kriptovalyutadır. Birjalarda fasiləsiz ticarət olunur və təklifi 21 milyon sikkə ilə məhdudlaşdırılıb.",
-   "drivers": [
-    "İnvestor tələbi və ETF axınları",
-    "Faiz dərəcələri və risk iştahı",
-    "Tənzimləmə və xəbərlər"
-   ]
-  },
-  "ethereum": {
-   "about": "Ethereum ağıllı müqavilələr və tətbiqlər üçün blokçeyndir, onun sikkəsi olan ether isə ikinci ən böyük kriptovalyutadır.",
-   "drivers": [
-    "Ethereum tətbiqlərindən istifadə",
-    "Şəbəkə yeniləmələri və haqlar",
-    "Bazar əhval-ruhiyyəsi"
-   ]
-  },
-  "bnb": {
-   "about": "BNB BNB Chain və Binance birja ekosisteminin sikkəsidir.",
-   "drivers": [
-    "Birja fəaliyyəti və haqlar",
-    "Tokenlərin yandırılması",
-    "Tənzimləmə"
-   ]
-  },
-  "xrp": {
-   "about": "XRP XRP Ledger üzərində sürətli beynəlxalq ödənişlər üçün istifadə olunan kriptovalyutadır.",
-   "drivers": [
-    "Məhkəmə və tənzimləyici xəbərlər",
-    "Bank və ödəniş tərəfdaşlıqları",
-    "Bazar əhval-ruhiyyəsi"
-   ]
-  },
-  "solana": {
-   "about": "Solana tətbiqlər və ödənişlər üçün sürətli blokçeyndir, SOL isə onun sikkəsidir.",
-   "drivers": [
-    "Tətbiq və token fəaliyyəti",
-    "Şəbəkənin etibarlılığı",
-    "Bazar əhval-ruhiyyəsi"
-   ]
-  },
-  "cardano": {
-   "about": "Cardano proof-of-stake blokçeyndir, ADA isə onun sikkəsidir.",
-   "drivers": [
-    "İnkişaf proqresi",
-    "Stekinq",
-    "Bazar əhval-ruhiyyəsi"
-   ]
-  },
-  "dogecoin": {
-   "about": "Dogecoin zarafat sikkə kimi başladı və ən çox ticarət olunan kriptovalyutalardan birinə çevrildi.",
-   "drivers": [
-    "Sosial mediada diqqət",
-    "Bazar əhval-ruhiyyəsi",
-    "Ödənişlərdə qəbul edilməsi"
-   ]
-  },
-  "tron": {
-   "about": "TRON stablecoin köçürmələri üçün geniş istifadə olunan blokçeyndir, TRX isə onun sikkəsidir.",
-   "drivers": [
-    "Stablecoin köçürmə fəaliyyəti",
-    "Şəbəkə haqları",
-    "Bazar əhval-ruhiyyəsi"
-   ]
-  },
-  "polkadot": {
-   "about": "Polkadot bir çox blokçeyni birləşdirir, DOT isə onun sikkəsidir.",
-   "drivers": [
-    "Şəbəkənin inkişafı",
-    "Stekinq",
-    "Bazar əhval-ruhiyyəsi"
-   ]
-  },
-  "chainlink": {
-   "about": "Chainlink blokçeynlərə real dünya məlumatlarını təmin edir, LINK isə onun sikkəsidir.",
-   "drivers": [
-    "Digər tətbiqlər tərəfindən istifadə",
-    "Tərəfdaşlıqlar",
-    "Bazar əhval-ruhiyyəsi"
-   ]
-  },
-  "litecoin": {
-   "about": "Litecoin ən köhnə kriptovalyutalardan biridir və Bitcoin-dən daha sürətli ödənişlər üçün yaradılıb.",
-   "drivers": [
-    "Bitcoin qiyməti",
-    "Ödənişlərdə qəbul edilməsi",
-    "Bazar əhval-ruhiyyəsi"
-   ]
-  },
-  "avalanche": {
-   "about": "Avalanche sürətli blokçeyn platformasıdır, AVAX isə onun sikkəsidir.",
-   "drivers": [
-    "Tətbiq fəaliyyəti",
-    "Şəbəkə yeniləmələri",
-    "Bazar əhval-ruhiyyəsi"
-   ]
-  },
-  "sp500": {
-   "about": "S&P 500 ABŞ-ın ən böyük 500 şirkətini izləyir və ABŞ səhm bazarının əsas göstəricisidir.",
-   "drivers": [
-    "Şirkətlərin mənfəəti",
-    "Faiz dərəcələri və inflyasiya",
-    "İqtisadi və siyasi xəbərlər"
-   ]
-  },
-  "nasdaq": {
-   "about": "Nasdaq Composite Nasdaq-da listinqdə olan minlərlə səhmi izləyir, texnologiya şirkətlərinin çəkisi isə böyükdür.",
-   "drivers": [
-    "Şirkətlərin mənfəəti",
-    "Faiz dərəcələri və inflyasiya",
-    "İqtisadi və siyasi xəbərlər"
-   ]
-  },
-  "dow-jones": {
-   "about": "Dow Jones Industrial Average ABŞ-ın 30 böyük şirkətini izləyir.",
-   "drivers": [
-    "Şirkətlərin mənfəəti",
-    "Faiz dərəcələri və inflyasiya",
-    "İqtisadi və siyasi xəbərlər"
-   ]
-  },
-  "ftse-100": {
-   "about": "FTSE 100 Londonda listinqdə olan ən böyük 100 şirkəti izləyir.",
-   "drivers": [
-    "Şirkətlərin mənfəəti",
-    "Faiz dərəcələri və inflyasiya",
-    "İqtisadi və siyasi xəbərlər"
-   ]
-  },
-  "dax": {
-   "about": "DAX Frankfurtda listinqdə olan 40 böyük alman şirkətini izləyir.",
-   "drivers": [
-    "Şirkətlərin mənfəəti",
-    "Faiz dərəcələri və inflyasiya",
-    "İqtisadi və siyasi xəbərlər"
-   ]
-  },
-  "cac-40": {
-   "about": "CAC 40 Parisdə listinqdə olan 40 böyük şirkəti izləyir.",
-   "drivers": [
-    "Şirkətlərin mənfəəti",
-    "Faiz dərəcələri və inflyasiya",
-    "İqtisadi və siyasi xəbərlər"
-   ]
-  },
-  "nikkei-225": {
-   "about": "Nikkei 225 Tokioda listinqdə olan 225 böyük şirkəti izləyir.",
-   "drivers": [
-    "Şirkətlərin mənfəəti",
-    "Faiz dərəcələri və inflyasiya",
-    "İqtisadi və siyasi xəbərlər"
-   ]
-  },
-  "hang-seng": {
-   "about": "Hang Seng İndeksi Honkonqda listinqdə olan ən böyük şirkətləri izləyir.",
-   "drivers": [
-    "Şirkətlərin mənfəəti",
-    "Faiz dərəcələri və inflyasiya",
-    "İqtisadi və siyasi xəbərlər"
-   ]
-  },
-  "shanghai": {
-   "about": "Shanghai Composite Şanxay Fond Birjasında listinqdə olan bütün səhmləri izləyir.",
-   "drivers": [
-    "Şirkətlərin mənfəəti",
-    "Faiz dərəcələri və inflyasiya",
-    "İqtisadi və siyasi xəbərlər"
-   ]
-  },
-  "nifty-50": {
-   "about": "Nifty 50 Hindistanın Milli Fond Birjasında 50 böyük şirkəti izləyir.",
-   "drivers": [
-    "Şirkətlərin mənfəəti",
-    "Faiz dərəcələri və inflyasiya",
-    "İqtisadi və siyasi xəbərlər"
-   ]
-  },
-  "sensex": {
-   "about": "Sensex Bombey Fond Birjasında 30 böyük şirkəti izləyir.",
-   "drivers": [
-    "Şirkətlərin mənfəəti",
-    "Faiz dərəcələri və inflyasiya",
-    "İqtisadi və siyasi xəbərlər"
-   ]
-  },
-  "egx30": {
-   "about": "EGX 30 Misir Birjasında ən fəal 30 şirkəti izləyir.",
-   "drivers": [
-    "Şirkətlərin mənfəəti",
-    "Faiz dərəcələri və inflyasiya",
-    "İqtisadi və siyasi xəbərlər"
-   ]
-  },
-  "tasi": {
-   "about": "Tadavul All Share İndeksi Səudiyyə Ərəbistanının fond birjasında listinqdə olan bütün şirkətləri izləyir.",
-   "drivers": [
-    "Şirkətlərin mənfəəti",
-    "Faiz dərəcələri və inflyasiya",
-    "İqtisadi və siyasi xəbərlər"
-   ]
-  },
-  "bist-100": {
-   "about": "BIST 100 Borsa İstanbulda ən böyük 100 şirkəti izləyir.",
-   "drivers": [
-    "Şirkətlərin mənfəəti",
-    "Faiz dərəcələri və inflyasiya",
-    "İqtisadi və siyasi xəbərlər"
-   ]
-  },
-  "bovespa": {
-   "about": "Bovespa Braziliyanın B3 birjasında əsas şirkətləri izləyir.",
-   "drivers": [
-    "Şirkətlərin mənfəəti",
-    "Faiz dərəcələri və inflyasiya",
-    "İqtisadi və siyasi xəbərlər"
-   ]
-  },
-  "asx-200": {
-   "about": "ASX 200 Avstraliya birjasında ən böyük 200 şirkəti izləyir.",
-   "drivers": [
-    "Şirkətlərin mənfəəti",
-    "Faiz dərəcələri və inflyasiya",
-    "İqtisadi və siyasi xəbərlər"
-   ]
-  },
-  "tsx": {
-   "about": "S&P/TSX Composite Torontoda listinqdə olan əsas şirkətləri izləyir.",
-   "drivers": [
-    "Şirkətlərin mənfəəti",
-    "Faiz dərəcələri və inflyasiya",
-    "İqtisadi və siyasi xəbərlər"
-   ]
-  },
-  "kospi": {
-   "about": "KOSPI Koreya Birjasında adi səhmlərin hamısını izləyir.",
-   "drivers": [
-    "Şirkətlərin mənfəəti",
-    "Faiz dərəcələri və inflyasiya",
-    "İqtisadi və siyasi xəbərlər"
-   ]
-  },
-  "euro-stoxx-50": {
-   "about": "Euro Stoxx 50 avro zonasının 50 böyük şirkətini izləyir.",
-   "drivers": [
-    "Şirkətlərin mənfəəti",
-    "Faiz dərəcələri və inflyasiya",
-    "İqtisadi və siyasi xəbərlər"
-   ]
+  "content": {
+    "gold": {
+      "about": "Qızıl ən geniş yayılmış qiymətli metal və ənənəvi dəyər saxlayıcısıdır. Qiyməti dünyada troy unsiyası üzrə, bir çox yerli bazarda isə qram və ya tola üzrə göstərilir, zinət əşyaları isə 10K-dan 24K-ya qədər karat üzrə satılır.",
+      "drivers": [
+        "Faiz dərəcələri və ABŞ dolları",
+        "İnflyasiya və iqtisadi və ya siyasi qeyri-müəyyənlik",
+        "Mərkəzi bankların alışları və investisiya tələbi"
+      ],
+      "uses": [
+        "Zinət əşyaları və hədiyyələr",
+        "İnvestisiya külçələri və sikkələri",
+        "Elektronika və stomatologiya"
+      ]
+    },
+    "silver": {
+      "about": "Gümüş həm qiymətli, həm də sənaye metalıdır. Troy unsiyası üzrə qiymətləndirilir və 999, 925 və 800 kimi əyarlarda külçə, sikkə və zinət əşyaları kimi satılır.",
+      "drivers": [
+        "Günəş panellərindən və elektronikadan gələn sənaye tələbi",
+        "Qızıl qiyməti və ABŞ dolları",
+        "Külçə və sikkələr üçün investisiya tələbi"
+      ],
+      "uses": [
+        "Zinət əşyaları və gümüş qab-qacaq",
+        "Günəş panelləri və elektronika",
+        "İnvestisiya külçələri və sikkələri"
+      ]
+    },
+    "platinum": {
+      "about": "Platin nadir, sıx qiymətli metaldır və bir çox dövrlərdə çəkisinə görə qızıldan daha qiymətlidir. Troy unsiyası üzrə qiymətləndirilir.",
+      "drivers": [
+        "Avtomobil katalizatorlarından gələn tələb",
+        "Mədən təchizatı, əsasən Cənubi Afrika və Rusiyadan",
+        "İnvestisiya tələbi və qızıl qiyməti"
+      ],
+      "uses": [
+        "Katalizatorlar",
+        "Zinət əşyaları",
+        "Kimya sənayesi və hidrogen texnologiyası"
+      ]
+    },
+    "palladium": {
+      "about": "Palladium əsasən benzinli avtomobillərin katalizatorlarında istifadə olunan nadir qiymətli metaldır. Troy unsiyası üzrə qiymətləndirilir.",
+      "drivers": [
+        "Avtomobil istehsalı və emissiya qaydaları",
+        "Rusiya və Cənubi Afrikadan mədən təchizatı",
+        "Platinlə əvəzlənmə"
+      ],
+      "uses": [
+        "Katalizatorlar",
+        "Elektronika",
+        "Stomatologiya və zinət əşyaları"
+      ]
+    },
+    "copper": {
+      "about": "Mis sənaye metallarının etalonudur. Qiyməti metrik ton üzrə göstərilir və qlobal iqtisadi sağlamlığın göstəricisi kimi izlənilir.",
+      "drivers": [
+        "Tikinti və istehsal tələbi, xüsusilə Çində",
+        "Mədən təchizatı və ehtiyatlar",
+        "ABŞ dolları və ticarət siyasəti"
+      ],
+      "uses": [
+        "Elektrik kabelləri və enerji şəbəkələri",
+        "Tikinti və santexnika",
+        "Elektrik avtomobilləri və bərpa olunan enerji"
+      ]
+    },
+    "aluminum": {
+      "about": "Alüminium bauksitdən çox miqdarda elektrik enerjisi ilə istehsal olunan yüngül və geniş istifadə olunan metaldır. Qiyməti metrik ton üzrə göstərilir.",
+      "drivers": [
+        "Əritmə üçün enerji xərcləri",
+        "Avtomobil, qablaşdırma və tikinti tələbi",
+        "Çində istehsal və ticarət tarifləri"
+      ],
+      "uses": [
+        "Qablaşdırma və qutular",
+        "Avtomobillər və təyyarələr",
+        "Tikinti"
+      ]
+    },
+    "nickel": {
+      "about": "Nikel paslanmayan polad və batareyaların istehsalında istifadə olunan metaldır. Qiyməti London Metal Exchange-də metrik ton üzrə göstərilir.",
+      "drivers": [
+        "Paslanmayan polad tələbi",
+        "Elektrik avtomobil batareyalarına tələb",
+        "İndoneziya və Filippindən təchizat"
+      ],
+      "uses": [
+        "Paslanmayan polad",
+        "Batareyalar",
+        "Ərintilər"
+      ]
+    },
+    "zinc": {
+      "about": "Sink əsasən poladı pasdan qorumaq üçün sinkləməkdə istifadə olunur. Qiyməti metrik ton üzrə göstərilir.",
+      "drivers": [
+        "Polad və tikinti tələbi",
+        "Mədən təchizatı və əridici istehsalı",
+        "Avropa və Çində enerji qiymətləri"
+      ],
+      "uses": [
+        "Poladın sinklənməsi",
+        "Latun və ərintilər",
+        "Batareyalar"
+      ]
+    },
+    "lead": {
+      "about": "Qurğuşun əsasən nəqliyyat vasitələrinin batareyalarında istifadə olunan sıx metaldır. Qiyməti metrik ton üzrə göstərilir.",
+      "drivers": [
+        "Avtomobil və batareya tələbi",
+        "Təkrar emal təchizatı",
+        "Mədən istehsalı və ekoloji qaydalar"
+      ],
+      "uses": [
+        "Nəqliyyat vasitələrinin batareyaları",
+        "Radiasiyadan qorunma",
+        "Kabellər və ərintilər"
+      ]
+    },
+    "tin": {
+      "about": "Qalay əsasən elektronikada lehim kimi istifadə olunan nadir metaldır. Qiyməti metrik ton üzrə göstərilir.",
+      "drivers": [
+        "Elektronika və çip tələbi",
+        "İndoneziya, Myanma və Perudan mədən təchizatı",
+        "Ehtiyatlar və ticarət qaydaları"
+      ],
+      "uses": [
+        "Elektronika üçün lehim",
+        "Konserv qutuları",
+        "Kimyəvi maddələr"
+      ]
+    },
+    "cobalt": {
+      "about": "Kobalt əsasən Konqo Demokratik Respublikasında çıxarılan batareya metalıdır. Qiyməti metrik ton üzrə göstərilir.",
+      "drivers": [
+        "Elektrik avtomobilləri və batareya tələbi",
+        "Konqo mədən təchizatı və ixrac qaydaları",
+        "Batareya kimyasında dəyişikliklər"
+      ],
+      "uses": [
+        "Batareyalar",
+        "Superərintilər",
+        "Maqnitlər"
+      ]
+    },
+    "lithium": {
+      "about": "Litium karbonat şarj olunan batareyaların əsas xammalıdır. Göstərilən qiymət Çində batareya dərəcəli karbonat üçündür, metrik ton üzrə ABŞ dollarına çevrilmişdir.",
+      "drivers": [
+        "Elektrik avtomobillərinin satışı",
+        "Yeni mədən və emal zavodlarının təchizatı",
+        "Batareyalar üzrə dövlət siyasəti"
+      ],
+      "uses": [
+        "Elektrik avtomobillərinin batareyaları",
+        "Telefonlar və noutbuklar",
+        "Enerji saxlanması"
+      ]
+    },
+    "uranium": {
+      "about": "Uran atom elektrik stansiyalarının yanacağıdır. Qiyməti U3O8 funt üzrə ABŞ dolları ilə göstərilir.",
+      "drivers": [
+        "Atom stansiyalarının yenidən işə salınması və yeni reaktorlar",
+        "Əsasən Qazaxıstan və Kanadadan mədən istehsalı",
+        "Dövlət ehtiyatları və sanksiyalar"
+      ],
+      "uses": [
+        "Atom enerjisi",
+        "Tibbi izotoplar"
+      ]
+    },
+    "iron-ore": {
+      "about": "Dəmir filizi polad üçün əsas xammaldır. Göstərilən qiymət Çinə çatdırılan 62% dəmir tərkibli filiz üçündür, metrik ton üzrə.",
+      "drivers": [
+        "Çin polad istehsalı",
+        "Avstraliya və Braziliyadan təchizat",
+        "Əmlak və infrastruktur xərcləri"
+      ],
+      "uses": [
+        "Polad istehsalı"
+      ]
+    },
+    "steel": {
+      "about": "Polad demək olar ki, hər sənaye sahəsində istifadə olunan dəmir ərintisidir. Göstərilən qiymət Çində armatur poladı üçündür, metrik ton üzrə ABŞ dollarına çevrilmişdir.",
+      "drivers": [
+        "Tikinti tələbi",
+        "Dəmir filizi və koks kömürünün xərcləri",
+        "Hökumətin istehsal limitləri"
+      ],
+      "uses": [
+        "Binalar və körpülər",
+        "Avtomobillər və maşınlar"
+      ]
+    },
+    "steel-hrc": {
+      "about": "İsti yuvarlanmış polad rulon istehsalda istifadə olunan yastı polad məhsuludur. Göstərilən qiymət ABŞ-ın Orta Qərbinə metrik ton üzrə çatdırılma üçündür.",
+      "drivers": [
+        "ABŞ-da avtomobil və tikinti tələbi",
+        "İdxal tarifləri və rəqabət",
+        "Xammal və enerji xərcləri"
+      ],
+      "uses": [
+        "Avtomobillər və məişət texnikası",
+        "Borular və tikinti"
+      ]
+    },
+    "lumber": {
+      "about": "Taxta-şalban fyuçersləri evlərin tikintisində istifadə olunan yumşaq ağacın qiymətini izləyir, 1000 board feet üzrə göstərilir.",
+      "drivers": [
+        "Yeni evlərin tikintisi və ipoteka dərəcələri",
+        "Mişarçılıq istehsalı və meşə yanğınları",
+        "ABŞ və Kanada arasında ticarət rüsumları"
+      ],
+      "uses": [
+        "Evin karkası",
+        "Mebel və qablaşdırma"
+      ]
+    },
+    "wti-oil": {
+      "about": "WTI xam neft üçün ABŞ etalonudur, barel üzrə göstərilir və Oklahoma ştatının Kushing şəhərində çatdırılır.",
+      "drivers": [
+        "OPEC və ABŞ istehsal qərarları",
+        "Qlobal iqtisadi artım",
+        "Ehtiyatlar, geosiyasət və ABŞ dolları"
+      ],
+      "uses": [
+        "Benzin, dizel və təyyarə yanacağı",
+        "Plastik və kimyəvi maddələr"
+      ]
+    },
+    "brent-oil": {
+      "about": "Brent xam neft üçün qlobal etalondur, barel üzrə göstərilir və ABŞ-dan kənarda ticarət olunan neftin çoxunun qiymətini müəyyən edir.",
+      "drivers": [
+        "OPEC+ istehsal qərarları",
+        "Qlobal tələb, xüsusilə Çin və Hindistandan",
+        "İstehsal edən regionlarda münaqişələr və sanksiyalar"
+      ],
+      "uses": [
+        "Benzin, dizel və təyyarə yanacağı",
+        "Plastik və kimyəvi maddələr"
+      ]
+    },
+    "natural-gas": {
+      "about": "Təbii qaz burada ABŞ Henry Hub qiyməti ilə MMBtu üzrə göstərilir. İsitmə, enerji istehsalı və sənaye üçün istifadə olunur.",
+      "drivers": [
+        "Hava və isitmə tələbi",
+        "Ehtiyat səviyyələri və istehsal",
+        "Maye təbii qazın ixracı"
+      ],
+      "uses": [
+        "Enerji istehsalı",
+        "Evlərdə isitmə və yemək bişirmə",
+        "Gübrələr və kimyəvi maddələr"
+      ]
+    },
+    "gasoline": {
+      "about": "Benzin fyuçersləri topdan benzin qiymətlərini izləyir, ABŞ dolları ilə gallon üzrə.",
+      "drivers": [
+        "Xam neftin qiyməti",
+        "Neft emalı istehsalı və sürücülük mövsümü",
+        "Ehtiyatlar və qaydalar"
+      ],
+      "uses": [
+        "Avtomobil yanacağı"
+      ]
+    },
+    "heating-oil": {
+      "about": "İsitmə yanacağı fyuçersləri topdan dizel və isitmə yanacağı qiymətlərini izləyir, ABŞ dolları ilə gallon üzrə.",
+      "drivers": [
+        "Xam neftin qiyməti",
+        "Qış havası",
+        "Yük maşınları və sənayedən dizel tələbi"
+      ],
+      "uses": [
+        "Evlərin isidilməsi",
+        "Dizel yanacağı"
+      ]
+    },
+    "wheat": {
+      "about": "Buğda dünyanın əsas taxıl məhsullarından biridir. Qiyməti Çikaqo birjasında buşel üzrə göstərilir.",
+      "drivers": [
+        "Əsas becərmə regionlarında hava",
+        "Rusiya, Ukrayna, ABŞ və Aİ ixracı",
+        "Ehtiyatlar, enerji qiymətləri və ABŞ dolları"
+      ],
+      "uses": [
+        "Çörək, makaron və un",
+        "Heyvan yemi"
+      ]
+    },
+    "corn": {
+      "about": "Qarğıdalı əsas qida və yem taxılı, həmçinin etanol mənbəyidir. Qiyməti Çikaqo birjasında buşel üzrə göstərilir.",
+      "drivers": [
+        "ABŞ və Braziliya məhsulları",
+        "Etanol və heyvan yemi tələbi",
+        "Hava və ixrac"
+      ],
+      "uses": [
+        "Heyvan yemi",
+        "Etanol yanacağı",
+        "Qida və şirələr"
+      ]
+    },
+    "soybeans": {
+      "about": "Soya paxlası yağa və küncüyə emal olunur. Qiyməti Çikaqo birjasında buşel üzrə göstərilir.",
+      "drivers": [
+        "ABŞ, Braziliya və Argentina məhsulları",
+        "Çinin idxal tələbi",
+        "Bioyanacaq siyasəti"
+      ],
+      "uses": [
+        "Bitki yağı",
+        "Heyvan yemi",
+        "Biodizel"
+      ]
+    },
+    "rice": {
+      "about": "Qabıqlı düyü milyardlarla insan üçün əsas qidadır. Qiyməti Çikaqo birjasında sentner üzrə göstərilir.",
+      "drivers": [
+        "Asiyada musson və məhsul şəraiti",
+        "Hindistan, Tailand və Vyetnamın ixrac qaydaları",
+        "Ehtiyatlar və ərzaq qiymətləri"
+      ],
+      "uses": [
+        "Qida"
+      ]
+    },
+    "sugar": {
+      "about": "Xam şəkər fyuçersləri dünya şəkər qiymətini izləyir, funt üzrə ABŞ dolları ilə göstərilir.",
+      "drivers": [
+        "Braziliya və Hindistanda şəkər qamışı məhsulları",
+        "Braziliyada etanola tələb",
+        "Hava və valyutalar"
+      ],
+      "uses": [
+        "Qida və içkilər",
+        "Etanol"
+      ]
+    },
+    "coffee": {
+      "about": "Arabika kofe fyuçersləri dünya kofe paxlası qiymətini izləyir, funt üzrə ABŞ dolları ilə göstərilir.",
+      "drivers": [
+        "Braziliya və Kolumbiyada hava",
+        "Ehtiyatlar və ixrac",
+        "Valyutalar və tələb"
+      ],
+      "uses": [
+        "Kofe içkiləri"
+      ]
+    },
+    "cocoa": {
+      "about": "Kakao fyuçersləri kakao paxlasının qiymətini izləyir, metrik ton üzrə ABŞ dolları ilə göstərilir.",
+      "drivers": [
+        "Fil Dişi Sahili və Qanada məhsullar",
+        "Xəstəlik və hava",
+        "Şokolad tələbi"
+      ],
+      "uses": [
+        "Şokolad və şirniyyat",
+        "Kosmetika"
+      ]
+    },
+    "cotton": {
+      "about": "Pambıq fyuçersləri xam pambığın dünya qiymətini izləyir, funt üzrə ABŞ dolları ilə göstərilir.",
+      "drivers": [
+        "ABŞ, Hindistan və Çində hava",
+        "Tekstil tələbi",
+        "Neft qiymətləri və valyutalar"
+      ],
+      "uses": [
+        "Geyim və tekstil"
+      ]
+    },
+    "bitcoin": {
+      "about": "Bitcoin ilk və ən böyük kriptovalyutadır. Birjalarda fasiləsiz ticarət olunur və təklifi 21 milyon sikkə ilə məhdudlaşdırılıb.",
+      "drivers": [
+        "İnvestor tələbi və ETF axınları",
+        "Faiz dərəcələri və risk iştahı",
+        "Tənzimləmə və xəbərlər"
+      ]
+    },
+    "ethereum": {
+      "about": "Ethereum ağıllı müqavilələr və tətbiqlər üçün blokçeyndir, onun sikkəsi olan ether isə ikinci ən böyük kriptovalyutadır.",
+      "drivers": [
+        "Ethereum tətbiqlərindən istifadə",
+        "Şəbəkə yeniləmələri və haqlar",
+        "Bazar əhval-ruhiyyəsi"
+      ]
+    },
+    "bnb": {
+      "about": "BNB BNB Chain və Binance birja ekosisteminin sikkəsidir.",
+      "drivers": [
+        "Birja fəaliyyəti və haqlar",
+        "Tokenlərin yandırılması",
+        "Tənzimləmə"
+      ]
+    },
+    "xrp": {
+      "about": "XRP XRP Ledger üzərində sürətli beynəlxalq ödənişlər üçün istifadə olunan kriptovalyutadır.",
+      "drivers": [
+        "Məhkəmə və tənzimləyici xəbərlər",
+        "Bank və ödəniş tərəfdaşlıqları",
+        "Bazar əhval-ruhiyyəsi"
+      ]
+    },
+    "solana": {
+      "about": "Solana tətbiqlər və ödənişlər üçün sürətli blokçeyndir, SOL isə onun sikkəsidir.",
+      "drivers": [
+        "Tətbiq və token fəaliyyəti",
+        "Şəbəkənin etibarlılığı",
+        "Bazar əhval-ruhiyyəsi"
+      ]
+    },
+    "cardano": {
+      "about": "Cardano proof-of-stake blokçeyndir, ADA isə onun sikkəsidir.",
+      "drivers": [
+        "İnkişaf proqresi",
+        "Stekinq",
+        "Bazar əhval-ruhiyyəsi"
+      ]
+    },
+    "dogecoin": {
+      "about": "Dogecoin zarafat sikkə kimi başladı və ən çox ticarət olunan kriptovalyutalardan birinə çevrildi.",
+      "drivers": [
+        "Sosial mediada diqqət",
+        "Bazar əhval-ruhiyyəsi",
+        "Ödənişlərdə qəbul edilməsi"
+      ]
+    },
+    "tron": {
+      "about": "TRON stablecoin köçürmələri üçün geniş istifadə olunan blokçeyndir, TRX isə onun sikkəsidir.",
+      "drivers": [
+        "Stablecoin köçürmə fəaliyyəti",
+        "Şəbəkə haqları",
+        "Bazar əhval-ruhiyyəsi"
+      ]
+    },
+    "polkadot": {
+      "about": "Polkadot bir çox blokçeyni birləşdirir, DOT isə onun sikkəsidir.",
+      "drivers": [
+        "Şəbəkənin inkişafı",
+        "Stekinq",
+        "Bazar əhval-ruhiyyəsi"
+      ]
+    },
+    "chainlink": {
+      "about": "Chainlink blokçeynlərə real dünya məlumatlarını təmin edir, LINK isə onun sikkəsidir.",
+      "drivers": [
+        "Digər tətbiqlər tərəfindən istifadə",
+        "Tərəfdaşlıqlar",
+        "Bazar əhval-ruhiyyəsi"
+      ]
+    },
+    "litecoin": {
+      "about": "Litecoin ən köhnə kriptovalyutalardan biridir və Bitcoin-dən daha sürətli ödənişlər üçün yaradılıb.",
+      "drivers": [
+        "Bitcoin qiyməti",
+        "Ödənişlərdə qəbul edilməsi",
+        "Bazar əhval-ruhiyyəsi"
+      ]
+    },
+    "avalanche": {
+      "about": "Avalanche sürətli blokçeyn platformasıdır, AVAX isə onun sikkəsidir.",
+      "drivers": [
+        "Tətbiq fəaliyyəti",
+        "Şəbəkə yeniləmələri",
+        "Bazar əhval-ruhiyyəsi"
+      ]
+    },
+    "sp500": {
+      "about": "S&P 500 ABŞ-ın ən böyük 500 şirkətini izləyir və ABŞ səhm bazarının əsas göstəricisidir.",
+      "drivers": [
+        "Şirkətlərin mənfəəti",
+        "Faiz dərəcələri və inflyasiya",
+        "İqtisadi və siyasi xəbərlər"
+      ]
+    },
+    "nasdaq": {
+      "about": "Nasdaq Composite Nasdaq-da listinqdə olan minlərlə səhmi izləyir, texnologiya şirkətlərinin çəkisi isə böyükdür.",
+      "drivers": [
+        "Şirkətlərin mənfəəti",
+        "Faiz dərəcələri və inflyasiya",
+        "İqtisadi və siyasi xəbərlər"
+      ]
+    },
+    "dow-jones": {
+      "about": "Dow Jones Industrial Average ABŞ-ın 30 böyük şirkətini izləyir.",
+      "drivers": [
+        "Şirkətlərin mənfəəti",
+        "Faiz dərəcələri və inflyasiya",
+        "İqtisadi və siyasi xəbərlər"
+      ]
+    },
+    "ftse-100": {
+      "about": "FTSE 100 Londonda listinqdə olan ən böyük 100 şirkəti izləyir.",
+      "drivers": [
+        "Şirkətlərin mənfəəti",
+        "Faiz dərəcələri və inflyasiya",
+        "İqtisadi və siyasi xəbərlər"
+      ]
+    },
+    "dax": {
+      "about": "DAX Frankfurtda listinqdə olan 40 böyük alman şirkətini izləyir.",
+      "drivers": [
+        "Şirkətlərin mənfəəti",
+        "Faiz dərəcələri və inflyasiya",
+        "İqtisadi və siyasi xəbərlər"
+      ]
+    },
+    "cac-40": {
+      "about": "CAC 40 Parisdə listinqdə olan 40 böyük şirkəti izləyir.",
+      "drivers": [
+        "Şirkətlərin mənfəəti",
+        "Faiz dərəcələri və inflyasiya",
+        "İqtisadi və siyasi xəbərlər"
+      ]
+    },
+    "nikkei-225": {
+      "about": "Nikkei 225 Tokioda listinqdə olan 225 böyük şirkəti izləyir.",
+      "drivers": [
+        "Şirkətlərin mənfəəti",
+        "Faiz dərəcələri və inflyasiya",
+        "İqtisadi və siyasi xəbərlər"
+      ]
+    },
+    "hang-seng": {
+      "about": "Hang Seng İndeksi Honkonqda listinqdə olan ən böyük şirkətləri izləyir.",
+      "drivers": [
+        "Şirkətlərin mənfəəti",
+        "Faiz dərəcələri və inflyasiya",
+        "İqtisadi və siyasi xəbərlər"
+      ]
+    },
+    "shanghai": {
+      "about": "Shanghai Composite Şanxay Fond Birjasında listinqdə olan bütün səhmləri izləyir.",
+      "drivers": [
+        "Şirkətlərin mənfəəti",
+        "Faiz dərəcələri və inflyasiya",
+        "İqtisadi və siyasi xəbərlər"
+      ]
+    },
+    "nifty-50": {
+      "about": "Nifty 50 Hindistanın Milli Fond Birjasında 50 böyük şirkəti izləyir.",
+      "drivers": [
+        "Şirkətlərin mənfəəti",
+        "Faiz dərəcələri və inflyasiya",
+        "İqtisadi və siyasi xəbərlər"
+      ]
+    },
+    "sensex": {
+      "about": "Sensex Bombey Fond Birjasında 30 böyük şirkəti izləyir.",
+      "drivers": [
+        "Şirkətlərin mənfəəti",
+        "Faiz dərəcələri və inflyasiya",
+        "İqtisadi və siyasi xəbərlər"
+      ]
+    },
+    "egx30": {
+      "about": "EGX 30 Misir Birjasında ən fəal 30 şirkəti izləyir.",
+      "drivers": [
+        "Şirkətlərin mənfəəti",
+        "Faiz dərəcələri və inflyasiya",
+        "İqtisadi və siyasi xəbərlər"
+      ]
+    },
+    "tasi": {
+      "about": "Tadavul All Share İndeksi Səudiyyə Ərəbistanının fond birjasında listinqdə olan bütün şirkətləri izləyir.",
+      "drivers": [
+        "Şirkətlərin mənfəəti",
+        "Faiz dərəcələri və inflyasiya",
+        "İqtisadi və siyasi xəbərlər"
+      ]
+    },
+    "bist-100": {
+      "about": "BIST 100 Borsa İstanbulda ən böyük 100 şirkəti izləyir.",
+      "drivers": [
+        "Şirkətlərin mənfəəti",
+        "Faiz dərəcələri və inflyasiya",
+        "İqtisadi və siyasi xəbərlər"
+      ]
+    },
+    "bovespa": {
+      "about": "Bovespa Braziliyanın B3 birjasında əsas şirkətləri izləyir.",
+      "drivers": [
+        "Şirkətlərin mənfəəti",
+        "Faiz dərəcələri və inflyasiya",
+        "İqtisadi və siyasi xəbərlər"
+      ]
+    },
+    "asx-200": {
+      "about": "ASX 200 Avstraliya birjasında ən böyük 200 şirkəti izləyir.",
+      "drivers": [
+        "Şirkətlərin mənfəəti",
+        "Faiz dərəcələri və inflyasiya",
+        "İqtisadi və siyasi xəbərlər"
+      ]
+    },
+    "tsx": {
+      "about": "S&P/TSX Composite Torontoda listinqdə olan əsas şirkətləri izləyir.",
+      "drivers": [
+        "Şirkətlərin mənfəəti",
+        "Faiz dərəcələri və inflyasiya",
+        "İqtisadi və siyasi xəbərlər"
+      ]
+    },
+    "kospi": {
+      "about": "KOSPI Koreya Birjasında adi səhmlərin hamısını izləyir.",
+      "drivers": [
+        "Şirkətlərin mənfəəti",
+        "Faiz dərəcələri və inflyasiya",
+        "İqtisadi və siyasi xəbərlər"
+      ]
+    },
+    "euro-stoxx-50": {
+      "about": "Euro Stoxx 50 avro zonasının 50 böyük şirkətini izləyir.",
+      "drivers": [
+        "Şirkətlərin mənfəəti",
+        "Faiz dərəcələri və inflyasiya",
+        "İqtisadi və siyasi xəbərlər"
+      ]
+    }
   }
- }
 }

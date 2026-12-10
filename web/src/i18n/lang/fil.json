@@ -1,1316 +1,1333 @@
 {
- "ui": {
-  "today": "ngayon",
-  "updated": "Na-update {t}",
-  "updated_label": "Na-update",
-  "wl_title": "Iyong Watchlist",
-  "wl_add": "Idagdag sa watchlist",
-  "wl_remove": "Alisin sa watchlist",
-  "wl_empty": "Wala ka pang sinusubaybayang asset. Buksan ang anumang pahina ng presyo at i-tap ang bituin para idagdag ito dito.",
-  "pwa_install": "I-install ang Radar Price",
-  "pwa_install_line": "Idagdag ang app sa iyong home screen para mas mabilis itong ma-access.",
-  "dismiss": "I-dismiss",
-  "app_title": "Kunin ang app",
-  "app_sub": "Mga live na presyo, alerto at tsart — direkta sa iyong home screen.",
-  "app_ios_steps": "Sa Safari, i-tap ang icon na Ibahagi, pagkatapos ay «Idagdag sa Home Screen».",
-  "app_android_steps": "Sa menu ng browser (⋮), i-tap ang «I-install ang app» o «Idagdag sa home screen».",
-  "push_btn": "Abisuhan ako",
-  "push_note": "Magpapadala kami ng isang notification sa device na ito kapag lumampas ang presyo sa target mo. Hindi kailangan ng account o email.",
-  "push_saved": "Na-save ang alert. Aabisuhan namin ang device na ito nang isang beses kapag lumampas ang presyo sa target mo.",
-  "push_err": "Hindi ma-save ang alert. Pakisuri ang presyo at subukan ulit.",
-  "push_denied": "Naka-block ang mga notification. Payagan ang mga notification para sa site na ito sa settings ng browser mo, pagkatapos ay subukan ulit.",
-  "push_unsupported": "Hindi sinusuportahan ng browser na ito ang mga notification ng device.",
-  "push_mine": "Mga alert ng iyong device",
-  "push_del": "Burahin ang alert",
-  "push_digest": "Araw-araw na buod ng presyo",
-  "push_digest_note": "Isang maikling abiso tuwing umaga tungkol sa mga presyong sinusundan mo — o sa pinakamalalaking galaw ng araw kung wala ka pang mga alerto.",
-  "push_digest_title": "Ang iyong araw-araw na buod",
-  "push_digest_body": "Mga presyo ngayon: {items}",
-  "delayed": "May pagkaantala",
-  "per": "bawat {u}",
-  "u_gram": "gramo",
-  "u_ounce": "onsa",
-  "u_kilo": "kilo",
-  "u_tola": "tola",
-  "u_g10": "10 gramo",
-  "u_ton": "metrikong tonelada",
-  "u_barrel": "bariles",
-  "u_mmbtu": "MMBtu",
-  "u_gallon": "galon",
-  "u_bushel": "bushel",
-  "u_lb": "libra",
-  "u_cwt": "hundredweight",
-  "u_coin": "barya",
-  "u_point": "puntos",
-  "global_vs_local": "Presyo sa mundo vs. lokal na presyo",
-  "global_price": "Presyo sa mundo",
-  "local_price": "Lokal na presyo",
-  "benchmark_reference": "Global na benchmark (pakyawan) — kinonvert para sa sanggunian",
-  "local_estimate": "Lokal na tantiya",
-  "est_retail": "Tinatayang presyo sa tingian kasama ang making charge",
-  "est_note": "Tantiya lamang. Nagkakaiba ang mga tindahan sa buwis, making charge at kita.",
-  "karat_title": "{a} ayon sa karat",
-  "karat": "Karat",
-  "purity": "Kadalisayan",
-  "price": "Presyo",
-  "currencies_title": "Presyo ng {a} sa ibang pera",
-  "col_ounce": "Bawat onsa",
-  "col_gram": "Bawat gramo",
-  "col_24h": "24h",
-  "col_7d": "7 araw",
-  "markets_title": "Metal, enerhiya, agrikultura at crypto",
-  "markets_sub": "Live na presyo sa {cur}",
-  "list_title": "Presyo ng metal, enerhiya, commodity at crypto sa {country}",
-  "list_desc": "Live na presyo ng ginto, pilak, platinum, tanso, langis, gas, trigo, kape, stock index, Bitcoin at iba pa sa {cur}.",
-  "alerts_title": "Mga price alert",
-  "alerts_desc": "Makatanggap ng abiso kapag naabot ng presyo ang target mo, sa telepono o sa email.",
-  "alerts_cta": "Gumawa ng alert",
-  "search_ph": "Hal. presyo ng {a} sa {country}…",
-  "search_btn": "Hanapin",
-  "search_country": "Hanapin Bansa",
-  "r1d": "1D",
-  "r1w": "1W",
-  "r1m": "1M",
-  "r1y": "1Y",
-  "r5y": "5Y",
-  "rall": "Lahat",
-  "geo_ask": "Ipakita ang presyo para sa {country} sa {cur}?",
-  "geo_yes": "Oo, lumipat",
-  "geo_no": "Hindi na, salamat",
-  "footer_note": "Tinatayang presyo lamang ang mga ito at maaaring may pagkaantala. Hindi ito payo sa pamumuhunan.",
-  "about": "Tungkol sa amin",
-  "privacy": "Patakaran sa privacy",
-  "contact": "Makipag-ugnayan",
-  "theme": "Tema",
-  "language": "Wika",
-  "country": "Bansa",
-  "faq_title": "Mga madalas itanong",
-  "q1": "Magkano ang presyo ng {a} sa {country} ngayon?",
-  "a1": "Ang presyo ng {a} sa {country} ngayon ay {p} {cur} bawat {u}. Ito ang global spot price na na-convert sa pinakabagong exchange rate at ina-update kada ilang minuto.",
-  "a1_bench": "Ang presyo ng {a} na ipinapakita para sa {country} ay ang pandaigdigang wholesale benchmark na ikinonberte sa pinakabagong palitan ng pera: {p} {cur} kada {u}. Ito ay isang sangguniang bilang lamang, hindi ang lokal na retail na presyo, na itinatakda nang lokal.",
-  "a1_local": "Ang presyo ng {a} sa {country} ngayon ay {p} {cur} kada {u}. Ito ang beripikadong lokal na presyo mula sa opisyal na datos ng lokal na presyo; ang pandaigdigang benchmark, na ikinonberte bilang sanggunian, ay hiwalay na ipinapakita sa pahinang ito.",
-  "q2": "Bakit iba ang lokal na presyo sa global na presyo?",
-  "a2": "Nagdaragdag ang mga tindahan ng making charge, buwis, import duty at kita ng dealer sa global spot price, kaya kadalasang mas mataas ang presyo sa tingian sa {country}.",
-  "q3": "Gaano kadalas ina-update ang presyo?",
-  "a3": "Ina-refresh ang live na presyo sa merkado kada ilang minuto. Ang mga presyong walang live feed ay manu-manong ina-update at ipinapakita ang huling oras ng update.",
-  "cs_faq1_q": "Magkano ang gasolina sa {country}?",
-  "cs_faq1_a": "Ang isang litro ng gasolina (95 octane) ay nagkakahalaga ng {petrol} sa {country} — humigit-kumulang {usd} dolyar ng US. Ang bilang ay mula sa {src} noong {date}, at na-convert sa kasalukuyang exchange rate.",
-  "cs_faq2_q": "Magkano ang kuryente sa bahay sa {country}?",
-  "cs_faq2_a": "Ang mga sambahayan sa {country} ay nagbabayad ng karaniwang {elec} bawat kWh, kasama ang lahat ng buwis ({period}; pinagmulan: {src}).",
-  "cs_faq3_q": "Magkano ang Big Mac sa {country}?",
-  "cs_faq3_a": "Ang isang Big Mac ay nagkakahalaga ng {price} sa {country} — humigit-kumulang {usd} dolyar ng US (Big Mac index ng The Economist, {date}). Ito ay isang simpleng paraan upang ihambing ang gastos sa pamumuhay sa pagitan ng mga bansa.",
-  "cs_faq4_q": "Gaano kadalas ina-update ang mga presyong ito?",
-  "cs_faq4_a": "Dahan-dahang nagbabago ang presyo ng gasolina, kuryente at Big Mac, kaya ina-update ang mga ito tuwing ilang buwan — at ipinapakita lamang ang bawat bilang kung saan may inilathalang pinagmulan, na nakasaad ang petsa at pinagmulan nito sa pahinang ito.",
-  "cn_faq1_q": "Magkano ang halaga ng ginto ng mga coin sa {country} ngayon?",
-  "cn_faq1_a": "Ang bawat coin sa itaas ay pinahahalagahan ayon sa nilalaman nitong purong ginto sa live na spot price. Ang isang gramo ng purong ginto ay nagkakahalaga ng {gram} sa {country} ngayon, at pinaparami ng talahanayan ang timbang ng purong ginto ng bawat coin sa halagang iyon.",
-  "cn_faq2_q": "Bakit mas mataas ang sinisingil ng mga dealer kaysa sa mga halagang ipinapakita rito?",
-  "cn_faq2_a": "Ang mga halaga sa pahinang ito ay binibilang lamang ang nilalamang ginto, sa live na spot price. Nagdaragdag ang mga dealer ng premium, making charge at buwis, kaya mas mataas ang mga ito.",
-  "cn_faq3_q": "Paano kinakalkula ang halaga ng ginto ng isang coin?",
-  "cn_faq3_a": "Pinaparami ang timbang ng coin sa kadalisayan nito upang makuha ang nilalaman nitong purong ginto sa gramo, at ang timbang na iyon ay pinahahalagahan sa live na presyo ng ginto bawat gramo.",
-  "rt_faq1_q": "Magkano ang exchange rate ng dolyar ng US sa {country} ngayon?",
-  "rt_faq1_a": "Ang isang dolyar ng US ay katumbas ng {usd} {cur} sa mid-market na rate ngayon. Gamitin ang converter sa itaas upang i-convert ang anumang halaga sa pagitan ng mga currency na nakalista sa pahinang ito.",
-  "rt_faq2_q": "Ano ang mid-market na exchange rate?",
-  "rt_faq2_a": "Ito ang gitnang punto sa pagitan ng presyo ng pagbili at pagbebenta ng isang currency sa global na merkado — ang rate na ginagamit ng mga bangko sa pakikipagkalakalan sa isa't isa. Nagdaragdag ng margin ang mga bangko at money changer, kaya ang rate na makukuha mo kapag aktuwal kang nagpapalit ng pera ay mas hindi paborable.",
-  "rt_faq3_q": "Gaano kadalas ina-update ang mga exchange rate na ito?",
-  "rt_faq3_a": "Ang mga exchange rate sa pahinang ito ay mid-market na rate, ina-update kada oras.",
-  "cl_faq1_q": "Paano ko kakalkulahin ang halaga ng aking ginto sa {country}?",
-  "cl_faq1_a": "Ilagay ang timbang at karat sa gold calculator sa itaas. Pinahahalagahan nito ang iyong ginto mula sa live na global na presyo — kasalukuyang {p} {cur} bawat {u} para sa 24-karat na ginto — na inaayos ayon sa kadalisayan ng karat na iyong pipiliin.",
-  "cl_faq2_q": "Magkano ang zakat na dapat bayaran sa ginto at pilak?",
-  "cl_faq2_a": "Ang zakat ay 2.5% ng halaga, dapat bayaran kapag umabot ang iyong ginto sa nisab na 85 gramo — 595 gramo para sa pilak — at hinawakan mo ito nang isang taong lunar. Kinakalkula ito ng zakat calculator sa itaas mula sa presyo ngayon. Gabay lamang ito; kumonsulta sa iskolar tungkol sa sarili mong kaso.",
-  "cl_faq3_q": "Bakit mas mababa ang inaalok ng tindahan kaysa sa halaga ng calculator?",
-  "cl_faq3_a": "Batay ang calculator sa global na spot price. Mas mababa ang binabayad ng mga tindahan kaysa rito para sa ginamit na ginto, dahil ibinabawas nila ang making charge at ang sarili nilang kita.",
-  "title": "Presyo ng {a} sa {country} ngayon | bawat {u} sa {cur}",
-  "desc": "Live na presyo ng {a} sa {country} sa {cur}: bawat gramo, onsa at kilo, price chart, at global vs. lokal na presyo. Ina-update kada ilang minuto.",
-  "title_idx": "Index ng {a} ngayon | live na halaga at chart",
-  "desc_idx": "Live na halaga ng {a} index, pang-araw-araw na pagbabago, at price chart. Ina-update kada ilang minuto.",
-  "history_note": "Ang kasaysayan ay galing sa pang-araw-araw na closing price.",
-  "unit_label": "Yunit",
-  "sample_note": "Sample na data",
-  "nav_all": "Mga merkado",
-  "nav_rates": "Mga pera",
-  "nav_calc": "Mga calculator",
-  "cat_precious": "Mahahalagang metal",
-  "cat_industrial": "Industrial na metal",
-  "cat_energy": "Enerhiya",
-  "cat_agri": "Agrikultura",
-  "cat_index": "Stock index",
-  "cat_crypto": "Crypto",
-  "bars_title": "{a} bars at barya: presyo ng pagbili at pagbenta sa {cur}",
-  "bar_size": "Laki",
-  "bar_buy": "Bilhin sa dealer",
-  "bar_sell": "Ibenta pabalik",
-  "bar_prem": "Premium sa spot",
-  "bars_note": "Tipikal na presyo ng dealer batay sa global na presyo at karaniwang premium. Nagkakaiba ang totoong presyo ayon sa tindahan at araw.",
-  "used_title": "Ginamit at scrap na {a}: presyo ng pagbili pabalik bawat gramo sa {cur}",
-  "used_note": "Karaniwang binibili pabalik ang ginamit na alahas sa mas mababang halaga kaysa bagong presyo. Ito ay tinatayang halaga lamang.",
-  "used_col": "Presyo ng pagbili pabalik bawat gramo",
-  "ladder_title": "{a} bars ayon sa timbang: halaga sa pagkatunaw at tinatayang presyo sa tindahan sa {cur}",
-  "shop_title": "Pagbili ng bago at pagbenta ng ginamit na {a}: presyo sa tindahan bawat gramo sa {cur}",
-  "gp_title": "Presyo ng gramo ng ginto sa lokal na merkado sa {country}",
-  "gp_board": "Presyo sa lokal na merkado",
-  "gp_diff": "Pagkakaiba kumpara sa spot price",
-  "gp_note_excl": "Hindi kasama sa mga presyo sa board ang {term} — ang bayad sa paggawa na idinaragdag ng mga tindahan kada piraso — at buwis. Inihahambing ng pagkakaiba ang presyo sa board sa presyo ng gramo ngayon na hango sa spot price.",
-  "gp_note_incl": "Kasama sa mga presyo sa board ang {term} (bayad sa paggawa). Inihahambing ng pagkakaiba ang presyo sa board sa presyo ng gramo ngayon na hango sa spot price.",
-  "gp_range": "Karaniwang {term}: {range}.",
-  "gp_faq_q": "Magkano ang presyo ng gramo ng ginto sa lokal na merkado sa {country}?",
-  "gp_faq_a": "Ang presyo sa board ng gramong {k}K sa {country} ay {p} {cur} noong {date} ({src}), bago ang {term} at buwis.",
-  "cs_fuel_q": "Magkano ang {fuel} sa {country}?",
-  "cs_fuel_a": "Ang isang litro ng {fuel} ay nagkakahalaga ng {price} sa {country} — mga {usd} dolyar ng US. Ang bilang ay mula sa {src}, noong {date}, na-convert sa kasalukuyang halaga ng palitan.",
-  "cs_fuel_h": "Mga presyo ng gasolina sa {country} ayon sa uri",
-  "an_title": "Opisyal na itinakdang presyo ng {asset} sa {country}",
-  "an_line": "{label}: {price} {cur} bawat {unit} ({season}). Pinagmulan: {src}, {date}.",
-  "an_note": "Ito ay presyong itinakda ng mga awtoridad, hindi presyo sa merkado. Ang pandaigdigang benchmark sa itaas ay pakyawang sanggunian na na-convert para sa paghahambing; hindi ito ang presyo sa {country}.",
-  "an_faq_q": "Ano ang opisyal na presyo ng {asset} sa {country}?",
-  "u_quintal": "kintal (100 kg)",
-  "u_ardeb": "ardeb (150 kg)",
-  "kerosene": "Kerosene",
-  "est_median_making": "Batayan ng pandaigdigang pagtatantya: median na bayad sa paggawa {p}%.",
-  "est_median_used": "Batayan ng pandaigdigang pagtatantya: median na diskwento para sa ginamit na ginto {p}%.",
-  "est_size_note": "Ang mga sukat na walang sinaliksik na premium (kalahating onsa, tola) ay nagpapakita lamang ng halaga sa pagkatunaw.",
-  "rates_title": "Mga exchange rate laban sa {cur}",
-  "rates_sub": "Mid-market na rate, ina-update kada oras",
-  "rates_desc": "Live na exchange rate ng mga pangunahing pera sa mundo laban sa {cur}, kasama ang currency converter.",
-  "curr_title": "Live na Exchange Rate — Lahat ng 166 Currency laban sa USD",
-  "curr_desc": "Live na exchange rate ng lahat ng 166 pera laban sa dolyar ng US, kasama ang currency converter.",
-  "mg_add": "Magdagdag ng hawak",
-  "mg_asset": "Metal",
-  "mg_bar": "bar",
-  "mg_buy_cur": "Pera ng pagbili",
-  "mg_buy_date": "Petsa ng pagbili (opsyonal)",
-  "mg_buy_price": "Presyo ng pagbili (opsyonal)",
-  "mg_cancel": "Kanselahin",
-  "mg_cost_unknown": "Walang naitalang presyo ng pagbili",
-  "mg_delete": "Tanggalin",
-  "mg_desc": "Subaybayan ang iyong mga hawak na ginto, pilak, platinum at palladium sa live na presyo: kabuuang halaga, gastos sa pagbili at kita o lugi. Naka-imbak lamang sa iyong device — walang account, walang ina-upload.",
-  "mg_display_cur": "Ipakita ang mga halaga sa",
-  "mg_edit": "I-edit",
-  "mg_empty": "Wala pang mga hawak. Idagdag ang iyong unang piraso ng ginto o pilak sa itaas upang makita kung magkano ang halaga nito ngayon.",
-  "mg_export": "I-export",
-  "mg_gain": "Kita / lugi",
-  "mg_holdings": "Iyong mga hawak",
-  "mg_import": "I-import",
-  "mg_import_err": "Hindi mabasa ang file na iyon bilang export ng Aking Ginto.",
-  "mg_karat": "Karat",
-  "mg_label": "Label (opsyonal)",
-  "mg_label_ph": "hal. pulseras ni Lola",
-  "mg_melt_note": "Gumagamit ang mga halaga ng live na melt (spot) na presyo, bago ang mga premium ng dealer, bayad sa paggawa at buwis.",
-  "mg_nav": "Aking Ginto",
-  "mg_partial": "Hindi available ang ilang presyo, kaya saklaw ng kabuuan ang {n} sa {m} na mga hawak.",
-  "mg_preset": "Barya / bar",
-  "mg_preset_custom": "Custom na timbang",
-  "mg_prices_link": "Tingnan ang mga presyo sa tindahan ngayon para sa iyong bansa",
-  "mg_privacy": "Pribado ayon sa disenyo: ang iyong mga hawak ay naka-imbak lamang sa browser na ito sa device na ito. Walang ipinapadala sa aming mga server at walang account.",
-  "mg_ratio": "Ratio ng halaga ng ginto : pilak",
-  "mg_save": "I-save ang hawak",
-  "mg_tag": "Magkano ang halaga ng iyong ginto ngayon? Idagdag ang mga pirasong pag-aari mo at tingnan ang kanilang live na halaga, kung magkano ang binayaran mo, at ang iyong kita o lugi — ina-update bawat minuto.",
-  "mg_title": "Aking Ginto — Live na Halaga ng Iyong Mga Hawak na Ginto at Pilak",
-  "mg_total_cost": "Gastos sa pagbili",
-  "mg_total_value": "Kabuuang halaga",
-  "mg_unavailable": "Hindi available ang presyo",
-  "mg_unit_g": "gramo",
-  "mg_unit_oz": "troy ounces",
-  "mg_weight": "Timbang",
-  "rates_page_title": "Mga exchange rate ng pera at converter sa {country}",
-  "conv_title": "Currency converter",
-  "conv_amount": "Halaga",
-  "conv_from": "Mula sa",
-  "conv_to": "Patungo sa",
-  "conv_result": "{amount} {from} = {value} {to}",
-  "calc_page_title": "Gold calculator at zakat calculator sa {country}",
-  "calc_page_desc": "Kalkulahin ang halaga ng iyong ginto ayon sa timbang at karat sa {cur}, at tingnan ang zakat sa ginto at pilak gamit ang presyo ngayon.",
-  "calc_title": "Calculator ng halaga ng ginto",
-  "calc_weight": "Timbang",
-  "calc_unit": "Yunit",
-  "calc_karat": "Karat",
-  "calc_value": "Tinatayang halaga",
-  "calc_note": "Batay sa global na presyo. Mas mababa ang binabayad ng mga tindahan para sa ginamit na ginto.",
-  "scrap_title": "Calculator ng scrap na ginto",
-  "scrap_discount": "Diskwento ng dealer %",
-  "scrap_melt": "Halaga sa pagkatunaw",
-  "tax_title": "Calculator ng buwis at import duty sa ginto",
-  "tax_type": "Uri ng item",
-  "tax_bullion": "Bullion (mga bar at barya)",
-  "tax_jewelry": "Alahas",
-  "tax_duty": "Import duty",
-  "tax_vat": "VAT",
-  "tax_total": "Kabuuan kasama ang buwis",
-  "tax_nodata": "Wala pang nasaliksik na datos sa buwis para sa pagpipiliang ito.",
-  "vat_title": "VAT calculator",
-  "vat_rate": "VAT rate %",
-  "vat_mode": "Uri ng presyo",
-  "vat_incl": "Kasama ang VAT",
-  "vat_excl": "Hindi kasama ang VAT",
-  "vat_net": "Presyo na walang VAT",
-  "vat_gross": "Presyo na may VAT",
-  "zakat_title": "Zakat sa ginto at pilak",
-  "zakat_nisab_gold": "Nisab ng ginto (85 gramo)",
-  "zakat_nisab_silver": "Nisab ng pilak (595 gramo)",
-  "zakat_gold_g": "Iyong ginto, sa gramo (katumbas ng 24K)",
-  "zakat_silver_g": "Iyong pilak, sa gramo",
-  "zakat_due": "Zakat na dapat bayaran (2.5%)",
-  "zakat_note": "Ang zakat ay dapat bayaran sa yaman na hawak nang isang taong lunar na lampas sa nisab. Gabay lamang ito, kumonsulta sa iskolar tungkol sa sarili mong kaso.",
-  "zakat_below": "Mas mababa sa nisab: walang zakat na dapat bayaran sa halagang ito.",
-  "related_title": "Mga sikat na paghahanap",
-  "retail_basis": "Batay sa {n} lokal na pinagmulan, na-verify noong {d}.",
-  "u_share": "bahagi",
-  "u_rate": "rate",
-  "u_mbf": "1,000 board feet",
-  "cat_stock": "Mga stock",
-  "cat_forex": "Mga currency pair",
-  "cat_construction": "Mga materyales sa konstruksyon",
-  "perf_title": "Performance",
-  "p_7d": "1 linggo",
-  "p_30d": "1 buwan",
-  "p_90d": "3 buwan",
-  "p_ytd": "Year to date",
-  "p_1y": "1 taon",
-  "p_5y": "5 taon",
-  "range52": "Saklaw ng 52 linggo",
-  "ath": "Pinakamataas sa aming data",
-  "atl": "Pinakamababa sa aming data",
-  "since": "Kasaysayan mula {d}",
-  "about_title": "Tungkol sa {a}",
-  "drivers_title": "Ano ang nagpapagalaw ng presyo",
-  "uses_title": "Saan ito ginagamit",
-  "source_note": "Pinagmulan: {s}. Tinatayang presyo lamang ito at maaaring may pagkaantala.",
-  "about_stock": "Ang mga share ng {a} ay pinepresyuhan sa {c}. Ipinapakita ng pahina ang pinakahuling presyo na may pagkaantala, ang pagbabago ngayon at sa mas mahabang panahon, at ang parehong presyo sa ibang pera.",
-  "about_forex": "Ipinapakita ng {a} kung ilang yunit ng pangalawang pera ang mabibili ng isang yunit ng unang pera. Gumagalaw ang rate kasabay ng interest rate, inflation, kalakalan at balitang pang-ekonomiya ng dalawang bansa.",
-  "about_crypto": "Ang {a} ay isang cryptocurrency. Itinatakda ang presyo nito ng kalakalan sa mga exchange na bukas buong araw at maaaring mabilis magbago. Ipinapakita ng pahina ang live na presyo, pagbabago sa iba't ibang panahon, at presyo sa ibang pera.",
-  "about_commodity": "Ang {a} ay commodity na kinakalakal. Sinusundan ng presyo nito ang suplay, demand, panahon, pera at balita. Ipinapakita ng pahina ang pinakabagong presyo, pagbabago sa iba't ibang panahon, at presyo sa ibang pera.",
-  "about_index": "Sinusukat ng {a} kung paano gumaganap ang isang grupo ng mga stock. Nasa index points ang halaga nito at gumagalaw kasabay ng presyo ng mga share ng mga kumpanya nito.",
-  "tail_list_title": "Mga stock, crypto, currency pair at iba pang commodity",
-  "tail_list_desc": "Live na presyo ng pandaigdigang stock, mas maraming cryptocurrency, currency pair at karagdagang commodity, kasama ang mga chart at performance.",
-  "tail_title": "Presyo ng {a} ngayon | live na halaga at chart",
-  "tail_desc": "Live na presyo ng {a} na may chart at performance sa loob ng 1 linggo, 1 buwan, 1 taon at higit pa. Ina-update kada ilang minuto.",
-  "nav_dev": "Developer",
-  "nav_compare": "Ikumpara",
-  "terms": "Mga tuntunin ng paggamit",
-  "disclaimer": "Paalala",
-  "cookies": "Patakaran sa cookies",
-  "developers": "API para sa developer",
-  "alert_title": "Kumuha ng price alert",
-  "alert_email": "Iyong email",
-  "alert_target": "Target na presyo ({cur})",
-  "alert_above": "Tumaas nang lampas sa",
-  "alert_below": "Bumaba nang mas mababa sa",
-  "alert_dir": "Direksyon",
-  "alert_submit": "Gumawa ng alert",
-  "alert_ok": "Na-save ang alert. Mag-eemail kami sa iyo minsan kapag tumawid ang presyo sa target mo.",
-  "alert_err": "Hindi ma-save ang alert. Suriin ang email at presyo, at subukan muli.",
-  "alert_privacy": "Ginagamit lamang namin ang iyong email para sa alert na ito.",
-  "contact_title": "Magpadala ng mensahe sa amin",
-  "contact_name": "Iyong pangalan",
-  "contact_email": "Iyong email",
-  "contact_msg": "Mensahe",
-  "contact_send": "Ipadala",
-  "contact_ok": "Salamat. Naipadala na ang iyong mensahe.",
-  "contact_err": "Hindi naipadala ang mensahe. Pakisubukan muli mamaya.",
-  "dev_title": "Libreng price API",
-  "dev_desc": "Gamitin ang aming mga presyo sa sarili mong app o website. Saklaw ng libreng key ang bawat asset na sinusubaybayan namin at limitado sa 150 request kada buwan. Pakilagay ang credit sa site.",
-  "dev_endpoints": "Mga endpoint",
-  "dev_request": "Kumuha ng libreng API key",
-  "dev_email": "Iyong email",
-  "dev_purpose": "Ano ang gagawin mo?",
-  "dev_get": "Kunin ang key",
-  "dev_key": "Iyong API key (i-save na ngayon, isang beses lang ito ipapakita)",
-  "dev_err": "Hindi makagawa ng key. Suriin ang email at subukan muli.",
-  "dev_usage": "Ipadala ang key sa x-api-key header.",
-  "cmp_title": "Ikumpara ang dalawang asset",
-  "cmp_a": "Unang asset",
-  "cmp_b": "Ikalawang asset",
-  "cmp_ratio": "Ratio (una hati sa ikalawa)",
-  "cmp_now": "Ngayon",
-  "cmp_desc": "Ikumpara ang kahit anong dalawang asset: ang ratio nila sa paglipas ng panahon, halimbawa ang ratio ng ginto sa pilak.",
-  "cmp_page_title": "Ikumpara ang mga presyo at ratio sa {country}",
-  "roi_title": "Calculator ng kita",
-  "roi_buy": "Presyo ng pagbili",
-  "roi_amount": "Dami",
-  "roi_now": "Kasalukuyang presyo",
-  "roi_profit": "Kita o lugi",
-  "roi_pct": "Return",
-  "units_title": "Unit converter",
-  "units_value": "Halaga",
-  "units_from": "Mula sa",
-  "units_to": "Patungo sa",
-  "calc_tools_desc": "Mga calculator para sa halaga ng ginto, zakat, kita at unit.",
-  "nav_costs": "Gastos",
-  "costs_title": "Gastos sa pamumuhay sa {country}: presyo ng gasolina, kuryente at Big Mac",
-  "costs_desc": "Pinakabagong presyo ng gasolina, taripa ng kuryente sa bahay at presyo ng Big Mac sa {country}, sa {cur}, kasama ang mga pinagmulan.",
-  "fuel_h": "Presyo ng gasolina",
-  "petrol95": "Gasolina (95 octane)",
-  "diesel": "Diesel",
-  "lpg": "LPG (autogas)",
-  "per_litre": "bawat litro",
-  "elec_h": "Kuryente sa bahay",
-  "elec_note": "Karaniwang presyo kada kWh sa bahay, kasama ang lahat ng buwis",
-  "water_h": "Tubig sa bahay",
-  "per_m3": "bawat metro kubiko (m³)",
-  "water_note": "Inilathalang taripa para sa kabahayan bawat metro kubiko; ang batayan (block, imburnal, buwis) ay pinangalanan sa linya ng pinagmulan",
-  "cs_water_q": "Magkano ang tubig sa bahay sa {country}?",
-  "cs_water_a": "Ang mga sambahayan sa {country} ay nagbabayad ng {water} bawat metro kubiko sa inilathalang taripa para sa kabahayan ({period}; pinagmulan: {src}).",
-  "lpg_cyl_h": "Tangke ng LPG na gas panluto",
-  "per_cylinder": "bawat {kg} kg na tangke",
-  "lpg_cyl_note": "Inilathalang presyo para sa isang refill na tangke ng nakasaad na laki; maaaring dagdag ang deposito at paghahatid",
-  "cs_lpgcyl_q": "Magkano ang isang tangke ng LPG sa {country}?",
-  "cs_lpgcyl_a": "Ang {kg} kg na tangke ng LPG sa {country} ay nagkakahalaga ng {price} sa inilathalang presyo ({period}; pinagmulan: {src}).",
-  "per_kwh": "bawat kWh",
-  "bigmac_h": "Presyo ng Big Mac",
-  "bigmac_note": "Isang Big Mac sa {country}, simpleng paraan para ikumpara ang gastos sa pamumuhay",
-  "costs_asof": "Data hanggang {date}",
-  "costs_source": "Pinagmulan: {src}",
-  "costs_note": "Dahan-dahang nagbabago ang mga bilang na ito, ina-update tuwing ilang buwan, at ipinapakita lamang kung saan may inilathalang pinagmulan.",
-  "u_sheet": "sheet",
-  "u_m3": "kubikong metro",
-  "nav_coins": "Barya at yunit",
-  "coins_title": "Mga gold coin at yunit sa {country}: halaga ng nilalamang ginto",
-  "coins_desc": "Halaga ng nilalamang ginto ng mga sikat na coin at lokal na yunit ng ginto sa {country}, sa {cur}, batay sa live na presyo ng ginto.",
-  "coin_weight": "Timbang",
-  "coin_fine": "Kadalisayan",
-  "coin_pure": "Purong ginto",
-  "coin_value": "Halaga ng ginto",
-  "coins_note": "Nilalamang ginto lamang, sa live na spot price. Nagdaragdag ang mga dealer ng premium, making charge at buwis, kaya mas mataas ang mga ito.",
-  "fc_ath": "Pinakamataas sa lahat ng panahon",
-  "fc_bank": "Bangko",
-  "fc_context": "Ang ginto sa konteksto",
-  "fc_current": "Presyo ng ginto ngayon",
-  "fc_desc": "Ano ang tinataya ng mga pangunahing bangko para sa presyo ng ginto: bawat nailathalang target kasama ang pinagmulan at petsa nito, ang ipinahihiwatig na galaw mula sa presyo ngayon, at ang 52-linggong saklaw ng ginto.",
-  "fc_drivers": "Ano ang pinagbabatayan ng mga pagtataya",
-  "fc_faq1_a": "Walang iisang pagtataya. Ang mga bangkong sinusubaybayan sa itaas ay naglalathala ng mga target mula {low} hanggang {high} dolyar ng US bawat troy ounce para sa katapusan ng 2026, bawat isa ay may iba't ibang palagay tungkol sa pagbili ng mga bangko sentral, mga interest rate, at dolyar.",
-  "fc_faq1_q": "Ano ang pagtataya sa presyo ng ginto para sa 2026?",
-  "fc_faq2_a": "Madalas ay hindi eksakto. Noong 2025, ang mga nailathalang target ng bangko ay mas mababa kaysa sa aktuwal na pinagwakasan ng ginto sa taon. Ituring ang bawat target bilang senaryo ng isang bangko, at bantayan kung paano ito binabago.",
-  "fc_faq2_q": "Nagkakatotoo ba ang mga pagtataya ng bangko sa ginto?",
-  "fc_h_end2026": "Katapusan ng 2026",
-  "fc_h_end2027": "Katapusan ng 2027",
-  "fc_h_h22026": "Ikalawang kalahati ng 2026",
-  "fc_h_q42026": "Average ng Q4 2026",
-  "fc_hi52": "Pinakamataas sa 52 linggo",
-  "fc_horizon": "Panahon",
-  "fc_implied": "Ipinahihiwatig na galaw",
-  "fc_lo52": "Pinakamababa sa 52 linggo",
-  "fc_note": "Ang pagtataya ay tantiya ng naglathala batay sa mga ipinahayag nitong palagay, hindi isang pangako. Binabago ng mga bangko ang mga target na ito sa buong taon, at bahagi ng larawan ang mga pagbabagong iyon.",
-  "fc_published": "Nailathala",
-  "fc_source": "Pinagmulan",
-  "fc_table": "Mga pagtataya ng bangko sa presyo ng ginto",
-  "fc_target": "Target",
-  "fc_title": "Pagtataya sa presyo ng ginto",
-  "fc_ytd": "Ngayong taon",
-  "dv_approved": "Naaprubahan. Ang iyong API key:",
-  "dv_assets_col": "Mga asset",
-  "dv_awaiting": "Naghihintay sa kumpirmasyon ng bayad. Tingnan muli sa loob ng isang minuto.",
-  "dv_baseurl": "Base URL",
-  "dv_card": "Card / PayPal (sa buong mundo)",
-  "dv_cat_agri": "Agrikultura (trigo, kape, asukal...)",
-  "dv_cat_crypto": "Mga cryptocurrency",
-  "dv_cat_energy": "Enerhiya (langis, gas, gasolina)",
-  "dv_cat_forex": "Mga pares ng currency",
-  "dv_cat_index": "Mga index ng stock",
-  "dv_cat_industrial": "Mga metal na pang-industriya (tanso, nickel, zinc, lithium...)",
-  "dv_cat_precious": "Mahahalagang metal (ginto, pilak, platinum, palladium)",
-  "dv_cat_stock": "Mga stock",
-  "dv_check": "Tingnan ang status",
-  "dv_contact_us": "makipag-ugnayan sa amin",
-  "dv_continue": "Magpatuloy sa pagbabayad",
-  "dv_crypto": "Crypto (USDT, BTC, ETH...)",
-  "dv_desc": "Libre at bayad na JSON API na may live at 5-taong history na presyo para sa ginto, pilak, mga metal na pang-industriya, langis, pananim, 39 cryptocurrency, stock, index at 166 currency. Humingi ng libreng key sa loob ng isang minuto.",
-  "dv_email": "Email",
-  "dv_endpoint": "Endpoint",
-  "dv_ep_chart": "Pang-araw-araw na history (halaga, open, high, low)",
-  "dv_ep_overview": "Pinakabagong presyo, pagbabago sa araw, performance (1 linggo hanggang 5 taon), saklaw na 52 linggo at all-time, 7-araw na sparkline para sa bawat asset sa iyong saklaw",
-  "dv_ep_rates": "166 rate ng currency laban sa USD, ina-update bawat oras",
-  "dv_ep_symbols": "Bawat simbolo at kung saklaw ito ng iyong key",
-  "dv_ep_usage": "Ang iyong plano, saklaw at paggamit ngayon",
-  "dv_everything": "Lahat",
-  "dv_faq1_a": "Oo. Saklaw ng Free plan ang bawat asset na sinusubaybayan namin — kabilang ang long-tail commodities na hindi man lang dala ng karamihan sa mga price API — na may 150 request bawat buwan. Manu-manong inaaprubahan ang mga libreng key, karaniwan sa loob ng isang araw, at hinihiling namin na i-credit mo ang site.",
-  "dv_faq1_q": "Totoo bang libre ang price API?",
-  "dv_faq2_a": "Nagre-refresh ang futures, stock at index nang humigit-kumulang bawat 15 minuto, ang pangunahing crypto ay halos real time, at ang ilang metal na pang-industriya bawat ilang oras. Walang plano ang nag-aalok ng tick-by-tick na data. Kasama sa bawat tugon ang oras ng pag-update.",
-  "dv_faq2_q": "Gaano kabago ang data?",
-  "dv_faq3_a": "{n} asset: {list}, kasama ang mga exchange rate para sa 166 currency.",
-  "dv_faq3_q": "Aling mga asset ang saklaw?",
-  "dv_faq4_a": "Pumili ng plano at ng mga kategoryang kailangan mo, magbayad gamit ang card (sa buong mundo) o crypto, at awtomatikong maa-activate ang iyong key kapag nakumpirma ang bayad.",
-  "dv_faq4_q": "Paano gumagana ang mga bayad na plano?",
-  "dv_faq5_a": "Oo — nagdadagdag ang Local plan ng retail data ayon sa bansa sa pamamagitan ng /v1/local: mga buwis sa ginto at pilak, import duty, making charge at bar premium, bawat isa ay may opisyal na pinagmulan at petsa ng beripikasyon, para sa mga bansang pipiliin mo. Karamihan sa mga bansang ito ay hindi ibinebenta ng ibang API.",
-  "dv_faq5_q": "Maaari ba akong makakuha ng presyo ng lokal na tindahan sa halip na presyo lang sa mundo?",
-  "dv_faq6_a": "Oo, pang-araw-araw na history hanggang humigit-kumulang 5 taon para sa karamihan ng mga asset sa pamamagitan ng /v1/chart.",
-  "dv_faq6_q": "Maaari ba akong makakuha ng historical data?",
-  "dv_faq_title": "Mga madalas itanong",
-  "dv_free_approval": "(libre, kailangan ng pag-apruba)",
-  "dv_free_word": "Libre",
-  "dv_getkey": "Kumuha ng key",
-  "dv_headers_note": "Mga header sa bawat tugon: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Kapag lumampas sa limit, makakakuha ka ng HTTP 429. Mangyaring i-cache ang mga tugon at i-credit ang site.",
-  "dv_intro": "Gamitin ang aming mga presyo sa iyong app, spreadsheet, bot o website. JSON sa HTTPS, 5 taon ng pang-araw-araw na history, 166 currency. Humingi ng libreng key sa ibaba; itinataas ng mga bayad na plano ang mga limit, at binubuksan ng Pro, Business at Local ang bawat kategorya — kabilang ang mga presyo ng metal na pang-industriya, sakahan, stock at index na hindi ibinebenta ng karamihan sa mga API.",
-  "dv_k_agri": "agrikultura",
-  "dv_k_crypto": "mga cryptocurrency",
-  "dv_k_energy": "enerhiya",
-  "dv_k_forex": "mga pares ng currency",
-  "dv_k_index": "mga index",
-  "dv_k_industrial": "mga metal na pang-industriya",
-  "dv_k_precious": "mahahalagang metal",
-  "dv_k_stock": "mga stock",
-  "dv_maxage": "Pinakamataas na edad ng data",
-  "dv_need": "Ano ang kailangan mo?",
-  "dv_notfound": "Hindi natagpuan. Tingnan ang ID at code.",
-  "dv_paywith": "Magbayad gamit ang",
-  "dv_pending": "Nakabinbin ang pag-apruba. I-save ang iyong request ID {id} at status code {token} para tingnan sa ibang pagkakataon.",
-  "dv_permin": "Kada minuto",
-  "dv_plan": "Plano",
-  "dv_plan_label": "Plano",
-  "dv_plans": "Mga plano",
-  "dv_plans_note": "Ang mga presyo ay USD bawat buwan at maaaring magbago. Kailangan ng pag-apruba ang mga libreng key; awtomatikong maa-activate ang mga bayad na key pagkatapos makumpirma ang bayad. Enterprise o mas mataas na limit:",
-  "dv_app_note": "Hindi ibinebenta ang mga bayad na plano sa loob ng app. Para mag-subscribe o mag-renew, buksan ang pahina ng mga developer sa aming website — eksaktong pareho ang iyong plano at API key doon.",
-  "dv_app_btn": "Buksan ang website",
-  "dv_price": "Presyo",
-  "dv_purpose": "Ano ang bubuuin mo? (opsyonal)",
-  "dv_quick": "Mabilis na pagsisimula",
-  "dv_received": "Natanggap ang kahilingan.",
-  "dv_rejected": "Tinanggihan. {note}",
-  "dv_req_free": "Humingi ng libreng key",
-  "dv_req_id": "Request ID",
-  "dv_reqmo": "Mga request / buwan",
-  "dv_returns": "Ibinabalik",
-  "dv_scope_all": "Lahat ng asset",
-  "dv_scope_local": "Lahat ng asset + lokal na presyo ayon sa bansa",
-  "dv_scope_starter": "Mahahalagang metal, crypto, enerhiya at currency",
-  "dv_spec": "Spec ng OpenAPI",
-  "dv_status": "Status: {status}",
-  "dv_status_code": "Status code",
-  "dv_supported": "Mga sinusuportahang asset",
-  "dv_syms_label": "O mga partikular na asset (mga simbolo na pinaghihiwalay ng kuwit, hal. GOLD, SILVER, BTC)",
-  "dv_title": "Libreng price API para sa ginto, metal, crypto, commodity, stock at currency",
-  "dv_wrong": "May nangyaring mali. Pakisubukan muli.",
-  "dv_your_request": "Ang iyong kahilingan",
-  "nw_brief_h": "Buod ng merkado ngayon",
-  "share_btn": "Ibahagi",
-  "brief_movers": "Mga nangungunang gumagalaw",
-  "card_visit": "Bisitahin ang Radar Price",
-  "card_browse": "Tingnan ang lahat ng live na presyo",
-  "nw_brief_sub": "Kinukwenta mula sa sarili naming datos ng presyo — walang opinyon, mga numero lang.",
-  "nw_desc": "Pang-araw-araw na buod ng merkado na kinukwenta mula sa mga live na presyo, mga pagtataya ng bangko para sa ginto, at mga headline mula sa World Gold Council, LBMA at Silver Institute.",
-  "nw_empty": "Hindi available ang mga headline sa ngayon — pakisubukang muli pagkalipas ng ilang sandali.",
-  "nw_news_h": "Mula sa industriya",
-  "nw_news_sub": "Mga headline mula sa World Gold Council, LBMA at Silver Institute, bawat isa ay naka-link sa pinagmulan nito.",
-  "nw_source": "Pinagmulan",
-  "nw_targets_h": "Mga pagtataya ng bangko para sa ginto",
-  "nw_targets_link": "Buong pahina ng pagtataya",
-  "nw_targets_sub": "Ang inaasahan ng malalaking bangko para sa ginto — sinusubaybayan kasama ang mga pinagmulan at petsa.",
-  "nw_title": "Balita sa merkado at pang-araw-araw na buod",
-  "nw_updated": "Na-update {t}",
-  "ct_candles": "Kandila",
-  "chart_expand": "Palawakin ang tsart",
-  "chart_close": "Lumabas sa full screen",
-  "ct_line": "Linya",
-  "hist_change": "Pagbabago",
-  "hist_close": "Pagsasara",
-  "hist_date": "Petsa",
-  "hist_title": "Kasaysayan ng presyo",
-  "cat_more": "Ipakita ang higit pa",
-  "cat_less": "Ipakita ang mas kaunti",
-  "app_dl_cta": "I-download ang app — i-tap dito",
-  "app_dl_pc": "Para sa computer na ito",
-  "app_dl_phone": "Bersyon para sa mobile",
-  "app_dl_pc_steps": "Para i-install sa computer na ito: buksan ang menu ng iyong browser at piliin ang “I-install ang app” — o i-click ang install icon sa kanang dulo ng address bar.",
-  "app_dl_qr": "Itutok ang camera ng iyong telepono sa code para makuha ang app",
-  "methodology": "Pamamaraan at mga pinagmulan ng datos",
-  "spec_title": "Mga detalye ng merkado at kontrata",
-  "spec_venue": "Palitan at lugar ng kalakalan",
-  "spec_size": "Laki ng kontrata",
-  "spec_hours": "Oras ng kalakalan",
-  "idxfx_title": "{a} sa ibang mga pera",
-  "idxfx_note": "Naka-quote sa mga punto. Na-convert sa live na palitan: 1 USD = {r}.",
-  "ni_hma_title": "Presyong sanggunian ng HMA/HPM nickel ng Indonesia",
-  "ni_hma_note": "Itinatakda ng ministeryo ng ESDM ng Indonesia ang presyong sanggunian ng HMA/HPM para sa nickel dalawang beses sa isang buwan, kinukuwenta mula sa mga average ng presyo ng LME. Ipinapakita ng pahinang ito ang live na presyong nakabatay sa LME: {p} {cur} bawat {u}.",
-  "pt_med_title": "Medikal at dental na platinum",
-  "pt_med_note": "Ang medikal na platinum ay ang haluang platinum na ginagamit sa dentistry at mga medikal na aparato. Hindi ito ipinagbibili bilang hiwalay na grado — ang halaga nito ay sumusunod sa live na spot price ng platinum ({p} {cur} bawat {u} dito), kasama ang premium sa paggawa na itinakda ng gumawa o nagbebenta.",
-  "dv_mcp_title": "MCP server (para sa mga AI tool)",
-  "dv_mcp_intro": "Maaaring direktang mag-query ang mga AI assistant at iba pang MCP client sa Radar Price sa pamamagitan ng Model Context Protocol (MCP). Ginagamit ng endpoint ang parehong API key gaya ng REST API, at read-only ang lahat ng tool.",
-  "dv_mcp_tools": "Mga tool: listahan ng simbolo, paghahanap ng asset, kasalukuyang presyo, pang-araw-araw na history, conversion ng currency at unit, paghahambing ng asset, at metadata ng pinagmulan at pagiging bago ng data.",
-  "dataset_technique": "Awtomatikong kinokolekta ang mga presyo mula sa mga pampublikong exchange at market-data feed at kino-convert sa reference exchange rates; ang mga bilang na walang live feed ay sinasaliksik mula sa opisyal na pinagmulang binanggit.",
-  "dataset_technique_researched": "Sinasaliksik ang mga bilang mula sa mga opisyal na pinagmulang binanggit, sinusuri laban sa pinakabagong publikasyon ng bawat pinagmulan, at kino-convert sa reference exchange rates kung saan may currency conversion.",
-  "u_litre": "litro",
-  "units_weight": "Timbang",
-  "units_volume": "Volume"
- },
- "assets": {
-  "gold": "Ginto",
-  "silver": "Pilak",
-  "platinum": "Platinum",
-  "palladium": "Palladium",
-  "copper": "Tanso",
-  "aluminum": "Aluminyo",
-  "nickel": "Nikel",
-  "zinc": "Zinc",
-  "lead": "Tingga",
-  "tin": "Lata",
-  "cobalt": "Kobalt",
-  "lithium": "Lithium",
-  "uranium": "Uranyum",
-  "iron-ore": "Iron ore",
-  "steel": "Bakal",
-  "wti-oil": "WTI crude oil",
-  "brent-oil": "Brent crude oil",
-  "natural-gas": "Natural gas",
-  "gasoline": "Gasolina",
-  "heating-oil": "Heating oil",
-  "wheat": "Trigo",
-  "corn": "Mais",
-  "soybeans": "Soybeans",
-  "rice": "Bigas",
-  "sugar": "Asukal",
-  "coffee": "Kape",
-  "cocoa": "Kakaw",
-  "cotton": "Bulak",
-  "bitcoin": "Bitcoin",
-  "ethereum": "Ethereum",
-  "bnb": "BNB",
-  "xrp": "XRP",
-  "solana": "Solana",
-  "cardano": "Cardano",
-  "dogecoin": "Dogecoin",
-  "tron": "TRON",
-  "polkadot": "Polkadot",
-  "chainlink": "Chainlink",
-  "litecoin": "Litecoin",
-  "avalanche": "Avalanche",
-  "sp500": "S&P 500",
-  "nasdaq": "Nasdaq Composite",
-  "dow-jones": "Dow Jones",
-  "ftse-100": "FTSE 100",
-  "dax": "DAX",
-  "cac-40": "CAC 40",
-  "nikkei-225": "Nikkei 225",
-  "hang-seng": "Hang Seng",
-  "shanghai": "Shanghai Composite",
-  "nifty-50": "Nifty 50",
-  "sensex": "Sensex",
-  "egx30": "EGX 30",
-  "tasi": "Tadawul All Share (TASI)",
-  "bist-100": "BIST 100",
-  "bovespa": "Bovespa",
-  "asx-200": "ASX 200",
-  "tsx": "S&P/TSX Composite",
-  "kospi": "KOSPI",
-  "euro-stoxx-50": "Euro Stoxx 50",
-  "soybean-oil": "Langis ng soybean",
-  "soybean-meal": "Soybean meal",
-  "oats": "Oats",
-  "orange-juice": "Orange juice",
-  "live-cattle": "Live cattle",
-  "feeder-cattle": "Feeder cattle",
-  "lean-hogs": "Lean hogs",
-  "milk": "Gatas (Class III)",
-  "lumber": "Kahoy",
-  "coal": "Uling (Newcastle)",
-  "tea": "Tsaa",
-  "palm-oil": "Palm oil",
-  "coconut-oil": "Langis ng niyog",
-  "sunflower-oil": "Langis ng mirasol",
-  "rapeseed-oil": "Langis ng rapeseed",
-  "rubber": "Natural na goma",
-  "urea": "Abono na urea",
-  "dap": "Abono na DAP",
-  "potash": "Potash (potassium chloride)",
-  "phosphate-rock": "Phosphate rock",
-  "beef": "Karne ng baka",
-  "chicken": "Manok",
-  "banana": "Saging",
-  "orange": "Dalandan",
-  "fish-meal": "Fish meal",
-  "plywood": "Plywood",
-  "sawnwood": "Sawnwood (Malaysia)",
-  "steel-hrc": "Bakal na hot-rolled (HRC)"
- },
- "kw": {
-  "price": "presyo",
-  "today": "ngayon",
-  "live": "live",
-  "rate": "rate",
-  "per_gram": "bawat gramo",
-  "ounce": "onsa",
-  "bar": "bar",
-  "used": "ginamit",
-  "karat": "karat",
-  "chart": "chart",
-  "convert": "converter",
-  "calculator": "calculator",
-  "zakat": "zakat",
-  "forecast": "prediksyon",
-  "history": "kasaysayan",
-  "news": "balita",
-  "futures": "futures",
-  "scrap": "scrap",
-  "jewelry": "alahas",
-  "world": "pandaigdig"
- },
- "legal": {
-  "about": [
-   "Ipinapakita ng {site} ang live na presyo ng ginto, pilak, iba pang metal, enerhiya, pananim, stock, index, cryptocurrency at pera sa sarili mong pera, para sa maraming bansa at wika.",
-   "Galing ang mga presyo sa pampublikong market data feed at ina-update kada ilang minuto. Ang ilang presyo ay ina-update mula sa pampublikong pahina o manu-mano, at ipinapakita ang pinagmulan nito.",
-   "Idinaragdag ng mga lokal na tantiya sa tingian ang karaniwang buwis, making charge at premium ng dealer sa global na presyo, kasama ang pinagmulan at petsa. Tantiya ang mga ito, hindi quotation.",
-   "Nag-aalok din kami ng calculator para sa halaga ng ginto, zakat, kita at unit, currency converter, at price alert."
-  ],
-  "privacy": [
-   "Ang Radar Price ay ibinibigay ng Radar Price. Walang account o login ang site. Kung gagamitin mo ang contact form, magtatakda ng price alert o hihingi ng API key, iimbakin lamang namin ang mga detalyeng ibinigay mo (gaya ng email address mo) upang patakbuhin ang feature na iyon. Ang mga pinili mong wika, bansa at tema ay iniimbak sa browser mo.",
-   "Kapag naka-enable ang ads, ipinapakita ang mga ito ng Google AdSense, na maaaring gumamit ng cookies para magpakita ng kaugnay na ads. Mapamamahalaan mo ito sa iyong Google ad settings.",
-   "Binibilang namin ang mga pagbisita gamit ang sarili naming counter. Sa bawat pagtingin sa pahina, iniimbak lamang namin ang landas ng pahina, ang pangalan ng site na pinanggalingan mo, ang bansa, ang uri ng device at ang wika. Hindi kailanman nag-iimbak ang counter na ito ng mga IP address, cookies o anumang bagay na kumikilala sa iyo, at ang mga estadistikang ito ay ginagamit lamang nang pinagsama-sama upang mapabuti ang site.",
-   "Gumagamit kami ng Google Analytics upang maunawaan, nang pinagsama-sama, kung paano ginagamit ng mga bisita ang site. Nangongolekta ang Google Analytics ng datos sa paggamit gaya ng mga pahinang binisita, tinatayang lokasyon, at uri ng device at browser, at nagtatakda ng cookies para sa layuning ito, sa ilalim ng sariling patakaran sa privacy ng Google. Sa European Economic Area, United Kingdom at Switzerland, naka-disable bilang default ang analytics at advertising storage. Hindi namin kailanman ginagamit ang datos na ito upang kilalanin ang mga indibidwal na bisita, at maaari kang mag-opt out anumang oras gamit ang Google Analytics opt-out browser add-on.",
-   "Itinatala rin ng mga mensahe sa contact ang network address kung saan ipinadala ang mga ito, upang makasagot kami at maiwasan ang pang-aabuso. Maaari mong hilingin sa amin na burahin ang datos mo anumang oras — tingnan ang pahina ng pagbura ng datos."
-  ],
-  "contact": [
-   "Mga tanong, pagwawasto o kahilingan sa partnership: gamitin ang contact address na nakalathala sa pahinang ito kapag live na ang site.",
-   "Kung makakita ka ng maling presyo, sabihin sa amin ang asset, bansa, at kung saan mo nakita ang tamang halaga."
-  ],
-  "terms": [
-   "Sa paggamit ng {site}, sumasang-ayon ka sa mga tuntuning ito. Ibinibigay ang site para sa pangkalahatang impormasyon.",
-   "Ang mga presyo, chart at tantiya ay tinatayang lamang, maaaring may pagkaantala o mali, at hindi dapat gamitin bilang tanging batayan sa anumang kalakalan o pagbili.",
-   "Hindi ka maaaring kopyahin nang maramihan o ibenta muli ang datos. Para sa automated na access, gamitin ang libreng API namin at pakilagay ang credit sa site.",
-   "Maaari naming baguhin o itigil ang anumang bahagi ng serbisyo anumang oras, at hindi kami mananagot sa pagkalugi mula sa paggamit nito.",
-   "Ang serbisyo ay ibinibigay ng Radar Price.",
-   "Kung bibili ka ng bayad na API plan at kakanselahin mo ito, ibabalik namin ang hindi pa nagamit na bahagi ng kasalukuyang panahon nang proporsyonal sa mga araw na hindi nagamit; ang araw ng pagkansela ay binibilang bilang araw na nagamit na. Hindi ito nalalapat kung binawi ang plan dahil sa paglabag sa mga tuntuning ito."
-  ],
-  "disclaimer": [
-   "Hindi broker, bangko, o financial adviser ang {site} at hindi nagbibigay ng payo sa pamumuhunan.",
-   "Ang mga lokal na tantiya sa tingian, premium ng bar at buyback figure ay tantiyang galing sa pampublikong pinagmulan. Nagkakaiba ang mga tindahan, palaging kumpirmahin ang presyo sa nagbebenta.",
-   "Hindi tumpak na paghula sa hinaharap ang nakaraang performance. May panganib ang pamumuhunan sa metal, stock at cryptocurrency, kabilang ang posibilidad na mawala ang perang na-invest."
-  ],
-  "cookies": [
-   "Gumagamit lamang kami ng browser storage na kailangan para maalala ang iyong wika, bansa at tema.",
-   "Kapag naka-enable ang ads, maaaring magtakda ng cookies ang Google AdSense para magpakita ng kaugnay na ads. Mapamamahalaan mo ito sa iyong Google ad settings.",
-   "Hihingin ang pahintulot ng mga bisita sa mga rehiyong nangangailangan nito bago gamitin ang advertising cookies.",
-   "Analytics cookies: nagtatakda ang Google Analytics ng cookies (gaya ng _ga) upang bilangin ang mga pagbisita at sukatin kung paano ginagamit ang site nang pinagsama-sama. Sa European Economic Area, United Kingdom at Switzerland, nananatiling naka-disable bilang default ang mga cookie na ito."
-  ],
-  "developers": [
-   "Libre ang aming price API para sa maliliit na proyekto. Gumawa ng key sa ibaba at ipadala ito sa x-api-key header.",
-   "Mga endpoint: /v1/overview para sa lahat ng presyo at performance, /v1/chart/SYMBOL?days=365 para sa kasaysayan, /v1/rates para sa exchange rate ng pera.",
-   "Pinapayagan ng libreng key ang 150 request kada buwan. Panandaliang naka-cache ang mga sagot, huwag tumawag nang mas mabilis kaysa rito.",
-   "Pakilagay ang credit sa site kapag ipinapakita mo ang aming presyo."
-  ],
-  "methodology": [
-   "Inilalathala ng {site} ang mga presyo ng mga metal, enerhiya, mga produktong agrikultural, mga cryptocurrency, mga indeks ng stock, mga share at mga pera sa 215 bansa at 97 wika. Ipinapaliwanag ng pahinang ito kung saan nagmumula ang mga numero, kung paano kinukuwenta ang mga lokal na presyo, at kung paano namin hinahawakan ang mga pagkaantala, mga pagtatantya at mga pagkakamali — ang parehong mga patakarang pinagbatayan ng mismong site.",
-   "Ang mga pandaigdigang presyong sanggunian ay nagmumula sa mga pampublikong feed ng datos ng merkado (mga futures ng palitan at mga sangguniang spot). Ang mga presyo ng mga industriyal na metal ay ikinukumpara sa higit sa isang pampublikong pinagmulan bago ipakita, at ang mga presyo ng cryptocurrency ay nagmumula sa pampublikong datos ng mga palitan. Kung ang isang feed ay mag-ulat ng halagang nasa labas ng kapani-paniwalang saklaw para sa isang asset, awtomatikong tinatanggihan ang halaga at nananatili ang huling beripikadong presyo.",
-   "Permanenteng iniimbak ang kasaysayan ng presyo sa sarili naming database. Ang mga makasaysayang serye ay binubuo mula sa FRED database ng U.S. Federal Reserve at mula sa buwanang datos ng presyo ng mga kalakal ng World Bank (Pink Sheet), at pinapalawak araw-araw mula sa parehong mga live feed na ipinapakita namin — hindi namin kailanman muling iginuguhit ang kasaysayan mula sa tsart ng ikatlong partido.",
-   "Ang lokal na presyo ay ang pandaigdigang presyong sanggunian na ikinonberte sa kasalukuyang halaga ng palitan at ipinahayag sa yunit na ginagamit sa merkadong iyon (gramo, onsa, tola, kilo, bariles, litro at iba pa). Ang ginto ay ikinokonberte gamit ang eksaktong troy ounce na 31.1034768 gramo, at ang mga presyo ng karat ay ang presyo ng purong metal na iniskala ayon sa pinong antas (24, 21, 18 at 14 karat). Kinokolekta ang mga halaga ng palitan kasama ng mismong mga presyo, kaya ang lokal na numero at ang pandaigdigang numero nito ay laging nabibilang sa iisang sandali.",
-   "Para sa 198 bansa, sinasaliksik namin kung ano talaga ang sinisingil ng mga lokal na dealer at opisyal na pinagmulan — kabilang ang mga buwis, mga bayad sa paggawa at karaniwang mga premium — at ipinapakita namin ang mga numerong iyon kasama ng kanilang pinagmulan. Para sa natitirang mga bansa, at para sa mga presyo ng bar at barya kung saan walang sinaliksik na numero, nagpapakita kami ng pagtatantyang batay sa median ng mga sinaliksik na bansa at nilalagyan namin ito ng tatak bilang pagtatantya. Ang pagtatantya ay hindi kailanman inihaharap bilang sinaliksik na lokal na presyo.",
-   "Nire-refresh ang mga presyo bawat ilang minuto habang bukas ang mga merkado, at muling binubuo ang mga pahina sa isang nakatakdang iskedyul; sa iyong browser, sinusuri ng mga bukas na pahina ang pinakabagong presyo bawat 60 segundo. Nagsasara ang mga merkado tuwing katapusan ng linggo at mga pista opisyal, at ang ilang serye ay buwanan sa likas na katangian — sa mga kasong iyon ipinapakita ang pinakabagong makukuhang halaga kasama ng petsa nito. Kung hindi kami makakuha ng presyo mula sa isang pinagmulan, ipinapakita namin ito bilang hindi makukuha: hindi kami kailanman gumagawa ng presyo, pumupuno nito, o nagdadala ng lumang presyo pasulong at inihaharap ito bilang kasalukuyan.",
-   "Hindi namin inilalathala ang mga hula bilang mga katotohanan. Ang tanging pahina ng pagtataya sa site ay naglilista ng mga target na presyo na inilathala ng mga pinangalanang bangko at institusyon, bawat isa kasama ng pinagmulan nito at ang petsa kung kailan ito sinuri. Kung may makita kang pagkakamali, sumulat sa support@radarprice.org — ang mga kumpirmadong pagkakamali ay itinatama sa datos, at dahil ang bawat numero sa site ay nabubuo mula sa datos na iyon, lumilitaw ang pagtatama sa lahat ng lugar kung saan ipinapakita ang numero."
-  ]
- },
- "content": {
-  "gold": {
-   "about": "Ang ginto ang pinakamalawak na hawak na mahalagang metal at tradisyonal na tagapag-imbak ng halaga. Ang presyo nito ay nakalista kada troy ounce sa buong mundo, at kada gramo o tola sa maraming lokal na merkado, habang ang alahas ay ibinebenta ayon sa karat mula 10K hanggang 24K.",
-   "drivers": [
-    "Interest rate at US dollar",
-    "Inflation at kawalang-katiyakan sa ekonomiya o pulitika",
-    "Pagbili ng central bank at demand sa pamumuhunan"
-   ],
-   "uses": [
-    "Alahas at regalo",
-    "Investment bar at barya",
-    "Electronics at dentistry"
-   ]
+  "ui": {
+    "today": "ngayon",
+    "updated": "Na-update {t}",
+    "updated_label": "Na-update",
+    "wl_title": "Iyong Watchlist",
+    "wl_add": "Idagdag sa watchlist",
+    "wl_remove": "Alisin sa watchlist",
+    "wl_empty": "Wala ka pang sinusubaybayang asset. Buksan ang anumang pahina ng presyo at i-tap ang bituin para idagdag ito dito.",
+    "pwa_install": "I-install ang Radar Price",
+    "pwa_install_line": "Idagdag ang app sa iyong home screen para mas mabilis itong ma-access.",
+    "dismiss": "I-dismiss",
+    "app_title": "Kunin ang app",
+    "app_sub": "Mga live na presyo, alerto at tsart — direkta sa iyong home screen.",
+    "app_ios_steps": "Sa Safari, i-tap ang icon na Ibahagi, pagkatapos ay «Idagdag sa Home Screen».",
+    "app_android_steps": "Sa menu ng browser (⋮), i-tap ang «I-install ang app» o «Idagdag sa home screen».",
+    "push_btn": "Abisuhan ako",
+    "push_note": "Magpapadala kami ng isang notification sa device na ito kapag lumampas ang presyo sa target mo. Hindi kailangan ng account o email.",
+    "push_saved": "Na-save ang alert. Aabisuhan namin ang device na ito nang isang beses kapag lumampas ang presyo sa target mo.",
+    "push_err": "Hindi ma-save ang alert. Pakisuri ang presyo at subukan ulit.",
+    "push_denied": "Naka-block ang mga notification. Payagan ang mga notification para sa site na ito sa settings ng browser mo, pagkatapos ay subukan ulit.",
+    "push_unsupported": "Hindi sinusuportahan ng browser na ito ang mga notification ng device.",
+    "push_mine": "Mga alert ng iyong device",
+    "push_del": "Burahin ang alert",
+    "push_digest": "Araw-araw na buod ng presyo",
+    "push_digest_note": "Isang maikling abiso tuwing umaga tungkol sa mga presyong sinusundan mo — o sa pinakamalalaking galaw ng araw kung wala ka pang mga alerto.",
+    "push_digest_title": "Ang iyong araw-araw na buod",
+    "push_digest_body": "Mga presyo ngayon: {items}",
+    "delayed": "May pagkaantala",
+    "per": "bawat {u}",
+    "u_gram": "gramo",
+    "u_ounce": "onsa",
+    "u_kilo": "kilo",
+    "u_tola": "tola",
+    "u_g10": "10 gramo",
+    "u_ton": "metrikong tonelada",
+    "u_barrel": "bariles",
+    "u_mmbtu": "MMBtu",
+    "u_gallon": "galon",
+    "u_bushel": "bushel",
+    "u_lb": "libra",
+    "u_cwt": "hundredweight",
+    "u_coin": "barya",
+    "u_point": "puntos",
+    "global_vs_local": "Presyo sa mundo vs. lokal na presyo",
+    "global_price": "Presyo sa mundo",
+    "local_price": "Lokal na presyo",
+    "benchmark_reference": "Global na benchmark (pakyawan) — kinonvert para sa sanggunian",
+    "local_estimate": "Lokal na tantiya",
+    "est_retail": "Tinatayang presyo sa tingian kasama ang making charge",
+    "est_note": "Tantiya lamang. Nagkakaiba ang mga tindahan sa buwis, making charge at kita.",
+    "karat_title": "{a} ayon sa karat",
+    "karat": "Karat",
+    "purity": "Kadalisayan",
+    "price": "Presyo",
+    "currencies_title": "Presyo ng {a} sa ibang pera",
+    "col_ounce": "Bawat onsa",
+    "col_gram": "Bawat gramo",
+    "col_24h": "24h",
+    "col_7d": "7 araw",
+    "markets_title": "Metal, enerhiya, agrikultura at crypto",
+    "markets_sub": "Live na presyo sa {cur}",
+    "list_title": "Presyo ng metal, enerhiya, commodity at crypto sa {country}",
+    "list_desc": "Live na presyo ng ginto, pilak, platinum, tanso, langis, gas, trigo, kape, stock index, Bitcoin at iba pa sa {cur}.",
+    "alerts_title": "Mga price alert",
+    "alerts_desc": "Makatanggap ng abiso kapag naabot ng presyo ang target mo, sa telepono o sa email.",
+    "alerts_cta": "Gumawa ng alert",
+    "search_ph": "Hal. presyo ng {a} sa {country}…",
+    "search_btn": "Hanapin",
+    "search_country": "Hanapin Bansa",
+    "r1d": "1D",
+    "r1w": "1W",
+    "r1m": "1M",
+    "r1y": "1Y",
+    "r5y": "5Y",
+    "rall": "Lahat",
+    "geo_ask": "Ipakita ang presyo para sa {country} sa {cur}?",
+    "geo_yes": "Oo, lumipat",
+    "geo_no": "Hindi na, salamat",
+    "footer_note": "Tinatayang presyo lamang ang mga ito at maaaring may pagkaantala. Hindi ito payo sa pamumuhunan.",
+    "about": "Tungkol sa amin",
+    "privacy": "Patakaran sa privacy",
+    "contact": "Makipag-ugnayan",
+    "theme": "Tema",
+    "language": "Wika",
+    "country": "Bansa",
+    "faq_title": "Mga madalas itanong",
+    "q1": "Magkano ang presyo ng {a} sa {country} ngayon?",
+    "a1": "Ang presyo ng {a} sa {country} ngayon ay {p} {cur} bawat {u}. Ito ang global spot price na na-convert sa pinakabagong exchange rate at ina-update kada ilang minuto.",
+    "a1_bench": "Ang presyo ng {a} na ipinapakita para sa {country} ay ang pandaigdigang wholesale benchmark na ikinonberte sa pinakabagong palitan ng pera: {p} {cur} kada {u}. Ito ay isang sangguniang bilang lamang, hindi ang lokal na retail na presyo, na itinatakda nang lokal.",
+    "a1_local": "Ang presyo ng {a} sa {country} ngayon ay {p} {cur} kada {u}. Ito ang beripikadong lokal na presyo mula sa opisyal na datos ng lokal na presyo; ang pandaigdigang benchmark, na ikinonberte bilang sanggunian, ay hiwalay na ipinapakita sa pahinang ito.",
+    "q2": "Bakit iba ang lokal na presyo sa global na presyo?",
+    "a2": "Nagdaragdag ang mga tindahan ng making charge, buwis, import duty at kita ng dealer sa global spot price, kaya kadalasang mas mataas ang presyo sa tingian sa {country}.",
+    "q3": "Gaano kadalas ina-update ang presyo?",
+    "a3": "Ina-refresh ang live na presyo sa merkado kada ilang minuto. Ang mga presyong walang live feed ay manu-manong ina-update at ipinapakita ang huling oras ng update.",
+    "cs_faq1_q": "Magkano ang gasolina sa {country}?",
+    "cs_faq1_a": "Ang isang litro ng gasolina (95 octane) ay nagkakahalaga ng {petrol} sa {country} — humigit-kumulang {usd} dolyar ng US. Ang bilang ay mula sa {src} noong {date}, at na-convert sa kasalukuyang exchange rate.",
+    "cs_faq2_q": "Magkano ang kuryente sa bahay sa {country}?",
+    "cs_faq2_a": "Ang mga sambahayan sa {country} ay nagbabayad ng karaniwang {elec} bawat kWh, kasama ang lahat ng buwis ({period}; pinagmulan: {src}).",
+    "cs_faq3_q": "Magkano ang Big Mac sa {country}?",
+    "cs_faq3_a": "Ang isang Big Mac ay nagkakahalaga ng {price} sa {country} — humigit-kumulang {usd} dolyar ng US (Big Mac index ng The Economist, {date}). Ito ay isang simpleng paraan upang ihambing ang gastos sa pamumuhay sa pagitan ng mga bansa.",
+    "cs_faq4_q": "Gaano kadalas ina-update ang mga presyong ito?",
+    "cs_faq4_a": "Dahan-dahang nagbabago ang presyo ng gasolina, kuryente at Big Mac, kaya ina-update ang mga ito tuwing ilang buwan — at ipinapakita lamang ang bawat bilang kung saan may inilathalang pinagmulan, na nakasaad ang petsa at pinagmulan nito sa pahinang ito.",
+    "cn_faq1_q": "Magkano ang halaga ng ginto ng mga coin sa {country} ngayon?",
+    "cn_faq1_a": "Ang bawat coin sa itaas ay pinahahalagahan ayon sa nilalaman nitong purong ginto sa live na spot price. Ang isang gramo ng purong ginto ay nagkakahalaga ng {gram} sa {country} ngayon, at pinaparami ng talahanayan ang timbang ng purong ginto ng bawat coin sa halagang iyon.",
+    "cn_faq2_q": "Bakit mas mataas ang sinisingil ng mga dealer kaysa sa mga halagang ipinapakita rito?",
+    "cn_faq2_a": "Ang mga halaga sa pahinang ito ay binibilang lamang ang nilalamang ginto, sa live na spot price. Nagdaragdag ang mga dealer ng premium, making charge at buwis, kaya mas mataas ang mga ito.",
+    "cn_faq3_q": "Paano kinakalkula ang halaga ng ginto ng isang coin?",
+    "cn_faq3_a": "Pinaparami ang timbang ng coin sa kadalisayan nito upang makuha ang nilalaman nitong purong ginto sa gramo, at ang timbang na iyon ay pinahahalagahan sa live na presyo ng ginto bawat gramo.",
+    "rt_faq1_q": "Magkano ang exchange rate ng dolyar ng US sa {country} ngayon?",
+    "rt_faq1_a": "Ang isang dolyar ng US ay katumbas ng {usd} {cur} sa mid-market na rate ngayon. Gamitin ang converter sa itaas upang i-convert ang anumang halaga sa pagitan ng mga currency na nakalista sa pahinang ito.",
+    "rt_faq2_q": "Ano ang mid-market na exchange rate?",
+    "rt_faq2_a": "Ito ang gitnang punto sa pagitan ng presyo ng pagbili at pagbebenta ng isang currency sa global na merkado — ang rate na ginagamit ng mga bangko sa pakikipagkalakalan sa isa't isa. Nagdaragdag ng margin ang mga bangko at money changer, kaya ang rate na makukuha mo kapag aktuwal kang nagpapalit ng pera ay mas hindi paborable.",
+    "rt_faq3_q": "Gaano kadalas ina-update ang mga exchange rate na ito?",
+    "rt_faq3_a": "Ang mga exchange rate sa pahinang ito ay mid-market na rate, ina-update kada oras.",
+    "cl_faq1_q": "Paano ko kakalkulahin ang halaga ng aking ginto sa {country}?",
+    "cl_faq1_a": "Ilagay ang timbang at karat sa gold calculator sa itaas. Pinahahalagahan nito ang iyong ginto mula sa live na global na presyo — kasalukuyang {p} {cur} bawat {u} para sa 24-karat na ginto — na inaayos ayon sa kadalisayan ng karat na iyong pipiliin.",
+    "cl_faq2_q": "Magkano ang zakat na dapat bayaran sa ginto at pilak?",
+    "cl_faq2_a": "Ang zakat ay 2.5% ng halaga, dapat bayaran kapag umabot ang iyong ginto sa nisab na 85 gramo — 595 gramo para sa pilak — at hinawakan mo ito nang isang taong lunar. Kinakalkula ito ng zakat calculator sa itaas mula sa presyo ngayon. Gabay lamang ito; kumonsulta sa iskolar tungkol sa sarili mong kaso.",
+    "cl_faq3_q": "Bakit mas mababa ang inaalok ng tindahan kaysa sa halaga ng calculator?",
+    "cl_faq3_a": "Batay ang calculator sa global na spot price. Mas mababa ang binabayad ng mga tindahan kaysa rito para sa ginamit na ginto, dahil ibinabawas nila ang making charge at ang sarili nilang kita.",
+    "title": "Presyo ng {a} sa {country} ngayon | bawat {u} sa {cur}",
+    "desc": "Live na presyo ng {a} sa {country} sa {cur}: bawat gramo, onsa at kilo, price chart, at global vs. lokal na presyo. Ina-update kada ilang minuto.",
+    "title_idx": "Index ng {a} ngayon | live na halaga at chart",
+    "desc_idx": "Live na halaga ng {a} index, pang-araw-araw na pagbabago, at price chart. Ina-update kada ilang minuto.",
+    "history_note": "Ang kasaysayan ay galing sa pang-araw-araw na closing price.",
+    "unit_label": "Yunit",
+    "sample_note": "Sample na data",
+    "nav_all": "Mga merkado",
+    "nav_rates": "Mga pera",
+    "nav_calc": "Mga calculator",
+    "cat_precious": "Mahahalagang metal",
+    "cat_industrial": "Industrial na metal",
+    "cat_energy": "Enerhiya",
+    "cat_agri": "Agrikultura",
+    "cat_index": "Stock index",
+    "cat_crypto": "Crypto",
+    "bars_title": "{a} bars at barya: presyo ng pagbili at pagbenta sa {cur}",
+    "bar_size": "Laki",
+    "bar_buy": "Bilhin sa dealer",
+    "bar_sell": "Ibenta pabalik",
+    "bar_prem": "Premium sa spot",
+    "bars_note": "Tipikal na presyo ng dealer batay sa global na presyo at karaniwang premium. Nagkakaiba ang totoong presyo ayon sa tindahan at araw.",
+    "used_title": "Ginamit at scrap na {a}: presyo ng pagbili pabalik bawat gramo sa {cur}",
+    "used_note": "Karaniwang binibili pabalik ang ginamit na alahas sa mas mababang halaga kaysa bagong presyo. Ito ay tinatayang halaga lamang.",
+    "used_col": "Presyo ng pagbili pabalik bawat gramo",
+    "ladder_title": "{a} bars ayon sa timbang: halaga sa pagkatunaw at tinatayang presyo sa tindahan sa {cur}",
+    "shop_title": "Pagbili ng bago at pagbenta ng ginamit na {a}: presyo sa tindahan bawat gramo sa {cur}",
+    "gp_title": "Presyo ng gramo ng ginto sa lokal na merkado sa {country}",
+    "gp_board": "Presyo sa lokal na merkado",
+    "gp_diff": "Pagkakaiba kumpara sa spot price",
+    "gp_note_excl": "Hindi kasama sa mga presyo sa board ang {term} — ang bayad sa paggawa na idinaragdag ng mga tindahan kada piraso — at buwis. Inihahambing ng pagkakaiba ang presyo sa board sa presyo ng gramo ngayon na hango sa spot price.",
+    "gp_note_incl": "Kasama sa mga presyo sa board ang {term} (bayad sa paggawa). Inihahambing ng pagkakaiba ang presyo sa board sa presyo ng gramo ngayon na hango sa spot price.",
+    "gp_range": "Karaniwang {term}: {range}.",
+    "gp_faq_q": "Magkano ang presyo ng gramo ng ginto sa lokal na merkado sa {country}?",
+    "gp_faq_a": "Ang presyo sa board ng gramong {k}K sa {country} ay {p} {cur} noong {date} ({src}), bago ang {term} at buwis.",
+    "cs_fuel_q": "Magkano ang {fuel} sa {country}?",
+    "cs_fuel_a": "Ang isang litro ng {fuel} ay nagkakahalaga ng {price} sa {country} — mga {usd} dolyar ng US. Ang bilang ay mula sa {src}, noong {date}, na-convert sa kasalukuyang halaga ng palitan.",
+    "cs_fuel_h": "Mga presyo ng gasolina sa {country} ayon sa uri",
+    "an_title": "Opisyal na itinakdang presyo ng {asset} sa {country}",
+    "an_line": "{label}: {price} {cur} bawat {unit} ({season}). Pinagmulan: {src}, {date}.",
+    "an_note": "Ito ay presyong itinakda ng mga awtoridad, hindi presyo sa merkado. Ang pandaigdigang benchmark sa itaas ay pakyawang sanggunian na na-convert para sa paghahambing; hindi ito ang presyo sa {country}.",
+    "an_faq_q": "Ano ang opisyal na presyo ng {asset} sa {country}?",
+    "u_quintal": "kintal (100 kg)",
+    "u_ardeb": "ardeb (150 kg)",
+    "kerosene": "Kerosene",
+    "est_median_making": "Batayan ng pandaigdigang pagtatantya: median na bayad sa paggawa {p}%.",
+    "est_median_used": "Batayan ng pandaigdigang pagtatantya: median na diskwento para sa ginamit na ginto {p}%.",
+    "est_size_note": "Ang mga sukat na walang sinaliksik na premium (kalahating onsa, tola) ay nagpapakita lamang ng halaga sa pagkatunaw.",
+    "rates_title": "Mga exchange rate laban sa {cur}",
+    "rates_sub": "Mid-market na rate, ina-update kada oras",
+    "rates_desc": "Live na exchange rate ng mga pangunahing pera sa mundo laban sa {cur}, kasama ang currency converter.",
+    "curr_title": "Live na Exchange Rate — Lahat ng 166 Currency laban sa USD",
+    "curr_desc": "Live na exchange rate ng lahat ng 166 pera laban sa dolyar ng US, kasama ang currency converter.",
+    "mg_add": "Magdagdag ng hawak",
+    "mg_asset": "Metal",
+    "mg_bar": "bar",
+    "mg_buy_cur": "Pera ng pagbili",
+    "mg_buy_date": "Petsa ng pagbili (opsyonal)",
+    "mg_buy_price": "Presyo ng pagbili (opsyonal)",
+    "mg_cancel": "Kanselahin",
+    "mg_cost_unknown": "Walang naitalang presyo ng pagbili",
+    "mg_delete": "Tanggalin",
+    "mg_desc": "Subaybayan ang iyong mga hawak na ginto, pilak, platinum at palladium sa live na presyo: kabuuang halaga, gastos sa pagbili at kita o lugi. Naka-imbak lamang sa iyong device — walang account, walang ina-upload.",
+    "mg_display_cur": "Ipakita ang mga halaga sa",
+    "mg_edit": "I-edit",
+    "mg_empty": "Wala pang mga hawak. Idagdag ang iyong unang piraso ng ginto o pilak sa itaas upang makita kung magkano ang halaga nito ngayon.",
+    "mg_export": "I-export",
+    "mg_gain": "Kita / lugi",
+    "mg_holdings": "Iyong mga hawak",
+    "mg_import": "I-import",
+    "mg_import_err": "Hindi mabasa ang file na iyon bilang export ng Aking Ginto.",
+    "mg_karat": "Karat",
+    "mg_label": "Label (opsyonal)",
+    "mg_label_ph": "hal. pulseras ni Lola",
+    "mg_melt_note": "Gumagamit ang mga halaga ng live na melt (spot) na presyo, bago ang mga premium ng dealer, bayad sa paggawa at buwis.",
+    "mg_nav": "Aking Ginto",
+    "mg_partial": "Hindi available ang ilang presyo, kaya saklaw ng kabuuan ang {n} sa {m} na mga hawak.",
+    "mg_preset": "Barya / bar",
+    "mg_preset_custom": "Custom na timbang",
+    "mg_prices_link": "Tingnan ang mga presyo sa tindahan ngayon para sa iyong bansa",
+    "mg_privacy": "Pribado ayon sa disenyo: ang iyong mga hawak ay naka-imbak lamang sa browser na ito sa device na ito. Walang ipinapadala sa aming mga server at walang account.",
+    "mg_ratio": "Ratio ng halaga ng ginto : pilak",
+    "mg_save": "I-save ang hawak",
+    "mg_tag": "Magkano ang halaga ng iyong ginto ngayon? Idagdag ang mga pirasong pag-aari mo at tingnan ang kanilang live na halaga, kung magkano ang binayaran mo, at ang iyong kita o lugi — ina-update bawat minuto.",
+    "mg_title": "Aking Ginto — Live na Halaga ng Iyong Mga Hawak na Ginto at Pilak",
+    "mg_total_cost": "Gastos sa pagbili",
+    "mg_total_value": "Kabuuang halaga",
+    "mg_unavailable": "Hindi available ang presyo",
+    "mg_unit_g": "gramo",
+    "mg_unit_oz": "troy ounces",
+    "mg_weight": "Timbang",
+    "rates_page_title": "Mga exchange rate ng pera at converter sa {country}",
+    "conv_title": "Currency converter",
+    "conv_amount": "Halaga",
+    "conv_from": "Mula sa",
+    "conv_to": "Patungo sa",
+    "conv_result": "{amount} {from} = {value} {to}",
+    "calc_page_title": "Gold calculator at zakat calculator sa {country}",
+    "calc_page_desc": "Kalkulahin ang halaga ng iyong ginto ayon sa timbang at karat sa {cur}, at tingnan ang zakat sa ginto at pilak gamit ang presyo ngayon.",
+    "calc_title": "Calculator ng halaga ng ginto",
+    "calc_weight": "Timbang",
+    "calc_unit": "Yunit",
+    "calc_karat": "Karat",
+    "calc_value": "Tinatayang halaga",
+    "calc_note": "Batay sa global na presyo. Mas mababa ang binabayad ng mga tindahan para sa ginamit na ginto.",
+    "scrap_title": "Calculator ng scrap na ginto",
+    "scrap_discount": "Diskwento ng dealer %",
+    "scrap_melt": "Halaga sa pagkatunaw",
+    "tax_title": "Calculator ng buwis at import duty sa ginto",
+    "tax_type": "Uri ng item",
+    "tax_bullion": "Bullion (mga bar at barya)",
+    "tax_jewelry": "Alahas",
+    "tax_duty": "Import duty",
+    "tax_vat": "VAT",
+    "tax_total": "Kabuuan kasama ang buwis",
+    "tax_nodata": "Wala pang nasaliksik na datos sa buwis para sa pagpipiliang ito.",
+    "vat_title": "VAT calculator",
+    "vat_rate": "VAT rate %",
+    "vat_mode": "Uri ng presyo",
+    "vat_incl": "Kasama ang VAT",
+    "vat_excl": "Hindi kasama ang VAT",
+    "vat_net": "Presyo na walang VAT",
+    "vat_gross": "Presyo na may VAT",
+    "zakat_title": "Zakat sa ginto at pilak",
+    "zakat_nisab_gold": "Nisab ng ginto (85 gramo)",
+    "zakat_nisab_silver": "Nisab ng pilak (595 gramo)",
+    "zakat_gold_g": "Iyong ginto, sa gramo (katumbas ng 24K)",
+    "zakat_silver_g": "Iyong pilak, sa gramo",
+    "zakat_due": "Zakat na dapat bayaran (2.5%)",
+    "zakat_note": "Ang zakat ay dapat bayaran sa yaman na hawak nang isang taong lunar na lampas sa nisab. Gabay lamang ito, kumonsulta sa iskolar tungkol sa sarili mong kaso.",
+    "zakat_below": "Mas mababa sa nisab: walang zakat na dapat bayaran sa halagang ito.",
+    "related_title": "Mga sikat na paghahanap",
+    "retail_basis": "Batay sa {n} lokal na pinagmulan, na-verify noong {d}.",
+    "u_share": "bahagi",
+    "u_rate": "rate",
+    "u_mbf": "1,000 board feet",
+    "cat_stock": "Mga stock",
+    "cat_forex": "Mga currency pair",
+    "cat_construction": "Mga materyales sa konstruksyon",
+    "perf_title": "Performance",
+    "p_7d": "1 linggo",
+    "p_30d": "1 buwan",
+    "p_90d": "3 buwan",
+    "p_ytd": "Year to date",
+    "p_1y": "1 taon",
+    "p_5y": "5 taon",
+    "range52": "Saklaw ng 52 linggo",
+    "ath": "Pinakamataas sa aming data",
+    "atl": "Pinakamababa sa aming data",
+    "since": "Kasaysayan mula {d}",
+    "about_title": "Tungkol sa {a}",
+    "drivers_title": "Ano ang nagpapagalaw ng presyo",
+    "uses_title": "Saan ito ginagamit",
+    "source_note": "Pinagmulan: {s}. Tinatayang presyo lamang ito at maaaring may pagkaantala.",
+    "about_stock": "Ang mga share ng {a} ay pinepresyuhan sa {c}. Ipinapakita ng pahina ang pinakahuling presyo na may pagkaantala, ang pagbabago ngayon at sa mas mahabang panahon, at ang parehong presyo sa ibang pera.",
+    "about_forex": "Ipinapakita ng {a} kung ilang yunit ng pangalawang pera ang mabibili ng isang yunit ng unang pera. Gumagalaw ang rate kasabay ng interest rate, inflation, kalakalan at balitang pang-ekonomiya ng dalawang bansa.",
+    "about_crypto": "Ang {a} ay isang cryptocurrency. Itinatakda ang presyo nito ng kalakalan sa mga exchange na bukas buong araw at maaaring mabilis magbago. Ipinapakita ng pahina ang live na presyo, pagbabago sa iba't ibang panahon, at presyo sa ibang pera.",
+    "about_commodity": "Ang {a} ay commodity na kinakalakal. Sinusundan ng presyo nito ang suplay, demand, panahon, pera at balita. Ipinapakita ng pahina ang pinakabagong presyo, pagbabago sa iba't ibang panahon, at presyo sa ibang pera.",
+    "about_index": "Sinusukat ng {a} kung paano gumaganap ang isang grupo ng mga stock. Nasa index points ang halaga nito at gumagalaw kasabay ng presyo ng mga share ng mga kumpanya nito.",
+    "tail_list_title": "Mga stock, crypto, currency pair at iba pang commodity",
+    "tail_list_desc": "Live na presyo ng pandaigdigang stock, mas maraming cryptocurrency, currency pair at karagdagang commodity, kasama ang mga chart at performance.",
+    "tail_title": "Presyo ng {a} ngayon | live na halaga at chart",
+    "tail_desc": "Live na presyo ng {a} na may chart at performance sa loob ng 1 linggo, 1 buwan, 1 taon at higit pa. Ina-update kada ilang minuto.",
+    "nav_dev": "Developer",
+    "nav_compare": "Ikumpara",
+    "terms": "Mga tuntunin ng paggamit",
+    "disclaimer": "Paalala",
+    "cookies": "Patakaran sa cookies",
+    "developers": "API para sa developer",
+    "alert_title": "Kumuha ng price alert",
+    "alert_email": "Iyong email",
+    "alert_target": "Target na presyo ({cur})",
+    "alert_above": "Tumaas nang lampas sa",
+    "alert_below": "Bumaba nang mas mababa sa",
+    "alert_dir": "Direksyon",
+    "alert_submit": "Gumawa ng alert",
+    "alert_ok": "Na-save ang alert. Mag-eemail kami sa iyo minsan kapag tumawid ang presyo sa target mo.",
+    "alert_err": "Hindi ma-save ang alert. Suriin ang email at presyo, at subukan muli.",
+    "alert_privacy": "Ginagamit lamang namin ang iyong email para sa alert na ito.",
+    "contact_title": "Magpadala ng mensahe sa amin",
+    "contact_name": "Iyong pangalan",
+    "contact_email": "Iyong email",
+    "contact_msg": "Mensahe",
+    "contact_send": "Ipadala",
+    "contact_ok": "Salamat. Naipadala na ang iyong mensahe.",
+    "contact_err": "Hindi naipadala ang mensahe. Pakisubukan muli mamaya.",
+    "dev_title": "Libreng price API",
+    "dev_desc": "Gamitin ang aming mga presyo sa sarili mong app o website. Saklaw ng libreng key ang bawat asset na sinusubaybayan namin at limitado sa 150 request kada buwan. Pakilagay ang credit sa site.",
+    "dev_endpoints": "Mga endpoint",
+    "dev_request": "Kumuha ng libreng API key",
+    "dev_email": "Iyong email",
+    "dev_purpose": "Ano ang gagawin mo?",
+    "dev_get": "Kunin ang key",
+    "dev_key": "Iyong API key (i-save na ngayon, isang beses lang ito ipapakita)",
+    "dev_err": "Hindi makagawa ng key. Suriin ang email at subukan muli.",
+    "dev_usage": "Ipadala ang key sa x-api-key header.",
+    "cmp_title": "Ikumpara ang dalawang asset",
+    "cmp_a": "Unang asset",
+    "cmp_b": "Ikalawang asset",
+    "cmp_ratio": "Ratio (una hati sa ikalawa)",
+    "cmp_now": "Ngayon",
+    "cmp_desc": "Ikumpara ang kahit anong dalawang asset: ang ratio nila sa paglipas ng panahon, halimbawa ang ratio ng ginto sa pilak.",
+    "cmp_page_title": "Ikumpara ang mga presyo at ratio sa {country}",
+    "roi_title": "Calculator ng kita",
+    "roi_buy": "Presyo ng pagbili",
+    "roi_amount": "Dami",
+    "roi_now": "Kasalukuyang presyo",
+    "roi_profit": "Kita o lugi",
+    "roi_pct": "Return",
+    "units_title": "Unit converter",
+    "units_value": "Halaga",
+    "units_from": "Mula sa",
+    "units_to": "Patungo sa",
+    "calc_tools_desc": "Mga calculator para sa halaga ng ginto, zakat, kita at unit.",
+    "nav_costs": "Gastos",
+    "costs_title": "Gastos sa pamumuhay sa {country}: presyo ng gasolina, kuryente at Big Mac",
+    "costs_desc": "Pinakabagong presyo ng gasolina, taripa ng kuryente sa bahay at presyo ng Big Mac sa {country}, sa {cur}, kasama ang mga pinagmulan.",
+    "fuel_h": "Presyo ng gasolina",
+    "petrol95": "Gasolina (95 octane)",
+    "diesel": "Diesel",
+    "lpg": "LPG (autogas)",
+    "per_litre": "bawat litro",
+    "elec_h": "Kuryente sa bahay",
+    "elec_note": "Karaniwang presyo kada kWh sa bahay, kasama ang lahat ng buwis",
+    "water_h": "Tubig sa bahay",
+    "per_m3": "bawat metro kubiko (m³)",
+    "water_note": "Inilathalang taripa para sa kabahayan bawat metro kubiko; ang batayan (block, imburnal, buwis) ay pinangalanan sa linya ng pinagmulan",
+    "cs_water_q": "Magkano ang tubig sa bahay sa {country}?",
+    "cs_water_a": "Ang mga sambahayan sa {country} ay nagbabayad ng {water} bawat metro kubiko sa inilathalang taripa para sa kabahayan ({period}; pinagmulan: {src}).",
+    "lpg_cyl_h": "Tangke ng LPG na gas panluto",
+    "per_cylinder": "bawat {kg} kg na tangke",
+    "lpg_cyl_note": "Inilathalang presyo para sa isang refill na tangke ng nakasaad na laki; maaaring dagdag ang deposito at paghahatid",
+    "cs_lpgcyl_q": "Magkano ang isang tangke ng LPG sa {country}?",
+    "cs_lpgcyl_a": "Ang {kg} kg na tangke ng LPG sa {country} ay nagkakahalaga ng {price} sa inilathalang presyo ({period}; pinagmulan: {src}).",
+    "per_kwh": "bawat kWh",
+    "bigmac_h": "Presyo ng Big Mac",
+    "bigmac_note": "Isang Big Mac sa {country}, simpleng paraan para ikumpara ang gastos sa pamumuhay",
+    "costs_asof": "Data hanggang {date}",
+    "costs_source": "Pinagmulan: {src}",
+    "costs_note": "Dahan-dahang nagbabago ang mga bilang na ito, ina-update tuwing ilang buwan, at ipinapakita lamang kung saan may inilathalang pinagmulan.",
+    "u_sheet": "sheet",
+    "u_m3": "kubikong metro",
+    "nav_coins": "Barya at yunit",
+    "coins_title": "Mga gold coin at yunit sa {country}: halaga ng nilalamang ginto",
+    "coins_desc": "Halaga ng nilalamang ginto ng mga sikat na coin at lokal na yunit ng ginto sa {country}, sa {cur}, batay sa live na presyo ng ginto.",
+    "coin_weight": "Timbang",
+    "coin_fine": "Kadalisayan",
+    "coin_pure": "Purong ginto",
+    "coin_value": "Halaga ng ginto",
+    "coins_note": "Nilalamang ginto lamang, sa live na spot price. Nagdaragdag ang mga dealer ng premium, making charge at buwis, kaya mas mataas ang mga ito.",
+    "fc_ath": "Pinakamataas sa lahat ng panahon",
+    "fc_bank": "Bangko",
+    "fc_context": "Ang ginto sa konteksto",
+    "fc_current": "Presyo ng ginto ngayon",
+    "fc_desc": "Ano ang tinataya ng mga pangunahing bangko para sa presyo ng ginto: bawat nailathalang target kasama ang pinagmulan at petsa nito, ang ipinahihiwatig na galaw mula sa presyo ngayon, at ang 52-linggong saklaw ng ginto.",
+    "fc_drivers": "Ano ang pinagbabatayan ng mga pagtataya",
+    "fc_faq1_a": "Walang iisang pagtataya. Ang mga bangkong sinusubaybayan sa itaas ay naglalathala ng mga target mula {low} hanggang {high} dolyar ng US bawat troy ounce para sa katapusan ng 2026, bawat isa ay may iba't ibang palagay tungkol sa pagbili ng mga bangko sentral, mga interest rate, at dolyar.",
+    "fc_faq1_q": "Ano ang pagtataya sa presyo ng ginto para sa 2026?",
+    "fc_faq2_a": "Madalas ay hindi eksakto. Noong 2025, ang mga nailathalang target ng bangko ay mas mababa kaysa sa aktuwal na pinagwakasan ng ginto sa taon. Ituring ang bawat target bilang senaryo ng isang bangko, at bantayan kung paano ito binabago.",
+    "fc_faq2_q": "Nagkakatotoo ba ang mga pagtataya ng bangko sa ginto?",
+    "fc_h_end2026": "Katapusan ng 2026",
+    "fc_h_end2027": "Katapusan ng 2027",
+    "fc_h_h22026": "Ikalawang kalahati ng 2026",
+    "fc_h_q42026": "Average ng Q4 2026",
+    "fc_hi52": "Pinakamataas sa 52 linggo",
+    "fc_horizon": "Panahon",
+    "fc_implied": "Ipinahihiwatig na galaw",
+    "fc_lo52": "Pinakamababa sa 52 linggo",
+    "fc_note": "Ang pagtataya ay tantiya ng naglathala batay sa mga ipinahayag nitong palagay, hindi isang pangako. Binabago ng mga bangko ang mga target na ito sa buong taon, at bahagi ng larawan ang mga pagbabagong iyon.",
+    "fc_published": "Nailathala",
+    "fc_source": "Pinagmulan",
+    "fc_table": "Mga pagtataya ng bangko sa presyo ng ginto",
+    "fc_target": "Target",
+    "fc_title": "Pagtataya sa presyo ng ginto",
+    "fc_ytd": "Ngayong taon",
+    "dv_approved": "Naaprubahan. Ang iyong API key:",
+    "dv_assets_col": "Mga asset",
+    "dv_awaiting": "Naghihintay sa kumpirmasyon ng bayad. Tingnan muli sa loob ng isang minuto.",
+    "dv_baseurl": "Base URL",
+    "dv_card": "Card / PayPal (sa buong mundo)",
+    "dv_cat_agri": "Agrikultura (trigo, kape, asukal...)",
+    "dv_cat_crypto": "Mga cryptocurrency",
+    "dv_cat_energy": "Enerhiya (langis, gas, gasolina)",
+    "dv_cat_forex": "Mga pares ng currency",
+    "dv_cat_index": "Mga index ng stock",
+    "dv_cat_industrial": "Mga metal na pang-industriya (tanso, nickel, zinc, lithium...)",
+    "dv_cat_precious": "Mahahalagang metal (ginto, pilak, platinum, palladium)",
+    "dv_cat_stock": "Mga stock",
+    "dv_check": "Tingnan ang status",
+    "dv_contact_us": "makipag-ugnayan sa amin",
+    "dv_continue": "Magpatuloy sa pagbabayad",
+    "dv_crypto": "Crypto (USDT, BTC, ETH...)",
+    "dv_desc": "Libre at bayad na JSON API na may live at 5-taong history na presyo para sa ginto, pilak, mga metal na pang-industriya, langis, pananim, 39 cryptocurrency, stock, index at 166 currency. Humingi ng libreng key sa loob ng isang minuto.",
+    "dv_email": "Email",
+    "dv_endpoint": "Endpoint",
+    "dv_ep_chart": "Pang-araw-araw na history (halaga, open, high, low)",
+    "dv_ep_overview": "Pinakabagong presyo, pagbabago sa araw, performance (1 linggo hanggang 5 taon), saklaw na 52 linggo at all-time, 7-araw na sparkline para sa bawat asset sa iyong saklaw",
+    "dv_ep_rates": "166 rate ng currency laban sa USD, ina-update bawat oras",
+    "dv_ep_symbols": "Bawat simbolo at kung saklaw ito ng iyong key",
+    "dv_ep_usage": "Ang iyong plano, saklaw at paggamit ngayon",
+    "dv_everything": "Lahat",
+    "dv_faq1_a": "Oo. Saklaw ng Free plan ang bawat asset na sinusubaybayan namin — kabilang ang long-tail commodities na hindi man lang dala ng karamihan sa mga price API — na may 150 request bawat buwan. Manu-manong inaaprubahan ang mga libreng key, karaniwan sa loob ng isang araw, at hinihiling namin na i-credit mo ang site.",
+    "dv_faq1_q": "Totoo bang libre ang price API?",
+    "dv_faq2_a": "Nagre-refresh ang futures, stock at index nang humigit-kumulang bawat 15 minuto, ang pangunahing crypto ay halos real time, at ang ilang metal na pang-industriya bawat ilang oras. Walang plano ang nag-aalok ng tick-by-tick na data. Kasama sa bawat tugon ang oras ng pag-update.",
+    "dv_faq2_q": "Gaano kabago ang data?",
+    "dv_faq3_a": "{n} asset: {list}, kasama ang mga exchange rate para sa 166 currency.",
+    "dv_faq3_q": "Aling mga asset ang saklaw?",
+    "dv_faq4_a": "Pumili ng plano at ng mga kategoryang kailangan mo, magbayad gamit ang card (sa buong mundo) o crypto, at awtomatikong maa-activate ang iyong key kapag nakumpirma ang bayad.",
+    "dv_faq4_q": "Paano gumagana ang mga bayad na plano?",
+    "dv_faq5_a": "Oo — nagdadagdag ang Local plan ng retail data ayon sa bansa sa pamamagitan ng /v1/local: mga buwis sa ginto at pilak, import duty, making charge at bar premium, bawat isa ay may opisyal na pinagmulan at petsa ng beripikasyon, para sa mga bansang pipiliin mo. Karamihan sa mga bansang ito ay hindi ibinebenta ng ibang API.",
+    "dv_faq5_q": "Maaari ba akong makakuha ng presyo ng lokal na tindahan sa halip na presyo lang sa mundo?",
+    "dv_faq6_a": "Oo, pang-araw-araw na history hanggang humigit-kumulang 5 taon para sa karamihan ng mga asset sa pamamagitan ng /v1/chart.",
+    "dv_faq6_q": "Maaari ba akong makakuha ng historical data?",
+    "dv_faq_title": "Mga madalas itanong",
+    "dv_free_approval": "(libre, kailangan ng pag-apruba)",
+    "dv_free_word": "Libre",
+    "dv_getkey": "Kumuha ng key",
+    "dv_headers_note": "Mga header sa bawat tugon: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Kapag lumampas sa limit, makakakuha ka ng HTTP 429. Mangyaring i-cache ang mga tugon at i-credit ang site.",
+    "dv_intro": "Gamitin ang aming mga presyo sa iyong app, spreadsheet, bot o website. JSON sa HTTPS, 5 taon ng pang-araw-araw na history, 166 currency. Humingi ng libreng key sa ibaba; itinataas ng mga bayad na plano ang mga limit, at binubuksan ng Pro, Business at Local ang bawat kategorya — kabilang ang mga presyo ng metal na pang-industriya, sakahan, stock at index na hindi ibinebenta ng karamihan sa mga API.",
+    "dv_k_agri": "agrikultura",
+    "dv_k_crypto": "mga cryptocurrency",
+    "dv_k_energy": "enerhiya",
+    "dv_k_forex": "mga pares ng currency",
+    "dv_k_index": "mga index",
+    "dv_k_industrial": "mga metal na pang-industriya",
+    "dv_k_precious": "mahahalagang metal",
+    "dv_k_stock": "mga stock",
+    "dv_maxage": "Pinakamataas na edad ng data",
+    "dv_need": "Ano ang kailangan mo?",
+    "dv_notfound": "Hindi natagpuan. Tingnan ang ID at code.",
+    "dv_paywith": "Magbayad gamit ang",
+    "dv_pending": "Nakabinbin ang pag-apruba. I-save ang iyong request ID {id} at status code {token} para tingnan sa ibang pagkakataon.",
+    "dv_permin": "Kada minuto",
+    "dv_plan": "Plano",
+    "dv_plan_label": "Plano",
+    "dv_plans": "Mga plano",
+    "dv_plans_note": "Ang mga presyo ay USD bawat buwan at maaaring magbago. Kailangan ng pag-apruba ang mga libreng key; awtomatikong maa-activate ang mga bayad na key pagkatapos makumpirma ang bayad. Enterprise o mas mataas na limit:",
+    "dv_app_note": "Hindi ibinebenta ang mga bayad na plano sa loob ng app. Para mag-subscribe o mag-renew, buksan ang pahina ng mga developer sa aming website — eksaktong pareho ang iyong plano at API key doon.",
+    "dv_app_btn": "Buksan ang website",
+    "dv_price": "Presyo",
+    "dv_purpose": "Ano ang bubuuin mo? (opsyonal)",
+    "dv_quick": "Mabilis na pagsisimula",
+    "dv_received": "Natanggap ang kahilingan.",
+    "dv_rejected": "Tinanggihan. {note}",
+    "dv_req_free": "Humingi ng libreng key",
+    "dv_req_id": "Request ID",
+    "dv_reqmo": "Mga request / buwan",
+    "dv_returns": "Ibinabalik",
+    "dv_scope_all": "Lahat ng asset",
+    "dv_scope_local": "Lahat ng asset + lokal na presyo ayon sa bansa",
+    "dv_scope_starter": "Mahahalagang metal, crypto, enerhiya at currency",
+    "dv_spec": "Spec ng OpenAPI",
+    "dv_status": "Status: {status}",
+    "dv_status_code": "Status code",
+    "dv_supported": "Mga sinusuportahang asset",
+    "dv_syms_label": "O mga partikular na asset (mga simbolo na pinaghihiwalay ng kuwit, hal. GOLD, SILVER, BTC)",
+    "dv_title": "Libreng price API para sa ginto, metal, crypto, commodity, stock at currency",
+    "dv_wrong": "May nangyaring mali. Pakisubukan muli.",
+    "dv_your_request": "Ang iyong kahilingan",
+    "nw_brief_h": "Buod ng merkado ngayon",
+    "share_btn": "Ibahagi",
+    "brief_movers": "Mga nangungunang gumagalaw",
+    "card_visit": "Bisitahin ang Radar Price",
+    "card_browse": "Tingnan ang lahat ng live na presyo",
+    "nw_brief_sub": "Kinukwenta mula sa sarili naming datos ng presyo — walang opinyon, mga numero lang.",
+    "nw_desc": "Pang-araw-araw na buod ng merkado na kinukwenta mula sa mga live na presyo, mga pagtataya ng bangko para sa ginto, at mga headline mula sa World Gold Council, LBMA at Silver Institute.",
+    "nw_empty": "Hindi available ang mga headline sa ngayon — pakisubukang muli pagkalipas ng ilang sandali.",
+    "nw_news_h": "Mula sa industriya",
+    "nw_news_sub": "Mga headline mula sa World Gold Council, LBMA at Silver Institute, bawat isa ay naka-link sa pinagmulan nito.",
+    "nw_source": "Pinagmulan",
+    "nw_targets_h": "Mga pagtataya ng bangko para sa ginto",
+    "nw_targets_link": "Buong pahina ng pagtataya",
+    "nw_targets_sub": "Ang inaasahan ng malalaking bangko para sa ginto — sinusubaybayan kasama ang mga pinagmulan at petsa.",
+    "nw_title": "Balita sa merkado at pang-araw-araw na buod",
+    "nw_updated": "Na-update {t}",
+    "ct_candles": "Kandila",
+    "chart_expand": "Palawakin ang tsart",
+    "chart_close": "Lumabas sa full screen",
+    "ct_line": "Linya",
+    "hist_change": "Pagbabago",
+    "hist_close": "Pagsasara",
+    "hist_date": "Petsa",
+    "hist_title": "Kasaysayan ng presyo",
+    "cat_more": "Ipakita ang higit pa",
+    "cat_less": "Ipakita ang mas kaunti",
+    "app_dl_cta": "I-download ang app — i-tap dito",
+    "app_dl_pc": "Para sa computer na ito",
+    "app_dl_phone": "Bersyon para sa mobile",
+    "app_dl_pc_steps": "Para i-install sa computer na ito: buksan ang menu ng iyong browser at piliin ang “I-install ang app” — o i-click ang install icon sa kanang dulo ng address bar.",
+    "app_dl_qr": "Itutok ang camera ng iyong telepono sa code para makuha ang app",
+    "methodology": "Pamamaraan at mga pinagmulan ng datos",
+    "spec_title": "Mga detalye ng merkado at kontrata",
+    "spec_venue": "Palitan at lugar ng kalakalan",
+    "spec_size": "Laki ng kontrata",
+    "spec_hours": "Oras ng kalakalan",
+    "idxfx_title": "{a} sa ibang mga pera",
+    "idxfx_note": "Naka-quote sa mga punto. Na-convert sa live na palitan: 1 USD = {r}.",
+    "ni_hma_title": "Presyong sanggunian ng HMA/HPM nickel ng Indonesia",
+    "ni_hma_note": "Itinatakda ng ministeryo ng ESDM ng Indonesia ang presyong sanggunian ng HMA/HPM para sa nickel dalawang beses sa isang buwan, kinukuwenta mula sa mga average ng presyo ng LME. Ipinapakita ng pahinang ito ang live na presyong nakabatay sa LME: {p} {cur} bawat {u}.",
+    "pt_med_title": "Medikal at dental na platinum",
+    "pt_med_note": "Ang medikal na platinum ay ang haluang platinum na ginagamit sa dentistry at mga medikal na aparato. Hindi ito ipinagbibili bilang hiwalay na grado — ang halaga nito ay sumusunod sa live na spot price ng platinum ({p} {cur} bawat {u} dito), kasama ang premium sa paggawa na itinakda ng gumawa o nagbebenta.",
+    "dv_mcp_title": "MCP server (para sa mga AI tool)",
+    "dv_mcp_intro": "Maaaring direktang mag-query ang mga AI assistant at iba pang MCP client sa Radar Price sa pamamagitan ng Model Context Protocol (MCP). Ginagamit ng endpoint ang parehong API key gaya ng REST API, at read-only ang lahat ng tool.",
+    "dv_mcp_tools": "Mga tool: listahan ng simbolo, paghahanap ng asset, kasalukuyang presyo, pang-araw-araw na history, conversion ng currency at unit, paghahambing ng asset, at metadata ng pinagmulan at pagiging bago ng data.",
+    "dataset_technique": "Awtomatikong kinokolekta ang mga presyo mula sa mga pampublikong exchange at market-data feed at kino-convert sa reference exchange rates; ang mga bilang na walang live feed ay sinasaliksik mula sa opisyal na pinagmulang binanggit.",
+    "dataset_technique_researched": "Sinasaliksik ang mga bilang mula sa mga opisyal na pinagmulang binanggit, sinusuri laban sa pinakabagong publikasyon ng bawat pinagmulan, at kino-convert sa reference exchange rates kung saan may currency conversion.",
+    "u_litre": "litro",
+    "units_weight": "Timbang",
+    "units_volume": "Volume",
+    "fuel_tier_quota_first": "Unang kota ({volume} L/buwan)",
+    "fuel_tier_quota_second": "Ikalawang kota ({volume} L/buwan)",
+    "fuel_tier_unrestricted": "Walang limitasyon",
+    "fuel_tier_subsidised": "Kotang may subsidiya ({volume} L/buwan)",
+    "fuel_tier_international": "Pandaigdigang presyo",
+    "fuel_tier_super_premium": "Super Premium 97",
+    "fuel_tiers_note": "Lahat ng antas ng presyo bawat litro: {tiers}.",
+    "mb_title": "Presyo ng {metal} sa lokal na merkado sa {country}",
+    "mb_note": "Presyo sa board kada {unit}, hindi kasama ang GST at making charges. Inihahambing ng pagkakaiba ang presyo sa board sa presyong hango sa spot ngayon.",
+    "gp_wedge": "Bakit iba ang presyo sa board sa spot: {why} ({date}; pinagmulan: {src}).",
+    "gas_h": "Natural na gas sa bahay",
+    "gas_note": "Karaniwang presyo kada kWh sa bahay, kasama ang buwis, singil at VAT (medium consumption band ng Eurostat, 20–200 GJ bawat taon), maliban kung iba ang nakasaad sa source line.",
+    "cs_gas_q": "Magkano ang natural na gas sa bahay sa {country}?",
+    "cs_gas_a": "Ang mga sambahayan sa {country} ay nagbabayad ng {gas} bawat kWh, kasama ang buwis ({period}; pinagmulan: {src}).",
+    "an_list_h": "Opisyal na pinangangasiwaang presyo sa {country}",
+    "disc_h": "Tala tungkol sa lokal na merkado ng {country}",
+    "elec_method": "Batayan: ito ang inilathalang taripa na pinangalanan sa source line. Kung slab-based ang taripa, ipinapakita at pinapangalanan ang una o karaniwang block; ang sambahayang gumagamit ng 300 kWh kada buwan ay maaaring magbayad ng ibang epektibong rate."
   },
-  "silver": {
-   "about": "Ang pilak ay mahalagang metal at industrial metal din. Presyo ito kada troy ounce at ibinebenta bilang bar, barya at alahas sa mga kadalisayan tulad ng 999, 925 at 800.",
-   "drivers": [
-    "Industrial demand mula sa solar panel at electronics",
-    "Presyo ng ginto at US dollar",
-    "Demand sa pamumuhunan para sa bar at barya"
-   ],
-   "uses": [
-    "Alahas at silverware",
-    "Solar panel at electronics",
-    "Investment bar at barya"
-   ]
+  "assets": {
+    "gold": "Ginto",
+    "silver": "Pilak",
+    "platinum": "Platinum",
+    "palladium": "Palladium",
+    "copper": "Tanso",
+    "aluminum": "Aluminyo",
+    "nickel": "Nikel",
+    "zinc": "Zinc",
+    "lead": "Tingga",
+    "tin": "Lata",
+    "cobalt": "Kobalt",
+    "lithium": "Lithium",
+    "uranium": "Uranyum",
+    "iron-ore": "Iron ore",
+    "steel": "Bakal",
+    "wti-oil": "WTI crude oil",
+    "brent-oil": "Brent crude oil",
+    "natural-gas": "Natural gas",
+    "gasoline": "Gasolina",
+    "heating-oil": "Heating oil",
+    "wheat": "Trigo",
+    "corn": "Mais",
+    "soybeans": "Soybeans",
+    "rice": "Bigas",
+    "sugar": "Asukal",
+    "coffee": "Kape",
+    "cocoa": "Kakaw",
+    "cotton": "Bulak",
+    "bitcoin": "Bitcoin",
+    "ethereum": "Ethereum",
+    "bnb": "BNB",
+    "xrp": "XRP",
+    "solana": "Solana",
+    "cardano": "Cardano",
+    "dogecoin": "Dogecoin",
+    "tron": "TRON",
+    "polkadot": "Polkadot",
+    "chainlink": "Chainlink",
+    "litecoin": "Litecoin",
+    "avalanche": "Avalanche",
+    "sp500": "S&P 500",
+    "nasdaq": "Nasdaq Composite",
+    "dow-jones": "Dow Jones",
+    "ftse-100": "FTSE 100",
+    "dax": "DAX",
+    "cac-40": "CAC 40",
+    "nikkei-225": "Nikkei 225",
+    "hang-seng": "Hang Seng",
+    "shanghai": "Shanghai Composite",
+    "nifty-50": "Nifty 50",
+    "sensex": "Sensex",
+    "egx30": "EGX 30",
+    "tasi": "Tadawul All Share (TASI)",
+    "bist-100": "BIST 100",
+    "bovespa": "Bovespa",
+    "asx-200": "ASX 200",
+    "tsx": "S&P/TSX Composite",
+    "kospi": "KOSPI",
+    "euro-stoxx-50": "Euro Stoxx 50",
+    "soybean-oil": "Langis ng soybean",
+    "soybean-meal": "Soybean meal",
+    "oats": "Oats",
+    "orange-juice": "Orange juice",
+    "live-cattle": "Live cattle",
+    "feeder-cattle": "Feeder cattle",
+    "lean-hogs": "Lean hogs",
+    "milk": "Gatas (Class III)",
+    "lumber": "Kahoy",
+    "coal": "Uling (Newcastle)",
+    "tea": "Tsaa",
+    "palm-oil": "Palm oil",
+    "coconut-oil": "Langis ng niyog",
+    "sunflower-oil": "Langis ng mirasol",
+    "rapeseed-oil": "Langis ng rapeseed",
+    "rubber": "Natural na goma",
+    "urea": "Abono na urea",
+    "dap": "Abono na DAP",
+    "potash": "Potash (potassium chloride)",
+    "phosphate-rock": "Phosphate rock",
+    "beef": "Karne ng baka",
+    "chicken": "Manok",
+    "banana": "Saging",
+    "orange": "Dalandan",
+    "fish-meal": "Fish meal",
+    "plywood": "Plywood",
+    "sawnwood": "Sawnwood (Malaysia)",
+    "steel-hrc": "Bakal na hot-rolled (HRC)"
   },
-  "platinum": {
-   "about": "Ang platinum ay bihira at siksik na mahalagang metal, at mas mahal ito kaysa ginto sa maraming panahon kapag tinimbang. Presyo ito kada troy ounce.",
-   "drivers": [
-    "Demand mula sa catalytic converter ng sasakyan",
-    "Suplay mula sa minahan, pangunahin sa South Africa at Russia",
-    "Demand sa pamumuhunan at presyo ng ginto"
-   ],
-   "uses": [
-    "Catalytic converter",
-    "Alahas",
-    "Industriyang kemikal at teknolohiyang hydrogen"
-   ]
+  "kw": {
+    "price": "presyo",
+    "today": "ngayon",
+    "live": "live",
+    "rate": "rate",
+    "per_gram": "bawat gramo",
+    "ounce": "onsa",
+    "bar": "bar",
+    "used": "ginamit",
+    "karat": "karat",
+    "chart": "chart",
+    "convert": "converter",
+    "calculator": "calculator",
+    "zakat": "zakat",
+    "forecast": "prediksyon",
+    "history": "kasaysayan",
+    "news": "balita",
+    "futures": "futures",
+    "scrap": "scrap",
+    "jewelry": "alahas",
+    "world": "pandaigdig"
   },
-  "palladium": {
-   "about": "Ang palladium ay bihirang mahalagang metal na pangunahing ginagamit sa catalytic converter ng mga sasakyang gasolina. Presyo ito kada troy ounce.",
-   "drivers": [
-    "Produksyon ng sasakyan at mga patakaran sa emissions",
-    "Suplay mula sa minahan sa Russia at South Africa",
-    "Pamalit ng platinum"
-   ],
-   "uses": [
-    "Catalytic converter",
-    "Electronics",
-    "Dentistry at alahas"
-   ]
+  "legal": {
+    "about": [
+      "Ipinapakita ng {site} ang live na presyo ng ginto, pilak, iba pang metal, enerhiya, pananim, stock, index, cryptocurrency at pera sa sarili mong pera, para sa maraming bansa at wika.",
+      "Galing ang mga presyo sa pampublikong market data feed at ina-update kada ilang minuto. Ang ilang presyo ay ina-update mula sa pampublikong pahina o manu-mano, at ipinapakita ang pinagmulan nito.",
+      "Idinaragdag ng mga lokal na tantiya sa tingian ang karaniwang buwis, making charge at premium ng dealer sa global na presyo, kasama ang pinagmulan at petsa. Tantiya ang mga ito, hindi quotation.",
+      "Nag-aalok din kami ng calculator para sa halaga ng ginto, zakat, kita at unit, currency converter, at price alert."
+    ],
+    "privacy": [
+      "Ang Radar Price ay ibinibigay ng Radar Price. Walang account o login ang site. Kung gagamitin mo ang contact form, magtatakda ng price alert o hihingi ng API key, iimbakin lamang namin ang mga detalyeng ibinigay mo (gaya ng email address mo) upang patakbuhin ang feature na iyon. Ang mga pinili mong wika, bansa at tema ay iniimbak sa browser mo.",
+      "Kapag naka-enable ang ads, ipinapakita ang mga ito ng Google AdSense, na maaaring gumamit ng cookies para magpakita ng kaugnay na ads. Mapamamahalaan mo ito sa iyong Google ad settings.",
+      "Binibilang namin ang mga pagbisita gamit ang sarili naming counter. Sa bawat pagtingin sa pahina, iniimbak lamang namin ang landas ng pahina, ang pangalan ng site na pinanggalingan mo, ang bansa, ang uri ng device at ang wika. Hindi kailanman nag-iimbak ang counter na ito ng mga IP address, cookies o anumang bagay na kumikilala sa iyo, at ang mga estadistikang ito ay ginagamit lamang nang pinagsama-sama upang mapabuti ang site.",
+      "Gumagamit kami ng Google Analytics upang maunawaan, nang pinagsama-sama, kung paano ginagamit ng mga bisita ang site. Nangongolekta ang Google Analytics ng datos sa paggamit gaya ng mga pahinang binisita, tinatayang lokasyon, at uri ng device at browser, at nagtatakda ng cookies para sa layuning ito, sa ilalim ng sariling patakaran sa privacy ng Google. Sa European Economic Area, United Kingdom at Switzerland, naka-disable bilang default ang analytics at advertising storage. Hindi namin kailanman ginagamit ang datos na ito upang kilalanin ang mga indibidwal na bisita, at maaari kang mag-opt out anumang oras gamit ang Google Analytics opt-out browser add-on.",
+      "Itinatala rin ng mga mensahe sa contact ang network address kung saan ipinadala ang mga ito, upang makasagot kami at maiwasan ang pang-aabuso. Maaari mong hilingin sa amin na burahin ang datos mo anumang oras — tingnan ang pahina ng pagbura ng datos."
+    ],
+    "contact": [
+      "Mga tanong, pagwawasto o kahilingan sa partnership: gamitin ang contact address na nakalathala sa pahinang ito kapag live na ang site.",
+      "Kung makakita ka ng maling presyo, sabihin sa amin ang asset, bansa, at kung saan mo nakita ang tamang halaga."
+    ],
+    "terms": [
+      "Sa paggamit ng {site}, sumasang-ayon ka sa mga tuntuning ito. Ibinibigay ang site para sa pangkalahatang impormasyon.",
+      "Ang mga presyo, chart at tantiya ay tinatayang lamang, maaaring may pagkaantala o mali, at hindi dapat gamitin bilang tanging batayan sa anumang kalakalan o pagbili.",
+      "Hindi ka maaaring kopyahin nang maramihan o ibenta muli ang datos. Para sa automated na access, gamitin ang libreng API namin at pakilagay ang credit sa site.",
+      "Maaari naming baguhin o itigil ang anumang bahagi ng serbisyo anumang oras, at hindi kami mananagot sa pagkalugi mula sa paggamit nito.",
+      "Ang serbisyo ay ibinibigay ng Radar Price.",
+      "Kung bibili ka ng bayad na API plan at kakanselahin mo ito, ibabalik namin ang hindi pa nagamit na bahagi ng kasalukuyang panahon nang proporsyonal sa mga araw na hindi nagamit; ang araw ng pagkansela ay binibilang bilang araw na nagamit na. Hindi ito nalalapat kung binawi ang plan dahil sa paglabag sa mga tuntuning ito."
+    ],
+    "disclaimer": [
+      "Hindi broker, bangko, o financial adviser ang {site} at hindi nagbibigay ng payo sa pamumuhunan.",
+      "Ang mga lokal na tantiya sa tingian, premium ng bar at buyback figure ay tantiyang galing sa pampublikong pinagmulan. Nagkakaiba ang mga tindahan, palaging kumpirmahin ang presyo sa nagbebenta.",
+      "Hindi tumpak na paghula sa hinaharap ang nakaraang performance. May panganib ang pamumuhunan sa metal, stock at cryptocurrency, kabilang ang posibilidad na mawala ang perang na-invest."
+    ],
+    "cookies": [
+      "Gumagamit lamang kami ng browser storage na kailangan para maalala ang iyong wika, bansa at tema.",
+      "Kapag naka-enable ang ads, maaaring magtakda ng cookies ang Google AdSense para magpakita ng kaugnay na ads. Mapamamahalaan mo ito sa iyong Google ad settings.",
+      "Hihingin ang pahintulot ng mga bisita sa mga rehiyong nangangailangan nito bago gamitin ang advertising cookies.",
+      "Analytics cookies: nagtatakda ang Google Analytics ng cookies (gaya ng _ga) upang bilangin ang mga pagbisita at sukatin kung paano ginagamit ang site nang pinagsama-sama. Sa European Economic Area, United Kingdom at Switzerland, nananatiling naka-disable bilang default ang mga cookie na ito."
+    ],
+    "developers": [
+      "Libre ang aming price API para sa maliliit na proyekto. Gumawa ng key sa ibaba at ipadala ito sa x-api-key header.",
+      "Mga endpoint: /v1/overview para sa lahat ng presyo at performance, /v1/chart/SYMBOL?days=365 para sa kasaysayan, /v1/rates para sa exchange rate ng pera.",
+      "Pinapayagan ng libreng key ang 150 request kada buwan. Panandaliang naka-cache ang mga sagot, huwag tumawag nang mas mabilis kaysa rito.",
+      "Pakilagay ang credit sa site kapag ipinapakita mo ang aming presyo."
+    ],
+    "methodology": [
+      "Inilalathala ng {site} ang mga presyo ng mga metal, enerhiya, mga produktong agrikultural, mga cryptocurrency, mga indeks ng stock, mga share at mga pera sa 215 bansa at 97 wika. Ipinapaliwanag ng pahinang ito kung saan nagmumula ang mga numero, kung paano kinukuwenta ang mga lokal na presyo, at kung paano namin hinahawakan ang mga pagkaantala, mga pagtatantya at mga pagkakamali — ang parehong mga patakarang pinagbatayan ng mismong site.",
+      "Ang mga pandaigdigang presyong sanggunian ay nagmumula sa mga pampublikong feed ng datos ng merkado (mga futures ng palitan at mga sangguniang spot). Ang mga presyo ng mga industriyal na metal ay ikinukumpara sa higit sa isang pampublikong pinagmulan bago ipakita, at ang mga presyo ng cryptocurrency ay nagmumula sa pampublikong datos ng mga palitan. Kung ang isang feed ay mag-ulat ng halagang nasa labas ng kapani-paniwalang saklaw para sa isang asset, awtomatikong tinatanggihan ang halaga at nananatili ang huling beripikadong presyo.",
+      "Permanenteng iniimbak ang kasaysayan ng presyo sa sarili naming database.",
+      "Ang lokal na presyo ay ang pandaigdigang presyong sanggunian na ikinonberte sa kasalukuyang halaga ng palitan at ipinahayag sa yunit na ginagamit sa merkadong iyon (gramo, onsa, tola, kilo, bariles, litro at iba pa). Ang ginto ay ikinokonberte gamit ang eksaktong troy ounce na 31.1034768 gramo, at ang mga presyo ng karat ay ang presyo ng purong metal na iniskala ayon sa pinong antas (24, 21, 18 at 14 karat). Kinokolekta ang mga halaga ng palitan kasama ng mismong mga presyo, kaya ang lokal na numero at ang pandaigdigang numero nito ay laging nabibilang sa iisang sandali.",
+      "Para sa 198 bansa, sinasaliksik namin kung ano talaga ang sinisingil ng mga lokal na dealer at opisyal na pinagmulan — kabilang ang mga buwis, mga bayad sa paggawa at karaniwang mga premium — at ipinapakita namin ang mga numerong iyon kasama ng kanilang pinagmulan. Para sa natitirang mga bansa, at para sa mga presyo ng bar at barya kung saan walang sinaliksik na numero, nagpapakita kami ng pagtatantyang batay sa median ng mga sinaliksik na bansa at nilalagyan namin ito ng tatak bilang pagtatantya. Ang pagtatantya ay hindi kailanman inihaharap bilang sinaliksik na lokal na presyo.",
+      "Nire-refresh ang mga presyo bawat ilang minuto habang bukas ang mga merkado, at muling binubuo ang mga pahina sa isang nakatakdang iskedyul; sa iyong browser, sinusuri ng mga bukas na pahina ang pinakabagong presyo bawat 60 segundo. Nagsasara ang mga merkado tuwing katapusan ng linggo at mga pista opisyal, at ang ilang serye ay buwanan sa likas na katangian — sa mga kasong iyon ipinapakita ang pinakabagong makukuhang halaga kasama ng petsa nito. Kung hindi kami makakuha ng presyo mula sa isang pinagmulan, ipinapakita namin ito bilang hindi makukuha: hindi kami kailanman gumagawa ng presyo, pumupuno nito, o nagdadala ng lumang presyo pasulong at inihaharap ito bilang kasalukuyan.",
+      "Hindi namin inilalathala ang mga hula bilang mga katotohanan. Ang tanging pahina ng pagtataya sa site ay naglilista ng mga target na presyo na inilathala ng mga pinangalanang bangko at institusyon, bawat isa kasama ng pinagmulan nito at ang petsa kung kailan ito sinuri. Kung may makita kang pagkakamali, sumulat sa support@radarprice.org — ang mga kumpirmadong pagkakamali ay itinatama sa datos, at dahil ang bawat numero sa site ay nabubuo mula sa datos na iyon, lumilitaw ang pagtatama sa lahat ng lugar kung saan ipinapakita ang numero."
+    ]
   },
-  "copper": {
-   "about": "Ang tanso ang pangunahing industrial metal. Presyo ito kada metrikong tonelada at binabantayan bilang senyales ng kalusugan ng pandaigdigang ekonomiya.",
-   "drivers": [
-    "Demand sa konstruksyon at pagmamanupaktura, lalo na sa China",
-    "Suplay ng minahan at imbentaryo",
-    "US dollar at patakaran sa kalakalan"
-   ],
-   "uses": [
-    "Kable ng kuryente at power grid",
-    "Konstruksyon at tubo",
-    "Electric vehicle at renewable energy"
-   ]
-  },
-  "aluminum": {
-   "about": "Ang aluminyo ay magaan at malawakang ginagamit na metal na galing sa bauxite at nangangailangan ng malaking kuryente sa paggawa. Presyo ito kada metrikong tonelada.",
-   "drivers": [
-    "Gastos sa enerhiya para sa smelting",
-    "Demand mula sa sasakyan, packaging at konstruksyon",
-    "Produksyon sa China at taripa sa kalakalan"
-   ],
-   "uses": [
-    "Packaging at lata",
-    "Sasakyan at eroplano",
-    "Konstruksyon"
-   ]
-  },
-  "nickel": {
-   "about": "Ang nikel ay metal na ginagamit sa paggawa ng stainless steel at baterya. Nakalista ang presyo nito kada metrikong tonelada sa London Metal Exchange.",
-   "drivers": [
-    "Demand para sa stainless steel",
-    "Demand para sa baterya ng electric vehicle",
-    "Suplay mula sa Indonesia at Pilipinas"
-   ],
-   "uses": [
-    "Stainless na bakal",
-    "Baterya",
-    "Haluang metal"
-   ]
-  },
-  "zinc": {
-   "about": "Ang zinc ay pangunahing ginagamit sa galvanizing ng bakal para hindi kalawangin. Presyo ito kada metrikong tonelada.",
-   "drivers": [
-    "Demand ng bakal at konstruksyon",
-    "Suplay ng minahan at output ng smelter",
-    "Presyo ng enerhiya sa Europe at China"
-   ],
-   "uses": [
-    "Galvanizing ng bakal",
-    "Tanso at haluang metal",
-    "Baterya"
-   ]
-  },
-  "lead": {
-   "about": "Ang tingga ay siksik na metal na pangunahing ginagamit sa baterya ng sasakyan. Presyo ito kada metrikong tonelada.",
-   "drivers": [
-    "Demand para sa sasakyan at baterya",
-    "Suplay mula sa recycling",
-    "Output ng minahan at mga patakarang pangkapaligiran"
-   ],
-   "uses": [
-    "Baterya ng sasakyan",
-    "Panangga sa radiation",
-    "Kable at haluang metal"
-   ]
-  },
-  "tin": {
-   "about": "Ang lata ay bihirang metal na pangunahing ginagamit bilang solder sa electronics. Presyo ito kada metrikong tonelada.",
-   "drivers": [
-    "Demand para sa electronics at chip",
-    "Suplay mula sa minahan sa Indonesia, Myanmar at Peru",
-    "Imbentaryo at mga patakaran sa kalakalan"
-   ],
-   "uses": [
-    "Solder para sa electronics",
-    "Lata ng pagkain",
-    "Kemikal"
-   ]
-  },
-  "cobalt": {
-   "about": "Ang kobalt ay metal para sa baterya na pangunahing minamina sa Democratic Republic of the Congo. Presyo ito kada metrikong tonelada.",
-   "drivers": [
-    "Demand para sa electric vehicle at baterya",
-    "Suplay ng minahan sa Congo at mga patakaran sa export",
-    "Mga pagbabago sa kemistri ng baterya"
-   ],
-   "uses": [
-    "Baterya",
-    "Superalloy",
-    "Magnet"
-   ]
-  },
-  "lithium": {
-   "about": "Ang lithium carbonate ang pangunahing hilaw na materyal ng rechargeable na baterya. Ang presyong ipinapakita ay para sa battery-grade carbonate sa China, na na-convert sa US dollar kada metrikong tonelada.",
-   "drivers": [
-    "Benta ng electric vehicle",
-    "Bagong suplay mula sa minahan at refinery",
-    "Patakaran ng gobyerno sa baterya"
-   ],
-   "uses": [
-    "Baterya ng electric vehicle",
-    "Telepono at laptop",
-    "Imbakan ng enerhiya"
-   ]
-  },
-  "uranium": {
-   "about": "Ang uranyum ang panggatong ng mga nuclear power plant. Presyo ito sa US dollar kada pound ng U3O8.",
-   "drivers": [
-    "Pagbabalik ng nuclear plant at mga bagong reactor",
-    "Produksyon ng minahan, pangunahin mula sa Kazakhstan at Canada",
-    "Stockpiling ng gobyerno at mga sanction"
-   ],
-   "uses": [
-    "Enerhiyang nukleyar",
-    "Medical isotope"
-   ]
-  },
-  "iron-ore": {
-   "about": "Ang iron ore ang pangunahing hilaw na materyal ng bakal. Ang presyong ipinapakita ay para sa 62% na iron content na ipinadala sa China, kada metrikong tonelada.",
-   "drivers": [
-    "Produksyon ng bakal sa China",
-    "Suplay mula sa Australia at Brazil",
-    "Gastos sa real estate at imprastraktura"
-   ],
-   "uses": [
-    "Paggawa ng bakal"
-   ]
-  },
-  "steel": {
-   "about": "Ang bakal ay haluang metal ng bakal na ginagamit halos sa bawat industriya. Ang presyong ipinapakita ay para sa steel rebar sa China, na na-convert sa US dollar kada metrikong tonelada.",
-   "drivers": [
-    "Demand sa konstruksyon",
-    "Gastos sa iron ore at coking coal",
-    "Limitasyon ng produksyon ng gobyerno"
-   ],
-   "uses": [
-    "Gusali at tulay",
-    "Sasakyan at makina"
-   ]
-  },
-  "steel-hrc": {
-   "about": "Ang hot-rolled steel coil ay flat na produktong bakal na ginagamit sa pagmamanupaktura. Ang presyong ipinapakita ay para sa paghahatid sa US Midwest kada metrikong tonelada.",
-   "drivers": [
-    "Demand ng US mula sa sasakyan at konstruksyon",
-    "Taripa sa import at kompetisyon",
-    "Gastos sa hilaw na materyal at enerhiya"
-   ],
-   "uses": [
-    "Sasakyan at appliance",
-    "Tubo at konstruksyon"
-   ]
-  },
-  "lumber": {
-   "about": "Sinusundan ng lumber futures ang presyo ng softwood na ginagamit sa pagtatayo ng bahay, nakalista kada 1,000 board feet.",
-   "drivers": [
-    "Bilang ng nagsisimulang bahay at mortgage rate",
-    "Output ng sawmill at wildfire",
-    "Taripa sa pagitan ng US at Canada"
-   ],
-   "uses": [
-    "Frame ng bahay",
-    "Muwebles at packaging"
-   ]
-  },
-  "wti-oil": {
-   "about": "Ang WTI ang benchmark ng US para sa crude oil, nakalista kada bariles at inihahatid sa Cushing, Oklahoma.",
-   "drivers": [
-    "Mga desisyon sa produksyon ng OPEC at US",
-    "Paglago ng pandaigdigang ekonomiya",
-    "Imbentaryo, geopolitika at US dollar"
-   ],
-   "uses": [
-    "Gasolina, diesel at jet fuel",
-    "Plastik at kemikal"
-   ]
-  },
-  "brent-oil": {
-   "about": "Ang Brent ang pandaigdigang benchmark para sa crude oil, nakalista kada bariles, at nagtatakda ng presyo ng karamihan sa langis na ipinagbibili sa labas ng US.",
-   "drivers": [
-    "Mga desisyon sa produksyon ng OPEC+",
-    "Pandaigdigang demand, lalo na mula sa China at India",
-    "Tunggalian at sanction sa mga rehiyong gumagawa ng langis"
-   ],
-   "uses": [
-    "Gasolina, diesel at jet fuel",
-    "Plastik at kemikal"
-   ]
-  },
-  "natural-gas": {
-   "about": "Ang natural gas dito ay nakalista sa presyo ng US Henry Hub kada MMBtu. Ginagamit ito sa pagpapainit, paggawa ng kuryente at industriya.",
-   "drivers": [
-    "Panahon at demand sa pagpapainit",
-    "Antas ng imbakan at produksyon",
-    "Export ng liquefied natural gas"
-   ],
-   "uses": [
-    "Paggawa ng kuryente",
-    "Pampainit at pagluluto sa bahay",
-    "Pataba at kemikal"
-   ]
-  },
-  "gasoline": {
-   "about": "Sinusundan ng gasoline futures ang presyo ng gasolina sa wholesale sa US dollar kada galon.",
-   "drivers": [
-    "Presyo ng crude oil",
-    "Output ng refinery at panahon ng pagmamaneho",
-    "Imbentaryo at regulasyon"
-   ],
-   "uses": [
-    "Gasolina ng sasakyan"
-   ]
-  },
-  "heating-oil": {
-   "about": "Sinusundan ng heating oil futures ang presyo ng wholesale na diesel at panggatong sa pagpapainit sa US dollar kada galon.",
-   "drivers": [
-    "Presyo ng crude oil",
-    "Lamig ng panahon sa taglamig",
-    "Demand ng diesel mula sa trak at industriya"
-   ],
-   "uses": [
-    "Pampainit sa bahay",
-    "Diesel fuel"
-   ]
-  },
-  "wheat": {
-   "about": "Ang trigo ay isa sa pangunahing butil ng pagkain sa mundo. Presyo ito kada bushel sa Chicago exchange.",
-   "drivers": [
-    "Panahon sa mga pangunahing rehiyong nagtatanim",
-    "Export mula sa Russia, Ukraine, US at EU",
-    "Stock, presyo ng enerhiya at US dollar"
-   ],
-   "uses": [
-    "Tinapay, pasta at harina",
-    "Pagkain ng hayop"
-   ]
-  },
-  "corn": {
-   "about": "Ang mais ay pangunahing butil para sa pagkain at pagkain ng hayop, at pinagkukunan din ng ethanol. Presyo ito kada bushel sa Chicago exchange.",
-   "drivers": [
-    "Ani sa US at Brazil",
-    "Demand para sa ethanol at pagkain ng hayop",
-    "Panahon at export"
-   ],
-   "uses": [
-    "Pagkain ng hayop",
-    "Ethanol fuel",
-    "Pagkain at syrup"
-   ]
-  },
-  "soybeans": {
-   "about": "Ang soybean ay pinoproseso bilang langis at meal. Presyo ito kada bushel sa Chicago exchange.",
-   "drivers": [
-    "Ani sa US, Brazil at Argentina",
-    "Demand sa pag-angkat ng China",
-    "Patakaran sa biofuel"
-   ],
-   "uses": [
-    "Langis sa pagluluto",
-    "Pagkain ng hayop",
-    "Biodiesel"
-   ]
-  },
-  "rice": {
-   "about": "Ang palay ay pangunahing pagkain ng bilyun-bilyong tao. Presyo ito kada hundredweight sa Chicago exchange.",
-   "drivers": [
-    "Kondisyon ng monsoon at ani sa Asia",
-    "Mga patakaran sa export ng India, Thailand at Vietnam",
-    "Imbentaryo at presyo ng pagkain"
-   ],
-   "uses": [
-    "Pagkain"
-   ]
-  },
-  "sugar": {
-   "about": "Sinusundan ng raw sugar futures ang pandaigdigang presyo ng asukal, nakalista sa US dollar kada pound.",
-   "drivers": [
-    "Ani ng tubo sa Brazil at India",
-    "Demand ng ethanol sa Brazil",
-    "Panahon at pera"
-   ],
-   "uses": [
-    "Pagkain at inumin",
-    "Ethanol"
-   ]
-  },
-  "coffee": {
-   "about": "Sinusundan ng arabica coffee futures ang pandaigdigang presyo ng coffee beans, nakalista sa US dollar kada pound.",
-   "drivers": [
-    "Panahon sa Brazil at Colombia",
-    "Imbentaryo at export",
-    "Pera at demand"
-   ],
-   "uses": [
-    "Inuming kape"
-   ]
-  },
-  "cocoa": {
-   "about": "Sinusundan ng cocoa futures ang presyo ng cocoa beans, nakalista sa US dollar kada metrikong tonelada.",
-   "drivers": [
-    "Ani sa Ivory Coast at Ghana",
-    "Sakit at panahon",
-    "Demand para sa tsokolate"
-   ],
-   "uses": [
-    "Tsokolate at kendi",
-    "Cosmetics"
-   ]
-  },
-  "cotton": {
-   "about": "Sinusundan ng cotton futures ang pandaigdigang presyo ng raw cotton, nakalista sa US dollar kada pound.",
-   "drivers": [
-    "Panahon sa US, India at China",
-    "Demand para sa tela",
-    "Presyo ng langis at pera"
-   ],
-   "uses": [
-    "Damit at tela"
-   ]
-  },
-  "bitcoin": {
-   "about": "Ang Bitcoin ang una at pinakamalaking cryptocurrency. Nagkakalakalan ito buong araw sa mga exchange at limitado sa 21 milyong coin ang suplay nito.",
-   "drivers": [
-    "Demand ng mamumuhunan at daloy ng ETF",
-    "Interest rate at gana sa panganib",
-    "Regulasyon at balita"
-   ]
-  },
-  "ethereum": {
-   "about": "Ang Ethereum ay blockchain para sa smart contract at aplikasyon, at ang coin nitong ether ang ikalawang pinakamalaking cryptocurrency.",
-   "drivers": [
-    "Paggamit ng mga aplikasyon ng Ethereum",
-    "Mga upgrade ng network at bayad",
-    "Damdamin ng merkado"
-   ]
-  },
-  "bnb": {
-   "about": "Ang BNB ang coin ng BNB Chain at ng ekosistema ng Binance exchange.",
-   "drivers": [
-    "Aktibidad at bayad sa exchange",
-    "Pagsunog ng token",
-    "Regulasyon"
-   ]
-  },
-  "xrp": {
-   "about": "Ang XRP ay cryptocurrency na ginagamit para sa mabilis na international payment sa XRP Ledger.",
-   "drivers": [
-    "Balita mula sa korte at regulator",
-    "Mga partnership sa bangko at pagbabayad",
-    "Damdamin ng merkado"
-   ]
-  },
-  "solana": {
-   "about": "Ang Solana ay mabilis na blockchain para sa aplikasyon at pagbabayad, at ang SOL ang coin nito.",
-   "drivers": [
-    "Aktibidad ng aplikasyon at token",
-    "Pagiging maaasahan ng network",
-    "Damdamin ng merkado"
-   ]
-  },
-  "cardano": {
-   "about": "Ang Cardano ay proof-of-stake na blockchain, at ang ADA ang coin nito.",
-   "drivers": [
-    "Progreso ng development",
-    "Staking",
-    "Damdamin ng merkado"
-   ]
-  },
-  "dogecoin": {
-   "about": "Nagsimula ang Dogecoin bilang biro na coin at naging isa sa pinakamaraming ikinakalakal na cryptocurrency.",
-   "drivers": [
-    "Atensyon sa social media",
-    "Damdamin ng merkado",
-    "Pagtanggap sa pagbabayad"
-   ]
-  },
-  "tron": {
-   "about": "Ang TRON ay blockchain na malawakang ginagamit sa paglilipat ng stablecoin, at ang TRX ang coin nito.",
-   "drivers": [
-    "Aktibidad ng paglilipat ng stablecoin",
-    "Bayad sa network",
-    "Damdamin ng merkado"
-   ]
-  },
-  "polkadot": {
-   "about": "Pinag-uugnay ng Polkadot ang maraming blockchain, at ang DOT ang coin nito.",
-   "drivers": [
-    "Development ng network",
-    "Staking",
-    "Damdamin ng merkado"
-   ]
-  },
-  "chainlink": {
-   "about": "Nagbibigay ang Chainlink ng real-world data sa mga blockchain, at ang LINK ang coin nito.",
-   "drivers": [
-    "Paggamit ng ibang aplikasyon",
-    "Mga partnership",
-    "Damdamin ng merkado"
-   ]
-  },
-  "litecoin": {
-   "about": "Ang Litecoin ay isa sa pinakamatandang cryptocurrency, na nilikha para sa mas mabilis na pagbabayad kaysa Bitcoin.",
-   "drivers": [
-    "Presyo ng Bitcoin",
-    "Pagtanggap sa pagbabayad",
-    "Damdamin ng merkado"
-   ]
-  },
-  "avalanche": {
-   "about": "Ang Avalanche ay mabilis na blockchain platform, at ang AVAX ang coin nito.",
-   "drivers": [
-    "Aktibidad ng aplikasyon",
-    "Mga upgrade ng network",
-    "Damdamin ng merkado"
-   ]
-  },
-  "sp500": {
-   "about": "Sinusubaybayan ng S&P 500 ang 500 sa pinakamalaking kumpanya sa US at ito ang pangunahing sukatan ng US stock market.",
-   "drivers": [
-    "Kita ng kumpanya",
-    "Interest rate at inflation",
-    "Balitang pang-ekonomiya at pampulitika"
-   ]
-  },
-  "nasdaq": {
-   "about": "Sinusubaybayan ng Nasdaq Composite ang libu-libong stock na nakalista sa Nasdaq, na may malaking timbang sa mga kumpanya ng teknolohiya.",
-   "drivers": [
-    "Kita ng kumpanya",
-    "Interest rate at inflation",
-    "Balitang pang-ekonomiya at pampulitika"
-   ]
-  },
-  "dow-jones": {
-   "about": "Sinusubaybayan ng Dow Jones Industrial Average ang 30 malalaking kumpanya sa US.",
-   "drivers": [
-    "Kita ng kumpanya",
-    "Interest rate at inflation",
-    "Balitang pang-ekonomiya at pampulitika"
-   ]
-  },
-  "ftse-100": {
-   "about": "Sinusubaybayan ng FTSE 100 ang 100 pinakamalaking kumpanyang nakalista sa London.",
-   "drivers": [
-    "Kita ng kumpanya",
-    "Interest rate at inflation",
-    "Balitang pang-ekonomiya at pampulitika"
-   ]
-  },
-  "dax": {
-   "about": "Sinusubaybayan ng DAX ang 40 malalaking kumpanyang Aleman na nakalista sa Frankfurt.",
-   "drivers": [
-    "Kita ng kumpanya",
-    "Interest rate at inflation",
-    "Balitang pang-ekonomiya at pampulitika"
-   ]
-  },
-  "cac-40": {
-   "about": "Sinusubaybayan ng CAC 40 ang 40 malalaking kumpanyang nakalista sa Paris.",
-   "drivers": [
-    "Kita ng kumpanya",
-    "Interest rate at inflation",
-    "Balitang pang-ekonomiya at pampulitika"
-   ]
-  },
-  "nikkei-225": {
-   "about": "Sinusubaybayan ng Nikkei 225 ang 225 malalaking kumpanyang nakalista sa Tokyo.",
-   "drivers": [
-    "Kita ng kumpanya",
-    "Interest rate at inflation",
-    "Balitang pang-ekonomiya at pampulitika"
-   ]
-  },
-  "hang-seng": {
-   "about": "Sinusubaybayan ng Hang Seng Index ang pinakamalalaking kumpanyang nakalista sa Hong Kong.",
-   "drivers": [
-    "Kita ng kumpanya",
-    "Interest rate at inflation",
-    "Balitang pang-ekonomiya at pampulitika"
-   ]
-  },
-  "shanghai": {
-   "about": "Sinusubaybayan ng Shanghai Composite ang lahat ng share na nakalista sa Shanghai Stock Exchange.",
-   "drivers": [
-    "Kita ng kumpanya",
-    "Interest rate at inflation",
-    "Balitang pang-ekonomiya at pampulitika"
-   ]
-  },
-  "nifty-50": {
-   "about": "Sinusubaybayan ng Nifty 50 ang 50 malalaking kumpanyang nakalista sa National Stock Exchange ng India.",
-   "drivers": [
-    "Kita ng kumpanya",
-    "Interest rate at inflation",
-    "Balitang pang-ekonomiya at pampulitika"
-   ]
-  },
-  "sensex": {
-   "about": "Sinusubaybayan ng Sensex ang 30 malalaking kumpanyang nakalista sa Bombay Stock Exchange.",
-   "drivers": [
-    "Kita ng kumpanya",
-    "Interest rate at inflation",
-    "Balitang pang-ekonomiya at pampulitika"
-   ]
-  },
-  "egx30": {
-   "about": "Sinusubaybayan ng EGX 30 ang 30 pinaka-aktibong kumpanya sa Egyptian Exchange.",
-   "drivers": [
-    "Kita ng kumpanya",
-    "Interest rate at inflation",
-    "Balitang pang-ekonomiya at pampulitika"
-   ]
-  },
-  "tasi": {
-   "about": "Sinusubaybayan ng Tadawul All Share Index ang lahat ng kumpanyang nakalista sa Saudi stock exchange.",
-   "drivers": [
-    "Kita ng kumpanya",
-    "Interest rate at inflation",
-    "Balitang pang-ekonomiya at pampulitika"
-   ]
-  },
-  "bist-100": {
-   "about": "Sinusubaybayan ng BIST 100 ang 100 pinakamalalaking kumpanya sa Borsa Istanbul.",
-   "drivers": [
-    "Kita ng kumpanya",
-    "Interest rate at inflation",
-    "Balitang pang-ekonomiya at pampulitika"
-   ]
-  },
-  "bovespa": {
-   "about": "Sinusubaybayan ng Bovespa ang mga pangunahing kumpanya sa B3 exchange ng Brazil.",
-   "drivers": [
-    "Kita ng kumpanya",
-    "Interest rate at inflation",
-    "Balitang pang-ekonomiya at pampulitika"
-   ]
-  },
-  "asx-200": {
-   "about": "Sinusubaybayan ng ASX 200 ang 200 pinakamalalaking kumpanya sa Australian exchange.",
-   "drivers": [
-    "Kita ng kumpanya",
-    "Interest rate at inflation",
-    "Balitang pang-ekonomiya at pampulitika"
-   ]
-  },
-  "tsx": {
-   "about": "Sinusubaybayan ng S&P/TSX Composite ang mga pangunahing kumpanya sa Toronto Stock Exchange.",
-   "drivers": [
-    "Kita ng kumpanya",
-    "Interest rate at inflation",
-    "Balitang pang-ekonomiya at pampulitika"
-   ]
-  },
-  "kospi": {
-   "about": "Sinusubaybayan ng KOSPI ang lahat ng common share sa Korea Exchange.",
-   "drivers": [
-    "Kita ng kumpanya",
-    "Interest rate at inflation",
-    "Balitang pang-ekonomiya at pampulitika"
-   ]
-  },
-  "euro-stoxx-50": {
-   "about": "Sinusubaybayan ng Euro Stoxx 50 ang 50 malalaking kumpanya sa euro area.",
-   "drivers": [
-    "Kita ng kumpanya",
-    "Interest rate at inflation",
-    "Balitang pang-ekonomiya at pampulitika"
-   ]
+  "content": {
+    "gold": {
+      "about": "Ang ginto ang pinakamalawak na hawak na mahalagang metal at tradisyonal na tagapag-imbak ng halaga. Ang presyo nito ay nakalista kada troy ounce sa buong mundo, at kada gramo o tola sa maraming lokal na merkado, habang ang alahas ay ibinebenta ayon sa karat mula 10K hanggang 24K.",
+      "drivers": [
+        "Interest rate at US dollar",
+        "Inflation at kawalang-katiyakan sa ekonomiya o pulitika",
+        "Pagbili ng central bank at demand sa pamumuhunan"
+      ],
+      "uses": [
+        "Alahas at regalo",
+        "Investment bar at barya",
+        "Electronics at dentistry"
+      ]
+    },
+    "silver": {
+      "about": "Ang pilak ay mahalagang metal at industrial metal din. Presyo ito kada troy ounce at ibinebenta bilang bar, barya at alahas sa mga kadalisayan tulad ng 999, 925 at 800.",
+      "drivers": [
+        "Industrial demand mula sa solar panel at electronics",
+        "Presyo ng ginto at US dollar",
+        "Demand sa pamumuhunan para sa bar at barya"
+      ],
+      "uses": [
+        "Alahas at silverware",
+        "Solar panel at electronics",
+        "Investment bar at barya"
+      ]
+    },
+    "platinum": {
+      "about": "Ang platinum ay bihira at siksik na mahalagang metal, at mas mahal ito kaysa ginto sa maraming panahon kapag tinimbang. Presyo ito kada troy ounce.",
+      "drivers": [
+        "Demand mula sa catalytic converter ng sasakyan",
+        "Suplay mula sa minahan, pangunahin sa South Africa at Russia",
+        "Demand sa pamumuhunan at presyo ng ginto"
+      ],
+      "uses": [
+        "Catalytic converter",
+        "Alahas",
+        "Industriyang kemikal at teknolohiyang hydrogen"
+      ]
+    },
+    "palladium": {
+      "about": "Ang palladium ay bihirang mahalagang metal na pangunahing ginagamit sa catalytic converter ng mga sasakyang gasolina. Presyo ito kada troy ounce.",
+      "drivers": [
+        "Produksyon ng sasakyan at mga patakaran sa emissions",
+        "Suplay mula sa minahan sa Russia at South Africa",
+        "Pamalit ng platinum"
+      ],
+      "uses": [
+        "Catalytic converter",
+        "Electronics",
+        "Dentistry at alahas"
+      ]
+    },
+    "copper": {
+      "about": "Ang tanso ang pangunahing industrial metal. Presyo ito kada metrikong tonelada at binabantayan bilang senyales ng kalusugan ng pandaigdigang ekonomiya.",
+      "drivers": [
+        "Demand sa konstruksyon at pagmamanupaktura, lalo na sa China",
+        "Suplay ng minahan at imbentaryo",
+        "US dollar at patakaran sa kalakalan"
+      ],
+      "uses": [
+        "Kable ng kuryente at power grid",
+        "Konstruksyon at tubo",
+        "Electric vehicle at renewable energy"
+      ]
+    },
+    "aluminum": {
+      "about": "Ang aluminyo ay magaan at malawakang ginagamit na metal na galing sa bauxite at nangangailangan ng malaking kuryente sa paggawa. Presyo ito kada metrikong tonelada.",
+      "drivers": [
+        "Gastos sa enerhiya para sa smelting",
+        "Demand mula sa sasakyan, packaging at konstruksyon",
+        "Produksyon sa China at taripa sa kalakalan"
+      ],
+      "uses": [
+        "Packaging at lata",
+        "Sasakyan at eroplano",
+        "Konstruksyon"
+      ]
+    },
+    "nickel": {
+      "about": "Ang nikel ay metal na ginagamit sa paggawa ng stainless steel at baterya. Nakalista ang presyo nito kada metrikong tonelada sa London Metal Exchange.",
+      "drivers": [
+        "Demand para sa stainless steel",
+        "Demand para sa baterya ng electric vehicle",
+        "Suplay mula sa Indonesia at Pilipinas"
+      ],
+      "uses": [
+        "Stainless na bakal",
+        "Baterya",
+        "Haluang metal"
+      ]
+    },
+    "zinc": {
+      "about": "Ang zinc ay pangunahing ginagamit sa galvanizing ng bakal para hindi kalawangin. Presyo ito kada metrikong tonelada.",
+      "drivers": [
+        "Demand ng bakal at konstruksyon",
+        "Suplay ng minahan at output ng smelter",
+        "Presyo ng enerhiya sa Europe at China"
+      ],
+      "uses": [
+        "Galvanizing ng bakal",
+        "Tanso at haluang metal",
+        "Baterya"
+      ]
+    },
+    "lead": {
+      "about": "Ang tingga ay siksik na metal na pangunahing ginagamit sa baterya ng sasakyan. Presyo ito kada metrikong tonelada.",
+      "drivers": [
+        "Demand para sa sasakyan at baterya",
+        "Suplay mula sa recycling",
+        "Output ng minahan at mga patakarang pangkapaligiran"
+      ],
+      "uses": [
+        "Baterya ng sasakyan",
+        "Panangga sa radiation",
+        "Kable at haluang metal"
+      ]
+    },
+    "tin": {
+      "about": "Ang lata ay bihirang metal na pangunahing ginagamit bilang solder sa electronics. Presyo ito kada metrikong tonelada.",
+      "drivers": [
+        "Demand para sa electronics at chip",
+        "Suplay mula sa minahan sa Indonesia, Myanmar at Peru",
+        "Imbentaryo at mga patakaran sa kalakalan"
+      ],
+      "uses": [
+        "Solder para sa electronics",
+        "Lata ng pagkain",
+        "Kemikal"
+      ]
+    },
+    "cobalt": {
+      "about": "Ang kobalt ay metal para sa baterya na pangunahing minamina sa Democratic Republic of the Congo. Presyo ito kada metrikong tonelada.",
+      "drivers": [
+        "Demand para sa electric vehicle at baterya",
+        "Suplay ng minahan sa Congo at mga patakaran sa export",
+        "Mga pagbabago sa kemistri ng baterya"
+      ],
+      "uses": [
+        "Baterya",
+        "Superalloy",
+        "Magnet"
+      ]
+    },
+    "lithium": {
+      "about": "Ang lithium carbonate ang pangunahing hilaw na materyal ng rechargeable na baterya. Ang presyong ipinapakita ay para sa battery-grade carbonate sa China, na na-convert sa US dollar kada metrikong tonelada.",
+      "drivers": [
+        "Benta ng electric vehicle",
+        "Bagong suplay mula sa minahan at refinery",
+        "Patakaran ng gobyerno sa baterya"
+      ],
+      "uses": [
+        "Baterya ng electric vehicle",
+        "Telepono at laptop",
+        "Imbakan ng enerhiya"
+      ]
+    },
+    "uranium": {
+      "about": "Ang uranyum ang panggatong ng mga nuclear power plant. Presyo ito sa US dollar kada pound ng U3O8.",
+      "drivers": [
+        "Pagbabalik ng nuclear plant at mga bagong reactor",
+        "Produksyon ng minahan, pangunahin mula sa Kazakhstan at Canada",
+        "Stockpiling ng gobyerno at mga sanction"
+      ],
+      "uses": [
+        "Enerhiyang nukleyar",
+        "Medical isotope"
+      ]
+    },
+    "iron-ore": {
+      "about": "Ang iron ore ang pangunahing hilaw na materyal ng bakal. Ang presyong ipinapakita ay para sa 62% na iron content na ipinadala sa China, kada metrikong tonelada.",
+      "drivers": [
+        "Produksyon ng bakal sa China",
+        "Suplay mula sa Australia at Brazil",
+        "Gastos sa real estate at imprastraktura"
+      ],
+      "uses": [
+        "Paggawa ng bakal"
+      ]
+    },
+    "steel": {
+      "about": "Ang bakal ay haluang metal ng bakal na ginagamit halos sa bawat industriya. Ang presyong ipinapakita ay para sa steel rebar sa China, na na-convert sa US dollar kada metrikong tonelada.",
+      "drivers": [
+        "Demand sa konstruksyon",
+        "Gastos sa iron ore at coking coal",
+        "Limitasyon ng produksyon ng gobyerno"
+      ],
+      "uses": [
+        "Gusali at tulay",
+        "Sasakyan at makina"
+      ]
+    },
+    "steel-hrc": {
+      "about": "Ang hot-rolled steel coil ay flat na produktong bakal na ginagamit sa pagmamanupaktura. Ang presyong ipinapakita ay para sa paghahatid sa US Midwest kada metrikong tonelada.",
+      "drivers": [
+        "Demand ng US mula sa sasakyan at konstruksyon",
+        "Taripa sa import at kompetisyon",
+        "Gastos sa hilaw na materyal at enerhiya"
+      ],
+      "uses": [
+        "Sasakyan at appliance",
+        "Tubo at konstruksyon"
+      ]
+    },
+    "lumber": {
+      "about": "Sinusundan ng lumber futures ang presyo ng softwood na ginagamit sa pagtatayo ng bahay, nakalista kada 1,000 board feet.",
+      "drivers": [
+        "Bilang ng nagsisimulang bahay at mortgage rate",
+        "Output ng sawmill at wildfire",
+        "Taripa sa pagitan ng US at Canada"
+      ],
+      "uses": [
+        "Frame ng bahay",
+        "Muwebles at packaging"
+      ]
+    },
+    "wti-oil": {
+      "about": "Ang WTI ang benchmark ng US para sa crude oil, nakalista kada bariles at inihahatid sa Cushing, Oklahoma.",
+      "drivers": [
+        "Mga desisyon sa produksyon ng OPEC at US",
+        "Paglago ng pandaigdigang ekonomiya",
+        "Imbentaryo, geopolitika at US dollar"
+      ],
+      "uses": [
+        "Gasolina, diesel at jet fuel",
+        "Plastik at kemikal"
+      ]
+    },
+    "brent-oil": {
+      "about": "Ang Brent ang pandaigdigang benchmark para sa crude oil, nakalista kada bariles, at nagtatakda ng presyo ng karamihan sa langis na ipinagbibili sa labas ng US.",
+      "drivers": [
+        "Mga desisyon sa produksyon ng OPEC+",
+        "Pandaigdigang demand, lalo na mula sa China at India",
+        "Tunggalian at sanction sa mga rehiyong gumagawa ng langis"
+      ],
+      "uses": [
+        "Gasolina, diesel at jet fuel",
+        "Plastik at kemikal"
+      ]
+    },
+    "natural-gas": {
+      "about": "Ang natural gas dito ay nakalista sa presyo ng US Henry Hub kada MMBtu. Ginagamit ito sa pagpapainit, paggawa ng kuryente at industriya.",
+      "drivers": [
+        "Panahon at demand sa pagpapainit",
+        "Antas ng imbakan at produksyon",
+        "Export ng liquefied natural gas"
+      ],
+      "uses": [
+        "Paggawa ng kuryente",
+        "Pampainit at pagluluto sa bahay",
+        "Pataba at kemikal"
+      ]
+    },
+    "gasoline": {
+      "about": "Sinusundan ng gasoline futures ang presyo ng gasolina sa wholesale sa US dollar kada galon.",
+      "drivers": [
+        "Presyo ng crude oil",
+        "Output ng refinery at panahon ng pagmamaneho",
+        "Imbentaryo at regulasyon"
+      ],
+      "uses": [
+        "Gasolina ng sasakyan"
+      ]
+    },
+    "heating-oil": {
+      "about": "Sinusundan ng heating oil futures ang presyo ng wholesale na diesel at panggatong sa pagpapainit sa US dollar kada galon.",
+      "drivers": [
+        "Presyo ng crude oil",
+        "Lamig ng panahon sa taglamig",
+        "Demand ng diesel mula sa trak at industriya"
+      ],
+      "uses": [
+        "Pampainit sa bahay",
+        "Diesel fuel"
+      ]
+    },
+    "wheat": {
+      "about": "Ang trigo ay isa sa pangunahing butil ng pagkain sa mundo. Presyo ito kada bushel sa Chicago exchange.",
+      "drivers": [
+        "Panahon sa mga pangunahing rehiyong nagtatanim",
+        "Export mula sa Russia, Ukraine, US at EU",
+        "Stock, presyo ng enerhiya at US dollar"
+      ],
+      "uses": [
+        "Tinapay, pasta at harina",
+        "Pagkain ng hayop"
+      ]
+    },
+    "corn": {
+      "about": "Ang mais ay pangunahing butil para sa pagkain at pagkain ng hayop, at pinagkukunan din ng ethanol. Presyo ito kada bushel sa Chicago exchange.",
+      "drivers": [
+        "Ani sa US at Brazil",
+        "Demand para sa ethanol at pagkain ng hayop",
+        "Panahon at export"
+      ],
+      "uses": [
+        "Pagkain ng hayop",
+        "Ethanol fuel",
+        "Pagkain at syrup"
+      ]
+    },
+    "soybeans": {
+      "about": "Ang soybean ay pinoproseso bilang langis at meal. Presyo ito kada bushel sa Chicago exchange.",
+      "drivers": [
+        "Ani sa US, Brazil at Argentina",
+        "Demand sa pag-angkat ng China",
+        "Patakaran sa biofuel"
+      ],
+      "uses": [
+        "Langis sa pagluluto",
+        "Pagkain ng hayop",
+        "Biodiesel"
+      ]
+    },
+    "rice": {
+      "about": "Ang palay ay pangunahing pagkain ng bilyun-bilyong tao. Presyo ito kada hundredweight sa Chicago exchange.",
+      "drivers": [
+        "Kondisyon ng monsoon at ani sa Asia",
+        "Mga patakaran sa export ng India, Thailand at Vietnam",
+        "Imbentaryo at presyo ng pagkain"
+      ],
+      "uses": [
+        "Pagkain"
+      ]
+    },
+    "sugar": {
+      "about": "Sinusundan ng raw sugar futures ang pandaigdigang presyo ng asukal, nakalista sa US dollar kada pound.",
+      "drivers": [
+        "Ani ng tubo sa Brazil at India",
+        "Demand ng ethanol sa Brazil",
+        "Panahon at pera"
+      ],
+      "uses": [
+        "Pagkain at inumin",
+        "Ethanol"
+      ]
+    },
+    "coffee": {
+      "about": "Sinusundan ng arabica coffee futures ang pandaigdigang presyo ng coffee beans, nakalista sa US dollar kada pound.",
+      "drivers": [
+        "Panahon sa Brazil at Colombia",
+        "Imbentaryo at export",
+        "Pera at demand"
+      ],
+      "uses": [
+        "Inuming kape"
+      ]
+    },
+    "cocoa": {
+      "about": "Sinusundan ng cocoa futures ang presyo ng cocoa beans, nakalista sa US dollar kada metrikong tonelada.",
+      "drivers": [
+        "Ani sa Ivory Coast at Ghana",
+        "Sakit at panahon",
+        "Demand para sa tsokolate"
+      ],
+      "uses": [
+        "Tsokolate at kendi",
+        "Cosmetics"
+      ]
+    },
+    "cotton": {
+      "about": "Sinusundan ng cotton futures ang pandaigdigang presyo ng raw cotton, nakalista sa US dollar kada pound.",
+      "drivers": [
+        "Panahon sa US, India at China",
+        "Demand para sa tela",
+        "Presyo ng langis at pera"
+      ],
+      "uses": [
+        "Damit at tela"
+      ]
+    },
+    "bitcoin": {
+      "about": "Ang Bitcoin ang una at pinakamalaking cryptocurrency. Nagkakalakalan ito buong araw sa mga exchange at limitado sa 21 milyong coin ang suplay nito.",
+      "drivers": [
+        "Demand ng mamumuhunan at daloy ng ETF",
+        "Interest rate at gana sa panganib",
+        "Regulasyon at balita"
+      ]
+    },
+    "ethereum": {
+      "about": "Ang Ethereum ay blockchain para sa smart contract at aplikasyon, at ang coin nitong ether ang ikalawang pinakamalaking cryptocurrency.",
+      "drivers": [
+        "Paggamit ng mga aplikasyon ng Ethereum",
+        "Mga upgrade ng network at bayad",
+        "Damdamin ng merkado"
+      ]
+    },
+    "bnb": {
+      "about": "Ang BNB ang coin ng BNB Chain at ng ekosistema ng Binance exchange.",
+      "drivers": [
+        "Aktibidad at bayad sa exchange",
+        "Pagsunog ng token",
+        "Regulasyon"
+      ]
+    },
+    "xrp": {
+      "about": "Ang XRP ay cryptocurrency na ginagamit para sa mabilis na international payment sa XRP Ledger.",
+      "drivers": [
+        "Balita mula sa korte at regulator",
+        "Mga partnership sa bangko at pagbabayad",
+        "Damdamin ng merkado"
+      ]
+    },
+    "solana": {
+      "about": "Ang Solana ay mabilis na blockchain para sa aplikasyon at pagbabayad, at ang SOL ang coin nito.",
+      "drivers": [
+        "Aktibidad ng aplikasyon at token",
+        "Pagiging maaasahan ng network",
+        "Damdamin ng merkado"
+      ]
+    },
+    "cardano": {
+      "about": "Ang Cardano ay proof-of-stake na blockchain, at ang ADA ang coin nito.",
+      "drivers": [
+        "Progreso ng development",
+        "Staking",
+        "Damdamin ng merkado"
+      ]
+    },
+    "dogecoin": {
+      "about": "Nagsimula ang Dogecoin bilang biro na coin at naging isa sa pinakamaraming ikinakalakal na cryptocurrency.",
+      "drivers": [
+        "Atensyon sa social media",
+        "Damdamin ng merkado",
+        "Pagtanggap sa pagbabayad"
+      ]
+    },
+    "tron": {
+      "about": "Ang TRON ay blockchain na malawakang ginagamit sa paglilipat ng stablecoin, at ang TRX ang coin nito.",
+      "drivers": [
+        "Aktibidad ng paglilipat ng stablecoin",
+        "Bayad sa network",
+        "Damdamin ng merkado"
+      ]
+    },
+    "polkadot": {
+      "about": "Pinag-uugnay ng Polkadot ang maraming blockchain, at ang DOT ang coin nito.",
+      "drivers": [
+        "Development ng network",
+        "Staking",
+        "Damdamin ng merkado"
+      ]
+    },
+    "chainlink": {
+      "about": "Nagbibigay ang Chainlink ng real-world data sa mga blockchain, at ang LINK ang coin nito.",
+      "drivers": [
+        "Paggamit ng ibang aplikasyon",
+        "Mga partnership",
+        "Damdamin ng merkado"
+      ]
+    },
+    "litecoin": {
+      "about": "Ang Litecoin ay isa sa pinakamatandang cryptocurrency, na nilikha para sa mas mabilis na pagbabayad kaysa Bitcoin.",
+      "drivers": [
+        "Presyo ng Bitcoin",
+        "Pagtanggap sa pagbabayad",
+        "Damdamin ng merkado"
+      ]
+    },
+    "avalanche": {
+      "about": "Ang Avalanche ay mabilis na blockchain platform, at ang AVAX ang coin nito.",
+      "drivers": [
+        "Aktibidad ng aplikasyon",
+        "Mga upgrade ng network",
+        "Damdamin ng merkado"
+      ]
+    },
+    "sp500": {
+      "about": "Sinusubaybayan ng S&P 500 ang 500 sa pinakamalaking kumpanya sa US at ito ang pangunahing sukatan ng US stock market.",
+      "drivers": [
+        "Kita ng kumpanya",
+        "Interest rate at inflation",
+        "Balitang pang-ekonomiya at pampulitika"
+      ]
+    },
+    "nasdaq": {
+      "about": "Sinusubaybayan ng Nasdaq Composite ang libu-libong stock na nakalista sa Nasdaq, na may malaking timbang sa mga kumpanya ng teknolohiya.",
+      "drivers": [
+        "Kita ng kumpanya",
+        "Interest rate at inflation",
+        "Balitang pang-ekonomiya at pampulitika"
+      ]
+    },
+    "dow-jones": {
+      "about": "Sinusubaybayan ng Dow Jones Industrial Average ang 30 malalaking kumpanya sa US.",
+      "drivers": [
+        "Kita ng kumpanya",
+        "Interest rate at inflation",
+        "Balitang pang-ekonomiya at pampulitika"
+      ]
+    },
+    "ftse-100": {
+      "about": "Sinusubaybayan ng FTSE 100 ang 100 pinakamalaking kumpanyang nakalista sa London.",
+      "drivers": [
+        "Kita ng kumpanya",
+        "Interest rate at inflation",
+        "Balitang pang-ekonomiya at pampulitika"
+      ]
+    },
+    "dax": {
+      "about": "Sinusubaybayan ng DAX ang 40 malalaking kumpanyang Aleman na nakalista sa Frankfurt.",
+      "drivers": [
+        "Kita ng kumpanya",
+        "Interest rate at inflation",
+        "Balitang pang-ekonomiya at pampulitika"
+      ]
+    },
+    "cac-40": {
+      "about": "Sinusubaybayan ng CAC 40 ang 40 malalaking kumpanyang nakalista sa Paris.",
+      "drivers": [
+        "Kita ng kumpanya",
+        "Interest rate at inflation",
+        "Balitang pang-ekonomiya at pampulitika"
+      ]
+    },
+    "nikkei-225": {
+      "about": "Sinusubaybayan ng Nikkei 225 ang 225 malalaking kumpanyang nakalista sa Tokyo.",
+      "drivers": [
+        "Kita ng kumpanya",
+        "Interest rate at inflation",
+        "Balitang pang-ekonomiya at pampulitika"
+      ]
+    },
+    "hang-seng": {
+      "about": "Sinusubaybayan ng Hang Seng Index ang pinakamalalaking kumpanyang nakalista sa Hong Kong.",
+      "drivers": [
+        "Kita ng kumpanya",
+        "Interest rate at inflation",
+        "Balitang pang-ekonomiya at pampulitika"
+      ]
+    },
+    "shanghai": {
+      "about": "Sinusubaybayan ng Shanghai Composite ang lahat ng share na nakalista sa Shanghai Stock Exchange.",
+      "drivers": [
+        "Kita ng kumpanya",
+        "Interest rate at inflation",
+        "Balitang pang-ekonomiya at pampulitika"
+      ]
+    },
+    "nifty-50": {
+      "about": "Sinusubaybayan ng Nifty 50 ang 50 malalaking kumpanyang nakalista sa National Stock Exchange ng India.",
+      "drivers": [
+        "Kita ng kumpanya",
+        "Interest rate at inflation",
+        "Balitang pang-ekonomiya at pampulitika"
+      ]
+    },
+    "sensex": {
+      "about": "Sinusubaybayan ng Sensex ang 30 malalaking kumpanyang nakalista sa Bombay Stock Exchange.",
+      "drivers": [
+        "Kita ng kumpanya",
+        "Interest rate at inflation",
+        "Balitang pang-ekonomiya at pampulitika"
+      ]
+    },
+    "egx30": {
+      "about": "Sinusubaybayan ng EGX 30 ang 30 pinaka-aktibong kumpanya sa Egyptian Exchange.",
+      "drivers": [
+        "Kita ng kumpanya",
+        "Interest rate at inflation",
+        "Balitang pang-ekonomiya at pampulitika"
+      ]
+    },
+    "tasi": {
+      "about": "Sinusubaybayan ng Tadawul All Share Index ang lahat ng kumpanyang nakalista sa Saudi stock exchange.",
+      "drivers": [
+        "Kita ng kumpanya",
+        "Interest rate at inflation",
+        "Balitang pang-ekonomiya at pampulitika"
+      ]
+    },
+    "bist-100": {
+      "about": "Sinusubaybayan ng BIST 100 ang 100 pinakamalalaking kumpanya sa Borsa Istanbul.",
+      "drivers": [
+        "Kita ng kumpanya",
+        "Interest rate at inflation",
+        "Balitang pang-ekonomiya at pampulitika"
+      ]
+    },
+    "bovespa": {
+      "about": "Sinusubaybayan ng Bovespa ang mga pangunahing kumpanya sa B3 exchange ng Brazil.",
+      "drivers": [
+        "Kita ng kumpanya",
+        "Interest rate at inflation",
+        "Balitang pang-ekonomiya at pampulitika"
+      ]
+    },
+    "asx-200": {
+      "about": "Sinusubaybayan ng ASX 200 ang 200 pinakamalalaking kumpanya sa Australian exchange.",
+      "drivers": [
+        "Kita ng kumpanya",
+        "Interest rate at inflation",
+        "Balitang pang-ekonomiya at pampulitika"
+      ]
+    },
+    "tsx": {
+      "about": "Sinusubaybayan ng S&P/TSX Composite ang mga pangunahing kumpanya sa Toronto Stock Exchange.",
+      "drivers": [
+        "Kita ng kumpanya",
+        "Interest rate at inflation",
+        "Balitang pang-ekonomiya at pampulitika"
+      ]
+    },
+    "kospi": {
+      "about": "Sinusubaybayan ng KOSPI ang lahat ng common share sa Korea Exchange.",
+      "drivers": [
+        "Kita ng kumpanya",
+        "Interest rate at inflation",
+        "Balitang pang-ekonomiya at pampulitika"
+      ]
+    },
+    "euro-stoxx-50": {
+      "about": "Sinusubaybayan ng Euro Stoxx 50 ang 50 malalaking kumpanya sa euro area.",
+      "drivers": [
+        "Kita ng kumpanya",
+        "Interest rate at inflation",
+        "Balitang pang-ekonomiya at pampulitika"
+      ]
+    }
   }
- }
 }

@@ -1,1316 +1,1333 @@
 {
- "ui": {
-  "coins_title": "Pièces et unités d'or en {country} : valeur du contenu en or",
-  "rall": "Tout",
-  "dv_everything": "Tout",
-  "dv_scope_starter": "Métaux précieux, cryptomonnaies, énergie et devises",
-  "a1": "Le prix de {a} en {country} aujourd'hui est de {p} {cur} par {u}. C'est le cours spot mondial converti au dernier taux de change, mis à jour toutes les quelques minutes.",
-  "a1_bench": "Le prix de {a} affiché pour {country} est le référentiel mondial de gros converti au dernier taux de change : {p} {cur} par {u}. Ce n'est qu'un chiffre de référence, et non le prix de détail local, qui est déterminé localement.",
-  "a1_local": "Le prix de {a} en {country} aujourd'hui est de {p} {cur} par {u}. Il s'agit du prix local vérifié issu des données officielles de prix locaux ; le référentiel mondial, converti à titre de référence, est affiché séparément sur cette page.",
-  "calc_note": "Basé sur le cours mondial. Les boutiques paient moins que cela pour l'or d'occasion.",
-  "scrap_title": "Calculateur d'or de récupération",
-  "scrap_discount": "Remise du négociant %",
-  "scrap_melt": "Valeur de fonte",
-  "tax_title": "Calculateur de taxes et droits d'importation sur l'or",
-  "tax_type": "Type d'article",
-  "tax_bullion": "Lingots (barres et pièces)",
-  "tax_jewelry": "Bijoux",
-  "tax_duty": "Droits d'importation",
-  "tax_vat": "TVA",
-  "tax_total": "Total taxes incluses",
-  "tax_nodata": "Aucune donnée fiscale vérifiée pour cette sélection pour le moment.",
-  "vat_title": "Calculateur de TVA",
-  "vat_rate": "Taux de TVA %",
-  "vat_mode": "Type de prix",
-  "vat_incl": "TVA incluse",
-  "vat_excl": "TVA exclue",
-  "vat_net": "Prix sans TVA",
-  "vat_gross": "Prix avec TVA",
-  "dv_faq5_a": "Oui — l'offre Local ajoute des données de vente au détail par pays via /v1/local : taxes sur l'or et l'argent, droits d'importation, frais de fabrication et primes sur les lingots, chacun avec sa source officielle et sa date de vérification, pour les pays que vous choisissez. La plupart de ces pays ne sont vendus par aucune autre API.",
-  "contact": "Contact",
-  "calc_unit": "Unité",
-  "p_7d": "1 semaine",
-  "bigmac_h": "Prix du Big Mac",
-  "contact_ok": "Merci. Votre message a bien été envoyé.",
-  "u_cwt": "quintal",
-  "disclaimer": "Avertissement",
-  "dv_received": "Demande reçue.",
-  "roi_profit": "Gain ou perte",
-  "dv_free_approval": "(gratuit, approbation requise)",
-  "fc_target": "Objectif",
-  "dev_desc": "Utilisez nos cours dans votre propre application ou site. Les clés gratuites couvrent tous les actifs que nous suivons et sont limitées à 150 requêtes par mois. Merci de citer le site.",
-  "u_mbf": "1 000 pieds-planche",
-  "dv_ep_symbols": "Chaque symbole et si votre clé le couvre",
-  "calc_value": "Valeur estimée",
-  "calc_title": "Calculateur de valeur de l'or",
-  "title": "Prix de {a} en {country} aujourd'hui | par {u} en {cur}",
-  "global_vs_local": "Prix mondial vs. local",
-  "about": "À propos",
-  "dv_cat_precious": "Métaux précieux (or, argent, platine, palladium)",
-  "fc_ytd": "Depuis le début de l'année",
-  "ct_candles": "Bougies",
-  "chart_expand": "Agrandir le graphique",
-  "chart_close": "Quitter le plein écran",
-  "fc_bank": "Banque",
-  "footer_note": "Les prix sont indicatifs et peuvent être différés. Ce site ne constitue pas un conseil en investissement.",
-  "fc_h_q42026": "Moyenne du T4 2026",
-  "faq_title": "Questions fréquentes",
-  "dv_email": "E-mail",
-  "updated": "Mis à jour {t}",
-  "updated_label": "Mis à jour",
-  "wl_title": "Liste de suivi",
-  "wl_add": "Ajouter à la liste de suivi",
-  "wl_remove": "Retirer de la liste de suivi",
-  "wl_empty": "Vous ne suivez encore aucun actif. Ouvrez n'importe quelle page de prix et touchez l'étoile pour l'ajouter ici.",
-  "pwa_install": "Installer Radar Price",
-  "pwa_install_line": "Ajoutez l'application à votre écran d'accueil pour y accéder plus rapidement.",
-  "dismiss": "Ignorer",
-  "app_title": "Téléchargez l'app",
-  "app_sub": "Prix en direct, alertes et graphiques — sur votre écran d'accueil.",
-  "app_ios_steps": "Dans Safari, touchez l'icône Partager, puis « Sur l'écran d'accueil ».",
-  "app_android_steps": "Dans le menu du navigateur (⋮), touchez « Installer l'application » ou « Ajouter à l'écran d'accueil ».",
-  "push_btn": "Me prévenir",
-  "push_note": "Nous enverrons une notification à cet appareil lorsque le prix franchira votre objectif. Aucun compte ni e-mail requis.",
-  "push_saved": "Alerte enregistrée. Nous préviendrons cet appareil une fois lorsque le prix franchira votre objectif.",
-  "push_err": "Impossible d'enregistrer l'alerte. Vérifiez le prix et réessayez.",
-  "push_denied": "Les notifications sont bloquées. Autorisez les notifications pour ce site dans les réglages de votre navigateur, puis réessayez.",
-  "push_unsupported": "Ce navigateur ne prend pas en charge les notifications de l'appareil.",
-  "push_mine": "Vos alertes sur cet appareil",
-  "push_del": "Supprimer l'alerte",
-  "push_digest": "Résumé quotidien des prix",
-  "push_digest_note": "Une courte notification chaque matin avec les prix que vous suivez — ou les plus fortes variations du jour si vous n'avez pas encore d'alertes.",
-  "push_digest_title": "Votre résumé quotidien",
-  "push_digest_body": "Prix actuels : {items}",
-  "karat": "Carat",
-  "u_kilo": "kilo",
-  "global_price": "Prix mondial",
-  "local_price": "Prix local",
-  "benchmark_reference": "Indice mondial (prix de gros) — converti à titre de référence",
-  "dev_request": "Obtenir une clé API gratuite",
-  "used_title": "{a} d'occasion et de récupération : prix de rachat au gramme en {cur}",
-  "bar_buy": "Achat chez le revendeur",
-  "bars_title": "Lingots et pièces de {a} : prix d'achat et de vente en {cur}",
-  "nw_news_sub": "Titres du World Gold Council, de la LBMA et du Silver Institute, chacun lié à sa source.",
-  "dv_k_precious": "métaux précieux",
-  "conv_to": "Vers",
-  "lpg": "GPL (autogaz)",
-  "nav_calc": "Calculateurs",
-  "developers": "API pour développeurs",
-  "source_note": "Source : {s}. Les cours sont indicatifs et peuvent être différés.",
-  "dv_plan_label": "Offre",
-  "perf_title": "Performance",
-  "u_share": "action",
-  "dv_cat_index": "Indices boursiers",
-  "dv_need": "De quoi avez-vous besoin ?",
-  "fc_context": "L'or en contexte",
-  "r1w": "1S",
-  "dv_pending": "En attente d'approbation. Conservez l'ID de votre demande {id} et votre code de statut {token} pour vérifier plus tard.",
-  "r1m": "1M",
-  "elec_note": "Prix moyen du kWh pour les ménages, toutes taxes comprises",
-  "water_h": "Eau des ménages",
-  "per_m3": "par mètre cube (m³)",
-  "water_note": "Tarif résidentiel publié par mètre cube ; la base (tranche, assainissement, taxes) est indiquée dans la ligne de source",
-  "cs_water_q": "Combien coûte l'eau des ménages en {country} ?",
-  "cs_water_a": "Les ménages en {country} paient {water} par mètre cube au tarif résidentiel publié ({period} ; source : {src}).",
-  "lpg_cyl_h": "Bouteille de gaz de cuisson GPL",
-  "per_cylinder": "par bouteille de {kg} kg",
-  "lpg_cyl_note": "Prix publié pour une bouteille de recharge de la taille indiquée ; la consigne et la livraison peuvent être en supplément",
-  "cs_lpgcyl_q": "Combien coûte une bouteille de GPL en {country} ?",
-  "cs_lpgcyl_a": "Une bouteille de GPL de {kg} kg en {country} coûte {price} au prix publié ({period} ; source : {src}).",
-  "cookies": "Politique relative aux cookies",
-  "col_gram": "Au gramme",
-  "u_mmbtu": "MMBtu",
-  "rates_page_title": "Taux de change et convertisseur en {country}",
-  "drivers_title": "Ce qui fait bouger le cours",
-  "dv_faq1_q": "L'API de prix est-elle vraiment gratuite ?",
-  "fc_note": "Une prévision est l'estimation de son auteur selon les hypothèses qu'il énonce, pas une promesse. Les banques révisent ces objectifs au cours de l'année, et ces révisions font partie du tableau.",
-  "dv_cat_crypto": "Cryptomonnaies",
-  "unit_label": "Unité",
-  "dv_k_index": "indices",
-  "dv_k_agri": "agriculture",
-  "nav_rates": "Devises",
-  "nw_targets_sub": "Ce que les grandes banques attendent pour l'or — suivi avec sources et dates.",
-  "dv_permin": "Par minute",
-  "est_note": "Estimation uniquement. Les boutiques diffèrent selon les taxes, les façons et les marges.",
-  "dv_cat_energy": "Énergie (pétrole, gaz, carburants)",
-  "col_7d": "7 jours",
-  "costs_note": "Ces chiffres évoluent lentement, sont mis à jour tous les quelques mois et ne sont affichés que lorsqu'une source publiée existe.",
-  "geo_ask": "Afficher les prix de {country} en {cur} ?",
-  "nw_targets_link": "Page complète des prévisions",
-  "cat_agri": "Agriculture",
-  "u_gallon": "gallon",
-  "dv_purpose": "Que comptez-vous développer ? (facultatif)",
-  "dv_endpoint": "Point de terminaison",
-  "fc_desc": "Ce que les grandes banques prévoient pour le prix de l'or : chaque objectif publié avec sa source et sa date, la variation implicite par rapport au prix actuel et la fourchette de l'or sur 52 semaines.",
-  "cat_forex": "Paires de devises",
-  "dv_paywith": "Payer avec",
-  "dv_faq_title": "Questions fréquentes",
-  "alerts_cta": "Créer une alerte",
-  "nw_updated": "Mis à jour {t}",
-  "col_24h": "24 h",
-  "costs_source": "Source : {src}",
-  "dv_plan": "Offre",
-  "elec_h": "Électricité des ménages",
-  "fc_hi52": "Plus haut sur 52 semaines",
-  "bar_prem": "Prime sur le spot",
-  "nav_dev": "Développeurs",
-  "petrol95": "Essence (SP95)",
-  "alert_submit": "Créer l'alerte",
-  "desc_idx": "Valeur en direct de l'indice {a}, variation quotidienne et graphique des cours. Mis à jour toutes les quelques minutes.",
-  "p_30d": "1 mois",
-  "dv_approved": "Approuvée. Votre clé API :",
-  "fc_h_end2026": "Fin 2026",
-  "tail_title": "Cours de {a} aujourd'hui | valeur et graphique en direct",
-  "cat_industrial": "Métaux industriels",
-  "bigmac_note": "Un Big Mac en {country}, un moyen simple de comparer le coût de la vie",
-  "u_gram": "gramme",
-  "fc_lo52": "Plus bas sur 52 semaines",
-  "rates_desc": "Taux de change en direct des principales devises mondiales par rapport à {cur}, avec un convertisseur de devises.",
-  "curr_title": "Taux de change en direct — les 166 devises par rapport au dollar américain",
-  "curr_desc": "Taux de change en direct des 166 devises par rapport au dollar américain, avec un convertisseur de devises.",
-  "mg_add": "Ajouter une détention",
-  "mg_asset": "Métal",
-  "mg_bar": "lingot",
-  "mg_buy_cur": "Devise d'achat",
-  "mg_buy_date": "Date d'achat (facultatif)",
-  "mg_buy_price": "Prix d'achat (facultatif)",
-  "mg_cancel": "Annuler",
-  "mg_cost_unknown": "Aucun prix d'achat enregistré",
-  "mg_delete": "Supprimer",
-  "mg_desc": "Suivez vos détentions d'or, d'argent, de platine et de palladium aux prix en direct : valeur totale, coût d'achat et gain ou perte. Enregistré uniquement sur votre appareil, sans compte et sans envoi de données.",
-  "mg_display_cur": "Afficher les valeurs en",
-  "mg_edit": "Modifier",
-  "mg_empty": "Aucune détention pour le moment. Ajoutez votre première pièce d'or ou d'argent ci-dessus pour voir ce qu'elle vaut aujourd'hui.",
-  "mg_export": "Exporter",
-  "mg_gain": "Gain / perte",
-  "mg_holdings": "Vos détentions",
-  "mg_import": "Importer",
-  "mg_import_err": "Ce fichier n'a pas pu être lu comme un export Mon Or.",
-  "mg_karat": "Carat",
-  "mg_label": "Libellé (facultatif)",
-  "mg_label_ph": "ex. le bracelet de grand-mère",
-  "mg_melt_note": "Les valeurs utilisent le prix de fonte (spot) en direct, avant primes des négociants, frais de façon et taxes.",
-  "mg_nav": "Mon Or",
-  "mg_partial": "Certains prix sont indisponibles, le total couvre donc {n} détentions sur {m}.",
-  "mg_preset": "Pièce / lingot",
-  "mg_preset_custom": "Poids personnalisé",
-  "mg_prices_link": "Voir les prix en boutique du jour dans votre pays",
-  "mg_privacy": "Privé par conception : vos détentions sont conservées uniquement dans ce navigateur, sur votre appareil. Rien n'est envoyé à nos serveurs et il n'y a aucun compte.",
-  "mg_ratio": "Ratio de valeur or : argent",
-  "mg_save": "Enregistrer",
-  "mg_tag": "Que vaut votre or aujourd'hui ? Ajoutez les pièces que vous possédez et voyez leur valeur en direct, ce que vous avez payé et votre gain ou perte, mis à jour chaque minute.",
-  "mg_title": "Mon Or — Valeur en direct de vos détentions d'or et d'argent",
-  "mg_total_cost": "Coût d'achat",
-  "mg_total_value": "Valeur totale",
-  "mg_unavailable": "Prix indisponible",
-  "mg_unit_g": "grammes",
-  "mg_unit_oz": "onces troy",
-  "mg_weight": "Poids",
-  "history_note": "L'historique est construit à partir des clôtures quotidiennes.",
-  "u_tola": "tola",
-  "u_g10": "10 gramme",
-  "dv_status": "Statut : {status}",
-  "conv_result": "{amount} {from} = {value} {to}",
-  "nw_news_h": "Du côté du secteur",
-  "alerts_title": "Alertes de prix",
-  "markets_title": "Métaux, énergie, agriculture et crypto",
-  "alert_ok": "Alerte enregistrée. Nous vous enverrons un e-mail une seule fois lorsque le cours atteindra votre objectif.",
-  "sample_note": "Données d'exemple",
-  "title_idx": "Indice {a} aujourd'hui | valeur en direct et graphique",
-  "dv_card": "Carte / PayPal (dans le monde entier)",
-  "nav_compare": "Comparer",
-  "dv_faq6_q": "Puis-je obtenir des données historiques ?",
-  "fc_table": "Prévisions des banques sur le prix de l'or",
-  "dv_intro": "Utilisez nos prix dans votre application, votre feuille de calcul, votre bot ou votre site web. JSON via HTTPS, 5 ans d'historique quotidien, 166 devises. Demandez une clé gratuite ci-dessous ; les offres payantes relèvent les limites, et Pro, Business et Local débloquent toutes les catégories — y compris les prix industriels, agricoles, boursiers et d'indices que la plupart des API ne vendent pas.",
-  "about_commodity": "{a} est une matière première négociée sur les marchés. Son cours suit l'offre, la demande, la météo, les devises et l'actualité. La page affiche le dernier cours, la variation sur différentes périodes et le cours dans d'autres devises.",
-  "used_col": "Rachat au gramme",
-  "ladder_title": "Lingots de {a} par poids : valeur de fonte et prix estimé en boutique en {cur}",
-  "shop_title": "Acheter du {a} neuf ou vendre de l'occasion : prix en boutique au gramme en {cur}",
-  "gp_title": "Prix local du gramme d'or sur le marché en {country}",
-  "gp_board": "Prix local du marché",
-  "gp_diff": "Écart par rapport au cours spot",
-  "gp_note_excl": "Les prix affichés n'incluent ni {term} — les frais de fabrication que les boutiques ajoutent par pièce — ni les taxes. L'écart compare le prix affiché au prix du gramme dérivé aujourd'hui du cours spot.",
-  "gp_note_incl": "Les prix affichés incluent {term} (les frais de fabrication). L'écart compare le prix affiché au prix du gramme dérivé aujourd'hui du cours spot.",
-  "gp_range": "{term} habituel : {range}.",
-  "gp_faq_q": "Quel est le prix local du gramme d'or sur le marché en {country} ?",
-  "gp_faq_a": "Le prix affiché du gramme {k}K en {country} est de {p} {cur} au {date} ({src}), avant {term} et taxes.",
-  "cs_fuel_q": "Combien coûte {fuel} en/au {country} ?",
-  "cs_fuel_a": "Un litre de {fuel} coûte {price} en/au {country}, soit environ {usd} dollars américains. Le chiffre provient de {src}, au {date}, converti au taux de change actuel.",
-  "cs_fuel_h": "Prix des carburants en/au {country} par type",
-  "an_title": "Prix officiel administré de {asset} en/au {country}",
-  "an_line": "{label} : {price} {cur} par {unit} ({season}). Source : {src}, {date}.",
-  "an_note": "Il s'agit d'un prix administré fixé par les autorités, et non d'un prix de marché. La référence mondiale ci-dessus est un prix de gros converti à titre de comparaison ; ce n'est pas le prix en/au {country}.",
-  "an_faq_q": "Quel est le prix officiel de {asset} en/au {country} ?",
-  "u_quintal": "quintal (100 kg)",
-  "u_ardeb": "ardeb (150 kg)",
-  "kerosene": "Kérosène",
-  "est_median_making": "Base d'estimation mondiale : frais de fabrication médians {p} %.",
-  "est_median_used": "Base d'estimation mondiale : décote médiane pour l'or d'occasion {p} %.",
-  "est_size_note": "Les tailles sans prime documentée (demi-once, tola) n'affichent que la valeur de fonte.",
-  "roi_now": "Cours actuel",
-  "dv_free_word": "Gratuit",
-  "calc_karat": "Carat",
-  "u_sheet": "feuille",
-  "used_note": "Les bijoux d'occasion sont généralement rachetés en dessous du prix neuf. Ce sont des estimations indicatives.",
-  "today": "aujourd'hui",
-  "u_bushel": "boisseau",
-  "dv_faq2_a": "Les contrats à terme, les actions et les indices sont actualisés environ toutes les 15 minutes, les principales cryptomonnaies en temps quasi réel, et certains métaux industriels toutes les quelques heures. Aucune offre ne propose de données tick par tick. Chaque réponse inclut l'heure de mise à jour.",
-  "per": "par {u}",
-  "dv_maxage": "Âge maximal des données",
-  "tail_list_desc": "Cours en direct d'actions internationales, d'autres cryptomonnaies, de paires de devises et de matières premières supplémentaires, avec graphiques et performances.",
-  "dv_req_id": "ID de la demande",
-  "dv_price": "Prix",
-  "coin_weight": "Poids",
-  "geo_yes": "Oui, changer",
-  "coins_note": "Contenu en or uniquement, au cours spot en temps réel. Les prix des revendeurs incluent les primes, la façon et les taxes, ils sont donc plus élevés.",
-  "alert_above": "Monte au-dessus de",
-  "nav_coins": "Pièces et unités",
-  "dv_faq3_q": "Quels actifs sont couverts ?",
-  "dv_crypto": "Cryptomonnaies (USDT, BTC, ETH...)",
-  "fc_drivers": "Sur quoi reposent les prévisions",
-  "dv_baseurl": "URL de base",
-  "cmp_page_title": "Comparer les cours et ratios en {country}",
-  "costs_desc": "Derniers prix à la pompe, tarif de l'électricité des ménages et prix du Big Mac en {country}, en {cur}, avec les sources.",
-  "dv_contact_us": "contactez-nous",
-  "conv_amount": "Montant",
-  "cmp_title": "Comparer deux actifs",
-  "contact_email": "Votre e-mail",
-  "roi_title": "Calculateur de gains",
-  "alert_below": "Descend sous",
-  "alert_dir": "Direction",
-  "dv_ep_rates": "Taux de change de 166 devises par rapport à USD, mis à jour toutes les heures",
-  "delayed": "Différé",
-  "dv_quick": "Démarrage rapide",
-  "zakat_nisab_gold": "Nisab de l'or (85 grammes)",
-  "fc_h_end2027": "Fin 2027",
-  "nw_targets_h": "Prévisions des banques sur l'or",
-  "list_title": "Cours des métaux, de l'énergie, des matières premières et des cryptos en {country}",
-  "u_m3": "mètre cube",
-  "costs_asof": "Données au {date}",
-  "nav_all": "Marchés",
-  "units_title": "Convertisseur d'unités",
-  "dv_k_energy": "énergie",
-  "nw_desc": "Briefing quotidien du marché, calculé à partir des prix en direct, des prévisions des banques sur l'or et des titres du World Gold Council, de la LBMA et du Silver Institute.",
-  "cmp_ratio": "Ratio (premier divisé par second)",
-  "dv_wrong": "Une erreur s'est produite. Veuillez réessayer.",
-  "calc_page_title": "Calculateur d'or et de zakat en {country}",
-  "dv_req_free": "Demander une clé gratuite",
-  "fc_h_h22026": "Second semestre 2026",
-  "dev_title": "API de cours gratuite",
-  "zakat_title": "Zakat sur l'or et l'argent",
-  "cat_less": "Afficher moins",
-  "fuel_h": "Prix des carburants",
-  "uses_title": "À quoi ça sert",
-  "calc_tools_desc": "Calculateurs de valeur de l'or, zakat, gains et unités.",
-  "nw_brief_sub": "Calculé à partir de nos propres données de prix — aucun avis, juste les chiffres.",
-  "dev_get": "Obtenir la clé",
-  "units_value": "Valeur",
-  "cat_energy": "Énergie",
-  "bar_sell": "Revente",
-  "desc": "Cours en direct de {a} en {country} en {cur} : au gramme, à l'once et au kilo, graphique des prix et prix mondial vs. local. Mis à jour toutes les quelques minutes.",
-  "u_rate": "taux",
-  "diesel": "Diesel",
-  "dv_notfound": "Introuvable. Vérifiez l'ID et le code.",
-  "about_stock": "Les actions de {a} se négocient en {c}. La page affiche le dernier cours différé, la variation du jour et sur des périodes plus longues, ainsi que le même cours converti dans d'autres devises.",
-  "dev_usage": "Envoyez la clé dans l'en-tête x-api-key.",
-  "fc_horizon": "Horizon",
-  "range52": "Fourchette sur 52 semaines",
-  "zakat_gold_g": "Votre or, en grammes (équivalent 24K)",
-  "per_litre": "par litre",
-  "u_lb": "livre",
-  "dv_returns": "Renvoie",
-  "dv_scope_all": "Tous les actifs",
-  "tail_desc": "Cours en direct de {a} avec graphique et performance sur 1 semaine, 1 mois, 1 an et plus. Mis à jour toutes les quelques minutes.",
-  "u_coin": "pièce",
-  "atl": "Plus bas de nos données",
-  "karat_title": "{a} par carat",
-  "rates_title": "Taux de change par rapport à {cur}",
-  "u_point": "points",
-  "u_ton": "tonne métrique",
-  "tail_list_title": "Actions, cryptomonnaies, paires de devises et autres matières premières",
-  "dv_cat_forex": "Paires de devises",
-  "q1": "Quel est le prix de {a} en {country} aujourd'hui ?",
-  "list_desc": "Cours en direct de l'or, de l'argent, du platine, du cuivre, du pétrole, du gaz, du blé, du café, des indices boursiers, du Bitcoin et plus en {cur}.",
-  "dv_faq4_q": "Comment fonctionnent les offres payantes ?",
-  "units_to": "En",
-  "dv_cat_stock": "Actions",
-  "p_1y": "1 an",
-  "nw_title": "Actualités du marché et briefing quotidien",
-  "dev_err": "Impossible de créer la clé. Vérifiez l'e-mail et réessayez.",
-  "r1y": "1A",
-  "dv_syms_label": "Ou des actifs spécifiques (symboles séparés par des virgules, par ex. GOLD, SILVER, BTC)",
-  "hist_change": "Variation",
-  "contact_err": "Impossible d'envoyer le message. Veuillez réessayer plus tard.",
-  "dv_cat_agri": "Agriculture (blé, café, sucre...)",
-  "about_crypto": "{a} est une cryptomonnaie. Son cours se forme en continu sur les plateformes d'échange et peut changer très vite. La page affiche le cours en direct, la variation sur différentes périodes et le cours dans d'autres devises.",
-  "est_retail": "Prix de détail estimé, façon incluse",
-  "nw_brief_h": "Briefing du marché du jour",
-  "share_btn": "Partager",
-  "brief_movers": "Plus fortes variations",
-  "card_visit": "Visiter Radar Price",
-  "card_browse": "Parcourir tous les prix en direct",
-  "purity": "Pureté",
-  "coin_value": "Valeur de l'or",
-  "bar_size": "Poids",
-  "alert_email": "Votre e-mail",
-  "geo_no": "Non merci",
-  "dv_assets_col": "Actifs",
-  "language": "Langue",
-  "fc_ath": "Record historique",
-  "dv_plans": "Offres",
-  "ct_line": "Ligne",
-  "dv_reqmo": "Requêtes / mois",
-  "dv_faq5_q": "Puis-je obtenir les prix des boutiques locales plutôt que les seuls prix mondiaux ?",
-  "p_90d": "3 mois",
-  "nw_source": "Source",
-  "dv_ep_chart": "Historique quotidien (valeur, ouverture, plus haut, plus bas)",
-  "per_kwh": "par kWh",
-  "a2": "Les boutiques ajoutent au cours spot mondial les frais de façon, les taxes, les droits d'importation et leur marge de revendeur. Le prix de détail en {country} est donc généralement plus élevé.",
-  "coin_fine": "Titre",
-  "p_5y": "5 ans",
-  "terms": "Conditions d'utilisation",
-  "conv_title": "Convertisseur de devises",
-  "cmp_now": "Maintenant",
-  "calc_weight": "Poids",
-  "coins_desc": "Valeur du contenu en or des pièces populaires et des unités d'or locales en {country}, en {cur}, selon le cours de l'or en temps réel.",
-  "dv_supported": "Actifs pris en charge",
-  "contact_msg": "Message",
-  "contact_send": "Envoyer",
-  "theme": "Thème",
-  "alert_target": "Cours visé ({cur})",
-  "zakat_below": "En dessous du nisab : aucun zakat n'est dû sur ce montant.",
-  "dev_key": "Votre clé API (enregistrez-la maintenant, elle n'est affichée qu'une fois)",
-  "price": "Prix",
-  "related_title": "Recherches populaires",
-  "fc_current": "Prix de l'or aujourd'hui",
-  "fc_implied": "Variation implicite",
-  "country": "Pays",
-  "dv_headers_note": "En-têtes présents dans chaque réponse : X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Au-delà de la limite, vous recevez HTTP 429. Veuillez mettre les réponses en cache et mentionner le site comme source.",
-  "retail_basis": "Basé sur {n} sources locales, vérifié {d}.",
-  "hist_close": "Clôture",
-  "currencies_title": "Prix de {a} dans d'autres devises",
-  "cat_crypto": "Crypto",
-  "rates_sub": "Taux moyens du marché, mis à jour toutes les heures",
-  "roi_buy": "Prix d'achat",
-  "fc_faq1_a": "Il n'existe pas de prévision unique. Les banques suivies ci-dessus publient des objectifs de {low} à {high} dollars américains l'once troy pour la fin 2026, chacun selon des hypothèses différentes sur les achats des banques centrales, les taux d'intérêt et le dollar.",
-  "cmp_a": "Premier actif",
-  "fc_published": "Publié",
-  "dv_faq2_q": "À quel point les données sont-elles récentes ?",
-  "fc_faq2_a": "Souvent pas exactement. En 2025, les objectifs publiés par les banques étaient inférieurs au niveau auquel l'or a réellement terminé l'année. Considérez chaque objectif comme le scénario d'une banque et suivez la façon dont il est révisé.",
-  "cmp_desc": "Comparez deux actifs quelconques : le ratio entre eux au fil du temps, par exemple le ratio or/argent.",
-  "dv_k_industrial": "métaux industriels",
-  "markets_sub": "Cours en direct en {cur}",
-  "dv_getkey": "Obtenir une clé",
-  "cmp_b": "Second actif",
-  "dv_ep_overview": "Dernier prix, variation quotidienne, performance (de 1 semaine à 5 ans), fourchette sur 52 semaines et sur toute la période, graphique sparkline sur 7 jours pour chaque actif de votre périmètre",
-  "ath": "Plus haut de nos données",
-  "fc_faq2_q": "Les prévisions des banques sur l'or se réalisent-elles ?",
-  "cat_more": "Afficher plus",
-  "roi_amount": "Quantité",
-  "calc_page_desc": "Calculez la valeur de votre or selon le poids et le carat en {cur}, et vérifiez le zakat sur l'or et l'argent avec les cours du jour.",
-  "col_ounce": "À l'once",
-  "u_ounce": "once",
-  "alert_title": "Recevoir une alerte de cours",
-  "dev_email": "Votre e-mail",
-  "dv_faq3_a": "{n} actifs : {list}, plus les taux de change pour 166 devises.",
-  "dv_scope_local": "Tous les actifs + prix locaux par pays",
-  "dv_continue": "Continuer vers le paiement",
-  "zakat_silver_g": "Votre argent, en grammes",
-  "dv_rejected": "Refusée. {note}",
-  "dv_k_stock": "actions",
-  "dv_status_code": "Code de statut",
-  "contact_name": "Votre nom",
-  "since": "Historique depuis {d}",
-  "zakat_note": "Le zakat est dû sur les biens détenus pendant une année lunaire au-delà du nisab. Ce guide est indicatif ; interrogez un savant pour votre cas.",
-  "dv_faq1_a": "Oui. L'offre Free couvre chaque actif que nous suivons — y compris les matières premières de niche que la plupart des API de prix ne proposent pas du tout — avec 150 requêtes par mois. Les clés gratuites sont approuvées manuellement, généralement sous un jour, et nous vous demandons de mentionner le site comme source.",
-  "dv_title": "API gratuite de prix pour l'or, les métaux, les cryptomonnaies, les matières premières, les actions et les devises",
-  "dv_plans_note": "Les prix sont en USD par mois et peuvent changer. Les clés gratuites doivent être approuvées ; les clés payantes s'activent automatiquement une fois le paiement confirmé. Pour Enterprise ou des limites supérieures :",
-  "dv_app_note": "Les offres payantes ne sont pas vendues dans l'application. Pour vous abonner ou renouveler votre abonnement, ouvrez la page des développeurs sur notre site web — votre offre et votre clé API y sont exactement les mêmes.",
-  "dv_app_btn": "Ouvrir le site web",
-  "contact_title": "Écrivez-nous",
-  "units_from": "De",
-  "conv_from": "De",
-  "zakat_due": "Zakat dû (2,5 %)",
-  "q3": "À quelle fréquence le prix est-il mis à jour ?",
-  "alert_privacy": "Nous utilisons votre e-mail uniquement pour envoyer cette alerte.",
-  "a3": "Les cours du marché en direct sont actualisés toutes les quelques minutes. Les prix sans flux en direct sont mis à jour manuellement et affichent l'heure de leur dernière mise à jour.",
-  "cs_faq1_q": "Quel est le prix de l'essence en {country} ?",
-  "cs_faq1_a": "Un litre d'essence (SP95) coûte {petrol} en {country}, soit environ {usd} dollars américains. Ce chiffre provient de {src}, au {date}, converti au taux de change actuel.",
-  "cs_faq2_q": "Combien coûte l'électricité des ménages en {country} ?",
-  "cs_faq2_a": "Les ménages en {country} paient en moyenne {elec} par kWh, toutes taxes comprises ({period} ; source : {src}).",
-  "cs_faq3_q": "Combien coûte un Big Mac en {country} ?",
-  "cs_faq3_a": "Un Big Mac coûte {price} en {country}, soit environ {usd} dollars américains (indice Big Mac de The Economist, {date}). C'est un moyen simple de comparer le coût de la vie entre pays.",
-  "cs_faq4_q": "À quelle fréquence ces prix sont-ils mis à jour ?",
-  "cs_faq4_a": "Les prix des carburants, de l'électricité et du Big Mac évoluent lentement : ils sont donc actualisés tous les quelques mois, et chaque chiffre n'est affiché que lorsqu'une source publiée existe, avec sa date et sa source indiquées sur cette page.",
-  "cn_faq1_q": "Quelle est la valeur en or des pièces en {country} aujourd'hui ?",
-  "cn_faq1_a": "Chaque pièce ci-dessus est évaluée selon sa teneur en or pur, au cours spot en temps réel. Un gramme d'or pur vaut aujourd'hui {gram} en {country}, et le tableau multiplie le poids d'or pur de chaque pièce par cette valeur.",
-  "cn_faq2_q": "Pourquoi les revendeurs facturent-ils plus que les valeurs affichées ici ?",
-  "cn_faq2_a": "Les valeurs de cette page ne comptent que la teneur en or, au cours spot en temps réel. Les prix des revendeurs ajoutent les primes, les frais de façon et les taxes, ils sont donc plus élevés.",
-  "cn_faq3_q": "Comment la valeur en or d'une pièce est-elle calculée ?",
-  "cn_faq3_a": "Le poids de la pièce est multiplié par son titre pour obtenir sa teneur en or pur en grammes, et ce poids est évalué au cours de l'or en temps réel par gramme.",
-  "rt_faq1_q": "Quel est le taux de change du dollar américain en {country} aujourd'hui ?",
-  "rt_faq1_a": "Un dollar américain équivaut à {usd} {cur} au taux moyen du marché du jour. Utilisez le convertisseur ci-dessus pour convertir n'importe quel montant entre les devises listées sur cette page.",
-  "rt_faq2_q": "Qu'est-ce que le taux de change moyen du marché ?",
-  "rt_faq2_a": "C'est le point médian entre les cours d'achat et de vente d'une devise sur le marché mondial — le taux auquel les banques traitent entre elles. Les banques et les bureaux de change ajoutent une marge, le taux que vous obtenez lorsque vous changez réellement de l'argent est donc moins favorable.",
-  "rt_faq3_q": "À quelle fréquence ces taux de change sont-ils mis à jour ?",
-  "rt_faq3_a": "Les taux de change de cette page sont des taux moyens du marché, mis à jour toutes les heures.",
-  "cl_faq1_q": "Comment calculer la valeur de mon or en {country} ?",
-  "cl_faq1_a": "Saisissez le poids et le nombre de carats dans le calculateur d'or ci-dessus. Il évalue votre or à partir du cours mondial en temps réel — actuellement {p} {cur} par {u} pour l'or 24 carats — ajusté selon la pureté du carat que vous choisissez.",
-  "cl_faq2_q": "Quel montant de zakat est dû sur l'or et l'argent ?",
-  "cl_faq2_a": "La zakat représente 2,5 % de la valeur ; elle est due lorsque votre or atteint le nisab de 85 grammes — 595 grammes pour l'argent — et que vous l'avez détenu pendant une année lunaire. Le calculateur de zakat ci-dessus la calcule à partir des prix du jour. Ceci est un guide indicatif ; interrogez un savant pour votre cas.",
-  "cl_faq3_q": "Pourquoi une boutique propose-t-elle moins que la valeur du calculateur ?",
-  "cl_faq3_a": "Le calculateur repose sur le cours spot mondial. Les boutiques paient moins que cela pour l'or d'occasion, car elles déduisent les frais de façon et leur propre marge.",
-  "dev_purpose": "Qu'allez-vous créer ?",
-  "about_index": "{a} mesure la performance d'un panier d'actions. Sa valeur s'exprime en points et évolue avec les cours des sociétés qui le composent.",
-  "dv_ep_usage": "Votre offre, votre périmètre et votre utilisation du jour",
-  "dv_your_request": "Votre demande",
-  "fc_title": "Prévisions du prix de l'or",
-  "hist_date": "Date",
-  "roi_pct": "Rendement",
-  "coin_pure": "Or pur",
-  "dv_k_forex": "paires de devises",
-  "dv_cat_industrial": "Métaux industriels (cuivre, nickel, zinc, lithium...)",
-  "cat_precious": "Métaux précieux",
-  "hist_title": "Historique des prix",
-  "cat_index": "Indices boursiers",
-  "alerts_desc": "Soyez averti quand le prix atteint votre objectif, sur votre téléphone ou par e-mail.",
-  "r1d": "1J",
-  "costs_title": "Coût de la vie en {country} : carburant, électricité et prix du Big Mac",
-  "alert_err": "Impossible d'enregistrer l'alerte. Vérifiez l'e-mail et le cours, puis réessayez.",
-  "fc_source": "Source",
-  "local_estimate": "Estimation locale",
-  "r5y": "5A",
-  "dv_k_crypto": "cryptomonnaies",
-  "dv_faq6_a": "Oui, un historique quotidien jusqu'à environ 5 ans pour la plupart des actifs via /v1/chart.",
-  "u_barrel": "baril",
-  "p_ytd": "Depuis le début de l'année",
-  "cat_construction": "Matériaux de construction",
-  "privacy": "Politique de confidentialité",
-  "cat_stock": "Actions",
-  "search_btn": "Rechercher",
-  "search_country": "Rechercher Pays",
-  "about_forex": "{a} indique combien de la seconde devise une unité de la première permet d'acheter. Les taux évoluent avec les taux d'intérêt, l'inflation, le commerce et l'actualité économique des deux pays.",
-  "dv_desc": "API JSON gratuite et payante avec les prix en direct et l'historique sur 5 ans pour l'or, l'argent, les métaux industriels, le pétrole, les cultures, 39 cryptomonnaies, les actions, les indices et 166 devises. Demandez une clé gratuite en une minute.",
-  "q2": "Pourquoi le prix local est-il différent du prix mondial ?",
-  "nav_costs": "Coûts",
-  "dv_awaiting": "En attente de la confirmation du paiement. Vérifiez à nouveau dans une minute.",
-  "bars_note": "Prix typiques des revendeurs, basés sur le cours mondial plus la prime habituelle. Les prix réels varient selon la boutique et le jour.",
-  "search_ph": "Rechercher, ex. prix de {a} en {country}…",
-  "fc_faq1_q": "Quelle est la prévision du prix de l'or pour 2026 ?",
-  "dv_faq4_a": "Choisissez une offre et les catégories dont vous avez besoin, payez par carte (dans le monde entier) ou en cryptomonnaies, et votre clé est activée automatiquement lorsque le paiement est confirmé.",
-  "about_title": "À propos de {a}",
-  "zakat_nisab_silver": "Nisab de l'argent (595 grammes)",
-  "dev_endpoints": "Points d'accès",
-  "dv_check": "Vérifier le statut",
-  "dv_spec": "Spécification OpenAPI",
-  "nw_empty": "Les titres sont indisponibles pour le moment — veuillez réessayer dans quelques instants.",
-  "app_dl_cta": "Téléchargez l’application — touchez ici",
-  "app_dl_pc": "Pour cet ordinateur",
-  "app_dl_phone": "Version mobile",
-  "app_dl_pc_steps": "Pour l’installer sur cet ordinateur : ouvrez le menu de votre navigateur et choisissez « Installer l’application » — ou cliquez sur l’icône d’installation à l’extrémité droite de la barre d’adresse.",
-  "app_dl_qr": "Pointez l’appareil photo de votre téléphone vers le code pour obtenir l’application",
-  "methodology": "Méthodologie et sources de données",
-  "spec_title": "Spécifications du marché et du contrat",
-  "spec_venue": "Bourse et lieu de négociation",
-  "spec_size": "Taille du contrat",
-  "spec_hours": "Heures de négociation",
-  "idxfx_title": "{a} dans d'autres devises",
-  "idxfx_note": "Coté en points. Converti au taux de change en direct : 1 USD = {r}.",
-  "ni_hma_title": "Prix de référence HMA/HPM du nickel en Indonésie",
-  "ni_hma_note": "Le ministère indonésien ESDM fixe le prix de référence HMA/HPM du nickel deux fois par mois, calculé à partir des moyennes des prix du LME. Cette page suit le prix en direct basé sur le LME : {p} {cur} par {u}.",
-  "pt_med_title": "Platine médical et dentaire",
-  "pt_med_note": "Le platine médical est l'alliage de platine utilisé en dentisterie et dans les dispositifs médicaux. Il ne se négocie pas comme une qualité distincte : sa valeur suit le prix spot du platine en direct ({p} {cur} par {u} ici), plus une prime de fabrication fixée par le fabricant ou le vendeur.",
-  "dv_mcp_title": "Serveur MCP (pour les outils d'IA)",
-  "dv_mcp_intro": "Les assistants IA et autres clients MCP peuvent interroger Radar Price directement via le Model Context Protocol (MCP). Le point d'accès utilise la même clé API que l'API REST, et tous les outils sont en lecture seule.",
-  "dv_mcp_tools": "Outils : liste des symboles, recherche d'actifs, prix actuels, historique quotidien, conversion de devises et d'unités, comparaison d'actifs, et métadonnées de source et de fraîcheur des données.",
-  "dataset_technique": "Les prix sont collectés automatiquement auprès de bourses publiques et de flux de données de marché, puis convertis aux taux de change de référence ; les chiffres sans flux en direct sont recherchés dans la source officielle citée.",
-  "dataset_technique_researched": "Les chiffres sont recherchés dans les sources officielles citées, vérifiés par rapport à la dernière publication de chaque source et convertis aux taux de change de référence lorsqu'une conversion de devise s'applique.",
-  "u_litre": "litre",
-  "units_weight": "Poids",
-  "units_volume": "Volume"
- },
- "content": {
-  "cobalt": {
-   "uses": [
-    "Batteries",
-    "Superalliages",
-    "Aimants"
-   ],
-   "drivers": [
-    "Demande de véhicules électriques et de batteries",
-    "Production congolaise et règles d'exportation",
-    "Évolution de la chimie des batteries"
-   ],
-   "about": "Le cobalt est un métal de batterie extrait surtout en République démocratique du Congo. Son cours est coté à la tonne métrique."
+  "ui": {
+    "coins_title": "Pièces et unités d'or en {country} : valeur du contenu en or",
+    "rall": "Tout",
+    "dv_everything": "Tout",
+    "dv_scope_starter": "Métaux précieux, cryptomonnaies, énergie et devises",
+    "a1": "Le prix de {a} en {country} aujourd'hui est de {p} {cur} par {u}. C'est le cours spot mondial converti au dernier taux de change, mis à jour toutes les quelques minutes.",
+    "a1_bench": "Le prix de {a} affiché pour {country} est le référentiel mondial de gros converti au dernier taux de change : {p} {cur} par {u}. Ce n'est qu'un chiffre de référence, et non le prix de détail local, qui est déterminé localement.",
+    "a1_local": "Le prix de {a} en {country} aujourd'hui est de {p} {cur} par {u}. Il s'agit du prix local vérifié issu des données officielles de prix locaux ; le référentiel mondial, converti à titre de référence, est affiché séparément sur cette page.",
+    "calc_note": "Basé sur le cours mondial. Les boutiques paient moins que cela pour l'or d'occasion.",
+    "scrap_title": "Calculateur d'or de récupération",
+    "scrap_discount": "Remise du négociant %",
+    "scrap_melt": "Valeur de fonte",
+    "tax_title": "Calculateur de taxes et droits d'importation sur l'or",
+    "tax_type": "Type d'article",
+    "tax_bullion": "Lingots (barres et pièces)",
+    "tax_jewelry": "Bijoux",
+    "tax_duty": "Droits d'importation",
+    "tax_vat": "TVA",
+    "tax_total": "Total taxes incluses",
+    "tax_nodata": "Aucune donnée fiscale vérifiée pour cette sélection pour le moment.",
+    "vat_title": "Calculateur de TVA",
+    "vat_rate": "Taux de TVA %",
+    "vat_mode": "Type de prix",
+    "vat_incl": "TVA incluse",
+    "vat_excl": "TVA exclue",
+    "vat_net": "Prix sans TVA",
+    "vat_gross": "Prix avec TVA",
+    "dv_faq5_a": "Oui — l'offre Local ajoute des données de vente au détail par pays via /v1/local : taxes sur l'or et l'argent, droits d'importation, frais de fabrication et primes sur les lingots, chacun avec sa source officielle et sa date de vérification, pour les pays que vous choisissez. La plupart de ces pays ne sont vendus par aucune autre API.",
+    "contact": "Contact",
+    "calc_unit": "Unité",
+    "p_7d": "1 semaine",
+    "bigmac_h": "Prix du Big Mac",
+    "contact_ok": "Merci. Votre message a bien été envoyé.",
+    "u_cwt": "quintal",
+    "disclaimer": "Avertissement",
+    "dv_received": "Demande reçue.",
+    "roi_profit": "Gain ou perte",
+    "dv_free_approval": "(gratuit, approbation requise)",
+    "fc_target": "Objectif",
+    "dev_desc": "Utilisez nos cours dans votre propre application ou site. Les clés gratuites couvrent tous les actifs que nous suivons et sont limitées à 150 requêtes par mois. Merci de citer le site.",
+    "u_mbf": "1 000 pieds-planche",
+    "dv_ep_symbols": "Chaque symbole et si votre clé le couvre",
+    "calc_value": "Valeur estimée",
+    "calc_title": "Calculateur de valeur de l'or",
+    "title": "Prix de {a} en {country} aujourd'hui | par {u} en {cur}",
+    "global_vs_local": "Prix mondial vs. local",
+    "about": "À propos",
+    "dv_cat_precious": "Métaux précieux (or, argent, platine, palladium)",
+    "fc_ytd": "Depuis le début de l'année",
+    "ct_candles": "Bougies",
+    "chart_expand": "Agrandir le graphique",
+    "chart_close": "Quitter le plein écran",
+    "fc_bank": "Banque",
+    "footer_note": "Les prix sont indicatifs et peuvent être différés. Ce site ne constitue pas un conseil en investissement.",
+    "fc_h_q42026": "Moyenne du T4 2026",
+    "faq_title": "Questions fréquentes",
+    "dv_email": "E-mail",
+    "updated": "Mis à jour {t}",
+    "updated_label": "Mis à jour",
+    "wl_title": "Liste de suivi",
+    "wl_add": "Ajouter à la liste de suivi",
+    "wl_remove": "Retirer de la liste de suivi",
+    "wl_empty": "Vous ne suivez encore aucun actif. Ouvrez n'importe quelle page de prix et touchez l'étoile pour l'ajouter ici.",
+    "pwa_install": "Installer Radar Price",
+    "pwa_install_line": "Ajoutez l'application à votre écran d'accueil pour y accéder plus rapidement.",
+    "dismiss": "Ignorer",
+    "app_title": "Téléchargez l'app",
+    "app_sub": "Prix en direct, alertes et graphiques — sur votre écran d'accueil.",
+    "app_ios_steps": "Dans Safari, touchez l'icône Partager, puis « Sur l'écran d'accueil ».",
+    "app_android_steps": "Dans le menu du navigateur (⋮), touchez « Installer l'application » ou « Ajouter à l'écran d'accueil ».",
+    "push_btn": "Me prévenir",
+    "push_note": "Nous enverrons une notification à cet appareil lorsque le prix franchira votre objectif. Aucun compte ni e-mail requis.",
+    "push_saved": "Alerte enregistrée. Nous préviendrons cet appareil une fois lorsque le prix franchira votre objectif.",
+    "push_err": "Impossible d'enregistrer l'alerte. Vérifiez le prix et réessayez.",
+    "push_denied": "Les notifications sont bloquées. Autorisez les notifications pour ce site dans les réglages de votre navigateur, puis réessayez.",
+    "push_unsupported": "Ce navigateur ne prend pas en charge les notifications de l'appareil.",
+    "push_mine": "Vos alertes sur cet appareil",
+    "push_del": "Supprimer l'alerte",
+    "push_digest": "Résumé quotidien des prix",
+    "push_digest_note": "Une courte notification chaque matin avec les prix que vous suivez — ou les plus fortes variations du jour si vous n'avez pas encore d'alertes.",
+    "push_digest_title": "Votre résumé quotidien",
+    "push_digest_body": "Prix actuels : {items}",
+    "karat": "Carat",
+    "u_kilo": "kilo",
+    "global_price": "Prix mondial",
+    "local_price": "Prix local",
+    "benchmark_reference": "Indice mondial (prix de gros) — converti à titre de référence",
+    "dev_request": "Obtenir une clé API gratuite",
+    "used_title": "{a} d'occasion et de récupération : prix de rachat au gramme en {cur}",
+    "bar_buy": "Achat chez le revendeur",
+    "bars_title": "Lingots et pièces de {a} : prix d'achat et de vente en {cur}",
+    "nw_news_sub": "Titres du World Gold Council, de la LBMA et du Silver Institute, chacun lié à sa source.",
+    "dv_k_precious": "métaux précieux",
+    "conv_to": "Vers",
+    "lpg": "GPL (autogaz)",
+    "nav_calc": "Calculateurs",
+    "developers": "API pour développeurs",
+    "source_note": "Source : {s}. Les cours sont indicatifs et peuvent être différés.",
+    "dv_plan_label": "Offre",
+    "perf_title": "Performance",
+    "u_share": "action",
+    "dv_cat_index": "Indices boursiers",
+    "dv_need": "De quoi avez-vous besoin ?",
+    "fc_context": "L'or en contexte",
+    "r1w": "1S",
+    "dv_pending": "En attente d'approbation. Conservez l'ID de votre demande {id} et votre code de statut {token} pour vérifier plus tard.",
+    "r1m": "1M",
+    "elec_note": "Prix moyen du kWh pour les ménages, toutes taxes comprises",
+    "water_h": "Eau des ménages",
+    "per_m3": "par mètre cube (m³)",
+    "water_note": "Tarif résidentiel publié par mètre cube ; la base (tranche, assainissement, taxes) est indiquée dans la ligne de source",
+    "cs_water_q": "Combien coûte l'eau des ménages en {country} ?",
+    "cs_water_a": "Les ménages en {country} paient {water} par mètre cube au tarif résidentiel publié ({period} ; source : {src}).",
+    "lpg_cyl_h": "Bouteille de gaz de cuisson GPL",
+    "per_cylinder": "par bouteille de {kg} kg",
+    "lpg_cyl_note": "Prix publié pour une bouteille de recharge de la taille indiquée ; la consigne et la livraison peuvent être en supplément",
+    "cs_lpgcyl_q": "Combien coûte une bouteille de GPL en {country} ?",
+    "cs_lpgcyl_a": "Une bouteille de GPL de {kg} kg en {country} coûte {price} au prix publié ({period} ; source : {src}).",
+    "cookies": "Politique relative aux cookies",
+    "col_gram": "Au gramme",
+    "u_mmbtu": "MMBtu",
+    "rates_page_title": "Taux de change et convertisseur en {country}",
+    "drivers_title": "Ce qui fait bouger le cours",
+    "dv_faq1_q": "L'API de prix est-elle vraiment gratuite ?",
+    "fc_note": "Une prévision est l'estimation de son auteur selon les hypothèses qu'il énonce, pas une promesse. Les banques révisent ces objectifs au cours de l'année, et ces révisions font partie du tableau.",
+    "dv_cat_crypto": "Cryptomonnaies",
+    "unit_label": "Unité",
+    "dv_k_index": "indices",
+    "dv_k_agri": "agriculture",
+    "nav_rates": "Devises",
+    "nw_targets_sub": "Ce que les grandes banques attendent pour l'or — suivi avec sources et dates.",
+    "dv_permin": "Par minute",
+    "est_note": "Estimation uniquement. Les boutiques diffèrent selon les taxes, les façons et les marges.",
+    "dv_cat_energy": "Énergie (pétrole, gaz, carburants)",
+    "col_7d": "7 jours",
+    "costs_note": "Ces chiffres évoluent lentement, sont mis à jour tous les quelques mois et ne sont affichés que lorsqu'une source publiée existe.",
+    "geo_ask": "Afficher les prix de {country} en {cur} ?",
+    "nw_targets_link": "Page complète des prévisions",
+    "cat_agri": "Agriculture",
+    "u_gallon": "gallon",
+    "dv_purpose": "Que comptez-vous développer ? (facultatif)",
+    "dv_endpoint": "Point de terminaison",
+    "fc_desc": "Ce que les grandes banques prévoient pour le prix de l'or : chaque objectif publié avec sa source et sa date, la variation implicite par rapport au prix actuel et la fourchette de l'or sur 52 semaines.",
+    "cat_forex": "Paires de devises",
+    "dv_paywith": "Payer avec",
+    "dv_faq_title": "Questions fréquentes",
+    "alerts_cta": "Créer une alerte",
+    "nw_updated": "Mis à jour {t}",
+    "col_24h": "24 h",
+    "costs_source": "Source : {src}",
+    "dv_plan": "Offre",
+    "elec_h": "Électricité des ménages",
+    "fc_hi52": "Plus haut sur 52 semaines",
+    "bar_prem": "Prime sur le spot",
+    "nav_dev": "Développeurs",
+    "petrol95": "Essence (SP95)",
+    "alert_submit": "Créer l'alerte",
+    "desc_idx": "Valeur en direct de l'indice {a}, variation quotidienne et graphique des cours. Mis à jour toutes les quelques minutes.",
+    "p_30d": "1 mois",
+    "dv_approved": "Approuvée. Votre clé API :",
+    "fc_h_end2026": "Fin 2026",
+    "tail_title": "Cours de {a} aujourd'hui | valeur et graphique en direct",
+    "cat_industrial": "Métaux industriels",
+    "bigmac_note": "Un Big Mac en {country}, un moyen simple de comparer le coût de la vie",
+    "u_gram": "gramme",
+    "fc_lo52": "Plus bas sur 52 semaines",
+    "rates_desc": "Taux de change en direct des principales devises mondiales par rapport à {cur}, avec un convertisseur de devises.",
+    "curr_title": "Taux de change en direct — les 166 devises par rapport au dollar américain",
+    "curr_desc": "Taux de change en direct des 166 devises par rapport au dollar américain, avec un convertisseur de devises.",
+    "mg_add": "Ajouter une détention",
+    "mg_asset": "Métal",
+    "mg_bar": "lingot",
+    "mg_buy_cur": "Devise d'achat",
+    "mg_buy_date": "Date d'achat (facultatif)",
+    "mg_buy_price": "Prix d'achat (facultatif)",
+    "mg_cancel": "Annuler",
+    "mg_cost_unknown": "Aucun prix d'achat enregistré",
+    "mg_delete": "Supprimer",
+    "mg_desc": "Suivez vos détentions d'or, d'argent, de platine et de palladium aux prix en direct : valeur totale, coût d'achat et gain ou perte. Enregistré uniquement sur votre appareil, sans compte et sans envoi de données.",
+    "mg_display_cur": "Afficher les valeurs en",
+    "mg_edit": "Modifier",
+    "mg_empty": "Aucune détention pour le moment. Ajoutez votre première pièce d'or ou d'argent ci-dessus pour voir ce qu'elle vaut aujourd'hui.",
+    "mg_export": "Exporter",
+    "mg_gain": "Gain / perte",
+    "mg_holdings": "Vos détentions",
+    "mg_import": "Importer",
+    "mg_import_err": "Ce fichier n'a pas pu être lu comme un export Mon Or.",
+    "mg_karat": "Carat",
+    "mg_label": "Libellé (facultatif)",
+    "mg_label_ph": "ex. le bracelet de grand-mère",
+    "mg_melt_note": "Les valeurs utilisent le prix de fonte (spot) en direct, avant primes des négociants, frais de façon et taxes.",
+    "mg_nav": "Mon Or",
+    "mg_partial": "Certains prix sont indisponibles, le total couvre donc {n} détentions sur {m}.",
+    "mg_preset": "Pièce / lingot",
+    "mg_preset_custom": "Poids personnalisé",
+    "mg_prices_link": "Voir les prix en boutique du jour dans votre pays",
+    "mg_privacy": "Privé par conception : vos détentions sont conservées uniquement dans ce navigateur, sur votre appareil. Rien n'est envoyé à nos serveurs et il n'y a aucun compte.",
+    "mg_ratio": "Ratio de valeur or : argent",
+    "mg_save": "Enregistrer",
+    "mg_tag": "Que vaut votre or aujourd'hui ? Ajoutez les pièces que vous possédez et voyez leur valeur en direct, ce que vous avez payé et votre gain ou perte, mis à jour chaque minute.",
+    "mg_title": "Mon Or — Valeur en direct de vos détentions d'or et d'argent",
+    "mg_total_cost": "Coût d'achat",
+    "mg_total_value": "Valeur totale",
+    "mg_unavailable": "Prix indisponible",
+    "mg_unit_g": "grammes",
+    "mg_unit_oz": "onces troy",
+    "mg_weight": "Poids",
+    "history_note": "L'historique est construit à partir des clôtures quotidiennes.",
+    "u_tola": "tola",
+    "u_g10": "10 gramme",
+    "dv_status": "Statut : {status}",
+    "conv_result": "{amount} {from} = {value} {to}",
+    "nw_news_h": "Du côté du secteur",
+    "alerts_title": "Alertes de prix",
+    "markets_title": "Métaux, énergie, agriculture et crypto",
+    "alert_ok": "Alerte enregistrée. Nous vous enverrons un e-mail une seule fois lorsque le cours atteindra votre objectif.",
+    "sample_note": "Données d'exemple",
+    "title_idx": "Indice {a} aujourd'hui | valeur en direct et graphique",
+    "dv_card": "Carte / PayPal (dans le monde entier)",
+    "nav_compare": "Comparer",
+    "dv_faq6_q": "Puis-je obtenir des données historiques ?",
+    "fc_table": "Prévisions des banques sur le prix de l'or",
+    "dv_intro": "Utilisez nos prix dans votre application, votre feuille de calcul, votre bot ou votre site web. JSON via HTTPS, 5 ans d'historique quotidien, 166 devises. Demandez une clé gratuite ci-dessous ; les offres payantes relèvent les limites, et Pro, Business et Local débloquent toutes les catégories — y compris les prix industriels, agricoles, boursiers et d'indices que la plupart des API ne vendent pas.",
+    "about_commodity": "{a} est une matière première négociée sur les marchés. Son cours suit l'offre, la demande, la météo, les devises et l'actualité. La page affiche le dernier cours, la variation sur différentes périodes et le cours dans d'autres devises.",
+    "used_col": "Rachat au gramme",
+    "ladder_title": "Lingots de {a} par poids : valeur de fonte et prix estimé en boutique en {cur}",
+    "shop_title": "Acheter du {a} neuf ou vendre de l'occasion : prix en boutique au gramme en {cur}",
+    "gp_title": "Prix local du gramme d'or sur le marché en {country}",
+    "gp_board": "Prix local du marché",
+    "gp_diff": "Écart par rapport au cours spot",
+    "gp_note_excl": "Les prix affichés n'incluent ni {term} — les frais de fabrication que les boutiques ajoutent par pièce — ni les taxes. L'écart compare le prix affiché au prix du gramme dérivé aujourd'hui du cours spot.",
+    "gp_note_incl": "Les prix affichés incluent {term} (les frais de fabrication). L'écart compare le prix affiché au prix du gramme dérivé aujourd'hui du cours spot.",
+    "gp_range": "{term} habituel : {range}.",
+    "gp_faq_q": "Quel est le prix local du gramme d'or sur le marché en {country} ?",
+    "gp_faq_a": "Le prix affiché du gramme {k}K en {country} est de {p} {cur} au {date} ({src}), avant {term} et taxes.",
+    "cs_fuel_q": "Combien coûte {fuel} en/au {country} ?",
+    "cs_fuel_a": "Un litre de {fuel} coûte {price} en/au {country}, soit environ {usd} dollars américains. Le chiffre provient de {src}, au {date}, converti au taux de change actuel.",
+    "cs_fuel_h": "Prix des carburants en/au {country} par type",
+    "an_title": "Prix officiel administré de {asset} en/au {country}",
+    "an_line": "{label} : {price} {cur} par {unit} ({season}). Source : {src}, {date}.",
+    "an_note": "Il s'agit d'un prix administré fixé par les autorités, et non d'un prix de marché. La référence mondiale ci-dessus est un prix de gros converti à titre de comparaison ; ce n'est pas le prix en/au {country}.",
+    "an_faq_q": "Quel est le prix officiel de {asset} en/au {country} ?",
+    "u_quintal": "quintal (100 kg)",
+    "u_ardeb": "ardeb (150 kg)",
+    "kerosene": "Kérosène",
+    "est_median_making": "Base d'estimation mondiale : frais de fabrication médians {p} %.",
+    "est_median_used": "Base d'estimation mondiale : décote médiane pour l'or d'occasion {p} %.",
+    "est_size_note": "Les tailles sans prime documentée (demi-once, tola) n'affichent que la valeur de fonte.",
+    "roi_now": "Cours actuel",
+    "dv_free_word": "Gratuit",
+    "calc_karat": "Carat",
+    "u_sheet": "feuille",
+    "used_note": "Les bijoux d'occasion sont généralement rachetés en dessous du prix neuf. Ce sont des estimations indicatives.",
+    "today": "aujourd'hui",
+    "u_bushel": "boisseau",
+    "dv_faq2_a": "Les contrats à terme, les actions et les indices sont actualisés environ toutes les 15 minutes, les principales cryptomonnaies en temps quasi réel, et certains métaux industriels toutes les quelques heures. Aucune offre ne propose de données tick par tick. Chaque réponse inclut l'heure de mise à jour.",
+    "per": "par {u}",
+    "dv_maxage": "Âge maximal des données",
+    "tail_list_desc": "Cours en direct d'actions internationales, d'autres cryptomonnaies, de paires de devises et de matières premières supplémentaires, avec graphiques et performances.",
+    "dv_req_id": "ID de la demande",
+    "dv_price": "Prix",
+    "coin_weight": "Poids",
+    "geo_yes": "Oui, changer",
+    "coins_note": "Contenu en or uniquement, au cours spot en temps réel. Les prix des revendeurs incluent les primes, la façon et les taxes, ils sont donc plus élevés.",
+    "alert_above": "Monte au-dessus de",
+    "nav_coins": "Pièces et unités",
+    "dv_faq3_q": "Quels actifs sont couverts ?",
+    "dv_crypto": "Cryptomonnaies (USDT, BTC, ETH...)",
+    "fc_drivers": "Sur quoi reposent les prévisions",
+    "dv_baseurl": "URL de base",
+    "cmp_page_title": "Comparer les cours et ratios en {country}",
+    "costs_desc": "Derniers prix à la pompe, tarif de l'électricité des ménages et prix du Big Mac en {country}, en {cur}, avec les sources.",
+    "dv_contact_us": "contactez-nous",
+    "conv_amount": "Montant",
+    "cmp_title": "Comparer deux actifs",
+    "contact_email": "Votre e-mail",
+    "roi_title": "Calculateur de gains",
+    "alert_below": "Descend sous",
+    "alert_dir": "Direction",
+    "dv_ep_rates": "Taux de change de 166 devises par rapport à USD, mis à jour toutes les heures",
+    "delayed": "Différé",
+    "dv_quick": "Démarrage rapide",
+    "zakat_nisab_gold": "Nisab de l'or (85 grammes)",
+    "fc_h_end2027": "Fin 2027",
+    "nw_targets_h": "Prévisions des banques sur l'or",
+    "list_title": "Cours des métaux, de l'énergie, des matières premières et des cryptos en {country}",
+    "u_m3": "mètre cube",
+    "costs_asof": "Données au {date}",
+    "nav_all": "Marchés",
+    "units_title": "Convertisseur d'unités",
+    "dv_k_energy": "énergie",
+    "nw_desc": "Briefing quotidien du marché, calculé à partir des prix en direct, des prévisions des banques sur l'or et des titres du World Gold Council, de la LBMA et du Silver Institute.",
+    "cmp_ratio": "Ratio (premier divisé par second)",
+    "dv_wrong": "Une erreur s'est produite. Veuillez réessayer.",
+    "calc_page_title": "Calculateur d'or et de zakat en {country}",
+    "dv_req_free": "Demander une clé gratuite",
+    "fc_h_h22026": "Second semestre 2026",
+    "dev_title": "API de cours gratuite",
+    "zakat_title": "Zakat sur l'or et l'argent",
+    "cat_less": "Afficher moins",
+    "fuel_h": "Prix des carburants",
+    "uses_title": "À quoi ça sert",
+    "calc_tools_desc": "Calculateurs de valeur de l'or, zakat, gains et unités.",
+    "nw_brief_sub": "Calculé à partir de nos propres données de prix — aucun avis, juste les chiffres.",
+    "dev_get": "Obtenir la clé",
+    "units_value": "Valeur",
+    "cat_energy": "Énergie",
+    "bar_sell": "Revente",
+    "desc": "Cours en direct de {a} en {country} en {cur} : au gramme, à l'once et au kilo, graphique des prix et prix mondial vs. local. Mis à jour toutes les quelques minutes.",
+    "u_rate": "taux",
+    "diesel": "Diesel",
+    "dv_notfound": "Introuvable. Vérifiez l'ID et le code.",
+    "about_stock": "Les actions de {a} se négocient en {c}. La page affiche le dernier cours différé, la variation du jour et sur des périodes plus longues, ainsi que le même cours converti dans d'autres devises.",
+    "dev_usage": "Envoyez la clé dans l'en-tête x-api-key.",
+    "fc_horizon": "Horizon",
+    "range52": "Fourchette sur 52 semaines",
+    "zakat_gold_g": "Votre or, en grammes (équivalent 24K)",
+    "per_litre": "par litre",
+    "u_lb": "livre",
+    "dv_returns": "Renvoie",
+    "dv_scope_all": "Tous les actifs",
+    "tail_desc": "Cours en direct de {a} avec graphique et performance sur 1 semaine, 1 mois, 1 an et plus. Mis à jour toutes les quelques minutes.",
+    "u_coin": "pièce",
+    "atl": "Plus bas de nos données",
+    "karat_title": "{a} par carat",
+    "rates_title": "Taux de change par rapport à {cur}",
+    "u_point": "points",
+    "u_ton": "tonne métrique",
+    "tail_list_title": "Actions, cryptomonnaies, paires de devises et autres matières premières",
+    "dv_cat_forex": "Paires de devises",
+    "q1": "Quel est le prix de {a} en {country} aujourd'hui ?",
+    "list_desc": "Cours en direct de l'or, de l'argent, du platine, du cuivre, du pétrole, du gaz, du blé, du café, des indices boursiers, du Bitcoin et plus en {cur}.",
+    "dv_faq4_q": "Comment fonctionnent les offres payantes ?",
+    "units_to": "En",
+    "dv_cat_stock": "Actions",
+    "p_1y": "1 an",
+    "nw_title": "Actualités du marché et briefing quotidien",
+    "dev_err": "Impossible de créer la clé. Vérifiez l'e-mail et réessayez.",
+    "r1y": "1A",
+    "dv_syms_label": "Ou des actifs spécifiques (symboles séparés par des virgules, par ex. GOLD, SILVER, BTC)",
+    "hist_change": "Variation",
+    "contact_err": "Impossible d'envoyer le message. Veuillez réessayer plus tard.",
+    "dv_cat_agri": "Agriculture (blé, café, sucre...)",
+    "about_crypto": "{a} est une cryptomonnaie. Son cours se forme en continu sur les plateformes d'échange et peut changer très vite. La page affiche le cours en direct, la variation sur différentes périodes et le cours dans d'autres devises.",
+    "est_retail": "Prix de détail estimé, façon incluse",
+    "nw_brief_h": "Briefing du marché du jour",
+    "share_btn": "Partager",
+    "brief_movers": "Plus fortes variations",
+    "card_visit": "Visiter Radar Price",
+    "card_browse": "Parcourir tous les prix en direct",
+    "purity": "Pureté",
+    "coin_value": "Valeur de l'or",
+    "bar_size": "Poids",
+    "alert_email": "Votre e-mail",
+    "geo_no": "Non merci",
+    "dv_assets_col": "Actifs",
+    "language": "Langue",
+    "fc_ath": "Record historique",
+    "dv_plans": "Offres",
+    "ct_line": "Ligne",
+    "dv_reqmo": "Requêtes / mois",
+    "dv_faq5_q": "Puis-je obtenir les prix des boutiques locales plutôt que les seuls prix mondiaux ?",
+    "p_90d": "3 mois",
+    "nw_source": "Source",
+    "dv_ep_chart": "Historique quotidien (valeur, ouverture, plus haut, plus bas)",
+    "per_kwh": "par kWh",
+    "a2": "Les boutiques ajoutent au cours spot mondial les frais de façon, les taxes, les droits d'importation et leur marge de revendeur. Le prix de détail en {country} est donc généralement plus élevé.",
+    "coin_fine": "Titre",
+    "p_5y": "5 ans",
+    "terms": "Conditions d'utilisation",
+    "conv_title": "Convertisseur de devises",
+    "cmp_now": "Maintenant",
+    "calc_weight": "Poids",
+    "coins_desc": "Valeur du contenu en or des pièces populaires et des unités d'or locales en {country}, en {cur}, selon le cours de l'or en temps réel.",
+    "dv_supported": "Actifs pris en charge",
+    "contact_msg": "Message",
+    "contact_send": "Envoyer",
+    "theme": "Thème",
+    "alert_target": "Cours visé ({cur})",
+    "zakat_below": "En dessous du nisab : aucun zakat n'est dû sur ce montant.",
+    "dev_key": "Votre clé API (enregistrez-la maintenant, elle n'est affichée qu'une fois)",
+    "price": "Prix",
+    "related_title": "Recherches populaires",
+    "fc_current": "Prix de l'or aujourd'hui",
+    "fc_implied": "Variation implicite",
+    "country": "Pays",
+    "dv_headers_note": "En-têtes présents dans chaque réponse : X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Au-delà de la limite, vous recevez HTTP 429. Veuillez mettre les réponses en cache et mentionner le site comme source.",
+    "retail_basis": "Basé sur {n} sources locales, vérifié {d}.",
+    "hist_close": "Clôture",
+    "currencies_title": "Prix de {a} dans d'autres devises",
+    "cat_crypto": "Crypto",
+    "rates_sub": "Taux moyens du marché, mis à jour toutes les heures",
+    "roi_buy": "Prix d'achat",
+    "fc_faq1_a": "Il n'existe pas de prévision unique. Les banques suivies ci-dessus publient des objectifs de {low} à {high} dollars américains l'once troy pour la fin 2026, chacun selon des hypothèses différentes sur les achats des banques centrales, les taux d'intérêt et le dollar.",
+    "cmp_a": "Premier actif",
+    "fc_published": "Publié",
+    "dv_faq2_q": "À quel point les données sont-elles récentes ?",
+    "fc_faq2_a": "Souvent pas exactement. En 2025, les objectifs publiés par les banques étaient inférieurs au niveau auquel l'or a réellement terminé l'année. Considérez chaque objectif comme le scénario d'une banque et suivez la façon dont il est révisé.",
+    "cmp_desc": "Comparez deux actifs quelconques : le ratio entre eux au fil du temps, par exemple le ratio or/argent.",
+    "dv_k_industrial": "métaux industriels",
+    "markets_sub": "Cours en direct en {cur}",
+    "dv_getkey": "Obtenir une clé",
+    "cmp_b": "Second actif",
+    "dv_ep_overview": "Dernier prix, variation quotidienne, performance (de 1 semaine à 5 ans), fourchette sur 52 semaines et sur toute la période, graphique sparkline sur 7 jours pour chaque actif de votre périmètre",
+    "ath": "Plus haut de nos données",
+    "fc_faq2_q": "Les prévisions des banques sur l'or se réalisent-elles ?",
+    "cat_more": "Afficher plus",
+    "roi_amount": "Quantité",
+    "calc_page_desc": "Calculez la valeur de votre or selon le poids et le carat en {cur}, et vérifiez le zakat sur l'or et l'argent avec les cours du jour.",
+    "col_ounce": "À l'once",
+    "u_ounce": "once",
+    "alert_title": "Recevoir une alerte de cours",
+    "dev_email": "Votre e-mail",
+    "dv_faq3_a": "{n} actifs : {list}, plus les taux de change pour 166 devises.",
+    "dv_scope_local": "Tous les actifs + prix locaux par pays",
+    "dv_continue": "Continuer vers le paiement",
+    "zakat_silver_g": "Votre argent, en grammes",
+    "dv_rejected": "Refusée. {note}",
+    "dv_k_stock": "actions",
+    "dv_status_code": "Code de statut",
+    "contact_name": "Votre nom",
+    "since": "Historique depuis {d}",
+    "zakat_note": "Le zakat est dû sur les biens détenus pendant une année lunaire au-delà du nisab. Ce guide est indicatif ; interrogez un savant pour votre cas.",
+    "dv_faq1_a": "Oui. L'offre Free couvre chaque actif que nous suivons — y compris les matières premières de niche que la plupart des API de prix ne proposent pas du tout — avec 150 requêtes par mois. Les clés gratuites sont approuvées manuellement, généralement sous un jour, et nous vous demandons de mentionner le site comme source.",
+    "dv_title": "API gratuite de prix pour l'or, les métaux, les cryptomonnaies, les matières premières, les actions et les devises",
+    "dv_plans_note": "Les prix sont en USD par mois et peuvent changer. Les clés gratuites doivent être approuvées ; les clés payantes s'activent automatiquement une fois le paiement confirmé. Pour Enterprise ou des limites supérieures :",
+    "dv_app_note": "Les offres payantes ne sont pas vendues dans l'application. Pour vous abonner ou renouveler votre abonnement, ouvrez la page des développeurs sur notre site web — votre offre et votre clé API y sont exactement les mêmes.",
+    "dv_app_btn": "Ouvrir le site web",
+    "contact_title": "Écrivez-nous",
+    "units_from": "De",
+    "conv_from": "De",
+    "zakat_due": "Zakat dû (2,5 %)",
+    "q3": "À quelle fréquence le prix est-il mis à jour ?",
+    "alert_privacy": "Nous utilisons votre e-mail uniquement pour envoyer cette alerte.",
+    "a3": "Les cours du marché en direct sont actualisés toutes les quelques minutes. Les prix sans flux en direct sont mis à jour manuellement et affichent l'heure de leur dernière mise à jour.",
+    "cs_faq1_q": "Quel est le prix de l'essence en {country} ?",
+    "cs_faq1_a": "Un litre d'essence (SP95) coûte {petrol} en {country}, soit environ {usd} dollars américains. Ce chiffre provient de {src}, au {date}, converti au taux de change actuel.",
+    "cs_faq2_q": "Combien coûte l'électricité des ménages en {country} ?",
+    "cs_faq2_a": "Les ménages en {country} paient en moyenne {elec} par kWh, toutes taxes comprises ({period} ; source : {src}).",
+    "cs_faq3_q": "Combien coûte un Big Mac en {country} ?",
+    "cs_faq3_a": "Un Big Mac coûte {price} en {country}, soit environ {usd} dollars américains (indice Big Mac de The Economist, {date}). C'est un moyen simple de comparer le coût de la vie entre pays.",
+    "cs_faq4_q": "À quelle fréquence ces prix sont-ils mis à jour ?",
+    "cs_faq4_a": "Les prix des carburants, de l'électricité et du Big Mac évoluent lentement : ils sont donc actualisés tous les quelques mois, et chaque chiffre n'est affiché que lorsqu'une source publiée existe, avec sa date et sa source indiquées sur cette page.",
+    "cn_faq1_q": "Quelle est la valeur en or des pièces en {country} aujourd'hui ?",
+    "cn_faq1_a": "Chaque pièce ci-dessus est évaluée selon sa teneur en or pur, au cours spot en temps réel. Un gramme d'or pur vaut aujourd'hui {gram} en {country}, et le tableau multiplie le poids d'or pur de chaque pièce par cette valeur.",
+    "cn_faq2_q": "Pourquoi les revendeurs facturent-ils plus que les valeurs affichées ici ?",
+    "cn_faq2_a": "Les valeurs de cette page ne comptent que la teneur en or, au cours spot en temps réel. Les prix des revendeurs ajoutent les primes, les frais de façon et les taxes, ils sont donc plus élevés.",
+    "cn_faq3_q": "Comment la valeur en or d'une pièce est-elle calculée ?",
+    "cn_faq3_a": "Le poids de la pièce est multiplié par son titre pour obtenir sa teneur en or pur en grammes, et ce poids est évalué au cours de l'or en temps réel par gramme.",
+    "rt_faq1_q": "Quel est le taux de change du dollar américain en {country} aujourd'hui ?",
+    "rt_faq1_a": "Un dollar américain équivaut à {usd} {cur} au taux moyen du marché du jour. Utilisez le convertisseur ci-dessus pour convertir n'importe quel montant entre les devises listées sur cette page.",
+    "rt_faq2_q": "Qu'est-ce que le taux de change moyen du marché ?",
+    "rt_faq2_a": "C'est le point médian entre les cours d'achat et de vente d'une devise sur le marché mondial — le taux auquel les banques traitent entre elles. Les banques et les bureaux de change ajoutent une marge, le taux que vous obtenez lorsque vous changez réellement de l'argent est donc moins favorable.",
+    "rt_faq3_q": "À quelle fréquence ces taux de change sont-ils mis à jour ?",
+    "rt_faq3_a": "Les taux de change de cette page sont des taux moyens du marché, mis à jour toutes les heures.",
+    "cl_faq1_q": "Comment calculer la valeur de mon or en {country} ?",
+    "cl_faq1_a": "Saisissez le poids et le nombre de carats dans le calculateur d'or ci-dessus. Il évalue votre or à partir du cours mondial en temps réel — actuellement {p} {cur} par {u} pour l'or 24 carats — ajusté selon la pureté du carat que vous choisissez.",
+    "cl_faq2_q": "Quel montant de zakat est dû sur l'or et l'argent ?",
+    "cl_faq2_a": "La zakat représente 2,5 % de la valeur ; elle est due lorsque votre or atteint le nisab de 85 grammes — 595 grammes pour l'argent — et que vous l'avez détenu pendant une année lunaire. Le calculateur de zakat ci-dessus la calcule à partir des prix du jour. Ceci est un guide indicatif ; interrogez un savant pour votre cas.",
+    "cl_faq3_q": "Pourquoi une boutique propose-t-elle moins que la valeur du calculateur ?",
+    "cl_faq3_a": "Le calculateur repose sur le cours spot mondial. Les boutiques paient moins que cela pour l'or d'occasion, car elles déduisent les frais de façon et leur propre marge.",
+    "dev_purpose": "Qu'allez-vous créer ?",
+    "about_index": "{a} mesure la performance d'un panier d'actions. Sa valeur s'exprime en points et évolue avec les cours des sociétés qui le composent.",
+    "dv_ep_usage": "Votre offre, votre périmètre et votre utilisation du jour",
+    "dv_your_request": "Votre demande",
+    "fc_title": "Prévisions du prix de l'or",
+    "hist_date": "Date",
+    "roi_pct": "Rendement",
+    "coin_pure": "Or pur",
+    "dv_k_forex": "paires de devises",
+    "dv_cat_industrial": "Métaux industriels (cuivre, nickel, zinc, lithium...)",
+    "cat_precious": "Métaux précieux",
+    "hist_title": "Historique des prix",
+    "cat_index": "Indices boursiers",
+    "alerts_desc": "Soyez averti quand le prix atteint votre objectif, sur votre téléphone ou par e-mail.",
+    "r1d": "1J",
+    "costs_title": "Coût de la vie en {country} : carburant, électricité et prix du Big Mac",
+    "alert_err": "Impossible d'enregistrer l'alerte. Vérifiez l'e-mail et le cours, puis réessayez.",
+    "fc_source": "Source",
+    "local_estimate": "Estimation locale",
+    "r5y": "5A",
+    "dv_k_crypto": "cryptomonnaies",
+    "dv_faq6_a": "Oui, un historique quotidien jusqu'à environ 5 ans pour la plupart des actifs via /v1/chart.",
+    "u_barrel": "baril",
+    "p_ytd": "Depuis le début de l'année",
+    "cat_construction": "Matériaux de construction",
+    "privacy": "Politique de confidentialité",
+    "cat_stock": "Actions",
+    "search_btn": "Rechercher",
+    "search_country": "Rechercher Pays",
+    "about_forex": "{a} indique combien de la seconde devise une unité de la première permet d'acheter. Les taux évoluent avec les taux d'intérêt, l'inflation, le commerce et l'actualité économique des deux pays.",
+    "dv_desc": "API JSON gratuite et payante avec les prix en direct et l'historique sur 5 ans pour l'or, l'argent, les métaux industriels, le pétrole, les cultures, 39 cryptomonnaies, les actions, les indices et 166 devises. Demandez une clé gratuite en une minute.",
+    "q2": "Pourquoi le prix local est-il différent du prix mondial ?",
+    "nav_costs": "Coûts",
+    "dv_awaiting": "En attente de la confirmation du paiement. Vérifiez à nouveau dans une minute.",
+    "bars_note": "Prix typiques des revendeurs, basés sur le cours mondial plus la prime habituelle. Les prix réels varient selon la boutique et le jour.",
+    "search_ph": "Rechercher, ex. prix de {a} en {country}…",
+    "fc_faq1_q": "Quelle est la prévision du prix de l'or pour 2026 ?",
+    "dv_faq4_a": "Choisissez une offre et les catégories dont vous avez besoin, payez par carte (dans le monde entier) ou en cryptomonnaies, et votre clé est activée automatiquement lorsque le paiement est confirmé.",
+    "about_title": "À propos de {a}",
+    "zakat_nisab_silver": "Nisab de l'argent (595 grammes)",
+    "dev_endpoints": "Points d'accès",
+    "dv_check": "Vérifier le statut",
+    "dv_spec": "Spécification OpenAPI",
+    "nw_empty": "Les titres sont indisponibles pour le moment — veuillez réessayer dans quelques instants.",
+    "app_dl_cta": "Téléchargez l’application — touchez ici",
+    "app_dl_pc": "Pour cet ordinateur",
+    "app_dl_phone": "Version mobile",
+    "app_dl_pc_steps": "Pour l’installer sur cet ordinateur : ouvrez le menu de votre navigateur et choisissez « Installer l’application » — ou cliquez sur l’icône d’installation à l’extrémité droite de la barre d’adresse.",
+    "app_dl_qr": "Pointez l’appareil photo de votre téléphone vers le code pour obtenir l’application",
+    "methodology": "Méthodologie et sources de données",
+    "spec_title": "Spécifications du marché et du contrat",
+    "spec_venue": "Bourse et lieu de négociation",
+    "spec_size": "Taille du contrat",
+    "spec_hours": "Heures de négociation",
+    "idxfx_title": "{a} dans d'autres devises",
+    "idxfx_note": "Coté en points. Converti au taux de change en direct : 1 USD = {r}.",
+    "ni_hma_title": "Prix de référence HMA/HPM du nickel en Indonésie",
+    "ni_hma_note": "Le ministère indonésien ESDM fixe le prix de référence HMA/HPM du nickel deux fois par mois, calculé à partir des moyennes des prix du LME. Cette page suit le prix en direct basé sur le LME : {p} {cur} par {u}.",
+    "pt_med_title": "Platine médical et dentaire",
+    "pt_med_note": "Le platine médical est l'alliage de platine utilisé en dentisterie et dans les dispositifs médicaux. Il ne se négocie pas comme une qualité distincte : sa valeur suit le prix spot du platine en direct ({p} {cur} par {u} ici), plus une prime de fabrication fixée par le fabricant ou le vendeur.",
+    "dv_mcp_title": "Serveur MCP (pour les outils d'IA)",
+    "dv_mcp_intro": "Les assistants IA et autres clients MCP peuvent interroger Radar Price directement via le Model Context Protocol (MCP). Le point d'accès utilise la même clé API que l'API REST, et tous les outils sont en lecture seule.",
+    "dv_mcp_tools": "Outils : liste des symboles, recherche d'actifs, prix actuels, historique quotidien, conversion de devises et d'unités, comparaison d'actifs, et métadonnées de source et de fraîcheur des données.",
+    "dataset_technique": "Les prix sont collectés automatiquement auprès de bourses publiques et de flux de données de marché, puis convertis aux taux de change de référence ; les chiffres sans flux en direct sont recherchés dans la source officielle citée.",
+    "dataset_technique_researched": "Les chiffres sont recherchés dans les sources officielles citées, vérifiés par rapport à la dernière publication de chaque source et convertis aux taux de change de référence lorsqu'une conversion de devise s'applique.",
+    "u_litre": "litre",
+    "units_weight": "Poids",
+    "units_volume": "Volume",
+    "fuel_tier_quota_first": "Premier quota ({volume} L/mois)",
+    "fuel_tier_quota_second": "Deuxième quota ({volume} L/mois)",
+    "fuel_tier_unrestricted": "Sans restriction",
+    "fuel_tier_subsidised": "Quota subventionné ({volume} L/mois)",
+    "fuel_tier_international": "Prix international",
+    "fuel_tier_super_premium": "Super Premium 97",
+    "fuel_tiers_note": "Tous les niveaux de prix par litre : {tiers}.",
+    "mb_title": "Prix local de {metal} sur le marché en {country}",
+    "mb_note": "Prix au tableau par {unit}, hors GST et frais de fabrication. L'écart compare le prix au tableau au prix du jour dérivé du spot.",
+    "gp_wedge": "Pourquoi le prix au tableau diffère du spot : {why} ({date} ; source : {src}).",
+    "gas_h": "Gaz naturel des ménages",
+    "gas_note": "Prix moyen du kWh pour les ménages, taxes, prélèvements et TVA compris (tranche de consommation moyenne d'Eurostat, 20–200 GJ par an), sauf indication contraire dans la ligne source.",
+    "cs_gas_q": "Combien coûte le gaz naturel des ménages en {country} ?",
+    "cs_gas_a": "Les ménages en {country} paient {gas} par kWh, taxes comprises ({period} ; source : {src}).",
+    "an_list_h": "Prix officiels administrés en {country}",
+    "disc_h": "Note sur le marché local en {country}",
+    "elec_method": "Base : il s'agit du tarif publié nommé dans la ligne source. Lorsque les tarifs sont par tranches, la première tranche ou la tranche habituelle est affichée et nommée ; un ménage consommant 300 kWh par mois peut payer un tarif effectif différent."
   },
-  "sensex": {
-   "drivers": [
-    "Résultats des entreprises",
-    "Taux d'intérêt et inflation",
-    "Actualité économique et politique"
-   ],
-   "about": "Le Sensex suit 30 grandes entreprises de la Bourse de Bombay."
+  "content": {
+    "cobalt": {
+      "uses": [
+        "Batteries",
+        "Superalliages",
+        "Aimants"
+      ],
+      "drivers": [
+        "Demande de véhicules électriques et de batteries",
+        "Production congolaise et règles d'exportation",
+        "Évolution de la chimie des batteries"
+      ],
+      "about": "Le cobalt est un métal de batterie extrait surtout en République démocratique du Congo. Son cours est coté à la tonne métrique."
+    },
+    "sensex": {
+      "drivers": [
+        "Résultats des entreprises",
+        "Taux d'intérêt et inflation",
+        "Actualité économique et politique"
+      ],
+      "about": "Le Sensex suit 30 grandes entreprises de la Bourse de Bombay."
+    },
+    "hang-seng": {
+      "drivers": [
+        "Résultats des entreprises",
+        "Taux d'intérêt et inflation",
+        "Actualité économique et politique"
+      ],
+      "about": "L'indice Hang Seng suit les plus grandes entreprises cotées à Hong Kong."
+    },
+    "cac-40": {
+      "about": "Le CAC 40 suit 40 grandes entreprises cotées à Paris.",
+      "drivers": [
+        "Résultats des entreprises",
+        "Taux d'intérêt et inflation",
+        "Actualité économique et politique"
+      ]
+    },
+    "soybeans": {
+      "drivers": [
+        "Récoltes des États-Unis, du Brésil et d'Argentine",
+        "Demande d'importation chinoise",
+        "Politique des biocarburants"
+      ],
+      "about": "Le soja est transformé en huile et en tourteau. Son cours est coté au boisseau à la bourse de Chicago.",
+      "uses": [
+        "Huile de cuisson",
+        "Alimentation animale",
+        "Biodiesel"
+      ]
+    },
+    "nickel": {
+      "about": "Le nickel sert à fabriquer l'acier inoxydable et des batteries. Son cours est coté à la tonne métrique sur le London Metal Exchange.",
+      "drivers": [
+        "Demande d'acier inoxydable",
+        "Demande de batteries pour véhicules électriques",
+        "Production d'Indonésie et des Philippines"
+      ],
+      "uses": [
+        "Acier inoxydable",
+        "Batteries",
+        "Alliages"
+      ]
+    },
+    "xrp": {
+      "about": "XRP est une cryptomonnaie utilisée pour des paiements internationaux rapides sur le XRP Ledger.",
+      "drivers": [
+        "Actualité judiciaire et réglementaire",
+        "Partenariats avec des banques et des acteurs du paiement",
+        "Sentiment du marché"
+      ]
+    },
+    "copper": {
+      "drivers": [
+        "Demande de la construction et de l'industrie, notamment en Chine",
+        "Production minière et stocks",
+        "Le dollar américain et la politique commerciale"
+      ],
+      "uses": [
+        "Câblage électrique et réseaux électriques",
+        "Construction et plomberie",
+        "Véhicules électriques et énergies renouvelables"
+      ],
+      "about": "Le cuivre est le métal industriel de référence. Son cours est coté à la tonne métrique et suivi comme un indicateur de la santé économique mondiale."
+    },
+    "iron-ore": {
+      "uses": [
+        "Fabrication de l'acier"
+      ],
+      "drivers": [
+        "Production d'acier en Chine",
+        "Production d'Australie et du Brésil",
+        "Dépenses d'immobilier et d'infrastructures"
+      ],
+      "about": "Le minerai de fer est la principale matière première de l'acier. Le cours affiché correspond à un minerai titrant 62 % de fer, livré en Chine, à la tonne métrique."
+    },
+    "ftse-100": {
+      "drivers": [
+        "Résultats des entreprises",
+        "Taux d'intérêt et inflation",
+        "Actualité économique et politique"
+      ],
+      "about": "Le FTSE 100 suit les 100 plus grandes entreprises cotées à Londres."
+    },
+    "chainlink": {
+      "about": "Chainlink apporte des données du monde réel aux blockchains, et LINK est sa monnaie.",
+      "drivers": [
+        "Utilisation par d'autres applications",
+        "Partenariats",
+        "Sentiment du marché"
+      ]
+    },
+    "rice": {
+      "uses": [
+        "Alimentation"
+      ],
+      "about": "Le riz paddy est un aliment de base pour des milliards de personnes. Son cours est coté au quintal (cwt) à la bourse de Chicago.",
+      "drivers": [
+        "Mousson et conditions de récolte en Asie",
+        "Règles d'exportation de l'Inde, de la Thaïlande et du Vietnam",
+        "Stocks et prix alimentaires"
+      ]
+    },
+    "aluminum": {
+      "uses": [
+        "Emballages et canettes",
+        "Automobiles et avions",
+        "Construction"
+      ],
+      "drivers": [
+        "Coûts de l'énergie pour la fonte",
+        "Demande de l'automobile, de l'emballage et de la construction",
+        "Production en Chine et droits de douane"
+      ],
+      "about": "L'aluminium est un métal léger très utilisé, produit à partir de bauxite avec de grandes quantités d'électricité. Son cours est coté à la tonne métrique."
+    },
+    "heating-oil": {
+      "about": "Les contrats à terme sur fioul domestique suivent les prix de gros du gazole et du combustible de chauffage, en dollars américains le gallon.",
+      "uses": [
+        "Chauffage domestique",
+        "Carburant diesel"
+      ],
+      "drivers": [
+        "Cours du pétrole brut",
+        "Conditions météo hivernales",
+        "Demande de gazole des camions et de l'industrie"
+      ]
+    },
+    "bnb": {
+      "about": "BNB est la monnaie de la BNB Chain et de l'écosystème de la plateforme d'échange Binance.",
+      "drivers": [
+        "Activité et frais de la plateforme",
+        "Destruction de jetons",
+        "Régulation"
+      ]
+    },
+    "ethereum": {
+      "about": "Ethereum est une blockchain dédiée aux contrats intelligents et aux applications, et sa monnaie, l'ether, est la deuxième plus grande cryptomonnaie.",
+      "drivers": [
+        "Utilisation des applications Ethereum",
+        "Améliorations du réseau et frais",
+        "Sentiment du marché"
+      ]
+    },
+    "nikkei-225": {
+      "drivers": [
+        "Résultats des entreprises",
+        "Taux d'intérêt et inflation",
+        "Actualité économique et politique"
+      ],
+      "about": "Le Nikkei 225 suit 225 grandes entreprises cotées à Tokyo."
+    },
+    "palladium": {
+      "uses": [
+        "Pots catalytiques",
+        "Électronique",
+        "Dentisterie et bijoux"
+      ],
+      "drivers": [
+        "Production automobile et normes antipollution",
+        "Production minière de Russie et d'Afrique du Sud",
+        "Substitution par le platine"
+      ],
+      "about": "Le palladium est un métal précieux rare utilisé surtout dans les pots catalytiques des voitures à essence. Il est coté par once troy."
+    },
+    "gasoline": {
+      "about": "Les contrats à terme sur essence suivent les prix de gros de l'essence, en dollars américains le gallon.",
+      "drivers": [
+        "Cours du pétrole brut",
+        "Production des raffineries et saison estivale des déplacements",
+        "Stocks et réglementations"
+      ],
+      "uses": [
+        "Carburant automobile"
+      ]
+    },
+    "dogecoin": {
+      "drivers": [
+        "Attention sur les réseaux sociaux",
+        "Sentiment du marché",
+        "Adoption comme moyen de paiement"
+      ],
+      "about": "Dogecoin est né d'une plaisanterie et est devenu l'une des cryptomonnaies les plus échangées."
+    },
+    "cocoa": {
+      "uses": [
+        "Chocolat et confiseries",
+        "Cosmétiques"
+      ],
+      "about": "Les contrats à terme sur cacao suivent le cours des fèves de cacao, coté en dollars américains la tonne métrique.",
+      "drivers": [
+        "Récoltes de Côte d'Ivoire et du Ghana",
+        "Maladies et météo",
+        "Demande de chocolat"
+      ]
+    },
+    "brent-oil": {
+      "uses": [
+        "Essence, gazole et kérosène d'aviation",
+        "Plastiques et produits chimiques"
+      ],
+      "drivers": [
+        "Décisions de production de l'OPEP+",
+        "Demande mondiale, surtout de la Chine et de l'Inde",
+        "Conflits et sanctions dans les régions productrices"
+      ],
+      "about": "Le Brent est la référence mondiale du pétrole brut, coté au baril, et fixe le prix de la plupart du pétrole échangé hors des États-Unis."
+    },
+    "uranium": {
+      "about": "L'uranium est le combustible des centrales nucléaires. Son cours est coté en dollars américains par livre d'U3O8.",
+      "drivers": [
+        "Redémarrages de centrales et nouveaux réacteurs",
+        "Production minière, surtout au Kazakhstan et au Canada",
+        "Constitution de stocks publics et sanctions"
+      ],
+      "uses": [
+        "Énergie nucléaire",
+        "Isotopes médicaux"
+      ]
+    },
+    "gold": {
+      "about": "L'or est le métal précieux le plus détenu au monde et une réserve de valeur traditionnelle. Son cours est coté par once troy dans le monde entier, et au gramme ou à la tola sur de nombreux marchés locaux, avec des bijoux vendus au carat, de 10 à 24 carats.",
+      "uses": [
+        "Bijoux et cadeaux",
+        "Lingots et pièces d'investissement",
+        "Électronique et dentisterie"
+      ],
+      "drivers": [
+        "Taux d'intérêt et dollar américain",
+        "Inflation et incertitudes économiques ou politiques",
+        "Achats des banques centrales et demande d'investissement"
+      ]
+    },
+    "sugar": {
+      "drivers": [
+        "Récoltes de canne au Brésil et en Inde",
+        "Demande d'éthanol au Brésil",
+        "Météo et devises"
+      ],
+      "about": "Les contrats à terme sur sucre brut suivent le cours mondial du sucre, coté en dollars américains la livre.",
+      "uses": [
+        "Alimentation et boissons",
+        "Éthanol"
+      ]
+    },
+    "sp500": {
+      "drivers": [
+        "Résultats des entreprises",
+        "Taux d'intérêt et inflation",
+        "Actualité économique et politique"
+      ],
+      "about": "Le S&P 500 suit 500 des plus grandes entreprises américaines et constitue le principal indicateur du marché boursier des États-Unis."
+    },
+    "dow-jones": {
+      "about": "Le Dow Jones Industrial Average suit 30 grandes entreprises américaines.",
+      "drivers": [
+        "Résultats des entreprises",
+        "Taux d'intérêt et inflation",
+        "Actualité économique et politique"
+      ]
+    },
+    "corn": {
+      "drivers": [
+        "Récoltes des États-Unis et du Brésil",
+        "Demande d'éthanol et d'alimentation animale",
+        "Météo et exportations"
+      ],
+      "uses": [
+        "Alimentation animale",
+        "Éthanol carburant",
+        "Alimentation humaine et sirops"
+      ],
+      "about": "Le maïs est une grande céréale alimentaire et fourragère, et une source d'éthanol. Son cours est coté au boisseau à la bourse de Chicago."
+    },
+    "euro-stoxx-50": {
+      "about": "L'Euro Stoxx 50 suit 50 grandes entreprises de la zone euro.",
+      "drivers": [
+        "Résultats des entreprises",
+        "Taux d'intérêt et inflation",
+        "Actualité économique et politique"
+      ]
+    },
+    "asx-200": {
+      "drivers": [
+        "Résultats des entreprises",
+        "Taux d'intérêt et inflation",
+        "Actualité économique et politique"
+      ],
+      "about": "L'ASX 200 suit les 200 plus grandes entreprises de la bourse australienne."
+    },
+    "natural-gas": {
+      "drivers": [
+        "Météo et demande de chauffage",
+        "Niveaux de stockage et production",
+        "Exportations de gaz naturel liquéfié"
+      ],
+      "about": "Le gaz naturel est coté ici au prix américain Henry Hub, en MMBtu. Il sert au chauffage, à la production d'électricité et à l'industrie.",
+      "uses": [
+        "Production d'électricité",
+        "Chauffage et cuisson domestiques",
+        "Engrais et produits chimiques"
+      ]
+    },
+    "cotton": {
+      "about": "Les contrats à terme sur coton suivent le cours mondial du coton brut, coté en dollars américains la livre.",
+      "uses": [
+        "Vêtements et textiles"
+      ],
+      "drivers": [
+        "Météo aux États-Unis, en Inde et en Chine",
+        "Demande du textile",
+        "Cours du pétrole et devises"
+      ]
+    },
+    "steel": {
+      "uses": [
+        "Bâtiments et ponts",
+        "Automobiles et machines"
+      ],
+      "about": "L'acier est un alliage de fer utilisé dans presque toutes les industries. Le cours affiché correspond à l'acier à béton en Chine, converti en dollars américains la tonne métrique.",
+      "drivers": [
+        "Demande de la construction",
+        "Coûts du minerai de fer et du charbon à coke",
+        "Limites de production imposées par les pouvoirs publics"
+      ]
+    },
+    "nasdaq": {
+      "about": "Le Nasdaq Composite suit des milliers d'actions cotées au Nasdaq, avec un poids important des entreprises technologiques.",
+      "drivers": [
+        "Résultats des entreprises",
+        "Taux d'intérêt et inflation",
+        "Actualité économique et politique"
+      ]
+    },
+    "lead": {
+      "about": "Le plomb est un métal dense utilisé surtout dans les batteries automobiles. Son cours est coté à la tonne métrique.",
+      "uses": [
+        "Batteries automobiles",
+        "Protection contre les rayonnements",
+        "Câbles et alliages"
+      ],
+      "drivers": [
+        "Demande automobile et des batteries",
+        "Offre issue du recyclage",
+        "Production minière et règles environnementales"
+      ]
+    },
+    "kospi": {
+      "drivers": [
+        "Résultats des entreprises",
+        "Taux d'intérêt et inflation",
+        "Actualité économique et politique"
+      ],
+      "about": "Le KOSPI suit toutes les actions ordinaires cotées à la Bourse de Corée."
+    },
+    "polkadot": {
+      "drivers": [
+        "Développement du réseau",
+        "Staking",
+        "Sentiment du marché"
+      ],
+      "about": "Polkadot relie de nombreuses blockchains, et DOT est sa monnaie."
+    },
+    "platinum": {
+      "drivers": [
+        "Demande des pots catalytiques automobiles",
+        "Production minière, surtout en Afrique du Sud et en Russie",
+        "Demande d'investissement et cours de l'or"
+      ],
+      "about": "Le platine est un métal précieux rare et dense, qui vaut parfois davantage que l'or au poids. Il est coté par once troy.",
+      "uses": [
+        "Pots catalytiques",
+        "Bijoux",
+        "Industrie chimique et technologies de l'hydrogène"
+      ]
+    },
+    "bovespa": {
+      "drivers": [
+        "Résultats des entreprises",
+        "Taux d'intérêt et inflation",
+        "Actualité économique et politique"
+      ],
+      "about": "Le Bovespa suit les principales entreprises cotées à la B3, la bourse brésilienne."
+    },
+    "silver": {
+      "about": "L'argent est à la fois un métal précieux et un métal industriel. Il est coté par once troy et vendu en lingots, en pièces et en bijoux de titres tels que 999, 925 et 800.",
+      "drivers": [
+        "Demande industrielle des panneaux solaires et de l'électronique",
+        "Le cours de l'or et le dollar américain",
+        "Demande d'investissement en lingots et pièces"
+      ],
+      "uses": [
+        "Bijoux et orfèvrerie",
+        "Panneaux solaires et électronique",
+        "Lingots et pièces d'investissement"
+      ]
+    },
+    "bist-100": {
+      "drivers": [
+        "Résultats des entreprises",
+        "Taux d'intérêt et inflation",
+        "Actualité économique et politique"
+      ],
+      "about": "Le BIST 100 suit les 100 plus grandes entreprises de la Bourse d'Istanbul."
+    },
+    "coffee": {
+      "about": "Les contrats à terme sur café arabica suivent le cours mondial des grains de café, coté en dollars américains la livre.",
+      "drivers": [
+        "Météo au Brésil et en Colombie",
+        "Stocks et exportations",
+        "Devises et demande"
+      ],
+      "uses": [
+        "Boissons au café"
+      ]
+    },
+    "tron": {
+      "drivers": [
+        "Activité de transfert de stablecoins",
+        "Frais du réseau",
+        "Sentiment du marché"
+      ],
+      "about": "TRON est une blockchain très utilisée pour les transferts de stablecoins, et TRX est sa monnaie."
+    },
+    "wheat": {
+      "drivers": [
+        "Météo dans les grandes régions de culture",
+        "Exportations de Russie, d'Ukraine, des États-Unis et de l'UE",
+        "Stocks, prix de l'énergie et dollar américain"
+      ],
+      "uses": [
+        "Pain, pâtes et farine",
+        "Alimentation animale"
+      ],
+      "about": "Le blé est l'une des principales céréales alimentaires du monde. Son cours est coté au boisseau à la bourse de Chicago."
+    },
+    "lithium": {
+      "drivers": [
+        "Ventes de véhicules électriques",
+        "Nouvelle production de mines et de raffineries",
+        "Politique publique sur les batteries"
+      ],
+      "uses": [
+        "Batteries de véhicules électriques",
+        "Téléphones et ordinateurs portables",
+        "Stockage d'énergie"
+      ],
+      "about": "Le carbonate de lithium est la principale matière première des batteries rechargeables. Le cours affiché concerne le carbonate de qualité batterie en Chine, converti en dollars américains la tonne métrique."
+    },
+    "avalanche": {
+      "drivers": [
+        "Activité des applications",
+        "Améliorations du réseau",
+        "Sentiment du marché"
+      ],
+      "about": "Avalanche est une plateforme blockchain rapide, et AVAX est sa monnaie."
+    },
+    "tin": {
+      "uses": [
+        "Soudure pour l'électronique",
+        "Boîtes de conserve",
+        "Produits chimiques"
+      ],
+      "drivers": [
+        "Demande de l'électronique et des puces",
+        "Production minière d'Indonésie, du Myanmar et du Pérou",
+        "Stocks et règles commerciales"
+      ],
+      "about": "L'étain est un métal rare utilisé surtout comme soudure en électronique. Son cours est coté à la tonne métrique."
+    },
+    "lumber": {
+      "drivers": [
+        "Mises en chantier de logements et taux hypothécaires",
+        "Production des scieries et incendies de forêt",
+        "Droits de douane entre les États-Unis et le Canada"
+      ],
+      "uses": [
+        "Charpentes de maisons",
+        "Meubles et emballages"
+      ],
+      "about": "Les contrats à terme sur bois suivent le prix du bois résineux utilisé pour construire les maisons, coté aux 1 000 pieds-planche."
+    },
+    "litecoin": {
+      "about": "Litecoin est l'une des plus anciennes cryptomonnaies, créée pour des paiements plus rapides que ceux du bitcoin.",
+      "drivers": [
+        "Cours du bitcoin",
+        "Adoption comme moyen de paiement",
+        "Sentiment du marché"
+      ]
+    },
+    "shanghai": {
+      "drivers": [
+        "Résultats des entreprises",
+        "Taux d'intérêt et inflation",
+        "Actualité économique et politique"
+      ],
+      "about": "Le Shanghai Composite suit toutes les actions cotées à la Bourse de Shanghai."
+    },
+    "zinc": {
+      "drivers": [
+        "Demande de l'acier et de la construction",
+        "Production minière et fonderies",
+        "Prix de l'énergie en Europe et en Chine"
+      ],
+      "uses": [
+        "Galvanisation de l'acier",
+        "Laiton et alliages",
+        "Batteries"
+      ],
+      "about": "Le zinc sert surtout à galvaniser l'acier pour le protéger de la rouille. Son cours est coté à la tonne métrique."
+    },
+    "steel-hrc": {
+      "uses": [
+        "Automobiles et électroménager",
+        "Tuyauteries et construction"
+      ],
+      "about": "La bobine d'acier laminé à chaud est un produit plat utilisé dans l'industrie. Le cours affiché concerne la livraison au Midwest américain, à la tonne métrique.",
+      "drivers": [
+        "Demande américaine de l'automobile et de la construction",
+        "Droits d'importation et concurrence",
+        "Coûts des matières premières et de l'énergie"
+      ]
+    },
+    "dax": {
+      "about": "Le DAX suit 40 grandes entreprises allemandes cotées à Francfort.",
+      "drivers": [
+        "Résultats des entreprises",
+        "Taux d'intérêt et inflation",
+        "Actualité économique et politique"
+      ]
+    },
+    "wti-oil": {
+      "about": "Le WTI est la référence américaine du pétrole brut, coté au baril et livré à Cushing, dans l'Oklahoma.",
+      "uses": [
+        "Essence, gazole et kérosène d'aviation",
+        "Plastiques et produits chimiques"
+      ],
+      "drivers": [
+        "Décisions de l'OPEP et de la production américaine",
+        "Croissance économique mondiale",
+        "Stocks, géopolitique et dollar américain"
+      ]
+    },
+    "cardano": {
+      "about": "Cardano est une blockchain à preuve d'enjeu, et ADA est sa monnaie.",
+      "drivers": [
+        "Avancement du développement",
+        "Staking",
+        "Sentiment du marché"
+      ]
+    },
+    "egx30": {
+      "about": "L'EGX 30 suit les 30 entreprises les plus actives de la Bourse égyptienne.",
+      "drivers": [
+        "Résultats des entreprises",
+        "Taux d'intérêt et inflation",
+        "Actualité économique et politique"
+      ]
+    },
+    "nifty-50": {
+      "about": "Le Nifty 50 suit 50 grandes entreprises de la Bourse nationale indienne.",
+      "drivers": [
+        "Résultats des entreprises",
+        "Taux d'intérêt et inflation",
+        "Actualité économique et politique"
+      ]
+    },
+    "solana": {
+      "drivers": [
+        "Activité des applications et des jetons",
+        "Fiabilité du réseau",
+        "Sentiment du marché"
+      ],
+      "about": "Solana est une blockchain rapide pour les applications et les paiements, et SOL est sa monnaie."
+    },
+    "bitcoin": {
+      "drivers": [
+        "Demande des investisseurs et flux des ETF",
+        "Taux d'intérêt et appétit pour le risque",
+        "Régulation et actualité"
+      ],
+      "about": "Le bitcoin est la première et la plus grande cryptomonnaie. Il se négocie en continu sur les plateformes d'échange, et son offre est plafonnée à 21 millions de pièces."
+    },
+    "tsx": {
+      "about": "Le S&P/TSX Composite suit les principales entreprises cotées à la Bourse de Toronto.",
+      "drivers": [
+        "Résultats des entreprises",
+        "Taux d'intérêt et inflation",
+        "Actualité économique et politique"
+      ]
+    },
+    "tasi": {
+      "about": "Le Tadawul All Share Index suit toutes les entreprises cotées à la Bourse saoudienne.",
+      "drivers": [
+        "Résultats des entreprises",
+        "Taux d'intérêt et inflation",
+        "Actualité économique et politique"
+      ]
+    }
   },
-  "hang-seng": {
-   "drivers": [
-    "Résultats des entreprises",
-    "Taux d'intérêt et inflation",
-    "Actualité économique et politique"
-   ],
-   "about": "L'indice Hang Seng suit les plus grandes entreprises cotées à Hong Kong."
+  "assets": {
+    "cac-40": "CAC 40",
+    "tron": "TRON",
+    "egx30": "EGX 30",
+    "sunflower-oil": "Huile de tournesol",
+    "beef": "Bœuf",
+    "lean-hogs": "Porcs maigres",
+    "steel": "Acier",
+    "polkadot": "Polkadot",
+    "shanghai": "Shanghai Composite",
+    "copper": "Cuivre",
+    "xrp": "XRP",
+    "phosphate-rock": "Phosphate naturel",
+    "dax": "DAX",
+    "sp500": "S&P 500",
+    "corn": "Maïs",
+    "urea": "Engrais urée",
+    "palladium": "Palladium",
+    "cotton": "Coton",
+    "milk": "Lait (classe III)",
+    "lithium": "Lithium",
+    "dow-jones": "Dow Jones",
+    "chicken": "Poulet",
+    "wti-oil": "Pétrole brut WTI",
+    "palm-oil": "Huile de palme",
+    "aluminum": "Aluminium",
+    "euro-stoxx-50": "Euro Stoxx 50",
+    "sawnwood": "Bois sciés (Malaisie)",
+    "orange": "Oranges",
+    "coal": "Charbon (Newcastle)",
+    "coconut-oil": "Huile de coco",
+    "kospi": "KOSPI",
+    "asx-200": "ASX 200",
+    "rapeseed-oil": "Huile de colza",
+    "banana": "Bananes",
+    "feeder-cattle": "Bovins maigres",
+    "tsx": "S&P/TSX Composite",
+    "lead": "Plomb",
+    "cobalt": "Cobalt",
+    "rubber": "Caoutchouc naturel",
+    "nickel": "Nickel",
+    "cardano": "Cardano",
+    "gold": "Or",
+    "potash": "Potasse (chlorure de potassium)",
+    "solana": "Solana",
+    "sugar": "Sucre",
+    "bnb": "BNB",
+    "soybeans": "Soja",
+    "avalanche": "Avalanche",
+    "heating-oil": "Fioul domestique",
+    "brent-oil": "Pétrole brut Brent",
+    "tin": "Étain",
+    "live-cattle": "Bétail vivant",
+    "bovespa": "Bovespa",
+    "bist-100": "BIST 100",
+    "tea": "Thé",
+    "gasoline": "Essence",
+    "litecoin": "Litecoin",
+    "zinc": "Zinc",
+    "fish-meal": "Farine de poisson",
+    "nifty-50": "Nifty 50",
+    "lumber": "Bois d'œuvre",
+    "natural-gas": "Gaz naturel",
+    "rice": "Riz",
+    "silver": "Argent",
+    "sensex": "Sensex",
+    "iron-ore": "Minerai de fer",
+    "hang-seng": "Hang Seng",
+    "plywood": "Contreplaqué",
+    "bitcoin": "Bitcoin",
+    "chainlink": "Chainlink",
+    "uranium": "Uranium",
+    "ftse-100": "FTSE 100",
+    "oats": "Avoine",
+    "soybean-meal": "Tourteau de soja",
+    "cocoa": "Cacao",
+    "nasdaq": "Nasdaq Composite",
+    "dogecoin": "Dogecoin",
+    "orange-juice": "Jus d'orange",
+    "platinum": "Platine",
+    "dap": "Engrais DAP",
+    "coffee": "Café",
+    "nikkei-225": "Nikkei 225",
+    "wheat": "Blé",
+    "tasi": "Tadawul All Share (TASI)",
+    "soybean-oil": "Huile de soja",
+    "ethereum": "Ethereum",
+    "steel-hrc": "Acier laminé à chaud (HRC)"
   },
-  "cac-40": {
-   "about": "Le CAC 40 suit 40 grandes entreprises cotées à Paris.",
-   "drivers": [
-    "Résultats des entreprises",
-    "Taux d'intérêt et inflation",
-    "Actualité économique et politique"
-   ]
+  "kw": {
+    "history": "historique",
+    "chart": "graphique",
+    "karat": "carat",
+    "per_gram": "au gramme",
+    "zakat": "zakat",
+    "used": "occasion",
+    "ounce": "once",
+    "world": "mondial",
+    "calculator": "calculateur",
+    "scrap": "ferraille",
+    "today": "aujourd'hui",
+    "live": "en direct",
+    "futures": "futures",
+    "forecast": "prévision",
+    "price": "prix",
+    "rate": "taux",
+    "convert": "convertisseur",
+    "news": "actualités",
+    "bar": "lingot",
+    "jewelry": "bijoux"
   },
-  "soybeans": {
-   "drivers": [
-    "Récoltes des États-Unis, du Brésil et d'Argentine",
-    "Demande d'importation chinoise",
-    "Politique des biocarburants"
-   ],
-   "about": "Le soja est transformé en huile et en tourteau. Son cours est coté au boisseau à la bourse de Chicago.",
-   "uses": [
-    "Huile de cuisson",
-    "Alimentation animale",
-    "Biodiesel"
-   ]
-  },
-  "nickel": {
-   "about": "Le nickel sert à fabriquer l'acier inoxydable et des batteries. Son cours est coté à la tonne métrique sur le London Metal Exchange.",
-   "drivers": [
-    "Demande d'acier inoxydable",
-    "Demande de batteries pour véhicules électriques",
-    "Production d'Indonésie et des Philippines"
-   ],
-   "uses": [
-    "Acier inoxydable",
-    "Batteries",
-    "Alliages"
-   ]
-  },
-  "xrp": {
-   "about": "XRP est une cryptomonnaie utilisée pour des paiements internationaux rapides sur le XRP Ledger.",
-   "drivers": [
-    "Actualité judiciaire et réglementaire",
-    "Partenariats avec des banques et des acteurs du paiement",
-    "Sentiment du marché"
-   ]
-  },
-  "copper": {
-   "drivers": [
-    "Demande de la construction et de l'industrie, notamment en Chine",
-    "Production minière et stocks",
-    "Le dollar américain et la politique commerciale"
-   ],
-   "uses": [
-    "Câblage électrique et réseaux électriques",
-    "Construction et plomberie",
-    "Véhicules électriques et énergies renouvelables"
-   ],
-   "about": "Le cuivre est le métal industriel de référence. Son cours est coté à la tonne métrique et suivi comme un indicateur de la santé économique mondiale."
-  },
-  "iron-ore": {
-   "uses": [
-    "Fabrication de l'acier"
-   ],
-   "drivers": [
-    "Production d'acier en Chine",
-    "Production d'Australie et du Brésil",
-    "Dépenses d'immobilier et d'infrastructures"
-   ],
-   "about": "Le minerai de fer est la principale matière première de l'acier. Le cours affiché correspond à un minerai titrant 62 % de fer, livré en Chine, à la tonne métrique."
-  },
-  "ftse-100": {
-   "drivers": [
-    "Résultats des entreprises",
-    "Taux d'intérêt et inflation",
-    "Actualité économique et politique"
-   ],
-   "about": "Le FTSE 100 suit les 100 plus grandes entreprises cotées à Londres."
-  },
-  "chainlink": {
-   "about": "Chainlink apporte des données du monde réel aux blockchains, et LINK est sa monnaie.",
-   "drivers": [
-    "Utilisation par d'autres applications",
-    "Partenariats",
-    "Sentiment du marché"
-   ]
-  },
-  "rice": {
-   "uses": [
-    "Alimentation"
-   ],
-   "about": "Le riz paddy est un aliment de base pour des milliards de personnes. Son cours est coté au quintal (cwt) à la bourse de Chicago.",
-   "drivers": [
-    "Mousson et conditions de récolte en Asie",
-    "Règles d'exportation de l'Inde, de la Thaïlande et du Vietnam",
-    "Stocks et prix alimentaires"
-   ]
-  },
-  "aluminum": {
-   "uses": [
-    "Emballages et canettes",
-    "Automobiles et avions",
-    "Construction"
-   ],
-   "drivers": [
-    "Coûts de l'énergie pour la fonte",
-    "Demande de l'automobile, de l'emballage et de la construction",
-    "Production en Chine et droits de douane"
-   ],
-   "about": "L'aluminium est un métal léger très utilisé, produit à partir de bauxite avec de grandes quantités d'électricité. Son cours est coté à la tonne métrique."
-  },
-  "heating-oil": {
-   "about": "Les contrats à terme sur fioul domestique suivent les prix de gros du gazole et du combustible de chauffage, en dollars américains le gallon.",
-   "uses": [
-    "Chauffage domestique",
-    "Carburant diesel"
-   ],
-   "drivers": [
-    "Cours du pétrole brut",
-    "Conditions météo hivernales",
-    "Demande de gazole des camions et de l'industrie"
-   ]
-  },
-  "bnb": {
-   "about": "BNB est la monnaie de la BNB Chain et de l'écosystème de la plateforme d'échange Binance.",
-   "drivers": [
-    "Activité et frais de la plateforme",
-    "Destruction de jetons",
-    "Régulation"
-   ]
-  },
-  "ethereum": {
-   "about": "Ethereum est une blockchain dédiée aux contrats intelligents et aux applications, et sa monnaie, l'ether, est la deuxième plus grande cryptomonnaie.",
-   "drivers": [
-    "Utilisation des applications Ethereum",
-    "Améliorations du réseau et frais",
-    "Sentiment du marché"
-   ]
-  },
-  "nikkei-225": {
-   "drivers": [
-    "Résultats des entreprises",
-    "Taux d'intérêt et inflation",
-    "Actualité économique et politique"
-   ],
-   "about": "Le Nikkei 225 suit 225 grandes entreprises cotées à Tokyo."
-  },
-  "palladium": {
-   "uses": [
-    "Pots catalytiques",
-    "Électronique",
-    "Dentisterie et bijoux"
-   ],
-   "drivers": [
-    "Production automobile et normes antipollution",
-    "Production minière de Russie et d'Afrique du Sud",
-    "Substitution par le platine"
-   ],
-   "about": "Le palladium est un métal précieux rare utilisé surtout dans les pots catalytiques des voitures à essence. Il est coté par once troy."
-  },
-  "gasoline": {
-   "about": "Les contrats à terme sur essence suivent les prix de gros de l'essence, en dollars américains le gallon.",
-   "drivers": [
-    "Cours du pétrole brut",
-    "Production des raffineries et saison estivale des déplacements",
-    "Stocks et réglementations"
-   ],
-   "uses": [
-    "Carburant automobile"
-   ]
-  },
-  "dogecoin": {
-   "drivers": [
-    "Attention sur les réseaux sociaux",
-    "Sentiment du marché",
-    "Adoption comme moyen de paiement"
-   ],
-   "about": "Dogecoin est né d'une plaisanterie et est devenu l'une des cryptomonnaies les plus échangées."
-  },
-  "cocoa": {
-   "uses": [
-    "Chocolat et confiseries",
-    "Cosmétiques"
-   ],
-   "about": "Les contrats à terme sur cacao suivent le cours des fèves de cacao, coté en dollars américains la tonne métrique.",
-   "drivers": [
-    "Récoltes de Côte d'Ivoire et du Ghana",
-    "Maladies et météo",
-    "Demande de chocolat"
-   ]
-  },
-  "brent-oil": {
-   "uses": [
-    "Essence, gazole et kérosène d'aviation",
-    "Plastiques et produits chimiques"
-   ],
-   "drivers": [
-    "Décisions de production de l'OPEP+",
-    "Demande mondiale, surtout de la Chine et de l'Inde",
-    "Conflits et sanctions dans les régions productrices"
-   ],
-   "about": "Le Brent est la référence mondiale du pétrole brut, coté au baril, et fixe le prix de la plupart du pétrole échangé hors des États-Unis."
-  },
-  "uranium": {
-   "about": "L'uranium est le combustible des centrales nucléaires. Son cours est coté en dollars américains par livre d'U3O8.",
-   "drivers": [
-    "Redémarrages de centrales et nouveaux réacteurs",
-    "Production minière, surtout au Kazakhstan et au Canada",
-    "Constitution de stocks publics et sanctions"
-   ],
-   "uses": [
-    "Énergie nucléaire",
-    "Isotopes médicaux"
-   ]
-  },
-  "gold": {
-   "about": "L'or est le métal précieux le plus détenu au monde et une réserve de valeur traditionnelle. Son cours est coté par once troy dans le monde entier, et au gramme ou à la tola sur de nombreux marchés locaux, avec des bijoux vendus au carat, de 10 à 24 carats.",
-   "uses": [
-    "Bijoux et cadeaux",
-    "Lingots et pièces d'investissement",
-    "Électronique et dentisterie"
-   ],
-   "drivers": [
-    "Taux d'intérêt et dollar américain",
-    "Inflation et incertitudes économiques ou politiques",
-    "Achats des banques centrales et demande d'investissement"
-   ]
-  },
-  "sugar": {
-   "drivers": [
-    "Récoltes de canne au Brésil et en Inde",
-    "Demande d'éthanol au Brésil",
-    "Météo et devises"
-   ],
-   "about": "Les contrats à terme sur sucre brut suivent le cours mondial du sucre, coté en dollars américains la livre.",
-   "uses": [
-    "Alimentation et boissons",
-    "Éthanol"
-   ]
-  },
-  "sp500": {
-   "drivers": [
-    "Résultats des entreprises",
-    "Taux d'intérêt et inflation",
-    "Actualité économique et politique"
-   ],
-   "about": "Le S&P 500 suit 500 des plus grandes entreprises américaines et constitue le principal indicateur du marché boursier des États-Unis."
-  },
-  "dow-jones": {
-   "about": "Le Dow Jones Industrial Average suit 30 grandes entreprises américaines.",
-   "drivers": [
-    "Résultats des entreprises",
-    "Taux d'intérêt et inflation",
-    "Actualité économique et politique"
-   ]
-  },
-  "corn": {
-   "drivers": [
-    "Récoltes des États-Unis et du Brésil",
-    "Demande d'éthanol et d'alimentation animale",
-    "Météo et exportations"
-   ],
-   "uses": [
-    "Alimentation animale",
-    "Éthanol carburant",
-    "Alimentation humaine et sirops"
-   ],
-   "about": "Le maïs est une grande céréale alimentaire et fourragère, et une source d'éthanol. Son cours est coté au boisseau à la bourse de Chicago."
-  },
-  "euro-stoxx-50": {
-   "about": "L'Euro Stoxx 50 suit 50 grandes entreprises de la zone euro.",
-   "drivers": [
-    "Résultats des entreprises",
-    "Taux d'intérêt et inflation",
-    "Actualité économique et politique"
-   ]
-  },
-  "asx-200": {
-   "drivers": [
-    "Résultats des entreprises",
-    "Taux d'intérêt et inflation",
-    "Actualité économique et politique"
-   ],
-   "about": "L'ASX 200 suit les 200 plus grandes entreprises de la bourse australienne."
-  },
-  "natural-gas": {
-   "drivers": [
-    "Météo et demande de chauffage",
-    "Niveaux de stockage et production",
-    "Exportations de gaz naturel liquéfié"
-   ],
-   "about": "Le gaz naturel est coté ici au prix américain Henry Hub, en MMBtu. Il sert au chauffage, à la production d'électricité et à l'industrie.",
-   "uses": [
-    "Production d'électricité",
-    "Chauffage et cuisson domestiques",
-    "Engrais et produits chimiques"
-   ]
-  },
-  "cotton": {
-   "about": "Les contrats à terme sur coton suivent le cours mondial du coton brut, coté en dollars américains la livre.",
-   "uses": [
-    "Vêtements et textiles"
-   ],
-   "drivers": [
-    "Météo aux États-Unis, en Inde et en Chine",
-    "Demande du textile",
-    "Cours du pétrole et devises"
-   ]
-  },
-  "steel": {
-   "uses": [
-    "Bâtiments et ponts",
-    "Automobiles et machines"
-   ],
-   "about": "L'acier est un alliage de fer utilisé dans presque toutes les industries. Le cours affiché correspond à l'acier à béton en Chine, converti en dollars américains la tonne métrique.",
-   "drivers": [
-    "Demande de la construction",
-    "Coûts du minerai de fer et du charbon à coke",
-    "Limites de production imposées par les pouvoirs publics"
-   ]
-  },
-  "nasdaq": {
-   "about": "Le Nasdaq Composite suit des milliers d'actions cotées au Nasdaq, avec un poids important des entreprises technologiques.",
-   "drivers": [
-    "Résultats des entreprises",
-    "Taux d'intérêt et inflation",
-    "Actualité économique et politique"
-   ]
-  },
-  "lead": {
-   "about": "Le plomb est un métal dense utilisé surtout dans les batteries automobiles. Son cours est coté à la tonne métrique.",
-   "uses": [
-    "Batteries automobiles",
-    "Protection contre les rayonnements",
-    "Câbles et alliages"
-   ],
-   "drivers": [
-    "Demande automobile et des batteries",
-    "Offre issue du recyclage",
-    "Production minière et règles environnementales"
-   ]
-  },
-  "kospi": {
-   "drivers": [
-    "Résultats des entreprises",
-    "Taux d'intérêt et inflation",
-    "Actualité économique et politique"
-   ],
-   "about": "Le KOSPI suit toutes les actions ordinaires cotées à la Bourse de Corée."
-  },
-  "polkadot": {
-   "drivers": [
-    "Développement du réseau",
-    "Staking",
-    "Sentiment du marché"
-   ],
-   "about": "Polkadot relie de nombreuses blockchains, et DOT est sa monnaie."
-  },
-  "platinum": {
-   "drivers": [
-    "Demande des pots catalytiques automobiles",
-    "Production minière, surtout en Afrique du Sud et en Russie",
-    "Demande d'investissement et cours de l'or"
-   ],
-   "about": "Le platine est un métal précieux rare et dense, qui vaut parfois davantage que l'or au poids. Il est coté par once troy.",
-   "uses": [
-    "Pots catalytiques",
-    "Bijoux",
-    "Industrie chimique et technologies de l'hydrogène"
-   ]
-  },
-  "bovespa": {
-   "drivers": [
-    "Résultats des entreprises",
-    "Taux d'intérêt et inflation",
-    "Actualité économique et politique"
-   ],
-   "about": "Le Bovespa suit les principales entreprises cotées à la B3, la bourse brésilienne."
-  },
-  "silver": {
-   "about": "L'argent est à la fois un métal précieux et un métal industriel. Il est coté par once troy et vendu en lingots, en pièces et en bijoux de titres tels que 999, 925 et 800.",
-   "drivers": [
-    "Demande industrielle des panneaux solaires et de l'électronique",
-    "Le cours de l'or et le dollar américain",
-    "Demande d'investissement en lingots et pièces"
-   ],
-   "uses": [
-    "Bijoux et orfèvrerie",
-    "Panneaux solaires et électronique",
-    "Lingots et pièces d'investissement"
-   ]
-  },
-  "bist-100": {
-   "drivers": [
-    "Résultats des entreprises",
-    "Taux d'intérêt et inflation",
-    "Actualité économique et politique"
-   ],
-   "about": "Le BIST 100 suit les 100 plus grandes entreprises de la Bourse d'Istanbul."
-  },
-  "coffee": {
-   "about": "Les contrats à terme sur café arabica suivent le cours mondial des grains de café, coté en dollars américains la livre.",
-   "drivers": [
-    "Météo au Brésil et en Colombie",
-    "Stocks et exportations",
-    "Devises et demande"
-   ],
-   "uses": [
-    "Boissons au café"
-   ]
-  },
-  "tron": {
-   "drivers": [
-    "Activité de transfert de stablecoins",
-    "Frais du réseau",
-    "Sentiment du marché"
-   ],
-   "about": "TRON est une blockchain très utilisée pour les transferts de stablecoins, et TRX est sa monnaie."
-  },
-  "wheat": {
-   "drivers": [
-    "Météo dans les grandes régions de culture",
-    "Exportations de Russie, d'Ukraine, des États-Unis et de l'UE",
-    "Stocks, prix de l'énergie et dollar américain"
-   ],
-   "uses": [
-    "Pain, pâtes et farine",
-    "Alimentation animale"
-   ],
-   "about": "Le blé est l'une des principales céréales alimentaires du monde. Son cours est coté au boisseau à la bourse de Chicago."
-  },
-  "lithium": {
-   "drivers": [
-    "Ventes de véhicules électriques",
-    "Nouvelle production de mines et de raffineries",
-    "Politique publique sur les batteries"
-   ],
-   "uses": [
-    "Batteries de véhicules électriques",
-    "Téléphones et ordinateurs portables",
-    "Stockage d'énergie"
-   ],
-   "about": "Le carbonate de lithium est la principale matière première des batteries rechargeables. Le cours affiché concerne le carbonate de qualité batterie en Chine, converti en dollars américains la tonne métrique."
-  },
-  "avalanche": {
-   "drivers": [
-    "Activité des applications",
-    "Améliorations du réseau",
-    "Sentiment du marché"
-   ],
-   "about": "Avalanche est une plateforme blockchain rapide, et AVAX est sa monnaie."
-  },
-  "tin": {
-   "uses": [
-    "Soudure pour l'électronique",
-    "Boîtes de conserve",
-    "Produits chimiques"
-   ],
-   "drivers": [
-    "Demande de l'électronique et des puces",
-    "Production minière d'Indonésie, du Myanmar et du Pérou",
-    "Stocks et règles commerciales"
-   ],
-   "about": "L'étain est un métal rare utilisé surtout comme soudure en électronique. Son cours est coté à la tonne métrique."
-  },
-  "lumber": {
-   "drivers": [
-    "Mises en chantier de logements et taux hypothécaires",
-    "Production des scieries et incendies de forêt",
-    "Droits de douane entre les États-Unis et le Canada"
-   ],
-   "uses": [
-    "Charpentes de maisons",
-    "Meubles et emballages"
-   ],
-   "about": "Les contrats à terme sur bois suivent le prix du bois résineux utilisé pour construire les maisons, coté aux 1 000 pieds-planche."
-  },
-  "litecoin": {
-   "about": "Litecoin est l'une des plus anciennes cryptomonnaies, créée pour des paiements plus rapides que ceux du bitcoin.",
-   "drivers": [
-    "Cours du bitcoin",
-    "Adoption comme moyen de paiement",
-    "Sentiment du marché"
-   ]
-  },
-  "shanghai": {
-   "drivers": [
-    "Résultats des entreprises",
-    "Taux d'intérêt et inflation",
-    "Actualité économique et politique"
-   ],
-   "about": "Le Shanghai Composite suit toutes les actions cotées à la Bourse de Shanghai."
-  },
-  "zinc": {
-   "drivers": [
-    "Demande de l'acier et de la construction",
-    "Production minière et fonderies",
-    "Prix de l'énergie en Europe et en Chine"
-   ],
-   "uses": [
-    "Galvanisation de l'acier",
-    "Laiton et alliages",
-    "Batteries"
-   ],
-   "about": "Le zinc sert surtout à galvaniser l'acier pour le protéger de la rouille. Son cours est coté à la tonne métrique."
-  },
-  "steel-hrc": {
-   "uses": [
-    "Automobiles et électroménager",
-    "Tuyauteries et construction"
-   ],
-   "about": "La bobine d'acier laminé à chaud est un produit plat utilisé dans l'industrie. Le cours affiché concerne la livraison au Midwest américain, à la tonne métrique.",
-   "drivers": [
-    "Demande américaine de l'automobile et de la construction",
-    "Droits d'importation et concurrence",
-    "Coûts des matières premières et de l'énergie"
-   ]
-  },
-  "dax": {
-   "about": "Le DAX suit 40 grandes entreprises allemandes cotées à Francfort.",
-   "drivers": [
-    "Résultats des entreprises",
-    "Taux d'intérêt et inflation",
-    "Actualité économique et politique"
-   ]
-  },
-  "wti-oil": {
-   "about": "Le WTI est la référence américaine du pétrole brut, coté au baril et livré à Cushing, dans l'Oklahoma.",
-   "uses": [
-    "Essence, gazole et kérosène d'aviation",
-    "Plastiques et produits chimiques"
-   ],
-   "drivers": [
-    "Décisions de l'OPEP et de la production américaine",
-    "Croissance économique mondiale",
-    "Stocks, géopolitique et dollar américain"
-   ]
-  },
-  "cardano": {
-   "about": "Cardano est une blockchain à preuve d'enjeu, et ADA est sa monnaie.",
-   "drivers": [
-    "Avancement du développement",
-    "Staking",
-    "Sentiment du marché"
-   ]
-  },
-  "egx30": {
-   "about": "L'EGX 30 suit les 30 entreprises les plus actives de la Bourse égyptienne.",
-   "drivers": [
-    "Résultats des entreprises",
-    "Taux d'intérêt et inflation",
-    "Actualité économique et politique"
-   ]
-  },
-  "nifty-50": {
-   "about": "Le Nifty 50 suit 50 grandes entreprises de la Bourse nationale indienne.",
-   "drivers": [
-    "Résultats des entreprises",
-    "Taux d'intérêt et inflation",
-    "Actualité économique et politique"
-   ]
-  },
-  "solana": {
-   "drivers": [
-    "Activité des applications et des jetons",
-    "Fiabilité du réseau",
-    "Sentiment du marché"
-   ],
-   "about": "Solana est une blockchain rapide pour les applications et les paiements, et SOL est sa monnaie."
-  },
-  "bitcoin": {
-   "drivers": [
-    "Demande des investisseurs et flux des ETF",
-    "Taux d'intérêt et appétit pour le risque",
-    "Régulation et actualité"
-   ],
-   "about": "Le bitcoin est la première et la plus grande cryptomonnaie. Il se négocie en continu sur les plateformes d'échange, et son offre est plafonnée à 21 millions de pièces."
-  },
-  "tsx": {
-   "about": "Le S&P/TSX Composite suit les principales entreprises cotées à la Bourse de Toronto.",
-   "drivers": [
-    "Résultats des entreprises",
-    "Taux d'intérêt et inflation",
-    "Actualité économique et politique"
-   ]
-  },
-  "tasi": {
-   "about": "Le Tadawul All Share Index suit toutes les entreprises cotées à la Bourse saoudienne.",
-   "drivers": [
-    "Résultats des entreprises",
-    "Taux d'intérêt et inflation",
-    "Actualité économique et politique"
-   ]
+  "legal": {
+    "privacy": [
+      "Radar Price est fourni par Radar Price. Le site ne comporte ni comptes ni connexions. Si vous utilisez le formulaire de contact, définissez une alerte de prix ou demandez une clé API, nous ne conservons les informations que vous nous fournissez (comme votre adresse e-mail) que pour faire fonctionner cette fonctionnalité. Vos choix de langue, de pays et de thème sont conservés dans votre navigateur.",
+      "Les publicités, lorsqu'elles sont activées, sont diffusées par Google AdSense, qui peut utiliser des cookies pour afficher des annonces pertinentes. Vous pouvez gérer cela dans vos paramètres publicitaires Google.",
+      "Nous comptons les visites avec notre propre compteur. À chaque affichage de page, nous n'enregistrons que le chemin de la page, le nom du site d'où vous venez, le pays, le type d'appareil et la langue. Ce compteur n'enregistre jamais d'adresses IP, de cookies ni quoi que ce soit qui vous identifie, et ces statistiques ne sont utilisées que de manière agrégée pour améliorer le site.",
+      "Nous utilisons Google Analytics pour comprendre, de manière agrégée, comment les visiteurs utilisent le site. Google Analytics collecte des données d'utilisation telles que les pages visitées, la localisation approximative, ainsi que le type d'appareil et de navigateur, et dépose des cookies à cette fin, conformément à la propre politique de confidentialité de Google. Dans l'Espace économique européen, au Royaume-Uni et en Suisse, le stockage analytique et publicitaire est désactivé par défaut. Nous n'utilisons jamais ces données pour identifier des visiteurs individuels, et vous pouvez vous y opposer à tout moment grâce au module complémentaire de navigateur pour la désactivation de Google Analytics.",
+      "Les messages de contact enregistrent également l'adresse réseau depuis laquelle ils ont été envoyés, afin que nous puissions répondre et prévenir les abus. Vous pouvez nous demander à tout moment de supprimer vos données — voir la page de suppression des données."
+    ],
+    "contact": [
+      "Questions, corrections ou demandes de partenariat : utilisez l'adresse de contact publiée sur cette page une fois le site en ligne.",
+      "Si vous voyez un prix erroné, indiquez-nous l'actif, le pays et où vous avez vu la bonne valeur."
+    ],
+    "developers": [
+      "Notre API de cours est gratuite pour les petits projets. Créez une clé ci-dessous et envoyez-la dans l'en-tête x-api-key.",
+      "Points d'accès : /v1/overview pour tous les cours et performances, /v1/chart/SYMBOL?days=365 pour l'historique, /v1/rates pour les taux de change.",
+      "Les clés gratuites autorisent 150 requêtes par mois. Les réponses sont mises en cache brièvement, merci de ne pas appeler plus vite que cela.",
+      "Merci de citer le site lorsque vous affichez nos cours."
+    ],
+    "cookies": [
+      "Nous utilisons uniquement le stockage du navigateur nécessaire pour mémoriser votre langue, votre pays et votre thème.",
+      "Les publicités, lorsqu'elles sont activées, sont diffusées par Google AdSense, qui peut déposer des cookies pour afficher des annonces pertinentes. Vous pouvez gérer cela dans vos paramètres de publicité Google.",
+      "Les visiteurs des régions qui exigent un consentement seront interrogés avant l'utilisation de cookies publicitaires.",
+      "Cookies analytiques : Google Analytics dépose des cookies (tels que _ga) pour compter les visites et mesurer, de manière agrégée, la façon dont le site est utilisé. Dans l'Espace économique européen, au Royaume-Uni et en Suisse, ces cookies restent désactivés par défaut."
+    ],
+    "disclaimer": [
+      "{site} n'est ni un courtier, ni une banque, ni un conseiller financier, et ne fournit aucun conseil en investissement.",
+      "Les estimations de détail locales, les primes sur lingots et les valeurs de rachat sont des estimations établies à partir de sources publiques. Les boutiques diffèrent : confirmez toujours le prix auprès du vendeur.",
+      "Les performances passées ne préjugent pas des résultats futurs. Investir dans les métaux, les actions et les cryptomonnaies comporte des risques, y compris la perte du capital investi."
+    ],
+    "about": [
+      "{site} affiche les cours en direct de l'or, de l'argent, des autres métaux, du pétrole, du gaz, des matières premières agricoles, des indices boursiers et des cryptomonnaies dans votre propre devise, pour de nombreux pays et langues.",
+      "Les cours proviennent de flux publics de données de marché et sont mis à jour toutes les quelques minutes. Certains prix sont mis à jour manuellement et affichent l'heure de leur dernière mise à jour.",
+      "Les estimations de détail locales ajoutent au cours mondial les taxes, façons et primes de revendeur habituelles. Ce sont des estimations, pas des devis.",
+      "Nous proposons aussi des calculateurs de valeur de l'or, de zakat, de gains et d'unités, un convertisseur de devises et des alertes de cours."
+    ],
+    "terms": [
+      "En utilisant {site}, vous acceptez ces conditions. Le site est fourni à titre d'information générale.",
+      "Les cours, graphiques et estimations sont indicatifs, peuvent être différés ou erronés, et ne doivent pas servir de seule base à une transaction ou à un achat.",
+      "Vous ne pouvez pas copier les données en masse ni les revendre. Pour un accès automatisé, utilisez notre API gratuite et citez le site.",
+      "Nous pouvons modifier ou arrêter à tout moment toute partie du service, et nous ne sommes pas responsables des pertes liées à son utilisation.",
+      "Le service est fourni par Radar Price.",
+      "Si vous achetez un forfait API payant et que vous le résiliez, nous remboursons la partie non utilisée de la période en cours au prorata des jours non utilisés ; le jour de la résiliation compte comme un jour utilisé. Cela ne s'applique pas si le forfait a été révoqué pour violation de ces conditions."
+    ],
+    "methodology": [
+      "{site} publie les prix des métaux, de l'énergie, des produits agricoles, des cryptomonnaies, des indices boursiers, des actions et des devises dans 215 pays et 97 langues. Cette page explique d'où viennent les chiffres, comment les prix locaux sont calculés et comment nous traitons les retards, les estimations et les erreurs — les mêmes règles sur lesquelles le site lui-même est construit.",
+      "Les prix de référence mondiaux proviennent de flux publics de données de marché (contrats à terme sur les bourses et références au comptant). Les prix des métaux industriels sont recoupés avec plus d'une source publique avant d'être affichés, et les prix des cryptomonnaies proviennent de données publiques des plateformes d'échange. Si un flux signale une valeur située hors de la fourchette plausible pour un actif, la valeur est rejetée automatiquement et le dernier prix vérifié reste en place.",
+      "L'historique des prix est conservé de façon permanente dans notre propre base de données.",
+      "Un prix local est le prix de référence mondial converti au taux de change actuel et exprimé dans l'unité utilisée sur ce marché (gramme, once, tola, kilo, baril, litre et autres). L'or est converti sur la base de l'once troy exacte de 31.1034768 grammes, et les prix par carat sont le prix du métal pur pondéré par la finesse (24, 21, 18 et 14 carats). Les taux de change sont collectés en même temps que les prix eux-mêmes, de sorte qu'un chiffre local et son chiffre mondial correspondent toujours au même instant.",
+      "Pour 198 pays, nous recherchons ce que les revendeurs locaux et les sources officielles facturent réellement — taxes, frais de fabrication et primes habituelles compris — et nous affichons ces chiffres avec leur source. Pour les autres pays, ainsi que pour les prix des lingots et des pièces lorsqu'aucun chiffre étudié n'existe, nous affichons une estimation fondée sur la médiane des pays étudiés et nous l'étiquetons comme une estimation. Une estimation n'est jamais présentée comme un prix local étudié.",
+      "Les prix sont actualisés toutes les quelques minutes pendant l'ouverture des marchés, et les pages sont reconstruites selon un calendrier fixe ; dans votre navigateur, les pages ouvertes vérifient le dernier prix toutes les 60 secondes. Les marchés ferment les week-ends et les jours fériés, et certaines séries sont mensuelles par nature — dans ces cas, la dernière valeur disponible est affichée avec sa date. Si nous ne pouvons pas obtenir un prix auprès d'une source, nous l'affichons comme indisponible : nous n'inventons jamais un prix, ne le complétons pas et ne reportons pas un ancien prix en le présentant comme actuel.",
+      "Nous ne publions pas de prévisions comme des faits. La seule page de prévisions du site répertorie des objectifs de prix publiés par des banques et institutions nommées, chacun avec sa source et la date à laquelle il a été vérifié. Si vous repérez une erreur, écrivez à support@radarprice.org — les erreurs confirmées sont corrigées dans les données et, comme chaque chiffre du site est généré à partir de ces données, la correction apparaît partout où le chiffre est affiché."
+    ]
   }
- },
- "assets": {
-  "cac-40": "CAC 40",
-  "tron": "TRON",
-  "egx30": "EGX 30",
-  "sunflower-oil": "Huile de tournesol",
-  "beef": "Bœuf",
-  "lean-hogs": "Porcs maigres",
-  "steel": "Acier",
-  "polkadot": "Polkadot",
-  "shanghai": "Shanghai Composite",
-  "copper": "Cuivre",
-  "xrp": "XRP",
-  "phosphate-rock": "Phosphate naturel",
-  "dax": "DAX",
-  "sp500": "S&P 500",
-  "corn": "Maïs",
-  "urea": "Engrais urée",
-  "palladium": "Palladium",
-  "cotton": "Coton",
-  "milk": "Lait (classe III)",
-  "lithium": "Lithium",
-  "dow-jones": "Dow Jones",
-  "chicken": "Poulet",
-  "wti-oil": "Pétrole brut WTI",
-  "palm-oil": "Huile de palme",
-  "aluminum": "Aluminium",
-  "euro-stoxx-50": "Euro Stoxx 50",
-  "sawnwood": "Bois sciés (Malaisie)",
-  "orange": "Oranges",
-  "coal": "Charbon (Newcastle)",
-  "coconut-oil": "Huile de coco",
-  "kospi": "KOSPI",
-  "asx-200": "ASX 200",
-  "rapeseed-oil": "Huile de colza",
-  "banana": "Bananes",
-  "feeder-cattle": "Bovins maigres",
-  "tsx": "S&P/TSX Composite",
-  "lead": "Plomb",
-  "cobalt": "Cobalt",
-  "rubber": "Caoutchouc naturel",
-  "nickel": "Nickel",
-  "cardano": "Cardano",
-  "gold": "Or",
-  "potash": "Potasse (chlorure de potassium)",
-  "solana": "Solana",
-  "sugar": "Sucre",
-  "bnb": "BNB",
-  "soybeans": "Soja",
-  "avalanche": "Avalanche",
-  "heating-oil": "Fioul domestique",
-  "brent-oil": "Pétrole brut Brent",
-  "tin": "Étain",
-  "live-cattle": "Bétail vivant",
-  "bovespa": "Bovespa",
-  "bist-100": "BIST 100",
-  "tea": "Thé",
-  "gasoline": "Essence",
-  "litecoin": "Litecoin",
-  "zinc": "Zinc",
-  "fish-meal": "Farine de poisson",
-  "nifty-50": "Nifty 50",
-  "lumber": "Bois d'œuvre",
-  "natural-gas": "Gaz naturel",
-  "rice": "Riz",
-  "silver": "Argent",
-  "sensex": "Sensex",
-  "iron-ore": "Minerai de fer",
-  "hang-seng": "Hang Seng",
-  "plywood": "Contreplaqué",
-  "bitcoin": "Bitcoin",
-  "chainlink": "Chainlink",
-  "uranium": "Uranium",
-  "ftse-100": "FTSE 100",
-  "oats": "Avoine",
-  "soybean-meal": "Tourteau de soja",
-  "cocoa": "Cacao",
-  "nasdaq": "Nasdaq Composite",
-  "dogecoin": "Dogecoin",
-  "orange-juice": "Jus d'orange",
-  "platinum": "Platine",
-  "dap": "Engrais DAP",
-  "coffee": "Café",
-  "nikkei-225": "Nikkei 225",
-  "wheat": "Blé",
-  "tasi": "Tadawul All Share (TASI)",
-  "soybean-oil": "Huile de soja",
-  "ethereum": "Ethereum",
-  "steel-hrc": "Acier laminé à chaud (HRC)"
- },
- "kw": {
-  "history": "historique",
-  "chart": "graphique",
-  "karat": "carat",
-  "per_gram": "au gramme",
-  "zakat": "zakat",
-  "used": "occasion",
-  "ounce": "once",
-  "world": "mondial",
-  "calculator": "calculateur",
-  "scrap": "ferraille",
-  "today": "aujourd'hui",
-  "live": "en direct",
-  "futures": "futures",
-  "forecast": "prévision",
-  "price": "prix",
-  "rate": "taux",
-  "convert": "convertisseur",
-  "news": "actualités",
-  "bar": "lingot",
-  "jewelry": "bijoux"
- },
- "legal": {
-  "privacy": [
-   "Radar Price est fourni par Radar Price. Le site ne comporte ni comptes ni connexions. Si vous utilisez le formulaire de contact, définissez une alerte de prix ou demandez une clé API, nous ne conservons les informations que vous nous fournissez (comme votre adresse e-mail) que pour faire fonctionner cette fonctionnalité. Vos choix de langue, de pays et de thème sont conservés dans votre navigateur.",
-   "Les publicités, lorsqu'elles sont activées, sont diffusées par Google AdSense, qui peut utiliser des cookies pour afficher des annonces pertinentes. Vous pouvez gérer cela dans vos paramètres publicitaires Google.",
-   "Nous comptons les visites avec notre propre compteur. À chaque affichage de page, nous n'enregistrons que le chemin de la page, le nom du site d'où vous venez, le pays, le type d'appareil et la langue. Ce compteur n'enregistre jamais d'adresses IP, de cookies ni quoi que ce soit qui vous identifie, et ces statistiques ne sont utilisées que de manière agrégée pour améliorer le site.",
-   "Nous utilisons Google Analytics pour comprendre, de manière agrégée, comment les visiteurs utilisent le site. Google Analytics collecte des données d'utilisation telles que les pages visitées, la localisation approximative, ainsi que le type d'appareil et de navigateur, et dépose des cookies à cette fin, conformément à la propre politique de confidentialité de Google. Dans l'Espace économique européen, au Royaume-Uni et en Suisse, le stockage analytique et publicitaire est désactivé par défaut. Nous n'utilisons jamais ces données pour identifier des visiteurs individuels, et vous pouvez vous y opposer à tout moment grâce au module complémentaire de navigateur pour la désactivation de Google Analytics.",
-   "Les messages de contact enregistrent également l'adresse réseau depuis laquelle ils ont été envoyés, afin que nous puissions répondre et prévenir les abus. Vous pouvez nous demander à tout moment de supprimer vos données — voir la page de suppression des données."
-  ],
-  "contact": [
-   "Questions, corrections ou demandes de partenariat : utilisez l'adresse de contact publiée sur cette page une fois le site en ligne.",
-   "Si vous voyez un prix erroné, indiquez-nous l'actif, le pays et où vous avez vu la bonne valeur."
-  ],
-  "developers": [
-   "Notre API de cours est gratuite pour les petits projets. Créez une clé ci-dessous et envoyez-la dans l'en-tête x-api-key.",
-   "Points d'accès : /v1/overview pour tous les cours et performances, /v1/chart/SYMBOL?days=365 pour l'historique, /v1/rates pour les taux de change.",
-   "Les clés gratuites autorisent 150 requêtes par mois. Les réponses sont mises en cache brièvement, merci de ne pas appeler plus vite que cela.",
-   "Merci de citer le site lorsque vous affichez nos cours."
-  ],
-  "cookies": [
-   "Nous utilisons uniquement le stockage du navigateur nécessaire pour mémoriser votre langue, votre pays et votre thème.",
-   "Les publicités, lorsqu'elles sont activées, sont diffusées par Google AdSense, qui peut déposer des cookies pour afficher des annonces pertinentes. Vous pouvez gérer cela dans vos paramètres de publicité Google.",
-   "Les visiteurs des régions qui exigent un consentement seront interrogés avant l'utilisation de cookies publicitaires.",
-   "Cookies analytiques : Google Analytics dépose des cookies (tels que _ga) pour compter les visites et mesurer, de manière agrégée, la façon dont le site est utilisé. Dans l'Espace économique européen, au Royaume-Uni et en Suisse, ces cookies restent désactivés par défaut."
-  ],
-  "disclaimer": [
-   "{site} n'est ni un courtier, ni une banque, ni un conseiller financier, et ne fournit aucun conseil en investissement.",
-   "Les estimations de détail locales, les primes sur lingots et les valeurs de rachat sont des estimations établies à partir de sources publiques. Les boutiques diffèrent : confirmez toujours le prix auprès du vendeur.",
-   "Les performances passées ne préjugent pas des résultats futurs. Investir dans les métaux, les actions et les cryptomonnaies comporte des risques, y compris la perte du capital investi."
-  ],
-  "about": [
-   "{site} affiche les cours en direct de l'or, de l'argent, des autres métaux, du pétrole, du gaz, des matières premières agricoles, des indices boursiers et des cryptomonnaies dans votre propre devise, pour de nombreux pays et langues.",
-   "Les cours proviennent de flux publics de données de marché et sont mis à jour toutes les quelques minutes. Certains prix sont mis à jour manuellement et affichent l'heure de leur dernière mise à jour.",
-   "Les estimations de détail locales ajoutent au cours mondial les taxes, façons et primes de revendeur habituelles. Ce sont des estimations, pas des devis.",
-   "Nous proposons aussi des calculateurs de valeur de l'or, de zakat, de gains et d'unités, un convertisseur de devises et des alertes de cours."
-  ],
-  "terms": [
-   "En utilisant {site}, vous acceptez ces conditions. Le site est fourni à titre d'information générale.",
-   "Les cours, graphiques et estimations sont indicatifs, peuvent être différés ou erronés, et ne doivent pas servir de seule base à une transaction ou à un achat.",
-   "Vous ne pouvez pas copier les données en masse ni les revendre. Pour un accès automatisé, utilisez notre API gratuite et citez le site.",
-   "Nous pouvons modifier ou arrêter à tout moment toute partie du service, et nous ne sommes pas responsables des pertes liées à son utilisation.",
-   "Le service est fourni par Radar Price.",
-   "Si vous achetez un forfait API payant et que vous le résiliez, nous remboursons la partie non utilisée de la période en cours au prorata des jours non utilisés ; le jour de la résiliation compte comme un jour utilisé. Cela ne s'applique pas si le forfait a été révoqué pour violation de ces conditions."
-  ],
-  "methodology": [
-   "{site} publie les prix des métaux, de l'énergie, des produits agricoles, des cryptomonnaies, des indices boursiers, des actions et des devises dans 215 pays et 97 langues. Cette page explique d'où viennent les chiffres, comment les prix locaux sont calculés et comment nous traitons les retards, les estimations et les erreurs — les mêmes règles sur lesquelles le site lui-même est construit.",
-   "Les prix de référence mondiaux proviennent de flux publics de données de marché (contrats à terme sur les bourses et références au comptant). Les prix des métaux industriels sont recoupés avec plus d'une source publique avant d'être affichés, et les prix des cryptomonnaies proviennent de données publiques des plateformes d'échange. Si un flux signale une valeur située hors de la fourchette plausible pour un actif, la valeur est rejetée automatiquement et le dernier prix vérifié reste en place.",
-   "L'historique des prix est conservé de façon permanente dans notre propre base de données. Les séries historiques sont construites à partir de la base de données FRED de la Réserve fédérale américaine et des données mensuelles de prix des matières premières de la Banque mondiale (le Pink Sheet), et elles sont prolongées jour après jour à partir des mêmes flux en direct que nous affichons — nous ne redessinons jamais l'historique à partir du graphique d'un tiers.",
-   "Un prix local est le prix de référence mondial converti au taux de change actuel et exprimé dans l'unité utilisée sur ce marché (gramme, once, tola, kilo, baril, litre et autres). L'or est converti sur la base de l'once troy exacte de 31.1034768 grammes, et les prix par carat sont le prix du métal pur pondéré par la finesse (24, 21, 18 et 14 carats). Les taux de change sont collectés en même temps que les prix eux-mêmes, de sorte qu'un chiffre local et son chiffre mondial correspondent toujours au même instant.",
-   "Pour 198 pays, nous recherchons ce que les revendeurs locaux et les sources officielles facturent réellement — taxes, frais de fabrication et primes habituelles compris — et nous affichons ces chiffres avec leur source. Pour les autres pays, ainsi que pour les prix des lingots et des pièces lorsqu'aucun chiffre étudié n'existe, nous affichons une estimation fondée sur la médiane des pays étudiés et nous l'étiquetons comme une estimation. Une estimation n'est jamais présentée comme un prix local étudié.",
-   "Les prix sont actualisés toutes les quelques minutes pendant l'ouverture des marchés, et les pages sont reconstruites selon un calendrier fixe ; dans votre navigateur, les pages ouvertes vérifient le dernier prix toutes les 60 secondes. Les marchés ferment les week-ends et les jours fériés, et certaines séries sont mensuelles par nature — dans ces cas, la dernière valeur disponible est affichée avec sa date. Si nous ne pouvons pas obtenir un prix auprès d'une source, nous l'affichons comme indisponible : nous n'inventons jamais un prix, ne le complétons pas et ne reportons pas un ancien prix en le présentant comme actuel.",
-   "Nous ne publions pas de prévisions comme des faits. La seule page de prévisions du site répertorie des objectifs de prix publiés par des banques et institutions nommées, chacun avec sa source et la date à laquelle il a été vérifié. Si vous repérez une erreur, écrivez à support@radarprice.org — les erreurs confirmées sont corrigées dans les données et, comme chaque chiffre du site est généré à partir de ces données, la correction apparaît partout où le chiffre est affiché."
-  ]
- }
 }

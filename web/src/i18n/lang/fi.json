@@ -1,1316 +1,1333 @@
 {
- "ui": {
-  "today": "tänään",
-  "updated": "Päivitetty {t}",
-  "updated_label": "Päivitetty",
-  "wl_title": "Seurantalista",
-  "wl_add": "Lisää seurantalistalle",
-  "wl_remove": "Poista seurantalistalta",
-  "wl_empty": "Et seuraa vielä mitään omaisuuserää. Avaa mikä tahansa hintasivu ja napauta tähteä lisätäksesi sen tänne.",
-  "pwa_install": "Asenna Radar Price",
-  "pwa_install_line": "Lisää sovellus aloitusnäyttöön nopeampaa käyttöä varten.",
-  "dismiss": "Hylkää",
-  "app_title": "Lataa sovellus",
-  "app_sub": "Reaaliaikaiset hinnat, hälytykset ja kaaviot — suoraan aloitusnäytöllesi.",
-  "app_ios_steps": "Napauta Safarissa jakokuvaketta ja sitten «Lisää aloitusnäyttöön».",
-  "app_android_steps": "Napauta selainvalikossa (⋮) «Asenna sovellus» tai «Lisää aloitusnäyttöön».",
-  "push_btn": "Ilmoita minulle",
-  "push_note": "Lähetämme yhden ilmoituksen tähän laitteeseen, kun hinta ylittää tavoitteesi. Tiliä tai sähköpostia ei tarvita.",
-  "push_saved": "Hälytys tallennettu. Ilmoitamme tälle laitteelle kerran, kun hinta ylittää tavoitteesi.",
-  "push_err": "Hälytystä ei voitu tallentaa. Tarkista hinta ja yritä uudelleen.",
-  "push_denied": "Ilmoitukset on estetty. Salli tämän sivuston ilmoitukset selaimen asetuksissa ja yritä uudelleen.",
-  "push_unsupported": "Tämä selain ei tue laiteilmoituksia.",
-  "push_mine": "Laitteesi hälytykset",
-  "push_del": "Poista hälytys",
-  "push_digest": "Päivittäinen hintakatsaus",
-  "push_digest_note": "Yksi lyhyt ilmoitus joka aamu seuraamistasi hinnoista — tai päivän suurimmista liikkeistä, jos sinulla ei ole vielä hälytyksiä.",
-  "push_digest_title": "Päivittäinen katsauksesi",
-  "push_digest_body": "Hinnat nyt: {items}",
-  "delayed": "Viivästetty",
-  "per": "per {u}",
-  "u_gram": "gramma",
-  "u_ounce": "unssi",
-  "u_kilo": "kilo",
-  "u_tola": "tola",
-  "u_g10": "10 gramma",
-  "u_ton": "metrinen tonni",
-  "u_barrel": "tynnyri",
-  "u_mmbtu": "MMBtu",
-  "u_gallon": "gallona",
-  "u_bushel": "bushel",
-  "u_lb": "naula",
-  "u_cwt": "sentneri",
-  "u_coin": "kolikko",
-  "u_point": "pistettä",
-  "global_vs_local": "Maailmanmarkkinahinta vs. paikallinen hinta",
-  "global_price": "Maailmanmarkkinahinta",
-  "local_price": "Paikallinen hinta",
-  "benchmark_reference": "Maailmanmarkkinoiden vertailuhinta (tukku) — muunnettu viitteeksi",
-  "local_estimate": "Paikallinen arvio",
-  "est_retail": "Arvioitu vähittäishinta, sis. valmistuspalkkion",
-  "est_note": "Pelkkä arvio. Liikkeiden verot, valmistuspalkkiot ja katteet vaihtelevat.",
-  "karat_title": "{a} karaateittain",
-  "karat": "Karaatti",
-  "purity": "Puhtaus",
-  "price": "Hinta",
-  "currencies_title": "{a}-hinta muissa valuutoissa",
-  "col_ounce": "Unssilta",
-  "col_gram": "Grammalta",
-  "col_24h": "24 h",
-  "col_7d": "7 päivää",
-  "markets_title": "Metallit, energia, maatalous ja kryptovaluutat",
-  "markets_sub": "Reaaliaikaiset hinnat valuutassa {cur}",
-  "list_title": "Metallien, energian, hyödykkeiden ja kryptovaluuttojen hinnat maassa {country}",
-  "list_desc": "Reaaliaikaiset hinnat kullalle, hopealle, platinalle, kuparille, öljylle, kaasulle, vehnälle, kahvelle, osakeindekseille, bitcoinille ja muille valuutassa {cur}.",
-  "alerts_title": "Hintahälytykset",
-  "alerts_desc": "Saat ilmoituksen, kun hinta saavuttaa tavoitteesi, puhelimeesi tai sähköpostiisi.",
-  "alerts_cta": "Luo hälytys",
-  "search_ph": "Hae esim. {a}-hinta maassa {country}…",
-  "search_btn": "Hae",
-  "search_country": "Hae Maa",
-  "r1d": "1 pv",
-  "r1w": "1 vk",
-  "r1m": "1 kk",
-  "r1y": "1 v",
-  "r5y": "5 v",
-  "rall": "Kaikki",
-  "geo_ask": "Näytetäänkö hinnat maalle {country} valuutassa {cur}?",
-  "geo_yes": "Kyllä, vaihda",
-  "geo_no": "Ei kiitos",
-  "footer_note": "Hinnat ovat suuntaa antavia ja voivat viivästyä. Ei sijoitusneuvontaa.",
-  "about": "Tietoa",
-  "privacy": "Tietosuojakäytäntö",
-  "contact": "Yhteystiedot",
-  "theme": "Teema",
-  "language": "Kieli",
-  "country": "Maa",
-  "faq_title": "Usein kysytyt kysymykset",
-  "q1": "Mikä on {a}-hinta maassa {country} tänään?",
-  "a1": "{a}-hinta maassa {country} on tänään {p} {cur} per {u}. Se on maailmanmarkkinan spot-hinta muunnettuna uusimmalla valuuttakurssilla ja päivitettynä muutaman minuutin välein.",
-  "a1_bench": "Maalle {country} näytettävä {a}:n hinta on globaali tukkuvertailuhinta muunnettuna uusimmalla valuuttakurssilla: {p} {cur} per {u}. Se on vain viiteluku, ei paikallinen vähittäishinta, joka määräytyy paikallisesti.",
-  "a1_local": "{a}:n hinta maassa {country} tänään on {p} {cur} per {u}. Tämä on virallisista paikallisista hintatiedoista varmennettu paikallinen hinta; viitteeksi muunnettu globaali vertailuhinta näytetään tällä sivulla erikseen.",
-  "q2": "Miksi paikallinen hinta poikkeaa maailmanmarkkinahinnasta?",
-  "a2": "Liikkeet lisäävät spot-hintaan valmistuspalkkiot, verot, tuontitullit ja jälleenmyyjän katteen, joten vähittäishinta maassa {country} on yleensä korkeampi.",
-  "q3": "Kuinka usein hinta päivitetään?",
-  "a3": "Reaaliaikaiset markkinahinnat päivitetään muutaman minuutin välein. Hinnat, joilla ei ole reaaliaikaista syötettä, päivitetään käsin ja niissä näkyy viimeisin päivitysaika.",
-  "cs_faq1_q": "Paljonko bensiini maksaa maassa {country}?",
-  "cs_faq1_a": "Litra bensiiniä (95-oktaanista) maksaa maassa {country} {petrol} — noin {usd} Yhdysvaltain dollaria. Tieto on peräisin lähteestä {src} ({date}), ja se on muunnettu ajantasaisella valuuttakurssilla.",
-  "cs_faq2_q": "Paljonko kotitaloussähkö maksaa maassa {country}?",
-  "cs_faq2_a": "Kotitaloudet maksavat maassa {country} keskimäärin {elec} per kWh, kaikki verot mukaan lukien ({period}; lähde: {src}).",
-  "cs_faq3_q": "Paljonko Big Mac maksaa maassa {country}?",
-  "cs_faq3_a": "Yksi Big Mac maksaa maassa {country} {price} — noin {usd} Yhdysvaltain dollaria (The Economist Big Mac -indeksi, {date}). Se on yksinkertainen tapa vertailla elinkustannuksia maiden välillä.",
-  "cs_faq4_q": "Kuinka usein nämä hinnat päivitetään?",
-  "cs_faq4_a": "Polttoaineen, sähkön ja Big Macin hinnat muuttuvat hitaasti, joten ne päivitetään muutaman kuukauden välein — ja jokainen luku näytetään vain siellä, missä julkaistu lähde on olemassa, ja sen päivämäärä ja lähde on mainittu tällä sivulla.",
-  "cn_faq1_q": "Mikä on kolikoiden kulta-arvo maassa {country} tänään?",
-  "cn_faq1_a": "Jokainen yllä oleva kolikko arvostetaan sen puhtaan kullan sisällön mukaan reaaliaikaisella spot-hinnalla. Yksi gramma puhdasta kultaa on maassa {country} tänään arvoltaan {gram}, ja taulukko kertoo jokaisen kolikon puhtaan kullan painon tällä arvolla.",
-  "cn_faq2_q": "Miksi jälleenmyyjät veloittavat enemmän kuin täällä näkyvät arvot?",
-  "cn_faq2_a": "Tämän sivun arvot laskevat vain kullan sisällön reaaliaikaisella spot-hinnalla. Jälleenmyyjien hinnat lisäävät siihen lisähintoja, valmistuspalkkioita ja veroja, joten ne ovat korkeampia.",
-  "cn_faq3_q": "Miten kolikon kulta-arvo lasketaan?",
-  "cn_faq3_a": "Kolikon paino kerrotaan sen puhtausasteella, jolloin saadaan sen puhtaan kullan sisältö grammoina, ja tämä paino arvostetaan reaaliaikaisella kullan grammahinnalla.",
-  "rt_faq1_q": "Mikä on Yhdysvaltain dollarin kurssi maassa {country} tänään?",
-  "rt_faq1_a": "Yksi Yhdysvaltain dollari vastaa {usd} {cur} tämän päivän keskikurssilla. Käytä yllä olevaa muunninta muuntaaksesi minkä tahansa summan tällä sivulla lueteltujen valuuttojen välillä.",
-  "rt_faq2_q": "Mikä on keskikurssi?",
-  "rt_faq2_a": "Se on valuutan osto- ja myyntihinnan keskipiste maailmanmarkkinoilla — kurssi, jolla pankit käyvät kauppaa keskenään. Pankit ja valuutanvaihtopisteet lisäävät siihen katteen, joten kurssi, jonka saat vaihtaessasi rahaa käytännössä, on huonompi.",
-  "rt_faq3_q": "Kuinka usein nämä valuuttakurssit päivitetään?",
-  "rt_faq3_a": "Tämän sivun valuuttakurssit ovat keskikursseja, ja ne päivitetään tunnin välein.",
-  "cl_faq1_q": "Miten lasken kultani arvon maassa {country}?",
-  "cl_faq1_a": "Syötä paino ja karaatti yllä olevaan kultalaskuriin. Se arvostaa kultasi reaaliaikaisen maailmanmarkkinahinnan perusteella — tällä hetkellä {p} {cur} per {u} 24 karaatin kullasta — skaalattuna valitsemasi karaatin puhtauden mukaan.",
-  "cl_faq2_q": "Paljonko zakatia maksetaan kullasta ja hopeasta?",
-  "cl_faq2_a": "Zakat on 2,5 % arvosta, ja se tulee maksettavaksi, kun kultasi saavuttaa 85 gramman nisabin — hopealla 595 grammaa — ja olet pitänyt sitä yhden kuuvuoden ajan. Yllä oleva zakat-laskuri laskee sen tämän päivän hinnoilla. Tämä on ohje; kysy oppineelta omasta tapauksestasi.",
-  "cl_faq3_q": "Miksi liike tarjoaa vähemmän kuin laskurin arvo?",
-  "cl_faq3_a": "Laskuri perustuu maailmanlaajuiseen spot-hintaan. Liikkeet maksavat käytetystä kullasta tätä vähemmän, koska ne vähentävät valmistuspalkkiot ja oman katteensa.",
-  "title": "{a}-hinta maassa {country} tänään | per {u} valuutassa {cur}",
-  "desc": "Reaaliaikainen {a}-hinta maassa {country} valuutassa {cur}: per gramma, unssi ja kilo, hintakaavio sekä maailmanmarkkinahinta vs. paikallinen hinta. Päivitetään muutaman minuutin välein.",
-  "title_idx": "{a}-indeksi tänään | reaaliaikainen arvo ja kaavio",
-  "desc_idx": "{a}-indeksin reaaliaikainen arvo, päivämuutos ja hintakaavio. Päivitetään muutaman minuutin välein.",
-  "history_note": "Historia perustuu päivittäisiin päätöskursseihin.",
-  "unit_label": "Yksikkö",
-  "sample_note": "Esimerkkidata",
-  "nav_all": "Markkinat",
-  "nav_rates": "Valuutat",
-  "nav_calc": "Laskurit",
-  "cat_precious": "Jalometallit",
-  "cat_industrial": "Teollisuusmetallit",
-  "cat_energy": "Energia",
-  "cat_agri": "Maatalous",
-  "cat_index": "Osakeindeksit",
-  "cat_crypto": "Kryptovaluutat",
-  "bars_title": "{a}-kangit ja -kolikot: osto- ja myyntihinta valuutassa {cur}",
-  "bar_size": "Koko",
-  "bar_buy": "Osto jälleenmyyjältä",
-  "bar_sell": "Myynti takaisin",
-  "bar_prem": "Lisähinta spot-hintaan",
-  "bars_note": "Tyypilliset jälleenmyyjien hinnat perustuvat maailmanmarkkinahintaan ja tavanomaiseen lisähintaan. Todelliset hinnat vaihtelevat liikkeen ja päivän mukaan.",
-  "used_title": "Käytetty ja romu {a}: takaisinostohinta grammalta valuutassa {cur}",
-  "used_note": "Käytettyjä koruja ostetaan yleensä takaisin uutta hintaa alemmalla hinnalla. Nämä ovat tyypillisiä arvioita.",
-  "used_col": "Takaisinosto grammalta",
-  "ladder_title": "{a}-kangit painon mukaan: sulatusarvo ja arvioitu kauppahinta valuutassa {cur}",
-  "shop_title": "Uuden {a} ostaminen ja käytetyn myyminen: kauppahinnat grammalta valuutassa {cur}",
-  "gp_title": "Paikallinen kullan grammahinta markkinoilla maassa {country}",
-  "gp_board": "Paikallinen markkinahinta",
-  "gp_diff": "Ero spot-hintaan",
-  "gp_note_excl": "Tauluhinnat eivät sisällä {term}-maksua — valmistusmaksua, jonka kaupat lisäävät kappaletta kohti — eivätkä veroa. Ero vertaa tauluhintaa tämän päivän spot-hinnasta johdettuun grammahintaan.",
-  "gp_note_incl": "Tauluhinnat sisältävät {term}-maksun (valmistusmaksun). Ero vertaa tauluhintaa tämän päivän spot-hinnasta johdettuun grammahintaan.",
-  "gp_range": "Tyypillinen {term}: {range}.",
-  "gp_faq_q": "Mikä on paikallinen kullan grammahinta markkinoilla maassa {country}?",
-  "gp_faq_a": "{k}K-gramman tauluhinta maassa {country} on {p} {cur} päivämääränä {date} ({src}), ennen {term}-maksua ja veroa.",
-  "cs_fuel_q": "Paljonko {fuel} maksaa maassa {country}?",
-  "cs_fuel_a": "Litran {fuel} hinta maassa {country} on {price} — noin {usd} Yhdysvaltain dollaria. Luku on lähteestä {src}, päivämäärältä {date}, muunnettu nykyisellä valuuttakurssilla.",
-  "cs_fuel_h": "Polttoainehinnat maassa {country} tyypeittäin",
-  "an_title": "Virallinen säännelty {asset}-hinta maassa {country}",
-  "an_line": "{label}: {price} {cur} / {unit} ({season}). Lähde: {src}, {date}.",
-  "an_note": "Tämä on viranomaisten asettama säännelty hinta, ei markkinahinta. Yllä oleva maailmanlaajuinen vertailuarvo on tukkuhinta, joka on muunnettu vertailua varten; se ei ole hinta maassa {country}.",
-  "an_faq_q": "Mikä on virallinen {asset}-hinta maassa {country}?",
-  "u_quintal": "kvintaali (100 kg)",
-  "u_ardeb": "ardeb (150 kg)",
-  "kerosene": "Kerosiini",
-  "est_median_making": "Globaali arvioperuste: valmistusmaksun mediaani {p} %.",
-  "est_median_used": "Globaali arvioperuste: käytetyn kullan alennuksen mediaani {p} %.",
-  "est_size_note": "Koot, joilla ei ole tutkittua preemiota (puoli unssia, tola), näyttävät vain sulatusarvon.",
-  "rates_title": "Valuuttakurssit suhteessa valuuttaan {cur}",
-  "rates_sub": "Keskikurssit, päivittyvät tunnin välein",
-  "rates_desc": "Maailman tärkeimpien valuuttojen reaaliaikaiset kurssit suhteessa valuuttaan {cur} sekä valuuttamuuntaja.",
-  "curr_title": "Reaaliaikaiset valuuttakurssit — kaikki 166 valuuttaa suhteessa Yhdysvaltain dollariin",
-  "curr_desc": "Kaikkien 166 valuutan reaaliaikaiset kurssit suhteessa Yhdysvaltain dollariin sekä valuuttamuuntaja.",
-  "mg_add": "Lisää omistus",
-  "mg_asset": "Metalli",
-  "mg_bar": "harkko",
-  "mg_buy_cur": "Ostovaluutta",
-  "mg_buy_date": "Ostopäivä (valinnainen)",
-  "mg_buy_price": "Ostohinta (valinnainen)",
-  "mg_cancel": "Peruuta",
-  "mg_cost_unknown": "Ostohintaa ei ole tallennettu",
-  "mg_delete": "Poista",
-  "mg_desc": "Seuraa kulta-, hopea-, platina- ja palladiumomistuksiasi reaaliaikaisilla hinnoilla: kokonaisarvo, ostokustannukset ja voitto tai tappio. Tallennetaan vain laitteellesi — ei tiliä, mitään ei lähetetä.",
-  "mg_display_cur": "Näytä arvot valuutassa",
-  "mg_edit": "Muokkaa",
-  "mg_empty": "Ei vielä omistuksia. Lisää yllä ensimmäinen kulta- tai hopeaesineesi ja katso, mitä se on arvoltaan tänään.",
-  "mg_export": "Vie",
-  "mg_gain": "Voitto / tappio",
-  "mg_holdings": "Omistuksesi",
-  "mg_import": "Tuo",
-  "mg_import_err": "Tiedostoa ei voitu lukea Oma Kulta -vienniksi.",
-  "mg_karat": "Karaatti",
-  "mg_label": "Nimi (valinnainen)",
-  "mg_label_ph": "esim. isoäidin rannekoru",
-  "mg_melt_note": "Arvot käyttävät reaaliaikaista sulatus- (spot-) hintaa, ennen jälleenmyyjien lisämaksuja, valmistuskustannuksia ja veroja.",
-  "mg_nav": "Oma Kulta",
-  "mg_partial": "Jotkin hinnat eivät ole saatavilla, joten kokonaissumma kattaa {n} omistusta yhteensä {m} omistuksesta.",
-  "mg_preset": "Kolikko / harkko",
-  "mg_preset_custom": "Mukautettu paino",
-  "mg_prices_link": "Katso tämän päivän myymälähinnat maassasi",
-  "mg_privacy": "Yksityinen jo suunnittelultaan: omistuksesi tallennetaan vain tähän selaimeen tällä laitteella. Mitään ei lähetetä palvelimillemme eikä tiliä ole.",
-  "mg_ratio": "Kullan : hopean arvosuhde",
-  "mg_save": "Tallenna omistus",
-  "mg_tag": "Paljonko kultasi on arvoinen tänään? Lisää omistamasi esineet ja näe niiden reaaliaikainen arvo, maksamasi hinta sekä voittosi tai tappiosi — päivitetään joka minuutti.",
-  "mg_title": "Oma Kulta — kulta- ja hopeaomistustesi reaaliaikainen arvo",
-  "mg_total_cost": "Ostokustannukset",
-  "mg_total_value": "Kokonaisarvo",
-  "mg_unavailable": "Hinta ei saatavilla",
-  "mg_unit_g": "grammaa",
-  "mg_unit_oz": "troy-unssia",
-  "mg_weight": "Paino",
-  "rates_page_title": "Valuuttakurssit ja muunnin maassa {country}",
-  "conv_title": "Valuuttamuuntaja",
-  "conv_amount": "Summa",
-  "conv_from": "Mistä",
-  "conv_to": "Mihin",
-  "conv_result": "{amount} {from} = {value} {to}",
-  "calc_page_title": "Kultalaskuri ja zakat-laskuri maassa {country}",
-  "calc_page_desc": "Laske kultasi arvo painon ja karaattien mukaan valuutassa {cur} ja tarkista kullan ja hopean zakat tämän päivän hinnoilla.",
-  "calc_title": "Kullan arvolaskuri",
-  "calc_weight": "Paino",
-  "calc_unit": "Yksikkö",
-  "calc_karat": "Karaatti",
-  "calc_value": "Arvioitu arvo",
-  "calc_note": "Perustuu maailmanmarkkinahintaan. Liikkeet maksavat käytetystä kullasta tätä vähemmän.",
-  "scrap_title": "Romukullan laskuri",
-  "scrap_discount": "Jälleenmyyjän alennus %",
-  "scrap_melt": "Sulatusarvo",
-  "tax_title": "Kullan vero- ja tuontitullilaskuri",
-  "tax_type": "Tuotetyyppi",
-  "tax_bullion": "Harkot (harkot ja kolikot)",
-  "tax_jewelry": "Korut",
-  "tax_duty": "Tuontitulli",
-  "tax_vat": "ALV",
-  "tax_total": "Yhteensä veroineen",
-  "tax_nodata": "Tälle valinnalle ei ole vielä tutkittuja verotietoja.",
-  "vat_title": "ALV-laskuri",
-  "vat_rate": "ALV-kanta %",
-  "vat_mode": "Hintatyyppi",
-  "vat_incl": "Sisältää ALV:n",
-  "vat_excl": "Ei sisällä ALV:tä",
-  "vat_net": "Hinta ilman ALV:tä",
-  "vat_gross": "Hinta ALV:n kanssa",
-  "zakat_title": "Zakat kullasta ja hopeasta",
-  "zakat_nisab_gold": "Kullan nisab (85 grammaa)",
-  "zakat_nisab_silver": "Hopean nisab (595 grammaa)",
-  "zakat_gold_g": "Kultasi grammoina (24K vastaava)",
-  "zakat_silver_g": "Hopeasi grammoina",
-  "zakat_due": "Maksettava zakat (2,5 %)",
-  "zakat_note": "Zakat maksetaan omaisuudesta, joka on ollut nisabin ylittävää yhden kuuvuoden ajan. Tämä on ohje, kysy oppineelta omasta tapauksestasi.",
-  "zakat_below": "Nisabin alapuolella: tästä summasta ei makseta zakatia.",
-  "related_title": "Suositut haut",
-  "retail_basis": "Perustuu {n} paikalliseen lähteeseen, tarkistettu {d}.",
-  "u_share": "osake",
-  "u_rate": "kurssi",
-  "u_mbf": "1 000 board feet",
-  "cat_stock": "Osakkeet",
-  "cat_forex": "Valuuttaparit",
-  "cat_construction": "Rakennusmateriaalit",
-  "perf_title": "Kehitys",
-  "p_7d": "1 viikko",
-  "p_30d": "1 kuukausi",
-  "p_90d": "3 kuukautta",
-  "p_ytd": "Vuoden alusta",
-  "p_1y": "1 vuosi",
-  "p_5y": "5 vuotta",
-  "range52": "52 viikon vaihteluväli",
-  "ath": "Korkein arvo aineistossamme",
-  "atl": "Alin arvo aineistossamme",
-  "since": "Historia alkaen {d}",
-  "about_title": "Tietoa: {a}",
-  "drivers_title": "Mikä hintaan vaikuttaa",
-  "uses_title": "Käyttökohteet",
-  "source_note": "Lähde: {s}. Hinnat ovat suuntaa antavia ja voivat viivästyä.",
-  "about_stock": "Yhtiön {a} osakkeet hinnoitellaan valuutassa {c}. Sivulla näkyy viimeisin viivästetty hinta, muutos tänään ja pidemmillä jaksoilla sekä sama hinta muissa valuutoissa.",
-  "about_forex": "{a} näyttää, kuinka paljon toisen valuutan yksikköä yksi ensimmäisen valuutan yksikkö ostaa. Kurssit liikkuvat korkojen, inflaation, kaupan ja molempien maiden talousuutisten mukaan.",
-  "about_crypto": "{a} on kryptovaluutta. Sen hinnan muodostaa kaupankäynti pörsseissä ympäri vuorokauden, ja hinta voi muuttua nopeasti. Sivulla näkyvät reaaliaikainen hinta, muutos eri jaksoilla ja hinta muissa valuutoissa.",
-  "about_commodity": "{a} on kaupankäynnin kohteena oleva hyödyke. Sen hinta seuraa tarjontaa, kysyntää, säätä, valuuttoja ja uutisia. Sivulla näkyvät viimeisin hinta, muutos eri jaksoilla ja hinta muissa valuutoissa.",
-  "about_index": "{a} mittaa, miten osakekori kehittyy. Arvo ilmoitetaan indeksipisteinä ja liikkuu sen yhtiöiden osakekurssien mukaan.",
-  "tail_list_title": "Osakkeet, kryptovaluutat, valuuttaparit ja lisää hyödykkeitä",
-  "tail_list_desc": "Maailman osakkeiden, lisää kryptovaluuttoja, valuuttaparien ja muiden hyödykkeiden reaaliaikaiset hinnat kaavioineen ja kehityksineen.",
-  "tail_title": "{a}-hinta tänään | reaaliaikainen arvo ja kaavio",
-  "tail_desc": "{a}-hinta reaaliaikaisesti kaavioineen ja kehityksineen 1 viikon, 1 kuukauden, 1 vuoden ja pidemmiltä jaksoilta. Päivitetään muutaman minuutin välein.",
-  "nav_dev": "Kehittäjille",
-  "nav_compare": "Vertaa",
-  "terms": "Käyttöehdot",
-  "disclaimer": "Vastuuvapauslauseke",
-  "cookies": "Evästekäytäntö",
-  "developers": "API kehittäjille",
-  "alert_title": "Tilaa hintahälytys",
-  "alert_email": "Sähköpostiosoitteesi",
-  "alert_target": "Tavoitehinta ({cur})",
-  "alert_above": "Nousee yli",
-  "alert_below": "Laskee alle",
-  "alert_dir": "Suunta",
-  "alert_submit": "Luo hälytys",
-  "alert_ok": "Hälytys tallennettu. Lähetämme sähköpostia kerran, kun hinta ylittää tavoitteesi.",
-  "alert_err": "Hälytystä ei voitu tallentaa. Tarkista sähköpostiosoite ja hinta ja yritä uudelleen.",
-  "alert_privacy": "Käytämme sähköpostiosoitettasi vain tämän hälytyksen lähettämiseen.",
-  "contact_title": "Lähetä meille viesti",
-  "contact_name": "Nimesi",
-  "contact_email": "Sähköpostiosoitteesi",
-  "contact_msg": "Viesti",
-  "contact_send": "Lähetä",
-  "contact_ok": "Kiitos. Viestisi on lähetetty.",
-  "contact_err": "Viestiä ei voitu lähettää. Yritä myöhemmin uudelleen.",
-  "dev_title": "Ilmainen hinta-API",
-  "dev_desc": "Käytä hintojamme omassa sovelluksessasi tai verkkosivustollasi. Ilmaiset avaimet kattavat jokaisen seuraamamme omaisuuserän ja on rajoitettu 150 pyyntöön kuukaudessa. Mainitse sivusto lähteenä.",
-  "dev_endpoints": "Päätepisteet",
-  "dev_request": "Hae ilmainen API-avain",
-  "dev_email": "Sähköpostiosoitteesi",
-  "dev_purpose": "Mitä aiot rakentaa?",
-  "dev_get": "Hae avain",
-  "dev_key": "API-avaimesi (tallenna se nyt, se näytetään vain kerran)",
-  "dev_err": "Avainta ei voitu luoda. Tarkista sähköpostiosoite ja yritä uudelleen.",
-  "dev_usage": "Lähetä avain x-api-key-otsikossa.",
-  "cmp_title": "Vertaa kahta kohdetta",
-  "cmp_a": "Ensimmäinen kohde",
-  "cmp_b": "Toinen kohde",
-  "cmp_ratio": "Suhde (ensimmäinen jaettuna toisella)",
-  "cmp_now": "Nyt",
-  "cmp_desc": "Vertaa mitä tahansa kahta kohdetta: niiden suhdetta ajan yli, esimerkiksi kullan ja hopean suhdetta.",
-  "cmp_page_title": "Vertaa hintoja ja suhteita maassa {country}",
-  "roi_title": "Tuottolaskuri",
-  "roi_buy": "Ostohinta",
-  "roi_amount": "Määrä",
-  "roi_now": "Nykyhinta",
-  "roi_profit": "Voitto tai tappio",
-  "roi_pct": "Tuotto",
-  "units_title": "Yksikkömuunnin",
-  "units_value": "Arvo",
-  "units_from": "Mistä",
-  "units_to": "Mihin",
-  "calc_tools_desc": "Laskurit kullan arvolle, zakatille, voitolle ja yksiköille.",
-  "nav_costs": "Kustannukset",
-  "costs_title": "Elinkustannukset maassa {country}: polttoaine, sähkö ja Big Mac -hinnat",
-  "costs_desc": "Uusimmat pumppuhinnat, kotitalouksien sähkötaksa ja Big Mac -hinta maassa {country} valuutassa {cur} lähteineen.",
-  "fuel_h": "Polttoainehinnat",
-  "petrol95": "Bensiini (95 okt.)",
-  "diesel": "Diesel",
-  "lpg": "LPG (autogas)",
-  "per_litre": "litralta",
-  "elec_h": "Kotitalouksien sähkö",
-  "elec_note": "Keskimääräinen kotitalouden hinta per kWh, sis. kaikki verot",
-  "water_h": "Kotitalouksien vesi",
-  "per_m3": "per kuutiometri (m³)",
-  "water_note": "Julkaistu asuintariffi kuutiometriä kohti; peruste (porras, jätevesi, verot) on nimetty lähderivillä",
-  "cs_water_q": "Paljonko kotitalouksien vesi maksaa maassa {country}?",
-  "cs_water_a": "Kotitaloudet maksavat maassa {country} {water} kuutiometriä kohti julkaistun asuintariffin mukaan ({period}; lähde: {src}).",
-  "lpg_cyl_h": "Nestekaasupullo ruoanlaittoon",
-  "per_cylinder": "per {kg} kg:n pullo",
-  "lpg_cyl_note": "Julkaistu hinta yhdestä ilmoitetun kokoisesta täyttöpullosta; pantti ja toimitus voivat olla lisämaksullisia",
-  "cs_lpgcyl_q": "Paljonko nestekaasupullo maksaa maassa {country}?",
-  "cs_lpgcyl_a": "{kg} kg:n nestekaasupullo maksaa maassa {country} julkaistulla hinnalla {price} ({period}; lähde: {src}).",
-  "per_kwh": "per kWh",
-  "bigmac_h": "Big Mac -hinta",
-  "bigmac_note": "Yksi Big Mac maassa {country}, helppo tapa vertailla elinkustannuksia",
-  "costs_asof": "Tiedot {date} tilanteen mukaan",
-  "costs_source": "Lähde: {src}",
-  "costs_note": "Nämä luvut muuttuvat hitaasti, päivitetään muutaman kuukauden välein, ja niitä näytetään vain siellä, missä julkaistu lähde on olemassa.",
-  "u_sheet": "levy",
-  "u_m3": "kuutiometri",
-  "nav_coins": "Kolikot ja yksiköt",
-  "coins_title": "Kultakolikot ja -yksiköt maassa {country}: kullan sisältämä arvo",
-  "coins_desc": "Suosittujen kolikoiden ja paikallisten kultayksiköiden kullan sisältämä arvo maassa {country} valuutassa {cur} reaaliaikaisen kultahinnan perusteella.",
-  "coin_weight": "Paino",
-  "coin_fine": "Hienous",
-  "coin_pure": "Puhdas kulta",
-  "coin_value": "Kullan arvo",
-  "coins_note": "Pelkkä kullan sisältö reaaliaikaisella spot-hinnalla. Jälleenmyyjien hinnat sisältävät lisähintoja, valmistuspalkkioita ja veroja, joten ne ovat korkeampia.",
-  "fc_ath": "Kaikkien aikojen ylin",
-  "fc_bank": "Pankki",
-  "fc_context": "Kulta kokonaiskuvassa",
-  "fc_current": "Kullan hinta tänään",
-  "fc_desc": "Mitä suuret pankit ennustavat kullan hinnalle: jokainen julkaistu tavoitehinta lähteineen ja päivämäärineen, sen implisiittinen muutos nykyhintaan nähden ja kullan 52 viikon vaihteluväli.",
-  "fc_drivers": "Mihin ennusteet perustuvat",
-  "fc_faq1_a": "Yhtä ainoaa ennustetta ei ole. Yllä seuratut pankit julkaisevat tavoitteita {low}–{high} Yhdysvaltain dollaria troijan unssilta vuoden 2026 loppuun, kukin erilaisilla oletuksilla keskuspankkien ostoista, koroista ja dollarista.",
-  "fc_faq1_q": "Mikä on kullan hintaennuste vuodelle 2026?",
-  "fc_faq2_a": "Usein eivät tarkalleen. Vuonna 2025 julkaistut pankkien tavoitteet jäivät alle tason, jolle kulta vuoden lopussa todellisuudessa päätyi. Käsittele jokaista tavoitetta yhden pankin skenaariona ja seuraa, miten sitä tarkistetaan.",
-  "fc_faq2_q": "Toteutuvatko pankkien kultaennusteet?",
-  "fc_h_end2026": "Vuoden 2026 loppu",
-  "fc_h_end2027": "Vuoden 2027 loppu",
-  "fc_h_h22026": "Vuoden 2026 jälkipuolisko",
-  "fc_h_q42026": "Vuoden 2026 neljännen neljänneksen keskiarvo",
-  "fc_hi52": "52 viikon ylin",
-  "fc_horizon": "Aikahorisontti",
-  "fc_implied": "Implisiittinen muutos",
-  "fc_lo52": "52 viikon alin",
-  "fc_note": "Ennuste on julkaisijan arvio hänen ilmoittamiensa oletusten perusteella, ei lupaus. Pankit tarkistavat näitä tavoitteita vuoden aikana, ja tarkistukset ovat osa kokonaiskuvaa.",
-  "fc_published": "Julkaistu",
-  "fc_source": "Lähde",
-  "fc_table": "Pankkien kullan hintaennusteet",
-  "fc_target": "Tavoitehinta",
-  "fc_title": "Kullan hintaennuste",
-  "fc_ytd": "Vuoden alusta",
-  "dv_approved": "Hyväksytty. API-avaimesi:",
-  "dv_assets_col": "Omaisuuserät",
-  "dv_awaiting": "Odotetaan maksun vahvistusta. Tarkista uudelleen minuutin kuluttua.",
-  "dv_baseurl": "Perus-URL",
-  "dv_card": "Kortti / PayPal (maailmanlaajuisesti)",
-  "dv_cat_agri": "Maatalous (vehnä, kahvi, sokeri...)",
-  "dv_cat_crypto": "Kryptovaluutat",
-  "dv_cat_energy": "Energia (öljy, kaasu, polttoaineet)",
-  "dv_cat_forex": "Valuuttaparit",
-  "dv_cat_index": "Osakeindeksit",
-  "dv_cat_industrial": "Teollisuusmetallit (kupari, nikkeli, sinkki, litium...)",
-  "dv_cat_precious": "Jalometallit (kulta, hopea, platina, palladium)",
-  "dv_cat_stock": "Osakkeet",
-  "dv_check": "Tarkista tila",
-  "dv_contact_us": "ota yhteyttä",
-  "dv_continue": "Jatka maksamiseen",
-  "dv_crypto": "Krypto (USDT, BTC, ETH...)",
-  "dv_desc": "Ilmainen ja maksullinen JSON-API, jossa on reaaliaikaiset hinnat ja 5 vuoden historia kullalle, hopealle, teollisuusmetalleille, öljylle, viljelykasveille, 39 kryptovaluutalle, osakkeille, indekseille ja 166 valuutalle. Pyydä ilmainen avain minuutissa.",
-  "dv_email": "Sähköposti",
-  "dv_endpoint": "Päätepiste",
-  "dv_ep_chart": "Päivittäinen historia (arvo, avaus, ylin, alin)",
-  "dv_ep_overview": "Uusin hinta, päivittäinen muutos, kehitys (1 vk – 5 v), 52 viikon ja kaikkien aikojen vaihteluväli, 7 päivän pienoiskaavio jokaiselle laajuuteesi kuuluvalle omaisuuserälle",
-  "dv_ep_rates": "166 valuuttakurssia USD:tä vastaan, päivitetään tunneittain",
-  "dv_ep_symbols": "Jokainen symboli ja kattaako avaimesi sen",
-  "dv_ep_usage": "Tilauksesi, laajuutesi ja tämän päivän käyttö",
-  "dv_everything": "Kaikki",
-  "dv_faq1_a": "Kyllä. Free-tilaus kattaa jokaisen seuraamamme omaisuuserän – mukaan lukien erikoishyödykkeet, joita useimmilla hinta-API:illa ei ole lainkaan – 150 pyynnöllä kuukaudessa. Ilmaiset avaimet hyväksytään manuaalisesti, yleensä päivän kuluessa, ja pyydämme sinua mainitsemaan sivuston lähteenä.",
-  "dv_faq1_q": "Onko hinta-API todella ilmainen?",
-  "dv_faq2_a": "Futuurit, osakkeet ja indeksit päivittyvät noin 15 minuutin välein, suuret kryptot lähes reaaliajassa ja jotkin teollisuusmetallit muutaman tunnin välein. Mikään tilaus ei tarjoa tikki tikiltä -tietoja. Jokainen vastaus sisältää päivitysajan.",
-  "dv_faq2_q": "Kuinka tuoreita tiedot ovat?",
-  "dv_faq3_a": "{n} omaisuuserää: {list}, sekä valuuttakurssit 166 valuutalle.",
-  "dv_faq3_q": "Mitkä omaisuuserät kuuluvat piiriin?",
-  "dv_faq4_a": "Valitse tilaus ja tarvitsemasi kategoriat, maksa kortilla (maailmanlaajuisesti) tai kryptolla, niin avaimesi aktivoituu automaattisesti, kun maksu on vahvistettu.",
-  "dv_faq4_q": "Miten maksulliset tilaukset toimivat?",
-  "dv_faq5_a": "Kyllä – Local-tilaus lisää maakohtaiset vähittäismyyntitiedot /v1/local-päätepisteen kautta: kullan ja hopean verot, tuontitullit, valmistusmaksut ja harkkopreemiot, jokainen virallisen lähteen ja vahvistuspäivämäärän kera, valitsemillesi maille. Useimpia näistä maista ei myy mikään muu API.",
-  "dv_faq5_q": "Voinko saada paikallisia kauppahintoja pelkkien maailmanhintojen sijaan?",
-  "dv_faq6_a": "Kyllä, päivittäinen historia jopa noin 5 vuodelta useimmille omaisuuserille /v1/chart-päätepisteen kautta.",
-  "dv_faq6_q": "Voinko saada historiatietoja?",
-  "dv_faq_title": "Usein kysytyt kysymykset",
-  "dv_free_approval": "(ilmainen, vaatii hyväksynnän)",
-  "dv_free_word": "Ilmainen",
-  "dv_getkey": "Hanki avain",
-  "dv_headers_note": "Otsikot jokaisessa vastauksessa: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Rajan ylityksestä saat HTTP 429. Tallenna vastaukset välimuistiin ja mainitse sivusto lähteenä.",
-  "dv_intro": "Käytä hintojamme sovelluksessasi, laskentataulukossasi, botissasi tai verkkosivustollasi. JSON HTTPS-yhteydellä, 5 vuoden päivittäinen historia, 166 valuuttaa. Pyydä ilmainen avain alta; maksulliset tilaukset nostavat rajoja, ja Pro, Business ja Local avaavat kaikki kategoriat – mukaan lukien teollisuuden, maatalouden, osakkeiden ja indeksien hinnat, joita useimmat API:t eivät myy.",
-  "dv_k_agri": "maatalous",
-  "dv_k_crypto": "kryptovaluutat",
-  "dv_k_energy": "energia",
-  "dv_k_forex": "valuuttaparit",
-  "dv_k_index": "indeksit",
-  "dv_k_industrial": "teollisuusmetallit",
-  "dv_k_precious": "jalometallit",
-  "dv_k_stock": "osakkeet",
-  "dv_maxage": "Tietojen enimmäisikä",
-  "dv_need": "Mitä tarvitset?",
-  "dv_notfound": "Ei löytynyt. Tarkista tunnus ja koodi.",
-  "dv_paywith": "Maksa",
-  "dv_pending": "Odottaa hyväksyntää. Tallenna pyynnön tunnus {id} ja tilakoodi {token} tarkistaaksesi myöhemmin.",
-  "dv_permin": "Minuutissa",
-  "dv_plan": "Tilaus",
-  "dv_plan_label": "Tilaus",
-  "dv_plans": "Tilaukset",
-  "dv_plans_note": "Hinnat ovat USD kuukaudessa ja voivat muuttua. Ilmaiset avaimet vaativat hyväksynnän; maksulliset avaimet aktivoituvat automaattisesti, kun maksu on vahvistettu. Enterprise tai korkeammat rajat:",
-  "dv_app_note": "Maksullisia tilauksia ei myydä sovelluksen sisällä. Jos haluat tilata tai uusia tilauksen, avaa kehittäjäsivu verkkosivustollamme – tilauksesi ja API-avaimesi ovat siellä täsmälleen samat.",
-  "dv_app_btn": "Avaa verkkosivusto",
-  "dv_price": "Hinta",
-  "dv_purpose": "Mitä aiot rakentaa? (valinnainen)",
-  "dv_quick": "Pikaopas",
-  "dv_received": "Pyyntö vastaanotettu.",
-  "dv_rejected": "Hylätty. {note}",
-  "dv_req_free": "Pyydä ilmainen avain",
-  "dv_req_id": "Pyynnön tunnus",
-  "dv_reqmo": "Pyyntöä / kuukausi",
-  "dv_returns": "Palauttaa",
-  "dv_scope_all": "Kaikki omaisuuserät",
-  "dv_scope_local": "Kaikki omaisuuserät + paikalliset hinnat maittain",
-  "dv_scope_starter": "Jalometallit, krypto, energia ja valuutat",
-  "dv_spec": "OpenAPI-määritys",
-  "dv_status": "Tila: {status}",
-  "dv_status_code": "Tilakoodi",
-  "dv_supported": "Tuetut omaisuuserät",
-  "dv_syms_label": "Tai tietyt omaisuuserät (pilkuilla erotetut symbolit, esim. GOLD, SILVER, BTC)",
-  "dv_title": "Ilmainen hinta-API kullalle, metalleille, kryptolle, hyödykkeille, osakkeille ja valuutoille",
-  "dv_wrong": "Jokin meni pieleen. Yritä uudelleen.",
-  "dv_your_request": "Pyyntösi",
-  "nw_brief_h": "Päivän markkinakatsaus",
-  "share_btn": "Jaa",
-  "brief_movers": "Suurimmat liikkeet",
-  "card_visit": "Vieraile Radar Price -sivustolla",
-  "card_browse": "Selaa kaikkia reaaliaikaisia hintoja",
-  "nw_brief_sub": "Laskettu omista hintatiedoistamme — ei mielipiteitä, vain luvut.",
-  "nw_desc": "Päivittäinen markkinakatsaus, joka on laskettu reaaliaikaisista hinnoista, pankkien kultaennusteista sekä World Gold Councilin, LBMA:n ja Silver Instituten otsikoista.",
-  "nw_empty": "Otsikot eivät ole juuri nyt saatavilla — tarkista pian uudelleen.",
-  "nw_news_h": "Alalta",
-  "nw_news_sub": "Otsikoita World Gold Councililta, LBMA:lta ja Silver Institutelta, jokainen linkitettynä lähteeseensä.",
-  "nw_source": "Lähde",
-  "nw_targets_h": "Pankkien kultaennusteet",
-  "nw_targets_link": "Koko ennustesivu",
-  "nw_targets_sub": "Mitä suuret pankit odottavat kullalta — seurattuna lähteineen ja päivämäärineen.",
-  "nw_title": "Markkinauutiset ja päivittäiskatsaus",
-  "nw_updated": "Päivitetty {t}",
-  "ct_candles": "Kynttilät",
-  "chart_expand": "Laajenna kaavio",
-  "chart_close": "Poistu koko näytöstä",
-  "ct_line": "Viiva",
-  "hist_change": "Muutos",
-  "hist_close": "Päätöskurssi",
-  "hist_date": "Päivämäärä",
-  "hist_title": "Hintahistoria",
-  "cat_more": "Näytä lisää",
-  "cat_less": "Näytä vähemmän",
-  "app_dl_cta": "Lataa sovellus – napauta tästä",
-  "app_dl_pc": "Tälle tietokoneelle",
-  "app_dl_phone": "Mobiiliversio",
-  "app_dl_pc_steps": "Asenna tälle tietokoneelle: avaa selaimesi valikko ja valitse ”Asenna sovellus” – tai napsauta asennuskuvaketta osoiterivin oikeassa päässä.",
-  "app_dl_qr": "Osoita puhelimesi kameralla koodia saadaksesi sovelluksen",
-  "methodology": "Menetelmät ja tietolähteet",
-  "spec_title": "Markkina- ja sopimuserittelyt",
-  "spec_venue": "Pörssi ja kauppapaikka",
-  "spec_size": "Sopimuskoko",
-  "spec_hours": "Kaupankäyntiajat",
-  "idxfx_title": "{a} muissa valuutoissa",
-  "idxfx_note": "Noteerataan pisteinä. Muunnettu ajantasaisella vaihtokurssilla: 1 USD = {r}.",
-  "ni_hma_title": "Indonesian HMA/HPM-nikkelin viitehinta",
-  "ni_hma_note": "Indonesian ESDM-ministeriö asettaa nikkelin HMA/HPM-viitehinnan kahdesti kuukaudessa LME-hintojen keskiarvoista laskettuna. Tämä sivu seuraa LME-pohjaista reaaliaikaista hintaa: {p} {cur} per {u}.",
-  "pt_med_title": "Lääketieteellinen & hammasplatina",
-  "pt_med_note": "Lääketieteellinen platina on platinaseos, jota käytetään hammaslääketieteessä ja lääkinnällisissä laitteissa. Sillä ei käydä kauppaa erillisenä laatuna — sen arvo seuraa platinan reaaliaikaista spot-hintaa ({p} {cur} per {u} täällä) sekä valmistajan tai myyjän asettamaa valmistuslisää.",
-  "dv_mcp_title": "MCP-palvelin (tekoälytyökaluille)",
-  "dv_mcp_intro": "Tekoälyavustajat ja muut MCP-asiakkaat voivat kysellä Radar Pricea suoraan Model Context Protocol (MCP) -protokollan kautta. Päätepiste käyttää samaa API-avainta kuin REST API, ja kaikki työkalut ovat vain luku -tilassa.",
-  "dv_mcp_tools": "Työkalut: symboliluettelo, omaisuushaku, nykyiset hinnat, päivähistoria, valuutta- ja yksikkömuunnokset, omaisuuksien vertailu sekä tietolähteen ja tietojen tuoreuden metatiedot.",
-  "dataset_technique": "Hinnat kerätään automaattisesti julkisista pörsseistä ja markkinatietosyötteistä ja muunnetaan viitevaihtokursseilla; luvut, joilla ei ole reaaliaikaista syötettä, tutkitaan mainitusta virallisesta lähteestä.",
-  "dataset_technique_researched": "Luvut tutkitaan mainituista virallisista lähteistä, tarkistetaan kunkin lähteen uusinta julkaisua vasten ja muunnetaan viitevaihtokursseilla, kun valuuttamuunnos on tarpeen.",
-  "u_litre": "litra",
-  "units_weight": "Paino",
-  "units_volume": "Tilavuus"
- },
- "assets": {
-  "gold": "Kulta",
-  "silver": "Hopea",
-  "platinum": "Platina",
-  "palladium": "Palladium",
-  "copper": "Kupari",
-  "aluminum": "Alumiini",
-  "nickel": "Nikkeli",
-  "zinc": "Sinkki",
-  "lead": "Lyijy",
-  "tin": "Tina",
-  "cobalt": "Koboltti",
-  "lithium": "Litium",
-  "uranium": "Uraani",
-  "iron-ore": "Rautamalmi",
-  "steel": "Teräs",
-  "wti-oil": "WTI-raakaöljy",
-  "brent-oil": "Brent-raakaöljy",
-  "natural-gas": "Maakaasu",
-  "gasoline": "Bensiini",
-  "heating-oil": "Lämmitysöljy",
-  "wheat": "Vehnä",
-  "corn": "Maissi",
-  "soybeans": "Soijapavut",
-  "rice": "Riisi",
-  "sugar": "Sokeri",
-  "coffee": "Kahvi",
-  "cocoa": "Kaakao",
-  "cotton": "Puuvilla",
-  "bitcoin": "Bitcoin",
-  "ethereum": "Ethereum",
-  "bnb": "BNB",
-  "xrp": "XRP",
-  "solana": "Solana",
-  "cardano": "Cardano",
-  "dogecoin": "Dogecoin",
-  "tron": "TRON",
-  "polkadot": "Polkadot",
-  "chainlink": "Chainlink",
-  "litecoin": "Litecoin",
-  "avalanche": "Avalanche",
-  "sp500": "S&P 500",
-  "nasdaq": "Nasdaq Composite",
-  "dow-jones": "Dow Jones",
-  "ftse-100": "FTSE 100",
-  "dax": "DAX",
-  "cac-40": "CAC 40",
-  "nikkei-225": "Nikkei 225",
-  "hang-seng": "Hang Seng",
-  "shanghai": "Shanghai Composite",
-  "nifty-50": "Nifty 50",
-  "sensex": "Sensex",
-  "egx30": "EGX 30",
-  "tasi": "Tadawul All Share (TASI)",
-  "bist-100": "BIST 100",
-  "bovespa": "Bovespa",
-  "asx-200": "ASX 200",
-  "tsx": "S&P/TSX Composite",
-  "kospi": "KOSPI",
-  "euro-stoxx-50": "Euro Stoxx 50",
-  "soybean-oil": "Soijaöljy",
-  "soybean-meal": "Soijarouhe",
-  "oats": "Kaura",
-  "orange-juice": "Appelsiinimehu",
-  "live-cattle": "Elävä nauta",
-  "feeder-cattle": "Lihanautaa",
-  "lean-hogs": "Lihasika",
-  "milk": "Maito (luokka III)",
-  "lumber": "Puutavara",
-  "coal": "Hiili (Newcastle)",
-  "tea": "Tee",
-  "palm-oil": "Palmuöljy",
-  "coconut-oil": "Kookosöljy",
-  "sunflower-oil": "Auringonkukkaöljy",
-  "rapeseed-oil": "Rapsiöljy",
-  "rubber": "Luonnonkumi",
-  "urea": "Urealannoite",
-  "dap": "DAP-lannoite",
-  "potash": "Kalium (kaliumkloridi)",
-  "phosphate-rock": "Fosfaattikivi",
-  "beef": "Naudanliha",
-  "chicken": "Kana",
-  "banana": "Banaanit",
-  "orange": "Appelsiinit",
-  "fish-meal": "Kalajauho",
-  "plywood": "Vaneri",
-  "sawnwood": "Sahatavara (Malesia)",
-  "steel-hrc": "Kuumavalssattu teräs (HRC)"
- },
- "kw": {
-  "price": "hinta",
-  "today": "tänään",
-  "live": "reaaliaikainen",
-  "rate": "kurssi",
-  "per_gram": "grammalta",
-  "ounce": "unssi",
-  "bar": "kanki",
-  "used": "käytetty",
-  "karat": "karaatti",
-  "chart": "kaavio",
-  "convert": "muunnin",
-  "calculator": "laskuri",
-  "zakat": "zakat",
-  "forecast": "ennuste",
-  "futures": "futuurit",
-  "history": "historia",
-  "jewelry": "korut",
-  "news": "uutiset",
-  "scrap": "romu",
-  "world": "maailman"
- },
- "legal": {
-  "about": [
-   "{site} näyttää reaaliaikaiset hinnat kullalle, hopealle, muille metalleille, energialle, viljelykasveille, osakkeille, indekseille, kryptovaluutoille ja valuutoille omassa valuutassasi, monille maille ja kielille.",
-   "Hinnat tulevat julkisista markkinatietolähteistä ja päivittyvät muutaman minuutin välein. Osa hinnoista päivitetään julkisilta sivuilta tai käsin, ja niissä näkyy lähde.",
-   "Paikalliset vähittäisarviot lisäävät maailmanmarkkinahintaan tavanomaiset verot, valmistuspalkkiot ja jälleenmyyjien lisähinnat, ja lähde ja päivämäärä näkyvät. Ne ovat arvioita, eivät tarjouksia.",
-   "Tarjoamme myös laskureita kullan arvolle, zakatille, voitolle ja yksiköille, valuuttamuuntajan ja hintahälytyksiä."
-  ],
-  "privacy": [
-   "Radar Price-palvelun tarjoaa Radar Price. Sivustolla ei ole tilejä tai kirjautumisia. Jos käytät yhteydenottolomaketta, asetat hintahälytyksen tai pyydät API-avainta, tallennamme antamasi tiedot (kuten sähköpostiosoitteesi) vain kyseisen toiminnon toteuttamiseksi. Kieli-, maa- ja teemavalintasi tallennetaan selaimeesi.",
-   "Mainokset, kun ne ovat käytössä, toimittaa Google AdSense, joka voi käyttää evästeitä relevanttien mainosten näyttämiseen. Voit hallita tätä Googlen mainosasetuksissa.",
-   "Laskemme käynnit omalla laskurillamme. Jokaisella sivun katselulla tallennamme vain sivun polun, sen sivuston nimen, jolta tulit, maan, laitetyypin ja kielen. Tämä laskuri ei koskaan tallenna IP-osoitteita, evästeitä tai mitään, mikä tunnistaisi sinut, ja tilastoja käytetään vain koottuna sivuston parantamiseen.",
-   "Käytämme Google Analyticsia ymmärtääksemme koottuna, miten kävijät käyttävät sivustoa. Google Analytics kerää käyttötietoja, kuten vieraillut sivut, likimääräisen sijainnin sekä laite- ja selaintyypin, ja asettaa evästeitä tähän tarkoitukseen Googlen oman tietosuojakäytännön mukaisesti. Euroopan talousalueella, Yhdistyneessä kuningaskunnassa ja Sveitsissä analytiikan ja mainonnan tallennus on oletusarvoisesti poistettu käytöstä. Emme koskaan käytä näitä tietoja yksittäisten kävijöiden tunnistamiseen, ja voit milloin tahansa kieltäytyä käytöstä Google Analyticsin käytön estävällä selainlisäosalla.",
-   "Yhteydenottoviesteihin tallennetaan myös verkko-osoite, josta ne lähetettiin, jotta voimme vastata ja estää väärinkäytön. Voit milloin tahansa pyytää meitä poistamaan tietosi — katso tietojen poistamista koskeva sivu."
-  ],
-  "contact": [
-   "Kysymykset, korjaukset tai yhteistyöpyynnöt: käytä tällä sivulla julkaistavaa yhteystietoa, kun sivusto on käynnissä.",
-   "Jos näet virheellisen hinnan, kerro kohde, maa ja mistä näit oikean arvon."
-  ],
-  "terms": [
-   "Käyttämällä {site}-palvelua hyväksyt nämä ehdot. Sivusto tarjotaan yleiseksi tiedoksi.",
-   "Hinnat, kaaviot ja arviot ovat suuntaa antavia, ne voivat viivästyä tai olla virheellisiä, eikä niitä saa käyttää ainoana perusteena kaupalle tai ostolle.",
-   "Datan kopiointi suuressa mittakaavassa tai sen jälleenmyynti on kielletty. Automaattista käyttöä varten käytä ilmaista API-rajapintaamme ja mainitse sivusto lähteenä.",
-   "Voimme muuttaa tai lopettaa palvelun osia milloin tahansa, emmekä vastaa käytöstä aiheutuvista tappioista.",
-   "Palvelun tarjoaa Radar Price.",
-   "Jos ostat maksullisen API-tilauksen ja peruutat sen, palautamme kuluvan jakson käyttämättömän osan suhteessa käyttämättä jääneisiin päiviin; peruutuspäivä lasketaan käytetyksi päiväksi. Tämä ei päde, jos tilaus kumottiin näiden ehtojen rikkomisen vuoksi."
-  ],
-  "disclaimer": [
-   "{site} ei ole välittäjä, pankki eikä taloudellinen neuvonantaja, eikä se anna sijoitusneuvoja.",
-   "Paikalliset vähittäisarviot, kankien lisähinnat ja takaisinostoluvut ovat julkisiin lähteisiin perustuvia arvioita. Liikkeet eroavat toisistaan, vahvista hinta aina myyjältä.",
-   "Menneisyyden tuotto ei ennusta tulevaa. Metallien, osakkeiden ja kryptovaluuttojen sijoittamiseen liittyy riski, mukaan lukien sijoitetun rahan menetys."
-  ],
-  "cookies": [
-   "Käytämme vain selaimen tallennustilaa, joka tarvitaan kieli-, maa- ja teemavalintasi muistamiseen.",
-   "Mainokset, kun ne ovat käytössä, toimittaa Google AdSense, joka voi asettaa evästeitä relevanttien mainosten näyttämiseen. Voit hallita tätä Googlen mainosasetuksissa.",
-   "Alueilla, joilla vaaditaan suostumus, kävijältä kysytään ennen mainosevästeiden käyttöä.",
-   "Analytiikkaevästeet: Google Analytics asettaa evästeitä (kuten _ga) käyntien laskemiseksi ja sen mittaamiseksi, miten sivustoa käytetään koottuna. Euroopan talousalueella, Yhdistyneessä kuningaskunnassa ja Sveitsissä nämä evästeet pysyvät oletusarvoisesti pois käytöstä."
-  ],
-  "developers": [
-   "Hinta-API on ilmainen pienille projekteille. Luo avain alla ja lähetä se x-api-key-otsikossa.",
-   "Päätepisteet: /v1/overview kaikille hinnoille ja kehitykselle, /v1/chart/SYMBOL?days=365 historialle, /v1/rates valuuttakursseille.",
-   "Ilmaiset avaimet sallivat 150 pyyntöä kuukaudessa. Vastaukset tallennetaan hetkeksi välimuistiin, älä kutsu tätä nopeammin.",
-   "Mainitse sivusto lähteenä, kun näytät hintojamme."
-  ],
-  "methodology": [
-   "{site} julkaisee metallien, energian, maataloushyödykkeiden, kryptovaluuttojen, osakeindeksien, osakkeiden ja valuuttojen hinnat 215 maassa ja 97 kielellä. Tällä sivulla kerrotaan, mistä luvut tulevat, miten paikalliset hinnat lasketaan ja miten käsittelemme viiveitä, arvioita ja virheitä — samat säännöt, joille itse sivusto on rakennettu.",
-   "Maailmanlaajuiset viitehinnat tulevat julkisista markkinatietosyötteistä (pörssifutuurit ja spot-viitehinnat). Teollisuusmetallien hinnat tarkistetaan useammasta kuin yhdestä julkisesta lähteestä ennen niiden näyttämistä, ja kryptovaluuttojen hinnat tulevat julkisista pörssitiedoista. Jos syöte ilmoittaa arvon, joka on omaisuuserän uskottavan vaihteluvälin ulkopuolella, arvo hylätään automaattisesti ja viimeisin vahvistettu hinta jää voimaan.",
-   "Hintahistoria tallennetaan pysyvästi omaan tietokantaamme. Historialliset sarjat rakennetaan Yhdysvaltain keskuspankin FRED-tietokannasta ja Maailmanpankin kuukausittaisista hyödykehintatiedoista (Pink Sheet), ja niitä jatketaan päivä päivältä samoista reaaliaikaisista syötteistä, joita näytämme — emme koskaan piirrä historiaa uudelleen kolmannen osapuolen kaaviosta.",
-   "Paikallinen hinta on maailmanlaajuinen viitehinta muunnettuna nykyisellä valuuttakurssilla ja ilmaistuna kyseisellä markkinalla käytetyssä yksikössä (gramma, unssi, tola, kilo, tynnyri, litra ja muut). Kulta muunnetaan tarkalla troy-unssilla, joka on 31.1034768 grammaa, ja karaattihinnat ovat puhtaan metallin hinta skaalattuna pitoisuuden mukaan (24, 21, 18 ja 14 karaattia). Valuuttakurssit kerätään yhdessä itse hintojen kanssa, joten paikallinen luku ja sen maailmanlaajuinen vastine kuuluvat aina samaan hetkeen.",
-   "215 maan joukosta tutkimme 198 maassa, mitä paikalliset kauppiaat ja viralliset lähteet todella veloittavat — mukaan lukien verot, valmistusmaksut ja tavanomaiset lisät — ja näytämme nämä luvut lähteineen. Muissa maissa sekä harkko- ja kolikkohinnoissa, joista ei ole tutkittua lukua, näytämme arvion, joka perustuu tutkittujen maiden mediaaniin, ja merkitsemme sen arvioksi. Arviota ei koskaan esitetä tutkittuna paikallisena hintana.",
-   "Hinnat päivitetään muutaman minuutin välein markkinoiden ollessa auki, ja sivut rakennetaan uudelleen kiinteän aikataulun mukaan; selaimessasi avoimet sivut tarkistavat uusimman hinnan 60 sekunnin välein. Markkinat sulkeutuvat viikonloppuisin ja pyhäpäivinä, ja jotkin sarjat ovat luonteeltaan kuukausittaisia — näissä tapauksissa näytetään viimeisin saatavilla oleva arvo päivämäärineen. Jos emme saa hintaa mistään lähteestä, näytämme sen ei-saatavilla olevana: emme koskaan keksi hintaa, täydennä sitä tai siirrä vanhaa hintaa eteenpäin esittäen sen ajankohtaisena.",
-   "Emme julkaise ennusteita tosiasioina. Sivuston ainoa ennustesivu luettelee nimettyjen pankkien ja laitosten julkaisemat hintatavoitteet, kukin lähteineen ja tarkistuspäivämäärineen. Jos huomaat virheen, kirjoita osoitteeseen support@radarprice.org — vahvistetut virheet korjataan tietoihin, ja koska jokainen sivuston luku luodaan näistä tiedoista, korjaus näkyy kaikkialla, missä luku näytetään."
-  ]
- },
- "content": {
-  "gold": {
-   "about": "Kulta on eniten omistettu jalometalli ja perinteinen arvon säilyttäjä. Sen hinta ilmoitetaan maailmanlaajuisesti troy-unssilta ja monilla paikallisilla markkinoilla grammalta tai tolalta, ja korut myydään karaateittain 10K:sta 24K:hon.",
-   "drivers": [
-    "Korot ja Yhdysvaltain dollari",
-    "Inflaatio ja taloudellinen tai poliittinen epävarmuus",
-    "Keskuspankkien ostot ja sijoituskysyntä"
-   ],
-   "uses": [
-    "Korut ja lahjat",
-    "Sijoituskangit ja -kolikot",
-    "Elektroniikka ja hammaslääketiede"
-   ]
+  "ui": {
+    "today": "tänään",
+    "updated": "Päivitetty {t}",
+    "updated_label": "Päivitetty",
+    "wl_title": "Seurantalista",
+    "wl_add": "Lisää seurantalistalle",
+    "wl_remove": "Poista seurantalistalta",
+    "wl_empty": "Et seuraa vielä mitään omaisuuserää. Avaa mikä tahansa hintasivu ja napauta tähteä lisätäksesi sen tänne.",
+    "pwa_install": "Asenna Radar Price",
+    "pwa_install_line": "Lisää sovellus aloitusnäyttöön nopeampaa käyttöä varten.",
+    "dismiss": "Hylkää",
+    "app_title": "Lataa sovellus",
+    "app_sub": "Reaaliaikaiset hinnat, hälytykset ja kaaviot — suoraan aloitusnäytöllesi.",
+    "app_ios_steps": "Napauta Safarissa jakokuvaketta ja sitten «Lisää aloitusnäyttöön».",
+    "app_android_steps": "Napauta selainvalikossa (⋮) «Asenna sovellus» tai «Lisää aloitusnäyttöön».",
+    "push_btn": "Ilmoita minulle",
+    "push_note": "Lähetämme yhden ilmoituksen tähän laitteeseen, kun hinta ylittää tavoitteesi. Tiliä tai sähköpostia ei tarvita.",
+    "push_saved": "Hälytys tallennettu. Ilmoitamme tälle laitteelle kerran, kun hinta ylittää tavoitteesi.",
+    "push_err": "Hälytystä ei voitu tallentaa. Tarkista hinta ja yritä uudelleen.",
+    "push_denied": "Ilmoitukset on estetty. Salli tämän sivuston ilmoitukset selaimen asetuksissa ja yritä uudelleen.",
+    "push_unsupported": "Tämä selain ei tue laiteilmoituksia.",
+    "push_mine": "Laitteesi hälytykset",
+    "push_del": "Poista hälytys",
+    "push_digest": "Päivittäinen hintakatsaus",
+    "push_digest_note": "Yksi lyhyt ilmoitus joka aamu seuraamistasi hinnoista — tai päivän suurimmista liikkeistä, jos sinulla ei ole vielä hälytyksiä.",
+    "push_digest_title": "Päivittäinen katsauksesi",
+    "push_digest_body": "Hinnat nyt: {items}",
+    "delayed": "Viivästetty",
+    "per": "per {u}",
+    "u_gram": "gramma",
+    "u_ounce": "unssi",
+    "u_kilo": "kilo",
+    "u_tola": "tola",
+    "u_g10": "10 gramma",
+    "u_ton": "metrinen tonni",
+    "u_barrel": "tynnyri",
+    "u_mmbtu": "MMBtu",
+    "u_gallon": "gallona",
+    "u_bushel": "bushel",
+    "u_lb": "naula",
+    "u_cwt": "sentneri",
+    "u_coin": "kolikko",
+    "u_point": "pistettä",
+    "global_vs_local": "Maailmanmarkkinahinta vs. paikallinen hinta",
+    "global_price": "Maailmanmarkkinahinta",
+    "local_price": "Paikallinen hinta",
+    "benchmark_reference": "Maailmanmarkkinoiden vertailuhinta (tukku) — muunnettu viitteeksi",
+    "local_estimate": "Paikallinen arvio",
+    "est_retail": "Arvioitu vähittäishinta, sis. valmistuspalkkion",
+    "est_note": "Pelkkä arvio. Liikkeiden verot, valmistuspalkkiot ja katteet vaihtelevat.",
+    "karat_title": "{a} karaateittain",
+    "karat": "Karaatti",
+    "purity": "Puhtaus",
+    "price": "Hinta",
+    "currencies_title": "{a}-hinta muissa valuutoissa",
+    "col_ounce": "Unssilta",
+    "col_gram": "Grammalta",
+    "col_24h": "24 h",
+    "col_7d": "7 päivää",
+    "markets_title": "Metallit, energia, maatalous ja kryptovaluutat",
+    "markets_sub": "Reaaliaikaiset hinnat valuutassa {cur}",
+    "list_title": "Metallien, energian, hyödykkeiden ja kryptovaluuttojen hinnat maassa {country}",
+    "list_desc": "Reaaliaikaiset hinnat kullalle, hopealle, platinalle, kuparille, öljylle, kaasulle, vehnälle, kahvelle, osakeindekseille, bitcoinille ja muille valuutassa {cur}.",
+    "alerts_title": "Hintahälytykset",
+    "alerts_desc": "Saat ilmoituksen, kun hinta saavuttaa tavoitteesi, puhelimeesi tai sähköpostiisi.",
+    "alerts_cta": "Luo hälytys",
+    "search_ph": "Hae esim. {a}-hinta maassa {country}…",
+    "search_btn": "Hae",
+    "search_country": "Hae Maa",
+    "r1d": "1 pv",
+    "r1w": "1 vk",
+    "r1m": "1 kk",
+    "r1y": "1 v",
+    "r5y": "5 v",
+    "rall": "Kaikki",
+    "geo_ask": "Näytetäänkö hinnat maalle {country} valuutassa {cur}?",
+    "geo_yes": "Kyllä, vaihda",
+    "geo_no": "Ei kiitos",
+    "footer_note": "Hinnat ovat suuntaa antavia ja voivat viivästyä. Ei sijoitusneuvontaa.",
+    "about": "Tietoa",
+    "privacy": "Tietosuojakäytäntö",
+    "contact": "Yhteystiedot",
+    "theme": "Teema",
+    "language": "Kieli",
+    "country": "Maa",
+    "faq_title": "Usein kysytyt kysymykset",
+    "q1": "Mikä on {a}-hinta maassa {country} tänään?",
+    "a1": "{a}-hinta maassa {country} on tänään {p} {cur} per {u}. Se on maailmanmarkkinan spot-hinta muunnettuna uusimmalla valuuttakurssilla ja päivitettynä muutaman minuutin välein.",
+    "a1_bench": "Maalle {country} näytettävä {a}:n hinta on globaali tukkuvertailuhinta muunnettuna uusimmalla valuuttakurssilla: {p} {cur} per {u}. Se on vain viiteluku, ei paikallinen vähittäishinta, joka määräytyy paikallisesti.",
+    "a1_local": "{a}:n hinta maassa {country} tänään on {p} {cur} per {u}. Tämä on virallisista paikallisista hintatiedoista varmennettu paikallinen hinta; viitteeksi muunnettu globaali vertailuhinta näytetään tällä sivulla erikseen.",
+    "q2": "Miksi paikallinen hinta poikkeaa maailmanmarkkinahinnasta?",
+    "a2": "Liikkeet lisäävät spot-hintaan valmistuspalkkiot, verot, tuontitullit ja jälleenmyyjän katteen, joten vähittäishinta maassa {country} on yleensä korkeampi.",
+    "q3": "Kuinka usein hinta päivitetään?",
+    "a3": "Reaaliaikaiset markkinahinnat päivitetään muutaman minuutin välein. Hinnat, joilla ei ole reaaliaikaista syötettä, päivitetään käsin ja niissä näkyy viimeisin päivitysaika.",
+    "cs_faq1_q": "Paljonko bensiini maksaa maassa {country}?",
+    "cs_faq1_a": "Litra bensiiniä (95-oktaanista) maksaa maassa {country} {petrol} — noin {usd} Yhdysvaltain dollaria. Tieto on peräisin lähteestä {src} ({date}), ja se on muunnettu ajantasaisella valuuttakurssilla.",
+    "cs_faq2_q": "Paljonko kotitaloussähkö maksaa maassa {country}?",
+    "cs_faq2_a": "Kotitaloudet maksavat maassa {country} keskimäärin {elec} per kWh, kaikki verot mukaan lukien ({period}; lähde: {src}).",
+    "cs_faq3_q": "Paljonko Big Mac maksaa maassa {country}?",
+    "cs_faq3_a": "Yksi Big Mac maksaa maassa {country} {price} — noin {usd} Yhdysvaltain dollaria (The Economist Big Mac -indeksi, {date}). Se on yksinkertainen tapa vertailla elinkustannuksia maiden välillä.",
+    "cs_faq4_q": "Kuinka usein nämä hinnat päivitetään?",
+    "cs_faq4_a": "Polttoaineen, sähkön ja Big Macin hinnat muuttuvat hitaasti, joten ne päivitetään muutaman kuukauden välein — ja jokainen luku näytetään vain siellä, missä julkaistu lähde on olemassa, ja sen päivämäärä ja lähde on mainittu tällä sivulla.",
+    "cn_faq1_q": "Mikä on kolikoiden kulta-arvo maassa {country} tänään?",
+    "cn_faq1_a": "Jokainen yllä oleva kolikko arvostetaan sen puhtaan kullan sisällön mukaan reaaliaikaisella spot-hinnalla. Yksi gramma puhdasta kultaa on maassa {country} tänään arvoltaan {gram}, ja taulukko kertoo jokaisen kolikon puhtaan kullan painon tällä arvolla.",
+    "cn_faq2_q": "Miksi jälleenmyyjät veloittavat enemmän kuin täällä näkyvät arvot?",
+    "cn_faq2_a": "Tämän sivun arvot laskevat vain kullan sisällön reaaliaikaisella spot-hinnalla. Jälleenmyyjien hinnat lisäävät siihen lisähintoja, valmistuspalkkioita ja veroja, joten ne ovat korkeampia.",
+    "cn_faq3_q": "Miten kolikon kulta-arvo lasketaan?",
+    "cn_faq3_a": "Kolikon paino kerrotaan sen puhtausasteella, jolloin saadaan sen puhtaan kullan sisältö grammoina, ja tämä paino arvostetaan reaaliaikaisella kullan grammahinnalla.",
+    "rt_faq1_q": "Mikä on Yhdysvaltain dollarin kurssi maassa {country} tänään?",
+    "rt_faq1_a": "Yksi Yhdysvaltain dollari vastaa {usd} {cur} tämän päivän keskikurssilla. Käytä yllä olevaa muunninta muuntaaksesi minkä tahansa summan tällä sivulla lueteltujen valuuttojen välillä.",
+    "rt_faq2_q": "Mikä on keskikurssi?",
+    "rt_faq2_a": "Se on valuutan osto- ja myyntihinnan keskipiste maailmanmarkkinoilla — kurssi, jolla pankit käyvät kauppaa keskenään. Pankit ja valuutanvaihtopisteet lisäävät siihen katteen, joten kurssi, jonka saat vaihtaessasi rahaa käytännössä, on huonompi.",
+    "rt_faq3_q": "Kuinka usein nämä valuuttakurssit päivitetään?",
+    "rt_faq3_a": "Tämän sivun valuuttakurssit ovat keskikursseja, ja ne päivitetään tunnin välein.",
+    "cl_faq1_q": "Miten lasken kultani arvon maassa {country}?",
+    "cl_faq1_a": "Syötä paino ja karaatti yllä olevaan kultalaskuriin. Se arvostaa kultasi reaaliaikaisen maailmanmarkkinahinnan perusteella — tällä hetkellä {p} {cur} per {u} 24 karaatin kullasta — skaalattuna valitsemasi karaatin puhtauden mukaan.",
+    "cl_faq2_q": "Paljonko zakatia maksetaan kullasta ja hopeasta?",
+    "cl_faq2_a": "Zakat on 2,5 % arvosta, ja se tulee maksettavaksi, kun kultasi saavuttaa 85 gramman nisabin — hopealla 595 grammaa — ja olet pitänyt sitä yhden kuuvuoden ajan. Yllä oleva zakat-laskuri laskee sen tämän päivän hinnoilla. Tämä on ohje; kysy oppineelta omasta tapauksestasi.",
+    "cl_faq3_q": "Miksi liike tarjoaa vähemmän kuin laskurin arvo?",
+    "cl_faq3_a": "Laskuri perustuu maailmanlaajuiseen spot-hintaan. Liikkeet maksavat käytetystä kullasta tätä vähemmän, koska ne vähentävät valmistuspalkkiot ja oman katteensa.",
+    "title": "{a}-hinta maassa {country} tänään | per {u} valuutassa {cur}",
+    "desc": "Reaaliaikainen {a}-hinta maassa {country} valuutassa {cur}: per gramma, unssi ja kilo, hintakaavio sekä maailmanmarkkinahinta vs. paikallinen hinta. Päivitetään muutaman minuutin välein.",
+    "title_idx": "{a}-indeksi tänään | reaaliaikainen arvo ja kaavio",
+    "desc_idx": "{a}-indeksin reaaliaikainen arvo, päivämuutos ja hintakaavio. Päivitetään muutaman minuutin välein.",
+    "history_note": "Historia perustuu päivittäisiin päätöskursseihin.",
+    "unit_label": "Yksikkö",
+    "sample_note": "Esimerkkidata",
+    "nav_all": "Markkinat",
+    "nav_rates": "Valuutat",
+    "nav_calc": "Laskurit",
+    "cat_precious": "Jalometallit",
+    "cat_industrial": "Teollisuusmetallit",
+    "cat_energy": "Energia",
+    "cat_agri": "Maatalous",
+    "cat_index": "Osakeindeksit",
+    "cat_crypto": "Kryptovaluutat",
+    "bars_title": "{a}-kangit ja -kolikot: osto- ja myyntihinta valuutassa {cur}",
+    "bar_size": "Koko",
+    "bar_buy": "Osto jälleenmyyjältä",
+    "bar_sell": "Myynti takaisin",
+    "bar_prem": "Lisähinta spot-hintaan",
+    "bars_note": "Tyypilliset jälleenmyyjien hinnat perustuvat maailmanmarkkinahintaan ja tavanomaiseen lisähintaan. Todelliset hinnat vaihtelevat liikkeen ja päivän mukaan.",
+    "used_title": "Käytetty ja romu {a}: takaisinostohinta grammalta valuutassa {cur}",
+    "used_note": "Käytettyjä koruja ostetaan yleensä takaisin uutta hintaa alemmalla hinnalla. Nämä ovat tyypillisiä arvioita.",
+    "used_col": "Takaisinosto grammalta",
+    "ladder_title": "{a}-kangit painon mukaan: sulatusarvo ja arvioitu kauppahinta valuutassa {cur}",
+    "shop_title": "Uuden {a} ostaminen ja käytetyn myyminen: kauppahinnat grammalta valuutassa {cur}",
+    "gp_title": "Paikallinen kullan grammahinta markkinoilla maassa {country}",
+    "gp_board": "Paikallinen markkinahinta",
+    "gp_diff": "Ero spot-hintaan",
+    "gp_note_excl": "Tauluhinnat eivät sisällä {term}-maksua — valmistusmaksua, jonka kaupat lisäävät kappaletta kohti — eivätkä veroa. Ero vertaa tauluhintaa tämän päivän spot-hinnasta johdettuun grammahintaan.",
+    "gp_note_incl": "Tauluhinnat sisältävät {term}-maksun (valmistusmaksun). Ero vertaa tauluhintaa tämän päivän spot-hinnasta johdettuun grammahintaan.",
+    "gp_range": "Tyypillinen {term}: {range}.",
+    "gp_faq_q": "Mikä on paikallinen kullan grammahinta markkinoilla maassa {country}?",
+    "gp_faq_a": "{k}K-gramman tauluhinta maassa {country} on {p} {cur} päivämääränä {date} ({src}), ennen {term}-maksua ja veroa.",
+    "cs_fuel_q": "Paljonko {fuel} maksaa maassa {country}?",
+    "cs_fuel_a": "Litran {fuel} hinta maassa {country} on {price} — noin {usd} Yhdysvaltain dollaria. Luku on lähteestä {src}, päivämäärältä {date}, muunnettu nykyisellä valuuttakurssilla.",
+    "cs_fuel_h": "Polttoainehinnat maassa {country} tyypeittäin",
+    "an_title": "Virallinen säännelty {asset}-hinta maassa {country}",
+    "an_line": "{label}: {price} {cur} / {unit} ({season}). Lähde: {src}, {date}.",
+    "an_note": "Tämä on viranomaisten asettama säännelty hinta, ei markkinahinta. Yllä oleva maailmanlaajuinen vertailuarvo on tukkuhinta, joka on muunnettu vertailua varten; se ei ole hinta maassa {country}.",
+    "an_faq_q": "Mikä on virallinen {asset}-hinta maassa {country}?",
+    "u_quintal": "kvintaali (100 kg)",
+    "u_ardeb": "ardeb (150 kg)",
+    "kerosene": "Kerosiini",
+    "est_median_making": "Globaali arvioperuste: valmistusmaksun mediaani {p} %.",
+    "est_median_used": "Globaali arvioperuste: käytetyn kullan alennuksen mediaani {p} %.",
+    "est_size_note": "Koot, joilla ei ole tutkittua preemiota (puoli unssia, tola), näyttävät vain sulatusarvon.",
+    "rates_title": "Valuuttakurssit suhteessa valuuttaan {cur}",
+    "rates_sub": "Keskikurssit, päivittyvät tunnin välein",
+    "rates_desc": "Maailman tärkeimpien valuuttojen reaaliaikaiset kurssit suhteessa valuuttaan {cur} sekä valuuttamuuntaja.",
+    "curr_title": "Reaaliaikaiset valuuttakurssit — kaikki 166 valuuttaa suhteessa Yhdysvaltain dollariin",
+    "curr_desc": "Kaikkien 166 valuutan reaaliaikaiset kurssit suhteessa Yhdysvaltain dollariin sekä valuuttamuuntaja.",
+    "mg_add": "Lisää omistus",
+    "mg_asset": "Metalli",
+    "mg_bar": "harkko",
+    "mg_buy_cur": "Ostovaluutta",
+    "mg_buy_date": "Ostopäivä (valinnainen)",
+    "mg_buy_price": "Ostohinta (valinnainen)",
+    "mg_cancel": "Peruuta",
+    "mg_cost_unknown": "Ostohintaa ei ole tallennettu",
+    "mg_delete": "Poista",
+    "mg_desc": "Seuraa kulta-, hopea-, platina- ja palladiumomistuksiasi reaaliaikaisilla hinnoilla: kokonaisarvo, ostokustannukset ja voitto tai tappio. Tallennetaan vain laitteellesi — ei tiliä, mitään ei lähetetä.",
+    "mg_display_cur": "Näytä arvot valuutassa",
+    "mg_edit": "Muokkaa",
+    "mg_empty": "Ei vielä omistuksia. Lisää yllä ensimmäinen kulta- tai hopeaesineesi ja katso, mitä se on arvoltaan tänään.",
+    "mg_export": "Vie",
+    "mg_gain": "Voitto / tappio",
+    "mg_holdings": "Omistuksesi",
+    "mg_import": "Tuo",
+    "mg_import_err": "Tiedostoa ei voitu lukea Oma Kulta -vienniksi.",
+    "mg_karat": "Karaatti",
+    "mg_label": "Nimi (valinnainen)",
+    "mg_label_ph": "esim. isoäidin rannekoru",
+    "mg_melt_note": "Arvot käyttävät reaaliaikaista sulatus- (spot-) hintaa, ennen jälleenmyyjien lisämaksuja, valmistuskustannuksia ja veroja.",
+    "mg_nav": "Oma Kulta",
+    "mg_partial": "Jotkin hinnat eivät ole saatavilla, joten kokonaissumma kattaa {n} omistusta yhteensä {m} omistuksesta.",
+    "mg_preset": "Kolikko / harkko",
+    "mg_preset_custom": "Mukautettu paino",
+    "mg_prices_link": "Katso tämän päivän myymälähinnat maassasi",
+    "mg_privacy": "Yksityinen jo suunnittelultaan: omistuksesi tallennetaan vain tähän selaimeen tällä laitteella. Mitään ei lähetetä palvelimillemme eikä tiliä ole.",
+    "mg_ratio": "Kullan : hopean arvosuhde",
+    "mg_save": "Tallenna omistus",
+    "mg_tag": "Paljonko kultasi on arvoinen tänään? Lisää omistamasi esineet ja näe niiden reaaliaikainen arvo, maksamasi hinta sekä voittosi tai tappiosi — päivitetään joka minuutti.",
+    "mg_title": "Oma Kulta — kulta- ja hopeaomistustesi reaaliaikainen arvo",
+    "mg_total_cost": "Ostokustannukset",
+    "mg_total_value": "Kokonaisarvo",
+    "mg_unavailable": "Hinta ei saatavilla",
+    "mg_unit_g": "grammaa",
+    "mg_unit_oz": "troy-unssia",
+    "mg_weight": "Paino",
+    "rates_page_title": "Valuuttakurssit ja muunnin maassa {country}",
+    "conv_title": "Valuuttamuuntaja",
+    "conv_amount": "Summa",
+    "conv_from": "Mistä",
+    "conv_to": "Mihin",
+    "conv_result": "{amount} {from} = {value} {to}",
+    "calc_page_title": "Kultalaskuri ja zakat-laskuri maassa {country}",
+    "calc_page_desc": "Laske kultasi arvo painon ja karaattien mukaan valuutassa {cur} ja tarkista kullan ja hopean zakat tämän päivän hinnoilla.",
+    "calc_title": "Kullan arvolaskuri",
+    "calc_weight": "Paino",
+    "calc_unit": "Yksikkö",
+    "calc_karat": "Karaatti",
+    "calc_value": "Arvioitu arvo",
+    "calc_note": "Perustuu maailmanmarkkinahintaan. Liikkeet maksavat käytetystä kullasta tätä vähemmän.",
+    "scrap_title": "Romukullan laskuri",
+    "scrap_discount": "Jälleenmyyjän alennus %",
+    "scrap_melt": "Sulatusarvo",
+    "tax_title": "Kullan vero- ja tuontitullilaskuri",
+    "tax_type": "Tuotetyyppi",
+    "tax_bullion": "Harkot (harkot ja kolikot)",
+    "tax_jewelry": "Korut",
+    "tax_duty": "Tuontitulli",
+    "tax_vat": "ALV",
+    "tax_total": "Yhteensä veroineen",
+    "tax_nodata": "Tälle valinnalle ei ole vielä tutkittuja verotietoja.",
+    "vat_title": "ALV-laskuri",
+    "vat_rate": "ALV-kanta %",
+    "vat_mode": "Hintatyyppi",
+    "vat_incl": "Sisältää ALV:n",
+    "vat_excl": "Ei sisällä ALV:tä",
+    "vat_net": "Hinta ilman ALV:tä",
+    "vat_gross": "Hinta ALV:n kanssa",
+    "zakat_title": "Zakat kullasta ja hopeasta",
+    "zakat_nisab_gold": "Kullan nisab (85 grammaa)",
+    "zakat_nisab_silver": "Hopean nisab (595 grammaa)",
+    "zakat_gold_g": "Kultasi grammoina (24K vastaava)",
+    "zakat_silver_g": "Hopeasi grammoina",
+    "zakat_due": "Maksettava zakat (2,5 %)",
+    "zakat_note": "Zakat maksetaan omaisuudesta, joka on ollut nisabin ylittävää yhden kuuvuoden ajan. Tämä on ohje, kysy oppineelta omasta tapauksestasi.",
+    "zakat_below": "Nisabin alapuolella: tästä summasta ei makseta zakatia.",
+    "related_title": "Suositut haut",
+    "retail_basis": "Perustuu {n} paikalliseen lähteeseen, tarkistettu {d}.",
+    "u_share": "osake",
+    "u_rate": "kurssi",
+    "u_mbf": "1 000 board feet",
+    "cat_stock": "Osakkeet",
+    "cat_forex": "Valuuttaparit",
+    "cat_construction": "Rakennusmateriaalit",
+    "perf_title": "Kehitys",
+    "p_7d": "1 viikko",
+    "p_30d": "1 kuukausi",
+    "p_90d": "3 kuukautta",
+    "p_ytd": "Vuoden alusta",
+    "p_1y": "1 vuosi",
+    "p_5y": "5 vuotta",
+    "range52": "52 viikon vaihteluväli",
+    "ath": "Korkein arvo aineistossamme",
+    "atl": "Alin arvo aineistossamme",
+    "since": "Historia alkaen {d}",
+    "about_title": "Tietoa: {a}",
+    "drivers_title": "Mikä hintaan vaikuttaa",
+    "uses_title": "Käyttökohteet",
+    "source_note": "Lähde: {s}. Hinnat ovat suuntaa antavia ja voivat viivästyä.",
+    "about_stock": "Yhtiön {a} osakkeet hinnoitellaan valuutassa {c}. Sivulla näkyy viimeisin viivästetty hinta, muutos tänään ja pidemmillä jaksoilla sekä sama hinta muissa valuutoissa.",
+    "about_forex": "{a} näyttää, kuinka paljon toisen valuutan yksikköä yksi ensimmäisen valuutan yksikkö ostaa. Kurssit liikkuvat korkojen, inflaation, kaupan ja molempien maiden talousuutisten mukaan.",
+    "about_crypto": "{a} on kryptovaluutta. Sen hinnan muodostaa kaupankäynti pörsseissä ympäri vuorokauden, ja hinta voi muuttua nopeasti. Sivulla näkyvät reaaliaikainen hinta, muutos eri jaksoilla ja hinta muissa valuutoissa.",
+    "about_commodity": "{a} on kaupankäynnin kohteena oleva hyödyke. Sen hinta seuraa tarjontaa, kysyntää, säätä, valuuttoja ja uutisia. Sivulla näkyvät viimeisin hinta, muutos eri jaksoilla ja hinta muissa valuutoissa.",
+    "about_index": "{a} mittaa, miten osakekori kehittyy. Arvo ilmoitetaan indeksipisteinä ja liikkuu sen yhtiöiden osakekurssien mukaan.",
+    "tail_list_title": "Osakkeet, kryptovaluutat, valuuttaparit ja lisää hyödykkeitä",
+    "tail_list_desc": "Maailman osakkeiden, lisää kryptovaluuttoja, valuuttaparien ja muiden hyödykkeiden reaaliaikaiset hinnat kaavioineen ja kehityksineen.",
+    "tail_title": "{a}-hinta tänään | reaaliaikainen arvo ja kaavio",
+    "tail_desc": "{a}-hinta reaaliaikaisesti kaavioineen ja kehityksineen 1 viikon, 1 kuukauden, 1 vuoden ja pidemmiltä jaksoilta. Päivitetään muutaman minuutin välein.",
+    "nav_dev": "Kehittäjille",
+    "nav_compare": "Vertaa",
+    "terms": "Käyttöehdot",
+    "disclaimer": "Vastuuvapauslauseke",
+    "cookies": "Evästekäytäntö",
+    "developers": "API kehittäjille",
+    "alert_title": "Tilaa hintahälytys",
+    "alert_email": "Sähköpostiosoitteesi",
+    "alert_target": "Tavoitehinta ({cur})",
+    "alert_above": "Nousee yli",
+    "alert_below": "Laskee alle",
+    "alert_dir": "Suunta",
+    "alert_submit": "Luo hälytys",
+    "alert_ok": "Hälytys tallennettu. Lähetämme sähköpostia kerran, kun hinta ylittää tavoitteesi.",
+    "alert_err": "Hälytystä ei voitu tallentaa. Tarkista sähköpostiosoite ja hinta ja yritä uudelleen.",
+    "alert_privacy": "Käytämme sähköpostiosoitettasi vain tämän hälytyksen lähettämiseen.",
+    "contact_title": "Lähetä meille viesti",
+    "contact_name": "Nimesi",
+    "contact_email": "Sähköpostiosoitteesi",
+    "contact_msg": "Viesti",
+    "contact_send": "Lähetä",
+    "contact_ok": "Kiitos. Viestisi on lähetetty.",
+    "contact_err": "Viestiä ei voitu lähettää. Yritä myöhemmin uudelleen.",
+    "dev_title": "Ilmainen hinta-API",
+    "dev_desc": "Käytä hintojamme omassa sovelluksessasi tai verkkosivustollasi. Ilmaiset avaimet kattavat jokaisen seuraamamme omaisuuserän ja on rajoitettu 150 pyyntöön kuukaudessa. Mainitse sivusto lähteenä.",
+    "dev_endpoints": "Päätepisteet",
+    "dev_request": "Hae ilmainen API-avain",
+    "dev_email": "Sähköpostiosoitteesi",
+    "dev_purpose": "Mitä aiot rakentaa?",
+    "dev_get": "Hae avain",
+    "dev_key": "API-avaimesi (tallenna se nyt, se näytetään vain kerran)",
+    "dev_err": "Avainta ei voitu luoda. Tarkista sähköpostiosoite ja yritä uudelleen.",
+    "dev_usage": "Lähetä avain x-api-key-otsikossa.",
+    "cmp_title": "Vertaa kahta kohdetta",
+    "cmp_a": "Ensimmäinen kohde",
+    "cmp_b": "Toinen kohde",
+    "cmp_ratio": "Suhde (ensimmäinen jaettuna toisella)",
+    "cmp_now": "Nyt",
+    "cmp_desc": "Vertaa mitä tahansa kahta kohdetta: niiden suhdetta ajan yli, esimerkiksi kullan ja hopean suhdetta.",
+    "cmp_page_title": "Vertaa hintoja ja suhteita maassa {country}",
+    "roi_title": "Tuottolaskuri",
+    "roi_buy": "Ostohinta",
+    "roi_amount": "Määrä",
+    "roi_now": "Nykyhinta",
+    "roi_profit": "Voitto tai tappio",
+    "roi_pct": "Tuotto",
+    "units_title": "Yksikkömuunnin",
+    "units_value": "Arvo",
+    "units_from": "Mistä",
+    "units_to": "Mihin",
+    "calc_tools_desc": "Laskurit kullan arvolle, zakatille, voitolle ja yksiköille.",
+    "nav_costs": "Kustannukset",
+    "costs_title": "Elinkustannukset maassa {country}: polttoaine, sähkö ja Big Mac -hinnat",
+    "costs_desc": "Uusimmat pumppuhinnat, kotitalouksien sähkötaksa ja Big Mac -hinta maassa {country} valuutassa {cur} lähteineen.",
+    "fuel_h": "Polttoainehinnat",
+    "petrol95": "Bensiini (95 okt.)",
+    "diesel": "Diesel",
+    "lpg": "LPG (autogas)",
+    "per_litre": "litralta",
+    "elec_h": "Kotitalouksien sähkö",
+    "elec_note": "Keskimääräinen kotitalouden hinta per kWh, sis. kaikki verot",
+    "water_h": "Kotitalouksien vesi",
+    "per_m3": "per kuutiometri (m³)",
+    "water_note": "Julkaistu asuintariffi kuutiometriä kohti; peruste (porras, jätevesi, verot) on nimetty lähderivillä",
+    "cs_water_q": "Paljonko kotitalouksien vesi maksaa maassa {country}?",
+    "cs_water_a": "Kotitaloudet maksavat maassa {country} {water} kuutiometriä kohti julkaistun asuintariffin mukaan ({period}; lähde: {src}).",
+    "lpg_cyl_h": "Nestekaasupullo ruoanlaittoon",
+    "per_cylinder": "per {kg} kg:n pullo",
+    "lpg_cyl_note": "Julkaistu hinta yhdestä ilmoitetun kokoisesta täyttöpullosta; pantti ja toimitus voivat olla lisämaksullisia",
+    "cs_lpgcyl_q": "Paljonko nestekaasupullo maksaa maassa {country}?",
+    "cs_lpgcyl_a": "{kg} kg:n nestekaasupullo maksaa maassa {country} julkaistulla hinnalla {price} ({period}; lähde: {src}).",
+    "per_kwh": "per kWh",
+    "bigmac_h": "Big Mac -hinta",
+    "bigmac_note": "Yksi Big Mac maassa {country}, helppo tapa vertailla elinkustannuksia",
+    "costs_asof": "Tiedot {date} tilanteen mukaan",
+    "costs_source": "Lähde: {src}",
+    "costs_note": "Nämä luvut muuttuvat hitaasti, päivitetään muutaman kuukauden välein, ja niitä näytetään vain siellä, missä julkaistu lähde on olemassa.",
+    "u_sheet": "levy",
+    "u_m3": "kuutiometri",
+    "nav_coins": "Kolikot ja yksiköt",
+    "coins_title": "Kultakolikot ja -yksiköt maassa {country}: kullan sisältämä arvo",
+    "coins_desc": "Suosittujen kolikoiden ja paikallisten kultayksiköiden kullan sisältämä arvo maassa {country} valuutassa {cur} reaaliaikaisen kultahinnan perusteella.",
+    "coin_weight": "Paino",
+    "coin_fine": "Hienous",
+    "coin_pure": "Puhdas kulta",
+    "coin_value": "Kullan arvo",
+    "coins_note": "Pelkkä kullan sisältö reaaliaikaisella spot-hinnalla. Jälleenmyyjien hinnat sisältävät lisähintoja, valmistuspalkkioita ja veroja, joten ne ovat korkeampia.",
+    "fc_ath": "Kaikkien aikojen ylin",
+    "fc_bank": "Pankki",
+    "fc_context": "Kulta kokonaiskuvassa",
+    "fc_current": "Kullan hinta tänään",
+    "fc_desc": "Mitä suuret pankit ennustavat kullan hinnalle: jokainen julkaistu tavoitehinta lähteineen ja päivämäärineen, sen implisiittinen muutos nykyhintaan nähden ja kullan 52 viikon vaihteluväli.",
+    "fc_drivers": "Mihin ennusteet perustuvat",
+    "fc_faq1_a": "Yhtä ainoaa ennustetta ei ole. Yllä seuratut pankit julkaisevat tavoitteita {low}–{high} Yhdysvaltain dollaria troijan unssilta vuoden 2026 loppuun, kukin erilaisilla oletuksilla keskuspankkien ostoista, koroista ja dollarista.",
+    "fc_faq1_q": "Mikä on kullan hintaennuste vuodelle 2026?",
+    "fc_faq2_a": "Usein eivät tarkalleen. Vuonna 2025 julkaistut pankkien tavoitteet jäivät alle tason, jolle kulta vuoden lopussa todellisuudessa päätyi. Käsittele jokaista tavoitetta yhden pankin skenaariona ja seuraa, miten sitä tarkistetaan.",
+    "fc_faq2_q": "Toteutuvatko pankkien kultaennusteet?",
+    "fc_h_end2026": "Vuoden 2026 loppu",
+    "fc_h_end2027": "Vuoden 2027 loppu",
+    "fc_h_h22026": "Vuoden 2026 jälkipuolisko",
+    "fc_h_q42026": "Vuoden 2026 neljännen neljänneksen keskiarvo",
+    "fc_hi52": "52 viikon ylin",
+    "fc_horizon": "Aikahorisontti",
+    "fc_implied": "Implisiittinen muutos",
+    "fc_lo52": "52 viikon alin",
+    "fc_note": "Ennuste on julkaisijan arvio hänen ilmoittamiensa oletusten perusteella, ei lupaus. Pankit tarkistavat näitä tavoitteita vuoden aikana, ja tarkistukset ovat osa kokonaiskuvaa.",
+    "fc_published": "Julkaistu",
+    "fc_source": "Lähde",
+    "fc_table": "Pankkien kullan hintaennusteet",
+    "fc_target": "Tavoitehinta",
+    "fc_title": "Kullan hintaennuste",
+    "fc_ytd": "Vuoden alusta",
+    "dv_approved": "Hyväksytty. API-avaimesi:",
+    "dv_assets_col": "Omaisuuserät",
+    "dv_awaiting": "Odotetaan maksun vahvistusta. Tarkista uudelleen minuutin kuluttua.",
+    "dv_baseurl": "Perus-URL",
+    "dv_card": "Kortti / PayPal (maailmanlaajuisesti)",
+    "dv_cat_agri": "Maatalous (vehnä, kahvi, sokeri...)",
+    "dv_cat_crypto": "Kryptovaluutat",
+    "dv_cat_energy": "Energia (öljy, kaasu, polttoaineet)",
+    "dv_cat_forex": "Valuuttaparit",
+    "dv_cat_index": "Osakeindeksit",
+    "dv_cat_industrial": "Teollisuusmetallit (kupari, nikkeli, sinkki, litium...)",
+    "dv_cat_precious": "Jalometallit (kulta, hopea, platina, palladium)",
+    "dv_cat_stock": "Osakkeet",
+    "dv_check": "Tarkista tila",
+    "dv_contact_us": "ota yhteyttä",
+    "dv_continue": "Jatka maksamiseen",
+    "dv_crypto": "Krypto (USDT, BTC, ETH...)",
+    "dv_desc": "Ilmainen ja maksullinen JSON-API, jossa on reaaliaikaiset hinnat ja 5 vuoden historia kullalle, hopealle, teollisuusmetalleille, öljylle, viljelykasveille, 39 kryptovaluutalle, osakkeille, indekseille ja 166 valuutalle. Pyydä ilmainen avain minuutissa.",
+    "dv_email": "Sähköposti",
+    "dv_endpoint": "Päätepiste",
+    "dv_ep_chart": "Päivittäinen historia (arvo, avaus, ylin, alin)",
+    "dv_ep_overview": "Uusin hinta, päivittäinen muutos, kehitys (1 vk – 5 v), 52 viikon ja kaikkien aikojen vaihteluväli, 7 päivän pienoiskaavio jokaiselle laajuuteesi kuuluvalle omaisuuserälle",
+    "dv_ep_rates": "166 valuuttakurssia USD:tä vastaan, päivitetään tunneittain",
+    "dv_ep_symbols": "Jokainen symboli ja kattaako avaimesi sen",
+    "dv_ep_usage": "Tilauksesi, laajuutesi ja tämän päivän käyttö",
+    "dv_everything": "Kaikki",
+    "dv_faq1_a": "Kyllä. Free-tilaus kattaa jokaisen seuraamamme omaisuuserän – mukaan lukien erikoishyödykkeet, joita useimmilla hinta-API:illa ei ole lainkaan – 150 pyynnöllä kuukaudessa. Ilmaiset avaimet hyväksytään manuaalisesti, yleensä päivän kuluessa, ja pyydämme sinua mainitsemaan sivuston lähteenä.",
+    "dv_faq1_q": "Onko hinta-API todella ilmainen?",
+    "dv_faq2_a": "Futuurit, osakkeet ja indeksit päivittyvät noin 15 minuutin välein, suuret kryptot lähes reaaliajassa ja jotkin teollisuusmetallit muutaman tunnin välein. Mikään tilaus ei tarjoa tikki tikiltä -tietoja. Jokainen vastaus sisältää päivitysajan.",
+    "dv_faq2_q": "Kuinka tuoreita tiedot ovat?",
+    "dv_faq3_a": "{n} omaisuuserää: {list}, sekä valuuttakurssit 166 valuutalle.",
+    "dv_faq3_q": "Mitkä omaisuuserät kuuluvat piiriin?",
+    "dv_faq4_a": "Valitse tilaus ja tarvitsemasi kategoriat, maksa kortilla (maailmanlaajuisesti) tai kryptolla, niin avaimesi aktivoituu automaattisesti, kun maksu on vahvistettu.",
+    "dv_faq4_q": "Miten maksulliset tilaukset toimivat?",
+    "dv_faq5_a": "Kyllä – Local-tilaus lisää maakohtaiset vähittäismyyntitiedot /v1/local-päätepisteen kautta: kullan ja hopean verot, tuontitullit, valmistusmaksut ja harkkopreemiot, jokainen virallisen lähteen ja vahvistuspäivämäärän kera, valitsemillesi maille. Useimpia näistä maista ei myy mikään muu API.",
+    "dv_faq5_q": "Voinko saada paikallisia kauppahintoja pelkkien maailmanhintojen sijaan?",
+    "dv_faq6_a": "Kyllä, päivittäinen historia jopa noin 5 vuodelta useimmille omaisuuserille /v1/chart-päätepisteen kautta.",
+    "dv_faq6_q": "Voinko saada historiatietoja?",
+    "dv_faq_title": "Usein kysytyt kysymykset",
+    "dv_free_approval": "(ilmainen, vaatii hyväksynnän)",
+    "dv_free_word": "Ilmainen",
+    "dv_getkey": "Hanki avain",
+    "dv_headers_note": "Otsikot jokaisessa vastauksessa: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Rajan ylityksestä saat HTTP 429. Tallenna vastaukset välimuistiin ja mainitse sivusto lähteenä.",
+    "dv_intro": "Käytä hintojamme sovelluksessasi, laskentataulukossasi, botissasi tai verkkosivustollasi. JSON HTTPS-yhteydellä, 5 vuoden päivittäinen historia, 166 valuuttaa. Pyydä ilmainen avain alta; maksulliset tilaukset nostavat rajoja, ja Pro, Business ja Local avaavat kaikki kategoriat – mukaan lukien teollisuuden, maatalouden, osakkeiden ja indeksien hinnat, joita useimmat API:t eivät myy.",
+    "dv_k_agri": "maatalous",
+    "dv_k_crypto": "kryptovaluutat",
+    "dv_k_energy": "energia",
+    "dv_k_forex": "valuuttaparit",
+    "dv_k_index": "indeksit",
+    "dv_k_industrial": "teollisuusmetallit",
+    "dv_k_precious": "jalometallit",
+    "dv_k_stock": "osakkeet",
+    "dv_maxage": "Tietojen enimmäisikä",
+    "dv_need": "Mitä tarvitset?",
+    "dv_notfound": "Ei löytynyt. Tarkista tunnus ja koodi.",
+    "dv_paywith": "Maksa",
+    "dv_pending": "Odottaa hyväksyntää. Tallenna pyynnön tunnus {id} ja tilakoodi {token} tarkistaaksesi myöhemmin.",
+    "dv_permin": "Minuutissa",
+    "dv_plan": "Tilaus",
+    "dv_plan_label": "Tilaus",
+    "dv_plans": "Tilaukset",
+    "dv_plans_note": "Hinnat ovat USD kuukaudessa ja voivat muuttua. Ilmaiset avaimet vaativat hyväksynnän; maksulliset avaimet aktivoituvat automaattisesti, kun maksu on vahvistettu. Enterprise tai korkeammat rajat:",
+    "dv_app_note": "Maksullisia tilauksia ei myydä sovelluksen sisällä. Jos haluat tilata tai uusia tilauksen, avaa kehittäjäsivu verkkosivustollamme – tilauksesi ja API-avaimesi ovat siellä täsmälleen samat.",
+    "dv_app_btn": "Avaa verkkosivusto",
+    "dv_price": "Hinta",
+    "dv_purpose": "Mitä aiot rakentaa? (valinnainen)",
+    "dv_quick": "Pikaopas",
+    "dv_received": "Pyyntö vastaanotettu.",
+    "dv_rejected": "Hylätty. {note}",
+    "dv_req_free": "Pyydä ilmainen avain",
+    "dv_req_id": "Pyynnön tunnus",
+    "dv_reqmo": "Pyyntöä / kuukausi",
+    "dv_returns": "Palauttaa",
+    "dv_scope_all": "Kaikki omaisuuserät",
+    "dv_scope_local": "Kaikki omaisuuserät + paikalliset hinnat maittain",
+    "dv_scope_starter": "Jalometallit, krypto, energia ja valuutat",
+    "dv_spec": "OpenAPI-määritys",
+    "dv_status": "Tila: {status}",
+    "dv_status_code": "Tilakoodi",
+    "dv_supported": "Tuetut omaisuuserät",
+    "dv_syms_label": "Tai tietyt omaisuuserät (pilkuilla erotetut symbolit, esim. GOLD, SILVER, BTC)",
+    "dv_title": "Ilmainen hinta-API kullalle, metalleille, kryptolle, hyödykkeille, osakkeille ja valuutoille",
+    "dv_wrong": "Jokin meni pieleen. Yritä uudelleen.",
+    "dv_your_request": "Pyyntösi",
+    "nw_brief_h": "Päivän markkinakatsaus",
+    "share_btn": "Jaa",
+    "brief_movers": "Suurimmat liikkeet",
+    "card_visit": "Vieraile Radar Price -sivustolla",
+    "card_browse": "Selaa kaikkia reaaliaikaisia hintoja",
+    "nw_brief_sub": "Laskettu omista hintatiedoistamme — ei mielipiteitä, vain luvut.",
+    "nw_desc": "Päivittäinen markkinakatsaus, joka on laskettu reaaliaikaisista hinnoista, pankkien kultaennusteista sekä World Gold Councilin, LBMA:n ja Silver Instituten otsikoista.",
+    "nw_empty": "Otsikot eivät ole juuri nyt saatavilla — tarkista pian uudelleen.",
+    "nw_news_h": "Alalta",
+    "nw_news_sub": "Otsikoita World Gold Councililta, LBMA:lta ja Silver Institutelta, jokainen linkitettynä lähteeseensä.",
+    "nw_source": "Lähde",
+    "nw_targets_h": "Pankkien kultaennusteet",
+    "nw_targets_link": "Koko ennustesivu",
+    "nw_targets_sub": "Mitä suuret pankit odottavat kullalta — seurattuna lähteineen ja päivämäärineen.",
+    "nw_title": "Markkinauutiset ja päivittäiskatsaus",
+    "nw_updated": "Päivitetty {t}",
+    "ct_candles": "Kynttilät",
+    "chart_expand": "Laajenna kaavio",
+    "chart_close": "Poistu koko näytöstä",
+    "ct_line": "Viiva",
+    "hist_change": "Muutos",
+    "hist_close": "Päätöskurssi",
+    "hist_date": "Päivämäärä",
+    "hist_title": "Hintahistoria",
+    "cat_more": "Näytä lisää",
+    "cat_less": "Näytä vähemmän",
+    "app_dl_cta": "Lataa sovellus – napauta tästä",
+    "app_dl_pc": "Tälle tietokoneelle",
+    "app_dl_phone": "Mobiiliversio",
+    "app_dl_pc_steps": "Asenna tälle tietokoneelle: avaa selaimesi valikko ja valitse ”Asenna sovellus” – tai napsauta asennuskuvaketta osoiterivin oikeassa päässä.",
+    "app_dl_qr": "Osoita puhelimesi kameralla koodia saadaksesi sovelluksen",
+    "methodology": "Menetelmät ja tietolähteet",
+    "spec_title": "Markkina- ja sopimuserittelyt",
+    "spec_venue": "Pörssi ja kauppapaikka",
+    "spec_size": "Sopimuskoko",
+    "spec_hours": "Kaupankäyntiajat",
+    "idxfx_title": "{a} muissa valuutoissa",
+    "idxfx_note": "Noteerataan pisteinä. Muunnettu ajantasaisella vaihtokurssilla: 1 USD = {r}.",
+    "ni_hma_title": "Indonesian HMA/HPM-nikkelin viitehinta",
+    "ni_hma_note": "Indonesian ESDM-ministeriö asettaa nikkelin HMA/HPM-viitehinnan kahdesti kuukaudessa LME-hintojen keskiarvoista laskettuna. Tämä sivu seuraa LME-pohjaista reaaliaikaista hintaa: {p} {cur} per {u}.",
+    "pt_med_title": "Lääketieteellinen & hammasplatina",
+    "pt_med_note": "Lääketieteellinen platina on platinaseos, jota käytetään hammaslääketieteessä ja lääkinnällisissä laitteissa. Sillä ei käydä kauppaa erillisenä laatuna — sen arvo seuraa platinan reaaliaikaista spot-hintaa ({p} {cur} per {u} täällä) sekä valmistajan tai myyjän asettamaa valmistuslisää.",
+    "dv_mcp_title": "MCP-palvelin (tekoälytyökaluille)",
+    "dv_mcp_intro": "Tekoälyavustajat ja muut MCP-asiakkaat voivat kysellä Radar Pricea suoraan Model Context Protocol (MCP) -protokollan kautta. Päätepiste käyttää samaa API-avainta kuin REST API, ja kaikki työkalut ovat vain luku -tilassa.",
+    "dv_mcp_tools": "Työkalut: symboliluettelo, omaisuushaku, nykyiset hinnat, päivähistoria, valuutta- ja yksikkömuunnokset, omaisuuksien vertailu sekä tietolähteen ja tietojen tuoreuden metatiedot.",
+    "dataset_technique": "Hinnat kerätään automaattisesti julkisista pörsseistä ja markkinatietosyötteistä ja muunnetaan viitevaihtokursseilla; luvut, joilla ei ole reaaliaikaista syötettä, tutkitaan mainitusta virallisesta lähteestä.",
+    "dataset_technique_researched": "Luvut tutkitaan mainituista virallisista lähteistä, tarkistetaan kunkin lähteen uusinta julkaisua vasten ja muunnetaan viitevaihtokursseilla, kun valuuttamuunnos on tarpeen.",
+    "u_litre": "litra",
+    "units_weight": "Paino",
+    "units_volume": "Tilavuus",
+    "fuel_tier_quota_first": "Ensimmäinen kiintiö ({volume} l/kk)",
+    "fuel_tier_quota_second": "Toinen kiintiö ({volume} l/kk)",
+    "fuel_tier_unrestricted": "Rajoittamaton",
+    "fuel_tier_subsidised": "Tuettu kiintiö ({volume} l/kk)",
+    "fuel_tier_international": "Kansainvälinen hinta",
+    "fuel_tier_super_premium": "Super Premium 97",
+    "fuel_tiers_note": "Kaikki hintatasot litraa kohti: {tiers}.",
+    "mb_title": "Paikallinen {metal}-hinta markkinoilla maassa {country}",
+    "mb_note": "Tauluhinta per {unit}, ilman GST:tä ja valmistusmaksuja. Ero vertaa tauluhintaa tämän päivän spot-pohjaiseen hintaan.",
+    "gp_wedge": "Miksi tauluhinta eroaa spotista: {why} ({date}; lähde: {src}).",
+    "gas_h": "Kotitalouksien maakaasu",
+    "gas_note": "Keskimääräinen kotitalouden hinta per kWh, sis. verot, maksut ja alv (Eurostatin keskikulutusvyöhyke, 20–200 GJ vuodessa), ellei lähderivi toisin mainitse.",
+    "cs_gas_q": "Paljonko kotitalouksien maakaasu maksaa maassa {country}?",
+    "cs_gas_a": "Kotitaloudet maksavat maassa {country} {gas} per kWh, verot mukaan lukien ({period}; lähde: {src}).",
+    "an_list_h": "Viralliset säännellyt hinnat maassa {country}",
+    "disc_h": "Huomautus paikallisista markkinoista maassa {country}",
+    "elec_method": "Peruste: tämä on lähderivissä mainittu julkaistu tariffi. Porrastetuissa tariffeissa näytetään ja nimetään ensimmäinen tai tyypillinen lohko; 300 kWh kuukaudessa käyttävä kotitalous voi maksaa eri tehollisen hinnan."
   },
-  "silver": {
-   "about": "Hopea on sekä jalometalli että teollisuusmetalli. Sitä hinnoitellaan troy-unssilta, ja sitä myydään kankaina, kolikoina ja koruina puhtauksissa, kuten 999, 925 ja 800.",
-   "drivers": [
-    "Teollisuuden kysyntä aurinkopaneeleista ja elektroniikasta",
-    "Kullan hinta ja Yhdysvaltain dollari",
-    "Sijoituskysyntä kankaille ja kolikoille"
-   ],
-   "uses": [
-    "Korut ja hopeaesineet",
-    "Aurinkopaneelit ja elektroniikka",
-    "Sijoituskangit ja -kolikot"
-   ]
+  "assets": {
+    "gold": "Kulta",
+    "silver": "Hopea",
+    "platinum": "Platina",
+    "palladium": "Palladium",
+    "copper": "Kupari",
+    "aluminum": "Alumiini",
+    "nickel": "Nikkeli",
+    "zinc": "Sinkki",
+    "lead": "Lyijy",
+    "tin": "Tina",
+    "cobalt": "Koboltti",
+    "lithium": "Litium",
+    "uranium": "Uraani",
+    "iron-ore": "Rautamalmi",
+    "steel": "Teräs",
+    "wti-oil": "WTI-raakaöljy",
+    "brent-oil": "Brent-raakaöljy",
+    "natural-gas": "Maakaasu",
+    "gasoline": "Bensiini",
+    "heating-oil": "Lämmitysöljy",
+    "wheat": "Vehnä",
+    "corn": "Maissi",
+    "soybeans": "Soijapavut",
+    "rice": "Riisi",
+    "sugar": "Sokeri",
+    "coffee": "Kahvi",
+    "cocoa": "Kaakao",
+    "cotton": "Puuvilla",
+    "bitcoin": "Bitcoin",
+    "ethereum": "Ethereum",
+    "bnb": "BNB",
+    "xrp": "XRP",
+    "solana": "Solana",
+    "cardano": "Cardano",
+    "dogecoin": "Dogecoin",
+    "tron": "TRON",
+    "polkadot": "Polkadot",
+    "chainlink": "Chainlink",
+    "litecoin": "Litecoin",
+    "avalanche": "Avalanche",
+    "sp500": "S&P 500",
+    "nasdaq": "Nasdaq Composite",
+    "dow-jones": "Dow Jones",
+    "ftse-100": "FTSE 100",
+    "dax": "DAX",
+    "cac-40": "CAC 40",
+    "nikkei-225": "Nikkei 225",
+    "hang-seng": "Hang Seng",
+    "shanghai": "Shanghai Composite",
+    "nifty-50": "Nifty 50",
+    "sensex": "Sensex",
+    "egx30": "EGX 30",
+    "tasi": "Tadawul All Share (TASI)",
+    "bist-100": "BIST 100",
+    "bovespa": "Bovespa",
+    "asx-200": "ASX 200",
+    "tsx": "S&P/TSX Composite",
+    "kospi": "KOSPI",
+    "euro-stoxx-50": "Euro Stoxx 50",
+    "soybean-oil": "Soijaöljy",
+    "soybean-meal": "Soijarouhe",
+    "oats": "Kaura",
+    "orange-juice": "Appelsiinimehu",
+    "live-cattle": "Elävä nauta",
+    "feeder-cattle": "Lihanautaa",
+    "lean-hogs": "Lihasika",
+    "milk": "Maito (luokka III)",
+    "lumber": "Puutavara",
+    "coal": "Hiili (Newcastle)",
+    "tea": "Tee",
+    "palm-oil": "Palmuöljy",
+    "coconut-oil": "Kookosöljy",
+    "sunflower-oil": "Auringonkukkaöljy",
+    "rapeseed-oil": "Rapsiöljy",
+    "rubber": "Luonnonkumi",
+    "urea": "Urealannoite",
+    "dap": "DAP-lannoite",
+    "potash": "Kalium (kaliumkloridi)",
+    "phosphate-rock": "Fosfaattikivi",
+    "beef": "Naudanliha",
+    "chicken": "Kana",
+    "banana": "Banaanit",
+    "orange": "Appelsiinit",
+    "fish-meal": "Kalajauho",
+    "plywood": "Vaneri",
+    "sawnwood": "Sahatavara (Malesia)",
+    "steel-hrc": "Kuumavalssattu teräs (HRC)"
   },
-  "platinum": {
-   "about": "Platina on harvinainen, tiheä jalometalli, joka on monina aikoina painoltaan arvokkaampi kuin kulta. Sitä hinnoitellaan troy-unssilta.",
-   "drivers": [
-    "Kysyntä autojen katalysaattoreista",
-    "Kaivosten tuotanto, pääosin Etelä-Afrikasta ja Venäjältä",
-    "Sijoituskysyntä ja kullan hinta"
-   ],
-   "uses": [
-    "Katalysaattorit",
-    "Korut",
-    "Kemian teollisuus ja vetyteknologia"
-   ]
+  "kw": {
+    "price": "hinta",
+    "today": "tänään",
+    "live": "reaaliaikainen",
+    "rate": "kurssi",
+    "per_gram": "grammalta",
+    "ounce": "unssi",
+    "bar": "kanki",
+    "used": "käytetty",
+    "karat": "karaatti",
+    "chart": "kaavio",
+    "convert": "muunnin",
+    "calculator": "laskuri",
+    "zakat": "zakat",
+    "forecast": "ennuste",
+    "futures": "futuurit",
+    "history": "historia",
+    "jewelry": "korut",
+    "news": "uutiset",
+    "scrap": "romu",
+    "world": "maailman"
   },
-  "palladium": {
-   "about": "Palladium on harvinainen jalometalli, jota käytetään pääosin bensiinimoottorien autojen katalysaattoreissa. Sitä hinnoitellaan troy-unssilta.",
-   "drivers": [
-    "Autotuotanto ja päästösäännöt",
-    "Kaivosten tuotanto Venäjältä ja Etelä-Afrikasta",
-    "Korvautuminen platinalla"
-   ],
-   "uses": [
-    "Katalysaattorit",
-    "Elektroniikka",
-    "Hammaslääketiede ja korut"
-   ]
+  "legal": {
+    "about": [
+      "{site} näyttää reaaliaikaiset hinnat kullalle, hopealle, muille metalleille, energialle, viljelykasveille, osakkeille, indekseille, kryptovaluutoille ja valuutoille omassa valuutassasi, monille maille ja kielille.",
+      "Hinnat tulevat julkisista markkinatietolähteistä ja päivittyvät muutaman minuutin välein. Osa hinnoista päivitetään julkisilta sivuilta tai käsin, ja niissä näkyy lähde.",
+      "Paikalliset vähittäisarviot lisäävät maailmanmarkkinahintaan tavanomaiset verot, valmistuspalkkiot ja jälleenmyyjien lisähinnat, ja lähde ja päivämäärä näkyvät. Ne ovat arvioita, eivät tarjouksia.",
+      "Tarjoamme myös laskureita kullan arvolle, zakatille, voitolle ja yksiköille, valuuttamuuntajan ja hintahälytyksiä."
+    ],
+    "privacy": [
+      "Radar Price-palvelun tarjoaa Radar Price. Sivustolla ei ole tilejä tai kirjautumisia. Jos käytät yhteydenottolomaketta, asetat hintahälytyksen tai pyydät API-avainta, tallennamme antamasi tiedot (kuten sähköpostiosoitteesi) vain kyseisen toiminnon toteuttamiseksi. Kieli-, maa- ja teemavalintasi tallennetaan selaimeesi.",
+      "Mainokset, kun ne ovat käytössä, toimittaa Google AdSense, joka voi käyttää evästeitä relevanttien mainosten näyttämiseen. Voit hallita tätä Googlen mainosasetuksissa.",
+      "Laskemme käynnit omalla laskurillamme. Jokaisella sivun katselulla tallennamme vain sivun polun, sen sivuston nimen, jolta tulit, maan, laitetyypin ja kielen. Tämä laskuri ei koskaan tallenna IP-osoitteita, evästeitä tai mitään, mikä tunnistaisi sinut, ja tilastoja käytetään vain koottuna sivuston parantamiseen.",
+      "Käytämme Google Analyticsia ymmärtääksemme koottuna, miten kävijät käyttävät sivustoa. Google Analytics kerää käyttötietoja, kuten vieraillut sivut, likimääräisen sijainnin sekä laite- ja selaintyypin, ja asettaa evästeitä tähän tarkoitukseen Googlen oman tietosuojakäytännön mukaisesti. Euroopan talousalueella, Yhdistyneessä kuningaskunnassa ja Sveitsissä analytiikan ja mainonnan tallennus on oletusarvoisesti poistettu käytöstä. Emme koskaan käytä näitä tietoja yksittäisten kävijöiden tunnistamiseen, ja voit milloin tahansa kieltäytyä käytöstä Google Analyticsin käytön estävällä selainlisäosalla.",
+      "Yhteydenottoviesteihin tallennetaan myös verkko-osoite, josta ne lähetettiin, jotta voimme vastata ja estää väärinkäytön. Voit milloin tahansa pyytää meitä poistamaan tietosi — katso tietojen poistamista koskeva sivu."
+    ],
+    "contact": [
+      "Kysymykset, korjaukset tai yhteistyöpyynnöt: käytä tällä sivulla julkaistavaa yhteystietoa, kun sivusto on käynnissä.",
+      "Jos näet virheellisen hinnan, kerro kohde, maa ja mistä näit oikean arvon."
+    ],
+    "terms": [
+      "Käyttämällä {site}-palvelua hyväksyt nämä ehdot. Sivusto tarjotaan yleiseksi tiedoksi.",
+      "Hinnat, kaaviot ja arviot ovat suuntaa antavia, ne voivat viivästyä tai olla virheellisiä, eikä niitä saa käyttää ainoana perusteena kaupalle tai ostolle.",
+      "Datan kopiointi suuressa mittakaavassa tai sen jälleenmyynti on kielletty. Automaattista käyttöä varten käytä ilmaista API-rajapintaamme ja mainitse sivusto lähteenä.",
+      "Voimme muuttaa tai lopettaa palvelun osia milloin tahansa, emmekä vastaa käytöstä aiheutuvista tappioista.",
+      "Palvelun tarjoaa Radar Price.",
+      "Jos ostat maksullisen API-tilauksen ja peruutat sen, palautamme kuluvan jakson käyttämättömän osan suhteessa käyttämättä jääneisiin päiviin; peruutuspäivä lasketaan käytetyksi päiväksi. Tämä ei päde, jos tilaus kumottiin näiden ehtojen rikkomisen vuoksi."
+    ],
+    "disclaimer": [
+      "{site} ei ole välittäjä, pankki eikä taloudellinen neuvonantaja, eikä se anna sijoitusneuvoja.",
+      "Paikalliset vähittäisarviot, kankien lisähinnat ja takaisinostoluvut ovat julkisiin lähteisiin perustuvia arvioita. Liikkeet eroavat toisistaan, vahvista hinta aina myyjältä.",
+      "Menneisyyden tuotto ei ennusta tulevaa. Metallien, osakkeiden ja kryptovaluuttojen sijoittamiseen liittyy riski, mukaan lukien sijoitetun rahan menetys."
+    ],
+    "cookies": [
+      "Käytämme vain selaimen tallennustilaa, joka tarvitaan kieli-, maa- ja teemavalintasi muistamiseen.",
+      "Mainokset, kun ne ovat käytössä, toimittaa Google AdSense, joka voi asettaa evästeitä relevanttien mainosten näyttämiseen. Voit hallita tätä Googlen mainosasetuksissa.",
+      "Alueilla, joilla vaaditaan suostumus, kävijältä kysytään ennen mainosevästeiden käyttöä.",
+      "Analytiikkaevästeet: Google Analytics asettaa evästeitä (kuten _ga) käyntien laskemiseksi ja sen mittaamiseksi, miten sivustoa käytetään koottuna. Euroopan talousalueella, Yhdistyneessä kuningaskunnassa ja Sveitsissä nämä evästeet pysyvät oletusarvoisesti pois käytöstä."
+    ],
+    "developers": [
+      "Hinta-API on ilmainen pienille projekteille. Luo avain alla ja lähetä se x-api-key-otsikossa.",
+      "Päätepisteet: /v1/overview kaikille hinnoille ja kehitykselle, /v1/chart/SYMBOL?days=365 historialle, /v1/rates valuuttakursseille.",
+      "Ilmaiset avaimet sallivat 150 pyyntöä kuukaudessa. Vastaukset tallennetaan hetkeksi välimuistiin, älä kutsu tätä nopeammin.",
+      "Mainitse sivusto lähteenä, kun näytät hintojamme."
+    ],
+    "methodology": [
+      "{site} julkaisee metallien, energian, maataloushyödykkeiden, kryptovaluuttojen, osakeindeksien, osakkeiden ja valuuttojen hinnat 215 maassa ja 97 kielellä. Tällä sivulla kerrotaan, mistä luvut tulevat, miten paikalliset hinnat lasketaan ja miten käsittelemme viiveitä, arvioita ja virheitä — samat säännöt, joille itse sivusto on rakennettu.",
+      "Maailmanlaajuiset viitehinnat tulevat julkisista markkinatietosyötteistä (pörssifutuurit ja spot-viitehinnat). Teollisuusmetallien hinnat tarkistetaan useammasta kuin yhdestä julkisesta lähteestä ennen niiden näyttämistä, ja kryptovaluuttojen hinnat tulevat julkisista pörssitiedoista. Jos syöte ilmoittaa arvon, joka on omaisuuserän uskottavan vaihteluvälin ulkopuolella, arvo hylätään automaattisesti ja viimeisin vahvistettu hinta jää voimaan.",
+      "Hintahistoria tallennetaan pysyvästi omaan tietokantaamme.",
+      "Paikallinen hinta on maailmanlaajuinen viitehinta muunnettuna nykyisellä valuuttakurssilla ja ilmaistuna kyseisellä markkinalla käytetyssä yksikössä (gramma, unssi, tola, kilo, tynnyri, litra ja muut). Kulta muunnetaan tarkalla troy-unssilla, joka on 31.1034768 grammaa, ja karaattihinnat ovat puhtaan metallin hinta skaalattuna pitoisuuden mukaan (24, 21, 18 ja 14 karaattia). Valuuttakurssit kerätään yhdessä itse hintojen kanssa, joten paikallinen luku ja sen maailmanlaajuinen vastine kuuluvat aina samaan hetkeen.",
+      "215 maan joukosta tutkimme 198 maassa, mitä paikalliset kauppiaat ja viralliset lähteet todella veloittavat — mukaan lukien verot, valmistusmaksut ja tavanomaiset lisät — ja näytämme nämä luvut lähteineen. Muissa maissa sekä harkko- ja kolikkohinnoissa, joista ei ole tutkittua lukua, näytämme arvion, joka perustuu tutkittujen maiden mediaaniin, ja merkitsemme sen arvioksi. Arviota ei koskaan esitetä tutkittuna paikallisena hintana.",
+      "Hinnat päivitetään muutaman minuutin välein markkinoiden ollessa auki, ja sivut rakennetaan uudelleen kiinteän aikataulun mukaan; selaimessasi avoimet sivut tarkistavat uusimman hinnan 60 sekunnin välein. Markkinat sulkeutuvat viikonloppuisin ja pyhäpäivinä, ja jotkin sarjat ovat luonteeltaan kuukausittaisia — näissä tapauksissa näytetään viimeisin saatavilla oleva arvo päivämäärineen. Jos emme saa hintaa mistään lähteestä, näytämme sen ei-saatavilla olevana: emme koskaan keksi hintaa, täydennä sitä tai siirrä vanhaa hintaa eteenpäin esittäen sen ajankohtaisena.",
+      "Emme julkaise ennusteita tosiasioina. Sivuston ainoa ennustesivu luettelee nimettyjen pankkien ja laitosten julkaisemat hintatavoitteet, kukin lähteineen ja tarkistuspäivämäärineen. Jos huomaat virheen, kirjoita osoitteeseen support@radarprice.org — vahvistetut virheet korjataan tietoihin, ja koska jokainen sivuston luku luodaan näistä tiedoista, korjaus näkyy kaikkialla, missä luku näytetään."
+    ]
   },
-  "copper": {
-   "about": "Kupari on teollisuusmetallien vertailukohta. Sen hinta ilmoitetaan metriseltä tonnilta, ja sitä seurataan maailmantalouden kunnon merkkinä.",
-   "drivers": [
-    "Rakennus- ja valmistuskysyntä, erityisesti Kiinassa",
-    "Kaivosten tuotanto ja varastot",
-    "Yhdysvaltain dollari ja kauppapolitiikka"
-   ],
-   "uses": [
-    "Sähköjohdot ja sähköverkot",
-    "Rakentaminen ja putkityöt",
-    "Sähköautot ja uusiutuva energia"
-   ]
-  },
-  "aluminum": {
-   "about": "Alumiini on kevyt ja laajalti käytetty metalli, joka valmistetaan bauksiitista suurella sähkömäärällä. Sen hinta ilmoitetaan metriseltä tonnilta.",
-   "drivers": [
-    "Sulatuksen energiakustannukset",
-    "Kysyntä autoista, pakkauksista ja rakentamisesta",
-    "Tuotanto Kiinassa ja kauppatullit"
-   ],
-   "uses": [
-    "Pakkaukset ja tölkit",
-    "Autot ja lentokoneet",
-    "Rakentaminen"
-   ]
-  },
-  "nickel": {
-   "about": "Nikkeli on metalli, jota käytetään ruostumattoman teräksen ja akkujen valmistukseen. Sen hinta ilmoitetaan metriseltä tonnilta London Metal Exchangessa.",
-   "drivers": [
-    "Ruostumattoman teräksen kysyntä",
-    "Sähköautojen akkujen kysyntä",
-    "Tarjonta Indonesiasta ja Filippiineiltä"
-   ],
-   "uses": [
-    "Ruostumaton teräs",
-    "Akut",
-    "Seokset"
-   ]
-  },
-  "zinc": {
-   "about": "Sinkkiä käytetään pääosin teräksen galvanointiin ruostetta vastaan. Sen hinta ilmoitetaan metriseltä tonnilta.",
-   "drivers": [
-    "Teräksen ja rakentamisen kysyntä",
-    "Kaivosten tuotanto ja sulattojen tuotos",
-    "Energiahinnat Euroopassa ja Kiinassa"
-   ],
-   "uses": [
-    "Teräksen galvanointi",
-    "Messinki ja seokset",
-    "Akut"
-   ]
-  },
-  "lead": {
-   "about": "Lyijy on tiheä metalli, jota käytetään pääosin ajoneuvojen akuissa. Sen hinta ilmoitetaan metriseltä tonnilta.",
-   "drivers": [
-    "Auto- ja akkukysyntä",
-    "Kierrätystarjonta",
-    "Kaivostuotanto ja ympäristösäännöt"
-   ],
-   "uses": [
-    "Ajoneuvojen akut",
-    "Säteilysuojaus",
-    "Kaapelit ja seokset"
-   ]
-  },
-  "tin": {
-   "about": "Tina on harvinainen metalli, jota käytetään pääosin elektroniikan juotteena. Sen hinta ilmoitetaan metriseltä tonnilta.",
-   "drivers": [
-    "Elektroniikan ja piirien kysyntä",
-    "Kaivostuotanto Indonesiasta, Myanmarista ja Perusta",
-    "Varastot ja kauppasäännöt"
-   ],
-   "uses": [
-    "Elektroniikan juote",
-    "Elintarvikepurkit",
-    "Kemikaalit"
-   ]
-  },
-  "cobalt": {
-   "about": "Koboltti on akkumetalli, jota louhitaan pääosin Kongon demokraattisessa tasavallassa. Sen hinta ilmoitetaan metriseltä tonnilta.",
-   "drivers": [
-    "Sähköautojen ja akkujen kysyntä",
-    "Kongon kaivostarjonta ja vientisäännöt",
-    "Akkukemian muutokset"
-   ],
-   "uses": [
-    "Akut",
-    "Superseokset",
-    "Magneetit"
-   ]
-  },
-  "lithium": {
-   "about": "Litiumkarbonaatti on uudelleenladattavien akkujen pääraaka-aine. Hinta koskee akkulaatuista karbonaattia Kiinassa, muunnettuna Yhdysvaltain dollareiksi metriseltä tonnilta.",
-   "drivers": [
-    "Sähköautojen myynti",
-    "Uusien kaivosten ja jalostamojen tarjonta",
-    "Hallituksen akkupolitiikka"
-   ],
-   "uses": [
-    "Sähköautojen akut",
-    "Puhelimet ja kannettavat tietokoneet",
-    "Energian varastointi"
-   ]
-  },
-  "uranium": {
-   "about": "Uraani on ydinvoimalaitosten polttoaine. Sen hinta ilmoitetaan Yhdysvaltain dollareina naulalta U3O8:aa.",
-   "drivers": [
-    "Ydinvoimaloiden uudelleenkäynnistykset ja uudet reaktorit",
-    "Kaivostuotanto, pääosin Kazakstanista ja Kanadasta",
-    "Valtion varastointi ja pakotteet"
-   ],
-   "uses": [
-    "Ydinvoima",
-    "Lääketieteen isotoopit"
-   ]
-  },
-  "iron-ore": {
-   "about": "Rautamalmi on teräksen pääraaka-aine. Hinta koskee 62 prosentin rautapitoisuutta Kiinaan toimitettuna metriseltä tonnilta.",
-   "drivers": [
-    "Kiinan teräksentuotanto",
-    "Tarjonta Australiasta ja Brasilialta",
-    "Kiinteistö- ja infrastruktuurimenot"
-   ],
-   "uses": [
-    "Teräksen valmistus"
-   ]
-  },
-  "steel": {
-   "about": "Teräs on raudan seos, jota käytetään lähes kaikilla teollisuudenaloilla. Hinta koskee harjaterästä Kiinassa, muunnettuna Yhdysvaltain dollareiksi metriseltä tonnilta.",
-   "drivers": [
-    "Rakentamisen kysyntä",
-    "Rautamalmin ja koksihiilen kustannukset",
-    "Hallituksen tuotantorajoitukset"
-   ],
-   "uses": [
-    "Rakennukset ja sillat",
-    "Autot ja koneet"
-   ]
-  },
-  "steel-hrc": {
-   "about": "Kuumavalssattu teräskela on litteä terästuote, jota käytetään valmistuksessa. Hinta koskee toimitusta Yhdysvaltain Keskilännelle metriseltä tonnilta.",
-   "drivers": [
-    "Yhdysvaltain kysyntä autoista ja rakentamisesta",
-    "Tuontitullit ja kilpailu",
-    "Raaka-aine- ja energiakustannukset"
-   ],
-   "uses": [
-    "Autot ja kodinkoneet",
-    "Putket ja rakentaminen"
-   ]
-  },
-  "lumber": {
-   "about": "Puutavarafutuurit seuraavat talojen rakentamiseen käytetyn havupuun hintaa, ilmoitettuna 1 000 board feetiltä.",
-   "drivers": [
-    "Asuntoaloitukset ja asuntolainojen korot",
-    "Sahojen tuotanto ja metsäpalot",
-    "Yhdysvaltain ja Kanadan väliset kauppatullit"
-   ],
-   "uses": [
-    "Talojen runkorakenteet",
-    "Huonekalut ja pakkaukset"
-   ]
-  },
-  "wti-oil": {
-   "about": "WTI on Yhdysvaltain raakaöljyn vertailukohta. Sitä ilmoitetaan tynnyriltä, ja se toimitetaan Cushingissa, Oklahomassa.",
-   "drivers": [
-    "OPEC:n ja Yhdysvaltain tuotantopäätökset",
-    "Maailmantalouden kasvu",
-    "Varastot, geopolitiikka ja Yhdysvaltain dollari"
-   ],
-   "uses": [
-    "Bensiini, diesel ja lentopolttoaine",
-    "Muovit ja kemikaalit"
-   ]
-  },
-  "brent-oil": {
-   "about": "Brent on raakaöljyn maailmanlaajuinen vertailukohta. Sitä ilmoitetaan tynnyriltä, ja se hinnoittelee suurimman osan Yhdysvaltain ulkopuolella käydystä öljykaupasta.",
-   "drivers": [
-    "OPEC+:n tuotantopäätökset",
-    "Maailmanlaajuinen kysyntä, erityisesti Kiinasta ja Intiasta",
-    "Konfliktit ja pakotteet tuottavilla alueilla"
-   ],
-   "uses": [
-    "Bensiini, diesel ja lentopolttoaine",
-    "Muovit ja kemikaalit"
-   ]
-  },
-  "natural-gas": {
-   "about": "Maakaasu ilmoitetaan täällä Yhdysvaltain Henry Hub -hintana MMBtu:lta. Sitä käytetään lämmitykseen, sähköntuotantoon ja teollisuuteen.",
-   "drivers": [
-    "Sää ja lämmityksen kysyntä",
-    "Varastotasot ja tuotanto",
-    "Nesteytetyn maakaasun vienti"
-   ],
-   "uses": [
-    "Sähköntuotanto",
-    "Kotien lämmitys ja keittäminen",
-    "Lannoitteet ja kemikaalit"
-   ]
-  },
-  "gasoline": {
-   "about": "Bensiinifutuurit seuraavat tukkumyyntihintoja bensiinille, ilmoitettuna Yhdysvaltain dollareina gallonalta.",
-   "drivers": [
-    "Raakaöljyn hinta",
-    "Jalostamojen tuotanto ja ajokausi",
-    "Varastot ja säännökset"
-   ],
-   "uses": [
-    "Autojen polttoaine"
-   ]
-  },
-  "heating-oil": {
-   "about": "Lämmitysöljyfutuurit seuraavat tukkumyyntihintoja dieselille ja lämmitysöljylle, ilmoitettuna Yhdysvaltain dollareina gallonalta.",
-   "drivers": [
-    "Raakaöljyn hinta",
-    "Talvisää",
-    "Kuorma-autojen ja teollisuuden dieselkysyntä"
-   ],
-   "uses": [
-    "Kotien lämmitys",
-    "Dieselpolttoaine"
-   ]
-  },
-  "wheat": {
-   "about": "Vehnä on yksi maailman pääasiallisista viljalajeista. Hinta ilmoitetaan bushelilta Chicagon pörssissä.",
-   "drivers": [
-    "Sää tärkeimmillä viljelyalueilla",
-    "Viennit Venäjältä, Ukrainasta, Yhdysvalloista ja EU:sta",
-    "Varastot, energiahinnat ja Yhdysvaltain dollari"
-   ],
-   "uses": [
-    "Leipä, pasta ja jauhot",
-    "Eläinten rehu"
-   ]
-  },
-  "corn": {
-   "about": "Maissi on tärkeä ruoka- ja rehuvilja sekä etanolin lähde. Hinta ilmoitetaan bushelilta Chicagon pörssissä.",
-   "drivers": [
-    "Yhdysvaltain ja Brasilian sadot",
-    "Etanolin ja eläinrehun kysyntä",
-    "Sää ja viennit"
-   ],
-   "uses": [
-    "Eläinten rehu",
-    "Etanolipolttoaine",
-    "Ruoka ja siirapit"
-   ]
-  },
-  "soybeans": {
-   "about": "Soijapavut jalostetaan öljyksi ja jauhoksi. Hinta ilmoitetaan bushelilta Chicagon pörssissä.",
-   "drivers": [
-    "Yhdysvaltain, Brasilian ja Argentiinan sadot",
-    "Kiinan tuontikysyntä",
-    "Biopolttoainepolitiikka"
-   ],
-   "uses": [
-    "Ruokaöljy",
-    "Eläinten rehu",
-    "Biodiesel"
-   ]
-  },
-  "rice": {
-   "about": "Riisi on miljardien ihmisten perusruoka. Hinta ilmoitetaan sentneriltä Chicagon pörssissä.",
-   "drivers": [
-    "Monsuuni ja sato-olosuhteet Aasiassa",
-    "Intian, Thaimaan ja Vietnamin vientisäännöt",
-    "Varastot ja elintarvikehinnat"
-   ],
-   "uses": [
-    "Ruoka"
-   ]
-  },
-  "sugar": {
-   "about": "Raakasokerifutuurit seuraavat maailman sokerihintaa, ilmoitettuna Yhdysvaltain dollareina naulalta.",
-   "drivers": [
-    "Brasilian ja Intian sokeriruokosadot",
-    "Etanolin kysyntä Brasiliassa",
-    "Sää ja valuutat"
-   ],
-   "uses": [
-    "Ruoka ja juomat",
-    "Etanoli"
-   ]
-  },
-  "coffee": {
-   "about": "Arabica-kahvifutuurit seuraavat kahvipapujen maailmanhintaa, ilmoitettuna Yhdysvaltain dollareina naulalta.",
-   "drivers": [
-    "Sää Brasiliassa ja Kolumbiassa",
-    "Varastot ja viennit",
-    "Valuutat ja kysyntä"
-   ],
-   "uses": [
-    "Kahvijuomat"
-   ]
-  },
-  "cocoa": {
-   "about": "Kaakaofutuurit seuraavat kaakaopapujen hintaa, ilmoitettuna Yhdysvaltain dollareina metriseltä tonnilta.",
-   "drivers": [
-    "Sadot Norsunluurannikolla ja Ghanassa",
-    "Taudit ja sää",
-    "Suklaan kysyntä"
-   ],
-   "uses": [
-    "Suklaa ja makeiset",
-    "Kosmetiikka"
-   ]
-  },
-  "cotton": {
-   "about": "Puuvillafutuurit seuraavat raakapuuvillan maailmanhintaa, ilmoitettuna Yhdysvaltain dollareina naulalta.",
-   "drivers": [
-    "Sää Yhdysvalloissa, Intiassa ja Kiinassa",
-    "Tekstiilien kysyntä",
-    "Öljyn hinta ja valuutat"
-   ],
-   "uses": [
-    "Vaatteet ja tekstiilit"
-   ]
-  },
-  "bitcoin": {
-   "about": "Bitcoin on ensimmäinen ja suurin kryptovaluutta. Sitä käydään kauppaa pörsseissä ympäri vuorokauden, ja sen tarjonta on rajoitettu 21 miljoonaan kolikkoon.",
-   "drivers": [
-    "Sijoittajakysyntä ja ETF-virrat",
-    "Korot ja riskinottohalukkuus",
-    "Sääntely ja uutiset"
-   ]
-  },
-  "ethereum": {
-   "about": "Ethereum on lohkoketju älykkäille sopimuksille ja sovelluksille, ja sen kolikko, ether, on toiseksi suurin kryptovaluutta.",
-   "drivers": [
-    "Ethereum-sovellusten käyttö",
-    "Verkkopäivitykset ja maksut",
-    "Markkinatunnelma"
-   ]
-  },
-  "bnb": {
-   "about": "BNB on BNB Chainin ja Binance-pörssin ekosysteemin kolikko.",
-   "drivers": [
-    "Pörssin aktiivisuus ja maksut",
-    "Tokenien polttaminen",
-    "Sääntely"
-   ]
-  },
-  "xrp": {
-   "about": "XRP on kryptovaluutta, jota käytetään nopeisiin kansainvälisiin maksuihin XRP Ledgerillä.",
-   "drivers": [
-    "Oikeus- ja sääntelyuutiset",
-    "Pankki- ja maksukumppanuudet",
-    "Markkinatunnelma"
-   ]
-  },
-  "solana": {
-   "about": "Solana on nopea lohkoketju sovelluksille ja maksuille, ja SOL on sen kolikko.",
-   "drivers": [
-    "Sovellusten ja tokenien aktiivisuus",
-    "Verkon luotettavuus",
-    "Markkinatunnelma"
-   ]
-  },
-  "cardano": {
-   "about": "Cardano on panosta hyödyntävä lohkoketju, ja ADA on sen kolikko.",
-   "drivers": [
-    "Kehityksen edistyminen",
-    "Panostaminen",
-    "Markkinatunnelma"
-   ]
-  },
-  "dogecoin": {
-   "about": "Dogecoin alkoi vitsikolikkona ja kasvoi yhdeksi eniten käydyistä kryptovaluutoista.",
-   "drivers": [
-    "Huomio sosiaalisessa mediassa",
-    "Markkinatunnelma",
-    "Maksukäytön yleistyminen"
-   ]
-  },
-  "tron": {
-   "about": "TRON on lohkoketju, jota käytetään laajasti vakaakolikkojen siirtoihin, ja TRX on sen kolikko.",
-   "drivers": [
-    "Vakaakolikkojen siirtojen aktiivisuus",
-    "Verkkomaksut",
-    "Markkinatunnelma"
-   ]
-  },
-  "polkadot": {
-   "about": "Polkadot yhdistää useita lohkoketjuja, ja DOT on sen kolikko.",
-   "drivers": [
-    "Verkon kehitys",
-    "Panostaminen",
-    "Markkinatunnelma"
-   ]
-  },
-  "chainlink": {
-   "about": "Chainlink tuo reaalimaailman dataa lohkoketjuihin, ja LINK on sen kolikko.",
-   "drivers": [
-    "Muiden sovellusten käyttö",
-    "Kumppanuudet",
-    "Markkinatunnelma"
-   ]
-  },
-  "litecoin": {
-   "about": "Litecoin on yksi vanhimmista kryptovaluutoista, ja se luotiin nopeampiin maksuihin kuin Bitcoin.",
-   "drivers": [
-    "Bitcoinin hinta",
-    "Maksukäytön yleistyminen",
-    "Markkinatunnelma"
-   ]
-  },
-  "avalanche": {
-   "about": "Avalanche on nopea lohkoketjualusta, ja AVAX on sen kolikko.",
-   "drivers": [
-    "Sovellusten aktiivisuus",
-    "Verkkopäivitykset",
-    "Markkinatunnelma"
-   ]
-  },
-  "sp500": {
-   "about": "S&P 500 seuraa 500:aa Yhdysvaltain suurimman yhtiön kehitystä ja on Yhdysvaltain osakemarkkinoiden pääasiallinen mittari.",
-   "drivers": [
-    "Yhtiöiden tulokset",
-    "Korot ja inflaatio",
-    "Talous- ja poliittiset uutiset"
-   ]
-  },
-  "nasdaq": {
-   "about": "Nasdaq Composite seuraa tuhansia Nasdaqissa listattuja osakkeita, joissa teknologiayhtiöillä on suuri paino.",
-   "drivers": [
-    "Yhtiöiden tulokset",
-    "Korot ja inflaatio",
-    "Talous- ja poliittiset uutiset"
-   ]
-  },
-  "dow-jones": {
-   "about": "Dow Jones Industrial Average seuraa 30:tä suurta Yhdysvaltain yhtiötä.",
-   "drivers": [
-    "Yhtiöiden tulokset",
-    "Korot ja inflaatio",
-    "Talous- ja poliittiset uutiset"
-   ]
-  },
-  "ftse-100": {
-   "about": "FTSE 100 seuraa Lontoossa listattujen 100 suurimman yhtiön kehitystä.",
-   "drivers": [
-    "Yhtiöiden tulokset",
-    "Korot ja inflaatio",
-    "Talous- ja poliittiset uutiset"
-   ]
-  },
-  "dax": {
-   "about": "DAX seuraa Frankfurtissa listattujen 40 suuren saksalaisen yhtiön kehitystä.",
-   "drivers": [
-    "Yhtiöiden tulokset",
-    "Korot ja inflaatio",
-    "Talous- ja poliittiset uutiset"
-   ]
-  },
-  "cac-40": {
-   "about": "CAC 40 seuraa Pariisissa listattujen 40 suuren yhtiön kehitystä.",
-   "drivers": [
-    "Yhtiöiden tulokset",
-    "Korot ja inflaatio",
-    "Talous- ja poliittiset uutiset"
-   ]
-  },
-  "nikkei-225": {
-   "about": "Nikkei 225 seuraa Tokiossa listattujen 225 suuren yhtiön kehitystä.",
-   "drivers": [
-    "Yhtiöiden tulokset",
-    "Korot ja inflaatio",
-    "Talous- ja poliittiset uutiset"
-   ]
-  },
-  "hang-seng": {
-   "about": "Hang Seng -indeksi seuraa Hongkongissa listattujen suurimpien yhtiöiden kehitystä.",
-   "drivers": [
-    "Yhtiöiden tulokset",
-    "Korot ja inflaatio",
-    "Talous- ja poliittiset uutiset"
-   ]
-  },
-  "shanghai": {
-   "about": "Shanghai Composite seuraa kaikkia Shanghain pörssissä listattuja osakkeita.",
-   "drivers": [
-    "Yhtiöiden tulokset",
-    "Korot ja inflaatio",
-    "Talous- ja poliittiset uutiset"
-   ]
-  },
-  "nifty-50": {
-   "about": "Nifty 50 seuraa 50 suuren yhtiön kehitystä Intian kansallisessa pörssissä.",
-   "drivers": [
-    "Yhtiöiden tulokset",
-    "Korot ja inflaatio",
-    "Talous- ja poliittiset uutiset"
-   ]
-  },
-  "sensex": {
-   "about": "Sensex seuraa 30 suuren yhtiön kehitystä Bombayn pörssissä.",
-   "drivers": [
-    "Yhtiöiden tulokset",
-    "Korot ja inflaatio",
-    "Talous- ja poliittiset uutiset"
-   ]
-  },
-  "egx30": {
-   "about": "EGX 30 seuraa Egyptin pörssin 30 aktiivisimman yhtiön kehitystä.",
-   "drivers": [
-    "Yhtiöiden tulokset",
-    "Korot ja inflaatio",
-    "Talous- ja poliittiset uutiset"
-   ]
-  },
-  "tasi": {
-   "about": "Tadawul All Share Index seuraa kaikkia Saudi-Arabian pörssissä listattuja yhtiöitä.",
-   "drivers": [
-    "Yhtiöiden tulokset",
-    "Korot ja inflaatio",
-    "Talous- ja poliittiset uutiset"
-   ]
-  },
-  "bist-100": {
-   "about": "BIST 100 seuraa Borsa Istanbulin 100 suurimman yhtiön kehitystä.",
-   "drivers": [
-    "Yhtiöiden tulokset",
-    "Korot ja inflaatio",
-    "Talous- ja poliittiset uutiset"
-   ]
-  },
-  "bovespa": {
-   "about": "Bovespa seuraa Brasilian B3-pörssin pääyhtiöiden kehitystä.",
-   "drivers": [
-    "Yhtiöiden tulokset",
-    "Korot ja inflaatio",
-    "Talous- ja poliittiset uutiset"
-   ]
-  },
-  "asx-200": {
-   "about": "ASX 200 seuraa Australian pörssin 200 suurimman yhtiön kehitystä.",
-   "drivers": [
-    "Yhtiöiden tulokset",
-    "Korot ja inflaatio",
-    "Talous- ja poliittiset uutiset"
-   ]
-  },
-  "tsx": {
-   "about": "S&P/TSX Composite seuraa Torontossa listattujen pääyhtiöiden kehitystä.",
-   "drivers": [
-    "Yhtiöiden tulokset",
-    "Korot ja inflaatio",
-    "Talous- ja poliittiset uutiset"
-   ]
-  },
-  "kospi": {
-   "about": "KOSPI seuraa kaikkia Korean pörssin tavallisia osakkeita.",
-   "drivers": [
-    "Yhtiöiden tulokset",
-    "Korot ja inflaatio",
-    "Talous- ja poliittiset uutiset"
-   ]
-  },
-  "euro-stoxx-50": {
-   "about": "Euro Stoxx 50 seuraa 50 suuren euroalueen yhtiön kehitystä.",
-   "drivers": [
-    "Yhtiöiden tulokset",
-    "Korot ja inflaatio",
-    "Talous- ja poliittiset uutiset"
-   ]
+  "content": {
+    "gold": {
+      "about": "Kulta on eniten omistettu jalometalli ja perinteinen arvon säilyttäjä. Sen hinta ilmoitetaan maailmanlaajuisesti troy-unssilta ja monilla paikallisilla markkinoilla grammalta tai tolalta, ja korut myydään karaateittain 10K:sta 24K:hon.",
+      "drivers": [
+        "Korot ja Yhdysvaltain dollari",
+        "Inflaatio ja taloudellinen tai poliittinen epävarmuus",
+        "Keskuspankkien ostot ja sijoituskysyntä"
+      ],
+      "uses": [
+        "Korut ja lahjat",
+        "Sijoituskangit ja -kolikot",
+        "Elektroniikka ja hammaslääketiede"
+      ]
+    },
+    "silver": {
+      "about": "Hopea on sekä jalometalli että teollisuusmetalli. Sitä hinnoitellaan troy-unssilta, ja sitä myydään kankaina, kolikoina ja koruina puhtauksissa, kuten 999, 925 ja 800.",
+      "drivers": [
+        "Teollisuuden kysyntä aurinkopaneeleista ja elektroniikasta",
+        "Kullan hinta ja Yhdysvaltain dollari",
+        "Sijoituskysyntä kankaille ja kolikoille"
+      ],
+      "uses": [
+        "Korut ja hopeaesineet",
+        "Aurinkopaneelit ja elektroniikka",
+        "Sijoituskangit ja -kolikot"
+      ]
+    },
+    "platinum": {
+      "about": "Platina on harvinainen, tiheä jalometalli, joka on monina aikoina painoltaan arvokkaampi kuin kulta. Sitä hinnoitellaan troy-unssilta.",
+      "drivers": [
+        "Kysyntä autojen katalysaattoreista",
+        "Kaivosten tuotanto, pääosin Etelä-Afrikasta ja Venäjältä",
+        "Sijoituskysyntä ja kullan hinta"
+      ],
+      "uses": [
+        "Katalysaattorit",
+        "Korut",
+        "Kemian teollisuus ja vetyteknologia"
+      ]
+    },
+    "palladium": {
+      "about": "Palladium on harvinainen jalometalli, jota käytetään pääosin bensiinimoottorien autojen katalysaattoreissa. Sitä hinnoitellaan troy-unssilta.",
+      "drivers": [
+        "Autotuotanto ja päästösäännöt",
+        "Kaivosten tuotanto Venäjältä ja Etelä-Afrikasta",
+        "Korvautuminen platinalla"
+      ],
+      "uses": [
+        "Katalysaattorit",
+        "Elektroniikka",
+        "Hammaslääketiede ja korut"
+      ]
+    },
+    "copper": {
+      "about": "Kupari on teollisuusmetallien vertailukohta. Sen hinta ilmoitetaan metriseltä tonnilta, ja sitä seurataan maailmantalouden kunnon merkkinä.",
+      "drivers": [
+        "Rakennus- ja valmistuskysyntä, erityisesti Kiinassa",
+        "Kaivosten tuotanto ja varastot",
+        "Yhdysvaltain dollari ja kauppapolitiikka"
+      ],
+      "uses": [
+        "Sähköjohdot ja sähköverkot",
+        "Rakentaminen ja putkityöt",
+        "Sähköautot ja uusiutuva energia"
+      ]
+    },
+    "aluminum": {
+      "about": "Alumiini on kevyt ja laajalti käytetty metalli, joka valmistetaan bauksiitista suurella sähkömäärällä. Sen hinta ilmoitetaan metriseltä tonnilta.",
+      "drivers": [
+        "Sulatuksen energiakustannukset",
+        "Kysyntä autoista, pakkauksista ja rakentamisesta",
+        "Tuotanto Kiinassa ja kauppatullit"
+      ],
+      "uses": [
+        "Pakkaukset ja tölkit",
+        "Autot ja lentokoneet",
+        "Rakentaminen"
+      ]
+    },
+    "nickel": {
+      "about": "Nikkeli on metalli, jota käytetään ruostumattoman teräksen ja akkujen valmistukseen. Sen hinta ilmoitetaan metriseltä tonnilta London Metal Exchangessa.",
+      "drivers": [
+        "Ruostumattoman teräksen kysyntä",
+        "Sähköautojen akkujen kysyntä",
+        "Tarjonta Indonesiasta ja Filippiineiltä"
+      ],
+      "uses": [
+        "Ruostumaton teräs",
+        "Akut",
+        "Seokset"
+      ]
+    },
+    "zinc": {
+      "about": "Sinkkiä käytetään pääosin teräksen galvanointiin ruostetta vastaan. Sen hinta ilmoitetaan metriseltä tonnilta.",
+      "drivers": [
+        "Teräksen ja rakentamisen kysyntä",
+        "Kaivosten tuotanto ja sulattojen tuotos",
+        "Energiahinnat Euroopassa ja Kiinassa"
+      ],
+      "uses": [
+        "Teräksen galvanointi",
+        "Messinki ja seokset",
+        "Akut"
+      ]
+    },
+    "lead": {
+      "about": "Lyijy on tiheä metalli, jota käytetään pääosin ajoneuvojen akuissa. Sen hinta ilmoitetaan metriseltä tonnilta.",
+      "drivers": [
+        "Auto- ja akkukysyntä",
+        "Kierrätystarjonta",
+        "Kaivostuotanto ja ympäristösäännöt"
+      ],
+      "uses": [
+        "Ajoneuvojen akut",
+        "Säteilysuojaus",
+        "Kaapelit ja seokset"
+      ]
+    },
+    "tin": {
+      "about": "Tina on harvinainen metalli, jota käytetään pääosin elektroniikan juotteena. Sen hinta ilmoitetaan metriseltä tonnilta.",
+      "drivers": [
+        "Elektroniikan ja piirien kysyntä",
+        "Kaivostuotanto Indonesiasta, Myanmarista ja Perusta",
+        "Varastot ja kauppasäännöt"
+      ],
+      "uses": [
+        "Elektroniikan juote",
+        "Elintarvikepurkit",
+        "Kemikaalit"
+      ]
+    },
+    "cobalt": {
+      "about": "Koboltti on akkumetalli, jota louhitaan pääosin Kongon demokraattisessa tasavallassa. Sen hinta ilmoitetaan metriseltä tonnilta.",
+      "drivers": [
+        "Sähköautojen ja akkujen kysyntä",
+        "Kongon kaivostarjonta ja vientisäännöt",
+        "Akkukemian muutokset"
+      ],
+      "uses": [
+        "Akut",
+        "Superseokset",
+        "Magneetit"
+      ]
+    },
+    "lithium": {
+      "about": "Litiumkarbonaatti on uudelleenladattavien akkujen pääraaka-aine. Hinta koskee akkulaatuista karbonaattia Kiinassa, muunnettuna Yhdysvaltain dollareiksi metriseltä tonnilta.",
+      "drivers": [
+        "Sähköautojen myynti",
+        "Uusien kaivosten ja jalostamojen tarjonta",
+        "Hallituksen akkupolitiikka"
+      ],
+      "uses": [
+        "Sähköautojen akut",
+        "Puhelimet ja kannettavat tietokoneet",
+        "Energian varastointi"
+      ]
+    },
+    "uranium": {
+      "about": "Uraani on ydinvoimalaitosten polttoaine. Sen hinta ilmoitetaan Yhdysvaltain dollareina naulalta U3O8:aa.",
+      "drivers": [
+        "Ydinvoimaloiden uudelleenkäynnistykset ja uudet reaktorit",
+        "Kaivostuotanto, pääosin Kazakstanista ja Kanadasta",
+        "Valtion varastointi ja pakotteet"
+      ],
+      "uses": [
+        "Ydinvoima",
+        "Lääketieteen isotoopit"
+      ]
+    },
+    "iron-ore": {
+      "about": "Rautamalmi on teräksen pääraaka-aine. Hinta koskee 62 prosentin rautapitoisuutta Kiinaan toimitettuna metriseltä tonnilta.",
+      "drivers": [
+        "Kiinan teräksentuotanto",
+        "Tarjonta Australiasta ja Brasilialta",
+        "Kiinteistö- ja infrastruktuurimenot"
+      ],
+      "uses": [
+        "Teräksen valmistus"
+      ]
+    },
+    "steel": {
+      "about": "Teräs on raudan seos, jota käytetään lähes kaikilla teollisuudenaloilla. Hinta koskee harjaterästä Kiinassa, muunnettuna Yhdysvaltain dollareiksi metriseltä tonnilta.",
+      "drivers": [
+        "Rakentamisen kysyntä",
+        "Rautamalmin ja koksihiilen kustannukset",
+        "Hallituksen tuotantorajoitukset"
+      ],
+      "uses": [
+        "Rakennukset ja sillat",
+        "Autot ja koneet"
+      ]
+    },
+    "steel-hrc": {
+      "about": "Kuumavalssattu teräskela on litteä terästuote, jota käytetään valmistuksessa. Hinta koskee toimitusta Yhdysvaltain Keskilännelle metriseltä tonnilta.",
+      "drivers": [
+        "Yhdysvaltain kysyntä autoista ja rakentamisesta",
+        "Tuontitullit ja kilpailu",
+        "Raaka-aine- ja energiakustannukset"
+      ],
+      "uses": [
+        "Autot ja kodinkoneet",
+        "Putket ja rakentaminen"
+      ]
+    },
+    "lumber": {
+      "about": "Puutavarafutuurit seuraavat talojen rakentamiseen käytetyn havupuun hintaa, ilmoitettuna 1 000 board feetiltä.",
+      "drivers": [
+        "Asuntoaloitukset ja asuntolainojen korot",
+        "Sahojen tuotanto ja metsäpalot",
+        "Yhdysvaltain ja Kanadan väliset kauppatullit"
+      ],
+      "uses": [
+        "Talojen runkorakenteet",
+        "Huonekalut ja pakkaukset"
+      ]
+    },
+    "wti-oil": {
+      "about": "WTI on Yhdysvaltain raakaöljyn vertailukohta. Sitä ilmoitetaan tynnyriltä, ja se toimitetaan Cushingissa, Oklahomassa.",
+      "drivers": [
+        "OPEC:n ja Yhdysvaltain tuotantopäätökset",
+        "Maailmantalouden kasvu",
+        "Varastot, geopolitiikka ja Yhdysvaltain dollari"
+      ],
+      "uses": [
+        "Bensiini, diesel ja lentopolttoaine",
+        "Muovit ja kemikaalit"
+      ]
+    },
+    "brent-oil": {
+      "about": "Brent on raakaöljyn maailmanlaajuinen vertailukohta. Sitä ilmoitetaan tynnyriltä, ja se hinnoittelee suurimman osan Yhdysvaltain ulkopuolella käydystä öljykaupasta.",
+      "drivers": [
+        "OPEC+:n tuotantopäätökset",
+        "Maailmanlaajuinen kysyntä, erityisesti Kiinasta ja Intiasta",
+        "Konfliktit ja pakotteet tuottavilla alueilla"
+      ],
+      "uses": [
+        "Bensiini, diesel ja lentopolttoaine",
+        "Muovit ja kemikaalit"
+      ]
+    },
+    "natural-gas": {
+      "about": "Maakaasu ilmoitetaan täällä Yhdysvaltain Henry Hub -hintana MMBtu:lta. Sitä käytetään lämmitykseen, sähköntuotantoon ja teollisuuteen.",
+      "drivers": [
+        "Sää ja lämmityksen kysyntä",
+        "Varastotasot ja tuotanto",
+        "Nesteytetyn maakaasun vienti"
+      ],
+      "uses": [
+        "Sähköntuotanto",
+        "Kotien lämmitys ja keittäminen",
+        "Lannoitteet ja kemikaalit"
+      ]
+    },
+    "gasoline": {
+      "about": "Bensiinifutuurit seuraavat tukkumyyntihintoja bensiinille, ilmoitettuna Yhdysvaltain dollareina gallonalta.",
+      "drivers": [
+        "Raakaöljyn hinta",
+        "Jalostamojen tuotanto ja ajokausi",
+        "Varastot ja säännökset"
+      ],
+      "uses": [
+        "Autojen polttoaine"
+      ]
+    },
+    "heating-oil": {
+      "about": "Lämmitysöljyfutuurit seuraavat tukkumyyntihintoja dieselille ja lämmitysöljylle, ilmoitettuna Yhdysvaltain dollareina gallonalta.",
+      "drivers": [
+        "Raakaöljyn hinta",
+        "Talvisää",
+        "Kuorma-autojen ja teollisuuden dieselkysyntä"
+      ],
+      "uses": [
+        "Kotien lämmitys",
+        "Dieselpolttoaine"
+      ]
+    },
+    "wheat": {
+      "about": "Vehnä on yksi maailman pääasiallisista viljalajeista. Hinta ilmoitetaan bushelilta Chicagon pörssissä.",
+      "drivers": [
+        "Sää tärkeimmillä viljelyalueilla",
+        "Viennit Venäjältä, Ukrainasta, Yhdysvalloista ja EU:sta",
+        "Varastot, energiahinnat ja Yhdysvaltain dollari"
+      ],
+      "uses": [
+        "Leipä, pasta ja jauhot",
+        "Eläinten rehu"
+      ]
+    },
+    "corn": {
+      "about": "Maissi on tärkeä ruoka- ja rehuvilja sekä etanolin lähde. Hinta ilmoitetaan bushelilta Chicagon pörssissä.",
+      "drivers": [
+        "Yhdysvaltain ja Brasilian sadot",
+        "Etanolin ja eläinrehun kysyntä",
+        "Sää ja viennit"
+      ],
+      "uses": [
+        "Eläinten rehu",
+        "Etanolipolttoaine",
+        "Ruoka ja siirapit"
+      ]
+    },
+    "soybeans": {
+      "about": "Soijapavut jalostetaan öljyksi ja jauhoksi. Hinta ilmoitetaan bushelilta Chicagon pörssissä.",
+      "drivers": [
+        "Yhdysvaltain, Brasilian ja Argentiinan sadot",
+        "Kiinan tuontikysyntä",
+        "Biopolttoainepolitiikka"
+      ],
+      "uses": [
+        "Ruokaöljy",
+        "Eläinten rehu",
+        "Biodiesel"
+      ]
+    },
+    "rice": {
+      "about": "Riisi on miljardien ihmisten perusruoka. Hinta ilmoitetaan sentneriltä Chicagon pörssissä.",
+      "drivers": [
+        "Monsuuni ja sato-olosuhteet Aasiassa",
+        "Intian, Thaimaan ja Vietnamin vientisäännöt",
+        "Varastot ja elintarvikehinnat"
+      ],
+      "uses": [
+        "Ruoka"
+      ]
+    },
+    "sugar": {
+      "about": "Raakasokerifutuurit seuraavat maailman sokerihintaa, ilmoitettuna Yhdysvaltain dollareina naulalta.",
+      "drivers": [
+        "Brasilian ja Intian sokeriruokosadot",
+        "Etanolin kysyntä Brasiliassa",
+        "Sää ja valuutat"
+      ],
+      "uses": [
+        "Ruoka ja juomat",
+        "Etanoli"
+      ]
+    },
+    "coffee": {
+      "about": "Arabica-kahvifutuurit seuraavat kahvipapujen maailmanhintaa, ilmoitettuna Yhdysvaltain dollareina naulalta.",
+      "drivers": [
+        "Sää Brasiliassa ja Kolumbiassa",
+        "Varastot ja viennit",
+        "Valuutat ja kysyntä"
+      ],
+      "uses": [
+        "Kahvijuomat"
+      ]
+    },
+    "cocoa": {
+      "about": "Kaakaofutuurit seuraavat kaakaopapujen hintaa, ilmoitettuna Yhdysvaltain dollareina metriseltä tonnilta.",
+      "drivers": [
+        "Sadot Norsunluurannikolla ja Ghanassa",
+        "Taudit ja sää",
+        "Suklaan kysyntä"
+      ],
+      "uses": [
+        "Suklaa ja makeiset",
+        "Kosmetiikka"
+      ]
+    },
+    "cotton": {
+      "about": "Puuvillafutuurit seuraavat raakapuuvillan maailmanhintaa, ilmoitettuna Yhdysvaltain dollareina naulalta.",
+      "drivers": [
+        "Sää Yhdysvalloissa, Intiassa ja Kiinassa",
+        "Tekstiilien kysyntä",
+        "Öljyn hinta ja valuutat"
+      ],
+      "uses": [
+        "Vaatteet ja tekstiilit"
+      ]
+    },
+    "bitcoin": {
+      "about": "Bitcoin on ensimmäinen ja suurin kryptovaluutta. Sitä käydään kauppaa pörsseissä ympäri vuorokauden, ja sen tarjonta on rajoitettu 21 miljoonaan kolikkoon.",
+      "drivers": [
+        "Sijoittajakysyntä ja ETF-virrat",
+        "Korot ja riskinottohalukkuus",
+        "Sääntely ja uutiset"
+      ]
+    },
+    "ethereum": {
+      "about": "Ethereum on lohkoketju älykkäille sopimuksille ja sovelluksille, ja sen kolikko, ether, on toiseksi suurin kryptovaluutta.",
+      "drivers": [
+        "Ethereum-sovellusten käyttö",
+        "Verkkopäivitykset ja maksut",
+        "Markkinatunnelma"
+      ]
+    },
+    "bnb": {
+      "about": "BNB on BNB Chainin ja Binance-pörssin ekosysteemin kolikko.",
+      "drivers": [
+        "Pörssin aktiivisuus ja maksut",
+        "Tokenien polttaminen",
+        "Sääntely"
+      ]
+    },
+    "xrp": {
+      "about": "XRP on kryptovaluutta, jota käytetään nopeisiin kansainvälisiin maksuihin XRP Ledgerillä.",
+      "drivers": [
+        "Oikeus- ja sääntelyuutiset",
+        "Pankki- ja maksukumppanuudet",
+        "Markkinatunnelma"
+      ]
+    },
+    "solana": {
+      "about": "Solana on nopea lohkoketju sovelluksille ja maksuille, ja SOL on sen kolikko.",
+      "drivers": [
+        "Sovellusten ja tokenien aktiivisuus",
+        "Verkon luotettavuus",
+        "Markkinatunnelma"
+      ]
+    },
+    "cardano": {
+      "about": "Cardano on panosta hyödyntävä lohkoketju, ja ADA on sen kolikko.",
+      "drivers": [
+        "Kehityksen edistyminen",
+        "Panostaminen",
+        "Markkinatunnelma"
+      ]
+    },
+    "dogecoin": {
+      "about": "Dogecoin alkoi vitsikolikkona ja kasvoi yhdeksi eniten käydyistä kryptovaluutoista.",
+      "drivers": [
+        "Huomio sosiaalisessa mediassa",
+        "Markkinatunnelma",
+        "Maksukäytön yleistyminen"
+      ]
+    },
+    "tron": {
+      "about": "TRON on lohkoketju, jota käytetään laajasti vakaakolikkojen siirtoihin, ja TRX on sen kolikko.",
+      "drivers": [
+        "Vakaakolikkojen siirtojen aktiivisuus",
+        "Verkkomaksut",
+        "Markkinatunnelma"
+      ]
+    },
+    "polkadot": {
+      "about": "Polkadot yhdistää useita lohkoketjuja, ja DOT on sen kolikko.",
+      "drivers": [
+        "Verkon kehitys",
+        "Panostaminen",
+        "Markkinatunnelma"
+      ]
+    },
+    "chainlink": {
+      "about": "Chainlink tuo reaalimaailman dataa lohkoketjuihin, ja LINK on sen kolikko.",
+      "drivers": [
+        "Muiden sovellusten käyttö",
+        "Kumppanuudet",
+        "Markkinatunnelma"
+      ]
+    },
+    "litecoin": {
+      "about": "Litecoin on yksi vanhimmista kryptovaluutoista, ja se luotiin nopeampiin maksuihin kuin Bitcoin.",
+      "drivers": [
+        "Bitcoinin hinta",
+        "Maksukäytön yleistyminen",
+        "Markkinatunnelma"
+      ]
+    },
+    "avalanche": {
+      "about": "Avalanche on nopea lohkoketjualusta, ja AVAX on sen kolikko.",
+      "drivers": [
+        "Sovellusten aktiivisuus",
+        "Verkkopäivitykset",
+        "Markkinatunnelma"
+      ]
+    },
+    "sp500": {
+      "about": "S&P 500 seuraa 500:aa Yhdysvaltain suurimman yhtiön kehitystä ja on Yhdysvaltain osakemarkkinoiden pääasiallinen mittari.",
+      "drivers": [
+        "Yhtiöiden tulokset",
+        "Korot ja inflaatio",
+        "Talous- ja poliittiset uutiset"
+      ]
+    },
+    "nasdaq": {
+      "about": "Nasdaq Composite seuraa tuhansia Nasdaqissa listattuja osakkeita, joissa teknologiayhtiöillä on suuri paino.",
+      "drivers": [
+        "Yhtiöiden tulokset",
+        "Korot ja inflaatio",
+        "Talous- ja poliittiset uutiset"
+      ]
+    },
+    "dow-jones": {
+      "about": "Dow Jones Industrial Average seuraa 30:tä suurta Yhdysvaltain yhtiötä.",
+      "drivers": [
+        "Yhtiöiden tulokset",
+        "Korot ja inflaatio",
+        "Talous- ja poliittiset uutiset"
+      ]
+    },
+    "ftse-100": {
+      "about": "FTSE 100 seuraa Lontoossa listattujen 100 suurimman yhtiön kehitystä.",
+      "drivers": [
+        "Yhtiöiden tulokset",
+        "Korot ja inflaatio",
+        "Talous- ja poliittiset uutiset"
+      ]
+    },
+    "dax": {
+      "about": "DAX seuraa Frankfurtissa listattujen 40 suuren saksalaisen yhtiön kehitystä.",
+      "drivers": [
+        "Yhtiöiden tulokset",
+        "Korot ja inflaatio",
+        "Talous- ja poliittiset uutiset"
+      ]
+    },
+    "cac-40": {
+      "about": "CAC 40 seuraa Pariisissa listattujen 40 suuren yhtiön kehitystä.",
+      "drivers": [
+        "Yhtiöiden tulokset",
+        "Korot ja inflaatio",
+        "Talous- ja poliittiset uutiset"
+      ]
+    },
+    "nikkei-225": {
+      "about": "Nikkei 225 seuraa Tokiossa listattujen 225 suuren yhtiön kehitystä.",
+      "drivers": [
+        "Yhtiöiden tulokset",
+        "Korot ja inflaatio",
+        "Talous- ja poliittiset uutiset"
+      ]
+    },
+    "hang-seng": {
+      "about": "Hang Seng -indeksi seuraa Hongkongissa listattujen suurimpien yhtiöiden kehitystä.",
+      "drivers": [
+        "Yhtiöiden tulokset",
+        "Korot ja inflaatio",
+        "Talous- ja poliittiset uutiset"
+      ]
+    },
+    "shanghai": {
+      "about": "Shanghai Composite seuraa kaikkia Shanghain pörssissä listattuja osakkeita.",
+      "drivers": [
+        "Yhtiöiden tulokset",
+        "Korot ja inflaatio",
+        "Talous- ja poliittiset uutiset"
+      ]
+    },
+    "nifty-50": {
+      "about": "Nifty 50 seuraa 50 suuren yhtiön kehitystä Intian kansallisessa pörssissä.",
+      "drivers": [
+        "Yhtiöiden tulokset",
+        "Korot ja inflaatio",
+        "Talous- ja poliittiset uutiset"
+      ]
+    },
+    "sensex": {
+      "about": "Sensex seuraa 30 suuren yhtiön kehitystä Bombayn pörssissä.",
+      "drivers": [
+        "Yhtiöiden tulokset",
+        "Korot ja inflaatio",
+        "Talous- ja poliittiset uutiset"
+      ]
+    },
+    "egx30": {
+      "about": "EGX 30 seuraa Egyptin pörssin 30 aktiivisimman yhtiön kehitystä.",
+      "drivers": [
+        "Yhtiöiden tulokset",
+        "Korot ja inflaatio",
+        "Talous- ja poliittiset uutiset"
+      ]
+    },
+    "tasi": {
+      "about": "Tadawul All Share Index seuraa kaikkia Saudi-Arabian pörssissä listattuja yhtiöitä.",
+      "drivers": [
+        "Yhtiöiden tulokset",
+        "Korot ja inflaatio",
+        "Talous- ja poliittiset uutiset"
+      ]
+    },
+    "bist-100": {
+      "about": "BIST 100 seuraa Borsa Istanbulin 100 suurimman yhtiön kehitystä.",
+      "drivers": [
+        "Yhtiöiden tulokset",
+        "Korot ja inflaatio",
+        "Talous- ja poliittiset uutiset"
+      ]
+    },
+    "bovespa": {
+      "about": "Bovespa seuraa Brasilian B3-pörssin pääyhtiöiden kehitystä.",
+      "drivers": [
+        "Yhtiöiden tulokset",
+        "Korot ja inflaatio",
+        "Talous- ja poliittiset uutiset"
+      ]
+    },
+    "asx-200": {
+      "about": "ASX 200 seuraa Australian pörssin 200 suurimman yhtiön kehitystä.",
+      "drivers": [
+        "Yhtiöiden tulokset",
+        "Korot ja inflaatio",
+        "Talous- ja poliittiset uutiset"
+      ]
+    },
+    "tsx": {
+      "about": "S&P/TSX Composite seuraa Torontossa listattujen pääyhtiöiden kehitystä.",
+      "drivers": [
+        "Yhtiöiden tulokset",
+        "Korot ja inflaatio",
+        "Talous- ja poliittiset uutiset"
+      ]
+    },
+    "kospi": {
+      "about": "KOSPI seuraa kaikkia Korean pörssin tavallisia osakkeita.",
+      "drivers": [
+        "Yhtiöiden tulokset",
+        "Korot ja inflaatio",
+        "Talous- ja poliittiset uutiset"
+      ]
+    },
+    "euro-stoxx-50": {
+      "about": "Euro Stoxx 50 seuraa 50 suuren euroalueen yhtiön kehitystä.",
+      "drivers": [
+        "Yhtiöiden tulokset",
+        "Korot ja inflaatio",
+        "Talous- ja poliittiset uutiset"
+      ]
+    }
   }
- }
 }
