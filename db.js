@@ -47,6 +47,13 @@ export async function initDb() {
   for (const r of unhashed) await sql`UPDATE push_subscriptions SET sub_hash = ${crypto.createHash("sha256").update(String(r.endpoint)).digest("hex")} WHERE endpoint = ${r.endpoint}`;
   await sql`CREATE TABLE IF NOT EXISTS page_hits (day DATE NOT NULL, path TEXT NOT NULL, ref TEXT NOT NULL DEFAULT '', country TEXT NOT NULL DEFAULT '', device TEXT NOT NULL DEFAULT '', lang TEXT NOT NULL DEFAULT '', hits INT NOT NULL DEFAULT 0, PRIMARY KEY (day, path, ref, country, device, lang))`;
   await sql`CREATE TABLE IF NOT EXISTS api_hits (day DATE NOT NULL, client_id INT NOT NULL, hits INT NOT NULL DEFAULT 0, PRIMARY KEY (day, client_id))`;
+  // Credit ladder (2026-12-10): credits = weighted usage (plans.js
+  // CREDIT_COSTS), bytes = response bytes actually sent (post-gzip) for the
+  // fair-use bandwidth cap. Legacy rows counted 1 hit = 1 request, so seed
+  // credits from hits once; after that credits >= hits on every row.
+  await sql`ALTER TABLE api_hits ADD COLUMN IF NOT EXISTS credits BIGINT NOT NULL DEFAULT 0`;
+  await sql`ALTER TABLE api_hits ADD COLUMN IF NOT EXISTS bytes BIGINT NOT NULL DEFAULT 0`;
+  await sql`UPDATE api_hits SET credits = hits WHERE credits = 0 AND hits > 0`;
   await sql`CREATE INDEX IF NOT EXISTS alerts_active ON alerts (sym) WHERE fired_at IS NULL`;
   await sql`CREATE TABLE IF NOT EXISTS api_clients (
     id SERIAL PRIMARY KEY, email TEXT NOT NULL, purpose TEXT, requested_plan TEXT NOT NULL DEFAULT 'free', requested_scopes TEXT[] NOT NULL DEFAULT '{}',
@@ -210,10 +217,19 @@ export async function recordHit(p, ref, country, device, lang) {
   await sql`INSERT INTO page_hits (day, path, ref, country, device, lang, hits) VALUES (CURRENT_DATE, ${p}, ${ref || ""}, ${country || ""}, ${device || ""}, ${lang || ""}, 1)
     ON CONFLICT (day, path, ref, country, device, lang) DO UPDATE SET hits = page_hits.hits + 1`;
 }
-export async function recordApiHit(clientId) {
+export async function recordApiHit(clientId, credits = 1) {
   if (!sql || !clientId) return;
-  await sql`INSERT INTO api_hits (day, client_id, hits) VALUES (CURRENT_DATE, ${clientId}, 1)
-    ON CONFLICT (day, client_id) DO UPDATE SET hits = api_hits.hits + 1`;
+  const c = Math.max(1, Math.round(Number(credits) || 1));
+  await sql`INSERT INTO api_hits (day, client_id, hits, credits) VALUES (CURRENT_DATE, ${clientId}, 1, ${c})
+    ON CONFLICT (day, client_id) DO UPDATE SET hits = api_hits.hits + 1, credits = api_hits.credits + ${c}`;
+}
+// Response bytes are known only after the body is built, so they land in a
+// second upsert; a lost byte update only loosens the fair-use cap slightly.
+export async function recordApiBytes(clientId, bytes) {
+  if (!sql || !clientId || !(bytes > 0)) return;
+  const b = Math.round(bytes);
+  await sql`INSERT INTO api_hits (day, client_id, hits, credits, bytes) VALUES (CURRENT_DATE, ${clientId}, 0, 0, ${b})
+    ON CONFLICT (day, client_id) DO UPDATE SET bytes = api_hits.bytes + ${b}`;
 }
 export async function apiStats(days = 30) {
   if (!sql) return { total: 0, byDay: [], topClients: [] };
