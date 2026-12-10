@@ -3,13 +3,15 @@
 // Both are public web pages: scraping is rate-limited (every few hours), attributed on the site, and can be switched off with INDUSTRIAL_SCRAPE=0. A paid feed is the clean long-term replacement.
 import * as cheerio from "cheerio";
 import { execFile } from "node:child_process";
+import { fetchTextCached } from "./egress-fetch.js";
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
 const TE = { NICKEL: "nickel", ZINC: "zinc", LEAD: "lead", TIN: "tin", COBALT: "cobalt", LITHIUM: "lithium", URANIUM: "uranium", IRON: "iron-ore", STEEL: "steel" };
 const num = (s) => Number(String(s).replace(/,/g, ""));
 async function page(url) {
-  const r = await fetch(url, { headers: { "User-Agent": UA, Accept: "text/html" }, signal: AbortSignal.timeout(30000) });
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
-  return cheerio.load(await r.text())("body").text().replace(/\s+/g, " ");
+  // Conditional GET via egress-fetch: TE/Westmetall pages are the largest
+  // bodies the backend pulls; a 304 revalidation costs headers only.
+  const html = await fetchTextCached(url, { headers: { "User-Agent": UA, Accept: "text/html" }, signal: AbortSignal.timeout(30000) }, 0);
+  return cheerio.load(html)("body").text().replace(/\s+/g, " ");
 }
 /** returns { SYM: { price, cur, unit } } in the page's own currency/unit */
 export async function fetchTradingEconomics() {
