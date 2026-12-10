@@ -69,6 +69,18 @@
 <h3>Reports — visits (last 30 days, first-party)</h3>
 <div id="visits" class="muted">Load to see visits, top pages, sources and countries.</div>
 
+
+<h3>Partners (affiliate placements)</h3>
+<div class="muted">Ships OFF. Nothing renders on the site until you paste a real partner link, enable that partner, and turn the master switch on. One primary card under the chart + one small secondary button per page; never next to an ad slot. Disclosure shows beside every link.</div>
+<div class="bar"><label><input type="checkbox" id="pt-master"> Master switch (show partner cards)</label>
+<button onclick="loadPartners()">Load partners</button><button onclick="savePartners()">Save partners</button>
+<span id="pt-msg" class="muted"></span></div>
+<div id="pt-list" class="grid"></div>
+<h3>Partner placements by page type</h3>
+<div id="pt-placements"></div>
+<div class="bar"><label>Disclosure (EN) <input id="pt-disc-en" size="60"></label></div>
+<div class="bar"><label>Disclosure (AR) <input id="pt-disc-ar" size="60" dir="rtl"></label></div>
+
 <h3>Danger zone</h3>
 <button onclick="clearCache()">Clear live price cache</button>
 <span class="muted">History in the database is not affected.</span>
@@ -271,6 +283,49 @@ async function backfill() {
     await loadAll();
   } catch (e) { log("backfill error: " + e.message); }
   btn.disabled = false; btn.textContent = "Backfill history";
+}
+
+
+let ptState = null;
+async function loadPartners() {
+  let j; try { j = await api("/api/admin/partners"); } catch (e) { log("partners error: " + e.message); return; }
+  ptState = j;
+  $("#pt-master").checked = !!j.config.enabled;
+  $("#pt-disc-en").value = j.config.disclosure.en;
+  $("#pt-disc-ar").value = j.config.disclosure.ar;
+  const c = $("#pt-list"); c.innerHTML = "";
+  for (const p of j.registry) {
+    const v = j.config.partners[p.id] || { enabled: false, link: "" };
+    const d = document.createElement("div"); d.className = "card";
+    d.innerHTML = `<div class="row"><b>${esc(p.name)}</b><span class="badge">${v.enabled ? "on" : "off"}</span><span class="muted">clicks: ${(j.clicks || {})[p.id] || 0}</span></div>
+      <div class="muted">${esc(p.linkHint)}</div>
+      <div class="muted">fits: ${esc(p.pageTypes.join(", "))}</div>
+      <div class="row"><label><input type="checkbox" data-pt-on="${esc(p.id)}" ${v.enabled ? "checked" : ""}> enabled</label></div>
+      <div class="row"><input data-pt-link="${esc(p.id)}" placeholder="https://partner link" size="38" value="${esc(v.link)}"></div>`;
+    c.appendChild(d);
+  }
+  const opts = (sel) => `<option value="">— none —</option>` + j.registry.map((p) => `<option value="${esc(p.id)}" ${p.id === sel ? "selected" : ""}>${esc(p.name)}</option>`).join("");
+  $("#pt-placements").innerHTML = j.pageTypes.map((pt) => {
+    const pl = j.config.placements[pt] || {};
+    return `<div class="bar"><b>${esc(pt)}</b><label>primary <select data-pt-primary="${esc(pt)}">${opts(pl.primary)}</select></label><label>secondary <select data-pt-secondary="${esc(pt)}">${opts(pl.secondary)}</select></label></div>`;
+  }).join("");
+  $("#pt-msg").textContent = j.db ? "" : "database OFF — saving will fail";
+}
+async function savePartners() {
+  if (!ptState) { log("load partners first"); return; }
+  const partners = {};
+  for (const p of ptState.registry) {
+    partners[p.id] = { enabled: document.querySelector(`[data-pt-on="${p.id}"]`).checked, link: document.querySelector(`[data-pt-link="${p.id}"]`).value.trim() };
+  }
+  const placements = {};
+  for (const pt of ptState.pageTypes) {
+    placements[pt] = { primary: document.querySelector(`[data-pt-primary="${pt}"]`).value, secondary: document.querySelector(`[data-pt-secondary="${pt}"]`).value };
+  }
+  try {
+    const r = await api("/api/admin/partners", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ enabled: $("#pt-master").checked, partners, placements, disclosure: { en: $("#pt-disc-en").value, ar: $("#pt-disc-ar").value } }) });
+    log("partners saved" + (r.errors && r.errors.length ? " — notes: " + r.errors.join("; ") : ""));
+    await loadPartners();
+  } catch (e) { log("partners save error: " + e.message); }
 }
 
 async function clearCache() {

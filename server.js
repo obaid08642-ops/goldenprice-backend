@@ -25,6 +25,7 @@ import * as cheerio from "cheerio";
 import cors from "cors";
 import crypto from "node:crypto";
 import { mountClients } from "./clients.js";
+import { PARTNER_REGISTRY, PAGE_TYPES, defaultPartnerConfig, sanitizePartnerConfig, publicPartnerConfig } from "./partners.js";
 import { ingestLocalHistory } from "./local-history.js";
 import { mountTelegram, buildBriefTexts, sendChannelVideo } from "./telegram.js";
 import { mountCard, mountBriefCard } from "./card.js";
@@ -1600,6 +1601,53 @@ async function kvSet(key, value) {
   if (!(await ensureAppKv())) return;
   await dbSql`INSERT INTO app_kv (key, value) VALUES (${key}, ${value}) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`;
 }
+
+// ---- Partner (affiliate) placements: owner-managed, ships OFF ----
+// Config lives in app_kv ("partners_config"); click counts in
+// "partners_clicks". Public endpoint serves only the sanitised public
+// view (enabled partners with real https links); admin endpoints use
+// the same token/session gate as every other admin route. Passkey and
+// token flows are untouched.
+const PARTNERS_KV_KEY = "partners_config";
+const PARTNER_CLICKS_KV_KEY = "partners_clicks";
+async function loadPartnerConfig() {
+  try {
+    const raw = await kvGet(PARTNERS_KV_KEY);
+    if (raw) return sanitizePartnerConfig(JSON.parse(raw)).config;
+  } catch {}
+  return defaultPartnerConfig();
+}
+app.get("/api/partners", async (req, res) => {
+  res.set("Cache-Control", "public, max-age=300");
+  res.json(publicPartnerConfig(await loadPartnerConfig()));
+});
+app.post("/api/partners/click", async (req, res) => {
+  // sendBeacon posts text/plain; body may arrive as string or object.
+  let body = req.body;
+  if (typeof body === "string") { try { body = JSON.parse(body); } catch { body = {}; } }
+  const id = String(body?.partner || "");
+  if (!PARTNER_REGISTRY.some((p) => p.id === id)) return res.status(400).json({ error: "unknown partner" });
+  try {
+    const raw = await kvGet(PARTNER_CLICKS_KV_KEY);
+    const clicks = raw ? JSON.parse(raw) : {};
+    clicks[id] = (clicks[id] || 0) + 1;
+    await kvSet(PARTNER_CLICKS_KV_KEY, JSON.stringify(clicks));
+  } catch {}
+  res.json({ ok: true });
+});
+app.get("/api/admin/partners", async (req, res) => {
+  if (!okAdmin(req)) return res.status(401).json({ error: "unauthorized" });
+  let clicks = {};
+  try { const raw = await kvGet(PARTNER_CLICKS_KV_KEY); if (raw) clicks = JSON.parse(raw); } catch {}
+  res.json({ config: await loadPartnerConfig(), registry: PARTNER_REGISTRY, pageTypes: PAGE_TYPES, clicks, db: dbEnabled });
+});
+app.post("/api/admin/partners", async (req, res) => {
+  if (!okAdminPost(req)) return res.status(401).json({ error: "unauthorized" });
+  if (!dbEnabled) return res.status(400).json({ error: "database is not configured" });
+  const { config, errors } = sanitizePartnerConfig(req.body || {});
+  await kvSet(PARTNERS_KV_KEY, JSON.stringify(config));
+  res.json({ ok: true, config, errors });
+});
 // Minimal multipart reader for the one file field of an admin upload: the
 // JSON / urlencoded parsers leave a multipart body unread, so the raw
 // stream is collected here (the size cap is enforced while reading) and
