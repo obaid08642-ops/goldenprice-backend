@@ -2,7 +2,7 @@
 // Run: node --test tests/cadence.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { isOpen, classFor, CADENCE_B, EgressGuard, scheduleCadence } from "../cadence.js";
+import { isOpen, classFor, CADENCE_B, EgressGuard, egressSeedFromEnv, scheduleCadence } from "../cadence.js";
 
 // December 2026: US on CST (UTC-6), Egypt UTC+2, Riyadh UTC+3.
 test("CME weekend: closed Sat, opens Sun 17:00 CT = Mon 01:00 Cairo", () => {
@@ -111,4 +111,52 @@ test("scheduler pauses to heartbeat in closure and resumes", async () => {
   await new Promise((r) => setTimeout(r, 250));
   stop();
   assert.ok(runs >= 3, `expected >=3 runs, got ${runs}`);
+});
+
+test("egress seed: December baseline, no double-count on restore, January clean", () => {
+  const seed = egressSeedFromEnv({});
+  assert.equal(seed.month, "2026-12");
+  // Guard deployed Dec 10 having counted only ~5.7 MB (old state shape).
+  const g = new EgressGuard({
+    state: { month: "2026-12", bytes: 5.7e6, byKind: { upstream: 4e6, http: 1.7e6 } },
+    seed,
+  });
+  assert.ok(Math.abs(g.bytes - (1.908e9 + 5.7e6)) < 1);
+  assert.ok(Math.abs(g.byKind.upstream - (1.06e9 + 4e6)) < 1);
+  assert.ok(Math.abs(g.byKind.http - (0.848e9 + 1.7e6)) < 1);
+  // Restart: serialized state + same env seed must not add the seed twice.
+  const g2 = new EgressGuard({ state: g.serialize(), seed: egressSeedFromEnv({}) });
+  assert.equal(g2.bytes, g.bytes);
+  // Env correction replaces the seed portion, counted bytes untouched.
+  const g3 = new EgressGuard({ state: g.serialize(), seed: egressSeedFromEnv({ EGRESS_SEED_BYTES: "2000000000" }) });
+  assert.ok(Math.abs(g3.bytes - (2e9 + 5.7e6)) < 1);
+  assert.equal(egressSeedFromEnv({ EGRESS_SEED: "off" }), null);
+  // January resets clean: no seed carried over.
+  g.record(1000, "http", new Date("2027-01-01T01:00:00Z"));
+  assert.equal(g.bytes, 1000);
+  assert.equal(g.seed, null);
+  assert.equal(g.slowFactor(new Date("2027-01-01T01:00:00Z")), 1);
+});
+
+test("egress seed: projection uses counted rate since counting start", () => {
+  const g = new EgressGuard({
+    state: { month: "2026-12", bytes: 0, byKind: {} },
+    seed: egressSeedFromEnv({}),
+  });
+  // Two days of counting at 0.13 GB/day after the Dec 10 seed.
+  const dec12 = new Date("2026-12-12T00:00:00Z");
+  g.record(0.26e9, "upstream", dec12);
+  // 1.908 seed + 0.26 counted + 0.13/day x 20 remaining days = 4.768 GB.
+  const p = g.projected(dec12);
+  assert.ok(Math.abs(p - 4.768e9) < 0.01e9, `projected ${p}`);
+  assert.equal(g.slowFactor(dec12), 2); // alarms this month, as intended
+  // At the pre-seed pace the projection would have been ~5.9 GB (x4);
+  // a slower counted rate brings it back under the alarm.
+  const gSlow = new EgressGuard({
+    state: { month: "2026-12", bytes: 0, byKind: {} },
+    seed: egressSeedFromEnv({}),
+  });
+  gSlow.record(0.1e9, "upstream", dec12); // 0.05 GB/day
+  assert.ok(gSlow.projected(dec12) < 4.5e9);
+  assert.equal(gSlow.slowFactor(dec12), 1);
 });
