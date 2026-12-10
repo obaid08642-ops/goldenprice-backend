@@ -38,7 +38,7 @@ const fcPhrases: string[] = kw2Enabled(lang)
   ? ((forecastPhrases as Record<string, string[]>)[lang] ?? []).filter((p) => !isDenied(lang, p, "gold"))
   : [];
 const site = (Astro.site?.toString() ?? "").replace(/\/$/, "");
-const api = (import.meta.env.PUBLIC_API_URL as string) || "https://goldenprice-backend.onrender.com";
+const api = (import.meta.env.PUBLIC_API_URL as string) || "https://api.radarprice.org";
 const jsonld = [
   { "@context": "https://schema.org", "@type": "WebPage", name: `${t(lang, "fc_title")} | ${SITE_NAME}`, description: t(lang, "fc_desc"), url: `${site}/${lang}/forecast/gold/`, dateModified: FC.checkedAt },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/${lang}/` }, { "@type": "ListItem", position: 2, name: t(lang, "fc_title"), item: `${site}/${lang}/forecast/gold/` }] },
