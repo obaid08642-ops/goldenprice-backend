@@ -1,1316 +1,1333 @@
 {
- "ui": {
-  "today": "lero",
-  "updated": "Zasinthidwa {t}",
-  "updated_label": "Zasinthidwa",
-  "wl_title": "Mndandanda owonera",
-  "wl_add": "Onjezani ku mndandanda owonera",
-  "wl_remove": "Chotsani ku mndandanda owonera",
-  "wl_empty": "Simukuwonera kalikonse panopa. Tsegulani tsamba lililonse la mtengo ndipo dinani nyenyezi kuti muwonjezere pano.",
-  "pwa_install": "Ikani Radar Price",
-  "pwa_install_line": "Onjezani pulogalamu pa chinsalu chanu choyambira kuti mufikire mwachangu.",
-  "dismiss": "Kana",
-  "app_title": "Pezani pulogalamu",
-  "app_sub": "Mitengo ya moyo, machenjezo ndi machati — pa chinsalu chanu choyambira pomwepo.",
-  "app_ios_steps": "Mu Safari, dinani chizindikiro cha Kugawana, kenako “Onjezani pa Chinsalu Choyambira”.",
-  "app_android_steps": "Mu menyu ya msakatuli (⋮), dinani “Ikani pulogalamu” kapena “Onjezani pa chinsalu choyambira”.",
-  "push_btn": "Ndidziwitseni",
-  "push_note": "Tidzatumiza chidziwitso chimodzi ku chipangizo ichi mtengo ukadutsa pomwe mukufuna. Palibe chifukwa cha akaunti kapena imelo.",
-  "push_saved": "Chenjezo lasungidwa. Tidzadziwitsa chipangizo ichi kamodzi mtengo ukadutsa pomwe mukufuna.",
-  "push_err": "Sizinatheke kusunga chenjezo. Yang'anani mtengo ndipo yesaninso.",
-  "push_denied": "Machenjezo atsekedwa. Lolani machenjezo a tsambali mu makonzedwe a msakatuli wanu, kenako yesaninso.",
-  "push_unsupported": "Msakatuli uyu sagwirizana ndi machenjezo a chipangizo.",
-  "push_mine": "Machenjezo anu a chipangizo",
-  "push_del": "Chotsani chenjezo",
-  "push_digest": "Chidule cha mitengo cha tsiku ndi tsiku",
-  "push_digest_note": "Chidziwitso chimodzi chachidule m'mawa uliwonse ndi mitengo imene mukutsatira — kapena osuntha kwambiri a tsikulo ngati mulibe machenjezo panopa.",
-  "push_digest_title": "Chidule chanu cha tsiku ndi tsiku",
-  "push_digest_body": "Mitengo panopa: {items}",
-  "delayed": "Yachedwa",
-  "per": "pa {u} iliyonse",
-  "u_gram": "gilamu",
-  "u_ounce": "aunsi",
-  "u_kilo": "kilogalamu",
-  "u_tola": "tola",
-  "u_g10": "10 gilamu",
-  "u_ton": "tani",
-  "u_barrel": "balelo",
-  "u_mmbtu": "MMBtu",
-  "u_gallon": "galoni",
-  "u_bushel": "bushel",
-  "u_lb": "paundi",
-  "u_cwt": "hundredweight",
-  "u_coin": "ndalama yachitsulo",
-  "u_point": "mapointi",
-  "global_vs_local": "Mtengo wa dziko lonse vs. wa komweko",
-  "global_price": "Mtengo wa dziko lonse",
-  "local_price": "Mtengo wa kwanuko",
-  "benchmark_reference": "Mtengo woyerekeza wa dziko lonse (wogulitsa) — wasinthidwa monga chitsanzo",
-  "local_estimate": "Kuyerekeza kwa komweko",
-  "est_retail": "Mtengo wogulitsira woyerekezedwa kuphatikiza ndalama zopangira",
-  "est_note": "Kuyerekeza kokha. Mashopu amasiyana mu misonkho, ndalama zopangira ndi malire a phindu.",
-  "karat_title": "{a} molingana ndi karati",
-  "karat": "Karati",
-  "purity": "Chiyero",
-  "price": "Mtengo",
-  "currencies_title": "Mtengo wa {a} mu ndalama zina",
-  "col_ounce": "Pa aunsi iliyonse",
-  "col_gram": "Pa gilamu iliyonse",
-  "col_24h": "24h",
-  "col_7d": "masiku 7",
-  "markets_title": "Zitsulo, mphamvu, zaulimi ndi crypto",
-  "markets_sub": "Mitengo ya moyo mu {cur}",
-  "list_title": "Mitengo ya zitsulo, mphamvu, zinthu zogulitsana ndi crypto ku {country}",
-  "list_desc": "Mitengo ya moyo ya golide, siliva, pulatinamu, mkuwa, mafuta, gasi, tirigu, khofi, ndondomeko za masheya, Bitcoin ndi zina zambiri mu {cur}.",
-  "alerts_title": "Machenjezo a mitengo",
-  "alerts_desc": "Dziwitsidwani mtengo ukafika pomwe mukufuna, pa foni yanu kapena pa imelo.",
-  "alerts_cta": "Pangani chenjezo",
-  "search_ph": "Fufuzani mwachitsanzo mtengo wa {a} ku {country}…",
-  "search_btn": "Fufuzani",
-  "search_country": "Fufuzani Dziko",
-  "r1d": "1D",
-  "r1w": "1W",
-  "r1m": "1M",
-  "r1y": "1Y",
-  "r5y": "5Y",
-  "rall": "Zonse",
-  "geo_ask": "Onetsani mitengo ya {country} mu {cur}?",
-  "geo_yes": "Inde, sinthani",
-  "geo_no": "Ayi zikomo",
-  "footer_note": "Mitengo ndi yosonyeza ndipo ingachedwe. Si upangiri wa ndalama.",
-  "about": "Zaife",
-  "privacy": "Ndondomeko ya zachinsinsi",
-  "contact": "Tilumikizane",
-  "theme": "Mawonekedwe",
-  "language": "Chilankhulo",
-  "country": "Dziko",
-  "faq_title": "Mafunso omwe amafunsidwa kawirikawiri",
-  "q1": "Kodi mtengo wa {a} ku {country} lero ndi wotani?",
-  "a1": "Mtengo wa {a} ku {country} lero ndi {p} {cur} pa {u} iliyonse. Ndi mtengo wa msika wa dziko lonse wosinthidwa ndi mtengo wakusinthanitsa waposachedwa ndipo umasinthidwa mphindi zochepa zilizonse.",
-  "a1_bench": "Mtengo wa {a} womwe ukuwonetsedwa wa {country} ndi benchmark yapadziko lonse ya wholesales yosinthidwa ndi mtengo waposachedwa wa kusinthana: {p} {cur} pa {u} iliyonse. Ndi nambala yothandizira chabe, osati mtengo wa retail wapamalo, womwe umatsimikiziridwa kwanuko.",
-  "a1_local": "Mtengo wa {a} ku {country} lero ndi {p} {cur} pa {u} iliyonse. Uwu ndi mtengo wapamalo wotsimikizidwa kuchokera ku data yovomerezeka ya mitengo yapamalo; benchmark yapadziko lonse, yosinthidwa kuti igwiritsidwe ntchito ngati chithandizo, ikuwonetsedwa padera patsamba lino.",
-  "q2": "Chifukwa chiyani mtengo wa komweko umasiyana ndi wa dziko lonse?",
-  "a2": "Mashopu amaonjezera ndalama zopangira, misonkho, misonkho yolowetsa ndi malire a phindu a ogulitsa pamwamba pa mtengo wa msika wa dziko lonse, kotero mtengo wogulitsira ku {country} nthawi zambiri umakhala wapamwamba.",
-  "q3": "Kodi mtengo umasinthidwa kangati?",
-  "a3": "Mitengo ya msika ya moyo imasinthidwa mphindi zochepa zilizonse. Mitengo yopanda chakudya cha moyo imasinthidwa ndi manja ndipo imaonetsa nthawi yake yomaliza yosinthidwa.",
-  "cs_faq1_q": "Kodi petulo ndi wamtengo wanji ku {country}?",
-  "cs_faq1_a": "Lita imodzi ya petulo (95 octane) imawerengera {petrol} ku {country} — pafupifupi {usd} madola aku US. Chiwerengerochi chimachokera ku {src}, kuyambira {date}, chosinthidwa ndi mtengo wakusinthanitsa wapanopa.",
-  "cs_faq2_q": "Kodi magetsi a panyumba ndi amtengo wanji ku {country}?",
-  "cs_faq2_a": "Mabanja ku {country} amalipira pafupifupi {elec} pa kWh iliyonse, kuphatikiza misonkho yonse ({period}; gwero: {src}).",
-  "cs_faq3_q": "Kodi Big Mac ndi yamtengo wanji ku {country}?",
-  "cs_faq3_a": "Big Mac imodzi imawerengera {price} ku {country} — pafupifupi {usd} madola aku US (ndondomeko ya Big Mac ya The Economist, {date}). Ndi njira yosavuta yoyerekezera mtengo wa moyo pakati pa mayiko.",
-  "cs_faq4_q": "Kodi mitengo imeneyi imasinthidwa kangati?",
-  "cs_faq4_a": "Mitengo ya mafuta, magetsi ndi Big Mac imasintha pang'onopang'ono, kotero imasinthidwa miyezi ingapo iliyonse — ndipo chiwerengero chilichonse chimaonetsedwa pokhapokha pamene pali gwero losindikizidwa, ndi tsiku lake ndi gwero lake zatchulidwa patsambali.",
-  "cn_faq1_q": "Kodi mtengo wa golide wa ndalama zachitsulo ku {country} lero ndi wotani?",
-  "cn_faq1_a": "Ndalama iliyonse yachitsulo pamwamba pake imawerengedwa molingana ndi golide woyera umene uli m'menemo pa mtengo wamoyo wa msika. Gilamu imodzi ya golide woyera ndi yamtengo wa {gram} ku {country} lero, ndipo tebulo limachulukitsa kulemera kwa golide woyera wa ndalama iliyonse ndi mtengo umenewo.",
-  "cn_faq2_q": "Chifukwa chiyani ogulitsa amalipiritsa kuposa mitengo yosonyezedwa pano?",
-  "cn_faq2_a": "Mitengo yatsambali imawerengera golide yekha, pa mtengo wamoyo wa msika. Mitengo ya ogulitsa imaonjezera ma-premium, ndalama zopangira ndi misonkho, kotero imakhala yapamwamba.",
-  "cn_faq3_q": "Kodi mtengo wa golide wa ndalama yachitsulo umawerengedwa bwanji?",
-  "cn_faq3_a": "Kulemera kwa ndalama kumachulukitsidwa ndi chiyero chake kuti kupezeke golide woyera umene uli m'menemo m'magilamu, ndipo kulemera kumeneko kumawerengedwa pa mtengo wa golide wamoyo pa gilamu iliyonse.",
-  "rt_faq1_q": "Kodi mtengo wakusinthanitsa dola la US ku {country} lero ndi wotani?",
-  "rt_faq1_a": "Dola imodzi ya US ndi yofanana ndi {usd} {cur} pa mtengo wa msika wapakatikati wa lero. Gwiritsani ntchito chosinthira chapamwamba kuti musinthe ndalama iliyonse pakati pa ndalama zolembedwa patsambali.",
-  "rt_faq2_q": "Kodi mtengo wakusinthanitsa wa msika wapakatikati ndi chiyani?",
-  "rt_faq2_a": "Ndi pakatikati pa mitengo yogulira ndi yogulitsira ndalama pa msika wa dziko lonse — mtengo umene mabanki amagulitsana okhaokha. Mabanki ndi mashopu osintha ndalama amaonjezera malire, kotero mtengo umene mumalandira mukasintha ndalama zenizeni umakhala wocheperako.",
-  "rt_faq3_q": "Kodi mitengo yakusinthanitsa imeneyi imasinthidwa kangati?",
-  "rt_faq3_a": "Mitengo yakusinthanitsa yatsambali ndi mitengo ya msika wapakatikati, yomasinthidwa ola lililonse.",
-  "cl_faq1_q": "Kodi ndimawerengera bwanji mtengo wa golide wanga ku {country}?",
-  "cl_faq1_a": "Lowetsani kulemera ndi karati mu chowerengera golide chapamwamba. Chimawerengera golide wanu kuchokera pa mtengo wa dziko lonse wamoyo — panopa {p} {cur} pa {u} iliyonse pa golide wa karati 24 — molingana ndi chiyero cha karati imene musankha.",
-  "cl_faq2_q": "Kodi zakat yoyenera pa golide ndi siliva ndi yotani?",
-  "cl_faq2_a": "Zakat ndi 2.5% ya mtengo, yoyenera pamene golide wanu afika pa nisab ya magilamu 85 — magilamu 595 pa siliva — ndipo mwamusunga kwa chaka chimodzi cha mwezi. Chowerengera zakat chapamwamba chimawerengera kuchokera pa mitengo ya lero. Ichi ndi chitsogozo; funsani katswiri pa nkhani yanu.",
-  "cl_faq3_q": "Chifukwa chiyani shopu imapereka zochepera mtengo wa chowerengera?",
-  "cl_faq3_a": "Chowerengera chimachokera pa mtengo wa msika wa dziko lonse wamoyo. Mashopu amalipira zochepera izi pa golide wogwiritsidwa ntchito, chifukwa amachotsa ndalama zopangira ndi malire awo a phindu.",
-  "title": "Mtengo wa {a} ku {country} lero | pa {u} iliyonse mu {cur}",
-  "desc": "Mtengo wa {a} wamoyo ku {country} mu {cur}: pa gilamu, aunsi ndi kilogalamu, chati ya mtengo ndi mtengo wa dziko lonse vs. wa komweko. Umasinthidwa mphindi zochepa zilizonse.",
-  "title_idx": "Ndondomeko ya {a} lero | mtengo wamoyo ndi chati",
-  "desc_idx": "Mtengo wa ndondomeko ya {a} wamoyo, kusintha kwa tsiku ndi tsiku ndi chati ya mtengo. Umasinthidwa mphindi zochepa zilizonse.",
-  "history_note": "Mbiri imapangidwa kuchokera ku kutseka kwa tsiku ndi tsiku.",
-  "unit_label": "Yuniti",
-  "sample_note": "Data yachitsanzo",
-  "nav_all": "Misika",
-  "nav_rates": "Ndalama",
-  "nav_calc": "Zowerengera",
-  "cat_precious": "Zitsulo zamtengo wapatali",
-  "cat_industrial": "Zitsulo za mafakitale",
-  "cat_energy": "Mphamvu",
-  "cat_agri": "Zaulimi",
-  "cat_index": "Ndondomeko za masheya",
-  "cat_crypto": "Crypto",
-  "bars_title": "Mabala ndi ndalama zachitsulo za {a}: mtengo wogulira ndi wogulitsira mu {cur}",
-  "bar_size": "Kukula kwake",
-  "bar_buy": "Gulani kwa ogulitsa",
-  "bar_sell": "Gulitsani kubwerera",
-  "bar_prem": "Premium pamwamba pa mtengo wa msika",
-  "bars_note": "Mitengo yodziwika ya ogulitsa yotengera mtengo wa dziko lonse ndi premium yodziwika. Mitengo yeniyeni imasiyana ndi shopu ndi tsiku.",
-  "used_title": "{a} wogwiritsidwa ntchito ndi wotsalira: mtengo woguliranso pa gilamu mu {cur}",
-  "used_note": "Zodzikongoletsera zogwiritsidwa ntchito nthawi zambiri zimagulidwanso pansi pa mtengo watsopano. Izi ndi zoyerekezera zodziwika.",
-  "used_col": "Kuguliranso pa gilamu iliyonse",
-  "ladder_title": "Mabala a {a} molingana ndi kulemera: mtengo wosungunuka ndi mtengo wa shopu woyerekezedwa mu {cur}",
-  "shop_title": "Kugula kwatsopano vs kugulitsa kwakale kwa {a}: mitengo ya mashopu pa gilamu mu {cur}",
-  "gp_title": "Mtengo wa gramu ya golide pa msika wa komweko ku {country}",
-  "gp_board": "Mtengo wa msika wa komweko",
-  "gp_diff": "Kusiyana ndi mtengo wa spot",
-  "gp_note_excl": "Mitengo ya pa msika siiphatikiza {term} — mtengo wopangira umene masitolo amawonjezera pa chinthu chilichonse — ndi msonkho. Kusiyana kumafananiza mtengo wa pa msika ndi mtengo wa gramu wochokera ku mtengo wa spot wa lero.",
-  "gp_note_incl": "Mitengo ya pa msika imaphatikiza {term} (mtengo wopangira). Kusiyana kumafananiza mtengo wa pa msika ndi mtengo wa gramu wochokera ku mtengo wa spot wa lero.",
-  "gp_range": "{term} wamba: {range}.",
-  "gp_faq_q": "Mtengo wa gramu ya golide pa msika wa komweko ku {country} ndi wotani?",
-  "gp_faq_a": "Mtengo wa pa msika wa gramu ya golide ya {k}K ku {country} ndi {p} {cur} pa {date} ({src}), {term} ndi msonkho zisanawonjezedwe.",
-  "cs_fuel_q": "{fuel} ndi ndalama zingati ku {country}?",
-  "cs_fuel_a": "Lita imodzi ya {fuel} ndi {price} ku {country} — pafupifupi madola a ku America {usd}. Chiwerengerochi ndi chochokera ku {src}, pa {date}, chosinthidwa pa mtengo wamakono wa kusinthana ndalama.",
-  "cs_fuel_h": "Mitengo ya mafuta ku {country} malinga ndi mtundu",
-  "an_title": "Mtengo wovomerezeka woyang'aniridwa wa {asset} ku {country}",
-  "an_line": "{label}: {price} {cur} pa {unit} ({season}). Gwero: {src}, {date}.",
-  "an_note": "Uwu ndi mtengo woyang'aniridwa ndi akuluakulu, osati mtengo wamsika. Chizindikiro chapadziko lonse pamwambapa ndi chongoyerekeza cha malonda akuluakulu chosinthidwa kuti chiyerekezedwe; si mtengo ku {country}.",
-  "an_faq_q": "Mtengo wovomerezeka wa {asset} ku {country} ndi wotani?",
-  "u_quintal": "kwintali (100 kg)",
-  "u_ardeb": "ardeb (150 kg)",
-  "kerosene": "Parafini",
-  "est_median_making": "Maziko oyerekezera a dziko lonse: ndalama zopangira zapakati {p}%.",
-  "est_median_used": "Maziko oyerekezera a dziko lonse: kuchotsera kwa golide wogwiritsidwa ntchito kwapakati {p}%.",
-  "est_size_note": "Makulidwe opanda premium yofufuzidwa (theka la aunsi, tola) amaonetsa mtengo wosungunuka wokha.",
-  "rates_title": "Mitengo yakusinthanitsa motsutsana ndi {cur}",
-  "rates_sub": "Mitengo ya msika wapakatikati, yomasinthidwa ola lililonse",
-  "rates_desc": "Mitengo yakusinthanitsa yamoyo ya ndalama zazikulu za dziko lonse motsutsana ndi {cur}, ndi chosinthira ndalama.",
-  "curr_title": "Mitengo yakusinthanitsa ya moyo — Ndalama zonse 166 motsutsana ndi USD",
-  "curr_desc": "Mitengo yakusinthanitsa ya moyo ya ndalama zonse 166 motsutsana ndi dola ya US, komanso chosinthira ndalama.",
-  "mg_add": "Add a holding",
-  "mg_asset": "Metal",
-  "mg_bar": "bar",
-  "mg_buy_cur": "Purchase currency",
-  "mg_buy_date": "Purchase date (optional)",
-  "mg_buy_price": "Purchase price (optional)",
-  "mg_cancel": "Cancel",
-  "mg_cost_unknown": "No purchase price recorded",
-  "mg_delete": "Delete",
-  "mg_desc": "Track your gold, silver, platinum and palladium holdings at live prices: total value, purchase cost and gain or loss. Stored only on your device — no account, nothing uploaded.",
-  "mg_display_cur": "Show values in",
-  "mg_edit": "Edit",
-  "mg_empty": "No holdings yet. Add your first piece of gold or silver above to see what it is worth today.",
-  "mg_export": "Export",
-  "mg_gain": "Gain / loss",
-  "mg_holdings": "Your holdings",
-  "mg_import": "Import",
-  "mg_import_err": "That file could not be read as a My Gold export.",
-  "mg_karat": "Karat",
-  "mg_label": "Label (optional)",
-  "mg_label_ph": "e.g. Grandma's bracelet",
-  "mg_melt_note": "Values use the live melt (spot) price, before dealer premiums, making charges and taxes.",
-  "mg_nav": "My Gold",
-  "mg_partial": "Some prices are unavailable, so the total covers {n} of {m} holdings.",
-  "mg_preset": "Coin / bar",
-  "mg_preset_custom": "Custom weight",
-  "mg_prices_link": "See today's shop prices for your country",
-  "mg_privacy": "Private by design: your holdings are stored only in this browser on this device. Nothing is sent to our servers and there is no account.",
-  "mg_ratio": "Gold : silver value ratio",
-  "mg_save": "Save holding",
-  "mg_tag": "What is your gold worth today? Add the pieces you own and see their live value, what you paid, and your gain or loss — updated every minute.",
-  "mg_title": "My Gold — Live Value of Your Gold & Silver Holdings",
-  "mg_total_cost": "Purchase cost",
-  "mg_total_value": "Total value",
-  "mg_unavailable": "Price unavailable",
-  "mg_unit_g": "grams",
-  "mg_unit_oz": "troy ounces",
-  "mg_weight": "Weight",
-  "rates_page_title": "Mitengo yakusinthanitsa ndalama ndi chosinthira ku {country}",
-  "conv_title": "Chosinthira ndalama",
-  "conv_amount": "Ndalama",
-  "conv_from": "Kuchokera",
-  "conv_to": "Kupita ku",
-  "conv_result": "{amount} {from} = {value} {to}",
-  "calc_page_title": "Chowerengera golide ndi chowerengera zakat ku {country}",
-  "calc_page_desc": "Werengani mtengo wa golide wanu molingana ndi kulemera ndi karati mu {cur}, ndipo yang'anani zakat pa golide ndi siliva pogwiritsa ntchito mitengo ya lero.",
-  "calc_title": "Chowerengera mtengo wa golide",
-  "calc_weight": "Kulemera",
-  "calc_unit": "Yuniti",
-  "calc_karat": "Karati",
-  "calc_value": "Mtengo woyerekezedwa",
-  "calc_note": "Zotengera mtengo wa dziko lonse. Mashopu amalipira zochepera izi pa golide wogwiritsidwa ntchito.",
-  "scrap_title": "Chowerengera golide wotsalira",
-  "scrap_discount": "Kuchotsera kwa ogulitsa %",
-  "scrap_melt": "Mtengo wosungunuka",
-  "tax_title": "Chowerengera msonkho wa golide ndi ntchito",
-  "tax_type": "Mtundu wa chinthu",
-  "tax_bullion": "Bullion (mabala ndi ndalama zachitsulo)",
-  "tax_jewelry": "Zodzikongoletsera",
-  "tax_duty": "Msonkho wolowetsa",
-  "tax_vat": "VAT / GST",
-  "tax_total": "Zonse kuphatikiza misonkho",
-  "tax_nodata": "Palibe data ya msonkho yofufuzidwa pa chosankha ichi panopa.",
-  "vat_title": "Chiwerengero cha VAT",
-  "vat_rate": "Mtengo wa VAT %",
-  "vat_mode": "Mtundu wa mtengo",
-  "vat_incl": "Muli VAT",
-  "vat_excl": "Mulibe VAT",
-  "vat_net": "Mtengo wopanda VAT",
-  "vat_gross": "Mtengo ndi VAT",
-  "zakat_title": "Zakat pa golide ndi siliva",
-  "zakat_nisab_gold": "Nisab ya golide (magilamu 85)",
-  "zakat_nisab_silver": "Nisab ya siliva (magilamu 595)",
-  "zakat_gold_g": "Golide wanu, m'magilamu (ofanana ndi 24K)",
-  "zakat_silver_g": "Siliva wanu, m'magilamu",
-  "zakat_due": "Zakat yoyenera (2.5%)",
-  "zakat_note": "Zakat imayenera pa chuma chosungidwa kwa chaka chimodzi cha mwezi pamwamba pa nisab. Ichi ndi chitsogozo, funsani katswiri pa nkhani yanu.",
-  "zakat_below": "Pansi pa nisab: palibe zakat yoyenera pa ndalama imeneyi.",
-  "related_title": "Zofufuza zotchuka",
-  "retail_basis": "Zotengera magwero a komweko {n}, zoyang'anidwa {d}.",
-  "u_share": "gawo",
-  "u_rate": "chiwerengero",
-  "u_mbf": "1,000 board feet",
-  "cat_stock": "Masheya",
-  "cat_forex": "Mapeya a ndalama",
-  "cat_construction": "Zipangizo zomangira",
-  "perf_title": "Kachitidwe",
-  "p_7d": "sabata 1",
-  "p_30d": "mwezi 1",
-  "p_90d": "miyezi 3",
-  "p_ytd": "Kuyambira pachiyambi cha chaka",
-  "p_1y": "chaka 1",
-  "p_5y": "zaka 5",
-  "range52": "Mlingo wa masabata 52",
-  "ath": "Yokwera kwambiri mu data yathu",
-  "atl": "Yotsika kwambiri mu data yathu",
-  "since": "Mbiri kuyambira {d}",
-  "about_title": "Za {a}",
-  "drivers_title": "Chimene chimayendetsa mtengo",
-  "uses_title": "Chimene chimagwiritsidwa ntchito",
-  "source_note": "Gwero: {s}. Mitengo ndi yosonyeza ndipo ingachedwe.",
-  "about_stock": "Masheya a {a} amawerengedwa mu {c}. Tsambali limaonetsa mtengo waposachedwa wochedwa, kusintha kwa lero ndi kwa nthawi zazitali, ndi mtengo womwewo wosinthidwa kukhala ndalama zina.",
-  "about_forex": "{a} imaonetsa kuchuluka kwa ndalama yachiwiri komwe yuniti imodzi ya ndalama yoyamba imagula. Mitengo imasuntha ndi mitengo ya chiwongola dzanja, kukwera kwa mitengo, malonda ndi nkhani za zachuma za mayiko onse awiri.",
-  "about_crypto": "{a} ndi cryptocurrency. Mtengo wake umakhazikitsidwa ndi malonda pa ma-exchange usiku ndi usana ndipo ukhoza kusintha mwamsanga. Tsambali limaonetsa mtengo wamoyo, kusintha kwa nthawi zosiyanasiyana ndi mtengo mu ndalama zina.",
-  "about_commodity": "{a} ndi chinthu chogulitsana. Mtengo wake umatsatira kuperekedwa, kufunika, nyengo, ndalama ndi nkhani. Tsambali limaonetsa mtengo waposachedwa, kusintha kwa nthawi zosiyanasiyana ndi mtengo mu ndalama zina.",
-  "about_index": "{a} imayeza momwe dengu la masheya limachitira. Mtengowo uli mu mapointi a ndondomeko ndipo umasuntha ndi mitengo ya masheya a makampani ake.",
-  "tail_list_title": "Masheya, crypto, mapeya a ndalama ndi zinthu zina zogulitsana",
-  "tail_list_desc": "Mitengo yamoyo ya masheya a dziko lonse, ma-cryptocurrency ambiri, mapeya a ndalama ndi zinthu zina zogulitsana, ndi machati ndi kachitidwe.",
-  "tail_title": "Mtengo wa {a} lero | mtengo wamoyo ndi chati",
-  "tail_desc": "Mtengo wa {a} wamoyo ndi chati ndi kachitidwe kwa sabata 1, mwezi 1, chaka 1 ndi zina. Umasinthidwa mphindi zochepa zilizonse.",
-  "nav_dev": "Opanga mapulogalamu",
-  "nav_compare": "Yerekezani",
-  "terms": "Migwirizano yogwiritsira ntchito",
-  "disclaimer": "Chodzikanira",
-  "cookies": "Ndondomeko ya ma-cookie",
-  "developers": "API ya opanga mapulogalamu",
-  "alert_title": "Landirani chenjezo la mtengo",
-  "alert_email": "Imelo yanu",
-  "alert_target": "Mtengo wofunidwa ({cur})",
-  "alert_above": "Ukwewera pamwamba pa",
-  "alert_below": "Ugwa pansi pa",
-  "alert_dir": "Mbali",
-  "alert_submit": "Pangani chenjezo",
-  "alert_ok": "Chenjezo lasungidwa. Tidzakutumizirani imelo kamodzi mtengo ukadutsa pomwe mukufuna.",
-  "alert_err": "Sizinatheke kusunga chenjezo. Yang'anani imelo ndi mtengo ndipo yesaninso.",
-  "alert_privacy": "Timagwiritsa ntchito imelo yanu pokhapokha potumiza chenjezo ili.",
-  "contact_title": "Titumizireni uthenga",
-  "contact_name": "Dzina lanu",
-  "contact_email": "Imelo yanu",
-  "contact_msg": "Uthenga",
-  "contact_send": "Tumizani",
-  "contact_ok": "Zikomo. Uthenga wanu watumizidwa.",
-  "contact_err": "Sizinatheke kutumiza uthenga. Chonde yesaninso nthawi ina.",
-  "dev_title": "API ya mitengo yaulere",
-  "dev_desc": "Gwiritsani ntchito mitengo yathu mu pulogalamu yanu kapena webusaiti yanu. Makiyi aulere amakwirira chinthu chilichonse chimene timatsatira ndipo ali ndi malire a zopempha 150 pa mwezi. Chonde tchulani tsambali.",
-  "dev_endpoints": "Ma-endpoint",
-  "dev_request": "Pezani kiyi ya API yaulere",
-  "dev_email": "Imelo yanu",
-  "dev_purpose": "Mudzamanga chiyani?",
-  "dev_get": "Pezani kiyi",
-  "dev_key": "Kiyi yanu ya API (isungeni panopa, imaonetsedwa kamodzi kokha)",
-  "dev_err": "Sizinatheke kupanga kiyi. Yang'anani imelo ndipo yesaninso.",
-  "dev_usage": "Tumizani kiyi mu header ya x-api-key.",
-  "cmp_title": "Yerekezani zinthu ziwiri",
-  "cmp_a": "Chinthu choyamba",
-  "cmp_b": "Chinthu chachiwiri",
-  "cmp_ratio": "Chiwerengero (choyamba chogawidwa ndi chachiwiri)",
-  "cmp_now": "Panopa",
-  "cmp_desc": "Yerekezani zinthu ziwiri zilizonse: chiwerengero pakati pawo pakapita nthawi, mwachitsanzo chiwerengero cha golide ndi siliva.",
-  "cmp_page_title": "Yerekezani mitengo ndi ziwirengero ku {country}",
-  "roi_title": "Chowerengera phindu",
-  "roi_buy": "Mtengo wogulira",
-  "roi_amount": "Kuchuluka",
-  "roi_now": "Mtengo wapanopa",
-  "roi_profit": "Phindu kapena kutayika",
-  "roi_pct": "Zobweza",
-  "units_title": "Chosinthira mayunitsi",
-  "units_value": "Mtengo",
-  "units_from": "Kuchokera",
-  "units_to": "Kupita ku",
-  "calc_tools_desc": "Zowerengera mtengo wa golide, zakat, phindu ndi mayunitsi.",
-  "nav_costs": "Zolipirira",
-  "costs_title": "Mtengo wa moyo ku {country}: mitengo ya mafuta, magetsi ndi Big Mac",
-  "costs_desc": "Mitengo yaposachedwa ya mafuta, mtengo wa magetsi a panyumba ndi mtengo wa Big Mac ku {country}, mu {cur}, ndi magwero.",
-  "fuel_h": "Mitengo ya mafuta",
-  "petrol95": "Petulo (95 octane)",
-  "diesel": "Dizilo",
-  "lpg": "LPG (autogas)",
-  "per_litre": "pa lita iliyonse",
-  "elec_h": "Magetsi a panyumba",
-  "elec_note": "Pafupifupi mtengo wa magetsi a panyumba pa kWh iliyonse kuphatikiza misonkho yonse",
-  "water_h": "Madzi a panyumba",
-  "per_m3": "pa mita ya kyubiki iliyonse (m³)",
-  "water_note": "Mtengo wa nyumba wofalitsidwa pa mita ya kyubiki iliyonse; maziko (block, zinyalala, misonkho) atchulidwa mu mzere wa gwero",
-  "cs_water_q": "Kodi madzi a panyumba ndi amtengo wanji ku {country}?",
-  "cs_water_a": "Mabanja ku {country} amalipira {water} pa mita ya kyubiki iliyonse pa mtengo wa nyumba wofalitsidwa ({period}; gwero: {src}).",
-  "lpg_cyl_h": "Silinda ya gasi yophikira ya LPG",
-  "per_cylinder": "pa silinda ya {kg} kg",
-  "lpg_cyl_note": "Mtengo wofalitsidwa wa silinda imodzi yodzadzanso ya kukula kotchulidwa; ndalama yosungira ndi kutumiza zikhoza kukhala zowonjezera",
-  "cs_lpgcyl_q": "Kodi silinda ya LPG ndi yamtengo wanji ku {country}?",
-  "cs_lpgcyl_a": "Silinda ya LPG ya {kg} kg ku {country} ndi {price} pa mtengo wofalitsidwa ({period}; gwero: {src}).",
-  "per_kwh": "pa kWh iliyonse",
-  "bigmac_h": "Mtengo wa Big Mac",
-  "bigmac_note": "Big Mac imodzi ku {country}, njira yosavuta yoyerekezera mtengo wa moyo",
-  "costs_asof": "Data kuyambira {date}",
-  "costs_source": "Gwero: {src}",
-  "costs_note": "Ziwerengerozi zimasintha pang'onopang'ono, zimasinthidwa miyezi ingapo iliyonse ndipo zimaonetsedwa pokhapokha pamene pali gwero losindikizidwa.",
-  "u_sheet": "pepala",
-  "u_m3": "mita ya kyubiki",
-  "nav_coins": "Ndalama zachitsulo ndi mayunitsi",
-  "coins_title": "Ndalama zachitsulo za golide ndi mayunitsi ku {country}: mtengo wa golide womwe uli m'menemo",
-  "coins_desc": "Mtengo wa golide womwe uli mu ndalama zachitsulo zotchuka ndi mayunitsi a golide a komweko ku {country}, mu {cur}, zotengera mtengo wa golide wamoyo.",
-  "coin_weight": "Kulemera",
-  "coin_fine": "Chiyero",
-  "coin_pure": "Golide woyera",
-  "coin_value": "Mtengo wa golide",
-  "coins_note": "Golide yekha, pa mtengo wamoyo wa msika. Mitengo ya ogulitsa imaonjezera ma-premium, ndalama zopangira ndi misonkho, kotero imakhala yapamwamba.",
-  "fc_title": "Zanenedweratu za mtengo wa golide",
-  "fc_desc": "Chimene mabanki akulu amaneneratu pa mtengo wa golide: cholinga chilichonse chosindikizidwa ndi gwero lake ndi tsiku, kusuntha komwe kukuwonetsa kuchokera pa mtengo wa lero, ndi mlingo wa golide wa masabata 52.",
-  "fc_table": "Zanenedweratu za mabanki za mtengo wa golide",
-  "fc_bank": "Banki",
-  "fc_target": "Cholinga",
-  "fc_horizon": "Nthawi",
-  "fc_published": "Zinasindikizidwa",
-  "fc_implied": "Kusuntha komwe kukuwonetsa",
-  "fc_current": "Mtengo wa golide lero",
-  "fc_note": "Kuneneratu ndi kuyerekeza kwa osindikiza pansi pa maganizo ake omwe atchulidwa, si lonjezo. Mabanki amasintha zolinga zimenezi m'chaka, ndipo kusinthako ndi mbali ya chithunzicho.",
-  "fc_context": "Golide mu nkhani yake",
-  "fc_hi52": "Yokwera kwambiri m'masabata 52",
-  "fc_lo52": "Yotsika kwambiri m'masabata 52",
-  "fc_ath": "Yokwera kwambiri kuposa nthawi zonse",
-  "fc_ytd": "Chaka chino",
-  "fc_source": "Gwero",
-  "fc_drivers": "Chimene zanenedweratu zimatengera",
-  "fc_h_end2026": "Kutha kwa 2026",
-  "fc_h_q42026": "Pafupifupi kotala yachinayi ya 2026",
-  "fc_h_end2027": "Kutha kwa 2027",
-  "fc_h_h22026": "Theka lachiwiri la 2026",
-  "fc_faq1_q": "Kodi zanenedweratu za mtengo wa golide za 2026 ndi zotani?",
-  "fc_faq1_a": "Palibe kuneneratu kumodzi. Mabanki otsatiridwa pamwamba pawo amasindikiza zolinga kuchokera pa {low} kufika pa {high} madola aku US pa aunsi iliyonse pakutha kwa 2026, chilichonse pansi pa maganizo osiyana okhudza kugula kwa mabanki akulu, mitengo ya chiwongola dzanja ndi dola.",
-  "fc_faq2_q": "Kodi zanenedweratu za mabanki za golide zimakwaniritsidwa?",
-  "fc_faq2_a": "Nthawi zambiri ayi kwenikweni. Mu 2025 zolinga za mabanki zosindikizidwa zinali pansi pomwe golide anamalizira chaka. Tengani cholinga chilichonse ngati mkhalidwe wa banki imodzi, ndipo yang'anani momwe chimasinthidwira.",
-  "dv_title": "API ya mitengo yaulere ya golide, zitsulo, crypto, zinthu zogulitsana, masheya ndi ndalama",
-  "dv_desc": "API ya JSON yaulere ndi yolipiridwa yokhala ndi mitengo yamoyo ndi mbiri ya zaka 5 ya golide, siliva, zitsulo za mafakitale, mafuta, mbewu, ma-cryptocurrency 39, masheya, ndondomeko ndi ndalama 166. Pemphani kiyi yaulere mu miniti imodzi.",
-  "dv_intro": "Gwiritsani ntchito mitengo yathu mu pulogalamu yanu, sipredishiti, bot kapena webusaiti yanu. JSON pa HTTPS, mbiri ya tsiku ndi tsiku ya zaka 5, ndalama 166. Pemphani kiyi yaulere pansipa; mapulani olipiridwa amakweza malire, ndipo Pro, Business ndi Local amatsegula magulu onse — kuphatikiza mitengo ya zitsulo za mafakitale, zaulimi, masheya ndi ndondomeko zimene ma-API ambiri sagulitsa.",
-  "dv_baseurl": "URL yoyambira",
-  "dv_spec": "Zofotokoza za OpenAPI",
-  "dv_plans": "Mapulani",
-  "dv_plan": "Pulani",
-  "dv_price": "Mtengo",
-  "dv_reqmo": "Zopempha / mwezi",
-  "dv_permin": "Pa miniti",
-  "dv_assets_col": "Zinthu",
-  "dv_maxage": "Kukula kwakukulu kwa data",
-  "dv_free_word": "Yaulere",
-  "dv_scope_starter": "Zitsulo zamtengo wapatali, crypto, mphamvu ndi ndalama",
-  "dv_scope_local": "Zinthu zonse + mitengo ya komweko molingana ndi dziko",
-  "dv_scope_all": "Zinthu zonse",
-  "dv_plans_note": "Mitengo ndi madola aku US pa mwezi ndipo ingasinthe. Makiyi aulere amafuna kuvomerezedwa; makiyi olipiridwa amayamba kugwira ntchito okhaokha ndalama zikatsimikiziridwa. Malire a bizinesi kapena apamwamba:",
-  "dv_app_note": "Mapulani olipiridwa sagulitsidwa mkati mwa pulogalamu. Kuti mulembetse kapena kukonzanso, tsegulani tsamba la opanga mapulogalamu pa webusaiti yathu — pulani yanu ndi kiyi ya API ndi zomwezo komweko.",
-  "dv_app_btn": "Tsegulani webusaiti",
-  "dv_contact_us": "tilumikizane nafe",
-  "dv_getkey": "Pezani kiyi",
-  "dv_email": "Imelo",
-  "dv_plan_label": "Pulani",
-  "dv_free_approval": "(yaulere, imafuna kuvomerezedwa)",
-  "dv_paywith": "Lipirani ndi",
-  "dv_card": "Khadi / PayPal (dziko lonse)",
-  "dv_crypto": "Crypto (USDT, BTC, ETH...)",
-  "dv_need": "Mukufuna chiyani?",
-  "dv_everything": "Zonse",
-  "dv_syms_label": "Kapena zinthu zinazake (zizindikiro zopatukana ndi koma, mwachitsanzo GOLD, SILVER, BTC)",
-  "dv_purpose": "Mudzamanga chiyani? (osati mokakamiza)",
-  "dv_req_free": "Pemphani kiyi yaulere",
-  "dv_continue": "Pitirizani ku malipiro",
-  "dv_your_request": "Pempho lanu",
-  "dv_req_id": "ID ya pempho",
-  "dv_status_code": "Khodi ya chikhalidwe",
-  "dv_check": "Yang'anani chikhalidwe",
-  "dv_approved": "Zavomerezedwa. Kiyi yanu ya API:",
-  "dv_pending": "Zikulindiridwa kuvomerezedwa. Sungani ID ya pempho lanu {id} ndi khodi ya chikhalidwe {token} kuti mudzayang'ane pambuyo pake.",
-  "dv_awaiting": "Zikulindiridwa kutsimikiziridwa kwa malipiro. Yang'aninso mu miniti.",
-  "dv_rejected": "Zakanidwa. {note}",
-  "dv_status": "Chikhalidwe: {status}",
-  "dv_notfound": "Sizinapezeke. Yang'anani ID ndi khodi.",
-  "dv_received": "Pempho lalandiridwa.",
-  "dv_wrong": "Chinachake sichinayende bwino. Chonde yesaninso.",
-  "dv_quick": "Kuyamba mwamsanga",
-  "dv_endpoint": "Endpoint",
-  "dv_returns": "Zimabweza",
-  "dv_ep_overview": "Mtengo waposachedwa, kusintha kwa tsiku ndi tsiku, kachitidwe (sabata 1 kufika zaka 5), mlingo wa masabata 52 ndi wa nthawi zonse, sparkline ya masiku 7 pa chinthu chilichonse mu mlingo wanu",
-  "dv_ep_chart": "Mbiri ya tsiku ndi tsiku (mtengo, kutsegula, yokwera, yotsika)",
-  "dv_ep_rates": "Mitengo ya ndalama 166 motsutsana ndi USD, yomasinthidwa ola lililonse",
-  "dv_ep_symbols": "Chizindikiro chilichonse ndi ngati kiyi yanu imachikwirira",
-  "dv_ep_usage": "Pulani yanu, mlingo ndi kagwiritsidwe ntchito ka lero",
-  "dv_headers_note": "Ma-header pa yankho lililonse: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Mukadutsa malire mumalandira HTTP 429. Chonde sungani mayankho mu cache ndipo tchulani tsambali.",
-  "dv_supported": "Zinthu zothandizidwa",
-  "dv_faq_title": "Mafunso omwe amafunsidwa kawirikawiri",
-  "dv_cat_precious": "Zitsulo zamtengo wapatali (golide, siliva, pulatinamu, paladiyamu)",
-  "dv_cat_industrial": "Zitsulo za mafakitale (mkuwa, nikeli, zinki, lithiyamu...)",
-  "dv_cat_energy": "Mphamvu (mafuta, gasi, mafuta oyatsa)",
-  "dv_cat_agri": "Zaulimi (tirigu, khofi, shuga...)",
-  "dv_cat_crypto": "Ma-cryptocurrency",
-  "dv_cat_stock": "Masheya",
-  "dv_cat_index": "Ndondomeko za masheya",
-  "dv_cat_forex": "Mapeya a ndalama",
-  "dv_k_precious": "zitsulo zamtengo wapatali",
-  "dv_k_industrial": "zitsulo za mafakitale",
-  "dv_k_energy": "mphamvu",
-  "dv_k_agri": "zaulimi",
-  "dv_k_crypto": "ma-cryptocurrency",
-  "dv_k_stock": "masheya",
-  "dv_k_index": "ndondomeko",
-  "dv_k_forex": "mapeya a ndalama",
-  "dv_faq1_q": "Kodi API ya mitengo ndi yaulere kwenikweni?",
-  "dv_faq1_a": "Inde. Pulani yaulere imakwirira chinthu chilichonse chimene timatsatira — kuphatikiza zinthu zogulitsana zakutali zimene ma-API ambiri a mitengo satenga konse — ndi zopempha 150 pa mwezi. Makiyi aulere amavomerezedwa ndi manja, nthawi zambiri mkati mwa tsiku limodzi, ndipo timakupemphani kuti mutchule tsambali.",
-  "dv_faq2_q": "Kodi data ndi yatsopano bwanji?",
-  "dv_faq2_a": "Ma-futures, masheya ndi ndondomeko zimasinthidwa pafupifupi mphindi 15 zilizonse, crypto yayikulu pafupifupi mu nthawi yeniyeni, ndipo zitsulo zina za mafakitale maola angapo aliwonse. Palibe pulani yomwe imapereka data ya tick-by-tick. Yankho lililonse limakhala ndi nthawi yosinthidwa.",
-  "dv_faq3_q": "Kodi ndi zinthu ziti zomwe zakwiriridwa?",
-  "dv_faq3_a": "Zinthu {n}: {list}, ndi mitengo yakusinthanitsa ya ndalama 166.",
-  "dv_faq4_q": "Kodi mapulani olipiridwa amagwira ntchito bwanji?",
-  "dv_faq4_a": "Sankhani pulani ndi magulu omwe mukufuna, lipirani ndi khadi (dziko lonse) kapena crypto, ndipo kiyi yanu idzayamba kugwira ntchito okhaokha ndalama zikatsimikiziridwa.",
-  "dv_faq5_q": "Kodi ndingapeze mitengo ya mashopu a komweko m'malo mwa mitengo ya dziko lonse yokha?",
-  "dv_faq5_a": "Inde — pulani ya Local imaonjezera data yogulitsira ya dziko lililonse kudzera pa /v1/local: misonkho ya golide ndi siliva, misonkho yolowetsa, ndalama zopangira ndi ma-premium a mabala, chilichonse ndi gwero lake lovomerezeka ndi tsiku lotsimikiziridwa, pa mayiko omwe musankha. Ambiri mwa mayikowa sagulitsidwa ndi API ina iliyonse.",
-  "dv_faq6_q": "Kodi ndingapeze data ya mbiri?",
-  "dv_faq6_a": "Inde, mbiri ya tsiku ndi tsiku yofika pafupifupi zaka 5 pa zinthu zambiri kudzera pa /v1/chart.",
-  "nw_title": "Nkhani za msika ndi chidule cha tsiku ndi tsiku",
-  "nw_desc": "Chidule cha msika cha tsiku ndi tsiku chowerengedwa kuchokera pa mitengo yamoyo, zanenedweratu za mabanki za golide, ndi mitu ya nkhani kuchokera ku World Gold Council, LBMA ndi Silver Institute.",
-  "nw_brief_h": "Chidule cha msika cha lero",
-  "share_btn": "Gawani",
-  "brief_movers": "Osuntha kwambiri",
-  "card_visit": "Pitani ku Radar Price",
-  "card_browse": "Onani mitengo yonse ya moyo",
-  "nw_brief_sub": "Zowerengedwa kuchokera pa data yathu ya mitengo — palibe maganizo, manambala okha.",
-  "nw_targets_h": "Zanenedweratu za mabanki za golide",
-  "nw_targets_sub": "Chimene mabanki akulu amalindira pa golide — zotsatiridwa ndi magwero ndi masiku.",
-  "nw_targets_link": "Tsamba lonse la zanenedweratu",
-  "nw_news_h": "Kuchokera ku mafakitale",
-  "nw_news_sub": "Mitu ya nkhani kuchokera ku World Gold Council, LBMA ndi Silver Institute, iliyonse yolumikizidwa ku gwero lake.",
-  "nw_source": "Gwero",
-  "nw_empty": "Mitu ya nkhani siikupezeka panopa — chonde yang'aninso posachedwa.",
-  "nw_updated": "Zasinthidwa {t}",
-  "ct_line": "Mzere",
-  "ct_candles": "Makandulo",
-  "chart_expand": "Kulitsani chati",
-  "chart_close": "Tulukani pa chinsalu chonse",
-  "hist_title": "Mbiri ya mitengo",
-  "hist_date": "Tsiku",
-  "hist_close": "Kutseka",
-  "hist_change": "Kusintha",
-  "cat_more": "Onetsani zambiri",
-  "cat_less": "Onetsani zochepa",
-  "app_dl_cta": "Tsitsani pulogalamu — dinani pano",
-  "app_dl_pc": "Pa kompyuta iyi",
-  "app_dl_phone": "Mtundu wa foni",
-  "app_dl_pc_steps": "Kuti muyike pa kompyuta iyi: tsegulani menyu ya msakatuli wanu ndipo sankhani “Ikani pulogalamu” — kapena dinani chizindikiro choyika kumapeto kwakumanja kwa bala ya adilesi.",
-  "app_dl_qr": "Lozani kamera ya foni yanu ku khodi kuti mupeze pulogalamu",
-  "methodology": "Njira yogwirira ntchito & magwero a deta",
-  "spec_title": "Zambiri za msika & mgwirizano",
-  "spec_venue": "Msika wogulitsira & malo",
-  "spec_size": "Kukula kwa mgwirizano",
-  "spec_hours": "Maola ogulitsira",
-  "idxfx_title": "{a} mu ndalama zina",
-  "idxfx_note": "Imatchulidwa mu mapointi. Yasinthidwa ndi mtengo wosinthana wapanthawi: 1 USD = {r}.",
-  "ni_hma_title": "Mtengo wozindikira wa HMA/HPM wa nickel wa ku Indonesia",
-  "ni_hma_note": "Unduna wa ESDM wa ku Indonesia umayika mtengo wozindikira wa HMA/HPM wa nickel kawiri pamwezi, wowerengedwa kuchokera ku maavereji a mitengo ya LME. Tsamba ili likuwonetsa mtengo wapanthawi wozikidwa pa LME: {p} {cur} pa {u} iliyonse.",
-  "pt_med_title": "Platinum yachipatala ndi ya mano",
-  "pt_med_note": "Platinum yachipatala ndi alloy ya platinum yomwe imagwiritsidwa ntchito mu zamano ndi zipangizo zachipatala. Sagulitsidwa ngati kalasi yosiyana — mtengo wake umatsatira mtengo wa spot wa platinum wapanthawi ({p} {cur} pa {u} iliyonse pano), kuphatikizapo premium yopanga yomwe opanga kapena ogulitsa amayika.",
-  "dv_mcp_title": "Seva ya MCP (ya zida za AI)",
-  "dv_mcp_intro": "Othandizira a AI ndi makasitomala ena a MCP akhoza kufunsa Radar Price mwachindunji kudzera pa Model Context Protocol (MCP). Malo omaliza amagwiritsa ntchito kiyi ya API yofanana ndi REST API, ndipo zida zonse ndi zowerenga zokha.",
-  "dv_mcp_tools": "Zida: mndandanda wa zizindikiro, kufufuza katundu, mitengo yapano, mbiri ya tsiku ndi tsiku, kutembenuza ndalama ndi mayunitsi, kuyerekeza katundu, ndi metadata ya gwero ndi kutsitsimuka kwa data.",
-  "dataset_technique": "Mitengo imasonkhanitsidwa zokha kuchokera ku masinthidwe a anthu ndi ma feed a data ya msika ndipo imatembenuzidwa pamitengo yosinthanitsa yowunikira; ziwerengero zopanda feed yamoyo zimafufuzidwa kuchokera ku gwero lovomerezeka lotchulidwa.",
-  "dataset_technique_researched": "Ziwerengero zimafufuzidwa kuchokera ku magwero ovomerezeka otchulidwa, zimayesedwa ndi buku laposachedwa la gwero lililonse, ndipo zimatembenuzidwa pamitengo yosinthanitsa yowunikira pomwe kutembenuza ndalama kumagwira ntchito.",
-  "u_litre": "lita",
-  "units_weight": "Kulemera",
-  "units_volume": "Voliyumu"
- },
- "assets": {
-  "gold": "Golide",
-  "silver": "Siliva",
-  "platinum": "Pulatinamu",
-  "palladium": "Paladiyamu",
-  "copper": "Mkuwa",
-  "aluminum": "Aluminiyamu",
-  "nickel": "Nikeli",
-  "zinc": "Zinki",
-  "lead": "Mtovu",
-  "tin": "Tini",
-  "cobalt": "Kobalti",
-  "lithium": "Lithiyamu",
-  "uranium": "Yuraniyamu",
-  "iron-ore": "Chitsulo chosaphika",
-  "steel": "Chitsulo",
-  "wti-oil": "Mafuta a WTI osaphika",
-  "brent-oil": "Mafuta a Brent osaphika",
-  "natural-gas": "Gasi wachilengedwe",
-  "gasoline": "Petulo",
-  "heating-oil": "Mafuta owotchera",
-  "wheat": "Tirigu",
-  "corn": "Chimanga",
-  "soybeans": "Soya",
-  "rice": "Mpunga",
-  "sugar": "Shuga",
-  "coffee": "Khofi",
-  "cocoa": "Koko",
-  "cotton": "Thonje",
-  "bitcoin": "Bitcoin",
-  "ethereum": "Ethereum",
-  "bnb": "BNB",
-  "xrp": "XRP",
-  "solana": "Solana",
-  "cardano": "Cardano",
-  "dogecoin": "Dogecoin",
-  "tron": "TRON",
-  "polkadot": "Polkadot",
-  "chainlink": "Chainlink",
-  "litecoin": "Litecoin",
-  "avalanche": "Avalanche",
-  "sp500": "S&P 500",
-  "nasdaq": "Nasdaq Composite",
-  "dow-jones": "Dow Jones",
-  "ftse-100": "FTSE 100",
-  "dax": "DAX",
-  "cac-40": "CAC 40",
-  "nikkei-225": "Nikkei 225",
-  "hang-seng": "Hang Seng",
-  "shanghai": "Shanghai Composite",
-  "nifty-50": "Nifty 50",
-  "sensex": "Sensex",
-  "egx30": "EGX 30",
-  "tasi": "Tadawul All Share (TASI)",
-  "bist-100": "BIST 100",
-  "bovespa": "Bovespa",
-  "asx-200": "ASX 200",
-  "tsx": "S&P/TSX Composite",
-  "kospi": "KOSPI",
-  "euro-stoxx-50": "Euro Stoxx 50",
-  "soybean-oil": "Mafuta a soya",
-  "soybean-meal": "Chakudya cha soya",
-  "oats": "Oats",
-  "orange-juice": "Madzi a lalanje",
-  "live-cattle": "Ng'ombe zamoyo",
-  "feeder-cattle": "Ng'ombe zoweta",
-  "lean-hogs": "Nkhumba",
-  "milk": "Mkaka (Class III)",
-  "lumber": "Matabwa",
-  "coal": "Malasha (Newcastle)",
-  "tea": "Tiyi",
-  "palm-oil": "Mafuta a kanjedza",
-  "coconut-oil": "Mafuta a kokonati",
-  "sunflower-oil": "Mafuta a mpendadzuwa",
-  "rapeseed-oil": "Mafuta a rapeseed",
-  "rubber": "Rabara wachilengedwe",
-  "urea": "Feteleza wa urea",
-  "dap": "Feteleza wa DAP",
-  "potash": "Potashi (potassium chloride)",
-  "phosphate-rock": "Mwale wa phosphate",
-  "beef": "Nyama ya ng'ombe",
-  "chicken": "Nyama ya nkhuku",
-  "banana": "Nthochi",
-  "orange": "Malalanje",
-  "fish-meal": "Chakudya cha nsomba",
-  "plywood": "Plywood",
-  "sawnwood": "Matabwa odulidwa (Malaysia)",
-  "steel-hrc": "Chitsulo chokulungidwa chotentha (HRC)"
- },
- "kw": {
-  "price": "mtengo",
-  "today": "lero",
-  "live": "moyo",
-  "rate": "chiwerengero",
-  "per_gram": "pa gilamu",
-  "ounce": "aunsi",
-  "bar": "bala",
-  "used": "zogwiritsidwa ntchito",
-  "karat": "karati",
-  "chart": "chati",
-  "convert": "chosinthira",
-  "calculator": "chowerengera",
-  "zakat": "zakat",
-  "forecast": "zanenedweratu",
-  "futures": "ma-futures",
-  "history": "mbiri",
-  "jewelry": "zodzikongoletsera",
-  "news": "nkhani",
-  "scrap": "zotsalira",
-  "world": "dziko lapansi"
- },
- "legal": {
-  "about": [
-   "{site} imaonetsa mitengo yamoyo ya golide, siliva, zitsulo zina, mphamvu, mbewu, masheya, ndondomeko, ma-cryptocurrency ndi ndalama mu ndalama yanu, pa mayiko ambiri ndi zilankhulo zambiri.",
-   "Mitengo imachokera ku chakudya cha data ya msika wa anthu ndipo imasinthidwa mphindi zochepa zilizonse. Mitengo ina imasinthidwa kuchokera pa masamba a anthu kapena ndi manja ndipo imaonetsa gwero lake.",
-   "Zoyerekezera zogulitsira za komweko zimaonjezera misonkho yodziwika, ndalama zopangira ndi ma-premium a ogulitsa pa mtengo wa dziko lonse, ndi magwero ndi tsiku zosonyezedwa. Ndi zoyerekezera, si ma-quotation.",
-   "Timaperekanso zowerengera mtengo wa golide, zakat, phindu ndi mayunitsi, chosinthira ndalama ndi machenjezo a mitengo."
-  ],
-  "privacy": [
-   "Radar Price imaperekedwa ndi Radar Price. Tsambali lilibe ma-akaunti kapena kulowa. Ngati mugwiritsa ntchito fomu yolumikizana, kukhazikitsa chenjezo la mtengo kapena kupempha kiyi ya API, timasunga zambiri zomwe mumatipatsa (monga adilesi yanu ya imelo) pokhapokha kuti tigwiritse ntchito mbali imeneyo. Zosankha zanu za chilankhulo, dziko ndi mawonekedwe zimasungidwa mu msakatuli wanu.",
-   "Zotsatsa, zikaloleka, zimaperekedwa ndi Google AdSense, yomwe ingagwiritse ntchito ma-cookie kuti ionetse zotsatsa zoyenera. Mutha kuwongolera izi mu makonzedwe anu a zotsatsa za Google.",
-   "Timawerengera maulendo ndi chowerengera chathu cha mbali yoyamba. Pa ulendo uliwonse wa tsamba timasunga njira ya tsamba yokha, dzina la tsamba lotumizira, dziko, mtundu wa chipangizo ndi chilankhulo. Chowerengera ichi sichimasunga ma-adilesi a IP, ma-cookie kapena chilichonse chomwe chimakudziwitsani, ndipo ziwerengerozi zimagwiritsidwa ntchito pamodzi pokhapokha kuti ziwongolere tsambali.",
-   "Timagwiritsa ntchito Google Analytics kuti timvetse, pamodzi, momwe alendo amagwiritsira ntchito tsambali. Google Analytics imasonkhanitsa data yogwiritsira ntchito monga masamba ochezera, malo pafupifupi, ndi mtundu wa chipangizo ndi msakatuli, ndipo imayika ma-cookie kaamba ka ichi, pansi pa ndondomeko yake ya zachinsinsi ya Google. Mu European Economic Area, United Kingdom ndi Switzerland, kusunga kwa kusanthula ndi kutsatsa kumakhala kotsekedwa poyambira. Sitigwiritsa ntchito data iyi kuti tidziwe alendo payekha, ndipo mutha kusiya nthawi iliyonse ndi chowonjezera cha msakatuli cha Google Analytics opt-out.",
-   "Mauthenga olumikizana amalembanso adilesi ya netiweki yomwe anatumizidwa kuchokera, kuti tiyankhe ndi kupewa nkhanza. Mutha kutipempha kuti tichotse data yanu nthawi iliyonse — onani tsamba lochotsa data."
-  ],
-  "contact": [
-   "Mafunso, kukonza kapena zopempha za mgwirizano: tilembereni pa support@radarprice.org kapena gwiritsani ntchito fomu ili pansipa.",
-   "Ngati muwona mtengo wolakwika, tiwuzeni chinthucho, dzikolo ndi komwe munawona mtengo wolondola."
-  ],
-  "terms": [
-   "Pogwiritsa ntchito {site} mukuvomereza migwirizano iyi. Tsambali limaperekedwa kaamba ka chidziwitso chonse.",
-   "Mitengo, machati ndi zoyerekezera ndi zosonyeza, zingachedwe kapena kulakwika, ndipo siziyenera kugwiritsidwa ntchito ngati maziko okha a malonda kapena kugula.",
-   "Simukuloledwa kukopera data yambiri kapena kuigulitsanso. Kuti mupeze mwaokha gwiritsani ntchito API yathu yaulere ndipo tchulani tsambali.",
-   "Titha kusintha kapena kuyimitsa mbali iliyonse ya utumiki nthawi iliyonse ndipo sitili ndi udindo pa kutayika kuchokera pakugwiritsa ntchito kwake.",
-   "Utumiki umaperekedwa ndi Radar Price.",
-   "Ngati mugula pulani ya API yolipiridwa ndipo muiletsa, timabwezera mbali yosagwiritsidwa ntchito ya nthawi yamakono molingana ndi masiku osagwiritsidwa ntchito; tsiku lomwe muletsa limawerengedwa ngati tsiku logwiritsidwa ntchito. Izi sizigwira ntchito ngati pulani idachotsedwa kaamba kophwanya migwirizano iyi."
-  ],
-  "disclaimer": [
-   "{site} si broker, banki kapena mlangizi wa zachuma ndipo sapereka upangiri wa ndalama.",
-   "Zoyerekezera zogulitsira za komweko, ma-premium a mabala ndi ziwerengero zoguliranso ndi zoyerekezera zomangidwa kuchokera ku magwero a anthu. Mashopu amasiyana, tsimikizani mtengo nthawi zonse ndi ogulitsa.",
-   "Kachitidwe ka kale sikuneneratu zotsatira za m'tsogolo. Kuika ndalama mu zitsulo, masheya ndi ma-cryptocurrency kuli ndi chiopsezo, kuphatikiza kutaya ndalama zomwe zaikidwa."
-  ],
-  "cookies": [
-   "Timagwiritsa ntchito kusunga kwa msakatuli komwe kumafunika pokhapokha kuti tikumbukire chilankhulo chanu, dziko ndi mawonekedwe anu.",
-   "Zotsatsa, zikaloleka, zimaperekedwa ndi Google AdSense, yomwe ingayike ma-cookie kuti ionetse zotsatsa zoyenera. Mutha kuwongolera izi mu makonzedwe anu a zotsatsa za Google.",
-   "Alendo omwe ali m'madera omwe amafuna chilolezo adzafunsidwa ma-cookie otsatsa asanagwiritsidwe ntchito.",
-   "Ma-cookie osanthula: Google Analytics imayika ma-cookie (monga _ga) kuti iwerengere maulendo ndi kuyeza momwe tsambali limagwiritsidwira ntchito pamodzi. Mu European Economic Area, United Kingdom ndi Switzerland, ma-cookie amenewa amakhala otsekedwa poyambira."
-  ],
-  "developers": [
-   "API yathu ya mitengo ndi yaulere pa mapulojekiti ang'ono. Pangani kiyi pansipa ndipo itumizeni mu header ya x-api-key.",
-   "Ma-endpoint: /v1/overview ya mitengo yonse ndi kachitidwe, /v1/chart/SYMBOL?days=365 ya mbiri, /v1/rates ya mitengo ya ndalama.",
-   "Makiyi aulere amalola zopempha 150 pa mwezi. Mayankho amasungidwa mu cache kwakanthawi, chonde musayitane mwachangu kuposa pamenepo.",
-   "Chonde tchulani tsambali mukamaonetsa mitengo yathu."
-  ],
-  "methodology": [
-   "{site} imafalitsa mitengo ya zitsulo, mphamvu, katundu wa ulimi, ndalama za digito, zizindikiro za masheya, masheya ndi ndalama m'maiko 215 ndi zilankhulo 97. Tsambali limafotokoza komwe manambala amachokera, momwe mitengo ya m'deralo imawerengedwera, ndi momwe timasamalira kuchedwa, kuyerekeza ndi zolakwika — malamulo omwewo omwe tsambali linamangidwira.",
-   "Mitengo ya padziko lonse yoyerekeza imachokera ku ma feed a deta ya msika wa anthu onse (ma futures a msika wogulitsira ndi maumboni a spot). Mitengo ya zitsulo za mafakitale imafananizidwa ndi magwero oposa amodzi a anthu onse isanaonetsedwe, ndipo mitengo ya ndalama za digito imachokera ku deta ya msika wogulitsira wa anthu onse. Ngati feed ifotokoza mtengo wosakhala m'mipaka yoyenera ya katundu, mtengowo umakanidwa okha ndipo mtengo womaliza wotsimikiziridwa umakhalabe.",
-   "Mbiri ya mitengo imasungidwa kwamuyaya mu database yathu. Ma series a mbiri amamangidwa kuchokera ku database ya FRED ya U.S. Federal Reserve ndi kuchokera ku deta ya mitengo ya katundu ya pamwezi ya World Bank (Pink Sheet), ndipo amakulitsidwa tsiku ndi tsiku kuchokera ku ma feed omwewo omwe timasonyeza — sitijambulanso mbiri kuchokera ku tchati ya gulu lina.",
-   "Mtengo wa m'deralo ndi muyeso wa padziko lonse wosinthidwa pa mtengo wosinthira wamakono ndi kufotokozedwa mu unit yomwe imagwiritsidwa ntchito pamsika umenewo (gramu, aunsi, tola, kilo, mbiya, lita ndi zina). Golide amasinthidwa pa aunsi ya troy yeniyeni ya magalamu 31.1034768, ndipo mitengo ya karati ndi mtengo wa chitsulo choyera wowerengedwa malinga ndi kuyera (makarati 24, 21, 18 ndi 14). Mitengo yosinthira imasonkhanitsidwa pamodzi ndi mitengo yomweyo, kotero kuti nambala ya m'deralo ndi nambala yake ya padziko lonse nthawi zonse zimakhala za mphindi yomweyo.",
-   "Kwa maiko 198 timafufuza zomwe ogulitsa am'deralo ndi magwero ovomerezeka amachita ndalama kwenikweni — kuphatikiza misonkho, ndalama zopangira ndi ma premium wamba — ndi kusonyeza manambala amenewo pamodzi ndi gwero lawo. Kwa maiko otsala, ndi kwa mitengo ya mipiringidzo ndi ndalama zakale zomwe palibe nambala yofufuzidwa, timasonyeza kuyerekeza kutengera median ya maiko ofufuzidwa ndi kuyitcha kuyerekeza. Kuyerekeza sikumaperekedwa ngati mtengo wa m'deralo wofufuzidwa.",
-   "Mitengo imatsitsimutsidwa mphindi zochepa zilizonse msika uli otseguka, ndipo masamba amamangidwanso pa ndandanda yokhazikika; mu msakatuli wanu, masamba otseguka amayang'ana mtengo waposachedwa mphindi 60 zilizonse. Misika imatseka kumapeto kwa sabata ndi pa maholide, ndipo ma series ena ndi a pamwezi mwachilengedwe — mu zochitika zotero mtengo waposachedwa wopezeka umasonyezedwa ndi tsiku lake. Ngati sitingapeze mtengo, timawusonyeza ngati palibe: sitipanga mtengo, sitikuudzaza, kapena kunyamula mtengo wakale kutsogolo ndi kuwupereka ngati wamakono.",
-   "Sitimasindikiza zolosera ngati zoona. Tsamba lokhalo la zolosera patsambali limalemba zolinga za mitengo zomwe zafalitsidwa ndi mabanki ndi mabungwe otchulidwa, iliyonse ndi gwero lake ndi tsiku lomwe idayang'aniridwa. Ngati muwona cholakwika, lembani ku support@radarprice.org — zolakwika zotsimikiziridwa zimakonzedwa mu deta, ndipo chifukwa nambala iliyonse patsambali imapangidwa kuchokera ku deta imeneyo, kukonza kumeneko kumawonekera kulikonse komwe nambala imeneyo imasonyezedwa."
-  ]
- },
- "content": {
-  "gold": {
-   "about": "Golide ndi chitsulo chamtengo wapatali chomwe chimakhala ndi anthu ambiri ndipo ndi posungira mtengo mwamwambo. Mtengo wake umawerengedwa pa troy aunsi dziko lonse ndi pa gilamu kapena tola m'misika yambiri ya komweko, ndi zodzikongoletsera zogulitsidwa pa karati kuyambira 10K kufika 24K.",
-   "drivers": [
-    "Mitengo ya chiwongola dzanja ndi dola la US",
-    "Kukwera kwa mitengo ndi kusatsimikizika kwa zachuma kapena zandale",
-    "Kugula kwa mabanki akulu ndi kufunika kwa ndalama"
-   ],
-   "uses": [
-    "Zodzikongoletsera ndi mphatso",
-    "Mabala a ndalama ndi ndalama zachitsulo",
-    "Zamagetsi ndi zamano"
-   ]
+  "ui": {
+    "today": "lero",
+    "updated": "Zasinthidwa {t}",
+    "updated_label": "Zasinthidwa",
+    "wl_title": "Mndandanda owonera",
+    "wl_add": "Onjezani ku mndandanda owonera",
+    "wl_remove": "Chotsani ku mndandanda owonera",
+    "wl_empty": "Simukuwonera kalikonse panopa. Tsegulani tsamba lililonse la mtengo ndipo dinani nyenyezi kuti muwonjezere pano.",
+    "pwa_install": "Ikani Radar Price",
+    "pwa_install_line": "Onjezani pulogalamu pa chinsalu chanu choyambira kuti mufikire mwachangu.",
+    "dismiss": "Kana",
+    "app_title": "Pezani pulogalamu",
+    "app_sub": "Mitengo ya moyo, machenjezo ndi machati — pa chinsalu chanu choyambira pomwepo.",
+    "app_ios_steps": "Mu Safari, dinani chizindikiro cha Kugawana, kenako “Onjezani pa Chinsalu Choyambira”.",
+    "app_android_steps": "Mu menyu ya msakatuli (⋮), dinani “Ikani pulogalamu” kapena “Onjezani pa chinsalu choyambira”.",
+    "push_btn": "Ndidziwitseni",
+    "push_note": "Tidzatumiza chidziwitso chimodzi ku chipangizo ichi mtengo ukadutsa pomwe mukufuna. Palibe chifukwa cha akaunti kapena imelo.",
+    "push_saved": "Chenjezo lasungidwa. Tidzadziwitsa chipangizo ichi kamodzi mtengo ukadutsa pomwe mukufuna.",
+    "push_err": "Sizinatheke kusunga chenjezo. Yang'anani mtengo ndipo yesaninso.",
+    "push_denied": "Machenjezo atsekedwa. Lolani machenjezo a tsambali mu makonzedwe a msakatuli wanu, kenako yesaninso.",
+    "push_unsupported": "Msakatuli uyu sagwirizana ndi machenjezo a chipangizo.",
+    "push_mine": "Machenjezo anu a chipangizo",
+    "push_del": "Chotsani chenjezo",
+    "push_digest": "Chidule cha mitengo cha tsiku ndi tsiku",
+    "push_digest_note": "Chidziwitso chimodzi chachidule m'mawa uliwonse ndi mitengo imene mukutsatira — kapena osuntha kwambiri a tsikulo ngati mulibe machenjezo panopa.",
+    "push_digest_title": "Chidule chanu cha tsiku ndi tsiku",
+    "push_digest_body": "Mitengo panopa: {items}",
+    "delayed": "Yachedwa",
+    "per": "pa {u} iliyonse",
+    "u_gram": "gilamu",
+    "u_ounce": "aunsi",
+    "u_kilo": "kilogalamu",
+    "u_tola": "tola",
+    "u_g10": "10 gilamu",
+    "u_ton": "tani",
+    "u_barrel": "balelo",
+    "u_mmbtu": "MMBtu",
+    "u_gallon": "galoni",
+    "u_bushel": "bushel",
+    "u_lb": "paundi",
+    "u_cwt": "hundredweight",
+    "u_coin": "ndalama yachitsulo",
+    "u_point": "mapointi",
+    "global_vs_local": "Mtengo wa dziko lonse vs. wa komweko",
+    "global_price": "Mtengo wa dziko lonse",
+    "local_price": "Mtengo wa kwanuko",
+    "benchmark_reference": "Mtengo woyerekeza wa dziko lonse (wogulitsa) — wasinthidwa monga chitsanzo",
+    "local_estimate": "Kuyerekeza kwa komweko",
+    "est_retail": "Mtengo wogulitsira woyerekezedwa kuphatikiza ndalama zopangira",
+    "est_note": "Kuyerekeza kokha. Mashopu amasiyana mu misonkho, ndalama zopangira ndi malire a phindu.",
+    "karat_title": "{a} molingana ndi karati",
+    "karat": "Karati",
+    "purity": "Chiyero",
+    "price": "Mtengo",
+    "currencies_title": "Mtengo wa {a} mu ndalama zina",
+    "col_ounce": "Pa aunsi iliyonse",
+    "col_gram": "Pa gilamu iliyonse",
+    "col_24h": "24h",
+    "col_7d": "masiku 7",
+    "markets_title": "Zitsulo, mphamvu, zaulimi ndi crypto",
+    "markets_sub": "Mitengo ya moyo mu {cur}",
+    "list_title": "Mitengo ya zitsulo, mphamvu, zinthu zogulitsana ndi crypto ku {country}",
+    "list_desc": "Mitengo ya moyo ya golide, siliva, pulatinamu, mkuwa, mafuta, gasi, tirigu, khofi, ndondomeko za masheya, Bitcoin ndi zina zambiri mu {cur}.",
+    "alerts_title": "Machenjezo a mitengo",
+    "alerts_desc": "Dziwitsidwani mtengo ukafika pomwe mukufuna, pa foni yanu kapena pa imelo.",
+    "alerts_cta": "Pangani chenjezo",
+    "search_ph": "Fufuzani mwachitsanzo mtengo wa {a} ku {country}…",
+    "search_btn": "Fufuzani",
+    "search_country": "Fufuzani Dziko",
+    "r1d": "1D",
+    "r1w": "1W",
+    "r1m": "1M",
+    "r1y": "1Y",
+    "r5y": "5Y",
+    "rall": "Zonse",
+    "geo_ask": "Onetsani mitengo ya {country} mu {cur}?",
+    "geo_yes": "Inde, sinthani",
+    "geo_no": "Ayi zikomo",
+    "footer_note": "Mitengo ndi yosonyeza ndipo ingachedwe. Si upangiri wa ndalama.",
+    "about": "Zaife",
+    "privacy": "Ndondomeko ya zachinsinsi",
+    "contact": "Tilumikizane",
+    "theme": "Mawonekedwe",
+    "language": "Chilankhulo",
+    "country": "Dziko",
+    "faq_title": "Mafunso omwe amafunsidwa kawirikawiri",
+    "q1": "Kodi mtengo wa {a} ku {country} lero ndi wotani?",
+    "a1": "Mtengo wa {a} ku {country} lero ndi {p} {cur} pa {u} iliyonse. Ndi mtengo wa msika wa dziko lonse wosinthidwa ndi mtengo wakusinthanitsa waposachedwa ndipo umasinthidwa mphindi zochepa zilizonse.",
+    "a1_bench": "Mtengo wa {a} womwe ukuwonetsedwa wa {country} ndi benchmark yapadziko lonse ya wholesales yosinthidwa ndi mtengo waposachedwa wa kusinthana: {p} {cur} pa {u} iliyonse. Ndi nambala yothandizira chabe, osati mtengo wa retail wapamalo, womwe umatsimikiziridwa kwanuko.",
+    "a1_local": "Mtengo wa {a} ku {country} lero ndi {p} {cur} pa {u} iliyonse. Uwu ndi mtengo wapamalo wotsimikizidwa kuchokera ku data yovomerezeka ya mitengo yapamalo; benchmark yapadziko lonse, yosinthidwa kuti igwiritsidwe ntchito ngati chithandizo, ikuwonetsedwa padera patsamba lino.",
+    "q2": "Chifukwa chiyani mtengo wa komweko umasiyana ndi wa dziko lonse?",
+    "a2": "Mashopu amaonjezera ndalama zopangira, misonkho, misonkho yolowetsa ndi malire a phindu a ogulitsa pamwamba pa mtengo wa msika wa dziko lonse, kotero mtengo wogulitsira ku {country} nthawi zambiri umakhala wapamwamba.",
+    "q3": "Kodi mtengo umasinthidwa kangati?",
+    "a3": "Mitengo ya msika ya moyo imasinthidwa mphindi zochepa zilizonse. Mitengo yopanda chakudya cha moyo imasinthidwa ndi manja ndipo imaonetsa nthawi yake yomaliza yosinthidwa.",
+    "cs_faq1_q": "Kodi petulo ndi wamtengo wanji ku {country}?",
+    "cs_faq1_a": "Lita imodzi ya petulo (95 octane) imawerengera {petrol} ku {country} — pafupifupi {usd} madola aku US. Chiwerengerochi chimachokera ku {src}, kuyambira {date}, chosinthidwa ndi mtengo wakusinthanitsa wapanopa.",
+    "cs_faq2_q": "Kodi magetsi a panyumba ndi amtengo wanji ku {country}?",
+    "cs_faq2_a": "Mabanja ku {country} amalipira pafupifupi {elec} pa kWh iliyonse, kuphatikiza misonkho yonse ({period}; gwero: {src}).",
+    "cs_faq3_q": "Kodi Big Mac ndi yamtengo wanji ku {country}?",
+    "cs_faq3_a": "Big Mac imodzi imawerengera {price} ku {country} — pafupifupi {usd} madola aku US (ndondomeko ya Big Mac ya The Economist, {date}). Ndi njira yosavuta yoyerekezera mtengo wa moyo pakati pa mayiko.",
+    "cs_faq4_q": "Kodi mitengo imeneyi imasinthidwa kangati?",
+    "cs_faq4_a": "Mitengo ya mafuta, magetsi ndi Big Mac imasintha pang'onopang'ono, kotero imasinthidwa miyezi ingapo iliyonse — ndipo chiwerengero chilichonse chimaonetsedwa pokhapokha pamene pali gwero losindikizidwa, ndi tsiku lake ndi gwero lake zatchulidwa patsambali.",
+    "cn_faq1_q": "Kodi mtengo wa golide wa ndalama zachitsulo ku {country} lero ndi wotani?",
+    "cn_faq1_a": "Ndalama iliyonse yachitsulo pamwamba pake imawerengedwa molingana ndi golide woyera umene uli m'menemo pa mtengo wamoyo wa msika. Gilamu imodzi ya golide woyera ndi yamtengo wa {gram} ku {country} lero, ndipo tebulo limachulukitsa kulemera kwa golide woyera wa ndalama iliyonse ndi mtengo umenewo.",
+    "cn_faq2_q": "Chifukwa chiyani ogulitsa amalipiritsa kuposa mitengo yosonyezedwa pano?",
+    "cn_faq2_a": "Mitengo yatsambali imawerengera golide yekha, pa mtengo wamoyo wa msika. Mitengo ya ogulitsa imaonjezera ma-premium, ndalama zopangira ndi misonkho, kotero imakhala yapamwamba.",
+    "cn_faq3_q": "Kodi mtengo wa golide wa ndalama yachitsulo umawerengedwa bwanji?",
+    "cn_faq3_a": "Kulemera kwa ndalama kumachulukitsidwa ndi chiyero chake kuti kupezeke golide woyera umene uli m'menemo m'magilamu, ndipo kulemera kumeneko kumawerengedwa pa mtengo wa golide wamoyo pa gilamu iliyonse.",
+    "rt_faq1_q": "Kodi mtengo wakusinthanitsa dola la US ku {country} lero ndi wotani?",
+    "rt_faq1_a": "Dola imodzi ya US ndi yofanana ndi {usd} {cur} pa mtengo wa msika wapakatikati wa lero. Gwiritsani ntchito chosinthira chapamwamba kuti musinthe ndalama iliyonse pakati pa ndalama zolembedwa patsambali.",
+    "rt_faq2_q": "Kodi mtengo wakusinthanitsa wa msika wapakatikati ndi chiyani?",
+    "rt_faq2_a": "Ndi pakatikati pa mitengo yogulira ndi yogulitsira ndalama pa msika wa dziko lonse — mtengo umene mabanki amagulitsana okhaokha. Mabanki ndi mashopu osintha ndalama amaonjezera malire, kotero mtengo umene mumalandira mukasintha ndalama zenizeni umakhala wocheperako.",
+    "rt_faq3_q": "Kodi mitengo yakusinthanitsa imeneyi imasinthidwa kangati?",
+    "rt_faq3_a": "Mitengo yakusinthanitsa yatsambali ndi mitengo ya msika wapakatikati, yomasinthidwa ola lililonse.",
+    "cl_faq1_q": "Kodi ndimawerengera bwanji mtengo wa golide wanga ku {country}?",
+    "cl_faq1_a": "Lowetsani kulemera ndi karati mu chowerengera golide chapamwamba. Chimawerengera golide wanu kuchokera pa mtengo wa dziko lonse wamoyo — panopa {p} {cur} pa {u} iliyonse pa golide wa karati 24 — molingana ndi chiyero cha karati imene musankha.",
+    "cl_faq2_q": "Kodi zakat yoyenera pa golide ndi siliva ndi yotani?",
+    "cl_faq2_a": "Zakat ndi 2.5% ya mtengo, yoyenera pamene golide wanu afika pa nisab ya magilamu 85 — magilamu 595 pa siliva — ndipo mwamusunga kwa chaka chimodzi cha mwezi. Chowerengera zakat chapamwamba chimawerengera kuchokera pa mitengo ya lero. Ichi ndi chitsogozo; funsani katswiri pa nkhani yanu.",
+    "cl_faq3_q": "Chifukwa chiyani shopu imapereka zochepera mtengo wa chowerengera?",
+    "cl_faq3_a": "Chowerengera chimachokera pa mtengo wa msika wa dziko lonse wamoyo. Mashopu amalipira zochepera izi pa golide wogwiritsidwa ntchito, chifukwa amachotsa ndalama zopangira ndi malire awo a phindu.",
+    "title": "Mtengo wa {a} ku {country} lero | pa {u} iliyonse mu {cur}",
+    "desc": "Mtengo wa {a} wamoyo ku {country} mu {cur}: pa gilamu, aunsi ndi kilogalamu, chati ya mtengo ndi mtengo wa dziko lonse vs. wa komweko. Umasinthidwa mphindi zochepa zilizonse.",
+    "title_idx": "Ndondomeko ya {a} lero | mtengo wamoyo ndi chati",
+    "desc_idx": "Mtengo wa ndondomeko ya {a} wamoyo, kusintha kwa tsiku ndi tsiku ndi chati ya mtengo. Umasinthidwa mphindi zochepa zilizonse.",
+    "history_note": "Mbiri imapangidwa kuchokera ku kutseka kwa tsiku ndi tsiku.",
+    "unit_label": "Yuniti",
+    "sample_note": "Data yachitsanzo",
+    "nav_all": "Misika",
+    "nav_rates": "Ndalama",
+    "nav_calc": "Zowerengera",
+    "cat_precious": "Zitsulo zamtengo wapatali",
+    "cat_industrial": "Zitsulo za mafakitale",
+    "cat_energy": "Mphamvu",
+    "cat_agri": "Zaulimi",
+    "cat_index": "Ndondomeko za masheya",
+    "cat_crypto": "Crypto",
+    "bars_title": "Mabala ndi ndalama zachitsulo za {a}: mtengo wogulira ndi wogulitsira mu {cur}",
+    "bar_size": "Kukula kwake",
+    "bar_buy": "Gulani kwa ogulitsa",
+    "bar_sell": "Gulitsani kubwerera",
+    "bar_prem": "Premium pamwamba pa mtengo wa msika",
+    "bars_note": "Mitengo yodziwika ya ogulitsa yotengera mtengo wa dziko lonse ndi premium yodziwika. Mitengo yeniyeni imasiyana ndi shopu ndi tsiku.",
+    "used_title": "{a} wogwiritsidwa ntchito ndi wotsalira: mtengo woguliranso pa gilamu mu {cur}",
+    "used_note": "Zodzikongoletsera zogwiritsidwa ntchito nthawi zambiri zimagulidwanso pansi pa mtengo watsopano. Izi ndi zoyerekezera zodziwika.",
+    "used_col": "Kuguliranso pa gilamu iliyonse",
+    "ladder_title": "Mabala a {a} molingana ndi kulemera: mtengo wosungunuka ndi mtengo wa shopu woyerekezedwa mu {cur}",
+    "shop_title": "Kugula kwatsopano vs kugulitsa kwakale kwa {a}: mitengo ya mashopu pa gilamu mu {cur}",
+    "gp_title": "Mtengo wa gramu ya golide pa msika wa komweko ku {country}",
+    "gp_board": "Mtengo wa msika wa komweko",
+    "gp_diff": "Kusiyana ndi mtengo wa spot",
+    "gp_note_excl": "Mitengo ya pa msika siiphatikiza {term} — mtengo wopangira umene masitolo amawonjezera pa chinthu chilichonse — ndi msonkho. Kusiyana kumafananiza mtengo wa pa msika ndi mtengo wa gramu wochokera ku mtengo wa spot wa lero.",
+    "gp_note_incl": "Mitengo ya pa msika imaphatikiza {term} (mtengo wopangira). Kusiyana kumafananiza mtengo wa pa msika ndi mtengo wa gramu wochokera ku mtengo wa spot wa lero.",
+    "gp_range": "{term} wamba: {range}.",
+    "gp_faq_q": "Mtengo wa gramu ya golide pa msika wa komweko ku {country} ndi wotani?",
+    "gp_faq_a": "Mtengo wa pa msika wa gramu ya golide ya {k}K ku {country} ndi {p} {cur} pa {date} ({src}), {term} ndi msonkho zisanawonjezedwe.",
+    "cs_fuel_q": "{fuel} ndi ndalama zingati ku {country}?",
+    "cs_fuel_a": "Lita imodzi ya {fuel} ndi {price} ku {country} — pafupifupi madola a ku America {usd}. Chiwerengerochi ndi chochokera ku {src}, pa {date}, chosinthidwa pa mtengo wamakono wa kusinthana ndalama.",
+    "cs_fuel_h": "Mitengo ya mafuta ku {country} malinga ndi mtundu",
+    "an_title": "Mtengo wovomerezeka woyang'aniridwa wa {asset} ku {country}",
+    "an_line": "{label}: {price} {cur} pa {unit} ({season}). Gwero: {src}, {date}.",
+    "an_note": "Uwu ndi mtengo woyang'aniridwa ndi akuluakulu, osati mtengo wamsika. Chizindikiro chapadziko lonse pamwambapa ndi chongoyerekeza cha malonda akuluakulu chosinthidwa kuti chiyerekezedwe; si mtengo ku {country}.",
+    "an_faq_q": "Mtengo wovomerezeka wa {asset} ku {country} ndi wotani?",
+    "u_quintal": "kwintali (100 kg)",
+    "u_ardeb": "ardeb (150 kg)",
+    "kerosene": "Parafini",
+    "est_median_making": "Maziko oyerekezera a dziko lonse: ndalama zopangira zapakati {p}%.",
+    "est_median_used": "Maziko oyerekezera a dziko lonse: kuchotsera kwa golide wogwiritsidwa ntchito kwapakati {p}%.",
+    "est_size_note": "Makulidwe opanda premium yofufuzidwa (theka la aunsi, tola) amaonetsa mtengo wosungunuka wokha.",
+    "rates_title": "Mitengo yakusinthanitsa motsutsana ndi {cur}",
+    "rates_sub": "Mitengo ya msika wapakatikati, yomasinthidwa ola lililonse",
+    "rates_desc": "Mitengo yakusinthanitsa yamoyo ya ndalama zazikulu za dziko lonse motsutsana ndi {cur}, ndi chosinthira ndalama.",
+    "curr_title": "Mitengo yakusinthanitsa ya moyo — Ndalama zonse 166 motsutsana ndi USD",
+    "curr_desc": "Mitengo yakusinthanitsa ya moyo ya ndalama zonse 166 motsutsana ndi dola ya US, komanso chosinthira ndalama.",
+    "mg_add": "Add a holding",
+    "mg_asset": "Metal",
+    "mg_bar": "bar",
+    "mg_buy_cur": "Purchase currency",
+    "mg_buy_date": "Purchase date (optional)",
+    "mg_buy_price": "Purchase price (optional)",
+    "mg_cancel": "Cancel",
+    "mg_cost_unknown": "No purchase price recorded",
+    "mg_delete": "Delete",
+    "mg_desc": "Track your gold, silver, platinum and palladium holdings at live prices: total value, purchase cost and gain or loss. Stored only on your device — no account, nothing uploaded.",
+    "mg_display_cur": "Show values in",
+    "mg_edit": "Edit",
+    "mg_empty": "No holdings yet. Add your first piece of gold or silver above to see what it is worth today.",
+    "mg_export": "Export",
+    "mg_gain": "Gain / loss",
+    "mg_holdings": "Your holdings",
+    "mg_import": "Import",
+    "mg_import_err": "That file could not be read as a My Gold export.",
+    "mg_karat": "Karat",
+    "mg_label": "Label (optional)",
+    "mg_label_ph": "e.g. Grandma's bracelet",
+    "mg_melt_note": "Values use the live melt (spot) price, before dealer premiums, making charges and taxes.",
+    "mg_nav": "My Gold",
+    "mg_partial": "Some prices are unavailable, so the total covers {n} of {m} holdings.",
+    "mg_preset": "Coin / bar",
+    "mg_preset_custom": "Custom weight",
+    "mg_prices_link": "See today's shop prices for your country",
+    "mg_privacy": "Private by design: your holdings are stored only in this browser on this device. Nothing is sent to our servers and there is no account.",
+    "mg_ratio": "Gold : silver value ratio",
+    "mg_save": "Save holding",
+    "mg_tag": "What is your gold worth today? Add the pieces you own and see their live value, what you paid, and your gain or loss — updated every minute.",
+    "mg_title": "My Gold — Live Value of Your Gold & Silver Holdings",
+    "mg_total_cost": "Purchase cost",
+    "mg_total_value": "Total value",
+    "mg_unavailable": "Price unavailable",
+    "mg_unit_g": "grams",
+    "mg_unit_oz": "troy ounces",
+    "mg_weight": "Weight",
+    "rates_page_title": "Mitengo yakusinthanitsa ndalama ndi chosinthira ku {country}",
+    "conv_title": "Chosinthira ndalama",
+    "conv_amount": "Ndalama",
+    "conv_from": "Kuchokera",
+    "conv_to": "Kupita ku",
+    "conv_result": "{amount} {from} = {value} {to}",
+    "calc_page_title": "Chowerengera golide ndi chowerengera zakat ku {country}",
+    "calc_page_desc": "Werengani mtengo wa golide wanu molingana ndi kulemera ndi karati mu {cur}, ndipo yang'anani zakat pa golide ndi siliva pogwiritsa ntchito mitengo ya lero.",
+    "calc_title": "Chowerengera mtengo wa golide",
+    "calc_weight": "Kulemera",
+    "calc_unit": "Yuniti",
+    "calc_karat": "Karati",
+    "calc_value": "Mtengo woyerekezedwa",
+    "calc_note": "Zotengera mtengo wa dziko lonse. Mashopu amalipira zochepera izi pa golide wogwiritsidwa ntchito.",
+    "scrap_title": "Chowerengera golide wotsalira",
+    "scrap_discount": "Kuchotsera kwa ogulitsa %",
+    "scrap_melt": "Mtengo wosungunuka",
+    "tax_title": "Chowerengera msonkho wa golide ndi ntchito",
+    "tax_type": "Mtundu wa chinthu",
+    "tax_bullion": "Bullion (mabala ndi ndalama zachitsulo)",
+    "tax_jewelry": "Zodzikongoletsera",
+    "tax_duty": "Msonkho wolowetsa",
+    "tax_vat": "VAT / GST",
+    "tax_total": "Zonse kuphatikiza misonkho",
+    "tax_nodata": "Palibe data ya msonkho yofufuzidwa pa chosankha ichi panopa.",
+    "vat_title": "Chiwerengero cha VAT",
+    "vat_rate": "Mtengo wa VAT %",
+    "vat_mode": "Mtundu wa mtengo",
+    "vat_incl": "Muli VAT",
+    "vat_excl": "Mulibe VAT",
+    "vat_net": "Mtengo wopanda VAT",
+    "vat_gross": "Mtengo ndi VAT",
+    "zakat_title": "Zakat pa golide ndi siliva",
+    "zakat_nisab_gold": "Nisab ya golide (magilamu 85)",
+    "zakat_nisab_silver": "Nisab ya siliva (magilamu 595)",
+    "zakat_gold_g": "Golide wanu, m'magilamu (ofanana ndi 24K)",
+    "zakat_silver_g": "Siliva wanu, m'magilamu",
+    "zakat_due": "Zakat yoyenera (2.5%)",
+    "zakat_note": "Zakat imayenera pa chuma chosungidwa kwa chaka chimodzi cha mwezi pamwamba pa nisab. Ichi ndi chitsogozo, funsani katswiri pa nkhani yanu.",
+    "zakat_below": "Pansi pa nisab: palibe zakat yoyenera pa ndalama imeneyi.",
+    "related_title": "Zofufuza zotchuka",
+    "retail_basis": "Zotengera magwero a komweko {n}, zoyang'anidwa {d}.",
+    "u_share": "gawo",
+    "u_rate": "chiwerengero",
+    "u_mbf": "1,000 board feet",
+    "cat_stock": "Masheya",
+    "cat_forex": "Mapeya a ndalama",
+    "cat_construction": "Zipangizo zomangira",
+    "perf_title": "Kachitidwe",
+    "p_7d": "sabata 1",
+    "p_30d": "mwezi 1",
+    "p_90d": "miyezi 3",
+    "p_ytd": "Kuyambira pachiyambi cha chaka",
+    "p_1y": "chaka 1",
+    "p_5y": "zaka 5",
+    "range52": "Mlingo wa masabata 52",
+    "ath": "Yokwera kwambiri mu data yathu",
+    "atl": "Yotsika kwambiri mu data yathu",
+    "since": "Mbiri kuyambira {d}",
+    "about_title": "Za {a}",
+    "drivers_title": "Chimene chimayendetsa mtengo",
+    "uses_title": "Chimene chimagwiritsidwa ntchito",
+    "source_note": "Gwero: {s}. Mitengo ndi yosonyeza ndipo ingachedwe.",
+    "about_stock": "Masheya a {a} amawerengedwa mu {c}. Tsambali limaonetsa mtengo waposachedwa wochedwa, kusintha kwa lero ndi kwa nthawi zazitali, ndi mtengo womwewo wosinthidwa kukhala ndalama zina.",
+    "about_forex": "{a} imaonetsa kuchuluka kwa ndalama yachiwiri komwe yuniti imodzi ya ndalama yoyamba imagula. Mitengo imasuntha ndi mitengo ya chiwongola dzanja, kukwera kwa mitengo, malonda ndi nkhani za zachuma za mayiko onse awiri.",
+    "about_crypto": "{a} ndi cryptocurrency. Mtengo wake umakhazikitsidwa ndi malonda pa ma-exchange usiku ndi usana ndipo ukhoza kusintha mwamsanga. Tsambali limaonetsa mtengo wamoyo, kusintha kwa nthawi zosiyanasiyana ndi mtengo mu ndalama zina.",
+    "about_commodity": "{a} ndi chinthu chogulitsana. Mtengo wake umatsatira kuperekedwa, kufunika, nyengo, ndalama ndi nkhani. Tsambali limaonetsa mtengo waposachedwa, kusintha kwa nthawi zosiyanasiyana ndi mtengo mu ndalama zina.",
+    "about_index": "{a} imayeza momwe dengu la masheya limachitira. Mtengowo uli mu mapointi a ndondomeko ndipo umasuntha ndi mitengo ya masheya a makampani ake.",
+    "tail_list_title": "Masheya, crypto, mapeya a ndalama ndi zinthu zina zogulitsana",
+    "tail_list_desc": "Mitengo yamoyo ya masheya a dziko lonse, ma-cryptocurrency ambiri, mapeya a ndalama ndi zinthu zina zogulitsana, ndi machati ndi kachitidwe.",
+    "tail_title": "Mtengo wa {a} lero | mtengo wamoyo ndi chati",
+    "tail_desc": "Mtengo wa {a} wamoyo ndi chati ndi kachitidwe kwa sabata 1, mwezi 1, chaka 1 ndi zina. Umasinthidwa mphindi zochepa zilizonse.",
+    "nav_dev": "Opanga mapulogalamu",
+    "nav_compare": "Yerekezani",
+    "terms": "Migwirizano yogwiritsira ntchito",
+    "disclaimer": "Chodzikanira",
+    "cookies": "Ndondomeko ya ma-cookie",
+    "developers": "API ya opanga mapulogalamu",
+    "alert_title": "Landirani chenjezo la mtengo",
+    "alert_email": "Imelo yanu",
+    "alert_target": "Mtengo wofunidwa ({cur})",
+    "alert_above": "Ukwewera pamwamba pa",
+    "alert_below": "Ugwa pansi pa",
+    "alert_dir": "Mbali",
+    "alert_submit": "Pangani chenjezo",
+    "alert_ok": "Chenjezo lasungidwa. Tidzakutumizirani imelo kamodzi mtengo ukadutsa pomwe mukufuna.",
+    "alert_err": "Sizinatheke kusunga chenjezo. Yang'anani imelo ndi mtengo ndipo yesaninso.",
+    "alert_privacy": "Timagwiritsa ntchito imelo yanu pokhapokha potumiza chenjezo ili.",
+    "contact_title": "Titumizireni uthenga",
+    "contact_name": "Dzina lanu",
+    "contact_email": "Imelo yanu",
+    "contact_msg": "Uthenga",
+    "contact_send": "Tumizani",
+    "contact_ok": "Zikomo. Uthenga wanu watumizidwa.",
+    "contact_err": "Sizinatheke kutumiza uthenga. Chonde yesaninso nthawi ina.",
+    "dev_title": "API ya mitengo yaulere",
+    "dev_desc": "Gwiritsani ntchito mitengo yathu mu pulogalamu yanu kapena webusaiti yanu. Makiyi aulere amakwirira chinthu chilichonse chimene timatsatira ndipo ali ndi malire a zopempha 150 pa mwezi. Chonde tchulani tsambali.",
+    "dev_endpoints": "Ma-endpoint",
+    "dev_request": "Pezani kiyi ya API yaulere",
+    "dev_email": "Imelo yanu",
+    "dev_purpose": "Mudzamanga chiyani?",
+    "dev_get": "Pezani kiyi",
+    "dev_key": "Kiyi yanu ya API (isungeni panopa, imaonetsedwa kamodzi kokha)",
+    "dev_err": "Sizinatheke kupanga kiyi. Yang'anani imelo ndipo yesaninso.",
+    "dev_usage": "Tumizani kiyi mu header ya x-api-key.",
+    "cmp_title": "Yerekezani zinthu ziwiri",
+    "cmp_a": "Chinthu choyamba",
+    "cmp_b": "Chinthu chachiwiri",
+    "cmp_ratio": "Chiwerengero (choyamba chogawidwa ndi chachiwiri)",
+    "cmp_now": "Panopa",
+    "cmp_desc": "Yerekezani zinthu ziwiri zilizonse: chiwerengero pakati pawo pakapita nthawi, mwachitsanzo chiwerengero cha golide ndi siliva.",
+    "cmp_page_title": "Yerekezani mitengo ndi ziwirengero ku {country}",
+    "roi_title": "Chowerengera phindu",
+    "roi_buy": "Mtengo wogulira",
+    "roi_amount": "Kuchuluka",
+    "roi_now": "Mtengo wapanopa",
+    "roi_profit": "Phindu kapena kutayika",
+    "roi_pct": "Zobweza",
+    "units_title": "Chosinthira mayunitsi",
+    "units_value": "Mtengo",
+    "units_from": "Kuchokera",
+    "units_to": "Kupita ku",
+    "calc_tools_desc": "Zowerengera mtengo wa golide, zakat, phindu ndi mayunitsi.",
+    "nav_costs": "Zolipirira",
+    "costs_title": "Mtengo wa moyo ku {country}: mitengo ya mafuta, magetsi ndi Big Mac",
+    "costs_desc": "Mitengo yaposachedwa ya mafuta, mtengo wa magetsi a panyumba ndi mtengo wa Big Mac ku {country}, mu {cur}, ndi magwero.",
+    "fuel_h": "Mitengo ya mafuta",
+    "petrol95": "Petulo (95 octane)",
+    "diesel": "Dizilo",
+    "lpg": "LPG (autogas)",
+    "per_litre": "pa lita iliyonse",
+    "elec_h": "Magetsi a panyumba",
+    "elec_note": "Pafupifupi mtengo wa magetsi a panyumba pa kWh iliyonse kuphatikiza misonkho yonse",
+    "water_h": "Madzi a panyumba",
+    "per_m3": "pa mita ya kyubiki iliyonse (m³)",
+    "water_note": "Mtengo wa nyumba wofalitsidwa pa mita ya kyubiki iliyonse; maziko (block, zinyalala, misonkho) atchulidwa mu mzere wa gwero",
+    "cs_water_q": "Kodi madzi a panyumba ndi amtengo wanji ku {country}?",
+    "cs_water_a": "Mabanja ku {country} amalipira {water} pa mita ya kyubiki iliyonse pa mtengo wa nyumba wofalitsidwa ({period}; gwero: {src}).",
+    "lpg_cyl_h": "Silinda ya gasi yophikira ya LPG",
+    "per_cylinder": "pa silinda ya {kg} kg",
+    "lpg_cyl_note": "Mtengo wofalitsidwa wa silinda imodzi yodzadzanso ya kukula kotchulidwa; ndalama yosungira ndi kutumiza zikhoza kukhala zowonjezera",
+    "cs_lpgcyl_q": "Kodi silinda ya LPG ndi yamtengo wanji ku {country}?",
+    "cs_lpgcyl_a": "Silinda ya LPG ya {kg} kg ku {country} ndi {price} pa mtengo wofalitsidwa ({period}; gwero: {src}).",
+    "per_kwh": "pa kWh iliyonse",
+    "bigmac_h": "Mtengo wa Big Mac",
+    "bigmac_note": "Big Mac imodzi ku {country}, njira yosavuta yoyerekezera mtengo wa moyo",
+    "costs_asof": "Data kuyambira {date}",
+    "costs_source": "Gwero: {src}",
+    "costs_note": "Ziwerengerozi zimasintha pang'onopang'ono, zimasinthidwa miyezi ingapo iliyonse ndipo zimaonetsedwa pokhapokha pamene pali gwero losindikizidwa.",
+    "u_sheet": "pepala",
+    "u_m3": "mita ya kyubiki",
+    "nav_coins": "Ndalama zachitsulo ndi mayunitsi",
+    "coins_title": "Ndalama zachitsulo za golide ndi mayunitsi ku {country}: mtengo wa golide womwe uli m'menemo",
+    "coins_desc": "Mtengo wa golide womwe uli mu ndalama zachitsulo zotchuka ndi mayunitsi a golide a komweko ku {country}, mu {cur}, zotengera mtengo wa golide wamoyo.",
+    "coin_weight": "Kulemera",
+    "coin_fine": "Chiyero",
+    "coin_pure": "Golide woyera",
+    "coin_value": "Mtengo wa golide",
+    "coins_note": "Golide yekha, pa mtengo wamoyo wa msika. Mitengo ya ogulitsa imaonjezera ma-premium, ndalama zopangira ndi misonkho, kotero imakhala yapamwamba.",
+    "fc_title": "Zanenedweratu za mtengo wa golide",
+    "fc_desc": "Chimene mabanki akulu amaneneratu pa mtengo wa golide: cholinga chilichonse chosindikizidwa ndi gwero lake ndi tsiku, kusuntha komwe kukuwonetsa kuchokera pa mtengo wa lero, ndi mlingo wa golide wa masabata 52.",
+    "fc_table": "Zanenedweratu za mabanki za mtengo wa golide",
+    "fc_bank": "Banki",
+    "fc_target": "Cholinga",
+    "fc_horizon": "Nthawi",
+    "fc_published": "Zinasindikizidwa",
+    "fc_implied": "Kusuntha komwe kukuwonetsa",
+    "fc_current": "Mtengo wa golide lero",
+    "fc_note": "Kuneneratu ndi kuyerekeza kwa osindikiza pansi pa maganizo ake omwe atchulidwa, si lonjezo. Mabanki amasintha zolinga zimenezi m'chaka, ndipo kusinthako ndi mbali ya chithunzicho.",
+    "fc_context": "Golide mu nkhani yake",
+    "fc_hi52": "Yokwera kwambiri m'masabata 52",
+    "fc_lo52": "Yotsika kwambiri m'masabata 52",
+    "fc_ath": "Yokwera kwambiri kuposa nthawi zonse",
+    "fc_ytd": "Chaka chino",
+    "fc_source": "Gwero",
+    "fc_drivers": "Chimene zanenedweratu zimatengera",
+    "fc_h_end2026": "Kutha kwa 2026",
+    "fc_h_q42026": "Pafupifupi kotala yachinayi ya 2026",
+    "fc_h_end2027": "Kutha kwa 2027",
+    "fc_h_h22026": "Theka lachiwiri la 2026",
+    "fc_faq1_q": "Kodi zanenedweratu za mtengo wa golide za 2026 ndi zotani?",
+    "fc_faq1_a": "Palibe kuneneratu kumodzi. Mabanki otsatiridwa pamwamba pawo amasindikiza zolinga kuchokera pa {low} kufika pa {high} madola aku US pa aunsi iliyonse pakutha kwa 2026, chilichonse pansi pa maganizo osiyana okhudza kugula kwa mabanki akulu, mitengo ya chiwongola dzanja ndi dola.",
+    "fc_faq2_q": "Kodi zanenedweratu za mabanki za golide zimakwaniritsidwa?",
+    "fc_faq2_a": "Nthawi zambiri ayi kwenikweni. Mu 2025 zolinga za mabanki zosindikizidwa zinali pansi pomwe golide anamalizira chaka. Tengani cholinga chilichonse ngati mkhalidwe wa banki imodzi, ndipo yang'anani momwe chimasinthidwira.",
+    "dv_title": "API ya mitengo yaulere ya golide, zitsulo, crypto, zinthu zogulitsana, masheya ndi ndalama",
+    "dv_desc": "API ya JSON yaulere ndi yolipiridwa yokhala ndi mitengo yamoyo ndi mbiri ya zaka 5 ya golide, siliva, zitsulo za mafakitale, mafuta, mbewu, ma-cryptocurrency 39, masheya, ndondomeko ndi ndalama 166. Pemphani kiyi yaulere mu miniti imodzi.",
+    "dv_intro": "Gwiritsani ntchito mitengo yathu mu pulogalamu yanu, sipredishiti, bot kapena webusaiti yanu. JSON pa HTTPS, mbiri ya tsiku ndi tsiku ya zaka 5, ndalama 166. Pemphani kiyi yaulere pansipa; mapulani olipiridwa amakweza malire, ndipo Pro, Business ndi Local amatsegula magulu onse — kuphatikiza mitengo ya zitsulo za mafakitale, zaulimi, masheya ndi ndondomeko zimene ma-API ambiri sagulitsa.",
+    "dv_baseurl": "URL yoyambira",
+    "dv_spec": "Zofotokoza za OpenAPI",
+    "dv_plans": "Mapulani",
+    "dv_plan": "Pulani",
+    "dv_price": "Mtengo",
+    "dv_reqmo": "Zopempha / mwezi",
+    "dv_permin": "Pa miniti",
+    "dv_assets_col": "Zinthu",
+    "dv_maxage": "Kukula kwakukulu kwa data",
+    "dv_free_word": "Yaulere",
+    "dv_scope_starter": "Zitsulo zamtengo wapatali, crypto, mphamvu ndi ndalama",
+    "dv_scope_local": "Zinthu zonse + mitengo ya komweko molingana ndi dziko",
+    "dv_scope_all": "Zinthu zonse",
+    "dv_plans_note": "Mitengo ndi madola aku US pa mwezi ndipo ingasinthe. Makiyi aulere amafuna kuvomerezedwa; makiyi olipiridwa amayamba kugwira ntchito okhaokha ndalama zikatsimikiziridwa. Malire a bizinesi kapena apamwamba:",
+    "dv_app_note": "Mapulani olipiridwa sagulitsidwa mkati mwa pulogalamu. Kuti mulembetse kapena kukonzanso, tsegulani tsamba la opanga mapulogalamu pa webusaiti yathu — pulani yanu ndi kiyi ya API ndi zomwezo komweko.",
+    "dv_app_btn": "Tsegulani webusaiti",
+    "dv_contact_us": "tilumikizane nafe",
+    "dv_getkey": "Pezani kiyi",
+    "dv_email": "Imelo",
+    "dv_plan_label": "Pulani",
+    "dv_free_approval": "(yaulere, imafuna kuvomerezedwa)",
+    "dv_paywith": "Lipirani ndi",
+    "dv_card": "Khadi / PayPal (dziko lonse)",
+    "dv_crypto": "Crypto (USDT, BTC, ETH...)",
+    "dv_need": "Mukufuna chiyani?",
+    "dv_everything": "Zonse",
+    "dv_syms_label": "Kapena zinthu zinazake (zizindikiro zopatukana ndi koma, mwachitsanzo GOLD, SILVER, BTC)",
+    "dv_purpose": "Mudzamanga chiyani? (osati mokakamiza)",
+    "dv_req_free": "Pemphani kiyi yaulere",
+    "dv_continue": "Pitirizani ku malipiro",
+    "dv_your_request": "Pempho lanu",
+    "dv_req_id": "ID ya pempho",
+    "dv_status_code": "Khodi ya chikhalidwe",
+    "dv_check": "Yang'anani chikhalidwe",
+    "dv_approved": "Zavomerezedwa. Kiyi yanu ya API:",
+    "dv_pending": "Zikulindiridwa kuvomerezedwa. Sungani ID ya pempho lanu {id} ndi khodi ya chikhalidwe {token} kuti mudzayang'ane pambuyo pake.",
+    "dv_awaiting": "Zikulindiridwa kutsimikiziridwa kwa malipiro. Yang'aninso mu miniti.",
+    "dv_rejected": "Zakanidwa. {note}",
+    "dv_status": "Chikhalidwe: {status}",
+    "dv_notfound": "Sizinapezeke. Yang'anani ID ndi khodi.",
+    "dv_received": "Pempho lalandiridwa.",
+    "dv_wrong": "Chinachake sichinayende bwino. Chonde yesaninso.",
+    "dv_quick": "Kuyamba mwamsanga",
+    "dv_endpoint": "Endpoint",
+    "dv_returns": "Zimabweza",
+    "dv_ep_overview": "Mtengo waposachedwa, kusintha kwa tsiku ndi tsiku, kachitidwe (sabata 1 kufika zaka 5), mlingo wa masabata 52 ndi wa nthawi zonse, sparkline ya masiku 7 pa chinthu chilichonse mu mlingo wanu",
+    "dv_ep_chart": "Mbiri ya tsiku ndi tsiku (mtengo, kutsegula, yokwera, yotsika)",
+    "dv_ep_rates": "Mitengo ya ndalama 166 motsutsana ndi USD, yomasinthidwa ola lililonse",
+    "dv_ep_symbols": "Chizindikiro chilichonse ndi ngati kiyi yanu imachikwirira",
+    "dv_ep_usage": "Pulani yanu, mlingo ndi kagwiritsidwe ntchito ka lero",
+    "dv_headers_note": "Ma-header pa yankho lililonse: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Mukadutsa malire mumalandira HTTP 429. Chonde sungani mayankho mu cache ndipo tchulani tsambali.",
+    "dv_supported": "Zinthu zothandizidwa",
+    "dv_faq_title": "Mafunso omwe amafunsidwa kawirikawiri",
+    "dv_cat_precious": "Zitsulo zamtengo wapatali (golide, siliva, pulatinamu, paladiyamu)",
+    "dv_cat_industrial": "Zitsulo za mafakitale (mkuwa, nikeli, zinki, lithiyamu...)",
+    "dv_cat_energy": "Mphamvu (mafuta, gasi, mafuta oyatsa)",
+    "dv_cat_agri": "Zaulimi (tirigu, khofi, shuga...)",
+    "dv_cat_crypto": "Ma-cryptocurrency",
+    "dv_cat_stock": "Masheya",
+    "dv_cat_index": "Ndondomeko za masheya",
+    "dv_cat_forex": "Mapeya a ndalama",
+    "dv_k_precious": "zitsulo zamtengo wapatali",
+    "dv_k_industrial": "zitsulo za mafakitale",
+    "dv_k_energy": "mphamvu",
+    "dv_k_agri": "zaulimi",
+    "dv_k_crypto": "ma-cryptocurrency",
+    "dv_k_stock": "masheya",
+    "dv_k_index": "ndondomeko",
+    "dv_k_forex": "mapeya a ndalama",
+    "dv_faq1_q": "Kodi API ya mitengo ndi yaulere kwenikweni?",
+    "dv_faq1_a": "Inde. Pulani yaulere imakwirira chinthu chilichonse chimene timatsatira — kuphatikiza zinthu zogulitsana zakutali zimene ma-API ambiri a mitengo satenga konse — ndi zopempha 150 pa mwezi. Makiyi aulere amavomerezedwa ndi manja, nthawi zambiri mkati mwa tsiku limodzi, ndipo timakupemphani kuti mutchule tsambali.",
+    "dv_faq2_q": "Kodi data ndi yatsopano bwanji?",
+    "dv_faq2_a": "Ma-futures, masheya ndi ndondomeko zimasinthidwa pafupifupi mphindi 15 zilizonse, crypto yayikulu pafupifupi mu nthawi yeniyeni, ndipo zitsulo zina za mafakitale maola angapo aliwonse. Palibe pulani yomwe imapereka data ya tick-by-tick. Yankho lililonse limakhala ndi nthawi yosinthidwa.",
+    "dv_faq3_q": "Kodi ndi zinthu ziti zomwe zakwiriridwa?",
+    "dv_faq3_a": "Zinthu {n}: {list}, ndi mitengo yakusinthanitsa ya ndalama 166.",
+    "dv_faq4_q": "Kodi mapulani olipiridwa amagwira ntchito bwanji?",
+    "dv_faq4_a": "Sankhani pulani ndi magulu omwe mukufuna, lipirani ndi khadi (dziko lonse) kapena crypto, ndipo kiyi yanu idzayamba kugwira ntchito okhaokha ndalama zikatsimikiziridwa.",
+    "dv_faq5_q": "Kodi ndingapeze mitengo ya mashopu a komweko m'malo mwa mitengo ya dziko lonse yokha?",
+    "dv_faq5_a": "Inde — pulani ya Local imaonjezera data yogulitsira ya dziko lililonse kudzera pa /v1/local: misonkho ya golide ndi siliva, misonkho yolowetsa, ndalama zopangira ndi ma-premium a mabala, chilichonse ndi gwero lake lovomerezeka ndi tsiku lotsimikiziridwa, pa mayiko omwe musankha. Ambiri mwa mayikowa sagulitsidwa ndi API ina iliyonse.",
+    "dv_faq6_q": "Kodi ndingapeze data ya mbiri?",
+    "dv_faq6_a": "Inde, mbiri ya tsiku ndi tsiku yofika pafupifupi zaka 5 pa zinthu zambiri kudzera pa /v1/chart.",
+    "nw_title": "Nkhani za msika ndi chidule cha tsiku ndi tsiku",
+    "nw_desc": "Chidule cha msika cha tsiku ndi tsiku chowerengedwa kuchokera pa mitengo yamoyo, zanenedweratu za mabanki za golide, ndi mitu ya nkhani kuchokera ku World Gold Council, LBMA ndi Silver Institute.",
+    "nw_brief_h": "Chidule cha msika cha lero",
+    "share_btn": "Gawani",
+    "brief_movers": "Osuntha kwambiri",
+    "card_visit": "Pitani ku Radar Price",
+    "card_browse": "Onani mitengo yonse ya moyo",
+    "nw_brief_sub": "Zowerengedwa kuchokera pa data yathu ya mitengo — palibe maganizo, manambala okha.",
+    "nw_targets_h": "Zanenedweratu za mabanki za golide",
+    "nw_targets_sub": "Chimene mabanki akulu amalindira pa golide — zotsatiridwa ndi magwero ndi masiku.",
+    "nw_targets_link": "Tsamba lonse la zanenedweratu",
+    "nw_news_h": "Kuchokera ku mafakitale",
+    "nw_news_sub": "Mitu ya nkhani kuchokera ku World Gold Council, LBMA ndi Silver Institute, iliyonse yolumikizidwa ku gwero lake.",
+    "nw_source": "Gwero",
+    "nw_empty": "Mitu ya nkhani siikupezeka panopa — chonde yang'aninso posachedwa.",
+    "nw_updated": "Zasinthidwa {t}",
+    "ct_line": "Mzere",
+    "ct_candles": "Makandulo",
+    "chart_expand": "Kulitsani chati",
+    "chart_close": "Tulukani pa chinsalu chonse",
+    "hist_title": "Mbiri ya mitengo",
+    "hist_date": "Tsiku",
+    "hist_close": "Kutseka",
+    "hist_change": "Kusintha",
+    "cat_more": "Onetsani zambiri",
+    "cat_less": "Onetsani zochepa",
+    "app_dl_cta": "Tsitsani pulogalamu — dinani pano",
+    "app_dl_pc": "Pa kompyuta iyi",
+    "app_dl_phone": "Mtundu wa foni",
+    "app_dl_pc_steps": "Kuti muyike pa kompyuta iyi: tsegulani menyu ya msakatuli wanu ndipo sankhani “Ikani pulogalamu” — kapena dinani chizindikiro choyika kumapeto kwakumanja kwa bala ya adilesi.",
+    "app_dl_qr": "Lozani kamera ya foni yanu ku khodi kuti mupeze pulogalamu",
+    "methodology": "Njira yogwirira ntchito & magwero a deta",
+    "spec_title": "Zambiri za msika & mgwirizano",
+    "spec_venue": "Msika wogulitsira & malo",
+    "spec_size": "Kukula kwa mgwirizano",
+    "spec_hours": "Maola ogulitsira",
+    "idxfx_title": "{a} mu ndalama zina",
+    "idxfx_note": "Imatchulidwa mu mapointi. Yasinthidwa ndi mtengo wosinthana wapanthawi: 1 USD = {r}.",
+    "ni_hma_title": "Mtengo wozindikira wa HMA/HPM wa nickel wa ku Indonesia",
+    "ni_hma_note": "Unduna wa ESDM wa ku Indonesia umayika mtengo wozindikira wa HMA/HPM wa nickel kawiri pamwezi, wowerengedwa kuchokera ku maavereji a mitengo ya LME. Tsamba ili likuwonetsa mtengo wapanthawi wozikidwa pa LME: {p} {cur} pa {u} iliyonse.",
+    "pt_med_title": "Platinum yachipatala ndi ya mano",
+    "pt_med_note": "Platinum yachipatala ndi alloy ya platinum yomwe imagwiritsidwa ntchito mu zamano ndi zipangizo zachipatala. Sagulitsidwa ngati kalasi yosiyana — mtengo wake umatsatira mtengo wa spot wa platinum wapanthawi ({p} {cur} pa {u} iliyonse pano), kuphatikizapo premium yopanga yomwe opanga kapena ogulitsa amayika.",
+    "dv_mcp_title": "Seva ya MCP (ya zida za AI)",
+    "dv_mcp_intro": "Othandizira a AI ndi makasitomala ena a MCP akhoza kufunsa Radar Price mwachindunji kudzera pa Model Context Protocol (MCP). Malo omaliza amagwiritsa ntchito kiyi ya API yofanana ndi REST API, ndipo zida zonse ndi zowerenga zokha.",
+    "dv_mcp_tools": "Zida: mndandanda wa zizindikiro, kufufuza katundu, mitengo yapano, mbiri ya tsiku ndi tsiku, kutembenuza ndalama ndi mayunitsi, kuyerekeza katundu, ndi metadata ya gwero ndi kutsitsimuka kwa data.",
+    "dataset_technique": "Mitengo imasonkhanitsidwa zokha kuchokera ku masinthidwe a anthu ndi ma feed a data ya msika ndipo imatembenuzidwa pamitengo yosinthanitsa yowunikira; ziwerengero zopanda feed yamoyo zimafufuzidwa kuchokera ku gwero lovomerezeka lotchulidwa.",
+    "dataset_technique_researched": "Ziwerengero zimafufuzidwa kuchokera ku magwero ovomerezeka otchulidwa, zimayesedwa ndi buku laposachedwa la gwero lililonse, ndipo zimatembenuzidwa pamitengo yosinthanitsa yowunikira pomwe kutembenuza ndalama kumagwira ntchito.",
+    "u_litre": "lita",
+    "units_weight": "Kulemera",
+    "units_volume": "Voliyumu",
+    "fuel_tier_quota_first": "Gawo loyamba ({volume} L/mwezi)",
+    "fuel_tier_quota_second": "Gawo lachiwiri ({volume} L/mwezi)",
+    "fuel_tier_unrestricted": "Popanda malire",
+    "fuel_tier_subsidised": "Gawo lothandizidwa ndi ndalama ({volume} L/mwezi)",
+    "fuel_tier_international": "Mtengo wapadziko lonse",
+    "fuel_tier_super_premium": "Super Premium 97",
+    "fuel_tiers_note": "Magawo onse a mitengo pa lita iliyonse: {tiers}.",
+    "mb_title": "Mtengo wa {metal} pa msika wa komweko ku {country}",
+    "mb_note": "Mtengo wa bolodi pa {unit} iliyonse, osaphatikiza GST ndi mtengo wopangira. Kusiyana kumafananiza mtengo wa bolodi ndi mtengo wa lero wochokera ku spot.",
+    "gp_wedge": "Chifukwa chiyani mtengo wa bolodi umasiyana ndi spot: {why} ({date}; gwero: {src}).",
+    "gas_h": "Gasi wachilengedwe wa panyumba",
+    "gas_note": "Pafupifupi mtengo wa panyumba pa kWh iliyonse kuphatikiza misonkho, ndalama ndi VAT (kagwiritsidwe ntchito kapakati ka Eurostat, 20–200 GJ pachaka), pokhapokha mzere wa gwero utanena zina.",
+    "cs_gas_q": "Gasi wachilengedwe wa panyumba ndi ndalama zingati ku {country}?",
+    "cs_gas_a": "Mabanja ku {country} amalipira {gas} pa kWh iliyonse, kuphatikiza misonkho ({period}; gwero: {src}).",
+    "an_list_h": "Mitengo yovomerezeka yoyang'aniridwa ku {country}",
+    "disc_h": "Chidziwitso cha msika wa komweko ku {country}",
+    "elec_method": "Maziko: uwu ndi mtengo wofalitsidwa wotchulidwa mu mzere wa gwero. Mitengo ikakhala ya magawo, gawo loyamba kapena lodziwika limawonetsedwa ndi kutchedwa; banja logwiritsa ntchito 300 kWh pamwezi lingalipire mtengo weniweni wosiyana."
   },
-  "silver": {
-   "about": "Siliva ndi chitsulo chamtengo wapatali komanso chitsulo cha mafakitale. Amawerengedwa pa troy aunsi ndipo amagulitsidwa ngati mabala, ndalama zachitsulo ndi zodzikongoletsera mu chiyero monga 999, 925 ndi 800.",
-   "drivers": [
-    "Kufunika kwa mafakitale kuchokera ku ma-solar panel ndi zamagetsi",
-    "Mtengo wa golide ndi dola la US",
-    "Kufunika kwa ndalama pa mabala ndi ndalama zachitsulo"
-   ],
-   "uses": [
-    "Zodzikongoletsera ndi ziwiya za siliva",
-    "Ma-solar panel ndi zamagetsi",
-    "Mabala a ndalama ndi ndalama zachitsulo"
-   ]
+  "assets": {
+    "gold": "Golide",
+    "silver": "Siliva",
+    "platinum": "Pulatinamu",
+    "palladium": "Paladiyamu",
+    "copper": "Mkuwa",
+    "aluminum": "Aluminiyamu",
+    "nickel": "Nikeli",
+    "zinc": "Zinki",
+    "lead": "Mtovu",
+    "tin": "Tini",
+    "cobalt": "Kobalti",
+    "lithium": "Lithiyamu",
+    "uranium": "Yuraniyamu",
+    "iron-ore": "Chitsulo chosaphika",
+    "steel": "Chitsulo",
+    "wti-oil": "Mafuta a WTI osaphika",
+    "brent-oil": "Mafuta a Brent osaphika",
+    "natural-gas": "Gasi wachilengedwe",
+    "gasoline": "Petulo",
+    "heating-oil": "Mafuta owotchera",
+    "wheat": "Tirigu",
+    "corn": "Chimanga",
+    "soybeans": "Soya",
+    "rice": "Mpunga",
+    "sugar": "Shuga",
+    "coffee": "Khofi",
+    "cocoa": "Koko",
+    "cotton": "Thonje",
+    "bitcoin": "Bitcoin",
+    "ethereum": "Ethereum",
+    "bnb": "BNB",
+    "xrp": "XRP",
+    "solana": "Solana",
+    "cardano": "Cardano",
+    "dogecoin": "Dogecoin",
+    "tron": "TRON",
+    "polkadot": "Polkadot",
+    "chainlink": "Chainlink",
+    "litecoin": "Litecoin",
+    "avalanche": "Avalanche",
+    "sp500": "S&P 500",
+    "nasdaq": "Nasdaq Composite",
+    "dow-jones": "Dow Jones",
+    "ftse-100": "FTSE 100",
+    "dax": "DAX",
+    "cac-40": "CAC 40",
+    "nikkei-225": "Nikkei 225",
+    "hang-seng": "Hang Seng",
+    "shanghai": "Shanghai Composite",
+    "nifty-50": "Nifty 50",
+    "sensex": "Sensex",
+    "egx30": "EGX 30",
+    "tasi": "Tadawul All Share (TASI)",
+    "bist-100": "BIST 100",
+    "bovespa": "Bovespa",
+    "asx-200": "ASX 200",
+    "tsx": "S&P/TSX Composite",
+    "kospi": "KOSPI",
+    "euro-stoxx-50": "Euro Stoxx 50",
+    "soybean-oil": "Mafuta a soya",
+    "soybean-meal": "Chakudya cha soya",
+    "oats": "Oats",
+    "orange-juice": "Madzi a lalanje",
+    "live-cattle": "Ng'ombe zamoyo",
+    "feeder-cattle": "Ng'ombe zoweta",
+    "lean-hogs": "Nkhumba",
+    "milk": "Mkaka (Class III)",
+    "lumber": "Matabwa",
+    "coal": "Malasha (Newcastle)",
+    "tea": "Tiyi",
+    "palm-oil": "Mafuta a kanjedza",
+    "coconut-oil": "Mafuta a kokonati",
+    "sunflower-oil": "Mafuta a mpendadzuwa",
+    "rapeseed-oil": "Mafuta a rapeseed",
+    "rubber": "Rabara wachilengedwe",
+    "urea": "Feteleza wa urea",
+    "dap": "Feteleza wa DAP",
+    "potash": "Potashi (potassium chloride)",
+    "phosphate-rock": "Mwale wa phosphate",
+    "beef": "Nyama ya ng'ombe",
+    "chicken": "Nyama ya nkhuku",
+    "banana": "Nthochi",
+    "orange": "Malalanje",
+    "fish-meal": "Chakudya cha nsomba",
+    "plywood": "Plywood",
+    "sawnwood": "Matabwa odulidwa (Malaysia)",
+    "steel-hrc": "Chitsulo chokulungidwa chotentha (HRC)"
   },
-  "platinum": {
-   "about": "Pulatinamu ndi chitsulo chamtengo wapatali chosowa, cholemera chomwe chimakhala chamtengo wapamwamba pa kulemera kuposa golide m'nthawi zambiri. Amawerengedwa pa troy aunsi.",
-   "drivers": [
-    "Kufunika kuchokera ku ma-catalytic converter a magalimoto",
-    "Kuperekedwa kwa migodi, makamaka kuchokera ku South Africa ndi Russia",
-    "Kufunika kwa ndalama ndi mtengo wa golide"
-   ],
-   "uses": [
-    "Ma-catalytic converter",
-    "Zodzikongoletsera",
-    "Mafakitale a makemikolo ndi ukadaulo wa hydrogen"
-   ]
+  "kw": {
+    "price": "mtengo",
+    "today": "lero",
+    "live": "moyo",
+    "rate": "chiwerengero",
+    "per_gram": "pa gilamu",
+    "ounce": "aunsi",
+    "bar": "bala",
+    "used": "zogwiritsidwa ntchito",
+    "karat": "karati",
+    "chart": "chati",
+    "convert": "chosinthira",
+    "calculator": "chowerengera",
+    "zakat": "zakat",
+    "forecast": "zanenedweratu",
+    "futures": "ma-futures",
+    "history": "mbiri",
+    "jewelry": "zodzikongoletsera",
+    "news": "nkhani",
+    "scrap": "zotsalira",
+    "world": "dziko lapansi"
   },
-  "palladium": {
-   "about": "Paladiyamu ndi chitsulo chamtengo wapatali chosowa chomwe chimagwiritsidwa ntchito makamaka mu ma-catalytic converter a magalimoto a petulo. Amawerengedwa pa troy aunsi.",
-   "drivers": [
-    "Kupanga magalimoto ndi malamulo a mpweya wotuluka",
-    "Kuperekedwa kwa migodi kuchokera ku Russia ndi South Africa",
-    "Kulowetsa pulatinamu m'malo mwake"
-   ],
-   "uses": [
-    "Ma-catalytic converter",
-    "Zamagetsi",
-    "Zamano ndi zodzikongoletsera"
-   ]
+  "legal": {
+    "about": [
+      "{site} imaonetsa mitengo yamoyo ya golide, siliva, zitsulo zina, mphamvu, mbewu, masheya, ndondomeko, ma-cryptocurrency ndi ndalama mu ndalama yanu, pa mayiko ambiri ndi zilankhulo zambiri.",
+      "Mitengo imachokera ku chakudya cha data ya msika wa anthu ndipo imasinthidwa mphindi zochepa zilizonse. Mitengo ina imasinthidwa kuchokera pa masamba a anthu kapena ndi manja ndipo imaonetsa gwero lake.",
+      "Zoyerekezera zogulitsira za komweko zimaonjezera misonkho yodziwika, ndalama zopangira ndi ma-premium a ogulitsa pa mtengo wa dziko lonse, ndi magwero ndi tsiku zosonyezedwa. Ndi zoyerekezera, si ma-quotation.",
+      "Timaperekanso zowerengera mtengo wa golide, zakat, phindu ndi mayunitsi, chosinthira ndalama ndi machenjezo a mitengo."
+    ],
+    "privacy": [
+      "Radar Price imaperekedwa ndi Radar Price. Tsambali lilibe ma-akaunti kapena kulowa. Ngati mugwiritsa ntchito fomu yolumikizana, kukhazikitsa chenjezo la mtengo kapena kupempha kiyi ya API, timasunga zambiri zomwe mumatipatsa (monga adilesi yanu ya imelo) pokhapokha kuti tigwiritse ntchito mbali imeneyo. Zosankha zanu za chilankhulo, dziko ndi mawonekedwe zimasungidwa mu msakatuli wanu.",
+      "Zotsatsa, zikaloleka, zimaperekedwa ndi Google AdSense, yomwe ingagwiritse ntchito ma-cookie kuti ionetse zotsatsa zoyenera. Mutha kuwongolera izi mu makonzedwe anu a zotsatsa za Google.",
+      "Timawerengera maulendo ndi chowerengera chathu cha mbali yoyamba. Pa ulendo uliwonse wa tsamba timasunga njira ya tsamba yokha, dzina la tsamba lotumizira, dziko, mtundu wa chipangizo ndi chilankhulo. Chowerengera ichi sichimasunga ma-adilesi a IP, ma-cookie kapena chilichonse chomwe chimakudziwitsani, ndipo ziwerengerozi zimagwiritsidwa ntchito pamodzi pokhapokha kuti ziwongolere tsambali.",
+      "Timagwiritsa ntchito Google Analytics kuti timvetse, pamodzi, momwe alendo amagwiritsira ntchito tsambali. Google Analytics imasonkhanitsa data yogwiritsira ntchito monga masamba ochezera, malo pafupifupi, ndi mtundu wa chipangizo ndi msakatuli, ndipo imayika ma-cookie kaamba ka ichi, pansi pa ndondomeko yake ya zachinsinsi ya Google. Mu European Economic Area, United Kingdom ndi Switzerland, kusunga kwa kusanthula ndi kutsatsa kumakhala kotsekedwa poyambira. Sitigwiritsa ntchito data iyi kuti tidziwe alendo payekha, ndipo mutha kusiya nthawi iliyonse ndi chowonjezera cha msakatuli cha Google Analytics opt-out.",
+      "Mauthenga olumikizana amalembanso adilesi ya netiweki yomwe anatumizidwa kuchokera, kuti tiyankhe ndi kupewa nkhanza. Mutha kutipempha kuti tichotse data yanu nthawi iliyonse — onani tsamba lochotsa data."
+    ],
+    "contact": [
+      "Mafunso, kukonza kapena zopempha za mgwirizano: tilembereni pa support@radarprice.org kapena gwiritsani ntchito fomu ili pansipa.",
+      "Ngati muwona mtengo wolakwika, tiwuzeni chinthucho, dzikolo ndi komwe munawona mtengo wolondola."
+    ],
+    "terms": [
+      "Pogwiritsa ntchito {site} mukuvomereza migwirizano iyi. Tsambali limaperekedwa kaamba ka chidziwitso chonse.",
+      "Mitengo, machati ndi zoyerekezera ndi zosonyeza, zingachedwe kapena kulakwika, ndipo siziyenera kugwiritsidwa ntchito ngati maziko okha a malonda kapena kugula.",
+      "Simukuloledwa kukopera data yambiri kapena kuigulitsanso. Kuti mupeze mwaokha gwiritsani ntchito API yathu yaulere ndipo tchulani tsambali.",
+      "Titha kusintha kapena kuyimitsa mbali iliyonse ya utumiki nthawi iliyonse ndipo sitili ndi udindo pa kutayika kuchokera pakugwiritsa ntchito kwake.",
+      "Utumiki umaperekedwa ndi Radar Price.",
+      "Ngati mugula pulani ya API yolipiridwa ndipo muiletsa, timabwezera mbali yosagwiritsidwa ntchito ya nthawi yamakono molingana ndi masiku osagwiritsidwa ntchito; tsiku lomwe muletsa limawerengedwa ngati tsiku logwiritsidwa ntchito. Izi sizigwira ntchito ngati pulani idachotsedwa kaamba kophwanya migwirizano iyi."
+    ],
+    "disclaimer": [
+      "{site} si broker, banki kapena mlangizi wa zachuma ndipo sapereka upangiri wa ndalama.",
+      "Zoyerekezera zogulitsira za komweko, ma-premium a mabala ndi ziwerengero zoguliranso ndi zoyerekezera zomangidwa kuchokera ku magwero a anthu. Mashopu amasiyana, tsimikizani mtengo nthawi zonse ndi ogulitsa.",
+      "Kachitidwe ka kale sikuneneratu zotsatira za m'tsogolo. Kuika ndalama mu zitsulo, masheya ndi ma-cryptocurrency kuli ndi chiopsezo, kuphatikiza kutaya ndalama zomwe zaikidwa."
+    ],
+    "cookies": [
+      "Timagwiritsa ntchito kusunga kwa msakatuli komwe kumafunika pokhapokha kuti tikumbukire chilankhulo chanu, dziko ndi mawonekedwe anu.",
+      "Zotsatsa, zikaloleka, zimaperekedwa ndi Google AdSense, yomwe ingayike ma-cookie kuti ionetse zotsatsa zoyenera. Mutha kuwongolera izi mu makonzedwe anu a zotsatsa za Google.",
+      "Alendo omwe ali m'madera omwe amafuna chilolezo adzafunsidwa ma-cookie otsatsa asanagwiritsidwe ntchito.",
+      "Ma-cookie osanthula: Google Analytics imayika ma-cookie (monga _ga) kuti iwerengere maulendo ndi kuyeza momwe tsambali limagwiritsidwira ntchito pamodzi. Mu European Economic Area, United Kingdom ndi Switzerland, ma-cookie amenewa amakhala otsekedwa poyambira."
+    ],
+    "developers": [
+      "API yathu ya mitengo ndi yaulere pa mapulojekiti ang'ono. Pangani kiyi pansipa ndipo itumizeni mu header ya x-api-key.",
+      "Ma-endpoint: /v1/overview ya mitengo yonse ndi kachitidwe, /v1/chart/SYMBOL?days=365 ya mbiri, /v1/rates ya mitengo ya ndalama.",
+      "Makiyi aulere amalola zopempha 150 pa mwezi. Mayankho amasungidwa mu cache kwakanthawi, chonde musayitane mwachangu kuposa pamenepo.",
+      "Chonde tchulani tsambali mukamaonetsa mitengo yathu."
+    ],
+    "methodology": [
+      "{site} imafalitsa mitengo ya zitsulo, mphamvu, katundu wa ulimi, ndalama za digito, zizindikiro za masheya, masheya ndi ndalama m'maiko 215 ndi zilankhulo 97. Tsambali limafotokoza komwe manambala amachokera, momwe mitengo ya m'deralo imawerengedwera, ndi momwe timasamalira kuchedwa, kuyerekeza ndi zolakwika — malamulo omwewo omwe tsambali linamangidwira.",
+      "Mitengo ya padziko lonse yoyerekeza imachokera ku ma feed a deta ya msika wa anthu onse (ma futures a msika wogulitsira ndi maumboni a spot). Mitengo ya zitsulo za mafakitale imafananizidwa ndi magwero oposa amodzi a anthu onse isanaonetsedwe, ndipo mitengo ya ndalama za digito imachokera ku deta ya msika wogulitsira wa anthu onse. Ngati feed ifotokoza mtengo wosakhala m'mipaka yoyenera ya katundu, mtengowo umakanidwa okha ndipo mtengo womaliza wotsimikiziridwa umakhalabe.",
+      "Mbiri ya mitengo imasungidwa kwamuyaya mu database yathu.",
+      "Mtengo wa m'deralo ndi muyeso wa padziko lonse wosinthidwa pa mtengo wosinthira wamakono ndi kufotokozedwa mu unit yomwe imagwiritsidwa ntchito pamsika umenewo (gramu, aunsi, tola, kilo, mbiya, lita ndi zina). Golide amasinthidwa pa aunsi ya troy yeniyeni ya magalamu 31.1034768, ndipo mitengo ya karati ndi mtengo wa chitsulo choyera wowerengedwa malinga ndi kuyera (makarati 24, 21, 18 ndi 14). Mitengo yosinthira imasonkhanitsidwa pamodzi ndi mitengo yomweyo, kotero kuti nambala ya m'deralo ndi nambala yake ya padziko lonse nthawi zonse zimakhala za mphindi yomweyo.",
+      "Kwa maiko 198 timafufuza zomwe ogulitsa am'deralo ndi magwero ovomerezeka amachita ndalama kwenikweni — kuphatikiza misonkho, ndalama zopangira ndi ma premium wamba — ndi kusonyeza manambala amenewo pamodzi ndi gwero lawo. Kwa maiko otsala, ndi kwa mitengo ya mipiringidzo ndi ndalama zakale zomwe palibe nambala yofufuzidwa, timasonyeza kuyerekeza kutengera median ya maiko ofufuzidwa ndi kuyitcha kuyerekeza. Kuyerekeza sikumaperekedwa ngati mtengo wa m'deralo wofufuzidwa.",
+      "Mitengo imatsitsimutsidwa mphindi zochepa zilizonse msika uli otseguka, ndipo masamba amamangidwanso pa ndandanda yokhazikika; mu msakatuli wanu, masamba otseguka amayang'ana mtengo waposachedwa mphindi 60 zilizonse. Misika imatseka kumapeto kwa sabata ndi pa maholide, ndipo ma series ena ndi a pamwezi mwachilengedwe — mu zochitika zotero mtengo waposachedwa wopezeka umasonyezedwa ndi tsiku lake. Ngati sitingapeze mtengo, timawusonyeza ngati palibe: sitipanga mtengo, sitikuudzaza, kapena kunyamula mtengo wakale kutsogolo ndi kuwupereka ngati wamakono.",
+      "Sitimasindikiza zolosera ngati zoona. Tsamba lokhalo la zolosera patsambali limalemba zolinga za mitengo zomwe zafalitsidwa ndi mabanki ndi mabungwe otchulidwa, iliyonse ndi gwero lake ndi tsiku lomwe idayang'aniridwa. Ngati muwona cholakwika, lembani ku support@radarprice.org — zolakwika zotsimikiziridwa zimakonzedwa mu deta, ndipo chifukwa nambala iliyonse patsambali imapangidwa kuchokera ku deta imeneyo, kukonza kumeneko kumawonekera kulikonse komwe nambala imeneyo imasonyezedwa."
+    ]
   },
-  "copper": {
-   "about": "Mkuwa ndi chitsulo cha mafakitale choyezera. Mtengo wake umawerengedwa pa tani ndipo umawonedwa ngati chizindikiro cha umoyo wa zachuma za dziko lonse.",
-   "drivers": [
-    "Kufunika kwa zomangira ndi zopanga, makamaka ku China",
-    "Kuperekedwa kwa migodi ndi katundu wosungidwa",
-    "Dola la US ndi ndondomeko ya malonda"
-   ],
-   "uses": [
-    "Mawaya amagetsi ndi ma-gridi amagetsi",
-    "Zomangira ndi mapaipi",
-    "Magalimoto amagetsi ndi mphamvu zongowonjezeranso"
-   ]
-  },
-  "aluminum": {
-   "about": "Aluminiyamu ndi chitsulo chopepuka, chogwiritsidwa ntchito kwambiri chopangidwa kuchokera ku bauxite ndi magetsi ambiri. Mtengo wake umawerengedwa pa tani.",
-   "drivers": [
-    "Ndalama za mphamvu zosungunulira",
-    "Kufunika kuchokera ku magalimoto, kupakira ndi zomangira",
-    "Kupanga ku China ndi misonkho ya malonda"
-   ],
-   "uses": [
-    "Kupakira ndi zitini",
-    "Magalimoto ndi ndege",
-    "Zomangira"
-   ]
-  },
-  "nickel": {
-   "about": "Nikeli ndi chitsulo chogwiritsidwa ntchito popanga chitsulo chosachita dzimbiri ndi mabatire. Mtengo wake umawerengedwa pa tani pa London Metal Exchange.",
-   "drivers": [
-    "Kufunika kwa chitsulo chosachita dzimbiri",
-    "Kufunika kwa mabatire a magalimoto amagetsi",
-    "Kuperekedwa kuchokera ku Indonesia ndi Philippines"
-   ],
-   "uses": [
-    "Chitsulo chosachita dzimbiri",
-    "Mabatire",
-    "Ma-alloy"
-   ]
-  },
-  "zinc": {
-   "about": "Zinki imagwiritsidwa ntchito makamaka kukuta chitsulo kuti chisachite dzimbiri. Mtengo wake umawerengedwa pa tani.",
-   "drivers": [
-    "Kufunika kwa chitsulo ndi zomangira",
-    "Kuperekedwa kwa migodi ndi zotuluka za zosungunulira",
-    "Mitengo ya mphamvu ku Europe ndi China"
-   ],
-   "uses": [
-    "Kukuta chitsulo",
-    "Mkuwa wachikasu ndi ma-alloy",
-    "Mabatire"
-   ]
-  },
-  "lead": {
-   "about": "Mtovu ndi chitsulo cholemera chomwe chimagwiritsidwa ntchito makamaka mu mabatire a magalimoto. Mtengo wake umawerengedwa pa tani.",
-   "drivers": [
-    "Kufunika kwa magalimoto ndi mabatire",
-    "Kuperekedwa mwa kubwezeretsanso",
-    "Zotuluka za migodi ndi malamulo a zachilengedwe"
-   ],
-   "uses": [
-    "Mabatire a magalimoto",
-    "Kuteteza ku ma radiation",
-    "Zingwe ndi ma-alloy"
-   ]
-  },
-  "tin": {
-   "about": "Tini ndi chitsulo chosowa chomwe chimagwiritsidwa ntchito makamaka ngati solder mu zamagetsi. Mtengo wake umawerengedwa pa tani.",
-   "drivers": [
-    "Kufunika kwa zamagetsi ndi ma-chip",
-    "Kuperekedwa kwa migodi kuchokera ku Indonesia, Myanmar ndi Peru",
-    "Katundu wosungidwa ndi malamulo a malonda"
-   ],
-   "uses": [
-    "Solder ya zamagetsi",
-    "Zitini za chakudya",
-    "Makemikolo"
-   ]
-  },
-  "cobalt": {
-   "about": "Kobalti ndi chitsulo cha mabatire chokumbidwa makamaka ku Democratic Republic of the Congo. Mtengo wake umawerengedwa pa tani.",
-   "drivers": [
-    "Kufunika kwa magalimoto amagetsi ndi mabatire",
-    "Kuperekedwa kwa migodi ya Congo ndi malamulo otumizira kunja",
-    "Kusintha kwa kemikolo ya mabatire"
-   ],
-   "uses": [
-    "Mabatire",
-    "Ma-superalloy",
-    "Maginito"
-   ]
-  },
-  "lithium": {
-   "about": "Lithium carbonate ndi chinthu chachikulu chopangira mabatire obwezeretsanso. Mtengo wosonyezedwa ndi wa carbonate wa mulingo wa batire ku China, wosinthidwa kukhala madola aku US pa tani.",
-   "drivers": [
-    "Kugulitsidwa kwa magalimoto amagetsi",
-    "Kuperekedwa kwa migodi yatsopano ndi zoyenga",
-    "Ndondomeko ya boma pa mabatire"
-   ],
-   "uses": [
-    "Mabatire a magalimoto amagetsi",
-    "Mafoni ndi ma-laptop",
-    "Kusunga mphamvu"
-   ]
-  },
-  "uranium": {
-   "about": "Yuraniyamu ndi mafuta a mafakitale a mphamvu za nyukiliya. Mtengo wake umawerengedwa mu madola aku US pa paundi ya U3O8.",
-   "drivers": [
-    "Kuyambiranso kwa mafakitale a nyukiliya ndi ma-reactor atsopano",
-    "Zotuluka za migodi, makamaka kuchokera ku Kazakhstan ndi Canada",
-    "Kusunga kwa boma ndi zilango"
-   ],
-   "uses": [
-    "Mphamvu za nyukiliya",
-    "Ma-isotope a zachipatala"
-   ]
-  },
-  "iron-ore": {
-   "about": "Chitsulo chosaphika ndi chinthu chachikulu chopangira chitsulo. Mtengo wosonyezedwa ndi wa chitsulo cha 62% chotumizidwa ku China, pa tani.",
-   "drivers": [
-    "Kupanga chitsulo ku China",
-    "Kuperekedwa kuchokera ku Australia ndi Brazil",
-    "Kugwiritsa ntchito ndalama pa katundu ndi zomangira"
-   ],
-   "uses": [
-    "Kupanga chitsulo"
-   ]
-  },
-  "steel": {
-   "about": "Chitsulo ndi alloy ya chitsulo yogwiritsidwa ntchito pafupifupi mu mafakitale onse. Mtengo wosonyezedwa ndi wa rebar ya chitsulo ku China, wosinthidwa kukhala madola aku US pa tani.",
-   "drivers": [
-    "Kufunika kwa zomangira",
-    "Ndalama za chitsulo chosaphika ndi malasha oyaka",
-    "Malire a boma pa zotuluka"
-   ],
-   "uses": [
-    "Nyumba ndi milatho",
-    "Magalimoto ndi makina"
-   ]
-  },
-  "steel-hrc": {
-   "about": "Khoyilo ya chitsulo chokuzidwa chotentha ndi chinthu cha chitsulo chosalala chomwe chimagwiritsidwa ntchito popanga. Mtengo wosonyezedwa ndi wotumizidwa ku US Midwest pa tani.",
-   "drivers": [
-    "Kufunika kwa US kuchokera ku magalimoto ndi zomangira",
-    "Misonkho yolowetsa ndi mpikisano",
-    "Ndalama za zipangizo zosaphika ndi mphamvu"
-   ],
-   "uses": [
-    "Magalimoto ndi zipangizo za panyumba",
-    "Mapaipi ndi zomangira"
-   ]
-  },
-  "lumber": {
-   "about": "Ma-futures a matabwa amatsatira mtengo wa matabwa ofewa ogwiritsidwa ntchito pomanga nyumba, owerengedwa pa mapazi a board 1,000.",
-   "drivers": [
-    "Kuyamba kwa nyumba ndi mitengo ya mortgage",
-    "Zotuluka za macheka ndi moto wa m'thengo",
-    "Misonkho ya malonda pakati pa US ndi Canada"
-   ],
-   "uses": [
-    "Zomangira nyumba",
-    "Mipando ndi kupakira"
-   ]
-  },
-  "wti-oil": {
-   "about": "WTI ndi muyeso wa US wa mafuta osaphika, owerengedwa pa balelo ndipo amatumizidwa ku Cushing, Oklahoma.",
-   "drivers": [
-    "Zisankho za OPEC ndi zopanga za US",
-    "Kukula kwa zachuma za dziko lonse",
-    "Katundu wosungidwa, zandale za dziko ndi dola la US"
-   ],
-   "uses": [
-    "Petulo, dizilo ndi mafuta a ndege",
-    "Mapulasitiki ndi makemikolo"
-   ]
-  },
-  "brent-oil": {
-   "about": "Brent ndi muyeso wa dziko lonse wa mafuta osaphika, owerengedwa pa balelo, ndipo umayika mtengo wa mafuta ambiri ogulitsidwa kunja kwa US.",
-   "drivers": [
-    "Zisankho zopanga za OPEC+",
-    "Kufunika kwa dziko lonse, makamaka kuchokera ku China ndi India",
-    "Mikangano ndi zilango m'madera opanga"
-   ],
-   "uses": [
-    "Petulo, dizilo ndi mafuta a ndege",
-    "Mapulasitiki ndi makemikolo"
-   ]
-  },
-  "natural-gas": {
-   "about": "Gasi wachilengedwe amawerengedwa pano ngati mtengo wa US Henry Hub pa MMBtu. Amagwiritsidwa ntchito powotcha, kupanga magetsi ndi mafakitale.",
-   "drivers": [
-    "Nyengo ndi kufunika kowotcha",
-    "Milimo yosungira ndi yopanga",
-    "Kutumiza kunja kwa gasi wachilengedwe wamadzi"
-   ],
-   "uses": [
-    "Kupanga magetsi",
-    "Kuwotcha ndi kuphika panyumba",
-    "Feteleza ndi makemikolo"
-   ]
-  },
-  "gasoline": {
-   "about": "Ma-futures a petulo amatsatira mitengo ya petulo yogulitsidwa kwambiri mu madola aku US pa galoni.",
-   "drivers": [
-    "Mtengo wa mafuta osaphika",
-    "Zotuluka za zoyenga ndi nyengo yoyendetsa",
-    "Katundu wosungidwa ndi malamulo"
-   ],
-   "uses": [
-    "Mafuta a galimoto"
-   ]
-  },
-  "heating-oil": {
-   "about": "Ma-futures a mafuta owotchera amatsatira dizilo yogulitsidwa kwambiri ndi mafuta owotchera mu madola aku US pa galoni.",
-   "drivers": [
-    "Mtengo wa mafuta osaphika",
-    "Nyengo ya chisanu",
-    "Kufunika kwa dizilo kuchokera ku magalimoto akulu ndi mafakitale"
-   ],
-   "uses": [
-    "Kuwotcha panyumba",
-    "Mafuta a dizilo"
-   ]
-  },
-  "wheat": {
-   "about": "Tirigu ndi chakudya chimodzi chachikulu cha dziko lonse. Mtengo umawerengedwa pa bushel pa exchange ya Chicago.",
-   "drivers": [
-    "Nyengo m'madera akulu olima",
-    "Kutumiza kunja kuchokera ku Russia, Ukraine, US ndi EU",
-    "Katundu wosungidwa, mitengo ya mphamvu ndi dola la US"
-   ],
-   "uses": [
-    "Buledi, pasta ndi ufa",
-    "Chakudya cha ziweto"
-   ]
-  },
-  "corn": {
-   "about": "Chimanga ndi chakudya chachikulu ndi mbewu ya chakudya cha ziweto ndi gwero la ethanol. Mtengo umawerengedwa pa bushel pa exchange ya Chicago.",
-   "drivers": [
-    "Zokolola za US ndi Brazil",
-    "Kufunika kwa ethanol ndi chakudya cha ziweto",
-    "Nyengo ndi kutumiza kunja"
-   ],
-   "uses": [
-    "Chakudya cha ziweto",
-    "Mafuta a ethanol",
-    "Chakudya ndi masirapu"
-   ]
-  },
-  "soybeans": {
-   "about": "Soya amapangidwa kukhala mafuta ndi chakudya. Mtengo umawerengedwa pa bushel pa exchange ya Chicago.",
-   "drivers": [
-    "Mbewu za US, Brazil ndi Argentina",
-    "Kufunika kolowetsa kwa China",
-    "Ndondomeko ya biofuel"
-   ],
-   "uses": [
-    "Mafuta ophikira",
-    "Chakudya cha ziweto",
-    "Biodiesel"
-   ]
-  },
-  "rice": {
-   "about": "Mpunga wosaphika ndi chakudya chofunika kwa anthu mabiliyoni. Mtengo umawerengedwa pa hundredweight pa exchange ya Chicago.",
-   "drivers": [
-    "Mikhalidwe ya monsoon ndi zokolola ku Asia",
-    "Malamulo otumizira kunja a India, Thailand ndi Vietnam",
-    "Katundu wosungidwa ndi mitengo ya chakudya"
-   ],
-   "uses": [
-    "Chakudya"
-   ]
-  },
-  "sugar": {
-   "about": "Ma-futures a shuga wosaphika amatsatira mtengo wa dziko lonse wa shuga, owerengedwa mu madola aku US pa paundi.",
-   "drivers": [
-    "Zokolola za nzimbe za Brazil ndi India",
-    "Kufunika kwa ethanol ku Brazil",
-    "Nyengo ndi ndalama"
-   ],
-   "uses": [
-    "Chakudya ndi zakumwa",
-    "Ethanol"
-   ]
-  },
-  "coffee": {
-   "about": "Ma-futures a khofi wa Arabica amatsatira mtengo wa dziko lonse wa nyemba za khofi, owerengedwa mu madola aku US pa paundi.",
-   "drivers": [
-    "Nyengo ku Brazil ndi Colombia",
-    "Katundu wosungidwa ndi kutumiza kunja",
-    "Ndalama ndi kufunika"
-   ],
-   "uses": [
-    "Zakumwa za khofi"
-   ]
-  },
-  "cocoa": {
-   "about": "Ma-futures a koko amatsatira mtengo wa nyemba za koko, owerengedwa mu madola aku US pa tani.",
-   "drivers": [
-    "Zokolola ku Ivory Coast ndi Ghana",
-    "Matenda ndi nyengo",
-    "Kufunika kwa chokoleti"
-   ],
-   "uses": [
-    "Chokoleti ndi maswiti",
-    "Zodzikongoletsera thupi"
-   ]
-  },
-  "cotton": {
-   "about": "Ma-futures a thonje amatsatira mtengo wa dziko lonse wa thonje losaphika, owerengedwa mu madola aku US pa paundi.",
-   "drivers": [
-    "Nyengo ku US, India ndi China",
-    "Kufunika kwa nsalu",
-    "Mitengo ya mafuta ndi ndalama"
-   ],
-   "uses": [
-    "Zovala ndi nsalu"
-   ]
-  },
-  "bitcoin": {
-   "about": "Bitcoin ndi cryptocurrency yoyamba ndi yayikulu kwambiri. Imagulitsana usiku ndi usana pa ma-exchange ndipo kuchuluka kwake kuli ndi malire a ndalama zachitsulo mamiliyoni 21.",
-   "drivers": [
-    "Kufunika kwa oyika ndalama ndi kuyenda kwa ETF",
-    "Mitengo ya chiwongola dzanja ndi kufuna chiopsezo",
-    "Kuwongolera ndi nkhani"
-   ]
-  },
-  "ethereum": {
-   "about": "Ethereum ndi blockchain ya makontrakiti anzeru ndi mapulogalamu, ndipo ndalama yake, ether, ndi cryptocurrency yachiwiri yayikulu.",
-   "drivers": [
-    "Kugwiritsa ntchito mapulogalamu a Ethereum",
-    "Kukweza netiweki ndi zolipira",
-    "Malingaliro a msika"
-   ]
-  },
-  "bnb": {
-   "about": "BNB ndi ndalama ya BNB Chain ndi dongosolo la exchange ya Binance.",
-   "drivers": [
-    "Ntchito ya exchange ndi zolipira",
-    "Kuwotcha ma-token",
-    "Kuwongolera"
-   ]
-  },
-  "xrp": {
-   "about": "XRP ndi cryptocurrency yogwiritsidwa ntchito polipira mwachangu mayiko osiyanasiyana pa XRP Ledger.",
-   "drivers": [
-    "Nkhani za khothi ndi zowongolera",
-    "Mgwirizano wa mabanki ndi zolipira",
-    "Malingaliro a msika"
-   ]
-  },
-  "solana": {
-   "about": "Solana ndi blockchain yachangu ya mapulogalamu ndi zolipira, ndipo SOL ndi ndalama yake.",
-   "drivers": [
-    "Ntchito ya mapulogalamu ndi ma-token",
-    "Kudalirika kwa netiweki",
-    "Malingaliro a msika"
-   ]
-  },
-  "cardano": {
-   "about": "Cardano ndi blockchain ya proof-of-stake, ndipo ADA ndi ndalama yake.",
-   "drivers": [
-    "Kupita patsogolo kwa chitukuko",
-    "Staking",
-    "Malingaliro a msika"
-   ]
-  },
-  "dogecoin": {
-   "about": "Dogecoin inayamba ngati ndalama yanthabwala ndipo inakhala imodzi mwa ma-cryptocurrency ogulitsidwa kwambiri.",
-   "drivers": [
-    "Chisamaliro cha malo ochezera",
-    "Malingaliro a msika",
-    "Kuvomereza zolipira"
-   ]
-  },
-  "tron": {
-   "about": "TRON ndi blockchain yogwiritsidwa ntchito kwambiri potumiza ma-stablecoin, ndipo TRX ndi ndalama yake.",
-   "drivers": [
-    "Ntchito yotumiza ma-stablecoin",
-    "Zolipira za netiweki",
-    "Malingaliro a msika"
-   ]
-  },
-  "polkadot": {
-   "about": "Polkadot imalumikiza ma-blockchain ambiri, ndipo DOT ndi ndalama yake.",
-   "drivers": [
-    "Chitukuko cha netiweki",
-    "Staking",
-    "Malingaliro a msika"
-   ]
-  },
-  "chainlink": {
-   "about": "Chainlink imapereka data ya dziko lenileni ku ma-blockchain, ndipo LINK ndi ndalama yake.",
-   "drivers": [
-    "Kugwiritsidwa ntchito ndi mapulogalamu ena",
-    "Migwirizano",
-    "Malingaliro a msika"
-   ]
-  },
-  "litecoin": {
-   "about": "Litecoin ndi imodzi mwa ma-cryptocurrency akale kwambiri, yopangidwa kaamba ka zolipira zachangu kuposa Bitcoin.",
-   "drivers": [
-    "Mtengo wa Bitcoin",
-    "Kuvomereza zolipira",
-    "Malingaliro a msika"
-   ]
-  },
-  "avalanche": {
-   "about": "Avalanche ndi pulatifomu ya blockchain yachangu, ndipo AVAX ndi ndalama yake.",
-   "drivers": [
-    "Ntchito ya mapulogalamu",
-    "Kukweza netiweki",
-    "Malingaliro a msika"
-   ]
-  },
-  "sp500": {
-   "about": "S&P 500 imatsatira makampani 500 akulu aku US ndipo ndi muyeso waukulu wa msika wa masheya aku US.",
-   "drivers": [
-    "Zopeza za makampani",
-    "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
-    "Nkhani za zachuma ndi zandale"
-   ]
-  },
-  "nasdaq": {
-   "about": "Nasdaq Composite imatsatira masheya masauzande olembedwa pa Nasdaq, ndi kulemera kwakukulu kwa makampani aukadaulo.",
-   "drivers": [
-    "Zopeza za makampani",
-    "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
-    "Nkhani za zachuma ndi zandale"
-   ]
-  },
-  "dow-jones": {
-   "about": "Dow Jones Industrial Average imatsatira makampani akulu 30 aku US.",
-   "drivers": [
-    "Zopeza za makampani",
-    "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
-    "Nkhani za zachuma ndi zandale"
-   ]
-  },
-  "ftse-100": {
-   "about": "FTSE 100 imatsatira makampani 100 akulu olembedwa ku London.",
-   "drivers": [
-    "Zopeza za makampani",
-    "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
-    "Nkhani za zachuma ndi zandale"
-   ]
-  },
-  "dax": {
-   "about": "DAX imatsatira makampani akulu 40 aku Germany olembedwa ku Frankfurt.",
-   "drivers": [
-    "Zopeza za makampani",
-    "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
-    "Nkhani za zachuma ndi zandale"
-   ]
-  },
-  "cac-40": {
-   "about": "CAC 40 imatsatira makampani akulu 40 olembedwa ku Paris.",
-   "drivers": [
-    "Zopeza za makampani",
-    "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
-    "Nkhani za zachuma ndi zandale"
-   ]
-  },
-  "nikkei-225": {
-   "about": "Nikkei 225 imatsatira makampani akulu 225 olembedwa ku Tokyo.",
-   "drivers": [
-    "Zopeza za makampani",
-    "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
-    "Nkhani za zachuma ndi zandale"
-   ]
-  },
-  "hang-seng": {
-   "about": "Hang Seng Index imatsatira makampani akulu olembedwa ku Hong Kong.",
-   "drivers": [
-    "Zopeza za makampani",
-    "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
-    "Nkhani za zachuma ndi zandale"
-   ]
-  },
-  "shanghai": {
-   "about": "Shanghai Composite imatsatira masheya onse olembedwa pa Shanghai Stock Exchange.",
-   "drivers": [
-    "Zopeza za makampani",
-    "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
-    "Nkhani za zachuma ndi zandale"
-   ]
-  },
-  "nifty-50": {
-   "about": "Nifty 50 imatsatira makampani akulu 50 pa National Stock Exchange ya India.",
-   "drivers": [
-    "Zopeza za makampani",
-    "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
-    "Nkhani za zachuma ndi zandale"
-   ]
-  },
-  "sensex": {
-   "about": "Sensex imatsatira makampani akulu 30 pa Bombay Stock Exchange.",
-   "drivers": [
-    "Zopeza za makampani",
-    "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
-    "Nkhani za zachuma ndi zandale"
-   ]
-  },
-  "egx30": {
-   "about": "EGX 30 imatsatira makampani 30 ogwira ntchito kwambiri pa Egyptian Exchange.",
-   "drivers": [
-    "Zopeza za makampani",
-    "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
-    "Nkhani za zachuma ndi zandale"
-   ]
-  },
-  "tasi": {
-   "about": "Tadawul All Share Index imatsatira makampani onse olembedwa pa msika wa masheya wa Saudi.",
-   "drivers": [
-    "Zopeza za makampani",
-    "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
-    "Nkhani za zachuma ndi zandale"
-   ]
-  },
-  "bist-100": {
-   "about": "BIST 100 imatsatira makampani 100 akulu pa Borsa Istanbul.",
-   "drivers": [
-    "Zopeza za makampani",
-    "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
-    "Nkhani za zachuma ndi zandale"
-   ]
-  },
-  "bovespa": {
-   "about": "Bovespa imatsatira makampani akulu pa exchange ya B3 ya Brazil.",
-   "drivers": [
-    "Zopeza za makampani",
-    "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
-    "Nkhani za zachuma ndi zandale"
-   ]
-  },
-  "asx-200": {
-   "about": "ASX 200 imatsatira makampani 200 akulu pa exchange ya Australia.",
-   "drivers": [
-    "Zopeza za makampani",
-    "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
-    "Nkhani za zachuma ndi zandale"
-   ]
-  },
-  "tsx": {
-   "about": "S&P/TSX Composite imatsatira makampani akulu pa Toronto Stock Exchange.",
-   "drivers": [
-    "Zopeza za makampani",
-    "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
-    "Nkhani za zachuma ndi zandale"
-   ]
-  },
-  "kospi": {
-   "about": "KOSPI imatsatira masheya onse wamba pa Korea Exchange.",
-   "drivers": [
-    "Zopeza za makampani",
-    "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
-    "Nkhani za zachuma ndi zandale"
-   ]
-  },
-  "euro-stoxx-50": {
-   "about": "Euro Stoxx 50 imatsatira makampani akulu 50 a dera la euro.",
-   "drivers": [
-    "Zopeza za makampani",
-    "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
-    "Nkhani za zachuma ndi zandale"
-   ]
+  "content": {
+    "gold": {
+      "about": "Golide ndi chitsulo chamtengo wapatali chomwe chimakhala ndi anthu ambiri ndipo ndi posungira mtengo mwamwambo. Mtengo wake umawerengedwa pa troy aunsi dziko lonse ndi pa gilamu kapena tola m'misika yambiri ya komweko, ndi zodzikongoletsera zogulitsidwa pa karati kuyambira 10K kufika 24K.",
+      "drivers": [
+        "Mitengo ya chiwongola dzanja ndi dola la US",
+        "Kukwera kwa mitengo ndi kusatsimikizika kwa zachuma kapena zandale",
+        "Kugula kwa mabanki akulu ndi kufunika kwa ndalama"
+      ],
+      "uses": [
+        "Zodzikongoletsera ndi mphatso",
+        "Mabala a ndalama ndi ndalama zachitsulo",
+        "Zamagetsi ndi zamano"
+      ]
+    },
+    "silver": {
+      "about": "Siliva ndi chitsulo chamtengo wapatali komanso chitsulo cha mafakitale. Amawerengedwa pa troy aunsi ndipo amagulitsidwa ngati mabala, ndalama zachitsulo ndi zodzikongoletsera mu chiyero monga 999, 925 ndi 800.",
+      "drivers": [
+        "Kufunika kwa mafakitale kuchokera ku ma-solar panel ndi zamagetsi",
+        "Mtengo wa golide ndi dola la US",
+        "Kufunika kwa ndalama pa mabala ndi ndalama zachitsulo"
+      ],
+      "uses": [
+        "Zodzikongoletsera ndi ziwiya za siliva",
+        "Ma-solar panel ndi zamagetsi",
+        "Mabala a ndalama ndi ndalama zachitsulo"
+      ]
+    },
+    "platinum": {
+      "about": "Pulatinamu ndi chitsulo chamtengo wapatali chosowa, cholemera chomwe chimakhala chamtengo wapamwamba pa kulemera kuposa golide m'nthawi zambiri. Amawerengedwa pa troy aunsi.",
+      "drivers": [
+        "Kufunika kuchokera ku ma-catalytic converter a magalimoto",
+        "Kuperekedwa kwa migodi, makamaka kuchokera ku South Africa ndi Russia",
+        "Kufunika kwa ndalama ndi mtengo wa golide"
+      ],
+      "uses": [
+        "Ma-catalytic converter",
+        "Zodzikongoletsera",
+        "Mafakitale a makemikolo ndi ukadaulo wa hydrogen"
+      ]
+    },
+    "palladium": {
+      "about": "Paladiyamu ndi chitsulo chamtengo wapatali chosowa chomwe chimagwiritsidwa ntchito makamaka mu ma-catalytic converter a magalimoto a petulo. Amawerengedwa pa troy aunsi.",
+      "drivers": [
+        "Kupanga magalimoto ndi malamulo a mpweya wotuluka",
+        "Kuperekedwa kwa migodi kuchokera ku Russia ndi South Africa",
+        "Kulowetsa pulatinamu m'malo mwake"
+      ],
+      "uses": [
+        "Ma-catalytic converter",
+        "Zamagetsi",
+        "Zamano ndi zodzikongoletsera"
+      ]
+    },
+    "copper": {
+      "about": "Mkuwa ndi chitsulo cha mafakitale choyezera. Mtengo wake umawerengedwa pa tani ndipo umawonedwa ngati chizindikiro cha umoyo wa zachuma za dziko lonse.",
+      "drivers": [
+        "Kufunika kwa zomangira ndi zopanga, makamaka ku China",
+        "Kuperekedwa kwa migodi ndi katundu wosungidwa",
+        "Dola la US ndi ndondomeko ya malonda"
+      ],
+      "uses": [
+        "Mawaya amagetsi ndi ma-gridi amagetsi",
+        "Zomangira ndi mapaipi",
+        "Magalimoto amagetsi ndi mphamvu zongowonjezeranso"
+      ]
+    },
+    "aluminum": {
+      "about": "Aluminiyamu ndi chitsulo chopepuka, chogwiritsidwa ntchito kwambiri chopangidwa kuchokera ku bauxite ndi magetsi ambiri. Mtengo wake umawerengedwa pa tani.",
+      "drivers": [
+        "Ndalama za mphamvu zosungunulira",
+        "Kufunika kuchokera ku magalimoto, kupakira ndi zomangira",
+        "Kupanga ku China ndi misonkho ya malonda"
+      ],
+      "uses": [
+        "Kupakira ndi zitini",
+        "Magalimoto ndi ndege",
+        "Zomangira"
+      ]
+    },
+    "nickel": {
+      "about": "Nikeli ndi chitsulo chogwiritsidwa ntchito popanga chitsulo chosachita dzimbiri ndi mabatire. Mtengo wake umawerengedwa pa tani pa London Metal Exchange.",
+      "drivers": [
+        "Kufunika kwa chitsulo chosachita dzimbiri",
+        "Kufunika kwa mabatire a magalimoto amagetsi",
+        "Kuperekedwa kuchokera ku Indonesia ndi Philippines"
+      ],
+      "uses": [
+        "Chitsulo chosachita dzimbiri",
+        "Mabatire",
+        "Ma-alloy"
+      ]
+    },
+    "zinc": {
+      "about": "Zinki imagwiritsidwa ntchito makamaka kukuta chitsulo kuti chisachite dzimbiri. Mtengo wake umawerengedwa pa tani.",
+      "drivers": [
+        "Kufunika kwa chitsulo ndi zomangira",
+        "Kuperekedwa kwa migodi ndi zotuluka za zosungunulira",
+        "Mitengo ya mphamvu ku Europe ndi China"
+      ],
+      "uses": [
+        "Kukuta chitsulo",
+        "Mkuwa wachikasu ndi ma-alloy",
+        "Mabatire"
+      ]
+    },
+    "lead": {
+      "about": "Mtovu ndi chitsulo cholemera chomwe chimagwiritsidwa ntchito makamaka mu mabatire a magalimoto. Mtengo wake umawerengedwa pa tani.",
+      "drivers": [
+        "Kufunika kwa magalimoto ndi mabatire",
+        "Kuperekedwa mwa kubwezeretsanso",
+        "Zotuluka za migodi ndi malamulo a zachilengedwe"
+      ],
+      "uses": [
+        "Mabatire a magalimoto",
+        "Kuteteza ku ma radiation",
+        "Zingwe ndi ma-alloy"
+      ]
+    },
+    "tin": {
+      "about": "Tini ndi chitsulo chosowa chomwe chimagwiritsidwa ntchito makamaka ngati solder mu zamagetsi. Mtengo wake umawerengedwa pa tani.",
+      "drivers": [
+        "Kufunika kwa zamagetsi ndi ma-chip",
+        "Kuperekedwa kwa migodi kuchokera ku Indonesia, Myanmar ndi Peru",
+        "Katundu wosungidwa ndi malamulo a malonda"
+      ],
+      "uses": [
+        "Solder ya zamagetsi",
+        "Zitini za chakudya",
+        "Makemikolo"
+      ]
+    },
+    "cobalt": {
+      "about": "Kobalti ndi chitsulo cha mabatire chokumbidwa makamaka ku Democratic Republic of the Congo. Mtengo wake umawerengedwa pa tani.",
+      "drivers": [
+        "Kufunika kwa magalimoto amagetsi ndi mabatire",
+        "Kuperekedwa kwa migodi ya Congo ndi malamulo otumizira kunja",
+        "Kusintha kwa kemikolo ya mabatire"
+      ],
+      "uses": [
+        "Mabatire",
+        "Ma-superalloy",
+        "Maginito"
+      ]
+    },
+    "lithium": {
+      "about": "Lithium carbonate ndi chinthu chachikulu chopangira mabatire obwezeretsanso. Mtengo wosonyezedwa ndi wa carbonate wa mulingo wa batire ku China, wosinthidwa kukhala madola aku US pa tani.",
+      "drivers": [
+        "Kugulitsidwa kwa magalimoto amagetsi",
+        "Kuperekedwa kwa migodi yatsopano ndi zoyenga",
+        "Ndondomeko ya boma pa mabatire"
+      ],
+      "uses": [
+        "Mabatire a magalimoto amagetsi",
+        "Mafoni ndi ma-laptop",
+        "Kusunga mphamvu"
+      ]
+    },
+    "uranium": {
+      "about": "Yuraniyamu ndi mafuta a mafakitale a mphamvu za nyukiliya. Mtengo wake umawerengedwa mu madola aku US pa paundi ya U3O8.",
+      "drivers": [
+        "Kuyambiranso kwa mafakitale a nyukiliya ndi ma-reactor atsopano",
+        "Zotuluka za migodi, makamaka kuchokera ku Kazakhstan ndi Canada",
+        "Kusunga kwa boma ndi zilango"
+      ],
+      "uses": [
+        "Mphamvu za nyukiliya",
+        "Ma-isotope a zachipatala"
+      ]
+    },
+    "iron-ore": {
+      "about": "Chitsulo chosaphika ndi chinthu chachikulu chopangira chitsulo. Mtengo wosonyezedwa ndi wa chitsulo cha 62% chotumizidwa ku China, pa tani.",
+      "drivers": [
+        "Kupanga chitsulo ku China",
+        "Kuperekedwa kuchokera ku Australia ndi Brazil",
+        "Kugwiritsa ntchito ndalama pa katundu ndi zomangira"
+      ],
+      "uses": [
+        "Kupanga chitsulo"
+      ]
+    },
+    "steel": {
+      "about": "Chitsulo ndi alloy ya chitsulo yogwiritsidwa ntchito pafupifupi mu mafakitale onse. Mtengo wosonyezedwa ndi wa rebar ya chitsulo ku China, wosinthidwa kukhala madola aku US pa tani.",
+      "drivers": [
+        "Kufunika kwa zomangira",
+        "Ndalama za chitsulo chosaphika ndi malasha oyaka",
+        "Malire a boma pa zotuluka"
+      ],
+      "uses": [
+        "Nyumba ndi milatho",
+        "Magalimoto ndi makina"
+      ]
+    },
+    "steel-hrc": {
+      "about": "Khoyilo ya chitsulo chokuzidwa chotentha ndi chinthu cha chitsulo chosalala chomwe chimagwiritsidwa ntchito popanga. Mtengo wosonyezedwa ndi wotumizidwa ku US Midwest pa tani.",
+      "drivers": [
+        "Kufunika kwa US kuchokera ku magalimoto ndi zomangira",
+        "Misonkho yolowetsa ndi mpikisano",
+        "Ndalama za zipangizo zosaphika ndi mphamvu"
+      ],
+      "uses": [
+        "Magalimoto ndi zipangizo za panyumba",
+        "Mapaipi ndi zomangira"
+      ]
+    },
+    "lumber": {
+      "about": "Ma-futures a matabwa amatsatira mtengo wa matabwa ofewa ogwiritsidwa ntchito pomanga nyumba, owerengedwa pa mapazi a board 1,000.",
+      "drivers": [
+        "Kuyamba kwa nyumba ndi mitengo ya mortgage",
+        "Zotuluka za macheka ndi moto wa m'thengo",
+        "Misonkho ya malonda pakati pa US ndi Canada"
+      ],
+      "uses": [
+        "Zomangira nyumba",
+        "Mipando ndi kupakira"
+      ]
+    },
+    "wti-oil": {
+      "about": "WTI ndi muyeso wa US wa mafuta osaphika, owerengedwa pa balelo ndipo amatumizidwa ku Cushing, Oklahoma.",
+      "drivers": [
+        "Zisankho za OPEC ndi zopanga za US",
+        "Kukula kwa zachuma za dziko lonse",
+        "Katundu wosungidwa, zandale za dziko ndi dola la US"
+      ],
+      "uses": [
+        "Petulo, dizilo ndi mafuta a ndege",
+        "Mapulasitiki ndi makemikolo"
+      ]
+    },
+    "brent-oil": {
+      "about": "Brent ndi muyeso wa dziko lonse wa mafuta osaphika, owerengedwa pa balelo, ndipo umayika mtengo wa mafuta ambiri ogulitsidwa kunja kwa US.",
+      "drivers": [
+        "Zisankho zopanga za OPEC+",
+        "Kufunika kwa dziko lonse, makamaka kuchokera ku China ndi India",
+        "Mikangano ndi zilango m'madera opanga"
+      ],
+      "uses": [
+        "Petulo, dizilo ndi mafuta a ndege",
+        "Mapulasitiki ndi makemikolo"
+      ]
+    },
+    "natural-gas": {
+      "about": "Gasi wachilengedwe amawerengedwa pano ngati mtengo wa US Henry Hub pa MMBtu. Amagwiritsidwa ntchito powotcha, kupanga magetsi ndi mafakitale.",
+      "drivers": [
+        "Nyengo ndi kufunika kowotcha",
+        "Milimo yosungira ndi yopanga",
+        "Kutumiza kunja kwa gasi wachilengedwe wamadzi"
+      ],
+      "uses": [
+        "Kupanga magetsi",
+        "Kuwotcha ndi kuphika panyumba",
+        "Feteleza ndi makemikolo"
+      ]
+    },
+    "gasoline": {
+      "about": "Ma-futures a petulo amatsatira mitengo ya petulo yogulitsidwa kwambiri mu madola aku US pa galoni.",
+      "drivers": [
+        "Mtengo wa mafuta osaphika",
+        "Zotuluka za zoyenga ndi nyengo yoyendetsa",
+        "Katundu wosungidwa ndi malamulo"
+      ],
+      "uses": [
+        "Mafuta a galimoto"
+      ]
+    },
+    "heating-oil": {
+      "about": "Ma-futures a mafuta owotchera amatsatira dizilo yogulitsidwa kwambiri ndi mafuta owotchera mu madola aku US pa galoni.",
+      "drivers": [
+        "Mtengo wa mafuta osaphika",
+        "Nyengo ya chisanu",
+        "Kufunika kwa dizilo kuchokera ku magalimoto akulu ndi mafakitale"
+      ],
+      "uses": [
+        "Kuwotcha panyumba",
+        "Mafuta a dizilo"
+      ]
+    },
+    "wheat": {
+      "about": "Tirigu ndi chakudya chimodzi chachikulu cha dziko lonse. Mtengo umawerengedwa pa bushel pa exchange ya Chicago.",
+      "drivers": [
+        "Nyengo m'madera akulu olima",
+        "Kutumiza kunja kuchokera ku Russia, Ukraine, US ndi EU",
+        "Katundu wosungidwa, mitengo ya mphamvu ndi dola la US"
+      ],
+      "uses": [
+        "Buledi, pasta ndi ufa",
+        "Chakudya cha ziweto"
+      ]
+    },
+    "corn": {
+      "about": "Chimanga ndi chakudya chachikulu ndi mbewu ya chakudya cha ziweto ndi gwero la ethanol. Mtengo umawerengedwa pa bushel pa exchange ya Chicago.",
+      "drivers": [
+        "Zokolola za US ndi Brazil",
+        "Kufunika kwa ethanol ndi chakudya cha ziweto",
+        "Nyengo ndi kutumiza kunja"
+      ],
+      "uses": [
+        "Chakudya cha ziweto",
+        "Mafuta a ethanol",
+        "Chakudya ndi masirapu"
+      ]
+    },
+    "soybeans": {
+      "about": "Soya amapangidwa kukhala mafuta ndi chakudya. Mtengo umawerengedwa pa bushel pa exchange ya Chicago.",
+      "drivers": [
+        "Mbewu za US, Brazil ndi Argentina",
+        "Kufunika kolowetsa kwa China",
+        "Ndondomeko ya biofuel"
+      ],
+      "uses": [
+        "Mafuta ophikira",
+        "Chakudya cha ziweto",
+        "Biodiesel"
+      ]
+    },
+    "rice": {
+      "about": "Mpunga wosaphika ndi chakudya chofunika kwa anthu mabiliyoni. Mtengo umawerengedwa pa hundredweight pa exchange ya Chicago.",
+      "drivers": [
+        "Mikhalidwe ya monsoon ndi zokolola ku Asia",
+        "Malamulo otumizira kunja a India, Thailand ndi Vietnam",
+        "Katundu wosungidwa ndi mitengo ya chakudya"
+      ],
+      "uses": [
+        "Chakudya"
+      ]
+    },
+    "sugar": {
+      "about": "Ma-futures a shuga wosaphika amatsatira mtengo wa dziko lonse wa shuga, owerengedwa mu madola aku US pa paundi.",
+      "drivers": [
+        "Zokolola za nzimbe za Brazil ndi India",
+        "Kufunika kwa ethanol ku Brazil",
+        "Nyengo ndi ndalama"
+      ],
+      "uses": [
+        "Chakudya ndi zakumwa",
+        "Ethanol"
+      ]
+    },
+    "coffee": {
+      "about": "Ma-futures a khofi wa Arabica amatsatira mtengo wa dziko lonse wa nyemba za khofi, owerengedwa mu madola aku US pa paundi.",
+      "drivers": [
+        "Nyengo ku Brazil ndi Colombia",
+        "Katundu wosungidwa ndi kutumiza kunja",
+        "Ndalama ndi kufunika"
+      ],
+      "uses": [
+        "Zakumwa za khofi"
+      ]
+    },
+    "cocoa": {
+      "about": "Ma-futures a koko amatsatira mtengo wa nyemba za koko, owerengedwa mu madola aku US pa tani.",
+      "drivers": [
+        "Zokolola ku Ivory Coast ndi Ghana",
+        "Matenda ndi nyengo",
+        "Kufunika kwa chokoleti"
+      ],
+      "uses": [
+        "Chokoleti ndi maswiti",
+        "Zodzikongoletsera thupi"
+      ]
+    },
+    "cotton": {
+      "about": "Ma-futures a thonje amatsatira mtengo wa dziko lonse wa thonje losaphika, owerengedwa mu madola aku US pa paundi.",
+      "drivers": [
+        "Nyengo ku US, India ndi China",
+        "Kufunika kwa nsalu",
+        "Mitengo ya mafuta ndi ndalama"
+      ],
+      "uses": [
+        "Zovala ndi nsalu"
+      ]
+    },
+    "bitcoin": {
+      "about": "Bitcoin ndi cryptocurrency yoyamba ndi yayikulu kwambiri. Imagulitsana usiku ndi usana pa ma-exchange ndipo kuchuluka kwake kuli ndi malire a ndalama zachitsulo mamiliyoni 21.",
+      "drivers": [
+        "Kufunika kwa oyika ndalama ndi kuyenda kwa ETF",
+        "Mitengo ya chiwongola dzanja ndi kufuna chiopsezo",
+        "Kuwongolera ndi nkhani"
+      ]
+    },
+    "ethereum": {
+      "about": "Ethereum ndi blockchain ya makontrakiti anzeru ndi mapulogalamu, ndipo ndalama yake, ether, ndi cryptocurrency yachiwiri yayikulu.",
+      "drivers": [
+        "Kugwiritsa ntchito mapulogalamu a Ethereum",
+        "Kukweza netiweki ndi zolipira",
+        "Malingaliro a msika"
+      ]
+    },
+    "bnb": {
+      "about": "BNB ndi ndalama ya BNB Chain ndi dongosolo la exchange ya Binance.",
+      "drivers": [
+        "Ntchito ya exchange ndi zolipira",
+        "Kuwotcha ma-token",
+        "Kuwongolera"
+      ]
+    },
+    "xrp": {
+      "about": "XRP ndi cryptocurrency yogwiritsidwa ntchito polipira mwachangu mayiko osiyanasiyana pa XRP Ledger.",
+      "drivers": [
+        "Nkhani za khothi ndi zowongolera",
+        "Mgwirizano wa mabanki ndi zolipira",
+        "Malingaliro a msika"
+      ]
+    },
+    "solana": {
+      "about": "Solana ndi blockchain yachangu ya mapulogalamu ndi zolipira, ndipo SOL ndi ndalama yake.",
+      "drivers": [
+        "Ntchito ya mapulogalamu ndi ma-token",
+        "Kudalirika kwa netiweki",
+        "Malingaliro a msika"
+      ]
+    },
+    "cardano": {
+      "about": "Cardano ndi blockchain ya proof-of-stake, ndipo ADA ndi ndalama yake.",
+      "drivers": [
+        "Kupita patsogolo kwa chitukuko",
+        "Staking",
+        "Malingaliro a msika"
+      ]
+    },
+    "dogecoin": {
+      "about": "Dogecoin inayamba ngati ndalama yanthabwala ndipo inakhala imodzi mwa ma-cryptocurrency ogulitsidwa kwambiri.",
+      "drivers": [
+        "Chisamaliro cha malo ochezera",
+        "Malingaliro a msika",
+        "Kuvomereza zolipira"
+      ]
+    },
+    "tron": {
+      "about": "TRON ndi blockchain yogwiritsidwa ntchito kwambiri potumiza ma-stablecoin, ndipo TRX ndi ndalama yake.",
+      "drivers": [
+        "Ntchito yotumiza ma-stablecoin",
+        "Zolipira za netiweki",
+        "Malingaliro a msika"
+      ]
+    },
+    "polkadot": {
+      "about": "Polkadot imalumikiza ma-blockchain ambiri, ndipo DOT ndi ndalama yake.",
+      "drivers": [
+        "Chitukuko cha netiweki",
+        "Staking",
+        "Malingaliro a msika"
+      ]
+    },
+    "chainlink": {
+      "about": "Chainlink imapereka data ya dziko lenileni ku ma-blockchain, ndipo LINK ndi ndalama yake.",
+      "drivers": [
+        "Kugwiritsidwa ntchito ndi mapulogalamu ena",
+        "Migwirizano",
+        "Malingaliro a msika"
+      ]
+    },
+    "litecoin": {
+      "about": "Litecoin ndi imodzi mwa ma-cryptocurrency akale kwambiri, yopangidwa kaamba ka zolipira zachangu kuposa Bitcoin.",
+      "drivers": [
+        "Mtengo wa Bitcoin",
+        "Kuvomereza zolipira",
+        "Malingaliro a msika"
+      ]
+    },
+    "avalanche": {
+      "about": "Avalanche ndi pulatifomu ya blockchain yachangu, ndipo AVAX ndi ndalama yake.",
+      "drivers": [
+        "Ntchito ya mapulogalamu",
+        "Kukweza netiweki",
+        "Malingaliro a msika"
+      ]
+    },
+    "sp500": {
+      "about": "S&P 500 imatsatira makampani 500 akulu aku US ndipo ndi muyeso waukulu wa msika wa masheya aku US.",
+      "drivers": [
+        "Zopeza za makampani",
+        "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
+        "Nkhani za zachuma ndi zandale"
+      ]
+    },
+    "nasdaq": {
+      "about": "Nasdaq Composite imatsatira masheya masauzande olembedwa pa Nasdaq, ndi kulemera kwakukulu kwa makampani aukadaulo.",
+      "drivers": [
+        "Zopeza za makampani",
+        "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
+        "Nkhani za zachuma ndi zandale"
+      ]
+    },
+    "dow-jones": {
+      "about": "Dow Jones Industrial Average imatsatira makampani akulu 30 aku US.",
+      "drivers": [
+        "Zopeza za makampani",
+        "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
+        "Nkhani za zachuma ndi zandale"
+      ]
+    },
+    "ftse-100": {
+      "about": "FTSE 100 imatsatira makampani 100 akulu olembedwa ku London.",
+      "drivers": [
+        "Zopeza za makampani",
+        "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
+        "Nkhani za zachuma ndi zandale"
+      ]
+    },
+    "dax": {
+      "about": "DAX imatsatira makampani akulu 40 aku Germany olembedwa ku Frankfurt.",
+      "drivers": [
+        "Zopeza za makampani",
+        "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
+        "Nkhani za zachuma ndi zandale"
+      ]
+    },
+    "cac-40": {
+      "about": "CAC 40 imatsatira makampani akulu 40 olembedwa ku Paris.",
+      "drivers": [
+        "Zopeza za makampani",
+        "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
+        "Nkhani za zachuma ndi zandale"
+      ]
+    },
+    "nikkei-225": {
+      "about": "Nikkei 225 imatsatira makampani akulu 225 olembedwa ku Tokyo.",
+      "drivers": [
+        "Zopeza za makampani",
+        "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
+        "Nkhani za zachuma ndi zandale"
+      ]
+    },
+    "hang-seng": {
+      "about": "Hang Seng Index imatsatira makampani akulu olembedwa ku Hong Kong.",
+      "drivers": [
+        "Zopeza za makampani",
+        "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
+        "Nkhani za zachuma ndi zandale"
+      ]
+    },
+    "shanghai": {
+      "about": "Shanghai Composite imatsatira masheya onse olembedwa pa Shanghai Stock Exchange.",
+      "drivers": [
+        "Zopeza za makampani",
+        "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
+        "Nkhani za zachuma ndi zandale"
+      ]
+    },
+    "nifty-50": {
+      "about": "Nifty 50 imatsatira makampani akulu 50 pa National Stock Exchange ya India.",
+      "drivers": [
+        "Zopeza za makampani",
+        "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
+        "Nkhani za zachuma ndi zandale"
+      ]
+    },
+    "sensex": {
+      "about": "Sensex imatsatira makampani akulu 30 pa Bombay Stock Exchange.",
+      "drivers": [
+        "Zopeza za makampani",
+        "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
+        "Nkhani za zachuma ndi zandale"
+      ]
+    },
+    "egx30": {
+      "about": "EGX 30 imatsatira makampani 30 ogwira ntchito kwambiri pa Egyptian Exchange.",
+      "drivers": [
+        "Zopeza za makampani",
+        "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
+        "Nkhani za zachuma ndi zandale"
+      ]
+    },
+    "tasi": {
+      "about": "Tadawul All Share Index imatsatira makampani onse olembedwa pa msika wa masheya wa Saudi.",
+      "drivers": [
+        "Zopeza za makampani",
+        "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
+        "Nkhani za zachuma ndi zandale"
+      ]
+    },
+    "bist-100": {
+      "about": "BIST 100 imatsatira makampani 100 akulu pa Borsa Istanbul.",
+      "drivers": [
+        "Zopeza za makampani",
+        "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
+        "Nkhani za zachuma ndi zandale"
+      ]
+    },
+    "bovespa": {
+      "about": "Bovespa imatsatira makampani akulu pa exchange ya B3 ya Brazil.",
+      "drivers": [
+        "Zopeza za makampani",
+        "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
+        "Nkhani za zachuma ndi zandale"
+      ]
+    },
+    "asx-200": {
+      "about": "ASX 200 imatsatira makampani 200 akulu pa exchange ya Australia.",
+      "drivers": [
+        "Zopeza za makampani",
+        "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
+        "Nkhani za zachuma ndi zandale"
+      ]
+    },
+    "tsx": {
+      "about": "S&P/TSX Composite imatsatira makampani akulu pa Toronto Stock Exchange.",
+      "drivers": [
+        "Zopeza za makampani",
+        "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
+        "Nkhani za zachuma ndi zandale"
+      ]
+    },
+    "kospi": {
+      "about": "KOSPI imatsatira masheya onse wamba pa Korea Exchange.",
+      "drivers": [
+        "Zopeza za makampani",
+        "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
+        "Nkhani za zachuma ndi zandale"
+      ]
+    },
+    "euro-stoxx-50": {
+      "about": "Euro Stoxx 50 imatsatira makampani akulu 50 a dera la euro.",
+      "drivers": [
+        "Zopeza za makampani",
+        "Mitengo ya chiwongola dzanja ndi kukwera kwa mitengo",
+        "Nkhani za zachuma ndi zandale"
+      ]
+    }
   }
- }
 }

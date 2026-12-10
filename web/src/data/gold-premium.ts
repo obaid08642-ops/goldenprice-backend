@@ -12,6 +12,11 @@ export interface GoldPremium {
   quotedUnit?: "tola"; // grams values are printed per tola (11.6638 g) when declared
   grams: Record<string, number>; buyGrams?: Record<string, number>;
   range?: GoldPremiumRange;
+  // Why this board sits above/below spot (duty, scarcity premium, margin,
+  // VAT treatment): dated, sourced, one honest line — never a live claim.
+  wedge?: { why: string; whyAr?: string; date: string; src: string; url: string; quote: string };
+  // Other metals on the same publisher board (e.g. IBJA silver 999 per kg).
+  metals?: Record<string, { purity: string; price: number; unit: "kg" | "10g" | "gram"; quote: string; date?: string }>;
 }
 const files = import.meta.glob("./gold-premium/[A-Z][A-Z].json", { eager: true, import: "default" }) as Record<string, GoldPremium>;
 const byCc: Record<string, GoldPremium> = {};

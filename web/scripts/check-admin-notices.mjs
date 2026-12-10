@@ -39,10 +39,10 @@ const numIn = (q, v) => {
 };
 const days = (d) => (now - new Date(d).getTime()) / 864e5;
 // Exact kg weight per declared local unit (litre has no exact mass factor).
-const UNIT_KG = { quintal: 100, ardeb: 150, bag45: 45, bag50: 50, bag60: 60, bag64: 64, kilo: 1, ton: 1000, litre: null };
+const UNIT_KG = { quintal: 100, ardeb: 150, bag45: 45, bag50: 50, bag60: 60, bag64: 64, kilo: 1, ton: 1000, litre: null, bushel56: 25.40117272, bushel60: 27.2155422 }; // bushel = 56/60 lb exactly (0.45359237 kg/lb)
 // Plausible USD-per-kg band per asset (administered floor/farmgate levels,
 // deliberately wide; catches transposed digits and unit errors, not policy).
-const BAND = { wheat: [0.05, 2], rice: [0.05, 3], sugar: [0.01, 3], cocoa: [0.5, 30], "palm-oil": [0.1, 5], corn: [0.05, 2], soybeans: [0.05, 3], cotton: [0.1, 5], urea: [0.02, 2], dap: [0.05, 3] };
+const BAND = { wheat: [0.05, 2], rice: [0.05, 3], sugar: [0.01, 3], cocoa: [0.5, 30], "palm-oil": [0.1, 5], corn: [0.05, 2], soybeans: [0.05, 3], cotton: [0.1, 5], urea: [0.02, 2], dap: [0.05, 3], jowar: [0.05, 2], bajra: [0.05, 2], ragi: [0.05, 3], tur: [0.1, 4], moong: [0.1, 4], urad: [0.1, 4], groundnut: [0.1, 4], sunflower: [0.05, 3], sesamum: [0.1, 5], nigerseed: [0.1, 5], barley: [0.05, 2], gram: [0.05, 3], lentil: [0.05, 4], rapeseed: [0.05, 3], safflower: [0.05, 3], jute: [0.05, 3], copra: [0.1, 6] };
 for (const f of files) {
   const m = f.match(/^(.+)-([A-Z]{2})\.json$/); const slug = m[1], cc = m[2], id = `${slug}-${cc}`;
   const x = JSON.parse(fs.readFileSync(`${dir}/${f}`, "utf8"));

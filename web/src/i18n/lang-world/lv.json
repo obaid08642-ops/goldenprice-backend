@@ -1,1316 +1,1333 @@
 {
- "ui": {
-  "today": "šodien",
-  "updated": "Atjaunināts {t}",
-  "updated_label": "Atjaunināts",
-  "wl_title": "Uzraugāmo saraksts",
-  "wl_add": "Pievienot uzraugāmo sarakstam",
-  "wl_remove": "Noņemt no uzraugāmo saraksta",
-  "wl_empty": "Jūs vēl neuzraugāt nevienu aktīvu. Atveriet jebkuru cenas lapu un pieskarieties zvaigznītei, lai to pievienotu šeit.",
-  "pwa_install": "Instalēt Radar Price",
-  "pwa_install_line": "Pievienojiet lietotni sākuma ekrānam ātrākai piekļuvei.",
-  "dismiss": "Noraidīt",
-  "app_title": "Iegūstiet lietotni",
-  "app_sub": "Cenas tiešraidē, brīdinājumi un grafiki — tieši jūsu sākuma ekrānā.",
-  "app_ios_steps": "Pārlūkā Safari pieskarieties kopīgošanas ikonai, pēc tam “Pievienot sākuma ekrānam”.",
-  "app_android_steps": "Pārlūka izvēlnē (⋮) pieskarieties “Instalēt lietotni” vai “Pievienot sākuma ekrānam”.",
-  "push_btn": "Paziņot man",
-  "push_note": "Mēs nosūtīsim vienu paziņojumu uz šo ierīci, kad cena sasniegs jūsu mērķi. Konts vai e-pasts nav vajadzīgs.",
-  "push_saved": "Brīdinājums saglabāts. Mēs vienreiz paziņosim šai ierīcei, kad cena sasniegs jūsu mērķi.",
-  "push_err": "Neizdevās saglabāt brīdinājumu. Pārbaudiet cenu un mēģiniet vēlreiz.",
-  "push_denied": "Paziņojumi ir bloķēti. Atļaujiet paziņojumus šai vietnei pārlūka iestatījumos un mēģiniet vēlreiz.",
-  "push_unsupported": "Šis pārlūks neatbalsta ierīces paziņojumus.",
-  "push_mine": "Jūsu ierīces brīdinājumi",
-  "push_del": "Dzēst brīdinājumu",
-  "push_digest": "Ikdienas cenu kopsavilkums",
-  "push_digest_note": "Viens īss paziņojums katru rītu ar cenām, kurām sekojat — vai ar dienas lielākajām izmaiņām, ja jums vēl nav brīdinājumu.",
-  "push_digest_title": "Jūsu ikdienas kopsavilkums",
-  "push_digest_body": "Cenas tagad: {items}",
-  "delayed": "Aizkavēts",
-  "per": "par {u}",
-  "u_gram": "grams",
-  "u_ounce": "unce",
-  "u_kilo": "kilograms",
-  "u_tola": "tola",
-  "u_g10": "10 grams",
-  "u_ton": "metriskā tonna",
-  "u_barrel": "barels",
-  "u_mmbtu": "MMBtu",
-  "u_gallon": "galons",
-  "u_bushel": "bušelis",
-  "u_lb": "mārciņa",
-  "u_cwt": "centneris",
-  "u_coin": "monēta",
-  "u_point": "punkti",
-  "global_vs_local": "Globālā un vietējā cena",
-  "global_price": "Globālā cena",
-  "local_price": "Vietējā cena",
-  "benchmark_reference": "Globālais etalons (vairumtirdzniecība) — pārrēķināts atsaucei",
-  "local_estimate": "Vietējais novērtējums",
-  "est_retail": "Aplēstā mazumtirdzniecības cena ar izgatavošanas maksu",
-  "est_note": "Tikai novērtējums. Veikali atšķiras ar nodokļiem, izgatavošanas maksām un uzcenojumiem.",
-  "karat_title": "{a} pēc karātiem",
-  "karat": "Karāts",
-  "purity": "Prove",
-  "price": "Cena",
-  "currencies_title": "{a} cena citās valūtās",
-  "col_ounce": "Par unci",
-  "col_gram": "Par gramu",
-  "col_24h": "24 st.",
-  "col_7d": "7 dienas",
-  "markets_title": "Metāli, enerģija, lauksaimniecība un kriptovalūtas",
-  "markets_sub": "Cenas tiešraidē {cur}",
-  "list_title": "Metālu, enerģijas, preču un kriptovalūtu cenas — {country}",
-  "list_desc": "Zelta, sudraba, platīna, vara, naftas, gāzes, kviešu, kafijas, akciju indeksu, Bitcoin un citu aktīvu cenas tiešraidē {cur}.",
-  "alerts_title": "Cenu brīdinājumi",
-  "alerts_desc": "Saņemiet paziņojumu, kad cena sasniedz jūsu mērķi — tālrunī vai pa e-pastu.",
-  "alerts_cta": "Izveidot brīdinājumu",
-  "search_ph": "Meklēt, piem. {a} cena — {country}…",
-  "search_btn": "Meklēt",
-  "search_country": "Meklēt Valsts",
-  "r1d": "1 d.",
-  "r1w": "1 ned.",
-  "r1m": "1 mēn.",
-  "r1y": "1 g.",
-  "r5y": "5 g.",
-  "rall": "Viss",
-  "geo_ask": "Rādīt cenas valstij {country} valūtā {cur}?",
-  "geo_yes": "Jā, pārslēgt",
-  "geo_no": "Nē, paldies",
-  "footer_note": "Cenas ir indikatīvas un var būt aizkavētas. Tas nav ieguldījumu padoms.",
-  "about": "Par mums",
-  "privacy": "Privātuma politika",
-  "contact": "Kontakti",
-  "theme": "Motīvs",
-  "language": "Valoda",
-  "country": "Valsts",
-  "faq_title": "Biežāk uzdotie jautājumi",
-  "q1": "Kāda ir {a} cena valstī {country} šodien?",
-  "a1": "{a} cena valstī {country} šodien ir {p} {cur} par {u}. Tā ir globālā tūlītējā cena, pārrēķināta pēc jaunākā valūtas kursa un atjaunināta ik pēc dažām minūtēm.",
-  "a1_bench": "Valstij {country} rādītā {a} cena ir globālais vairumtirdzniecības etalons, pārrēķināts pēc jaunākā valūtas kursa: {p} {cur} par {u}. Tas ir tikai atsauces skaitlis, nevis vietējā mazumtirdzniecības cena, kas tiek noteikta uz vietas.",
-  "a1_local": "{a} cena valstī {country} šodien ir {p} {cur} par {u}. Šī ir pārbaudītā vietējā cena no oficiālajiem vietējo cenu datiem; atsaucei pārrēķinātais globālais etalons šajā lapā ir parādīts atsevišķi.",
-  "q2": "Kāpēc vietējā cena atšķiras no globālās cenas?",
-  "a2": "Veikali globālajai tūlītējai cenai pievieno izgatavošanas maksu, nodokļus, ievedmuitas nodokļus un tirgotāja uzcenojumu, tāpēc mazumtirdzniecības cena valstī {country} parasti ir augstāka.",
-  "q3": "Cik bieži cena tiek atjaunināta?",
-  "a3": "Tirgus cenas tiešraidē tiek atjauninātas ik pēc dažām minūtēm. Cenas bez tiešraides plūsmas tiek atjauninātas manuāli un rāda pēdējās atjaunināšanas laiku.",
-  "cs_faq1_q": "Cik maksā benzīns valstī {country}?",
-  "cs_faq1_a": "Litrs benzīna (95. oktānskaitlis) valstī {country} maksā {petrol} — aptuveni {usd} ASV dolāri. Skaitlis ir no {src} uz {date}, pārrēķināts pēc pašreizējā valūtas kursa.",
-  "cs_faq2_q": "Cik maksā mājsaimniecības elektrība valstī {country}?",
-  "cs_faq2_a": "Mājsaimniecības valstī {country} maksā vidēji {elec} par kWh, ieskaitot visus nodokļus ({period}; avots: {src}).",
-  "cs_faq3_q": "Cik maksā Big Mac valstī {country}?",
-  "cs_faq3_a": "Viens Big Mac valstī {country} maksā {price} — aptuveni {usd} ASV dolāri (The Economist Big Mac indekss, {date}). Tas ir vienkāršs veids, kā salīdzināt dzīves dārdzību starp valstīm.",
-  "cs_faq4_q": "Cik bieži šīs cenas tiek atjauninātas?",
-  "cs_faq4_a": "Degvielas, elektrības un Big Mac cenas mainās lēni, tāpēc tās tiek atjauninātas ik pēc dažiem mēnešiem — un katrs skaitlis tiek rādīts tikai tur, kur pastāv publicēts avots, ar datumu un avotu norādītu šajā lapā.",
-  "cn_faq1_q": "Kāda ir monētu zelta vērtība valstī {country} šodien?",
-  "cn_faq1_a": "Katra monēta iepriekš tiek novērtēta pēc tās tīrā zelta satura atbilstoši tūlītējai cenai tiešraidē. Viens grams tīra zelta valstī {country} šodien ir vērts {gram}, un tabula reizina katras monētas tīrā zelta svaru ar šo vērtību.",
-  "cn_faq2_q": "Kāpēc tirgotāji prasa vairāk nekā šeit norādītās vērtības?",
-  "cn_faq2_a": "Šajā lapā norādītās vērtības ņem vērā tikai zelta saturu pēc tūlītējās cenas tiešraidē. Tirgotāju cenas ietver piemaksas, izgatavošanas maksas un nodokļus, tāpēc tās ir augstākas.",
-  "cn_faq3_q": "Kā aprēķina monētas zelta vērtību?",
-  "cn_faq3_a": "Monētas svaru reizina ar tās provi, lai iegūtu tīrā zelta saturu gramos, un šo svaru novērtē pēc zelta cenas tiešraidē par gramu.",
-  "rt_faq1_q": "Kāds ir ASV dolāra kurss valstī {country} šodien?",
-  "rt_faq1_a": "Viens ASV dolārs šodien ir {usd} {cur} pēc vidējā tirgus kursa. Izmantojiet iepriekš esošo konvertētāju, lai pārrēķinātu jebkuru summu starp šajā lapā uzskaitītajām valūtām.",
-  "rt_faq2_q": "Kas ir vidējais tirgus kurss?",
-  "rt_faq2_a": "Tas ir viduspunkts starp valūtas pirkšanas un pārdošanas cenām globālajā tirgū — kurss, ar kādu bankas tirgojas savā starpā. Bankas un valūtas maiņas punkti pievieno uzcenojumu, tāpēc kurss, ko saņemat, faktiski mainot naudu, ir mazāk izdevīgs.",
-  "rt_faq3_q": "Cik bieži šie valūtu kursi tiek atjaunināti?",
-  "rt_faq3_a": "Šajā lapā norādītie valūtu kursi ir vidējie tirgus kursi, kas tiek atjaunināti katru stundu.",
-  "cl_faq1_q": "Kā aprēķināt sava zelta vērtību valstī {country}?",
-  "cl_faq1_a": "Ievadiet svaru un karātus iepriekš esošajā zelta kalkulatorā. Tas novērtē jūsu zeltu pēc globālās cenas tiešraidē — pašlaik {p} {cur} par {u} 24 karātu zeltam — pārrēķinātu atbilstoši jūsu izvēlētā karāta tīrībai.",
-  "cl_faq2_q": "Cik liels zakāts pienākas par zeltu un sudrabu?",
-  "cl_faq2_a": "Zakāts ir 2,5% no vērtības, un tas pienākas, kad jūsu zelts sasniedz nisabu 85 gramus — sudrabam 595 gramus — un jūs to esat glabājis vienu Mēness gadu. Iepriekš esošais zakāta kalkulators to aprēķina pēc šodienas cenām. Tas ir orientējoši; par savu gadījumu jautājiet zinātniekam.",
-  "cl_faq3_q": "Kāpēc veikals piedāvā mazāk nekā kalkulatora vērtība?",
-  "cl_faq3_a": "Kalkulators balstās uz globālo tūlītējo cenu. Veikali par lietotu zeltu maksā mazāk, jo atskaita izgatavošanas maksu un savu uzcenojumu.",
-  "title": "{a} cena valstī {country} šodien | par {u} {cur}",
-  "desc": "{a} cena tiešraidē valstī {country} {cur}: par gramu, unci un kilogramu, cenu grafiks un globālās un vietējās cenas salīdzinājums. Atjaunināts ik pēc dažām minūtēm.",
-  "title_idx": "{a} indekss šodien | vērtība tiešraidē un grafiks",
-  "desc_idx": "{a} indeksa vērtība tiešraidē, dienas izmaiņas un cenu grafiks. Atjaunināts ik pēc dažām minūtēm.",
-  "history_note": "Vēsture tiek veidota no dienas slēgšanas cenām.",
-  "unit_label": "Vienība",
-  "sample_note": "Parauga dati",
-  "nav_all": "Tirgi",
-  "nav_rates": "Valūtas",
-  "nav_calc": "Kalkulatori",
-  "cat_precious": "Dārgmetāli",
-  "cat_industrial": "Rūpnieciskie metāli",
-  "cat_energy": "Enerģija",
-  "cat_agri": "Lauksaimniecība",
-  "cat_index": "Akciju indeksi",
-  "cat_crypto": "Kriptovalūtas",
-  "bars_title": "{a} stieņi un monētas: pirkšanas un pārdošanas cena {cur}",
-  "bar_size": "Izmērs",
-  "bar_buy": "Pirkt no tirgotāja",
-  "bar_sell": "Pārdot atpakaļ",
-  "bar_prem": "Piemaksa virs tūlītējās cenas",
-  "bars_note": "Tipiskas tirgotāju cenas, balstītas uz globālo cenu plus parasto piemaksu. Reālās cenas atšķiras atkarībā no veikala un dienas.",
-  "used_title": "Lietots un lūžņu {a}: atpirkšanas cena par gramu {cur}",
-  "used_note": "Lietotas rotaslietas parasti tiek atpirktas zemāk par jauno cenu. Šie ir tipiski novērtējumi.",
-  "used_col": "Atpirkšana par gramu",
-  "ladder_title": "{a} stieņi pēc svara: kausēšanas vērtība un aplēstā veikala cena {cur}",
-  "shop_title": "Jauna pirkšana pret lietota pārdošanu {a}: veikalu cenas par gramu {cur}",
-  "gp_title": "Zelta grama cena vietējā tirgū — {country}",
-  "gp_board": "Vietējā tirgus cena",
-  "gp_diff": "Atšķirība no spot cenas",
-  "gp_note_excl": "Tirgus cenās nav iekļauts {term} — izgatavošanas maksa, ko veikali pievieno katrai precei — un nodoklis. Atšķirība salīdzina tirgus cenu ar grama cenu, kas aprēķināta no šodienas spot cenas.",
-  "gp_note_incl": "Tirgus cenās ir iekļauts {term} (izgatavošanas maksa). Atšķirība salīdzina tirgus cenu ar grama cenu, kas aprēķināta no šodienas spot cenas.",
-  "gp_range": "Parastais {term}: {range}.",
-  "gp_faq_q": "Kāda ir zelta grama cena vietējā tirgū valstī {country}?",
-  "gp_faq_a": "{k}K zelta grama tirgus cena valstī {country} {date} ir {p} {cur} ({src}), pirms {term} un nodokļa.",
-  "cs_fuel_q": "Cik maksā {fuel} valstī {country}?",
-  "cs_fuel_a": "Litrs {fuel} valstī {country} maksā {price} — aptuveni {usd} ASV dolāru. Skaitlis ir no {src}, uz {date}, pārrēķināts pēc pašreizējā valūtas kursa.",
-  "cs_fuel_h": "Degvielas cenas valstī {country} pēc veida",
-  "an_title": "Oficiālā regulētā {asset} cena valstī {country}",
-  "an_line": "{label}: {price} {cur} par {unit} ({season}). Avots: {src}, {date}.",
-  "an_note": "Šī ir iestāžu noteikta regulētā cena, nevis tirgus cena. Iepriekš minētais globālais etalons ir vairumtirdzniecības atsauce, kas pārrēķināta salīdzināšanai; tā nav cena valstī {country}.",
-  "an_faq_q": "Kāda ir oficiālā {asset} cena valstī {country}?",
-  "u_quintal": "kvintāls (100 kg)",
-  "u_ardeb": "ardebs (150 kg)",
-  "kerosene": "Petroleja",
-  "est_median_making": "Globālā novērtējuma pamats: izgatavošanas maksas mediāna {p}%.",
-  "est_median_used": "Globālā novērtējuma pamats: lietota zelta atlaides mediāna {p}%.",
-  "est_size_note": "Izmēri bez izpētītas piemaksas (pusunce, tola) rāda tikai kausēšanas vērtību.",
-  "rates_title": "Valūtu kursi pret {cur}",
-  "rates_sub": "Vidējie tirgus kursi, atjaunināti katru stundu",
-  "rates_desc": "Pasaules galveno valūtu kursi tiešraidē pret {cur}, kā arī valūtas konvertētājs.",
-  "curr_title": "Valūtu kursi tiešraidē — visas 166 valūtas pret USD",
-  "curr_desc": "Visu 166 valūtu kursi tiešraidē pret ASV dolāru, kā arī valūtas konvertētājs.",
-  "mg_add": "Add a holding",
-  "mg_asset": "Metal",
-  "mg_bar": "bar",
-  "mg_buy_cur": "Purchase currency",
-  "mg_buy_date": "Purchase date (optional)",
-  "mg_buy_price": "Purchase price (optional)",
-  "mg_cancel": "Cancel",
-  "mg_cost_unknown": "No purchase price recorded",
-  "mg_delete": "Delete",
-  "mg_desc": "Track your gold, silver, platinum and palladium holdings at live prices: total value, purchase cost and gain or loss. Stored only on your device — no account, nothing uploaded.",
-  "mg_display_cur": "Show values in",
-  "mg_edit": "Edit",
-  "mg_empty": "No holdings yet. Add your first piece of gold or silver above to see what it is worth today.",
-  "mg_export": "Export",
-  "mg_gain": "Gain / loss",
-  "mg_holdings": "Your holdings",
-  "mg_import": "Import",
-  "mg_import_err": "That file could not be read as a My Gold export.",
-  "mg_karat": "Karat",
-  "mg_label": "Label (optional)",
-  "mg_label_ph": "e.g. Grandma's bracelet",
-  "mg_melt_note": "Values use the live melt (spot) price, before dealer premiums, making charges and taxes.",
-  "mg_nav": "My Gold",
-  "mg_partial": "Some prices are unavailable, so the total covers {n} of {m} holdings.",
-  "mg_preset": "Coin / bar",
-  "mg_preset_custom": "Custom weight",
-  "mg_prices_link": "See today's shop prices for your country",
-  "mg_privacy": "Private by design: your holdings are stored only in this browser on this device. Nothing is sent to our servers and there is no account.",
-  "mg_ratio": "Gold : silver value ratio",
-  "mg_save": "Save holding",
-  "mg_tag": "What is your gold worth today? Add the pieces you own and see their live value, what you paid, and your gain or loss — updated every minute.",
-  "mg_title": "My Gold — Live Value of Your Gold & Silver Holdings",
-  "mg_total_cost": "Purchase cost",
-  "mg_total_value": "Total value",
-  "mg_unavailable": "Price unavailable",
-  "mg_unit_g": "grams",
-  "mg_unit_oz": "troy ounces",
-  "mg_weight": "Weight",
-  "rates_page_title": "Valūtu kursi un konvertētājs valstī {country}",
-  "conv_title": "Valūtas konvertētājs",
-  "conv_amount": "Summa",
-  "conv_from": "No",
-  "conv_to": "Uz",
-  "conv_result": "{amount} {from} = {value} {to}",
-  "calc_page_title": "Zelta kalkulators un zakāta kalkulators valstī {country}",
-  "calc_page_desc": "Aprēķiniet sava zelta vērtību pēc svara un karātiem {cur} un pārbaudiet zakātu par zeltu un sudrabu pēc šodienas cenām.",
-  "calc_title": "Zelta vērtības kalkulators",
-  "calc_weight": "Svars",
-  "calc_unit": "Vienība",
-  "calc_karat": "Karāts",
-  "calc_value": "Aplēstā vērtība",
-  "calc_note": "Balstīts uz globālo cenu. Veikali par lietotu zeltu maksā mazāk.",
-  "scrap_title": "Zelta lūžņu kalkulators",
-  "scrap_discount": "Tirgotāja atlaide %",
-  "scrap_melt": "Kausēšanas vērtība",
-  "tax_title": "Zelta nodokļu un muitas kalkulators",
-  "tax_type": "Preces veids",
-  "tax_bullion": "Investīciju metāls (stieņi un monētas)",
-  "tax_jewelry": "Rotaslietas",
-  "tax_duty": "Ievedmuita",
-  "tax_vat": "PVN / GST",
-  "tax_total": "Kopā ar nodokļiem",
-  "tax_nodata": "Šai izvēlei vēl nav izpētītu nodokļu datu.",
-  "vat_title": "PVN kalkulators",
-  "vat_rate": "PVN likme %",
-  "vat_mode": "Cenas veids",
-  "vat_incl": "Iekļauj PVN",
-  "vat_excl": "Neiekļauj PVN",
-  "vat_net": "Cena bez PVN",
-  "vat_gross": "Cena ar PVN",
-  "zakat_title": "Zakāts par zeltu un sudrabu",
-  "zakat_nisab_gold": "Zelta nisabs (85 grami)",
-  "zakat_nisab_silver": "Sudraba nisabs (595 grami)",
-  "zakat_gold_g": "Jūsu zelts gramos (24K ekvivalents)",
-  "zakat_silver_g": "Jūsu sudrabs gramos",
-  "zakat_due": "Maksājamais zakāts (2,5%)",
-  "zakat_note": "Zakāts pienākas par bagātību, kas glabāta vienu Mēness gadu virs nisaba. Tas ir orientējoši; par savu gadījumu jautājiet zinātniekam.",
-  "zakat_below": "Zem nisaba: par šo summu zakāts nepienākas.",
-  "related_title": "Populāri meklējumi",
-  "retail_basis": "Balstīts uz {n} vietējiem avotiem, pārbaudīts {d}.",
-  "u_share": "akcija",
-  "u_rate": "kurss",
-  "u_mbf": "1000 dēļu pēdas",
-  "cat_stock": "Akcijas",
-  "cat_forex": "Valūtu pāri",
-  "cat_construction": "Būvmateriāli",
-  "perf_title": "Veiktspēja",
-  "p_7d": "1 nedēļa",
-  "p_30d": "1 mēnesis",
-  "p_90d": "3 mēneši",
-  "p_ytd": "No gada sākuma",
-  "p_1y": "1 gads",
-  "p_5y": "5 gadi",
-  "range52": "52 nedēļu diapazons",
-  "ath": "Augstākais mūsu datos",
-  "atl": "Zemākais mūsu datos",
-  "since": "Vēsture kopš {d}",
-  "about_title": "Par {a}",
-  "drivers_title": "Kas ietekmē cenu",
-  "uses_title": "Kam to izmanto",
-  "source_note": "Avots: {s}. Cenas ir indikatīvas un var būt aizkavētas.",
-  "about_stock": "{a} akcijas tiek kotētas {c}. Lapā redzama jaunākā aizkavētā cena, izmaiņas šodien un garākos periodos, kā arī tā pati cena, pārrēķināta citās valūtās.",
-  "about_forex": "{a} parāda, cik daudz otrās valūtas var nopirkt par vienu pirmās valūtas vienību. Kursus ietekmē procentu likmes, inflācija, tirdzniecība un abu valstu ekonomikas ziņas.",
-  "about_crypto": "{a} ir kriptovalūta. Tās cenu nosaka tirdzniecība biržās visu diennakti, un tā var strauji mainīties. Lapā redzama cena tiešraidē, izmaiņas dažādos periodos un cena citās valūtās.",
-  "about_commodity": "{a} ir tirgojama prece. Tās cena seko piedāvājumam, pieprasījumam, laikapstākļiem, valūtām un ziņām. Lapā redzama jaunākā cena, izmaiņas dažādos periodos un cena citās valūtās.",
-  "about_index": "{a} mēra akciju groza rezultātus. Vērtība ir indeksa punktos un mainās līdz ar tā uzņēmumu akciju cenām.",
-  "tail_list_title": "Akcijas, kriptovalūtas, valūtu pāri un citas preces",
-  "tail_list_desc": "Pasaules akciju, citu kriptovalūtu, valūtu pāru un papildu preču cenas tiešraidē ar grafikiem un dinamiku.",
-  "tail_title": "{a} cena šodien | vērtība tiešraidē un grafiks",
-  "tail_desc": "{a} cena tiešraidē ar grafiku un dinamiku 1 nedēļai, 1 mēnesim, 1 gadam un ilgāk. Atjaunināts ik pēc dažām minūtēm.",
-  "nav_dev": "Izstrādātājiem",
-  "nav_compare": "Salīdzināt",
-  "terms": "Lietošanas noteikumi",
-  "disclaimer": "Atruna",
-  "cookies": "Sīkdatņu politika",
-  "developers": "API izstrādātājiem",
-  "alert_title": "Saņemt cenu brīdinājumu",
-  "alert_email": "Jūsu e-pasts",
-  "alert_target": "Mērķa cena ({cur})",
-  "alert_above": "Paaugstinās virs",
-  "alert_below": "Nokrītas zem",
-  "alert_dir": "Virziens",
-  "alert_submit": "Izveidot brīdinājumu",
-  "alert_ok": "Brīdinājums saglabāts. Mēs vienreiz nosūtīsim jums e-pastu, kad cena sasniegs jūsu mērķi.",
-  "alert_err": "Neizdevās saglabāt brīdinājumu. Pārbaudiet e-pastu un cenu un mēģiniet vēlreiz.",
-  "alert_privacy": "Mēs izmantojam jūsu e-pastu tikai šī brīdinājuma nosūtīšanai.",
-  "contact_title": "Sūtiet mums ziņu",
-  "contact_name": "Jūsu vārds",
-  "contact_email": "Jūsu e-pasts",
-  "contact_msg": "Ziņa",
-  "contact_send": "Sūtīt",
-  "contact_ok": "Paldies. Jūsu ziņa tika nosūtīta.",
-  "contact_err": "Neizdevās nosūtīt ziņu. Lūdzu, mēģiniet vēlāk vēlreiz.",
-  "dev_title": "Bezmaksas cenu API",
-  "dev_desc": "Izmantojiet mūsu cenas savā lietotnē vai vietnē. Bezmaksas atslēgas aptver visus aktīvus, kuriem sekojam, un ir ierobežotas līdz 150 pieprasījumiem mēnesī. Lūdzu, norādiet vietni kā avotu.",
-  "dev_endpoints": "Galapunkti",
-  "dev_request": "Iegūt bezmaksas API atslēgu",
-  "dev_email": "Jūsu e-pasts",
-  "dev_purpose": "Ko jūs veidosiet?",
-  "dev_get": "Iegūt atslēgu",
-  "dev_key": "Jūsu API atslēga (saglabājiet to tagad, tā tiek parādīta tikai vienreiz)",
-  "dev_err": "Neizdevās izveidot atslēgu. Pārbaudiet e-pastu un mēģiniet vēlreiz.",
-  "dev_usage": "Sūtiet atslēgu x-api-key galvenē.",
-  "cmp_title": "Salīdzināt divus aktīvus",
-  "cmp_a": "Pirmais aktīvs",
-  "cmp_b": "Otrais aktīvs",
-  "cmp_ratio": "Attiecība (pirmais dalīts ar otro)",
-  "cmp_now": "Tagad",
-  "cmp_desc": "Salīdziniet jebkurus divus aktīvus: attiecību starp tiem laika gaitā, piemēram, zelta un sudraba attiecību.",
-  "cmp_page_title": "Salīdzināt cenas un attiecības valstī {country}",
-  "roi_title": "Peļņas kalkulators",
-  "roi_buy": "Pirkšanas cena",
-  "roi_amount": "Daudzums",
-  "roi_now": "Pašreizējā cena",
-  "roi_profit": "Peļņa vai zaudējumi",
-  "roi_pct": "Atdeve",
-  "units_title": "Vienību konvertētājs",
-  "units_value": "Vērtība",
-  "units_from": "No",
-  "units_to": "Uz",
-  "calc_tools_desc": "Kalkulatori zelta vērtībai, zakātam, peļņai un vienībām.",
-  "nav_costs": "Izmaksas",
-  "costs_title": "Dzīves dārdzība valstī {country}: degvielas, elektrības un Big Mac cenas",
-  "costs_desc": "Jaunākās degvielas cenas, mājsaimniecības elektrības tarifs un Big Mac cena valstī {country} {cur} ar avotiem.",
-  "fuel_h": "Degvielas cenas",
-  "petrol95": "Benzīns (95. oktānskaitlis)",
-  "diesel": "Dīzeļdegviela",
-  "lpg": "LPG (autogāze)",
-  "per_litre": "par litru",
-  "elec_h": "Mājsaimniecības elektrība",
-  "elec_note": "Vidējā mājsaimniecības cena par kWh, ieskaitot visus nodokļus",
-  "water_h": "Mājsaimniecības ūdens",
-  "per_m3": "par kubikmetru (m³)",
-  "water_note": "Publicēts dzīvojamais tarifs par kubikmetru; pamats (bloks, kanalizācija, nodokļi) ir nosaukts avota rindā",
-  "cs_water_q": "Cik maksā mājsaimniecības ūdens valstī {country}?",
-  "cs_water_a": "Mājsaimniecības valstī {country} maksā {water} par kubikmetru pēc publicētā dzīvojamā tarifa ({period}; avots: {src}).",
-  "lpg_cyl_h": "Sašķidrinātās gāzes balons ēdiena gatavošanai",
-  "per_cylinder": "par {kg} kg balonu",
-  "lpg_cyl_note": "Publicētā cena vienam uzpildes balonam norādītajā izmērā; depozīts un piegāde var būt papildu",
-  "cs_lpgcyl_q": "Cik maksā sašķidrinātās gāzes balons valstī {country}?",
-  "cs_lpgcyl_a": "{kg} kg sašķidrinātās gāzes balons valstī {country} maksā {price} pēc publicētās cenas ({period}; avots: {src}).",
-  "per_kwh": "par kWh",
-  "bigmac_h": "Big Mac cena",
-  "bigmac_note": "Viens Big Mac valstī {country} — vienkāršs veids, kā salīdzināt dzīves dārdzību",
-  "costs_asof": "Dati uz {date}",
-  "costs_source": "Avots: {src}",
-  "costs_note": "Šie skaitļi mainās lēni, tiek atjaunināti ik pēc dažiem mēnešiem un tiek rādīti tikai tur, kur pastāv publicēts avots.",
-  "u_sheet": "loksne",
-  "u_m3": "kubikmetrs",
-  "nav_coins": "Monētas un vienības",
-  "coins_title": "Zelta monētas un vienības valstī {country}: zelta satura vērtība",
-  "coins_desc": "Populāru monētu un vietējo zelta vienību zelta satura vērtība valstī {country} {cur}, balstīta uz zelta cenu tiešraidē.",
-  "coin_weight": "Svars",
-  "coin_fine": "Prove",
-  "coin_pure": "Tīrais zelts",
-  "coin_value": "Zelta vērtība",
-  "coins_note": "Tikai zelta saturs pēc tūlītējās cenas tiešraidē. Tirgotāju cenas ietver piemaksas, izgatavošanas maksas un nodokļus, tāpēc tās ir augstākas.",
-  "fc_title": "Zelta cenas prognoze",
-  "fc_desc": "Ko lielākās bankas prognozē zelta cenai: katrs publicētais mērķis ar avotu un datumu, netiešā kustība no šodienas cenas un zelta 52 nedēļu diapazons.",
-  "fc_table": "Banku zelta cenas prognozes",
-  "fc_bank": "Banka",
-  "fc_target": "Mērķis",
-  "fc_horizon": "Horizonts",
-  "fc_published": "Publicēts",
-  "fc_implied": "Netiešā kustība",
-  "fc_current": "Zelta cena šodien",
-  "fc_note": "Prognoze ir izdevēja novērtējums saskaņā ar tā norādītajiem pieņēmumiem, nevis solījums. Bankas gada laikā pārskata šos mērķus, un pārskatījumi ir daļa no kopainas.",
-  "fc_context": "Zelts kontekstā",
-  "fc_hi52": "52 nedēļu augstākais",
-  "fc_lo52": "52 nedēļu zemākais",
-  "fc_ath": "Visu laiku augstākais",
-  "fc_ytd": "Šogad",
-  "fc_source": "Avots",
-  "fc_drivers": "Uz ko balstās prognozes",
-  "fc_h_end2026": "2026. gada beigas",
-  "fc_h_q42026": "2026. gada 4. ceturkšņa vidējais",
-  "fc_h_end2027": "2027. gada beigas",
-  "fc_h_h22026": "2026. gada otrā puse",
-  "fc_faq1_q": "Kāda ir zelta cenas prognoze 2026. gadam?",
-  "fc_faq1_a": "Vienotas prognozes nav. Iepriekš uzraudzītās bankas publicē mērķus no {low} līdz {high} ASV dolāriem par unci 2026. gada beigām, katra ar atšķirīgiem pieņēmumiem par centrālo banku pirkumiem, procentu likmēm un dolāru.",
-  "fc_faq2_q": "Vai banku zelta prognozes piepildās?",
-  "fc_faq2_a": "Bieži ne precīzi. 2025. gadā publicētie banku mērķi bija zemāki par līmeni, kādā zelts faktiski noslēdza gadu. Uztveriet katru mērķi kā vienas bankas scenāriju un sekojiet, kā tas tiek pārskatīts.",
-  "dv_title": "Bezmaksas cenu API zeltam, metāliem, kriptovalūtām, precēm, akcijām un valūtām",
-  "dv_desc": "Bezmaksas un maksas JSON API ar cenām tiešraidē un 5 gadu vēsturi zeltam, sudrabam, rūpnieciskajiem metāliem, naftai, kultūraugiem, 39 kriptovalūtām, akcijām, indeksiem un 166 valūtām. Pieprasiet bezmaksas atslēgu minūtes laikā.",
-  "dv_intro": "Izmantojiet mūsu cenas savā lietotnē, izklājlapā, botā vai vietnē. JSON caur HTTPS, 5 gadu ikdienas vēsture, 166 valūtas. Pieprasiet bezmaksas atslēgu zemāk; maksas plāni paaugstina limitus, un Pro, Business un Local atver visas kategorijas — tostarp rūpniecisko, lauksaimniecības, akciju un indeksu cenas, ko vairums API nepārdod.",
-  "dv_baseurl": "Bāzes URL",
-  "dv_spec": "OpenAPI specifikācija",
-  "dv_plans": "Plāni",
-  "dv_plan": "Plāns",
-  "dv_price": "Cena",
-  "dv_reqmo": "Pieprasījumi / mēnesī",
-  "dv_permin": "Minūtē",
-  "dv_assets_col": "Aktīvi",
-  "dv_maxage": "Maks. datu vecums",
-  "dv_free_word": "Bezmaksas",
-  "dv_scope_starter": "Dārgmetāli, kriptovalūtas, enerģija un valūtas",
-  "dv_scope_local": "Visi aktīvi + vietējās cenas pa valstīm",
-  "dv_scope_all": "Visi aktīvi",
-  "dv_plans_note": "Cenas ir ASV dolāros mēnesī un var mainīties. Bezmaksas atslēgām vajadzīgs apstiprinājums; maksas atslēgas aktivizējas automātiski pēc maksājuma apstiprināšanas. Uzņēmumu vai augstākiem limitiem:",
-  "dv_app_note": "Maksas plāni netiek pārdoti lietotnē. Lai abonētu vai atjaunotu, atveriet izstrādātāju lapu mūsu vietnē — jūsu plāns un API atslēga tur ir tieši tādi paši.",
-  "dv_app_btn": "Atvērt vietni",
-  "dv_contact_us": "sazinieties ar mums",
-  "dv_getkey": "Iegūt atslēgu",
-  "dv_email": "E-pasts",
-  "dv_plan_label": "Plāns",
-  "dv_free_approval": "(bezmaksas, vajadzīgs apstiprinājums)",
-  "dv_paywith": "Maksāt ar",
-  "dv_card": "Karte / PayPal (visā pasaulē)",
-  "dv_crypto": "Kripto (USDT, BTC, ETH...)",
-  "dv_need": "Kas jums vajadzīgs?",
-  "dv_everything": "Viss",
-  "dv_syms_label": "Vai konkrēti aktīvi (ar komatiem atdalīti simboli, piem. GOLD, SILVER, BTC)",
-  "dv_purpose": "Ko jūs veidosiet? (pēc izvēles)",
-  "dv_req_free": "Pieprasīt bezmaksas atslēgu",
-  "dv_continue": "Turpināt uz maksājumu",
-  "dv_your_request": "Jūsu pieprasījums",
-  "dv_req_id": "Pieprasījuma ID",
-  "dv_status_code": "Statusa kods",
-  "dv_check": "Pārbaudīt statusu",
-  "dv_approved": "Apstiprināts. Jūsu API atslēga:",
-  "dv_pending": "Gaida apstiprinājumu. Saglabājiet savu pieprasījuma ID {id} un statusa kodu {token}, lai pārbaudītu vēlāk.",
-  "dv_awaiting": "Gaida maksājuma apstiprinājumu. Pārbaudiet vēlreiz pēc minūtes.",
-  "dv_rejected": "Noraidīts. {note}",
-  "dv_status": "Statuss: {status}",
-  "dv_notfound": "Nav atrasts. Pārbaudiet ID un kodu.",
-  "dv_received": "Pieprasījums saņemts.",
-  "dv_wrong": "Kaut kas nogāja greizi. Lūdzu, mēģiniet vēlreiz.",
-  "dv_quick": "Ātrais starts",
-  "dv_endpoint": "Galapunkts",
-  "dv_returns": "Atgriež",
-  "dv_ep_overview": "Jaunākā cena, dienas izmaiņas, veiktspēja (1 ned. līdz 5 g.), 52 nedēļu un visu laiku diapazons, 7 dienu mini grafiks katram aktīvam jūsu tvērumā",
-  "dv_ep_chart": "Ikdienas vēsture (vērtība, atvēršana, augstākais, zemākais)",
-  "dv_ep_rates": "166 valūtu kursi pret USD, atjaunināti katru stundu",
-  "dv_ep_symbols": "Katrs simbols un vai jūsu atslēga to aptver",
-  "dv_ep_usage": "Jūsu plāns, tvērums un šodienas lietojums",
-  "dv_headers_note": "Galvenes katrā atbildē: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Pārsniedzot limitu, saņemsiet HTTP 429. Lūdzu, kešojiet atbildes un norādiet vietni kā avotu.",
-  "dv_supported": "Atbalstītie aktīvi",
-  "dv_faq_title": "Biežāk uzdotie jautājumi",
-  "dv_cat_precious": "Dārgmetāli (zelts, sudrabs, platīns, palādijs)",
-  "dv_cat_industrial": "Rūpnieciskie metāli (varš, niķelis, cinks, litijs...)",
-  "dv_cat_energy": "Enerģija (nafta, gāze, degvielas)",
-  "dv_cat_agri": "Lauksaimniecība (kvieši, kafija, cukurs...)",
-  "dv_cat_crypto": "Kriptovalūtas",
-  "dv_cat_stock": "Akcijas",
-  "dv_cat_index": "Akciju indeksi",
-  "dv_cat_forex": "Valūtu pāri",
-  "dv_k_precious": "dārgmetāli",
-  "dv_k_industrial": "rūpnieciskie metāli",
-  "dv_k_energy": "enerģija",
-  "dv_k_agri": "lauksaimniecība",
-  "dv_k_crypto": "kriptovalūtas",
-  "dv_k_stock": "akcijas",
-  "dv_k_index": "indeksi",
-  "dv_k_forex": "valūtu pāri",
-  "dv_faq1_q": "Vai cenu API tiešām ir bezmaksas?",
-  "dv_faq1_a": "Jā. Bezmaksas plāns aptver visus aktīvus, kuriem sekojam — tostarp retas preces, ko vairums cenu API vispār nepiedāvā — ar 150 pieprasījumiem mēnesī. Bezmaksas atslēgas tiek apstiprinātas manuāli, parasti dienas laikā, un mēs lūdzam norādīt vietni kā avotu.",
-  "dv_faq2_q": "Cik svaigi ir dati?",
-  "dv_faq2_a": "Nākotnes līgumi, akcijas un indeksi atjauninās aptuveni ik pēc 15 minūtēm, galvenās kriptovalūtas gandrīz reāllaikā, un daži rūpnieciskie metāli ik pēc dažām stundām. Neviens plāns nepiedāvā datus pa tikšķiem. Katra atbilde ietver atjaunināšanas laiku.",
-  "dv_faq3_q": "Kuri aktīvi tiek aptverti?",
-  "dv_faq3_a": "{n} aktīvi: {list}, kā arī valūtu kursi 166 valūtām.",
-  "dv_faq4_q": "Kā darbojas maksas plāni?",
-  "dv_faq4_a": "Izvēlieties plānu un vajadzīgās kategorijas, maksājiet ar karti (visā pasaulē) vai kripto, un jūsu atslēga tiek aktivizēta automātiski, kad maksājums ir apstiprināts.",
-  "dv_faq5_q": "Vai varu iegūt vietējo veikalu cenas, nevis tikai pasaules cenas?",
-  "dv_faq5_a": "Jā — Local plāns pievieno mazumtirdzniecības datus pa valstīm caur /v1/local: zelta un sudraba nodokļus, ievedmuitas, izgatavošanas maksas un stieņu piemaksas, katru ar oficiālo avotu un pārbaudes datumu, jūsu izvēlētajām valstīm. Vairumu šo valstu nepārdod neviens cits API.",
-  "dv_faq6_q": "Vai varu iegūt vēsturiskos datus?",
-  "dv_faq6_a": "Jā, ikdienas vēsturi līdz aptuveni 5 gadiem vairumam aktīvu caur /v1/chart.",
-  "nw_title": "Tirgus ziņas un ikdienas apskats",
-  "nw_desc": "Ikdienas tirgus apskats, aprēķināts no cenām tiešraidē, banku zelta prognozēm un virsrakstiem no Pasaules Zelta padomes, LBMA un Sudraba institūta.",
-  "nw_brief_h": "Šodienas tirgus apskats",
-  "share_btn": "Kopīgot",
-  "brief_movers": "Lielākās izmaiņas",
-  "card_visit": "Apmeklējiet Radar Price",
-  "card_browse": "Skatīt visas cenas tiešraidē",
-  "nw_brief_sub": "Aprēķināts no mūsu pašu cenu datiem — bez viedokļiem, tikai skaitļi.",
-  "nw_targets_h": "Banku zelta prognozes",
-  "nw_targets_sub": "Ko lielākās bankas sagaida no zelta — izsekots ar avotiem un datumiem.",
-  "nw_targets_link": "Pilna prognožu lapa",
-  "nw_news_h": "No nozares",
-  "nw_news_sub": "Virsraksti no Pasaules Zelta padomes, LBMA un Sudraba institūta, katrs ar saiti uz avotu.",
-  "nw_source": "Avots",
-  "nw_empty": "Virsraksti pašlaik nav pieejami — lūdzu, pārbaudiet drīzumā vēlreiz.",
-  "nw_updated": "Atjaunināts {t}",
-  "ct_line": "Līnija",
-  "ct_candles": "Sveces",
-  "chart_expand": "Izvērst grafiku",
-  "chart_close": "Iziet no pilnekrāna",
-  "hist_title": "Cenu vēsture",
-  "hist_date": "Datums",
-  "hist_close": "Slēgšana",
-  "hist_change": "Izmaiņas",
-  "cat_more": "Rādīt vairāk",
-  "cat_less": "Rādīt mazāk",
-  "app_dl_cta": "Lejupielādēt lietotni — pieskarieties šeit",
-  "app_dl_pc": "Šim datoram",
-  "app_dl_phone": "Mobilā versija",
-  "app_dl_pc_steps": "Lai instalētu šajā datorā: atveriet pārlūka izvēlni un izvēlieties “Instalēt lietotni” — vai noklikšķiniet instalēšanas ikonu adreses joslas labajā galā.",
-  "app_dl_qr": "Pavērsiet tālruņa kameru pret kodu, lai iegūtu lietotni",
-  "methodology": "Metodoloģija un datu avoti",
-  "spec_title": "Tirgus un līguma specifikācijas",
-  "spec_venue": "Birža un tirdzniecības vieta",
-  "spec_size": "Līguma apjoms",
-  "spec_hours": "Tirdzniecības laiks",
-  "idxfx_title": "{a} citās valūtās",
-  "idxfx_note": "Tiek kotēts punktos. Pārrēķināts pēc aktuālā valūtas kursa: 1 USD = {r}.",
-  "ni_hma_title": "Indonēzijas HMA/HPM niķeļa references cena",
-  "ni_hma_note": "Indonēzijas ESDM ministrija niķeļa HMA/HPM references cenu nosaka divreiz mēnesī, aprēķinot to no LME cenu vidējiem rādītājiem. Šajā lapā tiek rādīta aktuālā LME balstītā cena: {p} {cur} par {u}.",
-  "pt_med_title": "Medicīniskais un zobārstniecības platīns",
-  "pt_med_note": "Medicīniskais platīns ir platīna sakausējums, ko izmanto zobārstniecībā un medicīnas ierīcēs. Ar to netirgojas kā ar atsevišķu šķiru — tā vērtība seko aktuālajai platīna spot cenai ({p} {cur} par {u} šeit), pieskaitot ražotāja vai pārdevēja noteikto izgatavošanas piemaksu.",
-  "dv_mcp_title": "MCP serveris (AI rīkiem)",
-  "dv_mcp_intro": "AI asistenti un citi MCP klienti var vaicāt Radar Price tieši, izmantojot Model Context Protocol (MCP). Galapunkts izmanto to pašu API atslēgu kā REST API, un visi rīki ir tikai lasāmi.",
-  "dv_mcp_tools": "Rīki: simbolu saraksts, aktīvu meklēšana, pašreizējās cenas, dienas vēsture, valūtu un vienību konvertēšana, aktīvu salīdzināšana un datu avota un svaiguma metadati.",
-  "dataset_technique": "Cenas tiek automātiski apkopotas no publiskām biržām un tirgus datu plūsmām un konvertētas pēc references valūtas kursiem; skaitļi bez tiešās plūsmas tiek pētīti no norādītā oficiālā avota.",
-  "dataset_technique_researched": "Skaitļi tiek pētīti no norādītajiem oficiālajiem avotiem, pārbaudīti pret katra avota jaunāko publikāciju un konvertēti pēc references valūtas kursiem, kur piemērojama valūtas konvertēšana.",
-  "u_litre": "litrs",
-  "units_weight": "Svars",
-  "units_volume": "Tilpums"
- },
- "assets": {
-  "gold": "Zelts",
-  "silver": "Sudrabs",
-  "platinum": "Platīns",
-  "palladium": "Palādijs",
-  "copper": "Varš",
-  "aluminum": "Alumīnijs",
-  "nickel": "Niķelis",
-  "zinc": "Cinks",
-  "lead": "Svins",
-  "tin": "Alva",
-  "cobalt": "Kobalts",
-  "lithium": "Litijs",
-  "uranium": "Urāns",
-  "iron-ore": "Dzelzsrūda",
-  "steel": "Tērauds",
-  "wti-oil": "WTI jēlnafta",
-  "brent-oil": "Brent jēlnafta",
-  "natural-gas": "Dabasgāze",
-  "gasoline": "Benzīns",
-  "heating-oil": "Apkures eļļa",
-  "wheat": "Kvieši",
-  "corn": "Kukurūza",
-  "soybeans": "Sojas pupas",
-  "rice": "Rīsi",
-  "sugar": "Cukurs",
-  "coffee": "Kafija",
-  "cocoa": "Kakao",
-  "cotton": "Kokvilna",
-  "bitcoin": "Bitcoin",
-  "ethereum": "Ethereum",
-  "bnb": "BNB",
-  "xrp": "XRP",
-  "solana": "Solana",
-  "cardano": "Cardano",
-  "dogecoin": "Dogecoin",
-  "tron": "TRON",
-  "polkadot": "Polkadot",
-  "chainlink": "Chainlink",
-  "litecoin": "Litecoin",
-  "avalanche": "Avalanche",
-  "sp500": "S&P 500",
-  "nasdaq": "Nasdaq Composite",
-  "dow-jones": "Dow Jones",
-  "ftse-100": "FTSE 100",
-  "dax": "DAX",
-  "cac-40": "CAC 40",
-  "nikkei-225": "Nikkei 225",
-  "hang-seng": "Hang Seng",
-  "shanghai": "Shanghai Composite",
-  "nifty-50": "Nifty 50",
-  "sensex": "Sensex",
-  "egx30": "EGX 30",
-  "tasi": "Tadawul All Share (TASI)",
-  "bist-100": "BIST 100",
-  "bovespa": "Bovespa",
-  "asx-200": "ASX 200",
-  "tsx": "S&P/TSX Composite",
-  "kospi": "KOSPI",
-  "euro-stoxx-50": "Euro Stoxx 50",
-  "soybean-oil": "Sojas eļļa",
-  "soybean-meal": "Sojas milti",
-  "oats": "Auzas",
-  "orange-juice": "Apelsīnu sula",
-  "live-cattle": "Dzīvi liellopi",
-  "feeder-cattle": "Barojamie liellopi",
-  "lean-hogs": "Liesas cūkas",
-  "milk": "Piens (III klase)",
-  "lumber": "Zāģmateriāli",
-  "coal": "Akmeņogles (Newcastle)",
-  "tea": "Tēja",
-  "palm-oil": "Palmu eļļa",
-  "coconut-oil": "Kokosriekstu eļļa",
-  "sunflower-oil": "Saulespuķu eļļa",
-  "rapeseed-oil": "Rapšu eļļa",
-  "rubber": "Dabīgais kaučuks",
-  "urea": "Urīnvielas mēslojums",
-  "dap": "DAP mēslojums",
-  "potash": "Potašs (kālija hlorīds)",
-  "phosphate-rock": "Fosforīts",
-  "beef": "Liellopu gaļa",
-  "chicken": "Vistas gaļa",
-  "banana": "Banāni",
-  "orange": "Apelsīni",
-  "fish-meal": "Zivju milti",
-  "plywood": "Saplāksnis",
-  "sawnwood": "Zāģmateriāli (Malaizija)",
-  "steel-hrc": "Karsti velmēts tērauds (HRC)"
- },
- "kw": {
-  "price": "cena",
-  "today": "šodien",
-  "live": "tiešraidē",
-  "rate": "kurss",
-  "per_gram": "par gramu",
-  "ounce": "unce",
-  "bar": "stienis",
-  "used": "lietots",
-  "karat": "karāts",
-  "chart": "grafiks",
-  "convert": "konvertētājs",
-  "calculator": "kalkulators",
-  "zakat": "zakāts",
-  "forecast": "prognoze",
-  "futures": "nākotnes līgumi",
-  "history": "vēsture",
-  "jewelry": "rotaslietas",
-  "news": "ziņas",
-  "scrap": "lūžņi",
-  "world": "pasaule"
- },
- "legal": {
-  "about": [
-   "{site} rāda zelta, sudraba, citu metālu, enerģijas, kultūraugu, akciju, indeksu, kriptovalūtu un valūtu cenas tiešraidē jūsu valūtā daudzām valstīm un valodām.",
-   "Cenas nāk no publiskām tirgus datu plūsmām un tiek atjauninātas ik pēc dažām minūtēm. Dažas cenas tiek atjauninātas no publiskām lapām vai manuāli un norāda savu avotu.",
-   "Vietējie mazumtirdzniecības novērtējumi globālajai cenai pievieno tipiskus nodokļus, izgatavošanas maksas un tirgotāju piemaksas, norādot avotus un datumu. Tie ir novērtējumi, nevis piedāvājumi.",
-   "Mēs piedāvājam arī kalkulatorus zelta vērtībai, zakātam, peļņai un vienībām, valūtas konvertētāju un cenu brīdinājumus."
-  ],
-  "privacy": [
-   "Radar Price nodrošina Radar Price. Vietnei nav kontu vai pieteikšanās. Ja izmantojat saziņas formu, iestatāt cenu brīdinājumu vai pieprasāt API atslēgu, mēs saglabājam jūsu sniegto informāciju (piemēram, e-pasta adresi) tikai šīs funkcijas darbībai. Jūsu valodas, valsts un motīva izvēles tiek glabātas jūsu pārlūkā.",
-   "Reklāmas, kad tās ir iespējotas, nodrošina Google AdSense, kas var izmantot sīkdatnes, lai rādītu atbilstošas reklāmas. To varat pārvaldīt savos Google reklāmu iestatījumos.",
-   "Mēs skaitām apmeklējumus ar savu pirmās puses skaitītāju. Katram lapas skatījumam mēs saglabājam tikai lapas ceļu, atsauces vietnes nosaukumu, valsti, ierīces veidu un valodu. Šis skaitītājs nekad neglabā IP adreses, sīkdatnes vai neko, kas jūs identificē, un šī statistika tiek izmantota tikai apkopotā veidā vietnes uzlabošanai.",
-   "Mēs izmantojam Google Analytics, lai apkopotā veidā izprastu, kā apmeklētāji izmanto vietni. Google Analytics vāc lietojuma datus, piemēram, apmeklētās lapas, aptuveno atrašanās vietu, ierīces un pārlūka veidu, un šim nolūkam iestata sīkdatnes saskaņā ar Google privātuma politiku. Eiropas Ekonomikas zonā, Apvienotajā Karalistē un Šveicē analītikas un reklāmas glabāšana pēc noklusējuma ir atspējota. Mēs nekad neizmantojam šos datus, lai identificētu atsevišķus apmeklētājus, un jūs jebkurā laikā varat atteikties ar Google Analytics atteikšanās pārlūka papildinājumu.",
-   "Saziņas ziņas reģistrē arī tīkla adresi, no kuras tās nosūtītas, lai varētu atbildēt un novērst ļaunprātīgu izmantošanu. Jūs jebkurā laikā varat lūgt dzēst savus datus — skatiet datu dzēšanas lapu."
-  ],
-  "contact": [
-   "Jautājumi, labojumi vai partnerības pieprasījumi: rakstiet mums uz support@radarprice.org vai izmantojiet zemāk esošo formu.",
-   "Ja redzat nepareizu cenu, pastāstiet mums aktīvu, valsti un kur redzējāt pareizo vērtību."
-  ],
-  "terms": [
-   "Izmantojot {site}, jūs piekrītat šiem noteikumiem. Vietne tiek nodrošināta vispārīgai informācijai.",
-   "Cenas, grafiki un novērtējumi ir indikatīvi, var būt aizkavēti vai nepareizi, un tos nedrīkst izmantot kā vienīgo pamatu darījumam vai pirkumam.",
-   "Jūs nedrīkstat masveidā kopēt datus vai tos tālāk pārdot. Automatizētai piekļuvei izmantojiet mūsu bezmaksas API un norādiet vietni kā avotu.",
-   "Mēs jebkurā laikā varam mainīt vai pārtraukt jebkuru pakalpojuma daļu, un mēs neesam atbildīgi par zaudējumiem no tā izmantošanas.",
-   "Pakalpojumu nodrošina Radar Price.",
-   "Ja iegādājaties maksas API plānu un atceļat, mēs atmaksājam pašreizējā perioda neizmantoto daļu proporcionāli neizmantotajām dienām; atcelšanas diena tiek skaitīta kā izmantota diena. Tas neattiecas, ja plāns tika atsaukts par šo noteikumu pārkāpšanu."
-  ],
-  "disclaimer": [
-   "{site} nav brokeris, banka vai finanšu konsultants un nesniedz ieguldījumu padomus.",
-   "Vietējie mazumtirdzniecības novērtējumi, stieņu piemaksas un atpirkšanas skaitļi ir novērtējumi, kas veidoti no publiskiem avotiem. Veikali atšķiras — vienmēr apstipriniet cenu pie pārdevēja.",
-   "Iepriekšējie rezultāti neparedz nākotnes rezultātus. Ieguldīšana metālos, akcijās un kriptovalūtās ir saistīta ar risku, tostarp ieguldītās naudas zaudēšanu."
-  ],
-  "cookies": [
-   "Mēs izmantojam tikai to pārlūka glabātuvi, kas vajadzīga jūsu valodas, valsts un motīva atcerēšanai.",
-   "Reklāmas, kad tās ir iespējotas, nodrošina Google AdSense, kas var iestatīt sīkdatnes, lai rādītu atbilstošas reklāmas. To varat pārvaldīt savos Google reklāmu iestatījumos.",
-   "Apmeklētājiem reģionos, kur vajadzīga piekrišana, tiks lūgts apstiprinājums pirms reklāmas sīkdatņu izmantošanas.",
-   "Analītikas sīkdatnes: Google Analytics iestata sīkdatnes (piemēram, _ga), lai skaitītu apmeklējumus un mērītu, kā vietne tiek izmantota apkopotā veidā. Eiropas Ekonomikas zonā, Apvienotajā Karalistē un Šveicē šīs sīkdatnes pēc noklusējuma paliek atspējotas."
-  ],
-  "developers": [
-   "Mūsu cenu API ir bezmaksas maziem projektiem. Izveidojiet atslēgu zemāk un sūtiet to x-api-key galvenē.",
-   "Galapunkti: /v1/overview visām cenām un veiktspējai, /v1/chart/SYMBOL?days=365 vēsturei, /v1/rates valūtu kursiem.",
-   "Bezmaksas atslēgas atļauj 150 pieprasījumus mēnesī. Atbildes tiek īslaicīgi kešotas; lūdzu, neveiciet pieprasījumus biežāk.",
-   "Lūdzu, norādiet vietni kā avotu, kad rādāt mūsu cenas."
-  ],
-  "methodology": [
-   "{site} publicē metālu, enerģijas, lauksaimniecības preču, kriptovalūtu, akciju indeksu, akciju un valūtu cenas 215 valstīs un 97 valodās. Šajā lapā ir paskaidrots, no kurienes nāk skaitļi, kā tiek aprēķinātas vietējās cenas un kā mēs rīkojamies ar kavējumiem, aplēsēm un kļūdām — tie paši noteikumi, uz kuriem ir balstīta pati vietne.",
-   "Globālās etalona cenas nāk no publiskiem tirgus datu plūsmām (biržas fjūčeri un tūlītējās cenas atsauces). Rūpniecisko metālu cenas pirms parādīšanas tiek salīdzinātas ar vairāk nekā vienu publisku avotu, un kriptovalūtu cenas nāk no publiskiem biržas datiem. Ja plūsma ziņo par vērtību ārpus ticamā diapazona aktīvam, vērtība tiek automātiski noraidīta un paliek pēdējā pārbaudītā cena.",
-   "Cenu vēsture tiek pastāvīgi glabāta mūsu pašu datubāzē. Vēsturiskās rindas ir veidotas no ASV Federālo rezervju FRED datubāzes un Pasaules Bankas ikmēneša preču cenu datiem (Pink Sheet) un tiek pagarinātas katru dienu no tām pašām tiešajām plūsmām, kuras mēs rādām — mēs nekad nepārzīmējam vēsturi no trešās puses diagrammas.",
-   "Vietējā cena ir globālais etalons, kas pārrēķināts pēc pašreizējā valūtas kursa un izteikts vienībā, kas tiek izmantota attiecīgajā tirgū (grams, unce, tola, kilograms, barelis, litrs un citi). Zelts tiek pārrēķināts pēc precīzas Trojas unces — 31.1034768 grami, un karātu cenas ir tīra metāla cena, kas mērogota pēc raudzes (24, 21, 18 un 14 karāti). Valūtas kursi tiek vākti kopā ar pašām cenām, tāpēc vietējais skaitlis un tā globālais skaitlis vienmēr pieder vienam un tam pašam brīdim.",
-   "198 valstīs mēs pētām, ko vietējie tirgotāji un oficiālie avoti patiesībā prasa — tostarp nodokļus, izgatavošanas maksas un tipiskās piemaksas — un rādām šos skaitļus kopā ar to avotu. Pārējām valstīm un stieņu un monētu cenām, kur nav izpētīta skaitļa, mēs rādām aplēsi, kas balstīta uz izpētīto valstu mediānu, un apzīmējam to kā aplēsi. Aplēse nekad netiek pasniegta kā izpētīta vietējā cena.",
-   "Cenas tiek atsvaidzinātas ik pēc dažām minūtēm, kamēr tirgi ir atvērti, un lapas tiek pārbūvētas pēc fiksēta grafika; jūsu pārlūkprogrammā atvērtās lapas pārbauda jaunāko cenu ik pēc 60 sekundēm. Tirgi ir slēgti brīvdienās un svētku dienās, un dažas rindas pēc savas būtības ir ikmēneša — šajos gadījumos tiek rādīta jaunākā pieejamā vērtība ar tās datumu. Ja mēs nevaram atrast cenas avotu, mēs to rādām kā nepieejamu: mēs nekad neizdomājam cenu, neaizpildām to un nepārnēsājam vecu cenu uz priekšu, pasniedzot to kā pašreizējo.",
-   "Mēs nepublicējam prognozes kā faktus. Vienīgā prognožu lapa vietnē uzskaita cenu mērķus, ko publicējušas nosauktas bankas un iestādes, katru ar tā avotu un datumu, kad tas tika pārbaudīts. Ja pamanāt kļūdu, rakstiet uz support@radarprice.org — apstiprinātās kļūdas tiek labotas datos, un, tā kā katrs skaitlis vietnē tiek ģenerēts no šiem datiem, labojums parādās visur, kur šis skaitlis tiek rādīts."
-  ]
- },
- "content": {
-  "gold": {
-   "about": "Zelts ir visplašāk turētais dārgmetāls un tradicionāls vērtības glabāšanas līdzeklis. Tā cena visā pasaulē tiek kotēta par Trojas unci un daudzās vietējās tirgos par gramu vai tolu, bet rotaslietas tiek pārdotas pēc karātiem no 10K līdz 24K.",
-   "drivers": [
-    "Procentu likmes un ASV dolārs",
-    "Inflācija un ekonomiskā vai politiskā nenoteiktība",
-    "Centrālo banku pirkumi un ieguldījumu pieprasījums"
-   ],
-   "uses": [
-    "Rotaslietas un dāvanas",
-    "Investīciju stieņi un monētas",
-    "Elektronika un zobārstniecība"
-   ]
+  "ui": {
+    "today": "šodien",
+    "updated": "Atjaunināts {t}",
+    "updated_label": "Atjaunināts",
+    "wl_title": "Uzraugāmo saraksts",
+    "wl_add": "Pievienot uzraugāmo sarakstam",
+    "wl_remove": "Noņemt no uzraugāmo saraksta",
+    "wl_empty": "Jūs vēl neuzraugāt nevienu aktīvu. Atveriet jebkuru cenas lapu un pieskarieties zvaigznītei, lai to pievienotu šeit.",
+    "pwa_install": "Instalēt Radar Price",
+    "pwa_install_line": "Pievienojiet lietotni sākuma ekrānam ātrākai piekļuvei.",
+    "dismiss": "Noraidīt",
+    "app_title": "Iegūstiet lietotni",
+    "app_sub": "Cenas tiešraidē, brīdinājumi un grafiki — tieši jūsu sākuma ekrānā.",
+    "app_ios_steps": "Pārlūkā Safari pieskarieties kopīgošanas ikonai, pēc tam “Pievienot sākuma ekrānam”.",
+    "app_android_steps": "Pārlūka izvēlnē (⋮) pieskarieties “Instalēt lietotni” vai “Pievienot sākuma ekrānam”.",
+    "push_btn": "Paziņot man",
+    "push_note": "Mēs nosūtīsim vienu paziņojumu uz šo ierīci, kad cena sasniegs jūsu mērķi. Konts vai e-pasts nav vajadzīgs.",
+    "push_saved": "Brīdinājums saglabāts. Mēs vienreiz paziņosim šai ierīcei, kad cena sasniegs jūsu mērķi.",
+    "push_err": "Neizdevās saglabāt brīdinājumu. Pārbaudiet cenu un mēģiniet vēlreiz.",
+    "push_denied": "Paziņojumi ir bloķēti. Atļaujiet paziņojumus šai vietnei pārlūka iestatījumos un mēģiniet vēlreiz.",
+    "push_unsupported": "Šis pārlūks neatbalsta ierīces paziņojumus.",
+    "push_mine": "Jūsu ierīces brīdinājumi",
+    "push_del": "Dzēst brīdinājumu",
+    "push_digest": "Ikdienas cenu kopsavilkums",
+    "push_digest_note": "Viens īss paziņojums katru rītu ar cenām, kurām sekojat — vai ar dienas lielākajām izmaiņām, ja jums vēl nav brīdinājumu.",
+    "push_digest_title": "Jūsu ikdienas kopsavilkums",
+    "push_digest_body": "Cenas tagad: {items}",
+    "delayed": "Aizkavēts",
+    "per": "par {u}",
+    "u_gram": "grams",
+    "u_ounce": "unce",
+    "u_kilo": "kilograms",
+    "u_tola": "tola",
+    "u_g10": "10 grams",
+    "u_ton": "metriskā tonna",
+    "u_barrel": "barels",
+    "u_mmbtu": "MMBtu",
+    "u_gallon": "galons",
+    "u_bushel": "bušelis",
+    "u_lb": "mārciņa",
+    "u_cwt": "centneris",
+    "u_coin": "monēta",
+    "u_point": "punkti",
+    "global_vs_local": "Globālā un vietējā cena",
+    "global_price": "Globālā cena",
+    "local_price": "Vietējā cena",
+    "benchmark_reference": "Globālais etalons (vairumtirdzniecība) — pārrēķināts atsaucei",
+    "local_estimate": "Vietējais novērtējums",
+    "est_retail": "Aplēstā mazumtirdzniecības cena ar izgatavošanas maksu",
+    "est_note": "Tikai novērtējums. Veikali atšķiras ar nodokļiem, izgatavošanas maksām un uzcenojumiem.",
+    "karat_title": "{a} pēc karātiem",
+    "karat": "Karāts",
+    "purity": "Prove",
+    "price": "Cena",
+    "currencies_title": "{a} cena citās valūtās",
+    "col_ounce": "Par unci",
+    "col_gram": "Par gramu",
+    "col_24h": "24 st.",
+    "col_7d": "7 dienas",
+    "markets_title": "Metāli, enerģija, lauksaimniecība un kriptovalūtas",
+    "markets_sub": "Cenas tiešraidē {cur}",
+    "list_title": "Metālu, enerģijas, preču un kriptovalūtu cenas — {country}",
+    "list_desc": "Zelta, sudraba, platīna, vara, naftas, gāzes, kviešu, kafijas, akciju indeksu, Bitcoin un citu aktīvu cenas tiešraidē {cur}.",
+    "alerts_title": "Cenu brīdinājumi",
+    "alerts_desc": "Saņemiet paziņojumu, kad cena sasniedz jūsu mērķi — tālrunī vai pa e-pastu.",
+    "alerts_cta": "Izveidot brīdinājumu",
+    "search_ph": "Meklēt, piem. {a} cena — {country}…",
+    "search_btn": "Meklēt",
+    "search_country": "Meklēt Valsts",
+    "r1d": "1 d.",
+    "r1w": "1 ned.",
+    "r1m": "1 mēn.",
+    "r1y": "1 g.",
+    "r5y": "5 g.",
+    "rall": "Viss",
+    "geo_ask": "Rādīt cenas valstij {country} valūtā {cur}?",
+    "geo_yes": "Jā, pārslēgt",
+    "geo_no": "Nē, paldies",
+    "footer_note": "Cenas ir indikatīvas un var būt aizkavētas. Tas nav ieguldījumu padoms.",
+    "about": "Par mums",
+    "privacy": "Privātuma politika",
+    "contact": "Kontakti",
+    "theme": "Motīvs",
+    "language": "Valoda",
+    "country": "Valsts",
+    "faq_title": "Biežāk uzdotie jautājumi",
+    "q1": "Kāda ir {a} cena valstī {country} šodien?",
+    "a1": "{a} cena valstī {country} šodien ir {p} {cur} par {u}. Tā ir globālā tūlītējā cena, pārrēķināta pēc jaunākā valūtas kursa un atjaunināta ik pēc dažām minūtēm.",
+    "a1_bench": "Valstij {country} rādītā {a} cena ir globālais vairumtirdzniecības etalons, pārrēķināts pēc jaunākā valūtas kursa: {p} {cur} par {u}. Tas ir tikai atsauces skaitlis, nevis vietējā mazumtirdzniecības cena, kas tiek noteikta uz vietas.",
+    "a1_local": "{a} cena valstī {country} šodien ir {p} {cur} par {u}. Šī ir pārbaudītā vietējā cena no oficiālajiem vietējo cenu datiem; atsaucei pārrēķinātais globālais etalons šajā lapā ir parādīts atsevišķi.",
+    "q2": "Kāpēc vietējā cena atšķiras no globālās cenas?",
+    "a2": "Veikali globālajai tūlītējai cenai pievieno izgatavošanas maksu, nodokļus, ievedmuitas nodokļus un tirgotāja uzcenojumu, tāpēc mazumtirdzniecības cena valstī {country} parasti ir augstāka.",
+    "q3": "Cik bieži cena tiek atjaunināta?",
+    "a3": "Tirgus cenas tiešraidē tiek atjauninātas ik pēc dažām minūtēm. Cenas bez tiešraides plūsmas tiek atjauninātas manuāli un rāda pēdējās atjaunināšanas laiku.",
+    "cs_faq1_q": "Cik maksā benzīns valstī {country}?",
+    "cs_faq1_a": "Litrs benzīna (95. oktānskaitlis) valstī {country} maksā {petrol} — aptuveni {usd} ASV dolāri. Skaitlis ir no {src} uz {date}, pārrēķināts pēc pašreizējā valūtas kursa.",
+    "cs_faq2_q": "Cik maksā mājsaimniecības elektrība valstī {country}?",
+    "cs_faq2_a": "Mājsaimniecības valstī {country} maksā vidēji {elec} par kWh, ieskaitot visus nodokļus ({period}; avots: {src}).",
+    "cs_faq3_q": "Cik maksā Big Mac valstī {country}?",
+    "cs_faq3_a": "Viens Big Mac valstī {country} maksā {price} — aptuveni {usd} ASV dolāri (The Economist Big Mac indekss, {date}). Tas ir vienkāršs veids, kā salīdzināt dzīves dārdzību starp valstīm.",
+    "cs_faq4_q": "Cik bieži šīs cenas tiek atjauninātas?",
+    "cs_faq4_a": "Degvielas, elektrības un Big Mac cenas mainās lēni, tāpēc tās tiek atjauninātas ik pēc dažiem mēnešiem — un katrs skaitlis tiek rādīts tikai tur, kur pastāv publicēts avots, ar datumu un avotu norādītu šajā lapā.",
+    "cn_faq1_q": "Kāda ir monētu zelta vērtība valstī {country} šodien?",
+    "cn_faq1_a": "Katra monēta iepriekš tiek novērtēta pēc tās tīrā zelta satura atbilstoši tūlītējai cenai tiešraidē. Viens grams tīra zelta valstī {country} šodien ir vērts {gram}, un tabula reizina katras monētas tīrā zelta svaru ar šo vērtību.",
+    "cn_faq2_q": "Kāpēc tirgotāji prasa vairāk nekā šeit norādītās vērtības?",
+    "cn_faq2_a": "Šajā lapā norādītās vērtības ņem vērā tikai zelta saturu pēc tūlītējās cenas tiešraidē. Tirgotāju cenas ietver piemaksas, izgatavošanas maksas un nodokļus, tāpēc tās ir augstākas.",
+    "cn_faq3_q": "Kā aprēķina monētas zelta vērtību?",
+    "cn_faq3_a": "Monētas svaru reizina ar tās provi, lai iegūtu tīrā zelta saturu gramos, un šo svaru novērtē pēc zelta cenas tiešraidē par gramu.",
+    "rt_faq1_q": "Kāds ir ASV dolāra kurss valstī {country} šodien?",
+    "rt_faq1_a": "Viens ASV dolārs šodien ir {usd} {cur} pēc vidējā tirgus kursa. Izmantojiet iepriekš esošo konvertētāju, lai pārrēķinātu jebkuru summu starp šajā lapā uzskaitītajām valūtām.",
+    "rt_faq2_q": "Kas ir vidējais tirgus kurss?",
+    "rt_faq2_a": "Tas ir viduspunkts starp valūtas pirkšanas un pārdošanas cenām globālajā tirgū — kurss, ar kādu bankas tirgojas savā starpā. Bankas un valūtas maiņas punkti pievieno uzcenojumu, tāpēc kurss, ko saņemat, faktiski mainot naudu, ir mazāk izdevīgs.",
+    "rt_faq3_q": "Cik bieži šie valūtu kursi tiek atjaunināti?",
+    "rt_faq3_a": "Šajā lapā norādītie valūtu kursi ir vidējie tirgus kursi, kas tiek atjaunināti katru stundu.",
+    "cl_faq1_q": "Kā aprēķināt sava zelta vērtību valstī {country}?",
+    "cl_faq1_a": "Ievadiet svaru un karātus iepriekš esošajā zelta kalkulatorā. Tas novērtē jūsu zeltu pēc globālās cenas tiešraidē — pašlaik {p} {cur} par {u} 24 karātu zeltam — pārrēķinātu atbilstoši jūsu izvēlētā karāta tīrībai.",
+    "cl_faq2_q": "Cik liels zakāts pienākas par zeltu un sudrabu?",
+    "cl_faq2_a": "Zakāts ir 2,5% no vērtības, un tas pienākas, kad jūsu zelts sasniedz nisabu 85 gramus — sudrabam 595 gramus — un jūs to esat glabājis vienu Mēness gadu. Iepriekš esošais zakāta kalkulators to aprēķina pēc šodienas cenām. Tas ir orientējoši; par savu gadījumu jautājiet zinātniekam.",
+    "cl_faq3_q": "Kāpēc veikals piedāvā mazāk nekā kalkulatora vērtība?",
+    "cl_faq3_a": "Kalkulators balstās uz globālo tūlītējo cenu. Veikali par lietotu zeltu maksā mazāk, jo atskaita izgatavošanas maksu un savu uzcenojumu.",
+    "title": "{a} cena valstī {country} šodien | par {u} {cur}",
+    "desc": "{a} cena tiešraidē valstī {country} {cur}: par gramu, unci un kilogramu, cenu grafiks un globālās un vietējās cenas salīdzinājums. Atjaunināts ik pēc dažām minūtēm.",
+    "title_idx": "{a} indekss šodien | vērtība tiešraidē un grafiks",
+    "desc_idx": "{a} indeksa vērtība tiešraidē, dienas izmaiņas un cenu grafiks. Atjaunināts ik pēc dažām minūtēm.",
+    "history_note": "Vēsture tiek veidota no dienas slēgšanas cenām.",
+    "unit_label": "Vienība",
+    "sample_note": "Parauga dati",
+    "nav_all": "Tirgi",
+    "nav_rates": "Valūtas",
+    "nav_calc": "Kalkulatori",
+    "cat_precious": "Dārgmetāli",
+    "cat_industrial": "Rūpnieciskie metāli",
+    "cat_energy": "Enerģija",
+    "cat_agri": "Lauksaimniecība",
+    "cat_index": "Akciju indeksi",
+    "cat_crypto": "Kriptovalūtas",
+    "bars_title": "{a} stieņi un monētas: pirkšanas un pārdošanas cena {cur}",
+    "bar_size": "Izmērs",
+    "bar_buy": "Pirkt no tirgotāja",
+    "bar_sell": "Pārdot atpakaļ",
+    "bar_prem": "Piemaksa virs tūlītējās cenas",
+    "bars_note": "Tipiskas tirgotāju cenas, balstītas uz globālo cenu plus parasto piemaksu. Reālās cenas atšķiras atkarībā no veikala un dienas.",
+    "used_title": "Lietots un lūžņu {a}: atpirkšanas cena par gramu {cur}",
+    "used_note": "Lietotas rotaslietas parasti tiek atpirktas zemāk par jauno cenu. Šie ir tipiski novērtējumi.",
+    "used_col": "Atpirkšana par gramu",
+    "ladder_title": "{a} stieņi pēc svara: kausēšanas vērtība un aplēstā veikala cena {cur}",
+    "shop_title": "Jauna pirkšana pret lietota pārdošanu {a}: veikalu cenas par gramu {cur}",
+    "gp_title": "Zelta grama cena vietējā tirgū — {country}",
+    "gp_board": "Vietējā tirgus cena",
+    "gp_diff": "Atšķirība no spot cenas",
+    "gp_note_excl": "Tirgus cenās nav iekļauts {term} — izgatavošanas maksa, ko veikali pievieno katrai precei — un nodoklis. Atšķirība salīdzina tirgus cenu ar grama cenu, kas aprēķināta no šodienas spot cenas.",
+    "gp_note_incl": "Tirgus cenās ir iekļauts {term} (izgatavošanas maksa). Atšķirība salīdzina tirgus cenu ar grama cenu, kas aprēķināta no šodienas spot cenas.",
+    "gp_range": "Parastais {term}: {range}.",
+    "gp_faq_q": "Kāda ir zelta grama cena vietējā tirgū valstī {country}?",
+    "gp_faq_a": "{k}K zelta grama tirgus cena valstī {country} {date} ir {p} {cur} ({src}), pirms {term} un nodokļa.",
+    "cs_fuel_q": "Cik maksā {fuel} valstī {country}?",
+    "cs_fuel_a": "Litrs {fuel} valstī {country} maksā {price} — aptuveni {usd} ASV dolāru. Skaitlis ir no {src}, uz {date}, pārrēķināts pēc pašreizējā valūtas kursa.",
+    "cs_fuel_h": "Degvielas cenas valstī {country} pēc veida",
+    "an_title": "Oficiālā regulētā {asset} cena valstī {country}",
+    "an_line": "{label}: {price} {cur} par {unit} ({season}). Avots: {src}, {date}.",
+    "an_note": "Šī ir iestāžu noteikta regulētā cena, nevis tirgus cena. Iepriekš minētais globālais etalons ir vairumtirdzniecības atsauce, kas pārrēķināta salīdzināšanai; tā nav cena valstī {country}.",
+    "an_faq_q": "Kāda ir oficiālā {asset} cena valstī {country}?",
+    "u_quintal": "kvintāls (100 kg)",
+    "u_ardeb": "ardebs (150 kg)",
+    "kerosene": "Petroleja",
+    "est_median_making": "Globālā novērtējuma pamats: izgatavošanas maksas mediāna {p}%.",
+    "est_median_used": "Globālā novērtējuma pamats: lietota zelta atlaides mediāna {p}%.",
+    "est_size_note": "Izmēri bez izpētītas piemaksas (pusunce, tola) rāda tikai kausēšanas vērtību.",
+    "rates_title": "Valūtu kursi pret {cur}",
+    "rates_sub": "Vidējie tirgus kursi, atjaunināti katru stundu",
+    "rates_desc": "Pasaules galveno valūtu kursi tiešraidē pret {cur}, kā arī valūtas konvertētājs.",
+    "curr_title": "Valūtu kursi tiešraidē — visas 166 valūtas pret USD",
+    "curr_desc": "Visu 166 valūtu kursi tiešraidē pret ASV dolāru, kā arī valūtas konvertētājs.",
+    "mg_add": "Add a holding",
+    "mg_asset": "Metal",
+    "mg_bar": "bar",
+    "mg_buy_cur": "Purchase currency",
+    "mg_buy_date": "Purchase date (optional)",
+    "mg_buy_price": "Purchase price (optional)",
+    "mg_cancel": "Cancel",
+    "mg_cost_unknown": "No purchase price recorded",
+    "mg_delete": "Delete",
+    "mg_desc": "Track your gold, silver, platinum and palladium holdings at live prices: total value, purchase cost and gain or loss. Stored only on your device — no account, nothing uploaded.",
+    "mg_display_cur": "Show values in",
+    "mg_edit": "Edit",
+    "mg_empty": "No holdings yet. Add your first piece of gold or silver above to see what it is worth today.",
+    "mg_export": "Export",
+    "mg_gain": "Gain / loss",
+    "mg_holdings": "Your holdings",
+    "mg_import": "Import",
+    "mg_import_err": "That file could not be read as a My Gold export.",
+    "mg_karat": "Karat",
+    "mg_label": "Label (optional)",
+    "mg_label_ph": "e.g. Grandma's bracelet",
+    "mg_melt_note": "Values use the live melt (spot) price, before dealer premiums, making charges and taxes.",
+    "mg_nav": "My Gold",
+    "mg_partial": "Some prices are unavailable, so the total covers {n} of {m} holdings.",
+    "mg_preset": "Coin / bar",
+    "mg_preset_custom": "Custom weight",
+    "mg_prices_link": "See today's shop prices for your country",
+    "mg_privacy": "Private by design: your holdings are stored only in this browser on this device. Nothing is sent to our servers and there is no account.",
+    "mg_ratio": "Gold : silver value ratio",
+    "mg_save": "Save holding",
+    "mg_tag": "What is your gold worth today? Add the pieces you own and see their live value, what you paid, and your gain or loss — updated every minute.",
+    "mg_title": "My Gold — Live Value of Your Gold & Silver Holdings",
+    "mg_total_cost": "Purchase cost",
+    "mg_total_value": "Total value",
+    "mg_unavailable": "Price unavailable",
+    "mg_unit_g": "grams",
+    "mg_unit_oz": "troy ounces",
+    "mg_weight": "Weight",
+    "rates_page_title": "Valūtu kursi un konvertētājs valstī {country}",
+    "conv_title": "Valūtas konvertētājs",
+    "conv_amount": "Summa",
+    "conv_from": "No",
+    "conv_to": "Uz",
+    "conv_result": "{amount} {from} = {value} {to}",
+    "calc_page_title": "Zelta kalkulators un zakāta kalkulators valstī {country}",
+    "calc_page_desc": "Aprēķiniet sava zelta vērtību pēc svara un karātiem {cur} un pārbaudiet zakātu par zeltu un sudrabu pēc šodienas cenām.",
+    "calc_title": "Zelta vērtības kalkulators",
+    "calc_weight": "Svars",
+    "calc_unit": "Vienība",
+    "calc_karat": "Karāts",
+    "calc_value": "Aplēstā vērtība",
+    "calc_note": "Balstīts uz globālo cenu. Veikali par lietotu zeltu maksā mazāk.",
+    "scrap_title": "Zelta lūžņu kalkulators",
+    "scrap_discount": "Tirgotāja atlaide %",
+    "scrap_melt": "Kausēšanas vērtība",
+    "tax_title": "Zelta nodokļu un muitas kalkulators",
+    "tax_type": "Preces veids",
+    "tax_bullion": "Investīciju metāls (stieņi un monētas)",
+    "tax_jewelry": "Rotaslietas",
+    "tax_duty": "Ievedmuita",
+    "tax_vat": "PVN / GST",
+    "tax_total": "Kopā ar nodokļiem",
+    "tax_nodata": "Šai izvēlei vēl nav izpētītu nodokļu datu.",
+    "vat_title": "PVN kalkulators",
+    "vat_rate": "PVN likme %",
+    "vat_mode": "Cenas veids",
+    "vat_incl": "Iekļauj PVN",
+    "vat_excl": "Neiekļauj PVN",
+    "vat_net": "Cena bez PVN",
+    "vat_gross": "Cena ar PVN",
+    "zakat_title": "Zakāts par zeltu un sudrabu",
+    "zakat_nisab_gold": "Zelta nisabs (85 grami)",
+    "zakat_nisab_silver": "Sudraba nisabs (595 grami)",
+    "zakat_gold_g": "Jūsu zelts gramos (24K ekvivalents)",
+    "zakat_silver_g": "Jūsu sudrabs gramos",
+    "zakat_due": "Maksājamais zakāts (2,5%)",
+    "zakat_note": "Zakāts pienākas par bagātību, kas glabāta vienu Mēness gadu virs nisaba. Tas ir orientējoši; par savu gadījumu jautājiet zinātniekam.",
+    "zakat_below": "Zem nisaba: par šo summu zakāts nepienākas.",
+    "related_title": "Populāri meklējumi",
+    "retail_basis": "Balstīts uz {n} vietējiem avotiem, pārbaudīts {d}.",
+    "u_share": "akcija",
+    "u_rate": "kurss",
+    "u_mbf": "1000 dēļu pēdas",
+    "cat_stock": "Akcijas",
+    "cat_forex": "Valūtu pāri",
+    "cat_construction": "Būvmateriāli",
+    "perf_title": "Veiktspēja",
+    "p_7d": "1 nedēļa",
+    "p_30d": "1 mēnesis",
+    "p_90d": "3 mēneši",
+    "p_ytd": "No gada sākuma",
+    "p_1y": "1 gads",
+    "p_5y": "5 gadi",
+    "range52": "52 nedēļu diapazons",
+    "ath": "Augstākais mūsu datos",
+    "atl": "Zemākais mūsu datos",
+    "since": "Vēsture kopš {d}",
+    "about_title": "Par {a}",
+    "drivers_title": "Kas ietekmē cenu",
+    "uses_title": "Kam to izmanto",
+    "source_note": "Avots: {s}. Cenas ir indikatīvas un var būt aizkavētas.",
+    "about_stock": "{a} akcijas tiek kotētas {c}. Lapā redzama jaunākā aizkavētā cena, izmaiņas šodien un garākos periodos, kā arī tā pati cena, pārrēķināta citās valūtās.",
+    "about_forex": "{a} parāda, cik daudz otrās valūtas var nopirkt par vienu pirmās valūtas vienību. Kursus ietekmē procentu likmes, inflācija, tirdzniecība un abu valstu ekonomikas ziņas.",
+    "about_crypto": "{a} ir kriptovalūta. Tās cenu nosaka tirdzniecība biržās visu diennakti, un tā var strauji mainīties. Lapā redzama cena tiešraidē, izmaiņas dažādos periodos un cena citās valūtās.",
+    "about_commodity": "{a} ir tirgojama prece. Tās cena seko piedāvājumam, pieprasījumam, laikapstākļiem, valūtām un ziņām. Lapā redzama jaunākā cena, izmaiņas dažādos periodos un cena citās valūtās.",
+    "about_index": "{a} mēra akciju groza rezultātus. Vērtība ir indeksa punktos un mainās līdz ar tā uzņēmumu akciju cenām.",
+    "tail_list_title": "Akcijas, kriptovalūtas, valūtu pāri un citas preces",
+    "tail_list_desc": "Pasaules akciju, citu kriptovalūtu, valūtu pāru un papildu preču cenas tiešraidē ar grafikiem un dinamiku.",
+    "tail_title": "{a} cena šodien | vērtība tiešraidē un grafiks",
+    "tail_desc": "{a} cena tiešraidē ar grafiku un dinamiku 1 nedēļai, 1 mēnesim, 1 gadam un ilgāk. Atjaunināts ik pēc dažām minūtēm.",
+    "nav_dev": "Izstrādātājiem",
+    "nav_compare": "Salīdzināt",
+    "terms": "Lietošanas noteikumi",
+    "disclaimer": "Atruna",
+    "cookies": "Sīkdatņu politika",
+    "developers": "API izstrādātājiem",
+    "alert_title": "Saņemt cenu brīdinājumu",
+    "alert_email": "Jūsu e-pasts",
+    "alert_target": "Mērķa cena ({cur})",
+    "alert_above": "Paaugstinās virs",
+    "alert_below": "Nokrītas zem",
+    "alert_dir": "Virziens",
+    "alert_submit": "Izveidot brīdinājumu",
+    "alert_ok": "Brīdinājums saglabāts. Mēs vienreiz nosūtīsim jums e-pastu, kad cena sasniegs jūsu mērķi.",
+    "alert_err": "Neizdevās saglabāt brīdinājumu. Pārbaudiet e-pastu un cenu un mēģiniet vēlreiz.",
+    "alert_privacy": "Mēs izmantojam jūsu e-pastu tikai šī brīdinājuma nosūtīšanai.",
+    "contact_title": "Sūtiet mums ziņu",
+    "contact_name": "Jūsu vārds",
+    "contact_email": "Jūsu e-pasts",
+    "contact_msg": "Ziņa",
+    "contact_send": "Sūtīt",
+    "contact_ok": "Paldies. Jūsu ziņa tika nosūtīta.",
+    "contact_err": "Neizdevās nosūtīt ziņu. Lūdzu, mēģiniet vēlāk vēlreiz.",
+    "dev_title": "Bezmaksas cenu API",
+    "dev_desc": "Izmantojiet mūsu cenas savā lietotnē vai vietnē. Bezmaksas atslēgas aptver visus aktīvus, kuriem sekojam, un ir ierobežotas līdz 150 pieprasījumiem mēnesī. Lūdzu, norādiet vietni kā avotu.",
+    "dev_endpoints": "Galapunkti",
+    "dev_request": "Iegūt bezmaksas API atslēgu",
+    "dev_email": "Jūsu e-pasts",
+    "dev_purpose": "Ko jūs veidosiet?",
+    "dev_get": "Iegūt atslēgu",
+    "dev_key": "Jūsu API atslēga (saglabājiet to tagad, tā tiek parādīta tikai vienreiz)",
+    "dev_err": "Neizdevās izveidot atslēgu. Pārbaudiet e-pastu un mēģiniet vēlreiz.",
+    "dev_usage": "Sūtiet atslēgu x-api-key galvenē.",
+    "cmp_title": "Salīdzināt divus aktīvus",
+    "cmp_a": "Pirmais aktīvs",
+    "cmp_b": "Otrais aktīvs",
+    "cmp_ratio": "Attiecība (pirmais dalīts ar otro)",
+    "cmp_now": "Tagad",
+    "cmp_desc": "Salīdziniet jebkurus divus aktīvus: attiecību starp tiem laika gaitā, piemēram, zelta un sudraba attiecību.",
+    "cmp_page_title": "Salīdzināt cenas un attiecības valstī {country}",
+    "roi_title": "Peļņas kalkulators",
+    "roi_buy": "Pirkšanas cena",
+    "roi_amount": "Daudzums",
+    "roi_now": "Pašreizējā cena",
+    "roi_profit": "Peļņa vai zaudējumi",
+    "roi_pct": "Atdeve",
+    "units_title": "Vienību konvertētājs",
+    "units_value": "Vērtība",
+    "units_from": "No",
+    "units_to": "Uz",
+    "calc_tools_desc": "Kalkulatori zelta vērtībai, zakātam, peļņai un vienībām.",
+    "nav_costs": "Izmaksas",
+    "costs_title": "Dzīves dārdzība valstī {country}: degvielas, elektrības un Big Mac cenas",
+    "costs_desc": "Jaunākās degvielas cenas, mājsaimniecības elektrības tarifs un Big Mac cena valstī {country} {cur} ar avotiem.",
+    "fuel_h": "Degvielas cenas",
+    "petrol95": "Benzīns (95. oktānskaitlis)",
+    "diesel": "Dīzeļdegviela",
+    "lpg": "LPG (autogāze)",
+    "per_litre": "par litru",
+    "elec_h": "Mājsaimniecības elektrība",
+    "elec_note": "Vidējā mājsaimniecības cena par kWh, ieskaitot visus nodokļus",
+    "water_h": "Mājsaimniecības ūdens",
+    "per_m3": "par kubikmetru (m³)",
+    "water_note": "Publicēts dzīvojamais tarifs par kubikmetru; pamats (bloks, kanalizācija, nodokļi) ir nosaukts avota rindā",
+    "cs_water_q": "Cik maksā mājsaimniecības ūdens valstī {country}?",
+    "cs_water_a": "Mājsaimniecības valstī {country} maksā {water} par kubikmetru pēc publicētā dzīvojamā tarifa ({period}; avots: {src}).",
+    "lpg_cyl_h": "Sašķidrinātās gāzes balons ēdiena gatavošanai",
+    "per_cylinder": "par {kg} kg balonu",
+    "lpg_cyl_note": "Publicētā cena vienam uzpildes balonam norādītajā izmērā; depozīts un piegāde var būt papildu",
+    "cs_lpgcyl_q": "Cik maksā sašķidrinātās gāzes balons valstī {country}?",
+    "cs_lpgcyl_a": "{kg} kg sašķidrinātās gāzes balons valstī {country} maksā {price} pēc publicētās cenas ({period}; avots: {src}).",
+    "per_kwh": "par kWh",
+    "bigmac_h": "Big Mac cena",
+    "bigmac_note": "Viens Big Mac valstī {country} — vienkāršs veids, kā salīdzināt dzīves dārdzību",
+    "costs_asof": "Dati uz {date}",
+    "costs_source": "Avots: {src}",
+    "costs_note": "Šie skaitļi mainās lēni, tiek atjaunināti ik pēc dažiem mēnešiem un tiek rādīti tikai tur, kur pastāv publicēts avots.",
+    "u_sheet": "loksne",
+    "u_m3": "kubikmetrs",
+    "nav_coins": "Monētas un vienības",
+    "coins_title": "Zelta monētas un vienības valstī {country}: zelta satura vērtība",
+    "coins_desc": "Populāru monētu un vietējo zelta vienību zelta satura vērtība valstī {country} {cur}, balstīta uz zelta cenu tiešraidē.",
+    "coin_weight": "Svars",
+    "coin_fine": "Prove",
+    "coin_pure": "Tīrais zelts",
+    "coin_value": "Zelta vērtība",
+    "coins_note": "Tikai zelta saturs pēc tūlītējās cenas tiešraidē. Tirgotāju cenas ietver piemaksas, izgatavošanas maksas un nodokļus, tāpēc tās ir augstākas.",
+    "fc_title": "Zelta cenas prognoze",
+    "fc_desc": "Ko lielākās bankas prognozē zelta cenai: katrs publicētais mērķis ar avotu un datumu, netiešā kustība no šodienas cenas un zelta 52 nedēļu diapazons.",
+    "fc_table": "Banku zelta cenas prognozes",
+    "fc_bank": "Banka",
+    "fc_target": "Mērķis",
+    "fc_horizon": "Horizonts",
+    "fc_published": "Publicēts",
+    "fc_implied": "Netiešā kustība",
+    "fc_current": "Zelta cena šodien",
+    "fc_note": "Prognoze ir izdevēja novērtējums saskaņā ar tā norādītajiem pieņēmumiem, nevis solījums. Bankas gada laikā pārskata šos mērķus, un pārskatījumi ir daļa no kopainas.",
+    "fc_context": "Zelts kontekstā",
+    "fc_hi52": "52 nedēļu augstākais",
+    "fc_lo52": "52 nedēļu zemākais",
+    "fc_ath": "Visu laiku augstākais",
+    "fc_ytd": "Šogad",
+    "fc_source": "Avots",
+    "fc_drivers": "Uz ko balstās prognozes",
+    "fc_h_end2026": "2026. gada beigas",
+    "fc_h_q42026": "2026. gada 4. ceturkšņa vidējais",
+    "fc_h_end2027": "2027. gada beigas",
+    "fc_h_h22026": "2026. gada otrā puse",
+    "fc_faq1_q": "Kāda ir zelta cenas prognoze 2026. gadam?",
+    "fc_faq1_a": "Vienotas prognozes nav. Iepriekš uzraudzītās bankas publicē mērķus no {low} līdz {high} ASV dolāriem par unci 2026. gada beigām, katra ar atšķirīgiem pieņēmumiem par centrālo banku pirkumiem, procentu likmēm un dolāru.",
+    "fc_faq2_q": "Vai banku zelta prognozes piepildās?",
+    "fc_faq2_a": "Bieži ne precīzi. 2025. gadā publicētie banku mērķi bija zemāki par līmeni, kādā zelts faktiski noslēdza gadu. Uztveriet katru mērķi kā vienas bankas scenāriju un sekojiet, kā tas tiek pārskatīts.",
+    "dv_title": "Bezmaksas cenu API zeltam, metāliem, kriptovalūtām, precēm, akcijām un valūtām",
+    "dv_desc": "Bezmaksas un maksas JSON API ar cenām tiešraidē un 5 gadu vēsturi zeltam, sudrabam, rūpnieciskajiem metāliem, naftai, kultūraugiem, 39 kriptovalūtām, akcijām, indeksiem un 166 valūtām. Pieprasiet bezmaksas atslēgu minūtes laikā.",
+    "dv_intro": "Izmantojiet mūsu cenas savā lietotnē, izklājlapā, botā vai vietnē. JSON caur HTTPS, 5 gadu ikdienas vēsture, 166 valūtas. Pieprasiet bezmaksas atslēgu zemāk; maksas plāni paaugstina limitus, un Pro, Business un Local atver visas kategorijas — tostarp rūpniecisko, lauksaimniecības, akciju un indeksu cenas, ko vairums API nepārdod.",
+    "dv_baseurl": "Bāzes URL",
+    "dv_spec": "OpenAPI specifikācija",
+    "dv_plans": "Plāni",
+    "dv_plan": "Plāns",
+    "dv_price": "Cena",
+    "dv_reqmo": "Pieprasījumi / mēnesī",
+    "dv_permin": "Minūtē",
+    "dv_assets_col": "Aktīvi",
+    "dv_maxage": "Maks. datu vecums",
+    "dv_free_word": "Bezmaksas",
+    "dv_scope_starter": "Dārgmetāli, kriptovalūtas, enerģija un valūtas",
+    "dv_scope_local": "Visi aktīvi + vietējās cenas pa valstīm",
+    "dv_scope_all": "Visi aktīvi",
+    "dv_plans_note": "Cenas ir ASV dolāros mēnesī un var mainīties. Bezmaksas atslēgām vajadzīgs apstiprinājums; maksas atslēgas aktivizējas automātiski pēc maksājuma apstiprināšanas. Uzņēmumu vai augstākiem limitiem:",
+    "dv_app_note": "Maksas plāni netiek pārdoti lietotnē. Lai abonētu vai atjaunotu, atveriet izstrādātāju lapu mūsu vietnē — jūsu plāns un API atslēga tur ir tieši tādi paši.",
+    "dv_app_btn": "Atvērt vietni",
+    "dv_contact_us": "sazinieties ar mums",
+    "dv_getkey": "Iegūt atslēgu",
+    "dv_email": "E-pasts",
+    "dv_plan_label": "Plāns",
+    "dv_free_approval": "(bezmaksas, vajadzīgs apstiprinājums)",
+    "dv_paywith": "Maksāt ar",
+    "dv_card": "Karte / PayPal (visā pasaulē)",
+    "dv_crypto": "Kripto (USDT, BTC, ETH...)",
+    "dv_need": "Kas jums vajadzīgs?",
+    "dv_everything": "Viss",
+    "dv_syms_label": "Vai konkrēti aktīvi (ar komatiem atdalīti simboli, piem. GOLD, SILVER, BTC)",
+    "dv_purpose": "Ko jūs veidosiet? (pēc izvēles)",
+    "dv_req_free": "Pieprasīt bezmaksas atslēgu",
+    "dv_continue": "Turpināt uz maksājumu",
+    "dv_your_request": "Jūsu pieprasījums",
+    "dv_req_id": "Pieprasījuma ID",
+    "dv_status_code": "Statusa kods",
+    "dv_check": "Pārbaudīt statusu",
+    "dv_approved": "Apstiprināts. Jūsu API atslēga:",
+    "dv_pending": "Gaida apstiprinājumu. Saglabājiet savu pieprasījuma ID {id} un statusa kodu {token}, lai pārbaudītu vēlāk.",
+    "dv_awaiting": "Gaida maksājuma apstiprinājumu. Pārbaudiet vēlreiz pēc minūtes.",
+    "dv_rejected": "Noraidīts. {note}",
+    "dv_status": "Statuss: {status}",
+    "dv_notfound": "Nav atrasts. Pārbaudiet ID un kodu.",
+    "dv_received": "Pieprasījums saņemts.",
+    "dv_wrong": "Kaut kas nogāja greizi. Lūdzu, mēģiniet vēlreiz.",
+    "dv_quick": "Ātrais starts",
+    "dv_endpoint": "Galapunkts",
+    "dv_returns": "Atgriež",
+    "dv_ep_overview": "Jaunākā cena, dienas izmaiņas, veiktspēja (1 ned. līdz 5 g.), 52 nedēļu un visu laiku diapazons, 7 dienu mini grafiks katram aktīvam jūsu tvērumā",
+    "dv_ep_chart": "Ikdienas vēsture (vērtība, atvēršana, augstākais, zemākais)",
+    "dv_ep_rates": "166 valūtu kursi pret USD, atjaunināti katru stundu",
+    "dv_ep_symbols": "Katrs simbols un vai jūsu atslēga to aptver",
+    "dv_ep_usage": "Jūsu plāns, tvērums un šodienas lietojums",
+    "dv_headers_note": "Galvenes katrā atbildē: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Pārsniedzot limitu, saņemsiet HTTP 429. Lūdzu, kešojiet atbildes un norādiet vietni kā avotu.",
+    "dv_supported": "Atbalstītie aktīvi",
+    "dv_faq_title": "Biežāk uzdotie jautājumi",
+    "dv_cat_precious": "Dārgmetāli (zelts, sudrabs, platīns, palādijs)",
+    "dv_cat_industrial": "Rūpnieciskie metāli (varš, niķelis, cinks, litijs...)",
+    "dv_cat_energy": "Enerģija (nafta, gāze, degvielas)",
+    "dv_cat_agri": "Lauksaimniecība (kvieši, kafija, cukurs...)",
+    "dv_cat_crypto": "Kriptovalūtas",
+    "dv_cat_stock": "Akcijas",
+    "dv_cat_index": "Akciju indeksi",
+    "dv_cat_forex": "Valūtu pāri",
+    "dv_k_precious": "dārgmetāli",
+    "dv_k_industrial": "rūpnieciskie metāli",
+    "dv_k_energy": "enerģija",
+    "dv_k_agri": "lauksaimniecība",
+    "dv_k_crypto": "kriptovalūtas",
+    "dv_k_stock": "akcijas",
+    "dv_k_index": "indeksi",
+    "dv_k_forex": "valūtu pāri",
+    "dv_faq1_q": "Vai cenu API tiešām ir bezmaksas?",
+    "dv_faq1_a": "Jā. Bezmaksas plāns aptver visus aktīvus, kuriem sekojam — tostarp retas preces, ko vairums cenu API vispār nepiedāvā — ar 150 pieprasījumiem mēnesī. Bezmaksas atslēgas tiek apstiprinātas manuāli, parasti dienas laikā, un mēs lūdzam norādīt vietni kā avotu.",
+    "dv_faq2_q": "Cik svaigi ir dati?",
+    "dv_faq2_a": "Nākotnes līgumi, akcijas un indeksi atjauninās aptuveni ik pēc 15 minūtēm, galvenās kriptovalūtas gandrīz reāllaikā, un daži rūpnieciskie metāli ik pēc dažām stundām. Neviens plāns nepiedāvā datus pa tikšķiem. Katra atbilde ietver atjaunināšanas laiku.",
+    "dv_faq3_q": "Kuri aktīvi tiek aptverti?",
+    "dv_faq3_a": "{n} aktīvi: {list}, kā arī valūtu kursi 166 valūtām.",
+    "dv_faq4_q": "Kā darbojas maksas plāni?",
+    "dv_faq4_a": "Izvēlieties plānu un vajadzīgās kategorijas, maksājiet ar karti (visā pasaulē) vai kripto, un jūsu atslēga tiek aktivizēta automātiski, kad maksājums ir apstiprināts.",
+    "dv_faq5_q": "Vai varu iegūt vietējo veikalu cenas, nevis tikai pasaules cenas?",
+    "dv_faq5_a": "Jā — Local plāns pievieno mazumtirdzniecības datus pa valstīm caur /v1/local: zelta un sudraba nodokļus, ievedmuitas, izgatavošanas maksas un stieņu piemaksas, katru ar oficiālo avotu un pārbaudes datumu, jūsu izvēlētajām valstīm. Vairumu šo valstu nepārdod neviens cits API.",
+    "dv_faq6_q": "Vai varu iegūt vēsturiskos datus?",
+    "dv_faq6_a": "Jā, ikdienas vēsturi līdz aptuveni 5 gadiem vairumam aktīvu caur /v1/chart.",
+    "nw_title": "Tirgus ziņas un ikdienas apskats",
+    "nw_desc": "Ikdienas tirgus apskats, aprēķināts no cenām tiešraidē, banku zelta prognozēm un virsrakstiem no Pasaules Zelta padomes, LBMA un Sudraba institūta.",
+    "nw_brief_h": "Šodienas tirgus apskats",
+    "share_btn": "Kopīgot",
+    "brief_movers": "Lielākās izmaiņas",
+    "card_visit": "Apmeklējiet Radar Price",
+    "card_browse": "Skatīt visas cenas tiešraidē",
+    "nw_brief_sub": "Aprēķināts no mūsu pašu cenu datiem — bez viedokļiem, tikai skaitļi.",
+    "nw_targets_h": "Banku zelta prognozes",
+    "nw_targets_sub": "Ko lielākās bankas sagaida no zelta — izsekots ar avotiem un datumiem.",
+    "nw_targets_link": "Pilna prognožu lapa",
+    "nw_news_h": "No nozares",
+    "nw_news_sub": "Virsraksti no Pasaules Zelta padomes, LBMA un Sudraba institūta, katrs ar saiti uz avotu.",
+    "nw_source": "Avots",
+    "nw_empty": "Virsraksti pašlaik nav pieejami — lūdzu, pārbaudiet drīzumā vēlreiz.",
+    "nw_updated": "Atjaunināts {t}",
+    "ct_line": "Līnija",
+    "ct_candles": "Sveces",
+    "chart_expand": "Izvērst grafiku",
+    "chart_close": "Iziet no pilnekrāna",
+    "hist_title": "Cenu vēsture",
+    "hist_date": "Datums",
+    "hist_close": "Slēgšana",
+    "hist_change": "Izmaiņas",
+    "cat_more": "Rādīt vairāk",
+    "cat_less": "Rādīt mazāk",
+    "app_dl_cta": "Lejupielādēt lietotni — pieskarieties šeit",
+    "app_dl_pc": "Šim datoram",
+    "app_dl_phone": "Mobilā versija",
+    "app_dl_pc_steps": "Lai instalētu šajā datorā: atveriet pārlūka izvēlni un izvēlieties “Instalēt lietotni” — vai noklikšķiniet instalēšanas ikonu adreses joslas labajā galā.",
+    "app_dl_qr": "Pavērsiet tālruņa kameru pret kodu, lai iegūtu lietotni",
+    "methodology": "Metodoloģija un datu avoti",
+    "spec_title": "Tirgus un līguma specifikācijas",
+    "spec_venue": "Birža un tirdzniecības vieta",
+    "spec_size": "Līguma apjoms",
+    "spec_hours": "Tirdzniecības laiks",
+    "idxfx_title": "{a} citās valūtās",
+    "idxfx_note": "Tiek kotēts punktos. Pārrēķināts pēc aktuālā valūtas kursa: 1 USD = {r}.",
+    "ni_hma_title": "Indonēzijas HMA/HPM niķeļa references cena",
+    "ni_hma_note": "Indonēzijas ESDM ministrija niķeļa HMA/HPM references cenu nosaka divreiz mēnesī, aprēķinot to no LME cenu vidējiem rādītājiem. Šajā lapā tiek rādīta aktuālā LME balstītā cena: {p} {cur} par {u}.",
+    "pt_med_title": "Medicīniskais un zobārstniecības platīns",
+    "pt_med_note": "Medicīniskais platīns ir platīna sakausējums, ko izmanto zobārstniecībā un medicīnas ierīcēs. Ar to netirgojas kā ar atsevišķu šķiru — tā vērtība seko aktuālajai platīna spot cenai ({p} {cur} par {u} šeit), pieskaitot ražotāja vai pārdevēja noteikto izgatavošanas piemaksu.",
+    "dv_mcp_title": "MCP serveris (AI rīkiem)",
+    "dv_mcp_intro": "AI asistenti un citi MCP klienti var vaicāt Radar Price tieši, izmantojot Model Context Protocol (MCP). Galapunkts izmanto to pašu API atslēgu kā REST API, un visi rīki ir tikai lasāmi.",
+    "dv_mcp_tools": "Rīki: simbolu saraksts, aktīvu meklēšana, pašreizējās cenas, dienas vēsture, valūtu un vienību konvertēšana, aktīvu salīdzināšana un datu avota un svaiguma metadati.",
+    "dataset_technique": "Cenas tiek automātiski apkopotas no publiskām biržām un tirgus datu plūsmām un konvertētas pēc references valūtas kursiem; skaitļi bez tiešās plūsmas tiek pētīti no norādītā oficiālā avota.",
+    "dataset_technique_researched": "Skaitļi tiek pētīti no norādītajiem oficiālajiem avotiem, pārbaudīti pret katra avota jaunāko publikāciju un konvertēti pēc references valūtas kursiem, kur piemērojama valūtas konvertēšana.",
+    "u_litre": "litrs",
+    "units_weight": "Svars",
+    "units_volume": "Tilpums",
+    "fuel_tier_quota_first": "Pirmā kvota ({volume} l/mēnesī)",
+    "fuel_tier_quota_second": "Otrā kvota ({volume} l/mēnesī)",
+    "fuel_tier_unrestricted": "Bez ierobežojumiem",
+    "fuel_tier_subsidised": "Subsidētā kvota ({volume} l/mēnesī)",
+    "fuel_tier_international": "Starptautiskā cena",
+    "fuel_tier_super_premium": "Super Premium 97",
+    "fuel_tiers_note": "Visi cenu līmeņi par litru: {tiers}.",
+    "mb_title": "{metal} cena vietējā tirgū — {country}",
+    "mb_note": "Tāfeles cena par {unit}, bez GST un izgatavošanas izmaksām. Starpība salīdzina tāfeles cenu ar šodienas no spot atvasināto cenu.",
+    "gp_wedge": "Kāpēc tāfeles cena atšķiras no spot: {why} ({date}; avots: {src}).",
+    "gas_h": "Mājsaimniecību dabasgāze",
+    "gas_note": "Vidējā mājsaimniecības cena par kWh, ieskaitot nodokļus, nodevas un PVN (Eurostat vidējā patēriņa diapazons, 20–200 GJ gadā), ja avota rindā nav norādīts citādi.",
+    "cs_gas_q": "Cik maksā mājsaimniecību dabasgāze valstī {country}?",
+    "cs_gas_a": "Mājsaimniecības valstī {country} maksā {gas} par kWh, ieskaitot nodokļus ({period}; avots: {src}).",
+    "an_list_h": "Oficiālās regulētās cenas valstī {country}",
+    "disc_h": "Piezīme par vietējo tirgu valstī {country}",
+    "elec_method": "Pamats: šis ir avota rindā nosauktais publicētais tarifs. Bloktarifu gadījumā tiek parādīts un nosaukts pirmais vai parastais bloks; mājsaimniecība, kas mēnesī patērē 300 kWh, var maksāt citu efektīvo cenu."
   },
-  "silver": {
-   "about": "Sudrabs ir gan dārgmetāls, gan rūpnieciskais metāls. Tā cena tiek noteikta par Trojas unci, un to pārdod kā stieņus, monētas un rotaslietas ar provi, piemēram, 999, 925 un 800.",
-   "drivers": [
-    "Rūpnieciskais pieprasījums no saules paneļiem un elektronikas",
-    "Zelta cena un ASV dolārs",
-    "Ieguldījumu pieprasījums pēc stieņiem un monētām"
-   ],
-   "uses": [
-    "Rotaslietas un sudraba galda piederumi",
-    "Saules paneļi un elektronika",
-    "Investīciju stieņi un monētas"
-   ]
+  "assets": {
+    "gold": "Zelts",
+    "silver": "Sudrabs",
+    "platinum": "Platīns",
+    "palladium": "Palādijs",
+    "copper": "Varš",
+    "aluminum": "Alumīnijs",
+    "nickel": "Niķelis",
+    "zinc": "Cinks",
+    "lead": "Svins",
+    "tin": "Alva",
+    "cobalt": "Kobalts",
+    "lithium": "Litijs",
+    "uranium": "Urāns",
+    "iron-ore": "Dzelzsrūda",
+    "steel": "Tērauds",
+    "wti-oil": "WTI jēlnafta",
+    "brent-oil": "Brent jēlnafta",
+    "natural-gas": "Dabasgāze",
+    "gasoline": "Benzīns",
+    "heating-oil": "Apkures eļļa",
+    "wheat": "Kvieši",
+    "corn": "Kukurūza",
+    "soybeans": "Sojas pupas",
+    "rice": "Rīsi",
+    "sugar": "Cukurs",
+    "coffee": "Kafija",
+    "cocoa": "Kakao",
+    "cotton": "Kokvilna",
+    "bitcoin": "Bitcoin",
+    "ethereum": "Ethereum",
+    "bnb": "BNB",
+    "xrp": "XRP",
+    "solana": "Solana",
+    "cardano": "Cardano",
+    "dogecoin": "Dogecoin",
+    "tron": "TRON",
+    "polkadot": "Polkadot",
+    "chainlink": "Chainlink",
+    "litecoin": "Litecoin",
+    "avalanche": "Avalanche",
+    "sp500": "S&P 500",
+    "nasdaq": "Nasdaq Composite",
+    "dow-jones": "Dow Jones",
+    "ftse-100": "FTSE 100",
+    "dax": "DAX",
+    "cac-40": "CAC 40",
+    "nikkei-225": "Nikkei 225",
+    "hang-seng": "Hang Seng",
+    "shanghai": "Shanghai Composite",
+    "nifty-50": "Nifty 50",
+    "sensex": "Sensex",
+    "egx30": "EGX 30",
+    "tasi": "Tadawul All Share (TASI)",
+    "bist-100": "BIST 100",
+    "bovespa": "Bovespa",
+    "asx-200": "ASX 200",
+    "tsx": "S&P/TSX Composite",
+    "kospi": "KOSPI",
+    "euro-stoxx-50": "Euro Stoxx 50",
+    "soybean-oil": "Sojas eļļa",
+    "soybean-meal": "Sojas milti",
+    "oats": "Auzas",
+    "orange-juice": "Apelsīnu sula",
+    "live-cattle": "Dzīvi liellopi",
+    "feeder-cattle": "Barojamie liellopi",
+    "lean-hogs": "Liesas cūkas",
+    "milk": "Piens (III klase)",
+    "lumber": "Zāģmateriāli",
+    "coal": "Akmeņogles (Newcastle)",
+    "tea": "Tēja",
+    "palm-oil": "Palmu eļļa",
+    "coconut-oil": "Kokosriekstu eļļa",
+    "sunflower-oil": "Saulespuķu eļļa",
+    "rapeseed-oil": "Rapšu eļļa",
+    "rubber": "Dabīgais kaučuks",
+    "urea": "Urīnvielas mēslojums",
+    "dap": "DAP mēslojums",
+    "potash": "Potašs (kālija hlorīds)",
+    "phosphate-rock": "Fosforīts",
+    "beef": "Liellopu gaļa",
+    "chicken": "Vistas gaļa",
+    "banana": "Banāni",
+    "orange": "Apelsīni",
+    "fish-meal": "Zivju milti",
+    "plywood": "Saplāksnis",
+    "sawnwood": "Zāģmateriāli (Malaizija)",
+    "steel-hrc": "Karsti velmēts tērauds (HRC)"
   },
-  "platinum": {
-   "about": "Platīns ir rets, blīvs dārgmetāls, kas daudzos periodos pēc svara ir vērtīgāks par zeltu. Tā cena tiek noteikta par Trojas unci.",
-   "drivers": [
-    "Pieprasījums no automašīnu katalītiskajiem neitralizatoriem",
-    "Raktuvju piedāvājums, galvenokārt no Dienvidāfrikas un Krievijas",
-    "Ieguldījumu pieprasījums un zelta cena"
-   ],
-   "uses": [
-    "Katalītiskie neitralizatori",
-    "Rotaslietas",
-    "Ķīmiskā rūpniecība un ūdeņraža tehnoloģijas"
-   ]
+  "kw": {
+    "price": "cena",
+    "today": "šodien",
+    "live": "tiešraidē",
+    "rate": "kurss",
+    "per_gram": "par gramu",
+    "ounce": "unce",
+    "bar": "stienis",
+    "used": "lietots",
+    "karat": "karāts",
+    "chart": "grafiks",
+    "convert": "konvertētājs",
+    "calculator": "kalkulators",
+    "zakat": "zakāts",
+    "forecast": "prognoze",
+    "futures": "nākotnes līgumi",
+    "history": "vēsture",
+    "jewelry": "rotaslietas",
+    "news": "ziņas",
+    "scrap": "lūžņi",
+    "world": "pasaule"
   },
-  "palladium": {
-   "about": "Palādijs ir rets dārgmetāls, ko galvenokārt izmanto benzīna automašīnu katalītiskajos neitralizatoros. Tā cena tiek noteikta par Trojas unci.",
-   "drivers": [
-    "Automašīnu ražošana un emisiju noteikumi",
-    "Raktuvju piedāvājums no Krievijas un Dienvidāfrikas",
-    "Aizstāšana ar platīnu"
-   ],
-   "uses": [
-    "Katalītiskie neitralizatori",
-    "Elektronika",
-    "Zobārstniecība un rotaslietas"
-   ]
+  "legal": {
+    "about": [
+      "{site} rāda zelta, sudraba, citu metālu, enerģijas, kultūraugu, akciju, indeksu, kriptovalūtu un valūtu cenas tiešraidē jūsu valūtā daudzām valstīm un valodām.",
+      "Cenas nāk no publiskām tirgus datu plūsmām un tiek atjauninātas ik pēc dažām minūtēm. Dažas cenas tiek atjauninātas no publiskām lapām vai manuāli un norāda savu avotu.",
+      "Vietējie mazumtirdzniecības novērtējumi globālajai cenai pievieno tipiskus nodokļus, izgatavošanas maksas un tirgotāju piemaksas, norādot avotus un datumu. Tie ir novērtējumi, nevis piedāvājumi.",
+      "Mēs piedāvājam arī kalkulatorus zelta vērtībai, zakātam, peļņai un vienībām, valūtas konvertētāju un cenu brīdinājumus."
+    ],
+    "privacy": [
+      "Radar Price nodrošina Radar Price. Vietnei nav kontu vai pieteikšanās. Ja izmantojat saziņas formu, iestatāt cenu brīdinājumu vai pieprasāt API atslēgu, mēs saglabājam jūsu sniegto informāciju (piemēram, e-pasta adresi) tikai šīs funkcijas darbībai. Jūsu valodas, valsts un motīva izvēles tiek glabātas jūsu pārlūkā.",
+      "Reklāmas, kad tās ir iespējotas, nodrošina Google AdSense, kas var izmantot sīkdatnes, lai rādītu atbilstošas reklāmas. To varat pārvaldīt savos Google reklāmu iestatījumos.",
+      "Mēs skaitām apmeklējumus ar savu pirmās puses skaitītāju. Katram lapas skatījumam mēs saglabājam tikai lapas ceļu, atsauces vietnes nosaukumu, valsti, ierīces veidu un valodu. Šis skaitītājs nekad neglabā IP adreses, sīkdatnes vai neko, kas jūs identificē, un šī statistika tiek izmantota tikai apkopotā veidā vietnes uzlabošanai.",
+      "Mēs izmantojam Google Analytics, lai apkopotā veidā izprastu, kā apmeklētāji izmanto vietni. Google Analytics vāc lietojuma datus, piemēram, apmeklētās lapas, aptuveno atrašanās vietu, ierīces un pārlūka veidu, un šim nolūkam iestata sīkdatnes saskaņā ar Google privātuma politiku. Eiropas Ekonomikas zonā, Apvienotajā Karalistē un Šveicē analītikas un reklāmas glabāšana pēc noklusējuma ir atspējota. Mēs nekad neizmantojam šos datus, lai identificētu atsevišķus apmeklētājus, un jūs jebkurā laikā varat atteikties ar Google Analytics atteikšanās pārlūka papildinājumu.",
+      "Saziņas ziņas reģistrē arī tīkla adresi, no kuras tās nosūtītas, lai varētu atbildēt un novērst ļaunprātīgu izmantošanu. Jūs jebkurā laikā varat lūgt dzēst savus datus — skatiet datu dzēšanas lapu."
+    ],
+    "contact": [
+      "Jautājumi, labojumi vai partnerības pieprasījumi: rakstiet mums uz support@radarprice.org vai izmantojiet zemāk esošo formu.",
+      "Ja redzat nepareizu cenu, pastāstiet mums aktīvu, valsti un kur redzējāt pareizo vērtību."
+    ],
+    "terms": [
+      "Izmantojot {site}, jūs piekrītat šiem noteikumiem. Vietne tiek nodrošināta vispārīgai informācijai.",
+      "Cenas, grafiki un novērtējumi ir indikatīvi, var būt aizkavēti vai nepareizi, un tos nedrīkst izmantot kā vienīgo pamatu darījumam vai pirkumam.",
+      "Jūs nedrīkstat masveidā kopēt datus vai tos tālāk pārdot. Automatizētai piekļuvei izmantojiet mūsu bezmaksas API un norādiet vietni kā avotu.",
+      "Mēs jebkurā laikā varam mainīt vai pārtraukt jebkuru pakalpojuma daļu, un mēs neesam atbildīgi par zaudējumiem no tā izmantošanas.",
+      "Pakalpojumu nodrošina Radar Price.",
+      "Ja iegādājaties maksas API plānu un atceļat, mēs atmaksājam pašreizējā perioda neizmantoto daļu proporcionāli neizmantotajām dienām; atcelšanas diena tiek skaitīta kā izmantota diena. Tas neattiecas, ja plāns tika atsaukts par šo noteikumu pārkāpšanu."
+    ],
+    "disclaimer": [
+      "{site} nav brokeris, banka vai finanšu konsultants un nesniedz ieguldījumu padomus.",
+      "Vietējie mazumtirdzniecības novērtējumi, stieņu piemaksas un atpirkšanas skaitļi ir novērtējumi, kas veidoti no publiskiem avotiem. Veikali atšķiras — vienmēr apstipriniet cenu pie pārdevēja.",
+      "Iepriekšējie rezultāti neparedz nākotnes rezultātus. Ieguldīšana metālos, akcijās un kriptovalūtās ir saistīta ar risku, tostarp ieguldītās naudas zaudēšanu."
+    ],
+    "cookies": [
+      "Mēs izmantojam tikai to pārlūka glabātuvi, kas vajadzīga jūsu valodas, valsts un motīva atcerēšanai.",
+      "Reklāmas, kad tās ir iespējotas, nodrošina Google AdSense, kas var iestatīt sīkdatnes, lai rādītu atbilstošas reklāmas. To varat pārvaldīt savos Google reklāmu iestatījumos.",
+      "Apmeklētājiem reģionos, kur vajadzīga piekrišana, tiks lūgts apstiprinājums pirms reklāmas sīkdatņu izmantošanas.",
+      "Analītikas sīkdatnes: Google Analytics iestata sīkdatnes (piemēram, _ga), lai skaitītu apmeklējumus un mērītu, kā vietne tiek izmantota apkopotā veidā. Eiropas Ekonomikas zonā, Apvienotajā Karalistē un Šveicē šīs sīkdatnes pēc noklusējuma paliek atspējotas."
+    ],
+    "developers": [
+      "Mūsu cenu API ir bezmaksas maziem projektiem. Izveidojiet atslēgu zemāk un sūtiet to x-api-key galvenē.",
+      "Galapunkti: /v1/overview visām cenām un veiktspējai, /v1/chart/SYMBOL?days=365 vēsturei, /v1/rates valūtu kursiem.",
+      "Bezmaksas atslēgas atļauj 150 pieprasījumus mēnesī. Atbildes tiek īslaicīgi kešotas; lūdzu, neveiciet pieprasījumus biežāk.",
+      "Lūdzu, norādiet vietni kā avotu, kad rādāt mūsu cenas."
+    ],
+    "methodology": [
+      "{site} publicē metālu, enerģijas, lauksaimniecības preču, kriptovalūtu, akciju indeksu, akciju un valūtu cenas 215 valstīs un 97 valodās. Šajā lapā ir paskaidrots, no kurienes nāk skaitļi, kā tiek aprēķinātas vietējās cenas un kā mēs rīkojamies ar kavējumiem, aplēsēm un kļūdām — tie paši noteikumi, uz kuriem ir balstīta pati vietne.",
+      "Globālās etalona cenas nāk no publiskiem tirgus datu plūsmām (biržas fjūčeri un tūlītējās cenas atsauces). Rūpniecisko metālu cenas pirms parādīšanas tiek salīdzinātas ar vairāk nekā vienu publisku avotu, un kriptovalūtu cenas nāk no publiskiem biržas datiem. Ja plūsma ziņo par vērtību ārpus ticamā diapazona aktīvam, vērtība tiek automātiski noraidīta un paliek pēdējā pārbaudītā cena.",
+      "Cenu vēsture tiek pastāvīgi glabāta mūsu pašu datubāzē.",
+      "Vietējā cena ir globālais etalons, kas pārrēķināts pēc pašreizējā valūtas kursa un izteikts vienībā, kas tiek izmantota attiecīgajā tirgū (grams, unce, tola, kilograms, barelis, litrs un citi). Zelts tiek pārrēķināts pēc precīzas Trojas unces — 31.1034768 grami, un karātu cenas ir tīra metāla cena, kas mērogota pēc raudzes (24, 21, 18 un 14 karāti). Valūtas kursi tiek vākti kopā ar pašām cenām, tāpēc vietējais skaitlis un tā globālais skaitlis vienmēr pieder vienam un tam pašam brīdim.",
+      "198 valstīs mēs pētām, ko vietējie tirgotāji un oficiālie avoti patiesībā prasa — tostarp nodokļus, izgatavošanas maksas un tipiskās piemaksas — un rādām šos skaitļus kopā ar to avotu. Pārējām valstīm un stieņu un monētu cenām, kur nav izpētīta skaitļa, mēs rādām aplēsi, kas balstīta uz izpētīto valstu mediānu, un apzīmējam to kā aplēsi. Aplēse nekad netiek pasniegta kā izpētīta vietējā cena.",
+      "Cenas tiek atsvaidzinātas ik pēc dažām minūtēm, kamēr tirgi ir atvērti, un lapas tiek pārbūvētas pēc fiksēta grafika; jūsu pārlūkprogrammā atvērtās lapas pārbauda jaunāko cenu ik pēc 60 sekundēm. Tirgi ir slēgti brīvdienās un svētku dienās, un dažas rindas pēc savas būtības ir ikmēneša — šajos gadījumos tiek rādīta jaunākā pieejamā vērtība ar tās datumu. Ja mēs nevaram atrast cenas avotu, mēs to rādām kā nepieejamu: mēs nekad neizdomājam cenu, neaizpildām to un nepārnēsājam vecu cenu uz priekšu, pasniedzot to kā pašreizējo.",
+      "Mēs nepublicējam prognozes kā faktus. Vienīgā prognožu lapa vietnē uzskaita cenu mērķus, ko publicējušas nosauktas bankas un iestādes, katru ar tā avotu un datumu, kad tas tika pārbaudīts. Ja pamanāt kļūdu, rakstiet uz support@radarprice.org — apstiprinātās kļūdas tiek labotas datos, un, tā kā katrs skaitlis vietnē tiek ģenerēts no šiem datiem, labojums parādās visur, kur šis skaitlis tiek rādīts."
+    ]
   },
-  "copper": {
-   "about": "Varš ir etalona rūpnieciskais metāls. Tā cena tiek kotēta par metrisko tonnu, un to uzskata par pasaules ekonomikas veselības rādītāju.",
-   "drivers": [
-    "Būvniecības un ražošanas pieprasījums, īpaši Ķīnā",
-    "Raktuvju piedāvājums un krājumi",
-    "ASV dolārs un tirdzniecības politika"
-   ],
-   "uses": [
-    "Elektroinstalācija un elektrotīkli",
-    "Būvniecība un santehnika",
-    "Elektroauto un atjaunojamā enerģija"
-   ]
-  },
-  "aluminum": {
-   "about": "Alumīnijs ir viegls, plaši izmantots metāls, ko ražo no boksīta ar lielu elektroenerģijas daudzumu. Tā cena tiek kotēta par metrisko tonnu.",
-   "drivers": [
-    "Enerģijas izmaksas kausēšanai",
-    "Pieprasījums no automašīnām, iepakojuma un būvniecības",
-    "Ražošana Ķīnā un tirdzniecības tarifi"
-   ],
-   "uses": [
-    "Iepakojums un kārbas",
-    "Automašīnas un lidmašīnas",
-    "Būvniecība"
-   ]
-  },
-  "nickel": {
-   "about": "Niķelis ir metāls, ko izmanto nerūsējošā tērauda un bateriju ražošanai. Tā cena tiek kotēta par metrisko tonnu Londonas Metālu biržā.",
-   "drivers": [
-    "Nerūsējošā tērauda pieprasījums",
-    "Elektroauto bateriju pieprasījums",
-    "Piedāvājums no Indonēzijas un Filipīnām"
-   ],
-   "uses": [
-    "Nerūsējošais tērauds",
-    "Baterijas",
-    "Sakausējumi"
-   ]
-  },
-  "zinc": {
-   "about": "Cinku galvenokārt izmanto tērauda cinkošanai pret rūsu. Tā cena tiek kotēta par metrisko tonnu.",
-   "drivers": [
-    "Tērauda un būvniecības pieprasījums",
-    "Raktuvju piedāvājums un kausētavu ražošana",
-    "Enerģijas cenas Eiropā un Ķīnā"
-   ],
-   "uses": [
-    "Tērauda cinkošana",
-    "Misiņš un sakausējumi",
-    "Baterijas"
-   ]
-  },
-  "lead": {
-   "about": "Svins ir blīvs metāls, ko galvenokārt izmanto transportlīdzekļu baterijās. Tā cena tiek kotēta par metrisko tonnu.",
-   "drivers": [
-    "Automašīnu un bateriju pieprasījums",
-    "Pārstrādes piedāvājums",
-    "Raktuvju ražošana un vides noteikumi"
-   ],
-   "uses": [
-    "Transportlīdzekļu baterijas",
-    "Aizsardzība pret starojumu",
-    "Kabeļi un sakausējumi"
-   ]
-  },
-  "tin": {
-   "about": "Alva ir rets metāls, ko galvenokārt izmanto kā lodmetālu elektronikā. Tā cena tiek kotēta par metrisko tonnu.",
-   "drivers": [
-    "Elektronikas un mikroshēmu pieprasījums",
-    "Raktuvju piedāvājums no Indonēzijas, Mjanmas un Peru",
-    "Krājumi un tirdzniecības noteikumi"
-   ],
-   "uses": [
-    "Lodmetāls elektronikai",
-    "Pārtikas kārbas",
-    "Ķimikālijas"
-   ]
-  },
-  "cobalt": {
-   "about": "Kobalts ir bateriju metāls, ko galvenokārt iegūst Kongo Demokrātiskajā Republikā. Tā cena tiek kotēta par metrisko tonnu.",
-   "drivers": [
-    "Elektroauto un bateriju pieprasījums",
-    "Kongo raktuvju piedāvājums un eksporta noteikumi",
-    "Izmaiņas bateriju ķīmijā"
-   ],
-   "uses": [
-    "Baterijas",
-    "Supersakausējumi",
-    "Magnēti"
-   ]
-  },
-  "lithium": {
-   "about": "Litija karbonāts ir galvenā izejviela uzlādējamām baterijām. Norādītā cena ir bateriju kvalitātes karbonātam Ķīnā, pārrēķināta ASV dolāros par metrisko tonnu.",
-   "drivers": [
-    "Elektroauto pārdošana",
-    "Jaunu raktuvju un pārstrādes rūpnīcu piedāvājums",
-    "Valdības politika attiecībā uz baterijām"
-   ],
-   "uses": [
-    "Elektroauto baterijas",
-    "Tālruņi un klēpjdatori",
-    "Enerģijas uzglabāšana"
-   ]
-  },
-  "uranium": {
-   "about": "Urāns ir atomelektrostaciju degviela. Tā cena tiek kotēta ASV dolāros par mārciņu U3O8.",
-   "drivers": [
-    "Atomelektrostaciju restartēšana un jauni reaktori",
-    "Raktuvju ražošana, galvenokārt Kazahstānā un Kanādā",
-    "Valdības krājumu veidošana un sankcijas"
-   ],
-   "uses": [
-    "Kodolenerģija",
-    "Medicīniskie izotopi"
-   ]
-  },
-  "iron-ore": {
-   "about": "Dzelzsrūda ir galvenā tērauda izejviela. Norādītā cena ir par 62% dzelzs saturu ar piegādi Ķīnā, par metrisko tonnu.",
-   "drivers": [
-    "Ķīnas tērauda ražošana",
-    "Piedāvājums no Austrālijas un Brazīlijas",
-    "Nekustamā īpašuma un infrastruktūras tēriņi"
-   ],
-   "uses": [
-    "Tērauda ražošana"
-   ]
-  },
-  "steel": {
-   "about": "Tērauds ir dzelzs sakausējums, ko izmanto gandrīz katrā nozarē. Norādītā cena ir tērauda armatūrai Ķīnā, pārrēķināta ASV dolāros par metrisko tonnu.",
-   "drivers": [
-    "Būvniecības pieprasījums",
-    "Dzelzsrūdas un koksa ogļu izmaksas",
-    "Valdības ražošanas ierobežojumi"
-   ],
-   "uses": [
-    "Ēkas un tilti",
-    "Automašīnas un mašīnas"
-   ]
-  },
-  "steel-hrc": {
-   "about": "Karsti velmēta tērauda ruļļi ir plakans tērauda izstrādājums, ko izmanto ražošanā. Norādītā cena ir par piegādi ASV Vidienē par metrisko tonnu.",
-   "drivers": [
-    "ASV pieprasījums no automašīnām un būvniecības",
-    "Ievedmuitas tarifi un konkurence",
-    "Izejvielu un enerģijas izmaksas"
-   ],
-   "uses": [
-    "Automašīnas un sadzīves tehnika",
-    "Caurules un būvniecība"
-   ]
-  },
-  "lumber": {
-   "about": "Zāģmateriālu nākotnes līgumi seko skujkoku cenai, ko izmanto māju būvniecībā, kotēti par 1000 dēļu pēdām.",
-   "drivers": [
-    "Mājokļu būvniecības uzsākšana un hipotēku likmes",
-    "Kokzāģētavu ražošana un meža ugunsgrēki",
-    "Tirdzniecības nodevas starp ASV un Kanādu"
-   ],
-   "uses": [
-    "Māju karkasi",
-    "Mēbeles un iepakojums"
-   ]
-  },
-  "wti-oil": {
-   "about": "WTI ir ASV jēlnaftas etalons, kotēts par barelu ar piegādi Kušingā, Oklahomā.",
-   "drivers": [
-    "OPEC un ASV ražošanas lēmumi",
-    "Pasaules ekonomikas izaugsme",
-    "Krājumi, ģeopolitika un ASV dolārs"
-   ],
-   "uses": [
-    "Benzīns, dīzeļdegviela un reaktīvā degviela",
-    "Plastmasa un ķimikālijas"
-   ]
-  },
-  "brent-oil": {
-   "about": "Brent ir pasaules jēlnaftas etalons, kotēts par barelu, un pēc tā tiek noteikta cena lielākajai daļai naftas, ko tirgo ārpus ASV.",
-   "drivers": [
-    "OPEC+ ražošanas lēmumi",
-    "Pasaules pieprasījums, īpaši no Ķīnas un Indijas",
-    "Konflikti un sankcijas ražotājreģionos"
-   ],
-   "uses": [
-    "Benzīns, dīzeļdegviela un reaktīvā degviela",
-    "Plastmasa un ķimikālijas"
-   ]
-  },
-  "natural-gas": {
-   "about": "Dabasgāze šeit tiek kotēta kā ASV Henry Hub cena par MMBtu. To izmanto apkurei, elektroenerģijas ražošanai un rūpniecībā.",
-   "drivers": [
-    "Laikapstākļi un apkures pieprasījums",
-    "Krājumu līmeņi un ražošana",
-    "Sašķidrinātās dabasgāzes eksports"
-   ],
-   "uses": [
-    "Elektroenerģijas ražošana",
-    "Māju apkure un ēdiena gatavošana",
-    "Mēslojums un ķimikālijas"
-   ]
-  },
-  "gasoline": {
-   "about": "Benzīna nākotnes līgumi seko benzīna vairumtirdzniecības cenām ASV dolāros par galonu.",
-   "drivers": [
-    "Jēlnaftas cena",
-    "Naftas pārstrādes ražošana un braukšanas sezona",
-    "Krājumi un regulējums"
-   ],
-   "uses": [
-    "Automašīnu degviela"
-   ]
-  },
-  "heating-oil": {
-   "about": "Apkures eļļas nākotnes līgumi seko dīzeļdegvielas un apkures degvielas vairumtirdzniecības cenām ASV dolāros par galonu.",
-   "drivers": [
-    "Jēlnaftas cena",
-    "Ziemas laikapstākļi",
-    "Dīzeļdegvielas pieprasījums no kravas auto un rūpniecības"
-   ],
-   "uses": [
-    "Māju apkure",
-    "Dīzeļdegviela"
-   ]
-  },
-  "wheat": {
-   "about": "Kvieši ir viena no pasaules galvenajām pārtikas graudaugiem. Cena tiek kotēta par bušeli Čikāgas biržā.",
-   "drivers": [
-    "Laikapstākļi galvenajos audzēšanas reģionos",
-    "Eksports no Krievijas, Ukrainas, ASV un ES",
-    "Krājumi, enerģijas cenas un ASV dolārs"
-   ],
-   "uses": [
-    "Maize, makaroni un milti",
-    "Dzīvnieku barība"
-   ]
-  },
-  "corn": {
-   "about": "Kukurūza ir galvenais pārtikas un barības grauds un etanola avots. Cena tiek kotēta par bušeli Čikāgas biržā.",
-   "drivers": [
-    "ASV un Brazīlijas ražas",
-    "Pieprasījums pēc etanola un dzīvnieku barības",
-    "Laikapstākļi un eksports"
-   ],
-   "uses": [
-    "Dzīvnieku barība",
-    "Etanola degviela",
-    "Pārtika un sīrupi"
-   ]
-  },
-  "soybeans": {
-   "about": "Sojas pupas pārstrādā eļļā un miltos. Cena tiek kotēta par bušeli Čikāgas biržā.",
-   "drivers": [
-    "ASV, Brazīlijas un Argentīnas ražas",
-    "Ķīnas importa pieprasījums",
-    "Biodegvielas politika"
-   ],
-   "uses": [
-    "Cepamā eļļa",
-    "Dzīvnieku barība",
-    "Biodīzeļdegviela"
-   ]
-  },
-  "rice": {
-   "about": "Neapstrādāti rīsi ir pamatpārtika miljardiem cilvēku. Cena tiek kotēta par centneru Čikāgas biržā.",
-   "drivers": [
-    "Musonu un ražas apstākļi Āzijā",
-    "Indijas, Taizemes un Vjetnamas eksporta noteikumi",
-    "Krājumi un pārtikas cenas"
-   ],
-   "uses": [
-    "Pārtika"
-   ]
-  },
-  "sugar": {
-   "about": "Jēlcukura nākotnes līgumi seko pasaules cukura cenai, kotēti ASV dolāros par mārciņu.",
-   "drivers": [
-    "Brazīlijas un Indijas cukurniedru ražas",
-    "Etanola pieprasījums Brazīlijā",
-    "Laikapstākļi un valūtas"
-   ],
-   "uses": [
-    "Pārtika un dzērieni",
-    "Etanols"
-   ]
-  },
-  "coffee": {
-   "about": "Arabikas kafijas nākotnes līgumi seko pasaules kafijas pupiņu cenai, kotēti ASV dolāros par mārciņu.",
-   "drivers": [
-    "Laikapstākļi Brazīlijā un Kolumbijā",
-    "Krājumi un eksports",
-    "Valūtas un pieprasījums"
-   ],
-   "uses": [
-    "Kafijas dzērieni"
-   ]
-  },
-  "cocoa": {
-   "about": "Kakao nākotnes līgumi seko kakao pupiņu cenai, kotēti ASV dolāros par metrisko tonnu.",
-   "drivers": [
-    "Ražas Kotdivuārā un Ganā",
-    "Slimības un laikapstākļi",
-    "Šokolādes pieprasījums"
-   ],
-   "uses": [
-    "Šokolāde un saldumi",
-    "Kosmētika"
-   ]
-  },
-  "cotton": {
-   "about": "Kokvilnas nākotnes līgumi seko pasaules jēlkokvilnas cenai, kotēti ASV dolāros par mārciņu.",
-   "drivers": [
-    "Laikapstākļi ASV, Indijā un Ķīnā",
-    "Tekstila pieprasījums",
-    "Naftas cenas un valūtas"
-   ],
-   "uses": [
-    "Apģērbs un tekstils"
-   ]
-  },
-  "bitcoin": {
-   "about": "Bitkoins ir pirmā un lielākā kriptovalūta. Tā tirgojas biržās visu diennakti, un tās piedāvājums ir ierobežots līdz 21 miljonam monētu.",
-   "drivers": [
-    "Investoru pieprasījums un ETF plūsmas",
-    "Procentu likmes un riska apetīte",
-    "Regulējums un ziņas"
-   ]
-  },
-  "ethereum": {
-   "about": "Ethereum ir blokķēde viedajiem līgumiem un lietojumprogrammām, un tās monēta ēters ir otra lielākā kriptovalūta.",
-   "drivers": [
-    "Ethereum lietojumprogrammu izmantošana",
-    "Tīkla jauninājumi un maksas",
-    "Tirgus noskaņojums"
-   ]
-  },
-  "bnb": {
-   "about": "BNB ir BNB Chain un Binance biržas ekosistēmas monēta.",
-   "drivers": [
-    "Biržas aktivitāte un maksas",
-    "Žetonu dedzināšana",
-    "Regulējums"
-   ]
-  },
-  "xrp": {
-   "about": "XRP ir kriptovalūta, ko izmanto ātriem starptautiskiem maksājumiem XRP Ledger tīklā.",
-   "drivers": [
-    "Tiesu un regulējuma ziņas",
-    "Banku un maksājumu partnerības",
-    "Tirgus noskaņojums"
-   ]
-  },
-  "solana": {
-   "about": "Solana ir ātra blokķēde lietojumprogrammām un maksājumiem, un SOL ir tās monēta.",
-   "drivers": [
-    "Lietojumprogrammu un žetonu aktivitāte",
-    "Tīkla uzticamība",
-    "Tirgus noskaņojums"
-   ]
-  },
-  "cardano": {
-   "about": "Cardano ir likmes pierādījuma (proof-of-stake) blokķēde, un ADA ir tās monēta.",
-   "drivers": [
-    "Attīstības progress",
-    "Steikings",
-    "Tirgus noskaņojums"
-   ]
-  },
-  "dogecoin": {
-   "about": "Dogecoin sākās kā joku monēta un kļuva par vienu no visvairāk tirgotajām kriptovalūtām.",
-   "drivers": [
-    "Sociālo mediju uzmanība",
-    "Tirgus noskaņojums",
-    "Maksājumu pieņemšana"
-   ]
-  },
-  "tron": {
-   "about": "TRON ir blokķēde, ko plaši izmanto stabilo monētu pārskaitījumiem, un TRX ir tās monēta.",
-   "drivers": [
-    "Stabilo monētu pārskaitījumu aktivitāte",
-    "Tīkla maksas",
-    "Tirgus noskaņojums"
-   ]
-  },
-  "polkadot": {
-   "about": "Polkadot savieno daudzas blokķēdes, un DOT ir tās monēta.",
-   "drivers": [
-    "Tīkla attīstība",
-    "Steikings",
-    "Tirgus noskaņojums"
-   ]
-  },
-  "chainlink": {
-   "about": "Chainlink piegādā reālās pasaules datus blokķēdēm, un LINK ir tās monēta.",
-   "drivers": [
-    "Citu lietojumprogrammu izmantošana",
-    "Partnerības",
-    "Tirgus noskaņojums"
-   ]
-  },
-  "litecoin": {
-   "about": "Litecoin ir viena no vecākajām kriptovalūtām, izveidota ātrākiem maksājumiem nekā Bitcoin.",
-   "drivers": [
-    "Bitcoin cena",
-    "Maksājumu pieņemšana",
-    "Tirgus noskaņojums"
-   ]
-  },
-  "avalanche": {
-   "about": "Avalanche ir ātra blokķēdes platforma, un AVAX ir tās monēta.",
-   "drivers": [
-    "Lietojumprogrammu aktivitāte",
-    "Tīkla jauninājumi",
-    "Tirgus noskaņojums"
-   ]
-  },
-  "sp500": {
-   "about": "S&P 500 seko 500 lielākajiem ASV uzņēmumiem un ir galvenais ASV akciju tirgus rādītājs.",
-   "drivers": [
-    "Uzņēmumu peļņa",
-    "Procentu likmes un inflācija",
-    "Ekonomikas un politikas ziņas"
-   ]
-  },
-  "nasdaq": {
-   "about": "Nasdaq Composite seko tūkstošiem Nasdaq kotēto akciju ar lielu tehnoloģiju uzņēmumu īpatsvaru.",
-   "drivers": [
-    "Uzņēmumu peļņa",
-    "Procentu likmes un inflācija",
-    "Ekonomikas un politikas ziņas"
-   ]
-  },
-  "dow-jones": {
-   "about": "Dow Jones Industrial Average seko 30 lieliem ASV uzņēmumiem.",
-   "drivers": [
-    "Uzņēmumu peļņa",
-    "Procentu likmes un inflācija",
-    "Ekonomikas un politikas ziņas"
-   ]
-  },
-  "ftse-100": {
-   "about": "FTSE 100 seko 100 lielākajiem Londonā kotētajiem uzņēmumiem.",
-   "drivers": [
-    "Uzņēmumu peļņa",
-    "Procentu likmes un inflācija",
-    "Ekonomikas un politikas ziņas"
-   ]
-  },
-  "dax": {
-   "about": "DAX seko 40 lieliem Vācijas uzņēmumiem, kas kotēti Frankfurtē.",
-   "drivers": [
-    "Uzņēmumu peļņa",
-    "Procentu likmes un inflācija",
-    "Ekonomikas un politikas ziņas"
-   ]
-  },
-  "cac-40": {
-   "about": "CAC 40 seko 40 lieliem uzņēmumiem, kas kotēti Parīzē.",
-   "drivers": [
-    "Uzņēmumu peļņa",
-    "Procentu likmes un inflācija",
-    "Ekonomikas un politikas ziņas"
-   ]
-  },
-  "nikkei-225": {
-   "about": "Nikkei 225 seko 225 lieliem uzņēmumiem, kas kotēti Tokijā.",
-   "drivers": [
-    "Uzņēmumu peļņa",
-    "Procentu likmes un inflācija",
-    "Ekonomikas un politikas ziņas"
-   ]
-  },
-  "hang-seng": {
-   "about": "Hang Seng indekss seko lielākajiem uzņēmumiem, kas kotēti Honkongā.",
-   "drivers": [
-    "Uzņēmumu peļņa",
-    "Procentu likmes un inflācija",
-    "Ekonomikas un politikas ziņas"
-   ]
-  },
-  "shanghai": {
-   "about": "Shanghai Composite seko visām akcijām, kas kotētas Šanhajas Fondu biržā.",
-   "drivers": [
-    "Uzņēmumu peļņa",
-    "Procentu likmes un inflācija",
-    "Ekonomikas un politikas ziņas"
-   ]
-  },
-  "nifty-50": {
-   "about": "Nifty 50 seko 50 lieliem uzņēmumiem Indijas Nacionālajā fondu biržā.",
-   "drivers": [
-    "Uzņēmumu peļņa",
-    "Procentu likmes un inflācija",
-    "Ekonomikas un politikas ziņas"
-   ]
-  },
-  "sensex": {
-   "about": "Sensex seko 30 lieliem uzņēmumiem Bombejas Fondu biržā.",
-   "drivers": [
-    "Uzņēmumu peļņa",
-    "Procentu likmes un inflācija",
-    "Ekonomikas un politikas ziņas"
-   ]
-  },
-  "egx30": {
-   "about": "EGX 30 seko 30 aktīvākajiem uzņēmumiem Ēģiptes biržā.",
-   "drivers": [
-    "Uzņēmumu peļņa",
-    "Procentu likmes un inflācija",
-    "Ekonomikas un politikas ziņas"
-   ]
-  },
-  "tasi": {
-   "about": "Tadawul All Share indekss seko visiem uzņēmumiem, kas kotēti Saūda Arābijas fondu biržā.",
-   "drivers": [
-    "Uzņēmumu peļņa",
-    "Procentu likmes un inflācija",
-    "Ekonomikas un politikas ziņas"
-   ]
-  },
-  "bist-100": {
-   "about": "BIST 100 seko 100 lielākajiem uzņēmumiem Borsa Istanbul biržā.",
-   "drivers": [
-    "Uzņēmumu peļņa",
-    "Procentu likmes un inflācija",
-    "Ekonomikas un politikas ziņas"
-   ]
-  },
-  "bovespa": {
-   "about": "Bovespa seko galvenajiem uzņēmumiem Brazīlijas B3 biržā.",
-   "drivers": [
-    "Uzņēmumu peļņa",
-    "Procentu likmes un inflācija",
-    "Ekonomikas un politikas ziņas"
-   ]
-  },
-  "asx-200": {
-   "about": "ASX 200 seko 200 lielākajiem uzņēmumiem Austrālijas biržā.",
-   "drivers": [
-    "Uzņēmumu peļņa",
-    "Procentu likmes un inflācija",
-    "Ekonomikas un politikas ziņas"
-   ]
-  },
-  "tsx": {
-   "about": "S&P/TSX Composite seko galvenajiem uzņēmumiem Toronto Fondu biržā.",
-   "drivers": [
-    "Uzņēmumu peļņa",
-    "Procentu likmes un inflācija",
-    "Ekonomikas un politikas ziņas"
-   ]
-  },
-  "kospi": {
-   "about": "KOSPI seko visām parastajām akcijām Korejas biržā.",
-   "drivers": [
-    "Uzņēmumu peļņa",
-    "Procentu likmes un inflācija",
-    "Ekonomikas un politikas ziņas"
-   ]
-  },
-  "euro-stoxx-50": {
-   "about": "Euro Stoxx 50 seko 50 lieliem eirozonas uzņēmumiem.",
-   "drivers": [
-    "Uzņēmumu peļņa",
-    "Procentu likmes un inflācija",
-    "Ekonomikas un politikas ziņas"
-   ]
+  "content": {
+    "gold": {
+      "about": "Zelts ir visplašāk turētais dārgmetāls un tradicionāls vērtības glabāšanas līdzeklis. Tā cena visā pasaulē tiek kotēta par Trojas unci un daudzās vietējās tirgos par gramu vai tolu, bet rotaslietas tiek pārdotas pēc karātiem no 10K līdz 24K.",
+      "drivers": [
+        "Procentu likmes un ASV dolārs",
+        "Inflācija un ekonomiskā vai politiskā nenoteiktība",
+        "Centrālo banku pirkumi un ieguldījumu pieprasījums"
+      ],
+      "uses": [
+        "Rotaslietas un dāvanas",
+        "Investīciju stieņi un monētas",
+        "Elektronika un zobārstniecība"
+      ]
+    },
+    "silver": {
+      "about": "Sudrabs ir gan dārgmetāls, gan rūpnieciskais metāls. Tā cena tiek noteikta par Trojas unci, un to pārdod kā stieņus, monētas un rotaslietas ar provi, piemēram, 999, 925 un 800.",
+      "drivers": [
+        "Rūpnieciskais pieprasījums no saules paneļiem un elektronikas",
+        "Zelta cena un ASV dolārs",
+        "Ieguldījumu pieprasījums pēc stieņiem un monētām"
+      ],
+      "uses": [
+        "Rotaslietas un sudraba galda piederumi",
+        "Saules paneļi un elektronika",
+        "Investīciju stieņi un monētas"
+      ]
+    },
+    "platinum": {
+      "about": "Platīns ir rets, blīvs dārgmetāls, kas daudzos periodos pēc svara ir vērtīgāks par zeltu. Tā cena tiek noteikta par Trojas unci.",
+      "drivers": [
+        "Pieprasījums no automašīnu katalītiskajiem neitralizatoriem",
+        "Raktuvju piedāvājums, galvenokārt no Dienvidāfrikas un Krievijas",
+        "Ieguldījumu pieprasījums un zelta cena"
+      ],
+      "uses": [
+        "Katalītiskie neitralizatori",
+        "Rotaslietas",
+        "Ķīmiskā rūpniecība un ūdeņraža tehnoloģijas"
+      ]
+    },
+    "palladium": {
+      "about": "Palādijs ir rets dārgmetāls, ko galvenokārt izmanto benzīna automašīnu katalītiskajos neitralizatoros. Tā cena tiek noteikta par Trojas unci.",
+      "drivers": [
+        "Automašīnu ražošana un emisiju noteikumi",
+        "Raktuvju piedāvājums no Krievijas un Dienvidāfrikas",
+        "Aizstāšana ar platīnu"
+      ],
+      "uses": [
+        "Katalītiskie neitralizatori",
+        "Elektronika",
+        "Zobārstniecība un rotaslietas"
+      ]
+    },
+    "copper": {
+      "about": "Varš ir etalona rūpnieciskais metāls. Tā cena tiek kotēta par metrisko tonnu, un to uzskata par pasaules ekonomikas veselības rādītāju.",
+      "drivers": [
+        "Būvniecības un ražošanas pieprasījums, īpaši Ķīnā",
+        "Raktuvju piedāvājums un krājumi",
+        "ASV dolārs un tirdzniecības politika"
+      ],
+      "uses": [
+        "Elektroinstalācija un elektrotīkli",
+        "Būvniecība un santehnika",
+        "Elektroauto un atjaunojamā enerģija"
+      ]
+    },
+    "aluminum": {
+      "about": "Alumīnijs ir viegls, plaši izmantots metāls, ko ražo no boksīta ar lielu elektroenerģijas daudzumu. Tā cena tiek kotēta par metrisko tonnu.",
+      "drivers": [
+        "Enerģijas izmaksas kausēšanai",
+        "Pieprasījums no automašīnām, iepakojuma un būvniecības",
+        "Ražošana Ķīnā un tirdzniecības tarifi"
+      ],
+      "uses": [
+        "Iepakojums un kārbas",
+        "Automašīnas un lidmašīnas",
+        "Būvniecība"
+      ]
+    },
+    "nickel": {
+      "about": "Niķelis ir metāls, ko izmanto nerūsējošā tērauda un bateriju ražošanai. Tā cena tiek kotēta par metrisko tonnu Londonas Metālu biržā.",
+      "drivers": [
+        "Nerūsējošā tērauda pieprasījums",
+        "Elektroauto bateriju pieprasījums",
+        "Piedāvājums no Indonēzijas un Filipīnām"
+      ],
+      "uses": [
+        "Nerūsējošais tērauds",
+        "Baterijas",
+        "Sakausējumi"
+      ]
+    },
+    "zinc": {
+      "about": "Cinku galvenokārt izmanto tērauda cinkošanai pret rūsu. Tā cena tiek kotēta par metrisko tonnu.",
+      "drivers": [
+        "Tērauda un būvniecības pieprasījums",
+        "Raktuvju piedāvājums un kausētavu ražošana",
+        "Enerģijas cenas Eiropā un Ķīnā"
+      ],
+      "uses": [
+        "Tērauda cinkošana",
+        "Misiņš un sakausējumi",
+        "Baterijas"
+      ]
+    },
+    "lead": {
+      "about": "Svins ir blīvs metāls, ko galvenokārt izmanto transportlīdzekļu baterijās. Tā cena tiek kotēta par metrisko tonnu.",
+      "drivers": [
+        "Automašīnu un bateriju pieprasījums",
+        "Pārstrādes piedāvājums",
+        "Raktuvju ražošana un vides noteikumi"
+      ],
+      "uses": [
+        "Transportlīdzekļu baterijas",
+        "Aizsardzība pret starojumu",
+        "Kabeļi un sakausējumi"
+      ]
+    },
+    "tin": {
+      "about": "Alva ir rets metāls, ko galvenokārt izmanto kā lodmetālu elektronikā. Tā cena tiek kotēta par metrisko tonnu.",
+      "drivers": [
+        "Elektronikas un mikroshēmu pieprasījums",
+        "Raktuvju piedāvājums no Indonēzijas, Mjanmas un Peru",
+        "Krājumi un tirdzniecības noteikumi"
+      ],
+      "uses": [
+        "Lodmetāls elektronikai",
+        "Pārtikas kārbas",
+        "Ķimikālijas"
+      ]
+    },
+    "cobalt": {
+      "about": "Kobalts ir bateriju metāls, ko galvenokārt iegūst Kongo Demokrātiskajā Republikā. Tā cena tiek kotēta par metrisko tonnu.",
+      "drivers": [
+        "Elektroauto un bateriju pieprasījums",
+        "Kongo raktuvju piedāvājums un eksporta noteikumi",
+        "Izmaiņas bateriju ķīmijā"
+      ],
+      "uses": [
+        "Baterijas",
+        "Supersakausējumi",
+        "Magnēti"
+      ]
+    },
+    "lithium": {
+      "about": "Litija karbonāts ir galvenā izejviela uzlādējamām baterijām. Norādītā cena ir bateriju kvalitātes karbonātam Ķīnā, pārrēķināta ASV dolāros par metrisko tonnu.",
+      "drivers": [
+        "Elektroauto pārdošana",
+        "Jaunu raktuvju un pārstrādes rūpnīcu piedāvājums",
+        "Valdības politika attiecībā uz baterijām"
+      ],
+      "uses": [
+        "Elektroauto baterijas",
+        "Tālruņi un klēpjdatori",
+        "Enerģijas uzglabāšana"
+      ]
+    },
+    "uranium": {
+      "about": "Urāns ir atomelektrostaciju degviela. Tā cena tiek kotēta ASV dolāros par mārciņu U3O8.",
+      "drivers": [
+        "Atomelektrostaciju restartēšana un jauni reaktori",
+        "Raktuvju ražošana, galvenokārt Kazahstānā un Kanādā",
+        "Valdības krājumu veidošana un sankcijas"
+      ],
+      "uses": [
+        "Kodolenerģija",
+        "Medicīniskie izotopi"
+      ]
+    },
+    "iron-ore": {
+      "about": "Dzelzsrūda ir galvenā tērauda izejviela. Norādītā cena ir par 62% dzelzs saturu ar piegādi Ķīnā, par metrisko tonnu.",
+      "drivers": [
+        "Ķīnas tērauda ražošana",
+        "Piedāvājums no Austrālijas un Brazīlijas",
+        "Nekustamā īpašuma un infrastruktūras tēriņi"
+      ],
+      "uses": [
+        "Tērauda ražošana"
+      ]
+    },
+    "steel": {
+      "about": "Tērauds ir dzelzs sakausējums, ko izmanto gandrīz katrā nozarē. Norādītā cena ir tērauda armatūrai Ķīnā, pārrēķināta ASV dolāros par metrisko tonnu.",
+      "drivers": [
+        "Būvniecības pieprasījums",
+        "Dzelzsrūdas un koksa ogļu izmaksas",
+        "Valdības ražošanas ierobežojumi"
+      ],
+      "uses": [
+        "Ēkas un tilti",
+        "Automašīnas un mašīnas"
+      ]
+    },
+    "steel-hrc": {
+      "about": "Karsti velmēta tērauda ruļļi ir plakans tērauda izstrādājums, ko izmanto ražošanā. Norādītā cena ir par piegādi ASV Vidienē par metrisko tonnu.",
+      "drivers": [
+        "ASV pieprasījums no automašīnām un būvniecības",
+        "Ievedmuitas tarifi un konkurence",
+        "Izejvielu un enerģijas izmaksas"
+      ],
+      "uses": [
+        "Automašīnas un sadzīves tehnika",
+        "Caurules un būvniecība"
+      ]
+    },
+    "lumber": {
+      "about": "Zāģmateriālu nākotnes līgumi seko skujkoku cenai, ko izmanto māju būvniecībā, kotēti par 1000 dēļu pēdām.",
+      "drivers": [
+        "Mājokļu būvniecības uzsākšana un hipotēku likmes",
+        "Kokzāģētavu ražošana un meža ugunsgrēki",
+        "Tirdzniecības nodevas starp ASV un Kanādu"
+      ],
+      "uses": [
+        "Māju karkasi",
+        "Mēbeles un iepakojums"
+      ]
+    },
+    "wti-oil": {
+      "about": "WTI ir ASV jēlnaftas etalons, kotēts par barelu ar piegādi Kušingā, Oklahomā.",
+      "drivers": [
+        "OPEC un ASV ražošanas lēmumi",
+        "Pasaules ekonomikas izaugsme",
+        "Krājumi, ģeopolitika un ASV dolārs"
+      ],
+      "uses": [
+        "Benzīns, dīzeļdegviela un reaktīvā degviela",
+        "Plastmasa un ķimikālijas"
+      ]
+    },
+    "brent-oil": {
+      "about": "Brent ir pasaules jēlnaftas etalons, kotēts par barelu, un pēc tā tiek noteikta cena lielākajai daļai naftas, ko tirgo ārpus ASV.",
+      "drivers": [
+        "OPEC+ ražošanas lēmumi",
+        "Pasaules pieprasījums, īpaši no Ķīnas un Indijas",
+        "Konflikti un sankcijas ražotājreģionos"
+      ],
+      "uses": [
+        "Benzīns, dīzeļdegviela un reaktīvā degviela",
+        "Plastmasa un ķimikālijas"
+      ]
+    },
+    "natural-gas": {
+      "about": "Dabasgāze šeit tiek kotēta kā ASV Henry Hub cena par MMBtu. To izmanto apkurei, elektroenerģijas ražošanai un rūpniecībā.",
+      "drivers": [
+        "Laikapstākļi un apkures pieprasījums",
+        "Krājumu līmeņi un ražošana",
+        "Sašķidrinātās dabasgāzes eksports"
+      ],
+      "uses": [
+        "Elektroenerģijas ražošana",
+        "Māju apkure un ēdiena gatavošana",
+        "Mēslojums un ķimikālijas"
+      ]
+    },
+    "gasoline": {
+      "about": "Benzīna nākotnes līgumi seko benzīna vairumtirdzniecības cenām ASV dolāros par galonu.",
+      "drivers": [
+        "Jēlnaftas cena",
+        "Naftas pārstrādes ražošana un braukšanas sezona",
+        "Krājumi un regulējums"
+      ],
+      "uses": [
+        "Automašīnu degviela"
+      ]
+    },
+    "heating-oil": {
+      "about": "Apkures eļļas nākotnes līgumi seko dīzeļdegvielas un apkures degvielas vairumtirdzniecības cenām ASV dolāros par galonu.",
+      "drivers": [
+        "Jēlnaftas cena",
+        "Ziemas laikapstākļi",
+        "Dīzeļdegvielas pieprasījums no kravas auto un rūpniecības"
+      ],
+      "uses": [
+        "Māju apkure",
+        "Dīzeļdegviela"
+      ]
+    },
+    "wheat": {
+      "about": "Kvieši ir viena no pasaules galvenajām pārtikas graudaugiem. Cena tiek kotēta par bušeli Čikāgas biržā.",
+      "drivers": [
+        "Laikapstākļi galvenajos audzēšanas reģionos",
+        "Eksports no Krievijas, Ukrainas, ASV un ES",
+        "Krājumi, enerģijas cenas un ASV dolārs"
+      ],
+      "uses": [
+        "Maize, makaroni un milti",
+        "Dzīvnieku barība"
+      ]
+    },
+    "corn": {
+      "about": "Kukurūza ir galvenais pārtikas un barības grauds un etanola avots. Cena tiek kotēta par bušeli Čikāgas biržā.",
+      "drivers": [
+        "ASV un Brazīlijas ražas",
+        "Pieprasījums pēc etanola un dzīvnieku barības",
+        "Laikapstākļi un eksports"
+      ],
+      "uses": [
+        "Dzīvnieku barība",
+        "Etanola degviela",
+        "Pārtika un sīrupi"
+      ]
+    },
+    "soybeans": {
+      "about": "Sojas pupas pārstrādā eļļā un miltos. Cena tiek kotēta par bušeli Čikāgas biržā.",
+      "drivers": [
+        "ASV, Brazīlijas un Argentīnas ražas",
+        "Ķīnas importa pieprasījums",
+        "Biodegvielas politika"
+      ],
+      "uses": [
+        "Cepamā eļļa",
+        "Dzīvnieku barība",
+        "Biodīzeļdegviela"
+      ]
+    },
+    "rice": {
+      "about": "Neapstrādāti rīsi ir pamatpārtika miljardiem cilvēku. Cena tiek kotēta par centneru Čikāgas biržā.",
+      "drivers": [
+        "Musonu un ražas apstākļi Āzijā",
+        "Indijas, Taizemes un Vjetnamas eksporta noteikumi",
+        "Krājumi un pārtikas cenas"
+      ],
+      "uses": [
+        "Pārtika"
+      ]
+    },
+    "sugar": {
+      "about": "Jēlcukura nākotnes līgumi seko pasaules cukura cenai, kotēti ASV dolāros par mārciņu.",
+      "drivers": [
+        "Brazīlijas un Indijas cukurniedru ražas",
+        "Etanola pieprasījums Brazīlijā",
+        "Laikapstākļi un valūtas"
+      ],
+      "uses": [
+        "Pārtika un dzērieni",
+        "Etanols"
+      ]
+    },
+    "coffee": {
+      "about": "Arabikas kafijas nākotnes līgumi seko pasaules kafijas pupiņu cenai, kotēti ASV dolāros par mārciņu.",
+      "drivers": [
+        "Laikapstākļi Brazīlijā un Kolumbijā",
+        "Krājumi un eksports",
+        "Valūtas un pieprasījums"
+      ],
+      "uses": [
+        "Kafijas dzērieni"
+      ]
+    },
+    "cocoa": {
+      "about": "Kakao nākotnes līgumi seko kakao pupiņu cenai, kotēti ASV dolāros par metrisko tonnu.",
+      "drivers": [
+        "Ražas Kotdivuārā un Ganā",
+        "Slimības un laikapstākļi",
+        "Šokolādes pieprasījums"
+      ],
+      "uses": [
+        "Šokolāde un saldumi",
+        "Kosmētika"
+      ]
+    },
+    "cotton": {
+      "about": "Kokvilnas nākotnes līgumi seko pasaules jēlkokvilnas cenai, kotēti ASV dolāros par mārciņu.",
+      "drivers": [
+        "Laikapstākļi ASV, Indijā un Ķīnā",
+        "Tekstila pieprasījums",
+        "Naftas cenas un valūtas"
+      ],
+      "uses": [
+        "Apģērbs un tekstils"
+      ]
+    },
+    "bitcoin": {
+      "about": "Bitkoins ir pirmā un lielākā kriptovalūta. Tā tirgojas biržās visu diennakti, un tās piedāvājums ir ierobežots līdz 21 miljonam monētu.",
+      "drivers": [
+        "Investoru pieprasījums un ETF plūsmas",
+        "Procentu likmes un riska apetīte",
+        "Regulējums un ziņas"
+      ]
+    },
+    "ethereum": {
+      "about": "Ethereum ir blokķēde viedajiem līgumiem un lietojumprogrammām, un tās monēta ēters ir otra lielākā kriptovalūta.",
+      "drivers": [
+        "Ethereum lietojumprogrammu izmantošana",
+        "Tīkla jauninājumi un maksas",
+        "Tirgus noskaņojums"
+      ]
+    },
+    "bnb": {
+      "about": "BNB ir BNB Chain un Binance biržas ekosistēmas monēta.",
+      "drivers": [
+        "Biržas aktivitāte un maksas",
+        "Žetonu dedzināšana",
+        "Regulējums"
+      ]
+    },
+    "xrp": {
+      "about": "XRP ir kriptovalūta, ko izmanto ātriem starptautiskiem maksājumiem XRP Ledger tīklā.",
+      "drivers": [
+        "Tiesu un regulējuma ziņas",
+        "Banku un maksājumu partnerības",
+        "Tirgus noskaņojums"
+      ]
+    },
+    "solana": {
+      "about": "Solana ir ātra blokķēde lietojumprogrammām un maksājumiem, un SOL ir tās monēta.",
+      "drivers": [
+        "Lietojumprogrammu un žetonu aktivitāte",
+        "Tīkla uzticamība",
+        "Tirgus noskaņojums"
+      ]
+    },
+    "cardano": {
+      "about": "Cardano ir likmes pierādījuma (proof-of-stake) blokķēde, un ADA ir tās monēta.",
+      "drivers": [
+        "Attīstības progress",
+        "Steikings",
+        "Tirgus noskaņojums"
+      ]
+    },
+    "dogecoin": {
+      "about": "Dogecoin sākās kā joku monēta un kļuva par vienu no visvairāk tirgotajām kriptovalūtām.",
+      "drivers": [
+        "Sociālo mediju uzmanība",
+        "Tirgus noskaņojums",
+        "Maksājumu pieņemšana"
+      ]
+    },
+    "tron": {
+      "about": "TRON ir blokķēde, ko plaši izmanto stabilo monētu pārskaitījumiem, un TRX ir tās monēta.",
+      "drivers": [
+        "Stabilo monētu pārskaitījumu aktivitāte",
+        "Tīkla maksas",
+        "Tirgus noskaņojums"
+      ]
+    },
+    "polkadot": {
+      "about": "Polkadot savieno daudzas blokķēdes, un DOT ir tās monēta.",
+      "drivers": [
+        "Tīkla attīstība",
+        "Steikings",
+        "Tirgus noskaņojums"
+      ]
+    },
+    "chainlink": {
+      "about": "Chainlink piegādā reālās pasaules datus blokķēdēm, un LINK ir tās monēta.",
+      "drivers": [
+        "Citu lietojumprogrammu izmantošana",
+        "Partnerības",
+        "Tirgus noskaņojums"
+      ]
+    },
+    "litecoin": {
+      "about": "Litecoin ir viena no vecākajām kriptovalūtām, izveidota ātrākiem maksājumiem nekā Bitcoin.",
+      "drivers": [
+        "Bitcoin cena",
+        "Maksājumu pieņemšana",
+        "Tirgus noskaņojums"
+      ]
+    },
+    "avalanche": {
+      "about": "Avalanche ir ātra blokķēdes platforma, un AVAX ir tās monēta.",
+      "drivers": [
+        "Lietojumprogrammu aktivitāte",
+        "Tīkla jauninājumi",
+        "Tirgus noskaņojums"
+      ]
+    },
+    "sp500": {
+      "about": "S&P 500 seko 500 lielākajiem ASV uzņēmumiem un ir galvenais ASV akciju tirgus rādītājs.",
+      "drivers": [
+        "Uzņēmumu peļņa",
+        "Procentu likmes un inflācija",
+        "Ekonomikas un politikas ziņas"
+      ]
+    },
+    "nasdaq": {
+      "about": "Nasdaq Composite seko tūkstošiem Nasdaq kotēto akciju ar lielu tehnoloģiju uzņēmumu īpatsvaru.",
+      "drivers": [
+        "Uzņēmumu peļņa",
+        "Procentu likmes un inflācija",
+        "Ekonomikas un politikas ziņas"
+      ]
+    },
+    "dow-jones": {
+      "about": "Dow Jones Industrial Average seko 30 lieliem ASV uzņēmumiem.",
+      "drivers": [
+        "Uzņēmumu peļņa",
+        "Procentu likmes un inflācija",
+        "Ekonomikas un politikas ziņas"
+      ]
+    },
+    "ftse-100": {
+      "about": "FTSE 100 seko 100 lielākajiem Londonā kotētajiem uzņēmumiem.",
+      "drivers": [
+        "Uzņēmumu peļņa",
+        "Procentu likmes un inflācija",
+        "Ekonomikas un politikas ziņas"
+      ]
+    },
+    "dax": {
+      "about": "DAX seko 40 lieliem Vācijas uzņēmumiem, kas kotēti Frankfurtē.",
+      "drivers": [
+        "Uzņēmumu peļņa",
+        "Procentu likmes un inflācija",
+        "Ekonomikas un politikas ziņas"
+      ]
+    },
+    "cac-40": {
+      "about": "CAC 40 seko 40 lieliem uzņēmumiem, kas kotēti Parīzē.",
+      "drivers": [
+        "Uzņēmumu peļņa",
+        "Procentu likmes un inflācija",
+        "Ekonomikas un politikas ziņas"
+      ]
+    },
+    "nikkei-225": {
+      "about": "Nikkei 225 seko 225 lieliem uzņēmumiem, kas kotēti Tokijā.",
+      "drivers": [
+        "Uzņēmumu peļņa",
+        "Procentu likmes un inflācija",
+        "Ekonomikas un politikas ziņas"
+      ]
+    },
+    "hang-seng": {
+      "about": "Hang Seng indekss seko lielākajiem uzņēmumiem, kas kotēti Honkongā.",
+      "drivers": [
+        "Uzņēmumu peļņa",
+        "Procentu likmes un inflācija",
+        "Ekonomikas un politikas ziņas"
+      ]
+    },
+    "shanghai": {
+      "about": "Shanghai Composite seko visām akcijām, kas kotētas Šanhajas Fondu biržā.",
+      "drivers": [
+        "Uzņēmumu peļņa",
+        "Procentu likmes un inflācija",
+        "Ekonomikas un politikas ziņas"
+      ]
+    },
+    "nifty-50": {
+      "about": "Nifty 50 seko 50 lieliem uzņēmumiem Indijas Nacionālajā fondu biržā.",
+      "drivers": [
+        "Uzņēmumu peļņa",
+        "Procentu likmes un inflācija",
+        "Ekonomikas un politikas ziņas"
+      ]
+    },
+    "sensex": {
+      "about": "Sensex seko 30 lieliem uzņēmumiem Bombejas Fondu biržā.",
+      "drivers": [
+        "Uzņēmumu peļņa",
+        "Procentu likmes un inflācija",
+        "Ekonomikas un politikas ziņas"
+      ]
+    },
+    "egx30": {
+      "about": "EGX 30 seko 30 aktīvākajiem uzņēmumiem Ēģiptes biržā.",
+      "drivers": [
+        "Uzņēmumu peļņa",
+        "Procentu likmes un inflācija",
+        "Ekonomikas un politikas ziņas"
+      ]
+    },
+    "tasi": {
+      "about": "Tadawul All Share indekss seko visiem uzņēmumiem, kas kotēti Saūda Arābijas fondu biržā.",
+      "drivers": [
+        "Uzņēmumu peļņa",
+        "Procentu likmes un inflācija",
+        "Ekonomikas un politikas ziņas"
+      ]
+    },
+    "bist-100": {
+      "about": "BIST 100 seko 100 lielākajiem uzņēmumiem Borsa Istanbul biržā.",
+      "drivers": [
+        "Uzņēmumu peļņa",
+        "Procentu likmes un inflācija",
+        "Ekonomikas un politikas ziņas"
+      ]
+    },
+    "bovespa": {
+      "about": "Bovespa seko galvenajiem uzņēmumiem Brazīlijas B3 biržā.",
+      "drivers": [
+        "Uzņēmumu peļņa",
+        "Procentu likmes un inflācija",
+        "Ekonomikas un politikas ziņas"
+      ]
+    },
+    "asx-200": {
+      "about": "ASX 200 seko 200 lielākajiem uzņēmumiem Austrālijas biržā.",
+      "drivers": [
+        "Uzņēmumu peļņa",
+        "Procentu likmes un inflācija",
+        "Ekonomikas un politikas ziņas"
+      ]
+    },
+    "tsx": {
+      "about": "S&P/TSX Composite seko galvenajiem uzņēmumiem Toronto Fondu biržā.",
+      "drivers": [
+        "Uzņēmumu peļņa",
+        "Procentu likmes un inflācija",
+        "Ekonomikas un politikas ziņas"
+      ]
+    },
+    "kospi": {
+      "about": "KOSPI seko visām parastajām akcijām Korejas biržā.",
+      "drivers": [
+        "Uzņēmumu peļņa",
+        "Procentu likmes un inflācija",
+        "Ekonomikas un politikas ziņas"
+      ]
+    },
+    "euro-stoxx-50": {
+      "about": "Euro Stoxx 50 seko 50 lieliem eirozonas uzņēmumiem.",
+      "drivers": [
+        "Uzņēmumu peļņa",
+        "Procentu likmes un inflācija",
+        "Ekonomikas un politikas ziņas"
+      ]
+    }
   }
- }
 }

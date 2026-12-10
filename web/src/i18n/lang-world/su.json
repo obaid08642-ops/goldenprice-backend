@@ -1,1316 +1,1333 @@
 {
- "ui": {
-  "today": "dinten ieu",
-  "updated": "Diropéa {t}",
-  "updated_label": "Diropéa",
-  "wl_title": "Daptar Pantauan",
-  "wl_add": "Tambahkeun kana daptar pantauan",
-  "wl_remove": "Cabut tina daptar pantauan",
-  "wl_empty": "Anjeun can ngawaskeun aset naon waé. Buka kaca harga naon waé teras ketok béntang pikeun nambahkeun di dieu.",
-  "pwa_install": "Pasang Radar Price",
-  "pwa_install_line": "Tambahkeun aplikasi kana layar utama anjeun pikeun aksés anu langkung gancang.",
-  "dismiss": "Tutup",
-  "app_title": "Kéngingkeun aplikasina",
-  "app_sub": "Harga langsung, pangéling sareng grafik — langsung dina layar utama anjeun.",
-  "app_ios_steps": "Dina Safari, ketok ikon Bagikeun, teras “Tambahkeun kana Layar Utama”.",
-  "app_android_steps": "Dina ménu panyungsi (⋮), ketok “Pasang aplikasi” atanapi “Tambahkeun kana layar utama”.",
-  "push_btn": "Béjaan abdi",
-  "push_note": "Kami bakal ngirim hiji béwara kana alat ieu nalika hargana ngaliwatan targét anjeun. Teu kedah akun atanapi surélék.",
-  "push_saved": "Pangéling disimpen. Kami bakal ngabéjaan alat ieu sakali nalika hargana ngaliwatan targét anjeun.",
-  "push_err": "Teu tiasa nyimpen pangéling. Pariksa hargana teras cobian deui.",
-  "push_denied": "Béwara diblokir. Idinkeun béwara pikeun situs ieu dina setélan panyungsi anjeun, teras cobian deui.",
-  "push_unsupported": "Panyungsi ieu teu ngadukung béwara alat.",
-  "push_mine": "Pangéling alat anjeun",
-  "push_del": "Hapus pangéling",
-  "push_digest": "Ringkesan harga poéan",
-  "push_digest_note": "Hiji béwara pondok unggal isuk kalayan harga anu anjeun tuturkeun — atanapi panggerak pangluhurna poé éta upami anjeun can gaduh pangéling.",
-  "push_digest_title": "Ringkesan poéan anjeun",
-  "push_digest_body": "Harga ayeuna: {items}",
-  "delayed": "Katunda",
-  "per": "per {u}",
-  "u_gram": "gram",
-  "u_ounce": "ons",
-  "u_kilo": "kilo",
-  "u_tola": "tola",
-  "u_g10": "10 gram",
-  "u_ton": "ton métrik",
-  "u_barrel": "barél",
-  "u_mmbtu": "MMBtu",
-  "u_gallon": "galon",
-  "u_bushel": "bushel",
-  "u_lb": "pon",
-  "u_cwt": "ratus beurat",
-  "u_coin": "koin",
-  "u_point": "poin",
-  "global_vs_local": "Harga global vs. lokal",
-  "global_price": "Harga global",
-  "local_price": "Harga lokal",
-  "benchmark_reference": "Harga global (grosir) — dikonversi pikeun rujukan",
-  "local_estimate": "Perkiraan lokal",
-  "est_retail": "Perkiraan harga éceran kalebet ongkos damel",
-  "est_note": "Ngan perkiraan. Toko béda-béda dina pajeg, ongkos damel sareng margin.",
-  "karat_title": "{a} dumasar karat",
-  "karat": "Karat",
-  "purity": "Kamurnian",
-  "price": "Harga",
-  "currencies_title": "Harga {a} dina mata uang sanés",
-  "col_ounce": "Per ons",
-  "col_gram": "Per gram",
-  "col_24h": "24 jam",
-  "col_7d": "7 dinten",
-  "markets_title": "Logam, énergi, tatanén sareng kripto",
-  "markets_sub": "Harga langsung dina {cur}",
-  "list_title": "Harga logam, énergi, komoditas sareng kripto di {country}",
-  "list_desc": "Harga langsung pikeun emas, pérak, platina, tambaga, minyak, gas, gandum, kopi, indéks saham, Bitcoin sareng seueur deui dina {cur}.",
-  "alerts_title": "Pangéling harga",
-  "alerts_desc": "Kénging béwara nalika hargana ngahontal targét anjeun, dina telepon atanapi ku surélék.",
-  "alerts_cta": "Jieun pangéling",
-  "search_ph": "Pilari misalna harga {a} di {country}…",
-  "search_btn": "Pilari",
-  "search_country": "Pilari Nagara",
-  "r1d": "1D",
-  "r1w": "1M",
-  "r1m": "1B",
-  "r1y": "1T",
-  "r5y": "5T",
-  "rall": "Sadaya",
-  "geo_ask": "Témbongkeun harga pikeun {country} dina {cur}?",
-  "geo_yes": "Muhun, gentos",
-  "geo_no": "Henteu, nuhun",
-  "footer_note": "Harga mangrupikeun indikasi sareng tiasa katunda. Sanés naséhat investasi.",
-  "about": "Ngeunaan",
-  "privacy": "Kawijakan privasi",
-  "contact": "Kontak",
-  "theme": "Téma",
-  "language": "Basa",
-  "country": "Nagara",
-  "faq_title": "Patarosan anu sering ditaroskeun",
-  "q1": "Sabaraha harga {a} di {country} dinten ieu?",
-  "a1": "Harga {a} di {country} dinten ieu nyaéta {p} {cur} per {u}. Éta harga spot global anu dirobih ku kurs panganyarna sareng diropéa unggal sababaraha menit.",
-  "a1_bench": "Harga {a} anu dipidangkeun pikeun {country} nyaéta benchmark grosir global anu dirobih ku kurs panganyarna: {p} {cur} per {u}. Ieu ngan ukur angka rujukan, sanés harga eceran lokal, anu ditangtukeun sacara lokal.",
-  "a1_local": "Harga {a} di {country} dinten ieu nyaéta {p} {cur} per {u}. Ieu mangrupikeun harga lokal anu diverifikasi tina data harga lokal resmi; benchmark global, anu dirobih pikeun rujukan, dipidangkeun misah dina halaman ieu.",
-  "q2": "Naha harga lokal béda sareng harga global?",
-  "a2": "Toko nambihkeun ongkos damel, pajeg, bea impor sareng margin padagang kana harga spot global, janten harga éceran di {country} biasana langkung luhur.",
-  "q3": "Sakumaha sering hargana diropéa?",
-  "a3": "Harga pasar langsung disegerkeun unggal sababaraha menit. Harga tanpa eupan langsung diropéa sacara manual sareng némbongkeun waktos apdét panganyarna.",
-  "cs_faq1_q": "Sabaraha harga béngsin di {country}?",
-  "cs_faq1_a": "Saliter béngsin (oktan 95) hargana {petrol} di {country} — sakitar {usd} dolar AS. Angka ieu ti {src}, dugi ka {date}, dirobih ku kurs ayeuna.",
-  "cs_faq2_q": "Sabaraha biaya listrik rumah tangga di {country}?",
-  "cs_faq2_a": "Rumah tangga di {country} mayar rata-rata {elec} per kWh, kalebet sadaya pajeg ({period}; sumber: {src}).",
-  "cs_faq3_q": "Sabaraha harga Big Mac di {country}?",
-  "cs_faq3_a": "Hiji Big Mac hargana {price} di {country} — sakitar {usd} dolar AS (indéks Big Mac The Economist, {date}). Éta cara saderhana pikeun ngabandingkeun biaya hirup antar nagara.",
-  "cs_faq4_q": "Sakumaha sering harga ieu diropéa?",
-  "cs_faq4_a": "Harga bahan bakar, listrik sareng Big Mac robih lalaunan, janten disegerkeun unggal sababaraha bulan — sareng unggal angka ngan ditembongkeun dimana aya sumber anu diterbitkeun, kalayan tanggal sareng sumberna disebatkeun dina kaca ieu.",
-  "cn_faq1_q": "Sabaraha nilai emas koin di {country} dinten ieu?",
-  "cn_faq1_a": "Unggal koin di luhur dihargaan dumasar eusi emas murnina ku harga spot langsung. Hiji gram emas murni hargana {gram} di {country} dinten ieu, sareng tabél ngalikeun beurat emas murni unggal koin ku nilai éta.",
-  "cn_faq2_q": "Naha padagang nagih langkung seueur tibatan nilai anu ditembongkeun di dieu?",
-  "cn_faq2_a": "Nilai dina kaca ieu ngan ngitung eusi emasna, ku harga spot langsung. Harga padagang nambihkeun prémium, ongkos damel sareng pajeg, janten langkung luhur.",
-  "cn_faq3_q": "Kumaha nilai emas hiji koin diitung?",
-  "cn_faq3_a": "Beurat koin dikalikeun ku kamurniana pikeun kénging eusi emas murnina dina gram, sareng beurat éta dihargaan ku harga emas langsung per gram.",
-  "rt_faq1_q": "Sabaraha kurs dolar AS di {country} dinten ieu?",
-  "rt_faq1_a": "Hiji dolar AS sami sareng {usd} {cur} ku kurs tengah pasar dinten ieu. Anggo konvérter di luhur pikeun ngarobih jumlah naon waé antara mata uang anu didaptarkeun dina kaca ieu.",
-  "rt_faq2_q": "Naon ari kurs tengah pasar?",
-  "rt_faq2_a": "Éta titik tengah antara harga mésér sareng harga jual hiji mata uang di pasar global — kurs dimana bank silih dagang. Bank sareng toko panukeuran nambihkeun margin, janten kurs anu anjeun kéngingkeun nalika leres-leres nukeurkeun artos kirang nguntungkeun.",
-  "rt_faq3_q": "Sakumaha sering kurs ieu diropéa?",
-  "rt_faq3_a": "Kurs dina kaca ieu nyaéta kurs tengah pasar, diropéa unggal jam.",
-  "cl_faq1_q": "Kumaha cara ngitung nilai emas abdi di {country}?",
-  "cl_faq1_a": "Lebetkeun beurat sareng karat dina kalkulator emas di luhur. Éta ngahargaan emas anjeun tina harga global langsung — ayeuna {p} {cur} per {u} pikeun emas 24 karat — diskalakeun ku kamurnian karat anu anjeun pilih.",
-  "cl_faq2_q": "Sabaraha zakat anu kedah dibayar pikeun emas sareng pérak?",
-  "cl_faq2_a": "Zakat nyaéta 2,5% tina nilai, kedah dibayar nalika emas anjeun ngahontal nisab 85 gram — 595 gram pikeun pérak — sareng anjeun parantos nyepengna salami sataun qamariah. Kalkulator zakat di luhur ngitungna tina harga dinten ieu. Ieu pituduh; taroskeun ka ulama ngeunaan kasus anjeun sorangan.",
-  "cl_faq3_q": "Naha toko nawaran kirang tibatan nilai kalkulator?",
-  "cl_faq3_a": "Kalkulator dumasar kana harga spot global. Toko mayar kirang tibatan ieu pikeun emas tilas, sabab aranjeunna ngirangan ongkos damel sareng marginna sorangan.",
-  "title": "Harga {a} di {country} dinten ieu | per {u} dina {cur}",
-  "desc": "Harga {a} langsung di {country} dina {cur}: per gram, ons sareng kilo, grafik harga sareng harga global vs. lokal. Diropéa unggal sababaraha menit.",
-  "title_idx": "Indéks {a} dinten ieu | nilai langsung sareng grafik",
-  "desc_idx": "Nilai indéks {a} langsung, parobahan poéan sareng grafik harga. Diropéa unggal sababaraha menit.",
-  "history_note": "Riwayat diwangun tina panutupan poéan.",
-  "unit_label": "Hijian",
-  "sample_note": "Data conto",
-  "nav_all": "Pasar",
-  "nav_rates": "Mata Uang",
-  "nav_calc": "Kalkulator",
-  "cat_precious": "Logam mulia",
-  "cat_industrial": "Logam industri",
-  "cat_energy": "Énergi",
-  "cat_agri": "Tatanén",
-  "cat_index": "Indéks saham",
-  "cat_crypto": "Kripto",
-  "bars_title": "Batangan sareng koin {a}: harga mésér sareng jual dina {cur}",
-  "bar_size": "Ukuran",
-  "bar_buy": "Mésér ti padagang",
-  "bar_sell": "Jual deui",
-  "bar_prem": "Prémium di luhur spot",
-  "bars_note": "Harga padagang anu has dumasar kana harga global ditambah prémium biasa. Harga nyata béda-béda dumasar toko sareng dinten.",
-  "used_title": "{a} tilas sareng rongsok: harga mésér deui per gram dina {cur}",
-  "used_note": "Perhiasan tilas biasana dibésér deui di handap harga énggal. Ieu perkiraan anu has.",
-  "used_col": "Mésér deui per gram",
-  "ladder_title": "Batangan {a} dumasar beurat: nilai lebur sareng perkiraan harga toko dina {cur}",
-  "shop_title": "Mésér énggal vs ngajual {a} tilas: harga toko per gram dina {cur}",
-  "gp_title": "Harga emas per gram di pasar lokal di {country}",
-  "gp_board": "Harga pasar lokal",
-  "gp_diff": "Bédana jeung harga spot",
-  "gp_note_excl": "Harga pasar teu kaasup {term} — ongkos nyieun anu ditambahkeun toko dina unggal barang — jeung pajeg. Bédana ngabandingkeun harga pasar jeung harga per gram tina harga spot poé ieu.",
-  "gp_note_incl": "Harga pasar kaasup {term} (ongkos nyieun). Bédana ngabandingkeun harga pasar jeung harga per gram tina harga spot poé ieu.",
-  "gp_range": "{term} ilahar: {range}.",
-  "gp_faq_q": "Sabaraha harga emas per gram di pasar lokal di {country}?",
-  "gp_faq_a": "Harga pasar emas {k}K per gram di {country} nyaéta {p} {cur} per {date} ({src}), saméméh {term} jeung pajeg.",
-  "cs_fuel_q": "Sabaraha harga {fuel} di {country}?",
-  "cs_fuel_a": "Saliter {fuel} hargana {price} di {country} — kira-kira {usd} dolar AS. Angka ieu ti {src}, per {date}, dirobah kana kurs ayeuna.",
-  "cs_fuel_h": "Harga bahan bakar di {country} dumasar kana jinis",
-  "an_title": "Harga resmi anu diatur pikeun {asset} di {country}",
-  "an_line": "{label}: {price} {cur} per {unit} ({season}). Sumber: {src}, {date}.",
-  "an_note": "Ieu harga anu diatur ku otoritas, lain harga pasar. Patokan global di luhur nyaéta rujukan grosir anu dirobah pikeun babandingan; éta lain harga di {country}.",
-  "an_faq_q": "Sabaraha harga resmi {asset} di {country}?",
-  "u_quintal": "kuintal (100 kg)",
-  "u_ardeb": "ardeb (150 kg)",
-  "kerosene": "Minyak tanah",
-  "est_median_making": "Dasar perkiraan global: ongkos damel median {p}%.",
-  "est_median_used": "Dasar perkiraan global: diskon emas tilas median {p}%.",
-  "est_size_note": "Ukuran tanpa prémium anu ditalungtik (satengah ons, tola) ngan némbongkeun nilai lebur.",
-  "rates_title": "Kurs ngalawan {cur}",
-  "rates_sub": "Kurs tengah pasar, diropéa unggal jam",
-  "rates_desc": "Kurs langsung mata uang utama dunya ngalawan {cur}, ditambah konvérter mata uang.",
-  "curr_title": "Kurs Langsung — Sadaya 166 Mata Uang vs USD",
-  "curr_desc": "Kurs langsung pikeun sadaya 166 mata uang ngalawan dolar AS, ditambah konvérter mata uang.",
-  "mg_add": "Add a holding",
-  "mg_asset": "Metal",
-  "mg_bar": "bar",
-  "mg_buy_cur": "Purchase currency",
-  "mg_buy_date": "Purchase date (optional)",
-  "mg_buy_price": "Purchase price (optional)",
-  "mg_cancel": "Cancel",
-  "mg_cost_unknown": "No purchase price recorded",
-  "mg_delete": "Delete",
-  "mg_desc": "Track your gold, silver, platinum and palladium holdings at live prices: total value, purchase cost and gain or loss. Stored only on your device — no account, nothing uploaded.",
-  "mg_display_cur": "Show values in",
-  "mg_edit": "Edit",
-  "mg_empty": "No holdings yet. Add your first piece of gold or silver above to see what it is worth today.",
-  "mg_export": "Export",
-  "mg_gain": "Gain / loss",
-  "mg_holdings": "Your holdings",
-  "mg_import": "Import",
-  "mg_import_err": "That file could not be read as a My Gold export.",
-  "mg_karat": "Karat",
-  "mg_label": "Label (optional)",
-  "mg_label_ph": "e.g. Grandma's bracelet",
-  "mg_melt_note": "Values use the live melt (spot) price, before dealer premiums, making charges and taxes.",
-  "mg_nav": "My Gold",
-  "mg_partial": "Some prices are unavailable, so the total covers {n} of {m} holdings.",
-  "mg_preset": "Coin / bar",
-  "mg_preset_custom": "Custom weight",
-  "mg_prices_link": "See today's shop prices for your country",
-  "mg_privacy": "Private by design: your holdings are stored only in this browser on this device. Nothing is sent to our servers and there is no account.",
-  "mg_ratio": "Gold : silver value ratio",
-  "mg_save": "Save holding",
-  "mg_tag": "What is your gold worth today? Add the pieces you own and see their live value, what you paid, and your gain or loss — updated every minute.",
-  "mg_title": "My Gold — Live Value of Your Gold & Silver Holdings",
-  "mg_total_cost": "Purchase cost",
-  "mg_total_value": "Total value",
-  "mg_unavailable": "Price unavailable",
-  "mg_unit_g": "grams",
-  "mg_unit_oz": "troy ounces",
-  "mg_weight": "Weight",
-  "rates_page_title": "Kurs mata uang sareng konvérter di {country}",
-  "conv_title": "Konvérter mata uang",
-  "conv_amount": "Jumlah",
-  "conv_from": "Ti",
-  "conv_to": "Ka",
-  "conv_result": "{amount} {from} = {value} {to}",
-  "calc_page_title": "Kalkulator emas sareng kalkulator zakat di {country}",
-  "calc_page_desc": "Itung nilai emas anjeun dumasar beurat sareng karat dina {cur}, sareng pariksa zakat emas sareng pérak nganggo harga dinten ieu.",
-  "calc_title": "Kalkulator nilai emas",
-  "calc_weight": "Beurat",
-  "calc_unit": "Hijian",
-  "calc_karat": "Karat",
-  "calc_value": "Perkiraan nilai",
-  "calc_note": "Dumasar kana harga global. Toko mayar kirang tibatan ieu pikeun emas tilas.",
-  "scrap_title": "Kalkulator emas rongsok",
-  "scrap_discount": "Diskon padagang %",
-  "scrap_melt": "Nilai lebur",
-  "tax_title": "Kalkulator pajeg sareng bea emas",
-  "tax_type": "Jenis barang",
-  "tax_bullion": "Bullion (batangan sareng koin)",
-  "tax_jewelry": "Perhiasan",
-  "tax_duty": "Bea impor",
-  "tax_vat": "PPN / GST",
-  "tax_total": "Total kalebet pajeg",
-  "tax_nodata": "Can aya data pajeg anu ditalungtik pikeun pilihan ieu.",
-  "vat_title": "Kalkulator PPN",
-  "vat_rate": "Tarif PPN %",
-  "vat_mode": "Jenis harga",
-  "vat_incl": "Kaasup PPN",
-  "vat_excl": "Teu kaasup PPN",
-  "vat_net": "Harga tanpa PPN",
-  "vat_gross": "Harga jeung PPN",
-  "zakat_title": "Zakat emas sareng pérak",
-  "zakat_nisab_gold": "Nisab emas (85 gram)",
-  "zakat_nisab_silver": "Nisab pérak (595 gram)",
-  "zakat_gold_g": "Emas anjeun, dina gram (sarimbag 24K)",
-  "zakat_silver_g": "Pérak anjeun, dina gram",
-  "zakat_due": "Zakat anu kedah dibayar (2,5%)",
-  "zakat_note": "Zakat kedah dibayar pikeun harta anu dicepeng salami sataun qamariah di luhur nisab. Ieu pituduh, taroskeun ka ulama ngeunaan kasus anjeun sorangan.",
-  "zakat_below": "Di handap nisab: teu aya zakat anu kedah dibayar pikeun jumlah ieu.",
-  "related_title": "Pilarian populér",
-  "retail_basis": "Dumasar {n} sumber lokal, dipariksaan {d}.",
-  "u_share": "saham",
-  "u_rate": "kurs",
-  "u_mbf": "1.000 papan kaki",
-  "cat_stock": "Saham",
-  "cat_forex": "Pasangan mata uang",
-  "cat_construction": "Bahan konstruksi",
-  "perf_title": "Kinerja",
-  "p_7d": "1 minggu",
-  "p_30d": "1 bulan",
-  "p_90d": "3 bulan",
-  "p_ytd": "Ti awal taun",
-  "p_1y": "1 taun",
-  "p_5y": "5 taun",
-  "range52": "Rentang 52 minggu",
-  "ath": "Pangluhurna dina data kami",
-  "atl": "Panghandapna dina data kami",
-  "since": "Riwayat ti {d}",
-  "about_title": "Ngeunaan {a}",
-  "drivers_title": "Naon anu ngagerakkeun harga",
-  "uses_title": "Dipaké pikeun naon",
-  "source_note": "Sumber: {s}. Harga mangrupikeun indikasi sareng tiasa katunda.",
-  "about_stock": "Saham {a} dihargaan dina {c}. Kaca ieu némbongkeun harga panganyarna anu katunda, parobahan dinten ieu sareng dina période anu langkung lami, sareng harga anu sami dirobih kana mata uang sanés.",
-  "about_forex": "{a} némbongkeun sabaraha mata uang kadua anu tiasa dibésér ku hiji hijian mata uang kahiji. Kurs gerak ku suku bunga, inflasi, perdagangan sareng warta ékonomi duanana nagara.",
-  "about_crypto": "{a} nyaéta mata uang kripto. Hargana ditangtukeun ku perdagangan di bursa salami 24 jam sareng tiasa robih gancang. Kaca ieu némbongkeun harga langsung, parobahan dina période anu béda sareng harga dina mata uang sanés.",
-  "about_commodity": "{a} nyaéta komoditas anu didagangkeun. Hargana nuturkeun pasokan, paménta, cuaca, mata uang sareng warta. Kaca ieu némbongkeun harga panganyarna, parobahan dina période anu béda sareng harga dina mata uang sanés.",
-  "about_index": "{a} ngukur kinerja sakumpulan saham. Nilaina dina poin indéks sareng gerak ku harga saham perusahaanana.",
-  "tail_list_title": "Saham, kripto, pasangan mata uang sareng komoditas deui",
-  "tail_list_desc": "Harga langsung saham global, mata uang kripto deui, pasangan mata uang sareng komoditas tambahan, kalayan grafik sareng kinerja.",
-  "tail_title": "Harga {a} dinten ieu | nilai langsung sareng grafik",
-  "tail_desc": "Harga {a} langsung kalayan grafik sareng kinerja salami 1 minggu, 1 bulan, 1 taun sareng deui. Diropéa unggal sababaraha menit.",
-  "nav_dev": "Pangembang",
-  "nav_compare": "Bandingkeun",
-  "terms": "Sarat pamakéan",
-  "disclaimer": "Bantahan",
-  "cookies": "Kawijakan cookie",
-  "developers": "API pikeun pangembang",
-  "alert_title": "Kéngingkeun pangéling harga",
-  "alert_email": "Surélék anjeun",
-  "alert_target": "Harga targét ({cur})",
-  "alert_above": "Naék di luhur",
-  "alert_below": "Turun di handap",
-  "alert_dir": "Arah",
-  "alert_submit": "Jieun pangéling",
-  "alert_ok": "Pangéling disimpen. Kami bakal ngirim surélék sakali nalika hargana ngaliwatan targét anjeun.",
-  "alert_err": "Teu tiasa nyimpen pangéling. Pariksa surélék sareng hargana teras cobian deui.",
-  "alert_privacy": "Kami ngan nganggo surélék anjeun pikeun ngirim pangéling ieu.",
-  "contact_title": "Kirim pesen ka kami",
-  "contact_name": "Nami anjeun",
-  "contact_email": "Surélék anjeun",
-  "contact_msg": "Pesen",
-  "contact_send": "Kirim",
-  "contact_ok": "Hatur nuhun. Pesen anjeun parantos dikirim.",
-  "contact_err": "Teu tiasa ngirim pesen. Mangga cobian deui engké.",
-  "dev_title": "API harga gratis",
-  "dev_desc": "Anggo harga kami dina aplikasi atanapi situs wéb anjeun sorangan. Konci gratis ngawengku unggal aset anu kami lacak sareng diwatesan 150 pamundut per bulan. Mangga sebatkeun situsna.",
-  "dev_endpoints": "Endpoint",
-  "dev_request": "Kéngingkeun konci API gratis",
-  "dev_email": "Surélék anjeun",
-  "dev_purpose": "Naon anu bakal anjeun bangun?",
-  "dev_get": "Kéngingkeun konci",
-  "dev_key": "Konci API anjeun (simpen ayeuna, ngan ditembongkeun sakali)",
-  "dev_err": "Teu tiasa ngadamel konci. Pariksa surélék teras cobian deui.",
-  "dev_usage": "Kirim konci dina header x-api-key.",
-  "cmp_title": "Bandingkeun dua aset",
-  "cmp_a": "Aset kahiji",
-  "cmp_b": "Aset kadua",
-  "cmp_ratio": "Babandingan (kahiji dibagi kadua)",
-  "cmp_now": "Ayeuna",
-  "cmp_desc": "Bandingkeun dua aset naon waé: babandingan antara aranjeunna dina waktosna, contona babandingan emas ka pérak.",
-  "cmp_page_title": "Bandingkeun harga sareng babandingan di {country}",
-  "roi_title": "Kalkulator kauntungan",
-  "roi_buy": "Harga mésér",
-  "roi_amount": "Jumlah",
-  "roi_now": "Harga ayeuna",
-  "roi_profit": "Untung atanapi rugi",
-  "roi_pct": "Hasil",
-  "units_title": "Konvérter hijian",
-  "units_value": "Nilai",
-  "units_from": "Ti",
-  "units_to": "Ka",
-  "calc_tools_desc": "Kalkulator pikeun nilai emas, zakat, kauntungan sareng hijian.",
-  "nav_costs": "Biaya",
-  "costs_title": "Biaya hirup di {country}: harga bahan bakar, listrik sareng Big Mac",
-  "costs_desc": "Harga pompa panganyarna, tarif listrik rumah tangga sareng harga Big Mac di {country}, dina {cur}, kalayan sumber.",
-  "fuel_h": "Harga bahan bakar",
-  "petrol95": "Béngsin (oktan 95)",
-  "diesel": "Solar",
-  "lpg": "LPG (autogas)",
-  "per_litre": "per liter",
-  "elec_h": "Listrik rumah tangga",
-  "elec_note": "Harga rata-rata rumah tangga per kWh kalebet sadaya pajeg",
-  "water_h": "Cai rumah tangga",
-  "per_m3": "per méter kubik (m³)",
-  "water_note": "Tarif padumukan anu diterbitkeun per méter kubik; dasarna (blok, limbah, pajeg) disebatkeun dina baris sumber",
-  "cs_water_q": "Sabaraha biaya cai rumah tangga di {country}?",
-  "cs_water_a": "Rumah tangga di {country} mayar {water} per méter kubik dina tarif padumukan anu diterbitkeun ({period}; sumber: {src}).",
-  "lpg_cyl_h": "Tabung gas LPG pikeun masak",
-  "per_cylinder": "per tabung {kg} kg",
-  "lpg_cyl_note": "Harga anu diterbitkeun pikeun hiji tabung eusi deui ukuran anu disebatkeun; deposit sareng pangiriman tiasa tambahan",
-  "cs_lpgcyl_q": "Sabaraha harga tabung LPG di {country}?",
-  "cs_lpgcyl_a": "Tabung LPG {kg} kg di {country} hargana {price} dina harga anu diterbitkeun ({period}; sumber: {src}).",
-  "per_kwh": "per kWh",
-  "bigmac_h": "Harga Big Mac",
-  "bigmac_note": "Hiji Big Mac di {country}, cara saderhana pikeun ngabandingkeun biaya hirup",
-  "costs_asof": "Data dugi ka {date}",
-  "costs_source": "Sumber: {src}",
-  "costs_note": "Angka ieu robih lalaunan, disegerkeun unggal sababaraha bulan sareng ngan ditembongkeun dimana aya sumber anu diterbitkeun.",
-  "u_sheet": "lambar",
-  "u_m3": "méter kubik",
-  "nav_coins": "Koin & hijian",
-  "coins_title": "Koin emas sareng hijian di {country}: nilai eusi emas",
-  "coins_desc": "Nilai eusi emas koin populér sareng hijian emas lokal di {country}, dina {cur}, dumasar kana harga emas langsung.",
-  "coin_weight": "Beurat",
-  "coin_fine": "Kamurnian",
-  "coin_pure": "Emas murni",
-  "coin_value": "Nilai emas",
-  "coins_note": "Ngan eusi emas, ku harga spot langsung. Harga padagang nambihkeun prémium, ongkos damel sareng pajeg, janten langkung luhur.",
-  "fc_title": "Ramalan harga emas",
-  "fc_desc": "Naon anu diramalkeun ku bank-bank gedé pikeun harga emas: unggal targét anu diterbitkeun kalayan sumber sareng tanggalna, gerakan anu tersirat tina harga dinten ieu, sareng rentang 52 minggu emas.",
-  "fc_table": "Ramalan harga emas bank",
-  "fc_bank": "Bank",
-  "fc_target": "Targét",
-  "fc_horizon": "Horizon",
-  "fc_published": "Diterbitkeun",
-  "fc_implied": "Gerakan tersirat",
-  "fc_current": "Harga emas dinten ieu",
-  "fc_note": "Ramalan nyaéta perkiraan penerbit dumasar asumsi anu disebatkeun, sanés jangji. Bank ngarévisi targét ieu salami taun, sareng révisina mangrupikeun bagian tina gambaranna.",
-  "fc_context": "Emas dina kontéks",
-  "fc_hi52": "Pangluhurna 52 minggu",
-  "fc_lo52": "Panghandapna 52 minggu",
-  "fc_ath": "Pangluhurna sadaya waktos",
-  "fc_ytd": "Taun ieu",
-  "fc_source": "Sumber",
-  "fc_drivers": "Naon anu jadi dasar ramalan",
-  "fc_h_end2026": "Ahir 2026",
-  "fc_h_q42026": "Rata-rata Q4 2026",
-  "fc_h_end2027": "Ahir 2027",
-  "fc_h_h22026": "Satengah kadua 2026",
-  "fc_faq1_q": "Naon ramalan harga emas pikeun 2026?",
-  "fc_faq1_a": "Teu aya hiji ramalan. Bank-bank anu dilacak di luhur nerbitkeun targét ti {low} dugi ka {high} dolar AS per ons pikeun ahir 2026, masing-masing dumasar asumsi anu béda ngeunaan pameséran bank séntral, suku bunga sareng dolar.",
-  "fc_faq2_q": "Naha ramalan emas bank jadi kanyataan?",
-  "fc_faq2_a": "Seringna henteu persis. Dina 2025 targét bank anu diterbitkeun aya di handap dimana emas leres-leres réngsé taun éta. Anggap unggal targét salaku skénario hiji bank, sareng perhatikeun kumaha éta dirévisi.",
-  "dv_title": "API harga gratis pikeun emas, logam, kripto, komoditas, saham sareng mata uang",
-  "dv_desc": "API JSON gratis sareng mayar kalayan harga langsung sareng riwayat 5 taun pikeun emas, pérak, logam industri, minyak, palawija, 39 mata uang kripto, saham, indéks sareng 166 mata uang. Nyungkeun konci gratis dina samenit.",
-  "dv_intro": "Anggo harga kami dina aplikasi, spreadsheet, bot atanapi situs wéb anjeun. JSON ngalangkungan HTTPS, riwayat poéan 5 taun, 166 mata uang. Nyungkeun konci gratis di handap; pakét mayar naékkeun watesna, sareng Pro, Business sareng Local muka unggal kategori — kalebet harga industri, tatanén, saham sareng indéks anu teu dijual ku kalolobaan API.",
-  "dv_baseurl": "URL dasar",
-  "dv_spec": "Spésifikasi OpenAPI",
-  "dv_plans": "Pakét",
-  "dv_plan": "Pakét",
-  "dv_price": "Harga",
-  "dv_reqmo": "Pamundut / bulan",
-  "dv_permin": "Per menit",
-  "dv_assets_col": "Aset",
-  "dv_maxage": "Umur data maks",
-  "dv_free_word": "Gratis",
-  "dv_scope_starter": "Logam mulia, kripto, énergi & mata uang",
-  "dv_scope_local": "Sadaya aset + harga lokal dumasar nagara",
-  "dv_scope_all": "Sadaya aset",
-  "dv_plans_note": "Harga dina USD per bulan sareng tiasa robih. Konci gratis peryogi persetujuan; konci mayar aktip sacara otomatis saatos pamayaran dikonfirmasi. Wates perusahaan atanapi langkung luhur:",
-  "dv_app_note": "Pakét mayar teu dijual di jero aplikasi. Pikeun ngalanggan atanapi manjangkeun, buka kaca pangembang dina situs wéb kami — pakét sareng konci API anjeun persis sami di ditu.",
-  "dv_app_btn": "Buka situs wéb",
-  "dv_contact_us": "hubungi kami",
-  "dv_getkey": "Kéngingkeun konci",
-  "dv_email": "Surélék",
-  "dv_plan_label": "Pakét",
-  "dv_free_approval": "(gratis, peryogi persetujuan)",
-  "dv_paywith": "Mayar ku",
-  "dv_card": "Kartu / PayPal (sadunya)",
-  "dv_crypto": "Kripto (USDT, BTC, ETH...)",
-  "dv_need": "Naon anu anjeun peryogikeun?",
-  "dv_everything": "Sadaya",
-  "dv_syms_label": "Atanapi aset khusus (simbol dipisahkeun koma, misalna GOLD, SILVER, BTC)",
-  "dv_purpose": "Naon anu bakal anjeun bangun? (opsional)",
-  "dv_req_free": "Nyungkeun konci gratis",
-  "dv_continue": "Teruskeun kana pamayaran",
-  "dv_your_request": "Pamundut anjeun",
-  "dv_req_id": "ID pamundut",
-  "dv_status_code": "Kode status",
-  "dv_check": "Pariksa status",
-  "dv_approved": "Disatujuan. Konci API anjeun:",
-  "dv_pending": "Ngantosan persetujuan. Simpen ID pamundut {id} sareng kode status {token} anjeun pikeun mariksa engké.",
-  "dv_awaiting": "Ngantosan konfirmasi pamayaran. Pariksa deui dina samenit.",
-  "dv_rejected": "Ditolak. {note}",
-  "dv_status": "Status: {status}",
-  "dv_notfound": "Teu kapendak. Pariksa ID sareng kodena.",
-  "dv_received": "Pamundut katampi.",
-  "dv_wrong": "Aya anu lepat. Mangga cobian deui.",
-  "dv_quick": "Mimitian gancang",
-  "dv_endpoint": "Endpoint",
-  "dv_returns": "Ngabalikeun",
-  "dv_ep_overview": "Harga panganyarna, parobahan poéan, kinerja (1m dugi ka 5t), rentang 52 minggu sareng sadaya waktos, sparkline 7 dinten pikeun unggal aset dina lingkup anjeun",
-  "dv_ep_chart": "Riwayat poéan (nilai, buka, luhur, handap)",
-  "dv_ep_rates": "166 kurs mata uang ngalawan USD, diropéa unggal jam",
-  "dv_ep_symbols": "Unggal simbol sareng naha konci anjeun ngawengku éta",
-  "dv_ep_usage": "Pakét, lingkup sareng pamakéan anjeun dinten ieu",
-  "dv_headers_note": "Header dina unggal réspon: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Di luhur wates anjeun kénging HTTP 429. Mangga cache réspon sareng sebatkeun situsna.",
-  "dv_supported": "Aset anu didukung",
-  "dv_faq_title": "Patarosan anu sering ditaroskeun",
-  "dv_cat_precious": "Logam mulia (emas, pérak, platina, paladium)",
-  "dv_cat_industrial": "Logam industri (tambaga, nikel, séng, litium...)",
-  "dv_cat_energy": "Énergi (minyak, gas, bahan bakar)",
-  "dv_cat_agri": "Tatanén (gandum, kopi, gula...)",
-  "dv_cat_crypto": "Mata uang kripto",
-  "dv_cat_stock": "Saham",
-  "dv_cat_index": "Indéks saham",
-  "dv_cat_forex": "Pasangan mata uang",
-  "dv_k_precious": "logam mulia",
-  "dv_k_industrial": "logam industri",
-  "dv_k_energy": "énergi",
-  "dv_k_agri": "tatanén",
-  "dv_k_crypto": "mata uang kripto",
-  "dv_k_stock": "saham",
-  "dv_k_index": "indéks",
-  "dv_k_forex": "pasangan mata uang",
-  "dv_faq1_q": "Naha API harga leres-leres gratis?",
-  "dv_faq1_a": "Leres. Pakét Gratis ngawengku unggal aset anu kami lacak — kalebet komoditas langka anu teu dibawa ku kalolobaan API harga — kalayan 150 pamundut per bulan. Konci gratis disatujuan sacara manual, biasana dina sadinten, sareng kami nyungkeun anjeun nyebatkeun situsna.",
-  "dv_faq2_q": "Sakumaha seger datana?",
-  "dv_faq2_a": "Futures, saham sareng indéks disegerkeun sakitar unggal 15 menit, kripto gedé ampir sacara langsung, sareng sababaraha logam industri unggal sababaraha jam. Teu aya pakét anu nawiskeun data tick-by-tick. Unggal réspon kalebet waktos apdét.",
-  "dv_faq3_q": "Aset naon waé anu kawengku?",
-  "dv_faq3_a": "{n} aset: {list}, ditambah kurs pikeun 166 mata uang.",
-  "dv_faq4_q": "Kumaha cara pakét mayar dianggo?",
-  "dv_faq4_a": "Pilih pakét sareng kategori anu anjeun peryogikeun, mayar ku kartu (sadunya) atanapi kripto, sareng konci anjeun aktip sacara otomatis nalika pamayaran dikonfirmasi.",
-  "dv_faq5_q": "Naha abdi tiasa kénging harga toko lokal tibatan ngan harga dunya?",
-  "dv_faq5_a": "Tiasa — pakét Local nambihkeun data éceran per nagara ngalangkungan /v1/local: pajeg emas sareng pérak, bea impor, ongkos damel sareng prémium batangan, masing-masing kalayan sumber resmi sareng tanggal vérifikasi, pikeun nagara anu anjeun pilih. Kalolobaan nagara ieu teu dijual ku API sanés.",
-  "dv_faq6_q": "Naha abdi tiasa kénging data riwayat?",
-  "dv_faq6_a": "Tiasa, riwayat poéan dugi ka sakitar 5 taun pikeun kalolobaan aset ngalangkungan /v1/chart.",
-  "nw_title": "Warta pasar & ringkesan poéan",
-  "nw_desc": "Ringkesan pasar poéan anu diitung tina harga langsung, ramalan emas bank, sareng judul ti World Gold Council, LBMA sareng Silver Institute.",
-  "nw_brief_h": "Ringkesan pasar dinten ieu",
-  "share_btn": "Bagikeun",
-  "brief_movers": "Panggerak pangluhurna",
-  "card_visit": "Kunjungi Radar Price",
-  "card_browse": "Kotektak sadaya harga langsung",
-  "nw_brief_sub": "Diitung tina data harga kami sorangan — teu aya opini, ngan angka.",
-  "nw_targets_h": "Ramalan emas bank",
-  "nw_targets_sub": "Naon anu diarepkeun ku bank-bank gedé pikeun emas — dilacak kalayan sumber sareng tanggal.",
-  "nw_targets_link": "Kaca ramalan lengkep",
-  "nw_news_h": "Ti industri",
-  "nw_news_sub": "Judul ti World Gold Council, LBMA sareng Silver Institute, masing-masing numbu ka sumberna.",
-  "nw_source": "Sumber",
-  "nw_empty": "Judul teu sayogi ayeuna — mangga pariksa deui sakedap deui.",
-  "nw_updated": "Diropéa {t}",
-  "ct_line": "Garis",
-  "ct_candles": "Lilin",
-  "chart_expand": "Legakeun grafik",
-  "chart_close": "Kaluar layar pinuh",
-  "hist_title": "Riwayat harga",
-  "hist_date": "Tanggal",
-  "hist_close": "Tutup",
-  "hist_change": "Parobahan",
-  "cat_more": "Témbongkeun deui",
-  "cat_less": "Témbongkeun kirang",
-  "app_dl_cta": "Unduh aplikasina — ketok di dieu",
-  "app_dl_pc": "Pikeun komputer ieu",
-  "app_dl_phone": "Vérsi telepon",
-  "app_dl_pc_steps": "Pikeun masang dina komputer ieu: buka ménu panyungsi anjeun teras pilih “Pasang aplikasi” — atanapi klik ikon pasang di tungtung katuhu bilah alamat.",
-  "app_dl_qr": "Arahkeun kaméra telepon anjeun kana kode pikeun kéngingkeun aplikasina",
-  "methodology": "Métodologi & sumber data",
-  "spec_title": "Spésifikasi pasar & kontrak",
-  "spec_venue": "Bursa & tempat dagang",
-  "spec_size": "Ukuran kontrak",
-  "spec_hours": "Jam dagang",
-  "idxfx_title": "{a} dina mata uang séjén",
-  "idxfx_note": "Dicutat dina poin. Dikonversi ku kurs langsung: 1 USD = {r}.",
-  "ni_hma_title": "Harga référénsi HMA/HPM nikel Indonésia",
-  "ni_hma_note": "Kamenterian ESDM Indonésia netepkeun harga référénsi HMA/HPM pikeun nikel dua kali sabulan, diitung tina rata-rata harga LME. Kaca ieu nunjukkeun harga langsung dumasar LME: {p} {cur} per {u}.",
-  "pt_med_title": "Platinum médis & dental",
-  "pt_med_note": "Platinum médis nyaéta paduan platinum anu dipaké dina kedokteran gigi jeung alat médis. Henteu didagangkeun salaku kelas misah — hargana nuturkeun harga spot platinum langsung ({p} {cur} per {u} di dieu), ditambah prémium fabrikasi anu ditetepkeun ku pabrik atawa anu ngajual.",
-  "dv_mcp_title": "Server MCP (kanggo alat AI)",
-  "dv_mcp_intro": "Asistén AI sareng klien MCP sanésna tiasa naros langsung ka Radar Price ngaliwatan Model Context Protocol (MCP). Endpoint ieu nganggo konci API anu sami sareng REST API, sareng sadaya alat ngan ukur tiasa dibaca.",
-  "dv_mcp_tools": "Alat: daptar simbol, pilarian aset, harga ayeuna, riwayat poéan, konvérsi mata uang sareng unit, babandingan aset, sareng metadata sumber sareng kasegeran data.",
-  "dataset_technique": "Harga dikumpulkeun sacara otomatis tina bursa publik sareng feed data pasar teras dirobih nganggo kurs rujukan; angka anu teu gaduh feed langsung ditalungtik tina sumber resmi anu dicutat.",
-  "dataset_technique_researched": "Angka ditalungtik tina sumber resmi anu dicutat, dipariksa sareng publikasi panganyarna unggal sumber, teras dirobih nganggo kurs rujukan upami aya konvérsi mata uang.",
-  "u_litre": "liter",
-  "units_weight": "Beurat",
-  "units_volume": "Volume"
- },
- "assets": {
-  "gold": "Emas",
-  "silver": "Pérak",
-  "platinum": "Platina",
-  "palladium": "Paladium",
-  "copper": "Tambaga",
-  "aluminum": "Aluminium",
-  "nickel": "Nikel",
-  "zinc": "Séng",
-  "lead": "Timah",
-  "tin": "Timah bodas",
-  "cobalt": "Kobalt",
-  "lithium": "Litium",
-  "uranium": "Uranium",
-  "iron-ore": "Bijih beusi",
-  "steel": "Baja",
-  "wti-oil": "Minyak atah WTI",
-  "brent-oil": "Minyak atah Brent",
-  "natural-gas": "Gas alam",
-  "gasoline": "Béngsin",
-  "heating-oil": "Minyak pemanas",
-  "wheat": "Gandum",
-  "corn": "Jagong",
-  "soybeans": "Kedelai",
-  "rice": "Béas",
-  "sugar": "Gula",
-  "coffee": "Kopi",
-  "cocoa": "Kakao",
-  "cotton": "Kapas",
-  "bitcoin": "Bitcoin",
-  "ethereum": "Ethereum",
-  "bnb": "BNB",
-  "xrp": "XRP",
-  "solana": "Solana",
-  "cardano": "Cardano",
-  "dogecoin": "Dogecoin",
-  "tron": "TRON",
-  "polkadot": "Polkadot",
-  "chainlink": "Chainlink",
-  "litecoin": "Litecoin",
-  "avalanche": "Avalanche",
-  "sp500": "S&P 500",
-  "nasdaq": "Nasdaq Composite",
-  "dow-jones": "Dow Jones",
-  "ftse-100": "FTSE 100",
-  "dax": "DAX",
-  "cac-40": "CAC 40",
-  "nikkei-225": "Nikkei 225",
-  "hang-seng": "Hang Seng",
-  "shanghai": "Shanghai Composite",
-  "nifty-50": "Nifty 50",
-  "sensex": "Sensex",
-  "egx30": "EGX 30",
-  "tasi": "Tadawul All Share (TASI)",
-  "bist-100": "BIST 100",
-  "bovespa": "Bovespa",
-  "asx-200": "ASX 200",
-  "tsx": "S&P/TSX Composite",
-  "kospi": "KOSPI",
-  "euro-stoxx-50": "Euro Stoxx 50",
-  "soybean-oil": "Minyak kedelai",
-  "soybean-meal": "Bungkil kedelai",
-  "oats": "Havermut",
-  "orange-juice": "Jus jeruk",
-  "live-cattle": "Sapi hirup",
-  "feeder-cattle": "Sapi pakan",
-  "lean-hogs": "Babi langsing",
-  "milk": "Susu (Kelas III)",
-  "lumber": "Kai",
-  "coal": "Batubara (Newcastle)",
-  "tea": "Téh",
-  "palm-oil": "Minyak sawit",
-  "coconut-oil": "Minyak kalapa",
-  "sunflower-oil": "Minyak kembang panonpoé",
-  "rapeseed-oil": "Minyak rapeseed",
-  "rubber": "Karét alam",
-  "urea": "Pupuk urea",
-  "dap": "Pupuk DAP",
-  "potash": "Potas (kalium klorida)",
-  "phosphate-rock": "Batuan fosfat",
-  "beef": "Daging sapi",
-  "chicken": "Hayam",
-  "banana": "Cau",
-  "orange": "Jeruk",
-  "fish-meal": "Tepung lauk",
-  "plywood": "Kayu lapis",
-  "sawnwood": "Kai gergajian (Malaysia)",
-  "steel-hrc": "Baja gulung panas (HRC)"
- },
- "kw": {
-  "price": "harga",
-  "today": "dinten ieu",
-  "live": "langsung",
-  "rate": "kurs",
-  "per_gram": "per gram",
-  "ounce": "ons",
-  "bar": "batangan",
-  "used": "tilas",
-  "karat": "karat",
-  "chart": "grafik",
-  "convert": "konvérter",
-  "calculator": "kalkulator",
-  "zakat": "zakat",
-  "forecast": "ramalan",
-  "futures": "futures",
-  "history": "riwayat",
-  "jewelry": "perhiasan",
-  "news": "warta",
-  "scrap": "rongsok",
-  "world": "dunya"
- },
- "legal": {
-  "about": [
-   "{site} némbongkeun harga langsung pikeun emas, pérak, logam sanés, énergi, palawija, saham, indéks, mata uang kripto sareng mata uang dina mata uang anjeun sorangan, pikeun seueur nagara sareng basa.",
-   "Harga asalna tina eupan data pasar umum sareng diropéa unggal sababaraha menit. Sababaraha harga diropéa tina kaca umum atanapi sacara manual sareng némbongkeun sumberna.",
-   "Perkiraan éceran lokal nambihkeun pajeg anu has, ongkos damel sareng prémium padagang kana harga global, kalayan sumber sareng tanggal anu ditembongkeun. Éta perkiraan, sanés panawaran.",
-   "Kami ogé nawiskeun kalkulator pikeun nilai emas, zakat, kauntungan sareng hijian, konvérter mata uang sareng pangéling harga."
-  ],
-  "privacy": [
-   "Radar Price disayogikeun ku Radar Price. Situs ieu teu gaduh akun atanapi login. Upami anjeun nganggo formulir kontak, nyetél pangéling harga atanapi nyungkeun konci API, kami nyimpen wincikan anu anjeun pasihkeun (sapertos alamat surélék anjeun) ngan pikeun ngajalankeun fitur éta. Pilihan basa, nagara sareng téma anjeun disimpen dina panyungsi anjeun.",
-   "Iklan, nalika diaktipkeun, disayogikeun ku Google AdSense, anu tiasa nganggo cookie pikeun némbongkeun iklan anu relevan. Anjeun tiasa ngatur ieu dina setélan iklan Google anjeun.",
-   "Kami ngitung kunjungan ku counter pihak kahiji kami sorangan. Pikeun unggal tampilan kaca kami ngan nyimpen jalur kaca, nami situs anu ngarujuk, nagara, jenis alat sareng basa. Counter ieu henteu pernah nyimpen alamat IP, cookie atanapi naon waé anu ngaidéntifikasi anjeun, sareng statistik ieu ngan dipaké sacara agrégat pikeun ningkatkeun situs.",
-   "Kami nganggo Google Analytics pikeun ngartos, sacara agrégat, kumaha pangunjung nganggo situs. Google Analytics ngumpulkeun data pamakéan sapertos kaca anu dikunjungi, lokasi perkiraan, sareng jenis alat sareng panyungsi, sareng nyetél cookie pikeun tujuan ieu, dumasar kawijakan privasi Google sorangan. Di Wewengkon Ékonomi Éropa, Inggris sareng Swiss, panyimpenan analitik sareng iklan dinonaktipkeun sacara standar. Kami henteu pernah nganggo data ieu pikeun ngaidéntifikasi pangunjung individu, sareng anjeun tiasa kaluar iraha waé ku tambihan panyungsi opt-out Google Analytics.",
-   "Pesen kontak ogé ngarékam alamat jaringan ti mana éta dikirim, supados kami tiasa ngawaler sareng nyegah panyalahgunaan. Anjeun tiasa nyungkeun kami ngahapus data anjeun iraha waé — tingali kaca panghapusan data."
-  ],
-  "contact": [
-   "Patarosan, koréksi atanapi pamundut gawé bareng: tulis ka kami di support@radarprice.org atanapi anggo formulir di handap.",
-   "Upami anjeun ningali harga anu lepat, béjaan kami asetna, nagarana sareng dimana anjeun ningali nilai anu leres."
-  ],
-  "terms": [
-   "Ku nganggo {site} anjeun satuju kana sarat ieu. Situs ieu disayogikeun pikeun informasi umum.",
-   "Harga, grafik sareng perkiraan mangrupikeun indikasi, tiasa katunda atanapi lepat, sareng teu kedah dipaké salaku hiji-hijina dasar pikeun dagang atanapi mésér.",
-   "Anjeun teu kénging nyalin data sacara massal atanapi ngajual deui. Pikeun aksés otomatis anggo API gratis kami sareng sebatkeun situsna.",
-   "Kami tiasa ngarobih atanapi ngeureunkeun bagian mana waé tina layanan iraha waé sareng kami teu tanggung jawab kana karugian tina pamakéanana.",
-   "Layanan ieu disayogikeun ku Radar Price.",
-   "Upami anjeun mésér pakét API mayar teras ngabatalkeun, kami ngabalikeun bagian anu teu dipaké tina période ayeuna sacara proporsional kana dinten anu teu dipaké; dinten anjeun ngabatalkeun diitung salaku dinten anu dipaké. Ieu teu berlaku upami pakét dicabut kusabab ngalanggar sarat ieu."
-  ],
-  "disclaimer": [
-   "{site} sanés calo, bank atanapi panasihat kauangan sareng teu masihan naséhat investasi.",
-   "Perkiraan éceran lokal, prémium batangan sareng angka mésér deui mangrupikeun perkiraan anu diwangun tina sumber umum. Toko béda-béda, salawasna konfirmasi hargana ka anu ngajual.",
-   "Kinerja baheula teu ngaramal hasil ka hareup. Investasi dina logam, saham sareng mata uang kripto mawa résiko, kalebet kaleungitan artos anu diinvestasikeun."
-  ],
-  "cookies": [
-   "Kami ngan nganggo panyimpenan panyungsi anu diperyogikeun pikeun nginget basa, nagara sareng téma anjeun.",
-   "Iklan, nalika diaktipkeun, disayogikeun ku Google AdSense, anu tiasa nyetél cookie pikeun némbongkeun iklan anu relevan. Anjeun tiasa ngatur ieu dina setélan iklan Google anjeun.",
-   "Pangunjung di wewengkon anu meryogikeun idin bakal dipénta sateuacan cookie iklan dipaké.",
-   "Cookie analitik: Google Analytics nyetél cookie (sapertos _ga) pikeun ngitung kunjungan sareng ngukur kumaha situs dipaké sacara agrégat. Di Wewengkon Ékonomi Éropa, Inggris sareng Swiss, cookie ieu tetep nonaktip sacara standar."
-  ],
-  "developers": [
-   "API harga kami gratis pikeun proyék leutik. Jieun konci di handap teras kirim dina header x-api-key.",
-   "Endpoint: /v1/overview pikeun sadaya harga sareng kinerja, /v1/chart/SYMBOL?days=365 pikeun riwayat, /v1/rates pikeun kurs mata uang.",
-   "Konci gratis ngidinan 150 pamundut per bulan. Réspon di-cache sakedap, mangga ulah nelepon langkung gancang tibatan éta.",
-   "Mangga sebatkeun situsna nalika anjeun némbongkeun harga kami."
-  ],
-  "methodology": [
-   "{site} medalkeun harga logam, énergi, komoditas tatanén, mata uang kripto, indéks saham, saham jeung mata uang di 215 nagara jeung 97 basa. Kaca ieu ngajelaskeun ti mana asalna angka-angka éta, kumaha harga lokal diitung, jeung kumaha kami nanganan katerlambatan, perkiraan jeung kasalahan — aturan anu sarua anu jadi dadasar situs ieu sorangan.",
-   "Harga patokan global asalna tina aliran data pasar umum (kontrak berjangka bursa jeung rujukan harga spot). Harga logam industri diparios deui kana leuwih ti hiji sumber umum saméméh ditingalikeun, jeung harga mata uang kripto asalna tina data bursa umum. Lamun hiji aliran ngalaporkeun nilai di luar rentang anu masuk akal pikeun hiji asét, nilai éta otomatis ditolak jeung harga terakhir anu geus diverifikasi tetep dipaké.",
-   "Riwayat harga disimpen sacara permanén dina basis data kami sorangan. Runtuyan sajarah diwangun tina basis data FRED milik Federal Reserve AS jeung tina data harga komoditas bulanan Bank Dunia (Pink Sheet), jeung dipanjangan poé ka poé tina aliran langsung anu sarua anu kami tingalikeun — kami henteu pernah ngagambar deui sajarah tina grafik pihak katilu.",
-   "Harga lokal nyaéta harga patokan global anu dirobih ku kurs ayeuna jeung dinyatakeun dina unit anu dipaké di pasar éta (gram, ons, tola, kilo, tong, liter jeung sajabana). Emas dirobih ku ons troy anu pasti 31.1034768 gram, jeung harga karat nyaéta harga logam murni anu diskalakeun dumasar kana kamurnian (24, 21, 18 jeung 14 karat). Kurs dikumpulkeun babarengan jeung harga éta sorangan, ku kituna angka lokal jeung angka globalna salawasna asalna tina waktu anu sarua.",
-   "Pikeun 198 nagara kami nalungtik naon anu sabenerna ditagihkeun ku padagang lokal jeung sumber resmi — kaasup pajak, biaya pembuatan jeung premi anu biasana — jeung mintonkeun angka-angka éta babarengan jeung sumberna. Pikeun nagara sésana, jeung pikeun harga batang jeung koin anu teu aya angka hasil panalungtikan, kami mintonkeun perkiraan dumasar kana median nagara-nagara anu ditalungtik jeung méré labél perkiraan. Perkiraan henteu pernah dipidangkeun salaku harga lokal hasil panalungtikan.",
-   "Harga dianyarkeun unggal sababaraha menit salila pasar muka, jeung kaca-kaca diwangun deui dina jadwal anu tetep; dina browser anjeun, kaca anu muka mariksa harga panganyarna unggal 60 detik. Pasar tutup dina ahir minggu jeung poé libur, jeung sababaraha runtuyan sipatna bulanan — dina kaayaan éta nilai panganyarna anu sadia ditingalikeun jeung tanggalna. Lamun kami teu bisa manggihan harga, kami mintonkeunana salaku teu sadia: kami henteu pernah nyiptakeun harga, ngeusian harga, atawa mawa harga heubeul ka hareup jeung midangkeunana salaku harga ayeuna.",
-   "Kami henteu medalkeun ramalan salaku fakta. Hiji-hijina kaca ramalan dina situs ieu daptar target harga anu dimedalkeun ku bank jeung lembaga anu dingaranan, masing-masing jeung sumberna jeung tanggal dipariosna. Lamun anjeun manggihan kasalahan, tulis ka support@radarprice.org — kasalahan anu geus dikonfirmasi dilereskeun dina data, jeung kusabab unggal angka dina situs dihasilkeun tina data éta, leresanana némbongan di mana waé angka éta ditingalikeun."
-  ]
- },
- "content": {
-  "gold": {
-   "about": "Emas nyaéta logam mulia anu paling lega dicepeng sareng panyimpen nilai tradisional. Hargana disebutkeun per ons troy di sakuliah dunya sareng per gram atanapi tola di seueur pasar lokal, kalayan perhiasan dijual dumasar karat ti 10K dugi ka 24K.",
-   "drivers": [
-    "Suku bunga sareng dolar AS",
-    "Inflasi sareng kateupastian ékonomi atanapi pulitik",
-    "Pameséran bank séntral sareng paménta investasi"
-   ],
-   "uses": [
-    "Perhiasan sareng kado",
-    "Batangan sareng koin investasi",
-    "Éléktronik sareng kedokteran gigi"
-   ]
+  "ui": {
+    "today": "dinten ieu",
+    "updated": "Diropéa {t}",
+    "updated_label": "Diropéa",
+    "wl_title": "Daptar Pantauan",
+    "wl_add": "Tambahkeun kana daptar pantauan",
+    "wl_remove": "Cabut tina daptar pantauan",
+    "wl_empty": "Anjeun can ngawaskeun aset naon waé. Buka kaca harga naon waé teras ketok béntang pikeun nambahkeun di dieu.",
+    "pwa_install": "Pasang Radar Price",
+    "pwa_install_line": "Tambahkeun aplikasi kana layar utama anjeun pikeun aksés anu langkung gancang.",
+    "dismiss": "Tutup",
+    "app_title": "Kéngingkeun aplikasina",
+    "app_sub": "Harga langsung, pangéling sareng grafik — langsung dina layar utama anjeun.",
+    "app_ios_steps": "Dina Safari, ketok ikon Bagikeun, teras “Tambahkeun kana Layar Utama”.",
+    "app_android_steps": "Dina ménu panyungsi (⋮), ketok “Pasang aplikasi” atanapi “Tambahkeun kana layar utama”.",
+    "push_btn": "Béjaan abdi",
+    "push_note": "Kami bakal ngirim hiji béwara kana alat ieu nalika hargana ngaliwatan targét anjeun. Teu kedah akun atanapi surélék.",
+    "push_saved": "Pangéling disimpen. Kami bakal ngabéjaan alat ieu sakali nalika hargana ngaliwatan targét anjeun.",
+    "push_err": "Teu tiasa nyimpen pangéling. Pariksa hargana teras cobian deui.",
+    "push_denied": "Béwara diblokir. Idinkeun béwara pikeun situs ieu dina setélan panyungsi anjeun, teras cobian deui.",
+    "push_unsupported": "Panyungsi ieu teu ngadukung béwara alat.",
+    "push_mine": "Pangéling alat anjeun",
+    "push_del": "Hapus pangéling",
+    "push_digest": "Ringkesan harga poéan",
+    "push_digest_note": "Hiji béwara pondok unggal isuk kalayan harga anu anjeun tuturkeun — atanapi panggerak pangluhurna poé éta upami anjeun can gaduh pangéling.",
+    "push_digest_title": "Ringkesan poéan anjeun",
+    "push_digest_body": "Harga ayeuna: {items}",
+    "delayed": "Katunda",
+    "per": "per {u}",
+    "u_gram": "gram",
+    "u_ounce": "ons",
+    "u_kilo": "kilo",
+    "u_tola": "tola",
+    "u_g10": "10 gram",
+    "u_ton": "ton métrik",
+    "u_barrel": "barél",
+    "u_mmbtu": "MMBtu",
+    "u_gallon": "galon",
+    "u_bushel": "bushel",
+    "u_lb": "pon",
+    "u_cwt": "ratus beurat",
+    "u_coin": "koin",
+    "u_point": "poin",
+    "global_vs_local": "Harga global vs. lokal",
+    "global_price": "Harga global",
+    "local_price": "Harga lokal",
+    "benchmark_reference": "Harga global (grosir) — dikonversi pikeun rujukan",
+    "local_estimate": "Perkiraan lokal",
+    "est_retail": "Perkiraan harga éceran kalebet ongkos damel",
+    "est_note": "Ngan perkiraan. Toko béda-béda dina pajeg, ongkos damel sareng margin.",
+    "karat_title": "{a} dumasar karat",
+    "karat": "Karat",
+    "purity": "Kamurnian",
+    "price": "Harga",
+    "currencies_title": "Harga {a} dina mata uang sanés",
+    "col_ounce": "Per ons",
+    "col_gram": "Per gram",
+    "col_24h": "24 jam",
+    "col_7d": "7 dinten",
+    "markets_title": "Logam, énergi, tatanén sareng kripto",
+    "markets_sub": "Harga langsung dina {cur}",
+    "list_title": "Harga logam, énergi, komoditas sareng kripto di {country}",
+    "list_desc": "Harga langsung pikeun emas, pérak, platina, tambaga, minyak, gas, gandum, kopi, indéks saham, Bitcoin sareng seueur deui dina {cur}.",
+    "alerts_title": "Pangéling harga",
+    "alerts_desc": "Kénging béwara nalika hargana ngahontal targét anjeun, dina telepon atanapi ku surélék.",
+    "alerts_cta": "Jieun pangéling",
+    "search_ph": "Pilari misalna harga {a} di {country}…",
+    "search_btn": "Pilari",
+    "search_country": "Pilari Nagara",
+    "r1d": "1D",
+    "r1w": "1M",
+    "r1m": "1B",
+    "r1y": "1T",
+    "r5y": "5T",
+    "rall": "Sadaya",
+    "geo_ask": "Témbongkeun harga pikeun {country} dina {cur}?",
+    "geo_yes": "Muhun, gentos",
+    "geo_no": "Henteu, nuhun",
+    "footer_note": "Harga mangrupikeun indikasi sareng tiasa katunda. Sanés naséhat investasi.",
+    "about": "Ngeunaan",
+    "privacy": "Kawijakan privasi",
+    "contact": "Kontak",
+    "theme": "Téma",
+    "language": "Basa",
+    "country": "Nagara",
+    "faq_title": "Patarosan anu sering ditaroskeun",
+    "q1": "Sabaraha harga {a} di {country} dinten ieu?",
+    "a1": "Harga {a} di {country} dinten ieu nyaéta {p} {cur} per {u}. Éta harga spot global anu dirobih ku kurs panganyarna sareng diropéa unggal sababaraha menit.",
+    "a1_bench": "Harga {a} anu dipidangkeun pikeun {country} nyaéta benchmark grosir global anu dirobih ku kurs panganyarna: {p} {cur} per {u}. Ieu ngan ukur angka rujukan, sanés harga eceran lokal, anu ditangtukeun sacara lokal.",
+    "a1_local": "Harga {a} di {country} dinten ieu nyaéta {p} {cur} per {u}. Ieu mangrupikeun harga lokal anu diverifikasi tina data harga lokal resmi; benchmark global, anu dirobih pikeun rujukan, dipidangkeun misah dina halaman ieu.",
+    "q2": "Naha harga lokal béda sareng harga global?",
+    "a2": "Toko nambihkeun ongkos damel, pajeg, bea impor sareng margin padagang kana harga spot global, janten harga éceran di {country} biasana langkung luhur.",
+    "q3": "Sakumaha sering hargana diropéa?",
+    "a3": "Harga pasar langsung disegerkeun unggal sababaraha menit. Harga tanpa eupan langsung diropéa sacara manual sareng némbongkeun waktos apdét panganyarna.",
+    "cs_faq1_q": "Sabaraha harga béngsin di {country}?",
+    "cs_faq1_a": "Saliter béngsin (oktan 95) hargana {petrol} di {country} — sakitar {usd} dolar AS. Angka ieu ti {src}, dugi ka {date}, dirobih ku kurs ayeuna.",
+    "cs_faq2_q": "Sabaraha biaya listrik rumah tangga di {country}?",
+    "cs_faq2_a": "Rumah tangga di {country} mayar rata-rata {elec} per kWh, kalebet sadaya pajeg ({period}; sumber: {src}).",
+    "cs_faq3_q": "Sabaraha harga Big Mac di {country}?",
+    "cs_faq3_a": "Hiji Big Mac hargana {price} di {country} — sakitar {usd} dolar AS (indéks Big Mac The Economist, {date}). Éta cara saderhana pikeun ngabandingkeun biaya hirup antar nagara.",
+    "cs_faq4_q": "Sakumaha sering harga ieu diropéa?",
+    "cs_faq4_a": "Harga bahan bakar, listrik sareng Big Mac robih lalaunan, janten disegerkeun unggal sababaraha bulan — sareng unggal angka ngan ditembongkeun dimana aya sumber anu diterbitkeun, kalayan tanggal sareng sumberna disebatkeun dina kaca ieu.",
+    "cn_faq1_q": "Sabaraha nilai emas koin di {country} dinten ieu?",
+    "cn_faq1_a": "Unggal koin di luhur dihargaan dumasar eusi emas murnina ku harga spot langsung. Hiji gram emas murni hargana {gram} di {country} dinten ieu, sareng tabél ngalikeun beurat emas murni unggal koin ku nilai éta.",
+    "cn_faq2_q": "Naha padagang nagih langkung seueur tibatan nilai anu ditembongkeun di dieu?",
+    "cn_faq2_a": "Nilai dina kaca ieu ngan ngitung eusi emasna, ku harga spot langsung. Harga padagang nambihkeun prémium, ongkos damel sareng pajeg, janten langkung luhur.",
+    "cn_faq3_q": "Kumaha nilai emas hiji koin diitung?",
+    "cn_faq3_a": "Beurat koin dikalikeun ku kamurniana pikeun kénging eusi emas murnina dina gram, sareng beurat éta dihargaan ku harga emas langsung per gram.",
+    "rt_faq1_q": "Sabaraha kurs dolar AS di {country} dinten ieu?",
+    "rt_faq1_a": "Hiji dolar AS sami sareng {usd} {cur} ku kurs tengah pasar dinten ieu. Anggo konvérter di luhur pikeun ngarobih jumlah naon waé antara mata uang anu didaptarkeun dina kaca ieu.",
+    "rt_faq2_q": "Naon ari kurs tengah pasar?",
+    "rt_faq2_a": "Éta titik tengah antara harga mésér sareng harga jual hiji mata uang di pasar global — kurs dimana bank silih dagang. Bank sareng toko panukeuran nambihkeun margin, janten kurs anu anjeun kéngingkeun nalika leres-leres nukeurkeun artos kirang nguntungkeun.",
+    "rt_faq3_q": "Sakumaha sering kurs ieu diropéa?",
+    "rt_faq3_a": "Kurs dina kaca ieu nyaéta kurs tengah pasar, diropéa unggal jam.",
+    "cl_faq1_q": "Kumaha cara ngitung nilai emas abdi di {country}?",
+    "cl_faq1_a": "Lebetkeun beurat sareng karat dina kalkulator emas di luhur. Éta ngahargaan emas anjeun tina harga global langsung — ayeuna {p} {cur} per {u} pikeun emas 24 karat — diskalakeun ku kamurnian karat anu anjeun pilih.",
+    "cl_faq2_q": "Sabaraha zakat anu kedah dibayar pikeun emas sareng pérak?",
+    "cl_faq2_a": "Zakat nyaéta 2,5% tina nilai, kedah dibayar nalika emas anjeun ngahontal nisab 85 gram — 595 gram pikeun pérak — sareng anjeun parantos nyepengna salami sataun qamariah. Kalkulator zakat di luhur ngitungna tina harga dinten ieu. Ieu pituduh; taroskeun ka ulama ngeunaan kasus anjeun sorangan.",
+    "cl_faq3_q": "Naha toko nawaran kirang tibatan nilai kalkulator?",
+    "cl_faq3_a": "Kalkulator dumasar kana harga spot global. Toko mayar kirang tibatan ieu pikeun emas tilas, sabab aranjeunna ngirangan ongkos damel sareng marginna sorangan.",
+    "title": "Harga {a} di {country} dinten ieu | per {u} dina {cur}",
+    "desc": "Harga {a} langsung di {country} dina {cur}: per gram, ons sareng kilo, grafik harga sareng harga global vs. lokal. Diropéa unggal sababaraha menit.",
+    "title_idx": "Indéks {a} dinten ieu | nilai langsung sareng grafik",
+    "desc_idx": "Nilai indéks {a} langsung, parobahan poéan sareng grafik harga. Diropéa unggal sababaraha menit.",
+    "history_note": "Riwayat diwangun tina panutupan poéan.",
+    "unit_label": "Hijian",
+    "sample_note": "Data conto",
+    "nav_all": "Pasar",
+    "nav_rates": "Mata Uang",
+    "nav_calc": "Kalkulator",
+    "cat_precious": "Logam mulia",
+    "cat_industrial": "Logam industri",
+    "cat_energy": "Énergi",
+    "cat_agri": "Tatanén",
+    "cat_index": "Indéks saham",
+    "cat_crypto": "Kripto",
+    "bars_title": "Batangan sareng koin {a}: harga mésér sareng jual dina {cur}",
+    "bar_size": "Ukuran",
+    "bar_buy": "Mésér ti padagang",
+    "bar_sell": "Jual deui",
+    "bar_prem": "Prémium di luhur spot",
+    "bars_note": "Harga padagang anu has dumasar kana harga global ditambah prémium biasa. Harga nyata béda-béda dumasar toko sareng dinten.",
+    "used_title": "{a} tilas sareng rongsok: harga mésér deui per gram dina {cur}",
+    "used_note": "Perhiasan tilas biasana dibésér deui di handap harga énggal. Ieu perkiraan anu has.",
+    "used_col": "Mésér deui per gram",
+    "ladder_title": "Batangan {a} dumasar beurat: nilai lebur sareng perkiraan harga toko dina {cur}",
+    "shop_title": "Mésér énggal vs ngajual {a} tilas: harga toko per gram dina {cur}",
+    "gp_title": "Harga emas per gram di pasar lokal di {country}",
+    "gp_board": "Harga pasar lokal",
+    "gp_diff": "Bédana jeung harga spot",
+    "gp_note_excl": "Harga pasar teu kaasup {term} — ongkos nyieun anu ditambahkeun toko dina unggal barang — jeung pajeg. Bédana ngabandingkeun harga pasar jeung harga per gram tina harga spot poé ieu.",
+    "gp_note_incl": "Harga pasar kaasup {term} (ongkos nyieun). Bédana ngabandingkeun harga pasar jeung harga per gram tina harga spot poé ieu.",
+    "gp_range": "{term} ilahar: {range}.",
+    "gp_faq_q": "Sabaraha harga emas per gram di pasar lokal di {country}?",
+    "gp_faq_a": "Harga pasar emas {k}K per gram di {country} nyaéta {p} {cur} per {date} ({src}), saméméh {term} jeung pajeg.",
+    "cs_fuel_q": "Sabaraha harga {fuel} di {country}?",
+    "cs_fuel_a": "Saliter {fuel} hargana {price} di {country} — kira-kira {usd} dolar AS. Angka ieu ti {src}, per {date}, dirobah kana kurs ayeuna.",
+    "cs_fuel_h": "Harga bahan bakar di {country} dumasar kana jinis",
+    "an_title": "Harga resmi anu diatur pikeun {asset} di {country}",
+    "an_line": "{label}: {price} {cur} per {unit} ({season}). Sumber: {src}, {date}.",
+    "an_note": "Ieu harga anu diatur ku otoritas, lain harga pasar. Patokan global di luhur nyaéta rujukan grosir anu dirobah pikeun babandingan; éta lain harga di {country}.",
+    "an_faq_q": "Sabaraha harga resmi {asset} di {country}?",
+    "u_quintal": "kuintal (100 kg)",
+    "u_ardeb": "ardeb (150 kg)",
+    "kerosene": "Minyak tanah",
+    "est_median_making": "Dasar perkiraan global: ongkos damel median {p}%.",
+    "est_median_used": "Dasar perkiraan global: diskon emas tilas median {p}%.",
+    "est_size_note": "Ukuran tanpa prémium anu ditalungtik (satengah ons, tola) ngan némbongkeun nilai lebur.",
+    "rates_title": "Kurs ngalawan {cur}",
+    "rates_sub": "Kurs tengah pasar, diropéa unggal jam",
+    "rates_desc": "Kurs langsung mata uang utama dunya ngalawan {cur}, ditambah konvérter mata uang.",
+    "curr_title": "Kurs Langsung — Sadaya 166 Mata Uang vs USD",
+    "curr_desc": "Kurs langsung pikeun sadaya 166 mata uang ngalawan dolar AS, ditambah konvérter mata uang.",
+    "mg_add": "Add a holding",
+    "mg_asset": "Metal",
+    "mg_bar": "bar",
+    "mg_buy_cur": "Purchase currency",
+    "mg_buy_date": "Purchase date (optional)",
+    "mg_buy_price": "Purchase price (optional)",
+    "mg_cancel": "Cancel",
+    "mg_cost_unknown": "No purchase price recorded",
+    "mg_delete": "Delete",
+    "mg_desc": "Track your gold, silver, platinum and palladium holdings at live prices: total value, purchase cost and gain or loss. Stored only on your device — no account, nothing uploaded.",
+    "mg_display_cur": "Show values in",
+    "mg_edit": "Edit",
+    "mg_empty": "No holdings yet. Add your first piece of gold or silver above to see what it is worth today.",
+    "mg_export": "Export",
+    "mg_gain": "Gain / loss",
+    "mg_holdings": "Your holdings",
+    "mg_import": "Import",
+    "mg_import_err": "That file could not be read as a My Gold export.",
+    "mg_karat": "Karat",
+    "mg_label": "Label (optional)",
+    "mg_label_ph": "e.g. Grandma's bracelet",
+    "mg_melt_note": "Values use the live melt (spot) price, before dealer premiums, making charges and taxes.",
+    "mg_nav": "My Gold",
+    "mg_partial": "Some prices are unavailable, so the total covers {n} of {m} holdings.",
+    "mg_preset": "Coin / bar",
+    "mg_preset_custom": "Custom weight",
+    "mg_prices_link": "See today's shop prices for your country",
+    "mg_privacy": "Private by design: your holdings are stored only in this browser on this device. Nothing is sent to our servers and there is no account.",
+    "mg_ratio": "Gold : silver value ratio",
+    "mg_save": "Save holding",
+    "mg_tag": "What is your gold worth today? Add the pieces you own and see their live value, what you paid, and your gain or loss — updated every minute.",
+    "mg_title": "My Gold — Live Value of Your Gold & Silver Holdings",
+    "mg_total_cost": "Purchase cost",
+    "mg_total_value": "Total value",
+    "mg_unavailable": "Price unavailable",
+    "mg_unit_g": "grams",
+    "mg_unit_oz": "troy ounces",
+    "mg_weight": "Weight",
+    "rates_page_title": "Kurs mata uang sareng konvérter di {country}",
+    "conv_title": "Konvérter mata uang",
+    "conv_amount": "Jumlah",
+    "conv_from": "Ti",
+    "conv_to": "Ka",
+    "conv_result": "{amount} {from} = {value} {to}",
+    "calc_page_title": "Kalkulator emas sareng kalkulator zakat di {country}",
+    "calc_page_desc": "Itung nilai emas anjeun dumasar beurat sareng karat dina {cur}, sareng pariksa zakat emas sareng pérak nganggo harga dinten ieu.",
+    "calc_title": "Kalkulator nilai emas",
+    "calc_weight": "Beurat",
+    "calc_unit": "Hijian",
+    "calc_karat": "Karat",
+    "calc_value": "Perkiraan nilai",
+    "calc_note": "Dumasar kana harga global. Toko mayar kirang tibatan ieu pikeun emas tilas.",
+    "scrap_title": "Kalkulator emas rongsok",
+    "scrap_discount": "Diskon padagang %",
+    "scrap_melt": "Nilai lebur",
+    "tax_title": "Kalkulator pajeg sareng bea emas",
+    "tax_type": "Jenis barang",
+    "tax_bullion": "Bullion (batangan sareng koin)",
+    "tax_jewelry": "Perhiasan",
+    "tax_duty": "Bea impor",
+    "tax_vat": "PPN / GST",
+    "tax_total": "Total kalebet pajeg",
+    "tax_nodata": "Can aya data pajeg anu ditalungtik pikeun pilihan ieu.",
+    "vat_title": "Kalkulator PPN",
+    "vat_rate": "Tarif PPN %",
+    "vat_mode": "Jenis harga",
+    "vat_incl": "Kaasup PPN",
+    "vat_excl": "Teu kaasup PPN",
+    "vat_net": "Harga tanpa PPN",
+    "vat_gross": "Harga jeung PPN",
+    "zakat_title": "Zakat emas sareng pérak",
+    "zakat_nisab_gold": "Nisab emas (85 gram)",
+    "zakat_nisab_silver": "Nisab pérak (595 gram)",
+    "zakat_gold_g": "Emas anjeun, dina gram (sarimbag 24K)",
+    "zakat_silver_g": "Pérak anjeun, dina gram",
+    "zakat_due": "Zakat anu kedah dibayar (2,5%)",
+    "zakat_note": "Zakat kedah dibayar pikeun harta anu dicepeng salami sataun qamariah di luhur nisab. Ieu pituduh, taroskeun ka ulama ngeunaan kasus anjeun sorangan.",
+    "zakat_below": "Di handap nisab: teu aya zakat anu kedah dibayar pikeun jumlah ieu.",
+    "related_title": "Pilarian populér",
+    "retail_basis": "Dumasar {n} sumber lokal, dipariksaan {d}.",
+    "u_share": "saham",
+    "u_rate": "kurs",
+    "u_mbf": "1.000 papan kaki",
+    "cat_stock": "Saham",
+    "cat_forex": "Pasangan mata uang",
+    "cat_construction": "Bahan konstruksi",
+    "perf_title": "Kinerja",
+    "p_7d": "1 minggu",
+    "p_30d": "1 bulan",
+    "p_90d": "3 bulan",
+    "p_ytd": "Ti awal taun",
+    "p_1y": "1 taun",
+    "p_5y": "5 taun",
+    "range52": "Rentang 52 minggu",
+    "ath": "Pangluhurna dina data kami",
+    "atl": "Panghandapna dina data kami",
+    "since": "Riwayat ti {d}",
+    "about_title": "Ngeunaan {a}",
+    "drivers_title": "Naon anu ngagerakkeun harga",
+    "uses_title": "Dipaké pikeun naon",
+    "source_note": "Sumber: {s}. Harga mangrupikeun indikasi sareng tiasa katunda.",
+    "about_stock": "Saham {a} dihargaan dina {c}. Kaca ieu némbongkeun harga panganyarna anu katunda, parobahan dinten ieu sareng dina période anu langkung lami, sareng harga anu sami dirobih kana mata uang sanés.",
+    "about_forex": "{a} némbongkeun sabaraha mata uang kadua anu tiasa dibésér ku hiji hijian mata uang kahiji. Kurs gerak ku suku bunga, inflasi, perdagangan sareng warta ékonomi duanana nagara.",
+    "about_crypto": "{a} nyaéta mata uang kripto. Hargana ditangtukeun ku perdagangan di bursa salami 24 jam sareng tiasa robih gancang. Kaca ieu némbongkeun harga langsung, parobahan dina période anu béda sareng harga dina mata uang sanés.",
+    "about_commodity": "{a} nyaéta komoditas anu didagangkeun. Hargana nuturkeun pasokan, paménta, cuaca, mata uang sareng warta. Kaca ieu némbongkeun harga panganyarna, parobahan dina période anu béda sareng harga dina mata uang sanés.",
+    "about_index": "{a} ngukur kinerja sakumpulan saham. Nilaina dina poin indéks sareng gerak ku harga saham perusahaanana.",
+    "tail_list_title": "Saham, kripto, pasangan mata uang sareng komoditas deui",
+    "tail_list_desc": "Harga langsung saham global, mata uang kripto deui, pasangan mata uang sareng komoditas tambahan, kalayan grafik sareng kinerja.",
+    "tail_title": "Harga {a} dinten ieu | nilai langsung sareng grafik",
+    "tail_desc": "Harga {a} langsung kalayan grafik sareng kinerja salami 1 minggu, 1 bulan, 1 taun sareng deui. Diropéa unggal sababaraha menit.",
+    "nav_dev": "Pangembang",
+    "nav_compare": "Bandingkeun",
+    "terms": "Sarat pamakéan",
+    "disclaimer": "Bantahan",
+    "cookies": "Kawijakan cookie",
+    "developers": "API pikeun pangembang",
+    "alert_title": "Kéngingkeun pangéling harga",
+    "alert_email": "Surélék anjeun",
+    "alert_target": "Harga targét ({cur})",
+    "alert_above": "Naék di luhur",
+    "alert_below": "Turun di handap",
+    "alert_dir": "Arah",
+    "alert_submit": "Jieun pangéling",
+    "alert_ok": "Pangéling disimpen. Kami bakal ngirim surélék sakali nalika hargana ngaliwatan targét anjeun.",
+    "alert_err": "Teu tiasa nyimpen pangéling. Pariksa surélék sareng hargana teras cobian deui.",
+    "alert_privacy": "Kami ngan nganggo surélék anjeun pikeun ngirim pangéling ieu.",
+    "contact_title": "Kirim pesen ka kami",
+    "contact_name": "Nami anjeun",
+    "contact_email": "Surélék anjeun",
+    "contact_msg": "Pesen",
+    "contact_send": "Kirim",
+    "contact_ok": "Hatur nuhun. Pesen anjeun parantos dikirim.",
+    "contact_err": "Teu tiasa ngirim pesen. Mangga cobian deui engké.",
+    "dev_title": "API harga gratis",
+    "dev_desc": "Anggo harga kami dina aplikasi atanapi situs wéb anjeun sorangan. Konci gratis ngawengku unggal aset anu kami lacak sareng diwatesan 150 pamundut per bulan. Mangga sebatkeun situsna.",
+    "dev_endpoints": "Endpoint",
+    "dev_request": "Kéngingkeun konci API gratis",
+    "dev_email": "Surélék anjeun",
+    "dev_purpose": "Naon anu bakal anjeun bangun?",
+    "dev_get": "Kéngingkeun konci",
+    "dev_key": "Konci API anjeun (simpen ayeuna, ngan ditembongkeun sakali)",
+    "dev_err": "Teu tiasa ngadamel konci. Pariksa surélék teras cobian deui.",
+    "dev_usage": "Kirim konci dina header x-api-key.",
+    "cmp_title": "Bandingkeun dua aset",
+    "cmp_a": "Aset kahiji",
+    "cmp_b": "Aset kadua",
+    "cmp_ratio": "Babandingan (kahiji dibagi kadua)",
+    "cmp_now": "Ayeuna",
+    "cmp_desc": "Bandingkeun dua aset naon waé: babandingan antara aranjeunna dina waktosna, contona babandingan emas ka pérak.",
+    "cmp_page_title": "Bandingkeun harga sareng babandingan di {country}",
+    "roi_title": "Kalkulator kauntungan",
+    "roi_buy": "Harga mésér",
+    "roi_amount": "Jumlah",
+    "roi_now": "Harga ayeuna",
+    "roi_profit": "Untung atanapi rugi",
+    "roi_pct": "Hasil",
+    "units_title": "Konvérter hijian",
+    "units_value": "Nilai",
+    "units_from": "Ti",
+    "units_to": "Ka",
+    "calc_tools_desc": "Kalkulator pikeun nilai emas, zakat, kauntungan sareng hijian.",
+    "nav_costs": "Biaya",
+    "costs_title": "Biaya hirup di {country}: harga bahan bakar, listrik sareng Big Mac",
+    "costs_desc": "Harga pompa panganyarna, tarif listrik rumah tangga sareng harga Big Mac di {country}, dina {cur}, kalayan sumber.",
+    "fuel_h": "Harga bahan bakar",
+    "petrol95": "Béngsin (oktan 95)",
+    "diesel": "Solar",
+    "lpg": "LPG (autogas)",
+    "per_litre": "per liter",
+    "elec_h": "Listrik rumah tangga",
+    "elec_note": "Harga rata-rata rumah tangga per kWh kalebet sadaya pajeg",
+    "water_h": "Cai rumah tangga",
+    "per_m3": "per méter kubik (m³)",
+    "water_note": "Tarif padumukan anu diterbitkeun per méter kubik; dasarna (blok, limbah, pajeg) disebatkeun dina baris sumber",
+    "cs_water_q": "Sabaraha biaya cai rumah tangga di {country}?",
+    "cs_water_a": "Rumah tangga di {country} mayar {water} per méter kubik dina tarif padumukan anu diterbitkeun ({period}; sumber: {src}).",
+    "lpg_cyl_h": "Tabung gas LPG pikeun masak",
+    "per_cylinder": "per tabung {kg} kg",
+    "lpg_cyl_note": "Harga anu diterbitkeun pikeun hiji tabung eusi deui ukuran anu disebatkeun; deposit sareng pangiriman tiasa tambahan",
+    "cs_lpgcyl_q": "Sabaraha harga tabung LPG di {country}?",
+    "cs_lpgcyl_a": "Tabung LPG {kg} kg di {country} hargana {price} dina harga anu diterbitkeun ({period}; sumber: {src}).",
+    "per_kwh": "per kWh",
+    "bigmac_h": "Harga Big Mac",
+    "bigmac_note": "Hiji Big Mac di {country}, cara saderhana pikeun ngabandingkeun biaya hirup",
+    "costs_asof": "Data dugi ka {date}",
+    "costs_source": "Sumber: {src}",
+    "costs_note": "Angka ieu robih lalaunan, disegerkeun unggal sababaraha bulan sareng ngan ditembongkeun dimana aya sumber anu diterbitkeun.",
+    "u_sheet": "lambar",
+    "u_m3": "méter kubik",
+    "nav_coins": "Koin & hijian",
+    "coins_title": "Koin emas sareng hijian di {country}: nilai eusi emas",
+    "coins_desc": "Nilai eusi emas koin populér sareng hijian emas lokal di {country}, dina {cur}, dumasar kana harga emas langsung.",
+    "coin_weight": "Beurat",
+    "coin_fine": "Kamurnian",
+    "coin_pure": "Emas murni",
+    "coin_value": "Nilai emas",
+    "coins_note": "Ngan eusi emas, ku harga spot langsung. Harga padagang nambihkeun prémium, ongkos damel sareng pajeg, janten langkung luhur.",
+    "fc_title": "Ramalan harga emas",
+    "fc_desc": "Naon anu diramalkeun ku bank-bank gedé pikeun harga emas: unggal targét anu diterbitkeun kalayan sumber sareng tanggalna, gerakan anu tersirat tina harga dinten ieu, sareng rentang 52 minggu emas.",
+    "fc_table": "Ramalan harga emas bank",
+    "fc_bank": "Bank",
+    "fc_target": "Targét",
+    "fc_horizon": "Horizon",
+    "fc_published": "Diterbitkeun",
+    "fc_implied": "Gerakan tersirat",
+    "fc_current": "Harga emas dinten ieu",
+    "fc_note": "Ramalan nyaéta perkiraan penerbit dumasar asumsi anu disebatkeun, sanés jangji. Bank ngarévisi targét ieu salami taun, sareng révisina mangrupikeun bagian tina gambaranna.",
+    "fc_context": "Emas dina kontéks",
+    "fc_hi52": "Pangluhurna 52 minggu",
+    "fc_lo52": "Panghandapna 52 minggu",
+    "fc_ath": "Pangluhurna sadaya waktos",
+    "fc_ytd": "Taun ieu",
+    "fc_source": "Sumber",
+    "fc_drivers": "Naon anu jadi dasar ramalan",
+    "fc_h_end2026": "Ahir 2026",
+    "fc_h_q42026": "Rata-rata Q4 2026",
+    "fc_h_end2027": "Ahir 2027",
+    "fc_h_h22026": "Satengah kadua 2026",
+    "fc_faq1_q": "Naon ramalan harga emas pikeun 2026?",
+    "fc_faq1_a": "Teu aya hiji ramalan. Bank-bank anu dilacak di luhur nerbitkeun targét ti {low} dugi ka {high} dolar AS per ons pikeun ahir 2026, masing-masing dumasar asumsi anu béda ngeunaan pameséran bank séntral, suku bunga sareng dolar.",
+    "fc_faq2_q": "Naha ramalan emas bank jadi kanyataan?",
+    "fc_faq2_a": "Seringna henteu persis. Dina 2025 targét bank anu diterbitkeun aya di handap dimana emas leres-leres réngsé taun éta. Anggap unggal targét salaku skénario hiji bank, sareng perhatikeun kumaha éta dirévisi.",
+    "dv_title": "API harga gratis pikeun emas, logam, kripto, komoditas, saham sareng mata uang",
+    "dv_desc": "API JSON gratis sareng mayar kalayan harga langsung sareng riwayat 5 taun pikeun emas, pérak, logam industri, minyak, palawija, 39 mata uang kripto, saham, indéks sareng 166 mata uang. Nyungkeun konci gratis dina samenit.",
+    "dv_intro": "Anggo harga kami dina aplikasi, spreadsheet, bot atanapi situs wéb anjeun. JSON ngalangkungan HTTPS, riwayat poéan 5 taun, 166 mata uang. Nyungkeun konci gratis di handap; pakét mayar naékkeun watesna, sareng Pro, Business sareng Local muka unggal kategori — kalebet harga industri, tatanén, saham sareng indéks anu teu dijual ku kalolobaan API.",
+    "dv_baseurl": "URL dasar",
+    "dv_spec": "Spésifikasi OpenAPI",
+    "dv_plans": "Pakét",
+    "dv_plan": "Pakét",
+    "dv_price": "Harga",
+    "dv_reqmo": "Pamundut / bulan",
+    "dv_permin": "Per menit",
+    "dv_assets_col": "Aset",
+    "dv_maxage": "Umur data maks",
+    "dv_free_word": "Gratis",
+    "dv_scope_starter": "Logam mulia, kripto, énergi & mata uang",
+    "dv_scope_local": "Sadaya aset + harga lokal dumasar nagara",
+    "dv_scope_all": "Sadaya aset",
+    "dv_plans_note": "Harga dina USD per bulan sareng tiasa robih. Konci gratis peryogi persetujuan; konci mayar aktip sacara otomatis saatos pamayaran dikonfirmasi. Wates perusahaan atanapi langkung luhur:",
+    "dv_app_note": "Pakét mayar teu dijual di jero aplikasi. Pikeun ngalanggan atanapi manjangkeun, buka kaca pangembang dina situs wéb kami — pakét sareng konci API anjeun persis sami di ditu.",
+    "dv_app_btn": "Buka situs wéb",
+    "dv_contact_us": "hubungi kami",
+    "dv_getkey": "Kéngingkeun konci",
+    "dv_email": "Surélék",
+    "dv_plan_label": "Pakét",
+    "dv_free_approval": "(gratis, peryogi persetujuan)",
+    "dv_paywith": "Mayar ku",
+    "dv_card": "Kartu / PayPal (sadunya)",
+    "dv_crypto": "Kripto (USDT, BTC, ETH...)",
+    "dv_need": "Naon anu anjeun peryogikeun?",
+    "dv_everything": "Sadaya",
+    "dv_syms_label": "Atanapi aset khusus (simbol dipisahkeun koma, misalna GOLD, SILVER, BTC)",
+    "dv_purpose": "Naon anu bakal anjeun bangun? (opsional)",
+    "dv_req_free": "Nyungkeun konci gratis",
+    "dv_continue": "Teruskeun kana pamayaran",
+    "dv_your_request": "Pamundut anjeun",
+    "dv_req_id": "ID pamundut",
+    "dv_status_code": "Kode status",
+    "dv_check": "Pariksa status",
+    "dv_approved": "Disatujuan. Konci API anjeun:",
+    "dv_pending": "Ngantosan persetujuan. Simpen ID pamundut {id} sareng kode status {token} anjeun pikeun mariksa engké.",
+    "dv_awaiting": "Ngantosan konfirmasi pamayaran. Pariksa deui dina samenit.",
+    "dv_rejected": "Ditolak. {note}",
+    "dv_status": "Status: {status}",
+    "dv_notfound": "Teu kapendak. Pariksa ID sareng kodena.",
+    "dv_received": "Pamundut katampi.",
+    "dv_wrong": "Aya anu lepat. Mangga cobian deui.",
+    "dv_quick": "Mimitian gancang",
+    "dv_endpoint": "Endpoint",
+    "dv_returns": "Ngabalikeun",
+    "dv_ep_overview": "Harga panganyarna, parobahan poéan, kinerja (1m dugi ka 5t), rentang 52 minggu sareng sadaya waktos, sparkline 7 dinten pikeun unggal aset dina lingkup anjeun",
+    "dv_ep_chart": "Riwayat poéan (nilai, buka, luhur, handap)",
+    "dv_ep_rates": "166 kurs mata uang ngalawan USD, diropéa unggal jam",
+    "dv_ep_symbols": "Unggal simbol sareng naha konci anjeun ngawengku éta",
+    "dv_ep_usage": "Pakét, lingkup sareng pamakéan anjeun dinten ieu",
+    "dv_headers_note": "Header dina unggal réspon: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Di luhur wates anjeun kénging HTTP 429. Mangga cache réspon sareng sebatkeun situsna.",
+    "dv_supported": "Aset anu didukung",
+    "dv_faq_title": "Patarosan anu sering ditaroskeun",
+    "dv_cat_precious": "Logam mulia (emas, pérak, platina, paladium)",
+    "dv_cat_industrial": "Logam industri (tambaga, nikel, séng, litium...)",
+    "dv_cat_energy": "Énergi (minyak, gas, bahan bakar)",
+    "dv_cat_agri": "Tatanén (gandum, kopi, gula...)",
+    "dv_cat_crypto": "Mata uang kripto",
+    "dv_cat_stock": "Saham",
+    "dv_cat_index": "Indéks saham",
+    "dv_cat_forex": "Pasangan mata uang",
+    "dv_k_precious": "logam mulia",
+    "dv_k_industrial": "logam industri",
+    "dv_k_energy": "énergi",
+    "dv_k_agri": "tatanén",
+    "dv_k_crypto": "mata uang kripto",
+    "dv_k_stock": "saham",
+    "dv_k_index": "indéks",
+    "dv_k_forex": "pasangan mata uang",
+    "dv_faq1_q": "Naha API harga leres-leres gratis?",
+    "dv_faq1_a": "Leres. Pakét Gratis ngawengku unggal aset anu kami lacak — kalebet komoditas langka anu teu dibawa ku kalolobaan API harga — kalayan 150 pamundut per bulan. Konci gratis disatujuan sacara manual, biasana dina sadinten, sareng kami nyungkeun anjeun nyebatkeun situsna.",
+    "dv_faq2_q": "Sakumaha seger datana?",
+    "dv_faq2_a": "Futures, saham sareng indéks disegerkeun sakitar unggal 15 menit, kripto gedé ampir sacara langsung, sareng sababaraha logam industri unggal sababaraha jam. Teu aya pakét anu nawiskeun data tick-by-tick. Unggal réspon kalebet waktos apdét.",
+    "dv_faq3_q": "Aset naon waé anu kawengku?",
+    "dv_faq3_a": "{n} aset: {list}, ditambah kurs pikeun 166 mata uang.",
+    "dv_faq4_q": "Kumaha cara pakét mayar dianggo?",
+    "dv_faq4_a": "Pilih pakét sareng kategori anu anjeun peryogikeun, mayar ku kartu (sadunya) atanapi kripto, sareng konci anjeun aktip sacara otomatis nalika pamayaran dikonfirmasi.",
+    "dv_faq5_q": "Naha abdi tiasa kénging harga toko lokal tibatan ngan harga dunya?",
+    "dv_faq5_a": "Tiasa — pakét Local nambihkeun data éceran per nagara ngalangkungan /v1/local: pajeg emas sareng pérak, bea impor, ongkos damel sareng prémium batangan, masing-masing kalayan sumber resmi sareng tanggal vérifikasi, pikeun nagara anu anjeun pilih. Kalolobaan nagara ieu teu dijual ku API sanés.",
+    "dv_faq6_q": "Naha abdi tiasa kénging data riwayat?",
+    "dv_faq6_a": "Tiasa, riwayat poéan dugi ka sakitar 5 taun pikeun kalolobaan aset ngalangkungan /v1/chart.",
+    "nw_title": "Warta pasar & ringkesan poéan",
+    "nw_desc": "Ringkesan pasar poéan anu diitung tina harga langsung, ramalan emas bank, sareng judul ti World Gold Council, LBMA sareng Silver Institute.",
+    "nw_brief_h": "Ringkesan pasar dinten ieu",
+    "share_btn": "Bagikeun",
+    "brief_movers": "Panggerak pangluhurna",
+    "card_visit": "Kunjungi Radar Price",
+    "card_browse": "Kotektak sadaya harga langsung",
+    "nw_brief_sub": "Diitung tina data harga kami sorangan — teu aya opini, ngan angka.",
+    "nw_targets_h": "Ramalan emas bank",
+    "nw_targets_sub": "Naon anu diarepkeun ku bank-bank gedé pikeun emas — dilacak kalayan sumber sareng tanggal.",
+    "nw_targets_link": "Kaca ramalan lengkep",
+    "nw_news_h": "Ti industri",
+    "nw_news_sub": "Judul ti World Gold Council, LBMA sareng Silver Institute, masing-masing numbu ka sumberna.",
+    "nw_source": "Sumber",
+    "nw_empty": "Judul teu sayogi ayeuna — mangga pariksa deui sakedap deui.",
+    "nw_updated": "Diropéa {t}",
+    "ct_line": "Garis",
+    "ct_candles": "Lilin",
+    "chart_expand": "Legakeun grafik",
+    "chart_close": "Kaluar layar pinuh",
+    "hist_title": "Riwayat harga",
+    "hist_date": "Tanggal",
+    "hist_close": "Tutup",
+    "hist_change": "Parobahan",
+    "cat_more": "Témbongkeun deui",
+    "cat_less": "Témbongkeun kirang",
+    "app_dl_cta": "Unduh aplikasina — ketok di dieu",
+    "app_dl_pc": "Pikeun komputer ieu",
+    "app_dl_phone": "Vérsi telepon",
+    "app_dl_pc_steps": "Pikeun masang dina komputer ieu: buka ménu panyungsi anjeun teras pilih “Pasang aplikasi” — atanapi klik ikon pasang di tungtung katuhu bilah alamat.",
+    "app_dl_qr": "Arahkeun kaméra telepon anjeun kana kode pikeun kéngingkeun aplikasina",
+    "methodology": "Métodologi & sumber data",
+    "spec_title": "Spésifikasi pasar & kontrak",
+    "spec_venue": "Bursa & tempat dagang",
+    "spec_size": "Ukuran kontrak",
+    "spec_hours": "Jam dagang",
+    "idxfx_title": "{a} dina mata uang séjén",
+    "idxfx_note": "Dicutat dina poin. Dikonversi ku kurs langsung: 1 USD = {r}.",
+    "ni_hma_title": "Harga référénsi HMA/HPM nikel Indonésia",
+    "ni_hma_note": "Kamenterian ESDM Indonésia netepkeun harga référénsi HMA/HPM pikeun nikel dua kali sabulan, diitung tina rata-rata harga LME. Kaca ieu nunjukkeun harga langsung dumasar LME: {p} {cur} per {u}.",
+    "pt_med_title": "Platinum médis & dental",
+    "pt_med_note": "Platinum médis nyaéta paduan platinum anu dipaké dina kedokteran gigi jeung alat médis. Henteu didagangkeun salaku kelas misah — hargana nuturkeun harga spot platinum langsung ({p} {cur} per {u} di dieu), ditambah prémium fabrikasi anu ditetepkeun ku pabrik atawa anu ngajual.",
+    "dv_mcp_title": "Server MCP (kanggo alat AI)",
+    "dv_mcp_intro": "Asistén AI sareng klien MCP sanésna tiasa naros langsung ka Radar Price ngaliwatan Model Context Protocol (MCP). Endpoint ieu nganggo konci API anu sami sareng REST API, sareng sadaya alat ngan ukur tiasa dibaca.",
+    "dv_mcp_tools": "Alat: daptar simbol, pilarian aset, harga ayeuna, riwayat poéan, konvérsi mata uang sareng unit, babandingan aset, sareng metadata sumber sareng kasegeran data.",
+    "dataset_technique": "Harga dikumpulkeun sacara otomatis tina bursa publik sareng feed data pasar teras dirobih nganggo kurs rujukan; angka anu teu gaduh feed langsung ditalungtik tina sumber resmi anu dicutat.",
+    "dataset_technique_researched": "Angka ditalungtik tina sumber resmi anu dicutat, dipariksa sareng publikasi panganyarna unggal sumber, teras dirobih nganggo kurs rujukan upami aya konvérsi mata uang.",
+    "u_litre": "liter",
+    "units_weight": "Beurat",
+    "units_volume": "Volume",
+    "fuel_tier_quota_first": "Kuota kahiji ({volume} L/bulan)",
+    "fuel_tier_quota_second": "Kuota kadua ({volume} L/bulan)",
+    "fuel_tier_unrestricted": "Tanpa wates",
+    "fuel_tier_subsidised": "Kuota subsidi ({volume} L/bulan)",
+    "fuel_tier_international": "Harga internasional",
+    "fuel_tier_super_premium": "Super Premium 97",
+    "fuel_tiers_note": "Sadaya tingkat harga per liter: {tiers}.",
+    "mb_title": "Harga {metal} di pasar lokal di {country}",
+    "mb_note": "Harga papan per {unit}, teu kaasup GST jeung ongkos nyieun. Bédana ngabandingkeun harga papan jeung harga poé ieu anu asalna tina spot.",
+    "gp_wedge": "Naha harga papan béda jeung spot: {why} ({date}; sumber: {src}).",
+    "gas_h": "Gas alam rumah tangga",
+    "gas_note": "Harga rata-rata rumah tangga per kWh kalebet pajeg, pungutan jeung VAT (rentang konsumsi tengah Eurostat, 20–200 GJ sataun), iwal baris sumber nyebutkeun séjén.",
+    "cs_gas_q": "Sabaraha harga gas alam rumah tangga di {country}?",
+    "cs_gas_a": "Rumah tangga di {country} mayar {gas} per kWh, kalebet pajeg ({period}; sumber: {src}).",
+    "an_list_h": "Harga resmi anu diatur di {country}",
+    "disc_h": "Catetan pasar lokal pikeun {country}",
+    "elec_method": "Dasar: ieu tarif anu diterbitkeun anu disebatkeun dina baris sumber. Lamun tarif dumasar blok, blok kahiji atawa anu biasa ditampilkeun jeung disebatkeun; rumah tangga anu maké 300 kWh sabulan bisa mayar tarif éféktif anu béda."
   },
-  "silver": {
-   "about": "Pérak nyaéta logam mulia sakaligus logam industri. Hargana per ons troy sareng dijual salaku batangan, koin sareng perhiasan dina kamurnian sapertos 999, 925 sareng 800.",
-   "drivers": [
-    "Paménta industri ti panél surya sareng éléktronik",
-    "Harga emas sareng dolar AS",
-    "Paménta investasi pikeun batangan sareng koin"
-   ],
-   "uses": [
-    "Perhiasan sareng parabot pérak",
-    "Panél surya sareng éléktronik",
-    "Batangan sareng koin investasi"
-   ]
+  "assets": {
+    "gold": "Emas",
+    "silver": "Pérak",
+    "platinum": "Platina",
+    "palladium": "Paladium",
+    "copper": "Tambaga",
+    "aluminum": "Aluminium",
+    "nickel": "Nikel",
+    "zinc": "Séng",
+    "lead": "Timah",
+    "tin": "Timah bodas",
+    "cobalt": "Kobalt",
+    "lithium": "Litium",
+    "uranium": "Uranium",
+    "iron-ore": "Bijih beusi",
+    "steel": "Baja",
+    "wti-oil": "Minyak atah WTI",
+    "brent-oil": "Minyak atah Brent",
+    "natural-gas": "Gas alam",
+    "gasoline": "Béngsin",
+    "heating-oil": "Minyak pemanas",
+    "wheat": "Gandum",
+    "corn": "Jagong",
+    "soybeans": "Kedelai",
+    "rice": "Béas",
+    "sugar": "Gula",
+    "coffee": "Kopi",
+    "cocoa": "Kakao",
+    "cotton": "Kapas",
+    "bitcoin": "Bitcoin",
+    "ethereum": "Ethereum",
+    "bnb": "BNB",
+    "xrp": "XRP",
+    "solana": "Solana",
+    "cardano": "Cardano",
+    "dogecoin": "Dogecoin",
+    "tron": "TRON",
+    "polkadot": "Polkadot",
+    "chainlink": "Chainlink",
+    "litecoin": "Litecoin",
+    "avalanche": "Avalanche",
+    "sp500": "S&P 500",
+    "nasdaq": "Nasdaq Composite",
+    "dow-jones": "Dow Jones",
+    "ftse-100": "FTSE 100",
+    "dax": "DAX",
+    "cac-40": "CAC 40",
+    "nikkei-225": "Nikkei 225",
+    "hang-seng": "Hang Seng",
+    "shanghai": "Shanghai Composite",
+    "nifty-50": "Nifty 50",
+    "sensex": "Sensex",
+    "egx30": "EGX 30",
+    "tasi": "Tadawul All Share (TASI)",
+    "bist-100": "BIST 100",
+    "bovespa": "Bovespa",
+    "asx-200": "ASX 200",
+    "tsx": "S&P/TSX Composite",
+    "kospi": "KOSPI",
+    "euro-stoxx-50": "Euro Stoxx 50",
+    "soybean-oil": "Minyak kedelai",
+    "soybean-meal": "Bungkil kedelai",
+    "oats": "Havermut",
+    "orange-juice": "Jus jeruk",
+    "live-cattle": "Sapi hirup",
+    "feeder-cattle": "Sapi pakan",
+    "lean-hogs": "Babi langsing",
+    "milk": "Susu (Kelas III)",
+    "lumber": "Kai",
+    "coal": "Batubara (Newcastle)",
+    "tea": "Téh",
+    "palm-oil": "Minyak sawit",
+    "coconut-oil": "Minyak kalapa",
+    "sunflower-oil": "Minyak kembang panonpoé",
+    "rapeseed-oil": "Minyak rapeseed",
+    "rubber": "Karét alam",
+    "urea": "Pupuk urea",
+    "dap": "Pupuk DAP",
+    "potash": "Potas (kalium klorida)",
+    "phosphate-rock": "Batuan fosfat",
+    "beef": "Daging sapi",
+    "chicken": "Hayam",
+    "banana": "Cau",
+    "orange": "Jeruk",
+    "fish-meal": "Tepung lauk",
+    "plywood": "Kayu lapis",
+    "sawnwood": "Kai gergajian (Malaysia)",
+    "steel-hrc": "Baja gulung panas (HRC)"
   },
-  "platinum": {
-   "about": "Platina nyaéta logam mulia anu langka sareng padet anu dina seueur période langkung berharga dumasar beurat tibatan emas. Hargana per ons troy.",
-   "drivers": [
-    "Paménta ti konvérter katalitik mobil",
-    "Pasokan tambang, utamina ti Afrika Kidul sareng Rusia",
-    "Paménta investasi sareng harga emas"
-   ],
-   "uses": [
-    "Konvérter katalitik",
-    "Perhiasan",
-    "Industri kimia sareng téknologi hidrogén"
-   ]
+  "kw": {
+    "price": "harga",
+    "today": "dinten ieu",
+    "live": "langsung",
+    "rate": "kurs",
+    "per_gram": "per gram",
+    "ounce": "ons",
+    "bar": "batangan",
+    "used": "tilas",
+    "karat": "karat",
+    "chart": "grafik",
+    "convert": "konvérter",
+    "calculator": "kalkulator",
+    "zakat": "zakat",
+    "forecast": "ramalan",
+    "futures": "futures",
+    "history": "riwayat",
+    "jewelry": "perhiasan",
+    "news": "warta",
+    "scrap": "rongsok",
+    "world": "dunya"
   },
-  "palladium": {
-   "about": "Paladium nyaéta logam mulia langka anu utamina dipaké dina konvérter katalitik mobil béngsin. Hargana per ons troy.",
-   "drivers": [
-    "Produksi mobil sareng aturan émisi",
-    "Pasokan tambang ti Rusia sareng Afrika Kidul",
-    "Substitusi ku platina"
-   ],
-   "uses": [
-    "Konvérter katalitik",
-    "Éléktronik",
-    "Kedokteran gigi sareng perhiasan"
-   ]
+  "legal": {
+    "about": [
+      "{site} némbongkeun harga langsung pikeun emas, pérak, logam sanés, énergi, palawija, saham, indéks, mata uang kripto sareng mata uang dina mata uang anjeun sorangan, pikeun seueur nagara sareng basa.",
+      "Harga asalna tina eupan data pasar umum sareng diropéa unggal sababaraha menit. Sababaraha harga diropéa tina kaca umum atanapi sacara manual sareng némbongkeun sumberna.",
+      "Perkiraan éceran lokal nambihkeun pajeg anu has, ongkos damel sareng prémium padagang kana harga global, kalayan sumber sareng tanggal anu ditembongkeun. Éta perkiraan, sanés panawaran.",
+      "Kami ogé nawiskeun kalkulator pikeun nilai emas, zakat, kauntungan sareng hijian, konvérter mata uang sareng pangéling harga."
+    ],
+    "privacy": [
+      "Radar Price disayogikeun ku Radar Price. Situs ieu teu gaduh akun atanapi login. Upami anjeun nganggo formulir kontak, nyetél pangéling harga atanapi nyungkeun konci API, kami nyimpen wincikan anu anjeun pasihkeun (sapertos alamat surélék anjeun) ngan pikeun ngajalankeun fitur éta. Pilihan basa, nagara sareng téma anjeun disimpen dina panyungsi anjeun.",
+      "Iklan, nalika diaktipkeun, disayogikeun ku Google AdSense, anu tiasa nganggo cookie pikeun némbongkeun iklan anu relevan. Anjeun tiasa ngatur ieu dina setélan iklan Google anjeun.",
+      "Kami ngitung kunjungan ku counter pihak kahiji kami sorangan. Pikeun unggal tampilan kaca kami ngan nyimpen jalur kaca, nami situs anu ngarujuk, nagara, jenis alat sareng basa. Counter ieu henteu pernah nyimpen alamat IP, cookie atanapi naon waé anu ngaidéntifikasi anjeun, sareng statistik ieu ngan dipaké sacara agrégat pikeun ningkatkeun situs.",
+      "Kami nganggo Google Analytics pikeun ngartos, sacara agrégat, kumaha pangunjung nganggo situs. Google Analytics ngumpulkeun data pamakéan sapertos kaca anu dikunjungi, lokasi perkiraan, sareng jenis alat sareng panyungsi, sareng nyetél cookie pikeun tujuan ieu, dumasar kawijakan privasi Google sorangan. Di Wewengkon Ékonomi Éropa, Inggris sareng Swiss, panyimpenan analitik sareng iklan dinonaktipkeun sacara standar. Kami henteu pernah nganggo data ieu pikeun ngaidéntifikasi pangunjung individu, sareng anjeun tiasa kaluar iraha waé ku tambihan panyungsi opt-out Google Analytics.",
+      "Pesen kontak ogé ngarékam alamat jaringan ti mana éta dikirim, supados kami tiasa ngawaler sareng nyegah panyalahgunaan. Anjeun tiasa nyungkeun kami ngahapus data anjeun iraha waé — tingali kaca panghapusan data."
+    ],
+    "contact": [
+      "Patarosan, koréksi atanapi pamundut gawé bareng: tulis ka kami di support@radarprice.org atanapi anggo formulir di handap.",
+      "Upami anjeun ningali harga anu lepat, béjaan kami asetna, nagarana sareng dimana anjeun ningali nilai anu leres."
+    ],
+    "terms": [
+      "Ku nganggo {site} anjeun satuju kana sarat ieu. Situs ieu disayogikeun pikeun informasi umum.",
+      "Harga, grafik sareng perkiraan mangrupikeun indikasi, tiasa katunda atanapi lepat, sareng teu kedah dipaké salaku hiji-hijina dasar pikeun dagang atanapi mésér.",
+      "Anjeun teu kénging nyalin data sacara massal atanapi ngajual deui. Pikeun aksés otomatis anggo API gratis kami sareng sebatkeun situsna.",
+      "Kami tiasa ngarobih atanapi ngeureunkeun bagian mana waé tina layanan iraha waé sareng kami teu tanggung jawab kana karugian tina pamakéanana.",
+      "Layanan ieu disayogikeun ku Radar Price.",
+      "Upami anjeun mésér pakét API mayar teras ngabatalkeun, kami ngabalikeun bagian anu teu dipaké tina période ayeuna sacara proporsional kana dinten anu teu dipaké; dinten anjeun ngabatalkeun diitung salaku dinten anu dipaké. Ieu teu berlaku upami pakét dicabut kusabab ngalanggar sarat ieu."
+    ],
+    "disclaimer": [
+      "{site} sanés calo, bank atanapi panasihat kauangan sareng teu masihan naséhat investasi.",
+      "Perkiraan éceran lokal, prémium batangan sareng angka mésér deui mangrupikeun perkiraan anu diwangun tina sumber umum. Toko béda-béda, salawasna konfirmasi hargana ka anu ngajual.",
+      "Kinerja baheula teu ngaramal hasil ka hareup. Investasi dina logam, saham sareng mata uang kripto mawa résiko, kalebet kaleungitan artos anu diinvestasikeun."
+    ],
+    "cookies": [
+      "Kami ngan nganggo panyimpenan panyungsi anu diperyogikeun pikeun nginget basa, nagara sareng téma anjeun.",
+      "Iklan, nalika diaktipkeun, disayogikeun ku Google AdSense, anu tiasa nyetél cookie pikeun némbongkeun iklan anu relevan. Anjeun tiasa ngatur ieu dina setélan iklan Google anjeun.",
+      "Pangunjung di wewengkon anu meryogikeun idin bakal dipénta sateuacan cookie iklan dipaké.",
+      "Cookie analitik: Google Analytics nyetél cookie (sapertos _ga) pikeun ngitung kunjungan sareng ngukur kumaha situs dipaké sacara agrégat. Di Wewengkon Ékonomi Éropa, Inggris sareng Swiss, cookie ieu tetep nonaktip sacara standar."
+    ],
+    "developers": [
+      "API harga kami gratis pikeun proyék leutik. Jieun konci di handap teras kirim dina header x-api-key.",
+      "Endpoint: /v1/overview pikeun sadaya harga sareng kinerja, /v1/chart/SYMBOL?days=365 pikeun riwayat, /v1/rates pikeun kurs mata uang.",
+      "Konci gratis ngidinan 150 pamundut per bulan. Réspon di-cache sakedap, mangga ulah nelepon langkung gancang tibatan éta.",
+      "Mangga sebatkeun situsna nalika anjeun némbongkeun harga kami."
+    ],
+    "methodology": [
+      "{site} medalkeun harga logam, énergi, komoditas tatanén, mata uang kripto, indéks saham, saham jeung mata uang di 215 nagara jeung 97 basa. Kaca ieu ngajelaskeun ti mana asalna angka-angka éta, kumaha harga lokal diitung, jeung kumaha kami nanganan katerlambatan, perkiraan jeung kasalahan — aturan anu sarua anu jadi dadasar situs ieu sorangan.",
+      "Harga patokan global asalna tina aliran data pasar umum (kontrak berjangka bursa jeung rujukan harga spot). Harga logam industri diparios deui kana leuwih ti hiji sumber umum saméméh ditingalikeun, jeung harga mata uang kripto asalna tina data bursa umum. Lamun hiji aliran ngalaporkeun nilai di luar rentang anu masuk akal pikeun hiji asét, nilai éta otomatis ditolak jeung harga terakhir anu geus diverifikasi tetep dipaké.",
+      "Riwayat harga disimpen sacara permanén dina basis data kami sorangan.",
+      "Harga lokal nyaéta harga patokan global anu dirobih ku kurs ayeuna jeung dinyatakeun dina unit anu dipaké di pasar éta (gram, ons, tola, kilo, tong, liter jeung sajabana). Emas dirobih ku ons troy anu pasti 31.1034768 gram, jeung harga karat nyaéta harga logam murni anu diskalakeun dumasar kana kamurnian (24, 21, 18 jeung 14 karat). Kurs dikumpulkeun babarengan jeung harga éta sorangan, ku kituna angka lokal jeung angka globalna salawasna asalna tina waktu anu sarua.",
+      "Pikeun 198 nagara kami nalungtik naon anu sabenerna ditagihkeun ku padagang lokal jeung sumber resmi — kaasup pajak, biaya pembuatan jeung premi anu biasana — jeung mintonkeun angka-angka éta babarengan jeung sumberna. Pikeun nagara sésana, jeung pikeun harga batang jeung koin anu teu aya angka hasil panalungtikan, kami mintonkeun perkiraan dumasar kana median nagara-nagara anu ditalungtik jeung méré labél perkiraan. Perkiraan henteu pernah dipidangkeun salaku harga lokal hasil panalungtikan.",
+      "Harga dianyarkeun unggal sababaraha menit salila pasar muka, jeung kaca-kaca diwangun deui dina jadwal anu tetep; dina browser anjeun, kaca anu muka mariksa harga panganyarna unggal 60 detik. Pasar tutup dina ahir minggu jeung poé libur, jeung sababaraha runtuyan sipatna bulanan — dina kaayaan éta nilai panganyarna anu sadia ditingalikeun jeung tanggalna. Lamun kami teu bisa manggihan harga, kami mintonkeunana salaku teu sadia: kami henteu pernah nyiptakeun harga, ngeusian harga, atawa mawa harga heubeul ka hareup jeung midangkeunana salaku harga ayeuna.",
+      "Kami henteu medalkeun ramalan salaku fakta. Hiji-hijina kaca ramalan dina situs ieu daptar target harga anu dimedalkeun ku bank jeung lembaga anu dingaranan, masing-masing jeung sumberna jeung tanggal dipariosna. Lamun anjeun manggihan kasalahan, tulis ka support@radarprice.org — kasalahan anu geus dikonfirmasi dilereskeun dina data, jeung kusabab unggal angka dina situs dihasilkeun tina data éta, leresanana némbongan di mana waé angka éta ditingalikeun."
+    ]
   },
-  "copper": {
-   "about": "Tambaga nyaéta logam industri patokan. Hargana disebutkeun per ton métrik sareng diawaskeun salaku tanda kaséhatan ékonomi global.",
-   "drivers": [
-    "Paménta konstruksi sareng manufaktur, utamina di Cina",
-    "Pasokan tambang sareng inventaris",
-    "Dolar AS sareng kawijakan perdagangan"
-   ],
-   "uses": [
-    "Kabel listrik sareng jaringan listrik",
-    "Konstruksi sareng pipa",
-    "Kendaraan listrik sareng énergi terbarukan"
-   ]
-  },
-  "aluminum": {
-   "about": "Aluminium nyaéta logam hampang anu lega dipaké, dihasilkeun tina bauksit kalayan listrik anu seueur. Hargana per ton métrik.",
-   "drivers": [
-    "Biaya énergi pikeun peleburan",
-    "Paménta ti mobil, kemasan sareng konstruksi",
-    "Produksi di Cina sareng tarif perdagangan"
-   ],
-   "uses": [
-    "Kemasan sareng kaléng",
-    "Mobil sareng pesawat",
-    "Konstruksi"
-   ]
-  },
-  "nickel": {
-   "about": "Nikel nyaéta logam anu dipaké pikeun ngadamel baja tahan karat sareng batré. Hargana per ton métrik di Bursa Logam London.",
-   "drivers": [
-    "Paménta baja tahan karat",
-    "Paménta batré kendaraan listrik",
-    "Pasokan ti Indonésia sareng Filipina"
-   ],
-   "uses": [
-    "Baja tahan karat",
-    "Batré",
-    "Paduan"
-   ]
-  },
-  "zinc": {
-   "about": "Séng utamina dipaké pikeun ngagalvanis baja ngalawan karat. Hargana per ton métrik.",
-   "drivers": [
-    "Paménta baja sareng konstruksi",
-    "Pasokan tambang sareng kaluaran smelter",
-    "Harga énergi di Éropa sareng Cina"
-   ],
-   "uses": [
-    "Ngagalvanis baja",
-    "Kuningan sareng paduan",
-    "Batré"
-   ]
-  },
-  "lead": {
-   "about": "Timah nyaéta logam padet anu utamina dipaké dina batré kendaraan. Hargana per ton métrik.",
-   "drivers": [
-    "Paménta mobil sareng batré",
-    "Pasokan daur ulang",
-    "Kaluaran tambang sareng aturan lingkungan"
-   ],
-   "uses": [
-    "Batré kendaraan",
-    "Palindung radiasi",
-    "Kabel sareng paduan"
-   ]
-  },
-  "tin": {
-   "about": "Timah bodas nyaéta logam langka anu utamina dipaké salaku solder dina éléktronik. Hargana per ton métrik.",
-   "drivers": [
-    "Paménta éléktronik sareng chip",
-    "Pasokan tambang ti Indonésia, Myanmar sareng Péru",
-    "Inventaris sareng aturan perdagangan"
-   ],
-   "uses": [
-    "Solder pikeun éléktronik",
-    "Kaléng kadaharan",
-    "Kimia"
-   ]
-  },
-  "cobalt": {
-   "about": "Kobalt nyaéta logam batré anu utamina ditambang di Républik Démokratik Kongo. Hargana per ton métrik.",
-   "drivers": [
-    "Paménta kendaraan listrik sareng batré",
-    "Pasokan tambang Kongo sareng aturan ékspor",
-    "Parobahan kimia batré"
-   ],
-   "uses": [
-    "Batré",
-    "Superalloy",
-    "Magnét"
-   ]
-  },
-  "lithium": {
-   "about": "Litium karbonat nyaéta bahan baku utama pikeun batré anu tiasa dieusi deui. Harga anu ditembongkeun nyaéta karbonat kelas batré di Cina, dirobih kana dolar AS per ton métrik.",
-   "drivers": [
-    "Penjualan kendaraan listrik",
-    "Pasokan tambang sareng kilang énggal",
-    "Kawijakan pamaréntah ngeunaan batré"
-   ],
-   "uses": [
-    "Batré kendaraan listrik",
-    "Telepon sareng laptop",
-    "Panyimpenan énergi"
-   ]
-  },
-  "uranium": {
-   "about": "Uranium nyaéta bahan bakar pembangkit listrik nuklir. Hargana dina dolar AS per pon U3O8.",
-   "drivers": [
-    "Pembangkit nuklir diaktipkeun deui sareng réaktor énggal",
-    "Kaluaran tambang, utamina ti Kazakhstan sareng Kanada",
-    "Panyimpenan pamaréntah sareng sanksi"
-   ],
-   "uses": [
-    "Tenaga nuklir",
-    "Isotop médis"
-   ]
-  },
-  "iron-ore": {
-   "about": "Bijih beusi nyaéta bahan baku utama pikeun baja. Harga anu ditembongkeun nyaéta eusi beusi 62% anu dikirim ka Cina, per ton métrik.",
-   "drivers": [
-    "Produksi baja Cina",
-    "Pasokan ti Australia sareng Brasil",
-    "Belanja properti sareng infrastruktur"
-   ],
-   "uses": [
-    "Pembuatan baja"
-   ]
-  },
-  "steel": {
-   "about": "Baja nyaéta paduan beusi anu dipaké di ampir unggal industri. Harga anu ditembongkeun nyaéta baja tulangan di Cina, dirobih kana dolar AS per ton métrik.",
-   "drivers": [
-    "Paménta konstruksi",
-    "Biaya bijih beusi sareng batubara kokas",
-    "Wates kaluaran pamaréntah"
-   ],
-   "uses": [
-    "Gedong sareng sasak",
-    "Mobil sareng mesin"
-   ]
-  },
-  "steel-hrc": {
-   "about": "Kumparan baja gulung panas nyaéta produk baja datar anu dipaké dina manufaktur. Harga anu ditembongkeun nyaéta pangiriman Midwest AS per ton métrik.",
-   "drivers": [
-    "Paménta AS ti mobil sareng konstruksi",
-    "Tarif impor sareng persaingan",
-    "Biaya bahan baku sareng énergi"
-   ],
-   "uses": [
-    "Mobil sareng parabot",
-    "Pipa sareng konstruksi"
-   ]
-  },
-  "lumber": {
-   "about": "Futures kai ngalacak harga kai lemes anu dipaké pikeun ngawangun imah, disebutkeun per 1.000 papan kaki.",
-   "drivers": [
-    "Pangwangunan imah sareng suku bunga hipotik",
-    "Kaluaran pabrik gergaji sareng kahuruan leuweung",
-    "Bea perdagangan antara AS sareng Kanada"
-   ],
-   "uses": [
-    "Rangka imah",
-    "Parabot sareng kemasan"
-   ]
-  },
-  "wti-oil": {
-   "about": "WTI nyaéta patokan AS pikeun minyak atah, disebutkeun per barél sareng dikirim di Cushing, Oklahoma.",
-   "drivers": [
-    "Kaputusan produksi OPEC sareng AS",
-    "Pertumbuhan ékonomi global",
-    "Inventaris, géopulitik sareng dolar AS"
-   ],
-   "uses": [
-    "Béngsin, solar sareng bahan bakar jet",
-    "Plastik sareng kimia"
-   ]
-  },
-  "brent-oil": {
-   "about": "Brent nyaéta patokan internasional pikeun minyak atah, disebutkeun per barél.",
-   "drivers": [
-    "Kaputusan produksi OPEC sareng sekutu",
-    "Pertumbuhan ékonomi global",
-    "Inventaris sareng géopulitik"
-   ],
-   "uses": [
-    "Béngsin, solar sareng bahan bakar jet",
-    "Plastik sareng kimia"
-   ]
-  },
-  "natural-gas": {
-   "about": "Gas alam disebutkeun di dieu salaku harga Henry Hub AS per MMBtu. Éta dipaké pikeun pemanasan, pembangkit listrik sareng industri.",
-   "drivers": [
-    "Cuaca sareng paménta pemanasan",
-    "Tingkat panyimpenan sareng produksi",
-    "Ékspor gas alam cair"
-   ],
-   "uses": [
-    "Pembangkit listrik",
-    "Pemanasan sareng masak di imah",
-    "Pupuk sareng kimia"
-   ]
-  },
-  "gasoline": {
-   "about": "Futures béngsin ngalacak harga béngsin grosir dina dolar AS per galon.",
-   "drivers": [
-    "Harga minyak atah",
-    "Kaluaran kilang sareng usum nyetir",
-    "Inventaris sareng régulasi"
-   ],
-   "uses": [
-    "Bahan bakar mobil"
-   ]
-  },
-  "heating-oil": {
-   "about": "Futures minyak pemanas ngalacak solar grosir sareng bahan bakar pemanas dina dolar AS per galon.",
-   "drivers": [
-    "Harga minyak atah",
-    "Cuaca usum tiis",
-    "Paménta solar ti treuk sareng industri"
-   ],
-   "uses": [
-    "Pemanasan imah",
-    "Bahan bakar solar"
-   ]
-  },
-  "wheat": {
-   "about": "Gandum nyaéta salah sahiji sisikian kadaharan utama dunya. Hargana disebutkeun per bushel di bursa Chicago.",
-   "drivers": [
-    "Cuaca di wewengkon panghasil utama",
-    "Ékspor ti Rusia, Ukraina, AS sareng UE",
-    "Stok, harga énergi sareng dolar AS"
-   ],
-   "uses": [
-    "Roti, pasta sareng tipung",
-    "Pakan sasatoan"
-   ]
-  },
-  "corn": {
-   "about": "Jagong nyaéta sisikian kadaharan sareng pakan utama sareng sumber étanol. Hargana per bushel di bursa Chicago.",
-   "drivers": [
-    "Panén AS sareng Brasil",
-    "Paménta étanol sareng pakan sasatoan",
-    "Cuaca sareng ékspor"
-   ],
-   "uses": [
-    "Pakan sasatoan",
-    "Bahan bakar étanol",
-    "Kadaharan sareng sirop"
-   ]
-  },
-  "soybeans": {
-   "about": "Kedelai diolah jadi minyak sareng bungkil. Hargana per bushel di bursa Chicago.",
-   "drivers": [
-    "Panén AS, Brasil sareng Argéntina",
-    "Paménta impor Cina",
-    "Kawijakan biofuel"
-   ],
-   "uses": [
-    "Minyak masak",
-    "Pakan sasatoan",
-    "Biodiesel"
-   ]
-  },
-  "rice": {
-   "about": "Béas kasar nyaéta kadaharan poko pikeun miliaran jalma. Hargana per ratus beurat di bursa Chicago.",
-   "drivers": [
-    "Kaayaan muson sareng panén di Asia",
-    "Aturan ékspor India, Thailand sareng Viétnam",
-    "Stok sareng harga kadaharan"
-   ],
-   "uses": [
-    "Kadaharan"
-   ]
-  },
-  "sugar": {
-   "about": "Futures gula atah ngalacak harga gula dunya, disebutkeun dina dolar AS per pon.",
-   "drivers": [
-    "Panén tebu Brasil sareng India",
-    "Paménta étanol di Brasil",
-    "Cuaca sareng mata uang"
-   ],
-   "uses": [
-    "Kadaharan sareng inuman",
-    "Étanol"
-   ]
-  },
-  "coffee": {
-   "about": "Futures kopi Arabika ngalacak harga dunya biji kopi, disebutkeun dina dolar AS per pon.",
-   "drivers": [
-    "Cuaca di Brasil sareng Kolombia",
-    "Stok sareng ékspor",
-    "Mata uang sareng paménta"
-   ],
-   "uses": [
-    "Inuman kopi"
-   ]
-  },
-  "cocoa": {
-   "about": "Futures kakao ngalacak harga biji kakao, disebutkeun dina dolar AS per ton métrik.",
-   "drivers": [
-    "Panén di Basisir Gading sareng Ghana",
-    "Panyakit sareng cuaca",
-    "Paménta coklat"
-   ],
-   "uses": [
-    "Coklat sareng manisan",
-    "Kosmétik"
-   ]
-  },
-  "cotton": {
-   "about": "Futures kapas ngalacak harga dunya kapas atah, disebutkeun dina dolar AS per pon.",
-   "drivers": [
-    "Cuaca di AS, India sareng Cina",
-    "Paménta tékstil",
-    "Harga minyak sareng mata uang"
-   ],
-   "uses": [
-    "Pakéan sareng tékstil"
-   ]
-  },
-  "bitcoin": {
-   "about": "Bitcoin nyaéta mata uang kripto kahiji sareng panggedéna. Éta didagangkeun salami 24 jam di bursa sareng pasokanna diwatesan 21 juta koin.",
-   "drivers": [
-    "Paménta investor sareng aliran ETF",
-    "Suku bunga sareng napsu résiko",
-    "Régulasi sareng warta"
-   ]
-  },
-  "ethereum": {
-   "about": "Ethereum nyaéta blockchain pikeun kontrak pinter sareng aplikasi, sareng koinna, ether, nyaéta mata uang kripto kadua panggedéna.",
-   "drivers": [
-    "Pamakéan aplikasi Ethereum",
-    "Peningkatan jaringan sareng biaya",
-    "Séntimén pasar"
-   ]
-  },
-  "bnb": {
-   "about": "BNB nyaéta koin BNB Chain sareng ékosistem bursa Binance.",
-   "drivers": [
-    "Kagiatan bursa sareng biaya",
-    "Pembakaran token",
-    "Régulasi"
-   ]
-  },
-  "xrp": {
-   "about": "XRP nyaéta mata uang kripto anu dipaké pikeun pamayaran internasional gancang dina XRP Ledger.",
-   "drivers": [
-    "Warta pangadilan sareng régulasi",
-    "Gawé bareng bank sareng pamayaran",
-    "Séntimén pasar"
-   ]
-  },
-  "solana": {
-   "about": "Solana nyaéta blockchain gancang pikeun aplikasi sareng pamayaran, sareng SOL nyaéta koinna.",
-   "drivers": [
-    "Kagiatan aplikasi sareng token",
-    "Kaandalan jaringan",
-    "Séntimén pasar"
-   ]
-  },
-  "cardano": {
-   "about": "Cardano nyaéta blockchain proof-of-stake, sareng ADA nyaéta koinna.",
-   "drivers": [
-    "Kamajuan pamekaran",
-    "Staking",
-    "Séntimén pasar"
-   ]
-  },
-  "dogecoin": {
-   "about": "Dogecoin dimimitian salaku koin guyon sareng jadi salah sahiji mata uang kripto anu panglobana didagangkeun.",
-   "drivers": [
-    "Perhatian média sosial",
-    "Séntimén pasar",
-    "Adopsi pamayaran"
-   ]
-  },
-  "tron": {
-   "about": "TRON nyaéta blockchain anu lega dipaké pikeun transfer stablecoin, sareng TRX nyaéta koinna.",
-   "drivers": [
-    "Kagiatan transfer stablecoin",
-    "Biaya jaringan",
-    "Séntimén pasar"
-   ]
-  },
-  "polkadot": {
-   "about": "Polkadot nyambungkeun seueur blockchain, sareng DOT nyaéta koinna.",
-   "drivers": [
-    "Pamekaran jaringan",
-    "Staking",
-    "Séntimén pasar"
-   ]
-  },
-  "chainlink": {
-   "about": "Chainlink nyayogikeun data dunya nyata kana blockchain, sareng LINK nyaéta koinna.",
-   "drivers": [
-    "Pamakéan ku aplikasi sanés",
-    "Gawé bareng",
-    "Séntimén pasar"
-   ]
-  },
-  "litecoin": {
-   "about": "Litecoin nyaéta salah sahiji mata uang kripto pangkolotna, dijieun pikeun pamayaran anu langkung gancang tibatan Bitcoin.",
-   "drivers": [
-    "Harga Bitcoin",
-    "Adopsi pamayaran",
-    "Séntimén pasar"
-   ]
-  },
-  "avalanche": {
-   "about": "Avalanche nyaéta platform blockchain gancang, sareng AVAX nyaéta koinna.",
-   "drivers": [
-    "Kagiatan aplikasi",
-    "Peningkatan jaringan",
-    "Séntimén pasar"
-   ]
-  },
-  "sp500": {
-   "about": "S&P 500 ngalacak 500 perusahaan AS panggedéna sareng mangrupikeun ukuran utama pasar saham AS.",
-   "drivers": [
-    "Panghasilan perusahaan",
-    "Suku bunga sareng inflasi",
-    "Warta ékonomi sareng pulitik"
-   ]
-  },
-  "nasdaq": {
-   "about": "Nasdaq Composite ngalacak rébuan saham anu didaptarkeun di Nasdaq, kalayan beurat anu kuat dina perusahaan téknologi.",
-   "drivers": [
-    "Panghasilan perusahaan",
-    "Suku bunga sareng inflasi",
-    "Warta ékonomi sareng pulitik"
-   ]
-  },
-  "dow-jones": {
-   "about": "Dow Jones Industrial Average ngalacak 30 perusahaan AS gedé.",
-   "drivers": [
-    "Panghasilan perusahaan",
-    "Suku bunga sareng inflasi",
-    "Warta ékonomi sareng pulitik"
-   ]
-  },
-  "ftse-100": {
-   "about": "FTSE 100 ngalacak 100 perusahaan panggedéna anu didaptarkeun di London.",
-   "drivers": [
-    "Panghasilan perusahaan",
-    "Suku bunga sareng inflasi",
-    "Warta ékonomi sareng pulitik"
-   ]
-  },
-  "dax": {
-   "about": "DAX ngalacak 40 perusahaan Jérman gedé anu didaptarkeun di Frankfurt.",
-   "drivers": [
-    "Panghasilan perusahaan",
-    "Suku bunga sareng inflasi",
-    "Warta ékonomi sareng pulitik"
-   ]
-  },
-  "cac-40": {
-   "about": "CAC 40 ngalacak 40 perusahaan gedé anu didaptarkeun di Paris.",
-   "drivers": [
-    "Panghasilan perusahaan",
-    "Suku bunga sareng inflasi",
-    "Warta ékonomi sareng pulitik"
-   ]
-  },
-  "nikkei-225": {
-   "about": "Nikkei 225 ngalacak 225 perusahaan gedé anu didaptarkeun di Tokyo.",
-   "drivers": [
-    "Panghasilan perusahaan",
-    "Suku bunga sareng inflasi",
-    "Warta ékonomi sareng pulitik"
-   ]
-  },
-  "hang-seng": {
-   "about": "Indéks Hang Seng ngalacak perusahaan panggedéna anu didaptarkeun di Hong Kong.",
-   "drivers": [
-    "Panghasilan perusahaan",
-    "Suku bunga sareng inflasi",
-    "Warta ékonomi sareng pulitik"
-   ]
-  },
-  "shanghai": {
-   "about": "Shanghai Composite ngalacak sadaya saham anu didaptarkeun di Bursa Saham Shanghai.",
-   "drivers": [
-    "Panghasilan perusahaan",
-    "Suku bunga sareng inflasi",
-    "Warta ékonomi sareng pulitik"
-   ]
-  },
-  "nifty-50": {
-   "about": "Nifty 50 ngalacak 50 perusahaan gedé di Bursa Saham Nasional India.",
-   "drivers": [
-    "Panghasilan perusahaan",
-    "Suku bunga sareng inflasi",
-    "Warta ékonomi sareng pulitik"
-   ]
-  },
-  "sensex": {
-   "about": "Sensex ngalacak 30 perusahaan gedé di Bursa Saham Bombay.",
-   "drivers": [
-    "Panghasilan perusahaan",
-    "Suku bunga sareng inflasi",
-    "Warta ékonomi sareng pulitik"
-   ]
-  },
-  "egx30": {
-   "about": "EGX 30 ngalacak 30 perusahaan pangaktipna di Bursa Mesir.",
-   "drivers": [
-    "Panghasilan perusahaan",
-    "Suku bunga sareng inflasi",
-    "Warta ékonomi sareng pulitik"
-   ]
-  },
-  "tasi": {
-   "about": "Indéks Tadawul All Share ngalacak sadaya perusahaan anu didaptarkeun di bursa saham Saudi.",
-   "drivers": [
-    "Panghasilan perusahaan",
-    "Suku bunga sareng inflasi",
-    "Warta ékonomi sareng pulitik"
-   ]
-  },
-  "bist-100": {
-   "about": "BIST 100 ngalacak 100 perusahaan panggedéna di Borsa Istanbul.",
-   "drivers": [
-    "Panghasilan perusahaan",
-    "Suku bunga sareng inflasi",
-    "Warta ékonomi sareng pulitik"
-   ]
-  },
-  "bovespa": {
-   "about": "Bovespa ngalacak perusahaan utama di bursa B3 Brasil.",
-   "drivers": [
-    "Panghasilan perusahaan",
-    "Suku bunga sareng inflasi",
-    "Warta ékonomi sareng pulitik"
-   ]
-  },
-  "asx-200": {
-   "about": "ASX 200 ngalacak 200 perusahaan panggedéna di bursa Australia.",
-   "drivers": [
-    "Panghasilan perusahaan",
-    "Suku bunga sareng inflasi",
-    "Warta ékonomi sareng pulitik"
-   ]
-  },
-  "tsx": {
-   "about": "S&P/TSX Composite ngalacak perusahaan utama di Bursa Saham Toronto.",
-   "drivers": [
-    "Panghasilan perusahaan",
-    "Suku bunga sareng inflasi",
-    "Warta ékonomi sareng pulitik"
-   ]
-  },
-  "kospi": {
-   "about": "KOSPI ngalacak sadaya saham biasa di Bursa Koréa.",
-   "drivers": [
-    "Panghasilan perusahaan",
-    "Suku bunga sareng inflasi",
-    "Warta ékonomi sareng pulitik"
-   ]
-  },
-  "euro-stoxx-50": {
-   "about": "Euro Stoxx 50 ngalacak 50 perusahaan gedé di wewengkon euro.",
-   "drivers": [
-    "Panghasilan perusahaan",
-    "Suku bunga sareng inflasi",
-    "Warta ékonomi sareng pulitik"
-   ]
+  "content": {
+    "gold": {
+      "about": "Emas nyaéta logam mulia anu paling lega dicepeng sareng panyimpen nilai tradisional. Hargana disebutkeun per ons troy di sakuliah dunya sareng per gram atanapi tola di seueur pasar lokal, kalayan perhiasan dijual dumasar karat ti 10K dugi ka 24K.",
+      "drivers": [
+        "Suku bunga sareng dolar AS",
+        "Inflasi sareng kateupastian ékonomi atanapi pulitik",
+        "Pameséran bank séntral sareng paménta investasi"
+      ],
+      "uses": [
+        "Perhiasan sareng kado",
+        "Batangan sareng koin investasi",
+        "Éléktronik sareng kedokteran gigi"
+      ]
+    },
+    "silver": {
+      "about": "Pérak nyaéta logam mulia sakaligus logam industri. Hargana per ons troy sareng dijual salaku batangan, koin sareng perhiasan dina kamurnian sapertos 999, 925 sareng 800.",
+      "drivers": [
+        "Paménta industri ti panél surya sareng éléktronik",
+        "Harga emas sareng dolar AS",
+        "Paménta investasi pikeun batangan sareng koin"
+      ],
+      "uses": [
+        "Perhiasan sareng parabot pérak",
+        "Panél surya sareng éléktronik",
+        "Batangan sareng koin investasi"
+      ]
+    },
+    "platinum": {
+      "about": "Platina nyaéta logam mulia anu langka sareng padet anu dina seueur période langkung berharga dumasar beurat tibatan emas. Hargana per ons troy.",
+      "drivers": [
+        "Paménta ti konvérter katalitik mobil",
+        "Pasokan tambang, utamina ti Afrika Kidul sareng Rusia",
+        "Paménta investasi sareng harga emas"
+      ],
+      "uses": [
+        "Konvérter katalitik",
+        "Perhiasan",
+        "Industri kimia sareng téknologi hidrogén"
+      ]
+    },
+    "palladium": {
+      "about": "Paladium nyaéta logam mulia langka anu utamina dipaké dina konvérter katalitik mobil béngsin. Hargana per ons troy.",
+      "drivers": [
+        "Produksi mobil sareng aturan émisi",
+        "Pasokan tambang ti Rusia sareng Afrika Kidul",
+        "Substitusi ku platina"
+      ],
+      "uses": [
+        "Konvérter katalitik",
+        "Éléktronik",
+        "Kedokteran gigi sareng perhiasan"
+      ]
+    },
+    "copper": {
+      "about": "Tambaga nyaéta logam industri patokan. Hargana disebutkeun per ton métrik sareng diawaskeun salaku tanda kaséhatan ékonomi global.",
+      "drivers": [
+        "Paménta konstruksi sareng manufaktur, utamina di Cina",
+        "Pasokan tambang sareng inventaris",
+        "Dolar AS sareng kawijakan perdagangan"
+      ],
+      "uses": [
+        "Kabel listrik sareng jaringan listrik",
+        "Konstruksi sareng pipa",
+        "Kendaraan listrik sareng énergi terbarukan"
+      ]
+    },
+    "aluminum": {
+      "about": "Aluminium nyaéta logam hampang anu lega dipaké, dihasilkeun tina bauksit kalayan listrik anu seueur. Hargana per ton métrik.",
+      "drivers": [
+        "Biaya énergi pikeun peleburan",
+        "Paménta ti mobil, kemasan sareng konstruksi",
+        "Produksi di Cina sareng tarif perdagangan"
+      ],
+      "uses": [
+        "Kemasan sareng kaléng",
+        "Mobil sareng pesawat",
+        "Konstruksi"
+      ]
+    },
+    "nickel": {
+      "about": "Nikel nyaéta logam anu dipaké pikeun ngadamel baja tahan karat sareng batré. Hargana per ton métrik di Bursa Logam London.",
+      "drivers": [
+        "Paménta baja tahan karat",
+        "Paménta batré kendaraan listrik",
+        "Pasokan ti Indonésia sareng Filipina"
+      ],
+      "uses": [
+        "Baja tahan karat",
+        "Batré",
+        "Paduan"
+      ]
+    },
+    "zinc": {
+      "about": "Séng utamina dipaké pikeun ngagalvanis baja ngalawan karat. Hargana per ton métrik.",
+      "drivers": [
+        "Paménta baja sareng konstruksi",
+        "Pasokan tambang sareng kaluaran smelter",
+        "Harga énergi di Éropa sareng Cina"
+      ],
+      "uses": [
+        "Ngagalvanis baja",
+        "Kuningan sareng paduan",
+        "Batré"
+      ]
+    },
+    "lead": {
+      "about": "Timah nyaéta logam padet anu utamina dipaké dina batré kendaraan. Hargana per ton métrik.",
+      "drivers": [
+        "Paménta mobil sareng batré",
+        "Pasokan daur ulang",
+        "Kaluaran tambang sareng aturan lingkungan"
+      ],
+      "uses": [
+        "Batré kendaraan",
+        "Palindung radiasi",
+        "Kabel sareng paduan"
+      ]
+    },
+    "tin": {
+      "about": "Timah bodas nyaéta logam langka anu utamina dipaké salaku solder dina éléktronik. Hargana per ton métrik.",
+      "drivers": [
+        "Paménta éléktronik sareng chip",
+        "Pasokan tambang ti Indonésia, Myanmar sareng Péru",
+        "Inventaris sareng aturan perdagangan"
+      ],
+      "uses": [
+        "Solder pikeun éléktronik",
+        "Kaléng kadaharan",
+        "Kimia"
+      ]
+    },
+    "cobalt": {
+      "about": "Kobalt nyaéta logam batré anu utamina ditambang di Républik Démokratik Kongo. Hargana per ton métrik.",
+      "drivers": [
+        "Paménta kendaraan listrik sareng batré",
+        "Pasokan tambang Kongo sareng aturan ékspor",
+        "Parobahan kimia batré"
+      ],
+      "uses": [
+        "Batré",
+        "Superalloy",
+        "Magnét"
+      ]
+    },
+    "lithium": {
+      "about": "Litium karbonat nyaéta bahan baku utama pikeun batré anu tiasa dieusi deui. Harga anu ditembongkeun nyaéta karbonat kelas batré di Cina, dirobih kana dolar AS per ton métrik.",
+      "drivers": [
+        "Penjualan kendaraan listrik",
+        "Pasokan tambang sareng kilang énggal",
+        "Kawijakan pamaréntah ngeunaan batré"
+      ],
+      "uses": [
+        "Batré kendaraan listrik",
+        "Telepon sareng laptop",
+        "Panyimpenan énergi"
+      ]
+    },
+    "uranium": {
+      "about": "Uranium nyaéta bahan bakar pembangkit listrik nuklir. Hargana dina dolar AS per pon U3O8.",
+      "drivers": [
+        "Pembangkit nuklir diaktipkeun deui sareng réaktor énggal",
+        "Kaluaran tambang, utamina ti Kazakhstan sareng Kanada",
+        "Panyimpenan pamaréntah sareng sanksi"
+      ],
+      "uses": [
+        "Tenaga nuklir",
+        "Isotop médis"
+      ]
+    },
+    "iron-ore": {
+      "about": "Bijih beusi nyaéta bahan baku utama pikeun baja. Harga anu ditembongkeun nyaéta eusi beusi 62% anu dikirim ka Cina, per ton métrik.",
+      "drivers": [
+        "Produksi baja Cina",
+        "Pasokan ti Australia sareng Brasil",
+        "Belanja properti sareng infrastruktur"
+      ],
+      "uses": [
+        "Pembuatan baja"
+      ]
+    },
+    "steel": {
+      "about": "Baja nyaéta paduan beusi anu dipaké di ampir unggal industri. Harga anu ditembongkeun nyaéta baja tulangan di Cina, dirobih kana dolar AS per ton métrik.",
+      "drivers": [
+        "Paménta konstruksi",
+        "Biaya bijih beusi sareng batubara kokas",
+        "Wates kaluaran pamaréntah"
+      ],
+      "uses": [
+        "Gedong sareng sasak",
+        "Mobil sareng mesin"
+      ]
+    },
+    "steel-hrc": {
+      "about": "Kumparan baja gulung panas nyaéta produk baja datar anu dipaké dina manufaktur. Harga anu ditembongkeun nyaéta pangiriman Midwest AS per ton métrik.",
+      "drivers": [
+        "Paménta AS ti mobil sareng konstruksi",
+        "Tarif impor sareng persaingan",
+        "Biaya bahan baku sareng énergi"
+      ],
+      "uses": [
+        "Mobil sareng parabot",
+        "Pipa sareng konstruksi"
+      ]
+    },
+    "lumber": {
+      "about": "Futures kai ngalacak harga kai lemes anu dipaké pikeun ngawangun imah, disebutkeun per 1.000 papan kaki.",
+      "drivers": [
+        "Pangwangunan imah sareng suku bunga hipotik",
+        "Kaluaran pabrik gergaji sareng kahuruan leuweung",
+        "Bea perdagangan antara AS sareng Kanada"
+      ],
+      "uses": [
+        "Rangka imah",
+        "Parabot sareng kemasan"
+      ]
+    },
+    "wti-oil": {
+      "about": "WTI nyaéta patokan AS pikeun minyak atah, disebutkeun per barél sareng dikirim di Cushing, Oklahoma.",
+      "drivers": [
+        "Kaputusan produksi OPEC sareng AS",
+        "Pertumbuhan ékonomi global",
+        "Inventaris, géopulitik sareng dolar AS"
+      ],
+      "uses": [
+        "Béngsin, solar sareng bahan bakar jet",
+        "Plastik sareng kimia"
+      ]
+    },
+    "brent-oil": {
+      "about": "Brent nyaéta patokan internasional pikeun minyak atah, disebutkeun per barél.",
+      "drivers": [
+        "Kaputusan produksi OPEC sareng sekutu",
+        "Pertumbuhan ékonomi global",
+        "Inventaris sareng géopulitik"
+      ],
+      "uses": [
+        "Béngsin, solar sareng bahan bakar jet",
+        "Plastik sareng kimia"
+      ]
+    },
+    "natural-gas": {
+      "about": "Gas alam disebutkeun di dieu salaku harga Henry Hub AS per MMBtu. Éta dipaké pikeun pemanasan, pembangkit listrik sareng industri.",
+      "drivers": [
+        "Cuaca sareng paménta pemanasan",
+        "Tingkat panyimpenan sareng produksi",
+        "Ékspor gas alam cair"
+      ],
+      "uses": [
+        "Pembangkit listrik",
+        "Pemanasan sareng masak di imah",
+        "Pupuk sareng kimia"
+      ]
+    },
+    "gasoline": {
+      "about": "Futures béngsin ngalacak harga béngsin grosir dina dolar AS per galon.",
+      "drivers": [
+        "Harga minyak atah",
+        "Kaluaran kilang sareng usum nyetir",
+        "Inventaris sareng régulasi"
+      ],
+      "uses": [
+        "Bahan bakar mobil"
+      ]
+    },
+    "heating-oil": {
+      "about": "Futures minyak pemanas ngalacak solar grosir sareng bahan bakar pemanas dina dolar AS per galon.",
+      "drivers": [
+        "Harga minyak atah",
+        "Cuaca usum tiis",
+        "Paménta solar ti treuk sareng industri"
+      ],
+      "uses": [
+        "Pemanasan imah",
+        "Bahan bakar solar"
+      ]
+    },
+    "wheat": {
+      "about": "Gandum nyaéta salah sahiji sisikian kadaharan utama dunya. Hargana disebutkeun per bushel di bursa Chicago.",
+      "drivers": [
+        "Cuaca di wewengkon panghasil utama",
+        "Ékspor ti Rusia, Ukraina, AS sareng UE",
+        "Stok, harga énergi sareng dolar AS"
+      ],
+      "uses": [
+        "Roti, pasta sareng tipung",
+        "Pakan sasatoan"
+      ]
+    },
+    "corn": {
+      "about": "Jagong nyaéta sisikian kadaharan sareng pakan utama sareng sumber étanol. Hargana per bushel di bursa Chicago.",
+      "drivers": [
+        "Panén AS sareng Brasil",
+        "Paménta étanol sareng pakan sasatoan",
+        "Cuaca sareng ékspor"
+      ],
+      "uses": [
+        "Pakan sasatoan",
+        "Bahan bakar étanol",
+        "Kadaharan sareng sirop"
+      ]
+    },
+    "soybeans": {
+      "about": "Kedelai diolah jadi minyak sareng bungkil. Hargana per bushel di bursa Chicago.",
+      "drivers": [
+        "Panén AS, Brasil sareng Argéntina",
+        "Paménta impor Cina",
+        "Kawijakan biofuel"
+      ],
+      "uses": [
+        "Minyak masak",
+        "Pakan sasatoan",
+        "Biodiesel"
+      ]
+    },
+    "rice": {
+      "about": "Béas kasar nyaéta kadaharan poko pikeun miliaran jalma. Hargana per ratus beurat di bursa Chicago.",
+      "drivers": [
+        "Kaayaan muson sareng panén di Asia",
+        "Aturan ékspor India, Thailand sareng Viétnam",
+        "Stok sareng harga kadaharan"
+      ],
+      "uses": [
+        "Kadaharan"
+      ]
+    },
+    "sugar": {
+      "about": "Futures gula atah ngalacak harga gula dunya, disebutkeun dina dolar AS per pon.",
+      "drivers": [
+        "Panén tebu Brasil sareng India",
+        "Paménta étanol di Brasil",
+        "Cuaca sareng mata uang"
+      ],
+      "uses": [
+        "Kadaharan sareng inuman",
+        "Étanol"
+      ]
+    },
+    "coffee": {
+      "about": "Futures kopi Arabika ngalacak harga dunya biji kopi, disebutkeun dina dolar AS per pon.",
+      "drivers": [
+        "Cuaca di Brasil sareng Kolombia",
+        "Stok sareng ékspor",
+        "Mata uang sareng paménta"
+      ],
+      "uses": [
+        "Inuman kopi"
+      ]
+    },
+    "cocoa": {
+      "about": "Futures kakao ngalacak harga biji kakao, disebutkeun dina dolar AS per ton métrik.",
+      "drivers": [
+        "Panén di Basisir Gading sareng Ghana",
+        "Panyakit sareng cuaca",
+        "Paménta coklat"
+      ],
+      "uses": [
+        "Coklat sareng manisan",
+        "Kosmétik"
+      ]
+    },
+    "cotton": {
+      "about": "Futures kapas ngalacak harga dunya kapas atah, disebutkeun dina dolar AS per pon.",
+      "drivers": [
+        "Cuaca di AS, India sareng Cina",
+        "Paménta tékstil",
+        "Harga minyak sareng mata uang"
+      ],
+      "uses": [
+        "Pakéan sareng tékstil"
+      ]
+    },
+    "bitcoin": {
+      "about": "Bitcoin nyaéta mata uang kripto kahiji sareng panggedéna. Éta didagangkeun salami 24 jam di bursa sareng pasokanna diwatesan 21 juta koin.",
+      "drivers": [
+        "Paménta investor sareng aliran ETF",
+        "Suku bunga sareng napsu résiko",
+        "Régulasi sareng warta"
+      ]
+    },
+    "ethereum": {
+      "about": "Ethereum nyaéta blockchain pikeun kontrak pinter sareng aplikasi, sareng koinna, ether, nyaéta mata uang kripto kadua panggedéna.",
+      "drivers": [
+        "Pamakéan aplikasi Ethereum",
+        "Peningkatan jaringan sareng biaya",
+        "Séntimén pasar"
+      ]
+    },
+    "bnb": {
+      "about": "BNB nyaéta koin BNB Chain sareng ékosistem bursa Binance.",
+      "drivers": [
+        "Kagiatan bursa sareng biaya",
+        "Pembakaran token",
+        "Régulasi"
+      ]
+    },
+    "xrp": {
+      "about": "XRP nyaéta mata uang kripto anu dipaké pikeun pamayaran internasional gancang dina XRP Ledger.",
+      "drivers": [
+        "Warta pangadilan sareng régulasi",
+        "Gawé bareng bank sareng pamayaran",
+        "Séntimén pasar"
+      ]
+    },
+    "solana": {
+      "about": "Solana nyaéta blockchain gancang pikeun aplikasi sareng pamayaran, sareng SOL nyaéta koinna.",
+      "drivers": [
+        "Kagiatan aplikasi sareng token",
+        "Kaandalan jaringan",
+        "Séntimén pasar"
+      ]
+    },
+    "cardano": {
+      "about": "Cardano nyaéta blockchain proof-of-stake, sareng ADA nyaéta koinna.",
+      "drivers": [
+        "Kamajuan pamekaran",
+        "Staking",
+        "Séntimén pasar"
+      ]
+    },
+    "dogecoin": {
+      "about": "Dogecoin dimimitian salaku koin guyon sareng jadi salah sahiji mata uang kripto anu panglobana didagangkeun.",
+      "drivers": [
+        "Perhatian média sosial",
+        "Séntimén pasar",
+        "Adopsi pamayaran"
+      ]
+    },
+    "tron": {
+      "about": "TRON nyaéta blockchain anu lega dipaké pikeun transfer stablecoin, sareng TRX nyaéta koinna.",
+      "drivers": [
+        "Kagiatan transfer stablecoin",
+        "Biaya jaringan",
+        "Séntimén pasar"
+      ]
+    },
+    "polkadot": {
+      "about": "Polkadot nyambungkeun seueur blockchain, sareng DOT nyaéta koinna.",
+      "drivers": [
+        "Pamekaran jaringan",
+        "Staking",
+        "Séntimén pasar"
+      ]
+    },
+    "chainlink": {
+      "about": "Chainlink nyayogikeun data dunya nyata kana blockchain, sareng LINK nyaéta koinna.",
+      "drivers": [
+        "Pamakéan ku aplikasi sanés",
+        "Gawé bareng",
+        "Séntimén pasar"
+      ]
+    },
+    "litecoin": {
+      "about": "Litecoin nyaéta salah sahiji mata uang kripto pangkolotna, dijieun pikeun pamayaran anu langkung gancang tibatan Bitcoin.",
+      "drivers": [
+        "Harga Bitcoin",
+        "Adopsi pamayaran",
+        "Séntimén pasar"
+      ]
+    },
+    "avalanche": {
+      "about": "Avalanche nyaéta platform blockchain gancang, sareng AVAX nyaéta koinna.",
+      "drivers": [
+        "Kagiatan aplikasi",
+        "Peningkatan jaringan",
+        "Séntimén pasar"
+      ]
+    },
+    "sp500": {
+      "about": "S&P 500 ngalacak 500 perusahaan AS panggedéna sareng mangrupikeun ukuran utama pasar saham AS.",
+      "drivers": [
+        "Panghasilan perusahaan",
+        "Suku bunga sareng inflasi",
+        "Warta ékonomi sareng pulitik"
+      ]
+    },
+    "nasdaq": {
+      "about": "Nasdaq Composite ngalacak rébuan saham anu didaptarkeun di Nasdaq, kalayan beurat anu kuat dina perusahaan téknologi.",
+      "drivers": [
+        "Panghasilan perusahaan",
+        "Suku bunga sareng inflasi",
+        "Warta ékonomi sareng pulitik"
+      ]
+    },
+    "dow-jones": {
+      "about": "Dow Jones Industrial Average ngalacak 30 perusahaan AS gedé.",
+      "drivers": [
+        "Panghasilan perusahaan",
+        "Suku bunga sareng inflasi",
+        "Warta ékonomi sareng pulitik"
+      ]
+    },
+    "ftse-100": {
+      "about": "FTSE 100 ngalacak 100 perusahaan panggedéna anu didaptarkeun di London.",
+      "drivers": [
+        "Panghasilan perusahaan",
+        "Suku bunga sareng inflasi",
+        "Warta ékonomi sareng pulitik"
+      ]
+    },
+    "dax": {
+      "about": "DAX ngalacak 40 perusahaan Jérman gedé anu didaptarkeun di Frankfurt.",
+      "drivers": [
+        "Panghasilan perusahaan",
+        "Suku bunga sareng inflasi",
+        "Warta ékonomi sareng pulitik"
+      ]
+    },
+    "cac-40": {
+      "about": "CAC 40 ngalacak 40 perusahaan gedé anu didaptarkeun di Paris.",
+      "drivers": [
+        "Panghasilan perusahaan",
+        "Suku bunga sareng inflasi",
+        "Warta ékonomi sareng pulitik"
+      ]
+    },
+    "nikkei-225": {
+      "about": "Nikkei 225 ngalacak 225 perusahaan gedé anu didaptarkeun di Tokyo.",
+      "drivers": [
+        "Panghasilan perusahaan",
+        "Suku bunga sareng inflasi",
+        "Warta ékonomi sareng pulitik"
+      ]
+    },
+    "hang-seng": {
+      "about": "Indéks Hang Seng ngalacak perusahaan panggedéna anu didaptarkeun di Hong Kong.",
+      "drivers": [
+        "Panghasilan perusahaan",
+        "Suku bunga sareng inflasi",
+        "Warta ékonomi sareng pulitik"
+      ]
+    },
+    "shanghai": {
+      "about": "Shanghai Composite ngalacak sadaya saham anu didaptarkeun di Bursa Saham Shanghai.",
+      "drivers": [
+        "Panghasilan perusahaan",
+        "Suku bunga sareng inflasi",
+        "Warta ékonomi sareng pulitik"
+      ]
+    },
+    "nifty-50": {
+      "about": "Nifty 50 ngalacak 50 perusahaan gedé di Bursa Saham Nasional India.",
+      "drivers": [
+        "Panghasilan perusahaan",
+        "Suku bunga sareng inflasi",
+        "Warta ékonomi sareng pulitik"
+      ]
+    },
+    "sensex": {
+      "about": "Sensex ngalacak 30 perusahaan gedé di Bursa Saham Bombay.",
+      "drivers": [
+        "Panghasilan perusahaan",
+        "Suku bunga sareng inflasi",
+        "Warta ékonomi sareng pulitik"
+      ]
+    },
+    "egx30": {
+      "about": "EGX 30 ngalacak 30 perusahaan pangaktipna di Bursa Mesir.",
+      "drivers": [
+        "Panghasilan perusahaan",
+        "Suku bunga sareng inflasi",
+        "Warta ékonomi sareng pulitik"
+      ]
+    },
+    "tasi": {
+      "about": "Indéks Tadawul All Share ngalacak sadaya perusahaan anu didaptarkeun di bursa saham Saudi.",
+      "drivers": [
+        "Panghasilan perusahaan",
+        "Suku bunga sareng inflasi",
+        "Warta ékonomi sareng pulitik"
+      ]
+    },
+    "bist-100": {
+      "about": "BIST 100 ngalacak 100 perusahaan panggedéna di Borsa Istanbul.",
+      "drivers": [
+        "Panghasilan perusahaan",
+        "Suku bunga sareng inflasi",
+        "Warta ékonomi sareng pulitik"
+      ]
+    },
+    "bovespa": {
+      "about": "Bovespa ngalacak perusahaan utama di bursa B3 Brasil.",
+      "drivers": [
+        "Panghasilan perusahaan",
+        "Suku bunga sareng inflasi",
+        "Warta ékonomi sareng pulitik"
+      ]
+    },
+    "asx-200": {
+      "about": "ASX 200 ngalacak 200 perusahaan panggedéna di bursa Australia.",
+      "drivers": [
+        "Panghasilan perusahaan",
+        "Suku bunga sareng inflasi",
+        "Warta ékonomi sareng pulitik"
+      ]
+    },
+    "tsx": {
+      "about": "S&P/TSX Composite ngalacak perusahaan utama di Bursa Saham Toronto.",
+      "drivers": [
+        "Panghasilan perusahaan",
+        "Suku bunga sareng inflasi",
+        "Warta ékonomi sareng pulitik"
+      ]
+    },
+    "kospi": {
+      "about": "KOSPI ngalacak sadaya saham biasa di Bursa Koréa.",
+      "drivers": [
+        "Panghasilan perusahaan",
+        "Suku bunga sareng inflasi",
+        "Warta ékonomi sareng pulitik"
+      ]
+    },
+    "euro-stoxx-50": {
+      "about": "Euro Stoxx 50 ngalacak 50 perusahaan gedé di wewengkon euro.",
+      "drivers": [
+        "Panghasilan perusahaan",
+        "Suku bunga sareng inflasi",
+        "Warta ékonomi sareng pulitik"
+      ]
+    }
   }
- }
 }

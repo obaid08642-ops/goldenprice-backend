@@ -210,6 +210,19 @@
    "nextDue": "2027-01-10",
    "note": "Registry entry created in the 2026-12-10 PR-queue rescue: the fuel row merged (phases 1-4 / unblocks) without a change-watch entry, which made check-change-watch fail the production build. Cadence is the conservative default re-verification policy, not a researched announcement cycle."
   },
+  "BN": {
+   "cadence": "monthly",
+   "cadenceBasis": "default",
+   "window": "Re-verify against the official source at the cadence interval (default re-verification policy; row researched 2026-12-10)",
+   "mode": "due-list",
+   "source": "Brunei Shell Marketing Company Sdn Bhd (BSM) Shell Station Announcement effective 21 April 2026; Shell Premium RON97 subsidised 0.53, Shell Diesel subsidised 0.31 BND/L",
+   "url": "https://www.bsm.com.bn/2026/04/21/fuel-price-update-effective-21-april-2026/",
+   "rowFile": "costs-extra/BN.json",
+   "rowDate": "2026-04-21",
+   "lastVerified": "2026-12-10",
+   "nextDue": "2027-01-10",
+   "note": "Figures are in the announcement image; subsidised grades held with no price change. Unsubsidised V-Power grades are not the stored row."
+  },
   "BO": {
    "cadence": "monthly",
    "cadenceBasis": "default",
@@ -652,6 +665,19 @@
    "nextDue": "2027-01-10",
    "note": "Registry entry created in the 2026-12-10 PR-queue rescue: the fuel row merged (phases 1-4 / unblocks) without a change-watch entry, which made check-change-watch fail the production build. Cadence is the conservative default re-verification policy, not a researched announcement cycle."
   },
+  "GL": {
+   "cadence": "monthly",
+   "cadenceBasis": "default",
+   "window": "Re-verify against the official source at the cadence interval (default re-verification policy; row researched 2026-12-10)",
+   "mode": "due-list",
+   "source": "Polaroil (KNI A/S) current fuel prices page; Benzin 5.85, Gasolie 6.00 DKK/L",
+   "url": "https://polaroil.gl/da/70-anlaeg/priser-paa-braendsel-i-groenland/",
+   "rowFile": "costs-extra/GL.json",
+   "rowDate": "2026-05-14",
+   "lastVerified": "2026-12-10",
+   "nextDue": "2027-01-10",
+   "note": "Prices last adjusted spring 2025 (13 May 2025); stored date is the 14 May 2026 verified-current snapshot. Live page price boxes are JS-rendered; verify via archived copy if needed."
+  },
   "GM": {
    "cadence": "monthly",
    "cadenceBasis": "default",
@@ -690,6 +716,19 @@
    "lastVerified": "2026-12-10",
    "nextDue": "2027-01-10",
    "note": "Registry entry created in the 2026-12-10 PR-queue rescue: the fuel row merged (phases 1-4 / unblocks) without a change-watch entry, which made check-change-watch fail the production build. Cadence is the conservative default re-verification policy, not a researched announcement cycle."
+  },
+  "GQ": {
+   "cadence": "monthly",
+   "cadenceBasis": "default",
+   "window": "Re-verify against the official source at the cadence interval (default re-verification policy; row researched 2026-12-10)",
+   "mode": "due-list",
+   "source": "Presidential Decree No. 40/2026 refined-products price structure effective 1 June 2026; gasolina 570, gasóleo 545 XAF/L, subsidised sector",
+   "url": "https://realequatorialguinea.com/sociedad/entra-en-vigor-la-nueva-subida-de-precios-del-combustible-en-guinea-ecuatorial-asi-quedan/",
+   "rowFile": "costs-extra/GQ.json",
+   "rowDate": "2026-06-01",
+   "lastVerified": "2026-12-10",
+   "nextDue": "2027-01-10",
+   "note": "Subsidised-sector price (natural persons up to 100 L/vehicle/day). Watch for a successor decree replacing 40/2026."
   },
   "GR": {
    "cadence": "automated",
@@ -834,6 +873,19 @@
    "nextDue": "2027-11-26",
    "note": "Row date is the 2026-11-26 ministerial confirmation. Diesel IQD 400 still lacks a quotable page."
   },
+  "IR": {
+   "cadence": "quarterly",
+   "cadenceBasis": "default",
+   "window": "government/NIOPDC quota-price adjustments, ad hoc",
+   "mode": "due-list",
+   "source": "National Iranian Oil Products Distribution Company (NIOPDC) three-rate schedule effective 8 September 2026, as published by Iran Daily (state newspaper)",
+   "url": "https://newspaper.irandaily.ir/8269/3/28222",
+   "rowFile": "costs-extra/IR.json",
+   "rowDate": "2026-09-08",
+   "lastVerified": "2026-12-10",
+   "nextDue": "2027-03-10",
+   "note": "All tiers watched: 60 L/month at IRR 15,000/L (lead), next 50 L/month at IRR 30,000/L, unrestricted IRR 100,000/L. Diesel/LPG null: no quotable official figure."
+  },
   "IT": {
    "cadence": "automated",
    "cadenceBasis": "documented",
@@ -852,13 +904,13 @@
    "cadenceBasis": "documented",
    "window": "Oil Derivatives Pricing Committee, announced at month-end",
    "mode": "due-list",
-   "source": "Jordan Oil Derivatives Pricing Committee (December 2026 list; petrol 95 = 1325 fils, diesel held at 900 fils, LPG per 12.5 kg cylinder)",
+   "source": "Jordan Oil Derivatives Pricing Committee (December 2026 list; petrol 95 = 1325 fils, diesel held at 900 fils, kerosene held at 550 fils per litre across the October-December 2026 lists; LPG per 12.5 kg cylinder)",
    "url": "https://en.royanews.com/Jordan-reduces-prices-of-90-and-95-octane-gasoline-by-50/",
    "rowFile": "costs-extra/JO.json",
    "rowDate": "2026-12-01",
    "lastVerified": "2026-12-01",
    "nextDue": "2027-01-01",
-   "note": "Figures printed in fils (subunit 1000). LPG per cylinder, not per litre."
+   "note": "Figures printed in fils (subunit 1000). Kerosene 550 fils/L evidenced by quote_kerosene (October 2026 list, held through December). LPG per cylinder, not per litre."
   },
   "KE": {
    "cadence": "monthly",
@@ -938,6 +990,19 @@
    "lastVerified": "2026-12-10",
    "nextDue": "2026-12-17",
    "note": "Registry entry created in the 2026-12-10 PR-queue rescue: the fuel row merged (phases 1-4 / unblocks) without a change-watch entry, which made check-change-watch fail the production build. Cadence is the conservative default re-verification policy, not a researched announcement cycle."
+  },
+  "LB": {
+   "cadence": "weekly",
+   "cadenceBasis": "documented",
+   "window": "General Directorate of Oil table is issued twice weekly (typically Tuesday/Friday); weekly watch",
+   "mode": "due-list",
+   "source": "General Directorate of Oil, Ministry of Energy and Water, twice-weekly fuel price table; 95-octane and diesel quoted per 20-litre can, stored per litre as can figure/20",
+   "url": "https://ahwal.media/archives/136353",
+   "rowFile": "costs-extra/LB.json",
+   "rowDate": "2026-12-08",
+   "lastVerified": "2026-12-10",
+   "nextDue": "2026-12-17",
+   "note": "8 December 2026 table was still the latest at 10 December re-verification. Refresh from the newest table; MTV English items state the per-20-liter-can denomination explicitly."
   },
   "LC": {
    "cadence": "monthly",
@@ -1816,6 +1881,19 @@
    "lastVerified": "2026-12-10",
    "nextDue": "2027-01-10",
    "note": "Registry entry created in the 2026-12-10 PR-queue rescue: the fuel row merged (phases 1-4 / unblocks) without a change-watch entry, which made check-change-watch fail the production build. Cadence is the conservative default re-verification policy, not a researched announcement cycle."
+  },
+  "VE": {
+   "cadence": "quarterly",
+   "cadenceBasis": "default",
+   "window": "PDVSA price/subsidy confirmations, ad hoc",
+   "mode": "due-list",
+   "source": "Petróleos de Venezuela (PDVSA) three price references confirmed unchanged in December 2026",
+   "url": "https://www.bloomberglinea.com/latinoamerica/venezuela/el-panorama-para-el-cronograma-de-la-gasolina-en-venezuela-en-2027-que-pasara-con-la-subsidiada/?outputType=amp",
+   "rowFile": "costs-extra/VE.json",
+   "rowDate": "2026-12-09",
+   "lastVerified": "2026-12-10",
+   "nextDue": "2027-03-10",
+   "note": "All tiers watched: subsidised approximately USD 0.01-0.02/L within 120 L/month car quota (range, not an exact official figure), international USD 0.50/L (lead), Super Premium 97 USD 1/L at selected stations. Diesel/LPG null."
   },
   "VN": {
    "cadence": "weekly",

@@ -4,12 +4,13 @@ import "../../../i18n/load";
 import { combos, url, SITE_NAME } from "../../../lib/paths";
 import { langsFor, allLangsFor } from "../../../data/countries";
 import { costsFor, hasCosts } from "../../../data/costs";
-import { adminNoticeFor } from "../../../data/admin-notices";
+import { adminNoticeFor, noticesForCountry } from "../../../data/admin-notices";
 import { ASSETS } from "../../../data/assets";
 import { renderAdminNotice } from "../../../lib/render";
 import { getData } from "../../../lib/api";
 import { t } from "../../../i18n/ui";
-import { countryName } from "../../../lib/format";
+import { countryName, fmt } from "../../../lib/format";
+import { fuelTierLabel, fuelTierNote } from "../../../lib/render";
 import { bcpOf } from "../../../data/languages";
 export function getStaticPaths() {
   return combos().filter((c) => c.primary && hasCosts(c.country.code)).map((c) => ({ params: { lang: c.lang, country: c.country.code.toLowerCase() }, props: { lang: c.lang, country: c.country } }));
@@ -28,6 +29,13 @@ const usd = (v: number) => new Intl.NumberFormat(loc, { style: "currency", curre
 const FUEL_KEYS = [["petrol95", "petrol95"], ["diesel", "diesel"], ["lpg", "lpg"], ["kerosene", "kerosene"]] as const;
 const rows: { id: string; label: string; unit: string; value: string; sub?: string; line: string }[] = [];
 if (c.fuel) for (const [k, key] of FUEL_KEYS) { const v = (c.fuel as any)[k]; if (v) rows.push({ id: k, label: t(lang, key), unit: t(lang, "per_litre"), value: money(conv(v, c.fuel.cur)), sub: usd(v / (data.rates[c.fuel.cur] ?? NaN)), line: t(lang, "cs_fuel_a", { fuel: t(lang, key), price: money(conv(v, c.fuel.cur)), country: name, usd: usd(v / (data.rates[c.fuel.cur] ?? NaN)), src: c.fuel.src, date: c.fuel.date }) }); }
+if (c.fuel?.tiers?.length) for (const tier of c.fuel.tiers) {
+  const cur = tier.cur ?? c.fuel.cur;
+  const shown = tier.range ? `${money(conv(tier.range[0], cur))}–${money(conv(tier.range[1], cur))}` : money(conv(tier.value ?? NaN, cur));
+  const original = tier.range ? `${fmt(lang, tier.range[0])}–${fmt(lang, tier.range[1])} ${cur}` : `${fmt(lang, tier.value)} ${cur}`;
+  const usdShown = tier.range ? `${usd(tier.range[0] / (data.rates[cur] ?? NaN))}–${usd(tier.range[1] / (data.rates[cur] ?? NaN))}` : usd((tier.value ?? NaN) / (data.rates[cur] ?? NaN));
+  rows.push({ id: `tier-${tier.label}`, label: fuelTierLabel(lang, tier), unit: t(lang, "per_litre"), value: shown, sub: original, line: t(lang, "cs_fuel_a", { fuel: fuelTierLabel(lang, tier), price: shown, country: name, usd: usdShown, src: c.fuel.src, date: c.fuel.date }) });
+}
 // No brand suffix: the template is already the longest title on the site
 // (Phase 4, §4.1 long-title fix) and asset-page titles carry no suffix either.
 const title = t(lang, "costs_title", { country: name });
@@ -36,8 +44,9 @@ const alternates = [...allLangsFor(country).map((l) => ({ hreflang: `${l}-${coun
 // FAQ mirrors the data blocks actually published for this country: one entry
 // per present block (fuel / electricity / Big Mac), plus a freshness entry.
 const faq: [string, string][] = [];
-if (c.fuel?.petrol95) faq.push([t(lang, "cs_faq1_q", { country: name }), t(lang, "cs_faq1_a", { country: name, petrol: money(conv(c.fuel.petrol95, c.fuel.cur)), usd: usd(c.fuel.petrol95 / (data.rates[c.fuel.cur] ?? NaN)), src: c.fuel.src, date: c.fuel.date })]);
+if (c.fuel?.petrol95) { const tiers = fuelTierNote(lang, c.fuel); faq.push([t(lang, "cs_faq1_q", { country: name }), `${t(lang, "cs_faq1_a", { country: name, petrol: money(conv(c.fuel.petrol95, c.fuel.cur)), usd: usd(c.fuel.petrol95 / (data.rates[c.fuel.cur] ?? NaN)), src: c.fuel.src, date: c.fuel.date })}${tiers ? ` ${tiers}` : ""}`]); }
 for (const r of rows) if (r.id !== "petrol95") faq.push([t(lang, "cs_fuel_q", { fuel: r.label, country: name }), r.line]);
+if (c.gas) faq.push([t(lang, "cs_gas_q", { country: name }), t(lang, "cs_gas_a", { country: name, gas: money(conv(c.gas.kwh, c.gas.cur), 4), period: c.gas.period, src: c.gas.src })]);
 if (c.electricity) faq.push([t(lang, "cs_faq2_q", { country: name }), t(lang, "cs_faq2_a", { country: name, elec: money(conv(c.electricity.kwh, c.electricity.cur), 3), period: c.electricity.period, src: c.electricity.src })]);
 if (c.water) faq.push([t(lang, "cs_water_q", { country: name }), t(lang, "cs_water_a", { country: name, water: money(conv(c.water.m3, c.water.cur), 3), period: c.water.period, src: c.water.src })]);
 if (c.lpg_cylinder) faq.push([t(lang, "cs_lpgcyl_q", { country: name }), t(lang, "cs_lpgcyl_a", { country: name, price: money(conv(c.lpg_cylinder.price, c.lpg_cylinder.cur)), kg: c.lpg_cylinder.kg, period: c.lpg_cylinder.period, src: c.lpg_cylinder.src })]);
@@ -46,6 +55,10 @@ faq.push([t(lang, "cs_faq4_q"), t(lang, "cs_faq4_a")]);
 // Palm-oil is a tail asset (no per-country asset page), so Indonesia's
 // administered tail-asset notices (palm-oil, urea, dap) render here, on the costs page.
 const tailNotices = ["palm-oil", "urea", "dap"].map((slug) => { const notice = adminNoticeFor(slug, country.code); const asset = ASSETS.find((x) => x.slug === slug); return notice && asset ? { slug, html: renderAdminNotice({ lang, country, asset, unit: "ton", data, retail: null, notice }) } : null; }).filter(Boolean);
+// Every administered notice for this country (India MSP table, procurement
+// floors) as one citable list; crops without a catalogue asset page are
+// only reachable here.
+const noticeRows = noticesForCountry(country.code).map(({ slug, notice: n }) => ({ slug, label: lang === "ar" && n.labelAr ? n.labelAr : n.label, price: `${n.valueMax != null && n.valueMax !== n.value ? `${n.value}–${n.valueMax}` : n.value} ${n.cur} / ${n.unit.startsWith("bag") ? `${n.kgPerUnit} kg bag` : n.unit.startsWith("bushel") ? "bushel" : n.unit}`, season: n.season, src: n.src, date: n.date }));
 const siteRoot = (Astro.site?.toString() ?? "").replace(/\/$/, "");
 const pageUrl = siteRoot + url(lang, country.code, "costs");
 // dateModified must be a full ISO day (YYYY-MM-DD): electricity "period"
@@ -53,8 +66,8 @@ const pageUrl = siteRoot + url(lang, country.code, "costs");
 // one as dateModified makes the Dataset invalid in Google's validation.
 // A non-day value is omitted, never reformatted into a fabricated date.
 const isoDay = (v?: string | null) => (v && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : undefined);
-const costsModified = [c.fuel?.date, c.electricity?.period, c.water?.period, c.lpg_cylinder?.period, c.bigmac?.date].map(isoDay).find(Boolean);
-const costsMeasured = [...(c.fuel ? FUEL_KEYS.filter(([k]) => (c.fuel as any)[k]).map(([k, key]) => ({ "@type": "PropertyValue", name: t(lang, key), value: Number(conv((c.fuel as any)[k], c.fuel!.cur).toFixed(3)), unitText: `${country.cur} / litre` })) : []), ...(c.electricity ? [{ "@type": "PropertyValue", name: t(lang, "elec_h"), value: Number(conv(c.electricity.kwh, c.electricity.cur).toFixed(3)), unitText: `${country.cur} / kWh` }] : []), ...(c.water ? [{ "@type": "PropertyValue", name: t(lang, "water_h"), value: Number(conv(c.water.m3, c.water.cur).toFixed(3)), unitText: `${country.cur} / m3` }] : []), ...(c.lpg_cylinder ? [{ "@type": "PropertyValue", name: t(lang, "lpg_cyl_h"), value: Number(conv(c.lpg_cylinder.price, c.lpg_cylinder.cur).toFixed(2)), unitText: `${country.cur} / ${c.lpg_cylinder.kg} kg cylinder` }] : [])];
+const costsModified = [c.fuel?.date, c.electricity?.period, c.water?.period, c.lpg_cylinder?.period, c.gas?.period, c.bigmac?.date].map(isoDay).find(Boolean);
+const costsMeasured = [...(c.fuel ? FUEL_KEYS.filter(([k]) => (c.fuel as any)[k]).map(([k, key]) => ({ "@type": "PropertyValue", name: t(lang, key), value: Number(conv((c.fuel as any)[k], c.fuel!.cur).toFixed(3)), unitText: `${country.cur} / litre` })) : []), ...(c.electricity ? [{ "@type": "PropertyValue", name: t(lang, "elec_h"), value: Number(conv(c.electricity.kwh, c.electricity.cur).toFixed(3)), unitText: `${country.cur} / kWh` }] : []), ...(c.water ? [{ "@type": "PropertyValue", name: t(lang, "water_h"), value: Number(conv(c.water.m3, c.water.cur).toFixed(3)), unitText: `${country.cur} / m3` }] : []), ...(c.lpg_cylinder ? [{ "@type": "PropertyValue", name: t(lang, "lpg_cyl_h"), value: Number(conv(c.lpg_cylinder.price, c.lpg_cylinder.cur).toFixed(2)), unitText: `${country.cur} / ${c.lpg_cylinder.kg} kg cylinder` }] : []), ...(c.gas ? [{ "@type": "PropertyValue", name: t(lang, "gas_h"), value: Number(conv(c.gas.kwh, c.gas.cur).toFixed(4)), unitText: `${country.cur} / kWh` }] : [])];
 const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: lang, url: pageUrl, ...(costsModified ? { dateModified: costsModified } : {}) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name, item: siteRoot + url(lang, country.code) }, { "@type": "ListItem", position: 2, name: title, item: pageUrl }] },
   { "@context": "https://schema.org", "@type": "Dataset", name: title, description: `${description} ${t(lang, "costs_note")}`, license: `${(Astro.site?.toString() ?? "").replace(/\/$/, "")}/${lang}/terms/`, inLanguage: lang, url: pageUrl, creator: { "@type": "Organization", name: SITE_NAME }, measurementTechnique: t(lang, "dataset_technique_researched"),
@@ -68,11 +81,12 @@ const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: ti
   <main class="m">
     <section class="card prose"><h1>{t(lang, "costs_title", { country: name })}</h1><p>{description}</p></section>
     {rows.length > 0 && <section class="card" id="fuel"><h2>{t(lang, "cs_fuel_h", { country: name })}</h2>
-      <div class="tbl"><table><tbody>{rows.map((r) => <tr id={r.id}><td>{r.label}</td><td class="n">{r.value} <span class="k">{r.unit}</span></td><td class="n k">{r.sub}</td></tr>)}</tbody></table></div>
+      <div class="tbl"><table><tbody>{rows.map((r) => <tr id={r.id}><td>{r.label}<div class="k small">{r.src} · {r.date}</div></td><td class="n">{r.value} <span class="k">{r.unit}</span></td><td class="n k">{r.sub}</td></tr>)}</tbody></table></div>
       {rows.map((r) => <p id={`${r.id}-price`}>{r.line}</p>)}
       <div class="k small">{t(lang, "costs_asof", { date: c.fuel!.date })} · {t(lang, "costs_source", { src: c.fuel!.src })}</div></section>}
     {c.electricity && <section class="card"><h2>{t(lang, "elec_h")}</h2>
       <div class="big">{money(conv(c.electricity.kwh, c.electricity.cur), 3)} <span class="k">{t(lang, "per_kwh")}</span></div><p class="k">{t(lang, "elec_note")}</p>
+      <p class="k small">{c.electricity.basis ?? t(lang, "elec_method")}</p>
       <div class="k small">{t(lang, "costs_asof", { date: c.electricity.period })} · {t(lang, "costs_source", { src: c.electricity.src })}</div></section>}
     {c.water && <section class="card" id="water"><h2>{t(lang, "water_h")}</h2>
       <div class="big">{money(conv(c.water.m3, c.water.cur), 3)} <span class="k">{t(lang, "per_m3")}</span></div><p class="k">{t(lang, "water_note")}</p>
@@ -80,10 +94,17 @@ const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: ti
     {c.lpg_cylinder && <section class="card" id="lpg-cylinder"><h2>{t(lang, "lpg_cyl_h")}</h2>
       <div class="big">{money(conv(c.lpg_cylinder.price, c.lpg_cylinder.cur))} <span class="k">{t(lang, "per_cylinder", { kg: c.lpg_cylinder.kg })}</span></div><p class="k">{t(lang, "lpg_cyl_note")}</p>
       <div class="k small">{t(lang, "costs_asof", { date: c.lpg_cylinder.period })} · {t(lang, "costs_source", { src: c.lpg_cylinder.src })}</div></section>}
+    {c.gas && <section class="card" id="gas"><h2>{t(lang, "gas_h")}</h2>
+      <div class="big">{money(conv(c.gas.kwh, c.gas.cur), 4)} <span class="k">{t(lang, "per_kwh")}</span></div><p class="k">{t(lang, "gas_note")}</p>
+      <p id="gas-price">{t(lang, "cs_gas_a", { country: name, gas: money(conv(c.gas.kwh, c.gas.cur), 4), period: c.gas.period, src: c.gas.src })}</p>
+      <div class="k small">{t(lang, "costs_asof", { date: c.gas.period })} · {t(lang, "costs_source", { src: c.gas.src })}</div></section>}
     {c.bigmac && <section class="card"><h2>{t(lang, "bigmac_h")}</h2>
       <div class="big">{new Intl.NumberFormat(loc, { style: "currency", currency: c.bigmac.cur, maximumFractionDigits: 2 }).format(c.bigmac.local)} <span class="k">≈ {usd(c.bigmac.usd)}</span></div><p class="k">{t(lang, "bigmac_note", { country: name })}</p>
       <div class="k small">{t(lang, "costs_asof", { date: c.bigmac.date })} · {t(lang, "costs_source", { src: "The Economist Big Mac index (CC BY 4.0)" })}</div></section>}
     {tailNotices.map((n) => <div class="stack" id={n.slug} set:html={n.html} />)}
+    {noticeRows.length > 0 && <section class="card" id="administered"><h2>{t(lang, "an_list_h", { country: name })}</h2>
+      <div class="tbl"><table><tbody>{noticeRows.map((r) => <tr id={`notice-${r.slug}`}><td>{r.label}</td><td class="n">{r.price}</td><td class="k">{r.season}</td></tr>)}</tbody></table></div>
+</section>}
     <section class="card faq"><h2>{t(lang, "faq_title")}</h2>
       {faq.map(([q, ans]) => <details><summary>{q}</summary><p>{ans}</p></details>)}
     </section>

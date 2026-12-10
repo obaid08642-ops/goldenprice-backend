@@ -2,6 +2,7 @@
 """Refreshes src/data/costs.json from free public sources (run monthly; see .github/workflows/costs.yml).
  - Big Mac price per country (The Economist, CC BY 4.0): local-currency price of one Big Mac
  - EU Weekly Oil Bulletin (European Commission): pump prices incl. taxes, EUR per 1000 L
+   (petrol95 / diesel / heating gas oil -> kerosene / LPG, all stored per litre)
  - Eurostat nrg_pc_204: household electricity price incl. taxes, EUR per kWh (band 2,500-4,999 kWh/yr)
 Nothing here is estimated; a country is only present when the source row exists."""
 import csv, io, json, re, sys, urllib.request, zipfile, datetime
@@ -35,12 +36,22 @@ try:
         return d
     rws = {int(n): cells(r) for n, r in re.findall(r'<row [^>]*r="(\d+)"[^>]*>(.*?)</row>', x, re.S)}
     date = (datetime.date(1899, 12, 30) + datetime.timedelta(days=int(rws[2]["A"]))).isoformat()
+    # Heating gas oil column: located by its header text in the header rows, never by a
+    # guessed column letter. If the bulletin layout changes and no header
+    # matches, kerosene is simply absent this run (hero falls back to
+    # benchmark labelling) and the warning says why — no silent mis-mapping
+    # of e.g. a per-tonne fuel-oil column into a per-litre price.
+    heat_col = next((col for rn in (1, 2, 3) for col, v in rws.get(rn, {}).items() if isinstance(v, str) and "heating" in v.lower()), None)
+    if not heat_col: print("oil bulletin: no heating-gas-oil header in rows 1-3; kerosene skipped", file=sys.stderr)
     for r in rws.values():
         cc = NAMES.get(str(r.get("A", "")).strip())
         if cc and isinstance(r.get("B"), float):
             f = {"cur": "EUR", "date": date, "src": "EU Weekly Oil Bulletin", "petrol95": round(r["B"] / 1000, 3)}
             if isinstance(r.get("C"), float): f["diesel"] = round(r["C"] / 1000, 3)
             if isinstance(r.get("G"), float): f["lpg"] = round(r["G"] / 1000, 3)
+            # EUR per 1000 L -> per litre; plausibility window rejects a
+            # mis-mapped column (heating gas oil runs ~EUR 500-3000/1000 L).
+            if heat_col and isinstance(r.get(heat_col), float) and 100 < r[heat_col] < 5000: f["kerosene"] = round(r[heat_col] / 1000, 3)
             out["fuel"][cc] = f
 except Exception as e: print("oil bulletin failed:", e, file=sys.stderr)
 # Eurostat household electricity (all taxes)

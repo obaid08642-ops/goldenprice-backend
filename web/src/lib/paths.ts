@@ -1,7 +1,7 @@
 import { COUNTRIES, langsFor, allLangsFor, type Country } from "../data/countries";
 import { LANG_CODES, absLangUrl, CURRENT_HOST, hostOf, type Lang } from "../data/languages";
 import { ASSETS } from "../data/assets";
-import { hasCosts } from "../data/costs";
+import { costsFor, hasCosts } from "../data/costs";
 import { hasCoins } from "../data/coins";
 export const SITE_NAME = "Radar Price"; // brand name; change here only
 export const SITE_NAME_AR = "رادار الأسعار";
@@ -11,12 +11,12 @@ export const url = (lang: Lang, cc: string, slug = "") => `/${lang}/${cc.toLower
 // Primary = the country's own languages + English: fully built (every page) and indexed.
 export const isPrimary = (lang: Lang, c: Country) => langsFor(c).includes(lang);
 // Other languages work in every country, but only for the lightweight pages (home + gold) and are noindex.
-// Lite countries (global price in local currency, no local retail data) only get their own languages + English, and only the precious-metal pages.
+// Lite countries (global price in local currency, no local retail data) only get their own languages + English, and only the precious-metal pages — plus the gasoline page when a verified multi-tier local fuel row exists (Venezuela), so every tier has a hero/FAQ surface.
 // Every country is built only in its own languages + English (keeps the site under the 20,000-file hosting limit and avoids thin duplicate pages).
 export const combos = () => COUNTRIES.flatMap((c) => LANG_CODES.filter((l) => isPrimary(l, c)).map((l) => ({ lang: l, country: c, primary: isPrimary(l, c) })));
 export const litePage = (slug: string) => slug === "" || ["gold", "rates", "calculators", "silver", "platinum", "palladium"].includes(slug);
 export const LIGHT_PAGES = ["", "gold"];
-export const pageExistsIn = (langs: Lang[], lang: Lang, c: Country, slug: string, assetSlugs: string[]) => slug === "costs" ? langs.includes(lang) && hasCosts(c.code) : slug === "coins" ? langs.includes(lang) && hasCoins(c.code) : c.lite && !litePage(slug) ? false : langs.includes(lang) ? (slug === "" || ["gold", "rates", "calculators", "compare"].includes(slug) || assetSlugs.includes(slug)) : LIGHT_PAGES.includes(slug);
+export const pageExistsIn = (langs: Lang[], lang: Lang, c: Country, slug: string, assetSlugs: string[]) => slug === "costs" ? langs.includes(lang) && hasCosts(c.code) : slug === "coins" ? langs.includes(lang) && hasCoins(c.code) : c.lite && !litePage(slug) && !(slug === "gasoline" && costsFor(c.code)?.fuel?.tiers?.length) ? false : langs.includes(lang) ? (slug === "" || ["gold", "rates", "calculators", "compare"].includes(slug) || assetSlugs.includes(slug)) : LIGHT_PAGES.includes(slug);
 export const pageExists = (lang: Lang, c: Country, slug: string, assetSlugs: string[]) => pageExistsIn(langsFor(c), lang, c, slug, assetSlugs);
 /** A language's home country in the combined (both-hosts) catalogue: the first
  * country whose own first language it is, else any country publishing it.

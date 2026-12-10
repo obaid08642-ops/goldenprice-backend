@@ -1,1316 +1,1333 @@
 {
- "ui": {
-  "today": "îro",
-  "updated": "Hate nûkirin {t}",
-  "updated_label": "Hate nûkirin",
-  "wl_title": "Lîsteya şopandinê",
-  "wl_add": "Li lîsteya şopandinê zêde bike",
-  "wl_remove": "Ji lîsteya şopandinê rake",
-  "wl_empty": "Tu hêj ti sermayeyê naşopînî. Rûpelekî buhayan veke û li stêrkê bide da ku li vir zêde bikî.",
-  "pwa_install": "Radar Price saz bike",
-  "pwa_install_line": "Sepanê li ekrana sereke zêde bike ji bo gihîştina bileztir.",
-  "dismiss": "Red bike",
-  "app_title": "Sepanê bistîne",
-  "app_sub": "Buhayên zindî, hişyarî û nexşe — rasterast li ser ekrana te ya sereke.",
-  "app_ios_steps": "Di Safari de, li îkona Parvekirinê bide, paşê li “Li Ekrana Sereke Zêde Bike”.",
-  "app_android_steps": "Di menuya gerokê de (⋮), li “Sepanê saz bike” an “Li ekrana sereke zêde bike” bide.",
-  "push_btn": "Min agahdar bike",
-  "push_note": "Dema buha ji armanca te derbas bû, em ê agahdariyekê bişînin vê amûrê. Hesab an jî e-name ne hewce ye.",
-  "push_saved": "Hişyarî hate tomarkirin. Dema buha ji armanca te derbas bû, em ê carekê vê amûrê agahdar bikin.",
-  "push_err": "Hişyarî nehate tomarkirin. Buhayê kontrol bike û dîsa biceribîne.",
-  "push_denied": "Agahdarî hatine astengkirin. Di mîhengên geroka xwe de destûrê bide agahdariyên vê malperê, paşê dîsa biceribîne.",
-  "push_unsupported": "Ev gerok agahdariyên amûrê piştgirî nake.",
-  "push_mine": "Hişyariyên amûra te",
-  "push_del": "Hişyariyê jê bibe",
-  "push_digest": "Kurteya buhayan a rojane",
-  "push_digest_note": "Her sibehekê agahdariyeke kurt bi buhayên ku tu dişopînî — an jî bi yên herî zêde yên rojê ger hêj hişyariyên te tune bin.",
-  "push_digest_title": "Kurteya te ya rojane",
-  "push_digest_body": "Buha niha: {items}",
-  "delayed": "Derengmayî",
-  "per": "ji bo her {u}",
-  "u_gram": "gram",
-  "u_ounce": "ons",
-  "u_kilo": "kîlo",
-  "u_tola": "tola",
-  "u_g10": "10 gram",
-  "u_ton": "tona metrîk",
-  "u_barrel": "bermîl",
-  "u_mmbtu": "MMBtu",
-  "u_gallon": "galon",
-  "u_bushel": "buşel",
-  "u_lb": "lîbre",
-  "u_cwt": "sedgiranî (cwt)",
-  "u_coin": "pereyê metalî",
-  "u_point": "xal",
-  "global_vs_local": "Buhaya cîhanî û herêmî",
-  "global_price": "Buhaya cîhanî",
-  "local_price": "Bihayê herêmî",
-  "benchmark_reference": "Pîvana cîhanî (komfiroşî) — ji bo referansê hatiye veguherandin",
-  "local_estimate": "Texmîna herêmî",
-  "est_retail": "Buhaya firotanê ya texmînkirî tevî mesrefa çêkirinê",
-  "est_note": "Tenê texmîn e. Bac, mesrefa çêkirinê û qezenc di nav dikanan de diguherin.",
-  "karat_title": "{a} li gorî eyarê",
-  "karat": "Eyar",
-  "purity": "Paqijî",
-  "price": "Buha",
-  "currencies_title": "Buhaya {a} bi diravên din",
-  "col_ounce": "Ji bo her onsê",
-  "col_gram": "Ji bo her gramekê",
-  "col_24h": "24 saet",
-  "col_7d": "7 roj",
-  "markets_title": "Metal, enerjî, çandinî û krîpto",
-  "markets_sub": "Buhayên zindî bi {cur}",
-  "list_title": "Buhayên metal, enerjî, kelûpel û krîptoyê li {country}",
-  "list_desc": "Buhayên zindî yên zêr, zîv, platîn, sifir, petrol, gaz, genim, qehwe, îndeksên borsayê, Bitcoin û hê bêtir bi {cur}.",
-  "alerts_title": "Hişyariyên buhayan",
-  "alerts_desc": "Dema buha gihîşt armanca te, li ser telefona xwe an bi e-nameyê were agahdarkirin.",
-  "alerts_cta": "Hişyariyê çêke",
-  "search_ph": "Bigere, mînak buhaya {a} li {country}…",
-  "search_btn": "Bigere",
-  "search_country": "Bigere Welat",
-  "r1d": "1R",
-  "r1w": "1H",
-  "r1m": "1M",
-  "r1y": "1S",
-  "r5y": "5S",
-  "rall": "Hemû",
-  "geo_ask": "Buhayên {country} bi {cur} werin nîşandan?",
-  "geo_yes": "Erê, biguherîne",
-  "geo_no": "Na, spas",
-  "footer_note": "Buha nîşander in û dibe ku dereng bin. Ev ne şîreta veberhênanê ye.",
-  "about": "Derbarê",
-  "privacy": "Siyaseta nepenîtiyê",
-  "contact": "Têkilî",
-  "theme": "Tema",
-  "language": "Ziman",
-  "country": "Welat",
-  "faq_title": "Pirsên ku gelek caran tên pirsîn",
-  "q1": "Buhaya {a} li {country} îro çend e?",
-  "a1": "Buhaya {a} li {country} îro {p} {cur} e ji bo her {u}. Ev buhaya spot a cîhanî ye ku bi rêjeya danûstandinê ya herî dawî hatiye veguherandin û her çend deqîqeyan tê nûkirin.",
-  "a1_bench": "Buhayê {a} yê ku ji bo {country} tê nîşandan pîvana cîhanî ya firotina komî ye ku bi rêjeya danûstandinê ya herî dawî hatiye veguherandin: {p} {cur} ji bo her {u}. Ev tenê hejmareke referansê ye, ne buhayê firotina herêmî ye, ku li herêmê tê diyarkirin.",
-  "a1_local": "Buhayê {a} li {country} îro {p} {cur} e ji bo her {u}. Ev buhayê herêmî yê piştrastkirî ye ji daneyên fermî yên buhayên herêmî; pîvana cîhanî, ku ji bo referansê hatiye veguherandin, li ser vê rûpelê cuda tê nîşandan.",
-  "q2": "Çima buhaya herêmî ji buhaya cîhanî cuda ye?",
-  "a2": "Dikan mesrefa çêkirinê, bac, gumrikên hawirdekirinê û qezenca firoşkar li ser buhaya spot a cîhanî zêde dikin, ji ber vê yekê buhaya firotanê li {country} bi gelemperî bilindtir e.",
-  "q3": "Buha çend caran tê nûkirin?",
-  "a3": "Buhayên bazarê yên zindî her çend deqîqeyan tên nûkirin. Buhayên ku xwarina wan a zindî tune ye bi destan tên nûkirin û dema nûkirina wan a dawî tê nîşandan.",
-  "cs_faq1_q": "Benzîn li {country} çend e?",
-  "cs_faq1_a": "Lîtrok benzîn (95 oktan) li {country} {petrol} e — nêzîkî {usd} dolarên Amerîkî. Ev hejmar ji {src} e, ji {date} ve, û bi rêjeya danûstandinê ya niha hatiye veguherandin.",
-  "cs_faq2_q": "Elektrîka malan li {country} çend e?",
-  "cs_faq2_a": "Malên li {country} bi navincî {elec} didin ji bo her kWh, tevî hemû bacan ({period}; çavkanî: {src}).",
-  "cs_faq3_q": "Big Mac li {country} çend e?",
-  "cs_faq3_a": "Big Mac-ek li {country} {price} e — nêzîkî {usd} dolarên Amerîkî (Îndeksa Big Mac a The Economist, {date}). Ev rêyeke sade ye ji bo berhevkirina mesrefa jiyanê di navbera welatan de.",
-  "cs_faq4_q": "Ev buha çend caran tên nûkirin?",
-  "cs_faq4_a": "Buhayên sotemenî, elektrîk û Big Mac hêdî diguherin, ji ber vê yekê her çend mehan tên nûkirin — û her hejmar tenê li cihê ku çavkaniyeke weşandî heye tê nîşandan, bi tarîx û çavkaniya xwe li ser vê rûpelê.",
-  "cn_faq1_q": "Nirxa zêrê pereyên metalî li {country} îro çend e?",
-  "cn_faq1_a": "Her pereyek li jor li gorî naveroka xwe ya zêrê paqij bi buhaya spot a zindî tê nirxandin. Gramek zêrê paqij îro li {country} {gram} e, û tablo giraniya zêrê paqij a her pereyî bi wê nirxê zêde dike.",
-  "cn_faq2_q": "Çima firoşkar ji nirxên li vir zêdetir dixwazin?",
-  "cn_faq2_a": "Nirxên li ser vê rûpelê tenê naveroka zêr dihesibînin, bi buhaya spot a zindî. Buhayên firoşkaran prîm, mesrefa çêkirinê û bacan zêde dikin, ji ber vê yekê bilindtir in.",
-  "cn_faq3_q": "Nirxa zêrê pereyekî çawa tê hesibandin?",
-  "cn_faq3_a": "Giraniya pereyî bi paqijiya wê tê zêdekirin da ku naveroka wê ya zêrê paqij bi gram derkeve, û ew giranî bi buhaya zêrê zindî ya her gramekê tê nirxandin.",
-  "rt_faq1_q": "Rêjeya danûstandina dolarê Amerîkî li {country} îro çend e?",
-  "rt_faq1_a": "Dolarekî Amerîkî îro bi rêjeya navîna bazarê {usd} {cur} e. Veguherînera li jor bi kar bîne da ku her mîqdarê di navbera diravên li ser vê rûpelê de biguherînî.",
-  "rt_faq2_q": "Rêjeya danûstandina navîna bazarê çi ye?",
-  "rt_faq2_a": "Ev xala navîn e di navbera buhayên kirîn û firotina diravêkî de li bazara cîhanî — rêjeya ku bank bi hev re bazirganiyê dikin. Bank û dikanên danûstandinê qezencekê zêde dikin, ji ber vê yekê rêjeya ku tu bi rastî distînî kêmtir bi feyde ye.",
-  "rt_faq3_q": "Ev rêjeyên danûstandinê çend caran tên nûkirin?",
-  "rt_faq3_a": "Rêjeyên danûstandinê yên li ser vê rûpelê rêjeyên navîna bazarê ne û her saetekê tên nûkirin.",
-  "cl_faq1_q": "Ez nirxa zêrê xwe li {country} çawa hesab bikim?",
-  "cl_faq1_a": "Giranî û eyarê di hesibandina zêrê ya li jor de binivîse. Ew zêrê te ji buhaya cîhanî ya zindî dinirxîne — niha {p} {cur} ji bo her {u} ji bo zêrê 24 eyar — li gorî paqijiya eyarê ku tu hildibijêrî tê pîvandin.",
-  "cl_faq2_q": "Zekata zêr û zîv çend e?",
-  "cl_faq2_a": "Zekat %2,5ê nirxê ye, dema zêrê te gihîşt nisaba 85 gramî — ji bo zîv 595 gram — û saleke heyvî li cem te ma. Hesibandina zekatê ya li jor wê ji buhayên îro hesab dike. Ev rêber e; ji bo rewşa xwe ji zanyarekî bipirse.",
-  "cl_faq3_q": "Çima dikanek ji nirxa hesibandinê kêmtir pêşniyar dike?",
-  "cl_faq3_a": "Hesibandin li ser buhaya spot a cîhanî ye. Dikan ji bo zêrê bikarhatî ji vê kêmtir didin, ji ber ku mesrefa çêkirinê û qezenca xwe jê kêm dikin.",
-  "title": "Buhaya {a} li {country} îro | ji bo her {u} bi {cur}",
-  "desc": "Buhaya zindî ya {a} li {country} bi {cur}: ji bo her gram, ons û kîloyê, nexşeya buhayê û buhaya cîhanî û herêmî. Her çend deqîqeyan tê nûkirin.",
-  "title_idx": "Îndeksa {a} îro | nirx û nexşeya zindî",
-  "desc_idx": "Nirxa zindî ya îndeksa {a}, guherîna rojane û nexşeya buhayê. Her çend deqîqeyan tê nûkirin.",
-  "history_note": "Dîrok ji girtinên rojane tê çêkirin.",
-  "unit_label": "Yekîne",
-  "sample_note": "Daneyên nimûne",
-  "nav_all": "Bazar",
-  "nav_rates": "Dirav",
-  "nav_calc": "Hesibandin",
-  "cat_precious": "Metalên hêja",
-  "cat_industrial": "Metalên pîşesaziyê",
-  "cat_energy": "Enerjî",
-  "cat_agri": "Çandinî",
-  "cat_index": "Îndeksên borsayê",
-  "cat_crypto": "Krîpto",
-  "bars_title": "Kulçeyên zêr û pereyên {a}: buhaya kirîn û firotinê bi {cur}",
-  "bar_size": "Mezinahî",
-  "bar_buy": "Kirîna ji firoşkar",
-  "bar_sell": "Firotina paşve",
-  "bar_prem": "Prîma li ser spotê",
-  "bars_note": "Buhayên firoşkar ên asayî li ser bingeha buhaya cîhanî û prîma asayî. Buhayên rastîn li gorî dikan û rojê diguherin.",
-  "used_title": "{a} yê bikarhatî û xurde: buhaya vegerandinê ji bo her gramekê bi {cur}",
-  "used_note": "Zêrên bikarhatî bi gelemperî ji buhaya nû kêmtir tên vegerandin. Ev texmînên asayî ne.",
-  "used_col": "Vegerandina ji bo her gramekê",
-  "ladder_title": "Kulçeyên {a} li gorî giraniyê: nirxa helandinê û buhaya dikanê ya texmînkirî bi {cur}",
-  "shop_title": "Kirîna nû û firotina {a} yê bikarhatî: buhayên dikanê ji bo her gramekê bi {cur}",
-  "gp_title": "Buhayê grama zêr li bazara herêmî li {country}",
-  "gp_board": "Buhayê bazara herêmî",
-  "gp_diff": "Cudahî li gorî buhayê spot",
-  "gp_note_excl": "Buhayên bazarê {term} — xerca çêkirinê ya ku dikan li her perçeyê zêde dikin — û bacê nagirin. Cudahî buhayê bazarê bi buhayê gramê yê ji buhayê spot ê îro hatiye hesabkirin re dide ber hev.",
-  "gp_note_incl": "Buhayên bazarê {term} (xerca çêkirinê) digirin. Cudahî buhayê bazarê bi buhayê gramê yê ji buhayê spot ê îro hatiye hesabkirin re dide ber hev.",
-  "gp_range": "{term} ya asayî: {range}.",
-  "gp_faq_q": "Buhayê grama zêr li bazara herêmî li {country} çend e?",
-  "gp_faq_a": "Buhayê bazarê yê grama zêrê {k}K li {country} di {date} de {p} {cur} e ({src}), berî {term} û bacê.",
-  "cs_fuel_q": "Buhaya {fuel} li {country} çend e?",
-  "cs_fuel_a": "Lîtreyek {fuel} li {country} {price} e — nêzîkî {usd} dolarên Amerîkî. Hejmar ji {src} ye, heta {date}, bi rêjeya danûstandinê ya niha hatiye guhertin.",
-  "cs_fuel_h": "Buhayên sotemeniyê li {country} li gorî cureyê",
-  "an_title": "Buhaya fermî ya birêkûpêk a {asset} li {country}",
-  "an_line": "{label}: {price} {cur} ji bo her {unit} ({season}). Çavkanî: {src}, {date}.",
-  "an_note": "Ev buhayeke birêkûpêk e ku desthilatdaran danîne, ne buhaya bazarê ye. Pîvana gerdûnî ya li jor referanseke firotina kom e ku ji bo berawirdkirinê hatiye guhertin; ne buhaya li {country} ye.",
-  "an_faq_q": "Buhaya fermî ya {asset} li {country} çi ye?",
-  "u_quintal": "kîntal (100 kg)",
-  "u_ardeb": "erdeb (150 kg)",
-  "kerosene": "Gaz",
-  "est_median_making": "Bingeha texmîna cîhanî: mesrefa çêkirinê ya navincî %{p}.",
-  "est_median_used": "Bingeha texmîna cîhanî: erzaniya zêrê bikarhatî ya navincî %{p}.",
-  "est_size_note": "Mezinahiyên ku prîma wan a lêkolînkirî tune ye (nîv ons, tola) tenê nirxa helandinê nîşan didin.",
-  "rates_title": "Rêjeyên danûstandinê li hember {cur}",
-  "rates_sub": "Rêjeyên navîna bazarê, her saetekê tên nûkirin",
-  "rates_desc": "Rêjeyên danûstandinê yên zindî yên diravên sereke yên cîhanê li hember {cur}, tevî veguherînereke diravan.",
-  "curr_title": "Rêjeyên danûstandinê yên zindî — Hemû 166 dirav li hember USD",
-  "curr_desc": "Rêjeyên danûstandinê yên zindî yên hemû 166 diravan li hember dolarê Amerîkî, tevî veguherînera diravan.",
-  "mg_add": "Add a holding",
-  "mg_asset": "Metal",
-  "mg_bar": "bar",
-  "mg_buy_cur": "Purchase currency",
-  "mg_buy_date": "Purchase date (optional)",
-  "mg_buy_price": "Purchase price (optional)",
-  "mg_cancel": "Cancel",
-  "mg_cost_unknown": "No purchase price recorded",
-  "mg_delete": "Delete",
-  "mg_desc": "Track your gold, silver, platinum and palladium holdings at live prices: total value, purchase cost and gain or loss. Stored only on your device — no account, nothing uploaded.",
-  "mg_display_cur": "Show values in",
-  "mg_edit": "Edit",
-  "mg_empty": "No holdings yet. Add your first piece of gold or silver above to see what it is worth today.",
-  "mg_export": "Export",
-  "mg_gain": "Gain / loss",
-  "mg_holdings": "Your holdings",
-  "mg_import": "Import",
-  "mg_import_err": "That file could not be read as a My Gold export.",
-  "mg_karat": "Karat",
-  "mg_label": "Label (optional)",
-  "mg_label_ph": "e.g. Grandma's bracelet",
-  "mg_melt_note": "Values use the live melt (spot) price, before dealer premiums, making charges and taxes.",
-  "mg_nav": "My Gold",
-  "mg_partial": "Some prices are unavailable, so the total covers {n} of {m} holdings.",
-  "mg_preset": "Coin / bar",
-  "mg_preset_custom": "Custom weight",
-  "mg_prices_link": "See today's shop prices for your country",
-  "mg_privacy": "Private by design: your holdings are stored only in this browser on this device. Nothing is sent to our servers and there is no account.",
-  "mg_ratio": "Gold : silver value ratio",
-  "mg_save": "Save holding",
-  "mg_tag": "What is your gold worth today? Add the pieces you own and see their live value, what you paid, and your gain or loss — updated every minute.",
-  "mg_title": "My Gold — Live Value of Your Gold & Silver Holdings",
-  "mg_total_cost": "Purchase cost",
-  "mg_total_value": "Total value",
-  "mg_unavailable": "Price unavailable",
-  "mg_unit_g": "grams",
-  "mg_unit_oz": "troy ounces",
-  "mg_weight": "Weight",
-  "rates_page_title": "Rêjeyên danûstandina diravan û veguherîner li {country}",
-  "conv_title": "Veguherînera diravan",
-  "conv_amount": "Mîqdar",
-  "conv_from": "Ji",
-  "conv_to": "Bo",
-  "conv_result": "{amount} {from} = {value} {to}",
-  "calc_page_title": "Hesibandina zêr û hesibandina zekatê li {country}",
-  "calc_page_desc": "Nirxa zêrê xwe li gorî giranî û eyarê bi {cur} hesab bike, û zekata zêr û zîv bi buhayên îro kontrol bike.",
-  "calc_title": "Hesibandina nirxa zêr",
-  "calc_weight": "Giranî",
-  "calc_unit": "Yekîne",
-  "calc_karat": "Eyar",
-  "calc_value": "Nirxa texmînkirî",
-  "calc_note": "Li ser bingeha buhaya cîhanî. Dikan ji bo zêrê bikarhatî ji vê kêmtir didin.",
-  "scrap_title": "Hesibandina zêrê xurde",
-  "scrap_discount": "Erzaniya firoşkar %",
-  "scrap_melt": "Nirxa helandinê",
-  "tax_title": "Hesibandina bac û gumrika zêr",
-  "tax_type": "Cureyê kelûpelê",
-  "tax_bullion": "Kulçe (kulçe û pere)",
-  "tax_jewelry": "Zêrên xemlê",
-  "tax_duty": "Gumrika hawirdekirinê",
-  "tax_vat": "KDV / GST",
-  "tax_total": "Tevahî tevî bacan",
-  "tax_nodata": "Ji bo vê hilbijartinê hêj daneyên bacê yên lêkolînkirî tune ne.",
-  "vat_title": "Hesabkera VAT",
-  "vat_rate": "Rêjeya VAT %",
-  "vat_mode": "Cureya bihayê",
-  "vat_incl": "VAT tê de ye",
-  "vat_excl": "VAT tê de nîne",
-  "vat_net": "Biha bê VAT",
-  "vat_gross": "Biha bi VAT",
-  "zakat_title": "Zekata zêr û zîv",
-  "zakat_nisab_gold": "Nisaba zêr (85 gram)",
-  "zakat_nisab_silver": "Nisaba zîv (595 gram)",
-  "zakat_gold_g": "Zêrê te, bi gram (hevwateya 24 eyar)",
-  "zakat_silver_g": "Zîvê te, bi gram",
-  "zakat_due": "Zekata ku tê dayîn (%2,5)",
-  "zakat_note": "Zekat li ser malê ku saleke heyvî li jor nisabê maye tê dayîn. Ev rêber e, ji bo rewşa xwe ji zanyarekî bipirse.",
-  "zakat_below": "Li jêr nisabê ye: li ser vê mîqdarê zekat nayê dayîn.",
-  "related_title": "Lêgerînên populer",
-  "retail_basis": "Li ser bingeha {n} çavkaniyên herêmî, di {d} de hatine kontrolkirin.",
-  "u_share": "hisse",
-  "u_rate": "rêje",
-  "u_mbf": "1.000 lingên textê",
-  "cat_stock": "Hisse",
-  "cat_forex": "Cotên diravan",
-  "cat_construction": "Materyalên avahîsaziyê",
-  "perf_title": "Performans",
-  "p_7d": "1 hefte",
-  "p_30d": "1 meh",
-  "p_90d": "3 meh",
-  "p_ytd": "Ji serê salê ve",
-  "p_1y": "1 sal",
-  "p_5y": "5 sal",
-  "range52": "Rêjeya 52 hefteyan",
-  "ath": "Ya herî bilind di daneyên me de",
-  "atl": "Ya herî nizm di daneyên me de",
-  "since": "Dîrok ji {d} ve",
-  "about_title": "Derbarê {a}",
-  "drivers_title": "Çi buhayê dihejîne",
-  "uses_title": "Ji bo çi tê bikaranîn",
-  "source_note": "Çavkanî: {s}. Buha nîşander in û dibe ku dereng bin.",
-  "about_stock": "Hisseyên {a} bi {c} tên nirxandin. Rûpel buhaya derengmayî ya herî dawî, guherîna îro û ya demên dirêjtir, û heman buhayê ku veguherî diravên din nîşan dide.",
-  "about_forex": "{a} nîşan dide ku yekîneyek ji diravê yekem çend ji diravê duyem dikire. Rêje bi rêjeyên faîzê, enflasyon, bazirganî û nûçeyên aborî yên her du welatan dihejîn.",
-  "about_crypto": "{a} diravêkî krîpto ye. Buhaya wê bi bazirganiya li borsayan li dora saetê tê destnîşankirin û dikare bi lez biguhere. Rûpel buhaya zindî, guherîna li ser demên cuda û buhayê bi diravên din nîşan dide.",
-  "about_commodity": "{a} kelûpelekî bazirganî ye. Buhaya wê li gorî dabînkirin, daxwaz, hewa, dirav û nûçeyan diçe. Rûpel buhaya herî dawî, guherîna li ser demên cuda û buhayê bi diravên din nîşan dide.",
-  "about_index": "{a} performansa selikeke hisseyan dipîve. Nirx bi xalên îndeksê ye û bi buhayên hisseyên şîrketên wê dihejîne.",
-  "tail_list_title": "Hisse, krîpto, cotên diravan û kelûpelên bêtir",
-  "tail_list_desc": "Buhayên zindî yên hisseyên cîhanî, diravên krîpto yên bêtir, cotên diravan û kelûpelên zêde, bi nexşe û performansê.",
-  "tail_title": "Buhaya {a} îro | nirx û nexşeya zindî",
-  "tail_desc": "Buhaya zindî ya {a} bi nexşe û performansa 1 hefte, 1 meh, 1 sal û bêtir. Her çend deqîqeyan tê nûkirin.",
-  "nav_dev": "Pêşvebir",
-  "nav_compare": "Berhevdan",
-  "terms": "Mercên bikaranînê",
-  "disclaimer": "Daxuyaniya berpirsiyariyê",
-  "cookies": "Siyaseta cookieyan",
-  "developers": "API ji bo pêşvebiran",
-  "alert_title": "Hişyariya buhayê bistîne",
-  "alert_email": "E-nameya te",
-  "alert_target": "Buhaya armanc ({cur})",
-  "alert_above": "Li jor derbas dibe",
-  "alert_below": "Li jêr dikeve",
-  "alert_dir": "Araste",
-  "alert_submit": "Hişyariyê çêke",
-  "alert_ok": "Hişyarî hate tomarkirin. Dema buha ji armanca te derbas bû, em ê carekê bi e-nameyê te agahdar bikin.",
-  "alert_err": "Hişyarî nehate tomarkirin. E-name û buhayê kontrol bike û dîsa biceribîne.",
-  "alert_privacy": "Em e-nameya te tenê ji bo şandina vê hişyariyê bi kar tînin.",
-  "contact_title": "Peyamekê ji me re bişîne",
-  "contact_name": "Navê te",
-  "contact_email": "E-nameya te",
-  "contact_msg": "Peyam",
-  "contact_send": "Bişîne",
-  "contact_ok": "Spas. Peyama te hate şandin.",
-  "contact_err": "Peyam nehate şandin. Ji kerema xwe paşê dîsa biceribîne.",
-  "dev_title": "API ya buhayan a belaş",
-  "dev_desc": "Buhayên me di sepana an malpera xwe de bi kar bîne. Mifteyên belaş her sermayeya ku em dişopînin digirin û mehane bi 150 daxwazan ve sînordar in. Ji kerema xwe malperê binav bike.",
-  "dev_endpoints": "Xalên dawî (endpoint)",
-  "dev_request": "Mifteyeke API ya belaş bistîne",
-  "dev_email": "E-nameya te",
-  "dev_purpose": "Tu yê çi ava bikî?",
-  "dev_get": "Mifteyê bistîne",
-  "dev_key": "Mifteya API ya te (niha tomar bike, tenê carekê tê nîşandan)",
-  "dev_err": "Mifte nehate çêkirin. E-nameyê kontrol bike û dîsa biceribîne.",
-  "dev_usage": "Mifteyê di sernivîsa x-api-key de bişîne.",
-  "cmp_title": "Du sermayeyan berhev bike",
-  "cmp_a": "Sermayeya yekem",
-  "cmp_b": "Sermayeya duyem",
-  "cmp_ratio": "Rêje (ya yekem parî ya duyem)",
-  "cmp_now": "Niha",
-  "cmp_desc": "Her du sermayeyan berhev bike: rêjeya di navbera wan de bi demê re, mînak rêjeya zêr û zîv.",
-  "cmp_page_title": "Buha û rêjeyan li {country} berhev bike",
-  "roi_title": "Hesibandina qezencê",
-  "roi_buy": "Buhaya kirînê",
-  "roi_amount": "Mîqdar",
-  "roi_now": "Buhaya niha",
-  "roi_profit": "Qezenc an ziyan",
-  "roi_pct": "Veger",
-  "units_title": "Veguherînera yekîneyan",
-  "units_value": "Nirx",
-  "units_from": "Ji",
-  "units_to": "Bo",
-  "calc_tools_desc": "Hesibandinên ji bo nirxa zêr, zekat, qezenc û yekîneyan.",
-  "nav_costs": "Mesref",
-  "costs_title": "Mesrefa jiyanê li {country}: buhayên sotemenî, elektrîk û Big Mac",
-  "costs_desc": "Buhayên herî dawî yên pompê, tarîfeya elektrîka malan û buhaya Big Mac li {country}, bi {cur}, bi çavkaniyan.",
-  "fuel_h": "Buhayên sotemeniyê",
-  "petrol95": "Benzîn (95 oktan)",
-  "diesel": "Mazot",
-  "lpg": "LPG (otogaz)",
-  "per_litre": "ji bo her lîtroyê",
-  "elec_h": "Elektrîka malan",
-  "elec_note": "Buhaya navincî ya malan ji bo her kWh tevî hemû bacan",
-  "water_h": "Ava malan",
-  "per_m3": "ji bo her metreya kûbî (m³)",
-  "water_note": "Tarîfa niştecihbûnê ya weşandî ji bo her metreya kûbî; bingeh (blok, kanalîzasyon, bac) di rêza çavkaniyê de hatiye binavkirin",
-  "cs_water_q": "Ava malan li {country} çend e?",
-  "cs_water_a": "Malên li {country} {water} didin ji bo her metreya kûbî bi tarîfa niştecihbûnê ya weşandî ({period}; çavkanî: {src}).",
-  "lpg_cyl_h": "Şûşeya gaza pijandinê LPG",
-  "per_cylinder": "ji bo her şûşeya {kg} kg",
-  "lpg_cyl_note": "Buhaya weşandî ji bo şûşeyeke dagirtinê ya mezinahiya hatî gotin; depoyît û radestkirin dibe ku zêde bin",
-  "cs_lpgcyl_q": "Şûşeyeke LPG li {country} çend e?",
-  "cs_lpgcyl_a": "Şûşeyeke LPG ya {kg} kg li {country} bi buhaya weşandî {price} e ({period}; çavkanî: {src}).",
-  "per_kwh": "ji bo her kWh",
-  "bigmac_h": "Buhaya Big Mac",
-  "bigmac_note": "Big Mac-ek li {country}, rêyeke sade ji bo berhevkirina mesrefa jiyanê",
-  "costs_asof": "Dane ji {date} ve",
-  "costs_source": "Çavkanî: {src}",
-  "costs_note": "Ev hejmar hêdî diguherin, her çend mehan tên nûkirin û tenê li cihê ku çavkaniyeke weşandî heye tên nîşandan.",
-  "u_sheet": "pel",
-  "u_m3": "metre kûp",
-  "nav_coins": "Pere û yekîne",
-  "coins_title": "Pereyên zêr û yekîneyên li {country}: nirxa naveroka zêr",
-  "coins_desc": "Nirxa naveroka zêr a pereyên populer û yekîneyên zêr ên herêmî li {country}, bi {cur}, li ser bingeha buhaya zêrê zindî.",
-  "coin_weight": "Giranî",
-  "coin_fine": "Paqijî",
-  "coin_pure": "Zêrê paqij",
-  "coin_value": "Nirxa zêr",
-  "coins_note": "Tenê naveroka zêr, bi buhaya spot a zindî. Buhayên firoşkaran prîm, mesrefa çêkirinê û bacan zêde dikin, ji ber vê yekê bilindtir in.",
-  "fc_title": "Pêşbîniya buhaya zêr",
-  "fc_desc": "Bankên mezin ji bo buhaya zêr çi pêşbînî dikin: her armanca weşandî bi çavkanî û tarîxa xwe, tevgera texmînkirî ji buhaya îro, û rêjeya 52 hefteyan a zêr.",
-  "fc_table": "Pêşbîniyên buhaya zêr ên bankan",
-  "fc_bank": "Bank",
-  "fc_target": "Armanc",
-  "fc_horizon": "Asû",
-  "fc_published": "Hate weşandin",
-  "fc_implied": "Tevgera texmînkirî",
-  "fc_current": "Buhaya zêr îro",
-  "fc_note": "Pêşbînî texmîna weşanger e li gorî pêşmercên wê yên diyarkirî, ne soz e. Bank di nav salê de van armancan diguherînin, û guherîn beşek ji wêneyê ne.",
-  "fc_context": "Zêr di çarçoveyê de",
-  "fc_hi52": "Ya herî bilind a 52 hefteyan",
-  "fc_lo52": "Ya herî nizm a 52 hefteyan",
-  "fc_ath": "Ya herî bilind a hemû deman",
-  "fc_ytd": "Îsal",
-  "fc_source": "Çavkanî",
-  "fc_drivers": "Pêşbînî li ser çi ne",
-  "fc_h_end2026": "Dawiya 2026",
-  "fc_h_q42026": "Navincîya çaryeka 4emîn a 2026",
-  "fc_h_end2027": "Dawiya 2027",
-  "fc_h_h22026": "Nîva duyem a 2026",
-  "fc_faq1_q": "Pêşbîniya buhaya zêr ji bo 2026 çi ye?",
-  "fc_faq1_a": "Pêşbîniyeke yekane tune ye. Bankên ku li jor tên şopandin ji bo dawiya 2026 armancên ji {low} heta {high} dolarên Amerîkî ji bo her onsekê diweşînin, her yek li gorî pêşmercên cuda yên li ser kirîna bankên navendî, rêjeyên faîzê û dolarê.",
-  "fc_faq2_q": "Pêşbîniyên bankan ên zêr rast derdikevin?",
-  "fc_faq2_a": "Bi gelemperî ne tam. Di 2025 de armancên bankan ên weşandî li jêr cihê ku zêr bi rastî salê bi dawî kir bûn. Her armancê wekî senaryoya bankekê bihesibîne, û temaşe bike ka ew çawa tê guherandin.",
-  "dv_title": "API ya buhayan a belaş ji bo zêr, metal, krîpto, kelûpel, hisse û diravan",
-  "dv_desc": "API ya JSON a belaş û bi pere bi buhayên zindî û dîroka 5 salan ji bo zêr, zîv, metalên pîşesaziyê, petrol, çandinî, 39 diravên krîpto, hisse, îndeks û 166 diravan. Di deqîqeyekê de mifteyeke belaş bixwaze.",
-  "dv_intro": "Buhayên me di sepana xwe, tabloya xwe, botê xwe an malpera xwe de bi kar bîne. JSON li ser HTTPS, 5 sal dîroka rojane, 166 dirav. Li jêr mifteyeke belaş bixwaze; planên bi pere sînoran bilind dikin, û Pro, Business û Local her kategoriyê vedikin — tevî buhayên pîşesazî, çandinî, hisse û îndeksê yên ku piraniya APIyan nafiroşin.",
-  "dv_baseurl": "URL ya bingehîn",
-  "dv_spec": "Taybetmendiya OpenAPI",
-  "dv_plans": "Plan",
-  "dv_plan": "Plan",
-  "dv_price": "Buha",
-  "dv_reqmo": "Daxwaz / meh",
-  "dv_permin": "Di deqîqeyê de",
-  "dv_assets_col": "Sermaye",
-  "dv_maxage": "Temenê daneyê yê herî zêde",
-  "dv_free_word": "Belaş",
-  "dv_scope_starter": "Metalên hêja, krîpto, enerjî û dirav",
-  "dv_scope_local": "Hemû sermaye + buhayên herêmî li gorî welatan",
-  "dv_scope_all": "Hemû sermaye",
-  "dv_plans_note": "Buha bi dolarên Amerîkî mehane ne û dikarin biguherin. Mifteyên belaş hewceyî pejirandinê ne; mifteyên bi pere piştî piştrastkirina dayînê bixweber çalak dibin. Ji bo sînorên şîrketî an bilindtir:",
-  "dv_app_note": "Planên bi pere di nav sepanê de nayên firotin. Ji bo abonebûn an nûkirinê, rûpela pêşvebiran li ser malpera me veke — plana te û mifteya te ya API li wir tam heman in.",
-  "dv_app_btn": "Malperê veke",
-  "dv_contact_us": "bi me re têkilî dayne",
-  "dv_getkey": "Mifteyekê bistîne",
-  "dv_email": "E-name",
-  "dv_plan_label": "Plan",
-  "dv_free_approval": "(belaş, hewceyî pejirandinê ye)",
-  "dv_paywith": "Bi çi bide",
-  "dv_card": "Kart / PayPal (li cîhanê)",
-  "dv_crypto": "Krîpto (USDT, BTC, ETH...)",
-  "dv_need": "Tu çi hewce dikî?",
-  "dv_everything": "Her tişt",
-  "dv_syms_label": "An sermayeyên taybet (sembolên bi vîrgulan cuda, mînak GOLD, SILVER, BTC)",
-  "dv_purpose": "Tu yê çi ava bikî? (vebijarkî)",
-  "dv_req_free": "Mifteya belaş bixwaze",
-  "dv_continue": "Ber bi dayînê ve bidomîne",
-  "dv_your_request": "Daxwaza te",
-  "dv_req_id": "Nasnameya daxwazê",
-  "dv_status_code": "Koda rewşê",
-  "dv_check": "Rewşê kontrol bike",
-  "dv_approved": "Hate pejirandin. Mifteya te ya API:",
-  "dv_pending": "Li benda pejirandinê ye. Nasnameya daxwaza xwe {id} û koda rewşa xwe {token} tomar bike da ku paşê kontrol bikî.",
-  "dv_awaiting": "Li benda piştrastkirina dayînê ye. Piştî deqîqeyekê dîsa kontrol bike.",
-  "dv_rejected": "Hate redkirin. {note}",
-  "dv_status": "Rewş: {status}",
-  "dv_notfound": "Nehat dîtin. Nasname û kodê kontrol bike.",
-  "dv_received": "Daxwaz hate wergirtin.",
-  "dv_wrong": "Tiştek şaş çû. Ji kerema xwe dîsa biceribîne.",
-  "dv_quick": "Destpêka bilez",
-  "dv_endpoint": "Xala dawî (endpoint)",
-  "dv_returns": "Vedigerîne",
-  "dv_ep_overview": "Buhaya herî dawî, guherîna rojane, performans (1 hefte heta 5 sal), rêjeya 52 hefteyan û ya hemû deman, û nexşeya piçûk a 7 rojan ji bo her sermayeya di çarçoveya te de",
-  "dv_ep_chart": "Dîroka rojane (nirx, vebûn, bilind, nizm)",
-  "dv_ep_rates": "166 rêjeyên diravan li hember USD, her saetekê tên nûkirin",
-  "dv_ep_symbols": "Her sembol û gelo mifteya te wê digire",
-  "dv_ep_usage": "Plana te, çarçoveya te û bikaranîna te ya îro",
-  "dv_headers_note": "Sernivîsên li ser her bersivê: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Li ser sînorê tu HTTP 429 distînî. Ji kerema xwe bersivan tomar bike (cache) û malperê binav bike.",
-  "dv_supported": "Sermayeyên piştgirîkirî",
-  "dv_faq_title": "Pirsên ku gelek caran tên pirsîn",
-  "dv_cat_precious": "Metalên hêja (zêr, zîv, platîn, paladyûm)",
-  "dv_cat_industrial": "Metalên pîşesaziyê (sifir, nîkel, zinc, lîtyûm...)",
-  "dv_cat_energy": "Enerjî (petrol, gaz, sotemenî)",
-  "dv_cat_agri": "Çandinî (genim, qehwe, şekir...)",
-  "dv_cat_crypto": "Diravên krîpto",
-  "dv_cat_stock": "Hisse",
-  "dv_cat_index": "Îndeksên borsayê",
-  "dv_cat_forex": "Cotên diravan",
-  "dv_k_precious": "metalên hêja",
-  "dv_k_industrial": "metalên pîşesaziyê",
-  "dv_k_energy": "enerjî",
-  "dv_k_agri": "çandinî",
-  "dv_k_crypto": "diravên krîpto",
-  "dv_k_stock": "hisse",
-  "dv_k_index": "îndeks",
-  "dv_k_forex": "cotên diravan",
-  "dv_faq1_q": "API ya buhayan bi rastî belaş e?",
-  "dv_faq1_a": "Erê. Plana Belaş her sermayeya ku em dişopînin digire — tevî kelûpelên dûrdirêj ên ku piraniya APIyên buhayan qet nagirin — bi 150 daxwazan mehane. Mifteyên belaş bi destan tên pejirandin, bi gelemperî di nav rojekê de, û em ji te dixwazin ku tu malperê binav bikî.",
-  "dv_faq2_q": "Dane çend teze ne?",
-  "dv_faq2_a": "Pêşeroj (futures), hisse û îndeks nêzîkî her 15 deqîqeyan, krîptoya mezin hema hema di dema rast de, û hin metalên pîşesaziyê her çend saetan tên nûkirin. Ti plan daneyên tik-bi-tik pêşkêş nake. Her bersiv dema nûkirinê digire.",
-  "dv_faq3_q": "Kîjan sermaye tên girtin?",
-  "dv_faq3_a": "{n} sermaye: {list}, tevî rêjeyên danûstandinê ji bo 166 diravan.",
-  "dv_faq4_q": "Planên bi pere çawa dixebitin?",
-  "dv_faq4_a": "Planekê û kategoriyên ku tu hewce dikî hilbijêre, bi kartê (li cîhanê) an bi krîpto bide, û dema dayîn hate piştrastkirin mifteya te bixweber çalak dibe.",
-  "dv_faq5_q": "Ez dikarim li şûna buhayên cîhanî buhayên dikanên herêmî bistînim?",
-  "dv_faq5_a": "Erê — plana Local daneyên firotanê yên her welatekî bi /v1/local zêde dike: bacên zêr û zîv, gumrikên hawirdekirinê, mesrefên çêkirinê û prîmên kulçeyan, her yek bi çavkaniya xwe ya fermî û tarîxa piştrastkirinê, ji bo welatên ku tu hildibijêrî. Piraniya van welatan ji aliyê ti APIyeke din ve nayên firotin.",
-  "dv_faq6_q": "Ez dikarim daneyên dîrokî bistînim?",
-  "dv_faq6_a": "Erê, dîroka rojane heta nêzîkî 5 salan ji bo piraniya sermayeyan bi /v1/chart.",
-  "nw_title": "Nûçeyên bazarê û kurteya rojane",
-  "nw_desc": "Kurteya bazarê ya rojane ku ji buhayên zindî, pêşbîniyên bankan ên zêr, û sernivîsên Encûmena Zêr a Cîhanê, LBMA û Enstîtuya Zîv tê hesibandin.",
-  "nw_brief_h": "Kurteya bazarê ya îro",
-  "share_btn": "Parve bike",
-  "brief_movers": "Yên herî zêde dihejin",
-  "card_visit": "Serdana Radar Price bike",
-  "card_browse": "Hemû buhayên zindî bibîne",
-  "nw_brief_sub": "Ji daneyên buhayê yên me tê hesibandin — bê nêrîn, tenê hejmar.",
-  "nw_targets_h": "Pêşbîniyên bankan ên zêr",
-  "nw_targets_sub": "Bankên mezin ji bo zêr çi li bendê ne — bi çavkanî û tarîxan tê şopandin.",
-  "nw_targets_link": "Rûpela pêşbîniyê ya tevahî",
-  "nw_news_h": "Ji pîşesaziyê",
-  "nw_news_sub": "Sernivîsên ji Encûmena Zêr a Cîhanê, LBMA û Enstîtuya Zîv, her yek bi çavkaniya xwe ve girêdayî.",
-  "nw_source": "Çavkanî",
-  "nw_empty": "Sernivîs niha tune ne — ji kerema xwe piştî demeke kurt dîsa kontrol bike.",
-  "nw_updated": "Hate nûkirin {t}",
-  "ct_line": "Xêz",
-  "ct_candles": "Mûm",
-  "chart_expand": "Nexşeyê fireh bike",
-  "chart_close": "Ji ekrana tevahî derkeve",
-  "hist_title": "Dîroka buhayê",
-  "hist_date": "Tarîx",
-  "hist_close": "Girtin",
-  "hist_change": "Guherîn",
-  "cat_more": "Bêtir nîşan bide",
-  "cat_less": "Kêmtir nîşan bide",
-  "app_dl_cta": "Sepanê dakêşîne — li vir bide",
-  "app_dl_pc": "Ji bo vê kompîturê",
-  "app_dl_phone": "Guhertoya mobîl",
-  "app_dl_pc_steps": "Ji bo sazkirina li ser vê kompîturê: menuya geroka xwe veke û “Sepanê saz bike” hilbijêre — an li îkona sazkirinê ya li dawiya rastê ya barika navnîşanê bide.",
-  "app_dl_qr": "Kameraya telefona xwe ber bi kodê ve bike da ku sepanê bistînî",
-  "methodology": "Metodolojî û çavkaniyên daneyan",
-  "spec_title": "Taybetmendiyên bazar û peymanê",
-  "spec_venue": "Bors û cihê bazirganiyê",
-  "spec_size": "Mezinahiya peymanê",
-  "spec_hours": "Saetên bazirganiyê",
-  "idxfx_title": "{a} bi pereyên din",
-  "idxfx_note": "Bi xalan tê nirxandin. Bi rêjeya danûstandinê ya zindî hatiye veguheztin: 1 USD = {r}.",
-  "ni_hma_title": "Bihayê referansê yê HMA/HPM yê nîkelê yê Endonezyayê",
-  "ni_hma_note": "Wezareta ESDM ya Endonezyayê bihayê referansê yê HMA/HPM ji bo nîkelê mehê du caran, ji navînên bihayên LME tê hesabkirin, diyar dike. Ev rûpel bihayê zindî yê li ser bingeha LME nîşan dide: ji bo her {u} {p} {cur}.",
-  "pt_med_title": "Platîna bijîşkî û diranan",
-  "pt_med_note": "Platîna bijîşkî alyaja platînê ye ku di diransaziyê û alavên bijîşkî de tê bikaranîn. Wek pola cuda nayê firotin — nirxa wê bihayê spot ê zindî yê platînê dişopîne (li vir ji bo her {u} {p} {cur}), bi prîma çêkirinê ya ku çêker an firoşkar diyar dike ve.",
-  "dv_mcp_title": "Servera MCP (ji bo amûrên AI)",
-  "dv_mcp_intro": "Alîkarên AI û xerîdarên din ên MCP dikarin rasterast bi rêya Model Context Protocol (MCP) ji Radar Price bipirsin. Xala dawî heman mifteya API ya REST API bikar tîne, û hemû amûr tenê ji bo xwendinê ne.",
-  "dv_mcp_tools": "Amûr: lîsteya sembolan, lêgerîna malûmatan, bihayên heyî, dîroka rojane, veguherîna dirav û yekîneyan, berhevdana malûmatan, û metadatayên çavkanî û tezetiya daneyan.",
-  "dataset_technique": "Biha bixweber ji borsayên giştî û herikên daneyên bazarê têne berhevkirin û bi rêjeyên danûstandinê yên referansê têne veguherandin; hejmarên bê herika zindî ji çavkaniya fermî ya hatî behskirin têne lêkolînkirin.",
-  "dataset_technique_researched": "Hejmar ji çavkaniyên fermî yên hatine behskirin têne lêkolînkirin, li hember weşana herî dawî ya her çavkaniyê têne kontrolkirin, û li cihê ku veguherîna diravê derbas dibe bi rêjeyên danûstandinê yên referansê têne veguherandin.",
-  "u_litre": "lître",
-  "units_weight": "Giranî",
-  "units_volume": "Qebare"
- },
- "assets": {
-  "gold": "Zêr",
-  "silver": "Zîv",
-  "platinum": "Platîn",
-  "palladium": "Paladyûm",
-  "copper": "Sifir",
-  "aluminum": "Alumînyûm",
-  "nickel": "Nîkel",
-  "zinc": "Zinc",
-  "lead": "Qelayî (risas)",
-  "tin": "Teneke",
-  "cobalt": "Kobalt",
-  "lithium": "Lîtyûm",
-  "uranium": "Ûranyûm",
-  "iron-ore": "Xamhesin",
-  "steel": "Pola",
-  "wti-oil": "Petrola xav WTI",
-  "brent-oil": "Petrola xav Brent",
-  "natural-gas": "Gaza xwezayî",
-  "gasoline": "Benzîn",
-  "heating-oil": "Mazota germkirinê",
-  "wheat": "Genim",
-  "corn": "Garis",
-  "soybeans": "Fasûlyeyên soyayê",
-  "rice": "Birinc",
-  "sugar": "Şekir",
-  "coffee": "Qehwe",
-  "cocoa": "Kakao",
-  "cotton": "Pembo",
-  "bitcoin": "Bitcoin",
-  "ethereum": "Ethereum",
-  "bnb": "BNB",
-  "xrp": "XRP",
-  "solana": "Solana",
-  "cardano": "Cardano",
-  "dogecoin": "Dogecoin",
-  "tron": "TRON",
-  "polkadot": "Polkadot",
-  "chainlink": "Chainlink",
-  "litecoin": "Litecoin",
-  "avalanche": "Avalanche",
-  "sp500": "S&P 500",
-  "nasdaq": "Nasdaq Composite",
-  "dow-jones": "Dow Jones",
-  "ftse-100": "FTSE 100",
-  "dax": "DAX",
-  "cac-40": "CAC 40",
-  "nikkei-225": "Nikkei 225",
-  "hang-seng": "Hang Seng",
-  "shanghai": "Shanghai Composite",
-  "nifty-50": "Nifty 50",
-  "sensex": "Sensex",
-  "egx30": "EGX 30",
-  "tasi": "Tadawul All Share (TASI)",
-  "bist-100": "BIST 100",
-  "bovespa": "Bovespa",
-  "asx-200": "ASX 200",
-  "tsx": "S&P/TSX Composite",
-  "kospi": "KOSPI",
-  "euro-stoxx-50": "Euro Stoxx 50",
-  "soybean-oil": "Rûnê soyayê",
-  "soybean-meal": "Xwarina soyayê",
-  "oats": "Ceh",
-  "orange-juice": "Avê porteqalê",
-  "live-cattle": "Dewarên zindî",
-  "feeder-cattle": "Dewarên xwedîkirinê",
-  "lean-hogs": "Berazên bê rûn",
-  "milk": "Şîr (Sinifa III)",
-  "lumber": "Dar",
-  "coal": "Komir (Newcastle)",
-  "tea": "Çay",
-  "palm-oil": "Rûnê xurmeyê",
-  "coconut-oil": "Rûnê gûzê",
-  "sunflower-oil": "Rûnê gulberojê",
-  "rapeseed-oil": "Rûnê tovê rezê",
-  "rubber": "Lastîka xwezayî",
-  "urea": "Gubreya ûre",
-  "dap": "Gubreya DAP",
-  "potash": "Potaş (klorîda potasyûmê)",
-  "phosphate-rock": "Kevirê fosfatê",
-  "beef": "Goştê dewarê",
-  "chicken": "Mirîşk",
-  "banana": "Mûz",
-  "orange": "Porteqal",
-  "fish-meal": "Xwarina masî",
-  "plywood": "Darê pelçiqandî (plywood)",
-  "sawnwood": "Darê birrî (Malezya)",
-  "steel-hrc": "Pola germ gêrkirî (HRC)"
- },
- "kw": {
-  "price": "buha",
-  "today": "îro",
-  "live": "zindî",
-  "rate": "rêje",
-  "per_gram": "ji bo her gramekê",
-  "ounce": "ons",
-  "bar": "kulçe",
-  "used": "bikarhatî",
-  "karat": "eyar",
-  "chart": "nexşe",
-  "convert": "veguherîner",
-  "calculator": "hesibandin",
-  "zakat": "zekat",
-  "forecast": "pêşbînî",
-  "futures": "pêşeroj (futures)",
-  "history": "dîrok",
-  "jewelry": "zêrên xemlê",
-  "news": "nûçe",
-  "scrap": "xurde",
-  "world": "cîhan"
- },
- "legal": {
-  "about": [
-   "{site} buhayên zindî yên zêr, zîv, metalên din, enerjî, çandinî, hisse, îndeks, diravên krîpto û diravan bi diravê te, ji bo gelek welat û zimanan nîşan dide.",
-   "Buha ji çavkaniyên daneyên bazarê yên giştî tên û her çend deqîqeyan tên nûkirin. Hin buha ji rûpelên giştî an bi destan tên nûkirin û çavkaniya xwe nîşan didin.",
-   "Texmînên firotanê yên herêmî bacên asayî, mesrefên çêkirinê û prîmên firoşkaran li buhaya cîhanî zêde dikin, bi çavkanî û tarîxê têne nîşandan. Ew texmîn in, ne pêşniyarên buhayê ne.",
-   "Em her wiha hesibandinên ji bo nirxa zêr, zekat, qezenc û yekîneyan, veguherînereke diravan û hişyariyên buhayan pêşkêş dikin."
-  ],
-  "privacy": [
-   "Radar Price ji aliyê Radar Price ve tê pêşkêşkirin. Malperê hesab an têketin tune ye. Ger tu forma têkiliyê bi kar bînî, hişyariya buhayê destnîşan bikî an mifteyeke API bixwazî, em hûrguliyên ku tu didî me (wekî navnîşana e-nameya te) tenê ji bo xebitandina wê taybetmendiyê tomar dikin. Hilbijartinên te yên ziman, welat û temayê di geroka te de tên tomarkirin.",
-   "Reklam, dema çalak bin, ji aliyê Google AdSense ve tên pêşkêşkirin, ku dibe ku cookieyan bi kar bîne da ku reklamên têkildar nîşan bide. Tu dikarî vê di mîhengên reklamê yên Google de birêve bibî.",
-   "Em serdanan bi jimêreke aliyê yekem a xwe dijimêrin. Ji bo her dîtina rûpelê em tenê rêya rûpelê, navê malpera şander, welat, cureya amûrê û ziman tomar dikin. Ev jimêr qet navnîşanên IP, cookie an tiştekî ku te nas bike tomar nake, û ev amar tenê bi tevahî ji bo baştirkirina malperê tên bikaranîn.",
-   "Em Google Analytics bi kar tînin da ku bi tevahî fêm bikin ka mêvan malperê çawa bi kar tînin. Google Analytics daneyên bikaranînê yên wekî rûpelên ku hatine dîtin, cihê nêzîk, û cureya amûr û gerokê kom dike, û ji bo vê armancê cookieyan destnîşan dike, li gorî siyaseta nepenîtiyê ya Google bixwe. Li Herêma Aborî ya Ewropayê, Keyaniya Yekbûyî û Swîsreyê, tomarkirina analîtîk û reklamê bi awayekî asayî qedexe ye. Em qet van daneyan ji bo naskirina mêvanên takekesî bi kar naynin, û tu dikarî her dem bi pêveka gerokê ya neçalakkirina Google Analytics veqetî.",
-   "Peyamên têkiliyê her wiha navnîşana torê ya ku jê hatine şandin tomar dikin, da ku em bersiv bidin û nebaşiyê asteng bikin. Tu dikarî her dem ji me bixwazî ku daneyên te jê bibin — rûpela jêbirina daneyan bibîne."
-  ],
-  "contact": [
-   "Pirs, serrastkirin an daxwazên hevkariyê: ji me re li support@radarprice.org binivîse an forma li jêr bi kar bîne.",
-   "Ger tu buhayekî şaş bibînî, sermaye, welat û cihê ku te nirxa rast dîtiye ji me re bibêje."
-  ],
-  "terms": [
-   "Bi bikaranîna {site} tu van mercan dipejirînî. Malper ji bo agahiyên giştî tê pêşkêşkirin.",
-   "Buha, nexşe û texmîn nîşander in, dibe ku dereng an şaş bin, û divê wekî bingeha yekane ya bazirganî an kirînê neyên bikaranîn.",
-   "Tu nikarî daneyan bi girseyî kopî bikî an ji nû ve bifroşî. Ji bo gihîştina otomatîk API ya me ya belaş bi kar bîne û malperê binav bike.",
-   "Em dikarin her beşekî xizmetê her dem biguherînin an rawestînin û em ji ziyanên ji bikaranîna wê ne berpirsiyar in.",
-   "Xizmet ji aliyê Radar Price ve tê pêşkêşkirin.",
-   "Ger tu planeke API ya bi pere bikiri û betal bikî, em beşa nehatî bikaranîn a heyama niha li gorî rojên ku nehatine bikaranîn vedigerînin; roja ku tu betal dikî wekî rojeke bikaranînê tê hesibandin. Ev derbas nabe ger plan ji ber binpêkirina van mercan hatibe betal kirin."
-  ],
-  "disclaimer": [
-   "{site} ne broker, bank an şêwirmendê darayî ye û şîreta veberhênanê nade.",
-   "Texmînên firotanê yên herêmî, prîmên kulçeyan û hejmarên vegerandinê texmîn in ku ji çavkaniyên giştî hatine çêkirin. Dikan diguherin, her dem buhayê bi firoşkar re piştrast bike.",
-   "Performansa berê encamên pêşerojê pêşbînî nake. Veberhênana li metal, hisse û diravên krîpto rîskê digire, tevî windakirina pereyê ku hatiye veberhênan."
-  ],
-  "cookies": [
-   "Em tenê depoya gerokê ya ku ji bo bîranîna ziman, welat û temaya te hewce ye bi kar tînin.",
-   "Reklam, dema çalak bin, ji aliyê Google AdSense ve tên pêşkêşkirin, ku dibe ku cookieyan destnîşan bike da ku reklamên têkildar nîşan bide. Tu dikarî vê di mîhengên reklamê yên Google de birêve bibî.",
-   "Mêvanên li herêmên ku destûrê dixwazin, berî ku cookieyên reklamê werin bikaranîn dê werin pirsîn.",
-   "Cookieyên analîtîkê: Google Analytics cookieyan (wekî _ga) destnîşan dike da ku serdanan bijimêre û çawa malper bi tevahî tê bikaranîn bipîve. Li Herêma Aborî ya Ewropayê, Keyaniya Yekbûyî û Swîsreyê, ev cookie bi awayekî asayî qedexe dimînin."
-  ],
-  "developers": [
-   "API ya buhayan a me ji bo projeyên piçûk belaş e. Li jêr mifteyekê çêke û wê di sernivîsa x-api-key de bişîne.",
-   "Xalên dawî: /v1/overview ji bo hemû buha û performansê, /v1/chart/SYMBOL?days=365 ji bo dîrokê, /v1/rates ji bo rêjeyên diravan.",
-   "Mifteyên belaş mehane 150 daxwazan destûr didin. Bersiv bi kurtî tên tomarkirin (cache), ji kerema xwe ji wê bileztir bang neke.",
-   "Ji kerema xwe dema tu buhayên me nîşan didî malperê binav bike."
-  ],
-  "methodology": [
-   "{site} bihayên metal, enerjî, berhemên çandiniyê, krîptopereyan, endeksên borsayê, hîseyan û pereyan li 215 welatan û bi 97 zimanan diweşîne. Ev rûpel rave dike ka hejmar ji ku tên, bihayên herêmî çawa tên hesabkirin û em derengmayîn, texmîn û çewtiyan çawa bi rê ve dibin — heman rêzikên ku malper bi xwe li ser wan hatiye avakirin.",
-   "Bihayên pîvana gerdûnî ji feedên daneyên bazarê yên giştî tên (futuresên borsayê û referansên spot). Bihayên metalên pîşesaziyê berî ku bên nîşandan li dijî zêdetir ji çavkaniyek giştî tên kontrolkirin û bihayên krîptopereyan ji daneyên borsayên giştî tên. Ger feedek ji bo sermayeyek nirxek li derveyî rêza maqûl ragihîne, ew nirx bixweber tê redkirin û bihayê dawî yê piştrastkirî li cihê xwe dimîne.",
-   "Dîroka bihayan bi domdarî di databasa me bi xwe de tê hilanîn. Rêzên dîrokî ji databasa FRED ya Federal Reserve ya Dewletên Yekbûyî û ji daneyên bihayê kelûpelan ên mehane yên Banka Cîhanê (Pink Sheet) tên avakirin û roj bi roj ji heman feedên zindî yên ku em nîşan didin tên dirêjkirin — em tu carî dîrokê ji grafika aliyek sêyemîn ji nû ve naçêkin.",
-   "Bihayê herêmî pîvana gerdûnî ye ku bi rêjeya danûstandinê ya niha hatiye veguherandin û bi yekîneya ku li wê bazarê tê bikaranîn tê îfadekirin (gram, ons, tola, kîlo, bermîl, lître û yên din). Zêr bi onsa troy ya tam 31.1034768 gram tê veguherandin û bihayên qeratê bihayê metalê paqij e ku li gorî paqijiyê hatiye pîvandin (24, 21, 18 û 14 qerat). Rêjeyên danûstandinê ligel bihayan bi xwe tên berhevkirin, ji ber vê yekê hejmareke herêmî û hejmara wê ya gerdûnî her dem aîdî heman demê ne.",
-   "Ji bo 198 welatan em lêkolîn dikin ka firoşkarên herêmî û çavkaniyên fermî bi rastî çi distînin — bac, xercên çêkirinê û prîmên tîpîk jî tê de — û wan hejmaran ligel çavkaniya wan nîşan didin. Ji bo welatên mayî û ji bo bihayên külçe û pereyên metalî yên ku hejmareke lêkolînkirî tune ye, em texmînek li ser bingeha navîniya welatên lêkolînkirî nîşan didin û wê wekî texmîn nîşan dikin. Texmîn tu carî wekî bihayek herêmî ya lêkolînkirî nayê pêşkêşkirin.",
-   "Bihay dema ku bazar vekirî ne her çend deqîqeyan carekê tên nûkirin û rûpel li gorî bernameyek sabît ji nû ve tên avakirin; di geroka we de, rûpelên vekirî her 60 çirkeyan carekê bihayê herî dawî kontrol dikin. Bazar di dawiya hefteyê û betlaneyan de digirin û hin rêz bi xwezaya xwe mehane ne — di wan rewşan de nirxa herî dawî ya berdest bi dîroka wê tê nîşandan. Ger em nikaribin bihayek peyda bikin, em wê wekî neberdest nîşan didin: em tu carî bihayek îcad nakin, tijî nakin an bihayek kevn pêş de nabin û wê wekî ya niha pêşkêş nakin.",
-   "Em pêşbîniyan wekî rastî naweşînin. Rûpela pêşbîniyê ya yekane ya li ser malperê hedefên bihayê yên ku ji hêla bank û saziyên binavkirî ve hatine weşandin, her yek bi çavkaniya wê û dîroka ku ew hatiye kontrolkirin, rêz dike. Ger hûn çewtiyek bibînin, ji support@radarprice.org re binivîsin — çewtiyên piştrastkirî di daneyan de tên rastkirin û ji ber ku her hejmar li ser malperê ji wan daneyan tê çêkirin, rastkirin li her derê ku ew hejmar tê nîşandan xuya dibe."
-  ]
- },
- "content": {
-  "gold": {
-   "about": "Zêr metala hêja ya herî belav e û depoyeke kevneşopî ya nirxê ye. Buhaya wê li cîhanê ji bo her onsa troy tê diyarkirin û li gelek bazarên herêmî ji bo her gram an tolayekê, û zêrên xemlê bi eyar ji 10K heta 24K tên firotin.",
-   "drivers": [
-    "Rêjeyên faîzê û dolarê Amerîkî",
-    "Enflasyon û nezelaliya aborî an siyasî",
-    "Kirîna bankên navendî û daxwaza veberhênanê"
-   ],
-   "uses": [
-    "Zêrên xemlê û diyarî",
-    "Kulçeyên veberhênanê û pere",
-    "Elektronîk û diransazî"
-   ]
+  "ui": {
+    "today": "îro",
+    "updated": "Hate nûkirin {t}",
+    "updated_label": "Hate nûkirin",
+    "wl_title": "Lîsteya şopandinê",
+    "wl_add": "Li lîsteya şopandinê zêde bike",
+    "wl_remove": "Ji lîsteya şopandinê rake",
+    "wl_empty": "Tu hêj ti sermayeyê naşopînî. Rûpelekî buhayan veke û li stêrkê bide da ku li vir zêde bikî.",
+    "pwa_install": "Radar Price saz bike",
+    "pwa_install_line": "Sepanê li ekrana sereke zêde bike ji bo gihîştina bileztir.",
+    "dismiss": "Red bike",
+    "app_title": "Sepanê bistîne",
+    "app_sub": "Buhayên zindî, hişyarî û nexşe — rasterast li ser ekrana te ya sereke.",
+    "app_ios_steps": "Di Safari de, li îkona Parvekirinê bide, paşê li “Li Ekrana Sereke Zêde Bike”.",
+    "app_android_steps": "Di menuya gerokê de (⋮), li “Sepanê saz bike” an “Li ekrana sereke zêde bike” bide.",
+    "push_btn": "Min agahdar bike",
+    "push_note": "Dema buha ji armanca te derbas bû, em ê agahdariyekê bişînin vê amûrê. Hesab an jî e-name ne hewce ye.",
+    "push_saved": "Hişyarî hate tomarkirin. Dema buha ji armanca te derbas bû, em ê carekê vê amûrê agahdar bikin.",
+    "push_err": "Hişyarî nehate tomarkirin. Buhayê kontrol bike û dîsa biceribîne.",
+    "push_denied": "Agahdarî hatine astengkirin. Di mîhengên geroka xwe de destûrê bide agahdariyên vê malperê, paşê dîsa biceribîne.",
+    "push_unsupported": "Ev gerok agahdariyên amûrê piştgirî nake.",
+    "push_mine": "Hişyariyên amûra te",
+    "push_del": "Hişyariyê jê bibe",
+    "push_digest": "Kurteya buhayan a rojane",
+    "push_digest_note": "Her sibehekê agahdariyeke kurt bi buhayên ku tu dişopînî — an jî bi yên herî zêde yên rojê ger hêj hişyariyên te tune bin.",
+    "push_digest_title": "Kurteya te ya rojane",
+    "push_digest_body": "Buha niha: {items}",
+    "delayed": "Derengmayî",
+    "per": "ji bo her {u}",
+    "u_gram": "gram",
+    "u_ounce": "ons",
+    "u_kilo": "kîlo",
+    "u_tola": "tola",
+    "u_g10": "10 gram",
+    "u_ton": "tona metrîk",
+    "u_barrel": "bermîl",
+    "u_mmbtu": "MMBtu",
+    "u_gallon": "galon",
+    "u_bushel": "buşel",
+    "u_lb": "lîbre",
+    "u_cwt": "sedgiranî (cwt)",
+    "u_coin": "pereyê metalî",
+    "u_point": "xal",
+    "global_vs_local": "Buhaya cîhanî û herêmî",
+    "global_price": "Buhaya cîhanî",
+    "local_price": "Bihayê herêmî",
+    "benchmark_reference": "Pîvana cîhanî (komfiroşî) — ji bo referansê hatiye veguherandin",
+    "local_estimate": "Texmîna herêmî",
+    "est_retail": "Buhaya firotanê ya texmînkirî tevî mesrefa çêkirinê",
+    "est_note": "Tenê texmîn e. Bac, mesrefa çêkirinê û qezenc di nav dikanan de diguherin.",
+    "karat_title": "{a} li gorî eyarê",
+    "karat": "Eyar",
+    "purity": "Paqijî",
+    "price": "Buha",
+    "currencies_title": "Buhaya {a} bi diravên din",
+    "col_ounce": "Ji bo her onsê",
+    "col_gram": "Ji bo her gramekê",
+    "col_24h": "24 saet",
+    "col_7d": "7 roj",
+    "markets_title": "Metal, enerjî, çandinî û krîpto",
+    "markets_sub": "Buhayên zindî bi {cur}",
+    "list_title": "Buhayên metal, enerjî, kelûpel û krîptoyê li {country}",
+    "list_desc": "Buhayên zindî yên zêr, zîv, platîn, sifir, petrol, gaz, genim, qehwe, îndeksên borsayê, Bitcoin û hê bêtir bi {cur}.",
+    "alerts_title": "Hişyariyên buhayan",
+    "alerts_desc": "Dema buha gihîşt armanca te, li ser telefona xwe an bi e-nameyê were agahdarkirin.",
+    "alerts_cta": "Hişyariyê çêke",
+    "search_ph": "Bigere, mînak buhaya {a} li {country}…",
+    "search_btn": "Bigere",
+    "search_country": "Bigere Welat",
+    "r1d": "1R",
+    "r1w": "1H",
+    "r1m": "1M",
+    "r1y": "1S",
+    "r5y": "5S",
+    "rall": "Hemû",
+    "geo_ask": "Buhayên {country} bi {cur} werin nîşandan?",
+    "geo_yes": "Erê, biguherîne",
+    "geo_no": "Na, spas",
+    "footer_note": "Buha nîşander in û dibe ku dereng bin. Ev ne şîreta veberhênanê ye.",
+    "about": "Derbarê",
+    "privacy": "Siyaseta nepenîtiyê",
+    "contact": "Têkilî",
+    "theme": "Tema",
+    "language": "Ziman",
+    "country": "Welat",
+    "faq_title": "Pirsên ku gelek caran tên pirsîn",
+    "q1": "Buhaya {a} li {country} îro çend e?",
+    "a1": "Buhaya {a} li {country} îro {p} {cur} e ji bo her {u}. Ev buhaya spot a cîhanî ye ku bi rêjeya danûstandinê ya herî dawî hatiye veguherandin û her çend deqîqeyan tê nûkirin.",
+    "a1_bench": "Buhayê {a} yê ku ji bo {country} tê nîşandan pîvana cîhanî ya firotina komî ye ku bi rêjeya danûstandinê ya herî dawî hatiye veguherandin: {p} {cur} ji bo her {u}. Ev tenê hejmareke referansê ye, ne buhayê firotina herêmî ye, ku li herêmê tê diyarkirin.",
+    "a1_local": "Buhayê {a} li {country} îro {p} {cur} e ji bo her {u}. Ev buhayê herêmî yê piştrastkirî ye ji daneyên fermî yên buhayên herêmî; pîvana cîhanî, ku ji bo referansê hatiye veguherandin, li ser vê rûpelê cuda tê nîşandan.",
+    "q2": "Çima buhaya herêmî ji buhaya cîhanî cuda ye?",
+    "a2": "Dikan mesrefa çêkirinê, bac, gumrikên hawirdekirinê û qezenca firoşkar li ser buhaya spot a cîhanî zêde dikin, ji ber vê yekê buhaya firotanê li {country} bi gelemperî bilindtir e.",
+    "q3": "Buha çend caran tê nûkirin?",
+    "a3": "Buhayên bazarê yên zindî her çend deqîqeyan tên nûkirin. Buhayên ku xwarina wan a zindî tune ye bi destan tên nûkirin û dema nûkirina wan a dawî tê nîşandan.",
+    "cs_faq1_q": "Benzîn li {country} çend e?",
+    "cs_faq1_a": "Lîtrok benzîn (95 oktan) li {country} {petrol} e — nêzîkî {usd} dolarên Amerîkî. Ev hejmar ji {src} e, ji {date} ve, û bi rêjeya danûstandinê ya niha hatiye veguherandin.",
+    "cs_faq2_q": "Elektrîka malan li {country} çend e?",
+    "cs_faq2_a": "Malên li {country} bi navincî {elec} didin ji bo her kWh, tevî hemû bacan ({period}; çavkanî: {src}).",
+    "cs_faq3_q": "Big Mac li {country} çend e?",
+    "cs_faq3_a": "Big Mac-ek li {country} {price} e — nêzîkî {usd} dolarên Amerîkî (Îndeksa Big Mac a The Economist, {date}). Ev rêyeke sade ye ji bo berhevkirina mesrefa jiyanê di navbera welatan de.",
+    "cs_faq4_q": "Ev buha çend caran tên nûkirin?",
+    "cs_faq4_a": "Buhayên sotemenî, elektrîk û Big Mac hêdî diguherin, ji ber vê yekê her çend mehan tên nûkirin — û her hejmar tenê li cihê ku çavkaniyeke weşandî heye tê nîşandan, bi tarîx û çavkaniya xwe li ser vê rûpelê.",
+    "cn_faq1_q": "Nirxa zêrê pereyên metalî li {country} îro çend e?",
+    "cn_faq1_a": "Her pereyek li jor li gorî naveroka xwe ya zêrê paqij bi buhaya spot a zindî tê nirxandin. Gramek zêrê paqij îro li {country} {gram} e, û tablo giraniya zêrê paqij a her pereyî bi wê nirxê zêde dike.",
+    "cn_faq2_q": "Çima firoşkar ji nirxên li vir zêdetir dixwazin?",
+    "cn_faq2_a": "Nirxên li ser vê rûpelê tenê naveroka zêr dihesibînin, bi buhaya spot a zindî. Buhayên firoşkaran prîm, mesrefa çêkirinê û bacan zêde dikin, ji ber vê yekê bilindtir in.",
+    "cn_faq3_q": "Nirxa zêrê pereyekî çawa tê hesibandin?",
+    "cn_faq3_a": "Giraniya pereyî bi paqijiya wê tê zêdekirin da ku naveroka wê ya zêrê paqij bi gram derkeve, û ew giranî bi buhaya zêrê zindî ya her gramekê tê nirxandin.",
+    "rt_faq1_q": "Rêjeya danûstandina dolarê Amerîkî li {country} îro çend e?",
+    "rt_faq1_a": "Dolarekî Amerîkî îro bi rêjeya navîna bazarê {usd} {cur} e. Veguherînera li jor bi kar bîne da ku her mîqdarê di navbera diravên li ser vê rûpelê de biguherînî.",
+    "rt_faq2_q": "Rêjeya danûstandina navîna bazarê çi ye?",
+    "rt_faq2_a": "Ev xala navîn e di navbera buhayên kirîn û firotina diravêkî de li bazara cîhanî — rêjeya ku bank bi hev re bazirganiyê dikin. Bank û dikanên danûstandinê qezencekê zêde dikin, ji ber vê yekê rêjeya ku tu bi rastî distînî kêmtir bi feyde ye.",
+    "rt_faq3_q": "Ev rêjeyên danûstandinê çend caran tên nûkirin?",
+    "rt_faq3_a": "Rêjeyên danûstandinê yên li ser vê rûpelê rêjeyên navîna bazarê ne û her saetekê tên nûkirin.",
+    "cl_faq1_q": "Ez nirxa zêrê xwe li {country} çawa hesab bikim?",
+    "cl_faq1_a": "Giranî û eyarê di hesibandina zêrê ya li jor de binivîse. Ew zêrê te ji buhaya cîhanî ya zindî dinirxîne — niha {p} {cur} ji bo her {u} ji bo zêrê 24 eyar — li gorî paqijiya eyarê ku tu hildibijêrî tê pîvandin.",
+    "cl_faq2_q": "Zekata zêr û zîv çend e?",
+    "cl_faq2_a": "Zekat %2,5ê nirxê ye, dema zêrê te gihîşt nisaba 85 gramî — ji bo zîv 595 gram — û saleke heyvî li cem te ma. Hesibandina zekatê ya li jor wê ji buhayên îro hesab dike. Ev rêber e; ji bo rewşa xwe ji zanyarekî bipirse.",
+    "cl_faq3_q": "Çima dikanek ji nirxa hesibandinê kêmtir pêşniyar dike?",
+    "cl_faq3_a": "Hesibandin li ser buhaya spot a cîhanî ye. Dikan ji bo zêrê bikarhatî ji vê kêmtir didin, ji ber ku mesrefa çêkirinê û qezenca xwe jê kêm dikin.",
+    "title": "Buhaya {a} li {country} îro | ji bo her {u} bi {cur}",
+    "desc": "Buhaya zindî ya {a} li {country} bi {cur}: ji bo her gram, ons û kîloyê, nexşeya buhayê û buhaya cîhanî û herêmî. Her çend deqîqeyan tê nûkirin.",
+    "title_idx": "Îndeksa {a} îro | nirx û nexşeya zindî",
+    "desc_idx": "Nirxa zindî ya îndeksa {a}, guherîna rojane û nexşeya buhayê. Her çend deqîqeyan tê nûkirin.",
+    "history_note": "Dîrok ji girtinên rojane tê çêkirin.",
+    "unit_label": "Yekîne",
+    "sample_note": "Daneyên nimûne",
+    "nav_all": "Bazar",
+    "nav_rates": "Dirav",
+    "nav_calc": "Hesibandin",
+    "cat_precious": "Metalên hêja",
+    "cat_industrial": "Metalên pîşesaziyê",
+    "cat_energy": "Enerjî",
+    "cat_agri": "Çandinî",
+    "cat_index": "Îndeksên borsayê",
+    "cat_crypto": "Krîpto",
+    "bars_title": "Kulçeyên zêr û pereyên {a}: buhaya kirîn û firotinê bi {cur}",
+    "bar_size": "Mezinahî",
+    "bar_buy": "Kirîna ji firoşkar",
+    "bar_sell": "Firotina paşve",
+    "bar_prem": "Prîma li ser spotê",
+    "bars_note": "Buhayên firoşkar ên asayî li ser bingeha buhaya cîhanî û prîma asayî. Buhayên rastîn li gorî dikan û rojê diguherin.",
+    "used_title": "{a} yê bikarhatî û xurde: buhaya vegerandinê ji bo her gramekê bi {cur}",
+    "used_note": "Zêrên bikarhatî bi gelemperî ji buhaya nû kêmtir tên vegerandin. Ev texmînên asayî ne.",
+    "used_col": "Vegerandina ji bo her gramekê",
+    "ladder_title": "Kulçeyên {a} li gorî giraniyê: nirxa helandinê û buhaya dikanê ya texmînkirî bi {cur}",
+    "shop_title": "Kirîna nû û firotina {a} yê bikarhatî: buhayên dikanê ji bo her gramekê bi {cur}",
+    "gp_title": "Buhayê grama zêr li bazara herêmî li {country}",
+    "gp_board": "Buhayê bazara herêmî",
+    "gp_diff": "Cudahî li gorî buhayê spot",
+    "gp_note_excl": "Buhayên bazarê {term} — xerca çêkirinê ya ku dikan li her perçeyê zêde dikin — û bacê nagirin. Cudahî buhayê bazarê bi buhayê gramê yê ji buhayê spot ê îro hatiye hesabkirin re dide ber hev.",
+    "gp_note_incl": "Buhayên bazarê {term} (xerca çêkirinê) digirin. Cudahî buhayê bazarê bi buhayê gramê yê ji buhayê spot ê îro hatiye hesabkirin re dide ber hev.",
+    "gp_range": "{term} ya asayî: {range}.",
+    "gp_faq_q": "Buhayê grama zêr li bazara herêmî li {country} çend e?",
+    "gp_faq_a": "Buhayê bazarê yê grama zêrê {k}K li {country} di {date} de {p} {cur} e ({src}), berî {term} û bacê.",
+    "cs_fuel_q": "Buhaya {fuel} li {country} çend e?",
+    "cs_fuel_a": "Lîtreyek {fuel} li {country} {price} e — nêzîkî {usd} dolarên Amerîkî. Hejmar ji {src} ye, heta {date}, bi rêjeya danûstandinê ya niha hatiye guhertin.",
+    "cs_fuel_h": "Buhayên sotemeniyê li {country} li gorî cureyê",
+    "an_title": "Buhaya fermî ya birêkûpêk a {asset} li {country}",
+    "an_line": "{label}: {price} {cur} ji bo her {unit} ({season}). Çavkanî: {src}, {date}.",
+    "an_note": "Ev buhayeke birêkûpêk e ku desthilatdaran danîne, ne buhaya bazarê ye. Pîvana gerdûnî ya li jor referanseke firotina kom e ku ji bo berawirdkirinê hatiye guhertin; ne buhaya li {country} ye.",
+    "an_faq_q": "Buhaya fermî ya {asset} li {country} çi ye?",
+    "u_quintal": "kîntal (100 kg)",
+    "u_ardeb": "erdeb (150 kg)",
+    "kerosene": "Gaz",
+    "est_median_making": "Bingeha texmîna cîhanî: mesrefa çêkirinê ya navincî %{p}.",
+    "est_median_used": "Bingeha texmîna cîhanî: erzaniya zêrê bikarhatî ya navincî %{p}.",
+    "est_size_note": "Mezinahiyên ku prîma wan a lêkolînkirî tune ye (nîv ons, tola) tenê nirxa helandinê nîşan didin.",
+    "rates_title": "Rêjeyên danûstandinê li hember {cur}",
+    "rates_sub": "Rêjeyên navîna bazarê, her saetekê tên nûkirin",
+    "rates_desc": "Rêjeyên danûstandinê yên zindî yên diravên sereke yên cîhanê li hember {cur}, tevî veguherînereke diravan.",
+    "curr_title": "Rêjeyên danûstandinê yên zindî — Hemû 166 dirav li hember USD",
+    "curr_desc": "Rêjeyên danûstandinê yên zindî yên hemû 166 diravan li hember dolarê Amerîkî, tevî veguherînera diravan.",
+    "mg_add": "Add a holding",
+    "mg_asset": "Metal",
+    "mg_bar": "bar",
+    "mg_buy_cur": "Purchase currency",
+    "mg_buy_date": "Purchase date (optional)",
+    "mg_buy_price": "Purchase price (optional)",
+    "mg_cancel": "Cancel",
+    "mg_cost_unknown": "No purchase price recorded",
+    "mg_delete": "Delete",
+    "mg_desc": "Track your gold, silver, platinum and palladium holdings at live prices: total value, purchase cost and gain or loss. Stored only on your device — no account, nothing uploaded.",
+    "mg_display_cur": "Show values in",
+    "mg_edit": "Edit",
+    "mg_empty": "No holdings yet. Add your first piece of gold or silver above to see what it is worth today.",
+    "mg_export": "Export",
+    "mg_gain": "Gain / loss",
+    "mg_holdings": "Your holdings",
+    "mg_import": "Import",
+    "mg_import_err": "That file could not be read as a My Gold export.",
+    "mg_karat": "Karat",
+    "mg_label": "Label (optional)",
+    "mg_label_ph": "e.g. Grandma's bracelet",
+    "mg_melt_note": "Values use the live melt (spot) price, before dealer premiums, making charges and taxes.",
+    "mg_nav": "My Gold",
+    "mg_partial": "Some prices are unavailable, so the total covers {n} of {m} holdings.",
+    "mg_preset": "Coin / bar",
+    "mg_preset_custom": "Custom weight",
+    "mg_prices_link": "See today's shop prices for your country",
+    "mg_privacy": "Private by design: your holdings are stored only in this browser on this device. Nothing is sent to our servers and there is no account.",
+    "mg_ratio": "Gold : silver value ratio",
+    "mg_save": "Save holding",
+    "mg_tag": "What is your gold worth today? Add the pieces you own and see their live value, what you paid, and your gain or loss — updated every minute.",
+    "mg_title": "My Gold — Live Value of Your Gold & Silver Holdings",
+    "mg_total_cost": "Purchase cost",
+    "mg_total_value": "Total value",
+    "mg_unavailable": "Price unavailable",
+    "mg_unit_g": "grams",
+    "mg_unit_oz": "troy ounces",
+    "mg_weight": "Weight",
+    "rates_page_title": "Rêjeyên danûstandina diravan û veguherîner li {country}",
+    "conv_title": "Veguherînera diravan",
+    "conv_amount": "Mîqdar",
+    "conv_from": "Ji",
+    "conv_to": "Bo",
+    "conv_result": "{amount} {from} = {value} {to}",
+    "calc_page_title": "Hesibandina zêr û hesibandina zekatê li {country}",
+    "calc_page_desc": "Nirxa zêrê xwe li gorî giranî û eyarê bi {cur} hesab bike, û zekata zêr û zîv bi buhayên îro kontrol bike.",
+    "calc_title": "Hesibandina nirxa zêr",
+    "calc_weight": "Giranî",
+    "calc_unit": "Yekîne",
+    "calc_karat": "Eyar",
+    "calc_value": "Nirxa texmînkirî",
+    "calc_note": "Li ser bingeha buhaya cîhanî. Dikan ji bo zêrê bikarhatî ji vê kêmtir didin.",
+    "scrap_title": "Hesibandina zêrê xurde",
+    "scrap_discount": "Erzaniya firoşkar %",
+    "scrap_melt": "Nirxa helandinê",
+    "tax_title": "Hesibandina bac û gumrika zêr",
+    "tax_type": "Cureyê kelûpelê",
+    "tax_bullion": "Kulçe (kulçe û pere)",
+    "tax_jewelry": "Zêrên xemlê",
+    "tax_duty": "Gumrika hawirdekirinê",
+    "tax_vat": "KDV / GST",
+    "tax_total": "Tevahî tevî bacan",
+    "tax_nodata": "Ji bo vê hilbijartinê hêj daneyên bacê yên lêkolînkirî tune ne.",
+    "vat_title": "Hesabkera VAT",
+    "vat_rate": "Rêjeya VAT %",
+    "vat_mode": "Cureya bihayê",
+    "vat_incl": "VAT tê de ye",
+    "vat_excl": "VAT tê de nîne",
+    "vat_net": "Biha bê VAT",
+    "vat_gross": "Biha bi VAT",
+    "zakat_title": "Zekata zêr û zîv",
+    "zakat_nisab_gold": "Nisaba zêr (85 gram)",
+    "zakat_nisab_silver": "Nisaba zîv (595 gram)",
+    "zakat_gold_g": "Zêrê te, bi gram (hevwateya 24 eyar)",
+    "zakat_silver_g": "Zîvê te, bi gram",
+    "zakat_due": "Zekata ku tê dayîn (%2,5)",
+    "zakat_note": "Zekat li ser malê ku saleke heyvî li jor nisabê maye tê dayîn. Ev rêber e, ji bo rewşa xwe ji zanyarekî bipirse.",
+    "zakat_below": "Li jêr nisabê ye: li ser vê mîqdarê zekat nayê dayîn.",
+    "related_title": "Lêgerînên populer",
+    "retail_basis": "Li ser bingeha {n} çavkaniyên herêmî, di {d} de hatine kontrolkirin.",
+    "u_share": "hisse",
+    "u_rate": "rêje",
+    "u_mbf": "1.000 lingên textê",
+    "cat_stock": "Hisse",
+    "cat_forex": "Cotên diravan",
+    "cat_construction": "Materyalên avahîsaziyê",
+    "perf_title": "Performans",
+    "p_7d": "1 hefte",
+    "p_30d": "1 meh",
+    "p_90d": "3 meh",
+    "p_ytd": "Ji serê salê ve",
+    "p_1y": "1 sal",
+    "p_5y": "5 sal",
+    "range52": "Rêjeya 52 hefteyan",
+    "ath": "Ya herî bilind di daneyên me de",
+    "atl": "Ya herî nizm di daneyên me de",
+    "since": "Dîrok ji {d} ve",
+    "about_title": "Derbarê {a}",
+    "drivers_title": "Çi buhayê dihejîne",
+    "uses_title": "Ji bo çi tê bikaranîn",
+    "source_note": "Çavkanî: {s}. Buha nîşander in û dibe ku dereng bin.",
+    "about_stock": "Hisseyên {a} bi {c} tên nirxandin. Rûpel buhaya derengmayî ya herî dawî, guherîna îro û ya demên dirêjtir, û heman buhayê ku veguherî diravên din nîşan dide.",
+    "about_forex": "{a} nîşan dide ku yekîneyek ji diravê yekem çend ji diravê duyem dikire. Rêje bi rêjeyên faîzê, enflasyon, bazirganî û nûçeyên aborî yên her du welatan dihejîn.",
+    "about_crypto": "{a} diravêkî krîpto ye. Buhaya wê bi bazirganiya li borsayan li dora saetê tê destnîşankirin û dikare bi lez biguhere. Rûpel buhaya zindî, guherîna li ser demên cuda û buhayê bi diravên din nîşan dide.",
+    "about_commodity": "{a} kelûpelekî bazirganî ye. Buhaya wê li gorî dabînkirin, daxwaz, hewa, dirav û nûçeyan diçe. Rûpel buhaya herî dawî, guherîna li ser demên cuda û buhayê bi diravên din nîşan dide.",
+    "about_index": "{a} performansa selikeke hisseyan dipîve. Nirx bi xalên îndeksê ye û bi buhayên hisseyên şîrketên wê dihejîne.",
+    "tail_list_title": "Hisse, krîpto, cotên diravan û kelûpelên bêtir",
+    "tail_list_desc": "Buhayên zindî yên hisseyên cîhanî, diravên krîpto yên bêtir, cotên diravan û kelûpelên zêde, bi nexşe û performansê.",
+    "tail_title": "Buhaya {a} îro | nirx û nexşeya zindî",
+    "tail_desc": "Buhaya zindî ya {a} bi nexşe û performansa 1 hefte, 1 meh, 1 sal û bêtir. Her çend deqîqeyan tê nûkirin.",
+    "nav_dev": "Pêşvebir",
+    "nav_compare": "Berhevdan",
+    "terms": "Mercên bikaranînê",
+    "disclaimer": "Daxuyaniya berpirsiyariyê",
+    "cookies": "Siyaseta cookieyan",
+    "developers": "API ji bo pêşvebiran",
+    "alert_title": "Hişyariya buhayê bistîne",
+    "alert_email": "E-nameya te",
+    "alert_target": "Buhaya armanc ({cur})",
+    "alert_above": "Li jor derbas dibe",
+    "alert_below": "Li jêr dikeve",
+    "alert_dir": "Araste",
+    "alert_submit": "Hişyariyê çêke",
+    "alert_ok": "Hişyarî hate tomarkirin. Dema buha ji armanca te derbas bû, em ê carekê bi e-nameyê te agahdar bikin.",
+    "alert_err": "Hişyarî nehate tomarkirin. E-name û buhayê kontrol bike û dîsa biceribîne.",
+    "alert_privacy": "Em e-nameya te tenê ji bo şandina vê hişyariyê bi kar tînin.",
+    "contact_title": "Peyamekê ji me re bişîne",
+    "contact_name": "Navê te",
+    "contact_email": "E-nameya te",
+    "contact_msg": "Peyam",
+    "contact_send": "Bişîne",
+    "contact_ok": "Spas. Peyama te hate şandin.",
+    "contact_err": "Peyam nehate şandin. Ji kerema xwe paşê dîsa biceribîne.",
+    "dev_title": "API ya buhayan a belaş",
+    "dev_desc": "Buhayên me di sepana an malpera xwe de bi kar bîne. Mifteyên belaş her sermayeya ku em dişopînin digirin û mehane bi 150 daxwazan ve sînordar in. Ji kerema xwe malperê binav bike.",
+    "dev_endpoints": "Xalên dawî (endpoint)",
+    "dev_request": "Mifteyeke API ya belaş bistîne",
+    "dev_email": "E-nameya te",
+    "dev_purpose": "Tu yê çi ava bikî?",
+    "dev_get": "Mifteyê bistîne",
+    "dev_key": "Mifteya API ya te (niha tomar bike, tenê carekê tê nîşandan)",
+    "dev_err": "Mifte nehate çêkirin. E-nameyê kontrol bike û dîsa biceribîne.",
+    "dev_usage": "Mifteyê di sernivîsa x-api-key de bişîne.",
+    "cmp_title": "Du sermayeyan berhev bike",
+    "cmp_a": "Sermayeya yekem",
+    "cmp_b": "Sermayeya duyem",
+    "cmp_ratio": "Rêje (ya yekem parî ya duyem)",
+    "cmp_now": "Niha",
+    "cmp_desc": "Her du sermayeyan berhev bike: rêjeya di navbera wan de bi demê re, mînak rêjeya zêr û zîv.",
+    "cmp_page_title": "Buha û rêjeyan li {country} berhev bike",
+    "roi_title": "Hesibandina qezencê",
+    "roi_buy": "Buhaya kirînê",
+    "roi_amount": "Mîqdar",
+    "roi_now": "Buhaya niha",
+    "roi_profit": "Qezenc an ziyan",
+    "roi_pct": "Veger",
+    "units_title": "Veguherînera yekîneyan",
+    "units_value": "Nirx",
+    "units_from": "Ji",
+    "units_to": "Bo",
+    "calc_tools_desc": "Hesibandinên ji bo nirxa zêr, zekat, qezenc û yekîneyan.",
+    "nav_costs": "Mesref",
+    "costs_title": "Mesrefa jiyanê li {country}: buhayên sotemenî, elektrîk û Big Mac",
+    "costs_desc": "Buhayên herî dawî yên pompê, tarîfeya elektrîka malan û buhaya Big Mac li {country}, bi {cur}, bi çavkaniyan.",
+    "fuel_h": "Buhayên sotemeniyê",
+    "petrol95": "Benzîn (95 oktan)",
+    "diesel": "Mazot",
+    "lpg": "LPG (otogaz)",
+    "per_litre": "ji bo her lîtroyê",
+    "elec_h": "Elektrîka malan",
+    "elec_note": "Buhaya navincî ya malan ji bo her kWh tevî hemû bacan",
+    "water_h": "Ava malan",
+    "per_m3": "ji bo her metreya kûbî (m³)",
+    "water_note": "Tarîfa niştecihbûnê ya weşandî ji bo her metreya kûbî; bingeh (blok, kanalîzasyon, bac) di rêza çavkaniyê de hatiye binavkirin",
+    "cs_water_q": "Ava malan li {country} çend e?",
+    "cs_water_a": "Malên li {country} {water} didin ji bo her metreya kûbî bi tarîfa niştecihbûnê ya weşandî ({period}; çavkanî: {src}).",
+    "lpg_cyl_h": "Şûşeya gaza pijandinê LPG",
+    "per_cylinder": "ji bo her şûşeya {kg} kg",
+    "lpg_cyl_note": "Buhaya weşandî ji bo şûşeyeke dagirtinê ya mezinahiya hatî gotin; depoyît û radestkirin dibe ku zêde bin",
+    "cs_lpgcyl_q": "Şûşeyeke LPG li {country} çend e?",
+    "cs_lpgcyl_a": "Şûşeyeke LPG ya {kg} kg li {country} bi buhaya weşandî {price} e ({period}; çavkanî: {src}).",
+    "per_kwh": "ji bo her kWh",
+    "bigmac_h": "Buhaya Big Mac",
+    "bigmac_note": "Big Mac-ek li {country}, rêyeke sade ji bo berhevkirina mesrefa jiyanê",
+    "costs_asof": "Dane ji {date} ve",
+    "costs_source": "Çavkanî: {src}",
+    "costs_note": "Ev hejmar hêdî diguherin, her çend mehan tên nûkirin û tenê li cihê ku çavkaniyeke weşandî heye tên nîşandan.",
+    "u_sheet": "pel",
+    "u_m3": "metre kûp",
+    "nav_coins": "Pere û yekîne",
+    "coins_title": "Pereyên zêr û yekîneyên li {country}: nirxa naveroka zêr",
+    "coins_desc": "Nirxa naveroka zêr a pereyên populer û yekîneyên zêr ên herêmî li {country}, bi {cur}, li ser bingeha buhaya zêrê zindî.",
+    "coin_weight": "Giranî",
+    "coin_fine": "Paqijî",
+    "coin_pure": "Zêrê paqij",
+    "coin_value": "Nirxa zêr",
+    "coins_note": "Tenê naveroka zêr, bi buhaya spot a zindî. Buhayên firoşkaran prîm, mesrefa çêkirinê û bacan zêde dikin, ji ber vê yekê bilindtir in.",
+    "fc_title": "Pêşbîniya buhaya zêr",
+    "fc_desc": "Bankên mezin ji bo buhaya zêr çi pêşbînî dikin: her armanca weşandî bi çavkanî û tarîxa xwe, tevgera texmînkirî ji buhaya îro, û rêjeya 52 hefteyan a zêr.",
+    "fc_table": "Pêşbîniyên buhaya zêr ên bankan",
+    "fc_bank": "Bank",
+    "fc_target": "Armanc",
+    "fc_horizon": "Asû",
+    "fc_published": "Hate weşandin",
+    "fc_implied": "Tevgera texmînkirî",
+    "fc_current": "Buhaya zêr îro",
+    "fc_note": "Pêşbînî texmîna weşanger e li gorî pêşmercên wê yên diyarkirî, ne soz e. Bank di nav salê de van armancan diguherînin, û guherîn beşek ji wêneyê ne.",
+    "fc_context": "Zêr di çarçoveyê de",
+    "fc_hi52": "Ya herî bilind a 52 hefteyan",
+    "fc_lo52": "Ya herî nizm a 52 hefteyan",
+    "fc_ath": "Ya herî bilind a hemû deman",
+    "fc_ytd": "Îsal",
+    "fc_source": "Çavkanî",
+    "fc_drivers": "Pêşbînî li ser çi ne",
+    "fc_h_end2026": "Dawiya 2026",
+    "fc_h_q42026": "Navincîya çaryeka 4emîn a 2026",
+    "fc_h_end2027": "Dawiya 2027",
+    "fc_h_h22026": "Nîva duyem a 2026",
+    "fc_faq1_q": "Pêşbîniya buhaya zêr ji bo 2026 çi ye?",
+    "fc_faq1_a": "Pêşbîniyeke yekane tune ye. Bankên ku li jor tên şopandin ji bo dawiya 2026 armancên ji {low} heta {high} dolarên Amerîkî ji bo her onsekê diweşînin, her yek li gorî pêşmercên cuda yên li ser kirîna bankên navendî, rêjeyên faîzê û dolarê.",
+    "fc_faq2_q": "Pêşbîniyên bankan ên zêr rast derdikevin?",
+    "fc_faq2_a": "Bi gelemperî ne tam. Di 2025 de armancên bankan ên weşandî li jêr cihê ku zêr bi rastî salê bi dawî kir bûn. Her armancê wekî senaryoya bankekê bihesibîne, û temaşe bike ka ew çawa tê guherandin.",
+    "dv_title": "API ya buhayan a belaş ji bo zêr, metal, krîpto, kelûpel, hisse û diravan",
+    "dv_desc": "API ya JSON a belaş û bi pere bi buhayên zindî û dîroka 5 salan ji bo zêr, zîv, metalên pîşesaziyê, petrol, çandinî, 39 diravên krîpto, hisse, îndeks û 166 diravan. Di deqîqeyekê de mifteyeke belaş bixwaze.",
+    "dv_intro": "Buhayên me di sepana xwe, tabloya xwe, botê xwe an malpera xwe de bi kar bîne. JSON li ser HTTPS, 5 sal dîroka rojane, 166 dirav. Li jêr mifteyeke belaş bixwaze; planên bi pere sînoran bilind dikin, û Pro, Business û Local her kategoriyê vedikin — tevî buhayên pîşesazî, çandinî, hisse û îndeksê yên ku piraniya APIyan nafiroşin.",
+    "dv_baseurl": "URL ya bingehîn",
+    "dv_spec": "Taybetmendiya OpenAPI",
+    "dv_plans": "Plan",
+    "dv_plan": "Plan",
+    "dv_price": "Buha",
+    "dv_reqmo": "Daxwaz / meh",
+    "dv_permin": "Di deqîqeyê de",
+    "dv_assets_col": "Sermaye",
+    "dv_maxage": "Temenê daneyê yê herî zêde",
+    "dv_free_word": "Belaş",
+    "dv_scope_starter": "Metalên hêja, krîpto, enerjî û dirav",
+    "dv_scope_local": "Hemû sermaye + buhayên herêmî li gorî welatan",
+    "dv_scope_all": "Hemû sermaye",
+    "dv_plans_note": "Buha bi dolarên Amerîkî mehane ne û dikarin biguherin. Mifteyên belaş hewceyî pejirandinê ne; mifteyên bi pere piştî piştrastkirina dayînê bixweber çalak dibin. Ji bo sînorên şîrketî an bilindtir:",
+    "dv_app_note": "Planên bi pere di nav sepanê de nayên firotin. Ji bo abonebûn an nûkirinê, rûpela pêşvebiran li ser malpera me veke — plana te û mifteya te ya API li wir tam heman in.",
+    "dv_app_btn": "Malperê veke",
+    "dv_contact_us": "bi me re têkilî dayne",
+    "dv_getkey": "Mifteyekê bistîne",
+    "dv_email": "E-name",
+    "dv_plan_label": "Plan",
+    "dv_free_approval": "(belaş, hewceyî pejirandinê ye)",
+    "dv_paywith": "Bi çi bide",
+    "dv_card": "Kart / PayPal (li cîhanê)",
+    "dv_crypto": "Krîpto (USDT, BTC, ETH...)",
+    "dv_need": "Tu çi hewce dikî?",
+    "dv_everything": "Her tişt",
+    "dv_syms_label": "An sermayeyên taybet (sembolên bi vîrgulan cuda, mînak GOLD, SILVER, BTC)",
+    "dv_purpose": "Tu yê çi ava bikî? (vebijarkî)",
+    "dv_req_free": "Mifteya belaş bixwaze",
+    "dv_continue": "Ber bi dayînê ve bidomîne",
+    "dv_your_request": "Daxwaza te",
+    "dv_req_id": "Nasnameya daxwazê",
+    "dv_status_code": "Koda rewşê",
+    "dv_check": "Rewşê kontrol bike",
+    "dv_approved": "Hate pejirandin. Mifteya te ya API:",
+    "dv_pending": "Li benda pejirandinê ye. Nasnameya daxwaza xwe {id} û koda rewşa xwe {token} tomar bike da ku paşê kontrol bikî.",
+    "dv_awaiting": "Li benda piştrastkirina dayînê ye. Piştî deqîqeyekê dîsa kontrol bike.",
+    "dv_rejected": "Hate redkirin. {note}",
+    "dv_status": "Rewş: {status}",
+    "dv_notfound": "Nehat dîtin. Nasname û kodê kontrol bike.",
+    "dv_received": "Daxwaz hate wergirtin.",
+    "dv_wrong": "Tiştek şaş çû. Ji kerema xwe dîsa biceribîne.",
+    "dv_quick": "Destpêka bilez",
+    "dv_endpoint": "Xala dawî (endpoint)",
+    "dv_returns": "Vedigerîne",
+    "dv_ep_overview": "Buhaya herî dawî, guherîna rojane, performans (1 hefte heta 5 sal), rêjeya 52 hefteyan û ya hemû deman, û nexşeya piçûk a 7 rojan ji bo her sermayeya di çarçoveya te de",
+    "dv_ep_chart": "Dîroka rojane (nirx, vebûn, bilind, nizm)",
+    "dv_ep_rates": "166 rêjeyên diravan li hember USD, her saetekê tên nûkirin",
+    "dv_ep_symbols": "Her sembol û gelo mifteya te wê digire",
+    "dv_ep_usage": "Plana te, çarçoveya te û bikaranîna te ya îro",
+    "dv_headers_note": "Sernivîsên li ser her bersivê: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Li ser sînorê tu HTTP 429 distînî. Ji kerema xwe bersivan tomar bike (cache) û malperê binav bike.",
+    "dv_supported": "Sermayeyên piştgirîkirî",
+    "dv_faq_title": "Pirsên ku gelek caran tên pirsîn",
+    "dv_cat_precious": "Metalên hêja (zêr, zîv, platîn, paladyûm)",
+    "dv_cat_industrial": "Metalên pîşesaziyê (sifir, nîkel, zinc, lîtyûm...)",
+    "dv_cat_energy": "Enerjî (petrol, gaz, sotemenî)",
+    "dv_cat_agri": "Çandinî (genim, qehwe, şekir...)",
+    "dv_cat_crypto": "Diravên krîpto",
+    "dv_cat_stock": "Hisse",
+    "dv_cat_index": "Îndeksên borsayê",
+    "dv_cat_forex": "Cotên diravan",
+    "dv_k_precious": "metalên hêja",
+    "dv_k_industrial": "metalên pîşesaziyê",
+    "dv_k_energy": "enerjî",
+    "dv_k_agri": "çandinî",
+    "dv_k_crypto": "diravên krîpto",
+    "dv_k_stock": "hisse",
+    "dv_k_index": "îndeks",
+    "dv_k_forex": "cotên diravan",
+    "dv_faq1_q": "API ya buhayan bi rastî belaş e?",
+    "dv_faq1_a": "Erê. Plana Belaş her sermayeya ku em dişopînin digire — tevî kelûpelên dûrdirêj ên ku piraniya APIyên buhayan qet nagirin — bi 150 daxwazan mehane. Mifteyên belaş bi destan tên pejirandin, bi gelemperî di nav rojekê de, û em ji te dixwazin ku tu malperê binav bikî.",
+    "dv_faq2_q": "Dane çend teze ne?",
+    "dv_faq2_a": "Pêşeroj (futures), hisse û îndeks nêzîkî her 15 deqîqeyan, krîptoya mezin hema hema di dema rast de, û hin metalên pîşesaziyê her çend saetan tên nûkirin. Ti plan daneyên tik-bi-tik pêşkêş nake. Her bersiv dema nûkirinê digire.",
+    "dv_faq3_q": "Kîjan sermaye tên girtin?",
+    "dv_faq3_a": "{n} sermaye: {list}, tevî rêjeyên danûstandinê ji bo 166 diravan.",
+    "dv_faq4_q": "Planên bi pere çawa dixebitin?",
+    "dv_faq4_a": "Planekê û kategoriyên ku tu hewce dikî hilbijêre, bi kartê (li cîhanê) an bi krîpto bide, û dema dayîn hate piştrastkirin mifteya te bixweber çalak dibe.",
+    "dv_faq5_q": "Ez dikarim li şûna buhayên cîhanî buhayên dikanên herêmî bistînim?",
+    "dv_faq5_a": "Erê — plana Local daneyên firotanê yên her welatekî bi /v1/local zêde dike: bacên zêr û zîv, gumrikên hawirdekirinê, mesrefên çêkirinê û prîmên kulçeyan, her yek bi çavkaniya xwe ya fermî û tarîxa piştrastkirinê, ji bo welatên ku tu hildibijêrî. Piraniya van welatan ji aliyê ti APIyeke din ve nayên firotin.",
+    "dv_faq6_q": "Ez dikarim daneyên dîrokî bistînim?",
+    "dv_faq6_a": "Erê, dîroka rojane heta nêzîkî 5 salan ji bo piraniya sermayeyan bi /v1/chart.",
+    "nw_title": "Nûçeyên bazarê û kurteya rojane",
+    "nw_desc": "Kurteya bazarê ya rojane ku ji buhayên zindî, pêşbîniyên bankan ên zêr, û sernivîsên Encûmena Zêr a Cîhanê, LBMA û Enstîtuya Zîv tê hesibandin.",
+    "nw_brief_h": "Kurteya bazarê ya îro",
+    "share_btn": "Parve bike",
+    "brief_movers": "Yên herî zêde dihejin",
+    "card_visit": "Serdana Radar Price bike",
+    "card_browse": "Hemû buhayên zindî bibîne",
+    "nw_brief_sub": "Ji daneyên buhayê yên me tê hesibandin — bê nêrîn, tenê hejmar.",
+    "nw_targets_h": "Pêşbîniyên bankan ên zêr",
+    "nw_targets_sub": "Bankên mezin ji bo zêr çi li bendê ne — bi çavkanî û tarîxan tê şopandin.",
+    "nw_targets_link": "Rûpela pêşbîniyê ya tevahî",
+    "nw_news_h": "Ji pîşesaziyê",
+    "nw_news_sub": "Sernivîsên ji Encûmena Zêr a Cîhanê, LBMA û Enstîtuya Zîv, her yek bi çavkaniya xwe ve girêdayî.",
+    "nw_source": "Çavkanî",
+    "nw_empty": "Sernivîs niha tune ne — ji kerema xwe piştî demeke kurt dîsa kontrol bike.",
+    "nw_updated": "Hate nûkirin {t}",
+    "ct_line": "Xêz",
+    "ct_candles": "Mûm",
+    "chart_expand": "Nexşeyê fireh bike",
+    "chart_close": "Ji ekrana tevahî derkeve",
+    "hist_title": "Dîroka buhayê",
+    "hist_date": "Tarîx",
+    "hist_close": "Girtin",
+    "hist_change": "Guherîn",
+    "cat_more": "Bêtir nîşan bide",
+    "cat_less": "Kêmtir nîşan bide",
+    "app_dl_cta": "Sepanê dakêşîne — li vir bide",
+    "app_dl_pc": "Ji bo vê kompîturê",
+    "app_dl_phone": "Guhertoya mobîl",
+    "app_dl_pc_steps": "Ji bo sazkirina li ser vê kompîturê: menuya geroka xwe veke û “Sepanê saz bike” hilbijêre — an li îkona sazkirinê ya li dawiya rastê ya barika navnîşanê bide.",
+    "app_dl_qr": "Kameraya telefona xwe ber bi kodê ve bike da ku sepanê bistînî",
+    "methodology": "Metodolojî û çavkaniyên daneyan",
+    "spec_title": "Taybetmendiyên bazar û peymanê",
+    "spec_venue": "Bors û cihê bazirganiyê",
+    "spec_size": "Mezinahiya peymanê",
+    "spec_hours": "Saetên bazirganiyê",
+    "idxfx_title": "{a} bi pereyên din",
+    "idxfx_note": "Bi xalan tê nirxandin. Bi rêjeya danûstandinê ya zindî hatiye veguheztin: 1 USD = {r}.",
+    "ni_hma_title": "Bihayê referansê yê HMA/HPM yê nîkelê yê Endonezyayê",
+    "ni_hma_note": "Wezareta ESDM ya Endonezyayê bihayê referansê yê HMA/HPM ji bo nîkelê mehê du caran, ji navînên bihayên LME tê hesabkirin, diyar dike. Ev rûpel bihayê zindî yê li ser bingeha LME nîşan dide: ji bo her {u} {p} {cur}.",
+    "pt_med_title": "Platîna bijîşkî û diranan",
+    "pt_med_note": "Platîna bijîşkî alyaja platînê ye ku di diransaziyê û alavên bijîşkî de tê bikaranîn. Wek pola cuda nayê firotin — nirxa wê bihayê spot ê zindî yê platînê dişopîne (li vir ji bo her {u} {p} {cur}), bi prîma çêkirinê ya ku çêker an firoşkar diyar dike ve.",
+    "dv_mcp_title": "Servera MCP (ji bo amûrên AI)",
+    "dv_mcp_intro": "Alîkarên AI û xerîdarên din ên MCP dikarin rasterast bi rêya Model Context Protocol (MCP) ji Radar Price bipirsin. Xala dawî heman mifteya API ya REST API bikar tîne, û hemû amûr tenê ji bo xwendinê ne.",
+    "dv_mcp_tools": "Amûr: lîsteya sembolan, lêgerîna malûmatan, bihayên heyî, dîroka rojane, veguherîna dirav û yekîneyan, berhevdana malûmatan, û metadatayên çavkanî û tezetiya daneyan.",
+    "dataset_technique": "Biha bixweber ji borsayên giştî û herikên daneyên bazarê têne berhevkirin û bi rêjeyên danûstandinê yên referansê têne veguherandin; hejmarên bê herika zindî ji çavkaniya fermî ya hatî behskirin têne lêkolînkirin.",
+    "dataset_technique_researched": "Hejmar ji çavkaniyên fermî yên hatine behskirin têne lêkolînkirin, li hember weşana herî dawî ya her çavkaniyê têne kontrolkirin, û li cihê ku veguherîna diravê derbas dibe bi rêjeyên danûstandinê yên referansê têne veguherandin.",
+    "u_litre": "lître",
+    "units_weight": "Giranî",
+    "units_volume": "Qebare",
+    "fuel_tier_quota_first": "Kotaya yekem ({volume} L/meh)",
+    "fuel_tier_quota_second": "Kotaya duyem ({volume} L/meh)",
+    "fuel_tier_unrestricted": "Bêsînor",
+    "fuel_tier_subsidised": "Kotaya piştgirîkirî ({volume} L/meh)",
+    "fuel_tier_international": "Bihayê navneteweyî",
+    "fuel_tier_super_premium": "Super Premium 97",
+    "fuel_tiers_note": "Hemû astên bihayê ji bo lîtreyekê: {tiers}.",
+    "mb_title": "Buhayê {metal} li bazara herêmî li {country}",
+    "mb_note": "Buhayê tabloyê ji bo her {unit}, bêyî GST û lêçûnên çêkirinê. Cudahî buhayê tabloyê bi buhayê îro yê ji spotê hatî berawird dike.",
+    "gp_wedge": "Çima buhayê tabloyê ji spotê cuda ye: {why} ({date}; çavkanî: {src}).",
+    "gas_h": "Gaza xwezayî ya malan",
+    "gas_note": "Buhaya navincî ya malan ji bo her kWh tevî bac, xerc û VAT (rêza xerckirina navîn a Eurostat, salê 20–200 GJ), heke rêza çavkaniyê tiştekî din nebêje.",
+    "cs_gas_q": "Gaza xwezayî ya malan li {country} çiqas e?",
+    "cs_gas_a": "Malên li {country} ji bo her kWh {gas} didin, tevî bacan ({period}; çavkanî: {src}).",
+    "an_list_h": "Buhayên fermî yên birêvebirî li {country}",
+    "disc_h": "Têbîniya bazara herêmî ji bo {country}",
+    "elec_method": "Bingeh: ev tarîfeya weşandî ye ku di rêza çavkaniyê de hatiye navkirin. Dema tarîfe bi blokan bin, bloka yekem an ya asayî tê nîşandan û navkirin; maleke ku mehê 300 kWh bi kar tîne dikare buhayekî bibandor ê cuda bide."
   },
-  "silver": {
-   "about": "Zîv hem metala hêja ye hem jî metala pîşesaziyê ye. Buhaya wê ji bo her onsa troy tê diyarkirin û wekî kulçe, pere û zêrên xemlê bi paqijiyên wekî 999, 925 û 800 tê firotin.",
-   "drivers": [
-    "Daxwaza pîşesaziyê ji panelên rojê û elektronîkê",
-    "Buhaya zêr û dolarê Amerîkî",
-    "Daxwaza veberhênanê ji bo kulçe û pereyan"
-   ],
-   "uses": [
-    "Zêrên xemlê û amûrên zîv",
-    "Panelên rojê û elektronîk",
-    "Kulçeyên veberhênanê û pere"
-   ]
+  "assets": {
+    "gold": "Zêr",
+    "silver": "Zîv",
+    "platinum": "Platîn",
+    "palladium": "Paladyûm",
+    "copper": "Sifir",
+    "aluminum": "Alumînyûm",
+    "nickel": "Nîkel",
+    "zinc": "Zinc",
+    "lead": "Qelayî (risas)",
+    "tin": "Teneke",
+    "cobalt": "Kobalt",
+    "lithium": "Lîtyûm",
+    "uranium": "Ûranyûm",
+    "iron-ore": "Xamhesin",
+    "steel": "Pola",
+    "wti-oil": "Petrola xav WTI",
+    "brent-oil": "Petrola xav Brent",
+    "natural-gas": "Gaza xwezayî",
+    "gasoline": "Benzîn",
+    "heating-oil": "Mazota germkirinê",
+    "wheat": "Genim",
+    "corn": "Garis",
+    "soybeans": "Fasûlyeyên soyayê",
+    "rice": "Birinc",
+    "sugar": "Şekir",
+    "coffee": "Qehwe",
+    "cocoa": "Kakao",
+    "cotton": "Pembo",
+    "bitcoin": "Bitcoin",
+    "ethereum": "Ethereum",
+    "bnb": "BNB",
+    "xrp": "XRP",
+    "solana": "Solana",
+    "cardano": "Cardano",
+    "dogecoin": "Dogecoin",
+    "tron": "TRON",
+    "polkadot": "Polkadot",
+    "chainlink": "Chainlink",
+    "litecoin": "Litecoin",
+    "avalanche": "Avalanche",
+    "sp500": "S&P 500",
+    "nasdaq": "Nasdaq Composite",
+    "dow-jones": "Dow Jones",
+    "ftse-100": "FTSE 100",
+    "dax": "DAX",
+    "cac-40": "CAC 40",
+    "nikkei-225": "Nikkei 225",
+    "hang-seng": "Hang Seng",
+    "shanghai": "Shanghai Composite",
+    "nifty-50": "Nifty 50",
+    "sensex": "Sensex",
+    "egx30": "EGX 30",
+    "tasi": "Tadawul All Share (TASI)",
+    "bist-100": "BIST 100",
+    "bovespa": "Bovespa",
+    "asx-200": "ASX 200",
+    "tsx": "S&P/TSX Composite",
+    "kospi": "KOSPI",
+    "euro-stoxx-50": "Euro Stoxx 50",
+    "soybean-oil": "Rûnê soyayê",
+    "soybean-meal": "Xwarina soyayê",
+    "oats": "Ceh",
+    "orange-juice": "Avê porteqalê",
+    "live-cattle": "Dewarên zindî",
+    "feeder-cattle": "Dewarên xwedîkirinê",
+    "lean-hogs": "Berazên bê rûn",
+    "milk": "Şîr (Sinifa III)",
+    "lumber": "Dar",
+    "coal": "Komir (Newcastle)",
+    "tea": "Çay",
+    "palm-oil": "Rûnê xurmeyê",
+    "coconut-oil": "Rûnê gûzê",
+    "sunflower-oil": "Rûnê gulberojê",
+    "rapeseed-oil": "Rûnê tovê rezê",
+    "rubber": "Lastîka xwezayî",
+    "urea": "Gubreya ûre",
+    "dap": "Gubreya DAP",
+    "potash": "Potaş (klorîda potasyûmê)",
+    "phosphate-rock": "Kevirê fosfatê",
+    "beef": "Goştê dewarê",
+    "chicken": "Mirîşk",
+    "banana": "Mûz",
+    "orange": "Porteqal",
+    "fish-meal": "Xwarina masî",
+    "plywood": "Darê pelçiqandî (plywood)",
+    "sawnwood": "Darê birrî (Malezya)",
+    "steel-hrc": "Pola germ gêrkirî (HRC)"
   },
-  "platinum": {
-   "about": "Platîn metaleke hêja ya kêmpeyda û giran e ku di gelek heyaman de ji zêr bi giranî bihatir e. Buhaya wê ji bo her onsa troy tê diyarkirin.",
-   "drivers": [
-    "Daxwaza ji veguherînerên katalîtîk ên erebeyan",
-    "Dabînkirina kanzayan, bi piranî ji Afrîkaya Başûr û Rûsyayê",
-    "Daxwaza veberhênanê û buhaya zêr"
-   ],
-   "uses": [
-    "Veguherînerên katalîtîk",
-    "Zêrên xemlê",
-    "Pîşesaziya kîmyayî û teknolojiya hîdrojenê"
-   ]
+  "kw": {
+    "price": "buha",
+    "today": "îro",
+    "live": "zindî",
+    "rate": "rêje",
+    "per_gram": "ji bo her gramekê",
+    "ounce": "ons",
+    "bar": "kulçe",
+    "used": "bikarhatî",
+    "karat": "eyar",
+    "chart": "nexşe",
+    "convert": "veguherîner",
+    "calculator": "hesibandin",
+    "zakat": "zekat",
+    "forecast": "pêşbînî",
+    "futures": "pêşeroj (futures)",
+    "history": "dîrok",
+    "jewelry": "zêrên xemlê",
+    "news": "nûçe",
+    "scrap": "xurde",
+    "world": "cîhan"
   },
-  "palladium": {
-   "about": "Paladyûm metaleke hêja ya kêmpeyda ye ku bi piranî di veguherînerên katalîtîk ên erebeyên benzînê de tê bikaranîn. Buhaya wê ji bo her onsa troy tê diyarkirin.",
-   "drivers": [
-    "Hilberîna erebeyan û rêzikên emîsyonê",
-    "Dabînkirina kanzayan ji Rûsya û Afrîkaya Başûr",
-    "Cîgirîkirina bi platînê"
-   ],
-   "uses": [
-    "Veguherînerên katalîtîk",
-    "Elektronîk",
-    "Diransazî û zêrên xemlê"
-   ]
+  "legal": {
+    "about": [
+      "{site} buhayên zindî yên zêr, zîv, metalên din, enerjî, çandinî, hisse, îndeks, diravên krîpto û diravan bi diravê te, ji bo gelek welat û zimanan nîşan dide.",
+      "Buha ji çavkaniyên daneyên bazarê yên giştî tên û her çend deqîqeyan tên nûkirin. Hin buha ji rûpelên giştî an bi destan tên nûkirin û çavkaniya xwe nîşan didin.",
+      "Texmînên firotanê yên herêmî bacên asayî, mesrefên çêkirinê û prîmên firoşkaran li buhaya cîhanî zêde dikin, bi çavkanî û tarîxê têne nîşandan. Ew texmîn in, ne pêşniyarên buhayê ne.",
+      "Em her wiha hesibandinên ji bo nirxa zêr, zekat, qezenc û yekîneyan, veguherînereke diravan û hişyariyên buhayan pêşkêş dikin."
+    ],
+    "privacy": [
+      "Radar Price ji aliyê Radar Price ve tê pêşkêşkirin. Malperê hesab an têketin tune ye. Ger tu forma têkiliyê bi kar bînî, hişyariya buhayê destnîşan bikî an mifteyeke API bixwazî, em hûrguliyên ku tu didî me (wekî navnîşana e-nameya te) tenê ji bo xebitandina wê taybetmendiyê tomar dikin. Hilbijartinên te yên ziman, welat û temayê di geroka te de tên tomarkirin.",
+      "Reklam, dema çalak bin, ji aliyê Google AdSense ve tên pêşkêşkirin, ku dibe ku cookieyan bi kar bîne da ku reklamên têkildar nîşan bide. Tu dikarî vê di mîhengên reklamê yên Google de birêve bibî.",
+      "Em serdanan bi jimêreke aliyê yekem a xwe dijimêrin. Ji bo her dîtina rûpelê em tenê rêya rûpelê, navê malpera şander, welat, cureya amûrê û ziman tomar dikin. Ev jimêr qet navnîşanên IP, cookie an tiştekî ku te nas bike tomar nake, û ev amar tenê bi tevahî ji bo baştirkirina malperê tên bikaranîn.",
+      "Em Google Analytics bi kar tînin da ku bi tevahî fêm bikin ka mêvan malperê çawa bi kar tînin. Google Analytics daneyên bikaranînê yên wekî rûpelên ku hatine dîtin, cihê nêzîk, û cureya amûr û gerokê kom dike, û ji bo vê armancê cookieyan destnîşan dike, li gorî siyaseta nepenîtiyê ya Google bixwe. Li Herêma Aborî ya Ewropayê, Keyaniya Yekbûyî û Swîsreyê, tomarkirina analîtîk û reklamê bi awayekî asayî qedexe ye. Em qet van daneyan ji bo naskirina mêvanên takekesî bi kar naynin, û tu dikarî her dem bi pêveka gerokê ya neçalakkirina Google Analytics veqetî.",
+      "Peyamên têkiliyê her wiha navnîşana torê ya ku jê hatine şandin tomar dikin, da ku em bersiv bidin û nebaşiyê asteng bikin. Tu dikarî her dem ji me bixwazî ku daneyên te jê bibin — rûpela jêbirina daneyan bibîne."
+    ],
+    "contact": [
+      "Pirs, serrastkirin an daxwazên hevkariyê: ji me re li support@radarprice.org binivîse an forma li jêr bi kar bîne.",
+      "Ger tu buhayekî şaş bibînî, sermaye, welat û cihê ku te nirxa rast dîtiye ji me re bibêje."
+    ],
+    "terms": [
+      "Bi bikaranîna {site} tu van mercan dipejirînî. Malper ji bo agahiyên giştî tê pêşkêşkirin.",
+      "Buha, nexşe û texmîn nîşander in, dibe ku dereng an şaş bin, û divê wekî bingeha yekane ya bazirganî an kirînê neyên bikaranîn.",
+      "Tu nikarî daneyan bi girseyî kopî bikî an ji nû ve bifroşî. Ji bo gihîştina otomatîk API ya me ya belaş bi kar bîne û malperê binav bike.",
+      "Em dikarin her beşekî xizmetê her dem biguherînin an rawestînin û em ji ziyanên ji bikaranîna wê ne berpirsiyar in.",
+      "Xizmet ji aliyê Radar Price ve tê pêşkêşkirin.",
+      "Ger tu planeke API ya bi pere bikiri û betal bikî, em beşa nehatî bikaranîn a heyama niha li gorî rojên ku nehatine bikaranîn vedigerînin; roja ku tu betal dikî wekî rojeke bikaranînê tê hesibandin. Ev derbas nabe ger plan ji ber binpêkirina van mercan hatibe betal kirin."
+    ],
+    "disclaimer": [
+      "{site} ne broker, bank an şêwirmendê darayî ye û şîreta veberhênanê nade.",
+      "Texmînên firotanê yên herêmî, prîmên kulçeyan û hejmarên vegerandinê texmîn in ku ji çavkaniyên giştî hatine çêkirin. Dikan diguherin, her dem buhayê bi firoşkar re piştrast bike.",
+      "Performansa berê encamên pêşerojê pêşbînî nake. Veberhênana li metal, hisse û diravên krîpto rîskê digire, tevî windakirina pereyê ku hatiye veberhênan."
+    ],
+    "cookies": [
+      "Em tenê depoya gerokê ya ku ji bo bîranîna ziman, welat û temaya te hewce ye bi kar tînin.",
+      "Reklam, dema çalak bin, ji aliyê Google AdSense ve tên pêşkêşkirin, ku dibe ku cookieyan destnîşan bike da ku reklamên têkildar nîşan bide. Tu dikarî vê di mîhengên reklamê yên Google de birêve bibî.",
+      "Mêvanên li herêmên ku destûrê dixwazin, berî ku cookieyên reklamê werin bikaranîn dê werin pirsîn.",
+      "Cookieyên analîtîkê: Google Analytics cookieyan (wekî _ga) destnîşan dike da ku serdanan bijimêre û çawa malper bi tevahî tê bikaranîn bipîve. Li Herêma Aborî ya Ewropayê, Keyaniya Yekbûyî û Swîsreyê, ev cookie bi awayekî asayî qedexe dimînin."
+    ],
+    "developers": [
+      "API ya buhayan a me ji bo projeyên piçûk belaş e. Li jêr mifteyekê çêke û wê di sernivîsa x-api-key de bişîne.",
+      "Xalên dawî: /v1/overview ji bo hemû buha û performansê, /v1/chart/SYMBOL?days=365 ji bo dîrokê, /v1/rates ji bo rêjeyên diravan.",
+      "Mifteyên belaş mehane 150 daxwazan destûr didin. Bersiv bi kurtî tên tomarkirin (cache), ji kerema xwe ji wê bileztir bang neke.",
+      "Ji kerema xwe dema tu buhayên me nîşan didî malperê binav bike."
+    ],
+    "methodology": [
+      "{site} bihayên metal, enerjî, berhemên çandiniyê, krîptopereyan, endeksên borsayê, hîseyan û pereyan li 215 welatan û bi 97 zimanan diweşîne. Ev rûpel rave dike ka hejmar ji ku tên, bihayên herêmî çawa tên hesabkirin û em derengmayîn, texmîn û çewtiyan çawa bi rê ve dibin — heman rêzikên ku malper bi xwe li ser wan hatiye avakirin.",
+      "Bihayên pîvana gerdûnî ji feedên daneyên bazarê yên giştî tên (futuresên borsayê û referansên spot). Bihayên metalên pîşesaziyê berî ku bên nîşandan li dijî zêdetir ji çavkaniyek giştî tên kontrolkirin û bihayên krîptopereyan ji daneyên borsayên giştî tên. Ger feedek ji bo sermayeyek nirxek li derveyî rêza maqûl ragihîne, ew nirx bixweber tê redkirin û bihayê dawî yê piştrastkirî li cihê xwe dimîne.",
+      "Dîroka bihayan bi domdarî di databasa me bi xwe de tê hilanîn.",
+      "Bihayê herêmî pîvana gerdûnî ye ku bi rêjeya danûstandinê ya niha hatiye veguherandin û bi yekîneya ku li wê bazarê tê bikaranîn tê îfadekirin (gram, ons, tola, kîlo, bermîl, lître û yên din). Zêr bi onsa troy ya tam 31.1034768 gram tê veguherandin û bihayên qeratê bihayê metalê paqij e ku li gorî paqijiyê hatiye pîvandin (24, 21, 18 û 14 qerat). Rêjeyên danûstandinê ligel bihayan bi xwe tên berhevkirin, ji ber vê yekê hejmareke herêmî û hejmara wê ya gerdûnî her dem aîdî heman demê ne.",
+      "Ji bo 198 welatan em lêkolîn dikin ka firoşkarên herêmî û çavkaniyên fermî bi rastî çi distînin — bac, xercên çêkirinê û prîmên tîpîk jî tê de — û wan hejmaran ligel çavkaniya wan nîşan didin. Ji bo welatên mayî û ji bo bihayên külçe û pereyên metalî yên ku hejmareke lêkolînkirî tune ye, em texmînek li ser bingeha navîniya welatên lêkolînkirî nîşan didin û wê wekî texmîn nîşan dikin. Texmîn tu carî wekî bihayek herêmî ya lêkolînkirî nayê pêşkêşkirin.",
+      "Bihay dema ku bazar vekirî ne her çend deqîqeyan carekê tên nûkirin û rûpel li gorî bernameyek sabît ji nû ve tên avakirin; di geroka we de, rûpelên vekirî her 60 çirkeyan carekê bihayê herî dawî kontrol dikin. Bazar di dawiya hefteyê û betlaneyan de digirin û hin rêz bi xwezaya xwe mehane ne — di wan rewşan de nirxa herî dawî ya berdest bi dîroka wê tê nîşandan. Ger em nikaribin bihayek peyda bikin, em wê wekî neberdest nîşan didin: em tu carî bihayek îcad nakin, tijî nakin an bihayek kevn pêş de nabin û wê wekî ya niha pêşkêş nakin.",
+      "Em pêşbîniyan wekî rastî naweşînin. Rûpela pêşbîniyê ya yekane ya li ser malperê hedefên bihayê yên ku ji hêla bank û saziyên binavkirî ve hatine weşandin, her yek bi çavkaniya wê û dîroka ku ew hatiye kontrolkirin, rêz dike. Ger hûn çewtiyek bibînin, ji support@radarprice.org re binivîsin — çewtiyên piştrastkirî di daneyan de tên rastkirin û ji ber ku her hejmar li ser malperê ji wan daneyan tê çêkirin, rastkirin li her derê ku ew hejmar tê nîşandan xuya dibe."
+    ]
   },
-  "copper": {
-   "about": "Sifir metala pîşesaziyê ya pîvanê ye. Buhaya wê ji bo her tona metrîk tê diyarkirin û wekî nîşaneke tenduristiya aboriya cîhanî tê temaşekirin.",
-   "drivers": [
-    "Daxwaza avahîsazî û hilberînê, bi taybetî li Çînê",
-    "Dabînkirina kanzayan û embar",
-    "Dolarê Amerîkî û siyaseta bazirganiyê"
-   ],
-   "uses": [
-    "Têlên elektrîkê û torên hêzê",
-    "Avahîsazî û lûleyên avê",
-    "Wesayîtên elektrîkê û enerjiya nûjen"
-   ]
-  },
-  "aluminum": {
-   "about": "Alumînyûm metaleke sivik û belav e ku ji boksîtê bi mîqdarên mezin ên elektrîkê tê hilberandin. Buhaya wê ji bo her tona metrîk tê diyarkirin.",
-   "drivers": [
-    "Mesrefên enerjiyê ji bo helandinê",
-    "Daxwaza ji erebe, pakkirin û avahîsaziyê",
-    "Hilberîna li Çînê û gumrikên bazirganiyê"
-   ],
-   "uses": [
-    "Pakkirin û qutî",
-    "Erebe û balafir",
-    "Avahîsazî"
-   ]
-  },
-  "nickel": {
-   "about": "Nîkel metaleke ye ku ji bo çêkirina polayê zengarnegir û bateriyan tê bikaranîn. Buhaya wê ji bo her tona metrîk li Borsaya Metalên Londonê tê diyarkirin.",
-   "drivers": [
-    "Daxwaza polayê zengarnegir",
-    "Daxwaza bateriyên wesayîtên elektrîkê",
-    "Dabînkirina ji Îndonezya û Fîlîpînan"
-   ],
-   "uses": [
-    "Polayê zengarnegir",
-    "Baterî",
-    "Alav"
-   ]
-  },
-  "zinc": {
-   "about": "Zinc bi piranî ji bo galvanîzekirina polayê li dijî zengarê tê bikaranîn. Buhaya wê ji bo her tona metrîk tê diyarkirin.",
-   "drivers": [
-    "Daxwaza pola û avahîsaziyê",
-    "Dabînkirina kanzayan û hilberîna helandinê",
-    "Buhayên enerjiyê li Ewropa û Çînê"
-   ],
-   "uses": [
-    "Galvanîzekirina polayê",
-    "Birinc (alav) û alavên din",
-    "Baterî"
-   ]
-  },
-  "lead": {
-   "about": "Qelayî (risas) metaleke giran e ku bi piranî di bateriyên wesayîtan de tê bikaranîn. Buhaya wê ji bo her tona metrîk tê diyarkirin.",
-   "drivers": [
-    "Daxwaza erebe û bateriyan",
-    "Dabînkirina ji vezivirandinê",
-    "Hilberîna kanzayan û rêzikên jîngehê"
-   ],
-   "uses": [
-    "Bateriyên wesayîtan",
-    "Parastina ji radyasyonê",
-    "Kablo û alav"
-   ]
-  },
-  "tin": {
-   "about": "Teneke metaleke kêmpeyda ye ku bi piranî wekî lehîm di elektronîkê de tê bikaranîn. Buhaya wê ji bo her tona metrîk tê diyarkirin.",
-   "drivers": [
-    "Daxwaza elektronîk û çîpan",
-    "Dabînkirina kanzayan ji Îndonezya, Myanmar û Perûyê",
-    "Embar û rêzikên bazirganiyê"
-   ],
-   "uses": [
-    "Lehîma ji bo elektronîkê",
-    "Qutiyên xwarinê",
-    "Kîmyasal"
-   ]
-  },
-  "cobalt": {
-   "about": "Kobalt metaleke bateriyê ye ku bi piranî li Komara Demokratîk a Kongoyê tê derxistin. Buhaya wê ji bo her tona metrîk tê diyarkirin.",
-   "drivers": [
-    "Daxwaza wesayîtên elektrîkê û bateriyan",
-    "Dabînkirina kanzayên Kongo û rêzikên hinardekirinê",
-    "Guherînên kîmyaya bateriyan"
-   ],
-   "uses": [
-    "Baterî",
-    "Superalav",
-    "Magnet"
-   ]
-  },
-  "lithium": {
-   "about": "Karbonata lîtyûmê madeya xav a sereke ye ji bo bateriyên ku ji nû ve tên şarjkirin. Buhaya ku tê nîşandan ji bo karbonata pola bateriyê li Çînê ye, veguherî dolarên Amerîkî ji bo her tona metrîk.",
-   "drivers": [
-    "Firotina wesayîtên elektrîkê",
-    "Dabînkirina kanzayên nû û rafîneriyan",
-    "Siyaseta hikûmetê li ser bateriyan"
-   ],
-   "uses": [
-    "Bateriyên wesayîtên elektrîkê",
-    "Telefon û laptop",
-    "Depokirina enerjiyê"
-   ]
-  },
-  "uranium": {
-   "about": "Ûranyûm sotemeniya santralên hêza nukleerê ye. Buhaya wê bi dolarên Amerîkî ji bo her lîbreya U3O8 tê diyarkirin.",
-   "drivers": [
-    "Ji nû ve destpêkirina santralên nukleerê û reaktorên nû",
-    "Hilberîna kanzayan, bi piranî ji Qazaxistan û Kanadayê",
-    "Embarkirina hikûmetan û cezayên navneteweyî"
-   ],
-   "uses": [
-    "Hêza nukleerê",
-    "Îzotopên tibbî"
-   ]
-  },
-  "iron-ore": {
-   "about": "Xamhesin madeya xav a sereke ye ji bo polayê. Buhaya ku tê nîşandan ji bo naveroka hesinê %62 ye ku radestî Çînê tê kirin, ji bo her tona metrîk.",
-   "drivers": [
-    "Hilberîna polayê ya Çînê",
-    "Dabînkirina ji Awistralya û Brezîlyayê",
-    "Mesrefên xanî û binesaziyê"
-   ],
-   "uses": [
-    "Çêkirina polayê"
-   ]
-  },
-  "steel": {
-   "about": "Pola alaveke hesinê ye ku hema hema di her pîşesaziyê de tê bikaranîn. Buhaya ku tê nîşandan ji bo hesinê avahiyê (rebar) li Çînê ye, veguherî dolarên Amerîkî ji bo her tona metrîk.",
-   "drivers": [
-    "Daxwaza avahîsaziyê",
-    "Mesrefên xamhesin û komira kokê",
-    "Sînorên hilberînê yên hikûmetê"
-   ],
-   "uses": [
-    "Avahî û pir",
-    "Erebe û makîne"
-   ]
-  },
-  "steel-hrc": {
-   "about": "Pêça polayê ya germ-gêrkirî berhemeke polayê ya rast e ku di hilberînê de tê bikaranîn. Buhaya ku tê nîşandan ji bo radestkirina li Midwest a Amerîkayê ye ji bo her tona metrîk.",
-   "drivers": [
-    "Daxwaza Amerîkayê ji erebe û avahîsaziyê",
-    "Gumrikên hawirdekirinê û pêşbazî",
-    "Mesrefên madeya xav û enerjiyê"
-   ],
-   "uses": [
-    "Erebe û amûrên malê",
-    "Lûle û avahîsazî"
-   ]
-  },
-  "lumber": {
-   "about": "Pêşerojên dar buhayê dara nerm a ku di avakirina xaniyan de tê bikaranîn dişopînin, ji bo her 1.000 lingên textê tên diyarkirin.",
-   "drivers": [
-    "Destpêkirina xaniyan û rêjeyên îpotekê",
-    "Hilberîna kereste û şewatên daristanan",
-    "Gumrikên bazirganiyê di navbera Amerîka û Kanadayê de"
-   ],
-   "uses": [
-    "Çarçoveya xaniyan",
-    "Mobîlya û pakkirin"
-   ]
-  },
-  "wti-oil": {
-   "about": "WTI pîvana Amerîkî ye ji bo petrola xav, ji bo her bermîlekê tê diyarkirin û li Cushing, Oklahoma tê radestkirin.",
-   "drivers": [
-    "Biryarên hilberînê yên OPEC û Amerîkayê",
-    "Mezinbûna aboriya cîhanî",
-    "Embar, jeopolîtîk û dolarê Amerîkî"
-   ],
-   "uses": [
-    "Benzîn, mazot û sotemeniya balafiran",
-    "Plastîk û kîmyasal"
-   ]
-  },
-  "brent-oil": {
-   "about": "Brent pîvana cîhanî ye ji bo petrola xav, ji bo her bermîlekê tê diyarkirin, û piraniya petrola ku li derveyî Amerîkayê tê bazirganîkirin nirx dike.",
-   "drivers": [
-    "Biryarên hilberînê yên OPEC+",
-    "Daxwaza cîhanî, bi taybetî ji Çîn û Hindistanê",
-    "Şer û cezayên li herêmên hilberîner"
-   ],
-   "uses": [
-    "Benzîn, mazot û sotemeniya balafiran",
-    "Plastîk û kîmyasal"
-   ]
-  },
-  "natural-gas": {
-   "about": "Gaza xwezayî li vir wekî buhaya Henry Hub a Amerîkayê ji bo her MMBtu tê diyarkirin. Ew ji bo germkirin, hilberîna elektrîkê û pîşesaziyê tê bikaranîn.",
-   "drivers": [
-    "Hewa û daxwaza germkirinê",
-    "Asta embaran û hilberîn",
-    "Hinardekirina gaza xwezayî ya şilkirî"
-   ],
-   "uses": [
-    "Hilberîna elektrîkê",
-    "Germkirin û pijandina malê",
-    "Gubre û kîmyasal"
-   ]
-  },
-  "gasoline": {
-   "about": "Pêşerojên benzînê buhayên benzînê yên toptan bi dolarên Amerîkî ji bo her galonekê dişopînin.",
-   "drivers": [
-    "Buhaya petrola xav",
-    "Hilberîna rafîneriyê û demsala ajotinê",
-    "Embar û rêzik"
-   ],
-   "uses": [
-    "Sotemeniya erebeyan"
-   ]
-  },
-  "heating-oil": {
-   "about": "Pêşerojên mazota germkirinê mazot û sotemeniya germkirinê ya toptan bi dolarên Amerîkî ji bo her galonekê dişopînin.",
-   "drivers": [
-    "Buhaya petrola xav",
-    "Hewaya zivistanê",
-    "Daxwaza mazotê ji kamyon û pîşesaziyê"
-   ],
-   "uses": [
-    "Germkirina malê",
-    "Sotemeniya mazotê"
-   ]
-  },
-  "wheat": {
-   "about": "Genim yek ji daneyên xwarinê yên sereke yên cîhanê ye. Buha ji bo her buşelekê li borsaya Chicago tê diyarkirin.",
-   "drivers": [
-    "Hewa li herêmên mezin ên çandiniyê",
-    "Hinardekirina ji Rûsya, Ûkrayna, Amerîka û YE",
-    "Embar, buhayên enerjiyê û dolarê Amerîkî"
-   ],
-   "uses": [
-    "Nan, makarona û ard",
-    "Xwarina heywanan"
-   ]
-  },
-  "corn": {
-   "about": "Garis daneyeke sereke ya xwarin û xwarina heywanan e û çavkaniya etanolê ye. Buha ji bo her buşelekê li borsaya Chicago tê diyarkirin.",
-   "drivers": [
-    "Dirûnên Amerîka û Brezîlyayê",
-    "Daxwaza ji bo etanol û xwarina heywanan",
-    "Hewa û hinardekirin"
-   ],
-   "uses": [
-    "Xwarina heywanan",
-    "Sotemeniya etanolê",
-    "Xwarin û şîrûb"
-   ]
-  },
-  "soybeans": {
-   "about": "Fasûlyeyên soyayê dibin rûn û xwarin. Buha ji bo her buşelekê li borsaya Chicago tê diyarkirin.",
-   "drivers": [
-    "Çandiniyên Amerîka, Brezîlya û Arjantînê",
-    "Daxwaza hawirdekirina Çînê",
-    "Siyaseta biyoyakıtê"
-   ],
-   "uses": [
-    "Rûnê pijandinê",
-    "Xwarina heywanan",
-    "Biyodîzel"
-   ]
-  },
-  "rice": {
-   "about": "Birinca xav ji bo milyarên mirovan xwarina bingehîn e. Buha ji bo her sedgiraniyê li borsaya Chicago tê diyarkirin.",
-   "drivers": [
-    "Mercên mûson û dirûnê li Asyayê",
-    "Rêzikên hinardekirina Hindistan, Tayland û Vîetnamê",
-    "Embar û buhayên xwarinê"
-   ],
-   "uses": [
-    "Xwarin"
-   ]
-  },
-  "sugar": {
-   "about": "Pêşerojên şekirê xav buhaya cîhanî ya şekir dişopînin, bi dolarên Amerîkî ji bo her lîbreyekê tên diyarkirin.",
-   "drivers": [
-    "Dirûnên qamîşê yên Brezîlya û Hindistanê",
-    "Daxwaza etanolê li Brezîlyayê",
-    "Hewa û dirav"
-   ],
-   "uses": [
-    "Xwarin û vexwarin",
-    "Etanol"
-   ]
-  },
-  "coffee": {
-   "about": "Pêşerojên qehweya Arabica buhaya cîhanî ya fasûlyeyên qehweyê dişopînin, bi dolarên Amerîkî ji bo her lîbreyekê tên diyarkirin.",
-   "drivers": [
-    "Hewa li Brezîlya û Kolombiyayê",
-    "Embar û hinardekirin",
-    "Dirav û daxwaz"
-   ],
-   "uses": [
-    "Vexwarinên qehweyê"
-   ]
-  },
-  "cocoa": {
-   "about": "Pêşerojên kakao buhayê fasûlyeyên kakao dişopînin, bi dolarên Amerîkî ji bo her tona metrîk tên diyarkirin.",
-   "drivers": [
-    "Dirûnên li Perava Diranfîlê û Ganayê",
-    "Nexweşî û hewa",
-    "Daxwaza çîkolatayê"
-   ],
-   "uses": [
-    "Çîkolata û şîranî",
-    "Kozmetîk"
-   ]
-  },
-  "cotton": {
-   "about": "Pêşerojên pembo buhaya cîhanî ya pemboya xav dişopînin, bi dolarên Amerîkî ji bo her lîbreyekê tên diyarkirin.",
-   "drivers": [
-    "Hewa li Amerîka, Hindistan û Çînê",
-    "Daxwaza tekstîlê",
-    "Buhayên petrolê û dirav"
-   ],
-   "uses": [
-    "Cil û tekstîl"
-   ]
-  },
-  "bitcoin": {
-   "about": "Bitcoin diravê krîpto yê yekem û herî mezin e. Ew li dora saetê li borsayan tê bazirganîkirin û dabînkirina wê bi 21 milyon pereyan ve sînordar e.",
-   "drivers": [
-    "Daxwaza veberhêneran û herikîna ETF",
-    "Rêjeyên faîzê û îştihaya rîskê",
-    "Rêzik û nûçe"
-   ]
-  },
-  "ethereum": {
-   "about": "Ethereum zincîreblokek e ji bo peymanên zîrek û sepanan, û pereyê wê, ether, diravê krîpto yê duyem ê herî mezin e.",
-   "drivers": [
-    "Bikaranîna sepanên Ethereum",
-    "Nûkirinên torê û xerc",
-    "Hestiyariya bazarê"
-   ]
-  },
-  "bnb": {
-   "about": "BNB pereyê Zincîra BNB û ekosîstema borsaya Binance e.",
-   "drivers": [
-    "Çalakiya borsayê û xerc",
-    "Şewitandina tokenan",
-    "Rêzik"
-   ]
-  },
-  "xrp": {
-   "about": "XRP diravêkî krîpto ye ku ji bo dayînên navneteweyî yên bilez li ser XRP Ledger tê bikaranîn.",
-   "drivers": [
-    "Nûçeyên dadgeh û rêzikan",
-    "Hevkariyên bank û dayînê",
-    "Hestiyariya bazarê"
-   ]
-  },
-  "solana": {
-   "about": "Solana zincîreblokeke bilez e ji bo sepan û dayînan, û SOL pereyê wê ye.",
-   "drivers": [
-    "Çalakiya sepan û tokenan",
-    "Pêbaweriya torê",
-    "Hestiyariya bazarê"
-   ]
-  },
-  "cardano": {
-   "about": "Cardano zincîreblokeke îsbata-hisseyê (proof-of-stake) ye, û ADA pereyê wê ye.",
-   "drivers": [
-    "Pêşveçûna pêşvebirinê",
-    "Staking",
-    "Hestiyariya bazarê"
-   ]
-  },
-  "dogecoin": {
-   "about": "Dogecoin wekî pereyekî henekê dest pê kir û bû yek ji diravên krîpto yên herî zêde tên bazirganîkirin.",
-   "drivers": [
-    "Baldariya medyaya civakî",
-    "Hestiyariya bazarê",
-    "Pejirandina dayînê"
-   ]
-  },
-  "tron": {
-   "about": "TRON zincîreblokek e ku bi berfirehî ji bo veguhastina stablecoin tê bikaranîn, û TRX pereyê wê ye.",
-   "drivers": [
-    "Çalakiya veguhastina stablecoin",
-    "Xercên torê",
-    "Hestiyariya bazarê"
-   ]
-  },
-  "polkadot": {
-   "about": "Polkadot gelek zincîreblokan bi hev ve girê dide, û DOT pereyê wê ye.",
-   "drivers": [
-    "Pêşvebirina torê",
-    "Staking",
-    "Hestiyariya bazarê"
-   ]
-  },
-  "chainlink": {
-   "about": "Chainlink daneyên cîhana rastîn dide zincîreblokan, û LINK pereyê wê ye.",
-   "drivers": [
-    "Bikaranîna ji aliyê sepanên din ve",
-    "Hevkarî",
-    "Hestiyariya bazarê"
-   ]
-  },
-  "litecoin": {
-   "about": "Litecoin yek ji kevintirîn diravên krîpto ye, ji bo dayînên ji Bitcoin bileztir hatiye çêkirin.",
-   "drivers": [
-    "Buhaya Bitcoin",
-    "Pejirandina dayînê",
-    "Hestiyariya bazarê"
-   ]
-  },
-  "avalanche": {
-   "about": "Avalanche platformeke zincîreblokê ya bilez e, û AVAX pereyê wê ye.",
-   "drivers": [
-    "Çalakiya sepanan",
-    "Nûkirinên torê",
-    "Hestiyariya bazarê"
-   ]
-  },
-  "sp500": {
-   "about": "S&P 500 500 şîrketên herî mezin ên Amerîkayê dişopîne û pîvana sereke ya bazara hisseyan a Amerîkayê ye.",
-   "drivers": [
-    "Qezencên şîrketan",
-    "Rêjeyên faîzê û enflasyon",
-    "Nûçeyên aborî û siyasî"
-   ]
-  },
-  "nasdaq": {
-   "about": "Nasdaq Composite bi hezaran hisseyên ku li Nasdaq hatine lîstekirin dişopîne, bi giraniyeke xurt di şîrketên teknolojiyê de.",
-   "drivers": [
-    "Qezencên şîrketan",
-    "Rêjeyên faîzê û enflasyon",
-    "Nûçeyên aborî û siyasî"
-   ]
-  },
-  "dow-jones": {
-   "about": "Dow Jones Industrial Average 30 şîrketên mezin ên Amerîkayê dişopîne.",
-   "drivers": [
-    "Qezencên şîrketan",
-    "Rêjeyên faîzê û enflasyon",
-    "Nûçeyên aborî û siyasî"
-   ]
-  },
-  "ftse-100": {
-   "about": "FTSE 100 100 şîrketên herî mezin ên ku li Londonê hatine lîstekirin dişopîne.",
-   "drivers": [
-    "Qezencên şîrketan",
-    "Rêjeyên faîzê û enflasyon",
-    "Nûçeyên aborî û siyasî"
-   ]
-  },
-  "dax": {
-   "about": "DAX 40 şîrketên mezin ên Almanî yên ku li Frankfurtê hatine lîstekirin dişopîne.",
-   "drivers": [
-    "Qezencên şîrketan",
-    "Rêjeyên faîzê û enflasyon",
-    "Nûçeyên aborî û siyasî"
-   ]
-  },
-  "cac-40": {
-   "about": "CAC 40 40 şîrketên mezin ên ku li Parîsê hatine lîstekirin dişopîne.",
-   "drivers": [
-    "Qezencên şîrketan",
-    "Rêjeyên faîzê û enflasyon",
-    "Nûçeyên aborî û siyasî"
-   ]
-  },
-  "nikkei-225": {
-   "about": "Nikkei 225 225 şîrketên mezin ên ku li Tokyoyê hatine lîstekirin dişopîne.",
-   "drivers": [
-    "Qezencên şîrketan",
-    "Rêjeyên faîzê û enflasyon",
-    "Nûçeyên aborî û siyasî"
-   ]
-  },
-  "hang-seng": {
-   "about": "Îndeksa Hang Seng şîrketên herî mezin ên ku li Hong Kongê hatine lîstekirin dişopîne.",
-   "drivers": [
-    "Qezencên şîrketan",
-    "Rêjeyên faîzê û enflasyon",
-    "Nûçeyên aborî û siyasî"
-   ]
-  },
-  "shanghai": {
-   "about": "Shanghai Composite hemû hisseyên ku li Borsaya Shanghai hatine lîstekirin dişopîne.",
-   "drivers": [
-    "Qezencên şîrketan",
-    "Rêjeyên faîzê û enflasyon",
-    "Nûçeyên aborî û siyasî"
-   ]
-  },
-  "nifty-50": {
-   "about": "Nifty 50 50 şîrketên mezin li Borsaya Neteweyî ya Hindistanê dişopîne.",
-   "drivers": [
-    "Qezencên şîrketan",
-    "Rêjeyên faîzê û enflasyon",
-    "Nûçeyên aborî û siyasî"
-   ]
-  },
-  "sensex": {
-   "about": "Sensex 30 şîrketên mezin li Borsaya Bombay dişopîne.",
-   "drivers": [
-    "Qezencên şîrketan",
-    "Rêjeyên faîzê û enflasyon",
-    "Nûçeyên aborî û siyasî"
-   ]
-  },
-  "egx30": {
-   "about": "EGX 30 30 şîrketên herî çalak li Borsaya Misrê dişopîne.",
-   "drivers": [
-    "Qezencên şîrketan",
-    "Rêjeyên faîzê û enflasyon",
-    "Nûçeyên aborî û siyasî"
-   ]
-  },
-  "tasi": {
-   "about": "Îndeksa Tadawul All Share hemû şîrketên ku li borsaya Siûdî hatine lîstekirin dişopîne.",
-   "drivers": [
-    "Qezencên şîrketan",
-    "Rêjeyên faîzê û enflasyon",
-    "Nûçeyên aborî û siyasî"
-   ]
-  },
-  "bist-100": {
-   "about": "BIST 100 100 şîrketên herî mezin li Borsa Istanbul dişopîne.",
-   "drivers": [
-    "Qezencên şîrketan",
-    "Rêjeyên faîzê û enflasyon",
-    "Nûçeyên aborî û siyasî"
-   ]
-  },
-  "bovespa": {
-   "about": "Bovespa şîrketên sereke li borsaya B3 ya Brezîlyayê dişopîne.",
-   "drivers": [
-    "Qezencên şîrketan",
-    "Rêjeyên faîzê û enflasyon",
-    "Nûçeyên aborî û siyasî"
-   ]
-  },
-  "asx-200": {
-   "about": "ASX 200 200 şîrketên herî mezin li borsaya Awistralyayê dişopîne.",
-   "drivers": [
-    "Qezencên şîrketan",
-    "Rêjeyên faîzê û enflasyon",
-    "Nûçeyên aborî û siyasî"
-   ]
-  },
-  "tsx": {
-   "about": "S&P/TSX Composite şîrketên sereke li Borsaya Toronto dişopîne.",
-   "drivers": [
-    "Qezencên şîrketan",
-    "Rêjeyên faîzê û enflasyon",
-    "Nûçeyên aborî û siyasî"
-   ]
-  },
-  "kospi": {
-   "about": "KOSPI hemû hisseyên asayî li Borsaya Koreyê dişopîne.",
-   "drivers": [
-    "Qezencên şîrketan",
-    "Rêjeyên faîzê û enflasyon",
-    "Nûçeyên aborî û siyasî"
-   ]
-  },
-  "euro-stoxx-50": {
-   "about": "Euro Stoxx 50 50 şîrketên mezin ên herêma ewroyê dişopîne.",
-   "drivers": [
-    "Qezencên şîrketan",
-    "Rêjeyên faîzê û enflasyon",
-    "Nûçeyên aborî û siyasî"
-   ]
+  "content": {
+    "gold": {
+      "about": "Zêr metala hêja ya herî belav e û depoyeke kevneşopî ya nirxê ye. Buhaya wê li cîhanê ji bo her onsa troy tê diyarkirin û li gelek bazarên herêmî ji bo her gram an tolayekê, û zêrên xemlê bi eyar ji 10K heta 24K tên firotin.",
+      "drivers": [
+        "Rêjeyên faîzê û dolarê Amerîkî",
+        "Enflasyon û nezelaliya aborî an siyasî",
+        "Kirîna bankên navendî û daxwaza veberhênanê"
+      ],
+      "uses": [
+        "Zêrên xemlê û diyarî",
+        "Kulçeyên veberhênanê û pere",
+        "Elektronîk û diransazî"
+      ]
+    },
+    "silver": {
+      "about": "Zîv hem metala hêja ye hem jî metala pîşesaziyê ye. Buhaya wê ji bo her onsa troy tê diyarkirin û wekî kulçe, pere û zêrên xemlê bi paqijiyên wekî 999, 925 û 800 tê firotin.",
+      "drivers": [
+        "Daxwaza pîşesaziyê ji panelên rojê û elektronîkê",
+        "Buhaya zêr û dolarê Amerîkî",
+        "Daxwaza veberhênanê ji bo kulçe û pereyan"
+      ],
+      "uses": [
+        "Zêrên xemlê û amûrên zîv",
+        "Panelên rojê û elektronîk",
+        "Kulçeyên veberhênanê û pere"
+      ]
+    },
+    "platinum": {
+      "about": "Platîn metaleke hêja ya kêmpeyda û giran e ku di gelek heyaman de ji zêr bi giranî bihatir e. Buhaya wê ji bo her onsa troy tê diyarkirin.",
+      "drivers": [
+        "Daxwaza ji veguherînerên katalîtîk ên erebeyan",
+        "Dabînkirina kanzayan, bi piranî ji Afrîkaya Başûr û Rûsyayê",
+        "Daxwaza veberhênanê û buhaya zêr"
+      ],
+      "uses": [
+        "Veguherînerên katalîtîk",
+        "Zêrên xemlê",
+        "Pîşesaziya kîmyayî û teknolojiya hîdrojenê"
+      ]
+    },
+    "palladium": {
+      "about": "Paladyûm metaleke hêja ya kêmpeyda ye ku bi piranî di veguherînerên katalîtîk ên erebeyên benzînê de tê bikaranîn. Buhaya wê ji bo her onsa troy tê diyarkirin.",
+      "drivers": [
+        "Hilberîna erebeyan û rêzikên emîsyonê",
+        "Dabînkirina kanzayan ji Rûsya û Afrîkaya Başûr",
+        "Cîgirîkirina bi platînê"
+      ],
+      "uses": [
+        "Veguherînerên katalîtîk",
+        "Elektronîk",
+        "Diransazî û zêrên xemlê"
+      ]
+    },
+    "copper": {
+      "about": "Sifir metala pîşesaziyê ya pîvanê ye. Buhaya wê ji bo her tona metrîk tê diyarkirin û wekî nîşaneke tenduristiya aboriya cîhanî tê temaşekirin.",
+      "drivers": [
+        "Daxwaza avahîsazî û hilberînê, bi taybetî li Çînê",
+        "Dabînkirina kanzayan û embar",
+        "Dolarê Amerîkî û siyaseta bazirganiyê"
+      ],
+      "uses": [
+        "Têlên elektrîkê û torên hêzê",
+        "Avahîsazî û lûleyên avê",
+        "Wesayîtên elektrîkê û enerjiya nûjen"
+      ]
+    },
+    "aluminum": {
+      "about": "Alumînyûm metaleke sivik û belav e ku ji boksîtê bi mîqdarên mezin ên elektrîkê tê hilberandin. Buhaya wê ji bo her tona metrîk tê diyarkirin.",
+      "drivers": [
+        "Mesrefên enerjiyê ji bo helandinê",
+        "Daxwaza ji erebe, pakkirin û avahîsaziyê",
+        "Hilberîna li Çînê û gumrikên bazirganiyê"
+      ],
+      "uses": [
+        "Pakkirin û qutî",
+        "Erebe û balafir",
+        "Avahîsazî"
+      ]
+    },
+    "nickel": {
+      "about": "Nîkel metaleke ye ku ji bo çêkirina polayê zengarnegir û bateriyan tê bikaranîn. Buhaya wê ji bo her tona metrîk li Borsaya Metalên Londonê tê diyarkirin.",
+      "drivers": [
+        "Daxwaza polayê zengarnegir",
+        "Daxwaza bateriyên wesayîtên elektrîkê",
+        "Dabînkirina ji Îndonezya û Fîlîpînan"
+      ],
+      "uses": [
+        "Polayê zengarnegir",
+        "Baterî",
+        "Alav"
+      ]
+    },
+    "zinc": {
+      "about": "Zinc bi piranî ji bo galvanîzekirina polayê li dijî zengarê tê bikaranîn. Buhaya wê ji bo her tona metrîk tê diyarkirin.",
+      "drivers": [
+        "Daxwaza pola û avahîsaziyê",
+        "Dabînkirina kanzayan û hilberîna helandinê",
+        "Buhayên enerjiyê li Ewropa û Çînê"
+      ],
+      "uses": [
+        "Galvanîzekirina polayê",
+        "Birinc (alav) û alavên din",
+        "Baterî"
+      ]
+    },
+    "lead": {
+      "about": "Qelayî (risas) metaleke giran e ku bi piranî di bateriyên wesayîtan de tê bikaranîn. Buhaya wê ji bo her tona metrîk tê diyarkirin.",
+      "drivers": [
+        "Daxwaza erebe û bateriyan",
+        "Dabînkirina ji vezivirandinê",
+        "Hilberîna kanzayan û rêzikên jîngehê"
+      ],
+      "uses": [
+        "Bateriyên wesayîtan",
+        "Parastina ji radyasyonê",
+        "Kablo û alav"
+      ]
+    },
+    "tin": {
+      "about": "Teneke metaleke kêmpeyda ye ku bi piranî wekî lehîm di elektronîkê de tê bikaranîn. Buhaya wê ji bo her tona metrîk tê diyarkirin.",
+      "drivers": [
+        "Daxwaza elektronîk û çîpan",
+        "Dabînkirina kanzayan ji Îndonezya, Myanmar û Perûyê",
+        "Embar û rêzikên bazirganiyê"
+      ],
+      "uses": [
+        "Lehîma ji bo elektronîkê",
+        "Qutiyên xwarinê",
+        "Kîmyasal"
+      ]
+    },
+    "cobalt": {
+      "about": "Kobalt metaleke bateriyê ye ku bi piranî li Komara Demokratîk a Kongoyê tê derxistin. Buhaya wê ji bo her tona metrîk tê diyarkirin.",
+      "drivers": [
+        "Daxwaza wesayîtên elektrîkê û bateriyan",
+        "Dabînkirina kanzayên Kongo û rêzikên hinardekirinê",
+        "Guherînên kîmyaya bateriyan"
+      ],
+      "uses": [
+        "Baterî",
+        "Superalav",
+        "Magnet"
+      ]
+    },
+    "lithium": {
+      "about": "Karbonata lîtyûmê madeya xav a sereke ye ji bo bateriyên ku ji nû ve tên şarjkirin. Buhaya ku tê nîşandan ji bo karbonata pola bateriyê li Çînê ye, veguherî dolarên Amerîkî ji bo her tona metrîk.",
+      "drivers": [
+        "Firotina wesayîtên elektrîkê",
+        "Dabînkirina kanzayên nû û rafîneriyan",
+        "Siyaseta hikûmetê li ser bateriyan"
+      ],
+      "uses": [
+        "Bateriyên wesayîtên elektrîkê",
+        "Telefon û laptop",
+        "Depokirina enerjiyê"
+      ]
+    },
+    "uranium": {
+      "about": "Ûranyûm sotemeniya santralên hêza nukleerê ye. Buhaya wê bi dolarên Amerîkî ji bo her lîbreya U3O8 tê diyarkirin.",
+      "drivers": [
+        "Ji nû ve destpêkirina santralên nukleerê û reaktorên nû",
+        "Hilberîna kanzayan, bi piranî ji Qazaxistan û Kanadayê",
+        "Embarkirina hikûmetan û cezayên navneteweyî"
+      ],
+      "uses": [
+        "Hêza nukleerê",
+        "Îzotopên tibbî"
+      ]
+    },
+    "iron-ore": {
+      "about": "Xamhesin madeya xav a sereke ye ji bo polayê. Buhaya ku tê nîşandan ji bo naveroka hesinê %62 ye ku radestî Çînê tê kirin, ji bo her tona metrîk.",
+      "drivers": [
+        "Hilberîna polayê ya Çînê",
+        "Dabînkirina ji Awistralya û Brezîlyayê",
+        "Mesrefên xanî û binesaziyê"
+      ],
+      "uses": [
+        "Çêkirina polayê"
+      ]
+    },
+    "steel": {
+      "about": "Pola alaveke hesinê ye ku hema hema di her pîşesaziyê de tê bikaranîn. Buhaya ku tê nîşandan ji bo hesinê avahiyê (rebar) li Çînê ye, veguherî dolarên Amerîkî ji bo her tona metrîk.",
+      "drivers": [
+        "Daxwaza avahîsaziyê",
+        "Mesrefên xamhesin û komira kokê",
+        "Sînorên hilberînê yên hikûmetê"
+      ],
+      "uses": [
+        "Avahî û pir",
+        "Erebe û makîne"
+      ]
+    },
+    "steel-hrc": {
+      "about": "Pêça polayê ya germ-gêrkirî berhemeke polayê ya rast e ku di hilberînê de tê bikaranîn. Buhaya ku tê nîşandan ji bo radestkirina li Midwest a Amerîkayê ye ji bo her tona metrîk.",
+      "drivers": [
+        "Daxwaza Amerîkayê ji erebe û avahîsaziyê",
+        "Gumrikên hawirdekirinê û pêşbazî",
+        "Mesrefên madeya xav û enerjiyê"
+      ],
+      "uses": [
+        "Erebe û amûrên malê",
+        "Lûle û avahîsazî"
+      ]
+    },
+    "lumber": {
+      "about": "Pêşerojên dar buhayê dara nerm a ku di avakirina xaniyan de tê bikaranîn dişopînin, ji bo her 1.000 lingên textê tên diyarkirin.",
+      "drivers": [
+        "Destpêkirina xaniyan û rêjeyên îpotekê",
+        "Hilberîna kereste û şewatên daristanan",
+        "Gumrikên bazirganiyê di navbera Amerîka û Kanadayê de"
+      ],
+      "uses": [
+        "Çarçoveya xaniyan",
+        "Mobîlya û pakkirin"
+      ]
+    },
+    "wti-oil": {
+      "about": "WTI pîvana Amerîkî ye ji bo petrola xav, ji bo her bermîlekê tê diyarkirin û li Cushing, Oklahoma tê radestkirin.",
+      "drivers": [
+        "Biryarên hilberînê yên OPEC û Amerîkayê",
+        "Mezinbûna aboriya cîhanî",
+        "Embar, jeopolîtîk û dolarê Amerîkî"
+      ],
+      "uses": [
+        "Benzîn, mazot û sotemeniya balafiran",
+        "Plastîk û kîmyasal"
+      ]
+    },
+    "brent-oil": {
+      "about": "Brent pîvana cîhanî ye ji bo petrola xav, ji bo her bermîlekê tê diyarkirin, û piraniya petrola ku li derveyî Amerîkayê tê bazirganîkirin nirx dike.",
+      "drivers": [
+        "Biryarên hilberînê yên OPEC+",
+        "Daxwaza cîhanî, bi taybetî ji Çîn û Hindistanê",
+        "Şer û cezayên li herêmên hilberîner"
+      ],
+      "uses": [
+        "Benzîn, mazot û sotemeniya balafiran",
+        "Plastîk û kîmyasal"
+      ]
+    },
+    "natural-gas": {
+      "about": "Gaza xwezayî li vir wekî buhaya Henry Hub a Amerîkayê ji bo her MMBtu tê diyarkirin. Ew ji bo germkirin, hilberîna elektrîkê û pîşesaziyê tê bikaranîn.",
+      "drivers": [
+        "Hewa û daxwaza germkirinê",
+        "Asta embaran û hilberîn",
+        "Hinardekirina gaza xwezayî ya şilkirî"
+      ],
+      "uses": [
+        "Hilberîna elektrîkê",
+        "Germkirin û pijandina malê",
+        "Gubre û kîmyasal"
+      ]
+    },
+    "gasoline": {
+      "about": "Pêşerojên benzînê buhayên benzînê yên toptan bi dolarên Amerîkî ji bo her galonekê dişopînin.",
+      "drivers": [
+        "Buhaya petrola xav",
+        "Hilberîna rafîneriyê û demsala ajotinê",
+        "Embar û rêzik"
+      ],
+      "uses": [
+        "Sotemeniya erebeyan"
+      ]
+    },
+    "heating-oil": {
+      "about": "Pêşerojên mazota germkirinê mazot û sotemeniya germkirinê ya toptan bi dolarên Amerîkî ji bo her galonekê dişopînin.",
+      "drivers": [
+        "Buhaya petrola xav",
+        "Hewaya zivistanê",
+        "Daxwaza mazotê ji kamyon û pîşesaziyê"
+      ],
+      "uses": [
+        "Germkirina malê",
+        "Sotemeniya mazotê"
+      ]
+    },
+    "wheat": {
+      "about": "Genim yek ji daneyên xwarinê yên sereke yên cîhanê ye. Buha ji bo her buşelekê li borsaya Chicago tê diyarkirin.",
+      "drivers": [
+        "Hewa li herêmên mezin ên çandiniyê",
+        "Hinardekirina ji Rûsya, Ûkrayna, Amerîka û YE",
+        "Embar, buhayên enerjiyê û dolarê Amerîkî"
+      ],
+      "uses": [
+        "Nan, makarona û ard",
+        "Xwarina heywanan"
+      ]
+    },
+    "corn": {
+      "about": "Garis daneyeke sereke ya xwarin û xwarina heywanan e û çavkaniya etanolê ye. Buha ji bo her buşelekê li borsaya Chicago tê diyarkirin.",
+      "drivers": [
+        "Dirûnên Amerîka û Brezîlyayê",
+        "Daxwaza ji bo etanol û xwarina heywanan",
+        "Hewa û hinardekirin"
+      ],
+      "uses": [
+        "Xwarina heywanan",
+        "Sotemeniya etanolê",
+        "Xwarin û şîrûb"
+      ]
+    },
+    "soybeans": {
+      "about": "Fasûlyeyên soyayê dibin rûn û xwarin. Buha ji bo her buşelekê li borsaya Chicago tê diyarkirin.",
+      "drivers": [
+        "Çandiniyên Amerîka, Brezîlya û Arjantînê",
+        "Daxwaza hawirdekirina Çînê",
+        "Siyaseta biyoyakıtê"
+      ],
+      "uses": [
+        "Rûnê pijandinê",
+        "Xwarina heywanan",
+        "Biyodîzel"
+      ]
+    },
+    "rice": {
+      "about": "Birinca xav ji bo milyarên mirovan xwarina bingehîn e. Buha ji bo her sedgiraniyê li borsaya Chicago tê diyarkirin.",
+      "drivers": [
+        "Mercên mûson û dirûnê li Asyayê",
+        "Rêzikên hinardekirina Hindistan, Tayland û Vîetnamê",
+        "Embar û buhayên xwarinê"
+      ],
+      "uses": [
+        "Xwarin"
+      ]
+    },
+    "sugar": {
+      "about": "Pêşerojên şekirê xav buhaya cîhanî ya şekir dişopînin, bi dolarên Amerîkî ji bo her lîbreyekê tên diyarkirin.",
+      "drivers": [
+        "Dirûnên qamîşê yên Brezîlya û Hindistanê",
+        "Daxwaza etanolê li Brezîlyayê",
+        "Hewa û dirav"
+      ],
+      "uses": [
+        "Xwarin û vexwarin",
+        "Etanol"
+      ]
+    },
+    "coffee": {
+      "about": "Pêşerojên qehweya Arabica buhaya cîhanî ya fasûlyeyên qehweyê dişopînin, bi dolarên Amerîkî ji bo her lîbreyekê tên diyarkirin.",
+      "drivers": [
+        "Hewa li Brezîlya û Kolombiyayê",
+        "Embar û hinardekirin",
+        "Dirav û daxwaz"
+      ],
+      "uses": [
+        "Vexwarinên qehweyê"
+      ]
+    },
+    "cocoa": {
+      "about": "Pêşerojên kakao buhayê fasûlyeyên kakao dişopînin, bi dolarên Amerîkî ji bo her tona metrîk tên diyarkirin.",
+      "drivers": [
+        "Dirûnên li Perava Diranfîlê û Ganayê",
+        "Nexweşî û hewa",
+        "Daxwaza çîkolatayê"
+      ],
+      "uses": [
+        "Çîkolata û şîranî",
+        "Kozmetîk"
+      ]
+    },
+    "cotton": {
+      "about": "Pêşerojên pembo buhaya cîhanî ya pemboya xav dişopînin, bi dolarên Amerîkî ji bo her lîbreyekê tên diyarkirin.",
+      "drivers": [
+        "Hewa li Amerîka, Hindistan û Çînê",
+        "Daxwaza tekstîlê",
+        "Buhayên petrolê û dirav"
+      ],
+      "uses": [
+        "Cil û tekstîl"
+      ]
+    },
+    "bitcoin": {
+      "about": "Bitcoin diravê krîpto yê yekem û herî mezin e. Ew li dora saetê li borsayan tê bazirganîkirin û dabînkirina wê bi 21 milyon pereyan ve sînordar e.",
+      "drivers": [
+        "Daxwaza veberhêneran û herikîna ETF",
+        "Rêjeyên faîzê û îştihaya rîskê",
+        "Rêzik û nûçe"
+      ]
+    },
+    "ethereum": {
+      "about": "Ethereum zincîreblokek e ji bo peymanên zîrek û sepanan, û pereyê wê, ether, diravê krîpto yê duyem ê herî mezin e.",
+      "drivers": [
+        "Bikaranîna sepanên Ethereum",
+        "Nûkirinên torê û xerc",
+        "Hestiyariya bazarê"
+      ]
+    },
+    "bnb": {
+      "about": "BNB pereyê Zincîra BNB û ekosîstema borsaya Binance e.",
+      "drivers": [
+        "Çalakiya borsayê û xerc",
+        "Şewitandina tokenan",
+        "Rêzik"
+      ]
+    },
+    "xrp": {
+      "about": "XRP diravêkî krîpto ye ku ji bo dayînên navneteweyî yên bilez li ser XRP Ledger tê bikaranîn.",
+      "drivers": [
+        "Nûçeyên dadgeh û rêzikan",
+        "Hevkariyên bank û dayînê",
+        "Hestiyariya bazarê"
+      ]
+    },
+    "solana": {
+      "about": "Solana zincîreblokeke bilez e ji bo sepan û dayînan, û SOL pereyê wê ye.",
+      "drivers": [
+        "Çalakiya sepan û tokenan",
+        "Pêbaweriya torê",
+        "Hestiyariya bazarê"
+      ]
+    },
+    "cardano": {
+      "about": "Cardano zincîreblokeke îsbata-hisseyê (proof-of-stake) ye, û ADA pereyê wê ye.",
+      "drivers": [
+        "Pêşveçûna pêşvebirinê",
+        "Staking",
+        "Hestiyariya bazarê"
+      ]
+    },
+    "dogecoin": {
+      "about": "Dogecoin wekî pereyekî henekê dest pê kir û bû yek ji diravên krîpto yên herî zêde tên bazirganîkirin.",
+      "drivers": [
+        "Baldariya medyaya civakî",
+        "Hestiyariya bazarê",
+        "Pejirandina dayînê"
+      ]
+    },
+    "tron": {
+      "about": "TRON zincîreblokek e ku bi berfirehî ji bo veguhastina stablecoin tê bikaranîn, û TRX pereyê wê ye.",
+      "drivers": [
+        "Çalakiya veguhastina stablecoin",
+        "Xercên torê",
+        "Hestiyariya bazarê"
+      ]
+    },
+    "polkadot": {
+      "about": "Polkadot gelek zincîreblokan bi hev ve girê dide, û DOT pereyê wê ye.",
+      "drivers": [
+        "Pêşvebirina torê",
+        "Staking",
+        "Hestiyariya bazarê"
+      ]
+    },
+    "chainlink": {
+      "about": "Chainlink daneyên cîhana rastîn dide zincîreblokan, û LINK pereyê wê ye.",
+      "drivers": [
+        "Bikaranîna ji aliyê sepanên din ve",
+        "Hevkarî",
+        "Hestiyariya bazarê"
+      ]
+    },
+    "litecoin": {
+      "about": "Litecoin yek ji kevintirîn diravên krîpto ye, ji bo dayînên ji Bitcoin bileztir hatiye çêkirin.",
+      "drivers": [
+        "Buhaya Bitcoin",
+        "Pejirandina dayînê",
+        "Hestiyariya bazarê"
+      ]
+    },
+    "avalanche": {
+      "about": "Avalanche platformeke zincîreblokê ya bilez e, û AVAX pereyê wê ye.",
+      "drivers": [
+        "Çalakiya sepanan",
+        "Nûkirinên torê",
+        "Hestiyariya bazarê"
+      ]
+    },
+    "sp500": {
+      "about": "S&P 500 500 şîrketên herî mezin ên Amerîkayê dişopîne û pîvana sereke ya bazara hisseyan a Amerîkayê ye.",
+      "drivers": [
+        "Qezencên şîrketan",
+        "Rêjeyên faîzê û enflasyon",
+        "Nûçeyên aborî û siyasî"
+      ]
+    },
+    "nasdaq": {
+      "about": "Nasdaq Composite bi hezaran hisseyên ku li Nasdaq hatine lîstekirin dişopîne, bi giraniyeke xurt di şîrketên teknolojiyê de.",
+      "drivers": [
+        "Qezencên şîrketan",
+        "Rêjeyên faîzê û enflasyon",
+        "Nûçeyên aborî û siyasî"
+      ]
+    },
+    "dow-jones": {
+      "about": "Dow Jones Industrial Average 30 şîrketên mezin ên Amerîkayê dişopîne.",
+      "drivers": [
+        "Qezencên şîrketan",
+        "Rêjeyên faîzê û enflasyon",
+        "Nûçeyên aborî û siyasî"
+      ]
+    },
+    "ftse-100": {
+      "about": "FTSE 100 100 şîrketên herî mezin ên ku li Londonê hatine lîstekirin dişopîne.",
+      "drivers": [
+        "Qezencên şîrketan",
+        "Rêjeyên faîzê û enflasyon",
+        "Nûçeyên aborî û siyasî"
+      ]
+    },
+    "dax": {
+      "about": "DAX 40 şîrketên mezin ên Almanî yên ku li Frankfurtê hatine lîstekirin dişopîne.",
+      "drivers": [
+        "Qezencên şîrketan",
+        "Rêjeyên faîzê û enflasyon",
+        "Nûçeyên aborî û siyasî"
+      ]
+    },
+    "cac-40": {
+      "about": "CAC 40 40 şîrketên mezin ên ku li Parîsê hatine lîstekirin dişopîne.",
+      "drivers": [
+        "Qezencên şîrketan",
+        "Rêjeyên faîzê û enflasyon",
+        "Nûçeyên aborî û siyasî"
+      ]
+    },
+    "nikkei-225": {
+      "about": "Nikkei 225 225 şîrketên mezin ên ku li Tokyoyê hatine lîstekirin dişopîne.",
+      "drivers": [
+        "Qezencên şîrketan",
+        "Rêjeyên faîzê û enflasyon",
+        "Nûçeyên aborî û siyasî"
+      ]
+    },
+    "hang-seng": {
+      "about": "Îndeksa Hang Seng şîrketên herî mezin ên ku li Hong Kongê hatine lîstekirin dişopîne.",
+      "drivers": [
+        "Qezencên şîrketan",
+        "Rêjeyên faîzê û enflasyon",
+        "Nûçeyên aborî û siyasî"
+      ]
+    },
+    "shanghai": {
+      "about": "Shanghai Composite hemû hisseyên ku li Borsaya Shanghai hatine lîstekirin dişopîne.",
+      "drivers": [
+        "Qezencên şîrketan",
+        "Rêjeyên faîzê û enflasyon",
+        "Nûçeyên aborî û siyasî"
+      ]
+    },
+    "nifty-50": {
+      "about": "Nifty 50 50 şîrketên mezin li Borsaya Neteweyî ya Hindistanê dişopîne.",
+      "drivers": [
+        "Qezencên şîrketan",
+        "Rêjeyên faîzê û enflasyon",
+        "Nûçeyên aborî û siyasî"
+      ]
+    },
+    "sensex": {
+      "about": "Sensex 30 şîrketên mezin li Borsaya Bombay dişopîne.",
+      "drivers": [
+        "Qezencên şîrketan",
+        "Rêjeyên faîzê û enflasyon",
+        "Nûçeyên aborî û siyasî"
+      ]
+    },
+    "egx30": {
+      "about": "EGX 30 30 şîrketên herî çalak li Borsaya Misrê dişopîne.",
+      "drivers": [
+        "Qezencên şîrketan",
+        "Rêjeyên faîzê û enflasyon",
+        "Nûçeyên aborî û siyasî"
+      ]
+    },
+    "tasi": {
+      "about": "Îndeksa Tadawul All Share hemû şîrketên ku li borsaya Siûdî hatine lîstekirin dişopîne.",
+      "drivers": [
+        "Qezencên şîrketan",
+        "Rêjeyên faîzê û enflasyon",
+        "Nûçeyên aborî û siyasî"
+      ]
+    },
+    "bist-100": {
+      "about": "BIST 100 100 şîrketên herî mezin li Borsa Istanbul dişopîne.",
+      "drivers": [
+        "Qezencên şîrketan",
+        "Rêjeyên faîzê û enflasyon",
+        "Nûçeyên aborî û siyasî"
+      ]
+    },
+    "bovespa": {
+      "about": "Bovespa şîrketên sereke li borsaya B3 ya Brezîlyayê dişopîne.",
+      "drivers": [
+        "Qezencên şîrketan",
+        "Rêjeyên faîzê û enflasyon",
+        "Nûçeyên aborî û siyasî"
+      ]
+    },
+    "asx-200": {
+      "about": "ASX 200 200 şîrketên herî mezin li borsaya Awistralyayê dişopîne.",
+      "drivers": [
+        "Qezencên şîrketan",
+        "Rêjeyên faîzê û enflasyon",
+        "Nûçeyên aborî û siyasî"
+      ]
+    },
+    "tsx": {
+      "about": "S&P/TSX Composite şîrketên sereke li Borsaya Toronto dişopîne.",
+      "drivers": [
+        "Qezencên şîrketan",
+        "Rêjeyên faîzê û enflasyon",
+        "Nûçeyên aborî û siyasî"
+      ]
+    },
+    "kospi": {
+      "about": "KOSPI hemû hisseyên asayî li Borsaya Koreyê dişopîne.",
+      "drivers": [
+        "Qezencên şîrketan",
+        "Rêjeyên faîzê û enflasyon",
+        "Nûçeyên aborî û siyasî"
+      ]
+    },
+    "euro-stoxx-50": {
+      "about": "Euro Stoxx 50 50 şîrketên mezin ên herêma ewroyê dişopîne.",
+      "drivers": [
+        "Qezencên şîrketan",
+        "Rêjeyên faîzê û enflasyon",
+        "Nûçeyên aborî û siyasî"
+      ]
+    }
   }
- }
 }
