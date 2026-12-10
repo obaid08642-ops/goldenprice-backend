@@ -1,12 +1,29 @@
 {
-  "fuel": {
-    "cur": "RSD",
-    "date": "2026-12-04",
-    "petrol95": 198,
-    "diesel": 233,
-    "lpg": null,
-    "src": "Ministry of Internal and Foreign Trade weekly maximum retail prices, Europremium BMB 95 and Euro diesel, valid to 11 December 2026",
-    "url": "https://www.rts.rs/lat/vesti/ekonomija/6098855/nove-cene-goriva--benzin-jeftiniji-cena-evrodizela-nepromenjena.html",
-    "quote": "Cena jednog litra evrodizela u narednih sedam dana ostaje nepromenjena – 233 dinara. Litar benzina će biti jeftiniji za tri dinara u odnosu na prethodnu nedelju i koštaće 198 dinara."
-  }
+ "electricity": {
+  "basis": "Household band DC 2,500-4,999 kWh/yr, all taxes included",
+  "cur": "EUR",
+  "kwh": 0.1197,
+  "period": "2026-S1",
+  "quote": "Eurostat nrg_pc_204 2026-S1 RS household electricity DC incl. taxes: 0.1197 EUR/kWh",
+  "src": "Eurostat nrg_pc_204 household electricity DC band (2,500-4,999 kWh/yr), all taxes and levies included, EUR/kWh via Eurostat dissemination API (dataset updated 2026-10-19); weighted-average invoiced price, not a single supplier tariff; EUR figure as published (non-euro countries converted by Eurostat)",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_204?format=JSON&lang=EN&nrg_cons=KWH2500-4999&unit=KWH&tax=I_TAX&currency=EUR&time=2026-S1"
+ },
+ "fuel": {
+  "cur": "RSD",
+  "date": "2026-12-04",
+  "diesel": 233,
+  "lpg": null,
+  "petrol95": 198,
+  "quote": "Cena jednog litra evrodizela u narednih sedam dana ostaje nepromenjena – 233 dinara. Litar benzina će biti jeftiniji za tri dinara u odnosu na prethodnu nedelju i koštaće 198 dinara.",
+  "src": "Ministry of Internal and Foreign Trade weekly maximum retail prices, Europremium BMB 95 and Euro diesel, valid to 11 December 2026",
+  "url": "https://www.rts.rs/lat/vesti/ekonomija/6098855/nove-cene-goriva--benzin-jeftiniji-cena-evrodizela-nepromenjena.html"
+ },
+ "gas": {
+  "cur": "EUR",
+  "kwh": 0.0485,
+  "period": "2026-S1",
+  "quote": "Eurostat nrg_pc_202 2026-S1 RS household gas D2 incl. taxes: 0.0485 EUR/kWh",
+  "src": "Eurostat nrg_pc_202 household gas D2 band (20-199 GJ/yr), all taxes included, EUR/kWh via Eurostat dissemination API (dataset updated 2026-10-19); non-EU reporters in same response, EUR figure as published (converted by Eurostat), not a national-currency supplier tariff",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_202?format=JSON&lang=EN&nrg_cons=GJ20-199&unit=KWH&tax=I_TAX&currency=EUR&time=2026-S1"
+ }
 }

@@ -1,11 +1,20 @@
 {
-  "fuel": {
-    "cur": "EUR",
-    "date": "2026-11-24",
-    "src": "Ministry of Energy and Mining maximum retail prices - Eurosuper 95",
-    "url": "https://www.gov.me/clanak/nove-cijene-goriva-od-24112026",
-    "quote": "Obavještavamo vas da će od 24. novembra 2026. godine važiti sljedeće maksimalne maloprodajne cijene naftnih derivata: EUROSUPER 98: 1.64€/l EUROSUPER 95: 1.60€/l EURODIZEL: 1.89€/l",
-    "petrol95": 1.6,
-    "diesel": 1.89
-  }
+ "electricity": {
+  "basis": "Household band DC 2,500-4,999 kWh/yr, all taxes included",
+  "cur": "EUR",
+  "kwh": 0.1039,
+  "period": "2026-S1",
+  "quote": "Eurostat nrg_pc_204 2026-S1 ME household electricity DC incl. taxes: 0.1039 EUR/kWh",
+  "src": "Eurostat nrg_pc_204 household electricity DC band (2,500-4,999 kWh/yr), all taxes and levies included, EUR/kWh via Eurostat dissemination API (dataset updated 2026-10-19); weighted-average invoiced price, not a single supplier tariff; EUR figure as published (non-euro countries converted by Eurostat)",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_204?format=JSON&lang=EN&nrg_cons=KWH2500-4999&unit=KWH&tax=I_TAX&currency=EUR&time=2026-S1"
+ },
+ "fuel": {
+  "cur": "EUR",
+  "date": "2026-11-24",
+  "diesel": 1.89,
+  "petrol95": 1.6,
+  "quote": "Obavještavamo vas da će od 24. novembra 2026. godine važiti sljedeće maksimalne maloprodajne cijene naftnih derivata: EUROSUPER 98: 1.64€/l EUROSUPER 95: 1.60€/l EURODIZEL: 1.89€/l",
+  "src": "Ministry of Energy and Mining maximum retail prices - Eurosuper 95",
+  "url": "https://www.gov.me/clanak/nove-cijene-goriva-od-24112026"
+ }
 }

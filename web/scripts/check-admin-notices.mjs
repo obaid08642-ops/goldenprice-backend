@@ -39,10 +39,10 @@ const numIn = (q, v) => {
 };
 const days = (d) => (now - new Date(d).getTime()) / 864e5;
 // Exact kg weight per declared local unit (litre has no exact mass factor).
-const UNIT_KG = { quintal: 100, ardeb: 150, bag45: 45, bag50: 50, bag60: 60, bag64: 64, kilo: 1, ton: 1000, litre: null, bushel56: 25.40117272, bushel60: 27.2155422 }; // bushel = 56/60 lb exactly (0.45359237 kg/lb)
+const UNIT_KG = { quintal: 100, ardeb: 150, bag45: 45, bag50: 50, bag60: 60, bag64: 64, kilo: 1, ton: 1000, litre: null, bushel56: 25.40117272, bushel60: 27.2155422, maund40: 40, rabta830: 0.83, rabta1050: 1.05, tola: 0.011664, bhori: 0.011664, loaf: null }; // bushel = 56/60 lb exactly (0.45359237 kg/lb)
 // Plausible USD-per-kg band per asset (administered floor/farmgate levels,
 // deliberately wide; catches transposed digits and unit errors, not policy).
-const BAND = { wheat: [0.05, 2], rice: [0.05, 3], sugar: [0.01, 3], cocoa: [0.5, 30], "palm-oil": [0.1, 5], corn: [0.05, 2], soybeans: [0.05, 3], cotton: [0.1, 5], urea: [0.02, 2], dap: [0.05, 3], jowar: [0.05, 2], bajra: [0.05, 2], ragi: [0.05, 3], tur: [0.1, 4], moong: [0.1, 4], urad: [0.1, 4], groundnut: [0.1, 4], sunflower: [0.05, 3], sesamum: [0.1, 5], nigerseed: [0.1, 5], barley: [0.05, 2], gram: [0.05, 3], lentil: [0.05, 4], rapeseed: [0.05, 3], safflower: [0.05, 3], jute: [0.05, 3], copra: [0.1, 6], sugarcane: [0.005, 0.5] };
+const BAND = { wheat: [0.05, 2], rice: [0.05, 3], sugar: [0.01, 3], cocoa: [0.5, 30], "palm-oil": [0.1, 5], corn: [0.05, 2], soybeans: [0.05, 3], cotton: [0.1, 5], urea: [0.02, 2], dap: [0.05, 3], jowar: [0.05, 2], bajra: [0.05, 2], ragi: [0.05, 3], tur: [0.1, 4], moong: [0.1, 4], urad: [0.1, 4], groundnut: [0.1, 4], sunflower: [0.05, 3], sesamum: [0.1, 5], nigerseed: [0.1, 5], barley: [0.05, 2], gram: [0.05, 3], lentil: [0.05, 4], rapeseed: [0.05, 3], safflower: [0.05, 3], jute: [0.05, 3], copra: [0.1, 6], sugarcane: [0.005, 0.5], bread: [0.001, 5], coffee: [0.5, 30], silver: [500, 4000] };
 for (const f of files) {
   const m = f.match(/^(.+)-([A-Z]{2})\.json$/); const slug = m[1], cc = m[2], id = `${slug}-${cc}`;
   const x = JSON.parse(fs.readFileSync(`${dir}/${f}`, "utf8"));
@@ -59,8 +59,12 @@ for (const f of files) {
   if (x.valueMax != null && !(x.valueMax >= x.value)) errs.push(`${id}: valueMax must be >= value`);
   if (typeof x.quote !== "string" || x.quote.length < 20) errs.push(`${id}: quote (verbatim sentence from the page, 20+ chars) is required`);
   else {
-    if (!numIn(x.quote, x.value)) errs.push(`${id}: the quote does not contain the figure ${x.value}`);
-    if (x.valueMax != null && !numIn(x.quote, x.valueMax)) errs.push(`${id}: the quote does not contain the range figure ${x.valueMax}`);
+    const subIn = (x.subunit === 100 || x.subunit === 1000) && numIn(x.quote, Math.round(x.value * x.subunit)) && /(قرش|قروش|piastres?|millimes?|مليم)/i.test(x.quote);
+    const scaleIn = x.quote_scale === 1000 && x.value >= 1000 && numIn(x.quote, x.value / 1000) && /(ألف|thousand)/i.test(x.quote);
+    if (x.subunit != null && x.subunit !== 100 && x.subunit !== 1000) errs.push(`${id}: subunit must be 100 or 1000 when declared`);
+    if (x.quote_scale != null && x.quote_scale !== 1000) errs.push(`${id}: quote_scale must be 1000 when declared`);
+    if (!numIn(x.quote, x.value) && !subIn && !scaleIn) errs.push(`${id}: the quote does not contain the figure ${x.value}`);
+    if (x.valueMax != null && !numIn(x.quote, x.valueMax) && !((x.subunit === 100 || x.subunit === 1000) && numIn(x.quote, Math.round(x.valueMax * x.subunit)))) errs.push(`${id}: the quote does not contain the range figure ${x.valueMax}`);
   }
   if (BAND[slug] && x.kgPerUnit) {
     const perKg = usd(x.value, x.cur) / x.kgPerUnit;

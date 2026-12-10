@@ -1,11 +1,28 @@
 {
-  "fuel": {
-    "cur": "MKD",
-    "date": "2026-11-24",
-    "src": "Regulatory Commission for Energy (ERC) maximum retail price decision No. 02-1798/1 of 23 Nov 2026 - Eurosuper BS-95",
-    "url": "https://www.erc.org.mk/odluki/2026.11.23-Odluka%20za%20ceni%20na%20ND.pdf",
-    "quote": "- Моторен бензин - ЕУРОСУПЕР БС - 95 - 82,00 (денари/литар); - Дизел гориво - ЕУРОДИЗЕЛ БС (Д-Е V) - 88,50 (денари/литар)",
-    "petrol95": 82.0,
-    "diesel": 88.5
-  }
+ "electricity": {
+  "basis": "Household band DC 2,500-4,999 kWh/yr, all taxes included",
+  "cur": "EUR",
+  "kwh": 0.1168,
+  "period": "2026-S1",
+  "quote": "Eurostat nrg_pc_204 2026-S1 MK household electricity DC incl. taxes: 0.1168 EUR/kWh",
+  "src": "Eurostat nrg_pc_204 household electricity DC band (2,500-4,999 kWh/yr), all taxes and levies included, EUR/kWh via Eurostat dissemination API (dataset updated 2026-10-19); weighted-average invoiced price, not a single supplier tariff; EUR figure as published (non-euro countries converted by Eurostat)",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_204?format=JSON&lang=EN&nrg_cons=KWH2500-4999&unit=KWH&tax=I_TAX&currency=EUR&time=2026-S1"
+ },
+ "fuel": {
+  "cur": "MKD",
+  "date": "2026-11-24",
+  "diesel": 88.5,
+  "petrol95": 82.0,
+  "quote": "- Моторен бензин - ЕУРОСУПЕР БС - 95 - 82,00 (денари/литар); - Дизел гориво - ЕУРОДИЗЕЛ БС (Д-Е V) - 88,50 (денари/литар)",
+  "src": "Regulatory Commission for Energy (ERC) maximum retail price decision No. 02-1798/1 of 23 Nov 2026 - Eurosuper BS-95",
+  "url": "https://www.erc.org.mk/odluki/2026.11.23-Odluka%20za%20ceni%20na%20ND.pdf"
+ },
+ "gas": {
+  "cur": "EUR",
+  "kwh": 0.1083,
+  "period": "2026-S1",
+  "quote": "Eurostat nrg_pc_202 2026-S1 MK household gas D2 incl. taxes: 0.1083 EUR/kWh",
+  "src": "Eurostat nrg_pc_202 household gas D2 band (20-199 GJ/yr), all taxes included, EUR/kWh via Eurostat dissemination API (dataset updated 2026-10-19); non-EU reporters in same response, EUR figure as published (converted by Eurostat), not a national-currency supplier tariff",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_202?format=JSON&lang=EN&nrg_cons=GJ20-199&unit=KWH&tax=I_TAX&currency=EUR&time=2026-S1"
+ }
 }
