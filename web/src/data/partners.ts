@@ -34,7 +34,7 @@ export const PARTNERS: Record<"en" | "ar", PartnersText> = {
   en: {
     title: "Partner with Radar Price",
     intro:
-      "Radar Price publishes live gold, silver, metal, commodity and crypto prices in local currencies, in 51 languages. If you sell gold, publish price content, or build apps, you can put those prices to work in your shop, on your site or in your product — free tools first, and a direct line to us when you need more.",
+      "Radar Price publishes live gold, silver, metal, commodity and crypto prices in local currencies, in 97 languages. If you sell gold, publish price content, or build apps, you can put those prices to work in your shop, on your site or in your product — free tools first, and a direct line to us when you need more.",
     whoH: "Who this page is for",
     who: [
       {
@@ -81,7 +81,7 @@ export const PARTNERS: Record<"en" | "ar", PartnersText> = {
   ar: {
     title: "شراكة مع رادار الأسعار",
     intro:
-      "ينشر رادار الأسعار أسعار الذهب والفضة والمعادن والسلع والعملات الرقمية مباشرةً بالعملات المحلية، وبـ51 لغة. إذا كنت تبيع الذهب، أو تنشر محتوى عن الأسعار، أو تطوّر التطبيقات، يمكنك الاستفادة من هذه الأسعار في محلك أو على موقعك أو في منتجك — بأدوات مجانية أولًا، وتواصل مباشر معنا عند الحاجة إلى المزيد.",
+      "ينشر رادار الأسعار أسعار الذهب والفضة والمعادن والسلع والعملات الرقمية مباشرةً بالعملات المحلية، وبـ97 لغة. إذا كنت تبيع الذهب، أو تنشر محتوى عن الأسعار، أو تطوّر التطبيقات، يمكنك الاستفادة من هذه الأسعار في محلك أو على موقعك أو في منتجك — بأدوات مجانية أولًا، وتواصل مباشر معنا عند الحاجة إلى المزيد.",
     whoH: "لمن هذه الصفحة؟",
     who: [
       {
