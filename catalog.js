@@ -33,6 +33,16 @@ export const U = {
   // country OPENS on is resolved per country by FUEL_UNIT_BY_COUNTRY /
   // defaultUnitFor below, exactly as precious metals resolve theirs.
   fuel: () => [{ key: "gallon", f: 1 }, { key: "litre", f: 1 / 3.785411784 }],
+  // Bushel/cwt agriculture (other-assets audit 2026-12-10 §2/§8): canonical
+  // price is USD per bushel (or per cwt for rice); tonne/kilo toggles use the
+  // exact USDA bushel weights — wheat/soybeans 60 lb, corn 56 lb, rice cwt
+  // 100 lb. A shared bushel factor would be a bug (oats 32 lb is 1.875x
+  // lighter than wheat). Quintal (100 kg, India MSP unit) and ardeb
+  // (150 kg wheat, Egypt procurement unit) ride along where the
+  // administered-notice markets quote them; which unit a country OPENS on
+  // is resolved by AGRI_UNIT_BY_COUNTRY / defaultUnitFor below.
+  bushel: (lbPerBu, extra = []) => [{ key: "bushel", f: 1 }, { key: "ton", f: 1000 / (lbPerBu * LB_KG) }, { key: "kilo", f: 1 / (lbPerBu * LB_KG) }, ...extra.map((kg) => ({ key: kg === 100 ? "quintal" : "ardeb", f: kg / (lbPerBu * LB_KG) }))],
+  cwt: (extra = []) => [{ key: "cwt", f: 1 }, { key: "ton", f: 1000 / (100 * LB_KG) }, { key: "kilo", f: 1 / (100 * LB_KG) }, ...extra.map((kg) => ({ key: "quintal", f: kg / (100 * LB_KG) }))],
 };
 const a = (sym, slug, kind, code, name, units, extra = {}) => ({ sym, slug, kind, code, name, units, pricing: "market", ...extra });
 const crypto = (sym, slug, code, name, yahoo, tail = true, extra = {}) => a(sym, slug, "crypto", code, name, U.one("coin"), { yahoo, tail, ...extra });
@@ -66,11 +76,11 @@ export const CATALOG = [
   a("GASOLINE", "gasoline", "energy", "RB", "Gasoline", U.fuel(), { yahoo: "RB=F", pricing: "administered", min: 0.5, max: 8 }),
   a("HEATOIL", "heating-oil", "energy", "HO", "Heating oil", U.fuel(), { yahoo: "HO=F", pricing: "administered", min: 0.5, max: 8 }),
   // agriculture
-  a("WHEAT", "wheat", "agri", "ZW", "Wheat", U.one("bushel"), { yahoo: "ZW=F", factor: 0.01, min: 2, max: 20, pricing: "benchmark" }),
-  a("CORN", "corn", "agri", "ZC", "Corn", U.one("bushel"), { yahoo: "ZC=F", factor: 0.01, min: 1.5, max: 12, pricing: "benchmark" }),
-  a("SOYBEANS", "soybeans", "agri", "ZS", "Soybeans", U.one("bushel"), { yahoo: "ZS=F", factor: 0.01, min: 5, max: 25, pricing: "benchmark" }),
-  a("RICE", "rice", "agri", "ZR", "Rice", U.one("cwt"), { yahoo: "ZR=F", min: 5, max: 40, pricing: "benchmark" }),
-  a("SUGAR", "sugar", "agri", "SB", "Sugar", U.lb(), { yahoo: "SB=F", factor: 0.01, min: 0.05, max: 1, pricing: "benchmark" }),
+  a("WHEAT", "wheat", "agri", "ZW", "Wheat", U.bushel(60, [100, 150]), { yahoo: "ZW=F", factor: 0.01, min: 2, max: 20, pricing: "benchmark" }),
+  a("CORN", "corn", "agri", "ZC", "Corn", U.bushel(56), { yahoo: "ZC=F", factor: 0.01, min: 1.5, max: 12, pricing: "benchmark" }),
+  a("SOYBEANS", "soybeans", "agri", "ZS", "Soybeans", U.bushel(60), { yahoo: "ZS=F", factor: 0.01, min: 5, max: 25, pricing: "benchmark" }),
+  a("RICE", "rice", "agri", "ZR", "Rice", U.cwt([100]), { yahoo: "ZR=F", min: 5, max: 40, pricing: "benchmark" }),
+  a("SUGAR", "sugar", "agri", "SB", "Sugar", [...U.lb(), { key: "quintal", f: 100 / LB_KG }], { yahoo: "SB=F", factor: 0.01, min: 0.05, max: 1, pricing: "benchmark" }),
   a("COFFEE", "coffee", "agri", "KC", "Coffee", U.lb(), { yahoo: "KC=F", factor: 0.01, min: 0.4, max: 7, pricing: "benchmark" }),
   a("COCOA", "cocoa", "agri", "CC", "Cocoa", U.ton(), { yahoo: "CC=F", min: 1000, max: 20000, pricing: "benchmark" }),
   a("COTTON", "cotton", "agri", "CT", "Cotton", U.lb(), { yahoo: "CT=F", factor: 0.01, min: 0.3, max: 2.5, pricing: "benchmark" }),
@@ -265,6 +275,18 @@ export const FUEL_UNIT_BY_COUNTRY = {
 // coal) are wholesale benchmarks quoted in their contract unit in every
 // country and are NOT fuel-map assets.
 export const FUEL_ASSETS = new Set(["gasoline", "heating-oil"]);
+// ---------- per-country default units for bushel/cwt agriculture ----------
+// Unit-verification sweep (local-pricing wave 2, 2026-12-10; other-assets
+// audit §2/§6/§8): the EU quotes grains per metric tonne (Euronext Milling
+// Wheat EUR/t), India per quintal (100 kg — MSP/FRP announcements, PIB),
+// Egypt wheat per ardeb (150 kg — Cabinet procurement decisions). Only
+// evidenced conventions are seeded; every other country keeps the contract
+// unit (bushel/cwt), and every unit stays selectable everywhere.
+export const AGRI_TON_COUNTRIES = new Set(["AT","BE","BG","CY","CZ","DE","DK","EE","ES","FI","FR","GR","HR","HU","IE","IT","LT","LU","LV","MT","NL","PL","PT","RO","SE","SI","SK"]);
+export const AGRI_UNIT_BY_COUNTRY = {
+  IN: { wheat: "quintal", rice: "quintal", sugar: "quintal" },
+  EG: { wheat: "ardeb" },
+};
 // Where the extra units are offered at all (toggle + card validation).
 export const TOLA_COUNTRIES = new Set(["PK", "NP", "BD", "IN"]);
 export const G10_COUNTRIES = new Set(["IN"]);
@@ -292,6 +314,9 @@ export function defaultUnitFor(cc, asset) {
       for (const k of ["litre", "gallon"]) if (avail.includes(k)) return k;
       return avail[0] ?? FUEL_DEFAULT_UNIT_FALLBACK;
     }
+    const agri = AGRI_UNIT_BY_COUNTRY[cc]?.[asset.slug]
+      ?? (AGRI_TON_COUNTRIES.has(cc) && asset.units.some((u) => u.key === "ton") && asset.units.some((u) => u.key === "bushel" || u.key === "cwt") ? "ton" : null);
+    if (agri && asset.units.some((u) => u.key === agri)) return agri;
     return asset.units[0]?.key ?? DEFAULT_UNIT_FALLBACK;
   }
   const wanted = COUNTRY_ASSET_DEFAULT_UNIT[cc]?.[asset.slug]
