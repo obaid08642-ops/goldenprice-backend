@@ -734,7 +734,7 @@ export async function renderBriefCardPng({ gold, silver, eg, sa, movers, dateTex
       div({ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginTop: "auto" }, [
         div({}, [
           txt({ fontSize: 32, fontWeight: 700, color: LIME }, "radarprice.org"),
-          txt({ fontSize: 23, color: MUT, marginTop: 6 }, "Live prices · 164 assets · 215 countries"),
+          txt({ fontSize: 23, color: MUT, marginTop: 6 }, "Live prices · 157 assets · 215 countries"),
         ]),
         qrDataUri ? div({ backgroundColor: "#ffffff", borderRadius: 14, padding: 10, display: "flex" }, [
           { type: "img", props: { src: qrDataUri, width: 108, height: 108 } },
