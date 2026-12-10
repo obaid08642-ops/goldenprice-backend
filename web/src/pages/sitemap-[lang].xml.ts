@@ -72,7 +72,7 @@ export async function GET({ params }: { params: { lang: string } }) {
   const ptnExtra = lang === "en" || lang === "ar" ? [`/${lang}/partners/`] : [];
   // Data-driven global pages follow the data pages' lastmod rule; TAIL asset
   // pages use their own asset date, like the country asset pages above.
-  if (ownHost) for (const e of [`/${lang}/p/`, `/${lang}/forecast/gold/`, `/${lang}/currencies/`, `/${lang}/news/`])
+  if (ownHost) for (const e of [`/${lang}/p/`, `/${lang}/forecast/gold/`, `/${lang}/currencies/`, `/${lang}/crypto/`, `/${lang}/news/`])
     out.push(`<url><loc>${absLangUrl(lang, e)}</loc>${lm(dataDay)}</url>`);
   if (ownHost) for (const a of TAIL.filter(has))
     out.push(`<url><loc>${absLangUrl(lang, `/${lang}/p/${a.slug}/`)}</loc>${lm(assetDay(a.slug))}</url>`);

@@ -40,6 +40,6 @@ export function GET({ site }: { site?: URL }) {
     const phrases = [...composePhrases(l, c, gold, { limit: 3 }), ...composePhrases(l, c, silver, { limit: 2 })];
     if (phrases.length) lines.push(`- ${c.code} (${l}): ${phrases.join(" · ")}`);
   }
-  lines.push("", `- All currencies: live exchange rates against USD for every currency, with a converter: ${base}/en/currencies/`, "", `Sitemap: ${base}/sitemap.xml`, "");
+  lines.push("", `- Crypto board: live prices for the 39 catalogue cryptocurrencies against USD, with a converter: ${base}/en/crypto/`, `- All currencies: live exchange rates against USD for every currency, with a converter: ${base}/en/currencies/`, "", `Sitemap: ${base}/sitemap.xml`, "");
   return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }
