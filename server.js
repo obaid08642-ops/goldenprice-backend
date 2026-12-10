@@ -25,6 +25,7 @@ import * as cheerio from "cheerio";
 import cors from "cors";
 import crypto from "node:crypto";
 import { mountClients } from "./clients.js";
+import { ingestLocalHistory } from "./local-history.js";
 import { mountTelegram, buildBriefTexts, sendChannelVideo } from "./telegram.js";
 import { mountCard, mountBriefCard } from "./card.js";
 import { signSession, verifySession, SESSION_COOKIE, SESSION_TTL_SEC } from "./admin-session.js";
@@ -2369,7 +2370,15 @@ async function checkPriceAlerts() {
 }setInterval(() => { checkPriceAlerts().catch(() => {}); checkPushAlerts().catch(() => {}); checkPushDigests().catch(() => {}); telegram.checkBrief().catch(() => {}); telegram.checkTgAlerts().catch(() => {}); }, 5 * 60 * 1000);
 
 // ---------- start ----------
-initDb().then((on) => console.log(on ? "DB ready" : "DB disabled (no DATABASE_URL)")).catch((e) => console.error("DB init failed", e.message || e));
+initDb().then((on) => {
+  console.log(on ? "DB ready" : "DB disabled (no DATABASE_URL)");
+  // Local-price history capture: ingest the static local rows (fuel +
+  // gold boards) into Postgres beside the global series. First run is the
+  // backfill; every later boot appends only changed rows (idempotent).
+  // Fail-safe by design — ingestLocalHistory never throws into serving.
+  if (on) ingestLocalHistory(dbSql).catch(() => {});
+}).catch((e) => console.error("DB init failed", e.message || e));
+setInterval(() => { ingestLocalHistory(dbSql).catch(() => {}); }, 24 * 60 * 60 * 1000);
 setInterval(() => pruneTicks().catch(() => {}), 6 * 60 * 60 * 1000);
 // Final error handler: API clients always get JSON, never the Express HTML page.
 // eslint-disable-next-line no-unused-vars

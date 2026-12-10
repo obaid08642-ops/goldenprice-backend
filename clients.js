@@ -6,6 +6,7 @@ import { PLANS, KINDS, validateScopes, inScope } from "./plans.js";
 import { TOOL_DEFS, validateArgs, searchCatalog, convertCurrencyAmount, convertQuantity, convertCatalogQuantity, priceInUnit, compareRows, sourceDescriptor, freshnessDescriptor, registryDescriptor } from "./mcp-tools.js";
 import { assetSource } from "./data-sources.js";
 import { LOCAL_COUNTRIES, loadLocalCountry, localCoverage } from "./local-data.js";
+import { localHistory } from "./local-history.js";
 
 const sha = (algo, secret, data) => crypto.createHmac(algo, secret).update(data).digest("hex");
 const safeEq = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
@@ -377,6 +378,26 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     const d = loadLocalCountry(cc);
     if (!d) return res.status(404).json({ error: `no local dataset for ${cc}` });
     res.json(d);
+  });
+  // Local-price history (Local plan): append-only observations of the
+  // per-country fuel and gold-board prices, captured from the same static
+  // rows the site renders (local-history.js). Same key gate, country scope
+  // and plan limits as /v1/local; history is part of the Local product, so
+  // it is not a free/public surface.
+  app.get("/v1/local/:cc/history", requireKey, async (req, res) => {
+    if (req.apiClient.plan !== "local") return res.status(403).json({ error: "local data needs the Local plan" });
+    const cc = String(req.params.cc).toUpperCase(), scopes = req.apiClient.scopes;
+    if (!/^[A-Z]{2}$/.test(cc)) return res.status(400).json({ error: "country must be a 2-letter code" });
+    if (!scopes.includes("all") && !scopes.includes(`cc:${cc}`)) return res.status(403).json({ error: `${cc} is not included in your key scope` });
+    const series = ["fuel", "gold_board", "gold_making_range"].includes(req.query.series) ? req.query.series : null;
+    const field = /^[a-z0-9_:-]{1,40}$/i.test(String(req.query.field || "")) ? String(req.query.field) : null;
+    const since = /^\d{4}-\d{2}-\d{2}$/.test(String(req.query.since || "")) ? String(req.query.since) : null;
+    const limit = Math.min(1000, Math.max(1, Number(req.query.limit) || 200));
+    try {
+      const rows = await localHistory(sql, { country: cc, series, field, since, limit });
+      if (!rows) return res.status(503).json({ error: "storage unavailable" });
+      res.json({ country: cc, count: rows.length, observations: rows });
+    } catch (e) { console.error("local history error", e.message || e); res.status(503).json({ error: "storage unavailable" }); }
   });
   app.get("/v1/plans", (req, res) => res.json({ plans: PLANS, categories: KINDS, providers: { card: !!(env.PAYPAL_CLIENT_ID && env.PAYPAL_CLIENT_SECRET), crypto: !!(env.NOWPAYMENTS_API_KEY && env.NOWPAYMENTS_IPN_SECRET) } }));
 }
