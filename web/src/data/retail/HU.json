@@ -1,44 +1,51 @@
 {
-  "country": "HU",
-  "tier": 2,
-  "verifiedAt": "2026-11-28",
-  "confidence": "low",
-  "defaultKarat": 14,
-  "gold": {
-    "vatJewelryPct": null,
-    "vatBullionPct": null,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {
-      "2g": 12.8,
-      "5g": 9.7,
-      "10g": 8.3,
-      "20g": 6.5,
-      "50g": 6.1,
-      "100g": 5.6,
-      "250g": 5.2,
-      "1000g": 4.8
-    },
-    "barBuybackDiscountPct": {
-      "typical": 5.3
-    },
-    "usedGoldDiscountPct": null
+ "country": "HU",
+ "tier": 2,
+ "verifiedAt": "2026-12-10",
+ "confidence": "low",
+ "defaultKarat": 14,
+ "gold": {
+  "vatJewelryPct": null,
+  "vatBullionPct": null,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {
+   "1.25g": 13.4,
+   "2.5g": 12.08,
+   "5g": 6.41,
+   "10g": 5.01,
+   "20g": 3.81,
+   "31.1035g": 2.74,
+   "50g": 3.18,
+   "100g": 2.91
   },
-  "silver": {
-    "vatJewelryPct": null,
-    "vatBullionPct": null,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+  "barBuybackDiscountPct": {
+   "typical": 5.3
   },
-  "notes": "Premiums and spreads calculated from Conclude's official price list 27 Nov 2026 (sell vs its own buy price per gram); buyback typical 5.3%. VAT and duty % removed in review round 1 (blog/guide and tariff-database support only). Making % and used-gold % not found, null.",
-  "sources": [
-    {
-      "name": "Conclude - Official gold price list",
-      "url": "https://web.conclude.hu/components/com_aranyrendeles/pricelist.php",
-      "what": "Read 2026-11-28: list 27 Nov 2026 sell/buy by size 2g-1000g; premiums vs buy price and spreads calculated (100g spread 5.3%)"
-    }
-  ]
+  "usedGoldDiscountPct": null
+ },
+ "silver": {
+  "vatJewelryPct": null,
+  "vatBullionPct": null,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {
+   "1000g": 17.34
+  },
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "notes": "Wave3 2026-12-10 two samples ~55-70min apart, median premium vs spot x FX per size; research confidence: medium-high (Tavex Kft + Conclude), upgraded from wave2 blocked. Cash discounts declared in research, not deducted. Low confidence coded pending verbatim-quote capture.",
+ "sources": [
+  {
+   "name": "Conclude - Official gold price list",
+   "url": "https://web.conclude.hu/components/com_aranyrendeles/pricelist.php",
+   "what": "Read 2026-11-28: list 27 Nov 2026 sell/buy by size 2g-1000g; premiums vs buy price and spreads calculated (100g spread 5.3%)"
+  },
+  {
+   "name": "Tavex Kft., 1054 Budapest, Szabadság tér 7",
+   "url": "https://tavex.hu/en/gold-pricelist/",
+   "what": "Wave3 2026-12-10 licensed-seller bar ladder, two samples ~55-70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis). Source class: licensed dealer, real shop."
+  }
+ ]
 }

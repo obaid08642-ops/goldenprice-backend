@@ -1,40 +1,53 @@
 {
-  "country": "KG",
-  "tier": 2,
-  "verifiedAt": "2026-11-28",
-  "confidence": "low",
-  "defaultKarat": 18,
-  "gold": {
-    "vatJewelryPct": 12,
-    "vatBullionPct": 0,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+ "country": "KG",
+ "tier": 2,
+ "verifiedAt": "2026-12-10",
+ "confidence": "low",
+ "defaultKarat": 18,
+ "gold": {
+  "vatJewelryPct": 12,
+  "vatBullionPct": 0,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {
+   "1g": 22.06,
+   "2g": 16.21,
+   "5g": 12.28,
+   "10g": 11.06,
+   "20g": 10.95,
+   "50g": 4.14,
+   "100g": 3.9
   },
-  "silver": {
-    "vatJewelryPct": 12,
-    "vatBullionPct": 0,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "silver": {
+  "vatJewelryPct": 12,
+  "vatBullionPct": 0,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {},
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "notes": "Wave3 2026-12-10 two samples ~55-70min apart, median premium vs spot x FX per size; research confidence: medium-high (Kyrgyzaltyn single state price-setter, 2026-12-10 sale list); 1oz coin +2.80 excluded from bar ladder. Cash discounts declared in research, not deducted. Low confidence coded pending verbatim-quote capture.",
+ "sources": [
+  {
+   "name": "National Bank of the Kyrgyz Republic (nbkr.kg) - review of taxation of banking operations, Tax Code art. 270",
+   "url": "https://www.nbkr.kg/DOC/14012025/000000000063605.pdf",
+   "what": "Read 2026-11-28: banks supplies of refined standard and measured bars and investment coins of gold, silver, platinum and palladium are exempt from VAT; the VAT rate is 12%",
+   "quote": "Поставка банками аффинированных стандартных и мерных слитков, инвестиционных монет из золота, серебра, платины и палладия являются поставкой, освобожденной от НДС."
   },
-  "notes": "VAT standard 12% (Tax Code; MFA presentation, NBKR review). Bullion EXEMPT via the banking channel: art. 270(4)-(5) exempts banks supplies of refined standard/measured bars and investment coins of gold, silver, platinum and palladium, plus commodity-exchange trades - gold and silver bullion coded 0 with that scope; other sellers stay 12%. Duty null.",
-  "sources": [
-    {
-      "name": "National Bank of the Kyrgyz Republic (nbkr.kg) - review of taxation of banking operations, Tax Code art. 270",
-      "url": "https://www.nbkr.kg/DOC/14012025/000000000063605.pdf",
-      "what": "Read 2026-11-28: banks supplies of refined standard and measured bars and investment coins of gold, silver, platinum and palladium are exempt from VAT; the VAT rate is 12%",
-      "quote": "Поставка банками аффинированных стандартных и мерных слитков, инвестиционных монет из золота, серебра, платины и палладия являются поставкой, освобожденной от НДС."
-    },
-    {
-      "name": "Ministry of Foreign Affairs of the Kyrgyz Republic (mfa.gov.kg) - Presentation on tax incentives for investors",
-      "url": "https://mfa.gov.kg:443/en/main/page?page_id=19552&prefix=%2Fdm%2Fposolstvo-kyrgyzskoy-respubliki-v-azerbaydzhanskoy-respublike-i-gruzii",
-      "what": "Read 2026-11-28: under the Tax Code the VAT rates established are 0% and 12%",
-      "quote": "According to the Tax Code the following rates are established: - VAT - 0% and 12%;"
-    }
-  ]
+  {
+   "name": "Ministry of Foreign Affairs of the Kyrgyz Republic (mfa.gov.kg) - Presentation on tax incentives for investors",
+   "url": "https://mfa.gov.kg:443/en/main/page?page_id=19552&prefix=%2Fdm%2Fposolstvo-kyrgyzskoy-respubliki-v-azerbaydzhanskoy-respublike-i-gruzii",
+   "what": "Read 2026-11-28: under the Tax Code the VAT rates established are 0% and 12%",
+   "quote": "According to the Tax Code the following rates are established: - VAT - 0% and 12%;"
+  },
+  {
+   "name": "Kyrgyzaltyn (state company)",
+   "url": "https://en.kyrgyzaltyn.kg/investment_projects/",
+   "what": "Wave3 2026-12-10 licensed-seller bar ladder, two samples ~55-70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis). Source class: dealer."
+  }
+ ]
 }

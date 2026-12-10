@@ -1,40 +1,50 @@
 {
-  "country": "IE",
-  "tier": 2,
-  "verifiedAt": "2026-11-27",
-  "confidence": "medium",
-  "defaultKarat": 18,
-  "gold": {
-    "vatJewelryPct": 23,
-    "vatBullionPct": 0,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+ "country": "IE",
+ "tier": 2,
+ "verifiedAt": "2026-12-10",
+ "confidence": "low",
+ "defaultKarat": 18,
+ "gold": {
+  "vatJewelryPct": 23,
+  "vatBullionPct": 0,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {
+   "10g": 12.77,
+   "31.1035g": 6.64,
+   "50g": 6.76,
+   "100g": 4.76
   },
-  "silver": {
-    "vatJewelryPct": null,
-    "vatBullionPct": null,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "silver": {
+  "vatJewelryPct": null,
+  "vatBullionPct": null,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {},
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "notes": "Wave3 2026-12-10 two samples ~55-70min apart, median premium vs spot x FX per size; research confidence: low (GoldBank.ie only current seller). Cash discounts declared in research, not deducted. Low confidence coded pending verbatim-quote capture.",
+ "sources": [
+  {
+   "name": "Law Reform Commission (revisedacts.lawreform.ie) - Value-Added Tax Consolidation Act 2010, s.46(1)(a)",
+   "url": "https://revisedacts.lawreform.ie/eli/2010/act/31/revised/en/html",
+   "what": "Read 2026-11-28: s.46(1)(a) sets the standard VAT rate at 23% of the chargeable amount; jewellery takes the standard rate.",
+   "quote": "23 per cent of the amount on which tax is chargeable"
   },
-  "notes": "VAT: jewellery 23% (VAT Consolidation Act 2010, s.46), investment gold exempt (Revenue rates database). Bar premiums are not coded: the cited dealer's per-size prices are script-rendered and no price figure could be read from the opened page.",
-  "sources": [
-    {
-      "name": "Law Reform Commission (revisedacts.lawreform.ie) - Value-Added Tax Consolidation Act 2010, s.46(1)(a)",
-      "url": "https://revisedacts.lawreform.ie/eli/2010/act/31/revised/en/html",
-      "what": "Read 2026-11-28: s.46(1)(a) sets the standard VAT rate at 23% of the chargeable amount; jewellery takes the standard rate.",
-      "quote": "23 per cent of the amount on which tax is chargeable"
-    },
-    {
-      "name": "Revenue Ireland (revenue.ie) - VAT rates database: investment gold",
-      "url": "https://www.revenue.ie/en/vat/vat-rates/search-vat-rates/I/investment-gold-coin-bar-or-wafer-supply-of-investment-gold-.aspx",
-      "what": "Read 2026-11-28: Revenue's own rates database lists the supply of investment gold (coin, bar or wafer) as Exempt.",
-      "quote": "INVESTMENT GOLD - COIN, BAR OR WAFER (Supply of investment gold) — Rate: Exempt"
-    }
-  ]
+  {
+   "name": "Revenue Ireland (revenue.ie) - VAT rates database: investment gold",
+   "url": "https://www.revenue.ie/en/vat/vat-rates/search-vat-rates/I/investment-gold-coin-bar-or-wafer-supply-of-investment-gold-.aspx",
+   "what": "Read 2026-11-28: Revenue's own rates database lists the supply of investment gold (coin, bar or wafer) as Exempt.",
+   "quote": "INVESTMENT GOLD - COIN, BAR OR WAFER (Supply of investment gold) — Rate: Exempt"
+  },
+  {
+   "name": "GoldBank.ie, 151-156 Thomas Street, Dublin D08PY5E",
+   "url": "https://goldbank.ie/10g-gold-bar/",
+   "what": "Wave3 2026-12-10 licensed-seller bar ladder, two samples ~55-70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis). Source class: licensed dealer, real shop."
+  }
+ ]
 }

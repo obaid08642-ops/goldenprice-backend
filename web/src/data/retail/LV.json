@@ -1,40 +1,61 @@
 {
-  "country": "LV",
-  "tier": 2,
-  "verifiedAt": "2026-11-28",
-  "confidence": "low",
-  "defaultKarat": 18,
-  "gold": {
-    "vatJewelryPct": 21,
-    "vatBullionPct": 0,
-    "importDutyPct": 0,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+ "country": "LV",
+ "tier": 2,
+ "verifiedAt": "2026-12-10",
+ "confidence": "low",
+ "defaultKarat": 18,
+ "gold": {
+  "vatJewelryPct": 21,
+  "vatBullionPct": 0,
+  "importDutyPct": 0,
+  "makingPct": null,
+  "barPremiumPct": {
+   "2.5g": 13.11,
+   "5g": 8.4,
+   "10g": 5.86,
+   "20g": 4.19,
+   "31.1035g": 3.39,
+   "50g": 2.81,
+   "100g": 2.98
   },
-  "silver": {
-    "vatJewelryPct": 21,
-    "vatBullionPct": 21,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "silver": {
+  "vatJewelryPct": 21,
+  "vatBullionPct": 21,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {
+   "500g": 58.59,
+   "1000g": 36.16
   },
-  "notes": "VAT standard rate 21% (VAT Law art. 41(1)(1), likumi.lv); jewellery is in no reduced-rate list. Bullion EXEMPT under the investment-gold special scheme (art. 139(2): supplies, EU acquisitions and imports of investment gold are not taxed; definition art. 139(1)). Silver: scheme is gold-only (21/21). Import duty 0% (EU CN 2026: HS 7108 'Free').",
-  "sources": [
-    {
-      "name": "Pievienotās vērtības nodokļa likums (likumi.lv official legal database), arts. 41 and 139",
-      "url": "https://likumi.lv/ta/id/253451-pievienotas-vertibas-nodokla-likums",
-      "what": "Read 2026-11-28: the standard VAT rate is 21 percent, and investment gold supplies/acquisitions/imports are not taxed under art. 139(2)",
-      "quote": "Ar nodokli neapliek: 1) ieguldījumu zelta piegādi iekšzemē un Eiropas Savienības teritorijā; 2) ieguldījumu zelta iegādi Eiropas Savienības teritorijā; 3) ieguldījumu zelta importu; 4) starpniecības pakalpojumus, kas sniegti darījumos ar ieguldījumu zeltu."
-    },
-    {
-      "name": "European Commission - Implementing Regulation (EU) 2025/1926, Combined Nomenclature 2026 (EUR-Lex)",
-      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R1926",
-      "what": "Read 2026-11-28 (in the SI/LT pass): HS 7108 lines carry the conventional duty rate 'Free'",
-      "quote": "7108 12 00 – – Other unwrought forms … Free"
-    }
-  ]
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "notes": "Wave3 2026-12-10 two samples ~55-70min apart, median premium vs spot x FX per size; research confidence: medium (Tavex Latvia + Money Express); 1g +12.52 dropped for monotonic shape; silver VAT-inclusive, 100g +78.27 excluded by checker band. Cash discounts declared in research, not deducted. Low confidence coded pending verbatim-quote capture.",
+ "sources": [
+  {
+   "name": "Pievienotās vērtības nodokļa likums (likumi.lv official legal database), arts. 41 and 139",
+   "url": "https://likumi.lv/ta/id/253451-pievienotas-vertibas-nodokla-likums",
+   "what": "Read 2026-11-28: the standard VAT rate is 21 percent, and investment gold supplies/acquisitions/imports are not taxed under art. 139(2)",
+   "quote": "Ar nodokli neapliek: 1) ieguldījumu zelta piegādi iekšzemē un Eiropas Savienības teritorijā; 2) ieguldījumu zelta iegādi Eiropas Savienības teritorijā; 3) ieguldījumu zelta importu; 4) starpniecības pakalpojumus, kas sniegti darījumos ar ieguldījumu zeltu."
+  },
+  {
+   "name": "European Commission - Implementing Regulation (EU) 2025/1926, Combined Nomenclature 2026 (EUR-Lex)",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R1926",
+   "what": "Read 2026-11-28 (in the SI/LT pass): HS 7108 lines carry the conventional duty rate 'Free'",
+   "quote": "7108 12 00 – – Other unwrought forms … Free"
+  },
+  {
+   "name": "Tavex Latvia / Tavex SIA, Elizabetes iela 21A-103, Riga",
+   "url": "https://tavex.lv/en/gold/100g-valcambi-gold-bar/",
+   "what": "Wave3 2026-12-10 licensed-seller bar ladder, two samples ~55-70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis). Source class: licensed dealer, real shop."
+  },
+  {
+   "name": "Money Express, Lāčplēša iela 88, Riga",
+   "url": "https://gold.moneyexpress.lv/en/item.php?id=106",
+   "what": "Wave3 2026-12-10 licensed-seller bar ladder, two samples ~55-70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis). Source class: licensed dealer, real shop."
+  }
+ ]
 }
