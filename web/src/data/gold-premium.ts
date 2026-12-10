@@ -6,7 +6,7 @@
 // on the page is board-vs-spot, never a consumer making charge.
 export interface GoldPremiumRange { min: number; max: number; unit: "per_gram" | "per_tola" | "pct"; src: string; url: string; date?: string; quote: string; note?: string }
 export interface GoldPremium {
-  cur: string; date: string; src: string; publisherType: "association" | "official" | "market";
+  cur: string; date: string; src: string; publisherType: "association" | "official" | "market" | "retailer";
   url: string; quote: string;
   term: string; termEn: string; termAr?: string; includesMaking: boolean;
   quotedUnit?: "tola"; // grams values are printed per tola (11.6638 g) when declared

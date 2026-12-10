@@ -1,5 +1,5 @@
 // Validates src/data/gold-premium/<CC>.json: every board gram figure needs a
-// named association/official/market publisher, an https source page, a
+// named association/official/market/retailer publisher, an https source page, a
 // verbatim quote containing the figure as printed, a date within 45 days
 // (gold moves daily; a stale board price must not keep rendering as the local
 // market price), the verified local making-charge term, and a plausible
@@ -38,7 +38,7 @@ for (const f of files) {
   const x = JSON.parse(fs.readFileSync(`${dir}/${f}`, "utf8"));
   if (!/^https:\/\//.test(x.url || "") || BLOCK.test(x.url)) errs.push(`${cc}: url must be an https publisher page (not an aggregator): ${x.url}`);
   if (!x.src || BLOCK.test(x.src)) errs.push(`${cc}: src must name the publishing body`);
-  if (!["association", "official", "market"].includes(x.publisherType)) errs.push(`${cc}: publisherType must be association|official|market`);
+  if (!["association", "official", "market", "retailer"].includes(x.publisherType)) errs.push(`${cc}: publisherType must be association|official|market|retailer`);
   if (!x.term || !x.termEn) errs.push(`${cc}: verified local making-charge term (term + termEn) is required`);
   if (typeof x.includesMaking !== "boolean") errs.push(`${cc}: includesMaking must be declared true or false`);
   if (x.quotedUnit != null && x.quotedUnit !== "tola") errs.push(`${cc}: quotedUnit must be "tola" when declared`);

@@ -394,7 +394,7 @@ export function renderAdminNotice(c: Ctx) {
   const { lang, country, asset, notice: n } = c;
   if (!n) return "";
   const label = lang === "ar" && n.labelAr ? n.labelAr : n.label;
-  const unit = n.unit === "bag64" ? "64 kg bag" : n.unit === "litre" ? t(lang, "per_litre") : unitLabel(lang, n.unit);
+  const unit = n.unit.startsWith("bag") ? `${n.kgPerUnit} kg bag` : n.unit === "litre" ? t(lang, "per_litre") : unitLabel(lang, n.unit);
   const price = n.valueMax != null && n.valueMax !== n.value ? `${fmt(lang, n.value)}–${fmt(lang, n.valueMax)}` : fmt(lang, n.value);
   const line = t(lang, "an_line", { label, price, cur: n.cur, unit, season: n.season, src: n.src, date: n.date });
   // per-tonne equivalent in the page currency, exact kg conversion only
