@@ -18,7 +18,7 @@ import { CATALOG } from "../../../catalog.js";
 import { assetSource } from "../../../data-sources.js";
 import { iconHtml } from "../lib/icons";
 import { url, assetHref, isPrimary, pageExists } from "../lib/paths";
-import { allCurrencies, assetName, hasPrice, local, renderBarLadder, renderBars, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderShopTable, renderGoldPremium, renderSide, renderStats, renderContent, renderTicker, renderHomeCats, renderUsed, renderWeights, statusChipHtml, unitLabel, type Ctx, renderBrief } from "../lib/render";
+import { allCurrencies, assetName, hasPrice, local, renderBarLadder, renderBars, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderShopTable, renderGoldPremium, renderSide, renderStats, renderContent, renderTicker, renderHomeCats, renderUsed, renderWeights, statusChipHtml, unitLabel, type Ctx, renderBrief, fuelTierNote } from "../lib/render";
 
 interface Props { lang: Lang; country: Country; view: "asset" | "home" | "markets" | "rates" | "calc" | "compare"; asset?: Asset | null; tail?: boolean }
 const { lang, country, view, asset = null, tail = false } = Astro.props;
@@ -80,7 +80,11 @@ const localFuelFor = (u: string): number | null => {
   return Number.isFinite(v) ? v : null;
 };
 const a1Key = administered ? (localFuelFor(unit) != null ? "a1_local" : "a1_bench") : benchmark ? "a1_bench" : "a1";
-const a1For = (u: string, label: string) => t(lang, a1Key, { a: aName, country: cn, p: fmt(lang, a1Key === "a1_local" ? localFuelFor(u) : local(c, a, u)), cur: country.cur, u: label });
+const a1For = (u: string, label: string) => {
+  const answer = t(lang, a1Key, { a: aName, country: cn, p: fmt(lang, a1Key === "a1_local" ? localFuelFor(u) : local(c, a, u)), cur: country.cur, u: label });
+  const tiers = a1Key === "a1_local" ? fuelTierNote(lang, fuelRow) : "";
+  return tiers ? `${answer} ${tiers}` : answer;
+};
 const isIdx = a.kind === "index";
 
 const isFx = a.kind === "forex";

@@ -834,6 +834,19 @@
    "nextDue": "2027-11-26",
    "note": "Row date is the 2026-11-26 ministerial confirmation. Diesel IQD 400 still lacks a quotable page."
   },
+  "IR": {
+   "cadence": "quarterly",
+   "cadenceBasis": "default",
+   "window": "government/NIOPDC quota-price adjustments, ad hoc",
+   "mode": "due-list",
+   "source": "National Iranian Oil Products Distribution Company (NIOPDC) three-rate schedule effective 8 September 2026, as published by Iran Daily (state newspaper)",
+   "url": "https://newspaper.irandaily.ir/8269/3/28222",
+   "rowFile": "costs-extra/IR.json",
+   "rowDate": "2026-09-08",
+   "lastVerified": "2026-12-10",
+   "nextDue": "2027-03-10",
+   "note": "All tiers watched: 60 L/month at IRR 15,000/L (lead), next 50 L/month at IRR 30,000/L, unrestricted IRR 100,000/L. Diesel/LPG null: no quotable official figure."
+  },
   "IT": {
    "cadence": "automated",
    "cadenceBasis": "documented",
@@ -1816,6 +1829,19 @@
    "lastVerified": "2026-12-10",
    "nextDue": "2027-01-10",
    "note": "Registry entry created in the 2026-12-10 PR-queue rescue: the fuel row merged (phases 1-4 / unblocks) without a change-watch entry, which made check-change-watch fail the production build. Cadence is the conservative default re-verification policy, not a researched announcement cycle."
+  },
+  "VE": {
+   "cadence": "quarterly",
+   "cadenceBasis": "default",
+   "window": "PDVSA price/subsidy confirmations, ad hoc",
+   "mode": "due-list",
+   "source": "Petróleos de Venezuela (PDVSA) three price references confirmed unchanged in December 2026",
+   "url": "https://www.bloomberglinea.com/latinoamerica/venezuela/el-panorama-para-el-cronograma-de-la-gasolina-en-venezuela-en-2027-que-pasara-con-la-subsidiada/?outputType=amp",
+   "rowFile": "costs-extra/VE.json",
+   "rowDate": "2026-12-09",
+   "lastVerified": "2026-12-10",
+   "nextDue": "2027-03-10",
+   "note": "All tiers watched: subsidised approximately USD 0.01-0.02/L within 120 L/month car quota (range, not an exact official figure), international USD 0.50/L (lead), Super Premium 97 USD 1/L at selected stations. Diesel/LPG null."
   },
   "VN": {
    "cadence": "weekly",

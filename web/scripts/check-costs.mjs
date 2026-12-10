@@ -34,8 +34,17 @@
 //     form of an integer value ("3 925,0" / "3 925.0", e.g. BI INSBU référentiel) counts as the
 //     same exact digits; a non-zero decimal or any mutated digit still fails. No other format is
 //     loosened.
+//  5) Multi-tier fuel rows: an optional tiers array names every published
+//     price tier (Iran quota ladder, Venezuela subsidised/international/
+//     premium). Exactly one tier is lead and must equal petrol95 in the row
+//     currency; every tier value (or both range endpoints, where the source
+//     publishes only an approximate range) must appear in the verbatim quote
+//     and pass the same USD plausibility bounds, with floor_exception
+//     required for sub-floor administered tiers. Existing rows without
+//     tiers are untouched.
 import fs from "node:fs";
 const BLOCK = /globalpetrolprices|numbeo|zahabprice|goodreturns|statista|tradingeconomics|wikipedia|quora|reddit/i;
+const TIER_LABELS = ["quota_first", "quota_second", "unrestricted", "subsidised", "international", "super_premium"];
 const data = JSON.parse(fs.readFileSync("src/data/costs-manual.json", "utf8"));
 for (const f of fs.readdirSync("src/data/costs-extra")) if (/^[A-Z]{2}\.json$/.test(f)) data[f.slice(0, 2)] = JSON.parse(fs.readFileSync(`src/data/costs-extra/${f}`, "utf8"));
 const fx = process.env.FX_JSON ? JSON.parse(fs.readFileSync(process.env.FX_JSON, "utf8")) : await (await fetch("https://open.er-api.com/v6/latest/USD")).json();
@@ -75,5 +84,40 @@ for (const [cc, e] of Object.entries(data)) {
     if (k === "fuel") for (const f of ["petrol95", "diesel", "lpg"]) if (x[f] != null) { const u = usd(x[f], x.cur); const subFloor = u > 0 && u <= 0.05 && x.floor_exception === "administered"; if (!((u > 0.05 || subFloor) && u < 4)) errs.push(`${cc}.fuel.${f}: ${x[f]} ${x.cur}/litre = ${u.toFixed(2)} USD is implausible (per litre, not per gallon)`); }
     if (k === "electricity") { const u = usd(x.kwh, x.cur); if (!(u > 0.005 && u < 1)) errs.push(`${cc}.electricity: ${x.kwh} ${x.cur}/kWh = ${u.toFixed(3)} USD is implausible`); }
   }
+}
+// Multi-tier validation (allowance 5 above), kept as a separate pass so the
+// established quote/plausibility checks above stay byte-identical.
+for (const [cc, e] of Object.entries(data)) {
+  const x = e.fuel; if (!x || x.tiers == null) continue;
+  if (!Array.isArray(x.tiers) || x.tiers.length < 2 || x.tiers.length > 6) { errs.push(`${cc}.fuel.tiers: must be an array of 2-6 tiers`); continue; }
+  const labels = new Set(); let leads = 0;
+  for (const [i, tier] of x.tiers.entries()) {
+    const at = `${cc}.fuel.tiers[${i}]`;
+    if (!tier || typeof tier !== "object" || Array.isArray(tier)) { errs.push(`${at}: tier must be an object`); continue; }
+    if (!TIER_LABELS.includes(tier.label)) errs.push(`${at}: unknown tier label ${tier.label}`);
+    if (labels.has(tier.label)) errs.push(`${at}: duplicate tier label ${tier.label}`); labels.add(tier.label);
+    const hasValue = tier.value != null, hasRange = tier.range != null;
+    if (hasValue === hasRange) errs.push(`${at}: exactly one of value/range is required`);
+    const vals = hasRange ? tier.range : [tier.value];
+    if (hasRange && (!Array.isArray(tier.range) || tier.range.length !== 2 || !(tier.range[0] > 0) || !(tier.range[1] > tier.range[0])))
+      errs.push(`${at}: range must be [min, max] with 0 < min < max`);
+    const cur = tier.cur ?? x.cur;
+    if (!fx.rates[cur] && cur !== "USD") errs.push(`${at}: unknown currency ${cur}`);
+    if (tier.volume != null && (!Number.isInteger(tier.volume) || tier.volume <= 0)) errs.push(`${at}: volume must be a positive integer (litres/month)`);
+    if (tier.note != null && (typeof tier.note !== "string" || tier.note.length > 160)) errs.push(`${at}: note must be a string of at most 160 chars`);
+    if (tier.lead != null && typeof tier.lead !== "boolean") errs.push(`${at}: lead must be boolean when declared`);
+    if (tier.lead) {
+      leads++;
+      if (!hasValue || tier.value !== x.petrol95 || cur !== x.cur) errs.push(`${at}: lead tier must equal petrol95 in the row currency`);
+    }
+    for (const v of Array.isArray(vals) ? vals : []) {
+      if (!(typeof v === "number" && Number.isFinite(v) && v > 0)) { errs.push(`${at}: tier figure must be a positive number`); continue; }
+      if (typeof x.quote === "string" && !numIn(x.quote, v)) errs.push(`${at}: the quote does not contain the tier figure ${v}`);
+      const u = usd(v, cur);
+      const subFloor = u > 0 && u <= 0.05 && x.floor_exception === "administered";
+      if (!((u > 0.05 || subFloor) && u < 4)) errs.push(`${at}: ${v} ${cur}/litre = ${u.toFixed(4)} USD is implausible (per litre, not per gallon)`);
+    }
+  }
+  if (leads !== 1) errs.push(`${cc}.fuel.tiers: exactly one lead tier is required (found ${leads})`);
 }
 console.log(errs.length ? "FAIL\n" + errs.join("\n") : `OK (${Object.keys(data).length} countries)`); process.exit(errs.length ? 1 : 0);

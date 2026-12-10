@@ -1,0 +1,33 @@
+{
+ "fuel": {
+  "cur": "IRR",
+  "date": "2026-09-08",
+  "diesel": null,
+  "floor_exception": "administered",
+  "lpg": null,
+  "petrol95": 15000,
+  "quote": "Gasoline is sold at three rates. Each vehicle receives 60 liters a month at 15,000 rials per liter, followed by another 50 liters at 30,000 rials per liter. Additional purchases are unrestricted but cost 100,000 rials per liter.",
+  "src": "National Iranian Oil Products Distribution Company (NIOPDC) — three-rate gasoline schedule effective 8 September 2026, as published by Iran Daily (state newspaper): first quota 60 L/month at IRR 15,000/L (lead), second quota 50 L/month at IRR 30,000/L, unrestricted IRR 100,000/L; diesel and LPG have no quotable official figure and stay null",
+  "tiers": [
+   {
+    "label": "quota_first",
+    "value": 15000,
+    "volume": 60,
+    "lead": true,
+    "note": "First monthly quota per vehicle; lead tier"
+   },
+   {
+    "label": "quota_second",
+    "value": 30000,
+    "volume": 50,
+    "note": "Second monthly quota per vehicle"
+   },
+   {
+    "label": "unrestricted",
+    "value": 100000,
+    "note": "Purchases above the 110 L/month quotas"
+   }
+  ],
+  "url": "https://newspaper.irandaily.ir/8269/3/28222"
+ }
+}
