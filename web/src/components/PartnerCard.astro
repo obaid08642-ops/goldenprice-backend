@@ -31,12 +31,25 @@ const { pageType, lang, slot } = Astro.props;
           const ar = el.dataset.lang === "ar";
           const disclosure = ar ? cfg.disclosure.ar : cfg.disclosure.en;
           const cta = ar ? p.ctaAr : p.ctaEn;
-          el.innerHTML =
-            '<div class="partner-card' + (el.dataset.partnerSlot === "secondary" ? " partner-small" : "") + '">' +
-            '<a class="partner-cta" href="' + p.link.replace(/"/g, "&quot;") + '" target="_blank" rel="sponsored nofollow noopener">' + cta + "</a>" +
-            '<div class="partner-disclosure">' + disclosure + "</div></div>";
+          // Build via DOM API, not innerHTML string concatenation: an
+          // href="..." + expr pattern in inline JS is extracted by
+          // check-links as thousands of broken internal links and fails
+          // the production build (2026-12-10, both Pages projects).
+          const card = document.createElement("div");
+          card.className = "partner-card" + (el.dataset.partnerSlot === "secondary" ? " partner-small" : "");
+          const a = document.createElement("a");
+          a.className = "partner-cta";
+          a.href = p.link;
+          a.target = "_blank";
+          a.rel = "sponsored nofollow noopener";
+          a.textContent = cta;
+          const disc = document.createElement("div");
+          disc.className = "partner-disclosure";
+          disc.textContent = disclosure;
+          card.append(a, disc);
+          el.replaceChildren(card);
           el.hidden = false;
-          el.querySelector("a").addEventListener("click", () => {
+          a.addEventListener("click", () => {
             try { window.gtag && gtag("event", "partner_click", { partner: id, slot: el.dataset.partnerSlot, page_type: el.dataset.pageType }); } catch {}
             try { navigator.sendBeacon(api + "/api/partners/click", JSON.stringify({ partner: id, slot: el.dataset.partnerSlot, pageType: el.dataset.pageType })); } catch {}
           });
