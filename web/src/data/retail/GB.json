@@ -1,7 +1,7 @@
 {
  "country": "GB",
  "tier": 1,
- "verifiedAt": "2026-11-27",
+ "verifiedAt": "2026-12-10",
  "confidence": "low",
  "defaultKarat": 9,
  "gold": {
@@ -9,7 +9,15 @@
   "vatBullionPct": 0,
   "importDutyPct": null,
   "makingPct": null,
-  "barPremiumPct": {},
+  "barPremiumPct": {
+   "1g": 26.5,
+   "5g": 15.0,
+   "10g": 10.5,
+   "20g": 8.7,
+   "31.1g": 4.7,
+   "50g": 4.7,
+   "100g": 4.6
+  },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
@@ -22,7 +30,7 @@
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "Investment gold (bars, qualifying coins) is VAT-exempt; jewellery and other gold are 20% standard-rated; silver bullion is standard-rated. Used gold is also VAT-relevant (HMRC special accounting scheme for scrap). Dealer sites (Bullion By Post, gold.co.uk, Royal Mint etc.) could not be opened, so premiums, making charges and buyback are null.",
+ "notes": "Wave1 2026-12-10 two samples: Chards/Gold Investments/Kettner/BullionByPost, VAT-exempt delivery incl. Investment gold (bars, qualifying coins) is VAT-exempt; jewellery and other gold are 20% standard-rated; silver bullion is standard-rated. Used gold is also VAT-relevant (HMRC special accounting scheme for scrap). Dealer sites (Bullion By Post, gold.co.uk, Royal Mint etc.) could not be opened, so",
  "sources": [
   {
    "name": "HMRC VAT Notice 701/21 Gold",
@@ -38,6 +46,21 @@
    "name": "LBMA/HMRC memorandum",
    "url": "https://www.lbma.org.uk/memorandum-of-understanding-mou-between-hmrc-lbma-and-lppm-2013",
    "what": "VAT treatment of bullion trades: investment gold exempt, London market zero-rating under Terminal Markets Order"
+  },
+  {
+   "name": "Chards",
+   "url": "https://www.chards.co.uk",
+   "what": "Wave1 2026-12-10 licensed-seller bar ladder sample 1 ~11:23 UTC + sample 2 ~12:33 UTC (news/Telegram/social corroboration only, never sole basis); median premium vs global spot x FX per size."
+  },
+  {
+   "name": "BullionByPost",
+   "url": "https://www.bullionbypost.co.uk",
+   "what": "Wave1 2026-12-10 licensed-seller bar ladder sample 1 ~11:23 UTC + sample 2 ~12:33 UTC (news/Telegram/social corroboration only, never sole basis); median premium vs global spot x FX per size."
+  },
+  {
+   "name": "Kettner UK",
+   "url": "https://kettner.co.uk",
+   "what": "Wave1 2026-12-10 licensed-seller bar ladder sample 1 ~11:23 UTC + sample 2 ~12:33 UTC (news/Telegram/social corroboration only, never sole basis); median premium vs global spot x FX per size."
   }
  ]
 }

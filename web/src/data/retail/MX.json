@@ -1,7 +1,7 @@
 {
  "country": "MX",
  "tier": 2,
- "verifiedAt": "2026-11-27",
+ "verifiedAt": "2026-12-10",
  "confidence": "low",
  "defaultKarat": 18,
  "gold": {
@@ -10,7 +10,7 @@
   "importDutyPct": null,
   "makingPct": null,
   "barPremiumPct": {
-   "31.1g": 2.5
+   "37.5g": 13.1
   },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
@@ -24,7 +24,7 @@
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "1 oz premium: Costco Mexico PAMP 1 oz bar MXN 73,599 vs spot USD 3644.22 x 19.696 MXN on 2026-11-27 (Costco prices float with spot intraday). LIVA art. 9: retail sales of gold ingots >=99% and onza troy pieces are IVA-exempt; jewellery taxed at 16% general rate (rate not on page opened).",
+ "notes": "Wave1 2026-12-10: bank Centenario 37.5g fine median; small imported PAMP +58-108% outlier excluded. 1 oz premium: Costco Mexico PAMP 1 oz bar MXN 73,599 vs spot USD 3644.22 x 19.696 MXN on 2026-11-27 (Costco prices float with spot intraday). LIVA art. 9: retail sales of gold ingots >=99% and onza troy pieces are IVA-exempt; jewellery taxed at 16% general rate (rate not on page opened).",
  "sources": [
   {
    "name": "Costco Mexico PAMP 1 oz bar",
@@ -40,6 +40,16 @@
    "name": "goldpricez spot",
    "url": "https://www.goldpricez.com/",
    "what": "Spot gold USD 3644.22/oz, 2026-11-27; USD/MXN from open.er-api.com"
+  },
+  {
+   "name": "Banamex",
+   "url": "https://www.banamex.com",
+   "what": "Wave1 2026-12-10 licensed-seller bar ladder sample 1 ~11:23 UTC + sample 2 ~12:33 UTC (news/Telegram/social corroboration only, never sole basis); median premium vs global spot x FX per size."
+  },
+  {
+   "name": "BBVA Mexico",
+   "url": "https://www.bbva.mx",
+   "what": "Wave1 2026-12-10 licensed-seller bar ladder sample 1 ~11:23 UTC + sample 2 ~12:33 UTC (news/Telegram/social corroboration only, never sole basis); median premium vs global spot x FX per size."
   }
  ]
 }

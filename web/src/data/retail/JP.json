@@ -1,50 +1,60 @@
 {
-  "country": "JP",
-  "tier": 1,
-  "verifiedAt": "2026-11-27",
-  "confidence": "medium",
-  "defaultKarat": 24,
-  "gold": {
-    "vatJewelryPct": 10,
-    "vatBullionPct": 10,
-    "importDutyPct": 0,
-    "makingPct": null,
-    "barPremiumPct": {
-      "31.1g": 6.1
-    },
-    "barBuybackDiscountPct": {
-      "typical": 2.6
-    },
-    "usedGoldDiscountPct": null
+ "country": "JP",
+ "tier": 1,
+ "verifiedAt": "2026-12-10",
+ "confidence": "medium",
+ "defaultKarat": 24,
+ "gold": {
+  "vatJewelryPct": 10,
+  "vatBullionPct": 10,
+  "importDutyPct": 0,
+  "makingPct": null,
+  "barPremiumPct": {
+   "5g": 20.4,
+   "10g": 15.9,
+   "20g": 13.6,
+   "50g": 12.7,
+   "100g": 12.2
   },
-  "silver": {
-    "vatJewelryPct": null,
-    "vatBullionPct": null,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+  "barBuybackDiscountPct": {
+   "typical": 2.6
   },
-  "notes": "Consumption tax 10% on jewellery and bullion (no gold exemption in Japan). Duty 0 (tariff 7108 lines are Free). Premium: Tanaka's 1 oz coin at 688,188 yen vs its own per-gram selling price (20,857 x 31.1035 = 648,725 yen) = +6.1%. Buyback: Tanaka buys at 20,308 yen/g, 2.6% under its own selling price. Prices tax-included, read 2026-11-28.",
-  "sources": [
-    {
-      "name": "National Tax Agency (nta.go.jp) - Consumption Tax guide",
-      "url": "https://www.nta.go.jp/english/taxes/consumption_tax/pdf/2024/general_02.pdf",
-      "what": "Read 2026-11-28: the guide's rate table gives the standard consumption tax total as 10.0% (7.8 national + 2.2 local); Japan has no investment-gold exemption, so jewellery and bullion both take 10%.",
-      "quote": "Consumption Tax rate 7.8, Local Consumption Tax rate 2.2, Total 10.0"
-    },
-    {
-      "name": "Japan Customs (customs.go.jp) - Tariff Schedule as of 1 January 2026, Chapter 71",
-      "url": "https://www.customs.go.jp/english/tariff/2026_01_01/data/e_71.htm",
-      "what": "Read 2026-11-28: heading 71.08 gold lines (7108.11 powder, 7108.12 other unwrought forms) are rated Free, so import duty is 0.",
-      "quote": "7108.12 000 Other unwrought forms Free"
-    },
-    {
-      "name": "TANAKA Precious Metals (gold.tanaka.co.jp) - precious metal prices page",
-      "url": "https://gold.tanaka.co.jp/commodity/souba/english/",
-      "what": "Read 2026-11-28: Tanaka's tax-included retail prices - gold 20,857 yen/g selling and 20,308 yen/g buying; the 1 oz coin row sells at 688,188 yen. Premium and buyback in this file are computed against Tanaka's own per-gram prices, see notes.",
-      "quote": "GOLD 20,857 yen 20,308 yen"
-    }
-  ]
+  "usedGoldDiscountPct": null
+ },
+ "silver": {
+  "vatJewelryPct": null,
+  "vatBullionPct": null,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {},
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "notes": "Wave1 2026-12-10 two samples: Tanaka tax-inclusive ladder (10% consumption tax incl; ex-tax ~2-10%). Consumption tax 10% on jewellery and bullion (no gold exemption in Japan). Duty 0 (tariff 7108 lines are Free). Premium: Tanaka's 1 oz coin at 688,188 yen vs its own per-gram selling price (20,857 x 31.1035 = 648,725 yen) = +6.1%. Buyback: Tanaka buys at 20,308 yen/g, 2.6% under its own selling pri",
+ "sources": [
+  {
+   "name": "National Tax Agency (nta.go.jp) - Consumption Tax guide",
+   "url": "https://www.nta.go.jp/english/taxes/consumption_tax/pdf/2024/general_02.pdf",
+   "what": "Read 2026-11-28: the guide's rate table gives the standard consumption tax total as 10.0% (7.8 national + 2.2 local); Japan has no investment-gold exemption, so jewellery and bullion both take 10%.",
+   "quote": "Consumption Tax rate 7.8, Local Consumption Tax rate 2.2, Total 10.0"
+  },
+  {
+   "name": "Japan Customs (customs.go.jp) - Tariff Schedule as of 1 January 2026, Chapter 71",
+   "url": "https://www.customs.go.jp/english/tariff/2026_01_01/data/e_71.htm",
+   "what": "Read 2026-11-28: heading 71.08 gold lines (7108.11 powder, 7108.12 other unwrought forms) are rated Free, so import duty is 0.",
+   "quote": "7108.12 000 Other unwrought forms Free"
+  },
+  {
+   "name": "TANAKA Precious Metals (gold.tanaka.co.jp) - precious metal prices page",
+   "url": "https://gold.tanaka.co.jp/commodity/souba/english/",
+   "what": "Read 2026-11-28: Tanaka's tax-included retail prices - gold 20,857 yen/g selling and 20,308 yen/g buying; the 1 oz coin row sells at 688,188 yen. Premium and buyback in this file are computed against Tanaka's own per-gram prices, see notes.",
+   "quote": "GOLD 20,857 yen 20,308 yen"
+  },
+  {
+   "name": "Tanaka Kikinzoku",
+   "url": "https://gold.tanaka.co.jp",
+   "what": "Wave1 2026-12-10 licensed-seller bar ladder sample 1 ~11:23 UTC + sample 2 ~12:33 UTC (news/Telegram/social corroboration only, never sole basis); median premium vs global spot x FX per size.",
+   "quote": "店頭小売価格（税込）金 21,769円 銀 274.67円 per gram 2026-12-10"
+  }
+ ]
 }

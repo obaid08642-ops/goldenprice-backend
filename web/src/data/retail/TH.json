@@ -1,33 +1,40 @@
 {
-  "country": "TH",
-  "tier": 2,
-  "verifiedAt": "2026-11-28",
-  "confidence": "low",
-  "defaultKarat": 23,
-  "gold": {
-    "vatJewelryPct": 7,
-    "vatBullionPct": null,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+ "country": "TH",
+ "tier": 2,
+ "verifiedAt": "2026-12-10",
+ "confidence": "low",
+ "defaultKarat": 23,
+ "gold": {
+  "vatJewelryPct": 7,
+  "vatBullionPct": null,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {
+   "15.244g": 0.2
   },
-  "silver": {
-    "vatJewelryPct": null,
-    "vatBullionPct": null,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "silver": {
+  "vatJewelryPct": null,
+  "vatBullionPct": null,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {},
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "notes": "Wave1 2026-12-10: baht-weight 15.244g only, near melt; no gram-size mint ladder fetchable. 96.5% standard (about 23K). VAT 7% is the general rate per the Revenue Department (no jewellery-specific page openable on rd.go.th). Bullion VAT exemption (RD 311/367) and 0% duty not verifiable on an openable RD/Customs page, so nulled round 2. Making, buyback, used % removed round 1 (blog/aggregator only).",
+ "sources": [
+  {
+   "name": "Thai Revenue Department - VAT rates (general rate 7%)",
+   "url": "https://www.rd.go.th/english/6043.html",
+   "what": "Read 2026-11-28: general VAT rate is 7 percent"
   },
-  "notes": "96.5% standard (about 23K). VAT 7% is the general rate per the Revenue Department (no jewellery-specific page openable on rd.go.th). Bullion VAT exemption (RD 311/367) and 0% duty not verifiable on an openable RD/Customs page, so nulled round 2. Making, buyback, used % removed round 1 (blog/aggregator only).",
-  "sources": [
-    {
-      "name": "Thai Revenue Department - VAT rates (general rate 7%)",
-      "url": "https://www.rd.go.th/english/6043.html",
-      "what": "Read 2026-11-28: general VAT rate is 7 percent"
-    }
-  ]
+  {
+   "name": "YLG Bullion",
+   "url": "https://www.ylgbullion.co.th",
+   "what": "Wave1 2026-12-10 licensed-seller bar ladder sample 1 ~11:23 UTC + sample 2 ~12:33 UTC (news/Telegram/social corroboration only, never sole basis); median premium vs global spot x FX per size."
+  }
+ ]
 }

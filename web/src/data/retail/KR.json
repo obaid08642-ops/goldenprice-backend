@@ -1,33 +1,48 @@
 {
-  "country": "KR",
-  "tier": 2,
-  "verifiedAt": "2026-11-28",
-  "confidence": "low",
-  "defaultKarat": 24,
-  "gold": {
-    "vatJewelryPct": 10,
-    "vatBullionPct": 10,
-    "importDutyPct": 3,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+ "country": "KR",
+ "tier": 2,
+ "verifiedAt": "2026-12-10",
+ "confidence": "low",
+ "defaultKarat": 24,
+ "gold": {
+  "vatJewelryPct": 10,
+  "vatBullionPct": 10,
+  "importDutyPct": 3,
+  "makingPct": null,
+  "barPremiumPct": {
+   "3.75g": 23.7,
+   "10g": 19.7,
+   "37.5g": 18.5,
+   "100g": 15.9
   },
-  "silver": {
-    "vatJewelryPct": null,
-    "vatBullionPct": null,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "silver": {
+  "vatJewelryPct": null,
+  "vatBullionPct": null,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {},
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "notes": "Wave1 2026-12-10 two samples: Woori margins + Korea Gold Exchange, 10% VAT included. Korea Customs Service release (opened 2026-11-28): basic tariff on raw-state gold is 3% (0% is FTA-origin only) and VAT is 10%. Aggregator/guide sources removed in review round 1. Silver VAT, making and used % not cited on a primary page on this branch, null. The KR upgrade PR adds dealer buyback/used figures from",
+ "sources": [
+  {
+   "name": "Korea Customs Service - press release on gold tariff",
+   "url": "https://www.customs.go.kr/kcs/na/ntt/selectNttInfo.do?mi=2891&nttSn=22247&nttSnUrl=search",
+   "what": "Read 2026-11-28: tariff rate on raw-state gold is 3% (VAT 10%, exempt only under the special recommendation scheme)"
   },
-  "notes": "Korea Customs Service release (opened 2026-11-28): basic tariff on raw-state gold is 3% (0% is FTA-origin only) and VAT is 10%. Aggregator/guide sources removed in review round 1. Silver VAT, making and used % not cited on a primary page on this branch, null. The KR upgrade PR adds dealer buyback/used figures from the Korea Gold Exchange.",
-  "sources": [
-    {
-      "name": "Korea Customs Service - press release on gold tariff",
-      "url": "https://www.customs.go.kr/kcs/na/ntt/selectNttInfo.do?mi=2891&nttSn=22247&nttSnUrl=search",
-      "what": "Read 2026-11-28: tariff rate on raw-state gold is 3% (VAT 10%, exempt only under the special recommendation scheme)"
-    }
-  ]
+  {
+   "name": "Woori Bank",
+   "url": "https://www.wooribank.com",
+   "what": "Wave1 2026-12-10 licensed-seller bar ladder sample 1 ~11:23 UTC + sample 2 ~12:33 UTC (news/Telegram/social corroboration only, never sole basis); median premium vs global spot x FX per size."
+  },
+  {
+   "name": "Korea Gold Exchange",
+   "url": "https://www.koreagoldx.co.kr",
+   "what": "Wave1 2026-12-10 licensed-seller bar ladder sample 1 ~11:23 UTC + sample 2 ~12:33 UTC (news/Telegram/social corroboration only, never sole basis); median premium vs global spot x FX per size."
+  }
+ ]
 }
