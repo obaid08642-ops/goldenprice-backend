@@ -14,9 +14,9 @@ export const TROY_OZ_G = 31.1035;
     g10 extras gated by the country's flags (catalog.js TOLA_COUNTRIES /
     G10_COUNTRIES are the same sets). Accepts the Country or, for legacy
     call sites, a bare tola boolean. */
-export const unitsFor = (a: Asset, country?: { tola?: boolean; g10?: boolean } | boolean) => {
+export const unitsFor = (a: Asset, country?: { tola?: boolean; g10?: boolean; igallon?: boolean } | boolean) => {
   const flags = typeof country === "boolean" ? { tola: country } : country ?? {};
-  return a.units.filter((u) => (u.key !== "tola" || flags.tola) && (u.key !== "g10" || flags.g10)).map((u) => u.key);
+  return a.units.filter((u) => (u.key !== "tola" || flags.tola) && (u.key !== "g10" || flags.g10) && (u.key !== "igallon" || flags.igallon)).map((u) => u.key);
 };
 /** the unit a page for `a` in country `cc` opens on (catalog.js is the
     single source of truth — the share card resolves the same default). */

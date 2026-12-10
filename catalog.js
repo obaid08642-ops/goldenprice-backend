@@ -32,7 +32,12 @@ export const U = {
   // through perUnit, never ad-hoc math in templates. Which of the two a
   // country OPENS on is resolved per country by FUEL_UNIT_BY_COUNTRY /
   // defaultUnitFor below, exactly as precious metals resolve theirs.
-  fuel: () => [{ key: "gallon", f: 1 }, { key: "litre", f: 1 / 3.785411784 }],
+  // The imperial gallon (4.54609 L exactly) rides along gated to the
+  // countries whose official fuel price is per imperial gallon
+  // (IMPERIAL_GALLON_COUNTRIES / availableUnits below), exactly as tola
+  // is gated for precious metals; per-imperial-gallon = canonical
+  // per-US-gallon x 4.54609/3.785411784 through perUnit.
+  fuel: () => [{ key: "gallon", f: 1 }, { key: "litre", f: 1 / 3.785411784 }, { key: "igallon", f: 4.54609 / 3.785411784 }],
   // Bushel/cwt agriculture (other-assets audit 2026-12-10 §2/§8): canonical
   // price is USD per bushel (or per cwt for rice); tonne/kilo toggles use the
   // exact USDA bushel weights — wheat/soybeans 60 lb, corn 56 lb, rice cwt
@@ -214,6 +219,14 @@ export const COUNTRY_DEFAULT_UNIT = {
   US: "ounce", AU: "ounce", CA: "ounce",
   NZ: "ounce", AZ: "ounce", ZA: "ounce", // promoted 2026-12-10 (ZA: documented split, headline convention)
   PK: "tola", NP: "tola", BD: "tola",
+  // promoted 2026-12-10 (register-partials pass, RESEARCH-ADDENDUM-3.md):
+  // LV dealer board per gram (Tavex Riga scrap board by fineness);
+  // ME/AL/BA/HR national-press per-gram convention (Vijesti regional
+  // comparison); RS jeweller board per gram (Zlatara Tanaskovic buy-back
+  // table by fineness); BY national-press per-gram accounting prices for
+  // gold/silver/platinum/palladium; IL jewellers quote per gram.
+  AL: "gram", BA: "gram", BY: "gram", HR: "gram", IL: "gram",
+  LV: "gram", ME: "gram", RS: "gram",
 };
 // Per-asset overrides win over the country map. India: gold is quoted per
 // 10 grams and silver per kilo (researched); platinum/palladium follow
@@ -231,10 +244,18 @@ export const COUNTRY_ASSET_DEFAULT_UNIT = {
 // countries listed below (audit §3.1: the EU-27 + GB, the 12 priority
 // administered markets, Pakistan, and the official-source countries of
 // the costs dataset); the US gallon is verified for 6 (audit §3.2).
-// The audit's §3.3 secondary-survey gallon countries (LR, BZ, HT, HN, NI
-// and the imperial-gallon Caribbean set AG, GD, LC, VC, AI, VG, KY, MS)
-// are deliberately NOT in this map: unverified against an official
-// source, they stay on the fallback until each is verified. Every
+// Gallon verify batch, 2026-12-10 (RESEARCH-ADDENDUM-3.md): the audit's
+// §3.3 secondary-survey set is now verified against official price
+// publications — US gallon LR (MOCI/LPRC circular), BZ (Ministry of
+// Finance pump-price notices), HT (MEF/MCI joint notice, 3.8 L gallon),
+// HN (Secretaria de Energia price structure), NI (INE/MEM weekly, 3.78 L
+// gallon), plus SV (DGEHM reference prices) and BS (central-bank retail
+// index per US gallon); imperial gallon AG/GD/LC/VC/DM/KN/MS (ECCB /
+// consumer-affairs schedules), AI (Maximum Gasoline Price Order),
+// KY (OfReg weekly report), VG (customs duty per imperial gallon)
+// — AI/MS verified the same way but are not published countries;
+// litre BB (GIS petroleum adjustments) and PA (SNE resolutions price per
+// litre, gallon only as a conversion factor). Every
 // unlisted country falls back to litre — the researched global fallback
 // for fuels, as gram was for metals. Nothing is removed anywhere: both
 // units stay selectable on every fuel page; only the opening default
@@ -269,7 +290,17 @@ export const FUEL_UNIT_BY_COUNTRY = {
   // Osinergmin (PE), MEM (GT), MICM (DO) all publish per US gallon
   US: "gallon", CO: "gallon", EC: "gallon", PE: "gallon",
   GT: "gallon", DO: "gallon",
+  // verified litre / US gallon / imperial gallon — 2026-12-10 batch
+  // (see the comment above; RESEARCH-ADDENDUM-3.md)
+  BB: "litre", PA: "litre",
+  BS: "gallon", BZ: "gallon", HN: "gallon", HT: "gallon",
+  LR: "gallon", NI: "gallon", SV: "gallon",
+  AG: "igallon", DM: "igallon", GD: "igallon", KN: "igallon",
+  KY: "igallon", LC: "igallon", VC: "igallon", VG: "igallon",
 };
+// Where the imperial-gallon unit is offered at all (toggle + card
+// validation), mirroring TOLA_COUNTRIES for precious metals.
+export const IMPERIAL_GALLON_COUNTRIES = new Set(["AG", "DM", "GD", "KN", "KY", "LC", "VC", "VG"]);
 // The retail-fuel assets the map applies to — the administered-exposed
 // pair of audit §1.4. The other energy assets (WTI, Brent, natural gas,
 // coal) are wholesale benchmarks quoted in their contract unit in every
@@ -293,7 +324,9 @@ export const G10_COUNTRIES = new Set(["IN"]);
 /** units of `asset` that are offered in country `cc` (catalog units with
     the tola/g10 extras gated by country; non-precious assets ungated). */
 export function availableUnits(cc, asset) {
-  if (!asset || asset.kind !== "precious") return (asset?.units ?? []).map((u) => u.key);
+  if (!asset) return [];
+  if (asset.kind !== "precious")
+    return asset.units.map((u) => u.key).filter((k) => k !== "igallon" || IMPERIAL_GALLON_COUNTRIES.has(cc));
   return asset.units.map((u) => u.key).filter((k) =>
     (k !== "tola" || TOLA_COUNTRIES.has(cc)) && (k !== "g10" || G10_COUNTRIES.has(cc)));
 }
@@ -311,7 +344,7 @@ export function defaultUnitFor(cc, asset) {
       const wanted = FUEL_UNIT_BY_COUNTRY[cc] ?? FUEL_DEFAULT_UNIT_FALLBACK;
       const avail = availableUnits(cc, asset);
       if (avail.includes(wanted)) return wanted;
-      for (const k of ["litre", "gallon"]) if (avail.includes(k)) return k;
+      for (const k of ["litre", "gallon", "igallon"]) if (avail.includes(k)) return k;
       return avail[0] ?? FUEL_DEFAULT_UNIT_FALLBACK;
     }
     const agri = AGRI_UNIT_BY_COUNTRY[cc]?.[asset.slug]
