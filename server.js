@@ -39,7 +39,8 @@ import { buildBrief } from "./brief.js";
 import { getNews } from "./news.js";
 import { fetchIndustrial, fetchFred, fetchPinksheetMonthly, FRED } from "./sources.js";
 import { loadMonthly } from "./monthly.js";
-import { getJSON, getText } from "./egress-fetch.js";
+import { getJSON, getText, setEgressRecorder } from "./egress-fetch.js";
+import { isOpen, classFor, CADENCE_B, EgressGuard, scheduleCadence } from "./cadence.js";
 import { sql as dbSql } from "./db.js";
 import { dbEnabled, initDb, recordPrice, pruneTicks, dailyHistory, recentTicks, listSymbols, bulkDaily, repairDailyOhlc, overviewStats, saveContact, createKey, keyActive, addAlert, activeAlerts, markAlertFired, cancelAlert, savePushSubscription, addPushAlert, countPushAlerts, activePushAlerts, markPushAlertFired, listPushAlerts, deletePushAlert, deletePushSubscription, addTgAlert, countTgAlerts, activeTgAlerts, markTgAlertFired, listTgAlerts, deleteTgAlert, setPushDigest, pushDigestState, digestSubscribers, pushAlertSyms, markDigestSent, recordHit, hitsStats, apiStats, recordBackfillRun, latestBackfillRun, saveWebauthnCredential, listWebauthnCredentials, getWebauthnCredential, updateWebauthnCounter, deleteWebauthnCredential } from "./db.js";
 import webpush from "web-push";
@@ -180,6 +181,27 @@ for (const sig of ["SIGTERM", "SIGINT"]) {
   });
 }
 loadCache();
+
+// ---------- bandwidth guardrail (cadence plan B) ----------
+// Render Hobby: 5 GB outbound/month, suspension past it without a card.
+// Count upstream bodies + HTTP response bytes (conservative, pre-gzip),
+// project month-end linearly, and let scheduleCadence slow non-critical
+// classes x2 past a 4.5 GB projection (x4 past the cap itself). State
+// persists in cache.json so a restart cannot reset the month.
+const egressGuard = new EgressGuard({ state: cache.egress || null });
+setEgressRecorder((bytes, kind) => { egressGuard.record(bytes, kind); cache.egress = egressGuard.serialize(); });
+app.use((req, res, next) => {
+  let sent = 0;
+  const write = res.write.bind(res), end = res.end.bind(res);
+  res.write = (chunk, ...a) => { if (chunk) sent += Buffer.byteLength(chunk); return write(chunk, ...a); };
+  res.end = (chunk, ...a) => {
+    if (chunk && typeof chunk !== "function") sent += Buffer.byteLength(chunk);
+    egressGuard.record(sent + 512, "http"); // + headers estimate
+    cache.egress = egressGuard.serialize();
+    return end(chunk, ...a);
+  };
+  next();
+});
 
 // ---------- sites (rotation plan) ----------
 let SITES = {
@@ -639,7 +661,8 @@ function pickRotate(group) {
 // ---------- update routines (original kept, run as before) ----------
 
 async function updateGold() {
-  if (weekend()) return;
+  // Cadence scheduler gates session/heartbeat; no weekend() block here —
+  // it would wrongly suppress the Sunday-evening CME open.
   let src = pickRotate("gold");
   if (!src) return;
   let price = null,
@@ -661,8 +684,8 @@ async function updateGold() {
 }
 
 async function updateSilver_originalRotation() {
-  // keep original rotation in SITES.silver if present (but we also run enhanced silver loop)
-  if (weekend()) return;
+  // Legacy rotation, retained for reference; not scheduled (silver scrape
+  // loop + cross-check leg cover it under cadence B).
   let src = Array.isArray(SITES.silver) ? SITES.silver[cache.rotate.silver % SITES.silver.length] : null;
   if (!src) return;
   let price = null,
@@ -831,8 +854,15 @@ async function updateMetals() {
 }
 
 // near real-time prices for the whole catalog from Yahoo (futures, crops, indices, crypto). No API quota, batched.
-async function updateCatalogLive() {
-  const list = CATALOG.filter((c) => c.yahoo && c.live !== false);
+async function updateCatalogLive(filterFn = null) {
+  // Dedupe by symbol defensively: catalog.js already throws on duplicate
+  // sym/slug at import, but a duplicated entry must never double-fetch.
+  const seen = new Set();
+  const list = CATALOG.filter((c) => {
+    if (!c.yahoo || c.live === false || seen.has(c.sym)) return false;
+    seen.add(c.sym);
+    return !filterFn || filterFn(c);
+  });
   for (let i = 0; i < list.length; i += 8) {
     await Promise.all(list.slice(i, i + 8).map(async (c) => {
       try {
@@ -867,7 +897,7 @@ function putCatalog(c, price, src) {
   put(c.sym, v, unit, src);
   return true;
 }
-async function updateMetalsLive() { return updateCatalogLive(); }
+async function updateMetalsLive() { return updateCatalogLive(); } // legacy alias
 // LME base metals, battery metals, uranium, iron ore, steel from public pages (see sources.js). Every few hours, validated by bounds and a cross-check.
 async function updateIndustrial() {
   if (process.env.INDUSTRIAL_SCRAPE === "0" || !RATES.rates.CNY) return;
@@ -935,10 +965,7 @@ async function updateSLXOnce() {
   // nothing succeeded -> keep old cached value
 }
 function startSLXLoop() {
-  updateSLXOnce().catch(() => {});
-  setInterval(() => {
-    updateSLXOnce().catch(() => {});
-  }, 5 * 60 * 1000); // every 5 minutes
+  scheduleCadence({ name: "slx", market: "crypto", openMs: CADENCE_B["crypto-alt"].fetchMs, closedMs: CADENCE_B["crypto-alt"].fetchMs, guard: egressGuard, fn: updateSLXOnce });
 }
 
 // ---------- Silver loop implementation ----------
@@ -985,9 +1012,9 @@ async function updateSilverFromMetalsDev() {
   }
 }
 function startSilverLoop() {
-  // run scrape rotate every 5 minutes (user asked frequent scrape)
-  updateSilverScrapeOnce().catch(() => {});
-  setInterval(() => updateSilverScrapeOnce().catch(() => {}), 5 * 60 * 1000); // every 5 minutes
+  // Cadence B: silver scrape every 3 min in CME session (source ceiling),
+  // 6 h heartbeat while closed.
+  scheduleCadence({ name: "silver-scrape", market: "cme", openMs: CADENCE_B.silver.fetchMs, closedMs: CADENCE_B.silver.closedMs, critical: true, guard: egressGuard, fn: updateSilverScrapeOnce });
 
   // run metals.dev every ~8 hours (if key present)
   if (METALS_DEV_KEY1 || METALS_DEV_KEY2 || METALS_DEV_API_KEY) {
@@ -1002,30 +1029,90 @@ function startMetalsLoops() {
   updateMetals().catch(() => {});
   // schedule 22 hours (22 * 3600 * 1000)
   setInterval(() => updateMetals().catch(() => {}), 8 * 60 * 60 * 1000); // metals.dev (quota-limited)
-  setInterval(() => updateMetalsLive().catch(() => {}), 15 * 60 * 1000); // Yahoo futures, near real-time
+  // Catalog Yahoo fetching is scheduled per cadence class below.
 }
 
-// ---------- schedules (existing + new loops) ----------
-setInterval(() => {
-  updateGold();
-  updateSilver_originalRotation(); // keep original rotation for backward compatibility
-  updateCrypto();
-}, 210 * 1000); // 3.5 minutes
-
-setInterval(() => updateFX("USD", "EGP"), 2 * 60 * 60 * 1000); // 2 hours
-// don't schedule updateMetals here - startMetalsLoops manages its own schedule
-setInterval(() => updateEnergy(), 15 * 60 * 1000); // 15 min (Yahoo futures)
+// ---------- schedules (cadence plan B, owner-approved 2026-12-10) ----------
+// Gold 210 s in CME session (upstream quota/licence ceiling), 6 h heartbeat
+// closed. Crypto rotation 3 min 24/7 (BTC/ETH stream separately at 15 s).
+scheduleCadence({ name: "gold", market: "cme", openMs: CADENCE_B.gold.fetchMs, closedMs: CADENCE_B.gold.closedMs, critical: true, guard: egressGuard, fn: updateGold });
+scheduleCadence({ name: "crypto-rotation", market: "crypto", openMs: CADENCE_B["crypto-alt"].fetchMs, closedMs: CADENCE_B["crypto-alt"].fetchMs, guard: egressGuard, fn: updateCrypto });
+// Legacy USD/EGP pair rotation stays 2 h (Alpha Vantage quota in the
+// rotation); the catalog USD/EGP Yahoo pair refreshes at FX-pair cadence.
+scheduleCadence({ name: "fx-legacy", market: "fx", openMs: 2 * 3600 * 1000, closedMs: 6 * 3600 * 1000, guard: egressGuard, fn: () => updateFX("USD", "EGP") });
+// Catalog Yahoo classes, one scheduler per (class, market): pgm / energy /
+// industrial-Yahoo / indices 3 min in session, stocks 5 min in their own
+// exchange session (Tadawul/EGX Sun-Thu included), FX pairs 5 min, crypto
+// alts 3 min 24/7, coal 10 min. Agri runs on ET snapshot times below.
+{
+  const groups = new Map();
+  for (const c of CATALOG) {
+    if (!c.yahoo || c.live === false) continue;
+    const { cls, market, critical } = classFor(c);
+    if (cls === "agri" || cls === "pinksheet") continue;
+    const key = `${cls}:${market}`;
+    if (!groups.has(key)) groups.set(key, { cls, market, critical, syms: new Set() });
+    groups.get(key).syms.add(c.sym);
+  }
+  for (const [key, g] of groups) {
+    const cad = CADENCE_B[g.cls] || CADENCE_B.other;
+    scheduleCadence({
+      name: `catalog-${key}`, market: g.market, openMs: cad.fetchMs, closedMs: cad.closedMs,
+      critical: !!g.critical, guard: egressGuard,
+      fn: () => updateCatalogLive((c) => g.syms.has(c.sym)),
+    });
+  }
+}
+// Agriculture (B): 4 snapshots per US workday ET — 08:00 pre-Arab-evening,
+// then through settlement; source itself is 10-30 min delayed, labelled so.
+{
+  const done = new Set();
+  const agriTick = () => {
+    const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()).map((p) => [p.type, p.value]));
+    if (["Sat", "Sun"].includes(parts.weekday)) return;
+    const slot = ["08:00", "11:00", "13:00", "15:00"].find((t) => {
+      const [h, m] = t.split(":").map(Number);
+      const nowMin = Number(parts.hour) * 60 + Number(parts.minute);
+      return nowMin >= h * 60 + m && nowMin < h * 60 + m + 10;
+    });
+    if (!slot) return;
+    const key = `${parts.year}-${parts.month}-${parts.day} ${slot}`;
+    if (done.has(key)) return;
+    done.add(key);
+    updateCatalogLive((c) => classFor(c).cls === "agri").catch(() => {});
+  };
+  setInterval(agriTick, 5 * 60 * 1000).unref?.();
+  // Boot snapshot so agri is never empty after a restart.
+  updateCatalogLive((c) => classFor(c).cls === "agri").catch(() => {});
+}
+// Cross-source verification leg (B value spend): every 30 min in CME
+// session compare cached gold/silver/WTI against an independent Yahoo
+// futures quote; log + expose divergence, never overwrite the price.
+let lastCrossCheck = { at: 0, divergences: [] };
+async function crossCheck() {
+  const legs = [["GOLD", "GC=F"], ["SILVER", "SI=F"], ["WTI", "CL=F"]];
+  const divergences = [];
+  for (const [sym, tk] of legs) {
+    try {
+      const ref = await fromYahoo(tk);
+      const cur = cache.prices[sym]?.price;
+      if (ref && cur && Math.abs(ref - cur) / cur > 0.01) divergences.push(`${sym}: cached ${cur} vs cross-check ${ref} (${(((ref - cur) / cur) * 100).toFixed(2)}%)`);
+    } catch {}
+  }
+  lastCrossCheck = { at: Date.now(), divergences };
+  if (divergences.length) console.error(`[cross-check] ${divergences.join("; ")}`);
+}
+scheduleCadence({ name: "cross-check", market: "cme", openMs: 30 * 60 * 1000, closedMs: 6 * 3600 * 1000, guard: egressGuard, fn: crossCheck });
+// Cache warming (B value spend, in-process only, zero egress): keep the
+// overview/rates payloads rebuilt so first poll after idle is warm.
+setInterval(() => { getOverviewBody().catch(() => {}); ratesPayload(); }, 60 * 1000).unref?.();
 
 // start new loops
 startSLXLoop(); // every 5 minutes
 startSilverLoop(); // scrapers every 5 minutes + metals.dev every 8 hours
 startMetalsLoops(); // metals.dev scheduled every 22 hours
 
-// kick-off originals
-updateGold();
-updateSilver_originalRotation();
-updateCrypto();
-updateFX("USD", "EGP");
+// kick-off: cadence schedulers run their first tick immediately.
 updateEnergy();
 
 // ---------- history / chart / change endpoints ----------
@@ -1148,7 +1235,7 @@ app.use("/api", (req, res, next) => {
   });
   next();
 });
-app.get("/api/health", (req, res) => res.json({ ok: true, ts: Date.now(), lastUpdate: cache.lastUpdate, alerts: { fxTripwire: lastFxCheck, staleSeries: flatlineReport() } }));
+app.get("/api/health", (req, res) => res.json({ ok: true, ts: Date.now(), lastUpdate: cache.lastUpdate, egress: egressGuard.status(), crossCheck: lastCrossCheck, alerts: { fxTripwire: lastFxCheck, staleSeries: flatlineReport() } }));
 // Public freshness: every symbol's source and data age (no admin data exposed).
 // Transparency for users and answer engines: which prices are live, which are stale.
 app.get("/api/freshness", (req, res) => {
@@ -1264,7 +1351,7 @@ async function updateRates() {
   }
 }
 updateRates().then(() => updateIndustrial());
-setInterval(() => updateRates(), 60 * 60 * 1000);
+setInterval(() => updateRates(), CADENCE_B["fx-table"].fetchMs); // 3x/day; source table is daily
 // ---------- data-integrity: FX deviation tripwire ----------
 // The er-api table multiplies into every local price on ~38K pages and into
 // the paid /v1 API, yet updateRates() accepts any table that merely contains
@@ -1310,12 +1397,12 @@ async function checkFxTripwire(rates) {
   lastFxCheck = { at: Date.now(), breaches };
   if (breaches.length) console.error(`[fx-tripwire] accepted FX table deviates >1% from reference — ${breaches.join("; ")}`);
 }
-setInterval(() => updateIndustrial(), 3 * 60 * 60 * 1000);
+scheduleCadence({ name: "industrial-scrape", market: "cme", openMs: CADENCE_B["industrial-scrape"].fetchMs, closedMs: CADENCE_B["industrial-scrape"].closedMs, guard: egressGuard, fn: updateIndustrial });
 const runMonthly = () => loadMonthly({ bulkDaily, cache, saveCache }).catch((e) => console.warn("monthly update failed:", e.message || e));
 setTimeout(runMonthly, 20000);
 // Pink Sheet data changes monthly; a daily full-file refetch + DB rewrite
 // was pure egress. Weekly re-check (conditional GET makes it cheaper still).
-setInterval(runMonthly, 7 * 24 * 60 * 60 * 1000);
+setInterval(runMonthly, CADENCE_B.pinksheet.fetchMs); // every 6 days (B): catch the monthly release earlier
 // History backfill is automatic now: the coverage-driven scheduler sits
 // right below the manual /api/admin/backfill route and runs a heal pass on
 // boot and every 24 hours (thin symbols, stale tails, interior holes).

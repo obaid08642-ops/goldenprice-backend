@@ -157,8 +157,8 @@ if (page) {
     }
   }
 
-  // ---- poll cadence by asset class (owner order 2026-12-10) ----
-  // Fast classes poll every 15 s; slow classes every 15 min. The interval
+  // ---- poll cadence by asset class (cadence plan B, 2026-12-10) ----
+  // Intervals per class below. The interval
   // is a ceiling on staleness, never a promise of new data: the backend
   // refreshes gold/silver/crypto every 210 s (BTC/ETH stream at 15 s),
   // catalog Yahoo feeds every 15 min, industrial scrapes every 3 h and FX
@@ -166,11 +166,17 @@ if (page) {
   // genuinely different price. Unchanged polls revalidate to a 304
   // (strong ETag) and skip the repaint entirely, so the fast cadence
   // costs headers, not bandwidth (Render meters bytes, not requests).
-  const FAST_KINDS = new Set(["precious", "industrial", "energy", "crypto", "stock", "index"]);
-  const POLL_MS = boot.view === "rates" || boot.view === "calc" ? 300_000
-    : boot.view === "asset" && !FAST_KINDS.has(asset.kind) ? 900_000
-    : boot.view === "asset" ? 15_000
-    : 30_000; // home / markets / compare show fast classes in the ticker
+  // Cadence plan B poll intervals: precious/energy/crypto-alt 20 s,
+  // BTC/ETH 15 s (streamed), industrial/stock/index 30 s, FX pairs 2 min,
+  // coal 5 min, agri 15 min, rates/calc 60 min (source table is daily).
+  const POLL_MS = boot.view === "rates" || boot.view === "calc" ? 3_600_000
+    : boot.view !== "asset" ? 30_000 // home / markets / compare ticker
+    : asset.slug === "bitcoin" || asset.slug === "ethereum" ? 15_000
+    : asset.slug === "coal" ? 300_000
+    : asset.kind === "precious" || asset.kind === "energy" || asset.kind === "crypto" ? 20_000
+    : asset.kind === "industrial" || asset.kind === "stock" || asset.kind === "index" ? 30_000
+    : asset.kind === "forex" ? 120_000
+    : 900_000; // agri + monthly tail
   let pollDelay = POLL_MS; // grows on consecutive failures (backoff below)
 
   // ---- poll progress (F6): a thin bar under the hero fills across the
