@@ -42,9 +42,8 @@ if (c.electricity) faq.push([t(lang, "cs_faq2_q", { country: name }), t(lang, "c
 if (c.bigmac) faq.push([t(lang, "cs_faq3_q", { country: name }), t(lang, "cs_faq3_a", { country: name, price: new Intl.NumberFormat(loc, { style: "currency", currency: c.bigmac.cur, maximumFractionDigits: 2 }).format(c.bigmac.local), usd: usd(c.bigmac.usd), date: c.bigmac.date })]);
 faq.push([t(lang, "cs_faq4_q"), t(lang, "cs_faq4_a")]);
 // Palm-oil is a tail asset (no per-country asset page), so Indonesia's
-// administered Minyakita ceiling notice renders here, on the costs page.
-const palmNotice = adminNoticeFor("palm-oil", country.code);
-const palmHtml = palmNotice ? renderAdminNotice({ lang, country, asset: ASSETS.find((x) => x.slug === "palm-oil")!, unit: "ton", data, retail: null, notice: palmNotice }) : "";
+// administered tail-asset notices (palm-oil, urea, dap) render here, on the costs page.
+const tailNotices = ["palm-oil", "urea", "dap"].map((slug) => { const notice = adminNoticeFor(slug, country.code); const asset = ASSETS.find((x) => x.slug === slug); return notice && asset ? { slug, html: renderAdminNotice({ lang, country, asset, unit: "ton", data, retail: null, notice }) } : null; }).filter(Boolean);
 const siteRoot = (Astro.site?.toString() ?? "").replace(/\/$/, "");
 const pageUrl = siteRoot + url(lang, country.code, "costs");
 // dateModified must be a full ISO day (YYYY-MM-DD): electricity "period"
@@ -76,7 +75,7 @@ const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: ti
     {c.bigmac && <section class="card"><h2>{t(lang, "bigmac_h")}</h2>
       <div class="big">{new Intl.NumberFormat(loc, { style: "currency", currency: c.bigmac.cur, maximumFractionDigits: 2 }).format(c.bigmac.local)} <span class="k">≈ {usd(c.bigmac.usd)}</span></div><p class="k">{t(lang, "bigmac_note", { country: name })}</p>
       <div class="k small">{t(lang, "costs_asof", { date: c.bigmac.date })} · {t(lang, "costs_source", { src: "The Economist Big Mac index (CC BY 4.0)" })}</div></section>}
-    {palmHtml && <div class="stack" id="palm-oil" set:html={palmHtml} />}
+    {tailNotices.map((n) => <div class="stack" id={n.slug} set:html={n.html} />)}
     <section class="card faq"><h2>{t(lang, "faq_title")}</h2>
       {faq.map(([q, ans]) => <details><summary>{q}</summary><p>{ans}</p></details>)}
     </section>
