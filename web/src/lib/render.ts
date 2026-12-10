@@ -7,6 +7,7 @@ import { GOLD_ESTIMATE_BASIS, type Retail } from "../data/retail";
 import type { Costs } from "../data/costs";
 import type { GoldPremium } from "../data/gold-premium";
 import type { AdminNotice } from "../data/admin-notices";
+import type { Disclosure } from "../data/disclosures";
 import { COINS } from "../data/coins";
 import { assetLabel, contentOf, kwOf, t } from "../i18n/ui";
 import { countryName, currencyName, fmt, pct } from "./format";
@@ -14,7 +15,7 @@ import { adSlotHtml } from "./ads";
 import { assetHref, brandName, url } from "./paths";
 import type { Data } from "./api";
 
-export interface Ctx { lang: Lang; country: Country; asset: Asset; unit: string; data: Data; retail: Retail | null; fuel?: Costs["fuel"] | null; gp?: GoldPremium | null; notice?: AdminNotice | null; heroHref?: string }
+export interface Ctx { lang: Lang; country: Country; asset: Asset; unit: string; data: Data; retail: Retail | null; fuel?: Costs["fuel"] | null; gp?: GoldPremium | null; notice?: AdminNotice | null; disclosure?: Disclosure | null; heroHref?: string }
 const UNIT_KEY: Record<string, string> = { gram: "u_gram", ounce: "u_ounce", kilo: "u_kilo", tola: "u_tola", g10: "u_g10", ton: "u_ton", lb: "u_lb", share: "u_share", rate: "u_rate", mbf: "u_mbf", barrel: "u_barrel", mmbtu: "u_mmbtu", gallon: "u_gallon", litre: "u_litre", bushel: "u_bushel", cwt: "u_cwt", quintal: "u_quintal", ardeb: "u_ardeb", coin: "u_coin", point: "u_point" };
 export const assetName = (lang: Lang, a: Asset) => assetLabel(lang, a.slug, a.name);
 export const unitLabel = (lang: Lang, unit: string) => t(lang, UNIT_KEY[unit] ?? "u_coin");
@@ -380,8 +381,40 @@ export function renderGoldPremium(c: Ctx) {
       : `${fmt(lang, r.min)}–${fmt(lang, r.max)} ${gp.cur}${r.unit === "per_tola" ? " / tola" : ` / ${t(lang, "u_gram")}`}`;
     note += ` ${t(lang, "gp_range", { term, range })}`;
   }
+  if (gp.wedge) note += ` ${t(lang, "gp_wedge", { why: lang === "ar" && gp.wedge.whyAr ? gp.wedge.whyAr : gp.wedge.why, date: gp.wedge.date, src: gp.wedge.src })}`;
   note += ` ${t(lang, "costs_asof", { date: gp.date })} · ${t(lang, "costs_source", { src: gp.src })}`;
   return `<section class="card"><h2>${t(lang, "gp_title", { country: countryName(lang, country.code) })}</h2><div class="tbl"><table class="ptbl"><thead><tr><th>${t(lang, "karat")}</th><th class="n">${t(lang, "gp_board")} · ${country.cur}</th><th class="n">${t(lang, "global_price")} · ${country.cur}</th><th class="n">${t(lang, "gp_diff")} · ${country.cur}</th></tr></thead><tbody>${rows}</tbody></table></div><div class="k small">${note}</div></section>`;
+}
+
+/** Other metals on the same publisher board as the gold board (e.g. IBJA
+    silver 999 per kg): observed board figure beside the spot-derived price
+    in the same unit, with the difference. Excludes GST/making charges. */
+export function renderMetalBoard(c: Ctx) {
+  const { lang, country, asset, gp } = c;
+  const metal = asset.sym === "SILVER" ? "silver" : asset.sym === "PLATINUM" ? "platinum" : null;
+  if (!metal || !gp?.metals?.[metal]) return "";
+  const mb = gp.metals[metal];
+  const unit = mb.unit === "kg" ? "kilo" : mb.unit === "10g" ? "g10" : "gram";
+  const spot = local(c, asset, unit);
+  if (spot == null) return "";
+  const board = (mb.price / (c.data.rates[gp.cur] ?? NaN)) * (c.data.rates[country.cur] ?? 1);
+  if (!Number.isFinite(board)) return "";
+  const diff = board - spot, pctv = spot ? (diff / spot) * 100 : 0;
+  const unitLbl = unitLabel(lang, unit);
+  const note = `${t(lang, "mb_note", { unit: unitLbl })} ${t(lang, "costs_asof", { date: mb.date ?? gp.date })} · ${t(lang, "costs_source", { src: gp.src })}`;
+  return `<section class="card"><h2>${t(lang, "mb_title", { metal: assetName(lang, asset), country: countryName(lang, country.code) })}</h2><div class="tbl"><table class="ptbl"><thead><tr><th>${mb.purity}</th><th class="n">${t(lang, "gp_board")} · ${country.cur}</th><th class="n">${t(lang, "global_price")} · ${country.cur}</th><th class="n">${t(lang, "gp_diff")} · ${country.cur}</th></tr></thead><tbody><tr><td>${unitLbl}</td><td class="n">${fmt(lang, board)}</td><td class="n">${fmt(lang, spot)}</td><td class="n">${diff >= 0 ? "+" : "−"}${fmt(lang, Math.abs(diff))} (${diff >= 0 ? "+" : "−"}${fmt(lang, Math.abs(pctv), 1)}%)</td></tr></tbody></table></div><div class="k small">${note}</div></section>`;
+}
+
+/** Parallel-market / P2P disclosure note (data/disclosures.json): where a
+    parallel rate exists but publishing a live number is illegal, unsafe or
+    unsourceable, the page says so plainly instead of implying the official
+    rate is the only rate. No parallel figure is ever rendered here. */
+export function renderDisclosure(c: Ctx) {
+  const { lang, country, disclosure: d } = c;
+  if (!d) return "";
+  const body = lang === "ar" && d.bodyAr ? d.bodyAr : d.body;
+  const figs = d.figures?.length ? `<div class="tbl"><table><tbody>${d.figures.map((f) => `<tr><td>${f.label}</td><td class="n">${fmt(lang, f.value)} ${f.cur}</td></tr>`).join("")}</tbody></table></div>` : "";
+  return `<section class="card"><h2>${t(lang, "disc_h", { country: countryName(lang, country.code) })}</h2><p>${body}</p>${figs}<div class="k small">${t(lang, "costs_asof", { date: d.date })} · ${t(lang, "costs_source", { src: d.src })}</div></section>`;
 }
 
 /** Administered-price notice (data/admin-notices/<slug>-<CC>.json): the
@@ -394,7 +427,7 @@ export function renderAdminNotice(c: Ctx) {
   const { lang, country, asset, notice: n } = c;
   if (!n) return "";
   const label = lang === "ar" && n.labelAr ? n.labelAr : n.label;
-  const unit = n.unit.startsWith("bag") ? `${n.kgPerUnit} kg bag` : n.unit === "litre" ? t(lang, "per_litre") : unitLabel(lang, n.unit);
+  const unit = n.unit.startsWith("bag") ? `${n.kgPerUnit} kg bag` : n.unit === "litre" ? t(lang, "per_litre") : n.unit.startsWith("bushel") ? unitLabel(lang, "bushel") : unitLabel(lang, n.unit);
   const price = n.valueMax != null && n.valueMax !== n.value ? `${fmt(lang, n.value)}–${fmt(lang, n.valueMax)}` : fmt(lang, n.value);
   const line = t(lang, "an_line", { label, price, cur: n.cur, unit, season: n.season, src: n.src, date: n.date });
   // per-tonne equivalent in the page currency, exact kg conversion only
