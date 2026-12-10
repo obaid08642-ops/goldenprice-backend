@@ -22,6 +22,14 @@ const MAX_ENTRIES = 64;
 const MAX_BODY = 1_500_000; // chars; larger bodies are never cached
 const validators = new Map(); // url -> { etag, lastModified, body }
 
+// Bandwidth guardrail hook (cadence plan B): server.js registers a recorder
+// so every upstream body counts towards the monthly egress projection.
+// Body length is pre-compression, i.e. conservative (over-counts vs the
+// gzipped wire bytes Render meters) — the guard errs towards slowing early.
+let egressRecorder = null;
+export function setEgressRecorder(fn) { egressRecorder = fn; }
+function recordEgress(bytes) { try { egressRecorder?.(bytes, "upstream"); } catch {} }
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function remember(url, etag, lastModified, body) {
@@ -43,13 +51,14 @@ export async function fetchTextCached(url, opts = {}, retries = 1, fetchFn = fet
       if (hit?.etag) headers["If-None-Match"] = hit.etag;
       if (hit?.lastModified) headers["If-Modified-Since"] = hit.lastModified;
       const r = await fetchFn(url, { ...opts, headers });
-      if (r.status === 304 && hit) return hit.body;
+      if (r.status === 304 && hit) { recordEgress(512); return hit.body; } // headers only
       if (!r.ok) {
         const err = new Error(`HTTP ${r.status}`);
         err.status = r.status;
         throw err;
       }
       const body = await r.text();
+      recordEgress(body.length);
       remember(url, r.headers.get("etag"), r.headers.get("last-modified"), body);
       return body;
     } catch (err) {
