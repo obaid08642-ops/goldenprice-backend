@@ -1,8 +1,10 @@
 // Partner (affiliate) placements — owner-managed configuration.
 //
 // Design rules (monetisation reports 2026-12-10):
-// - Everything ships OFF with empty partner IDs/links. Nothing renders
-//   publicly until the owner enters a real partner link AND enables the
+// - TradingView ships ON with the owner-supplied affiliate link
+//   (2026-12-11); every other partner ships OFF with empty links.
+//   Nothing else renders publicly until the owner enters a real
+//   partner link AND enables the
 //   placement in the admin dashboard. No fake IDs, no placeholder cards.
 // - Density: at most ONE primary partner card (under the chart) plus ONE
 //   small secondary button lower on the page, never adjacent to an
@@ -40,17 +42,21 @@ export const DEFAULT_PLACEMENTS = {
   tradable: { primary: "tradingview", secondary: "" },
   gold: { primary: "bullionvault", secondary: "tradingview" },
   fx: { primary: "wise", secondary: "tradingview" },
-  crypto: { primary: "ledger", secondary: "tradingview" },
+  crypto: { primary: "tradingview", secondary: "ledger" },
   stock: { primary: "stockanalysis", secondary: "tradingview" },
 };
 
+export const TRADINGVIEW_AFFILIATE_LINK = "https://www.tradingview.com/?aff_id=1177360";
+
 export function defaultPartnerConfig() {
   return {
-    enabled: false, // master switch — OFF until owner turns it on
+    enabled: true, // master switch ON: TradingView affiliate live (owner 2026-12-11)
     disclosure: { ...DEFAULT_DISCLOSURE },
     placements: structuredClone(DEFAULT_PLACEMENTS),
     partners: Object.fromEntries(
-      PARTNER_REGISTRY.map((p) => [p.id, { enabled: false, link: "" }]),
+      PARTNER_REGISTRY.map((p) => [p.id, p.id === "tradingview"
+        ? { enabled: true, link: TRADINGVIEW_AFFILIATE_LINK }
+        : { enabled: false, link: "" }]),
     ),
   };
 }

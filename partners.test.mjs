@@ -2,8 +2,14 @@
 import assert from "node:assert";
 import { defaultPartnerConfig, sanitizePartnerConfig, publicPartnerConfig, partnerPageType } from "./partners.js";
 
-// Ships OFF: nothing public by default.
-assert.equal(publicPartnerConfig(defaultPartnerConfig()).enabled, false);
+// Ships with TradingView ON (owner affiliate link), everything else OFF.
+const defPub = publicPartnerConfig(defaultPartnerConfig());
+assert.equal(defPub.enabled, true);
+assert.deepEqual(Object.keys(defPub.partners), ["tradingview"]);
+assert.equal(defPub.partners.tradingview.link, "https://www.tradingview.com/?aff_id=1177360");
+assert.equal(defPub.placements.tradable.primary, "tradingview");
+assert.equal(defPub.placements.crypto.primary, "tradingview");
+assert.ok(defPub.disclosure.ar.includes("رابط شريك"));
 
 // Enabled partner without a link stays off and is reported.
 let { config, errors } = sanitizePartnerConfig({ enabled: true, partners: { tradingview: { enabled: true, link: "" } } });
