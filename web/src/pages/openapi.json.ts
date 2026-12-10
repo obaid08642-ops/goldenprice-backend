@@ -18,7 +18,7 @@ export function GET() {
         Chart: { type: "object", properties: { symbol: { type: "string" }, source: { type: "string" }, data: { type: "array", items: { type: "object", properties: { date: { type: "string" }, value: { type: "number" } } } } } },
         Rates: { type: "object", properties: { base: { type: "string", example: "USD" }, rates: { type: "object", additionalProperties: { type: "number" } }, updated: { type: "number" } } },
         Usage: { type: "object", properties: { plan: { type: "string" }, scopes: { type: "array", items: { type: "string" } }, usedToday: { type: "integer" }, dailyLimit: { type: "integer" }, usedThisMonth: { type: ["integer", "null"] }, monthlyLimit: { type: ["integer", "null"] }, perMinute: { type: "integer" }, expiresAt: { type: ["string", "null"] } } },
-        Plans: { type: "object", additionalProperties: { type: "object", properties: { name: { type: "string" }, price: { type: "number" }, daily: { type: "integer" }, monthly: { type: ["integer", "null"] }, perMin: { type: "integer" }, freshnessSec: { type: "integer" } } } },
+        Plans: { type: "object", additionalProperties: { type: "object", properties: { name: { type: "string" }, price: { type: "number" }, daily: { type: "integer" }, monthly: { type: ["integer", "null"] }, perMin: { type: "integer" }, freshnessSec: { type: "integer", description: "Cache-Control max-age (seconds) sent with /v1 responses for this plan. Not a data-age guarantee: no plan offers tick-by-tick data or a guaranteed maximum data age; each response carries its update time." } } } },
       },
     },
     security: key,
