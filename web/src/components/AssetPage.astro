@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import AdSlot from "./AdSlot.astro";
+import PartnerCard from "./PartnerCard.astro";
 import "../i18n/load";
 import { ASSETS, CORE, KINDS, defaultUnitFor, hasFx, perUnit, type Asset } from "../data/assets";
 import { COUNTRIES, langsFor, allLangsFor, type Country } from "../data/countries";
@@ -88,6 +89,7 @@ const a1For = (u: string, label: string) => t(lang, a1Key, { a: aName, country: 
 const isIdx = a.kind === "index";
 
 const isFx = a.kind === "forex";
+const partnerPageType = (a.sym === "GOLD" || a.sym === "SILVER") ? "gold" : a.kind === "crypto" ? "crypto" : isFx ? "fx" : (a.kind === "stock" || isIdx) ? "stock" : "tradable";
 let title = view === "asset" ? (tail ? t(lang, "tail_title", { a: aName }) : isIdx ? t(lang, "title_idx", { a: aName, country: cn }) : t(lang, "title", { a: aName, country: cn, u: uName, cur: country.cur })) : view === "markets" || view === "home" ? t(lang, "list_title", { country: cn }) : view === "rates" ? t(lang, "rates_page_title", { country: cn }) : view === "compare" ? t(lang, "cmp_page_title", { country: cn }) : t(lang, "calc_page_title", { country: cn });
 let description = view === "asset" ? (tail ? t(lang, "tail_desc", { a: aName }) : isIdx ? t(lang, "desc_idx", { a: aName }) : t(lang, "desc", { a: aName, country: cn, cur: country.cur })) : view === "markets" || view === "home" ? t(lang, "list_desc", { country: cn, cur: country.cur }) : view === "rates" ? t(lang, "rates_desc", { cur: country.cur }) : view === "compare" ? t(lang, "cmp_desc") : t(lang, "calc_page_desc", { cur: country.cur });
 // Some templates (index pages, compare) carry no {country} placeholder, which
@@ -380,6 +382,7 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
             <div class="fs-price" id="fs-price" aria-hidden="true"></div>
             <div class="chartfoot"><a href="https://www.tradingview.com/" target="_blank" rel="noopener">Chart by TradingView Lightweight Charts™</a></div>
           </div>
+          {view === "asset" && <PartnerCard pageType={partnerPageType} lang={lang} slot="primary" />}
           <div class="pollbar" id="pollbar" aria-hidden="true"><i></i></div>
         </section>
         {!isIdx && <aside class="side" id="side" set:html={renderSide(c)} />}
@@ -641,6 +644,8 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
       <section class="card" id="kw2-popular"><h2>{t(lang, "related_title")} · {aName}</h2>
         <div class="chipsrow">{popular.map((p) => <a class="chip2" href={popularHref}>{p}</a>)}</div></section>
     )}
+
+    {view === "asset" && <PartnerCard pageType={partnerPageType} lang={lang} slot="secondary" />}
 
     {faq.length > 0 && (
       <section class="card faq"><h2>{t(lang, "faq_title")}</h2>
