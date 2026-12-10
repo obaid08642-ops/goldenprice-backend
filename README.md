@@ -1,46 +1,45 @@
-# RadarPrice Backend
+# Radar Price Backend
 
-Hybrid backend for Gold, Silver, Crypto, Oil/Gas and 17 Metals with:
-- Rotating providers (TwelveData → MetalPriceAPI → TheStreetGold)
-- AlphaVantage for WTI/Brent/Natural Gas (rate-limited; updates every 6h)
-- CoinGecko for crypto
-- PancakeSwap for SilverX (set `SILVERX_CONTRACT`)
-- In-memory cache + Admin panel (manual overrides)
-- Admin UI: public/admin.html (served at /admin.html; nothing else in the repo is served statically)
+Backend for Radar Price (https://radarprice.org): live and historical
+prices for gold, silver, platinum-group and industrial metals, energy,
+agriculture, cryptocurrencies, stocks, indices and 166 currencies,
+served to the website, the key-gated `/v1` API and the MCP endpoint.
 
-## Deploy (Render)
-1) Create a new **Web Service** → connect this repo.
-2) Build command: (none) — Render installs automatically from `package.json`.
+Upstream data providers are never named in any public surface (owner
+rule, 2026-12-10): API payloads carry neutral source values only
+(`src: "radarprice"`, `provider: "Radar Price"`), and the source shown
+to users is the Radar Price database («المصدر: قاعدة بيانات رادار
+الأسعار»). Local administered/board prices keep their publisher name
+and date — that is the price-setter's identity, not our upstream.
+
+- In-memory price cache with validated write gates, daily history in
+  our own database, and an admin panel for manual overrides.
+- Admin UI: `public/admin.html` (served at `/admin.html`; nothing else
+  in the repo is served statically).
+
+## Deploy
+1) Create a web service connected to this repo.
+2) Build command: (none) — dependencies install from `package.json`.
 3) Start command: `node server.js`
-4) Environment:
-   - `PORT` = 10000
-   - `ADMIN_TOKEN` = a strong secret
-   - `TWELVEDATA_KEY`, `METALPRICE_KEY`, `ALPHAVANTAGE_KEY`
-   - `SILVERX_CONTRACT` = BEP-20 address on PancakeSwap
-5) Open `https://your-app.onrender.com/admin.html`
+4) Environment: `PORT`, `ADMIN_TOKEN` (a strong secret), `DATABASE_URL`,
+   and the upstream API keys configured in the deployment environment
+   (never committed).
 
 ## Endpoints
-- `/` → health
-- `/api/status`
-- `/api/gold`
-- `/api/silver`
-- `/api/crypto/:symbol` (e.g. `bitcoin`, `ethereum`)
-- `/api/oilgas` (WTI, BRENT, NG)
-- `/api/metals` (bulk 17), `/api/metals/:code` (XAU,XAG,XPT,XPD,…)
-- `/api/silverx`
-- Admin:
-  - `POST /api/admin/set`  body: `{category, key?, value, source:"manual"}`  header: `Authorization: Bearer <ADMIN_TOKEN>`
-  - `POST /api/admin/refresh`  header: `Authorization: Bearer <ADMIN_TOKEN>`
-
-## Rotation
-- Providers rotate every **3 minutes** automatically.
-- Weekends: gold/silver keep cached values (no API spam).
+- `/api/overview` — every catalog price with status/freshness model
+- `/api/freshness`, `/api/status`, `/api/health`
+- `/api/sources` — per-asset Radar Price source registry (neutral)
+- `/api/rates` — 166 currency rates against USD
+- `/api/gold`, `/api/silver`, `/api/crypto`, `/api/metals`, `/api/energy`
+- `/v1/*` and `/mcp` — key-gated API for developers and AI agents
+  (see https://radarprice.org/en/developers/ and `/openapi.json`)
+- Admin (header `x-admin-token`):
+  - `POST /api/admin/set`  body: `{symbol, price, unit, force}`
+  - `POST /api/admin/refresh`
 
 ## Notes
-- MetalPriceAPI supports precious metals best (XAU/XAG/XPT/XPD).  
-  Industrial/rare metals are placeholders on free tiers and may return empty until a suitable API plan is added.
-
-## Environment
-- `DATABASE_URL` (Neon Postgres), `ADMIN_TOKEN` (required; admin is disabled without it, send as `x-admin-token`).
-- Optional email alerts for missing/stale prices: `RESEND_API_KEY`, `ALERT_EMAIL`.
-- `/api/admin/status` lists every tracked price with its age; manual entries are flagged stale after 48h.
+- Prices are indicative and may be delayed; every payload carries its
+  update time and data status.
+- Manual entries are flagged stale after 48h.
+- Optional email alerts for missing/stale prices are configured via
+  environment variables in the deployment.

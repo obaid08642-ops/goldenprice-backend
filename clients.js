@@ -1,8 +1,9 @@
 // API clients: request + manual approval (free), payment-activated paid plans, scopes, rate limits, /v1 endpoints, admin endpoints.
 // Nothing is activated without either an admin approval (free) or a verified payment webhook (paid).
 import crypto from "node:crypto";
-import { sql, dailyHistory, recordApiHit } from "./db.js";
-import { PLANS, KINDS, validateScopes, inScope } from "./plans.js";
+import { sql, dailyHistory, recordApiHit, recordApiBytes } from "./db.js";
+import { PLANS, KINDS, validateScopes, inScope, CREDIT_COSTS, creditCostFor, effectiveLimits, PLAN_CREDIT_EFFECTIVE_AT } from "./plans.js";
+import { checkCaps, pruneWindow, windowSum, gzipJson } from "./api-limits.js";
 import { TOOL_DEFS, validateArgs, searchCatalog, convertCurrencyAmount, convertQuantity, convertCatalogQuantity, priceInUnit, compareRows, sourceDescriptor, freshnessDescriptor, registryDescriptor } from "./mcp-tools.js";
 import { assetSource } from "./data-sources.js";
 import { LOCAL_COUNTRIES, loadLocalCountry, localCoverage } from "./local-data.js";
@@ -156,39 +157,56 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     } catch (e) { console.error("nowpayments ipn", e.message || e); res.status(500).end(); }
   });
 
-  // ---- /v1: key required, scopes and limits enforced ----
-  const keyCache = new Map(), minute = new Map(), dayMem = new Map(), monthMem = new Map();
-  setInterval(() => { for (const k of dayMem.keys()) if (!keyCache.has(k)) dayMem.delete(k); for (const k of monthMem.keys()) if (!keyCache.has(k)) monthMem.delete(k); for (const [k, v] of minute) if (!v.length || Date.now() - v[v.length - 1] > 120000) minute.delete(k); }, 3600 * 1000);
+  // ---- /v1: key required, scopes and credit limits enforced ----
+  // Limits are credits (plans.js): per-minute + daily-burst + monthly caps
+  // per key, an aggregate per-IP minute cap, and a monthly fair-use
+  // bandwidth cap on bytes actually sent. Responses are gzipped at origin.
+  app.use(["/v1", "/mcp"], gzipJson);
+  const keyCache = new Map(), minute = new Map(), ipMinute = new Map(), dayMem = new Map(), monthMem = new Map(), bytesMem = new Map();
+  const creditEffectiveAt = env.PLAN_CREDIT_EFFECTIVE_AT || PLAN_CREDIT_EFFECTIVE_AT;
+  setInterval(() => { for (const k of dayMem.keys()) if (!keyCache.has(k)) { dayMem.delete(k); monthMem.delete(k); bytesMem.delete(k); } for (const [k, v] of minute) if (!v.length || Date.now() - v[v.length - 1][0] > 120000) minute.delete(k); for (const [k, v] of ipMinute) if (!v.length || Date.now() - v[v.length - 1][0] > 120000) ipMinute.delete(k); }, 3600 * 1000);
   async function requireKey(req, res, next) {
     const key = String(req.headers["x-api-key"] || "");
     if (!/^gp_[0-9a-f]{36}$/.test(key)) return res.status(401).json({ error: "missing or invalid x-api-key" });
     let c = keyCache.get(key);
     if (!c || Date.now() - c.t > 60000) {
-      const r = sql ? await sql`SELECT id, plan, scopes, status, expires_at FROM api_clients WHERE api_key = ${key}`.catch(() => []) : [];
+      const r = sql ? await sql`SELECT id, plan, scopes, status, expires_at, approved_at FROM api_clients WHERE api_key = ${key}`.catch(() => []) : [];
       const row = r[0] || null;
-      // Day/month limits are enforced in memory but re-based on the persistent
-      // api_hits totals at every refresh, so a restart can no longer reset them.
-      let dayBase = 0, monthBase = 0;
+      // Day/month credit + byte totals are enforced in memory but re-based
+      // on the persistent api_hits totals at every refresh, so a restart
+      // can no longer reset them.
+      let dayBase = 0, monthBase = 0, bytesBase = 0;
       if (row && sql) {
-        const h = await sql`SELECT COALESCE(sum(hits) FILTER (WHERE day = CURRENT_DATE), 0)::int AS d, COALESCE(sum(hits), 0)::int AS m FROM api_hits WHERE client_id = ${row.id} AND day >= date_trunc('month', CURRENT_DATE)::date`.catch(() => []);
-        if (h.length) { dayBase = h[0].d; monthBase = h[0].m; }
+        const h = await sql`SELECT COALESCE(sum(credits) FILTER (WHERE day = CURRENT_DATE), 0)::bigint AS d, COALESCE(sum(credits), 0)::bigint AS m, COALESCE(sum(bytes), 0)::bigint AS b FROM api_hits WHERE client_id = ${row.id} AND day >= date_trunc('month', CURRENT_DATE)::date`.catch(() => []);
+        if (h.length) { dayBase = Number(h[0].d); monthBase = Number(h[0].m); bytesBase = Number(h[0].b); }
       }
-      c = { t: Date.now(), row, dayBase, monthBase }; keyCache.set(key, c);
-      dayMem.set(key, 0); monthMem.set(key, 0);
+      c = { t: Date.now(), row, dayBase, monthBase, bytesBase }; keyCache.set(key, c);
+      dayMem.set(key, 0); monthMem.set(key, 0); bytesMem.set(key, 0);
     }
     const row = c.row;
     if (!row || row.status !== "approved" || (row.expires_at && new Date(row.expires_at) < new Date())) return res.status(401).json({ error: "key not active (pending, expired or disabled)" });
-    const p = PLANS[row.plan] || PLANS.free, now0 = Date.now();
-    const m = (minute.get(key) || []).filter((t) => now0 - t < 60000);
-    if (m.length >= p.perMin) { minute.set(key, m); return res.status(429).json({ error: `rate limit: ${p.perMin} requests per minute on the ${p.name} plan` }); }
-    m.push(now0); minute.set(key, m);
-    const dn = (dayMem.get(key) || 0) + 1; dayMem.set(key, dn); const n = (c.dayBase || 0) + dn;
-    if (n > p.daily) return res.status(429).json({ error: `daily limit of ${p.daily} requests reached on the ${p.name} plan` });
-    let usedMonth = null;
-    if (p.monthly) { const mn = (monthMem.get(key) || 0) + 1; monthMem.set(key, mn); usedMonth = (c.monthBase || 0) + mn; if (usedMonth > p.monthly) return res.status(429).json({ error: `monthly limit of ${p.monthly} requests reached on the ${p.name} plan` }); }
-    res.set({ "X-Plan": p.name, "X-RateLimit-Limit-Day": String(p.daily), "X-RateLimit-Remaining-Day": String(p.daily - n), "Cache-Control": `private, max-age=${p.freshnessSec}` });
-    req.apiClient = { ...row, p, used: n, usedMonth };
-    recordApiHit(row.id).catch(() => {});
+    const p = effectiveLimits(row.plan, row.approved_at, creditEffectiveAt);
+    // Grandfathered paid keys keep legacy 1-per-request counting until
+    // renewal (plans.js) — weighted credits must not downgrade them.
+    const cost = p.grandfathered ? 1 : creditCostFor(req.path, req.body);
+    const now0 = Date.now(), ip = clientIp(req) || "unknown";
+    const m = pruneWindow(minute.get(key), now0), im = pruneWindow(ipMinute.get(ip), now0);
+    const used = { day: (c.dayBase || 0) + (dayMem.get(key) || 0), month: (c.monthBase || 0) + (monthMem.get(key) || 0), monthBytes: (c.bytesBase || 0) + (bytesMem.get(key) || 0) };
+    const verdict = checkCaps({ limits: p, cost, minuteUsed: windowSum(m, now0), ipMinuteUsed: windowSum(im, now0), used });
+    if (!verdict.ok) { minute.set(key, m); ipMinute.set(ip, im); return res.status(429).json({ error: verdict.error, limitScope: verdict.scope }); }
+    m.push([now0, cost]); minute.set(key, m);
+    im.push([now0, cost]); ipMinute.set(ip, im);
+    dayMem.set(key, (dayMem.get(key) || 0) + cost);
+    monthMem.set(key, (monthMem.get(key) || 0) + cost);
+    req.onApiBytes = (n) => { bytesMem.set(key, (bytesMem.get(key) || 0) + n); recordApiBytes(row.id, n).catch(() => {}); };
+    const bwCap = p.bandwidthMB ? p.bandwidthMB * 1024 * 1024 : null;
+    res.set({ "X-Plan": p.name, "X-Credits-Cost": String(cost),
+      "X-RateLimit-Limit-Day": String(p.daily), "X-RateLimit-Remaining-Day": String(Math.max(0, p.daily - used.day - cost)),
+      "X-RateLimit-Limit-Month": String(p.monthly), "X-RateLimit-Remaining-Month": String(Math.max(0, p.monthly - used.month - cost)),
+      ...(bwCap ? { "X-Bandwidth-Limit-Month": String(bwCap), "X-Bandwidth-Remaining-Month": String(Math.max(0, bwCap - used.monthBytes)) } : {}),
+      "Cache-Control": `private, max-age=${p.freshnessSec}` });
+    req.apiClient = { ...row, p, cost, used: used.day + cost, usedMonth: used.month + cost, usedBytesMonth: used.monthBytes };
+    recordApiHit(row.id, cost).catch(() => {});
     next();
   }
   // Shared-snapshot cache: identical queries inside the TTL ride the one
@@ -218,17 +236,24 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
       return { symbol: sym, kind: c.kind, data: rows.map(({ date, value, open, high, low }) => ({ date, value, open, high, low })) };
     });
   });
-  const ratesRoute = (req, res) => serveSnapshot(snap, req, res, "rates", 60000, async () => {
+  // Neutral source (owner rule) is baked into the snapshot body itself,
+  // so the cached payload can never carry the upstream host name. Both
+  // routes share the one "rates" snapshot entry; each builder states the
+  // neutral source explicitly (check-source-names counts the surfaces).
+  app.get("/v1/rates", requireKey, (req, res) => serveSnapshot(snap, req, res, "rates", 60000, async () => {
     const r = getRates();
     if (!r.updated) throw { status: 503, error: "rates not ready" };
-    return r;
-  });
-  app.get("/v1/rates", requireKey, ratesRoute);
+    return { ...r, source: "Radar Price" };
+  }));
   // Same payload under the name developers look for first: the full
   // 166-currency USD basket, same key gate and plan limits as /v1/rates.
-  app.get("/v1/currencies", requireKey, ratesRoute);
+  app.get("/v1/currencies", requireKey, (req, res) => serveSnapshot(snap, req, res, "rates", 60000, async () => {
+    const r = getRates();
+    if (!r.updated) throw { status: 503, error: "rates not ready" };
+    return { ...r, source: "Radar Price" };
+  }));
   app.get("/v1/symbols", requireKey, (req, res) => serveSnapshot(snap, req, res, `symbols|${scopeKey(req)}`, 3600000, async () => ({ symbols: CATALOG.map((c) => ({ symbol: c.sym, name: c.name, kind: c.kind, inScope: inScope(req.apiClient.scopes, c) })) })));
-  app.get("/v1/usage", requireKey, (req, res) => res.json({ plan: req.apiClient.plan, scopes: req.apiClient.scopes, usedToday: req.apiClient.used, dailyLimit: req.apiClient.p.daily, usedThisMonth: req.apiClient.usedMonth, monthlyLimit: req.apiClient.p.monthly || null, perMinute: req.apiClient.p.perMin, expiresAt: req.apiClient.expires_at }));
+  app.get("/v1/usage", requireKey, (req, res) => res.json({ plan: req.apiClient.plan, scopes: req.apiClient.scopes, unit: "credits", creditCosts: CREDIT_COSTS, grandfathered: !!req.apiClient.p.grandfathered, usedToday: req.apiClient.used, dailyBurstLimit: req.apiClient.p.daily, usedThisMonth: req.apiClient.usedMonth, monthlyLimit: req.apiClient.p.monthly || null, perMinute: req.apiClient.p.perMin, bandwidthUsedBytesThisMonth: req.apiClient.usedBytesMonth, bandwidthLimitMB: req.apiClient.p.bandwidthMB, expiresAt: req.apiClient.expires_at }));
   app.get("/v1/price/:sym", requireKey, async (req, res) => {
     const sym = String(req.params.sym).toUpperCase(), c = BY_SYM[sym];
     if (!c) return res.status(404).json({ error: "unknown symbol" });
@@ -281,7 +306,7 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
       case "get_rates": {
         const r = getRates();
         if (!r.updated) throw mcpErr(-32000, "rates not ready");
-        return r;
+        return { ...r, source: "Radar Price" }; // upstream host never exposed (owner rule)
       }
       case "get_prices": {
         const body = await getOverview(), items = {};
@@ -424,5 +449,5 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
       });
     } catch (e) { console.error("local history error", e.message || e); res.status(503).json({ error: "storage unavailable" }); }
   });
-  app.get("/v1/plans", (req, res) => res.json({ plans: PLANS, categories: KINDS, providers: { card: !!(env.PAYPAL_CLIENT_ID && env.PAYPAL_CLIENT_SECRET), crypto: !!(env.NOWPAYMENTS_API_KEY && env.NOWPAYMENTS_IPN_SECRET) } }));
+  app.get("/v1/plans", (req, res) => res.json({ plans: PLANS, unit: "credits", creditCosts: CREDIT_COSTS, dailyIsBurst: true, creditEffectiveAt, grandfathering: "Paid keys approved before creditEffectiveAt keep legacy 1-per-request counting and the higher of the old/new caps, with no bandwidth cap, until their first renewal after that date.", categories: KINDS, providers: { card: !!(env.PAYPAL_CLIENT_ID && env.PAYPAL_CLIENT_SECRET), crypto: !!(env.NOWPAYMENTS_API_KEY && env.NOWPAYMENTS_IPN_SECRET) } }));
 }
