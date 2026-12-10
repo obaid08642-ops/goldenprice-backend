@@ -117,7 +117,7 @@ export function mapSiteLang(code, langs = siteLangs()) {
 // ---------- bot UI strings (compact dictionary; EN fallback) ----------
 const UI = {
   en: {
-    help: "👋 Welcome to <b>Radar Price</b> — live gold, silver, metals, crypto and forex prices in 219 countries.\n\n<b>Commands</b>\n/price gold — any asset (e.g. /price bitcoin, /price copper eg)\n/gold [country] — gold by karat, e.g. /gold sa\n/silver [country]\n/country eg — set your country\n/lang ar — set your language\n/help — this menu\n/alert gold above 3000 — one-shot price alert · /alerts — your alerts · /unalert 3 — remove an alert\n/localalert sa petrol95 — alert when a local price changes (fuel, gold board) · /localalert eg bar10g above 70000 — bar estimate threshold · /localalerts — your local alerts\n\nYou can also just type an asset name, e.g. <i>bitcoin</i>.\n/menu — browse every asset by category",
+    help: "👋 Welcome to <b>Radar Price</b> — live gold, silver, metals, crypto and forex prices in 215 countries.\n\n<b>Commands</b>\n/price gold — any asset (e.g. /price bitcoin, /price copper eg)\n/gold [country] — gold by karat, e.g. /gold sa\n/silver [country]\n/country eg — set your country\n/lang ar — set your language\n/help — this menu\n/alert gold above 3000 — one-shot price alert · /alerts — your alerts · /unalert 3 — remove an alert\n/localalert sa petrol95 — alert when a local price changes (fuel, gold board) · /localalert eg bar10g above 70000 — bar estimate threshold · /localalerts — your local alerts\n\nYou can also just type an asset name, e.g. <i>bitcoin</i>.\n/menu — browse every asset by category",
     unavailable: "⏳ That price is not available right now — please try again in a few minutes.",
     unknown: "I couldn't find “{q}”. Try /price gold, /price bitcoin or /price copper.",
     usage: "Usage: /price &lt;asset&gt; [country] — e.g. /price gold eg",
@@ -155,7 +155,7 @@ const UI = {
     menu_back: "« Categories", menu_refresh: "🔄 Refresh", menu_open_site: "🌐 Open on site",
   },
   ar: {
-    help: "👋 أهلاً بك في <b>رادار الأسعار</b> — أسعار مباشرة للذهب والفضة والمعادن والعملات الرقمية والفوركس في 219 دولة.\n\n<b>الأوامر</b>\n/price gold — أي أصل (مثال: /price bitcoin أو /price copper eg)\n/gold [الدولة] — الذهب بالعيارات، مثال: /gold sa\n/silver [الدولة]\n/country eg — تعيين دولتك\n/lang ar — تعيين اللغة\n/help — هذه القائمة\n/alert gold above 3000 — تنبيه سعر لمرة واحدة · /alerts — تنبيهاتك · /unalert 3 — حذف تنبيه\n/localalert sa petrol95 — تنبيه عند تغيّر سعر محلي (وقود، لوحة ذهب) · /localalert eg bar10g above 70000 — حدّ لسبيكة تقديرية · /localalerts — تنبيهاتك المحلية\n\nويمكنك كتابة اسم الأصل مباشرة، مثل <i>bitcoin</i>.\n/menu — تصفح كل الأصول حسب الفئة",
+    help: "👋 أهلاً بك في <b>رادار الأسعار</b> — أسعار مباشرة للذهب والفضة والمعادن والعملات الرقمية والفوركس في 215 دولة.\n\n<b>الأوامر</b>\n/price gold — أي أصل (مثال: /price bitcoin أو /price copper eg)\n/gold [الدولة] — الذهب بالعيارات، مثال: /gold sa\n/silver [الدولة]\n/country eg — تعيين دولتك\n/lang ar — تعيين اللغة\n/help — هذه القائمة\n/alert gold above 3000 — تنبيه سعر لمرة واحدة · /alerts — تنبيهاتك · /unalert 3 — حذف تنبيه\n/localalert sa petrol95 — تنبيه عند تغيّر سعر محلي (وقود، لوحة ذهب) · /localalert eg bar10g above 70000 — حدّ لسبيكة تقديرية · /localalerts — تنبيهاتك المحلية\n\nويمكنك كتابة اسم الأصل مباشرة، مثل <i>bitcoin</i>.\n/menu — تصفح كل الأصول حسب الفئة",
     unavailable: "⏳ هذا السعر غير متاح الآن — حاول مرة أخرى بعد دقائق.",
     unknown: "لم أجد «{q}». جرّب /price gold أو /price bitcoin أو /price copper.",
     usage: "الاستخدام: /price &lt;الأصل&gt; [الدولة] — مثال: /price gold eg",
@@ -193,7 +193,7 @@ const UI = {
     menu_back: "« الفئات", menu_refresh: "🔄 تحديث", menu_open_site: "🌐 على الموقع",
   },
   es: {
-    help: "👋 Bienvenido a <b>Radar Price</b>: precios en vivo de oro, plata, metales, criptomonedas y divisas en 219 países.\n\n<b>Comandos</b>\n/price gold — cualquier activo (p. ej. /price bitcoin, /price copper eg)\n/gold [país] — oro por quilates, p. ej. /gold sa\n/silver [país]\n/country eg — define tu país\n/lang es — define el idioma\n/help — este menú\n/alert gold above 3000 — alerta de precio única · /alerts — tus alertas · /unalert 3 — eliminar una alerta",
+    help: "👋 Bienvenido a <b>Radar Price</b>: precios en vivo de oro, plata, metales, criptomonedas y divisas en 215 países.\n\n<b>Comandos</b>\n/price gold — cualquier activo (p. ej. /price bitcoin, /price copper eg)\n/gold [país] — oro por quilates, p. ej. /gold sa\n/silver [país]\n/country eg — define tu país\n/lang es — define el idioma\n/help — este menú\n/alert gold above 3000 — alerta de precio única · /alerts — tus alertas · /unalert 3 — eliminar una alerta",
     unavailable: "⏳ Ese precio no está disponible ahora; inténtalo en unos minutos.",
     unknown: "No encontré «{q}». Prueba /price gold, /price bitcoin o /price copper.",
     usage: "Uso: /price &lt;activo&gt; [país] — p. ej. /price gold eg",
@@ -218,7 +218,7 @@ const UI = {
     delayed: "⏳ Este precio puede estar retrasado.",
   },
   tr: {
-    help: "👋 <b>Radar Price</b>'a hoş geldiniz — 219 ülkede canlı altın, gümüş, metal, kripto ve döviz fiyatları.\n\n<b>Komutlar</b>\n/price gold — herhangi bir varlık (örn. /price bitcoin, /price copper eg)\n/gold [ülke] — ayara göre altın, örn. /gold sa\n/silver [ülke]\n/country eg — ülkenizi ayarlayın\n/lang tr — dili ayarlayın\n/help — bu menü\n/alert gold above 3000 — tek seferlik fiyat alarmı · /alerts — alarmlarınız · /unalert 3 — bir alarmı silin",
+    help: "👋 <b>Radar Price</b>'a hoş geldiniz — 215 ülkede canlı altın, gümüş, metal, kripto ve döviz fiyatları.\n\n<b>Komutlar</b>\n/price gold — herhangi bir varlık (örn. /price bitcoin, /price copper eg)\n/gold [ülke] — ayara göre altın, örn. /gold sa\n/silver [ülke]\n/country eg — ülkenizi ayarlayın\n/lang tr — dili ayarlayın\n/help — bu menü\n/alert gold above 3000 — tek seferlik fiyat alarmı · /alerts — alarmlarınız · /unalert 3 — bir alarmı silin",
     unavailable: "⏳ Bu fiyat şu anda mevcut değil; birkaç dakika sonra tekrar deneyin.",
     unknown: "«{q}» bulunamadı. /price gold, /price bitcoin veya /price copper deneyin.",
     usage: "Kullanım: /price &lt;varlık&gt; [ülke] — örn. /price gold eg",
@@ -243,7 +243,7 @@ const UI = {
     delayed: "⏳ Bu fiyat gecikmeli olabilir.",
   },
   id: {
-    help: "👋 Selamat datang di <b>Radar Price</b> — harga emas, perak, logam, kripto, dan valas secara langsung di 219 negara.\n\n<b>Perintah</b>\n/price gold — aset apa pun (mis. /price bitcoin, /price copper eg)\n/gold [negara] — emas per karat, mis. /gold sa\n/silver [negara]\n/country id — atur negara Anda\n/lang id — atur bahasa\n/help — menu ini\n/alert gold above 3000 — pengingat harga sekali pakai · /alerts — pengingat Anda · /unalert 3 — hapus satu pengingat",
+    help: "👋 Selamat datang di <b>Radar Price</b> — harga emas, perak, logam, kripto, dan valas secara langsung di 215 negara.\n\n<b>Perintah</b>\n/price gold — aset apa pun (mis. /price bitcoin, /price copper eg)\n/gold [negara] — emas per karat, mis. /gold sa\n/silver [negara]\n/country id — atur negara Anda\n/lang id — atur bahasa\n/help — menu ini\n/alert gold above 3000 — pengingat harga sekali pakai · /alerts — pengingat Anda · /unalert 3 — hapus satu pengingat",
     unavailable: "⏳ Harga itu belum tersedia saat ini — coba lagi dalam beberapa menit.",
     unknown: "Saya tidak menemukan «{q}». Coba /price gold, /price bitcoin, atau /price copper.",
     usage: "Format: /price &lt;aset&gt; [negara] — mis. /price gold eg",
@@ -268,7 +268,7 @@ const UI = {
     delayed: "⏳ Harga ini mungkin tertunda.",
   },
   hi: {
-    help: "👋 <b>Radar Price</b> में आपका स्वागत है — 219 देशों में सोना, चांदी, धातु, क्रिप्टो और फ़ॉरेक्स के लाइव दाम।\n\n<b>कमांड</b>\n/price gold — कोई भी एसेट (उदा. /price bitcoin या /price copper eg)\n/gold [देश] — कैरेट के अनुसार सोना, उदा. /gold sa\n/silver [देश]\n/country in — अपना देश सेट करें\n/lang hi — भाषा सेट करें\n/help — यह मेनू\n/alert gold above 3000 — एक बार का प्राइस अलर्ट · /alerts — आपके अलर्ट · /unalert 3 — एक अलर्ट हटाएँ",
+    help: "👋 <b>Radar Price</b> में आपका स्वागत है — 215 देशों में सोना, चांदी, धातु, क्रिप्टो और फ़ॉरेक्स के लाइव दाम।\n\n<b>कमांड</b>\n/price gold — कोई भी एसेट (उदा. /price bitcoin या /price copper eg)\n/gold [देश] — कैरेट के अनुसार सोना, उदा. /gold sa\n/silver [देश]\n/country in — अपना देश सेट करें\n/lang hi — भाषा सेट करें\n/help — यह मेनू\n/alert gold above 3000 — एक बार का प्राइस अलर्ट · /alerts — आपके अलर्ट · /unalert 3 — एक अलर्ट हटाएँ",
     unavailable: "⏳ यह दाम अभी उपलब्ध नहीं है — कुछ मिनट बाद फिर कोशिश करें।",
     unknown: "«{q}» नहीं मिला। /price gold, /price bitcoin या /price copper आज़माएँ।",
     usage: "उपयोग: /price &lt;एसेट&gt; [देश] — उदा. /price gold eg",
@@ -741,6 +741,42 @@ export function buildBriefCaption(texts, assetCount) {
   const body = texts.combined || `${texts.ar}\n\n➖ ➖ ➖\n\n${texts.en}`;
   const foot = assetCount ? `\n\n📊 +${assetCount} أصل تاني على الموقع\n📊 +${assetCount} more assets on the site` : "";
   return body.length + foot.length <= 1024 ? body + foot : body.slice(0, 1024 - foot.length) + foot;
+}
+
+// Caption for the channel brief VIDEO (POST /api/admin/telegram-video).
+// Owner rules: hashtags at the END of the caption, and AI disclosure in the
+// caption only (never burned into the video/cover). Both ship by default;
+// the caller may override them per post via caption extras:
+//   { captionExtra, hashtags, aiDisclosure }
+// - captionExtra: free text appended after the brief (before disclosure/tags)
+// - hashtags: string or array; replaces the default tag line. Pass "" or []
+//   to omit hashtags entirely.
+// - aiDisclosure: string replaces the default bilingual disclosure;
+//   pass false / "" to omit it (e.g. a non-AI video).
+// The footer (extra + disclosure + hashtags) is never truncated: the brief
+// body is trimmed to whatever leaves the footer intact within the caption
+// budget (1000 chars, the sendChannelVideo cap; Telegram allows 1024).
+export const VIDEO_CAPTION_LIMIT = 1000;
+export const DEFAULT_VIDEO_HASHTAGS = "#GoldPrice #Gold #Silver #أسعار_الذهب #الذهب #رادار_الأسعار";
+export const DEFAULT_AI_DISCLOSURE = "🤖 فيديو مُنشأ بالذكاء الاصطناعي · AI-generated video";
+export function buildVideoCaption(body, extras = {}) {
+  const e = extras && typeof extras === "object" ? extras : {};
+  const clean = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim();
+  const extra = clean(e.captionExtra).slice(0, 300);
+  let tags = DEFAULT_VIDEO_HASHTAGS;
+  if (e.hashtags !== undefined) {
+    const raw = Array.isArray(e.hashtags) ? e.hashtags.join(" ") : e.hashtags;
+    tags = clean(raw).slice(0, 200);
+  }
+  let disclosure = DEFAULT_AI_DISCLOSURE;
+  if (e.aiDisclosure !== undefined) disclosure = e.aiDisclosure === false ? "" : clean(e.aiDisclosure).slice(0, 200);
+  const foot = [extra, disclosure, tags].filter(Boolean).join("\n");
+  const text = String(body || "").trim();
+  if (!foot) return text.slice(0, VIDEO_CAPTION_LIMIT);
+  if (!text) return foot.slice(0, VIDEO_CAPTION_LIMIT);
+  const sep = "\n\n";
+  const room = VIDEO_CAPTION_LIMIT - sep.length - foot.length;
+  return (room > 0 ? text.slice(0, room).trimEnd() : "") + sep + foot;
 }
 
 // ---------- weekly channel report ----------
