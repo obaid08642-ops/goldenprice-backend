@@ -79,5 +79,22 @@ for (const f of files) {
     if (r.unit === "pct" && r.max > 60) errs.push(`${cc}.range: pct range implausibly wide`);
     if (r.date != null && (!/^\d{4}-\d{2}-\d{2}$/.test(r.date) || days(r.date) > 550 || days(r.date) < -2)) errs.push(`${cc}.range: date must be within the last 18 months`);
   }
+  const METAL_BAND = { silver: [0.2, 5], platinum: [5, 80] }; // USD per gram, wide
+  for (const [metal, mb] of Object.entries(x.metals || {})) {
+    if (!METAL_BAND[metal]) { errs.push(`${cc}.metals.${metal}: no plausibility band defined — add one deliberately`); continue; }
+    if (!["kg", "10g", "gram"].includes(mb.unit)) errs.push(`${cc}.metals.${metal}: unit must be kg|10g|gram`);
+    if (typeof mb.quote !== "string" || mb.quote.length < 20 || !numIn(mb.quote, mb.price)) errs.push(`${cc}.metals.${metal}: quote (20+ chars) must contain the figure ${mb.price}`);
+    const perGramUsd = usd(mb.price / (mb.unit === "kg" ? 1000 : mb.unit === "10g" ? 10 : 1), x.cur);
+    const [lo, hi] = METAL_BAND[metal];
+    if (!(perGramUsd > lo && perGramUsd < hi)) errs.push(`${cc}.metals.${metal}: ${mb.price} ${x.cur}/${mb.unit} = ${perGramUsd.toFixed(2)} USD/gram is implausible`);
+  }
+  const w = x.wedge;
+  if (w != null) {
+    if (!w.why || w.why.length < 20) errs.push(`${cc}.wedge: why must be a real explanation sentence`);
+    if (!/^https:\/\//.test(w.url || "") || BLOCK.test(w.url)) errs.push(`${cc}.wedge: url must be an https source (not an aggregator)`);
+    if (!w.src || BLOCK.test(w.src)) errs.push(`${cc}.wedge: src is required`);
+    if (typeof w.quote !== "string" || w.quote.length < 20) errs.push(`${cc}.wedge: quote (20+ chars) is required`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(w.date || "") || days(w.date) > 550 || days(w.date) < -2) errs.push(`${cc}.wedge: date must be within the last 18 months`);
+  }
 }
 console.log(errs.length ? "FAIL\n" + errs.join("\n") : `OK (${files.length} countries)`); process.exit(errs.length ? 1 : 0);

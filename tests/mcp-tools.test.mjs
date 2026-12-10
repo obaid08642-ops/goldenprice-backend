@@ -63,8 +63,8 @@ test("compareRows: ratios are relative to the first priced symbol", () => {
 test("sourceDescriptor: feed types come from catalog facts only", () => {
   const g = sourceDescriptor(GOLD, { src: "metals-dev" });
   assert.equal(g.feedType, "dedicated"); // live:false = a dedicated feed writes it
-  assert.equal(g.yahooTicker, "GC=F");
-  assert.equal(g.priceSource, "metals-dev");
+  assert.equal(g.benchmarkTicker, "GC=F");
+  assert.equal(g.priceSource, "Radar Price backend"); // upstream tag never exposed
   assert.equal(g.canonicalUnit, "ounce");
   assert.equal(sourceDescriptor(NICKEL, null).feedType, "manual");
 });
@@ -104,12 +104,12 @@ test("freshnessDescriptor: Phase 5 status + expected interval ride along (§16 d
 
 test("registryDescriptor: shapes the Phase 5 registry record, null-safe (§16 deepening)", () => {
   const reg = registryDescriptor(assetSource(GOLD));
-  assert.equal(reg.primarySource, "Twelve Data");
-  assert.equal(reg.backupSource, "Yahoo Finance");
-  assert.equal(reg.sourceUrl, "https://twelvedata.com");
-  assert.match(reg.updateFrequency, /Twelve Data/);
+  assert.equal(reg.primarySource, "Radar Price");
+  assert.equal(reg.backupSource, "Radar Price");
+  assert.equal(reg.sourceUrl, null);
+  assert.doesNotMatch(reg.updateFrequency, /Twelve|Yahoo|Kitco/);
   assert.ok(reg.licensing.length > 0);
   assert.ok(reg.transformation.length > 0);
-  assert.equal(registryDescriptor(assetSource(NICKEL)).backupSource, "Trading Economics (public page scrape)");
+  assert.equal(registryDescriptor(assetSource(NICKEL)).backupSource, "Radar Price");
   assert.equal(registryDescriptor(null), null);
 });

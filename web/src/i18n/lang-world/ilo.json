@@ -1,1316 +1,1333 @@
 {
- "ui": {
-  "today": "ita",
-  "updated": "Na-update {t}",
-  "updated_label": "Na-update",
-  "wl_title": "Listaan ti Pagbantayan",
-  "wl_add": "Inayon iti listaan ti pagbantayan",
-  "wl_remove": "Ikkaten iti listaan ti pagbantayan",
-  "wl_empty": "Awan pay ti bantayam nga asset. Lukatan ti ania man a panid ti presio ket tapen ti bituen tapno mainayon ditoy.",
-  "pwa_install": "I-install ti Radar Price",
-  "pwa_install_line": "Inayon ti app iti home screen tapno napartak ti pannakaserrek.",
-  "dismiss": "Ibelleng",
-  "app_title": "Alaen ti app",
-  "app_sub": "Live a presio, dagiti alerto ken tsart — diretso iti home screen.",
-  "app_ios_steps": "Iti Safari, tapen ti Share icon, sa “Inayon iti Home Screen”.",
-  "app_android_steps": "Iti menu ti browser (⋮), tapen ti “I-install ti app” wenno “Inayon iti home screen”.",
-  "push_btn": "Pakaammuannak",
-  "push_note": "Mangipatulodkami iti maysa a pakaammo iti daytoy nga aparato no lumabes ti presio iti targetmo. Saan a kasapulan ti account wenno email.",
-  "push_saved": "Naisalakan ti alerto. Pakaammuandakanto daytoy nga aparato iti maminsan no lumabes ti presio iti targetmo.",
-  "push_err": "Saan a naisalakan ti alerto. Kitaen ti presio ket padasen manen.",
-  "push_denied": "Naserraan dagiti pakaammo. Palubosan dagiti pakaammo para iti daytoy a site iti settings ti browsermo, sa padasen manen.",
-  "push_unsupported": "Saan a suportaran daytoy a browser dagiti pakaammo ti aparato.",
-  "push_mine": "Dagiti alerto ti aparatom",
-  "push_del": "Ikkaten ti alerto",
-  "push_digest": "Inaldaw a pakabuklan ti presio",
-  "push_digest_note": "Maysa a ababa a pakaammo tunggal bigat a kaduana dagiti presio a surotem — wenno dagiti kadakkelan a naggunay iti aldaw no awan pay alertom.",
-  "push_digest_title": "Ti inaldaw a pakabuklam",
-  "push_digest_body": "Dagiti presio ita: {items}",
-  "delayed": "Naladaw",
-  "per": "kada {u}",
-  "u_gram": "gramo",
-  "u_ounce": "onsa",
-  "u_kilo": "kilo",
-  "u_tola": "tola",
-  "u_g10": "10 gramo",
-  "u_ton": "metriko a tonelada",
-  "u_barrel": "bariles",
-  "u_mmbtu": "MMBtu",
-  "u_gallon": "galon",
-  "u_bushel": "bushel",
-  "u_lb": "libra",
-  "u_cwt": "hundredweight",
-  "u_coin": "sensilio",
-  "u_point": "puntos",
-  "global_vs_local": "Global vs. lokal a presio",
-  "global_price": "Global a presio",
-  "local_price": "Lokal a presio",
-  "benchmark_reference": "Global a benchmark (pakyaw) — na-convert para iti reperensia",
-  "local_estimate": "Lokal a pattapatta",
-  "est_retail": "Pattapatta a retail a presio a mairaman ti bayad ti panagaramid",
-  "est_note": "Pattapatta laeng. Agduduma dagiti tiendaan iti buis, bayad ti panagaramid ken margin.",
-  "karat_title": "{a} babaen ti karat",
-  "karat": "Karat",
-  "purity": "Kinapuraw",
-  "price": "Presio",
-  "currencies_title": "Presio ti {a} kadagiti sabali a kuarta",
-  "col_ounce": "Kada onsa",
-  "col_gram": "Kada gramo",
-  "col_24h": "24 nga oras",
-  "col_7d": "7 nga aldaw",
-  "markets_title": "Dagiti metal, enerhia, agrikultura ken crypto",
-  "markets_sub": "Live a presio iti {cur}",
-  "list_title": "Dagiti presio ti metal, enerhia, komodidad ken crypto iti {country}",
-  "list_desc": "Live a presio para iti balitok, pirak, platinum, gambang, lana, gas, trigo, kape, dagiti stock index, Bitcoin ken dadduma pay iti {cur}.",
-  "alerts_title": "Dagiti alerto ti presio",
-  "alerts_desc": "Makaawat iti pakaammo no maabot ti presio ti targetmo, iti teleponom wenno babaen ti email.",
-  "alerts_cta": "Agaramid iti alerto",
-  "search_ph": "Agsapul kas pagarigan presio ti {a} iti {country}…",
-  "search_btn": "Agsapul",
-  "search_country": "Agsapul Pagilian",
-  "r1d": "1A",
-  "r1w": "1L",
-  "r1m": "1B",
-  "r1y": "1T",
-  "r5y": "5T",
-  "rall": "Amin",
-  "geo_ask": "Ipakita dagiti presio para iti {country} iti {cur}?",
-  "geo_yes": "Wen, isukat",
-  "geo_no": "Saan, agyamanak",
-  "footer_note": "Dagiti presio ket indikasio laeng ken mabalin a naladaw. Saan daytoy a balakad ti panagpuonan.",
-  "about": "Maipanggep",
-  "privacy": "Patakaran ti privacy",
-  "contact": "Kontak",
-  "theme": "Tema",
-  "language": "Pagsasao",
-  "country": "Pagilian",
-  "faq_title": "Masansan a maisaludsod",
-  "q1": "Mano ti presio ti {a} iti {country} ita?",
-  "a1": "Ti presio ti {a} iti {country} ita ket {p} {cur} kada {u}. Daytoy ti global spot price a naipasublat babaen ti kabaruan a gatad ti pannakasukat ken ma-update tunggal sumagmamano a minuto.",
-  "a1_bench": "Ti presio ti {a} a naipakita para iti {country} ket ti global a wholesale benchmark a na-convert iti kabaruan a gatad ti panagsukat: {p} {cur} iti kada {u}. Daytoy ket bilang laeng ti reperensia, saan a ti lokal a retail a presio, a maikeddeng iti lokal.",
-  "a1_local": "Ti presio ti {a} idiay {country} ita ket {p} {cur} iti kada {u}. Daytoy ti napasingkedan a lokal a presio manipud iti opisial a datos ti lokal a presio; ti global a benchmark, a na-convert para iti reperensia, ket naipakita a naisina iti daytoy a panid.",
-  "q2": "Apay a sabali ti lokal a presio iti global a presio?",
-  "a2": "Dagiti tiendaan ket mangnayon iti bayad ti panagaramid, buis, import duties ken margin ti aglaklako iti rabaw ti global spot price, isu a ti retail a presio iti {country} ket kadawyan a nangatngato.",
-  "q3": "Kasanu katen ti pannaka-update ti presio?",
-  "a3": "Dagiti live a presio ti merkado ket ma-refresh tunggal sumagmamano a minuto. Dagiti presio nga awan live feed na ket ma-update a manual ken ipakitada ti naudi a panawen ti pannaka-update.",
-  "cs_faq1_q": "Mano ti gasolina iti {country}?",
-  "cs_faq1_a": "Maysa a litro ti gasolina (95 octane) ket agbalor iti {petrol} iti {country} — agarup {usd} US dollars. Ti numero ket naggapu iti {src}, manipud {date}, naipasublat babaen ti agdama a gatad ti pannakasukat.",
-  "cs_faq2_q": "Mano ti gastos ti koriente ti balay iti {country}?",
-  "cs_faq2_a": "Dagiti balay iti {country} ket agbayad iti promedio a {elec} kada kWh, a mairaman amin a buis ({period}; taudan: {src}).",
-  "cs_faq3_q": "Mano ti Big Mac iti {country}?",
-  "cs_faq3_a": "Maysa a Big Mac ket agbalor iti {price} iti {country} — agarup {usd} US dollars (The Economist Big Mac index, {date}). Nalaka a wagas daytoy a pangipadis iti gastos ti panagbiag kadagiti pagilian.",
-  "cs_faq4_q": "Kasanu katen ti pannaka-update dagitoy a presio?",
-  "cs_faq4_a": "Dagiti presio ti gasolina, koriente ken Big Mac ket nabuntog nga agbaliw, isu a ma-refresh tunggal sumagmamano a bulan — ken tunggal numero ket maipakita laeng no adda naipablaak a taudan, a kaduana ti petsa ken taudanna a nainagan iti daytoy a panid.",
-  "cn_faq1_q": "Mano ti balor ti balitok dagiti sensilio iti {country} ita?",
-  "cn_faq1_a": "Tunggal sensilio iti ngato ket mabaloran babaen ti puraw a linaon a balitokna iti live spot price. Maysa a gramo ti puraw a balitok ket agbalor iti {gram} iti {country} ita, ket ti tabla ket padakkelna ti bagat ti puraw a balitok ti tunggal sensilio babaen ti dayta a balor.",
-  "cn_faq2_q": "Apay a dakdakkel ti singir dagiti aglaklako ngem dagiti balor a maipakita ditoy?",
-  "cn_faq2_a": "Dagiti balor iti daytoy a panid ket bilangenda laeng ti linaon a balitok, iti live spot price. Dagiti presio ti aglaklako ket mangnayon iti premium, bayad ti panagaramid ken buis, isu a nangatngatoda.",
-  "cn_faq3_q": "Kasanu a makuent ti balor ti balitok ti maysa a sensilio?",
-  "cn_faq3_a": "Ti bagat ti sensilio ket mapadakkel babaen ti kinapurawna tapno maala ti puraw a linaon a balitokna iti gramo, ket dayta a bagat ket mabaloran iti live a presio ti balitok kada gramo.",
-  "rt_faq1_q": "Mano ti gatad ti pannakasukat ti US dollar iti {country} ita?",
-  "rt_faq1_a": "Maysa nga US dollar ket kapada ti {usd} {cur} iti mid-market rate ita. Usaren ti converter iti ngato tapno ipasublat ti ania man a kantidad kadagiti kuarta a nailista iti daytoy a panid.",
-  "rt_faq2_q": "Ania ti mid-market exchange rate?",
-  "rt_faq2_a": "Daytoy ti tengnga a nagbaetan ti presio ti panaggatang ken panaglako ti maysa a kuarta iti global a merkado — ti rate a pagtagilakuan dagiti bangko. Dagiti bangko ken money changer ket mangnayon iti margin, isu a ti rate a maalam no agsukatka a talaga iti kuarta ket saan unay a makagunggona.",
-  "rt_faq3_q": "Kasanu katen ti pannaka-update dagitoy nga exchange rate?",
-  "rt_faq3_a": "Dagiti exchange rate iti daytoy a panid ket mid-market rates, ma-update tunggal oras.",
-  "cl_faq1_q": "Kasanu a kuentaek ti balor ti balitokko iti {country}?",
-  "cl_faq1_a": "Ikabil ti bagat ken karat iti gold calculator iti ngato. Baloranna ti balitokmo manipud iti live a global a presio — ita {p} {cur} kada {u} para iti 24-karat a balitok — a naiskala babaen ti kinapuraw ti karat a pilim.",
-  "cl_faq2_q": "Mano ti zakat a rumbeng a bayadan para iti balitok ken pirak?",
-  "cl_faq2_a": "Ti zakat ket 2.5% ti balor, rumbeng a bayadan no maabot ti balitokmo ti nisab a 85 a gramo — 595 a gramo para iti pirak — ken tengngelem daytoy iti maysa a tawen a lunar. Ti zakat calculator iti ngato ket kuentaenna daytoy manipud kadagiti presio ita. Daytoy ket pagannurotan; agsaludsod iti eskolar maipanggep iti kasom.",
-  "cl_faq3_q": "Apay a nababbaba ti ited ti tiendaan ngem ti balor ti calculator?",
-  "cl_faq3_a": "Ti calculator ket naibatay iti global spot price. Dagiti tiendaan ket agbayad iti nababbaba ngem daytoy para iti nagamit a balitok, ta ikkatenda ti bayad ti panagaramid ken ti margin da.",
-  "title": "Presio ti {a} iti {country} ita | kada {u} iti {cur}",
-  "desc": "Live a presio ti {a} iti {country} iti {cur}: kada gramo, onsa ken kilo, tsart ti presio ken ti global vs. lokal a presio. Ma-update tunggal sumagmamano a minuto.",
-  "title_idx": "Index ti {a} ita | live a balor ken tsart",
-  "desc_idx": "Live a balor ti index ti {a}, panagbaliw iti aldaw ken tsart ti presio. Ma-update tunggal sumagmamano a minuto.",
-  "history_note": "Ti pakasaritaan ket nabangon manipud kadagiti inaldaw a panagserra.",
-  "unit_label": "Yunit",
-  "sample_note": "Sample a datos",
-  "nav_all": "Dagiti Merkado",
-  "nav_rates": "Dagiti Kuarta",
-  "nav_calc": "Dagiti Calculator",
-  "cat_precious": "Nabaknang a metal",
-  "cat_industrial": "Industrial a metal",
-  "cat_energy": "Enerhia",
-  "cat_agri": "Agrikultura",
-  "cat_index": "Dagiti stock index",
-  "cat_crypto": "Crypto",
-  "bars_title": "Dagiti bar ken sensilio ti {a}: presio ti panaggatang ken panaglako iti {cur}",
-  "bar_size": "Kadakkel",
-  "bar_buy": "Gumatang manipud iti aglaklako",
-  "bar_sell": "Ilako manen",
-  "bar_prem": "Premium iti ngato ti spot",
-  "bars_note": "Kadawyan a presio ti aglaklako a naibatay iti global a presio a nainayon ti kadawyan a premium. Dagiti pudno a presio ket agduduma babaen ti tiendaan ken aldaw.",
-  "used_title": "Nagamit ken scrap a {a}: presio ti panaggatang manen kada gramo iti {cur}",
-  "used_note": "Ti nagamit nga alahas ket kadawyan a magatang manen iti nababbaba ngem ti baro a presio. Dagitoy ket kadawyan a pattapatta.",
-  "used_col": "Panaggatang manen kada gramo",
-  "ladder_title": "Dagiti bar ti {a} babaen ti bagat: balor ti panagrunaw ken pattapatta a presio ti tiendaan iti {cur}",
-  "shop_title": "Panaggatang iti baro vs panaglako iti nagamit a {a}: dagiti presio ti tiendaan kada gramo iti {cur}",
-  "gp_title": "Presio ti gramo ti balitok iti lokal a merkado idiay {country}",
-  "gp_board": "Presio ti lokal a merkado",
-  "gp_diff": "Paggidiatan iti presio ti spot",
-  "gp_note_excl": "Saan a mairaman iti presio ti merkado ti {term} — ti bayad iti panagaramid nga inayon dagiti tienda iti tunggal banag — ken buis. Ti paggidiatan ket idilig na ti presio ti merkado iti presio kada gramo manipud iti spot ita nga aldaw.",
-  "gp_note_incl": "Mairaman iti presio ti merkado ti {term} (bayad iti panagaramid). Ti paggidiatan ket idilig na ti presio ti merkado iti presio kada gramo manipud iti spot ita nga aldaw.",
-  "gp_range": "Kadawyan a {term}: {range}.",
-  "gp_faq_q": "Anya ti presio ti gramo ti balitok iti lokal a merkado idiay {country}?",
-  "gp_faq_a": "Ti presio ti merkado ti gramo ti balitok a {k}K idiay {country} ket {p} {cur} idi {date} ({src}), sakbay ti {term} ken buis.",
-  "cs_fuel_q": "Mano ti {fuel} idiay {country}?",
-  "cs_fuel_a": "Ti maysa a litro ti {fuel} ket {price} idiay {country} — agarup {usd} a dolyar ti US. Ti bilang ket manipud iti {src}, idi {date}, na-convert iti agdama a rate ti panagsinnukat.",
-  "cs_fuel_h": "Presio ti gasolina idiay {country} segun iti kita",
-  "an_title": "Opisial a naituding a presio ti {asset} idiay {country}",
-  "an_line": "{label}: {price} {cur} kada {unit} ({season}). Taudan: {src}, {date}.",
-  "an_note": "Daytoy ket presio a naituding dagiti autoridad, saan a presio ti merkado. Ti global a pagrukodan iti ngato ket pakyaw a reperensia a na-convert para iti panangidilig; saan daytoy ti presio idiay {country}.",
-  "an_faq_q": "Ania ti opisial a presio ti {asset} idiay {country}?",
-  "u_quintal": "kintal (100 kg)",
-  "u_ardeb": "ardeb (150 kg)",
-  "kerosene": "Kerosene",
-  "est_median_making": "Batayan ti global a pattapatta: median a bayad ti panagaramid {p}%.",
-  "est_median_used": "Batayan ti global a pattapatta: median a diskuento ti nagamit a balitok {p}%.",
-  "est_size_note": "Dagiti kadakkel nga awan nasukisok a premium (gudua nga onsa, tola) ket ipakitada laeng ti balor ti panagrunaw.",
-  "rates_title": "Dagiti exchange rate a maibusor iti {cur}",
-  "rates_sub": "Mid-market rates, ma-update tunggal oras",
-  "rates_desc": "Live nga exchange rate dagiti kangrunaan a kuarta ti lubong a maibusor iti {cur}, mainayon ti maysa a currency converter.",
-  "curr_title": "Live nga Exchange Rate — Amin a 166 a Kuarta vs USD",
-  "curr_desc": "Live nga exchange rate para iti amin a 166 a kuarta a maibusor iti US dollar, mainayon ti maysa a currency converter.",
-  "mg_add": "Add a holding",
-  "mg_asset": "Metal",
-  "mg_bar": "bar",
-  "mg_buy_cur": "Purchase currency",
-  "mg_buy_date": "Purchase date (optional)",
-  "mg_buy_price": "Purchase price (optional)",
-  "mg_cancel": "Cancel",
-  "mg_cost_unknown": "No purchase price recorded",
-  "mg_delete": "Delete",
-  "mg_desc": "Track your gold, silver, platinum and palladium holdings at live prices: total value, purchase cost and gain or loss. Stored only on your device — no account, nothing uploaded.",
-  "mg_display_cur": "Show values in",
-  "mg_edit": "Edit",
-  "mg_empty": "No holdings yet. Add your first piece of gold or silver above to see what it is worth today.",
-  "mg_export": "Export",
-  "mg_gain": "Gain / loss",
-  "mg_holdings": "Your holdings",
-  "mg_import": "Import",
-  "mg_import_err": "That file could not be read as a My Gold export.",
-  "mg_karat": "Karat",
-  "mg_label": "Label (optional)",
-  "mg_label_ph": "e.g. Grandma's bracelet",
-  "mg_melt_note": "Values use the live melt (spot) price, before dealer premiums, making charges and taxes.",
-  "mg_nav": "My Gold",
-  "mg_partial": "Some prices are unavailable, so the total covers {n} of {m} holdings.",
-  "mg_preset": "Coin / bar",
-  "mg_preset_custom": "Custom weight",
-  "mg_prices_link": "See today's shop prices for your country",
-  "mg_privacy": "Private by design: your holdings are stored only in this browser on this device. Nothing is sent to our servers and there is no account.",
-  "mg_ratio": "Gold : silver value ratio",
-  "mg_save": "Save holding",
-  "mg_tag": "What is your gold worth today? Add the pieces you own and see their live value, what you paid, and your gain or loss — updated every minute.",
-  "mg_title": "My Gold — Live Value of Your Gold & Silver Holdings",
-  "mg_total_cost": "Purchase cost",
-  "mg_total_value": "Total value",
-  "mg_unavailable": "Price unavailable",
-  "mg_unit_g": "grams",
-  "mg_unit_oz": "troy ounces",
-  "mg_weight": "Weight",
-  "rates_page_title": "Dagiti exchange rate ti kuarta ken converter iti {country}",
-  "conv_title": "Currency converter",
-  "conv_amount": "Kantidad",
-  "conv_from": "Manipud",
-  "conv_to": "Agingga",
-  "conv_result": "{amount} {from} = {value} {to}",
-  "calc_page_title": "Gold calculator ken zakat calculator iti {country}",
-  "calc_page_desc": "Kuentaen ti balor ti balitokmo babaen ti bagat ken karat iti {cur}, ken kitaen ti zakat ti balitok ken pirak babaen kadagiti presio ita.",
-  "calc_title": "Calculator ti balor ti balitok",
-  "calc_weight": "Bagat",
-  "calc_unit": "Yunit",
-  "calc_karat": "Karat",
-  "calc_value": "Pattapatta a balor",
-  "calc_note": "Naibatay iti global a presio. Dagiti tiendaan ket agbayad iti nababbaba ngem daytoy para iti nagamit a balitok.",
-  "scrap_title": "Scrap gold calculator",
-  "scrap_discount": "Diskuento ti aglaklako %",
-  "scrap_melt": "Balor ti panagrunaw",
-  "tax_title": "Calculator ti buis ken duty ti balitok",
-  "tax_type": "Kita ti banag",
-  "tax_bullion": "Bullion (dagiti bar ken sensilio)",
-  "tax_jewelry": "Alahas",
-  "tax_duty": "Import duty",
-  "tax_vat": "VAT / GST",
-  "tax_total": "Total a mairaman dagiti buis",
-  "tax_nodata": "Awan pay nasukisok a datos ti buis para iti daytoy a pili.",
-  "vat_title": "VAT calculator",
-  "vat_rate": "VAT rate %",
-  "vat_mode": "Klase ti presio",
-  "vat_incl": "Mairaman ti VAT",
-  "vat_excl": "Di mairaman ti VAT",
-  "vat_net": "Presio nga awan VAT",
-  "vat_gross": "Presio nga adda VAT",
-  "zakat_title": "Zakat ti balitok ken pirak",
-  "zakat_nisab_gold": "Nisab ti balitok (85 a gramo)",
-  "zakat_nisab_silver": "Nisab ti pirak (595 a gramo)",
-  "zakat_gold_g": "Ti balitokmo, iti gramo (kapada ti 24K)",
-  "zakat_silver_g": "Ti pirakmo, iti gramo",
-  "zakat_due": "Zakat a rumbeng a bayadan (2.5%)",
-  "zakat_note": "Ti zakat ket rumbeng a bayadan para iti sanikua a natengngel iti maysa a tawen a lunar iti ngato ti nisab. Daytoy ket pagannurotan, agsaludsod iti eskolar maipanggep iti kasom.",
-  "zakat_below": "Iti baba ti nisab: awan zakat a rumbeng a bayadan para iti daytoy a kantidad.",
-  "related_title": "Popular a panagsapul",
-  "retail_basis": "Naibatay iti {n} a lokal a taudan, nasukisok {d}.",
-  "u_share": "share",
-  "u_rate": "rate",
-  "u_mbf": "1,000 board feet",
-  "cat_stock": "Dagiti Stock",
-  "cat_forex": "Dagiti paris ti kuarta",
-  "cat_construction": "Dagiti materiales ti konstruksiom",
-  "perf_title": "Pagpabuya",
-  "p_7d": "1 a lawas",
-  "p_30d": "1 a bulan",
-  "p_90d": "3 a bulan",
-  "p_ytd": "Manipud rugi ti tawen",
-  "p_1y": "1 a tawen",
-  "p_5y": "5 a tawen",
-  "range52": "Saklaw ti 52 a lawas",
-  "ath": "Kangatuan iti datosmi",
-  "atl": "Kababaan iti datosmi",
-  "since": "Pakasaritaan manipud {d}",
-  "about_title": "Maipanggep iti {a}",
-  "drivers_title": "Ania ti mangiggar iti presio",
-  "uses_title": "Para ania a mausar",
-  "source_note": "Taudan: {s}. Dagiti presio ket indikasio laeng ken mabalin a naladaw.",
-  "about_stock": "Dagiti share ti {a} ket mapresioan iti {c}. Ti panid ket ipakitana ti kabaruan a naladaw a presio, ti panagbaliw ita ken iti at-atiddog a panawen, ken ti isu met laeng a presio a naipasublat kadagiti sabali a kuarta.",
-  "about_forex": "Ti {a} ket ipakitana no mano ti maikadua a kuarta ti magatang ti maysa a yunit ti umuna a kuarta. Dagiti rate ket aggargarawda kaduana dagiti interest rate, inflation, tagilako ken dagiti damag ti ekonomia dagiti dua a pagilian.",
-  "about_crypto": "Ti {a} ket maysa a cryptocurrency. Ti presiona ket maikeddeng babaen ti panagtagilako kadagiti exchange iti agmalem ken mabalin nga agbaliw a dagus. Ti panid ket ipakitana ti live a presio, ti panagbaliw kadagiti nadumaduma a panawen ken ti presio kadagiti sabali a kuarta.",
-  "about_commodity": "Ti {a} ket maysa a matagtagilako a komodidad. Ti presiona ket surotenna ti suplay, demanda, panawen, dagiti kuarta ken dagiti damag. Ti panid ket ipakitana ti kabaruan a presio, ti panagbaliw kadagiti nadumaduma a panawen ken ti presio kadagiti sabali a kuarta.",
-  "about_index": "Ti {a} ket rukodenna ti pagpabuya ti maysa a rimpuok dagiti share. Ti balor ket adda kadagiti puntos ti index ken aggargaraw kaduana dagiti presio ti share dagiti kompanianna.",
-  "tail_list_title": "Dagiti stock, crypto, paris ti kuarta ken ad-adu a komodidad",
-  "tail_list_desc": "Live a presio dagiti global a stock, ad-adu a cryptocurrency, dagiti paris ti kuarta ken kanayonan a komodidad, a kaduana dagiti tsart ken pagpabuya.",
-  "tail_title": "Presio ti {a} ita | live a balor ken tsart",
-  "tail_desc": "Live a presio ti {a} a kaduana ti tsart ken pagpabuya iti 1 a lawas, 1 a bulan, 1 a tawen ken ad-adu pay. Ma-update tunggal sumagmamano a minuto.",
-  "nav_dev": "Dagiti Developer",
-  "nav_compare": "Ipadis",
-  "terms": "Dagiti termino ti panagusar",
-  "disclaimer": "Disclaimer",
-  "cookies": "Patakaran ti cookie",
-  "developers": "API para kadagiti developer",
-  "alert_title": "Makaala iti alerto ti presio",
-  "alert_email": "Ti emailmo",
-  "alert_target": "Target a presio ({cur})",
-  "alert_above": "Ngumato iti ngato",
-  "alert_below": "Bumaba iti baba",
-  "alert_dir": "Direksion",
-  "alert_submit": "Agaramid iti alerto",
-  "alert_ok": "Naisalakan ti alerto. I-emaildaka iti maminsan no lumabes ti presio iti targetmo.",
-  "alert_err": "Saan a naisalakan ti alerto. Kitaen ti email ken presio ket padasen manen.",
-  "alert_privacy": "Usarenmi laeng ti emailmo tapno maipatulod daytoy nga alerto.",
-  "contact_title": "Ipatulodannakami iti mensahe",
-  "contact_name": "Ti naganmo",
-  "contact_email": "Ti emailmo",
-  "contact_msg": "Mensahe",
-  "contact_send": "Ipatulod",
-  "contact_ok": "Agyamanak. Naipatulod ti mensahem.",
-  "contact_err": "Saan a naipatulod ti mensahe. Pangngaasim ta padasem manen inton madamdama.",
-  "dev_title": "Libre a price API",
-  "dev_desc": "Usaren dagiti presiomi iti bukodmo nga app wenno website. Dagiti libre a tulbek ket sakupenda amin nga asset a surotenmi ken limitado iti 150 a kiddaw tunggal bulan. Pangngaasim ta inaganam ti site.",
-  "dev_endpoints": "Dagiti Endpoint",
-  "dev_request": "Alaen ti libre nga API key",
-  "dev_email": "Ti emailmo",
-  "dev_purpose": "Ania ti bangonem?",
-  "dev_get": "Alaen ti tulbek",
-  "dev_key": "Ti API keymo (salakanen ita, maipakita laeng iti maminsan)",
-  "dev_err": "Saan a nakaaramid iti tulbek. Kitaen ti email ket padasen manen.",
-  "dev_usage": "Ipatulod ti tulbek iti x-api-key header.",
-  "cmp_title": "Ipadis ti dua nga asset",
-  "cmp_a": "Umuna nga asset",
-  "cmp_b": "Maikadua nga asset",
-  "cmp_ratio": "Ratio (umuna a nabingay iti maikadua)",
-  "cmp_now": "Ita",
-  "cmp_desc": "Ipadis ti ania man a dua nga asset: ti ratio iti nagbaetanda iti panaglabas ti panawen, kas pagarigan ti ratio ti balitok agingga iti pirak.",
-  "cmp_page_title": "Ipadis dagiti presio ken ratio iti {country}",
-  "roi_title": "Calculator ti ganansia",
-  "roi_buy": "Presio ti panaggatang",
-  "roi_amount": "Kantidad",
-  "roi_now": "Presio ita",
-  "roi_profit": "Ganansia wenno pannakaabak",
-  "roi_pct": "Subli",
-  "units_title": "Unit converter",
-  "units_value": "Balor",
-  "units_from": "Manipud",
-  "units_to": "Agingga",
-  "calc_tools_desc": "Dagiti calculator para iti balor ti balitok, zakat, ganansia ken dagiti yunit.",
-  "nav_costs": "Dagiti Gastos",
-  "costs_title": "Gastos ti panagbiag iti {country}: dagiti presio ti gasolina, koriente ken Big Mac",
-  "costs_desc": "Kabaruan a presio ti pump, taripa ti koriente ti balay ken presio ti Big Mac iti {country}, iti {cur}, a kaduana dagiti taudan.",
-  "fuel_h": "Dagiti presio ti gasolina",
-  "petrol95": "Gasolina (95 octane)",
-  "diesel": "Diesel",
-  "lpg": "LPG (autogas)",
-  "per_litre": "kada litro",
-  "elec_h": "Koriente ti balay",
-  "elec_note": "Promedio a presio ti balay kada kWh a mairaman amin a buis",
-  "water_h": "Danum ti balay",
-  "per_m3": "kada metro kubiko (m³)",
-  "water_note": "Naipablaak a taripa ti pagtaengan kada metro kubiko; ti pagbatayan (block, rugit a danum, buis) ket nainaganan iti linia ti taudan",
-  "cs_water_q": "Mano ti gastos ti danum ti balay iti {country}?",
-  "cs_water_a": "Dagiti balay iti {country} ket agbayad iti {water} kada metro kubiko iti naipablaak a taripa ti pagtaengan ({period}; taudan: {src}).",
-  "lpg_cyl_h": "Tangke ti LPG a gas a pagluto",
-  "per_cylinder": "kada {kg} kg a tangke",
-  "lpg_cyl_note": "Naipablaak a presio para iti maysa a refill a tangke ti nakuna a kadakkel; ti deposito ken panangiyawat ket mabalin a nayon",
-  "cs_lpgcyl_q": "Mano ti maysa a tangke ti LPG iti {country}?",
-  "cs_lpgcyl_a": "Ti {kg} kg a tangke ti LPG iti {country} ket {price} iti naipablaak a presio ({period}; taudan: {src}).",
-  "per_kwh": "kada kWh",
-  "bigmac_h": "Presio ti Big Mac",
-  "bigmac_note": "Maysa a Big Mac iti {country}, nalaka a wagas a pangipadis iti gastos ti panagbiag",
-  "costs_asof": "Datos manipud {date}",
-  "costs_source": "Taudan: {src}",
-  "costs_note": "Dagitoy a numero ket nabuntog nga agbaliw, ma-refresh tunggal sumagmamano a bulan ken maipakita laeng no adda naipablaak a taudan.",
-  "u_sheet": "dahon",
-  "u_m3": "metro kubiko",
-  "nav_coins": "Dagiti sensilio & yunit",
-  "coins_title": "Dagiti sensilio a balitok ken yunit iti {country}: balor ti linaon a balitok",
-  "coins_desc": "Balor ti linaon a balitok dagiti popular a sensilio ken lokal a yunit ti balitok iti {country}, iti {cur}, a naibatay iti live a presio ti balitok.",
-  "coin_weight": "Bagat",
-  "coin_fine": "Kinapuraw",
-  "coin_pure": "Puraw a balitok",
-  "coin_value": "Balor ti balitok",
-  "coins_note": "Linaon a balitok laeng, iti live spot price. Dagiti presio ti aglaklako ket mangnayon iti premium, bayad ti panagaramid ken buis, isu a nangatngatoda.",
-  "fc_title": "Pattapatta ti presio ti balitok",
-  "fc_desc": "Ania ti pattapatta dagiti dadakkel a bangko para iti presio ti balitok: tunggal naipablaak a target a kaduana ti taudan ken petsana, ti maipagarup a panaggaraw manipud iti presio ita, ken ti saklaw ti 52 a lawas ti balitok.",
-  "fc_table": "Dagiti pattapatta ti bangko iti presio ti balitok",
-  "fc_bank": "Bangko",
-  "fc_target": "Target",
-  "fc_horizon": "Panawen",
-  "fc_published": "Naipablaak",
-  "fc_implied": "Maipagarup a panaggaraw",
-  "fc_current": "Presio ti balitok ita",
-  "fc_note": "Ti pattapatta ket pattapatta ti nangipablaak babaen kadagiti naibaga nga annugotna, saan a kari. Dagiti bangko ket baliwanda dagitoy a target iti las-ud ti tawen, ken dagiti panagbaliw ket paset ti ladawan.",
-  "fc_context": "Balitok iti konteksto",
-  "fc_hi52": "Kangatuan iti 52 a lawas",
-  "fc_lo52": "Kababaan iti 52 a lawas",
-  "fc_ath": "Kangatuan iti amin a panawen",
-  "fc_ytd": "Itoy a tawen",
-  "fc_source": "Taudan",
-  "fc_drivers": "Ania ti pagbatayan dagiti pattapatta",
-  "fc_h_end2026": "Ngudo ti 2026",
-  "fc_h_q42026": "Promedio ti Q4 2026",
-  "fc_h_end2027": "Ngudo ti 2027",
-  "fc_h_h22026": "Maikadua a kagudua ti 2026",
-  "fc_faq1_q": "Ania ti pattapatta ti presio ti balitok para iti 2026?",
-  "fc_faq1_a": "Awan ti maymaysa a pattapatta. Dagiti bangko a masurot iti ngato ket mangipablaakda kadagiti target manipud {low} agingga iti {high} US dollars kada onsa para iti ngudo ti 2026, tunggal maysa babaen kadagiti nadumaduma nga annugot maipanggep iti panaggatang ti central bank, dagiti interest rate ken ti dolyar.",
-  "fc_faq2_q": "Matungpal kadi dagiti pattapatta ti balitok dagiti bangko?",
-  "fc_faq2_a": "Masansan a saan a eksakto. Idi 2025 dagiti naipablaak a target ti bangko ket addada iti baba ti pudno a nakaguduan ti balitok iti tawen. Ibilang ti tunggal target kas senario ti maysa a bangko, ken bantayan no kasanu a mabalbaliwan daytoy.",
-  "dv_title": "Libre a price API para iti balitok, dagiti metal, crypto, dagiti komodidad, dagiti stock ken dagiti kuarta",
-  "dv_desc": "Libre ken mabayadan a JSON API a kaduana dagiti live ken 5 a tawen a pakasaritaan a presio para iti balitok, pirak, industrial a metal, lana, dagiti mula, 39 a cryptocurrency, dagiti stock, dagiti index ken 166 a kuarta. Agkiddaw iti libre a tulbek iti maysa a minuto.",
-  "dv_intro": "Usaren dagiti presiomi iti appmo, spreadsheet, bot wenno websitemo. JSON babaen ti HTTPS, 5 a tawen nga inaldaw a pakasaritaan, 166 a kuarta. Agkiddaw iti libre a tulbek iti baba; dagiti mabayadan a plano ket pangatuenda dagiti limit, ken ti Pro, Business ken Local ket lukatanda ti tunggal kategoria — a mairaman dagiti presio ti industrial, mannalon, stock ken index a saan nga ilako ti kaaduan nga API.",
-  "dv_baseurl": "Base URL",
-  "dv_spec": "OpenAPI spec",
-  "dv_plans": "Dagiti Plano",
-  "dv_plan": "Plano",
-  "dv_price": "Presio",
-  "dv_reqmo": "Dagiti kiddaw / bulan",
-  "dv_permin": "Kada minuto",
-  "dv_assets_col": "Dagiti Asset",
-  "dv_maxage": "Kaatiddog a edad ti datos",
-  "dv_free_word": "Libre",
-  "dv_scope_starter": "Nabaknang a metal, crypto, enerhia & dagiti kuarta",
-  "dv_scope_local": "Amin nga asset + lokal a presio babaen ti pagilian",
-  "dv_scope_all": "Amin nga asset",
-  "dv_plans_note": "Dagiti presio ket USD kada bulan ken mabalin nga agbaliw. Dagiti libre a tulbek ket kasapulan ti pannakaaprobar; dagiti nabayadan a tulbek ket automatiko nga agaktibo kalpasan a makumpirma ti bayad. Enterprise wenno nangatngato a limit:",
-  "dv_app_note": "Dagiti mabayadan a plano ket saan a mailako iti uneg ti app. Tapno ag-subscribe wenno ag-renew, lukatan ti panid dagiti developer iti websitemi — ti planom ken API keymo ket agpada met laeng idiay.",
-  "dv_app_btn": "Lukatan ti website",
-  "dv_contact_us": "kontakennakami",
-  "dv_getkey": "Alaen ti tulbek",
-  "dv_email": "Email",
-  "dv_plan_label": "Plano",
-  "dv_free_approval": "(libre, kasapulan ti pannakaaprobar)",
-  "dv_paywith": "Bayadan babaen",
-  "dv_card": "Card / PayPal (intero a lubong)",
-  "dv_crypto": "Crypto (USDT, BTC, ETH...)",
-  "dv_need": "Ania ti kasapulam?",
-  "dv_everything": "Amin",
-  "dv_syms_label": "Wenno espesipiko nga asset (dagiti simbolo a naisina babaen ti koma, kas pagarigan GOLD, SILVER, BTC)",
-  "dv_purpose": "Ania ti bangonem? (saan a kasapulan)",
-  "dv_req_free": "Agkiddaw iti libre a tulbek",
-  "dv_continue": "Ituloy iti panagbayad",
-  "dv_your_request": "Ti kiddawmo",
-  "dv_req_id": "Request ID",
-  "dv_status_code": "Status code",
-  "dv_check": "Kitaen ti kasasaad",
-  "dv_approved": "Naaprobaran. Ti API keymo:",
-  "dv_pending": "Urayen ti pannakaaprobar. Salakanen ti request IDmo {id} ken status code {token} tapno makita inton madamdama.",
-  "dv_awaiting": "Urayen ti kumpirmasion ti bayad. Kitaen manen iti maysa a minuto.",
-  "dv_rejected": "Napaay. {note}",
-  "dv_status": "Kasasaad: {status}",
-  "dv_notfound": "Saan a nabirukan. Kitaen ti ID ken code.",
-  "dv_received": "Naawat ti kiddaw.",
-  "dv_wrong": "Adda biddut. Pangngaasim ta padasem manen.",
-  "dv_quick": "Napardas a panagrugi",
-  "dv_endpoint": "Endpoint",
-  "dv_returns": "Isubli",
-  "dv_ep_overview": "Kabaruan a presio, panagbaliw iti aldaw, pagpabuya (1l agingga 5t), saklaw ti 52 a lawas ken amin a panawen, 7 nga aldaw a sparkline para iti tunggal asset iti saklawmo",
-  "dv_ep_chart": "Inaldaw a pakasaritaan (balor, lukat, ngato, baba)",
-  "dv_ep_rates": "166 a rate ti kuarta a maibusor iti USD, ma-update tunggal oras",
-  "dv_ep_symbols": "Tunggal simbolo ken no sakupen ti tulbekmo daytoy",
-  "dv_ep_usage": "Ti planom, saklaw ken panagusarmo ita",
-  "dv_headers_note": "Dagiti header iti tunggal sungbat: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Iti ngato ti limit ket makaawatka iti HTTP 429. Pangngaasim ta i-cache dagiti sungbat ken inaganam ti site.",
-  "dv_supported": "Dagiti masuportaran nga asset",
-  "dv_faq_title": "Masansan a maisaludsod",
-  "dv_cat_precious": "Nabaknang a metal (balitok, pirak, platinum, palladium)",
-  "dv_cat_industrial": "Industrial a metal (gambang, nickel, zinc, lithium...)",
-  "dv_cat_energy": "Enerhia (lana, gas, dagiti gasolina)",
-  "dv_cat_agri": "Agrikultura (trigo, kape, asukar...)",
-  "dv_cat_crypto": "Dagiti Cryptocurrency",
-  "dv_cat_stock": "Dagiti Stock",
-  "dv_cat_index": "Dagiti stock index",
-  "dv_cat_forex": "Dagiti paris ti kuarta",
-  "dv_k_precious": "nabaknang a metal",
-  "dv_k_industrial": "industrial a metal",
-  "dv_k_energy": "enerhia",
-  "dv_k_agri": "agrikultura",
-  "dv_k_crypto": "dagiti cryptocurrency",
-  "dv_k_stock": "dagiti stock",
-  "dv_k_index": "dagiti index",
-  "dv_k_forex": "dagiti paris ti kuarta",
-  "dv_faq1_q": "Pudno kadi a libre ti price API?",
-  "dv_faq1_a": "Wen. Ti Libre a plano ket sakupenna ti tunggal asset a surotenmi — a mairaman dagiti manmano a komodidad a saan nga awaten ti kaaduan a price API — a kaduana ti 150 a kiddaw tunggal bulan. Dagiti libre a tulbek ket maaprobaran a manual, kadawyan iti las-ud ti maysa nga aldaw, ken kidawenmi a inaganam ti site.",
-  "dv_faq2_q": "Kasanu kapresko ti datos?",
-  "dv_faq2_a": "Dagiti futures, stock ken index ket ma-refresh agarup tunggal 15 a minuto, dagiti dadakkel a crypto ket gangganani live, ken sumagmamano nga industrial a metal tunggal sumagmamano nga oras. Awan plano a mangitukon iti tick-by-tick a datos. Tunggal sungbat ket mairaman ti oras ti pannaka-update.",
-  "dv_faq3_q": "Ania dagiti asset a masakupan?",
-  "dv_faq3_a": "{n} nga asset: {list}, mainayon dagiti exchange rate para iti 166 a kuarta.",
-  "dv_faq4_q": "Kasanu nga agtrabaho dagiti mabayadan a plano?",
-  "dv_faq4_a": "Agpili iti plano ken dagiti kategoria a kasapulam, agbayad babaen ti card (intero a lubong) wenno crypto, ket ti tulbekmo ket automatiko nga agaktibo no makumpirma ti bayad.",
-  "dv_faq5_q": "Makaalaak kadi kadagiti presio ti lokal a tiendaan imbes a dagiti laeng presio ti lubong?",
-  "dv_faq5_a": "Wen — ti Local a plano ket mangnayon iti retail a datos kada pagilian babaen ti /v1/local: dagiti buis ti balitok ken pirak, import duties, bayad ti panagaramid ken dagiti premium ti bar, tunggal maysa a kaduana ti opisial a taudan ken petsa ti pannakataripato, para kadagiti pagilian a pilim. Kaaduan kadagitoy a pagilian ket saan a mailako iti ania man a sabali nga API.",
-  "dv_faq6_q": "Makaalaak kadi iti datos ti pakasaritaan?",
-  "dv_faq6_a": "Wen, inaldaw a pakasaritaan agingga iti agarup 5 a tawen para iti kaaduan nga asset babaen ti /v1/chart.",
-  "nw_title": "Damag ti merkado & inaldaw a pakabuklan",
-  "nw_desc": "Inaldaw a pakabuklan ti merkado a nakuent manipud kadagiti live a presio, dagiti pattapatta ti balitok dagiti bangko, ken dagiti ulo ti damag manipud iti World Gold Council, LBMA ken ti Silver Institute.",
-  "nw_brief_h": "Pakabuklan ti merkado ita",
-  "share_btn": "Ibingay",
-  "brief_movers": "Dagiti kadakkelan a naggunay",
-  "card_visit": "Sarungkaren ti Radar Price",
-  "card_browse": "Kitaen amin a live a presio",
-  "nw_brief_sub": "Nakuent manipud iti bukodmi a datos ti presio — awan dagiti kapanunutan, dagiti numero laeng.",
-  "nw_targets_h": "Dagiti pattapatta ti balitok dagiti bangko",
-  "nw_targets_sub": "Ania ti namnamaen dagiti dadakkel a bangko para iti balitok — masurot a kaduana dagiti taudan ken petsa.",
-  "nw_targets_link": "Kompleto a panid ti pattapatta",
-  "nw_news_h": "Manipud iti industria",
-  "nw_news_sub": "Dagiti ulo ti damag manipud iti World Gold Council, ti LBMA ken ti Silver Institute, tunggal maysa a naisilpo iti taudanna.",
-  "nw_source": "Taudan",
-  "nw_empty": "Dagiti ulo ti damag ket saan a magun-od ita — pangngaasim ta kitaem manen iti apagbiit.",
-  "nw_updated": "Na-update {t}",
-  "ct_line": "Linia",
-  "ct_candles": "Dagiti kandela",
-  "chart_expand": "Padakkelen ti tsart",
-  "chart_close": "Rummuar iti full screen",
-  "hist_title": "Pakasaritaan ti presio",
-  "hist_date": "Petsa",
-  "hist_close": "Serra",
-  "hist_change": "Panagbaliw",
-  "cat_more": "Ipakita ti ad-adu",
-  "cat_less": "Ipakita ti basbassit",
-  "app_dl_cta": "I-download ti app — tapen ditoy",
-  "app_dl_pc": "Para iti daytoy a computer",
-  "app_dl_phone": "Mobile a bersion",
-  "app_dl_pc_steps": "Tapno ma-install iti daytoy a computer: lukatan ti menu ti browsermo ket pilien ti “I-install ti app” — wenno kliken ti install icon iti makannawan a pungto ti address bar.",
-  "app_dl_qr": "Itudo ti kamera ti teleponom iti code tapno maala ti app",
-  "methodology": "Metodolohia ken dagiti taudan ti datos",
-  "spec_title": "Dagiti espesipikasion ti merkado ken kontrata",
-  "spec_venue": "Pagtagilakuan ken lugar",
-  "spec_size": "Kadakkel ti kontrata",
-  "spec_hours": "Oras ti panagtagilako",
-  "idxfx_title": "{a} kadagiti sabali a kuarta",
-  "idxfx_note": "Naikuot kadagiti punto. Naitukar iti live nga exchange rate: 1 USD = {r}.",
-  "ni_hma_title": "Reperensia a presio ti HMA/HPM nickel ti Indonesia",
-  "ni_hma_note": "Ti ministeryo ti ESDM ti Indonesia ket isaadna ti reperensia a presio ti HMA/HPM para iti nickel mamindua iti makabulan, a nakalkula manipud kadagiti average ti presio ti LME. Daytoy a panid ket ipakpakatana ti live a presio a naibatay iti LME: {p} {cur} iti tunggal {u}.",
-  "pt_med_title": "Platinum a medikal ken dental",
-  "pt_med_note": "Ti medikal a platinum ket ti alloy ti platinum a mausar iti dentistry ken medikal nga alikamen. Saan a mailako kas sabali a grado — ti balor na ket surotenna ti live a spot price ti platinum ({p} {cur} iti tunggal {u} ditoy), a mainayon ti premium ti panagaramid a insaad ti agar-aramid wenno aglaklako.",
-  "dv_mcp_title": "MCP server (para kadagiti AI tool)",
-  "dv_mcp_intro": "Dagiti AI assistant ken dadduma nga MCP client ket makasaluadsodda a direkta iti Radar Price babaen ti Model Context Protocol (MCP). Ti endpoint ket agusar ti isu met laeng nga API key a kas iti REST API, ken read-only dagiti amin a tool.",
-  "dv_mcp_tools": "Dagiti tool: listaan dagiti simbolo, panagbiruk ti asset, agdama a presio, inaldaw a pakasaritaan, conversion ti kuarta ken unit, panangiyasping ti asset, ken metadata ti taudan ken kabaruan ti data.",
-  "dataset_technique": "Dagiti presio ket automatiko a makolekta manipud kadagiti publiko nga exchange ken market-data feed ken ma-convert kadagiti reference exchange rate; dagiti numero nga awan live feed ket masuksok manipud ti opisial a taudan a nadakamat.",
-  "dataset_technique_researched": "Dagiti numero ket masuksok manipud kadagiti opisial a taudan a nadakamat, mausisa iti kabaruan a publikasion ti tunggal taudan, ken ma-convert kadagiti reference exchange rate no adda conversion ti kuarta.",
-  "u_litre": "litro",
-  "units_weight": "Dagsen",
-  "units_volume": "Volume"
- },
- "assets": {
-  "gold": "Balitok",
-  "silver": "Pirak",
-  "platinum": "Platinum",
-  "palladium": "Palladium",
-  "copper": "Gambang",
-  "aluminum": "Aluminum",
-  "nickel": "Nickel",
-  "zinc": "Zinc",
-  "lead": "Bulong",
-  "tin": "Lata",
-  "cobalt": "Cobalt",
-  "lithium": "Lithium",
-  "uranium": "Uranium",
-  "iron-ore": "Iron ore",
-  "steel": "Asero",
-  "wti-oil": "WTI crude oil",
-  "brent-oil": "Brent crude oil",
-  "natural-gas": "Natural gas",
-  "gasoline": "Gasolina",
-  "heating-oil": "Heating oil",
-  "wheat": "Trigo",
-  "corn": "Mais",
-  "soybeans": "Soybeans",
-  "rice": "Bagas",
-  "sugar": "Asukar",
-  "coffee": "Kape",
-  "cocoa": "Cacao",
-  "cotton": "Kapas",
-  "bitcoin": "Bitcoin",
-  "ethereum": "Ethereum",
-  "bnb": "BNB",
-  "xrp": "XRP",
-  "solana": "Solana",
-  "cardano": "Cardano",
-  "dogecoin": "Dogecoin",
-  "tron": "TRON",
-  "polkadot": "Polkadot",
-  "chainlink": "Chainlink",
-  "litecoin": "Litecoin",
-  "avalanche": "Avalanche",
-  "sp500": "S&P 500",
-  "nasdaq": "Nasdaq Composite",
-  "dow-jones": "Dow Jones",
-  "ftse-100": "FTSE 100",
-  "dax": "DAX",
-  "cac-40": "CAC 40",
-  "nikkei-225": "Nikkei 225",
-  "hang-seng": "Hang Seng",
-  "shanghai": "Shanghai Composite",
-  "nifty-50": "Nifty 50",
-  "sensex": "Sensex",
-  "egx30": "EGX 30",
-  "tasi": "Tadawul All Share (TASI)",
-  "bist-100": "BIST 100",
-  "bovespa": "Bovespa",
-  "asx-200": "ASX 200",
-  "tsx": "S&P/TSX Composite",
-  "kospi": "KOSPI",
-  "euro-stoxx-50": "Euro Stoxx 50",
-  "soybean-oil": "Soybean oil",
-  "soybean-meal": "Soybean meal",
-  "oats": "Oats",
-  "orange-juice": "Orange juice",
-  "live-cattle": "Sibibiag a baka",
-  "feeder-cattle": "Feeder cattle",
-  "lean-hogs": "Lean hogs",
-  "milk": "Gatas (Class III)",
-  "lumber": "Tabla",
-  "coal": "Uring (Newcastle)",
-  "tea": "Tsaa",
-  "palm-oil": "Palm oil",
-  "coconut-oil": "Lana ti niog",
-  "sunflower-oil": "Sunflower oil",
-  "rapeseed-oil": "Rapeseed oil",
-  "rubber": "Natural a goma",
-  "urea": "Urea fertilizer",
-  "dap": "DAP fertilizer",
-  "potash": "Potash (potassium chloride)",
-  "phosphate-rock": "Phosphate rock",
-  "beef": "Karne ti baka",
-  "chicken": "Manok",
-  "banana": "Saba",
-  "orange": "Kahel",
-  "fish-meal": "Fish meal",
-  "plywood": "Plywood",
-  "sawnwood": "Sawnwood (Malaysia)",
-  "steel-hrc": "Asero a napudot a narolyo (HRC)"
- },
- "kw": {
-  "price": "presio",
-  "today": "ita",
-  "live": "live",
-  "rate": "rate",
-  "per_gram": "kada gramo",
-  "ounce": "onsa",
-  "bar": "bar",
-  "used": "nagamit",
-  "karat": "karat",
-  "chart": "tsart",
-  "convert": "converter",
-  "calculator": "calculator",
-  "zakat": "zakat",
-  "forecast": "pattapatta",
-  "futures": "futures",
-  "history": "pakasaritaan",
-  "jewelry": "alahas",
-  "news": "damag",
-  "scrap": "scrap",
-  "world": "lubong"
- },
- "legal": {
-  "about": [
-   "{site} ket ipakitana dagiti live a presio para iti balitok, pirak, dadduma a metal, enerhia, dagiti mula, dagiti stock, dagiti index, dagiti cryptocurrency ken dagiti kuarta iti bukodmo a kuarta, para kadagiti adu a pagilian ken pagsasao.",
-   "Dagiti presio ket aggapuda kadagiti feed ti datos ti merkado a publiko ken ma-update tunggal sumagmamano a minuto. Sumagmamano a presio ket ma-update manipud kadagiti panid a publiko wenno manual ken ipakitada ti taudanda.",
-   "Dagiti lokal a retail a pattapatta ket mangnayonda iti kadawyan a buis, bayad ti panagaramid ken dagiti premium ti aglaklako iti global a presio, a kaduada dagiti taudan ken petsa a maipakita. Dagitoy ket pattapatta, saan a dagiti ited.",
-   "Kami met ket mangitukon kadagiti calculator para iti balor ti balitok, zakat, ganansia ken dagiti yunit, maysa a currency converter ken dagiti alerto ti presio."
-  ],
-  "privacy": [
-   "Ti Radar Price ket ited ti Radar Price. Ti site ket awan dagiti account wenno login. No usarem ti contact form, agaramidka iti alerto ti presio wenno agkiddawka iti API key, isalaknmi dagiti detalye nga itedmo (kas ti email addressmo) tapno mapataray laeng dayta a feature. Dagiti pilim a pagsasao, pagilian ken tema ket maisalakan iti browsermo.",
-   "Dagiti ad, no ma-enable, ket ited ti Google AdSense, a mabalin nga agusar kadagiti cookie tapno ipakita dagiti mainaig nga ad. Mabalinmo a turayen daytoy iti Google ad settingsmo.",
-   "Bilanginmi dagiti panagsarungkar babaen ti bukodmi a first-party counter. Para iti tunggal panagkita iti panid isalaknmi laeng ti dalan ti panid, ti nagan ti nangitudo a site, ti pagilian, ti kita ti aparato ken ti pagsasao. Daytoy a counter ket pulos a saan a mangsalakan kadagiti IP address, cookie wenno ania man a mangilasin kenka, ken dagitoy nga estadistika ket mausar laeng iti pakabuklan tapno mapaadu ti site.",
-   "Usarenmi ti Google Analytics tapno maawatanmi, iti pakabuklan, no kasanu nga usaren dagiti agsarungkar ti site. Ti Google Analytics ket mangurnong kadagiti datos ti panagusar kas dagiti panid a nasarungkaran, pattapatta a lokasion, ken kita ti aparato ken browser, ken mangikabil kadagiti cookie para iti daytoy a panggep, babaen ti bukodna a privacy policy ti Google. Iti European Economic Area, United Kingdom ken Switzerland, ti analytics ken advertising storage ket naka-disable babaen ti default. Saanmi pulos nga usaren daytoy a datos tapno mailasin ti tunggal agsarungkar, ken mabalinmo ti ag-opt out iti ania man a panawen babaen ti Google Analytics opt-out browser add-on.",
-   "Dagiti mensahe ti kontak ket irekordda met ti network address a nangipatulodanda, tapno makasungbatkami ken malapdan ti panagabuso. Mabalinmo a kidawen kadakami nga ikkaten ti datosmo iti ania man a panawen — kitaen ti panid ti pannakaikkaten ti datos."
-  ],
-  "contact": [
-   "Dagiti saludsod, pannakatudging wenno kiddaw ti panagkakadua: suratannakami iti support@radarprice.org wenno usaren ti porma iti baba.",
-   "No makitam ti maysa a biddut a presio, ibagam kadakami ti asset, ti pagilian ken sadino a nakitam ti umno a balor."
-  ],
-  "terms": [
-   "Babaen ti panagusar iti {site} umanamongka kadagitoy a termino. Ti site ket maited para iti sapasap a pakaammo.",
-   "Dagiti presio, tsart ken pattapatta ket indikasio laeng, mabalin a naladaw wenno biddut, ken saan a rumbeng a mausar kas ti kakaisuna a batayan ti maysa a panagtagilako wenno panaggatang.",
-   "Saanmo a mabalin a kopiaen ti datos iti adu wenno ilako manen. Para iti automatiko a pannakaserrek usaren ti libremi nga API ken inaganam ti site.",
-   "Mabalinmi a baliwan wenno isardeng ti ania man a paset ti serbisio iti ania man a panawen ken saankami nga akinkukua kadagiti pannakaabak manipud iti panagusarna.",
-   "Ti serbisio ket ited ti Radar Price.",
-   "No gumatangka iti mabayadan nga API plan ket ikanselam, isublimi ti saan a nausar a paset ti agdama a panawen a maibasar iti proporsion dagiti aldaw a saan a nausar; ti aldaw a pangikanselam ket mabilang kas nausar nga aldaw. Saan a maipakat daytoy no ti plano ket naikkaten gapu iti panaglabsing kadagitoy a termino."
-  ],
-  "disclaimer": [
-   "Ti {site} ket saan a broker, bangko wenno adviser ti kuarta ken saan a mangted iti balakad ti panagpuonan.",
-   "Dagiti lokal a retail a pattapatta, dagiti premium ti bar ken dagiti numero ti panaggatang manen ket dagiti pattapatta a nabangon manipud kadagiti taudan a publiko. Agduduma dagiti tiendaan, kanayon a kumpirmaen ti presio iti aglaklako.",
-   "Ti napalabas a pagpabuya ket saan a mangipadto kadagiti masakbayan a resulta. Ti panagpuonan kadagiti metal, share ken cryptocurrency ket addaan peggad, a mairaman ti pannakapukaw ti kuarta a naipuonan."
-  ],
-  "cookies": [
-   "Usarenmi laeng ti panagsalakan ti browser a kasapulan tapno malagip ti pagsasaom, pagilian ken temam.",
-   "Dagiti ad, no ma-enable, ket ited ti Google AdSense, a mabalin a mangikabil kadagiti cookie tapno ipakita dagiti mainaig nga ad. Mabalinmo a turayen daytoy iti Google ad settingsmo.",
-   "Dagiti agsarungkar kadagiti rehion a masapul ti pammalubos ket masaludsodda sakbay a mausar dagiti advertising cookie.",
-   "Dagiti analytics cookie: ti Google Analytics ket mangikabil kadagiti cookie (kas ti _ga) tapno bilangin dagiti panagsarungkar ken rukoden no kasanu a mausar ti site iti pakabuklan. Iti European Economic Area, United Kingdom ken Switzerland, dagitoy a cookie ket agtalinaedda a naka-disable babaen ti default."
-  ],
-  "developers": [
-   "Ti price APImi ket libre para kadagiti babassit a proyekto. Agarimid iti tulbek iti baba ket ipatulodmo iti x-api-key header.",
-   "Dagiti endpoint: /v1/overview para iti amin a presio ken pagpabuya, /v1/chart/SYMBOL?days=365 para iti pakasaritaan, /v1/rates para kadagiti rate ti kuarta.",
-   "Dagiti libre a tulbek ket palubosanda ti 150 a kiddaw tunggal bulan. Dagiti sungbat ket ma-cache iti apagbiit, pangngaasim ta saan nga umawag iti naparpardas ngem dayta.",
-   "Pangngaasim ta inaganam ti site no ipakitam dagiti presiomi."
-  ],
-  "methodology": [
-   "{site} ket mangipablaak kadagiti presio ti metal, enerhia, produkto ti agrikultura, cryptocurrency, indeks ti stock, share ken kuarta iti 215 a pagilian ken 97 a pagsasao. Ilawlawag daytoy a panid no sadino ti naggapuan dagiti numero, kasano a makalkula dagiti lokal a presio, ken kasano a tratomarenmi dagiti pannakaattat, pattapatta ken biddut — dagiti met laeng a paglintegan a nakabaelan ti site.",
-   "Dagiti presio a pangmarka iti lubong ket aggapu kadagiti nawaya a feed ti datos ti merkado (dagiti futures ti pagtagilakuan ken dagiti reperensia ti spot). Dagiti presio ti industrial a metal ket masubsubokda iti ad-adu ngem maysa a nawaya a taudan sakbayda a maipakita, ken dagiti presio ti cryptocurrency ket aggapu kadagiti datos ti nawaya a pagtagilakuan. No ti feed ket mangi-report ti pateg a ruar iti mabalin a sakup para iti maysa nga asset, dayta a pateg ket automatiko a maikkat ken agtalinaed ti maudi a nasubokan a presio.",
-   "Ti pakasaritaan ti presio ket permanente a maiduldulin iti bukodmi a database. Dagiti serye ti pakasaritaan ket nabukel manipud iti database a FRED ti Federal Reserve ti Estados Unidos ken manipud iti binulan a datos ti presio ti tagilako ti World Bank (ti Pink Sheet), ken mapatpatuloyda iti inaldaw manipud kadagiti isu met laeng a live feed nga ipakpakitami — saankami a pulos nga aglukis manen iti pakasaritaan manipud iti tsart ti sabali a partido.",
-   "Ti lokal a presio ket ti pangmarka iti lubong a nabaliwan iti agdama a rate ti pannakisukat ken maiyebkas iti yunit a maus-usar iti dayta a merkado (gramo, onsa, tola, kilo, bariles, litro ken dadduma pay). Ti balitok ket mabalbaliw iti eksakto a troy ounce a 31.1034768 a gramo, ken dagiti presio ti karat ket ti presio ti puro a metal a naipadakkel segun iti kinapino (24, 21, 18 ken 14 a karat). Dagiti rate ti pannakisukat ket makolkolekta a kadua dagiti presio mismo, isu a ti lokal a numero ken ti global a numero ket kanayon a maitutop iti isu met laeng a kanito.",
-   "Para iti 198 a pagilian, siksikmatenmi no mano ti pudno a singiren dagiti lokal a dealer ken dagiti opisial a taudan — agraman dagiti buis, bayad ti panagaramid ken dagiti kadawyan a premium — ken ipakpakitami dagidiay a numero a kadua ti taudanda. Para kadagiti nabati a pagilian, ken para kadagiti presio ti bar ken sensilio a awan ti nasukimat a numero, mangipakpakitakami ti pattapatta a naibatay iti median dagiti nasukimat a pagilian ken markaanmi dayta a kas pattapatta. Ti pattapatta ket saanna a pulos a maipakita a kas nasukimat a lokal a presio.",
-   "Dagiti presio ket mapabaro iti kada sumagmamano a minuto bayat a silulukat dagiti merkado, ken dagiti panid ket maibangon manen iti naikeddeng nga iskedyul; iti browsermo, dagiti nalukatan a panid ket agsukisokda iti kaudian a presio iti kada 60 a segundo. Dagiti merkado ket agserrada kadagiti ngilin ken bakasion, ken dadduma a serye ket binulan ti kasasaadda — kadagidiay a kaso, ti kaudian a magun-od a pateg ket maipakita a kadua ti petsana. No saankami a makaala ti presio, ipakpakitami dayta a kas saan a magun-od: saankami a pulos a mangimbento ti presio, mangpunno iti dayta, wenno mangiyakar ti daan a presio ken ipakita dayta a kas agdama.",
-   "Saankami a mangipablaak kadagiti padto a kas kinapudno. Ti maymaysa a panid ti padto iti site ket ilistana dagiti target ti presio nga impablaak dagiti nainagan a banko ken institusion, tunggal maysa ket addaan ti taudanna ken ti petsa a nasukimatna. No makitam ti biddut, agsuratka iti support@radarprice.org — dagiti napasingkedan a biddut ket mataraken iti datos, ken gapu ta tunggal numero iti site ket nabukel manipud iti dayta a datos, ti pannakataraki ket agparang iti sadinoman a maipakita ti numero."
-  ]
- },
- "content": {
-  "gold": {
-   "about": "Ti balitok ket ti kaaduan a matengtengngan a nabaknang a metal ken tradisional a pagidulinan ti balor. Ti presiona ket makuenta kada troy ounce iti intero a lubong ken kada gramo wenno tola kadagiti adu a lokal a merkado, a ti alahas ket mailako babaen ti karat manipud 10K agingga 24K.",
-   "drivers": [
-    "Dagiti interest rate ken ti US dollar",
-    "Inflation ken ti saan a sigurado ti ekonomia wenno politika",
-    "Panaggatang ti central bank ken demanda ti panagpuonan"
-   ],
-   "uses": [
-    "Alahas ken dagiti regalo",
-    "Dagiti bar ken sensilio ti panagpuonan",
-    "Electronics ken dentistry"
-   ]
+  "ui": {
+    "today": "ita",
+    "updated": "Na-update {t}",
+    "updated_label": "Na-update",
+    "wl_title": "Listaan ti Pagbantayan",
+    "wl_add": "Inayon iti listaan ti pagbantayan",
+    "wl_remove": "Ikkaten iti listaan ti pagbantayan",
+    "wl_empty": "Awan pay ti bantayam nga asset. Lukatan ti ania man a panid ti presio ket tapen ti bituen tapno mainayon ditoy.",
+    "pwa_install": "I-install ti Radar Price",
+    "pwa_install_line": "Inayon ti app iti home screen tapno napartak ti pannakaserrek.",
+    "dismiss": "Ibelleng",
+    "app_title": "Alaen ti app",
+    "app_sub": "Live a presio, dagiti alerto ken tsart — diretso iti home screen.",
+    "app_ios_steps": "Iti Safari, tapen ti Share icon, sa “Inayon iti Home Screen”.",
+    "app_android_steps": "Iti menu ti browser (⋮), tapen ti “I-install ti app” wenno “Inayon iti home screen”.",
+    "push_btn": "Pakaammuannak",
+    "push_note": "Mangipatulodkami iti maysa a pakaammo iti daytoy nga aparato no lumabes ti presio iti targetmo. Saan a kasapulan ti account wenno email.",
+    "push_saved": "Naisalakan ti alerto. Pakaammuandakanto daytoy nga aparato iti maminsan no lumabes ti presio iti targetmo.",
+    "push_err": "Saan a naisalakan ti alerto. Kitaen ti presio ket padasen manen.",
+    "push_denied": "Naserraan dagiti pakaammo. Palubosan dagiti pakaammo para iti daytoy a site iti settings ti browsermo, sa padasen manen.",
+    "push_unsupported": "Saan a suportaran daytoy a browser dagiti pakaammo ti aparato.",
+    "push_mine": "Dagiti alerto ti aparatom",
+    "push_del": "Ikkaten ti alerto",
+    "push_digest": "Inaldaw a pakabuklan ti presio",
+    "push_digest_note": "Maysa a ababa a pakaammo tunggal bigat a kaduana dagiti presio a surotem — wenno dagiti kadakkelan a naggunay iti aldaw no awan pay alertom.",
+    "push_digest_title": "Ti inaldaw a pakabuklam",
+    "push_digest_body": "Dagiti presio ita: {items}",
+    "delayed": "Naladaw",
+    "per": "kada {u}",
+    "u_gram": "gramo",
+    "u_ounce": "onsa",
+    "u_kilo": "kilo",
+    "u_tola": "tola",
+    "u_g10": "10 gramo",
+    "u_ton": "metriko a tonelada",
+    "u_barrel": "bariles",
+    "u_mmbtu": "MMBtu",
+    "u_gallon": "galon",
+    "u_bushel": "bushel",
+    "u_lb": "libra",
+    "u_cwt": "hundredweight",
+    "u_coin": "sensilio",
+    "u_point": "puntos",
+    "global_vs_local": "Global vs. lokal a presio",
+    "global_price": "Global a presio",
+    "local_price": "Lokal a presio",
+    "benchmark_reference": "Global a benchmark (pakyaw) — na-convert para iti reperensia",
+    "local_estimate": "Lokal a pattapatta",
+    "est_retail": "Pattapatta a retail a presio a mairaman ti bayad ti panagaramid",
+    "est_note": "Pattapatta laeng. Agduduma dagiti tiendaan iti buis, bayad ti panagaramid ken margin.",
+    "karat_title": "{a} babaen ti karat",
+    "karat": "Karat",
+    "purity": "Kinapuraw",
+    "price": "Presio",
+    "currencies_title": "Presio ti {a} kadagiti sabali a kuarta",
+    "col_ounce": "Kada onsa",
+    "col_gram": "Kada gramo",
+    "col_24h": "24 nga oras",
+    "col_7d": "7 nga aldaw",
+    "markets_title": "Dagiti metal, enerhia, agrikultura ken crypto",
+    "markets_sub": "Live a presio iti {cur}",
+    "list_title": "Dagiti presio ti metal, enerhia, komodidad ken crypto iti {country}",
+    "list_desc": "Live a presio para iti balitok, pirak, platinum, gambang, lana, gas, trigo, kape, dagiti stock index, Bitcoin ken dadduma pay iti {cur}.",
+    "alerts_title": "Dagiti alerto ti presio",
+    "alerts_desc": "Makaawat iti pakaammo no maabot ti presio ti targetmo, iti teleponom wenno babaen ti email.",
+    "alerts_cta": "Agaramid iti alerto",
+    "search_ph": "Agsapul kas pagarigan presio ti {a} iti {country}…",
+    "search_btn": "Agsapul",
+    "search_country": "Agsapul Pagilian",
+    "r1d": "1A",
+    "r1w": "1L",
+    "r1m": "1B",
+    "r1y": "1T",
+    "r5y": "5T",
+    "rall": "Amin",
+    "geo_ask": "Ipakita dagiti presio para iti {country} iti {cur}?",
+    "geo_yes": "Wen, isukat",
+    "geo_no": "Saan, agyamanak",
+    "footer_note": "Dagiti presio ket indikasio laeng ken mabalin a naladaw. Saan daytoy a balakad ti panagpuonan.",
+    "about": "Maipanggep",
+    "privacy": "Patakaran ti privacy",
+    "contact": "Kontak",
+    "theme": "Tema",
+    "language": "Pagsasao",
+    "country": "Pagilian",
+    "faq_title": "Masansan a maisaludsod",
+    "q1": "Mano ti presio ti {a} iti {country} ita?",
+    "a1": "Ti presio ti {a} iti {country} ita ket {p} {cur} kada {u}. Daytoy ti global spot price a naipasublat babaen ti kabaruan a gatad ti pannakasukat ken ma-update tunggal sumagmamano a minuto.",
+    "a1_bench": "Ti presio ti {a} a naipakita para iti {country} ket ti global a wholesale benchmark a na-convert iti kabaruan a gatad ti panagsukat: {p} {cur} iti kada {u}. Daytoy ket bilang laeng ti reperensia, saan a ti lokal a retail a presio, a maikeddeng iti lokal.",
+    "a1_local": "Ti presio ti {a} idiay {country} ita ket {p} {cur} iti kada {u}. Daytoy ti napasingkedan a lokal a presio manipud iti opisial a datos ti lokal a presio; ti global a benchmark, a na-convert para iti reperensia, ket naipakita a naisina iti daytoy a panid.",
+    "q2": "Apay a sabali ti lokal a presio iti global a presio?",
+    "a2": "Dagiti tiendaan ket mangnayon iti bayad ti panagaramid, buis, import duties ken margin ti aglaklako iti rabaw ti global spot price, isu a ti retail a presio iti {country} ket kadawyan a nangatngato.",
+    "q3": "Kasanu katen ti pannaka-update ti presio?",
+    "a3": "Dagiti live a presio ti merkado ket ma-refresh tunggal sumagmamano a minuto. Dagiti presio nga awan live feed na ket ma-update a manual ken ipakitada ti naudi a panawen ti pannaka-update.",
+    "cs_faq1_q": "Mano ti gasolina iti {country}?",
+    "cs_faq1_a": "Maysa a litro ti gasolina (95 octane) ket agbalor iti {petrol} iti {country} — agarup {usd} US dollars. Ti numero ket naggapu iti {src}, manipud {date}, naipasublat babaen ti agdama a gatad ti pannakasukat.",
+    "cs_faq2_q": "Mano ti gastos ti koriente ti balay iti {country}?",
+    "cs_faq2_a": "Dagiti balay iti {country} ket agbayad iti promedio a {elec} kada kWh, a mairaman amin a buis ({period}; taudan: {src}).",
+    "cs_faq3_q": "Mano ti Big Mac iti {country}?",
+    "cs_faq3_a": "Maysa a Big Mac ket agbalor iti {price} iti {country} — agarup {usd} US dollars (The Economist Big Mac index, {date}). Nalaka a wagas daytoy a pangipadis iti gastos ti panagbiag kadagiti pagilian.",
+    "cs_faq4_q": "Kasanu katen ti pannaka-update dagitoy a presio?",
+    "cs_faq4_a": "Dagiti presio ti gasolina, koriente ken Big Mac ket nabuntog nga agbaliw, isu a ma-refresh tunggal sumagmamano a bulan — ken tunggal numero ket maipakita laeng no adda naipablaak a taudan, a kaduana ti petsa ken taudanna a nainagan iti daytoy a panid.",
+    "cn_faq1_q": "Mano ti balor ti balitok dagiti sensilio iti {country} ita?",
+    "cn_faq1_a": "Tunggal sensilio iti ngato ket mabaloran babaen ti puraw a linaon a balitokna iti live spot price. Maysa a gramo ti puraw a balitok ket agbalor iti {gram} iti {country} ita, ket ti tabla ket padakkelna ti bagat ti puraw a balitok ti tunggal sensilio babaen ti dayta a balor.",
+    "cn_faq2_q": "Apay a dakdakkel ti singir dagiti aglaklako ngem dagiti balor a maipakita ditoy?",
+    "cn_faq2_a": "Dagiti balor iti daytoy a panid ket bilangenda laeng ti linaon a balitok, iti live spot price. Dagiti presio ti aglaklako ket mangnayon iti premium, bayad ti panagaramid ken buis, isu a nangatngatoda.",
+    "cn_faq3_q": "Kasanu a makuent ti balor ti balitok ti maysa a sensilio?",
+    "cn_faq3_a": "Ti bagat ti sensilio ket mapadakkel babaen ti kinapurawna tapno maala ti puraw a linaon a balitokna iti gramo, ket dayta a bagat ket mabaloran iti live a presio ti balitok kada gramo.",
+    "rt_faq1_q": "Mano ti gatad ti pannakasukat ti US dollar iti {country} ita?",
+    "rt_faq1_a": "Maysa nga US dollar ket kapada ti {usd} {cur} iti mid-market rate ita. Usaren ti converter iti ngato tapno ipasublat ti ania man a kantidad kadagiti kuarta a nailista iti daytoy a panid.",
+    "rt_faq2_q": "Ania ti mid-market exchange rate?",
+    "rt_faq2_a": "Daytoy ti tengnga a nagbaetan ti presio ti panaggatang ken panaglako ti maysa a kuarta iti global a merkado — ti rate a pagtagilakuan dagiti bangko. Dagiti bangko ken money changer ket mangnayon iti margin, isu a ti rate a maalam no agsukatka a talaga iti kuarta ket saan unay a makagunggona.",
+    "rt_faq3_q": "Kasanu katen ti pannaka-update dagitoy nga exchange rate?",
+    "rt_faq3_a": "Dagiti exchange rate iti daytoy a panid ket mid-market rates, ma-update tunggal oras.",
+    "cl_faq1_q": "Kasanu a kuentaek ti balor ti balitokko iti {country}?",
+    "cl_faq1_a": "Ikabil ti bagat ken karat iti gold calculator iti ngato. Baloranna ti balitokmo manipud iti live a global a presio — ita {p} {cur} kada {u} para iti 24-karat a balitok — a naiskala babaen ti kinapuraw ti karat a pilim.",
+    "cl_faq2_q": "Mano ti zakat a rumbeng a bayadan para iti balitok ken pirak?",
+    "cl_faq2_a": "Ti zakat ket 2.5% ti balor, rumbeng a bayadan no maabot ti balitokmo ti nisab a 85 a gramo — 595 a gramo para iti pirak — ken tengngelem daytoy iti maysa a tawen a lunar. Ti zakat calculator iti ngato ket kuentaenna daytoy manipud kadagiti presio ita. Daytoy ket pagannurotan; agsaludsod iti eskolar maipanggep iti kasom.",
+    "cl_faq3_q": "Apay a nababbaba ti ited ti tiendaan ngem ti balor ti calculator?",
+    "cl_faq3_a": "Ti calculator ket naibatay iti global spot price. Dagiti tiendaan ket agbayad iti nababbaba ngem daytoy para iti nagamit a balitok, ta ikkatenda ti bayad ti panagaramid ken ti margin da.",
+    "title": "Presio ti {a} iti {country} ita | kada {u} iti {cur}",
+    "desc": "Live a presio ti {a} iti {country} iti {cur}: kada gramo, onsa ken kilo, tsart ti presio ken ti global vs. lokal a presio. Ma-update tunggal sumagmamano a minuto.",
+    "title_idx": "Index ti {a} ita | live a balor ken tsart",
+    "desc_idx": "Live a balor ti index ti {a}, panagbaliw iti aldaw ken tsart ti presio. Ma-update tunggal sumagmamano a minuto.",
+    "history_note": "Ti pakasaritaan ket nabangon manipud kadagiti inaldaw a panagserra.",
+    "unit_label": "Yunit",
+    "sample_note": "Sample a datos",
+    "nav_all": "Dagiti Merkado",
+    "nav_rates": "Dagiti Kuarta",
+    "nav_calc": "Dagiti Calculator",
+    "cat_precious": "Nabaknang a metal",
+    "cat_industrial": "Industrial a metal",
+    "cat_energy": "Enerhia",
+    "cat_agri": "Agrikultura",
+    "cat_index": "Dagiti stock index",
+    "cat_crypto": "Crypto",
+    "bars_title": "Dagiti bar ken sensilio ti {a}: presio ti panaggatang ken panaglako iti {cur}",
+    "bar_size": "Kadakkel",
+    "bar_buy": "Gumatang manipud iti aglaklako",
+    "bar_sell": "Ilako manen",
+    "bar_prem": "Premium iti ngato ti spot",
+    "bars_note": "Kadawyan a presio ti aglaklako a naibatay iti global a presio a nainayon ti kadawyan a premium. Dagiti pudno a presio ket agduduma babaen ti tiendaan ken aldaw.",
+    "used_title": "Nagamit ken scrap a {a}: presio ti panaggatang manen kada gramo iti {cur}",
+    "used_note": "Ti nagamit nga alahas ket kadawyan a magatang manen iti nababbaba ngem ti baro a presio. Dagitoy ket kadawyan a pattapatta.",
+    "used_col": "Panaggatang manen kada gramo",
+    "ladder_title": "Dagiti bar ti {a} babaen ti bagat: balor ti panagrunaw ken pattapatta a presio ti tiendaan iti {cur}",
+    "shop_title": "Panaggatang iti baro vs panaglako iti nagamit a {a}: dagiti presio ti tiendaan kada gramo iti {cur}",
+    "gp_title": "Presio ti gramo ti balitok iti lokal a merkado idiay {country}",
+    "gp_board": "Presio ti lokal a merkado",
+    "gp_diff": "Paggidiatan iti presio ti spot",
+    "gp_note_excl": "Saan a mairaman iti presio ti merkado ti {term} — ti bayad iti panagaramid nga inayon dagiti tienda iti tunggal banag — ken buis. Ti paggidiatan ket idilig na ti presio ti merkado iti presio kada gramo manipud iti spot ita nga aldaw.",
+    "gp_note_incl": "Mairaman iti presio ti merkado ti {term} (bayad iti panagaramid). Ti paggidiatan ket idilig na ti presio ti merkado iti presio kada gramo manipud iti spot ita nga aldaw.",
+    "gp_range": "Kadawyan a {term}: {range}.",
+    "gp_faq_q": "Anya ti presio ti gramo ti balitok iti lokal a merkado idiay {country}?",
+    "gp_faq_a": "Ti presio ti merkado ti gramo ti balitok a {k}K idiay {country} ket {p} {cur} idi {date} ({src}), sakbay ti {term} ken buis.",
+    "cs_fuel_q": "Mano ti {fuel} idiay {country}?",
+    "cs_fuel_a": "Ti maysa a litro ti {fuel} ket {price} idiay {country} — agarup {usd} a dolyar ti US. Ti bilang ket manipud iti {src}, idi {date}, na-convert iti agdama a rate ti panagsinnukat.",
+    "cs_fuel_h": "Presio ti gasolina idiay {country} segun iti kita",
+    "an_title": "Opisial a naituding a presio ti {asset} idiay {country}",
+    "an_line": "{label}: {price} {cur} kada {unit} ({season}). Taudan: {src}, {date}.",
+    "an_note": "Daytoy ket presio a naituding dagiti autoridad, saan a presio ti merkado. Ti global a pagrukodan iti ngato ket pakyaw a reperensia a na-convert para iti panangidilig; saan daytoy ti presio idiay {country}.",
+    "an_faq_q": "Ania ti opisial a presio ti {asset} idiay {country}?",
+    "u_quintal": "kintal (100 kg)",
+    "u_ardeb": "ardeb (150 kg)",
+    "kerosene": "Kerosene",
+    "est_median_making": "Batayan ti global a pattapatta: median a bayad ti panagaramid {p}%.",
+    "est_median_used": "Batayan ti global a pattapatta: median a diskuento ti nagamit a balitok {p}%.",
+    "est_size_note": "Dagiti kadakkel nga awan nasukisok a premium (gudua nga onsa, tola) ket ipakitada laeng ti balor ti panagrunaw.",
+    "rates_title": "Dagiti exchange rate a maibusor iti {cur}",
+    "rates_sub": "Mid-market rates, ma-update tunggal oras",
+    "rates_desc": "Live nga exchange rate dagiti kangrunaan a kuarta ti lubong a maibusor iti {cur}, mainayon ti maysa a currency converter.",
+    "curr_title": "Live nga Exchange Rate — Amin a 166 a Kuarta vs USD",
+    "curr_desc": "Live nga exchange rate para iti amin a 166 a kuarta a maibusor iti US dollar, mainayon ti maysa a currency converter.",
+    "mg_add": "Add a holding",
+    "mg_asset": "Metal",
+    "mg_bar": "bar",
+    "mg_buy_cur": "Purchase currency",
+    "mg_buy_date": "Purchase date (optional)",
+    "mg_buy_price": "Purchase price (optional)",
+    "mg_cancel": "Cancel",
+    "mg_cost_unknown": "No purchase price recorded",
+    "mg_delete": "Delete",
+    "mg_desc": "Track your gold, silver, platinum and palladium holdings at live prices: total value, purchase cost and gain or loss. Stored only on your device — no account, nothing uploaded.",
+    "mg_display_cur": "Show values in",
+    "mg_edit": "Edit",
+    "mg_empty": "No holdings yet. Add your first piece of gold or silver above to see what it is worth today.",
+    "mg_export": "Export",
+    "mg_gain": "Gain / loss",
+    "mg_holdings": "Your holdings",
+    "mg_import": "Import",
+    "mg_import_err": "That file could not be read as a My Gold export.",
+    "mg_karat": "Karat",
+    "mg_label": "Label (optional)",
+    "mg_label_ph": "e.g. Grandma's bracelet",
+    "mg_melt_note": "Values use the live melt (spot) price, before dealer premiums, making charges and taxes.",
+    "mg_nav": "My Gold",
+    "mg_partial": "Some prices are unavailable, so the total covers {n} of {m} holdings.",
+    "mg_preset": "Coin / bar",
+    "mg_preset_custom": "Custom weight",
+    "mg_prices_link": "See today's shop prices for your country",
+    "mg_privacy": "Private by design: your holdings are stored only in this browser on this device. Nothing is sent to our servers and there is no account.",
+    "mg_ratio": "Gold : silver value ratio",
+    "mg_save": "Save holding",
+    "mg_tag": "What is your gold worth today? Add the pieces you own and see their live value, what you paid, and your gain or loss — updated every minute.",
+    "mg_title": "My Gold — Live Value of Your Gold & Silver Holdings",
+    "mg_total_cost": "Purchase cost",
+    "mg_total_value": "Total value",
+    "mg_unavailable": "Price unavailable",
+    "mg_unit_g": "grams",
+    "mg_unit_oz": "troy ounces",
+    "mg_weight": "Weight",
+    "rates_page_title": "Dagiti exchange rate ti kuarta ken converter iti {country}",
+    "conv_title": "Currency converter",
+    "conv_amount": "Kantidad",
+    "conv_from": "Manipud",
+    "conv_to": "Agingga",
+    "conv_result": "{amount} {from} = {value} {to}",
+    "calc_page_title": "Gold calculator ken zakat calculator iti {country}",
+    "calc_page_desc": "Kuentaen ti balor ti balitokmo babaen ti bagat ken karat iti {cur}, ken kitaen ti zakat ti balitok ken pirak babaen kadagiti presio ita.",
+    "calc_title": "Calculator ti balor ti balitok",
+    "calc_weight": "Bagat",
+    "calc_unit": "Yunit",
+    "calc_karat": "Karat",
+    "calc_value": "Pattapatta a balor",
+    "calc_note": "Naibatay iti global a presio. Dagiti tiendaan ket agbayad iti nababbaba ngem daytoy para iti nagamit a balitok.",
+    "scrap_title": "Scrap gold calculator",
+    "scrap_discount": "Diskuento ti aglaklako %",
+    "scrap_melt": "Balor ti panagrunaw",
+    "tax_title": "Calculator ti buis ken duty ti balitok",
+    "tax_type": "Kita ti banag",
+    "tax_bullion": "Bullion (dagiti bar ken sensilio)",
+    "tax_jewelry": "Alahas",
+    "tax_duty": "Import duty",
+    "tax_vat": "VAT / GST",
+    "tax_total": "Total a mairaman dagiti buis",
+    "tax_nodata": "Awan pay nasukisok a datos ti buis para iti daytoy a pili.",
+    "vat_title": "VAT calculator",
+    "vat_rate": "VAT rate %",
+    "vat_mode": "Klase ti presio",
+    "vat_incl": "Mairaman ti VAT",
+    "vat_excl": "Di mairaman ti VAT",
+    "vat_net": "Presio nga awan VAT",
+    "vat_gross": "Presio nga adda VAT",
+    "zakat_title": "Zakat ti balitok ken pirak",
+    "zakat_nisab_gold": "Nisab ti balitok (85 a gramo)",
+    "zakat_nisab_silver": "Nisab ti pirak (595 a gramo)",
+    "zakat_gold_g": "Ti balitokmo, iti gramo (kapada ti 24K)",
+    "zakat_silver_g": "Ti pirakmo, iti gramo",
+    "zakat_due": "Zakat a rumbeng a bayadan (2.5%)",
+    "zakat_note": "Ti zakat ket rumbeng a bayadan para iti sanikua a natengngel iti maysa a tawen a lunar iti ngato ti nisab. Daytoy ket pagannurotan, agsaludsod iti eskolar maipanggep iti kasom.",
+    "zakat_below": "Iti baba ti nisab: awan zakat a rumbeng a bayadan para iti daytoy a kantidad.",
+    "related_title": "Popular a panagsapul",
+    "retail_basis": "Naibatay iti {n} a lokal a taudan, nasukisok {d}.",
+    "u_share": "share",
+    "u_rate": "rate",
+    "u_mbf": "1,000 board feet",
+    "cat_stock": "Dagiti Stock",
+    "cat_forex": "Dagiti paris ti kuarta",
+    "cat_construction": "Dagiti materiales ti konstruksiom",
+    "perf_title": "Pagpabuya",
+    "p_7d": "1 a lawas",
+    "p_30d": "1 a bulan",
+    "p_90d": "3 a bulan",
+    "p_ytd": "Manipud rugi ti tawen",
+    "p_1y": "1 a tawen",
+    "p_5y": "5 a tawen",
+    "range52": "Saklaw ti 52 a lawas",
+    "ath": "Kangatuan iti datosmi",
+    "atl": "Kababaan iti datosmi",
+    "since": "Pakasaritaan manipud {d}",
+    "about_title": "Maipanggep iti {a}",
+    "drivers_title": "Ania ti mangiggar iti presio",
+    "uses_title": "Para ania a mausar",
+    "source_note": "Taudan: {s}. Dagiti presio ket indikasio laeng ken mabalin a naladaw.",
+    "about_stock": "Dagiti share ti {a} ket mapresioan iti {c}. Ti panid ket ipakitana ti kabaruan a naladaw a presio, ti panagbaliw ita ken iti at-atiddog a panawen, ken ti isu met laeng a presio a naipasublat kadagiti sabali a kuarta.",
+    "about_forex": "Ti {a} ket ipakitana no mano ti maikadua a kuarta ti magatang ti maysa a yunit ti umuna a kuarta. Dagiti rate ket aggargarawda kaduana dagiti interest rate, inflation, tagilako ken dagiti damag ti ekonomia dagiti dua a pagilian.",
+    "about_crypto": "Ti {a} ket maysa a cryptocurrency. Ti presiona ket maikeddeng babaen ti panagtagilako kadagiti exchange iti agmalem ken mabalin nga agbaliw a dagus. Ti panid ket ipakitana ti live a presio, ti panagbaliw kadagiti nadumaduma a panawen ken ti presio kadagiti sabali a kuarta.",
+    "about_commodity": "Ti {a} ket maysa a matagtagilako a komodidad. Ti presiona ket surotenna ti suplay, demanda, panawen, dagiti kuarta ken dagiti damag. Ti panid ket ipakitana ti kabaruan a presio, ti panagbaliw kadagiti nadumaduma a panawen ken ti presio kadagiti sabali a kuarta.",
+    "about_index": "Ti {a} ket rukodenna ti pagpabuya ti maysa a rimpuok dagiti share. Ti balor ket adda kadagiti puntos ti index ken aggargaraw kaduana dagiti presio ti share dagiti kompanianna.",
+    "tail_list_title": "Dagiti stock, crypto, paris ti kuarta ken ad-adu a komodidad",
+    "tail_list_desc": "Live a presio dagiti global a stock, ad-adu a cryptocurrency, dagiti paris ti kuarta ken kanayonan a komodidad, a kaduana dagiti tsart ken pagpabuya.",
+    "tail_title": "Presio ti {a} ita | live a balor ken tsart",
+    "tail_desc": "Live a presio ti {a} a kaduana ti tsart ken pagpabuya iti 1 a lawas, 1 a bulan, 1 a tawen ken ad-adu pay. Ma-update tunggal sumagmamano a minuto.",
+    "nav_dev": "Dagiti Developer",
+    "nav_compare": "Ipadis",
+    "terms": "Dagiti termino ti panagusar",
+    "disclaimer": "Disclaimer",
+    "cookies": "Patakaran ti cookie",
+    "developers": "API para kadagiti developer",
+    "alert_title": "Makaala iti alerto ti presio",
+    "alert_email": "Ti emailmo",
+    "alert_target": "Target a presio ({cur})",
+    "alert_above": "Ngumato iti ngato",
+    "alert_below": "Bumaba iti baba",
+    "alert_dir": "Direksion",
+    "alert_submit": "Agaramid iti alerto",
+    "alert_ok": "Naisalakan ti alerto. I-emaildaka iti maminsan no lumabes ti presio iti targetmo.",
+    "alert_err": "Saan a naisalakan ti alerto. Kitaen ti email ken presio ket padasen manen.",
+    "alert_privacy": "Usarenmi laeng ti emailmo tapno maipatulod daytoy nga alerto.",
+    "contact_title": "Ipatulodannakami iti mensahe",
+    "contact_name": "Ti naganmo",
+    "contact_email": "Ti emailmo",
+    "contact_msg": "Mensahe",
+    "contact_send": "Ipatulod",
+    "contact_ok": "Agyamanak. Naipatulod ti mensahem.",
+    "contact_err": "Saan a naipatulod ti mensahe. Pangngaasim ta padasem manen inton madamdama.",
+    "dev_title": "Libre a price API",
+    "dev_desc": "Usaren dagiti presiomi iti bukodmo nga app wenno website. Dagiti libre a tulbek ket sakupenda amin nga asset a surotenmi ken limitado iti 150 a kiddaw tunggal bulan. Pangngaasim ta inaganam ti site.",
+    "dev_endpoints": "Dagiti Endpoint",
+    "dev_request": "Alaen ti libre nga API key",
+    "dev_email": "Ti emailmo",
+    "dev_purpose": "Ania ti bangonem?",
+    "dev_get": "Alaen ti tulbek",
+    "dev_key": "Ti API keymo (salakanen ita, maipakita laeng iti maminsan)",
+    "dev_err": "Saan a nakaaramid iti tulbek. Kitaen ti email ket padasen manen.",
+    "dev_usage": "Ipatulod ti tulbek iti x-api-key header.",
+    "cmp_title": "Ipadis ti dua nga asset",
+    "cmp_a": "Umuna nga asset",
+    "cmp_b": "Maikadua nga asset",
+    "cmp_ratio": "Ratio (umuna a nabingay iti maikadua)",
+    "cmp_now": "Ita",
+    "cmp_desc": "Ipadis ti ania man a dua nga asset: ti ratio iti nagbaetanda iti panaglabas ti panawen, kas pagarigan ti ratio ti balitok agingga iti pirak.",
+    "cmp_page_title": "Ipadis dagiti presio ken ratio iti {country}",
+    "roi_title": "Calculator ti ganansia",
+    "roi_buy": "Presio ti panaggatang",
+    "roi_amount": "Kantidad",
+    "roi_now": "Presio ita",
+    "roi_profit": "Ganansia wenno pannakaabak",
+    "roi_pct": "Subli",
+    "units_title": "Unit converter",
+    "units_value": "Balor",
+    "units_from": "Manipud",
+    "units_to": "Agingga",
+    "calc_tools_desc": "Dagiti calculator para iti balor ti balitok, zakat, ganansia ken dagiti yunit.",
+    "nav_costs": "Dagiti Gastos",
+    "costs_title": "Gastos ti panagbiag iti {country}: dagiti presio ti gasolina, koriente ken Big Mac",
+    "costs_desc": "Kabaruan a presio ti pump, taripa ti koriente ti balay ken presio ti Big Mac iti {country}, iti {cur}, a kaduana dagiti taudan.",
+    "fuel_h": "Dagiti presio ti gasolina",
+    "petrol95": "Gasolina (95 octane)",
+    "diesel": "Diesel",
+    "lpg": "LPG (autogas)",
+    "per_litre": "kada litro",
+    "elec_h": "Koriente ti balay",
+    "elec_note": "Promedio a presio ti balay kada kWh a mairaman amin a buis",
+    "water_h": "Danum ti balay",
+    "per_m3": "kada metro kubiko (m³)",
+    "water_note": "Naipablaak a taripa ti pagtaengan kada metro kubiko; ti pagbatayan (block, rugit a danum, buis) ket nainaganan iti linia ti taudan",
+    "cs_water_q": "Mano ti gastos ti danum ti balay iti {country}?",
+    "cs_water_a": "Dagiti balay iti {country} ket agbayad iti {water} kada metro kubiko iti naipablaak a taripa ti pagtaengan ({period}; taudan: {src}).",
+    "lpg_cyl_h": "Tangke ti LPG a gas a pagluto",
+    "per_cylinder": "kada {kg} kg a tangke",
+    "lpg_cyl_note": "Naipablaak a presio para iti maysa a refill a tangke ti nakuna a kadakkel; ti deposito ken panangiyawat ket mabalin a nayon",
+    "cs_lpgcyl_q": "Mano ti maysa a tangke ti LPG iti {country}?",
+    "cs_lpgcyl_a": "Ti {kg} kg a tangke ti LPG iti {country} ket {price} iti naipablaak a presio ({period}; taudan: {src}).",
+    "per_kwh": "kada kWh",
+    "bigmac_h": "Presio ti Big Mac",
+    "bigmac_note": "Maysa a Big Mac iti {country}, nalaka a wagas a pangipadis iti gastos ti panagbiag",
+    "costs_asof": "Datos manipud {date}",
+    "costs_source": "Taudan: {src}",
+    "costs_note": "Dagitoy a numero ket nabuntog nga agbaliw, ma-refresh tunggal sumagmamano a bulan ken maipakita laeng no adda naipablaak a taudan.",
+    "u_sheet": "dahon",
+    "u_m3": "metro kubiko",
+    "nav_coins": "Dagiti sensilio & yunit",
+    "coins_title": "Dagiti sensilio a balitok ken yunit iti {country}: balor ti linaon a balitok",
+    "coins_desc": "Balor ti linaon a balitok dagiti popular a sensilio ken lokal a yunit ti balitok iti {country}, iti {cur}, a naibatay iti live a presio ti balitok.",
+    "coin_weight": "Bagat",
+    "coin_fine": "Kinapuraw",
+    "coin_pure": "Puraw a balitok",
+    "coin_value": "Balor ti balitok",
+    "coins_note": "Linaon a balitok laeng, iti live spot price. Dagiti presio ti aglaklako ket mangnayon iti premium, bayad ti panagaramid ken buis, isu a nangatngatoda.",
+    "fc_title": "Pattapatta ti presio ti balitok",
+    "fc_desc": "Ania ti pattapatta dagiti dadakkel a bangko para iti presio ti balitok: tunggal naipablaak a target a kaduana ti taudan ken petsana, ti maipagarup a panaggaraw manipud iti presio ita, ken ti saklaw ti 52 a lawas ti balitok.",
+    "fc_table": "Dagiti pattapatta ti bangko iti presio ti balitok",
+    "fc_bank": "Bangko",
+    "fc_target": "Target",
+    "fc_horizon": "Panawen",
+    "fc_published": "Naipablaak",
+    "fc_implied": "Maipagarup a panaggaraw",
+    "fc_current": "Presio ti balitok ita",
+    "fc_note": "Ti pattapatta ket pattapatta ti nangipablaak babaen kadagiti naibaga nga annugotna, saan a kari. Dagiti bangko ket baliwanda dagitoy a target iti las-ud ti tawen, ken dagiti panagbaliw ket paset ti ladawan.",
+    "fc_context": "Balitok iti konteksto",
+    "fc_hi52": "Kangatuan iti 52 a lawas",
+    "fc_lo52": "Kababaan iti 52 a lawas",
+    "fc_ath": "Kangatuan iti amin a panawen",
+    "fc_ytd": "Itoy a tawen",
+    "fc_source": "Taudan",
+    "fc_drivers": "Ania ti pagbatayan dagiti pattapatta",
+    "fc_h_end2026": "Ngudo ti 2026",
+    "fc_h_q42026": "Promedio ti Q4 2026",
+    "fc_h_end2027": "Ngudo ti 2027",
+    "fc_h_h22026": "Maikadua a kagudua ti 2026",
+    "fc_faq1_q": "Ania ti pattapatta ti presio ti balitok para iti 2026?",
+    "fc_faq1_a": "Awan ti maymaysa a pattapatta. Dagiti bangko a masurot iti ngato ket mangipablaakda kadagiti target manipud {low} agingga iti {high} US dollars kada onsa para iti ngudo ti 2026, tunggal maysa babaen kadagiti nadumaduma nga annugot maipanggep iti panaggatang ti central bank, dagiti interest rate ken ti dolyar.",
+    "fc_faq2_q": "Matungpal kadi dagiti pattapatta ti balitok dagiti bangko?",
+    "fc_faq2_a": "Masansan a saan a eksakto. Idi 2025 dagiti naipablaak a target ti bangko ket addada iti baba ti pudno a nakaguduan ti balitok iti tawen. Ibilang ti tunggal target kas senario ti maysa a bangko, ken bantayan no kasanu a mabalbaliwan daytoy.",
+    "dv_title": "Libre a price API para iti balitok, dagiti metal, crypto, dagiti komodidad, dagiti stock ken dagiti kuarta",
+    "dv_desc": "Libre ken mabayadan a JSON API a kaduana dagiti live ken 5 a tawen a pakasaritaan a presio para iti balitok, pirak, industrial a metal, lana, dagiti mula, 39 a cryptocurrency, dagiti stock, dagiti index ken 166 a kuarta. Agkiddaw iti libre a tulbek iti maysa a minuto.",
+    "dv_intro": "Usaren dagiti presiomi iti appmo, spreadsheet, bot wenno websitemo. JSON babaen ti HTTPS, 5 a tawen nga inaldaw a pakasaritaan, 166 a kuarta. Agkiddaw iti libre a tulbek iti baba; dagiti mabayadan a plano ket pangatuenda dagiti limit, ken ti Pro, Business ken Local ket lukatanda ti tunggal kategoria — a mairaman dagiti presio ti industrial, mannalon, stock ken index a saan nga ilako ti kaaduan nga API.",
+    "dv_baseurl": "Base URL",
+    "dv_spec": "OpenAPI spec",
+    "dv_plans": "Dagiti Plano",
+    "dv_plan": "Plano",
+    "dv_price": "Presio",
+    "dv_reqmo": "Dagiti kiddaw / bulan",
+    "dv_permin": "Kada minuto",
+    "dv_assets_col": "Dagiti Asset",
+    "dv_maxage": "Kaatiddog a edad ti datos",
+    "dv_free_word": "Libre",
+    "dv_scope_starter": "Nabaknang a metal, crypto, enerhia & dagiti kuarta",
+    "dv_scope_local": "Amin nga asset + lokal a presio babaen ti pagilian",
+    "dv_scope_all": "Amin nga asset",
+    "dv_plans_note": "Dagiti presio ket USD kada bulan ken mabalin nga agbaliw. Dagiti libre a tulbek ket kasapulan ti pannakaaprobar; dagiti nabayadan a tulbek ket automatiko nga agaktibo kalpasan a makumpirma ti bayad. Enterprise wenno nangatngato a limit:",
+    "dv_app_note": "Dagiti mabayadan a plano ket saan a mailako iti uneg ti app. Tapno ag-subscribe wenno ag-renew, lukatan ti panid dagiti developer iti websitemi — ti planom ken API keymo ket agpada met laeng idiay.",
+    "dv_app_btn": "Lukatan ti website",
+    "dv_contact_us": "kontakennakami",
+    "dv_getkey": "Alaen ti tulbek",
+    "dv_email": "Email",
+    "dv_plan_label": "Plano",
+    "dv_free_approval": "(libre, kasapulan ti pannakaaprobar)",
+    "dv_paywith": "Bayadan babaen",
+    "dv_card": "Card / PayPal (intero a lubong)",
+    "dv_crypto": "Crypto (USDT, BTC, ETH...)",
+    "dv_need": "Ania ti kasapulam?",
+    "dv_everything": "Amin",
+    "dv_syms_label": "Wenno espesipiko nga asset (dagiti simbolo a naisina babaen ti koma, kas pagarigan GOLD, SILVER, BTC)",
+    "dv_purpose": "Ania ti bangonem? (saan a kasapulan)",
+    "dv_req_free": "Agkiddaw iti libre a tulbek",
+    "dv_continue": "Ituloy iti panagbayad",
+    "dv_your_request": "Ti kiddawmo",
+    "dv_req_id": "Request ID",
+    "dv_status_code": "Status code",
+    "dv_check": "Kitaen ti kasasaad",
+    "dv_approved": "Naaprobaran. Ti API keymo:",
+    "dv_pending": "Urayen ti pannakaaprobar. Salakanen ti request IDmo {id} ken status code {token} tapno makita inton madamdama.",
+    "dv_awaiting": "Urayen ti kumpirmasion ti bayad. Kitaen manen iti maysa a minuto.",
+    "dv_rejected": "Napaay. {note}",
+    "dv_status": "Kasasaad: {status}",
+    "dv_notfound": "Saan a nabirukan. Kitaen ti ID ken code.",
+    "dv_received": "Naawat ti kiddaw.",
+    "dv_wrong": "Adda biddut. Pangngaasim ta padasem manen.",
+    "dv_quick": "Napardas a panagrugi",
+    "dv_endpoint": "Endpoint",
+    "dv_returns": "Isubli",
+    "dv_ep_overview": "Kabaruan a presio, panagbaliw iti aldaw, pagpabuya (1l agingga 5t), saklaw ti 52 a lawas ken amin a panawen, 7 nga aldaw a sparkline para iti tunggal asset iti saklawmo",
+    "dv_ep_chart": "Inaldaw a pakasaritaan (balor, lukat, ngato, baba)",
+    "dv_ep_rates": "166 a rate ti kuarta a maibusor iti USD, ma-update tunggal oras",
+    "dv_ep_symbols": "Tunggal simbolo ken no sakupen ti tulbekmo daytoy",
+    "dv_ep_usage": "Ti planom, saklaw ken panagusarmo ita",
+    "dv_headers_note": "Dagiti header iti tunggal sungbat: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Iti ngato ti limit ket makaawatka iti HTTP 429. Pangngaasim ta i-cache dagiti sungbat ken inaganam ti site.",
+    "dv_supported": "Dagiti masuportaran nga asset",
+    "dv_faq_title": "Masansan a maisaludsod",
+    "dv_cat_precious": "Nabaknang a metal (balitok, pirak, platinum, palladium)",
+    "dv_cat_industrial": "Industrial a metal (gambang, nickel, zinc, lithium...)",
+    "dv_cat_energy": "Enerhia (lana, gas, dagiti gasolina)",
+    "dv_cat_agri": "Agrikultura (trigo, kape, asukar...)",
+    "dv_cat_crypto": "Dagiti Cryptocurrency",
+    "dv_cat_stock": "Dagiti Stock",
+    "dv_cat_index": "Dagiti stock index",
+    "dv_cat_forex": "Dagiti paris ti kuarta",
+    "dv_k_precious": "nabaknang a metal",
+    "dv_k_industrial": "industrial a metal",
+    "dv_k_energy": "enerhia",
+    "dv_k_agri": "agrikultura",
+    "dv_k_crypto": "dagiti cryptocurrency",
+    "dv_k_stock": "dagiti stock",
+    "dv_k_index": "dagiti index",
+    "dv_k_forex": "dagiti paris ti kuarta",
+    "dv_faq1_q": "Pudno kadi a libre ti price API?",
+    "dv_faq1_a": "Wen. Ti Libre a plano ket sakupenna ti tunggal asset a surotenmi — a mairaman dagiti manmano a komodidad a saan nga awaten ti kaaduan a price API — a kaduana ti 150 a kiddaw tunggal bulan. Dagiti libre a tulbek ket maaprobaran a manual, kadawyan iti las-ud ti maysa nga aldaw, ken kidawenmi a inaganam ti site.",
+    "dv_faq2_q": "Kasanu kapresko ti datos?",
+    "dv_faq2_a": "Dagiti futures, stock ken index ket ma-refresh agarup tunggal 15 a minuto, dagiti dadakkel a crypto ket gangganani live, ken sumagmamano nga industrial a metal tunggal sumagmamano nga oras. Awan plano a mangitukon iti tick-by-tick a datos. Tunggal sungbat ket mairaman ti oras ti pannaka-update.",
+    "dv_faq3_q": "Ania dagiti asset a masakupan?",
+    "dv_faq3_a": "{n} nga asset: {list}, mainayon dagiti exchange rate para iti 166 a kuarta.",
+    "dv_faq4_q": "Kasanu nga agtrabaho dagiti mabayadan a plano?",
+    "dv_faq4_a": "Agpili iti plano ken dagiti kategoria a kasapulam, agbayad babaen ti card (intero a lubong) wenno crypto, ket ti tulbekmo ket automatiko nga agaktibo no makumpirma ti bayad.",
+    "dv_faq5_q": "Makaalaak kadi kadagiti presio ti lokal a tiendaan imbes a dagiti laeng presio ti lubong?",
+    "dv_faq5_a": "Wen — ti Local a plano ket mangnayon iti retail a datos kada pagilian babaen ti /v1/local: dagiti buis ti balitok ken pirak, import duties, bayad ti panagaramid ken dagiti premium ti bar, tunggal maysa a kaduana ti opisial a taudan ken petsa ti pannakataripato, para kadagiti pagilian a pilim. Kaaduan kadagitoy a pagilian ket saan a mailako iti ania man a sabali nga API.",
+    "dv_faq6_q": "Makaalaak kadi iti datos ti pakasaritaan?",
+    "dv_faq6_a": "Wen, inaldaw a pakasaritaan agingga iti agarup 5 a tawen para iti kaaduan nga asset babaen ti /v1/chart.",
+    "nw_title": "Damag ti merkado & inaldaw a pakabuklan",
+    "nw_desc": "Inaldaw a pakabuklan ti merkado a nakuent manipud kadagiti live a presio, dagiti pattapatta ti balitok dagiti bangko, ken dagiti ulo ti damag manipud iti World Gold Council, LBMA ken ti Silver Institute.",
+    "nw_brief_h": "Pakabuklan ti merkado ita",
+    "share_btn": "Ibingay",
+    "brief_movers": "Dagiti kadakkelan a naggunay",
+    "card_visit": "Sarungkaren ti Radar Price",
+    "card_browse": "Kitaen amin a live a presio",
+    "nw_brief_sub": "Nakuent manipud iti bukodmi a datos ti presio — awan dagiti kapanunutan, dagiti numero laeng.",
+    "nw_targets_h": "Dagiti pattapatta ti balitok dagiti bangko",
+    "nw_targets_sub": "Ania ti namnamaen dagiti dadakkel a bangko para iti balitok — masurot a kaduana dagiti taudan ken petsa.",
+    "nw_targets_link": "Kompleto a panid ti pattapatta",
+    "nw_news_h": "Manipud iti industria",
+    "nw_news_sub": "Dagiti ulo ti damag manipud iti World Gold Council, ti LBMA ken ti Silver Institute, tunggal maysa a naisilpo iti taudanna.",
+    "nw_source": "Taudan",
+    "nw_empty": "Dagiti ulo ti damag ket saan a magun-od ita — pangngaasim ta kitaem manen iti apagbiit.",
+    "nw_updated": "Na-update {t}",
+    "ct_line": "Linia",
+    "ct_candles": "Dagiti kandela",
+    "chart_expand": "Padakkelen ti tsart",
+    "chart_close": "Rummuar iti full screen",
+    "hist_title": "Pakasaritaan ti presio",
+    "hist_date": "Petsa",
+    "hist_close": "Serra",
+    "hist_change": "Panagbaliw",
+    "cat_more": "Ipakita ti ad-adu",
+    "cat_less": "Ipakita ti basbassit",
+    "app_dl_cta": "I-download ti app — tapen ditoy",
+    "app_dl_pc": "Para iti daytoy a computer",
+    "app_dl_phone": "Mobile a bersion",
+    "app_dl_pc_steps": "Tapno ma-install iti daytoy a computer: lukatan ti menu ti browsermo ket pilien ti “I-install ti app” — wenno kliken ti install icon iti makannawan a pungto ti address bar.",
+    "app_dl_qr": "Itudo ti kamera ti teleponom iti code tapno maala ti app",
+    "methodology": "Metodolohia ken dagiti taudan ti datos",
+    "spec_title": "Dagiti espesipikasion ti merkado ken kontrata",
+    "spec_venue": "Pagtagilakuan ken lugar",
+    "spec_size": "Kadakkel ti kontrata",
+    "spec_hours": "Oras ti panagtagilako",
+    "idxfx_title": "{a} kadagiti sabali a kuarta",
+    "idxfx_note": "Naikuot kadagiti punto. Naitukar iti live nga exchange rate: 1 USD = {r}.",
+    "ni_hma_title": "Reperensia a presio ti HMA/HPM nickel ti Indonesia",
+    "ni_hma_note": "Ti ministeryo ti ESDM ti Indonesia ket isaadna ti reperensia a presio ti HMA/HPM para iti nickel mamindua iti makabulan, a nakalkula manipud kadagiti average ti presio ti LME. Daytoy a panid ket ipakpakatana ti live a presio a naibatay iti LME: {p} {cur} iti tunggal {u}.",
+    "pt_med_title": "Platinum a medikal ken dental",
+    "pt_med_note": "Ti medikal a platinum ket ti alloy ti platinum a mausar iti dentistry ken medikal nga alikamen. Saan a mailako kas sabali a grado — ti balor na ket surotenna ti live a spot price ti platinum ({p} {cur} iti tunggal {u} ditoy), a mainayon ti premium ti panagaramid a insaad ti agar-aramid wenno aglaklako.",
+    "dv_mcp_title": "MCP server (para kadagiti AI tool)",
+    "dv_mcp_intro": "Dagiti AI assistant ken dadduma nga MCP client ket makasaluadsodda a direkta iti Radar Price babaen ti Model Context Protocol (MCP). Ti endpoint ket agusar ti isu met laeng nga API key a kas iti REST API, ken read-only dagiti amin a tool.",
+    "dv_mcp_tools": "Dagiti tool: listaan dagiti simbolo, panagbiruk ti asset, agdama a presio, inaldaw a pakasaritaan, conversion ti kuarta ken unit, panangiyasping ti asset, ken metadata ti taudan ken kabaruan ti data.",
+    "dataset_technique": "Dagiti presio ket automatiko a makolekta manipud kadagiti publiko nga exchange ken market-data feed ken ma-convert kadagiti reference exchange rate; dagiti numero nga awan live feed ket masuksok manipud ti opisial a taudan a nadakamat.",
+    "dataset_technique_researched": "Dagiti numero ket masuksok manipud kadagiti opisial a taudan a nadakamat, mausisa iti kabaruan a publikasion ti tunggal taudan, ken ma-convert kadagiti reference exchange rate no adda conversion ti kuarta.",
+    "u_litre": "litro",
+    "units_weight": "Dagsen",
+    "units_volume": "Volume",
+    "fuel_tier_quota_first": "Umuna a kota ({volume} L/bulan)",
+    "fuel_tier_quota_second": "Maikadua a kota ({volume} L/bulan)",
+    "fuel_tier_unrestricted": "Saan a limitado",
+    "fuel_tier_subsidised": "Kota a nasubsidioan ({volume} L/bulan)",
+    "fuel_tier_international": "Internasional a presio",
+    "fuel_tier_super_premium": "Super Premium 97",
+    "fuel_tiers_note": "Amin a tukad ti presio kada litro: {tiers}.",
+    "mb_title": "Presio ti {metal} iti lokal a merkado idiay {country}",
+    "mb_note": "Presio ti tabla kada {unit}, saan a mairaman ti GST ken gastos ti panagaramid. Ti nagdumaan ket ikumpara ti presio ti tabla iti presio ita nga aldaw a naggapu iti spot.",
+    "gp_wedge": "Apay a naiduma ti presio ti tabla iti spot: {why} ({date}; taudan: {src}).",
+    "gas_h": "Natural a gas ti balay",
+    "gas_note": "Promedio a presio ti balay kada kWh a mairaman dagiti buis, singir ken VAT (medium consumption band ti Eurostat, 20–200 GJ kada tawen), malaksid no sabali ti ibaga ti linia ti taudan.",
+    "cs_gas_q": "Mano ti natural a gas ti balay idiay {country}?",
+    "cs_gas_a": "Dagiti balay iti {country} ket agbayad iti {gas} kada kWh, a mairaman dagiti buis ({period}; taudan: {src}).",
+    "an_list_h": "Opisial a matartaripato a presio idiay {country}",
+    "disc_h": "Nota maipapan iti lokal a merkado ti {country}",
+    "elec_method": "Pakaibatayan: daytoy ti naipablaak a taripa a nainaganan iti linia ti taudan. No slab-based ti taripa, maipakita ken mainaganan ti umuna wenno gagangay a block; ti balay nga agusar iti 300 kWh kada bulan ket mabalin nga agbayad iti sabali nga epektibo a rate."
   },
-  "silver": {
-   "about": "Ti pirak ket nabaknang a metal ken industrial a metal met. Mapresioan kada troy ounce ken mailako kas dagiti bar, sensilio ken alahas kadagiti kinapuraw kas 999, 925 ken 800.",
-   "drivers": [
-    "Industrial a demanda manipud kadagiti solar panel ken electronics",
-    "Ti presio ti balitok ken ti US dollar",
-    "Demanda ti panagpuonan para kadagiti bar ken sensilio"
-   ],
-   "uses": [
-    "Alahas ken silverware",
-    "Dagiti solar panel ken electronics",
-    "Dagiti bar ken sensilio ti panagpuonan"
-   ]
+  "assets": {
+    "gold": "Balitok",
+    "silver": "Pirak",
+    "platinum": "Platinum",
+    "palladium": "Palladium",
+    "copper": "Gambang",
+    "aluminum": "Aluminum",
+    "nickel": "Nickel",
+    "zinc": "Zinc",
+    "lead": "Bulong",
+    "tin": "Lata",
+    "cobalt": "Cobalt",
+    "lithium": "Lithium",
+    "uranium": "Uranium",
+    "iron-ore": "Iron ore",
+    "steel": "Asero",
+    "wti-oil": "WTI crude oil",
+    "brent-oil": "Brent crude oil",
+    "natural-gas": "Natural gas",
+    "gasoline": "Gasolina",
+    "heating-oil": "Heating oil",
+    "wheat": "Trigo",
+    "corn": "Mais",
+    "soybeans": "Soybeans",
+    "rice": "Bagas",
+    "sugar": "Asukar",
+    "coffee": "Kape",
+    "cocoa": "Cacao",
+    "cotton": "Kapas",
+    "bitcoin": "Bitcoin",
+    "ethereum": "Ethereum",
+    "bnb": "BNB",
+    "xrp": "XRP",
+    "solana": "Solana",
+    "cardano": "Cardano",
+    "dogecoin": "Dogecoin",
+    "tron": "TRON",
+    "polkadot": "Polkadot",
+    "chainlink": "Chainlink",
+    "litecoin": "Litecoin",
+    "avalanche": "Avalanche",
+    "sp500": "S&P 500",
+    "nasdaq": "Nasdaq Composite",
+    "dow-jones": "Dow Jones",
+    "ftse-100": "FTSE 100",
+    "dax": "DAX",
+    "cac-40": "CAC 40",
+    "nikkei-225": "Nikkei 225",
+    "hang-seng": "Hang Seng",
+    "shanghai": "Shanghai Composite",
+    "nifty-50": "Nifty 50",
+    "sensex": "Sensex",
+    "egx30": "EGX 30",
+    "tasi": "Tadawul All Share (TASI)",
+    "bist-100": "BIST 100",
+    "bovespa": "Bovespa",
+    "asx-200": "ASX 200",
+    "tsx": "S&P/TSX Composite",
+    "kospi": "KOSPI",
+    "euro-stoxx-50": "Euro Stoxx 50",
+    "soybean-oil": "Soybean oil",
+    "soybean-meal": "Soybean meal",
+    "oats": "Oats",
+    "orange-juice": "Orange juice",
+    "live-cattle": "Sibibiag a baka",
+    "feeder-cattle": "Feeder cattle",
+    "lean-hogs": "Lean hogs",
+    "milk": "Gatas (Class III)",
+    "lumber": "Tabla",
+    "coal": "Uring (Newcastle)",
+    "tea": "Tsaa",
+    "palm-oil": "Palm oil",
+    "coconut-oil": "Lana ti niog",
+    "sunflower-oil": "Sunflower oil",
+    "rapeseed-oil": "Rapeseed oil",
+    "rubber": "Natural a goma",
+    "urea": "Urea fertilizer",
+    "dap": "DAP fertilizer",
+    "potash": "Potash (potassium chloride)",
+    "phosphate-rock": "Phosphate rock",
+    "beef": "Karne ti baka",
+    "chicken": "Manok",
+    "banana": "Saba",
+    "orange": "Kahel",
+    "fish-meal": "Fish meal",
+    "plywood": "Plywood",
+    "sawnwood": "Sawnwood (Malaysia)",
+    "steel-hrc": "Asero a napudot a narolyo (HRC)"
   },
-  "platinum": {
-   "about": "Ti platinum ket manmano, nadagsen a nabaknang a metal a iti adu a panawen ket nangatngato ti balorna babaen ti bagat ngem ti balitok. Mapresioan kada troy ounce.",
-   "drivers": [
-    "Demanda manipud kadagiti car catalytic converter",
-    "Suplay ti minas, kaaduan manipud South Africa ken Russia",
-    "Demanda ti panagpuonan ken ti presio ti balitok"
-   ],
-   "uses": [
-    "Dagiti catalytic converter",
-    "Alahas",
-    "Industria ti kemikal ken teknolohia ti hydrogen"
-   ]
+  "kw": {
+    "price": "presio",
+    "today": "ita",
+    "live": "live",
+    "rate": "rate",
+    "per_gram": "kada gramo",
+    "ounce": "onsa",
+    "bar": "bar",
+    "used": "nagamit",
+    "karat": "karat",
+    "chart": "tsart",
+    "convert": "converter",
+    "calculator": "calculator",
+    "zakat": "zakat",
+    "forecast": "pattapatta",
+    "futures": "futures",
+    "history": "pakasaritaan",
+    "jewelry": "alahas",
+    "news": "damag",
+    "scrap": "scrap",
+    "world": "lubong"
   },
-  "palladium": {
-   "about": "Ti palladium ket manmano a nabaknang a metal a kangrunaan a mausar kadagiti petrol car catalytic converter. Mapresioan kada troy ounce.",
-   "drivers": [
-    "Produksion ti lugan ken dagiti pagannurotan ti emision",
-    "Suplay ti minas manipud Russia ken South Africa",
-    "Pannakasukat babaen ti platinum"
-   ],
-   "uses": [
-    "Dagiti catalytic converter",
-    "Electronics",
-    "Dentistry ken alahas"
-   ]
+  "legal": {
+    "about": [
+      "{site} ket ipakitana dagiti live a presio para iti balitok, pirak, dadduma a metal, enerhia, dagiti mula, dagiti stock, dagiti index, dagiti cryptocurrency ken dagiti kuarta iti bukodmo a kuarta, para kadagiti adu a pagilian ken pagsasao.",
+      "Dagiti presio ket aggapuda kadagiti feed ti datos ti merkado a publiko ken ma-update tunggal sumagmamano a minuto. Sumagmamano a presio ket ma-update manipud kadagiti panid a publiko wenno manual ken ipakitada ti taudanda.",
+      "Dagiti lokal a retail a pattapatta ket mangnayonda iti kadawyan a buis, bayad ti panagaramid ken dagiti premium ti aglaklako iti global a presio, a kaduada dagiti taudan ken petsa a maipakita. Dagitoy ket pattapatta, saan a dagiti ited.",
+      "Kami met ket mangitukon kadagiti calculator para iti balor ti balitok, zakat, ganansia ken dagiti yunit, maysa a currency converter ken dagiti alerto ti presio."
+    ],
+    "privacy": [
+      "Ti Radar Price ket ited ti Radar Price. Ti site ket awan dagiti account wenno login. No usarem ti contact form, agaramidka iti alerto ti presio wenno agkiddawka iti API key, isalaknmi dagiti detalye nga itedmo (kas ti email addressmo) tapno mapataray laeng dayta a feature. Dagiti pilim a pagsasao, pagilian ken tema ket maisalakan iti browsermo.",
+      "Dagiti ad, no ma-enable, ket ited ti Google AdSense, a mabalin nga agusar kadagiti cookie tapno ipakita dagiti mainaig nga ad. Mabalinmo a turayen daytoy iti Google ad settingsmo.",
+      "Bilanginmi dagiti panagsarungkar babaen ti bukodmi a first-party counter. Para iti tunggal panagkita iti panid isalaknmi laeng ti dalan ti panid, ti nagan ti nangitudo a site, ti pagilian, ti kita ti aparato ken ti pagsasao. Daytoy a counter ket pulos a saan a mangsalakan kadagiti IP address, cookie wenno ania man a mangilasin kenka, ken dagitoy nga estadistika ket mausar laeng iti pakabuklan tapno mapaadu ti site.",
+      "Usarenmi ti Google Analytics tapno maawatanmi, iti pakabuklan, no kasanu nga usaren dagiti agsarungkar ti site. Ti Google Analytics ket mangurnong kadagiti datos ti panagusar kas dagiti panid a nasarungkaran, pattapatta a lokasion, ken kita ti aparato ken browser, ken mangikabil kadagiti cookie para iti daytoy a panggep, babaen ti bukodna a privacy policy ti Google. Iti European Economic Area, United Kingdom ken Switzerland, ti analytics ken advertising storage ket naka-disable babaen ti default. Saanmi pulos nga usaren daytoy a datos tapno mailasin ti tunggal agsarungkar, ken mabalinmo ti ag-opt out iti ania man a panawen babaen ti Google Analytics opt-out browser add-on.",
+      "Dagiti mensahe ti kontak ket irekordda met ti network address a nangipatulodanda, tapno makasungbatkami ken malapdan ti panagabuso. Mabalinmo a kidawen kadakami nga ikkaten ti datosmo iti ania man a panawen — kitaen ti panid ti pannakaikkaten ti datos."
+    ],
+    "contact": [
+      "Dagiti saludsod, pannakatudging wenno kiddaw ti panagkakadua: suratannakami iti support@radarprice.org wenno usaren ti porma iti baba.",
+      "No makitam ti maysa a biddut a presio, ibagam kadakami ti asset, ti pagilian ken sadino a nakitam ti umno a balor."
+    ],
+    "terms": [
+      "Babaen ti panagusar iti {site} umanamongka kadagitoy a termino. Ti site ket maited para iti sapasap a pakaammo.",
+      "Dagiti presio, tsart ken pattapatta ket indikasio laeng, mabalin a naladaw wenno biddut, ken saan a rumbeng a mausar kas ti kakaisuna a batayan ti maysa a panagtagilako wenno panaggatang.",
+      "Saanmo a mabalin a kopiaen ti datos iti adu wenno ilako manen. Para iti automatiko a pannakaserrek usaren ti libremi nga API ken inaganam ti site.",
+      "Mabalinmi a baliwan wenno isardeng ti ania man a paset ti serbisio iti ania man a panawen ken saankami nga akinkukua kadagiti pannakaabak manipud iti panagusarna.",
+      "Ti serbisio ket ited ti Radar Price.",
+      "No gumatangka iti mabayadan nga API plan ket ikanselam, isublimi ti saan a nausar a paset ti agdama a panawen a maibasar iti proporsion dagiti aldaw a saan a nausar; ti aldaw a pangikanselam ket mabilang kas nausar nga aldaw. Saan a maipakat daytoy no ti plano ket naikkaten gapu iti panaglabsing kadagitoy a termino."
+    ],
+    "disclaimer": [
+      "Ti {site} ket saan a broker, bangko wenno adviser ti kuarta ken saan a mangted iti balakad ti panagpuonan.",
+      "Dagiti lokal a retail a pattapatta, dagiti premium ti bar ken dagiti numero ti panaggatang manen ket dagiti pattapatta a nabangon manipud kadagiti taudan a publiko. Agduduma dagiti tiendaan, kanayon a kumpirmaen ti presio iti aglaklako.",
+      "Ti napalabas a pagpabuya ket saan a mangipadto kadagiti masakbayan a resulta. Ti panagpuonan kadagiti metal, share ken cryptocurrency ket addaan peggad, a mairaman ti pannakapukaw ti kuarta a naipuonan."
+    ],
+    "cookies": [
+      "Usarenmi laeng ti panagsalakan ti browser a kasapulan tapno malagip ti pagsasaom, pagilian ken temam.",
+      "Dagiti ad, no ma-enable, ket ited ti Google AdSense, a mabalin a mangikabil kadagiti cookie tapno ipakita dagiti mainaig nga ad. Mabalinmo a turayen daytoy iti Google ad settingsmo.",
+      "Dagiti agsarungkar kadagiti rehion a masapul ti pammalubos ket masaludsodda sakbay a mausar dagiti advertising cookie.",
+      "Dagiti analytics cookie: ti Google Analytics ket mangikabil kadagiti cookie (kas ti _ga) tapno bilangin dagiti panagsarungkar ken rukoden no kasanu a mausar ti site iti pakabuklan. Iti European Economic Area, United Kingdom ken Switzerland, dagitoy a cookie ket agtalinaedda a naka-disable babaen ti default."
+    ],
+    "developers": [
+      "Ti price APImi ket libre para kadagiti babassit a proyekto. Agarimid iti tulbek iti baba ket ipatulodmo iti x-api-key header.",
+      "Dagiti endpoint: /v1/overview para iti amin a presio ken pagpabuya, /v1/chart/SYMBOL?days=365 para iti pakasaritaan, /v1/rates para kadagiti rate ti kuarta.",
+      "Dagiti libre a tulbek ket palubosanda ti 150 a kiddaw tunggal bulan. Dagiti sungbat ket ma-cache iti apagbiit, pangngaasim ta saan nga umawag iti naparpardas ngem dayta.",
+      "Pangngaasim ta inaganam ti site no ipakitam dagiti presiomi."
+    ],
+    "methodology": [
+      "{site} ket mangipablaak kadagiti presio ti metal, enerhia, produkto ti agrikultura, cryptocurrency, indeks ti stock, share ken kuarta iti 215 a pagilian ken 97 a pagsasao. Ilawlawag daytoy a panid no sadino ti naggapuan dagiti numero, kasano a makalkula dagiti lokal a presio, ken kasano a tratomarenmi dagiti pannakaattat, pattapatta ken biddut — dagiti met laeng a paglintegan a nakabaelan ti site.",
+      "Dagiti presio a pangmarka iti lubong ket aggapu kadagiti nawaya a feed ti datos ti merkado (dagiti futures ti pagtagilakuan ken dagiti reperensia ti spot). Dagiti presio ti industrial a metal ket masubsubokda iti ad-adu ngem maysa a nawaya a taudan sakbayda a maipakita, ken dagiti presio ti cryptocurrency ket aggapu kadagiti datos ti nawaya a pagtagilakuan. No ti feed ket mangi-report ti pateg a ruar iti mabalin a sakup para iti maysa nga asset, dayta a pateg ket automatiko a maikkat ken agtalinaed ti maudi a nasubokan a presio.",
+      "Ti pakasaritaan ti presio ket permanente a maiduldulin iti bukodmi a database.",
+      "Ti lokal a presio ket ti pangmarka iti lubong a nabaliwan iti agdama a rate ti pannakisukat ken maiyebkas iti yunit a maus-usar iti dayta a merkado (gramo, onsa, tola, kilo, bariles, litro ken dadduma pay). Ti balitok ket mabalbaliw iti eksakto a troy ounce a 31.1034768 a gramo, ken dagiti presio ti karat ket ti presio ti puro a metal a naipadakkel segun iti kinapino (24, 21, 18 ken 14 a karat). Dagiti rate ti pannakisukat ket makolkolekta a kadua dagiti presio mismo, isu a ti lokal a numero ken ti global a numero ket kanayon a maitutop iti isu met laeng a kanito.",
+      "Para iti 198 a pagilian, siksikmatenmi no mano ti pudno a singiren dagiti lokal a dealer ken dagiti opisial a taudan — agraman dagiti buis, bayad ti panagaramid ken dagiti kadawyan a premium — ken ipakpakitami dagidiay a numero a kadua ti taudanda. Para kadagiti nabati a pagilian, ken para kadagiti presio ti bar ken sensilio a awan ti nasukimat a numero, mangipakpakitakami ti pattapatta a naibatay iti median dagiti nasukimat a pagilian ken markaanmi dayta a kas pattapatta. Ti pattapatta ket saanna a pulos a maipakita a kas nasukimat a lokal a presio.",
+      "Dagiti presio ket mapabaro iti kada sumagmamano a minuto bayat a silulukat dagiti merkado, ken dagiti panid ket maibangon manen iti naikeddeng nga iskedyul; iti browsermo, dagiti nalukatan a panid ket agsukisokda iti kaudian a presio iti kada 60 a segundo. Dagiti merkado ket agserrada kadagiti ngilin ken bakasion, ken dadduma a serye ket binulan ti kasasaadda — kadagidiay a kaso, ti kaudian a magun-od a pateg ket maipakita a kadua ti petsana. No saankami a makaala ti presio, ipakpakitami dayta a kas saan a magun-od: saankami a pulos a mangimbento ti presio, mangpunno iti dayta, wenno mangiyakar ti daan a presio ken ipakita dayta a kas agdama.",
+      "Saankami a mangipablaak kadagiti padto a kas kinapudno. Ti maymaysa a panid ti padto iti site ket ilistana dagiti target ti presio nga impablaak dagiti nainagan a banko ken institusion, tunggal maysa ket addaan ti taudanna ken ti petsa a nasukimatna. No makitam ti biddut, agsuratka iti support@radarprice.org — dagiti napasingkedan a biddut ket mataraken iti datos, ken gapu ta tunggal numero iti site ket nabukel manipud iti dayta a datos, ti pannakataraki ket agparang iti sadinoman a maipakita ti numero."
+    ]
   },
-  "copper": {
-   "about": "Ti gambang ket ti pagibasaran nga industrial a metal. Ti presiona ket makuenta kada metriko a tonelada ken mabantayan kas tanda ti salun-at ti ekonomia ti lubong.",
-   "drivers": [
-    "Demanda ti konstruksiom ken manufacturing, nangruna iti China",
-    "Suplay ti minas ken dagiti inventario",
-    "Ti US dollar ken patakaran ti tagilako"
-   ],
-   "uses": [
-    "Electrical wiring ken dagiti power grid",
-    "Konstruksiom ken plumbing",
-    "Dagiti electric vehicle ken renewable energy"
-   ]
-  },
-  "aluminum": {
-   "about": "Ti aluminum ket nalag-an, adu a mausar a metal a mapataud manipud bauxite nga addaan adu a koriente. Ti presiona ket makuenta kada metriko a tonelada.",
-   "drivers": [
-    "Gastos ti enerhia para iti panagrunaw",
-    "Demanda manipud kadagiti lugan, pannakaipaka ken konstruksiom",
-    "Produksion iti China ken dagiti taripa ti tagilako"
-   ],
-   "uses": [
-    "Pannakaipaka ken dagiti lata",
-    "Dagiti lugan ken eroplano",
-    "Konstruksiom"
-   ]
-  },
-  "nickel": {
-   "about": "Ti nickel ket metal a mausar a mangaramid iti stainless steel ken dagiti bateria. Ti presiona ket makuenta kada metriko a tonelada iti London Metal Exchange.",
-   "drivers": [
-    "Demanda ti stainless steel",
-    "Demanda ti bateria ti electric vehicle",
-    "Suplay manipud Indonesia ken Pilipinas"
-   ],
-   "uses": [
-    "Stainless steel",
-    "Dagiti bateria",
-    "Dagiti alloy"
-   ]
-  },
-  "zinc": {
-   "about": "Ti zinc ket kangrunaan a mausar a manggalvanize iti asero a maibusor iti lati. Ti presiona ket makuenta kada metriko a tonelada.",
-   "drivers": [
-    "Demanda ti asero ken konstruksiom",
-    "Suplay ti minas ken rimmuar ti smelter",
-    "Dagiti presio ti enerhia iti Europe ken China"
-   ],
-   "uses": [
-    "Panggalvanize iti asero",
-    "Brass ken dagiti alloy",
-    "Dagiti bateria"
-   ]
-  },
-  "lead": {
-   "about": "Ti bulong ket nadagsen a metal a kangrunaan a mausar kadagiti bateria ti lugan. Ti presiona ket makuenta kada metriko a tonelada.",
-   "drivers": [
-    "Demanda ti lugan ken bateria",
-    "Suplay ti panag-recycle",
-    "Rimmuar ti minas ken dagiti pagannurotan ti aglawlaw"
-   ],
-   "uses": [
-    "Dagiti bateria ti lugan",
-    "Radiation shielding",
-    "Dagiti kable ken alloy"
-   ]
-  },
-  "tin": {
-   "about": "Ti lata ket manmano a metal a kangrunaan a mausar kas solder kadagiti electronics. Ti presiona ket makuenta kada metriko a tonelada.",
-   "drivers": [
-    "Demanda ti electronics ken chip",
-    "Suplay ti minas manipud Indonesia, Myanmar ken Peru",
-    "Dagiti inventario ken pagannurotan ti tagilako"
-   ],
-   "uses": [
-    "Solder para kadagiti electronics",
-    "Dagiti lata ti makan",
-    "Dagiti kemikal"
-   ]
-  },
-  "cobalt": {
-   "about": "Ti cobalt ket metal ti bateria a kangrunaan a maminas iti Democratic Republic of the Congo. Ti presiona ket makuenta kada metriko a tonelada.",
-   "drivers": [
-    "Demanda ti electric vehicle ken bateria",
-    "Suplay ti minas ti Congo ken dagiti pagannurotan ti export",
-    "Dagiti panagbaliw ti kimika ti bateria"
-   ],
-   "uses": [
-    "Dagiti bateria",
-    "Dagiti superalloy",
-    "Dagiti magnet"
-   ]
-  },
-  "lithium": {
-   "about": "Ti lithium carbonate ket ti kangrunaan a raw material para kadagiti rechargeable a bateria. Ti presio a maipakita ket para iti battery-grade carbonate iti China, naipasublat iti US dollars kada metriko a tonelada.",
-   "drivers": [
-    "Dagiti nalako nga electric vehicle",
-    "Baro a suplay ti minas ken refinery",
-    "Patakaran ti gobierno maipanggep kadagiti bateria"
-   ],
-   "uses": [
-    "Dagiti bateria ti electric vehicle",
-    "Dagiti telepono ken laptop",
-    "Panagidulin ti enerhia"
-   ]
-  },
-  "uranium": {
-   "about": "Ti uranium ket ti gasolina dagiti nuclear power plant. Ti presiona ket makuenta iti US dollars kada libra ti U3O8.",
-   "drivers": [
-    "Dagiti pannakaipasubli dagiti nuclear plant ken dagiti baro a reactor",
-    "Rimmuar ti minas, kangrunaan manipud Kazakhstan ken Canada",
-    "Panagidulin ti gobierno ken dagiti sanction"
-   ],
-   "uses": [
-    "Nuclear power",
-    "Dagiti medical isotope"
-   ]
-  },
-  "iron-ore": {
-   "about": "Ti iron ore ket ti kangrunaan a raw material para iti asero. Ti presio a maipakita ket para iti 62% a linaon a landok a naipatulod iti China, kada metriko a tonelada.",
-   "drivers": [
-    "Produksion ti asero ti China",
-    "Suplay manipud Australia ken Brazil",
-    "Panaggasto ti sanikua ken imprastruktura"
-   ],
-   "uses": [
-    "Panagaramid iti asero"
-   ]
-  },
-  "steel": {
-   "about": "Ti asero ket maysa nga alloy ti landok a mausar iti gangganani amin nga industria. Ti presio a maipakita ket para iti steel rebar iti China, naipasublat iti US dollars kada metriko a tonelada.",
-   "drivers": [
-    "Demanda ti konstruksiom",
-    "Dagiti gastos ti iron ore ken coking coal",
-    "Dagiti limit ti rimmuar ti gobierno"
-   ],
-   "uses": [
-    "Dagiti pasdek ken rangtay",
-    "Dagiti lugan ken makina"
-   ]
-  },
-  "steel-hrc": {
-   "about": "Ti hot-rolled steel coil ket patad nga asero a produkto a mausar iti manufacturing. Ti presio a maipakita ket para iti US Midwest delivery kada metriko a tonelada.",
-   "drivers": [
-    "Demanda ti US manipud kadagiti lugan ken konstruksiom",
-    "Dagiti taripa ti import ken kompetision",
-    "Dagiti gastos ti raw material ken enerhia"
-   ],
-   "uses": [
-    "Dagiti lugan ken appliances",
-    "Dagiti tubo ken konstruksiom"
-   ]
-  },
-  "lumber": {
-   "about": "Dagiti lumber futures ket surotenna ti presio ti softwood a mausar a mangbangon kadagiti balay, makuenta kada 1,000 board feet.",
-   "drivers": [
-    "Dagiti panagrugi ti pabalay ken dagiti mortgage rate",
-    "Rimmuar ti sawmill ken dagiti puor ti kabakiran",
-    "Dagiti duty ti tagilako iti nagbaetan ti US ken Canada"
-   ],
-   "uses": [
-    "Pag-frame ti balay",
-    "Dagiti muebles ken pannakaipaka"
-   ]
-  },
-  "wti-oil": {
-   "about": "Ti WTI ket ti pagibasaran ti US para iti crude oil, makuenta kada bariles ken maipatulod iti Cushing, Oklahoma.",
-   "drivers": [
-    "Dagiti pangngeddeng ti produksion ti OPEC ken US",
-    "Panagdur-as ti ekonomia ti lubong",
-    "Dagiti inventario, geopolitics ken ti US dollar"
-   ],
-   "uses": [
-    "Gasolina, diesel ken jet fuel",
-    "Dagiti plastik ken kemikal"
-   ]
-  },
-  "brent-oil": {
-   "about": "Ti Brent ket ti internasional a pagibasaran para iti crude oil, makuenta kada bariles.",
-   "drivers": [
-    "Dagiti pangngeddeng ti produksion ti OPEC ken dagiti kaaliado",
-    "Panagdur-as ti ekonomia ti lubong",
-    "Dagiti inventario ken geopolitics"
-   ],
-   "uses": [
-    "Gasolina, diesel ken jet fuel",
-    "Dagiti plastik ken kemikal"
-   ]
-  },
-  "natural-gas": {
-   "about": "Ti natural gas ket makuenta ditoy kas ti US Henry Hub a presio kada MMBtu. Mausar daytoy para iti panagpapudot, panagpataud ti koriente ken industria.",
-   "drivers": [
-    "Panawen ken demanda ti panagpapudot",
-    "Dagiti tukad ti panagidulin ken produksion",
-    "Dagiti export ti liquefied natural gas"
-   ],
-   "uses": [
-    "Panagpataud ti koriente",
-    "Panagpapudot ken panagluto ti balay",
-    "Abono ken dagiti kemikal"
-   ]
-  },
-  "gasoline": {
-   "about": "Dagiti gasoline futures ket surotenna dagiti wholesale a presio ti gasolina iti US dollars kada galon.",
-   "drivers": [
-    "Presio ti crude oil",
-    "Rimmuar ti refinery ken panawen ti panagmaneho",
-    "Dagiti inventario ken dagiti regulasion"
-   ],
-   "uses": [
-    "Gasolina ti lugan"
-   ]
-  },
-  "heating-oil": {
-   "about": "Dagiti heating oil futures ket surotenna ti wholesale a diesel ken heating fuel iti US dollars kada galon.",
-   "drivers": [
-    "Presio ti crude oil",
-    "Panawen ti kalam-ek",
-    "Demanda ti diesel manipud kadagiti trak ken industria"
-   ],
-   "uses": [
-    "Panagpapudot ti balay",
-    "Diesel fuel"
-   ]
-  },
-  "wheat": {
-   "about": "Ti trigo ket maysa kadagiti kangrunaan a bukel ti makan ti lubong. Ti presio ket makuenta kada bushel iti Chicago exchange.",
-   "drivers": [
-    "Panawen kadagiti kangrunaan a rehion a pagmulaan",
-    "Dagiti export manipud Russia, Ukraine, US ken EU",
-    "Dagiti stock, dagiti presio ti enerhia ken ti US dollar"
-   ],
-   "uses": [
-    "Tinapay, pasta ken arina",
-    "Pagkain ti ayup"
-   ]
-  },
-  "corn": {
-   "about": "Ti mais ket kangrunaan a bukel ti makan ken pagkain ken taudan ti ethanol. Ti presio ket makuenta kada bushel iti Chicago exchange.",
-   "drivers": [
-    "Dagiti apit ti US ken Brazil",
-    "Demanda para iti ethanol ken pagkain ti ayup",
-    "Panawen ken dagiti export"
-   ],
-   "uses": [
-    "Pagkain ti ayup",
-    "Ethanol fuel",
-    "Makan ken dagiti syrup"
-   ]
-  },
-  "soybeans": {
-   "about": "Dagiti soybean ket maproseso a maagbalin a lana ken meal. Ti presio ket makuenta kada bushel iti Chicago exchange.",
-   "drivers": [
-    "Dagiti mula ti US, Brazil ken Argentina",
-    "Demanda ti import ti China",
-    "Patakaran ti biofuel"
-   ],
-   "uses": [
-    "Lana ti panagluto",
-    "Pagkain ti ayup",
-    "Biodiesel"
-   ]
-  },
-  "rice": {
-   "about": "Ti rough rice ket kangrunaan a makan para kadagiti bilion a tattao. Ti presio ket makuenta kada hundredweight iti Chicago exchange.",
-   "drivers": [
-    "Dagiti kasasaad ti monsoon ken apit iti Asia",
-    "Dagiti pagannurotan ti export ti India, Thailand ken Vietnam",
-    "Dagiti stock ken dagiti presio ti makan"
-   ],
-   "uses": [
-    "Makan"
-   ]
-  },
-  "sugar": {
-   "about": "Dagiti raw sugar futures ket surotenna ti presio ti asukar ti lubong, makuenta iti US dollars kada libra.",
-   "drivers": [
-    "Dagiti apit ti unas ti Brazil ken India",
-    "Demanda ti ethanol iti Brazil",
-    "Panawen ken dagiti kuarta"
-   ],
-   "uses": [
-    "Makan ken dagiti mainum",
-    "Ethanol"
-   ]
-  },
-  "coffee": {
-   "about": "Dagiti Arabica coffee futures ket surotenna ti presio ti lubong dagiti bukel ti kape, makuenta iti US dollars kada libra.",
-   "drivers": [
-    "Panawen iti Brazil ken Colombia",
-    "Dagiti stock ken dagiti export",
-    "Dagiti kuarta ken demanda"
-   ],
-   "uses": [
-    "Dagiti mainum a kape"
-   ]
-  },
-  "cocoa": {
-   "about": "Dagiti cocoa futures ket surotenna ti presio dagiti bukel ti cacao, makuenta iti US dollars kada metriko a tonelada.",
-   "drivers": [
-    "Dagiti apit iti Ivory Coast ken Ghana",
-    "Sakit ken panawen",
-    "Demanda ti tsokolate"
-   ],
-   "uses": [
-    "Tsokolate ken dagiti nasam-it",
-    "Dagiti kosmetiko"
-   ]
-  },
-  "cotton": {
-   "about": "Dagiti cotton futures ket surotenna ti presio ti lubong ti raw cotton, makuenta iti US dollars kada libra.",
-   "drivers": [
-    "Panawen iti US, India ken China",
-    "Demanda ti tela",
-    "Dagiti presio ti lana ken dagiti kuarta"
-   ],
-   "uses": [
-    "Pagan-anay ken dagiti tela"
-   ]
-  },
-  "bitcoin": {
-   "about": "Ti Bitcoin ket ti umuna ken kadakkelan a cryptocurrency. Agtagtagilako iti agmalem kadagiti exchange ken ti suplayna ket limitado iti 21 a milion a sensilio.",
-   "drivers": [
-    "Demanda ti investor ken dagiti ayos ti ETF",
-    "Dagiti interest rate ken ganat ti peggad",
-    "Regulasion ken dagiti damag"
-   ]
-  },
-  "ethereum": {
-   "about": "Ti Ethereum ket maysa a blockchain para kadagiti smart contract ken aplikasion, ken ti sensiliona, ti ether, ket ti maikadua a kadakkelan a cryptocurrency.",
-   "drivers": [
-    "Panagusar dagiti aplikasion ti Ethereum",
-    "Dagiti pannaka-upgrade ti network ken dagiti bayad",
-    "Sentimiento ti merkado"
-   ]
-  },
-  "bnb": {
-   "about": "Ti BNB ket ti sensilio ti BNB Chain ken ti ekosistema ti Binance exchange.",
-   "drivers": [
-    "Aktibidad ti exchange ken dagiti bayad",
-    "Dagiti panagpuor ti token",
-    "Regulasion"
-   ]
-  },
-  "xrp": {
-   "about": "Ti XRP ket maysa a cryptocurrency a mausar para kadagiti napardas nga internasional a bayad iti XRP Ledger.",
-   "drivers": [
-    "Dagiti damag ti korte ken regulasion",
-    "Dagiti panagkakadua ti bangko ken bayad",
-    "Sentimiento ti merkado"
-   ]
-  },
-  "solana": {
-   "about": "Ti Solana ket napardas a blockchain para kadagiti aplikasion ken bayad, ken ti SOL ket ti sensiliona.",
-   "drivers": [
-    "Aktibidad ti aplikasion ken token",
-    "Pannakaupay ti network",
-    "Sentimiento ti merkado"
-   ]
-  },
-  "cardano": {
-   "about": "Ti Cardano ket proof-of-stake a blockchain, ken ti ADA ket ti sensiliona.",
-   "drivers": [
-    "Panagdur-as ti panagdebelop",
-    "Staking",
-    "Sentimiento ti merkado"
-   ]
-  },
-  "dogecoin": {
-   "about": "Ti Dogecoin ket nangrugi kas kataw-anan a sensilio ken nagbalin a maysa kadagiti kaaduan a matagtagilako a cryptocurrency.",
-   "drivers": [
-    "Atension ti social media",
-    "Sentimiento ti merkado",
-    "Pannakaampon ti bayad"
-   ]
-  },
-  "tron": {
-   "about": "Ti TRON ket blockchain a adu a mausar para kadagiti panagiyakar ti stablecoin, ken ti TRX ket ti sensiliona.",
-   "drivers": [
-    "Aktibidad ti panagiyakar ti stablecoin",
-    "Dagiti bayad ti network",
-    "Sentimiento ti merkado"
-   ]
-  },
-  "polkadot": {
-   "about": "Ti Polkadot ket isilsilpona ti adu a blockchain, ken ti DOT ket ti sensiliona.",
-   "drivers": [
-    "Panagdebelop ti network",
-    "Staking",
-    "Sentimiento ti merkado"
-   ]
-  },
-  "chainlink": {
-   "about": "Ti Chainlink ket mangit-ited iti datos ti pudno a lubong kadagiti blockchain, ken ti LINK ket ti sensiliona.",
-   "drivers": [
-    "Panagusar dagiti sabali nga aplikasion",
-    "Dagiti panagkakadua",
-    "Sentimiento ti merkado"
-   ]
-  },
-  "litecoin": {
-   "about": "Ti Litecoin ket maysa kadagiti kadaanan a cryptocurrency, naaramid para kadagiti naparpardas a bayad ngem ti Bitcoin.",
-   "drivers": [
-    "Presio ti Bitcoin",
-    "Pannakaampon ti bayad",
-    "Sentimiento ti merkado"
-   ]
-  },
-  "avalanche": {
-   "about": "Ti Avalanche ket napardas a platform ti blockchain, ken ti AVAX ket ti sensiliona.",
-   "drivers": [
-    "Aktibidad ti aplikasion",
-    "Dagiti pannaka-upgrade ti network",
-    "Sentimiento ti merkado"
-   ]
-  },
-  "sp500": {
-   "about": "Ti S&P 500 ket surotenna ti 500 kadagiti kadakkelan a kompania ti US ken isu ti kangrunaan a pagrukodan ti stock market ti US.",
-   "drivers": [
-    "Dagiti ganansia ti kompania",
-    "Dagiti interest rate ken inflation",
-    "Dagiti damag ti ekonomia ken politika"
-   ]
-  },
-  "nasdaq": {
-   "about": "Ti Nasdaq Composite ket surotenna ti rinibu a share a nailista iti Nasdaq, nga addaan napigsa a dagsen kadagiti kompania ti teknolohia.",
-   "drivers": [
-    "Dagiti ganansia ti kompania",
-    "Dagiti interest rate ken inflation",
-    "Dagiti damag ti ekonomia ken politika"
-   ]
-  },
-  "dow-jones": {
-   "about": "Ti Dow Jones Industrial Average ket surotenna ti 30 a dadakkel a kompania ti US.",
-   "drivers": [
-    "Dagiti ganansia ti kompania",
-    "Dagiti interest rate ken inflation",
-    "Dagiti damag ti ekonomia ken politika"
-   ]
-  },
-  "ftse-100": {
-   "about": "Ti FTSE 100 ket surotenna ti 100 a kadakkelan a kompania a nailista iti London.",
-   "drivers": [
-    "Dagiti ganansia ti kompania",
-    "Dagiti interest rate ken inflation",
-    "Dagiti damag ti ekonomia ken politika"
-   ]
-  },
-  "dax": {
-   "about": "Ti DAX ket surotenna ti 40 a dadakkel a kompania ti Alemania a nailista iti Frankfurt.",
-   "drivers": [
-    "Dagiti ganansia ti kompania",
-    "Dagiti interest rate ken inflation",
-    "Dagiti damag ti ekonomia ken politika"
-   ]
-  },
-  "cac-40": {
-   "about": "Ti CAC 40 ket surotenna ti 40 a dadakkel a kompania a nailista iti Paris.",
-   "drivers": [
-    "Dagiti ganansia ti kompania",
-    "Dagiti interest rate ken inflation",
-    "Dagiti damag ti ekonomia ken politika"
-   ]
-  },
-  "nikkei-225": {
-   "about": "Ti Nikkei 225 ket surotenna ti 225 a dadakkel a kompania a nailista iti Tokyo.",
-   "drivers": [
-    "Dagiti ganansia ti kompania",
-    "Dagiti interest rate ken inflation",
-    "Dagiti damag ti ekonomia ken politika"
-   ]
-  },
-  "hang-seng": {
-   "about": "Ti Hang Seng Index ket surotenna dagiti kadakkelan a kompania a nailista iti Hong Kong.",
-   "drivers": [
-    "Dagiti ganansia ti kompania",
-    "Dagiti interest rate ken inflation",
-    "Dagiti damag ti ekonomia ken politika"
-   ]
-  },
-  "shanghai": {
-   "about": "Ti Shanghai Composite ket surotenna amin a share a nailista iti Shanghai Stock Exchange.",
-   "drivers": [
-    "Dagiti ganansia ti kompania",
-    "Dagiti interest rate ken inflation",
-    "Dagiti damag ti ekonomia ken politika"
-   ]
-  },
-  "nifty-50": {
-   "about": "Ti Nifty 50 ket surotenna ti 50 a dadakkel a kompania iti National Stock Exchange ti India.",
-   "drivers": [
-    "Dagiti ganansia ti kompania",
-    "Dagiti interest rate ken inflation",
-    "Dagiti damag ti ekonomia ken politika"
-   ]
-  },
-  "sensex": {
-   "about": "Ti Sensex ket surotenna ti 30 a dadakkel a kompania iti Bombay Stock Exchange.",
-   "drivers": [
-    "Dagiti ganansia ti kompania",
-    "Dagiti interest rate ken inflation",
-    "Dagiti damag ti ekonomia ken politika"
-   ]
-  },
-  "egx30": {
-   "about": "Ti EGX 30 ket surotenna ti 30 a kaaktibuan a kompania iti Egyptian Exchange.",
-   "drivers": [
-    "Dagiti ganansia ti kompania",
-    "Dagiti interest rate ken inflation",
-    "Dagiti damag ti ekonomia ken politika"
-   ]
-  },
-  "tasi": {
-   "about": "Ti Tadawul All Share Index ket surotenna amin a kompania a nailista iti Saudi stock exchange.",
-   "drivers": [
-    "Dagiti ganansia ti kompania",
-    "Dagiti interest rate ken inflation",
-    "Dagiti damag ti ekonomia ken politika"
-   ]
-  },
-  "bist-100": {
-   "about": "Ti BIST 100 ket surotenna ti 100 a kadakkelan a kompania iti Borsa Istanbul.",
-   "drivers": [
-    "Dagiti ganansia ti kompania",
-    "Dagiti interest rate ken inflation",
-    "Dagiti damag ti ekonomia ken politika"
-   ]
-  },
-  "bovespa": {
-   "about": "Ti Bovespa ket surotenna dagiti kangrunaan a kompania iti B3 exchange ti Brazil.",
-   "drivers": [
-    "Dagiti ganansia ti kompania",
-    "Dagiti interest rate ken inflation",
-    "Dagiti damag ti ekonomia ken politika"
-   ]
-  },
-  "asx-200": {
-   "about": "Ti ASX 200 ket surotenna ti 200 a kadakkelan a kompania iti Australian exchange.",
-   "drivers": [
-    "Dagiti ganansia ti kompania",
-    "Dagiti interest rate ken inflation",
-    "Dagiti damag ti ekonomia ken politika"
-   ]
-  },
-  "tsx": {
-   "about": "Ti S&P/TSX Composite ket surotenna dagiti kangrunaan a kompania iti Toronto Stock Exchange.",
-   "drivers": [
-    "Dagiti ganansia ti kompania",
-    "Dagiti interest rate ken inflation",
-    "Dagiti damag ti ekonomia ken politika"
-   ]
-  },
-  "kospi": {
-   "about": "Ti KOSPI ket surotenna amin a common share iti Korea Exchange.",
-   "drivers": [
-    "Dagiti ganansia ti kompania",
-    "Dagiti interest rate ken inflation",
-    "Dagiti damag ti ekonomia ken politika"
-   ]
-  },
-  "euro-stoxx-50": {
-   "about": "Ti Euro Stoxx 50 ket surotenna ti 50 a dadakkel a kompania ti euro area.",
-   "drivers": [
-    "Dagiti ganansia ti kompania",
-    "Dagiti interest rate ken inflation",
-    "Dagiti damag ti ekonomia ken politika"
-   ]
+  "content": {
+    "gold": {
+      "about": "Ti balitok ket ti kaaduan a matengtengngan a nabaknang a metal ken tradisional a pagidulinan ti balor. Ti presiona ket makuenta kada troy ounce iti intero a lubong ken kada gramo wenno tola kadagiti adu a lokal a merkado, a ti alahas ket mailako babaen ti karat manipud 10K agingga 24K.",
+      "drivers": [
+        "Dagiti interest rate ken ti US dollar",
+        "Inflation ken ti saan a sigurado ti ekonomia wenno politika",
+        "Panaggatang ti central bank ken demanda ti panagpuonan"
+      ],
+      "uses": [
+        "Alahas ken dagiti regalo",
+        "Dagiti bar ken sensilio ti panagpuonan",
+        "Electronics ken dentistry"
+      ]
+    },
+    "silver": {
+      "about": "Ti pirak ket nabaknang a metal ken industrial a metal met. Mapresioan kada troy ounce ken mailako kas dagiti bar, sensilio ken alahas kadagiti kinapuraw kas 999, 925 ken 800.",
+      "drivers": [
+        "Industrial a demanda manipud kadagiti solar panel ken electronics",
+        "Ti presio ti balitok ken ti US dollar",
+        "Demanda ti panagpuonan para kadagiti bar ken sensilio"
+      ],
+      "uses": [
+        "Alahas ken silverware",
+        "Dagiti solar panel ken electronics",
+        "Dagiti bar ken sensilio ti panagpuonan"
+      ]
+    },
+    "platinum": {
+      "about": "Ti platinum ket manmano, nadagsen a nabaknang a metal a iti adu a panawen ket nangatngato ti balorna babaen ti bagat ngem ti balitok. Mapresioan kada troy ounce.",
+      "drivers": [
+        "Demanda manipud kadagiti car catalytic converter",
+        "Suplay ti minas, kaaduan manipud South Africa ken Russia",
+        "Demanda ti panagpuonan ken ti presio ti balitok"
+      ],
+      "uses": [
+        "Dagiti catalytic converter",
+        "Alahas",
+        "Industria ti kemikal ken teknolohia ti hydrogen"
+      ]
+    },
+    "palladium": {
+      "about": "Ti palladium ket manmano a nabaknang a metal a kangrunaan a mausar kadagiti petrol car catalytic converter. Mapresioan kada troy ounce.",
+      "drivers": [
+        "Produksion ti lugan ken dagiti pagannurotan ti emision",
+        "Suplay ti minas manipud Russia ken South Africa",
+        "Pannakasukat babaen ti platinum"
+      ],
+      "uses": [
+        "Dagiti catalytic converter",
+        "Electronics",
+        "Dentistry ken alahas"
+      ]
+    },
+    "copper": {
+      "about": "Ti gambang ket ti pagibasaran nga industrial a metal. Ti presiona ket makuenta kada metriko a tonelada ken mabantayan kas tanda ti salun-at ti ekonomia ti lubong.",
+      "drivers": [
+        "Demanda ti konstruksiom ken manufacturing, nangruna iti China",
+        "Suplay ti minas ken dagiti inventario",
+        "Ti US dollar ken patakaran ti tagilako"
+      ],
+      "uses": [
+        "Electrical wiring ken dagiti power grid",
+        "Konstruksiom ken plumbing",
+        "Dagiti electric vehicle ken renewable energy"
+      ]
+    },
+    "aluminum": {
+      "about": "Ti aluminum ket nalag-an, adu a mausar a metal a mapataud manipud bauxite nga addaan adu a koriente. Ti presiona ket makuenta kada metriko a tonelada.",
+      "drivers": [
+        "Gastos ti enerhia para iti panagrunaw",
+        "Demanda manipud kadagiti lugan, pannakaipaka ken konstruksiom",
+        "Produksion iti China ken dagiti taripa ti tagilako"
+      ],
+      "uses": [
+        "Pannakaipaka ken dagiti lata",
+        "Dagiti lugan ken eroplano",
+        "Konstruksiom"
+      ]
+    },
+    "nickel": {
+      "about": "Ti nickel ket metal a mausar a mangaramid iti stainless steel ken dagiti bateria. Ti presiona ket makuenta kada metriko a tonelada iti London Metal Exchange.",
+      "drivers": [
+        "Demanda ti stainless steel",
+        "Demanda ti bateria ti electric vehicle",
+        "Suplay manipud Indonesia ken Pilipinas"
+      ],
+      "uses": [
+        "Stainless steel",
+        "Dagiti bateria",
+        "Dagiti alloy"
+      ]
+    },
+    "zinc": {
+      "about": "Ti zinc ket kangrunaan a mausar a manggalvanize iti asero a maibusor iti lati. Ti presiona ket makuenta kada metriko a tonelada.",
+      "drivers": [
+        "Demanda ti asero ken konstruksiom",
+        "Suplay ti minas ken rimmuar ti smelter",
+        "Dagiti presio ti enerhia iti Europe ken China"
+      ],
+      "uses": [
+        "Panggalvanize iti asero",
+        "Brass ken dagiti alloy",
+        "Dagiti bateria"
+      ]
+    },
+    "lead": {
+      "about": "Ti bulong ket nadagsen a metal a kangrunaan a mausar kadagiti bateria ti lugan. Ti presiona ket makuenta kada metriko a tonelada.",
+      "drivers": [
+        "Demanda ti lugan ken bateria",
+        "Suplay ti panag-recycle",
+        "Rimmuar ti minas ken dagiti pagannurotan ti aglawlaw"
+      ],
+      "uses": [
+        "Dagiti bateria ti lugan",
+        "Radiation shielding",
+        "Dagiti kable ken alloy"
+      ]
+    },
+    "tin": {
+      "about": "Ti lata ket manmano a metal a kangrunaan a mausar kas solder kadagiti electronics. Ti presiona ket makuenta kada metriko a tonelada.",
+      "drivers": [
+        "Demanda ti electronics ken chip",
+        "Suplay ti minas manipud Indonesia, Myanmar ken Peru",
+        "Dagiti inventario ken pagannurotan ti tagilako"
+      ],
+      "uses": [
+        "Solder para kadagiti electronics",
+        "Dagiti lata ti makan",
+        "Dagiti kemikal"
+      ]
+    },
+    "cobalt": {
+      "about": "Ti cobalt ket metal ti bateria a kangrunaan a maminas iti Democratic Republic of the Congo. Ti presiona ket makuenta kada metriko a tonelada.",
+      "drivers": [
+        "Demanda ti electric vehicle ken bateria",
+        "Suplay ti minas ti Congo ken dagiti pagannurotan ti export",
+        "Dagiti panagbaliw ti kimika ti bateria"
+      ],
+      "uses": [
+        "Dagiti bateria",
+        "Dagiti superalloy",
+        "Dagiti magnet"
+      ]
+    },
+    "lithium": {
+      "about": "Ti lithium carbonate ket ti kangrunaan a raw material para kadagiti rechargeable a bateria. Ti presio a maipakita ket para iti battery-grade carbonate iti China, naipasublat iti US dollars kada metriko a tonelada.",
+      "drivers": [
+        "Dagiti nalako nga electric vehicle",
+        "Baro a suplay ti minas ken refinery",
+        "Patakaran ti gobierno maipanggep kadagiti bateria"
+      ],
+      "uses": [
+        "Dagiti bateria ti electric vehicle",
+        "Dagiti telepono ken laptop",
+        "Panagidulin ti enerhia"
+      ]
+    },
+    "uranium": {
+      "about": "Ti uranium ket ti gasolina dagiti nuclear power plant. Ti presiona ket makuenta iti US dollars kada libra ti U3O8.",
+      "drivers": [
+        "Dagiti pannakaipasubli dagiti nuclear plant ken dagiti baro a reactor",
+        "Rimmuar ti minas, kangrunaan manipud Kazakhstan ken Canada",
+        "Panagidulin ti gobierno ken dagiti sanction"
+      ],
+      "uses": [
+        "Nuclear power",
+        "Dagiti medical isotope"
+      ]
+    },
+    "iron-ore": {
+      "about": "Ti iron ore ket ti kangrunaan a raw material para iti asero. Ti presio a maipakita ket para iti 62% a linaon a landok a naipatulod iti China, kada metriko a tonelada.",
+      "drivers": [
+        "Produksion ti asero ti China",
+        "Suplay manipud Australia ken Brazil",
+        "Panaggasto ti sanikua ken imprastruktura"
+      ],
+      "uses": [
+        "Panagaramid iti asero"
+      ]
+    },
+    "steel": {
+      "about": "Ti asero ket maysa nga alloy ti landok a mausar iti gangganani amin nga industria. Ti presio a maipakita ket para iti steel rebar iti China, naipasublat iti US dollars kada metriko a tonelada.",
+      "drivers": [
+        "Demanda ti konstruksiom",
+        "Dagiti gastos ti iron ore ken coking coal",
+        "Dagiti limit ti rimmuar ti gobierno"
+      ],
+      "uses": [
+        "Dagiti pasdek ken rangtay",
+        "Dagiti lugan ken makina"
+      ]
+    },
+    "steel-hrc": {
+      "about": "Ti hot-rolled steel coil ket patad nga asero a produkto a mausar iti manufacturing. Ti presio a maipakita ket para iti US Midwest delivery kada metriko a tonelada.",
+      "drivers": [
+        "Demanda ti US manipud kadagiti lugan ken konstruksiom",
+        "Dagiti taripa ti import ken kompetision",
+        "Dagiti gastos ti raw material ken enerhia"
+      ],
+      "uses": [
+        "Dagiti lugan ken appliances",
+        "Dagiti tubo ken konstruksiom"
+      ]
+    },
+    "lumber": {
+      "about": "Dagiti lumber futures ket surotenna ti presio ti softwood a mausar a mangbangon kadagiti balay, makuenta kada 1,000 board feet.",
+      "drivers": [
+        "Dagiti panagrugi ti pabalay ken dagiti mortgage rate",
+        "Rimmuar ti sawmill ken dagiti puor ti kabakiran",
+        "Dagiti duty ti tagilako iti nagbaetan ti US ken Canada"
+      ],
+      "uses": [
+        "Pag-frame ti balay",
+        "Dagiti muebles ken pannakaipaka"
+      ]
+    },
+    "wti-oil": {
+      "about": "Ti WTI ket ti pagibasaran ti US para iti crude oil, makuenta kada bariles ken maipatulod iti Cushing, Oklahoma.",
+      "drivers": [
+        "Dagiti pangngeddeng ti produksion ti OPEC ken US",
+        "Panagdur-as ti ekonomia ti lubong",
+        "Dagiti inventario, geopolitics ken ti US dollar"
+      ],
+      "uses": [
+        "Gasolina, diesel ken jet fuel",
+        "Dagiti plastik ken kemikal"
+      ]
+    },
+    "brent-oil": {
+      "about": "Ti Brent ket ti internasional a pagibasaran para iti crude oil, makuenta kada bariles.",
+      "drivers": [
+        "Dagiti pangngeddeng ti produksion ti OPEC ken dagiti kaaliado",
+        "Panagdur-as ti ekonomia ti lubong",
+        "Dagiti inventario ken geopolitics"
+      ],
+      "uses": [
+        "Gasolina, diesel ken jet fuel",
+        "Dagiti plastik ken kemikal"
+      ]
+    },
+    "natural-gas": {
+      "about": "Ti natural gas ket makuenta ditoy kas ti US Henry Hub a presio kada MMBtu. Mausar daytoy para iti panagpapudot, panagpataud ti koriente ken industria.",
+      "drivers": [
+        "Panawen ken demanda ti panagpapudot",
+        "Dagiti tukad ti panagidulin ken produksion",
+        "Dagiti export ti liquefied natural gas"
+      ],
+      "uses": [
+        "Panagpataud ti koriente",
+        "Panagpapudot ken panagluto ti balay",
+        "Abono ken dagiti kemikal"
+      ]
+    },
+    "gasoline": {
+      "about": "Dagiti gasoline futures ket surotenna dagiti wholesale a presio ti gasolina iti US dollars kada galon.",
+      "drivers": [
+        "Presio ti crude oil",
+        "Rimmuar ti refinery ken panawen ti panagmaneho",
+        "Dagiti inventario ken dagiti regulasion"
+      ],
+      "uses": [
+        "Gasolina ti lugan"
+      ]
+    },
+    "heating-oil": {
+      "about": "Dagiti heating oil futures ket surotenna ti wholesale a diesel ken heating fuel iti US dollars kada galon.",
+      "drivers": [
+        "Presio ti crude oil",
+        "Panawen ti kalam-ek",
+        "Demanda ti diesel manipud kadagiti trak ken industria"
+      ],
+      "uses": [
+        "Panagpapudot ti balay",
+        "Diesel fuel"
+      ]
+    },
+    "wheat": {
+      "about": "Ti trigo ket maysa kadagiti kangrunaan a bukel ti makan ti lubong. Ti presio ket makuenta kada bushel iti Chicago exchange.",
+      "drivers": [
+        "Panawen kadagiti kangrunaan a rehion a pagmulaan",
+        "Dagiti export manipud Russia, Ukraine, US ken EU",
+        "Dagiti stock, dagiti presio ti enerhia ken ti US dollar"
+      ],
+      "uses": [
+        "Tinapay, pasta ken arina",
+        "Pagkain ti ayup"
+      ]
+    },
+    "corn": {
+      "about": "Ti mais ket kangrunaan a bukel ti makan ken pagkain ken taudan ti ethanol. Ti presio ket makuenta kada bushel iti Chicago exchange.",
+      "drivers": [
+        "Dagiti apit ti US ken Brazil",
+        "Demanda para iti ethanol ken pagkain ti ayup",
+        "Panawen ken dagiti export"
+      ],
+      "uses": [
+        "Pagkain ti ayup",
+        "Ethanol fuel",
+        "Makan ken dagiti syrup"
+      ]
+    },
+    "soybeans": {
+      "about": "Dagiti soybean ket maproseso a maagbalin a lana ken meal. Ti presio ket makuenta kada bushel iti Chicago exchange.",
+      "drivers": [
+        "Dagiti mula ti US, Brazil ken Argentina",
+        "Demanda ti import ti China",
+        "Patakaran ti biofuel"
+      ],
+      "uses": [
+        "Lana ti panagluto",
+        "Pagkain ti ayup",
+        "Biodiesel"
+      ]
+    },
+    "rice": {
+      "about": "Ti rough rice ket kangrunaan a makan para kadagiti bilion a tattao. Ti presio ket makuenta kada hundredweight iti Chicago exchange.",
+      "drivers": [
+        "Dagiti kasasaad ti monsoon ken apit iti Asia",
+        "Dagiti pagannurotan ti export ti India, Thailand ken Vietnam",
+        "Dagiti stock ken dagiti presio ti makan"
+      ],
+      "uses": [
+        "Makan"
+      ]
+    },
+    "sugar": {
+      "about": "Dagiti raw sugar futures ket surotenna ti presio ti asukar ti lubong, makuenta iti US dollars kada libra.",
+      "drivers": [
+        "Dagiti apit ti unas ti Brazil ken India",
+        "Demanda ti ethanol iti Brazil",
+        "Panawen ken dagiti kuarta"
+      ],
+      "uses": [
+        "Makan ken dagiti mainum",
+        "Ethanol"
+      ]
+    },
+    "coffee": {
+      "about": "Dagiti Arabica coffee futures ket surotenna ti presio ti lubong dagiti bukel ti kape, makuenta iti US dollars kada libra.",
+      "drivers": [
+        "Panawen iti Brazil ken Colombia",
+        "Dagiti stock ken dagiti export",
+        "Dagiti kuarta ken demanda"
+      ],
+      "uses": [
+        "Dagiti mainum a kape"
+      ]
+    },
+    "cocoa": {
+      "about": "Dagiti cocoa futures ket surotenna ti presio dagiti bukel ti cacao, makuenta iti US dollars kada metriko a tonelada.",
+      "drivers": [
+        "Dagiti apit iti Ivory Coast ken Ghana",
+        "Sakit ken panawen",
+        "Demanda ti tsokolate"
+      ],
+      "uses": [
+        "Tsokolate ken dagiti nasam-it",
+        "Dagiti kosmetiko"
+      ]
+    },
+    "cotton": {
+      "about": "Dagiti cotton futures ket surotenna ti presio ti lubong ti raw cotton, makuenta iti US dollars kada libra.",
+      "drivers": [
+        "Panawen iti US, India ken China",
+        "Demanda ti tela",
+        "Dagiti presio ti lana ken dagiti kuarta"
+      ],
+      "uses": [
+        "Pagan-anay ken dagiti tela"
+      ]
+    },
+    "bitcoin": {
+      "about": "Ti Bitcoin ket ti umuna ken kadakkelan a cryptocurrency. Agtagtagilako iti agmalem kadagiti exchange ken ti suplayna ket limitado iti 21 a milion a sensilio.",
+      "drivers": [
+        "Demanda ti investor ken dagiti ayos ti ETF",
+        "Dagiti interest rate ken ganat ti peggad",
+        "Regulasion ken dagiti damag"
+      ]
+    },
+    "ethereum": {
+      "about": "Ti Ethereum ket maysa a blockchain para kadagiti smart contract ken aplikasion, ken ti sensiliona, ti ether, ket ti maikadua a kadakkelan a cryptocurrency.",
+      "drivers": [
+        "Panagusar dagiti aplikasion ti Ethereum",
+        "Dagiti pannaka-upgrade ti network ken dagiti bayad",
+        "Sentimiento ti merkado"
+      ]
+    },
+    "bnb": {
+      "about": "Ti BNB ket ti sensilio ti BNB Chain ken ti ekosistema ti Binance exchange.",
+      "drivers": [
+        "Aktibidad ti exchange ken dagiti bayad",
+        "Dagiti panagpuor ti token",
+        "Regulasion"
+      ]
+    },
+    "xrp": {
+      "about": "Ti XRP ket maysa a cryptocurrency a mausar para kadagiti napardas nga internasional a bayad iti XRP Ledger.",
+      "drivers": [
+        "Dagiti damag ti korte ken regulasion",
+        "Dagiti panagkakadua ti bangko ken bayad",
+        "Sentimiento ti merkado"
+      ]
+    },
+    "solana": {
+      "about": "Ti Solana ket napardas a blockchain para kadagiti aplikasion ken bayad, ken ti SOL ket ti sensiliona.",
+      "drivers": [
+        "Aktibidad ti aplikasion ken token",
+        "Pannakaupay ti network",
+        "Sentimiento ti merkado"
+      ]
+    },
+    "cardano": {
+      "about": "Ti Cardano ket proof-of-stake a blockchain, ken ti ADA ket ti sensiliona.",
+      "drivers": [
+        "Panagdur-as ti panagdebelop",
+        "Staking",
+        "Sentimiento ti merkado"
+      ]
+    },
+    "dogecoin": {
+      "about": "Ti Dogecoin ket nangrugi kas kataw-anan a sensilio ken nagbalin a maysa kadagiti kaaduan a matagtagilako a cryptocurrency.",
+      "drivers": [
+        "Atension ti social media",
+        "Sentimiento ti merkado",
+        "Pannakaampon ti bayad"
+      ]
+    },
+    "tron": {
+      "about": "Ti TRON ket blockchain a adu a mausar para kadagiti panagiyakar ti stablecoin, ken ti TRX ket ti sensiliona.",
+      "drivers": [
+        "Aktibidad ti panagiyakar ti stablecoin",
+        "Dagiti bayad ti network",
+        "Sentimiento ti merkado"
+      ]
+    },
+    "polkadot": {
+      "about": "Ti Polkadot ket isilsilpona ti adu a blockchain, ken ti DOT ket ti sensiliona.",
+      "drivers": [
+        "Panagdebelop ti network",
+        "Staking",
+        "Sentimiento ti merkado"
+      ]
+    },
+    "chainlink": {
+      "about": "Ti Chainlink ket mangit-ited iti datos ti pudno a lubong kadagiti blockchain, ken ti LINK ket ti sensiliona.",
+      "drivers": [
+        "Panagusar dagiti sabali nga aplikasion",
+        "Dagiti panagkakadua",
+        "Sentimiento ti merkado"
+      ]
+    },
+    "litecoin": {
+      "about": "Ti Litecoin ket maysa kadagiti kadaanan a cryptocurrency, naaramid para kadagiti naparpardas a bayad ngem ti Bitcoin.",
+      "drivers": [
+        "Presio ti Bitcoin",
+        "Pannakaampon ti bayad",
+        "Sentimiento ti merkado"
+      ]
+    },
+    "avalanche": {
+      "about": "Ti Avalanche ket napardas a platform ti blockchain, ken ti AVAX ket ti sensiliona.",
+      "drivers": [
+        "Aktibidad ti aplikasion",
+        "Dagiti pannaka-upgrade ti network",
+        "Sentimiento ti merkado"
+      ]
+    },
+    "sp500": {
+      "about": "Ti S&P 500 ket surotenna ti 500 kadagiti kadakkelan a kompania ti US ken isu ti kangrunaan a pagrukodan ti stock market ti US.",
+      "drivers": [
+        "Dagiti ganansia ti kompania",
+        "Dagiti interest rate ken inflation",
+        "Dagiti damag ti ekonomia ken politika"
+      ]
+    },
+    "nasdaq": {
+      "about": "Ti Nasdaq Composite ket surotenna ti rinibu a share a nailista iti Nasdaq, nga addaan napigsa a dagsen kadagiti kompania ti teknolohia.",
+      "drivers": [
+        "Dagiti ganansia ti kompania",
+        "Dagiti interest rate ken inflation",
+        "Dagiti damag ti ekonomia ken politika"
+      ]
+    },
+    "dow-jones": {
+      "about": "Ti Dow Jones Industrial Average ket surotenna ti 30 a dadakkel a kompania ti US.",
+      "drivers": [
+        "Dagiti ganansia ti kompania",
+        "Dagiti interest rate ken inflation",
+        "Dagiti damag ti ekonomia ken politika"
+      ]
+    },
+    "ftse-100": {
+      "about": "Ti FTSE 100 ket surotenna ti 100 a kadakkelan a kompania a nailista iti London.",
+      "drivers": [
+        "Dagiti ganansia ti kompania",
+        "Dagiti interest rate ken inflation",
+        "Dagiti damag ti ekonomia ken politika"
+      ]
+    },
+    "dax": {
+      "about": "Ti DAX ket surotenna ti 40 a dadakkel a kompania ti Alemania a nailista iti Frankfurt.",
+      "drivers": [
+        "Dagiti ganansia ti kompania",
+        "Dagiti interest rate ken inflation",
+        "Dagiti damag ti ekonomia ken politika"
+      ]
+    },
+    "cac-40": {
+      "about": "Ti CAC 40 ket surotenna ti 40 a dadakkel a kompania a nailista iti Paris.",
+      "drivers": [
+        "Dagiti ganansia ti kompania",
+        "Dagiti interest rate ken inflation",
+        "Dagiti damag ti ekonomia ken politika"
+      ]
+    },
+    "nikkei-225": {
+      "about": "Ti Nikkei 225 ket surotenna ti 225 a dadakkel a kompania a nailista iti Tokyo.",
+      "drivers": [
+        "Dagiti ganansia ti kompania",
+        "Dagiti interest rate ken inflation",
+        "Dagiti damag ti ekonomia ken politika"
+      ]
+    },
+    "hang-seng": {
+      "about": "Ti Hang Seng Index ket surotenna dagiti kadakkelan a kompania a nailista iti Hong Kong.",
+      "drivers": [
+        "Dagiti ganansia ti kompania",
+        "Dagiti interest rate ken inflation",
+        "Dagiti damag ti ekonomia ken politika"
+      ]
+    },
+    "shanghai": {
+      "about": "Ti Shanghai Composite ket surotenna amin a share a nailista iti Shanghai Stock Exchange.",
+      "drivers": [
+        "Dagiti ganansia ti kompania",
+        "Dagiti interest rate ken inflation",
+        "Dagiti damag ti ekonomia ken politika"
+      ]
+    },
+    "nifty-50": {
+      "about": "Ti Nifty 50 ket surotenna ti 50 a dadakkel a kompania iti National Stock Exchange ti India.",
+      "drivers": [
+        "Dagiti ganansia ti kompania",
+        "Dagiti interest rate ken inflation",
+        "Dagiti damag ti ekonomia ken politika"
+      ]
+    },
+    "sensex": {
+      "about": "Ti Sensex ket surotenna ti 30 a dadakkel a kompania iti Bombay Stock Exchange.",
+      "drivers": [
+        "Dagiti ganansia ti kompania",
+        "Dagiti interest rate ken inflation",
+        "Dagiti damag ti ekonomia ken politika"
+      ]
+    },
+    "egx30": {
+      "about": "Ti EGX 30 ket surotenna ti 30 a kaaktibuan a kompania iti Egyptian Exchange.",
+      "drivers": [
+        "Dagiti ganansia ti kompania",
+        "Dagiti interest rate ken inflation",
+        "Dagiti damag ti ekonomia ken politika"
+      ]
+    },
+    "tasi": {
+      "about": "Ti Tadawul All Share Index ket surotenna amin a kompania a nailista iti Saudi stock exchange.",
+      "drivers": [
+        "Dagiti ganansia ti kompania",
+        "Dagiti interest rate ken inflation",
+        "Dagiti damag ti ekonomia ken politika"
+      ]
+    },
+    "bist-100": {
+      "about": "Ti BIST 100 ket surotenna ti 100 a kadakkelan a kompania iti Borsa Istanbul.",
+      "drivers": [
+        "Dagiti ganansia ti kompania",
+        "Dagiti interest rate ken inflation",
+        "Dagiti damag ti ekonomia ken politika"
+      ]
+    },
+    "bovespa": {
+      "about": "Ti Bovespa ket surotenna dagiti kangrunaan a kompania iti B3 exchange ti Brazil.",
+      "drivers": [
+        "Dagiti ganansia ti kompania",
+        "Dagiti interest rate ken inflation",
+        "Dagiti damag ti ekonomia ken politika"
+      ]
+    },
+    "asx-200": {
+      "about": "Ti ASX 200 ket surotenna ti 200 a kadakkelan a kompania iti Australian exchange.",
+      "drivers": [
+        "Dagiti ganansia ti kompania",
+        "Dagiti interest rate ken inflation",
+        "Dagiti damag ti ekonomia ken politika"
+      ]
+    },
+    "tsx": {
+      "about": "Ti S&P/TSX Composite ket surotenna dagiti kangrunaan a kompania iti Toronto Stock Exchange.",
+      "drivers": [
+        "Dagiti ganansia ti kompania",
+        "Dagiti interest rate ken inflation",
+        "Dagiti damag ti ekonomia ken politika"
+      ]
+    },
+    "kospi": {
+      "about": "Ti KOSPI ket surotenna amin a common share iti Korea Exchange.",
+      "drivers": [
+        "Dagiti ganansia ti kompania",
+        "Dagiti interest rate ken inflation",
+        "Dagiti damag ti ekonomia ken politika"
+      ]
+    },
+    "euro-stoxx-50": {
+      "about": "Ti Euro Stoxx 50 ket surotenna ti 50 a dadakkel a kompania ti euro area.",
+      "drivers": [
+        "Dagiti ganansia ti kompania",
+        "Dagiti interest rate ken inflation",
+        "Dagiti damag ti ekonomia ken politika"
+      ]
+    }
   }
- }
 }

@@ -10,6 +10,7 @@ import { retailFor } from "../data/retail";
 import { costsFor } from "../data/costs";
 import { goldPremiumFor } from "../data/gold-premium";
 import { adminNoticeFor } from "../data/admin-notices";
+import { disclosureFor } from "../data/disclosures";
 import { keywordsFor } from "../data/keywords";
 import { composePhrases, composeGeneral, questionStemsFor, isDenied, localFormsFor } from "../data/kw2";
 import { SPECS, VENUE_HOURS } from "../data/specs";
@@ -20,7 +21,7 @@ import { CATALOG } from "../../../catalog.js";
 import { assetSource } from "../../../data-sources.js";
 import { iconHtml } from "../lib/icons";
 import { url, assetHref, isPrimary, pageExists } from "../lib/paths";
-import { allCurrencies, assetName, hasPrice, local, renderBarLadder, renderBars, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderShopTable, renderGoldPremium, renderAdminNotice, renderSide, renderStats, renderContent, renderTicker, renderHomeCats, renderUsed, renderWeights, statusChipHtml, unitLabel, type Ctx, renderBrief } from "../lib/render";
+import { allCurrencies, assetName, hasPrice, local, renderBarLadder, renderBars, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderShopTable, renderGoldPremium, renderMetalBoard, renderDisclosure, renderAdminNotice, renderSide, renderStats, renderContent, renderTicker, renderHomeCats, renderUsed, renderWeights, statusChipHtml, unitLabel, type Ctx, renderBrief, fuelTierNote } from "../lib/render";
 
 interface Props { lang: Lang; country: Country; view: "asset" | "home" | "markets" | "rates" | "calc" | "compare"; asset?: Asset | null; tail?: boolean }
 const { lang, country, view, asset = null, tail = false } = Astro.props;
@@ -35,6 +36,9 @@ const gp = goldPremiumFor(country.code);
 // Official administered price (MSP/procurement/farmgate) for this asset in
 // this country, when a verified notice exists (data/admin-notices/).
 const notice = view === "asset" && asset ? adminNoticeFor(asset.slug, country.code) : null;
+// Parallel-market/P2P disclosure for this country x asset class, when one
+// exists (data/disclosures.json): disclosure only, never a live parallel rate.
+const disclosure = view === "asset" && asset ? disclosureFor(country.code, asset.kind === "crypto" ? "crypto" : asset.kind === "forex" ? "fx" : "") : null;
 // Tax-calculator payload: every country with researched gold tax data (any of
 // bullion VAT / jewelry VAT / import duty), so the visitor can switch country
 // without leaving the calculators page. Rates ride along so the client can
@@ -60,7 +64,7 @@ const a = asset ?? ASSETS[0];
 // Indian gold — and every other asset on its catalog default, which is
 // what defaultUnitFor returns for non-precious kinds.
 const unit = defaultUnitFor(country.code, a);
-const c: Ctx = { lang, country, asset: a, unit, data, retail, fuel, gp, notice, heroHref: view === "home" ? url(lang, country.code, "gold") : undefined };
+const c: Ctx = { lang, country, asset: a, unit, data, retail, fuel, gp, notice, disclosure, heroHref: view === "home" ? url(lang, country.code, "gold") : undefined };
 const aName = assetName(lang, a);
 const uName = unitLabel(lang, unit);
 const priceNow = fmt(lang, local(c, a, unit));
@@ -85,7 +89,11 @@ const localFuelFor = (u: string): number | null => {
   return Number.isFinite(v) ? v : null;
 };
 const a1Key = administered ? (localFuelFor(unit) != null ? "a1_local" : "a1_bench") : benchmark ? "a1_bench" : "a1";
-const a1For = (u: string, label: string) => t(lang, a1Key, { a: aName, country: cn, p: fmt(lang, a1Key === "a1_local" ? localFuelFor(u) : local(c, a, u)), cur: country.cur, u: label });
+const a1For = (u: string, label: string) => {
+  const answer = t(lang, a1Key, { a: aName, country: cn, p: fmt(lang, a1Key === "a1_local" ? localFuelFor(u) : local(c, a, u)), cur: country.cur, u: label });
+  const tiers = a1Key === "a1_local" ? fuelTierNote(lang, fuelRow) : "";
+  return tiers ? `${answer} ${tiers}` : answer;
+};
 const isIdx = a.kind === "index";
 
 const isFx = a.kind === "forex";
@@ -436,6 +444,8 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
     {weightsHtml && <section class="card" id="weights" set:html={weightsHtml} />}
 
     {view === "asset" && notice && <div class="stack" id="adminnotice" set:html={renderAdminNotice(c)} />}
+    {view === "asset" && a.sym === "PLATINUM" && <div class="stack" id="metalboard" set:html={renderMetalBoard(c)} />}
+    {view === "asset" && disclosure && <div class="stack" id="disclosure" set:html={renderDisclosure(c)} />}
 
     {view === "asset" && (a.sym === "GOLD" || a.sym === "SILVER") && (
       <>
@@ -444,6 +454,7 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
         {a.sym === "GOLD" && <div class="stack" id="barladder" set:html={renderBarLadder(c)} />}
         {a.sym === "GOLD" && <div class="stack" id="shoptable" set:html={renderShopTable(c)} />}
         {a.sym === "GOLD" && <div class="stack" id="goldpremium" set:html={renderGoldPremium(c)} />}
+        {a.sym === "SILVER" && <div class="stack" id="metalboard" set:html={renderMetalBoard(c)} />}
       </>
     )}
 

@@ -1,1316 +1,1333 @@
 {
- "ui": {
-  "today": "täna",
-  "updated": "Uuendatud {t}",
-  "updated_label": "Uuendatud",
-  "wl_title": "Jälgimisloend",
-  "wl_add": "Lisa jälgimisloendisse",
-  "wl_remove": "Eemalda jälgimisloendist",
-  "wl_empty": "Te ei jälgi veel ühtegi vara. Avage ükskõik milline hinnaleht ja puudutage tärni, et see siia lisada.",
-  "pwa_install": "Installi Radar Price",
-  "pwa_install_line": "Lisage rakendus avakuvale kiiremaks juurdepääsuks.",
-  "dismiss": "Loobu",
-  "app_title": "Hankige rakendus",
-  "app_sub": "Reaalajas hinnad, teavitused ja graafikud — otse teie avakuval.",
-  "app_ios_steps": "Puudutage Safaris jagamise ikooni ja seejärel „Lisa avakuvale”.",
-  "app_android_steps": "Puudutage brauseri menüüs (⋮) valikut „Installi rakendus” või „Lisa avakuvale”.",
-  "push_btn": "Teavita mind",
-  "push_note": "Saadame sellesse seadmesse ühe teavituse, kui hind ületab teie sihi. Kontot ega e-posti pole vaja.",
-  "push_saved": "Teavitus salvestatud. Teavitame seda seadet üks kord, kui hind ületab teie sihi.",
-  "push_err": "Teavitust ei saanud salvestada. Kontrollige hinda ja proovige uuesti.",
-  "push_denied": "Teavitused on blokeeritud. Lubage selle saidi teavitused brauseri seadetes ja proovige uuesti.",
-  "push_unsupported": "See brauser ei toeta seadme teavitusi.",
-  "push_mine": "Teie seadme teavitused",
-  "push_del": "Kustuta teavitus",
-  "push_digest": "Igapäevane hinnaülevaade",
-  "push_digest_note": "Üks lühike teavitus igal hommikul hindadega, mida jälgite — või päeva suurimate liikujatega, kui teil pole veel teavitusi.",
-  "push_digest_title": "Teie igapäevane ülevaade",
-  "push_digest_body": "Hinnad praegu: {items}",
-  "delayed": "Viivitusega",
-  "per": "{u} kohta",
-  "u_gram": "gramm",
-  "u_ounce": "unts",
-  "u_kilo": "kilogramm",
-  "u_tola": "tola",
-  "u_g10": "10 gramm",
-  "u_ton": "tonn",
-  "u_barrel": "barrel",
-  "u_mmbtu": "MMBtu",
-  "u_gallon": "gallon",
-  "u_bushel": "buššel",
-  "u_lb": "nael",
-  "u_cwt": "tsentner",
-  "u_coin": "münt",
-  "u_point": "punkti",
-  "global_vs_local": "Globaalne ja kohalik hind",
-  "global_price": "Globaalne hind",
-  "local_price": "Kohalik hind",
-  "benchmark_reference": "Globaalne võrdlushind (hulgi) — ümber arvutatud viiteks",
-  "local_estimate": "Kohalik hinnang",
-  "est_retail": "Hinnanguline jaehind koos valmistamistasuga",
-  "est_note": "Ainult hinnang. Kauplused erinevad maksude, valmistamistasude ja juurdehindluste poolest.",
-  "karat_title": "{a} karaatide kaupa",
-  "karat": "Karaat",
-  "purity": "Proov",
-  "price": "Hind",
-  "currencies_title": "{a} hind teistes valuutades",
-  "col_ounce": "Untsi kohta",
-  "col_gram": "Grammi kohta",
-  "col_24h": "24 h",
-  "col_7d": "7 päeva",
-  "markets_title": "Metallid, energia, põllumajandus ja krüpto",
-  "markets_sub": "Reaalajas hinnad {cur}",
-  "list_title": "Metallide, energia, kaupade ja krüpto hinnad riigis {country}",
-  "list_desc": "Kulla, hõbeda, plaatina, vase, nafta, gaasi, nisu, kohvi, aktsiaindeksite, Bitcoini ja muu reaalajas hinnad {cur}.",
-  "alerts_title": "Hinnateavitused",
-  "alerts_desc": "Saage teavitus, kui hind jõuab teie sihini, telefoni või e-posti teel.",
-  "alerts_cta": "Loo teavitus",
-  "search_ph": "Otsi nt {a} hind riigis {country}…",
-  "search_btn": "Otsi",
-  "search_country": "Otsi Riik",
-  "r1d": "1 p",
-  "r1w": "1 n",
-  "r1m": "1 k",
-  "r1y": "1 a",
-  "r5y": "5 a",
-  "rall": "Kõik",
-  "geo_ask": "Näidata hindu riigi {country} kohta valuutas {cur}?",
-  "geo_yes": "Jah, vaheta",
-  "geo_no": "Ei, tänan",
-  "footer_note": "Hinnad on soovituslikud ja võivad olla viivitusega. Mitte investeerimisnõuanne.",
-  "about": "Meist",
-  "privacy": "Privaatsuspoliitika",
-  "contact": "Kontakt",
-  "theme": "Teema",
-  "language": "Keel",
-  "country": "Riik",
-  "faq_title": "Korduma kippuvad küsimused",
-  "q1": "Mis on {a} hind riigis {country} täna?",
-  "a1": "{a} hind riigis {country} täna on {p} {cur} {u} kohta. See on globaalne hetkehind, mis on ümber arvutatud uusima vahetuskursiga ja mida uuendatakse iga paari minuti järel.",
-  "a1_bench": "Riigi {country} puhul kuvatav {a} hind on globaalne hulgimüügi võrdlushind, mis on teisendatud uusima vahetuskursiga: {p} {cur} {u} kohta. See on ainult viitearv, mitte kohalik jaehind, mis määratakse kohapeal.",
-  "a1_local": "{a} hind riigis {country} on täna {p} {cur} {u} kohta. See on ametlikest kohalikest hinnaandmetest kontrollitud kohalik hind; viiteks teisendatud globaalne võrdlushind kuvatakse sellel lehel eraldi.",
-  "q2": "Miks erineb kohalik hind globaalsest hinnast?",
-  "a2": "Kauplused lisavad globaalsele hetkehinnale valmistamistasud, maksud, imporditollid ja edasimüüja juurdehindluse, nii et jaehind riigis {country} on tavaliselt kõrgem.",
-  "q3": "Kui tihti hinda uuendatakse?",
-  "a3": "Reaalajas turuhindu värskendatakse iga paari minuti järel. Ilma reaalajas voota hindu uuendatakse käsitsi ja need näitavad viimast uuendamise aega.",
-  "cs_faq1_q": "Kui palju maksab bensiin riigis {country}?",
-  "cs_faq1_a": "Liiter bensiini (95 oktaaniarv) maksab riigis {country} {petrol} — umbes {usd} USA dollarit. Arv pärineb allikast {src} seisuga {date}, ümber arvutatud praeguse vahetuskursiga.",
-  "cs_faq2_q": "Kui palju maksab majapidamiselekter riigis {country}?",
-  "cs_faq2_a": "Majapidamised riigis {country} maksavad keskmiselt {elec} kWh kohta, koos kõigi maksudega ({period}; allikas: {src}).",
-  "cs_faq3_q": "Kui palju maksab Big Mac riigis {country}?",
-  "cs_faq3_a": "Üks Big Mac maksab riigis {country} {price} — umbes {usd} USA dollarit (The Economisti Big Maci indeks, {date}). See on lihtne viis võrrelda elukallidust riikide vahel.",
-  "cs_faq4_q": "Kui tihti neid hindu uuendatakse?",
-  "cs_faq4_a": "Kütuse-, elektri- ja Big Maci hinnad muutuvad aeglaselt, seega uuendatakse neid iga paari kuu järel — ja iga arv kuvatakse ainult seal, kus on olemas avaldatud allikas, koos kuupäeva ja allikaga sellel lehel.",
-  "cn_faq1_q": "Mis on müntide kullaväärtus riigis {country} täna?",
-  "cn_faq1_a": "Iga ülaltoodud münti hinnatakse selle puhta kullasisalduse järgi reaalajas hetkehinna alusel. Üks gramm puhast kulda on riigis {country} täna väärt {gram} ja tabel korrutab iga mündi puhta kulla kaalu selle väärtusega.",
-  "cn_faq2_q": "Miks küsivad edasimüüjad rohkem kui siin näidatud väärtused?",
-  "cn_faq2_a": "Sellel lehel olevad väärtused arvestavad ainult kullasisaldust reaalajas hetkehinna alusel. Edasimüüjate hinnad lisavad juurde lisatasusid, valmistamistasusid ja makse, nii et need on kõrgemad.",
-  "cn_faq3_q": "Kuidas mündi kullaväärtust arvutatakse?",
-  "cn_faq3_a": "Mündi kaal korrutatakse selle prooviga, et saada puhta kulla sisaldus grammides, ja seda kaalu hinnatakse reaalajas kulla hinna alusel grammi kohta.",
-  "rt_faq1_q": "Mis on USA dollari vahetuskurss riigis {country} täna?",
-  "rt_faq1_a": "Üks USA dollar on tänase keskmise turukursi järgi {usd} {cur}. Kasutage ülaltoodud teisendajat, et teisendada ükskõik milline summa sellel lehel loetletud valuutade vahel.",
-  "rt_faq2_q": "Mis on keskmine turukurss?",
-  "rt_faq2_a": "See on valuuta ostu- ja müügihindade keskpunkt globaalsel turul — kurss, millega pangad omavahel kauplevad. Pangad ja vahetuspunktid lisavad juurdehindluse, nii et kurss, mille saate raha tegelikult vahetades, on vähem soodne.",
-  "rt_faq3_q": "Kui tihti neid vahetuskursse uuendatakse?",
-  "rt_faq3_a": "Sellel lehel olevad vahetuskursid on keskmised turukursid, mida uuendatakse iga tunni järel.",
-  "cl_faq1_q": "Kuidas arvutada oma kulla väärtust riigis {country}?",
-  "cl_faq1_a": "Sisestage kaal ja karaat ülaltoodud kullakalkulaatorisse. See hindab teie kulda globaalse reaalajas hinna alusel — praegu {p} {cur} {u} kohta 24-karaadise kulla puhul — skaalatuna teie valitud karaadi puhtusega.",
-  "cl_faq2_q": "Kui palju zakatit tuleb maksta kulla ja hõbeda eest?",
-  "cl_faq2_a": "Zakat on 2,5% väärtusest ja see tuleb maksta, kui teie kuld jõuab nisabini 85 grammi — hõbeda puhul 595 grammi — ja olete seda hoidnud ühe kuuaasta. Ülaltoodud zakati kalkulaator arvutab selle tänaste hindade alusel. See on juhis; oma juhtumi kohta küsige õpetlaselt.",
-  "cl_faq3_q": "Miks pakub kauplus kalkulaatori väärtusest vähem?",
-  "cl_faq3_a": "Kalkulaator põhineb globaalsel hetkehinnal. Kauplused maksavad kasutatud kulla eest sellest vähem, sest nad arvestavad maha valmistamistasud ja oma juurdehindluse.",
-  "title": "{a} hind riigis {country} täna | {u} kohta {cur}",
-  "desc": "{a} reaalajas hind riigis {country} valuutas {cur}: grammi, untsi ja kilogrammi kohta, hinnagraafik ning globaalne ja kohalik hind. Uuendatakse iga paari minuti järel.",
-  "title_idx": "{a} indeks täna | reaalajas väärtus ja graafik",
-  "desc_idx": "{a} indeksi reaalajas väärtus, päevane muutus ja hinnagraafik. Uuendatakse iga paari minuti järel.",
-  "history_note": "Ajalugu koostatakse päevaste sulgemishindade põhjal.",
-  "unit_label": "Ühik",
-  "sample_note": "Näidisandmed",
-  "nav_all": "Turud",
-  "nav_rates": "Valuutad",
-  "nav_calc": "Kalkulaatorid",
-  "cat_precious": "Väärismetallid",
-  "cat_industrial": "Tööstusmetallid",
-  "cat_energy": "Energia",
-  "cat_agri": "Põllumajandus",
-  "cat_index": "Aktsiaindeksid",
-  "cat_crypto": "Krüpto",
-  "bars_title": "{a} kangid ja mündid: ostu- ja müügihind {cur}",
-  "bar_size": "Suurus",
-  "bar_buy": "Osta edasimüüjalt",
-  "bar_sell": "Müü tagasi",
-  "bar_prem": "Lisatasu hetkehinna peale",
-  "bars_note": "Tüüpilised edasimüüjate hinnad, mis põhinevad globaalsel hinnal pluss tavaline lisatasu. Tegelikud hinnad erinevad kaupluse ja päeva kaupa.",
-  "used_title": "Kasutatud ja vanametalli {a}: tagasiostuhind grammi kohta {cur}",
-  "used_note": "Kasutatud ehteid ostetakse tavaliselt tagasi uuest hinnast madalamalt. Need on tüüpilised hinnangud.",
-  "used_col": "Tagasiost grammi kohta",
-  "ladder_title": "{a} kangid kaalu kaupa: sulamisväärtus ja hinnanguline kaupluse hind {cur}",
-  "shop_title": "Uue ostmine vs kasutatud müümine {a}: kaupluste hinnad grammi kohta {cur}",
-  "gp_title": "Kulla grammi hind kohalikul turul — {country}",
-  "gp_board": "Kohaliku turu hind",
-  "gp_diff": "Erinevus spot-hinnast",
-  "gp_note_excl": "Turuhinnad ei sisalda {term} — valmistustasu, mille poed igale esemele lisavad — ega maksu. Erinevus võrdleb turuhinda tänasest spot-hinnast tuletatud grammi hinnaga.",
-  "gp_note_incl": "Turuhinnad sisaldavad {term} (valmistustasu). Erinevus võrdleb turuhinda tänasest spot-hinnast tuletatud grammi hinnaga.",
-  "gp_range": "Tavaline {term}: {range}.",
-  "gp_faq_q": "Mis on kulla grammi hind kohalikul turul riigis {country}?",
-  "gp_faq_a": "{k}K kulla grammi turuhind riigis {country} on {date} seisuga {p} {cur} ({src}), enne {term} ja maksu.",
-  "cs_fuel_q": "Kui palju maksab {fuel} riigis {country}?",
-  "cs_fuel_a": "Liiter {fuel} maksab riigis {country} {price} — umbes {usd} USA dollarit. Arv pärineb allikast {src}, seisuga {date}, ümber arvestatud praeguse vahetuskursiga.",
-  "cs_fuel_h": "Kütusehinnad riigis {country} tüübi järgi",
-  "an_title": "{asset} ametlik reguleeritud hind riigis {country}",
-  "an_line": "{label}: {price} {cur} / {unit} ({season}). Allikas: {src}, {date}.",
-  "an_note": "See on ametivõimude kehtestatud reguleeritud hind, mitte turuhind. Ülaltoodud globaalne võrdlusväärtus on võrdluseks ümber arvestatud hulgimüügihind; see ei ole hind riigis {country}.",
-  "an_faq_q": "Mis on {asset} ametlik hind riigis {country}?",
-  "u_quintal": "kvintaal (100 kg)",
-  "u_ardeb": "ardeb (150 kg)",
-  "kerosene": "Petrooleum",
-  "est_median_making": "Globaalse hinnangu alus: valmistamistasu mediaan {p}%.",
-  "est_median_used": "Globaalse hinnangu alus: kasutatud kulla allahindluse mediaan {p}%.",
-  "est_size_note": "Suurused, millel pole uuritud lisatasu (pool untsi, tola), näitavad ainult sulamisväärtust.",
-  "rates_title": "Vahetuskursid {cur} suhtes",
-  "rates_sub": "Keskmised turukursid, uuendatakse iga tunni järel",
-  "rates_desc": "Maailma peamiste valuutade reaalajas vahetuskursid {cur} suhtes ning valuutakalkulaator.",
-  "curr_title": "Reaalajas vahetuskursid — kõik 166 valuutat USD suhtes",
-  "curr_desc": "Kõigi 166 valuuta reaalajas vahetuskursid USA dollari suhtes, lisaks valuutakalkulaator.",
-  "mg_add": "Add a holding",
-  "mg_asset": "Metal",
-  "mg_bar": "bar",
-  "mg_buy_cur": "Purchase currency",
-  "mg_buy_date": "Purchase date (optional)",
-  "mg_buy_price": "Purchase price (optional)",
-  "mg_cancel": "Cancel",
-  "mg_cost_unknown": "No purchase price recorded",
-  "mg_delete": "Delete",
-  "mg_desc": "Track your gold, silver, platinum and palladium holdings at live prices: total value, purchase cost and gain or loss. Stored only on your device — no account, nothing uploaded.",
-  "mg_display_cur": "Show values in",
-  "mg_edit": "Edit",
-  "mg_empty": "No holdings yet. Add your first piece of gold or silver above to see what it is worth today.",
-  "mg_export": "Export",
-  "mg_gain": "Gain / loss",
-  "mg_holdings": "Your holdings",
-  "mg_import": "Import",
-  "mg_import_err": "That file could not be read as a My Gold export.",
-  "mg_karat": "Karat",
-  "mg_label": "Label (optional)",
-  "mg_label_ph": "e.g. Grandma's bracelet",
-  "mg_melt_note": "Values use the live melt (spot) price, before dealer premiums, making charges and taxes.",
-  "mg_nav": "My Gold",
-  "mg_partial": "Some prices are unavailable, so the total covers {n} of {m} holdings.",
-  "mg_preset": "Coin / bar",
-  "mg_preset_custom": "Custom weight",
-  "mg_prices_link": "See today's shop prices for your country",
-  "mg_privacy": "Private by design: your holdings are stored only in this browser on this device. Nothing is sent to our servers and there is no account.",
-  "mg_ratio": "Gold : silver value ratio",
-  "mg_save": "Save holding",
-  "mg_tag": "What is your gold worth today? Add the pieces you own and see their live value, what you paid, and your gain or loss — updated every minute.",
-  "mg_title": "My Gold — Live Value of Your Gold & Silver Holdings",
-  "mg_total_cost": "Purchase cost",
-  "mg_total_value": "Total value",
-  "mg_unavailable": "Price unavailable",
-  "mg_unit_g": "grams",
-  "mg_unit_oz": "troy ounces",
-  "mg_weight": "Weight",
-  "rates_page_title": "Valuutavahetuskursid ja kalkulaator riigis {country}",
-  "conv_title": "Valuutakalkulaator",
-  "conv_amount": "Summa",
-  "conv_from": "Algvaluuta",
-  "conv_to": "Sihtvaluuta",
-  "conv_result": "{amount} {from} = {value} {to}",
-  "calc_page_title": "Kullakalkulaator ja zakati kalkulaator riigis {country}",
-  "calc_page_desc": "Arvutage oma kulla väärtus kaalu ja karaadi järgi {cur} ning kontrollige zakatit kulla ja hõbeda eest tänaste hindadega.",
-  "calc_title": "Kulla väärtuse kalkulaator",
-  "calc_weight": "Kaal",
-  "calc_unit": "Ühik",
-  "calc_karat": "Karaat",
-  "calc_value": "Hinnanguline väärtus",
-  "calc_note": "Põhineb globaalsel hinnal. Kauplused maksavad kasutatud kulla eest sellest vähem.",
-  "scrap_title": "Vanakulla kalkulaator",
-  "scrap_discount": "Edasimüüja allahindlus %",
-  "scrap_melt": "Sulamisväärtus",
-  "tax_title": "Kulla maksu- ja tollikalkulaator",
-  "tax_type": "Kauba tüüp",
-  "tax_bullion": "Väärismetall (kangid ja mündid)",
-  "tax_jewelry": "Ehted",
-  "tax_duty": "Imporditoll",
-  "tax_vat": "KM / GST",
-  "tax_total": "Kokku koos maksudega",
-  "tax_nodata": "Selle valiku kohta pole veel uuritud maksuandmeid.",
-  "vat_title": "Käibemaksu kalkulaator",
-  "vat_rate": "Käibemaksu määr %",
-  "vat_mode": "Hinna tüüp",
-  "vat_incl": "Sisaldab käibemaksu",
-  "vat_excl": "Ei sisalda käibemaksu",
-  "vat_net": "Hind ilma käibemaksuta",
-  "vat_gross": "Hind käibemaksuga",
-  "zakat_title": "Zakat kulla ja hõbeda eest",
-  "zakat_nisab_gold": "Kulla nisab (85 grammi)",
-  "zakat_nisab_silver": "Hõbeda nisab (595 grammi)",
-  "zakat_gold_g": "Teie kuld grammides (24K ekvivalent)",
-  "zakat_silver_g": "Teie hõbe grammides",
-  "zakat_due": "Makstav zakat (2,5%)",
-  "zakat_note": "Zakat tuleb maksta vara eest, mida hoitakse üks kuuaasta üle nisabi. See on juhis; oma juhtumi kohta küsige õpetlaselt.",
-  "zakat_below": "Alla nisabi: selle summa eest zakatit ei tule maksta.",
-  "related_title": "Populaarsed otsingud",
-  "retail_basis": "Põhineb {n} kohalikul allikal, kontrollitud {d}.",
-  "u_share": "aktsia",
-  "u_rate": "kurss",
-  "u_mbf": "1000 lauajalga",
-  "cat_stock": "Aktsiad",
-  "cat_forex": "Valuutapaarid",
-  "cat_construction": "Ehitusmaterjalid",
-  "perf_title": "Tulemuslikkus",
-  "p_7d": "1 nädal",
-  "p_30d": "1 kuu",
-  "p_90d": "3 kuud",
-  "p_ytd": "Aasta algusest",
-  "p_1y": "1 aasta",
-  "p_5y": "5 aastat",
-  "range52": "52 nädala vahemik",
-  "ath": "Kõrgeim meie andmetes",
-  "atl": "Madalaim meie andmetes",
-  "since": "Ajalugu alates {d}",
-  "about_title": "{a} kohta",
-  "drivers_title": "Mis hinda liigutab",
-  "uses_title": "Milleks seda kasutatakse",
-  "source_note": "Allikas: {s}. Hinnad on soovituslikud ja võivad olla viivitusega.",
-  "about_stock": "{a} aktsiad on hinnastatud valuutas {c}. Leht näitab uusimat viivitusega hinda, muutust täna ja pikemate perioodide jooksul ning sama hinda teistesse valuutadesse ümber arvutatuna.",
-  "about_forex": "{a} näitab, kui palju teist valuutat saab osta ühe esimese valuuta ühiku eest. Kursse liigutavad intressimäärad, inflatsioon, kaubandus ja mõlema riigi majandusuudised.",
-  "about_crypto": "{a} on krüptovaluuta. Selle hinna määrab ööpäevaringne kauplemine börsidel ja see võib kiiresti muutuda. Leht näitab reaalajas hinda, muutust erinevate perioodide jooksul ja hinda teistes valuutades.",
-  "about_commodity": "{a} on kaubeldav kaup. Selle hind järgib pakkumist, nõudlust, ilma, valuutasid ja uudiseid. Leht näitab uusimat hinda, muutust erinevate perioodide jooksul ja hinda teistes valuutades.",
-  "about_index": "{a} mõõdab aktsiate korvi tulemuslikkust. Väärtus on indeksipunktides ja liigub koos selle ettevõtete aktsiahindadega.",
-  "tail_list_title": "Aktsiad, krüpto, valuutapaarid ja muud kaubad",
-  "tail_list_desc": "Globaalsete aktsiate, rohkemate krüptovaluutade, valuutapaaride ja lisakaupade reaalajas hinnad koos graafikute ja tulemuslikkusega.",
-  "tail_title": "{a} hind täna | reaalajas väärtus ja graafik",
-  "tail_desc": "{a} reaalajas hind koos graafiku ja tulemuslikkusega 1 nädala, 1 kuu, 1 aasta ja enama kohta. Uuendatakse iga paari minuti järel.",
-  "nav_dev": "Arendajad",
-  "nav_compare": "Võrdle",
-  "terms": "Kasutustingimused",
-  "disclaimer": "Lahtiütlus",
-  "cookies": "Küpsiste poliitika",
-  "developers": "API arendajatele",
-  "alert_title": "Hankige hinnateavitus",
-  "alert_email": "Teie e-post",
-  "alert_target": "Siht hind ({cur})",
-  "alert_above": "Tõuseb üle",
-  "alert_below": "Langeb alla",
-  "alert_dir": "Suund",
-  "alert_submit": "Loo teavitus",
-  "alert_ok": "Teavitus salvestatud. Saadame teile üks kord e-kirja, kui hind ületab teie sihi.",
-  "alert_err": "Teavitust ei saanud salvestada. Kontrollige e-posti ja hinda ning proovige uuesti.",
-  "alert_privacy": "Kasutame teie e-posti ainult selle teavituse saatmiseks.",
-  "contact_title": "Saatke meile sõnum",
-  "contact_name": "Teie nimi",
-  "contact_email": "Teie e-post",
-  "contact_msg": "Sõnum",
-  "contact_send": "Saada",
-  "contact_ok": "Aitäh. Teie sõnum saadeti.",
-  "contact_err": "Sõnumit ei saanud saata. Proovige hiljem uuesti.",
-  "dev_title": "Tasuta hinna API",
-  "dev_desc": "Kasutage meie hindu oma rakenduses või veebisaidil. Tasuta võtmed katavad kõik varad, mida jälgime, ja on piiratud 150 päringuga kuus. Palun viidake saidile.",
-  "dev_endpoints": "Otspunktid",
-  "dev_request": "Hankige tasuta API võti",
-  "dev_email": "Teie e-post",
-  "dev_purpose": "Mida te ehitate?",
-  "dev_get": "Hangi võti",
-  "dev_key": "Teie API võti (salvestage see kohe, seda näidatakse üks kord)",
-  "dev_err": "Võtit ei saanud luua. Kontrollige e-posti ja proovige uuesti.",
-  "dev_usage": "Saatke võti x-api-key päises.",
-  "cmp_title": "Võrrelge kahte vara",
-  "cmp_a": "Esimene vara",
-  "cmp_b": "Teine vara",
-  "cmp_ratio": "Suhe (esimene jagatud teisega)",
-  "cmp_now": "Praegu",
-  "cmp_desc": "Võrrelge ükskõik milliseid kahte vara: nende suhet ajas, näiteks kulla ja hõbeda suhet.",
-  "cmp_page_title": "Võrrelge hindu ja suhteid riigis {country}",
-  "roi_title": "Kasumikalkulaator",
-  "roi_buy": "Ostuhind",
-  "roi_amount": "Kogus",
-  "roi_now": "Praegune hind",
-  "roi_profit": "Kasum või kahjum",
-  "roi_pct": "Tootlus",
-  "units_title": "Ühikute teisendaja",
-  "units_value": "Väärtus",
-  "units_from": "Algühik",
-  "units_to": "Sihtühik",
-  "calc_tools_desc": "Kalkulaatorid kulla väärtuse, zakati, kasumi ja ühikute jaoks.",
-  "nav_costs": "Kulud",
-  "costs_title": "Elukallidus riigis {country}: kütuse-, elektri- ja Big Maci hinnad",
-  "costs_desc": "Uusimad kütusehinnad, majapidamiselektri tariif ja Big Maci hind riigis {country} valuutas {cur} koos allikatega.",
-  "fuel_h": "Kütusehinnad",
-  "petrol95": "Bensiin (95 oktaaniarv)",
-  "diesel": "Diislikütus",
-  "lpg": "LPG (autogaas)",
-  "per_litre": "liitri kohta",
-  "elec_h": "Majapidamiselekter",
-  "elec_note": "Keskmine majapidamise hind kWh kohta koos kõigi maksudega",
-  "water_h": "Majapidamisvesi",
-  "per_m3": "kuupmeetri kohta (m³)",
-  "water_note": "Avaldatud elamutariif kuupmeetri kohta; alus (plokk, reovesi, maksud) on nimetatud allikareal",
-  "cs_water_q": "Kui palju maksab majapidamisvesi riigis {country}?",
-  "cs_water_a": "Majapidamised riigis {country} maksavad avaldatud elamutariifi järgi {water} kuupmeetri kohta ({period}; allikas: {src}).",
-  "lpg_cyl_h": "Vedagaasiballoon toiduvalmistamiseks",
-  "per_cylinder": "{kg} kg ballooni kohta",
-  "lpg_cyl_note": "Avaldatud hind ühe nimetatud suurusega täiteballooni kohta; tagatis ja kohaletoimetamine võivad olla lisaks",
-  "cs_lpgcyl_q": "Kui palju maksab vedagaasiballoon riigis {country}?",
-  "cs_lpgcyl_a": "{kg} kg vedagaasiballoon riigis {country} maksab avaldatud hinna järgi {price} ({period}; allikas: {src}).",
-  "per_kwh": "kWh kohta",
-  "bigmac_h": "Big Maci hind",
-  "bigmac_note": "Üks Big Mac riigis {country}, lihtne viis elukalliduse võrdlemiseks",
-  "costs_asof": "Andmed seisuga {date}",
-  "costs_source": "Allikas: {src}",
-  "costs_note": "Need arvud muutuvad aeglaselt, neid uuendatakse iga paari kuu järel ja kuvatakse ainult seal, kus on olemas avaldatud allikas.",
-  "u_sheet": "leht",
-  "u_m3": "kuupmeeter",
-  "nav_coins": "Mündid ja ühikud",
-  "coins_title": "Kuldmündid ja ühikud riigis {country}: kullasisalduse väärtus",
-  "coins_desc": "Populaarsete müntide ja kohalike kullaühikute kullasisalduse väärtus riigis {country} valuutas {cur}, reaalajas kullahinnal põhinedes.",
-  "coin_weight": "Kaal",
-  "coin_fine": "Proov",
-  "coin_pure": "Puhas kuld",
-  "coin_value": "Kulla väärtus",
-  "coins_note": "Ainult kullasisaldus reaalajas hetkehinna alusel. Edasimüüjate hinnad lisavad lisatasusid, valmistamistasusid ja makse, nii et need on kõrgemad.",
-  "fc_title": "Kulla hinna prognoos",
-  "fc_desc": "Mida suured pangad kulla hinnale prognoosivad: iga avaldatud siht koos allika ja kuupäevaga, kaudne liikumine tänasest hinnast ning kulla 52 nädala vahemik.",
-  "fc_table": "Pankade kulla hinna prognoosid",
-  "fc_bank": "Pank",
-  "fc_target": "Siht",
-  "fc_horizon": "Horisont",
-  "fc_published": "Avaldatud",
-  "fc_implied": "Kaudne liikumine",
-  "fc_current": "Kulla hind täna",
-  "fc_note": "Prognoos on avaldaja hinnang selle nimetatud eelduste alusel, mitte lubadus. Pangad vaatavad need sihid aasta jooksul üle ja ülevaatused on osa pildist.",
-  "fc_context": "Kuld kontekstis",
-  "fc_hi52": "52 nädala kõrgeim",
-  "fc_lo52": "52 nädala madalaim",
-  "fc_ath": "Kõigi aegade kõrgeim",
-  "fc_ytd": "Sel aastal",
-  "fc_source": "Allikas",
-  "fc_drivers": "Millel prognoosid põhinevad",
-  "fc_h_end2026": "2026. aasta lõpp",
-  "fc_h_q42026": "2026. aasta 4. kvartali keskmine",
-  "fc_h_end2027": "2027. aasta lõpp",
-  "fc_h_h22026": "2026. aasta teine pool",
-  "fc_faq1_q": "Mis on kulla hinna prognoos 2026. aastaks?",
-  "fc_faq1_a": "Ühtset prognoosi pole. Ülal jälgitavad pangad avaldavad sihte vahemikus {low} kuni {high} USA dollarit untsi kohta 2026. aasta lõpuks, igaüks erinevate eeldustega keskpankade ostude, intressimäärade ja dollari kohta.",
-  "fc_faq2_q": "Kas pankade kullaprognoosid täituvad?",
-  "fc_faq2_a": "Sageli mitte täpselt. 2025. aastal jäid avaldatud pankade sihid alla taseme, kus kuld aasta tegelikult lõpetas. Kohelge iga sihti ühe panga stsenaariumina ja jälgige, kuidas seda üle vaadatakse.",
-  "dv_title": "Tasuta hinna API kulla, metallide, krüpto, kaupade, aktsiate ja valuutade jaoks",
-  "dv_desc": "Tasuta ja tasuline JSON API reaalajas ja 5 aasta ajaloo hindadega kulla, hõbeda, tööstusmetallide, nafta, põllukultuuride, 39 krüptovaluuta, aktsiate, indeksite ja 166 valuuta jaoks. Taotlege tasuta võti minutiga.",
-  "dv_intro": "Kasutage meie hindu oma rakenduses, arvutustabelis, botis või veebisaidil. JSON üle HTTPS-i, 5 aastat igapäevast ajalugu, 166 valuutat. Taotlege tasuta võti allpool; tasulised plaanid tõstavad limiite ning Pro, Business ja Local avavad iga kategooria — sealhulgas tööstus-, põllumajandus-, aktsia- ja indeksihinnad, mida enamik API-sid ei müü.",
-  "dv_baseurl": "Baas-URL",
-  "dv_spec": "OpenAPI spetsifikatsioon",
-  "dv_plans": "Plaanid",
-  "dv_plan": "Plaan",
-  "dv_price": "Hind",
-  "dv_reqmo": "Päringud / kuus",
-  "dv_permin": "Minutis",
-  "dv_assets_col": "Varad",
-  "dv_maxage": "Andmete max vanus",
-  "dv_free_word": "Tasuta",
-  "dv_scope_starter": "Väärismetallid, krüpto, energia ja valuutad",
-  "dv_scope_local": "Kõik varad + kohalikud hinnad riikide kaupa",
-  "dv_scope_all": "Kõik varad",
-  "dv_plans_note": "Hinnad on USA dollarites kuus ja võivad muutuda. Tasuta võtmed vajavad heakskiitu; tasulised võtmed aktiveeruvad automaatselt pärast makse kinnitamist. Ettevõtte või kõrgemate limiitide jaoks:",
-  "dv_app_note": "Tasulisi plaane ei müüda rakenduses. Tellimiseks või uuendamiseks avage arendajate leht meie veebisaidil — teie plaan ja API võti on seal täpselt samad.",
-  "dv_app_btn": "Ava veebisait",
-  "dv_contact_us": "võtke meiega ühendust",
-  "dv_getkey": "Hangi võti",
-  "dv_email": "E-post",
-  "dv_plan_label": "Plaan",
-  "dv_free_approval": "(tasuta, vajab heakskiitu)",
-  "dv_paywith": "Maksa",
-  "dv_card": "Kaart / PayPal (kogu maailmas)",
-  "dv_crypto": "Krüpto (USDT, BTC, ETH...)",
-  "dv_need": "Mida te vajate?",
-  "dv_everything": "Kõike",
-  "dv_syms_label": "Või konkreetsed varad (komadega eraldatud sümbolid, nt GOLD, SILVER, BTC)",
-  "dv_purpose": "Mida te ehitate? (valikuline)",
-  "dv_req_free": "Taotle tasuta võtit",
-  "dv_continue": "Jätka maksmisega",
-  "dv_your_request": "Teie taotlus",
-  "dv_req_id": "Taotluse ID",
-  "dv_status_code": "Olekukood",
-  "dv_check": "Kontrolli olekut",
-  "dv_approved": "Heaks kiidetud. Teie API võti:",
-  "dv_pending": "Ootab heakskiitu. Salvestage oma taotluse ID {id} ja olekukood {token}, et hiljem kontrollida.",
-  "dv_awaiting": "Ootab makse kinnitust. Kontrollige minuti pärast uuesti.",
-  "dv_rejected": "Tagasi lükatud. {note}",
-  "dv_status": "Olek: {status}",
-  "dv_notfound": "Ei leitud. Kontrollige ID-d ja koodi.",
-  "dv_received": "Taotlus vastu võetud.",
-  "dv_wrong": "Midagi läks valesti. Proovige uuesti.",
-  "dv_quick": "Kiirstart",
-  "dv_endpoint": "Otspunkt",
-  "dv_returns": "Tagastab",
-  "dv_ep_overview": "Uusim hind, päevane muutus, tulemuslikkus (1 n kuni 5 a), 52 nädala ja kõigi aegade vahemik, 7 päeva minigraafik iga teie ulatuses oleva vara kohta",
-  "dv_ep_chart": "Igapäevane ajalugu (väärtus, avamine, kõrgeim, madalaim)",
-  "dv_ep_rates": "166 valuuta kurssi USD suhtes, uuendatakse iga tunni järel",
-  "dv_ep_symbols": "Iga sümbol ja kas teie võti seda katab",
-  "dv_ep_usage": "Teie plaan, ulatus ja tänane kasutus",
-  "dv_headers_note": "Päised igas vastuses: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Limiidi ületamisel saate HTTP 429. Palun salvestage vastused vahemällu ja viidake saidile.",
-  "dv_supported": "Toetatud varad",
-  "dv_faq_title": "Korduma kippuvad küsimused",
-  "dv_cat_precious": "Väärismetallid (kuld, hõbe, plaatina, pallaadium)",
-  "dv_cat_industrial": "Tööstusmetallid (vask, nikkel, tsink, liitium...)",
-  "dv_cat_energy": "Energia (nafta, gaas, kütused)",
-  "dv_cat_agri": "Põllumajandus (nisu, kohv, suhkur...)",
-  "dv_cat_crypto": "Krüptovaluutad",
-  "dv_cat_stock": "Aktsiad",
-  "dv_cat_index": "Aktsiaindeksid",
-  "dv_cat_forex": "Valuutapaarid",
-  "dv_k_precious": "väärismetallid",
-  "dv_k_industrial": "tööstusmetallid",
-  "dv_k_energy": "energia",
-  "dv_k_agri": "põllumajandus",
-  "dv_k_crypto": "krüptovaluutad",
-  "dv_k_stock": "aktsiad",
-  "dv_k_index": "indeksid",
-  "dv_k_forex": "valuutapaarid",
-  "dv_faq1_q": "Kas hinna API on tõesti tasuta?",
-  "dv_faq1_a": "Jah. Tasuta plaan katab kõik varad, mida jälgime — sealhulgas haruldased kaubad, mida enamik hinna API-sid üldse ei paku — 150 päringuga kuus. Tasuta võtmed kiidetakse heaks käsitsi, tavaliselt päeva jooksul, ja palume teil saidile viidata.",
-  "dv_faq2_q": "Kui värsked andmed on?",
-  "dv_faq2_a": "Futuurid, aktsiad ja indeksid värskenevad umbes iga 15 minuti järel, peamised krüptovaluutad peaaegu reaalajas ja mõned tööstusmetallid iga paari tunni järel. Ükski plaan ei paku tiks-tiki kaupa andmeid. Iga vastus sisaldab uuendamise aega.",
-  "dv_faq3_q": "Millised varad on kaetud?",
-  "dv_faq3_a": "{n} vara: {list}, pluss vahetuskursid 166 valuutale.",
-  "dv_faq4_q": "Kuidas tasulised plaanid töötavad?",
-  "dv_faq4_a": "Valige plaan ja vajalikud kategooriad, makske kaardiga (kogu maailmas) või krüptoga ja teie võti aktiveerub automaatselt, kui makse on kinnitatud.",
-  "dv_faq5_q": "Kas ma saan kohalike kaupluste hindu, mitte ainult maailmahindu?",
-  "dv_faq5_a": "Jah — Local plaan lisab riikide kaupa jaeandmed läbi /v1/local: kulla ja hõbeda maksud, imporditollid, valmistamistasud ja kangide lisatasud, igaüks oma ametliku allika ja kontrollimise kuupäevaga, teie valitud riikide jaoks. Enamikku neist riikidest ei müü ükski teine API.",
-  "dv_faq6_q": "Kas ma saan ajaloolisi andmeid?",
-  "dv_faq6_a": "Jah, igapäevane ajalugu kuni umbes 5 aastat enamiku varade kohta läbi /v1/chart.",
-  "nw_title": "Turu-uudised ja igapäevane ülevaade",
-  "nw_desc": "Igapäevane turuülevaade, mis arvutatakse reaalajas hindadest, pankade kullaprognoosidest ja pealkirjadest Maailma Kulla Nõukogult, LBMA-lt ja Hõbeda Instituudilt.",
-  "nw_brief_h": "Tänane turuülevaade",
-  "share_btn": "Jaga",
-  "brief_movers": "Suurimad liikujad",
-  "card_visit": "Külasta Radar Price'i",
-  "card_browse": "Vaata kõiki reaalajas hindu",
-  "nw_brief_sub": "Arvutatud meie enda hinnaandmetest — ei mingeid arvamusi, ainult arvud.",
-  "nw_targets_h": "Pankade kullaprognoosid",
-  "nw_targets_sub": "Mida suured pangad kullalt ootavad — jälgitakse allikate ja kuupäevadega.",
-  "nw_targets_link": "Täielik prognoosileht",
-  "nw_news_h": "Tööstusest",
-  "nw_news_sub": "Pealkirjad Maailma Kulla Nõukogult, LBMA-lt ja Hõbeda Instituudilt, igaüks lingitud oma allikale.",
-  "nw_source": "Allikas",
-  "nw_empty": "Pealkirjad pole praegu saadaval — kontrollige varsti uuesti.",
-  "nw_updated": "Uuendatud {t}",
-  "ct_line": "Joon",
-  "ct_candles": "Küünlad",
-  "chart_expand": "Laienda graafikut",
-  "chart_close": "Välju täisekraanilt",
-  "hist_title": "Hinnaajalugu",
-  "hist_date": "Kuupäev",
-  "hist_close": "Sulgemine",
-  "hist_change": "Muutus",
-  "cat_more": "Näita rohkem",
-  "cat_less": "Näita vähem",
-  "app_dl_cta": "Laadige rakendus alla — puudutage siia",
-  "app_dl_pc": "Selle arvuti jaoks",
-  "app_dl_phone": "Mobiiliversioon",
-  "app_dl_pc_steps": "Selle arvuti installimiseks: avage brauseri menüü ja valige „Installi rakendus” — või klõpsake aadressiriba paremas otsas olevat installimise ikooni.",
-  "app_dl_qr": "Suunake telefoni kaamera koodile, et rakendus hankida",
-  "methodology": "Metoodika ja andmeallikad",
-  "spec_title": "Turu ja lepingu spetsifikatsioon",
-  "spec_venue": "Börs ja kauplemiskoht",
-  "spec_size": "Lepingu suurus",
-  "spec_hours": "Kauplemisajad",
-  "idxfx_title": "{a} teistes valuutades",
-  "idxfx_note": "Noteeritud punktides. Arvutatud ümber kehtiva vahetuskursiga: 1 USD = {r}.",
-  "ni_hma_title": "Indoneesia HMA/HPM nikli viitehind",
-  "ni_hma_note": "Indoneesia ESDM ministeerium määrab nikli HMA/HPM viitehinna kaks korda kuus, arvutatuna LME hindade keskmistest. Sellel lehel kuvatakse LME-põhist reaalajas hinda: {p} {cur} iga {u} kohta.",
-  "pt_med_title": "Meditsiiniline ja hambaravi plaatina",
-  "pt_med_note": "Meditsiiniline plaatina on plaatina sulam, mida kasutatakse hambaravis ja meditsiiniseadmetes. Sellega ei kaubelda eraldi klassina — selle väärtus järgib plaatina reaalajas hetkehinda ({p} {cur} iga {u} kohta siin), millele lisandub tootja või müüja määratud valmistamise lisatasu.",
-  "dv_mcp_title": "MCP server (AI tööriistadele)",
-  "dv_mcp_intro": "AI assistendid ja teised MCP kliendid saavad Radar Price'ile otse päringuid teha Model Context Protocol (MCP) kaudu. Lõpp-punkt kasutab sama API võtit mis REST API ja kõik tööriistad on kirjutuskaitstud.",
-  "dv_mcp_tools": "Tööriistad: sümbolite loend, varade otsing, praegused hinnad, päevane ajalugu, valuuta- ja ühikuteisendus, varade võrdlus ning andmeallika ja värskuse metaandmed.",
-  "dataset_technique": "Hinnad kogutakse automaatselt avalikelt börsidelt ja turuandmete voogudest ning teisendatakse viitevahetuskurssidega; elava voo puudumisel uuritakse arve viidatud ametlikust allikast.",
-  "dataset_technique_researched": "Arve uuritakse viidatud ametlikest allikatest, kontrollitakse iga allika viimase avaldamise suhtes ja teisendatakse viitevahetuskurssidega, kui kehtib valuutateisendus.",
-  "u_litre": "liiter",
-  "units_weight": "Kaal",
-  "units_volume": "Maht"
- },
- "assets": {
-  "gold": "Kuld",
-  "silver": "Hõbe",
-  "platinum": "Plaatina",
-  "palladium": "Pallaadium",
-  "copper": "Vask",
-  "aluminum": "Alumiinium",
-  "nickel": "Nikkel",
-  "zinc": "Tsink",
-  "lead": "Plii",
-  "tin": "Tina",
-  "cobalt": "Koobalt",
-  "lithium": "Liitium",
-  "uranium": "Uraan",
-  "iron-ore": "Rauamaak",
-  "steel": "Teras",
-  "wti-oil": "WTI toornafta",
-  "brent-oil": "Brenti toornafta",
-  "natural-gas": "Maagaas",
-  "gasoline": "Bensiin",
-  "heating-oil": "Kütteõli",
-  "wheat": "Nisu",
-  "corn": "Mais",
-  "soybeans": "Sojaoad",
-  "rice": "Riis",
-  "sugar": "Suhkur",
-  "coffee": "Kohv",
-  "cocoa": "Kakao",
-  "cotton": "Puuvill",
-  "bitcoin": "Bitcoin",
-  "ethereum": "Ethereum",
-  "bnb": "BNB",
-  "xrp": "XRP",
-  "solana": "Solana",
-  "cardano": "Cardano",
-  "dogecoin": "Dogecoin",
-  "tron": "TRON",
-  "polkadot": "Polkadot",
-  "chainlink": "Chainlink",
-  "litecoin": "Litecoin",
-  "avalanche": "Avalanche",
-  "sp500": "S&P 500",
-  "nasdaq": "Nasdaq Composite",
-  "dow-jones": "Dow Jones",
-  "ftse-100": "FTSE 100",
-  "dax": "DAX",
-  "cac-40": "CAC 40",
-  "nikkei-225": "Nikkei 225",
-  "hang-seng": "Hang Seng",
-  "shanghai": "Shanghai Composite",
-  "nifty-50": "Nifty 50",
-  "sensex": "Sensex",
-  "egx30": "EGX 30",
-  "tasi": "Tadawul All Share (TASI)",
-  "bist-100": "BIST 100",
-  "bovespa": "Bovespa",
-  "asx-200": "ASX 200",
-  "tsx": "S&P/TSX Composite",
-  "kospi": "KOSPI",
-  "euro-stoxx-50": "Euro Stoxx 50",
-  "soybean-oil": "Sojaõli",
-  "soybean-meal": "Sojajahu",
-  "oats": "Kaer",
-  "orange-juice": "Apelsinimahl",
-  "live-cattle": "Elusveised",
-  "feeder-cattle": "Nuumveised",
-  "lean-hogs": "Tailihasead",
-  "milk": "Piim (III klass)",
-  "lumber": "Saematerjal",
-  "coal": "Kivisüsi (Newcastle)",
-  "tea": "Tee",
-  "palm-oil": "Palmiõli",
-  "coconut-oil": "Kookosõli",
-  "sunflower-oil": "Päevalilleõli",
-  "rapeseed-oil": "Rapsiõli",
-  "rubber": "Looduslik kautšuk",
-  "urea": "Karbamiidväetis",
-  "dap": "DAP väetis",
-  "potash": "Potas (kaaliumkloriid)",
-  "phosphate-rock": "Fosforiit",
-  "beef": "Veiseliha",
-  "chicken": "Kanaliha",
-  "banana": "Banaanid",
-  "orange": "Apelsinid",
-  "fish-meal": "Kalajahu",
-  "plywood": "Vineer",
-  "sawnwood": "Saematerjal (Malaisia)",
-  "steel-hrc": "Kuumvaltsitud teras (HRC)"
- },
- "kw": {
-  "price": "hind",
-  "today": "täna",
-  "live": "reaalajas",
-  "rate": "kurss",
-  "per_gram": "grammi kohta",
-  "ounce": "unts",
-  "bar": "kang",
-  "used": "kasutatud",
-  "karat": "karaat",
-  "chart": "graafik",
-  "convert": "teisendaja",
-  "calculator": "kalkulaator",
-  "zakat": "zakat",
-  "forecast": "prognoos",
-  "futures": "futuurid",
-  "history": "ajalugu",
-  "jewelry": "ehted",
-  "news": "uudised",
-  "scrap": "vanametall",
-  "world": "maailm"
- },
- "legal": {
-  "about": [
-   "{site} näitab kulla, hõbeda, teiste metallide, energia, põllukultuuride, aktsiate, indeksite, krüptovaluutade ja valuutade reaalajas hindu teie enda valuutas paljude riikide ja keelte jaoks.",
-   "Hinnad pärinevad avalikest turuandmete voogudest ja neid uuendatakse iga paari minuti järel. Mõnda hinda uuendatakse avalikelt lehtedelt või käsitsi ja need näitavad oma allikat.",
-   "Kohalikud jaehinnangud lisavad globaalsele hinnale tüüpilised maksud, valmistamistasud ja edasimüüjate lisatasud koos allikate ja kuupäevaga. Need on hinnangud, mitte pakkumised.",
-   "Pakume ka kalkulaatoreid kulla väärtuse, zakati, kasumi ja ühikute jaoks, valuutakalkulaatorit ja hinnateavitusi."
-  ],
-  "privacy": [
-   "Radar Price'i pakub Radar Price. Saidil pole kontosid ega sisselogimist. Kui kasutate kontaktivormi, määrate hinnateavituse või taotlete API võtit, salvestame teie antud andmed (näiteks teie e-posti aadressi) ainult selle funktsiooni käitamiseks. Teie keele-, riigi- ja teemavalikud salvestatakse teie brauserisse.",
-   "Reklaame, kui need on lubatud, edastab Google AdSense, mis võib kasutada küpsiseid asjakohaste reklaamide näitamiseks. Seda saate hallata oma Google'i reklaamiseadetes.",
-   "Loendame külastusi oma esimese osapoole loenduriga. Iga lehevaatuse kohta salvestame ainult lehe tee, viitava saidi nime, riigi, seadme tüübi ja keele. See loendur ei salvesta kunagi IP-aadresse, küpsiseid ega midagi, mis teid tuvastaks, ja seda statistikat kasutatakse ainult koondatud kujul saidi parandamiseks.",
-   "Kasutame Google Analyticsit, et koondatud kujul mõista, kuidas külastajad saiti kasutavad. Google Analytics kogub kasutusandmeid, näiteks külastatud lehed, ligikaudse asukoha ning seadme ja brauseri tüübi, ja määrab selleks küpsiseid Google'i enda privaatsuspoliitika alusel. Euroopa Majanduspiirkonnas, Ühendkuningriigis ja Šveitsis on analüütika- ja reklaamisalvestus vaikimisi keelatud. Me ei kasuta neid andmeid kunagi üksikute külastajate tuvastamiseks ja saate igal ajal loobuda Google Analyticsi loobumise brauserilaiendiga.",
-   "Kontaktisõnumid salvestavad ka võrguaadressi, millelt need saadeti, et saaksime vastata ja väärkasutust vältida. Saate igal ajal paluda oma andmed kustutada — vaadake andmete kustutamise lehte."
-  ],
-  "contact": [
-   "Küsimused, parandused või partnerlussoovid: kirjutage meile aadressil support@radarprice.org või kasutage allolevat vormi.",
-   "Kui näete valet hinda, öelge meile vara, riik ja kus nägite õiget väärtust."
-  ],
-  "terms": [
-   "{site} kasutades nõustute nende tingimustega. Sait on mõeldud üldiseks teabeks.",
-   "Hinnad, graafikud ja hinnangud on soovituslikud, võivad olla viivitusega või valed ning neid ei tohi kasutada tehingu või ostu ainsa alusena.",
-   "Te ei tohi andmeid hulgi kopeerida ega edasi müüa. Automaatse juurdepääsu jaoks kasutage meie tasuta API-t ja viidake saidile.",
-   "Võime igal ajal muuta või peatada teenuse mis tahes osa ja me ei vastuta selle kasutamisest tulenevate kahjude eest.",
-   "Teenust pakub Radar Price.",
-   "Kui ostate tasulise API plaani ja tühistate, tagastame praeguse perioodi kasutamata osa proportsionaalselt kasutamata päevadega; tühistamise päev loetakse kasutatud päevaks. See ei kehti, kui plaan tühistati nende tingimuste rikkumise tõttu."
-  ],
-  "disclaimer": [
-   "{site} ei ole maakler, pank ega finantsnõustaja ega anna investeerimisnõuandeid.",
-   "Kohalikud jaehinnangud, kangide lisatasud ja tagasiostu arvud on avalike allikate põhjal koostatud hinnangud. Kauplused erinevad — kinnitage hind alati müüjaga.",
-   "Varasem tootlus ei ennusta tulevasi tulemusi. Metallidesse, aktsiatesse ja krüptovaluutadesse investeerimine on seotud riskiga, sealhulgas investeeritud raha kaotamisega."
-  ],
-  "cookies": [
-   "Kasutame ainult brauseri salvestusruumi, mis on vajalik teie keele, riigi ja teema meelespidamiseks.",
-   "Reklaame, kui need on lubatud, edastab Google AdSense, mis võib määrata küpsiseid asjakohaste reklaamide näitamiseks. Seda saate hallata oma Google'i reklaamiseadetes.",
-   "Külastajatelt piirkondades, kus on vaja nõusolekut, küsitakse enne reklaamiküpsiste kasutamist.",
-   "Analüütikaküpsised: Google Analytics määrab küpsiseid (näiteks _ga), et loendada külastusi ja mõõta, kuidas saiti koondatud kujul kasutatakse. Euroopa Majanduspiirkonnas, Ühendkuningriigis ja Šveitsis jäävad need küpsised vaikimisi keelatuks."
-  ],
-  "developers": [
-   "Meie hinna API on väikeste projektide jaoks tasuta. Looge allpool võti ja saatke see x-api-key päises.",
-   "Otspunktid: /v1/overview kõigi hindade ja tulemuslikkuse jaoks, /v1/chart/SYMBOL?days=365 ajaloo jaoks, /v1/rates valuutakursside jaoks.",
-   "Tasuta võtmed lubavad 150 päringut kuus. Vastused salvestatakse lühidalt vahemällu, palun ärge kutsuge kiiremini.",
-   "Palun viidake saidile, kui näitate meie hindu."
-  ],
-  "methodology": [
-   "{site} avaldab metallide, energia, põllumajandussaaduste, krüptovaluutade, aktsiaindeksite, aktsiate ja valuutade hinnad 215 riigis ja 97 keeles. See leht selgitab, kust numbrid pärinevad, kuidas kohalikke hindu arvutatakse ning kuidas käsitleme viivitusi, hinnanguid ja vigu — samad reeglid, millele sait ise on üles ehitatud.",
-   "Globaalsed võrdlushinnad pärinevad avalikest turuandmete voogudest (börsi futuurid ja hetkeviited). Tööstusmetallide hindu kontrollitakse enne näitamist rohkem kui ühe avaliku allika vastu ning krüptovaluutade hinnad pärinevad avalikest börsiandmetest. Kui voog teatab vara jaoks usutavast vahemikust väljaspool oleva väärtuse, lükatakse väärtus automaatselt tagasi ja viimane kontrollitud hind jääb paigale.",
-   "Hinnajalugu säilitatakse püsivalt meie enda andmebaasis. Ajaloolised seeriad on koostatud USA Föderaalreservi FRED andmebaasist ja Maailmapanga igakuistest kaubahindade andmetest (Pink Sheet) ning neid pikendatakse päev-päevalt samadest reaalajas voogudest, mida kuvame — me ei joonista ajalugu kunagi uuesti kolmanda osapoole graafiku põhjal.",
-   "Kohalik hind on globaalne võrdlushind, mis on konverteeritud praeguse vahetuskursiga ja väljendatud sellel turul kasutatavas ühikus (gramm, unts, tola, kilo, barrel, liiter ja muud). Kuld konverteeritakse täpse troiuntsiga 31.1034768 grammi ning karaadihinnad on puhta metalli hind, mis on skaleeritud puhtuse järgi (24, 21, 18 ja 14 karaati). Vahetuskursid kogutakse koos hindade endiga, nii et kohalik näitaja ja selle globaalne näitaja kuuluvad alati samasse hetke.",
-   "198 riigi puhul uurime, mida kohalikud edasimüüjad ja ametlikud allikad tegelikult küsivad — sealhulgas maksud, valmistamistasud ja tavalised lisatasud — ning näitame neid numbreid koos nende allikaga. Ülejäänud riikide puhul ning kangide ja müntide hindade puhul, kus uuritud näitajat ei ole, näitame uuritud riikide mediaanil põhinevat hinnangut ja märgime selle hinnanguna. Hinnangut ei esitata kunagi uuritud kohaliku hinnana.",
-   "Hindu värskendatakse iga paari minuti järel, kui turud on avatud, ja lehed koostatakse fikseeritud ajakava järgi uuesti; teie brauseris kontrollivad avatud lehed uusimat hinda iga 60 sekundi järel. Turud suletakse nädalavahetustel ja pühadel ning mõned seeriad on oma olemuselt igakuised — sellistel juhtudel näidatakse viimast saadaolevat väärtust koos selle kuupäevaga. Kui me ei saa hinna allikat leida, näitame seda kättesaamatuna: me ei leiuta kunagi hinda, ei täida seda ega kanna vana hinda edasi, esitades seda praegusena.",
-   "Me ei avalda ennustusi faktidena. Saidi ainus prognoosileht loetleb nimetatud pankade ja institutsioonide avaldatud hinnasihid, igaüks koos allika ja kontrollimise kuupäevaga. Kui märkate viga, kirjutage aadressile support@radarprice.org — kinnitatud vead parandatakse andmetes ja kuna iga näitaja saidil genereeritakse nendest andmetest, ilmub parandus kõikjal, kus näitajat kuvatakse."
-  ]
- },
- "content": {
-  "gold": {
-   "about": "Kuld on kõige laiemalt hoitav väärismetall ja traditsiooniline väärtuse säilitaja. Selle hinda noteeritakse kogu maailmas troiuntsi kohta ja paljudel kohalikel turgudel grammi või tola kohta ning ehteid müüakse karaatides 10K kuni 24K.",
-   "drivers": [
-    "Intressimäärad ja USA dollar",
-    "Inflatsioon ning majanduslik või poliitiline ebakindlus",
-    "Keskpankade ostud ja investeerimisnõudlus"
-   ],
-   "uses": [
-    "Ehted ja kingitused",
-    "Investeerimiskangid ja -mündid",
-    "Elektroonika ja hambaravi"
-   ]
+  "ui": {
+    "today": "täna",
+    "updated": "Uuendatud {t}",
+    "updated_label": "Uuendatud",
+    "wl_title": "Jälgimisloend",
+    "wl_add": "Lisa jälgimisloendisse",
+    "wl_remove": "Eemalda jälgimisloendist",
+    "wl_empty": "Te ei jälgi veel ühtegi vara. Avage ükskõik milline hinnaleht ja puudutage tärni, et see siia lisada.",
+    "pwa_install": "Installi Radar Price",
+    "pwa_install_line": "Lisage rakendus avakuvale kiiremaks juurdepääsuks.",
+    "dismiss": "Loobu",
+    "app_title": "Hankige rakendus",
+    "app_sub": "Reaalajas hinnad, teavitused ja graafikud — otse teie avakuval.",
+    "app_ios_steps": "Puudutage Safaris jagamise ikooni ja seejärel „Lisa avakuvale”.",
+    "app_android_steps": "Puudutage brauseri menüüs (⋮) valikut „Installi rakendus” või „Lisa avakuvale”.",
+    "push_btn": "Teavita mind",
+    "push_note": "Saadame sellesse seadmesse ühe teavituse, kui hind ületab teie sihi. Kontot ega e-posti pole vaja.",
+    "push_saved": "Teavitus salvestatud. Teavitame seda seadet üks kord, kui hind ületab teie sihi.",
+    "push_err": "Teavitust ei saanud salvestada. Kontrollige hinda ja proovige uuesti.",
+    "push_denied": "Teavitused on blokeeritud. Lubage selle saidi teavitused brauseri seadetes ja proovige uuesti.",
+    "push_unsupported": "See brauser ei toeta seadme teavitusi.",
+    "push_mine": "Teie seadme teavitused",
+    "push_del": "Kustuta teavitus",
+    "push_digest": "Igapäevane hinnaülevaade",
+    "push_digest_note": "Üks lühike teavitus igal hommikul hindadega, mida jälgite — või päeva suurimate liikujatega, kui teil pole veel teavitusi.",
+    "push_digest_title": "Teie igapäevane ülevaade",
+    "push_digest_body": "Hinnad praegu: {items}",
+    "delayed": "Viivitusega",
+    "per": "{u} kohta",
+    "u_gram": "gramm",
+    "u_ounce": "unts",
+    "u_kilo": "kilogramm",
+    "u_tola": "tola",
+    "u_g10": "10 gramm",
+    "u_ton": "tonn",
+    "u_barrel": "barrel",
+    "u_mmbtu": "MMBtu",
+    "u_gallon": "gallon",
+    "u_bushel": "buššel",
+    "u_lb": "nael",
+    "u_cwt": "tsentner",
+    "u_coin": "münt",
+    "u_point": "punkti",
+    "global_vs_local": "Globaalne ja kohalik hind",
+    "global_price": "Globaalne hind",
+    "local_price": "Kohalik hind",
+    "benchmark_reference": "Globaalne võrdlushind (hulgi) — ümber arvutatud viiteks",
+    "local_estimate": "Kohalik hinnang",
+    "est_retail": "Hinnanguline jaehind koos valmistamistasuga",
+    "est_note": "Ainult hinnang. Kauplused erinevad maksude, valmistamistasude ja juurdehindluste poolest.",
+    "karat_title": "{a} karaatide kaupa",
+    "karat": "Karaat",
+    "purity": "Proov",
+    "price": "Hind",
+    "currencies_title": "{a} hind teistes valuutades",
+    "col_ounce": "Untsi kohta",
+    "col_gram": "Grammi kohta",
+    "col_24h": "24 h",
+    "col_7d": "7 päeva",
+    "markets_title": "Metallid, energia, põllumajandus ja krüpto",
+    "markets_sub": "Reaalajas hinnad {cur}",
+    "list_title": "Metallide, energia, kaupade ja krüpto hinnad riigis {country}",
+    "list_desc": "Kulla, hõbeda, plaatina, vase, nafta, gaasi, nisu, kohvi, aktsiaindeksite, Bitcoini ja muu reaalajas hinnad {cur}.",
+    "alerts_title": "Hinnateavitused",
+    "alerts_desc": "Saage teavitus, kui hind jõuab teie sihini, telefoni või e-posti teel.",
+    "alerts_cta": "Loo teavitus",
+    "search_ph": "Otsi nt {a} hind riigis {country}…",
+    "search_btn": "Otsi",
+    "search_country": "Otsi Riik",
+    "r1d": "1 p",
+    "r1w": "1 n",
+    "r1m": "1 k",
+    "r1y": "1 a",
+    "r5y": "5 a",
+    "rall": "Kõik",
+    "geo_ask": "Näidata hindu riigi {country} kohta valuutas {cur}?",
+    "geo_yes": "Jah, vaheta",
+    "geo_no": "Ei, tänan",
+    "footer_note": "Hinnad on soovituslikud ja võivad olla viivitusega. Mitte investeerimisnõuanne.",
+    "about": "Meist",
+    "privacy": "Privaatsuspoliitika",
+    "contact": "Kontakt",
+    "theme": "Teema",
+    "language": "Keel",
+    "country": "Riik",
+    "faq_title": "Korduma kippuvad küsimused",
+    "q1": "Mis on {a} hind riigis {country} täna?",
+    "a1": "{a} hind riigis {country} täna on {p} {cur} {u} kohta. See on globaalne hetkehind, mis on ümber arvutatud uusima vahetuskursiga ja mida uuendatakse iga paari minuti järel.",
+    "a1_bench": "Riigi {country} puhul kuvatav {a} hind on globaalne hulgimüügi võrdlushind, mis on teisendatud uusima vahetuskursiga: {p} {cur} {u} kohta. See on ainult viitearv, mitte kohalik jaehind, mis määratakse kohapeal.",
+    "a1_local": "{a} hind riigis {country} on täna {p} {cur} {u} kohta. See on ametlikest kohalikest hinnaandmetest kontrollitud kohalik hind; viiteks teisendatud globaalne võrdlushind kuvatakse sellel lehel eraldi.",
+    "q2": "Miks erineb kohalik hind globaalsest hinnast?",
+    "a2": "Kauplused lisavad globaalsele hetkehinnale valmistamistasud, maksud, imporditollid ja edasimüüja juurdehindluse, nii et jaehind riigis {country} on tavaliselt kõrgem.",
+    "q3": "Kui tihti hinda uuendatakse?",
+    "a3": "Reaalajas turuhindu värskendatakse iga paari minuti järel. Ilma reaalajas voota hindu uuendatakse käsitsi ja need näitavad viimast uuendamise aega.",
+    "cs_faq1_q": "Kui palju maksab bensiin riigis {country}?",
+    "cs_faq1_a": "Liiter bensiini (95 oktaaniarv) maksab riigis {country} {petrol} — umbes {usd} USA dollarit. Arv pärineb allikast {src} seisuga {date}, ümber arvutatud praeguse vahetuskursiga.",
+    "cs_faq2_q": "Kui palju maksab majapidamiselekter riigis {country}?",
+    "cs_faq2_a": "Majapidamised riigis {country} maksavad keskmiselt {elec} kWh kohta, koos kõigi maksudega ({period}; allikas: {src}).",
+    "cs_faq3_q": "Kui palju maksab Big Mac riigis {country}?",
+    "cs_faq3_a": "Üks Big Mac maksab riigis {country} {price} — umbes {usd} USA dollarit (The Economisti Big Maci indeks, {date}). See on lihtne viis võrrelda elukallidust riikide vahel.",
+    "cs_faq4_q": "Kui tihti neid hindu uuendatakse?",
+    "cs_faq4_a": "Kütuse-, elektri- ja Big Maci hinnad muutuvad aeglaselt, seega uuendatakse neid iga paari kuu järel — ja iga arv kuvatakse ainult seal, kus on olemas avaldatud allikas, koos kuupäeva ja allikaga sellel lehel.",
+    "cn_faq1_q": "Mis on müntide kullaväärtus riigis {country} täna?",
+    "cn_faq1_a": "Iga ülaltoodud münti hinnatakse selle puhta kullasisalduse järgi reaalajas hetkehinna alusel. Üks gramm puhast kulda on riigis {country} täna väärt {gram} ja tabel korrutab iga mündi puhta kulla kaalu selle väärtusega.",
+    "cn_faq2_q": "Miks küsivad edasimüüjad rohkem kui siin näidatud väärtused?",
+    "cn_faq2_a": "Sellel lehel olevad väärtused arvestavad ainult kullasisaldust reaalajas hetkehinna alusel. Edasimüüjate hinnad lisavad juurde lisatasusid, valmistamistasusid ja makse, nii et need on kõrgemad.",
+    "cn_faq3_q": "Kuidas mündi kullaväärtust arvutatakse?",
+    "cn_faq3_a": "Mündi kaal korrutatakse selle prooviga, et saada puhta kulla sisaldus grammides, ja seda kaalu hinnatakse reaalajas kulla hinna alusel grammi kohta.",
+    "rt_faq1_q": "Mis on USA dollari vahetuskurss riigis {country} täna?",
+    "rt_faq1_a": "Üks USA dollar on tänase keskmise turukursi järgi {usd} {cur}. Kasutage ülaltoodud teisendajat, et teisendada ükskõik milline summa sellel lehel loetletud valuutade vahel.",
+    "rt_faq2_q": "Mis on keskmine turukurss?",
+    "rt_faq2_a": "See on valuuta ostu- ja müügihindade keskpunkt globaalsel turul — kurss, millega pangad omavahel kauplevad. Pangad ja vahetuspunktid lisavad juurdehindluse, nii et kurss, mille saate raha tegelikult vahetades, on vähem soodne.",
+    "rt_faq3_q": "Kui tihti neid vahetuskursse uuendatakse?",
+    "rt_faq3_a": "Sellel lehel olevad vahetuskursid on keskmised turukursid, mida uuendatakse iga tunni järel.",
+    "cl_faq1_q": "Kuidas arvutada oma kulla väärtust riigis {country}?",
+    "cl_faq1_a": "Sisestage kaal ja karaat ülaltoodud kullakalkulaatorisse. See hindab teie kulda globaalse reaalajas hinna alusel — praegu {p} {cur} {u} kohta 24-karaadise kulla puhul — skaalatuna teie valitud karaadi puhtusega.",
+    "cl_faq2_q": "Kui palju zakatit tuleb maksta kulla ja hõbeda eest?",
+    "cl_faq2_a": "Zakat on 2,5% väärtusest ja see tuleb maksta, kui teie kuld jõuab nisabini 85 grammi — hõbeda puhul 595 grammi — ja olete seda hoidnud ühe kuuaasta. Ülaltoodud zakati kalkulaator arvutab selle tänaste hindade alusel. See on juhis; oma juhtumi kohta küsige õpetlaselt.",
+    "cl_faq3_q": "Miks pakub kauplus kalkulaatori väärtusest vähem?",
+    "cl_faq3_a": "Kalkulaator põhineb globaalsel hetkehinnal. Kauplused maksavad kasutatud kulla eest sellest vähem, sest nad arvestavad maha valmistamistasud ja oma juurdehindluse.",
+    "title": "{a} hind riigis {country} täna | {u} kohta {cur}",
+    "desc": "{a} reaalajas hind riigis {country} valuutas {cur}: grammi, untsi ja kilogrammi kohta, hinnagraafik ning globaalne ja kohalik hind. Uuendatakse iga paari minuti järel.",
+    "title_idx": "{a} indeks täna | reaalajas väärtus ja graafik",
+    "desc_idx": "{a} indeksi reaalajas väärtus, päevane muutus ja hinnagraafik. Uuendatakse iga paari minuti järel.",
+    "history_note": "Ajalugu koostatakse päevaste sulgemishindade põhjal.",
+    "unit_label": "Ühik",
+    "sample_note": "Näidisandmed",
+    "nav_all": "Turud",
+    "nav_rates": "Valuutad",
+    "nav_calc": "Kalkulaatorid",
+    "cat_precious": "Väärismetallid",
+    "cat_industrial": "Tööstusmetallid",
+    "cat_energy": "Energia",
+    "cat_agri": "Põllumajandus",
+    "cat_index": "Aktsiaindeksid",
+    "cat_crypto": "Krüpto",
+    "bars_title": "{a} kangid ja mündid: ostu- ja müügihind {cur}",
+    "bar_size": "Suurus",
+    "bar_buy": "Osta edasimüüjalt",
+    "bar_sell": "Müü tagasi",
+    "bar_prem": "Lisatasu hetkehinna peale",
+    "bars_note": "Tüüpilised edasimüüjate hinnad, mis põhinevad globaalsel hinnal pluss tavaline lisatasu. Tegelikud hinnad erinevad kaupluse ja päeva kaupa.",
+    "used_title": "Kasutatud ja vanametalli {a}: tagasiostuhind grammi kohta {cur}",
+    "used_note": "Kasutatud ehteid ostetakse tavaliselt tagasi uuest hinnast madalamalt. Need on tüüpilised hinnangud.",
+    "used_col": "Tagasiost grammi kohta",
+    "ladder_title": "{a} kangid kaalu kaupa: sulamisväärtus ja hinnanguline kaupluse hind {cur}",
+    "shop_title": "Uue ostmine vs kasutatud müümine {a}: kaupluste hinnad grammi kohta {cur}",
+    "gp_title": "Kulla grammi hind kohalikul turul — {country}",
+    "gp_board": "Kohaliku turu hind",
+    "gp_diff": "Erinevus spot-hinnast",
+    "gp_note_excl": "Turuhinnad ei sisalda {term} — valmistustasu, mille poed igale esemele lisavad — ega maksu. Erinevus võrdleb turuhinda tänasest spot-hinnast tuletatud grammi hinnaga.",
+    "gp_note_incl": "Turuhinnad sisaldavad {term} (valmistustasu). Erinevus võrdleb turuhinda tänasest spot-hinnast tuletatud grammi hinnaga.",
+    "gp_range": "Tavaline {term}: {range}.",
+    "gp_faq_q": "Mis on kulla grammi hind kohalikul turul riigis {country}?",
+    "gp_faq_a": "{k}K kulla grammi turuhind riigis {country} on {date} seisuga {p} {cur} ({src}), enne {term} ja maksu.",
+    "cs_fuel_q": "Kui palju maksab {fuel} riigis {country}?",
+    "cs_fuel_a": "Liiter {fuel} maksab riigis {country} {price} — umbes {usd} USA dollarit. Arv pärineb allikast {src}, seisuga {date}, ümber arvestatud praeguse vahetuskursiga.",
+    "cs_fuel_h": "Kütusehinnad riigis {country} tüübi järgi",
+    "an_title": "{asset} ametlik reguleeritud hind riigis {country}",
+    "an_line": "{label}: {price} {cur} / {unit} ({season}). Allikas: {src}, {date}.",
+    "an_note": "See on ametivõimude kehtestatud reguleeritud hind, mitte turuhind. Ülaltoodud globaalne võrdlusväärtus on võrdluseks ümber arvestatud hulgimüügihind; see ei ole hind riigis {country}.",
+    "an_faq_q": "Mis on {asset} ametlik hind riigis {country}?",
+    "u_quintal": "kvintaal (100 kg)",
+    "u_ardeb": "ardeb (150 kg)",
+    "kerosene": "Petrooleum",
+    "est_median_making": "Globaalse hinnangu alus: valmistamistasu mediaan {p}%.",
+    "est_median_used": "Globaalse hinnangu alus: kasutatud kulla allahindluse mediaan {p}%.",
+    "est_size_note": "Suurused, millel pole uuritud lisatasu (pool untsi, tola), näitavad ainult sulamisväärtust.",
+    "rates_title": "Vahetuskursid {cur} suhtes",
+    "rates_sub": "Keskmised turukursid, uuendatakse iga tunni järel",
+    "rates_desc": "Maailma peamiste valuutade reaalajas vahetuskursid {cur} suhtes ning valuutakalkulaator.",
+    "curr_title": "Reaalajas vahetuskursid — kõik 166 valuutat USD suhtes",
+    "curr_desc": "Kõigi 166 valuuta reaalajas vahetuskursid USA dollari suhtes, lisaks valuutakalkulaator.",
+    "mg_add": "Add a holding",
+    "mg_asset": "Metal",
+    "mg_bar": "bar",
+    "mg_buy_cur": "Purchase currency",
+    "mg_buy_date": "Purchase date (optional)",
+    "mg_buy_price": "Purchase price (optional)",
+    "mg_cancel": "Cancel",
+    "mg_cost_unknown": "No purchase price recorded",
+    "mg_delete": "Delete",
+    "mg_desc": "Track your gold, silver, platinum and palladium holdings at live prices: total value, purchase cost and gain or loss. Stored only on your device — no account, nothing uploaded.",
+    "mg_display_cur": "Show values in",
+    "mg_edit": "Edit",
+    "mg_empty": "No holdings yet. Add your first piece of gold or silver above to see what it is worth today.",
+    "mg_export": "Export",
+    "mg_gain": "Gain / loss",
+    "mg_holdings": "Your holdings",
+    "mg_import": "Import",
+    "mg_import_err": "That file could not be read as a My Gold export.",
+    "mg_karat": "Karat",
+    "mg_label": "Label (optional)",
+    "mg_label_ph": "e.g. Grandma's bracelet",
+    "mg_melt_note": "Values use the live melt (spot) price, before dealer premiums, making charges and taxes.",
+    "mg_nav": "My Gold",
+    "mg_partial": "Some prices are unavailable, so the total covers {n} of {m} holdings.",
+    "mg_preset": "Coin / bar",
+    "mg_preset_custom": "Custom weight",
+    "mg_prices_link": "See today's shop prices for your country",
+    "mg_privacy": "Private by design: your holdings are stored only in this browser on this device. Nothing is sent to our servers and there is no account.",
+    "mg_ratio": "Gold : silver value ratio",
+    "mg_save": "Save holding",
+    "mg_tag": "What is your gold worth today? Add the pieces you own and see their live value, what you paid, and your gain or loss — updated every minute.",
+    "mg_title": "My Gold — Live Value of Your Gold & Silver Holdings",
+    "mg_total_cost": "Purchase cost",
+    "mg_total_value": "Total value",
+    "mg_unavailable": "Price unavailable",
+    "mg_unit_g": "grams",
+    "mg_unit_oz": "troy ounces",
+    "mg_weight": "Weight",
+    "rates_page_title": "Valuutavahetuskursid ja kalkulaator riigis {country}",
+    "conv_title": "Valuutakalkulaator",
+    "conv_amount": "Summa",
+    "conv_from": "Algvaluuta",
+    "conv_to": "Sihtvaluuta",
+    "conv_result": "{amount} {from} = {value} {to}",
+    "calc_page_title": "Kullakalkulaator ja zakati kalkulaator riigis {country}",
+    "calc_page_desc": "Arvutage oma kulla väärtus kaalu ja karaadi järgi {cur} ning kontrollige zakatit kulla ja hõbeda eest tänaste hindadega.",
+    "calc_title": "Kulla väärtuse kalkulaator",
+    "calc_weight": "Kaal",
+    "calc_unit": "Ühik",
+    "calc_karat": "Karaat",
+    "calc_value": "Hinnanguline väärtus",
+    "calc_note": "Põhineb globaalsel hinnal. Kauplused maksavad kasutatud kulla eest sellest vähem.",
+    "scrap_title": "Vanakulla kalkulaator",
+    "scrap_discount": "Edasimüüja allahindlus %",
+    "scrap_melt": "Sulamisväärtus",
+    "tax_title": "Kulla maksu- ja tollikalkulaator",
+    "tax_type": "Kauba tüüp",
+    "tax_bullion": "Väärismetall (kangid ja mündid)",
+    "tax_jewelry": "Ehted",
+    "tax_duty": "Imporditoll",
+    "tax_vat": "KM / GST",
+    "tax_total": "Kokku koos maksudega",
+    "tax_nodata": "Selle valiku kohta pole veel uuritud maksuandmeid.",
+    "vat_title": "Käibemaksu kalkulaator",
+    "vat_rate": "Käibemaksu määr %",
+    "vat_mode": "Hinna tüüp",
+    "vat_incl": "Sisaldab käibemaksu",
+    "vat_excl": "Ei sisalda käibemaksu",
+    "vat_net": "Hind ilma käibemaksuta",
+    "vat_gross": "Hind käibemaksuga",
+    "zakat_title": "Zakat kulla ja hõbeda eest",
+    "zakat_nisab_gold": "Kulla nisab (85 grammi)",
+    "zakat_nisab_silver": "Hõbeda nisab (595 grammi)",
+    "zakat_gold_g": "Teie kuld grammides (24K ekvivalent)",
+    "zakat_silver_g": "Teie hõbe grammides",
+    "zakat_due": "Makstav zakat (2,5%)",
+    "zakat_note": "Zakat tuleb maksta vara eest, mida hoitakse üks kuuaasta üle nisabi. See on juhis; oma juhtumi kohta küsige õpetlaselt.",
+    "zakat_below": "Alla nisabi: selle summa eest zakatit ei tule maksta.",
+    "related_title": "Populaarsed otsingud",
+    "retail_basis": "Põhineb {n} kohalikul allikal, kontrollitud {d}.",
+    "u_share": "aktsia",
+    "u_rate": "kurss",
+    "u_mbf": "1000 lauajalga",
+    "cat_stock": "Aktsiad",
+    "cat_forex": "Valuutapaarid",
+    "cat_construction": "Ehitusmaterjalid",
+    "perf_title": "Tulemuslikkus",
+    "p_7d": "1 nädal",
+    "p_30d": "1 kuu",
+    "p_90d": "3 kuud",
+    "p_ytd": "Aasta algusest",
+    "p_1y": "1 aasta",
+    "p_5y": "5 aastat",
+    "range52": "52 nädala vahemik",
+    "ath": "Kõrgeim meie andmetes",
+    "atl": "Madalaim meie andmetes",
+    "since": "Ajalugu alates {d}",
+    "about_title": "{a} kohta",
+    "drivers_title": "Mis hinda liigutab",
+    "uses_title": "Milleks seda kasutatakse",
+    "source_note": "Allikas: {s}. Hinnad on soovituslikud ja võivad olla viivitusega.",
+    "about_stock": "{a} aktsiad on hinnastatud valuutas {c}. Leht näitab uusimat viivitusega hinda, muutust täna ja pikemate perioodide jooksul ning sama hinda teistesse valuutadesse ümber arvutatuna.",
+    "about_forex": "{a} näitab, kui palju teist valuutat saab osta ühe esimese valuuta ühiku eest. Kursse liigutavad intressimäärad, inflatsioon, kaubandus ja mõlema riigi majandusuudised.",
+    "about_crypto": "{a} on krüptovaluuta. Selle hinna määrab ööpäevaringne kauplemine börsidel ja see võib kiiresti muutuda. Leht näitab reaalajas hinda, muutust erinevate perioodide jooksul ja hinda teistes valuutades.",
+    "about_commodity": "{a} on kaubeldav kaup. Selle hind järgib pakkumist, nõudlust, ilma, valuutasid ja uudiseid. Leht näitab uusimat hinda, muutust erinevate perioodide jooksul ja hinda teistes valuutades.",
+    "about_index": "{a} mõõdab aktsiate korvi tulemuslikkust. Väärtus on indeksipunktides ja liigub koos selle ettevõtete aktsiahindadega.",
+    "tail_list_title": "Aktsiad, krüpto, valuutapaarid ja muud kaubad",
+    "tail_list_desc": "Globaalsete aktsiate, rohkemate krüptovaluutade, valuutapaaride ja lisakaupade reaalajas hinnad koos graafikute ja tulemuslikkusega.",
+    "tail_title": "{a} hind täna | reaalajas väärtus ja graafik",
+    "tail_desc": "{a} reaalajas hind koos graafiku ja tulemuslikkusega 1 nädala, 1 kuu, 1 aasta ja enama kohta. Uuendatakse iga paari minuti järel.",
+    "nav_dev": "Arendajad",
+    "nav_compare": "Võrdle",
+    "terms": "Kasutustingimused",
+    "disclaimer": "Lahtiütlus",
+    "cookies": "Küpsiste poliitika",
+    "developers": "API arendajatele",
+    "alert_title": "Hankige hinnateavitus",
+    "alert_email": "Teie e-post",
+    "alert_target": "Siht hind ({cur})",
+    "alert_above": "Tõuseb üle",
+    "alert_below": "Langeb alla",
+    "alert_dir": "Suund",
+    "alert_submit": "Loo teavitus",
+    "alert_ok": "Teavitus salvestatud. Saadame teile üks kord e-kirja, kui hind ületab teie sihi.",
+    "alert_err": "Teavitust ei saanud salvestada. Kontrollige e-posti ja hinda ning proovige uuesti.",
+    "alert_privacy": "Kasutame teie e-posti ainult selle teavituse saatmiseks.",
+    "contact_title": "Saatke meile sõnum",
+    "contact_name": "Teie nimi",
+    "contact_email": "Teie e-post",
+    "contact_msg": "Sõnum",
+    "contact_send": "Saada",
+    "contact_ok": "Aitäh. Teie sõnum saadeti.",
+    "contact_err": "Sõnumit ei saanud saata. Proovige hiljem uuesti.",
+    "dev_title": "Tasuta hinna API",
+    "dev_desc": "Kasutage meie hindu oma rakenduses või veebisaidil. Tasuta võtmed katavad kõik varad, mida jälgime, ja on piiratud 150 päringuga kuus. Palun viidake saidile.",
+    "dev_endpoints": "Otspunktid",
+    "dev_request": "Hankige tasuta API võti",
+    "dev_email": "Teie e-post",
+    "dev_purpose": "Mida te ehitate?",
+    "dev_get": "Hangi võti",
+    "dev_key": "Teie API võti (salvestage see kohe, seda näidatakse üks kord)",
+    "dev_err": "Võtit ei saanud luua. Kontrollige e-posti ja proovige uuesti.",
+    "dev_usage": "Saatke võti x-api-key päises.",
+    "cmp_title": "Võrrelge kahte vara",
+    "cmp_a": "Esimene vara",
+    "cmp_b": "Teine vara",
+    "cmp_ratio": "Suhe (esimene jagatud teisega)",
+    "cmp_now": "Praegu",
+    "cmp_desc": "Võrrelge ükskõik milliseid kahte vara: nende suhet ajas, näiteks kulla ja hõbeda suhet.",
+    "cmp_page_title": "Võrrelge hindu ja suhteid riigis {country}",
+    "roi_title": "Kasumikalkulaator",
+    "roi_buy": "Ostuhind",
+    "roi_amount": "Kogus",
+    "roi_now": "Praegune hind",
+    "roi_profit": "Kasum või kahjum",
+    "roi_pct": "Tootlus",
+    "units_title": "Ühikute teisendaja",
+    "units_value": "Väärtus",
+    "units_from": "Algühik",
+    "units_to": "Sihtühik",
+    "calc_tools_desc": "Kalkulaatorid kulla väärtuse, zakati, kasumi ja ühikute jaoks.",
+    "nav_costs": "Kulud",
+    "costs_title": "Elukallidus riigis {country}: kütuse-, elektri- ja Big Maci hinnad",
+    "costs_desc": "Uusimad kütusehinnad, majapidamiselektri tariif ja Big Maci hind riigis {country} valuutas {cur} koos allikatega.",
+    "fuel_h": "Kütusehinnad",
+    "petrol95": "Bensiin (95 oktaaniarv)",
+    "diesel": "Diislikütus",
+    "lpg": "LPG (autogaas)",
+    "per_litre": "liitri kohta",
+    "elec_h": "Majapidamiselekter",
+    "elec_note": "Keskmine majapidamise hind kWh kohta koos kõigi maksudega",
+    "water_h": "Majapidamisvesi",
+    "per_m3": "kuupmeetri kohta (m³)",
+    "water_note": "Avaldatud elamutariif kuupmeetri kohta; alus (plokk, reovesi, maksud) on nimetatud allikareal",
+    "cs_water_q": "Kui palju maksab majapidamisvesi riigis {country}?",
+    "cs_water_a": "Majapidamised riigis {country} maksavad avaldatud elamutariifi järgi {water} kuupmeetri kohta ({period}; allikas: {src}).",
+    "lpg_cyl_h": "Vedagaasiballoon toiduvalmistamiseks",
+    "per_cylinder": "{kg} kg ballooni kohta",
+    "lpg_cyl_note": "Avaldatud hind ühe nimetatud suurusega täiteballooni kohta; tagatis ja kohaletoimetamine võivad olla lisaks",
+    "cs_lpgcyl_q": "Kui palju maksab vedagaasiballoon riigis {country}?",
+    "cs_lpgcyl_a": "{kg} kg vedagaasiballoon riigis {country} maksab avaldatud hinna järgi {price} ({period}; allikas: {src}).",
+    "per_kwh": "kWh kohta",
+    "bigmac_h": "Big Maci hind",
+    "bigmac_note": "Üks Big Mac riigis {country}, lihtne viis elukalliduse võrdlemiseks",
+    "costs_asof": "Andmed seisuga {date}",
+    "costs_source": "Allikas: {src}",
+    "costs_note": "Need arvud muutuvad aeglaselt, neid uuendatakse iga paari kuu järel ja kuvatakse ainult seal, kus on olemas avaldatud allikas.",
+    "u_sheet": "leht",
+    "u_m3": "kuupmeeter",
+    "nav_coins": "Mündid ja ühikud",
+    "coins_title": "Kuldmündid ja ühikud riigis {country}: kullasisalduse väärtus",
+    "coins_desc": "Populaarsete müntide ja kohalike kullaühikute kullasisalduse väärtus riigis {country} valuutas {cur}, reaalajas kullahinnal põhinedes.",
+    "coin_weight": "Kaal",
+    "coin_fine": "Proov",
+    "coin_pure": "Puhas kuld",
+    "coin_value": "Kulla väärtus",
+    "coins_note": "Ainult kullasisaldus reaalajas hetkehinna alusel. Edasimüüjate hinnad lisavad lisatasusid, valmistamistasusid ja makse, nii et need on kõrgemad.",
+    "fc_title": "Kulla hinna prognoos",
+    "fc_desc": "Mida suured pangad kulla hinnale prognoosivad: iga avaldatud siht koos allika ja kuupäevaga, kaudne liikumine tänasest hinnast ning kulla 52 nädala vahemik.",
+    "fc_table": "Pankade kulla hinna prognoosid",
+    "fc_bank": "Pank",
+    "fc_target": "Siht",
+    "fc_horizon": "Horisont",
+    "fc_published": "Avaldatud",
+    "fc_implied": "Kaudne liikumine",
+    "fc_current": "Kulla hind täna",
+    "fc_note": "Prognoos on avaldaja hinnang selle nimetatud eelduste alusel, mitte lubadus. Pangad vaatavad need sihid aasta jooksul üle ja ülevaatused on osa pildist.",
+    "fc_context": "Kuld kontekstis",
+    "fc_hi52": "52 nädala kõrgeim",
+    "fc_lo52": "52 nädala madalaim",
+    "fc_ath": "Kõigi aegade kõrgeim",
+    "fc_ytd": "Sel aastal",
+    "fc_source": "Allikas",
+    "fc_drivers": "Millel prognoosid põhinevad",
+    "fc_h_end2026": "2026. aasta lõpp",
+    "fc_h_q42026": "2026. aasta 4. kvartali keskmine",
+    "fc_h_end2027": "2027. aasta lõpp",
+    "fc_h_h22026": "2026. aasta teine pool",
+    "fc_faq1_q": "Mis on kulla hinna prognoos 2026. aastaks?",
+    "fc_faq1_a": "Ühtset prognoosi pole. Ülal jälgitavad pangad avaldavad sihte vahemikus {low} kuni {high} USA dollarit untsi kohta 2026. aasta lõpuks, igaüks erinevate eeldustega keskpankade ostude, intressimäärade ja dollari kohta.",
+    "fc_faq2_q": "Kas pankade kullaprognoosid täituvad?",
+    "fc_faq2_a": "Sageli mitte täpselt. 2025. aastal jäid avaldatud pankade sihid alla taseme, kus kuld aasta tegelikult lõpetas. Kohelge iga sihti ühe panga stsenaariumina ja jälgige, kuidas seda üle vaadatakse.",
+    "dv_title": "Tasuta hinna API kulla, metallide, krüpto, kaupade, aktsiate ja valuutade jaoks",
+    "dv_desc": "Tasuta ja tasuline JSON API reaalajas ja 5 aasta ajaloo hindadega kulla, hõbeda, tööstusmetallide, nafta, põllukultuuride, 39 krüptovaluuta, aktsiate, indeksite ja 166 valuuta jaoks. Taotlege tasuta võti minutiga.",
+    "dv_intro": "Kasutage meie hindu oma rakenduses, arvutustabelis, botis või veebisaidil. JSON üle HTTPS-i, 5 aastat igapäevast ajalugu, 166 valuutat. Taotlege tasuta võti allpool; tasulised plaanid tõstavad limiite ning Pro, Business ja Local avavad iga kategooria — sealhulgas tööstus-, põllumajandus-, aktsia- ja indeksihinnad, mida enamik API-sid ei müü.",
+    "dv_baseurl": "Baas-URL",
+    "dv_spec": "OpenAPI spetsifikatsioon",
+    "dv_plans": "Plaanid",
+    "dv_plan": "Plaan",
+    "dv_price": "Hind",
+    "dv_reqmo": "Päringud / kuus",
+    "dv_permin": "Minutis",
+    "dv_assets_col": "Varad",
+    "dv_maxage": "Andmete max vanus",
+    "dv_free_word": "Tasuta",
+    "dv_scope_starter": "Väärismetallid, krüpto, energia ja valuutad",
+    "dv_scope_local": "Kõik varad + kohalikud hinnad riikide kaupa",
+    "dv_scope_all": "Kõik varad",
+    "dv_plans_note": "Hinnad on USA dollarites kuus ja võivad muutuda. Tasuta võtmed vajavad heakskiitu; tasulised võtmed aktiveeruvad automaatselt pärast makse kinnitamist. Ettevõtte või kõrgemate limiitide jaoks:",
+    "dv_app_note": "Tasulisi plaane ei müüda rakenduses. Tellimiseks või uuendamiseks avage arendajate leht meie veebisaidil — teie plaan ja API võti on seal täpselt samad.",
+    "dv_app_btn": "Ava veebisait",
+    "dv_contact_us": "võtke meiega ühendust",
+    "dv_getkey": "Hangi võti",
+    "dv_email": "E-post",
+    "dv_plan_label": "Plaan",
+    "dv_free_approval": "(tasuta, vajab heakskiitu)",
+    "dv_paywith": "Maksa",
+    "dv_card": "Kaart / PayPal (kogu maailmas)",
+    "dv_crypto": "Krüpto (USDT, BTC, ETH...)",
+    "dv_need": "Mida te vajate?",
+    "dv_everything": "Kõike",
+    "dv_syms_label": "Või konkreetsed varad (komadega eraldatud sümbolid, nt GOLD, SILVER, BTC)",
+    "dv_purpose": "Mida te ehitate? (valikuline)",
+    "dv_req_free": "Taotle tasuta võtit",
+    "dv_continue": "Jätka maksmisega",
+    "dv_your_request": "Teie taotlus",
+    "dv_req_id": "Taotluse ID",
+    "dv_status_code": "Olekukood",
+    "dv_check": "Kontrolli olekut",
+    "dv_approved": "Heaks kiidetud. Teie API võti:",
+    "dv_pending": "Ootab heakskiitu. Salvestage oma taotluse ID {id} ja olekukood {token}, et hiljem kontrollida.",
+    "dv_awaiting": "Ootab makse kinnitust. Kontrollige minuti pärast uuesti.",
+    "dv_rejected": "Tagasi lükatud. {note}",
+    "dv_status": "Olek: {status}",
+    "dv_notfound": "Ei leitud. Kontrollige ID-d ja koodi.",
+    "dv_received": "Taotlus vastu võetud.",
+    "dv_wrong": "Midagi läks valesti. Proovige uuesti.",
+    "dv_quick": "Kiirstart",
+    "dv_endpoint": "Otspunkt",
+    "dv_returns": "Tagastab",
+    "dv_ep_overview": "Uusim hind, päevane muutus, tulemuslikkus (1 n kuni 5 a), 52 nädala ja kõigi aegade vahemik, 7 päeva minigraafik iga teie ulatuses oleva vara kohta",
+    "dv_ep_chart": "Igapäevane ajalugu (väärtus, avamine, kõrgeim, madalaim)",
+    "dv_ep_rates": "166 valuuta kurssi USD suhtes, uuendatakse iga tunni järel",
+    "dv_ep_symbols": "Iga sümbol ja kas teie võti seda katab",
+    "dv_ep_usage": "Teie plaan, ulatus ja tänane kasutus",
+    "dv_headers_note": "Päised igas vastuses: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Limiidi ületamisel saate HTTP 429. Palun salvestage vastused vahemällu ja viidake saidile.",
+    "dv_supported": "Toetatud varad",
+    "dv_faq_title": "Korduma kippuvad küsimused",
+    "dv_cat_precious": "Väärismetallid (kuld, hõbe, plaatina, pallaadium)",
+    "dv_cat_industrial": "Tööstusmetallid (vask, nikkel, tsink, liitium...)",
+    "dv_cat_energy": "Energia (nafta, gaas, kütused)",
+    "dv_cat_agri": "Põllumajandus (nisu, kohv, suhkur...)",
+    "dv_cat_crypto": "Krüptovaluutad",
+    "dv_cat_stock": "Aktsiad",
+    "dv_cat_index": "Aktsiaindeksid",
+    "dv_cat_forex": "Valuutapaarid",
+    "dv_k_precious": "väärismetallid",
+    "dv_k_industrial": "tööstusmetallid",
+    "dv_k_energy": "energia",
+    "dv_k_agri": "põllumajandus",
+    "dv_k_crypto": "krüptovaluutad",
+    "dv_k_stock": "aktsiad",
+    "dv_k_index": "indeksid",
+    "dv_k_forex": "valuutapaarid",
+    "dv_faq1_q": "Kas hinna API on tõesti tasuta?",
+    "dv_faq1_a": "Jah. Tasuta plaan katab kõik varad, mida jälgime — sealhulgas haruldased kaubad, mida enamik hinna API-sid üldse ei paku — 150 päringuga kuus. Tasuta võtmed kiidetakse heaks käsitsi, tavaliselt päeva jooksul, ja palume teil saidile viidata.",
+    "dv_faq2_q": "Kui värsked andmed on?",
+    "dv_faq2_a": "Futuurid, aktsiad ja indeksid värskenevad umbes iga 15 minuti järel, peamised krüptovaluutad peaaegu reaalajas ja mõned tööstusmetallid iga paari tunni järel. Ükski plaan ei paku tiks-tiki kaupa andmeid. Iga vastus sisaldab uuendamise aega.",
+    "dv_faq3_q": "Millised varad on kaetud?",
+    "dv_faq3_a": "{n} vara: {list}, pluss vahetuskursid 166 valuutale.",
+    "dv_faq4_q": "Kuidas tasulised plaanid töötavad?",
+    "dv_faq4_a": "Valige plaan ja vajalikud kategooriad, makske kaardiga (kogu maailmas) või krüptoga ja teie võti aktiveerub automaatselt, kui makse on kinnitatud.",
+    "dv_faq5_q": "Kas ma saan kohalike kaupluste hindu, mitte ainult maailmahindu?",
+    "dv_faq5_a": "Jah — Local plaan lisab riikide kaupa jaeandmed läbi /v1/local: kulla ja hõbeda maksud, imporditollid, valmistamistasud ja kangide lisatasud, igaüks oma ametliku allika ja kontrollimise kuupäevaga, teie valitud riikide jaoks. Enamikku neist riikidest ei müü ükski teine API.",
+    "dv_faq6_q": "Kas ma saan ajaloolisi andmeid?",
+    "dv_faq6_a": "Jah, igapäevane ajalugu kuni umbes 5 aastat enamiku varade kohta läbi /v1/chart.",
+    "nw_title": "Turu-uudised ja igapäevane ülevaade",
+    "nw_desc": "Igapäevane turuülevaade, mis arvutatakse reaalajas hindadest, pankade kullaprognoosidest ja pealkirjadest Maailma Kulla Nõukogult, LBMA-lt ja Hõbeda Instituudilt.",
+    "nw_brief_h": "Tänane turuülevaade",
+    "share_btn": "Jaga",
+    "brief_movers": "Suurimad liikujad",
+    "card_visit": "Külasta Radar Price'i",
+    "card_browse": "Vaata kõiki reaalajas hindu",
+    "nw_brief_sub": "Arvutatud meie enda hinnaandmetest — ei mingeid arvamusi, ainult arvud.",
+    "nw_targets_h": "Pankade kullaprognoosid",
+    "nw_targets_sub": "Mida suured pangad kullalt ootavad — jälgitakse allikate ja kuupäevadega.",
+    "nw_targets_link": "Täielik prognoosileht",
+    "nw_news_h": "Tööstusest",
+    "nw_news_sub": "Pealkirjad Maailma Kulla Nõukogult, LBMA-lt ja Hõbeda Instituudilt, igaüks lingitud oma allikale.",
+    "nw_source": "Allikas",
+    "nw_empty": "Pealkirjad pole praegu saadaval — kontrollige varsti uuesti.",
+    "nw_updated": "Uuendatud {t}",
+    "ct_line": "Joon",
+    "ct_candles": "Küünlad",
+    "chart_expand": "Laienda graafikut",
+    "chart_close": "Välju täisekraanilt",
+    "hist_title": "Hinnaajalugu",
+    "hist_date": "Kuupäev",
+    "hist_close": "Sulgemine",
+    "hist_change": "Muutus",
+    "cat_more": "Näita rohkem",
+    "cat_less": "Näita vähem",
+    "app_dl_cta": "Laadige rakendus alla — puudutage siia",
+    "app_dl_pc": "Selle arvuti jaoks",
+    "app_dl_phone": "Mobiiliversioon",
+    "app_dl_pc_steps": "Selle arvuti installimiseks: avage brauseri menüü ja valige „Installi rakendus” — või klõpsake aadressiriba paremas otsas olevat installimise ikooni.",
+    "app_dl_qr": "Suunake telefoni kaamera koodile, et rakendus hankida",
+    "methodology": "Metoodika ja andmeallikad",
+    "spec_title": "Turu ja lepingu spetsifikatsioon",
+    "spec_venue": "Börs ja kauplemiskoht",
+    "spec_size": "Lepingu suurus",
+    "spec_hours": "Kauplemisajad",
+    "idxfx_title": "{a} teistes valuutades",
+    "idxfx_note": "Noteeritud punktides. Arvutatud ümber kehtiva vahetuskursiga: 1 USD = {r}.",
+    "ni_hma_title": "Indoneesia HMA/HPM nikli viitehind",
+    "ni_hma_note": "Indoneesia ESDM ministeerium määrab nikli HMA/HPM viitehinna kaks korda kuus, arvutatuna LME hindade keskmistest. Sellel lehel kuvatakse LME-põhist reaalajas hinda: {p} {cur} iga {u} kohta.",
+    "pt_med_title": "Meditsiiniline ja hambaravi plaatina",
+    "pt_med_note": "Meditsiiniline plaatina on plaatina sulam, mida kasutatakse hambaravis ja meditsiiniseadmetes. Sellega ei kaubelda eraldi klassina — selle väärtus järgib plaatina reaalajas hetkehinda ({p} {cur} iga {u} kohta siin), millele lisandub tootja või müüja määratud valmistamise lisatasu.",
+    "dv_mcp_title": "MCP server (AI tööriistadele)",
+    "dv_mcp_intro": "AI assistendid ja teised MCP kliendid saavad Radar Price'ile otse päringuid teha Model Context Protocol (MCP) kaudu. Lõpp-punkt kasutab sama API võtit mis REST API ja kõik tööriistad on kirjutuskaitstud.",
+    "dv_mcp_tools": "Tööriistad: sümbolite loend, varade otsing, praegused hinnad, päevane ajalugu, valuuta- ja ühikuteisendus, varade võrdlus ning andmeallika ja värskuse metaandmed.",
+    "dataset_technique": "Hinnad kogutakse automaatselt avalikelt börsidelt ja turuandmete voogudest ning teisendatakse viitevahetuskurssidega; elava voo puudumisel uuritakse arve viidatud ametlikust allikast.",
+    "dataset_technique_researched": "Arve uuritakse viidatud ametlikest allikatest, kontrollitakse iga allika viimase avaldamise suhtes ja teisendatakse viitevahetuskurssidega, kui kehtib valuutateisendus.",
+    "u_litre": "liiter",
+    "units_weight": "Kaal",
+    "units_volume": "Maht",
+    "fuel_tier_quota_first": "Esimene kvoot ({volume} l/kuus)",
+    "fuel_tier_quota_second": "Teine kvoot ({volume} l/kuus)",
+    "fuel_tier_unrestricted": "Piiranguteta",
+    "fuel_tier_subsidised": "Doteeritud kvoot ({volume} l/kuus)",
+    "fuel_tier_international": "Rahvusvaheline hind",
+    "fuel_tier_super_premium": "Super Premium 97",
+    "fuel_tiers_note": "Kõik hinnatasemed liitri kohta: {tiers}.",
+    "mb_title": "{metal} hind kohalikul turul — {country}",
+    "mb_note": "Tahvlihind {unit} kohta, ilma GST ja valmistamiskuludeta. Erinevus võrdleb tahvlihinda tänase spotist tuletatud hinnaga.",
+    "gp_wedge": "Miks tahvlihind erineb spotist: {why} ({date}; allikas: {src}).",
+    "gas_h": "Kodumajapidamiste maagaas",
+    "gas_note": "Keskmine majapidamise hind kWh kohta koos maksude, tasude ja käibemaksuga (Eurostati keskmise tarbimise vahemik, 20–200 GJ aastas), kui allikareal pole teisiti märgitud.",
+    "cs_gas_q": "Kui palju maksab kodumajapidamiste maagaas riigis {country}?",
+    "cs_gas_a": "Majapidamised riigis {country} maksavad {gas} kWh kohta, koos maksudega ({period}; allikas: {src}).",
+    "an_list_h": "Ametlikud reguleeritud hinnad riigis {country}",
+    "disc_h": "Märkus kohaliku turu kohta riigis {country}",
+    "elec_method": "Alus: see on allikareal nimetatud avaldatud tariif. Astmeliste tariifide puhul näidatakse ja nimetatakse esimest või tavalist plokki; majapidamine, mis kasutab 300 kWh kuus, võib maksta teistsugust tegelikku hinda."
   },
-  "silver": {
-   "about": "Hõbe on nii väärismetall kui ka tööstusmetall. Seda hinnastatakse troiuntsi kohta ja müüakse kangide, müntide ja ehtetena proovidega nagu 999, 925 ja 800.",
-   "drivers": [
-    "Tööstuslik nõudlus päikesepaneelidest ja elektroonikast",
-    "Kulla hind ja USA dollar",
-    "Investeerimisnõudlus kangide ja müntide järele"
-   ],
-   "uses": [
-    "Ehted ja hõbeesemed",
-    "Päikesepaneelid ja elektroonika",
-    "Investeerimiskangid ja -mündid"
-   ]
+  "assets": {
+    "gold": "Kuld",
+    "silver": "Hõbe",
+    "platinum": "Plaatina",
+    "palladium": "Pallaadium",
+    "copper": "Vask",
+    "aluminum": "Alumiinium",
+    "nickel": "Nikkel",
+    "zinc": "Tsink",
+    "lead": "Plii",
+    "tin": "Tina",
+    "cobalt": "Koobalt",
+    "lithium": "Liitium",
+    "uranium": "Uraan",
+    "iron-ore": "Rauamaak",
+    "steel": "Teras",
+    "wti-oil": "WTI toornafta",
+    "brent-oil": "Brenti toornafta",
+    "natural-gas": "Maagaas",
+    "gasoline": "Bensiin",
+    "heating-oil": "Kütteõli",
+    "wheat": "Nisu",
+    "corn": "Mais",
+    "soybeans": "Sojaoad",
+    "rice": "Riis",
+    "sugar": "Suhkur",
+    "coffee": "Kohv",
+    "cocoa": "Kakao",
+    "cotton": "Puuvill",
+    "bitcoin": "Bitcoin",
+    "ethereum": "Ethereum",
+    "bnb": "BNB",
+    "xrp": "XRP",
+    "solana": "Solana",
+    "cardano": "Cardano",
+    "dogecoin": "Dogecoin",
+    "tron": "TRON",
+    "polkadot": "Polkadot",
+    "chainlink": "Chainlink",
+    "litecoin": "Litecoin",
+    "avalanche": "Avalanche",
+    "sp500": "S&P 500",
+    "nasdaq": "Nasdaq Composite",
+    "dow-jones": "Dow Jones",
+    "ftse-100": "FTSE 100",
+    "dax": "DAX",
+    "cac-40": "CAC 40",
+    "nikkei-225": "Nikkei 225",
+    "hang-seng": "Hang Seng",
+    "shanghai": "Shanghai Composite",
+    "nifty-50": "Nifty 50",
+    "sensex": "Sensex",
+    "egx30": "EGX 30",
+    "tasi": "Tadawul All Share (TASI)",
+    "bist-100": "BIST 100",
+    "bovespa": "Bovespa",
+    "asx-200": "ASX 200",
+    "tsx": "S&P/TSX Composite",
+    "kospi": "KOSPI",
+    "euro-stoxx-50": "Euro Stoxx 50",
+    "soybean-oil": "Sojaõli",
+    "soybean-meal": "Sojajahu",
+    "oats": "Kaer",
+    "orange-juice": "Apelsinimahl",
+    "live-cattle": "Elusveised",
+    "feeder-cattle": "Nuumveised",
+    "lean-hogs": "Tailihasead",
+    "milk": "Piim (III klass)",
+    "lumber": "Saematerjal",
+    "coal": "Kivisüsi (Newcastle)",
+    "tea": "Tee",
+    "palm-oil": "Palmiõli",
+    "coconut-oil": "Kookosõli",
+    "sunflower-oil": "Päevalilleõli",
+    "rapeseed-oil": "Rapsiõli",
+    "rubber": "Looduslik kautšuk",
+    "urea": "Karbamiidväetis",
+    "dap": "DAP väetis",
+    "potash": "Potas (kaaliumkloriid)",
+    "phosphate-rock": "Fosforiit",
+    "beef": "Veiseliha",
+    "chicken": "Kanaliha",
+    "banana": "Banaanid",
+    "orange": "Apelsinid",
+    "fish-meal": "Kalajahu",
+    "plywood": "Vineer",
+    "sawnwood": "Saematerjal (Malaisia)",
+    "steel-hrc": "Kuumvaltsitud teras (HRC)"
   },
-  "platinum": {
-   "about": "Plaatina on haruldane, tihe väärismetall, mis on paljudel perioodidel kaalu järgi kullast väärtuslikum. Seda hinnastatakse troiuntsi kohta.",
-   "drivers": [
-    "Nõudlus autode katalüsaatoritest",
-    "Kaevanduste pakkumine, peamiselt Lõuna-Aafrikast ja Venemaalt",
-    "Investeerimisnõudlus ja kulla hind"
-   ],
-   "uses": [
-    "Katalüsaatorid",
-    "Ehted",
-    "Keemiatööstus ja vesinikutehnoloogia"
-   ]
+  "kw": {
+    "price": "hind",
+    "today": "täna",
+    "live": "reaalajas",
+    "rate": "kurss",
+    "per_gram": "grammi kohta",
+    "ounce": "unts",
+    "bar": "kang",
+    "used": "kasutatud",
+    "karat": "karaat",
+    "chart": "graafik",
+    "convert": "teisendaja",
+    "calculator": "kalkulaator",
+    "zakat": "zakat",
+    "forecast": "prognoos",
+    "futures": "futuurid",
+    "history": "ajalugu",
+    "jewelry": "ehted",
+    "news": "uudised",
+    "scrap": "vanametall",
+    "world": "maailm"
   },
-  "palladium": {
-   "about": "Pallaadium on haruldane väärismetall, mida kasutatakse peamiselt bensiiniautode katalüsaatorites. Seda hinnastatakse troiuntsi kohta.",
-   "drivers": [
-    "Autotootmine ja heitgaasieeskirjad",
-    "Kaevanduste pakkumine Venemaalt ja Lõuna-Aafrikast",
-    "Asendamine plaatinaga"
-   ],
-   "uses": [
-    "Katalüsaatorid",
-    "Elektroonika",
-    "Hambaravi ja ehted"
-   ]
+  "legal": {
+    "about": [
+      "{site} näitab kulla, hõbeda, teiste metallide, energia, põllukultuuride, aktsiate, indeksite, krüptovaluutade ja valuutade reaalajas hindu teie enda valuutas paljude riikide ja keelte jaoks.",
+      "Hinnad pärinevad avalikest turuandmete voogudest ja neid uuendatakse iga paari minuti järel. Mõnda hinda uuendatakse avalikelt lehtedelt või käsitsi ja need näitavad oma allikat.",
+      "Kohalikud jaehinnangud lisavad globaalsele hinnale tüüpilised maksud, valmistamistasud ja edasimüüjate lisatasud koos allikate ja kuupäevaga. Need on hinnangud, mitte pakkumised.",
+      "Pakume ka kalkulaatoreid kulla väärtuse, zakati, kasumi ja ühikute jaoks, valuutakalkulaatorit ja hinnateavitusi."
+    ],
+    "privacy": [
+      "Radar Price'i pakub Radar Price. Saidil pole kontosid ega sisselogimist. Kui kasutate kontaktivormi, määrate hinnateavituse või taotlete API võtit, salvestame teie antud andmed (näiteks teie e-posti aadressi) ainult selle funktsiooni käitamiseks. Teie keele-, riigi- ja teemavalikud salvestatakse teie brauserisse.",
+      "Reklaame, kui need on lubatud, edastab Google AdSense, mis võib kasutada küpsiseid asjakohaste reklaamide näitamiseks. Seda saate hallata oma Google'i reklaamiseadetes.",
+      "Loendame külastusi oma esimese osapoole loenduriga. Iga lehevaatuse kohta salvestame ainult lehe tee, viitava saidi nime, riigi, seadme tüübi ja keele. See loendur ei salvesta kunagi IP-aadresse, küpsiseid ega midagi, mis teid tuvastaks, ja seda statistikat kasutatakse ainult koondatud kujul saidi parandamiseks.",
+      "Kasutame Google Analyticsit, et koondatud kujul mõista, kuidas külastajad saiti kasutavad. Google Analytics kogub kasutusandmeid, näiteks külastatud lehed, ligikaudse asukoha ning seadme ja brauseri tüübi, ja määrab selleks küpsiseid Google'i enda privaatsuspoliitika alusel. Euroopa Majanduspiirkonnas, Ühendkuningriigis ja Šveitsis on analüütika- ja reklaamisalvestus vaikimisi keelatud. Me ei kasuta neid andmeid kunagi üksikute külastajate tuvastamiseks ja saate igal ajal loobuda Google Analyticsi loobumise brauserilaiendiga.",
+      "Kontaktisõnumid salvestavad ka võrguaadressi, millelt need saadeti, et saaksime vastata ja väärkasutust vältida. Saate igal ajal paluda oma andmed kustutada — vaadake andmete kustutamise lehte."
+    ],
+    "contact": [
+      "Küsimused, parandused või partnerlussoovid: kirjutage meile aadressil support@radarprice.org või kasutage allolevat vormi.",
+      "Kui näete valet hinda, öelge meile vara, riik ja kus nägite õiget väärtust."
+    ],
+    "terms": [
+      "{site} kasutades nõustute nende tingimustega. Sait on mõeldud üldiseks teabeks.",
+      "Hinnad, graafikud ja hinnangud on soovituslikud, võivad olla viivitusega või valed ning neid ei tohi kasutada tehingu või ostu ainsa alusena.",
+      "Te ei tohi andmeid hulgi kopeerida ega edasi müüa. Automaatse juurdepääsu jaoks kasutage meie tasuta API-t ja viidake saidile.",
+      "Võime igal ajal muuta või peatada teenuse mis tahes osa ja me ei vastuta selle kasutamisest tulenevate kahjude eest.",
+      "Teenust pakub Radar Price.",
+      "Kui ostate tasulise API plaani ja tühistate, tagastame praeguse perioodi kasutamata osa proportsionaalselt kasutamata päevadega; tühistamise päev loetakse kasutatud päevaks. See ei kehti, kui plaan tühistati nende tingimuste rikkumise tõttu."
+    ],
+    "disclaimer": [
+      "{site} ei ole maakler, pank ega finantsnõustaja ega anna investeerimisnõuandeid.",
+      "Kohalikud jaehinnangud, kangide lisatasud ja tagasiostu arvud on avalike allikate põhjal koostatud hinnangud. Kauplused erinevad — kinnitage hind alati müüjaga.",
+      "Varasem tootlus ei ennusta tulevasi tulemusi. Metallidesse, aktsiatesse ja krüptovaluutadesse investeerimine on seotud riskiga, sealhulgas investeeritud raha kaotamisega."
+    ],
+    "cookies": [
+      "Kasutame ainult brauseri salvestusruumi, mis on vajalik teie keele, riigi ja teema meelespidamiseks.",
+      "Reklaame, kui need on lubatud, edastab Google AdSense, mis võib määrata küpsiseid asjakohaste reklaamide näitamiseks. Seda saate hallata oma Google'i reklaamiseadetes.",
+      "Külastajatelt piirkondades, kus on vaja nõusolekut, küsitakse enne reklaamiküpsiste kasutamist.",
+      "Analüütikaküpsised: Google Analytics määrab küpsiseid (näiteks _ga), et loendada külastusi ja mõõta, kuidas saiti koondatud kujul kasutatakse. Euroopa Majanduspiirkonnas, Ühendkuningriigis ja Šveitsis jäävad need küpsised vaikimisi keelatuks."
+    ],
+    "developers": [
+      "Meie hinna API on väikeste projektide jaoks tasuta. Looge allpool võti ja saatke see x-api-key päises.",
+      "Otspunktid: /v1/overview kõigi hindade ja tulemuslikkuse jaoks, /v1/chart/SYMBOL?days=365 ajaloo jaoks, /v1/rates valuutakursside jaoks.",
+      "Tasuta võtmed lubavad 150 päringut kuus. Vastused salvestatakse lühidalt vahemällu, palun ärge kutsuge kiiremini.",
+      "Palun viidake saidile, kui näitate meie hindu."
+    ],
+    "methodology": [
+      "{site} avaldab metallide, energia, põllumajandussaaduste, krüptovaluutade, aktsiaindeksite, aktsiate ja valuutade hinnad 215 riigis ja 97 keeles. See leht selgitab, kust numbrid pärinevad, kuidas kohalikke hindu arvutatakse ning kuidas käsitleme viivitusi, hinnanguid ja vigu — samad reeglid, millele sait ise on üles ehitatud.",
+      "Globaalsed võrdlushinnad pärinevad avalikest turuandmete voogudest (börsi futuurid ja hetkeviited). Tööstusmetallide hindu kontrollitakse enne näitamist rohkem kui ühe avaliku allika vastu ning krüptovaluutade hinnad pärinevad avalikest börsiandmetest. Kui voog teatab vara jaoks usutavast vahemikust väljaspool oleva väärtuse, lükatakse väärtus automaatselt tagasi ja viimane kontrollitud hind jääb paigale.",
+      "Hinnajalugu säilitatakse püsivalt meie enda andmebaasis.",
+      "Kohalik hind on globaalne võrdlushind, mis on konverteeritud praeguse vahetuskursiga ja väljendatud sellel turul kasutatavas ühikus (gramm, unts, tola, kilo, barrel, liiter ja muud). Kuld konverteeritakse täpse troiuntsiga 31.1034768 grammi ning karaadihinnad on puhta metalli hind, mis on skaleeritud puhtuse järgi (24, 21, 18 ja 14 karaati). Vahetuskursid kogutakse koos hindade endiga, nii et kohalik näitaja ja selle globaalne näitaja kuuluvad alati samasse hetke.",
+      "198 riigi puhul uurime, mida kohalikud edasimüüjad ja ametlikud allikad tegelikult küsivad — sealhulgas maksud, valmistamistasud ja tavalised lisatasud — ning näitame neid numbreid koos nende allikaga. Ülejäänud riikide puhul ning kangide ja müntide hindade puhul, kus uuritud näitajat ei ole, näitame uuritud riikide mediaanil põhinevat hinnangut ja märgime selle hinnanguna. Hinnangut ei esitata kunagi uuritud kohaliku hinnana.",
+      "Hindu värskendatakse iga paari minuti järel, kui turud on avatud, ja lehed koostatakse fikseeritud ajakava järgi uuesti; teie brauseris kontrollivad avatud lehed uusimat hinda iga 60 sekundi järel. Turud suletakse nädalavahetustel ja pühadel ning mõned seeriad on oma olemuselt igakuised — sellistel juhtudel näidatakse viimast saadaolevat väärtust koos selle kuupäevaga. Kui me ei saa hinna allikat leida, näitame seda kättesaamatuna: me ei leiuta kunagi hinda, ei täida seda ega kanna vana hinda edasi, esitades seda praegusena.",
+      "Me ei avalda ennustusi faktidena. Saidi ainus prognoosileht loetleb nimetatud pankade ja institutsioonide avaldatud hinnasihid, igaüks koos allika ja kontrollimise kuupäevaga. Kui märkate viga, kirjutage aadressile support@radarprice.org — kinnitatud vead parandatakse andmetes ja kuna iga näitaja saidil genereeritakse nendest andmetest, ilmub parandus kõikjal, kus näitajat kuvatakse."
+    ]
   },
-  "copper": {
-   "about": "Vask on etalontööstusmetall. Selle hinda noteeritakse tonni kohta ja seda jälgitakse maailma majanduse tervise märgina.",
-   "drivers": [
-    "Ehituse ja tootmise nõudlus, eriti Hiinas",
-    "Kaevanduste pakkumine ja varud",
-    "USA dollar ja kaubanduspoliitika"
-   ],
-   "uses": [
-    "Elektrijuhtmed ja elektrivõrgud",
-    "Ehitus ja torustik",
-    "Elektrisõidukid ja taastuvenergia"
-   ]
-  },
-  "aluminum": {
-   "about": "Alumiinium on kerge, laialdaselt kasutatav metall, mida toodetakse boksiidist suurte elektrikogustega. Selle hinda noteeritakse tonni kohta.",
-   "drivers": [
-    "Sulatamise energiakulud",
-    "Nõudlus autodest, pakenditest ja ehitusest",
-    "Tootmine Hiinas ja kaubandustariifid"
-   ],
-   "uses": [
-    "Pakendid ja purgid",
-    "Autod ja lennukid",
-    "Ehitus"
-   ]
-  },
-  "nickel": {
-   "about": "Nikkel on metall, mida kasutatakse roostevaba terase ja akude valmistamiseks. Selle hinda noteeritakse tonni kohta Londoni metallibörsil.",
-   "drivers": [
-    "Roostevaba terase nõudlus",
-    "Elektrisõidukite akude nõudlus",
-    "Pakkumine Indoneesiast ja Filipiinidelt"
-   ],
-   "uses": [
-    "Roostevaba teras",
-    "Akud",
-    "Sulamid"
-   ]
-  },
-  "zinc": {
-   "about": "Tsinki kasutatakse peamiselt terase tsinkimiseks rooste vastu. Selle hinda noteeritakse tonni kohta.",
-   "drivers": [
-    "Terase ja ehituse nõudlus",
-    "Kaevanduste pakkumine ja sulatusahjude toodang",
-    "Energiahinnad Euroopas ja Hiinas"
-   ],
-   "uses": [
-    "Terase tsinkimine",
-    "Messing ja sulamid",
-    "Akud"
-   ]
-  },
-  "lead": {
-   "about": "Plii on tihe metall, mida kasutatakse peamiselt sõidukite akudes. Selle hinda noteeritakse tonni kohta.",
-   "drivers": [
-    "Autode ja akude nõudlus",
-    "Ringlussevõtu pakkumine",
-    "Kaevanduste toodang ja keskkonnaeeskirjad"
-   ],
-   "uses": [
-    "Sõidukite akud",
-    "Kiirguskaitse",
-    "Kaablid ja sulamid"
-   ]
-  },
-  "tin": {
-   "about": "Tina on haruldane metall, mida kasutatakse peamiselt elektroonika joodisena. Selle hinda noteeritakse tonni kohta.",
-   "drivers": [
-    "Elektroonika ja kiipide nõudlus",
-    "Kaevanduste pakkumine Indoneesiast, Myanmarist ja Peruust",
-    "Varud ja kaubanduseeskirjad"
-   ],
-   "uses": [
-    "Elektroonika joodis",
-    "Toidupurgid",
-    "Kemikaalid"
-   ]
-  },
-  "cobalt": {
-   "about": "Koobalt on akumetall, mida kaevandatakse peamiselt Kongo Demokraatlikus Vabariigis. Selle hinda noteeritakse tonni kohta.",
-   "drivers": [
-    "Elektrisõidukite ja akude nõudlus",
-    "Kongo kaevanduste pakkumine ja ekspordieeskirjad",
-    "Akukeemia muutused"
-   ],
-   "uses": [
-    "Akud",
-    "Supersulamid",
-    "Magnetid"
-   ]
-  },
-  "lithium": {
-   "about": "Liitiumkarbonaat on laetavate akude peamine tooraine. Näidatud hind on akukvaliteediga karbonaadi hind Hiinas, ümber arvutatud USA dollaritesse tonni kohta.",
-   "drivers": [
-    "Elektrisõidukite müük",
-    "Uute kaevanduste ja rafineerimistehaste pakkumine",
-    "Valitsuse akupoliitika"
-   ],
-   "uses": [
-    "Elektrisõidukite akud",
-    "Telefonid ja sülearvutid",
-    "Energia salvestamine"
-   ]
-  },
-  "uranium": {
-   "about": "Uraan on tuumaelektrijaamade kütus. Selle hinda noteeritakse USA dollarites U3O8 naela kohta.",
-   "drivers": [
-    "Tuumaelektrijaamade taaskäivitamised ja uued reaktorid",
-    "Kaevanduste toodang, peamiselt Kasahstanist ja Kanadast",
-    "Valitsuse varude kogumine ja sanktsioonid"
-   ],
-   "uses": [
-    "Tuumaenergia",
-    "Meditsiinilised isotoobid"
-   ]
-  },
-  "iron-ore": {
-   "about": "Rauamaak on terase peamine tooraine. Näidatud hind on 62% rauasisaldusega, tarnituna Hiinasse, tonni kohta.",
-   "drivers": [
-    "Hiina terasetoodang",
-    "Pakkumine Austraaliast ja Brasiiliast",
-    "Kinnisvara- ja taristukulud"
-   ],
-   "uses": [
-    "Terase tootmine"
-   ]
-  },
-  "steel": {
-   "about": "Teras on raua sulam, mida kasutatakse peaaegu igas tööstusharus. Näidatud hind on terasarmatuuri hind Hiinas, ümber arvutatud USA dollaritesse tonni kohta.",
-   "drivers": [
-    "Ehituse nõudlus",
-    "Rauamaagi ja koksisöe kulud",
-    "Valitsuse tootmispiirangud"
-   ],
-   "uses": [
-    "Hooned ja sillad",
-    "Autod ja masinad"
-   ]
-  },
-  "steel-hrc": {
-   "about": "Kuumvaltsitud terasrull on lame terastoode, mida kasutatakse tootmises. Näidatud hind on USA Kesk-Lääne tarne kohta tonni kohta.",
-   "drivers": [
-    "USA nõudlus autodest ja ehitusest",
-    "Imporditariifid ja konkurents",
-    "Tooraine- ja energiakulud"
-   ],
-   "uses": [
-    "Autod ja kodumasinad",
-    "Torud ja ehitus"
-   ]
-  },
-  "lumber": {
-   "about": "Saematerjali futuurid jälgivad majade ehitamiseks kasutatava okaspuidu hinda, noteerituna 1000 lauajala kohta.",
-   "drivers": [
-    "Elamuehituse alustamised ja hüpoteegimäärad",
-    "Saekaatrite toodang ja metsatulekahjud",
-    "Kaubandustollid USA ja Kanada vahel"
-   ],
-   "uses": [
-    "Majade karkassid",
-    "Mööbel ja pakendid"
-   ]
-  },
-  "wti-oil": {
-   "about": "WTI on USA toornafta etaloon, noteerituna barreli kohta ja tarnituna Cushingisse Oklahomas.",
-   "drivers": [
-    "OPECi ja USA tootmisotsused",
-    "Maailma majanduskasv",
-    "Varud, geopoliitika ja USA dollar"
-   ],
-   "uses": [
-    "Bensiin, diislikütus ja reaktiivkütus",
-    "Plastid ja kemikaalid"
-   ]
-  },
-  "brent-oil": {
-   "about": "Brent on maailma toornafta etaloon, noteerituna barreli kohta, ja selle järgi hinnastatakse enamik väljaspool USA-d kaubeldavat naftat.",
-   "drivers": [
-    "OPEC+ tootmisotsused",
-    "Maailma nõudlus, eriti Hiinast ja Indiast",
-    "Konfliktid ja sanktsioonid tootmispiirkondades"
-   ],
-   "uses": [
-    "Bensiin, diislikütus ja reaktiivkütus",
-    "Plastid ja kemikaalid"
-   ]
-  },
-  "natural-gas": {
-   "about": "Maagaasi noteeritakse siin USA Henry Hubi hinnana MMBtu kohta. Seda kasutatakse kütteks, elektri tootmiseks ja tööstuses.",
-   "drivers": [
-    "Ilm ja küttevajadus",
-    "Varude tasemed ja tootmine",
-    "Veeldatud maagaasi eksport"
-   ],
-   "uses": [
-    "Elektri tootmine",
-    "Kodude kütmine ja toiduvalmistamine",
-    "Väetised ja kemikaalid"
-   ]
-  },
-  "gasoline": {
-   "about": "Bensiini futuurid jälgivad bensiini hulgihindu USA dollarites galloni kohta.",
-   "drivers": [
-    "Toornafta hind",
-    "Rafineerimistehaste toodang ja sõiduhooaeg",
-    "Varud ja eeskirjad"
-   ],
-   "uses": [
-    "Autokütus"
-   ]
-  },
-  "heating-oil": {
-   "about": "Kütteõli futuurid jälgivad diislikütuse ja kütuse hulgihindu USA dollarites galloni kohta.",
-   "drivers": [
-    "Toornafta hind",
-    "Talvine ilm",
-    "Diislikütuse nõudlus veokitest ja tööstusest"
-   ],
-   "uses": [
-    "Kodude kütmine",
-    "Diislikütus"
-   ]
-  },
-  "wheat": {
-   "about": "Nisu on üks maailma peamisi toiduteravilju. Hinda noteeritakse buššeli kohta Chicago börsil.",
-   "drivers": [
-    "Ilm peamistes kasvatuspiirkondades",
-    "Eksport Venemaalt, Ukrainast, USA-st ja EL-ist",
-    "Varud, energiahinnad ja USA dollar"
-   ],
-   "uses": [
-    "Leib, pasta ja jahu",
-    "Loomasööt"
-   ]
-  },
-  "corn": {
-   "about": "Mais on peamine toidu- ja söödateravili ning etanooli allikas. Hinda noteeritakse buššeli kohta Chicago börsil.",
-   "drivers": [
-    "USA ja Brasiilia saagid",
-    "Nõudlus etanooli ja loomasööda järele",
-    "Ilm ja eksport"
-   ],
-   "uses": [
-    "Loomasööt",
-    "Etanoolkütus",
-    "Toit ja siirupid"
-   ]
-  },
-  "soybeans": {
-   "about": "Sojaoad töödeldakse õliks ja jahuks. Hinda noteeritakse buššeli kohta Chicago börsil.",
-   "drivers": [
-    "USA, Brasiilia ja Argentiina saagid",
-    "Hiina impordinõudlus",
-    "Biokütuste poliitika"
-   ],
-   "uses": [
-    "Toiduõli",
-    "Loomasööt",
-    "Biodiislikütus"
-   ]
-  },
-  "rice": {
-   "about": "Töötlemata riis on põhitoit miljarditele inimestele. Hinda noteeritakse tsentneri kohta Chicago börsil.",
-   "drivers": [
-    "Mussoon- ja saagitingimused Aasias",
-    "India, Tai ja Vietnami ekspordieeskirjad",
-    "Varud ja toiduhinnad"
-   ],
-   "uses": [
-    "Toit"
-   ]
-  },
-  "sugar": {
-   "about": "Toorsuhkru futuurid jälgivad suhkru maailmahinda, noteerituna USA dollarites naela kohta.",
-   "drivers": [
-    "Brasiilia ja India suhkruroo saagid",
-    "Etanooli nõudlus Brasiilias",
-    "Ilm ja valuutad"
-   ],
-   "uses": [
-    "Toit ja joogid",
-    "Etanool"
-   ]
-  },
-  "coffee": {
-   "about": "Araabika kohvi futuurid jälgivad kohviubade maailmahinda, noteerituna USA dollarites naela kohta.",
-   "drivers": [
-    "Ilm Brasiilias ja Colombias",
-    "Varud ja eksport",
-    "Valuutad ja nõudlus"
-   ],
-   "uses": [
-    "Kohvijoogid"
-   ]
-  },
-  "cocoa": {
-   "about": "Kakao futuurid jälgivad kakaoubade hinda, noteerituna USA dollarites tonni kohta.",
-   "drivers": [
-    "Saagid Elevandiluurannikul ja Ghanas",
-    "Haigused ja ilm",
-    "Šokolaadi nõudlus"
-   ],
-   "uses": [
-    "Šokolaad ja maiustused",
-    "Kosmeetika"
-   ]
-  },
-  "cotton": {
-   "about": "Puuvilla futuurid jälgivad toorpuuvilla maailmahinda, noteerituna USA dollarites naela kohta.",
-   "drivers": [
-    "Ilm USA-s, Indias ja Hiinas",
-    "Tekstiili nõudlus",
-    "Naftahinnad ja valuutad"
-   ],
-   "uses": [
-    "Rõivad ja tekstiilid"
-   ]
-  },
-  "bitcoin": {
-   "about": "Bitcoin on esimene ja suurim krüptovaluuta. Sellega kaubeldakse börsidel ööpäevaringselt ja selle pakkumine on piiratud 21 miljoni mündiga.",
-   "drivers": [
-    "Investorite nõudlus ja ETF-i vood",
-    "Intressimäärad ja riskiisu",
-    "Reguleerimine ja uudised"
-   ]
-  },
-  "ethereum": {
-   "about": "Ethereum on nutikate lepingute ja rakenduste plokiahel ning selle münt eeter on suuruselt teine krüptovaluuta.",
-   "drivers": [
-    "Ethereumi rakenduste kasutamine",
-    "Võrgu uuendused ja tasud",
-    "Turu meeleolu"
-   ]
-  },
-  "bnb": {
-   "about": "BNB on BNB Chaini ja Binance'i börsi ökosüsteemi münt.",
-   "drivers": [
-    "Börsi aktiivsus ja tasud",
-    "Müntide põletamised",
-    "Reguleerimine"
-   ]
-  },
-  "xrp": {
-   "about": "XRP on krüptovaluuta, mida kasutatakse kiireteks rahvusvahelisteks makseteks XRP Ledgeris.",
-   "drivers": [
-    "Kohtu- ja regulatiivsed uudised",
-    "Pankade ja maksete partnerlused",
-    "Turu meeleolu"
-   ]
-  },
-  "solana": {
-   "about": "Solana on kiire plokiahel rakenduste ja maksete jaoks ning SOL on selle münt.",
-   "drivers": [
-    "Rakenduste ja müntide aktiivsus",
-    "Võrgu töökindlus",
-    "Turu meeleolu"
-   ]
-  },
-  "cardano": {
-   "about": "Cardano on panuse tõenduse (proof-of-stake) plokiahel ja ADA on selle münt.",
-   "drivers": [
-    "Arengu edenemine",
-    "Panustamine (staking)",
-    "Turu meeleolu"
-   ]
-  },
-  "dogecoin": {
-   "about": "Dogecoin algas naljamündina ja sai üheks enim kaubeldavaks krüptovaluutaks.",
-   "drivers": [
-    "Sotsiaalmeedia tähelepanu",
-    "Turu meeleolu",
-    "Maksete kasutuselevõtt"
-   ]
-  },
-  "tron": {
-   "about": "TRON on plokiahel, mida kasutatakse laialdaselt stabiilsete müntide ülekanneteks, ja TRX on selle münt.",
-   "drivers": [
-    "Stabiilsete müntide ülekannete aktiivsus",
-    "Võrgutasud",
-    "Turu meeleolu"
-   ]
-  },
-  "polkadot": {
-   "about": "Polkadot ühendab paljusid plokiahelaid ja DOT on selle münt.",
-   "drivers": [
-    "Võrgu areng",
-    "Panustamine (staking)",
-    "Turu meeleolu"
-   ]
-  },
-  "chainlink": {
-   "about": "Chainlink varustab plokiahelaid reaalse maailma andmetega ja LINK on selle münt.",
-   "drivers": [
-    "Teiste rakenduste kasutamine",
-    "Partnerlused",
-    "Turu meeleolu"
-   ]
-  },
-  "litecoin": {
-   "about": "Litecoin on üks vanimaid krüptovaluutasid, loodud Bitcoinist kiiremate maksete jaoks.",
-   "drivers": [
-    "Bitcoini hind",
-    "Maksete kasutuselevõtt",
-    "Turu meeleolu"
-   ]
-  },
-  "avalanche": {
-   "about": "Avalanche on kiire plokiahela platvorm ja AVAX on selle münt.",
-   "drivers": [
-    "Rakenduste aktiivsus",
-    "Võrgu uuendused",
-    "Turu meeleolu"
-   ]
-  },
-  "sp500": {
-   "about": "S&P 500 jälgib 500 suurimat USA ettevõtet ja on USA aktsiaturu peamine mõõdik.",
-   "drivers": [
-    "Ettevõtete kasumid",
-    "Intressimäärad ja inflatsioon",
-    "Majandus- ja poliitika uudised"
-   ]
-  },
-  "nasdaq": {
-   "about": "Nasdaq Composite jälgib tuhandeid Nasdaqil noteeritud aktsiaid, kus tehnoloogiaettevõtetel on suur kaal.",
-   "drivers": [
-    "Ettevõtete kasumid",
-    "Intressimäärad ja inflatsioon",
-    "Majandus- ja poliitika uudised"
-   ]
-  },
-  "dow-jones": {
-   "about": "Dow Jones Industrial Average jälgib 30 suurt USA ettevõtet.",
-   "drivers": [
-    "Ettevõtete kasumid",
-    "Intressimäärad ja inflatsioon",
-    "Majandus- ja poliitika uudised"
-   ]
-  },
-  "ftse-100": {
-   "about": "FTSE 100 jälgib 100 suurimat Londonis noteeritud ettevõtet.",
-   "drivers": [
-    "Ettevõtete kasumid",
-    "Intressimäärad ja inflatsioon",
-    "Majandus- ja poliitika uudised"
-   ]
-  },
-  "dax": {
-   "about": "DAX jälgib 40 suurt Saksa ettevõtet, mis on noteeritud Frankfurdis.",
-   "drivers": [
-    "Ettevõtete kasumid",
-    "Intressimäärad ja inflatsioon",
-    "Majandus- ja poliitika uudised"
-   ]
-  },
-  "cac-40": {
-   "about": "CAC 40 jälgib 40 suurt ettevõtet, mis on noteeritud Pariisis.",
-   "drivers": [
-    "Ettevõtete kasumid",
-    "Intressimäärad ja inflatsioon",
-    "Majandus- ja poliitika uudised"
-   ]
-  },
-  "nikkei-225": {
-   "about": "Nikkei 225 jälgib 225 suurt ettevõtet, mis on noteeritud Tokyos.",
-   "drivers": [
-    "Ettevõtete kasumid",
-    "Intressimäärad ja inflatsioon",
-    "Majandus- ja poliitika uudised"
-   ]
-  },
-  "hang-seng": {
-   "about": "Hang Sengi indeks jälgib suurimaid Hongkongis noteeritud ettevõtteid.",
-   "drivers": [
-    "Ettevõtete kasumid",
-    "Intressimäärad ja inflatsioon",
-    "Majandus- ja poliitika uudised"
-   ]
-  },
-  "shanghai": {
-   "about": "Shanghai Composite jälgib kõiki Shanghai börsil noteeritud aktsiaid.",
-   "drivers": [
-    "Ettevõtete kasumid",
-    "Intressimäärad ja inflatsioon",
-    "Majandus- ja poliitika uudised"
-   ]
-  },
-  "nifty-50": {
-   "about": "Nifty 50 jälgib 50 suurt ettevõtet India riiklikul börsil.",
-   "drivers": [
-    "Ettevõtete kasumid",
-    "Intressimäärad ja inflatsioon",
-    "Majandus- ja poliitika uudised"
-   ]
-  },
-  "sensex": {
-   "about": "Sensex jälgib 30 suurt ettevõtet Bombay börsil.",
-   "drivers": [
-    "Ettevõtete kasumid",
-    "Intressimäärad ja inflatsioon",
-    "Majandus- ja poliitika uudised"
-   ]
-  },
-  "egx30": {
-   "about": "EGX 30 jälgib 30 kõige aktiivsemat ettevõtet Egiptuse börsil.",
-   "drivers": [
-    "Ettevõtete kasumid",
-    "Intressimäärad ja inflatsioon",
-    "Majandus- ja poliitika uudised"
-   ]
-  },
-  "tasi": {
-   "about": "Tadawul All Share indeks jälgib kõiki Saudi börsil noteeritud ettevõtteid.",
-   "drivers": [
-    "Ettevõtete kasumid",
-    "Intressimäärad ja inflatsioon",
-    "Majandus- ja poliitika uudised"
-   ]
-  },
-  "bist-100": {
-   "about": "BIST 100 jälgib 100 suurimat ettevõtet Borsa Istanbulil.",
-   "drivers": [
-    "Ettevõtete kasumid",
-    "Intressimäärad ja inflatsioon",
-    "Majandus- ja poliitika uudised"
-   ]
-  },
-  "bovespa": {
-   "about": "Bovespa jälgib peamisi ettevõtteid Brasiilia B3 börsil.",
-   "drivers": [
-    "Ettevõtete kasumid",
-    "Intressimäärad ja inflatsioon",
-    "Majandus- ja poliitika uudised"
-   ]
-  },
-  "asx-200": {
-   "about": "ASX 200 jälgib 200 suurimat ettevõtet Austraalia börsil.",
-   "drivers": [
-    "Ettevõtete kasumid",
-    "Intressimäärad ja inflatsioon",
-    "Majandus- ja poliitika uudised"
-   ]
-  },
-  "tsx": {
-   "about": "S&P/TSX Composite jälgib peamisi ettevõtteid Toronto börsil.",
-   "drivers": [
-    "Ettevõtete kasumid",
-    "Intressimäärad ja inflatsioon",
-    "Majandus- ja poliitika uudised"
-   ]
-  },
-  "kospi": {
-   "about": "KOSPI jälgib kõiki Korea börsi lihtaktsiaid.",
-   "drivers": [
-    "Ettevõtete kasumid",
-    "Intressimäärad ja inflatsioon",
-    "Majandus- ja poliitika uudised"
-   ]
-  },
-  "euro-stoxx-50": {
-   "about": "Euro Stoxx 50 jälgib 50 suurt euroala ettevõtet.",
-   "drivers": [
-    "Ettevõtete kasumid",
-    "Intressimäärad ja inflatsioon",
-    "Majandus- ja poliitika uudised"
-   ]
+  "content": {
+    "gold": {
+      "about": "Kuld on kõige laiemalt hoitav väärismetall ja traditsiooniline väärtuse säilitaja. Selle hinda noteeritakse kogu maailmas troiuntsi kohta ja paljudel kohalikel turgudel grammi või tola kohta ning ehteid müüakse karaatides 10K kuni 24K.",
+      "drivers": [
+        "Intressimäärad ja USA dollar",
+        "Inflatsioon ning majanduslik või poliitiline ebakindlus",
+        "Keskpankade ostud ja investeerimisnõudlus"
+      ],
+      "uses": [
+        "Ehted ja kingitused",
+        "Investeerimiskangid ja -mündid",
+        "Elektroonika ja hambaravi"
+      ]
+    },
+    "silver": {
+      "about": "Hõbe on nii väärismetall kui ka tööstusmetall. Seda hinnastatakse troiuntsi kohta ja müüakse kangide, müntide ja ehtetena proovidega nagu 999, 925 ja 800.",
+      "drivers": [
+        "Tööstuslik nõudlus päikesepaneelidest ja elektroonikast",
+        "Kulla hind ja USA dollar",
+        "Investeerimisnõudlus kangide ja müntide järele"
+      ],
+      "uses": [
+        "Ehted ja hõbeesemed",
+        "Päikesepaneelid ja elektroonika",
+        "Investeerimiskangid ja -mündid"
+      ]
+    },
+    "platinum": {
+      "about": "Plaatina on haruldane, tihe väärismetall, mis on paljudel perioodidel kaalu järgi kullast väärtuslikum. Seda hinnastatakse troiuntsi kohta.",
+      "drivers": [
+        "Nõudlus autode katalüsaatoritest",
+        "Kaevanduste pakkumine, peamiselt Lõuna-Aafrikast ja Venemaalt",
+        "Investeerimisnõudlus ja kulla hind"
+      ],
+      "uses": [
+        "Katalüsaatorid",
+        "Ehted",
+        "Keemiatööstus ja vesinikutehnoloogia"
+      ]
+    },
+    "palladium": {
+      "about": "Pallaadium on haruldane väärismetall, mida kasutatakse peamiselt bensiiniautode katalüsaatorites. Seda hinnastatakse troiuntsi kohta.",
+      "drivers": [
+        "Autotootmine ja heitgaasieeskirjad",
+        "Kaevanduste pakkumine Venemaalt ja Lõuna-Aafrikast",
+        "Asendamine plaatinaga"
+      ],
+      "uses": [
+        "Katalüsaatorid",
+        "Elektroonika",
+        "Hambaravi ja ehted"
+      ]
+    },
+    "copper": {
+      "about": "Vask on etalontööstusmetall. Selle hinda noteeritakse tonni kohta ja seda jälgitakse maailma majanduse tervise märgina.",
+      "drivers": [
+        "Ehituse ja tootmise nõudlus, eriti Hiinas",
+        "Kaevanduste pakkumine ja varud",
+        "USA dollar ja kaubanduspoliitika"
+      ],
+      "uses": [
+        "Elektrijuhtmed ja elektrivõrgud",
+        "Ehitus ja torustik",
+        "Elektrisõidukid ja taastuvenergia"
+      ]
+    },
+    "aluminum": {
+      "about": "Alumiinium on kerge, laialdaselt kasutatav metall, mida toodetakse boksiidist suurte elektrikogustega. Selle hinda noteeritakse tonni kohta.",
+      "drivers": [
+        "Sulatamise energiakulud",
+        "Nõudlus autodest, pakenditest ja ehitusest",
+        "Tootmine Hiinas ja kaubandustariifid"
+      ],
+      "uses": [
+        "Pakendid ja purgid",
+        "Autod ja lennukid",
+        "Ehitus"
+      ]
+    },
+    "nickel": {
+      "about": "Nikkel on metall, mida kasutatakse roostevaba terase ja akude valmistamiseks. Selle hinda noteeritakse tonni kohta Londoni metallibörsil.",
+      "drivers": [
+        "Roostevaba terase nõudlus",
+        "Elektrisõidukite akude nõudlus",
+        "Pakkumine Indoneesiast ja Filipiinidelt"
+      ],
+      "uses": [
+        "Roostevaba teras",
+        "Akud",
+        "Sulamid"
+      ]
+    },
+    "zinc": {
+      "about": "Tsinki kasutatakse peamiselt terase tsinkimiseks rooste vastu. Selle hinda noteeritakse tonni kohta.",
+      "drivers": [
+        "Terase ja ehituse nõudlus",
+        "Kaevanduste pakkumine ja sulatusahjude toodang",
+        "Energiahinnad Euroopas ja Hiinas"
+      ],
+      "uses": [
+        "Terase tsinkimine",
+        "Messing ja sulamid",
+        "Akud"
+      ]
+    },
+    "lead": {
+      "about": "Plii on tihe metall, mida kasutatakse peamiselt sõidukite akudes. Selle hinda noteeritakse tonni kohta.",
+      "drivers": [
+        "Autode ja akude nõudlus",
+        "Ringlussevõtu pakkumine",
+        "Kaevanduste toodang ja keskkonnaeeskirjad"
+      ],
+      "uses": [
+        "Sõidukite akud",
+        "Kiirguskaitse",
+        "Kaablid ja sulamid"
+      ]
+    },
+    "tin": {
+      "about": "Tina on haruldane metall, mida kasutatakse peamiselt elektroonika joodisena. Selle hinda noteeritakse tonni kohta.",
+      "drivers": [
+        "Elektroonika ja kiipide nõudlus",
+        "Kaevanduste pakkumine Indoneesiast, Myanmarist ja Peruust",
+        "Varud ja kaubanduseeskirjad"
+      ],
+      "uses": [
+        "Elektroonika joodis",
+        "Toidupurgid",
+        "Kemikaalid"
+      ]
+    },
+    "cobalt": {
+      "about": "Koobalt on akumetall, mida kaevandatakse peamiselt Kongo Demokraatlikus Vabariigis. Selle hinda noteeritakse tonni kohta.",
+      "drivers": [
+        "Elektrisõidukite ja akude nõudlus",
+        "Kongo kaevanduste pakkumine ja ekspordieeskirjad",
+        "Akukeemia muutused"
+      ],
+      "uses": [
+        "Akud",
+        "Supersulamid",
+        "Magnetid"
+      ]
+    },
+    "lithium": {
+      "about": "Liitiumkarbonaat on laetavate akude peamine tooraine. Näidatud hind on akukvaliteediga karbonaadi hind Hiinas, ümber arvutatud USA dollaritesse tonni kohta.",
+      "drivers": [
+        "Elektrisõidukite müük",
+        "Uute kaevanduste ja rafineerimistehaste pakkumine",
+        "Valitsuse akupoliitika"
+      ],
+      "uses": [
+        "Elektrisõidukite akud",
+        "Telefonid ja sülearvutid",
+        "Energia salvestamine"
+      ]
+    },
+    "uranium": {
+      "about": "Uraan on tuumaelektrijaamade kütus. Selle hinda noteeritakse USA dollarites U3O8 naela kohta.",
+      "drivers": [
+        "Tuumaelektrijaamade taaskäivitamised ja uued reaktorid",
+        "Kaevanduste toodang, peamiselt Kasahstanist ja Kanadast",
+        "Valitsuse varude kogumine ja sanktsioonid"
+      ],
+      "uses": [
+        "Tuumaenergia",
+        "Meditsiinilised isotoobid"
+      ]
+    },
+    "iron-ore": {
+      "about": "Rauamaak on terase peamine tooraine. Näidatud hind on 62% rauasisaldusega, tarnituna Hiinasse, tonni kohta.",
+      "drivers": [
+        "Hiina terasetoodang",
+        "Pakkumine Austraaliast ja Brasiiliast",
+        "Kinnisvara- ja taristukulud"
+      ],
+      "uses": [
+        "Terase tootmine"
+      ]
+    },
+    "steel": {
+      "about": "Teras on raua sulam, mida kasutatakse peaaegu igas tööstusharus. Näidatud hind on terasarmatuuri hind Hiinas, ümber arvutatud USA dollaritesse tonni kohta.",
+      "drivers": [
+        "Ehituse nõudlus",
+        "Rauamaagi ja koksisöe kulud",
+        "Valitsuse tootmispiirangud"
+      ],
+      "uses": [
+        "Hooned ja sillad",
+        "Autod ja masinad"
+      ]
+    },
+    "steel-hrc": {
+      "about": "Kuumvaltsitud terasrull on lame terastoode, mida kasutatakse tootmises. Näidatud hind on USA Kesk-Lääne tarne kohta tonni kohta.",
+      "drivers": [
+        "USA nõudlus autodest ja ehitusest",
+        "Imporditariifid ja konkurents",
+        "Tooraine- ja energiakulud"
+      ],
+      "uses": [
+        "Autod ja kodumasinad",
+        "Torud ja ehitus"
+      ]
+    },
+    "lumber": {
+      "about": "Saematerjali futuurid jälgivad majade ehitamiseks kasutatava okaspuidu hinda, noteerituna 1000 lauajala kohta.",
+      "drivers": [
+        "Elamuehituse alustamised ja hüpoteegimäärad",
+        "Saekaatrite toodang ja metsatulekahjud",
+        "Kaubandustollid USA ja Kanada vahel"
+      ],
+      "uses": [
+        "Majade karkassid",
+        "Mööbel ja pakendid"
+      ]
+    },
+    "wti-oil": {
+      "about": "WTI on USA toornafta etaloon, noteerituna barreli kohta ja tarnituna Cushingisse Oklahomas.",
+      "drivers": [
+        "OPECi ja USA tootmisotsused",
+        "Maailma majanduskasv",
+        "Varud, geopoliitika ja USA dollar"
+      ],
+      "uses": [
+        "Bensiin, diislikütus ja reaktiivkütus",
+        "Plastid ja kemikaalid"
+      ]
+    },
+    "brent-oil": {
+      "about": "Brent on maailma toornafta etaloon, noteerituna barreli kohta, ja selle järgi hinnastatakse enamik väljaspool USA-d kaubeldavat naftat.",
+      "drivers": [
+        "OPEC+ tootmisotsused",
+        "Maailma nõudlus, eriti Hiinast ja Indiast",
+        "Konfliktid ja sanktsioonid tootmispiirkondades"
+      ],
+      "uses": [
+        "Bensiin, diislikütus ja reaktiivkütus",
+        "Plastid ja kemikaalid"
+      ]
+    },
+    "natural-gas": {
+      "about": "Maagaasi noteeritakse siin USA Henry Hubi hinnana MMBtu kohta. Seda kasutatakse kütteks, elektri tootmiseks ja tööstuses.",
+      "drivers": [
+        "Ilm ja küttevajadus",
+        "Varude tasemed ja tootmine",
+        "Veeldatud maagaasi eksport"
+      ],
+      "uses": [
+        "Elektri tootmine",
+        "Kodude kütmine ja toiduvalmistamine",
+        "Väetised ja kemikaalid"
+      ]
+    },
+    "gasoline": {
+      "about": "Bensiini futuurid jälgivad bensiini hulgihindu USA dollarites galloni kohta.",
+      "drivers": [
+        "Toornafta hind",
+        "Rafineerimistehaste toodang ja sõiduhooaeg",
+        "Varud ja eeskirjad"
+      ],
+      "uses": [
+        "Autokütus"
+      ]
+    },
+    "heating-oil": {
+      "about": "Kütteõli futuurid jälgivad diislikütuse ja kütuse hulgihindu USA dollarites galloni kohta.",
+      "drivers": [
+        "Toornafta hind",
+        "Talvine ilm",
+        "Diislikütuse nõudlus veokitest ja tööstusest"
+      ],
+      "uses": [
+        "Kodude kütmine",
+        "Diislikütus"
+      ]
+    },
+    "wheat": {
+      "about": "Nisu on üks maailma peamisi toiduteravilju. Hinda noteeritakse buššeli kohta Chicago börsil.",
+      "drivers": [
+        "Ilm peamistes kasvatuspiirkondades",
+        "Eksport Venemaalt, Ukrainast, USA-st ja EL-ist",
+        "Varud, energiahinnad ja USA dollar"
+      ],
+      "uses": [
+        "Leib, pasta ja jahu",
+        "Loomasööt"
+      ]
+    },
+    "corn": {
+      "about": "Mais on peamine toidu- ja söödateravili ning etanooli allikas. Hinda noteeritakse buššeli kohta Chicago börsil.",
+      "drivers": [
+        "USA ja Brasiilia saagid",
+        "Nõudlus etanooli ja loomasööda järele",
+        "Ilm ja eksport"
+      ],
+      "uses": [
+        "Loomasööt",
+        "Etanoolkütus",
+        "Toit ja siirupid"
+      ]
+    },
+    "soybeans": {
+      "about": "Sojaoad töödeldakse õliks ja jahuks. Hinda noteeritakse buššeli kohta Chicago börsil.",
+      "drivers": [
+        "USA, Brasiilia ja Argentiina saagid",
+        "Hiina impordinõudlus",
+        "Biokütuste poliitika"
+      ],
+      "uses": [
+        "Toiduõli",
+        "Loomasööt",
+        "Biodiislikütus"
+      ]
+    },
+    "rice": {
+      "about": "Töötlemata riis on põhitoit miljarditele inimestele. Hinda noteeritakse tsentneri kohta Chicago börsil.",
+      "drivers": [
+        "Mussoon- ja saagitingimused Aasias",
+        "India, Tai ja Vietnami ekspordieeskirjad",
+        "Varud ja toiduhinnad"
+      ],
+      "uses": [
+        "Toit"
+      ]
+    },
+    "sugar": {
+      "about": "Toorsuhkru futuurid jälgivad suhkru maailmahinda, noteerituna USA dollarites naela kohta.",
+      "drivers": [
+        "Brasiilia ja India suhkruroo saagid",
+        "Etanooli nõudlus Brasiilias",
+        "Ilm ja valuutad"
+      ],
+      "uses": [
+        "Toit ja joogid",
+        "Etanool"
+      ]
+    },
+    "coffee": {
+      "about": "Araabika kohvi futuurid jälgivad kohviubade maailmahinda, noteerituna USA dollarites naela kohta.",
+      "drivers": [
+        "Ilm Brasiilias ja Colombias",
+        "Varud ja eksport",
+        "Valuutad ja nõudlus"
+      ],
+      "uses": [
+        "Kohvijoogid"
+      ]
+    },
+    "cocoa": {
+      "about": "Kakao futuurid jälgivad kakaoubade hinda, noteerituna USA dollarites tonni kohta.",
+      "drivers": [
+        "Saagid Elevandiluurannikul ja Ghanas",
+        "Haigused ja ilm",
+        "Šokolaadi nõudlus"
+      ],
+      "uses": [
+        "Šokolaad ja maiustused",
+        "Kosmeetika"
+      ]
+    },
+    "cotton": {
+      "about": "Puuvilla futuurid jälgivad toorpuuvilla maailmahinda, noteerituna USA dollarites naela kohta.",
+      "drivers": [
+        "Ilm USA-s, Indias ja Hiinas",
+        "Tekstiili nõudlus",
+        "Naftahinnad ja valuutad"
+      ],
+      "uses": [
+        "Rõivad ja tekstiilid"
+      ]
+    },
+    "bitcoin": {
+      "about": "Bitcoin on esimene ja suurim krüptovaluuta. Sellega kaubeldakse börsidel ööpäevaringselt ja selle pakkumine on piiratud 21 miljoni mündiga.",
+      "drivers": [
+        "Investorite nõudlus ja ETF-i vood",
+        "Intressimäärad ja riskiisu",
+        "Reguleerimine ja uudised"
+      ]
+    },
+    "ethereum": {
+      "about": "Ethereum on nutikate lepingute ja rakenduste plokiahel ning selle münt eeter on suuruselt teine krüptovaluuta.",
+      "drivers": [
+        "Ethereumi rakenduste kasutamine",
+        "Võrgu uuendused ja tasud",
+        "Turu meeleolu"
+      ]
+    },
+    "bnb": {
+      "about": "BNB on BNB Chaini ja Binance'i börsi ökosüsteemi münt.",
+      "drivers": [
+        "Börsi aktiivsus ja tasud",
+        "Müntide põletamised",
+        "Reguleerimine"
+      ]
+    },
+    "xrp": {
+      "about": "XRP on krüptovaluuta, mida kasutatakse kiireteks rahvusvahelisteks makseteks XRP Ledgeris.",
+      "drivers": [
+        "Kohtu- ja regulatiivsed uudised",
+        "Pankade ja maksete partnerlused",
+        "Turu meeleolu"
+      ]
+    },
+    "solana": {
+      "about": "Solana on kiire plokiahel rakenduste ja maksete jaoks ning SOL on selle münt.",
+      "drivers": [
+        "Rakenduste ja müntide aktiivsus",
+        "Võrgu töökindlus",
+        "Turu meeleolu"
+      ]
+    },
+    "cardano": {
+      "about": "Cardano on panuse tõenduse (proof-of-stake) plokiahel ja ADA on selle münt.",
+      "drivers": [
+        "Arengu edenemine",
+        "Panustamine (staking)",
+        "Turu meeleolu"
+      ]
+    },
+    "dogecoin": {
+      "about": "Dogecoin algas naljamündina ja sai üheks enim kaubeldavaks krüptovaluutaks.",
+      "drivers": [
+        "Sotsiaalmeedia tähelepanu",
+        "Turu meeleolu",
+        "Maksete kasutuselevõtt"
+      ]
+    },
+    "tron": {
+      "about": "TRON on plokiahel, mida kasutatakse laialdaselt stabiilsete müntide ülekanneteks, ja TRX on selle münt.",
+      "drivers": [
+        "Stabiilsete müntide ülekannete aktiivsus",
+        "Võrgutasud",
+        "Turu meeleolu"
+      ]
+    },
+    "polkadot": {
+      "about": "Polkadot ühendab paljusid plokiahelaid ja DOT on selle münt.",
+      "drivers": [
+        "Võrgu areng",
+        "Panustamine (staking)",
+        "Turu meeleolu"
+      ]
+    },
+    "chainlink": {
+      "about": "Chainlink varustab plokiahelaid reaalse maailma andmetega ja LINK on selle münt.",
+      "drivers": [
+        "Teiste rakenduste kasutamine",
+        "Partnerlused",
+        "Turu meeleolu"
+      ]
+    },
+    "litecoin": {
+      "about": "Litecoin on üks vanimaid krüptovaluutasid, loodud Bitcoinist kiiremate maksete jaoks.",
+      "drivers": [
+        "Bitcoini hind",
+        "Maksete kasutuselevõtt",
+        "Turu meeleolu"
+      ]
+    },
+    "avalanche": {
+      "about": "Avalanche on kiire plokiahela platvorm ja AVAX on selle münt.",
+      "drivers": [
+        "Rakenduste aktiivsus",
+        "Võrgu uuendused",
+        "Turu meeleolu"
+      ]
+    },
+    "sp500": {
+      "about": "S&P 500 jälgib 500 suurimat USA ettevõtet ja on USA aktsiaturu peamine mõõdik.",
+      "drivers": [
+        "Ettevõtete kasumid",
+        "Intressimäärad ja inflatsioon",
+        "Majandus- ja poliitika uudised"
+      ]
+    },
+    "nasdaq": {
+      "about": "Nasdaq Composite jälgib tuhandeid Nasdaqil noteeritud aktsiaid, kus tehnoloogiaettevõtetel on suur kaal.",
+      "drivers": [
+        "Ettevõtete kasumid",
+        "Intressimäärad ja inflatsioon",
+        "Majandus- ja poliitika uudised"
+      ]
+    },
+    "dow-jones": {
+      "about": "Dow Jones Industrial Average jälgib 30 suurt USA ettevõtet.",
+      "drivers": [
+        "Ettevõtete kasumid",
+        "Intressimäärad ja inflatsioon",
+        "Majandus- ja poliitika uudised"
+      ]
+    },
+    "ftse-100": {
+      "about": "FTSE 100 jälgib 100 suurimat Londonis noteeritud ettevõtet.",
+      "drivers": [
+        "Ettevõtete kasumid",
+        "Intressimäärad ja inflatsioon",
+        "Majandus- ja poliitika uudised"
+      ]
+    },
+    "dax": {
+      "about": "DAX jälgib 40 suurt Saksa ettevõtet, mis on noteeritud Frankfurdis.",
+      "drivers": [
+        "Ettevõtete kasumid",
+        "Intressimäärad ja inflatsioon",
+        "Majandus- ja poliitika uudised"
+      ]
+    },
+    "cac-40": {
+      "about": "CAC 40 jälgib 40 suurt ettevõtet, mis on noteeritud Pariisis.",
+      "drivers": [
+        "Ettevõtete kasumid",
+        "Intressimäärad ja inflatsioon",
+        "Majandus- ja poliitika uudised"
+      ]
+    },
+    "nikkei-225": {
+      "about": "Nikkei 225 jälgib 225 suurt ettevõtet, mis on noteeritud Tokyos.",
+      "drivers": [
+        "Ettevõtete kasumid",
+        "Intressimäärad ja inflatsioon",
+        "Majandus- ja poliitika uudised"
+      ]
+    },
+    "hang-seng": {
+      "about": "Hang Sengi indeks jälgib suurimaid Hongkongis noteeritud ettevõtteid.",
+      "drivers": [
+        "Ettevõtete kasumid",
+        "Intressimäärad ja inflatsioon",
+        "Majandus- ja poliitika uudised"
+      ]
+    },
+    "shanghai": {
+      "about": "Shanghai Composite jälgib kõiki Shanghai börsil noteeritud aktsiaid.",
+      "drivers": [
+        "Ettevõtete kasumid",
+        "Intressimäärad ja inflatsioon",
+        "Majandus- ja poliitika uudised"
+      ]
+    },
+    "nifty-50": {
+      "about": "Nifty 50 jälgib 50 suurt ettevõtet India riiklikul börsil.",
+      "drivers": [
+        "Ettevõtete kasumid",
+        "Intressimäärad ja inflatsioon",
+        "Majandus- ja poliitika uudised"
+      ]
+    },
+    "sensex": {
+      "about": "Sensex jälgib 30 suurt ettevõtet Bombay börsil.",
+      "drivers": [
+        "Ettevõtete kasumid",
+        "Intressimäärad ja inflatsioon",
+        "Majandus- ja poliitika uudised"
+      ]
+    },
+    "egx30": {
+      "about": "EGX 30 jälgib 30 kõige aktiivsemat ettevõtet Egiptuse börsil.",
+      "drivers": [
+        "Ettevõtete kasumid",
+        "Intressimäärad ja inflatsioon",
+        "Majandus- ja poliitika uudised"
+      ]
+    },
+    "tasi": {
+      "about": "Tadawul All Share indeks jälgib kõiki Saudi börsil noteeritud ettevõtteid.",
+      "drivers": [
+        "Ettevõtete kasumid",
+        "Intressimäärad ja inflatsioon",
+        "Majandus- ja poliitika uudised"
+      ]
+    },
+    "bist-100": {
+      "about": "BIST 100 jälgib 100 suurimat ettevõtet Borsa Istanbulil.",
+      "drivers": [
+        "Ettevõtete kasumid",
+        "Intressimäärad ja inflatsioon",
+        "Majandus- ja poliitika uudised"
+      ]
+    },
+    "bovespa": {
+      "about": "Bovespa jälgib peamisi ettevõtteid Brasiilia B3 börsil.",
+      "drivers": [
+        "Ettevõtete kasumid",
+        "Intressimäärad ja inflatsioon",
+        "Majandus- ja poliitika uudised"
+      ]
+    },
+    "asx-200": {
+      "about": "ASX 200 jälgib 200 suurimat ettevõtet Austraalia börsil.",
+      "drivers": [
+        "Ettevõtete kasumid",
+        "Intressimäärad ja inflatsioon",
+        "Majandus- ja poliitika uudised"
+      ]
+    },
+    "tsx": {
+      "about": "S&P/TSX Composite jälgib peamisi ettevõtteid Toronto börsil.",
+      "drivers": [
+        "Ettevõtete kasumid",
+        "Intressimäärad ja inflatsioon",
+        "Majandus- ja poliitika uudised"
+      ]
+    },
+    "kospi": {
+      "about": "KOSPI jälgib kõiki Korea börsi lihtaktsiaid.",
+      "drivers": [
+        "Ettevõtete kasumid",
+        "Intressimäärad ja inflatsioon",
+        "Majandus- ja poliitika uudised"
+      ]
+    },
+    "euro-stoxx-50": {
+      "about": "Euro Stoxx 50 jälgib 50 suurt euroala ettevõtet.",
+      "drivers": [
+        "Ettevõtete kasumid",
+        "Intressimäärad ja inflatsioon",
+        "Majandus- ja poliitika uudised"
+      ]
+    }
   }
- }
 }
