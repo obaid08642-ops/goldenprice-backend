@@ -5,10 +5,14 @@ import { getData } from "../lib/api";
 import { url, pageExists } from "../lib/paths";
 import { COMPARISONS } from "../data/comparisons";
 import { CITY_COUNTRIES, cityList, cityLangs, cityDate } from "../data/cities";
-export function getStaticPaths() { return LANG_CODES.map((lang) => ({ params: { lang } })); }
-export async function GET({ site, params }: { site?: URL; params: { lang: string } }) {
-  const base = (site?.toString() ?? "").replace(/\/$/, "");
-  const lang = params.lang as any;
+import { SITEMAP_CHUNKS, sitemapChunkIds } from "../lib/sitemap-chunks";
+// Chunked sitemap children (see lib/sitemap-chunks.ts): the route param
+// keeps its historical name but now carries the chunk id ("1".."4"), so
+// this file emits /sitemap-1.xml … /sitemap-4.xml instead of one file per
+// language. Entry generation per language is unchanged; entries are
+// concatenated in LANG_CODES order and sliced into equal chunks.
+export function getStaticPaths() { return sitemapChunkIds().map((lang) => ({ params: { lang } })); }
+export async function GET({ params }: { params: { lang: string } }) {
   const data = await getData();
   const has = (a: { sym: string }) => data.items[a.sym]?.price != null;
   const slugs = ["", "gold", "rates", "calculators", "compare", "costs", "coins", ...CORE.filter((a) => a.slug !== "gold" && has(a)).map((a) => a.slug)];
@@ -27,6 +31,7 @@ export async function GET({ site, params }: { site?: URL; params: { lang: string
     return (a && dayOf(data.items[a.sym]?.t)) || dataDay;
   };
   const lm = (d: string) => (d ? `<lastmod>${d}</lastmod>` : "");
+  const entriesFor = (lang: any): string[] => {
   const out: string[] = [];
   // Host rule (S5 audit fix): a sitemap file lists only URLs whose
   // canonical host is THIS build's host. English's canonical host is the
@@ -76,5 +81,11 @@ export async function GET({ site, params }: { site?: URL; params: { lang: string
   // tree, where Phase 4 merges ahead of this change (phase merge order).
   const extra = [`/${lang}/developers/`, `/${lang}/my-gold/`, ...["about", "terms", "privacy", "disclaimer", "cookies", "contact", "methodology"].map((p) => `/${lang}/${p}/`), ...cmpExtra, ...delExtra, ...svcExtra, ...ptnExtra];
   if (ownHost) for (const e of extra) out.push(`<url><loc>${absLangUrl(lang, e)}</loc></url>`);
-  return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${out.join("")}</urlset>`, { headers: { "Content-Type": "application/xml" } });
+  return out;
+  };
+  const all = LANG_CODES.flatMap((l) => entriesFor(l));
+  const per = Math.ceil(all.length / SITEMAP_CHUNKS);
+  const i = Number(params.lang) - 1;
+  const slice = all.slice(i * per, (i + 1) * per);
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${slice.join("")}</urlset>`, { headers: { "Content-Type": "application/xml" } });
 }
