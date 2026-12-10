@@ -102,6 +102,8 @@ ok("buildBriefTexts renders AR + EN and refuses missing prices", () => {
   assert.ok(b && b.ar.includes("عيار 24") && b.ar.includes("مصر"), "AR bulletin has karat rows");
   assert.ok(b.en.includes("24K") && b.en.includes("Egypt"), "EN bulletin has karat rows");
   assert.ok(b.ar.includes("BTC"), "top mover line present");
+  assert.ok(b.ar.includes("/ar/eg/gold/?utm_source=telegram&utm_medium=social&utm_campaign=daily-brief"), "AR brief link carries the UTM triple");
+  assert.ok(b.en.includes("/en/eg/gold/?utm_source=telegram&utm_medium=social&utm_campaign=daily-brief"), "EN brief link carries the UTM triple");
   const noSilver = buildBriefTexts({ overview: { items: { GOLD: { price: 2654.3 }, SILVER: { price: null } } }, rates: RATES });
   assert.equal(noSilver, null);
 });

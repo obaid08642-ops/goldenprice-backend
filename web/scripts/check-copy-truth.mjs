@@ -2,7 +2,10 @@
 // match the measured product (157 asset slugs; 97 languages = 50 main
 // dicts + 47 world-only; 166 currencies = the live /api/rates feed keys,
 // USD included — 149 country currencies from countries.ts plus 17
-// feed-only codes such as CLF/CNH/XDR; verified 2026-12-10). The old figures (164 assets / 51 languages, incl. Arabic
+// feed-only codes such as CLF/CNH/XDR; verified 2026-12-10; 198 local-
+// retail countries = web/src/data/retail/[A-Z][A-Z].json count, the
+// folder's 199th entry being the _sources directory — the stale 188/199
+// retail figures survived in comparisons.ts until 2026-12-10). The old figures (164 assets / 51 languages, incl. Arabic
 // forms) survived in the share card, comparison pages and partners page
 // long after the catalogue was deduplicated and the world host shipped;
 // this gate fails the build if they reappear in shipped copy.
@@ -28,6 +31,14 @@ const STALE = [
   /\b(149|164|165|167|184|188|199|215)[-\s]currencies\b/i,
   /(149|164|165|167|184|188|199|215)\s*عملة/,
   /(١٤٩|١٦٤|١٦٥|١٦٧|١٨٤|١٨٨|١٩٩|٢١٥)\s*عملة/,
+  // Wrong local-retail country counts for our own dataset (198 measured;
+  // a competitor genuinely covering 188/199 countries must be reworded,
+  // e.g. spelled out, rather than weakening this guard).
+  /\b(188|199)[-\s]countries\b/i,
+  /(188|199)\s*دولة/,
+  /(١٨٨|١٩٩)\s*دولة/,
+  /retail data for (188|199)\b/i,
+  /بيانات تجزئة لـ(188|199)\b/,
 ];
 const TEXT_EXT = new Set([".astro", ".ts", ".js", ".mjs", ".json", ".md", ".txt", ".html"]);
 
