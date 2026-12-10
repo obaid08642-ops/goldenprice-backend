@@ -1,7 +1,7 @@
 // API clients: request + manual approval (free), payment-activated paid plans, scopes, rate limits, /v1 endpoints, admin endpoints.
 // Nothing is activated without either an admin approval (free) or a verified payment webhook (paid).
 import crypto from "node:crypto";
-import { sql, dailyHistory, recordApiHit, recordApiBytes } from "./db.js";
+import { sql, dailyHistory, recordApiHit, recordApiBytes, pendingApiUsage } from "./db.js";
 import { PLANS, KINDS, validateScopes, inScope, CREDIT_COSTS, creditCostFor, effectiveLimits, PLAN_CREDIT_EFFECTIVE_AT } from "./plans.js";
 import { checkCaps, pruneWindow, windowSum, gzipJson } from "./api-limits.js";
 import { TOOL_DEFS, validateArgs, searchCatalog, convertCurrencyAmount, convertQuantity, convertCatalogQuantity, priceInUnit, compareRows, sourceDescriptor, freshnessDescriptor, registryDescriptor } from "./mcp-tools.js";
@@ -169,7 +169,14 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     const key = String(req.headers["x-api-key"] || "");
     if (!/^gp_[0-9a-f]{36}$/.test(key)) return res.status(401).json({ error: "missing or invalid x-api-key" });
     let c = keyCache.get(key);
-    if (!c || Date.now() - c.t > 60000) {
+    // 15-minute key snapshot (database cadence): admin approve/reject/
+    // disable/payment clear this cache in-process, and expiry is checked
+    // against the cached row on every request, so the longer TTL only
+    // delays seeing out-of-band database edits. Per-request API usage
+    // (hits + weighted credits + response bytes) is batched in db.js;
+    // pendingApiUsage keeps the re-based counters exact. approved_at is
+    // part of the snapshot: effectiveLimits needs it for grandfathering.
+    if (!c || Date.now() - c.t > 15 * 60 * 1000) {
       const r = sql ? await sql`SELECT id, plan, scopes, status, expires_at, approved_at FROM api_clients WHERE api_key = ${key}`.catch(() => []) : [];
       const row = r[0] || null;
       // Day/month credit + byte totals are enforced in memory but re-based
@@ -179,6 +186,16 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
       if (row && sql) {
         const h = await sql`SELECT COALESCE(sum(credits) FILTER (WHERE day = CURRENT_DATE), 0)::bigint AS d, COALESCE(sum(credits), 0)::bigint AS m, COALESCE(sum(bytes), 0)::bigint AS b FROM api_hits WHERE client_id = ${row.id} AND day >= date_trunc('month', CURRENT_DATE)::date`.catch(() => []);
         if (h.length) { dayBase = Number(h[0].d); monthBase = Number(h[0].m); bytesBase = Number(h[0].b); }
+      }
+      if (row) {
+        // Queued-but-unflushed usage is not in api_hits yet: add it back
+        // (credits for the day/month caps, bytes for the bandwidth cap)
+        // or batching would undercount until the next window flush.
+        const today = new Date().toISOString().slice(0, 10);
+        dayBase += pendingApiUsage(row.id, today).credits;
+        const monthPending = pendingApiUsage(row.id, today.slice(0, 8) + "01");
+        monthBase += monthPending.credits;
+        bytesBase += monthPending.bytes;
       }
       c = { t: Date.now(), row, dayBase, monthBase, bytesBase }; keyCache.set(key, c);
       dayMem.set(key, 0); monthMem.set(key, 0); bytesMem.set(key, 0);
