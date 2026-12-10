@@ -45,12 +45,12 @@ const errs = []; const now = Date.now();
 const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 // space-thousands forms (allowance 4 above): exact digits, space/NBSP/narrow-NBSP grouping only
 const spaceForms = (v) => { const [i, d] = String(v).split("."); if (i.length < 4) return []; const g = i.replace(/\B(?=(\d{3})+(?!\d))/g, " "); return [" ", "\u00a0", "\u202f"].flatMap((sp) => { const b = g.replaceAll(" ", sp); return d ? [`${b}.${d}`, `${b},${d}`] : [b, `${b},0`, `${b}.0`]; }); };
-const numIn = (q, v) => { const f = [String(v), Number(v).toFixed(1), Number(v).toFixed(2), Number(v).toFixed(3), Number(v).toLocaleString("en"), String(v).replace(".", ",")]; if (Number.isInteger(v) && v >= 1000) f.push(v.toLocaleString("de-DE")); return f.some((x) => q.includes(x)) || spaceForms(v).some((x) => new RegExp(`(^|[^0-9])${escRe(x)}(?![0-9]|[.,][0-9])`).test(q)); };
+const numIn = (q, v) => { const f = [String(v), Number(v).toFixed(1), Number(v).toFixed(2), Number(v).toFixed(3), Number(v).toLocaleString("en"), String(v).replace(".", ",")]; if (v >= 1000) f.push(v.toLocaleString("de-DE"), v.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })); return f.some((x) => q.includes(x)) || spaceForms(v).some((x) => new RegExp(`(^|[^0-9])${escRe(x)}(?![0-9]|[.,][0-9])`).test(q)); };
 // denomination evidence (allowance 1 above): the printed subunit figure must be a standalone number
 // in the quote, accompanied by the subunit name for the row's currency
-const SUBUNIT_WORD = { KWD: ["fils"], JOD: ["fils"], OMR: ["baisa", "bzs"], BHD: ["fils"], TND: ["millimes"], BMD: ["cents?", "¢"], SBD: ["cents?"] };
+const SUBUNIT_WORD = { KWD: ["fils"], JOD: ["fils", "فلس"], OMR: ["baisa", "bzs"], BHD: ["fils"], TND: ["millimes"], BMD: ["cents?", "¢"], SBD: ["cents?"], EGP: ["piastres?", "قرش"], SAR: ["halalas?", "هللة"], AED: ["fils"], QAR: ["dirhams?"], MAD: ["centimes?"], ZAR: ["cents?", "c\\b"], DZD: ["centimes?", "cDA"] };
 const subunitWordIn = (q, words) => words.some((w) => /[A-Za-z]/.test(w) ? new RegExp(`\\b${w}\\b`, "i").test(q) : q.includes(w));
-const denomIn = (q, v, x) => { const words = SUBUNIT_WORD[x.cur]; if (!words) return false; if (x.subunit === 1000) { const n = v * 1000; if (Math.abs(n - Math.round(n)) > 1e-9) return false; const num = new RegExp(`(^|[^0-9])${Math.round(n)}([^0-9]|$)`); return num.test(q) && subunitWordIn(q, words); } if (x.subunit === 100) { const n = v * 100; if (Math.abs(n * 100 - Math.round(n * 100)) > 1e-6) return false; const printed = String(Number(n.toFixed(2))); const [pi, pd] = printed.split("."); const num = new RegExp(`(?<![0-9.])${pi}${pd ? ` ?\\.${pd}` : ""}(?![0-9])`); return num.test(q) && subunitWordIn(q, words); } return false; };
+const denomIn = (q, v, x) => { const words = SUBUNIT_WORD[x.cur]; if (!words) return false; if (x.subunit === 1000) { const n = v * 1000; if (Math.abs(n - Math.round(n)) > 1e-9) return false; const num = new RegExp(`(^|[^0-9])${Math.round(n)}([^0-9]|$)`); return num.test(q) && subunitWordIn(q, words); } if (x.subunit === 100) { const n = v * 100; if (Math.abs(n * 100 - Math.round(n * 100)) > 1e-6) return false; const printed = String(Number(n.toFixed(2))); const [pi, pd] = printed.split("."); const num = new RegExp(`(?<![0-9.])${pi}${pd ? ` ?[.,]${pd}` : ""}(?![0-9])`); return num.test(q) && subunitWordIn(q, words); } return false; };
 const days = (d) => (now - new Date(d).getTime()) / 864e5;
 // gallon denomination evidence (allowance 3 above): extract the printed figures from the quote
 // (decimal comma/dot and thousands-grouped forms) and require an exact conversion match
@@ -59,12 +59,12 @@ const printedNumbers = (q) => { const toks = q.match(/(?<![0-9])[0-9]{1,3}(?:[ \
 const gallonIn = (q, v, x) => { const litres = GALLON_LITRES[x.quoted_unit]; if (!litres) return false; const word = x.quoted_unit === "imperial_gallon" ? /(?<![A-Za-zÀ-ÿ])(gallons?|IG)(?![A-Za-zÀ-ÿ])/ : /(?<![A-Za-zÀ-ÿ])(gal[oó]n(es)?|gallons?)(?![A-Za-zÀ-ÿ])/i; if (!word.test(q)) return false; const dec = String(v).includes(".") ? String(v).split(".")[1].length : 0; const tol = 0.5 * 10 ** -dec + 1e-9; return printedNumbers(q).some((n) => Math.abs(n / litres - v) <= tol); };
 for (const [cc, e] of Object.entries(data)) {
   if (!/^[A-Z]{2}$/.test(cc)) { errs.push(`${cc}: bad country code`); continue; }
-  for (const k of ["fuel", "electricity"]) {
+  for (const k of ["fuel", "electricity", "water", "lpg_cylinder"]) {
     const x = e[k]; if (!x) continue;
     const when = x.date || x.period;
     if (!/^https:\/\//.test(x.url || "") || BLOCK.test(x.url)) errs.push(`${cc}.${k}: url must be an official https page (not an aggregator): ${x.url}`);
     if (typeof x.quote !== "string" || x.quote.length < 20) errs.push(`${cc}.${k}: quote (verbatim sentence from the page, 20+ chars) is required`);
-    else { const vals = k === "fuel" ? ["petrol95", "diesel", "lpg"].filter((f) => x[f] != null).map((f) => x[f]) : [x.kwh]; for (const v of vals) if (!numIn(x.quote, v) && !(k === "fuel" && (denomIn(x.quote, v, x) || gallonIn(x.quote, v, x)))) errs.push(`${cc}.${k}: the quote does not contain the number ${v}`); }
+    else { const vals = k === "fuel" ? ["petrol95", "diesel", "lpg"].filter((f) => x[f] != null).map((f) => x[f]) : k === "electricity" ? [x.kwh] : k === "water" ? [x.m3] : [x.price]; for (const v of vals) if (!numIn(x.quote, v) && !(denomIn(x.quote, v, x) || (k === "fuel" && gallonIn(x.quote, v, x)))) errs.push(`${cc}.${k}: the quote does not contain the number ${v}`); }
     if (/\b(report|reports|reported|news|wire|according to)\b/i.test(x.src || "")) errs.push(`${cc}.${k}: src must name the official body that publishes the figure, not a report about it`);
     if (!x.src || BLOCK.test(x.src)) errs.push(`${cc}.${k}: src name missing or an aggregator`);
     if (x.subunit != null && x.subunit !== 1000 && x.subunit !== 100) errs.push(`${cc}.${k}: subunit must be 100 or 1000 when declared`);
@@ -73,7 +73,9 @@ for (const [cc, e] of Object.entries(data)) {
     if (!/^\d{4}-\d{2}(-\d{2})?/.test(when || "") || days(when.length === 7 ? when + "-28" : when) > 550 || days(when.length === 7 ? when + "-28" : when) < -2) errs.push(`${cc}.${k}: date must be within the last 18 months`);
     if (!fx.rates[x.cur] && x.cur !== "USD") errs.push(`${cc}.${k}: unknown currency ${x.cur}`);
     if (k === "fuel") for (const f of ["petrol95", "diesel", "lpg"]) if (x[f] != null) { const u = usd(x[f], x.cur); const subFloor = u > 0 && u <= 0.05 && x.floor_exception === "administered"; if (!((u > 0.05 || subFloor) && u < 4)) errs.push(`${cc}.fuel.${f}: ${x[f]} ${x.cur}/litre = ${u.toFixed(2)} USD is implausible (per litre, not per gallon)`); }
-    if (k === "electricity") { const u = usd(x.kwh, x.cur); if (!(u > 0.005 && u < 1)) errs.push(`${cc}.electricity: ${x.kwh} ${x.cur}/kWh = ${u.toFixed(3)} USD is implausible`); }
+    if (k === "electricity") { const u = usd(x.kwh, x.cur); const subFloor = u > 0 && u <= 0.005 && x.floor_exception === "administered"; if (!((u > 0.005 || subFloor) && u < 1)) errs.push(`${cc}.electricity: ${x.kwh} ${x.cur}/kWh = ${u.toFixed(3)} USD is implausible`); }
+    if (k === "water") { const u = usd(x.m3, x.cur); const subFloor = u > 0 && u <= 0.005 && x.floor_exception === "administered"; if (!((u > 0.005 || subFloor) && u < 10)) errs.push(`${cc}.water: ${x.m3} ${x.cur}/m3 = ${u.toFixed(3)} USD is implausible`); }
+    if (k === "lpg_cylinder") { if (!(x.kg > 0 && x.kg <= 50)) errs.push(`${cc}.lpg_cylinder: kg ${x.kg} is implausible`); else if (!numIn(x.quote, x.kg) && !String(x.src).includes(String(x.kg))) errs.push(`${cc}.lpg_cylinder: cylinder size ${x.kg} kg not evidenced in quote or src`); const u = usd(x.price / x.kg, x.cur); const subFloor = u > 0 && u <= 0.05 && x.floor_exception === "administered"; if (!((u > 0.05 || subFloor) && u < 5)) errs.push(`${cc}.lpg_cylinder: ${x.price} ${x.cur}/${x.kg}kg = ${u.toFixed(3)} USD/kg is implausible`); }
   }
 }
 console.log(errs.length ? "FAIL\n" + errs.join("\n") : `OK (${Object.keys(data).length} countries)`); process.exit(errs.length ? 1 : 0);
