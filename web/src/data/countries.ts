@@ -1,7 +1,7 @@
 import { IS_WORLD, WORLD_FULL_LANGS, type Lang } from "./languages";
 // Wave 1: 69 markets chosen by population and search interest for prices. `langs` = the country's own languages; English is always added.
 // Local retail data (VAT, making charges, bar premiums, buyback) is NOT hard-coded here: it lives in ./retail/<CC>.json once researched and sourced.
-export interface Country { code: string; cur: string; langs: Lang[]; tola?: boolean; g10?: boolean; lite?: boolean }
+export interface Country { code: string; cur: string; langs: Lang[]; tola?: boolean; g10?: boolean; igallon?: boolean; lite?: boolean }
 export const COUNTRIES: Country[] = [
   { code: "EG", cur: "EGP", langs: ["ar"] },
   { code: "SA", cur: "SAR", langs: ["ar", "ur", "hi", "bn", "fil"] },
@@ -146,7 +146,7 @@ export const COUNTRIES: Country[] = [
   { code: "FJ", cur: "FJD", langs: [], lite: true },
   { code: "BS", cur: "BSD", langs: [], lite: true },
   { code: "AD", cur: "EUR", langs: ["es"], lite: true },
-  { code: "AG", cur: "XCD", langs: [], lite: true },
+  { code: "AG", cur: "XCD", langs: [], lite: true, igallon: true },
   { code: "AL", cur: "ALL", langs: [], lite: true },
   { code: "BA", cur: "BAM", langs: [], lite: true },
   { code: "BB", cur: "BBD", langs: [], lite: true },
@@ -160,13 +160,13 @@ export const COUNTRIES: Country[] = [
   { code: "CG", cur: "XAF", langs: ["fr"], lite: true },
   { code: "CU", cur: "CUP", langs: ["es"], lite: true },
   { code: "DJ", cur: "DJF", langs: ["ar", "fr"], lite: true },
-  { code: "DM", cur: "XCD", langs: [], lite: true },
+  { code: "DM", cur: "XCD", langs: [], lite: true, igallon: true },
   { code: "GQ", cur: "XAF", langs: ["es", "fr"], lite: true },
   { code: "ER", cur: "ERN", langs: [], lite: true },
   { code: "SZ", cur: "SZL", langs: [], lite: true },
   { code: "GA", cur: "XAF", langs: ["fr"], lite: true },
   { code: "GM", cur: "GMD", langs: [], lite: true },
-  { code: "GD", cur: "XCD", langs: [], lite: true },
+  { code: "GD", cur: "XCD", langs: [], lite: true, igallon: true },
   { code: "GW", cur: "XOF", langs: ["pt"], lite: true },
   { code: "GY", cur: "GYD", langs: [], lite: true },
   { code: "HT", cur: "HTG", langs: ["fr"], lite: true },
@@ -183,9 +183,9 @@ export const COUNTRIES: Country[] = [
   { code: "NR", cur: "AUD", langs: [], lite: true },
   { code: "NE", cur: "XOF", langs: ["fr"], lite: true },
   { code: "PW", cur: "USD", langs: [], lite: true },
-  { code: "KN", cur: "XCD", langs: [], lite: true },
-  { code: "LC", cur: "XCD", langs: [], lite: true },
-  { code: "VC", cur: "XCD", langs: [], lite: true },
+  { code: "KN", cur: "XCD", langs: [], lite: true, igallon: true },
+  { code: "LC", cur: "XCD", langs: [], lite: true, igallon: true },
+  { code: "VC", cur: "XCD", langs: [], lite: true, igallon: true },
   { code: "WS", cur: "WST", langs: [], lite: true },
   { code: "SM", cur: "EUR", langs: ["it"], lite: true },
   { code: "ST", cur: "STN", langs: ["pt"], lite: true },
@@ -205,7 +205,7 @@ export const COUNTRIES: Country[] = [
   { code: "MO", cur: "MOP", langs: ["zh-tw"], lite: true },
   { code: "GL", cur: "DKK", langs: ["da"], lite: true },
   { code: "BM", cur: "BMD", langs: [], lite: true },
-  { code: "KY", cur: "KYD", langs: [], lite: true },
+  { code: "KY", cur: "KYD", langs: [], lite: true, igallon: true },
   { code: "RE", cur: "EUR", langs: ["fr"], lite: true },
   { code: "NC", cur: "XPF", langs: ["fr"], lite: true },
   { code: "PF", cur: "XPF", langs: ["fr"], lite: true },
@@ -218,7 +218,7 @@ export const COUNTRIES: Country[] = [
   { code: "JE", cur: "GBP", langs: [], lite: true },
   { code: "IM", cur: "GBP", langs: [], lite: true },
   { code: "GU", cur: "USD", langs: [], lite: true },
-  { code: "VG", cur: "USD", langs: [], lite: true },
+  { code: "VG", cur: "USD", langs: [], lite: true, igallon: true },
   { code: "FO", cur: "DKK", langs: ["da"], lite: true },
 ];
 // World build only (world.radarprice.org): publish each reserve language on its

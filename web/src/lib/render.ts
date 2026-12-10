@@ -17,7 +17,7 @@ import type { Data } from "./api";
 import { calcMaking, defaultMakingPerGram, karatGramPrice, localGramRows, makingBoundsPerGram } from "./making-calc";
 
 export interface Ctx { lang: Lang; country: Country; asset: Asset; unit: string; data: Data; retail: Retail | null; fuel?: Costs["fuel"] | null; gp?: GoldPremium | null; notice?: AdminNotice | null; disclosure?: Disclosure | null; heroHref?: string }
-const UNIT_KEY: Record<string, string> = { gram: "u_gram", ounce: "u_ounce", kilo: "u_kilo", tola: "u_tola", g10: "u_g10", ton: "u_ton", lb: "u_lb", share: "u_share", rate: "u_rate", mbf: "u_mbf", barrel: "u_barrel", mmbtu: "u_mmbtu", gallon: "u_gallon", litre: "u_litre", bushel: "u_bushel", cwt: "u_cwt", quintal: "u_quintal", ardeb: "u_ardeb", coin: "u_coin", point: "u_point" };
+const UNIT_KEY: Record<string, string> = { gram: "u_gram", ounce: "u_ounce", kilo: "u_kilo", tola: "u_tola", g10: "u_g10", ton: "u_ton", lb: "u_lb", share: "u_share", rate: "u_rate", mbf: "u_mbf", barrel: "u_barrel", mmbtu: "u_mmbtu", gallon: "u_gallon", igallon: "u_igallon", litre: "u_litre", bushel: "u_bushel", cwt: "u_cwt", quintal: "u_quintal", ardeb: "u_ardeb", coin: "u_coin", point: "u_point" };
 export const assetName = (lang: Lang, a: Asset) => assetLabel(lang, a.slug, a.name);
 export const unitLabel = (lang: Lang, unit: string) => t(lang, UNIT_KEY[unit] ?? "u_coin");
 export const defaultUnit = (a: Asset) => a.units[0].key;
@@ -735,13 +735,16 @@ export function renderMarketsAll(c: Ctx, tailOnly = false) {
 export function renderTicker(c: Ctx) {
   const { lang, country, data } = c;
   const keys = ["GOLD", "SILVER", "PLATINUM", "COPPER", "BRENT", "BTC", "ETH", "SP500"];
-  const items = ASSETS.filter((a) => keys.includes(a.sym) && hasPrice(data, a)).map((a) => {
+  const build = (dup: boolean) => ASSETS.filter((a) => keys.includes(a.sym) && hasPrice(data, a)).map((a) => {
     const it = data.items[a.sym];
     const href = assetHref(lang, country, a, pricedCore(data));
     const inner = `${assetName(lang, a)} <b class="n">${fmt(lang, it?.price)}</b> <span class="n ${cls(it?.changePct)}">${pct(lang, it?.changePct)}</span>`;
-    return href ? `<a class="tk-i" href="${href}">${inner}</a>` : `<span class="tk-i">${inner}</span>`;
+    // The marquee loop duplicate is aria-hidden, so its links must also
+    // leave the tab order — focusable content inside aria-hidden is an
+    // a11y defect (check-a11y now gates it).
+    return href ? `<a class="tk-i" href="${href}"${dup ? ` tabindex="-1"` : ""}>${inner}</a>` : `<span class="tk-i">${inner}</span>`;
   }).join("");
-  return `<div class="tk-in">${items}</div><div class="tk-in" aria-hidden="true">${items}</div>`;
+  return `<div class="tk-in">${build(false)}</div><div class="tk-in" aria-hidden="true">${build(true)}</div>`;
 }
 
 /** one homepage category tile; `rest` marks the past-8 tiles that used to ship
