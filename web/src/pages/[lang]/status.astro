@@ -3,7 +3,7 @@ import Base from "../../layouts/Base.astro";
 import "../../i18n/load";
 import { COUNTRIES, langsFor } from "../../data/countries";
 import { SITE_NAME } from "../../lib/paths";
-import { STATUS, FEED_NAMES } from "../../data/status";
+import { STATUS } from "../../data/status";
 export function getStaticPaths() {
   return (["en", "ar"] as const).map((lang) => ({ params: { lang }, props: { lang } }));
 }
@@ -16,8 +16,7 @@ const alternates = [
 ];
 const country = COUNTRIES.find((x) => langsFor(x)[0] === lang) ?? COUNTRIES.find((x) => langsFor(x).includes(lang)) ?? COUNTRIES.find((x) => x.code === "US")!;
 const api = import.meta.env.PUBLIC_API_URL || "https://goldenprice-backend.onrender.com";
-const feedNames = Object.fromEntries(Object.entries(FEED_NAMES).map(([k, v]) => [k, v[lang]]));
-const ui = { fresh: s.fresh, stale: s.stale, error: s.error, feedNames };
+const ui = { fresh: s.fresh, stale: s.stale, error: s.error, feed: lang === "ar" ? "مصدر رادار الأسعار" : "Radar Price feed" };
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/status/`} alternates={alternates} title={`${s.title} – ${SITE_NAME}`} description={s.intro}>
   <main class="m" id="page" data-api={api} data-ui={JSON.stringify(ui)}>
@@ -43,9 +42,9 @@ const ui = { fresh: s.fresh, stale: s.stale, error: s.error, feedNames };
       try {
         const j = await fetch(`${api}/api/status`).then((r) => r.json());
         if (!j?.ok || !Array.isArray(j.feeds)) throw new Error("bad");
-        body.innerHTML = j.feeds.map((f: any) => {
+        body.innerHTML = j.feeds.map((f: any, i: number) => {
           const fresh = f.ageSec <= 900;
-          const name = (ui.feedNames && ui.feedNames[f.name]) || f.name;
+          const name = `${ui.feed} ${i + 1}`; // upstream feed ids are never displayed (owner rule)
           return `<tr><td>${name}</td><td class="n">${age(f.ageSec)}</td><td><span class="sdot ${fresh ? "fresh" : "stale"}"></span>${fresh ? ui.fresh : ui.stale}</td></tr>`;
         }).join("");
       } catch {

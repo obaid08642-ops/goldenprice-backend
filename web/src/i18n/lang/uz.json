@@ -1,1316 +1,1333 @@
 {
- "ui": {
-  "today": "bugun",
-  "updated": "Yangilangan: {t}",
-  "updated_label": "Yangilangan",
-  "wl_title": "Kuzatuv ro‘yxati",
-  "wl_add": "Kuzatuv ro‘yxatiga qo‘shish",
-  "wl_remove": "Kuzatuv ro‘yxatidan olib tashlash",
-  "wl_empty": "Siz hali hech qanday aktivni kuzatmayapsiz. Istalgan narx sahifasini oching va uni shu yerga qo‘shish uchun yulduzchani bosing.",
-  "pwa_install": "Radar Price ni o‘rnatish",
-  "pwa_install_line": "Tezroq kirish uchun ilovani bosh ekraningizga qo‘shing.",
-  "dismiss": "Rad et",
-  "app_title": "Ilovani yuklab oling",
-  "app_sub": "Jonli narxlar, ogohlantirishlar va grafiklar — bevosita bosh ekraningizda.",
-  "app_ios_steps": "Safari-da Ulashish belgisini, so'ng «Bosh ekranga qo'shish» ni bosing.",
-  "app_android_steps": "Brauzer menyusida (⋮) «Ilovani o'rnatish» yoki «Bosh ekranga qo'shish» ni bosing.",
-  "push_btn": "Menga xabar ber",
-  "push_note": "Narx maqsadingizdan oshganda ushbu qurilmaga bitta bildirishnoma yuboramiz. Hisob yoki e-pochta kerak emas.",
-  "push_saved": "Ogohlantirish saqlandi. Narx maqsadingizdan oshganda ushbu qurilmani bir marta xabardor qilamiz.",
-  "push_err": "Ogohlantirishni saqlab bo‘lmadi. Narxni tekshirib, qayta urinib ko‘ring.",
-  "push_denied": "Bildirishnomalar bloklangan. Brauzer sozlamalarida ushbu sayt uchun bildirishnomalarga ruxsat bering va qayta urinib ko‘ring.",
-  "push_unsupported": "Bu brauzer qurilma bildirishnomalarini qo‘llab-quvvatlamaydi.",
-  "push_mine": "Qurilmangiz ogohlantirishlari",
-  "push_del": "Ogohlantirishni o‘chirish",
-  "push_digest": "Kunlik narxlar sharhi",
-  "push_digest_note": "Har kuni ertalab siz kuzatadigan narxlar bilan bitta qisqa bildirishnoma — yoki hali ogohlantirishlaringiz bo'lmasa, kunning eng katta harakatlari.",
-  "push_digest_title": "Kunlik sharhingiz",
-  "push_digest_body": "Hozirgi narxlar: {items}",
-  "delayed": "Kechikish bilan",
-  "per": "{u} uchun",
-  "u_gram": "gramm",
-  "u_ounce": "unsiya",
-  "u_kilo": "kilogramm",
-  "u_tola": "tola",
-  "u_g10": "10 gramm",
-  "u_ton": "metrik tonna",
-  "u_barrel": "barrel",
-  "u_mmbtu": "MMBtu",
-  "u_gallon": "gallon",
-  "u_bushel": "bushel",
-  "u_lb": "funt",
-  "u_cwt": "100 funt",
-  "u_coin": "tanga",
-  "u_point": "ball",
-  "global_vs_local": "Jahon va mahalliy narx",
-  "global_price": "Jahon narxi",
-  "local_price": "Mahalliy narx",
-  "benchmark_reference": "Jahon benchmarki (ulgurji) — ma'lumot uchun konvertatsiya qilingan",
-  "local_estimate": "Mahalliy taxmin",
-  "est_retail": "Ishlov berish haqi bilan taxminiy chakana narx",
-  "est_note": "Faqat taxmin. Do‘konlar soliqlari, ishlov berish haqi va ustamasi bilan farq qiladi.",
-  "karat_title": "{a} karat bo‘yicha",
-  "karat": "Karat",
-  "purity": "Tozalik",
-  "price": "Narx",
-  "currencies_title": "{a} narxi boshqa valyutalarda",
-  "col_ounce": "Unsiyaga",
-  "col_gram": "Grammga",
-  "col_24h": "24 soat",
-  "col_7d": "7 kun",
-  "markets_title": "Metallar, energiya, qishloq xo‘jaligi va kripto",
-  "markets_sub": "{cur} da jonli narxlar",
-  "list_title": "Metallar, energiya, tovarlar va kriptovalyutalar narxlari: {country}",
-  "list_desc": "Oltin, kumush, platina, mis, neft, gaz, bug‘doy, kofe, fond indekslari, Bitcoin va boshqalar uchun jonli narxlar {cur} da.",
-  "alerts_title": "Narx ogohlantirishlari",
-  "alerts_desc": "Narx maqsadingizga yetganda telefoningizga yoki elektron pochtaga xabar oling.",
-  "alerts_cta": "Ogohlantirish yaratish",
-  "search_ph": "Masalan, {country} da {a} narxi…",
-  "search_btn": "Qidirish",
-  "search_country": "Qidirish Mamlakat",
-  "r1d": "1K",
-  "r1w": "1H",
-  "r1m": "1O",
-  "r1y": "1Y",
-  "r5y": "5Y",
-  "rall": "Barchasi",
-  "geo_ask": "{country} narxlarini {cur} da ko‘rsatilsinmi?",
-  "geo_yes": "Ha, o‘zgartirish",
-  "geo_no": "Yo‘q, rahmat",
-  "footer_note": "Narxlar taxminiy bo‘lib, kechikishi mumkin. Investitsiya bo‘yicha maslahat emas.",
-  "about": "Biz haqimizda",
-  "privacy": "Maxfiylik siyosati",
-  "contact": "Aloqa",
-  "theme": "Mavzu",
-  "language": "Til",
-  "country": "Mamlakat",
-  "faq_title": "Ko‘p so‘raladigan savollar",
-  "q1": "Bugun {country} da {a} narxi qancha?",
-  "a1": "Bugun {country} da {a} narxi {u} uchun {p} {cur} ni tashkil etadi. Bu jahon spot narxi bo‘lib, eng so‘nggi valyuta kursida hisoblanadi va har bir necha daqiqada yangilanadi.",
-  "a1_bench": "{country} uchun ko'rsatilgan {a} narxi eng so'nggi ayirboshlash kursi bo'yicha konvertatsiya qilingan global ulgurji benchmarkdir: har bir {u} uchun {p} {cur}. Bu faqat ma'lumot raqami bo'lib, mahalliy belgilanadigan mahalliy chakana narx emas.",
-  "a1_local": "{a} narxi {country}da bugun har bir {u} uchun {p} {cur} ni tashkil etadi. Bu rasmiy mahalliy narx ma'lumotlaridan tasdiqlangan mahalliy narxdir; ma'lumot uchun konvertatsiya qilingan global benchmark ushbu sahifada alohida ko'rsatilgan.",
-  "q2": "Nega mahalliy narx jahon narxidan farq qiladi?",
-  "a2": "Do‘konlar jahon spot narxiga ishlov berish haqi, soliqlar, import bojlari va diler ustamasini qo‘shadi, shuning uchun {country} dagi chakana narx odatda yuqoriroq bo‘ladi.",
-  "q3": "Narx qanchalik tez-tez yangilanadi?",
-  "a3": "Jonli bozor narxlari har bir necha daqiqada yangilanadi. Jonli oqimi bo‘lmagan narxlar qo‘lda yangilanadi va so‘nggi yangilanish vaqtini ko‘rsatadi.",
-  "cs_faq1_q": "{country} da benzin narxi qancha?",
-  "cs_faq1_a": "{country} da bir litr benzin (95 oktan) {petrol} turadi — taxminan {usd} AQSh dollari. Bu ko‘rsatkich {src} dan olingan, {date} holatiga ko‘ra, joriy valyuta kursida hisoblab chiqilgan.",
-  "cs_faq2_q": "{country} da uy xo‘jaligi elektr energiyasi qancha turadi?",
-  "cs_faq2_a": "{country} dagi uy xo‘jaliklari barcha soliqlarni qo‘shgan holda har bir kWh uchun o‘rtacha {elec} to‘laydi ({period}; manba: {src}).",
-  "cs_faq3_q": "{country} da Big Mac qancha turadi?",
-  "cs_faq3_a": "{country} da bitta Big Mac {price} turadi — taxminan {usd} AQSh dollari (The Economist Big Mac indeksi, {date}). Bu mamlakatlar o‘rtasida yashash qiymatini solishtirishning oddiy usulidir.",
-  "cs_faq4_q": "Bu narxlar qanchalik tez-tez yangilanadi?",
-  "cs_faq4_a": "Yoqilg‘i, elektr energiyasi va Big Mac narxlari sekin o‘zgaradi, shuning uchun ular bir necha oyda bir marta yangilanadi — va har bir ko‘rsatkich faqat e’lon qilingan manba mavjud bo‘lgan taqdirdagina, uning sanasi va manbai shu sahifada ko‘rsatilgan holda beriladi.",
-  "cn_faq1_q": "Bugun {country} da tangalardagi oltinning qiymati qancha?",
-  "cn_faq1_a": "Yuqoridagi har bir tanga jonli spot narxda sof oltin miqdori bo‘yicha baholanadi. Bugun {country} da bir gramm sof oltin {gram} turadi va jadval har bir tanganing sof oltin vaznini shu qiymatga ko‘paytiradi.",
-  "cn_faq2_q": "Nega dilerlar bu yerda ko‘rsatilgan qiymatlardan ko‘proq oladi?",
-  "cn_faq2_a": "Ushbu sahifadagi qiymatlar faqat jonli spot narxdagi oltin miqdorini hisobga oladi. Diler narxlariga ustama, ishlov berish haqi va soliqlar qo‘shiladi, shuning uchun ular yuqoriroq bo‘ladi.",
-  "cn_faq3_q": "Tanganing oltin qiymati qanday hisoblanadi?",
-  "cn_faq3_a": "Tanganing vazni uning probasiga ko‘paytirilib, grammdagi sof oltin miqdori topiladi va bu vazn oltinning gramm uchun jonli narxi bo‘yicha baholanadi.",
-  "rt_faq1_q": "Bugun {country} da AQSh dollari kursi qancha?",
-  "rt_faq1_a": "Bitta AQSh dollari bugungi o‘rtacha bozor kursi bo‘yicha {usd} {cur} ga teng. Ushbu sahifada keltirilgan valyutalar o‘rtasida istalgan summani aylantirish uchun yuqoridagi konvertordan foydalaning.",
-  "rt_faq2_q": "O‘rtacha bozor valyuta kursi nima?",
-  "rt_faq2_a": "Bu valyutaning jahon bozoridagi sotib olish va sotish narxlari o‘rtasidagi o‘rta nuqta — banklar o‘zaro savdo qiladigan kursdir. Banklar va ayirboshlash shoxobchalari o‘z ustamasini qo‘shadi, shuning uchun pulni amalda ayirboshlaganingizda oladigan kursingiz unchalik qulay bo‘lmaydi.",
-  "rt_faq3_q": "Bu valyuta kurslari qanchalik tez-tez yangilanadi?",
-  "rt_faq3_a": "Ushbu sahifadagi valyuta kurslari o‘rtacha bozor kurslari bo‘lib, har soatda yangilanadi.",
-  "cl_faq1_q": "{country} da oltinimning qiymatini qanday hisoblayman?",
-  "cl_faq1_a": "Yuqoridagi oltin kalkulyatoriga vazn va karatni kiriting. U oltingizni jonli jahon narxi bo‘yicha baholaydi — hozirda 24 karatli oltin uchun har bir {u} uchun {p} {cur} — va siz tanlagan karatning tozaligiga qarab uni moslashtiradi.",
-  "cl_faq2_q": "Oltin va kumushga qancha zakot beriladi?",
-  "cl_faq2_a": "Zakot qiymatning 2.5% ini tashkil etadi va oltiningiz 85 gramm nisobga — kumush uchun 595 gramm — yetganda hamda siz uni bir qamariy yil davomida saqlaganingizda beriladi. Yuqoridagi zakot kalkulyatori buni bugungi narxlar bo‘yicha hisoblab beradi. Bu yo‘riqnoma; o‘z holatingiz bo‘yicha olimdan so‘rang.",
-  "cl_faq3_q": "Nega do‘kon kalkulyator qiymatidan kam taklif qiladi?",
-  "cl_faq3_a": "Kalkulyator jahon spot narxiga asoslanadi. Do‘konlar ishlatilgan oltin uchun bundan kam to‘laydi, chunki ular ishlov berish haqini va o‘z ustamasini chegirib qoladi.",
-  "title": "Bugun {country} da {a} narxi | {cur} da {u} uchun",
-  "desc": "{country} da {cur} dagi {a} jonli narxi: gramm, unsiya va kilogramm bo‘yicha, narx grafigi va jahon hamda mahalliy narx. Har bir necha daqiqada yangilanadi.",
-  "title_idx": "Bugun {a} indeksi | jonli qiymat va grafik",
-  "desc_idx": "{a} indeksining jonli qiymati, kunlik o‘zgarishi va narx grafigi. Har bir necha daqiqada yangilanadi.",
-  "history_note": "Tarix kunlik yopilish narxlari asosida tuzilgan.",
-  "unit_label": "Birlik",
-  "sample_note": "Namuna ma’lumotlari",
-  "nav_all": "Bozorlar",
-  "nav_rates": "Valyutalar",
-  "nav_calc": "Kalkulyatorlar",
-  "cat_precious": "Qimmatbaho metallar",
-  "cat_industrial": "Sanoat metallari",
-  "cat_energy": "Energiya",
-  "cat_agri": "Qishloq xo‘jaligi",
-  "cat_index": "Fond indekslari",
-  "cat_crypto": "Kripto",
-  "bars_title": "{a} quymalari va tangalari: {cur} da sotib olish va sotish narxi",
-  "bar_size": "Hajmi",
-  "bar_buy": "Dilerdan sotib olish",
-  "bar_sell": "Dilerga sotish",
-  "bar_prem": "Spot narxdan ustama",
-  "bars_note": "Jahon narxi va odatdagi ustamaga asoslangan diler narxlari. Haqiqiy narxlar do‘kon va kunga qarab farq qiladi.",
-  "used_title": "Ishlatilgan va chiqindi {a}: {cur} da grammiga qaytarib sotib olish narxi",
-  "used_note": "Ishlatilgan zargarlik buyumlari odatda yangi narxdan past narxda qaytarib sotib olinadi. Bu odatiy taxminlar.",
-  "used_col": "Grammiga qaytarib sotib olish",
-  "ladder_title": "Og'irligi bo'yicha {a} quymalari: eritish qiymati va taxminiy do'kon narxi {cur} da",
-  "shop_title": "Yangi {a} sotib olish va ishlatilganini sotish: {cur} da grammiga do'kon narxlari",
-  "gp_title": "{country} mahalliy bozorida oltin gramm narxi",
-  "gp_board": "Mahalliy bozor narxi",
-  "gp_diff": "Spot narxdan farq",
-  "gp_note_excl": "Taxta narxlariga {term} — do‘konlar har bir buyumga qo‘shadigan tayyorlash haqi — va soliq kirmaydi. Farq taxta narxini bugungi spot narxdan kelib chiqadigan gramm narxi bilan solishtiradi.",
-  "gp_note_incl": "Taxta narxlariga {term} (tayyorlash haqi) kiradi. Farq taxta narxini bugungi spot narxdan kelib chiqadigan gramm narxi bilan solishtiradi.",
-  "gp_range": "Odatiy {term}: {range}.",
-  "gp_faq_q": "{country} mahalliy bozorida oltin gramm narxi qancha?",
-  "gp_faq_a": "{country}da {k}K gramm taxta narxi {date} holatiga {p} {cur} ({src}), {term} va soliqdan oldin.",
-  "cs_fuel_q": "{country}da {fuel} qancha turadi?",
-  "cs_fuel_a": "{country}da bir litr {fuel} {price} turadi — taxminan {usd} AQSh dollari. Raqam {src} manbasidan, {date} holatiga, joriy ayirboshlash kursi bo'yicha o'girilgan.",
-  "cs_fuel_h": "{country}da turlari bo'yicha yoqilg'i narxlari",
-  "an_title": "{country}da {asset} uchun rasmiy tartibga solingan narx",
-  "an_line": "{label}: {unit} uchun {price} {cur} ({season}). Manba: {src}, {date}.",
-  "an_note": "Bu hokimiyat tomonidan belgilangan tartibga solingan narx, bozor narxi emas. Yuqoridagi global mezon taqqoslash uchun o'girilgan ulgurji havola; u {country}dagi narx emas.",
-  "an_faq_q": "{country}da {asset} uchun rasmiy narx qancha?",
-  "u_quintal": "kvintal (100 kg)",
-  "u_ardeb": "ardeb (150 kg)",
-  "kerosene": "Kerosin",
-  "est_median_making": "Global baholash asosi: o'rtacha ishlab chiqarish to'lovi {p}%.",
-  "est_median_used": "Global baholash asosi: ishlatilgan oltin uchun o'rtacha chegirma {p}%.",
-  "est_size_note": "O'rganilgan mukofotsiz o'lchamlar (yarim unsiya, tola) faqat eritish qiymatini ko'rsatadi.",
-  "rates_title": "{cur} ga nisbatan valyuta kurslari",
-  "rates_sub": "O‘rtacha bozor kurslari, har soatda yangilanadi",
-  "rates_desc": "Dunyoning asosiy valyutalarining {cur} ga nisbatan jonli kurslari va valyuta konvertori.",
-  "curr_title": "Jonli valyuta kurslari — AQSh dollariga nisbatan barcha 166 valyuta",
-  "curr_desc": "Barcha 166 valyutaning AQSh dollariga nisbatan jonli kurslari va valyuta konvertori.",
-  "mg_add": "Aktiv qo'shish",
-  "mg_asset": "Metall",
-  "mg_bar": "quyma",
-  "mg_buy_cur": "Xarid valyutasi",
-  "mg_buy_date": "Xarid sanasi (ixtiyoriy)",
-  "mg_buy_price": "Xarid narxi (ixtiyoriy)",
-  "mg_cancel": "Bekor qilish",
-  "mg_cost_unknown": "Xarid narxi qayd etilmagan",
-  "mg_delete": "O'chirish",
-  "mg_desc": "Oltin, kumush, platina va palladiy aktivlaringizni jonli narxlarda kuzating: umumiy qiymat, xarid qiymati va foyda yoki zarar. Faqat qurilmangizda saqlanadi — hisob yo'q, hech narsa yuklanmaydi.",
-  "mg_display_cur": "Qiymatlarni ko'rsatish",
-  "mg_edit": "Tahrirlash",
-  "mg_empty": "Hali aktiv yo'q. Birinchi oltin yoki kumush buyumingizni yuqorida qo'shing va uning bugungi qiymatini ko'ring.",
-  "mg_export": "Eksport",
-  "mg_gain": "Foyda / zarar",
-  "mg_holdings": "Aktivlaringiz",
-  "mg_import": "Import",
-  "mg_import_err": "Bu faylni “Mening Oltinim” eksporti sifatida o'qib bo'lmadi.",
-  "mg_karat": "Karat",
-  "mg_label": "Yorliq (ixtiyoriy)",
-  "mg_label_ph": "masalan, buvimning bilaguzugi",
-  "mg_melt_note": "Qiymatlar diler ustamalari, yasash haqi va soliqlardan oldingi jonli eritish (spot) narxidan foydalanadi.",
-  "mg_nav": "Mening Oltinim",
-  "mg_partial": "Ba'zi narxlar mavjud emas, shuning uchun jami {m} ta aktivdan {n} tasini qamrab oladi.",
-  "mg_preset": "Tanga / quyma",
-  "mg_preset_custom": "Maxsus vazn",
-  "mg_prices_link": "Mamlakatingiz uchun bugungi do'kon narxlarini ko'ring",
-  "mg_privacy": "Dizayni bo'yicha maxfiy: aktivlaringiz faqat shu brauzerda, shu qurilmada saqlanadi. Serverlarimizga hech narsa yuborilmaydi va hisob yo'q.",
-  "mg_ratio": "Oltin : kumush qiymat nisbati",
-  "mg_save": "Aktivni saqlash",
-  "mg_tag": "Oltiningiz bugun qancha turadi? Ega bo'lgan buyumlaringizni qo'shing va ularning jonli qiymatini, qancha to'laganingizni hamda foyda yoki zararingizni ko'ring — har daqiqa yangilanadi.",
-  "mg_title": "Mening Oltinim — Oltin va Kumush Aktivlaringizning Jonli Qiymati",
-  "mg_total_cost": "Xarid qiymati",
-  "mg_total_value": "Umumiy qiymat",
-  "mg_unavailable": "Narx mavjud emas",
-  "mg_unit_g": "gramm",
-  "mg_unit_oz": "troya unsiyasi",
-  "mg_weight": "Vazn",
-  "rates_page_title": "Valyuta kurslari va konverter: {country}",
-  "conv_title": "Valyuta konverteri",
-  "conv_amount": "Summa",
-  "conv_from": "Dan",
-  "conv_to": "Ga",
-  "conv_result": "{amount} {from} = {value} {to}",
-  "calc_page_title": "Oltin kalkulyatori va zakot kalkulyatori: {country}",
-  "calc_page_desc": "Oltiningiz qiymatini og‘irligi va karati bo‘yicha {cur} da hisoblang hamda bugungi narxlar bo‘yicha oltin va kumush zakotini tekshiring.",
-  "calc_title": "Oltin qiymati kalkulyatori",
-  "calc_weight": "Og‘irlik",
-  "calc_unit": "Birlik",
-  "calc_karat": "Karat",
-  "calc_value": "Taxminiy qiymat",
-  "calc_note": "Jahon narxiga asoslangan. Do‘konlar ishlatilgan oltin uchun bundan kam to‘laydi.",
-  "scrap_title": "Oltin chiqindisi kalkulyatori",
-  "scrap_discount": "Diler chegirmasi %",
-  "scrap_melt": "Eritish qiymati",
-  "tax_title": "Oltin solig'i va import boji kalkulyatori",
-  "tax_type": "Mahsulot turi",
-  "tax_bullion": "Quymalar (quymalar va tangalar)",
-  "tax_jewelry": "Zargarlik buyumlari",
-  "tax_duty": "Import boji",
-  "tax_vat": "QQS",
-  "tax_total": "Soliqlar bilan jami",
-  "tax_nodata": "Bu tanlov uchun hali tadqiq qilingan soliq ma'lumotlari yo'q.",
-  "vat_title": "QQS kalkulyatori",
-  "vat_rate": "QQS stavkasi %",
-  "vat_mode": "Narx turi",
-  "vat_incl": "QQS bilan",
-  "vat_excl": "QQSsiz",
-  "vat_net": "QQSsiz narx",
-  "vat_gross": "QQS bilan narx",
-  "zakat_title": "Oltin va kumushdan zakot",
-  "zakat_nisab_gold": "Oltin nisobi (85 gramm)",
-  "zakat_nisab_silver": "Kumush nisobi (595 gramm)",
-  "zakat_gold_g": "Oltiningiz grammda (24 karatga teng)",
-  "zakat_silver_g": "Kumushingiz grammda",
-  "zakat_due": "To‘lanadigan zakot (2,5%)",
-  "zakat_note": "Zakot nisobdan oshgan, bir oy yil davomida saqlangan boylikdan to‘lanadi. Bu yo‘riqnoma; o‘z holatingiz bo‘yicha olimdan so‘rang.",
-  "zakat_below": "Nisobdan past: ushbu summadan zakot to‘lanmaydi.",
-  "related_title": "Mashhur qidiruvlar",
-  "retail_basis": "{n} ta mahalliy manbaga asoslangan, {d} tekshirilgan.",
-  "u_share": "aksiya",
-  "u_rate": "kurs",
-  "u_mbf": "1 000 fut taxta",
-  "cat_stock": "Aksiyalar",
-  "cat_forex": "Valyuta juftliklari",
-  "cat_construction": "Qurilish materiallari",
-  "perf_title": "Ko‘rsatkichlar",
-  "p_7d": "1 hafta",
-  "p_30d": "1 oy",
-  "p_90d": "3 oy",
-  "p_ytd": "Yil boshidan",
-  "p_1y": "1 yil",
-  "p_5y": "5 yil",
-  "range52": "52 haftalik oraliq",
-  "ath": "Ma’lumotlarimizdagi eng yuqori",
-  "atl": "Ma’lumotlarimizdagi eng past",
-  "since": "{d} dan boshlab tarix",
-  "about_title": "{a} haqida",
-  "drivers_title": "Narxga nima ta’sir qiladi",
-  "uses_title": "Nima uchun ishlatiladi",
-  "source_note": "Manba: {s}. Narxlar taxminiy bo‘lib, kechikishi mumkin.",
-  "about_stock": "{a} aksiyalari {c} da narxlanadi. Sahifada so‘nggi kechikkan narx, bugungi o‘zgarish va uzoqroq davrlardagi o‘zgarish, shuningdek, xuddi shu narx boshqa valyutalarda ko‘rsatiladi.",
-  "about_forex": "{a} birinchi valyutaning bir birligi ikkinchi valyutadan qancha sotib olishini ko‘rsatadi. Kurslar foiz stavkalari, inflyatsiya, savdo va ikki mamlakatning iqtisodiy yangiliklari bilan o‘zgaradi.",
-  "about_crypto": "{a} — kriptovalyuta. Uning narxini birjalarda kecha-kunduz savdo belgilaydi va u tez o‘zgarishi mumkin. Sahifada jonli narx, turli davrlardagi o‘zgarish va boshqa valyutalardagi narx ko‘rsatiladi.",
-  "about_commodity": "{a} — savdo tovari. Uning narxiga taklif, talab, ob-havo, valyutalar va yangiliklar ta’sir qiladi. Sahifada so‘nggi narx, turli davrlardagi o‘zgarish va boshqa valyutalardagi narx ko‘rsatiladi.",
-  "about_index": "{a} aksiyalar savatining ko‘rsatkichini o‘lchaydi. Qiymat indeks punktlarida ifodalanadi va uning kompaniyalari aksiyalari narxlari bilan birga o‘zgaradi.",
-  "tail_list_title": "Aksiyalar, kripto, valyuta juftliklari va boshqa tovarlar",
-  "tail_list_desc": "Jahon aksiyalari, qo‘shimcha kriptovalyutalar, valyuta juftliklari va qo‘shimcha tovarlarning jonli narxlari, grafiklar va ko‘rsatkichlar bilan.",
-  "tail_title": "Bugungi {a} narxi | jonli qiymat va grafik",
-  "tail_desc": "{a} ning jonli narxi, grafik va 1 hafta, 1 oy, 1 yil va undan ko‘proq davrdagi ko‘rsatkichlar bilan. Har bir necha daqiqada yangilanadi.",
-  "nav_dev": "Dasturchilar",
-  "nav_compare": "Solishtirish",
-  "terms": "Foydalanish shartlari",
-  "disclaimer": "Javobgarlikni cheklash",
-  "cookies": "Cookie-fayllar siyosati",
-  "developers": "Dasturchilar uchun API",
-  "alert_title": "Narx ogohlantirishini olish",
-  "alert_email": "Elektron pochtangiz",
-  "alert_target": "Maqsadli narx ({cur})",
-  "alert_above": "Yuqoriga o‘tadi",
-  "alert_below": "Pastga tushadi",
-  "alert_dir": "Yo'nalish",
-  "alert_submit": "Ogohlantirish yaratish",
-  "alert_ok": "Ogohlantirish saqlandi. Narx maqsadingizdan o‘tganda sizga bir marta elektron pochta orqali xabar beramiz.",
-  "alert_err": "Ogohlantirishni saqlab bo‘lmadi. Elektron pochta va narxni tekshirib, qayta urinib ko‘ring.",
-  "alert_privacy": "Elektron pochtangizni faqat shu ogohlantirishni yuborish uchun ishlatamiz.",
-  "contact_title": "Bizga xabar yuboring",
-  "contact_name": "Ismingiz",
-  "contact_email": "Elektron pochtangiz",
-  "contact_msg": "Xabar",
-  "contact_send": "Yuborish",
-  "contact_ok": "Rahmat. Xabaringiz yuborildi.",
-  "contact_err": "Xabarni yuborib bo‘lmadi. Iltimos, keyinroq qayta urinib ko‘ring.",
-  "dev_title": "Bepul narx API",
-  "dev_desc": "Bizning narxlarimizdan o‘z ilovangiz yoki veb-saytingizda foydalaning. Bepul kalitlar biz kuzatadigan har bir aktivni qamrab oladi va oyiga 150 ta so‘rov bilan cheklangan. Iltimos, saytimizga havola bering.",
-  "dev_endpoints": "Endpointlar",
-  "dev_request": "Bepul API kalit olish",
-  "dev_email": "Elektron pochtangiz",
-  "dev_purpose": "Nima yaratmoqchisiz?",
-  "dev_get": "Kalit olish",
-  "dev_key": "API kalitingiz (hozir saqlang, u faqat bir marta ko‘rsatiladi)",
-  "dev_err": "Kalit yaratib bo‘lmadi. Elektron pochtani tekshirib, qayta urinib ko‘ring.",
-  "dev_usage": "Kalitni x-api-key sarlavhasida yuboring.",
-  "cmp_title": "Ikki aktivni solishtirish",
-  "cmp_a": "Birinchi aktiv",
-  "cmp_b": "Ikkinchi aktiv",
-  "cmp_ratio": "Nisbat (birinchisi ikkinchisiga bo‘lingan)",
-  "cmp_now": "Hozir",
-  "cmp_desc": "Istalgan ikki aktivni vaqt bo‘yicha nisbati bilan solishtiring, masalan, oltin va kumush nisbati.",
-  "cmp_page_title": "{country} da narxlar va nisbatlarni solishtirish",
-  "roi_title": "Foyda kalkulyatori",
-  "roi_buy": "Sotib olish narxi",
-  "roi_amount": "Miqdor",
-  "roi_now": "Joriy narx",
-  "roi_profit": "Foyda yoki zarar",
-  "roi_pct": "Daromadlilik",
-  "units_title": "Birliklar konverteri",
-  "units_value": "Qiymat",
-  "units_from": "Dan",
-  "units_to": "Ga",
-  "calc_tools_desc": "Oltin qiymati, zakot, foyda va birliklar uchun kalkulyatorlar.",
-  "nav_costs": "Xarajatlar",
-  "costs_title": "{country} da yashash qiymati: yoqilg‘i, elektr energiyasi va Big Mac narxlari",
-  "costs_desc": "{country} da {cur} da eng so‘nggi yoqilg‘i narxlari, uy xo‘jaligi elektr tarifi va Big Mac narxi, manbalari bilan.",
-  "fuel_h": "Yoqilg‘i narxlari",
-  "petrol95": "Benzin (95 oktan)",
-  "diesel": "Dizel",
-  "lpg": "LPG (avtogaz)",
-  "per_litre": "litriga",
-  "elec_h": "Uy xo‘jaligi elektr energiyasi",
-  "elec_note": "Barcha soliqlar bilan kiradigan uy xo‘jaligining kWh uchun o‘rtacha narxi",
-  "water_h": "Uy xo‘jaligi suvi",
-  "per_m3": "kub metr uchun (m³)",
-  "water_note": "Har bir kub metr uchun e’lon qilingan turar-joy tarifi; asos (blok, kanalizatsiya, soliqlar) manba satrida ko‘rsatilgan",
-  "cs_water_q": "{country} da uy xo‘jaligi suvi qancha turadi?",
-  "cs_water_a": "{country} dagi uy xo‘jaliklari e’lon qilingan turar-joy tarifi bo‘yicha har bir kub metr uchun {water} to‘laydi ({period}; manba: {src}).",
-  "lpg_cyl_h": "LPG pishirish gazi baloni",
-  "per_cylinder": "{kg} kg balon uchun",
-  "lpg_cyl_note": "Ko‘rsatilgan o‘lchamdagi bitta to‘ldirish balonining e’lon qilingan narxi; depozit va yetkazib berish qo‘shimcha bo‘lishi mumkin",
-  "cs_lpgcyl_q": "{country} da LPG baloni qancha turadi?",
-  "cs_lpgcyl_a": "{country} da {kg} kg LPG baloni e’lon qilingan narxda {price} turadi ({period}; manba: {src}).",
-  "per_kwh": "kWh uchun",
-  "bigmac_h": "Big Mac narxi",
-  "bigmac_note": "{country} da bitta Big Mac, yashash qiymatini solishtirishning oddiy usuli",
-  "costs_asof": "Ma’lumotlar {date} holatiga ko‘ra",
-  "costs_source": "Manba: {src}",
-  "costs_note": "Bu ko‘rsatkichlar sekin o‘zgaradi, bir necha oyda bir marta yangilanadi va faqat e’lon qilingan manba mavjud bo‘lgan joylarda ko‘rsatiladi.",
-  "u_sheet": "taxta",
-  "u_m3": "kub metr",
-  "nav_coins": "Tangalar va birliklar",
-  "coins_title": "{country} da oltin tangalar va birliklar: oltin miqdori qiymati",
-  "coins_desc": "{country} da mashhur tangalar va mahalliy oltin birliklarining oltin miqdori qiymati, {cur} da, jonli oltin narxiga asoslangan.",
-  "coin_weight": "Og‘irlik",
-  "coin_fine": "Tozalik darajasi",
-  "coin_pure": "Sof oltin",
-  "coin_value": "Oltin qiymati",
-  "coins_note": "Faqat jonli spot narxdagi oltin miqdori. Diler narxlariga ustama, ishlov berish haqi va soliqlar kiradi, shuning uchun ular yuqoriroq bo‘ladi.",
-  "fc_ath": "Barcha vaqtlardagi eng yuqori",
-  "fc_bank": "Bank",
-  "fc_context": "Oltin kontekstda",
-  "fc_current": "Bugungi oltin narxi",
-  "fc_desc": "Yirik banklar oltin narxi bo'yicha nimani prognoz qilmoqda: nashr etilgan har bir maqsad uning manbai va sanasi bilan, bugungi narxdan ko'zda tutilgan harakat va oltinning 52 haftalik oralig'i.",
-  "fc_drivers": "Prognozlar nimaga asoslangan",
-  "fc_faq1_a": "Yagona prognoz yo'q. Yuqorida kuzatiladigan banklar 2026 yil oxiri uchun bir troya unsiyasi uchun {low} dan {high} AQSh dollarigacha maqsadlarni nashr etadi, ularning har biri markaziy bank xaridlari, foiz stavkalari va dollar bo'yicha turli taxminlarga ega.",
-  "fc_faq1_q": "2026 yil uchun oltin narxi prognozi qanday?",
-  "fc_faq2_a": "Ko'pincha aniq emas. 2025 yilda nashr etilgan bank maqsadlari oltin yilni aslida yakunlagan joyidan past edi. Har bir maqsadni bitta bankning ssenariysi sifatida qabul qiling va uning qanday qayta ko'rib chiqilishini kuzating.",
-  "fc_faq2_q": "Banklarning oltin prognozlari amalga oshadimi?",
-  "fc_h_end2026": "2026 yil oxiri",
-  "fc_h_end2027": "2027 yil oxiri",
-  "fc_h_h22026": "2026 yilning ikkinchi yarmi",
-  "fc_h_q42026": "2026 yil 4-chorak o'rtachasi",
-  "fc_hi52": "52 haftalik eng yuqori",
-  "fc_horizon": "Ufq",
-  "fc_implied": "Ko'zda tutilgan harakat",
-  "fc_lo52": "52 haftalik eng past",
-  "fc_note": "Prognoz nashriyotchining bayon etilgan taxminlari asosidagi bahosi bo'lib, va'da emas. Banklar bu maqsadlarni yil davomida qayta ko'rib chiqadi va qayta ko'rib chiqishlar manzaraning bir qismidir.",
-  "fc_published": "Nashr etildi",
-  "fc_source": "Manba",
-  "fc_table": "Banklarning oltin narxi prognozlari",
-  "fc_target": "Maqsad",
-  "fc_title": "Oltin narxi prognozi",
-  "fc_ytd": "Bu yil",
-  "dv_approved": "Tasdiqlandi. API kalitingiz:",
-  "dv_assets_col": "Aktivlar",
-  "dv_awaiting": "To'lov tasdiqlanishi kutilmoqda. Bir daqiqadan keyin qayta tekshiring.",
-  "dv_baseurl": "Asosiy URL",
-  "dv_card": "Karta / PayPal (butun dunyo bo'ylab)",
-  "dv_cat_agri": "Qishloq xo'jaligi (bug'doy, qahva, shakar...)",
-  "dv_cat_crypto": "Kriptovalyutalar",
-  "dv_cat_energy": "Energetika (neft, gaz, yoqilg'ilar)",
-  "dv_cat_forex": "Valyuta juftliklari",
-  "dv_cat_index": "Aksiya indekslari",
-  "dv_cat_industrial": "Sanoat metallari (mis, nikel, rux, litiy...)",
-  "dv_cat_precious": "Qimmatbaho metallar (oltin, kumush, platina, palladiy)",
-  "dv_cat_stock": "Aksiyalar",
-  "dv_check": "Holatni tekshirish",
-  "dv_contact_us": "biz bilan bog'laning",
-  "dv_continue": "To'lovga o'tish",
-  "dv_crypto": "Kripto (USDT, BTC, ETH...)",
-  "dv_desc": "Oltin, kumush, sanoat metallari, neft, ekinlar, 39 kriptovalyuta, aksiyalar, indekslar va 166 valyuta uchun jonli narxlar va 5 yillik tarixga ega bepul va pullik JSON API. Bir daqiqada bepul kalit so'rang.",
-  "dv_email": "Elektron pochta",
-  "dv_endpoint": "Endpoint",
-  "dv_ep_chart": "Kunlik tarix (qiymat, ochilish, eng yuqori, eng past)",
-  "dv_ep_overview": "Eng so'nggi narx, kunlik o'zgarish, ko'rsatkichlar (1 haftadan 5 yilgacha), 52 haftalik va butun davr oralig'i, doirangizdagi har bir aktiv uchun 7 kunlik sparkline",
-  "dv_ep_rates": "USD ga nisbatan 166 valyuta kurslari, har soatda yangilanadi",
-  "dv_ep_symbols": "Har bir belgi va kalitingiz uni qamrab oladimi yoki yo'qmi",
-  "dv_ep_usage": "Rejangiz, doirangiz va bugungi foydalanishingiz",
-  "dv_everything": "Hammasi",
-  "dv_faq1_a": "Ha. Free rejasi biz kuzatadigan barcha aktivlarni qamrab oladi — jumladan, ko'pchilik narx API lari umuman sotmaydigan kam uchraydigan xomashyolarni ham — oyiga 150 ta so'rov bilan. Bepul kalitlar qo'lda tasdiqlanadi, odatda bir kun ichida, va biz sizdan saytga havola berishingizni so'raymiz.",
-  "dv_faq1_q": "Narx API haqiqatan ham bepulmi?",
-  "dv_faq2_a": "Fyucherslar, aksiyalar va indekslar taxminan har 15 daqiqada, asosiy kripto deyarli real vaqtda, ba'zi sanoat metallari esa har bir necha soatda yangilanadi. Hech bir reja tikma-tik ma'lumot bermaydi. Har bir javob yangilanish vaqtini o'z ichiga oladi.",
-  "dv_faq2_q": "Ma'lumotlar qanchalik yangi?",
-  "dv_faq3_a": "{n} ta aktiv: {list}, qo'shimcha ravishda 166 valyuta uchun valyuta kurslari.",
-  "dv_faq3_q": "Qaysi aktivlar qamrab olingan?",
-  "dv_faq4_a": "Rejani va kerakli toifalarni tanlang, karta (butun dunyo bo'ylab) yoki kripto bilan to'lang, to'lov tasdiqlanganda kalitingiz avtomatik faollashadi.",
-  "dv_faq4_q": "Pullik rejalar qanday ishlaydi?",
-  "dv_faq5_a": "Ha — Local rejasi /v1/local orqali har bir mamlakat bo'yicha chakana ma'lumotlarni qo'shadi: oltin va kumush soliqlari, import bojlari, zargarlik haqqi va quyma ustama narxlari, har biri rasmiy manbasi va tekshirish sanasi bilan, siz tanlagan mamlakatlar uchun. Bu mamlakatlarning aksariyati boshqa hech bir API tomonidan sotilmaydi.",
-  "dv_faq5_q": "Faqat jahon narxlari o'rniga mahalliy do'kon narxlarini olsam bo'ladimi?",
-  "dv_faq6_a": "Ha, /v1/chart orqali ko'pchilik aktivlar uchun taxminan 5 yilgacha kunlik tarix.",
-  "dv_faq6_q": "Tarixiy ma'lumotlarni olsam bo'ladimi?",
-  "dv_faq_title": "Tez-tez so'raladigan savollar",
-  "dv_free_approval": "(bepul, tasdiq kerak)",
-  "dv_free_word": "Bepul",
-  "dv_getkey": "Kalit olish",
-  "dv_headers_note": "Har bir javobdagi sarlavhalar: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Limitdan oshsangiz HTTP 429 olasiz. Iltimos, javoblarni keshlang va saytga havola bering.",
-  "dv_intro": "Narxlarimizdan ilovangizda, jadvalingizda, botingizda yoki veb-saytingizda foydalaning. HTTPS orqali JSON, 5 yillik kunlik tarix, 166 valyuta. Quyida bepul kalit so'rang; pullik rejalar limitlarni oshiradi, Pro, Business va Local esa barcha toifalarni ochadi — jumladan, ko'pchilik API lar sotmaydigan sanoat, qishloq xo'jaligi, aksiya va indeks narxlarini.",
-  "dv_k_agri": "qishloq xo'jaligi",
-  "dv_k_crypto": "kriptovalyutalar",
-  "dv_k_energy": "energetika",
-  "dv_k_forex": "valyuta juftliklari",
-  "dv_k_index": "indekslar",
-  "dv_k_industrial": "sanoat metallari",
-  "dv_k_precious": "qimmatbaho metallar",
-  "dv_k_stock": "aksiyalar",
-  "dv_maxage": "Ma'lumotning maksimal yoshi",
-  "dv_need": "Sizga nima kerak?",
-  "dv_notfound": "Topilmadi. ID va kodni tekshiring.",
-  "dv_paywith": "To'lov usuli",
-  "dv_pending": "Tasdiq kutilmoqda. Keyin tekshirish uchun so'rov ID ingizni {id} va holat kodingizni {token} saqlang.",
-  "dv_permin": "Daqiqasiga",
-  "dv_plan": "Reja",
-  "dv_plan_label": "Reja",
-  "dv_plans": "Rejalar",
-  "dv_plans_note": "Narxlar oyiga USD da ko'rsatilgan va o'zgarishi mumkin. Bepul kalitlar tasdiqni talab qiladi; pullik kalitlar to'lov tasdiqlangandan keyin avtomatik faollashadi. Enterprise yoki yuqoriroq limitlar uchun:",
-  "dv_app_note": "Pullik rejalar ilova ichida sotilmaydi. Obuna bo'lish yoki yangilash uchun veb-saytimizdagi dasturchilar sahifasini oching — rejangiz va API kalitingiz u yerda mutlaqo bir xil.",
-  "dv_app_btn": "Veb-saytni oching",
-  "dv_price": "Narx",
-  "dv_purpose": "Nima yaratmoqchisiz? (ixtiyoriy)",
-  "dv_quick": "Tez boshlash",
-  "dv_received": "So'rov qabul qilindi.",
-  "dv_rejected": "Rad etildi. {note}",
-  "dv_req_free": "Bepul kalit so'rash",
-  "dv_req_id": "So'rov ID si",
-  "dv_reqmo": "So'rovlar / oy",
-  "dv_returns": "Qaytaradi",
-  "dv_scope_all": "Barcha aktivlar",
-  "dv_scope_local": "Barcha aktivlar + mamlakat bo'yicha mahalliy narxlar",
-  "dv_scope_starter": "Qimmatbaho metallar, kripto, energetika va valyutalar",
-  "dv_spec": "OpenAPI spetsifikatsiyasi",
-  "dv_status": "Holat: {status}",
-  "dv_status_code": "Holat kodi",
-  "dv_supported": "Qo'llab-quvvatlanadigan aktivlar",
-  "dv_syms_label": "Yoki muayyan aktivlar (vergul bilan ajratilgan belgilar, masalan GOLD, SILVER, BTC)",
-  "dv_title": "Oltin, metallar, kripto, xomashyo, aksiyalar va valyutalar uchun bepul narx API",
-  "dv_wrong": "Nimadir xato ketdi. Iltimos, qayta urinib ko'ring.",
-  "dv_your_request": "Sizning so'rovingiz",
-  "nw_brief_h": "Bugungi bozor sharhi",
-  "share_btn": "Ulashish",
-  "brief_movers": "Eng katta harakatlar",
-  "card_visit": "Radar Price-ga o'ting",
-  "card_browse": "Barcha jonli narxlarni ko'ring",
-  "nw_brief_sub": "O'z narx ma'lumotlarimiz asosida hisoblangan — fikrlar yo'q, faqat raqamlar.",
-  "nw_desc": "Jonli narxlar, banklarning oltin prognozlari hamda World Gold Council, LBMA va Silver Institute sarlavhalari asosida hisoblanadigan kunlik bozor sharhi.",
-  "nw_empty": "Sarlavhalar hozircha mavjud emas — iltimos, birozdan so'ng qayta tekshiring.",
-  "nw_news_h": "Sohadan",
-  "nw_news_sub": "World Gold Council, LBMA va Silver Institute sarlavhalari, har biri manbasiga havola bilan.",
-  "nw_source": "Manba",
-  "nw_targets_h": "Banklarning oltin prognozlari",
-  "nw_targets_link": "To'liq prognoz sahifasi",
-  "nw_targets_sub": "Yirik banklar oltindan nimani kutmoqda — manbalar va sanalar bilan kuzatiladi.",
-  "nw_title": "Bozor yangiliklari va kunlik sharh",
-  "nw_updated": "Yangilangan {t}",
-  "ct_candles": "Shamlar",
-  "chart_expand": "Grafikni kengaytirish",
-  "chart_close": "To'liq ekrandan chiqish",
-  "ct_line": "Chiziq",
-  "hist_change": "O'zgarish",
-  "hist_close": "Yopilish",
-  "hist_date": "Sana",
-  "hist_title": "Narxlar tarixi",
-  "cat_less": "Kamroq ko'rsatish",
-  "cat_more": "Ko'proq ko'rsatish",
-  "app_dl_cta": "Ilovani yuklab oling — shu yerga bosing",
-  "app_dl_pc": "Ushbu kompyuter uchun",
-  "app_dl_phone": "Mobil versiya",
-  "app_dl_pc_steps": "Ushbu kompyuterga o'rnatish uchun: brauzeringiz menyusini oching va “Ilovani o'rnatish”ni tanlang — yoki manzil qatorining o'ng chetidagi o'rnatish belgisini bosing.",
-  "app_dl_qr": "Ilovani olish uchun telefoningiz kamerasini kodga qarating",
-  "methodology": "Metodologiya va ma'lumot manbalari",
-  "spec_title": "Bozor va shartnoma xususiyatlari",
-  "spec_venue": "Birja va savdo maydoni",
-  "spec_size": "Shartnoma hajmi",
-  "spec_hours": "Savdo soatlari",
-  "idxfx_title": "{a} boshqa valyutalarda",
-  "idxfx_note": "Ballarda ko'rsatiladi. Joriy ayirboshlash kursi bo'yicha konvertatsiya qilingan: 1 USD = {r}.",
-  "ni_hma_title": "Indoneziya HMA/HPM nikel ma'lumot narxi",
-  "ni_hma_note": "Indoneziyaning ESDM vazirligi nikel uchun HMA/HPM ma'lumot narxini oyiga ikki marta, LME narxlarining o'rtacha qiymatlaridan hisoblab belgilaydi. Bu sahifa LME asosidagi jonli narxni ko'rsatadi: har bir {u} uchun {p} {cur}.",
-  "pt_med_title": "Tibbiy va stomatologik platina",
-  "pt_med_note": "Tibbiy platina — stomatologiya va tibbiy asboblarda ishlatiladigan platina qotishmasi. U alohida nav sifatida savdo qilinmaydi — uning qiymati jonli platina spot narxiga ergashadi (bu yerda har bir {u} uchun {p} {cur}), ustiga ishlab chiqaruvchi yoki sotuvchi belgilaydigan ishlab chiqarish ustamasi qo'shiladi.",
-  "dv_mcp_title": "MCP serveri (AI vositalari uchun)",
-  "dv_mcp_intro": "AI yordamchilari va boshqa MCP mijozlari Model Context Protocol (MCP) orqali Radar Price-ga bevosita so'rov yuborishi mumkin. Yakuniy nuqta REST API bilan bir xil API kalitidan foydalanadi va barcha vositalar faqat o'qish uchun.",
-  "dv_mcp_tools": "Vositalar: belgilar ro'yxati, aktivlarni qidirish, joriy narxlar, kunlik tarix, valyuta va birlik konvertatsiyasi, aktivlarni taqqoslash, ma'lumot manbai va yangiligi metama'lumotlari.",
-  "dataset_technique": "Narxlar ochiq birjalar va bozor ma'lumotlari oqimlaridan avtomatik yig'iladi va ma'lumotnoma kurslari bo'yicha konvertatsiya qilinadi; jonli oqimi bo'lmagan raqamlar ko'rsatilgan rasmiy manbadan tadqiq qilinadi.",
-  "dataset_technique_researched": "Raqamlar ko'rsatilgan rasmiy manbalardan tadqiq qilinadi, har bir manbaning eng so'nggi nashri bilan tekshiriladi va valyuta konvertatsiyasi qo'llanilganda ma'lumotnoma kurslari bo'yicha konvertatsiya qilinadi.",
-  "u_litre": "litr",
-  "units_weight": "Og'irlik",
-  "units_volume": "Hajm"
- },
- "assets": {
-  "gold": "Oltin",
-  "silver": "Kumush",
-  "platinum": "Platina",
-  "palladium": "Palladiy",
-  "copper": "Mis",
-  "aluminum": "Alyuminiy",
-  "nickel": "Nikel",
-  "zinc": "Rux",
-  "lead": "Qo‘rg‘oshin",
-  "tin": "Qalay",
-  "cobalt": "Kobalt",
-  "lithium": "Litiy",
-  "uranium": "Uran",
-  "iron-ore": "Temir rudasi",
-  "steel": "Po‘lat",
-  "wti-oil": "WTI xom neft",
-  "brent-oil": "Brent xom neft",
-  "natural-gas": "Tabiiy gaz",
-  "gasoline": "Benzin",
-  "heating-oil": "Isitish moyi",
-  "wheat": "Bug‘doy",
-  "corn": "Makkajo‘xori",
-  "soybeans": "Soya",
-  "rice": "Guruch",
-  "sugar": "Shakar",
-  "coffee": "Kofe",
-  "cocoa": "Kakao",
-  "cotton": "Paxta",
-  "bitcoin": "Bitcoin",
-  "ethereum": "Ethereum",
-  "bnb": "BNB",
-  "xrp": "XRP",
-  "solana": "Solana",
-  "cardano": "Cardano",
-  "dogecoin": "Dogecoin",
-  "tron": "TRON",
-  "polkadot": "Polkadot",
-  "chainlink": "Chainlink",
-  "litecoin": "Litecoin",
-  "avalanche": "Avalanche",
-  "sp500": "S&P 500",
-  "nasdaq": "Nasdaq Composite",
-  "dow-jones": "Dow Jones",
-  "ftse-100": "FTSE 100",
-  "dax": "DAX",
-  "cac-40": "CAC 40",
-  "nikkei-225": "Nikkei 225",
-  "hang-seng": "Hang Seng",
-  "shanghai": "Shanghai Composite",
-  "nifty-50": "Nifty 50",
-  "sensex": "Sensex",
-  "egx30": "EGX 30",
-  "tasi": "Tadawul All Share (TASI)",
-  "bist-100": "BIST 100",
-  "bovespa": "Bovespa",
-  "asx-200": "ASX 200",
-  "tsx": "S&P/TSX Composite",
-  "kospi": "KOSPI",
-  "euro-stoxx-50": "Euro Stoxx 50",
-  "soybean-oil": "Soya moyi",
-  "soybean-meal": "Soya shroti",
-  "oats": "Suli",
-  "orange-juice": "Apelsin sharbati",
-  "live-cattle": "Tirik mol",
-  "feeder-cattle": "Boqiladigan mol",
-  "lean-hogs": "Yog‘siz cho‘chqa go‘shti",
-  "milk": "Sut (III sinf)",
-  "lumber": "Yog‘och",
-  "coal": "Ko‘mir (Nyukasl)",
-  "tea": "Choy",
-  "palm-oil": "Palma moyi",
-  "coconut-oil": "Kokos moyi",
-  "sunflower-oil": "Kungaboqar moyi",
-  "rapeseed-oil": "Raps moyi",
-  "rubber": "Tabiiy kauchuk",
-  "urea": "Karbamid o‘g‘it",
-  "dap": "DAP o‘g‘it",
-  "potash": "Kaliy o‘g‘iti (kaliy xlorid)",
-  "phosphate-rock": "Fosforit",
-  "beef": "Mol go‘shti",
-  "chicken": "Tovuq go‘shti",
-  "banana": "Banan",
-  "orange": "Apelsin",
-  "fish-meal": "Baliq uni",
-  "plywood": "Fanera",
-  "sawnwood": "Arralangan yog‘och (Malayziya)",
-  "steel-hrc": "Issiq prokatlangan po'lat (HRC)"
- },
- "kw": {
-  "price": "narx",
-  "today": "bugun",
-  "live": "jonli",
-  "rate": "kurs",
-  "per_gram": "grammiga",
-  "ounce": "unsiya",
-  "bar": "quyma",
-  "used": "ishlatilgan",
-  "karat": "karat",
-  "chart": "grafik",
-  "convert": "konverter",
-  "calculator": "kalkulyator",
-  "zakat": "zakot",
-  "forecast": "prognoz",
-  "history": "tarix",
-  "news": "yangiliklar",
-  "futures": "fyucherslar",
-  "scrap": "metallolom",
-  "jewelry": "taqinchoqlar",
-  "world": "jahon"
- },
- "legal": {
-  "about": [
-   "{site} oltin, kumush, boshqa metallar, energiya, qishloq xo‘jaligi mahsulotlari, aksiyalar, indekslar, kriptovalyutalar va valyutalarning jonli narxlarini sizning valyutangizda, ko‘plab mamlakat va tillar uchun ko‘rsatadi.",
-   "Narxlar ochiq bozor ma’lumot manbalaridan olinadi va har bir necha daqiqada yangilanadi. Ba’zi narxlar ochiq sahifalardan yoki qo‘lda yangilanadi va manbasini ko‘rsatadi.",
-   "Mahalliy chakana taxminlar jahon narxiga odatiy soliqlar, ishlov berish haqi va diler ustamalarini qo‘shadi, manbalar va sana ko‘rsatiladi. Bular taxminlar, rasmiy narx takliflari emas.",
-   "Shuningdek, biz oltin qiymati, zakot, foyda va birliklar kalkulyatorlarini, valyuta konverterini va narx ogohlantirishlarini taklif qilamiz."
-  ],
-  "privacy": [
-   "Radar Price Radar Price tomonidan taqdim etiladi. Saytda hisoblar yoki kirishlar yo‘q. Agar siz aloqa formasidan foydalansangiz, narx ogohlantirishini o‘rnatsangiz yoki API kalitini so‘rasangiz, biz siz bergan ma’lumotlarni (masalan, elektron pochta manzilingizni) faqat o‘sha funksiyani ishlatish uchun saqlaymiz. Til, mamlakat va mavzu tanlovlaringiz brauzeringizda saqlanadi.",
-   "Reklamalar, yoqilgan bo‘lsa, Google AdSense tomonidan taqdim etiladi, u mos reklamalarni ko‘rsatish uchun cookie-fayllardan foydalanishi mumkin. Buni Google reklama sozlamalarida boshqarishingiz mumkin.",
-   "Tashriflarni o'z hisoblagichimiz bilan sanaymiz. Har bir sahifa ko'rinishida faqat sahifa yo'lini, siz kelgan sayt nomini, mamlakatni, qurilma turini va tilni saqlaymiz. Bu hisoblagich hech qachon IP manzillarni, cookie-fayllarni yoki sizni aniqlaydigan hech narsani saqlamaydi va bu statistika faqat saytni yaxshilash uchun umumiy ko'rinishda ishlatiladi.",
-   "Biz tashrif buyuruvchilar saytdan qanday foydalanishini umumiy ko‘rinishda tushunish uchun Google Analytics’dan foydalanamiz. Google Analytics tashrif buyurilgan sahifalar, taxminiy joylashuv, qurilma va brauzer turi kabi foydalanish ma’lumotlarini to‘playdi va shu maqsadda Google’ning o‘z maxfiylik siyosatiga muvofiq cookie-fayllarni o‘rnatadi. Yevropa iqtisodiy hududida, Birlashgan Qirollikda va Shveytsariyada analitika va reklama saqlashi sukut bo‘yicha o‘chirilgan. Biz bu ma’lumotlardan alohida tashrif buyuruvchilarni aniqlash uchun hech qachon foydalanmaymiz va siz istalgan vaqtda Google Analytics’dan voz kechish brauzer qo‘shimchasi orqali undan voz kechishingiz mumkin.",
-   "Aloqa xabarlarida ular yuborilgan tarmoq manzili ham qayd etiladi, shunda biz javob bera olamiz va suiiste’molning oldini olamiz. Istalgan vaqtda bizdan ma’lumotlaringizni o‘chirishni so‘rashingiz mumkin — ma’lumotlarni o‘chirish sahifasiga qarang."
-  ],
-  "contact": [
-   "Savollar, tuzatishlar yoki hamkorlik so‘rovlari uchun: sayt ishga tushgach, ushbu sahifada e’lon qilinadigan aloqa manzilidan foydalaning.",
-   "Noto‘g‘ri narxni ko‘rsangiz, aktiv, mamlakat va to‘g‘ri qiymatni qayerda ko‘rganingizni xabar qiling."
-  ],
-  "terms": [
-   "{site} dan foydalanish orqali siz ushbu shartlarga rozilik bildirasiz. Sayt umumiy ma’lumot uchun taqdim etiladi.",
-   "Narxlar, grafiklar va taxminlar taxminiy bo‘lib, kechikishi yoki xato bo‘lishi mumkin va savdo yoki xarid uchun yagona asos sifatida ishlatilmasligi kerak.",
-   "Ma’lumotlarni ommaviy ravishda nusxalash yoki qayta sotish taqiqlanadi. Avtomatik kirish uchun bizning bepul API’dan foydalaning va saytni ko‘rsating.",
-   "Biz xizmatning istalgan qismini istalgan vaqtda o‘zgartirishimiz yoki to‘xtatishimiz mumkin va undan foydalanish natijasida yuzaga kelgan zararlar uchun javobgar emasmiz.",
-   "Xizmat Radar Price tomonidan taqdim etiladi.",
-   "Agar siz pullik API rejasini sotib olib, bekor qilsangiz, biz joriy davrning foydalanilmagan qismini foydalanilmagan kunlarga mutanosib ravishda qaytarib beramiz; bekor qilgan kuningiz foydalanilgan kun hisoblanadi. Agar reja ushbu shartlarni buzganingiz sababli bekor qilingan bo‘lsa, bu qo‘llanilmaydi."
-  ],
-  "disclaimer": [
-   "{site} broker, bank yoki moliyaviy maslahatchi emas va investitsiya bo‘yicha maslahat bermaydi.",
-   "Mahalliy chakana taxminlar, quyma ustamalari va qaytarib sotib olish ko‘rsatkichlari ochiq manbalarga asoslangan taxminlardir. Do‘konlar farq qiladi; narxni har doim sotuvchi bilan tasdiqlang.",
-   "O‘tgan natijalar kelajakdagi natijalarni belgilamaydi. Metallar, aksiyalar va kriptovalyutalarga investitsiya qilish xavf bilan bog‘liq, shu jumladan investitsiya qilingan mablag‘ni yo‘qotish xavfi bor."
-  ],
-  "cookies": [
-   "Biz faqat tilingiz, mamlakatingiz va mavzuni eslab qolish uchun zarur bo‘lgan brauzer xotirasidan foydalanamiz.",
-   "Reklamalar, yoqilgan bo‘lsa, Google AdSense tomonidan taqdim etiladi, u mos reklamalarni ko‘rsatish uchun cookie-fayllarni o‘rnatishi mumkin. Buni Google reklama sozlamalarida boshqarishingiz mumkin.",
-   "Rozilik talab qilinadigan hududlardagi tashrifchilardan reklama cookie-fayllari ishlatilishidan oldin rozilik so‘raladi.",
-   "Analitika cookie-fayllari: Google Analytics tashriflarni sanash va saytdan umumiy ko‘rinishda qanday foydalanilishini o‘lchash uchun cookie-fayllarni (masalan, _ga) o‘rnatadi. Yevropa iqtisodiy hududida, Birlashgan Qirollikda va Shveytsariyada bu cookie-fayllar sukut bo‘yicha o‘chirilgan holda qoladi."
-  ],
-  "developers": [
-   "Bizning narx API’imiz kichik loyihalar uchun bepul. Quyida kalit yarating va uni x-api-key sarlavhasida yuboring.",
-   "Endpointlar: barcha narxlar va ko‘rsatkichlar uchun /v1/overview, tarix uchun /v1/chart/SYMBOL?days=365, valyuta kurslari uchun /v1/rates.",
-   "Bepul kalitlar oyiga 150 ta so‘rovga ruxsat beradi. Javoblar qisqa muddatga keshlanadi, iltimos, bundan tezroq chaqirmang.",
-   "Narxlarimizni ko‘rsatganda, iltimos, saytni ko‘rsating."
-  ],
-  "methodology": [
-   "{site} 215 mamlakatda va 97 tilda metallar, energiya, qishloq xo'jaligi tovarlari, kriptovalyutalar, fond indekslari, aksiyalar va valyutalar narxlarini e'lon qiladi. Bu sahifada raqamlar qayerdan olinishi, mahalliy narxlar qanday hisoblanishi hamda kechikishlar, taxminlar va xatolarga qanday munosabatda bo'lishimiz tushuntiriladi — bular saytning o'zi qurilgan qoidalardir.",
-   "Global etalon narxlar ommaviy bozor ma'lumotlari lentalari (birja fyucherslari va spot ko'rsatkichlar)dan olinadi. Sanoat metallari narxlari ko'rsatilishidan oldin bir nechta ommaviy manbalar bilan solishtiriladi, kriptovalyuta narxlari esa ommaviy birja ma'lumotlaridan keladi. Agar lenta biror aktiv uchun ehtimoliy diapazondan tashqaridagi qiymatni xabar qilsa, bu qiymat avtomatik rad etiladi va oxirgi tekshirilgan narx o'z o'rnida qoladi.",
-   "Narxlar tarixi o'z ma'lumotlar bazamizda doimiy saqlanadi. Tarixiy qatorlar AQSh Federal zaxira tizimining FRED bazasi va Jahon bankining oylik tovar narxlari ma'lumotlari (Pink Sheet) asosida quriladi hamda biz ko'rsatadigan jonli lentalar orqali kundan kunga kengaytiriladi — biz tarixni hech qachon uchinchi tomon grafigidan qayta chizmaymiz.",
-   "Mahalliy narx — bu joriy valyuta kursi bo'yicha konvertatsiya qilingan va shu bozorda ishlatiladigan birlikda (gramm, unsiya, tola, kilo, barrel, litr va boshqalar) ifodalangan global etalon narxdir. Oltin aniq troya unsiyasi — 31.1034768 gramm bo'yicha konvertatsiya qilinadi, karat narxlari esa toza metall narxining probaga (24, 21, 18 va 14 karat) ko'paytirilganidir. Valyuta kurslari narxlarning o'zi bilan birga yig'iladi, shuning uchun mahalliy raqam va uning global raqami doimo bir vaqtga tegishli bo'ladi.",
-   "198 mamlakat bo'yicha biz mahalliy dilerlar va rasmiy manbalar amalda qancha undirishini — soliqlar, yasash xarajatlari va odatiy ustamalarni ham — tadqiq qilamiz va bu raqamlarni manbalari bilan birga ko'rsatamiz. Qolgan mamlakatlar uchun, shuningdek tadqiq qilingan raqam mavjud bo'lmagan quyma va tanga narxlari uchun biz tadqiq qilingan mamlakatlar medianasiga asoslangan taxminni ko'rsatamiz va uni taxmin deb belgilaymiz. Taxmin hech qachon tadqiq qilingan mahalliy narx sifatida taqdim etilmaydi.",
-   "Narxlar bozorlar ochiq paytda har bir necha daqiqada yangilanadi, sahifalar esa belgilangan jadval bo'yicha qayta quriladi; brauzeringizda ochiq sahifalar eng so'nggi narxni har 60 soniyada tekshiradi. Bozorlar dam olish kunlari va bayramlarda yopiladi, ayrim qatorlar esa tabiatan oylik bo'ladi — bunday hollarda eng so'nggi mavjud qiymat sanasi bilan ko'rsatiladi. Agar narxni manbadan ola olmasak, uni mavjud emas deb ko'rsatamiz: biz hech qachon narx o'ylab topmaymiz, bo'sh joyni to'ldirmaymiz yoki eski narxni joriy deb taqdim etmaymiz.",
-   "Biz bashoratlarni fakt sifatida e'lon qilmaymiz. Saytdagi yagona prognoz sahifasida nomlari ko'rsatilgan banklar va institutlar e'lon qilgan narx maqsadlari — har biri manbai va tekshirilgan sanasi bilan — keltiriladi. Agar xato topsangiz, support@radarprice.org manziliga yozing — tasdiqlangan xatolar ma'lumotlarda tuzatiladi va saytdagi har bir raqam shu ma'lumotlardan hosil qilingani uchun tuzatish raqam ko'rsatilgan hamma joyda paydo bo'ladi."
-  ]
- },
- "content": {
-  "gold": {
-   "about": "Oltin eng keng tarqalgan qimmatbaho metall va an’anaviy qiymat saqlash vositasi. Uning narxi dunyo miqyosida troy unsiyasida, ko‘plab mahalliy bozorlarda esa grammda yoki tolada ko‘rsatiladi; zargarlik buyumlari 10K dan 24K gacha karatda sotiladi.",
-   "drivers": [
-    "Foiz stavkalari va AQSh dollari",
-    "Inflyatsiya va iqtisodiy yoki siyosiy noaniqlik",
-    "Markaziy banklar xaridlari va investitsion talab"
-   ],
-   "uses": [
-    "Zargarlik buyumlari va sovg‘alar",
-    "Investitsion quymalar va tangalar",
-    "Elektronika va stomatologiya"
-   ]
+  "ui": {
+    "today": "bugun",
+    "updated": "Yangilangan: {t}",
+    "updated_label": "Yangilangan",
+    "wl_title": "Kuzatuv ro‘yxati",
+    "wl_add": "Kuzatuv ro‘yxatiga qo‘shish",
+    "wl_remove": "Kuzatuv ro‘yxatidan olib tashlash",
+    "wl_empty": "Siz hali hech qanday aktivni kuzatmayapsiz. Istalgan narx sahifasini oching va uni shu yerga qo‘shish uchun yulduzchani bosing.",
+    "pwa_install": "Radar Price ni o‘rnatish",
+    "pwa_install_line": "Tezroq kirish uchun ilovani bosh ekraningizga qo‘shing.",
+    "dismiss": "Rad et",
+    "app_title": "Ilovani yuklab oling",
+    "app_sub": "Jonli narxlar, ogohlantirishlar va grafiklar — bevosita bosh ekraningizda.",
+    "app_ios_steps": "Safari-da Ulashish belgisini, so'ng «Bosh ekranga qo'shish» ni bosing.",
+    "app_android_steps": "Brauzer menyusida (⋮) «Ilovani o'rnatish» yoki «Bosh ekranga qo'shish» ni bosing.",
+    "push_btn": "Menga xabar ber",
+    "push_note": "Narx maqsadingizdan oshganda ushbu qurilmaga bitta bildirishnoma yuboramiz. Hisob yoki e-pochta kerak emas.",
+    "push_saved": "Ogohlantirish saqlandi. Narx maqsadingizdan oshganda ushbu qurilmani bir marta xabardor qilamiz.",
+    "push_err": "Ogohlantirishni saqlab bo‘lmadi. Narxni tekshirib, qayta urinib ko‘ring.",
+    "push_denied": "Bildirishnomalar bloklangan. Brauzer sozlamalarida ushbu sayt uchun bildirishnomalarga ruxsat bering va qayta urinib ko‘ring.",
+    "push_unsupported": "Bu brauzer qurilma bildirishnomalarini qo‘llab-quvvatlamaydi.",
+    "push_mine": "Qurilmangiz ogohlantirishlari",
+    "push_del": "Ogohlantirishni o‘chirish",
+    "push_digest": "Kunlik narxlar sharhi",
+    "push_digest_note": "Har kuni ertalab siz kuzatadigan narxlar bilan bitta qisqa bildirishnoma — yoki hali ogohlantirishlaringiz bo'lmasa, kunning eng katta harakatlari.",
+    "push_digest_title": "Kunlik sharhingiz",
+    "push_digest_body": "Hozirgi narxlar: {items}",
+    "delayed": "Kechikish bilan",
+    "per": "{u} uchun",
+    "u_gram": "gramm",
+    "u_ounce": "unsiya",
+    "u_kilo": "kilogramm",
+    "u_tola": "tola",
+    "u_g10": "10 gramm",
+    "u_ton": "metrik tonna",
+    "u_barrel": "barrel",
+    "u_mmbtu": "MMBtu",
+    "u_gallon": "gallon",
+    "u_bushel": "bushel",
+    "u_lb": "funt",
+    "u_cwt": "100 funt",
+    "u_coin": "tanga",
+    "u_point": "ball",
+    "global_vs_local": "Jahon va mahalliy narx",
+    "global_price": "Jahon narxi",
+    "local_price": "Mahalliy narx",
+    "benchmark_reference": "Jahon benchmarki (ulgurji) — ma'lumot uchun konvertatsiya qilingan",
+    "local_estimate": "Mahalliy taxmin",
+    "est_retail": "Ishlov berish haqi bilan taxminiy chakana narx",
+    "est_note": "Faqat taxmin. Do‘konlar soliqlari, ishlov berish haqi va ustamasi bilan farq qiladi.",
+    "karat_title": "{a} karat bo‘yicha",
+    "karat": "Karat",
+    "purity": "Tozalik",
+    "price": "Narx",
+    "currencies_title": "{a} narxi boshqa valyutalarda",
+    "col_ounce": "Unsiyaga",
+    "col_gram": "Grammga",
+    "col_24h": "24 soat",
+    "col_7d": "7 kun",
+    "markets_title": "Metallar, energiya, qishloq xo‘jaligi va kripto",
+    "markets_sub": "{cur} da jonli narxlar",
+    "list_title": "Metallar, energiya, tovarlar va kriptovalyutalar narxlari: {country}",
+    "list_desc": "Oltin, kumush, platina, mis, neft, gaz, bug‘doy, kofe, fond indekslari, Bitcoin va boshqalar uchun jonli narxlar {cur} da.",
+    "alerts_title": "Narx ogohlantirishlari",
+    "alerts_desc": "Narx maqsadingizga yetganda telefoningizga yoki elektron pochtaga xabar oling.",
+    "alerts_cta": "Ogohlantirish yaratish",
+    "search_ph": "Masalan, {country} da {a} narxi…",
+    "search_btn": "Qidirish",
+    "search_country": "Qidirish Mamlakat",
+    "r1d": "1K",
+    "r1w": "1H",
+    "r1m": "1O",
+    "r1y": "1Y",
+    "r5y": "5Y",
+    "rall": "Barchasi",
+    "geo_ask": "{country} narxlarini {cur} da ko‘rsatilsinmi?",
+    "geo_yes": "Ha, o‘zgartirish",
+    "geo_no": "Yo‘q, rahmat",
+    "footer_note": "Narxlar taxminiy bo‘lib, kechikishi mumkin. Investitsiya bo‘yicha maslahat emas.",
+    "about": "Biz haqimizda",
+    "privacy": "Maxfiylik siyosati",
+    "contact": "Aloqa",
+    "theme": "Mavzu",
+    "language": "Til",
+    "country": "Mamlakat",
+    "faq_title": "Ko‘p so‘raladigan savollar",
+    "q1": "Bugun {country} da {a} narxi qancha?",
+    "a1": "Bugun {country} da {a} narxi {u} uchun {p} {cur} ni tashkil etadi. Bu jahon spot narxi bo‘lib, eng so‘nggi valyuta kursida hisoblanadi va har bir necha daqiqada yangilanadi.",
+    "a1_bench": "{country} uchun ko'rsatilgan {a} narxi eng so'nggi ayirboshlash kursi bo'yicha konvertatsiya qilingan global ulgurji benchmarkdir: har bir {u} uchun {p} {cur}. Bu faqat ma'lumot raqami bo'lib, mahalliy belgilanadigan mahalliy chakana narx emas.",
+    "a1_local": "{a} narxi {country}da bugun har bir {u} uchun {p} {cur} ni tashkil etadi. Bu rasmiy mahalliy narx ma'lumotlaridan tasdiqlangan mahalliy narxdir; ma'lumot uchun konvertatsiya qilingan global benchmark ushbu sahifada alohida ko'rsatilgan.",
+    "q2": "Nega mahalliy narx jahon narxidan farq qiladi?",
+    "a2": "Do‘konlar jahon spot narxiga ishlov berish haqi, soliqlar, import bojlari va diler ustamasini qo‘shadi, shuning uchun {country} dagi chakana narx odatda yuqoriroq bo‘ladi.",
+    "q3": "Narx qanchalik tez-tez yangilanadi?",
+    "a3": "Jonli bozor narxlari har bir necha daqiqada yangilanadi. Jonli oqimi bo‘lmagan narxlar qo‘lda yangilanadi va so‘nggi yangilanish vaqtini ko‘rsatadi.",
+    "cs_faq1_q": "{country} da benzin narxi qancha?",
+    "cs_faq1_a": "{country} da bir litr benzin (95 oktan) {petrol} turadi — taxminan {usd} AQSh dollari. Bu ko‘rsatkich {src} dan olingan, {date} holatiga ko‘ra, joriy valyuta kursida hisoblab chiqilgan.",
+    "cs_faq2_q": "{country} da uy xo‘jaligi elektr energiyasi qancha turadi?",
+    "cs_faq2_a": "{country} dagi uy xo‘jaliklari barcha soliqlarni qo‘shgan holda har bir kWh uchun o‘rtacha {elec} to‘laydi ({period}; manba: {src}).",
+    "cs_faq3_q": "{country} da Big Mac qancha turadi?",
+    "cs_faq3_a": "{country} da bitta Big Mac {price} turadi — taxminan {usd} AQSh dollari (The Economist Big Mac indeksi, {date}). Bu mamlakatlar o‘rtasida yashash qiymatini solishtirishning oddiy usulidir.",
+    "cs_faq4_q": "Bu narxlar qanchalik tez-tez yangilanadi?",
+    "cs_faq4_a": "Yoqilg‘i, elektr energiyasi va Big Mac narxlari sekin o‘zgaradi, shuning uchun ular bir necha oyda bir marta yangilanadi — va har bir ko‘rsatkich faqat e’lon qilingan manba mavjud bo‘lgan taqdirdagina, uning sanasi va manbai shu sahifada ko‘rsatilgan holda beriladi.",
+    "cn_faq1_q": "Bugun {country} da tangalardagi oltinning qiymati qancha?",
+    "cn_faq1_a": "Yuqoridagi har bir tanga jonli spot narxda sof oltin miqdori bo‘yicha baholanadi. Bugun {country} da bir gramm sof oltin {gram} turadi va jadval har bir tanganing sof oltin vaznini shu qiymatga ko‘paytiradi.",
+    "cn_faq2_q": "Nega dilerlar bu yerda ko‘rsatilgan qiymatlardan ko‘proq oladi?",
+    "cn_faq2_a": "Ushbu sahifadagi qiymatlar faqat jonli spot narxdagi oltin miqdorini hisobga oladi. Diler narxlariga ustama, ishlov berish haqi va soliqlar qo‘shiladi, shuning uchun ular yuqoriroq bo‘ladi.",
+    "cn_faq3_q": "Tanganing oltin qiymati qanday hisoblanadi?",
+    "cn_faq3_a": "Tanganing vazni uning probasiga ko‘paytirilib, grammdagi sof oltin miqdori topiladi va bu vazn oltinning gramm uchun jonli narxi bo‘yicha baholanadi.",
+    "rt_faq1_q": "Bugun {country} da AQSh dollari kursi qancha?",
+    "rt_faq1_a": "Bitta AQSh dollari bugungi o‘rtacha bozor kursi bo‘yicha {usd} {cur} ga teng. Ushbu sahifada keltirilgan valyutalar o‘rtasida istalgan summani aylantirish uchun yuqoridagi konvertordan foydalaning.",
+    "rt_faq2_q": "O‘rtacha bozor valyuta kursi nima?",
+    "rt_faq2_a": "Bu valyutaning jahon bozoridagi sotib olish va sotish narxlari o‘rtasidagi o‘rta nuqta — banklar o‘zaro savdo qiladigan kursdir. Banklar va ayirboshlash shoxobchalari o‘z ustamasini qo‘shadi, shuning uchun pulni amalda ayirboshlaganingizda oladigan kursingiz unchalik qulay bo‘lmaydi.",
+    "rt_faq3_q": "Bu valyuta kurslari qanchalik tez-tez yangilanadi?",
+    "rt_faq3_a": "Ushbu sahifadagi valyuta kurslari o‘rtacha bozor kurslari bo‘lib, har soatda yangilanadi.",
+    "cl_faq1_q": "{country} da oltinimning qiymatini qanday hisoblayman?",
+    "cl_faq1_a": "Yuqoridagi oltin kalkulyatoriga vazn va karatni kiriting. U oltingizni jonli jahon narxi bo‘yicha baholaydi — hozirda 24 karatli oltin uchun har bir {u} uchun {p} {cur} — va siz tanlagan karatning tozaligiga qarab uni moslashtiradi.",
+    "cl_faq2_q": "Oltin va kumushga qancha zakot beriladi?",
+    "cl_faq2_a": "Zakot qiymatning 2.5% ini tashkil etadi va oltiningiz 85 gramm nisobga — kumush uchun 595 gramm — yetganda hamda siz uni bir qamariy yil davomida saqlaganingizda beriladi. Yuqoridagi zakot kalkulyatori buni bugungi narxlar bo‘yicha hisoblab beradi. Bu yo‘riqnoma; o‘z holatingiz bo‘yicha olimdan so‘rang.",
+    "cl_faq3_q": "Nega do‘kon kalkulyator qiymatidan kam taklif qiladi?",
+    "cl_faq3_a": "Kalkulyator jahon spot narxiga asoslanadi. Do‘konlar ishlatilgan oltin uchun bundan kam to‘laydi, chunki ular ishlov berish haqini va o‘z ustamasini chegirib qoladi.",
+    "title": "Bugun {country} da {a} narxi | {cur} da {u} uchun",
+    "desc": "{country} da {cur} dagi {a} jonli narxi: gramm, unsiya va kilogramm bo‘yicha, narx grafigi va jahon hamda mahalliy narx. Har bir necha daqiqada yangilanadi.",
+    "title_idx": "Bugun {a} indeksi | jonli qiymat va grafik",
+    "desc_idx": "{a} indeksining jonli qiymati, kunlik o‘zgarishi va narx grafigi. Har bir necha daqiqada yangilanadi.",
+    "history_note": "Tarix kunlik yopilish narxlari asosida tuzilgan.",
+    "unit_label": "Birlik",
+    "sample_note": "Namuna ma’lumotlari",
+    "nav_all": "Bozorlar",
+    "nav_rates": "Valyutalar",
+    "nav_calc": "Kalkulyatorlar",
+    "cat_precious": "Qimmatbaho metallar",
+    "cat_industrial": "Sanoat metallari",
+    "cat_energy": "Energiya",
+    "cat_agri": "Qishloq xo‘jaligi",
+    "cat_index": "Fond indekslari",
+    "cat_crypto": "Kripto",
+    "bars_title": "{a} quymalari va tangalari: {cur} da sotib olish va sotish narxi",
+    "bar_size": "Hajmi",
+    "bar_buy": "Dilerdan sotib olish",
+    "bar_sell": "Dilerga sotish",
+    "bar_prem": "Spot narxdan ustama",
+    "bars_note": "Jahon narxi va odatdagi ustamaga asoslangan diler narxlari. Haqiqiy narxlar do‘kon va kunga qarab farq qiladi.",
+    "used_title": "Ishlatilgan va chiqindi {a}: {cur} da grammiga qaytarib sotib olish narxi",
+    "used_note": "Ishlatilgan zargarlik buyumlari odatda yangi narxdan past narxda qaytarib sotib olinadi. Bu odatiy taxminlar.",
+    "used_col": "Grammiga qaytarib sotib olish",
+    "ladder_title": "Og'irligi bo'yicha {a} quymalari: eritish qiymati va taxminiy do'kon narxi {cur} da",
+    "shop_title": "Yangi {a} sotib olish va ishlatilganini sotish: {cur} da grammiga do'kon narxlari",
+    "gp_title": "{country} mahalliy bozorida oltin gramm narxi",
+    "gp_board": "Mahalliy bozor narxi",
+    "gp_diff": "Spot narxdan farq",
+    "gp_note_excl": "Taxta narxlariga {term} — do‘konlar har bir buyumga qo‘shadigan tayyorlash haqi — va soliq kirmaydi. Farq taxta narxini bugungi spot narxdan kelib chiqadigan gramm narxi bilan solishtiradi.",
+    "gp_note_incl": "Taxta narxlariga {term} (tayyorlash haqi) kiradi. Farq taxta narxini bugungi spot narxdan kelib chiqadigan gramm narxi bilan solishtiradi.",
+    "gp_range": "Odatiy {term}: {range}.",
+    "gp_faq_q": "{country} mahalliy bozorida oltin gramm narxi qancha?",
+    "gp_faq_a": "{country}da {k}K gramm taxta narxi {date} holatiga {p} {cur} ({src}), {term} va soliqdan oldin.",
+    "cs_fuel_q": "{country}da {fuel} qancha turadi?",
+    "cs_fuel_a": "{country}da bir litr {fuel} {price} turadi — taxminan {usd} AQSh dollari. Raqam {src} manbasidan, {date} holatiga, joriy ayirboshlash kursi bo'yicha o'girilgan.",
+    "cs_fuel_h": "{country}da turlari bo'yicha yoqilg'i narxlari",
+    "an_title": "{country}da {asset} uchun rasmiy tartibga solingan narx",
+    "an_line": "{label}: {unit} uchun {price} {cur} ({season}). Manba: {src}, {date}.",
+    "an_note": "Bu hokimiyat tomonidan belgilangan tartibga solingan narx, bozor narxi emas. Yuqoridagi global mezon taqqoslash uchun o'girilgan ulgurji havola; u {country}dagi narx emas.",
+    "an_faq_q": "{country}da {asset} uchun rasmiy narx qancha?",
+    "u_quintal": "kvintal (100 kg)",
+    "u_ardeb": "ardeb (150 kg)",
+    "kerosene": "Kerosin",
+    "est_median_making": "Global baholash asosi: o'rtacha ishlab chiqarish to'lovi {p}%.",
+    "est_median_used": "Global baholash asosi: ishlatilgan oltin uchun o'rtacha chegirma {p}%.",
+    "est_size_note": "O'rganilgan mukofotsiz o'lchamlar (yarim unsiya, tola) faqat eritish qiymatini ko'rsatadi.",
+    "rates_title": "{cur} ga nisbatan valyuta kurslari",
+    "rates_sub": "O‘rtacha bozor kurslari, har soatda yangilanadi",
+    "rates_desc": "Dunyoning asosiy valyutalarining {cur} ga nisbatan jonli kurslari va valyuta konvertori.",
+    "curr_title": "Jonli valyuta kurslari — AQSh dollariga nisbatan barcha 166 valyuta",
+    "curr_desc": "Barcha 166 valyutaning AQSh dollariga nisbatan jonli kurslari va valyuta konvertori.",
+    "mg_add": "Aktiv qo'shish",
+    "mg_asset": "Metall",
+    "mg_bar": "quyma",
+    "mg_buy_cur": "Xarid valyutasi",
+    "mg_buy_date": "Xarid sanasi (ixtiyoriy)",
+    "mg_buy_price": "Xarid narxi (ixtiyoriy)",
+    "mg_cancel": "Bekor qilish",
+    "mg_cost_unknown": "Xarid narxi qayd etilmagan",
+    "mg_delete": "O'chirish",
+    "mg_desc": "Oltin, kumush, platina va palladiy aktivlaringizni jonli narxlarda kuzating: umumiy qiymat, xarid qiymati va foyda yoki zarar. Faqat qurilmangizda saqlanadi — hisob yo'q, hech narsa yuklanmaydi.",
+    "mg_display_cur": "Qiymatlarni ko'rsatish",
+    "mg_edit": "Tahrirlash",
+    "mg_empty": "Hali aktiv yo'q. Birinchi oltin yoki kumush buyumingizni yuqorida qo'shing va uning bugungi qiymatini ko'ring.",
+    "mg_export": "Eksport",
+    "mg_gain": "Foyda / zarar",
+    "mg_holdings": "Aktivlaringiz",
+    "mg_import": "Import",
+    "mg_import_err": "Bu faylni “Mening Oltinim” eksporti sifatida o'qib bo'lmadi.",
+    "mg_karat": "Karat",
+    "mg_label": "Yorliq (ixtiyoriy)",
+    "mg_label_ph": "masalan, buvimning bilaguzugi",
+    "mg_melt_note": "Qiymatlar diler ustamalari, yasash haqi va soliqlardan oldingi jonli eritish (spot) narxidan foydalanadi.",
+    "mg_nav": "Mening Oltinim",
+    "mg_partial": "Ba'zi narxlar mavjud emas, shuning uchun jami {m} ta aktivdan {n} tasini qamrab oladi.",
+    "mg_preset": "Tanga / quyma",
+    "mg_preset_custom": "Maxsus vazn",
+    "mg_prices_link": "Mamlakatingiz uchun bugungi do'kon narxlarini ko'ring",
+    "mg_privacy": "Dizayni bo'yicha maxfiy: aktivlaringiz faqat shu brauzerda, shu qurilmada saqlanadi. Serverlarimizga hech narsa yuborilmaydi va hisob yo'q.",
+    "mg_ratio": "Oltin : kumush qiymat nisbati",
+    "mg_save": "Aktivni saqlash",
+    "mg_tag": "Oltiningiz bugun qancha turadi? Ega bo'lgan buyumlaringizni qo'shing va ularning jonli qiymatini, qancha to'laganingizni hamda foyda yoki zararingizni ko'ring — har daqiqa yangilanadi.",
+    "mg_title": "Mening Oltinim — Oltin va Kumush Aktivlaringizning Jonli Qiymati",
+    "mg_total_cost": "Xarid qiymati",
+    "mg_total_value": "Umumiy qiymat",
+    "mg_unavailable": "Narx mavjud emas",
+    "mg_unit_g": "gramm",
+    "mg_unit_oz": "troya unsiyasi",
+    "mg_weight": "Vazn",
+    "rates_page_title": "Valyuta kurslari va konverter: {country}",
+    "conv_title": "Valyuta konverteri",
+    "conv_amount": "Summa",
+    "conv_from": "Dan",
+    "conv_to": "Ga",
+    "conv_result": "{amount} {from} = {value} {to}",
+    "calc_page_title": "Oltin kalkulyatori va zakot kalkulyatori: {country}",
+    "calc_page_desc": "Oltiningiz qiymatini og‘irligi va karati bo‘yicha {cur} da hisoblang hamda bugungi narxlar bo‘yicha oltin va kumush zakotini tekshiring.",
+    "calc_title": "Oltin qiymati kalkulyatori",
+    "calc_weight": "Og‘irlik",
+    "calc_unit": "Birlik",
+    "calc_karat": "Karat",
+    "calc_value": "Taxminiy qiymat",
+    "calc_note": "Jahon narxiga asoslangan. Do‘konlar ishlatilgan oltin uchun bundan kam to‘laydi.",
+    "scrap_title": "Oltin chiqindisi kalkulyatori",
+    "scrap_discount": "Diler chegirmasi %",
+    "scrap_melt": "Eritish qiymati",
+    "tax_title": "Oltin solig'i va import boji kalkulyatori",
+    "tax_type": "Mahsulot turi",
+    "tax_bullion": "Quymalar (quymalar va tangalar)",
+    "tax_jewelry": "Zargarlik buyumlari",
+    "tax_duty": "Import boji",
+    "tax_vat": "QQS",
+    "tax_total": "Soliqlar bilan jami",
+    "tax_nodata": "Bu tanlov uchun hali tadqiq qilingan soliq ma'lumotlari yo'q.",
+    "vat_title": "QQS kalkulyatori",
+    "vat_rate": "QQS stavkasi %",
+    "vat_mode": "Narx turi",
+    "vat_incl": "QQS bilan",
+    "vat_excl": "QQSsiz",
+    "vat_net": "QQSsiz narx",
+    "vat_gross": "QQS bilan narx",
+    "zakat_title": "Oltin va kumushdan zakot",
+    "zakat_nisab_gold": "Oltin nisobi (85 gramm)",
+    "zakat_nisab_silver": "Kumush nisobi (595 gramm)",
+    "zakat_gold_g": "Oltiningiz grammda (24 karatga teng)",
+    "zakat_silver_g": "Kumushingiz grammda",
+    "zakat_due": "To‘lanadigan zakot (2,5%)",
+    "zakat_note": "Zakot nisobdan oshgan, bir oy yil davomida saqlangan boylikdan to‘lanadi. Bu yo‘riqnoma; o‘z holatingiz bo‘yicha olimdan so‘rang.",
+    "zakat_below": "Nisobdan past: ushbu summadan zakot to‘lanmaydi.",
+    "related_title": "Mashhur qidiruvlar",
+    "retail_basis": "{n} ta mahalliy manbaga asoslangan, {d} tekshirilgan.",
+    "u_share": "aksiya",
+    "u_rate": "kurs",
+    "u_mbf": "1 000 fut taxta",
+    "cat_stock": "Aksiyalar",
+    "cat_forex": "Valyuta juftliklari",
+    "cat_construction": "Qurilish materiallari",
+    "perf_title": "Ko‘rsatkichlar",
+    "p_7d": "1 hafta",
+    "p_30d": "1 oy",
+    "p_90d": "3 oy",
+    "p_ytd": "Yil boshidan",
+    "p_1y": "1 yil",
+    "p_5y": "5 yil",
+    "range52": "52 haftalik oraliq",
+    "ath": "Ma’lumotlarimizdagi eng yuqori",
+    "atl": "Ma’lumotlarimizdagi eng past",
+    "since": "{d} dan boshlab tarix",
+    "about_title": "{a} haqida",
+    "drivers_title": "Narxga nima ta’sir qiladi",
+    "uses_title": "Nima uchun ishlatiladi",
+    "source_note": "Manba: {s}. Narxlar taxminiy bo‘lib, kechikishi mumkin.",
+    "about_stock": "{a} aksiyalari {c} da narxlanadi. Sahifada so‘nggi kechikkan narx, bugungi o‘zgarish va uzoqroq davrlardagi o‘zgarish, shuningdek, xuddi shu narx boshqa valyutalarda ko‘rsatiladi.",
+    "about_forex": "{a} birinchi valyutaning bir birligi ikkinchi valyutadan qancha sotib olishini ko‘rsatadi. Kurslar foiz stavkalari, inflyatsiya, savdo va ikki mamlakatning iqtisodiy yangiliklari bilan o‘zgaradi.",
+    "about_crypto": "{a} — kriptovalyuta. Uning narxini birjalarda kecha-kunduz savdo belgilaydi va u tez o‘zgarishi mumkin. Sahifada jonli narx, turli davrlardagi o‘zgarish va boshqa valyutalardagi narx ko‘rsatiladi.",
+    "about_commodity": "{a} — savdo tovari. Uning narxiga taklif, talab, ob-havo, valyutalar va yangiliklar ta’sir qiladi. Sahifada so‘nggi narx, turli davrlardagi o‘zgarish va boshqa valyutalardagi narx ko‘rsatiladi.",
+    "about_index": "{a} aksiyalar savatining ko‘rsatkichini o‘lchaydi. Qiymat indeks punktlarida ifodalanadi va uning kompaniyalari aksiyalari narxlari bilan birga o‘zgaradi.",
+    "tail_list_title": "Aksiyalar, kripto, valyuta juftliklari va boshqa tovarlar",
+    "tail_list_desc": "Jahon aksiyalari, qo‘shimcha kriptovalyutalar, valyuta juftliklari va qo‘shimcha tovarlarning jonli narxlari, grafiklar va ko‘rsatkichlar bilan.",
+    "tail_title": "Bugungi {a} narxi | jonli qiymat va grafik",
+    "tail_desc": "{a} ning jonli narxi, grafik va 1 hafta, 1 oy, 1 yil va undan ko‘proq davrdagi ko‘rsatkichlar bilan. Har bir necha daqiqada yangilanadi.",
+    "nav_dev": "Dasturchilar",
+    "nav_compare": "Solishtirish",
+    "terms": "Foydalanish shartlari",
+    "disclaimer": "Javobgarlikni cheklash",
+    "cookies": "Cookie-fayllar siyosati",
+    "developers": "Dasturchilar uchun API",
+    "alert_title": "Narx ogohlantirishini olish",
+    "alert_email": "Elektron pochtangiz",
+    "alert_target": "Maqsadli narx ({cur})",
+    "alert_above": "Yuqoriga o‘tadi",
+    "alert_below": "Pastga tushadi",
+    "alert_dir": "Yo'nalish",
+    "alert_submit": "Ogohlantirish yaratish",
+    "alert_ok": "Ogohlantirish saqlandi. Narx maqsadingizdan o‘tganda sizga bir marta elektron pochta orqali xabar beramiz.",
+    "alert_err": "Ogohlantirishni saqlab bo‘lmadi. Elektron pochta va narxni tekshirib, qayta urinib ko‘ring.",
+    "alert_privacy": "Elektron pochtangizni faqat shu ogohlantirishni yuborish uchun ishlatamiz.",
+    "contact_title": "Bizga xabar yuboring",
+    "contact_name": "Ismingiz",
+    "contact_email": "Elektron pochtangiz",
+    "contact_msg": "Xabar",
+    "contact_send": "Yuborish",
+    "contact_ok": "Rahmat. Xabaringiz yuborildi.",
+    "contact_err": "Xabarni yuborib bo‘lmadi. Iltimos, keyinroq qayta urinib ko‘ring.",
+    "dev_title": "Bepul narx API",
+    "dev_desc": "Bizning narxlarimizdan o‘z ilovangiz yoki veb-saytingizda foydalaning. Bepul kalitlar biz kuzatadigan har bir aktivni qamrab oladi va oyiga 150 ta so‘rov bilan cheklangan. Iltimos, saytimizga havola bering.",
+    "dev_endpoints": "Endpointlar",
+    "dev_request": "Bepul API kalit olish",
+    "dev_email": "Elektron pochtangiz",
+    "dev_purpose": "Nima yaratmoqchisiz?",
+    "dev_get": "Kalit olish",
+    "dev_key": "API kalitingiz (hozir saqlang, u faqat bir marta ko‘rsatiladi)",
+    "dev_err": "Kalit yaratib bo‘lmadi. Elektron pochtani tekshirib, qayta urinib ko‘ring.",
+    "dev_usage": "Kalitni x-api-key sarlavhasida yuboring.",
+    "cmp_title": "Ikki aktivni solishtirish",
+    "cmp_a": "Birinchi aktiv",
+    "cmp_b": "Ikkinchi aktiv",
+    "cmp_ratio": "Nisbat (birinchisi ikkinchisiga bo‘lingan)",
+    "cmp_now": "Hozir",
+    "cmp_desc": "Istalgan ikki aktivni vaqt bo‘yicha nisbati bilan solishtiring, masalan, oltin va kumush nisbati.",
+    "cmp_page_title": "{country} da narxlar va nisbatlarni solishtirish",
+    "roi_title": "Foyda kalkulyatori",
+    "roi_buy": "Sotib olish narxi",
+    "roi_amount": "Miqdor",
+    "roi_now": "Joriy narx",
+    "roi_profit": "Foyda yoki zarar",
+    "roi_pct": "Daromadlilik",
+    "units_title": "Birliklar konverteri",
+    "units_value": "Qiymat",
+    "units_from": "Dan",
+    "units_to": "Ga",
+    "calc_tools_desc": "Oltin qiymati, zakot, foyda va birliklar uchun kalkulyatorlar.",
+    "nav_costs": "Xarajatlar",
+    "costs_title": "{country} da yashash qiymati: yoqilg‘i, elektr energiyasi va Big Mac narxlari",
+    "costs_desc": "{country} da {cur} da eng so‘nggi yoqilg‘i narxlari, uy xo‘jaligi elektr tarifi va Big Mac narxi, manbalari bilan.",
+    "fuel_h": "Yoqilg‘i narxlari",
+    "petrol95": "Benzin (95 oktan)",
+    "diesel": "Dizel",
+    "lpg": "LPG (avtogaz)",
+    "per_litre": "litriga",
+    "elec_h": "Uy xo‘jaligi elektr energiyasi",
+    "elec_note": "Barcha soliqlar bilan kiradigan uy xo‘jaligining kWh uchun o‘rtacha narxi",
+    "water_h": "Uy xo‘jaligi suvi",
+    "per_m3": "kub metr uchun (m³)",
+    "water_note": "Har bir kub metr uchun e’lon qilingan turar-joy tarifi; asos (blok, kanalizatsiya, soliqlar) manba satrida ko‘rsatilgan",
+    "cs_water_q": "{country} da uy xo‘jaligi suvi qancha turadi?",
+    "cs_water_a": "{country} dagi uy xo‘jaliklari e’lon qilingan turar-joy tarifi bo‘yicha har bir kub metr uchun {water} to‘laydi ({period}; manba: {src}).",
+    "lpg_cyl_h": "LPG pishirish gazi baloni",
+    "per_cylinder": "{kg} kg balon uchun",
+    "lpg_cyl_note": "Ko‘rsatilgan o‘lchamdagi bitta to‘ldirish balonining e’lon qilingan narxi; depozit va yetkazib berish qo‘shimcha bo‘lishi mumkin",
+    "cs_lpgcyl_q": "{country} da LPG baloni qancha turadi?",
+    "cs_lpgcyl_a": "{country} da {kg} kg LPG baloni e’lon qilingan narxda {price} turadi ({period}; manba: {src}).",
+    "per_kwh": "kWh uchun",
+    "bigmac_h": "Big Mac narxi",
+    "bigmac_note": "{country} da bitta Big Mac, yashash qiymatini solishtirishning oddiy usuli",
+    "costs_asof": "Ma’lumotlar {date} holatiga ko‘ra",
+    "costs_source": "Manba: {src}",
+    "costs_note": "Bu ko‘rsatkichlar sekin o‘zgaradi, bir necha oyda bir marta yangilanadi va faqat e’lon qilingan manba mavjud bo‘lgan joylarda ko‘rsatiladi.",
+    "u_sheet": "taxta",
+    "u_m3": "kub metr",
+    "nav_coins": "Tangalar va birliklar",
+    "coins_title": "{country} da oltin tangalar va birliklar: oltin miqdori qiymati",
+    "coins_desc": "{country} da mashhur tangalar va mahalliy oltin birliklarining oltin miqdori qiymati, {cur} da, jonli oltin narxiga asoslangan.",
+    "coin_weight": "Og‘irlik",
+    "coin_fine": "Tozalik darajasi",
+    "coin_pure": "Sof oltin",
+    "coin_value": "Oltin qiymati",
+    "coins_note": "Faqat jonli spot narxdagi oltin miqdori. Diler narxlariga ustama, ishlov berish haqi va soliqlar kiradi, shuning uchun ular yuqoriroq bo‘ladi.",
+    "fc_ath": "Barcha vaqtlardagi eng yuqori",
+    "fc_bank": "Bank",
+    "fc_context": "Oltin kontekstda",
+    "fc_current": "Bugungi oltin narxi",
+    "fc_desc": "Yirik banklar oltin narxi bo'yicha nimani prognoz qilmoqda: nashr etilgan har bir maqsad uning manbai va sanasi bilan, bugungi narxdan ko'zda tutilgan harakat va oltinning 52 haftalik oralig'i.",
+    "fc_drivers": "Prognozlar nimaga asoslangan",
+    "fc_faq1_a": "Yagona prognoz yo'q. Yuqorida kuzatiladigan banklar 2026 yil oxiri uchun bir troya unsiyasi uchun {low} dan {high} AQSh dollarigacha maqsadlarni nashr etadi, ularning har biri markaziy bank xaridlari, foiz stavkalari va dollar bo'yicha turli taxminlarga ega.",
+    "fc_faq1_q": "2026 yil uchun oltin narxi prognozi qanday?",
+    "fc_faq2_a": "Ko'pincha aniq emas. 2025 yilda nashr etilgan bank maqsadlari oltin yilni aslida yakunlagan joyidan past edi. Har bir maqsadni bitta bankning ssenariysi sifatida qabul qiling va uning qanday qayta ko'rib chiqilishini kuzating.",
+    "fc_faq2_q": "Banklarning oltin prognozlari amalga oshadimi?",
+    "fc_h_end2026": "2026 yil oxiri",
+    "fc_h_end2027": "2027 yil oxiri",
+    "fc_h_h22026": "2026 yilning ikkinchi yarmi",
+    "fc_h_q42026": "2026 yil 4-chorak o'rtachasi",
+    "fc_hi52": "52 haftalik eng yuqori",
+    "fc_horizon": "Ufq",
+    "fc_implied": "Ko'zda tutilgan harakat",
+    "fc_lo52": "52 haftalik eng past",
+    "fc_note": "Prognoz nashriyotchining bayon etilgan taxminlari asosidagi bahosi bo'lib, va'da emas. Banklar bu maqsadlarni yil davomida qayta ko'rib chiqadi va qayta ko'rib chiqishlar manzaraning bir qismidir.",
+    "fc_published": "Nashr etildi",
+    "fc_source": "Manba",
+    "fc_table": "Banklarning oltin narxi prognozlari",
+    "fc_target": "Maqsad",
+    "fc_title": "Oltin narxi prognozi",
+    "fc_ytd": "Bu yil",
+    "dv_approved": "Tasdiqlandi. API kalitingiz:",
+    "dv_assets_col": "Aktivlar",
+    "dv_awaiting": "To'lov tasdiqlanishi kutilmoqda. Bir daqiqadan keyin qayta tekshiring.",
+    "dv_baseurl": "Asosiy URL",
+    "dv_card": "Karta / PayPal (butun dunyo bo'ylab)",
+    "dv_cat_agri": "Qishloq xo'jaligi (bug'doy, qahva, shakar...)",
+    "dv_cat_crypto": "Kriptovalyutalar",
+    "dv_cat_energy": "Energetika (neft, gaz, yoqilg'ilar)",
+    "dv_cat_forex": "Valyuta juftliklari",
+    "dv_cat_index": "Aksiya indekslari",
+    "dv_cat_industrial": "Sanoat metallari (mis, nikel, rux, litiy...)",
+    "dv_cat_precious": "Qimmatbaho metallar (oltin, kumush, platina, palladiy)",
+    "dv_cat_stock": "Aksiyalar",
+    "dv_check": "Holatni tekshirish",
+    "dv_contact_us": "biz bilan bog'laning",
+    "dv_continue": "To'lovga o'tish",
+    "dv_crypto": "Kripto (USDT, BTC, ETH...)",
+    "dv_desc": "Oltin, kumush, sanoat metallari, neft, ekinlar, 39 kriptovalyuta, aksiyalar, indekslar va 166 valyuta uchun jonli narxlar va 5 yillik tarixga ega bepul va pullik JSON API. Bir daqiqada bepul kalit so'rang.",
+    "dv_email": "Elektron pochta",
+    "dv_endpoint": "Endpoint",
+    "dv_ep_chart": "Kunlik tarix (qiymat, ochilish, eng yuqori, eng past)",
+    "dv_ep_overview": "Eng so'nggi narx, kunlik o'zgarish, ko'rsatkichlar (1 haftadan 5 yilgacha), 52 haftalik va butun davr oralig'i, doirangizdagi har bir aktiv uchun 7 kunlik sparkline",
+    "dv_ep_rates": "USD ga nisbatan 166 valyuta kurslari, har soatda yangilanadi",
+    "dv_ep_symbols": "Har bir belgi va kalitingiz uni qamrab oladimi yoki yo'qmi",
+    "dv_ep_usage": "Rejangiz, doirangiz va bugungi foydalanishingiz",
+    "dv_everything": "Hammasi",
+    "dv_faq1_a": "Ha. Free rejasi biz kuzatadigan barcha aktivlarni qamrab oladi — jumladan, ko'pchilik narx API lari umuman sotmaydigan kam uchraydigan xomashyolarni ham — oyiga 150 ta so'rov bilan. Bepul kalitlar qo'lda tasdiqlanadi, odatda bir kun ichida, va biz sizdan saytga havola berishingizni so'raymiz.",
+    "dv_faq1_q": "Narx API haqiqatan ham bepulmi?",
+    "dv_faq2_a": "Fyucherslar, aksiyalar va indekslar taxminan har 15 daqiqada, asosiy kripto deyarli real vaqtda, ba'zi sanoat metallari esa har bir necha soatda yangilanadi. Hech bir reja tikma-tik ma'lumot bermaydi. Har bir javob yangilanish vaqtini o'z ichiga oladi.",
+    "dv_faq2_q": "Ma'lumotlar qanchalik yangi?",
+    "dv_faq3_a": "{n} ta aktiv: {list}, qo'shimcha ravishda 166 valyuta uchun valyuta kurslari.",
+    "dv_faq3_q": "Qaysi aktivlar qamrab olingan?",
+    "dv_faq4_a": "Rejani va kerakli toifalarni tanlang, karta (butun dunyo bo'ylab) yoki kripto bilan to'lang, to'lov tasdiqlanganda kalitingiz avtomatik faollashadi.",
+    "dv_faq4_q": "Pullik rejalar qanday ishlaydi?",
+    "dv_faq5_a": "Ha — Local rejasi /v1/local orqali har bir mamlakat bo'yicha chakana ma'lumotlarni qo'shadi: oltin va kumush soliqlari, import bojlari, zargarlik haqqi va quyma ustama narxlari, har biri rasmiy manbasi va tekshirish sanasi bilan, siz tanlagan mamlakatlar uchun. Bu mamlakatlarning aksariyati boshqa hech bir API tomonidan sotilmaydi.",
+    "dv_faq5_q": "Faqat jahon narxlari o'rniga mahalliy do'kon narxlarini olsam bo'ladimi?",
+    "dv_faq6_a": "Ha, /v1/chart orqali ko'pchilik aktivlar uchun taxminan 5 yilgacha kunlik tarix.",
+    "dv_faq6_q": "Tarixiy ma'lumotlarni olsam bo'ladimi?",
+    "dv_faq_title": "Tez-tez so'raladigan savollar",
+    "dv_free_approval": "(bepul, tasdiq kerak)",
+    "dv_free_word": "Bepul",
+    "dv_getkey": "Kalit olish",
+    "dv_headers_note": "Har bir javobdagi sarlavhalar: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Limitdan oshsangiz HTTP 429 olasiz. Iltimos, javoblarni keshlang va saytga havola bering.",
+    "dv_intro": "Narxlarimizdan ilovangizda, jadvalingizda, botingizda yoki veb-saytingizda foydalaning. HTTPS orqali JSON, 5 yillik kunlik tarix, 166 valyuta. Quyida bepul kalit so'rang; pullik rejalar limitlarni oshiradi, Pro, Business va Local esa barcha toifalarni ochadi — jumladan, ko'pchilik API lar sotmaydigan sanoat, qishloq xo'jaligi, aksiya va indeks narxlarini.",
+    "dv_k_agri": "qishloq xo'jaligi",
+    "dv_k_crypto": "kriptovalyutalar",
+    "dv_k_energy": "energetika",
+    "dv_k_forex": "valyuta juftliklari",
+    "dv_k_index": "indekslar",
+    "dv_k_industrial": "sanoat metallari",
+    "dv_k_precious": "qimmatbaho metallar",
+    "dv_k_stock": "aksiyalar",
+    "dv_maxage": "Ma'lumotning maksimal yoshi",
+    "dv_need": "Sizga nima kerak?",
+    "dv_notfound": "Topilmadi. ID va kodni tekshiring.",
+    "dv_paywith": "To'lov usuli",
+    "dv_pending": "Tasdiq kutilmoqda. Keyin tekshirish uchun so'rov ID ingizni {id} va holat kodingizni {token} saqlang.",
+    "dv_permin": "Daqiqasiga",
+    "dv_plan": "Reja",
+    "dv_plan_label": "Reja",
+    "dv_plans": "Rejalar",
+    "dv_plans_note": "Narxlar oyiga USD da ko'rsatilgan va o'zgarishi mumkin. Bepul kalitlar tasdiqni talab qiladi; pullik kalitlar to'lov tasdiqlangandan keyin avtomatik faollashadi. Enterprise yoki yuqoriroq limitlar uchun:",
+    "dv_app_note": "Pullik rejalar ilova ichida sotilmaydi. Obuna bo'lish yoki yangilash uchun veb-saytimizdagi dasturchilar sahifasini oching — rejangiz va API kalitingiz u yerda mutlaqo bir xil.",
+    "dv_app_btn": "Veb-saytni oching",
+    "dv_price": "Narx",
+    "dv_purpose": "Nima yaratmoqchisiz? (ixtiyoriy)",
+    "dv_quick": "Tez boshlash",
+    "dv_received": "So'rov qabul qilindi.",
+    "dv_rejected": "Rad etildi. {note}",
+    "dv_req_free": "Bepul kalit so'rash",
+    "dv_req_id": "So'rov ID si",
+    "dv_reqmo": "So'rovlar / oy",
+    "dv_returns": "Qaytaradi",
+    "dv_scope_all": "Barcha aktivlar",
+    "dv_scope_local": "Barcha aktivlar + mamlakat bo'yicha mahalliy narxlar",
+    "dv_scope_starter": "Qimmatbaho metallar, kripto, energetika va valyutalar",
+    "dv_spec": "OpenAPI spetsifikatsiyasi",
+    "dv_status": "Holat: {status}",
+    "dv_status_code": "Holat kodi",
+    "dv_supported": "Qo'llab-quvvatlanadigan aktivlar",
+    "dv_syms_label": "Yoki muayyan aktivlar (vergul bilan ajratilgan belgilar, masalan GOLD, SILVER, BTC)",
+    "dv_title": "Oltin, metallar, kripto, xomashyo, aksiyalar va valyutalar uchun bepul narx API",
+    "dv_wrong": "Nimadir xato ketdi. Iltimos, qayta urinib ko'ring.",
+    "dv_your_request": "Sizning so'rovingiz",
+    "nw_brief_h": "Bugungi bozor sharhi",
+    "share_btn": "Ulashish",
+    "brief_movers": "Eng katta harakatlar",
+    "card_visit": "Radar Price-ga o'ting",
+    "card_browse": "Barcha jonli narxlarni ko'ring",
+    "nw_brief_sub": "O'z narx ma'lumotlarimiz asosida hisoblangan — fikrlar yo'q, faqat raqamlar.",
+    "nw_desc": "Jonli narxlar, banklarning oltin prognozlari hamda World Gold Council, LBMA va Silver Institute sarlavhalari asosida hisoblanadigan kunlik bozor sharhi.",
+    "nw_empty": "Sarlavhalar hozircha mavjud emas — iltimos, birozdan so'ng qayta tekshiring.",
+    "nw_news_h": "Sohadan",
+    "nw_news_sub": "World Gold Council, LBMA va Silver Institute sarlavhalari, har biri manbasiga havola bilan.",
+    "nw_source": "Manba",
+    "nw_targets_h": "Banklarning oltin prognozlari",
+    "nw_targets_link": "To'liq prognoz sahifasi",
+    "nw_targets_sub": "Yirik banklar oltindan nimani kutmoqda — manbalar va sanalar bilan kuzatiladi.",
+    "nw_title": "Bozor yangiliklari va kunlik sharh",
+    "nw_updated": "Yangilangan {t}",
+    "ct_candles": "Shamlar",
+    "chart_expand": "Grafikni kengaytirish",
+    "chart_close": "To'liq ekrandan chiqish",
+    "ct_line": "Chiziq",
+    "hist_change": "O'zgarish",
+    "hist_close": "Yopilish",
+    "hist_date": "Sana",
+    "hist_title": "Narxlar tarixi",
+    "cat_less": "Kamroq ko'rsatish",
+    "cat_more": "Ko'proq ko'rsatish",
+    "app_dl_cta": "Ilovani yuklab oling — shu yerga bosing",
+    "app_dl_pc": "Ushbu kompyuter uchun",
+    "app_dl_phone": "Mobil versiya",
+    "app_dl_pc_steps": "Ushbu kompyuterga o'rnatish uchun: brauzeringiz menyusini oching va “Ilovani o'rnatish”ni tanlang — yoki manzil qatorining o'ng chetidagi o'rnatish belgisini bosing.",
+    "app_dl_qr": "Ilovani olish uchun telefoningiz kamerasini kodga qarating",
+    "methodology": "Metodologiya va ma'lumot manbalari",
+    "spec_title": "Bozor va shartnoma xususiyatlari",
+    "spec_venue": "Birja va savdo maydoni",
+    "spec_size": "Shartnoma hajmi",
+    "spec_hours": "Savdo soatlari",
+    "idxfx_title": "{a} boshqa valyutalarda",
+    "idxfx_note": "Ballarda ko'rsatiladi. Joriy ayirboshlash kursi bo'yicha konvertatsiya qilingan: 1 USD = {r}.",
+    "ni_hma_title": "Indoneziya HMA/HPM nikel ma'lumot narxi",
+    "ni_hma_note": "Indoneziyaning ESDM vazirligi nikel uchun HMA/HPM ma'lumot narxini oyiga ikki marta, LME narxlarining o'rtacha qiymatlaridan hisoblab belgilaydi. Bu sahifa LME asosidagi jonli narxni ko'rsatadi: har bir {u} uchun {p} {cur}.",
+    "pt_med_title": "Tibbiy va stomatologik platina",
+    "pt_med_note": "Tibbiy platina — stomatologiya va tibbiy asboblarda ishlatiladigan platina qotishmasi. U alohida nav sifatida savdo qilinmaydi — uning qiymati jonli platina spot narxiga ergashadi (bu yerda har bir {u} uchun {p} {cur}), ustiga ishlab chiqaruvchi yoki sotuvchi belgilaydigan ishlab chiqarish ustamasi qo'shiladi.",
+    "dv_mcp_title": "MCP serveri (AI vositalari uchun)",
+    "dv_mcp_intro": "AI yordamchilari va boshqa MCP mijozlari Model Context Protocol (MCP) orqali Radar Price-ga bevosita so'rov yuborishi mumkin. Yakuniy nuqta REST API bilan bir xil API kalitidan foydalanadi va barcha vositalar faqat o'qish uchun.",
+    "dv_mcp_tools": "Vositalar: belgilar ro'yxati, aktivlarni qidirish, joriy narxlar, kunlik tarix, valyuta va birlik konvertatsiyasi, aktivlarni taqqoslash, ma'lumot manbai va yangiligi metama'lumotlari.",
+    "dataset_technique": "Narxlar ochiq birjalar va bozor ma'lumotlari oqimlaridan avtomatik yig'iladi va ma'lumotnoma kurslari bo'yicha konvertatsiya qilinadi; jonli oqimi bo'lmagan raqamlar ko'rsatilgan rasmiy manbadan tadqiq qilinadi.",
+    "dataset_technique_researched": "Raqamlar ko'rsatilgan rasmiy manbalardan tadqiq qilinadi, har bir manbaning eng so'nggi nashri bilan tekshiriladi va valyuta konvertatsiyasi qo'llanilganda ma'lumotnoma kurslari bo'yicha konvertatsiya qilinadi.",
+    "u_litre": "litr",
+    "units_weight": "Og'irlik",
+    "units_volume": "Hajm",
+    "fuel_tier_quota_first": "Birinchi kvota ({volume} l/oy)",
+    "fuel_tier_quota_second": "Ikkinchi kvota ({volume} l/oy)",
+    "fuel_tier_unrestricted": "Cheklanmagan",
+    "fuel_tier_subsidised": "Subsidiyalangan kvota ({volume} l/oy)",
+    "fuel_tier_international": "Xalqaro narx",
+    "fuel_tier_super_premium": "Super Premium 97",
+    "fuel_tiers_note": "Bir litr uchun barcha narx darajalari: {tiers}.",
+    "mb_title": "{country} mahalliy bozorida {metal} narxi",
+    "mb_note": "{unit} uchun taxta narxi, GST va tayyorlash xarajatlarisiz. Farq taxta narxini bugungi spotdan olingan narx bilan solishtiradi.",
+    "gp_wedge": "Taxta narxi spotdan nega farq qiladi: {why} ({date}; manba: {src}).",
+    "gas_h": "Uy xo‘jaligi tabiiy gazi",
+    "gas_note": "Soliqlar, yig‘imlar va QQS bilan kWh uchun o‘rtacha uy xo‘jaligi narxi (Eurostat o‘rta iste’mol oralig‘i, yiliga 20–200 GJ), manba satrida boshqacha aytilmasa.",
+    "cs_gas_q": "{country}da uy xo‘jaligi tabiiy gazi qancha turadi?",
+    "cs_gas_a": "{country}dagi uy xo‘jaliklari soliqlarni qo‘shgan holda har bir kWh uchun {gas} to‘laydi ({period}; manba: {src}).",
+    "an_list_h": "{country}da rasmiy tartibga solingan narxlar",
+    "disc_h": "{country} uchun mahalliy bozor eslatmasi",
+    "elec_method": "Asos: bu manba satrida nomi aytilgan e’lon qilingan tarif. Tariflar blokli bo‘lsa, birinchi yoki odatiy blok ko‘rsatiladi va nomlanadi; oyiga 300 kWh ishlatadigan uy xo‘jaligi boshqa samarali narx to‘lashi mumkin."
   },
-  "silver": {
-   "about": "Kumush ham qimmatbaho, ham sanoat metalli. U troy unsiyasida narxlanadi va 999, 925 va 800 proba bilan quymalar, tangalar va zargarlik buyumlari ko‘rinishida sotiladi.",
-   "drivers": [
-    "Quyosh panellari va elektronikadan sanoat talabi",
-    "Oltin narxi va AQSh dollari",
-    "Quymalar va tangalarga investitsion talab"
-   ],
-   "uses": [
-    "Zargarlik buyumlari va kumush idishlar",
-    "Quyosh panellari va elektronika",
-    "Investitsion quymalar va tangalar"
-   ]
+  "assets": {
+    "gold": "Oltin",
+    "silver": "Kumush",
+    "platinum": "Platina",
+    "palladium": "Palladiy",
+    "copper": "Mis",
+    "aluminum": "Alyuminiy",
+    "nickel": "Nikel",
+    "zinc": "Rux",
+    "lead": "Qo‘rg‘oshin",
+    "tin": "Qalay",
+    "cobalt": "Kobalt",
+    "lithium": "Litiy",
+    "uranium": "Uran",
+    "iron-ore": "Temir rudasi",
+    "steel": "Po‘lat",
+    "wti-oil": "WTI xom neft",
+    "brent-oil": "Brent xom neft",
+    "natural-gas": "Tabiiy gaz",
+    "gasoline": "Benzin",
+    "heating-oil": "Isitish moyi",
+    "wheat": "Bug‘doy",
+    "corn": "Makkajo‘xori",
+    "soybeans": "Soya",
+    "rice": "Guruch",
+    "sugar": "Shakar",
+    "coffee": "Kofe",
+    "cocoa": "Kakao",
+    "cotton": "Paxta",
+    "bitcoin": "Bitcoin",
+    "ethereum": "Ethereum",
+    "bnb": "BNB",
+    "xrp": "XRP",
+    "solana": "Solana",
+    "cardano": "Cardano",
+    "dogecoin": "Dogecoin",
+    "tron": "TRON",
+    "polkadot": "Polkadot",
+    "chainlink": "Chainlink",
+    "litecoin": "Litecoin",
+    "avalanche": "Avalanche",
+    "sp500": "S&P 500",
+    "nasdaq": "Nasdaq Composite",
+    "dow-jones": "Dow Jones",
+    "ftse-100": "FTSE 100",
+    "dax": "DAX",
+    "cac-40": "CAC 40",
+    "nikkei-225": "Nikkei 225",
+    "hang-seng": "Hang Seng",
+    "shanghai": "Shanghai Composite",
+    "nifty-50": "Nifty 50",
+    "sensex": "Sensex",
+    "egx30": "EGX 30",
+    "tasi": "Tadawul All Share (TASI)",
+    "bist-100": "BIST 100",
+    "bovespa": "Bovespa",
+    "asx-200": "ASX 200",
+    "tsx": "S&P/TSX Composite",
+    "kospi": "KOSPI",
+    "euro-stoxx-50": "Euro Stoxx 50",
+    "soybean-oil": "Soya moyi",
+    "soybean-meal": "Soya shroti",
+    "oats": "Suli",
+    "orange-juice": "Apelsin sharbati",
+    "live-cattle": "Tirik mol",
+    "feeder-cattle": "Boqiladigan mol",
+    "lean-hogs": "Yog‘siz cho‘chqa go‘shti",
+    "milk": "Sut (III sinf)",
+    "lumber": "Yog‘och",
+    "coal": "Ko‘mir (Nyukasl)",
+    "tea": "Choy",
+    "palm-oil": "Palma moyi",
+    "coconut-oil": "Kokos moyi",
+    "sunflower-oil": "Kungaboqar moyi",
+    "rapeseed-oil": "Raps moyi",
+    "rubber": "Tabiiy kauchuk",
+    "urea": "Karbamid o‘g‘it",
+    "dap": "DAP o‘g‘it",
+    "potash": "Kaliy o‘g‘iti (kaliy xlorid)",
+    "phosphate-rock": "Fosforit",
+    "beef": "Mol go‘shti",
+    "chicken": "Tovuq go‘shti",
+    "banana": "Banan",
+    "orange": "Apelsin",
+    "fish-meal": "Baliq uni",
+    "plywood": "Fanera",
+    "sawnwood": "Arralangan yog‘och (Malayziya)",
+    "steel-hrc": "Issiq prokatlangan po'lat (HRC)"
   },
-  "platinum": {
-   "about": "Platina kam uchraydigan, zich qimmatbaho metall bo‘lib, ba’zi davrlarda og‘irligi bo‘yicha oltindan qimmatroq bo‘ladi. Uning narxi troy unsiyasida ko‘rsatiladi.",
-   "drivers": [
-    "Avtomobil katalizatorlaridan talab",
-    "Asosan Janubiy Afrika va Rossiyadan kon ta’minoti",
-    "Investitsion talab va oltin narxi"
-   ],
-   "uses": [
-    "Katalizatorlar",
-    "Zargarlik buyumlari",
-    "Kimyo sanoati va vodorod texnologiyalari"
-   ]
+  "kw": {
+    "price": "narx",
+    "today": "bugun",
+    "live": "jonli",
+    "rate": "kurs",
+    "per_gram": "grammiga",
+    "ounce": "unsiya",
+    "bar": "quyma",
+    "used": "ishlatilgan",
+    "karat": "karat",
+    "chart": "grafik",
+    "convert": "konverter",
+    "calculator": "kalkulyator",
+    "zakat": "zakot",
+    "forecast": "prognoz",
+    "history": "tarix",
+    "news": "yangiliklar",
+    "futures": "fyucherslar",
+    "scrap": "metallolom",
+    "jewelry": "taqinchoqlar",
+    "world": "jahon"
   },
-  "palladium": {
-   "about": "Palladiy asosan benzinli avtomobillarning katalizatorlarida ishlatiladigan kam uchraydigan qimmatbaho metaldir. Uning narxi troy unsiyasida ko‘rsatiladi.",
-   "drivers": [
-    "Avtomobil ishlab chiqarish va emissiya qoidalari",
-    "Rossiya va Janubiy Afrikadan kon ta’minoti",
-    "Platina bilan almashtirish"
-   ],
-   "uses": [
-    "Katalizatorlar",
-    "Elektronika",
-    "Stomatologiya va zargarlik buyumlari"
-   ]
+  "legal": {
+    "about": [
+      "{site} oltin, kumush, boshqa metallar, energiya, qishloq xo‘jaligi mahsulotlari, aksiyalar, indekslar, kriptovalyutalar va valyutalarning jonli narxlarini sizning valyutangizda, ko‘plab mamlakat va tillar uchun ko‘rsatadi.",
+      "Narxlar ochiq bozor ma’lumot manbalaridan olinadi va har bir necha daqiqada yangilanadi. Ba’zi narxlar ochiq sahifalardan yoki qo‘lda yangilanadi va manbasini ko‘rsatadi.",
+      "Mahalliy chakana taxminlar jahon narxiga odatiy soliqlar, ishlov berish haqi va diler ustamalarini qo‘shadi, manbalar va sana ko‘rsatiladi. Bular taxminlar, rasmiy narx takliflari emas.",
+      "Shuningdek, biz oltin qiymati, zakot, foyda va birliklar kalkulyatorlarini, valyuta konverterini va narx ogohlantirishlarini taklif qilamiz."
+    ],
+    "privacy": [
+      "Radar Price Radar Price tomonidan taqdim etiladi. Saytda hisoblar yoki kirishlar yo‘q. Agar siz aloqa formasidan foydalansangiz, narx ogohlantirishini o‘rnatsangiz yoki API kalitini so‘rasangiz, biz siz bergan ma’lumotlarni (masalan, elektron pochta manzilingizni) faqat o‘sha funksiyani ishlatish uchun saqlaymiz. Til, mamlakat va mavzu tanlovlaringiz brauzeringizda saqlanadi.",
+      "Reklamalar, yoqilgan bo‘lsa, Google AdSense tomonidan taqdim etiladi, u mos reklamalarni ko‘rsatish uchun cookie-fayllardan foydalanishi mumkin. Buni Google reklama sozlamalarida boshqarishingiz mumkin.",
+      "Tashriflarni o'z hisoblagichimiz bilan sanaymiz. Har bir sahifa ko'rinishida faqat sahifa yo'lini, siz kelgan sayt nomini, mamlakatni, qurilma turini va tilni saqlaymiz. Bu hisoblagich hech qachon IP manzillarni, cookie-fayllarni yoki sizni aniqlaydigan hech narsani saqlamaydi va bu statistika faqat saytni yaxshilash uchun umumiy ko'rinishda ishlatiladi.",
+      "Biz tashrif buyuruvchilar saytdan qanday foydalanishini umumiy ko‘rinishda tushunish uchun Google Analytics’dan foydalanamiz. Google Analytics tashrif buyurilgan sahifalar, taxminiy joylashuv, qurilma va brauzer turi kabi foydalanish ma’lumotlarini to‘playdi va shu maqsadda Google’ning o‘z maxfiylik siyosatiga muvofiq cookie-fayllarni o‘rnatadi. Yevropa iqtisodiy hududida, Birlashgan Qirollikda va Shveytsariyada analitika va reklama saqlashi sukut bo‘yicha o‘chirilgan. Biz bu ma’lumotlardan alohida tashrif buyuruvchilarni aniqlash uchun hech qachon foydalanmaymiz va siz istalgan vaqtda Google Analytics’dan voz kechish brauzer qo‘shimchasi orqali undan voz kechishingiz mumkin.",
+      "Aloqa xabarlarida ular yuborilgan tarmoq manzili ham qayd etiladi, shunda biz javob bera olamiz va suiiste’molning oldini olamiz. Istalgan vaqtda bizdan ma’lumotlaringizni o‘chirishni so‘rashingiz mumkin — ma’lumotlarni o‘chirish sahifasiga qarang."
+    ],
+    "contact": [
+      "Savollar, tuzatishlar yoki hamkorlik so‘rovlari uchun: sayt ishga tushgach, ushbu sahifada e’lon qilinadigan aloqa manzilidan foydalaning.",
+      "Noto‘g‘ri narxni ko‘rsangiz, aktiv, mamlakat va to‘g‘ri qiymatni qayerda ko‘rganingizni xabar qiling."
+    ],
+    "terms": [
+      "{site} dan foydalanish orqali siz ushbu shartlarga rozilik bildirasiz. Sayt umumiy ma’lumot uchun taqdim etiladi.",
+      "Narxlar, grafiklar va taxminlar taxminiy bo‘lib, kechikishi yoki xato bo‘lishi mumkin va savdo yoki xarid uchun yagona asos sifatida ishlatilmasligi kerak.",
+      "Ma’lumotlarni ommaviy ravishda nusxalash yoki qayta sotish taqiqlanadi. Avtomatik kirish uchun bizning bepul API’dan foydalaning va saytni ko‘rsating.",
+      "Biz xizmatning istalgan qismini istalgan vaqtda o‘zgartirishimiz yoki to‘xtatishimiz mumkin va undan foydalanish natijasida yuzaga kelgan zararlar uchun javobgar emasmiz.",
+      "Xizmat Radar Price tomonidan taqdim etiladi.",
+      "Agar siz pullik API rejasini sotib olib, bekor qilsangiz, biz joriy davrning foydalanilmagan qismini foydalanilmagan kunlarga mutanosib ravishda qaytarib beramiz; bekor qilgan kuningiz foydalanilgan kun hisoblanadi. Agar reja ushbu shartlarni buzganingiz sababli bekor qilingan bo‘lsa, bu qo‘llanilmaydi."
+    ],
+    "disclaimer": [
+      "{site} broker, bank yoki moliyaviy maslahatchi emas va investitsiya bo‘yicha maslahat bermaydi.",
+      "Mahalliy chakana taxminlar, quyma ustamalari va qaytarib sotib olish ko‘rsatkichlari ochiq manbalarga asoslangan taxminlardir. Do‘konlar farq qiladi; narxni har doim sotuvchi bilan tasdiqlang.",
+      "O‘tgan natijalar kelajakdagi natijalarni belgilamaydi. Metallar, aksiyalar va kriptovalyutalarga investitsiya qilish xavf bilan bog‘liq, shu jumladan investitsiya qilingan mablag‘ni yo‘qotish xavfi bor."
+    ],
+    "cookies": [
+      "Biz faqat tilingiz, mamlakatingiz va mavzuni eslab qolish uchun zarur bo‘lgan brauzer xotirasidan foydalanamiz.",
+      "Reklamalar, yoqilgan bo‘lsa, Google AdSense tomonidan taqdim etiladi, u mos reklamalarni ko‘rsatish uchun cookie-fayllarni o‘rnatishi mumkin. Buni Google reklama sozlamalarida boshqarishingiz mumkin.",
+      "Rozilik talab qilinadigan hududlardagi tashrifchilardan reklama cookie-fayllari ishlatilishidan oldin rozilik so‘raladi.",
+      "Analitika cookie-fayllari: Google Analytics tashriflarni sanash va saytdan umumiy ko‘rinishda qanday foydalanilishini o‘lchash uchun cookie-fayllarni (masalan, _ga) o‘rnatadi. Yevropa iqtisodiy hududida, Birlashgan Qirollikda va Shveytsariyada bu cookie-fayllar sukut bo‘yicha o‘chirilgan holda qoladi."
+    ],
+    "developers": [
+      "Bizning narx API’imiz kichik loyihalar uchun bepul. Quyida kalit yarating va uni x-api-key sarlavhasida yuboring.",
+      "Endpointlar: barcha narxlar va ko‘rsatkichlar uchun /v1/overview, tarix uchun /v1/chart/SYMBOL?days=365, valyuta kurslari uchun /v1/rates.",
+      "Bepul kalitlar oyiga 150 ta so‘rovga ruxsat beradi. Javoblar qisqa muddatga keshlanadi, iltimos, bundan tezroq chaqirmang.",
+      "Narxlarimizni ko‘rsatganda, iltimos, saytni ko‘rsating."
+    ],
+    "methodology": [
+      "{site} 215 mamlakatda va 97 tilda metallar, energiya, qishloq xo'jaligi tovarlari, kriptovalyutalar, fond indekslari, aksiyalar va valyutalar narxlarini e'lon qiladi. Bu sahifada raqamlar qayerdan olinishi, mahalliy narxlar qanday hisoblanishi hamda kechikishlar, taxminlar va xatolarga qanday munosabatda bo'lishimiz tushuntiriladi — bular saytning o'zi qurilgan qoidalardir.",
+      "Global etalon narxlar ommaviy bozor ma'lumotlari lentalari (birja fyucherslari va spot ko'rsatkichlar)dan olinadi. Sanoat metallari narxlari ko'rsatilishidan oldin bir nechta ommaviy manbalar bilan solishtiriladi, kriptovalyuta narxlari esa ommaviy birja ma'lumotlaridan keladi. Agar lenta biror aktiv uchun ehtimoliy diapazondan tashqaridagi qiymatni xabar qilsa, bu qiymat avtomatik rad etiladi va oxirgi tekshirilgan narx o'z o'rnida qoladi.",
+      "Narxlar tarixi o'z ma'lumotlar bazamizda doimiy saqlanadi.",
+      "Mahalliy narx — bu joriy valyuta kursi bo'yicha konvertatsiya qilingan va shu bozorda ishlatiladigan birlikda (gramm, unsiya, tola, kilo, barrel, litr va boshqalar) ifodalangan global etalon narxdir. Oltin aniq troya unsiyasi — 31.1034768 gramm bo'yicha konvertatsiya qilinadi, karat narxlari esa toza metall narxining probaga (24, 21, 18 va 14 karat) ko'paytirilganidir. Valyuta kurslari narxlarning o'zi bilan birga yig'iladi, shuning uchun mahalliy raqam va uning global raqami doimo bir vaqtga tegishli bo'ladi.",
+      "198 mamlakat bo'yicha biz mahalliy dilerlar va rasmiy manbalar amalda qancha undirishini — soliqlar, yasash xarajatlari va odatiy ustamalarni ham — tadqiq qilamiz va bu raqamlarni manbalari bilan birga ko'rsatamiz. Qolgan mamlakatlar uchun, shuningdek tadqiq qilingan raqam mavjud bo'lmagan quyma va tanga narxlari uchun biz tadqiq qilingan mamlakatlar medianasiga asoslangan taxminni ko'rsatamiz va uni taxmin deb belgilaymiz. Taxmin hech qachon tadqiq qilingan mahalliy narx sifatida taqdim etilmaydi.",
+      "Narxlar bozorlar ochiq paytda har bir necha daqiqada yangilanadi, sahifalar esa belgilangan jadval bo'yicha qayta quriladi; brauzeringizda ochiq sahifalar eng so'nggi narxni har 60 soniyada tekshiradi. Bozorlar dam olish kunlari va bayramlarda yopiladi, ayrim qatorlar esa tabiatan oylik bo'ladi — bunday hollarda eng so'nggi mavjud qiymat sanasi bilan ko'rsatiladi. Agar narxni manbadan ola olmasak, uni mavjud emas deb ko'rsatamiz: biz hech qachon narx o'ylab topmaymiz, bo'sh joyni to'ldirmaymiz yoki eski narxni joriy deb taqdim etmaymiz.",
+      "Biz bashoratlarni fakt sifatida e'lon qilmaymiz. Saytdagi yagona prognoz sahifasida nomlari ko'rsatilgan banklar va institutlar e'lon qilgan narx maqsadlari — har biri manbai va tekshirilgan sanasi bilan — keltiriladi. Agar xato topsangiz, support@radarprice.org manziliga yozing — tasdiqlangan xatolar ma'lumotlarda tuzatiladi va saytdagi har bir raqam shu ma'lumotlardan hosil qilingani uchun tuzatish raqam ko'rsatilgan hamma joyda paydo bo'ladi."
+    ]
   },
-  "copper": {
-   "about": "Mis sanoat metallarining asosiy ko‘rsatkichi hisoblanadi. Uning narxi metrik tonnada ko‘rsatiladi va jahon iqtisodiy holatining belgisi sifatida kuzatiladi.",
-   "drivers": [
-    "Qurilish va ishlab chiqarish talabi, ayniqsa Xitoyda",
-    "Kon ta’minoti va zaxiralar",
-    "AQSh dollari va savdo siyosati"
-   ],
-   "uses": [
-    "Elektr simlari va elektr tarmoqlari",
-    "Qurilish va santexnika",
-    "Elektromobillar va qayta tiklanadigan energiya"
-   ]
-  },
-  "aluminum": {
-   "about": "Alyuminiy boksitdan katta miqdordagi elektr energiyasi yordamida ishlab chiqariladigan yengil va keng qo‘llaniladigan metaldir. Uning narxi metrik tonnada ko‘rsatiladi.",
-   "drivers": [
-    "Eritish uchun energiya xarajatlari",
-    "Avtomobil, qadoqlash va qurilishdan talab",
-    "Xitoyda ishlab chiqarish va savdo bojlari"
-   ],
-   "uses": [
-    "Qadoqlash va banka",
-    "Avtomobil va samolyotlar",
-    "Qurilish"
-   ]
-  },
-  "nickel": {
-   "about": "Nikel zanglamas po‘lat va batareyalar ishlab chiqarishda ishlatiladigan metaldir. Uning narxi London metall birjasida metrik tonnada ko‘rsatiladi.",
-   "drivers": [
-    "Zanglamas po‘latga talab",
-    "Elektromobil batareyalariga talab",
-    "Indoneziya va Filippindan ta’minot"
-   ],
-   "uses": [
-    "Zanglamas po‘lat",
-    "Batareyalar",
-    "Qotishmalar"
-   ]
-  },
-  "zinc": {
-   "about": "Rux asosan po‘latni zanglashdan himoya qilish uchun ishlatiladi. Uning narxi metrik tonnada ko‘rsatiladi.",
-   "drivers": [
-    "Po‘lat va qurilishga talab",
-    "Kon ta’minoti va eritish zavodlari chiqarishi",
-    "Yevropa va Xitoydagi energiya narxlari"
-   ],
-   "uses": [
-    "Po‘latni ruxlash",
-    "Guruch va qotishmalar",
-    "Batareyalar"
-   ]
-  },
-  "lead": {
-   "about": "Qo‘rg‘oshin asosan avtomobil batareyalarida ishlatiladigan zich metaldir. Uning narxi metrik tonnada ko‘rsatiladi.",
-   "drivers": [
-    "Avtomobil va batareyalarga talab",
-    "Qayta ishlashdan olinadigan ta’minot",
-    "Kon chiqarishi va atrof-muhit qoidalari"
-   ],
-   "uses": [
-    "Avtomobil batareyalari",
-    "Radiatsiyadan himoya",
-    "Kabellar va qotishmalar"
-   ]
-  },
-  "tin": {
-   "about": "Qalay asosan elektronikada lehim sifatida ishlatiladigan kam uchraydigan metaldir. Uning narxi metrik tonnada ko‘rsatiladi.",
-   "drivers": [
-    "Elektronika va chiplarga talab",
-    "Indoneziya, Myanma va Peru kon ta’minoti",
-    "Zaxiralar va savdo qoidalari"
-   ],
-   "uses": [
-    "Elektronika uchun lehim",
-    "Oziq-ovqat banka idishlari",
-    "Kimyoviy moddalar"
-   ]
-  },
-  "cobalt": {
-   "about": "Kobalt asosan Kongo Demokratik Respublikasida qazib olinadigan batareya metalidir. Uning narxi metrik tonnada ko‘rsatiladi.",
-   "drivers": [
-    "Elektromobil va batareyalarga talab",
-    "Kongo kon ta’minoti va eksport qoidalari",
-    "Batareya kimyosidagi o‘zgarishlar"
-   ],
-   "uses": [
-    "Batareyalar",
-    "Superqotishmalar",
-    "Magnitlar"
-   ]
-  },
-  "lithium": {
-   "about": "Litiy karbonati qayta zaryadlanadigan batareyalarning asosiy xom ashyosidir. Ko‘rsatilgan narx Xitoydagi batareya sinfidagi karbonat uchun, AQSh dollarida metrik tonnaga aylantirilgan.",
-   "drivers": [
-    "Elektromobil sotuvlari",
-    "Yangi konlar va qayta ishlash zavodlari ta’minoti",
-    "Batareyalar bo‘yicha hukumat siyosati"
-   ],
-   "uses": [
-    "Elektromobil batareyalari",
-    "Telefonlar va noutbuklar",
-    "Energiyani saqlash"
-   ]
-  },
-  "uranium": {
-   "about": "Uran atom elektr stansiyalarining yoqilg‘isi hisoblanadi. Uning narxi AQSh dollarida funt U3O8 uchun ko‘rsatiladi.",
-   "drivers": [
-    "Atom stansiyalarini qayta ishga tushirish va yangi reaktorlar",
-    "Asosan Qozog‘iston va Kanadadan kon chiqarishi",
-    "Hukumat zaxiralari va sanksiyalar"
-   ],
-   "uses": [
-    "Atom energiyasi",
-    "Tibbiy izotoplar"
-   ]
-  },
-  "iron-ore": {
-   "about": "Temir rudasi po‘latning asosiy xom ashyosidir. Ko‘rsatilgan narx Xitoyga yetkazilgan, 62% temir tarkibli ruda uchun, metrik tonnaga.",
-   "drivers": [
-    "Xitoy po‘lat ishlab chiqarishi",
-    "Avstraliya va Braziliyadan ta’minot",
-    "Ko‘chmas mulk va infratuzilma xarajatlari"
-   ],
-   "uses": [
-    "Po‘lat ishlab chiqarish"
-   ]
-  },
-  "steel": {
-   "about": "Po‘lat deyarli barcha sanoat tarmoqlarida ishlatiladigan temir qotishmasidir. Ko‘rsatilgan narx Xitoydagi armatura po‘lat uchun, AQSh dollarida metrik tonnaga aylantirilgan.",
-   "drivers": [
-    "Qurilishga talab",
-    "Temir rudasi va koks ko‘mir xarajatlari",
-    "Hukumatning ishlab chiqarish cheklovlari"
-   ],
-   "uses": [
-    "Binolar va ko‘priklar",
-    "Avtomobil va mashinalar"
-   ]
-  },
-  "steel-hrc": {
-   "about": "Issiq prokatlangan po‘lat rulon ishlab chiqarishda ishlatiladigan yassi po‘lat mahsulotidir. Ko‘rsatilgan narx AQShning Midwest hududiga yetkazib berish uchun metrik tonnaga.",
-   "drivers": [
-    "AQShda avtomobil va qurilishdan talab",
-    "Import bojlari va raqobat",
-    "Xom ashyo va energiya xarajatlari"
-   ],
-   "uses": [
-    "Avtomobil va maishiy texnika",
-    "Quvurlar va qurilish"
-   ]
-  },
-  "lumber": {
-   "about": "Yog‘och fyuchers uy qurishda ishlatiladigan yumshoq yog‘och narxini kuzatadi; narx 1 000 fut taxta uchun ko‘rsatiladi.",
-   "drivers": [
-    "Uy qurilishi boshlanishi va ipoteka stavkalari",
-    "Arra zavodlari chiqarishi va o‘rmon yong‘inlari",
-    "AQSh va Kanada o‘rtasidagi savdo bojlari"
-   ],
-   "uses": [
-    "Uy karkasi",
-    "Mebel va qadoqlash"
-   ]
-  },
-  "wti-oil": {
-   "about": "WTI AQSh xom neftining asosiy ko‘rsatkichidir. Narxi barrelda ko‘rsatiladi va Oklahoma shtatidagi Kushingda yetkazib beriladi.",
-   "drivers": [
-    "OPEC va AQSh ishlab chiqarish qarorlari",
-    "Jahon iqtisodiy o‘sishi",
-    "Zaxiralar, geosiyosat va AQSh dollari"
-   ],
-   "uses": [
-    "Benzin, dizel va aviatsiya yoqilg‘isi",
-    "Plastmassa va kimyoviy moddalar"
-   ]
-  },
-  "brent-oil": {
-   "about": "Brent xom neft bo‘yicha jahon ko‘rsatkichidir. Narxi barrelda ko‘rsatiladi va AQShdan tashqarida savdo qilinadigan neftning ko‘p qismi narxini belgilaydi.",
-   "drivers": [
-    "OPEC+ ishlab chiqarish qarorlari",
-    "Jahon talabi, ayniqsa Xitoy va Hindistondan",
-    "Ishlab chiqaruvchi hududlardagi nizolar va sanksiyalar"
-   ],
-   "uses": [
-    "Benzin, dizel va aviatsiya yoqilg‘isi",
-    "Plastmassa va kimyoviy moddalar"
-   ]
-  },
-  "natural-gas": {
-   "about": "Tabiiy gaz bu yerda AQShdagi Henry Hub narxi bo‘yicha MMBtu uchun ko‘rsatilgan. U isitish, elektr energiyasi ishlab chiqarish va sanoatda ishlatiladi.",
-   "drivers": [
-    "Ob-havo va isitishga talab",
-    "Zaxira darajasi va ishlab chiqarish",
-    "Suyultirilgan tabiiy gaz eksporti"
-   ],
-   "uses": [
-    "Elektr energiyasi ishlab chiqarish",
-    "Uy isitish va pishirish",
-    "O‘g‘itlar va kimyoviy moddalar"
-   ]
-  },
-  "gasoline": {
-   "about": "Benzin fyuchers ulgurji benzin narxlarini AQSh dollarida gallon uchun kuzatadi.",
-   "drivers": [
-    "Xom neft narxi",
-    "Neftni qayta ishlash hajmi va yozgi sayohat mavsumi",
-    "Zaxiralar va qoidalar"
-   ],
-   "uses": [
-    "Avtomobil yoqilg‘isi"
-   ]
-  },
-  "heating-oil": {
-   "about": "Isitish moyi fyuchers ulgurji dizel va isitish yoqilg‘isi narxlarini AQSh dollarida gallon uchun kuzatadi.",
-   "drivers": [
-    "Xom neft narxi",
-    "Qishki ob-havo",
-    "Yuk mashinalari va sanoatdan dizelga talab"
-   ],
-   "uses": [
-    "Uy isitish",
-    "Dizel yoqilg‘isi"
-   ]
-  },
-  "wheat": {
-   "about": "Bug‘doy dunyodagi asosiy oziq-ovqat donlaridan biri. Narxi Chikago birjasida bushelda ko‘rsatiladi.",
-   "drivers": [
-    "Asosiy yetishtirish hududlaridagi ob-havo",
-    "Rossiya, Ukraina, AQSh va Yevropa Ittifoqidan eksport",
-    "Zaxiralar, energiya narxlari va AQSh dollari"
-   ],
-   "uses": [
-    "Non, makaron va un",
-    "Chorvachilik uchun yem"
-   ]
-  },
-  "corn": {
-   "about": "Makkajo‘xori asosiy oziq-ovqat va yem donidir hamda etanol manbai. Narxi Chikago birjasida bushelda ko‘rsatiladi.",
-   "drivers": [
-    "AQSh va Braziliya hosili",
-    "Etanol va chorva yemiga talab",
-    "Ob-havo va eksport"
-   ],
-   "uses": [
-    "Chorva yemi",
-    "Etanol yoqilg‘isi",
-    "Oziq-ovqat va sirop"
-   ]
-  },
-  "soybeans": {
-   "about": "Soya moy va shrotga qayta ishlanadi. Narxi Chikago birjasida bushelda ko‘rsatiladi.",
-   "drivers": [
-    "AQSh, Braziliya va Argentina hosili",
-    "Xitoy import talabi",
-    "Biyoyoqilg‘i siyosati"
-   ],
-   "uses": [
-    "Oshxona moyi",
-    "Chorva yemi",
-    "Biodizel"
-   ]
-  },
-  "rice": {
-   "about": "Sholi milliardlab odamning asosiy oziq-ovqatidir. Narxi Chikago birjasida 100 funt uchun ko‘rsatiladi.",
-   "drivers": [
-    "Osiyodagi musson va hosil sharoitlari",
-    "Hindiston, Tailand va Vyetnam eksport qoidalari",
-    "Zaxiralar va oziq-ovqat narxlari"
-   ],
-   "uses": [
-    "Oziq-ovqat"
-   ]
-  },
-  "sugar": {
-   "about": "Xom shakar fyuchers shakarning jahon narxini kuzatadi, AQSh dollarida funt uchun ko‘rsatiladi.",
-   "drivers": [
-    "Braziliya va Hindistondagi qamish hosili",
-    "Braziliyada etanolga talab",
-    "Ob-havo va valyutalar"
-   ],
-   "uses": [
-    "Oziq-ovqat va ichimliklar",
-    "Etanol"
-   ]
-  },
-  "coffee": {
-   "about": "Arabika kofe fyuchers kofe donlarining jahon narxini kuzatadi, AQSh dollarida funt uchun ko‘rsatiladi.",
-   "drivers": [
-    "Braziliya va Kolumbiyadagi ob-havo",
-    "Zaxiralar va eksport",
-    "Valyutalar va talab"
-   ],
-   "uses": [
-    "Kofe ichimliklari"
-   ]
-  },
-  "cocoa": {
-   "about": "Kakao fyuchers kakao donlari narxini kuzatadi, AQSh dollarida metrik tonna uchun ko‘rsatiladi.",
-   "drivers": [
-    "Kot-d’Ivuar va Ganadagi hosil",
-    "Kasalliklar va ob-havo",
-    "Shokolad talabi"
-   ],
-   "uses": [
-    "Shokolad va shirinliklar",
-    "Kosmetika"
-   ]
-  },
-  "cotton": {
-   "about": "Paxta fyuchers xom paxtaning jahon narxini kuzatadi, AQSh dollarida funt uchun ko‘rsatiladi.",
-   "drivers": [
-    "AQSh, Hindiston va Xitoydagi ob-havo",
-    "To‘qimachilik talabi",
-    "Neft narxlari va valyutalar"
-   ],
-   "uses": [
-    "Kiyim-kechak va to‘qimachilik"
-   ]
-  },
-  "bitcoin": {
-   "about": "Bitcoin birinchi va eng yirik kriptovalyuta. U birjalarda kecha-kunduz savdo qilinadi va uning taklifi 21 million tanga bilan cheklangan.",
-   "drivers": [
-    "Investorlar talabi va ETF oqimlari",
-    "Foiz stavkalari va risk ishtiyoqi",
-    "Tartibga solish va yangiliklar"
-   ]
-  },
-  "ethereum": {
-   "about": "Ethereum aqlli shartnomalar va ilovalar uchun blokcheyn bo‘lib, uning tangasi efir ikkinchi yirik kriptovalyuta hisoblanadi.",
-   "drivers": [
-    "Ethereum ilovalaridan foydalanish",
-    "Tarmoq yangilanishlari va to‘lovlar",
-    "Bozor kayfiyati"
-   ]
-  },
-  "bnb": {
-   "about": "BNB — BNB Chain va Binance birjasi ekotizimining tangasi.",
-   "drivers": [
-    "Birja faolligi va to‘lovlar",
-    "Tokenlarni yoqish",
-    "Tartibga solish"
-   ]
-  },
-  "xrp": {
-   "about": "XRP — XRP Ledger’da tez xalqaro to‘lovlar uchun ishlatiladigan kriptovalyuta.",
-   "drivers": [
-    "Sud va tartibga solish yangiliklari",
-    "Bank va to‘lov hamkorliklari",
-    "Bozor kayfiyati"
-   ]
-  },
-  "solana": {
-   "about": "Solana ilovalar va to‘lovlar uchun tez blokcheyn bo‘lib, SOL uning tangasi hisoblanadi.",
-   "drivers": [
-    "Ilova va token faolligi",
-    "Tarmoq ishonchliligi",
-    "Bozor kayfiyati"
-   ]
-  },
-  "cardano": {
-   "about": "Cardano proof-of-stake blokcheyni bo‘lib, ADA uning tangasi hisoblanadi.",
-   "drivers": [
-    "Rivojlanish jarayoni",
-    "Staking",
-    "Bozor kayfiyati"
-   ]
-  },
-  "dogecoin": {
-   "about": "Dogecoin hazil tangasi sifatida boshlangan va eng ko‘p savdo qilinadigan kriptovalyutalardan biriga aylangan.",
-   "drivers": [
-    "Ijtimoiy tarmoqlardagi e’tibor",
-    "Bozor kayfiyati",
-    "To‘lovlarda qabul qilinishi"
-   ]
-  },
-  "tron": {
-   "about": "TRON stablecoin o‘tkazmalari uchun keng qo‘llaniladigan blokcheyn bo‘lib, TRX uning tangasi hisoblanadi.",
-   "drivers": [
-    "Stablecoin o‘tkazmalari faolligi",
-    "Tarmoq to‘lovlari",
-    "Bozor kayfiyati"
-   ]
-  },
-  "polkadot": {
-   "about": "Polkadot ko‘plab blokcheynlarni birlashtiradi, DOT uning tangasi hisoblanadi.",
-   "drivers": [
-    "Tarmoq rivojlanishi",
-    "Staking",
-    "Bozor kayfiyati"
-   ]
-  },
-  "chainlink": {
-   "about": "Chainlink blokcheynlarga real dunyo ma’lumotlarini yetkazib beradi, LINK uning tangasi hisoblanadi.",
-   "drivers": [
-    "Boshqa ilovalar tomonidan foydalanish",
-    "Hamkorliklar",
-    "Bozor kayfiyati"
-   ]
-  },
-  "litecoin": {
-   "about": "Litecoin eng qadimgi kriptovalyutalardan biri bo‘lib, Bitcoin’dan tezroq to‘lovlar uchun yaratilgan.",
-   "drivers": [
-    "Bitcoin narxi",
-    "To‘lovlarda qabul qilinishi",
-    "Bozor kayfiyati"
-   ]
-  },
-  "avalanche": {
-   "about": "Avalanche tez blokcheyn platformasi bo‘lib, AVAX uning tangasi hisoblanadi.",
-   "drivers": [
-    "Ilovalar faolligi",
-    "Tarmoq yangilanishlari",
-    "Bozor kayfiyati"
-   ]
-  },
-  "sp500": {
-   "about": "S&P 500 AQShdagi 500 ta yirik kompaniyani kuzatadi va AQSh aksiyalar bozorining asosiy ko‘rsatkichi hisoblanadi.",
-   "drivers": [
-    "Kompaniyalar daromadi",
-    "Foiz stavkalari va inflyatsiya",
-    "Iqtisodiy va siyosiy yangiliklar"
-   ]
-  },
-  "nasdaq": {
-   "about": "Nasdaq Composite Nasdaqda ro‘yxatga olingan minglab aksiyalarni kuzatadi, texnologiya kompaniyalariga katta vazn beriladi.",
-   "drivers": [
-    "Kompaniyalar daromadi",
-    "Foiz stavkalari va inflyatsiya",
-    "Iqtisodiy va siyosiy yangiliklar"
-   ]
-  },
-  "dow-jones": {
-   "about": "Dow Jones Industrial Average AQShdagi 30 ta yirik kompaniyani kuzatadi.",
-   "drivers": [
-    "Kompaniyalar daromadi",
-    "Foiz stavkalari va inflyatsiya",
-    "Iqtisodiy va siyosiy yangiliklar"
-   ]
-  },
-  "ftse-100": {
-   "about": "FTSE 100 Londonda ro‘yxatga olingan 100 ta yirik kompaniyani kuzatadi.",
-   "drivers": [
-    "Kompaniyalar daromadi",
-    "Foiz stavkalari va inflyatsiya",
-    "Iqtisodiy va siyosiy yangiliklar"
-   ]
-  },
-  "dax": {
-   "about": "DAX Frankfurtda ro‘yxatga olingan 40 ta yirik nemis kompaniyasini kuzatadi.",
-   "drivers": [
-    "Kompaniyalar daromadi",
-    "Foiz stavkalari va inflyatsiya",
-    "Iqtisodiy va siyosiy yangiliklar"
-   ]
-  },
-  "cac-40": {
-   "about": "CAC 40 Parijda ro‘yxatga olingan 40 ta yirik kompaniyani kuzatadi.",
-   "drivers": [
-    "Kompaniyalar daromadi",
-    "Foiz stavkalari va inflyatsiya",
-    "Iqtisodiy va siyosiy yangiliklar"
-   ]
-  },
-  "nikkei-225": {
-   "about": "Nikkei 225 Tokioda ro‘yxatga olingan 225 ta yirik kompaniyani kuzatadi.",
-   "drivers": [
-    "Kompaniyalar daromadi",
-    "Foiz stavkalari va inflyatsiya",
-    "Iqtisodiy va siyosiy yangiliklar"
-   ]
-  },
-  "hang-seng": {
-   "about": "Hang Seng indeksi Gonkongda ro‘yxatga olingan yirik kompaniyalarni kuzatadi.",
-   "drivers": [
-    "Kompaniyalar daromadi",
-    "Foiz stavkalari va inflyatsiya",
-    "Iqtisodiy va siyosiy yangiliklar"
-   ]
-  },
-  "shanghai": {
-   "about": "Shanghai Composite Shanxay fond birjasida ro‘yxatga olingan barcha aksiyalarni kuzatadi.",
-   "drivers": [
-    "Kompaniyalar daromadi",
-    "Foiz stavkalari va inflyatsiya",
-    "Iqtisodiy va siyosiy yangiliklar"
-   ]
-  },
-  "nifty-50": {
-   "about": "Nifty 50 Hindistonning milliy fond birjasida ro‘yxatga olingan 50 ta yirik kompaniyani kuzatadi.",
-   "drivers": [
-    "Kompaniyalar daromadi",
-    "Foiz stavkalari va inflyatsiya",
-    "Iqtisodiy va siyosiy yangiliklar"
-   ]
-  },
-  "sensex": {
-   "about": "Sensex Bombey fond birjasida ro‘yxatga olingan 30 ta yirik kompaniyani kuzatadi.",
-   "drivers": [
-    "Kompaniyalar daromadi",
-    "Foiz stavkalari va inflyatsiya",
-    "Iqtisodiy va siyosiy yangiliklar"
-   ]
-  },
-  "egx30": {
-   "about": "EGX 30 Misr fond birjasidagi eng faol 30 ta kompaniyani kuzatadi.",
-   "drivers": [
-    "Kompaniyalar daromadi",
-    "Foiz stavkalari va inflyatsiya",
-    "Iqtisodiy va siyosiy yangiliklar"
-   ]
-  },
-  "tasi": {
-   "about": "Tadawul All Share Index Saudiya Arabistoni fond birjasida ro‘yxatga olingan barcha kompaniyalarni kuzatadi.",
-   "drivers": [
-    "Kompaniyalar daromadi",
-    "Foiz stavkalari va inflyatsiya",
-    "Iqtisodiy va siyosiy yangiliklar"
-   ]
-  },
-  "bist-100": {
-   "about": "BIST 100 Istanbul fond birjasidagi 100 ta yirik kompaniyani kuzatadi.",
-   "drivers": [
-    "Kompaniyalar daromadi",
-    "Foiz stavkalari va inflyatsiya",
-    "Iqtisodiy va siyosiy yangiliklar"
-   ]
-  },
-  "bovespa": {
-   "about": "Bovespa Braziliyaning B3 birjasidagi asosiy kompaniyalarni kuzatadi.",
-   "drivers": [
-    "Kompaniyalar daromadi",
-    "Foiz stavkalari va inflyatsiya",
-    "Iqtisodiy va siyosiy yangiliklar"
-   ]
-  },
-  "asx-200": {
-   "about": "ASX 200 Avstraliya birjasidagi 200 ta yirik kompaniyani kuzatadi.",
-   "drivers": [
-    "Kompaniyalar daromadi",
-    "Foiz stavkalari va inflyatsiya",
-    "Iqtisodiy va siyosiy yangiliklar"
-   ]
-  },
-  "tsx": {
-   "about": "S&P/TSX Composite Toronto fond birjasidagi asosiy kompaniyalarni kuzatadi.",
-   "drivers": [
-    "Kompaniyalar daromadi",
-    "Foiz stavkalari va inflyatsiya",
-    "Iqtisodiy va siyosiy yangiliklar"
-   ]
-  },
-  "kospi": {
-   "about": "KOSPI Koreya birjasida ro‘yxatga olingan barcha oddiy aksiyalarni kuzatadi.",
-   "drivers": [
-    "Kompaniyalar daromadi",
-    "Foiz stavkalari va inflyatsiya",
-    "Iqtisodiy va siyosiy yangiliklar"
-   ]
-  },
-  "euro-stoxx-50": {
-   "about": "Euro Stoxx 50 yevrohudud 50 ta yirik kompaniyasini kuzatadi.",
-   "drivers": [
-    "Kompaniyalar daromadi",
-    "Foiz stavkalari va inflyatsiya",
-    "Iqtisodiy va siyosiy yangiliklar"
-   ]
+  "content": {
+    "gold": {
+      "about": "Oltin eng keng tarqalgan qimmatbaho metall va an’anaviy qiymat saqlash vositasi. Uning narxi dunyo miqyosida troy unsiyasida, ko‘plab mahalliy bozorlarda esa grammda yoki tolada ko‘rsatiladi; zargarlik buyumlari 10K dan 24K gacha karatda sotiladi.",
+      "drivers": [
+        "Foiz stavkalari va AQSh dollari",
+        "Inflyatsiya va iqtisodiy yoki siyosiy noaniqlik",
+        "Markaziy banklar xaridlari va investitsion talab"
+      ],
+      "uses": [
+        "Zargarlik buyumlari va sovg‘alar",
+        "Investitsion quymalar va tangalar",
+        "Elektronika va stomatologiya"
+      ]
+    },
+    "silver": {
+      "about": "Kumush ham qimmatbaho, ham sanoat metalli. U troy unsiyasida narxlanadi va 999, 925 va 800 proba bilan quymalar, tangalar va zargarlik buyumlari ko‘rinishida sotiladi.",
+      "drivers": [
+        "Quyosh panellari va elektronikadan sanoat talabi",
+        "Oltin narxi va AQSh dollari",
+        "Quymalar va tangalarga investitsion talab"
+      ],
+      "uses": [
+        "Zargarlik buyumlari va kumush idishlar",
+        "Quyosh panellari va elektronika",
+        "Investitsion quymalar va tangalar"
+      ]
+    },
+    "platinum": {
+      "about": "Platina kam uchraydigan, zich qimmatbaho metall bo‘lib, ba’zi davrlarda og‘irligi bo‘yicha oltindan qimmatroq bo‘ladi. Uning narxi troy unsiyasida ko‘rsatiladi.",
+      "drivers": [
+        "Avtomobil katalizatorlaridan talab",
+        "Asosan Janubiy Afrika va Rossiyadan kon ta’minoti",
+        "Investitsion talab va oltin narxi"
+      ],
+      "uses": [
+        "Katalizatorlar",
+        "Zargarlik buyumlari",
+        "Kimyo sanoati va vodorod texnologiyalari"
+      ]
+    },
+    "palladium": {
+      "about": "Palladiy asosan benzinli avtomobillarning katalizatorlarida ishlatiladigan kam uchraydigan qimmatbaho metaldir. Uning narxi troy unsiyasida ko‘rsatiladi.",
+      "drivers": [
+        "Avtomobil ishlab chiqarish va emissiya qoidalari",
+        "Rossiya va Janubiy Afrikadan kon ta’minoti",
+        "Platina bilan almashtirish"
+      ],
+      "uses": [
+        "Katalizatorlar",
+        "Elektronika",
+        "Stomatologiya va zargarlik buyumlari"
+      ]
+    },
+    "copper": {
+      "about": "Mis sanoat metallarining asosiy ko‘rsatkichi hisoblanadi. Uning narxi metrik tonnada ko‘rsatiladi va jahon iqtisodiy holatining belgisi sifatida kuzatiladi.",
+      "drivers": [
+        "Qurilish va ishlab chiqarish talabi, ayniqsa Xitoyda",
+        "Kon ta’minoti va zaxiralar",
+        "AQSh dollari va savdo siyosati"
+      ],
+      "uses": [
+        "Elektr simlari va elektr tarmoqlari",
+        "Qurilish va santexnika",
+        "Elektromobillar va qayta tiklanadigan energiya"
+      ]
+    },
+    "aluminum": {
+      "about": "Alyuminiy boksitdan katta miqdordagi elektr energiyasi yordamida ishlab chiqariladigan yengil va keng qo‘llaniladigan metaldir. Uning narxi metrik tonnada ko‘rsatiladi.",
+      "drivers": [
+        "Eritish uchun energiya xarajatlari",
+        "Avtomobil, qadoqlash va qurilishdan talab",
+        "Xitoyda ishlab chiqarish va savdo bojlari"
+      ],
+      "uses": [
+        "Qadoqlash va banka",
+        "Avtomobil va samolyotlar",
+        "Qurilish"
+      ]
+    },
+    "nickel": {
+      "about": "Nikel zanglamas po‘lat va batareyalar ishlab chiqarishda ishlatiladigan metaldir. Uning narxi London metall birjasida metrik tonnada ko‘rsatiladi.",
+      "drivers": [
+        "Zanglamas po‘latga talab",
+        "Elektromobil batareyalariga talab",
+        "Indoneziya va Filippindan ta’minot"
+      ],
+      "uses": [
+        "Zanglamas po‘lat",
+        "Batareyalar",
+        "Qotishmalar"
+      ]
+    },
+    "zinc": {
+      "about": "Rux asosan po‘latni zanglashdan himoya qilish uchun ishlatiladi. Uning narxi metrik tonnada ko‘rsatiladi.",
+      "drivers": [
+        "Po‘lat va qurilishga talab",
+        "Kon ta’minoti va eritish zavodlari chiqarishi",
+        "Yevropa va Xitoydagi energiya narxlari"
+      ],
+      "uses": [
+        "Po‘latni ruxlash",
+        "Guruch va qotishmalar",
+        "Batareyalar"
+      ]
+    },
+    "lead": {
+      "about": "Qo‘rg‘oshin asosan avtomobil batareyalarida ishlatiladigan zich metaldir. Uning narxi metrik tonnada ko‘rsatiladi.",
+      "drivers": [
+        "Avtomobil va batareyalarga talab",
+        "Qayta ishlashdan olinadigan ta’minot",
+        "Kon chiqarishi va atrof-muhit qoidalari"
+      ],
+      "uses": [
+        "Avtomobil batareyalari",
+        "Radiatsiyadan himoya",
+        "Kabellar va qotishmalar"
+      ]
+    },
+    "tin": {
+      "about": "Qalay asosan elektronikada lehim sifatida ishlatiladigan kam uchraydigan metaldir. Uning narxi metrik tonnada ko‘rsatiladi.",
+      "drivers": [
+        "Elektronika va chiplarga talab",
+        "Indoneziya, Myanma va Peru kon ta’minoti",
+        "Zaxiralar va savdo qoidalari"
+      ],
+      "uses": [
+        "Elektronika uchun lehim",
+        "Oziq-ovqat banka idishlari",
+        "Kimyoviy moddalar"
+      ]
+    },
+    "cobalt": {
+      "about": "Kobalt asosan Kongo Demokratik Respublikasida qazib olinadigan batareya metalidir. Uning narxi metrik tonnada ko‘rsatiladi.",
+      "drivers": [
+        "Elektromobil va batareyalarga talab",
+        "Kongo kon ta’minoti va eksport qoidalari",
+        "Batareya kimyosidagi o‘zgarishlar"
+      ],
+      "uses": [
+        "Batareyalar",
+        "Superqotishmalar",
+        "Magnitlar"
+      ]
+    },
+    "lithium": {
+      "about": "Litiy karbonati qayta zaryadlanadigan batareyalarning asosiy xom ashyosidir. Ko‘rsatilgan narx Xitoydagi batareya sinfidagi karbonat uchun, AQSh dollarida metrik tonnaga aylantirilgan.",
+      "drivers": [
+        "Elektromobil sotuvlari",
+        "Yangi konlar va qayta ishlash zavodlari ta’minoti",
+        "Batareyalar bo‘yicha hukumat siyosati"
+      ],
+      "uses": [
+        "Elektromobil batareyalari",
+        "Telefonlar va noutbuklar",
+        "Energiyani saqlash"
+      ]
+    },
+    "uranium": {
+      "about": "Uran atom elektr stansiyalarining yoqilg‘isi hisoblanadi. Uning narxi AQSh dollarida funt U3O8 uchun ko‘rsatiladi.",
+      "drivers": [
+        "Atom stansiyalarini qayta ishga tushirish va yangi reaktorlar",
+        "Asosan Qozog‘iston va Kanadadan kon chiqarishi",
+        "Hukumat zaxiralari va sanksiyalar"
+      ],
+      "uses": [
+        "Atom energiyasi",
+        "Tibbiy izotoplar"
+      ]
+    },
+    "iron-ore": {
+      "about": "Temir rudasi po‘latning asosiy xom ashyosidir. Ko‘rsatilgan narx Xitoyga yetkazilgan, 62% temir tarkibli ruda uchun, metrik tonnaga.",
+      "drivers": [
+        "Xitoy po‘lat ishlab chiqarishi",
+        "Avstraliya va Braziliyadan ta’minot",
+        "Ko‘chmas mulk va infratuzilma xarajatlari"
+      ],
+      "uses": [
+        "Po‘lat ishlab chiqarish"
+      ]
+    },
+    "steel": {
+      "about": "Po‘lat deyarli barcha sanoat tarmoqlarida ishlatiladigan temir qotishmasidir. Ko‘rsatilgan narx Xitoydagi armatura po‘lat uchun, AQSh dollarida metrik tonnaga aylantirilgan.",
+      "drivers": [
+        "Qurilishga talab",
+        "Temir rudasi va koks ko‘mir xarajatlari",
+        "Hukumatning ishlab chiqarish cheklovlari"
+      ],
+      "uses": [
+        "Binolar va ko‘priklar",
+        "Avtomobil va mashinalar"
+      ]
+    },
+    "steel-hrc": {
+      "about": "Issiq prokatlangan po‘lat rulon ishlab chiqarishda ishlatiladigan yassi po‘lat mahsulotidir. Ko‘rsatilgan narx AQShning Midwest hududiga yetkazib berish uchun metrik tonnaga.",
+      "drivers": [
+        "AQShda avtomobil va qurilishdan talab",
+        "Import bojlari va raqobat",
+        "Xom ashyo va energiya xarajatlari"
+      ],
+      "uses": [
+        "Avtomobil va maishiy texnika",
+        "Quvurlar va qurilish"
+      ]
+    },
+    "lumber": {
+      "about": "Yog‘och fyuchers uy qurishda ishlatiladigan yumshoq yog‘och narxini kuzatadi; narx 1 000 fut taxta uchun ko‘rsatiladi.",
+      "drivers": [
+        "Uy qurilishi boshlanishi va ipoteka stavkalari",
+        "Arra zavodlari chiqarishi va o‘rmon yong‘inlari",
+        "AQSh va Kanada o‘rtasidagi savdo bojlari"
+      ],
+      "uses": [
+        "Uy karkasi",
+        "Mebel va qadoqlash"
+      ]
+    },
+    "wti-oil": {
+      "about": "WTI AQSh xom neftining asosiy ko‘rsatkichidir. Narxi barrelda ko‘rsatiladi va Oklahoma shtatidagi Kushingda yetkazib beriladi.",
+      "drivers": [
+        "OPEC va AQSh ishlab chiqarish qarorlari",
+        "Jahon iqtisodiy o‘sishi",
+        "Zaxiralar, geosiyosat va AQSh dollari"
+      ],
+      "uses": [
+        "Benzin, dizel va aviatsiya yoqilg‘isi",
+        "Plastmassa va kimyoviy moddalar"
+      ]
+    },
+    "brent-oil": {
+      "about": "Brent xom neft bo‘yicha jahon ko‘rsatkichidir. Narxi barrelda ko‘rsatiladi va AQShdan tashqarida savdo qilinadigan neftning ko‘p qismi narxini belgilaydi.",
+      "drivers": [
+        "OPEC+ ishlab chiqarish qarorlari",
+        "Jahon talabi, ayniqsa Xitoy va Hindistondan",
+        "Ishlab chiqaruvchi hududlardagi nizolar va sanksiyalar"
+      ],
+      "uses": [
+        "Benzin, dizel va aviatsiya yoqilg‘isi",
+        "Plastmassa va kimyoviy moddalar"
+      ]
+    },
+    "natural-gas": {
+      "about": "Tabiiy gaz bu yerda AQShdagi Henry Hub narxi bo‘yicha MMBtu uchun ko‘rsatilgan. U isitish, elektr energiyasi ishlab chiqarish va sanoatda ishlatiladi.",
+      "drivers": [
+        "Ob-havo va isitishga talab",
+        "Zaxira darajasi va ishlab chiqarish",
+        "Suyultirilgan tabiiy gaz eksporti"
+      ],
+      "uses": [
+        "Elektr energiyasi ishlab chiqarish",
+        "Uy isitish va pishirish",
+        "O‘g‘itlar va kimyoviy moddalar"
+      ]
+    },
+    "gasoline": {
+      "about": "Benzin fyuchers ulgurji benzin narxlarini AQSh dollarida gallon uchun kuzatadi.",
+      "drivers": [
+        "Xom neft narxi",
+        "Neftni qayta ishlash hajmi va yozgi sayohat mavsumi",
+        "Zaxiralar va qoidalar"
+      ],
+      "uses": [
+        "Avtomobil yoqilg‘isi"
+      ]
+    },
+    "heating-oil": {
+      "about": "Isitish moyi fyuchers ulgurji dizel va isitish yoqilg‘isi narxlarini AQSh dollarida gallon uchun kuzatadi.",
+      "drivers": [
+        "Xom neft narxi",
+        "Qishki ob-havo",
+        "Yuk mashinalari va sanoatdan dizelga talab"
+      ],
+      "uses": [
+        "Uy isitish",
+        "Dizel yoqilg‘isi"
+      ]
+    },
+    "wheat": {
+      "about": "Bug‘doy dunyodagi asosiy oziq-ovqat donlaridan biri. Narxi Chikago birjasida bushelda ko‘rsatiladi.",
+      "drivers": [
+        "Asosiy yetishtirish hududlaridagi ob-havo",
+        "Rossiya, Ukraina, AQSh va Yevropa Ittifoqidan eksport",
+        "Zaxiralar, energiya narxlari va AQSh dollari"
+      ],
+      "uses": [
+        "Non, makaron va un",
+        "Chorvachilik uchun yem"
+      ]
+    },
+    "corn": {
+      "about": "Makkajo‘xori asosiy oziq-ovqat va yem donidir hamda etanol manbai. Narxi Chikago birjasida bushelda ko‘rsatiladi.",
+      "drivers": [
+        "AQSh va Braziliya hosili",
+        "Etanol va chorva yemiga talab",
+        "Ob-havo va eksport"
+      ],
+      "uses": [
+        "Chorva yemi",
+        "Etanol yoqilg‘isi",
+        "Oziq-ovqat va sirop"
+      ]
+    },
+    "soybeans": {
+      "about": "Soya moy va shrotga qayta ishlanadi. Narxi Chikago birjasida bushelda ko‘rsatiladi.",
+      "drivers": [
+        "AQSh, Braziliya va Argentina hosili",
+        "Xitoy import talabi",
+        "Biyoyoqilg‘i siyosati"
+      ],
+      "uses": [
+        "Oshxona moyi",
+        "Chorva yemi",
+        "Biodizel"
+      ]
+    },
+    "rice": {
+      "about": "Sholi milliardlab odamning asosiy oziq-ovqatidir. Narxi Chikago birjasida 100 funt uchun ko‘rsatiladi.",
+      "drivers": [
+        "Osiyodagi musson va hosil sharoitlari",
+        "Hindiston, Tailand va Vyetnam eksport qoidalari",
+        "Zaxiralar va oziq-ovqat narxlari"
+      ],
+      "uses": [
+        "Oziq-ovqat"
+      ]
+    },
+    "sugar": {
+      "about": "Xom shakar fyuchers shakarning jahon narxini kuzatadi, AQSh dollarida funt uchun ko‘rsatiladi.",
+      "drivers": [
+        "Braziliya va Hindistondagi qamish hosili",
+        "Braziliyada etanolga talab",
+        "Ob-havo va valyutalar"
+      ],
+      "uses": [
+        "Oziq-ovqat va ichimliklar",
+        "Etanol"
+      ]
+    },
+    "coffee": {
+      "about": "Arabika kofe fyuchers kofe donlarining jahon narxini kuzatadi, AQSh dollarida funt uchun ko‘rsatiladi.",
+      "drivers": [
+        "Braziliya va Kolumbiyadagi ob-havo",
+        "Zaxiralar va eksport",
+        "Valyutalar va talab"
+      ],
+      "uses": [
+        "Kofe ichimliklari"
+      ]
+    },
+    "cocoa": {
+      "about": "Kakao fyuchers kakao donlari narxini kuzatadi, AQSh dollarida metrik tonna uchun ko‘rsatiladi.",
+      "drivers": [
+        "Kot-d’Ivuar va Ganadagi hosil",
+        "Kasalliklar va ob-havo",
+        "Shokolad talabi"
+      ],
+      "uses": [
+        "Shokolad va shirinliklar",
+        "Kosmetika"
+      ]
+    },
+    "cotton": {
+      "about": "Paxta fyuchers xom paxtaning jahon narxini kuzatadi, AQSh dollarida funt uchun ko‘rsatiladi.",
+      "drivers": [
+        "AQSh, Hindiston va Xitoydagi ob-havo",
+        "To‘qimachilik talabi",
+        "Neft narxlari va valyutalar"
+      ],
+      "uses": [
+        "Kiyim-kechak va to‘qimachilik"
+      ]
+    },
+    "bitcoin": {
+      "about": "Bitcoin birinchi va eng yirik kriptovalyuta. U birjalarda kecha-kunduz savdo qilinadi va uning taklifi 21 million tanga bilan cheklangan.",
+      "drivers": [
+        "Investorlar talabi va ETF oqimlari",
+        "Foiz stavkalari va risk ishtiyoqi",
+        "Tartibga solish va yangiliklar"
+      ]
+    },
+    "ethereum": {
+      "about": "Ethereum aqlli shartnomalar va ilovalar uchun blokcheyn bo‘lib, uning tangasi efir ikkinchi yirik kriptovalyuta hisoblanadi.",
+      "drivers": [
+        "Ethereum ilovalaridan foydalanish",
+        "Tarmoq yangilanishlari va to‘lovlar",
+        "Bozor kayfiyati"
+      ]
+    },
+    "bnb": {
+      "about": "BNB — BNB Chain va Binance birjasi ekotizimining tangasi.",
+      "drivers": [
+        "Birja faolligi va to‘lovlar",
+        "Tokenlarni yoqish",
+        "Tartibga solish"
+      ]
+    },
+    "xrp": {
+      "about": "XRP — XRP Ledger’da tez xalqaro to‘lovlar uchun ishlatiladigan kriptovalyuta.",
+      "drivers": [
+        "Sud va tartibga solish yangiliklari",
+        "Bank va to‘lov hamkorliklari",
+        "Bozor kayfiyati"
+      ]
+    },
+    "solana": {
+      "about": "Solana ilovalar va to‘lovlar uchun tez blokcheyn bo‘lib, SOL uning tangasi hisoblanadi.",
+      "drivers": [
+        "Ilova va token faolligi",
+        "Tarmoq ishonchliligi",
+        "Bozor kayfiyati"
+      ]
+    },
+    "cardano": {
+      "about": "Cardano proof-of-stake blokcheyni bo‘lib, ADA uning tangasi hisoblanadi.",
+      "drivers": [
+        "Rivojlanish jarayoni",
+        "Staking",
+        "Bozor kayfiyati"
+      ]
+    },
+    "dogecoin": {
+      "about": "Dogecoin hazil tangasi sifatida boshlangan va eng ko‘p savdo qilinadigan kriptovalyutalardan biriga aylangan.",
+      "drivers": [
+        "Ijtimoiy tarmoqlardagi e’tibor",
+        "Bozor kayfiyati",
+        "To‘lovlarda qabul qilinishi"
+      ]
+    },
+    "tron": {
+      "about": "TRON stablecoin o‘tkazmalari uchun keng qo‘llaniladigan blokcheyn bo‘lib, TRX uning tangasi hisoblanadi.",
+      "drivers": [
+        "Stablecoin o‘tkazmalari faolligi",
+        "Tarmoq to‘lovlari",
+        "Bozor kayfiyati"
+      ]
+    },
+    "polkadot": {
+      "about": "Polkadot ko‘plab blokcheynlarni birlashtiradi, DOT uning tangasi hisoblanadi.",
+      "drivers": [
+        "Tarmoq rivojlanishi",
+        "Staking",
+        "Bozor kayfiyati"
+      ]
+    },
+    "chainlink": {
+      "about": "Chainlink blokcheynlarga real dunyo ma’lumotlarini yetkazib beradi, LINK uning tangasi hisoblanadi.",
+      "drivers": [
+        "Boshqa ilovalar tomonidan foydalanish",
+        "Hamkorliklar",
+        "Bozor kayfiyati"
+      ]
+    },
+    "litecoin": {
+      "about": "Litecoin eng qadimgi kriptovalyutalardan biri bo‘lib, Bitcoin’dan tezroq to‘lovlar uchun yaratilgan.",
+      "drivers": [
+        "Bitcoin narxi",
+        "To‘lovlarda qabul qilinishi",
+        "Bozor kayfiyati"
+      ]
+    },
+    "avalanche": {
+      "about": "Avalanche tez blokcheyn platformasi bo‘lib, AVAX uning tangasi hisoblanadi.",
+      "drivers": [
+        "Ilovalar faolligi",
+        "Tarmoq yangilanishlari",
+        "Bozor kayfiyati"
+      ]
+    },
+    "sp500": {
+      "about": "S&P 500 AQShdagi 500 ta yirik kompaniyani kuzatadi va AQSh aksiyalar bozorining asosiy ko‘rsatkichi hisoblanadi.",
+      "drivers": [
+        "Kompaniyalar daromadi",
+        "Foiz stavkalari va inflyatsiya",
+        "Iqtisodiy va siyosiy yangiliklar"
+      ]
+    },
+    "nasdaq": {
+      "about": "Nasdaq Composite Nasdaqda ro‘yxatga olingan minglab aksiyalarni kuzatadi, texnologiya kompaniyalariga katta vazn beriladi.",
+      "drivers": [
+        "Kompaniyalar daromadi",
+        "Foiz stavkalari va inflyatsiya",
+        "Iqtisodiy va siyosiy yangiliklar"
+      ]
+    },
+    "dow-jones": {
+      "about": "Dow Jones Industrial Average AQShdagi 30 ta yirik kompaniyani kuzatadi.",
+      "drivers": [
+        "Kompaniyalar daromadi",
+        "Foiz stavkalari va inflyatsiya",
+        "Iqtisodiy va siyosiy yangiliklar"
+      ]
+    },
+    "ftse-100": {
+      "about": "FTSE 100 Londonda ro‘yxatga olingan 100 ta yirik kompaniyani kuzatadi.",
+      "drivers": [
+        "Kompaniyalar daromadi",
+        "Foiz stavkalari va inflyatsiya",
+        "Iqtisodiy va siyosiy yangiliklar"
+      ]
+    },
+    "dax": {
+      "about": "DAX Frankfurtda ro‘yxatga olingan 40 ta yirik nemis kompaniyasini kuzatadi.",
+      "drivers": [
+        "Kompaniyalar daromadi",
+        "Foiz stavkalari va inflyatsiya",
+        "Iqtisodiy va siyosiy yangiliklar"
+      ]
+    },
+    "cac-40": {
+      "about": "CAC 40 Parijda ro‘yxatga olingan 40 ta yirik kompaniyani kuzatadi.",
+      "drivers": [
+        "Kompaniyalar daromadi",
+        "Foiz stavkalari va inflyatsiya",
+        "Iqtisodiy va siyosiy yangiliklar"
+      ]
+    },
+    "nikkei-225": {
+      "about": "Nikkei 225 Tokioda ro‘yxatga olingan 225 ta yirik kompaniyani kuzatadi.",
+      "drivers": [
+        "Kompaniyalar daromadi",
+        "Foiz stavkalari va inflyatsiya",
+        "Iqtisodiy va siyosiy yangiliklar"
+      ]
+    },
+    "hang-seng": {
+      "about": "Hang Seng indeksi Gonkongda ro‘yxatga olingan yirik kompaniyalarni kuzatadi.",
+      "drivers": [
+        "Kompaniyalar daromadi",
+        "Foiz stavkalari va inflyatsiya",
+        "Iqtisodiy va siyosiy yangiliklar"
+      ]
+    },
+    "shanghai": {
+      "about": "Shanghai Composite Shanxay fond birjasida ro‘yxatga olingan barcha aksiyalarni kuzatadi.",
+      "drivers": [
+        "Kompaniyalar daromadi",
+        "Foiz stavkalari va inflyatsiya",
+        "Iqtisodiy va siyosiy yangiliklar"
+      ]
+    },
+    "nifty-50": {
+      "about": "Nifty 50 Hindistonning milliy fond birjasida ro‘yxatga olingan 50 ta yirik kompaniyani kuzatadi.",
+      "drivers": [
+        "Kompaniyalar daromadi",
+        "Foiz stavkalari va inflyatsiya",
+        "Iqtisodiy va siyosiy yangiliklar"
+      ]
+    },
+    "sensex": {
+      "about": "Sensex Bombey fond birjasida ro‘yxatga olingan 30 ta yirik kompaniyani kuzatadi.",
+      "drivers": [
+        "Kompaniyalar daromadi",
+        "Foiz stavkalari va inflyatsiya",
+        "Iqtisodiy va siyosiy yangiliklar"
+      ]
+    },
+    "egx30": {
+      "about": "EGX 30 Misr fond birjasidagi eng faol 30 ta kompaniyani kuzatadi.",
+      "drivers": [
+        "Kompaniyalar daromadi",
+        "Foiz stavkalari va inflyatsiya",
+        "Iqtisodiy va siyosiy yangiliklar"
+      ]
+    },
+    "tasi": {
+      "about": "Tadawul All Share Index Saudiya Arabistoni fond birjasida ro‘yxatga olingan barcha kompaniyalarni kuzatadi.",
+      "drivers": [
+        "Kompaniyalar daromadi",
+        "Foiz stavkalari va inflyatsiya",
+        "Iqtisodiy va siyosiy yangiliklar"
+      ]
+    },
+    "bist-100": {
+      "about": "BIST 100 Istanbul fond birjasidagi 100 ta yirik kompaniyani kuzatadi.",
+      "drivers": [
+        "Kompaniyalar daromadi",
+        "Foiz stavkalari va inflyatsiya",
+        "Iqtisodiy va siyosiy yangiliklar"
+      ]
+    },
+    "bovespa": {
+      "about": "Bovespa Braziliyaning B3 birjasidagi asosiy kompaniyalarni kuzatadi.",
+      "drivers": [
+        "Kompaniyalar daromadi",
+        "Foiz stavkalari va inflyatsiya",
+        "Iqtisodiy va siyosiy yangiliklar"
+      ]
+    },
+    "asx-200": {
+      "about": "ASX 200 Avstraliya birjasidagi 200 ta yirik kompaniyani kuzatadi.",
+      "drivers": [
+        "Kompaniyalar daromadi",
+        "Foiz stavkalari va inflyatsiya",
+        "Iqtisodiy va siyosiy yangiliklar"
+      ]
+    },
+    "tsx": {
+      "about": "S&P/TSX Composite Toronto fond birjasidagi asosiy kompaniyalarni kuzatadi.",
+      "drivers": [
+        "Kompaniyalar daromadi",
+        "Foiz stavkalari va inflyatsiya",
+        "Iqtisodiy va siyosiy yangiliklar"
+      ]
+    },
+    "kospi": {
+      "about": "KOSPI Koreya birjasida ro‘yxatga olingan barcha oddiy aksiyalarni kuzatadi.",
+      "drivers": [
+        "Kompaniyalar daromadi",
+        "Foiz stavkalari va inflyatsiya",
+        "Iqtisodiy va siyosiy yangiliklar"
+      ]
+    },
+    "euro-stoxx-50": {
+      "about": "Euro Stoxx 50 yevrohudud 50 ta yirik kompaniyasini kuzatadi.",
+      "drivers": [
+        "Kompaniyalar daromadi",
+        "Foiz stavkalari va inflyatsiya",
+        "Iqtisodiy va siyosiy yangiliklar"
+      ]
+    }
   }
- }
 }

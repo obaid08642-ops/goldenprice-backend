@@ -1,1316 +1,1333 @@
 {
- "ui": {
-  "today": "hôm nay",
-  "updated": "Cập nhật {t}",
-  "updated_label": "Đã cập nhật",
-  "wl_title": "Danh sách theo dõi",
-  "wl_add": "Thêm vào danh sách theo dõi",
-  "wl_remove": "Xóa khỏi danh sách theo dõi",
-  "wl_empty": "Bạn chưa theo dõi tài sản nào. Mở bất kỳ trang giá nào và chạm vào ngôi sao để thêm vào đây.",
-  "pwa_install": "Cài đặt Radar Price",
-  "pwa_install_line": "Thêm ứng dụng vào màn hình chính để truy cập nhanh hơn.",
-  "dismiss": "Bỏ qua",
-  "app_title": "Tải ứng dụng",
-  "app_sub": "Giá trực tiếp, cảnh báo và biểu đồ — ngay trên màn hình chính của bạn.",
-  "app_ios_steps": "Trong Safari, chạm vào biểu tượng Chia sẻ, rồi chọn «Thêm vào Màn hình chính».",
-  "app_android_steps": "Trong menu trình duyệt (⋮), chạm «Cài đặt ứng dụng» hoặc «Thêm vào màn hình chính».",
-  "push_btn": "Thông báo cho tôi",
-  "push_note": "Chúng tôi sẽ gửi một thông báo tới thiết bị này khi giá vượt qua mục tiêu của bạn. Không cần tài khoản hay email.",
-  "push_saved": "Đã lưu cảnh báo. Chúng tôi sẽ thông báo cho thiết bị này một lần khi giá vượt qua mục tiêu của bạn.",
-  "push_err": "Không thể lưu cảnh báo. Hãy kiểm tra giá và thử lại.",
-  "push_denied": "Thông báo đang bị chặn. Hãy cho phép thông báo cho trang này trong cài đặt trình duyệt rồi thử lại.",
-  "push_unsupported": "Trình duyệt này không hỗ trợ thông báo của thiết bị.",
-  "push_mine": "Cảnh báo trên thiết bị của bạn",
-  "push_del": "Xóa cảnh báo",
-  "push_digest": "Bản tóm tắt giá hằng ngày",
-  "push_digest_note": "Một thông báo ngắn mỗi sáng với các mức giá bạn theo dõi — hoặc các biến động lớn nhất trong ngày nếu bạn chưa có cảnh báo nào.",
-  "push_digest_title": "Bản tóm tắt hằng ngày của bạn",
-  "push_digest_body": "Giá hiện tại: {items}",
-  "delayed": "Chậm",
-  "per": "mỗi {u}",
-  "u_gram": "mỗi gram",
-  "u_ounce": "ounce",
-  "u_kilo": "kilogram",
-  "u_tola": "tola",
-  "u_g10": "10 mỗi gram",
-  "u_ton": "tấn",
-  "u_barrel": "thùng",
-  "u_mmbtu": "MMBtu",
-  "u_gallon": "gallon",
-  "u_bushel": "bushel",
-  "u_lb": "pound",
-  "u_cwt": "cwt (100 pound)",
-  "u_coin": "đồng",
-  "u_point": "điểm",
-  "global_vs_local": "So sánh giá thế giới và giá trong nước",
-  "global_price": "Giá thế giới",
-  "local_price": "Giá địa phương",
-  "benchmark_reference": "Chuẩn thế giới (bán buôn) — đã quy đổi để tham khảo",
-  "local_estimate": "Ước tính giá trong nước",
-  "est_retail": "Giá bán lẻ ước tính đã gồm phí gia công",
-  "est_note": "Chỉ mang tính tham khảo. Mỗi cửa hàng có thuế, phí gia công và biên lợi nhuận khác nhau.",
-  "karat_title": "{a} theo karat",
-  "karat": "Karat",
-  "purity": "Độ tinh khiết",
-  "price": "Giá",
-  "currencies_title": "Giá {a} bằng các loại tiền khác",
-  "col_ounce": "Mỗi ounce",
-  "col_gram": "Mỗi gram",
-  "col_24h": "24 giờ",
-  "col_7d": "7 ngày",
-  "markets_title": "Kim loại, năng lượng, nông sản và tiền số",
-  "markets_sub": "Giá trực tiếp theo {cur}",
-  "list_title": "Giá kim loại, năng lượng, hàng hóa và tiền số tại {country}",
-  "list_desc": "Giá trực tiếp vàng, bạc, bạch kim, đồng, dầu thô, khí đốt, lúa mì, cà phê, chỉ số chứng khoán, Bitcoin và nhiều loại khác theo {cur}.",
-  "alerts_title": "Cảnh báo giá",
-  "alerts_desc": "Nhận thông báo khi giá đạt mức bạn đặt, qua điện thoại hoặc email.",
-  "alerts_cta": "Tạo cảnh báo",
-  "search_ph": "Tìm kiếm, ví dụ: giá {a} tại {country}…",
-  "search_btn": "Tìm kiếm",
-  "search_country": "Tìm kiếm Quốc gia",
-  "r1d": "1 ngày",
-  "r1w": "1 tuần",
-  "r1m": "1 tháng",
-  "r1y": "1 năm",
-  "r5y": "5 năm",
-  "rall": "Tất cả",
-  "geo_ask": "Hiển thị giá tại {country} theo {cur}?",
-  "geo_yes": "Có, chuyển đổi",
-  "geo_no": "Không, cảm ơn",
-  "footer_note": "Giá chỉ mang tính tham khảo và có thể chậm. Không phải lời khuyên đầu tư.",
-  "about": "Giới thiệu",
-  "privacy": "Chính sách bảo mật",
-  "contact": "Liên hệ",
-  "theme": "Giao diện",
-  "language": "Ngôn ngữ",
-  "country": "Quốc gia",
-  "faq_title": "Câu hỏi thường gặp",
-  "q1": "Giá {a} tại {country} hôm nay là bao nhiêu?",
-  "a1": "Giá {a} tại {country} hôm nay là {p} {cur} mỗi {u}. Đây là giá giao ngay thế giới được quy đổi theo tỷ giá mới nhất và được cập nhật vài phút một lần.",
-  "a1_bench": "Giá {a} hiển thị cho {country} là mức tham chiếu bán buôn toàn cầu được quy đổi theo tỷ giá hối đoái mới nhất: {p} {cur} mỗi {u}. Đây chỉ là con số tham khảo, không phải giá bán lẻ địa phương, vốn được xác định tại địa phương.",
-  "a1_local": "Giá {a} tại {country} hôm nay là {p} {cur} mỗi {u}. Đây là giá địa phương đã được xác minh từ dữ liệu giá địa phương chính thức; mức tham chiếu toàn cầu, được quy đổi để tham khảo, được hiển thị riêng trên trang này.",
-  "q2": "Vì sao giá trong nước khác giá thế giới?",
-  "a2": "Cửa hàng cộng thêm phí gia công, thuế, thuế nhập khẩu và lợi nhuận đại lý vào giá giao ngay thế giới, nên giá bán lẻ tại {country} thường cao hơn.",
-  "q3": "Giá được cập nhật bao lâu một lần?",
-  "a3": "Giá thị trường trực tiếp được làm mới vài phút một lần. Giá không có nguồn trực tiếp được cập nhật thủ công và hiển thị thời điểm cập nhật gần nhất.",
-  "cs_faq1_q": "Giá xăng ở {country} là bao nhiêu?",
-  "cs_faq1_a": "Một lít xăng (RON 95) có giá {petrol} tại {country} — khoảng {usd} đô la Mỹ. Số liệu này lấy từ {src}, tính đến {date}, và được quy đổi theo tỷ giá hiện tại.",
-  "cs_faq2_q": "Điện sinh hoạt ở {country} giá bao nhiêu?",
-  "cs_faq2_a": "Các hộ gia đình tại {country} trả trung bình {elec} mỗi kWh, đã bao gồm tất cả các loại thuế ({period}; nguồn: {src}).",
-  "cs_faq3_q": "Một chiếc Big Mac ở {country} giá bao nhiêu?",
-  "cs_faq3_a": "Một chiếc Big Mac có giá {price} tại {country} — khoảng {usd} đô la Mỹ (chỉ số Big Mac của The Economist, {date}). Đây là cách đơn giản để so sánh chi phí sinh hoạt giữa các quốc gia.",
-  "cs_faq4_q": "Các mức giá này được cập nhật bao lâu một lần?",
-  "cs_faq4_a": "Giá nhiên liệu, điện và Big Mac thay đổi chậm nên được cập nhật vài tháng một lần — và mỗi số liệu chỉ hiển thị khi có nguồn công bố, với ngày và nguồn được ghi rõ trên trang này.",
-  "cn_faq1_q": "Giá trị vàng của các đồng tiền xu ở {country} hôm nay là bao nhiêu?",
-  "cn_faq1_a": "Mỗi đồng xu ở trên được định giá theo hàm lượng vàng nguyên chất của nó theo giá giao ngay trực tiếp. Một gram vàng nguyên chất có giá trị {gram} tại {country} hôm nay, và bảng này nhân trọng lượng vàng nguyên chất của mỗi đồng xu với giá trị đó.",
-  "cn_faq2_q": "Vì sao đại lý tính giá cao hơn các giá trị hiển thị ở đây?",
-  "cn_faq2_a": "Các giá trị trên trang này chỉ tính hàm lượng vàng theo giá giao ngay trực tiếp. Giá của đại lý cộng thêm phụ phí, phí gia công và thuế nên cao hơn.",
-  "cn_faq3_q": "Giá trị vàng của một đồng xu được tính như thế nào?",
-  "cn_faq3_a": "Trọng lượng của đồng xu được nhân với độ tinh khiết để ra hàm lượng vàng nguyên chất tính theo gram, và trọng lượng đó được định giá theo giá vàng trực tiếp mỗi gram.",
-  "rt_faq1_q": "Tỷ giá đô la Mỹ ở {country} hôm nay là bao nhiêu?",
-  "rt_faq1_a": "Một đô la Mỹ bằng {usd} {cur} theo tỷ giá trung bình thị trường hôm nay. Hãy dùng công cụ quy đổi ở trên để đổi bất kỳ số tiền nào giữa các loại tiền tệ được liệt kê trên trang này.",
-  "rt_faq2_q": "Tỷ giá trung bình thị trường là gì?",
-  "rt_faq2_a": "Đó là điểm giữa của giá mua và giá bán một loại tiền tệ trên thị trường toàn cầu — tỷ giá mà các ngân hàng giao dịch với nhau. Ngân hàng và cửa hàng đổi tiền cộng thêm một khoản chênh lệch, nên tỷ giá bạn nhận được khi đổi tiền thực tế sẽ kém thuận lợi hơn.",
-  "rt_faq3_q": "Các tỷ giá này được cập nhật bao lâu một lần?",
-  "rt_faq3_a": "Tỷ giá trên trang này là tỷ giá trung bình thị trường, được cập nhật hằng giờ.",
-  "cl_faq1_q": "Làm thế nào để tính giá trị vàng của tôi ở {country}?",
-  "cl_faq1_a": "Hãy nhập trọng lượng và karat vào máy tính giá vàng ở trên. Máy tính định giá vàng của bạn theo giá thế giới trực tiếp — hiện là {p} {cur} mỗi {u} đối với vàng 24 karat — và điều chỉnh theo độ tinh khiết của karat bạn chọn.",
-  "cl_faq2_q": "Zakat phải nộp trên vàng và bạc là bao nhiêu?",
-  "cl_faq2_a": "Zakat là 2.5% giá trị, phải nộp khi vàng của bạn đạt mức nisab 85 gram — 595 gram đối với bạc — và bạn đã giữ nó đủ một năm âm lịch. Máy tính zakat ở trên sẽ tính cho bạn theo giá hôm nay. Đây chỉ là hướng dẫn; hãy hỏi người có hiểu biết tôn giáo về trường hợp của bạn.",
-  "cl_faq3_q": "Vì sao cửa hàng trả giá thấp hơn giá trị máy tính đưa ra?",
-  "cl_faq3_a": "Máy tính dựa trên giá giao ngay thế giới. Cửa hàng trả thấp hơn mức này cho vàng cũ, vì họ trừ đi phí gia công và phần lợi nhuận của mình.",
-  "title": "Giá {a} tại {country} hôm nay | mỗi {u} theo {cur}",
-  "desc": "Giá {a} trực tiếp tại {country} theo {cur}: mỗi gram, ounce và kilogram, biểu đồ và so sánh giá thế giới với giá trong nước. Cập nhật vài phút một lần.",
-  "title_idx": "Chỉ số {a} hôm nay | giá trị trực tiếp và biểu đồ",
-  "desc_idx": "Giá trị chỉ số {a} trực tiếp, biến động trong ngày và biểu đồ giá. Cập nhật vài phút một lần.",
-  "history_note": "Lịch sử được tổng hợp từ giá đóng cửa hằng ngày.",
-  "unit_label": "Đơn vị",
-  "sample_note": "Dữ liệu mẫu",
-  "nav_all": "Thị trường",
-  "nav_rates": "Tỷ giá",
-  "nav_calc": "Máy tính",
-  "cat_precious": "Kim loại quý",
-  "cat_industrial": "Kim loại công nghiệp",
-  "cat_energy": "Năng lượng",
-  "cat_agri": "Nông sản",
-  "cat_index": "Chỉ số chứng khoán",
-  "cat_crypto": "Tiền số",
-  "bars_title": "Thỏi và tiền xu {a}: giá mua và bán theo {cur}",
-  "bar_size": "Kích cỡ",
-  "bar_buy": "Giá mua từ đại lý",
-  "bar_sell": "Giá bán lại",
-  "bar_prem": "Phí cộng thêm so với giá thế giới",
-  "bars_note": "Giá tham khảo của đại lý, dựa trên giá thế giới cộng phí thông thường. Giá thực tế thay đổi theo cửa hàng và theo ngày.",
-  "used_title": "{a} cũ và phế liệu: giá thu mua mỗi gram theo {cur}",
-  "used_note": "Trang sức cũ thường được thu mua thấp hơn giá mới. Đây là ước tính tham khảo.",
-  "used_col": "Thu mua mỗi gram",
-  "ladder_title": "Thỏi {a} theo trọng lượng: giá trị nấu chảy và giá cửa hàng ước tính theo {cur}",
-  "shop_title": "Mua {a} mới và bán đồ cũ: giá cửa hàng mỗi gram theo {cur}",
-  "gp_title": "Giá vàng một gam trên thị trường địa phương tại {country}",
-  "gp_board": "Giá thị trường địa phương",
-  "gp_diff": "Chênh lệch so với giá giao ngay",
-  "gp_note_excl": "Giá niêm yết chưa bao gồm {term} — phí chế tác mà cửa hàng cộng thêm cho mỗi món — và thuế. Chênh lệch so sánh giá niêm yết với giá một gam hôm nay suy ra từ giá giao ngay.",
-  "gp_note_incl": "Giá niêm yết đã bao gồm {term} (phí chế tác). Chênh lệch so sánh giá niêm yết với giá một gam hôm nay suy ra từ giá giao ngay.",
-  "gp_range": "{term} thông thường: {range}.",
-  "gp_faq_q": "Giá vàng một gam trên thị trường địa phương tại {country} là bao nhiêu?",
-  "gp_faq_a": "Giá niêm yết một gam {k}K tại {country} là {p} {cur} tính đến {date} ({src}), chưa gồm {term} và thuế.",
-  "cs_fuel_q": "{fuel} ở {country} giá bao nhiêu?",
-  "cs_fuel_a": "Một lít {fuel} có giá {price} ở {country} — khoảng {usd} đô la Mỹ. Số liệu từ {src}, tính đến {date}, được quy đổi theo tỷ giá hiện tại.",
-  "cs_fuel_h": "Giá nhiên liệu ở {country} theo loại",
-  "an_title": "Giá {asset} chính thức do nhà nước quản lý ở {country}",
-  "an_line": "{label}: {price} {cur} mỗi {unit} ({season}). Nguồn: {src}, {date}.",
-  "an_note": "Đây là giá do cơ quan chức năng quy định, không phải giá thị trường. Mốc chuẩn toàn cầu ở trên là giá bán buôn tham chiếu được quy đổi để so sánh; đó không phải là giá ở {country}.",
-  "an_faq_q": "Giá {asset} chính thức ở {country} là bao nhiêu?",
-  "u_quintal": "tạ (100 kg)",
-  "u_ardeb": "ardeb (150 kg)",
-  "kerosene": "Dầu hỏa",
-  "est_median_making": "Cơ sở ước tính toàn cầu: phí chế tác trung vị {p}%.",
-  "est_median_used": "Cơ sở ước tính toàn cầu: mức chiết khấu vàng đã qua sử dụng trung vị {p}%.",
-  "est_size_note": "Các kích cỡ không có phí bảo hiểm đã nghiên cứu (nửa ounce, tola) chỉ hiển thị giá trị nấu chảy.",
-  "rates_title": "Tỷ giá so với {cur}",
-  "rates_sub": "Tỷ giá trung bình thị trường, cập nhật hằng giờ",
-  "rates_desc": "Tỷ giá trực tiếp của các đồng tiền chính trên thế giới so với {cur}, kèm công cụ quy đổi tiền tệ.",
-  "curr_title": "Tỷ giá trực tiếp — Tất cả 166 loại tiền tệ so với đô la Mỹ",
-  "curr_desc": "Tỷ giá trực tiếp của tất cả 166 loại tiền tệ so với đô la Mỹ, kèm công cụ quy đổi tiền tệ.",
-  "mg_add": "Thêm khoản nắm giữ",
-  "mg_asset": "Kim loại",
-  "mg_bar": "thỏi",
-  "mg_buy_cur": "Tiền tệ mua",
-  "mg_buy_date": "Ngày mua (tùy chọn)",
-  "mg_buy_price": "Giá mua (tùy chọn)",
-  "mg_cancel": "Hủy",
-  "mg_cost_unknown": "Chưa ghi giá mua",
-  "mg_delete": "Xóa",
-  "mg_desc": "Theo dõi vàng, bạc, bạch kim và palladium bạn nắm giữ theo giá trực tiếp: tổng giá trị, chi phí mua và lãi hoặc lỗ. Chỉ lưu trên thiết bị của bạn — không tài khoản, không tải lên.",
-  "mg_display_cur": "Hiển thị giá trị bằng",
-  "mg_edit": "Sửa",
-  "mg_empty": "Chưa có khoản nắm giữ nào. Thêm miếng vàng hoặc bạc đầu tiên ở trên để xem hôm nay nó đáng giá bao nhiêu.",
-  "mg_export": "Xuất",
-  "mg_gain": "Lãi / lỗ",
-  "mg_holdings": "Khoản nắm giữ của bạn",
-  "mg_import": "Nhập",
-  "mg_import_err": "Không thể đọc tệp đó dưới dạng bản xuất Vàng Của Tôi.",
-  "mg_karat": "Karat",
-  "mg_label": "Nhãn (tùy chọn)",
-  "mg_label_ph": "ví dụ: vòng tay của bà",
-  "mg_melt_note": "Giá trị dùng giá nấu chảy (spot) trực tiếp, trước phí chênh lệch của đại lý, tiền công chế tác và thuế.",
-  "mg_nav": "Vàng Của Tôi",
-  "mg_partial": "Một số giá không khả dụng, vì vậy tổng cộng bao gồm {n} trong số {m} khoản nắm giữ.",
-  "mg_preset": "Xu / thỏi",
-  "mg_preset_custom": "Trọng lượng tùy chỉnh",
-  "mg_prices_link": "Xem giá cửa hàng hôm nay tại quốc gia của bạn",
-  "mg_privacy": "Riêng tư theo thiết kế: khoản nắm giữ của bạn chỉ được lưu trong trình duyệt này, trên thiết bị của bạn. Không có gì được gửi đến máy chủ của chúng tôi và không có tài khoản.",
-  "mg_ratio": "Tỷ lệ giá trị vàng : bạc",
-  "mg_save": "Lưu khoản nắm giữ",
-  "mg_tag": "Vàng của bạn hôm nay đáng giá bao nhiêu? Thêm các miếng bạn sở hữu và xem giá trị trực tiếp, số tiền bạn đã trả và lãi hoặc lỗ — cập nhật mỗi phút.",
-  "mg_title": "Vàng Của Tôi — Giá trị trực tiếp của vàng và bạc bạn nắm giữ",
-  "mg_total_cost": "Chi phí mua",
-  "mg_total_value": "Tổng giá trị",
-  "mg_unavailable": "Giá không khả dụng",
-  "mg_unit_g": "gam",
-  "mg_unit_oz": "ounce troy",
-  "mg_weight": "Trọng lượng",
-  "rates_page_title": "Tỷ giá và công cụ quy đổi tiền tệ tại {country}",
-  "conv_title": "Quy đổi tiền tệ",
-  "conv_amount": "Số tiền",
-  "conv_from": "Từ",
-  "conv_to": "Sang",
-  "conv_result": "{amount} {from} = {value} {to}",
-  "calc_page_title": "Máy tính giá vàng và máy tính zakat tại {country}",
-  "calc_page_desc": "Tính giá trị vàng của bạn theo trọng lượng và karat bằng {cur}, đồng thời kiểm tra zakat trên vàng và bạc theo giá hôm nay.",
-  "calc_title": "Máy tính giá trị vàng",
-  "calc_weight": "Trọng lượng",
-  "calc_unit": "Đơn vị",
-  "calc_karat": "Karat",
-  "calc_value": "Giá trị ước tính",
-  "calc_note": "Dựa trên giá thế giới. Cửa hàng thường trả thấp hơn mức này cho vàng cũ.",
-  "scrap_title": "Máy tính vàng phế liệu",
-  "scrap_discount": "Chiết khấu của người mua %",
-  "scrap_melt": "Giá trị nấu chảy",
-  "tax_title": "Máy tính thuế và thuế nhập khẩu vàng",
-  "tax_type": "Loại mặt hàng",
-  "tax_bullion": "Vàng thỏi (thỏi và xu)",
-  "tax_jewelry": "Trang sức",
-  "tax_duty": "Thuế nhập khẩu",
-  "tax_vat": "VAT",
-  "tax_total": "Tổng cộng gồm thuế",
-  "tax_nodata": "Chưa có dữ liệu thuế đã nghiên cứu cho lựa chọn này.",
-  "vat_title": "Máy tính thuế VAT",
-  "vat_rate": "Thuế suất VAT %",
-  "vat_mode": "Loại giá",
-  "vat_incl": "Đã gồm VAT",
-  "vat_excl": "Chưa gồm VAT",
-  "vat_net": "Giá chưa VAT",
-  "vat_gross": "Giá đã gồm VAT",
-  "zakat_title": "Zakat trên vàng và bạc",
-  "zakat_nisab_gold": "Nisab vàng (85 gram)",
-  "zakat_nisab_silver": "Nisab bạc (595 gram)",
-  "zakat_gold_g": "Số vàng của bạn, tính theo gram (quy đổi 24K)",
-  "zakat_silver_g": "Số bạc của bạn, tính theo gram",
-  "zakat_due": "Zakat phải nộp (2.5%)",
-  "zakat_note": "Zakat áp dụng cho tài sản vượt nisab và được giữ đủ một năm âm lịch. Đây chỉ là hướng dẫn, hãy hỏi người có hiểu biết tôn giáo về trường hợp của bạn.",
-  "zakat_below": "Dưới mức nisab: không phải nộp zakat cho số tiền này.",
-  "related_title": "Tìm kiếm phổ biến",
-  "retail_basis": "Dựa trên {n} nguồn tại địa phương, kiểm tra ngày {d}.",
-  "u_share": "cổ phiếu",
-  "u_rate": "tỷ giá",
-  "u_mbf": "1.000 board feet",
-  "cat_stock": "Cổ phiếu",
-  "cat_forex": "Cặp tiền tệ",
-  "cat_construction": "Vật liệu xây dựng",
-  "perf_title": "Hiệu suất",
-  "p_7d": "1 tuần",
-  "p_30d": "1 tháng",
-  "p_90d": "3 tháng",
-  "p_ytd": "Từ đầu năm",
-  "p_1y": "1 năm",
-  "p_5y": "5 năm",
-  "range52": "Biên độ 52 tuần",
-  "ath": "Cao nhất trong dữ liệu của chúng tôi",
-  "atl": "Thấp nhất trong dữ liệu của chúng tôi",
-  "since": "Lịch sử từ {d}",
-  "about_title": "Giới thiệu về {a}",
-  "drivers_title": "Yếu tố tác động đến giá",
-  "uses_title": "Công dụng",
-  "source_note": "Nguồn: {s}. Giá chỉ mang tính tham khảo và có thể chậm.",
-  "about_stock": "Cổ phiếu {a} được niêm yết bằng {c}. Trang hiển thị giá trễ mới nhất, biến động trong ngày và trong các khoảng thời gian dài hơn, cùng giá đã quy đổi sang các loại tiền khác.",
-  "about_forex": "{a} cho biết một đơn vị đồng tiền thứ nhất mua được bao nhiêu đồng tiền thứ hai. Tỷ giá biến động theo lãi suất, lạm phát, thương mại và tin tức kinh tế của cả hai nước.",
-  "about_crypto": "{a} là một loại tiền số. Giá được xác định bởi giao dịch trên các sàn suốt ngày đêm và có thể thay đổi nhanh. Trang hiển thị giá trực tiếp, biến động theo các khoảng thời gian khác nhau và giá bằng các loại tiền khác.",
-  "about_commodity": "{a} là hàng hóa được giao dịch. Giá của nó phụ thuộc vào cung, cầu, thời tiết, tiền tệ và tin tức. Trang hiển thị giá mới nhất, biến động theo các khoảng thời gian khác nhau và giá bằng các loại tiền khác.",
-  "about_index": "{a} đo lường hiệu suất của một rổ cổ phiếu. Giá trị tính bằng điểm chỉ số và biến động theo giá cổ phiếu của các công ty trong rổ.",
-  "tail_list_title": "Cổ phiếu, tiền số, cặp tiền tệ và thêm hàng hóa",
-  "tail_list_desc": "Giá trực tiếp của cổ phiếu toàn cầu, thêm tiền số, cặp tiền tệ và hàng hóa, kèm biểu đồ và hiệu suất.",
-  "tail_title": "Giá {a} hôm nay | giá trị trực tiếp và biểu đồ",
-  "tail_desc": "Giá {a} trực tiếp, kèm biểu đồ và hiệu suất trong 1 tuần, 1 tháng, 1 năm và hơn thế. Cập nhật vài phút một lần.",
-  "nav_dev": "Nhà phát triển",
-  "nav_compare": "So sánh",
-  "terms": "Điều khoản sử dụng",
-  "disclaimer": "Tuyên bố miễn trừ",
-  "cookies": "Chính sách cookie",
-  "developers": "API cho nhà phát triển",
-  "alert_title": "Nhận cảnh báo giá",
-  "alert_email": "Email của bạn",
-  "alert_target": "Giá mục tiêu ({cur})",
-  "alert_above": "Tăng vượt",
-  "alert_below": "Giảm xuống dưới",
-  "alert_dir": "Hướng",
-  "alert_submit": "Tạo cảnh báo",
-  "alert_ok": "Đã lưu cảnh báo. Chúng tôi sẽ gửi email một lần khi giá vượt mức mục tiêu của bạn.",
-  "alert_err": "Không thể lưu cảnh báo. Vui lòng kiểm tra email và giá rồi thử lại.",
-  "alert_privacy": "Chúng tôi chỉ dùng email của bạn để gửi cảnh báo này.",
-  "contact_title": "Gửi tin nhắn cho chúng tôi",
-  "contact_name": "Họ tên",
-  "contact_email": "Email của bạn",
-  "contact_msg": "Nội dung",
-  "contact_send": "Gửi",
-  "contact_ok": "Cảm ơn bạn. Tin nhắn đã được gửi.",
-  "contact_err": "Không thể gửi tin nhắn. Vui lòng thử lại sau.",
-  "dev_title": "API giá miễn phí",
-  "dev_desc": "Dùng giá của chúng tôi trong ứng dụng hoặc website của bạn. Khóa miễn phí bao gồm mọi tài sản chúng tôi theo dõi và giới hạn ở 150 yêu cầu mỗi tháng. Vui lòng ghi nguồn trang web.",
-  "dev_endpoints": "Điểm cuối",
-  "dev_request": "Nhận khóa API miễn phí",
-  "dev_email": "Email của bạn",
-  "dev_purpose": "Bạn sẽ xây dựng gì?",
-  "dev_get": "Lấy khóa",
-  "dev_key": "Khóa API của bạn (hãy lưu ngay, khóa chỉ hiển thị một lần)",
-  "dev_err": "Không thể tạo khóa. Vui lòng kiểm tra email và thử lại.",
-  "dev_usage": "Gửi khóa trong header x-api-key.",
-  "cmp_title": "So sánh hai tài sản",
-  "cmp_a": "Tài sản thứ nhất",
-  "cmp_b": "Tài sản thứ hai",
-  "cmp_ratio": "Tỷ lệ (thứ nhất chia cho thứ hai)",
-  "cmp_now": "Hiện tại",
-  "cmp_desc": "So sánh hai tài sản bất kỳ: tỷ lệ giữa chúng theo thời gian, ví dụ tỷ lệ vàng/bạc.",
-  "cmp_page_title": "So sánh giá và tỷ lệ tại {country}",
-  "roi_title": "Máy tính lợi nhuận",
-  "roi_buy": "Giá mua",
-  "roi_amount": "Số lượng",
-  "roi_now": "Giá hiện tại",
-  "roi_profit": "Lãi hoặc lỗ",
-  "roi_pct": "Tỷ suất sinh lời",
-  "units_title": "Đổi đơn vị",
-  "units_value": "Giá trị",
-  "units_from": "Từ",
-  "units_to": "Sang",
-  "calc_tools_desc": "Máy tính giá trị vàng, zakat, lợi nhuận và đổi đơn vị.",
-  "nav_costs": "Chi phí sinh hoạt",
-  "costs_title": "Chi phí sinh hoạt tại {country}: giá xăng, điện và Big Mac",
-  "costs_desc": "Giá xăng mới nhất, biểu giá điện sinh hoạt và giá Big Mac tại {country}, tính theo {cur}, kèm nguồn tham khảo.",
-  "fuel_h": "Giá xăng dầu",
-  "petrol95": "Xăng (RON 95)",
-  "diesel": "Dầu diesel",
-  "lpg": "LPG (khí dầu mỏ hóa lỏng)",
-  "per_litre": "mỗi lít",
-  "elec_h": "Điện sinh hoạt",
-  "elec_note": "Giá trung bình mỗi kWh cho hộ gia đình, đã bao gồm tất cả thuế",
-  "water_h": "Nước sinh hoạt",
-  "per_m3": "mỗi mét khối (m³)",
-  "water_note": "Biểu giá dân cư đã công bố cho mỗi mét khối; cơ sở (bậc, nước thải, thuế) được nêu trong dòng nguồn",
-  "cs_water_q": "Nước sinh hoạt ở {country} giá bao nhiêu?",
-  "cs_water_a": "Các hộ gia đình tại {country} trả {water} mỗi mét khối theo biểu giá dân cư đã công bố ({period}; nguồn: {src}).",
-  "lpg_cyl_h": "Bình khí nấu ăn LPG",
-  "per_cylinder": "mỗi bình {kg} kg",
-  "lpg_cyl_note": "Giá đã công bố cho một bình nạp lại có kích thước đã nêu; tiền đặt cọc và giao hàng có thể tính thêm",
-  "cs_lpgcyl_q": "Một bình LPG ở {country} giá bao nhiêu?",
-  "cs_lpgcyl_a": "Một bình LPG {kg} kg ở {country} có giá {price} theo giá đã công bố ({period}; nguồn: {src}).",
-  "per_kwh": "mỗi kWh",
-  "bigmac_h": "Giá Big Mac",
-  "bigmac_note": "Một chiếc Big Mac tại {country}, cách đơn giản để so sánh chi phí sinh hoạt",
-  "costs_asof": "Dữ liệu tính đến {date}",
-  "costs_source": "Nguồn: {src}",
-  "costs_note": "Các số liệu này thay đổi chậm, được cập nhật vài tháng một lần và chỉ hiển thị khi có nguồn công bố.",
-  "u_sheet": "tấm",
-  "u_m3": "mét khối",
-  "nav_coins": "Tiền xu & đơn vị",
-  "coins_title": "Tiền vàng và đơn vị vàng tại {country}: giá trị hàm lượng vàng",
-  "coins_desc": "Giá trị hàm lượng vàng của các loại tiền xu phổ biến và đơn vị vàng địa phương tại {country}, tính bằng {cur}, theo giá vàng trực tiếp.",
-  "coin_weight": "Trọng lượng",
-  "coin_fine": "Độ tinh khiết",
-  "coin_pure": "Vàng nguyên chất",
-  "coin_value": "Giá trị vàng",
-  "coins_note": "Chỉ tính hàm lượng vàng theo giá giao ngay trực tiếp. Giá đại lý bao gồm phụ phí, phí gia công và thuế nên cao hơn.",
-  "fc_ath": "Mức cao nhất mọi thời đại",
-  "fc_bank": "Ngân hàng",
-  "fc_context": "Vàng trong bối cảnh",
-  "fc_current": "Giá vàng hôm nay",
-  "fc_desc": "Các ngân hàng lớn dự báo gì về giá vàng: mọi mục tiêu đã công bố kèm nguồn và ngày tháng, mức biến động hàm ý so với giá hôm nay, và biên độ 52 tuần của vàng.",
-  "fc_drivers": "Các dự báo dựa trên điều gì",
-  "fc_faq1_a": "Không có một dự báo duy nhất. Các ngân hàng được theo dõi ở trên công bố mục tiêu từ {low} đến {high} đô la Mỹ mỗi ounce troy cho cuối năm 2026, mỗi ngân hàng dựa trên những giả định khác nhau về hoạt động mua vào của ngân hàng trung ương, lãi suất và đồng đô la.",
-  "fc_faq1_q": "Dự báo giá vàng cho năm 2026 là gì?",
-  "fc_faq2_a": "Thường là không chính xác hoàn toàn. Năm 2025, các mục tiêu mà ngân hàng công bố thấp hơn mức giá vàng thực tế kết thúc năm. Hãy coi mỗi mục tiêu là kịch bản của một ngân hàng, và theo dõi cách nó được điều chỉnh.",
-  "fc_faq2_q": "Dự báo giá vàng của ngân hàng có trở thành sự thật không?",
-  "fc_h_end2026": "Cuối năm 2026",
-  "fc_h_end2027": "Cuối năm 2027",
-  "fc_h_h22026": "Nửa cuối năm 2026",
-  "fc_h_q42026": "Trung bình quý 4 năm 2026",
-  "fc_hi52": "Mức cao nhất 52 tuần",
-  "fc_horizon": "Kỳ hạn",
-  "fc_implied": "Biến động hàm ý",
-  "fc_lo52": "Mức thấp nhất 52 tuần",
-  "fc_note": "Dự báo là ước tính của bên công bố dựa trên các giả định đã nêu, không phải lời cam kết. Các ngân hàng điều chỉnh những mục tiêu này trong năm, và các lần điều chỉnh đó là một phần của bức tranh tổng thể.",
-  "fc_published": "Ngày công bố",
-  "fc_source": "Nguồn",
-  "fc_table": "Dự báo giá vàng của các ngân hàng",
-  "fc_target": "Mục tiêu",
-  "fc_title": "Dự báo giá vàng",
-  "fc_ytd": "Năm nay",
-  "dv_approved": "Đã phê duyệt. Khóa API của bạn:",
-  "dv_assets_col": "Tài sản",
-  "dv_awaiting": "Đang chờ xác nhận thanh toán. Kiểm tra lại sau một phút.",
-  "dv_baseurl": "URL cơ sở",
-  "dv_card": "Thẻ / PayPal (toàn cầu)",
-  "dv_cat_agri": "Nông nghiệp (lúa mì, cà phê, đường...)",
-  "dv_cat_crypto": "Tiền mã hóa",
-  "dv_cat_energy": "Năng lượng (dầu, khí đốt, nhiên liệu)",
-  "dv_cat_forex": "Cặp tiền tệ",
-  "dv_cat_index": "Chỉ số chứng khoán",
-  "dv_cat_industrial": "Kim loại công nghiệp (đồng, niken, kẽm, lithium...)",
-  "dv_cat_precious": "Kim loại quý (vàng, bạc, bạch kim, palladium)",
-  "dv_cat_stock": "Cổ phiếu",
-  "dv_check": "Kiểm tra trạng thái",
-  "dv_contact_us": "liên hệ với chúng tôi",
-  "dv_continue": "Tiếp tục thanh toán",
-  "dv_crypto": "Tiền mã hóa (USDT, BTC, ETH...)",
-  "dv_desc": "API JSON miễn phí và trả phí với giá trực tiếp và lịch sử 5 năm cho vàng, bạc, kim loại công nghiệp, dầu, nông sản, 39 loại tiền mã hóa, cổ phiếu, chỉ số và 166 loại tiền tệ. Yêu cầu khóa miễn phí trong một phút.",
-  "dv_email": "Email",
-  "dv_endpoint": "Endpoint",
-  "dv_ep_chart": "Lịch sử hàng ngày (giá trị, mở cửa, cao nhất, thấp nhất)",
-  "dv_ep_overview": "Giá mới nhất, thay đổi hàng ngày, hiệu suất (1 tuần đến 5 năm), phạm vi 52 tuần và mọi thời đại, biểu đồ sparkline 7 ngày cho mọi tài sản trong phạm vi của bạn",
-  "dv_ep_rates": "166 tỷ giá tiền tệ so với USD, cập nhật hàng giờ",
-  "dv_ep_symbols": "Mọi ký hiệu và khóa của bạn có bao gồm ký hiệu đó hay không",
-  "dv_ep_usage": "Gói, phạm vi và mức sử dụng hôm nay của bạn",
-  "dv_everything": "Tất cả",
-  "dv_faq1_a": "Có. Gói Free bao gồm mọi tài sản chúng tôi theo dõi — kể cả các hàng hóa ngách mà hầu hết API giá hoàn toàn không có — với 150 yêu cầu mỗi tháng. Khóa miễn phí được phê duyệt thủ công, thường trong vòng một ngày, và chúng tôi đề nghị bạn ghi nguồn trang web.",
-  "dv_faq1_q": "API giá này có thực sự miễn phí không?",
-  "dv_faq2_a": "Hợp đồng tương lai, cổ phiếu và chỉ số làm mới khoảng mỗi 15 phút, tiền mã hóa chính gần như theo thời gian thực, và một số kim loại công nghiệp mỗi vài giờ. Không gói nào cung cấp dữ liệu tick-by-tick. Mọi phản hồi đều bao gồm thời gian cập nhật.",
-  "dv_faq2_q": "Dữ liệu mới đến mức nào?",
-  "dv_faq3_a": "{n} tài sản: {list}, cộng với tỷ giá hối đoái cho 166 loại tiền tệ.",
-  "dv_faq3_q": "Những tài sản nào được bao gồm?",
-  "dv_faq4_a": "Chọn gói và các danh mục bạn cần, thanh toán bằng thẻ (toàn cầu) hoặc tiền mã hóa, và khóa của bạn sẽ tự động kích hoạt khi thanh toán được xác nhận.",
-  "dv_faq4_q": "Các gói trả phí hoạt động như thế nào?",
-  "dv_faq5_a": "Có — gói Local bổ sung dữ liệu bán lẻ theo quốc gia qua /v1/local: thuế vàng và bạc, thuế nhập khẩu, phí chế tác và phụ phí thỏi, mỗi mục đều có nguồn chính thức và ngày xác minh, cho các quốc gia bạn chọn. Hầu hết các quốc gia này không được API nào khác bán.",
-  "dv_faq5_q": "Tôi có thể lấy giá cửa hàng địa phương thay vì chỉ giá thế giới không?",
-  "dv_faq6_a": "Có, lịch sử hàng ngày lên tới khoảng 5 năm cho hầu hết tài sản qua /v1/chart.",
-  "dv_faq6_q": "Tôi có thể lấy dữ liệu lịch sử không?",
-  "dv_faq_title": "Câu hỏi thường gặp",
-  "dv_free_approval": "(miễn phí, cần phê duyệt)",
-  "dv_free_word": "Miễn phí",
-  "dv_getkey": "Lấy khóa",
-  "dv_headers_note": "Header trên mọi phản hồi: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Vượt quá giới hạn bạn sẽ nhận HTTP 429. Vui lòng lưu bộ nhớ đệm các phản hồi và ghi nguồn trang web.",
-  "dv_intro": "Sử dụng giá của chúng tôi trong ứng dụng, bảng tính, bot hoặc trang web của bạn. JSON qua HTTPS, lịch sử hàng ngày 5 năm, 166 loại tiền tệ. Yêu cầu khóa miễn phí bên dưới; các gói trả phí nâng giới hạn, và Pro, Business và Local mở khóa mọi danh mục — kể cả giá kim loại công nghiệp, nông sản, cổ phiếu và chỉ số mà hầu hết API không bán.",
-  "dv_k_agri": "nông nghiệp",
-  "dv_k_crypto": "tiền mã hóa",
-  "dv_k_energy": "năng lượng",
-  "dv_k_forex": "cặp tiền tệ",
-  "dv_k_index": "chỉ số",
-  "dv_k_industrial": "kim loại công nghiệp",
-  "dv_k_precious": "kim loại quý",
-  "dv_k_stock": "cổ phiếu",
-  "dv_maxage": "Tuổi dữ liệu tối đa",
-  "dv_need": "Bạn cần gì?",
-  "dv_notfound": "Không tìm thấy. Kiểm tra ID và mã.",
-  "dv_paywith": "Thanh toán bằng",
-  "dv_pending": "Đang chờ phê duyệt. Lưu ID yêu cầu {id} và mã trạng thái {token} của bạn để kiểm tra sau.",
-  "dv_permin": "Mỗi phút",
-  "dv_plan": "Gói",
-  "dv_plan_label": "Gói",
-  "dv_plans": "Các gói",
-  "dv_plans_note": "Giá tính bằng USD mỗi tháng và có thể thay đổi. Khóa miễn phí cần phê duyệt; khóa trả phí tự động kích hoạt sau khi thanh toán được xác nhận. Giới hạn Enterprise hoặc cao hơn:",
-  "dv_app_note": "Các gói trả phí không được bán trong ứng dụng. Để đăng ký hoặc gia hạn, hãy mở trang nhà phát triển trên trang web của chúng tôi — gói và khóa API của bạn hoàn toàn giống nhau ở đó.",
-  "dv_app_btn": "Mở trang web",
-  "dv_price": "Giá",
-  "dv_purpose": "Bạn sẽ xây dựng gì? (không bắt buộc)",
-  "dv_quick": "Bắt đầu nhanh",
-  "dv_received": "Đã nhận yêu cầu.",
-  "dv_rejected": "Bị từ chối. {note}",
-  "dv_req_free": "Yêu cầu khóa miễn phí",
-  "dv_req_id": "ID yêu cầu",
-  "dv_reqmo": "Yêu cầu / tháng",
-  "dv_returns": "Trả về",
-  "dv_scope_all": "Tất cả tài sản",
-  "dv_scope_local": "Tất cả tài sản + giá địa phương theo quốc gia",
-  "dv_scope_starter": "Kim loại quý, tiền mã hóa, năng lượng & tiền tệ",
-  "dv_spec": "Đặc tả OpenAPI",
-  "dv_status": "Trạng thái: {status}",
-  "dv_status_code": "Mã trạng thái",
-  "dv_supported": "Tài sản được hỗ trợ",
-  "dv_syms_label": "Hoặc tài sản cụ thể (ký hiệu phân tách bằng dấu phẩy, ví dụ GOLD, SILVER, BTC)",
-  "dv_title": "API giá miễn phí cho vàng, kim loại, tiền mã hóa, hàng hóa, cổ phiếu và tiền tệ",
-  "dv_wrong": "Đã xảy ra lỗi. Vui lòng thử lại.",
-  "dv_your_request": "Yêu cầu của bạn",
-  "nw_brief_h": "Bản tin thị trường hôm nay",
-  "share_btn": "Chia sẻ",
-  "brief_movers": "Biến động mạnh nhất",
-  "card_visit": "Truy cập Radar Price",
-  "card_browse": "Xem tất cả giá trực tiếp",
-  "nw_brief_sub": "Được tính toán từ dữ liệu giá của chính chúng tôi — không ý kiến, chỉ có số liệu.",
-  "nw_desc": "Bản tin thị trường hằng ngày được tính toán từ giá trực tiếp, dự báo giá vàng của các ngân hàng và tin tức từ Hội đồng Vàng Thế giới (World Gold Council), LBMA và Viện Bạc (Silver Institute).",
-  "nw_empty": "Hiện không tải được tin tức — vui lòng kiểm tra lại sau ít phút.",
-  "nw_news_h": "Từ ngành",
-  "nw_news_sub": "Tin tức từ Hội đồng Vàng Thế giới, LBMA và Viện Bạc, mỗi tin đều có liên kết tới nguồn.",
-  "nw_source": "Nguồn",
-  "nw_targets_h": "Dự báo giá vàng của các ngân hàng",
-  "nw_targets_link": "Trang dự báo đầy đủ",
-  "nw_targets_sub": "Các ngân hàng lớn kỳ vọng gì về vàng — được theo dõi kèm nguồn và ngày tháng.",
-  "nw_title": "Tin tức thị trường & bản tin hằng ngày",
-  "nw_updated": "Cập nhật {t}",
-  "ct_candles": "Nến",
-  "chart_expand": "Mở rộng biểu đồ",
-  "chart_close": "Thoát toàn màn hình",
-  "ct_line": "Đường",
-  "hist_change": "Thay đổi",
-  "hist_close": "Đóng cửa",
-  "hist_date": "Ngày",
-  "hist_title": "Lịch sử giá",
-  "cat_less": "Hiển thị ít hơn",
-  "cat_more": "Hiển thị thêm",
-  "app_dl_cta": "Tải ứng dụng — chạm vào đây",
-  "app_dl_pc": "Cho máy tính này",
-  "app_dl_phone": "Phiên bản di động",
-  "app_dl_pc_steps": "Để cài đặt trên máy tính này: mở menu của trình duyệt và chọn “Cài đặt ứng dụng” — hoặc nhấp vào biểu tượng cài đặt ở đầu bên phải của thanh địa chỉ.",
-  "app_dl_qr": "Hướng camera điện thoại vào mã để tải ứng dụng",
-  "methodology": "Phương pháp luận và nguồn dữ liệu",
-  "spec_title": "Thông số thị trường và hợp đồng",
-  "spec_venue": "Sàn giao dịch và địa điểm giao dịch",
-  "spec_size": "Quy mô hợp đồng",
-  "spec_hours": "Giờ giao dịch",
-  "idxfx_title": "{a} bằng các loại tiền tệ khác",
-  "idxfx_note": "Được niêm yết bằng điểm. Quy đổi theo tỷ giá trực tiếp: 1 USD = {r}.",
-  "ni_hma_title": "Giá tham chiếu HMA/HPM niken của Indonesia",
-  "ni_hma_note": "Bộ ESDM của Indonesia menetapkan giá tham chiếu HMA/HPM cho niken hai lần mỗi tháng, được tính từ giá trung bình của LME. Trang này theo dõi giá trực tiếp dựa trên LME: {p} {cur} mỗi {u}.",
-  "pt_med_title": "Bạch kim y tế & nha khoa",
-  "pt_med_note": "Bạch kim y tế là hợp kim bạch kim được sử dụng trong nha khoa và thiết bị y tế. Nó không được giao dịch như một cấp riêng — giá trị của nó theo giá giao ngay trực tiếp của bạch kim ({p} {cur} mỗi {u} tại đây), cộng với phí gia công do nhà sản xuất hoặc người bán đặt ra.",
-  "dv_mcp_title": "Máy chủ MCP (cho công cụ AI)",
-  "dv_mcp_intro": "Trợ lý AI và các ứng dụng MCP khác có thể truy vấn Radar Price trực tiếp qua Model Context Protocol (MCP). Điểm cuối dùng cùng khóa API với REST API và mọi công cụ đều chỉ đọc.",
-  "dv_mcp_tools": "Công cụ: danh sách ký hiệu, tìm kiếm tài sản, giá hiện tại, lịch sử theo ngày, quy đổi tiền tệ và đơn vị, so sánh tài sản, cùng siêu dữ liệu về nguồn và độ mới của dữ liệu.",
-  "dataset_technique": "Giá được thu thập tự động từ các sàn giao dịch công khai và nguồn cấp dữ liệu thị trường, rồi quy đổi theo tỷ giá tham chiếu; số liệu không có nguồn cấp trực tiếp được nghiên cứu từ nguồn chính thức được trích dẫn.",
-  "dataset_technique_researched": "Số liệu được nghiên cứu từ các nguồn chính thức được trích dẫn, đối chiếu với ấn bản mới nhất của từng nguồn và quy đổi theo tỷ giá tham chiếu khi có chuyển đổi tiền tệ.",
-  "u_litre": "lít",
-  "units_weight": "Trọng lượng",
-  "units_volume": "Thể tích"
- },
- "assets": {
-  "gold": "Vàng",
-  "silver": "Bạc",
-  "platinum": "Bạch kim",
-  "palladium": "Palladi",
-  "copper": "Đồng",
-  "aluminum": "Nhôm",
-  "nickel": "Niken",
-  "zinc": "Kẽm",
-  "lead": "Chì",
-  "tin": "Thiếc",
-  "cobalt": "Coban",
-  "lithium": "Liti",
-  "uranium": "Uranium",
-  "iron-ore": "Quặng sắt",
-  "steel": "Thép",
-  "wti-oil": "Dầu thô WTI",
-  "brent-oil": "Dầu Brent",
-  "natural-gas": "Khí đốt tự nhiên",
-  "gasoline": "Xăng",
-  "heating-oil": "Dầu sưởi",
-  "wheat": "Lúa mì",
-  "corn": "Ngô",
-  "soybeans": "Đậu nành",
-  "rice": "Gạo",
-  "sugar": "Đường",
-  "coffee": "Cà phê",
-  "cocoa": "Ca cao",
-  "cotton": "Bông",
-  "bitcoin": "Bitcoin",
-  "ethereum": "Ethereum",
-  "bnb": "BNB",
-  "xrp": "XRP",
-  "solana": "Solana",
-  "cardano": "Cardano",
-  "dogecoin": "Dogecoin",
-  "tron": "TRON",
-  "polkadot": "Polkadot",
-  "chainlink": "Chainlink",
-  "litecoin": "Litecoin",
-  "avalanche": "Avalanche",
-  "sp500": "S&P 500",
-  "nasdaq": "Nasdaq Composite",
-  "dow-jones": "Dow Jones",
-  "ftse-100": "FTSE 100",
-  "dax": "DAX",
-  "cac-40": "CAC 40",
-  "nikkei-225": "Nikkei 225",
-  "hang-seng": "Hang Seng",
-  "shanghai": "Shanghai Composite",
-  "nifty-50": "Nifty 50",
-  "sensex": "Sensex",
-  "egx30": "EGX 30",
-  "tasi": "Tadawul All Share (TASI)",
-  "bist-100": "BIST 100",
-  "bovespa": "Bovespa",
-  "asx-200": "ASX 200",
-  "tsx": "S&P/TSX Composite",
-  "kospi": "KOSPI",
-  "euro-stoxx-50": "Euro Stoxx 50",
-  "soybean-oil": "Dầu đậu nành",
-  "soybean-meal": "Khô đậu nành",
-  "oats": "Yến mạch",
-  "orange-juice": "Nước cam",
-  "live-cattle": "Gia súc sống",
-  "feeder-cattle": "Bò thịt vỗ béo",
-  "lean-hogs": "Thịt lợn nạc",
-  "milk": "Sữa (Hạng III)",
-  "lumber": "Gỗ xẻ",
-  "coal": "Than đá (Newcastle)",
-  "tea": "Chè",
-  "palm-oil": "Dầu cọ",
-  "coconut-oil": "Dầu dừa",
-  "sunflower-oil": "Dầu hướng dương",
-  "rapeseed-oil": "Dầu hạt cải",
-  "rubber": "Cao su thiên nhiên",
-  "urea": "Phân urê",
-  "dap": "Phân DAP",
-  "potash": "Kali (kali clorua)",
-  "phosphate-rock": "Quặng phosphate",
-  "beef": "Thịt bò",
-  "chicken": "Thịt gà",
-  "banana": "Chuối",
-  "orange": "Cam",
-  "fish-meal": "Bột cá",
-  "plywood": "Ván ép",
-  "sawnwood": "Gỗ xẻ (Malaysia)",
-  "steel-hrc": "Thép cán nóng (HRC)"
- },
- "kw": {
-  "price": "giá",
-  "today": "hôm nay",
-  "live": "trực tiếp",
-  "rate": "tỷ giá",
-  "per_gram": "gram",
-  "ounce": "ounce",
-  "bar": "thỏi",
-  "used": "cũ",
-  "karat": "karat",
-  "chart": "biểu đồ",
-  "convert": "quy đổi",
-  "calculator": "máy tính",
-  "zakat": "zakat",
-  "forecast": "dự báo",
-  "history": "lịch sử",
-  "news": "tin tức",
-  "futures": "tương lai",
-  "scrap": "phế liệu",
-  "jewelry": "trang sức",
-  "world": "thế giới"
- },
- "legal": {
-  "about": [
-   "{site} hiển thị giá trực tiếp của vàng, bạc, các kim loại khác, năng lượng, nông sản, cổ phiếu, chỉ số chứng khoán, tiền số và tiền tệ bằng đồng tiền của bạn, cho nhiều quốc gia và ngôn ngữ.",
-   "Giá được lấy từ nguồn dữ liệu thị trường công khai và được cập nhật vài phút một lần. Một số giá được cập nhật từ các trang công khai hoặc thủ công và hiển thị nguồn của chúng.",
-   "Ước tính giá bán lẻ trong nước cộng thêm thuế, phí gia công và phụ phí đại lý thông thường vào giá thế giới, kèm nguồn và ngày. Đây là ước tính, không phải báo giá.",
-   "Chúng tôi cũng cung cấp máy tính giá trị vàng, zakat, lợi nhuận và đơn vị, công cụ quy đổi tiền tệ và cảnh báo giá."
-  ],
-  "privacy": [
-   "Radar Price do Radar Price cung cấp. Trang web không có tài khoản hay đăng nhập. Nếu bạn sử dụng biểu mẫu liên hệ, đặt cảnh báo giá hoặc yêu cầu khóa API, chúng tôi chỉ lưu các thông tin bạn cung cấp (như địa chỉ email của bạn) để vận hành tính năng đó. Lựa chọn ngôn ngữ, quốc gia và giao diện của bạn được lưu trong trình duyệt của bạn.",
-   "Quảng cáo, khi được bật, do Google AdSense cung cấp và có thể sử dụng cookie để hiển thị quảng cáo phù hợp. Bạn có thể quản lý điều này trong cài đặt quảng cáo của Google.",
-   "Chúng tôi đếm lượt truy cập bằng bộ đếm của riêng mình. Mỗi lần xem trang, chúng tôi chỉ lưu đường dẫn trang, tên trang web bạn đến từ đó, quốc gia, loại thiết bị và ngôn ngữ. Bộ đếm này không bao giờ lưu địa chỉ IP, cookie hay bất cứ thứ gì nhận dạng bạn, và số liệu thống kê này chỉ được dùng ở dạng tổng hợp để cải thiện trang web.",
-   "Chúng tôi sử dụng Google Analytics để hiểu, ở dạng tổng hợp, cách khách truy cập sử dụng trang web. Google Analytics thu thập dữ liệu sử dụng như các trang đã truy cập, vị trí gần đúng, loại thiết bị và trình duyệt, đồng thời đặt cookie cho mục đích này, theo chính sách quyền riêng tư của chính Google. Tại Khu vực Kinh tế Châu Âu, Vương quốc Anh và Thụy Sĩ, bộ nhớ phân tích và quảng cáo bị tắt theo mặc định. Chúng tôi không bao giờ dùng dữ liệu này để nhận dạng từng khách truy cập, và bạn có thể chọn không tham gia bất cứ lúc nào bằng tiện ích bổ sung từ chối Google Analytics cho trình duyệt.",
-   "Tin nhắn liên hệ cũng ghi lại địa chỉ mạng nơi chúng được gửi đi, để chúng tôi có thể trả lời và ngăn chặn lạm dụng. Bạn có thể yêu cầu chúng tôi xóa dữ liệu của bạn bất cứ lúc nào — xem trang xóa dữ liệu."
-  ],
-  "contact": [
-   "Câu hỏi, đính chính hoặc yêu cầu hợp tác: vui lòng dùng địa chỉ liên hệ được công bố trên trang này khi trang đã hoạt động.",
-   "Nếu bạn thấy giá sai, hãy cho chúng tôi biết tài sản, quốc gia và nơi bạn thấy giá đúng."
-  ],
-  "terms": [
-   "Khi sử dụng {site}, bạn đồng ý với các điều khoản này. Trang web được cung cấp nhằm mục đích thông tin chung.",
-   "Giá, biểu đồ và ước tính chỉ mang tính tham khảo, có thể chậm hoặc sai, và không được dùng làm căn cứ duy nhất cho giao dịch hoặc mua bán.",
-   "Bạn không được sao chép dữ liệu hàng loạt hoặc bán lại. Để truy cập tự động, hãy dùng API miễn phí của chúng tôi và ghi nguồn trang web.",
-   "Chúng tôi có thể thay đổi hoặc ngừng bất kỳ phần nào của dịch vụ vào bất cứ lúc nào và không chịu trách nhiệm về thiệt hại phát sinh từ việc sử dụng.",
-   "Dịch vụ do Radar Price cung cấp.",
-   "Nếu bạn mua gói API trả phí và hủy, chúng tôi sẽ hoàn lại phần chưa sử dụng của kỳ hiện tại theo tỷ lệ số ngày chưa sử dụng; ngày hủy được tính là một ngày đã sử dụng. Điều này không áp dụng nếu gói bị thu hồi do vi phạm các điều khoản này."
-  ],
-  "disclaimer": [
-   "{site} không phải là công ty môi giới, ngân hàng hay cố vấn tài chính và không đưa ra lời khuyên đầu tư.",
-   "Ước tính giá bán lẻ trong nước, phí cộng thêm của thỏi kim loại và số liệu thu mua lại là ước tính dựa trên nguồn công khai. Các cửa hàng khác nhau, luôn xác nhận giá với người bán.",
-   "Hiệu suất quá khứ không dự báo kết quả tương lai. Đầu tư vào kim loại, cổ phiếu và tiền số có rủi ro, kể cả mất số tiền đã đầu tư."
-  ],
-  "cookies": [
-   "Chúng tôi chỉ dùng bộ nhớ trình duyệt cần thiết để ghi nhớ ngôn ngữ, quốc gia và giao diện của bạn.",
-   "Quảng cáo, khi được bật, do Google AdSense cung cấp và có thể đặt cookie để hiển thị quảng cáo phù hợp. Bạn có thể quản lý điều này trong cài đặt quảng cáo của Google.",
-   "Khách truy cập ở các khu vực yêu cầu sự đồng ý sẽ được hỏi trước khi cookie quảng cáo được sử dụng.",
-   "Cookie phân tích: Google Analytics đặt cookie (chẳng hạn như _ga) để đếm lượt truy cập và đo lường cách trang web được sử dụng ở dạng tổng hợp. Tại Khu vực Kinh tế Châu Âu, Vương quốc Anh và Thụy Sĩ, các cookie này vẫn bị tắt theo mặc định."
-  ],
-  "developers": [
-   "API giá của chúng tôi miễn phí cho dự án nhỏ. Tạo khóa bên dưới và gửi trong header x-api-key.",
-   "Điểm cuối: /v1/overview cho tất cả giá và hiệu suất, /v1/chart/SYMBOL?days=365 cho lịch sử, /v1/rates cho tỷ giá.",
-   "Khóa miễn phí cho phép 150 yêu cầu mỗi tháng. Phản hồi được lưu vào bộ nhớ đệm trong thời gian ngắn, vui lòng không gọi nhanh hơn thế.",
-   "Vui lòng ghi nguồn trang web khi hiển thị giá của chúng tôi."
-  ],
-  "methodology": [
-   "{site} công bố giá kim loại, năng lượng, nông sản, tiền điện tử, chỉ số chứng khoán, cổ phiếu và tiền tệ tại 215 quốc gia và bằng 97 ngôn ngữ. Trang này giải thích các con số đến từ đâu, giá địa phương được tính như thế nào, và cách chúng tôi xử lý độ trễ, ước tính và sai sót — chính là những quy tắc mà bản thân trang web được xây dựng trên đó.",
-   "Giá tham chiếu toàn cầu đến từ các nguồn cấp dữ liệu thị trường công khai (hợp đồng tương lai trên sàn và giá giao ngay tham chiếu). Giá kim loại công nghiệp được kiểm tra chéo với nhiều hơn một nguồn công khai trước khi hiển thị, và giá tiền điện tử đến từ dữ liệu sàn giao dịch công khai. Nếu một nguồn cấp báo cáo giá trị nằm ngoài khoảng hợp lý cho một tài sản, giá trị đó sẽ tự động bị từ chối và giá đã xác minh gần nhất vẫn giữ nguyên.",
-   "Lịch sử giá được lưu trữ vĩnh viễn trong cơ sở dữ liệu của chính chúng tôi. Các chuỗi lịch sử được xây dựng từ cơ sở dữ liệu FRED của Cục Dự trữ Liên bang Hoa Kỳ và từ dữ liệu giá hàng hóa hàng tháng của Ngân hàng Thế giới (Pink Sheet), và được mở rộng từng ngày từ chính các nguồn cấp trực tiếp mà chúng tôi hiển thị — chúng tôi không bao giờ vẽ lại lịch sử từ biểu đồ của bên thứ ba.",
-   "Giá địa phương là giá tham chiếu toàn cầu được quy đổi theo tỷ giá hối đoái hiện tại và thể hiện bằng đơn vị được sử dụng tại thị trường đó (gam, ounce, tola, kilo, thùng, lít và các đơn vị khác). Vàng được quy đổi theo ounce troy chính xác là 31.1034768 gam, và giá karat là giá kim loại nguyên chất được tính theo độ tinh khiết (24, 21, 18 và 14 karat). Tỷ giá hối đoái được thu thập cùng với chính giá cả, vì vậy một con số địa phương và con số toàn cầu của nó luôn thuộc cùng một thời điểm.",
-   "Đối với 198 quốc gia, chúng tôi nghiên cứu những gì các đại lý địa phương và các nguồn chính thức thực sự thu — bao gồm thuế, phí gia công và các khoản phụ phí thông thường — và hiển thị các con số đó cùng với nguồn của chúng. Đối với các quốc gia còn lại, và đối với giá thỏi và tiền xu mà không có con số đã nghiên cứu, chúng tôi hiển thị một ước tính dựa trên trung vị của các quốc gia đã nghiên cứu và gắn nhãn là ước tính. Một ước tính không bao giờ được trình bày như một mức giá địa phương đã nghiên cứu.",
-   "Giá được làm mới vài phút một lần trong khi thị trường mở cửa, và các trang được xây dựng lại theo lịch cố định; trong trình duyệt của bạn, các trang đang mở kiểm tra giá mới nhất mỗi 60 giây. Thị trường đóng cửa vào cuối tuần và ngày lễ, và một số chuỗi vốn có tính hàng tháng — trong những trường hợp đó, giá trị mới nhất hiện có được hiển thị cùng với ngày của nó. Nếu chúng tôi không thể tìm nguồn cho một mức giá, chúng tôi hiển thị nó là không có sẵn: chúng tôi không bao giờ bịa ra một mức giá, điền vào một mức giá, hay mang một mức giá cũ về phía trước và trình bày nó như giá hiện tại.",
-   "Chúng tôi không công bố các dự đoán như sự thật. Trang dự báo duy nhất trên trang web liệt kê các mục tiêu giá do các ngân hàng và tổ chức có tên công bố, mỗi mục tiêu kèm nguồn và ngày kiểm tra. Nếu bạn phát hiện lỗi, hãy viết thư tới support@radarprice.org — các lỗi đã xác nhận sẽ được sửa trong dữ liệu, và vì mọi con số trên trang web đều được tạo ra từ dữ liệu đó, việc sửa chữa sẽ xuất hiện ở mọi nơi con số đó được hiển thị."
-  ]
- },
- "content": {
-  "gold": {
-   "about": "Vàng là kim loại quý được nắm giữ rộng rãi nhất và là phương tiện giữ giá trị truyền thống. Giá được niêm yết theo troy ounce trên toàn thế giới và theo gram hoặc tola ở nhiều thị trường trong nước, còn trang sức được bán theo karat từ 10K đến 24K.",
-   "drivers": [
-    "Lãi suất và đồng đô la Mỹ",
-    "Lạm phát và bất định kinh tế hay chính trị",
-    "Mua vào của ngân hàng trung ương và nhu cầu đầu tư"
-   ],
-   "uses": [
-    "Trang sức và quà tặng",
-    "Vàng miếng và tiền xu đầu tư",
-    "Điện tử và nha khoa"
-   ]
+  "ui": {
+    "today": "hôm nay",
+    "updated": "Cập nhật {t}",
+    "updated_label": "Đã cập nhật",
+    "wl_title": "Danh sách theo dõi",
+    "wl_add": "Thêm vào danh sách theo dõi",
+    "wl_remove": "Xóa khỏi danh sách theo dõi",
+    "wl_empty": "Bạn chưa theo dõi tài sản nào. Mở bất kỳ trang giá nào và chạm vào ngôi sao để thêm vào đây.",
+    "pwa_install": "Cài đặt Radar Price",
+    "pwa_install_line": "Thêm ứng dụng vào màn hình chính để truy cập nhanh hơn.",
+    "dismiss": "Bỏ qua",
+    "app_title": "Tải ứng dụng",
+    "app_sub": "Giá trực tiếp, cảnh báo và biểu đồ — ngay trên màn hình chính của bạn.",
+    "app_ios_steps": "Trong Safari, chạm vào biểu tượng Chia sẻ, rồi chọn «Thêm vào Màn hình chính».",
+    "app_android_steps": "Trong menu trình duyệt (⋮), chạm «Cài đặt ứng dụng» hoặc «Thêm vào màn hình chính».",
+    "push_btn": "Thông báo cho tôi",
+    "push_note": "Chúng tôi sẽ gửi một thông báo tới thiết bị này khi giá vượt qua mục tiêu của bạn. Không cần tài khoản hay email.",
+    "push_saved": "Đã lưu cảnh báo. Chúng tôi sẽ thông báo cho thiết bị này một lần khi giá vượt qua mục tiêu của bạn.",
+    "push_err": "Không thể lưu cảnh báo. Hãy kiểm tra giá và thử lại.",
+    "push_denied": "Thông báo đang bị chặn. Hãy cho phép thông báo cho trang này trong cài đặt trình duyệt rồi thử lại.",
+    "push_unsupported": "Trình duyệt này không hỗ trợ thông báo của thiết bị.",
+    "push_mine": "Cảnh báo trên thiết bị của bạn",
+    "push_del": "Xóa cảnh báo",
+    "push_digest": "Bản tóm tắt giá hằng ngày",
+    "push_digest_note": "Một thông báo ngắn mỗi sáng với các mức giá bạn theo dõi — hoặc các biến động lớn nhất trong ngày nếu bạn chưa có cảnh báo nào.",
+    "push_digest_title": "Bản tóm tắt hằng ngày của bạn",
+    "push_digest_body": "Giá hiện tại: {items}",
+    "delayed": "Chậm",
+    "per": "mỗi {u}",
+    "u_gram": "mỗi gram",
+    "u_ounce": "ounce",
+    "u_kilo": "kilogram",
+    "u_tola": "tola",
+    "u_g10": "10 mỗi gram",
+    "u_ton": "tấn",
+    "u_barrel": "thùng",
+    "u_mmbtu": "MMBtu",
+    "u_gallon": "gallon",
+    "u_bushel": "bushel",
+    "u_lb": "pound",
+    "u_cwt": "cwt (100 pound)",
+    "u_coin": "đồng",
+    "u_point": "điểm",
+    "global_vs_local": "So sánh giá thế giới và giá trong nước",
+    "global_price": "Giá thế giới",
+    "local_price": "Giá địa phương",
+    "benchmark_reference": "Chuẩn thế giới (bán buôn) — đã quy đổi để tham khảo",
+    "local_estimate": "Ước tính giá trong nước",
+    "est_retail": "Giá bán lẻ ước tính đã gồm phí gia công",
+    "est_note": "Chỉ mang tính tham khảo. Mỗi cửa hàng có thuế, phí gia công và biên lợi nhuận khác nhau.",
+    "karat_title": "{a} theo karat",
+    "karat": "Karat",
+    "purity": "Độ tinh khiết",
+    "price": "Giá",
+    "currencies_title": "Giá {a} bằng các loại tiền khác",
+    "col_ounce": "Mỗi ounce",
+    "col_gram": "Mỗi gram",
+    "col_24h": "24 giờ",
+    "col_7d": "7 ngày",
+    "markets_title": "Kim loại, năng lượng, nông sản và tiền số",
+    "markets_sub": "Giá trực tiếp theo {cur}",
+    "list_title": "Giá kim loại, năng lượng, hàng hóa và tiền số tại {country}",
+    "list_desc": "Giá trực tiếp vàng, bạc, bạch kim, đồng, dầu thô, khí đốt, lúa mì, cà phê, chỉ số chứng khoán, Bitcoin và nhiều loại khác theo {cur}.",
+    "alerts_title": "Cảnh báo giá",
+    "alerts_desc": "Nhận thông báo khi giá đạt mức bạn đặt, qua điện thoại hoặc email.",
+    "alerts_cta": "Tạo cảnh báo",
+    "search_ph": "Tìm kiếm, ví dụ: giá {a} tại {country}…",
+    "search_btn": "Tìm kiếm",
+    "search_country": "Tìm kiếm Quốc gia",
+    "r1d": "1 ngày",
+    "r1w": "1 tuần",
+    "r1m": "1 tháng",
+    "r1y": "1 năm",
+    "r5y": "5 năm",
+    "rall": "Tất cả",
+    "geo_ask": "Hiển thị giá tại {country} theo {cur}?",
+    "geo_yes": "Có, chuyển đổi",
+    "geo_no": "Không, cảm ơn",
+    "footer_note": "Giá chỉ mang tính tham khảo và có thể chậm. Không phải lời khuyên đầu tư.",
+    "about": "Giới thiệu",
+    "privacy": "Chính sách bảo mật",
+    "contact": "Liên hệ",
+    "theme": "Giao diện",
+    "language": "Ngôn ngữ",
+    "country": "Quốc gia",
+    "faq_title": "Câu hỏi thường gặp",
+    "q1": "Giá {a} tại {country} hôm nay là bao nhiêu?",
+    "a1": "Giá {a} tại {country} hôm nay là {p} {cur} mỗi {u}. Đây là giá giao ngay thế giới được quy đổi theo tỷ giá mới nhất và được cập nhật vài phút một lần.",
+    "a1_bench": "Giá {a} hiển thị cho {country} là mức tham chiếu bán buôn toàn cầu được quy đổi theo tỷ giá hối đoái mới nhất: {p} {cur} mỗi {u}. Đây chỉ là con số tham khảo, không phải giá bán lẻ địa phương, vốn được xác định tại địa phương.",
+    "a1_local": "Giá {a} tại {country} hôm nay là {p} {cur} mỗi {u}. Đây là giá địa phương đã được xác minh từ dữ liệu giá địa phương chính thức; mức tham chiếu toàn cầu, được quy đổi để tham khảo, được hiển thị riêng trên trang này.",
+    "q2": "Vì sao giá trong nước khác giá thế giới?",
+    "a2": "Cửa hàng cộng thêm phí gia công, thuế, thuế nhập khẩu và lợi nhuận đại lý vào giá giao ngay thế giới, nên giá bán lẻ tại {country} thường cao hơn.",
+    "q3": "Giá được cập nhật bao lâu một lần?",
+    "a3": "Giá thị trường trực tiếp được làm mới vài phút một lần. Giá không có nguồn trực tiếp được cập nhật thủ công và hiển thị thời điểm cập nhật gần nhất.",
+    "cs_faq1_q": "Giá xăng ở {country} là bao nhiêu?",
+    "cs_faq1_a": "Một lít xăng (RON 95) có giá {petrol} tại {country} — khoảng {usd} đô la Mỹ. Số liệu này lấy từ {src}, tính đến {date}, và được quy đổi theo tỷ giá hiện tại.",
+    "cs_faq2_q": "Điện sinh hoạt ở {country} giá bao nhiêu?",
+    "cs_faq2_a": "Các hộ gia đình tại {country} trả trung bình {elec} mỗi kWh, đã bao gồm tất cả các loại thuế ({period}; nguồn: {src}).",
+    "cs_faq3_q": "Một chiếc Big Mac ở {country} giá bao nhiêu?",
+    "cs_faq3_a": "Một chiếc Big Mac có giá {price} tại {country} — khoảng {usd} đô la Mỹ (chỉ số Big Mac của The Economist, {date}). Đây là cách đơn giản để so sánh chi phí sinh hoạt giữa các quốc gia.",
+    "cs_faq4_q": "Các mức giá này được cập nhật bao lâu một lần?",
+    "cs_faq4_a": "Giá nhiên liệu, điện và Big Mac thay đổi chậm nên được cập nhật vài tháng một lần — và mỗi số liệu chỉ hiển thị khi có nguồn công bố, với ngày và nguồn được ghi rõ trên trang này.",
+    "cn_faq1_q": "Giá trị vàng của các đồng tiền xu ở {country} hôm nay là bao nhiêu?",
+    "cn_faq1_a": "Mỗi đồng xu ở trên được định giá theo hàm lượng vàng nguyên chất của nó theo giá giao ngay trực tiếp. Một gram vàng nguyên chất có giá trị {gram} tại {country} hôm nay, và bảng này nhân trọng lượng vàng nguyên chất của mỗi đồng xu với giá trị đó.",
+    "cn_faq2_q": "Vì sao đại lý tính giá cao hơn các giá trị hiển thị ở đây?",
+    "cn_faq2_a": "Các giá trị trên trang này chỉ tính hàm lượng vàng theo giá giao ngay trực tiếp. Giá của đại lý cộng thêm phụ phí, phí gia công và thuế nên cao hơn.",
+    "cn_faq3_q": "Giá trị vàng của một đồng xu được tính như thế nào?",
+    "cn_faq3_a": "Trọng lượng của đồng xu được nhân với độ tinh khiết để ra hàm lượng vàng nguyên chất tính theo gram, và trọng lượng đó được định giá theo giá vàng trực tiếp mỗi gram.",
+    "rt_faq1_q": "Tỷ giá đô la Mỹ ở {country} hôm nay là bao nhiêu?",
+    "rt_faq1_a": "Một đô la Mỹ bằng {usd} {cur} theo tỷ giá trung bình thị trường hôm nay. Hãy dùng công cụ quy đổi ở trên để đổi bất kỳ số tiền nào giữa các loại tiền tệ được liệt kê trên trang này.",
+    "rt_faq2_q": "Tỷ giá trung bình thị trường là gì?",
+    "rt_faq2_a": "Đó là điểm giữa của giá mua và giá bán một loại tiền tệ trên thị trường toàn cầu — tỷ giá mà các ngân hàng giao dịch với nhau. Ngân hàng và cửa hàng đổi tiền cộng thêm một khoản chênh lệch, nên tỷ giá bạn nhận được khi đổi tiền thực tế sẽ kém thuận lợi hơn.",
+    "rt_faq3_q": "Các tỷ giá này được cập nhật bao lâu một lần?",
+    "rt_faq3_a": "Tỷ giá trên trang này là tỷ giá trung bình thị trường, được cập nhật hằng giờ.",
+    "cl_faq1_q": "Làm thế nào để tính giá trị vàng của tôi ở {country}?",
+    "cl_faq1_a": "Hãy nhập trọng lượng và karat vào máy tính giá vàng ở trên. Máy tính định giá vàng của bạn theo giá thế giới trực tiếp — hiện là {p} {cur} mỗi {u} đối với vàng 24 karat — và điều chỉnh theo độ tinh khiết của karat bạn chọn.",
+    "cl_faq2_q": "Zakat phải nộp trên vàng và bạc là bao nhiêu?",
+    "cl_faq2_a": "Zakat là 2.5% giá trị, phải nộp khi vàng của bạn đạt mức nisab 85 gram — 595 gram đối với bạc — và bạn đã giữ nó đủ một năm âm lịch. Máy tính zakat ở trên sẽ tính cho bạn theo giá hôm nay. Đây chỉ là hướng dẫn; hãy hỏi người có hiểu biết tôn giáo về trường hợp của bạn.",
+    "cl_faq3_q": "Vì sao cửa hàng trả giá thấp hơn giá trị máy tính đưa ra?",
+    "cl_faq3_a": "Máy tính dựa trên giá giao ngay thế giới. Cửa hàng trả thấp hơn mức này cho vàng cũ, vì họ trừ đi phí gia công và phần lợi nhuận của mình.",
+    "title": "Giá {a} tại {country} hôm nay | mỗi {u} theo {cur}",
+    "desc": "Giá {a} trực tiếp tại {country} theo {cur}: mỗi gram, ounce và kilogram, biểu đồ và so sánh giá thế giới với giá trong nước. Cập nhật vài phút một lần.",
+    "title_idx": "Chỉ số {a} hôm nay | giá trị trực tiếp và biểu đồ",
+    "desc_idx": "Giá trị chỉ số {a} trực tiếp, biến động trong ngày và biểu đồ giá. Cập nhật vài phút một lần.",
+    "history_note": "Lịch sử được tổng hợp từ giá đóng cửa hằng ngày.",
+    "unit_label": "Đơn vị",
+    "sample_note": "Dữ liệu mẫu",
+    "nav_all": "Thị trường",
+    "nav_rates": "Tỷ giá",
+    "nav_calc": "Máy tính",
+    "cat_precious": "Kim loại quý",
+    "cat_industrial": "Kim loại công nghiệp",
+    "cat_energy": "Năng lượng",
+    "cat_agri": "Nông sản",
+    "cat_index": "Chỉ số chứng khoán",
+    "cat_crypto": "Tiền số",
+    "bars_title": "Thỏi và tiền xu {a}: giá mua và bán theo {cur}",
+    "bar_size": "Kích cỡ",
+    "bar_buy": "Giá mua từ đại lý",
+    "bar_sell": "Giá bán lại",
+    "bar_prem": "Phí cộng thêm so với giá thế giới",
+    "bars_note": "Giá tham khảo của đại lý, dựa trên giá thế giới cộng phí thông thường. Giá thực tế thay đổi theo cửa hàng và theo ngày.",
+    "used_title": "{a} cũ và phế liệu: giá thu mua mỗi gram theo {cur}",
+    "used_note": "Trang sức cũ thường được thu mua thấp hơn giá mới. Đây là ước tính tham khảo.",
+    "used_col": "Thu mua mỗi gram",
+    "ladder_title": "Thỏi {a} theo trọng lượng: giá trị nấu chảy và giá cửa hàng ước tính theo {cur}",
+    "shop_title": "Mua {a} mới và bán đồ cũ: giá cửa hàng mỗi gram theo {cur}",
+    "gp_title": "Giá vàng một gam trên thị trường địa phương tại {country}",
+    "gp_board": "Giá thị trường địa phương",
+    "gp_diff": "Chênh lệch so với giá giao ngay",
+    "gp_note_excl": "Giá niêm yết chưa bao gồm {term} — phí chế tác mà cửa hàng cộng thêm cho mỗi món — và thuế. Chênh lệch so sánh giá niêm yết với giá một gam hôm nay suy ra từ giá giao ngay.",
+    "gp_note_incl": "Giá niêm yết đã bao gồm {term} (phí chế tác). Chênh lệch so sánh giá niêm yết với giá một gam hôm nay suy ra từ giá giao ngay.",
+    "gp_range": "{term} thông thường: {range}.",
+    "gp_faq_q": "Giá vàng một gam trên thị trường địa phương tại {country} là bao nhiêu?",
+    "gp_faq_a": "Giá niêm yết một gam {k}K tại {country} là {p} {cur} tính đến {date} ({src}), chưa gồm {term} và thuế.",
+    "cs_fuel_q": "{fuel} ở {country} giá bao nhiêu?",
+    "cs_fuel_a": "Một lít {fuel} có giá {price} ở {country} — khoảng {usd} đô la Mỹ. Số liệu từ {src}, tính đến {date}, được quy đổi theo tỷ giá hiện tại.",
+    "cs_fuel_h": "Giá nhiên liệu ở {country} theo loại",
+    "an_title": "Giá {asset} chính thức do nhà nước quản lý ở {country}",
+    "an_line": "{label}: {price} {cur} mỗi {unit} ({season}). Nguồn: {src}, {date}.",
+    "an_note": "Đây là giá do cơ quan chức năng quy định, không phải giá thị trường. Mốc chuẩn toàn cầu ở trên là giá bán buôn tham chiếu được quy đổi để so sánh; đó không phải là giá ở {country}.",
+    "an_faq_q": "Giá {asset} chính thức ở {country} là bao nhiêu?",
+    "u_quintal": "tạ (100 kg)",
+    "u_ardeb": "ardeb (150 kg)",
+    "kerosene": "Dầu hỏa",
+    "est_median_making": "Cơ sở ước tính toàn cầu: phí chế tác trung vị {p}%.",
+    "est_median_used": "Cơ sở ước tính toàn cầu: mức chiết khấu vàng đã qua sử dụng trung vị {p}%.",
+    "est_size_note": "Các kích cỡ không có phí bảo hiểm đã nghiên cứu (nửa ounce, tola) chỉ hiển thị giá trị nấu chảy.",
+    "rates_title": "Tỷ giá so với {cur}",
+    "rates_sub": "Tỷ giá trung bình thị trường, cập nhật hằng giờ",
+    "rates_desc": "Tỷ giá trực tiếp của các đồng tiền chính trên thế giới so với {cur}, kèm công cụ quy đổi tiền tệ.",
+    "curr_title": "Tỷ giá trực tiếp — Tất cả 166 loại tiền tệ so với đô la Mỹ",
+    "curr_desc": "Tỷ giá trực tiếp của tất cả 166 loại tiền tệ so với đô la Mỹ, kèm công cụ quy đổi tiền tệ.",
+    "mg_add": "Thêm khoản nắm giữ",
+    "mg_asset": "Kim loại",
+    "mg_bar": "thỏi",
+    "mg_buy_cur": "Tiền tệ mua",
+    "mg_buy_date": "Ngày mua (tùy chọn)",
+    "mg_buy_price": "Giá mua (tùy chọn)",
+    "mg_cancel": "Hủy",
+    "mg_cost_unknown": "Chưa ghi giá mua",
+    "mg_delete": "Xóa",
+    "mg_desc": "Theo dõi vàng, bạc, bạch kim và palladium bạn nắm giữ theo giá trực tiếp: tổng giá trị, chi phí mua và lãi hoặc lỗ. Chỉ lưu trên thiết bị của bạn — không tài khoản, không tải lên.",
+    "mg_display_cur": "Hiển thị giá trị bằng",
+    "mg_edit": "Sửa",
+    "mg_empty": "Chưa có khoản nắm giữ nào. Thêm miếng vàng hoặc bạc đầu tiên ở trên để xem hôm nay nó đáng giá bao nhiêu.",
+    "mg_export": "Xuất",
+    "mg_gain": "Lãi / lỗ",
+    "mg_holdings": "Khoản nắm giữ của bạn",
+    "mg_import": "Nhập",
+    "mg_import_err": "Không thể đọc tệp đó dưới dạng bản xuất Vàng Của Tôi.",
+    "mg_karat": "Karat",
+    "mg_label": "Nhãn (tùy chọn)",
+    "mg_label_ph": "ví dụ: vòng tay của bà",
+    "mg_melt_note": "Giá trị dùng giá nấu chảy (spot) trực tiếp, trước phí chênh lệch của đại lý, tiền công chế tác và thuế.",
+    "mg_nav": "Vàng Của Tôi",
+    "mg_partial": "Một số giá không khả dụng, vì vậy tổng cộng bao gồm {n} trong số {m} khoản nắm giữ.",
+    "mg_preset": "Xu / thỏi",
+    "mg_preset_custom": "Trọng lượng tùy chỉnh",
+    "mg_prices_link": "Xem giá cửa hàng hôm nay tại quốc gia của bạn",
+    "mg_privacy": "Riêng tư theo thiết kế: khoản nắm giữ của bạn chỉ được lưu trong trình duyệt này, trên thiết bị của bạn. Không có gì được gửi đến máy chủ của chúng tôi và không có tài khoản.",
+    "mg_ratio": "Tỷ lệ giá trị vàng : bạc",
+    "mg_save": "Lưu khoản nắm giữ",
+    "mg_tag": "Vàng của bạn hôm nay đáng giá bao nhiêu? Thêm các miếng bạn sở hữu và xem giá trị trực tiếp, số tiền bạn đã trả và lãi hoặc lỗ — cập nhật mỗi phút.",
+    "mg_title": "Vàng Của Tôi — Giá trị trực tiếp của vàng và bạc bạn nắm giữ",
+    "mg_total_cost": "Chi phí mua",
+    "mg_total_value": "Tổng giá trị",
+    "mg_unavailable": "Giá không khả dụng",
+    "mg_unit_g": "gam",
+    "mg_unit_oz": "ounce troy",
+    "mg_weight": "Trọng lượng",
+    "rates_page_title": "Tỷ giá và công cụ quy đổi tiền tệ tại {country}",
+    "conv_title": "Quy đổi tiền tệ",
+    "conv_amount": "Số tiền",
+    "conv_from": "Từ",
+    "conv_to": "Sang",
+    "conv_result": "{amount} {from} = {value} {to}",
+    "calc_page_title": "Máy tính giá vàng và máy tính zakat tại {country}",
+    "calc_page_desc": "Tính giá trị vàng của bạn theo trọng lượng và karat bằng {cur}, đồng thời kiểm tra zakat trên vàng và bạc theo giá hôm nay.",
+    "calc_title": "Máy tính giá trị vàng",
+    "calc_weight": "Trọng lượng",
+    "calc_unit": "Đơn vị",
+    "calc_karat": "Karat",
+    "calc_value": "Giá trị ước tính",
+    "calc_note": "Dựa trên giá thế giới. Cửa hàng thường trả thấp hơn mức này cho vàng cũ.",
+    "scrap_title": "Máy tính vàng phế liệu",
+    "scrap_discount": "Chiết khấu của người mua %",
+    "scrap_melt": "Giá trị nấu chảy",
+    "tax_title": "Máy tính thuế và thuế nhập khẩu vàng",
+    "tax_type": "Loại mặt hàng",
+    "tax_bullion": "Vàng thỏi (thỏi và xu)",
+    "tax_jewelry": "Trang sức",
+    "tax_duty": "Thuế nhập khẩu",
+    "tax_vat": "VAT",
+    "tax_total": "Tổng cộng gồm thuế",
+    "tax_nodata": "Chưa có dữ liệu thuế đã nghiên cứu cho lựa chọn này.",
+    "vat_title": "Máy tính thuế VAT",
+    "vat_rate": "Thuế suất VAT %",
+    "vat_mode": "Loại giá",
+    "vat_incl": "Đã gồm VAT",
+    "vat_excl": "Chưa gồm VAT",
+    "vat_net": "Giá chưa VAT",
+    "vat_gross": "Giá đã gồm VAT",
+    "zakat_title": "Zakat trên vàng và bạc",
+    "zakat_nisab_gold": "Nisab vàng (85 gram)",
+    "zakat_nisab_silver": "Nisab bạc (595 gram)",
+    "zakat_gold_g": "Số vàng của bạn, tính theo gram (quy đổi 24K)",
+    "zakat_silver_g": "Số bạc của bạn, tính theo gram",
+    "zakat_due": "Zakat phải nộp (2.5%)",
+    "zakat_note": "Zakat áp dụng cho tài sản vượt nisab và được giữ đủ một năm âm lịch. Đây chỉ là hướng dẫn, hãy hỏi người có hiểu biết tôn giáo về trường hợp của bạn.",
+    "zakat_below": "Dưới mức nisab: không phải nộp zakat cho số tiền này.",
+    "related_title": "Tìm kiếm phổ biến",
+    "retail_basis": "Dựa trên {n} nguồn tại địa phương, kiểm tra ngày {d}.",
+    "u_share": "cổ phiếu",
+    "u_rate": "tỷ giá",
+    "u_mbf": "1.000 board feet",
+    "cat_stock": "Cổ phiếu",
+    "cat_forex": "Cặp tiền tệ",
+    "cat_construction": "Vật liệu xây dựng",
+    "perf_title": "Hiệu suất",
+    "p_7d": "1 tuần",
+    "p_30d": "1 tháng",
+    "p_90d": "3 tháng",
+    "p_ytd": "Từ đầu năm",
+    "p_1y": "1 năm",
+    "p_5y": "5 năm",
+    "range52": "Biên độ 52 tuần",
+    "ath": "Cao nhất trong dữ liệu của chúng tôi",
+    "atl": "Thấp nhất trong dữ liệu của chúng tôi",
+    "since": "Lịch sử từ {d}",
+    "about_title": "Giới thiệu về {a}",
+    "drivers_title": "Yếu tố tác động đến giá",
+    "uses_title": "Công dụng",
+    "source_note": "Nguồn: {s}. Giá chỉ mang tính tham khảo và có thể chậm.",
+    "about_stock": "Cổ phiếu {a} được niêm yết bằng {c}. Trang hiển thị giá trễ mới nhất, biến động trong ngày và trong các khoảng thời gian dài hơn, cùng giá đã quy đổi sang các loại tiền khác.",
+    "about_forex": "{a} cho biết một đơn vị đồng tiền thứ nhất mua được bao nhiêu đồng tiền thứ hai. Tỷ giá biến động theo lãi suất, lạm phát, thương mại và tin tức kinh tế của cả hai nước.",
+    "about_crypto": "{a} là một loại tiền số. Giá được xác định bởi giao dịch trên các sàn suốt ngày đêm và có thể thay đổi nhanh. Trang hiển thị giá trực tiếp, biến động theo các khoảng thời gian khác nhau và giá bằng các loại tiền khác.",
+    "about_commodity": "{a} là hàng hóa được giao dịch. Giá của nó phụ thuộc vào cung, cầu, thời tiết, tiền tệ và tin tức. Trang hiển thị giá mới nhất, biến động theo các khoảng thời gian khác nhau và giá bằng các loại tiền khác.",
+    "about_index": "{a} đo lường hiệu suất của một rổ cổ phiếu. Giá trị tính bằng điểm chỉ số và biến động theo giá cổ phiếu của các công ty trong rổ.",
+    "tail_list_title": "Cổ phiếu, tiền số, cặp tiền tệ và thêm hàng hóa",
+    "tail_list_desc": "Giá trực tiếp của cổ phiếu toàn cầu, thêm tiền số, cặp tiền tệ và hàng hóa, kèm biểu đồ và hiệu suất.",
+    "tail_title": "Giá {a} hôm nay | giá trị trực tiếp và biểu đồ",
+    "tail_desc": "Giá {a} trực tiếp, kèm biểu đồ và hiệu suất trong 1 tuần, 1 tháng, 1 năm và hơn thế. Cập nhật vài phút một lần.",
+    "nav_dev": "Nhà phát triển",
+    "nav_compare": "So sánh",
+    "terms": "Điều khoản sử dụng",
+    "disclaimer": "Tuyên bố miễn trừ",
+    "cookies": "Chính sách cookie",
+    "developers": "API cho nhà phát triển",
+    "alert_title": "Nhận cảnh báo giá",
+    "alert_email": "Email của bạn",
+    "alert_target": "Giá mục tiêu ({cur})",
+    "alert_above": "Tăng vượt",
+    "alert_below": "Giảm xuống dưới",
+    "alert_dir": "Hướng",
+    "alert_submit": "Tạo cảnh báo",
+    "alert_ok": "Đã lưu cảnh báo. Chúng tôi sẽ gửi email một lần khi giá vượt mức mục tiêu của bạn.",
+    "alert_err": "Không thể lưu cảnh báo. Vui lòng kiểm tra email và giá rồi thử lại.",
+    "alert_privacy": "Chúng tôi chỉ dùng email của bạn để gửi cảnh báo này.",
+    "contact_title": "Gửi tin nhắn cho chúng tôi",
+    "contact_name": "Họ tên",
+    "contact_email": "Email của bạn",
+    "contact_msg": "Nội dung",
+    "contact_send": "Gửi",
+    "contact_ok": "Cảm ơn bạn. Tin nhắn đã được gửi.",
+    "contact_err": "Không thể gửi tin nhắn. Vui lòng thử lại sau.",
+    "dev_title": "API giá miễn phí",
+    "dev_desc": "Dùng giá của chúng tôi trong ứng dụng hoặc website của bạn. Khóa miễn phí bao gồm mọi tài sản chúng tôi theo dõi và giới hạn ở 150 yêu cầu mỗi tháng. Vui lòng ghi nguồn trang web.",
+    "dev_endpoints": "Điểm cuối",
+    "dev_request": "Nhận khóa API miễn phí",
+    "dev_email": "Email của bạn",
+    "dev_purpose": "Bạn sẽ xây dựng gì?",
+    "dev_get": "Lấy khóa",
+    "dev_key": "Khóa API của bạn (hãy lưu ngay, khóa chỉ hiển thị một lần)",
+    "dev_err": "Không thể tạo khóa. Vui lòng kiểm tra email và thử lại.",
+    "dev_usage": "Gửi khóa trong header x-api-key.",
+    "cmp_title": "So sánh hai tài sản",
+    "cmp_a": "Tài sản thứ nhất",
+    "cmp_b": "Tài sản thứ hai",
+    "cmp_ratio": "Tỷ lệ (thứ nhất chia cho thứ hai)",
+    "cmp_now": "Hiện tại",
+    "cmp_desc": "So sánh hai tài sản bất kỳ: tỷ lệ giữa chúng theo thời gian, ví dụ tỷ lệ vàng/bạc.",
+    "cmp_page_title": "So sánh giá và tỷ lệ tại {country}",
+    "roi_title": "Máy tính lợi nhuận",
+    "roi_buy": "Giá mua",
+    "roi_amount": "Số lượng",
+    "roi_now": "Giá hiện tại",
+    "roi_profit": "Lãi hoặc lỗ",
+    "roi_pct": "Tỷ suất sinh lời",
+    "units_title": "Đổi đơn vị",
+    "units_value": "Giá trị",
+    "units_from": "Từ",
+    "units_to": "Sang",
+    "calc_tools_desc": "Máy tính giá trị vàng, zakat, lợi nhuận và đổi đơn vị.",
+    "nav_costs": "Chi phí sinh hoạt",
+    "costs_title": "Chi phí sinh hoạt tại {country}: giá xăng, điện và Big Mac",
+    "costs_desc": "Giá xăng mới nhất, biểu giá điện sinh hoạt và giá Big Mac tại {country}, tính theo {cur}, kèm nguồn tham khảo.",
+    "fuel_h": "Giá xăng dầu",
+    "petrol95": "Xăng (RON 95)",
+    "diesel": "Dầu diesel",
+    "lpg": "LPG (khí dầu mỏ hóa lỏng)",
+    "per_litre": "mỗi lít",
+    "elec_h": "Điện sinh hoạt",
+    "elec_note": "Giá trung bình mỗi kWh cho hộ gia đình, đã bao gồm tất cả thuế",
+    "water_h": "Nước sinh hoạt",
+    "per_m3": "mỗi mét khối (m³)",
+    "water_note": "Biểu giá dân cư đã công bố cho mỗi mét khối; cơ sở (bậc, nước thải, thuế) được nêu trong dòng nguồn",
+    "cs_water_q": "Nước sinh hoạt ở {country} giá bao nhiêu?",
+    "cs_water_a": "Các hộ gia đình tại {country} trả {water} mỗi mét khối theo biểu giá dân cư đã công bố ({period}; nguồn: {src}).",
+    "lpg_cyl_h": "Bình khí nấu ăn LPG",
+    "per_cylinder": "mỗi bình {kg} kg",
+    "lpg_cyl_note": "Giá đã công bố cho một bình nạp lại có kích thước đã nêu; tiền đặt cọc và giao hàng có thể tính thêm",
+    "cs_lpgcyl_q": "Một bình LPG ở {country} giá bao nhiêu?",
+    "cs_lpgcyl_a": "Một bình LPG {kg} kg ở {country} có giá {price} theo giá đã công bố ({period}; nguồn: {src}).",
+    "per_kwh": "mỗi kWh",
+    "bigmac_h": "Giá Big Mac",
+    "bigmac_note": "Một chiếc Big Mac tại {country}, cách đơn giản để so sánh chi phí sinh hoạt",
+    "costs_asof": "Dữ liệu tính đến {date}",
+    "costs_source": "Nguồn: {src}",
+    "costs_note": "Các số liệu này thay đổi chậm, được cập nhật vài tháng một lần và chỉ hiển thị khi có nguồn công bố.",
+    "u_sheet": "tấm",
+    "u_m3": "mét khối",
+    "nav_coins": "Tiền xu & đơn vị",
+    "coins_title": "Tiền vàng và đơn vị vàng tại {country}: giá trị hàm lượng vàng",
+    "coins_desc": "Giá trị hàm lượng vàng của các loại tiền xu phổ biến và đơn vị vàng địa phương tại {country}, tính bằng {cur}, theo giá vàng trực tiếp.",
+    "coin_weight": "Trọng lượng",
+    "coin_fine": "Độ tinh khiết",
+    "coin_pure": "Vàng nguyên chất",
+    "coin_value": "Giá trị vàng",
+    "coins_note": "Chỉ tính hàm lượng vàng theo giá giao ngay trực tiếp. Giá đại lý bao gồm phụ phí, phí gia công và thuế nên cao hơn.",
+    "fc_ath": "Mức cao nhất mọi thời đại",
+    "fc_bank": "Ngân hàng",
+    "fc_context": "Vàng trong bối cảnh",
+    "fc_current": "Giá vàng hôm nay",
+    "fc_desc": "Các ngân hàng lớn dự báo gì về giá vàng: mọi mục tiêu đã công bố kèm nguồn và ngày tháng, mức biến động hàm ý so với giá hôm nay, và biên độ 52 tuần của vàng.",
+    "fc_drivers": "Các dự báo dựa trên điều gì",
+    "fc_faq1_a": "Không có một dự báo duy nhất. Các ngân hàng được theo dõi ở trên công bố mục tiêu từ {low} đến {high} đô la Mỹ mỗi ounce troy cho cuối năm 2026, mỗi ngân hàng dựa trên những giả định khác nhau về hoạt động mua vào của ngân hàng trung ương, lãi suất và đồng đô la.",
+    "fc_faq1_q": "Dự báo giá vàng cho năm 2026 là gì?",
+    "fc_faq2_a": "Thường là không chính xác hoàn toàn. Năm 2025, các mục tiêu mà ngân hàng công bố thấp hơn mức giá vàng thực tế kết thúc năm. Hãy coi mỗi mục tiêu là kịch bản của một ngân hàng, và theo dõi cách nó được điều chỉnh.",
+    "fc_faq2_q": "Dự báo giá vàng của ngân hàng có trở thành sự thật không?",
+    "fc_h_end2026": "Cuối năm 2026",
+    "fc_h_end2027": "Cuối năm 2027",
+    "fc_h_h22026": "Nửa cuối năm 2026",
+    "fc_h_q42026": "Trung bình quý 4 năm 2026",
+    "fc_hi52": "Mức cao nhất 52 tuần",
+    "fc_horizon": "Kỳ hạn",
+    "fc_implied": "Biến động hàm ý",
+    "fc_lo52": "Mức thấp nhất 52 tuần",
+    "fc_note": "Dự báo là ước tính của bên công bố dựa trên các giả định đã nêu, không phải lời cam kết. Các ngân hàng điều chỉnh những mục tiêu này trong năm, và các lần điều chỉnh đó là một phần của bức tranh tổng thể.",
+    "fc_published": "Ngày công bố",
+    "fc_source": "Nguồn",
+    "fc_table": "Dự báo giá vàng của các ngân hàng",
+    "fc_target": "Mục tiêu",
+    "fc_title": "Dự báo giá vàng",
+    "fc_ytd": "Năm nay",
+    "dv_approved": "Đã phê duyệt. Khóa API của bạn:",
+    "dv_assets_col": "Tài sản",
+    "dv_awaiting": "Đang chờ xác nhận thanh toán. Kiểm tra lại sau một phút.",
+    "dv_baseurl": "URL cơ sở",
+    "dv_card": "Thẻ / PayPal (toàn cầu)",
+    "dv_cat_agri": "Nông nghiệp (lúa mì, cà phê, đường...)",
+    "dv_cat_crypto": "Tiền mã hóa",
+    "dv_cat_energy": "Năng lượng (dầu, khí đốt, nhiên liệu)",
+    "dv_cat_forex": "Cặp tiền tệ",
+    "dv_cat_index": "Chỉ số chứng khoán",
+    "dv_cat_industrial": "Kim loại công nghiệp (đồng, niken, kẽm, lithium...)",
+    "dv_cat_precious": "Kim loại quý (vàng, bạc, bạch kim, palladium)",
+    "dv_cat_stock": "Cổ phiếu",
+    "dv_check": "Kiểm tra trạng thái",
+    "dv_contact_us": "liên hệ với chúng tôi",
+    "dv_continue": "Tiếp tục thanh toán",
+    "dv_crypto": "Tiền mã hóa (USDT, BTC, ETH...)",
+    "dv_desc": "API JSON miễn phí và trả phí với giá trực tiếp và lịch sử 5 năm cho vàng, bạc, kim loại công nghiệp, dầu, nông sản, 39 loại tiền mã hóa, cổ phiếu, chỉ số và 166 loại tiền tệ. Yêu cầu khóa miễn phí trong một phút.",
+    "dv_email": "Email",
+    "dv_endpoint": "Endpoint",
+    "dv_ep_chart": "Lịch sử hàng ngày (giá trị, mở cửa, cao nhất, thấp nhất)",
+    "dv_ep_overview": "Giá mới nhất, thay đổi hàng ngày, hiệu suất (1 tuần đến 5 năm), phạm vi 52 tuần và mọi thời đại, biểu đồ sparkline 7 ngày cho mọi tài sản trong phạm vi của bạn",
+    "dv_ep_rates": "166 tỷ giá tiền tệ so với USD, cập nhật hàng giờ",
+    "dv_ep_symbols": "Mọi ký hiệu và khóa của bạn có bao gồm ký hiệu đó hay không",
+    "dv_ep_usage": "Gói, phạm vi và mức sử dụng hôm nay của bạn",
+    "dv_everything": "Tất cả",
+    "dv_faq1_a": "Có. Gói Free bao gồm mọi tài sản chúng tôi theo dõi — kể cả các hàng hóa ngách mà hầu hết API giá hoàn toàn không có — với 150 yêu cầu mỗi tháng. Khóa miễn phí được phê duyệt thủ công, thường trong vòng một ngày, và chúng tôi đề nghị bạn ghi nguồn trang web.",
+    "dv_faq1_q": "API giá này có thực sự miễn phí không?",
+    "dv_faq2_a": "Hợp đồng tương lai, cổ phiếu và chỉ số làm mới khoảng mỗi 15 phút, tiền mã hóa chính gần như theo thời gian thực, và một số kim loại công nghiệp mỗi vài giờ. Không gói nào cung cấp dữ liệu tick-by-tick. Mọi phản hồi đều bao gồm thời gian cập nhật.",
+    "dv_faq2_q": "Dữ liệu mới đến mức nào?",
+    "dv_faq3_a": "{n} tài sản: {list}, cộng với tỷ giá hối đoái cho 166 loại tiền tệ.",
+    "dv_faq3_q": "Những tài sản nào được bao gồm?",
+    "dv_faq4_a": "Chọn gói và các danh mục bạn cần, thanh toán bằng thẻ (toàn cầu) hoặc tiền mã hóa, và khóa của bạn sẽ tự động kích hoạt khi thanh toán được xác nhận.",
+    "dv_faq4_q": "Các gói trả phí hoạt động như thế nào?",
+    "dv_faq5_a": "Có — gói Local bổ sung dữ liệu bán lẻ theo quốc gia qua /v1/local: thuế vàng và bạc, thuế nhập khẩu, phí chế tác và phụ phí thỏi, mỗi mục đều có nguồn chính thức và ngày xác minh, cho các quốc gia bạn chọn. Hầu hết các quốc gia này không được API nào khác bán.",
+    "dv_faq5_q": "Tôi có thể lấy giá cửa hàng địa phương thay vì chỉ giá thế giới không?",
+    "dv_faq6_a": "Có, lịch sử hàng ngày lên tới khoảng 5 năm cho hầu hết tài sản qua /v1/chart.",
+    "dv_faq6_q": "Tôi có thể lấy dữ liệu lịch sử không?",
+    "dv_faq_title": "Câu hỏi thường gặp",
+    "dv_free_approval": "(miễn phí, cần phê duyệt)",
+    "dv_free_word": "Miễn phí",
+    "dv_getkey": "Lấy khóa",
+    "dv_headers_note": "Header trên mọi phản hồi: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Vượt quá giới hạn bạn sẽ nhận HTTP 429. Vui lòng lưu bộ nhớ đệm các phản hồi và ghi nguồn trang web.",
+    "dv_intro": "Sử dụng giá của chúng tôi trong ứng dụng, bảng tính, bot hoặc trang web của bạn. JSON qua HTTPS, lịch sử hàng ngày 5 năm, 166 loại tiền tệ. Yêu cầu khóa miễn phí bên dưới; các gói trả phí nâng giới hạn, và Pro, Business và Local mở khóa mọi danh mục — kể cả giá kim loại công nghiệp, nông sản, cổ phiếu và chỉ số mà hầu hết API không bán.",
+    "dv_k_agri": "nông nghiệp",
+    "dv_k_crypto": "tiền mã hóa",
+    "dv_k_energy": "năng lượng",
+    "dv_k_forex": "cặp tiền tệ",
+    "dv_k_index": "chỉ số",
+    "dv_k_industrial": "kim loại công nghiệp",
+    "dv_k_precious": "kim loại quý",
+    "dv_k_stock": "cổ phiếu",
+    "dv_maxage": "Tuổi dữ liệu tối đa",
+    "dv_need": "Bạn cần gì?",
+    "dv_notfound": "Không tìm thấy. Kiểm tra ID và mã.",
+    "dv_paywith": "Thanh toán bằng",
+    "dv_pending": "Đang chờ phê duyệt. Lưu ID yêu cầu {id} và mã trạng thái {token} của bạn để kiểm tra sau.",
+    "dv_permin": "Mỗi phút",
+    "dv_plan": "Gói",
+    "dv_plan_label": "Gói",
+    "dv_plans": "Các gói",
+    "dv_plans_note": "Giá tính bằng USD mỗi tháng và có thể thay đổi. Khóa miễn phí cần phê duyệt; khóa trả phí tự động kích hoạt sau khi thanh toán được xác nhận. Giới hạn Enterprise hoặc cao hơn:",
+    "dv_app_note": "Các gói trả phí không được bán trong ứng dụng. Để đăng ký hoặc gia hạn, hãy mở trang nhà phát triển trên trang web của chúng tôi — gói và khóa API của bạn hoàn toàn giống nhau ở đó.",
+    "dv_app_btn": "Mở trang web",
+    "dv_price": "Giá",
+    "dv_purpose": "Bạn sẽ xây dựng gì? (không bắt buộc)",
+    "dv_quick": "Bắt đầu nhanh",
+    "dv_received": "Đã nhận yêu cầu.",
+    "dv_rejected": "Bị từ chối. {note}",
+    "dv_req_free": "Yêu cầu khóa miễn phí",
+    "dv_req_id": "ID yêu cầu",
+    "dv_reqmo": "Yêu cầu / tháng",
+    "dv_returns": "Trả về",
+    "dv_scope_all": "Tất cả tài sản",
+    "dv_scope_local": "Tất cả tài sản + giá địa phương theo quốc gia",
+    "dv_scope_starter": "Kim loại quý, tiền mã hóa, năng lượng & tiền tệ",
+    "dv_spec": "Đặc tả OpenAPI",
+    "dv_status": "Trạng thái: {status}",
+    "dv_status_code": "Mã trạng thái",
+    "dv_supported": "Tài sản được hỗ trợ",
+    "dv_syms_label": "Hoặc tài sản cụ thể (ký hiệu phân tách bằng dấu phẩy, ví dụ GOLD, SILVER, BTC)",
+    "dv_title": "API giá miễn phí cho vàng, kim loại, tiền mã hóa, hàng hóa, cổ phiếu và tiền tệ",
+    "dv_wrong": "Đã xảy ra lỗi. Vui lòng thử lại.",
+    "dv_your_request": "Yêu cầu của bạn",
+    "nw_brief_h": "Bản tin thị trường hôm nay",
+    "share_btn": "Chia sẻ",
+    "brief_movers": "Biến động mạnh nhất",
+    "card_visit": "Truy cập Radar Price",
+    "card_browse": "Xem tất cả giá trực tiếp",
+    "nw_brief_sub": "Được tính toán từ dữ liệu giá của chính chúng tôi — không ý kiến, chỉ có số liệu.",
+    "nw_desc": "Bản tin thị trường hằng ngày được tính toán từ giá trực tiếp, dự báo giá vàng của các ngân hàng và tin tức từ Hội đồng Vàng Thế giới (World Gold Council), LBMA và Viện Bạc (Silver Institute).",
+    "nw_empty": "Hiện không tải được tin tức — vui lòng kiểm tra lại sau ít phút.",
+    "nw_news_h": "Từ ngành",
+    "nw_news_sub": "Tin tức từ Hội đồng Vàng Thế giới, LBMA và Viện Bạc, mỗi tin đều có liên kết tới nguồn.",
+    "nw_source": "Nguồn",
+    "nw_targets_h": "Dự báo giá vàng của các ngân hàng",
+    "nw_targets_link": "Trang dự báo đầy đủ",
+    "nw_targets_sub": "Các ngân hàng lớn kỳ vọng gì về vàng — được theo dõi kèm nguồn và ngày tháng.",
+    "nw_title": "Tin tức thị trường & bản tin hằng ngày",
+    "nw_updated": "Cập nhật {t}",
+    "ct_candles": "Nến",
+    "chart_expand": "Mở rộng biểu đồ",
+    "chart_close": "Thoát toàn màn hình",
+    "ct_line": "Đường",
+    "hist_change": "Thay đổi",
+    "hist_close": "Đóng cửa",
+    "hist_date": "Ngày",
+    "hist_title": "Lịch sử giá",
+    "cat_less": "Hiển thị ít hơn",
+    "cat_more": "Hiển thị thêm",
+    "app_dl_cta": "Tải ứng dụng — chạm vào đây",
+    "app_dl_pc": "Cho máy tính này",
+    "app_dl_phone": "Phiên bản di động",
+    "app_dl_pc_steps": "Để cài đặt trên máy tính này: mở menu của trình duyệt và chọn “Cài đặt ứng dụng” — hoặc nhấp vào biểu tượng cài đặt ở đầu bên phải của thanh địa chỉ.",
+    "app_dl_qr": "Hướng camera điện thoại vào mã để tải ứng dụng",
+    "methodology": "Phương pháp luận và nguồn dữ liệu",
+    "spec_title": "Thông số thị trường và hợp đồng",
+    "spec_venue": "Sàn giao dịch và địa điểm giao dịch",
+    "spec_size": "Quy mô hợp đồng",
+    "spec_hours": "Giờ giao dịch",
+    "idxfx_title": "{a} bằng các loại tiền tệ khác",
+    "idxfx_note": "Được niêm yết bằng điểm. Quy đổi theo tỷ giá trực tiếp: 1 USD = {r}.",
+    "ni_hma_title": "Giá tham chiếu HMA/HPM niken của Indonesia",
+    "ni_hma_note": "Bộ ESDM của Indonesia menetapkan giá tham chiếu HMA/HPM cho niken hai lần mỗi tháng, được tính từ giá trung bình của LME. Trang này theo dõi giá trực tiếp dựa trên LME: {p} {cur} mỗi {u}.",
+    "pt_med_title": "Bạch kim y tế & nha khoa",
+    "pt_med_note": "Bạch kim y tế là hợp kim bạch kim được sử dụng trong nha khoa và thiết bị y tế. Nó không được giao dịch như một cấp riêng — giá trị của nó theo giá giao ngay trực tiếp của bạch kim ({p} {cur} mỗi {u} tại đây), cộng với phí gia công do nhà sản xuất hoặc người bán đặt ra.",
+    "dv_mcp_title": "Máy chủ MCP (cho công cụ AI)",
+    "dv_mcp_intro": "Trợ lý AI và các ứng dụng MCP khác có thể truy vấn Radar Price trực tiếp qua Model Context Protocol (MCP). Điểm cuối dùng cùng khóa API với REST API và mọi công cụ đều chỉ đọc.",
+    "dv_mcp_tools": "Công cụ: danh sách ký hiệu, tìm kiếm tài sản, giá hiện tại, lịch sử theo ngày, quy đổi tiền tệ và đơn vị, so sánh tài sản, cùng siêu dữ liệu về nguồn và độ mới của dữ liệu.",
+    "dataset_technique": "Giá được thu thập tự động từ các sàn giao dịch công khai và nguồn cấp dữ liệu thị trường, rồi quy đổi theo tỷ giá tham chiếu; số liệu không có nguồn cấp trực tiếp được nghiên cứu từ nguồn chính thức được trích dẫn.",
+    "dataset_technique_researched": "Số liệu được nghiên cứu từ các nguồn chính thức được trích dẫn, đối chiếu với ấn bản mới nhất của từng nguồn và quy đổi theo tỷ giá tham chiếu khi có chuyển đổi tiền tệ.",
+    "u_litre": "lít",
+    "units_weight": "Trọng lượng",
+    "units_volume": "Thể tích",
+    "fuel_tier_quota_first": "Hạn mức đầu tiên ({volume} L/tháng)",
+    "fuel_tier_quota_second": "Hạn mức thứ hai ({volume} L/tháng)",
+    "fuel_tier_unrestricted": "Không giới hạn",
+    "fuel_tier_subsidised": "Hạn mức được trợ cấp ({volume} L/tháng)",
+    "fuel_tier_international": "Giá quốc tế",
+    "fuel_tier_super_premium": "Super Premium 97",
+    "fuel_tiers_note": "Tất cả các mức giá theo lít: {tiers}.",
+    "mb_title": "Giá {metal} trên thị trường địa phương tại {country}",
+    "mb_note": "Giá bảng mỗi {unit}, chưa gồm GST và phí chế tác. Chênh lệch so sánh giá bảng với giá hôm nay suy ra từ spot.",
+    "gp_wedge": "Vì sao giá bảng khác spot: {why} ({date}; nguồn: {src}).",
+    "gas_h": "Khí tự nhiên hộ gia đình",
+    "gas_note": "Giá trung bình mỗi kWh cho hộ gia đình, đã bao gồm thuế, phí và VAT (dải tiêu thụ trung bình của Eurostat, 20–200 GJ mỗi năm), trừ khi dòng nguồn ghi khác.",
+    "cs_gas_q": "Khí tự nhiên hộ gia đình tại {country} giá bao nhiêu?",
+    "cs_gas_a": "Các hộ gia đình tại {country} trả {gas} mỗi kWh, đã bao gồm thuế ({period}; nguồn: {src}).",
+    "an_list_h": "Giá chính thức được quản lý tại {country}",
+    "disc_h": "Lưu ý thị trường địa phương cho {country}",
+    "elec_method": "Cơ sở: đây là biểu giá đã công bố được nêu trong dòng nguồn. Khi biểu giá theo bậc, bậc đầu tiên hoặc bậc thông thường được hiển thị và nêu tên; hộ dùng 300 kWh mỗi tháng có thể trả mức hiệu dụng khác."
   },
-  "silver": {
-   "about": "Bạc vừa là kim loại quý vừa là kim loại công nghiệp. Giá được niêm yết theo troy ounce và được bán dưới dạng bạc miếng, đồng xu và trang sức với các độ tinh khiết như 999, 925 và 800.",
-   "drivers": [
-    "Nhu cầu công nghiệp từ pin mặt trời và điện tử",
-    "Giá vàng và đồng đô la Mỹ",
-    "Nhu cầu đầu tư vào bạc miếng và đồng xu"
-   ],
-   "uses": [
-    "Trang sức và bộ đồ bạc",
-    "Pin mặt trời và điện tử",
-    "Bạc miếng và đồng xu đầu tư"
-   ]
+  "assets": {
+    "gold": "Vàng",
+    "silver": "Bạc",
+    "platinum": "Bạch kim",
+    "palladium": "Palladi",
+    "copper": "Đồng",
+    "aluminum": "Nhôm",
+    "nickel": "Niken",
+    "zinc": "Kẽm",
+    "lead": "Chì",
+    "tin": "Thiếc",
+    "cobalt": "Coban",
+    "lithium": "Liti",
+    "uranium": "Uranium",
+    "iron-ore": "Quặng sắt",
+    "steel": "Thép",
+    "wti-oil": "Dầu thô WTI",
+    "brent-oil": "Dầu Brent",
+    "natural-gas": "Khí đốt tự nhiên",
+    "gasoline": "Xăng",
+    "heating-oil": "Dầu sưởi",
+    "wheat": "Lúa mì",
+    "corn": "Ngô",
+    "soybeans": "Đậu nành",
+    "rice": "Gạo",
+    "sugar": "Đường",
+    "coffee": "Cà phê",
+    "cocoa": "Ca cao",
+    "cotton": "Bông",
+    "bitcoin": "Bitcoin",
+    "ethereum": "Ethereum",
+    "bnb": "BNB",
+    "xrp": "XRP",
+    "solana": "Solana",
+    "cardano": "Cardano",
+    "dogecoin": "Dogecoin",
+    "tron": "TRON",
+    "polkadot": "Polkadot",
+    "chainlink": "Chainlink",
+    "litecoin": "Litecoin",
+    "avalanche": "Avalanche",
+    "sp500": "S&P 500",
+    "nasdaq": "Nasdaq Composite",
+    "dow-jones": "Dow Jones",
+    "ftse-100": "FTSE 100",
+    "dax": "DAX",
+    "cac-40": "CAC 40",
+    "nikkei-225": "Nikkei 225",
+    "hang-seng": "Hang Seng",
+    "shanghai": "Shanghai Composite",
+    "nifty-50": "Nifty 50",
+    "sensex": "Sensex",
+    "egx30": "EGX 30",
+    "tasi": "Tadawul All Share (TASI)",
+    "bist-100": "BIST 100",
+    "bovespa": "Bovespa",
+    "asx-200": "ASX 200",
+    "tsx": "S&P/TSX Composite",
+    "kospi": "KOSPI",
+    "euro-stoxx-50": "Euro Stoxx 50",
+    "soybean-oil": "Dầu đậu nành",
+    "soybean-meal": "Khô đậu nành",
+    "oats": "Yến mạch",
+    "orange-juice": "Nước cam",
+    "live-cattle": "Gia súc sống",
+    "feeder-cattle": "Bò thịt vỗ béo",
+    "lean-hogs": "Thịt lợn nạc",
+    "milk": "Sữa (Hạng III)",
+    "lumber": "Gỗ xẻ",
+    "coal": "Than đá (Newcastle)",
+    "tea": "Chè",
+    "palm-oil": "Dầu cọ",
+    "coconut-oil": "Dầu dừa",
+    "sunflower-oil": "Dầu hướng dương",
+    "rapeseed-oil": "Dầu hạt cải",
+    "rubber": "Cao su thiên nhiên",
+    "urea": "Phân urê",
+    "dap": "Phân DAP",
+    "potash": "Kali (kali clorua)",
+    "phosphate-rock": "Quặng phosphate",
+    "beef": "Thịt bò",
+    "chicken": "Thịt gà",
+    "banana": "Chuối",
+    "orange": "Cam",
+    "fish-meal": "Bột cá",
+    "plywood": "Ván ép",
+    "sawnwood": "Gỗ xẻ (Malaysia)",
+    "steel-hrc": "Thép cán nóng (HRC)"
   },
-  "platinum": {
-   "about": "Bạch kim là kim loại quý hiếm, đặc, có giá trị theo trọng lượng cao hơn vàng trong nhiều giai đoạn. Giá được niêm yết theo troy ounce.",
-   "drivers": [
-    "Nhu cầu từ bộ chuyển đổi xúc tác trên ô tô",
-    "Nguồn cung từ mỏ, chủ yếu ở Nam Phi và Nga",
-    "Nhu cầu đầu tư và giá vàng"
-   ],
-   "uses": [
-    "Bộ chuyển đổi xúc tác",
-    "Trang sức",
-    "Công nghiệp hóa chất và công nghệ hydro"
-   ]
+  "kw": {
+    "price": "giá",
+    "today": "hôm nay",
+    "live": "trực tiếp",
+    "rate": "tỷ giá",
+    "per_gram": "gram",
+    "ounce": "ounce",
+    "bar": "thỏi",
+    "used": "cũ",
+    "karat": "karat",
+    "chart": "biểu đồ",
+    "convert": "quy đổi",
+    "calculator": "máy tính",
+    "zakat": "zakat",
+    "forecast": "dự báo",
+    "history": "lịch sử",
+    "news": "tin tức",
+    "futures": "tương lai",
+    "scrap": "phế liệu",
+    "jewelry": "trang sức",
+    "world": "thế giới"
   },
-  "palladium": {
-   "about": "Palladi là kim loại quý hiếm, chủ yếu dùng trong bộ chuyển đổi xúc tác của xe chạy xăng. Giá được niêm yết theo troy ounce.",
-   "drivers": [
-    "Sản lượng ô tô và quy định khí thải",
-    "Nguồn cung từ mỏ ở Nga và Nam Phi",
-    "Thay thế bằng bạch kim"
-   ],
-   "uses": [
-    "Bộ chuyển đổi xúc tác",
-    "Điện tử",
-    "Nha khoa và trang sức"
-   ]
+  "legal": {
+    "about": [
+      "{site} hiển thị giá trực tiếp của vàng, bạc, các kim loại khác, năng lượng, nông sản, cổ phiếu, chỉ số chứng khoán, tiền số và tiền tệ bằng đồng tiền của bạn, cho nhiều quốc gia và ngôn ngữ.",
+      "Giá được lấy từ nguồn dữ liệu thị trường công khai và được cập nhật vài phút một lần. Một số giá được cập nhật từ các trang công khai hoặc thủ công và hiển thị nguồn của chúng.",
+      "Ước tính giá bán lẻ trong nước cộng thêm thuế, phí gia công và phụ phí đại lý thông thường vào giá thế giới, kèm nguồn và ngày. Đây là ước tính, không phải báo giá.",
+      "Chúng tôi cũng cung cấp máy tính giá trị vàng, zakat, lợi nhuận và đơn vị, công cụ quy đổi tiền tệ và cảnh báo giá."
+    ],
+    "privacy": [
+      "Radar Price do Radar Price cung cấp. Trang web không có tài khoản hay đăng nhập. Nếu bạn sử dụng biểu mẫu liên hệ, đặt cảnh báo giá hoặc yêu cầu khóa API, chúng tôi chỉ lưu các thông tin bạn cung cấp (như địa chỉ email của bạn) để vận hành tính năng đó. Lựa chọn ngôn ngữ, quốc gia và giao diện của bạn được lưu trong trình duyệt của bạn.",
+      "Quảng cáo, khi được bật, do Google AdSense cung cấp và có thể sử dụng cookie để hiển thị quảng cáo phù hợp. Bạn có thể quản lý điều này trong cài đặt quảng cáo của Google.",
+      "Chúng tôi đếm lượt truy cập bằng bộ đếm của riêng mình. Mỗi lần xem trang, chúng tôi chỉ lưu đường dẫn trang, tên trang web bạn đến từ đó, quốc gia, loại thiết bị và ngôn ngữ. Bộ đếm này không bao giờ lưu địa chỉ IP, cookie hay bất cứ thứ gì nhận dạng bạn, và số liệu thống kê này chỉ được dùng ở dạng tổng hợp để cải thiện trang web.",
+      "Chúng tôi sử dụng Google Analytics để hiểu, ở dạng tổng hợp, cách khách truy cập sử dụng trang web. Google Analytics thu thập dữ liệu sử dụng như các trang đã truy cập, vị trí gần đúng, loại thiết bị và trình duyệt, đồng thời đặt cookie cho mục đích này, theo chính sách quyền riêng tư của chính Google. Tại Khu vực Kinh tế Châu Âu, Vương quốc Anh và Thụy Sĩ, bộ nhớ phân tích và quảng cáo bị tắt theo mặc định. Chúng tôi không bao giờ dùng dữ liệu này để nhận dạng từng khách truy cập, và bạn có thể chọn không tham gia bất cứ lúc nào bằng tiện ích bổ sung từ chối Google Analytics cho trình duyệt.",
+      "Tin nhắn liên hệ cũng ghi lại địa chỉ mạng nơi chúng được gửi đi, để chúng tôi có thể trả lời và ngăn chặn lạm dụng. Bạn có thể yêu cầu chúng tôi xóa dữ liệu của bạn bất cứ lúc nào — xem trang xóa dữ liệu."
+    ],
+    "contact": [
+      "Câu hỏi, đính chính hoặc yêu cầu hợp tác: vui lòng dùng địa chỉ liên hệ được công bố trên trang này khi trang đã hoạt động.",
+      "Nếu bạn thấy giá sai, hãy cho chúng tôi biết tài sản, quốc gia và nơi bạn thấy giá đúng."
+    ],
+    "terms": [
+      "Khi sử dụng {site}, bạn đồng ý với các điều khoản này. Trang web được cung cấp nhằm mục đích thông tin chung.",
+      "Giá, biểu đồ và ước tính chỉ mang tính tham khảo, có thể chậm hoặc sai, và không được dùng làm căn cứ duy nhất cho giao dịch hoặc mua bán.",
+      "Bạn không được sao chép dữ liệu hàng loạt hoặc bán lại. Để truy cập tự động, hãy dùng API miễn phí của chúng tôi và ghi nguồn trang web.",
+      "Chúng tôi có thể thay đổi hoặc ngừng bất kỳ phần nào của dịch vụ vào bất cứ lúc nào và không chịu trách nhiệm về thiệt hại phát sinh từ việc sử dụng.",
+      "Dịch vụ do Radar Price cung cấp.",
+      "Nếu bạn mua gói API trả phí và hủy, chúng tôi sẽ hoàn lại phần chưa sử dụng của kỳ hiện tại theo tỷ lệ số ngày chưa sử dụng; ngày hủy được tính là một ngày đã sử dụng. Điều này không áp dụng nếu gói bị thu hồi do vi phạm các điều khoản này."
+    ],
+    "disclaimer": [
+      "{site} không phải là công ty môi giới, ngân hàng hay cố vấn tài chính và không đưa ra lời khuyên đầu tư.",
+      "Ước tính giá bán lẻ trong nước, phí cộng thêm của thỏi kim loại và số liệu thu mua lại là ước tính dựa trên nguồn công khai. Các cửa hàng khác nhau, luôn xác nhận giá với người bán.",
+      "Hiệu suất quá khứ không dự báo kết quả tương lai. Đầu tư vào kim loại, cổ phiếu và tiền số có rủi ro, kể cả mất số tiền đã đầu tư."
+    ],
+    "cookies": [
+      "Chúng tôi chỉ dùng bộ nhớ trình duyệt cần thiết để ghi nhớ ngôn ngữ, quốc gia và giao diện của bạn.",
+      "Quảng cáo, khi được bật, do Google AdSense cung cấp và có thể đặt cookie để hiển thị quảng cáo phù hợp. Bạn có thể quản lý điều này trong cài đặt quảng cáo của Google.",
+      "Khách truy cập ở các khu vực yêu cầu sự đồng ý sẽ được hỏi trước khi cookie quảng cáo được sử dụng.",
+      "Cookie phân tích: Google Analytics đặt cookie (chẳng hạn như _ga) để đếm lượt truy cập và đo lường cách trang web được sử dụng ở dạng tổng hợp. Tại Khu vực Kinh tế Châu Âu, Vương quốc Anh và Thụy Sĩ, các cookie này vẫn bị tắt theo mặc định."
+    ],
+    "developers": [
+      "API giá của chúng tôi miễn phí cho dự án nhỏ. Tạo khóa bên dưới và gửi trong header x-api-key.",
+      "Điểm cuối: /v1/overview cho tất cả giá và hiệu suất, /v1/chart/SYMBOL?days=365 cho lịch sử, /v1/rates cho tỷ giá.",
+      "Khóa miễn phí cho phép 150 yêu cầu mỗi tháng. Phản hồi được lưu vào bộ nhớ đệm trong thời gian ngắn, vui lòng không gọi nhanh hơn thế.",
+      "Vui lòng ghi nguồn trang web khi hiển thị giá của chúng tôi."
+    ],
+    "methodology": [
+      "{site} công bố giá kim loại, năng lượng, nông sản, tiền điện tử, chỉ số chứng khoán, cổ phiếu và tiền tệ tại 215 quốc gia và bằng 97 ngôn ngữ. Trang này giải thích các con số đến từ đâu, giá địa phương được tính như thế nào, và cách chúng tôi xử lý độ trễ, ước tính và sai sót — chính là những quy tắc mà bản thân trang web được xây dựng trên đó.",
+      "Giá tham chiếu toàn cầu đến từ các nguồn cấp dữ liệu thị trường công khai (hợp đồng tương lai trên sàn và giá giao ngay tham chiếu). Giá kim loại công nghiệp được kiểm tra chéo với nhiều hơn một nguồn công khai trước khi hiển thị, và giá tiền điện tử đến từ dữ liệu sàn giao dịch công khai. Nếu một nguồn cấp báo cáo giá trị nằm ngoài khoảng hợp lý cho một tài sản, giá trị đó sẽ tự động bị từ chối và giá đã xác minh gần nhất vẫn giữ nguyên.",
+      "Lịch sử giá được lưu trữ vĩnh viễn trong cơ sở dữ liệu của chính chúng tôi.",
+      "Giá địa phương là giá tham chiếu toàn cầu được quy đổi theo tỷ giá hối đoái hiện tại và thể hiện bằng đơn vị được sử dụng tại thị trường đó (gam, ounce, tola, kilo, thùng, lít và các đơn vị khác). Vàng được quy đổi theo ounce troy chính xác là 31.1034768 gam, và giá karat là giá kim loại nguyên chất được tính theo độ tinh khiết (24, 21, 18 và 14 karat). Tỷ giá hối đoái được thu thập cùng với chính giá cả, vì vậy một con số địa phương và con số toàn cầu của nó luôn thuộc cùng một thời điểm.",
+      "Đối với 198 quốc gia, chúng tôi nghiên cứu những gì các đại lý địa phương và các nguồn chính thức thực sự thu — bao gồm thuế, phí gia công và các khoản phụ phí thông thường — và hiển thị các con số đó cùng với nguồn của chúng. Đối với các quốc gia còn lại, và đối với giá thỏi và tiền xu mà không có con số đã nghiên cứu, chúng tôi hiển thị một ước tính dựa trên trung vị của các quốc gia đã nghiên cứu và gắn nhãn là ước tính. Một ước tính không bao giờ được trình bày như một mức giá địa phương đã nghiên cứu.",
+      "Giá được làm mới vài phút một lần trong khi thị trường mở cửa, và các trang được xây dựng lại theo lịch cố định; trong trình duyệt của bạn, các trang đang mở kiểm tra giá mới nhất mỗi 60 giây. Thị trường đóng cửa vào cuối tuần và ngày lễ, và một số chuỗi vốn có tính hàng tháng — trong những trường hợp đó, giá trị mới nhất hiện có được hiển thị cùng với ngày của nó. Nếu chúng tôi không thể tìm nguồn cho một mức giá, chúng tôi hiển thị nó là không có sẵn: chúng tôi không bao giờ bịa ra một mức giá, điền vào một mức giá, hay mang một mức giá cũ về phía trước và trình bày nó như giá hiện tại.",
+      "Chúng tôi không công bố các dự đoán như sự thật. Trang dự báo duy nhất trên trang web liệt kê các mục tiêu giá do các ngân hàng và tổ chức có tên công bố, mỗi mục tiêu kèm nguồn và ngày kiểm tra. Nếu bạn phát hiện lỗi, hãy viết thư tới support@radarprice.org — các lỗi đã xác nhận sẽ được sửa trong dữ liệu, và vì mọi con số trên trang web đều được tạo ra từ dữ liệu đó, việc sửa chữa sẽ xuất hiện ở mọi nơi con số đó được hiển thị."
+    ]
   },
-  "copper": {
-   "about": "Đồng là kim loại công nghiệp chuẩn mực. Giá được niêm yết theo tấn và được theo dõi như một chỉ dấu về sức khỏe kinh tế toàn cầu.",
-   "drivers": [
-    "Nhu cầu xây dựng và sản xuất, đặc biệt ở Trung Quốc",
-    "Nguồn cung từ mỏ và tồn kho",
-    "Đồng đô la Mỹ và chính sách thương mại"
-   ],
-   "uses": [
-    "Dây điện và lưới điện",
-    "Xây dựng và đường ống",
-    "Xe điện và năng lượng tái tạo"
-   ]
-  },
-  "aluminum": {
-   "about": "Nhôm là kim loại nhẹ, được sử dụng rộng rãi, được sản xuất từ quặng bauxite với lượng điện lớn. Giá được niêm yết theo tấn.",
-   "drivers": [
-    "Chi phí năng lượng để luyện kim",
-    "Nhu cầu từ ô tô, bao bì và xây dựng",
-    "Sản lượng ở Trung Quốc và thuế quan thương mại"
-   ],
-   "uses": [
-    "Bao bì và lon",
-    "Ô tô và máy bay",
-    "Xây dựng"
-   ]
-  },
-  "nickel": {
-   "about": "Niken là kim loại dùng để sản xuất thép không gỉ và pin. Giá được niêm yết theo tấn trên Sàn Kim loại London.",
-   "drivers": [
-    "Nhu cầu thép không gỉ",
-    "Nhu cầu pin xe điện",
-    "Nguồn cung từ Indonesia và Philippines"
-   ],
-   "uses": [
-    "Thép không gỉ",
-    "Pin",
-    "Hợp kim"
-   ]
-  },
-  "zinc": {
-   "about": "Kẽm chủ yếu được dùng để mạ thép nhằm chống gỉ. Giá được niêm yết theo tấn.",
-   "drivers": [
-    "Nhu cầu thép và xây dựng",
-    "Nguồn cung từ mỏ và sản lượng luyện",
-    "Giá năng lượng ở châu Âu và Trung Quốc"
-   ],
-   "uses": [
-    "Mạ kẽm thép",
-    "Đồng thau và hợp kim",
-    "Pin"
-   ]
-  },
-  "lead": {
-   "about": "Chì là kim loại đặc, chủ yếu dùng cho ắc quy xe cộ. Giá được niêm yết theo tấn.",
-   "drivers": [
-    "Nhu cầu ô tô và ắc quy",
-    "Nguồn cung từ tái chế",
-    "Sản lượng mỏ và quy định môi trường"
-   ],
-   "uses": [
-    "Ắc quy xe",
-    "Che chắn bức xạ",
-    "Dây cáp và hợp kim"
-   ]
-  },
-  "tin": {
-   "about": "Thiếc là kim loại hiếm, chủ yếu dùng làm chất hàn trong điện tử. Giá được niêm yết theo tấn.",
-   "drivers": [
-    "Nhu cầu điện tử và chip bán dẫn",
-    "Nguồn cung từ mỏ ở Indonesia, Myanmar và Peru",
-    "Tồn kho và quy định thương mại"
-   ],
-   "uses": [
-    "Chất hàn cho điện tử",
-    "Hộp thực phẩm",
-    "Hóa chất"
-   ]
-  },
-  "cobalt": {
-   "about": "Coban là kim loại dùng cho pin, được khai thác chủ yếu tại Cộng hòa Dân chủ Congo. Giá được niêm yết theo tấn.",
-   "drivers": [
-    "Nhu cầu xe điện và pin",
-    "Nguồn cung từ mỏ ở Congo và quy định xuất khẩu",
-    "Thay đổi trong công nghệ hóa học pin"
-   ],
-   "uses": [
-    "Pin",
-    "Siêu hợp kim",
-    "Nam châm"
-   ]
-  },
-  "lithium": {
-   "about": "Lithium carbonate là nguyên liệu chính cho pin sạc. Giá hiển thị là giá lithium carbonate cấp pin tại Trung Quốc, quy đổi sang đô la Mỹ theo tấn.",
-   "drivers": [
-    "Doanh số xe điện",
-    "Nguồn cung từ mỏ và nhà máy tinh luyện mới",
-    "Chính sách của chính phủ về pin"
-   ],
-   "uses": [
-    "Pin xe điện",
-    "Điện thoại và laptop",
-    "Lưu trữ năng lượng"
-   ]
-  },
-  "uranium": {
-   "about": "Uranium là nhiên liệu của nhà máy điện hạt nhân. Giá được niêm yết bằng đô la Mỹ theo pound U3O8.",
-   "drivers": [
-    "Khởi động lại nhà máy điện hạt nhân và lò phản ứng mới",
-    "Sản lượng mỏ, chủ yếu từ Kazakhstan và Canada",
-    "Dự trữ của chính phủ và lệnh trừng phạt"
-   ],
-   "uses": [
-    "Điện hạt nhân",
-    "Đồng vị y tế"
-   ]
-  },
-  "iron-ore": {
-   "about": "Quặng sắt là nguyên liệu chính để sản xuất thép. Giá hiển thị là giá quặng có hàm lượng sắt 62% giao tại Trung Quốc, theo tấn.",
-   "drivers": [
-    "Sản lượng thép của Trung Quốc",
-    "Nguồn cung từ Australia và Brazil",
-    "Chi tiêu cho bất động sản và hạ tầng"
-   ],
-   "uses": [
-    "Sản xuất thép"
-   ]
-  },
-  "steel": {
-   "about": "Thép là hợp kim của sắt, được dùng trong hầu hết các ngành công nghiệp. Giá hiển thị là giá thép cây tại Trung Quốc, quy đổi sang đô la Mỹ theo tấn.",
-   "drivers": [
-    "Nhu cầu xây dựng",
-    "Chi phí quặng sắt và than luyện cốc",
-    "Giới hạn sản lượng của chính phủ"
-   ],
-   "uses": [
-    "Tòa nhà và cầu",
-    "Ô tô và máy móc"
-   ]
-  },
-  "steel-hrc": {
-   "about": "Cuộn thép cán nóng là sản phẩm thép phẳng dùng trong sản xuất. Giá hiển thị là giá giao tại vùng Trung Tây nước Mỹ, theo tấn.",
-   "drivers": [
-    "Nhu cầu từ ô tô và xây dựng tại Mỹ",
-    "Thuế nhập khẩu và cạnh tranh",
-    "Chi phí nguyên liệu và năng lượng"
-   ],
-   "uses": [
-    "Ô tô và đồ gia dụng",
-    "Đường ống và xây dựng"
-   ]
-  },
-  "lumber": {
-   "about": "Hợp đồng tương lai gỗ xẻ theo dõi giá gỗ mềm dùng để xây nhà, được niêm yết theo 1.000 board feet.",
-   "drivers": [
-    "Số lượng nhà khởi công và lãi suất thế chấp",
-    "Sản lượng xưởng cưa và cháy rừng",
-    "Thuế quan thương mại giữa Mỹ và Canada"
-   ],
-   "uses": [
-    "Khung nhà",
-    "Đồ nội thất và bao bì"
-   ]
-  },
-  "wti-oil": {
-   "about": "WTI là chuẩn dầu thô của Mỹ, được niêm yết theo thùng và giao tại Cushing, Oklahoma.",
-   "drivers": [
-    "Quyết định sản lượng của OPEC và Mỹ",
-    "Tăng trưởng kinh tế toàn cầu",
-    "Tồn kho, địa chính trị và đồng đô la Mỹ"
-   ],
-   "uses": [
-    "Xăng, dầu diesel và nhiên liệu máy bay",
-    "Nhựa và hóa chất"
-   ]
-  },
-  "brent-oil": {
-   "about": "Brent là chuẩn dầu thô toàn cầu, được niêm yết theo thùng và là giá tham chiếu cho phần lớn dầu được giao dịch ngoài nước Mỹ.",
-   "drivers": [
-    "Quyết định sản lượng của OPEC+",
-    "Nhu cầu toàn cầu, đặc biệt từ Trung Quốc và Ấn Độ",
-    "Xung đột và lệnh trừng phạt tại các khu vực sản xuất"
-   ],
-   "uses": [
-    "Xăng, dầu diesel và nhiên liệu máy bay",
-    "Nhựa và hóa chất"
-   ]
-  },
-  "natural-gas": {
-   "about": "Khí đốt tự nhiên được niêm yết ở đây theo giá Henry Hub của Mỹ, tính theo MMBtu. Khí đốt được dùng để sưởi ấm, phát điện và trong công nghiệp.",
-   "drivers": [
-    "Thời tiết và nhu cầu sưởi ấm",
-    "Mức tồn kho và sản lượng",
-    "Xuất khẩu khí tự nhiên hóa lỏng (LNG)"
-   ],
-   "uses": [
-    "Phát điện",
-    "Sưởi ấm và nấu nướng trong nhà",
-    "Phân bón và hóa chất"
-   ]
-  },
-  "gasoline": {
-   "about": "Hợp đồng tương lai xăng theo dõi giá xăng bán buôn, tính bằng đô la Mỹ theo gallon.",
-   "drivers": [
-    "Giá dầu thô",
-    "Sản lượng nhà máy lọc dầu và mùa du lịch hè",
-    "Tồn kho và quy định"
-   ],
-   "uses": [
-    "Nhiên liệu xe cộ"
-   ]
-  },
-  "heating-oil": {
-   "about": "Hợp đồng tương lai dầu sưởi theo dõi giá dầu diesel và nhiên liệu sưởi bán buôn, tính bằng đô la Mỹ theo gallon.",
-   "drivers": [
-    "Giá dầu thô",
-    "Thời tiết mùa đông",
-    "Nhu cầu diesel từ xe tải và công nghiệp"
-   ],
-   "uses": [
-    "Sưởi ấm gia đình",
-    "Nhiên liệu diesel"
-   ]
-  },
-  "wheat": {
-   "about": "Lúa mì là một trong những loại ngũ cốc lương thực chính của thế giới. Giá được niêm yết theo bushel trên sàn Chicago.",
-   "drivers": [
-    "Thời tiết tại các vùng trồng chính",
-    "Xuất khẩu từ Nga, Ukraine, Mỹ và EU",
-    "Tồn kho, giá năng lượng và đồng đô la Mỹ"
-   ],
-   "uses": [
-    "Bánh mì, mì ống và bột mì",
-    "Thức ăn chăn nuôi"
-   ]
-  },
-  "corn": {
-   "about": "Ngô là loại ngũ cốc lương thực và thức ăn chăn nuôi quan trọng, cũng là nguồn sản xuất ethanol. Giá được niêm yết theo bushel trên sàn Chicago.",
-   "drivers": [
-    "Vụ thu hoạch tại Mỹ và Brazil",
-    "Nhu cầu ethanol và thức ăn chăn nuôi",
-    "Thời tiết và xuất khẩu"
-   ],
-   "uses": [
-    "Thức ăn chăn nuôi",
-    "Nhiên liệu ethanol",
-    "Thực phẩm và siro"
-   ]
-  },
-  "soybeans": {
-   "about": "Đậu nành được chế biến thành dầu và khô đậu. Giá được niêm yết theo bushel trên sàn Chicago.",
-   "drivers": [
-    "Vụ mùa tại Mỹ, Brazil và Argentina",
-    "Nhu cầu nhập khẩu của Trung Quốc",
-    "Chính sách nhiên liệu sinh học"
-   ],
-   "uses": [
-    "Dầu ăn",
-    "Thức ăn chăn nuôi",
-    "Dầu diesel sinh học"
-   ]
-  },
-  "rice": {
-   "about": "Thóc là lương thực chính của hàng tỷ người. Giá được niêm yết theo cwt trên sàn Chicago.",
-   "drivers": [
-    "Điều kiện gió mùa và thu hoạch tại châu Á",
-    "Quy định xuất khẩu của Ấn Độ, Thái Lan và Việt Nam",
-    "Tồn kho và giá lương thực"
-   ],
-   "uses": [
-    "Lương thực"
-   ]
-  },
-  "sugar": {
-   "about": "Hợp đồng tương lai đường thô theo dõi giá đường thế giới, được niêm yết bằng đô la Mỹ theo pound.",
-   "drivers": [
-    "Vụ mía tại Brazil và Ấn Độ",
-    "Nhu cầu ethanol tại Brazil",
-    "Thời tiết và tỷ giá"
-   ],
-   "uses": [
-    "Thực phẩm và đồ uống",
-    "Ethanol"
-   ]
-  },
-  "coffee": {
-   "about": "Hợp đồng tương lai cà phê Arabica theo dõi giá hạt cà phê thế giới, được niêm yết bằng đô la Mỹ theo pound.",
-   "drivers": [
-    "Thời tiết tại Brazil và Colombia",
-    "Tồn kho và xuất khẩu",
-    "Tỷ giá và nhu cầu"
-   ],
-   "uses": [
-    "Đồ uống cà phê"
-   ]
-  },
-  "cocoa": {
-   "about": "Hợp đồng tương lai ca cao theo dõi giá hạt ca cao, được niêm yết bằng đô la Mỹ theo tấn.",
-   "drivers": [
-    "Vụ thu hoạch tại Bờ Biển Ngà và Ghana",
-    "Dịch bệnh và thời tiết",
-    "Nhu cầu sô-cô-la"
-   ],
-   "uses": [
-    "Sô-cô-la và kẹo",
-    "Mỹ phẩm"
-   ]
-  },
-  "cotton": {
-   "about": "Hợp đồng tương lai bông theo dõi giá bông thô trên thế giới, được niêm yết bằng đô la Mỹ theo pound.",
-   "drivers": [
-    "Thời tiết tại Mỹ, Ấn Độ và Trung Quốc",
-    "Nhu cầu dệt may",
-    "Giá dầu và tỷ giá"
-   ],
-   "uses": [
-    "Quần áo và hàng dệt"
-   ]
-  },
-  "bitcoin": {
-   "about": "Bitcoin là loại tiền số đầu tiên và lớn nhất. Đồng tiền này giao dịch suốt ngày đêm trên các sàn và nguồn cung được giới hạn ở 21 triệu đồng.",
-   "drivers": [
-    "Nhu cầu nhà đầu tư và dòng tiền vào quỹ ETF",
-    "Lãi suất và mức độ chấp nhận rủi ro",
-    "Quy định và tin tức"
-   ]
-  },
-  "ethereum": {
-   "about": "Ethereum là blockchain dành cho hợp đồng thông minh và ứng dụng, còn đồng coin của nó là ether, đứng thứ hai về quy mô trong các loại tiền số.",
-   "drivers": [
-    "Mức sử dụng các ứng dụng trên Ethereum",
-    "Nâng cấp mạng và phí giao dịch",
-    "Tâm lý thị trường"
-   ]
-  },
-  "bnb": {
-   "about": "BNB là đồng coin của BNB Chain và hệ sinh thái sàn giao dịch Binance.",
-   "drivers": [
-    "Hoạt động và phí của sàn giao dịch",
-    "Đốt token",
-    "Quy định"
-   ]
-  },
-  "xrp": {
-   "about": "XRP là loại tiền số được dùng để chuyển tiền quốc tế nhanh trên XRP Ledger.",
-   "drivers": [
-    "Tin tức về tòa án và quy định",
-    "Hợp tác với ngân hàng và đơn vị thanh toán",
-    "Tâm lý thị trường"
-   ]
-  },
-  "solana": {
-   "about": "Solana là blockchain nhanh dành cho ứng dụng và thanh toán, còn SOL là đồng coin của nó.",
-   "drivers": [
-    "Hoạt động của ứng dụng và token",
-    "Độ ổn định của mạng",
-    "Tâm lý thị trường"
-   ]
-  },
-  "cardano": {
-   "about": "Cardano là blockchain theo cơ chế proof-of-stake, còn ADA là đồng coin của nó.",
-   "drivers": [
-    "Tiến độ phát triển",
-    "Staking",
-    "Tâm lý thị trường"
-   ]
-  },
-  "dogecoin": {
-   "about": "Dogecoin bắt đầu như một đồng coin đùa vui và đã trở thành một trong những loại tiền số giao dịch nhiều nhất.",
-   "drivers": [
-    "Sự chú ý trên mạng xã hội",
-    "Tâm lý thị trường",
-    "Mức độ chấp nhận thanh toán"
-   ]
-  },
-  "tron": {
-   "about": "TRON là blockchain được dùng rộng rãi để chuyển stablecoin, còn TRX là đồng coin của nó.",
-   "drivers": [
-    "Hoạt động chuyển stablecoin",
-    "Phí mạng",
-    "Tâm lý thị trường"
-   ]
-  },
-  "polkadot": {
-   "about": "Polkadot kết nối nhiều blockchain với nhau, còn DOT là đồng coin của nó.",
-   "drivers": [
-    "Phát triển mạng lưới",
-    "Staking",
-    "Tâm lý thị trường"
-   ]
-  },
-  "chainlink": {
-   "about": "Chainlink cung cấp dữ liệu thế giới thực cho blockchain, còn LINK là đồng coin của nó.",
-   "drivers": [
-    "Mức sử dụng bởi các ứng dụng khác",
-    "Quan hệ đối tác",
-    "Tâm lý thị trường"
-   ]
-  },
-  "litecoin": {
-   "about": "Litecoin là một trong những loại tiền số lâu đời nhất, được tạo ra để thanh toán nhanh hơn Bitcoin.",
-   "drivers": [
-    "Giá Bitcoin",
-    "Mức độ chấp nhận thanh toán",
-    "Tâm lý thị trường"
-   ]
-  },
-  "avalanche": {
-   "about": "Avalanche là nền tảng blockchain nhanh, còn AVAX là đồng coin của nó.",
-   "drivers": [
-    "Hoạt động của ứng dụng",
-    "Nâng cấp mạng",
-    "Tâm lý thị trường"
-   ]
-  },
-  "sp500": {
-   "about": "S&P 500 theo dõi 500 công ty lớn nhất của Mỹ và là thước đo chính của thị trường chứng khoán Mỹ.",
-   "drivers": [
-    "Lợi nhuận của công ty",
-    "Lãi suất và lạm phát",
-    "Tin tức kinh tế và chính trị"
-   ]
-  },
-  "nasdaq": {
-   "about": "Nasdaq Composite theo dõi hàng nghìn cổ phiếu niêm yết trên Nasdaq, với tỷ trọng lớn của các công ty công nghệ.",
-   "drivers": [
-    "Lợi nhuận của công ty",
-    "Lãi suất và lạm phát",
-    "Tin tức kinh tế và chính trị"
-   ]
-  },
-  "dow-jones": {
-   "about": "Dow Jones Industrial Average theo dõi 30 công ty lớn của Mỹ.",
-   "drivers": [
-    "Lợi nhuận của công ty",
-    "Lãi suất và lạm phát",
-    "Tin tức kinh tế và chính trị"
-   ]
-  },
-  "ftse-100": {
-   "about": "FTSE 100 theo dõi 100 công ty lớn nhất niêm yết tại London.",
-   "drivers": [
-    "Lợi nhuận của công ty",
-    "Lãi suất và lạm phát",
-    "Tin tức kinh tế và chính trị"
-   ]
-  },
-  "dax": {
-   "about": "DAX theo dõi 40 công ty lớn của Đức niêm yết tại Frankfurt.",
-   "drivers": [
-    "Lợi nhuận của công ty",
-    "Lãi suất và lạm phát",
-    "Tin tức kinh tế và chính trị"
-   ]
-  },
-  "cac-40": {
-   "about": "CAC 40 theo dõi 40 công ty lớn niêm yết tại Paris.",
-   "drivers": [
-    "Lợi nhuận của công ty",
-    "Lãi suất và lạm phát",
-    "Tin tức kinh tế và chính trị"
-   ]
-  },
-  "nikkei-225": {
-   "about": "Nikkei 225 theo dõi 225 công ty lớn niêm yết tại Tokyo.",
-   "drivers": [
-    "Lợi nhuận của công ty",
-    "Lãi suất và lạm phát",
-    "Tin tức kinh tế và chính trị"
-   ]
-  },
-  "hang-seng": {
-   "about": "Hang Seng Index theo dõi các công ty lớn nhất niêm yết tại Hong Kong.",
-   "drivers": [
-    "Lợi nhuận của công ty",
-    "Lãi suất và lạm phát",
-    "Tin tức kinh tế và chính trị"
-   ]
-  },
-  "shanghai": {
-   "about": "Shanghai Composite theo dõi tất cả cổ phiếu niêm yết trên Sở Giao dịch Chứng khoán Thượng Hải.",
-   "drivers": [
-    "Lợi nhuận của công ty",
-    "Lãi suất và lạm phát",
-    "Tin tức kinh tế và chính trị"
-   ]
-  },
-  "nifty-50": {
-   "about": "Nifty 50 theo dõi 50 công ty lớn trên Sàn Giao dịch Chứng khoán Quốc gia Ấn Độ.",
-   "drivers": [
-    "Lợi nhuận của công ty",
-    "Lãi suất và lạm phát",
-    "Tin tức kinh tế và chính trị"
-   ]
-  },
-  "sensex": {
-   "about": "Sensex theo dõi 30 công ty lớn trên Sở Giao dịch Chứng khoán Bombay.",
-   "drivers": [
-    "Lợi nhuận của công ty",
-    "Lãi suất và lạm phát",
-    "Tin tức kinh tế và chính trị"
-   ]
-  },
-  "egx30": {
-   "about": "EGX 30 theo dõi 30 công ty giao dịch sôi động nhất trên Sàn Giao dịch Ai Cập.",
-   "drivers": [
-    "Lợi nhuận của công ty",
-    "Lãi suất và lạm phát",
-    "Tin tức kinh tế và chính trị"
-   ]
-  },
-  "tasi": {
-   "about": "Tadawul All Share Index theo dõi tất cả công ty niêm yết trên sàn chứng khoán Saudi Arabia.",
-   "drivers": [
-    "Lợi nhuận của công ty",
-    "Lãi suất và lạm phát",
-    "Tin tức kinh tế và chính trị"
-   ]
-  },
-  "bist-100": {
-   "about": "BIST 100 theo dõi 100 công ty lớn nhất trên Sàn Istanbul (Borsa Istanbul).",
-   "drivers": [
-    "Lợi nhuận của công ty",
-    "Lãi suất và lạm phát",
-    "Tin tức kinh tế và chính trị"
-   ]
-  },
-  "bovespa": {
-   "about": "Bovespa theo dõi các công ty chính trên Sàn B3 của Brazil.",
-   "drivers": [
-    "Lợi nhuận của công ty",
-    "Lãi suất và lạm phát",
-    "Tin tức kinh tế và chính trị"
-   ]
-  },
-  "asx-200": {
-   "about": "ASX 200 theo dõi 200 công ty lớn nhất trên sàn chứng khoán Australia.",
-   "drivers": [
-    "Lợi nhuận của công ty",
-    "Lãi suất và lạm phát",
-    "Tin tức kinh tế và chính trị"
-   ]
-  },
-  "tsx": {
-   "about": "S&P/TSX Composite theo dõi các công ty chính trên Sàn Toronto.",
-   "drivers": [
-    "Lợi nhuận của công ty",
-    "Lãi suất và lạm phát",
-    "Tin tức kinh tế và chính trị"
-   ]
-  },
-  "kospi": {
-   "about": "KOSPI theo dõi tất cả cổ phiếu phổ thông niêm yết trên Sàn Hàn Quốc.",
-   "drivers": [
-    "Lợi nhuận của công ty",
-    "Lãi suất và lạm phát",
-    "Tin tức kinh tế và chính trị"
-   ]
-  },
-  "euro-stoxx-50": {
-   "about": "Euro Stoxx 50 theo dõi 50 công ty lớn của khu vực đồng euro.",
-   "drivers": [
-    "Lợi nhuận của công ty",
-    "Lãi suất và lạm phát",
-    "Tin tức kinh tế và chính trị"
-   ]
+  "content": {
+    "gold": {
+      "about": "Vàng là kim loại quý được nắm giữ rộng rãi nhất và là phương tiện giữ giá trị truyền thống. Giá được niêm yết theo troy ounce trên toàn thế giới và theo gram hoặc tola ở nhiều thị trường trong nước, còn trang sức được bán theo karat từ 10K đến 24K.",
+      "drivers": [
+        "Lãi suất và đồng đô la Mỹ",
+        "Lạm phát và bất định kinh tế hay chính trị",
+        "Mua vào của ngân hàng trung ương và nhu cầu đầu tư"
+      ],
+      "uses": [
+        "Trang sức và quà tặng",
+        "Vàng miếng và tiền xu đầu tư",
+        "Điện tử và nha khoa"
+      ]
+    },
+    "silver": {
+      "about": "Bạc vừa là kim loại quý vừa là kim loại công nghiệp. Giá được niêm yết theo troy ounce và được bán dưới dạng bạc miếng, đồng xu và trang sức với các độ tinh khiết như 999, 925 và 800.",
+      "drivers": [
+        "Nhu cầu công nghiệp từ pin mặt trời và điện tử",
+        "Giá vàng và đồng đô la Mỹ",
+        "Nhu cầu đầu tư vào bạc miếng và đồng xu"
+      ],
+      "uses": [
+        "Trang sức và bộ đồ bạc",
+        "Pin mặt trời và điện tử",
+        "Bạc miếng và đồng xu đầu tư"
+      ]
+    },
+    "platinum": {
+      "about": "Bạch kim là kim loại quý hiếm, đặc, có giá trị theo trọng lượng cao hơn vàng trong nhiều giai đoạn. Giá được niêm yết theo troy ounce.",
+      "drivers": [
+        "Nhu cầu từ bộ chuyển đổi xúc tác trên ô tô",
+        "Nguồn cung từ mỏ, chủ yếu ở Nam Phi và Nga",
+        "Nhu cầu đầu tư và giá vàng"
+      ],
+      "uses": [
+        "Bộ chuyển đổi xúc tác",
+        "Trang sức",
+        "Công nghiệp hóa chất và công nghệ hydro"
+      ]
+    },
+    "palladium": {
+      "about": "Palladi là kim loại quý hiếm, chủ yếu dùng trong bộ chuyển đổi xúc tác của xe chạy xăng. Giá được niêm yết theo troy ounce.",
+      "drivers": [
+        "Sản lượng ô tô và quy định khí thải",
+        "Nguồn cung từ mỏ ở Nga và Nam Phi",
+        "Thay thế bằng bạch kim"
+      ],
+      "uses": [
+        "Bộ chuyển đổi xúc tác",
+        "Điện tử",
+        "Nha khoa và trang sức"
+      ]
+    },
+    "copper": {
+      "about": "Đồng là kim loại công nghiệp chuẩn mực. Giá được niêm yết theo tấn và được theo dõi như một chỉ dấu về sức khỏe kinh tế toàn cầu.",
+      "drivers": [
+        "Nhu cầu xây dựng và sản xuất, đặc biệt ở Trung Quốc",
+        "Nguồn cung từ mỏ và tồn kho",
+        "Đồng đô la Mỹ và chính sách thương mại"
+      ],
+      "uses": [
+        "Dây điện và lưới điện",
+        "Xây dựng và đường ống",
+        "Xe điện và năng lượng tái tạo"
+      ]
+    },
+    "aluminum": {
+      "about": "Nhôm là kim loại nhẹ, được sử dụng rộng rãi, được sản xuất từ quặng bauxite với lượng điện lớn. Giá được niêm yết theo tấn.",
+      "drivers": [
+        "Chi phí năng lượng để luyện kim",
+        "Nhu cầu từ ô tô, bao bì và xây dựng",
+        "Sản lượng ở Trung Quốc và thuế quan thương mại"
+      ],
+      "uses": [
+        "Bao bì và lon",
+        "Ô tô và máy bay",
+        "Xây dựng"
+      ]
+    },
+    "nickel": {
+      "about": "Niken là kim loại dùng để sản xuất thép không gỉ và pin. Giá được niêm yết theo tấn trên Sàn Kim loại London.",
+      "drivers": [
+        "Nhu cầu thép không gỉ",
+        "Nhu cầu pin xe điện",
+        "Nguồn cung từ Indonesia và Philippines"
+      ],
+      "uses": [
+        "Thép không gỉ",
+        "Pin",
+        "Hợp kim"
+      ]
+    },
+    "zinc": {
+      "about": "Kẽm chủ yếu được dùng để mạ thép nhằm chống gỉ. Giá được niêm yết theo tấn.",
+      "drivers": [
+        "Nhu cầu thép và xây dựng",
+        "Nguồn cung từ mỏ và sản lượng luyện",
+        "Giá năng lượng ở châu Âu và Trung Quốc"
+      ],
+      "uses": [
+        "Mạ kẽm thép",
+        "Đồng thau và hợp kim",
+        "Pin"
+      ]
+    },
+    "lead": {
+      "about": "Chì là kim loại đặc, chủ yếu dùng cho ắc quy xe cộ. Giá được niêm yết theo tấn.",
+      "drivers": [
+        "Nhu cầu ô tô và ắc quy",
+        "Nguồn cung từ tái chế",
+        "Sản lượng mỏ và quy định môi trường"
+      ],
+      "uses": [
+        "Ắc quy xe",
+        "Che chắn bức xạ",
+        "Dây cáp và hợp kim"
+      ]
+    },
+    "tin": {
+      "about": "Thiếc là kim loại hiếm, chủ yếu dùng làm chất hàn trong điện tử. Giá được niêm yết theo tấn.",
+      "drivers": [
+        "Nhu cầu điện tử và chip bán dẫn",
+        "Nguồn cung từ mỏ ở Indonesia, Myanmar và Peru",
+        "Tồn kho và quy định thương mại"
+      ],
+      "uses": [
+        "Chất hàn cho điện tử",
+        "Hộp thực phẩm",
+        "Hóa chất"
+      ]
+    },
+    "cobalt": {
+      "about": "Coban là kim loại dùng cho pin, được khai thác chủ yếu tại Cộng hòa Dân chủ Congo. Giá được niêm yết theo tấn.",
+      "drivers": [
+        "Nhu cầu xe điện và pin",
+        "Nguồn cung từ mỏ ở Congo và quy định xuất khẩu",
+        "Thay đổi trong công nghệ hóa học pin"
+      ],
+      "uses": [
+        "Pin",
+        "Siêu hợp kim",
+        "Nam châm"
+      ]
+    },
+    "lithium": {
+      "about": "Lithium carbonate là nguyên liệu chính cho pin sạc. Giá hiển thị là giá lithium carbonate cấp pin tại Trung Quốc, quy đổi sang đô la Mỹ theo tấn.",
+      "drivers": [
+        "Doanh số xe điện",
+        "Nguồn cung từ mỏ và nhà máy tinh luyện mới",
+        "Chính sách của chính phủ về pin"
+      ],
+      "uses": [
+        "Pin xe điện",
+        "Điện thoại và laptop",
+        "Lưu trữ năng lượng"
+      ]
+    },
+    "uranium": {
+      "about": "Uranium là nhiên liệu của nhà máy điện hạt nhân. Giá được niêm yết bằng đô la Mỹ theo pound U3O8.",
+      "drivers": [
+        "Khởi động lại nhà máy điện hạt nhân và lò phản ứng mới",
+        "Sản lượng mỏ, chủ yếu từ Kazakhstan và Canada",
+        "Dự trữ của chính phủ và lệnh trừng phạt"
+      ],
+      "uses": [
+        "Điện hạt nhân",
+        "Đồng vị y tế"
+      ]
+    },
+    "iron-ore": {
+      "about": "Quặng sắt là nguyên liệu chính để sản xuất thép. Giá hiển thị là giá quặng có hàm lượng sắt 62% giao tại Trung Quốc, theo tấn.",
+      "drivers": [
+        "Sản lượng thép của Trung Quốc",
+        "Nguồn cung từ Australia và Brazil",
+        "Chi tiêu cho bất động sản và hạ tầng"
+      ],
+      "uses": [
+        "Sản xuất thép"
+      ]
+    },
+    "steel": {
+      "about": "Thép là hợp kim của sắt, được dùng trong hầu hết các ngành công nghiệp. Giá hiển thị là giá thép cây tại Trung Quốc, quy đổi sang đô la Mỹ theo tấn.",
+      "drivers": [
+        "Nhu cầu xây dựng",
+        "Chi phí quặng sắt và than luyện cốc",
+        "Giới hạn sản lượng của chính phủ"
+      ],
+      "uses": [
+        "Tòa nhà và cầu",
+        "Ô tô và máy móc"
+      ]
+    },
+    "steel-hrc": {
+      "about": "Cuộn thép cán nóng là sản phẩm thép phẳng dùng trong sản xuất. Giá hiển thị là giá giao tại vùng Trung Tây nước Mỹ, theo tấn.",
+      "drivers": [
+        "Nhu cầu từ ô tô và xây dựng tại Mỹ",
+        "Thuế nhập khẩu và cạnh tranh",
+        "Chi phí nguyên liệu và năng lượng"
+      ],
+      "uses": [
+        "Ô tô và đồ gia dụng",
+        "Đường ống và xây dựng"
+      ]
+    },
+    "lumber": {
+      "about": "Hợp đồng tương lai gỗ xẻ theo dõi giá gỗ mềm dùng để xây nhà, được niêm yết theo 1.000 board feet.",
+      "drivers": [
+        "Số lượng nhà khởi công và lãi suất thế chấp",
+        "Sản lượng xưởng cưa và cháy rừng",
+        "Thuế quan thương mại giữa Mỹ và Canada"
+      ],
+      "uses": [
+        "Khung nhà",
+        "Đồ nội thất và bao bì"
+      ]
+    },
+    "wti-oil": {
+      "about": "WTI là chuẩn dầu thô của Mỹ, được niêm yết theo thùng và giao tại Cushing, Oklahoma.",
+      "drivers": [
+        "Quyết định sản lượng của OPEC và Mỹ",
+        "Tăng trưởng kinh tế toàn cầu",
+        "Tồn kho, địa chính trị và đồng đô la Mỹ"
+      ],
+      "uses": [
+        "Xăng, dầu diesel và nhiên liệu máy bay",
+        "Nhựa và hóa chất"
+      ]
+    },
+    "brent-oil": {
+      "about": "Brent là chuẩn dầu thô toàn cầu, được niêm yết theo thùng và là giá tham chiếu cho phần lớn dầu được giao dịch ngoài nước Mỹ.",
+      "drivers": [
+        "Quyết định sản lượng của OPEC+",
+        "Nhu cầu toàn cầu, đặc biệt từ Trung Quốc và Ấn Độ",
+        "Xung đột và lệnh trừng phạt tại các khu vực sản xuất"
+      ],
+      "uses": [
+        "Xăng, dầu diesel và nhiên liệu máy bay",
+        "Nhựa và hóa chất"
+      ]
+    },
+    "natural-gas": {
+      "about": "Khí đốt tự nhiên được niêm yết ở đây theo giá Henry Hub của Mỹ, tính theo MMBtu. Khí đốt được dùng để sưởi ấm, phát điện và trong công nghiệp.",
+      "drivers": [
+        "Thời tiết và nhu cầu sưởi ấm",
+        "Mức tồn kho và sản lượng",
+        "Xuất khẩu khí tự nhiên hóa lỏng (LNG)"
+      ],
+      "uses": [
+        "Phát điện",
+        "Sưởi ấm và nấu nướng trong nhà",
+        "Phân bón và hóa chất"
+      ]
+    },
+    "gasoline": {
+      "about": "Hợp đồng tương lai xăng theo dõi giá xăng bán buôn, tính bằng đô la Mỹ theo gallon.",
+      "drivers": [
+        "Giá dầu thô",
+        "Sản lượng nhà máy lọc dầu và mùa du lịch hè",
+        "Tồn kho và quy định"
+      ],
+      "uses": [
+        "Nhiên liệu xe cộ"
+      ]
+    },
+    "heating-oil": {
+      "about": "Hợp đồng tương lai dầu sưởi theo dõi giá dầu diesel và nhiên liệu sưởi bán buôn, tính bằng đô la Mỹ theo gallon.",
+      "drivers": [
+        "Giá dầu thô",
+        "Thời tiết mùa đông",
+        "Nhu cầu diesel từ xe tải và công nghiệp"
+      ],
+      "uses": [
+        "Sưởi ấm gia đình",
+        "Nhiên liệu diesel"
+      ]
+    },
+    "wheat": {
+      "about": "Lúa mì là một trong những loại ngũ cốc lương thực chính của thế giới. Giá được niêm yết theo bushel trên sàn Chicago.",
+      "drivers": [
+        "Thời tiết tại các vùng trồng chính",
+        "Xuất khẩu từ Nga, Ukraine, Mỹ và EU",
+        "Tồn kho, giá năng lượng và đồng đô la Mỹ"
+      ],
+      "uses": [
+        "Bánh mì, mì ống và bột mì",
+        "Thức ăn chăn nuôi"
+      ]
+    },
+    "corn": {
+      "about": "Ngô là loại ngũ cốc lương thực và thức ăn chăn nuôi quan trọng, cũng là nguồn sản xuất ethanol. Giá được niêm yết theo bushel trên sàn Chicago.",
+      "drivers": [
+        "Vụ thu hoạch tại Mỹ và Brazil",
+        "Nhu cầu ethanol và thức ăn chăn nuôi",
+        "Thời tiết và xuất khẩu"
+      ],
+      "uses": [
+        "Thức ăn chăn nuôi",
+        "Nhiên liệu ethanol",
+        "Thực phẩm và siro"
+      ]
+    },
+    "soybeans": {
+      "about": "Đậu nành được chế biến thành dầu và khô đậu. Giá được niêm yết theo bushel trên sàn Chicago.",
+      "drivers": [
+        "Vụ mùa tại Mỹ, Brazil và Argentina",
+        "Nhu cầu nhập khẩu của Trung Quốc",
+        "Chính sách nhiên liệu sinh học"
+      ],
+      "uses": [
+        "Dầu ăn",
+        "Thức ăn chăn nuôi",
+        "Dầu diesel sinh học"
+      ]
+    },
+    "rice": {
+      "about": "Thóc là lương thực chính của hàng tỷ người. Giá được niêm yết theo cwt trên sàn Chicago.",
+      "drivers": [
+        "Điều kiện gió mùa và thu hoạch tại châu Á",
+        "Quy định xuất khẩu của Ấn Độ, Thái Lan và Việt Nam",
+        "Tồn kho và giá lương thực"
+      ],
+      "uses": [
+        "Lương thực"
+      ]
+    },
+    "sugar": {
+      "about": "Hợp đồng tương lai đường thô theo dõi giá đường thế giới, được niêm yết bằng đô la Mỹ theo pound.",
+      "drivers": [
+        "Vụ mía tại Brazil và Ấn Độ",
+        "Nhu cầu ethanol tại Brazil",
+        "Thời tiết và tỷ giá"
+      ],
+      "uses": [
+        "Thực phẩm và đồ uống",
+        "Ethanol"
+      ]
+    },
+    "coffee": {
+      "about": "Hợp đồng tương lai cà phê Arabica theo dõi giá hạt cà phê thế giới, được niêm yết bằng đô la Mỹ theo pound.",
+      "drivers": [
+        "Thời tiết tại Brazil và Colombia",
+        "Tồn kho và xuất khẩu",
+        "Tỷ giá và nhu cầu"
+      ],
+      "uses": [
+        "Đồ uống cà phê"
+      ]
+    },
+    "cocoa": {
+      "about": "Hợp đồng tương lai ca cao theo dõi giá hạt ca cao, được niêm yết bằng đô la Mỹ theo tấn.",
+      "drivers": [
+        "Vụ thu hoạch tại Bờ Biển Ngà và Ghana",
+        "Dịch bệnh và thời tiết",
+        "Nhu cầu sô-cô-la"
+      ],
+      "uses": [
+        "Sô-cô-la và kẹo",
+        "Mỹ phẩm"
+      ]
+    },
+    "cotton": {
+      "about": "Hợp đồng tương lai bông theo dõi giá bông thô trên thế giới, được niêm yết bằng đô la Mỹ theo pound.",
+      "drivers": [
+        "Thời tiết tại Mỹ, Ấn Độ và Trung Quốc",
+        "Nhu cầu dệt may",
+        "Giá dầu và tỷ giá"
+      ],
+      "uses": [
+        "Quần áo và hàng dệt"
+      ]
+    },
+    "bitcoin": {
+      "about": "Bitcoin là loại tiền số đầu tiên và lớn nhất. Đồng tiền này giao dịch suốt ngày đêm trên các sàn và nguồn cung được giới hạn ở 21 triệu đồng.",
+      "drivers": [
+        "Nhu cầu nhà đầu tư và dòng tiền vào quỹ ETF",
+        "Lãi suất và mức độ chấp nhận rủi ro",
+        "Quy định và tin tức"
+      ]
+    },
+    "ethereum": {
+      "about": "Ethereum là blockchain dành cho hợp đồng thông minh và ứng dụng, còn đồng coin của nó là ether, đứng thứ hai về quy mô trong các loại tiền số.",
+      "drivers": [
+        "Mức sử dụng các ứng dụng trên Ethereum",
+        "Nâng cấp mạng và phí giao dịch",
+        "Tâm lý thị trường"
+      ]
+    },
+    "bnb": {
+      "about": "BNB là đồng coin của BNB Chain và hệ sinh thái sàn giao dịch Binance.",
+      "drivers": [
+        "Hoạt động và phí của sàn giao dịch",
+        "Đốt token",
+        "Quy định"
+      ]
+    },
+    "xrp": {
+      "about": "XRP là loại tiền số được dùng để chuyển tiền quốc tế nhanh trên XRP Ledger.",
+      "drivers": [
+        "Tin tức về tòa án và quy định",
+        "Hợp tác với ngân hàng và đơn vị thanh toán",
+        "Tâm lý thị trường"
+      ]
+    },
+    "solana": {
+      "about": "Solana là blockchain nhanh dành cho ứng dụng và thanh toán, còn SOL là đồng coin của nó.",
+      "drivers": [
+        "Hoạt động của ứng dụng và token",
+        "Độ ổn định của mạng",
+        "Tâm lý thị trường"
+      ]
+    },
+    "cardano": {
+      "about": "Cardano là blockchain theo cơ chế proof-of-stake, còn ADA là đồng coin của nó.",
+      "drivers": [
+        "Tiến độ phát triển",
+        "Staking",
+        "Tâm lý thị trường"
+      ]
+    },
+    "dogecoin": {
+      "about": "Dogecoin bắt đầu như một đồng coin đùa vui và đã trở thành một trong những loại tiền số giao dịch nhiều nhất.",
+      "drivers": [
+        "Sự chú ý trên mạng xã hội",
+        "Tâm lý thị trường",
+        "Mức độ chấp nhận thanh toán"
+      ]
+    },
+    "tron": {
+      "about": "TRON là blockchain được dùng rộng rãi để chuyển stablecoin, còn TRX là đồng coin của nó.",
+      "drivers": [
+        "Hoạt động chuyển stablecoin",
+        "Phí mạng",
+        "Tâm lý thị trường"
+      ]
+    },
+    "polkadot": {
+      "about": "Polkadot kết nối nhiều blockchain với nhau, còn DOT là đồng coin của nó.",
+      "drivers": [
+        "Phát triển mạng lưới",
+        "Staking",
+        "Tâm lý thị trường"
+      ]
+    },
+    "chainlink": {
+      "about": "Chainlink cung cấp dữ liệu thế giới thực cho blockchain, còn LINK là đồng coin của nó.",
+      "drivers": [
+        "Mức sử dụng bởi các ứng dụng khác",
+        "Quan hệ đối tác",
+        "Tâm lý thị trường"
+      ]
+    },
+    "litecoin": {
+      "about": "Litecoin là một trong những loại tiền số lâu đời nhất, được tạo ra để thanh toán nhanh hơn Bitcoin.",
+      "drivers": [
+        "Giá Bitcoin",
+        "Mức độ chấp nhận thanh toán",
+        "Tâm lý thị trường"
+      ]
+    },
+    "avalanche": {
+      "about": "Avalanche là nền tảng blockchain nhanh, còn AVAX là đồng coin của nó.",
+      "drivers": [
+        "Hoạt động của ứng dụng",
+        "Nâng cấp mạng",
+        "Tâm lý thị trường"
+      ]
+    },
+    "sp500": {
+      "about": "S&P 500 theo dõi 500 công ty lớn nhất của Mỹ và là thước đo chính của thị trường chứng khoán Mỹ.",
+      "drivers": [
+        "Lợi nhuận của công ty",
+        "Lãi suất và lạm phát",
+        "Tin tức kinh tế và chính trị"
+      ]
+    },
+    "nasdaq": {
+      "about": "Nasdaq Composite theo dõi hàng nghìn cổ phiếu niêm yết trên Nasdaq, với tỷ trọng lớn của các công ty công nghệ.",
+      "drivers": [
+        "Lợi nhuận của công ty",
+        "Lãi suất và lạm phát",
+        "Tin tức kinh tế và chính trị"
+      ]
+    },
+    "dow-jones": {
+      "about": "Dow Jones Industrial Average theo dõi 30 công ty lớn của Mỹ.",
+      "drivers": [
+        "Lợi nhuận của công ty",
+        "Lãi suất và lạm phát",
+        "Tin tức kinh tế và chính trị"
+      ]
+    },
+    "ftse-100": {
+      "about": "FTSE 100 theo dõi 100 công ty lớn nhất niêm yết tại London.",
+      "drivers": [
+        "Lợi nhuận của công ty",
+        "Lãi suất và lạm phát",
+        "Tin tức kinh tế và chính trị"
+      ]
+    },
+    "dax": {
+      "about": "DAX theo dõi 40 công ty lớn của Đức niêm yết tại Frankfurt.",
+      "drivers": [
+        "Lợi nhuận của công ty",
+        "Lãi suất và lạm phát",
+        "Tin tức kinh tế và chính trị"
+      ]
+    },
+    "cac-40": {
+      "about": "CAC 40 theo dõi 40 công ty lớn niêm yết tại Paris.",
+      "drivers": [
+        "Lợi nhuận của công ty",
+        "Lãi suất và lạm phát",
+        "Tin tức kinh tế và chính trị"
+      ]
+    },
+    "nikkei-225": {
+      "about": "Nikkei 225 theo dõi 225 công ty lớn niêm yết tại Tokyo.",
+      "drivers": [
+        "Lợi nhuận của công ty",
+        "Lãi suất và lạm phát",
+        "Tin tức kinh tế và chính trị"
+      ]
+    },
+    "hang-seng": {
+      "about": "Hang Seng Index theo dõi các công ty lớn nhất niêm yết tại Hong Kong.",
+      "drivers": [
+        "Lợi nhuận của công ty",
+        "Lãi suất và lạm phát",
+        "Tin tức kinh tế và chính trị"
+      ]
+    },
+    "shanghai": {
+      "about": "Shanghai Composite theo dõi tất cả cổ phiếu niêm yết trên Sở Giao dịch Chứng khoán Thượng Hải.",
+      "drivers": [
+        "Lợi nhuận của công ty",
+        "Lãi suất và lạm phát",
+        "Tin tức kinh tế và chính trị"
+      ]
+    },
+    "nifty-50": {
+      "about": "Nifty 50 theo dõi 50 công ty lớn trên Sàn Giao dịch Chứng khoán Quốc gia Ấn Độ.",
+      "drivers": [
+        "Lợi nhuận của công ty",
+        "Lãi suất và lạm phát",
+        "Tin tức kinh tế và chính trị"
+      ]
+    },
+    "sensex": {
+      "about": "Sensex theo dõi 30 công ty lớn trên Sở Giao dịch Chứng khoán Bombay.",
+      "drivers": [
+        "Lợi nhuận của công ty",
+        "Lãi suất và lạm phát",
+        "Tin tức kinh tế và chính trị"
+      ]
+    },
+    "egx30": {
+      "about": "EGX 30 theo dõi 30 công ty giao dịch sôi động nhất trên Sàn Giao dịch Ai Cập.",
+      "drivers": [
+        "Lợi nhuận của công ty",
+        "Lãi suất và lạm phát",
+        "Tin tức kinh tế và chính trị"
+      ]
+    },
+    "tasi": {
+      "about": "Tadawul All Share Index theo dõi tất cả công ty niêm yết trên sàn chứng khoán Saudi Arabia.",
+      "drivers": [
+        "Lợi nhuận của công ty",
+        "Lãi suất và lạm phát",
+        "Tin tức kinh tế và chính trị"
+      ]
+    },
+    "bist-100": {
+      "about": "BIST 100 theo dõi 100 công ty lớn nhất trên Sàn Istanbul (Borsa Istanbul).",
+      "drivers": [
+        "Lợi nhuận của công ty",
+        "Lãi suất và lạm phát",
+        "Tin tức kinh tế và chính trị"
+      ]
+    },
+    "bovespa": {
+      "about": "Bovespa theo dõi các công ty chính trên Sàn B3 của Brazil.",
+      "drivers": [
+        "Lợi nhuận của công ty",
+        "Lãi suất và lạm phát",
+        "Tin tức kinh tế và chính trị"
+      ]
+    },
+    "asx-200": {
+      "about": "ASX 200 theo dõi 200 công ty lớn nhất trên sàn chứng khoán Australia.",
+      "drivers": [
+        "Lợi nhuận của công ty",
+        "Lãi suất và lạm phát",
+        "Tin tức kinh tế và chính trị"
+      ]
+    },
+    "tsx": {
+      "about": "S&P/TSX Composite theo dõi các công ty chính trên Sàn Toronto.",
+      "drivers": [
+        "Lợi nhuận của công ty",
+        "Lãi suất và lạm phát",
+        "Tin tức kinh tế và chính trị"
+      ]
+    },
+    "kospi": {
+      "about": "KOSPI theo dõi tất cả cổ phiếu phổ thông niêm yết trên Sàn Hàn Quốc.",
+      "drivers": [
+        "Lợi nhuận của công ty",
+        "Lãi suất và lạm phát",
+        "Tin tức kinh tế và chính trị"
+      ]
+    },
+    "euro-stoxx-50": {
+      "about": "Euro Stoxx 50 theo dõi 50 công ty lớn của khu vực đồng euro.",
+      "drivers": [
+        "Lợi nhuận của công ty",
+        "Lãi suất và lạm phát",
+        "Tin tức kinh tế và chính trị"
+      ]
+    }
   }
- }
 }
