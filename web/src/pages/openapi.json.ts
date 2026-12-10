@@ -37,8 +37,8 @@ export function GET() {
       "/v1/plans": { get: { summary: "Plans and limits (no key needed)", security: [], responses: { "200": { description: "OK", content: { "application/json": { schema: { $ref: "#/components/schemas/Plans" } } } } } } },
       "/api/overview": { get: { summary: "Free keyless overview used by the website itself (all assets, USD)", security: [], responses: { "200": { description: "OK", content: { "application/json": { schema: { $ref: "#/components/schemas/Overview" } } } } } } },
       "/api/rates": { get: { summary: "Free keyless currency rates against USD", security: [], responses: { "200": { description: "OK", content: { "application/json": { schema: { $ref: "#/components/schemas/Rates" } } } } } } },
-      "/api/freshness": { get: { summary: "Free keyless per-symbol source and data age (transparency)", security: [], responses: { "200": { description: "OK" } } } },
-      "/api/sources": { get: { summary: "Free keyless per-asset source attribution registry (Phase 5 §5.3): primary/backup source, licensing, update frequency, transformation, conversion and rounding rules, missing-data behaviour", security: [], responses: { "200": { description: "OK" } } } },
+      "/api/freshness": { get: { summary: "Free keyless per-symbol data age and freshness (transparency)", security: [], responses: { "200": { description: "OK" } } } },
+      "/api/sources": { get: { summary: "Free keyless per-asset Radar Price registry: update frequency, transformation, conversion and rounding rules, missing-data behaviour", security: [], responses: { "200": { description: "OK" } } } },
     },
   };
   return new Response(JSON.stringify(spec, null, 1), { headers: { "Content-Type": "application/json" } });
