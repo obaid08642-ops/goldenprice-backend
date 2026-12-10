@@ -148,17 +148,39 @@ if (page) {
   };
   function stampChip() {
     const chip = page!.querySelector("[data-updated]");
-    if (chip && stampMs()) chip.textContent = boot.ui.updated;
+    if (chip && stampMs() && !chip.querySelector(".livedot")) {
+      chip.textContent = "";
+      const dot = document.createElement("i");
+      dot.className = "livedot";
+      dot.setAttribute("aria-hidden", "true");
+      chip.append(dot, document.createTextNode(boot.ui.updated));
+    }
   }
 
-  // ---- poll progress (F6): a thin bar under the hero fills across the 60 s
+  // ---- poll cadence by asset class (owner order 2026-12-10) ----
+  // Fast classes poll every 15 s; slow classes every 15 min. The interval
+  // is a ceiling on staleness, never a promise of new data: the backend
+  // refreshes gold/silver/crypto every 210 s (BTC/ETH stream at 15 s),
+  // catalog Yahoo feeds every 15 min, industrial scrapes every 3 h and FX
+  // hourly — and the hero flash/dot below fire ONLY when a poll returns a
+  // genuinely different price. Unchanged polls revalidate to a 304
+  // (strong ETag) and skip the repaint entirely, so the fast cadence
+  // costs headers, not bandwidth (Render meters bytes, not requests).
+  const FAST_KINDS = new Set(["precious", "industrial", "energy", "crypto", "stock", "index"]);
+  const POLL_MS = boot.view === "rates" || boot.view === "calc" ? 300_000
+    : boot.view === "asset" && !FAST_KINDS.has(asset.kind) ? 900_000
+    : boot.view === "asset" ? 15_000
+    : 30_000; // home / markets / compare show fast classes in the ticker
+  let pollDelay = POLL_MS; // grows on consecutive failures (backoff below)
+
+  // ---- poll progress (F6): a thin bar under the hero fills across the
   // poll interval and resets whenever a poll completes. It visualises the
   // refresh cycle only; it never touches the displayed values. Pauses while
   // the tab is hidden.
   let pollElapsed = 0;
   const paintPollBar = () => {
     const fill = document.querySelector("#pollbar i") as HTMLElement | null;
-    if (fill) fill.style.width = `${Math.min(100, (pollElapsed / 60_000) * 100)}%`;
+    if (fill) fill.style.width = `${Math.min(100, (pollElapsed / pollDelay) * 100)}%`;
   };
 
   // ---- watchlist (F3): localStorage rp_watch = array of symbols. The star
@@ -293,14 +315,38 @@ if (page) {
     } catch { /* no video post: the slots stay hidden */ }
   })();
 
-  async function load() {
+  let ratesAt = 0; // FX table refreshes hourly upstream; refetch at most every 5 min
+  let liteAt = 0; // last full lite resync (delta polls in between)
+  let chartAt = 0;
+  async function load(): Promise<boolean> {
     // F6: remember the hero price so a REAL change can flash after the paint.
     // The displayed value itself only ever changes here, from poll data.
     const prevPrice = data?.items?.[asset.sym]?.price;
+    const prevUpdated = data?.updated;
     try {
-      const [o, r] = await Promise.all([fetch(`${boot.api}/api/overview`).then((x) => x.json()), fetch(`${boot.api}/api/rates`).then((x) => x.json())]);
-      if (o?.items && r?.rates) {
-        data = { items: o.items, rates: r.rates, live: true, updated: o.updated || undefined }; updatedAt = o.updated || Date.now(); paint(); drawChart();
+      const lite = !!data; // first load full (perf/52w for stats), polls lite-merged
+      const wantRates = !data || Date.now() - ratesAt > 300_000;
+      // Delta polls (only moved symbols) with a full lite resync every
+      // 5 min; `since` is the previous payload's change timestamp.
+      const delta = lite && prevUpdated && Date.now() - liteAt < 300_000;
+      if (lite && !delta) liteAt = Date.now();
+      const [o, r] = await Promise.all([
+        fetch(`${boot.api}/api/overview${lite ? `?lite=1${delta ? `&since=${prevUpdated}` : ""}` : ""}`, { cache: "no-cache" }).then((x) => x.json()),
+        wantRates ? fetch(`${boot.api}/api/rates`, { cache: "no-cache" }).then((x) => x.json()) : Promise.resolve(null),
+      ]);
+      if (r?.rates) ratesAt = Date.now();
+      if (o?.items && (r?.rates || data?.rates)) {
+        const items = lite
+          ? { ...data!.items, ...Object.fromEntries(Object.entries(o.items).map(([sym, it]: [string, any]) => [sym, { ...data!.items[sym], ...it }])) }
+          : o.items;
+        data = { items, rates: r?.rates || data!.rates, live: true, updated: o.updated || undefined }; updatedAt = o.updated || Date.now();
+        // Backend only moves `updated` when prices actually change; an
+        // unchanged poll (the common case at 15 s) skips repaint + chart.
+        const changed = o.updated !== prevUpdated;
+        if (changed || !prevUpdated) {
+          paint();
+          if (Date.now() - chartAt > 60_000) { chartAt = Date.now(); drawChart(); }
+        }
         // App-shell splash (Base.astro #rp-splash): the first live paint is on
         // screen — signal the overlay to fade out. Fires once per page load.
         if (!(window as any).__rpBooted) { (window as any).__rpBooted = true; window.dispatchEvent(new Event("rp:boot")); }
@@ -312,7 +358,13 @@ if (page) {
             setTimeout(() => el.classList.remove("bump"), 260);
             setTimeout(() => el.classList.remove("flash-up", "flash-dn"), 1000);
           }
+          // Live dot pulses only here — a real price change, never on a
+          // timer. No invented ticks.
+          const dot = page!.querySelector(".livedot") as HTMLElement | null;
+          if (dot) { dot.classList.remove("pulse"); void dot.offsetWidth; dot.classList.add("pulse"); }
         }
+        pollElapsed = 0; paintPollBar();
+        return true;
       }
     } catch { /* keep the server-rendered numbers; never blank a chart that
       already drew — on a flaky mobile connection the first poll often fails
@@ -320,6 +372,7 @@ if (page) {
       the undrawn chart box either: its height is reserved at first paint,
       and removing it after a failed poll shifted the whole page (§1.9). */ }
     pollElapsed = 0; paintPollBar();
+    return false;
   }
 
   // ---- converter (rates page) ----
@@ -893,7 +946,20 @@ if (page) {
     if (bootStarted) return;
     bootStarted = true;
     loadDicts().then(async () => { await load(); loadHistory(); });
-    setInterval(load, 60_000);
+    // Poll scheduler: timeout chain (not setInterval) so a slow response
+    // never overlaps the next poll; hidden tabs do not poll at all and
+    // catch up immediately on return; consecutive failures back off
+    // ×2 up to 5 min, resetting on the first success.
+    let pollTimer: ReturnType<typeof setTimeout> | undefined;
+    const schedule = () => { clearTimeout(pollTimer); pollTimer = setTimeout(tick, pollDelay); };
+    const tick = async () => {
+      if (document.hidden) { schedule(); return; }
+      const ok = await load();
+      pollDelay = ok ? POLL_MS : Math.min(pollDelay * 2, 300_000);
+      schedule();
+    };
+    schedule();
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { pollDelay = POLL_MS; tick(); } });
   };
   try {
     let lcpTimer: ReturnType<typeof setTimeout> | undefined;

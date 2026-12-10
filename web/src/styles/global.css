@@ -38,7 +38,13 @@ a{color:inherit;text-decoration:none}
 @keyframes pflash-up{0%{background:color-mix(in srgb,var(--up) 22%,transparent)}100%{background:transparent}}
 @keyframes pflash-dn{0%{background:color-mix(in srgb,var(--dn) 22%,transparent)}100%{background:transparent}}
 .p.bump{transform:scale(1.012)}
-/* 60 s poll progress: fills between polls, reset by live.ts on each poll */
+/* live dot in the Updated chip: steady by default, one pulse only when a
+   poll returns a genuinely different price (live.ts adds .pulse) */
+.livedot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--up);margin-inline-end:6px;vertical-align:baseline}
+.livedot.pulse{animation:ldpulse 1s ease}
+@keyframes ldpulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--up) 55%,transparent)}100%{box-shadow:0 0 0 9px transparent}}
+@media (prefers-reduced-motion:reduce){.livedot.pulse,.p.flash-up,.p.flash-dn{animation:none}.p.bump{transform:none}}
+/* poll progress: fills between polls, reset by live.ts on each poll */
 .pollbar{height:3px;border-radius:99px;background:color-mix(in srgb,var(--acc) 18%,transparent);overflow:hidden;margin-top:10px}
 .pollbar i{display:block;height:100%;width:0;background:var(--acc);border-radius:99px}
 /* watchlist star + alert bell on the asset hero: their own action row in
