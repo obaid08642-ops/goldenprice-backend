@@ -59,7 +59,7 @@ const printedNumbers = (q) => { const toks = q.match(/(?<![0-9])[0-9]{1,3}(?:[ \
 const gallonIn = (q, v, x) => { const litres = GALLON_LITRES[x.quoted_unit]; if (!litres) return false; const word = x.quoted_unit === "imperial_gallon" ? /(?<![A-Za-zÀ-ÿ])(gallons?|IG)(?![A-Za-zÀ-ÿ])/ : /(?<![A-Za-zÀ-ÿ])(gal[oó]n(es)?|gallons?)(?![A-Za-zÀ-ÿ])/i; if (!word.test(q)) return false; const dec = String(v).includes(".") ? String(v).split(".")[1].length : 0; const tol = 0.5 * 10 ** -dec + 1e-9; return printedNumbers(q).some((n) => Math.abs(n / litres - v) <= tol); };
 for (const [cc, e] of Object.entries(data)) {
   if (!/^[A-Z]{2}$/.test(cc)) { errs.push(`${cc}: bad country code`); continue; }
-  for (const k of ["fuel", "electricity"]) {
+  for (const k of ["fuel", "electricity", "gas"]) {
     const x = e[k]; if (!x) continue;
     const when = x.date || x.period;
     if (!/^https:\/\//.test(x.url || "") || BLOCK.test(x.url)) errs.push(`${cc}.${k}: url must be an official https page (not an aggregator): ${x.url}`);
@@ -70,10 +70,13 @@ for (const [cc, e] of Object.entries(data)) {
     if (x.subunit != null && x.subunit !== 1000 && x.subunit !== 100) errs.push(`${cc}.${k}: subunit must be 100 or 1000 when declared`);
     if (x.floor_exception != null && x.floor_exception !== "administered") errs.push(`${cc}.${k}: floor_exception must be "administered" when declared`);
     if (x.quoted_unit != null && (k !== "fuel" || !GALLON_LITRES[x.quoted_unit])) errs.push(`${cc}.${k}: quoted_unit must be "us_gallon" or "imperial_gallon" on a fuel row when declared`);
-    if (!/^\d{4}-\d{2}(-\d{2})?/.test(when || "") || days(when.length === 7 ? when + "-28" : when) > 550 || days(when.length === 7 ? when + "-28" : when) < -2) errs.push(`${cc}.${k}: date must be within the last 18 months`);
+    const sem = /^(\d{4})-S([12])$/.exec(when || ""); // Eurostat semester periods (2026-S1)
+    const whenDay = sem ? `${sem[1]}-${sem[2] === "1" ? "06-30" : "12-31"}` : when && when.length === 7 ? when + "-28" : when;
+    if (!sem && !/^\d{4}-\d{2}(-\d{2})?/.test(when || "") || days(whenDay) > 550 || days(whenDay) < -2) errs.push(`${cc}.${k}: date must be within the last 18 months`);
+    if (x.basis != null && (typeof x.basis !== "string" || x.basis.length < 10)) errs.push(`${cc}.${k}: basis declaration must be a real sentence when present`);
     if (!fx.rates[x.cur] && x.cur !== "USD") errs.push(`${cc}.${k}: unknown currency ${x.cur}`);
     if (k === "fuel") for (const f of ["petrol95", "diesel", "lpg"]) if (x[f] != null) { const u = usd(x[f], x.cur); const subFloor = u > 0 && u <= 0.05 && x.floor_exception === "administered"; if (!((u > 0.05 || subFloor) && u < 4)) errs.push(`${cc}.fuel.${f}: ${x[f]} ${x.cur}/litre = ${u.toFixed(2)} USD is implausible (per litre, not per gallon)`); }
-    if (k === "electricity") { const u = usd(x.kwh, x.cur); if (!(u > 0.005 && u < 1)) errs.push(`${cc}.electricity: ${x.kwh} ${x.cur}/kWh = ${u.toFixed(3)} USD is implausible`); }
+    if (k === "electricity" || k === "gas") { const u = usd(x.kwh, x.cur); if (!(u > 0.005 && u < 1)) errs.push(`${cc}.${k}: ${x.kwh} ${x.cur}/kWh = ${u.toFixed(3)} USD is implausible`); }
   }
 }
 console.log(errs.length ? "FAIL\n" + errs.join("\n") : `OK (${Object.keys(data).length} countries)`); process.exit(errs.length ? 1 : 0);
