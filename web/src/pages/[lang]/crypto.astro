@@ -106,9 +106,11 @@ const chips = rows.slice(0, 12).map((r) => ({ text: `${r.name} ${kwOf(lang, "pri
             <div class="fv n" data-price={r.a.sym}>${fmtP(r.price)}</div>
             <div class="fl n"><span data-chg={r.a.sym} class={r.change == null ? "" : r.change >= 0 ? "up" : "dn"}>{pct(lang, r.change)}</span> 24h{local !== "USD" && r.localPrice != null && <> · <span data-local={r.a.sym}>{fmtP(r.localPrice)} {local}</span></>}</div>
             <p class="cb-sent">{r.sentence}</p>
+            <div class="cb-trade" data-trade-btn={r.a.sym} hidden></div>
           </div>
         ))}
       </div>
+      <div class="cb-trade-disc" id="cb-trade-disc" hidden></div>
     </section>
     <section class="card">
       <h2>{t(lang, "related_title")}</h2>
@@ -182,5 +184,44 @@ const chips = rows.slice(0, 12).map((r) => ({ text: `${r.name} ${kwOf(lang, "pri
     .fxconv-swap{flex:0 0 auto;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--accbg);color:var(--fg);font-size:19px;cursor:pointer}
     .fxconv-out{margin-top:12px;font-size:19px;font-weight:700}
     .cb-sent{color:var(--mut);font-size:13px;line-height:1.55;margin:8px 0 0}
+    .cb-trade{margin-top:10px}.cb-trade-a{display:inline-block;background:#141d33;color:#d0f010;font-weight:700;font-size:13px;padding:7px 16px;border-radius:999px;text-decoration:none}
+    .cb-trade-disc{margin-top:10px;font-size:12px;opacity:.72;text-align:center}
   </style>
+  <script is:inline define:vars={{ lang }}>
+    // TradingView trade button on every coin card, driven by the same
+    // owner-managed partner config as PartnerCard (/api/partners):
+    // renders only when TradingView is enabled with a real link.
+    // Disclosure renders once under the grid, adjacent to the buttons.
+    // Links carry rel="sponsored nofollow noopener"; clicks fire GA4
+    // partner_click. DOM API only (check-links false-positive lesson).
+    (() => {
+      const page = document.getElementById("page");
+      const api = page && page.dataset.api;
+      if (!api) return;
+      fetch(api + "/api/partners", { credentials: "omit" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((cfg) => {
+          const tv = cfg && cfg.enabled && cfg.partners ? cfg.partners.tradingview : null;
+          if (!tv || !tv.link) return;
+          const ar = lang === "ar";
+          document.querySelectorAll("[data-trade-btn]").forEach((el) => {
+            const a = document.createElement("a");
+            a.className = "cb-trade-a";
+            a.href = tv.link;
+            a.target = "_blank";
+            a.rel = "sponsored nofollow noopener";
+            a.textContent = ar ? tv.ctaAr : tv.ctaEn;
+            a.addEventListener("click", () => {
+              try { window.gtag && gtag("event", "partner_click", { partner: "tradingview", slot: "crypto-board-card", page_type: "crypto", symbol: el.dataset.tradeBtn }); } catch {}
+              try { navigator.sendBeacon(api + "/api/partners/click", JSON.stringify({ partner: "tradingview", slot: "crypto-board-card", pageType: "crypto" })); } catch {}
+            });
+            el.replaceChildren(a);
+            el.hidden = false;
+          });
+          const disc = document.getElementById("cb-trade-disc");
+          if (disc) { disc.textContent = ar ? cfg.disclosure.ar : cfg.disclosure.en; disc.hidden = false; }
+        })
+        .catch(() => {});
+    })();
+  </script>
 </Base>
