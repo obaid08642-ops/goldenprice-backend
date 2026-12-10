@@ -1,11 +1,143 @@
-// db.js - Neon Postgres storage for price history (optional: no-op without DATABASE_URL)
+// db.js - Postgres storage for price history (optional: no-op without DATABASE_URL)
+//
+// Touch cadence (db-cadence.js): periodic reads are served from aligned
+// in-memory snapshots and periodic writes are batched, so background work
+// touches the database in one window every 15 minutes instead of every
+// 60 s / 5 min. User-driven operations (creating an alert, admin actions,
+// history/chart cache misses) still touch it immediately. Local mutations
+// update or invalidate their snapshot at once, so nothing a user just did
+// is hidden by a cache. DB_CADENCE_WINDOW_MIN=1 is the rollback lever.
 import { neon } from "@neondatabase/serverless";
 import crypto from "node:crypto";
+import { CadenceCache, KeyedCadenceCache, WindowFlusher, TouchTracker, aggregateTicks, mergeQueuedTicks, applyQueuedDaily, cuModel, windowMsFromEnv } from "./db-cadence.js";
 
 const URL = process.env.DATABASE_URL || "";
-const sql = URL ? neon(URL) : null;
-export const dbEnabled = !!sql;
+const rawSql = URL ? neon(URL) : null;
+export const dbEnabled = !!rawSql;
+export const DB_WINDOW_MS = windowMsFromEnv();
+
+// Every SQL call through this wrapper is counted for /api/health. (A nested
+// sql`` fragment built as a parameter also counts; that only happens on
+// rare admin paths and slightly overstates touches there.)
+const touchTracker = new TouchTracker();
+function sqlFn(...args) { touchTracker.record(); return rawSql(...args); }
+if (rawSql) {
+  for (const k of Object.keys(rawSql)) {
+    const v = rawSql[k];
+    sqlFn[k] = typeof v === "function" ? (...a) => { touchTracker.record(); return v.apply(rawSql, a); } : v;
+  }
+}
+const sql = rawSql ? sqlFn : null;
 export { sql };
+
+// ---- batched writes: ticks (+daily OHLC), page hits, API hits ----
+const MAX_QUEUED_TICKS = 20000;
+const MAX_QUEUED_HIT_KEYS = 10000;
+const tickQueue = []; // {symbol, price, src, ts}
+const hitQueue = new Map(); // key -> {day,path,ref,country,device,lang,hits,queuedAt}
+const apiHitQueue = new Map(); // key -> {day,clientId,hits,queuedAt}
+let droppedTicks = 0, droppedHits = 0;
+const flusher = new WindowFlusher({ windowMs: DB_WINDOW_MS });
+flusher.register("ticks", { size: () => tickQueue.length, oldestAt: () => tickQueue[0]?.ts || 0, flush: flushTicks });
+flusher.register("pageHits", { size: () => hitQueue.size, oldestAt: () => hitQueue.values().next().value?.queuedAt || 0, flush: flushHits });
+flusher.register("apiHits", { size: () => apiHitQueue.size, oldestAt: () => apiHitQueue.values().next().value?.queuedAt || 0, flush: flushApiHits });
+
+export async function flushDbBatches(reason = "manual") {
+  if (!sql) return 0;
+  return flusher.flushNow(reason);
+}
+
+// API hits still queued in memory; requireKey adds these to the persisted
+// totals when it re-bases its in-memory counters, so batching can never
+// undercount a client's usage.
+export function pendingApiHits(clientId, sinceDay = "") {
+  let n = 0;
+  for (const r of apiHitQueue.values()) if (r.clientId === clientId && r.day >= sinceDay) n += r.hits;
+  return n;
+}
+
+async function flushTicks() {
+  const batch = tickQueue.splice(0, tickQueue.length);
+  if (!batch.length) return 0;
+  const daily = aggregateTicks(batch);
+  try {
+    // One statement: raw ticks and their daily-OHLC fold land atomically,
+    // so a retry after a failure can never double-insert the ticks.
+    await sql`WITH t AS (
+        INSERT INTO price_ticks (symbol, ts, price, src)
+        SELECT sym, ts, price, src FROM unnest(
+          ${batch.map((x) => x.symbol)}::text[], ${batch.map((x) => new Date(x.ts).toISOString())}::timestamptz[],
+          ${batch.map((x) => x.price)}::float8[], ${batch.map((x) => x.src || "")}::text[]
+        ) AS u(sym, ts, price, src) RETURNING 1)
+      INSERT INTO price_daily (symbol, day, open, high, low, close, n, src)
+      SELECT sym, day, o, h, l, c, n, src FROM unnest(
+        ${daily.map((x) => x.symbol)}::text[], ${daily.map((x) => x.day)}::date[],
+        ${daily.map((x) => x.open)}::float8[], ${daily.map((x) => x.high)}::float8[],
+        ${daily.map((x) => x.low)}::float8[], ${daily.map((x) => x.close)}::float8[],
+        ${daily.map((x) => x.n)}::int[], ${daily.map((x) => x.src || "")}::text[]
+      ) AS u(sym, day, o, h, l, c, n, src)
+      ON CONFLICT (symbol, day) DO UPDATE SET
+        high = GREATEST(price_daily.high, EXCLUDED.high),
+        low = LEAST(price_daily.low, EXCLUDED.low),
+        close = EXCLUDED.close, n = price_daily.n + EXCLUDED.n, src = EXCLUDED.src`;
+    return batch.length;
+  } catch (e) {
+    tickQueue.unshift(...batch);
+    if (tickQueue.length > MAX_QUEUED_TICKS) {
+      droppedTicks += tickQueue.length - MAX_QUEUED_TICKS;
+      tickQueue.splice(0, tickQueue.length - MAX_QUEUED_TICKS);
+    }
+    throw e;
+  }
+}
+
+async function flushHits() {
+  const batch = [...hitQueue.values()];
+  if (!batch.length) return 0;
+  hitQueue.clear();
+  try {
+    await sql`INSERT INTO page_hits (day, path, ref, country, device, lang, hits)
+      SELECT day, path, ref, country, device, lang, hits FROM unnest(
+        ${batch.map((x) => x.day)}::date[], ${batch.map((x) => x.path)}::text[],
+        ${batch.map((x) => x.ref)}::text[], ${batch.map((x) => x.country)}::text[],
+        ${batch.map((x) => x.device)}::text[], ${batch.map((x) => x.lang)}::text[],
+        ${batch.map((x) => x.hits)}::int[]
+      ) AS u(day, path, ref, country, device, lang, hits)
+      ON CONFLICT (day, path, ref, country, device, lang)
+      DO UPDATE SET hits = page_hits.hits + EXCLUDED.hits`;
+    return batch.reduce((sum, x) => sum + x.hits, 0);
+  } catch (e) {
+    for (const r of batch) mergeHit(r);
+    throw e;
+  }
+}
+function mergeHit(r) {
+  const key = [r.day, r.path, r.ref, r.country, r.device, r.lang].join("\u0000");
+  const cur = hitQueue.get(key);
+  if (cur) cur.hits += r.hits; else hitQueue.set(key, r);
+}
+
+async function flushApiHits() {
+  const batch = [...apiHitQueue.values()];
+  if (!batch.length) return 0;
+  apiHitQueue.clear();
+  try {
+    await sql`INSERT INTO api_hits (day, client_id, hits)
+      SELECT day, client_id, hits FROM unnest(
+        ${batch.map((x) => x.day)}::date[], ${batch.map((x) => x.clientId)}::int[],
+        ${batch.map((x) => x.hits)}::int[]
+      ) AS u(day, client_id, hits)
+      ON CONFLICT (day, client_id) DO UPDATE SET hits = api_hits.hits + EXCLUDED.hits`;
+    return batch.reduce((sum, x) => sum + x.hits, 0);
+  } catch (e) {
+    for (const r of batch) {
+      const key = `${r.day}|${r.clientId}`;
+      const cur = apiHitQueue.get(key);
+      if (cur) cur.hits += r.hits; else apiHitQueue.set(key, r);
+    }
+    throw e;
+  }
+}
 
 const TICK_MIN_GAP_MS = 5 * 60 * 1000; // at most one raw tick per symbol per 5 min
 const lastTick = new Map();
@@ -47,6 +179,9 @@ export async function initDb() {
   for (const r of unhashed) await sql`UPDATE push_subscriptions SET sub_hash = ${crypto.createHash("sha256").update(String(r.endpoint)).digest("hex")} WHERE endpoint = ${r.endpoint}`;
   await sql`CREATE TABLE IF NOT EXISTS page_hits (day DATE NOT NULL, path TEXT NOT NULL, ref TEXT NOT NULL DEFAULT '', country TEXT NOT NULL DEFAULT '', device TEXT NOT NULL DEFAULT '', lang TEXT NOT NULL DEFAULT '', hits INT NOT NULL DEFAULT 0, PRIMARY KEY (day, path, ref, country, device, lang))`;
   await sql`CREATE TABLE IF NOT EXISTS api_hits (day DATE NOT NULL, client_id INT NOT NULL, hits INT NOT NULL DEFAULT 0, PRIMARY KEY (day, client_id))`;
+  // Monthly rollup for page_hits retention (see pruneTicks): daily rows
+  // older than the retention window are folded here, then deleted.
+  await sql`CREATE TABLE IF NOT EXISTS page_hits_monthly (month DATE NOT NULL, path TEXT NOT NULL, ref TEXT NOT NULL DEFAULT '', country TEXT NOT NULL DEFAULT '', device TEXT NOT NULL DEFAULT '', lang TEXT NOT NULL DEFAULT '', hits INT NOT NULL DEFAULT 0, PRIMARY KEY (month, path, ref, country, device, lang))`;
   await sql`CREATE INDEX IF NOT EXISTS alerts_active ON alerts (sym) WHERE fired_at IS NULL`;
   await sql`CREATE TABLE IF NOT EXISTS api_clients (
     id SERIAL PRIMARY KEY, email TEXT NOT NULL, purpose TEXT, requested_plan TEXT NOT NULL DEFAULT 'free', requested_scopes TEXT[] NOT NULL DEFAULT '{}',
@@ -66,44 +201,79 @@ export async function initDb() {
   return true;
 }
 
-// Record a price. Daily OHLC is kept forever (tiny); raw ticks are pruned after 30 days.
+// Record a price. Daily OHLC is kept forever (tiny); raw ticks are pruned
+// after 30 days. Writes are queued in memory and flushed as two multi-row
+// statements (one atomic statement, see flushTicks) in the next cadence
+// window; reads merge the queue back in, so ticks/history/chart stay exact
+// inside the window. `force` (manual admin entry) flushes immediately.
+// A hard crash can lose up to one window of ticks; the shutdown handler in
+// server.js flushes on SIGTERM/SIGINT, and live prices themselves persist
+// in cache.json, so only intra-window tick/OHLC detail is at risk.
 export async function recordPrice(symbol, price, src = "", force = false) {
   if (!sql) return;
   const nowMs = Date.now();
   const gap = nowMs - (lastTick.get(symbol) || 0);
   if (!force && gap < TICK_MIN_GAP_MS) return;
   lastTick.set(symbol, nowMs);
-  await sql`INSERT INTO price_ticks (symbol, price, src) VALUES (${symbol}, ${price}, ${src})`;
-  await sql`INSERT INTO price_daily (symbol, day, open, high, low, close, src)
-    VALUES (${symbol}, (now() AT TIME ZONE 'UTC')::date, ${price}, ${price}, ${price}, ${price}, ${src})
-    ON CONFLICT (symbol, day) DO UPDATE SET
-      high = GREATEST(price_daily.high, EXCLUDED.high),
-      low = LEAST(price_daily.low, EXCLUDED.low),
-      close = EXCLUDED.close, n = price_daily.n + 1, src = EXCLUDED.src`;
+  tickQueue.push({ symbol, price, src, ts: nowMs });
+  if (tickQueue.length > MAX_QUEUED_TICKS) {
+    droppedTicks += tickQueue.length - MAX_QUEUED_TICKS;
+    tickQueue.splice(0, tickQueue.length - MAX_QUEUED_TICKS);
+  }
+  flusher.poke();
+  if (force) await flushDbBatches("force");
 }
 
+export const PAGE_HITS_RETENTION_DAYS = 180;
 export async function pruneTicks() {
   if (!sql) return;
   await sql`DELETE FROM price_ticks WHERE ts < now() - interval '30 days'`;
+  // page_hits retention: daily rows older than the retention window are
+  // folded into the monthly rollup and deleted in one atomic statement,
+  // so the table stays bounded while long-run totals survive. hitsStats
+  // reads at most the last 30 days, well inside retention.
+  await sql`CREATE TABLE IF NOT EXISTS page_hits_monthly (month DATE NOT NULL, path TEXT NOT NULL, ref TEXT NOT NULL DEFAULT '', country TEXT NOT NULL DEFAULT '', device TEXT NOT NULL DEFAULT '', lang TEXT NOT NULL DEFAULT '', hits INT NOT NULL DEFAULT 0, PRIMARY KEY (month, path, ref, country, device, lang))`;
+  await sql`WITH old AS (
+      DELETE FROM page_hits WHERE day < CURRENT_DATE - ${PAGE_HITS_RETENTION_DAYS}::int
+      RETURNING day, path, ref, country, device, lang, hits),
+    agg AS (
+      SELECT date_trunc('month', day)::date AS month, path, ref, country, device, lang, sum(hits)::int AS hits
+      FROM old GROUP BY 1, 2, 3, 4, 5, 6)
+    INSERT INTO page_hits_monthly (month, path, ref, country, device, lang, hits)
+    SELECT month, path, ref, country, device, lang, hits FROM agg
+    ON CONFLICT (month, path, ref, country, device, lang)
+    DO UPDATE SET hits = page_hits_monthly.hits + EXCLUDED.hits`;
 }
+
+// History/ticks/symbols snapshots: refreshed at most once per cadence
+// window per key; queued (unflushed) ticks are merged into every read so
+// chart/history/ticks are exact, not window-stale.
+const historyCache = new KeyedCadenceCache({ windowMs: DB_WINDOW_MS });
+const ticksCache = new KeyedCadenceCache({ windowMs: DB_WINDOW_MS });
+const symbolsCache = new CadenceCache({
+  windowMs: DB_WINDOW_MS,
+  load: async () => (await sql`SELECT DISTINCT symbol FROM price_daily ORDER BY symbol`).map((r) => r.symbol),
+});
 
 export async function dailyHistory(symbol, days = 365) {
   if (!sql) return null;
-  const rows = await sql`SELECT to_char(day,'YYYY-MM-DD') AS date, close AS value, open, high, low, src
+  const rows = await historyCache.get(`${symbol}|${days}`, async () => sql`SELECT to_char(day,'YYYY-MM-DD') AS date, close AS value, open, high, low, src
     FROM price_daily WHERE symbol = ${symbol} AND day >= (now() AT TIME ZONE 'UTC')::date - ${days}::int
-    ORDER BY day`;
-  return rows;
+    ORDER BY day`);
+  const merged = applyQueuedDaily(rows, tickQueue, symbol);
+  return merged === rows ? rows.map((r) => ({ ...r })) : merged;
 }
 
 export async function recentTicks(symbol, hours = 24) {
   if (!sql) return null;
-  return sql`SELECT ts, price AS value FROM price_ticks
-    WHERE symbol = ${symbol} AND ts >= now() - (${hours}::int * interval '1 hour') ORDER BY ts`;
+  const rows = await ticksCache.get(`${symbol}|${hours}`, async () => sql`SELECT ts, price AS value FROM price_ticks
+    WHERE symbol = ${symbol} AND ts >= now() - (${hours}::int * interval '1 hour') ORDER BY ts`);
+  return mergeQueuedTicks(rows, tickQueue, symbol, Date.now() - hours * 3600 * 1000);
 }
 
 export async function listSymbols() {
   if (!sql) return null;
-  return (await sql`SELECT DISTINCT symbol FROM price_daily ORDER BY symbol`).map((r) => r.symbol);
+  return symbolsCache.get();
 }
 
 // Bulk-insert daily rows (used for history backfill). Never overwrites days
@@ -116,6 +286,7 @@ export async function bulkDaily(symbol, rows, src = "backfill") {
   const res = await sql`INSERT INTO price_daily (symbol, day, open, high, low, close, src)
     SELECT ${symbol}, d::date, o, h, l, c, ${src} FROM unnest(${days}::text[], ${opens}::float8[], ${highs}::float8[], ${lows}::float8[], ${closes}::float8[]) AS t(d, o, h, l, c)
     ON CONFLICT (symbol, day) DO NOTHING RETURNING 1`;
+  if (res.length) { historyCache.invalidateAll(); overviewCache.invalidate(); symbolsCache.invalidate(); }
   return res.length;
 }
 
@@ -130,11 +301,24 @@ export async function repairDailyOhlc(symbol, rows) {
   const res = await sql`UPDATE price_daily p SET open = t.o, high = t.h, low = t.l, close = t.c
     FROM unnest(${days}::text[], ${opens}::float8[], ${highs}::float8[], ${lows}::float8[], ${closes}::float8[]) AS t(d, o, h, l, c)
     WHERE p.symbol = ${symbol} AND p.day = t.d::date AND p.open = p.high AND p.high = p.low AND p.low = p.close AND p.src LIKE 'backfill%' RETURNING 1`;
+  if (res.length) { historyCache.invalidateAll(); overviewCache.invalidate(); }
   return res.length;
 }
 
 // One round of queries for the whole catalog: last 12 closes, 52-week range, all-time range and reference closes for performance figures.
+// This was the dominant database touch: the 60 s cache warmer rebuilt the
+// overview body, re-running these 8 queries every minute. The inputs are
+// daily closes, so the snapshot now refreshes once per cadence window
+// (15 min); live prices in the overview body still come from memory on
+// every rebuild, so displayed prices and poll cadence are unchanged. Only
+// the sparkline's final (today) point and performance references can lag
+// by up to one window.
+const overviewCache = new CadenceCache({ windowMs: DB_WINDOW_MS, load: loadOverviewStats });
 export async function overviewStats() {
+  if (!sql) return null;
+  return overviewCache.get();
+}
+async function loadOverviewStats() {
   if (!sql) return null;
   const [hist, agg, ...refs] = await Promise.all([
     sql`SELECT symbol, to_char(day,'YYYY-MM-DD') AS date, close AS value, src FROM price_daily WHERE day >= (now() AT TIME ZONE 'UTC')::date - 12 ORDER BY symbol, day`,
@@ -155,74 +339,107 @@ export async function overviewStats() {
 export async function saveContact(name, email, message, ip) { if (!sql) return false; await sql`INSERT INTO contact_messages (name, email, message, ip) VALUES (${name}, ${email}, ${message}, ${ip})`; return true; }
 export async function createKey(key, email, purpose) { if (!sql) return false; await sql`INSERT INTO api_keys (key, email, purpose) VALUES (${key}, ${email}, ${purpose})`; return true; }
 export async function keyActive(key) { if (!sql) return false; const r = await sql`SELECT 1 FROM api_keys WHERE key = ${key} AND NOT disabled`; return r.length > 0; }
-export async function addAlert(a) { if (!sql) return false; await sql`INSERT INTO alerts (email, sym, dir, target, label, lang, token) VALUES (${a.email}, ${a.sym}, ${a.dir}, ${a.target}, ${a.label}, ${a.lang}, ${a.token})`; return true; }
-export async function activeAlerts() { if (!sql) return []; return sql`SELECT id, email, sym, dir, target, label, lang, token FROM alerts WHERE fired_at IS NULL AND created_at > now() - interval '90 days'`; } // alerts expire after 90 days
-export async function markAlertFired(id) { if (!sql) return; await sql`UPDATE alerts SET fired_at = now() WHERE id = ${id}`; }
-export async function cancelAlert(token) { if (!sql) return 0; return (await sql`DELETE FROM alerts WHERE token = ${token} AND fired_at IS NULL RETURNING 1`).length; }
+// Alert lists are snapshots refreshed once per cadence window; evaluation
+// still runs every 5 minutes against live in-memory prices, and every
+// mutation below updates/invalidates its snapshot immediately, so a new
+// alert can fire on the next evaluation and a fired/cancelled one cannot
+// fire twice. Only the 90-day expiry boundary can lag by one window.
+const emailAlertsCache = new CadenceCache({ windowMs: DB_WINDOW_MS, load: async () => sql`SELECT id, email, sym, dir, target, label, lang, token FROM alerts WHERE fired_at IS NULL AND created_at > now() - interval '90 days'` });
+export async function addAlert(a) { if (!sql) return false; await sql`INSERT INTO alerts (email, sym, dir, target, label, lang, token) VALUES (${a.email}, ${a.sym}, ${a.dir}, ${a.target}, ${a.label}, ${a.lang}, ${a.token})`; emailAlertsCache.invalidate(); return true; }
+export async function activeAlerts() { if (!sql) return []; return emailAlertsCache.get(); } // alerts expire after 90 days
+export async function markAlertFired(id) { if (!sql) return; await sql`UPDATE alerts SET fired_at = now() WHERE id = ${id}`; emailAlertsCache.removeWhere((a) => a.id === id); }
+export async function cancelAlert(token) { if (!sql) return 0; const n = (await sql`DELETE FROM alerts WHERE token = ${token} AND fired_at IS NULL RETURNING 1`).length; if (n) emailAlertsCache.invalidate(); return n; }
 
 // ---- web push alerts: browser PushManager subscriptions + one-shot threshold alerts.
 // Targets are stored in the canonical (USD) price, exactly like email alerts; label
 // keeps the visitor-facing "amount CUR" text for the notification body. sub_hash is
 // sha256(endpoint) — the only handle the client needs for list/delete, so the raw
 // endpoint never travels in a URL.
-export async function savePushSubscription(s) { if (!sql) return false; const subHash = crypto.createHash("sha256").update(String(s.endpoint)).digest("hex"); await sql`INSERT INTO push_subscriptions (endpoint, p256dh, auth, lang, cc, sub_hash) VALUES (${s.endpoint}, ${s.p256dh}, ${s.auth}, ${s.lang}, ${s.cc}, ${subHash}) ON CONFLICT (endpoint) DO UPDATE SET p256dh = EXCLUDED.p256dh, auth = EXCLUDED.auth, lang = EXCLUDED.lang, cc = EXCLUDED.cc, sub_hash = EXCLUDED.sub_hash, updated_at = now()`; return true; }
-export async function setPushDigest(subHash, on) { if (!sql) return 0; return (await sql`UPDATE push_subscriptions SET digest = ${!!on} WHERE sub_hash = ${subHash} RETURNING 1`).length; }
+const pushAlertsCache = new CadenceCache({ windowMs: DB_WINDOW_MS, load: async () => sql`SELECT a.id, a.sym, a.dir, a.target, a.label, a.currency, a.lang, s.endpoint, s.p256dh, s.auth, s.cc FROM push_alerts a JOIN push_subscriptions s ON s.endpoint = a.endpoint WHERE a.active AND a.created_at > now() - interval '90 days'` });
+const digestCache = new CadenceCache({ windowMs: DB_WINDOW_MS, load: async () => sql`SELECT endpoint, p256dh, auth, lang, cc FROM push_subscriptions WHERE digest AND (last_digest_date IS NULL OR last_digest_date < (now() AT TIME ZONE 'UTC')::date)` });
+const pushSymsCache = new KeyedCadenceCache({ windowMs: DB_WINDOW_MS });
+export async function savePushSubscription(s) { if (!sql) return false; const subHash = crypto.createHash("sha256").update(String(s.endpoint)).digest("hex"); await sql`INSERT INTO push_subscriptions (endpoint, p256dh, auth, lang, cc, sub_hash) VALUES (${s.endpoint}, ${s.p256dh}, ${s.auth}, ${s.lang}, ${s.cc}, ${subHash}) ON CONFLICT (endpoint) DO UPDATE SET p256dh = EXCLUDED.p256dh, auth = EXCLUDED.auth, lang = EXCLUDED.lang, cc = EXCLUDED.cc, sub_hash = EXCLUDED.sub_hash, updated_at = now()`; pushAlertsCache.invalidate(); digestCache.invalidate(); return true; }
+export async function setPushDigest(subHash, on) { if (!sql) return 0; const n = (await sql`UPDATE push_subscriptions SET digest = ${!!on} WHERE sub_hash = ${subHash} RETURNING 1`).length; if (n) digestCache.invalidate(); return n; }
 export async function pushDigestState(subHash) { if (!sql) return null; const r = await sql`SELECT digest FROM push_subscriptions WHERE sub_hash = ${subHash}`; return r.length ? !!r[0].digest : null; }
-export async function digestSubscribers() { if (!sql) return []; return sql`SELECT endpoint, p256dh, auth, lang, cc FROM push_subscriptions WHERE digest AND (last_digest_date IS NULL OR last_digest_date < (now() AT TIME ZONE 'UTC')::date)`; }
-export async function pushAlertSyms(endpoint) { if (!sql) return []; return sql`SELECT DISTINCT sym FROM push_alerts WHERE endpoint = ${endpoint} AND created_at > now() - interval '90 days' ORDER BY sym LIMIT 8`; } // active or fired — the symbols this device follows
-export async function markDigestSent(endpoint) { if (!sql) return; await sql`UPDATE push_subscriptions SET last_digest_date = (now() AT TIME ZONE 'UTC')::date WHERE endpoint = ${endpoint}`; }
-export async function addPushAlert(a) { if (!sql) return false; await sql`INSERT INTO push_alerts (endpoint, sub_hash, sym, dir, target, label, currency, lang) VALUES (${a.endpoint}, ${a.subHash}, ${a.sym}, ${a.dir}, ${a.target}, ${a.label}, ${a.currency}, ${a.lang})`; return true; }
+export async function digestSubscribers() { if (!sql) return []; return digestCache.get(); }
+export async function pushAlertSyms(endpoint) { if (!sql) return []; return pushSymsCache.get(endpoint, async () => sql`SELECT DISTINCT sym FROM push_alerts WHERE endpoint = ${endpoint} AND created_at > now() - interval '90 days' ORDER BY sym LIMIT 8`); } // active or fired — the symbols this device follows
+export async function markDigestSent(endpoint) { if (!sql) return; await sql`UPDATE push_subscriptions SET last_digest_date = (now() AT TIME ZONE 'UTC')::date WHERE endpoint = ${endpoint}`; digestCache.removeWhere((s) => s.endpoint === endpoint); }
+export async function addPushAlert(a) { if (!sql) return false; await sql`INSERT INTO push_alerts (endpoint, sub_hash, sym, dir, target, label, currency, lang) VALUES (${a.endpoint}, ${a.subHash}, ${a.sym}, ${a.dir}, ${a.target}, ${a.label}, ${a.currency}, ${a.lang})`; pushAlertsCache.invalidate(); pushSymsCache.invalidateAll(); return true; }
 export async function countPushAlerts(endpoint) { if (!sql) return 0; const r = await sql`SELECT count(*)::int AS n FROM push_alerts WHERE endpoint = ${endpoint} AND active`; return r[0]?.n || 0; }
-export async function activePushAlerts() { if (!sql) return []; return sql`SELECT a.id, a.sym, a.dir, a.target, a.label, a.currency, a.lang, s.endpoint, s.p256dh, s.auth, s.cc FROM push_alerts a JOIN push_subscriptions s ON s.endpoint = a.endpoint WHERE a.active AND a.created_at > now() - interval '90 days'`; } // same 90-day expiry as email alerts
-export async function markPushAlertFired(id) { if (!sql) return; await sql`UPDATE push_alerts SET active = false, last_fired_at = now() WHERE id = ${id}`; }
+export async function activePushAlerts() { if (!sql) return []; return pushAlertsCache.get(); } // same 90-day expiry as email alerts
+export async function markPushAlertFired(id) { if (!sql) return; await sql`UPDATE push_alerts SET active = false, last_fired_at = now() WHERE id = ${id}`; pushAlertsCache.removeWhere((a) => a.id === id); }
 export async function listPushAlerts(subHash) { if (!sql) return []; return sql`SELECT id, sym, dir, target, label, currency, created_at FROM push_alerts WHERE sub_hash = ${subHash} AND active ORDER BY id DESC LIMIT 20`; }
-export async function deletePushAlert(id, subHash) { if (!sql) return 0; return (await sql`DELETE FROM push_alerts WHERE id = ${id} AND sub_hash = ${subHash} RETURNING 1`).length; }
-export async function deletePushSubscription(endpoint) { if (!sql) return; await sql`DELETE FROM push_alerts WHERE endpoint = ${endpoint}`; await sql`DELETE FROM push_subscriptions WHERE endpoint = ${endpoint}`; }
+export async function deletePushAlert(id, subHash) { if (!sql) return 0; const n = (await sql`DELETE FROM push_alerts WHERE id = ${id} AND sub_hash = ${subHash} RETURNING 1`).length; if (n) { pushAlertsCache.removeWhere((a) => a.id === id); pushSymsCache.invalidateAll(); } return n; }
+export async function deletePushSubscription(endpoint) { if (!sql) return; await sql`DELETE FROM push_alerts WHERE endpoint = ${endpoint}`; await sql`DELETE FROM push_subscriptions WHERE endpoint = ${endpoint}`; pushAlertsCache.removeWhere((a) => a.endpoint === endpoint); digestCache.removeWhere((s) => s.endpoint === endpoint); pushSymsCache.invalidateAll(); }
 
 // ---- telegram alerts: bot-chat subscriptions + one-shot threshold alerts, the
 // Telegram twin of the email/push alerts above (same one-shot semantics, same
 // 90-day expiry). Targets are stored in the canonical (USD) price, exactly like
 // the other twins; label keeps the user-facing amount text the subscriber
 // typed (e.g. "4,300 EGP/gram" or "$3,000 / ounce").
-export async function addTgAlert(a) { if (!sql) return false; await sql`INSERT INTO tg_alerts (chat_id, sym, dir, target, label, lang, cc) VALUES (${a.chatId}, ${a.sym}, ${a.dir}, ${a.target}, ${a.label}, ${a.lang}, ${a.cc})`; return true; }
+const tgAlertsCache = new CadenceCache({ windowMs: DB_WINDOW_MS, load: async () => sql`SELECT id, chat_id, sym, dir, target, label, lang, cc FROM tg_alerts WHERE active AND created_at > now() - interval '90 days'` });
+export async function addTgAlert(a) { if (!sql) return false; await sql`INSERT INTO tg_alerts (chat_id, sym, dir, target, label, lang, cc) VALUES (${a.chatId}, ${a.sym}, ${a.dir}, ${a.target}, ${a.label}, ${a.lang}, ${a.cc})`; tgAlertsCache.invalidate(); return true; }
 export async function countTgAlerts(chatId) { if (!sql) return 0; const r = await sql`SELECT count(*)::int AS n FROM tg_alerts WHERE chat_id = ${chatId} AND active`; return r[0]?.n || 0; }
-export async function activeTgAlerts() { if (!sql) return []; return sql`SELECT id, chat_id, sym, dir, target, label, lang, cc FROM tg_alerts WHERE active AND created_at > now() - interval '90 days'`; } // same 90-day expiry as the other alert twins
-export async function markTgAlertFired(id) { if (!sql) return; await sql`UPDATE tg_alerts SET active = false, last_fired_at = now() WHERE id = ${id}`; }
+export async function activeTgAlerts() { if (!sql) return []; return tgAlertsCache.get(); } // same 90-day expiry as the other alert twins
+export async function markTgAlertFired(id) { if (!sql) return; await sql`UPDATE tg_alerts SET active = false, last_fired_at = now() WHERE id = ${id}`; tgAlertsCache.removeWhere((a) => a.id === id); }
 export async function listTgAlerts(chatId) { if (!sql) return []; return sql`SELECT id, sym, dir, target, label, created_at FROM tg_alerts WHERE chat_id = ${chatId} AND active ORDER BY id DESC LIMIT 20`; }
-export async function deleteTgAlert(id, chatId) { if (!sql) return 0; return (await sql`DELETE FROM tg_alerts WHERE id = ${id} AND chat_id = ${chatId} RETURNING 1`).length; }
+export async function deleteTgAlert(id, chatId) { if (!sql) return 0; const n = (await sql`DELETE FROM tg_alerts WHERE id = ${id} AND chat_id = ${chatId} RETURNING 1`).length; if (n) tgAlertsCache.removeWhere((a) => a.id === id); return n; }
 
 // ---- telegram local-price alerts: country-local series (fuel, gold board,
 // bar-factor estimate). Targets/last_value are in the series' own currency
 // and unit, exactly as published — no canonical conversion. Change
 // subscriptions live 365 days (fuel rows can sit unchanged for a year);
 // threshold rows keep the twins' 90-day expiry.
-export async function addTgLocalAlert(a) { if (!sql) return false; await sql`INSERT INTO tg_local_alerts (chat_id, cc, series, grams, mode, dir, target, lang, last_value, last_cur) VALUES (${a.chatId}, ${a.cc}, ${a.series}, ${a.grams}, ${a.mode}, ${a.dir}, ${a.target}, ${a.lang}, ${a.lastValue}, ${a.lastCur})`; return true; }
+const tgLocalAlertsCache = new CadenceCache({ windowMs: DB_WINDOW_MS, load: async () => sql`SELECT id, chat_id, cc, series, grams, mode, dir, target, lang, last_value, last_cur FROM tg_local_alerts WHERE active AND created_at > now() - (CASE WHEN mode = 'change' THEN interval '365 days' ELSE interval '90 days' END)` });
+export async function addTgLocalAlert(a) { if (!sql) return false; await sql`INSERT INTO tg_local_alerts (chat_id, cc, series, grams, mode, dir, target, lang, last_value, last_cur) VALUES (${a.chatId}, ${a.cc}, ${a.series}, ${a.grams}, ${a.mode}, ${a.dir}, ${a.target}, ${a.lang}, ${a.lastValue}, ${a.lastCur})`; tgLocalAlertsCache.invalidate(); return true; }
 export async function countTgLocalAlerts(chatId) { if (!sql) return 0; const r = await sql`SELECT count(*)::int AS n FROM tg_local_alerts WHERE chat_id = ${chatId} AND active`; return r[0]?.n || 0; }
-export async function activeTgLocalAlerts() { if (!sql) return []; return sql`SELECT id, chat_id, cc, series, grams, mode, dir, target, lang, last_value, last_cur FROM tg_local_alerts WHERE active AND created_at > now() - (CASE WHEN mode = 'change' THEN interval '365 days' ELSE interval '90 days' END)`; }
-export async function markTgLocalAlertSent(id, value, cur, deactivate) { if (!sql) return; await sql`UPDATE tg_local_alerts SET last_value = ${value}, last_cur = ${cur}, last_fired_at = now(), active = ${!deactivate} WHERE id = ${id}`; }
-export async function retireTgLocalAlert(id) { if (!sql) return; await sql`UPDATE tg_local_alerts SET active = false, last_fired_at = now() WHERE id = ${id}`; }
+export async function activeTgLocalAlerts() { if (!sql) return []; return tgLocalAlertsCache.get(); }
+export async function markTgLocalAlertSent(id, value, cur, deactivate) {
+  if (!sql) return;
+  await sql`UPDATE tg_local_alerts SET last_value = ${value}, last_cur = ${cur}, last_fired_at = now(), active = ${!deactivate} WHERE id = ${id}`;
+  // Advance the cached dedupe baseline too, or a change subscription would
+  // re-send on every 5-minute evaluation until the next window refresh.
+  if (deactivate) tgLocalAlertsCache.removeWhere((a) => a.id === id);
+  else tgLocalAlertsCache.mutate((list) => list.map((a) => (a.id === id ? { ...a, last_value: value, last_cur: cur } : a)));
+}
+export async function retireTgLocalAlert(id) { if (!sql) return; await sql`UPDATE tg_local_alerts SET active = false, last_fired_at = now() WHERE id = ${id}`; tgLocalAlertsCache.removeWhere((a) => a.id === id); }
 export async function listTgLocalAlerts(chatId) { if (!sql) return []; return sql`SELECT id, cc, series, grams, mode, dir, target, last_value, last_cur, created_at FROM tg_local_alerts WHERE chat_id = ${chatId} AND active ORDER BY id DESC LIMIT 20`; }
-export async function deleteTgLocalAlert(id, chatId) { if (!sql) return 0; return (await sql`DELETE FROM tg_local_alerts WHERE id = ${id} AND chat_id = ${chatId} RETURNING 1`).length; }
+export async function deleteTgLocalAlert(id, chatId) { if (!sql) return 0; const n = (await sql`DELETE FROM tg_local_alerts WHERE id = ${id} AND chat_id = ${chatId} RETURNING 1`).length; if (n) tgLocalAlertsCache.removeWhere((a) => a.id === id); return n; }
 
 // First-party page-view counter (privacy-light: path + referrer HOST + country only, no IPs, no cookies).
+// Hits aggregate in memory and flush in the cadence window: a page view or
+// an API request no longer wakes the database by itself. The day bucket is
+// the UTC day (the database session timezone is UTC), matching the
+// previous CURRENT_DATE bucketing.
 export async function recordHit(p, ref, country, device, lang) {
   if (!sql) return;
-  await sql`INSERT INTO page_hits (day, path, ref, country, device, lang, hits) VALUES (CURRENT_DATE, ${p}, ${ref || ""}, ${country || ""}, ${device || ""}, ${lang || ""}, 1)
-    ON CONFLICT (day, path, ref, country, device, lang) DO UPDATE SET hits = page_hits.hits + 1`;
+  const r = { day: new Date().toISOString().slice(0, 10), path: p, ref: ref || "", country: country || "", device: device || "", lang: lang || "", hits: 1, queuedAt: Date.now() };
+  const key = [r.day, r.path, r.ref, r.country, r.device, r.lang].join("\u0000");
+  const cur = hitQueue.get(key);
+  if (cur) cur.hits++;
+  else if (hitQueue.size >= MAX_QUEUED_HIT_KEYS) { droppedHits++; return; }
+  else hitQueue.set(key, r);
+  flusher.poke();
 }
 export async function recordApiHit(clientId) {
   if (!sql || !clientId) return;
-  await sql`INSERT INTO api_hits (day, client_id, hits) VALUES (CURRENT_DATE, ${clientId}, 1)
-    ON CONFLICT (day, client_id) DO UPDATE SET hits = api_hits.hits + 1`;
+  const day = new Date().toISOString().slice(0, 10);
+  const key = `${day}|${clientId}`;
+  const cur = apiHitQueue.get(key);
+  if (cur) cur.hits++;
+  else apiHitQueue.set(key, { day, clientId, hits: 1, queuedAt: Date.now() });
+  flusher.poke();
 }
 export async function apiStats(days = 30) {
   if (!sql) return { total: 0, byDay: [], topClients: [] };
+  await flushDbBatches("stats").catch(() => {}); // admin read: exact totals, queued hits included
   const byDay = await sql`SELECT day::text AS day, sum(hits)::int AS hits FROM api_hits WHERE day > CURRENT_DATE - ${days}::int GROUP BY day ORDER BY day`;
   const topClients = await sql`SELECT c.email, c.plan, sum(h.hits)::int AS hits FROM api_hits h JOIN api_clients c ON c.id = h.client_id WHERE h.day > CURRENT_DATE - ${days}::int GROUP BY c.email, c.plan ORDER BY hits DESC LIMIT 10`;
   return { total: byDay.reduce((s, r) => s + r.hits, 0), byDay, topClients };
 }
 export async function hitsStats(days = 30) {
   if (!sql) return { total: 0, byDay: [], topPaths: [], topRefs: [], topCountries: [] };
+  await flushDbBatches("stats").catch(() => {}); // admin read: exact totals, queued hits included
   const byDay = await sql`SELECT day::text AS day, sum(hits)::int AS hits FROM page_hits WHERE day > CURRENT_DATE - ${days}::int GROUP BY day ORDER BY day`;
   const topPaths = await sql`SELECT path, sum(hits)::int AS hits FROM page_hits WHERE day > CURRENT_DATE - ${days}::int GROUP BY path ORDER BY hits DESC LIMIT 20`;
   const topRefs = await sql`SELECT ref, sum(hits)::int AS hits FROM page_hits WHERE day > CURRENT_DATE - ${days}::int AND ref <> '' GROUP BY ref ORDER BY hits DESC LIMIT 10`;
@@ -267,4 +484,28 @@ export async function deleteWebauthnCredential(id) {
   if (!sql) return false;
   const r = await sql`DELETE FROM admin_webauthn WHERE id = ${id} RETURNING id`;
   return r.length > 0;
+}
+
+// ---- cadence health (no database touch: memory only) ----
+export function dbHealth() {
+  return {
+    enabled: dbEnabled,
+    windowMin: DB_WINDOW_MS / 60000,
+    ...touchTracker.stats(),
+    batch: flusher.stats(),
+    droppedTicks,
+    droppedHits,
+    caches: {
+      overview: overviewCache.stats(),
+      emailAlerts: emailAlertsCache.stats(),
+      pushAlerts: pushAlertsCache.stats(),
+      digest: digestCache.stats(),
+      tgAlerts: tgAlertsCache.stats(),
+      tgLocalAlerts: tgLocalAlertsCache.stats(),
+      history: historyCache.stats(),
+      ticks: ticksCache.stats(),
+      symbols: symbolsCache.stats(),
+    },
+    model: cuModel({ windowMin: DB_WINDOW_MS / 60000 }),
+  };
 }

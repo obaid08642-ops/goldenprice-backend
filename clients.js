@@ -1,7 +1,7 @@
 // API clients: request + manual approval (free), payment-activated paid plans, scopes, rate limits, /v1 endpoints, admin endpoints.
 // Nothing is activated without either an admin approval (free) or a verified payment webhook (paid).
 import crypto from "node:crypto";
-import { sql, dailyHistory, recordApiHit } from "./db.js";
+import { sql, dailyHistory, recordApiHit, pendingApiHits } from "./db.js";
 import { PLANS, KINDS, validateScopes, inScope } from "./plans.js";
 import { TOOL_DEFS, validateArgs, searchCatalog, convertCurrencyAmount, convertQuantity, convertCatalogQuantity, priceInUnit, compareRows, sourceDescriptor, freshnessDescriptor, registryDescriptor } from "./mcp-tools.js";
 import { assetSource } from "./data-sources.js";
@@ -163,7 +163,12 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     const key = String(req.headers["x-api-key"] || "");
     if (!/^gp_[0-9a-f]{36}$/.test(key)) return res.status(401).json({ error: "missing or invalid x-api-key" });
     let c = keyCache.get(key);
-    if (!c || Date.now() - c.t > 60000) {
+    // 15-minute key snapshot (database cadence): admin approve/reject/
+    // disable/payment clear this cache in-process, and expiry is checked
+    // against the cached row on every request, so the longer TTL only
+    // delays seeing out-of-band database edits. Per-request API hits are
+    // batched in db.js; pendingApiHits keeps the re-based counters exact.
+    if (!c || Date.now() - c.t > 15 * 60 * 1000) {
       const r = sql ? await sql`SELECT id, plan, scopes, status, expires_at FROM api_clients WHERE api_key = ${key}`.catch(() => []) : [];
       const row = r[0] || null;
       // Day/month limits are enforced in memory but re-based on the persistent
@@ -172,6 +177,11 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
       if (row && sql) {
         const h = await sql`SELECT COALESCE(sum(hits) FILTER (WHERE day = CURRENT_DATE), 0)::int AS d, COALESCE(sum(hits), 0)::int AS m FROM api_hits WHERE client_id = ${row.id} AND day >= date_trunc('month', CURRENT_DATE)::date`.catch(() => []);
         if (h.length) { dayBase = h[0].d; monthBase = h[0].m; }
+      }
+      if (row) {
+        const today = new Date().toISOString().slice(0, 10);
+        dayBase += pendingApiHits(row.id, today);
+        monthBase += pendingApiHits(row.id, today.slice(0, 8) + "01");
       }
       c = { t: Date.now(), row, dayBase, monthBase }; keyCache.set(key, c);
       dayMem.set(key, 0); monthMem.set(key, 0);
