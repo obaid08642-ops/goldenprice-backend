@@ -63,7 +63,7 @@ test("compareRows: ratios are relative to the first priced symbol", () => {
 test("sourceDescriptor: feed types come from catalog facts only", () => {
   const g = sourceDescriptor(GOLD, { src: "metals-dev" });
   assert.equal(g.feedType, "dedicated"); // live:false = a dedicated feed writes it
-  assert.equal(g.benchmarkTicker, "GC=F");
+  assert.equal(g.benchmarkTicker, null); // upstream symbology never exposed, owner rule
   assert.equal(g.priceSource, "Radar Price backend"); // upstream tag never exposed
   assert.equal(g.canonicalUnit, "ounce");
   assert.equal(sourceDescriptor(NICKEL, null).feedType, "manual");

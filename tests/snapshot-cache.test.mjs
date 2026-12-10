@@ -104,3 +104,21 @@ test("egress guard accounts HTTP bytes per plan and persists them", () => {
   g2.record(10, "http", new Date("2027-01-01T00:00:00Z"), "pro");
   assert.deepEqual(g2.status(new Date("2027-01-01T01:00:00Z")).byPlan, { pro: 10 });
 });
+
+test("sendSnapshot reports sent bytes for the bandwidth cap; 304 reports none", async () => {
+  const c = new SnapshotCache();
+  const big = { items: Object.fromEntries(Array.from({ length: 157 }, (_, i) => ["SYM" + i, { price: i, spark: [1, 2, 3, 4, 5, 6, 7, 8] }])) };
+  const got = await c.get("ov", 10000, async () => big);
+  let reported = 0;
+  const req = { headers: { "accept-encoding": "gzip" }, onApiBytes(n) { reported = n; } };
+  sendSnapshot(req, fakeRes(), got, 10);
+  assert.equal(reported, got.entry.gz.length); // post-gzip bytes, as sent
+  reported = 0;
+  sendSnapshot({ headers: {}, onApiBytes(n) { reported = n; } }, fakeRes(), got, 10);
+  assert.equal(reported, got.entry.json.length); // identity bytes
+  reported = 0;
+  const res304 = fakeRes();
+  sendSnapshot({ headers: { "if-none-match": got.entry.etag }, onApiBytes(n) { reported = n; } }, res304, got, 10);
+  assert.equal(res304.statusCode, 304);
+  assert.equal(reported, 0);
+});

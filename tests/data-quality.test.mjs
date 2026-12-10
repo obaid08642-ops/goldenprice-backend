@@ -51,7 +51,8 @@ test("exchange status: crypto always open, exchange classes closed on weekends, 
 test("price model carries the full §5.1 field set", () => {
   const m = priceModel("GOLD", { price: 2650, unit: "usd", src: "twelvedata:XAU/USD", t: NOW - 60000 }, NOW);
   for (const k of ["assetId", "assetName", "price", "currency", "unit", "market", "benchmark", "provider", "sourceTimestamp", "receivedTimestamp", "validatedTimestamp", "updateIntervalSec", "dataStatus", "delayStatus", "exchangeStatus", "stale"]) assert.ok(k in m, k);
-  assert.equal(m.provider, "twelvedata");
+  assert.equal(m.provider, "Radar Price"); // neutralised, owner rule
+  assert.equal(m.benchmark, null);
   assert.equal(m.dataStatus, "near-real-time");
   assert.equal(m.updateIntervalSec, 300);
 });
