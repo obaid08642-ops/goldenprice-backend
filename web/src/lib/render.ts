@@ -88,6 +88,12 @@ export function renderHero(c: Ctx) {
   // demoted under it. Enforced at build time by
   // scripts/check-administered.mjs.
   const administered = asset.pricing === "administered";
+  // Other-assets audit 2026-12-10: a wholesale-benchmark asset (CBOT
+  // wheat, Henry Hub gas, LME/COMEX metals…) is captioned with the same
+  // benchmark-reference label — the converted figure is not the country's
+  // local price. Unlike administered assets it keeps the USD globox: the
+  // benchmark in USD beside its conversion is exactly the honest pair.
+  const benchmark = asset.pricing === "benchmark";
   const fuelRow = administered && asset.slug === "gasoline" ? c.fuel : null;
   let localFuelHtml = "";
   if (fuelRow?.petrol95 != null) {
@@ -152,7 +158,7 @@ export function renderHero(c: Ctx) {
   const topLabel = curLabel(c) ? "" : `<span class="plabel">${asset.code}</span>`;
   const nameTag = c.heroHref ? "div" : "h1";
   return `<div class="hh"><${nameTag} class="k">${c.heroHref ? `<a class="hname" href="${c.heroHref}">${nameHtml}</a>` : nameHtml}</${nameTag}>${seg}</div>
-<div class="prices">${localFuelHtml}<div class="pwrap">${topLabel}${priceBlock}${administered ? `<span class="plabel bench">${t(lang, "benchmark_reference")}</span>` : `<span class="plabel loc">${t(lang, "local_price")}</span>`}</div>${second}</div>
+<div class="prices">${localFuelHtml}<div class="pwrap">${topLabel}${priceBlock}${administered || benchmark ? `<span class="plabel bench">${t(lang, "benchmark_reference")}</span>` : `<span class="plabel loc">${t(lang, "local_price")}</span>`}</div>${second}</div>
 <div class="chips">${chips}</div>${byline}`;
 }
 

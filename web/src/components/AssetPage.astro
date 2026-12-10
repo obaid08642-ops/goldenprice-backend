@@ -65,6 +65,9 @@ const priceNow = fmt(lang, local(c, a, unit));
 // byte-identical: a1For with the market branch reproduces exactly the
 // values the three call sites passed before.
 const administered = a.pricing === "administered";
+// Other-assets audit 2026-12-10: wholesale-benchmark assets answer with
+// the same benchmark-reference wording (a1_bench) as administered ones.
+const benchmark = a.pricing === "benchmark";
 const fuelRow = administered && a.slug === "gasoline" ? fuel : null;
 const localFuelFor = (u: string): number | null => {
   if (!fuelRow || fuelRow.petrol95 == null) return null;
@@ -72,7 +75,7 @@ const localFuelFor = (u: string): number | null => {
   const v = perUnit(a, perLitre * 3.785411784, u);
   return Number.isFinite(v) ? v : null;
 };
-const a1Key = administered ? (localFuelFor(unit) != null ? "a1_local" : "a1_bench") : "a1";
+const a1Key = administered ? (localFuelFor(unit) != null ? "a1_local" : "a1_bench") : benchmark ? "a1_bench" : "a1";
 const a1For = (u: string, label: string) => t(lang, a1Key, { a: aName, country: cn, p: fmt(lang, a1Key === "a1_local" ? localFuelFor(u) : local(c, a, u)), cur: country.cur, u: label });
 const isIdx = a.kind === "index";
 

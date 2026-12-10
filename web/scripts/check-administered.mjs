@@ -1,8 +1,9 @@
-// Administered-price honesty gate (Phase B): a country page for an asset
-// whose pricing class is "administered" (catalog.js — today gasoline and
-// heating-oil, both wholesale futures benchmarks) must never present the
-// converted benchmark as the country's local price. For every built
-// country page of every administered asset this gate fails when:
+// Administered/benchmark-price honesty gate (Phase B + other-assets audit
+// 2026-12-10): a country page for an asset whose pricing class is
+// "administered" (gasoline, heating-oil) or "benchmark" (the CORE wholesale
+// commodity benchmarks — CBOT grains, Henry Hub gas, LME/COMEX metals…)
+// must never present the converted benchmark as the country's local price.
+// For every built country page of every such asset this gate fails when:
 //   - the hero lacks the page language's benchmark-reference label
 //     (ui.benchmark_reference), or
 //   - the caption attached to the converted hero price ([data-price]) is
@@ -10,8 +11,8 @@
 //   - a "local price" caption appears in the hero without a verified
 //     local-fuel block (data-local-fuel, fed by the costs track) — the
 //     local caption may only ever ride on the verified local price.
-// The administered set is read from catalog.js itself, so an asset is
-// covered the day it is classified. Usage (from web/):
+// The covered set is read from catalog.js itself, so an asset is covered
+// the day it is classified. Usage (from web/):
 //   node scripts/check-administered.mjs [distDir]
 import fs from "node:fs";
 import path from "node:path";
@@ -26,10 +27,10 @@ if (!fs.existsSync(DIST)) { console.log(`check-administered: no dist at ${DIST} 
 
 const { CATALOG } = await import(new URL("../../catalog.js", import.meta.url));
 for (const c of CATALOG) {
-  if (c.pricing !== "market" && c.pricing !== "administered") { console.log(`check-administered: catalog asset "${c.slug}" has invalid pricing "${c.pricing}"`); process.exit(1); }
+  if (c.pricing !== "market" && c.pricing !== "benchmark" && c.pricing !== "administered") { console.log(`check-administered: catalog asset "${c.slug}" has invalid pricing "${c.pricing}"`); process.exit(1); }
 }
-const ADMIN = CATALOG.filter((c) => c.pricing === "administered").map((c) => c.slug);
-if (!ADMIN.length) { console.log("check-administered: no administered assets in the catalog — gate not exercised"); process.exit(1); }
+const ADMIN = CATALOG.filter((c) => c.pricing === "administered" || c.pricing === "benchmark").map((c) => c.slug);
+if (!ADMIN.length) { console.log("check-administered: no administered/benchmark assets in the catalog — gate not exercised"); process.exit(1); }
 
 // The label strings of every language, from the same dicts the site
 // renders with (main set + world set).
@@ -84,5 +85,5 @@ const walk = (dir) => {
 };
 walk(DIST);
 for (const s of ADMIN) if (!seen.has(s)) fail(s, "no built country pages found — gate not exercised for this asset");
-console.log(errs.length ? "FAIL\n" + errs.join("\n") : `OK (${pages} administered-asset country pages, assets: ${ADMIN.join(", ")})`);
+console.log(errs.length ? "FAIL\n" + errs.join("\n") : `OK (${pages} administered/benchmark-asset country pages, assets: ${ADMIN.join(", ")})`);
 process.exit(errs.length ? 1 : 0);
