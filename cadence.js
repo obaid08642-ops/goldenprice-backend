@@ -95,10 +95,30 @@ export function isOpen(market, date = new Date()) {
   return m.windows.some((w) => w.days.includes(day) && minutes >= toMin(w.start) && minutes < toMin(w.end));
 }
 
+/** Milliseconds until `market` next opens (0 if open now or unknown).
+ *  Sessions start on a minute boundary, so scan minute boundaries up to
+ *  8 days out (covers the 49 h CME weekend + a holiday Monday). The
+ *  scheduler caps its closed-market heartbeat at this value: a plain
+ *  6 h heartbeat phase can sleep hours past the reopening (e.g. a tick
+ *  in the CME daily halt would otherwise wake 6 h later, long after
+ *  the 17:00 CT reopen; a Friday-evening Europe tick could miss most
+ *  of Monday's session). */
+export function msUntilOpen(market, from = new Date()) {
+  if (!MARKETS[market] || isOpen(market, from)) return 0;
+  const t0 = from.getTime();
+  let cand = Math.floor(t0 / MIN) * MIN + MIN;
+  const limit = t0 + 8 * 24 * HOUR;
+  while (cand <= limit) {
+    if (isOpen(market, new Date(cand))) return cand - t0;
+    cand += MIN;
+  }
+  return 8 * 24 * HOUR;
+}
+
 // ---------- class mapping for the 323 records ----------
 const STOCK_EXCHANGE = {
   "saudi-aramco": "tadawul", "al-rajhi-bank": "tadawul", "cib-egypt": "egx",
-  "garanti-bbva": "istanbul", toyota: "tokyo", "samsung-electronics": "korea",
+  "garanti-bbva": "istanbul", asml: "europe", sap: "europe", toyota: "tokyo", "samsung-electronics": "korea",
   tencent: "hongkong", "reliance-industries": "india", nestle: "zurich",
   lvmh: "europe", petrobras: "brazil", vale: "nyse",
 };
@@ -307,7 +327,9 @@ export function scheduleCadence({ name, market, openMs, closedMs, critical = fal
     }
     if (stopped) return;
     const open = isOpen(market);
-    let delay = open ? openMs : (closedMs ?? openMs);
+    // Closed: heartbeat, but never sleep past the next open (+1 s so the
+    // tick lands inside the session, not on its boundary).
+    let delay = open ? openMs : Math.min(closedMs ?? openMs, msUntilOpen(market) + 1000);
     if (open && !critical && guard) {
       const f = guard.slowFactor();
       if (f > 1) {

@@ -2,7 +2,7 @@
 // Run: node --test tests/cadence.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { isOpen, classFor, CADENCE_B, EgressGuard, egressSeedFromEnv, scheduleCadence } from "../cadence.js";
+import { isOpen, msUntilOpen, classFor, CADENCE_B, EgressGuard, egressSeedFromEnv, scheduleCadence } from "../cadence.js";
 
 // December 2026: US on CST (UTC-6), Egypt UTC+2, Riyadh UTC+3.
 test("CME weekend: closed Sat, opens Sun 17:00 CT = Mon 01:00 Cairo", () => {
@@ -159,4 +159,28 @@ test("egress seed: projection uses counted rate since counting start", () => {
   gSlow.record(0.1e9, "upstream", dec12); // 0.05 GB/day
   assert.ok(gSlow.projected(dec12) < 4.5e9);
   assert.equal(gSlow.slowFactor(dec12), 1);
+});
+
+test("msUntilOpen: heartbeat never sleeps past the reopen", () => {
+  // CME daily halt Wed 16:30 CT (22:30 UTC) -> reopen 17:00 CT = 30 min,
+  // not the 6 h closed heartbeat.
+  assert.equal(msUntilOpen("cme", new Date("2026-12-09T22:30:00Z")), 30 * 60_000);
+  // CME weekend: Fri 16:30 CT close (22:30 UTC) -> Sun 17:00 CT (23:00 UTC)
+  // = 48.5 h (the ~49 h weekend), discovered at the open, not 6 h later.
+  assert.equal(msUntilOpen("cme", new Date("2026-12-11T22:30:00Z")), 48.5 * 3600_000);
+  // FX opens Sun 17:00 ET (22:00 UTC), an hour before CME.
+  assert.equal(msUntilOpen("fx", new Date("2026-12-13T21:00:00Z")), 3600_000);
+  // Europe: Fri 17:00 UTC -> Mon 08:00 London = 63 h.
+  assert.equal(msUntilOpen("europe", new Date("2026-12-11T17:00:00Z")), 63 * 3600_000);
+  // Tadawul rests Fri-Sat: Fri 08:00 UTC -> Sun 10:00 Riyadh (07:00 UTC).
+  assert.equal(msUntilOpen("tadawul", new Date("2026-12-11T08:00:00Z")), 47 * 3600_000);
+  // Open now / always open / unknown market = 0.
+  assert.equal(msUntilOpen("cme", new Date("2026-12-09T21:30:00Z")), 0);
+  assert.equal(msUntilOpen("crypto", new Date("2026-12-12T12:00:00Z")), 0);
+  assert.equal(msUntilOpen("nope", new Date("2026-12-12T12:00:00Z")), 0);
+});
+
+test("ASML/SAP fetch in the Europe session, not NYSE hours", () => {
+  assert.deepEqual(classFor({ slug: "asml", kind: "stock" }), { cls: "stock", market: "europe" });
+  assert.deepEqual(classFor({ slug: "sap", kind: "stock" }), { cls: "stock", market: "europe" });
 });
