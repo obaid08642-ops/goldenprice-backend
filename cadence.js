@@ -197,6 +197,7 @@ export class EgressGuard {
     // Counted bytes exclude the seed. Old state stored them as `bytes`.
     this.countedBytes = state?.countedBytes ?? state?.bytes ?? 0;
     this.countedByKind = state?.countedByKind || state?.byKind || {};
+    this.countedByPlan = state?.countedByPlan || {}; // HTTP bytes per API plan (shared-snapshot accounting)
     this.countingStart = state?.countingStart || null; // ISO; when counting began
     this.seed = state?.seed || null;
     this.alarmed = false;
@@ -225,7 +226,7 @@ export class EgressGuard {
     for (const [k, v] of Object.entries(this.countedByKind)) out[k] = (out[k] || 0) + v;
     return out;
   }
-  record(bytes, kind = "other", date = new Date()) {
+  record(bytes, kind = "other", date = new Date(), plan = null) {
     if (!bytes || bytes < 0) return;
     const month = date.toISOString().slice(0, 7);
     if (month !== this.month) {
@@ -233,6 +234,7 @@ export class EgressGuard {
       this.month = month;
       this.countedBytes = 0;
       this.countedByKind = {};
+      this.countedByPlan = {};
       this.seed = null; // seed belongs to its month only; new month is clean
       this.alarmed = false;
       // A live guard rolling over counted from month start; a fresh one
@@ -243,6 +245,7 @@ export class EgressGuard {
     }
     this.countedBytes += bytes;
     this.countedByKind[kind] = (this.countedByKind[kind] || 0) + bytes;
+    if (plan) this.countedByPlan[plan] = (this.countedByPlan[plan] || 0) + bytes;
   }
   /** Month-end projection aware of when counting started: seed + counted
    *  so far, plus the counted rate over the counting window applied to
@@ -270,7 +273,7 @@ export class EgressGuard {
   }
   status(date = new Date()) {
     return {
-      month: this.month, bytes: this.bytes, byKind: this.byKind,
+      month: this.month, bytes: this.bytes, byKind: this.byKind, byPlan: { ...this.countedByPlan },
       countedBytes: this.countedBytes, seed: this.seed,
       countingStart: this.countingStart,
       projectedBytes: this.projected(date), capBytes: this.capBytes,
@@ -280,7 +283,7 @@ export class EgressGuard {
   serialize() {
     return {
       month: this.month, countedBytes: this.countedBytes,
-      countedByKind: this.countedByKind, seed: this.seed,
+      countedByKind: this.countedByKind, countedByPlan: this.countedByPlan, seed: this.seed,
       countingStart: this.countingStart,
       // Back-compat: old code read `bytes` as the counted total.
       bytes: this.countedBytes, byKind: this.countedByKind,
