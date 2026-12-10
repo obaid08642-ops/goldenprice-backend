@@ -156,31 +156,109 @@ export const CADENCE_B = {
 };
 
 // ---------- egress guardrail ----------
+// The counter only sees bytes from the moment it first ran. When it was
+// deployed mid-December 2026 it started near zero while Render had
+// already metered 1.89 GB that month, so its projection could never
+// alarm. A seed fixes that: a configurable baseline of already-metered
+// usage for one named month, kept separate from counted bytes so
+// re-applying it on restart (or correcting it via env) never
+// double-counts. The seed expires with its month; January starts clean.
+export const DEFAULT_EGRESS_SEED = {
+  month: "2026-12",
+  asOf: "2026-12-10T00:00:00Z",
+  bytes: 1.908e9, // ~1.89 GB metered; split below sums to this
+  byKind: { upstream: 1.06e9, http: 0.848e9 },
+};
+
+/** Seed from env, defaulting to the December 2026 actuals above.
+ *  EGRESS_SEED=off disables; EGRESS_SEED_MONTH / _AS_OF /
+ *  _UPSTREAM_BYTES / _HTTP_BYTES / _BYTES override individual fields. */
+export function egressSeedFromEnv(env = {}) {
+  if (String(env.EGRESS_SEED || "").toLowerCase() === "off") return null;
+  const num = (v, d) => { const n = Number(v); return v !== undefined && v !== "" && Number.isFinite(n) && n >= 0 ? n : d; };
+  const upstream = num(env.EGRESS_SEED_UPSTREAM_BYTES, DEFAULT_EGRESS_SEED.byKind.upstream);
+  const http = num(env.EGRESS_SEED_HTTP_BYTES, DEFAULT_EGRESS_SEED.byKind.http);
+  const bytes = num(env.EGRESS_SEED_BYTES, upstream + http);
+  const month = /^\d{4}-\d{2}$/.test(env.EGRESS_SEED_MONTH || "") ? env.EGRESS_SEED_MONTH : DEFAULT_EGRESS_SEED.month;
+  const asOf = env.EGRESS_SEED_AS_OF && !Number.isNaN(Date.parse(env.EGRESS_SEED_AS_OF))
+    ? new Date(env.EGRESS_SEED_AS_OF).toISOString() : DEFAULT_EGRESS_SEED.asOf;
+  if (!bytes) return null;
+  return { month, asOf, bytes, byKind: { upstream, http } };
+}
+
 export class EgressGuard {
   /** capBytes: Render allowance; alarmBytes: projected month-end that
-   *  triggers auto-slow (plan: 4.5 GB of the 5 GB cap). */
-  constructor({ capBytes = 5e9, alarmBytes = 4.5e9, state = null } = {}) {
+   *  triggers auto-slow (plan: 4.5 GB of the 5 GB cap). seed: baseline
+   *  already-metered usage for seed.month (see above). */
+  constructor({ capBytes = 5e9, alarmBytes = 4.5e9, state = null, seed = null, now = new Date() } = {}) {
     this.capBytes = capBytes;
     this.alarmBytes = alarmBytes;
     this.month = state?.month || null; // "YYYY-MM" UTC
-    this.bytes = state?.bytes || 0;
-    this.byKind = state?.byKind || {};
+    // Counted bytes exclude the seed. Old state stored them as `bytes`.
+    this.countedBytes = state?.countedBytes ?? state?.bytes ?? 0;
+    this.countedByKind = state?.countedByKind || state?.byKind || {};
+    this.countingStart = state?.countingStart || null; // ISO; when counting began
+    this.seed = state?.seed || null;
     this.alarmed = false;
+    // A configured seed replaces any stored one for its month (env is the
+    // correction route); it is never added on top of itself.
+    if (seed?.bytes > 0 && seed.month) {
+      if (!this.month) this.month = seed.month;
+      if (seed.month === this.month) {
+        this.seed = seed;
+        // Bytes counted before seeding accrued after the seed's asOf
+        // (the guard deployed later that day), so the counting window
+        // for rate projection starts at asOf, not month start.
+        if (!this.countingStart) this.countingStart = seed.asOf;
+      }
+    }
+    if (this.seed && this.seed.month !== this.month) this.seed = null;
+    if (!this.countingStart && this.month) {
+      // Fresh guard with no seed: counting starts now. Projection falls
+      // back to month-elapsed linear until the window is meaningful.
+      this.countingStart = now.toISOString();
+    }
+  }
+  get bytes() { return this.countedBytes + (this.seed?.bytes || 0); }
+  get byKind() {
+    const out = { ...(this.seed?.byKind || {}) };
+    for (const [k, v] of Object.entries(this.countedByKind)) out[k] = (out[k] || 0) + v;
+    return out;
   }
   record(bytes, kind = "other", date = new Date()) {
     if (!bytes || bytes < 0) return;
     const month = date.toISOString().slice(0, 7);
-    if (month !== this.month) { this.month = month; this.bytes = 0; this.byKind = {}; this.alarmed = false; }
-    this.bytes += bytes;
-    this.byKind[kind] = (this.byKind[kind] || 0) + bytes;
+    if (month !== this.month) {
+      const rolledOver = this.month !== null;
+      this.month = month;
+      this.countedBytes = 0;
+      this.countedByKind = {};
+      this.seed = null; // seed belongs to its month only; new month is clean
+      this.alarmed = false;
+      // A live guard rolling over counted from month start; a fresh one
+      // only counts from its first record.
+      this.countingStart = rolledOver
+        ? new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), 1)).toISOString()
+        : date.toISOString();
+    }
+    this.countedBytes += bytes;
+    this.countedByKind[kind] = (this.countedByKind[kind] || 0) + bytes;
   }
-  /** Linear projection to month-end from elapsed fraction. Before 6 hours
-   *  have elapsed the projection is noise, so it reports actuals only. */
+  /** Month-end projection aware of when counting started: seed + counted
+   *  so far, plus the counted rate over the counting window applied to
+   *  the rest of the month. Before the window reaches 6 hours the rate
+   *  is noise, so fall back to linear over elapsed month (seed pace). */
   projected(date = new Date()) {
     const y = date.getUTCFullYear(), m = date.getUTCMonth();
     const start = Date.UTC(y, m, 1), end = Date.UTC(y, m + 1, 1);
     const elapsed = date.getTime() - start;
     if (elapsed < 6 * HOUR) return this.bytes;
+    const windowStart = this.countingStart ? Date.parse(this.countingStart) : start;
+    const window = date.getTime() - Math.max(windowStart, start);
+    if (window >= 6 * HOUR && windowStart > start) {
+      const rate = this.countedBytes / window;
+      return Math.round(this.bytes + rate * (end - date.getTime()));
+    }
     return Math.round(this.bytes * ((end - start) / elapsed));
   }
   /** 1 = normal, 2 = slow non-critical, 4 = severe (projected over cap). */
@@ -193,11 +271,21 @@ export class EgressGuard {
   status(date = new Date()) {
     return {
       month: this.month, bytes: this.bytes, byKind: this.byKind,
+      countedBytes: this.countedBytes, seed: this.seed,
+      countingStart: this.countingStart,
       projectedBytes: this.projected(date), capBytes: this.capBytes,
       alarmBytes: this.alarmBytes, slowFactor: this.slowFactor(date),
     };
   }
-  serialize() { return { month: this.month, bytes: this.bytes, byKind: this.byKind }; }
+  serialize() {
+    return {
+      month: this.month, countedBytes: this.countedBytes,
+      countedByKind: this.countedByKind, seed: this.seed,
+      countingStart: this.countingStart,
+      // Back-compat: old code read `bytes` as the counted total.
+      bytes: this.countedBytes, byKind: this.countedByKind,
+    };
+  }
 }
 
 // ---------- scheduler ----------

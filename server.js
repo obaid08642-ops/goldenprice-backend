@@ -40,7 +40,7 @@ import { getNews } from "./news.js";
 import { fetchIndustrial, fetchFred, fetchPinksheetMonthly, FRED } from "./sources.js";
 import { loadMonthly } from "./monthly.js";
 import { getJSON, getText, setEgressRecorder } from "./egress-fetch.js";
-import { isOpen, classFor, CADENCE_B, EgressGuard, scheduleCadence } from "./cadence.js";
+import { isOpen, classFor, CADENCE_B, EgressGuard, egressSeedFromEnv, scheduleCadence } from "./cadence.js";
 import { sql as dbSql } from "./db.js";
 import { dbEnabled, initDb, recordPrice, pruneTicks, dailyHistory, recentTicks, listSymbols, bulkDaily, repairDailyOhlc, overviewStats, saveContact, createKey, keyActive, addAlert, activeAlerts, markAlertFired, cancelAlert, savePushSubscription, addPushAlert, countPushAlerts, activePushAlerts, markPushAlertFired, listPushAlerts, deletePushAlert, deletePushSubscription, addTgAlert, countTgAlerts, activeTgAlerts, markTgAlertFired, listTgAlerts, deleteTgAlert, setPushDigest, pushDigestState, digestSubscribers, pushAlertSyms, markDigestSent, recordHit, hitsStats, apiStats, recordBackfillRun, latestBackfillRun, saveWebauthnCredential, listWebauthnCredentials, getWebauthnCredential, updateWebauthnCounter, deleteWebauthnCredential } from "./db.js";
 import webpush from "web-push";
@@ -188,7 +188,10 @@ loadCache();
 // project month-end linearly, and let scheduleCadence slow non-critical
 // classes x2 past a 4.5 GB projection (x4 past the cap itself). State
 // persists in cache.json so a restart cannot reset the month.
-const egressGuard = new EgressGuard({ state: cache.egress || null });
+// Seed with already-metered usage (Dec 2026 actuals by default) so the
+// projection alarms this month despite the counter starting at deploy.
+// Override/disable via EGRESS_SEED* env; seed expires with its month.
+const egressGuard = new EgressGuard({ state: cache.egress || null, seed: egressSeedFromEnv(process.env) });
 setEgressRecorder((bytes, kind) => { egressGuard.record(bytes, kind); cache.egress = egressGuard.serialize(); });
 app.use((req, res, next) => {
   let sent = 0;
