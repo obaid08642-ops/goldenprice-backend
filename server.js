@@ -34,7 +34,7 @@ import { signSession, verifySession, SESSION_COOKIE, SESSION_TTL_SEC } from "./a
 import { b64url as waB64url, fromB64url as waFromB64url, verifyRegistration, verifyAssertion, createChallengeStore } from "./webauthn.js";
 import WebSocket from "ws";
 import { CATALOG, BY_SYM } from "./catalog.js";
-import { classifyStatus, priceModel, validatePrice, validTimestamp } from "./data-quality.js";
+import { classifyStatus, priceModel, publicEntry, publicSrc, validatePrice, validTimestamp } from "./data-quality.js";
 import { sourceRegistry } from "./data-sources.js";
 import { buildBrief, buildWeeklyBrief } from "./brief.js";
 import { getNews } from "./news.js";
@@ -1249,7 +1249,7 @@ app.get("/api/freshness", (req, res) => {
   const out = Object.entries(cache.prices || {}).map(([sym, v]) => {
     const m = priceModel(sym, v, now);
     return {
-      symbol: sym, src: v.src || null, ageSec: v.t ? Math.round((now - v.t) / 1000) : null,
+      symbol: sym, src: publicSrc(v.src), ageSec: v.t ? Math.round((now - v.t) / 1000) : null,
       stale: v.t ? now - v.t > staleWindowMs(v) : true,
       status: m.dataStatus, delayStatus: m.delayStatus, exchangeStatus: m.exchangeStatus, updateIntervalSec: m.updateIntervalSec,
     };
@@ -1279,7 +1279,9 @@ app.get("/api/status", (req, res) => {
     const ageSec = Math.max(0, Math.floor((Date.now() - v.t) / 1000));
     if (!bySrc.has(name) || ageSec < bySrc.get(name)) bySrc.set(name, ageSec);
   }
-  const feeds = [...bySrc.entries()].map(([name, ageSec]) => ({ name, ageSec })).sort((a, b) => a.name.localeCompare(b.name));
+  // Owner rule: feed ids are upstream provider names — emit neutral
+  // numbered labels only (the status page already renumbers rows).
+  const feeds = [...bySrc.values()].sort((a, b) => a - b).map((ageSec, i) => ({ name: `feed-${i + 1}`, ageSec }));
   res.json({
     ok: true, ts: Date.now(), generatedAt: new Date().toISOString(), feeds, lastUpdate: cache.lastUpdate,
     cacheAgeMs: stamps.length ? Date.now() - Math.max(...stamps) : null,
@@ -1301,12 +1303,12 @@ app.get("/api/forecasts", (req, res) => res.json(FORECASTS));
 app.get("/api/gold", (req, res) => {
   const v = get("GOLD");
   if (!v) return res.status(404).json({ error: "Not found" });
-  res.json(v);
+  res.json(publicEntry(v));
 });
 app.get("/api/silver", (req, res) => {
   const v = get("SILVER");
   if (!v) return res.status(404).json({ error: "Not found" });
-  res.json(v);
+  res.json(publicEntry(v));
 });
 app.get("/api/crypto", (req, res) => {
   const list = (req.query.list || "BTC,ETH,BNB,ADA,SOL,XRP,DOGE,LTC,DOT,LINK,SLX")
@@ -1315,19 +1317,19 @@ app.get("/api/crypto", (req, res) => {
   const out = {};
   for (const s of list) {
     const v = get(s);
-    out[s] = v || { error: "Not found" };
+    out[s] = v ? publicEntry(v) : { error: "Not found" };
   }
   res.json(out);
 });
-app.get("/api/crypto/bitcoin", (req, res) => { const v = get("BTC"); if (!v) return res.status(404).json({ error: "Not found" }); res.json(v); });
-app.get("/api/crypto/ethereum", (req, res) => { const v = get("ETH"); if (!v) return res.status(404).json({ error: "Not found" }); res.json(v); });
-app.get("/api/crypto/silverx", (req, res) => { const v = get("SLX"); if (!v) return res.status(404).json({ error: "Not found" }); res.json(v); });
+app.get("/api/crypto/bitcoin", (req, res) => { const v = get("BTC"); if (!v) return res.status(404).json({ error: "Not found" }); res.json(publicEntry(v)); });
+app.get("/api/crypto/ethereum", (req, res) => { const v = get("ETH"); if (!v) return res.status(404).json({ error: "Not found" }); res.json(publicEntry(v)); });
+app.get("/api/crypto/silverx", (req, res) => { const v = get("SLX"); if (!v) return res.status(404).json({ error: "Not found" }); res.json(publicEntry(v)); });
 
 app.get("/api/fx", (req, res) => {
   const from = (req.query.from || "USD").toUpperCase();
   const to = (req.query.to || "EGP").toUpperCase();
   const v = get(`FX_${from}_${to}`);
-  if (v) return res.json({ from, to, ...v });
+  if (v) return res.json({ from, to, ...publicEntry(v) });
   const rf = RATES.rates[from], rt = RATES.rates[to];
   if (rf && rt) return res.json({ from, to, price: rt / rf, unit: "fx", src: "rates-cross", t: RATES.updated || null });
   return res.status(404).json({ error: "Not found" });
@@ -1382,14 +1384,14 @@ const FX_PEG_REFERENCE = { SAR: 3.75, AED: 3.6725, KWD: 0.3094 };
 function fxBreaches(mine, ref) {
   const out = [];
   const legs = [
-    ...["EUR", "GBP", "JPY", "INR", "TRY"].map((cur) => [cur, ref ? ref[cur] : null, "ECB/Frankfurter"]),
-    ...Object.entries(FX_PEG_REFERENCE).map(([cur, peg]) => [cur, peg, "USD peg/reference"]),
+    ...["EUR", "GBP", "JPY", "INR", "TRY"].map((cur) => [cur, ref ? ref[cur] : null, "reference"]),
+    ...Object.entries(FX_PEG_REFERENCE).map(([cur, peg]) => [cur, peg, "reference"]),
   ];
   for (const [cur, theirs, label] of legs) {
     const m = mine ? mine[cur] : null;
     if (!m || !theirs) continue;
     const dev = (m - theirs) / theirs;
-    if (Math.abs(dev) > FX_TRIPWIRE_BAND) out.push(`${cur}: er-api ${m} vs ${label} ${theirs} (${dev >= 0 ? "+" : ""}${(dev * 100).toFixed(2)}%)`);
+    if (Math.abs(dev) > FX_TRIPWIRE_BAND) out.push(`${cur}: rate ${m} vs ${label} ${theirs} (${dev >= 0 ? "+" : ""}${(dev * 100).toFixed(2)}%)`);
   }
   return out;
 }
@@ -1664,7 +1666,7 @@ async function getOverviewBody() {
     // update interval, provider and validation timestamp (data-quality.js).
     const model = priceModel(sym, cur || (closes.length ? { price, src: "history", t: null } : null));
     items[sym] = {
-      price, unit: cur?.unit || (BY_SYM[sym]?.index ? "points" : "usd"), src: cur?.src || (closes.length ? "history" : null), t: cur?.t || null,
+      price, unit: cur?.unit || (BY_SYM[sym]?.index ? "points" : "usd"), src: cur ? publicSrc(cur.src) : (closes.length ? "history" : null), t: cur?.t || null,
       stale: cur ? Date.now() - cur.t > staleWindowMs(cur) : true,
       status: model.dataStatus, delayStatus: model.delayStatus, exchangeStatus: model.exchangeStatus,
       updateIntervalSec: model.updateIntervalSec, provider: model.provider, validated: model.validatedTimestamp,
@@ -1699,7 +1701,9 @@ function sendJsonEtag(req, res, payload, cacheControl) {
   return res.send(payload.json);
 }
 function ratesPayload() {
-  return jsonPayload("rates", RATES);
+  // Owner rule: RATES.source is an upstream host name internally; the
+  // public payload carries the neutral source only.
+  return jsonPayload("rates", { ...RATES, source: "Radar Price" });
 }
 async function overviewPayload(lite, since) {
   const body = await getOverviewBody();
@@ -1954,7 +1958,7 @@ app.get("/api/metals", (req, res) => {
   const out = {};
   for (const m of list) {
     const v = get(m);
-    out[m] = v ? { ...v, stale: Date.now() - v.t > staleWindowMs(v) } : { error: "Not found" };
+    out[m] = v ? { ...publicEntry(v), stale: Date.now() - v.t > staleWindowMs(v) } : { error: "Not found" };
   }
   res.json(out);
 });
@@ -1962,20 +1966,20 @@ app.get("/api/metals/:metal", (req, res) => {
   const metal = String(req.params.metal || "").toUpperCase();
   const v = get(metal);
   if (!v) return res.status(404).json({ error: "Not found" });
-  res.json(v);
+  res.json(publicEntry(v));
 });
 
 app.get("/api/energy", (req, res) => {
   const list = (req.query.list || "wti,brent,natgas").split(",").map((s) => s.trim().toUpperCase());
   const out = {};
   for (const n of list) {
-    out[n] = get(n) || { error: "Not found" };
+    { const v = get(n); out[n] = v ? publicEntry(v) : { error: "Not found" }; }
   }
   res.json(out);
 });
-app.get("/api/oilgas/wti", (req, res) => { const v = get("WTI"); if (!v) return res.status(404).json({ error: "Not found" }); res.json(v); });
-app.get("/api/oilgas/brent", (req, res) => { const v = get("BRENT"); if (!v) return res.status(404).json({ error: "Not found" }); res.json(v); });
-app.get("/api/oilgas/gas", (req, res) => { const v = get("NATGAS"); if (!v) return res.status(404).json({ error: "Not found" }); res.json(v); });
+app.get("/api/oilgas/wti", (req, res) => { const v = get("WTI"); if (!v) return res.status(404).json({ error: "Not found" }); res.json(publicEntry(v)); });
+app.get("/api/oilgas/brent", (req, res) => { const v = get("BRENT"); if (!v) return res.status(404).json({ error: "Not found" }); res.json(publicEntry(v)); });
+app.get("/api/oilgas/gas", (req, res) => { const v = get("NATGAS"); if (!v) return res.status(404).json({ error: "Not found" }); res.json(publicEntry(v)); });
 
 // Monthly series (World Bank Pink Sheet, FRED monthly) are stamped with the data
 // month, so the 3-day staleness window would flag them ~27 days a month. Give
@@ -2211,7 +2215,7 @@ function flatlineBreaches(prices, lastChange, t) {
     const v = prices ? prices[sym] : null;
     if (!lc || !v) continue;
     const ageH = (t - lc.since) / 3600000;
-    if (ageH > limitHours) out.push({ symbol: sym, price: v.price, src: v.src || null, unchangedHours: Number(ageH.toFixed(1)), limitHours });
+    if (ageH > limitHours) out.push({ symbol: sym, price: v.price, src: publicSrc(v.src), unchangedHours: Number(ageH.toFixed(1)), limitHours });
   }
   return out;
 }

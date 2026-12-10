@@ -93,11 +93,17 @@ export function sendSnapshot(req, res, { entry, hit }, maxAgeSec) {
   if (inm && inm.split(",").map((x) => x.trim().replace(/^W\//, "")).includes(entry.etag)) {
     return res.status(304).end();
   }
+  // Report bytes actually sent for the per-key fair-use bandwidth cap
+  // (#478): snapshot routes bypass res.json/gzipJson, so without this the
+  // cap would miss overview/chart/rates/price/local entirely. A 304 above
+  // sends no body and reports nothing.
   if (/\bgzip\b/.test(String(req.headers["accept-encoding"] || "")) && entry.gz.length < entry.json.length) {
     res.set({ "Content-Encoding": "gzip", "Content-Length": String(entry.gz.length) });
+    req.onApiBytes?.(entry.gz.length);
     return res.end(entry.gz);
   }
   res.set("Content-Length", String(entry.json.length));
+  req.onApiBytes?.(entry.json.length);
   return res.end(entry.json);
 }
 
