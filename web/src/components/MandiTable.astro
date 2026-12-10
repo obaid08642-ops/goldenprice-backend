@@ -1,0 +1,47 @@
+---
+// National mandi (APMC wholesale) aggregate table for the India costs page.
+// +0 built files: rendered inside the existing /[lang]/in/costs/ page, no
+// per-market or per-commodity routes. Renders nothing until a fresh
+// snapshot exists (mandiFor enforces status + 7-day render freshness).
+// Labels are inline en/ar/hi for the pilot (other languages fall back to
+// English commodity names); move to the dictionaries if the pilot graduates
+// — see NOTES.md. The attribution line is a GODL-India licence condition:
+// provider, dataset, source URL and licence must stay explicit. This does
+// not breach the never-name-upstream rule (check-source-names.mjs): the
+// Directorate of Marketing and Inspection / AGMARKNET is the publishing
+// body for this local board price, like a ministry or Eurostat, not a
+// commercial feed provider.
+import { mandiFor, mandiLabel } from "../data/mandi";
+const { lang } = Astro.props;
+const x = mandiFor("IN");
+const L = {
+  en: { h: "Mandi prices in India today (wholesale)", sub: "National median of modal prices reported by APMC mandis, ₹ per quintal (100 kg). The range covers the middle half of reporting markets.", commodity: "Commodity", median: "Median", range: "Most markets (middle half)", perKg: "≈ ₹/kg", markets: "markets", asof: "Latest mandi reports", note: "Wholesale mandi prices, not retail shop prices. Each mandi reports its own auction day, so the latest date can differ by commodity. Confirm the rate at your local APMC before selling." },
+  ar: { h: "أسعار الماندي في الهند اليوم (جملة)", sub: "الوسيط الوطني للأسعار الأكثر شيوعًا المُبلَّغ عنها من أسواق APMC، بالروبية لكل قنطار (100 كجم). النطاق يغطي النصف الأوسط من الأسواق المُبلِّغة.", commodity: "السلعة", median: "الوسيط", range: "معظم الأسواق (النصف الأوسط)", perKg: "≈ روبية/كجم", markets: "سوقًا", asof: "أحدث تقارير الماندي", note: "أسعار جملة في الماندي، وليست أسعار متاجر التجزئة. كل سوق يُبلِّغ عن يوم مزاده، لذا قد يختلف أحدث تاريخ حسب السلعة. تأكد من السعر في سوق APMC المحلي قبل البيع." },
+  hi: { h: "भारत में आज के मंडी भाव (थोक)", sub: "APMC मंडियों द्वारा रिपोर्ट किए गए मॉडल भावों का राष्ट्रीय माध्य, ₹ प्रति क्विंटल (100 किलो)। रेंज रिपोर्ट करने वाली मंडियों के बीच के आधे हिस्से को दर्शाती है।", commodity: "फसल", median: "माध्य भाव", range: "अधिकांश मंडियाँ (बीच का आधा हिस्सा)", perKg: "≈ ₹/किलो", markets: "मंडियाँ", asof: "नवीनतम मंडी रिपोर्ट", note: "ये थोक मंडी भाव हैं, खुदरा दुकान के भाव नहीं। हर मंडी अपने नीलामी दिन की रिपोर्ट करती है, इसलिए नवीनतम तारीख फसल के अनुसार अलग हो सकती है। बेचने से पहले अपने स्थानीय APMC में भाव की पुष्टि करें।" },
+} as const;
+const t = (L as any)[lang] ?? L.en;
+const inr = (v: number) => `₹${v.toLocaleString("en-IN")}`;
+---
+{x && (
+  <section class="card" id="mandi">
+    <h2>{t.h}</h2>
+    <p class="k">{t.sub}</p>
+    <div class="tbl"><table>
+      <thead><tr><th>{t.commodity}</th><th class="n">{t.median}</th><th class="n">{t.range}</th><th class="n">{t.perKg}</th></tr></thead>
+      <tbody>
+        {x.rows.map((r) => (
+          <tr id={`mandi-${r.id}`}>
+            <td>{mandiLabel(r.id, lang)}<div class="k small">{r.markets} {t.markets} · {r.latestDate}</div></td>
+            <td class="n">{inr(r.medianInrPerQuintal)}</td>
+            <td class="n k">{inr(r.p25InrPerQuintal)}–{inr(r.p75InrPerQuintal)}</td>
+            <td class="n k">₹{(r.medianInrPerQuintal / 100).toFixed(2)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table></div>
+    <p class="k small">{t.note}</p>
+    <div class="k small">
+      {t.asof}: {x.date} · Data has been published by {x.attribution!.provider} and sourced from Open Government Data (OGD) Platform of India: <a href={x.attribution!.datasetUrl}>{x.attribution!.dataset}</a>. Published under <a href={x.attribution!.licenceUrl}>{x.attribution!.licence}</a>. Aggregated by Radar Price (national median across reporting mandis); the provider does not endorse this use.
+    </div>
+  </section>
+)}

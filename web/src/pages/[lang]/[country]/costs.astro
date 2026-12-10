@@ -4,6 +4,7 @@ import "../../../i18n/load";
 import { combos, url, SITE_NAME } from "../../../lib/paths";
 import { langsFor, allLangsFor } from "../../../data/countries";
 import { costsFor, hasCosts } from "../../../data/costs";
+import MandiTable from "../../../components/MandiTable.astro";
 import { adminNoticeFor, noticesForCountry } from "../../../data/admin-notices";
 import { ASSETS } from "../../../data/assets";
 import { renderAdminNotice } from "../../../lib/render";
@@ -38,8 +39,22 @@ if (c.fuel?.tiers?.length) for (const tier of c.fuel.tiers) {
 }
 // No brand suffix: the template is already the longest title on the site
 // (Phase 4, §4.1 long-title fix) and asset-page titles carry no suffix either.
-const title = t(lang, "costs_title", { country: name });
-const description = t(lang, "costs_desc", { country: name, cur: country.cur });
+// Title/lead must promise only sections this country actually renders:
+// costs_title/costs_desc name fuel + electricity + Big Mac, which is false
+// where e.g. no fuel row exists (PH/IN). Keep the original templates only
+// when all three promised sections are present; otherwise compose from the
+// existing section-heading keys (no new dict keys, all 97 languages).
+const costSections = [
+  ...(rows.length > 0 ? [t(lang, "fuel_h")] : []),
+  ...(c.electricity ? [t(lang, "elec_h")] : []),
+  ...(c.water ? [t(lang, "water_h")] : []),
+  ...(c.lpg_cylinder ? [t(lang, "lpg_cyl_h")] : []),
+  ...(c.gas ? [t(lang, "gas_h")] : []),
+  ...(c.bigmac ? [t(lang, "bigmac_h")] : []),
+];
+const fullCosts = rows.length > 0 && !!c.electricity && !!c.bigmac;
+const title = fullCosts ? t(lang, "costs_title", { country: name }) : `${t(lang, "nav_costs")} · ${name}: ${(costSections.length ? costSections : [t(lang, "nav_costs")]).join(" · ")}`;
+const description = fullCosts ? t(lang, "costs_desc", { country: name, cur: country.cur }) : `${(costSections.length ? costSections : [t(lang, "nav_costs")]).join(" · ")} — ${name} (${country.cur}). ${t(lang, "costs_note")}`;
 const alternates = [...allLangsFor(country).map((l) => ({ hreflang: `${l}-${country.code}`, href: url(l, country.code, "costs") })), { hreflang: "x-default", href: url("en", country.code, "costs") }];
 // FAQ mirrors the data blocks actually published for this country: one entry
 // per present block (fuel / electricity / Big Mac), plus a freshness entry.
@@ -79,7 +94,7 @@ const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: ti
 ---
 <Base lang={lang} country={country} slug="costs" title={title} description={description} alternates={alternates} jsonld={jsonld}>
   <main class="m">
-    <section class="card prose"><h1>{t(lang, "costs_title", { country: name })}</h1><p>{description}</p></section>
+    <section class="card prose"><h1>{title}</h1><p>{description}</p></section>
     {rows.length > 0 && <section class="card" id="fuel"><h2>{t(lang, "cs_fuel_h", { country: name })}</h2>
       <div class="tbl"><table><tbody>{rows.map((r) => <tr id={r.id}><td>{r.label}<div class="k small">{r.src} · {r.date}</div></td><td class="n">{r.value} <span class="k">{r.unit}</span></td><td class="n k">{r.sub}</td></tr>)}</tbody></table></div>
       {rows.map((r) => <p id={`${r.id}-price`}>{r.line}</p>)}
@@ -101,6 +116,7 @@ const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: ti
     {c.bigmac && <section class="card"><h2>{t(lang, "bigmac_h")}</h2>
       <div class="big">{new Intl.NumberFormat(loc, { style: "currency", currency: c.bigmac.cur, maximumFractionDigits: 2 }).format(c.bigmac.local)} <span class="k">≈ {usd(c.bigmac.usd)}</span></div><p class="k">{t(lang, "bigmac_note", { country: name })}</p>
       <div class="k small">{t(lang, "costs_asof", { date: c.bigmac.date })} · {t(lang, "costs_source", { src: "The Economist Big Mac index (CC BY 4.0)" })}</div></section>}
+    {country.code === "IN" && <MandiTable lang={lang} />}
     {tailNotices.map((n) => <div class="stack" id={n.slug} set:html={n.html} />)}
     {noticeRows.length > 0 && <section class="card" id="administered"><h2>{t(lang, "an_list_h", { country: name })}</h2>
       <div class="tbl"><table><tbody>{noticeRows.map((r) => <tr id={`notice-${r.slug}`}><td>{r.label}</td><td class="n">{r.price}</td><td class="k">{r.season}</td></tr>)}</tbody></table></div>

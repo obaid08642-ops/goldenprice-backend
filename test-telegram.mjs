@@ -2,7 +2,8 @@
 // Run from the repo root AFTER applying the patch:  node test-telegram.mjs
 // No network, no token: only parser / formatter / brief-builder behaviour.
 import assert from "node:assert";
-import { telegramSecret, mapSiteLang, parseCommand, findAsset, formatPriceReply, buildBriefTexts, buildBriefCaption, riyadhDayHour, sendChannelVideo, buildCategoryKeyboard, buildAssetKeyboard, parseMenuCallback, MENU_KINDS, MENU_PAGE_SIZE, parseAlertCommand, resolveAlertTarget, alertCrossed, TG_ALERT_LIMIT } from "./telegram.js";
+import { buildWeeklyBrief } from "./brief.js";
+import { telegramSecret, mapSiteLang, parseCommand, findAsset, formatPriceReply, buildBriefTexts, buildBriefCaption, buildWeeklyTexts, buildWeeklyKeyboard, isWeeklyWindow, riyadhDayHour, sendChannelVideo, buildCategoryKeyboard, buildAssetKeyboard, parseMenuCallback, MENU_KINDS, MENU_PAGE_SIZE, parseAlertCommand, resolveAlertTarget, alertCrossed, TG_ALERT_LIMIT } from "./telegram.js";
 
 let n = 0;
 const ok = (name, fn) => { fn(); n++; console.log("PASS", name); };
@@ -113,6 +114,97 @@ ok("riyadhDayHour resolves the Riyadh calendar day and hour", () => {
   assert.deepEqual(riyadhDayHour(new Date("2026-12-07T04:59:00Z")), { day: "2026-12-07", hour: 7 });
   assert.deepEqual(riyadhDayHour(new Date("2026-12-07T09:00:00Z")), { day: "2026-12-07", hour: 12 });
   assert.deepEqual(riyadhDayHour(new Date("2026-12-07T21:30:00Z")), { day: "2026-12-08", hour: 0 });
+});
+
+// Weekly report fixtures: 7-day closes ending Friday 2026-12-11, anchored
+// on Friday 2026-12-04. GOLD also carries a 10-day-old extreme close
+// (2026-12-01) that must not become the anchor or enter the week range,
+// and THIN has only recent closes, so it is excluded from the movers.
+const WEEK_CATALOG = [
+  ...CATALOG,
+  { sym: "ETH", slug: "ethereum", kind: "crypto", code: "ETH", name: "Ethereum", units: [{ key: "coin", f: 1 }], tail: true },
+  { sym: "THIN", slug: "thin", kind: "crypto", code: "THIN", name: "Thin Coin", units: [{ key: "coin", f: 1 }], tail: true },
+];
+const WEEK_BY_SYM = Object.fromEntries(WEEK_CATALOG.map((c) => [c.sym, c]));
+const wk = (from, to, mid) => [
+  { date: "2026-12-04", value: from },
+  ...(mid ? [{ date: "2026-12-08", value: mid }] : []),
+  { date: "2026-12-11", value: to },
+];
+const WEEK_HISTORY = {
+  GOLD: [{ date: "2026-12-01", value: 9999 }, ...wk(2600, 2730, 2580)],
+  SILVER: wk(30, 31.8),
+  COPPER: wk(9000, 8820),
+  WTI: wk(70, 66.5),
+  NATGAS: wk(3, 3.6),
+  BTC: wk(90000, 99000),
+  ETH: wk(3000, 2700),
+  SPX: wk(6000, 6120),
+  THIN: [{ date: "2026-12-10", value: 10 }, { date: "2026-12-11", value: 20 }],
+};
+const weekDeps = (history = WEEK_HISTORY) => ({
+  getOverview: async () => ({ updated: "2026-12-11T06:00:00Z", items: { GOLD: { price: 2730 }, SILVER: { price: 31.8 } } }),
+  dailyHistory: async (sym) => history[sym] || [],
+  catalog: WEEK_CATALOG, bySym: WEEK_BY_SYM,
+});
+const WEEKLY_FX = await buildWeeklyBrief(weekDeps());
+
+ok("buildWeeklyBrief: 7-day movers top 3/3, gold week range + change", () => {
+  assert.equal(WEEKLY_FX.moverCount, 8, "THIN excluded (no 6+ day anchor), 8 computable");
+  assert.deepEqual(WEEKLY_FX.gainers.map((m) => m.sym), ["NATGAS", "BTC", "SILVER"]);
+  assert.deepEqual(WEEKLY_FX.gainers.map((m) => m.changePct), [20, 10, 6]);
+  assert.deepEqual(WEEKLY_FX.losers.map((m) => m.sym), ["ETH", "WTI", "COPPER"]);
+  assert.deepEqual(WEEKLY_FX.losers.map((m) => m.changePct), [-10, -5, -2]);
+  assert.equal(WEEKLY_FX.goldWeek.low, 2580, "range low is the in-window close, not the 10-day-old extreme");
+  assert.equal(WEEKLY_FX.goldWeek.high, 2730);
+  assert.equal(WEEKLY_FX.goldWeek.changePct, 5);
+  assert.equal(WEEKLY_FX.goldWeek.fromDate, "2026-12-04");
+  assert.equal(WEEKLY_FX.goldWeek.toDate, "2026-12-11");
+  assert.equal(WEEKLY_FX.goldWeek.positionPct, 100);
+  const silver = WEEKLY_FX.levels.find((l) => l.sym === "SILVER");
+  assert.equal(silver.changePct, 6);
+});
+
+ok("buildWeeklyTexts renders AR+EN single message with karats, movers, UTM", () => {
+  const overview = { items: { GOLD: { price: 2730 }, SILVER: { price: 31.8 } } };
+  const w = buildWeeklyTexts({ overview, rates: RATES, weekly: WEEKLY_FX, now: new Date("2026-12-11T06:30:00Z") });
+  assert.ok(w, "weekly texts expected");
+  assert.ok(w.ar.includes("حصاد الأسبوع") && w.ar.includes("الأسبوع المنتهي"), "AR heading + week-ending date");
+  assert.ok(w.en.includes("Week in review") && w.en.includes("Week ending"), "EN heading + week-ending date");
+  assert.ok(w.ar.includes("عيارات نهاية الأسبوع") && w.en.includes("End-of-week karats"), "end-of-week karat label");
+  for (const flag of ["🇪🇬", "🇸🇦", "🇦🇪"]) assert.ok(w.ar.includes(flag) && w.en.includes(flag), "EG/SA/AE karat rows present");
+  assert.ok(w.ar.includes("عيار 24") && w.ar.includes("عيار 21") && w.ar.includes("عيار 18"), "AR 24/21/18 karats");
+  assert.ok(w.en.includes("24K") && w.en.includes("21K") && w.en.includes("18K"), "EN 24/21/18 karats");
+  assert.ok(w.ar.includes("نطاق الأسبوع") && w.ar.includes("2,580") && w.ar.includes("2,730"), "gold week range in AR");
+  assert.ok(w.en.includes("Week range") && w.en.includes("2026-12-04") && w.en.includes("2026-12-11"), "gold week range + as-of dates in EN");
+  assert.ok(w.ar.includes("أكبر صعود") && w.ar.includes("Natural gas") && w.ar.includes("▲ +20%"), "top gainer in AR");
+  assert.ok(w.en.includes("Top losers") && w.en.includes("Ethereum") && w.en.includes("▼ -10%"), "top loser in EN");
+  assert.ok(w.ar.includes("/ar/eg/gold/?utm_source=telegram&utm_medium=social&utm_campaign=weekly-report"), "AR link carries weekly UTM");
+  assert.ok(w.en.includes("/en/eg/gold/?utm_source=telegram&utm_medium=social&utm_campaign=weekly-report"), "EN link carries weekly UTM");
+  assert.ok(!w.combined.includes("daily-brief"), "no daily campaign tag anywhere");
+  const iAr = w.combined.indexOf("حصاد الأسبوع"), iDiv = w.combined.indexOf("➖ ➖ ➖"), iEn = w.combined.indexOf("Week in review");
+  assert.ok(iAr > -1 && iDiv > iAr && iEn > iDiv, "combined is AR, divider, EN in one message");
+  const kb = JSON.stringify(buildWeeklyKeyboard());
+  assert.ok(kb.includes("utm_campaign=weekly-report") && !kb.includes("daily-brief"), "buttons carry weekly UTM only");
+  assert.ok(kb.includes("t.me/RadarPriceGoldBot?start=menu"), "bot menu button kept");
+});
+
+ok("buildWeeklyTexts refuses missing gold/silver and thin weeks", () => {
+  const overview = { items: { GOLD: { price: 2730 }, SILVER: { price: 31.8 } } };
+  assert.equal(buildWeeklyTexts({ overview: { items: { GOLD: { price: null }, SILVER: { price: 31.5 } } }, rates: RATES, weekly: WEEKLY_FX }), null, "missing gold price refuses");
+  assert.equal(buildWeeklyTexts({ overview: { items: { GOLD: { price: 2730 }, SILVER: { price: null } } }, rates: RATES, weekly: WEEKLY_FX }), null, "missing silver price refuses");
+  assert.equal(buildWeeklyTexts({ overview, rates: RATES, weekly: { ...WEEKLY_FX, moverCount: 4 } }), null, "fewer than 5 computable movers refuses");
+  assert.equal(buildWeeklyTexts({ overview, rates: RATES, weekly: { ...WEEKLY_FX, goldWeek: null } }), null, "missing gold week range refuses");
+  assert.equal(buildWeeklyTexts({ overview, rates: RATES, weekly: null }), null, "missing weekly facts refuse");
+});
+
+ok("isWeeklyWindow: Friday Riyadh 08:00-12:00 only", () => {
+  assert.equal(isWeeklyWindow(new Date("2026-12-11T06:30:00Z")), true, "Friday 09:30 Riyadh");
+  assert.equal(isWeeklyWindow(new Date("2026-12-11T05:00:00Z")), true, "Friday 08:00 Riyadh");
+  assert.equal(isWeeklyWindow(new Date("2026-12-11T09:00:00Z")), false, "Friday 12:00 Riyadh is outside");
+  assert.equal(isWeeklyWindow(new Date("2026-12-11T04:59:00Z")), false, "Friday 07:59 Riyadh is outside");
+  assert.equal(isWeeklyWindow(new Date("2026-12-10T06:30:00Z")), false, "Thursday 09:30 Riyadh");
+  assert.equal(isWeeklyWindow(new Date("2026-12-12T06:30:00Z")), false, "Saturday 09:30 Riyadh");
 });
 
 ok("buildBriefCaption composes AR + divider + EN (the fallback composition)", () => {
@@ -302,6 +394,93 @@ ok("alertCrossed: fires at the cross, never on a missing price, never early", ()
   assert.equal(briefPosts().length, 1, "no post outside the Riyadh morning window");
   fsx.rmSync(stateFile, { force: true });
   n++; console.log("PASS", "brief: outside the Riyadh window nothing posts");
+}
+
+// Weekly report end-to-end: a mounted bot with its own recording node-fetch
+// stub. Friday in-window posts ONE combined text message (never the daily
+// card photo), writes telegram:lastWeeklyDay to kv, and does not repost —
+// same instance, fresh instance after a state-file wipe, or off-Friday.
+// A thin week (<5 movers) posts nothing and does not consume the day.
+{
+  const fsx = await import("node:fs");
+  const { register } = await import("node:module");
+  const stateFile = new URL("./telegram-state.json", import.meta.url);
+  const stubSrc = [
+    "export const calls = [];",
+    "export default async function fetch(url, opts = {}) {",
+    "  calls.push({ url: String(url), payload: JSON.parse(opts?.body || '{}') });",
+    "  return { ok: true, status: 200, json: async () => ({ ok: true, result: { message_id: 1 } }), arrayBuffer: async () => new ArrayBuffer(0) };",
+    "}",
+  ].join("\n");
+  const stubUrl = "data:text/javascript," + encodeURIComponent(stubSrc);
+  const stub = await import(stubUrl);
+  const hookSrc = "export async function resolve(specifier, context, next) {\n" +
+    "  if (specifier === \"node-fetch\") return { url: " + JSON.stringify(stubUrl) + ", shortCircuit: true };\n" +
+    "  return next(specifier, context);\n" +
+    "}\n";
+  register("data:text/javascript," + encodeURIComponent(hookSrc));
+
+  const weeklyPosts = () => stub.calls.filter((c) => c.url.includes("/sendMessage") && c.payload.chat_id === "@testchan");
+  const kvStore = new Map();
+  const kv = { kvGet: async (k) => (kvStore.has(k) ? kvStore.get(k) : null), kvSet: async (k, v) => { kvStore.set(k, v); } };
+  let weeklyFx = WEEKLY_FX;
+  const depsFor = (nowIso) => ({
+    app: { post: () => {} }, limited: () => false, clientIp: () => "127.0.0.1",
+    getOverview: async () => ({ items: { GOLD: { price: 2730 }, SILVER: { price: 31.8 } } }),
+    getRates: () => ({ rates: RATES }), CATALOG,
+    getWeeklyBrief: async () => weeklyFx,
+    ...kv, now: () => new Date(nowIso),
+  });
+  const FRI_IN = "2026-12-11T06:30:00Z"; // Friday 09:30 Asia/Riyadh
+  const THU_IN = "2026-12-10T06:30:00Z"; // Thursday 09:30 Asia/Riyadh
+
+  fsx.rmSync(stateFile, { force: true });
+  const tgW = (await import("./telegram.js?weekly-a")).mountTelegram(depsFor(FRI_IN));
+  await tgW.checkWeekly();
+  assert.equal(weeklyPosts().length, 1, "exactly one weekly post");
+  const txt = weeklyPosts()[0].payload.text;
+  const iAr = txt.indexOf("حصاد الأسبوع"), iDiv = txt.indexOf("➖ ➖ ➖"), iEn = txt.indexOf("Week in review");
+  assert.ok(iAr > -1 && iDiv > iAr && iEn > iDiv, "AR block, divider, EN block — one message");
+  assert.ok(!stub.calls.some((c) => c.url.includes("/sendPhoto") || c.url.includes("/api/card/")), "no daily card attached to the weekly post");
+  const kbJson = JSON.stringify(weeklyPosts()[0].payload.reply_markup || {});
+  assert.ok(kbJson.includes("utm_campaign=weekly-report") && !kbJson.includes("daily-brief"), "weekly keyboard UTM");
+  assert.equal(kvStore.get("telegram:lastWeeklyDay"), "2026-12-11", "the Riyadh Friday is written to kv after posting");
+  await tgW.checkWeekly();
+  assert.equal(weeklyPosts().length, 1, "a second cycle the same Friday does not repost");
+  n++; console.log("PASS", "weekly: ONE combined text post, no card, kv written, no same-day repost");
+
+  // Redeploy simulation: state file wiped, fresh module instance — only
+  // the kv day can stop the repost, and it does.
+  await new Promise((r) => setTimeout(r, 1200));
+  fsx.rmSync(stateFile, { force: true });
+  const tgW2 = (await import("./telegram.js?weekly-b")).mountTelegram(depsFor(FRI_IN));
+  await tgW2.checkWeekly();
+  assert.equal(weeklyPosts().length, 1, "no repost after a redeploy when kv holds the day");
+  n++; console.log("PASS", "weekly: redeploy with empty file state does not repost (kv wins over file)");
+
+  // Off-Friday gate: empty kv, Thursday in-window — nothing posts.
+  kvStore.clear();
+  fsx.rmSync(stateFile, { force: true });
+  const tgW3 = (await import("./telegram.js?weekly-c")).mountTelegram(depsFor(THU_IN));
+  await tgW3.checkWeekly();
+  assert.equal(weeklyPosts().length, 1, "no weekly post on Thursday");
+  n++; console.log("PASS", "weekly: off-Friday nothing posts");
+
+  // Thin week: <5 computable movers on Friday — skipped, day not consumed,
+  // so a later cycle with full data still posts.
+  weeklyFx = { ...WEEKLY_FX, moverCount: 4 };
+  fsx.rmSync(stateFile, { force: true });
+  const tgW4 = (await import("./telegram.js?weekly-d")).mountTelegram(depsFor(FRI_IN));
+  await tgW4.checkWeekly();
+  assert.equal(weeklyPosts().length, 1, "thin week is skipped, never published");
+  assert.equal(kvStore.has("telegram:lastWeeklyDay"), false, "a skipped week does not consume the day");
+  weeklyFx = WEEKLY_FX;
+  await tgW4.checkWeekly();
+  assert.equal(weeklyPosts().length, 2, "full data later in the window still posts");
+  assert.equal(kvStore.get("telegram:lastWeeklyDay"), "2026-12-11");
+  await new Promise((r) => setTimeout(r, 1200));
+  fsx.rmSync(stateFile, { force: true });
+  n++; console.log("PASS", "weekly: thin week skipped without consuming the day");
 }
 
 // Price alerts end-to-end: a mounted bot with its own recording node-fetch
