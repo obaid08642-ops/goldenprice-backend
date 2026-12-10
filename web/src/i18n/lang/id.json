@@ -26,7 +26,7 @@
     "p_5y": "5 tahun",
     "dv_faq3_q": "Aset apa saja yang dicakup?",
     "fc_lo52": "Terendah 52 minggu",
-    "dv_plans_note": "Harga dalam USD per bulan dan dapat berubah. Kunci gratis memerlukan persetujuan; kunci berbayar aktif secara otomatis setelah pembayaran terkonfirmasi. Batas Enterprise atau yang lebih tinggi:",
+    "dv_plans_note": "Harga dalam USD per bulan dan dapat berubah. Kunci gratis memerlukan persetujuan; kunci berbayar aktif secara otomatis setelah pembayaran terkonfirmasi. Batas Enterprise atau yang lebih tinggi: Credits: price=1, rates=2, chart=10, overview=25; daily = burst cap.",
     "dv_app_note": "Paket berbayar tidak dijual di dalam aplikasi. Untuk berlangganan atau memperpanjang, buka halaman pengembang di situs web kami — paket dan kunci API Anda sama persis di sana.",
     "dv_app_btn": "Buka situs web",
     "used_note": "Perhiasan bekas biasanya dibeli kembali di bawah harga baru. Ini adalah estimasi umum.",
@@ -53,7 +53,7 @@
     "cat_more": "Tampilkan lebih banyak",
     "history_note": "Riwayat dibuat dari harga penutupan harian.",
     "cat_construction": "Bahan konstruksi",
-    "dv_faq1_a": "Ya. Paket Free mencakup setiap aset yang kami lacak — termasuk komoditas long-tail yang tidak tersedia sama sekali di sebagian besar API harga — dengan 150 permintaan per bulan. Kunci gratis disetujui secara manual, biasanya dalam sehari, dan kami meminta Anda mencantumkan kredit untuk situs ini.",
+    "dv_faq1_a": "Ya. Paket Free mencakup setiap aset yang kami lacak — termasuk komoditas long-tail yang tidak tersedia sama sekali di sebagian besar API harga — dengan 10,500 permintaan per bulan. Kunci gratis disetujui secara manual, biasanya dalam sehari, dan kami meminta Anda mencantumkan kredit untuk situs ini.",
     "hist_date": "Tanggal",
     "dev_purpose": "Apa yang akan Anda buat?",
     "contact_ok": "Terima kasih. Pesan Anda sudah terkirim.",
@@ -250,7 +250,7 @@
     "contact_msg": "Pesan",
     "dv_k_forex": "pasangan mata uang",
     "dv_ep_chart": "Riwayat harian (nilai, pembukaan, tertinggi, terendah)",
-    "dev_desc": "Gunakan harga kami di aplikasi atau situs Anda sendiri. Kunci gratis mencakup setiap aset yang kami lacak dan dibatasi 150 permintaan per bulan. Mohon cantumkan nama situs kami.",
+    "dev_desc": "Gunakan harga kami di aplikasi atau situs Anda sendiri. Kunci gratis mencakup setiap aset yang kami lacak dan dibatasi 10,500 permintaan per bulan. Mohon cantumkan nama situs kami.",
     "perf_title": "Kinerja",
     "nav_costs": "Biaya",
     "alert_below": "Turun di bawah",
@@ -357,7 +357,9 @@
     "desc_idx": "Nilai indeks {a} langsung, perubahan harian, dan grafik harga. Halaman ini memeriksa harga terbaru setiap 30 detik. Harga bersifat indikatif dan kadang dapat tertunda.",
     "nav_calc": "Kalkulator",
     "costs_desc": "Harga BBM terbaru, tarif listrik rumah tangga, dan harga Big Mac di {country} dalam {cur}, beserta sumbernya.",
-    "dv_permin": "Per menit",
+    "dv_permin": "Per menit (credits)",
+    "dv_cred_day": "Credits / day (burst)",
+    "dv_bandwidth": "Bandwidth / month",
     "title": "Harga {a} di {country} hari ini | per {u} dalam {cur}",
     "p_1y": "1 tahun",
     "dv_price": "Harga",
@@ -499,7 +501,7 @@
     "card_browse": "Jelajahi semua harga langsung",
     "dv_check": "Periksa status",
     "used_title": "{a} bekas dan rusak: harga beli kembali per gram dalam {cur}",
-    "dv_reqmo": "Permintaan / bulan",
+    "dv_reqmo": "Permintaan / bulan (credits)",
     "dv_notfound": "Tidak ditemukan. Periksa ID dan kode.",
     "desc": "Harga {a} langsung di {country} dalam {cur}: per gram, ons troy, dan kilo, grafik harga, serta harga global vs. lokal. Halaman ini memeriksa harga terbaru setiap 30 detik. Harga bersifat indikatif dan kadang dapat tertunda.",
     "dv_cat_industrial": "Logam industri (tembaga, nikel, seng, litium...)",
@@ -1234,7 +1236,7 @@
         "Pembakaran token",
         "Regulasi"
       ],
-      "about": "BNB adalah koin dari BNB Chain dan ekosistem bursa Binance."
+      "about": "BNB adalah koin dari BNB Chain dan ekosistem bursa BNB."
     },
     "tin": {
       "uses": [
