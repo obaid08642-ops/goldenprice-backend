@@ -628,7 +628,7 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
     }
   </script>
   <script is:inline>
-    try { var bd = JSON.stringify({ p: location.pathname, r: document.referrer || "" }); var bu = "https://goldenprice-backend.onrender.com/api/hit"; if (!(navigator.sendBeacon && navigator.sendBeacon(bu, new Blob([bd], { type: "application/json" })))) fetch(bu, { method: "POST", body: bd, headers: { "Content-Type": "application/json" }, keepalive: true }).catch(function () {}); } catch (e) {}
+    try { var bd = JSON.stringify({ p: location.pathname, r: document.referrer || "" }); var bu = "https://api.radarprice.org/api/hit"; if (!(navigator.sendBeacon && navigator.sendBeacon(bu, new Blob([bd], { type: "application/json" })))) fetch(bu, { method: "POST", body: bd, headers: { "Content-Type": "application/json" }, keepalive: true }).catch(function () {}); } catch (e) {}
   </script>
   <div class="pwa" id="pwa" hidden>
     {/* Platform icons replace the old "download the app — tap here" text
