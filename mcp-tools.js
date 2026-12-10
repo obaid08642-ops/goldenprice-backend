@@ -94,7 +94,7 @@ export function sourceDescriptor(entry, item) {
     symbol: entry.sym, name: entry.name, kind: entry.kind, code: entry.code,
     feedType, // dedicated = a live feed writes the symbol directly · exchange = exchange feed (benchmark ticker below) · manual = admin-entered series. Upstream providers are never named (owner rule).
     benchmarkTicker: entry.yahoo || null,
-    priceSource: item?.src ? "Radar Price backend" : null, // upstream feed tags are never exposed
+    priceSource: item?.src ? "Radar Price database" : null, // upstream feed tags are never exposed
     canonicalUnit: (entry.units || []).find((u) => u.f === 1)?.key ?? null,
   };
 }

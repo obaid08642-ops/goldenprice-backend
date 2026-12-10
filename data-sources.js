@@ -13,20 +13,20 @@
 import { CATALOG } from "./catalog.js";
 
 export const PROVIDERS = {
-  yahoo: { name: "Radar Price", url: null, license: "Served by the Radar Price backend." },
-  coingecko: { name: "Radar Price", url: null, license: "Served by the Radar Price backend." },
-  binancews: { name: "Radar Price", url: null, license: "Served by the Radar Price backend." },
-  coincap: { name: "Radar Price", url: null, license: "Served by the Radar Price backend." },
-  twelvedata: { name: "Radar Price", url: null, license: "Served by the Radar Price backend." },
-  metalsdev: { name: "Radar Price", url: null, license: "Served by the Radar Price backend." },
-  kitco: { name: "Radar Price", url: null, license: "Served by the Radar Price backend." },
-  saudigold: { name: "Radar Price", url: null, license: "Served by the Radar Price backend." },
-  tradingeconomics: { name: "Radar Price", url: null, license: "Served by the Radar Price backend." },
-  westmetall: { name: "Radar Price", url: null, license: "Served by the Radar Price backend." },
-  pinksheet: { name: "Radar Price", url: null, license: "Served by the Radar Price backend." },
-  fred: { name: "Radar Price", url: null, license: "Served by the Radar Price backend." },
-  ratesbasket: { name: "Radar Price", url: null, license: "Served by the Radar Price backend." },
-  manual: { name: "Radar Price", url: null, license: "Entered by the operator; served by the Radar Price backend." },
+  yahoo: { name: "Radar Price database", url: null, license: "Served from the Radar Price database." },
+  coingecko: { name: "Radar Price database", url: null, license: "Served from the Radar Price database." },
+  binancews: { name: "Radar Price database", url: null, license: "Served from the Radar Price database." },
+  coincap: { name: "Radar Price database", url: null, license: "Served from the Radar Price database." },
+  twelvedata: { name: "Radar Price database", url: null, license: "Served from the Radar Price database." },
+  metalsdev: { name: "Radar Price database", url: null, license: "Served from the Radar Price database." },
+  kitco: { name: "Radar Price database", url: null, license: "Served from the Radar Price database." },
+  saudigold: { name: "Radar Price database", url: null, license: "Served from the Radar Price database." },
+  tradingeconomics: { name: "Radar Price database", url: null, license: "Served from the Radar Price database." },
+  westmetall: { name: "Radar Price database", url: null, license: "Served from the Radar Price database." },
+  pinksheet: { name: "Radar Price database", url: null, license: "Served from the Radar Price database." },
+  fred: { name: "Radar Price database", url: null, license: "Served from the Radar Price database." },
+  ratesbasket: { name: "Radar Price database", url: null, license: "Served from the Radar Price database." },
+  manual: { name: "Radar Price database", url: null, license: "Entered by the operator; served from the Radar Price database." },
 };
 
 export const SCRAPE_LICENSING_NOTE =
@@ -77,5 +77,5 @@ export function assetSource(c) {
 }
 
 export function sourceRegistry() {
-  return { generatedFrom: "Radar Price backend", method: GLOBAL_METHOD, assets: CATALOG.map(assetSource) };
+  return { generatedFrom: "Radar Price database", method: GLOBAL_METHOD, assets: CATALOG.map(assetSource) };
 }
