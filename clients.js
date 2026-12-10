@@ -7,6 +7,7 @@ import { TOOL_DEFS, validateArgs, searchCatalog, convertCurrencyAmount, convertQ
 import { assetSource } from "./data-sources.js";
 import { LOCAL_COUNTRIES, loadLocalCountry, localCoverage } from "./local-data.js";
 import { localHistory } from "./local-history.js";
+import { SnapshotCache, serveSnapshot } from "./snapshot-cache.js";
 
 const sha = (algo, secret, data) => crypto.createHmac(algo, secret).update(data).digest("hex");
 const safeEq = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
@@ -190,42 +191,62 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     recordApiHit(row.id).catch(() => {});
     next();
   }
+  // Shared-snapshot cache: identical queries inside the TTL ride the one
+  // in-memory snapshot the website polls (getOverviewBody/getRates) — see
+  // snapshot-cache.js. requireKey has already run (auth/plan/limits are
+  // never cached); keys carry plan+scopes+query, never the API key.
+  const snap = new SnapshotCache();
+  const scopeKey = (req) => [...req.apiClient.scopes].sort().join(",");
+  const priceTtl = (req) => Math.min(10000, (req.apiClient.p.freshnessSec || 60) * 1000);
   app.get("/v1/overview", requireKey, async (req, res) => {
-    const body = await getOverview(), items = {};
-    for (const [sym, v] of Object.entries(body.items)) if (BY_SYM[sym] && inScope(req.apiClient.scopes, BY_SYM[sym])) items[sym] = v;
-    res.json({ updated: body.updated, plan: req.apiClient.plan, items });
+    return serveSnapshot(snap, req, res, `ov|${req.apiClient.plan}|${scopeKey(req)}`, priceTtl(req), async () => {
+      const body = await getOverview(), items = {};
+      for (const [sym, v] of Object.entries(body.items)) if (BY_SYM[sym] && inScope(req.apiClient.scopes, BY_SYM[sym])) items[sym] = v;
+      return { updated: body.updated, plan: req.apiClient.plan, items };
+    });
   });
   app.get("/v1/chart/:sym", requireKey, async (req, res) => {
     const sym = String(req.params.sym).toUpperCase(), c = BY_SYM[sym];
     if (!c) return res.status(404).json({ error: "unknown symbol" });
     if (!inScope(req.apiClient.scopes, c)) return res.status(403).json({ error: "symbol not included in your key scope" });
     const days = Math.min(3650, Math.max(1, Number(req.query.days) || 365)), maxPts = Math.min(1500, Number(req.query.points) || 400);
-    let rows = (await dailyHistory(sym, days)) || [];
-    if (rows.length > maxPts) { const step = rows.length / maxPts; rows = rows.filter((_, i) => Math.floor(i % step) === 0 || i === rows.length - 1); }
-    res.json({ symbol: sym, kind: c.kind, data: rows.map(({ date, value, open, high, low }) => ({ date, value, open, high, low })) });
+    // Daily history moves once a day: identical chart queries share one
+    // DB read + serialisation for 5 minutes.
+    return serveSnapshot(snap, req, res, `chart|${sym}|${days}|${maxPts}`, 300000, async () => {
+      let rows = (await dailyHistory(sym, days)) || [];
+      if (rows.length > maxPts) { const step = rows.length / maxPts; rows = rows.filter((_, i) => Math.floor(i % step) === 0 || i === rows.length - 1); }
+      return { symbol: sym, kind: c.kind, data: rows.map(({ date, value, open, high, low }) => ({ date, value, open, high, low })) };
+    });
   });
-  app.get("/v1/rates", requireKey, (req, res) => { const r = getRates(); r.updated ? res.json(r) : res.status(503).json({ error: "rates not ready" }); });
+  const ratesRoute = (req, res) => serveSnapshot(snap, req, res, "rates", 60000, async () => {
+    const r = getRates();
+    if (!r.updated) throw { status: 503, error: "rates not ready" };
+    return r;
+  });
+  app.get("/v1/rates", requireKey, ratesRoute);
   // Same payload under the name developers look for first: the full
   // 166-currency USD basket, same key gate and plan limits as /v1/rates.
-  app.get("/v1/currencies", requireKey, (req, res) => { const r = getRates(); r.updated ? res.json(r) : res.status(503).json({ error: "rates not ready" }); });
-  app.get("/v1/symbols", requireKey, (req, res) => res.json({ symbols: CATALOG.map((c) => ({ symbol: c.sym, name: c.name, kind: c.kind, inScope: inScope(req.apiClient.scopes, c) })) }));
+  app.get("/v1/currencies", requireKey, ratesRoute);
+  app.get("/v1/symbols", requireKey, (req, res) => serveSnapshot(snap, req, res, `symbols|${scopeKey(req)}`, 3600000, async () => ({ symbols: CATALOG.map((c) => ({ symbol: c.sym, name: c.name, kind: c.kind, inScope: inScope(req.apiClient.scopes, c) })) })));
   app.get("/v1/usage", requireKey, (req, res) => res.json({ plan: req.apiClient.plan, scopes: req.apiClient.scopes, usedToday: req.apiClient.used, dailyLimit: req.apiClient.p.daily, usedThisMonth: req.apiClient.usedMonth, monthlyLimit: req.apiClient.p.monthly || null, perMinute: req.apiClient.p.perMin, expiresAt: req.apiClient.expires_at }));
   app.get("/v1/price/:sym", requireKey, async (req, res) => {
     const sym = String(req.params.sym).toUpperCase(), c = BY_SYM[sym];
     if (!c) return res.status(404).json({ error: "unknown symbol" });
     if (!inScope(req.apiClient.scopes, c)) return res.status(403).json({ error: "symbol not included in your key scope" });
-    const body = await getOverview(), v = body.items[sym];
-    if (!v || v.price == null) return res.status(503).json({ error: `no price available for ${sym}` });
-    const out = { symbol: sym, kind: c.kind, updated: body.updated, ...v };
     const unit = String(req.query.unit || ""), cur = String(req.query.currency || "").toUpperCase();
-    if (unit) { const p = priceInUnit(v.price, c, unit); if (p == null) return res.status(400).json({ error: `${sym} has no unit ${unit}` }); out.pricePerUnit = { unit, price: p, currency: "USD" }; }
-    if (cur && cur !== "USD") {
-      const r = getRates();
-      if (!r.updated) return res.status(503).json({ error: "rates not ready" });
-      try { const cv = convertCurrencyAmount(v.price, "USD", cur, r.rates); out.priceInCurrency = { currency: cur, price: cv.converted, rate: cv.rate }; if (out.pricePerUnit) out.pricePerUnit = { unit, price: convertCurrencyAmount(out.pricePerUnit.price, "USD", cur, r.rates).converted, currency: cur }; }
-      catch (e) { return res.status(400).json({ error: e.message }); }
-    }
-    res.json(out);
+    return serveSnapshot(snap, req, res, `price|${sym}|${unit}|${cur}`, priceTtl(req), async () => {
+      const body = await getOverview(), v = body.items[sym];
+      if (!v || v.price == null) throw { status: 503, error: `no price available for ${sym}` };
+      const out = { symbol: sym, kind: c.kind, updated: body.updated, ...v };
+      if (unit) { const p = priceInUnit(v.price, c, unit); if (p == null) throw { status: 400, error: `${sym} has no unit ${unit}` }; out.pricePerUnit = { unit, price: p, currency: "USD" }; }
+      if (cur && cur !== "USD") {
+        const r = getRates();
+        if (!r.updated) throw { status: 503, error: "rates not ready" };
+        try { const cv = convertCurrencyAmount(v.price, "USD", cur, r.rates); out.priceInCurrency = { currency: cur, price: cv.converted, rate: cv.rate }; if (out.pricePerUnit) out.pricePerUnit = { unit, price: convertCurrencyAmount(out.pricePerUnit.price, "USD", cur, r.rates).converted, currency: cur }; }
+        catch (e) { throw { status: 400, error: e.message }; }
+      }
+      return out;
+    });
   });
   // ---- MCP (Model Context Protocol): same key gate, scopes and limits as /v1.
   // Stateless JSON-RPC over POST /mcp: initialize / ping / tools/list / tools/call.
@@ -369,15 +390,17 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
   app.get("/v1/local", requireKey, (req, res) => {
     if (req.apiClient.plan !== "local") return res.status(403).json({ error: "local data needs the Local plan" });
     const scopes = req.apiClient.scopes, all = scopes.includes("all");
-    res.json({ countries: localCoverage().filter((c) => all || scopes.includes(`cc:${c.country}`)) });
+    return serveSnapshot(snap, req, res, `local|${scopeKey(req)}`, 300000, async () => ({ countries: localCoverage().filter((c) => all || scopes.includes(`cc:${c.country}`)) }));
   });
   app.get("/v1/local/:cc", requireKey, (req, res) => {
     if (req.apiClient.plan !== "local") return res.status(403).json({ error: "local data needs the Local plan" });
     const cc = String(req.params.cc).toUpperCase(), scopes = req.apiClient.scopes;
     if (!scopes.includes("all") && !scopes.includes(`cc:${cc}`)) return res.status(403).json({ error: `${cc} is not included in your key scope` });
-    const d = loadLocalCountry(cc);
-    if (!d) return res.status(404).json({ error: `no local dataset for ${cc}` });
-    res.json(d);
+    return serveSnapshot(snap, req, res, `local|${cc}`, 300000, async () => {
+      const d = loadLocalCountry(cc);
+      if (!d) throw { status: 404, error: `no local dataset for ${cc}` };
+      return d;
+    });
   });
   // Local-price history (Local plan): append-only observations of the
   // per-country fuel and gold-board prices, captured from the same static
@@ -394,9 +417,11 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     const since = /^\d{4}-\d{2}-\d{2}$/.test(String(req.query.since || "")) ? String(req.query.since) : null;
     const limit = Math.min(1000, Math.max(1, Number(req.query.limit) || 200));
     try {
-      const rows = await localHistory(sql, { country: cc, series, field, since, limit });
-      if (!rows) return res.status(503).json({ error: "storage unavailable" });
-      res.json({ country: cc, count: rows.length, observations: rows });
+      return await serveSnapshot(snap, req, res, `lh|${cc}|${series}|${field}|${since}|${limit}`, 300000, async () => {
+        const rows = await localHistory(sql, { country: cc, series, field, since, limit });
+        if (!rows) throw { status: 503, error: "storage unavailable" };
+        return { country: cc, count: rows.length, observations: rows };
+      });
     } catch (e) { console.error("local history error", e.message || e); res.status(503).json({ error: "storage unavailable" }); }
   });
   app.get("/v1/plans", (req, res) => res.json({ plans: PLANS, categories: KINDS, providers: { card: !!(env.PAYPAL_CLIENT_ID && env.PAYPAL_CLIENT_SECRET), crypto: !!(env.NOWPAYMENTS_API_KEY && env.NOWPAYMENTS_IPN_SECRET) } }));

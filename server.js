@@ -200,7 +200,9 @@ app.use((req, res, next) => {
   res.write = (chunk, ...a) => { if (chunk) sent += Buffer.byteLength(chunk); return write(chunk, ...a); };
   res.end = (chunk, ...a) => {
     if (chunk && typeof chunk !== "function") sent += Buffer.byteLength(chunk);
-    egressGuard.record(sent + 512, "http"); // + headers estimate
+    // Per-plan accounting: requireKey has run by response end, so the
+    // plan is known; public/site traffic records under no plan.
+    egressGuard.record(sent + 512, "http", new Date(), req.apiClient?.plan || null); // + headers estimate
     cache.egress = egressGuard.serialize();
     return end(chunk, ...a);
   };
