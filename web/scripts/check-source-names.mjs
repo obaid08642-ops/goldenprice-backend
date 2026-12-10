@@ -71,6 +71,7 @@ const TEMPLATES = [
   "web/src/components/AssetPage.astro",
   "web/src/pages/[lang]/status.astro",
   "web/src/pages/[lang]/developers.astro",
+  "web/src/pages/[lang]/crypto.astro",
   "web/src/pages/llms.txt.ts",
   "web/src/pages/openapi.json.ts",
   "web/src/lib/render.ts",

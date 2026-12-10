@@ -92,7 +92,7 @@ app.use(express.urlencoded({ extended: true }));
 // origins, so another website's browser cannot call our data endpoints from
 // its pages. Non-browser clients send no Origin; they are governed by the
 // per-IP rate limits on each endpoint instead.
-const OUR_ORIGINS = new Set(["https://radarprice.org", "https://www.radarprice.org", "capacitor://localhost", "https://localhost", "http://localhost", "http://localhost:4321", "https://goldenprice-backend.onrender.com", "https://api.radarprice.org"]);
+const OUR_ORIGINS = new Set(["https://radarprice.org", "https://www.radarprice.org", "https://world.radarprice.org", "capacitor://localhost", "https://localhost", "http://localhost", "http://localhost:4321", "https://goldenprice-backend.onrender.com", "https://api.radarprice.org"]);
 if (process.env.API_PUBLIC_URL) OUR_ORIGINS.add(process.env.API_PUBLIC_URL.replace(/\/$/, ""));
 const CORS_METHODS = ["GET", "POST", "OPTIONS"], CORS_HEADERS = ["Content-Type", "x-admin-token", "x-api-key"];
 const openCors = cors({ origin: "*", methods: CORS_METHODS, allowedHeaders: CORS_HEADERS });
@@ -104,7 +104,7 @@ app.options("*", pickCors);
 // Origin that is not ours, the call did not come from our site, app or
 // widget — refuse it. Requests without an Origin (servers, curl, health
 // checks, the site's own build) pass through to the rate limits.
-const DATA_PATHS = ["/api/overview", "/api/rates", "/api/history/", "/api/chart/", "/api/ticks/"];
+const DATA_PATHS = ["/api/overview", "/api/rates", "/api/crypto-board", "/api/history/", "/api/chart/", "/api/ticks/"];
 app.use((req, res, next) => {
   if (!DATA_PATHS.some((p) => req.path.startsWith(p))) return next();
   const o = req.headers.origin;
@@ -1720,6 +1720,25 @@ app.get("/api/overview", async (req, res) => {
   if (limited(clientIp(req), "overview", 3000, 3600 * 1000)) return res.status(429).json({ error: "too many requests" });
   const since = req.query.lite === "1" ? Number(req.query.since) || 0 : 0;
   sendJsonEtag(req, res, await overviewPayload(req.query.lite === "1", since), "public, max-age=0, s-maxage=10, stale-while-revalidate=30");
+});
+
+// Compact crypto-board payload for /{lang}/crypto/ (2026-12-10): the 39
+// catalogue coins as [symbol, priceUSD, change24hPct, feedTs] arrays
+// (~1.6 KB), no source/provider fields. The page polls every 30 s (the
+// fast-surface check interval); the s-maxage=30 shared-cache header lets
+// the CDN edge absorb those polls (one origin hit per 30 s) instead of
+// metering every visitor against
+// the origin bandwidth allowance. Values come from the same overview body
+// the asset pages use, so the board can never disagree with them.
+const CRYPTO_SYMS = CATALOG.filter((c) => c.kind === "crypto").map((c) => c.sym);
+app.get("/api/crypto-board", async (req, res) => {
+  if (limited(clientIp(req), "crypto-board", 3000, 3600 * 1000)) return res.status(429).json({ error: "too many requests" });
+  const body = await getOverviewBody();
+  const coins = CRYPTO_SYMS.map((sym) => {
+    const it = body.items[sym] || {};
+    return [sym, it.price ?? null, it.changePct ?? null, it.t ?? null];
+  });
+  sendJsonEtag(req, res, jsonPayload("crypto-board", { updated: body.updated, coins }), "public, max-age=0, s-maxage=30, stale-while-revalidate=60");
 });
 
 // ---------- daily video post (Telegram channel -> site embed) ----------
