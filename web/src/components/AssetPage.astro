@@ -88,7 +88,10 @@ const localFuelFor = (u: string): number | null => {
   const v = perUnit(a, perLitre * 3.785411784, u);
   return Number.isFinite(v) ? v : null;
 };
-const a1Key = administered ? (localFuelFor(unit) != null ? "a1_local" : "a1_bench") : benchmark ? "a1_bench" : "a1";
+// Fast-display kinds poll every 15-30s, so their answer may claim the
+// 30-second check (a1_fast); slow kinds (forex/agri/industrial) use the
+// interval-free a1. BTC/ETH additionally update every 15s (FAQ copy).
+const a1Key = administered ? (localFuelFor(unit) != null ? "a1_local" : "a1_bench") : benchmark ? "a1_bench" : ["precious", "crypto", "energy", "stock", "index"].includes(a.kind) ? "a1_fast" : "a1";
 const a1For = (u: string, label: string) => {
   const answer = t(lang, a1Key, { a: aName, country: cn, p: fmt(lang, a1Key === "a1_local" ? localFuelFor(u) : local(c, a, u)), cur: country.cur, u: label });
   const tiers = a1Key === "a1_local" ? fuelTierNote(lang, fuelRow) : "";

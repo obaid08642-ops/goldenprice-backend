@@ -1,6 +1,7 @@
 // Copy-truth gate: catalogue/language/currency counts in shipped copy must
-// match the measured product (157 asset slugs; 97 languages = 50 main
-// dicts + 47 world-only; 166 currencies = the live /api/rates feed keys,
+// match the measured product (323 price records = 157 asset slugs + 166
+// currencies; 215 countries; 97 languages = 49 on radarprice.org + 48
+// more on world.radarprice.org; 166 currencies = the live /api/rates feed keys,
 // USD included — 149 country currencies from countries.ts plus 17
 // feed-only codes such as CLF/CNH/XDR; verified 2026-12-10; 198 local-
 // retail countries = web/src/data/retail/[A-Z][A-Z].json count, the
@@ -39,7 +40,34 @@ const STALE = [
   /(١٨٨|١٩٩)\s*دولة/,
   /retail data for (188|199)\b/i,
   /بيانات تجزئة لـ(188|199)\b/,
+  // Stale update-interval claims (owner copy plan 2026-12-10): fast pages
+  // CHECK for the latest price every 30 seconds (frontend polls 15-30s),
+  // BTC/ETH update every 15 seconds, slow series claim no interval and
+  // say they may be delayed at times. The old few-minutes/hourly/15-min/
+  // 60-second phrasings are false in both directions and must not return.
+  // Sole allowlist: web/src/data/status.ts (that page really polls 60s).
+  /every few (minutes|hours|months)\b/i,
+  /updated hourly\b/i,
+  /\bevery hour\b/i,
+  /every 15 minutes\b/i,
+  /every 60 seconds\b/i,
+  /updated every minute\b/i,
+  /كل بضع دقائق/,
+  /كل بضعة أشهر/,
+  /تُحدَّث كل ساعة/,
+  /كل 15 دقيقة/,
+  /كل 60 ثانية/,
+  /تُحدّث كل دقيقة/,
+  // Unkeepable API freshness promises: gold alone is fetched about every
+  // 210s, so no plan may advertise a maximum data age (15/30/60s).
+  /max(imum)? data age (of|:)?\s*\d/i,
+  /freshnessSec\}s/,
+  /t\(lang, "dv_maxage"\)/,
+  // Wrong record totals for the 323 = 157 + 166 breakdown.
+  /\b(322|324)[-\s](price[-\s])?records?\b/i,
+  /(322|324)\s*سجل/,
 ];
+const INTERVAL_ALLOWLIST = new Set([path.join("web", "src", "data", "status.ts")]);
 const TEXT_EXT = new Set([".astro", ".ts", ".js", ".mjs", ".json", ".md", ".txt", ".html"]);
 
 function walk(dir, out = []) {
@@ -52,7 +80,7 @@ function walk(dir, out = []) {
   return out;
 }
 
-const files = [path.join(ROOT, "card.js"), ...walk(path.join(ROOT, "web", "src"))];
+const files = [path.join(ROOT, "card.js"), path.join(ROOT, "data-sources.js"), path.join(ROOT, "plans.js"), ...walk(path.join(ROOT, "web", "src"))];
 const failures = [];
 let scanned = 0;
 for (const file of files) {
@@ -62,7 +90,9 @@ for (const file of files) {
   }
   scanned++;
   const lines = fs.readFileSync(file, "utf8").split("\n");
+  const rel = path.relative(ROOT, file);
   lines.forEach((line, i) => {
+    if (INTERVAL_ALLOWLIST.has(rel) && /every minute/.test(line)) return;
     for (const re of STALE) {
       if (re.test(line)) {
         failures.push(`${path.relative(ROOT, file)}:${i + 1}: stale catalogue figure — ${line.trim().slice(0, 160)}`);
@@ -98,6 +128,47 @@ for (const { file, rules } of GUARDED) {
 
 console.log(`check-copy-truth: ${scanned} shipped-copy files scanned`);
 if (!scanned) { console.log("check-copy-truth: nothing scanned — gate not exercised"); process.exit(1); }
+if (failures.length) {
+  console.log("FAIL\n" + failures.slice(0, 40).join("\n") + (failures.length > 40 ? `\n… and ${failures.length - 40} more` : ""));
+  process.exit(1);
+}
+// Required truth phrases (2026-12-10): every dict carries the 30-second
+// check wording on fast surfaces, the 15-second BTC/ETH wording in the
+// FAQ/developers answers, no interval on slow surfaces, and the full
+// 323 = 157 + 166 / 215 / 97 = 49 + 48 breakdown with the world link.
+const dictDirs = [path.join(ROOT, "web", "src", "i18n", "lang"), path.join(ROOT, "web", "src", "i18n", "lang-world")];
+let dictCount = 0;
+for (const dir of dictDirs) {
+  if (!fs.existsSync(dir)) { failures.push(`${path.relative(ROOT, dir)}: dict dir missing — gate not exercised`); continue; }
+  for (const name of fs.readdirSync(dir).filter((n) => n.endsWith(".json"))) {
+    dictCount++;
+    const rel = path.relative(ROOT, path.join(dir, name));
+    let d;
+    try { d = JSON.parse(fs.readFileSync(path.join(dir, name), "utf8")); }
+    catch (e) { failures.push(`${rel}: dict does not parse`); continue; }
+    const u = d.ui || {};
+    for (const k of ["desc", "desc_idx", "mg_tag", "a1_fast", "a3", "dv_faq2_a"])
+      if (!/(30|٣٠)/.test(u[k] || "")) failures.push(`${rel}: ui.${k} lacks the 30-second check wording`);
+    for (const k of ["a3", "dv_faq2_a"])
+      if (!/(15|١٥)/.test(u[k] || "")) failures.push(`${rel}: ui.${k} lacks the 15-second BTC/ETH wording`);
+    for (const k of ["a1", "tail_desc", "rates_sub", "rt_faq3_a", "dv_ep_rates", "cs_faq4_a", "costs_note"])
+      if (/(30|٣٠|15|١٥)/.test((u[k] || "").replace(/166/g, ""))) failures.push(`${rel}: ui.${k} is a slow surface but claims a seconds interval`);
+    for (const [where, text] of [["ui.list_desc", u.list_desc], ["ui.dv_desc", u.dv_desc], ["legal.about[0]", (d.legal?.about || [])[0]]]) {
+      for (const n of ["323", "157", "166", "215", "97", "49", "48", "world.radarprice.org"])
+        if (!(text || "").includes(n)) failures.push(`${rel}: ${where} lacks "${n}" of the 323/215/97 breakdown`);
+    }
+    if (!/(30|٣٠)/.test((d.legal?.methodology || [])[5] || "")) failures.push(`${rel}: legal.methodology[5] lacks the 30-second check wording`);
+  }
+}
+if (dictCount !== 97) failures.push(`expected 97 dicts, found ${dictCount}`);
+for (const rel of ["web/src/pages/llms.txt.ts", "web/src/pages/llms-full.txt.ts"]) {
+  const file = path.join(ROOT, rel);
+  if (!fs.existsSync(file)) { failures.push(`${rel}: missing — gate not exercised`); continue; }
+  const text = fs.readFileSync(file, "utf8");
+  for (const n of ["323", "166", "97", "49", "48", "world.radarprice.org", "30 seconds", "15 seconds"])
+    if (!text.includes(n)) failures.push(`${rel}: lacks "${n}" of the description/update truth`);
+}
+console.log(`check-copy-truth: ${dictCount} dicts phrase-checked`);
 if (failures.length) {
   console.log("FAIL\n" + failures.slice(0, 40).join("\n") + (failures.length > 40 ? `\n… and ${failures.length - 40} more` : ""));
   process.exit(1);
