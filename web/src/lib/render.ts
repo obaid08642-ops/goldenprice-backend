@@ -144,7 +144,10 @@ export function renderHero(c: Ctx) {
       }).join("");
       const tierList = otherTiers ? `<ul class="k small" data-fuel-tiers style="margin:4px 0 0;padding-inline-start:18px">${otherTiers}</ul>` : "";
       const leadLabel = leadTier ? ` · ${fuelTierLabel(lang, leadTier)}` : "";
-      localFuelHtml = `<div class="pwrap lfuel" data-local-fuel><div class="p n">${fmt(lang, v)}<small>${curLabel(c)}</small></div><span class="plabel loc">${t(lang, "local_price")}${leadLabel}</span>${tierList}<div class="k small lsrc">${t(lang, "costs_asof", { date: fuelRow.date })} · ${t(lang, "costs_source", { src: fuelRow.src })}</div></div>`;
+      // The local-price caption stays exactly ui.local_price (the
+      // check-administered gate matches it verbatim); the lead tier's
+      // label rides in its own span beside it, never inside the caption.
+      localFuelHtml = `<div class="pwrap lfuel" data-local-fuel><div class="p n">${fmt(lang, v)}<small>${curLabel(c)}</small></div><span class="plabel loc">${t(lang, "local_price")}</span>${leadLabel ? `<span class="plabel tier">${leadLabel}</span>` : ""}${tierList}<div class="k small lsrc">${t(lang, "costs_asof", { date: fuelRow.date })} · ${t(lang, "costs_source", { src: fuelRow.src })}</div></div>`;
     }
   }
   // Local vs global (stacked on mobile via .prices): the local price in the
