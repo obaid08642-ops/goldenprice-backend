@@ -1,7 +1,7 @@
 {
  "country": "PT",
  "tier": 2,
- "verifiedAt": "2026-11-27",
+ "verifiedAt": "2026-12-10",
  "confidence": "low",
  "defaultKarat": 18,
  "gold": {
@@ -10,7 +10,11 @@
   "importDutyPct": null,
   "makingPct": null,
   "barPremiumPct": {
-   "10g": 23.5
+   "0.5g": 48.12,
+   "1g": 20.56,
+   "2.5g": 15.32,
+   "5g": 13.66,
+   "10g": 10.17
   },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
@@ -24,7 +28,7 @@
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "Bar premium is a bank retail price (supplied by a third-party dealer) and is far above online dealers elsewhere in Europe; treat as a high-end retail case. Bullion VAT not verified here.",
+ "notes": "Wave2 2026-12-10 two samples ~70min apart, median premium vs spot x FX per size; research confidence: medium (Fortuna live both samples + InvestirEmOuro dated 2026-12-09; other PT quotes stale/undated excluded from median,. Cash discounts declared in research, not deducted. Low confidence coded pending verbatim-quote capture.",
  "sources": [
   {
    "name": "Caixa Geral de Depositos 10g bar",
@@ -40,6 +44,21 @@
    "name": "DECO gold buying guide",
    "url": "https://www.deco.proteste.pt/investe/investimentos/outros-produtos/dossie/tudo-sobre-o-ouro/comprar-ouro-como-investimento-guia-pratico",
    "what": "Consumer guide: buy/sell spread can be large, especially on jewelry"
+  },
+  {
+   "name": "Numismatica Fortuna Bullion",
+   "url": "https://www.fortunabullion.com/en/product-category/gold/gold-bar/",
+   "what": "Wave2 2026-12-10 licensed-seller bar ladder, two samples ~70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis)."
+  },
+  {
+   "name": "InvestirEmOuro",
+   "url": "https://www.investiremouro.pt/barras-de-ouro/",
+   "what": "Wave2 2026-12-10 licensed-seller bar ladder, two samples ~70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis)."
+  },
+  {
+   "name": "Filatelia do Chiado",
+   "url": "https://filateliadochiado.pt/produto/barra-10-g-sempsa-jp-ouro-9999-1000/",
+   "what": "Wave2 2026-12-10 licensed-seller bar ladder, two samples ~70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis)."
   }
  ]
 }

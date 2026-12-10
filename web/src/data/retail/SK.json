@@ -1,38 +1,55 @@
 {
-  "country": "SK",
-  "tier": 2,
-  "verifiedAt": "2026-11-28",
-  "confidence": "low",
-  "defaultKarat": 14,
-  "gold": {
-    "vatJewelryPct": 23,
-    "vatBullionPct": 0,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+ "country": "SK",
+ "tier": 2,
+ "verifiedAt": "2026-12-10",
+ "confidence": "low",
+ "defaultKarat": 14,
+ "gold": {
+  "vatJewelryPct": 23,
+  "vatBullionPct": 0,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {
+   "5g": 7.14,
+   "10g": 5.75,
+   "20g": 5.29,
+   "31.1035g": 5.02,
+   "50g": 4.55,
+   "100g": 3.71
   },
-  "silver": {
-    "vatJewelryPct": 23,
-    "vatBullionPct": 23,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "silver": {
+  "vatJewelryPct": 23,
+  "vatBullionPct": 23,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {},
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "notes": "Wave2 2026-12-10 two samples ~70min apart, median premium vs spot x FX per size; research confidence: low (Euronumis ladder search-crawl 7-8 days old + VIPgold 100g via comparison site 9 Dec; no fresh direct ladder). Cash discounts declared in research, not deducted. Low confidence coded pending verbatim-quote capture.",
+ "sources": [
+  {
+   "name": "PwC Tax Summaries - Slovak Republic, Corporate Other taxes",
+   "url": "https://taxsummaries.pwc.com/slovak-republic/corporate/other-taxes",
+   "what": "From 1 January 2025 a basic VAT rate of 23% (previously 20%) applies to all taxable supplies, with reduced rates of 19% and 5% for listed categories only."
   },
-  "notes": "Standard VAT 23% since 1 Jan 2025 (PwC; Financna sprava). Investment gold is VAT-exempt under s.67 of the Slovak VAT Act (Financna sprava); silver is not covered by the scheme, so bars and jewellery take 23%. Slovak jewellery is typically 585 (14k). No Slovak dealer published price list could be opened and read, so premiums, buyback, used-gold and making figures are null.",
-  "sources": [
-    {
-      "name": "PwC Tax Summaries - Slovak Republic, Corporate Other taxes",
-      "url": "https://taxsummaries.pwc.com/slovak-republic/corporate/other-taxes",
-      "what": "From 1 January 2025 a basic VAT rate of 23% (previously 20%) applies to all taxable supplies, with reduced rates of 19% and 5% for listed categories only."
-    },
-    {
-      "name": "Financna sprava (Slovak Financial Administration) - VAT deduction guidance",
-      "url": "https://www.financnasprava.sk/sk/podnikatelia/dane/dan-z-pridanej-hodnoty/odpocitanie-dane",
-      "what": "Tax authority guidance applying the 23% standard rate and referring to supplies of investment gold exempt from VAT under s.67(3) of the Slovak VAT Act."
-    }
-  ]
+  {
+   "name": "Financna sprava (Slovak Financial Administration) - VAT deduction guidance",
+   "url": "https://www.financnasprava.sk/sk/podnikatelia/dane/dan-z-pridanej-hodnoty/odpocitanie-dane",
+   "what": "Tax authority guidance applying the 23% standard rate and referring to supplies of investment gold exempt from VAT under s.67(3) of the Slovak VAT Act."
+  },
+  {
+   "name": "Euronumis",
+   "url": "https://www.euronumis.eu/MINCE-c201_0_1.htm?sort=42&page=7&man=9",
+   "what": "Wave2 2026-12-10 licensed-seller bar ladder, two samples ~70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis)."
+  },
+  {
+   "name": "VIPgold via Investičné Zlato",
+   "url": "https://www.investicnezlato.info/cena-zlata-dnes",
+   "what": "Wave2 2026-12-10 licensed-seller bar ladder, two samples ~70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis)."
+  }
+ ]
 }

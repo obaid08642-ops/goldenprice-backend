@@ -1,7 +1,7 @@
 {
  "country": "IT",
  "tier": 2,
- "verifiedAt": "2026-11-27",
+ "verifiedAt": "2026-12-10",
  "confidence": "low",
  "defaultKarat": 18,
  "gold": {
@@ -10,7 +10,11 @@
   "importDutyPct": null,
   "makingPct": null,
   "barPremiumPct": {
-   "10g": 3.5
+   "5g": 15.32,
+   "20g": 12.33,
+   "31.1035g": 10.09,
+   "50g": 8.27,
+   "100g": 6.59
   },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
@@ -24,7 +28,7 @@
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "10 g premium is the cheapest listed bar; other listed 10 g bars carry 5% to 23%. Investment gold is VAT exempt per dealer listing; jewelry at the 22% standard VAT.",
+ "notes": "Wave2 2026-12-10 two samples ~70min apart, median premium vs spot x FX per size; research confidence: high (2 direct ladders; premiums high vs spot, seller spread wide). Gram gap 1.1% Cash discounts declared in research, not deducted. Low confidence coded pending verbatim-quote capture.",
  "sources": [
   {
    "name": "StoneX Bullion Italy 10g bars",
@@ -35,6 +39,16 @@
    "name": "Wikipedia EU VAT rates",
    "url": "https://en.wikipedia.org/wiki/European_Union_value-added_tax",
    "what": "Standard VAT rate IT 22% (applied to jewelry; read 2026-11-27)"
+  },
+  {
+   "name": "Orovilla",
+   "url": "https://www.orovilla.com/lingotti-oro-lbma.htm",
+   "what": "Wave2 2026-12-10 licensed-seller bar ladder, two samples ~70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis)."
+  },
+  {
+   "name": "Orodei24",
+   "url": "https://orodei24.com/",
+   "what": "Wave2 2026-12-10 licensed-seller bar ladder, two samples ~70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis)."
   }
  ]
 }

@@ -1,40 +1,58 @@
 {
-  "country": "MU",
-  "tier": 2,
-  "verifiedAt": "2026-11-28",
-  "confidence": "low",
-  "defaultKarat": 18,
-  "gold": {
-    "vatJewelryPct": 15,
-    "vatBullionPct": 0,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+ "country": "MU",
+ "tier": 2,
+ "verifiedAt": "2026-12-10",
+ "confidence": "low",
+ "defaultKarat": 18,
+ "gold": {
+  "vatJewelryPct": 15,
+  "vatBullionPct": 0,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {
+   "3.11035g": 31.8,
+   "10g": 27.6,
+   "31.1035g": 26.2,
+   "50g": 25.8
   },
-  "silver": {
-    "vatJewelryPct": 15,
-    "vatBullionPct": 0,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "silver": {
+  "vatJewelryPct": 15,
+  "vatBullionPct": 0,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {
+   "10g": 70.5,
+   "31.1035g": 56.9
   },
-  "notes": "VAT standard rate 15% (VAT Act Fourth Schedule; MRA guide). Bullion EXEMPT (not zero-rated): the First Schedule (exempt goods) item 52(b) covers gold unwrought/semi-manufactured/powder of heading 71.08; finished jewellery (7113) is not listed. Silver bullion likewise EXEMPT (item 57, heading 71.06); silver jewellery 15%. Duty null (no openable official 7108 line).",
-  "sources": [
-    {
-      "name": "Value Added Tax Act (Attorney-General's Office, Revised Laws of Mauritius), First Schedule item 52 and Fourth Schedule",
-      "url": "https://attorneygeneral.govmu.org/Documents/Laws%20of%20Mauritius/A-Z%20Acts/V/ValueAddedTaxActI9.pdf",
-      "what": "Read 2026-11-28: the rate of VAT is 15 per cent, and the First Schedule of exempt goods covers gold, unwrought or in semi-manufactured forms, or in powder form, of heading 71.08",
-      "quote": "(b) Gold, unwrought or in semi-manufactured forms, or in powder form, or waste and scrap of heading No. 71.08."
-    },
-    {
-      "name": "Mauritius Revenue Authority (mra.mu) - Guide on Simplified VAT Registration, Sep 2025",
-      "url": "https://www.mra.mu/download/GuideVATReg.pdf",
-      "what": "Read 2026-11-28: the standard rate of VAT is 15%",
-      "quote": "The standard rate of VAT is 15%."
-    }
-  ]
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "notes": "Wave2 2026-12-10 two samples ~70min apart, median premium vs spot x FX per size; research confidence: low-medium. Gram gap 6.4% Cash discounts declared in research, not deducted. Low confidence coded pending verbatim-quote capture.",
+ "sources": [
+  {
+   "name": "Value Added Tax Act (Attorney-General's Office, Revised Laws of Mauritius), First Schedule item 52 and Fourth Schedule",
+   "url": "https://attorneygeneral.govmu.org/Documents/Laws%20of%20Mauritius/A-Z%20Acts/V/ValueAddedTaxActI9.pdf",
+   "what": "Read 2026-11-28: the rate of VAT is 15 per cent, and the First Schedule of exempt goods covers gold, unwrought or in semi-manufactured forms, or in powder form, of heading 71.08",
+   "quote": "(b) Gold, unwrought or in semi-manufactured forms, or in powder form, or waste and scrap of heading No. 71.08."
+  },
+  {
+   "name": "Mauritius Revenue Authority (mra.mu) - Guide on Simplified VAT Registration, Sep 2025",
+   "url": "https://www.mra.mu/download/GuideVATReg.pdf",
+   "what": "Read 2026-11-28: the standard rate of VAT is 15%",
+   "quote": "The standard rate of VAT is 15%."
+  },
+  {
+   "name": "InvestGold Mauritius (Investgold247.mu)",
+   "url": "https://www.investgold247.mu/category/gold-bars",
+   "what": "Wave2 2026-12-10 licensed-seller bar ladder, two samples ~70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis)."
+  },
+  {
+   "name": "Fortune Twist",
+   "url": "https://fortunetwist.mu/",
+   "what": "Wave2 2026-12-10 licensed-seller bar ladder, two samples ~70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis)."
+  }
+ ]
 }

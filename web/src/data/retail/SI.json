@@ -1,40 +1,54 @@
 {
-  "country": "SI",
-  "tier": 2,
-  "verifiedAt": "2026-11-28",
-  "confidence": "low",
-  "defaultKarat": 18,
-  "gold": {
-    "vatJewelryPct": 22,
-    "vatBullionPct": 0,
-    "importDutyPct": 0,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+ "country": "SI",
+ "tier": 2,
+ "verifiedAt": "2026-12-10",
+ "confidence": "low",
+ "defaultKarat": 18,
+ "gold": {
+  "vatJewelryPct": 22,
+  "vatBullionPct": 0,
+  "importDutyPct": 0,
+  "makingPct": null,
+  "barPremiumPct": {
+   "1g": 13.52,
+   "5g": 4.83,
+   "10g": 4.33
   },
-  "silver": {
-    "vatJewelryPct": 22,
-    "vatBullionPct": 22,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "silver": {
+  "vatJewelryPct": 22,
+  "vatBullionPct": 22,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {},
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "notes": "Wave2 2026-12-10 two samples ~70min apart, median premium vs spot x FX per size; research confidence: medium-high (3 dealers via comparison refreshed sample1 14:19 local, sample2 dealer lists checked 16:28-16:33 local =15:. Gram gap -0.6% Cash discounts declared in research, not deducted. Low confidence coded pending verbatim-quote capture.",
+ "sources": [
+  {
+   "name": "Zakon o davku na dodano vrednost ZDDV-1 (PisRS official legal database), arts. 41 and 119",
+   "url": "https://pisrs.si/pregledPredpisa?id=ZAKO4701",
+   "what": "Read 2026-11-28: VAT is charged at the general rate of 22%, and supplies/intra-EU acquisitions/imports of investment gold are exempt",
+   "quote": "Plačila DDV so oproščene: – dobave, pridobitve znotraj Unije in uvoz investicijskega zlata, vključno z investicijskim zlatom, ki ga predstavljajo potrdila za alocirano ali nealocirano zlato ali s katerimi se trguje na računih za zlato"
   },
-  "notes": "VAT standard rate 22% (ZDDV-1 art. 41(1)); jewellery is in neither reduced-rate annex. Bullion EXEMPT under the investment-gold special scheme (art. 119; definition art. 118: bars/plates >=995, coins >=900 post-1800 legal tender). Silver has no scheme (22/22). Import duty 0%: EU Combined Nomenclature 2026 (Regulation (EU) 2025/1926) rates all HS 7108 lines 'Free'.",
-  "sources": [
-    {
-      "name": "Zakon o davku na dodano vrednost ZDDV-1 (PisRS official legal database), arts. 41 and 119",
-      "url": "https://pisrs.si/pregledPredpisa?id=ZAKO4701",
-      "what": "Read 2026-11-28: VAT is charged at the general rate of 22%, and supplies/intra-EU acquisitions/imports of investment gold are exempt",
-      "quote": "Plačila DDV so oproščene: – dobave, pridobitve znotraj Unije in uvoz investicijskega zlata, vključno z investicijskim zlatom, ki ga predstavljajo potrdila za alocirano ali nealocirano zlato ali s katerimi se trguje na računih za zlato"
-    },
-    {
-      "name": "European Commission - Implementing Regulation (EU) 2025/1926, Combined Nomenclature 2026 (EUR-Lex)",
-      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R1926",
-      "what": "Read 2026-11-28: HS 7108 lines carry the conventional duty rate 'Free'",
-      "quote": "7108 12 00 – – Other unwrought forms … Free"
-    }
-  ]
+  {
+   "name": "European Commission - Implementing Regulation (EU) 2025/1926, Combined Nomenclature 2026 (EUR-Lex)",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R1926",
+   "what": "Read 2026-11-28: HS 7108 lines carry the conventional duty rate 'Free'",
+   "quote": "7108 12 00 – – Other unwrought forms … Free"
+  },
+  {
+   "name": "Auro Domus SI / Hisa Zlata / Moro via Obrestuj.si",
+   "url": "https://obrestuj.si/zlato",
+   "what": "Wave2 2026-12-10 licensed-seller bar ladder, two samples ~70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis)."
+  },
+  {
+   "name": "Moro & Kunst",
+   "url": "https://www.moro.si/enakup-moro/en/5-gold-bars",
+   "what": "Wave2 2026-12-10 licensed-seller bar ladder, two samples ~70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis)."
+  }
+ ]
 }

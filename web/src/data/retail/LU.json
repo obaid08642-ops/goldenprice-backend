@@ -1,40 +1,62 @@
 {
-  "country": "LU",
-  "tier": 2,
-  "verifiedAt": "2026-11-28",
-  "confidence": "low",
-  "defaultKarat": 18,
-  "gold": {
-    "vatJewelryPct": 17,
-    "vatBullionPct": 0,
-    "importDutyPct": 0,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+ "country": "LU",
+ "tier": 2,
+ "verifiedAt": "2026-12-10",
+ "confidence": "low",
+ "defaultKarat": 18,
+ "gold": {
+  "vatJewelryPct": 17,
+  "vatBullionPct": 0,
+  "importDutyPct": 0,
+  "makingPct": null,
+  "barPremiumPct": {
+   "1g": 21.03,
+   "2.5g": 8.79,
+   "5g": 7.97,
+   "10g": 5.69,
+   "20g": 4.96,
+   "31.1035g": 3.79,
+   "50g": 3.15,
+   "100g": 2.33
   },
-  "silver": {
-    "vatJewelryPct": 17,
-    "vatBullionPct": 17,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "silver": {
+  "vatJewelryPct": 17,
+  "vatBullionPct": 17,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {
+   "31.1035g": 13.7,
+   "1000g": 12.8
   },
-  "notes": "VAT normal rate 17% (TVA law art. 39(3), AED coordinated text at 1 Jan 2026 - the rate is stated in words, 'dix-sept pour cent', in the text). Bullion EXEMPT under the investment-gold scheme (art. 56quater s.3: supplies, intra-EU acquisitions and imports exempt; definition s.2). Silver: scheme is gold-only (17/17). Import duty 0% (EU CN 2026: HS 7108 'Free').",
-  "sources": [
-    {
-      "name": "Administration de l'enregistrement, des domaines et de la TVA (pfi.public.lu) - Loi TVA, texte coordonné au 1er janvier 2026, arts. 39 and 56quater",
-      "url": "https://pfi.public.lu/dam-assets/pdf/legislation/tva/loi/loi-tva-2026-01-01.pdf",
-      "what": "Read 2026-11-28: the normal VAT rate is fixed at seventeen percent, and supplies/intra-EU acquisitions/imports of investment gold are exempt",
-      "quote": "Sont exonérées de la taxe sur la valeur ajoutée la livraison, l'acquisition intracommunautaire et l'importation d'or d'investissement, y compris l'or d'investissement représenté par des certificats pour l'or alloué ou non alloué, ou négocié sur des comptes-or"
-    },
-    {
-      "name": "European Commission - Implementing Regulation (EU) 2025/1926, Combined Nomenclature 2026 (EUR-Lex)",
-      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R1926",
-      "what": "Read 2026-11-28 (in the SI/LT pass): HS 7108 lines carry the conventional duty rate 'Free'",
-      "quote": "7108 12 00 – – Other unwrought forms … Free"
-    }
-  ]
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "notes": "Wave2 2026-12-10 two samples ~70min apart, median premium vs spot x FX per size; research confidence: high (2 dealers live both samples + Spuerkeess scriptural corroboration dated 2026-12-07). Gram gap -4.0% Cash discounts declared in research, not deducted. Low confidence coded pending verbatim-quote capture.",
+ "sources": [
+  {
+   "name": "Administration de l'enregistrement, des domaines et de la TVA (pfi.public.lu) - Loi TVA, texte coordonné au 1er janvier 2026, arts. 39 and 56quater",
+   "url": "https://pfi.public.lu/dam-assets/pdf/legislation/tva/loi/loi-tva-2026-01-01.pdf",
+   "what": "Read 2026-11-28: the normal VAT rate is fixed at seventeen percent, and supplies/intra-EU acquisitions/imports of investment gold are exempt",
+   "quote": "Sont exonérées de la taxe sur la valeur ajoutée la livraison, l'acquisition intracommunautaire et l'importation d'or d'investissement, y compris l'or d'investissement représenté par des certificats pour l'or alloué ou non alloué, ou négocié sur des comptes-or"
+  },
+  {
+   "name": "European Commission - Implementing Regulation (EU) 2025/1926, Combined Nomenclature 2026 (EUR-Lex)",
+   "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32025R1926",
+   "what": "Read 2026-11-28 (in the SI/LT pass): HS 7108 lines carry the conventional duty rate 'Free'",
+   "quote": "7108 12 00 – – Other unwrought forms … Free"
+  },
+  {
+   "name": "GFI Luxembourg SA",
+   "url": "https://gfigold.lu/en/gold-live-rates",
+   "what": "Wave2 2026-12-10 licensed-seller bar ladder, two samples ~70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis)."
+  },
+  {
+   "name": "Luxcoins SA",
+   "url": "https://luxcoins.lu/gold/",
+   "what": "Wave2 2026-12-10 licensed-seller bar ladder, two samples ~70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis)."
+  }
+ ]
 }
