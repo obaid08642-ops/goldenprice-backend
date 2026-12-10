@@ -624,6 +624,17 @@ function startBinanceWS(symbols = ["btcusdt", "ethusdt"]) {
   }
 }
 startBinanceWS();
+// The Binance ticker stream already pushes BTC/ETH continuously; until now
+// those values only reached cache.prices when the 210 s rotation happened to
+// pick the binancews source. Publish the streamed values every 15 s instead
+// — no extra upstream calls (the socket is already open), DB ticks stay
+// throttled by TICK_MIN_GAP_MS inside recordPrice, and saveCache debounces.
+setInterval(() => {
+  const btc = wsPrices.get("BTCUSDT");
+  const eth = wsPrices.get("ETHUSDT");
+  if (btc) put("BTC", btc, "usd", "binancews");
+  if (eth) put("ETH", eth, "usd", "binancews");
+}, 15 * 1000);
 
 // ---------- rotation helper ----------
 function pickRotate(group) {
@@ -1298,9 +1309,8 @@ setTimeout(runMonthly, 20000); setInterval(runMonthly, 24 * 60 * 60 * 1000);
 // boot and every 24 hours (thin symbols, stale tails, interior holes).
 app.get("/api/rates", (req, res) => {
   if (limited(clientIp(req), "rates", 3000, 3600 * 1000)) return res.status(429).json({ error: "too many requests" });
-  res.set("Cache-Control", "public, max-age=300");
   if (!RATES.updated) return res.status(503).json({ error: "rates not ready" });
-  res.json(RATES);
+  sendJsonEtag(req, res, ratesPayload(), "public, max-age=0, s-maxage=300, stale-while-revalidate=600");
 });
 
 // ---------- history backfill from Yahoo (admin) ----------
@@ -1515,9 +1525,18 @@ setInterval(() => scheduledBackfill("daily"), 24 * 3600 * 1000);
 
 // ---------- one-call overview for the website (prices + 24h change + 7-day sparkline) ----------
 const OVERVIEW = CATALOG.map((c) => c.sym);
-let overviewCache = { t: 0, body: null };
+let overviewCache = { t: 0, body: null, hash: "" };
+// Poll-cadence (2026-12-10): the website polls /api/overview every 15 s on
+// fast asset classes. Render meters outbound BANDWIDTH, not requests, and
+// the Hobby workspace allowance is 5 GB/mo — so unchanged polls must cost
+// headers only. Three mechanisms: (1) this body rebuilds at most every
+// 10 s and `updated` only moves when the items actually change, (2) a
+// strong ETag over the items lets browsers revalidate to a 304, (3) the
+// ?lite=1 variant carries only the fields a poll repaint needs. Render's
+// load balancer already brotli/gzip-compresses, so no compression
+// middleware is added here.
 async function getOverviewBody() {
-  if (overviewCache.body && Date.now() - overviewCache.t < 60000) return overviewCache.body;
+  if (overviewCache.body && Date.now() - overviewCache.t < 10000) return overviewCache.body;
   let st = null;
   try { st = await overviewStats(); } catch (e) { console.error("overview stats error", e.message || e); }
   const today = new Date().toISOString().slice(0, 10);
@@ -1549,14 +1568,53 @@ async function getOverviewBody() {
       perf, hi52: ag?.hi52 ?? null, lo52: ag?.lo52 ?? null, ath: ag?.ath ?? null, athDay: ag?.ath_day ?? null, atl: ag?.atl ?? null, atlDay: ag?.atl_day ?? null, since: ag?.since ?? null,
     };
   }
-  const body = { updated: Date.now(), items };
-  overviewCache = { t: Date.now(), body };
+  const hash = crypto.createHash("sha1").update(JSON.stringify(items)).digest("hex");
+  const changed = hash !== overviewCache.hash;
+  const body = { updated: changed || !overviewCache.body ? Date.now() : overviewCache.body.updated, items };
+  overviewCache = { t: Date.now(), body, hash };
   return body;
+}
+// Pre-serialised payloads with strong ETags (quoted, so they survive
+// Render/Cloudflare handling that strips weak validators). The ETag is
+// over the data only — never over `updated` — so a rebuild with identical
+// prices still revalidates to 304.
+const payloadCache = new Map();
+function jsonPayload(key, value) {
+  const json = JSON.stringify(value);
+  const hit = payloadCache.get(key);
+  if (hit && hit.json === json) return hit;
+  const entry = { json, etag: '"' + crypto.createHash("sha1").update(json).digest("hex") + '"' };
+  payloadCache.set(key, entry);
+  return entry;
+}
+function sendJsonEtag(req, res, payload, cacheControl) {
+  res.set({ "Cache-Control": cacheControl, ETag: payload.etag, "Content-Type": "application/json; charset=utf-8" });
+  const inm = req.headers["if-none-match"];
+  if (inm && inm.split(",").map((x) => x.trim().replace(/^W\//, "")).includes(payload.etag)) return res.status(304).end();
+  return res.send(payload.json);
+}
+function ratesPayload() {
+  return jsonPayload("rates", RATES);
+}
+async function overviewPayload(lite, since) {
+  const body = await getOverviewBody();
+  if (!lite) return jsonPayload("overview", body);
+  // Delta polls: BTC/ETH now move every 15 s, so the full item set changes
+  // on almost every poll and ETag alone would rarely 304. With ?since=<ms>
+  // only symbols whose feed timestamp moved are sent (typically BTC/ETH
+  // plus a handful); the client merges them and resyncs with a full lite
+  // payload every 5 min, bounding any drift from history-tier rows.
+  const items = {};
+  for (const [sym, it] of Object.entries(body.items)) {
+    if (since && !(typeof it.t === "number" && it.t > since - 5000)) continue;
+    items[sym] = { price: it.price, unit: it.unit, t: it.t, stale: it.stale, changePct: it.changePct, spark: it.spark };
+  }
+  return jsonPayload(since ? "overview-delta" : "overview-lite", { updated: body.updated, items });
 }
 app.get("/api/overview", async (req, res) => {
   if (limited(clientIp(req), "overview", 3000, 3600 * 1000)) return res.status(429).json({ error: "too many requests" });
-  res.set("Cache-Control", "public, max-age=60");
-  res.json(await getOverviewBody());
+  const since = req.query.lite === "1" ? Number(req.query.since) || 0 : 0;
+  sendJsonEtag(req, res, await overviewPayload(req.query.lite === "1", since), "public, max-age=0, s-maxage=10, stale-while-revalidate=30");
 });
 
 // ---------- daily video post (Telegram channel -> site embed) ----------
