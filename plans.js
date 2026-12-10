@@ -1,5 +1,9 @@
 // API plans. Prices are the proposal shown on the site; the real price is whatever you set in the payment provider (variant/product).
-// freshness = how old a price can be at most (our feeds refresh every 1-15 minutes depending on the asset; no plan gets tick data).
+// freshnessSec is ONLY the Cache-Control max-age sent with /v1 responses
+// (clients.js) — it is not a data-age promise and must never be marketed
+// as one: gold is fetched about every 210s and most classes every
+// 3-5 minutes, so a 15/30/60s maximum-age claim would be unkeepable.
+// The developers page no longer shows a freshness column.
 // Ladder set 2026-11-30 (owner's strategy, against the verified market — goldprice.dev $16-19/100k, MetalpriceAPI $32/100k, Metals.dev $9.99/10k, GoldAPI $99 unlimited): Free is deliberately tiny (150 requests/month) but covers EVERY asset, including long-tail commodities no rival API carries at any price, so anyone can evaluate the whole catalogue. Starter is the cheapest paid plan in the market for the popular kinds; the kinds rivals do not sell (industrial, agri, stocks, indices) start at Pro. Per-country local retail data is deliberately NOT sold in these plans yet — it becomes its own plan when the /v1/local endpoints exist (no placeholders).
 export const PLANS = {
   free: { name: "Free", price: 0, daily: 10, perMin: 5, monthly: 150, freshnessSec: 300, approval: "manual" },
