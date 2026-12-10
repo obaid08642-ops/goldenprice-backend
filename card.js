@@ -586,6 +586,9 @@ export function mountCard({ app, limited, clientIp, getOverview, getRates, daily
         }
       }
       if (administered && !localFuel) caption = t(lang, "benchmark_reference");
+      // Other-assets audit 2026-12-10: wholesale-benchmark cards carry the
+      // same benchmark-reference caption as the page hero.
+      if (asset.pricing === "benchmark") caption = t(lang, "benchmark_reference");
       const assetName = assetNameL(lang, asset);
       if (html) {
         // Human landing / share document: no PNG render needed — the
