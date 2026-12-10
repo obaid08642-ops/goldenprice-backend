@@ -5,7 +5,7 @@ import { COUNTRIES, langsFor } from "../data/countries";
 import { registerDict, t, assetLabel } from "../i18n/ui";
 import { countryName, fmt, pct } from "../lib/format";
 import { adSlotHtml } from "../lib/ads";
-import { renderBarLadder, renderBars, renderCurrencies, renderHero, renderHomeCatRest, renderMarkets, renderMarketsAll, renderRates, renderShopTable, renderSide, renderStats, renderTicker, renderUsed, renderWatchlist, renderWeights, local, type Ctx, renderBrief } from "../lib/render";
+import { renderBarLadder, renderBars, renderCurrencies, renderHero, renderHomeCatRest, renderMarkets, renderMarketsAll, renderRates, renderShopTable, renderGoldPremium, renderSide, renderStats, renderTicker, renderUsed, renderWatchlist, renderWeights, local, type Ctx, renderBrief } from "../lib/render";
 import { assetHref } from "../lib/paths";
 import { track, trackOnce } from "./analytics";
 // The chart renderer (./chart — Lightweight Charts, ~190 KB of this page's
@@ -34,7 +34,7 @@ if (page) {
   let data: Data | null = null;
   let updatedAt = 0;
   const $ = (id: string) => document.getElementById(id);
-  const ctx = (): Ctx => ({ lang: boot.lang, country, asset, unit, data: data!, retail: boot.retail, fuel: boot.fuel ?? null, heroHref: boot.heroHref });
+  const ctx = (): Ctx => ({ lang: boot.lang, country, asset, unit, data: data!, retail: boot.retail, fuel: boot.fuel ?? null, gp: boot.gp ?? null, heroHref: boot.heroHref });
   const num = (id: string) => parseFloat(($(id) as HTMLInputElement)?.value || "0") || 0;
 
   // ---- geo suggestion (never a forced redirect, so search engines and users keep the page they asked for) ----
@@ -123,6 +123,7 @@ if (page) {
       if ($("used")) $("used")!.innerHTML = renderUsed(c);
       if ($("barladder")) $("barladder")!.innerHTML = renderBarLadder(c);
       if ($("shoptable")) $("shoptable")!.innerHTML = renderShopTable(c);
+      if ($("goldpremium")) $("goldpremium")!.innerHTML = renderGoldPremium(c);
     }
     if ($("brief")) $("brief")!.innerHTML = renderBrief(c);
     fillVslot(); // paint() re-renders the brief block on every poll, wiping the injected widget: re-embed it
