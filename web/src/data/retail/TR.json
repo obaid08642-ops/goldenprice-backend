@@ -1,58 +1,75 @@
 {
-  "country": "TR",
-  "tier": 2,
-  "verifiedAt": "2026-12-03",
-  "confidence": "low",
-  "defaultKarat": 22,
-  "gold": {
-    "vatJewelryPct": 20,
-    "vatBullionPct": 0,
-    "importDutyPct": null,
-    "makingPct": { "typical": 2 },
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": { "typical": 1.7 }
+ "country": "TR",
+ "tier": 2,
+ "verifiedAt": "2026-12-10",
+ "confidence": "low",
+ "defaultKarat": 22,
+ "gold": {
+  "vatJewelryPct": 20,
+  "vatBullionPct": 0,
+  "importDutyPct": null,
+  "makingPct": {
+   "typical": 2
   },
-  "silver": {
-    "vatJewelryPct": 20,
-    "vatBullionPct": 0,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+  "barPremiumPct": {
+   "1g": 2.0,
+   "5g": 2.0,
+   "10g": 2.0,
+   "20g": 2.0,
+   "50g": 2.0,
+   "100g": 2.0
   },
-  "notes": "Bullion gold/silver VAT-exempt (Law 3065 art. 17/4-g). Jewellery and coin gold take 20% VAT on a SPECIAL BASE: sale price minus the bullion value (art. 23/e) - the metal value itself is untaxed. Making ~2% (plain 22K bilezik), used discount ~1.7% vs melt, bar iscilik ladder from Kapalicarsi press surveys; Dec 2026 evidence, low confidence.",
-  "sources": [
-    {
-      "name": "Revenue Administration (GIB) - Current VAT rates (Decision 2007/13033 as amended)",
-      "url": "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fkdv-oranlari.pdf",
-      "what": "Read 2026-11-28: art. 1(1) sets the VAT rate at 20% for taxable transactions not in the attached reduced-rate lists (as amended by Presidential Decision 7346, in force 10 Jul 2023)",
-      "quote": "Mal teslimleri ile hizmet ifalarına uygulanacak katma değer vergisi oranları; a) Ekli listelerde yer alanlar hariç olmak üzere, vergiye tabi işlemler için, % 20 olarak tespit edilmiştir."
-    },
-    {
-      "name": "Vergi Usul Kanunu Genel Tebligi (Sira No: 379) - mevzuat.gov.tr, Ministry of Treasury and Finance legislation portal",
-      "url": "https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=9&MevzuatNo=11877&MevzuatTertip=5",
-      "what": "Re-read 2026-12-03: official communique stating that under VAT Law Art. 17/4-g, deliveries of bullion gold and bullion silver are exempt from VAT domestically and on import; jewellery and coin gold/silver are subject to VAT at the general rate, with the tax base under Art. 23 being the price after deducting the bullion gold/silver value - so the 20% falls on the making/margin component only, not the metal value.",
-      "quote": "söz konusu mamullerin teslim ve ithalinde matrah, külçe altın ve külçe gümüş bedeli düşüldükten sonra kalan tutardır."
-    },
-    {
-      "name": "Turkiye Gazetesi via Haber7 - Kapalicarsi/Kuyumcukent iscilik survey, 28 Oct 2025",
-      "url": "https://ekonomi.haber7.com/ekonomi/haber/3575824-dususte-altin-alacaklar-dikkat-iscilik-ucreti-hangi-altinda-kac-tl",
-      "what": "Read 2026-12-03: per-gram iscilik collected from large Kapalicarsi and Kuyumcukent retailers - the benchmark 'Ajda' 22K bracelet at TL 79/g; 24K kulce bars TL 28/g (1-10 g) and TL 17/g (50 g). Corroborates gold.makingPct and the bar ladder's structure.",
-      "quote": "Son dönemin en moda bileziği olarak öne çıkan 'Ajda'da ise her 1 gram karşılığında ödenen işçilik ücreti 79 TL olarak hesaplandı."
-    },
-    {
-      "name": "Sozcu - Kapalicarsi kulce iscilik schedule, 6 Mar 2026",
-      "url": "https://www.sozcu.com.tr/amp/ceyrek-mi-gram-mi-iscilik-tutarina-bakmadan-altin-alanlar-buyuk-kaybediyor-p299284",
-      "what": "Read 2026-12-03: per-size iscilik for 24K kulce bars from Kapalicarsi jewellers at a gram price of about TL 7,280 - TL 37/g for 1, 2.5, 5, 10 and 20 g (0.5%) and TL 22/g for 50 and 100 g (0.3%). Basis for gold.barPremiumPct (press-survey provenance - see the research file's flag).",
-      "quote": "Kapalıçarşı'daki kuyumculardan alınan bilgilere göre 24 ayar külçe altınlarda gram başına işçilik tutarı ortalama 37 TL seviyesinde bulunuyor."
-    },
-    {
-      "name": "fiyatinedir - Altinda Iscilik Ucreti Nedir (jeweller board prints, 9 Nov 2026)",
-      "url": "https://fiyatinedir.net/altin-iscilik-ucreti-nedir-nasil-hesaplanir/",
-      "what": "Read 2026-12-03: dated board prints - 22K sell TL 6,475 / buy TL 6,030 per gram; the buyback equals 0.916 x the 24K buy price (TL 6,586), i.e. melt on the buy side; against sell-side melt (TL 6,696 x 0.916 = 6,133.5) the buyback discount is 1.7%. Basis for gold.usedGoldDiscountPct typical 1.7, and the 22K price basis for the making conversions.",
-      "quote": "9 Kasım 2026 öğleden sonra 22 ayar altının gram satış fiyatı 6.475 TL, gram alış fiyatı 6.030 TL'ydi."
-    }
-  ]
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": {
+   "typical": 1.7
+  }
+ },
+ "silver": {
+  "vatJewelryPct": 20,
+  "vatBullionPct": 0,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {},
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "notes": "Gram altın (995 fine) sell TRY 6,267.30/g (Istanbul Gold Refinery, 2026-12-10) = ~+2.0% fine-adjusted vs global spot; sizes priced linearly from gram price in source, so premium is flat per size. Jewellery VAT 20% on making/margin base; bullion exempt.",
+ "sources": [
+  {
+   "name": "Istanbul Gold Refinery gram price",
+   "quote": "Gram altın 24 ayardır ve binde 995 saflıktadır",
+   "url": "https://altin.gold/gram",
+   "what": "Read 2026-12-10 10:03 TRT: IAR sell TRY6,267.30/g 995 fine; 5g 31,322, 10g 62,644, 100g 626,441 linear. Flat +2.0% premium coded."
+  },
+  {
+   "name": "Revenue Administration (GIB) - Current VAT rates (Decision 2007/13033 as amended)",
+   "url": "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fkdv-oranlari.pdf",
+   "what": "Read 2026-11-28: art. 1(1) sets the VAT rate at 20% for taxable transactions not in the attached reduced-rate lists (as amended by Presidential Decision 7346, in force 10 Jul 2023)",
+   "quote": "Mal teslimleri ile hizmet ifalarına uygulanacak katma değer vergisi oranları; a) Ekli listelerde yer alanlar hariç olmak üzere, vergiye tabi işlemler için, % 20 olarak tespit edilmiştir."
+  },
+  {
+   "name": "Vergi Usul Kanunu Genel Tebligi (Sira No: 379) - mevzuat.gov.tr, Ministry of Treasury and Finance legislation portal",
+   "url": "https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=9&MevzuatNo=11877&MevzuatTertip=5",
+   "what": "Re-read 2026-12-03: official communique stating that under VAT Law Art. 17/4-g, deliveries of bullion gold and bullion silver are exempt from VAT domestically and on import; jewellery and coin gold/silver are subject to VAT at the general rate, with the tax base under Art. 23 being the price after deducting the bullion gold/silver value - so the 20% falls on the making/margin component only, not the metal value.",
+   "quote": "söz konusu mamullerin teslim ve ithalinde matrah, külçe altın ve külçe gümüş bedeli düşüldükten sonra kalan tutardır."
+  },
+  {
+   "name": "Turkiye Gazetesi via Haber7 - Kapalicarsi/Kuyumcukent iscilik survey, 28 Oct 2025",
+   "url": "https://ekonomi.haber7.com/ekonomi/haber/3575824-dususte-altin-alacaklar-dikkat-iscilik-ucreti-hangi-altinda-kac-tl",
+   "what": "Read 2026-12-03: per-gram iscilik collected from large Kapalicarsi and Kuyumcukent retailers - the benchmark 'Ajda' 22K bracelet at TL 79/g; 24K kulce bars TL 28/g (1-10 g) and TL 17/g (50 g). Corroborates gold.makingPct and the bar ladder's structure.",
+   "quote": "Son dönemin en moda bileziği olarak öne çıkan 'Ajda'da ise her 1 gram karşılığında ödenen işçilik ücreti 79 TL olarak hesaplandı."
+  },
+  {
+   "name": "Sozcu - Kapalicarsi kulce iscilik schedule, 6 Mar 2026",
+   "url": "https://www.sozcu.com.tr/amp/ceyrek-mi-gram-mi-iscilik-tutarina-bakmadan-altin-alanlar-buyuk-kaybediyor-p299284",
+   "what": "Read 2026-12-03: per-size iscilik for 24K kulce bars from Kapalicarsi jewellers at a gram price of about TL 7,280 - TL 37/g for 1, 2.5, 5, 10 and 20 g (0.5%) and TL 22/g for 50 and 100 g (0.3%). Basis for gold.barPremiumPct (press-survey provenance - see the research file's flag).",
+   "quote": "Kapalıçarşı'daki kuyumculardan alınan bilgilere göre 24 ayar külçe altınlarda gram başına işçilik tutarı ortalama 37 TL seviyesinde bulunuyor."
+  },
+  {
+   "name": "fiyatinedir - Altinda Iscilik Ucreti Nedir (jeweller board prints, 9 Nov 2026)",
+   "url": "https://fiyatinedir.net/altin-iscilik-ucreti-nedir-nasil-hesaplanir/",
+   "what": "Read 2026-12-03: dated board prints - 22K sell TL 6,475 / buy TL 6,030 per gram; the buyback equals 0.916 x the 24K buy price (TL 6,586), i.e. melt on the buy side; against sell-side melt (TL 6,696 x 0.916 = 6,133.5) the buyback discount is 1.7%. Basis for gold.usedGoldDiscountPct typical 1.7, and the 22K price basis for the making conversions.",
+   "quote": "9 Kasım 2026 öğleden sonra 22 ayar altının gram satış fiyatı 6.475 TL, gram alış fiyatı 6.030 TL'ydi."
+  }
+ ]
 }

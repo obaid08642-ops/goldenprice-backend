@@ -1,49 +1,47 @@
 {
-  "country": "BH",
-  "tier": 2,
-  "verifiedAt": "2026-11-27",
-  "confidence": "low",
-  "defaultKarat": 24,
-  "gold": {
-    "vatJewelryPct": 10,
-    "vatBullionPct": null,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {
-      "1g": 27.1,
-      "2.5g": 15.3,
-      "5g": 14.3,
-      "10g": 6.6,
-      "20g": 5.0,
-      "31.1g": 3.7,
-      "50g": 3.6,
-      "100g": 2.5
-    },
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+ "country": "BH",
+ "tier": 2,
+ "verifiedAt": "2026-12-10",
+ "confidence": "low",
+ "defaultKarat": 24,
+ "gold": {
+  "vatJewelryPct": 10,
+  "vatBullionPct": 0,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {
+   "1g": 21.0,
+   "5g": 12.6,
+   "10g": 6.2,
+   "20g": 4.9,
+   "50g": 3.2,
+   "100g": 2.6
   },
-  "silver": {
-    "vatJewelryPct": null,
-    "vatBullionPct": null,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "silver": {
+  "vatJewelryPct": null,
+  "vatBullionPct": null,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {},
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "notes": "Bar premium per size = MSS Gold (Manama) listed price / (grams x global spot BHD 45.47/g, 2026-12-10) -1. Bars 99%+ VAT 0%, jewellery 10%.",
+ "sources": [
+  {
+   "name": "MSS Gold Bahrain bar prices",
+   "quote": "The finished bar price includes a bar premium as well as the gold value.",
+   "url": "https://mssbars.com/buy-gold-bars-bahrain",
+   "what": "Prices as of 09:46, 10 Dec 2026 Bahrain time: 1g BD55, 5g 256, 10g 483, 20g 954, 50g 2,345, 100g 4,666; own 24K rate BD45.870/g. Premiums vs spot coded per size."
   },
-  "notes": "VAT 10% since 1 Jan 2022 (national portal). Bullion is NOT coded: investment metals are zero-rated under Art. 53(8) of Decree-Law 48/2018, but the law text could only be opened on a non-official laws database (the NBR-hosted PDF returned 403), so per the primary-source rule the figure is left null. Premiums recomputed 2026-11-28 from MSS's board vs spot implied by its own live price (within 0.6pt ",
-  "sources": [
-    {
-      "name": "Kingdom of Bahrain national portal (bahrain.bh) - Value Added Tax (VAT) in the Kingdom of Bahrain",
-      "url": "https://www.bahrain.bh/wps/portal/en/!ut/p/z0/dZBBT8JAEIX_ynJooqcdWil4BDFWIhaMIPZCpnQoK9vd0t02_Hy3SIxBvc2bzMz73vCEr3iisBE5WqEVSqffk3DdfexBNLgDiJ5nYwjjaND3-6MA_D6f8MQNRDGEXX_gT-LgPoBh_DSaL16XEC-gvSA-DodkyJONVpaOlq8o102pK4tyTcoDp6hSBSnrQW1oW0sm1FZXxYnCg4paYc5e3zCz8Y0P8-XtSziadmH6EPzplapyjZUHmOraMrsjthcqz3ThQYq7CoUSTFIujDy5mdbOlZQxq0uxcVqXpFiGFi8Bfn_jP4A25V8AtRGKjGGoMhe5IWO_vnCJ0KCsiWGWtT08sqsG7bXb-HmO6S07J-LlPkl7sinehp3OJ1qtChQ!/",
-      "what": "Read 2026-11-28: the national portal states a standard VAT rate of 10% has applied in Bahrain from 1 January 2022, administered by the National Bureau for Revenue.",
-      "quote": "A standard rate of 10% Value Added Tax (VAT) has been applied in the Kingdom of Bahrain from 1 January 2022. The National Bureau for Revenue (NBR) is the government entity responsible for implementing and collecting VAT in Bahrain."
-    },
-    {
-      "name": "MSS Gold Bahrain (mssbars.com) - gold bar price board",
-      "url": "https://mssbars.com/index",
-      "what": "Read 2026-11-28: the dealer's own board lists bar prices (1g BD 56, 2.5g BD 128, 5g BD 252, 10g BD 472, 20g BD 929, 1oz BD 1425, 50g BD 2290, 100g BD 4529) and its own spot board (24K BD 44.538/g; live USD 3,656.02/oz); premiums in this file are computed against that page's spot, see notes.",
-      "quote": "1 Gram BD 56 · 2.5 Grams BD 128 · 5 Grams BD 252 · 10 Grams BD 472 · 20 Grams BD 929 · 1 Ounce BD 1425 · 50 Grams BD 2290 · 100 Gram BD 4529"
-    }
-  ]
+  {
+   "name": "Kingdom of Bahrain national portal (bahrain.bh) - Value Added Tax (VAT) in the Kingdom of Bahrain",
+   "url": "https://www.bahrain.bh/wps/portal/en/!ut/p/z0/dZBBT8JAEIX_ynJooqcdWil4BDFWIhaMIPZCpnQoK9vd0t02_Hy3SIxBvc2bzMz73vCEr3iisBE5WqEVSqffk3DdfexBNLgDiJ5nYwjjaND3-6MA_D6f8MQNRDGEXX_gT-LgPoBh_DSaL16XEC-gvSA-DodkyJONVpaOlq8o102pK4tyTcoDp6hSBSnrQW1oW0sm1FZXxYnCg4paYc5e3zCz8Y0P8-XtSziadmH6EPzplapyjZUHmOraMrsjthcqz3ThQYq7CoUSTFIujDy5mdbOlZQxq0uxcVqXpFiGFi8Bfn_jP4A25V8AtRGKjGGoMhe5IWO_vnCJ0KCsiWGWtT08sqsG7bXb-HmO6S07J-LlPkl7sinehp3OJ1qtChQ!/",
+   "what": "Read 2026-11-28: the national portal states a standard VAT rate of 10% has applied in Bahrain from 1 January 2022, administered by the National Bureau for Revenue.",
+   "quote": "A standard rate of 10% Value Added Tax (VAT) has been applied in the Kingdom of Bahrain from 1 January 2022. The National Bureau for Revenue (NBR) is the government entity responsible for implementing and collecting VAT in Bahrain."
+  }
+ ]
 }

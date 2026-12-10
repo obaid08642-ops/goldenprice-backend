@@ -1,8 +1,8 @@
 {
  "country": "SA",
  "tier": 2,
- "verifiedAt": "2026-12-03",
- "confidence": "low",
+ "verifiedAt": "2026-12-10",
+ "confidence": "medium",
  "defaultKarat": 21,
  "gold": {
   "vatJewelryPct": 15,
@@ -11,7 +11,16 @@
   "makingPct": {
    "typical": 6
   },
-  "barPremiumPct": {},
+  "barPremiumPct": {
+   "1g": 14.4,
+   "2.5g": 8.1,
+   "5g": 5.9,
+   "10g": 5.7,
+   "20g": 4.5,
+   "31.1g": 4.2,
+   "50g": 3.7,
+   "100g": 3.6
+  },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": {
    "typical": 1.5
@@ -26,35 +35,43 @@
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "ZATCA: investment gold/silver (99%+, tradable on the global bullion market) is zero-rated; jewellery takes 15% VAT on the full sale price. Making ~6%, used-gold discount ~1.5% from 3 Dec 2026 Saudi price guides (SAR/g figures converted at SAR 391.92/g); low confidence: no dealer publishes a tariff and no per-size bar ladder is evidenced.",
+ "notes": "ZATCA: investment gold/silver (99%+) zero-rated; jewellery 15% VAT full price. Bar premium per size = licensed maker Diwan Gold listed price / (grams x global spot in SAR 453.49/g, 2026-12-10) -1; bank-transfer discount 2.2% (mada 1.2%) not deducted. Making ~6%, used ~1.5% (3 Dec guides).",
  "sources": [
   {
-   "name": "ZATCA - Guideline for the Investment Metals Sector under VAT Provisions (Issue 2, May 2026)",
+   "name": "Diwan Gold (ديوان الذهب) official store - 100g bar",
+   "quote": "Diwan Gold 24K bar listed price: 46991.92 SAR for 100 grams",
+   "url": "https://dewanaldahab.com.sa/ar/YKWjaE",
+   "what": "Official listed price read 2026-12-10: 100g 24K bar SAR 46,991.92; 50g SAR 23,519.16; 10g SAR 4,791.05. Premium vs global spot SAR 453.49/g: 100g +3.6%, 50g +3.7%, 10g +5.7%."
+  },
+  {
+   "name": "Diwan Gold official store - discounts",
+   "quote": "خصم على التحويل البنكي 2.2% / خصم على الدفع من مدى 1.2%",
+   "url": "https://dewanaldahab.com.sa/%D8%B3%D8%A8%D8%A7%D8%A6%D9%83-%D8%B0%D9%87%D8%A8/c1638917213",
+   "what": "Store banner read 2026-12-10: 2.2% discount on bank transfer, 1.2% on mada - cash-equivalent shop price is listed price x0.978; not deducted from coded premiums (declared)."
+  },
+  {
+   "name": "Diwan Gold full bar ladder via dahabk",
+   "quote": "سبيكة 2.5 جم, 1,226, ر.س, سبيكة 5 جم, 2,402, ر.س, سبيكة 10 جم, 4,778, ر.س",
+   "url": "https://sa.dahabk.com/gold-bars/dewan/1g",
+   "what": "Ladder read 2026-12-10 (page stamp 09:16 Riyadh): 1g SAR 518.56, 2.5g 1,226, 5g 2,402, 10g 4,778, 20g 9,479, 31.1g 14,702, 50g 23,554, 100g 47,046; cross-checks official store within 0.15% at 50/100g. Premiums vs spot SAR 453.49/g coded per size."
+  },
+  {
+   "name": "Sbaik (سبائك) official store - cross-check",
+   "quote": "Sbaik 24K pure gold bar listed price: 47257.33 SAR for 100 grams",
+   "url": "https://sbaik.sa/%D8%B3%D8%A8%D9%8A%D9%83%D8%A9-%D8%B0%D9%87%D8%A8-%D8%B5%D8%A7%D9%81%D9%8A-100-%D8%AC%D8%B1%D8%A7%D9%85-%D8%B9%D9%8A%D8%A7%D8%B1-24-%D9%82%D9%8A%D8%B1%D8%A7%D8%B7/p434571805",
+   "what": "Second licensed maker read 2026-12-10: 1g SAR 511.47, 5g 2,504.43, 10g 4,931.25, 20g 9,750.85, 100g 47,257.33 - same shape, 100g premium +4.2% vs spot; Diwan (cheaper maker) coded."
+  },
+  {
+   "name": "ZATCA investment metals VAT guideline",
+   "quote": "the supply of investment gold, silver and platinum shall be subject to the zero-rate",
    "url": "https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/Guideline-For-the-Investment-Metals-Sector-under-VAT-Provisions.pdf",
-   "what": "Qualified metals are gold, silver and platinum; a qualified metal supplied for investment purposes (purity not less than 99% and tradable on the international bullion market) is zero-rated (section 4); jewellery and precious articles are not investment-metal supplies and their sale is subject to VAT at the standard rate of 15%, applied on the sale price (section 5.2 and Example 7); the standard VAT rate is 15%."
+   "what": "Qualified investment metal (99%+) zero-rated; jewellery 15% VAT on sale price."
   },
   {
-   "name": "Common VAT Agreement of the GCC (hosted by ZATCA), Article 35",
-   "url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Documents/GCC%20VAT%20Agreement.pdf",
-   "what": "Article 35: gold, silver or platinum is an investment metal when its purity is not less than 99% and it is tradable on the Global Bullion Exchange, and 'the supply of investment gold, silver and platinum shall be subject to the zero-rate'."
-  },
-  {
-   "name": "sa-goldprice - gold price calculator (Arabic)",
-   "quote": "القيم الافتراضية هي خصم 3 ريالات للغرام عند البيع، ومصنعية 25 ريالًا للغرام عند الشراء، وضريبة 15%، وكلها قابلة للتعديل لأن كل محل يحدد أرقامه بنفسه.",
+   "name": "sa-goldprice calculator defaults",
+   "quote": "القيم الافتراضية هي خصم 3 ريالات للغرام عند البيع، ومصنعية 25 ريالًا للغرام عند الشراء، وضريبة 15%",
    "url": "https://sa-goldprice.com/gold-price-calculator/",
-   "what": "Read 2026-12-03: live Saudi calculator whose stated defaults are a making charge of SAR 25/g and a selling deduction of SAR 3/g, at a live 21K gram of SAR 391.92. The SAR 25/g default (≈6.4%) anchors gold.makingPct typical 6; the SAR 3/g deduction corroborates the used-discount band."
-  },
-  {
-   "name": "GoldRatesSaudi - gold buying guide",
-   "quote": "Shop Scrap Rate = Karat Spot Rate − Dealer Margin (SAR 3–8 per gram)",
-   "url": "https://goldratessaudi.com/en/gold-buying-guide",
-   "what": "Read 2026-12-03: standard 21K making SAR 20–35/g in traditional markets (local machine-made 15–35/g; bridal/brands 70–150+/g); dealer scrap margin SAR 3–8/g — the basis for gold.usedGoldDiscountPct typical 1.5 (≈ SAR 5–6/g at SAR 391.92/g, matching the one observed buy-vs-spot pair); 24K bars carry only a generic 2–5% mint-premium range, so no per-size bar ladder is coded."
-  },
-  {
-   "name": "Marketnaa - Saudi gold price report (Arabic)",
-   "quote": "يتم حساب سعر شراء الذهب بناءً على سعر جرام الذهب اليوم بسعر بورصة الذهب ثم يتم خصم من 2 إلى 4 ريال سعودي من سعر الجرام كمصاريف إعادة صياغة",
-   "url": "https://marketnaa.com/سعر-جرام-الذهب-في-السعودية-شامل-الضريبة/",
-   "what": "Read 2026-12-03: 21K making SAR 10–18/g (the low end of the guide band); buyback deducts SAR 2–4/g as re-forming costs; observed shop buy prices SAR 370–372 against the page's own SAR 375.73 spot print = a 1.0–1.5% discount, matching the coded typical 1.5."
+   "what": "Read 2026-12-03: making default SAR 25/g, selling deduction SAR 3/g at 21K SAR 391.92/g; basis makingPct 6 / used 1.5."
   }
  ]
 }

@@ -1,61 +1,68 @@
 {
-  "confidence": "low",
-  "defaultKarat": 21,
-  "gold": {
-    "vatJewelryPct": null,
-    "vatBullionPct": null,
-    "importDutyPct": null,
-    "makingPct": {
-      "typical": 9
-    },
-    "barPremiumPct": {
-      "1g": 18.7,
-      "2.5g": 11.5,
-      "5g": 7.7,
-      "10g": 5.6
-    },
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": {
-      "typical": 1.2
-    }
+ "confidence": "low",
+ "defaultKarat": 21,
+ "gold": {
+  "vatJewelryPct": null,
+  "vatBullionPct": null,
+  "importDutyPct": null,
+  "makingPct": {
+   "typical": 9
   },
-  "silver": {
-    "vatJewelryPct": null,
-    "vatBullionPct": null,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+  "barPremiumPct": {
+   "1g": 15.8,
+   "5g": 7.2,
+   "10g": 5.1,
+   "20g": 4.1,
+   "50g": 3.1
   },
-  "notes": "Kuwait has no VAT in force, but no official Kuwaiti page stating this could be opened, so VAT fields stay null rather than 0. Making ~9% (KWD 3.000/g at 21K), used-gold discount ~1.2% from 3 Dec 2026 specialist-guide evidence; low confidence: no dealer publishes a making tariff. Bar premiums from FK Jewellers' own prices (2026-11-28).",
-  "sources": [
-    {
-      "name": "FK Jewellers (bullion.fkjewellers.com) - gold bars category page",
-      "url": "https://bullion.fkjewellers.com/en/product-category/gold-bars/",
-      "what": "Read 2026-11-28: the dealer's own bullion store lists BTC bar prices (1g KWD 43.090, 2.5g KWD 101.230, 5g KWD 195.460, 10g KWD 383.420); premiums are computed against spot converted at the Central Bank rate below, see notes.",
-      "quote": "BTC 1 Gram Gold Bar 24KT KWD 43.090 · BTC 2.5 Gram Gold Bar 24KT KWD 101.230 · BTC 5 Grams Gold Bar 24KT KWD 195.460 · BTC 10 Grams Gold Bar 24KT KWD 383.420"
-    },
-    {
-      "name": "Central Bank of Kuwait (cbk.gov.kw) - exchange rates",
-      "url": "https://www.cbk.gov.kw/en/monetary-policy/market-operations/exchange-rates",
-      "what": "Read 2026-11-28: the CBK rate used to convert spot (USD 3,656.02/oz, MSS board 2026-11-28) into KWD per gram (36.31 KWD/g).",
-      "quote": "US Dollar — 308.900 Fils/Unit"
-    },
-    {
-      "name": "kuwaitgoldrates - Gold Making Charges in Kuwait (updated 3 Dec 2026)",
-      "url": "https://kuwaitgoldrates.com/en/articles/gold-making-charges-kuwait",
-      "what": "Read 2026-12-03: specialist Kuwait guide - typical making KWD 3.000/g for 22K and 21K (plain 1.800, detailed 4.800); at the day's 21K raw price of KWD 32.825/g that is 9.1%. Basis for gold.makingPct typical 9.",
-      "quote": "Typical levels today are about 3.000 KWD per gram for 22K, 3.000 KWD for 21K and 5.000 KWD for 18K."
-    },
-    {
-      "name": "kuwaitgoldrates - Used Gold Price in Kuwait, 3 Dec 2026",
-      "url": "https://kuwaitgoldrates.com/en/used-gold",
-      "what": "Read 2026-12-03: same-day observed pairs - 21K raw KWD 32.825 vs shops pay 32.425 (1.22% discount); 22K 34.388 vs 33.988 (1.16%); 24K 37.514 vs 37.264 (0.67%). Basis for gold.usedGoldDiscountPct typical 1.2.",
-      "quote": "Shops in Kuwait buy used 21K at about 32.425 KWD per gram today — the raw price (32.825) minus a small deduction for melting, testing and the shop's margin."
-    }
-  ],
-  "country": "KW",
-  "tier": 2,
-  "verifiedAt": "2026-12-03"
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": {
+   "typical": 1.2
+  }
+ },
+ "silver": {
+  "vatJewelryPct": null,
+  "vatBullionPct": null,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {},
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "notes": "Bar premium per size = Sultan Gold listed price / (grams x global spot KWD 37.13/g, 2026-12-10) -1; stale 100g archive price excluded. No VAT on gold. Making ~9%, used ~1.2% (3 Dec research).",
+ "sources": [
+  {
+   "name": "Sultan Gold Kuwait bar prices",
+   "quote": "plus a transparent craftsmanship fee (making charge) with 0% VAT in Kuwait",
+   "url": "https://sultangold.net/product-tag/gold-bars/",
+   "what": "Read 2026-12-10: 1g KD43.010, 5g 199.048, 10g 390.097, 20g 773.193, 50g 1,913.484 (100g archive price stale, excluded). Premiums vs spot coded per size."
+  },
+  {
+   "name": "FK Jewellers (bullion.fkjewellers.com) - gold bars category page",
+   "url": "https://bullion.fkjewellers.com/en/product-category/gold-bars/",
+   "what": "Read 2026-11-28: the dealer's own bullion store lists BTC bar prices (1g KWD 43.090, 2.5g KWD 101.230, 5g KWD 195.460, 10g KWD 383.420); premiums are computed against spot converted at the Central Bank rate below, see notes.",
+   "quote": "BTC 1 Gram Gold Bar 24KT KWD 43.090 · BTC 2.5 Gram Gold Bar 24KT KWD 101.230 · BTC 5 Grams Gold Bar 24KT KWD 195.460 · BTC 10 Grams Gold Bar 24KT KWD 383.420"
+  },
+  {
+   "name": "Central Bank of Kuwait (cbk.gov.kw) - exchange rates",
+   "url": "https://www.cbk.gov.kw/en/monetary-policy/market-operations/exchange-rates",
+   "what": "Read 2026-11-28: the CBK rate used to convert spot (USD 3,656.02/oz, MSS board 2026-11-28) into KWD per gram (36.31 KWD/g).",
+   "quote": "US Dollar — 308.900 Fils/Unit"
+  },
+  {
+   "name": "kuwaitgoldrates - Gold Making Charges in Kuwait (updated 3 Dec 2026)",
+   "url": "https://kuwaitgoldrates.com/en/articles/gold-making-charges-kuwait",
+   "what": "Read 2026-12-03: specialist Kuwait guide - typical making KWD 3.000/g for 22K and 21K (plain 1.800, detailed 4.800); at the day's 21K raw price of KWD 32.825/g that is 9.1%. Basis for gold.makingPct typical 9.",
+   "quote": "Typical levels today are about 3.000 KWD per gram for 22K, 3.000 KWD for 21K and 5.000 KWD for 18K."
+  },
+  {
+   "name": "kuwaitgoldrates - Used Gold Price in Kuwait, 3 Dec 2026",
+   "url": "https://kuwaitgoldrates.com/en/used-gold",
+   "what": "Read 2026-12-03: same-day observed pairs - 21K raw KWD 32.825 vs shops pay 32.425 (1.22% discount); 22K 34.388 vs 33.988 (1.16%); 24K 37.514 vs 37.264 (0.67%). Basis for gold.usedGoldDiscountPct typical 1.2.",
+   "quote": "Shops in Kuwait buy used 21K at about 32.425 KWD per gram today — the raw price (32.825) minus a small deduction for melting, testing and the shop's margin."
+  }
+ ],
+ "country": "KW",
+ "tier": 2,
+ "verifiedAt": "2026-12-10"
 }
