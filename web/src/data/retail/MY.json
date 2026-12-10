@@ -1,34 +1,51 @@
 {
-  "country": "MY",
-  "tier": 2,
-  "verifiedAt": "2026-11-27",
-  "confidence": "low",
-  "defaultKarat": 22,
-  "gold": {
-    "vatJewelryPct": null,
-    "vatBullionPct": null,
-    "importDutyPct": 0,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+ "country": "MY",
+ "tier": 2,
+ "verifiedAt": "2026-12-10",
+ "confidence": "low",
+ "defaultKarat": 22,
+ "gold": {
+  "vatJewelryPct": null,
+  "vatBullionPct": null,
+  "importDutyPct": 0,
+  "makingPct": null,
+  "barPremiumPct": {
+   "0.5g": 37.1,
+   "1g": 27.1,
+   "5g": 20.4,
+   "10g": 20.2,
+   "20g": 18.0,
+   "100g": 15.1
   },
-  "silver": {
-    "vatJewelryPct": null,
-    "vatBullionPct": null,
-    "importDutyPct": 0,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "silver": {
+  "vatJewelryPct": null,
+  "vatBullionPct": null,
+  "importDutyPct": 0,
+  "makingPct": null,
+  "barPremiumPct": {},
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "notes": "Wave1 2026-12-10: Poh Kong jeweller-retail ladder shipped; Public Gold dealer floor ex-premium ~6.5-7.9% is lower bound, not retail. Import duty on gold bars is 0% from 1 Nov 2026 (Customs Duties (Amendment) Order 2026, quoted in Bank Muamalat's notice; it was 10% from 8 Jun to 31 Oct 2026). Sales-tax (SST) treatment of gold jewellery/bullion and dealer premiums are NOT coded: no Royal Malaysian C",
+ "sources": [
+  {
+   "name": "Bank Muamalat Malaysia Berhad (muamalat.com.my) - Notice on Revision of Import Duty Treatment for LBMA Gold Bars",
+   "url": "https://www.muamalat.com.my/downloads/Notice-on-Revision-of-Import-Duty-Treatment-for-London-Bullion-Market-Association-LBMA-Gold-Bars.pdf",
+   "what": "Read 2026-11-28: the bank's official notice states the import duty on LBMA gold bars was revised from 10% to 0% with effect from 1 November 2026 under the Customs Duties (Amendment) Order 2026 [P.U. (A) 350].",
+   "quote": "pursuant to the Customs Duties (Amendment) Order 2026 [P.U. (A) 350], with the revised import duty rate from 10% to 0% taking effect from 1 November 2026"
   },
-  "notes": "Import duty on gold bars is 0% from 1 Nov 2026 (Customs Duties (Amendment) Order 2026, quoted in Bank Muamalat's notice; it was 10% from 8 Jun to 31 Oct 2026). Sales-tax (SST) treatment of gold jewellery/bullion and dealer premiums are NOT coded: no Royal Malaysian Customs or gazette page stating them could be opened, and the previous figures came from an aggregator mirror of Public Gold.",
-  "sources": [
-    {
-      "name": "Bank Muamalat Malaysia Berhad (muamalat.com.my) - Notice on Revision of Import Duty Treatment for LBMA Gold Bars",
-      "url": "https://www.muamalat.com.my/downloads/Notice-on-Revision-of-Import-Duty-Treatment-for-London-Bullion-Market-Association-LBMA-Gold-Bars.pdf",
-      "what": "Read 2026-11-28: the bank's official notice states the import duty on LBMA gold bars was revised from 10% to 0% with effect from 1 November 2026 under the Customs Duties (Amendment) Order 2026 [P.U. (A) 350].",
-      "quote": "pursuant to the Customs Duties (Amendment) Order 2026 [P.U. (A) 350], with the revised import duty rate from 10% to 0% taking effect from 1 November 2026"
-    }
-  ]
+  {
+   "name": "Poh Kong",
+   "url": "https://www.pohkong.com.my",
+   "what": "Wave1 2026-12-10 licensed-seller bar ladder sample 1 ~11:23 UTC + sample 2 ~12:33 UTC (news/Telegram/social corroboration only, never sole basis); median premium vs global spot x FX per size."
+  },
+  {
+   "name": "Public Gold",
+   "url": "https://publicgold.com.my",
+   "what": "Wave1 2026-12-10 licensed-seller bar ladder sample 1 ~11:23 UTC + sample 2 ~12:33 UTC (news/Telegram/social corroboration only, never sole basis); median premium vs global spot x FX per size."
+  }
+ ]
 }

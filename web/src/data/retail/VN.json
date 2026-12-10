@@ -1,33 +1,40 @@
 {
-  "country": "VN",
-  "tier": 2,
-  "verifiedAt": "2026-11-28",
-  "confidence": "low",
-  "defaultKarat": 24,
-  "gold": {
-    "vatJewelryPct": 10,
-    "vatBullionPct": 0,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+ "country": "VN",
+ "tier": 2,
+ "verifiedAt": "2026-12-10",
+ "confidence": "low",
+ "defaultKarat": 24,
+ "gold": {
+  "vatJewelryPct": 10,
+  "vatBullionPct": 0,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {
+   "37.5g": 15.2
   },
-  "silver": {
-    "vatJewelryPct": 10,
-    "vatBullionPct": null,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "silver": {
+  "vatJewelryPct": 10,
+  "vatBullionPct": null,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {},
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "notes": "Wave1 2026-12-10: tael 37.5g sell board SJC/PNJ/DOJI/BTMC/Phu Quy; no gram ladder. VAT 10% applies only to the dealer's value added (direct method, VAT Law 48/2024 Art. 12); imported bar/ingot gold not subject to VAT (Art. 5.22). Law text read on a provincial government legal portal; no GDT/MOF page carrying it could be opened. Bar import duty not found (SBV licence regime), null. Premium, buyback",
+ "sources": [
+  {
+   "name": "VAT Law No. 48/2024/QH15 (Ca Mau provincial government legal portal, full text)",
+   "url": "https://pbgdpl.camau.gov.vn/filechuyende/54572-48.pdf",
+   "what": "Read 2026-11-28: Art. 12.1 direct method for gold/silver/gem traders (VAT = value added x 10% rate, Art. 9.3); Art. 5.22 imported bar/ingot unfashioned gold not subject to VAT"
   },
-  "notes": "VAT 10% applies only to the dealer's value added (direct method, VAT Law 48/2024 Art. 12); imported bar/ingot gold not subject to VAT (Art. 5.22). Law text read on a provincial government legal portal; no GDT/MOF page carrying it could be opened. Bar import duty not found (SBV licence regime), null. Premium, buyback, used and making % removed in review round 1.",
-  "sources": [
-    {
-      "name": "VAT Law No. 48/2024/QH15 (Ca Mau provincial government legal portal, full text)",
-      "url": "https://pbgdpl.camau.gov.vn/filechuyende/54572-48.pdf",
-      "what": "Read 2026-11-28: Art. 12.1 direct method for gold/silver/gem traders (VAT = value added x 10% rate, Art. 9.3); Art. 5.22 imported bar/ingot unfashioned gold not subject to VAT"
-    }
-  ]
+  {
+   "name": "SJC",
+   "url": "https://sjc.com.vn",
+   "what": "Wave1 2026-12-10 licensed-seller bar ladder sample 1 ~11:23 UTC + sample 2 ~12:33 UTC (news/Telegram/social corroboration only, never sole basis); median premium vs global spot x FX per size."
+  }
+ ]
 }

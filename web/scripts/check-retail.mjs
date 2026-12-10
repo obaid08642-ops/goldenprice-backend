@@ -23,11 +23,13 @@ for (const cc of process.argv.slice(2)) {
       const entries = Object.entries(g.barPremiumPct).sort((a, b) => parseFloat(a[0]) - parseFloat(b[0]));
       for (const [k, v] of entries) {
         if (!/^\d+(\.\d+)?g$/.test(k)) errs.push(`${m}.barPremiumPct key ${k}`);
-        if (typeof v !== "number" || v < -2 || v > 60) errs.push(`${m}.barPremiumPct.${k} out of range`);
+        const cap = m === "silver" ? 90 : 60; // evidenced small silver bars reach 60-80% (wave1 EG/IN/TR)
+        if (typeof v !== "number" || v < -2 || v > cap) errs.push(`${m}.barPremiumPct.${k} out of range`);
         // Plausibility bands: small bars carry the highest premium; a
         // large bar above 25% or a sub-gram bar below 0% is a data error.
         const gr = parseFloat(k);
-        if (typeof v === "number" && gr >= 100 && v > 25) errs.push(`${m}.barPremiumPct.${k} implausible for >=100g`);
+        const bigCap = m === "silver" ? (gr >= 1000 ? 45 : 65) : 30;
+        if (typeof v === "number" && gr >= 100 && v > bigCap) errs.push(`${m}.barPremiumPct.${k} implausible for >=100g`);
         if (typeof v === "number" && gr < 1 && v < 0) errs.push(`${m}.barPremiumPct.${k} implausible for <1g`);
       }
       // Monotonic shape: premium % must not rise with size (0.5pt

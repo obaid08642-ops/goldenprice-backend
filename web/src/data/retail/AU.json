@@ -1,59 +1,64 @@
 {
-  "country": "AU",
-  "tier": 1,
-  "verifiedAt": "2026-11-27",
-  "confidence": "medium",
-  "defaultKarat": 24,
-  "gold": {
-    "vatJewelryPct": 10,
-    "vatBullionPct": 0,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {
-      "1g": 24.9,
-      "5g": 8.6,
-      "10g": 6.3,
-      "20g": 3.8,
-      "31.1g": 3.0,
-      "50g": 2.7,
-      "100g": 2.3,
-      "1000g": 1.7
-    },
-    "barBuybackDiscountPct": {
-      "typical": 2.3
-    },
-    "usedGoldDiscountPct": {
-      "typical": 23
-    }
+ "country": "AU",
+ "tier": 1,
+ "verifiedAt": "2026-12-10",
+ "confidence": "medium",
+ "defaultKarat": 24,
+ "gold": {
+  "vatJewelryPct": 10,
+  "vatBullionPct": 0,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {
+   "1g": 24.0,
+   "5g": 13.1,
+   "10g": 10.4,
+   "20g": 4.6,
+   "31.1g": 3.2,
+   "50g": 3.2,
+   "100g": 3.2
   },
-  "silver": {
-    "vatJewelryPct": null,
-    "vatBullionPct": null,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+  "barBuybackDiscountPct": {
+   "typical": 2.3
   },
-  "notes": "GST: jewellery 10% (ATO), investment bullion 0 (GSTR 2003/10). Premiums recomputed 2026-11-28 from the Perth Mint's own page vs its own spot ask A$177.65/g (bar rows: 1g $221.82, 5g $964.65, 10g $1,889.29, 20g $3,688.06, 1oz $5,690.75, 50g $9,120.41, 100g $18,180.29, 1kg $180,641.81); buyback: 1oz buys $5,345.83 vs bid $5,468.88 (-2.3%); used: 24k buys $136.13/g (-23%). Silver rows were unavailabl",
-  "sources": [
-    {
-      "name": "Australian Taxation Office (ato.gov.au) - How GST works",
-      "url": "https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/how-gst-works",
-      "what": "Read 2026-11-28: GST is a broad-based 10% tax on most goods sold in Australia; jewellery is not GST-free precious metal, so gold jewellery takes 10%.",
-      "quote": "Goods and services tax (GST) is a broad-based tax of 10% on most goods, services and other items sold or consumed in Australia."
-    },
-    {
-      "name": "Australian Taxation Office (ato.gov.au) - GSTR 2003/10 (GST ruling on precious metal)",
-      "url": "https://www.ato.gov.au/law/view/pdf/pbr/gstr2003-010.pdf",
-      "what": "Read 2026-11-28: the first supply of refined precious metal (gold >= 99.5% fineness in investment form) is GST-free under s.38-385 and otherwise input taxed under s.40-100, so investment bullion carries 0% GST at retail.",
-      "quote": "The first supply of precious metal after its refining may be GST-free under section 38-385. Apart from transactions that fall within the ambit of section 38-385 (or section 38-185, which is about exported goods), supplies of precious metal are input taxed under section 40-100."
-    },
-    {
-      "name": "The Perth Mint (perthmint.com) - gold and silver prices page",
-      "url": "https://www.perthmint.com/gold-silver-prices/",
-      "what": "Read 2026-11-28: the page prints its own spot (AUD gold ask $5,525.75/oz = A$177.65/g) and minted-bar sell rows and buy rows; premiums and discounts in this file are computed against that page's own spot ask, see notes.",
-      "quote": "1 gram Perth Mint Sells From $221.82"
-    }
-  ]
+  "usedGoldDiscountPct": {
+   "typical": 23
+  }
+ },
+ "silver": {
+  "vatJewelryPct": null,
+  "vatBullionPct": null,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {},
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "notes": "Wave1 2026-12-10 two samples: City Gold/ABC/Jaggards/Geelong median; GST-free investment gold. GST: jewellery 10% (ATO), investment bullion 0 (GSTR 2003/10). Premiums recomputed 2026-11-28 from the Perth Mint's own page vs its own spot ask A$177.65/g (bar rows: 1g $221.82, 5g $964.65, 10g $1,889.29, 20g $3,688.06, 1oz $5,690.75, 50g $9,120.41, 100g $18,180.29, 1kg $180,641.81); buyback: 1oz buys $",
+ "sources": [
+  {
+   "name": "Australian Taxation Office (ato.gov.au) - How GST works",
+   "url": "https://www.ato.gov.au/businesses-and-organisations/gst-excise-and-indirect-taxes/gst/how-gst-works",
+   "what": "Read 2026-11-28: GST is a broad-based 10% tax on most goods sold in Australia; jewellery is not GST-free precious metal, so gold jewellery takes 10%.",
+   "quote": "Goods and services tax (GST) is a broad-based tax of 10% on most goods, services and other items sold or consumed in Australia."
+  },
+  {
+   "name": "Australian Taxation Office (ato.gov.au) - GSTR 2003/10 (GST ruling on precious metal)",
+   "url": "https://www.ato.gov.au/law/view/pdf/pbr/gstr2003-010.pdf",
+   "what": "Read 2026-11-28: the first supply of refined precious metal (gold >= 99.5% fineness in investment form) is GST-free under s.38-385 and otherwise input taxed under s.40-100, so investment bullion carries 0% GST at retail.",
+   "quote": "The first supply of precious metal after its refining may be GST-free under section 38-385. Apart from transactions that fall within the ambit of section 38-385 (or section 38-185, which is about exported goods), supplies of precious metal are input taxed under section 40-100."
+  },
+  {
+   "name": "The Perth Mint (perthmint.com) - gold and silver prices page",
+   "url": "https://www.perthmint.com/gold-silver-prices/",
+   "what": "Read 2026-11-28: the page prints its own spot (AUD gold ask $5,525.75/oz = A$177.65/g) and minted-bar sell rows and buy rows; premiums and discounts in this file are computed against that page's own spot ask, see notes.",
+   "quote": "1 gram Perth Mint Sells From $221.82"
+  },
+  {
+   "name": "City Gold",
+   "url": "https://citygold.com.au",
+   "what": "Wave1 2026-12-10 licensed-seller bar ladder sample 1 ~11:23 UTC + sample 2 ~12:33 UTC (news/Telegram/social corroboration only, never sole basis); median premium vs global spot x FX per size.",
+   "quote": "City Gold Bullion live prices list crawled 2026-12-10, gold bar asks per size"
+  }
+ ]
 }

@@ -1,52 +1,72 @@
 {
-  "country": "ZA",
-  "tier": 1,
-  "verifiedAt": "2026-11-28",
-  "confidence": "low",
-  "defaultKarat": 9,
-  "gold": {
-    "vatJewelryPct": 15,
-    "vatBullionPct": 15,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": {
-      "typical": 2
-    },
-    "usedGoldDiscountPct": null
+ "country": "ZA",
+ "tier": 1,
+ "verifiedAt": "2026-12-10",
+ "confidence": "low",
+ "defaultKarat": 9,
+ "gold": {
+  "vatJewelryPct": 15,
+  "vatBullionPct": 15,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {
+   "3.11g": 14.4,
+   "7.78g": 9.4,
+   "15.55g": 7.7,
+   "31.1g": 5.9
   },
-  "silver": {
-    "vatJewelryPct": 15,
-    "vatBullionPct": 15,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": {
-      "typical": 5
-    },
-    "usedGoldDiscountPct": null
+  "barBuybackDiscountPct": {
+   "typical": 2
   },
-  "notes": "SARS standard VAT is 15%: bars and jewellery are standard-rated; only SARB gold coins (Krugerrands) are zero-rated (VAT Act s11(1)(k)). MetCon's published buy-back table: minted gold bars at metal price -2%, silver bars -5% (VAT added back for SA residents on undamaged bars bought incl. VAT). Premiums dropped - no primary spot could be read (old file used a banned aggregator).",
-  "sources": [
-    {
-      "name": "South African Revenue Service - Value-Added Tax",
-      "url": "https://www.sars.gov.za/types-of-tax/value-added-tax/",
-      "what": "VAT is levied at the standard rate of 15% on the supply of goods and services by registered vendors; taxable supplies are charged at the standard rate (currently 15%) or the zero rate - gold bars and jewellery are standard-rated at 15%."
-    },
-    {
-      "name": "SARS - Binding General Ruling (VAT) 43: Deduction of input tax in respect of second-hand gold",
-      "url": "https://www.sars.gov.za/lapd-intr-r-bgr-2017-06-bgr43-deduction-of-input-in-respect-of-second-hand-gold/",
-      "what": "Gold coins contemplated in section 11(1)(k) of the VAT Act (the zero-rating section) are the gold coins issued by the South African Reserve Bank, including Krugerrands; gold bars and ingots are treated separately as goods consisting solely of gold and are not within the coin zero-rating, so bars carry 15%."
-    },
-    {
-      "name": "MetCon - Buy Back Undertaking Policy",
-      "url": "https://wealth.metcon.co.za/buy-back-undertaking-policy/",
-      "what": "Dealer/refiner's published buy-back rate table, re-read 28 Nov 2026: minted gold bars bought back at metal price -2.00%, minted and cast silver bars at metal price -5.00%, priced off the prevailing spot price; VAT is added to the buy-back price for SA residents where the undamaged bar was originally bought including VAT."
-    },
-    {
-      "name": "MetCon - 10g Fine Gold Minted Bar MC Squared",
-      "url": "https://wealth.metcon.co.za/product/10g-fine-gold-minted-bar-mc-squared/",
-      "what": "Dealer's own product page read 28 Nov 2026: the 10g bar is priced R25,846.73 incl. VAT, confirming bars are sold VAT-inclusive at 15%; the site's live ZAR/g spot price is script-rendered and could not be read, so no bar premium was calculated."
-    }
-  ]
+  "usedGoldDiscountPct": null
+ },
+ "silver": {
+  "vatJewelryPct": 15,
+  "vatBullionPct": 15,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {},
+  "barBuybackDiscountPct": {
+   "typical": 5
+  },
+  "usedGoldDiscountPct": null
+ },
+ "notes": "Wave1 2026-12-10 two samples: Krugerrand fractional fine-gram ladder 3 sellers; minted bars VAT-incl ~24-28% not blended. SARS standard VAT is 15%: bars and jewellery are standard-rated; only SARB gold coins (Krugerrands) are zero-rated (VAT Act s11(1)(k)). MetCon's published buy-back table: minted gold bars at metal price -2%, silver bars -5% (VAT added back for SA residents on undamaged bars bou",
+ "sources": [
+  {
+   "name": "South African Revenue Service - Value-Added Tax",
+   "url": "https://www.sars.gov.za/types-of-tax/value-added-tax/",
+   "what": "VAT is levied at the standard rate of 15% on the supply of goods and services by registered vendors; taxable supplies are charged at the standard rate (currently 15%) or the zero rate - gold bars and jewellery are standard-rated at 15%."
+  },
+  {
+   "name": "SARS - Binding General Ruling (VAT) 43: Deduction of input tax in respect of second-hand gold",
+   "url": "https://www.sars.gov.za/lapd-intr-r-bgr-2017-06-bgr43-deduction-of-input-in-respect-of-second-hand-gold/",
+   "what": "Gold coins contemplated in section 11(1)(k) of the VAT Act (the zero-rating section) are the gold coins issued by the South African Reserve Bank, including Krugerrands; gold bars and ingots are treated separately as goods consisting solely of gold and are not within the coin zero-rating, so bars carry 15%."
+  },
+  {
+   "name": "MetCon - Buy Back Undertaking Policy",
+   "url": "https://wealth.metcon.co.za/buy-back-undertaking-policy/",
+   "what": "Dealer/refiner's published buy-back rate table, re-read 28 Nov 2026: minted gold bars bought back at metal price -2.00%, minted and cast silver bars at metal price -5.00%, priced off the prevailing spot price; VAT is added to the buy-back price for SA residents where the undamaged bar was originally bought including VAT."
+  },
+  {
+   "name": "MetCon - 10g Fine Gold Minted Bar MC Squared",
+   "url": "https://wealth.metcon.co.za/product/10g-fine-gold-minted-bar-mc-squared/",
+   "what": "Dealer's own product page read 28 Nov 2026: the 10g bar is priced R25,846.73 incl. VAT, confirming bars are sold VAT-inclusive at 15%; the site's live ZAR/g spot price is script-rendered and could not be read, so no bar premium was calculated."
+  },
+  {
+   "name": "SA Bullion",
+   "url": "https://sabullion.co.za",
+   "what": "Wave1 2026-12-10 licensed-seller bar ladder sample 1 ~11:23 UTC + sample 2 ~12:33 UTC (news/Telegram/social corroboration only, never sole basis); median premium vs global spot x FX per size."
+  },
+  {
+   "name": "Scoin Shop",
+   "url": "https://scoinshop.com",
+   "what": "Wave1 2026-12-10 licensed-seller bar ladder sample 1 ~11:23 UTC + sample 2 ~12:33 UTC (news/Telegram/social corroboration only, never sole basis); median premium vs global spot x FX per size."
+  },
+  {
+   "name": "Knox",
+   "url": "https://knox.co.za",
+   "what": "Wave1 2026-12-10 licensed-seller bar ladder sample 1 ~11:23 UTC + sample 2 ~12:33 UTC (news/Telegram/social corroboration only, never sole basis); median premium vs global spot x FX per size."
+  }
+ ]
 }

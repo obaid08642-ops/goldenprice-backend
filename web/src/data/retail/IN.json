@@ -1,46 +1,73 @@
 {
-  "country": "IN",
-  "tier": 2,
-  "verifiedAt": "2026-12-03",
-  "confidence": "low",
-  "defaultKarat": 22,
-  "gold": {
-    "vatJewelryPct": 3,
-    "vatBullionPct": 3,
-    "importDutyPct": null,
-    "makingPct": { "typical": 14 },
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": { "typical": 2 }
+ "country": "IN",
+ "tier": 2,
+ "verifiedAt": "2026-12-10",
+ "confidence": "low",
+ "defaultKarat": 22,
+ "gold": {
+  "vatJewelryPct": 3,
+  "vatBullionPct": 3,
+  "importDutyPct": null,
+  "makingPct": {
+   "typical": 14
   },
-  "silver": {
-    "vatJewelryPct": 3,
-    "vatBullionPct": 3,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+  "barPremiumPct": {
+   "0.5g": 35.9,
+   "1g": 26.4,
+   "5g": 26.4,
+   "10g": 26.5,
+   "50g": 26.4,
+   "100g": 25.9
   },
-  "notes": "GST 3% on the TOTAL value of jewellery incl. making (GST Council FAQ Q7); 3% IGST on bullion imports; 5% only for standalone job-work. Making ~14%, used-gold exchange deduction ~2% at 22K (Tanishq schedule), Dec 2026 evidence, low confidence. Import duty null: the CBIC notification itself would not open.",
-  "sources": [
-    {
-      "name": "GST Council / CBEC - Sectoral FAQ: Gems & Jewellery",
-      "url": "https://gstcouncil.gov.in/sites/default/files/2024-02/sectoral-fq-gems-jewellery.pdf",
-      "what": "Re-read 2026-12-03. Q7: GST is payable at 3% of the total transaction value of gold, diamond or silver jewellery, whether the making charge is shown separately or not - so the base is the FULL price, not the making value. Q2: 3% IGST is payable on all imports of precious metals. Q8: a registered job worker pays 5% on job charges only (standalone fabrication, not a retail sale).",
-      "quote": "GST is payable at the rate of 3% of the total transaction value of jewellery, whether the making charge is shown separately or not."
-    },
-    {
-      "name": "The Gold Rate Today - Gold Making Charges Explained (2026)",
-      "url": "https://thegoldratetoday.com/blog/gold-making-charges-explained",
-      "what": "Read 2026-12-03: branded chains (Tanishq/Kalyan/Malabar class) charge 8-25% of gold value; plain bangles/rings 8-14%, handcrafted necklaces 15-22%, bridal 15-25%; its own worked bill for a standard 22K necklace uses 14% making. Basis for gold.makingPct typical 14.",
-      "quote": "Making charges are the labour/design fee on jewellery, charged either as a percentage of gold value (commonly 8-25%) or a flat per-gram rate (roughly ₹200-800/g as of 2026)."
-    },
-    {
-      "name": "Tanishq - Gold Exchange Program (company page) and usual deduction schedule",
-      "url": "https://www.tanishq.com/gold-exchange-program.html",
-      "what": "Read 2026-12-03: Tanishq's own page confirms deductions apply to other-jeweller gold under the General Exchange Program but prints no figure; its published offer terms give the usual deduction schedule by purity - 22K and above 2%, 21-22K 4%, 20-21K 6%, 18-20K 8% (schedule as republished verbatim at blog.monzy.co/offers/tanishq-credit-card-offers). Own-brand pieces are valued at 100% of the metal rate. Basis for gold.usedGoldDiscountPct typical 2 (exchange deduction at 22K, not a cash-buyback rate).",
-      "quote": "Deductions will be applicable for exchange. For deduction details, visit your convenient store."
-    }
-  ]
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": {
+   "typical": 2
+  }
+ },
+ "silver": {
+  "vatJewelryPct": 3,
+  "vatBullionPct": 3,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {
+   "10g": 66.9,
+   "20g": 59.2,
+   "50g": 46.6,
+   "100g": 38.7,
+   "500g": 38.4
+  },
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "notes": "Wave1 2026-12-10 two samples: Tanishq+MMTC-PAMP, GST-inclusive, duty+GST dominated flat curve; silver GST-incl brand rows. GST 3% on the TOTAL value of jewellery incl. making (GST Council FAQ Q7); 3% IGST on bullion imports; 5% only for standalone job-work. Making ~14%, used-gold exchange deduction ~2% at 22K (Tanishq schedule), Dec 2026 evidence, low confidence. Import duty null: the CBIC notific",
+ "sources": [
+  {
+   "name": "GST Council / CBEC - Sectoral FAQ: Gems & Jewellery",
+   "url": "https://gstcouncil.gov.in/sites/default/files/2024-02/sectoral-fq-gems-jewellery.pdf",
+   "what": "Re-read 2026-12-03. Q7: GST is payable at 3% of the total transaction value of gold, diamond or silver jewellery, whether the making charge is shown separately or not - so the base is the FULL price, not the making value. Q2: 3% IGST is payable on all imports of precious metals. Q8: a registered job worker pays 5% on job charges only (standalone fabrication, not a retail sale).",
+   "quote": "GST is payable at the rate of 3% of the total transaction value of jewellery, whether the making charge is shown separately or not."
+  },
+  {
+   "name": "The Gold Rate Today - Gold Making Charges Explained (2026)",
+   "url": "https://thegoldratetoday.com/blog/gold-making-charges-explained",
+   "what": "Read 2026-12-03: branded chains (Tanishq/Kalyan/Malabar class) charge 8-25% of gold value; plain bangles/rings 8-14%, handcrafted necklaces 15-22%, bridal 15-25%; its own worked bill for a standard 22K necklace uses 14% making. Basis for gold.makingPct typical 14.",
+   "quote": "Making charges are the labour/design fee on jewellery, charged either as a percentage of gold value (commonly 8-25%) or a flat per-gram rate (roughly ₹200-800/g as of 2026)."
+  },
+  {
+   "name": "Tanishq - Gold Exchange Program (company page) and usual deduction schedule",
+   "url": "https://www.tanishq.com/gold-exchange-program.html",
+   "what": "Read 2026-12-03: Tanishq's own page confirms deductions apply to other-jeweller gold under the General Exchange Program but prints no figure; its published offer terms give the usual deduction schedule by purity - 22K and above 2%, 21-22K 4%, 20-21K 6%, 18-20K 8% (schedule as republished verbatim at blog.monzy.co/offers/tanishq-credit-card-offers). Own-brand pieces are valued at 100% of the metal rate. Basis for gold.usedGoldDiscountPct typical 2 (exchange deduction at 22K, not a cash-buyback rate).",
+   "quote": "Deductions will be applicable for exchange. For deduction details, visit your convenient store."
+  },
+  {
+   "name": "Tanishq",
+   "url": "https://www.tanishq.co.in",
+   "what": "Wave1 2026-12-10 licensed-seller bar ladder sample 1 ~11:23 UTC + sample 2 ~12:33 UTC (news/Telegram/social corroboration only, never sole basis); median premium vs global spot x FX per size."
+  },
+  {
+   "name": "MMTC-PAMP",
+   "url": "https://www.mmtcpamp.com",
+   "what": "Wave1 2026-12-10 licensed-seller bar ladder sample 1 ~11:23 UTC + sample 2 ~12:33 UTC (news/Telegram/social corroboration only, never sole basis); median premium vs global spot x FX per size."
+  }
+ ]
 }

@@ -1,7 +1,7 @@
 {
  "country": "US",
  "tier": 1,
- "verifiedAt": "2026-11-27",
+ "verifiedAt": "2026-12-10",
  "confidence": "low",
  "defaultKarat": 14,
  "gold": {
@@ -10,11 +10,13 @@
   "importDutyPct": null,
   "makingPct": null,
   "barPremiumPct": {
-   "1g": 23.3,
-   "5g": 11.4,
-   "10g": 7.2,
-   "31.1g": 2.8,
-   "100g": 1.2,
+   "1g": 32.6,
+   "2.5g": 21.1,
+   "5g": 13.6,
+   "10g": 8.3,
+   "31.1g": 3.4,
+   "50g": 2.7,
+   "100g": 2.2,
    "1000g": 0.9
   },
   "barBuybackDiscountPct": null,
@@ -34,7 +36,7 @@
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "No VAT: state sales tax varies (0% to about 10% with local); many states exempt bullion, some above a threshold (California: bulk sales of $2,000 or more exempt) while jewelry and fabrication labor are generally taxable, so tax fields are null. Premiums are SD Bullion lowest listed prices (wire/check) for Perth Mint, JM and generic bars vs USD spot on 2026-11-27.",
+ "notes": "Wave1 2026-12-10 two samples: APMEX/JM/SD/Bullion Trading wire tier median; card +4.2-5% declared. No VAT: state sales tax varies (0% to about 10% with local); many states exempt bullion, some above a threshold (California: bulk sales of $2,000 or more exempt) while jewelry and fabrication labor are generally taxable, so tax fields are null. Premiums are SD Bullion lowest listed prices (wire/check",
  "sources": [
   {
    "name": "SD Bullion gold bars",
@@ -55,6 +57,21 @@
    "name": "Kitco gold",
    "url": "https://www.kitco.com/charts/gold",
    "what": "Spot cross-check: 24K gold about $3,656.50/oz bid on 2026-11-27"
+  },
+  {
+   "name": "APMEX",
+   "url": "https://www.apmex.com",
+   "what": "Wave1 2026-12-10 licensed-seller bar ladder sample 1 ~11:23 UTC + sample 2 ~12:33 UTC (news/Telegram/social corroboration only, never sole basis); median premium vs global spot x FX per size."
+  },
+  {
+   "name": "JM Bullion",
+   "url": "https://www.jmbullion.com",
+   "what": "Wave1 2026-12-10 licensed-seller bar ladder sample 1 ~11:23 UTC + sample 2 ~12:33 UTC (news/Telegram/social corroboration only, never sole basis); median premium vs global spot x FX per size."
+  },
+  {
+   "name": "SD Bullion",
+   "url": "https://sdbullion.com",
+   "what": "Wave1 2026-12-10 licensed-seller bar ladder sample 1 ~11:23 UTC + sample 2 ~12:33 UTC (news/Telegram/social corroboration only, never sole basis); median premium vs global spot x FX per size."
   }
  ]
 }

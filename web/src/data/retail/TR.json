@@ -30,11 +30,17 @@
   "vatBullionPct": 0,
   "importDutyPct": null,
   "makingPct": null,
-  "barPremiumPct": {},
+  "barPremiumPct": {
+   "50g": 77.2,
+   "100g": 60.5,
+   "250g": 33.3,
+   "500g": 29.0,
+   "1000g": 27.8
+  },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "Gram altın (995 fine) sell TRY 6,267.30/g (Istanbul Gold Refinery, 2026-12-10) = ~+2.0% fine-adjusted vs global spot; sizes priced linearly from gram price in source, so premium is flat per size. Jewellery VAT 20% on making/margin base; bullion exempt.",
+ "notes": "Wave1 silver 2026-12-10: Harem/E-Gumus median, VAT exempt bullion; brand dispersion <=100g declared. Gold unchanged. Gram altın (995 fine) sell TRY 6,267.30/g (Istanbul Gold Refinery, 2026-12-10) = ~+2.0% fine-adjusted vs global spot; sizes priced linearly from gram price in source, so premium is flat per size. Jewellery VAT 20% on making/margin base; bullion exempt.",
  "sources": [
   {
    "name": "Istanbul Gold Refinery gram price",
@@ -71,6 +77,11 @@
    "url": "https://fiyatinedir.net/altin-iscilik-ucreti-nedir-nasil-hesaplanir/",
    "what": "Read 2026-12-03: dated board prints - 22K sell TL 6,475 / buy TL 6,030 per gram; the buyback equals 0.916 x the 24K buy price (TL 6,586), i.e. melt on the buy side; against sell-side melt (TL 6,696 x 0.916 = 6,133.5) the buyback discount is 1.7%. Basis for gold.usedGoldDiscountPct typical 1.7, and the 22K price basis for the making conversions.",
    "quote": "9 Kasım 2026 öğleden sonra 22 ayar altının gram satış fiyatı 6.475 TL, gram alış fiyatı 6.030 TL'ydi."
+  },
+  {
+   "name": "Harem Altin",
+   "url": "https://www.haremaltin.com",
+   "what": "Wave1 2026-12-10 licensed-seller bar ladder sample 1 ~11:23 UTC + sample 2 ~12:33 UTC (news/Telegram/social corroboration only, never sole basis); median premium vs global spot x FX per size."
   }
  ]
 }

@@ -1,33 +1,41 @@
 {
-  "country": "NP",
-  "tier": 2,
-  "verifiedAt": "2026-11-28",
-  "confidence": "low",
-  "defaultKarat": 24,
-  "gold": {
-    "vatJewelryPct": null,
-    "vatBullionPct": null,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+ "country": "NP",
+ "tier": 2,
+ "verifiedAt": "2026-12-10",
+ "confidence": "low",
+ "defaultKarat": 24,
+ "gold": {
+  "vatJewelryPct": null,
+  "vatBullionPct": null,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {
+   "10g": 21.7,
+   "11.664g": 21.7
   },
-  "silver": {
-    "vatJewelryPct": null,
-    "vatBullionPct": null,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "silver": {
+  "vatJewelryPct": null,
+  "vatBullionPct": null,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {},
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "notes": "Wave1 2026-12-10: FENEGOSIDA fine tola + 10g via association/news; no jeweller ladder fetchable. The daily gold/silver fix is set by FENEGOSIDA and published on its own site; the fix embeds customs duty and taxes. The duty %, VAT exemption and making % previously cited came from guide and news pages and were removed in review round 1 pending a primary tariff/VAT page. No bar-by-size list or buybac",
+ "sources": [
+  {
+   "name": "FENEGOSIDA - Federation of Nepal Gold and Silver Dealers' Association (official site)",
+   "url": "https://www.fenegosida.org/graph",
+   "what": "Read 2026-11-28: the federation's own site publishes its official daily gold and silver fix (per tola and per 10g); the fix is the market rate for Nepal."
   },
-  "notes": "The daily gold/silver fix is set by FENEGOSIDA and published on its own site; the fix embeds customs duty and taxes. The duty %, VAT exemption and making % previously cited came from guide and news pages and were removed in review round 1 pending a primary tariff/VAT page. No bar-by-size list or buyback % published.",
-  "sources": [
-    {
-      "name": "FENEGOSIDA - Federation of Nepal Gold and Silver Dealers' Association (official site)",
-      "url": "https://www.fenegosida.org/graph",
-      "what": "Read 2026-11-28: the federation's own site publishes its official daily gold and silver fix (per tola and per 10g); the fix is the market rate for Nepal."
-    }
-  ]
+  {
+   "name": "FENEGOSIDA",
+   "url": "https://fenegosida.org",
+   "what": "Wave1 2026-12-10 licensed-seller bar ladder sample 1 ~11:23 UTC + sample 2 ~12:33 UTC (news/Telegram/social corroboration only, never sole basis); median premium vs global spot x FX per size."
+  }
+ ]
 }

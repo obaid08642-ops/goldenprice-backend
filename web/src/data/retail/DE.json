@@ -1,55 +1,63 @@
 {
-  "country": "DE",
-  "tier": 1,
-  "verifiedAt": "2026-11-27",
-  "confidence": "medium",
-  "defaultKarat": 14,
-  "gold": {
-    "vatJewelryPct": 19,
-    "vatBullionPct": 0,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {
-      "1g": 14.4,
-      "5g": 7.3,
-      "10g": 6.7,
-      "31.1g": 5.3,
-      "100g": 4.1,
-      "1000g": 3.1
-    },
-    "barBuybackDiscountPct": {
-      "typical": 2.5
-    },
-    "usedGoldDiscountPct": null
+ "country": "DE",
+ "tier": 1,
+ "verifiedAt": "2026-12-10",
+ "confidence": "medium",
+ "defaultKarat": 14,
+ "gold": {
+  "vatJewelryPct": 19,
+  "vatBullionPct": 0,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {
+   "1g": 12.0,
+   "2.5g": 7.6,
+   "5g": 5.2,
+   "10g": 4.4,
+   "20g": 3.4,
+   "31.1g": 3.4,
+   "50g": 2.8,
+   "100g": 2.1
   },
-  "silver": {
-    "vatJewelryPct": 19,
-    "vatBullionPct": 19,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+  "barBuybackDiscountPct": {
+   "typical": 2.5
   },
-  "notes": "VAT: jewellery 19% (UStG s.12), investment gold exempt (s.25c); silver has no exemption and takes 19%. Premiums recomputed 2026-11-28 from philoro's official list vs spot 107.37 EUR/g printed on gold.de's bar page the same day; philoro bids sit 2.3-3.2% under spot, supporting buyback typical 2.5. Used-gold and silver bar premiums are not coded: no single dealer's quotable scrap list, and silver as",
-  "sources": [
-    {
-      "name": "Bundesministerium der Justiz (gesetze-im-internet.de) - Umsatzsteuergesetz s.12(1)",
-      "url": "https://www.gesetze-im-internet.de/ustg_1980/__12.html",
-      "what": "Read 2026-11-28: s.12(1) sets the standard VAT rate at 19% of the taxable base; jewellery (gold and silver) takes the standard rate.",
-      "quote": "19 Prozent der Bemessungsgrundlage (§§ 10, 11, 25 Abs. 3 und § 25a Abs. 3 und 4)"
-    },
-    {
-      "name": "Bundesministerium der Justiz (gesetze-im-internet.de) - Umsatzsteuergesetz s.25c",
-      "url": "https://www.gesetze-im-internet.de/ustg_1980/__25c.html",
-      "what": "Read 2026-11-28: s.25c(1) exempts the supply, import and intra-EU acquisition of investment gold (bars/plate >= 995 thousandths and qualifying coins, s.25c(2)) from VAT.",
-      "quote": "Die Lieferung, die Einfuhr und der innergemeinschaftliche Erwerb von Anlagegold, einschließlich Anlagegold in Form von Zertifikaten … sind steuerfrei."
-    },
-    {
-      "name": "philoro Deutschland (philoro.de) - official gold bar price list",
-      "url": "https://philoro.de/preisliste/goldbarren",
-      "what": "Read 2026-11-28: philoro's own bid/ask list (1g 106.25/122.80, 5g 531.26/576.23, 10g 1,062.51/1,145.48, 1oz 3,260.94/3,516.76, 100g 10,450.32/11,174.75, 1000g 103,953.72/110,747.63 EUR). Premiums are computed against the spot board printed the same day (gold 107.37 EUR/g), see notes.",
-      "quote": "Goldbarren 1 g - philoro … 106,25 € / 122,80 €"
-    }
-  ]
+  "usedGoldDiscountPct": null
+ },
+ "silver": {
+  "vatJewelryPct": 19,
+  "vatBullionPct": 19,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {},
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "notes": "Wave1 2026-12-10 two samples: philoro+Ahlden n=2; investment gold VAT-free. VAT: jewellery 19% (UStG s.12), investment gold exempt (s.25c); silver has no exemption and takes 19%. Premiums recomputed 2026-11-28 from philoro's official list vs spot 107.37 EUR/g printed on gold.de's bar page the same day; philoro bids sit 2.3-3.2% under spot, supporting buyback typical 2.5. Used-gold and silver bar p",
+ "sources": [
+  {
+   "name": "Bundesministerium der Justiz (gesetze-im-internet.de) - Umsatzsteuergesetz s.12(1)",
+   "url": "https://www.gesetze-im-internet.de/ustg_1980/__12.html",
+   "what": "Read 2026-11-28: s.12(1) sets the standard VAT rate at 19% of the taxable base; jewellery (gold and silver) takes the standard rate.",
+   "quote": "19 Prozent der Bemessungsgrundlage (§§ 10, 11, 25 Abs. 3 und § 25a Abs. 3 und 4)"
+  },
+  {
+   "name": "Bundesministerium der Justiz (gesetze-im-internet.de) - Umsatzsteuergesetz s.25c",
+   "url": "https://www.gesetze-im-internet.de/ustg_1980/__25c.html",
+   "what": "Read 2026-11-28: s.25c(1) exempts the supply, import and intra-EU acquisition of investment gold (bars/plate >= 995 thousandths and qualifying coins, s.25c(2)) from VAT.",
+   "quote": "Die Lieferung, die Einfuhr und der innergemeinschaftliche Erwerb von Anlagegold, einschließlich Anlagegold in Form von Zertifikaten … sind steuerfrei."
+  },
+  {
+   "name": "philoro Deutschland (philoro.de) - official gold bar price list",
+   "url": "https://philoro.de/preisliste/goldbarren",
+   "what": "Read 2026-11-28: philoro's own bid/ask list (1g 106.25/122.80, 5g 531.26/576.23, 10g 1,062.51/1,145.48, 1oz 3,260.94/3,516.76, 100g 10,450.32/11,174.75, 1000g 103,953.72/110,747.63 EUR). Premiums are computed against the spot board printed the same day (gold 107.37 EUR/g), see notes.",
+   "quote": "Goldbarren 1 g - philoro … 106,25 € / 122,80 €"
+  },
+  {
+   "name": "philoro DE",
+   "url": "https://philoro.de",
+   "what": "Wave1 2026-12-10 licensed-seller bar ladder sample 1 ~11:23 UTC + sample 2 ~12:33 UTC (news/Telegram/social corroboration only, never sole basis); median premium vs global spot x FX per size.",
+   "quote": "| 2401 | Goldbarren 1 g - philoro | 1 g | 110,93 € | 125,93 € |"
+  }
+ ]
 }
