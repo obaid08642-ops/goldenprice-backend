@@ -579,9 +579,20 @@ export function mountCard({ app, limited, clientIp, getOverview, getRates, daily
           const lv = (row.petrol95 / rates[row.cur]) * rates[cur] * 3.785411784 * factor;
           if (Number.isFinite(lv)) {
             value = lv; localFuel = true;
-            caption = t(lang, "local_price");
+            const leadTier = row.tiers?.find((tier) => tier.lead);
+            const tierLabel = (tier) => {
+              const tpl = t(lang, `fuel_tier_${tier.label}`);
+              return tpl ? tpl.split("{volume}").join(tier.volume != null ? fmtNumL(lang, tier.volume) : "") : tier.label;
+            };
+            caption = [t(lang, "local_price"), leadTier ? tierLabel(leadTier) : null].filter(Boolean).join(" · ") || null;
+            const tierNoteTpl = row.tiers?.length ? t(lang, "fuel_tiers_note") : null;
+            const tierNote = tierNoteTpl ? tierNoteTpl.split("{tiers}").join(row.tiers.map((tier) => {
+              const cur = tier.cur ?? row.cur;
+              const value = tier.range ? `${fmtNumL(lang, tier.range[0])}–${fmtNumL(lang, tier.range[1])}` : fmtNumL(lang, tier.value);
+              return `${tierLabel(tier)}: ${value} ${cur}`;
+            }).join("; ")) : null;
             const asof = t(lang, "costs_asof"), srcT = t(lang, "costs_source");
-            captionSub = [asof ? asof.split("{date}").join(row.date) : null, srcT ? srcT.split("{src}").join(row.src) : null].filter(Boolean).join(" · ") || null;
+            captionSub = [tierNote, asof ? asof.split("{date}").join(row.date) : null, srcT ? srcT.split("{src}").join(row.src) : null].filter(Boolean).join(" · ") || null;
           }
         }
       }
