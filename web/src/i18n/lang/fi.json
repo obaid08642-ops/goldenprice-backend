@@ -558,7 +558,12 @@
     "cs_gas_a": "Kotitaloudet maksavat maassa {country} {gas} per kWh, verot mukaan lukien ({period}; lähde: {src}).",
     "an_list_h": "Viralliset säännellyt hinnat maassa {country}",
     "disc_h": "Huomautus paikallisista markkinoista maassa {country}",
-    "elec_method": "Peruste: tämä on lähderivissä mainittu julkaistu tariffi. Porrastetuissa tariffeissa näytetään ja nimetään ensimmäinen tai tyypillinen lohko; 300 kWh kuukaudessa käyttävä kotitalous voi maksaa eri tehollisen hinnan."
+    "elec_method": "Peruste: tämä on lähderivissä mainittu julkaistu tariffi. Porrastetuissa tariffeissa näytetään ja nimetään ensimmäinen tai tyypillinen lohko; 300 kWh kuukaudessa käyttävä kotitalous voi maksaa eri tehollisen hinnan.",
+    "crypto_title": "Kryptohinnat tänään — 39 kolikkoa",
+    "crypto_desc": "39 kryptovaluutan livehinnat Yhdysvaltain dollaria ja {cur} vastaan, 24 tunnin muutos, haku ja kryptomuunnin mukana.",
+    "crypto_sub": "Tämä sivu päivittyy joka minuutti. Bitcoin ja Ethereum tarkistetaan 30 sekunnin välein; muut kolikot voivat viivästyä.",
+    "crypto_search": "Hae kolikoita",
+    "crypto_conv_title": "Kryptomuunnin"
   },
   "assets": {
     "gold": "Kulta",
@@ -1112,7 +1117,7 @@
       ]
     },
     "bnb": {
-      "about": "BNB on BNB Chainin ja Binance-pörssin ekosysteemin kolikko.",
+      "about": "BNB on BNB Chainin kolikko, jota käytetään verkkokuluihin ja sovellusten ajamiseen.",
       "drivers": [
         "Pörssin aktiivisuus ja maksut",
         "Tokenien polttaminen",
@@ -1342,6 +1347,87 @@
         "Korot ja inflaatio",
         "Talous- ja poliittiset uutiset"
       ]
+    },
+    "shiba-inu": {
+      "about": "Shiba Inu on Dogecoinista inspiroitunut meemikolikko, jolla on valtava token-tarjonta."
+    },
+    "toncoin": {
+      "about": "Toncoin on TON-ketjun kolikko, rakennettu nopeisiin maksuihin ja sovelluksiin."
+    },
+    "bitcoin-cash": {
+      "about": "Bitcoin Cash on Bitcoinin haara halvempiin jokapäiväisiin maksuihin."
+    },
+    "stellar": {
+      "about": "Stellar on nopeiden ja halpojen kansainvälisten maksujen verkko, ja XLM on sen kolikko."
+    },
+    "cosmos": {
+      "about": "Cosmos yhdistää itsenäisiä ketjuja datan ja tokenien vaihtoon, ja ATOM on sen kolikko."
+    },
+    "ethereum-classic": {
+      "about": "Ethereum Classic säilytti alkuperäisen Ethereum-ketjun vuoden 2016 jakautumisen jälkeen, ja ETC on sen kolikko."
+    },
+    "monero": {
+      "about": "Monero on yksityisyyskolikko, joka piilottaa jokaisen maksun lähettäjän, vastaanottajan ja summan."
+    },
+    "near-protocol": {
+      "about": "NEAR Protocol on nopea ketju sovelluksille, ja NEAR on sen kolikko."
+    },
+    "uniswap": {
+      "about": "Uniswap on hajautettu pörssi tokenien vaihtoon, ja UNI on sen hallintokolikko."
+    },
+    "internet-computer": {
+      "about": "Internet Computer antaa kehittäjien ajaa sivustoja ja sovelluksia kokonaan ketjussa, ja ICP on sen kolikko."
+    },
+    "aptos": {
+      "about": "Aptos on nopea ketju maksuihin ja sovelluksiin, ja APT on sen kolikko."
+    },
+    "filecoin": {
+      "about": "Filecoin maksaa ihmisille, jotka vuokraavat vapaata tallennustilaa, ja FIL on sen kolikko."
+    },
+    "hedera": {
+      "about": "Hedera on julkinen verkko nopeisiin ja halpoihin tapahtumiin, ja HBAR on sen kolikko."
+    },
+    "vechain": {
+      "about": "VeChain seuraa tuotteita toimitusketjuissa, ja VET on sen kolikko."
+    },
+    "algorand": {
+      "about": "Algorand on nopea ja halpa ketju maksuihin ja sovelluksiin, ja ALGO on sen kolikko."
+    },
+    "aave": {
+      "about": "Aave on lainausprotokolla, jossa käyttäjät lainaavat ja antavat lainaan kryptoa, ja AAVE on sen kolikko."
+    },
+    "arbitrum": {
+      "about": "Arbitrum tekee Ethereum-tapahtumista nopeampia ja halvempia, ja ARB on sen hallintokolikko."
+    },
+    "optimism": {
+      "about": "Optimism on toinen kerros Ethereumissa, joka laskee kuluja ja nopeuttaa tapahtumia, ja OP on sen hallintokolikko."
+    },
+    "injective": {
+      "about": "Injective on ketju kaupankäynti- ja rahoitussovelluksiin, ja INJ on sen kolikko."
+    },
+    "sui": {
+      "about": "Sui on nopea ketju sovelluksiin ja peleihin, ja SUI on sen kolikko."
+    },
+    "pepe": {
+      "about": "Pepe on Pepe the Frog -hahmoon perustuva meemikolikko."
+    },
+    "cronos": {
+      "about": "Cronos on ketju sovelluksiin ja maksuihin, ja CRO on sen kolikko."
+    },
+    "thorchain": {
+      "about": "THORChain antaa vaihtaa kolikoita eri ketjujen välillä, ja RUNE on sen kolikko."
+    },
+    "the-sandbox": {
+      "about": "The Sandbox on virtuaalimaailma, jossa pelaajat rakentavat ja omistavat digitaalista maata, ja SAND on sen kolikko."
+    },
+    "decentraland": {
+      "about": "Decentraland on käyttäjien omistama virtuaalimaailma, ja MANA on sen kolikko."
+    },
+    "the-graph": {
+      "about": "The Graph indeksoi ketjudataa, jotta sovellukset voivat hakea sitä, ja GRT on sen kolikko."
+    },
+    "multiversx": {
+      "about": "MultiversX on nopea ketju sovelluksiin ja maksuihin, ja EGLD on sen kolikko."
     }
   }
 }
