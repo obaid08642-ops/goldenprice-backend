@@ -29,6 +29,12 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const TOKEN = process.env.TELEGRAM_BOT_TOKEN || "";
 const CHANNEL = process.env.TELEGRAM_CHANNEL_ID || "";
 const SITE = (process.env.SITE_URL || "https://radarprice.org").replace(/\/$/, "");
+// UTM triple for channel-brief links (Phase 11 measurement framework:
+// utm_source=<platform>, utm_medium=social, utm_campaign=<format>). Only
+// the public channel brief is tagged — in-bot menu/price links are not
+// social referrals and stay clean. WhatsApp mirrors the brief text, so
+// its copied links keep source=telegram until a whatsapp variant exists.
+const BRIEF_UTM = "?utm_source=telegram&utm_medium=social&utm_campaign=daily-brief";
 const API_BASE = (process.env.API_PUBLIC_URL || "https://goldenprice-backend.onrender.com").replace(/\/$/, "");
 const OZ_G = 31.1035; // grams per troy ounce (same constant as catalog.js)
 const STATE_FILE = path.join(__dirname, "telegram-state.json");
@@ -530,14 +536,14 @@ export function buildBriefTexts({ overview, rates, site = SITE, now = new Date()
     ...rows.map((r) => r.ar),
     `🌍 الأونصة العالمية: ${fmtNum(g.price)} دولار${gChg}`,
     `🥈 الفضة: ${fmtNum(s.price)} دولار/أونصة${sChg}${moverAr}`,
-    `\nالتفاصيل وكل العيارات والعملات:\n${site}/ar/eg/gold/`,
+    `\nالتفاصيل وكل العيارات والعملات:\n${site}/ar/eg/gold/${BRIEF_UTM}`,
   ].join("\n\n");
   const en = [
     `☀️ Gold prices — morning of ${dateEn}`,
     ...rows.map((r) => r.en),
     `🌍 Global ounce: $${fmtNum(g.price)}${gChg}`,
     `🥈 Silver: $${fmtNum(s.price)} / ounce${sChg}${moverEn}`,
-    `\nFull details, every karat and currency:\n${site}/en/eg/gold/`,
+    `\nFull details, every karat and currency:\n${site}/en/eg/gold/${BRIEF_UTM}`,
   ].join("\n\n");
   return { ar, en };
 }
@@ -809,7 +815,7 @@ export function mountTelegram(deps) {
     try { overview = await getOverview(); } catch { return false; }
     const texts = buildBriefTexts({ overview, rates: getRates()?.rates || {} });
     if (!texts) { console.warn("telegram brief skipped: gold/silver price unavailable"); return false; }
-    const kbPhoto = { inline_keyboard: [[{ text: "📈 السعر المباشر", url: `${SITE}/ar/eg/gold/` }, { text: "📈 Live prices", url: `${SITE}/en/eg/gold/` }], [{ text: "🌐 radarprice.org", url: SITE }], [{ text: "🤖 قائمة الأسعار / Price menu", url: "https://t.me/RadarPriceGoldBot?start=menu" }]] };
+    const kbPhoto = { inline_keyboard: [[{ text: "📈 السعر المباشر", url: `${SITE}/ar/eg/gold/${BRIEF_UTM}` }, { text: "📈 Live prices", url: `${SITE}/en/eg/gold/${BRIEF_UTM}` }], [{ text: "🌐 radarprice.org", url: `${SITE}/${BRIEF_UTM}` }], [{ text: "🤖 قائمة الأسعار / Price menu", url: "https://t.me/RadarPriceGoldBot?start=menu" }]] };
     // Preferred form: the daily brief card (our own /api/card/brief/today.png)
     // as a photo, the bilingual brief as its caption. Any failure — the card
     // route erroring, the upload being rejected — falls back to the combined

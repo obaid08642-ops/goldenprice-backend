@@ -57,7 +57,7 @@ export const CMP_UI = {
 
 const R_EN = {
   assets: "157 assets · 166 currencies — precious and industrial metals, energy, agriculture, crypto, indices, stocks, forex",
-  countries: "Live prices for 215 countries in local currency; local retail datasets for 199 countries",
+  countries: "Live prices for 215 countries in local currency; local retail datasets for 198 countries",
   local: "Yes — shop and dealer gold prices collected from official sources, with taxes and making charges where the source publishes them",
   bars: "Yes — bars and coins by karat and weight, including local products (gold pound, tola, baht)",
   langs: "97 languages",
@@ -68,7 +68,7 @@ const R_EN = {
 };
 const R_AR = {
   assets: "157 أصلًا · 166 عملة — معادن نفيسة وصناعية، طاقة، سلع زراعية، عملات رقمية، مؤشرات، أسهم، عملات",
-  countries: "أسعار حية لـ215 دولة بالعملة المحلية؛ وبيانات بيع بالتجزئة محلية لـ199 دولة",
+  countries: "أسعار حية لـ215 دولة بالعملة المحلية؛ وبيانات بيع بالتجزئة محلية لـ198 دولة",
   local: "نعم — أسعار محلات وتجار الذهب من مصادر رسمية، مع الضرائب والمصنعية حيث ينشرها المصدر",
   bars: "نعم — سبائك وعملات حسب العيار والوزن، بما فيها منتجات محلية (الجنيه الذهب، التولة، الباهت)",
   langs: "97 لغة",
@@ -185,7 +185,7 @@ export const COMPARISONS: Cmp[] = [
     en: {
       title: "Radar Price vs LivePriceOfGold: Local Retail Prices vs Converted Spot by Karat",
       hubLine: "Karat-by-karat spot tables for 120+ currencies — broad, but by its own statement not the price a shop charges.",
-      verdict: "Choose LivePriceOfGold if you want a quick karat-by-karat spot table for a country in English and nothing more. Choose Radar Price when the figure must include what spot tables leave out — dealer margins, taxes and making charges from official local sources — and when you need the same answer for fuel, silver coins or 163 other assets, in your language.",
+      verdict: "Choose LivePriceOfGold if you want a quick karat-by-karat spot table for a country in English and nothing more. Choose Radar Price when the figure must include what spot tables leave out — dealer margins, taxes and making charges from official local sources — and when you need the same answer for fuel, silver coins or 156 other assets, in your language.",
       rows: [
         ["Assets covered", R_EN.assets, "Gold (silver and other metals secondary); focus is gold by karat"],
         ["Countries and currencies", R_EN.countries, "Country pages in more than 120 currencies"],
@@ -206,7 +206,7 @@ export const COMPARISONS: Cmp[] = [
     ar: {
       title: "رادار الأسعار مقابل LivePriceOfGold: أسعار التجزئة المحلية مقابل السعر العالمي حسب العيار",
       hubLine: "جداول سعر عالمي لكل عيار في أكثر من 120 عملة — تغطية واسعة، لكنها باعتراف الموقع نفسه ليست سعر المحل.",
-      verdict: "اختر LivePriceOfGold إذا أردت جدولًا سريعًا للسعر العالمي حسب العيار لدولة ما بالإنجليزية ولا شيء أكثر. واختر رادار الأسعار حين يجب أن يشمل الرقم ما تتركه جداول السعر العالمي — هوامش التجار والضرائب والمصنعية من مصادر محلية رسمية — وحين تحتاج الإجابة نفسها للوقود أو عملات الفضة أو 163 أصلًا آخر، وبلغتك.",
+      verdict: "اختر LivePriceOfGold إذا أردت جدولًا سريعًا للسعر العالمي حسب العيار لدولة ما بالإنجليزية ولا شيء أكثر. واختر رادار الأسعار حين يجب أن يشمل الرقم ما تتركه جداول السعر العالمي — هوامش التجار والضرائب والمصنعية من مصادر محلية رسمية — وحين تحتاج الإجابة نفسها للوقود أو عملات الفضة أو 156 أصلًا آخر، وبلغتك.",
       rows: [
         ["الأصول المغطاة", R_AR.assets, "الذهب أساسًا (والفضة ومعادن أخرى ثانويًا)؛ والتركيز على الذهب حسب العيار"],
         ["الدول والعملات", R_AR.countries, "صفحات دول بأكثر من 120 عملة"],
@@ -381,8 +381,8 @@ export const COMPARISONS: Cmp[] = [
       hubLine: "For developers: a mature 4-metal API with unlimited plans, WebSockets and LBMA history since 1968 — against 157 assets plus a local retail dataset.",
       verdict: "Choose GoldAPI.io if you need only the four precious metals, want an unlimited request plan or WebSocket streaming today, or need LBMA benchmark history back to 1968 — it is a mature, focused feed. Choose the Radar Price API if your product needs breadth (157 assets: metals, energy, agriculture, crypto, indices, stocks, forex) or the dataset nobody else sells — local retail prices by country — at $7–$49 instead of $99–$169, with MCP included on standard plans.",
       rows: [
-        ["Assets covered", "157 assets across 8 market families, plus a local retail dataset for 188 countries", "4 metals only: gold, silver, platinum, palladium"],
-        ["Countries and currencies", "166 currencies; prices in the local currency of 215 countries; retail data for 199", "72 currencies"],
+        ["Assets covered", "157 assets across 8 market families, plus a local retail dataset for 198 countries", "4 metals only: gold, silver, platinum, palladium"],
+        ["Countries and currencies", "166 currencies; prices in the local currency of 215 countries; retail data for 198", "72 currencies"],
         ["Local shop / dealer prices", "Yes — a dedicated local-data API serves shop/dealer retail prices by country", "No — spot prices only"],
         ["Bars and coins", "Retail bar and coin prices by karat and weight in the local dataset", "Karat melt values derived from spot"],
         ["Languages", "Documentation in English; data labelled for 97 languages", "English"],
@@ -402,8 +402,8 @@ export const COMPARISONS: Cmp[] = [
       hubLine: "للمطورين: واجهة ناضجة لأربعة معادن بخطط غير محدودة وبث WebSocket وتاريخ LBMA منذ 1968 — مقابل 157 أصلًا ومجموعة بيانات تجزئة محلية.",
       verdict: "اختر GoldAPI.io إذا احتجت المعادن النفيسة الأربعة فقط، أو أردت خطة طلبات غير محدودة أو بث WebSocket اليوم، أو احتجت تاريخ معايير LBMA حتى 1968 — فهي تغذية ناضجة ومركزة. واختر واجهة رادار الأسعار إذا احتاج منتجك الاتساع (157 أصلًا: معادن وطاقة وزراعة وعملات رقمية ومؤشرات وأسهم وعملات) أو مجموعة البيانات التي لا يبيعها غيره — أسعار التجزئة المحلية حسب الدولة — بسعر 7–49 دولارًا بدل 99–169، مع MCP مشمول في الخطط القياسية.",
       rows: [
-        ["الأصول المغطاة", "157 أصلًا عبر 8 عائلات أسواق، مع مجموعة بيانات تجزئة محلية لـ188 دولة", "4 معادن فقط: الذهب والفضة والبلاتين والبلاديوم"],
-        ["الدول والعملات", "166 عملة؛ أسعار بعملة 215 دولة المحلية؛ وبيانات تجزئة لـ199", "72 عملة"],
+        ["الأصول المغطاة", "157 أصلًا عبر 8 عائلات أسواق، مع مجموعة بيانات تجزئة محلية لـ198 دولة", "4 معادن فقط: الذهب والفضة والبلاتين والبلاديوم"],
+        ["الدول والعملات", "166 عملة؛ أسعار بعملة 215 دولة المحلية؛ وبيانات تجزئة لـ198", "72 عملة"],
         ["أسعار المحلات والتجار المحليين", "نعم — واجهة بيانات محلية مخصصة تخدم أسعار تجزئة المحلات والتجار حسب الدولة", "لا — أسعار عالمية فقط"],
         ["السبائك والعملات", "أسعار تجزئة للسبائك والعملات حسب العيار والوزن في البيانات المحلية", "قيم صهر حسب العيار مستمدة من السعر العالمي"],
         ["اللغات", "وثائق بالإنجليزية؛ وبيانات موسومة لـ97 لغة", "الإنجليزية"],

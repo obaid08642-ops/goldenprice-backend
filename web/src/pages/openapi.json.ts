@@ -8,7 +8,7 @@ export function GET() {
   const key = [{ ApiKey: [] }];
   const spec = {
     openapi: "3.0.3",
-    info: { title: "Radar Price API: gold, metals, energy, crops, crypto, stocks, indices, currencies", version: "1.0.0", description: "Live and historical prices. Free and paid plans; request a key on the developer page." },
+    info: { title: "Radar Price API: gold, metals, energy, crops, crypto, stocks, indices, currencies", version: "1.0.0", contact: { name: "Radar Price support", email: "support@radarprice.org", url: "https://radarprice.org/en/developers/" }, description: "Live and historical prices. Free and paid plans; request a key on the developer page." },
     servers: [{ url: api }],
     components: {
       securitySchemes: { ApiKey: { type: "apiKey", in: "header", name: "x-api-key" } },
