@@ -6,6 +6,10 @@
 //   - a <button> or an <a href> has no accessible name (no non-empty
 //     aria-label / aria-labelledby, no text content — an <img alt>
 //     inside counts as text — and no non-empty title fallback), or
+//   - a focusable element (a[href], button, input, select, textarea, or
+//     tabindex >= 0) sits inside an aria-hidden="true" subtree without
+//     tabindex="-1" (the marquee ticker duplicate shipped exactly this:
+//     aria-hidden links still in the tab order), or
 //   - an <input>, <select> or <textarea> has no programmatic label
 //     (no aria-label / aria-labelledby, no <label for> pointing at its
 //     id, and no wrapping <label> with real text — a label containing
@@ -113,6 +117,35 @@ for (const file of walk(DIST)) {
       const ti = attr(attrs, "title");
       if (ti != null && ti.trim()) continue;
       fail(sigOf(tag, attrs, kind), url);
+    }
+  }
+
+  // focusable content inside aria-hidden: walk tags with an ancestor
+  // stack; void elements never push. An element is exempt only when it
+  // itself carries tabindex="-1" (out of the tab order).
+  {
+    const VOID = new Set(["area","base","br","col","embed","hr","img","input","link","meta","param","source","track","wbr"]);
+    const stack = []; // {tag, hidden}
+    let hiddenDepth = 0;
+    for (const m of html.matchAll(/<(\/?)([a-zA-Z][\w-]*)\b([^>]*)>/g)) {
+      const closing = m[1] === "/", tag = m[2].toLowerCase(), attrs = m[3];
+      if (closing) {
+        for (let i = stack.length - 1; i >= 0; i--) if (stack[i].tag === tag) { for (let j = i; j < stack.length; j++) if (stack[j].hidden) hiddenDepth--; stack.length = i; break; }
+        continue;
+      }
+      const selfHidden = (attr(attrs, "aria-hidden") || "").toLowerCase() === "true";
+      const inHidden = selfHidden || hiddenDepth > 0;
+      if (inHidden) {
+        const ti = attr(attrs, "tabindex");
+        const focusable =
+          (tag === "a" && /\bhref\s*=/i.test(attrs)) ||
+          ["button", "select", "textarea"].includes(tag) ||
+          (tag === "input" && (attr(attrs, "type") || "text").toLowerCase() !== "hidden") ||
+          (ti != null && Number(ti) >= 0);
+        if (focusable && !(ti != null && Number(ti) < 0))
+          fail(sigOf(tag, attrs, "focusable inside aria-hidden"), url);
+      }
+      if (!VOID.has(tag) && !/\/\s*$/.test(attrs)) { stack.push({ tag, hidden: selfHidden }); if (selfHidden) hiddenDepth++; }
     }
   }
 
