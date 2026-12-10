@@ -1,0 +1,186 @@
+---
+import Base from "../../layouts/Base.astro";
+import "../../i18n/load";
+import { ALL_LANGS, LANG_CODES, absLangUrl, bcpOf, type Lang } from "../../data/languages";
+import { COUNTRIES, langsFor } from "../../data/countries";
+import { ASSETS } from "../../data/assets";
+import { t, kwOf, contentOf } from "../../i18n/ui";
+import { pct } from "../../lib/format";
+import { getData } from "../../lib/api";
+import { assetName, pricedCore } from "../../lib/render";
+import { SITE_NAME, assetHref, brandName, url } from "../../lib/paths";
+export function getStaticPaths() { return LANG_CODES.map((lang) => ({ params: { lang }, props: { lang } })); }
+const { lang } = Astro.props as { lang: Lang };
+// Full 97-language hreflang cluster across both hosts (Base absolutises each
+// alternate to its language's canonical host), so the apex and world copies
+// of this board read as one multilingual page family.
+const alternates = [...ALL_LANGS.map((l) => ({ hreflang: l.code, href: `/${l.code}/crypto/` })), { hreflang: "x-default", href: "/en/crypto/" }];
+const country = COUNTRIES.find((c) => langsFor(c)[0] === lang) ?? COUNTRIES.find((c) => langsFor(c).includes(lang)) ?? COUNTRIES.find((c) => c.code === "US")!;
+const data = await getData();
+// The board ships the 39 cryptocurrencies already in the catalogue (the
+// existing feed), in catalogue order — no market-cap ranking is claimed.
+// Cards, names and the original per-coin sentence are baked at build time
+// (first paint + crawler-visible text); the inline script refreshes prices
+// from the compact /api/crypto-board payload every 60 s.
+const coins = ASSETS.filter((a) => a.kind === "crypto");
+const local = country.cur;
+const localRate = data.rates[local] ?? 1;
+const coreSlugs = pricedCore(data);
+// Coin prices span five orders of magnitude (BTC vs SHIB/PEPE), so the
+// board formats by magnitude instead of the shared 2/4-digit rule, which
+// would print the smallest coins as 0.0000. The inline script mirrors this.
+const fmtP = (v: number | null | undefined) => {
+  if (v == null || !Number.isFinite(v)) return "—";
+  const d = v >= 1 ? 2 : v >= 0.01 ? 4 : v >= 0.0001 ? 6 : 8;
+  return new Intl.NumberFormat(`${bcpOf(lang)}-u-nu-latn`, { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
+};
+const rows = coins.map((a) => {
+  const it = data.items[a.sym];
+  const price = it?.price ?? null;
+  return {
+    a,
+    name: assetName(lang, a),
+    price,
+    change: it?.changePct ?? null,
+    localPrice: price != null ? price * localRate : null,
+    sentence: contentOf(lang, a.slug)?.about ?? t(lang, "about_crypto", { a: assetName(lang, a) }),
+    // Lite home countries build no core-coin page in this language, so
+    // fall back to the country home (same rule as Base navHref) — never
+    // a /p/ URL, which exists only for tail assets.
+    href: assetHref(lang, country, a, coreSlugs) ?? url(lang, country.code),
+  };
+});
+const api = (import.meta.env.PUBLIC_API_URL as string) || "https://api.radarprice.org";
+// Converter: coin <-> coin / USD / the page's local currency, cross-rated
+// through USD values (1 unit of X = v USD). Defaults BTC -> local currency
+// (USD when local IS USD). First paint uses build-time prices; the poll
+// below recomputes from the same compact payload the cards use.
+const convFrom = "BTC";
+const convTo = local === "USD" ? "USD" : local;
+const usdValues: Record<string, number> = { USD: 1 };
+if (local !== "USD") usdValues[local] = 1 / localRate;
+for (const r of rows) if (r.price != null) usdValues[r.a.sym] = r.price;
+const convInit = usdValues[convFrom] && usdValues[convTo] ? usdValues[convFrom] / usdValues[convTo] : null;
+const title = `${t(lang, "crypto_title")} – ${SITE_NAME}`;
+const description = t(lang, "crypto_desc", { cur: local });
+// Freshness stamp = the data snapshot's own update time, never the build
+// date (same rule as currencies.astro).
+const dataDate = data.updated ? new Date(data.updated).toISOString() : null;
+const stamp = data.updated ? new Date(data.updated).toISOString().slice(11, 19) + " UTC" : "";
+const jsonld = [
+  { "@context": "https://schema.org", "@type": "WebPage", name: title, description, url: absLangUrl(lang, `/${lang}/crypto/`), ...(dataDate ? { dateModified: dataDate } : {}) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: absLangUrl(lang, `/${lang}/`) }, { "@type": "ListItem", position: 2, name: t(lang, "cat_crypto"), item: absLangUrl(lang, `/${lang}/crypto/`) }] },
+  // ItemList only — deliberately no Dataset/DataDownload: the board is a
+  // display page and must not advertise a redistribution right.
+  { "@context": "https://schema.org", "@type": "ItemList", name: t(lang, "crypto_title"), numberOfItems: rows.length, itemListElement: rows.map((r, i) => ({ "@type": "ListItem", position: i + 1, name: `${r.name} (${r.a.sym})`, url: absLangUrl(lang, r.href) })) },
+];
+// Visible keyword chips: head phrases this page genuinely answers, composed
+// from the language's own keyword words, each linking to the coin's page.
+const chips = rows.slice(0, 12).map((r) => ({ text: `${r.name} ${kwOf(lang, "price")} ${kwOf(lang, "today")}`, href: r.href }));
+---
+<Base lang={lang} country={country} slug="" path={`/${lang}/crypto/`} alternates={alternates} title={title} description={description} jsonld={jsonld}>
+  <main class="m" id="page" data-api={api} data-cur={local} data-rate={localRate} data-bcp={bcpOf(lang)}>
+    <section class="card prose">
+      <h1>{t(lang, "crypto_title")}</h1>
+      <p>{description}</p>
+      <div class="k">{t(lang, "crypto_sub")} · <span class="n">{rows.length}</span> · <span id="cb-updated">{t(lang, "updated_label")} <span class="n">{stamp}</span></span></div>
+      <p class="k small">{t(lang, "source_note", { s: brandName(lang) })}</p>
+    </section>
+    <section class="card fxconv" id="cb-conv" data-conv-result={t(lang, "conv_result")}>
+      <h2>{t(lang, "crypto_conv_title")}</h2>
+      <div class="fxconv-row">
+        <label class="fxconv-f"><span>{t(lang, "conv_amount")}</span><input class="fxq" id="cbc-amt" type="number" value="1" min="0" step="any" inputmode="decimal" /></label>
+        <label class="fxconv-f"><span>{t(lang, "conv_from")}</span><select class="fxq" id="cbc-from">{rows.map((r) => (<option value={r.a.sym} selected={r.a.sym === convFrom}>{r.a.sym} — {r.name}</option>))}<option value="USD" selected={convFrom === "USD"}>USD</option>{local !== "USD" && <option value={local}>{local}</option>}</select></label>
+        <button class="fxconv-swap" id="cbc-swap" type="button" aria-label={`${t(lang, "conv_from")} ⇄ ${t(lang, "conv_to")}`}>⇄</button>
+        <label class="fxconv-f"><span>{t(lang, "conv_to")}</span><select class="fxq" id="cbc-to">{rows.map((r) => (<option value={r.a.sym}>{r.a.sym} — {r.name}</option>))}<option value="USD" selected={convTo === "USD"}>USD</option>{local !== "USD" && <option value={local} selected={convTo === local}>{local}</option>}</select></label>
+      </div>
+      <div class="fxconv-out n" id="cbc-out">{convInit != null ? t(lang, "conv_result", { amount: "1", from: convFrom, value: fmtP(convInit), to: convTo }) : ""}</div>
+      <script type="application/json" id="cbc-values" set:html={JSON.stringify(usdValues)}></script>
+    </section>
+    <section class="card">
+      <input class="fxq" id="cb-q" type="search" placeholder={t(lang, "crypto_search")} aria-label={t(lang, "crypto_search")} autocomplete="off" />
+      <div class="fxgrid" id="cb-grid">
+        {rows.map((r) => (
+          <div class="fxc" id={r.a.slug} data-s={`${r.a.sym.toLowerCase()} ${r.name.toLowerCase()} ${r.a.slug}`}>
+            <div class="fn"><a href={r.href}>{r.name}</a> <span class="fc">{r.a.sym}</span></div>
+            <div class="fv n" data-price={r.a.sym}>${fmtP(r.price)}</div>
+            <div class="fl n"><span data-chg={r.a.sym} class={r.change == null ? "" : r.change >= 0 ? "up" : "dn"}>{pct(lang, r.change)}</span> 24h{local !== "USD" && r.localPrice != null && <> · <span data-local={r.a.sym}>{fmtP(r.localPrice)} {local}</span></>}</div>
+            <p class="cb-sent">{r.sentence}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+    <section class="card">
+      <h2>{t(lang, "related_title")}</h2>
+      <div class="chipsrow">{chips.map((c) => <a class="chip2" href={c.href}>{c.text}</a>)}</div>
+    </section>
+  </main>
+  <script>
+    const page = document.getElementById("page")!;
+    const api = page.dataset.api!;
+    const cur = page.dataset.cur!;
+    const rate = parseFloat(page.dataset.rate || "1") || 1;
+    const loc = `${page.dataset.bcp}-u-nu-latn`;
+    const fmtP = (v: number) => {
+      const d = v >= 1 ? 2 : v >= 0.01 ? 4 : v >= 0.0001 ? 6 : 8;
+      return new Intl.NumberFormat(loc, { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
+    };
+    const fmtPct = (v: number) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${new Intl.NumberFormat(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Math.abs(v))}%`;
+    let values: Record<string, number> = {};
+    try { values = JSON.parse(document.getElementById("cbc-values")!.textContent || "{}"); } catch { /* build-time values unavailable */ }
+    async function load() {
+      try {
+        const j = await fetch(`${api}/api/crypto-board`).then((r) => r.json());
+        if (!Array.isArray(j?.coins)) return;
+        for (const [sym, price, change] of j.coins as [string, number | null, number | null][]) {
+          if (price == null) continue;
+          values[sym] = price;
+          document.querySelectorAll<HTMLElement>(`[data-price="${sym}"]`).forEach((el) => { el.textContent = `$${fmtP(price)}`; });
+          document.querySelectorAll<HTMLElement>(`[data-local="${sym}"]`).forEach((el) => { el.textContent = `${fmtP(price * rate)} ${cur}`; });
+          if (change != null) document.querySelectorAll<HTMLElement>(`[data-chg="${sym}"]`).forEach((el) => { el.textContent = fmtPct(change); el.className = change >= 0 ? "up" : "dn"; });
+        }
+        if (j.updated) {
+          const el = document.getElementById("cb-updated");
+          if (el) el.querySelector(".n")!.textContent = new Date(j.updated).toISOString().slice(11, 19) + " UTC";
+        }
+        convert();
+      } catch { /* keep the build-time values */ }
+    }
+    load();
+    setInterval(load, 60_000);
+    const q = document.getElementById("cb-q") as HTMLInputElement;
+    q.addEventListener("input", () => {
+      const v = q.value.trim().toLowerCase();
+      document.querySelectorAll<HTMLElement>("#cb-grid .fxc").forEach((el) => {
+        el.hidden = !!v && !(el.dataset.s || "").includes(v);
+      });
+    });
+    // Converter: cross rate through USD values (build-time JSON first, then
+    // the compact payload load() fetches every 60 s).
+    const convBox = document.getElementById("cb-conv")!;
+    const convTpl = convBox.dataset.convResult || "{amount} {from} = {value} {to}";
+    const amtEl = document.getElementById("cbc-amt") as HTMLInputElement;
+    const fromEl = document.getElementById("cbc-from") as HTMLSelectElement;
+    const toEl = document.getElementById("cbc-to") as HTMLSelectElement;
+    const outEl = document.getElementById("cbc-out")!;
+    function convert() {
+      const amt = parseFloat(amtEl.value) || 0;
+      const vf = values[fromEl.value];
+      const vt = values[toEl.value];
+      if (!vf || !vt) { outEl.textContent = ""; return; }
+      outEl.textContent = convTpl.replace("{amount}", fmtP(amt)).replace("{from}", fromEl.value).replace("{value}", fmtP((amt * vf) / vt)).replace("{to}", toEl.value);
+    }
+    [amtEl, fromEl, toEl].forEach((el) => el.addEventListener("input", convert));
+    document.getElementById("cbc-swap")!.addEventListener("click", () => { const v = fromEl.value; fromEl.value = toEl.value; toEl.value = v; convert(); });
+    convert();
+  </script>
+  <style>
+    .fxconv h2{margin:0 0 10px;font-size:19px}
+    .fxconv-row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+    .fxconv-f{display:flex;flex-direction:column;gap:5px;flex:1 1 130px;font-size:12.5px;color:var(--mut)}
+    .fxconv-f .fxq{width:100%}
+    .fxconv-swap{flex:0 0 auto;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--accbg);color:var(--fg);font-size:19px;cursor:pointer}
+    .fxconv-out{margin-top:12px;font-size:19px;font-weight:700}
+    .cb-sent{color:var(--mut);font-size:13px;line-height:1.55;margin:8px 0 0}
+  </style>
+</Base>

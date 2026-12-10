@@ -359,6 +359,7 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
       <div class="mnl mnq">
         <a href={url(lang, country.code)}>{t(lang, "nav_all")}</a>
         {pageExists(lang, country, "rates", allSlugs) && <a href={url(lang, country.code, "rates")}>{t(lang, "nav_rates")}</a>}
+        <a href={`/${lang}/crypto/`}>{t(lang, "cat_crypto")}</a>
         {pageExists(lang, country, "calculators", allSlugs) && <a href={url(lang, country.code, "calculators")}>{t(lang, "nav_calc")}</a>}
         {pageExists(lang, country, "compare", allSlugs) && <a href={url(lang, country.code, "compare")}>{t(lang, "nav_compare")}</a>}
         {hasCosts(country.code) && <a href={url(lang, country.code, "costs")}>{t(lang, "nav_costs")}</a>}
@@ -410,6 +411,7 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
         </div>
       ))}
       {pageExists(lang, country, "rates", allSlugs) && <a href={url(lang, country.code, "rates")} class:list={{ on: slug === "rates" }}>{t(lang, "nav_rates")}</a>}
+      <a href={`/${lang}/crypto/`}>{t(lang, "cat_crypto")}</a>
       {pageExists(lang, country, "calculators", allSlugs) && <a href={url(lang, country.code, "calculators")} class:list={{ on: slug === "calculators" }}>{t(lang, "nav_calc")}</a>}
       {pageExists(lang, country, "compare", allSlugs) && <a href={url(lang, country.code, "compare")} class:list={{ on: slug === "compare" }}>{t(lang, "nav_compare")}</a>}
       {hasCosts(country.code) && <a href={url(lang, country.code, "costs")} class:list={{ on: slug === "costs" }}>{t(lang, "nav_costs")}</a>}
