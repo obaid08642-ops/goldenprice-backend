@@ -15,7 +15,7 @@ export function getStaticPaths() { return LANG_CODES.map((lang) => ({ params: { 
 const { lang } = Astro.props as { lang: Lang };
 const alternates = [...LANG_CODES.map((l) => ({ hreflang: l, href: `/${l}/developers/` })), { hreflang: "x-default", href: `/en/developers/` }];
 const country = COUNTRIES.find((c) => langsFor(c)[0] === lang) ?? COUNTRIES.find((c) => langsFor(c).includes(lang)) ?? COUNTRIES.find((c) => c.code === "US")!;
-const api = (import.meta.env.PUBLIC_API_URL as string) || "https://goldenprice-backend.onrender.com";
+const api = (import.meta.env.PUBLIC_API_URL as string) || "https://api.radarprice.org";
 // Printed API base for customers: /v1 is proxied through the site domain
 // (web/functions/v1/[[path]].js), so the public base is radarprice.org.
 // `api` above stays on the backend origin — the page's own form calls
@@ -53,8 +53,8 @@ const boot = JSON.stringify({ api, kinds: KINDS, catNames, ui, assets: ASSETS.ma
       <p>{t(lang, "dv_intro")}</p>
       <p>{t(lang, "dv_baseurl")}: <code>{pubApi}</code> · {t(lang, "dv_spec")}: <a href="/openapi.json"><code>/openapi.json</code></a></p></section>
 
-    <section class="card"><h2>{t(lang, "dv_plans")}</h2><div class="tbl"><table class="twide"><thead><tr><th>{t(lang, "dv_plan")}</th><th class="n">{t(lang, "dv_price")}</th><th class="n">{t(lang, "dv_reqmo")}</th><th class="n">{t(lang, "dv_permin")}</th><th>{t(lang, "dv_assets_col")}</th></tr></thead><tbody>
-      {Object.entries(PLANS).map(([k, p]: [string, any]) => <tr><td><b>{p.name}</b></td><td class="n">{p.price ? `$${p.price}/mo` : t(lang, "dv_free_word")}</td><td class="n">{fmt(lang, p.monthly || 0, 0)}</td><td class="n">{p.perMin}</td><td>{k === "starter" ? t(lang, "dv_scope_starter") : k === "local" ? t(lang, "dv_scope_local") : t(lang, "dv_scope_all")}</td></tr>)}
+    <section class="card"><h2>{t(lang, "dv_plans")}</h2><div class="tbl"><table class="twide"><thead><tr><th>{t(lang, "dv_plan")}</th><th class="n">{t(lang, "dv_price")}</th><th class="n">{t(lang, "dv_reqmo")}</th><th class="n">{t(lang, "dv_cred_day")}</th><th class="n">{t(lang, "dv_permin")}</th><th class="n">{t(lang, "dv_bandwidth")}</th><th>{t(lang, "dv_assets_col")}</th></tr></thead><tbody>
+      {Object.entries(PLANS).map(([k, p]: [string, any]) => <tr><td><b>{p.name}</b></td><td class="n">{p.price ? `$${p.price}/mo` : t(lang, "dv_free_word")}</td><td class="n">{fmt(lang, p.monthly || 0, 0)}</td><td class="n">{fmt(lang, p.daily || 0, 0)}</td><td class="n">{p.perMin}</td><td class="n">{p.bandwidthMB >= 1024 ? `${p.bandwidthMB / 1024} GB` : `${p.bandwidthMB} MB`}</td><td>{k === "starter" ? t(lang, "dv_scope_starter") : k === "local" ? t(lang, "dv_scope_local") : t(lang, "dv_scope_all")}</td></tr>)}
     </tbody></table></div><div class="k small">{t(lang, "dv_plans_note")} <a href={`/${lang}/contact/`}>{t(lang, "dv_contact_us")}</a>.</div></section>
 
     <section class="card"><h2>{t(lang, "dv_getkey")}</h2>

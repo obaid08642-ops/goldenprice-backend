@@ -29,7 +29,7 @@ const rows = codes.filter((x) => x !== "USD").map((code) => ({
   rate: data.rates[code],
   perLocal: local !== "USD" && local !== code ? localRate / data.rates[code] : null,
 }));
-const api = (import.meta.env.PUBLIC_API_URL as string) || "https://goldenprice-backend.onrender.com";
+const api = (import.meta.env.PUBLIC_API_URL as string) || "https://api.radarprice.org";
 // Converter (owner amendment): defaults USD -> the page's local currency
 // (EUR when local IS USD). First paint uses build-time rates; the inline
 // script recomputes live from the same /api/rates payload the cards use.
