@@ -1,17 +1,85 @@
-// API plans. Prices are the proposal shown on the site; the real price is whatever you set in the payment provider (variant/product).
+// API plans — credit ladder approved by the owner 2026-12-10 (plan §2).
+// Prices are the proposal shown on the site; the real price is whatever you
+// set in the payment provider (variant/product). Paid prices are UNCHANGED
+// from the previous ladder ($7/$19/$49/$49), so checkout/webhook amounts and
+// existing subscriptions need no migration.
+//
+// Limits are CREDITS, not raw requests: a single-price call costs 1 credit,
+// rates 2, chart/history 10, the full overview 25 (CREDIT_COSTS below).
+// `daily` is a BURST cap (free: 1,050/day burst against a 10,500/month cap,
+// i.e. ~350/day sustained); `monthly` is the binding sustained cap.
+// `bandwidthMB` is a fair-use cap on response bytes actually sent (after
+// gzip) per calendar month; over it the API answers 429 until the month
+// resets — never a surprise bill.
 // freshnessSec is ONLY the Cache-Control max-age sent with /v1 responses
 // (clients.js) — it is not a data-age promise and must never be marketed
 // as one: gold is fetched about every 210s and most classes every
 // 3-5 minutes, so a 15/30/60s maximum-age claim would be unkeepable.
-// The developers page no longer shows a freshness column.
-// Ladder set 2026-11-30 (owner's strategy, against the verified market — goldprice.dev $16-19/100k, MetalpriceAPI $32/100k, Metals.dev $9.99/10k, GoldAPI $99 unlimited): Free is deliberately tiny (150 requests/month) but covers EVERY asset, including long-tail commodities no rival API carries at any price, so anyone can evaluate the whole catalogue. Starter is the cheapest paid plan in the market for the popular kinds; the kinds rivals do not sell (industrial, agri, stocks, indices) start at Pro. Per-country local retail data is deliberately NOT sold in these plans yet — it becomes its own plan when the /v1/local endpoints exist (no placeholders).
+// The developers page shows no freshness column.
+//
+// No plan promises commercial-use or redistribution rights: upstream
+// licensing (R-0) is not cleared in writing for every source feeding /v1,
+// so plan copy must not claim such rights until it is.
 export const PLANS = {
-  free: { name: "Free", price: 0, daily: 10, perMin: 5, monthly: 150, freshnessSec: 300, approval: "manual" },
-  starter: { name: "Starter", price: 7, daily: 500, perMin: 30, monthly: 15000, kinds: ["precious", "crypto", "energy", "forex"], freshnessSec: 60, approval: "payment" },
-  pro: { name: "Pro", price: 19, daily: 5000, perMin: 120, monthly: 150000, freshnessSec: 30, approval: "payment" },
-  business: { name: "Business", price: 49, daily: 50000, perMin: 600, monthly: 1500000, freshnessSec: 15, approval: "payment" },
-  local: { name: "Local", price: 49, daily: 5000, perMin: 120, monthly: 150000, freshnessSec: 300, approval: "payment" },
+  free: { name: "Free", price: 0, daily: 1050, perMin: 110, monthly: 10500, bandwidthMB: 100, freshnessSec: 300, approval: "manual" },
+  starter: { name: "Starter", price: 7, daily: 3500, perMin: 150, monthly: 63000, bandwidthMB: 500, kinds: ["precious", "crypto", "energy", "forex"], freshnessSec: 60, approval: "payment" },
+  pro: { name: "Pro", price: 19, daily: 10500, perMin: 300, monthly: 210000, bandwidthMB: 2048, freshnessSec: 30, approval: "payment" },
+  business: { name: "Business", price: 49, daily: 105000, perMin: 1000, monthly: 2100000, bandwidthMB: 20480, freshnessSec: 15, approval: "payment" },
+  local: { name: "Local", price: 49, daily: 10500, perMin: 300, monthly: 210000, bandwidthMB: 2048, freshnessSec: 300, approval: "payment" },
 };
+// Previous ladder (live on main until this change): raw-request counting,
+// no bandwidth cap. Kept ONLY for grandfathering — see effectiveLimits().
+export const LEGACY_PLANS = {
+  free: { daily: 10, perMin: 5, monthly: 150 },
+  starter: { daily: 500, perMin: 30, monthly: 15000 },
+  pro: { daily: 5000, perMin: 120, monthly: 150000 },
+  business: { daily: 50000, perMin: 600, monthly: 1500000 },
+  local: { daily: 5000, perMin: 120, monthly: 150000 },
+};
+// Paid keys approved before this instant keep legacy counting (1 per
+// request, max of old/new caps, no bandwidth cap) until their first
+// renewal after it — activate() stamps approved_at on every payment, so
+// grandfathering ends by itself at renewal. Nobody is downgraded: an
+// overview-heavy legacy Pro key could make 5,000 overview calls/day,
+// which the new 25-credit weighting would cut to 420. If this ships
+// materially after 2026-12-11, move the date to the ship date (or set
+// PLAN_CREDIT_EFFECTIVE_AT in the environment) so anyone who paid under
+// the old ladder is covered.
+export const PLAN_CREDIT_EFFECTIVE_AT = "2026-12-11T00:00:00Z";
+export function isGrandfathered(plan, approvedAt, effectiveAt = PLAN_CREDIT_EFFECTIVE_AT) {
+  if (!plan || plan === "free" || !LEGACY_PLANS[plan] || !approvedAt) return false;
+  const t = new Date(approvedAt).getTime(), e = new Date(effectiveAt).getTime();
+  return Number.isFinite(t) && Number.isFinite(e) && t < e;
+}
+/** Limits that actually apply to a key: new ladder, or grandfathered max. */
+export function effectiveLimits(plan, approvedAt, effectiveAt) {
+  const p = PLANS[plan] || PLANS.free;
+  if (!isGrandfathered(plan, approvedAt, effectiveAt)) return { ...p, grandfathered: false };
+  const l = LEGACY_PLANS[plan];
+  return { ...p, daily: Math.max(p.daily, l.daily), perMin: Math.max(p.perMin, l.perMin),
+    monthly: Math.max(p.monthly, l.monthly), bandwidthMB: null, grandfathered: true };
+}
+// Credit cost per call. REST by path, MCP by tool name.
+export const CREDIT_COSTS = { single: 1, rates: 2, symbols: 5, chart: 10, local: 10, overview: 25 };
+export function creditCostFor(pathname, body) {
+  const p = String(pathname || "");
+  if (p === "/mcp") {
+    const name = body?.method === "tools/call" ? body?.params?.name : null;
+    if (name === "get_prices") return CREDIT_COSTS.overview;
+    if (name === "get_history") return CREDIT_COSTS.chart;
+    if (name === "get_rates" || name === "convert_currency") return CREDIT_COSTS.rates;
+    if (name === "list_symbols") return CREDIT_COSTS.symbols;
+    if (name === "compare_assets") return Math.max(1, Array.isArray(body?.params?.arguments?.symbols) ? body.params.arguments.symbols.length : 1);
+    return CREDIT_COSTS.single; // get_price, search, convert, source, freshness, initialize/ping/tools/list
+  }
+  if (p === "/v1/overview") return CREDIT_COSTS.overview;
+  if (p.startsWith("/v1/chart/")) return CREDIT_COSTS.chart;
+  if (p === "/v1/rates" || p === "/v1/currencies") return CREDIT_COSTS.rates;
+  if (p === "/v1/symbols") return CREDIT_COSTS.symbols;
+  if (/^\/v1\/local\/[^/]+/.test(p)) return CREDIT_COSTS.local;
+  if (p === "/v1/local") return CREDIT_COSTS.rates;
+  return CREDIT_COSTS.single; // /v1/price/:sym, /v1/usage, anything else key-gated
+}
 export const KINDS = ["precious", "industrial", "energy", "agri", "crypto", "stock", "index", "forex"];
 /** scopes: ["all"] | ["kind:crypto", ...] | ["sym:GOLD", ...]; returns null when valid or an error string */
 export function validateScopes(plan, scopes, bySym, localCountries = []) {

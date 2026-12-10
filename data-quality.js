@@ -11,6 +11,26 @@
 // month (see monthly.js), which is exactly why they classify "periodic".
 import { BY_SYM } from "./catalog.js";
 
+// Owner rule (2026-12-10): upstream providers are never named in any
+// public payload. Internal src tags ("provider:detail") stay in the
+// cache/DB for operations; serialisation maps them to neutral values.
+// Semantic classes the UI honestly needs (manual / history / monthly /
+// derived cross-rate / estimate) are kept — they name no provider.
+export function publicSrc(src) {
+  const s = String(src || "");
+  if (!s) return null;
+  if (s === "manual") return "manual";
+  if (s.startsWith("history")) return "history";
+  if (/pinksheet|monthly/i.test(s)) return "monthly";
+  if (s.startsWith("rates-cross")) return "rates-cross";
+  if (s.startsWith("estimate")) return "estimate";
+  return "radarprice";
+}
+export function publicEntry(entry) {
+  if (!entry) return entry;
+  return { ...entry, src: publicSrc(entry.src) };
+}
+
 export const DATA_STATUSES = ["real-time", "near-real-time", "delayed", "periodic", "indicative", "derived", "estimated", "unavailable"];
 
 // Staleness windows, mirroring server.js's staleWindowMs: monthly series
@@ -97,8 +117,8 @@ export function priceModel(sym, entry, now = Date.now()) {
     currency: c?.index ? null : c?.nativeCur ?? (entry?.unit === "rate" ? null : "USD"),
     unit: entry?.unit ?? null,
     market: c?.kind ?? null,
-    benchmark: c?.yahoo ?? null,
-    provider: entry?.src ? String(entry.src).split(":")[0] : null,
+    benchmark: null, // upstream benchmark symbology is never exposed (owner rule); field kept for API compatibility
+    provider: entry?.src ? "Radar Price" : null, // neutralised (owner rule); field kept for API compatibility
     sourceTimestamp: c?.monthly && entry?.t ? entry.t : null,
     receivedTimestamp: entry?.t ?? null,
     validatedTimestamp: entry?.t ?? null,
