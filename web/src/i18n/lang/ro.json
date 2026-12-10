@@ -15,7 +15,7 @@
     "alert_email": "Adresa ta de e-mail",
     "zakat_silver_g": "Argintul tău, în grame",
     "theme": "Temă",
-    "dv_plans_note": "Prețurile sunt în USD pe lună și se pot schimba. Cheile gratuite necesită aprobare; cheile cu plată se activează automat după confirmarea plății. Enterprise sau limite mai mari:",
+    "dv_plans_note": "Prețurile sunt în USD pe lună și se pot schimba. Cheile gratuite necesită aprobare; cheile cu plată se activează automat după confirmarea plății. Enterprise sau limite mai mari: Credits: price=1, rates=2, chart=10, overview=25; daily = burst cap.",
     "dv_app_note": "Planurile plătite nu se vând în aplicație. Pentru a te abona sau a-ți reînnoi abonamentul, deschide pagina pentru dezvoltatori de pe site-ul nostru — planul tău și cheia ta API sunt exact aceleași acolo.",
     "dv_app_btn": "Deschide site-ul web",
     "dv_continue": "Continuă la plată",
@@ -26,7 +26,9 @@
     "dv_email": "Email",
     "retail_basis": "Pe baza a {n} surse locale, verificat {d}.",
     "dev_get": "Obține cheia",
-    "dv_permin": "Pe minut",
+    "dv_permin": "Pe minut (credits)",
+    "dv_cred_day": "Credits / day (burst)",
+    "dv_bandwidth": "Bandwidth / month",
     "dv_intro": "Folosește prețurile noastre în aplicația, foaia de calcul, botul sau site-ul tău. JSON prin HTTPS, 5 ani de istoric zilnic, 166 de valute. Solicită o cheie gratuită mai jos; planurile cu plată măresc limitele, iar Pro, Business și Local deblochează fiecare categorie — inclusiv prețurile industriale, agricole, ale acțiunilor și ale indicilor, pe care majoritatea API-urilor nu le vând. 323 de înregistrări de preț — 157 de active plus 166 de monede față de dolarul american — în 215 țări și 97 de limbi (49 pe radarprice.org și încă 48 pe world.radarprice.org), cu prețuri locale verificate și un API gratuit.",
     "fc_title": "Prognoza prețului aurului",
     "nav_compare": "Compară",
@@ -219,7 +221,7 @@
     "search_btn": "Caută",
     "search_country": "Caută Țară",
     "units_title": "Convertor de unități",
-    "dv_reqmo": "Solicitări / lună",
+    "dv_reqmo": "Solicitări / lună (credits)",
     "cmp_b": "Al doilea activ",
     "alerts_title": "Alerte de preț",
     "about_crypto": "{a} este o criptomonedă. Prețul ei se formează prin tranzacționare pe platforme de schimb, non-stop, și se poate schimba rapid. Pagina arată prețul în timp real, variația pe perioade diferite și prețul în alte monede.",
@@ -288,7 +290,7 @@
     "desc": "Prețul live al {a} în {country} în {cur}: pe gram, uncie și kilogram, grafic de preț și preț global vs. local. Această pagină verifică cel mai recent preț la fiecare 30 de secunde. Prețurile sunt orientative și uneori pot fi întârziate.",
     "dev_purpose": "Ce vei construi?",
     "dv_k_agri": "agricultură",
-    "dev_desc": "Folosește prețurile noastre în propria aplicație sau pe propriul site. Cheile gratuite acoperă fiecare activ pe care îl urmărim și sunt limitate la 150 de solicitări pe lună. Te rugăm să menționezi site-ul.",
+    "dev_desc": "Folosește prețurile noastre în propria aplicație sau pe propriul site. Cheile gratuite acoperă fiecare activ pe care îl urmărim și sunt limitate la 10,500 de solicitări pe lună. Te rugăm să menționezi site-ul.",
     "markets_title": "Metale, energie, agricultură și cripto",
     "nav_rates": "Valute",
     "p_90d": "3 luni",
@@ -322,7 +324,7 @@
     "dv_everything": "Totul",
     "currencies_title": "Prețul {a} în alte monede",
     "cmp_ratio": "Raport (primul împărțit la al doilea)",
-    "dv_faq1_a": "Da. Planul Free acoperă fiecare activ pe care îl urmărim — inclusiv mărfuri de nișă pe care majoritatea API-urilor de prețuri nu le oferă deloc — cu 150 de solicitări pe lună. Cheile gratuite sunt aprobate manual, de obicei în decurs de o zi, și îți cerem să creditezi site-ul.",
+    "dv_faq1_a": "Da. Planul Free acoperă fiecare activ pe care îl urmărim — inclusiv mărfuri de nișă pe care majoritatea API-urilor de prețuri nu le oferă deloc — cu 10,500 de solicitări pe lună. Cheile gratuite sunt aprobate manual, de obicei în decurs de o zi, și îți cerem să creditezi site-ul.",
     "dv_faq4_a": "Alege un plan și categoriile de care ai nevoie, plătește cu cardul (la nivel mondial) sau cu criptomonede, iar cheia ta este activată automat când plata este confirmată.",
     "u_m3": "metru cub",
     "dv_status": "Stare: {status}",
@@ -1097,7 +1099,7 @@
         "Arderea tokenilor",
         "Reglementările"
       ],
-      "about": "BNB este moneda BNB Chain și a ecosistemului platformei de schimb Binance."
+      "about": "BNB este moneda BNB Chain și a ecosistemului platformei de schimb BNB."
     },
     "silver": {
       "uses": [

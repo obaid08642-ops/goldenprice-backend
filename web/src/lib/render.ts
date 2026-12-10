@@ -62,7 +62,7 @@ export function spark(vals: number[], up: boolean, w = 92, h = 28) {
 }
 
 /** Phase 5 (§5.2) — the data-status chip. Until this phase every hero
- * asserted LIVE unconditionally, including monthly Pink Sheet series,
+ * asserted LIVE unconditionally, including monthly benchmark series,
  * manual entries and stale values; the plan's taxonomy forbids calling
  * indicative or estimated data a live quote. The backend now ships an
  * explicit `status` per price (data-quality.js); this renderer also
@@ -74,7 +74,7 @@ export function spark(vals: number[], up: boolean, w = 92, h = 28) {
 export function statusChipHtml(lang: Lang, it: Data["items"][string] | undefined): string {
   if (!it || it.price == null) return "";
   const src = String(it.src || "");
-  const delayed = it.stale === true || src === "manual" || src.startsWith("history") || /pinksheet|monthly/i.test(src)
+  const delayed = it.stale === true || src === "manual" || src.startsWith("history") || /monthly/i.test(src)
     || it.status === "periodic" || it.status === "delayed" || it.status === "indicative" || it.status === "estimated";
   return delayed
     ? `<span class="chip k">${t(lang, "delayed")}</span>`
