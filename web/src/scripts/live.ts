@@ -5,8 +5,9 @@ import { COUNTRIES, langsFor } from "../data/countries";
 import { registerDict, t, assetLabel } from "../i18n/ui";
 import { countryName, fmt, pct } from "../lib/format";
 import { adSlotHtml } from "../lib/ads";
-import { renderBarLadder, renderBars, renderCurrencies, renderHero, renderHomeCatRest, renderMarkets, renderMarketsAll, renderRates, renderShopTable, renderGoldPremium, renderSide, renderStats, renderTicker, renderUsed, renderWatchlist, renderWeights, local, type Ctx, renderBrief } from "../lib/render";
+import { renderBars, renderCurrencies, renderHero, renderHomeCatRest, renderMarkets, renderMarketsAll, renderRates, renderLocalGram, renderSide, renderStats, renderTicker, renderUsed, renderWatchlist, renderWeights, local, type Ctx, renderBrief } from "../lib/render";
 import { assetHref } from "../lib/paths";
+import { calcMaking, defaultMakingPerGram, karatGramPrice, makingBoundsPerGram } from "../lib/making-calc";
 import { track, trackOnce } from "./analytics";
 // The chart renderer (./chart — Lightweight Charts, ~190 KB of this page's
 // bundle) loads on first use instead of with the page: the hero price is
@@ -121,15 +122,13 @@ if (page) {
       if ($("markets")) $("markets")!.innerHTML = renderMarkets(c);
       if ($("bars")) $("bars")!.innerHTML = renderBars(c);
       if ($("used")) $("used")!.innerHTML = renderUsed(c);
-      if ($("barladder")) $("barladder")!.innerHTML = renderBarLadder(c);
-      if ($("shoptable")) $("shoptable")!.innerHTML = renderShopTable(c);
-      if ($("goldpremium")) $("goldpremium")!.innerHTML = renderGoldPremium(c);
+      if ($("localgram")) $("localgram")!.innerHTML = renderLocalGram(c);
     }
     if ($("brief")) $("brief")!.innerHTML = renderBrief(c);
     fillVslot(); // paint() re-renders the brief block on every poll, wiping the injected widget: re-embed it
     if ($("markets-all")) $("markets-all")!.innerHTML = renderMarketsAll(c);
     if ($("rates-table")) { $("rates-table")!.innerHTML = renderRates(c); convert(); }
-    if ($("calc")) calc();
+    if ($("calc") || $("makingcalc")) calc();
     if (boot.view === "compare") loadStatic().then(() => compare());
     renderWlStrip();
     stampChip();
@@ -394,8 +393,62 @@ if (page) {
     const v = (amt / rf) * rt;
     out.textContent = boot.ui.conv_result.replace("{amount}", fmt(boot.lang, amt)).replace("{from}", from).replace("{value}", fmt(boot.lang, v)).replace("{to}", to);
   }
+  // ---- making-charge calculator (المصنعية) on gold country pages ----
+  // The card is server-rendered once and never re-rendered by paint(), so
+  // visitor input survives the 60 s poll. Polls only refresh the spot-derived
+  // gram-price prefill (and a pct-range slider's bounds) while the visitor
+  // has not edited those fields; a board prefill is dated and stays put.
+  // Changing karat resets both prefills for the new karat.
+  let mkPriceDirty = false, mkMakingDirty = false, mkSpot24: number | null = null;
+  function makingCalc(sourceId?: string) {
+    const card = $("makingcalc");
+    if (!card) return;
+    let d: any;
+    try { d = JSON.parse(card.dataset.mk || "{}"); } catch { return; }
+    const kEl = $("mk-k") as HTMLSelectElement | null;
+    const pEl = $("mk-p") as HTMLInputElement | null;
+    const mEl = $("mk-m") as HTMLInputElement | null;
+    if (!kEl || !pEl || !mEl) return;
+    if (sourceId === "mk-k") { mkPriceDirty = false; mkMakingDirty = false; }
+    if (sourceId === "mk-p") mkPriceDirty = true;
+    if (sourceId === "mk-m") mkMakingDirty = true;
+    const rEl = $("mk-r") as HTMLInputElement | null;
+    if (sourceId === "mk-r" && rEl) { mkMakingDirty = true; mEl.value = rEl.value; }
+    const goldUsd = data?.items.GOLD?.price;
+    const rate = data?.rates[country.cur];
+    if (goldUsd != null && rate) mkSpot24 = (goldUsd / TROY_OZ_G) * rate;
+    const spot24 = mkSpot24 ?? d.spot24;
+    const k = parseFloat(kEl.value) || 21;
+    const boardPrice = d.board?.[String(k)];
+    if (!mkPriceDirty) {
+      const price = boardPrice ?? karatGramPrice(spot24, k);
+      pEl.value = String(Math.round(price * 10000) / 10000);
+      const src = $("mk-src");
+      if (src) src.textContent = boardPrice != null ? d.srcBoard : d.srcSpot;
+    }
+    const gramPrice = parseFloat(pEl.value) || 0;
+    const bounds = makingBoundsPerGram(d.range, gramPrice, d.fx ?? 1);
+    if (rEl && bounds) {
+      rEl.min = String(bounds.min); rEl.max = String(bounds.max);
+      rEl.step = String(Math.max((bounds.max - bounds.min) / 100, 0.01));
+    }
+    if (!mkMakingDirty) {
+      const def = defaultMakingPerGram({ range: d.range, gramPrice, fx: d.fx ?? 1, factorPct: d.factorPct });
+      mEl.value = String(Math.round(def * 10000) / 10000);
+    }
+    if (rEl && sourceId !== "mk-r") rEl.value = mEl.value;
+    const vatOn = ($("mk-vat") as HTMLInputElement | null)?.checked ?? false;
+    const out = calcMaking({
+      weightG: num("mk-w"), gramPrice, makingPerGram: parseFloat(mEl.value) || 0,
+      vatPct: d.vatPct, vatOnMakingOnly: d.vatOnMakingOnly, vatOn,
+    });
+    const set = (id: string, v: number) => { const el = $(id); if (el) el.textContent = `${fmt(boot.lang, v)} ${country.cur}`; };
+    set("mk-metal", out.metal); set("mk-making", out.making);
+    set("mk-vatamt", out.vat); set("mk-total", out.total);
+  }
   // ---- calculators ----
-  function calc() {
+  function calc(sourceId?: string) {
+    makingCalc(sourceId);
     const box = $("calc");
     if (!box) return;
     const b = num("roi-b"), q = num("roi-q"), n = num("roi-n");
@@ -848,10 +901,10 @@ if (page) {
   page.addEventListener("input", (e) => {
     const id = (e.target as HTMLElement).id;
     if (id.startsWith("cv-")) { convert(); trackOnce("converter", "converter_use", { asset: asset.sym }); }
-    if (id.startsWith("gc-") || id.startsWith("zk-") || id.startsWith("roi-") || id.startsWith("un-") || id.startsWith("sc-") || id.startsWith("tx-") || id.startsWith("vt-")) {
-      calc();
+    if (id.startsWith("gc-") || id.startsWith("zk-") || id.startsWith("roi-") || id.startsWith("un-") || id.startsWith("sc-") || id.startsWith("tx-") || id.startsWith("vt-") || id.startsWith("mk-")) {
+      calc(id);
       const prefix = id.slice(0, id.indexOf("-"));
-      const tool = ({ gc: "gold_calculator", zk: "zakat_calculator", roi: "roi_calculator", un: "unit_converter", sc: "silver_calculator", tx: "tax_calculator", vt: "vat_calculator" } as Record<string, string>)[prefix] || prefix;
+      const tool = ({ gc: "gold_calculator", zk: "zakat_calculator", roi: "roi_calculator", un: "unit_converter", sc: "silver_calculator", tx: "tax_calculator", vt: "vat_calculator", mk: "making_calculator" } as Record<string, string>)[prefix] || prefix;
       trackOnce(`calc:${prefix}`, "calculator_use", { calculator: tool, asset: asset.sym });
     }
     if (id.startsWith("cmp-")) compare();
