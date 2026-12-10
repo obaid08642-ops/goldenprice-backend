@@ -85,7 +85,13 @@ let pages = 0, links = 0, checked = 0, crossHost = 0;
 const broken = new Map();
 for (const file of walk(DIST)) {
   const page = urlOf(file);
-  const html = fs.readFileSync(file, "utf8");
+  // Strip script/style bodies before scanning: href="..." inside a JS
+  // template string (e.g. the embed-snippet generator on /widget/) is
+  // code that builds a snippet for other sites, not a link on this page.
+  // Real anchors outside scripts remain checked at full strength.
+  const html = fs.readFileSync(file, "utf8")
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "")
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "");
   pages++;
   const hrefs = [];
   for (const m of html.matchAll(/<a\b[^>]*\bhref\s*=\s*"([^"]*)"/gi)) hrefs.push(m[1]);
