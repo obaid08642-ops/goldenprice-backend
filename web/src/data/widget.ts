@@ -33,6 +33,19 @@ export interface WidgetText {
   noteH: string;
   notes: string[];
   kindNames: Record<string, string>;
+  // Local-price badge generator (embed-badge.js). The section renders
+  // hidden and is revealed client-side only while the owner flag
+  // (GET /api/embed-badges) is on — flag off, nothing new renders.
+  badgeH: string;
+  badgeNote: string;
+  badgeVariantLabel: string;
+  badgeGold: string;
+  badgeFuel: string;
+  badgeSpot: string;
+  badgeCountryLabel: string;
+  badgeLangLabel: string;
+  badgeKaratLabel: string;
+  badgeMethodImg: string;
   linkLabel: string;
   linkLine: string;
 }
@@ -116,6 +129,17 @@ export const WIDGET: Record<"en" | "ar", WidgetText> = {
       index: "Stock indices",
       forex: "Currency pairs",
     },
+    badgeH: "Local-price badges for blogs",
+    badgeNote:
+      "A compact badge with the price in your readers' own currency: the local gold gram, the local petrol price, or any asset converted to the local currency. Every badge carries a visible “Prices by Radar Price” link to the country page — that attribution is part of the free badge. Board and pump prices show their publisher and date; estimates are labelled as estimates.",
+    badgeVariantLabel: "Badge",
+    badgeGold: "Gold gram (local)",
+    badgeFuel: "Petrol 95 (local)",
+    badgeSpot: "Asset in local currency",
+    badgeCountryLabel: "Country",
+    badgeLangLabel: "Badge language",
+    badgeKaratLabel: "Karat",
+    badgeMethodImg: "Image (linked)",
     linkLabel: "Free price widget",
     linkLine: "put a live price card on your own site.",
   },
@@ -154,6 +178,17 @@ export const WIDGET: Record<"en" | "ar", WidgetText> = {
       index: "مؤشرات الأسهم",
       forex: "أزواج العملات",
     },
+    badgeH: "شارات الأسعار المحلية للمدونات",
+    badgeNote:
+      "شارة مدمجة بالسعر بعملة قرّائك: غرام الذهب المحلي، أو سعر البنزين المحلي، أو أي أصل محوّل إلى العملة المحلية. كل شارة تحمل رابطاً ظاهراً «الأسعار من رادار الأسعار» إلى صفحة الدولة — وهذه الإشارة جزء من الشارة المجانية. أسعار السوق والمحطات تظهر مع ناشرها وتاريخها، والتقديرات موسومة كتقديرات.",
+    badgeVariantLabel: "الشارة",
+    badgeGold: "غرام الذهب (محلي)",
+    badgeFuel: "بنزين 95 (محلي)",
+    badgeSpot: "أصل بالعملة المحلية",
+    badgeCountryLabel: "الدولة",
+    badgeLangLabel: "لغة الشارة",
+    badgeKaratLabel: "العيار",
+    badgeMethodImg: "صورة (مرتبطة)",
     linkLabel: "ودجت الأسعار المجاني",
     linkLine: "ضع بطاقة سعر حية في موقعك.",
   },

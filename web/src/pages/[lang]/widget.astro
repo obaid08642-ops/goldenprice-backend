@@ -6,6 +6,7 @@ import { SITE_NAME } from "../../lib/paths";
 import { WIDGET, WIDGET_FEATURED, WIDGET_PICKER_EXTRA } from "../../data/widget";
 import { ASSETS, CORE, KINDS, type Asset } from "../../data/assets";
 import { assetLabel } from "../../i18n/ui";
+import { API } from "../../lib/api";
 export function getStaticPaths() {
   return (["en", "ar"] as const).map((lang) => ({ params: { lang }, props: { lang } }));
 }
@@ -40,9 +41,19 @@ const groups = KINDS.map((kind) => ({
 const featured = WIDGET_FEATURED.map((s) => bySym.get(s)).filter((a): a is Asset => !!a);
 const pickerSyms = new Set(groups.flatMap((g) => g.items.map((a) => a.sym)));
 const names = Object.fromEntries([...pickerSyms].map((s) => { const a = bySym.get(s)!; return [s, label(a)]; }));
+// Local-price badge generator (embed-badge.js): country list + slug map
+// for the attribution href (tail assets link to /{lang}/p/{slug}/, the
+// rest to /{lang}/{cc}/{slug}/ — card.js's pageUrl rule). The section
+// below renders hidden and is revealed client-side only while the
+// owner flag (GET /api/embed-badges) is on: flag off, nothing new.
+const badgeSlugs = Object.fromEntries(
+  [...pickerSyms, "GOLD", "GASOLINE"].map((s) => { const a = bySym.get(s)!; return [s, { slug: a.slug, tail: !!a.tail }]; }),
+);
+const regionNames = (() => { try { return new Intl.DisplayNames([lang], { type: "region" }); } catch { return null; } })();
+const badgeCountries = COUNTRIES.map((c) => ({ code: c.code, cur: c.cur, name: regionNames?.of(c.code) ?? c.code }));
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/widget/`} alternates={alternates} title={`${w.title} – ${SITE_NAME}`} description={w.intro}>
-  <main class="m" id="page" data-api={api} data-names={JSON.stringify(names)}>
+  <main class="m" id="page" data-api={api} data-names={JSON.stringify(names)} data-config-api={API} data-badge-slugs={JSON.stringify(badgeSlugs)} data-lang={lang}>
     <section class="card prose">
       <h1>{w.title}</h1>
       <p>{w.intro}</p>
@@ -85,6 +96,64 @@ const names = Object.fromEntries([...pickerSyms].map((s) => { const a = bySym.ge
         <label>{w.codeLabel}<textarea id="wg-code" rows="4" readonly dir="ltr"></textarea></label>
         <button class="btn" type="button" id="wg-copy" data-copied={w.copiedLabel}>{w.copyLabel}</button>
       </form>
+      <section id="wg-badge" hidden>
+        <h2>{w.badgeH}</h2>
+        <p>{w.badgeNote}</p>
+        <form class="form" id="wg-badge-form">
+          <div class="conv">
+            <label>{w.badgeVariantLabel}
+              <select id="wg-b-variant">
+                <option value="gold-gram">{w.badgeGold}</option>
+                <option value="fuel">{w.badgeFuel}</option>
+                <option value="spot">{w.badgeSpot}</option>
+              </select>
+            </label>
+            <label id="wg-b-sym-wrap" hidden>{w.symbolLabel}
+              <select id="wg-b-sym">
+                {groups.map((g) => (
+                  <optgroup label={w.kindNames[g.kind]}>
+                    {g.items.map((a) => (
+                      <option value={a.sym}>{label(a)}</option>
+                    ))}
+                  </optgroup>
+                ))}
+              </select>
+            </label>
+            <label>{w.badgeCountryLabel}
+              <select id="wg-b-cc">
+                {badgeCountries.map((c) => (
+                  <option value={c.code} selected={c.code === (lang === "ar" ? "EG" : "US")}>{c.name} ({c.cur})</option>
+                ))}
+              </select>
+            </label>
+            <label>{w.badgeLangLabel}
+              <select id="wg-b-lang">
+                <option value="en" selected={lang === "en"}>English</option>
+                <option value="ar" selected={lang === "ar"}>العربية</option>
+              </select>
+            </label>
+            <label id="wg-b-karat-wrap">{w.badgeKaratLabel}
+              <select id="wg-b-karat">
+                <option value="24">24</option>
+                <option value="22">22</option>
+                <option value="21">21</option>
+                <option value="18">18</option>
+              </select>
+            </label>
+            <label>{w.methodLabel}
+              <select id="wg-b-method">
+                <option value="iframe">{w.methodIframe}</option>
+                <option value="img">{w.badgeMethodImg}</option>
+                <option value="script">{w.methodScript}</option>
+              </select>
+            </label>
+          </div>
+          <p>{w.demoNote}</p>
+          <p><iframe id="wg-b-demo" width="300" height="118" style="border:0;border-radius:12px;max-width:100%" loading="lazy" title="Radar Price badge demo"></iframe></p>
+          <label>{w.codeLabel}<textarea id="wg-b-code" rows="4" readonly dir="ltr"></textarea></label>
+          <button class="btn" type="button" id="wg-b-copy" data-copied={w.copiedLabel}>{w.copyLabel}</button>
+        </form>
+      </section>
       <h2>{w.noteH}</h2>
       <ul>
         {w.notes.map((n) => (
@@ -121,6 +190,58 @@ const names = Object.fromEntries([...pickerSyms].map((s) => { const a = bySym.ge
       build();
       document.getElementById("wg-form")!.scrollIntoView({ behavior: "smooth", block: "start" });
     }));
+    // Local-price badge generator: revealed only while the owner flag
+    // is on (GET /api/embed-badges, partners pattern). Snippet strings
+    // mirror buildSnippet() in embed-badge.js — keep the two in sync.
+    const badgeSection = document.getElementById("wg-badge")!;
+    fetch(page.dataset.configApi + "/api/embed-badges", { credentials: "omit" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((cfg) => {
+        if (!cfg || !cfg.enabled) return;
+        const slugs = JSON.parse(page.dataset.badgeSlugs || "{}");
+        const variant = document.getElementById("wg-b-variant") as HTMLSelectElement;
+        const bSym = document.getElementById("wg-b-sym") as HTMLSelectElement;
+        const symWrap = document.getElementById("wg-b-sym-wrap")!;
+        const cc = document.getElementById("wg-b-cc") as HTMLSelectElement;
+        const bLang = document.getElementById("wg-b-lang") as HTMLSelectElement;
+        const karat = document.getElementById("wg-b-karat") as HTMLSelectElement;
+        const karatWrap = document.getElementById("wg-b-karat-wrap")!;
+        const bMethod = document.getElementById("wg-b-method") as HTMLSelectElement;
+        const bCode = document.getElementById("wg-b-code") as HTMLTextAreaElement;
+        const bDemo = document.getElementById("wg-b-demo") as HTMLIFrameElement;
+        const buildBadge = () => {
+          const v = variant.value;
+          const s = v === "gold-gram" ? "GOLD" : v === "fuel" ? "GASOLINE" : bSym.value;
+          symWrap.hidden = v !== "spot";
+          karatWrap.hidden = v !== "gold-gram";
+          const q = new URLSearchParams({ variant: v, cc: cc.value, lang: bLang.value });
+          if (v === "gold-gram") q.set("karat", karat.value);
+          const qs = q.toString();
+          const meta = slugs[s] || { slug: s.toLowerCase(), tail: false };
+          const href = meta.tail
+            ? `${api}/${bLang.value}/p/${meta.slug}/`
+            : `${api}/${bLang.value}/${cc.value.toLowerCase()}/${meta.slug}/`;
+          const title = `${names[s] || s} · ${cc.value}`;
+          bCode.value = bMethod.value === "img"
+            ? `<a href="${href}" target="_blank" rel="noopener"><img src="${api}/embed/badge.svg?sym=${s}&${qs}" width="300" height="118" alt="${title} — Radar Price" loading="lazy" style="border:0;border-radius:12px"></a>`
+            : bMethod.value === "script"
+              ? `<div data-gp-widget="${s}" data-variant="${v}" data-cc="${cc.value}" data-lang="${bLang.value}"${v === "gold-gram" ? ` data-karat="${karat.value}"` : ""}></div>\n<script async src="${api}/widget.js"><\/script>`
+              : `<iframe src="${api}/embed/${s}?${qs}" width="300" height="118" style="border:0;border-radius:12px" loading="lazy" title="${title}"></iframe>`;
+          bDemo.src = `${api}/embed/${s}?${qs}`;
+        };
+        [variant, bSym, cc, bLang, karat, bMethod].forEach((el) => el.addEventListener("change", buildBadge));
+        const bBtn = document.getElementById("wg-b-copy") as HTMLButtonElement;
+        bBtn.addEventListener("click", async () => {
+          try { await navigator.clipboard.writeText(bCode.value); }
+          catch { bCode.select(); document.execCommand("copy"); }
+          const old = bBtn.textContent;
+          bBtn.textContent = bBtn.dataset.copied || old;
+          setTimeout(() => { bBtn.textContent = old; }, 1600);
+        });
+        badgeSection.hidden = false;
+        buildBadge();
+      })
+      .catch(() => {});
     const btn = document.getElementById("wg-copy") as HTMLButtonElement;
     btn.addEventListener("click", async () => {
       try { await navigator.clipboard.writeText(code.value); }

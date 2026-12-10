@@ -29,6 +29,7 @@ import { PARTNER_REGISTRY, PAGE_TYPES, defaultPartnerConfig, sanitizePartnerConf
 import { ingestLocalHistory } from "./local-history.js";
 import { mountTelegram, buildBriefTexts, sendChannelVideo } from "./telegram.js";
 import { mountCard, mountBriefCard } from "./card.js";
+import { mountEmbedBadges, defaultBadgeConfig, sanitizeBadgeConfig } from "./embed-badge.js";
 import { signSession, verifySession, SESSION_COOKIE, SESSION_TTL_SEC } from "./admin-session.js";
 import { b64url as waB64url, fromB64url as waFromB64url, verifyRegistration, verifyAssertion, createChallengeStore } from "./webauthn.js";
 import WebSocket from "ws";
@@ -42,7 +43,7 @@ import { loadMonthly } from "./monthly.js";
 import { getJSON, getText, setEgressRecorder } from "./egress-fetch.js";
 import { isOpen, classFor, CADENCE_B, EgressGuard, egressSeedFromEnv, scheduleCadence } from "./cadence.js";
 import { sql as dbSql } from "./db.js";
-import { dbEnabled, initDb, recordPrice, pruneTicks, dailyHistory, recentTicks, listSymbols, bulkDaily, repairDailyOhlc, overviewStats, saveContact, createKey, keyActive, addAlert, activeAlerts, markAlertFired, cancelAlert, savePushSubscription, addPushAlert, countPushAlerts, activePushAlerts, markPushAlertFired, listPushAlerts, deletePushAlert, deletePushSubscription, addTgAlert, countTgAlerts, activeTgAlerts, markTgAlertFired, listTgAlerts, deleteTgAlert, setPushDigest, pushDigestState, digestSubscribers, pushAlertSyms, markDigestSent, recordHit, hitsStats, apiStats, recordBackfillRun, latestBackfillRun, saveWebauthnCredential, listWebauthnCredentials, getWebauthnCredential, updateWebauthnCounter, deleteWebauthnCredential } from "./db.js";
+import { dbEnabled, initDb, recordPrice, pruneTicks, dailyHistory, recentTicks, listSymbols, bulkDaily, repairDailyOhlc, overviewStats, saveContact, createKey, keyActive, addAlert, activeAlerts, markAlertFired, cancelAlert, savePushSubscription, addPushAlert, countPushAlerts, activePushAlerts, markPushAlertFired, listPushAlerts, deletePushAlert, deletePushSubscription, addTgAlert, countTgAlerts, activeTgAlerts, markTgAlertFired, listTgAlerts, deleteTgAlert, addTgLocalAlert, countTgLocalAlerts, activeTgLocalAlerts, markTgLocalAlertSent, retireTgLocalAlert, listTgLocalAlerts, deleteTgLocalAlert, setPushDigest, pushDigestState, digestSubscribers, pushAlertSyms, markDigestSent, recordHit, hitsStats, apiStats, recordBackfillRun, latestBackfillRun, saveWebauthnCredential, listWebauthnCredentials, getWebauthnCredential, updateWebauthnCounter, deleteWebauthnCredential } from "./db.js";
 import webpush from "web-push";
 
 // ---------- paths ----------
@@ -1808,6 +1809,38 @@ app.post("/api/admin/partners", async (req, res) => {
   await kvSet(PARTNERS_KV_KEY, JSON.stringify(config));
   res.json({ ok: true, config, errors });
 });
+
+// ---- Local-price embed badges: owner-managed, ships OFF ----
+// Same pattern as partners above: config in app_kv
+// ("embed_badges_config"), default { enabled: false }; while off the
+// variant params on /embed/:symbol are ignored (legacy USD card),
+// /embed/badge.svg 404s and the widget-page generator stays hidden.
+// Env EMBED_BADGES_ENABLED=1/0, when set, wins over kv (deploy-time
+// force on/off). See embed-badge.js for the full contract.
+const EMBED_BADGES_KV_KEY = "embed_badges_config";
+let badgeCfgCache = { t: 0, cfg: null };
+async function loadBadgeConfig() {
+  if (badgeCfgCache.cfg && Date.now() - badgeCfgCache.t < 60 * 1000) return badgeCfgCache.cfg;
+  let cfg = defaultBadgeConfig();
+  try {
+    const raw = await kvGet(EMBED_BADGES_KV_KEY);
+    if (raw) cfg = sanitizeBadgeConfig(JSON.parse(raw)).config;
+  } catch {}
+  badgeCfgCache = { t: Date.now(), cfg };
+  return cfg;
+}
+app.get("/api/admin/embed-badges", async (req, res) => {
+  if (!okAdmin(req)) return res.status(401).json({ error: "unauthorized" });
+  res.json({ config: await loadBadgeConfig(), envOverride: process.env.EMBED_BADGES_ENABLED ?? null, db: dbEnabled });
+});
+app.post("/api/admin/embed-badges", async (req, res) => {
+  if (!okAdminPost(req)) return res.status(401).json({ error: "unauthorized" });
+  if (!dbEnabled) return res.status(400).json({ error: "database is not configured" });
+  const { config, errors } = sanitizeBadgeConfig(req.body || {});
+  await kvSet(EMBED_BADGES_KV_KEY, JSON.stringify(config));
+  badgeCfgCache = { t: Date.now(), cfg: config };
+  res.json({ ok: true, config, errors });
+});
 // Minimal multipart reader for the one file field of an admin upload: the
 // JSON / urlencoded parsers leave a multipart body unread, so the raw
 // stream is collected here (the size cap is enforced while reading) and
@@ -2538,7 +2571,7 @@ async function checkPushDigests() {
 }
 
 mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean, getOverview: getOverviewBody, getRates: () => RATES, BY_SYM, CATALOG, sendMail });
-const telegram = mountTelegram({ app, limited, clientIp, getOverview: getOverviewBody, getRates: () => RATES, CATALOG, kvGet, kvSet, getWeeklyBrief: () => buildWeeklyBrief({ getOverview: getOverviewBody, dailyHistory, catalog: CATALOG, bySym: BY_SYM }), tgAlerts: { add: addTgAlert, count: countTgAlerts, active: activeTgAlerts, markFired: markTgAlertFired, list: listTgAlerts, remove: deleteTgAlert } });
+const telegram = mountTelegram({ app, limited, clientIp, getOverview: getOverviewBody, getRates: () => RATES, CATALOG, kvGet, kvSet, getWeeklyBrief: () => buildWeeklyBrief({ getOverview: getOverviewBody, dailyHistory, catalog: CATALOG, bySym: BY_SYM }), tgAlerts: { add: addTgAlert, count: countTgAlerts, active: activeTgAlerts, markFired: markTgAlertFired, list: listTgAlerts, remove: deleteTgAlert }, tgLocalAlerts: { add: addTgLocalAlert, count: countTgLocalAlerts, active: activeTgLocalAlerts, markSent: markTgLocalAlertSent, retire: retireTgLocalAlert, list: listTgLocalAlerts, remove: deleteTgLocalAlert } });
 // Brief card first: its literal /api/card/brief/today.png route must win over /api/card/:cc/:file.
 mountBriefCard({ app, limited, clientIp, getOverview: getOverviewBody, getRates: () => RATES });
 mountCard({ app, limited, clientIp, getOverview: getOverviewBody, getRates: () => RATES, dailyHistory, getCacheHistory: () => cache.history });
@@ -2575,7 +2608,7 @@ async function checkPriceAlerts() {
     if (ok) { alertAttempts.delete(a.id); await markAlertFired(a.id).catch(() => {}); }
     else alertAttempts.set(a.id, (alertAttempts.get(a.id) || 0) + 1);
   }
-}setInterval(() => { checkPriceAlerts().catch(() => {}); checkPushAlerts().catch(() => {}); checkPushDigests().catch(() => {}); telegram.checkBrief().catch(() => {}).then(() => telegram.checkWeekly().catch(() => {})); telegram.checkTgAlerts().catch(() => {}); }, 5 * 60 * 1000);
+}setInterval(() => { checkPriceAlerts().catch(() => {}); checkPushAlerts().catch(() => {}); checkPushDigests().catch(() => {}); telegram.checkBrief().catch(() => {}).then(() => telegram.checkWeekly().catch(() => {})); telegram.checkTgAlerts().catch(() => {}); telegram.checkLocalAlerts().catch(() => {}); }, 5 * 60 * 1000);
 
 // ---------- start ----------
 initDb().then((on) => {
@@ -2597,12 +2630,17 @@ app.use((err, req, res, next) => {
 });
 
 // ---------- embeddable price widget ----------
+// Local-price badge variants (embed-badge.js) mount first so the
+// literal /embed/badge.svg route wins over /embed/:symbol below.
+// Ships OFF (see loadBadgeConfig): while off, nothing here changes
+// the legacy card's behaviour.
+const embedBadges = mountEmbedBadges({ app, limited, clientIp, getOverview: getOverviewBody, getRates: () => RATES, bySym: BY_SYM, loadConfig: loadBadgeConfig, site: process.env.SITE_URL || "https://radarprice.org" });
 // A third-party site adds:
 //   <div data-gp-widget="GOLD"></div><script async src="https://<this-backend>/widget.js"></script>
 // and gets a live, self-contained price card (iframe) with a link back to the site.
 app.get("/widget.js", (req, res) => {
   res.type("application/javascript").set("Cache-Control", "public, max-age=3600").send(
-    `(function(){var me=document.currentScript;var base=me?new URL(me.src).origin:location.origin;document.querySelectorAll("[data-gp-widget]").forEach(function(el){var sym=(el.getAttribute("data-gp-widget")||"GOLD").toUpperCase();var f=document.createElement("iframe");f.src=base+"/embed/"+encodeURIComponent(sym);f.width="300";f.height="118";f.style.border="0";f.style.borderRadius="12px";f.loading="lazy";f.title=sym+" price";el.appendChild(f);});})();`);
+    `(function(){var me=document.currentScript;var base=me?new URL(me.src).origin:location.origin;document.querySelectorAll("[data-gp-widget]").forEach(function(el){var sym=(el.getAttribute("data-gp-widget")||"GOLD").toUpperCase();var q=new URLSearchParams();["variant","cc","lang","karat"].forEach(function(k){var v=el.getAttribute("data-"+k);if(v)q.set(k,v);});var qs=q.toString();var f=document.createElement("iframe");f.src=base+"/embed/"+encodeURIComponent(sym)+(qs?"?"+qs:"");f.width="300";f.height="118";f.style.border="0";f.style.borderRadius="12px";f.loading="lazy";f.title=sym+" price";el.appendChild(f);});})();`);
 });
 // Response contract for /embed/:symbol:
 //   known symbol, live price cached   -> 200, live render
@@ -2611,6 +2649,10 @@ app.get("/widget.js", (req, res) => {
 //   symbol not in the catalog         -> 404 "Unknown symbol." (the ONLY 404 case)
 app.get("/embed/:symbol", async (req, res) => {
   const sym = String(req.params.symbol || "").toUpperCase();
+  // Local-price badge variant (?variant=gold-gram|fuel|spot&cc=&lang=):
+  // handled only while the owner flag is on; flag off (or no variant)
+  // falls through to the legacy USD card below, unchanged.
+  if (req.query.variant && await embedBadges.handleBadge(req, res, sym)) return;
   const meta = BY_SYM[sym];
   // The 404 is reserved for symbols genuinely absent from the catalog (e.g. XAU).
   if (!meta) return res.status(404).type("html").send("<!doctype html><title>Not found</title><p>Unknown symbol.</p>");

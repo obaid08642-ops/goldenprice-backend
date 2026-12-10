@@ -14,6 +14,7 @@ import { countryName, currencyName, fmt, pct } from "./format";
 import { adSlotHtml } from "./ads";
 import { assetHref, brandName, url } from "./paths";
 import type { Data } from "./api";
+import { calcMaking, defaultMakingPerGram, karatGramPrice, localGramRows, makingBoundsPerGram } from "./making-calc";
 
 export interface Ctx { lang: Lang; country: Country; asset: Asset; unit: string; data: Data; retail: Retail | null; fuel?: Costs["fuel"] | null; gp?: GoldPremium | null; notice?: AdminNotice | null; disclosure?: Disclosure | null; heroHref?: string }
 const UNIT_KEY: Record<string, string> = { gram: "u_gram", ounce: "u_ounce", kilo: "u_kilo", tola: "u_tola", g10: "u_g10", ton: "u_ton", lb: "u_lb", share: "u_share", rate: "u_rate", mbf: "u_mbf", barrel: "u_barrel", mmbtu: "u_mmbtu", gallon: "u_gallon", litre: "u_litre", bushel: "u_bushel", cwt: "u_cwt", quintal: "u_quintal", ardeb: "u_ardeb", coin: "u_coin", point: "u_point" };
@@ -274,13 +275,13 @@ export function renderUsed(c: Ctx) {
     researched data. Premiums are never interpolated for sizes without a
     researched key (half-ounce, tola) — they use the making-charge bases
     above or show melt only, as the footnote's size note states. */
-export function renderBarLadder(c: Ctx) {
+function barLadderInner(c: Ctx): { table: string; note: string } | null {
   const { lang, country, asset, data, retail } = c;
-  if (asset.sym !== "GOLD") return "";
+  if (asset.sym !== "GOLD") return null;
   const g = local(c, asset, "gram");
   const usd = data.items[asset.sym]?.price;
   const perGramUsd = usd != null ? perUnit(asset, usd, "gram") : null;
-  if (g == null || perGramUsd == null) return "";
+  if (g == null || perGramUsd == null) return null;
   // Per-size bar factor: a researched ladder (>=3 sizes, checker-guarded
   // monotonic + sourced + fresh) is used even at low confidence - it is
   // strictly better than a flat making % for every size, and the footnote
@@ -327,7 +328,17 @@ export function renderBarLadder(c: Ctx) {
   if (countryBasis) note += ` ${t(lang, "bars_note")} ${t(lang, "retail_basis", { n: retail!.sources.length, d: retail!.verifiedAt })}`;
   if (medianBasis) note += ` ${t(lang, "est_median_making", { p: fmt(lang, GOLD_ESTIMATE_BASIS.makingMedianPct!, 1) })}`;
   if (plainSizeNoBasis && anyEstimate) note += ` ${t(lang, "est_size_note")}`;
-  return `<section class="card"><h2>${t(lang, "ladder_title", { a: assetName(lang, asset), cur: country.cur })}</h2><div class="tbl"><table class="ptbl"><thead><tr><th>${t(lang, "bar_size")}</th><th class="n">${t(lang, "scrap_melt")} · USD</th><th class="n">${t(lang, "scrap_melt")} · ${country.cur}</th><th class="n">${t(lang, "local_estimate")} · ${country.cur}</th></tr></thead><tbody>${rows}${coinRow}</tbody></table></div><div class="k small">${note}</div></section>`;
+  return {
+    table: `<div class="tbl"><table class="ptbl"><thead><tr><th>${t(lang, "bar_size")}</th><th class="n">${t(lang, "scrap_melt")} · USD</th><th class="n">${t(lang, "scrap_melt")} · ${country.cur}</th><th class="n">${t(lang, "local_estimate")} · ${country.cur}</th></tr></thead><tbody>${rows}${coinRow}</tbody></table></div>`,
+    note,
+  };
+}
+
+export function renderBarLadder(c: Ctx) {
+  const inner = barLadderInner(c);
+  if (!inner) return "";
+  const { lang, country, asset } = c;
+  return `<section class="card"><h2>${t(lang, "ladder_title", { a: assetName(lang, asset), cur: country.cur })}</h2>${inner.table}<div class="k small">${inner.note}</div></section>`;
 }
 
 /** Estimate bases for the combined shop table: the country's own researched
@@ -415,15 +426,172 @@ export function renderGoldPremium(c: Ctx) {
   }).join("");
   if (!rows) return "";
   let note = t(lang, gp.includesMaking ? "gp_note_incl" : "gp_note_excl", { term });
-  if (gp.range) {
-    const r = gp.range;
-    const range = r.unit === "pct" ? `${fmt(lang, r.min)}–${fmt(lang, r.max)}%`
-      : `${fmt(lang, r.min)}–${fmt(lang, r.max)} ${gp.cur}${r.unit === "per_tola" ? " / tola" : ` / ${t(lang, "u_gram")}`}`;
-    note += ` ${t(lang, "gp_range", { term, range })}`;
-  }
+  if (gp.range) note += ` ${t(lang, "gp_range", { term, range: gpRangeLabel(c) })}`;
   if (gp.wedge) note += ` ${t(lang, "gp_wedge", { why: lang === "ar" && gp.wedge.whyAr ? gp.wedge.whyAr : gp.wedge.why, date: gp.wedge.date, src: gp.wedge.src })}`;
   note += ` ${t(lang, "costs_asof", { date: gp.date })} · ${t(lang, "costs_source", { src: gp.src })}`;
   return `<section class="card"><h2>${t(lang, "gp_title", { country: countryName(lang, country.code) })}</h2><div class="tbl"><table class="ptbl"><thead><tr><th>${t(lang, "karat")}</th><th class="n">${t(lang, "gp_board")} · ${country.cur}</th><th class="n">${t(lang, "global_price")} · ${country.cur}</th><th class="n">${t(lang, "gp_diff")} · ${country.cur}</th></tr></thead><tbody>${rows}</tbody></table></div><div class="k small">${note}</div></section>`;
+}
+
+
+/** Local making-charge term in the page language: the verified per-market
+    term where a board row exists (المصنعية / الأجرة / işçilik / making
+    charges), else the generic dictionary term. Never assumed per market. */
+const makingTerm = (c: Ctx) => {
+  const { lang, gp } = c;
+  return gp ? (lang === "ar" ? (gp.termAr ?? gp.term) : lang === "en" ? gp.termEn : gp.term) : t(lang, "lg_making");
+};
+
+/** Evidenced making-charge range as printed text, in the range's own
+    currency/unit (the calculator converts it; the note quotes it as-is). */
+function gpRangeLabel(c: Ctx): string {
+  const { lang, gp } = c;
+  const r = gp!.range!;
+  return r.unit === "pct" ? `${fmt(lang, r.min)}–${fmt(lang, r.max)}%`
+    : `${fmt(lang, r.min)}–${fmt(lang, r.max)} ${gp!.cur}${r.unit === "per_tola" ? " / tola" : ` / ${t(lang, "u_gram")}`}`;
+}
+
+/** Board gram prices by karat, converted to the page currency per gram
+    (tola-quoted boards divided out). Null where no board row exists. */
+function boardGrams(c: Ctx): Record<string, number> | null {
+  const { country, gp } = c;
+  if (!gp) return null;
+  const conv = (v: number) => ((gp.quotedUnit === "tola" ? v / 11.6638 : v) / (c.data.rates[gp.cur] ?? NaN)) * (c.data.rates[country.cur] ?? 1);
+  const out: Record<string, number> = {};
+  for (const [k, v] of Object.entries(gp.grams)) {
+    const cv = conv(v);
+    if (Number.isFinite(cv) && cv > 0) out[k] = cv;
+  }
+  return Object.keys(out).length ? out : null;
+}
+
+/** Factor basis for the estimated shop gram, in order: the country's own
+    researched making charge, else its researched 1 g bar premium (an all-in
+    dealer figure — no VAT added on top), else the disclosed global median
+    making charge. The kind drives the footnote declaration; a median is
+    never presented as local researched data. */
+function gramFactor(c: Ctx): { pct: number; kind: "making" | "bar" | "median"; applyVat: boolean } | null {
+  const gold = c.retail?.gold;
+  if (gold?.makingPct) return { pct: gold.makingPct.typical, kind: "making", applyVat: true };
+  const bar1g = gold?.barPremiumPct?.["1g"];
+  if (bar1g != null) return { pct: bar1g, kind: "bar", applyVat: false };
+  if (GOLD_ESTIMATE_BASIS.makingMedianPct != null) return { pct: GOLD_ESTIMATE_BASIS.makingMedianPct, kind: "median", applyVat: true };
+  return null;
+}
+
+/** «سعر جرام الذهب في بلدك» — the local gram section on gold country pages.
+    One section, three clearly separated gram figures per karat: the observed
+    board price (dated, sourced, excludes the making charge — the
+    renderGoldPremium figure), the spot-derived gram price, and the factor
+    estimate (labelled, factor % declared in the footnote — the
+    renderShopTable figure, with its used-buyback column kept). The bar
+    ladder follows inside the same section under its own heading instead of
+    repeating as a separate card. Supersedes the three former cards
+    (barladder + shoptable + goldpremium) so no number is presented twice;
+    those renderers stay exported for other surfaces. */
+export function renderLocalGram(c: Ctx) {
+  const { lang, country, asset, retail, gp } = c;
+  if (asset.sym !== "GOLD") return "";
+  const spot24 = local(c, asset, "gram");
+  if (spot24 == null) return "";
+  const board = boardGrams(c);
+  const factor = gramFactor(c);
+  const vat = retail?.gold.vatJewelryPct ?? null;
+  const vatOnMaking = retail?.gold.vatJewelryOnMakingOnly === true;
+  const usedDisc = shopBases(c)?.usedDisc ?? null;
+  const karats = [...new Set([24, 21, 18, 14, ...Object.keys(board ?? {}).map(Number)])];
+  const rows = localGramRows({
+    spot24, board, karats,
+    factorPct: factor?.pct ?? null, factorApplyVat: factor?.applyVat,
+    vatPct: vat, vatOnMakingOnly: vatOnMaking, usedDiscPct: usedDisc,
+  });
+  const hasBoard = rows.some((r) => r.board != null);
+  const hasEst = rows.some((r) => r.estimate != null);
+  const hasUsed = rows.some((r) => r.used != null);
+  const rowsHtml = rows.map((r) => `<tr><td>${r.k}K</td>${hasBoard ? `<td class="n">${r.board != null ? fmt(lang, r.board) : "—"}</td>` : ""}<td class="n">${fmt(lang, r.spot)}</td>${hasEst ? `<td class="n">${r.estimate != null ? fmt(lang, r.estimate) : "—"}</td>` : ""}${hasUsed ? `<td class="n">${r.used != null ? fmt(lang, r.used) : "—"}</td>` : ""}</tr>`).join("");
+  const term = makingTerm(c);
+  let note = "";
+  if (gp && hasBoard) {
+    note += t(lang, gp.includesMaking ? "gp_note_incl" : "gp_note_excl", { term });
+    if (gp.range) note += ` ${t(lang, "gp_range", { term, range: gpRangeLabel(c) })}`;
+    if (gp.wedge) note += ` ${t(lang, "gp_wedge", { why: lang === "ar" && gp.wedge.whyAr ? gp.wedge.whyAr : gp.wedge.why, date: gp.wedge.date, src: gp.wedge.src })}`;
+    note += ` ${t(lang, "costs_asof", { date: gp.date })} · ${t(lang, "costs_source", { src: gp.src })}`;
+  }
+  if (factor && hasEst) {
+    const p = fmt(lang, factor.pct, 1);
+    const vatDecl = vat != null && vat > 0
+      ? t(lang, vatOnMaking ? "lg_factor_vat_making" : "lg_factor_vat_full", { p, v: fmt(lang, vat, 1) })
+      : t(lang, "lg_factor", { p });
+    const decl = factor.kind === "bar" ? t(lang, "lg_factor_bar", { p })
+      : factor.kind === "median" ? `${vatDecl} ${t(lang, "est_median_making", { p })}`
+      : vatDecl;
+    note += `${note ? " " : ""}${decl}`;
+  }
+  const countryFigure = factor?.kind === "making" || factor?.kind === "bar" || retail?.gold.usedGoldDiscountPct != null;
+  if (countryFigure && retail) note += ` ${t(lang, "retail_basis", { n: retail.sources.length, d: retail.verifiedAt })}`;
+  if (hasEst) note += ` ${t(lang, "est_note")}`;
+  if (hasUsed) note += ` ${t(lang, "used_note")}`;
+  const ladder = barLadderInner(c);
+  const ladderHtml = ladder ? `<h3>${t(lang, "ladder_title", { a: assetName(lang, asset), cur: country.cur })}</h3>${ladder.table}<div class="k small">${ladder.note}</div>` : "";
+  return `<section class="card" id="localgram"><h2>${t(lang, "lg_title", { country: countryName(lang, country.code) })}</h2><div class="tbl"><table class="ptbl"><thead><tr><th>${t(lang, "karat")}</th>${hasBoard ? `<th class="n">${t(lang, "gp_board")} · ${country.cur}</th>` : ""}<th class="n">${t(lang, "global_price")} · ${country.cur}</th>${hasEst ? `<th class="n">${t(lang, "local_estimate")} · ${country.cur}</th>` : ""}${hasUsed ? `<th class="n">${t(lang, "used_col")} · ${country.cur}</th>` : ""}</tr></thead><tbody>${rowsHtml}</tbody></table></div>${adSlotHtml("afterTable")}<div class="k small">${note}</div>${ladderHtml}</section>`;
+}
+
+/** Interactive making-charge calculator, rendered once (static) under the
+    local gram section: live.ts recomputes the breakdown and refreshes the
+    spot-derived prefill on each poll, but never re-renders this card, so
+    visitor input survives polls. The gram price is prefilled from the board
+    where the board publishes the selected karat (dated, editable), else
+    spot-derived at that karat. The making-charge slider exists only where
+    an evidenced range exists; elsewhere the field is manual entry with the
+    declared factor % as its starting value. The VAT toggle renders only
+    where a researched jewelry VAT exists. All outputs are estimates and
+    labelled as such (lg_total + est_note). */
+export function renderMakingCalc(c: Ctx) {
+  const { lang, country, asset, retail, gp } = c;
+  if (asset.sym !== "GOLD") return "";
+  const spot24 = local(c, asset, "gram");
+  if (spot24 == null) return "";
+  const board = boardGrams(c);
+  const karats = [24, 21, 18, 14];
+  const defK = karats.includes(retail?.defaultKarat ?? 0) ? retail!.defaultKarat! : 21;
+  const defPrice = board?.[String(defK)] ?? karatGramPrice(spot24, defK);
+  const fx = gp ? (c.data.rates[country.cur] ?? 1) / (c.data.rates[gp.cur] ?? NaN) : 1;
+  const factor = gramFactor(c);
+  const factorPct = factor && factor.kind !== "bar" ? factor.pct : null;
+  const bounds = makingBoundsPerGram(gp?.range, defPrice, fx);
+  const defMaking = defaultMakingPerGram({ range: gp?.range, gramPrice: defPrice, fx, factorPct });
+  const vat = retail?.gold.vatJewelryPct ?? null;
+  const vatOnMaking = retail?.gold.vatJewelryOnMakingOnly === true;
+  const term = makingTerm(c);
+  const init = calcMaking({ weightG: 10, gramPrice: defPrice, makingPerGram: defMaking, vatPct: vat, vatOnMakingOnly: vatOnMaking, vatOn: vat != null });
+  const payload = JSON.stringify({
+    cur: country.cur, spot24, board, range: gp?.range ?? null, fx: Number.isFinite(fx) ? fx : 1,
+    factorPct, vatPct: vat, vatOnMakingOnly: vatOnMaking,
+    srcBoard: gp ? t(lang, "lg_price_board", { date: gp.date }) : "", srcSpot: t(lang, "lg_price_spot"),
+  }).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  const num = (v: number) => String(Math.round(v * 10000) / 10000);
+  const step = bounds ? num(Math.max((bounds.max - bounds.min) / 100, 0.01)) : "any";
+  const slider = bounds
+    ? `<label>${t(lang, "lg_making_g", { term, cur: country.cur })}<input id="mk-r" type="range" min="${num(bounds.min)}" max="${num(bounds.max)}" step="${step}" value="${num(defMaking)}" aria-label="${t(lang, "lg_making_g", { term, cur: country.cur })}" /></label>`
+    : "";
+  const vatRow = vat != null && vat > 0
+    ? `<label><input id="mk-vat" type="checkbox" checked /> ${t(lang, "tax_vat")} ${fmt(lang, vat, 1)}%</label>`
+    : "";
+  const vatOut = vat != null && vat > 0
+    ? `<div class="row"><span class="k">${t(lang, "tax_vat")}</span><span class="n" id="mk-vatamt">${fmt(lang, init.vat)} ${country.cur}</span></div>`
+    : "";
+  let note = t(lang, "est_note");
+  if (gp?.range) note += ` ${t(lang, "gp_range", { term, range: gpRangeLabel(c) })}`;
+  if (gp && board) note += ` ${t(lang, "costs_source", { src: gp.src })}`;
+  return `<section class="card" id="makingcalc" data-mk="${payload}"><h2>${t(lang, "lg_calc_title", { term })}</h2>
+<div class="conv"><label for="mk-k">${t(lang, "calc_karat")}<select id="mk-k">${karats.map((k) => `<option value="${k}"${k === defK ? " selected" : ""}>${k}K</option>`).join("")}</select></label>
+<label for="mk-w">${t(lang, "calc_weight")} (${t(lang, "u_gram")})<input id="mk-w" type="number" inputmode="decimal" value="10" min="0" step="any" /></label>
+<label for="mk-p">${t(lang, "lg_price", { cur: country.cur })}<input id="mk-p" type="number" inputmode="decimal" value="${num(defPrice)}" min="0" step="any" aria-describedby="mk-src" /></label>
+<label for="mk-m">${t(lang, "lg_making_g", { term, cur: country.cur })}<input id="mk-m" type="number" inputmode="decimal" value="${num(defMaking)}" min="0" step="any" /></label>${slider}${vatRow}</div>
+<div class="k small" id="mk-src">${board?.[String(defK)] != null && gp ? t(lang, "lg_price_board", { date: gp.date }) : t(lang, "lg_price_spot")}</div>
+<div class="row"><span class="k">${t(lang, "lg_metal")}</span><span class="n" id="mk-metal">${fmt(lang, init.metal)} ${country.cur}</span></div>
+<div class="row"><span class="k">${t(lang, "lg_making_total", { term })}</span><span class="n" id="mk-making">${fmt(lang, init.making)} ${country.cur}</span></div>${vatOut}
+<div class="conv-out"><span class="k">${t(lang, "lg_total")}</span><div class="big n" id="mk-total" aria-live="polite">${fmt(lang, init.total)} ${country.cur}</div></div>
+<div class="k small">${note}</div></section>`;
 }
 
 /** Other metals on the same publisher board as the gold board (e.g. IBJA
