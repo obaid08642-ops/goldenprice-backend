@@ -34,9 +34,12 @@ const routes = {};
 mountCard({ app: { get: (p, h) => { routes[p] = h; } }, ...deps });
 
 const upstreamCalls = [];
+let failMode = null; // when set, the upstream answers this status (or throws for "throw")
 globalThis.fetch = async (target, init = {}) => {
   const u = new URL(target);
   upstreamCalls.push({ url: u, headers: init.headers || {} });
+  if (failMode === "throw") throw new Error("upstream down");
+  if (failMode) return new Response(JSON.stringify({ error: "injected" }), { status: failMode, headers: { "content-type": "application/json" } });
   const m = /^\/api\/card\/([^/]+)\/([^/]+)$/.exec(u.pathname);
   assert.ok(m, `upstream URL shape: ${u.pathname}`);
   const res = {
@@ -153,6 +156,51 @@ await okAsync("(d2) a crawler fetching the .png URL as an image keeps the PNG (o
   const res = await call("https://radarprice.org/api/card/sa/gold.png?lang=ar", { "user-agent": "facebookexternalhit/1.1", accept: "*/*", "cf-connecting-ip": "203.0.113.9" });
   assert.equal(res.status, 200);
   assert.equal(res.headers.get("content-type"), "image/png");
+});
+
+await okAsync("(e) stale-if-error: a rendered card is served stale when the backend then 429/502/404s or throws", async () => {
+  const img = { "user-agent": "PerplexityBot/1.0", accept: "image/png,*/*", "cf-connecting-ip": "203.0.113.50" };
+  const url = "https://radarprice.org/api/card/eg/silver.png?lang=en";
+  const first = await call(url, img);
+  assert.equal(first.status, 200);
+  assert.match(first.headers.get("cache-control"), /stale-while-revalidate=3600/);
+  assert.match(first.headers.get("cache-control"), /stale-if-error=86400/);
+  const fresh = Buffer.from(await first.arrayBuffer());
+  // Expire the fresh edge copy (the sweep re-asks after the 300 s TTL);
+  // the 24 h stale copy must remain and answer backend errors.
+  for (const k of [...cacheStore.keys()]) if (k.includes("/img/")) cacheStore.delete(k);
+  for (const mode of [429, 502, 404, "throw"]) {
+    failMode = mode;
+    const res = await call(url, img);
+    assert.equal(res.status, 200, `stale served on upstream ${mode}`);
+    assert.equal(res.headers.get("x-card-stale"), "1");
+    assert.deepEqual(Buffer.from(await res.arrayBuffer()), fresh, "stale body is the rendered card");
+  }
+  failMode = null;
+});
+
+await okAsync("(f) no stale copy: errors keep their status, gain bounded cache + Retry-After", async () => {
+  const img = { "user-agent": "PerplexityBot/1.0", accept: "image/png,*/*", "cf-connecting-ip": "203.0.113.51" };
+  failMode = 429;
+  const limited = await call("https://radarprice.org/api/card/eg/platinum.png?lang=en", img);
+  assert.equal(limited.status, 429, "limiter verdict is never masked without a stale copy");
+  assert.equal(limited.headers.get("retry-after"), "120");
+  assert.match(limited.headers.get("cache-control"), /max-age=60/);
+  failMode = 404;
+  const missing = await call("https://radarprice.org/api/card/eg/platinum.png?lang=en", img);
+  assert.equal(missing.status, 404);
+  assert.match(missing.headers.get("cache-control"), /max-age=600/);
+  failMode = "throw";
+  const down = await call("https://radarprice.org/api/card/eg/platinum.png?lang=en", img);
+  assert.equal(down.status, 502);
+  failMode = null;
+  // The HTML variant is untouched by stale logic: a limited HTML
+  // client still gets the backend's landing semantics, not an image.
+  failMode = 429;
+  const html = await call("https://radarprice.org/api/card/eg/gold.png?lang=en", HUMAN);
+  assert.equal(html.status, 429, "html variant does not serve the stale image");
+  assert.equal(html.headers.get("x-card-stale"), null);
+  failMode = null;
 });
 
 console.log(`\n${n} tests passed`);

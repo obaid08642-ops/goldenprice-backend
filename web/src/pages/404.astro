@@ -1,19 +1,78 @@
 ---
 import { SITE_NAME } from "../lib/paths";
-import { LANG_CODES } from "../data/languages";
-const langs = JSON.stringify(LANG_CODES);
+import { LANG_CODES, ALL_LANGS, CURRENT_HOST, HOST_BASE } from "../data/languages";
+import { COUNTRIES, allLangsFor } from "../data/countries";
+import { CORE, TAIL } from "../data/assets";
+// Matrix rescue (2026-12-10 crawler-log pass): crawlers and shared links
+// enumerate unpublished lang×country×asset cells — tail assets under a
+// country path (they live at /<lang>/p/<slug>/), core assets in lite
+// countries (only the precious-metal pages exist there), a language the
+// country does not publish, a language on the wrong host. The status
+// stays an honest 404; the page names the nearest published equivalent,
+// links it, and sends human browsers there. All maps are generated from
+// the same data the routes are built from, so they cannot drift.
+const rescue = JSON.stringify({
+  langs: LANG_CODES,
+  hostOf: Object.fromEntries(ALL_LANGS.map((l) => [l.code, l.host])),
+  hosts: HOST_BASE,
+  currentHost: CURRENT_HOST,
+  tail: TAIL.map((a) => a.slug),
+  core: CORE.map((a) => a.slug),
+  lite: COUNTRIES.filter((c) => c.lite).map((c) => c.code.toLowerCase()),
+  countryLangs: Object.fromEntries(COUNTRIES.map((c) => [c.code.toLowerCase(), allLangsFor(c)])),
+});
 ---
 <!doctype html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>404 – {SITE_NAME}</title><meta name="robots" content="noindex" /></head>
 <body style="font-family:system-ui;padding:2rem;max-width:40rem;margin:auto">
 <h1 id="h">Page not found</h1>
 <p><a id="home" href="/">Go to the live prices</a></p>
-<script define:vars={{ langs }}>
-  const seg = location.pathname.split("/").filter(Boolean)[0];
-  const lang = langs.includes(seg) ? seg : "en";
+<script define:vars={{ rescue }}>
+  const R = JSON.parse(rescue);
+  const seg = location.pathname.split("/").filter(Boolean);
+  const lang = R.langs.includes(seg[0]) ? seg[0] : (R.hostOf[seg[0]] ? seg[0] : "en");
   const ar = lang === "ar" || lang === "fa" || lang === "ur";
   document.documentElement.lang = lang;
   if (ar) document.documentElement.dir = "rtl";
   if (lang === "ar") { document.getElementById("h").textContent = "الصفحة غير موجودة"; document.getElementById("home").textContent = "الذهاب إلى الأسعار المباشرة"; }
-  document.getElementById("home").href = "/" + lang + "/";
+  document.getElementById("home").href = R.hostOf[lang] === R.currentHost ? "/" + lang + "/" : R.hosts[R.hostOf[lang]] + "/" + lang + "/";
+
+  // Nearest published equivalent for an unpublished matrix cell, or null.
+  function nearest() {
+    const [l, cc, slug] = seg;
+    if (!R.hostOf[l]) return null;
+    const base = R.hostOf[l] === R.currentHost ? "" : R.hosts[R.hostOf[l]];
+    const LITE_PAGES = ["", "gold", "rates", "calculators", "silver", "platinum", "palladium"];
+    // en/ar-only hub pages requested in another language.
+    if (seg.length === 2 && ["widget", "compare", "status", "partners", "data-deletion"].includes(cc) && l !== "en" && l !== "ar")
+      return (R.currentHost === "main" ? "" : R.hosts.main) + "/en/" + cc + "/";
+    if (!cc || !R.countryLangs[cc]) return null;
+    const primary = R.countryLangs[cc].includes(l);
+    // Tail assets live on the global page, never under a country.
+    if (slug && R.tail.includes(slug)) return base + "/" + l + "/p/" + slug + "/";
+    // Lite countries publish only the precious-metal set; the country's
+    // gold page (in the requested language when it publishes it, else
+    // English) is the nearest in-country equivalent.
+    if (slug && R.core.includes(slug) && R.lite.includes(cc) && !LITE_PAGES.includes(slug))
+      return (primary ? base : "") + "/" + (primary ? l : "en") + "/" + cc + "/gold/";
+    // A language this country does not publish: the English cell exists
+    // for every country (core assets; lite handled above).
+    if (!primary && (!slug || R.core.includes(slug) || LITE_PAGES.includes(slug)))
+      return "/" + "en/" + cc + "/" + (slug ? slug + "/" : "");
+    // costs/coins exist only where the data does: fall back to the
+    // country home in the requested (or English) language.
+    if (slug === "costs" || slug === "coins")
+      return (primary ? base : "") + "/" + (primary ? l : "en") + "/" + cc + "/";
+    // Wrong host for an otherwise published cell (the redirect rules
+    // normally catch this first; this is the belt-and-braces path).
+    if (base) return base + location.pathname;
+    return null;
+  }
+  const target = nearest();
+  if (target && target !== location.pathname && !location.href.endsWith(target)) {
+    const a = document.getElementById("home");
+    a.href = target;
+    if (lang === "ar") a.textContent = "الذهاب إلى أقرب صفحة منشورة"; else a.textContent = "Go to the nearest published page";
+    location.replace(target);
+  }
 </script>
 </body></html>
