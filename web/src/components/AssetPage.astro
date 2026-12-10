@@ -7,6 +7,7 @@ import { COUNTRIES, langsFor, allLangsFor, type Country } from "../data/countrie
 import { ALL_LANGS, type Lang } from "../data/languages";
 import { retailFor } from "../data/retail";
 import { costsFor } from "../data/costs";
+import { goldPremiumFor } from "../data/gold-premium";
 import { keywordsFor } from "../data/keywords";
 import { composePhrases, composeGeneral, questionStemsFor, isDenied, localFormsFor } from "../data/kw2";
 import { SPECS, VENUE_HOURS } from "../data/specs";
@@ -17,7 +18,7 @@ import { CATALOG } from "../../../catalog.js";
 import { assetSource } from "../../../data-sources.js";
 import { iconHtml } from "../lib/icons";
 import { url, assetHref, isPrimary, pageExists } from "../lib/paths";
-import { allCurrencies, assetName, hasPrice, local, renderBarLadder, renderBars, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderShopTable, renderSide, renderStats, renderContent, renderTicker, renderHomeCats, renderUsed, renderWeights, statusChipHtml, unitLabel, type Ctx, renderBrief, fuelTierNote } from "../lib/render";
+import { allCurrencies, assetName, hasPrice, local, renderBarLadder, renderBars, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderShopTable, renderGoldPremium, renderSide, renderStats, renderContent, renderTicker, renderHomeCats, renderUsed, renderWeights, statusChipHtml, unitLabel, type Ctx, renderBrief, fuelTierNote } from "../lib/render";
 
 interface Props { lang: Lang; country: Country; view: "asset" | "home" | "markets" | "rates" | "calc" | "compare"; asset?: Asset | null; tail?: boolean }
 const { lang, country, view, asset = null, tail = false } = Astro.props;
@@ -26,6 +27,9 @@ const retail = retailFor(country.code);
 // Verified local fuel price (costs track), when one exists for this
 // country: the administered-asset hero (Phase B) leads with it.
 const fuel = costsFor(country.code)?.fuel ?? null;
+// Association/official/market board gold gram price for this country, when
+// a verified row exists (data/gold-premium/<CC>.json).
+const gp = goldPremiumFor(country.code);
 // Tax-calculator payload: every country with researched gold tax data (any of
 // bullion VAT / jewelry VAT / import duty), so the visitor can switch country
 // without leaving the calculators page. Rates ride along so the client can
@@ -51,7 +55,7 @@ const a = asset ?? ASSETS[0];
 // Indian gold — and every other asset on its catalog default, which is
 // what defaultUnitFor returns for non-precious kinds.
 const unit = defaultUnitFor(country.code, a);
-const c: Ctx = { lang, country, asset: a, unit, data, retail, fuel, heroHref: view === "home" ? url(lang, country.code, "gold") : undefined };
+const c: Ctx = { lang, country, asset: a, unit, data, retail, fuel, gp, heroHref: view === "home" ? url(lang, country.code, "gold") : undefined };
 const aName = assetName(lang, a);
 const uName = unitLabel(lang, unit);
 const priceNow = fmt(lang, local(c, a, unit));
@@ -120,6 +124,14 @@ if (view === "asset" && !isIdx && !isFx && !a.nativeCur) {
     [t(lang, "cl_faq2_q"), t(lang, "cl_faq2_a")],
     [t(lang, "cl_faq3_q"), t(lang, "cl_faq3_a")],
   ];
+}
+// Gold board-price FAQ: the citable local-market figure with its publisher
+// and date, only where a verified gold-premium row exists for this country.
+if (view === "asset" && a.sym === "GOLD" && gp && faq.length) {
+  const k = Math.max(...Object.keys(gp.grams).map(Number));
+  const perGram = gp.quotedUnit === "tola" ? gp.grams[String(k)] / 11.6638 : gp.grams[String(k)];
+  const p = (perGram / (data.rates[gp.cur] ?? NaN)) * (data.rates[country.cur] ?? 1);
+  if (Number.isFinite(p)) faq.push([t(lang, "gp_faq_q", { country: cn }), t(lang, "gp_faq_a", { k, country: cn, p: fmt(lang, p), cur: country.cur, date: gp.date, src: gp.src, term: lang === "ar" ? (gp.termAr ?? gp.term) : lang === "en" ? gp.termEn : gp.term })]);
 }
 // Keyword Layer v2 (Layer C): +2 keyword-phrased FAQ questions on asset
 // pages, from the verified question stems (data/kw2/questions.json), answered
@@ -301,7 +313,7 @@ const popularHref = pagePath + (a.kind === "precious" ? "#weights" : "");
 // composed as fill), cycled client-side by the inline script below.
 const kwRot: string[] = view === "asset" ? [...(kw?.[a.slug] ?? []), ...(kw?.[`${a.slug}__structured`] ?? []), ...popular].filter((s) => !isDenied(lang, s)).slice(0, 3) : [];
 
-const boot = JSON.stringify({ retail, fuel, lang, cc: country.code, cur: country.cur, view, slug: a.slug, sym: a.sym, unit, tola: !!country.tola, heroHref: view === "home" ? url(lang, country.code, "gold") : undefined, api: import.meta.env.PUBLIC_API_URL || "https://goldenprice-backend.onrender.com",
+const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: country.cur, view, slug: a.slug, sym: a.sym, unit, tola: !!country.tola, heroHref: view === "home" ? url(lang, country.code, "gold") : undefined, api: import.meta.env.PUBLIC_API_URL || "https://goldenprice-backend.onrender.com",
   ui: { geo_ask: t(lang, "geo_ask", { country: "{country}", cur: "{cur}" }), geo_yes: t(lang, "geo_yes"), geo_no: t(lang, "geo_no"), updated: t(lang, "updated_label"), conv_result: t(lang, "conv_result", { amount: "{amount}", from: "{from}", value: "{value}", to: "{to}" }), calc_value: t(lang, "calc_value"), zakat_due: t(lang, "zakat_due"), zakat_below: t(lang, "zakat_below"), tax_nodata: t(lang, "tax_nodata"), wl_add: t(lang, "wl_add"), wl_remove: t(lang, "wl_remove") },
   statics: `/boot/${lang}.json` });
 ---
@@ -418,6 +430,7 @@ const boot = JSON.stringify({ retail, fuel, lang, cc: country.code, cur: country
         {a.sym === "GOLD" && <div class="stack" id="used" set:html={renderUsed(c)} />}
         {a.sym === "GOLD" && <div class="stack" id="barladder" set:html={renderBarLadder(c)} />}
         {a.sym === "GOLD" && <div class="stack" id="shoptable" set:html={renderShopTable(c)} />}
+        {a.sym === "GOLD" && <div class="stack" id="goldpremium" set:html={renderGoldPremium(c)} />}
       </>
     )}
 

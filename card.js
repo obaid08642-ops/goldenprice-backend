@@ -93,6 +93,20 @@ try {
     if (row) costsFuel[cc] = row;
   }
 } catch { costsFuel = {}; }
+
+// Association/official/market board gold gram prices (the gold-premium
+// track), read once at boot from web/src/data/gold-premium/<CC>.json — the
+// same rows the gold country page renders. A gold card in a row country
+// carries the board gram price as its sub-caption, so the shared image tells
+// the same local-market truth as the page. No row, no change.
+let goldPremium = {};
+try {
+  const gpDir = path.join(__dirname, "web", "src", "data", "gold-premium");
+  for (const f of fs.readdirSync(gpDir)) {
+    const m = f.match(/^([A-Z]{2})\.json$/);
+    if (m) { try { goldPremium[m[1]] = JSON.parse(fs.readFileSync(path.join(gpDir, f), "utf8")); } catch { /* skip unreadable row */ } }
+  }
+} catch { goldPremium = {}; }
 const hasFx = (a) => a.kind !== "index" && a.kind !== "forex";
 
 // Country code -> currency. Mirror of web/src/data/countries.ts (the site's
@@ -600,6 +614,20 @@ export function mountCard({ app, limited, clientIp, getOverview, getRates, daily
       // Other-assets audit 2026-12-10: wholesale-benchmark cards carry the
       // same benchmark-reference caption as the page hero.
       if (asset.pricing === "benchmark") caption = t(lang, "benchmark_reference");
+      // Gold board price sub-caption (gold-premium track): the association /
+      // official / market gram price for this country, highest published
+      // karat, converted to the card currency. The headline stays the live
+      // spot-derived price; the board figure is dated context beneath it.
+      if (asset.sym === "GOLD" && !captionSub) {
+        const row = goldPremium[cc];
+        if (row && rates[row.cur] && rates[cur]) {
+          const k = Math.max(...Object.keys(row.grams).map(Number));
+          const perGram = row.quotedUnit === "tola" ? row.grams[String(k)] / 11.6638 : row.grams[String(k)];
+          const bv = (perGram / rates[row.cur]) * rates[cur];
+          const board = t(lang, "gp_board");
+          if (Number.isFinite(bv) && board) captionSub = `${board} ${k}K: ${fmtNumL(lang, bv)} ${cur} · ${row.date}`;
+        }
+      }
       const assetName = assetNameL(lang, asset);
       if (html) {
         // Human landing / share document: no PNG render needed — the
