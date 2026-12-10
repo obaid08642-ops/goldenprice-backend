@@ -31,6 +31,11 @@ export async function initDb() {
   await sql`CREATE TABLE IF NOT EXISTS tg_alerts (id SERIAL PRIMARY KEY, chat_id BIGINT NOT NULL, sym TEXT NOT NULL, dir TEXT NOT NULL, target DOUBLE PRECISION NOT NULL, label TEXT, lang TEXT, cc TEXT, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), last_fired_at TIMESTAMPTZ, active BOOLEAN NOT NULL DEFAULT true)`;
   await sql`CREATE INDEX IF NOT EXISTS tg_alerts_active ON tg_alerts (sym) WHERE active`;
   await sql`CREATE INDEX IF NOT EXISTS tg_alerts_chat ON tg_alerts (chat_id) WHERE active`;
+  // Local-price alerts (/localalert): change subscriptions are recurring
+  // (last_value/last_cur are the dedupe baseline, advanced only after a
+  // successful send); threshold rows keep the twins' one-shot semantics.
+  await sql`CREATE TABLE IF NOT EXISTS tg_local_alerts (id SERIAL PRIMARY KEY, chat_id BIGINT NOT NULL, cc TEXT NOT NULL, series TEXT NOT NULL, grams DOUBLE PRECISION, mode TEXT NOT NULL, dir TEXT, target DOUBLE PRECISION, lang TEXT, last_value DOUBLE PRECISION, last_cur TEXT, created_at TIMESTAMPTZ NOT NULL DEFAULT now(), last_fired_at TIMESTAMPTZ, active BOOLEAN NOT NULL DEFAULT true)`;
+  await sql`CREATE INDEX IF NOT EXISTS tg_local_alerts_chat ON tg_local_alerts (chat_id) WHERE active`;
   // Daily digest (v2): opt-in flag + last-sent day on the subscription, and a
   // stored sub_hash so management endpoints can address a subscription without
   // the raw endpoint (same hash the alerts rows already carry).
@@ -185,6 +190,19 @@ export async function activeTgAlerts() { if (!sql) return []; return sql`SELECT 
 export async function markTgAlertFired(id) { if (!sql) return; await sql`UPDATE tg_alerts SET active = false, last_fired_at = now() WHERE id = ${id}`; }
 export async function listTgAlerts(chatId) { if (!sql) return []; return sql`SELECT id, sym, dir, target, label, created_at FROM tg_alerts WHERE chat_id = ${chatId} AND active ORDER BY id DESC LIMIT 20`; }
 export async function deleteTgAlert(id, chatId) { if (!sql) return 0; return (await sql`DELETE FROM tg_alerts WHERE id = ${id} AND chat_id = ${chatId} RETURNING 1`).length; }
+
+// ---- telegram local-price alerts: country-local series (fuel, gold board,
+// bar-factor estimate). Targets/last_value are in the series' own currency
+// and unit, exactly as published — no canonical conversion. Change
+// subscriptions live 365 days (fuel rows can sit unchanged for a year);
+// threshold rows keep the twins' 90-day expiry.
+export async function addTgLocalAlert(a) { if (!sql) return false; await sql`INSERT INTO tg_local_alerts (chat_id, cc, series, grams, mode, dir, target, lang, last_value, last_cur) VALUES (${a.chatId}, ${a.cc}, ${a.series}, ${a.grams}, ${a.mode}, ${a.dir}, ${a.target}, ${a.lang}, ${a.lastValue}, ${a.lastCur})`; return true; }
+export async function countTgLocalAlerts(chatId) { if (!sql) return 0; const r = await sql`SELECT count(*)::int AS n FROM tg_local_alerts WHERE chat_id = ${chatId} AND active`; return r[0]?.n || 0; }
+export async function activeTgLocalAlerts() { if (!sql) return []; return sql`SELECT id, chat_id, cc, series, grams, mode, dir, target, lang, last_value, last_cur FROM tg_local_alerts WHERE active AND created_at > now() - (CASE WHEN mode = 'change' THEN interval '365 days' ELSE interval '90 days' END)`; }
+export async function markTgLocalAlertSent(id, value, cur, deactivate) { if (!sql) return; await sql`UPDATE tg_local_alerts SET last_value = ${value}, last_cur = ${cur}, last_fired_at = now(), active = ${!deactivate} WHERE id = ${id}`; }
+export async function retireTgLocalAlert(id) { if (!sql) return; await sql`UPDATE tg_local_alerts SET active = false, last_fired_at = now() WHERE id = ${id}`; }
+export async function listTgLocalAlerts(chatId) { if (!sql) return []; return sql`SELECT id, cc, series, grams, mode, dir, target, last_value, last_cur, created_at FROM tg_local_alerts WHERE chat_id = ${chatId} AND active ORDER BY id DESC LIMIT 20`; }
+export async function deleteTgLocalAlert(id, chatId) { if (!sql) return 0; return (await sql`DELETE FROM tg_local_alerts WHERE id = ${id} AND chat_id = ${chatId} RETURNING 1`).length; }
 
 // First-party page-view counter (privacy-light: path + referrer HOST + country only, no IPs, no cookies).
 export async function recordHit(p, ref, country, device, lang) {

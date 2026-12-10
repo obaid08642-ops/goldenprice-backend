@@ -24,6 +24,8 @@ import fs from "fs";
 import path from "path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "url";
+import { collectObservations } from "./local-history.js";
+import { loadLocalCountry } from "./local-data.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const TOKEN = process.env.TELEGRAM_BOT_TOKEN || "";
@@ -115,7 +117,7 @@ export function mapSiteLang(code, langs = siteLangs()) {
 // ---------- bot UI strings (compact dictionary; EN fallback) ----------
 const UI = {
   en: {
-    help: "👋 Welcome to <b>Radar Price</b> — live gold, silver, metals, crypto and forex prices in 219 countries.\n\n<b>Commands</b>\n/price gold — any asset (e.g. /price bitcoin, /price copper eg)\n/gold [country] — gold by karat, e.g. /gold sa\n/silver [country]\n/country eg — set your country\n/lang ar — set your language\n/help — this menu\n/alert gold above 3000 — one-shot price alert · /alerts — your alerts · /unalert 3 — remove an alert\n\nYou can also just type an asset name, e.g. <i>bitcoin</i>.\n/menu — browse every asset by category",
+    help: "👋 Welcome to <b>Radar Price</b> — live gold, silver, metals, crypto and forex prices in 219 countries.\n\n<b>Commands</b>\n/price gold — any asset (e.g. /price bitcoin, /price copper eg)\n/gold [country] — gold by karat, e.g. /gold sa\n/silver [country]\n/country eg — set your country\n/lang ar — set your language\n/help — this menu\n/alert gold above 3000 — one-shot price alert · /alerts — your alerts · /unalert 3 — remove an alert\n/localalert sa petrol95 — alert when a local price changes (fuel, gold board) · /localalert eg bar10g above 70000 — bar estimate threshold · /localalerts — your local alerts\n\nYou can also just type an asset name, e.g. <i>bitcoin</i>.\n/menu — browse every asset by category",
     unavailable: "⏳ That price is not available right now — please try again in a few minutes.",
     unknown: "I couldn't find “{q}”. Try /price gold, /price bitcoin or /price copper.",
     usage: "Usage: /price &lt;asset&gt; [country] — e.g. /price gold eg",
@@ -134,6 +136,15 @@ const UI = {
     alert_fired_above: "🔔 <b>Price alert</b> — {name} rose above your target ({label}).",
     alert_fired_below: "🔔 <b>Price alert</b> — {name} fell below your target ({label}).",
     alert_once: "This alert will not repeat.",
+    local_usage: "Usage: /localalert &lt;country&gt; petrol95|diesel|gold — message me on every published change, e.g. /localalert sa petrol95. Threshold form: /localalert eg gold above 7000, or a bar estimate: /localalert eg bar10g above 70000 (estimates need a threshold).",
+    local_unavailable: "⏳ Local price alerts are not available right now — please try again later.",
+    local_no_data: "⏳ I have no shipped local price for that country/series yet, so I can't watch it honestly. Try another country or series.",
+    local_created_change: "🔔 Watching <b>{name}</b> ({cc}) — now {current}. I'll message you here whenever the published price changes.",
+    local_created_threshold: "🔔 Alert set: <b>{name}</b> ({cc}) {dir} {target} — now {current}. It fires once.",
+    local_list_title: "🔔 <b>Your local price alerts</b>",
+    local_list_empty: "You have no local price alerts. Create one: /localalert sa petrol95",
+    local_list_hint: "Remove one: /unlocalalert &lt;number&gt;",
+    local_on_change: "on change",
     country_set: "✅ Your country is set to {country}. Prices will show in {cur}.",
     country_unknown: "I don't know that country yet. Try a two-letter code like eg, sa, ae, tr, in.",
     lang_set: "✅ Language set.",
@@ -144,7 +155,7 @@ const UI = {
     menu_back: "« Categories", menu_refresh: "🔄 Refresh", menu_open_site: "🌐 Open on site",
   },
   ar: {
-    help: "👋 أهلاً بك في <b>رادار الأسعار</b> — أسعار مباشرة للذهب والفضة والمعادن والعملات الرقمية والفوركس في 219 دولة.\n\n<b>الأوامر</b>\n/price gold — أي أصل (مثال: /price bitcoin أو /price copper eg)\n/gold [الدولة] — الذهب بالعيارات، مثال: /gold sa\n/silver [الدولة]\n/country eg — تعيين دولتك\n/lang ar — تعيين اللغة\n/help — هذه القائمة\n/alert gold above 3000 — تنبيه سعر لمرة واحدة · /alerts — تنبيهاتك · /unalert 3 — حذف تنبيه\n\nويمكنك كتابة اسم الأصل مباشرة، مثل <i>bitcoin</i>.\n/menu — تصفح كل الأصول حسب الفئة",
+    help: "👋 أهلاً بك في <b>رادار الأسعار</b> — أسعار مباشرة للذهب والفضة والمعادن والعملات الرقمية والفوركس في 219 دولة.\n\n<b>الأوامر</b>\n/price gold — أي أصل (مثال: /price bitcoin أو /price copper eg)\n/gold [الدولة] — الذهب بالعيارات، مثال: /gold sa\n/silver [الدولة]\n/country eg — تعيين دولتك\n/lang ar — تعيين اللغة\n/help — هذه القائمة\n/alert gold above 3000 — تنبيه سعر لمرة واحدة · /alerts — تنبيهاتك · /unalert 3 — حذف تنبيه\n/localalert sa petrol95 — تنبيه عند تغيّر سعر محلي (وقود، لوحة ذهب) · /localalert eg bar10g above 70000 — حدّ لسبيكة تقديرية · /localalerts — تنبيهاتك المحلية\n\nويمكنك كتابة اسم الأصل مباشرة، مثل <i>bitcoin</i>.\n/menu — تصفح كل الأصول حسب الفئة",
     unavailable: "⏳ هذا السعر غير متاح الآن — حاول مرة أخرى بعد دقائق.",
     unknown: "لم أجد «{q}». جرّب /price gold أو /price bitcoin أو /price copper.",
     usage: "الاستخدام: /price &lt;الأصل&gt; [الدولة] — مثال: /price gold eg",
@@ -163,6 +174,15 @@ const UI = {
     alert_fired_above: "🔔 <b>تنبيه سعر</b> — ارتفع {name} فوق هدفك ({label}).",
     alert_fired_below: "🔔 <b>تنبيه سعر</b> — انخفض {name} تحت هدفك ({label}).",
     alert_once: "لن يتكرر هذا التنبيه.",
+    local_usage: "الاستخدام: /localalert &lt;الدولة&gt; petrol95|diesel|gold — أرسل لك عند كل تغيّر منشور، مثال: /localalert sa petrol95. صيغة الحدّ: /localalert eg gold above 7000، أو سبيكة تقديرية: /localalert eg bar10g above 70000 (التقديري يحتاج حدًّا).",
+    local_unavailable: "⏳ تنبيهات الأسعار المحلية غير متاحة الآن — حاول مرة أخرى لاحقًا.",
+    local_no_data: "⏳ لا يوجد لديّ سعر محلي منشور لهذه الدولة/السلسلة بعد، فلا أستطيع مراقبتها بصدق. جرّب دولة أو سلسلة أخرى.",
+    local_created_change: "🔔 أراقب <b>{name}</b> ({cc}) — الآن {current}. سأرسل لك هنا عند كل تغيّر في السعر المنشور.",
+    local_created_threshold: "🔔 تم إنشاء التنبيه: <b>{name}</b> ({cc}) {dir} {target} — الآن {current}. يعمل مرة واحدة فقط.",
+    local_list_title: "🔔 <b>تنبيهاتك المحلية</b>",
+    local_list_empty: "ليس لديك تنبيهات محلية. أنشئ واحدًا: /localalert sa petrol95",
+    local_list_hint: "لحذف واحد: /unlocalalert &lt;الرقم&gt;",
+    local_on_change: "عند التغيّر",
     country_set: "✅ دولتك الآن {country} — ستظهر الأسعار بـ{cur}.",
     country_unknown: "لا أعرف هذه الدولة بعد. جرّب رمزًا من حرفين مثل eg أو sa أو ae أو tr أو in.",
     lang_set: "✅ تم تعيين اللغة.",
@@ -303,7 +323,7 @@ export function parseCommand(text) {
     const parts = raw.slice(1).split(/\s+/);
     cmd = (parts.shift() || "").toLowerCase().split("@")[0];
     rest = parts.join(" ");
-    if (["start", "help", "country", "lang", "menu", "alert", "alerts", "unalert"].includes(cmd)) return { cmd, query: rest.trim(), cc: null };
+    if (["start", "help", "country", "lang", "menu", "alert", "alerts", "unalert", "localalert", "localalerts", "unlocalalert"].includes(cmd)) return { cmd, query: rest.trim(), cc: null };
     if (cmd === "gold" || cmd === "silver") {
       return { cmd: "price", query: cmd, cc: resolveCountry(rest.trim().split(/\s+/)[0]) };
     }
@@ -398,6 +418,169 @@ export function alertCrossed(dir, target, price) {
   const p = Number(price);
   if (!Number.isFinite(p) || !(target > 0)) return false;
   return dir === "above" ? p >= target : dir === "below" ? p <= target : false;
+}
+
+// ---------- local-price alerts (/localalert) ----------
+// Country-local series the global /alert cannot express, read from the SAME
+// shipped rows the site renders — never invented:
+//   petrol95 / diesel  web/src/data/costs.json + costs-extra/<CC>.json +
+//                      costs-manual.json fuel rows (site precedence, via
+//                      local-history.js collectObservations)
+//   goldboard          web/src/data/gold-premium/<CC>.json board gram price
+//                      (highest karat sell row; per tola where the board
+//                      declares quotedUnit "tola" — never silently converted)
+//   bar<grams>g        ESTIMATE: live spot gram x FX x (1 + barPremiumPct)
+//                      from web/src/data/retail/<CC>.json (local-data.js
+//                      loadLocalCountry); always labelled estimate.
+// The backend ships the whole repo (local-data.js / local-history.js already
+// read these trees at runtime in production), so no snapshot import is
+// needed: a refreshed local row arrives with the deploy that merges it, and
+// the checker below sees it on its next cycle.
+// Two modes, because local prices move on different clocks: CHANGE mode
+// (no direction/amount) is a recurring subscription that fires once per
+// published value change — fuel/board rows change rarely, so the stored
+// last_value is the dedupe key and an unchanged row never re-fires.
+// THRESHOLD mode (above|below <amount>, in the series' own currency/unit)
+// keeps the twins' one-shot semantics. Bar estimates move with spot every
+// cycle, so change mode is refused for them — threshold only.
+export const LOCAL_SERIES_ALIASES = {
+  petrol95: "petrol95", petrol: "petrol95", gasoline: "petrol95", "بنزين": "petrol95", "بنزين95": "petrol95",
+  diesel: "diesel", "ديزل": "diesel", "سولار": "diesel",
+  goldboard: "goldboard", gold: "goldboard", board: "goldboard", "ذهب": "goldboard", "الذهب": "goldboard",
+};
+const LOCAL_SERIES_NAMES = {
+  petrol95: { en: "Petrol 95", ar: "بنزين 95" },
+  diesel: { en: "Diesel", ar: "الديزل" },
+  goldboard: { en: "Gold board gram", ar: "جرام الذهب (لوحة السوق)" },
+  bar: { en: "Gold bar", ar: "سبيكة ذهب" },
+};
+export const localSeriesName = (series, grams, lang) => {
+  const base = (LOCAL_SERIES_NAMES[series] || LOCAL_SERIES_NAMES.bar)[lang === "ar" ? "ar" : "en"];
+  return series === "bar" ? `${base} ${grams}g` : base;
+};
+
+// "/localalert sa petrol95" / "/localalert eg gold above 7000" /
+// "/localalert eg bar10g below 69000" -> { cc, series, grams, dir, amount,
+// mode }. cc is any two-letter code or known alias (validated against the
+// shipped data by the caller — local coverage is wider than TG_COUNTRIES);
+// the amount is the LAST numeric token, Arabic-Indic digits normalised,
+// exactly like parseAlertCommand. dir xor amount comes back mode "invalid".
+export function parseLocalAlertCommand(text) {
+  const norm = String(text || "").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+  const tokens = norm.trim().split(/\s+/).filter(Boolean);
+  let amountIdx = -1;
+  tokens.forEach((t, i) => { if (/^\$?\d[\d,]*(\.\d+)?$/.test(t)) amountIdx = i; });
+  let dir = null, cc = null, series = null, grams = null;
+  tokens.forEach((t, i) => {
+    if (i === amountIdx) return;
+    const low = t.toLowerCase();
+    const bar = /^bar(\d+(?:\.\d+)?)g?$/.exec(low) || /^سبيكة(\d+(?:\.\d+)?)g?$/.exec(low);
+    if (bar && !series) { series = "bar"; grams = Number(bar[1]); return; }
+    if (!dir && ALERT_DIRS[low]) { dir = ALERT_DIRS[low]; return; }
+    if (!series && LOCAL_SERIES_ALIASES[low]) { series = LOCAL_SERIES_ALIASES[low]; return; }
+    if (!series && LOCAL_SERIES_ALIASES[t]) { series = LOCAL_SERIES_ALIASES[t]; return; }
+    const r = resolveCountry(t) || (/^[a-z]{2}$/i.test(t) ? t.toUpperCase() : null);
+    if (r && !cc) { cc = r; return; }
+  });
+  const amount = amountIdx >= 0 ? Number(tokens[amountIdx].replace(/[$,]/g, "")) : null;
+  const okAmount = amount != null && Number.isFinite(amount) && amount > 0 ? amount : null;
+  const mode = dir && okAmount ? "threshold" : !dir && !okAmount ? "change" : "invalid";
+  return { cc, series, grams, dir, amount: okAmount, mode };
+}
+
+// collectObservations() rows -> Map "CC:series" -> current shipped value.
+// Only petrol95/diesel and the highest-karat board sell row are alertable;
+// tiers, buy rows and making ranges stay display/history data.
+export function buildLocalSnapshot(observations) {
+  const snap = new Map();
+  for (const o of observations || []) {
+    if (!o || !o.country || !Number.isFinite(Number(o.value))) continue;
+    if (o.series === "fuel" && (o.field === "petrol95" || o.field === "diesel")) {
+      snap.set(`${o.country}:${o.field}`, { cc: o.country, series: o.field, value: Number(o.value), cur: o.currency, unit: "litre", date: o.effectiveDate, src: o.sourceName || null, dedupeKey: o.dedupeKey || null });
+    } else if (o.series === "gold_board") {
+      const m = /^karat(\d+)_sell$/.exec(o.field || "");
+      if (!m) continue;
+      const karat = Number(m[1]), key = `${o.country}:goldboard`, prev = snap.get(key);
+      if (!prev || karat > prev.karat) {
+        snap.set(key, { cc: o.country, series: "goldboard", value: Number(o.value), cur: o.currency, unit: o.unit || "gram", karat, date: o.effectiveDate, src: o.sourceName || null, dedupeKey: o.dedupeKey || null });
+      }
+    }
+  }
+  return snap;
+}
+
+// Bar-factor estimate for one size, or null when any input is missing (no
+// researched factor for that size, no spot, no FX rate) — never a guess.
+// retail is a loadLocalCountry() row; rate is local currency per USD.
+export function localBarEstimate({ retail, goldOzUsd, rate, grams, cur }) {
+  const factor = retail?.gold?.barPremiumPct?.[`${grams}g`];
+  const spot = Number(goldOzUsd), r = Number(rate), g = Number(grams);
+  if (factor == null || !Number.isFinite(Number(factor))) return null;
+  if (!(spot > 0) || !(r > 0) || !(g > 0) || !cur) return null;
+  return {
+    series: "bar", grams: g, estimate: true, factorPct: Number(factor),
+    value: (spot / OZ_G) * r * g * (1 + Number(factor) / 100),
+    cur, unit: "bar", verifiedAt: retail.verifiedAt || null, confidence: retail.confidence || null,
+  };
+}
+
+// Fire or not, purely. cur is the current value object (or null when the
+// shipped row / spot / FX is unavailable — a data gap is never a change).
+// Change mode compares exact published values (rounded to 6dp against float
+// noise) plus currency; threshold mode reuses the twins' crossing rule.
+export function localAlertDecision(sub, cur) {
+  if (!sub || !cur || !Number.isFinite(Number(cur.value))) return { fire: false, reason: "no-current-value" };
+  if (sub.mode === "threshold") {
+    return alertCrossed(sub.dir, Number(sub.target), cur.value)
+      ? { fire: true, reason: "threshold-crossed" } : { fire: false, reason: "threshold-not-crossed" };
+  }
+  if (sub.last_value == null || !Number.isFinite(Number(sub.last_value))) return { fire: false, reason: "no-baseline" };
+  const round6 = (v) => Math.round(Number(v) * 1e6) / 1e6;
+  if (sub.last_cur && cur.cur && sub.last_cur !== cur.cur) return { fire: true, reason: "currency-changed" };
+  return round6(cur.value) !== round6(sub.last_value)
+    ? { fire: true, reason: "value-changed" } : { fire: false, reason: "unchanged" };
+}
+
+const localUnitText = (cur, lang) =>
+  cur.unit === "litre" ? (lang === "ar" ? "/ لتر" : "/ litre")
+  : cur.unit === "tola" ? (lang === "ar" ? "/ تولة" : "/ tola")
+  : cur.series === "goldboard" ? (lang === "ar" ? "/ جرام" : "/ gram") : "";
+
+// Fired-message text (AR for ar chats, EN otherwise — the bot's DM pattern).
+// Observed rows carry their effective date; estimates carry the factor, its
+// verification date and the word estimate in both languages. The source
+// line names the Radar Price database, per the owner's source-display rule.
+export function buildLocalAlertText({ lang, cc, series, grams, mode, dir, target, prev, cur, site = SITE }) {
+  const ar = lang === "ar";
+  const entry = TG_COUNTRIES[cc];
+  const country = entry ? (ar ? entry[2] : entry[1]) : cc;
+  const name = localSeriesName(series, grams, lang);
+  const unit = localUnitText(cur, lang);
+  const nowLine = `${fmtNum(cur.value)} ${cur.cur}${unit ? ` ${unit}` : ""}${cur.karat ? ` · ${cur.karat}${ar ? " عيار" : "K"}` : ""}`;
+  const head = mode === "threshold"
+    ? (ar ? `🔔 <b>تنبيه سعر محلي</b> — ${esc(name)} (${esc(country)}) ${dir === "above" ? "تجاوز" : "انخفض دون"} ${fmtNum(Number(target))} ${cur.cur}.`
+          : `🔔 <b>Local price alert</b> — ${esc(name)} (${esc(country)}) ${dir === "above" ? "rose above" : "fell below"} ${fmtNum(Number(target))} ${cur.cur}.`)
+    : (ar ? `🔔 <b>تغيّر سعر محلي</b> — ${esc(name)} (${esc(country)}) تغيّر.`
+          : `🔔 <b>Local price changed</b> — ${esc(name)} (${esc(country)}) has changed.`);
+  const lines = [head, ar ? `السعر الآن: <b>${nowLine}</b>` : `Now: <b>${nowLine}</b>`];
+  if (mode === "change" && prev != null && Number.isFinite(Number(prev))) {
+    lines.push(ar ? `كان: ${fmtNum(Number(prev))} ${cur.cur}${unit ? ` ${unit}` : ""}` : `Was: ${fmtNum(Number(prev))} ${cur.cur}${unit ? ` ${unit}` : ""}`);
+  }
+  if (cur.estimate) {
+    lines.push(ar
+      ? `⚠️ سعر تقديري (ليس سعر بيع مؤكدًا): السعر العالمي × عامل السبيكة المحلي (+${fmtNum(cur.factorPct)}%${cur.verifiedAt ? `، تم التحقق ${cur.verifiedAt}` : ""}).`
+      : `⚠️ Estimate (not a confirmed selling price): global spot × local bar factor (+${fmtNum(cur.factorPct)}%${cur.verifiedAt ? `, verified ${cur.verifiedAt}` : ""}).`);
+  } else if (cur.date) {
+    lines.push(ar ? `ساري من: ${cur.date}` : `Effective: ${cur.date}`);
+  }
+  lines.push(ar ? "المصدر: قاعدة بيانات رادار الأسعار" : "Source: Radar Price database");
+  lines.push(mode === "threshold"
+    ? (ar ? "لن يتكرر هذا التنبيه." : "This alert will not repeat.")
+    : (ar ? "ستصلك رسالة عند كل تغيّر جديد. للإيقاف: /localalerts ثم /unlocalalert <الرقم>." : "You'll be messaged on every new change. To stop: /localalerts then /unlocalalert <number>."));
+  const path = series === "petrol95" || series === "diesel"
+    ? `/${ar ? "ar" : "en"}/${String(cc).toLowerCase()}/costs/`
+    : `/${ar ? "ar" : "en"}/${String(cc).toLowerCase()}/gold/`;
+  return { text: lines.join("\n"), url: site + path };
 }
 
 // ---------- price replies ----------
@@ -700,7 +883,7 @@ export function mountTelegram(deps) {
   // Optional clock override (used by the fixture tests); production
   // callers omit it and get the real clock.
   const nowFn = typeof deps.now === "function" ? deps.now : () => new Date();
-  const noop = { checkBrief: async () => {}, postDailyBrief: async () => false, checkWeekly: async () => {}, postWeeklyReport: async () => false, checkTgAlerts: async () => {} };
+  const noop = { checkBrief: async () => {}, postDailyBrief: async () => false, checkWeekly: async () => {}, postWeeklyReport: async () => false, checkTgAlerts: async () => {}, checkLocalAlerts: async () => {} };
   if (!TOKEN) {
     console.log("telegram bot: TELEGRAM_BOT_TOKEN not set — bot disabled (feature dark)");
     app.post("/api/telegram/webhook", (req, res) => res.status(404).json({ error: "not found" }));
@@ -778,6 +961,130 @@ export function mountTelegram(deps) {
     await send(chatId, ui.alert_created.replace("{name}", esc(meta.name)).replace("{dir}", pa.dir === "above" ? ui.alert_above : ui.alert_below).replace("{label}", esc(rt.label)));
   }
 
+// Local-price alerts (/localalert, /localalerts, /unlocalalert). Storage
+  // is injected (deps.tgLocalAlerts -> db.js tg_local_alerts); without it
+  // the commands reply "unavailable" and the checker no-ops — dark, like
+  // every other alert twin. The shipped-row snapshot is cached 30 minutes:
+  // local rows only change when a deploy merges a refreshed file, and the
+  // bar estimate recomputes from live spot/FX on every cycle regardless.
+  const localStore = deps.tgLocalAlerts || null;
+  let localSnap = { at: 0, map: null };
+  function localSnapshot() {
+    if (localSnap.map && Date.now() - localSnap.at < 30 * 60 * 1000) return localSnap.map;
+    let observations = [];
+    try { observations = (typeof deps.localObservations === "function" ? deps.localObservations() : collectObservations().observations) || []; }
+    catch (e) { console.error("telegram local snapshot error", e.message || e); }
+    localSnap = { at: Date.now(), map: buildLocalSnapshot(observations) };
+    return localSnap.map;
+  }
+  async function localCurrent({ cc, series, grams }, overview, rates) {
+    if (series !== "bar") return localSnapshot().get(`${cc}:${series}`) || null;
+    const entry = TG_COUNTRIES[cc];
+    if (!entry) return null; // no currency mapping -> no honest estimate
+    let retail = null;
+    try { retail = typeof deps.localRetail === "function" ? deps.localRetail(cc) : loadLocalCountry(cc); } catch { retail = null; }
+    return localBarEstimate({ retail, goldOzUsd: overview?.items?.GOLD?.price, rate: rates?.[entry[0]], grams, cur: entry[0] });
+  }
+  const localUi = (ui, key) => ui[key] || UI.en[key];
+  async function handleLocalAlertCommand(parsed, chatId, prefs, lang, ui) {
+    if (!localStore) { await send(chatId, localUi(ui, "local_unavailable")); return; }
+    if (parsed.cmd === "localalerts") {
+      let rows = [];
+      try { rows = await localStore.list(chatId); } catch (e) { console.error("telegram local alerts list error", e.message || e); }
+      if (!rows.length) { await send(chatId, localUi(ui, "local_list_empty")); return; }
+      const lines = [localUi(ui, "local_list_title")];
+      for (const a of rows) {
+        const name = localSeriesName(a.series, a.grams, lang);
+        const what = a.mode === "threshold"
+          ? `${a.dir === "above" ? ui.alert_above : ui.alert_below} ${fmtNum(Number(a.target))} ${a.last_cur || ""}`
+          : localUi(ui, "local_on_change");
+        lines.push(`#${a.id} · ${esc(name)} · ${esc(a.cc)} · ${esc(what)}`);
+      }
+      lines.push(localUi(ui, "local_list_hint"));
+      await send(chatId, lines.join("\n"));
+      return;
+    }
+    if (parsed.cmd === "unlocalalert") {
+      const id = Number(String(parsed.query).trim());
+      let n = 0;
+      if (Number.isInteger(id) && id > 0) {
+        try { n = await localStore.remove(id, chatId); } catch (e) { console.error("telegram local alert delete error", e.message || e); }
+      }
+      await send(chatId, n ? ui.alert_deleted.replace("{id}", String(id)) : ui.alert_not_found);
+      return;
+    }
+    // create
+    const pa = parseLocalAlertCommand(parsed.query);
+    const cc = pa.cc || prefs.cc || null;
+    if (!cc || !pa.series || pa.mode === "invalid" || (pa.series === "bar" && pa.mode !== "threshold")) {
+      await send(chatId, localUi(ui, "local_usage")); return;
+    }
+    let overview = null;
+    if (pa.series === "bar") { try { overview = await getOverview(); } catch { overview = null; } }
+    const cur = await localCurrent({ cc, series: pa.series, grams: pa.grams }, overview, getRates()?.rates || {});
+    if (!cur) { await send(chatId, localUi(ui, "local_no_data")); return; }
+    let count = 0;
+    try { count = await localStore.count(chatId); } catch (e) { console.error("telegram local alerts count error", e.message || e); }
+    if (count >= TG_ALERT_LIMIT) { await send(chatId, ui.alert_limit); return; }
+    let added = false;
+    try {
+      added = await localStore.add({ chatId, cc, series: pa.series, grams: pa.grams, mode: pa.mode, dir: pa.dir, target: pa.amount, lang, lastValue: cur.value, lastCur: cur.cur });
+    } catch (e) { console.error("telegram local alert create error", e.message || e); }
+    if (!added) { await send(chatId, localUi(ui, "local_unavailable")); return; }
+    const name = localSeriesName(pa.series, pa.grams, lang);
+    const unit = localUnitText(cur, lang);
+    const curText = `${fmtNum(cur.value)} ${cur.cur}${unit ? ` ${unit}` : ""}${cur.estimate ? (lang === "ar" ? " (تقديري)" : " (estimate)") : ""}`;
+    const tpl = pa.mode === "threshold" ? localUi(ui, "local_created_threshold") : localUi(ui, "local_created_change");
+    await send(chatId, tpl.replace("{name}", esc(name)).replace("{cc}", cc)
+      .replace("{dir}", pa.dir === "above" ? ui.alert_above : ui.alert_below)
+      .replace("{target}", pa.amount != null ? `${fmtNum(pa.amount)} ${cur.cur}` : "")
+      .replace("{current}", curText));
+  }
+
+  // Local-alert checker: rides the same 5-minute cycle (server.js calls
+  // checkLocalAlerts beside checkTgAlerts). A change subscription fires
+  // once per published value and its baseline advances only after a
+  // successful send, so retries never duplicate and an unchanged row never
+  // re-fires; a threshold alert deactivates on fire (twin semantics). A
+  // blocked chat retires the subscription, as in checkTgAlerts.
+  const localAlertAttempts = new Map();
+  async function checkLocalAlerts() {
+    if (!localStore) return;
+    let list; try { list = await localStore.active(); } catch { return; }
+    if (!list.length) return;
+    let overview = null;
+    if (list.some((a) => a.series === "bar")) {
+      try { overview = await getOverview(); } catch { overview = null; }
+    }
+    const rates = getRates()?.rates || {};
+    for (const a of list) {
+      const cur = await localCurrent(a, overview, rates);
+      const decision = localAlertDecision(a, cur);
+      if (!decision.fire) continue;
+      if ((localAlertAttempts.get(a.id) || 0) >= 10) continue;
+      const lang = a.lang || "en";
+      const { text, url } = buildLocalAlertText({ lang, cc: a.cc, series: a.series, grams: a.grams, mode: a.mode, dir: a.dir, target: a.target, prev: a.last_value, cur });
+      try {
+        await tgApi("sendMessage", {
+          chat_id: Number(a.chat_id), text, parse_mode: "HTML", disable_web_page_preview: false,
+          reply_markup: { inline_keyboard: [[{ text: uiFor(lang).open_page, url }]] },
+        });
+        localAlertAttempts.delete(a.id);
+        await localStore.markSent(a.id, cur.value, cur.cur, a.mode === "threshold").catch(() => {});
+      } catch (e) {
+        const m = String(e?.message || e);
+        if (/forbidden|blocked|chat not found/i.test(m)) {
+          localAlertAttempts.delete(a.id);
+          await localStore.retire(a.id).catch(() => {});
+          console.error("telegram local alert retired (chat unreachable)", a.id, m);
+        } else {
+          localAlertAttempts.set(a.id, (localAlertAttempts.get(a.id) || 0) + 1);
+          console.error("telegram local alert send error", a.id, m);
+        }
+      }
+    }
+  }
+
   async function handleUpdate(update) {
     const msg = update?.message;
     if (!msg || !msg.chat || msg.chat.id == null) return;
@@ -824,6 +1131,10 @@ export function mountTelegram(deps) {
     }
     if (parsed.cmd === "alert" || parsed.cmd === "alerts" || parsed.cmd === "unalert") {
       await handleAlertCommand(parsed, chatId, prefs, lang, ui);
+      return;
+    }
+    if (parsed.cmd === "localalert" || parsed.cmd === "localalerts" || parsed.cmd === "unlocalalert") {
+      await handleLocalAlertCommand(parsed, chatId, prefs, lang, ui);
       return;
     }
     if (parsed.cmd === "unknown") { await send(chatId, ui.help); return; }
@@ -1058,5 +1369,5 @@ export function mountTelegram(deps) {
     } catch (e) { console.error("telegram bot: webhook registration failed:", e.message || e); }
   })();
 
-  return { checkBrief, postDailyBrief, checkWeekly, postWeeklyReport, checkTgAlerts };
+  return { checkBrief, postDailyBrief, checkWeekly, postWeeklyReport, checkTgAlerts, checkLocalAlerts };
 }
