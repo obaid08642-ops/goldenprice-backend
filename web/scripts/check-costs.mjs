@@ -5,7 +5,7 @@
 // evidence bundle (official https source + named body + verbatim quote + in-window date), which is
 // always enforced in full:
 //  1) Denomination evidence: a fuel row may declare "subunit": 1000 when its official source prints
-//     prices only in the currency subunit (KWD/JOD fils, OMR baisa; 1000 per unit). The quote may
+//     prices only in the currency subunit (KWD/JOD/BHD fils, OMR baisa, TND millimes; 1000 per unit). The quote may
 //     then evidence a value with the printed subunit figure (exact x1000, standalone number next to
 //     the subunit name) instead of the decimal form. Any other subunit value is rejected.
 //  2) Sub-floor administered prices: a fuel value whose USD conversion falls at/below the 0.05
@@ -24,7 +24,7 @@ const errs = []; const now = Date.now();
 const numIn = (q, v) => { const f = [String(v), Number(v).toFixed(1), Number(v).toFixed(2), Number(v).toFixed(3), Number(v).toLocaleString("en"), String(v).replace(".", ",")]; return f.some((x) => q.includes(x)); };
 // denomination evidence (allowance 1 above): the printed subunit figure must be a standalone number
 // in the quote, accompanied by the subunit name for the row's currency
-const SUBUNIT_WORD = { KWD: ["fils"], JOD: ["fils"], OMR: ["baisa", "bzs"], BHD: ["fils"] };
+const SUBUNIT_WORD = { KWD: ["fils"], JOD: ["fils"], OMR: ["baisa", "bzs"], BHD: ["fils"], TND: ["millimes"] };
 const denomIn = (q, v, x) => { if (x.subunit !== 1000) return false; const words = SUBUNIT_WORD[x.cur]; if (!words) return false; const n = v * 1000; if (Math.abs(n - Math.round(n)) > 1e-9) return false; const num = new RegExp(`(^|[^0-9])${Math.round(n)}([^0-9]|$)`); return num.test(q) && words.some((w) => new RegExp(`\\b${w}\\b`, "i").test(q)); };
 const days = (d) => (now - new Date(d).getTime()) / 864e5;
 for (const [cc, e] of Object.entries(data)) {
