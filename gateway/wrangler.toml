@@ -1,0 +1,37 @@
+# Radar Price API gateway. Deploy steps (Arabic, owner-gated): DEPLOY-AR.md
+name = "radarprice-api-gateway"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+# Only /v1/* goes through the gateway; the rest of api.radarprice.org
+# keeps hitting the origin directly. Rollback = delete this route.
+routes = [
+  { pattern = "api.radarprice.org/v1/*", zone_name = "radarprice.org" },
+]
+
+[vars]
+# Origin host (internal only; never appears in client payloads).
+ORIGIN_URL = "https://goldenprice-backend.onrender.com"
+SNAPSHOT_TTL_SEC = "60"
+
+# Key directory. Create with: npx wrangler kv namespace create KEYS
+# then paste the returned id here.
+[[kv_namespaces]]
+binding = "KEYS"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# Exact per-key rate-limit/credit counters (SQLite-backed = free tier).
+[[durable_objects.bindings]]
+name = "LIMITER"
+class_name = "KeyLimiter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["KeyLimiter"]
+
+# Key-directory sync every 5 minutes (diff-only KV writes).
+[triggers]
+crons = ["*/5 * * * *"]
+
+# Secret (never in this file):  npx wrangler secret put GATEWAY_SECRET
+# Same value must be set as GATEWAY_SECRET on the backend host.
