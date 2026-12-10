@@ -10,7 +10,14 @@
 //     anything but that label, or
 //   - a "local price" caption appears in the hero without a verified
 //     local-fuel block (data-local-fuel, fed by the costs track) — the
-//     local caption may only ever ride on the verified local price.
+//     local caption may only ever ride on the verified local price, or
+//   - a verified local-fuel block (data-local-fuel) appears on any asset
+//     other than gasoline (petrol95) / heating-oil (kerosene), the two
+//     slug->field promotions render.ts performs, or without its local
+//     caption; and at least one built page of each of those two assets
+//     must carry the block (the promotion is exercised, not dead code —
+//     gasoline via the costs track generally, heating-oil via Jordan
+//     kerosene / EU heating gas oil).
 // The covered set is read from catalog.js itself, so an asset is covered
 // the day it is classified. Usage (from web/):
 //   node scripts/check-administered.mjs [distDir]
@@ -52,6 +59,8 @@ const heroOf = (html) => {
 
 let pages = 0;
 const seen = new Set();
+const LOCAL_FUEL_SLUGS = ["gasoline", "heating-oil"];
+const seenLocal = new Set();
 const walk = (dir) => {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
@@ -81,9 +90,15 @@ const walk = (dir) => {
     // A local-price caption may only ever ride on the verified
     // local-fuel block.
     if (hero.includes(`<span class="plabel loc">${L.local}</span>`) && !hero.includes("data-local-fuel")) fail(rel, "local-price caption present without a verified local-fuel block");
+    if (hero.includes("data-local-fuel")) {
+      if (!LOCAL_FUEL_SLUGS.includes(slug)) fail(rel, `verified local-fuel block on "${slug}" — only gasoline/heating-oil promote a local fuel price`);
+      else seenLocal.add(slug);
+      if (!hero.includes(`<span class="plabel loc">${L.local}</span>`)) fail(rel, "verified local-fuel block without its local-price caption");
+    }
   }
 };
 walk(DIST);
 for (const s of ADMIN) if (!seen.has(s)) fail(s, "no built country pages found — gate not exercised for this asset");
+for (const s of LOCAL_FUEL_SLUGS) if (ADMIN.includes(s) && !seenLocal.has(s)) fail(s, "no built country page carries the verified local-fuel block — local promotion not exercised");
 console.log(errs.length ? "FAIL\n" + errs.join("\n") : `OK (${pages} administered/benchmark-asset country pages, assets: ${ADMIN.join(", ")})`);
 process.exit(errs.length ? 1 : 0);

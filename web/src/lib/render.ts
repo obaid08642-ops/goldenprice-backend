@@ -94,15 +94,22 @@ export function renderHero(c: Ctx) {
   // local price. Unlike administered assets it keeps the USD globox: the
   // benchmark in USD beside its conversion is exactly the honest pair.
   const benchmark = asset.pricing === "benchmark";
-  const fuelRow = administered && asset.slug === "gasoline" ? c.fuel : null;
+  // Local-fuel promotion parity: gasoline promotes the verified petrol95
+  // price, heating-oil the verified kerosene/heating-gas-oil price (EU
+  // Weekly Oil Bulletin heating gas oil via fetch-costs.py, Jordan
+  // kerosene via costs-extra). Per-country conditional: no field, no
+  // local block, benchmark labelling stands.
+  const fuelField = administered ? ({ gasoline: "petrol95", "heating-oil": "kerosene" } as const)[asset.slug as "gasoline" | "heating-oil"] : undefined;
+  const fuelRow = fuelField ? c.fuel : null;
+  const localVal = fuelRow && fuelField ? fuelRow[fuelField] : null;
   let localFuelHtml = "";
-  if (fuelRow?.petrol95 != null) {
-    // costs petrol95 is per litre in the row's own currency. Convert to the
+  if (fuelRow && localVal != null) {
+    // costs fuel values are per litre in the row's own currency. Convert to the
     // page currency (the costs.astro conv), then express it per the
     // catalog's canonical fuel unit (US gallon = 3.785411784 litres, the
     // constant the unit converter uses) so perUnit() reaches the selected
     // unit exactly through the Phase A litre/gallon unit factors.
-    const perLitre = (fuelRow.petrol95 / (c.data.rates[fuelRow.cur] ?? NaN)) * rateOf(c);
+    const perLitre = (localVal / (c.data.rates[fuelRow.cur] ?? NaN)) * rateOf(c);
     const v = perUnit(asset, perLitre * 3.785411784, unit);
     if (Number.isFinite(v)) {
       localFuelHtml = `<div class="pwrap lfuel" data-local-fuel><div class="p n">${fmt(lang, v)}<small>${curLabel(c)}</small></div><span class="plabel loc">${t(lang, "local_price")}</span><div class="k small lsrc">${t(lang, "costs_asof", { date: fuelRow.date })} · ${t(lang, "costs_source", { src: fuelRow.src })}</div></div>`;

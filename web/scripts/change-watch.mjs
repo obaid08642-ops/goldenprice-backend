@@ -63,6 +63,10 @@ export function loadAll(root = ".") {
   return { registry, manual, data, extra, auto };
 }
 
+const printedNumbers = (q) => { const toks = q.match(/(?<![0-9])[0-9]{1,3}(?:[ \u00a0\u202f.,][0-9]{3})+(?:[.,][0-9]{1,2})?(?![0-9])|(?<![0-9])[0-9]+(?:[.,][0-9]+)?(?![0-9])/g) || []; const out = []; for (const t of toks) { const s = t.replace(/[ \u00a0\u202f]/g, ""); out.push(Number(s.replace(",", "."))); if (/^[0-9]{1,3}([.,][0-9]{3})+$/.test(s)) out.push(Number(s.replace(/[.,]/g, ""))); } return out; };
+const GALLON_LITRES = { us_gallon: 3.785411784, imperial_gallon: 4.54609 };
+const gallonIn = (q, v, x) => { const litres = GALLON_LITRES[x.quoted_unit]; if (!litres) return false; const word = x.quoted_unit === "imperial_gallon" ? /(?<![A-Za-zÀ-ÿ])(gallons?|IG)(?![A-Za-zÀ-ÿ])/ : /(?<![A-Za-zÀ-ÿ])(gal[oó]n(es)?|gallons?)(?![A-Za-zÀ-ÿ])/i; if (!word.test(q)) return false; const dec = String(v).includes(".") ? String(v).split(".")[1].length : 0; const tol = 0.5 * 10 ** -dec + 1e-9; return printedNumbers(q).some((n) => Math.abs(n / litres - v) <= tol); };
+const canIn = (q, v, x) => { if (x.quoted_unit !== "can_20l") return false; if (!/(20[-\s]?(liter|litre)[-\s]can|20\s*لتر)/i.test(q)) return false; return printedNumbers(q).some((n) => Math.abs(n / 20 - v) < 1e-9); };
 const numIn = (q, v) => [String(v), Number(v).toFixed(1), Number(v).toFixed(2), Number(v).toFixed(3),
   Number(v).toLocaleString("en"), String(v).replace(".", ",")].some((x) => q.includes(x));
 const denomIn = (q, v, x) => {
@@ -77,8 +81,10 @@ export function validateBundle(cc, x, fx, today) {
   const errs = [];
   if (!/^https:\/\//.test(x.url || "") || BLOCK.test(x.url)) errs.push(`${cc}: url must be an official https page: ${x.url}`);
   if (typeof x.quote !== "string" || x.quote.length < 20) errs.push(`${cc}: quote (verbatim, 20+ chars) is required`);
-  else for (const f of ["petrol95", "diesel", "lpg"]) if (x[f] != null && !numIn(x.quote, x[f]) && !denomIn(x.quote, x[f], x))
-    errs.push(`${cc}: the quote does not contain the number ${x[f]}`);
+  else for (const f of ["petrol95", "diesel", "lpg", "kerosene"]) { if (x[f] == null) continue; const q = f === "kerosene" && x.quote_kerosene != null ? x.quote_kerosene : x.quote; if (typeof q !== "string" || q.length < 20 || (!numIn(q, x[f]) && !denomIn(q, x[f], x) && !gallonIn(q, x[f], x) && !canIn(q, x[f], x))) errs.push(`${cc}: the quote does not contain the number ${x[f]}`); }
+  if (x.quote_kerosene != null && x.kerosene == null) errs.push(`${cc}: quote_kerosene declared without a kerosene value`);
+  if (x.quote_kerosene_url != null && (!/^https:\/\//.test(x.quote_kerosene_url) || BLOCK.test(x.quote_kerosene_url))) errs.push(`${cc}: quote_kerosene_url must be an official https page: ${x.quote_kerosene_url}`);
+  if (x.quoted_unit != null && !GALLON_LITRES[x.quoted_unit] && x.quoted_unit !== "can_20l") errs.push(`${cc}: bad quoted_unit ${x.quoted_unit}`);
   if (!x.src || BLOCK.test(x.src) || /\b(report|reports|reported|news|wire|according to)\b/i.test(x.src))
     errs.push(`${cc}: src must name the official body, not a report about it`);
   const age = (today - parseDate(x.date)) / 864e5;
@@ -87,7 +93,7 @@ export function validateBundle(cc, x, fx, today) {
   if (x.subunit != null && x.subunit !== 1000) errs.push(`${cc}: subunit must be 1000 when declared`);
   if (x.floor_exception != null && x.floor_exception !== "administered") errs.push(`${cc}: bad floor_exception`);
   if (!fx) errs.push(`${cc}: FX unavailable, plausibility unverified`);
-  else for (const f of ["petrol95", "diesel", "lpg"]) if (x[f] != null) {
+  else for (const f of ["petrol95", "diesel", "lpg", "kerosene"]) if (x[f] != null) {
     const rate = x.cur === "USD" ? 1 : fx.rates[x.cur];
     if (!rate) { errs.push(`${cc}: unknown currency ${x.cur}`); break; }
     const u = x[f] / rate;
