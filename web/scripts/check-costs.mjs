@@ -21,7 +21,9 @@ const fx = process.env.FX_JSON ? JSON.parse(fs.readFileSync(process.env.FX_JSON,
 const usd = (v, cur) => v / (cur === "USD" ? 1 : fx.rates[cur]);
 const errs = []; const now = Date.now();
 // every figure must carry the verbatim sentence it was read from, and that sentence must contain the number
-const numIn = (q, v) => { const f = [String(v), Number(v).toFixed(1), Number(v).toFixed(2), Number(v).toFixed(3), Number(v).toLocaleString("en"), String(v).replace(".", ",")]; return f.some((x) => q.includes(x)); };
+// dot-thousands (Spanish official printing, e.g. Paraguay "G. 8.690") is accepted only for
+// integer values >= 1000, where the dot cannot be a decimal separator for the stored figure
+const numIn = (q, v) => { const f = [String(v), Number(v).toFixed(1), Number(v).toFixed(2), Number(v).toFixed(3), Number(v).toLocaleString("en"), String(v).replace(".", ",")]; if (Number.isInteger(v) && v >= 1000) f.push(v.toLocaleString("de-DE")); return f.some((x) => q.includes(x)); };
 // denomination evidence (allowance 1 above): the printed subunit figure must be a standalone number
 // in the quote, accompanied by the subunit name for the row's currency
 const SUBUNIT_WORD = { KWD: ["fils"], JOD: ["fils"], OMR: ["baisa", "bzs"], BHD: ["fils"] };
