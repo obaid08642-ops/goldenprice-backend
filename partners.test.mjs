@@ -1,6 +1,6 @@
 // node partners.test.mjs — partner config safety tests.
 import assert from "node:assert";
-import { defaultPartnerConfig, sanitizePartnerConfig, publicPartnerConfig, partnerPageType } from "./partners.js";
+import { defaultPartnerConfig, sanitizePartnerConfig, publicPartnerConfig, partnerPageType, PARTNER_REGISTRY } from "./partners.js";
 
 // Ships with TradingView ON (owner affiliate link), everything else OFF.
 const defPub = publicPartnerConfig(defaultPartnerConfig());
@@ -50,5 +50,26 @@ assert.equal(partnerPageType({ sym: "BTC", kind: "crypto" }), "crypto");
 assert.equal(partnerPageType({ sym: "EURUSD", kind: "forex" }), "fx");
 assert.equal(partnerPageType({ sym: "AAPL", kind: "stock" }), "stock");
 assert.equal(partnerPageType({ sym: "WTI", kind: "energy" }), "tradable");
+
+// Copy upgrade: every partner carries encouraging title/body/CTA in ar+en,
+// the «اضغط هنا / Click here» call to action, and NO discount/profit claim
+// (TradingView $15 next-plan benefit exists but Rule 1.10 bars advertising
+// discounts without written authorisation — see partners.js header).
+for (const p of PARTNER_REGISTRY) {
+  for (const k of ["titleEn", "titleAr", "bodyEn", "bodyAr", "ctaEn", "ctaAr"]) assert.ok(p[k]?.trim(), `${p.id}.${k} missing`);
+  assert.ok(p.ctaAr.includes("اضغط هنا"), `${p.id} ctaAr lacks اضغط هنا`);
+  assert.ok(p.ctaEn.includes("Click here"), `${p.id} ctaEn lacks Click here`);
+  const all = [p.titleEn, p.titleAr, p.bodyEn, p.bodyAr, p.ctaEn, p.ctaAr].join(" ");
+  assert.ok(!/discount|\$15|خصم|guaranteed|مضمون|profit/i.test(all), `${p.id} copy carries a banned claim`);
+}
+assert.ok(defPub.partners.tradingview.titleAr.includes("تداول مع شريكنا"));
+assert.ok(defPub.partners.tradingview.ctaAr.includes("اضغط هنا"));
+// Crypto buttons are the same card: crypto primary TradingView carries the
+// upgraded copy; enabling Ledger (crypto secondary) exposes its copy too.
+({ config } = sanitizePartnerConfig({ enabled: true, partners: { tradingview: { enabled: true, link: "https://www.tradingview.com/?aff_id=REAL" }, ledger: { enabled: true, link: "https://shop.ledger.com/?r=REAL" } } }));
+const pubCrypto = publicPartnerConfig(config);
+assert.equal(pubCrypto.placements.crypto.primary, "tradingview");
+assert.equal(pubCrypto.placements.crypto.secondary, "ledger");
+assert.ok(pubCrypto.partners.ledger.titleAr.includes("شريكنا") && pubCrypto.partners.ledger.ctaEn.includes("Click here"));
 
 console.log("partners.test.mjs OK");

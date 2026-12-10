@@ -1,5 +1,7 @@
 ---
 import { API } from "../lib/api";
+import { t } from "../i18n/ui";
+import type { Lang } from "../data/languages";
 
 // Partner (affiliate) placement. Renders NOTHING server-side: the card is
 // injected client-side only when the owner has enabled the master switch
@@ -7,12 +9,24 @@ import { API } from "../lib/api";
 // by GET /api/partners). Density contract: one primary card under the
 // chart + at most one small secondary button lower on the page, never
 // adjacent to an AdSlot, never above the price hero. Disclosure renders
-// adjacent to the link in the page language (ar/en; en elsewhere until
-// dict keys land). Links carry rel="sponsored nofollow noopener".
+// adjacent to the link in the page language (dict keys partner_* in all
+// 97 dicts; ar/en use the partner-specific registry copy from the API and
+// the owner-editable disclosure). Links carry rel="sponsored nofollow
+// noopener". Copy sells the product only — no discount/profit claims
+// (TradingView Rule 1.10; see partners.js header).
 interface Props { pageType: string; lang: string; slot: "primary" | "secondary" }
 const { pageType, lang, slot } = Astro.props;
+const L = lang as Lang;
+// {name} stays literal here; the client script substitutes the partner name.
+const tpl = {
+  title: t(L, "partner_title", { name: "{name}" }),
+  body: t(L, "partner_body", { name: "{name}" }),
+  cta: t(L, "partner_cta", { name: "{name}" }),
+  disclosure: t(L, "partner_disclosure"),
+};
 ---
-<div class="partner-slot" data-partner-slot={slot} data-page-type={pageType} data-lang={lang} data-api={API} hidden></div>
+<div class="partner-slot" data-partner-slot={slot} data-page-type={pageType} data-lang={lang} data-api={API}
+  data-tpl-title={tpl.title} data-tpl-body={tpl.body} data-tpl-cta={tpl.cta} data-tpl-disclosure={tpl.disclosure} hidden></div>
 <script is:inline>
   (() => {
     const els = document.querySelectorAll("[data-partner-slot]");
@@ -28,15 +42,21 @@ const { pageType, lang, slot } = Astro.props;
           const id = pl[el.dataset.partnerSlot];
           const p = id && cfg.partners ? cfg.partners[id] : null;
           if (!p || !p.link) continue;
-          const ar = el.dataset.lang === "ar";
-          const disclosure = ar ? cfg.disclosure.ar : cfg.disclosure.en;
-          const cta = ar ? p.ctaAr : p.ctaEn;
+          const lang = el.dataset.lang;
+          const ar = lang === "ar";
+          const specific = ar || lang === "en";
+          const fill = (s) => String(s || "").replaceAll("{name}", p.name || "");
+          const title = specific ? (ar ? p.titleAr : p.titleEn) : fill(el.dataset.tplTitle);
+          const body = specific ? (ar ? p.bodyAr : p.bodyEn) : fill(el.dataset.tplBody);
+          const cta = specific ? (ar ? p.ctaAr : p.ctaEn) : fill(el.dataset.tplCta);
+          const disclosure = specific && cfg.disclosure ? (ar ? cfg.disclosure.ar : cfg.disclosure.en) : el.dataset.tplDisclosure;
           // Build via DOM API, not innerHTML string concatenation: an
           // href="..." + expr pattern in inline JS is extracted by
           // check-links as thousands of broken internal links and fails
           // the production build (2026-12-10, both Pages projects).
           const card = document.createElement("div");
-          card.className = "partner-card" + (el.dataset.partnerSlot === "secondary" ? " partner-small" : "");
+          const primary = el.dataset.partnerSlot !== "secondary";
+          card.className = "partner-card" + (primary ? "" : " partner-small");
           const a = document.createElement("a");
           a.className = "partner-cta";
           a.href = p.link;
@@ -46,6 +66,18 @@ const { pageType, lang, slot } = Astro.props;
           const disc = document.createElement("div");
           disc.className = "partner-disclosure";
           disc.textContent = disclosure;
+          if (primary && title) {
+            const h = document.createElement("div");
+            h.className = "partner-title";
+            h.textContent = title;
+            card.append(h);
+            if (body) {
+              const b = document.createElement("div");
+              b.className = "partner-body";
+              b.textContent = body;
+              card.append(b);
+            }
+          }
           card.append(a, disc);
           el.replaceChildren(card);
           el.hidden = false;
@@ -61,6 +93,8 @@ const { pageType, lang, slot } = Astro.props;
 <style>
   .partner-slot { margin: 14px 0; }
   .partner-card { border: 1px solid var(--line, #e4e4e4); border-radius: 12px; padding: 14px; text-align: center; }
+  .partner-title { font-weight: 800; font-size: 1.08em; margin-bottom: 4px; }
+  .partner-body { opacity: 0.85; margin-bottom: 10px; }
   .partner-cta { display: inline-block; background: #141d33; color: #d0f010; font-weight: 700; padding: 10px 22px; border-radius: 999px; text-decoration: none; }
   .partner-small .partner-cta { padding: 7px 16px; font-size: 0.92em; }
   .partner-disclosure { margin-top: 8px; font-size: 0.8em; opacity: 0.72; }
