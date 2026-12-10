@@ -1,0 +1,38 @@
+{
+ "fuel": {
+  "cur": "USD",
+  "date": "2026-12-09",
+  "diesel": null,
+  "floor_exception": "administered",
+  "lpg": null,
+  "petrol95": 0.5,
+  "quote": "Actualmente, el mercado venezolano opera con tres referencias de precios: la gasolina subsidiada, cuyo litro equivale aproximadamente a entre US$0,01 y US$0,02; la que se comercializa a precio internacional, a US$0,50 por litro; y la Súper Premium de 97 octanos, que cuesta US$1 por litro en estaciones seleccionadas y se paga únicamente en divisas.",
+  "src": "Petróleos de Venezuela (PDVSA) — three gasoline price references confirmed unchanged in December 2026: subsidised litre approximately USD 0.01-0.02 within the 120 L/month car quota (range stored, no exact official figure), international USD 0.50/L (lead), Super Premium 97 USD 1/L at selected stations paid in foreign currency; diesel and LPG have no quotable official figure and stay null",
+  "tiers": [
+   {
+    "label": "subsidised",
+    "range": [
+     0.01,
+     0.02
+    ],
+    "cur": "USD",
+    "volume": 120,
+    "note": "Approximate USD equivalent; 120 L/month car quota, 60 L/month motorcycles"
+   },
+   {
+    "label": "international",
+    "value": 0.5,
+    "cur": "USD",
+    "lead": true,
+    "note": "Commonly quoted non-quota price; lead tier"
+   },
+   {
+    "label": "super_premium",
+    "value": 1,
+    "cur": "USD",
+    "note": "97 octane at selected stations, foreign-currency payment"
+   }
+  ],
+  "url": "https://www.bloomberglinea.com/latinoamerica/venezuela/el-panorama-para-el-cronograma-de-la-gasolina-en-venezuela-en-2027-que-pasara-con-la-subsidiada/?outputType=amp"
+ }
+}

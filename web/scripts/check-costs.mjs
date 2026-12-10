@@ -1,7 +1,7 @@
 // Validates src/data/costs-manual.json: every figure needs an official-looking https source, a recent date and a plausible value.
 // Usage (from web/): node scripts/check-costs.mjs     (needs network for exchange rates; set FX_JSON=path to use a saved copy)
 //
-// Four narrow, evidence-bound allowances (owner sourcing rules, 2026-12-09) — none weakens the
+// Six narrow, evidence-bound allowances (owner sourcing rules, 2026-12-09) — none weakens the
 // evidence bundle (official https source + named body + verbatim quote + in-window date), which is
 // always enforced in full:
 //  1) Denomination evidence: a fuel row may declare "subunit": 1000 when its official source prints
@@ -34,8 +34,27 @@
 //     form of an integer value ("3 925,0" / "3 925.0", e.g. BI INSBU référentiel) counts as the
 //     same exact digits; a non-zero decimal or any mutated digit still fails. No other format is
 //     loosened.
+//  5) Per-20-litre-can denomination evidence: a fuel row may declare "quoted_unit": "can_20l" when
+//     its official source prints prices only per 20-litre can (Lebanon's safiha table). The verbatim
+//     quote must evidence the can size ("20-liter can" / "20-litre can" / "20 لتر") and contain the
+//     printed per-can figure; the stored per-litre value must be that figure divided by 20 EXACTLY
+//     (no rounding tolerance — 2,115,000/20 = 105,750). Any other can size is not an allowance.
+//  6) Second quote for kerosene: the fuel block may carry "kerosene" (heating oil / kerosene, per
+//     litre, same plausibility band). It is evidenced by "quote_kerosene" when present (same
+//     20+ chars + contains-the-figure + subunit/denomination rules, plus an optional
+//     "quote_kerosene_url" that must be an official https page), else by the main quote. A stray
+//     quote_kerosene without a kerosene value is rejected.
+//  7) Multi-tier fuel rows: an optional tiers array names every published
+//     price tier (Iran quota ladder, Venezuela subsidised/international/
+//     premium). Exactly one tier is lead and must equal petrol95 in the row
+//     currency; every tier value (or both range endpoints, where the source
+//     publishes only an approximate range) must appear in the verbatim quote
+//     and pass the same USD plausibility bounds, with floor_exception
+//     required for sub-floor administered tiers. Existing rows without
+//     tiers are untouched.
 import fs from "node:fs";
 const BLOCK = /globalpetrolprices|numbeo|zahabprice|goodreturns|statista|tradingeconomics|wikipedia|quora|reddit/i;
+const TIER_LABELS = ["quota_first", "quota_second", "unrestricted", "subsidised", "international", "super_premium"];
 const data = JSON.parse(fs.readFileSync("src/data/costs-manual.json", "utf8"));
 for (const f of fs.readdirSync("src/data/costs-extra")) if (/^[A-Z]{2}\.json$/.test(f)) data[f.slice(0, 2)] = JSON.parse(fs.readFileSync(`src/data/costs-extra/${f}`, "utf8"));
 const fx = process.env.FX_JSON ? JSON.parse(fs.readFileSync(process.env.FX_JSON, "utf8")) : await (await fetch("https://open.er-api.com/v6/latest/USD")).json();
@@ -55,27 +74,71 @@ const days = (d) => (now - new Date(d).getTime()) / 864e5;
 // gallon denomination evidence (allowance 3 above): extract the printed figures from the quote
 // (decimal comma/dot and thousands-grouped forms) and require an exact conversion match
 const GALLON_LITRES = { us_gallon: 3.785411784, imperial_gallon: 4.54609 };
-const printedNumbers = (q) => { const toks = q.match(/(?<![0-9])[0-9]{1,3}(?:[ \u00a0\u202f][0-9]{3})+(?:[.,][0-9]+)?(?![0-9])|(?<![0-9])[0-9]+(?:[.,][0-9]+)?(?![0-9])/g) || []; const out = []; for (const t of toks) { const s = t.replace(/[ \u00a0\u202f]/g, ""); out.push(Number(s.replace(",", "."))); if (/^[0-9]{1,3}([.,][0-9]{3})+$/.test(s)) out.push(Number(s.replace(/[.,]/g, ""))); } return out; };
+const printedNumbers = (q) => { const toks = q.match(/(?<![0-9])[0-9]{1,3}(?:[ \u00a0\u202f.,][0-9]{3})+(?:[.,][0-9]{1,2})?(?![0-9])|(?<![0-9])[0-9]+(?:[.,][0-9]+)?(?![0-9])/g) || []; const out = []; for (const t of toks) { const s = t.replace(/[ \u00a0\u202f]/g, ""); out.push(Number(s.replace(",", "."))); if (/^[0-9]{1,3}([.,][0-9]{3})+$/.test(s)) out.push(Number(s.replace(/[.,]/g, ""))); } return out; };
+const canIn = (q, v, x) => { if (x.quoted_unit !== "can_20l") return false; if (!/(20[-\s]?(liter|litre)[-\s]can|20\s*لتر)/i.test(q)) return false; return printedNumbers(q).some((n) => Math.abs(n / 20 - v) < 1e-9); };
 const gallonIn = (q, v, x) => { const litres = GALLON_LITRES[x.quoted_unit]; if (!litres) return false; const word = x.quoted_unit === "imperial_gallon" ? /(?<![A-Za-zÀ-ÿ])(gallons?|IG)(?![A-Za-zÀ-ÿ])/ : /(?<![A-Za-zÀ-ÿ])(gal[oó]n(es)?|gallons?)(?![A-Za-zÀ-ÿ])/i; if (!word.test(q)) return false; const dec = String(v).includes(".") ? String(v).split(".")[1].length : 0; const tol = 0.5 * 10 ** -dec + 1e-9; return printedNumbers(q).some((n) => Math.abs(n / litres - v) <= tol); };
 for (const [cc, e] of Object.entries(data)) {
   if (!/^[A-Z]{2}$/.test(cc)) { errs.push(`${cc}: bad country code`); continue; }
-  for (const k of ["fuel", "electricity", "water", "lpg_cylinder"]) {
+  for (const k of ["fuel", "electricity", "water", "lpg_cylinder", "gas"]) {
     const x = e[k]; if (!x) continue;
     const when = x.date || x.period;
     if (!/^https:\/\//.test(x.url || "") || BLOCK.test(x.url)) errs.push(`${cc}.${k}: url must be an official https page (not an aggregator): ${x.url}`);
     if (typeof x.quote !== "string" || x.quote.length < 20) errs.push(`${cc}.${k}: quote (verbatim sentence from the page, 20+ chars) is required`);
-    else { const vals = k === "fuel" ? ["petrol95", "diesel", "lpg"].filter((f) => x[f] != null).map((f) => x[f]) : k === "electricity" ? [x.kwh] : k === "water" ? [x.m3] : [x.price]; for (const v of vals) if (!numIn(x.quote, v) && !(denomIn(x.quote, v, x) || (k === "fuel" && gallonIn(x.quote, v, x)))) errs.push(`${cc}.${k}: the quote does not contain the number ${v}`); }
+    else if (k === "fuel") { for (const f of ["petrol95", "diesel", "lpg", "kerosene"]) { if (x[f] == null) continue; const q = f === "kerosene" && x.quote_kerosene != null ? x.quote_kerosene : x.quote; if (typeof q !== "string" || q.length < 20) errs.push(`${cc}.fuel: quote_kerosene (verbatim sentence, 20+ chars) is required when declared`); else if (!numIn(q, x[f]) && !denomIn(q, x[f], x) && !gallonIn(q, x[f], x) && !canIn(q, x[f], x)) errs.push(`${cc}.fuel: the quote does not contain the number ${x[f]}`); } }
+    else { const vals = k === "water" ? [x.m3] : k === "lpg_cylinder" ? [x.price] : [x.kwh]; for (const v of vals) if (!numIn(x.quote, v) && !denomIn(x.quote, v, x)) errs.push(`${cc}.${k}: the quote does not contain the number ${v}`); }
     if (/\b(report|reports|reported|news|wire|according to)\b/i.test(x.src || "")) errs.push(`${cc}.${k}: src must name the official body that publishes the figure, not a report about it`);
     if (!x.src || BLOCK.test(x.src)) errs.push(`${cc}.${k}: src name missing or an aggregator`);
     if (x.subunit != null && x.subunit !== 1000 && x.subunit !== 100) errs.push(`${cc}.${k}: subunit must be 100 or 1000 when declared`);
     if (x.floor_exception != null && x.floor_exception !== "administered") errs.push(`${cc}.${k}: floor_exception must be "administered" when declared`);
-    if (x.quoted_unit != null && (k !== "fuel" || !GALLON_LITRES[x.quoted_unit])) errs.push(`${cc}.${k}: quoted_unit must be "us_gallon" or "imperial_gallon" on a fuel row when declared`);
-    if (!/^\d{4}-\d{2}(-\d{2})?/.test(when || "") || days(when.length === 7 ? when + "-28" : when) > 550 || days(when.length === 7 ? when + "-28" : when) < -2) errs.push(`${cc}.${k}: date must be within the last 18 months`);
+    if (x.quoted_unit != null && (k !== "fuel" || (!GALLON_LITRES[x.quoted_unit] && x.quoted_unit !== "can_20l"))) errs.push(`${cc}.${k}: quoted_unit must be "us_gallon", "imperial_gallon" or "can_20l" on a fuel row when declared`);
+    if (k === "fuel" && x.quote_kerosene != null && x.kerosene == null) errs.push(`${cc}.fuel: quote_kerosene declared without a kerosene value`);
+    if (k === "fuel" && x.quote_kerosene_url != null && (!/^https:\/\//.test(x.quote_kerosene_url) || BLOCK.test(x.quote_kerosene_url))) errs.push(`${cc}.fuel: quote_kerosene_url must be an official https page (not an aggregator): ${x.quote_kerosene_url}`);
+    const sem = /^(\d{4})-S([12])$/.exec(when || ""); // Eurostat semester periods (2026-S1)
+    const whenDay = sem ? `${sem[1]}-${sem[2] === "1" ? "06-30" : "12-31"}` : when && when.length === 7 ? when + "-28" : when;
+    if (!sem && !/^\d{4}-\d{2}(-\d{2})?/.test(when || "") || days(whenDay) > 550 || days(whenDay) < -2) errs.push(`${cc}.${k}: date must be within the last 18 months`);
+    if (x.basis != null && (typeof x.basis !== "string" || x.basis.length < 10)) errs.push(`${cc}.${k}: basis declaration must be a real sentence when present`);
+
     if (!fx.rates[x.cur] && x.cur !== "USD") errs.push(`${cc}.${k}: unknown currency ${x.cur}`);
-    if (k === "fuel") for (const f of ["petrol95", "diesel", "lpg"]) if (x[f] != null) { const u = usd(x[f], x.cur); const subFloor = u > 0 && u <= 0.05 && x.floor_exception === "administered"; if (!((u > 0.05 || subFloor) && u < 4)) errs.push(`${cc}.fuel.${f}: ${x[f]} ${x.cur}/litre = ${u.toFixed(2)} USD is implausible (per litre, not per gallon)`); }
+    if (k === "fuel") for (const f of ["petrol95", "diesel", "lpg", "kerosene"]) if (x[f] != null) { const u = usd(x[f], x.cur); const subFloor = u > 0 && u <= 0.05 && x.floor_exception === "administered"; if (!((u > 0.05 || subFloor) && u < 4)) errs.push(`${cc}.fuel.${f}: ${x[f]} ${x.cur}/litre = ${u.toFixed(2)} USD is implausible (per litre, not per gallon)`); }
     if (k === "electricity") { const u = usd(x.kwh, x.cur); const subFloor = u > 0 && u <= 0.005 && x.floor_exception === "administered"; if (!((u > 0.005 || subFloor) && u < 1)) errs.push(`${cc}.electricity: ${x.kwh} ${x.cur}/kWh = ${u.toFixed(3)} USD is implausible`); }
+    if (k === "gas") { const u = usd(x.kwh, x.cur); if (!(u > 0.005 && u < 1)) errs.push(`${cc}.gas: ${x.kwh} ${x.cur}/kWh = ${u.toFixed(3)} USD is implausible`); }
     if (k === "water") { const u = usd(x.m3, x.cur); const subFloor = u > 0 && u <= 0.005 && x.floor_exception === "administered"; if (!((u > 0.005 || subFloor) && u < 10)) errs.push(`${cc}.water: ${x.m3} ${x.cur}/m3 = ${u.toFixed(3)} USD is implausible`); }
     if (k === "lpg_cylinder") { if (!(x.kg > 0 && x.kg <= 50)) errs.push(`${cc}.lpg_cylinder: kg ${x.kg} is implausible`); else if (!numIn(x.quote, x.kg) && !String(x.src).includes(String(x.kg))) errs.push(`${cc}.lpg_cylinder: cylinder size ${x.kg} kg not evidenced in quote or src`); const u = usd(x.price / x.kg, x.cur); const subFloor = u > 0 && u <= 0.05 && x.floor_exception === "administered"; if (!((u > 0.05 || subFloor) && u < 5)) errs.push(`${cc}.lpg_cylinder: ${x.price} ${x.cur}/${x.kg}kg = ${u.toFixed(3)} USD/kg is implausible`); }
   }
+}
+// Multi-tier validation (allowance 5 above), kept as a separate pass so the
+// established quote/plausibility checks above stay byte-identical.
+for (const [cc, e] of Object.entries(data)) {
+  const x = e.fuel; if (!x || x.tiers == null) continue;
+  if (!Array.isArray(x.tiers) || x.tiers.length < 2 || x.tiers.length > 6) { errs.push(`${cc}.fuel.tiers: must be an array of 2-6 tiers`); continue; }
+  const labels = new Set(); let leads = 0;
+  for (const [i, tier] of x.tiers.entries()) {
+    const at = `${cc}.fuel.tiers[${i}]`;
+    if (!tier || typeof tier !== "object" || Array.isArray(tier)) { errs.push(`${at}: tier must be an object`); continue; }
+    if (!TIER_LABELS.includes(tier.label)) errs.push(`${at}: unknown tier label ${tier.label}`);
+    if (labels.has(tier.label)) errs.push(`${at}: duplicate tier label ${tier.label}`); labels.add(tier.label);
+    const hasValue = tier.value != null, hasRange = tier.range != null;
+    if (hasValue === hasRange) errs.push(`${at}: exactly one of value/range is required`);
+    const vals = hasRange ? tier.range : [tier.value];
+    if (hasRange && (!Array.isArray(tier.range) || tier.range.length !== 2 || !(tier.range[0] > 0) || !(tier.range[1] > tier.range[0])))
+      errs.push(`${at}: range must be [min, max] with 0 < min < max`);
+    const cur = tier.cur ?? x.cur;
+    if (!fx.rates[cur] && cur !== "USD") errs.push(`${at}: unknown currency ${cur}`);
+    if (tier.volume != null && (!Number.isInteger(tier.volume) || tier.volume <= 0)) errs.push(`${at}: volume must be a positive integer (litres/month)`);
+    if (tier.note != null && (typeof tier.note !== "string" || tier.note.length > 160)) errs.push(`${at}: note must be a string of at most 160 chars`);
+    if (tier.lead != null && typeof tier.lead !== "boolean") errs.push(`${at}: lead must be boolean when declared`);
+    if (tier.lead) {
+      leads++;
+      if (!hasValue || tier.value !== x.petrol95 || cur !== x.cur) errs.push(`${at}: lead tier must equal petrol95 in the row currency`);
+    }
+    for (const v of Array.isArray(vals) ? vals : []) {
+      if (!(typeof v === "number" && Number.isFinite(v) && v > 0)) { errs.push(`${at}: tier figure must be a positive number`); continue; }
+      if (typeof x.quote === "string" && !numIn(x.quote, v)) errs.push(`${at}: the quote does not contain the tier figure ${v}`);
+      const u = usd(v, cur);
+      const subFloor = u > 0 && u <= 0.05 && x.floor_exception === "administered";
+      if (!((u > 0.05 || subFloor) && u < 4)) errs.push(`${at}: ${v} ${cur}/litre = ${u.toFixed(4)} USD is implausible (per litre, not per gallon)`);
+    }
+  }
+  if (leads !== 1) errs.push(`${cc}.fuel.tiers: exactly one lead tier is required (found ${leads})`);
 }
 console.log(errs.length ? "FAIL\n" + errs.join("\n") : `OK (${Object.keys(data).length} countries)`); process.exit(errs.length ? 1 : 0);
