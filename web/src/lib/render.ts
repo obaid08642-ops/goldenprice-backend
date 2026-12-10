@@ -807,7 +807,7 @@ export function renderHomeCats(c: Ctx, kinds: readonly string[] = KINDS) {
     // per-country local-currency table (nav_rates) and links onward to the
     // same canonical page; the home just had a weight diet and 160 rows
     // would hand much of it back.
-    const strip = k === "forex" ? `<div class="fxstrip"><span class="fxh">1 USD =</span>${TOP_CURRENCIES.filter((x) => x !== "USD" && data.rates[x]).slice(0, 12).map((cur) => `<span class="fxi"><b class="n">${fmt(lang, data.rates[cur])}</b> ${cur}</span>`).join("")}</div><a class="btn fxall" href="/${lang}/currencies/">${t(lang, "rates_title", { cur: "USD" })} →</a>` : "";
+    const strip = k === "crypto" ? `<a class="btn fxall" href="/${lang}/crypto/">${t(lang, "crypto_title")} →</a>` : k === "forex" ? `<div class="fxstrip"><span class="fxh">1 USD =</span>${TOP_CURRENCIES.filter((x) => x !== "USD" && data.rates[x]).slice(0, 12).map((cur) => `<span class="fxi"><b class="n">${fmt(lang, data.rates[cur])}</b> ${cur}</span>`).join("")}</div><a class="btn fxall" href="/${lang}/currencies/">${t(lang, "rates_title", { cur: "USD" })} →</a>` : "";
     return `<section class="card catsec" id="cat-${k}"><h2>${t(lang, "cat_" + k)}</h2><div class="tiles htiles">${shown}</div>${more}${strip}</section>`;
   }).join("");
 }
