@@ -3,7 +3,7 @@
 // No network, no token: only parser / formatter / brief-builder behaviour.
 import assert from "node:assert";
 import { buildWeeklyBrief } from "./brief.js";
-import { telegramSecret, mapSiteLang, parseCommand, findAsset, formatPriceReply, buildBriefTexts, buildBriefCaption, buildWeeklyTexts, buildWeeklyKeyboard, isWeeklyWindow, riyadhDayHour, sendChannelVideo, buildCategoryKeyboard, buildAssetKeyboard, parseMenuCallback, MENU_KINDS, MENU_PAGE_SIZE, parseAlertCommand, resolveAlertTarget, alertCrossed, TG_ALERT_LIMIT } from "./telegram.js";
+import { telegramSecret, mapSiteLang, parseCommand, findAsset, formatPriceReply, buildBriefTexts, buildBriefCaption, buildVideoCaption, DEFAULT_VIDEO_HASHTAGS, DEFAULT_AI_DISCLOSURE, VIDEO_CAPTION_LIMIT, buildWeeklyTexts, buildWeeklyKeyboard, isWeeklyWindow, riyadhDayHour, sendChannelVideo, buildCategoryKeyboard, buildAssetKeyboard, parseMenuCallback, MENU_KINDS, MENU_PAGE_SIZE, parseAlertCommand, resolveAlertTarget, alertCrossed, TG_ALERT_LIMIT } from "./telegram.js";
 
 let n = 0;
 const ok = (name, fn) => { fn(); n++; console.log("PASS", name); };
@@ -210,6 +210,30 @@ ok("isWeeklyWindow: Friday Riyadh 08:00-12:00 only", () => {
 ok("buildBriefCaption composes AR + divider + EN (the fallback composition)", () => {
   const cap = buildBriefCaption({ ar: "AR-TEXT", en: "EN-TEXT" }, 0);
   assert.equal(cap, "AR-TEXT\n\n➖ ➖ ➖\n\nEN-TEXT");
+});
+
+ok("buildVideoCaption defaults: disclosure + hashtags at the end, footer intact", () => {
+  const cap = buildVideoCaption("BRIEF-TEXT");
+  assert.ok(cap.startsWith("BRIEF-TEXT\n\n"));
+  assert.ok(cap.includes(DEFAULT_AI_DISCLOSURE));
+  assert.ok(cap.endsWith(DEFAULT_VIDEO_HASHTAGS), "hashtags are the last line");
+  // a long brief is trimmed, never the footer
+  const long = buildVideoCaption("x".repeat(5000));
+  assert.ok(long.length <= VIDEO_CAPTION_LIMIT);
+  assert.ok(long.endsWith(DEFAULT_VIDEO_HASHTAGS));
+  assert.ok(long.includes(DEFAULT_AI_DISCLOSURE));
+});
+
+ok("buildVideoCaption extras override defaults and can omit them", () => {
+  const cap = buildVideoCaption("BRIEF", { captionExtra: "Extra line", hashtags: ["#Gold", "#Egypt"], aiDisclosure: "Custom disclosure" });
+  assert.ok(cap.includes("Extra line"));
+  assert.ok(cap.includes("Custom disclosure"));
+  assert.ok(cap.endsWith("#Gold #Egypt"));
+  assert.ok(!cap.includes(DEFAULT_AI_DISCLOSURE));
+  const bare = buildVideoCaption("BRIEF", { hashtags: "", aiDisclosure: false });
+  assert.equal(bare, "BRIEF");
+  const noBrief = buildVideoCaption("", {});
+  assert.ok(noBrief.endsWith(DEFAULT_VIDEO_HASHTAGS));
 });
 
 ok("menu: category keyboard lists all 8 kinds + the costs site link", () => {
