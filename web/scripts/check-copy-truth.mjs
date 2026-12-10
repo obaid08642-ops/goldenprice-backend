@@ -1,6 +1,8 @@
-// Copy-truth gate: catalogue/language counts in shipped copy must match the
-// measured product (157 asset slugs; 97 languages = 50 main dicts + 47
-// world-only). The old figures (164 assets / 51 languages, incl. Arabic
+// Copy-truth gate: catalogue/language/currency counts in shipped copy must
+// match the measured product (157 asset slugs; 97 languages = 50 main
+// dicts + 47 world-only; 166 currencies = the live /api/rates feed keys,
+// USD included — 149 country currencies from countries.ts plus 17
+// feed-only codes such as CLF/CNH/XDR; verified 2026-12-10). The old figures (164 assets / 51 languages, incl. Arabic
 // forms) survived in the share card, comparison pages and partners page
 // long after the catalogue was deduplicated and the world host shipped;
 // this gate fails the build if they reappear in shipped copy.
@@ -20,6 +22,12 @@ const STALE = [
   /\bfifty[-\s]one\s+languages?\b/i,
   /51\s*لغة/,
   /٥١\s*لغة/,
+  // Wrong currency counts for our own catalogue (166 is the measured
+  // figure; competitor figures such as GoldAPI.io's "72 currencies" are
+  // deliberately not matched).
+  /\b(149|164|165|167|184|188|199|215)[-\s]currencies\b/i,
+  /(149|164|165|167|184|188|199|215)\s*عملة/,
+  /(١٤٩|١٦٤|١٦٥|١٦٧|١٨٤|١٨٨|١٩٩|٢١٥)\s*عملة/,
 ];
 const TEXT_EXT = new Set([".astro", ".ts", ".js", ".mjs", ".json", ".md", ".txt", ".html"]);
 
