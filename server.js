@@ -631,10 +631,13 @@ function startBinanceWS(symbols = ["btcusdt", "ethusdt"]) {
       try {
         const j = JSON.parse(buf.toString());
         const d = j?.data;
-        if (d?.s && d?.c) wsPrices.set(d.s, Number(d.c));
+        if (d?.s && d?.c) wsPrices.set(d.s, { price: Number(d.c), at: Date.now() });
       } catch {}
     });
-    ws.on("close", () => setTimeout(() => startBinanceWS(symbols), 3000));
+    // Clear on close: a dead socket must not keep republishing its last
+    // price every 15 s with a fresh timestamp (masking the outage and
+    // blocking the catalog fallback, which keys off price age).
+    ws.on("close", () => { wsPrices.clear(); setTimeout(() => startBinanceWS(symbols), 3000); });
     ws.on("error", () => ws.close());
   } catch (err) {
     console.error("WS error:", err.message || err);
@@ -647,10 +650,10 @@ startBinanceWS();
 // — no extra upstream calls (the socket is already open), DB ticks stay
 // throttled by TICK_MIN_GAP_MS inside recordPrice, and saveCache debounces.
 setInterval(() => {
-  const btc = wsPrices.get("BTCUSDT");
-  const eth = wsPrices.get("ETHUSDT");
-  if (btc) put("BTC", btc, "usd", "binancews");
-  if (eth) put("ETH", eth, "usd", "binancews");
+  for (const [sym, key] of [["BTC", "BTCUSDT"], ["ETH", "ETHUSDT"]]) {
+    const v = wsPrices.get(key);
+    if (v && Date.now() - v.at < 30_000) put(sym, v.price, "usd", "binancews");
+  }
 }, 15 * 1000);
 
 // ---------- rotation helper ----------
@@ -669,24 +672,35 @@ function pickRotate(group) {
 async function updateGold() {
   // Cadence scheduler gates session/heartbeat; no weekend() block here —
   // it would wrongly suppress the Sunday-evening CME open.
-  let src = pickRotate("gold");
-  if (!src) return;
-  let price = null,
-    unit = "oz",
-    used = src;
-  try {
-    if (src.startsWith("twelvedata:")) price = await fromTwelveData(src.split(":")[1]);
-    else if (src.startsWith("yahoo:")) price = await fromYahoo(src.split(":")[1]);
-    else if (src.startsWith("kitco:")) price = await fromKitco("gold");
-    else if (src.startsWith("thestreetgold:")) price = await fromTheStreetGold();
-    if (price && isValidNumber(price)) {
-      putChecked("GOLD", price, unit, used);
+  // In-tick fallback: try rotation sources in order until one yields an
+  // accepted price. One-source-per-tick meant three failing sources
+  // stretched the effective gold interval to 4 x 210 s = 841 s (seen
+  // live 2026-12-10 20:59->21:13 UTC); cadence B budgets a gold fetch
+  // every 210 s, so the fallback spends attempts, not extra cadence.
+  const list = Array.isArray(SITES.gold) ? SITES.gold : [];
+  if (!list.length) return;
+  const start = cache.rotate.gold || 0;
+  for (let i = 0; i < list.length; i++) {
+    const idx = (start + i) % list.length;
+    const src = list[idx];
+    let price = null;
+    try {
+      if (src.startsWith("twelvedata:")) price = await fromTwelveData(src.split(":")[1]);
+      else if (src.startsWith("yahoo:")) price = await fromYahoo(src.split(":")[1]);
+      else if (src.startsWith("kitco:")) price = await fromKitco("gold");
+      else if (src.startsWith("thestreetgold:")) price = await fromTheStreetGold();
+    } catch (e) { /* try next source in the same tick */ }
+    if (price && isValidNumber(price) && putChecked("GOLD", price, "oz", src)) {
       cache.lastUpdate.gold = now();
+      cache.rotate.gold = (idx + 1) % list.length;
       saveCache();
+      return;
     }
-  } catch (e) {
-    // ignore
   }
+  // All sources failed/rejected: do not stamp lastUpdate (health must
+  // show the staleness), advance rotation for the next tick.
+  cache.rotate.gold = (start + 1) % list.length;
+  saveCache();
 }
 
 async function updateSilver_originalRotation() {
@@ -712,51 +726,53 @@ async function updateSilver_originalRotation() {
 }
 
 // crypto update (expanded to top 10)
+// In-tick fallback across the rotation, stamping lastUpdate only when a
+// price was actually written. One-source-per-tick + an unconditional
+// stamp hid a 48 min BTC/ETH outage live on 2026-12-10 (WS down, two
+// rotation legs failing, health still advancing every 180 s).
 async function updateCrypto() {
-  let src = pickRotate("crypto");
-  if (!src) return;
-  try {
-    if (src.startsWith("binancews:")) {
-      const btc = wsPrices.get("BTCUSDT");
-      const eth = wsPrices.get("ETHUSDT");
-      if (btc) put("BTC", btc, "usd", "binancews");
-      if (eth) put("ETH", eth, "usd", "binancews");
-    } else if (src.startsWith("coingecko:")) {
-      const ids = src.split(":")[1]; // expecting comma-separated ids
-      const j = await fromCoinGecko(ids);
-      // map common ids to symbols
-      const map = {
-        bitcoin: "BTC",
-        ethereum: "ETH",
-        binancecoin: "BNB",
-        cardano: "ADA",
-        solana: "SOL",
-        ripple: "XRP",
-        dogecoin: "DOGE",
-        litecoin: "LTC",
-        polkadot: "DOT",
-        chainlink: "LINK",
-      };
-      Object.entries(map).forEach(([id, symbol]) => {
-        if (j[id.toUpperCase()]) put(symbol, j[id.toUpperCase()], "usd", "coingecko");
-      });
-    } else if (src.startsWith("coincap:")) {
-      const cc = await fromCoinCapBatch(["bitcoin", "ethereum"]);
-      const BTC = cc.bitcoin;
-      const ETH = cc.ethereum;
-      if (BTC) put("BTC", BTC, "usd", "coincap");
-      if (ETH) put("ETH", ETH, "usd", "coincap");
-    } else if (src.startsWith("dexscreener:")) {
-      try {
+  const list = Array.isArray(SITES.crypto) ? SITES.crypto : [];
+  if (!list.length) return;
+  const startIdx = cache.rotate.crypto || 0;
+  for (let i = 0; i < list.length; i++) {
+    const idx = (startIdx + i) % list.length;
+    const src = list[idx];
+    let putCount = 0;
+    try {
+      if (src.startsWith("binancews:")) {
+        for (const [sym, key] of [["BTC", "BTCUSDT"], ["ETH", "ETHUSDT"]]) {
+          const v = wsPrices.get(key);
+          if (v && Date.now() - v.at < 30_000) { put(sym, v.price, "usd", "binancews"); putCount++; }
+        }
+      } else if (src.startsWith("coingecko:")) {
+        const ids = src.split(":")[1]; // expecting comma-separated ids
+        const j = await fromCoinGecko(ids);
+        const map = {
+          bitcoin: "BTC", ethereum: "ETH", binancecoin: "BNB", cardano: "ADA",
+          solana: "SOL", ripple: "XRP", dogecoin: "DOGE", litecoin: "LTC",
+          polkadot: "DOT", chainlink: "LINK",
+        };
+        Object.entries(map).forEach(([id, symbol]) => {
+          if (j[id.toUpperCase()]) { put(symbol, j[id.toUpperCase()], "usd", "coingecko"); putCount++; }
+        });
+      } else if (src.startsWith("coincap:")) {
+        const cc = await fromCoinCapBatch(["bitcoin", "ethereum"]);
+        if (cc.bitcoin) { put("BTC", cc.bitcoin, "usd", "coincap"); putCount++; }
+        if (cc.ethereum) { put("ETH", cc.ethereum, "usd", "coincap"); putCount++; }
+      } else if (src.startsWith("dexscreener:")) {
         const v = await fromDexScreenerByToken(SLX_BSC_TOKEN);
-        if (v) put("SLX", v, "usd", "dexscreener");
-      } catch {}
+        if (v) { put("SLX", v, "usd", "dexscreener"); putCount++; }
+      }
+    } catch (e) { /* try next source in the same tick */ }
+    if (putCount > 0) {
+      cache.lastUpdate.crypto = now();
+      cache.rotate.crypto = (idx + 1) % list.length;
+      saveCache();
+      return;
     }
-    cache.lastUpdate.crypto = now();
-    saveCache();
-  } catch (e) {
-    // ignore
   }
+  cache.rotate.crypto = (startIdx + 1) % list.length;
+  saveCache();
 }
 
 async function updateFX(base = "USD", quote = "EGP") {
@@ -865,7 +881,10 @@ async function updateCatalogLive(filterFn = null) {
   // sym/slug at import, but a duplicated entry must never double-fetch.
   const seen = new Set();
   const list = CATALOG.filter((c) => {
-    if (!c.yahoo || c.live === false || seen.has(c.sym)) return false;
+    // BTC/ETH are live:false (dedicated stream/rotation) but join the
+    // catalog pass as a staleness fallback — see the age guard below.
+    const majorFallback = c.slug === "bitcoin" || c.slug === "ethereum";
+    if (!c.yahoo || (c.live === false && !majorFallback) || seen.has(c.sym)) return false;
     seen.add(c.sym);
     return !filterFn || filterFn(c);
   });
@@ -873,8 +892,18 @@ async function updateCatalogLive(filterFn = null) {
     await Promise.all(list.slice(i, i + 8).map(async (c) => {
       try {
         const cur = cache.prices[c.sym];
-        // a dedicated live feed (e.g. CoinGecko) wrote a fresh price recently: leave it alone
-        if (cur && !String(cur.src).startsWith("yahoo") && cur.src !== "manual" && Date.now() - cur.t < 30 * 60 * 1000) return;
+        // BTC/ETH fallback: fetch only when the stream/rotation price is
+        // >60 s old (healthy stream republishes every 15 s, so this is
+        // zero-egress normally; during an outage it caps staleness at
+        // ~60 s + one catalog tick instead of the observed 48 min).
+        if ((c.slug === "bitcoin" || c.slug === "ethereum") && cur && cur.src !== "manual" && Date.now() - cur.t < 60_000) return;
+        // A dedicated live feed wrote a fresh price recently: leave it
+        // alone — but only briefly for crypto. The 30 min window froze
+        // rotation-touched alts (BNB/SOL/XRP/...) at the rotation leg's
+        // ~12 min period while untouched alts refreshed every 3 min
+        // (live 2026-12-10: 274 s vs 10 s ages in the same payload).
+        const dedicatedFreshMs = c.kind === "crypto" ? 60_000 : 30 * 60 * 1000;
+        if (cur && !String(cur.src).startsWith("yahoo") && cur.src !== "manual" && Date.now() - cur.t < dedicatedFreshMs) return;
         if (cur && cur.src === "manual" && Date.now() - cur.t < 48 * 3600 * 1000) return;
         const v = await fromYahoo(c.yahoo) * (c.factor || 1);
         putCatalog(c, v, `yahoo:${c.yahoo}`);
@@ -990,8 +1019,10 @@ async function updateSilverScrapeOnce() {
     const src = list[pick];
     try {
       const price = await src.fn();
-      if (isValidNumber(price)) {
-        putChecked("SILVER", price, "usd", `scrape:${src.name}`);
+      // A rejected scrape (jump/range) must not consume the 3 min slot
+      // or stamp lastUpdate — live 2026-12-10 health advanced while the
+      // silver price timestamp stayed behind. Try the next source.
+      if (isValidNumber(price) && putChecked("SILVER", price, "usd", `scrape:${src.name}`)) {
         cache.lastUpdate.silver = now();
         cache.rotate.silverLoop = (pick + 1) % list.length;
         saveCache();
@@ -1001,6 +1032,8 @@ async function updateSilverScrapeOnce() {
       // continue
     }
   }
+  cache.rotate.silverLoop = (idx + 1) % list.length;
+  saveCache();
 }
 async function updateSilverFromMetalsDev() {
   try {
@@ -1008,8 +1041,7 @@ async function updateSilverFromMetalsDev() {
       (METALS_DEV_KEY1 && await fromMetalsDevWithKey("silver", 1)) ||
       (METALS_DEV_KEY2 && await fromMetalsDevWithKey("silver", 2)) ||
       (METALS_DEV_API_KEY && await fromMetalsDevWithKey("silver", 0));
-    if (isValidNumber(price)) {
-      putChecked("SILVER", price, "usd", "metals.dev");
+    if (isValidNumber(price) && putChecked("SILVER", price, "usd", "metals.dev")) {
       cache.lastUpdate.silver = now();
       saveCache();
     }
@@ -1053,7 +1085,7 @@ scheduleCadence({ name: "fx-legacy", market: "fx", openMs: 2 * 3600 * 1000, clos
 {
   const groups = new Map();
   for (const c of CATALOG) {
-    if (!c.yahoo || c.live === false) continue;
+    if (!c.yahoo || (c.live === false && c.slug !== "bitcoin" && c.slug !== "ethereum")) continue;
     const { cls, market, critical } = classFor(c);
     if (cls === "agri" || cls === "pinksheet") continue;
     const key = `${cls}:${market}`;
@@ -1065,7 +1097,20 @@ scheduleCadence({ name: "fx-legacy", market: "fx", openMs: 2 * 3600 * 1000, clos
     scheduleCadence({
       name: `catalog-${key}`, market: g.market, openMs: cad.fetchMs, closedMs: cad.closedMs,
       critical: !!g.critical, guard: egressGuard,
-      fn: () => updateCatalogLive((c) => g.syms.has(c.sym)),
+      fn: async () => {
+        const before = Math.max(0, ...[...g.syms].map((sym) => cache.prices[sym]?.t || 0));
+        await updateCatalogLive((c) => g.syms.has(c.sym));
+        const after = Math.max(0, ...[...g.syms].map((sym) => cache.prices[sym]?.t || 0));
+        // Health stamps per cadence class, only on a real advance —
+        // lastUpdate.energy/metals previously showed boot/8 h legacy
+        // stamps while the catalog classes were fresh every 3 min.
+        if (after > before) {
+          cache.lastUpdate[g.cls] = after;
+          if (g.cls === "energy") cache.lastUpdate.energy = after;
+          if (["pgm", "industrial-yahoo", "industrial-scrape"].includes(g.cls)) cache.lastUpdate.metals = after;
+          saveCache();
+        }
+      },
     });
   }
 }
@@ -1085,7 +1130,9 @@ scheduleCadence({ name: "fx-legacy", market: "fx", openMs: 2 * 3600 * 1000, clos
     const key = `${parts.year}-${parts.month}-${parts.day} ${slot}`;
     if (done.has(key)) return;
     done.add(key);
-    updateCatalogLive((c) => classFor(c).cls === "agri").catch(() => {});
+    updateCatalogLive((c) => classFor(c).cls === "agri")
+      .then(() => { cache.lastUpdate.agri = now(); saveCache(); })
+      .catch(() => {});
   };
   setInterval(agriTick, 5 * 60 * 1000).unref?.();
   // Boot snapshot so agri is never empty after a restart.

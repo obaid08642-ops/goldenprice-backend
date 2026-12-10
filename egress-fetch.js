@@ -50,7 +50,12 @@ export async function fetchTextCached(url, opts = {}, retries = 1, fetchFn = fet
       const headers = { "Accept-Encoding": "gzip, deflate", ...(opts.headers || {}) };
       if (hit?.etag) headers["If-None-Match"] = hit.etag;
       if (hit?.lastModified) headers["If-Modified-Since"] = hit.lastModified;
-      const r = await fetchFn(url, { ...opts, headers });
+      // Hard timeout: a hung upstream must never stall its cadence
+      // scheduler (the next tick is only armed after fn() settles).
+      // 12 s keeps worst-case in-tick source fallback inside the
+      // 180-210 s fast-class intervals even with the one retry.
+      const signal = opts.signal || (typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(12_000) : undefined);
+      const r = await fetchFn(url, { ...opts, headers, signal });
       if (r.status === 304 && hit) { recordEgress(512); return hit.body; } // headers only
       if (!r.ok) {
         const err = new Error(`HTTP ${r.status}`);
