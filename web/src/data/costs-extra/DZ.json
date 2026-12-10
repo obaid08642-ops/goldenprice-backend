@@ -1,30 +1,30 @@
 {
-  "fuel": {
-    "cur": "DZD",
-    "date": "2026-01-01",
-    "diesel": 31,
-    "lpg": 12,
-    "petrol95": 47,
-    "quote": "le prix de l'essence, qui passe de 45,62 DA/litre à 47 DA/L (+1,38 DA), celui du gasoil, qui passe de 29,01 DA/L à 31 DA/L (+1,99 DA), et celui du GPL carburant, qui passe de 9 DA/L à 12 DA/L (+3 DA)",
-    "src": "Algeria Ministry of Hydrocarbons and Mines / ARH price adjustment (in force 1 Jan 2026; unleaded petrol is a single national grade, GPL-c is per-litre autogas)",
-    "url": "https://www.echoroukonline.com/lajustement-des-prix-des-carburants-vise-a-couvrir-les-couts-de-production-et-de-distribution"
-  },
-  "electricity": {
-    "cur": "DZD",
-    "kwh": 1.7787,
-    "period": "2026-11",
-    "src": "CREG (regulator) consumer bill guide, national household progressive tariff 54M, tranche 1 <=125 kWh per quarter (quarterly billing, not monthly) at 177.87 cDA/kWh = DZD 1.7787/kWh excluding taxes; VAT 9% applies to household tranches 1-2, plus fixed consumption duty/housing tax and PMD fixed charge excluded; southern-wilaya state reductions (65% etc.) not applied; tariff grid frozen since 1 Jan 2016 (CREG decision D/22-15/CD), page current as crawled Nov 2026",
-    "url": "https://creg.gov.dz/fr/consommateurs/comment-lire-votre-facture/",
-    "quote": "- **Tranche 1**: Consommation électrique inférieure ou égale à 125 KWh, facturée à un tarif de 177,87 cDA/KWh ; et la consommation de l’énergie gazière inférieure ou égale à 1125 Th, facturée à un tarif de 16,82 cDA/Th.",
-    "subunit": 100
-  },
-  "lpg_cylinder": {
-    "cur": "DZD",
-    "price": 200,
-    "kg": 13,
-    "period": "2026-12-09",
-    "src": "Autorité de Régulation des Hydrocarbures (ARH) current consumer prices incl. all taxes, uniform nationwide, state-regulated butane bottle; page verified 2026-12-09",
-    "url": "https://www.arh.gov.dz/53/produits-petroliers",
-    "quote": "Prix de vente actuels des produits pétroliers aux consommateurs [DA/Unité, en toutes taxes comprises] … Butane conditionné | Bouteille de13 kg | 200,00 … Ces prix sont uniformes sur tout le territoire national."
-  }
+ "electricity": {
+  "cur": "DZD",
+  "kwh": 1.7787,
+  "period": "2026-11",
+  "quote": "- **Tranche 1**: Consommation électrique inférieure ou égale à 125 KWh, facturée à un tarif de 177,87 cDA/KWh ; et la consommation de l’énergie gazière inférieure ou égale à 1125 Th, facturée à un tarif de 16,82 cDA/Th.",
+  "src": "CREG (regulator) consumer bill guide, national household progressive tariff 54M, tranche 1 <=125 kWh per quarter (quarterly billing, not monthly) at 177.87 cDA/kWh = DZD 1.7787/kWh excluding taxes; VAT 9% applies to household tranches 1-2, plus fixed consumption duty/housing tax and PMD fixed charge excluded; southern-wilaya state reductions (65% etc.) not applied; tariff grid frozen since 1 Jan 2016 (CREG decision D/22-15/CD), page current as crawled Nov 2026",
+  "subunit": 100,
+  "url": "https://creg.gov.dz/fr/consommateurs/comment-lire-votre-facture/"
+ },
+ "fuel": {
+  "cur": "DZD",
+  "date": "2026-01-01",
+  "diesel": 31,
+  "lpg": 12,
+  "petrol95": 47,
+  "quote": "le prix de l'essence, qui passe de 45,62 DA/litre à 47 DA/L (+1,38 DA), celui du gasoil, qui passe de 29,01 DA/L à 31 DA/L (+1,99 DA), et celui du GPL carburant, qui passe de 9 DA/L à 12 DA/L (+3 DA)",
+  "src": "Algeria Ministry of Hydrocarbons and Mines / ARH price adjustment (in force 1 Jan 2026; unleaded petrol is a single national grade, GPL-c is per-litre autogas)",
+  "url": "https://www.echoroukonline.com/lajustement-des-prix-des-carburants-vise-a-couvrir-les-couts-de-production-et-de-distribution"
+ },
+ "lpg_cylinder": {
+  "cur": "DZD",
+  "kg": 13,
+  "period": "2026-12-09",
+  "price": 200,
+  "quote": "Prix de vente actuels des produits pétroliers aux consommateurs [DA/Unité, en toutes taxes comprises] … Butane conditionné | Bouteille de13 kg | 200,00 … Ces prix sont uniformes sur tout le territoire national.",
+  "src": "Autorité de Régulation des Hydrocarbures (ARH) current consumer prices incl. all taxes, uniform nationwide, state-regulated butane bottle; page verified 2026-12-09",
+  "url": "https://www.arh.gov.dz/53/produits-petroliers"
+ }
 }

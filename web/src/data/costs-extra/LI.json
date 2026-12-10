@@ -1,0 +1,19 @@
+{
+ "electricity": {
+  "basis": "Household band DC 2,500-4,999 kWh/yr, all taxes included",
+  "cur": "EUR",
+  "kwh": 0.2988,
+  "period": "2026-S1",
+  "quote": "Eurostat nrg_pc_204 2026-S1 LI household electricity DC incl. taxes: 0.2988 EUR/kWh",
+  "src": "Eurostat nrg_pc_204 household electricity DC band (2,500-4,999 kWh/yr), all taxes and levies included, EUR/kWh via Eurostat dissemination API (dataset updated 2026-10-19); weighted-average invoiced price, not a single supplier tariff; EUR figure as published (non-euro countries converted by Eurostat)",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_204?format=JSON&lang=EN&nrg_cons=KWH2500-4999&unit=KWH&tax=I_TAX&currency=EUR&time=2026-S1"
+ },
+ "gas": {
+  "cur": "EUR",
+  "kwh": 0.1285,
+  "period": "2026-S1",
+  "quote": "Eurostat nrg_pc_202 2026-S1 LI household gas D2 incl. taxes: 0.1285 EUR/kWh",
+  "src": "Eurostat nrg_pc_202 household gas D2 band (20-199 GJ/yr), all taxes included, EUR/kWh via Eurostat dissemination API (dataset updated 2026-10-19); non-EU reporters in same response, EUR figure as published (converted by Eurostat), not a national-currency supplier tariff",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_202?format=JSON&lang=EN&nrg_cons=GJ20-199&unit=KWH&tax=I_TAX&currency=EUR&time=2026-S1"
+ }
+}
