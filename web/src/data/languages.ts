@@ -2,8 +2,9 @@
 // dictionaries live in i18n/lang-world/<code>.json. RTL (main): ar, fa, ur, he. RTL (world): sd, ckb.
 // BUILD_SET is injected at build time by astro.config.mjs (vite define):
 // "world" builds the world.radarprice.org set (English + the reserve/new
-// languages below); anything else builds the main radarprice.org set (the 50
-// launch languages — Georgian moved to the world set, see WORLD_FULL_LANGS).
+// languages below); anything else builds the main radarprice.org set (the 49
+// launch languages — Georgian and Armenian moved to the world set; ka is
+// WORLD_FULL_LANGS, hy is home-country (AM) on world).
 // Routes, sitemaps and data endpoints are all gated by
 // LANG_CODES, so each build ships exactly its own set.
 //
@@ -39,7 +40,6 @@ const MAIN_LANGS = [
   { code: "no", native: "Norsk", dir: "ltr", bcp: "nb", host: "main" },
   { code: "fi", native: "Suomi", dir: "ltr", bcp: "fi", host: "main" },
   { code: "az", native: "Azərbaycanca", dir: "ltr", bcp: "az", host: "main" },
-  { code: "hy", native: "Հայերեն", dir: "ltr", bcp: "hy", host: "main" },
   { code: "uz", native: "Oʻzbekcha", dir: "ltr", bcp: "uz", host: "main" },
   { code: "ne", native: "नेपाली", dir: "ltr", bcp: "ne", host: "main" },
   { code: "si", native: "සිංහල", dir: "ltr", bcp: "si", host: "main" },
@@ -59,6 +59,7 @@ const MAIN_LANGS = [
 const WORLD_LANGS = [
   { code: "en", native: "English", dir: "ltr", bcp: "en", host: "main" },
   { code: "ka", native: "ქართული", dir: "ltr", bcp: "ka", host: "world" },
+  { code: "hy", native: "Հայերեն", dir: "ltr", bcp: "hy", host: "world" },
   { code: "as", native: "অসমীয়া", dir: "ltr", bcp: "as", host: "world" }, { code: "gn", native: "Avañe'ẽ", dir: "ltr", bcp: "gn", host: "world" },
   { code: "gu", native: "ગુજરાતી", dir: "ltr", bcp: "gu", host: "world" }, { code: "ha", native: "Hausa", dir: "ltr", bcp: "ha", host: "world" },
   { code: "ht", native: "Kreyòl Ayisyen", dir: "ltr", bcp: "ht", host: "world" }, { code: "ig", native: "Igbo", dir: "ltr", bcp: "ig", host: "world" },

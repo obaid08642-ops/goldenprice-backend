@@ -1,5 +1,7 @@
-// Sitemap index: one file per language (keeps each file small). Each URL lists its sister languages (hreflang).
-import { LANG_CODES } from "../data/languages";
+// Sitemap index: a fixed number of chunked child files (see
+// lib/sitemap-chunks.ts for why per-language children were retired).
+// Each URL lists its sister languages (hreflang).
+import { sitemapChunkIds } from "../lib/sitemap-chunks";
 import { getData } from "../lib/api";
 export async function GET({ site }: { site?: URL }) {
   const base = (site?.toString() ?? "").replace(/\/$/, "");
@@ -9,5 +11,5 @@ export async function GET({ site }: { site?: URL }) {
   const data = await getData();
   const day = data.updated ? new Date(data.updated).toISOString().slice(0, 10) : "";
   const lm = day ? `<lastmod>${day}</lastmod>` : "";
-  return new Response(`<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${LANG_CODES.map((l) => `<sitemap><loc>${base}/sitemap-${l}.xml</loc>${lm}</sitemap>`).join("")}</sitemapindex>`, { headers: { "Content-Type": "application/xml" } });
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${sitemapChunkIds().map((n) => `<sitemap><loc>${base}/sitemap-${n}.xml</loc>${lm}</sitemap>`).join("")}</sitemapindex>`, { headers: { "Content-Type": "application/xml" } });
 }

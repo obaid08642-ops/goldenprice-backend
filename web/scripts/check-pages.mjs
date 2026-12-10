@@ -104,22 +104,22 @@ const urlOf = (file) => {
 // --- sitemap URLs (pathnames only; the two build sets use different hosts) ---
 const sitemapUrls = new Set();
 const sitemapHosts = new Set();
-const langHosts = new Map(); // language code -> Set of hosts its sitemap uses
+const fileHosts = new Map(); // child sitemap filename -> Set of hosts its <loc>s use
 function collectSitemaps(dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
     if (e.isDirectory()) collectSitemaps(p);
     else if (/^sitemap.*\.xml$/.test(e.name)) {
       const xml = fs.readFileSync(p, "utf8");
-      const langM = e.name.match(/^sitemap-([a-z-]+)\.xml$/);
+      const childM = e.name.match(/^sitemap-.+\.xml$/);
       for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
         try {
           const u = new URL(m[1]);
           sitemapUrls.add(u.pathname);
           sitemapHosts.add(u.host);
-          if (langM) {
-            if (!langHosts.has(langM[1])) langHosts.set(langM[1], new Set());
-            langHosts.get(langM[1]).add(u.host);
+          if (childM) {
+            if (!fileHosts.has(e.name)) fileHosts.set(e.name, new Set());
+            fileHosts.get(e.name).add(u.host);
           }
         } catch { fail(p, `unparseable sitemap loc: ${m[1]}`); }
       }
@@ -127,8 +127,8 @@ function collectSitemaps(dir) {
   }
 }
 collectSitemaps(DIST);
-for (const [lang, hosts] of langHosts) {
-  if (hosts.size > 1) fail(`sitemap-${lang}.xml`, `language sitemap mixes hosts: ${[...hosts].join(", ")}`);
+for (const [file, hosts] of fileHosts) {
+  if (hosts.size > 1) fail(file, `sitemap child mixes hosts: ${[...hosts].join(", ")}`);
 }
 // Every <loc> in a build's per-language sitemaps sits on this build's
 // own host by construction (own-host sections plus the world build's
@@ -137,8 +137,8 @@ for (const [lang, hosts] of langHosts) {
 // a pointer file built from the deployment's SITE base, not a page
 // census, so it plays no part here.) A per-language census spanning
 // two hosts (or none) is itself a host-mix defect.
-const langLocHosts = new Set([...langHosts.values()].flatMap((s) => [...s]));
-if (langLocHosts.size !== 1) fail("sitemaps", `per-language sitemap <loc>s span ${langLocHosts.size} hosts (${[...langLocHosts].join(", ") || "none"}) — one build's language sitemaps must use exactly one host`);
+const langLocHosts = new Set([...fileHosts.values()].flatMap((s) => [...s]));
+if (langLocHosts.size !== 1) fail("sitemaps", `sitemap child <loc>s span ${langLocHosts.size} hosts (${[...langLocHosts].join(", ") || "none"}) — one build's sitemap children must use exactly one host`);
 const buildHost = langLocHosts.size === 1 ? [...langLocHosts][0] : null;
 
 const attr = (tag, name) => {

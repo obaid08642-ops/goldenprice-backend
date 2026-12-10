@@ -90,8 +90,14 @@ if (page) {
   })();
 
   async function loadDicts() {
+    // Dictionaries ride in the /boot/<lang>.json payload (field `dict`);
+    // the separate /i18n-data/<lang>.json files were retired to free
+    // dist file-count headroom (20,000-file Pages cap, 2026-12-10).
     for (const l of new Set(["en", boot.lang])) {
-      try { registerDict(l, await fetch(`/i18n-data/${l}.json`).then((r) => r.json())); } catch { /* keep server-rendered text */ }
+      try {
+        const j = await fetch(`/boot/${l}.json`).then((r) => r.json());
+        if (j?.dict?.ui) registerDict(l, j.dict);
+      } catch { /* keep server-rendered text */ }
     }
   }
 
