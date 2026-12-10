@@ -4,9 +4,10 @@ import { TOP_CURRENCIES, type Country } from "../data/countries";
 import { type Lang } from "../data/languages";
 import { iconHtml } from "./icons";
 import { GOLD_ESTIMATE_BASIS, type Retail } from "../data/retail";
-import type { Costs } from "../data/costs";
+import type { Costs, FuelTier } from "../data/costs";
 import type { GoldPremium } from "../data/gold-premium";
 import type { AdminNotice } from "../data/admin-notices";
+import type { Disclosure } from "../data/disclosures";
 import { COINS } from "../data/coins";
 import { assetLabel, contentOf, kwOf, t } from "../i18n/ui";
 import { countryName, currencyName, fmt, pct } from "./format";
@@ -14,7 +15,7 @@ import { adSlotHtml } from "./ads";
 import { assetHref, brandName, url } from "./paths";
 import type { Data } from "./api";
 
-export interface Ctx { lang: Lang; country: Country; asset: Asset; unit: string; data: Data; retail: Retail | null; fuel?: Costs["fuel"] | null; gp?: GoldPremium | null; notice?: AdminNotice | null; heroHref?: string }
+export interface Ctx { lang: Lang; country: Country; asset: Asset; unit: string; data: Data; retail: Retail | null; fuel?: Costs["fuel"] | null; gp?: GoldPremium | null; notice?: AdminNotice | null; disclosure?: Disclosure | null; heroHref?: string }
 const UNIT_KEY: Record<string, string> = { gram: "u_gram", ounce: "u_ounce", kilo: "u_kilo", tola: "u_tola", g10: "u_g10", ton: "u_ton", lb: "u_lb", share: "u_share", rate: "u_rate", mbf: "u_mbf", barrel: "u_barrel", mmbtu: "u_mmbtu", gallon: "u_gallon", litre: "u_litre", bushel: "u_bushel", cwt: "u_cwt", quintal: "u_quintal", ardeb: "u_ardeb", coin: "u_coin", point: "u_point" };
 export const assetName = (lang: Lang, a: Asset) => assetLabel(lang, a.slug, a.name);
 export const unitLabel = (lang: Lang, unit: string) => t(lang, UNIT_KEY[unit] ?? "u_coin");
@@ -23,6 +24,22 @@ export const hasPrice = (data: Data, a: Asset) => data.items[a.sym]?.price != nu
 /** slugs of CORE assets with a price in this snapshot — the set that gets country pages */
 export const pricedCore = (data: Data) => CORE.filter((a) => data.items[a.sym]?.price != null).map((a) => a.slug);
 const rateOf = (c: Ctx) => c.data.rates[c.country.cur] ?? 1;
+/** Multi-tier local fuel prices (Iran/Venezuela): the lead tier is the
+ * row's petrol95 hero figure; every tier is also named in the FAQ/card
+ * note so no surface presents one tier as the country's only price.
+ * Tier values are per litre in the tier's own currency (row currency
+ * when `cur` is absent); a range is used only where the source itself
+ * publishes an approximate range, never as an invented exact figure. */
+export const fuelTierLabel = (lang: Lang, tier: FuelTier) =>
+  t(lang, `fuel_tier_${tier.label}`, tier.volume != null ? { volume: fmt(lang, tier.volume, 0) } : {});
+export const fuelTierText = (lang: Lang, row: NonNullable<Costs["fuel"]>, tier: FuelTier) => {
+  const cur = tier.cur ?? row.cur;
+  const value = tier.range ? `${fmt(lang, tier.range[0])}–${fmt(lang, tier.range[1])}` : fmt(lang, tier.value);
+  return `${fuelTierLabel(lang, tier)}: ${value} ${cur}`;
+};
+export const fuelTierNote = (lang: Lang, row: NonNullable<Costs["fuel"]> | null | undefined) =>
+  row?.tiers?.length ? t(lang, "fuel_tiers_note", { tiers: row.tiers.map((tier) => fuelTierText(lang, row, tier)).join("; ") }) : "";
+
 /** price of asset `a` in the page currency per `unit` (indices stay in points) */
 export function local(c: Ctx, a: Asset, unit: string): number | null {
   const u = c.data.items[a.sym]?.price;
@@ -96,18 +113,37 @@ export function renderHero(c: Ctx) {
   // local price. Unlike administered assets it keeps the USD globox: the
   // benchmark in USD beside its conversion is exactly the honest pair.
   const benchmark = asset.pricing === "benchmark";
-  const fuelRow = administered && asset.slug === "gasoline" ? c.fuel : null;
+  // Local-fuel promotion parity: gasoline promotes the verified petrol95
+  // price, heating-oil the verified kerosene/heating-gas-oil price (EU
+  // Weekly Oil Bulletin heating gas oil via fetch-costs.py, Jordan
+  // kerosene via costs-extra). Per-country conditional: no field, no
+  // local block, benchmark labelling stands.
+  const fuelField = administered ? ({ gasoline: "petrol95", "heating-oil": "kerosene" } as const)[asset.slug as "gasoline" | "heating-oil"] : undefined;
+  const fuelRow = fuelField ? c.fuel : null;
+  const localVal = fuelRow && fuelField ? fuelRow[fuelField] : null;
   let localFuelHtml = "";
-  if (fuelRow?.petrol95 != null) {
-    // costs petrol95 is per litre in the row's own currency. Convert to the
+  if (fuelRow && localVal != null) {
+    // costs fuel values are per litre in the row's own currency. Convert to the
     // page currency (the costs.astro conv), then express it per the
     // catalog's canonical fuel unit (US gallon = 3.785411784 litres, the
     // constant the unit converter uses) so perUnit() reaches the selected
     // unit exactly through the Phase A litre/gallon unit factors.
-    const perLitre = (fuelRow.petrol95 / (c.data.rates[fuelRow.cur] ?? NaN)) * rateOf(c);
+    const perLitre = (localVal / (c.data.rates[fuelRow.cur] ?? NaN)) * rateOf(c);
     const v = perUnit(asset, perLitre * 3.785411784, unit);
     if (Number.isFinite(v)) {
-      localFuelHtml = `<div class="pwrap lfuel" data-local-fuel><div class="p n">${fmt(lang, v)}<small>${curLabel(c)}</small></div><span class="plabel loc">${t(lang, "local_price")}</span><div class="k small lsrc">${t(lang, "costs_asof", { date: fuelRow.date })} · ${t(lang, "costs_source", { src: fuelRow.src })}</div></div>`;
+      const tiers = fuelRow.tiers ?? [];
+      const leadTier = tiers.find((tier) => tier.lead);
+      const tierValue = (tier: FuelTier, value: number) =>
+        perUnit(asset, ((value / (c.data.rates[tier.cur ?? fuelRow.cur] ?? NaN)) * rateOf(c)) * 3.785411784, unit);
+      const otherTiers = tiers.filter((tier) => !tier.lead).map((tier) => {
+        const shown = tier.range
+          ? `${fmt(lang, tierValue(tier, tier.range[0]))}–${fmt(lang, tierValue(tier, tier.range[1]))}`
+          : fmt(lang, tierValue(tier, tier.value ?? NaN));
+        return `<li>${fuelTierLabel(lang, tier)}: <span class="n">${shown} ${curLabel(c)}</span></li>`;
+      }).join("");
+      const tierList = otherTiers ? `<ul class="k small" data-fuel-tiers style="margin:4px 0 0;padding-inline-start:18px">${otherTiers}</ul>` : "";
+      const leadLabel = leadTier ? ` · ${fuelTierLabel(lang, leadTier)}` : "";
+      localFuelHtml = `<div class="pwrap lfuel" data-local-fuel><div class="p n">${fmt(lang, v)}<small>${curLabel(c)}</small></div><span class="plabel loc">${t(lang, "local_price")}${leadLabel}</span>${tierList}<div class="k small lsrc">${t(lang, "costs_asof", { date: fuelRow.date })} · ${t(lang, "costs_source", { src: fuelRow.src })}</div></div>`;
     }
   }
   // Local vs global (stacked on mobile via .prices): the local price in the
@@ -380,8 +416,40 @@ export function renderGoldPremium(c: Ctx) {
       : `${fmt(lang, r.min)}–${fmt(lang, r.max)} ${gp.cur}${r.unit === "per_tola" ? " / tola" : ` / ${t(lang, "u_gram")}`}`;
     note += ` ${t(lang, "gp_range", { term, range })}`;
   }
+  if (gp.wedge) note += ` ${t(lang, "gp_wedge", { why: lang === "ar" && gp.wedge.whyAr ? gp.wedge.whyAr : gp.wedge.why, date: gp.wedge.date, src: gp.wedge.src })}`;
   note += ` ${t(lang, "costs_asof", { date: gp.date })} · ${t(lang, "costs_source", { src: gp.src })}`;
   return `<section class="card"><h2>${t(lang, "gp_title", { country: countryName(lang, country.code) })}</h2><div class="tbl"><table class="ptbl"><thead><tr><th>${t(lang, "karat")}</th><th class="n">${t(lang, "gp_board")} · ${country.cur}</th><th class="n">${t(lang, "global_price")} · ${country.cur}</th><th class="n">${t(lang, "gp_diff")} · ${country.cur}</th></tr></thead><tbody>${rows}</tbody></table></div><div class="k small">${note}</div></section>`;
+}
+
+/** Other metals on the same publisher board as the gold board (e.g. IBJA
+    silver 999 per kg): observed board figure beside the spot-derived price
+    in the same unit, with the difference. Excludes GST/making charges. */
+export function renderMetalBoard(c: Ctx) {
+  const { lang, country, asset, gp } = c;
+  const metal = asset.sym === "SILVER" ? "silver" : asset.sym === "PLATINUM" ? "platinum" : null;
+  if (!metal || !gp?.metals?.[metal]) return "";
+  const mb = gp.metals[metal];
+  const unit = mb.unit === "kg" ? "kilo" : mb.unit === "10g" ? "g10" : "gram";
+  const spot = local(c, asset, unit);
+  if (spot == null) return "";
+  const board = (mb.price / (c.data.rates[gp.cur] ?? NaN)) * (c.data.rates[country.cur] ?? 1);
+  if (!Number.isFinite(board)) return "";
+  const diff = board - spot, pctv = spot ? (diff / spot) * 100 : 0;
+  const unitLbl = unitLabel(lang, unit);
+  const note = `${t(lang, "mb_note", { unit: unitLbl })} ${t(lang, "costs_asof", { date: mb.date ?? gp.date })} · ${t(lang, "costs_source", { src: gp.src })}`;
+  return `<section class="card"><h2>${t(lang, "mb_title", { metal: assetName(lang, asset), country: countryName(lang, country.code) })}</h2><div class="tbl"><table class="ptbl"><thead><tr><th>${mb.purity}</th><th class="n">${t(lang, "gp_board")} · ${country.cur}</th><th class="n">${t(lang, "global_price")} · ${country.cur}</th><th class="n">${t(lang, "gp_diff")} · ${country.cur}</th></tr></thead><tbody><tr><td>${unitLbl}</td><td class="n">${fmt(lang, board)}</td><td class="n">${fmt(lang, spot)}</td><td class="n">${diff >= 0 ? "+" : "−"}${fmt(lang, Math.abs(diff))} (${diff >= 0 ? "+" : "−"}${fmt(lang, Math.abs(pctv), 1)}%)</td></tr></tbody></table></div><div class="k small">${note}</div></section>`;
+}
+
+/** Parallel-market / P2P disclosure note (data/disclosures.json): where a
+    parallel rate exists but publishing a live number is illegal, unsafe or
+    unsourceable, the page says so plainly instead of implying the official
+    rate is the only rate. No parallel figure is ever rendered here. */
+export function renderDisclosure(c: Ctx) {
+  const { lang, country, disclosure: d } = c;
+  if (!d) return "";
+  const body = lang === "ar" && d.bodyAr ? d.bodyAr : d.body;
+  const figs = d.figures?.length ? `<div class="tbl"><table><tbody>${d.figures.map((f) => `<tr><td>${f.label}</td><td class="n">${fmt(lang, f.value)} ${f.cur}</td></tr>`).join("")}</tbody></table></div>` : "";
+  return `<section class="card"><h2>${t(lang, "disc_h", { country: countryName(lang, country.code) })}</h2><p>${body}</p>${figs}<div class="k small">${t(lang, "costs_asof", { date: d.date })} · ${t(lang, "costs_source", { src: d.src })}</div></section>`;
 }
 
 /** Administered-price notice (data/admin-notices/<slug>-<CC>.json): the
@@ -394,7 +462,7 @@ export function renderAdminNotice(c: Ctx) {
   const { lang, country, asset, notice: n } = c;
   if (!n) return "";
   const label = lang === "ar" && n.labelAr ? n.labelAr : n.label;
-  const unit = n.unit.startsWith("bag") ? `${n.kgPerUnit} kg bag` : n.unit === "litre" ? t(lang, "per_litre") : unitLabel(lang, n.unit);
+  const unit = n.unit.startsWith("bag") ? `${n.kgPerUnit} kg bag` : n.unit === "litre" ? t(lang, "per_litre") : n.unit.startsWith("bushel") ? unitLabel(lang, "bushel") : unitLabel(lang, n.unit);
   const price = n.valueMax != null && n.valueMax !== n.value ? `${fmt(lang, n.value)}–${fmt(lang, n.valueMax)}` : fmt(lang, n.value);
   const line = t(lang, "an_line", { label, price, cur: n.cur, unit, season: n.season, src: n.src, date: n.date });
   // per-tonne equivalent in the page currency, exact kg conversion only
