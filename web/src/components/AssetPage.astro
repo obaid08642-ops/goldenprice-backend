@@ -8,6 +8,7 @@ import { ALL_LANGS, type Lang } from "../data/languages";
 import { retailFor } from "../data/retail";
 import { costsFor } from "../data/costs";
 import { goldPremiumFor } from "../data/gold-premium";
+import { adminNoticeFor } from "../data/admin-notices";
 import { keywordsFor } from "../data/keywords";
 import { composePhrases, composeGeneral, questionStemsFor, isDenied, localFormsFor } from "../data/kw2";
 import { SPECS, VENUE_HOURS } from "../data/specs";
@@ -18,7 +19,7 @@ import { CATALOG } from "../../../catalog.js";
 import { assetSource } from "../../../data-sources.js";
 import { iconHtml } from "../lib/icons";
 import { url, assetHref, isPrimary, pageExists } from "../lib/paths";
-import { allCurrencies, assetName, hasPrice, local, renderBarLadder, renderBars, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderShopTable, renderGoldPremium, renderSide, renderStats, renderContent, renderTicker, renderHomeCats, renderUsed, renderWeights, statusChipHtml, unitLabel, type Ctx, renderBrief } from "../lib/render";
+import { allCurrencies, assetName, hasPrice, local, renderBarLadder, renderBars, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderShopTable, renderGoldPremium, renderAdminNotice, renderSide, renderStats, renderContent, renderTicker, renderHomeCats, renderUsed, renderWeights, statusChipHtml, unitLabel, type Ctx, renderBrief } from "../lib/render";
 
 interface Props { lang: Lang; country: Country; view: "asset" | "home" | "markets" | "rates" | "calc" | "compare"; asset?: Asset | null; tail?: boolean }
 const { lang, country, view, asset = null, tail = false } = Astro.props;
@@ -30,6 +31,9 @@ const fuel = costsFor(country.code)?.fuel ?? null;
 // Association/official/market board gold gram price for this country, when
 // a verified row exists (data/gold-premium/<CC>.json).
 const gp = goldPremiumFor(country.code);
+// Official administered price (MSP/procurement/farmgate) for this asset in
+// this country, when a verified notice exists (data/admin-notices/).
+const notice = view === "asset" && asset ? adminNoticeFor(asset.slug, country.code) : null;
 // Tax-calculator payload: every country with researched gold tax data (any of
 // bullion VAT / jewelry VAT / import duty), so the visitor can switch country
 // without leaving the calculators page. Rates ride along so the client can
@@ -55,7 +59,7 @@ const a = asset ?? ASSETS[0];
 // Indian gold — and every other asset on its catalog default, which is
 // what defaultUnitFor returns for non-precious kinds.
 const unit = defaultUnitFor(country.code, a);
-const c: Ctx = { lang, country, asset: a, unit, data, retail, fuel, gp, heroHref: view === "home" ? url(lang, country.code, "gold") : undefined };
+const c: Ctx = { lang, country, asset: a, unit, data, retail, fuel, gp, notice, heroHref: view === "home" ? url(lang, country.code, "gold") : undefined };
 const aName = assetName(lang, a);
 const uName = unitLabel(lang, unit);
 const priceNow = fmt(lang, local(c, a, unit));
@@ -128,6 +132,14 @@ if (view === "asset" && a.sym === "GOLD" && gp && faq.length) {
   const perGram = gp.quotedUnit === "tola" ? gp.grams[String(k)] / 11.6638 : gp.grams[String(k)];
   const p = (perGram / (data.rates[gp.cur] ?? NaN)) * (data.rates[country.cur] ?? 1);
   if (Number.isFinite(p)) faq.push([t(lang, "gp_faq_q", { country: cn }), t(lang, "gp_faq_a", { k, country: cn, p: fmt(lang, p), cur: country.cur, date: gp.date, src: gp.src, term: lang === "ar" ? (gp.termAr ?? gp.term) : lang === "en" ? gp.termEn : gp.term })]);
+}
+// Administered-price FAQ: the citable official figure with its season,
+// publisher and date, only where a verified notice exists.
+if (view === "asset" && notice && faq.length) {
+  const label = lang === "ar" && notice.labelAr ? notice.labelAr : notice.label;
+  const unit = notice.unit === "bag64" ? "64 kg bag" : notice.unit === "litre" ? t(lang, "per_litre") : unitLabel(lang, notice.unit);
+  const price = notice.valueMax != null && notice.valueMax !== notice.value ? `${fmt(lang, notice.value)}–${fmt(lang, notice.valueMax)}` : fmt(lang, notice.value);
+  faq.push([t(lang, "an_faq_q", { asset: aName, country: cn }), `${t(lang, "an_line", { label, price, cur: notice.cur, unit, season: notice.season, src: notice.src, date: notice.date })} ${t(lang, "an_note", { country: cn })}`]);
 }
 // Keyword Layer v2 (Layer C): +2 keyword-phrased FAQ questions on asset
 // pages, from the verified question stems (data/kw2/questions.json), answered
@@ -419,6 +431,8 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
     )}
 
     {weightsHtml && <section class="card" id="weights" set:html={weightsHtml} />}
+
+    {view === "asset" && notice && <div class="stack" id="adminnotice" set:html={renderAdminNotice(c)} />}
 
     {view === "asset" && (a.sym === "GOLD" || a.sym === "SILVER") && (
       <>

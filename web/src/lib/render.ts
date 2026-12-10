@@ -6,6 +6,7 @@ import { iconHtml } from "./icons";
 import { GOLD_ESTIMATE_BASIS, type Retail } from "../data/retail";
 import type { Costs } from "../data/costs";
 import type { GoldPremium } from "../data/gold-premium";
+import type { AdminNotice } from "../data/admin-notices";
 import { COINS } from "../data/coins";
 import { assetLabel, contentOf, kwOf, t } from "../i18n/ui";
 import { countryName, currencyName, fmt, pct } from "./format";
@@ -13,8 +14,8 @@ import { adSlotHtml } from "./ads";
 import { assetHref, brandName, url } from "./paths";
 import type { Data } from "./api";
 
-export interface Ctx { lang: Lang; country: Country; asset: Asset; unit: string; data: Data; retail: Retail | null; fuel?: Costs["fuel"] | null; gp?: GoldPremium | null; heroHref?: string }
-const UNIT_KEY: Record<string, string> = { gram: "u_gram", ounce: "u_ounce", kilo: "u_kilo", tola: "u_tola", g10: "u_g10", ton: "u_ton", lb: "u_lb", share: "u_share", rate: "u_rate", mbf: "u_mbf", barrel: "u_barrel", mmbtu: "u_mmbtu", gallon: "u_gallon", litre: "u_litre", bushel: "u_bushel", cwt: "u_cwt", coin: "u_coin", point: "u_point" };
+export interface Ctx { lang: Lang; country: Country; asset: Asset; unit: string; data: Data; retail: Retail | null; fuel?: Costs["fuel"] | null; gp?: GoldPremium | null; notice?: AdminNotice | null; heroHref?: string }
+const UNIT_KEY: Record<string, string> = { gram: "u_gram", ounce: "u_ounce", kilo: "u_kilo", tola: "u_tola", g10: "u_g10", ton: "u_ton", lb: "u_lb", share: "u_share", rate: "u_rate", mbf: "u_mbf", barrel: "u_barrel", mmbtu: "u_mmbtu", gallon: "u_gallon", litre: "u_litre", bushel: "u_bushel", cwt: "u_cwt", quintal: "u_quintal", ardeb: "u_ardeb", coin: "u_coin", point: "u_point" };
 export const assetName = (lang: Lang, a: Asset) => assetLabel(lang, a.slug, a.name);
 export const unitLabel = (lang: Lang, unit: string) => t(lang, UNIT_KEY[unit] ?? "u_coin");
 export const defaultUnit = (a: Asset) => a.units[0].key;
@@ -381,6 +382,29 @@ export function renderGoldPremium(c: Ctx) {
   }
   note += ` ${t(lang, "costs_asof", { date: gp.date })} · ${t(lang, "costs_source", { src: gp.src })}`;
   return `<section class="card"><h2>${t(lang, "gp_title", { country: countryName(lang, country.code) })}</h2><div class="tbl"><table class="ptbl"><thead><tr><th>${t(lang, "karat")}</th><th class="n">${t(lang, "gp_board")} · ${country.cur}</th><th class="n">${t(lang, "global_price")} · ${country.cur}</th><th class="n">${t(lang, "gp_diff")} · ${country.cur}</th></tr></thead><tbody>${rows}</tbody></table></div><div class="k small">${note}</div></section>`;
+}
+
+/** Administered-price notice (data/admin-notices/<slug>-<CC>.json): the
+    official floor/procurement/farmgate price for this asset in this
+    country, in its local unit (quintal/ardeb/bag), dated and sourced. It
+    sits beside — never inside — the benchmark hero: the hero figure stays
+    the wholesale benchmark converted for reference, and the note says the
+    administered figure is set by the authorities, not a market price. */
+export function renderAdminNotice(c: Ctx) {
+  const { lang, country, asset, notice: n } = c;
+  if (!n) return "";
+  const label = lang === "ar" && n.labelAr ? n.labelAr : n.label;
+  const unit = n.unit === "bag64" ? "64 kg bag" : n.unit === "litre" ? t(lang, "per_litre") : unitLabel(lang, n.unit);
+  const price = n.valueMax != null && n.valueMax !== n.value ? `${fmt(lang, n.value)}–${fmt(lang, n.valueMax)}` : fmt(lang, n.value);
+  const line = t(lang, "an_line", { label, price, cur: n.cur, unit, season: n.season, src: n.src, date: n.date });
+  // per-tonne equivalent in the page currency, exact kg conversion only
+  let equiv = "";
+  if (n.kgPerUnit) {
+    const perTon = (n.value / n.kgPerUnit) * 1000;
+    const conv = (perTon / (c.data.rates[n.cur] ?? NaN)) * (c.data.rates[country.cur] ?? 1);
+    if (Number.isFinite(conv)) equiv = ` ≈ ${fmt(lang, conv)} ${country.cur} / ${t(lang, "u_ton")}`;
+  }
+  return `<section class="card"><h2>${t(lang, "an_title", { asset: assetName(lang, asset), country: countryName(lang, country.code) })}</h2><div class="big n">${price} <span class="k">${n.cur} / ${unit}${equiv}</span></div><p>${line}</p><div class="k small">${t(lang, "an_note", { country: countryName(lang, country.code) })}${n.note ? ` ${n.note}` : ""}</div></section>`;
 }
 
 export function renderSide(c: Ctx) {
