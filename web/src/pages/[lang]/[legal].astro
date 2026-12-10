@@ -15,7 +15,7 @@ const alternates = [...ALL_LANGS.map((l) => ({ hreflang: l.code, href: `/${l.cod
 const country = COUNTRIES.find((c) => langsFor(c)[0] === lang) ?? COUNTRIES.find((c) => langsFor(c).includes(lang)) ?? COUNTRIES.find((c) => c.code === "US")!;
 const title = t(lang, legal);
 const paras = legalOf(lang, legal, SITE_NAME);
-const api = import.meta.env.PUBLIC_API_URL || "https://goldenprice-backend.onrender.com";
+const api = import.meta.env.PUBLIC_API_URL || "https://api.radarprice.org";
 const ui = { ok: t(lang, legal === "contact" ? "contact_ok" : "dev_key"), err: t(lang, legal === "contact" ? "contact_err" : "dev_err") };
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/${legal}/`} alternates={alternates} title={`${title} – ${SITE_NAME}`} description={paras[0] ?? title}>

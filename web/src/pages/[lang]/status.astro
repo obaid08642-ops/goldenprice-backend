@@ -15,7 +15,7 @@ const alternates = [
   { hreflang: "x-default", href: `/en/status/` },
 ];
 const country = COUNTRIES.find((x) => langsFor(x)[0] === lang) ?? COUNTRIES.find((x) => langsFor(x).includes(lang)) ?? COUNTRIES.find((x) => x.code === "US")!;
-const api = import.meta.env.PUBLIC_API_URL || "https://goldenprice-backend.onrender.com";
+const api = import.meta.env.PUBLIC_API_URL || "https://api.radarprice.org";
 const ui = { fresh: s.fresh, stale: s.stale, error: s.error, feed: lang === "ar" ? "مصدر رادار الأسعار" : "Radar Price feed" };
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/status/`} alternates={alternates} title={`${s.title} – ${SITE_NAME}`} description={s.intro}>

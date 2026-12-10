@@ -15,7 +15,7 @@ export function getStaticPaths() { return LANG_CODES.map((lang) => ({ params: { 
 const { lang } = Astro.props as { lang: Lang };
 const alternates = [...LANG_CODES.map((l) => ({ hreflang: l, href: `/${l}/developers/` })), { hreflang: "x-default", href: `/en/developers/` }];
 const country = COUNTRIES.find((c) => langsFor(c)[0] === lang) ?? COUNTRIES.find((c) => langsFor(c).includes(lang)) ?? COUNTRIES.find((c) => c.code === "US")!;
-const api = (import.meta.env.PUBLIC_API_URL as string) || "https://goldenprice-backend.onrender.com";
+const api = (import.meta.env.PUBLIC_API_URL as string) || "https://api.radarprice.org";
 // Printed API base for customers: /v1 is proxied through the site domain
 // (web/functions/v1/[[path]].js), so the public base is radarprice.org.
 // `api` above stays on the backend origin — the page's own form calls
