@@ -68,7 +68,7 @@ export function assetSource(c) {
     sourceUrl: primary.url,
     licensing: [primary.license, ...(INDUSTRIAL_SCRAPE.has(c.sym) && f.backup === "tradingeconomics" ? [SCRAPE_LICENSING_NOTE] : [])].join(" "),
     updateFrequency: f.frequency,
-    benchmark: c.yahoo ?? null,
+    benchmark: null, // upstream benchmark symbology is never exposed (owner rule); field kept for API compatibility
     transformation: c.factor && c.factor !== 1 ? `Catalog factor ×${c.factor} applied to the feed value to reach the canonical unit.` : "Feed value is already in the canonical unit.",
     currencyConversion: GLOBAL_METHOD.currencyConversion,
     rounding: GLOBAL_METHOD.rounding,

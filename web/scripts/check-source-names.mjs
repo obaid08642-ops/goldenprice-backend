@@ -5,11 +5,22 @@
 //   - data-sources.js public strings (provider name/license, method,
 //     frequency) — internal provider KEYS stay legal (never rendered);
 //   - status page copy (web/src/data/status.ts values);
-//   - all 97 dictionaries (except content.*.about asset descriptions,
-//     e.g. BNB's ecosystem description — that names the asset, not a feed);
+//   - all 97 dictionaries, asset about-descriptions included (BNB's
+//     note was neutralised 2026-12-10; no exception remains);
 //   - rendered templates / public generators (asset page, status,
-//     developers, llms.txt, OpenAPI, render, share card, base layout,
-//     MCP tool descriptions), comments stripped.
+//     developers, llms.txt, llms-full.txt, OpenAPI, render, share card,
+//     base layout, MCP tool descriptions, specs venue strings),
+//     comments stripped;
+//   - API payload serialisation (server.js / clients.js /
+//     data-quality.js / data-sources.js / mcp-tools.js): raw internal
+//     src/provider/benchmark tags must never reach a response — the
+//     neutral publicSrc/"Radar Price"/null forms are required instead;
+//   - the JS bundle surface (web/src): no upstream-host fallback
+//     (onrender) and no internal monthly-series tag (pinksheet);
+//   - related-search keyword data + the kw2 denylist: no provider or
+//     competitor brand phrases, and the denylist "*" set must keep
+//     covering every brand;
+//   - README.md (public repo front page).
 // Local administered/board prices keep their publisher name + date
 // (ministry, Aramco, شعبة الذهب, EU Weekly Oil Bulletin, Eurostat…):
 // that is the price-setter's identity, not our upstream, and is NOT
@@ -24,7 +35,13 @@ const ROOT = process.argv[2]
   : path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 
 const BANNED =
-  /twelvedata|twelve data|saudigold|yahoo finance|coingecko|binance|coincap|metals\.dev|kitco|trading ?economics|westmetall|pink sheet|\bfred\b|open\.er-api|exchangerate-api|alpha ?vantage|world bank/i;
+  /twelvedata|twelve data|saudigold|yahoo|coingecko|binance|coincap|metals\.dev|kitco|trading ?economics|westmetall|pink ?sheet|\bfred\b|open\.er-api|\ber-api\b|exchangerate|alpha ?vantage|world bank|dexscreener|frankfurter|thestreetgold|metalpriceapi|pancakeswap|coinmarketcap|coinbase|kraken/i;
+// Related-search phrases additionally ban competitor brands (the chart
+// library credit in templates is a licence attribution, not a price
+// provider, so tradingview is banned in keyword data only).
+const KW_BANNED =
+  /\b(kitco|binance|coingecko|coinmarketcap|yahoo|trading ?economics|investing\.com|goldprice(\.org)?|coinbase|kraken|dexscreener|coincap|bloomberg|tradingview|coindesk|google finance|moneycontrol|twelvedata|twelve data|alpha ?vantage|metals\.dev|westmetall|frankfurter|pink ?sheet|world bank|exchangerate|er-api|saudigold|pancakeswap|thestreetgold|metalpriceapi)\b/i;
+const KW_DENY_REQUIRED = ["binance", "kitco", "yahoo", "coingecko", "trading economics", "coinbase", "kraken", "dexscreener", "coincap", "twelvedata", "alpha vantage", "metals.dev", "westmetall", "frankfurter", "pink sheet", "world bank", "goldprice"];
 
 const failures = [];
 const check = (where, text) => {
@@ -57,7 +74,7 @@ for (const dir of ["web/src/i18n/lang", "web/src/i18n/lang-world"]) {
     const dict = JSON.parse(fs.readFileSync(path.join(abs, f), "utf8"));
     const walk = (o, p) => {
       if (typeof o === "string") {
-        if (!/^content\.[^.]+\.about$/.test(p)) check(`${dir}/${f} ${p}`, o);
+        check(`${dir}/${f} ${p}`, o);
       } else if (Array.isArray(o)) o.forEach((v, i) => walk(v, `${p}[${i}]`));
       else if (o && typeof o === "object")
         for (const [k, v] of Object.entries(o)) walk(v, p ? `${p}.${k}` : k);
@@ -72,6 +89,9 @@ const TEMPLATES = [
   "web/src/pages/[lang]/status.astro",
   "web/src/pages/[lang]/developers.astro",
   "web/src/pages/llms.txt.ts",
+  "web/src/pages/llms-full.txt.ts",
+  "web/src/data/specs.ts",
+  "web/src/lib/api.ts",
   "web/src/pages/openapi.json.ts",
   "web/src/lib/render.ts",
   "web/src/layouts/Base.astro",
@@ -83,9 +103,103 @@ for (const rel of TEMPLATES) {
   const s = read(rel)
     .replace(/\/\*[\s\S]*?\*\//g, "")
     .replace(/<!--[\s\S]*?-->/g, "")
-    .replace(/(^|[^:])\/\/.*$/gm, "$1");
+    .replace(/(^|[^:])\/\/.*$/gm, "$1")
+    .replace(/\.(yahoo|src|provider|benchmark)\b/g, ""); // internal property accesses never render; copy strings (incl. metals.dev) still checked
   check(rel, s);
 }
+
+// 5) API payload serialisation — raw internal tags must never be
+//    serialised; the neutral forms are required to exist.
+{
+  const RAW_PAYLOAD = [
+    [/src:\s*v\.src\b/, "raw cache src serialised"],
+    [/src:\s*cur\?\.src\b/, "raw overview src serialised"],
+    [/provider:\s*entry\?\.src\s*\?\s*String\(entry\.src\)/, "raw provider derived from src tag"],
+    [/benchmark:\s*c\??\.yahoo\b/, "upstream benchmark symbology serialised"],
+    [/benchmarkTicker:\s*entry\.yahoo\b/, "upstream benchmark ticker serialised"],
+    [/res\.json\(v\)/, "raw cache entry serialised"],
+    [/res\.json\(RATES\)/, "raw rates object (upstream source host) serialised"],
+    [/res\.json\(r\)/, "raw rates object (upstream source host) serialised"],
+    [/^\s*return r;$/m, "raw rates object returned (MCP get_rates)"],
+    [/er-api \$\{/, "health breach string names the upstream host"],
+    [/ECB\/Frankfurter/, "health breach string names the reference provider"],
+    [/feeds = \[\.\.\.bySrc\.entries\(\)\]/, "status feed names are raw provider ids"],
+  ];
+  const REQUIRED = [
+    ["server.js", /publicSrc\(/, "publicSrc neutralisation"],
+    ["server.js", /source: "Radar Price"/, "neutral rates source"],
+    ["server.js", /name: `feed-\$\{i \+ 1\}`/, "neutral status feed labels"],
+    ["clients.js", /source: "Radar Price"/, "neutral /v1+MCP rates source"],
+    ["data-quality.js", /provider: entry\?\.src \? "Radar Price" : null/, "neutral provider"],
+    ["data-quality.js", /benchmark: null/, "neutral benchmark"],
+    ["data-sources.js", /benchmark: null/, "neutral registry benchmark"],
+    ["mcp-tools.js", /benchmarkTicker: null/, "neutral MCP benchmarkTicker"],
+  ];
+  for (const rel of ["server.js", "clients.js", "data-quality.js", "data-sources.js", "mcp-tools.js"]) {
+    if (!fs.existsSync(path.join(ROOT, rel))) continue;
+    const s = read(rel);
+    for (const [re, why] of RAW_PAYLOAD)
+      // statusReport() is admin-only ops (ageHours shape) and keeps the
+      // raw tag deliberately; every public serialisation must neutralise.
+      if (s.split("\n").some((line) => re.test(line) && !/ageHours/.test(line)))
+        failures.push(`${rel}: ${why} (payload provider leak)`);
+  }
+  for (const [rel, re, why] of REQUIRED) {
+    if (!fs.existsSync(path.join(ROOT, rel))) continue;
+    if (!re.test(read(rel))) failures.push(`${rel}: missing ${why} (payload neutralisation removed?)`);
+  }
+  // clients.js neutralises the rates source on three surfaces
+  // (/v1/rates, /v1/currencies, MCP get_rates) — all three must stay.
+  if (fs.existsSync(path.join(ROOT, "clients.js"))) {
+    const n = (read("clients.js").match(/source: "Radar Price"/g) ?? []).length;
+    if (n < 3) failures.push(`clients.js: neutral rates source on ${n}/3 surfaces (/v1/rates, /v1/currencies, MCP get_rates)`);
+  }
+}
+
+// 6) JS bundle surface — no upstream-host fallback, no internal
+//    monthly-series tag anywhere under web/src (code or comments:
+//    comments can survive into shipped source maps / HTML).
+{
+  const walk = (dir) => {
+    if (!fs.existsSync(dir)) return;
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const abs = path.join(dir, e.name);
+      if (e.isDirectory()) { if (e.name !== "keywords" && e.name !== "kw2") walk(abs); }
+      else if (/\.(ts|astro|js|mjs)$/.test(e.name)) {
+        const s = fs.readFileSync(abs, "utf8");
+        const m = s.match(/onrender|pinksheet/i);
+        if (m) failures.push(`${path.relative(ROOT, abs)}: bundle surface names "${m[0]}" (upstream host / internal tag)`);
+      }
+    }
+  };
+  walk(path.join(ROOT, "web/src"));
+}
+
+// 7) Related-search keyword data + denylist coverage.
+{
+  const kwDir = path.join(ROOT, "web/src/data/keywords");
+  if (fs.existsSync(kwDir)) {
+    for (const f of fs.readdirSync(kwDir).filter((x) => x.endsWith(".json"))) {
+      const data = JSON.parse(fs.readFileSync(path.join(kwDir, f), "utf8"));
+      for (const [slug, phrases] of Object.entries(data)) {
+        if (!Array.isArray(phrases)) continue;
+        for (const ph of phrases) {
+          const m = typeof ph === "string" && ph.match(KW_BANNED);
+          if (m) failures.push(`web/src/data/keywords/${f} ${slug}: branded related-search phrase "${ph}" ("${m[0]}")`);
+        }
+      }
+    }
+  }
+  const denyPath = path.join(ROOT, "web/src/data/kw2/denylist.json");
+  if (fs.existsSync(denyPath)) {
+    const star = JSON.parse(fs.readFileSync(denyPath, "utf8"))["*"] ?? [];
+    for (const brand of KW_DENY_REQUIRED)
+      if (!star.includes(brand)) failures.push(`web/src/data/kw2/denylist.json: "*" denylist no longer covers "${brand}"`);
+  }
+}
+
+// 8) README — public repo front page names no provider.
+if (fs.existsSync(path.join(ROOT, "README.md"))) check("README.md", read("README.md"));
 
 if (failures.length) {
   console.error(`check-source-names: FAIL (${failures.length})`);

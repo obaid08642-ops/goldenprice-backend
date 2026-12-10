@@ -216,7 +216,7 @@ const homeCatsRest = isHome ? renderHomeCats(c, KINDS.filter((k) => !METAL_KINDS
 // bare image.)
 // The card URL is ALWAYS on the site's own domain: the Pages Function at
 // radarprice.org/api/card/* proxies the backend renderer (PR #329). Building
-// it from the API base leaked goldenprice-backend.onrender.com into og:image
+// it from the API base leaked api.radarprice.org into og:image
 // and every share (owner report 2026-12-05) — do not parameterise this.
 const cardUrl = view === "asset" ? `https://radarprice.org/api/card/${country.code.toLowerCase()}/${asset!.slug}.png?lang=${lang}` : undefined;
 const briefHtml = isHome ? renderBrief(c) : "";
@@ -314,7 +314,7 @@ const generalC: { text: string; href: string }[] = view === "home"
 const related: { text: string; href: string }[] = view === "asset"
   ? relFill.slice(0, 12)
   : kw?._general?.length ? kw._general.slice(0, 10).map((text) => ({ text, href: url(lang, country.code) })) : generalC;
-const kwSearch = view === "asset" ? (kw?.[a.slug]?.[0] ?? kw?.[`${a.slug}__structured`]?.[0]) : undefined;
+const kwSearch = view === "asset" ? [...(kw?.[a.slug] ?? []), ...(kw?.[`${a.slug}__structured`] ?? [])].find((s) => !isDenied(lang, s)) : undefined;
 // Popular Searches block (Layer C): this asset's own composed phrases,
 // deduped against its harvested/structured phrases. Links stay on this page
 // (weights/karat anchors where the page renders them) — never a 404.
@@ -331,7 +331,7 @@ const popularHref = pagePath + (a.kind === "precious" ? "#weights" : "");
 // composed as fill), cycled client-side by the inline script below.
 const kwRot: string[] = view === "asset" ? [...(kw?.[a.slug] ?? []), ...(kw?.[`${a.slug}__structured`] ?? []), ...popular].filter((s) => !isDenied(lang, s)).slice(0, 3) : [];
 
-const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: country.cur, view, slug: a.slug, sym: a.sym, unit, tola: !!country.tola, heroHref: view === "home" ? url(lang, country.code, "gold") : undefined, api: import.meta.env.PUBLIC_API_URL || "https://goldenprice-backend.onrender.com",
+const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: country.cur, view, slug: a.slug, sym: a.sym, unit, tola: !!country.tola, heroHref: view === "home" ? url(lang, country.code, "gold") : undefined, api: import.meta.env.PUBLIC_API_URL || "https://api.radarprice.org",
   ui: { geo_ask: t(lang, "geo_ask", { country: "{country}", cur: "{cur}" }), geo_yes: t(lang, "geo_yes"), geo_no: t(lang, "geo_no"), updated: t(lang, "updated_label"), conv_result: t(lang, "conv_result", { amount: "{amount}", from: "{from}", value: "{value}", to: "{to}" }), calc_value: t(lang, "calc_value"), zakat_due: t(lang, "zakat_due"), zakat_below: t(lang, "zakat_below"), tax_nodata: t(lang, "tax_nodata"), wl_add: t(lang, "wl_add"), wl_remove: t(lang, "wl_remove") },
   statics: `/boot/${lang}.json` });
 ---
