@@ -5,6 +5,7 @@ import { type Lang } from "../data/languages";
 import { iconHtml } from "./icons";
 import { GOLD_ESTIMATE_BASIS, type Retail } from "../data/retail";
 import type { Costs } from "../data/costs";
+import type { GoldPremium } from "../data/gold-premium";
 import { COINS } from "../data/coins";
 import { assetLabel, contentOf, kwOf, t } from "../i18n/ui";
 import { countryName, currencyName, fmt, pct } from "./format";
@@ -12,7 +13,7 @@ import { adSlotHtml } from "./ads";
 import { assetHref, brandName, url } from "./paths";
 import type { Data } from "./api";
 
-export interface Ctx { lang: Lang; country: Country; asset: Asset; unit: string; data: Data; retail: Retail | null; fuel?: Costs["fuel"] | null; heroHref?: string }
+export interface Ctx { lang: Lang; country: Country; asset: Asset; unit: string; data: Data; retail: Retail | null; fuel?: Costs["fuel"] | null; gp?: GoldPremium | null; heroHref?: string }
 const UNIT_KEY: Record<string, string> = { gram: "u_gram", ounce: "u_ounce", kilo: "u_kilo", tola: "u_tola", g10: "u_g10", ton: "u_ton", lb: "u_lb", share: "u_share", rate: "u_rate", mbf: "u_mbf", barrel: "u_barrel", mmbtu: "u_mmbtu", gallon: "u_gallon", litre: "u_litre", bushel: "u_bushel", cwt: "u_cwt", coin: "u_coin", point: "u_point" };
 export const assetName = (lang: Lang, a: Asset) => assetLabel(lang, a.slug, a.name);
 export const unitLabel = (lang: Lang, unit: string) => t(lang, UNIT_KEY[unit] ?? "u_coin");
@@ -341,6 +342,45 @@ export function renderShopTable(c: Ctx) {
   if (b.newFromMedian) note += ` ${t(lang, "est_median_making", { p: fmt(lang, GOLD_ESTIMATE_BASIS.makingMedianPct!, 1) })}`;
   if (b.usedFromMedian) note += ` ${t(lang, "est_median_used", { p: fmt(lang, GOLD_ESTIMATE_BASIS.usedMedianPct!, 1) })}`;
   return `<section class="card"><h2>${t(lang, "shop_title", { a: assetName(lang, asset), cur: country.cur })}</h2><div class="tbl"><table class="ptbl"><thead><tr><th>${t(lang, "karat")}</th><th class="n">${t(lang, "est_retail")} · ${country.cur}</th><th class="n">${t(lang, "used_col")} · ${country.cur}</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>${adSlotHtml("afterTable")}<div class="k small">${note}</div></section>`;
+}
+
+/** Local market board gold price (association / official / market publisher,
+    data/gold-premium/<CC>.json) beside the spot-derived gram price, with the
+    board-vs-spot difference. The board figure is an observed, dated, sourced
+    fact — unlike the estimated shop table it is not computed from spot. In
+    every shipped market the board price EXCLUDES the making charge
+    (المصنعية and its verified local equivalents: الأجرة in Jordan, işçilik
+    in Türkiye, making charges in India/Pakistan), so the difference column
+    is board margin vs spot, never the consumer making charge; the note says
+    so in the page language and names the local term. Where a making-charge
+    range is evidenced it renders as its own line with its source. */
+export function renderGoldPremium(c: Ctx) {
+  const { lang, country, asset, gp } = c;
+  if (asset.sym !== "GOLD" || !gp) return "";
+  const g = local(c, asset, "gram");
+  if (g == null) return "";
+  const term = lang === "ar" ? (gp.termAr ?? gp.term) : lang === "en" ? gp.termEn : gp.term;
+  const perGram = (v: number) => (gp.quotedUnit === "tola" ? v / 11.6638 : v);
+  const conv = (v: number) => (v / (c.data.rates[gp.cur] ?? NaN)) * (c.data.rates[country.cur] ?? 1);
+  const karats = Object.keys(gp.grams).map(Number).sort((a, b) => b - a);
+  const rows = karats.map((k) => {
+    const board = conv(perGram(gp.grams[String(k)]));
+    const spot = g * (k / 24);
+    if (!Number.isFinite(board)) return "";
+    const diff = board - spot;
+    const pctv = spot ? (diff / spot) * 100 : 0;
+    return `<tr><td>${k}K</td><td class="n">${fmt(lang, board)}</td><td class="n">${fmt(lang, spot)}</td><td class="n">${diff >= 0 ? "+" : "−"}${fmt(lang, Math.abs(diff))} (${diff >= 0 ? "+" : "−"}${fmt(lang, Math.abs(pctv), 1)}%)</td></tr>`;
+  }).join("");
+  if (!rows) return "";
+  let note = t(lang, gp.includesMaking ? "gp_note_incl" : "gp_note_excl", { term });
+  if (gp.range) {
+    const r = gp.range;
+    const range = r.unit === "pct" ? `${fmt(lang, r.min)}–${fmt(lang, r.max)}%`
+      : `${fmt(lang, r.min)}–${fmt(lang, r.max)} ${gp.cur}${r.unit === "per_tola" ? " / tola" : ` / ${t(lang, "u_gram")}`}`;
+    note += ` ${t(lang, "gp_range", { term, range })}`;
+  }
+  note += ` ${t(lang, "costs_asof", { date: gp.date })} · ${t(lang, "costs_source", { src: gp.src })}`;
+  return `<section class="card"><h2>${t(lang, "gp_title", { country: countryName(lang, country.code) })}</h2><div class="tbl"><table class="ptbl"><thead><tr><th>${t(lang, "karat")}</th><th class="n">${t(lang, "gp_board")} · ${country.cur}</th><th class="n">${t(lang, "global_price")} · ${country.cur}</th><th class="n">${t(lang, "gp_diff")} · ${country.cur}</th></tr></thead><tbody>${rows}</tbody></table></div><div class="k small">${note}</div></section>`;
 }
 
 export function renderSide(c: Ctx) {
