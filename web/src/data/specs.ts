@@ -188,7 +188,7 @@ export const SPECS: Record<string, Spec> = {
   "hours": "crypto24"
  },
  "dap": {
-  "venue": "World Bank Pink Sheet benchmark: DAP spot FOB US Gulf",
+  "venue": "Monthly benchmark: DAP spot FOB US Gulf",
   "hours": "monthly"
  },
  "dax": {
@@ -446,7 +446,7 @@ export const SPECS: Record<string, Spec> = {
   "hours": "us-eq"
  },
  "phosphate-rock": {
-  "venue": "World Bank Pink Sheet benchmark: phosphate rock FOB North Africa",
+  "venue": "Monthly benchmark: phosphate rock FOB North Africa",
   "hours": "monthly"
  },
  "platinum": {
@@ -454,7 +454,7 @@ export const SPECS: Record<string, Spec> = {
   "hours": "cme"
  },
  "plywood": {
-  "venue": "World Bank Pink Sheet benchmark: plywood, Africa & SE Asia origin, Tokyo import price",
+  "venue": "Monthly benchmark: plywood, Africa & SE Asia origin, Tokyo import price",
   "hours": "monthly"
  },
  "polkadot": {
@@ -462,7 +462,7 @@ export const SPECS: Record<string, Spec> = {
   "hours": "crypto24"
  },
  "potash": {
-  "venue": "World Bank Pink Sheet benchmark: potassium chloride, granular, spot CFR Brazil",
+  "venue": "Monthly benchmark: potassium chloride, granular, spot CFR Brazil",
   "hours": "monthly"
  },
  "rapeseed-oil": {
@@ -494,7 +494,7 @@ export const SPECS: Record<string, Spec> = {
   "hours": "tadawul"
  },
  "sawnwood": {
-  "venue": "World Bank Pink Sheet benchmark: Malaysian sawnwood, per cubic metre",
+  "venue": "Monthly benchmark: Malaysian sawnwood, per cubic metre",
   "hours": "monthly"
  },
  "sensex": {
@@ -618,7 +618,7 @@ export const SPECS: Record<string, Spec> = {
   "hours": "cme"
  },
  "urea": {
-  "venue": "World Bank Pink Sheet benchmark: prilled urea, spot FOB Middle East · India NFL import tenders",
+  "venue": "Monthly benchmark: prilled urea, spot FOB Middle East · India NFL import tenders",
   "hours": "monthly"
  },
  "usd-aed": {
