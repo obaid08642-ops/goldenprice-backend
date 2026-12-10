@@ -19,7 +19,30 @@ for (const cc of process.argv.slice(2)) {
       if (v !== null) { for (const f of ["typical", "min", "max"]) if (f in v && !num(v[f], 0, k === "makingPct" ? 35 : 60)) errs.push(`${m}.${k}.${f} out of range`); if (!("typical" in v)) errs.push(`${m}.${k}.typical required`); }
     }
     if (!g.barPremiumPct || typeof g.barPremiumPct !== "object") errs.push(`${m}.barPremiumPct must be an object (may be empty)`);
-    else for (const [k, v] of Object.entries(g.barPremiumPct)) { if (!/^\d+(\.\d+)?g$/.test(k)) errs.push(`${m}.barPremiumPct key ${k}`); if (typeof v !== "number" || v < -2 || v > 60) errs.push(`${m}.barPremiumPct.${k} out of range`); }
+    else {
+      const entries = Object.entries(g.barPremiumPct).sort((a, b) => parseFloat(a[0]) - parseFloat(b[0]));
+      for (const [k, v] of entries) {
+        if (!/^\d+(\.\d+)?g$/.test(k)) errs.push(`${m}.barPremiumPct key ${k}`);
+        if (typeof v !== "number" || v < -2 || v > 60) errs.push(`${m}.barPremiumPct.${k} out of range`);
+        // Plausibility bands: small bars carry the highest premium; a
+        // large bar above 25% or a sub-gram bar below 0% is a data error.
+        const gr = parseFloat(k);
+        if (typeof v === "number" && gr >= 100 && v > 25) errs.push(`${m}.barPremiumPct.${k} implausible for >=100g`);
+        if (typeof v === "number" && gr < 1 && v < 0) errs.push(`${m}.barPremiumPct.${k} implausible for <1g`);
+      }
+      // Monotonic shape: premium % must not rise with size (0.5pt
+      // tolerance for seller rounding / mixed SKU brands).
+      for (let i = 1; i < entries.length; i++) {
+        if (entries[i][1] > entries[i - 1][1] + 0.5) errs.push(`${m}.barPremiumPct rises with size: ${entries[i - 1][0]}=${entries[i - 1][1]} -> ${entries[i][0]}=${entries[i][1]}`);
+      }
+      // Evidence + freshness: a coded ladder needs a sourced basis and
+      // re-verification within 120 days (factors drift with tax/margin).
+      if (entries.length >= 3) {
+        if (!Array.isArray(d.sources) || !d.sources.some((x) => /^https?:\/\//.test(x.url || "") && x.what)) errs.push(`${m}.barPremiumPct ladder lacks sourced evidence`);
+        const age = (Date.now() - Date.parse(d.verifiedAt)) / 864e5;
+        if (!(age >= -1 && age <= 120)) errs.push(`${m}.barPremiumPct ladder stale: verifiedAt ${d.verifiedAt} (>120d)`);
+      }
+    }
     if (g.barBuybackDiscountPct !== null && g.barBuybackDiscountPct !== undefined && !num(g.barBuybackDiscountPct.typical, 0, 40)) errs.push(`${m}.barBuybackDiscountPct.typical`);
   }
   if (typeof d.notes !== "string" || d.notes.length > 400) errs.push("notes string <= 400 chars");

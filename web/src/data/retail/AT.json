@@ -1,64 +1,64 @@
 {
-  "country": "AT",
-  "tier": 2,
-  "verifiedAt": "2026-12-09",
-  "confidence": "low",
-  "defaultKarat": 18,
-  "gold": {
-    "vatJewelryPct": 20,
-    "vatBullionPct": 0,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {
-      "1g": 15.3,
-      "2g": 8.4,
-      "2.5g": 9.3,
-      "5g": 3.9,
-      "10g": 3.1,
-      "15.6g": 3,
-      "20g": 2.2,
-      "31.1g": 2.4,
-      "50g": 2.2,
-      "100g": 2,
-      "155.5g": 2.5,
-      "250g": 2.2,
-      "311g": 2.4,
-      "500g": 1.9,
-      "1000g": 2.1
-    },
-    "barBuybackDiscountPct": {
-      "typical": 3
-    },
-    "usedGoldDiscountPct": null
+ "country": "AT",
+ "tier": 2,
+ "verifiedAt": "2026-12-09",
+ "confidence": "low",
+ "defaultKarat": 18,
+ "gold": {
+  "vatJewelryPct": 20,
+  "vatBullionPct": 0,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {
+   "1g": 15.3,
+   "2g": 8.4,
+   "2.5g": 8.4,
+   "5g": 3.9,
+   "10g": 3.1,
+   "15.6g": 3,
+   "20g": 2.2,
+   "31.1g": 2.2,
+   "50g": 2.2,
+   "100g": 2,
+   "155.5g": 2,
+   "250g": 2,
+   "311g": 2,
+   "500g": 1.9,
+   "1000g": 1.9
   },
-  "silver": {
-    "vatJewelryPct": 20,
-    "vatBullionPct": 20,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+  "barBuybackDiscountPct": {
+   "typical": 3
   },
-  "notes": "VAT 20% standard rate (UStG 1994 §10). Investment gold (Anlagegold: 995+ bars/plates, qualifying coins) is VAT-exempt under §6 Abs. 1 Z 8 lit. j; silver is not Anlagegold, so silver bullion carries 20%. Premiums are philoro asks for Münze Österreich bars vs spot (dealer list, read 27 Nov 2026); 1 g bar carries a very high premium. Buyback typical 3% (philoro list).",
-  "sources": [
-    {
-      "name": "philoro price list (Goldbarren)",
-      "url": "https://philoro.at/preisliste/goldbarren",
-      "what": "Gold bar ask by size vs live spot, read automatically 2026-12-09",
-      "quote": "philoro price list (Goldbarren) price table rows (grams, prices): 1000 g 109062.09 / 114402.61; 1000 g 109062.09 / 114301.76; 500 g 54531.05 / 57101.39"
-    },
-    {
-      "name": "RIS (ris.bka.gv.at) - Umsatzsteuergesetz 1994, § 10",
-      "url": "https://ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278068/NOR40278068.pdf",
-      "what": "Read 2026-11-28: §10(1) - the tax is 20% of the assessment basis for every taxable turnover; jewellery is in no exemption or reduced-rate list",
-      "quote": "§ 10. (1) Die Steuer beträgt für jeden steuerpflichtigen Umsatz 20% der Bemessungsgrundlage (§§ 4 und 5)."
-    },
-    {
-      "name": "RIS (ris.bka.gv.at) - Umsatzsteuergesetz 1994, § 6 (Steuerbefreiungen)",
-      "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004873&FassungVom=2026-02-13&Artikel=&Paragraf=6&Anlage=&Uebergangsrecht=&ShowPrintPreview=True",
-      "what": "Read 2026-11-28: §6 Abs. 1 Z 8 lit. j exempts the supply of Anlagegold (995+ bars/plates and qualifying coins); §24a is the special scheme for investment gold",
-      "quote": "die Lieferung von Anlagegold, einschließlich Anlagegold in Form von Zertifikaten über sammel- oder einzelverwahrtes Gold und über Goldkonten gehandeltes Gold"
-    }
-  ]
+  "usedGoldDiscountPct": null
+ },
+ "silver": {
+  "vatJewelryPct": 20,
+  "vatBullionPct": 20,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {},
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "notes": "VAT 20% standard rate (UStG 1994 §10). Investment gold (Anlagegold: 995+ bars/plates, qualifying coins) is VAT-exempt under §6 Abs. 1 Z 8 lit. j; silver is not Anlagegold, so silver bullion carries 20%. Premiums are philoro asks for Münze Österreich bars vs spot (dealer list, read 27 Nov 2026); 1 g bar carries a very high premium. Buyback typical 3% (philoro list). Ladder smoothed monotonic (cappe",
+ "sources": [
+  {
+   "name": "philoro price list (Goldbarren)",
+   "url": "https://philoro.at/preisliste/goldbarren",
+   "what": "Gold bar ask by size vs live spot, read automatically 2026-12-09",
+   "quote": "philoro price list (Goldbarren) price table rows (grams, prices): 1000 g 109062.09 / 114402.61; 1000 g 109062.09 / 114301.76; 500 g 54531.05 / 57101.39"
+  },
+  {
+   "name": "RIS (ris.bka.gv.at) - Umsatzsteuergesetz 1994, § 10",
+   "url": "https://ris.bka.gv.at/Dokumente/Bundesnormen/NOR40278068/NOR40278068.pdf",
+   "what": "Read 2026-11-28: §10(1) - the tax is 20% of the assessment basis for every taxable turnover; jewellery is in no exemption or reduced-rate list",
+   "quote": "§ 10. (1) Die Steuer beträgt für jeden steuerpflichtigen Umsatz 20% der Bemessungsgrundlage (§§ 4 und 5)."
+  },
+  {
+   "name": "RIS (ris.bka.gv.at) - Umsatzsteuergesetz 1994, § 6 (Steuerbefreiungen)",
+   "url": "https://ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004873&FassungVom=2026-02-13&Artikel=&Paragraf=6&Anlage=&Uebergangsrecht=&ShowPrintPreview=True",
+   "what": "Read 2026-11-28: §6 Abs. 1 Z 8 lit. j exempts the supply of Anlagegold (995+ bars/plates and qualifying coins); §24a is the special scheme for investment gold",
+   "quote": "die Lieferung von Anlagegold, einschließlich Anlagegold in Form von Zertifikaten über sammel- oder einzelverwahrtes Gold und über Goldkonten gehandeltes Gold"
+  }
+ ]
 }

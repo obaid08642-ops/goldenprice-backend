@@ -245,7 +245,12 @@ export function renderBarLadder(c: Ctx) {
   const usd = data.items[asset.sym]?.price;
   const perGramUsd = usd != null ? perUnit(asset, usd, "gram") : null;
   if (g == null || perGramUsd == null) return "";
-  const rule = usable(retail) ? retail.gold : null;
+  // Per-size bar factor: a researched ladder (>=3 sizes, checker-guarded
+  // monotonic + sourced + fresh) is used even at low confidence - it is
+  // strictly better than a flat making % for every size, and the footnote
+  // declares the basis/date. renderBars (dealer table) stays medium+.
+  const ladder = retail?.gold?.barPremiumPct && Object.keys(retail.gold.barPremiumPct).length >= 3 ? retail.gold : null;
+  const rule = usable(retail) ? retail.gold : ladder;
   const sizes: { label: string; grams: number; premiumKey: string | null }[] = [
     { label: `0.25 ${t(lang, "u_gram")}`, grams: 0.25, premiumKey: "0.25g" },
     { label: `0.5 ${t(lang, "u_gram")}`, grams: 0.5, premiumKey: "0.5g" },
@@ -253,7 +258,7 @@ export function renderBarLadder(c: Ctx) {
     { label: `2.5 ${t(lang, "u_gram")}`, grams: 2.5, premiumKey: "2.5g" },
     { label: `5 ${t(lang, "u_gram")}`, grams: 5, premiumKey: "5g" },
     { label: `10 ${t(lang, "u_gram")}`, grams: 10, premiumKey: "10g" },
-    ...(country.tola ? [{ label: `1 ${t(lang, "u_tola")}`, grams: 11.6638, premiumKey: null }] : []),
+    ...(country.tola ? [{ label: `1 ${t(lang, "u_tola")}`, grams: 11.6638, premiumKey: "11.6638g" }] : []),
     { label: `½ ${t(lang, "u_ounce")}`, grams: TROY_OZ_G / 2, premiumKey: null },
     { label: `20 ${t(lang, "u_gram")}`, grams: 20, premiumKey: "20g" },
     { label: `1 ${t(lang, "u_ounce")}`, grams: TROY_OZ_G, premiumKey: "31.1g" },

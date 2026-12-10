@@ -1,8 +1,8 @@
 {
  "country": "EG",
  "tier": 2,
- "verifiedAt": "2026-12-03",
- "confidence": "low",
+ "verifiedAt": "2026-12-10",
+ "confidence": "medium",
  "defaultKarat": 21,
  "gold": {
   "vatJewelryPct": 14,
@@ -13,17 +13,18 @@
    "typical": 3
   },
   "barPremiumPct": {
-   "1g": 2.9,
-   "2.5g": 1.7,
-   "5g": 1.4,
-   "10g": 1.3,
-   "20g": 1.3,
-   "31.1g": 1.2,
-   "50g": 1.2,
-   "100g": 1.2,
-   "250g": 0.5,
-   "500g": 0.5,
-   "1000g": 0.5
+   "0.5g": 10.0,
+   "1g": 7.3,
+   "2.5g": 6.2,
+   "5g": 5.8,
+   "10g": 5.7,
+   "20g": 5.7,
+   "31.1g": 5.7,
+   "50g": 5.6,
+   "100g": 5.6,
+   "250g": 5.1,
+   "500g": 5.1,
+   "1000g": 5.1
   },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": {
@@ -39,53 +40,43 @@
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "VAT 14% falls on the jewellery making value only (ETA Exec. Regulations Art. 10(9)); bullion VAT null: no authority states a bullion rate. Bar premiums: Goldady's BTC charges over 24K value (27 Nov 2026). Making ~3%, used discount ~2.5% vs the local gram price (3 Dec 2026 reporting, low confidence: no dealer tariff exists; the Gold Division fixes no used rate).",
+ "notes": "Bar premium per size = BTC/Gold Era listed price / (grams x global spot in EGP 6,538.75/g at official FX, 2026-12-10) -1; bundles the ~4.4% local-market gap (fagwa) plus making (EGP 187/g at 1g to 77/g at 100g). VAT 14% on jewellery making only. Making ~3%, used ~2.5% vs local gram.",
  "sources": [
   {
-   "name": "Egyptian Tax Authority - Executive Regulations of VAT Law No. 67 of 2016 (English)",
+   "name": "Gold Era official store - gold bars",
+   "quote": "سبيكة ذهب 1 جرام عيار 24 7,009.29 EGP",
+   "url": "https://gold-era.eg/ar/product-category/%d8%b3%d8%a8%d8%a7%d8%a6%d9%83-%d8%b0%d9%87%d8%a8%d9%8a%d8%a9-%d8%b5%d8%ba%d9%8a%d8%b1%d8%a9/",
+   "what": "Official prices read 2026-12-10: 0.5g EGP 3,597.14, 1g 7,009.29, 5g 34,556.43, 10g 69,092.86, 100g 689,828.57. Premium vs spot EGP 6,538.75/g: 1g +7.2%, 100g +5.5%."
+  },
+  {
+   "name": "BTC bar list via sabayekegypt",
+   "quote": "| 1 جرام | 7,016 | 6,800 | 187 | 28.50 |",
+   "url": "https://www.sabayekegypt.com/gold-bullion/%D8%B3%D8%A8%D8%A7%D8%A6%D9%83-%D8%A8%D9%8A-%D8%AA%D9%8A-%D8%B3%D9%8A-btc/",
+   "what": "BTC prices read 2026-12-10: 1g EGP 7,016 (making 187/g), 5g 34,580, 10g 69,130, 100g 690,600 (making 77/g), cashback EGP 28.50/g on resale; board gram EGP 6,829 sell. Premium vs spot coded, averaged with Gold Era."
+  },
+  {
+   "name": "Egyptian Tax Authority VAT regulations",
+   "quote": "the tax base under Art. 10(9) of the Law is the manufacturing value",
    "url": "https://eta.gov.eg/sites/default/files/2024-02/VAT-Executive-Regulations-English.pdf",
-   "what": "Standard VAT rate is 14% from 1 Jul 2017 (Art. 4). For platinum, gold and silver jewellery, the tax base under Art. 10(9) of the Law is the manufacturing value (announced price per gram less the invoice value), so the 14% falls on the making value only, not the metal value."
+   "what": "VAT 14%; for gold/silver jewellery tax base is manufacturing value only."
   },
   {
-   "name": "Goldady - Buy Gold Bars (BTC 24K bar price list)",
-   "url": "https://goldady.com/en/shop/buy-gold-bars",
-   "what": "Dealer list read 27 Nov 2026: every bar is priced as weight x Goldady's live 24K buy price (EGP 6,403.22/g) plus a stated making charge (1g EGP 187; 2.5g 280; 5g 435; 10g 840; 20g 1,640; 31.1g 2,456.90; 50g 3,950; 100g 7,700; 250g 8,750; 500g 16,250; 1000g 31,500). Premium per size = making charge / gold value. Goldady states it buys bars back at the live price with no buyback fee, so no buyback discount is coded."
-  },
-  {
-   "name": "Al-Masry Al-Youm - gold prices, 3 Dec 2026 (Arabic)",
+   "name": "Al-Masry Al-Youm gold report 2026-12-03",
    "quote": "استقر سعر جرام الذهب عيار 21، خلال بداية التعاملات اليوم الخميس الموافق 3 ديسمبر 2026، عند 5750 جنيها، وعند حساب المصنعية تضاف تكلفة تتراوح بين 100 و200 جنيه على السعر الأساسى للجرام.",
    "url": "https://www.almasryalyoum.com/news/details/4427313",
-   "what": "Read 2026-12-03: same-day market report — 21K gram at EGP 5,750, with a making charge of EGP 100–200 added per gram (≈1.7–3.5%). Basis for gold.makingPct typical 3 (midpoint ≈ EGP 175/g, nudged for the June-2026 manufacturer increase)."
+   "what": "21K EGP 5,750/g, making EGP 100-200/g; basis makingPct 3."
   },
   {
-   "name": "Marsad Al Dahab report via SEE News - making-charge increase, 23 May 2026",
-   "quote": "Last November, charges rose by 35%, pushing average 21-karat making charges to between EGP 150 and EGP 200 per gram, compared to EGP 120–140 previously",
-   "url": "https://see.news/egyptian-gold-manufacturers-move-to-raise-making-charges-by-egp-60-starting-june-as-retailers-reject-increases",
-   "what": "Read 2026-12-03: the research centre's 21K-specific series (EGP 120–140 → 150–200 per gram, +30 planned from June) corroborates the making range. Its blended EGP 350–400/g figure mixes karats and design tiers and was not used for 21K."
-  },
-  {
-   "name": "Egypt Independent - Tax Authority making-charge averages, 3 Jun 2026",
-   "quote": "the average making charges per gram of 21-karat gold has risen to LE 64.41, while for the 18-karat gold is approximately LE 96.64",
-   "url": "https://www.egyptindependent.com/egyptian-tax-authority-increases-average-making-charges-for-gold-and-silver-by-10-starting-july/",
-   "what": "Read 2026-12-03: the ETA protocol average for 21K is EGP 64.41/g — a tax-accounting figure the Authority itself says does not necessarily reflect retail charges. Recorded so it is never mistaken for the retail making charge; not used in any field."
-  },
-  {
-   "name": "General Gold & Jewelry Division statement via Al-Ahram Gate (Arabic)",
+   "name": "General Gold Division statement (Al-Ahram)",
    "quote": "أضافت أنه عادة ما يتم خصم نسبة تحوط من قبل التاجر عند شراء الذهب المستعمل من المستهلك، وذلك يعتبر عرفا سائدا بسبب تغير الأسعار الحاد في الأسواق العالمية والمحلية",
    "url": "https://gate.ahram.org.eg/News/5271055.aspx",
-   "what": "Read 2026-12-03: the Division confirms dealers customarily deduct a hedging percentage when buying used gold, that the widely claimed 1–3% has no official basis, and that no fixed rule or value exists — the reason gold.usedGoldDiscountPct (2.5, the reported practice midpoint) stays low confidence."
+   "what": "Used-gold hedging deduction customary, no fixed rate; basis used 2.5 midpoint."
   },
   {
-   "name": "Independent Arabia via Nabd - used-gold deductions (Arabic)",
-   "quote": "خصم رسوم إضافية على سعر المعدن النفيس، تراوح ما بين واحد وثلاثة في المئة عند البيع للتاجر",
-   "url": "https://nabdapp.com/t/159893740",
-   "what": "Read 2026-12-03: news investigation reporting that dealers in practice deduct 1–3% when buying gold from the public, on top of the buy/sell spread (observed 21K spread ≈0.87% on 2026-12-03 iSagha prints)."
-  },
-  {
-   "name": "Al Arabiya - Egypt gold price gap (fagwa), 2 Dec 2026 (Arabic)",
+   "name": "Al Arabiya Egypt gold gap 2026-12-02",
    "quote": "تراجعت الفجوة السعرية الواردة في البيانات من 271 جنيهاً إلى 235 جنيهاً للغرام، بما يشير إلى تقلص المسافة بين السعر الفعلي والقيمة النظرية المحسوبة",
    "url": "https://www.alarabiya.net/aswaq/egypt-economy/2026/12/02/سعر-الذهب-في-مصر-ينهي-سلسلة-الخسائر-البيع-بأعلى-من-القيمة-العادلة",
-   "what": "Read 2026-12-03: the local 21K gram trades ~EGP 235/g (~4%) above its spot-derived theoretical value, so EG's used-gold discount is defined against the LOCAL gram price, not global melt — see the definition warning in the research file and this file's notes."
+   "what": "Local gram ~EGP 235/g (~4%) above spot-derived value - the fagwa bundled into bar premiums vs spot."
   }
  ]
 }

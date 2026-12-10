@@ -8,7 +8,9 @@ export const retailFor = (cc: string): Retail | null => byCc[cc.toUpperCase()] ?
 export const RETAIL_COUNTRY_COUNT = Object.keys(byCc).length;
 
 const medianOf = (xs: number[]): number | null => {
-  if (!xs.length) return null;
+  // A median of <5 countries is not a global basis (was: AU's lone 23%
+  // used discount presented site-wide). Null until the sample is real.
+  if (xs.length < 5) return null;
   const s = [...xs].sort((a, b) => a - b);
   const m = Math.floor(s.length / 2);
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
