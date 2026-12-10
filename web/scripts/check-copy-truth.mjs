@@ -72,6 +72,30 @@ for (const file of files) {
   });
 }
 
+// Conditional-copy guards (live defects 2026-12-10): the costs title/lead
+// templates promise fuel + electricity + Big Mac, so they may only be used
+// behind the fullCosts section-presence guard, and the asset meta template
+// "desc" promises gram/ounce/kilo, so it may only be used for precious
+// metals (other assets compose their description from a1For, which names
+// the asset's real unit). An unguarded use on any line fails the build.
+const GUARDED = [
+  { file: path.join(ROOT, "web", "src", "pages", "[lang]", "[country]", "costs.astro"),
+    rules: [
+      { re: /t\(lang, "costs_(title|desc)"/, guard: /fullCosts/, why: "costs_title/costs_desc used without the fullCosts section-presence guard" },
+    ] },
+  { file: path.join(ROOT, "web", "src", "components", "AssetPage.astro"),
+    rules: [
+      { re: /t\(lang, "desc",/, guard: /kind === "precious"/, why: 'asset meta "desc" (gram/ounce/kilo) used without the precious-only guard' },
+    ] },
+];
+for (const { file, rules } of GUARDED) {
+  if (!fs.existsSync(file)) { failures.push(`${path.relative(ROOT, file)}: guarded-copy file is missing — gate not exercised`); continue; }
+  fs.readFileSync(file, "utf8").split("\n").forEach((line, i) => {
+    for (const { re, guard, why } of rules)
+      if (re.test(line) && !guard.test(line)) failures.push(`${path.relative(ROOT, file)}:${i + 1}: ${why} — ${line.trim().slice(0, 160)}`);
+  });
+}
+
 console.log(`check-copy-truth: ${scanned} shipped-copy files scanned`);
 if (!scanned) { console.log("check-copy-truth: nothing scanned — gate not exercised"); process.exit(1); }
 if (failures.length) {

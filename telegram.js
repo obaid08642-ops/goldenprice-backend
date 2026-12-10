@@ -35,6 +35,7 @@ const SITE = (process.env.SITE_URL || "https://radarprice.org").replace(/\/$/, "
 // social referrals and stay clean. WhatsApp mirrors the brief text, so
 // its copied links keep source=telegram until a whatsapp variant exists.
 const BRIEF_UTM = "?utm_source=telegram&utm_medium=social&utm_campaign=daily-brief";
+const WEEKLY_UTM = "?utm_source=telegram&utm_medium=social&utm_campaign=weekly-report";
 const API_BASE = (process.env.API_PUBLIC_URL || "https://goldenprice-backend.onrender.com").replace(/\/$/, "");
 const OZ_G = 31.1035; // grams per troy ounce (same constant as catalog.js)
 const STATE_FILE = path.join(__dirname, "telegram-state.json");
@@ -559,6 +560,85 @@ export function buildBriefCaption(texts, assetCount) {
   return body.length + foot.length <= 1024 ? body + foot : body.slice(0, 1024 - foot.length) + foot;
 }
 
+// ---------- weekly channel report ----------
+// Friday "week in review": ONE combined AR+EN text message (the owner's
+// single-post rule), built from the overview prices the site shows plus
+// brief.js's buildWeeklyBrief facts (7-day movers, gold's week range).
+// Returns null — the week is skipped, never published thin — when gold or
+// silver has no price, fewer than 5 assets have a computable 7-day change,
+// gold's week range/change or silver's week change is missing, or no
+// EG/SA/AE karat row can be priced. No daily card is attached: it shows
+// daily figures, so the weekly post is text-only until a weekly card exists.
+export function buildWeeklyTexts({ overview, rates, weekly, site = SITE, now = new Date() }) {
+  const g = overview?.items?.GOLD, s = overview?.items?.SILVER;
+  if (!g || g.price == null || !s || s.price == null) return null;
+  if (!weekly || !weekly.goldWeek) return null;
+  const gainers = weekly.gainers || [], losers = weekly.losers || [];
+  const moverCount = weekly.moverCount ?? (gainers.length + losers.length);
+  if (moverCount < 5) return null;
+  const levelChg = (sym) => (weekly.levels || []).find((l) => l.sym === sym)?.changePct ?? null;
+  const goldChg = weekly.goldWeek.changePct ?? levelChg("GOLD");
+  const silverChg = levelChg("SILVER");
+  if (goldChg == null || silverChg == null) return null;
+  const gram = (usdOz, cur) => {
+    const r = rates ? Number(rates[cur]) : null;
+    return r && Number.isFinite(r) && r > 0 ? (usdOz / OZ_G) * r : null;
+  };
+  const karatRow = (cur, flag, nameAr, nameEn) => {
+    const v24 = gram(g.price, cur);
+    if (v24 == null) return null;
+    return {
+      ar: `${flag} ${nameAr}\nعيار 24: ${fmtNum(v24)} · عيار 21: ${fmtNum(v24 * (21 / 24))} · عيار 18: ${fmtNum(v24 * (18 / 24))}`,
+      en: `${flag} ${nameEn}\n24K: ${fmtNum(v24)} · 21K: ${fmtNum(v24 * (21 / 24))} · 18K: ${fmtNum(v24 * (18 / 24))}`,
+    };
+  };
+  const rows = [karatRow("EGP", "🇪🇬", "مصر (جنيه/جرام)", "Egypt (EGP/gram)"), karatRow("SAR", "🇸🇦", "السعودية (ريال/جرام)", "Saudi Arabia (SAR/gram)"), karatRow("AED", "🇦🇪", "الإمارات (درهم/جرام)", "UAE (AED/gram)")].filter(Boolean);
+  if (!rows.length) return null;
+  const moverLine = (list) => list.map((m) => `${esc(m.name || m.sym)} ${m.changePct >= 0 ? "▲ +" : "▼ "}${m.changePct}%`).join(" · ");
+  const gw = weekly.goldWeek;
+  const pos = gw.positionPct;
+  const posAr = pos == null ? "" : pos > 100 ? " (فوق نطاق إغلاقات الأسبوع)" : pos < 0 ? " (تحت نطاق إغلاقات الأسبوع)" : ` (الحالي عند ${fmtNum(pos)}% من النطاق)`;
+  const posEn = pos == null ? "" : pos > 100 ? " (above the week's close range)" : pos < 0 ? " (below the week's close range)" : ` (now at ${fmtNum(pos)}% of the range)`;
+  const rangeDates = gw.fromDate && gw.toDate ? ` (${gw.fromDate} – ${gw.toDate})` : "";
+  const dateAr = new Intl.DateTimeFormat("ar", { timeZone: "Asia/Riyadh", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(now);
+  const dateEn = new Intl.DateTimeFormat("en", { timeZone: "Asia/Riyadh", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(now);
+  const ar = [
+    `📅 حصاد الأسبوع — أسعار الذهب والأسواق\nالأسبوع المنتهي ${dateAr}`,
+    `🥇 الذهب: ${fmtNum(g.price)} دولار/أونصة (${goldChg >= 0 ? "▲ +" : "▼ "}${goldChg}% هذا الأسبوع)\nنطاق الأسبوع: ${fmtNum(gw.low)} – ${fmtNum(gw.high)}${rangeDates}${posAr}`,
+    `عيارات نهاية الأسبوع:\n${rows.map((r) => r.ar).join("\n")}`,
+    `🥈 الفضة: ${fmtNum(s.price)} دولار/أونصة (${silverChg >= 0 ? "▲ +" : "▼ "}${silverChg}% هذا الأسبوع)`,
+    ...(gainers.length ? [`📈 أكبر صعود هذا الأسبوع: ${moverLine(gainers)}`] : []),
+    ...(losers.length ? [`📉 أكبر هبوط هذا الأسبوع: ${moverLine(losers)}`] : []),
+    `التفاصيل وكل العيارات والعملات:\n${site}/ar/eg/gold/${WEEKLY_UTM}`,
+  ].join("\n\n");
+  const en = [
+    `📅 Week in review — gold and markets\nWeek ending ${dateEn}`,
+    `🥇 Gold: $${fmtNum(g.price)} / ounce (${goldChg >= 0 ? "▲ +" : "▼ "}${goldChg}% this week)\nWeek range: $${fmtNum(gw.low)} – $${fmtNum(gw.high)}${rangeDates}${posEn}`,
+    `End-of-week karats:\n${rows.map((r) => r.en).join("\n")}`,
+    `🥈 Silver: $${fmtNum(s.price)} / ounce (${silverChg >= 0 ? "▲ +" : "▼ "}${silverChg}% this week)`,
+    ...(gainers.length ? [`📈 Top gainers this week: ${moverLine(gainers)}`] : []),
+    ...(losers.length ? [`📉 Top losers this week: ${moverLine(losers)}`] : []),
+    `Full details, every karat and currency:\n${site}/en/eg/gold/${WEEKLY_UTM}`,
+  ].join("\n\n");
+  return { ar, en, combined: `${ar}\n\n➖ ➖ ➖\n\n${en}` };
+}
+
+// Same inline keyboard as the daily brief, tagged weekly-report instead of
+// daily-brief (the bot deep link is not a site referral and stays clean).
+export function buildWeeklyKeyboard(site = SITE) {
+  return { inline_keyboard: [[{ text: "📈 السعر المباشر", url: `${site}/ar/eg/gold/${WEEKLY_UTM}` }, { text: "📈 Live prices", url: `${site}/en/eg/gold/${WEEKLY_UTM}` }], [{ text: "🌐 radarprice.org", url: `${site}/${WEEKLY_UTM}` }], [{ text: "🤖 قائمة الأسعار / Price menu", url: "https://t.me/RadarPriceGoldBot?start=menu" }]] };
+}
+
+// The weekly gate: Friday in Asia/Riyadh, inside the same [08:00, 12:00)
+// morning window as the daily brief, so one operator pass covers both.
+// The weekday comes from the Riyadh calendar date itself (UTC weekday of
+// that YYYY-MM-DD), so no second tz lookup can disagree with the day key.
+export function isWeeklyWindow(now = new Date()) {
+  const { day, hour } = riyadhDayHour(now);
+  if (hour < 8 || hour >= 12) return false;
+  return new Date(`${day}T00:00:00Z`).getUTCDay() === 5; // Friday
+}
+
 // ---------- Bot API ----------
 async function tgApi(method, payload) {
   const r = await fetch(`https://api.telegram.org/bot${TOKEN}/${method}`, {
@@ -620,7 +700,7 @@ export function mountTelegram(deps) {
   // Optional clock override (used by the fixture tests); production
   // callers omit it and get the real clock.
   const nowFn = typeof deps.now === "function" ? deps.now : () => new Date();
-  const noop = { checkBrief: async () => {}, postDailyBrief: async () => false, checkTgAlerts: async () => {} };
+  const noop = { checkBrief: async () => {}, postDailyBrief: async () => false, checkWeekly: async () => {}, postWeeklyReport: async () => false, checkTgAlerts: async () => {} };
   if (!TOKEN) {
     console.log("telegram bot: TELEGRAM_BOT_TOKEN not set — bot disabled (feature dark)");
     app.post("/api/telegram/webhook", (req, res) => res.status(404).json({ error: "not found" }));
@@ -629,7 +709,7 @@ export function mountTelegram(deps) {
 
   // Per-chat preferences { lang, cc } + the brief's last-sent day, persisted
   // next to the server like cache.json (debounced atomic write).
-  let state = { chats: {}, lastBriefDay: "" };
+  let state = { chats: {}, lastBriefDay: "", lastWeeklyDay: "" };
   try { if (fs.existsSync(STATE_FILE)) state = { ...state, ...JSON.parse(fs.readFileSync(STATE_FILE, "utf-8")) }; } catch (e) { console.error("telegram state load error", e.message || e); }
   let saveTimer = null;
   const saveState = () => {
@@ -869,6 +949,55 @@ export function mountTelegram(deps) {
     } finally { briefInFlight = false; }
   }
 
+  // Weekly channel report: rides the same 5-minute cycle (server.js calls
+  // checkWeekly after checkBrief, so on Friday the daily brief goes first).
+  // Friday-only, Riyadh [08:00, 12:00) window, at most once per Riyadh day.
+  // The dedupe day lives in Postgres (app_kv, telegram:lastWeeklyDay) for
+  // the same redeploy reason as the brief's, mirrored into the state file.
+  // A skipped week (missing prices / fewer than 5 computable movers / no
+  // weekly builder wired) does not consume the day, so a later cycle inside
+  // the window can still post once the data is there. Text-only: the daily
+  // card shows daily figures and is never attached to the weekly text.
+  async function postWeeklyReport() {
+    if (!CHANNEL) return false;
+    if (typeof deps.getWeeklyBrief !== "function") { console.warn("telegram weekly skipped: no getWeeklyBrief dep wired"); return false; }
+    let overview = null, weekly = null;
+    try { overview = await getOverview(); } catch { return false; }
+    try { weekly = await deps.getWeeklyBrief(); } catch (e) { console.error("telegram weekly brief error", e.message || e); return false; }
+    const texts = buildWeeklyTexts({ overview, rates: getRates()?.rates || {}, weekly, now: nowFn() });
+    if (!texts) { console.warn("telegram weekly skipped: gold/silver price unavailable, fewer than 5 computable 7-day movers, or week range missing"); return false; }
+    await tgApi("sendMessage", { chat_id: CHANNEL, text: texts.combined, parse_mode: "HTML", disable_web_page_preview: false, reply_markup: buildWeeklyKeyboard() });
+    console.log("telegram weekly report posted to", CHANNEL, "(text)");
+    return true;
+  }
+  const WEEKLY_DAY_KEY = "telegram:lastWeeklyDay";
+  let weeklyInFlight = false;
+  async function checkWeekly() {
+    if (!CHANNEL) return;
+    if (weeklyInFlight) return; // a previous cycle's post is still in flight
+    weeklyInFlight = true;
+    try {
+      const now = nowFn();
+      if (!isWeeklyWindow(now)) return; // Friday Riyadh morning window only
+      const { day } = riyadhDayHour(now);
+      // Postgres wins over the state file, exactly like the daily brief.
+      let storedDay = state.lastWeeklyDay || "";
+      if (typeof kvGet === "function") {
+        try { const v = await kvGet(WEEKLY_DAY_KEY); if (v) storedDay = v; }
+        catch (e) { console.error("telegram weekly kv read error", e.message || e); }
+      }
+      if (storedDay === day) return;
+      const posted = await postWeeklyReport().catch((e) => { console.error("telegram weekly error", e.message || e); return false; });
+      if (posted) {
+        state.lastWeeklyDay = day; saveState();
+        if (typeof kvSet === "function") {
+          try { await kvSet(WEEKLY_DAY_KEY, day); }
+          catch (e) { console.error("telegram weekly kv write error", e.message || e); }
+        }
+      }
+    } finally { weeklyInFlight = false; }
+  }
+
   // Price-alert checker: rides the server's existing 5-minute alert/digest
   // cycle (server.js calls checkTgAlerts from the same interval as
   // checkBrief). One-shot, like both twins: a crossed alert is messaged once
@@ -929,5 +1058,5 @@ export function mountTelegram(deps) {
     } catch (e) { console.error("telegram bot: webhook registration failed:", e.message || e); }
   })();
 
-  return { checkBrief, postDailyBrief, checkTgAlerts };
+  return { checkBrief, postDailyBrief, checkWeekly, postWeeklyReport, checkTgAlerts };
 }
