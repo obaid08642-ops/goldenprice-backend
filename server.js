@@ -39,6 +39,7 @@ import { buildBrief } from "./brief.js";
 import { getNews } from "./news.js";
 import { fetchIndustrial, fetchFred, fetchPinksheetMonthly, FRED } from "./sources.js";
 import { loadMonthly } from "./monthly.js";
+import { getJSON, getText } from "./egress-fetch.js";
 import { sql as dbSql } from "./db.js";
 import { dbEnabled, initDb, recordPrice, pruneTicks, dailyHistory, recentTicks, listSymbols, bulkDaily, repairDailyOhlc, overviewStats, saveContact, createKey, keyActive, addAlert, activeAlerts, markAlertFired, cancelAlert, savePushSubscription, addPushAlert, countPushAlerts, activePushAlerts, markPushAlertFired, listPushAlerts, deletePushAlert, deletePushSubscription, addTgAlert, countTgAlerts, activeTgAlerts, markTgAlertFired, listTgAlerts, deleteTgAlert, setPushDigest, pushDigestState, digestSubscribers, pushAlertSyms, markDigestSent, recordHit, hitsStats, apiStats, recordBackfillRun, latestBackfillRun, saveWebauthnCredential, listWebauthnCredentials, getWebauthnCredential, updateWebauthnCounter, deleteWebauthnCredential } from "./db.js";
 import webpush from "web-push";
@@ -89,7 +90,7 @@ app.use(express.urlencoded({ extended: true }));
 // origins, so another website's browser cannot call our data endpoints from
 // its pages. Non-browser clients send no Origin; they are governed by the
 // per-IP rate limits on each endpoint instead.
-const OUR_ORIGINS = new Set(["https://radarprice.org", "https://www.radarprice.org", "capacitor://localhost", "https://localhost", "http://localhost", "http://localhost:4321", "https://goldenprice-backend.onrender.com"]);
+const OUR_ORIGINS = new Set(["https://radarprice.org", "https://www.radarprice.org", "capacitor://localhost", "https://localhost", "http://localhost", "http://localhost:4321", "https://goldenprice-backend.onrender.com", "https://api.radarprice.org"]);
 if (process.env.API_PUBLIC_URL) OUR_ORIGINS.add(process.env.API_PUBLIC_URL.replace(/\/$/, ""));
 const CORS_METHODS = ["GET", "POST", "OPTIONS"], CORS_HEADERS = ["Content-Type", "x-admin-token", "x-api-key"];
 const openCors = cors({ origin: "*", methods: CORS_METHODS, allowedHeaders: CORS_HEADERS });
@@ -349,35 +350,9 @@ function putChecked(sym, price, unit, src) {
   return true;
 }
 
-// text/JSON fetch helpers
-async function getJSON(url, opts = {}, retries = 1) {
-  let lastErr;
-  for (let i = 0; i <= retries; i++) {
-    try {
-      const r = await fetch(url, opts);
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      return await r.json();
-    } catch (err) {
-      lastErr = err;
-      await sleep(250);
-    }
-  }
-  throw lastErr;
-}
-async function getText(url, opts = {}, retries = 1) {
-  let lastErr;
-  for (let i = 0; i <= retries; i++) {
-    try {
-      const r = await fetch(url, opts);
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      return await r.text();
-    } catch (err) {
-      lastErr = err;
-      await sleep(250);
-    }
-  }
-  throw lastErr;
-}
+// text/JSON fetch helpers live in egress-fetch.js: conditional GET
+// (ETag/Last-Modified revalidation) + no retry on 4xx, to cut Render
+// bandwidth without changing any polling cadence.
 
 // try find numeric candidates in page text
 function parsePriceCandidates(text, { min = 0.01, max = 1e7 } = {}) {
@@ -411,7 +386,11 @@ async function fromYahoo(ticker) {
   let lastErr;
   for (const host of ["query1", "query2"]) {
     try {
-      const url = `https://${host}.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ticker)}?region=US&lang=en-US`;
+      // range/interval=1d: we read only meta.regularMarketPrice, so ask Yahoo
+      // for a one-point series instead of the default intraday OHLC arrays
+      // (the catalog loop does this 127 tickers x 96/day — the single
+      // largest service-initiated egress line in the 2026-12-10 audit).
+      const url = `https://${host}.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(ticker)}?region=US&lang=en-US&range=1d&interval=1d`;
       const j = await getJSON(url, { headers: YAHOO_HEADERS });
       const v = j?.chart?.result?.[0]?.meta?.regularMarketPrice;
       if (v) return Number(v);
@@ -486,6 +465,12 @@ async function fromCoinGecko(ids) {
   if (!Object.keys(out).length) throw new Error("CG no prices");
   return out;
 }
+async function fromCoinCapBatch(ids) {
+  const j = await getJSON(`https://api.coincap.io/v2/assets?ids=${ids.join(",")}`);
+  const out = {};
+  for (const a of j?.data || []) { const v = Number(a?.priceUsd); if (v) out[a.id] = v; }
+  return out;
+}
 async function fromCoinCap(id) {
   const j = await getJSON(`https://api.coincap.io/v2/assets/${id}`);
   const v = Number(j?.data?.priceUsd);
@@ -493,7 +478,9 @@ async function fromCoinCap(id) {
   return v;
 }
 async function fromDexScreenerByToken(token) {
-  const j = await getJSON(`https://api.dexscreener.com/latest/dex/search?q=${token}`);
+  // tokens endpoint, not search: search returns every matching pair
+  // (100+ KB) for a price we read from pairs[0].
+  const j = await getJSON(`https://api.dexscreener.com/latest/dex/tokens/${token}`);
   const pair = j?.pairs?.[0];
   const v = Number(pair?.priceUsd);
   if (!v) throw new Error("DexScreener no price");
@@ -608,7 +595,9 @@ async function fromScrapeSite(site, metal) {
 const wsPrices = new Map();
 function startBinanceWS(symbols = ["btcusdt", "ethusdt"]) {
   try {
-    const streams = symbols.map((s) => `${s}@ticker`).join("/");
+    // @miniTicker carries the same close price (c) as @ticker at roughly
+    // half the bytes, pushed every second around the clock.
+    const streams = symbols.map((s) => `${s}@miniTicker`).join("/");
     const ws = new WebSocket(`wss://stream.binance.com:9443/stream?streams=${streams}`);
     ws.on("message", (buf) => {
       try {
@@ -723,8 +712,9 @@ async function updateCrypto() {
         if (j[id.toUpperCase()]) put(symbol, j[id.toUpperCase()], "usd", "coingecko");
       });
     } else if (src.startsWith("coincap:")) {
-      const BTC = await fromCoinCap("bitcoin");
-      const ETH = await fromCoinCap("ethereum");
+      const cc = await fromCoinCapBatch(["bitcoin", "ethereum"]);
+      const BTC = cc.bitcoin;
+      const ETH = cc.ethereum;
       if (BTC) put("BTC", BTC, "usd", "coincap");
       if (ETH) put("ETH", ETH, "usd", "coincap");
     } else if (src.startsWith("dexscreener:")) {
@@ -893,6 +883,12 @@ async function updateEnergy() {
   const e = SITES.energy || {};
   for (const [name, sources] of Object.entries(e)) {
     const sym = name.toUpperCase();
+    // WTI/BRENT/NATGAS are also catalog-live Yahoo tickers refreshed on the
+    // same 15-minute cadence by updateCatalogLive — refetching them here
+    // doubles that egress for the identical figure. Only fetch when the
+    // catalog write is missing or stale.
+    const cur = cache.prices[sym];
+    if (cur && String(cur.src).startsWith("yahoo") && Date.now() - cur.t < 16 * 60 * 1000) continue;
     const r = ENERGY_RULES[sym];
     for (const src of sources) {
       try {
@@ -1114,8 +1110,21 @@ app.get("/api/change/:symbol", (req, res) => {
 // Read-only price endpoints serve from the in-memory cache (refreshed on a
 // minutes cadence): a short shared cache header is safe and cuts origin load.
 app.use("/api", (req, res, next) => {
-  if (req.method === "GET" && !req.path.startsWith("/admin") && !req.path.startsWith("/keys/") && req.path !== "/health" && req.path !== "/status" && req.path !== "/cache")
-    res.set("Cache-Control", "public, max-age=60");
+  // Public price reads are shared-cacheable for seconds so a Cloudflare
+  // proxy in front of this origin (api.radarprice.org — see
+  // docs/cloudflare-api-proxy.md) can absorb polls instead of Render
+  // egress paying for every one. Anything credentialed or personal is
+  // no-store, explicitly, so no shared cache can ever hold it. The
+  // key-gated /v1 API sets its own `private` header in clients.js and
+  // never passes through here.
+  const priv =
+    req.headers.authorization || req.headers["x-api-key"] || req.headers["x-admin-token"] ||
+    req.path.startsWith("/admin") || req.path.startsWith("/keys") || req.path.startsWith("/billing") ||
+    req.path.startsWith("/alerts") || req.path.startsWith("/push") ||
+    req.path === "/health" || req.path === "/status" || req.path === "/cache";
+  if (priv) res.set("Cache-Control", "no-store");
+  else if (req.method === "GET")
+    res.set("Cache-Control", "public, max-age=30, s-maxage=60, stale-while-revalidate=120");
   next();
 });
 // Admin brute-force throttle: after 10 failed (401) admin attempts from one
@@ -1303,7 +1312,10 @@ async function checkFxTripwire(rates) {
 }
 setInterval(() => updateIndustrial(), 3 * 60 * 60 * 1000);
 const runMonthly = () => loadMonthly({ bulkDaily, cache, saveCache }).catch((e) => console.warn("monthly update failed:", e.message || e));
-setTimeout(runMonthly, 20000); setInterval(runMonthly, 24 * 60 * 60 * 1000);
+setTimeout(runMonthly, 20000);
+// Pink Sheet data changes monthly; a daily full-file refetch + DB rewrite
+// was pure egress. Weekly re-check (conditional GET makes it cheaper still).
+setInterval(runMonthly, 7 * 24 * 60 * 60 * 1000);
 // History backfill is automatic now: the coverage-driven scheduler sits
 // right below the manual /api/admin/backfill route and runs a heal pass on
 // boot and every 24 hours (thin symbols, stale tails, interior holes).

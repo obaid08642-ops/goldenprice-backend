@@ -1,10 +1,9 @@
 // Monthly commodity prices (World Bank Pink Sheet) -> history + latest value. data/pinksheet.json is refreshed monthly by .github/workflows/pinksheet.yml.
 import { CATALOG } from "./catalog.js";
+import { fetchTextCached } from "./egress-fetch.js";
 const URL_ = process.env.PINKSHEET_URL || "https://raw.githubusercontent.com/obaid08642-ops/goldenprice-backend/main/data/pinksheet.json";
 export async function loadMonthly({ bulkDaily, cache, saveCache }) {
-  const r = await fetch(URL_, { signal: AbortSignal.timeout(30000) });
-  if (!r.ok) throw new Error(`pinksheet HTTP ${r.status}`);
-  const j = await r.json(), out = {};
+  const j = JSON.parse(await fetchTextCached(URL_, { signal: AbortSignal.timeout(30000) }, 0)), out = {};
   for (const c of CATALOG) {
     if (!c.monthly) continue;
     const pts = j.series?.[c.sym]; if (!pts?.length) continue;
