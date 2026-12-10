@@ -1,1316 +1,1333 @@
 {
- "ui": {
-  "today": "nhasi",
-  "updated": "Zvagadziridzwa {t}",
-  "updated_label": "Zvagadziridzwa",
-  "wl_title": "Rondedzero yekutevera",
-  "wl_add": "Wedzera kune rondedzero yekutevera",
-  "wl_remove": "Bvisa kubva pane rondedzero yekutevera",
-  "wl_empty": "Hausati watarisa chero chinhu. Vhura chero peji yemutengo wodzvanya nyeredzi kuti uiise pano.",
-  "pwa_install": "Isa Radar Price",
-  "pwa_install_line": "Wedzera purogiramu pachidzitiro chako chekumba kuti usvike nekukurumidza.",
-  "dismiss": "Ramba",
-  "app_title": "Tora purogiramu",
-  "app_sub": "Mitengo mhenyu, zviziviso nemachati — pachidzitiro chako chekumba chaipo.",
-  "app_ios_steps": "MuSafari, dzvanya chiratidzo cheShare, wobva wasarudza “Add to Home Screen”.",
-  "app_android_steps": "Mumenyu yebrowser (⋮), dzvanya “Install app” kana “Add to Home screen”.",
-  "push_btn": "Ndizivise",
-  "push_note": "Tichatumira chiziviso chimwe chete kuchishandiso ichi kana mutengo wapfuura chinangwa chako. Hapana akaundi kana email inodiwa.",
-  "push_saved": "Chiziviso chachengetwa. Tichazivisa chishandiso ichi kamwe chete kana mutengo wapfuura chinangwa chako.",
-  "push_err": "Hatina kukwanisa kuchengeta chiziviso. Tarisa mutengo uedze zvakare.",
-  "push_denied": "Zviziviso zvakavharwa. Bvumidza zviziviso zvesaiti ino muzvirongwa zvebrowser yako, wobva waedza zvakare.",
-  "push_unsupported": "Browser ino haitsigire zviziviso zvechishandiso.",
-  "push_mine": "Zviziviso zvechishandiso chako",
-  "push_del": "Bvisa chiziviso",
-  "push_digest": "Muchidimbu wemitengo wezuva nezuva",
-  "push_digest_note": "Chiziviso chipfupi chimwe mangwanani ega ega nemitengo yaunotevera — kana zvinhu zvinonyanya kufamba zvezi riripo kana usati wava nezviziviso.",
-  "push_digest_title": "Muchidimbu wako wezuva nezuva",
-  "push_digest_body": "Mitengo ikozvino: {items}",
-  "delayed": "Zvanonoka",
-  "per": "pa {u}",
-  "u_gram": "giramu",
-  "u_ounce": "aunsi",
-  "u_kilo": "kirogiramu",
-  "u_tola": "tola",
-  "u_g10": "10 giramu",
-  "u_ton": "tani",
-  "u_barrel": "bhareli",
-  "u_mmbtu": "MMBtu",
-  "u_gallon": "galoni",
-  "u_bushel": "bushel",
-  "u_lb": "paundi",
-  "u_cwt": "hundredweight",
-  "u_coin": "koini",
-  "u_point": "mapoinzi",
-  "global_vs_local": "Mutengo wepasi rose vs. wemuno",
-  "global_price": "Mutengo wepasi rose",
-  "local_price": "Mutengo wepano",
-  "benchmark_reference": "Bhenchimakisi yepasi rose (holesale) — yakashandurwa senongedzo",
-  "local_estimate": "Mutengo wemuno unofungidzirwa",
-  "est_retail": "Mutengo wekutengesa unofungidzirwa unosanganisira mari yekugadzira",
-  "est_note": "Kufungidzira chete. Zvitoro zvinosiyana mumitero, mari yekugadzira uye mapurofiti.",
-  "karat_title": "{a} nekarati",
-  "karat": "Karati",
-  "purity": "Kuchena",
-  "price": "Mutengo",
-  "currencies_title": "Mutengo we{a} mune dzimwe mari",
-  "col_ounce": "Pa aunsi",
-  "col_gram": "Pa giramu",
-  "col_24h": "24h",
-  "col_7d": "Mazuva 7",
-  "markets_title": "Simbi, simba, zvekurima nekripto",
-  "markets_sub": "Mitengo mhenyu mu{cur}",
-  "list_title": "Mitengo yesimbi, simba, zvinhu zvinotengeswa nekripto mu{country}",
-  "list_desc": "Mitengo mhenyu yegoridhe, sirivha, platinamu, kopa, oiri, gasi, gorosi, kofi, maindisi emasheya, Bitcoin nezvimwe mu{cur}.",
-  "alerts_title": "Zviziviso zvemitengo",
-  "alerts_desc": "Ziviswa kana mutengo wasvika pachinangwa chako, parunhare rwako kana neemail.",
-  "alerts_cta": "Gadzira chiziviso",
-  "search_ph": "Tsvaga semuenzaniso mutengo we{a} mu{country}…",
-  "search_btn": "Tsvaga",
-  "search_country": "Tsvaga Nyika",
-  "r1d": "1D",
-  "r1w": "1W",
-  "r1m": "1M",
-  "r1y": "1Y",
-  "r5y": "5Y",
-  "rall": "All",
-  "geo_ask": "Ratidza mitengo ye{country} mu{cur}?",
-  "geo_yes": "Hongu, chinja",
-  "geo_no": "Kwete, maita basa",
-  "footer_note": "Mitengo inoratidza chete uye inogona kunonoka. Haisi zano rekudyara mari.",
-  "about": "Nezvedu",
-  "privacy": "Gwaro rekuvanzika",
-  "contact": "Tibatei",
-  "theme": "Chitarisiko",
-  "language": "Mutauro",
-  "country": "Nyika",
-  "faq_title": "Mibvunzo inowanzobvunzwa",
-  "q1": "Mutengo we{a} mu{country} nhasi chii?",
-  "a1": "Mutengo we{a} mu{country} nhasi {p} {cur} pa {u}. Ndiwo mutengo wepasi rose we spot wakashandurwa nemutengo wekuchinjana uchangoburwa uye unogadziridzwa maminitsi mashoma ega ega.",
-  "a1_bench": "Mutengo we {a} unoratidzwa we {country} ibhenchmark yepasi rose yekutengesa zvakawanda yakashandurwa nemutengo wekuchinjana mutsva: {p} {cur} pa {u} yega yega. Inhamba yekuratidzira chete, kwete mutengo wekutengesa wemuno, unotarwa munharaunda.",
-  "a1_local": "Mutengo we {a} mu {country} nhasi ndi {p} {cur} pa {u} yega yega. Uyu ndiwo mutengo wemuno wakasimbiswa kubva kune data yepamutemo yemitengo yemuno; bhenchmark yepasi rose, yakashandurwa kuti ishandiswe sechiratidzo, inoratidzwa yakaparadzana papeji rino.",
-  "q2": "Sei mutengo wemuno uchisiyana nemutengo wepasi rose?",
-  "a2": "Zvitoro zvinowedzera mari yekugadzira, mitero, mitero yekupinza uye purofiti yemutengesi pamusoro pemutengo wepasi rose we spot, saka mutengo wekutengesa mu{country} unowanzo kwira.",
-  "q3": "Mutengo unogadziridzwa kangani?",
-  "a3": "Mitengo yemusika mhenyu inogadziridzwa maminitsi mashoma ega ega. Mitengo isina mhenyu feed inogadziridzwa nemaoko uye inoratidza nguva yayo yekupedzisira yekugadziridzwa.",
-  "cs_faq1_q": "Peturu inodhura marii mu{country}?",
-  "cs_faq1_a": "Rita repeturu (95 octane) rinodhura {petrol} mu{country} — inenge {usd} madhora ekuAmerica. Nhamba iyi inobva ku{src}, kubva {date}, yakashandurwa nemutengo wekuchinjana weikozvino.",
-  "cs_faq2_q": "Magetsi emumba anodhura marii mu{country}?",
-  "cs_faq2_a": "Mhuri mu{country} dzinobhadhara avhareji ye{elec} pa kWh, kusanganisira mitero yese ({period}; kwaibva: {src}).",
-  "cs_faq3_q": "Big Mac inodhura marii mu{country}?",
-  "cs_faq3_a": "Big Mac imwe inodhura {price} mu{country} — inenge {usd} madhora ekuAmerica (The Economist Big Mac index, {date}). Inzira iri nyore yekuenzanisa mutengo wekurarama pakati penyika.",
-  "cs_faq4_q": "Mitengo iyi inogadziridzwa kangani?",
-  "cs_faq4_a": "Mitengo yemafuta, magetsi neBig Mac inoshanduka zvishoma nezvishoma, saka inogadziridzwa mwedzi mishoma yega yega — uye nhamba yega yega inoratidzwa chete pane kwaibva kwakaburitswa, nezuva nekwaibva zvakanyorwa papeji ino.",
-  "cn_faq1_q": "Goridhe remari dzesimbi mu{country} rinokosha marii nhasi?",
-  "cn_faq1_a": "Mari yesimbi yega yega pamusoro inoyerwa negoridhe rayo rakachena pamutengo mhenyu we spot. Giremu rimwe regoridhe rakachena rinokosha {gram} mu{country} nhasi, uye tafura inowanza huremu hwegoridhe rakachena hwemari yega yega neukoshi ihwohwo.",
-  "cn_faq2_q": "Sei vatengesi vachibhadharisa zvinopfuura ukoshi hwakaratidzwa pano?",
-  "cn_faq2_a": "Ukoshi huri papeji ino hunoverenga goridhe riri mukati chete, pamutengo mhenyu we spot. Mitengo yevatengesi inowedzera mapremium, mari yekugadzira nemitero, saka yakakwira.",
-  "cn_faq3_q": "Ukoshi hwegoridhe hwemari yesimbi hunoverengwa sei?",
-  "cn_faq3_a": "Huremu hwemari yesimbi hunowanzwa nekuchena kwayo kuti hupe goridhe rayo rakachena mumagiramu, uye huremu ihwohwo hunoyerwa nemutengo mhenyu wegoridhe pagiramu.",
-  "rt_faq1_q": "Mutengo wekuchinjana wedhora rekuAmerica mu{country} nhasi chii?",
-  "rt_faq1_a": "Dhora rimwe rekuAmerica rakaenzana ne{usd} {cur} pamutengo wepakati pemusika wanhasi. Shandisa chishanduro chiri pamusoro kushandura chero mari pakati pemari dzakanyorwa papeji ino.",
-  "rt_faq2_q": "Mutengo wekuchinjana wepakati pemusika chii?",
-  "rt_faq2_a": "Ndiyo nzvimbo yepakati pakati pemitengo yekutenga neyekutengesa yemari pamusika wepasi rose — mutengo uyo mabhanga anotengeserana nawo. Mabhanga nezvitoro zvekuchinjana zvinowedzera purofiti, saka mutengo waunowana kana uchichinjanisa mari zvechokwadi hauna kunakira.",
-  "rt_faq3_q": "Mitengo yekuchinjana iyi inogadziridzwa kangani?",
-  "rt_faq3_a": "Mitengo yekuchinjana iri papeji ino mitengo yepakati pemusika, inogadziridzwa awa rega rega.",
-  "cl_faq1_q": "Ndoverenga sei ukoshi hwegoridhe rangu mu{country}?",
-  "cl_faq1_a": "Isa huremu nekarati muchiverengero chegoridhe chiri pamusoro. Chinovera goridhe rako kubva pamutengo mhenyu wepasi rose — ikozvino {p} {cur} pa {u} yegoridhe re24-karat — yakayerwa nekuchena kwekarati yaunosarudza.",
-  "cl_faq2_q": "Zakat yakawanda sei inofanirwa kubhadharwa pagoridhe nesirivha?",
-  "cl_faq2_a": "Zakat i2.5% yeukoshi, inofanirwa kubhadharwa kana goridhe rako rasvika panisab yemagiramu 85 — magiramu 595 esirivha — uye warichengeta kwegore rimwe remwedzi. Chiverengero chezakat chiri pamusoro chinozviita kubva pamitengo yanhasi. Iyi inongova gwara; bvunza nyanzvi nezvenyaya yako.",
-  "cl_faq3_q": "Sei chitoro chichipa zvishoma pane ukoshi hwechiverengero?",
-  "cl_faq3_a": "Chiverengero chakavakirwa pamutengo wepasi rose we spot. Zvitoro zvinobhadhara zvishoma pane izvi yegoridhe rakashandiswa, nekuti zvinobvisa mari yekugadzira nepurofiti yazvo.",
-  "title": "Mutengo we{a} mu{country} nhasi | pa {u} mu{cur}",
-  "desc": "Mutengo mhenyu we{a} mu{country} mu{cur}: pagiramu, aunsi nekirogiramu, chati yemutengo nemutengo wepasi rose vs. wemuno. Zvinogadziridzwa maminitsi mashoma ega ega.",
-  "title_idx": "Indisi ye{a} nhasi | ukoshi mhenyu nechati",
-  "desc_idx": "Ukoshi mhenyu hweindisi ye{a}, shanduko yezuva nechati yemutengo. Zvinogadziridzwa maminitsi mashoma ega ega.",
-  "history_note": "Nhoroondo inovakwa kubva pakuvharwa kwezuva nezuva.",
-  "unit_label": "Yuniti",
-  "sample_note": "Data remuenzaniso",
-  "nav_all": "Misika",
-  "nav_rates": "Mari",
-  "nav_calc": "Zviverengero",
-  "cat_precious": "Simbi dzinokosha",
-  "cat_industrial": "Simbi dzemaindasitiri",
-  "cat_energy": "Simba",
-  "cat_agri": "Zvekurima",
-  "cat_index": "Maindisi emasheya",
-  "cat_crypto": "Kripto",
-  "bars_title": "Mabhawa nemari dzesimbi dze{a}: mutengo wekutenga newekutengesa mu{cur}",
-  "bar_size": "Saizi",
-  "bar_buy": "Tenga kumutengesi",
-  "bar_sell": "Tengesa zvakare",
-  "bar_prem": "Premium pamusoro pe spot",
-  "bars_note": "Mitengo yakajairika yevatengesi yakavakirwa pamutengo wepasi rose pamwe nepremium yakajairika. Mitengo chaiyo inosiyana nechitoro nezuva.",
-  "used_title": "{a} yakashandiswa neyakare: mutengo wekutenga zvakare pagiramu mu{cur}",
-  "used_note": "Zvishongo zvakashandiswa zvinowanzotengwa zvakare pasi pemutengo mutsva. Aya ndiwo mafungidziro akajairika.",
-  "used_col": "Kutenga zvakare pagiramu",
-  "ladder_title": "Mabhawa e{a} nehuremu: ukoshi hwekunyungudika nemutengo unofungidzirwa wechitoro mu{cur}",
-  "shop_title": "Kutenga kutsva vs kutengesa kwakashandiswa {a}: mitengo yezvitoro pagiramu mu{cur}",
-  "gp_title": "Mutengo wegiramu yegoridhe pamusika wemuno mu{country}",
-  "gp_board": "Mutengo wemusika wemuno",
-  "gp_diff": "Musiyano nemutengo we-spot",
-  "gp_note_excl": "Mitengo yemusika haisanganisi {term} — muripo wekugadzira unowedzerwa nezvitoro pachinhu chimwe nechimwe — nemutero. Musiyano unofananidza mutengo wemusika nemutengo wegiramu unotorwa pamutengo we-spot wanhasi.",
-  "gp_note_incl": "Mitengo yemusika inosanganisa {term} (muripo wekugadzira). Musiyano unofananidza mutengo wemusika nemutengo wegiramu unotorwa pamutengo we-spot wanhasi.",
-  "gp_range": "{term} yakajairika: {range}.",
-  "gp_faq_q": "Mutengo wegiramu yegoridhe pamusika wemuno mu{country} chii?",
-  "gp_faq_a": "Mutengo wemusika wegiramu yegoridhe ye{k}K mu{country} ndi {p} {cur} kubva musi wa{date} ({src}), {term} nemutero zvisati zvawedzerwa.",
-  "cs_fuel_q": "{fuel} inodhura marii mu{country}?",
-  "cs_fuel_a": "Rita rimwe re{fuel} rinodhura {price} mu{country} — mari inosvika madhora eAmerica {usd}. Nhamba iyi inobva ku{src}, kusvika {date}, yakashandurwa pamwero wekuchinjana kwemari wazvino.",
-  "cs_fuel_h": "Mitengo yemafuta mu{country} maererano nerudzi",
-  "an_title": "Mutengo wepamutemo unodzorwa we{asset} mu{country}",
-  "an_line": "{label}: {price} {cur} pa{unit} ({season}). Kwakabva: {src}, {date}.",
-  "an_note": "Uyu mutengo unodzorwa wakaiswa nevakuru, kwete mutengo wemusika. Chiyero chepasi rose chiri pamusoro ichi chirevo chekutengesa kwakawanda chakashandurwa kuti chifananidzwe; hausi mutengo mu{country}.",
-  "an_faq_q": "Mutengo wepamutemo we{asset} mu{country} ndeupi?",
-  "u_quintal": "kwintari (100 kg)",
-  "u_ardeb": "ardeb (150 kg)",
-  "kerosene": "Parafini",
-  "est_median_making": "Hwaro hwekufungidzira hwepasi rose: mari yekugadzira yepakati {p}%.",
-  "est_median_used": "Hwaro hwekufungidzira hwepasi rose: kuderedzwa kwegoridhe rakashandiswa kwepakati {p}%.",
-  "est_size_note": "Masaizi asina premium yakatsvakwa (hafu yeaunsi, tola) anoratidza ukoshi hwekunyungudika chete.",
-  "rates_title": "Mitengo yekuchinjana inopesana ne{cur}",
-  "rates_sub": "Mitengo yepakati pemusika, inogadziridzwa awa rega rega",
-  "rates_desc": "Mitengo mhenyu yekuchinjana yemari huru dzepasi rose inopesana ne{cur}, pamwe nechishanduro chemari.",
-  "curr_title": "Mitengo yekuchinjana mhenyu — Mari dzese 166 dzinopesana neUSD",
-  "curr_desc": "Mitengo yekuchinjana mhenyu yemari dzese 166 dzinopesana nedhora reAmerica, pamwe chete nechishanduro chemari.",
-  "mg_add": "Add a holding",
-  "mg_asset": "Metal",
-  "mg_bar": "bar",
-  "mg_buy_cur": "Purchase currency",
-  "mg_buy_date": "Purchase date (optional)",
-  "mg_buy_price": "Purchase price (optional)",
-  "mg_cancel": "Cancel",
-  "mg_cost_unknown": "No purchase price recorded",
-  "mg_delete": "Delete",
-  "mg_desc": "Track your gold, silver, platinum and palladium holdings at live prices: total value, purchase cost and gain or loss. Stored only on your device — no account, nothing uploaded.",
-  "mg_display_cur": "Show values in",
-  "mg_edit": "Edit",
-  "mg_empty": "No holdings yet. Add your first piece of gold or silver above to see what it is worth today.",
-  "mg_export": "Export",
-  "mg_gain": "Gain / loss",
-  "mg_holdings": "Your holdings",
-  "mg_import": "Import",
-  "mg_import_err": "That file could not be read as a My Gold export.",
-  "mg_karat": "Karat",
-  "mg_label": "Label (optional)",
-  "mg_label_ph": "e.g. Grandma's bracelet",
-  "mg_melt_note": "Values use the live melt (spot) price, before dealer premiums, making charges and taxes.",
-  "mg_nav": "My Gold",
-  "mg_partial": "Some prices are unavailable, so the total covers {n} of {m} holdings.",
-  "mg_preset": "Coin / bar",
-  "mg_preset_custom": "Custom weight",
-  "mg_prices_link": "See today's shop prices for your country",
-  "mg_privacy": "Private by design: your holdings are stored only in this browser on this device. Nothing is sent to our servers and there is no account.",
-  "mg_ratio": "Gold : silver value ratio",
-  "mg_save": "Save holding",
-  "mg_tag": "What is your gold worth today? Add the pieces you own and see their live value, what you paid, and your gain or loss — updated every minute.",
-  "mg_title": "My Gold — Live Value of Your Gold & Silver Holdings",
-  "mg_total_cost": "Purchase cost",
-  "mg_total_value": "Total value",
-  "mg_unavailable": "Price unavailable",
-  "mg_unit_g": "grams",
-  "mg_unit_oz": "troy ounces",
-  "mg_weight": "Weight",
-  "rates_page_title": "Mitengo yekuchinjana kwemari nechishanduro mu{country}",
-  "conv_title": "Chishanduro chemari",
-  "conv_amount": "Mari",
-  "conv_from": "Kubva",
-  "conv_to": "Kuenda",
-  "conv_result": "{amount} {from} = {value} {to}",
-  "calc_page_title": "Chiverengero chegoridhe nechiverengero chezakat mu{country}",
-  "calc_page_desc": "Verenga ukoshi hwegoridhe rako nehuremu nekarati mu{cur}, uye tarisa zakat pagoridhe nesirivha uchishandisa mitengo yanhasi.",
-  "calc_title": "Chiverengero cheukoshi hwegoridhe",
-  "calc_weight": "Huremu",
-  "calc_unit": "Yuniti",
-  "calc_karat": "Karati",
-  "calc_value": "Ukoshi hunofungidzirwa",
-  "calc_note": "Zvakavakirwa pamutengo wepasi rose. Zvitoro zvinobhadhara zvishoma pane izvi yegoridhe rakashandiswa.",
-  "scrap_title": "Chiverengero chegoridhe rakare",
-  "scrap_discount": "Kuderedzwa kwemutengesi %",
-  "scrap_melt": "Ukoshi hwekunyungudika",
-  "tax_title": "Chiverengero chemutero neduty yegoridhe",
-  "tax_type": "Rudzi rwechinhu",
-  "tax_bullion": "Bullion (mabhawa nemari dzesimbi)",
-  "tax_jewelry": "Zvishongo",
-  "tax_duty": "Mutero wekupinza",
-  "tax_vat": "VAT / GST",
-  "tax_total": "Zvese kusanganisira mitero",
-  "tax_nodata": "Hapana data yemutero yakatsvakwa yesarudzo iyi parizvino.",
-  "vat_title": "VAT calculator",
-  "vat_rate": "VAT rate %",
-  "vat_mode": "Rudzi rwemutengo",
-  "vat_incl": "Inosanganisira VAT",
-  "vat_excl": "Haisanganisiri VAT",
-  "vat_net": "Mutengo usina VAT",
-  "vat_gross": "Mutengo une VAT",
-  "zakat_title": "Zakat pagoridhe nesirivha",
-  "zakat_nisab_gold": "Nisab yegoridhe (magiramu 85)",
-  "zakat_nisab_silver": "Nisab yesirivha (magiramu 595)",
-  "zakat_gold_g": "Goridhe rako, mumagiramu (yakaenzana ne24K)",
-  "zakat_silver_g": "Sirivha yako, mumagiramu",
-  "zakat_due": "Zakat inofanirwa (2.5%)",
-  "zakat_note": "Zakat inofanirwa kubhadharwa paupfumi hwakachengetwa kwegore rimwe remwedzi pamusoro penisab. Iyi inongova gwara, bvunza nyanzvi nezvenyaya yako.",
-  "zakat_below": "Pasi penisab: hapana zakat inofanirwa kubhadharwa pamari iyi.",
-  "related_title": "Tsvagiridzo dzakakurumbira",
-  "retail_basis": "Zvakavakirwa pa{n} zvinyorwa zvemuno, zvakaongororwa {d}.",
-  "u_share": "sheya",
-  "u_rate": "reyiti",
-  "u_mbf": "1,000 board feet",
-  "cat_stock": "Masheya",
-  "cat_forex": "Maviri emari",
-  "cat_construction": "Zvinhu zvekuvaka",
-  "perf_title": "Mashandiro",
-  "p_7d": "Vhiki 1",
-  "p_30d": "Mwedzi 1",
-  "p_90d": "Mwedzi 3",
-  "p_ytd": "Kubva kutanga kwegore",
-  "p_1y": "Gore 1",
-  "p_5y": "Makore 5",
-  "range52": "Nzvimbo yemavhiki 52",
-  "ath": "Yakakwirira kwazvo mu data redu",
-  "atl": "Yakadzikira kwazvo mu data redu",
-  "since": "Nhoroondo kubva {d}",
-  "about_title": "Nezve {a}",
-  "drivers_title": "Chii chinofambisa mutengo",
-  "uses_title": "Chinoshandiswa pai",
-  "source_note": "Kwaibva: {s}. Mitengo inoratidza chete uye inogona kunonoka.",
-  "about_stock": "Masheya e{a} anoyerwa mu{c}. Peji inoratidza mutengo uchangoburwa wanonoka, shanduko nhasi nenguva dzakareba, uye mutengo mumwe chete wakashandurwa kuenda kune dzimwe mari.",
-  "about_forex": "{a} inoratidza kuti yuniti imwe yemari yekutanga inotenga marii yemari yechipiri. Mitengo inofamba nemitengo yembereko, inflation, kutengeserana nenhau dzehupfumi hwenyika dzose.",
-  "about_crypto": "{a} imari yekripto. Mutengo wayo unoiswa nekutengeserana pama exchange nguva dzese uye unogona kushanduka nekukurumidza. Peji inoratidza mutengo mhenyu, shanduko panguva dzakasiyana nemutengo mune dzimwe mari.",
-  "about_commodity": "{a} chinhu chinotengeswa. Mutengo wayo unotevera kuwanikwa, kudiwa, mamiriro ekunze, mari nenhau. Peji inoratidza mutengo uchangoburwa, shanduko panguva dzakasiyana nemutengo mune dzimwe mari.",
-  "about_index": "{a} inoyera mashandiro ebhasikiti remasheya. Ukoshi huri mumapoinzi eindisi uye hunofamba nemitengo yemasheya emakambani ayo.",
-  "tail_list_title": "Masheya, kripto, maviri emari nezvimwe zvinhu zvinotengeswa",
-  "tail_list_desc": "Mitengo mhenyu yemasheya epasi rose, mamwe makripto, maviri emari nezvimwe zvinhu zvinotengeswa, nemachati nemashandiro.",
-  "tail_title": "Mutengo we{a} nhasi | ukoshi mhenyu nechati",
-  "tail_desc": "Mutengo mhenyu we{a} nechati nemashandiro pavhiki 1, mwedzi 1, gore 1 nezvimwe. Zvinogadziridzwa maminitsi mashoma ega ega.",
-  "nav_dev": "Vagadziri",
-  "nav_compare": "Enzanisa",
-  "terms": "Mitemo yekushandisa",
-  "disclaimer": "Chinyevero",
-  "cookies": "Mutemo wemakuki",
-  "developers": "API yevagadziri",
-  "alert_title": "Tora chiziviso chemutengo",
-  "alert_email": "Email yako",
-  "alert_target": "Mutengo wechinangwa ({cur})",
-  "alert_above": "Inokwira pamusoro",
-  "alert_below": "Inodzika pasi",
-  "alert_dir": "Kwakananga",
-  "alert_submit": "Gadzira chiziviso",
-  "alert_ok": "Chiziviso chachengetwa. Tichakutumira email kamwe chete kana mutengo wapfuura chinangwa chako.",
-  "alert_err": "Hatina kukwanisa kuchengeta chiziviso. Tarisa email nemutengo uedze zvakare.",
-  "alert_privacy": "Tinongoshandisa email yako kutumira chiziviso ichi.",
-  "contact_title": "Titumire meseji",
-  "contact_name": "Zita rako",
-  "contact_email": "Email yako",
-  "contact_msg": "Meseji",
-  "contact_send": "Tumira",
-  "contact_ok": "Maita basa. Meseji yako yatumirwa.",
-  "contact_err": "Hatina kukwanisa kutumira meseji. Edza zvakare gare gare.",
-  "dev_title": "API yemutengo yemahara",
-  "dev_desc": "Shandisa mitengo yedu mupurogiramu yako kana webhusaiti. Makiyi emahara anovhara chinhu chega chega chatinotevera uye anogumira pazvikumbiro 150 pamwedzi. Ndapota kumbira saiti.",
-  "dev_endpoints": "Endpoints",
-  "dev_request": "Tora kiyi yeAPI yemahara",
-  "dev_email": "Email yako",
-  "dev_purpose": "Uchavaka chii?",
-  "dev_get": "Tora kiyi",
-  "dev_key": "Kiyi yako yeAPI (ichengete ikozvino, inoratidzwa kamwe chete)",
-  "dev_err": "Hatina kukwanisa kugadzira kiyi. Tarisa email uedze zvakare.",
-  "dev_usage": "Tumira kiyi mu x-api-key header.",
-  "cmp_title": "Enzanisa zvinhu zviviri",
-  "cmp_a": "Chinhu chekutanga",
-  "cmp_b": "Chinhu chechipiri",
-  "cmp_ratio": "Ratio (yekutanga yakakamurwa neyechipiri)",
-  "cmp_now": "Ikozvino",
-  "cmp_desc": "Enzanisa chero zvinhu zviviri: ratio iri pakati pazvo nekufamba kwenguva, semuenzaniso ratio yegoridhe nesirivha.",
-  "cmp_page_title": "Enzanisa mitengo nemaratio mu{country}",
-  "roi_title": "Chiverengero chepurofiti",
-  "roi_buy": "Mutengo wekutenga",
-  "roi_amount": "Huwandu",
-  "roi_now": "Mutengo weikozvino",
-  "roi_profit": "Purofiti kana kurasikirwa",
-  "roi_pct": "Dzoro",
-  "units_title": "Chishanduro cheyuniti",
-  "units_value": "Ukoshi",
-  "units_from": "Kubva",
-  "units_to": "Kuenda",
-  "calc_tools_desc": "Zviverengero zveukoshi hwegoridhe, zakat, purofiti nemayuniti.",
-  "nav_costs": "Zvinodhura",
-  "costs_title": "Mutengo wekurarama mu{country}: mitengo yemafuta, magetsi neBig Mac",
-  "costs_desc": "Mitengo ichangoburwa yemupombi, mutero wemagetsi emumba nemutengo weBig Mac mu{country}, mu{cur}, nezvinyorwa.",
-  "fuel_h": "Mitengo yemafuta",
-  "petrol95": "Peturu (95 octane)",
-  "diesel": "Dhiziri",
-  "lpg": "LPG (autogas)",
-  "per_litre": "parita",
-  "elec_h": "Magetsi emumba",
-  "elec_note": "Avhareji yemutengo wemumba pa kWh kusanganisira mitero yese",
-  "water_h": "Mvura yemumba",
-  "per_m3": "pa cubic metre (m³)",
-  "water_note": "Mutero wekugara wakaburitswa pa cubic metre; hwaro (block, tsvina yemvura, mitero) hunotaurwa mumutsara wekwaibva",
-  "cs_water_q": "Mvura yemumba inodhura marii mu{country}?",
-  "cs_water_a": "Mhuri mu{country} dzinobhadhara {water} pa cubic metre pamutero wekugara wakaburitswa ({period}; kwaibva: {src}).",
-  "lpg_cyl_h": "Silinda yegasi yekubikisa LPG",
-  "per_cylinder": "pa silinda ye{kg} kg",
-  "lpg_cyl_note": "Mutengo wakaburitswa wesilinda imwe yekuzadza yehukuru hwataurwa; dhipoziti nekutumira zvinogona kuwedzerwa",
-  "cs_lpgcyl_q": "Silinda yeLPG inodhura marii mu{country}?",
-  "cs_lpgcyl_a": "Silinda yeLPG ye{kg} kg mu{country} inodhura {price} pamutengo wakaburitswa ({period}; kwaibva: {src}).",
-  "per_kwh": "pa kWh",
-  "bigmac_h": "Mutengo weBig Mac",
-  "bigmac_note": "Big Mac imwe mu{country}, nzira iri nyore yekuenzanisa mutengo wekurarama",
-  "costs_asof": "Data kubva {date}",
-  "costs_source": "Kwaibva: {src}",
-  "costs_note": "Nhamba idzi dzinoshanduka zvishoma nezvishoma, dzinogadziridzwa mwedzi mishoma yega yega uye dzinoratidzwa chete pane kwaibva kwakaburitswa.",
-  "u_sheet": "pepa",
-  "u_m3": "mita yekiyubhi",
-  "nav_coins": "Mari dzesimbi nemayuniti",
-  "coins_title": "Mari dzesimbi dzegoridhe nemayuniti mu{country}: ukoshi hwegoridhe riri mukati",
-  "coins_desc": "Ukoshi hwegoridhe riri mukati memari dzesimbi dzakakurumbira nemayuniti egoridhe emuno mu{country}, mu{cur}, zvichibva pamutengo mhenyu wegoridhe.",
-  "coin_weight": "Huremu",
-  "coin_fine": "Kuchena",
-  "coin_pure": "Goridhe rakachena",
-  "coin_value": "Ukoshi hwegoridhe",
-  "coins_note": "Goridhe riri mukati chete, pamutengo mhenyu we spot. Mitengo yevatengesi inowedzera mapremium, mari yekugadzira nemitero, saka yakakwira.",
-  "fc_title": "Kufungidzira kwemutengo wegoridhe",
-  "fc_desc": "Zvinofungidzirwa nemabhanga makuru pamutengo wegoridhe: chinangwa chega chega chakaburitswa nekwaibva nezuva, kufamba kunorehwa kubva pamutengo wanhasi, uye nzvimbo yemavhiki 52 yegoridhe.",
-  "fc_table": "Kufungidzira kwemabhanga pamutengo wegoridhe",
-  "fc_bank": "Bhanga",
-  "fc_target": "Chinangwa",
-  "fc_horizon": "Nguva",
-  "fc_published": "Zvakaburitswa",
-  "fc_implied": "Kufamba kunorehwa",
-  "fc_current": "Mutengo wegoridhe nhasi",
-  "fc_note": "Kufungidzira kufungidzira kwemubudisi pasi pefungidziro dzake dzakanyorwa, kwete vimbiso. Mabhanga anochinja zvinangwa izvi mukati megore, uye shanduko dzacho chikamu chemufananidzo.",
-  "fc_context": "Goridhe mumamiriro",
-  "fc_hi52": "Yakakwirira kwazvo yemavhiki 52",
-  "fc_lo52": "Yakadzikira kwazvo yemavhiki 52",
-  "fc_ath": "Yakakwirira kwazvo yenguva dzese",
-  "fc_ytd": "Gore rino",
-  "fc_source": "Kwaibva",
-  "fc_drivers": "Zvinotsigira kufungidzira",
-  "fc_h_end2026": "Kupera kwa2026",
-  "fc_h_q42026": "Avhareji yekota 4 ya2026",
-  "fc_h_end2027": "Kupera kwa2027",
-  "fc_h_h22026": "Hafu yechipiri ya2026",
-  "fc_faq1_q": "Kufungidzira kwemutengo wegoridhe kwa2026 chii?",
-  "fc_faq1_a": "Hapana kufungidzira kumwe chete. Mabhanga anoteverwa pamusoro anoburitsa zvinangwa kubva {low} kusvika {high} madhora ekuAmerica paaunsi pakupera kwa2026, rimwe nerimwe pasi pefungidziro dzakasiyana pamusoro pekutenga kwemabhanga epakati, mitengo yembereko nedhora.",
-  "fc_faq2_q": "Kufungidzira kwemabhanga pamusoro pegoridhe kunoitika zvechokwadi here?",
-  "fc_faq2_a": "Kazhinji kwete chaizvo. Muna 2025 zvinangwa zvemabhanga zvakaburitswa zvaive pasi peapo goridhe rakapedzisira gore riri. Tora chinangwa chega chega semamiriro ebhanga rimwe, uye tarisa kuti chinochinjwa sei.",
-  "dv_title": "API yemutengo yemahara yegoridhe, simbi, kripto, zvinhu zvinotengeswa, masheya nemari",
-  "dv_desc": "API yeJSON yemahara neyekubhadhara ine mitengo mhenyu neyenhoroondo yemakore 5 yegoridhe, sirivha, simbi dzemaindasitiri, oiri, zvirimwa, makripto 39, masheya, maindisi nemari 166. Kumbira kiyi yemahara muminiti.",
-  "dv_intro": "Shandisa mitengo yedu mupurogiramu yako, spreadsheet, bot kana webhusaiti. JSON paHTTPS, nhoroondo yezuva nezuva yemakore 5, mari 166. Kumbira kiyi yemahara pazasi; mapurani anobhadharwa anokwidza miganhu, uye Pro, Business neLocal inovhura chikamu chega chega — kusanganisira mitengo yemaindasitiri, zvekurima, masheya nemaindisi iyo maAPI mazhinji asingaitengese.",
-  "dv_baseurl": "Base URL",
-  "dv_spec": "OpenAPI spec",
-  "dv_plans": "Mapurani",
-  "dv_plan": "Purani",
-  "dv_price": "Mutengo",
-  "dv_reqmo": "Zvikumbiro / pamwedzi",
-  "dv_permin": "Paminiti",
-  "dv_assets_col": "Zvinhu",
-  "dv_maxage": "Zera repamusoro re data",
-  "dv_free_word": "Mahara",
-  "dv_scope_starter": "Simbi dzinokosha, kripto, simba nemari",
-  "dv_scope_local": "Zvinhu zvese + mitengo yemuno nenyika",
-  "dv_scope_all": "Zvinhu zvese",
-  "dv_plans_note": "Mitengo iUSD pamwedzi uye inogona kuchinja. Makiyi emahara anoda kubvumidzwa; makiyi anobhadharwa anoitwa mushure mekunge kubhadhara kwasimbiswa. Enterprise kana miganhu yakakwira:",
-  "dv_app_note": "Mapurani anobhadharwa haatengeswi mukati mepurogiramu. Kuti unyore kana kuvandudza, vhura peji yevagadziri pawebhusaiti yedu — purani yako nekiyi yeAPI zvakangofanana ipapo.",
-  "dv_app_btn": "Vhura webhusaiti",
-  "dv_contact_us": "tibatei",
-  "dv_getkey": "Tora kiyi",
-  "dv_email": "Email",
-  "dv_plan_label": "Purani",
-  "dv_free_approval": "(mahara, inoda kubvumidzwa)",
-  "dv_paywith": "Bhadhara ne",
-  "dv_card": "Kadhi / PayPal (pasi rose)",
-  "dv_crypto": "Kripto (USDT, BTC, ETH...)",
-  "dv_need": "Unodei?",
-  "dv_everything": "Zvese",
-  "dv_syms_label": "Kana zvinhu zvakasarudzika (zviratidzo zvakapatsanurwa nemakoma, semuenzaniso GOLD, SILVER, BTC)",
-  "dv_purpose": "Uchavaka chii? (sarudzo)",
-  "dv_req_free": "Kumbira kiyi yemahara",
-  "dv_continue": "Enderera mberi kukubhadhara",
-  "dv_your_request": "Chikumbiro chako",
-  "dv_req_id": "ID yechikumbiro",
-  "dv_status_code": "Kodhi yemamiriro",
-  "dv_check": "Tarisa mamiriro",
-  "dv_approved": "Zvabvumidzwa. Kiyi yako yeAPI:",
-  "dv_pending": "Zvakamirira kubvumidzwa. Chengeta ID yechikumbiro {id} nekodhi yemamiriro {token} kuti utarise gare gare.",
-  "dv_awaiting": "Zvakamirira kusimbiswa kwekubhadhara. Tarisa zvakare muminiti.",
-  "dv_rejected": "Zvarambwa. {note}",
-  "dv_status": "Mamiriro: {status}",
-  "dv_notfound": "Hazvina kuwanikwa. Tarisa ID nekodhi.",
-  "dv_received": "Chikumbiro chagamuchirwa.",
-  "dv_wrong": "Pane zvakanganisika. Ndapota edza zvakare.",
-  "dv_quick": "Kutanga nekukurumidza",
-  "dv_endpoint": "Endpoint",
-  "dv_returns": "Zvinodzoswa",
-  "dv_ep_overview": "Mutengo uchangoburwa, shanduko yezuva, mashandiro (vhiki 1 kusvika makore 5), nzvimbo yemavhiki 52 neyenguva dzese, sparkline yemazuva 7 yechinhu chega chega chiri muchikamu chako",
-  "dv_ep_chart": "Nhoroondo yezuva nezuva (ukoshi, vhura, kwira, dzika)",
-  "dv_ep_rates": "Mitengo yemari 166 inopesana neUSD, inogadziridzwa awa rega rega",
-  "dv_ep_symbols": "Chiratidzo chega chega uye kana kiyi yako ichichivhara",
-  "dv_ep_usage": "Purani yako, chikamu chako nekushandisa kwanhasi",
-  "dv_headers_note": "Maheader pane yega yega mhinduro: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Kupfuura muganhu unowana HTTP 429. Ndapota chengeta mhinduro uye kumbira saiti.",
-  "dv_supported": "Zvinhu zvinotsigirwa",
-  "dv_faq_title": "Mibvunzo inowanzobvunzwa",
-  "dv_cat_precious": "Simbi dzinokosha (goridhe, sirivha, platinamu, palladium)",
-  "dv_cat_industrial": "Simbi dzemaindasitiri (kopa, nickel, zinc, lithium...)",
-  "dv_cat_energy": "Simba (oiri, gasi, mafuta)",
-  "dv_cat_agri": "Zvekurima (gorosi, kofi, shuga...)",
-  "dv_cat_crypto": "Makripto",
-  "dv_cat_stock": "Masheya",
-  "dv_cat_index": "Maindisi emasheya",
-  "dv_cat_forex": "Maviri emari",
-  "dv_k_precious": "simbi dzinokosha",
-  "dv_k_industrial": "simbi dzemaindasitiri",
-  "dv_k_energy": "simba",
-  "dv_k_agri": "zvekurima",
-  "dv_k_crypto": "makripto",
-  "dv_k_stock": "masheya",
-  "dv_k_index": "maindisi",
-  "dv_k_forex": "maviri emari",
-  "dv_faq1_q": "API yemutengo ndeyemahara zvechokwadi here?",
-  "dv_faq1_a": "Hongu. Purani yeMahara inovhara chinhu chega chega chatinotevera — kusanganisira zvinhu zvinotengeswa zvine muswe murefu izvo maAPI mazhinji emitengo asingatore zvachose — nezvikumbiro 150 pamwedzi. Makiyi emahara anobvumidzwa nemaoko, kazhinji mukati mezuva, uye tinokukumbira kuti ukumbire saiti.",
-  "dv_faq2_q": "Data ichangoburwa zvakadii?",
-  "dv_faq2_a": "Futures, masheya nemaindisi zvinogadziridzwa anenge maminitsi 15 ega ega, kripto huru padhuze nenguva chaiyo, uye dzimwe simbi dzemaindasitiri awa mashoma ega ega. Hapana purani inopa data yetick-by-tick. Mhinduro yega yega inosanganisira nguva yekugadziridzwa.",
-  "dv_faq3_q": "Zvinhu zvipi zvinovharwa?",
-  "dv_faq3_a": "{n} zvinhu: {list}, pamwe nemitengo yekuchinjana yemari 166.",
-  "dv_faq4_q": "Mapurani anobhadharwa anoshanda sei?",
-  "dv_faq4_a": "Sarudza purani nezvikamu zvaunoda, bhadhara nekadhi (pasi rose) kana kripto, uye kiyi yako inoitwa otomatiki kana kubhadhara kwasimbiswa.",
-  "dv_faq5_q": "Ndingawana mitengo yezvitoro zvemuno here pane mitengo yepasi rose chete?",
-  "dv_faq5_a": "Hongu — purani yeLocal inowedzera data yekutengesa yenyika yega yega kuburikidza ne/v1/local: mitero yegoridhe nesirivha, mitero yekupinza, mari yekugadzira nemapremium emabhawa, chimwe nechimwe nekwaibva kwayo kwepamutemo nezuva rekuongorora, yenyika dzaunosarudza. Nyika zhinji idzi hadzitengeswi nechero API imwe.",
-  "dv_faq6_q": "Ndingawana data yenhoroondo here?",
-  "dv_faq6_a": "Hongu, nhoroondo yezuva nezuva kusvika makore anenge 5 yezvinhu zvakawanda kuburikidza ne/v1/chart.",
-  "nw_title": "Nhau dzemusika & muchidimbu wezuva",
-  "nw_desc": "Muchidimbu wemusika wezuva nezuva unoverengwa kubva pamitengo mhenyu, kufungidzira kwemabhanga pamusoro pegoridhe, uye misoro yenhau kubva kuWorld Gold Council, LBMA neSilver Institute.",
-  "nw_brief_h": "Muchidimbu wemusika wanhasi",
-  "share_btn": "Govana",
-  "brief_movers": "Zvinonyanya kufamba",
-  "card_visit": "Shanya Radar Price",
-  "card_browse": "Tarisa mitengo mhenyu yese",
-  "nw_brief_sub": "Zvinoverengwa kubva pa data yedu yemitengo — hapana maonero, nhamba chete.",
-  "nw_targets_h": "Kufungidzira kwemabhanga pamusoro pegoridhe",
-  "nw_targets_sub": "Zvinotarisirwa nemabhanga makuru yegoridhe — zvinoteverwa nezvinyorwa nemazuva.",
-  "nw_targets_link": "Peji yakazara yekufungidzira",
-  "nw_news_h": "Kubva muindasitiri",
-  "nw_news_sub": "Misoro yenhau kubva kuWorld Gold Council, LBMA neSilver Institute, imwe neimwe yakabatana nekwaibva kwayo.",
-  "nw_source": "Kwaibva",
-  "nw_empty": "Misoro yenhau haisi kuwanikwa ikozvino — ndapota tarisa zvakare munguva pfupi.",
-  "nw_updated": "Zvagadziridzwa {t}",
-  "ct_line": "Mutsetse",
-  "ct_candles": "Makenduru",
-  "chart_expand": "Kudza chati",
-  "chart_close": "Buda pachidzitiro chakazara",
-  "hist_title": "Nhoroondo yemutengo",
-  "hist_date": "Zuva",
-  "hist_close": "Vhara",
-  "hist_change": "Shanduko",
-  "cat_more": "Ratidza zvimwe",
-  "cat_less": "Ratidza zvishoma",
-  "app_dl_cta": "Dhaunirodha purogiramu — dzvanya pano",
-  "app_dl_pc": "Yekombuta ino",
-  "app_dl_phone": "Shanduro yenharembozha",
-  "app_dl_pc_steps": "Kuti uise pakombuta ino: vhura menyu yebrowser yako usarudze “Install app” — kana dzvanya chiratidzo chekuisa kumucheto wekurudyi kwebar yekero.",
-  "app_dl_qr": "Nongedza kamera yenhare yako pakodhi kuti uwane purogiramu",
-  "methodology": "Maitiro & kwakabva data",
-  "spec_title": "Zvakatsanangurwa zvemusika & chibvumirano",
-  "spec_venue": "Shanduko & nzvimbo yekutengesa",
-  "spec_size": "Saizi yechibvumirano",
-  "spec_hours": "Maawa ekutengesa",
-  "idxfx_title": "{a} mune dzimwe mari",
-  "idxfx_note": "Inotaurwa mumapoinzi. Yashandurwa nechiyero chekuchinjana chaicho: 1 USD = {r}.",
-  "ni_hma_title": "Mutengo wereferensi weHMA/HPM wenickel weIndonesia",
-  "ni_hma_note": "Bazi reESDM reIndonesia rinoisa mutengo wereferensi weHMA/HPM wenickel kaviri pamwedzi, uchiverengwa kubva pamaavhareji emitengo yeLME. Peji ino inoratidza mutengo wechokwadi wakavakirwa paLME: {p} {cur} pa{u} imwe neimwe.",
-  "pt_med_title": "Platinum yekurapa neyemazino",
-  "pt_med_note": "Platinum yekurapa ialloyi yeplatinum inoshandiswa mukurapa mazino nemidziyo yekurapa. Haitengeswi segiredhi rakasiyana — kukosha kwayo kunotevera mutengo weplatinum wechokwadi ({p} {cur} pa{u} imwe neimwe pano), pamwe nepremium yekugadzira inotarwa nemugadziri kana mutengesi.",
-  "dv_mcp_title": "Sevha yeMCP (yezvishandiso zveAI)",
-  "dv_mcp_intro": "Vabatsiri veAI nevamwe vatengi veMCP vanogona kubvunza Radar Price zvakananga kuburikidza neModel Context Protocol (MCP). Mugumo unoshandisa kiyi yeAPI yakafanana neREST API, uye zvishandiso zvese ndezvekuverenga chete.",
-  "dv_mcp_tools": "Zvishandiso: runyoro rwezviratidzo, kutsvaga hupfumi, mitengo iripo, nhoroondo yezuva nezuva, kushandurwa kwemari nemayunitsi, kuenzanisa hupfumi, uye metadata yechitubu nekutsva kwedata.",
-  "dataset_technique": "Mitengo inounganidzwa yega kubva mukutsinhana kweveruzhinji nemafeed edata remusika uye inoshandurwa pamitengo yekutsinhana yereferensi; nhamba dzisina feed mhenyu dzinoongororwa kubva kuchitubu chepamutemo chakataurwa.",
-  "dataset_technique_researched": "Nhamba dzinoongororwa kubva kuzvitubu zvepamutemo zvakataurwa, dzinoongororwa zvichienzaniswa nerubudiro rwazvino rwechitubu chimwe nechimwe, uye dzinoshandurwa pamitengo yekutsinhana yereferensi panoshanda kushandurwa kwemari.",
-  "u_litre": "rita",
-  "units_weight": "Huremu",
-  "units_volume": "Vhoriyumu"
- },
- "assets": {
-  "gold": "Goridhe",
-  "silver": "Sirivha",
-  "platinum": "Platinamu",
-  "palladium": "Paladiamu",
-  "copper": "Kopa",
-  "aluminum": "Aluminiamu",
-  "nickel": "Nikeri",
-  "zinc": "Zinki",
-  "lead": "Mutobvu",
-  "tin": "Tini",
-  "cobalt": "Kobati",
-  "lithium": "Litiyamu",
-  "uranium": "Yuraniyamu",
-  "iron-ore": "Matombo esimbi",
-  "steel": "Simbi",
-  "wti-oil": "Oiri isina kucheneswa yeWTI",
-  "brent-oil": "Oiri isina kucheneswa yeBrent",
-  "natural-gas": "Gasi rechisikigo",
-  "gasoline": "Peturu",
-  "heating-oil": "Oiri yekudziyisa",
-  "wheat": "Gorosi",
-  "corn": "Chibage",
-  "soybeans": "Soya",
-  "rice": "Mupunga",
-  "sugar": "Shuga",
-  "coffee": "Kofi",
-  "cocoa": "Koko",
-  "cotton": "Donje",
-  "bitcoin": "Bitcoin",
-  "ethereum": "Ethereum",
-  "bnb": "BNB",
-  "xrp": "XRP",
-  "solana": "Solana",
-  "cardano": "Cardano",
-  "dogecoin": "Dogecoin",
-  "tron": "TRON",
-  "polkadot": "Polkadot",
-  "chainlink": "Chainlink",
-  "litecoin": "Litecoin",
-  "avalanche": "Avalanche",
-  "sp500": "S&P 500",
-  "nasdaq": "Nasdaq Composite",
-  "dow-jones": "Dow Jones",
-  "ftse-100": "FTSE 100",
-  "dax": "DAX",
-  "cac-40": "CAC 40",
-  "nikkei-225": "Nikkei 225",
-  "hang-seng": "Hang Seng",
-  "shanghai": "Shanghai Composite",
-  "nifty-50": "Nifty 50",
-  "sensex": "Sensex",
-  "egx30": "EGX 30",
-  "tasi": "Tadawul All Share (TASI)",
-  "bist-100": "BIST 100",
-  "bovespa": "Bovespa",
-  "asx-200": "ASX 200",
-  "tsx": "S&P/TSX Composite",
-  "kospi": "KOSPI",
-  "euro-stoxx-50": "Euro Stoxx 50",
-  "soybean-oil": "Oiri yesoya",
-  "soybean-meal": "Hupfu hwesoya",
-  "oats": "Oats",
-  "orange-juice": "Muto wemaoranje",
-  "live-cattle": "Mombe mhenyu",
-  "feeder-cattle": "Mombe dzekudyisa",
-  "lean-hogs": "Nguruve dzisina mafuta",
-  "milk": "Mukaka (Class III)",
-  "lumber": "Matanda",
-  "coal": "Marasha (Newcastle)",
-  "tea": "Tii",
-  "palm-oil": "Oiri yemuchindwe",
-  "coconut-oil": "Oiri yekokonati",
-  "sunflower-oil": "Oiri yesunflower",
-  "rapeseed-oil": "Oiri yerepisiidi",
-  "rubber": "Rabha rechisikigo",
-  "urea": "Fetiraiza yeUrea",
-  "dap": "Fetiraiza yeDAP",
-  "potash": "Potash (potassium chloride)",
-  "phosphate-rock": "Dombo refosifeti",
-  "beef": "Nyama yemombe",
-  "chicken": "Huku",
-  "banana": "Mabhanana",
-  "orange": "Maoranje",
-  "fish-meal": "Hupfu hwehove",
-  "plywood": "Plywood",
-  "sawnwood": "Matanda akachekwa (Malaysia)",
-  "steel-hrc": "Simbi inotenderedzwa ichipisa (HRC)"
- },
- "kw": {
-  "price": "mutengo",
-  "today": "nhasi",
-  "live": "mhenyu",
-  "rate": "reyiti",
-  "per_gram": "pagiramu",
-  "ounce": "aunsi",
-  "bar": "bhawa",
-  "used": "yakashandiswa",
-  "karat": "karati",
-  "chart": "chati",
-  "convert": "chishanduro",
-  "calculator": "chiverengero",
-  "zakat": "zakat",
-  "forecast": "kufungidzira",
-  "futures": "futures",
-  "history": "nhoroondo",
-  "jewelry": "zvishongo",
-  "news": "nhau",
-  "scrap": "zvakare",
-  "world": "pasi rose"
- },
- "legal": {
-  "about": [
-   "{site} inoratidza mitengo mhenyu yegoridhe, sirivha, dzimwe simbi, simba, zvirimwa, masheya, maindisi, makripto nemari mumari yako, yenyika zhinji nemitauro yakawanda.",
-   "Mitengo inobva ku data yemusika yeruzhinji uye inogadziridzwa maminitsi mashoma ega ega. Mimwe mitengo inogadziridzwa kubva pamapeji eruzhinji kana nemaoko uye inoratidza kwaibva kwayo.",
-   "Mafungidziro emitengo yekutengesa yemuno anowedzera mitero yakajairika, mari yekugadzira nemapremium evatengesi pamutengo wepasi rose, nezvinyorwa nezuva zvakaratidzwa. Mafungidziro, kwete mitengo chaiyo.",
-   "Tinewo zviverengero zveukoshi hwegoridhe, zakat, purofiti nemayuniti, chishanduro chemari nezviziviso zvemitengo."
-  ],
-  "privacy": [
-   "Radar Price inopiwa naRadar Price. Saiti haina maakaundi kana kupinda. Kana ukashandisa fomu rekutaura, isa chiziviso chemutengo kana kukumbira kiyi yeAPI, tinochengeta zvinhu zvaunotipa (sekero yeemail yako) chete kuti tishandise basa iroro. Sarudzo dzako dzemutauro, nyika nechitarisiko zvinochengetwa mubrowser yako.",
-   "Zviziviso, kana zvabvumidzwa, zvinopiwa neGoogle AdSense, iyo inogona kushandisa makuki kuratidza zviziviso zvinoenderana newe. Unogona kutonga izvi muzvirongwa zvezviziviso zveGoogle zvako.",
-   "Tinoverenga kushanya nechiverengero chedu chekutanga. Pakutarisa peji yega yega tinochengeta chete nzira yepeji, zita resaiti yakakutuma, nyika, rudzi rwechishandiso nemutauro. Chiverengero ichi hachimbochegeti kero dzeIP, makuki kana chero chinhu chinokuzivisa, uye nhamba idzi dzinoshandiswa chete pamwe chete kuvandudza saiti.",
-   "Tinoshandisa Google Analytics kuti tinzwisise, pamwe chete, kuti vashanyi vanoshandisa sei saiti. Google Analytics inounganidza data yekushandisa yakadai semapeji akashanyirwa, nzvimbo inofungidzirwa, uye rudzi rwechishandiso nebrowser, uye inoisa makuki nekuda kweizvi, pasi pegwaro rekuvanzika reGoogle pachayo. MuEuropean Economic Area, United Kingdom neSwitzerland, kuchengetwa kwegoogle analytics nezviziviso kwakavharwa kubva pakutanga. Hatimboshandisi data iyi kuzivisa vashanyi mumwe nemumwe, uye unogona kuramba chero nguva neGoogle Analytics opt-out browser add-on.",
-   "Meseji dzekutaura dzinorekodhawo kero yenetwork kwadzakatumirwa, kuti tigone kupindura nekudzivirira kushungurudzwa. Unogona kutikumbira kuti tibvise data rako chero nguva — ona peji yekubvisa data."
-  ],
-  "contact": [
-   "Mibvunzo, kugadziriswa kana zvikumbiro zvekushandira pamwe: tinyorere ku support@radarprice.org kana shandisa fomu riri pazasi.",
-   "Kana ukaona mutengo usiri iwo, tiudze chinhu, nyika uye pawakawona ukoshi chaihwo."
-  ],
-  "terms": [
-   "Nekushandisa {site} unobvuma mitemo iyi. Saiti inopiwa yeruzivo rwese.",
-   "Mitengo, machati nemafungidziro zvinoratidza chete, zvinogona kunonoka kana kukanganisa, uye hazvifanirwe kushandiswa sehwaro hwega hwekutengeserana kana kutenga.",
-   "Haubvumirwi kukopa data yakawanda kana kuitengesa zvakare. Kuti uwane otomatiki shandisa API yedu yemahara uye kumbira saiti.",
-   "Tingachinja kana kumisa chero chikamu chebasa chero nguva uye hatina mutoro wekurasikirwa kunobva mukushandiswa kwaro.",
-   "Basa rinopiwa naRadar Price.",
-   "Kana ukatenga purani yeAPI inobhadharwa ukaikanzura, tinodzosera chikamu chisina kushandiswa chenguva yazvino maererano nemazuva asina kushandiswa; zuva raunokanzura rinoverengwa sezuva rakashandiswa. Izvi hazvishande kana purani yakabviswa nekuda kwekutyora mitemo iyi."
-  ],
-  "disclaimer": [
-   "{site} haisi broker, bhanga kana chipangamazano wezvemari uye haipi zano rekudyara mari.",
-   "Mafungidziro emitengo yekutengesa yemuno, mapremium emabhawa nenhamba dzekutenga zvakare mafungidziro akavakwa kubva kuzvinyorwa zveruzhinji. Zvitoro zvinosiyana, gara uchisimbisa mutengo nemutengesi.",
-   "Mashandiro ekare haafungidzi mashandiro emangwana. Kudyara mari musimbi, masheya nemakripto kune ngozi, kusanganisira kurasikirwa nemari yakadyarwa."
-  ],
-  "cookies": [
-   "Tinongoshandisa kuchengetwa kwebrowser kunodiwa kuyeuka mutauro wako, nyika nechitarisiko.",
-   "Zviziviso, kana zvabvumidzwa, zvinopiwa neGoogle AdSense, iyo inogona kuisa makuki kuratidza zviziviso zvinoenderana newe. Unogona kutonga izvi muzvirongwa zvezviziviso zveGoogle zvako.",
-   "Vashanyi vari munzvimbo dzinoda mvumo vachabvunzwa makuki ezviziviso asati ashandiswa.",
-   "Makuki e analytics: Google Analytics inoisa makuki (akadai se _ga) kuverenga kushanya nekuyera kuti saiti inoshandiswa sei pamwe chete. MuEuropean Economic Area, United Kingdom neSwitzerland, makuki aya anogara akavharwa kubva pakutanga."
-  ],
-  "developers": [
-   "API yedu yemitengo ndeyemahara kumapurojekiti madiki. Gadzira kiyi pazasi woitumira mu x-api-key header.",
-   "Endpoints: /v1/overview yemitengo yese nemashandiro, /v1/chart/SYMBOL?days=365 yenhoroondo, /v1/rates yemitengo yemari.",
-   "Makiyi emahara anobvumidza zvikumbiro 150 pamwedzi. Mhinduro dzinochengetwa kwenguva pfupi, ndapota usafonere nekukurumidza kupfuura ipapo.",
-   "Ndapota kumbira saiti kana uchiratidza mitengo yedu."
-  ],
-  "methodology": [
-   "{site} inoburitsa mitengo yesimbi, simba, zvigadzirwa zvekurima, mari dzekripto, maindisi eshare, mashare nemari munyika 215 nemitauro 97. Peji ino inotsanangura kuti manhamba anobvepi, kuti mitengo yemuno inoverengwa sei, uye kuti tinobata sei kunonoka, fungidziro nezvikanganiso — mitemo imwecheteyo yakavakirwa saiti pachayo.",
-   "Mitengo yepasi rose yebhenchmark inobva kumafeed edata yemusika weruzhinji (mafutures eshanduko nemareferensi espot). Mitengo yesimbi dzemaindasitiri inotariswa nemanyuko eruzhinji anopfuura rimwe isati yaratidzwa, uye mitengo yekripto inobva kudata reshanduko reruzhinji. Kana feed ikataura kukosha kuri kunze kwehuwandu hunonzwisisika hweasset, kukosha ikoko kunorambwa otomatiki uye mutengo wekupedzisira wakasimbiswa unoramba uripo.",
-   "Nhoroondo yemitengo inochengetwa zvachose mudhatabhesi redu pachedu. Nhevedzano dzenhoroondo dzinovakwa kubva kudhatabhesi reFRED reU.S. Federal Reserve uye kubva kudata remitengo yezvigadzirwa pamwedzi reWorld Bank (Pink Sheet), uye dzinowedzerwa zuva nezuva kubva kumafeed mhenyu mamwe atinoratidza — hatimbodhirowa patsva nhoroondo kubva kuchati yemumwe munhu.",
-   "Mutengo wemuno ibhenchmark yepasi rose yakashandurwa pachiyero chekuchinjana chazvino uye inoratidzwa muyuniti inoshandiswa mumusika iwoyo (giramu, aunsi, tola, kilo, bhareli, rita nezvimwe). Goridhe rinoshandurwa paaunsi yetroy chaiyo yemagiramu 31.1034768, uye mitengo yekarati mutengo wesimbi yakachena yakayerwa nekuchena (makarati 24, 21, 18 ne14). Zviyero zvekuchinjana zvinounganidzwa pamwe nemitengo pachayo, saka nhamba yemuno nenhamba yayo yepasi rose zvinogara zviri zvenguva imwe chete.",
-   "Kunyika 198 tinoongorora zvinochajwa chaizvo nevatengesi vemuno nemanyuko ari pamutemo — kusanganisira mitero, mari dzekugadzira nemapremium akajairika — uye tinoratidza manhamba iwayo pamwe nekwaanobva. Kunyika dzakasara, uye kumitengo yemabhara nemakoin uko pasina nhamba yakaongororwa, tinoratidza fungidziro yakavakirwa pamedian yenyika dzakaongororwa uye tinoinyora sefungidziro. Fungidziro haimbopiwi semutengo wemuno wakaongororwa.",
-   "Mitengo inovandudzwa maminitsi mashoma ega ega musika wavhurika, uye mapeji anovakwa patsva pahurongwa hwakatarwa; mubhurawuza rako, mapeji akavhurika anoongorora mutengo mutsva masekondi 60 ega ega. Misika inovhara pakupera kwevhiki nezororo, uye mamwe manhevedzano ndeemwedzi nemasikirwo awo — muzviitiko izvozvo kukosha kwazvino kunowanikwa kunoratidzwa nezuva rako. Kana tisingakwanisi kuwana mutengo kubva kune kwakabva, tinozviratidza sekusipo: hatimbogadzira mutengo, kuuzadza, kana kutakura mutengo wekare mberi nekupa sekunge uri wazvino.",
-   "Hatiburitsi fungidziro sechokwadi. Peji rimwe chete refungidziro pasaiti rinonyora zvinangwa zvemitengo zvakaburitswa nemabhangi nemasangano akatumidzwa mazita, chimwe nechimwe nekwaanobva nezuva raakaongororwa. Kana ukaona chikanganiso, nyora ku support@radarprice.org — zvikanganiso zvakasimbiswa zvinogadziriswa mudata, uye nekuti nhamba yega yega pasaiti inogadzirwa kubva kudata iroro, kugadzirisa kunoonekwa kwese kunoratidzwa nhamba iyoyo."
-  ]
- },
- "content": {
-  "gold": {
-   "about": "Goridhe ndiyo simbi inokosha inonyanya kubatwa uye inochengetwa seukoshi hwechinyakare. Mutengo wayo unotaurwa paaunsi yetroy pasi rose uye pagiramu kana tola mumisika mizhinji yemuno, nezvishongo zvinotengeswa nekarati kubva pa10K kusvika 24K.",
-   "drivers": [
-    "Mitengo yembereko nedhora rekuAmerica",
-    "Inflation uye kusava nechokwadi kwehupfumi kana zvematongerwo enyika",
-    "Kutenga kwemabhanga epakati uye kudiwa kwekudyara mari"
-   ],
-   "uses": [
-    "Zvishongo nezvipo",
-    "Mabhawa ekudyara mari nemari dzesimbi",
-    "Zvemagetsi uye mazino"
-   ]
+  "ui": {
+    "today": "nhasi",
+    "updated": "Zvagadziridzwa {t}",
+    "updated_label": "Zvagadziridzwa",
+    "wl_title": "Rondedzero yekutevera",
+    "wl_add": "Wedzera kune rondedzero yekutevera",
+    "wl_remove": "Bvisa kubva pane rondedzero yekutevera",
+    "wl_empty": "Hausati watarisa chero chinhu. Vhura chero peji yemutengo wodzvanya nyeredzi kuti uiise pano.",
+    "pwa_install": "Isa Radar Price",
+    "pwa_install_line": "Wedzera purogiramu pachidzitiro chako chekumba kuti usvike nekukurumidza.",
+    "dismiss": "Ramba",
+    "app_title": "Tora purogiramu",
+    "app_sub": "Mitengo mhenyu, zviziviso nemachati — pachidzitiro chako chekumba chaipo.",
+    "app_ios_steps": "MuSafari, dzvanya chiratidzo cheShare, wobva wasarudza “Add to Home Screen”.",
+    "app_android_steps": "Mumenyu yebrowser (⋮), dzvanya “Install app” kana “Add to Home screen”.",
+    "push_btn": "Ndizivise",
+    "push_note": "Tichatumira chiziviso chimwe chete kuchishandiso ichi kana mutengo wapfuura chinangwa chako. Hapana akaundi kana email inodiwa.",
+    "push_saved": "Chiziviso chachengetwa. Tichazivisa chishandiso ichi kamwe chete kana mutengo wapfuura chinangwa chako.",
+    "push_err": "Hatina kukwanisa kuchengeta chiziviso. Tarisa mutengo uedze zvakare.",
+    "push_denied": "Zviziviso zvakavharwa. Bvumidza zviziviso zvesaiti ino muzvirongwa zvebrowser yako, wobva waedza zvakare.",
+    "push_unsupported": "Browser ino haitsigire zviziviso zvechishandiso.",
+    "push_mine": "Zviziviso zvechishandiso chako",
+    "push_del": "Bvisa chiziviso",
+    "push_digest": "Muchidimbu wemitengo wezuva nezuva",
+    "push_digest_note": "Chiziviso chipfupi chimwe mangwanani ega ega nemitengo yaunotevera — kana zvinhu zvinonyanya kufamba zvezi riripo kana usati wava nezviziviso.",
+    "push_digest_title": "Muchidimbu wako wezuva nezuva",
+    "push_digest_body": "Mitengo ikozvino: {items}",
+    "delayed": "Zvanonoka",
+    "per": "pa {u}",
+    "u_gram": "giramu",
+    "u_ounce": "aunsi",
+    "u_kilo": "kirogiramu",
+    "u_tola": "tola",
+    "u_g10": "10 giramu",
+    "u_ton": "tani",
+    "u_barrel": "bhareli",
+    "u_mmbtu": "MMBtu",
+    "u_gallon": "galoni",
+    "u_bushel": "bushel",
+    "u_lb": "paundi",
+    "u_cwt": "hundredweight",
+    "u_coin": "koini",
+    "u_point": "mapoinzi",
+    "global_vs_local": "Mutengo wepasi rose vs. wemuno",
+    "global_price": "Mutengo wepasi rose",
+    "local_price": "Mutengo wepano",
+    "benchmark_reference": "Bhenchimakisi yepasi rose (holesale) — yakashandurwa senongedzo",
+    "local_estimate": "Mutengo wemuno unofungidzirwa",
+    "est_retail": "Mutengo wekutengesa unofungidzirwa unosanganisira mari yekugadzira",
+    "est_note": "Kufungidzira chete. Zvitoro zvinosiyana mumitero, mari yekugadzira uye mapurofiti.",
+    "karat_title": "{a} nekarati",
+    "karat": "Karati",
+    "purity": "Kuchena",
+    "price": "Mutengo",
+    "currencies_title": "Mutengo we{a} mune dzimwe mari",
+    "col_ounce": "Pa aunsi",
+    "col_gram": "Pa giramu",
+    "col_24h": "24h",
+    "col_7d": "Mazuva 7",
+    "markets_title": "Simbi, simba, zvekurima nekripto",
+    "markets_sub": "Mitengo mhenyu mu{cur}",
+    "list_title": "Mitengo yesimbi, simba, zvinhu zvinotengeswa nekripto mu{country}",
+    "list_desc": "Mitengo mhenyu yegoridhe, sirivha, platinamu, kopa, oiri, gasi, gorosi, kofi, maindisi emasheya, Bitcoin nezvimwe mu{cur}.",
+    "alerts_title": "Zviziviso zvemitengo",
+    "alerts_desc": "Ziviswa kana mutengo wasvika pachinangwa chako, parunhare rwako kana neemail.",
+    "alerts_cta": "Gadzira chiziviso",
+    "search_ph": "Tsvaga semuenzaniso mutengo we{a} mu{country}…",
+    "search_btn": "Tsvaga",
+    "search_country": "Tsvaga Nyika",
+    "r1d": "1D",
+    "r1w": "1W",
+    "r1m": "1M",
+    "r1y": "1Y",
+    "r5y": "5Y",
+    "rall": "All",
+    "geo_ask": "Ratidza mitengo ye{country} mu{cur}?",
+    "geo_yes": "Hongu, chinja",
+    "geo_no": "Kwete, maita basa",
+    "footer_note": "Mitengo inoratidza chete uye inogona kunonoka. Haisi zano rekudyara mari.",
+    "about": "Nezvedu",
+    "privacy": "Gwaro rekuvanzika",
+    "contact": "Tibatei",
+    "theme": "Chitarisiko",
+    "language": "Mutauro",
+    "country": "Nyika",
+    "faq_title": "Mibvunzo inowanzobvunzwa",
+    "q1": "Mutengo we{a} mu{country} nhasi chii?",
+    "a1": "Mutengo we{a} mu{country} nhasi {p} {cur} pa {u}. Ndiwo mutengo wepasi rose we spot wakashandurwa nemutengo wekuchinjana uchangoburwa uye unogadziridzwa maminitsi mashoma ega ega.",
+    "a1_bench": "Mutengo we {a} unoratidzwa we {country} ibhenchmark yepasi rose yekutengesa zvakawanda yakashandurwa nemutengo wekuchinjana mutsva: {p} {cur} pa {u} yega yega. Inhamba yekuratidzira chete, kwete mutengo wekutengesa wemuno, unotarwa munharaunda.",
+    "a1_local": "Mutengo we {a} mu {country} nhasi ndi {p} {cur} pa {u} yega yega. Uyu ndiwo mutengo wemuno wakasimbiswa kubva kune data yepamutemo yemitengo yemuno; bhenchmark yepasi rose, yakashandurwa kuti ishandiswe sechiratidzo, inoratidzwa yakaparadzana papeji rino.",
+    "q2": "Sei mutengo wemuno uchisiyana nemutengo wepasi rose?",
+    "a2": "Zvitoro zvinowedzera mari yekugadzira, mitero, mitero yekupinza uye purofiti yemutengesi pamusoro pemutengo wepasi rose we spot, saka mutengo wekutengesa mu{country} unowanzo kwira.",
+    "q3": "Mutengo unogadziridzwa kangani?",
+    "a3": "Mitengo yemusika mhenyu inogadziridzwa maminitsi mashoma ega ega. Mitengo isina mhenyu feed inogadziridzwa nemaoko uye inoratidza nguva yayo yekupedzisira yekugadziridzwa.",
+    "cs_faq1_q": "Peturu inodhura marii mu{country}?",
+    "cs_faq1_a": "Rita repeturu (95 octane) rinodhura {petrol} mu{country} — inenge {usd} madhora ekuAmerica. Nhamba iyi inobva ku{src}, kubva {date}, yakashandurwa nemutengo wekuchinjana weikozvino.",
+    "cs_faq2_q": "Magetsi emumba anodhura marii mu{country}?",
+    "cs_faq2_a": "Mhuri mu{country} dzinobhadhara avhareji ye{elec} pa kWh, kusanganisira mitero yese ({period}; kwaibva: {src}).",
+    "cs_faq3_q": "Big Mac inodhura marii mu{country}?",
+    "cs_faq3_a": "Big Mac imwe inodhura {price} mu{country} — inenge {usd} madhora ekuAmerica (The Economist Big Mac index, {date}). Inzira iri nyore yekuenzanisa mutengo wekurarama pakati penyika.",
+    "cs_faq4_q": "Mitengo iyi inogadziridzwa kangani?",
+    "cs_faq4_a": "Mitengo yemafuta, magetsi neBig Mac inoshanduka zvishoma nezvishoma, saka inogadziridzwa mwedzi mishoma yega yega — uye nhamba yega yega inoratidzwa chete pane kwaibva kwakaburitswa, nezuva nekwaibva zvakanyorwa papeji ino.",
+    "cn_faq1_q": "Goridhe remari dzesimbi mu{country} rinokosha marii nhasi?",
+    "cn_faq1_a": "Mari yesimbi yega yega pamusoro inoyerwa negoridhe rayo rakachena pamutengo mhenyu we spot. Giremu rimwe regoridhe rakachena rinokosha {gram} mu{country} nhasi, uye tafura inowanza huremu hwegoridhe rakachena hwemari yega yega neukoshi ihwohwo.",
+    "cn_faq2_q": "Sei vatengesi vachibhadharisa zvinopfuura ukoshi hwakaratidzwa pano?",
+    "cn_faq2_a": "Ukoshi huri papeji ino hunoverenga goridhe riri mukati chete, pamutengo mhenyu we spot. Mitengo yevatengesi inowedzera mapremium, mari yekugadzira nemitero, saka yakakwira.",
+    "cn_faq3_q": "Ukoshi hwegoridhe hwemari yesimbi hunoverengwa sei?",
+    "cn_faq3_a": "Huremu hwemari yesimbi hunowanzwa nekuchena kwayo kuti hupe goridhe rayo rakachena mumagiramu, uye huremu ihwohwo hunoyerwa nemutengo mhenyu wegoridhe pagiramu.",
+    "rt_faq1_q": "Mutengo wekuchinjana wedhora rekuAmerica mu{country} nhasi chii?",
+    "rt_faq1_a": "Dhora rimwe rekuAmerica rakaenzana ne{usd} {cur} pamutengo wepakati pemusika wanhasi. Shandisa chishanduro chiri pamusoro kushandura chero mari pakati pemari dzakanyorwa papeji ino.",
+    "rt_faq2_q": "Mutengo wekuchinjana wepakati pemusika chii?",
+    "rt_faq2_a": "Ndiyo nzvimbo yepakati pakati pemitengo yekutenga neyekutengesa yemari pamusika wepasi rose — mutengo uyo mabhanga anotengeserana nawo. Mabhanga nezvitoro zvekuchinjana zvinowedzera purofiti, saka mutengo waunowana kana uchichinjanisa mari zvechokwadi hauna kunakira.",
+    "rt_faq3_q": "Mitengo yekuchinjana iyi inogadziridzwa kangani?",
+    "rt_faq3_a": "Mitengo yekuchinjana iri papeji ino mitengo yepakati pemusika, inogadziridzwa awa rega rega.",
+    "cl_faq1_q": "Ndoverenga sei ukoshi hwegoridhe rangu mu{country}?",
+    "cl_faq1_a": "Isa huremu nekarati muchiverengero chegoridhe chiri pamusoro. Chinovera goridhe rako kubva pamutengo mhenyu wepasi rose — ikozvino {p} {cur} pa {u} yegoridhe re24-karat — yakayerwa nekuchena kwekarati yaunosarudza.",
+    "cl_faq2_q": "Zakat yakawanda sei inofanirwa kubhadharwa pagoridhe nesirivha?",
+    "cl_faq2_a": "Zakat i2.5% yeukoshi, inofanirwa kubhadharwa kana goridhe rako rasvika panisab yemagiramu 85 — magiramu 595 esirivha — uye warichengeta kwegore rimwe remwedzi. Chiverengero chezakat chiri pamusoro chinozviita kubva pamitengo yanhasi. Iyi inongova gwara; bvunza nyanzvi nezvenyaya yako.",
+    "cl_faq3_q": "Sei chitoro chichipa zvishoma pane ukoshi hwechiverengero?",
+    "cl_faq3_a": "Chiverengero chakavakirwa pamutengo wepasi rose we spot. Zvitoro zvinobhadhara zvishoma pane izvi yegoridhe rakashandiswa, nekuti zvinobvisa mari yekugadzira nepurofiti yazvo.",
+    "title": "Mutengo we{a} mu{country} nhasi | pa {u} mu{cur}",
+    "desc": "Mutengo mhenyu we{a} mu{country} mu{cur}: pagiramu, aunsi nekirogiramu, chati yemutengo nemutengo wepasi rose vs. wemuno. Zvinogadziridzwa maminitsi mashoma ega ega.",
+    "title_idx": "Indisi ye{a} nhasi | ukoshi mhenyu nechati",
+    "desc_idx": "Ukoshi mhenyu hweindisi ye{a}, shanduko yezuva nechati yemutengo. Zvinogadziridzwa maminitsi mashoma ega ega.",
+    "history_note": "Nhoroondo inovakwa kubva pakuvharwa kwezuva nezuva.",
+    "unit_label": "Yuniti",
+    "sample_note": "Data remuenzaniso",
+    "nav_all": "Misika",
+    "nav_rates": "Mari",
+    "nav_calc": "Zviverengero",
+    "cat_precious": "Simbi dzinokosha",
+    "cat_industrial": "Simbi dzemaindasitiri",
+    "cat_energy": "Simba",
+    "cat_agri": "Zvekurima",
+    "cat_index": "Maindisi emasheya",
+    "cat_crypto": "Kripto",
+    "bars_title": "Mabhawa nemari dzesimbi dze{a}: mutengo wekutenga newekutengesa mu{cur}",
+    "bar_size": "Saizi",
+    "bar_buy": "Tenga kumutengesi",
+    "bar_sell": "Tengesa zvakare",
+    "bar_prem": "Premium pamusoro pe spot",
+    "bars_note": "Mitengo yakajairika yevatengesi yakavakirwa pamutengo wepasi rose pamwe nepremium yakajairika. Mitengo chaiyo inosiyana nechitoro nezuva.",
+    "used_title": "{a} yakashandiswa neyakare: mutengo wekutenga zvakare pagiramu mu{cur}",
+    "used_note": "Zvishongo zvakashandiswa zvinowanzotengwa zvakare pasi pemutengo mutsva. Aya ndiwo mafungidziro akajairika.",
+    "used_col": "Kutenga zvakare pagiramu",
+    "ladder_title": "Mabhawa e{a} nehuremu: ukoshi hwekunyungudika nemutengo unofungidzirwa wechitoro mu{cur}",
+    "shop_title": "Kutenga kutsva vs kutengesa kwakashandiswa {a}: mitengo yezvitoro pagiramu mu{cur}",
+    "gp_title": "Mutengo wegiramu yegoridhe pamusika wemuno mu{country}",
+    "gp_board": "Mutengo wemusika wemuno",
+    "gp_diff": "Musiyano nemutengo we-spot",
+    "gp_note_excl": "Mitengo yemusika haisanganisi {term} — muripo wekugadzira unowedzerwa nezvitoro pachinhu chimwe nechimwe — nemutero. Musiyano unofananidza mutengo wemusika nemutengo wegiramu unotorwa pamutengo we-spot wanhasi.",
+    "gp_note_incl": "Mitengo yemusika inosanganisa {term} (muripo wekugadzira). Musiyano unofananidza mutengo wemusika nemutengo wegiramu unotorwa pamutengo we-spot wanhasi.",
+    "gp_range": "{term} yakajairika: {range}.",
+    "gp_faq_q": "Mutengo wegiramu yegoridhe pamusika wemuno mu{country} chii?",
+    "gp_faq_a": "Mutengo wemusika wegiramu yegoridhe ye{k}K mu{country} ndi {p} {cur} kubva musi wa{date} ({src}), {term} nemutero zvisati zvawedzerwa.",
+    "cs_fuel_q": "{fuel} inodhura marii mu{country}?",
+    "cs_fuel_a": "Rita rimwe re{fuel} rinodhura {price} mu{country} — mari inosvika madhora eAmerica {usd}. Nhamba iyi inobva ku{src}, kusvika {date}, yakashandurwa pamwero wekuchinjana kwemari wazvino.",
+    "cs_fuel_h": "Mitengo yemafuta mu{country} maererano nerudzi",
+    "an_title": "Mutengo wepamutemo unodzorwa we{asset} mu{country}",
+    "an_line": "{label}: {price} {cur} pa{unit} ({season}). Kwakabva: {src}, {date}.",
+    "an_note": "Uyu mutengo unodzorwa wakaiswa nevakuru, kwete mutengo wemusika. Chiyero chepasi rose chiri pamusoro ichi chirevo chekutengesa kwakawanda chakashandurwa kuti chifananidzwe; hausi mutengo mu{country}.",
+    "an_faq_q": "Mutengo wepamutemo we{asset} mu{country} ndeupi?",
+    "u_quintal": "kwintari (100 kg)",
+    "u_ardeb": "ardeb (150 kg)",
+    "kerosene": "Parafini",
+    "est_median_making": "Hwaro hwekufungidzira hwepasi rose: mari yekugadzira yepakati {p}%.",
+    "est_median_used": "Hwaro hwekufungidzira hwepasi rose: kuderedzwa kwegoridhe rakashandiswa kwepakati {p}%.",
+    "est_size_note": "Masaizi asina premium yakatsvakwa (hafu yeaunsi, tola) anoratidza ukoshi hwekunyungudika chete.",
+    "rates_title": "Mitengo yekuchinjana inopesana ne{cur}",
+    "rates_sub": "Mitengo yepakati pemusika, inogadziridzwa awa rega rega",
+    "rates_desc": "Mitengo mhenyu yekuchinjana yemari huru dzepasi rose inopesana ne{cur}, pamwe nechishanduro chemari.",
+    "curr_title": "Mitengo yekuchinjana mhenyu — Mari dzese 166 dzinopesana neUSD",
+    "curr_desc": "Mitengo yekuchinjana mhenyu yemari dzese 166 dzinopesana nedhora reAmerica, pamwe chete nechishanduro chemari.",
+    "mg_add": "Add a holding",
+    "mg_asset": "Metal",
+    "mg_bar": "bar",
+    "mg_buy_cur": "Purchase currency",
+    "mg_buy_date": "Purchase date (optional)",
+    "mg_buy_price": "Purchase price (optional)",
+    "mg_cancel": "Cancel",
+    "mg_cost_unknown": "No purchase price recorded",
+    "mg_delete": "Delete",
+    "mg_desc": "Track your gold, silver, platinum and palladium holdings at live prices: total value, purchase cost and gain or loss. Stored only on your device — no account, nothing uploaded.",
+    "mg_display_cur": "Show values in",
+    "mg_edit": "Edit",
+    "mg_empty": "No holdings yet. Add your first piece of gold or silver above to see what it is worth today.",
+    "mg_export": "Export",
+    "mg_gain": "Gain / loss",
+    "mg_holdings": "Your holdings",
+    "mg_import": "Import",
+    "mg_import_err": "That file could not be read as a My Gold export.",
+    "mg_karat": "Karat",
+    "mg_label": "Label (optional)",
+    "mg_label_ph": "e.g. Grandma's bracelet",
+    "mg_melt_note": "Values use the live melt (spot) price, before dealer premiums, making charges and taxes.",
+    "mg_nav": "My Gold",
+    "mg_partial": "Some prices are unavailable, so the total covers {n} of {m} holdings.",
+    "mg_preset": "Coin / bar",
+    "mg_preset_custom": "Custom weight",
+    "mg_prices_link": "See today's shop prices for your country",
+    "mg_privacy": "Private by design: your holdings are stored only in this browser on this device. Nothing is sent to our servers and there is no account.",
+    "mg_ratio": "Gold : silver value ratio",
+    "mg_save": "Save holding",
+    "mg_tag": "What is your gold worth today? Add the pieces you own and see their live value, what you paid, and your gain or loss — updated every minute.",
+    "mg_title": "My Gold — Live Value of Your Gold & Silver Holdings",
+    "mg_total_cost": "Purchase cost",
+    "mg_total_value": "Total value",
+    "mg_unavailable": "Price unavailable",
+    "mg_unit_g": "grams",
+    "mg_unit_oz": "troy ounces",
+    "mg_weight": "Weight",
+    "rates_page_title": "Mitengo yekuchinjana kwemari nechishanduro mu{country}",
+    "conv_title": "Chishanduro chemari",
+    "conv_amount": "Mari",
+    "conv_from": "Kubva",
+    "conv_to": "Kuenda",
+    "conv_result": "{amount} {from} = {value} {to}",
+    "calc_page_title": "Chiverengero chegoridhe nechiverengero chezakat mu{country}",
+    "calc_page_desc": "Verenga ukoshi hwegoridhe rako nehuremu nekarati mu{cur}, uye tarisa zakat pagoridhe nesirivha uchishandisa mitengo yanhasi.",
+    "calc_title": "Chiverengero cheukoshi hwegoridhe",
+    "calc_weight": "Huremu",
+    "calc_unit": "Yuniti",
+    "calc_karat": "Karati",
+    "calc_value": "Ukoshi hunofungidzirwa",
+    "calc_note": "Zvakavakirwa pamutengo wepasi rose. Zvitoro zvinobhadhara zvishoma pane izvi yegoridhe rakashandiswa.",
+    "scrap_title": "Chiverengero chegoridhe rakare",
+    "scrap_discount": "Kuderedzwa kwemutengesi %",
+    "scrap_melt": "Ukoshi hwekunyungudika",
+    "tax_title": "Chiverengero chemutero neduty yegoridhe",
+    "tax_type": "Rudzi rwechinhu",
+    "tax_bullion": "Bullion (mabhawa nemari dzesimbi)",
+    "tax_jewelry": "Zvishongo",
+    "tax_duty": "Mutero wekupinza",
+    "tax_vat": "VAT / GST",
+    "tax_total": "Zvese kusanganisira mitero",
+    "tax_nodata": "Hapana data yemutero yakatsvakwa yesarudzo iyi parizvino.",
+    "vat_title": "VAT calculator",
+    "vat_rate": "VAT rate %",
+    "vat_mode": "Rudzi rwemutengo",
+    "vat_incl": "Inosanganisira VAT",
+    "vat_excl": "Haisanganisiri VAT",
+    "vat_net": "Mutengo usina VAT",
+    "vat_gross": "Mutengo une VAT",
+    "zakat_title": "Zakat pagoridhe nesirivha",
+    "zakat_nisab_gold": "Nisab yegoridhe (magiramu 85)",
+    "zakat_nisab_silver": "Nisab yesirivha (magiramu 595)",
+    "zakat_gold_g": "Goridhe rako, mumagiramu (yakaenzana ne24K)",
+    "zakat_silver_g": "Sirivha yako, mumagiramu",
+    "zakat_due": "Zakat inofanirwa (2.5%)",
+    "zakat_note": "Zakat inofanirwa kubhadharwa paupfumi hwakachengetwa kwegore rimwe remwedzi pamusoro penisab. Iyi inongova gwara, bvunza nyanzvi nezvenyaya yako.",
+    "zakat_below": "Pasi penisab: hapana zakat inofanirwa kubhadharwa pamari iyi.",
+    "related_title": "Tsvagiridzo dzakakurumbira",
+    "retail_basis": "Zvakavakirwa pa{n} zvinyorwa zvemuno, zvakaongororwa {d}.",
+    "u_share": "sheya",
+    "u_rate": "reyiti",
+    "u_mbf": "1,000 board feet",
+    "cat_stock": "Masheya",
+    "cat_forex": "Maviri emari",
+    "cat_construction": "Zvinhu zvekuvaka",
+    "perf_title": "Mashandiro",
+    "p_7d": "Vhiki 1",
+    "p_30d": "Mwedzi 1",
+    "p_90d": "Mwedzi 3",
+    "p_ytd": "Kubva kutanga kwegore",
+    "p_1y": "Gore 1",
+    "p_5y": "Makore 5",
+    "range52": "Nzvimbo yemavhiki 52",
+    "ath": "Yakakwirira kwazvo mu data redu",
+    "atl": "Yakadzikira kwazvo mu data redu",
+    "since": "Nhoroondo kubva {d}",
+    "about_title": "Nezve {a}",
+    "drivers_title": "Chii chinofambisa mutengo",
+    "uses_title": "Chinoshandiswa pai",
+    "source_note": "Kwaibva: {s}. Mitengo inoratidza chete uye inogona kunonoka.",
+    "about_stock": "Masheya e{a} anoyerwa mu{c}. Peji inoratidza mutengo uchangoburwa wanonoka, shanduko nhasi nenguva dzakareba, uye mutengo mumwe chete wakashandurwa kuenda kune dzimwe mari.",
+    "about_forex": "{a} inoratidza kuti yuniti imwe yemari yekutanga inotenga marii yemari yechipiri. Mitengo inofamba nemitengo yembereko, inflation, kutengeserana nenhau dzehupfumi hwenyika dzose.",
+    "about_crypto": "{a} imari yekripto. Mutengo wayo unoiswa nekutengeserana pama exchange nguva dzese uye unogona kushanduka nekukurumidza. Peji inoratidza mutengo mhenyu, shanduko panguva dzakasiyana nemutengo mune dzimwe mari.",
+    "about_commodity": "{a} chinhu chinotengeswa. Mutengo wayo unotevera kuwanikwa, kudiwa, mamiriro ekunze, mari nenhau. Peji inoratidza mutengo uchangoburwa, shanduko panguva dzakasiyana nemutengo mune dzimwe mari.",
+    "about_index": "{a} inoyera mashandiro ebhasikiti remasheya. Ukoshi huri mumapoinzi eindisi uye hunofamba nemitengo yemasheya emakambani ayo.",
+    "tail_list_title": "Masheya, kripto, maviri emari nezvimwe zvinhu zvinotengeswa",
+    "tail_list_desc": "Mitengo mhenyu yemasheya epasi rose, mamwe makripto, maviri emari nezvimwe zvinhu zvinotengeswa, nemachati nemashandiro.",
+    "tail_title": "Mutengo we{a} nhasi | ukoshi mhenyu nechati",
+    "tail_desc": "Mutengo mhenyu we{a} nechati nemashandiro pavhiki 1, mwedzi 1, gore 1 nezvimwe. Zvinogadziridzwa maminitsi mashoma ega ega.",
+    "nav_dev": "Vagadziri",
+    "nav_compare": "Enzanisa",
+    "terms": "Mitemo yekushandisa",
+    "disclaimer": "Chinyevero",
+    "cookies": "Mutemo wemakuki",
+    "developers": "API yevagadziri",
+    "alert_title": "Tora chiziviso chemutengo",
+    "alert_email": "Email yako",
+    "alert_target": "Mutengo wechinangwa ({cur})",
+    "alert_above": "Inokwira pamusoro",
+    "alert_below": "Inodzika pasi",
+    "alert_dir": "Kwakananga",
+    "alert_submit": "Gadzira chiziviso",
+    "alert_ok": "Chiziviso chachengetwa. Tichakutumira email kamwe chete kana mutengo wapfuura chinangwa chako.",
+    "alert_err": "Hatina kukwanisa kuchengeta chiziviso. Tarisa email nemutengo uedze zvakare.",
+    "alert_privacy": "Tinongoshandisa email yako kutumira chiziviso ichi.",
+    "contact_title": "Titumire meseji",
+    "contact_name": "Zita rako",
+    "contact_email": "Email yako",
+    "contact_msg": "Meseji",
+    "contact_send": "Tumira",
+    "contact_ok": "Maita basa. Meseji yako yatumirwa.",
+    "contact_err": "Hatina kukwanisa kutumira meseji. Edza zvakare gare gare.",
+    "dev_title": "API yemutengo yemahara",
+    "dev_desc": "Shandisa mitengo yedu mupurogiramu yako kana webhusaiti. Makiyi emahara anovhara chinhu chega chega chatinotevera uye anogumira pazvikumbiro 150 pamwedzi. Ndapota kumbira saiti.",
+    "dev_endpoints": "Endpoints",
+    "dev_request": "Tora kiyi yeAPI yemahara",
+    "dev_email": "Email yako",
+    "dev_purpose": "Uchavaka chii?",
+    "dev_get": "Tora kiyi",
+    "dev_key": "Kiyi yako yeAPI (ichengete ikozvino, inoratidzwa kamwe chete)",
+    "dev_err": "Hatina kukwanisa kugadzira kiyi. Tarisa email uedze zvakare.",
+    "dev_usage": "Tumira kiyi mu x-api-key header.",
+    "cmp_title": "Enzanisa zvinhu zviviri",
+    "cmp_a": "Chinhu chekutanga",
+    "cmp_b": "Chinhu chechipiri",
+    "cmp_ratio": "Ratio (yekutanga yakakamurwa neyechipiri)",
+    "cmp_now": "Ikozvino",
+    "cmp_desc": "Enzanisa chero zvinhu zviviri: ratio iri pakati pazvo nekufamba kwenguva, semuenzaniso ratio yegoridhe nesirivha.",
+    "cmp_page_title": "Enzanisa mitengo nemaratio mu{country}",
+    "roi_title": "Chiverengero chepurofiti",
+    "roi_buy": "Mutengo wekutenga",
+    "roi_amount": "Huwandu",
+    "roi_now": "Mutengo weikozvino",
+    "roi_profit": "Purofiti kana kurasikirwa",
+    "roi_pct": "Dzoro",
+    "units_title": "Chishanduro cheyuniti",
+    "units_value": "Ukoshi",
+    "units_from": "Kubva",
+    "units_to": "Kuenda",
+    "calc_tools_desc": "Zviverengero zveukoshi hwegoridhe, zakat, purofiti nemayuniti.",
+    "nav_costs": "Zvinodhura",
+    "costs_title": "Mutengo wekurarama mu{country}: mitengo yemafuta, magetsi neBig Mac",
+    "costs_desc": "Mitengo ichangoburwa yemupombi, mutero wemagetsi emumba nemutengo weBig Mac mu{country}, mu{cur}, nezvinyorwa.",
+    "fuel_h": "Mitengo yemafuta",
+    "petrol95": "Peturu (95 octane)",
+    "diesel": "Dhiziri",
+    "lpg": "LPG (autogas)",
+    "per_litre": "parita",
+    "elec_h": "Magetsi emumba",
+    "elec_note": "Avhareji yemutengo wemumba pa kWh kusanganisira mitero yese",
+    "water_h": "Mvura yemumba",
+    "per_m3": "pa cubic metre (m³)",
+    "water_note": "Mutero wekugara wakaburitswa pa cubic metre; hwaro (block, tsvina yemvura, mitero) hunotaurwa mumutsara wekwaibva",
+    "cs_water_q": "Mvura yemumba inodhura marii mu{country}?",
+    "cs_water_a": "Mhuri mu{country} dzinobhadhara {water} pa cubic metre pamutero wekugara wakaburitswa ({period}; kwaibva: {src}).",
+    "lpg_cyl_h": "Silinda yegasi yekubikisa LPG",
+    "per_cylinder": "pa silinda ye{kg} kg",
+    "lpg_cyl_note": "Mutengo wakaburitswa wesilinda imwe yekuzadza yehukuru hwataurwa; dhipoziti nekutumira zvinogona kuwedzerwa",
+    "cs_lpgcyl_q": "Silinda yeLPG inodhura marii mu{country}?",
+    "cs_lpgcyl_a": "Silinda yeLPG ye{kg} kg mu{country} inodhura {price} pamutengo wakaburitswa ({period}; kwaibva: {src}).",
+    "per_kwh": "pa kWh",
+    "bigmac_h": "Mutengo weBig Mac",
+    "bigmac_note": "Big Mac imwe mu{country}, nzira iri nyore yekuenzanisa mutengo wekurarama",
+    "costs_asof": "Data kubva {date}",
+    "costs_source": "Kwaibva: {src}",
+    "costs_note": "Nhamba idzi dzinoshanduka zvishoma nezvishoma, dzinogadziridzwa mwedzi mishoma yega yega uye dzinoratidzwa chete pane kwaibva kwakaburitswa.",
+    "u_sheet": "pepa",
+    "u_m3": "mita yekiyubhi",
+    "nav_coins": "Mari dzesimbi nemayuniti",
+    "coins_title": "Mari dzesimbi dzegoridhe nemayuniti mu{country}: ukoshi hwegoridhe riri mukati",
+    "coins_desc": "Ukoshi hwegoridhe riri mukati memari dzesimbi dzakakurumbira nemayuniti egoridhe emuno mu{country}, mu{cur}, zvichibva pamutengo mhenyu wegoridhe.",
+    "coin_weight": "Huremu",
+    "coin_fine": "Kuchena",
+    "coin_pure": "Goridhe rakachena",
+    "coin_value": "Ukoshi hwegoridhe",
+    "coins_note": "Goridhe riri mukati chete, pamutengo mhenyu we spot. Mitengo yevatengesi inowedzera mapremium, mari yekugadzira nemitero, saka yakakwira.",
+    "fc_title": "Kufungidzira kwemutengo wegoridhe",
+    "fc_desc": "Zvinofungidzirwa nemabhanga makuru pamutengo wegoridhe: chinangwa chega chega chakaburitswa nekwaibva nezuva, kufamba kunorehwa kubva pamutengo wanhasi, uye nzvimbo yemavhiki 52 yegoridhe.",
+    "fc_table": "Kufungidzira kwemabhanga pamutengo wegoridhe",
+    "fc_bank": "Bhanga",
+    "fc_target": "Chinangwa",
+    "fc_horizon": "Nguva",
+    "fc_published": "Zvakaburitswa",
+    "fc_implied": "Kufamba kunorehwa",
+    "fc_current": "Mutengo wegoridhe nhasi",
+    "fc_note": "Kufungidzira kufungidzira kwemubudisi pasi pefungidziro dzake dzakanyorwa, kwete vimbiso. Mabhanga anochinja zvinangwa izvi mukati megore, uye shanduko dzacho chikamu chemufananidzo.",
+    "fc_context": "Goridhe mumamiriro",
+    "fc_hi52": "Yakakwirira kwazvo yemavhiki 52",
+    "fc_lo52": "Yakadzikira kwazvo yemavhiki 52",
+    "fc_ath": "Yakakwirira kwazvo yenguva dzese",
+    "fc_ytd": "Gore rino",
+    "fc_source": "Kwaibva",
+    "fc_drivers": "Zvinotsigira kufungidzira",
+    "fc_h_end2026": "Kupera kwa2026",
+    "fc_h_q42026": "Avhareji yekota 4 ya2026",
+    "fc_h_end2027": "Kupera kwa2027",
+    "fc_h_h22026": "Hafu yechipiri ya2026",
+    "fc_faq1_q": "Kufungidzira kwemutengo wegoridhe kwa2026 chii?",
+    "fc_faq1_a": "Hapana kufungidzira kumwe chete. Mabhanga anoteverwa pamusoro anoburitsa zvinangwa kubva {low} kusvika {high} madhora ekuAmerica paaunsi pakupera kwa2026, rimwe nerimwe pasi pefungidziro dzakasiyana pamusoro pekutenga kwemabhanga epakati, mitengo yembereko nedhora.",
+    "fc_faq2_q": "Kufungidzira kwemabhanga pamusoro pegoridhe kunoitika zvechokwadi here?",
+    "fc_faq2_a": "Kazhinji kwete chaizvo. Muna 2025 zvinangwa zvemabhanga zvakaburitswa zvaive pasi peapo goridhe rakapedzisira gore riri. Tora chinangwa chega chega semamiriro ebhanga rimwe, uye tarisa kuti chinochinjwa sei.",
+    "dv_title": "API yemutengo yemahara yegoridhe, simbi, kripto, zvinhu zvinotengeswa, masheya nemari",
+    "dv_desc": "API yeJSON yemahara neyekubhadhara ine mitengo mhenyu neyenhoroondo yemakore 5 yegoridhe, sirivha, simbi dzemaindasitiri, oiri, zvirimwa, makripto 39, masheya, maindisi nemari 166. Kumbira kiyi yemahara muminiti.",
+    "dv_intro": "Shandisa mitengo yedu mupurogiramu yako, spreadsheet, bot kana webhusaiti. JSON paHTTPS, nhoroondo yezuva nezuva yemakore 5, mari 166. Kumbira kiyi yemahara pazasi; mapurani anobhadharwa anokwidza miganhu, uye Pro, Business neLocal inovhura chikamu chega chega — kusanganisira mitengo yemaindasitiri, zvekurima, masheya nemaindisi iyo maAPI mazhinji asingaitengese.",
+    "dv_baseurl": "Base URL",
+    "dv_spec": "OpenAPI spec",
+    "dv_plans": "Mapurani",
+    "dv_plan": "Purani",
+    "dv_price": "Mutengo",
+    "dv_reqmo": "Zvikumbiro / pamwedzi",
+    "dv_permin": "Paminiti",
+    "dv_assets_col": "Zvinhu",
+    "dv_maxage": "Zera repamusoro re data",
+    "dv_free_word": "Mahara",
+    "dv_scope_starter": "Simbi dzinokosha, kripto, simba nemari",
+    "dv_scope_local": "Zvinhu zvese + mitengo yemuno nenyika",
+    "dv_scope_all": "Zvinhu zvese",
+    "dv_plans_note": "Mitengo iUSD pamwedzi uye inogona kuchinja. Makiyi emahara anoda kubvumidzwa; makiyi anobhadharwa anoitwa mushure mekunge kubhadhara kwasimbiswa. Enterprise kana miganhu yakakwira:",
+    "dv_app_note": "Mapurani anobhadharwa haatengeswi mukati mepurogiramu. Kuti unyore kana kuvandudza, vhura peji yevagadziri pawebhusaiti yedu — purani yako nekiyi yeAPI zvakangofanana ipapo.",
+    "dv_app_btn": "Vhura webhusaiti",
+    "dv_contact_us": "tibatei",
+    "dv_getkey": "Tora kiyi",
+    "dv_email": "Email",
+    "dv_plan_label": "Purani",
+    "dv_free_approval": "(mahara, inoda kubvumidzwa)",
+    "dv_paywith": "Bhadhara ne",
+    "dv_card": "Kadhi / PayPal (pasi rose)",
+    "dv_crypto": "Kripto (USDT, BTC, ETH...)",
+    "dv_need": "Unodei?",
+    "dv_everything": "Zvese",
+    "dv_syms_label": "Kana zvinhu zvakasarudzika (zviratidzo zvakapatsanurwa nemakoma, semuenzaniso GOLD, SILVER, BTC)",
+    "dv_purpose": "Uchavaka chii? (sarudzo)",
+    "dv_req_free": "Kumbira kiyi yemahara",
+    "dv_continue": "Enderera mberi kukubhadhara",
+    "dv_your_request": "Chikumbiro chako",
+    "dv_req_id": "ID yechikumbiro",
+    "dv_status_code": "Kodhi yemamiriro",
+    "dv_check": "Tarisa mamiriro",
+    "dv_approved": "Zvabvumidzwa. Kiyi yako yeAPI:",
+    "dv_pending": "Zvakamirira kubvumidzwa. Chengeta ID yechikumbiro {id} nekodhi yemamiriro {token} kuti utarise gare gare.",
+    "dv_awaiting": "Zvakamirira kusimbiswa kwekubhadhara. Tarisa zvakare muminiti.",
+    "dv_rejected": "Zvarambwa. {note}",
+    "dv_status": "Mamiriro: {status}",
+    "dv_notfound": "Hazvina kuwanikwa. Tarisa ID nekodhi.",
+    "dv_received": "Chikumbiro chagamuchirwa.",
+    "dv_wrong": "Pane zvakanganisika. Ndapota edza zvakare.",
+    "dv_quick": "Kutanga nekukurumidza",
+    "dv_endpoint": "Endpoint",
+    "dv_returns": "Zvinodzoswa",
+    "dv_ep_overview": "Mutengo uchangoburwa, shanduko yezuva, mashandiro (vhiki 1 kusvika makore 5), nzvimbo yemavhiki 52 neyenguva dzese, sparkline yemazuva 7 yechinhu chega chega chiri muchikamu chako",
+    "dv_ep_chart": "Nhoroondo yezuva nezuva (ukoshi, vhura, kwira, dzika)",
+    "dv_ep_rates": "Mitengo yemari 166 inopesana neUSD, inogadziridzwa awa rega rega",
+    "dv_ep_symbols": "Chiratidzo chega chega uye kana kiyi yako ichichivhara",
+    "dv_ep_usage": "Purani yako, chikamu chako nekushandisa kwanhasi",
+    "dv_headers_note": "Maheader pane yega yega mhinduro: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Kupfuura muganhu unowana HTTP 429. Ndapota chengeta mhinduro uye kumbira saiti.",
+    "dv_supported": "Zvinhu zvinotsigirwa",
+    "dv_faq_title": "Mibvunzo inowanzobvunzwa",
+    "dv_cat_precious": "Simbi dzinokosha (goridhe, sirivha, platinamu, palladium)",
+    "dv_cat_industrial": "Simbi dzemaindasitiri (kopa, nickel, zinc, lithium...)",
+    "dv_cat_energy": "Simba (oiri, gasi, mafuta)",
+    "dv_cat_agri": "Zvekurima (gorosi, kofi, shuga...)",
+    "dv_cat_crypto": "Makripto",
+    "dv_cat_stock": "Masheya",
+    "dv_cat_index": "Maindisi emasheya",
+    "dv_cat_forex": "Maviri emari",
+    "dv_k_precious": "simbi dzinokosha",
+    "dv_k_industrial": "simbi dzemaindasitiri",
+    "dv_k_energy": "simba",
+    "dv_k_agri": "zvekurima",
+    "dv_k_crypto": "makripto",
+    "dv_k_stock": "masheya",
+    "dv_k_index": "maindisi",
+    "dv_k_forex": "maviri emari",
+    "dv_faq1_q": "API yemutengo ndeyemahara zvechokwadi here?",
+    "dv_faq1_a": "Hongu. Purani yeMahara inovhara chinhu chega chega chatinotevera — kusanganisira zvinhu zvinotengeswa zvine muswe murefu izvo maAPI mazhinji emitengo asingatore zvachose — nezvikumbiro 150 pamwedzi. Makiyi emahara anobvumidzwa nemaoko, kazhinji mukati mezuva, uye tinokukumbira kuti ukumbire saiti.",
+    "dv_faq2_q": "Data ichangoburwa zvakadii?",
+    "dv_faq2_a": "Futures, masheya nemaindisi zvinogadziridzwa anenge maminitsi 15 ega ega, kripto huru padhuze nenguva chaiyo, uye dzimwe simbi dzemaindasitiri awa mashoma ega ega. Hapana purani inopa data yetick-by-tick. Mhinduro yega yega inosanganisira nguva yekugadziridzwa.",
+    "dv_faq3_q": "Zvinhu zvipi zvinovharwa?",
+    "dv_faq3_a": "{n} zvinhu: {list}, pamwe nemitengo yekuchinjana yemari 166.",
+    "dv_faq4_q": "Mapurani anobhadharwa anoshanda sei?",
+    "dv_faq4_a": "Sarudza purani nezvikamu zvaunoda, bhadhara nekadhi (pasi rose) kana kripto, uye kiyi yako inoitwa otomatiki kana kubhadhara kwasimbiswa.",
+    "dv_faq5_q": "Ndingawana mitengo yezvitoro zvemuno here pane mitengo yepasi rose chete?",
+    "dv_faq5_a": "Hongu — purani yeLocal inowedzera data yekutengesa yenyika yega yega kuburikidza ne/v1/local: mitero yegoridhe nesirivha, mitero yekupinza, mari yekugadzira nemapremium emabhawa, chimwe nechimwe nekwaibva kwayo kwepamutemo nezuva rekuongorora, yenyika dzaunosarudza. Nyika zhinji idzi hadzitengeswi nechero API imwe.",
+    "dv_faq6_q": "Ndingawana data yenhoroondo here?",
+    "dv_faq6_a": "Hongu, nhoroondo yezuva nezuva kusvika makore anenge 5 yezvinhu zvakawanda kuburikidza ne/v1/chart.",
+    "nw_title": "Nhau dzemusika & muchidimbu wezuva",
+    "nw_desc": "Muchidimbu wemusika wezuva nezuva unoverengwa kubva pamitengo mhenyu, kufungidzira kwemabhanga pamusoro pegoridhe, uye misoro yenhau kubva kuWorld Gold Council, LBMA neSilver Institute.",
+    "nw_brief_h": "Muchidimbu wemusika wanhasi",
+    "share_btn": "Govana",
+    "brief_movers": "Zvinonyanya kufamba",
+    "card_visit": "Shanya Radar Price",
+    "card_browse": "Tarisa mitengo mhenyu yese",
+    "nw_brief_sub": "Zvinoverengwa kubva pa data yedu yemitengo — hapana maonero, nhamba chete.",
+    "nw_targets_h": "Kufungidzira kwemabhanga pamusoro pegoridhe",
+    "nw_targets_sub": "Zvinotarisirwa nemabhanga makuru yegoridhe — zvinoteverwa nezvinyorwa nemazuva.",
+    "nw_targets_link": "Peji yakazara yekufungidzira",
+    "nw_news_h": "Kubva muindasitiri",
+    "nw_news_sub": "Misoro yenhau kubva kuWorld Gold Council, LBMA neSilver Institute, imwe neimwe yakabatana nekwaibva kwayo.",
+    "nw_source": "Kwaibva",
+    "nw_empty": "Misoro yenhau haisi kuwanikwa ikozvino — ndapota tarisa zvakare munguva pfupi.",
+    "nw_updated": "Zvagadziridzwa {t}",
+    "ct_line": "Mutsetse",
+    "ct_candles": "Makenduru",
+    "chart_expand": "Kudza chati",
+    "chart_close": "Buda pachidzitiro chakazara",
+    "hist_title": "Nhoroondo yemutengo",
+    "hist_date": "Zuva",
+    "hist_close": "Vhara",
+    "hist_change": "Shanduko",
+    "cat_more": "Ratidza zvimwe",
+    "cat_less": "Ratidza zvishoma",
+    "app_dl_cta": "Dhaunirodha purogiramu — dzvanya pano",
+    "app_dl_pc": "Yekombuta ino",
+    "app_dl_phone": "Shanduro yenharembozha",
+    "app_dl_pc_steps": "Kuti uise pakombuta ino: vhura menyu yebrowser yako usarudze “Install app” — kana dzvanya chiratidzo chekuisa kumucheto wekurudyi kwebar yekero.",
+    "app_dl_qr": "Nongedza kamera yenhare yako pakodhi kuti uwane purogiramu",
+    "methodology": "Maitiro & kwakabva data",
+    "spec_title": "Zvakatsanangurwa zvemusika & chibvumirano",
+    "spec_venue": "Shanduko & nzvimbo yekutengesa",
+    "spec_size": "Saizi yechibvumirano",
+    "spec_hours": "Maawa ekutengesa",
+    "idxfx_title": "{a} mune dzimwe mari",
+    "idxfx_note": "Inotaurwa mumapoinzi. Yashandurwa nechiyero chekuchinjana chaicho: 1 USD = {r}.",
+    "ni_hma_title": "Mutengo wereferensi weHMA/HPM wenickel weIndonesia",
+    "ni_hma_note": "Bazi reESDM reIndonesia rinoisa mutengo wereferensi weHMA/HPM wenickel kaviri pamwedzi, uchiverengwa kubva pamaavhareji emitengo yeLME. Peji ino inoratidza mutengo wechokwadi wakavakirwa paLME: {p} {cur} pa{u} imwe neimwe.",
+    "pt_med_title": "Platinum yekurapa neyemazino",
+    "pt_med_note": "Platinum yekurapa ialloyi yeplatinum inoshandiswa mukurapa mazino nemidziyo yekurapa. Haitengeswi segiredhi rakasiyana — kukosha kwayo kunotevera mutengo weplatinum wechokwadi ({p} {cur} pa{u} imwe neimwe pano), pamwe nepremium yekugadzira inotarwa nemugadziri kana mutengesi.",
+    "dv_mcp_title": "Sevha yeMCP (yezvishandiso zveAI)",
+    "dv_mcp_intro": "Vabatsiri veAI nevamwe vatengi veMCP vanogona kubvunza Radar Price zvakananga kuburikidza neModel Context Protocol (MCP). Mugumo unoshandisa kiyi yeAPI yakafanana neREST API, uye zvishandiso zvese ndezvekuverenga chete.",
+    "dv_mcp_tools": "Zvishandiso: runyoro rwezviratidzo, kutsvaga hupfumi, mitengo iripo, nhoroondo yezuva nezuva, kushandurwa kwemari nemayunitsi, kuenzanisa hupfumi, uye metadata yechitubu nekutsva kwedata.",
+    "dataset_technique": "Mitengo inounganidzwa yega kubva mukutsinhana kweveruzhinji nemafeed edata remusika uye inoshandurwa pamitengo yekutsinhana yereferensi; nhamba dzisina feed mhenyu dzinoongororwa kubva kuchitubu chepamutemo chakataurwa.",
+    "dataset_technique_researched": "Nhamba dzinoongororwa kubva kuzvitubu zvepamutemo zvakataurwa, dzinoongororwa zvichienzaniswa nerubudiro rwazvino rwechitubu chimwe nechimwe, uye dzinoshandurwa pamitengo yekutsinhana yereferensi panoshanda kushandurwa kwemari.",
+    "u_litre": "rita",
+    "units_weight": "Huremu",
+    "units_volume": "Vhoriyumu",
+    "fuel_tier_quota_first": "Mugove wekutanga ({volume} L/mwedzi)",
+    "fuel_tier_quota_second": "Mugove wechipiri ({volume} L/mwedzi)",
+    "fuel_tier_unrestricted": "Pasina muganhu",
+    "fuel_tier_subsidised": "Mugove unotsigirwa nemari ({volume} L/mwedzi)",
+    "fuel_tier_international": "Mutengo wepasi rose",
+    "fuel_tier_super_premium": "Super Premium 97",
+    "fuel_tiers_note": "Matanho ose emitengo parita rimwe chete: {tiers}.",
+    "mb_title": "Mutengo we{metal} pamusika wemuno mu{country}",
+    "mb_note": "Mutengo webhodhi pa {unit}, pasina GST nemari yekugadzira. Musiyano unofananidza mutengo webhodhi nemutengo wanhasi unobva muspot.",
+    "gp_wedge": "Nei mutengo webhodhi wakasiyana nespot: {why} ({date}; kwaibva: {src}).",
+    "gas_h": "Gasi rechisikigo remumba",
+    "gas_note": "Avhareji yemutengo wemumba pa kWh kusanganisira mitero, mari neVAT (mwero wekushandisa wepakati weEurostat, 20–200 GJ pagore), kunze kwekunge mutsetse wekwaibva utaura zvimwe.",
+    "cs_gas_q": "Gasi rechisikigo remumba rinodhura zvakadii mu{country}?",
+    "cs_gas_a": "Mhuri mu{country} dzinobhadhara {gas} pa kWh, kusanganisira mitero ({period}; kwaibva: {src}).",
+    "an_list_h": "Mitengo yepamutemo inotarisirwa mu{country}",
+    "disc_h": "Chinyorwa chemusika wemuno che{country}",
+    "elec_method": "Hwaro: iyi itariff yakaburitswa yakadomwa mumutsetse wekwaibva. Kana tariff dziri dzemabhuroko, bhuroko rekutanga kana rakajairika rinoratidzwa nekudomwa; mhuri inoshandisa 300 kWh pamwedzi inogona kubhadhara mwero chaiwo wakasiyana."
   },
-  "silver": {
-   "about": "Sirivha isimbi inokosha uye zvakare simbi yeindasitiri. Ino yerwa paaunsi yetroy uye inotengeswa semabhawa, mari dzesimbi nezvishongo mukuchena kwakadai se999, 925 ne800.",
-   "drivers": [
-    "Kudiwa kwemaindasitiri kubva kuma solar panel nezvemagetsi",
-    "Mutengo wegoridhe nedhora rekuAmerica",
-    "Kudiwa kwekudyara mari kwemabhawa nemari dzesimbi"
-   ],
-   "uses": [
-    "Zvishongo nezvinhu zvesirivha",
-    "Ma solar panel nezvemagetsi",
-    "Mabhawa ekudyara mari nemari dzesimbi"
-   ]
+  "assets": {
+    "gold": "Goridhe",
+    "silver": "Sirivha",
+    "platinum": "Platinamu",
+    "palladium": "Paladiamu",
+    "copper": "Kopa",
+    "aluminum": "Aluminiamu",
+    "nickel": "Nikeri",
+    "zinc": "Zinki",
+    "lead": "Mutobvu",
+    "tin": "Tini",
+    "cobalt": "Kobati",
+    "lithium": "Litiyamu",
+    "uranium": "Yuraniyamu",
+    "iron-ore": "Matombo esimbi",
+    "steel": "Simbi",
+    "wti-oil": "Oiri isina kucheneswa yeWTI",
+    "brent-oil": "Oiri isina kucheneswa yeBrent",
+    "natural-gas": "Gasi rechisikigo",
+    "gasoline": "Peturu",
+    "heating-oil": "Oiri yekudziyisa",
+    "wheat": "Gorosi",
+    "corn": "Chibage",
+    "soybeans": "Soya",
+    "rice": "Mupunga",
+    "sugar": "Shuga",
+    "coffee": "Kofi",
+    "cocoa": "Koko",
+    "cotton": "Donje",
+    "bitcoin": "Bitcoin",
+    "ethereum": "Ethereum",
+    "bnb": "BNB",
+    "xrp": "XRP",
+    "solana": "Solana",
+    "cardano": "Cardano",
+    "dogecoin": "Dogecoin",
+    "tron": "TRON",
+    "polkadot": "Polkadot",
+    "chainlink": "Chainlink",
+    "litecoin": "Litecoin",
+    "avalanche": "Avalanche",
+    "sp500": "S&P 500",
+    "nasdaq": "Nasdaq Composite",
+    "dow-jones": "Dow Jones",
+    "ftse-100": "FTSE 100",
+    "dax": "DAX",
+    "cac-40": "CAC 40",
+    "nikkei-225": "Nikkei 225",
+    "hang-seng": "Hang Seng",
+    "shanghai": "Shanghai Composite",
+    "nifty-50": "Nifty 50",
+    "sensex": "Sensex",
+    "egx30": "EGX 30",
+    "tasi": "Tadawul All Share (TASI)",
+    "bist-100": "BIST 100",
+    "bovespa": "Bovespa",
+    "asx-200": "ASX 200",
+    "tsx": "S&P/TSX Composite",
+    "kospi": "KOSPI",
+    "euro-stoxx-50": "Euro Stoxx 50",
+    "soybean-oil": "Oiri yesoya",
+    "soybean-meal": "Hupfu hwesoya",
+    "oats": "Oats",
+    "orange-juice": "Muto wemaoranje",
+    "live-cattle": "Mombe mhenyu",
+    "feeder-cattle": "Mombe dzekudyisa",
+    "lean-hogs": "Nguruve dzisina mafuta",
+    "milk": "Mukaka (Class III)",
+    "lumber": "Matanda",
+    "coal": "Marasha (Newcastle)",
+    "tea": "Tii",
+    "palm-oil": "Oiri yemuchindwe",
+    "coconut-oil": "Oiri yekokonati",
+    "sunflower-oil": "Oiri yesunflower",
+    "rapeseed-oil": "Oiri yerepisiidi",
+    "rubber": "Rabha rechisikigo",
+    "urea": "Fetiraiza yeUrea",
+    "dap": "Fetiraiza yeDAP",
+    "potash": "Potash (potassium chloride)",
+    "phosphate-rock": "Dombo refosifeti",
+    "beef": "Nyama yemombe",
+    "chicken": "Huku",
+    "banana": "Mabhanana",
+    "orange": "Maoranje",
+    "fish-meal": "Hupfu hwehove",
+    "plywood": "Plywood",
+    "sawnwood": "Matanda akachekwa (Malaysia)",
+    "steel-hrc": "Simbi inotenderedzwa ichipisa (HRC)"
   },
-  "platinum": {
-   "about": "Platinamu isimbi inokosha isingawanzo, yakakora, inokosha nehuremu kupfuura goridhe munguva zhinji. Ino yerwa paaunsi yetroy.",
-   "drivers": [
-    "Kudiwa kubva kuma catalytic converter emotokari",
-    "Kuwanikwa kwemumigodhi, kunyanya kubva kuSouth Africa neRussia",
-    "Kudiwa kwekudyara mari nemutengo wegoridhe"
-   ],
-   "uses": [
-    "Ma catalytic converter",
-    "Zvishongo",
-    "Indasitiri yemakemikari uye tekinoroji yehydrogen"
-   ]
+  "kw": {
+    "price": "mutengo",
+    "today": "nhasi",
+    "live": "mhenyu",
+    "rate": "reyiti",
+    "per_gram": "pagiramu",
+    "ounce": "aunsi",
+    "bar": "bhawa",
+    "used": "yakashandiswa",
+    "karat": "karati",
+    "chart": "chati",
+    "convert": "chishanduro",
+    "calculator": "chiverengero",
+    "zakat": "zakat",
+    "forecast": "kufungidzira",
+    "futures": "futures",
+    "history": "nhoroondo",
+    "jewelry": "zvishongo",
+    "news": "nhau",
+    "scrap": "zvakare",
+    "world": "pasi rose"
   },
-  "palladium": {
-   "about": "Palladium isimbi inokosha isingawanzo inoshandiswa kunyanya muma catalytic converter emotokari dzepeturu. Ino yerwa paaunsi yetroy.",
-   "drivers": [
-    "Kugadzirwa kwemotokari nemitemo yehutsi",
-    "Kuwanikwa kwemumigodhi kubva kuRussia neSouth Africa",
-    "Kutsiviwa neplatinamu"
-   ],
-   "uses": [
-    "Ma catalytic converter",
-    "Zvemagetsi",
-    "Mazino nezvishongo"
-   ]
+  "legal": {
+    "about": [
+      "{site} inoratidza mitengo mhenyu yegoridhe, sirivha, dzimwe simbi, simba, zvirimwa, masheya, maindisi, makripto nemari mumari yako, yenyika zhinji nemitauro yakawanda.",
+      "Mitengo inobva ku data yemusika yeruzhinji uye inogadziridzwa maminitsi mashoma ega ega. Mimwe mitengo inogadziridzwa kubva pamapeji eruzhinji kana nemaoko uye inoratidza kwaibva kwayo.",
+      "Mafungidziro emitengo yekutengesa yemuno anowedzera mitero yakajairika, mari yekugadzira nemapremium evatengesi pamutengo wepasi rose, nezvinyorwa nezuva zvakaratidzwa. Mafungidziro, kwete mitengo chaiyo.",
+      "Tinewo zviverengero zveukoshi hwegoridhe, zakat, purofiti nemayuniti, chishanduro chemari nezviziviso zvemitengo."
+    ],
+    "privacy": [
+      "Radar Price inopiwa naRadar Price. Saiti haina maakaundi kana kupinda. Kana ukashandisa fomu rekutaura, isa chiziviso chemutengo kana kukumbira kiyi yeAPI, tinochengeta zvinhu zvaunotipa (sekero yeemail yako) chete kuti tishandise basa iroro. Sarudzo dzako dzemutauro, nyika nechitarisiko zvinochengetwa mubrowser yako.",
+      "Zviziviso, kana zvabvumidzwa, zvinopiwa neGoogle AdSense, iyo inogona kushandisa makuki kuratidza zviziviso zvinoenderana newe. Unogona kutonga izvi muzvirongwa zvezviziviso zveGoogle zvako.",
+      "Tinoverenga kushanya nechiverengero chedu chekutanga. Pakutarisa peji yega yega tinochengeta chete nzira yepeji, zita resaiti yakakutuma, nyika, rudzi rwechishandiso nemutauro. Chiverengero ichi hachimbochegeti kero dzeIP, makuki kana chero chinhu chinokuzivisa, uye nhamba idzi dzinoshandiswa chete pamwe chete kuvandudza saiti.",
+      "Tinoshandisa Google Analytics kuti tinzwisise, pamwe chete, kuti vashanyi vanoshandisa sei saiti. Google Analytics inounganidza data yekushandisa yakadai semapeji akashanyirwa, nzvimbo inofungidzirwa, uye rudzi rwechishandiso nebrowser, uye inoisa makuki nekuda kweizvi, pasi pegwaro rekuvanzika reGoogle pachayo. MuEuropean Economic Area, United Kingdom neSwitzerland, kuchengetwa kwegoogle analytics nezviziviso kwakavharwa kubva pakutanga. Hatimboshandisi data iyi kuzivisa vashanyi mumwe nemumwe, uye unogona kuramba chero nguva neGoogle Analytics opt-out browser add-on.",
+      "Meseji dzekutaura dzinorekodhawo kero yenetwork kwadzakatumirwa, kuti tigone kupindura nekudzivirira kushungurudzwa. Unogona kutikumbira kuti tibvise data rako chero nguva — ona peji yekubvisa data."
+    ],
+    "contact": [
+      "Mibvunzo, kugadziriswa kana zvikumbiro zvekushandira pamwe: tinyorere ku support@radarprice.org kana shandisa fomu riri pazasi.",
+      "Kana ukaona mutengo usiri iwo, tiudze chinhu, nyika uye pawakawona ukoshi chaihwo."
+    ],
+    "terms": [
+      "Nekushandisa {site} unobvuma mitemo iyi. Saiti inopiwa yeruzivo rwese.",
+      "Mitengo, machati nemafungidziro zvinoratidza chete, zvinogona kunonoka kana kukanganisa, uye hazvifanirwe kushandiswa sehwaro hwega hwekutengeserana kana kutenga.",
+      "Haubvumirwi kukopa data yakawanda kana kuitengesa zvakare. Kuti uwane otomatiki shandisa API yedu yemahara uye kumbira saiti.",
+      "Tingachinja kana kumisa chero chikamu chebasa chero nguva uye hatina mutoro wekurasikirwa kunobva mukushandiswa kwaro.",
+      "Basa rinopiwa naRadar Price.",
+      "Kana ukatenga purani yeAPI inobhadharwa ukaikanzura, tinodzosera chikamu chisina kushandiswa chenguva yazvino maererano nemazuva asina kushandiswa; zuva raunokanzura rinoverengwa sezuva rakashandiswa. Izvi hazvishande kana purani yakabviswa nekuda kwekutyora mitemo iyi."
+    ],
+    "disclaimer": [
+      "{site} haisi broker, bhanga kana chipangamazano wezvemari uye haipi zano rekudyara mari.",
+      "Mafungidziro emitengo yekutengesa yemuno, mapremium emabhawa nenhamba dzekutenga zvakare mafungidziro akavakwa kubva kuzvinyorwa zveruzhinji. Zvitoro zvinosiyana, gara uchisimbisa mutengo nemutengesi.",
+      "Mashandiro ekare haafungidzi mashandiro emangwana. Kudyara mari musimbi, masheya nemakripto kune ngozi, kusanganisira kurasikirwa nemari yakadyarwa."
+    ],
+    "cookies": [
+      "Tinongoshandisa kuchengetwa kwebrowser kunodiwa kuyeuka mutauro wako, nyika nechitarisiko.",
+      "Zviziviso, kana zvabvumidzwa, zvinopiwa neGoogle AdSense, iyo inogona kuisa makuki kuratidza zviziviso zvinoenderana newe. Unogona kutonga izvi muzvirongwa zvezviziviso zveGoogle zvako.",
+      "Vashanyi vari munzvimbo dzinoda mvumo vachabvunzwa makuki ezviziviso asati ashandiswa.",
+      "Makuki e analytics: Google Analytics inoisa makuki (akadai se _ga) kuverenga kushanya nekuyera kuti saiti inoshandiswa sei pamwe chete. MuEuropean Economic Area, United Kingdom neSwitzerland, makuki aya anogara akavharwa kubva pakutanga."
+    ],
+    "developers": [
+      "API yedu yemitengo ndeyemahara kumapurojekiti madiki. Gadzira kiyi pazasi woitumira mu x-api-key header.",
+      "Endpoints: /v1/overview yemitengo yese nemashandiro, /v1/chart/SYMBOL?days=365 yenhoroondo, /v1/rates yemitengo yemari.",
+      "Makiyi emahara anobvumidza zvikumbiro 150 pamwedzi. Mhinduro dzinochengetwa kwenguva pfupi, ndapota usafonere nekukurumidza kupfuura ipapo.",
+      "Ndapota kumbira saiti kana uchiratidza mitengo yedu."
+    ],
+    "methodology": [
+      "{site} inoburitsa mitengo yesimbi, simba, zvigadzirwa zvekurima, mari dzekripto, maindisi eshare, mashare nemari munyika 215 nemitauro 97. Peji ino inotsanangura kuti manhamba anobvepi, kuti mitengo yemuno inoverengwa sei, uye kuti tinobata sei kunonoka, fungidziro nezvikanganiso — mitemo imwecheteyo yakavakirwa saiti pachayo.",
+      "Mitengo yepasi rose yebhenchmark inobva kumafeed edata yemusika weruzhinji (mafutures eshanduko nemareferensi espot). Mitengo yesimbi dzemaindasitiri inotariswa nemanyuko eruzhinji anopfuura rimwe isati yaratidzwa, uye mitengo yekripto inobva kudata reshanduko reruzhinji. Kana feed ikataura kukosha kuri kunze kwehuwandu hunonzwisisika hweasset, kukosha ikoko kunorambwa otomatiki uye mutengo wekupedzisira wakasimbiswa unoramba uripo.",
+      "Nhoroondo yemitengo inochengetwa zvachose mudhatabhesi redu pachedu.",
+      "Mutengo wemuno ibhenchmark yepasi rose yakashandurwa pachiyero chekuchinjana chazvino uye inoratidzwa muyuniti inoshandiswa mumusika iwoyo (giramu, aunsi, tola, kilo, bhareli, rita nezvimwe). Goridhe rinoshandurwa paaunsi yetroy chaiyo yemagiramu 31.1034768, uye mitengo yekarati mutengo wesimbi yakachena yakayerwa nekuchena (makarati 24, 21, 18 ne14). Zviyero zvekuchinjana zvinounganidzwa pamwe nemitengo pachayo, saka nhamba yemuno nenhamba yayo yepasi rose zvinogara zviri zvenguva imwe chete.",
+      "Kunyika 198 tinoongorora zvinochajwa chaizvo nevatengesi vemuno nemanyuko ari pamutemo — kusanganisira mitero, mari dzekugadzira nemapremium akajairika — uye tinoratidza manhamba iwayo pamwe nekwaanobva. Kunyika dzakasara, uye kumitengo yemabhara nemakoin uko pasina nhamba yakaongororwa, tinoratidza fungidziro yakavakirwa pamedian yenyika dzakaongororwa uye tinoinyora sefungidziro. Fungidziro haimbopiwi semutengo wemuno wakaongororwa.",
+      "Mitengo inovandudzwa maminitsi mashoma ega ega musika wavhurika, uye mapeji anovakwa patsva pahurongwa hwakatarwa; mubhurawuza rako, mapeji akavhurika anoongorora mutengo mutsva masekondi 60 ega ega. Misika inovhara pakupera kwevhiki nezororo, uye mamwe manhevedzano ndeemwedzi nemasikirwo awo — muzviitiko izvozvo kukosha kwazvino kunowanikwa kunoratidzwa nezuva rako. Kana tisingakwanisi kuwana mutengo kubva kune kwakabva, tinozviratidza sekusipo: hatimbogadzira mutengo, kuuzadza, kana kutakura mutengo wekare mberi nekupa sekunge uri wazvino.",
+      "Hatiburitsi fungidziro sechokwadi. Peji rimwe chete refungidziro pasaiti rinonyora zvinangwa zvemitengo zvakaburitswa nemabhangi nemasangano akatumidzwa mazita, chimwe nechimwe nekwaanobva nezuva raakaongororwa. Kana ukaona chikanganiso, nyora ku support@radarprice.org — zvikanganiso zvakasimbiswa zvinogadziriswa mudata, uye nekuti nhamba yega yega pasaiti inogadzirwa kubva kudata iroro, kugadzirisa kunoonekwa kwese kunoratidzwa nhamba iyoyo."
+    ]
   },
-  "copper": {
-   "about": "Kopa ndiyo simbi yeindasitiri inoyerwa nayo. Mutengo wayo unotaurwa patani uye unotariswa sechiratidzo chehutano hwehupfumi hwepasi rose.",
-   "drivers": [
-    "Kudiwa kwekuvaka nekugadzira, kunyanya muChina",
-    "Kuwanikwa kwemumigodhi nezvinhu zvakachengetwa",
-    "Dhora rekuAmerica nemutemo wekutengeserana"
-   ],
-   "uses": [
-    "Waya dzemagetsi nemagiridhi emagetsi",
-    "Kuvaka nemapombi",
-    "Motokari dzemagetsi nesimba rinovandudzwa"
-   ]
-  },
-  "aluminum": {
-   "about": "Aluminiamu isimbi yakareruka, inoshandiswa zvakanyanya inogadzirwa kubva mubauxite nemagetsi akawanda. Mutengo wayo unotaurwa patani.",
-   "drivers": [
-    "Mari yemagetsi yekunyungudutsa",
-    "Kudiwa kubva kumotokari, kurongedza nekuvaka",
-    "Kugadzirwa muChina nemitero yekutengeserana"
-   ],
-   "uses": [
-    "Kurongedza nemakeni",
-    "Motokari nendege",
-    "Kuvaka"
-   ]
-  },
-  "nickel": {
-   "about": "Nikeri isimbi inoshandiswa kugadzira stainless steel nemabhatiri. Mutengo wayo unotaurwa patani paLondon Metal Exchange.",
-   "drivers": [
-    "Kudiwa kwe stainless steel",
-    "Kudiwa kwemabhatiri emotokari dzemagetsi",
-    "Kuwanikwa kubva kuIndonesia nePhilippines"
-   ],
-   "uses": [
-    "Stainless steel",
-    "Mabhatiri",
-    "Maalloy"
-   ]
-  },
-  "zinc": {
-   "about": "Zinki inonyanya kushandiswa kuputira simbi kuti isaita ngura. Mutengo wayo unotaurwa patani.",
-   "drivers": [
-    "Kudiwa kwesimbi nekuvaka",
-    "Kuwanikwa kwemumigodhi nekubuda kwemasmeter",
-    "Mitengo yesimba muEurope neChina"
-   ],
-   "uses": [
-    "Kuputira simbi",
-    "Brass nemaalloy",
-    "Mabhatiri"
-   ]
-  },
-  "lead": {
-   "about": "Mutobvu isimbi yakakora inoshandiswa kunyanya mumabhatiri emotokari. Mutengo wayo unotaurwa patani.",
-   "drivers": [
-    "Kudiwa kwemotokari nemabhatiri",
-    "Kuwanikwa kwekudzokorodza",
-    "Kubuda kwemumigodhi nemitemo yezvakatipoteredza"
-   ],
-   "uses": [
-    "Mabhatiri emotokari",
-    "Kudzivirira radiation",
-    "Matambo nemaalloy"
-   ]
-  },
-  "tin": {
-   "about": "Tini isimbi isingawanzo inoshandiswa kunyanya sesolder muzvemagetsi. Mutengo wayo unotaurwa patani.",
-   "drivers": [
-    "Kudiwa kwezvemagetsi nemachip",
-    "Kuwanikwa kwemumigodhi kubva kuIndonesia, Myanmar nePeru",
-    "Zvinhu zvakachengetwa nemitemo yekutengeserana"
-   ],
-   "uses": [
-    "Solder yezvemagetsi",
-    "Makeni echikafu",
-    "Makemikari"
-   ]
-  },
-  "cobalt": {
-   "about": "Kobati isimbi yemabhatiri inochera kunyanya muDemocratic Republic of the Congo. Mutengo wayo unotaurwa patani.",
-   "drivers": [
-    "Kudiwa kwemotokari dzemagetsi nemabhatiri",
-    "Kuwanikwa kwemumigodhi yeCongo nemitemo yekutumira kunze",
-    "Shanduko dzemakemikari emabhatiri"
-   ],
-   "uses": [
-    "Mabhatiri",
-    "Ma superalloy",
-    "Maginetsi"
-   ]
-  },
-  "lithium": {
-   "about": "Lithium carbonate ndicho chinhu chikuru chekutanga chemabhatiri anochajwa zvakare. Mutengo wakaratidzwa ndewemhando yebhatiri muChina, wakashandurwa kuenda kumadhora ekuAmerica patani.",
-   "drivers": [
-    "Kutengeswa kwemotokari dzemagetsi",
-    "Kuwanikwa kutsva kwemumigodhi nemafekitari",
-    "Mutemo wehurumende pamusoro pemabhatiri"
-   ],
-   "uses": [
-    "Mabhatiri emotokari dzemagetsi",
-    "Nhare nemalaptop",
-    "Kuchengeta simba"
-   ]
-  },
-  "uranium": {
-   "about": "Yuraniyamu ndiyo mafuta emagetsi enyukireya. Mutengo wayo unotaurwa mumadhora ekuAmerica papaundi yeU3O8.",
-   "drivers": [
-    "Kutangazve kwemagetsi enyukireya nemareactor matsva",
-    "Kubuda kwemumigodhi, kunyanya kubva kuKazakhstan neCanada",
-    "Kuchengetwa kwehurumende nezvirango"
-   ],
-   "uses": [
-    "Simba renyukireya",
-    "Ma isotope ekurapa"
-   ]
-  },
-  "iron-ore": {
-   "about": "Matombo esimbi ndicho chinhu chikuru chekutanga chesimbi. Mutengo wakaratidzwa ndewemukati mesimbi 62% inounzwa kuChina, patani.",
-   "drivers": [
-    "Kugadzirwa kwesimbi muChina",
-    "Kuwanikwa kubva kuAustralia neBrazil",
-    "Kushandiswa kwezvivakwa nezvivakwa zvikuru"
-   ],
-   "uses": [
-    "Kugadzira simbi"
-   ]
-  },
-  "steel": {
-   "about": "Simbi ialloy yesimbi inoshandiswa muindasitiri yega yega. Mutengo wakaratidzwa ndewesimbi rebar muChina, wakashandurwa kuenda kumadhora ekuAmerica patani.",
-   "drivers": [
-    "Kudiwa kwekuvaka",
-    "Mari yematombo esimbi nemarasha ekubikisa",
-    "Miganhu yekubuda kwehurumende"
-   ],
-   "uses": [
-    "Zvivakwa nemabhiriji",
-    "Motokari nemichina"
-   ]
-  },
-  "steel-hrc": {
-   "about": "Hot-rolled steel coil chigadzirwa chesimbi chakati sandara chinoshandiswa mukugadzira. Mutengo wakaratidzwa ndewekuunzwa kuUS Midwest patani.",
-   "drivers": [
-    "Kudiwa kweAmerica kubva kumotokari nekuvaka",
-    "Mitero yekupinza nemakwikwi",
-    "Mari yezvinhu zvekutanga nesimba"
-   ],
-   "uses": [
-    "Motokari nemidziyo yemumba",
-    "Mapombi nekuvaka"
-   ]
-  },
-  "lumber": {
-   "about": "Futures dzematanda dzinotevera mutengo wemapuranga akapfava anoshandiswa kuvaka dzimba, unotaurwa pa1,000 board feet.",
-   "drivers": [
-    "Kutanga kwedzimba nemitengo yemortgage",
-    "Kubuda kwemasaha nemoto wemusango",
-    "Mitero yekutengeserana pakati peAmerica neCanada"
-   ],
-   "uses": [
-    "Kugadzira furemu yedzimba",
-    "Fenicha nekurongedza"
-   ]
-  },
-  "wti-oil": {
-   "about": "WTI ndiyo muyero weAmerica weoiri isina kucheneswa, unotaurwa pabhareli uye unounzwa kuCushing, Oklahoma.",
-   "drivers": [
-    "Sarudzo dzeOPEC neAmerica pakugadzira",
-    "Kukura kwehupfumi hwepasi rose",
-    "Zvinhu zvakachengetwa, geopolitics nedhora rekuAmerica"
-   ],
-   "uses": [
-    "Peturu, dhiziri nemafuta endege",
-    "Mapurasitiki nemakemikari"
-   ]
-  },
-  "brent-oil": {
-   "about": "Brent ndiyo muyero wepasi rose weoiri isina kucheneswa, unotaurwa pabhareli, uye unoyera oiri yakawanda inotengeswa kunze kweAmerica.",
-   "drivers": [
-    "Sarudzo dzeOPEC+ pakugadzira",
-    "Kudiwa kwepasi rose, kunyanya kubva kuChina neIndia",
-    "Makakatanwa nezvirango munzvimbo dzinogadzira"
-   ],
-   "uses": [
-    "Peturu, dhiziri nemafuta endege",
-    "Mapurasitiki nemakemikari"
-   ]
-  },
-  "natural-gas": {
-   "about": "Gasi rechisikigo rinotaurwa pano semutengo weAmerica weHenry Hub paMMBtu. Rinoshandiswa kudziyisa, kugadzira magetsi uye muindasitiri.",
-   "drivers": [
-    "Mamiriro ekunze nekudiwa kwekudziyisa",
-    "Matanho ekuchengeta nekugadzira",
-    "Kutumirwa kunze kwegasi rechisikigo rakanyungudika"
-   ],
-   "uses": [
-    "Kugadzira magetsi",
-    "Kudziyisa dzimba nekubika",
-    "Fetiraiza nemakemikari"
-   ]
-  },
-  "gasoline": {
-   "about": "Futures dzepeturu dzinotevera mitengo yepeturu yehorosi mumadhora ekuAmerica pagaloni.",
-   "drivers": [
-    "Mutengo weoiri isina kucheneswa",
-    "Kubuda kwemafekitari emafuta nemwaka wekutyaira",
-    "Zvinhu zvakachengetwa nemitemo"
-   ],
-   "uses": [
-    "Mafuta emotokari"
-   ]
-  },
-  "heating-oil": {
-   "about": "Futures dzeoiri yekudziyisa dzinotevera dhiziri yehorosi nemafuta ekudziyisa mumadhora ekuAmerica pagaloni.",
-   "drivers": [
-    "Mutengo weoiri isina kucheneswa",
-    "Mamiriro ekunze echando",
-    "Kudiwa kwedhiziri kubva kumarori neindasitiri"
-   ],
-   "uses": [
-    "Kudziyisa dzimba",
-    "Mafuta edhiziri"
-   ]
-  },
-  "wheat": {
-   "about": "Gorosi ndeimwe yezviyo zvikuru zvechikafu zvepasi rose. Mutengo unotaurwa pabushel pa exchange yeChicago.",
-   "drivers": [
-    "Mamiriro ekunze munzvimbo huru dzinorima",
-    "Kutumirwa kunze kubva kuRussia, Ukraine, America neEU",
-    "Zvitoro, mitengo yesimba nedhora rekuAmerica"
-   ],
-   "uses": [
-    "Chingwa, pasta nehupfu",
-    "Chikafu chezvipfuyo"
-   ]
-  },
-  "corn": {
-   "about": "Chibage chiyo chikuru chechikafu nechekudyisa uye chinobva ethanol. Mutengo unotaurwa pabushel pa exchange yeChicago.",
-   "drivers": [
-    "Goho reAmerica neBrazil",
-    "Kudiwa kwe ethanol nechikafu chezvipfuyo",
-    "Mamiriro ekunze nekutumira kunze"
-   ],
-   "uses": [
-    "Chikafu chezvipfuyo",
-    "Mafuta e ethanol",
-    "Chikafu nemasirapu"
-   ]
-  },
-  "soybeans": {
-   "about": "Soya inogadziriswa kuita oiri nehupfu. Mutengo unotaurwa pabushel pa exchange yeChicago.",
-   "drivers": [
-    "Zvirimwa zveAmerica, Brazil neArgentina",
-    "Kudiwa kwekupinza kweChina",
-    "Mutemo webiofuel"
-   ],
-   "uses": [
-    "Oiri yekubikisa",
-    "Chikafu chezvipfuyo",
-    "Biodiesel"
-   ]
-  },
-  "rice": {
-   "about": "Mupunga usina kucheneswa chikafu chakakosha kuvanhu mabhiriyoni. Mutengo unotaurwa pahundredweight pa exchange yeChicago.",
-   "drivers": [
-    "Mamiriro emvura yekunaya negoho muAsia",
-    "Mitemo yekutumira kunze yeIndia, Thailand neVietnam",
-    "Zvitoro nemitengo yechikafu"
-   ],
-   "uses": [
-    "Chikafu"
-   ]
-  },
-  "sugar": {
-   "about": "Futures dzeshuga isina kucheneswa dzinotevera mutengo wepasi rose weshuga, unotaurwa mumadhora ekuAmerica papaundi.",
-   "drivers": [
-    "Goho renzimbe reBrazil neIndia",
-    "Kudiwa kwe ethanol muBrazil",
-    "Mamiriro ekunze nemari"
-   ],
-   "uses": [
-    "Chikafu nezvinwiwa",
-    "Ethanol"
-   ]
-  },
-  "coffee": {
-   "about": "Futures dzekofi yeArabica dzinotevera mutengo wepasi rose webhinzi dzekofi, unotaurwa mumadhora ekuAmerica papaundi.",
-   "drivers": [
-    "Mamiriro ekunze muBrazil neColombia",
-    "Zvitoro nekutumira kunze",
-    "Mari nekudiwa"
-   ],
-   "uses": [
-    "Zvinwiwa zvekofi"
-   ]
-  },
-  "cocoa": {
-   "about": "Futures dzekoko dzinotevera mutengo webhinzi dzekoko, unotaurwa mumadhora ekuAmerica patani.",
-   "drivers": [
-    "Goho muIvory Coast neGhana",
-    "Zvirwere nemamiriro ekunze",
-    "Kudiwa kwechokoreti"
-   ],
-   "uses": [
-    "Chokoreti nezvihwitsi",
-    "Zvizoro"
-   ]
-  },
-  "cotton": {
-   "about": "Futures dzedonje dzinotevera mutengo wepasi rose wedonje risina kucheneswa, unotaurwa mumadhora ekuAmerica papaundi.",
-   "drivers": [
-    "Mamiriro ekunze muAmerica, India neChina",
-    "Kudiwa kwemicheka",
-    "Mitengo yeoiri nemari"
-   ],
-   "uses": [
-    "Zvipfeko nemicheka"
-   ]
-  },
-  "bitcoin": {
-   "about": "Bitcoin ndiyo kripto yekutanga neyakakura kwazvo. Inotengeserana nguva dzese pama exchange uye kuwanikwa kwayo kwakagumira pamakoin 21 miriyoni.",
-   "drivers": [
-    "Kudiwa kwevanodyara mari nekufamba kwemaETF",
-    "Mitengo yembereko uye chido chengozi",
-    "Mutemo nenhau"
-   ]
-  },
-  "ethereum": {
-   "about": "Ethereum iblockchain yezvibvumirano zvakangwara nemapurogiramu, uye koini yayo, ether, ndiyo kripto yechipiri pakukura.",
-   "drivers": [
-    "Kushandiswa kwemapurogiramu eEthereum",
-    "Kuvandudzwa kwenetwork nemari",
-    "Mafungiro emusika"
-   ]
-  },
-  "bnb": {
-   "about": "BNB ikoini yeBNB Chain neBinance exchange ecosystem.",
-   "drivers": [
-    "Basa re exchange nemari",
-    "Kupiswa kwemakoini",
-    "Mutemo"
-   ]
-  },
-  "xrp": {
-   "about": "XRP ikripto inoshandiswa kubhadhara kwenyika dzakawanda nekukurumidza paXRP Ledger.",
-   "drivers": [
-    "Nhau dzematare nemitemo",
-    "Kushandira pamwe nemabhanga nekubhadhara",
-    "Mafungiro emusika"
-   ]
-  },
-  "solana": {
-   "about": "Solana iblockchain inokurumidza yemapurogiramu nekubhadhara, uye SOL ikoini yayo.",
-   "drivers": [
-    "Basa remapurogiramu nemakoini",
-    "Kuvimbika kwenetwork",
-    "Mafungiro emusika"
-   ]
-  },
-  "cardano": {
-   "about": "Cardano iblockchain ye proof-of-stake, uye ADA ikoini yayo.",
-   "drivers": [
-    "Kufambira mberi kwekugadzira",
-    "Staking",
-    "Mafungiro emusika"
-   ]
-  },
-  "dogecoin": {
-   "about": "Dogecoin yakatanga sekoini yekusekesa uye ikava imwe yemakripto anonyanya kutengeserana.",
-   "drivers": [
-    "Kutariswa pasocial media",
-    "Mafungiro emusika",
-    "Kugamuchirwa kwekubhadhara"
-   ]
-  },
-  "tron": {
-   "about": "TRON iblockchain inoshandiswa zvakanyanya kutumira stablecoin, uye TRX ikoini yayo.",
-   "drivers": [
-    "Basa rekutumira stablecoin",
-    "Mari yenetwork",
-    "Mafungiro emusika"
-   ]
-  },
-  "polkadot": {
-   "about": "Polkadot inobatanidza mablockchain mazhinji, uye DOT ikoini yayo.",
-   "drivers": [
-    "Kugadzirwa kwenetwork",
-    "Staking",
-    "Mafungiro emusika"
-   ]
-  },
-  "chainlink": {
-   "about": "Chainlink inopa data renyika chaiyo kumablockchain, uye LINK ikoini yayo.",
-   "drivers": [
-    "Kushandiswa nemamwe mapurogiramu",
-    "Kushandira pamwe",
-    "Mafungiro emusika"
-   ]
-  },
-  "litecoin": {
-   "about": "Litecoin ndeimwe yemakripto ekare kwazvo, yakagadzirwa kubhadhara nekukurumidza kupfuura Bitcoin.",
-   "drivers": [
-    "Mutengo weBitcoin",
-    "Kugamuchirwa kwekubhadhara",
-    "Mafungiro emusika"
-   ]
-  },
-  "avalanche": {
-   "about": "Avalanche ipuratifomu yeblockchain inokurumidza, uye AVAX ikoini yayo.",
-   "drivers": [
-    "Basa remapurogiramu",
-    "Kuvandudzwa kwenetwork",
-    "Mafungiro emusika"
-   ]
-  },
-  "sp500": {
-   "about": "S&P 500 inotevera makambani 500 makuru ekuAmerica uye ndiyo muyero mukuru wemusika wemasheya ekuAmerica.",
-   "drivers": [
-    "Mihoro yemakambani",
-    "Mitengo yembereko ne inflation",
-    "Nhau dzehupfumi nezvematongerwo enyika"
-   ]
-  },
-  "nasdaq": {
-   "about": "Nasdaq Composite inotevera masheya zviuru zvakanyorwa paNasdaq, nehuremu hwakasimba mumakambani etekinoroji.",
-   "drivers": [
-    "Mihoro yemakambani",
-    "Mitengo yembereko ne inflation",
-    "Nhau dzehupfumi nezvematongerwo enyika"
-   ]
-  },
-  "dow-jones": {
-   "about": "Dow Jones Industrial Average inotevera makambani makuru 30 ekuAmerica.",
-   "drivers": [
-    "Mihoro yemakambani",
-    "Mitengo yembereko ne inflation",
-    "Nhau dzehupfumi nezvematongerwo enyika"
-   ]
-  },
-  "ftse-100": {
-   "about": "FTSE 100 inotevera makambani 100 makuru akanyorwa muLondon.",
-   "drivers": [
-    "Mihoro yemakambani",
-    "Mitengo yembereko ne inflation",
-    "Nhau dzehupfumi nezvematongerwo enyika"
-   ]
-  },
-  "dax": {
-   "about": "DAX inotevera makambani makuru 40 ekuGermany akanyorwa muFrankfurt.",
-   "drivers": [
-    "Mihoro yemakambani",
-    "Mitengo yembereko ne inflation",
-    "Nhau dzehupfumi nezvematongerwo enyika"
-   ]
-  },
-  "cac-40": {
-   "about": "CAC 40 inotevera makambani makuru 40 akanyorwa muParis.",
-   "drivers": [
-    "Mihoro yemakambani",
-    "Mitengo yembereko ne inflation",
-    "Nhau dzehupfumi nezvematongerwo enyika"
-   ]
-  },
-  "nikkei-225": {
-   "about": "Nikkei 225 inotevera makambani makuru 225 akanyorwa muTokyo.",
-   "drivers": [
-    "Mihoro yemakambani",
-    "Mitengo yembereko ne inflation",
-    "Nhau dzehupfumi nezvematongerwo enyika"
-   ]
-  },
-  "hang-seng": {
-   "about": "Hang Seng Index inotevera makambani makuru akanyorwa muHong Kong.",
-   "drivers": [
-    "Mihoro yemakambani",
-    "Mitengo yembereko ne inflation",
-    "Nhau dzehupfumi nezvematongerwo enyika"
-   ]
-  },
-  "shanghai": {
-   "about": "Shanghai Composite inotevera masheya ese akanyorwa paShanghai Stock Exchange.",
-   "drivers": [
-    "Mihoro yemakambani",
-    "Mitengo yembereko ne inflation",
-    "Nhau dzehupfumi nezvematongerwo enyika"
-   ]
-  },
-  "nifty-50": {
-   "about": "Nifty 50 inotevera makambani makuru 50 paNational Stock Exchange yeIndia.",
-   "drivers": [
-    "Mihoro yemakambani",
-    "Mitengo yembereko ne inflation",
-    "Nhau dzehupfumi nezvematongerwo enyika"
-   ]
-  },
-  "sensex": {
-   "about": "Sensex inotevera makambani makuru 30 paBombay Stock Exchange.",
-   "drivers": [
-    "Mihoro yemakambani",
-    "Mitengo yembereko ne inflation",
-    "Nhau dzehupfumi nezvematongerwo enyika"
-   ]
-  },
-  "egx30": {
-   "about": "EGX 30 inotevera makambani 30 anoshanda zvakanyanya paEgyptian Exchange.",
-   "drivers": [
-    "Mihoro yemakambani",
-    "Mitengo yembereko ne inflation",
-    "Nhau dzehupfumi nezvematongerwo enyika"
-   ]
-  },
-  "tasi": {
-   "about": "Tadawul All Share Index inotevera makambani ese akanyorwa pamusika wemasheya weSaudi.",
-   "drivers": [
-    "Mihoro yemakambani",
-    "Mitengo yembereko ne inflation",
-    "Nhau dzehupfumi nezvematongerwo enyika"
-   ]
-  },
-  "bist-100": {
-   "about": "BIST 100 inotevera makambani 100 makuru paBorsa Istanbul.",
-   "drivers": [
-    "Mihoro yemakambani",
-    "Mitengo yembereko ne inflation",
-    "Nhau dzehupfumi nezvematongerwo enyika"
-   ]
-  },
-  "bovespa": {
-   "about": "Bovespa inotevera makambani makuru pa exchange yeB3 yeBrazil.",
-   "drivers": [
-    "Mihoro yemakambani",
-    "Mitengo yembereko ne inflation",
-    "Nhau dzehupfumi nezvematongerwo enyika"
-   ]
-  },
-  "asx-200": {
-   "about": "ASX 200 inotevera makambani 200 makuru pa exchange yeAustralia.",
-   "drivers": [
-    "Mihoro yemakambani",
-    "Mitengo yembereko ne inflation",
-    "Nhau dzehupfumi nezvematongerwo enyika"
-   ]
-  },
-  "tsx": {
-   "about": "S&P/TSX Composite inotevera makambani makuru paToronto Stock Exchange.",
-   "drivers": [
-    "Mihoro yemakambani",
-    "Mitengo yembereko ne inflation",
-    "Nhau dzehupfumi nezvematongerwo enyika"
-   ]
-  },
-  "kospi": {
-   "about": "KOSPI inotevera masheya akajairika ese paKorea Exchange.",
-   "drivers": [
-    "Mihoro yemakambani",
-    "Mitengo yembereko ne inflation",
-    "Nhau dzehupfumi nezvematongerwo enyika"
-   ]
-  },
-  "euro-stoxx-50": {
-   "about": "Euro Stoxx 50 inotevera makambani makuru 50 enzvimbo yeeuro.",
-   "drivers": [
-    "Mihoro yemakambani",
-    "Mitengo yembereko ne inflation",
-    "Nhau dzehupfumi nezvematongerwo enyika"
-   ]
+  "content": {
+    "gold": {
+      "about": "Goridhe ndiyo simbi inokosha inonyanya kubatwa uye inochengetwa seukoshi hwechinyakare. Mutengo wayo unotaurwa paaunsi yetroy pasi rose uye pagiramu kana tola mumisika mizhinji yemuno, nezvishongo zvinotengeswa nekarati kubva pa10K kusvika 24K.",
+      "drivers": [
+        "Mitengo yembereko nedhora rekuAmerica",
+        "Inflation uye kusava nechokwadi kwehupfumi kana zvematongerwo enyika",
+        "Kutenga kwemabhanga epakati uye kudiwa kwekudyara mari"
+      ],
+      "uses": [
+        "Zvishongo nezvipo",
+        "Mabhawa ekudyara mari nemari dzesimbi",
+        "Zvemagetsi uye mazino"
+      ]
+    },
+    "silver": {
+      "about": "Sirivha isimbi inokosha uye zvakare simbi yeindasitiri. Ino yerwa paaunsi yetroy uye inotengeswa semabhawa, mari dzesimbi nezvishongo mukuchena kwakadai se999, 925 ne800.",
+      "drivers": [
+        "Kudiwa kwemaindasitiri kubva kuma solar panel nezvemagetsi",
+        "Mutengo wegoridhe nedhora rekuAmerica",
+        "Kudiwa kwekudyara mari kwemabhawa nemari dzesimbi"
+      ],
+      "uses": [
+        "Zvishongo nezvinhu zvesirivha",
+        "Ma solar panel nezvemagetsi",
+        "Mabhawa ekudyara mari nemari dzesimbi"
+      ]
+    },
+    "platinum": {
+      "about": "Platinamu isimbi inokosha isingawanzo, yakakora, inokosha nehuremu kupfuura goridhe munguva zhinji. Ino yerwa paaunsi yetroy.",
+      "drivers": [
+        "Kudiwa kubva kuma catalytic converter emotokari",
+        "Kuwanikwa kwemumigodhi, kunyanya kubva kuSouth Africa neRussia",
+        "Kudiwa kwekudyara mari nemutengo wegoridhe"
+      ],
+      "uses": [
+        "Ma catalytic converter",
+        "Zvishongo",
+        "Indasitiri yemakemikari uye tekinoroji yehydrogen"
+      ]
+    },
+    "palladium": {
+      "about": "Palladium isimbi inokosha isingawanzo inoshandiswa kunyanya muma catalytic converter emotokari dzepeturu. Ino yerwa paaunsi yetroy.",
+      "drivers": [
+        "Kugadzirwa kwemotokari nemitemo yehutsi",
+        "Kuwanikwa kwemumigodhi kubva kuRussia neSouth Africa",
+        "Kutsiviwa neplatinamu"
+      ],
+      "uses": [
+        "Ma catalytic converter",
+        "Zvemagetsi",
+        "Mazino nezvishongo"
+      ]
+    },
+    "copper": {
+      "about": "Kopa ndiyo simbi yeindasitiri inoyerwa nayo. Mutengo wayo unotaurwa patani uye unotariswa sechiratidzo chehutano hwehupfumi hwepasi rose.",
+      "drivers": [
+        "Kudiwa kwekuvaka nekugadzira, kunyanya muChina",
+        "Kuwanikwa kwemumigodhi nezvinhu zvakachengetwa",
+        "Dhora rekuAmerica nemutemo wekutengeserana"
+      ],
+      "uses": [
+        "Waya dzemagetsi nemagiridhi emagetsi",
+        "Kuvaka nemapombi",
+        "Motokari dzemagetsi nesimba rinovandudzwa"
+      ]
+    },
+    "aluminum": {
+      "about": "Aluminiamu isimbi yakareruka, inoshandiswa zvakanyanya inogadzirwa kubva mubauxite nemagetsi akawanda. Mutengo wayo unotaurwa patani.",
+      "drivers": [
+        "Mari yemagetsi yekunyungudutsa",
+        "Kudiwa kubva kumotokari, kurongedza nekuvaka",
+        "Kugadzirwa muChina nemitero yekutengeserana"
+      ],
+      "uses": [
+        "Kurongedza nemakeni",
+        "Motokari nendege",
+        "Kuvaka"
+      ]
+    },
+    "nickel": {
+      "about": "Nikeri isimbi inoshandiswa kugadzira stainless steel nemabhatiri. Mutengo wayo unotaurwa patani paLondon Metal Exchange.",
+      "drivers": [
+        "Kudiwa kwe stainless steel",
+        "Kudiwa kwemabhatiri emotokari dzemagetsi",
+        "Kuwanikwa kubva kuIndonesia nePhilippines"
+      ],
+      "uses": [
+        "Stainless steel",
+        "Mabhatiri",
+        "Maalloy"
+      ]
+    },
+    "zinc": {
+      "about": "Zinki inonyanya kushandiswa kuputira simbi kuti isaita ngura. Mutengo wayo unotaurwa patani.",
+      "drivers": [
+        "Kudiwa kwesimbi nekuvaka",
+        "Kuwanikwa kwemumigodhi nekubuda kwemasmeter",
+        "Mitengo yesimba muEurope neChina"
+      ],
+      "uses": [
+        "Kuputira simbi",
+        "Brass nemaalloy",
+        "Mabhatiri"
+      ]
+    },
+    "lead": {
+      "about": "Mutobvu isimbi yakakora inoshandiswa kunyanya mumabhatiri emotokari. Mutengo wayo unotaurwa patani.",
+      "drivers": [
+        "Kudiwa kwemotokari nemabhatiri",
+        "Kuwanikwa kwekudzokorodza",
+        "Kubuda kwemumigodhi nemitemo yezvakatipoteredza"
+      ],
+      "uses": [
+        "Mabhatiri emotokari",
+        "Kudzivirira radiation",
+        "Matambo nemaalloy"
+      ]
+    },
+    "tin": {
+      "about": "Tini isimbi isingawanzo inoshandiswa kunyanya sesolder muzvemagetsi. Mutengo wayo unotaurwa patani.",
+      "drivers": [
+        "Kudiwa kwezvemagetsi nemachip",
+        "Kuwanikwa kwemumigodhi kubva kuIndonesia, Myanmar nePeru",
+        "Zvinhu zvakachengetwa nemitemo yekutengeserana"
+      ],
+      "uses": [
+        "Solder yezvemagetsi",
+        "Makeni echikafu",
+        "Makemikari"
+      ]
+    },
+    "cobalt": {
+      "about": "Kobati isimbi yemabhatiri inochera kunyanya muDemocratic Republic of the Congo. Mutengo wayo unotaurwa patani.",
+      "drivers": [
+        "Kudiwa kwemotokari dzemagetsi nemabhatiri",
+        "Kuwanikwa kwemumigodhi yeCongo nemitemo yekutumira kunze",
+        "Shanduko dzemakemikari emabhatiri"
+      ],
+      "uses": [
+        "Mabhatiri",
+        "Ma superalloy",
+        "Maginetsi"
+      ]
+    },
+    "lithium": {
+      "about": "Lithium carbonate ndicho chinhu chikuru chekutanga chemabhatiri anochajwa zvakare. Mutengo wakaratidzwa ndewemhando yebhatiri muChina, wakashandurwa kuenda kumadhora ekuAmerica patani.",
+      "drivers": [
+        "Kutengeswa kwemotokari dzemagetsi",
+        "Kuwanikwa kutsva kwemumigodhi nemafekitari",
+        "Mutemo wehurumende pamusoro pemabhatiri"
+      ],
+      "uses": [
+        "Mabhatiri emotokari dzemagetsi",
+        "Nhare nemalaptop",
+        "Kuchengeta simba"
+      ]
+    },
+    "uranium": {
+      "about": "Yuraniyamu ndiyo mafuta emagetsi enyukireya. Mutengo wayo unotaurwa mumadhora ekuAmerica papaundi yeU3O8.",
+      "drivers": [
+        "Kutangazve kwemagetsi enyukireya nemareactor matsva",
+        "Kubuda kwemumigodhi, kunyanya kubva kuKazakhstan neCanada",
+        "Kuchengetwa kwehurumende nezvirango"
+      ],
+      "uses": [
+        "Simba renyukireya",
+        "Ma isotope ekurapa"
+      ]
+    },
+    "iron-ore": {
+      "about": "Matombo esimbi ndicho chinhu chikuru chekutanga chesimbi. Mutengo wakaratidzwa ndewemukati mesimbi 62% inounzwa kuChina, patani.",
+      "drivers": [
+        "Kugadzirwa kwesimbi muChina",
+        "Kuwanikwa kubva kuAustralia neBrazil",
+        "Kushandiswa kwezvivakwa nezvivakwa zvikuru"
+      ],
+      "uses": [
+        "Kugadzira simbi"
+      ]
+    },
+    "steel": {
+      "about": "Simbi ialloy yesimbi inoshandiswa muindasitiri yega yega. Mutengo wakaratidzwa ndewesimbi rebar muChina, wakashandurwa kuenda kumadhora ekuAmerica patani.",
+      "drivers": [
+        "Kudiwa kwekuvaka",
+        "Mari yematombo esimbi nemarasha ekubikisa",
+        "Miganhu yekubuda kwehurumende"
+      ],
+      "uses": [
+        "Zvivakwa nemabhiriji",
+        "Motokari nemichina"
+      ]
+    },
+    "steel-hrc": {
+      "about": "Hot-rolled steel coil chigadzirwa chesimbi chakati sandara chinoshandiswa mukugadzira. Mutengo wakaratidzwa ndewekuunzwa kuUS Midwest patani.",
+      "drivers": [
+        "Kudiwa kweAmerica kubva kumotokari nekuvaka",
+        "Mitero yekupinza nemakwikwi",
+        "Mari yezvinhu zvekutanga nesimba"
+      ],
+      "uses": [
+        "Motokari nemidziyo yemumba",
+        "Mapombi nekuvaka"
+      ]
+    },
+    "lumber": {
+      "about": "Futures dzematanda dzinotevera mutengo wemapuranga akapfava anoshandiswa kuvaka dzimba, unotaurwa pa1,000 board feet.",
+      "drivers": [
+        "Kutanga kwedzimba nemitengo yemortgage",
+        "Kubuda kwemasaha nemoto wemusango",
+        "Mitero yekutengeserana pakati peAmerica neCanada"
+      ],
+      "uses": [
+        "Kugadzira furemu yedzimba",
+        "Fenicha nekurongedza"
+      ]
+    },
+    "wti-oil": {
+      "about": "WTI ndiyo muyero weAmerica weoiri isina kucheneswa, unotaurwa pabhareli uye unounzwa kuCushing, Oklahoma.",
+      "drivers": [
+        "Sarudzo dzeOPEC neAmerica pakugadzira",
+        "Kukura kwehupfumi hwepasi rose",
+        "Zvinhu zvakachengetwa, geopolitics nedhora rekuAmerica"
+      ],
+      "uses": [
+        "Peturu, dhiziri nemafuta endege",
+        "Mapurasitiki nemakemikari"
+      ]
+    },
+    "brent-oil": {
+      "about": "Brent ndiyo muyero wepasi rose weoiri isina kucheneswa, unotaurwa pabhareli, uye unoyera oiri yakawanda inotengeswa kunze kweAmerica.",
+      "drivers": [
+        "Sarudzo dzeOPEC+ pakugadzira",
+        "Kudiwa kwepasi rose, kunyanya kubva kuChina neIndia",
+        "Makakatanwa nezvirango munzvimbo dzinogadzira"
+      ],
+      "uses": [
+        "Peturu, dhiziri nemafuta endege",
+        "Mapurasitiki nemakemikari"
+      ]
+    },
+    "natural-gas": {
+      "about": "Gasi rechisikigo rinotaurwa pano semutengo weAmerica weHenry Hub paMMBtu. Rinoshandiswa kudziyisa, kugadzira magetsi uye muindasitiri.",
+      "drivers": [
+        "Mamiriro ekunze nekudiwa kwekudziyisa",
+        "Matanho ekuchengeta nekugadzira",
+        "Kutumirwa kunze kwegasi rechisikigo rakanyungudika"
+      ],
+      "uses": [
+        "Kugadzira magetsi",
+        "Kudziyisa dzimba nekubika",
+        "Fetiraiza nemakemikari"
+      ]
+    },
+    "gasoline": {
+      "about": "Futures dzepeturu dzinotevera mitengo yepeturu yehorosi mumadhora ekuAmerica pagaloni.",
+      "drivers": [
+        "Mutengo weoiri isina kucheneswa",
+        "Kubuda kwemafekitari emafuta nemwaka wekutyaira",
+        "Zvinhu zvakachengetwa nemitemo"
+      ],
+      "uses": [
+        "Mafuta emotokari"
+      ]
+    },
+    "heating-oil": {
+      "about": "Futures dzeoiri yekudziyisa dzinotevera dhiziri yehorosi nemafuta ekudziyisa mumadhora ekuAmerica pagaloni.",
+      "drivers": [
+        "Mutengo weoiri isina kucheneswa",
+        "Mamiriro ekunze echando",
+        "Kudiwa kwedhiziri kubva kumarori neindasitiri"
+      ],
+      "uses": [
+        "Kudziyisa dzimba",
+        "Mafuta edhiziri"
+      ]
+    },
+    "wheat": {
+      "about": "Gorosi ndeimwe yezviyo zvikuru zvechikafu zvepasi rose. Mutengo unotaurwa pabushel pa exchange yeChicago.",
+      "drivers": [
+        "Mamiriro ekunze munzvimbo huru dzinorima",
+        "Kutumirwa kunze kubva kuRussia, Ukraine, America neEU",
+        "Zvitoro, mitengo yesimba nedhora rekuAmerica"
+      ],
+      "uses": [
+        "Chingwa, pasta nehupfu",
+        "Chikafu chezvipfuyo"
+      ]
+    },
+    "corn": {
+      "about": "Chibage chiyo chikuru chechikafu nechekudyisa uye chinobva ethanol. Mutengo unotaurwa pabushel pa exchange yeChicago.",
+      "drivers": [
+        "Goho reAmerica neBrazil",
+        "Kudiwa kwe ethanol nechikafu chezvipfuyo",
+        "Mamiriro ekunze nekutumira kunze"
+      ],
+      "uses": [
+        "Chikafu chezvipfuyo",
+        "Mafuta e ethanol",
+        "Chikafu nemasirapu"
+      ]
+    },
+    "soybeans": {
+      "about": "Soya inogadziriswa kuita oiri nehupfu. Mutengo unotaurwa pabushel pa exchange yeChicago.",
+      "drivers": [
+        "Zvirimwa zveAmerica, Brazil neArgentina",
+        "Kudiwa kwekupinza kweChina",
+        "Mutemo webiofuel"
+      ],
+      "uses": [
+        "Oiri yekubikisa",
+        "Chikafu chezvipfuyo",
+        "Biodiesel"
+      ]
+    },
+    "rice": {
+      "about": "Mupunga usina kucheneswa chikafu chakakosha kuvanhu mabhiriyoni. Mutengo unotaurwa pahundredweight pa exchange yeChicago.",
+      "drivers": [
+        "Mamiriro emvura yekunaya negoho muAsia",
+        "Mitemo yekutumira kunze yeIndia, Thailand neVietnam",
+        "Zvitoro nemitengo yechikafu"
+      ],
+      "uses": [
+        "Chikafu"
+      ]
+    },
+    "sugar": {
+      "about": "Futures dzeshuga isina kucheneswa dzinotevera mutengo wepasi rose weshuga, unotaurwa mumadhora ekuAmerica papaundi.",
+      "drivers": [
+        "Goho renzimbe reBrazil neIndia",
+        "Kudiwa kwe ethanol muBrazil",
+        "Mamiriro ekunze nemari"
+      ],
+      "uses": [
+        "Chikafu nezvinwiwa",
+        "Ethanol"
+      ]
+    },
+    "coffee": {
+      "about": "Futures dzekofi yeArabica dzinotevera mutengo wepasi rose webhinzi dzekofi, unotaurwa mumadhora ekuAmerica papaundi.",
+      "drivers": [
+        "Mamiriro ekunze muBrazil neColombia",
+        "Zvitoro nekutumira kunze",
+        "Mari nekudiwa"
+      ],
+      "uses": [
+        "Zvinwiwa zvekofi"
+      ]
+    },
+    "cocoa": {
+      "about": "Futures dzekoko dzinotevera mutengo webhinzi dzekoko, unotaurwa mumadhora ekuAmerica patani.",
+      "drivers": [
+        "Goho muIvory Coast neGhana",
+        "Zvirwere nemamiriro ekunze",
+        "Kudiwa kwechokoreti"
+      ],
+      "uses": [
+        "Chokoreti nezvihwitsi",
+        "Zvizoro"
+      ]
+    },
+    "cotton": {
+      "about": "Futures dzedonje dzinotevera mutengo wepasi rose wedonje risina kucheneswa, unotaurwa mumadhora ekuAmerica papaundi.",
+      "drivers": [
+        "Mamiriro ekunze muAmerica, India neChina",
+        "Kudiwa kwemicheka",
+        "Mitengo yeoiri nemari"
+      ],
+      "uses": [
+        "Zvipfeko nemicheka"
+      ]
+    },
+    "bitcoin": {
+      "about": "Bitcoin ndiyo kripto yekutanga neyakakura kwazvo. Inotengeserana nguva dzese pama exchange uye kuwanikwa kwayo kwakagumira pamakoin 21 miriyoni.",
+      "drivers": [
+        "Kudiwa kwevanodyara mari nekufamba kwemaETF",
+        "Mitengo yembereko uye chido chengozi",
+        "Mutemo nenhau"
+      ]
+    },
+    "ethereum": {
+      "about": "Ethereum iblockchain yezvibvumirano zvakangwara nemapurogiramu, uye koini yayo, ether, ndiyo kripto yechipiri pakukura.",
+      "drivers": [
+        "Kushandiswa kwemapurogiramu eEthereum",
+        "Kuvandudzwa kwenetwork nemari",
+        "Mafungiro emusika"
+      ]
+    },
+    "bnb": {
+      "about": "BNB ikoini yeBNB Chain neBinance exchange ecosystem.",
+      "drivers": [
+        "Basa re exchange nemari",
+        "Kupiswa kwemakoini",
+        "Mutemo"
+      ]
+    },
+    "xrp": {
+      "about": "XRP ikripto inoshandiswa kubhadhara kwenyika dzakawanda nekukurumidza paXRP Ledger.",
+      "drivers": [
+        "Nhau dzematare nemitemo",
+        "Kushandira pamwe nemabhanga nekubhadhara",
+        "Mafungiro emusika"
+      ]
+    },
+    "solana": {
+      "about": "Solana iblockchain inokurumidza yemapurogiramu nekubhadhara, uye SOL ikoini yayo.",
+      "drivers": [
+        "Basa remapurogiramu nemakoini",
+        "Kuvimbika kwenetwork",
+        "Mafungiro emusika"
+      ]
+    },
+    "cardano": {
+      "about": "Cardano iblockchain ye proof-of-stake, uye ADA ikoini yayo.",
+      "drivers": [
+        "Kufambira mberi kwekugadzira",
+        "Staking",
+        "Mafungiro emusika"
+      ]
+    },
+    "dogecoin": {
+      "about": "Dogecoin yakatanga sekoini yekusekesa uye ikava imwe yemakripto anonyanya kutengeserana.",
+      "drivers": [
+        "Kutariswa pasocial media",
+        "Mafungiro emusika",
+        "Kugamuchirwa kwekubhadhara"
+      ]
+    },
+    "tron": {
+      "about": "TRON iblockchain inoshandiswa zvakanyanya kutumira stablecoin, uye TRX ikoini yayo.",
+      "drivers": [
+        "Basa rekutumira stablecoin",
+        "Mari yenetwork",
+        "Mafungiro emusika"
+      ]
+    },
+    "polkadot": {
+      "about": "Polkadot inobatanidza mablockchain mazhinji, uye DOT ikoini yayo.",
+      "drivers": [
+        "Kugadzirwa kwenetwork",
+        "Staking",
+        "Mafungiro emusika"
+      ]
+    },
+    "chainlink": {
+      "about": "Chainlink inopa data renyika chaiyo kumablockchain, uye LINK ikoini yayo.",
+      "drivers": [
+        "Kushandiswa nemamwe mapurogiramu",
+        "Kushandira pamwe",
+        "Mafungiro emusika"
+      ]
+    },
+    "litecoin": {
+      "about": "Litecoin ndeimwe yemakripto ekare kwazvo, yakagadzirwa kubhadhara nekukurumidza kupfuura Bitcoin.",
+      "drivers": [
+        "Mutengo weBitcoin",
+        "Kugamuchirwa kwekubhadhara",
+        "Mafungiro emusika"
+      ]
+    },
+    "avalanche": {
+      "about": "Avalanche ipuratifomu yeblockchain inokurumidza, uye AVAX ikoini yayo.",
+      "drivers": [
+        "Basa remapurogiramu",
+        "Kuvandudzwa kwenetwork",
+        "Mafungiro emusika"
+      ]
+    },
+    "sp500": {
+      "about": "S&P 500 inotevera makambani 500 makuru ekuAmerica uye ndiyo muyero mukuru wemusika wemasheya ekuAmerica.",
+      "drivers": [
+        "Mihoro yemakambani",
+        "Mitengo yembereko ne inflation",
+        "Nhau dzehupfumi nezvematongerwo enyika"
+      ]
+    },
+    "nasdaq": {
+      "about": "Nasdaq Composite inotevera masheya zviuru zvakanyorwa paNasdaq, nehuremu hwakasimba mumakambani etekinoroji.",
+      "drivers": [
+        "Mihoro yemakambani",
+        "Mitengo yembereko ne inflation",
+        "Nhau dzehupfumi nezvematongerwo enyika"
+      ]
+    },
+    "dow-jones": {
+      "about": "Dow Jones Industrial Average inotevera makambani makuru 30 ekuAmerica.",
+      "drivers": [
+        "Mihoro yemakambani",
+        "Mitengo yembereko ne inflation",
+        "Nhau dzehupfumi nezvematongerwo enyika"
+      ]
+    },
+    "ftse-100": {
+      "about": "FTSE 100 inotevera makambani 100 makuru akanyorwa muLondon.",
+      "drivers": [
+        "Mihoro yemakambani",
+        "Mitengo yembereko ne inflation",
+        "Nhau dzehupfumi nezvematongerwo enyika"
+      ]
+    },
+    "dax": {
+      "about": "DAX inotevera makambani makuru 40 ekuGermany akanyorwa muFrankfurt.",
+      "drivers": [
+        "Mihoro yemakambani",
+        "Mitengo yembereko ne inflation",
+        "Nhau dzehupfumi nezvematongerwo enyika"
+      ]
+    },
+    "cac-40": {
+      "about": "CAC 40 inotevera makambani makuru 40 akanyorwa muParis.",
+      "drivers": [
+        "Mihoro yemakambani",
+        "Mitengo yembereko ne inflation",
+        "Nhau dzehupfumi nezvematongerwo enyika"
+      ]
+    },
+    "nikkei-225": {
+      "about": "Nikkei 225 inotevera makambani makuru 225 akanyorwa muTokyo.",
+      "drivers": [
+        "Mihoro yemakambani",
+        "Mitengo yembereko ne inflation",
+        "Nhau dzehupfumi nezvematongerwo enyika"
+      ]
+    },
+    "hang-seng": {
+      "about": "Hang Seng Index inotevera makambani makuru akanyorwa muHong Kong.",
+      "drivers": [
+        "Mihoro yemakambani",
+        "Mitengo yembereko ne inflation",
+        "Nhau dzehupfumi nezvematongerwo enyika"
+      ]
+    },
+    "shanghai": {
+      "about": "Shanghai Composite inotevera masheya ese akanyorwa paShanghai Stock Exchange.",
+      "drivers": [
+        "Mihoro yemakambani",
+        "Mitengo yembereko ne inflation",
+        "Nhau dzehupfumi nezvematongerwo enyika"
+      ]
+    },
+    "nifty-50": {
+      "about": "Nifty 50 inotevera makambani makuru 50 paNational Stock Exchange yeIndia.",
+      "drivers": [
+        "Mihoro yemakambani",
+        "Mitengo yembereko ne inflation",
+        "Nhau dzehupfumi nezvematongerwo enyika"
+      ]
+    },
+    "sensex": {
+      "about": "Sensex inotevera makambani makuru 30 paBombay Stock Exchange.",
+      "drivers": [
+        "Mihoro yemakambani",
+        "Mitengo yembereko ne inflation",
+        "Nhau dzehupfumi nezvematongerwo enyika"
+      ]
+    },
+    "egx30": {
+      "about": "EGX 30 inotevera makambani 30 anoshanda zvakanyanya paEgyptian Exchange.",
+      "drivers": [
+        "Mihoro yemakambani",
+        "Mitengo yembereko ne inflation",
+        "Nhau dzehupfumi nezvematongerwo enyika"
+      ]
+    },
+    "tasi": {
+      "about": "Tadawul All Share Index inotevera makambani ese akanyorwa pamusika wemasheya weSaudi.",
+      "drivers": [
+        "Mihoro yemakambani",
+        "Mitengo yembereko ne inflation",
+        "Nhau dzehupfumi nezvematongerwo enyika"
+      ]
+    },
+    "bist-100": {
+      "about": "BIST 100 inotevera makambani 100 makuru paBorsa Istanbul.",
+      "drivers": [
+        "Mihoro yemakambani",
+        "Mitengo yembereko ne inflation",
+        "Nhau dzehupfumi nezvematongerwo enyika"
+      ]
+    },
+    "bovespa": {
+      "about": "Bovespa inotevera makambani makuru pa exchange yeB3 yeBrazil.",
+      "drivers": [
+        "Mihoro yemakambani",
+        "Mitengo yembereko ne inflation",
+        "Nhau dzehupfumi nezvematongerwo enyika"
+      ]
+    },
+    "asx-200": {
+      "about": "ASX 200 inotevera makambani 200 makuru pa exchange yeAustralia.",
+      "drivers": [
+        "Mihoro yemakambani",
+        "Mitengo yembereko ne inflation",
+        "Nhau dzehupfumi nezvematongerwo enyika"
+      ]
+    },
+    "tsx": {
+      "about": "S&P/TSX Composite inotevera makambani makuru paToronto Stock Exchange.",
+      "drivers": [
+        "Mihoro yemakambani",
+        "Mitengo yembereko ne inflation",
+        "Nhau dzehupfumi nezvematongerwo enyika"
+      ]
+    },
+    "kospi": {
+      "about": "KOSPI inotevera masheya akajairika ese paKorea Exchange.",
+      "drivers": [
+        "Mihoro yemakambani",
+        "Mitengo yembereko ne inflation",
+        "Nhau dzehupfumi nezvematongerwo enyika"
+      ]
+    },
+    "euro-stoxx-50": {
+      "about": "Euro Stoxx 50 inotevera makambani makuru 50 enzvimbo yeeuro.",
+      "drivers": [
+        "Mihoro yemakambani",
+        "Mitengo yembereko ne inflation",
+        "Nhau dzehupfumi nezvematongerwo enyika"
+      ]
+    }
   }
- }
 }

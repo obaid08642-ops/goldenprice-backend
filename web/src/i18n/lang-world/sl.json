@@ -1,1316 +1,1333 @@
 {
- "ui": {
-  "today": "danes",
-  "updated": "Posodobljeno {t}",
-  "updated_label": "Posodobljeno",
-  "wl_title": "Seznam spremljanja",
-  "wl_add": "Dodaj na seznam spremljanja",
-  "wl_remove": "Odstrani s seznama spremljanja",
-  "wl_empty": "Za zdaj ne spremljate nobenega sredstva. Odprite katero koli stran s cenami in tapnite zvezdico, da ga dodate sem.",
-  "pwa_install": "Namesti Radar Price",
-  "pwa_install_line": "Dodajte aplikacijo na domači zaslon za hitrejši dostop.",
-  "dismiss": "Zavrni",
-  "app_title": "Prenesite aplikacijo",
-  "app_sub": "Cene v živo, opozorila in grafikoni — naravnost na vašem domačem zaslonu.",
-  "app_ios_steps": "V brskalniku Safari tapnite ikono za deljenje in nato »Dodaj na domači zaslon«.",
-  "app_android_steps": "V meniju brskalnika (⋮) tapnite »Namesti aplikacijo« ali »Dodaj na domači zaslon«.",
-  "push_btn": "Obvesti me",
-  "push_note": "Tej napravi bomo poslali eno obvestilo, ko bo cena presegla vaš cilj. Račun ali e-pošta nista potrebna.",
-  "push_saved": "Opozorilo shranjeno. To napravo bomo enkrat obvestili, ko bo cena presegla vaš cilj.",
-  "push_err": "Opozorila ni bilo mogoče shraniti. Preverite ceno in poskusite znova.",
-  "push_denied": "Obvestila so blokirana. V nastavitvah brskalnika dovolite obvestila za to spletno mesto in poskusite znova.",
-  "push_unsupported": "Ta brskalnik ne podpira obvestil v napravi.",
-  "push_mine": "Vaša opozorila v napravi",
-  "push_del": "Izbriši opozorilo",
-  "push_digest": "Dnevni povzetek cen",
-  "push_digest_note": "Vsako jutro eno kratko obvestilo s cenami, ki jim sledite — ali z največjimi gibanji dneva, če še nimate opozoril.",
-  "push_digest_title": "Vaš dnevni povzetek",
-  "push_digest_body": "Trenutne cene: {items}",
-  "delayed": "Z zamudo",
-  "per": "na {u}",
-  "u_gram": "gram",
-  "u_ounce": "unča",
-  "u_kilo": "kilogram",
-  "u_tola": "tola",
-  "u_g10": "10 gram",
-  "u_ton": "metrična tona",
-  "u_barrel": "sodček",
-  "u_mmbtu": "MMBtu",
-  "u_gallon": "galona",
-  "u_bushel": "bušel",
-  "u_lb": "funt",
-  "u_cwt": "stot (cwt)",
-  "u_coin": "kovanec",
-  "u_point": "točke",
-  "global_vs_local": "Svetovna in lokalna cena",
-  "global_price": "Svetovna cena",
-  "local_price": "Lokalna cena",
-  "benchmark_reference": "Svetovna referenčna cena (veleprodaja) — preračunano za referenco",
-  "local_estimate": "Lokalna ocena",
-  "est_retail": "Ocenjena maloprodajna cena z izdelavo",
-  "est_note": "Samo ocena. Trgovine se razlikujejo po davkih, stroških izdelave in maržah.",
-  "karat_title": "{a} po karatih",
-  "karat": "Karat",
-  "purity": "Čistost",
-  "price": "Cena",
-  "currencies_title": "Cena {a} v drugih valutah",
-  "col_ounce": "Na unčo",
-  "col_gram": "Na gram",
-  "col_24h": "24 ur",
-  "col_7d": "7 dni",
-  "markets_title": "Kovine, energija, kmetijstvo in kripto",
-  "markets_sub": "Cene v živo v {cur}",
-  "list_title": "Cene kovin, energije, surovin in kriptovalut v {country}",
-  "list_desc": "Cene v živo za zlato, srebro, platino, baker, nafto, plin, pšenico, kavo, borzne indekse, bitcoin in več v {cur}.",
-  "alerts_title": "Opozorila o cenah",
-  "alerts_desc": "Prejmite obvestilo, ko cena doseže vaš cilj — po telefonu ali e-pošti.",
-  "alerts_cta": "Ustvari opozorilo",
-  "search_ph": "Iščite npr. cena {a} v {country}…",
-  "search_btn": "Išči",
-  "search_country": "Išči Država",
-  "r1d": "1D",
-  "r1w": "1T",
-  "r1m": "1M",
-  "r1y": "1L",
-  "r5y": "5L",
-  "rall": "Vse",
-  "geo_ask": "Prikaži cene za {country} v {cur}?",
-  "geo_yes": "Da, preklopi",
-  "geo_no": "Ne, hvala",
-  "footer_note": "Cene so okvirne in lahko zamujajo. Ne gre za naložbeni nasvet.",
-  "about": "O nas",
-  "privacy": "Politika zasebnosti",
-  "contact": "Stik",
-  "theme": "Tema",
-  "language": "Jezik",
-  "country": "Država",
-  "faq_title": "Pogosta vprašanja",
-  "q1": "Kakšna je danes cena {a} v {country}?",
-  "a1": "Cena {a} v {country} je danes {p} {cur} na {u}. To je svetovna promptna cena, preračunana po najnovejšem menjalnem tečaju in posodobljena vsakih nekaj minut.",
-  "a1_bench": "Cena {a}, prikazana za {country}, je globalna veleprodajna referenčna vrednost, preračunana po najnovejšem menjalnem tečaju: {p} {cur} na {u}. To je le referenčna številka, ne lokalna maloprodajna cena, ki se določa lokalno.",
-  "a1_local": "Cena {a} v {country} danes znaša {p} {cur} na {u}. To je preverjena lokalna cena iz uradnih lokalnih podatkov o cenah; globalna referenčna vrednost, preračunana za referenco, je na tej strani prikazana ločeno.",
-  "q2": "Zakaj se lokalna cena razlikuje od svetovne?",
-  "a2": "Trgovine svetovni promptni ceni dodajo stroške izdelave, davke, uvozne dajatve in trgovsko maržo, zato je maloprodajna cena v {country} običajno višja.",
-  "q3": "Kako pogosto se cena posodobi?",
-  "a3": "Tržne cene v živo se osvežijo vsakih nekaj minut. Cene brez vira v živo se posodabljajo ročno in prikazujejo čas zadnje posodobitve.",
-  "cs_faq1_q": "Koliko stane bencin v {country}?",
-  "cs_faq1_a": "Liter bencina (95-oktanski) v {country} stane {petrol} — približno {usd} ameriških dolarjev. Podatek je od {src}, stanje {date}, preračunano po trenutnem menjalnem tečaju.",
-  "cs_faq2_q": "Koliko stane elektrika za gospodinjstva v {country}?",
-  "cs_faq2_a": "Gospodinjstva v {country} plačajo povprečno {elec} na kWh, vključno z vsemi davki ({period}; vir: {src}).",
-  "cs_faq3_q": "Koliko stane Big Mac v {country}?",
-  "cs_faq3_a": "En Big Mac v {country} stane {price} — približno {usd} ameriških dolarjev (indeks Big Mac revije The Economist, {date}). To je preprost način za primerjavo življenjskih stroškov med državami.",
-  "cs_faq4_q": "Kako pogosto se te cene posodabljajo?",
-  "cs_faq4_a": "Cene goriva, elektrike in Big Maca se spreminjajo počasi, zato se osvežijo vsakih nekaj mesecev — in vsak podatek je prikazan le, kjer obstaja objavljen vir, z datumom in virom, navedenim na tej strani.",
-  "cn_faq1_q": "Kakšna je danes vrednost zlata v kovancih v {country}?",
-  "cn_faq1_a": "Vsak kovanec zgoraj je ovrednoten po vsebnosti čistega zlata po promptni ceni v živo. En gram čistega zlata je danes v {country} vreden {gram}, tabela pa pomnoži težo čistega zlata vsakega kovanca s to vrednostjo.",
-  "cn_faq2_q": "Zakaj trgovci zaračunajo več od vrednosti, prikazanih tukaj?",
-  "cn_faq2_a": "Vrednosti na tej strani štejejo le vsebnost zlata po promptni ceni v živo. Cene trgovcev vključujejo premije, stroške izdelave in davke, zato so višje.",
-  "cn_faq3_q": "Kako se izračuna vrednost zlata v kovancu?",
-  "cn_faq3_a": "Teža kovanca se pomnoži z njegovo čistostjo, kar da vsebnost čistega zlata v gramih, ta teža pa se ovrednoti po ceni zlata v živo na gram.",
-  "rt_faq1_q": "Kakšen je danes menjalni tečaj ameriškega dolarja v {country}?",
-  "rt_faq1_a": "En ameriški dolar je danes enak {usd} {cur} po srednjem tržnem tečaju. Z zgornjim pretvornikom pretvorite poljuben znesek med valutami, navedenimi na tej strani.",
-  "rt_faq2_q": "Kaj je srednji tržni menjalni tečaj?",
-  "rt_faq2_a": "To je sredina med nakupno in prodajno ceno valute na svetovnem trgu — tečaj, po katerem banke trgujejo med seboj. Banke in menjalnice dodajo maržo, zato je tečaj, ki ga dejansko dobite ob menjavi denarja, manj ugoden.",
-  "rt_faq3_q": "Kako pogosto se ti menjalni tečaji posodabljajo?",
-  "rt_faq3_a": "Menjalni tečaji na tej strani so srednji tržni tečaji in se posodabljajo vsako uro.",
-  "cl_faq1_q": "Kako izračunam vrednost svojega zlata v {country}?",
-  "cl_faq1_a": "V zgornji kalkulator zlata vnesite težo in karate. Vaše zlato ovrednoti po svetovni ceni v živo — trenutno {p} {cur} na {u} za 24-karatno zlato — preračunano glede na čistost izbranih karatov.",
-  "cl_faq2_q": "Koliko zakata je treba plačati za zlato in srebro?",
-  "cl_faq2_a": "Zakat znaša 2,5 % vrednosti in zapade, ko vaše zlato doseže nisab 85 gramov — za srebro 595 gramov — in ga imate v lasti eno lunarno leto. Zgornji kalkulator zakata ga izračuna iz današnjih cen. To je le vodilo; za svoj primer vprašajte učenjaka.",
-  "cl_faq3_q": "Zakaj trgovina ponudi manj od vrednosti iz kalkulatorja?",
-  "cl_faq3_a": "Kalkulator temelji na svetovni promptni ceni. Trgovine za rabljeno zlato plačajo manj, saj odštejejo stroške izdelave in svojo maržo.",
-  "title": "Cena {a} v {country} danes | na {u} v {cur}",
-  "desc": "Cena {a} v živo v {country} v {cur}: na gram, unčo in kilogram, grafikon cen ter svetovna in lokalna cena. Posodobljeno vsakih nekaj minut.",
-  "title_idx": "Indeks {a} danes | vrednost in grafikon v živo",
-  "desc_idx": "Vrednost indeksa {a} v živo, dnevna sprememba in grafikon cen. Posodobljeno vsakih nekaj minut.",
-  "history_note": "Zgodovina temelji na dnevnih zaključnih cenah.",
-  "unit_label": "Enota",
-  "sample_note": "Vzorčni podatki",
-  "nav_all": "Trgi",
-  "nav_rates": "Valute",
-  "nav_calc": "Kalkulatorji",
-  "cat_precious": "Plemenite kovine",
-  "cat_industrial": "Industrijske kovine",
-  "cat_energy": "Energija",
-  "cat_agri": "Kmetijstvo",
-  "cat_index": "Borzni indeksi",
-  "cat_crypto": "Kripto",
-  "bars_title": "Palice in kovanci {a}: nakupna in prodajna cena v {cur}",
-  "bar_size": "Velikost",
-  "bar_buy": "Nakup pri trgovcu",
-  "bar_sell": "Odkup",
-  "bar_prem": "Premija nad promptno ceno",
-  "bars_note": "Običajne cene trgovcev na podlagi svetovne cene in običajne premije. Dejanske cene se razlikujejo glede na trgovino in dan.",
-  "used_title": "Rabljeno in odpadno {a}: odkupna cena na gram v {cur}",
-  "used_note": "Rabljen nakit se običajno odkupi pod ceno novega. To so običajne ocene.",
-  "used_col": "Odkup na gram",
-  "ladder_title": "Palice {a} po teži: talilna vrednost in ocenjena cena v trgovini v {cur}",
-  "shop_title": "Nakup novega in prodaja rabljenega {a}: cene v trgovini na gram v {cur}",
-  "gp_title": "Cena grama zlata na lokalnem trgu — {country}",
-  "gp_board": "Cena na lokalnem trgu",
-  "gp_diff": "Razlika glede na promptno (spot) ceno",
-  "gp_note_excl": "Cene na trgu ne vključujejo {term} — stroška izdelave, ki ga trgovine dodajo vsakemu kosu — in davka. Razlika primerja tržno ceno s ceno grama, izpeljano iz današnje promptne cene.",
-  "gp_note_incl": "Cene na trgu vključujejo {term} (strošek izdelave). Razlika primerja tržno ceno s ceno grama, izpeljano iz današnje promptne cene.",
-  "gp_range": "Običajni {term}: {range}.",
-  "gp_faq_q": "Koliko stane gram zlata na lokalnem trgu v državi {country}?",
-  "gp_faq_a": "Tržna cena grama zlata {k}K v državi {country} je {p} {cur} na dan {date} ({src}), pred {term} in davkom.",
-  "cs_fuel_q": "Koliko stane {fuel} v državi {country}?",
-  "cs_fuel_a": "Liter {fuel} stane {price} v državi {country} — približno {usd} ameriških dolarjev. Podatek je iz {src}, na dan {date}, pretvorjen po trenutnem menjalnem tečaju.",
-  "cs_fuel_h": "Cene goriv v državi {country} po vrsti",
-  "an_title": "Uradna regulirana cena {asset} v državi {country}",
-  "an_line": "{label}: {price} {cur} na {unit} ({season}). Vir: {src}, {date}.",
-  "an_note": "To je regulirana cena, ki so jo določili organi, ne tržna cena. Globalno merilo zgoraj je veleprodajna referenca, pretvorjena za primerjavo; to ni cena v državi {country}.",
-  "an_faq_q": "Kakšna je uradna cena {asset} v državi {country}?",
-  "u_quintal": "kvintal (100 kg)",
-  "u_ardeb": "ardeb (150 kg)",
-  "kerosene": "Kerozin",
-  "est_median_making": "Podlaga svetovne ocene: mediana stroškov izdelave {p} %.",
-  "est_median_used": "Podlaga svetovne ocene: mediana popusta za rabljeno zlato {p} %.",
-  "est_size_note": "Velikosti brez raziskane premije (pol unče, tola) prikazujejo le talilno vrednost.",
-  "rates_title": "Menjalni tečaji glede na {cur}",
-  "rates_sub": "Srednji tržni tečaji, posodobljeni vsako uro",
-  "rates_desc": "Menjalni tečaji glavnih svetovnih valut v živo glede na {cur} in pretvornik valut.",
-  "curr_title": "Menjalni tečaji v živo — vseh 166 valut glede na USD",
-  "curr_desc": "Menjalni tečaji v živo za vseh 166 valut glede na ameriški dolar in pretvornik valut.",
-  "mg_add": "Add a holding",
-  "mg_asset": "Metal",
-  "mg_bar": "bar",
-  "mg_buy_cur": "Purchase currency",
-  "mg_buy_date": "Purchase date (optional)",
-  "mg_buy_price": "Purchase price (optional)",
-  "mg_cancel": "Cancel",
-  "mg_cost_unknown": "No purchase price recorded",
-  "mg_delete": "Delete",
-  "mg_desc": "Track your gold, silver, platinum and palladium holdings at live prices: total value, purchase cost and gain or loss. Stored only on your device — no account, nothing uploaded.",
-  "mg_display_cur": "Show values in",
-  "mg_edit": "Edit",
-  "mg_empty": "No holdings yet. Add your first piece of gold or silver above to see what it is worth today.",
-  "mg_export": "Export",
-  "mg_gain": "Gain / loss",
-  "mg_holdings": "Your holdings",
-  "mg_import": "Import",
-  "mg_import_err": "That file could not be read as a My Gold export.",
-  "mg_karat": "Karat",
-  "mg_label": "Label (optional)",
-  "mg_label_ph": "e.g. Grandma's bracelet",
-  "mg_melt_note": "Values use the live melt (spot) price, before dealer premiums, making charges and taxes.",
-  "mg_nav": "My Gold",
-  "mg_partial": "Some prices are unavailable, so the total covers {n} of {m} holdings.",
-  "mg_preset": "Coin / bar",
-  "mg_preset_custom": "Custom weight",
-  "mg_prices_link": "See today's shop prices for your country",
-  "mg_privacy": "Private by design: your holdings are stored only in this browser on this device. Nothing is sent to our servers and there is no account.",
-  "mg_ratio": "Gold : silver value ratio",
-  "mg_save": "Save holding",
-  "mg_tag": "What is your gold worth today? Add the pieces you own and see their live value, what you paid, and your gain or loss — updated every minute.",
-  "mg_title": "My Gold — Live Value of Your Gold & Silver Holdings",
-  "mg_total_cost": "Purchase cost",
-  "mg_total_value": "Total value",
-  "mg_unavailable": "Price unavailable",
-  "mg_unit_g": "grams",
-  "mg_unit_oz": "troy ounces",
-  "mg_weight": "Weight",
-  "rates_page_title": "Menjalni tečaji valut in pretvornik v {country}",
-  "conv_title": "Pretvornik valut",
-  "conv_amount": "Znesek",
-  "conv_from": "Iz",
-  "conv_to": "V",
-  "conv_result": "{amount} {from} = {value} {to}",
-  "calc_page_title": "Kalkulator zlata in kalkulator zakata v {country}",
-  "calc_page_desc": "Izračunajte vrednost svojega zlata po teži in karatih v {cur} ter preverite zakat za zlato in srebro po današnjih cenah.",
-  "calc_title": "Kalkulator vrednosti zlata",
-  "calc_weight": "Teža",
-  "calc_unit": "Enota",
-  "calc_karat": "Karat",
-  "calc_value": "Ocenjena vrednost",
-  "calc_note": "Na podlagi svetovne cene. Trgovine za rabljeno zlato plačajo manj.",
-  "scrap_title": "Kalkulator odpadnega zlata",
-  "scrap_discount": "Popust trgovca %",
-  "scrap_melt": "Talilna vrednost",
-  "tax_title": "Kalkulator davka in dajatev na zlato",
-  "tax_type": "Vrsta izdelka",
-  "tax_bullion": "Investicijsko zlato (palice in kovanci)",
-  "tax_jewelry": "Nakit",
-  "tax_duty": "Uvozna dajatev",
-  "tax_vat": "DDV",
-  "tax_total": "Skupaj z davki",
-  "tax_nodata": "Za to izbiro še ni raziskanih davčnih podatkov.",
-  "vat_title": "Kalkulator DDV",
-  "vat_rate": "Stopnja DDV %",
-  "vat_mode": "Vrsta cene",
-  "vat_incl": "Vključuje DDV",
-  "vat_excl": "Ne vključuje DDV",
-  "vat_net": "Cena brez DDV",
-  "vat_gross": "Cena z DDV",
-  "zakat_title": "Zakat za zlato in srebro",
-  "zakat_nisab_gold": "Nisab za zlato (85 gramov)",
-  "zakat_nisab_silver": "Nisab za srebro (595 gramov)",
-  "zakat_gold_g": "Vaše zlato v gramih (preračunano na 24K)",
-  "zakat_silver_g": "Vaše srebro v gramih",
-  "zakat_due": "Zapadli zakat (2,5 %)",
-  "zakat_note": "Zakat zapade za premoženje, ki ga imate eno lunarno leto nad nisabom. To je le vodilo; za svoj primer vprašajte učenjaka.",
-  "zakat_below": "Pod nisabom: za ta znesek zakat ne zapade.",
-  "related_title": "Priljubljena iskanja",
-  "retail_basis": "Na podlagi {n} lokalnih virov, preverjeno {d}.",
-  "u_share": "delnica",
-  "u_rate": "tečaj",
-  "u_mbf": "1,000 board feet",
-  "cat_stock": "Delnice",
-  "cat_forex": "Valutni pari",
-  "cat_construction": "Gradbeni materiali",
-  "perf_title": "Uspešnost",
-  "p_7d": "1 teden",
-  "p_30d": "1 mesec",
-  "p_90d": "3 meseci",
-  "p_ytd": "Od začetka leta",
-  "p_1y": "1 leto",
-  "p_5y": "5 let",
-  "range52": "Razpon 52 tednov",
-  "ath": "Najvišja v naših podatkih",
-  "atl": "Najnižja v naših podatkih",
-  "since": "Zgodovina od {d}",
-  "about_title": "O sredstvu {a}",
-  "drivers_title": "Kaj vpliva na ceno",
-  "uses_title": "Za kaj se uporablja",
-  "source_note": "Vir: {s}. Cene so okvirne in lahko zamujajo.",
-  "about_stock": "Delnice {a} kotirajo v {c}. Stran prikazuje zadnjo ceno z zamudo, spremembo danes in v daljših obdobjih ter isto ceno, preračunano v druge valute.",
-  "about_forex": "{a} prikazuje, koliko druge valute kupi ena enota prve valute. Tečaji se gibljejo z obrestnimi merami, inflacijo, trgovino in gospodarskimi novicami obeh držav.",
-  "about_crypto": "{a} je kriptovaluta. Njeno ceno določa trgovanje na borzah ves čas in se lahko hitro spreminja. Stran prikazuje ceno v živo, spremembo v različnih obdobjih in ceno v drugih valutah.",
-  "about_commodity": "{a} je surovina, s katero se trguje. Njena cena sledi ponudbi, povpraševanju, vremenu, valutam in novicam. Stran prikazuje najnovejšo ceno, spremembo v različnih obdobjih in ceno v drugih valutah.",
-  "about_index": "{a} meri uspešnost košarice delnic. Vrednost je izražena v indeksnih točkah in se giblje s cenami delnic podjetij v njem.",
-  "tail_list_title": "Delnice, kripto, valutni pari in več surovin",
-  "tail_list_desc": "Cene v živo za svetovne delnice, več kriptovalut, valutne pare in dodatne surovine z grafikoni in uspešnostjo.",
-  "tail_title": "Cena {a} danes | vrednost in grafikon v živo",
-  "tail_desc": "Cena {a} v živo z grafikonom in uspešnostjo za 1 teden, 1 mesec, 1 leto in več. Posodobljeno vsakih nekaj minut.",
-  "nav_dev": "Razvijalci",
-  "nav_compare": "Primerjava",
-  "terms": "Pogoji uporabe",
-  "disclaimer": "Omejitev odgovornosti",
-  "cookies": "Politika piškotkov",
-  "developers": "API za razvijalce",
-  "alert_title": "Prejmite opozorilo o ceni",
-  "alert_email": "Vaš e-poštni naslov",
-  "alert_target": "Ciljna cena ({cur})",
-  "alert_above": "Naraste nad",
-  "alert_below": "Pade pod",
-  "alert_dir": "Smer",
-  "alert_submit": "Ustvari opozorilo",
-  "alert_ok": "Opozorilo shranjeno. Enkrat vam bomo poslali e-pošto, ko bo cena presegla vaš cilj.",
-  "alert_err": "Opozorila ni bilo mogoče shraniti. Preverite e-pošto in ceno ter poskusite znova.",
-  "alert_privacy": "Vaš e-poštni naslov uporabimo le za pošiljanje tega opozorila.",
-  "contact_title": "Pošljite nam sporočilo",
-  "contact_name": "Vaše ime",
-  "contact_email": "Vaš e-poštni naslov",
-  "contact_msg": "Sporočilo",
-  "contact_send": "Pošlji",
-  "contact_ok": "Hvala. Vaše sporočilo je bilo poslano.",
-  "contact_err": "Sporočila ni bilo mogoče poslati. Poskusite znova pozneje.",
-  "dev_title": "Brezplačen API za cene",
-  "dev_desc": "Uporabite naše cene v svoji aplikaciji ali na spletnem mestu. Brezplačni ključi pokrivajo vsako sredstvo, ki ga spremljamo, in so omejeni na 150 zahtev na mesec. Prosimo, navedite vir.",
-  "dev_endpoints": "Končne točke",
-  "dev_request": "Pridobite brezplačen ključ API",
-  "dev_email": "Vaš e-poštni naslov",
-  "dev_purpose": "Kaj boste zgradili?",
-  "dev_get": "Pridobi ključ",
-  "dev_key": "Vaš ključ API (shranite ga zdaj, prikaže se le enkrat)",
-  "dev_err": "Ključa ni bilo mogoče ustvariti. Preverite e-pošto in poskusite znova.",
-  "dev_usage": "Ključ pošljite v glavi x-api-key.",
-  "cmp_title": "Primerjajte dve sredstvi",
-  "cmp_a": "Prvo sredstvo",
-  "cmp_b": "Drugo sredstvo",
-  "cmp_ratio": "Razmerje (prvo deljeno z drugim)",
-  "cmp_now": "Zdaj",
-  "cmp_desc": "Primerjajte poljubni dve sredstvi: razmerje med njima skozi čas, na primer razmerje med zlatom in srebrom.",
-  "cmp_page_title": "Primerjava cen in razmerij v {country}",
-  "roi_title": "Kalkulator dobička",
-  "roi_buy": "Nakupna cena",
-  "roi_amount": "Količina",
-  "roi_now": "Trenutna cena",
-  "roi_profit": "Dobiček ali izguba",
-  "roi_pct": "Donos",
-  "units_title": "Pretvornik enot",
-  "units_value": "Vrednost",
-  "units_from": "Iz",
-  "units_to": "V",
-  "calc_tools_desc": "Kalkulatorji za vrednost zlata, zakat, dobiček in enote.",
-  "nav_costs": "Stroški",
-  "costs_title": "Življenjski stroški v {country}: cene goriva, elektrike in Big Maca",
-  "costs_desc": "Najnovejše cene goriva na črpalkah, tarifa elektrike za gospodinjstva in cena Big Maca v {country} v {cur} z viri.",
-  "fuel_h": "Cene goriva",
-  "petrol95": "Bencin (95-oktanski)",
-  "diesel": "Dizel",
-  "lpg": "UNP (avtoplin)",
-  "per_litre": "na liter",
-  "elec_h": "Elektrika za gospodinjstva",
-  "elec_note": "Povprečna cena za gospodinjstva na kWh z vsemi davki",
-  "water_h": "Voda za gospodinjstva",
-  "per_m3": "na kubični meter (m³)",
-  "water_note": "Objavljena stanovanjska tarifa na kubični meter; podlaga (blok, kanalizacija, davki) je navedena v vrstici vira",
-  "cs_water_q": "Koliko stane voda za gospodinjstva v {country}?",
-  "cs_water_a": "Gospodinjstva v {country} plačajo {water} na kubični meter po objavljeni stanovanjski tarifi ({period}; vir: {src}).",
-  "lpg_cyl_h": "Jeklenka utekočinjenega plina za kuhanje",
-  "per_cylinder": "na jeklenko {kg} kg",
-  "lpg_cyl_note": "Objavljena cena ene polnilne jeklenke navedene velikosti; varščina in dostava sta lahko dodatni",
-  "cs_lpgcyl_q": "Koliko stane jeklenka utekočinjenega plina v {country}?",
-  "cs_lpgcyl_a": "Jeklenka utekočinjenega plina {kg} kg v {country} stane {price} po objavljeni ceni ({period}; vir: {src}).",
-  "per_kwh": "na kWh",
-  "bigmac_h": "Cena Big Maca",
-  "bigmac_note": "En Big Mac v {country} — preprost način za primerjavo življenjskih stroškov",
-  "costs_asof": "Podatki na dan {date}",
-  "costs_source": "Vir: {src}",
-  "costs_note": "Ti podatki se spreminjajo počasi, osvežijo se vsakih nekaj mesecev in so prikazani le, kjer obstaja objavljen vir.",
-  "u_sheet": "pločevina",
-  "u_m3": "kubični meter",
-  "nav_coins": "Kovanci in enote",
-  "coins_title": "Zlati kovanci in enote v {country}: vrednost vsebnosti zlata",
-  "coins_desc": "Vrednost vsebnosti zlata priljubljenih kovancev in lokalnih enot zlata v {country} v {cur} na podlagi cene zlata v živo.",
-  "coin_weight": "Teža",
-  "coin_fine": "Čistost",
-  "coin_pure": "Čisto zlato",
-  "coin_value": "Vrednost zlata",
-  "coins_note": "Samo vsebnost zlata po promptni ceni v živo. Cene trgovcev vključujejo premije, stroške izdelave in davke, zato so višje.",
-  "fc_title": "Napoved cene zlata",
-  "fc_desc": "Kaj za ceno zlata napovedujejo največje banke: vsak objavljen cilj z virom in datumom, nakazano gibanje od današnje cene in razpon zlata za 52 tednov.",
-  "fc_table": "Napovedi bank za ceno zlata",
-  "fc_bank": "Banka",
-  "fc_target": "Cilj",
-  "fc_horizon": "Obdobje",
-  "fc_published": "Objavljeno",
-  "fc_implied": "Nakazano gibanje",
-  "fc_current": "Cena zlata danes",
-  "fc_note": "Napoved je ocena izdajatelja po njegovih navedenih predpostavkah, ne obljuba. Banke te cilje med letom spreminjajo in spremembe so del slike.",
-  "fc_context": "Zlato v kontekstu",
-  "fc_hi52": "Najvišja cena v 52 tednih",
-  "fc_lo52": "Najnižja cena v 52 tednih",
-  "fc_ath": "Rekordna cena vseh časov",
-  "fc_ytd": "Letos",
-  "fc_source": "Vir",
-  "fc_drivers": "Na čem temeljijo napovedi",
-  "fc_h_end2026": "Konec leta 2026",
-  "fc_h_q42026": "Povprečje 4. četrtletja 2026",
-  "fc_h_end2027": "Konec leta 2027",
-  "fc_h_h22026": "Druga polovica leta 2026",
-  "fc_faq1_q": "Kakšna je napoved cene zlata za leto 2026?",
-  "fc_faq1_a": "Enotne napovedi ni. Banke, ki jih spremljamo zgoraj, za konec leta 2026 objavljajo cilje od {low} do {high} ameriških dolarjev na unčo, vsaka z drugačnimi predpostavkami o nakupih centralnih bank, obrestnih merah in dolarju.",
-  "fc_faq2_q": "Ali se napovedi bank za zlato uresničijo?",
-  "fc_faq2_a": "Pogosto ne povsem. Leta 2025 so bili objavljeni cilji bank pod ravnjo, na kateri je zlato dejansko končalo leto. Vsak cilj obravnavajte kot scenarij ene banke in spremljajte, kako se spreminja.",
-  "dv_title": "Brezplačen API za cene zlata, kovin, kriptovalut, surovin, delnic in valut",
-  "dv_desc": "Brezplačen in plačljiv API JSON s cenami v živo in 5-letno zgodovino za zlato, srebro, industrijske kovine, nafto, pridelke, 39 kriptovalut, delnice, indekse in 166 valut. Brezplačen ključ zahtevajte v minuti.",
-  "dv_intro": "Uporabite naše cene v svoji aplikaciji, preglednici, botu ali na spletnem mestu. JSON prek HTTPS, 5 let dnevne zgodovine, 166 valut. Spodaj zahtevajte brezplačen ključ; plačljivi paketi zvišajo omejitve, paketi Pro, Business in Local pa odklenejo vse kategorije — vključno s cenami industrijskih kovin, kmetijskih pridelkov, delnic in indeksov, ki jih večina API-jev ne prodaja.",
-  "dv_baseurl": "Osnovni URL",
-  "dv_spec": "Specifikacija OpenAPI",
-  "dv_plans": "Paketi",
-  "dv_plan": "Paket",
-  "dv_price": "Cena",
-  "dv_reqmo": "Zahteve / mesec",
-  "dv_permin": "Na minuto",
-  "dv_assets_col": "Sredstva",
-  "dv_maxage": "Največja starost podatkov",
-  "dv_free_word": "Brezplačno",
-  "dv_scope_starter": "Plemenite kovine, kripto, energija in valute",
-  "dv_scope_local": "Vsa sredstva + lokalne cene po državah",
-  "dv_scope_all": "Vsa sredstva",
-  "dv_plans_note": "Cene so v USD na mesec in se lahko spremenijo. Brezplačni ključi potrebujejo odobritev; plačljivi ključi se aktivirajo samodejno po potrditvi plačila. Podjetniške ali višje omejitve:",
-  "dv_app_note": "Plačljivi paketi se ne prodajajo v aplikaciji. Za naročnino ali podaljšanje odprite stran za razvijalce na našem spletnem mestu — vaš paket in ključ API sta tam popolnoma enaka.",
-  "dv_app_btn": "Odprite spletno mesto",
-  "dv_contact_us": "pišite nam",
-  "dv_getkey": "Pridobite ključ",
-  "dv_email": "E-pošta",
-  "dv_plan_label": "Paket",
-  "dv_free_approval": "(brezplačno, potrebna je odobritev)",
-  "dv_paywith": "Plačajte z",
-  "dv_card": "Kartica / PayPal (po vsem svetu)",
-  "dv_crypto": "Kripto (USDT, BTC, ETH ...)",
-  "dv_need": "Kaj potrebujete?",
-  "dv_everything": "Vse",
-  "dv_syms_label": "Ali določena sredstva (simboli, ločeni z vejico, npr. GOLD, SILVER, BTC)",
-  "dv_purpose": "Kaj boste zgradili? (neobvezno)",
-  "dv_req_free": "Zahtevajte brezplačen ključ",
-  "dv_continue": "Naprej na plačilo",
-  "dv_your_request": "Vaša zahteva",
-  "dv_req_id": "ID zahteve",
-  "dv_status_code": "Statusna koda",
-  "dv_check": "Preverite stanje",
-  "dv_approved": "Odobreno. Vaš ključ API:",
-  "dv_pending": "Čaka na odobritev. Shranite ID zahteve {id} in statusno kodo {token}, da boste lahko pozneje preverili stanje.",
-  "dv_awaiting": "Čakamo na potrditev plačila. Preverite znova čez minuto.",
-  "dv_rejected": "Zavrnjeno. {note}",
-  "dv_status": "Stanje: {status}",
-  "dv_notfound": "Ni najdeno. Preverite ID in kodo.",
-  "dv_received": "Zahteva prejeta.",
-  "dv_wrong": "Nekaj je šlo narobe. Poskusite znova.",
-  "dv_quick": "Hiter začetek",
-  "dv_endpoint": "Končna točka",
-  "dv_returns": "Vrne",
-  "dv_ep_overview": "Najnovejša cena, dnevna sprememba, uspešnost (1 teden do 5 let), razpon za 52 tednov in vseh časov, 7-dnevni mini grafikon za vsako sredstvo v vašem obsegu",
-  "dv_ep_chart": "Dnevna zgodovina (vrednost, odprtje, najvišja, najnižja)",
-  "dv_ep_rates": "166 menjalnih tečajev glede na USD, posodobljenih vsako uro",
-  "dv_ep_symbols": "Vsak simbol in ali ga vaš ključ pokriva",
-  "dv_ep_usage": "Vaš paket, obseg in današnja uporaba",
-  "dv_headers_note": "Glave pri vsakem odgovoru: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Nad omejitvijo prejmete HTTP 429. Prosimo, shranjujte odgovore v predpomnilnik in navedite vir.",
-  "dv_supported": "Podprta sredstva",
-  "dv_faq_title": "Pogosta vprašanja",
-  "dv_cat_precious": "Plemenite kovine (zlato, srebro, platina, paladij)",
-  "dv_cat_industrial": "Industrijske kovine (baker, nikelj, cink, litij ...)",
-  "dv_cat_energy": "Energija (nafta, plin, goriva)",
-  "dv_cat_agri": "Kmetijstvo (pšenica, kava, sladkor ...)",
-  "dv_cat_crypto": "Kriptovalute",
-  "dv_cat_stock": "Delnice",
-  "dv_cat_index": "Borzni indeksi",
-  "dv_cat_forex": "Valutni pari",
-  "dv_k_precious": "plemenite kovine",
-  "dv_k_industrial": "industrijske kovine",
-  "dv_k_energy": "energija",
-  "dv_k_agri": "kmetijstvo",
-  "dv_k_crypto": "kriptovalute",
-  "dv_k_stock": "delnice",
-  "dv_k_index": "indeksi",
-  "dv_k_forex": "valutni pari",
-  "dv_faq1_q": "Ali je API za cene res brezplačen?",
-  "dv_faq1_a": "Da. Brezplačni paket pokriva vsako sredstvo, ki ga spremljamo — vključno z nišnimi surovinami, ki jih večina API-jev za cene sploh nima — s 150 zahtevami na mesec. Brezplačne ključe odobrimo ročno, običajno v enem dnevu, in prosimo vas, da navedete vir.",
-  "dv_faq2_q": "Kako sveži so podatki?",
-  "dv_faq2_a": "Terminske pogodbe, delnice in indeksi se osvežujejo približno vsakih 15 minut, glavne kriptovalute skoraj v realnem času, nekatere industrijske kovine pa vsakih nekaj ur. Noben paket ne ponuja podatkov v realnem času po posameznih poslih. Vsak odgovor vključuje čas posodobitve.",
-  "dv_faq3_q": "Katera sredstva so pokrita?",
-  "dv_faq3_a": "{n} sredstev: {list}, ter menjalni tečaji za 166 valut.",
-  "dv_faq4_q": "Kako delujejo plačljivi paketi?",
-  "dv_faq4_a": "Izberite paket in kategorije, ki jih potrebujete, plačajte s kartico (po vsem svetu) ali kriptovaluto in vaš ključ se samodejno aktivira ob potrditvi plačila.",
-  "dv_faq5_q": "Ali lahko namesto svetovnih cen dobim lokalne cene trgovin?",
-  "dv_faq5_a": "Da — paket Local doda maloprodajne podatke po državah prek /v1/local: davke na zlato in srebro, uvozne dajatve, stroške izdelave in premije za palice, vsakega z uradnim virom in datumom preverjanja, za države, ki jih izberete. Večine teh držav ne prodaja noben drug API.",
-  "dv_faq6_q": "Ali lahko dobim zgodovinske podatke?",
-  "dv_faq6_a": "Da, dnevno zgodovino za približno 5 let za večino sredstev prek /v1/chart.",
-  "nw_title": "Tržne novice in dnevni pregled",
-  "nw_desc": "Dnevni tržni pregled, izračunan iz cen v živo, napovedi bank za zlato ter naslovov Svetovnega sveta za zlato (World Gold Council), LBMA in Inštituta za srebro (Silver Institute).",
-  "nw_brief_h": "Današnji tržni pregled",
-  "share_btn": "Deli",
-  "brief_movers": "Največja gibanja",
-  "card_visit": "Obiščite Radar Price",
-  "card_browse": "Prebrskajte vse cene v živo",
-  "nw_brief_sub": "Izračunano iz naših lastnih podatkov o cenah — brez mnenj, samo številke.",
-  "nw_targets_h": "Napovedi bank za zlato",
-  "nw_targets_sub": "Kaj največje banke pričakujejo za zlato — spremljano z viri in datumi.",
-  "nw_targets_link": "Celotna stran z napovedmi",
-  "nw_news_h": "Iz panoge",
-  "nw_news_sub": "Naslovi Svetovnega sveta za zlato (World Gold Council), LBMA in Inštituta za srebro (Silver Institute), vsak s povezavo na vir.",
-  "nw_source": "Vir",
-  "nw_empty": "Naslovi trenutno niso na voljo — kmalu preverite znova.",
-  "nw_updated": "Posodobljeno {t}",
-  "ct_line": "Črta",
-  "ct_candles": "Svečniki",
-  "chart_expand": "Razširi grafikon",
-  "chart_close": "Zapri celozaslonski način",
-  "hist_title": "Zgodovina cen",
-  "hist_date": "Datum",
-  "hist_close": "Zaključna cena",
-  "hist_change": "Sprememba",
-  "cat_more": "Prikaži več",
-  "cat_less": "Prikaži manj",
-  "app_dl_cta": "Prenesite aplikacijo — tapnite tukaj",
-  "app_dl_pc": "Za ta računalnik",
-  "app_dl_phone": "Mobilna različica",
-  "app_dl_pc_steps": "Za namestitev na ta računalnik: odprite meni brskalnika in izberite »Namesti aplikacijo« — ali kliknite ikono za namestitev na desnem koncu naslovne vrstice.",
-  "app_dl_qr": "Kamero telefona usmerite v kodo, da pridobite aplikacijo",
-  "methodology": "Metodologija in viri podatkov",
-  "spec_title": "Specifikacije trga in pogodbe",
-  "spec_venue": "Borza in prizorišče trgovanja",
-  "spec_size": "Velikost pogodbe",
-  "spec_hours": "Trgovalne ure",
-  "idxfx_title": "{a} v drugih valutah",
-  "idxfx_note": "Kotirano v točkah. Preračunano po trenutnem menjalnem tečaju: 1 USD = {r}.",
-  "ni_hma_title": "Indonezijska referenčna cena HMA/HPM za nikelj",
-  "ni_hma_note": "Indonezijsko ministrstvo ESDM referenčno ceno HMA/HPM za nikelj določi dvakrat mesečno, izračunano iz povprečij cen LME. Ta stran prikazuje ceno v živo na podlagi LME: {p} {cur} na {u}.",
-  "pt_med_title": "Medicinska in zobozdravstvena platina",
-  "pt_med_note": "Medicinska platina je zlitina platine, ki se uporablja v zobozdravstvu in medicinskih pripomočkih. Z njo se ne trguje kot z ločeno kakovostjo — njena vrednost sledi promptni ceni platine v živo ({p} {cur} na {u} tukaj), skupaj s premijo izdelave, ki jo določi izdelovalec ali prodajalec.",
-  "dv_mcp_title": "Strežnik MCP (za orodja AI)",
-  "dv_mcp_intro": "Pomočniki AI in drugi odjemalci MCP lahko Radar Price povprašajo neposredno prek protokola Model Context Protocol (MCP). Končna točka uporablja isti ključ API kot REST API, vsa orodja pa so samo za branje.",
-  "dv_mcp_tools": "Orodja: seznam simbolov, iskanje sredstev, trenutne cene, dnevna zgodovina, pretvorba valut in enot, primerjava sredstev ter metapodatki o viru in svežini podatkov.",
-  "dataset_technique": "Cene se samodejno zbirajo z javnih borz in virov tržnih podatkov ter preračunajo po referenčnih tečajih; podatki brez vira v živo se raziščejo iz navedenega uradnega vira.",
-  "dataset_technique_researched": "Podatki se raziščejo iz navedenih uradnih virov, preverijo glede na najnovejšo objavo vsakega vira in preračunajo po referenčnih tečajih, kjer se uporabi pretvorba valut.",
-  "u_litre": "liter",
-  "units_weight": "Teža",
-  "units_volume": "Prostornina"
- },
- "assets": {
-  "gold": "Zlato",
-  "silver": "Srebro",
-  "platinum": "Platina",
-  "palladium": "Paladij",
-  "copper": "Baker",
-  "aluminum": "Aluminij",
-  "nickel": "Nikelj",
-  "zinc": "Cink",
-  "lead": "Svinec",
-  "tin": "Kositer",
-  "cobalt": "Kobalt",
-  "lithium": "Litij",
-  "uranium": "Uran",
-  "iron-ore": "Železova ruda",
-  "steel": "Jeklo",
-  "wti-oil": "Surova nafta WTI",
-  "brent-oil": "Surova nafta Brent",
-  "natural-gas": "Zemeljski plin",
-  "gasoline": "Bencin",
-  "heating-oil": "Kurilno olje",
-  "wheat": "Pšenica",
-  "corn": "Koruza",
-  "soybeans": "Soja",
-  "rice": "Riž",
-  "sugar": "Sladkor",
-  "coffee": "Kava",
-  "cocoa": "Kakav",
-  "cotton": "Bombaž",
-  "bitcoin": "Bitcoin",
-  "ethereum": "Ethereum",
-  "bnb": "BNB",
-  "xrp": "XRP",
-  "solana": "Solana",
-  "cardano": "Cardano",
-  "dogecoin": "Dogecoin",
-  "tron": "TRON",
-  "polkadot": "Polkadot",
-  "chainlink": "Chainlink",
-  "litecoin": "Litecoin",
-  "avalanche": "Avalanche",
-  "sp500": "S&P 500",
-  "nasdaq": "Nasdaq Composite",
-  "dow-jones": "Dow Jones",
-  "ftse-100": "FTSE 100",
-  "dax": "DAX",
-  "cac-40": "CAC 40",
-  "nikkei-225": "Nikkei 225",
-  "hang-seng": "Hang Seng",
-  "shanghai": "Shanghai Composite",
-  "nifty-50": "Nifty 50",
-  "sensex": "Sensex",
-  "egx30": "EGX 30",
-  "tasi": "Tadawul All Share (TASI)",
-  "bist-100": "BIST 100",
-  "bovespa": "Bovespa",
-  "asx-200": "ASX 200",
-  "tsx": "S&P/TSX Composite",
-  "kospi": "KOSPI",
-  "euro-stoxx-50": "Euro Stoxx 50",
-  "soybean-oil": "Sojino olje",
-  "soybean-meal": "Sojina moka",
-  "oats": "Oves",
-  "orange-juice": "Pomarančni sok",
-  "live-cattle": "Živo govedo",
-  "feeder-cattle": "Govedo za pitanje",
-  "lean-hogs": "Pusti prašiči",
-  "milk": "Mleko (razred III)",
-  "lumber": "Les",
-  "coal": "Premog (Newcastle)",
-  "tea": "Čaj",
-  "palm-oil": "Palmovo olje",
-  "coconut-oil": "Kokosovo olje",
-  "sunflower-oil": "Sončnično olje",
-  "rapeseed-oil": "Olje oljne ogrščice",
-  "rubber": "Naravni kavčuk",
-  "urea": "Gnojilo urea",
-  "dap": "Gnojilo DAP",
-  "potash": "Pepelika (kalijev klorid)",
-  "phosphate-rock": "Fosfatna kamnina",
-  "beef": "Govedina",
-  "chicken": "Piščanec",
-  "banana": "Banane",
-  "orange": "Pomaranče",
-  "fish-meal": "Ribja moka",
-  "plywood": "Vezana plošča",
-  "sawnwood": "Žagan les (Malezija)",
-  "steel-hrc": "Vroče valjano jeklo (HRC)"
- },
- "kw": {
-  "price": "cena",
-  "today": "danes",
-  "live": "v živo",
-  "rate": "tečaj",
-  "per_gram": "na gram",
-  "ounce": "unča",
-  "bar": "palica",
-  "used": "rabljeno",
-  "karat": "karat",
-  "chart": "grafikon",
-  "convert": "pretvornik",
-  "calculator": "kalkulator",
-  "zakat": "zakat",
-  "forecast": "napoved",
-  "futures": "terminske pogodbe",
-  "history": "zgodovina",
-  "jewelry": "nakit",
-  "news": "novice",
-  "scrap": "odpadno",
-  "world": "svet"
- },
- "legal": {
-  "about": [
-   "{site} prikazuje cene v živo za zlato, srebro, druge kovine, energijo, pridelke, delnice, indekse, kriptovalute in valute v vaši valuti, za številne države in jezike.",
-   "Cene izvirajo iz javnih virov tržnih podatkov in se posodabljajo vsakih nekaj minut. Nekatere cene se posodabljajo z javnih strani ali ročno in prikazujejo svoj vir.",
-   "Lokalne maloprodajne ocene svetovni ceni dodajo običajne davke, stroške izdelave in premije trgovcev, s prikazanimi viri in datumom. To so ocene, ne ponudbe.",
-   "Ponujamo tudi kalkulatorje za vrednost zlata, zakat, dobiček in enote, pretvornik valut in opozorila o cenah."
-  ],
-  "privacy": [
-   "Radar Price zagotavlja Radar Price. Spletno mesto nima računov ali prijav. Če uporabite kontaktni obrazec, nastavite opozorilo o ceni ali zahtevate ključ API, shranimo podatke, ki nam jih posredujete (na primer vaš e-poštni naslov), le za delovanje te funkcije. Vaše izbire jezika, države in teme so shranjene v vašem brskalniku.",
-   "Oglase, kadar so omogočeni, prikazuje Google AdSense, ki lahko uporablja piškotke za prikaz ustreznih oglasov. To lahko upravljate v svojih Googlovih nastavitvah oglasov.",
-   "Obiske štejemo z lastnim števcem prve osebe. Za vsak ogled strani shranimo le pot strani, ime napotitvenega spletnega mesta, državo, vrsto naprave in jezik. Ta števec nikoli ne shranjuje naslovov IP, piškotkov ali česar koli, kar bi vas identificiralo, in ta statistika se uporablja le v agregatu za izboljšanje spletnega mesta.",
-   "Google Analytics uporabljamo, da v agregatu razumemo, kako obiskovalci uporabljajo spletno mesto. Google Analytics zbira podatke o uporabi, kot so obiskane strani, približna lokacija ter vrsta naprave in brskalnika, in v ta namen nastavi piškotke po Googlovi lastni politiki zasebnosti. V Evropskem gospodarskem prostoru, Združenem kraljestvu in Švici sta shranjevanje za analitiko in oglaševanje privzeto onemogočena. Teh podatkov nikoli ne uporabljamo za prepoznavanje posameznih obiskovalcev, odjavo pa lahko kadar koli izvedete z dodatkom za brskalnik za odjavo od Google Analytics.",
-   "Kontaktna sporočila zabeležijo tudi omrežni naslov, s katerega so bila poslana, da lahko odgovorimo in preprečimo zlorabe. Kadar koli lahko zahtevate izbris svojih podatkov — glejte stran za izbris podatkov."
-  ],
-  "contact": [
-   "Vprašanja, popravki ali predlogi za partnerstvo: pišite nam na support@radarprice.org ali uporabite spodnji obrazec.",
-   "Če opazite napačno ceno, nam sporočite sredstvo, državo in kje ste videli pravilno vrednost."
-  ],
-  "terms": [
-   "Z uporabo {site} se strinjate s temi pogoji. Spletno mesto je namenjeno splošnim informacijam.",
-   "Cene, grafikoni in ocene so okvirni, lahko zamujajo ali so napačni in ne smejo biti edina podlaga za trgovanje ali nakup.",
-   "Podatkov ne smete kopirati v velikem obsegu ali jih preprodajati. Za samodejni dostop uporabite naš brezplačni API in navedite vir.",
-   "Kateri koli del storitve lahko kadar koli spremenimo ali ukinemo in nismo odgovorni za izgube zaradi njene uporabe.",
-   "Storitev zagotavlja Radar Price.",
-   "Če kupite plačljivi paket API in ga prekličete, vam vrnemo neizkoriščeni del tekočega obdobja sorazmerno z neizkoriščenimi dnevi; dan preklica šteje kot izkoriščen dan. To ne velja, če je bil paket preklican zaradi kršitve teh pogojev."
-  ],
-  "disclaimer": [
-   "{site} ni borzni posrednik, banka ali finančni svetovalec in ne daje naložbenih nasvetov.",
-   "Lokalne maloprodajne ocene, premije za palice in odkupne vrednosti so ocene, izdelane iz javnih virov. Trgovine se razlikujejo — ceno vedno potrdite pri prodajalcu.",
-   "Pretekla uspešnost ne napoveduje prihodnjih rezultatov. Vlaganje v kovine, delnice in kriptovalute prinaša tveganje, vključno z izgubo vloženega denarja."
-  ],
-  "cookies": [
-   "Uporabljamo le shranjevanje v brskalniku, potrebno za zapomnitev vašega jezika, države in teme.",
-   "Oglase, kadar so omogočeni, prikazuje Google AdSense, ki lahko nastavi piškotke za prikaz ustreznih oglasov. To lahko upravljate v svojih Googlovih nastavitvah oglasov.",
-   "Obiskovalci v regijah, kjer je potrebno soglasje, bodo vprašani, preden se uporabijo oglaševalski piškotki.",
-   "Analitični piškotki: Google Analytics nastavi piškotke (kot je _ga) za štetje obiskov in merjenje uporabe spletnega mesta v agregatu. V Evropskem gospodarskem prostoru, Združenem kraljestvu in Švici ti piškotki privzeto ostanejo onemogočeni."
-  ],
-  "developers": [
-   "Naš API za cene je brezplačen za manjše projekte. Spodaj ustvarite ključ in ga pošljite v glavi x-api-key.",
-   "Končne točke: /v1/overview za vse cene in uspešnost, /v1/chart/SYMBOL?days=365 za zgodovino, /v1/rates za menjalne tečaje.",
-   "Brezplačni ključi dovoljujejo 150 zahtev na mesec. Odgovori se na kratko shranijo v predpomnilnik, zato ne kličite hitreje od tega.",
-   "Prosimo, navedite vir spletnega mesta, ko prikazujete naše cene."
-  ],
-  "methodology": [
-   "{site} objavlja cene kovin, energije, kmetijskih surovin, kriptovalut, delniških indeksov, delnic in valut v 215 državah in 97 jezikih. Ta stran pojasnjuje, od kod prihajajo številke, kako se izračunajo lokalne cene in kako obravnavamo zamude, ocene in napake — ista pravila, na katerih je zgrajena sama stran.",
-   "Svetovne referenčne cene prihajajo iz javnih virov tržnih podatkov (borzne terminske pogodbe in promptne reference). Cene industrijskih kovin se pred prikazom navzkrižno preverijo pri več kot enem javnem viru, cene kriptovalut pa prihajajo iz javnih borznih podatkov. Če vir sporoči vrednost zunaj verjetnega razpona za sredstvo, se vrednost samodejno zavrne in zadnja preverjena cena ostane na mestu.",
-   "Zgodovina cen je trajno shranjena v naši lastni bazi podatkov. Zgodovinske serije so zgrajene iz baze podatkov FRED ameriške centralne banke Federal Reserve in iz mesečnih podatkov Svetovne banke o cenah surovin (Pink Sheet) ter se dan za dnem podaljšujejo iz istih virov v živo, ki jih prikazujemo — zgodovine nikoli ne prerisujemo iz grafa tretje osebe.",
-   "Lokalna cena je svetovna referenčna cena, preračunana po trenutnem menjalnem tečaju in izražena v enoti, ki se uporablja na tem trgu (gram, unča, tola, kilogram, sodček, liter in druge). Zlato se preračuna pri natančni trojski unči 31.1034768 grama, karatne cene pa so cena čiste kovine, preračunana glede na čistost (24, 21, 18 in 14 karatov). Menjalni tečaji se zbirajo skupaj s samimi cenami, zato lokalna in svetovna številka vedno pripadata istemu trenutku.",
-   "Za 198 držav raziskujemo, kaj lokalni trgovci in uradni viri dejansko zaračunavajo — vključno z davki, stroški izdelave in običajnimi pribitki — in te številke prikazujemo skupaj z njihovim virom. Za preostale države ter za cene palic in kovancev, kjer raziskana številka ne obstaja, prikazujemo oceno na podlagi mediane raziskanih držav in jo označimo kot oceno. Ocena se nikoli ne predstavi kot raziskana lokalna cena.",
-   "Cene se osvežujejo vsakih nekaj minut, ko so trgi odprti, strani pa se znova zgradijo po fiksnem urniku; v vašem brskalniku odprte strani vsakih 60 sekund preverijo najnovejšo ceno. Trgi se zaprejo ob koncih tedna in praznikih, nekatere serije pa so po naravi mesečne — v teh primerih je prikazana najnovejša razpoložljiva vrednost z njenim datumom. Če cene ne moremo pridobiti iz vira, jo prikažemo kot nerazpoložljivo: cene nikoli ne izumimo, je ne zapolnimo ali ne prenesemo stare cene naprej in je predstavimo kot trenutno.",
-   "Napovedi ne objavljamo kot dejstva. Edina stran z napovedmi na strani navaja ciljne cene, ki so jih objavile imenovane banke in institucije, vsako s svojim virom in datumom preverjanja. Če opazite napako, pišite na support@radarprice.org — potrjene napake se popravijo v podatkih, in ker je vsaka številka na strani ustvarjena iz teh podatkov, se popravek pojavi povsod, kjer je ta številka prikazana."
-  ]
- },
- "content": {
-  "gold": {
-   "about": "Zlato je najbolj razširjena plemenita kovina in tradicionalna hramba vrednosti. Njegova cena je po svetu izražena na trojsko unčo, na številnih lokalnih trgih pa na gram ali tolo, nakit pa se prodaja po karatih od 10K do 24K.",
-   "drivers": [
-    "Obrestne mere in ameriški dolar",
-    "Inflacija ter gospodarska ali politična negotovost",
-    "Nakupi centralnih bank in naložbeno povpraševanje"
-   ],
-   "uses": [
-    "Nakit in darila",
-    "Naložbene palice in kovanci",
-    "Elektronika in zobozdravstvo"
-   ]
+  "ui": {
+    "today": "danes",
+    "updated": "Posodobljeno {t}",
+    "updated_label": "Posodobljeno",
+    "wl_title": "Seznam spremljanja",
+    "wl_add": "Dodaj na seznam spremljanja",
+    "wl_remove": "Odstrani s seznama spremljanja",
+    "wl_empty": "Za zdaj ne spremljate nobenega sredstva. Odprite katero koli stran s cenami in tapnite zvezdico, da ga dodate sem.",
+    "pwa_install": "Namesti Radar Price",
+    "pwa_install_line": "Dodajte aplikacijo na domači zaslon za hitrejši dostop.",
+    "dismiss": "Zavrni",
+    "app_title": "Prenesite aplikacijo",
+    "app_sub": "Cene v živo, opozorila in grafikoni — naravnost na vašem domačem zaslonu.",
+    "app_ios_steps": "V brskalniku Safari tapnite ikono za deljenje in nato »Dodaj na domači zaslon«.",
+    "app_android_steps": "V meniju brskalnika (⋮) tapnite »Namesti aplikacijo« ali »Dodaj na domači zaslon«.",
+    "push_btn": "Obvesti me",
+    "push_note": "Tej napravi bomo poslali eno obvestilo, ko bo cena presegla vaš cilj. Račun ali e-pošta nista potrebna.",
+    "push_saved": "Opozorilo shranjeno. To napravo bomo enkrat obvestili, ko bo cena presegla vaš cilj.",
+    "push_err": "Opozorila ni bilo mogoče shraniti. Preverite ceno in poskusite znova.",
+    "push_denied": "Obvestila so blokirana. V nastavitvah brskalnika dovolite obvestila za to spletno mesto in poskusite znova.",
+    "push_unsupported": "Ta brskalnik ne podpira obvestil v napravi.",
+    "push_mine": "Vaša opozorila v napravi",
+    "push_del": "Izbriši opozorilo",
+    "push_digest": "Dnevni povzetek cen",
+    "push_digest_note": "Vsako jutro eno kratko obvestilo s cenami, ki jim sledite — ali z največjimi gibanji dneva, če še nimate opozoril.",
+    "push_digest_title": "Vaš dnevni povzetek",
+    "push_digest_body": "Trenutne cene: {items}",
+    "delayed": "Z zamudo",
+    "per": "na {u}",
+    "u_gram": "gram",
+    "u_ounce": "unča",
+    "u_kilo": "kilogram",
+    "u_tola": "tola",
+    "u_g10": "10 gram",
+    "u_ton": "metrična tona",
+    "u_barrel": "sodček",
+    "u_mmbtu": "MMBtu",
+    "u_gallon": "galona",
+    "u_bushel": "bušel",
+    "u_lb": "funt",
+    "u_cwt": "stot (cwt)",
+    "u_coin": "kovanec",
+    "u_point": "točke",
+    "global_vs_local": "Svetovna in lokalna cena",
+    "global_price": "Svetovna cena",
+    "local_price": "Lokalna cena",
+    "benchmark_reference": "Svetovna referenčna cena (veleprodaja) — preračunano za referenco",
+    "local_estimate": "Lokalna ocena",
+    "est_retail": "Ocenjena maloprodajna cena z izdelavo",
+    "est_note": "Samo ocena. Trgovine se razlikujejo po davkih, stroških izdelave in maržah.",
+    "karat_title": "{a} po karatih",
+    "karat": "Karat",
+    "purity": "Čistost",
+    "price": "Cena",
+    "currencies_title": "Cena {a} v drugih valutah",
+    "col_ounce": "Na unčo",
+    "col_gram": "Na gram",
+    "col_24h": "24 ur",
+    "col_7d": "7 dni",
+    "markets_title": "Kovine, energija, kmetijstvo in kripto",
+    "markets_sub": "Cene v živo v {cur}",
+    "list_title": "Cene kovin, energije, surovin in kriptovalut v {country}",
+    "list_desc": "Cene v živo za zlato, srebro, platino, baker, nafto, plin, pšenico, kavo, borzne indekse, bitcoin in več v {cur}.",
+    "alerts_title": "Opozorila o cenah",
+    "alerts_desc": "Prejmite obvestilo, ko cena doseže vaš cilj — po telefonu ali e-pošti.",
+    "alerts_cta": "Ustvari opozorilo",
+    "search_ph": "Iščite npr. cena {a} v {country}…",
+    "search_btn": "Išči",
+    "search_country": "Išči Država",
+    "r1d": "1D",
+    "r1w": "1T",
+    "r1m": "1M",
+    "r1y": "1L",
+    "r5y": "5L",
+    "rall": "Vse",
+    "geo_ask": "Prikaži cene za {country} v {cur}?",
+    "geo_yes": "Da, preklopi",
+    "geo_no": "Ne, hvala",
+    "footer_note": "Cene so okvirne in lahko zamujajo. Ne gre za naložbeni nasvet.",
+    "about": "O nas",
+    "privacy": "Politika zasebnosti",
+    "contact": "Stik",
+    "theme": "Tema",
+    "language": "Jezik",
+    "country": "Država",
+    "faq_title": "Pogosta vprašanja",
+    "q1": "Kakšna je danes cena {a} v {country}?",
+    "a1": "Cena {a} v {country} je danes {p} {cur} na {u}. To je svetovna promptna cena, preračunana po najnovejšem menjalnem tečaju in posodobljena vsakih nekaj minut.",
+    "a1_bench": "Cena {a}, prikazana za {country}, je globalna veleprodajna referenčna vrednost, preračunana po najnovejšem menjalnem tečaju: {p} {cur} na {u}. To je le referenčna številka, ne lokalna maloprodajna cena, ki se določa lokalno.",
+    "a1_local": "Cena {a} v {country} danes znaša {p} {cur} na {u}. To je preverjena lokalna cena iz uradnih lokalnih podatkov o cenah; globalna referenčna vrednost, preračunana za referenco, je na tej strani prikazana ločeno.",
+    "q2": "Zakaj se lokalna cena razlikuje od svetovne?",
+    "a2": "Trgovine svetovni promptni ceni dodajo stroške izdelave, davke, uvozne dajatve in trgovsko maržo, zato je maloprodajna cena v {country} običajno višja.",
+    "q3": "Kako pogosto se cena posodobi?",
+    "a3": "Tržne cene v živo se osvežijo vsakih nekaj minut. Cene brez vira v živo se posodabljajo ročno in prikazujejo čas zadnje posodobitve.",
+    "cs_faq1_q": "Koliko stane bencin v {country}?",
+    "cs_faq1_a": "Liter bencina (95-oktanski) v {country} stane {petrol} — približno {usd} ameriških dolarjev. Podatek je od {src}, stanje {date}, preračunano po trenutnem menjalnem tečaju.",
+    "cs_faq2_q": "Koliko stane elektrika za gospodinjstva v {country}?",
+    "cs_faq2_a": "Gospodinjstva v {country} plačajo povprečno {elec} na kWh, vključno z vsemi davki ({period}; vir: {src}).",
+    "cs_faq3_q": "Koliko stane Big Mac v {country}?",
+    "cs_faq3_a": "En Big Mac v {country} stane {price} — približno {usd} ameriških dolarjev (indeks Big Mac revije The Economist, {date}). To je preprost način za primerjavo življenjskih stroškov med državami.",
+    "cs_faq4_q": "Kako pogosto se te cene posodabljajo?",
+    "cs_faq4_a": "Cene goriva, elektrike in Big Maca se spreminjajo počasi, zato se osvežijo vsakih nekaj mesecev — in vsak podatek je prikazan le, kjer obstaja objavljen vir, z datumom in virom, navedenim na tej strani.",
+    "cn_faq1_q": "Kakšna je danes vrednost zlata v kovancih v {country}?",
+    "cn_faq1_a": "Vsak kovanec zgoraj je ovrednoten po vsebnosti čistega zlata po promptni ceni v živo. En gram čistega zlata je danes v {country} vreden {gram}, tabela pa pomnoži težo čistega zlata vsakega kovanca s to vrednostjo.",
+    "cn_faq2_q": "Zakaj trgovci zaračunajo več od vrednosti, prikazanih tukaj?",
+    "cn_faq2_a": "Vrednosti na tej strani štejejo le vsebnost zlata po promptni ceni v živo. Cene trgovcev vključujejo premije, stroške izdelave in davke, zato so višje.",
+    "cn_faq3_q": "Kako se izračuna vrednost zlata v kovancu?",
+    "cn_faq3_a": "Teža kovanca se pomnoži z njegovo čistostjo, kar da vsebnost čistega zlata v gramih, ta teža pa se ovrednoti po ceni zlata v živo na gram.",
+    "rt_faq1_q": "Kakšen je danes menjalni tečaj ameriškega dolarja v {country}?",
+    "rt_faq1_a": "En ameriški dolar je danes enak {usd} {cur} po srednjem tržnem tečaju. Z zgornjim pretvornikom pretvorite poljuben znesek med valutami, navedenimi na tej strani.",
+    "rt_faq2_q": "Kaj je srednji tržni menjalni tečaj?",
+    "rt_faq2_a": "To je sredina med nakupno in prodajno ceno valute na svetovnem trgu — tečaj, po katerem banke trgujejo med seboj. Banke in menjalnice dodajo maržo, zato je tečaj, ki ga dejansko dobite ob menjavi denarja, manj ugoden.",
+    "rt_faq3_q": "Kako pogosto se ti menjalni tečaji posodabljajo?",
+    "rt_faq3_a": "Menjalni tečaji na tej strani so srednji tržni tečaji in se posodabljajo vsako uro.",
+    "cl_faq1_q": "Kako izračunam vrednost svojega zlata v {country}?",
+    "cl_faq1_a": "V zgornji kalkulator zlata vnesite težo in karate. Vaše zlato ovrednoti po svetovni ceni v živo — trenutno {p} {cur} na {u} za 24-karatno zlato — preračunano glede na čistost izbranih karatov.",
+    "cl_faq2_q": "Koliko zakata je treba plačati za zlato in srebro?",
+    "cl_faq2_a": "Zakat znaša 2,5 % vrednosti in zapade, ko vaše zlato doseže nisab 85 gramov — za srebro 595 gramov — in ga imate v lasti eno lunarno leto. Zgornji kalkulator zakata ga izračuna iz današnjih cen. To je le vodilo; za svoj primer vprašajte učenjaka.",
+    "cl_faq3_q": "Zakaj trgovina ponudi manj od vrednosti iz kalkulatorja?",
+    "cl_faq3_a": "Kalkulator temelji na svetovni promptni ceni. Trgovine za rabljeno zlato plačajo manj, saj odštejejo stroške izdelave in svojo maržo.",
+    "title": "Cena {a} v {country} danes | na {u} v {cur}",
+    "desc": "Cena {a} v živo v {country} v {cur}: na gram, unčo in kilogram, grafikon cen ter svetovna in lokalna cena. Posodobljeno vsakih nekaj minut.",
+    "title_idx": "Indeks {a} danes | vrednost in grafikon v živo",
+    "desc_idx": "Vrednost indeksa {a} v živo, dnevna sprememba in grafikon cen. Posodobljeno vsakih nekaj minut.",
+    "history_note": "Zgodovina temelji na dnevnih zaključnih cenah.",
+    "unit_label": "Enota",
+    "sample_note": "Vzorčni podatki",
+    "nav_all": "Trgi",
+    "nav_rates": "Valute",
+    "nav_calc": "Kalkulatorji",
+    "cat_precious": "Plemenite kovine",
+    "cat_industrial": "Industrijske kovine",
+    "cat_energy": "Energija",
+    "cat_agri": "Kmetijstvo",
+    "cat_index": "Borzni indeksi",
+    "cat_crypto": "Kripto",
+    "bars_title": "Palice in kovanci {a}: nakupna in prodajna cena v {cur}",
+    "bar_size": "Velikost",
+    "bar_buy": "Nakup pri trgovcu",
+    "bar_sell": "Odkup",
+    "bar_prem": "Premija nad promptno ceno",
+    "bars_note": "Običajne cene trgovcev na podlagi svetovne cene in običajne premije. Dejanske cene se razlikujejo glede na trgovino in dan.",
+    "used_title": "Rabljeno in odpadno {a}: odkupna cena na gram v {cur}",
+    "used_note": "Rabljen nakit se običajno odkupi pod ceno novega. To so običajne ocene.",
+    "used_col": "Odkup na gram",
+    "ladder_title": "Palice {a} po teži: talilna vrednost in ocenjena cena v trgovini v {cur}",
+    "shop_title": "Nakup novega in prodaja rabljenega {a}: cene v trgovini na gram v {cur}",
+    "gp_title": "Cena grama zlata na lokalnem trgu — {country}",
+    "gp_board": "Cena na lokalnem trgu",
+    "gp_diff": "Razlika glede na promptno (spot) ceno",
+    "gp_note_excl": "Cene na trgu ne vključujejo {term} — stroška izdelave, ki ga trgovine dodajo vsakemu kosu — in davka. Razlika primerja tržno ceno s ceno grama, izpeljano iz današnje promptne cene.",
+    "gp_note_incl": "Cene na trgu vključujejo {term} (strošek izdelave). Razlika primerja tržno ceno s ceno grama, izpeljano iz današnje promptne cene.",
+    "gp_range": "Običajni {term}: {range}.",
+    "gp_faq_q": "Koliko stane gram zlata na lokalnem trgu v državi {country}?",
+    "gp_faq_a": "Tržna cena grama zlata {k}K v državi {country} je {p} {cur} na dan {date} ({src}), pred {term} in davkom.",
+    "cs_fuel_q": "Koliko stane {fuel} v državi {country}?",
+    "cs_fuel_a": "Liter {fuel} stane {price} v državi {country} — približno {usd} ameriških dolarjev. Podatek je iz {src}, na dan {date}, pretvorjen po trenutnem menjalnem tečaju.",
+    "cs_fuel_h": "Cene goriv v državi {country} po vrsti",
+    "an_title": "Uradna regulirana cena {asset} v državi {country}",
+    "an_line": "{label}: {price} {cur} na {unit} ({season}). Vir: {src}, {date}.",
+    "an_note": "To je regulirana cena, ki so jo določili organi, ne tržna cena. Globalno merilo zgoraj je veleprodajna referenca, pretvorjena za primerjavo; to ni cena v državi {country}.",
+    "an_faq_q": "Kakšna je uradna cena {asset} v državi {country}?",
+    "u_quintal": "kvintal (100 kg)",
+    "u_ardeb": "ardeb (150 kg)",
+    "kerosene": "Kerozin",
+    "est_median_making": "Podlaga svetovne ocene: mediana stroškov izdelave {p} %.",
+    "est_median_used": "Podlaga svetovne ocene: mediana popusta za rabljeno zlato {p} %.",
+    "est_size_note": "Velikosti brez raziskane premije (pol unče, tola) prikazujejo le talilno vrednost.",
+    "rates_title": "Menjalni tečaji glede na {cur}",
+    "rates_sub": "Srednji tržni tečaji, posodobljeni vsako uro",
+    "rates_desc": "Menjalni tečaji glavnih svetovnih valut v živo glede na {cur} in pretvornik valut.",
+    "curr_title": "Menjalni tečaji v živo — vseh 166 valut glede na USD",
+    "curr_desc": "Menjalni tečaji v živo za vseh 166 valut glede na ameriški dolar in pretvornik valut.",
+    "mg_add": "Add a holding",
+    "mg_asset": "Metal",
+    "mg_bar": "bar",
+    "mg_buy_cur": "Purchase currency",
+    "mg_buy_date": "Purchase date (optional)",
+    "mg_buy_price": "Purchase price (optional)",
+    "mg_cancel": "Cancel",
+    "mg_cost_unknown": "No purchase price recorded",
+    "mg_delete": "Delete",
+    "mg_desc": "Track your gold, silver, platinum and palladium holdings at live prices: total value, purchase cost and gain or loss. Stored only on your device — no account, nothing uploaded.",
+    "mg_display_cur": "Show values in",
+    "mg_edit": "Edit",
+    "mg_empty": "No holdings yet. Add your first piece of gold or silver above to see what it is worth today.",
+    "mg_export": "Export",
+    "mg_gain": "Gain / loss",
+    "mg_holdings": "Your holdings",
+    "mg_import": "Import",
+    "mg_import_err": "That file could not be read as a My Gold export.",
+    "mg_karat": "Karat",
+    "mg_label": "Label (optional)",
+    "mg_label_ph": "e.g. Grandma's bracelet",
+    "mg_melt_note": "Values use the live melt (spot) price, before dealer premiums, making charges and taxes.",
+    "mg_nav": "My Gold",
+    "mg_partial": "Some prices are unavailable, so the total covers {n} of {m} holdings.",
+    "mg_preset": "Coin / bar",
+    "mg_preset_custom": "Custom weight",
+    "mg_prices_link": "See today's shop prices for your country",
+    "mg_privacy": "Private by design: your holdings are stored only in this browser on this device. Nothing is sent to our servers and there is no account.",
+    "mg_ratio": "Gold : silver value ratio",
+    "mg_save": "Save holding",
+    "mg_tag": "What is your gold worth today? Add the pieces you own and see their live value, what you paid, and your gain or loss — updated every minute.",
+    "mg_title": "My Gold — Live Value of Your Gold & Silver Holdings",
+    "mg_total_cost": "Purchase cost",
+    "mg_total_value": "Total value",
+    "mg_unavailable": "Price unavailable",
+    "mg_unit_g": "grams",
+    "mg_unit_oz": "troy ounces",
+    "mg_weight": "Weight",
+    "rates_page_title": "Menjalni tečaji valut in pretvornik v {country}",
+    "conv_title": "Pretvornik valut",
+    "conv_amount": "Znesek",
+    "conv_from": "Iz",
+    "conv_to": "V",
+    "conv_result": "{amount} {from} = {value} {to}",
+    "calc_page_title": "Kalkulator zlata in kalkulator zakata v {country}",
+    "calc_page_desc": "Izračunajte vrednost svojega zlata po teži in karatih v {cur} ter preverite zakat za zlato in srebro po današnjih cenah.",
+    "calc_title": "Kalkulator vrednosti zlata",
+    "calc_weight": "Teža",
+    "calc_unit": "Enota",
+    "calc_karat": "Karat",
+    "calc_value": "Ocenjena vrednost",
+    "calc_note": "Na podlagi svetovne cene. Trgovine za rabljeno zlato plačajo manj.",
+    "scrap_title": "Kalkulator odpadnega zlata",
+    "scrap_discount": "Popust trgovca %",
+    "scrap_melt": "Talilna vrednost",
+    "tax_title": "Kalkulator davka in dajatev na zlato",
+    "tax_type": "Vrsta izdelka",
+    "tax_bullion": "Investicijsko zlato (palice in kovanci)",
+    "tax_jewelry": "Nakit",
+    "tax_duty": "Uvozna dajatev",
+    "tax_vat": "DDV",
+    "tax_total": "Skupaj z davki",
+    "tax_nodata": "Za to izbiro še ni raziskanih davčnih podatkov.",
+    "vat_title": "Kalkulator DDV",
+    "vat_rate": "Stopnja DDV %",
+    "vat_mode": "Vrsta cene",
+    "vat_incl": "Vključuje DDV",
+    "vat_excl": "Ne vključuje DDV",
+    "vat_net": "Cena brez DDV",
+    "vat_gross": "Cena z DDV",
+    "zakat_title": "Zakat za zlato in srebro",
+    "zakat_nisab_gold": "Nisab za zlato (85 gramov)",
+    "zakat_nisab_silver": "Nisab za srebro (595 gramov)",
+    "zakat_gold_g": "Vaše zlato v gramih (preračunano na 24K)",
+    "zakat_silver_g": "Vaše srebro v gramih",
+    "zakat_due": "Zapadli zakat (2,5 %)",
+    "zakat_note": "Zakat zapade za premoženje, ki ga imate eno lunarno leto nad nisabom. To je le vodilo; za svoj primer vprašajte učenjaka.",
+    "zakat_below": "Pod nisabom: za ta znesek zakat ne zapade.",
+    "related_title": "Priljubljena iskanja",
+    "retail_basis": "Na podlagi {n} lokalnih virov, preverjeno {d}.",
+    "u_share": "delnica",
+    "u_rate": "tečaj",
+    "u_mbf": "1,000 board feet",
+    "cat_stock": "Delnice",
+    "cat_forex": "Valutni pari",
+    "cat_construction": "Gradbeni materiali",
+    "perf_title": "Uspešnost",
+    "p_7d": "1 teden",
+    "p_30d": "1 mesec",
+    "p_90d": "3 meseci",
+    "p_ytd": "Od začetka leta",
+    "p_1y": "1 leto",
+    "p_5y": "5 let",
+    "range52": "Razpon 52 tednov",
+    "ath": "Najvišja v naših podatkih",
+    "atl": "Najnižja v naših podatkih",
+    "since": "Zgodovina od {d}",
+    "about_title": "O sredstvu {a}",
+    "drivers_title": "Kaj vpliva na ceno",
+    "uses_title": "Za kaj se uporablja",
+    "source_note": "Vir: {s}. Cene so okvirne in lahko zamujajo.",
+    "about_stock": "Delnice {a} kotirajo v {c}. Stran prikazuje zadnjo ceno z zamudo, spremembo danes in v daljših obdobjih ter isto ceno, preračunano v druge valute.",
+    "about_forex": "{a} prikazuje, koliko druge valute kupi ena enota prve valute. Tečaji se gibljejo z obrestnimi merami, inflacijo, trgovino in gospodarskimi novicami obeh držav.",
+    "about_crypto": "{a} je kriptovaluta. Njeno ceno določa trgovanje na borzah ves čas in se lahko hitro spreminja. Stran prikazuje ceno v živo, spremembo v različnih obdobjih in ceno v drugih valutah.",
+    "about_commodity": "{a} je surovina, s katero se trguje. Njena cena sledi ponudbi, povpraševanju, vremenu, valutam in novicam. Stran prikazuje najnovejšo ceno, spremembo v različnih obdobjih in ceno v drugih valutah.",
+    "about_index": "{a} meri uspešnost košarice delnic. Vrednost je izražena v indeksnih točkah in se giblje s cenami delnic podjetij v njem.",
+    "tail_list_title": "Delnice, kripto, valutni pari in več surovin",
+    "tail_list_desc": "Cene v živo za svetovne delnice, več kriptovalut, valutne pare in dodatne surovine z grafikoni in uspešnostjo.",
+    "tail_title": "Cena {a} danes | vrednost in grafikon v živo",
+    "tail_desc": "Cena {a} v živo z grafikonom in uspešnostjo za 1 teden, 1 mesec, 1 leto in več. Posodobljeno vsakih nekaj minut.",
+    "nav_dev": "Razvijalci",
+    "nav_compare": "Primerjava",
+    "terms": "Pogoji uporabe",
+    "disclaimer": "Omejitev odgovornosti",
+    "cookies": "Politika piškotkov",
+    "developers": "API za razvijalce",
+    "alert_title": "Prejmite opozorilo o ceni",
+    "alert_email": "Vaš e-poštni naslov",
+    "alert_target": "Ciljna cena ({cur})",
+    "alert_above": "Naraste nad",
+    "alert_below": "Pade pod",
+    "alert_dir": "Smer",
+    "alert_submit": "Ustvari opozorilo",
+    "alert_ok": "Opozorilo shranjeno. Enkrat vam bomo poslali e-pošto, ko bo cena presegla vaš cilj.",
+    "alert_err": "Opozorila ni bilo mogoče shraniti. Preverite e-pošto in ceno ter poskusite znova.",
+    "alert_privacy": "Vaš e-poštni naslov uporabimo le za pošiljanje tega opozorila.",
+    "contact_title": "Pošljite nam sporočilo",
+    "contact_name": "Vaše ime",
+    "contact_email": "Vaš e-poštni naslov",
+    "contact_msg": "Sporočilo",
+    "contact_send": "Pošlji",
+    "contact_ok": "Hvala. Vaše sporočilo je bilo poslano.",
+    "contact_err": "Sporočila ni bilo mogoče poslati. Poskusite znova pozneje.",
+    "dev_title": "Brezplačen API za cene",
+    "dev_desc": "Uporabite naše cene v svoji aplikaciji ali na spletnem mestu. Brezplačni ključi pokrivajo vsako sredstvo, ki ga spremljamo, in so omejeni na 150 zahtev na mesec. Prosimo, navedite vir.",
+    "dev_endpoints": "Končne točke",
+    "dev_request": "Pridobite brezplačen ključ API",
+    "dev_email": "Vaš e-poštni naslov",
+    "dev_purpose": "Kaj boste zgradili?",
+    "dev_get": "Pridobi ključ",
+    "dev_key": "Vaš ključ API (shranite ga zdaj, prikaže se le enkrat)",
+    "dev_err": "Ključa ni bilo mogoče ustvariti. Preverite e-pošto in poskusite znova.",
+    "dev_usage": "Ključ pošljite v glavi x-api-key.",
+    "cmp_title": "Primerjajte dve sredstvi",
+    "cmp_a": "Prvo sredstvo",
+    "cmp_b": "Drugo sredstvo",
+    "cmp_ratio": "Razmerje (prvo deljeno z drugim)",
+    "cmp_now": "Zdaj",
+    "cmp_desc": "Primerjajte poljubni dve sredstvi: razmerje med njima skozi čas, na primer razmerje med zlatom in srebrom.",
+    "cmp_page_title": "Primerjava cen in razmerij v {country}",
+    "roi_title": "Kalkulator dobička",
+    "roi_buy": "Nakupna cena",
+    "roi_amount": "Količina",
+    "roi_now": "Trenutna cena",
+    "roi_profit": "Dobiček ali izguba",
+    "roi_pct": "Donos",
+    "units_title": "Pretvornik enot",
+    "units_value": "Vrednost",
+    "units_from": "Iz",
+    "units_to": "V",
+    "calc_tools_desc": "Kalkulatorji za vrednost zlata, zakat, dobiček in enote.",
+    "nav_costs": "Stroški",
+    "costs_title": "Življenjski stroški v {country}: cene goriva, elektrike in Big Maca",
+    "costs_desc": "Najnovejše cene goriva na črpalkah, tarifa elektrike za gospodinjstva in cena Big Maca v {country} v {cur} z viri.",
+    "fuel_h": "Cene goriva",
+    "petrol95": "Bencin (95-oktanski)",
+    "diesel": "Dizel",
+    "lpg": "UNP (avtoplin)",
+    "per_litre": "na liter",
+    "elec_h": "Elektrika za gospodinjstva",
+    "elec_note": "Povprečna cena za gospodinjstva na kWh z vsemi davki",
+    "water_h": "Voda za gospodinjstva",
+    "per_m3": "na kubični meter (m³)",
+    "water_note": "Objavljena stanovanjska tarifa na kubični meter; podlaga (blok, kanalizacija, davki) je navedena v vrstici vira",
+    "cs_water_q": "Koliko stane voda za gospodinjstva v {country}?",
+    "cs_water_a": "Gospodinjstva v {country} plačajo {water} na kubični meter po objavljeni stanovanjski tarifi ({period}; vir: {src}).",
+    "lpg_cyl_h": "Jeklenka utekočinjenega plina za kuhanje",
+    "per_cylinder": "na jeklenko {kg} kg",
+    "lpg_cyl_note": "Objavljena cena ene polnilne jeklenke navedene velikosti; varščina in dostava sta lahko dodatni",
+    "cs_lpgcyl_q": "Koliko stane jeklenka utekočinjenega plina v {country}?",
+    "cs_lpgcyl_a": "Jeklenka utekočinjenega plina {kg} kg v {country} stane {price} po objavljeni ceni ({period}; vir: {src}).",
+    "per_kwh": "na kWh",
+    "bigmac_h": "Cena Big Maca",
+    "bigmac_note": "En Big Mac v {country} — preprost način za primerjavo življenjskih stroškov",
+    "costs_asof": "Podatki na dan {date}",
+    "costs_source": "Vir: {src}",
+    "costs_note": "Ti podatki se spreminjajo počasi, osvežijo se vsakih nekaj mesecev in so prikazani le, kjer obstaja objavljen vir.",
+    "u_sheet": "pločevina",
+    "u_m3": "kubični meter",
+    "nav_coins": "Kovanci in enote",
+    "coins_title": "Zlati kovanci in enote v {country}: vrednost vsebnosti zlata",
+    "coins_desc": "Vrednost vsebnosti zlata priljubljenih kovancev in lokalnih enot zlata v {country} v {cur} na podlagi cene zlata v živo.",
+    "coin_weight": "Teža",
+    "coin_fine": "Čistost",
+    "coin_pure": "Čisto zlato",
+    "coin_value": "Vrednost zlata",
+    "coins_note": "Samo vsebnost zlata po promptni ceni v živo. Cene trgovcev vključujejo premije, stroške izdelave in davke, zato so višje.",
+    "fc_title": "Napoved cene zlata",
+    "fc_desc": "Kaj za ceno zlata napovedujejo največje banke: vsak objavljen cilj z virom in datumom, nakazano gibanje od današnje cene in razpon zlata za 52 tednov.",
+    "fc_table": "Napovedi bank za ceno zlata",
+    "fc_bank": "Banka",
+    "fc_target": "Cilj",
+    "fc_horizon": "Obdobje",
+    "fc_published": "Objavljeno",
+    "fc_implied": "Nakazano gibanje",
+    "fc_current": "Cena zlata danes",
+    "fc_note": "Napoved je ocena izdajatelja po njegovih navedenih predpostavkah, ne obljuba. Banke te cilje med letom spreminjajo in spremembe so del slike.",
+    "fc_context": "Zlato v kontekstu",
+    "fc_hi52": "Najvišja cena v 52 tednih",
+    "fc_lo52": "Najnižja cena v 52 tednih",
+    "fc_ath": "Rekordna cena vseh časov",
+    "fc_ytd": "Letos",
+    "fc_source": "Vir",
+    "fc_drivers": "Na čem temeljijo napovedi",
+    "fc_h_end2026": "Konec leta 2026",
+    "fc_h_q42026": "Povprečje 4. četrtletja 2026",
+    "fc_h_end2027": "Konec leta 2027",
+    "fc_h_h22026": "Druga polovica leta 2026",
+    "fc_faq1_q": "Kakšna je napoved cene zlata za leto 2026?",
+    "fc_faq1_a": "Enotne napovedi ni. Banke, ki jih spremljamo zgoraj, za konec leta 2026 objavljajo cilje od {low} do {high} ameriških dolarjev na unčo, vsaka z drugačnimi predpostavkami o nakupih centralnih bank, obrestnih merah in dolarju.",
+    "fc_faq2_q": "Ali se napovedi bank za zlato uresničijo?",
+    "fc_faq2_a": "Pogosto ne povsem. Leta 2025 so bili objavljeni cilji bank pod ravnjo, na kateri je zlato dejansko končalo leto. Vsak cilj obravnavajte kot scenarij ene banke in spremljajte, kako se spreminja.",
+    "dv_title": "Brezplačen API za cene zlata, kovin, kriptovalut, surovin, delnic in valut",
+    "dv_desc": "Brezplačen in plačljiv API JSON s cenami v živo in 5-letno zgodovino za zlato, srebro, industrijske kovine, nafto, pridelke, 39 kriptovalut, delnice, indekse in 166 valut. Brezplačen ključ zahtevajte v minuti.",
+    "dv_intro": "Uporabite naše cene v svoji aplikaciji, preglednici, botu ali na spletnem mestu. JSON prek HTTPS, 5 let dnevne zgodovine, 166 valut. Spodaj zahtevajte brezplačen ključ; plačljivi paketi zvišajo omejitve, paketi Pro, Business in Local pa odklenejo vse kategorije — vključno s cenami industrijskih kovin, kmetijskih pridelkov, delnic in indeksov, ki jih večina API-jev ne prodaja.",
+    "dv_baseurl": "Osnovni URL",
+    "dv_spec": "Specifikacija OpenAPI",
+    "dv_plans": "Paketi",
+    "dv_plan": "Paket",
+    "dv_price": "Cena",
+    "dv_reqmo": "Zahteve / mesec",
+    "dv_permin": "Na minuto",
+    "dv_assets_col": "Sredstva",
+    "dv_maxage": "Največja starost podatkov",
+    "dv_free_word": "Brezplačno",
+    "dv_scope_starter": "Plemenite kovine, kripto, energija in valute",
+    "dv_scope_local": "Vsa sredstva + lokalne cene po državah",
+    "dv_scope_all": "Vsa sredstva",
+    "dv_plans_note": "Cene so v USD na mesec in se lahko spremenijo. Brezplačni ključi potrebujejo odobritev; plačljivi ključi se aktivirajo samodejno po potrditvi plačila. Podjetniške ali višje omejitve:",
+    "dv_app_note": "Plačljivi paketi se ne prodajajo v aplikaciji. Za naročnino ali podaljšanje odprite stran za razvijalce na našem spletnem mestu — vaš paket in ključ API sta tam popolnoma enaka.",
+    "dv_app_btn": "Odprite spletno mesto",
+    "dv_contact_us": "pišite nam",
+    "dv_getkey": "Pridobite ključ",
+    "dv_email": "E-pošta",
+    "dv_plan_label": "Paket",
+    "dv_free_approval": "(brezplačno, potrebna je odobritev)",
+    "dv_paywith": "Plačajte z",
+    "dv_card": "Kartica / PayPal (po vsem svetu)",
+    "dv_crypto": "Kripto (USDT, BTC, ETH ...)",
+    "dv_need": "Kaj potrebujete?",
+    "dv_everything": "Vse",
+    "dv_syms_label": "Ali določena sredstva (simboli, ločeni z vejico, npr. GOLD, SILVER, BTC)",
+    "dv_purpose": "Kaj boste zgradili? (neobvezno)",
+    "dv_req_free": "Zahtevajte brezplačen ključ",
+    "dv_continue": "Naprej na plačilo",
+    "dv_your_request": "Vaša zahteva",
+    "dv_req_id": "ID zahteve",
+    "dv_status_code": "Statusna koda",
+    "dv_check": "Preverite stanje",
+    "dv_approved": "Odobreno. Vaš ključ API:",
+    "dv_pending": "Čaka na odobritev. Shranite ID zahteve {id} in statusno kodo {token}, da boste lahko pozneje preverili stanje.",
+    "dv_awaiting": "Čakamo na potrditev plačila. Preverite znova čez minuto.",
+    "dv_rejected": "Zavrnjeno. {note}",
+    "dv_status": "Stanje: {status}",
+    "dv_notfound": "Ni najdeno. Preverite ID in kodo.",
+    "dv_received": "Zahteva prejeta.",
+    "dv_wrong": "Nekaj je šlo narobe. Poskusite znova.",
+    "dv_quick": "Hiter začetek",
+    "dv_endpoint": "Končna točka",
+    "dv_returns": "Vrne",
+    "dv_ep_overview": "Najnovejša cena, dnevna sprememba, uspešnost (1 teden do 5 let), razpon za 52 tednov in vseh časov, 7-dnevni mini grafikon za vsako sredstvo v vašem obsegu",
+    "dv_ep_chart": "Dnevna zgodovina (vrednost, odprtje, najvišja, najnižja)",
+    "dv_ep_rates": "166 menjalnih tečajev glede na USD, posodobljenih vsako uro",
+    "dv_ep_symbols": "Vsak simbol in ali ga vaš ključ pokriva",
+    "dv_ep_usage": "Vaš paket, obseg in današnja uporaba",
+    "dv_headers_note": "Glave pri vsakem odgovoru: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Nad omejitvijo prejmete HTTP 429. Prosimo, shranjujte odgovore v predpomnilnik in navedite vir.",
+    "dv_supported": "Podprta sredstva",
+    "dv_faq_title": "Pogosta vprašanja",
+    "dv_cat_precious": "Plemenite kovine (zlato, srebro, platina, paladij)",
+    "dv_cat_industrial": "Industrijske kovine (baker, nikelj, cink, litij ...)",
+    "dv_cat_energy": "Energija (nafta, plin, goriva)",
+    "dv_cat_agri": "Kmetijstvo (pšenica, kava, sladkor ...)",
+    "dv_cat_crypto": "Kriptovalute",
+    "dv_cat_stock": "Delnice",
+    "dv_cat_index": "Borzni indeksi",
+    "dv_cat_forex": "Valutni pari",
+    "dv_k_precious": "plemenite kovine",
+    "dv_k_industrial": "industrijske kovine",
+    "dv_k_energy": "energija",
+    "dv_k_agri": "kmetijstvo",
+    "dv_k_crypto": "kriptovalute",
+    "dv_k_stock": "delnice",
+    "dv_k_index": "indeksi",
+    "dv_k_forex": "valutni pari",
+    "dv_faq1_q": "Ali je API za cene res brezplačen?",
+    "dv_faq1_a": "Da. Brezplačni paket pokriva vsako sredstvo, ki ga spremljamo — vključno z nišnimi surovinami, ki jih večina API-jev za cene sploh nima — s 150 zahtevami na mesec. Brezplačne ključe odobrimo ročno, običajno v enem dnevu, in prosimo vas, da navedete vir.",
+    "dv_faq2_q": "Kako sveži so podatki?",
+    "dv_faq2_a": "Terminske pogodbe, delnice in indeksi se osvežujejo približno vsakih 15 minut, glavne kriptovalute skoraj v realnem času, nekatere industrijske kovine pa vsakih nekaj ur. Noben paket ne ponuja podatkov v realnem času po posameznih poslih. Vsak odgovor vključuje čas posodobitve.",
+    "dv_faq3_q": "Katera sredstva so pokrita?",
+    "dv_faq3_a": "{n} sredstev: {list}, ter menjalni tečaji za 166 valut.",
+    "dv_faq4_q": "Kako delujejo plačljivi paketi?",
+    "dv_faq4_a": "Izberite paket in kategorije, ki jih potrebujete, plačajte s kartico (po vsem svetu) ali kriptovaluto in vaš ključ se samodejno aktivira ob potrditvi plačila.",
+    "dv_faq5_q": "Ali lahko namesto svetovnih cen dobim lokalne cene trgovin?",
+    "dv_faq5_a": "Da — paket Local doda maloprodajne podatke po državah prek /v1/local: davke na zlato in srebro, uvozne dajatve, stroške izdelave in premije za palice, vsakega z uradnim virom in datumom preverjanja, za države, ki jih izberete. Večine teh držav ne prodaja noben drug API.",
+    "dv_faq6_q": "Ali lahko dobim zgodovinske podatke?",
+    "dv_faq6_a": "Da, dnevno zgodovino za približno 5 let za večino sredstev prek /v1/chart.",
+    "nw_title": "Tržne novice in dnevni pregled",
+    "nw_desc": "Dnevni tržni pregled, izračunan iz cen v živo, napovedi bank za zlato ter naslovov Svetovnega sveta za zlato (World Gold Council), LBMA in Inštituta za srebro (Silver Institute).",
+    "nw_brief_h": "Današnji tržni pregled",
+    "share_btn": "Deli",
+    "brief_movers": "Največja gibanja",
+    "card_visit": "Obiščite Radar Price",
+    "card_browse": "Prebrskajte vse cene v živo",
+    "nw_brief_sub": "Izračunano iz naših lastnih podatkov o cenah — brez mnenj, samo številke.",
+    "nw_targets_h": "Napovedi bank za zlato",
+    "nw_targets_sub": "Kaj največje banke pričakujejo za zlato — spremljano z viri in datumi.",
+    "nw_targets_link": "Celotna stran z napovedmi",
+    "nw_news_h": "Iz panoge",
+    "nw_news_sub": "Naslovi Svetovnega sveta za zlato (World Gold Council), LBMA in Inštituta za srebro (Silver Institute), vsak s povezavo na vir.",
+    "nw_source": "Vir",
+    "nw_empty": "Naslovi trenutno niso na voljo — kmalu preverite znova.",
+    "nw_updated": "Posodobljeno {t}",
+    "ct_line": "Črta",
+    "ct_candles": "Svečniki",
+    "chart_expand": "Razširi grafikon",
+    "chart_close": "Zapri celozaslonski način",
+    "hist_title": "Zgodovina cen",
+    "hist_date": "Datum",
+    "hist_close": "Zaključna cena",
+    "hist_change": "Sprememba",
+    "cat_more": "Prikaži več",
+    "cat_less": "Prikaži manj",
+    "app_dl_cta": "Prenesite aplikacijo — tapnite tukaj",
+    "app_dl_pc": "Za ta računalnik",
+    "app_dl_phone": "Mobilna različica",
+    "app_dl_pc_steps": "Za namestitev na ta računalnik: odprite meni brskalnika in izberite »Namesti aplikacijo« — ali kliknite ikono za namestitev na desnem koncu naslovne vrstice.",
+    "app_dl_qr": "Kamero telefona usmerite v kodo, da pridobite aplikacijo",
+    "methodology": "Metodologija in viri podatkov",
+    "spec_title": "Specifikacije trga in pogodbe",
+    "spec_venue": "Borza in prizorišče trgovanja",
+    "spec_size": "Velikost pogodbe",
+    "spec_hours": "Trgovalne ure",
+    "idxfx_title": "{a} v drugih valutah",
+    "idxfx_note": "Kotirano v točkah. Preračunano po trenutnem menjalnem tečaju: 1 USD = {r}.",
+    "ni_hma_title": "Indonezijska referenčna cena HMA/HPM za nikelj",
+    "ni_hma_note": "Indonezijsko ministrstvo ESDM referenčno ceno HMA/HPM za nikelj določi dvakrat mesečno, izračunano iz povprečij cen LME. Ta stran prikazuje ceno v živo na podlagi LME: {p} {cur} na {u}.",
+    "pt_med_title": "Medicinska in zobozdravstvena platina",
+    "pt_med_note": "Medicinska platina je zlitina platine, ki se uporablja v zobozdravstvu in medicinskih pripomočkih. Z njo se ne trguje kot z ločeno kakovostjo — njena vrednost sledi promptni ceni platine v živo ({p} {cur} na {u} tukaj), skupaj s premijo izdelave, ki jo določi izdelovalec ali prodajalec.",
+    "dv_mcp_title": "Strežnik MCP (za orodja AI)",
+    "dv_mcp_intro": "Pomočniki AI in drugi odjemalci MCP lahko Radar Price povprašajo neposredno prek protokola Model Context Protocol (MCP). Končna točka uporablja isti ključ API kot REST API, vsa orodja pa so samo za branje.",
+    "dv_mcp_tools": "Orodja: seznam simbolov, iskanje sredstev, trenutne cene, dnevna zgodovina, pretvorba valut in enot, primerjava sredstev ter metapodatki o viru in svežini podatkov.",
+    "dataset_technique": "Cene se samodejno zbirajo z javnih borz in virov tržnih podatkov ter preračunajo po referenčnih tečajih; podatki brez vira v živo se raziščejo iz navedenega uradnega vira.",
+    "dataset_technique_researched": "Podatki se raziščejo iz navedenih uradnih virov, preverijo glede na najnovejšo objavo vsakega vira in preračunajo po referenčnih tečajih, kjer se uporabi pretvorba valut.",
+    "u_litre": "liter",
+    "units_weight": "Teža",
+    "units_volume": "Prostornina",
+    "fuel_tier_quota_first": "Prva kvota ({volume} L/mesec)",
+    "fuel_tier_quota_second": "Druga kvota ({volume} L/mesec)",
+    "fuel_tier_unrestricted": "Brez omejitev",
+    "fuel_tier_subsidised": "Subvencionirana kvota ({volume} L/mesec)",
+    "fuel_tier_international": "Mednarodna cena",
+    "fuel_tier_super_premium": "Super Premium 97",
+    "fuel_tiers_note": "Vse cenovne stopnje na liter: {tiers}.",
+    "mb_title": "Cena {metal} na lokalnem trgu — {country}",
+    "mb_note": "Cena s table na {unit}, brez GST in stroškov izdelave. Razlika primerja ceno s table z današnjo ceno, izpeljano iz spota.",
+    "gp_wedge": "Zakaj se cena s table razlikuje od spota: {why} ({date}; vir: {src}).",
+    "gas_h": "Zemeljski plin za gospodinjstva",
+    "gas_note": "Povprečna cena za gospodinjstva na kWh z davki, dajatvami in DDV (srednji pas porabe Eurostata, 20–200 GJ na leto), razen če vrstica vira navaja drugače.",
+    "cs_gas_q": "Koliko stane zemeljski plin za gospodinjstva v {country}?",
+    "cs_gas_a": "Gospodinjstva v {country} plačajo {gas} na kWh, vključno z davki ({period}; vir: {src}).",
+    "an_list_h": "Uradne regulirane cene v {country}",
+    "disc_h": "Opomba o lokalnem trgu v {country}",
+    "elec_method": "Podlaga: to je objavljena tarifa, imenovana v vrstici vira. Pri blokovnih tarifah je prikazan in imenovan prvi ali običajni blok; gospodinjstvo, ki porabi 300 kWh na mesec, lahko plača drugačno efektivno ceno."
   },
-  "silver": {
-   "about": "Srebro je hkrati plemenita in industrijska kovina. Njegova cena je izražena na trojsko unčo, prodaja pa se kot palice, kovanci in nakit v čistostih, kot so 999, 925 in 800.",
-   "drivers": [
-    "Industrijsko povpraševanje sončnih panelov in elektronike",
-    "Cena zlata in ameriški dolar",
-    "Naložbeno povpraševanje po palicah in kovancih"
-   ],
-   "uses": [
-    "Nakit in srebrnina",
-    "Sončni paneli in elektronika",
-    "Naložbene palice in kovanci"
-   ]
+  "assets": {
+    "gold": "Zlato",
+    "silver": "Srebro",
+    "platinum": "Platina",
+    "palladium": "Paladij",
+    "copper": "Baker",
+    "aluminum": "Aluminij",
+    "nickel": "Nikelj",
+    "zinc": "Cink",
+    "lead": "Svinec",
+    "tin": "Kositer",
+    "cobalt": "Kobalt",
+    "lithium": "Litij",
+    "uranium": "Uran",
+    "iron-ore": "Železova ruda",
+    "steel": "Jeklo",
+    "wti-oil": "Surova nafta WTI",
+    "brent-oil": "Surova nafta Brent",
+    "natural-gas": "Zemeljski plin",
+    "gasoline": "Bencin",
+    "heating-oil": "Kurilno olje",
+    "wheat": "Pšenica",
+    "corn": "Koruza",
+    "soybeans": "Soja",
+    "rice": "Riž",
+    "sugar": "Sladkor",
+    "coffee": "Kava",
+    "cocoa": "Kakav",
+    "cotton": "Bombaž",
+    "bitcoin": "Bitcoin",
+    "ethereum": "Ethereum",
+    "bnb": "BNB",
+    "xrp": "XRP",
+    "solana": "Solana",
+    "cardano": "Cardano",
+    "dogecoin": "Dogecoin",
+    "tron": "TRON",
+    "polkadot": "Polkadot",
+    "chainlink": "Chainlink",
+    "litecoin": "Litecoin",
+    "avalanche": "Avalanche",
+    "sp500": "S&P 500",
+    "nasdaq": "Nasdaq Composite",
+    "dow-jones": "Dow Jones",
+    "ftse-100": "FTSE 100",
+    "dax": "DAX",
+    "cac-40": "CAC 40",
+    "nikkei-225": "Nikkei 225",
+    "hang-seng": "Hang Seng",
+    "shanghai": "Shanghai Composite",
+    "nifty-50": "Nifty 50",
+    "sensex": "Sensex",
+    "egx30": "EGX 30",
+    "tasi": "Tadawul All Share (TASI)",
+    "bist-100": "BIST 100",
+    "bovespa": "Bovespa",
+    "asx-200": "ASX 200",
+    "tsx": "S&P/TSX Composite",
+    "kospi": "KOSPI",
+    "euro-stoxx-50": "Euro Stoxx 50",
+    "soybean-oil": "Sojino olje",
+    "soybean-meal": "Sojina moka",
+    "oats": "Oves",
+    "orange-juice": "Pomarančni sok",
+    "live-cattle": "Živo govedo",
+    "feeder-cattle": "Govedo za pitanje",
+    "lean-hogs": "Pusti prašiči",
+    "milk": "Mleko (razred III)",
+    "lumber": "Les",
+    "coal": "Premog (Newcastle)",
+    "tea": "Čaj",
+    "palm-oil": "Palmovo olje",
+    "coconut-oil": "Kokosovo olje",
+    "sunflower-oil": "Sončnično olje",
+    "rapeseed-oil": "Olje oljne ogrščice",
+    "rubber": "Naravni kavčuk",
+    "urea": "Gnojilo urea",
+    "dap": "Gnojilo DAP",
+    "potash": "Pepelika (kalijev klorid)",
+    "phosphate-rock": "Fosfatna kamnina",
+    "beef": "Govedina",
+    "chicken": "Piščanec",
+    "banana": "Banane",
+    "orange": "Pomaranče",
+    "fish-meal": "Ribja moka",
+    "plywood": "Vezana plošča",
+    "sawnwood": "Žagan les (Malezija)",
+    "steel-hrc": "Vroče valjano jeklo (HRC)"
   },
-  "platinum": {
-   "about": "Platina je redka, gosta plemenita kovina, ki je v mnogih obdobjih po teži vredna več kot zlato. Njena cena je izražena na trojsko unčo.",
-   "drivers": [
-    "Povpraševanje po avtomobilskih katalizatorjih",
-    "Ponudba rudnikov, predvsem iz Južne Afrike in Rusije",
-    "Naložbeno povpraševanje in cena zlata"
-   ],
-   "uses": [
-    "Katalizatorji",
-    "Nakit",
-    "Kemična industrija in vodikova tehnologija"
-   ]
+  "kw": {
+    "price": "cena",
+    "today": "danes",
+    "live": "v živo",
+    "rate": "tečaj",
+    "per_gram": "na gram",
+    "ounce": "unča",
+    "bar": "palica",
+    "used": "rabljeno",
+    "karat": "karat",
+    "chart": "grafikon",
+    "convert": "pretvornik",
+    "calculator": "kalkulator",
+    "zakat": "zakat",
+    "forecast": "napoved",
+    "futures": "terminske pogodbe",
+    "history": "zgodovina",
+    "jewelry": "nakit",
+    "news": "novice",
+    "scrap": "odpadno",
+    "world": "svet"
   },
-  "palladium": {
-   "about": "Paladij je redka plemenita kovina, ki se uporablja predvsem v katalizatorjih bencinskih avtomobilov. Njegova cena je izražena na trojsko unčo.",
-   "drivers": [
-    "Proizvodnja avtomobilov in pravila o izpustih",
-    "Ponudba rudnikov iz Rusije in Južne Afrike",
-    "Zamenjava s platino"
-   ],
-   "uses": [
-    "Katalizatorji",
-    "Elektronika",
-    "Zobozdravstvo in nakit"
-   ]
+  "legal": {
+    "about": [
+      "{site} prikazuje cene v živo za zlato, srebro, druge kovine, energijo, pridelke, delnice, indekse, kriptovalute in valute v vaši valuti, za številne države in jezike.",
+      "Cene izvirajo iz javnih virov tržnih podatkov in se posodabljajo vsakih nekaj minut. Nekatere cene se posodabljajo z javnih strani ali ročno in prikazujejo svoj vir.",
+      "Lokalne maloprodajne ocene svetovni ceni dodajo običajne davke, stroške izdelave in premije trgovcev, s prikazanimi viri in datumom. To so ocene, ne ponudbe.",
+      "Ponujamo tudi kalkulatorje za vrednost zlata, zakat, dobiček in enote, pretvornik valut in opozorila o cenah."
+    ],
+    "privacy": [
+      "Radar Price zagotavlja Radar Price. Spletno mesto nima računov ali prijav. Če uporabite kontaktni obrazec, nastavite opozorilo o ceni ali zahtevate ključ API, shranimo podatke, ki nam jih posredujete (na primer vaš e-poštni naslov), le za delovanje te funkcije. Vaše izbire jezika, države in teme so shranjene v vašem brskalniku.",
+      "Oglase, kadar so omogočeni, prikazuje Google AdSense, ki lahko uporablja piškotke za prikaz ustreznih oglasov. To lahko upravljate v svojih Googlovih nastavitvah oglasov.",
+      "Obiske štejemo z lastnim števcem prve osebe. Za vsak ogled strani shranimo le pot strani, ime napotitvenega spletnega mesta, državo, vrsto naprave in jezik. Ta števec nikoli ne shranjuje naslovov IP, piškotkov ali česar koli, kar bi vas identificiralo, in ta statistika se uporablja le v agregatu za izboljšanje spletnega mesta.",
+      "Google Analytics uporabljamo, da v agregatu razumemo, kako obiskovalci uporabljajo spletno mesto. Google Analytics zbira podatke o uporabi, kot so obiskane strani, približna lokacija ter vrsta naprave in brskalnika, in v ta namen nastavi piškotke po Googlovi lastni politiki zasebnosti. V Evropskem gospodarskem prostoru, Združenem kraljestvu in Švici sta shranjevanje za analitiko in oglaševanje privzeto onemogočena. Teh podatkov nikoli ne uporabljamo za prepoznavanje posameznih obiskovalcev, odjavo pa lahko kadar koli izvedete z dodatkom za brskalnik za odjavo od Google Analytics.",
+      "Kontaktna sporočila zabeležijo tudi omrežni naslov, s katerega so bila poslana, da lahko odgovorimo in preprečimo zlorabe. Kadar koli lahko zahtevate izbris svojih podatkov — glejte stran za izbris podatkov."
+    ],
+    "contact": [
+      "Vprašanja, popravki ali predlogi za partnerstvo: pišite nam na support@radarprice.org ali uporabite spodnji obrazec.",
+      "Če opazite napačno ceno, nam sporočite sredstvo, državo in kje ste videli pravilno vrednost."
+    ],
+    "terms": [
+      "Z uporabo {site} se strinjate s temi pogoji. Spletno mesto je namenjeno splošnim informacijam.",
+      "Cene, grafikoni in ocene so okvirni, lahko zamujajo ali so napačni in ne smejo biti edina podlaga za trgovanje ali nakup.",
+      "Podatkov ne smete kopirati v velikem obsegu ali jih preprodajati. Za samodejni dostop uporabite naš brezplačni API in navedite vir.",
+      "Kateri koli del storitve lahko kadar koli spremenimo ali ukinemo in nismo odgovorni za izgube zaradi njene uporabe.",
+      "Storitev zagotavlja Radar Price.",
+      "Če kupite plačljivi paket API in ga prekličete, vam vrnemo neizkoriščeni del tekočega obdobja sorazmerno z neizkoriščenimi dnevi; dan preklica šteje kot izkoriščen dan. To ne velja, če je bil paket preklican zaradi kršitve teh pogojev."
+    ],
+    "disclaimer": [
+      "{site} ni borzni posrednik, banka ali finančni svetovalec in ne daje naložbenih nasvetov.",
+      "Lokalne maloprodajne ocene, premije za palice in odkupne vrednosti so ocene, izdelane iz javnih virov. Trgovine se razlikujejo — ceno vedno potrdite pri prodajalcu.",
+      "Pretekla uspešnost ne napoveduje prihodnjih rezultatov. Vlaganje v kovine, delnice in kriptovalute prinaša tveganje, vključno z izgubo vloženega denarja."
+    ],
+    "cookies": [
+      "Uporabljamo le shranjevanje v brskalniku, potrebno za zapomnitev vašega jezika, države in teme.",
+      "Oglase, kadar so omogočeni, prikazuje Google AdSense, ki lahko nastavi piškotke za prikaz ustreznih oglasov. To lahko upravljate v svojih Googlovih nastavitvah oglasov.",
+      "Obiskovalci v regijah, kjer je potrebno soglasje, bodo vprašani, preden se uporabijo oglaševalski piškotki.",
+      "Analitični piškotki: Google Analytics nastavi piškotke (kot je _ga) za štetje obiskov in merjenje uporabe spletnega mesta v agregatu. V Evropskem gospodarskem prostoru, Združenem kraljestvu in Švici ti piškotki privzeto ostanejo onemogočeni."
+    ],
+    "developers": [
+      "Naš API za cene je brezplačen za manjše projekte. Spodaj ustvarite ključ in ga pošljite v glavi x-api-key.",
+      "Končne točke: /v1/overview za vse cene in uspešnost, /v1/chart/SYMBOL?days=365 za zgodovino, /v1/rates za menjalne tečaje.",
+      "Brezplačni ključi dovoljujejo 150 zahtev na mesec. Odgovori se na kratko shranijo v predpomnilnik, zato ne kličite hitreje od tega.",
+      "Prosimo, navedite vir spletnega mesta, ko prikazujete naše cene."
+    ],
+    "methodology": [
+      "{site} objavlja cene kovin, energije, kmetijskih surovin, kriptovalut, delniških indeksov, delnic in valut v 215 državah in 97 jezikih. Ta stran pojasnjuje, od kod prihajajo številke, kako se izračunajo lokalne cene in kako obravnavamo zamude, ocene in napake — ista pravila, na katerih je zgrajena sama stran.",
+      "Svetovne referenčne cene prihajajo iz javnih virov tržnih podatkov (borzne terminske pogodbe in promptne reference). Cene industrijskih kovin se pred prikazom navzkrižno preverijo pri več kot enem javnem viru, cene kriptovalut pa prihajajo iz javnih borznih podatkov. Če vir sporoči vrednost zunaj verjetnega razpona za sredstvo, se vrednost samodejno zavrne in zadnja preverjena cena ostane na mestu.",
+      "Zgodovina cen je trajno shranjena v naši lastni bazi podatkov.",
+      "Lokalna cena je svetovna referenčna cena, preračunana po trenutnem menjalnem tečaju in izražena v enoti, ki se uporablja na tem trgu (gram, unča, tola, kilogram, sodček, liter in druge). Zlato se preračuna pri natančni trojski unči 31.1034768 grama, karatne cene pa so cena čiste kovine, preračunana glede na čistost (24, 21, 18 in 14 karatov). Menjalni tečaji se zbirajo skupaj s samimi cenami, zato lokalna in svetovna številka vedno pripadata istemu trenutku.",
+      "Za 198 držav raziskujemo, kaj lokalni trgovci in uradni viri dejansko zaračunavajo — vključno z davki, stroški izdelave in običajnimi pribitki — in te številke prikazujemo skupaj z njihovim virom. Za preostale države ter za cene palic in kovancev, kjer raziskana številka ne obstaja, prikazujemo oceno na podlagi mediane raziskanih držav in jo označimo kot oceno. Ocena se nikoli ne predstavi kot raziskana lokalna cena.",
+      "Cene se osvežujejo vsakih nekaj minut, ko so trgi odprti, strani pa se znova zgradijo po fiksnem urniku; v vašem brskalniku odprte strani vsakih 60 sekund preverijo najnovejšo ceno. Trgi se zaprejo ob koncih tedna in praznikih, nekatere serije pa so po naravi mesečne — v teh primerih je prikazana najnovejša razpoložljiva vrednost z njenim datumom. Če cene ne moremo pridobiti iz vira, jo prikažemo kot nerazpoložljivo: cene nikoli ne izumimo, je ne zapolnimo ali ne prenesemo stare cene naprej in je predstavimo kot trenutno.",
+      "Napovedi ne objavljamo kot dejstva. Edina stran z napovedmi na strani navaja ciljne cene, ki so jih objavile imenovane banke in institucije, vsako s svojim virom in datumom preverjanja. Če opazite napako, pišite na support@radarprice.org — potrjene napake se popravijo v podatkih, in ker je vsaka številka na strani ustvarjena iz teh podatkov, se popravek pojavi povsod, kjer je ta številka prikazana."
+    ]
   },
-  "copper": {
-   "about": "Baker je referenčna industrijska kovina. Njena cena je izražena na metrično tono in velja za kazalnik zdravja svetovnega gospodarstva.",
-   "drivers": [
-    "Povpraševanje gradbeništva in predelovalne industrije, zlasti na Kitajskem",
-    "Ponudba rudnikov in zaloge",
-    "Ameriški dolar in trgovinska politika"
-   ],
-   "uses": [
-    "Električne napeljave in elektroenergetska omrežja",
-    "Gradbeništvo in vodovodne napeljave",
-    "Električna vozila in obnovljiva energija"
-   ]
-  },
-  "aluminum": {
-   "about": "Aluminij je lahka, široko uporabljena kovina, ki se proizvaja iz boksita z velikimi količinami elektrike. Njena cena je izražena na metrično tono.",
-   "drivers": [
-    "Stroški energije za taljenje",
-    "Povpraševanje avtomobilske industrije, embalaže in gradbeništva",
-    "Proizvodnja na Kitajskem in trgovinske carine"
-   ],
-   "uses": [
-    "Embalaža in pločevinke",
-    "Avtomobili in letala",
-    "Gradbeništvo"
-   ]
-  },
-  "nickel": {
-   "about": "Nikelj je kovina za izdelavo nerjavnega jekla in baterij. Njegova cena je izražena na metrično tono na londonski borzi kovin (London Metal Exchange).",
-   "drivers": [
-    "Povpraševanje po nerjavnem jeklu",
-    "Povpraševanje po baterijah za električna vozila",
-    "Ponudba iz Indonezije in Filipinov"
-   ],
-   "uses": [
-    "Nerjavno jeklo",
-    "Baterije",
-    "Zlitine"
-   ]
-  },
-  "zinc": {
-   "about": "Cink se uporablja predvsem za pocinkanje jekla proti rji. Njegova cena je izražena na metrično tono.",
-   "drivers": [
-    "Povpraševanje jekla in gradbeništva",
-    "Ponudba rudnikov in proizvodnja topilnic",
-    "Cene energije v Evropi in na Kitajskem"
-   ],
-   "uses": [
-    "Pocinkanje jekla",
-    "Medenina in zlitine",
-    "Baterije"
-   ]
-  },
-  "lead": {
-   "about": "Svinec je gosta kovina, ki se uporablja predvsem v akumulatorjih vozil. Njegova cena je izražena na metrično tono.",
-   "drivers": [
-    "Povpraševanje avtomobilske industrije in akumulatorjev",
-    "Ponudba iz recikliranja",
-    "Proizvodnja rudnikov in okoljska pravila"
-   ],
-   "uses": [
-    "Akumulatorji vozil",
-    "Zaščita pred sevanjem",
-    "Kabli in zlitine"
-   ]
-  },
-  "tin": {
-   "about": "Kositer je redka kovina, ki se uporablja predvsem kot spajka v elektroniki. Njegova cena je izražena na metrično tono.",
-   "drivers": [
-    "Povpraševanje elektronike in čipov",
-    "Ponudba rudnikov iz Indonezije, Mjanmara in Peruja",
-    "Zaloge in trgovinska pravila"
-   ],
-   "uses": [
-    "Spajka za elektroniko",
-    "Pločevinke za hrano",
-    "Kemikalije"
-   ]
-  },
-  "cobalt": {
-   "about": "Kobalt je kovina za baterije, ki se koplje predvsem v Demokratični republiki Kongo. Njegova cena je izražena na metrično tono.",
-   "drivers": [
-    "Povpraševanje električnih vozil in baterij",
-    "Ponudba rudnikov v Kongu in izvozna pravila",
-    "Spremembe kemije baterij"
-   ],
-   "uses": [
-    "Baterije",
-    "Superzlitine",
-    "Magneti"
-   ]
-  },
-  "lithium": {
-   "about": "Litijev karbonat je glavna surovina za polnilne baterije. Prikazana cena velja za karbonat baterijske kakovosti na Kitajskem, preračunana v ameriške dolarje na metrično tono.",
-   "drivers": [
-    "Prodaja električnih vozil",
-    "Nova ponudba rudnikov in rafinerij",
-    "Vladna politika o baterijah"
-   ],
-   "uses": [
-    "Baterije za električna vozila",
-    "Telefoni in prenosniki",
-    "Shranjevanje energije"
-   ]
-  },
-  "uranium": {
-   "about": "Uran je gorivo jedrskih elektrarn. Njegova cena je izražena v ameriških dolarjih na funt U3O8.",
-   "drivers": [
-    "Ponovni zagoni jedrskih elektrarn in novi reaktorji",
-    "Proizvodnja rudnikov, predvsem iz Kazahstana in Kanade",
-    "Vladno kopičenje zalog in sankcije"
-   ],
-   "uses": [
-    "Jedrska energija",
-    "Medicinski izotopi"
-   ]
-  },
-  "iron-ore": {
-   "about": "Železova ruda je glavna surovina za jeklo. Prikazana cena velja za 62-odstotno vsebnost železa z dostavo na Kitajsko, na metrično tono.",
-   "drivers": [
-    "Kitajska proizvodnja jekla",
-    "Ponudba iz Avstralije in Brazilije",
-    "Poraba za nepremičnine in infrastrukturo"
-   ],
-   "uses": [
-    "Proizvodnja jekla"
-   ]
-  },
-  "steel": {
-   "about": "Jeklo je zlitina železa, ki se uporablja v skoraj vsaki panogi. Prikazana cena velja za armaturno jeklo na Kitajskem, preračunana v ameriške dolarje na metrično tono.",
-   "drivers": [
-    "Povpraševanje gradbeništva",
-    "Stroški železove rude in koksnega premoga",
-    "Vladne omejitve proizvodnje"
-   ],
-   "uses": [
-    "Zgradbe in mostovi",
-    "Avtomobili in stroji"
-   ]
-  },
-  "steel-hrc": {
-   "about": "Vroče valjana jeklena tuljava je ploščat jeklen izdelek za predelovalno industrijo. Prikazana cena velja za dostavo na ameriškem srednjem zahodu na metrično tono.",
-   "drivers": [
-    "Povpraševanje ZDA iz avtomobilske industrije in gradbeništva",
-    "Uvozne carine in konkurenca",
-    "Stroški surovin in energije"
-   ],
-   "uses": [
-    "Avtomobili in gospodinjski aparati",
-    "Cevi in gradbeništvo"
-   ]
-  },
-  "lumber": {
-   "about": "Terminske pogodbe za les spremljajo ceno mehkega lesa za gradnjo hiš, izraženo na 1.000 desknih čevljev.",
-   "drivers": [
-    "Začetki gradnje stanovanj in hipotekarne obrestne mere",
-    "Proizvodnja žag in gozdni požari",
-    "Trgovinske dajatve med ZDA in Kanado"
-   ],
-   "uses": [
-    "Leseni okviri hiš",
-    "Pohištvo in embalaža"
-   ]
-  },
-  "wti-oil": {
-   "about": "WTI je ameriško merilo za surovo nafto, izraženo na sodček, z dostavo v Cushingu v Oklahomi.",
-   "drivers": [
-    "Odločitve OPEC in ZDA o proizvodnji",
-    "Svetovna gospodarska rast",
-    "Zaloge, geopolitika in ameriški dolar"
-   ],
-   "uses": [
-    "Bencin, dizel in letalsko gorivo",
-    "Plastika in kemikalije"
-   ]
-  },
-  "brent-oil": {
-   "about": "Brent je svetovno merilo za surovo nafto, izraženo na sodček, in določa ceno večine nafte, s katero se trguje zunaj ZDA.",
-   "drivers": [
-    "Odločitve OPEC+ o proizvodnji",
-    "Svetovno povpraševanje, zlasti s Kitajske in Indije",
-    "Konflikti in sankcije v proizvodnih regijah"
-   ],
-   "uses": [
-    "Bencin, dizel in letalsko gorivo",
-    "Plastika in kemikalije"
-   ]
-  },
-  "natural-gas": {
-   "about": "Zemeljski plin je tukaj izražen kot ameriška cena Henry Hub na MMBtu. Uporablja se za ogrevanje, proizvodnjo elektrike in industrijo.",
-   "drivers": [
-    "Vreme in povpraševanje po ogrevanju",
-    "Ravni skladiščenja in proizvodnja",
-    "Izvoz utekočinjenega zemeljskega plina"
-   ],
-   "uses": [
-    "Proizvodnja elektrike",
-    "Ogrevanje in kuhanje v domovih",
-    "Gnojila in kemikalije"
-   ]
-  },
-  "gasoline": {
-   "about": "Terminske pogodbe za bencin spremljajo veleprodajne cene bencina v ameriških dolarjih na galono.",
-   "drivers": [
-    "Cena surove nafte",
-    "Proizvodnja rafinerij in vozna sezona",
-    "Zaloge in predpisi"
-   ],
-   "uses": [
-    "Gorivo za avtomobile"
-   ]
-  },
-  "heating-oil": {
-   "about": "Terminske pogodbe za kurilno olje spremljajo veleprodajne cene dizla in kurilnega goriva v ameriških dolarjih na galono.",
-   "drivers": [
-    "Cena surove nafte",
-    "Zimsko vreme",
-    "Povpraševanje po dizlu tovornjakov in industrije"
-   ],
-   "uses": [
-    "Ogrevanje domov",
-    "Dizelsko gorivo"
-   ]
-  },
-  "wheat": {
-   "about": "Pšenica je eno glavnih svetovnih žit za hrano. Cena je izražena na bušel na čikaški borzi.",
-   "drivers": [
-    "Vreme v glavnih pridelovalnih regijah",
-    "Izvoz iz Rusije, Ukrajine, ZDA in EU",
-    "Zaloge, cene energije in ameriški dolar"
-   ],
-   "uses": [
-    "Kruh, testenine in moka",
-    "Živalska krma"
-   ]
-  },
-  "corn": {
-   "about": "Koruza je pomembno žito za hrano in krmo ter vir etanola. Cena je izražena na bušel na čikaški borzi.",
-   "drivers": [
-    "Žetve v ZDA in Braziliji",
-    "Povpraševanje po etanolu in živalski krmi",
-    "Vreme in izvoz"
-   ],
-   "uses": [
-    "Živalska krma",
-    "Gorivo etanol",
-    "Hrana in sirupi"
-   ]
-  },
-  "soybeans": {
-   "about": "Soja se predeluje v olje in moko. Cena je izražena na bušel na čikaški borzi.",
-   "drivers": [
-    "Pridelki v ZDA, Braziliji in Argentini",
-    "Kitajsko uvozno povpraševanje",
-    "Politika biogoriv"
-   ],
-   "uses": [
-    "Jedilno olje",
-    "Živalska krma",
-    "Biodizel"
-   ]
-  },
-  "rice": {
-   "about": "Surovi riž je osnovno živilo za milijarde ljudi. Cena je izražena na stot (hundredweight) na čikaški borzi.",
-   "drivers": [
-    "Monsun in razmere žetve v Aziji",
-    "Izvozna pravila Indije, Tajske in Vietnama",
-    "Zaloge in cene hrane"
-   ],
-   "uses": [
-    "Hrana"
-   ]
-  },
-  "sugar": {
-   "about": "Terminske pogodbe za surovi sladkor spremljajo svetovno ceno sladkorja, izraženo v ameriških dolarjih na funt.",
-   "drivers": [
-    "Žetve sladkornega trsa v Braziliji in Indiji",
-    "Povpraševanje po etanolu v Braziliji",
-    "Vreme in valute"
-   ],
-   "uses": [
-    "Hrana in pijače",
-    "Etanol"
-   ]
-  },
-  "coffee": {
-   "about": "Terminske pogodbe za kavo arabica spremljajo svetovno ceno kavnih zrn, izraženo v ameriških dolarjih na funt.",
-   "drivers": [
-    "Vreme v Braziliji in Kolumbiji",
-    "Zaloge in izvoz",
-    "Valute in povpraševanje"
-   ],
-   "uses": [
-    "Kavni napitki"
-   ]
-  },
-  "cocoa": {
-   "about": "Terminske pogodbe za kakav spremljajo ceno kakavovih zrn, izraženo v ameriških dolarjih na metrično tono.",
-   "drivers": [
-    "Žetve v Slonokoščeni obali in Gani",
-    "Bolezni in vreme",
-    "Povpraševanje po čokoladi"
-   ],
-   "uses": [
-    "Čokolada in slaščice",
-    "Kozmetika"
-   ]
-  },
-  "cotton": {
-   "about": "Terminske pogodbe za bombaž spremljajo svetovno ceno surovega bombaža, izraženo v ameriških dolarjih na funt.",
-   "drivers": [
-    "Vreme v ZDA, Indiji in na Kitajskem",
-    "Povpraševanje tekstilne industrije",
-    "Cene nafte in valute"
-   ],
-   "uses": [
-    "Oblačila in tekstil"
-   ]
-  },
-  "bitcoin": {
-   "about": "Bitcoin je prva in največja kriptovaluta. Trguje se ves čas na borzah, njena ponudba pa je omejena na 21 milijonov kovancev.",
-   "drivers": [
-    "Povpraševanje vlagateljev in prilivi v ETF",
-    "Obrestne mere in nagnjenost k tveganju",
-    "Regulacija in novice"
-   ]
-  },
-  "ethereum": {
-   "about": "Ethereum je veriga blokov za pametne pogodbe in aplikacije, njegov kovanec ether pa je druga največja kriptovaluta.",
-   "drivers": [
-    "Uporaba aplikacij Ethereum",
-    "Nadgradnje omrežja in provizije",
-    "Razpoloženje na trgu"
-   ]
-  },
-  "bnb": {
-   "about": "BNB je kovanec verige BNB Chain in ekosistema borze Binance.",
-   "drivers": [
-    "Dejavnost borze in provizije",
-    "Sežigi žetonov",
-    "Regulacija"
-   ]
-  },
-  "xrp": {
-   "about": "XRP je kriptovaluta za hitra mednarodna plačila v omrežju XRP Ledger.",
-   "drivers": [
-    "Sodne in regulativne novice",
-    "Partnerstva z bankami in plačilnimi ponudniki",
-    "Razpoloženje na trgu"
-   ]
-  },
-  "solana": {
-   "about": "Solana je hitra veriga blokov za aplikacije in plačila, SOL pa je njen kovanec.",
-   "drivers": [
-    "Dejavnost aplikacij in žetonov",
-    "Zanesljivost omrežja",
-    "Razpoloženje na trgu"
-   ]
-  },
-  "cardano": {
-   "about": "Cardano je veriga blokov z dokazom o deležu (proof-of-stake), ADA pa je njen kovanec.",
-   "drivers": [
-    "Napredek razvoja",
-    "Staking (zastavljanje)",
-    "Razpoloženje na trgu"
-   ]
-  },
-  "dogecoin": {
-   "about": "Dogecoin se je začel kot šaljiv kovanec in postal ena najbolj trgovanih kriptovalut.",
-   "drivers": [
-    "Pozornost družbenih omrežij",
-    "Razpoloženje na trgu",
-    "Sprejemanje kot plačilno sredstvo"
-   ]
-  },
-  "tron": {
-   "about": "TRON je veriga blokov, ki se široko uporablja za prenose stabilnih kovancev, TRX pa je njen kovanec.",
-   "drivers": [
-    "Dejavnost prenosov stabilnih kovancev",
-    "Provizije omrežja",
-    "Razpoloženje na trgu"
-   ]
-  },
-  "polkadot": {
-   "about": "Polkadot povezuje številne verige blokov, DOT pa je njen kovanec.",
-   "drivers": [
-    "Razvoj omrežja",
-    "Staking (zastavljanje)",
-    "Razpoloženje na trgu"
-   ]
-  },
-  "chainlink": {
-   "about": "Chainlink verigam blokov posreduje podatke iz resničnega sveta, LINK pa je njen kovanec.",
-   "drivers": [
-    "Uporaba s strani drugih aplikacij",
-    "Partnerstva",
-    "Razpoloženje na trgu"
-   ]
-  },
-  "litecoin": {
-   "about": "Litecoin je ena najstarejših kriptovalut, ustvarjena za hitrejša plačila od bitcoina.",
-   "drivers": [
-    "Cena bitcoina",
-    "Sprejemanje kot plačilno sredstvo",
-    "Razpoloženje na trgu"
-   ]
-  },
-  "avalanche": {
-   "about": "Avalanche je hitra platforma veriženja blokov, AVAX pa je njen kovanec.",
-   "drivers": [
-    "Dejavnost aplikacij",
-    "Nadgradnje omrežja",
-    "Razpoloženje na trgu"
-   ]
-  },
-  "sp500": {
-   "about": "S&P 500 spremlja 500 največjih ameriških podjetij in je glavno merilo ameriškega borznega trga.",
-   "drivers": [
-    "Dobički podjetij",
-    "Obrestne mere in inflacija",
-    "Gospodarske in politične novice"
-   ]
-  },
-  "nasdaq": {
-   "about": "Nasdaq Composite spremlja tisoče delnic, ki kotirajo na Nasdaqu, z močno utežjo tehnoloških podjetij.",
-   "drivers": [
-    "Dobički podjetij",
-    "Obrestne mere in inflacija",
-    "Gospodarske in politične novice"
-   ]
-  },
-  "dow-jones": {
-   "about": "Dow Jones Industrial Average spremlja 30 velikih ameriških podjetij.",
-   "drivers": [
-    "Dobički podjetij",
-    "Obrestne mere in inflacija",
-    "Gospodarske in politične novice"
-   ]
-  },
-  "ftse-100": {
-   "about": "FTSE 100 spremlja 100 največjih podjetij, ki kotirajo v Londonu.",
-   "drivers": [
-    "Dobički podjetij",
-    "Obrestne mere in inflacija",
-    "Gospodarske in politične novice"
-   ]
-  },
-  "dax": {
-   "about": "DAX spremlja 40 velikih nemških podjetij, ki kotirajo v Frankfurtu.",
-   "drivers": [
-    "Dobički podjetij",
-    "Obrestne mere in inflacija",
-    "Gospodarske in politične novice"
-   ]
-  },
-  "cac-40": {
-   "about": "CAC 40 spremlja 40 velikih podjetij, ki kotirajo v Parizu.",
-   "drivers": [
-    "Dobički podjetij",
-    "Obrestne mere in inflacija",
-    "Gospodarske in politične novice"
-   ]
-  },
-  "nikkei-225": {
-   "about": "Nikkei 225 spremlja 225 velikih podjetij, ki kotirajo v Tokiu.",
-   "drivers": [
-    "Dobički podjetij",
-    "Obrestne mere in inflacija",
-    "Gospodarske in politične novice"
-   ]
-  },
-  "hang-seng": {
-   "about": "Indeks Hang Seng spremlja največja podjetja, ki kotirajo v Hongkongu.",
-   "drivers": [
-    "Dobički podjetij",
-    "Obrestne mere in inflacija",
-    "Gospodarske in politične novice"
-   ]
-  },
-  "shanghai": {
-   "about": "Shanghai Composite spremlja vse delnice, ki kotirajo na šanghajski borzi.",
-   "drivers": [
-    "Dobički podjetij",
-    "Obrestne mere in inflacija",
-    "Gospodarske in politične novice"
-   ]
-  },
-  "nifty-50": {
-   "about": "Nifty 50 spremlja 50 velikih podjetij na indijski nacionalni borzi (National Stock Exchange).",
-   "drivers": [
-    "Dobički podjetij",
-    "Obrestne mere in inflacija",
-    "Gospodarske in politične novice"
-   ]
-  },
-  "sensex": {
-   "about": "Sensex spremlja 30 velikih podjetij na bombajski borzi (Bombay Stock Exchange).",
-   "drivers": [
-    "Dobički podjetij",
-    "Obrestne mere in inflacija",
-    "Gospodarske in politične novice"
-   ]
-  },
-  "egx30": {
-   "about": "EGX 30 spremlja 30 najaktivnejših podjetij na egiptovski borzi.",
-   "drivers": [
-    "Dobički podjetij",
-    "Obrestne mere in inflacija",
-    "Gospodarske in politične novice"
-   ]
-  },
-  "tasi": {
-   "about": "Indeks Tadawul All Share spremlja vsa podjetja, ki kotirajo na savdski borzi.",
-   "drivers": [
-    "Dobički podjetij",
-    "Obrestne mere in inflacija",
-    "Gospodarske in politične novice"
-   ]
-  },
-  "bist-100": {
-   "about": "BIST 100 spremlja 100 največjih podjetij na borzi Borsa Istanbul.",
-   "drivers": [
-    "Dobički podjetij",
-    "Obrestne mere in inflacija",
-    "Gospodarske in politične novice"
-   ]
-  },
-  "bovespa": {
-   "about": "Bovespa spremlja glavna podjetja na brazilski borzi B3.",
-   "drivers": [
-    "Dobički podjetij",
-    "Obrestne mere in inflacija",
-    "Gospodarske in politične novice"
-   ]
-  },
-  "asx-200": {
-   "about": "ASX 200 spremlja 200 največjih podjetij na avstralski borzi.",
-   "drivers": [
-    "Dobički podjetij",
-    "Obrestne mere in inflacija",
-    "Gospodarske in politične novice"
-   ]
-  },
-  "tsx": {
-   "about": "S&P/TSX Composite spremlja glavna podjetja na torontski borzi.",
-   "drivers": [
-    "Dobički podjetij",
-    "Obrestne mere in inflacija",
-    "Gospodarske in politične novice"
-   ]
-  },
-  "kospi": {
-   "about": "KOSPI spremlja vse navadne delnice na korejski borzi.",
-   "drivers": [
-    "Dobički podjetij",
-    "Obrestne mere in inflacija",
-    "Gospodarske in politične novice"
-   ]
-  },
-  "euro-stoxx-50": {
-   "about": "Euro Stoxx 50 spremlja 50 velikih podjetij evrskega območja.",
-   "drivers": [
-    "Dobički podjetij",
-    "Obrestne mere in inflacija",
-    "Gospodarske in politične novice"
-   ]
+  "content": {
+    "gold": {
+      "about": "Zlato je najbolj razširjena plemenita kovina in tradicionalna hramba vrednosti. Njegova cena je po svetu izražena na trojsko unčo, na številnih lokalnih trgih pa na gram ali tolo, nakit pa se prodaja po karatih od 10K do 24K.",
+      "drivers": [
+        "Obrestne mere in ameriški dolar",
+        "Inflacija ter gospodarska ali politična negotovost",
+        "Nakupi centralnih bank in naložbeno povpraševanje"
+      ],
+      "uses": [
+        "Nakit in darila",
+        "Naložbene palice in kovanci",
+        "Elektronika in zobozdravstvo"
+      ]
+    },
+    "silver": {
+      "about": "Srebro je hkrati plemenita in industrijska kovina. Njegova cena je izražena na trojsko unčo, prodaja pa se kot palice, kovanci in nakit v čistostih, kot so 999, 925 in 800.",
+      "drivers": [
+        "Industrijsko povpraševanje sončnih panelov in elektronike",
+        "Cena zlata in ameriški dolar",
+        "Naložbeno povpraševanje po palicah in kovancih"
+      ],
+      "uses": [
+        "Nakit in srebrnina",
+        "Sončni paneli in elektronika",
+        "Naložbene palice in kovanci"
+      ]
+    },
+    "platinum": {
+      "about": "Platina je redka, gosta plemenita kovina, ki je v mnogih obdobjih po teži vredna več kot zlato. Njena cena je izražena na trojsko unčo.",
+      "drivers": [
+        "Povpraševanje po avtomobilskih katalizatorjih",
+        "Ponudba rudnikov, predvsem iz Južne Afrike in Rusije",
+        "Naložbeno povpraševanje in cena zlata"
+      ],
+      "uses": [
+        "Katalizatorji",
+        "Nakit",
+        "Kemična industrija in vodikova tehnologija"
+      ]
+    },
+    "palladium": {
+      "about": "Paladij je redka plemenita kovina, ki se uporablja predvsem v katalizatorjih bencinskih avtomobilov. Njegova cena je izražena na trojsko unčo.",
+      "drivers": [
+        "Proizvodnja avtomobilov in pravila o izpustih",
+        "Ponudba rudnikov iz Rusije in Južne Afrike",
+        "Zamenjava s platino"
+      ],
+      "uses": [
+        "Katalizatorji",
+        "Elektronika",
+        "Zobozdravstvo in nakit"
+      ]
+    },
+    "copper": {
+      "about": "Baker je referenčna industrijska kovina. Njena cena je izražena na metrično tono in velja za kazalnik zdravja svetovnega gospodarstva.",
+      "drivers": [
+        "Povpraševanje gradbeništva in predelovalne industrije, zlasti na Kitajskem",
+        "Ponudba rudnikov in zaloge",
+        "Ameriški dolar in trgovinska politika"
+      ],
+      "uses": [
+        "Električne napeljave in elektroenergetska omrežja",
+        "Gradbeništvo in vodovodne napeljave",
+        "Električna vozila in obnovljiva energija"
+      ]
+    },
+    "aluminum": {
+      "about": "Aluminij je lahka, široko uporabljena kovina, ki se proizvaja iz boksita z velikimi količinami elektrike. Njena cena je izražena na metrično tono.",
+      "drivers": [
+        "Stroški energije za taljenje",
+        "Povpraševanje avtomobilske industrije, embalaže in gradbeništva",
+        "Proizvodnja na Kitajskem in trgovinske carine"
+      ],
+      "uses": [
+        "Embalaža in pločevinke",
+        "Avtomobili in letala",
+        "Gradbeništvo"
+      ]
+    },
+    "nickel": {
+      "about": "Nikelj je kovina za izdelavo nerjavnega jekla in baterij. Njegova cena je izražena na metrično tono na londonski borzi kovin (London Metal Exchange).",
+      "drivers": [
+        "Povpraševanje po nerjavnem jeklu",
+        "Povpraševanje po baterijah za električna vozila",
+        "Ponudba iz Indonezije in Filipinov"
+      ],
+      "uses": [
+        "Nerjavno jeklo",
+        "Baterije",
+        "Zlitine"
+      ]
+    },
+    "zinc": {
+      "about": "Cink se uporablja predvsem za pocinkanje jekla proti rji. Njegova cena je izražena na metrično tono.",
+      "drivers": [
+        "Povpraševanje jekla in gradbeništva",
+        "Ponudba rudnikov in proizvodnja topilnic",
+        "Cene energije v Evropi in na Kitajskem"
+      ],
+      "uses": [
+        "Pocinkanje jekla",
+        "Medenina in zlitine",
+        "Baterije"
+      ]
+    },
+    "lead": {
+      "about": "Svinec je gosta kovina, ki se uporablja predvsem v akumulatorjih vozil. Njegova cena je izražena na metrično tono.",
+      "drivers": [
+        "Povpraševanje avtomobilske industrije in akumulatorjev",
+        "Ponudba iz recikliranja",
+        "Proizvodnja rudnikov in okoljska pravila"
+      ],
+      "uses": [
+        "Akumulatorji vozil",
+        "Zaščita pred sevanjem",
+        "Kabli in zlitine"
+      ]
+    },
+    "tin": {
+      "about": "Kositer je redka kovina, ki se uporablja predvsem kot spajka v elektroniki. Njegova cena je izražena na metrično tono.",
+      "drivers": [
+        "Povpraševanje elektronike in čipov",
+        "Ponudba rudnikov iz Indonezije, Mjanmara in Peruja",
+        "Zaloge in trgovinska pravila"
+      ],
+      "uses": [
+        "Spajka za elektroniko",
+        "Pločevinke za hrano",
+        "Kemikalije"
+      ]
+    },
+    "cobalt": {
+      "about": "Kobalt je kovina za baterije, ki se koplje predvsem v Demokratični republiki Kongo. Njegova cena je izražena na metrično tono.",
+      "drivers": [
+        "Povpraševanje električnih vozil in baterij",
+        "Ponudba rudnikov v Kongu in izvozna pravila",
+        "Spremembe kemije baterij"
+      ],
+      "uses": [
+        "Baterije",
+        "Superzlitine",
+        "Magneti"
+      ]
+    },
+    "lithium": {
+      "about": "Litijev karbonat je glavna surovina za polnilne baterije. Prikazana cena velja za karbonat baterijske kakovosti na Kitajskem, preračunana v ameriške dolarje na metrično tono.",
+      "drivers": [
+        "Prodaja električnih vozil",
+        "Nova ponudba rudnikov in rafinerij",
+        "Vladna politika o baterijah"
+      ],
+      "uses": [
+        "Baterije za električna vozila",
+        "Telefoni in prenosniki",
+        "Shranjevanje energije"
+      ]
+    },
+    "uranium": {
+      "about": "Uran je gorivo jedrskih elektrarn. Njegova cena je izražena v ameriških dolarjih na funt U3O8.",
+      "drivers": [
+        "Ponovni zagoni jedrskih elektrarn in novi reaktorji",
+        "Proizvodnja rudnikov, predvsem iz Kazahstana in Kanade",
+        "Vladno kopičenje zalog in sankcije"
+      ],
+      "uses": [
+        "Jedrska energija",
+        "Medicinski izotopi"
+      ]
+    },
+    "iron-ore": {
+      "about": "Železova ruda je glavna surovina za jeklo. Prikazana cena velja za 62-odstotno vsebnost železa z dostavo na Kitajsko, na metrično tono.",
+      "drivers": [
+        "Kitajska proizvodnja jekla",
+        "Ponudba iz Avstralije in Brazilije",
+        "Poraba za nepremičnine in infrastrukturo"
+      ],
+      "uses": [
+        "Proizvodnja jekla"
+      ]
+    },
+    "steel": {
+      "about": "Jeklo je zlitina železa, ki se uporablja v skoraj vsaki panogi. Prikazana cena velja za armaturno jeklo na Kitajskem, preračunana v ameriške dolarje na metrično tono.",
+      "drivers": [
+        "Povpraševanje gradbeništva",
+        "Stroški železove rude in koksnega premoga",
+        "Vladne omejitve proizvodnje"
+      ],
+      "uses": [
+        "Zgradbe in mostovi",
+        "Avtomobili in stroji"
+      ]
+    },
+    "steel-hrc": {
+      "about": "Vroče valjana jeklena tuljava je ploščat jeklen izdelek za predelovalno industrijo. Prikazana cena velja za dostavo na ameriškem srednjem zahodu na metrično tono.",
+      "drivers": [
+        "Povpraševanje ZDA iz avtomobilske industrije in gradbeništva",
+        "Uvozne carine in konkurenca",
+        "Stroški surovin in energije"
+      ],
+      "uses": [
+        "Avtomobili in gospodinjski aparati",
+        "Cevi in gradbeništvo"
+      ]
+    },
+    "lumber": {
+      "about": "Terminske pogodbe za les spremljajo ceno mehkega lesa za gradnjo hiš, izraženo na 1.000 desknih čevljev.",
+      "drivers": [
+        "Začetki gradnje stanovanj in hipotekarne obrestne mere",
+        "Proizvodnja žag in gozdni požari",
+        "Trgovinske dajatve med ZDA in Kanado"
+      ],
+      "uses": [
+        "Leseni okviri hiš",
+        "Pohištvo in embalaža"
+      ]
+    },
+    "wti-oil": {
+      "about": "WTI je ameriško merilo za surovo nafto, izraženo na sodček, z dostavo v Cushingu v Oklahomi.",
+      "drivers": [
+        "Odločitve OPEC in ZDA o proizvodnji",
+        "Svetovna gospodarska rast",
+        "Zaloge, geopolitika in ameriški dolar"
+      ],
+      "uses": [
+        "Bencin, dizel in letalsko gorivo",
+        "Plastika in kemikalije"
+      ]
+    },
+    "brent-oil": {
+      "about": "Brent je svetovno merilo za surovo nafto, izraženo na sodček, in določa ceno večine nafte, s katero se trguje zunaj ZDA.",
+      "drivers": [
+        "Odločitve OPEC+ o proizvodnji",
+        "Svetovno povpraševanje, zlasti s Kitajske in Indije",
+        "Konflikti in sankcije v proizvodnih regijah"
+      ],
+      "uses": [
+        "Bencin, dizel in letalsko gorivo",
+        "Plastika in kemikalije"
+      ]
+    },
+    "natural-gas": {
+      "about": "Zemeljski plin je tukaj izražen kot ameriška cena Henry Hub na MMBtu. Uporablja se za ogrevanje, proizvodnjo elektrike in industrijo.",
+      "drivers": [
+        "Vreme in povpraševanje po ogrevanju",
+        "Ravni skladiščenja in proizvodnja",
+        "Izvoz utekočinjenega zemeljskega plina"
+      ],
+      "uses": [
+        "Proizvodnja elektrike",
+        "Ogrevanje in kuhanje v domovih",
+        "Gnojila in kemikalije"
+      ]
+    },
+    "gasoline": {
+      "about": "Terminske pogodbe za bencin spremljajo veleprodajne cene bencina v ameriških dolarjih na galono.",
+      "drivers": [
+        "Cena surove nafte",
+        "Proizvodnja rafinerij in vozna sezona",
+        "Zaloge in predpisi"
+      ],
+      "uses": [
+        "Gorivo za avtomobile"
+      ]
+    },
+    "heating-oil": {
+      "about": "Terminske pogodbe za kurilno olje spremljajo veleprodajne cene dizla in kurilnega goriva v ameriških dolarjih na galono.",
+      "drivers": [
+        "Cena surove nafte",
+        "Zimsko vreme",
+        "Povpraševanje po dizlu tovornjakov in industrije"
+      ],
+      "uses": [
+        "Ogrevanje domov",
+        "Dizelsko gorivo"
+      ]
+    },
+    "wheat": {
+      "about": "Pšenica je eno glavnih svetovnih žit za hrano. Cena je izražena na bušel na čikaški borzi.",
+      "drivers": [
+        "Vreme v glavnih pridelovalnih regijah",
+        "Izvoz iz Rusije, Ukrajine, ZDA in EU",
+        "Zaloge, cene energije in ameriški dolar"
+      ],
+      "uses": [
+        "Kruh, testenine in moka",
+        "Živalska krma"
+      ]
+    },
+    "corn": {
+      "about": "Koruza je pomembno žito za hrano in krmo ter vir etanola. Cena je izražena na bušel na čikaški borzi.",
+      "drivers": [
+        "Žetve v ZDA in Braziliji",
+        "Povpraševanje po etanolu in živalski krmi",
+        "Vreme in izvoz"
+      ],
+      "uses": [
+        "Živalska krma",
+        "Gorivo etanol",
+        "Hrana in sirupi"
+      ]
+    },
+    "soybeans": {
+      "about": "Soja se predeluje v olje in moko. Cena je izražena na bušel na čikaški borzi.",
+      "drivers": [
+        "Pridelki v ZDA, Braziliji in Argentini",
+        "Kitajsko uvozno povpraševanje",
+        "Politika biogoriv"
+      ],
+      "uses": [
+        "Jedilno olje",
+        "Živalska krma",
+        "Biodizel"
+      ]
+    },
+    "rice": {
+      "about": "Surovi riž je osnovno živilo za milijarde ljudi. Cena je izražena na stot (hundredweight) na čikaški borzi.",
+      "drivers": [
+        "Monsun in razmere žetve v Aziji",
+        "Izvozna pravila Indije, Tajske in Vietnama",
+        "Zaloge in cene hrane"
+      ],
+      "uses": [
+        "Hrana"
+      ]
+    },
+    "sugar": {
+      "about": "Terminske pogodbe za surovi sladkor spremljajo svetovno ceno sladkorja, izraženo v ameriških dolarjih na funt.",
+      "drivers": [
+        "Žetve sladkornega trsa v Braziliji in Indiji",
+        "Povpraševanje po etanolu v Braziliji",
+        "Vreme in valute"
+      ],
+      "uses": [
+        "Hrana in pijače",
+        "Etanol"
+      ]
+    },
+    "coffee": {
+      "about": "Terminske pogodbe za kavo arabica spremljajo svetovno ceno kavnih zrn, izraženo v ameriških dolarjih na funt.",
+      "drivers": [
+        "Vreme v Braziliji in Kolumbiji",
+        "Zaloge in izvoz",
+        "Valute in povpraševanje"
+      ],
+      "uses": [
+        "Kavni napitki"
+      ]
+    },
+    "cocoa": {
+      "about": "Terminske pogodbe za kakav spremljajo ceno kakavovih zrn, izraženo v ameriških dolarjih na metrično tono.",
+      "drivers": [
+        "Žetve v Slonokoščeni obali in Gani",
+        "Bolezni in vreme",
+        "Povpraševanje po čokoladi"
+      ],
+      "uses": [
+        "Čokolada in slaščice",
+        "Kozmetika"
+      ]
+    },
+    "cotton": {
+      "about": "Terminske pogodbe za bombaž spremljajo svetovno ceno surovega bombaža, izraženo v ameriških dolarjih na funt.",
+      "drivers": [
+        "Vreme v ZDA, Indiji in na Kitajskem",
+        "Povpraševanje tekstilne industrije",
+        "Cene nafte in valute"
+      ],
+      "uses": [
+        "Oblačila in tekstil"
+      ]
+    },
+    "bitcoin": {
+      "about": "Bitcoin je prva in največja kriptovaluta. Trguje se ves čas na borzah, njena ponudba pa je omejena na 21 milijonov kovancev.",
+      "drivers": [
+        "Povpraševanje vlagateljev in prilivi v ETF",
+        "Obrestne mere in nagnjenost k tveganju",
+        "Regulacija in novice"
+      ]
+    },
+    "ethereum": {
+      "about": "Ethereum je veriga blokov za pametne pogodbe in aplikacije, njegov kovanec ether pa je druga največja kriptovaluta.",
+      "drivers": [
+        "Uporaba aplikacij Ethereum",
+        "Nadgradnje omrežja in provizije",
+        "Razpoloženje na trgu"
+      ]
+    },
+    "bnb": {
+      "about": "BNB je kovanec verige BNB Chain in ekosistema borze Binance.",
+      "drivers": [
+        "Dejavnost borze in provizije",
+        "Sežigi žetonov",
+        "Regulacija"
+      ]
+    },
+    "xrp": {
+      "about": "XRP je kriptovaluta za hitra mednarodna plačila v omrežju XRP Ledger.",
+      "drivers": [
+        "Sodne in regulativne novice",
+        "Partnerstva z bankami in plačilnimi ponudniki",
+        "Razpoloženje na trgu"
+      ]
+    },
+    "solana": {
+      "about": "Solana je hitra veriga blokov za aplikacije in plačila, SOL pa je njen kovanec.",
+      "drivers": [
+        "Dejavnost aplikacij in žetonov",
+        "Zanesljivost omrežja",
+        "Razpoloženje na trgu"
+      ]
+    },
+    "cardano": {
+      "about": "Cardano je veriga blokov z dokazom o deležu (proof-of-stake), ADA pa je njen kovanec.",
+      "drivers": [
+        "Napredek razvoja",
+        "Staking (zastavljanje)",
+        "Razpoloženje na trgu"
+      ]
+    },
+    "dogecoin": {
+      "about": "Dogecoin se je začel kot šaljiv kovanec in postal ena najbolj trgovanih kriptovalut.",
+      "drivers": [
+        "Pozornost družbenih omrežij",
+        "Razpoloženje na trgu",
+        "Sprejemanje kot plačilno sredstvo"
+      ]
+    },
+    "tron": {
+      "about": "TRON je veriga blokov, ki se široko uporablja za prenose stabilnih kovancev, TRX pa je njen kovanec.",
+      "drivers": [
+        "Dejavnost prenosov stabilnih kovancev",
+        "Provizije omrežja",
+        "Razpoloženje na trgu"
+      ]
+    },
+    "polkadot": {
+      "about": "Polkadot povezuje številne verige blokov, DOT pa je njen kovanec.",
+      "drivers": [
+        "Razvoj omrežja",
+        "Staking (zastavljanje)",
+        "Razpoloženje na trgu"
+      ]
+    },
+    "chainlink": {
+      "about": "Chainlink verigam blokov posreduje podatke iz resničnega sveta, LINK pa je njen kovanec.",
+      "drivers": [
+        "Uporaba s strani drugih aplikacij",
+        "Partnerstva",
+        "Razpoloženje na trgu"
+      ]
+    },
+    "litecoin": {
+      "about": "Litecoin je ena najstarejših kriptovalut, ustvarjena za hitrejša plačila od bitcoina.",
+      "drivers": [
+        "Cena bitcoina",
+        "Sprejemanje kot plačilno sredstvo",
+        "Razpoloženje na trgu"
+      ]
+    },
+    "avalanche": {
+      "about": "Avalanche je hitra platforma veriženja blokov, AVAX pa je njen kovanec.",
+      "drivers": [
+        "Dejavnost aplikacij",
+        "Nadgradnje omrežja",
+        "Razpoloženje na trgu"
+      ]
+    },
+    "sp500": {
+      "about": "S&P 500 spremlja 500 največjih ameriških podjetij in je glavno merilo ameriškega borznega trga.",
+      "drivers": [
+        "Dobički podjetij",
+        "Obrestne mere in inflacija",
+        "Gospodarske in politične novice"
+      ]
+    },
+    "nasdaq": {
+      "about": "Nasdaq Composite spremlja tisoče delnic, ki kotirajo na Nasdaqu, z močno utežjo tehnoloških podjetij.",
+      "drivers": [
+        "Dobički podjetij",
+        "Obrestne mere in inflacija",
+        "Gospodarske in politične novice"
+      ]
+    },
+    "dow-jones": {
+      "about": "Dow Jones Industrial Average spremlja 30 velikih ameriških podjetij.",
+      "drivers": [
+        "Dobički podjetij",
+        "Obrestne mere in inflacija",
+        "Gospodarske in politične novice"
+      ]
+    },
+    "ftse-100": {
+      "about": "FTSE 100 spremlja 100 največjih podjetij, ki kotirajo v Londonu.",
+      "drivers": [
+        "Dobički podjetij",
+        "Obrestne mere in inflacija",
+        "Gospodarske in politične novice"
+      ]
+    },
+    "dax": {
+      "about": "DAX spremlja 40 velikih nemških podjetij, ki kotirajo v Frankfurtu.",
+      "drivers": [
+        "Dobički podjetij",
+        "Obrestne mere in inflacija",
+        "Gospodarske in politične novice"
+      ]
+    },
+    "cac-40": {
+      "about": "CAC 40 spremlja 40 velikih podjetij, ki kotirajo v Parizu.",
+      "drivers": [
+        "Dobički podjetij",
+        "Obrestne mere in inflacija",
+        "Gospodarske in politične novice"
+      ]
+    },
+    "nikkei-225": {
+      "about": "Nikkei 225 spremlja 225 velikih podjetij, ki kotirajo v Tokiu.",
+      "drivers": [
+        "Dobički podjetij",
+        "Obrestne mere in inflacija",
+        "Gospodarske in politične novice"
+      ]
+    },
+    "hang-seng": {
+      "about": "Indeks Hang Seng spremlja največja podjetja, ki kotirajo v Hongkongu.",
+      "drivers": [
+        "Dobički podjetij",
+        "Obrestne mere in inflacija",
+        "Gospodarske in politične novice"
+      ]
+    },
+    "shanghai": {
+      "about": "Shanghai Composite spremlja vse delnice, ki kotirajo na šanghajski borzi.",
+      "drivers": [
+        "Dobički podjetij",
+        "Obrestne mere in inflacija",
+        "Gospodarske in politične novice"
+      ]
+    },
+    "nifty-50": {
+      "about": "Nifty 50 spremlja 50 velikih podjetij na indijski nacionalni borzi (National Stock Exchange).",
+      "drivers": [
+        "Dobički podjetij",
+        "Obrestne mere in inflacija",
+        "Gospodarske in politične novice"
+      ]
+    },
+    "sensex": {
+      "about": "Sensex spremlja 30 velikih podjetij na bombajski borzi (Bombay Stock Exchange).",
+      "drivers": [
+        "Dobički podjetij",
+        "Obrestne mere in inflacija",
+        "Gospodarske in politične novice"
+      ]
+    },
+    "egx30": {
+      "about": "EGX 30 spremlja 30 najaktivnejših podjetij na egiptovski borzi.",
+      "drivers": [
+        "Dobički podjetij",
+        "Obrestne mere in inflacija",
+        "Gospodarske in politične novice"
+      ]
+    },
+    "tasi": {
+      "about": "Indeks Tadawul All Share spremlja vsa podjetja, ki kotirajo na savdski borzi.",
+      "drivers": [
+        "Dobički podjetij",
+        "Obrestne mere in inflacija",
+        "Gospodarske in politične novice"
+      ]
+    },
+    "bist-100": {
+      "about": "BIST 100 spremlja 100 največjih podjetij na borzi Borsa Istanbul.",
+      "drivers": [
+        "Dobički podjetij",
+        "Obrestne mere in inflacija",
+        "Gospodarske in politične novice"
+      ]
+    },
+    "bovespa": {
+      "about": "Bovespa spremlja glavna podjetja na brazilski borzi B3.",
+      "drivers": [
+        "Dobički podjetij",
+        "Obrestne mere in inflacija",
+        "Gospodarske in politične novice"
+      ]
+    },
+    "asx-200": {
+      "about": "ASX 200 spremlja 200 največjih podjetij na avstralski borzi.",
+      "drivers": [
+        "Dobički podjetij",
+        "Obrestne mere in inflacija",
+        "Gospodarske in politične novice"
+      ]
+    },
+    "tsx": {
+      "about": "S&P/TSX Composite spremlja glavna podjetja na torontski borzi.",
+      "drivers": [
+        "Dobički podjetij",
+        "Obrestne mere in inflacija",
+        "Gospodarske in politične novice"
+      ]
+    },
+    "kospi": {
+      "about": "KOSPI spremlja vse navadne delnice na korejski borzi.",
+      "drivers": [
+        "Dobički podjetij",
+        "Obrestne mere in inflacija",
+        "Gospodarske in politične novice"
+      ]
+    },
+    "euro-stoxx-50": {
+      "about": "Euro Stoxx 50 spremlja 50 velikih podjetij evrskega območja.",
+      "drivers": [
+        "Dobički podjetij",
+        "Obrestne mere in inflacija",
+        "Gospodarske in politične novice"
+      ]
+    }
   }
- }
 }

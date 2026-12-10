@@ -1,1316 +1,1333 @@
 {
- "ui": {
-  "today": "şu gün",
-  "updated": "Täzelendi {t}",
-  "updated_label": "Täzelendi",
-  "delayed": "Gijikdirilen",
-  "per": "{u} başyna",
-  "u_gram": "gram",
-  "u_ounce": "unsiýa",
-  "u_kilo": "kilogram",
-  "u_tola": "tola",
-  "u_g10": "10 gram",
-  "u_ton": "metrik tonna",
-  "u_barrel": "barrel",
-  "u_mmbtu": "MMBtu",
-  "u_gallon": "gallon",
-  "u_bushel": "buşel",
-  "u_lb": "funt",
-  "u_cwt": "100 funt",
-  "u_coin": "teňňe",
-  "u_point": "bal",
-  "global_vs_local": "Global we ýerli baha",
-  "global_price": "Global baha",
-  "local_price": "Ýerli baha",
-  "benchmark_reference": "Global görkeziji (lomaý) — salgylanma üçin öwrülen",
-  "local_estimate": "Ýerli çaklama",
-  "est_retail": "Ussatlyk haky goşulan çaklanylýan bölek satuw bahasy",
-  "est_note": "Diňe çaklama. Dükanlar salgytlarda, ussatlyk haklarynda we goşmaçalarda tapawutlanýar.",
-  "karat_title": "{a} karat boýunça",
-  "karat": "Karat",
-  "purity": "Arassalyk",
-  "price": "Baha",
-  "currencies_title": "{a} bahasy beýleki walýutalarda",
-  "col_ounce": "Unsiýa başyna",
-  "col_gram": "Gram başyna",
-  "col_24h": "24 sagat",
-  "col_7d": "7 gün",
-  "markets_title": "Metallar, energiýa, oba hojalygy we kripto",
-  "markets_sub": "{cur} bilen janly bahalar",
-  "list_title": "{country} ýurdunda metallaryň, energiýanyň, harytlaryň we kriptowalýutanyň bahalary",
-  "list_desc": "{cur} bilen altyn, kümüş, platina, mis, nebit, gaz, bugdaý, kofe, birža indeksleri, Bitcoin we başga-da köp zadyň janly bahalary.",
-  "alerts_title": "Baha duýduryşlary",
-  "alerts_desc": "Baha maksadyňyza ýetende telefonyňyza ýa-da elektron poçtaňyza habar beriň.",
-  "alerts_cta": "Duýduryş döret",
-  "search_ph": "Gözleg, mysal: {country} ýurdunda {a} bahasy…",
-  "search_btn": "Gözleg",
-  "search_country": "Gözleg Ýurt",
-  "r1d": "1D",
-  "r1w": "1W",
-  "r1m": "1M",
-  "r1y": "1Y",
-  "r5y": "5Y",
-  "rall": "Hemmesi",
-  "geo_ask": "{country} üçin bahalary {cur} bilen görkezilsinmi?",
-  "geo_yes": "Hawa, çalşyr",
-  "geo_no": "Ýok, sag boluň",
-  "footer_note": "Bahalar görkezme häsiýetli bolup, gijikdirilen bolup biler. Maýa goýum maslahaty däldir.",
-  "about": "Hakda",
-  "privacy": "Gizlinlik syýasaty",
-  "contact": "Habarlaşmak",
-  "theme": "Tema",
-  "language": "Dil",
-  "country": "Ýurt",
-  "faq_title": "Köp soralýan soraglar",
-  "q1": "Şu gün {country} ýurdunda {a} bahasy näçe?",
-  "a1": "Şu gün {country} ýurdunda {a} bahasy her {u} üçin {p} {cur}. Bu iň soňky walýuta kursy boýunça öwrülen global spot bahasy bolup, her birnäçe minutda täzelenýär.",
-  "a1_bench": "{country} üçin görkezilýän {a} bahasy iň soňky walýuta hümmeti bilen öwrülen global lomaý bençmarkdyr: her {u} üçin {p} {cur}. Bu diňe salgylanma san bolup, ýerinde kesgitlenýän ýerli bölek satuw bahasy däldir.",
-  "a1_local": "{a} bahasy {country}-de häzirki wagtda her {u} üçin {p} {cur}. Bu resmi ýerli bahalar maglumatlaryndan tassyklanan ýerli bahadyr; salgylanma üçin öwrülen global bençmark bu sahypada aýratyn görkezilýär.",
-  "q2": "Näme üçin ýerli baha global bahadan tapawutlanýar?",
-  "a2": "Dükanlar global spot bahasynyň üstüne ussatlyk hakyny, salgytlary, import pajlaryny we satyjynyň goşmaçasyny goşýar, şonuň üçin {country} ýurdundaky bölek baha adatça ýokary bolýar.",
-  "q3": "Baha näçe ýygylykda täzelenýär?",
-  "a3": "Janly bazar bahalary her birnäçe minutda täzelenýär. Janly akymy bolmadyk bahalar el bilen täzelenýär we iň soňky täzeleniş wagtyny görkezýär.",
-  "title": "{country} ýurdunda şu gün {a} bahasy | her {u} {cur} bilen",
-  "desc": "{country} ýurdunda {cur} bilen janly {a} bahasy: gram, unsiýa we kilogram başyna, baha grafigi we global bilen ýerli bahanyň deňeşdirmesi. Her birnäçe minutda täzelenýär.",
-  "title_idx": "Şu gün {a} indeksi | janly görkeziji we grafik",
-  "desc_idx": "Janly {a} indeks görkezijisi, gündelik üýtgeşme we baha grafigi. Her birnäçe minutda täzelenýär.",
-  "history_note": "Taryh gündelik ýapylyş bahalaryndan düzülýär.",
-  "unit_label": "Birlik",
-  "sample_note": "Mysal maglumatlar",
-  "nav_all": "Bazarlar",
-  "nav_rates": "Walýutalar",
-  "nav_calc": "Hasaplaýjylar",
-  "cat_precious": "Gymmat bahaly metallar",
-  "cat_industrial": "Senagat metallary",
-  "cat_energy": "Energiýa",
-  "cat_agri": "Oba hojalygy",
-  "cat_index": "Birža indeksleri",
-  "cat_crypto": "Kripto",
-  "bars_title": "{a} külçeleri we teňňeleri: {cur} bilen satyn alyş we satyş bahasy",
-  "bar_size": "Ölçegi",
-  "bar_buy": "Satyjydan satyn almak",
-  "bar_sell": "Satyja satmak",
-  "bar_prem": "Spot bahasynyň üstüne goşmaça",
-  "bars_note": "Global baha we adaty goşmaça esasynda satyjylaryň adaty bahalary. Hakyky bahalar dükan we gün boýunça tapawutlanýar.",
-  "used_title": "Ulanylan we döwük {a}: {cur} bilen gram başyna yza satyn alyş bahasy",
-  "used_note": "Ulanylan şaý-sepler adatça täze bahadan aşak yza satyn alynýar. Bular adaty çaklamalardyr.",
-  "used_col": "Gram başyna yza satyn alyş",
-  "rates_title": "{cur} garşy walýuta kurslary",
-  "rates_sub": "Orta bazar kurslary, her sagatda täzelenýär",
-  "rates_desc": "Dünýäniň esasy walýutalarynyň {cur} garşy janly kurslary we walýuta öwrüjisi.",
-  "curr_title": "Janly walýuta kurslary — ähli 166 walýuta USD garşy",
-  "curr_desc": "ABŞ dollaryna garşy ähli 166 walýutanyň janly kurslary we walýuta öwrüjisi.",
-  "mg_add": "Add a holding",
-  "mg_asset": "Metal",
-  "mg_bar": "bar",
-  "mg_buy_cur": "Purchase currency",
-  "mg_buy_date": "Purchase date (optional)",
-  "mg_buy_price": "Purchase price (optional)",
-  "mg_cancel": "Cancel",
-  "mg_cost_unknown": "No purchase price recorded",
-  "mg_delete": "Delete",
-  "mg_desc": "Track your gold, silver, platinum and palladium holdings at live prices: total value, purchase cost and gain or loss. Stored only on your device — no account, nothing uploaded.",
-  "mg_display_cur": "Show values in",
-  "mg_edit": "Edit",
-  "mg_empty": "No holdings yet. Add your first piece of gold or silver above to see what it is worth today.",
-  "mg_export": "Export",
-  "mg_gain": "Gain / loss",
-  "mg_holdings": "Your holdings",
-  "mg_import": "Import",
-  "mg_import_err": "That file could not be read as a My Gold export.",
-  "mg_karat": "Karat",
-  "mg_label": "Label (optional)",
-  "mg_label_ph": "e.g. Grandma's bracelet",
-  "mg_melt_note": "Values use the live melt (spot) price, before dealer premiums, making charges and taxes.",
-  "mg_nav": "My Gold",
-  "mg_partial": "Some prices are unavailable, so the total covers {n} of {m} holdings.",
-  "mg_preset": "Coin / bar",
-  "mg_preset_custom": "Custom weight",
-  "mg_prices_link": "See today's shop prices for your country",
-  "mg_privacy": "Private by design: your holdings are stored only in this browser on this device. Nothing is sent to our servers and there is no account.",
-  "mg_ratio": "Gold : silver value ratio",
-  "mg_save": "Save holding",
-  "mg_tag": "What is your gold worth today? Add the pieces you own and see their live value, what you paid, and your gain or loss — updated every minute.",
-  "mg_title": "My Gold — Live Value of Your Gold & Silver Holdings",
-  "mg_total_cost": "Purchase cost",
-  "mg_total_value": "Total value",
-  "mg_unavailable": "Price unavailable",
-  "mg_unit_g": "grams",
-  "mg_unit_oz": "troy ounces",
-  "mg_weight": "Weight",
-  "rates_page_title": "{country} ýurdunda walýuta kurslary we öwrüji",
-  "conv_title": "Walýuta öwrüjisi",
-  "conv_amount": "Mukdar",
-  "conv_from": "Haýsydan",
-  "conv_to": "Haýsa",
-  "conv_result": "{amount} {from} = {value} {to}",
-  "calc_page_title": "{country} ýurdunda altyn hasaplaýjysy we zekat hasaplaýjysy",
-  "calc_page_desc": "{cur} bilen altynyňyzyň agramy we karaty boýunça gymmatyny hasaplaň we şu günki bahalar bilen altyn we kümüş üçin zekaty barlaň.",
-  "calc_title": "Altyn gymmaty hasaplaýjysy",
-  "calc_weight": "Agram",
-  "calc_unit": "Birlik",
-  "calc_karat": "Karat",
-  "calc_value": "Çaklanylýan gymmaty",
-  "calc_note": "Global baha esasynda. Dükanlar ulanylan altyn üçin mundan az töleýär.",
-  "zakat_title": "Altyn we kümüş üçin zekat",
-  "zakat_nisab_gold": "Altyn nisaby (85 gram)",
-  "zakat_nisab_silver": "Kümüş nisaby (595 gram)",
-  "zakat_gold_g": "Altynyňyz, gramda (24K deňi)",
-  "zakat_silver_g": "Kümşüňiz, gramda",
-  "zakat_due": "Tölenmeli zekat (2.5%)",
-  "zakat_note": "Zekat nisabdan ýokary bolup, bir kamer ýyly saklanan baýlyk üçin tölenýär. Bu gollanma, öz ýagdaýyňyz barada alymdan soraň.",
-  "zakat_below": "Nisabdan aşak: bu mukdar üçin zekat tölenmeli däl.",
-  "related_title": "Meşhur gözlegler",
-  "retail_basis": "{n} ýerli çeşme esasynda, {d} senesinde barlanyldy.",
-  "u_share": "paý",
-  "u_rate": "kurs",
-  "u_mbf": "1,000 tagta fut",
-  "cat_stock": "Paýnamalar",
-  "cat_forex": "Walýuta jübütleri",
-  "cat_construction": "Gurluşyk materiallary",
-  "perf_title": "Görkezijiler",
-  "p_7d": "1 hepde",
-  "p_30d": "1 aý",
-  "p_90d": "3 aý",
-  "p_ytd": "Ýyl başyndan bäri",
-  "p_1y": "1 ýyl",
-  "p_5y": "5 ýyl",
-  "range52": "52 hepdelik aralyk",
-  "ath": "Maglumatlarymyzdaky iň ýokary",
-  "atl": "Maglumatlarymyzdaky iň pes",
-  "since": "{d} senesinden bäri taryh",
-  "about_title": "{a} hakda",
-  "drivers_title": "Bahany näme herekete getirýär",
-  "uses_title": "Näme üçin ulanylýar",
-  "source_note": "Çeşme: {s}. Bahalar görkezme häsiýetli bolup, gijikdirilen bolup biler.",
-  "about_stock": "{a} paýnamalary {c} bilen bahalanýar. Sahypa iň soňky gijikdirilen bahany, şu günki we uzak döwürlerdäki üýtgeşmäni we şol bahanyň beýleki walýutalara öwrülen görnüşini görkezýär.",
-  "about_forex": "{a} birinji walýutanyň bir birliginiň ikinji walýutanyň näçesini satyn alýandygyny görkezýär. Kurslar göterim derejelerine, inflýasiýa, söwda we iki ýurduň ykdysady habarlaryna görä üýtgeýär.",
-  "about_crypto": "{a} kriptowalýutadyr. Onuň bahasy gije-gündiz biržalarda söwda bilen kesgitlenýär we çalt üýtgäp bilýär. Sahypa janly bahany, dürli döwürlerdäki üýtgeşmäni we beýleki walýutalardaky bahany görkezýär.",
-  "about_commodity": "{a} söwda edilýän harytdyr. Onuň bahasy üpjünçilige, islege, howa şertlerine, walýutalara we habarlara baglydyr. Sahypa iň soňky bahany, dürli döwürlerdäki üýtgeşmäni we beýleki walýutalardaky bahany görkezýär.",
-  "about_index": "{a} paýnamalar toplumynyň nähili işleýändigini ölçýär. Görkeziji indeks ballarynda bolup, ony düzýän kompaniýalaryň paýnamalarynyň bahalary bilen üýtgeýär.",
-  "tail_list_title": "Paýnamalar, kripto, walýuta jübütleri we başga harytlar",
-  "tail_list_desc": "Global paýnamalaryň, has köp kriptowalýutalaryň, walýuta jübütleriniň we goşmaça harytlaryň grafikler we görkezijiler bilen janly bahalary.",
-  "tail_title": "Şu gün {a} bahasy | janly görkeziji we grafik",
-  "tail_desc": "Grafik we 1 hepde, 1 aý, 1 ýyl we has köp döwürlerdäki görkezijiler bilen janly {a} bahasy. Her birnäçe minutda täzelenýär.",
-  "nav_dev": "Programmistler",
-  "nav_compare": "Deňeşdir",
-  "terms": "Ulanmak şertleri",
-  "disclaimer": "Jogapkärçilikden ýüz öwürme",
-  "cookies": "Cookie syýasaty",
-  "developers": "Programmistler üçin API",
-  "alert_title": "Baha duýduryşy al",
-  "alert_email": "Elektron poçtaňyz",
-  "alert_target": "Maksat baha ({cur})",
-  "alert_above": "Ýokary galanda",
-  "alert_below": "Aşak düşende",
-  "alert_dir": "Ugry",
-  "alert_submit": "Duýduryş döret",
-  "alert_ok": "Duýduryş saklanyldy. Baha maksadyňyzdan geçende size bir gezek elektron poçta ibereris.",
-  "alert_err": "Duýduryş saklanyp bilinmedi. Poçtany we bahany barlap, täzeden synanyşyň.",
-  "alert_privacy": "Poçtaňyzy diňe şu duýduryşy ibermek üçin ulanýarys.",
-  "contact_title": "Bize habar iberiň",
-  "contact_name": "Adyňyz",
-  "contact_email": "Elektron poçtaňyz",
-  "contact_msg": "Habar",
-  "contact_send": "Iber",
-  "contact_ok": "Sag boluň. Habaryňyz iberildi.",
-  "contact_err": "Habar iberilip bilinmedi. Soňrak täzeden synanyşyň.",
-  "dev_title": "Mugt baha API",
-  "dev_desc": "Bahalamyzy öz programmaňyzda ýa-da web sahypaňyzda ulanyň. Mugt açarlar aýda 150 soraga rugsat berýär. Sahypany çeşme hökmünde görkeziň.",
-  "dev_endpoints": "Endpointler",
-  "dev_request": "Mugt API açary al",
-  "dev_email": "Elektron poçtaňyz",
-  "dev_purpose": "Näme gurarsyňyz?",
-  "dev_get": "Açar al",
-  "dev_key": "API açaryňyz (häzir saklaň, ol diňe bir gezek görkezilýär)",
-  "dev_err": "Açar döredilip bilinmedi. Poçtany barlap, täzeden synanyşyň.",
-  "dev_usage": "Açary x-api-key headerinde iberiň.",
-  "cmp_title": "Iki aktiwi deňeşdir",
-  "cmp_a": "Birinji aktiw",
-  "cmp_b": "Ikinji aktiw",
-  "cmp_ratio": "Gatnaşyk (birinji ikinjine bölünen)",
-  "cmp_now": "Häzir",
-  "cmp_desc": "Islendik iki aktiwi deňeşdiriň: wagtyň geçmegi bilen olaryň arasyndaky gatnaşyk, mysal üçin altyn bilen kümşüň gatnaşygy.",
-  "cmp_page_title": "{country} ýurdunda bahalary we gatnaşyklary deňeşdir",
-  "roi_title": "Peýda hasaplaýjysy",
-  "roi_buy": "Satyn alyş bahasy",
-  "roi_amount": "Mukdar",
-  "roi_now": "Häzirki baha",
-  "roi_profit": "Peýda ýa-da zyýan",
-  "roi_pct": "Girdeji",
-  "units_title": "Birlik öwrüjisi",
-  "units_value": "Gymmat",
-  "units_from": "Haýsydan",
-  "units_to": "Haýsa",
-  "calc_tools_desc": "Altyn gymmaty, zekat, peýda we birlikler üçin hasaplaýjylar.",
-  "nav_costs": "Çykdajylar",
-  "costs_title": "{country} ýurdunda ýaşaýyş gymmaty: ýangyç, elektrik we Big Mac bahalary",
-  "costs_desc": "{country} ýurdunda iň soňky ýangyç bahalary, öý elektrik tarifi we Big Mac bahasy, {cur} bilen, çeşmeleri bilen.",
-  "fuel_h": "Ýangyç bahalary",
-  "petrol95": "Benzin (95 oktan)",
-  "diesel": "Dizel",
-  "lpg": "LPG (awtogaz)",
-  "per_litre": "litr başyna",
-  "elec_h": "Öý elektriki",
-  "elec_note": "Ähli salgytlar bilen ortaça öý bahasy, her kWt üçin",
-  "water_h": "Öý suwy",
-  "per_m3": "her kub metr (m³)",
-  "water_note": "Her kub metr üçin çap edilen ýaşaýyş tarifi; esas (blok, lagym, salgytlar) çeşme setirinde atlandyrylýar",
-  "cs_water_q": "{country} ýurdunda öý suwy näçä durýar?",
-  "cs_water_a": "{country} ýurdundaky hojalyklar çap edilen ýaşaýyş tarifi boýunça her kub metr üçin {water} töleýärler ({period}; çeşme: {src}).",
-  "lpg_cyl_h": "Nahak bişirmek üçin suwuklandyrylan gaz balony",
-  "per_cylinder": "her {kg} kg balon",
-  "lpg_cyl_note": "Görkezilen ölçegdäki bir doldurma balonynyň çap edilen bahasy; girew we eltip bermek goşmaça bolup biler",
-  "cs_lpgcyl_q": "{country} ýurdunda suwuklandyrylan gaz balony näçä durýar?",
-  "cs_lpgcyl_a": "{country} ýurdunda {kg} kg suwuklandyrylan gaz balony çap edilen bahada {price} durýar ({period}; çeşme: {src}).",
-  "per_kwh": "her kWt",
-  "bigmac_h": "Big Mac bahasy",
-  "bigmac_note": "{country} ýurdunda bir Big Mac, ýaşaýyş gymmatyny deňeşdirmegiň ýönekeý usuly",
-  "costs_asof": "{date} senesine degişli maglumatlar",
-  "costs_source": "Çeşme: {src}",
-  "costs_note": "Bu sanlar haýal üýtgeýär, her birnäçe aýda täzelenýär we diňe neşir edilen çeşme bar ýerinde görkezilýär.",
-  "u_sheet": "list",
-  "u_m3": "kub metr",
-  "nav_coins": "Teňňeler we birlikler",
-  "coins_title": "{country} ýurdunda altyn teňňeler we birlikler: altyn düzüminiň gymmaty",
-  "coins_desc": "{country} ýurdunda meşhur teňňeleriň we ýerli altyn birlikleriniň janly altyn bahasy esasynda altyn düzüminiň gymmaty, {cur} bilen.",
-  "coin_weight": "Agram",
-  "coin_fine": "Arassalygy",
-  "coin_pure": "Arassa altyn",
-  "coin_value": "Altyn gymmaty",
-  "coins_note": "Diňe altyn düzümi, janly spot bahasy boýunça. Satyjy bahalary goşmaçalary, ussatlyk hakyny we salgytlary goşýar, şonuň üçin olar ýokary bolýar.",
-  "wl_title": "Gözegçilik sanawy",
-  "wl_add": "Gözegçilik sanawyna goş",
-  "wl_remove": "Gözegçilik sanawyndan aýyr",
-  "wl_empty": "Siz entek hiç bir aktiwi yzarlamaýarsyňyz. Islendik baha sahypasyny açyň we ony şu ýere goşmak üçin ýyldyzy basyň.",
-  "pwa_install": "Radar Price gur",
-  "pwa_install_line": "Has çalt girmek üçin programmany baş ekranyňyza goşuň.",
-  "dismiss": "Ret et",
-  "app_title": "Programmany al",
-  "app_sub": "Janly bahalar, duýduryşlar we grafikler — göni baş ekranyňyzda.",
-  "app_ios_steps": "Safari-de Paýlaş ikonasyny basyň, soňra «Baş ekrana goş» saýlaň.",
-  "app_android_steps": "Brauzer menýusynda (⋮) «Programmany gur» ýa-da «Baş ekrana goş» basyň.",
-  "push_btn": "Maňa habar ber",
-  "push_note": "Baha maksadyňyzdan geçende bu enjama bir habarnama ibereris. Hasap ýa-da elektron poçta gerek däl.",
-  "push_saved": "Duýduryş saklanyldy. Baha maksadyňyzdan geçende bu enjamy bir gezek habardar ederis.",
-  "push_err": "Duýduryş saklanyp bilinmedi. Bahany barlaň we gaýtadan synanyşyň.",
-  "push_denied": "Habarnamalar petiklenen. Brauzer sazlamalaryňyzda bu saýt üçin habarnamalara rugsat beriň, soňra gaýtadan synanyşyň.",
-  "push_unsupported": "Bu brauzer enjam habarnamalaryny goldamaýar.",
-  "push_mine": "Enjamyňyzyň duýduryşlary",
-  "push_del": "Duýduryşy poz",
-  "push_digest": "Gündelik baha jemlemesi",
-  "push_digest_note": "Her ertir yzarlaýan bahalaryňyz bilen bir gysga habarnama — ýa-da entek duýduryşyňyz ýok bolsa, günüň iň uly hereket edijileri.",
-  "push_digest_title": "Gündelik jemlemäňiz",
-  "push_digest_body": "Bahalar häzir: {items}",
-  "cs_faq1_q": "{country} ýurdunda benzin näçä durýar?",
-  "cs_faq1_a": "Bir litr benzin (95 oktan) {country} ýurdunda {petrol} durýar — takmynan {usd} ABŞ dollary. Bu san {src} çeşmesinden, {date} senesi boýunça, häzirki walýuta kursy bilen öwrüldi.",
-  "cs_faq2_q": "{country} ýurdunda öý elektriki näçä durýar?",
-  "cs_faq2_a": "{country} ýurdundaky hojalyklar ähli salgytlary goşmak bilen kWt sagat başyna ortaça {elec} töleýärler ({period}; çeşme: {src}).",
-  "cs_faq3_q": "{country} ýurdunda Big Mac näçä durýar?",
-  "cs_faq3_a": "Bir Big Mac {country} ýurdunda {price} durýar — takmynan {usd} ABŞ dollary (The Economist Big Mac indeksi, {date}). Bu ýurtlaryň arasynda ýaşaýyş gymmatyny deňeşdirmegiň ýönekeý usulydyr.",
-  "cs_faq4_q": "Bu bahalar näçe ýygylykda täzelenýär?",
-  "cs_faq4_a": "Ýangyç, elektrik we Big Mac bahalary haýal üýtgeýär, şonuň üçin olar birnäçe aýdan bir gezek täzelenýär — we her san diňe çap edilen çeşmesi bar ýerde, senesi we çeşmesi şu sahypada görkezilip görkezilýär.",
-  "cn_faq1_q": "{country} ýurdunda teňňeleriň altyn gymmaty şu gün näçe?",
-  "cn_faq1_a": "Ýokardaky her teňňe janly spot bahasy boýunça arassa altyn düzümine görä bahalanýar. Bir gram arassa altyn şu gün {country} ýurdunda {gram} durýar, we tablisa her teňňäniň arassa altyn agramyny şol gymmat bilen köpeldýär.",
-  "cn_faq2_q": "Näme üçin satyjylar şu ýerde görkezilen gymmatlardan köp soraýarlar?",
-  "cn_faq2_a": "Bu sahypadaky gymmatlar diňe altyn düzümini, janly spot bahasy boýunça hasaplaýar. Satyjy bahalary goşmaçalary, ussatlyk hakyny we salgytlary goşýar, şonuň üçin olar ýokary bolýar.",
-  "cn_faq3_q": "Teňňäniň altyn gymmaty nähili hasaplanýar?",
-  "cn_faq3_a": "Teňňäniň agramy onuň arassalygy bilen köpeldilip, gramda arassa altyn düzümini berýär, we şol agram janly altyn bahasy boýunça gram başyna bahalanýar.",
-  "rt_faq1_q": "{country} ýurdunda ABŞ dollarynyň walýuta kursy şu gün näçe?",
-  "rt_faq1_a": "Bir ABŞ dollary şu günki orta bazar kursy boýunça {usd} {cur} deňdir. Şu sahypada sanalan walýutalaryň arasynda islendik mukdary öwürmek üçin ýokardaky öwrüjini ulanyň.",
-  "rt_faq2_q": "Orta bazar walýuta kursy näme?",
-  "rt_faq2_a": "Bu global bazarada walýutanyň satyn alyş we satyş bahalarynyň orta nokadydyr — banklaryň öz aralarynda söwda edýän kursy. Banklar we walýuta çalşyş nokatlary goşmaça goşýar, şonuň üçin pul çalşanyňyzda alýan kursuňyz has az amatly bolýar.",
-  "rt_faq3_q": "Bu walýuta kurslary näçe ýygylykda täzelenýär?",
-  "rt_faq3_a": "Bu sahypadaky walýuta kurslary orta bazar kurslarydyr we her sagatda täzelenýär.",
-  "cl_faq1_q": "{country} ýurdunda altynymyň gymmatyny nähili hasaplamaly?",
-  "cl_faq1_a": "Ýokardaky altyn kalkulýatoryna agramy we karaty giriziň. Ol altynyňyzy janly global bahadan bahalaýar — häzir 24 karat altyn üçin {u} başyna {p} {cur} — saýlan karatyňyzyň arassalygyna görä ölçenýär.",
-  "cl_faq2_q": "Altyn we kümüş üçin näçe zekat bermeli?",
-  "cl_faq2_a": "Zekat gymmatyň 2.5% -idir, altynyňyz 85 gram nisaba — kümüş üçin 595 gram — ýetende we ony bir aý ýylynyň dowamynda saklanyňyzda berilýär. Ýokardaky zekat kalkulýatory ony şu günki bahalar boýunça hasaplaýar. Bu bir görkezme; öz ýagdaýyňyz barada alymdan soraň.",
-  "cl_faq3_q": "Näme üçin dükan kalkulýatoryň gymmatyndan az teklip edýär?",
-  "cl_faq3_a": "Kalkulýator global spot bahasyna esaslanýar. Dükanlar ulanylan altyn üçin mundan az töleýär, sebäbi olar ussatlyk hakyny we öz goşmaçasyny aýyrýarlar.",
-  "ladder_title": "{a} külçeleri agram boýunça: eredilen bahasy we {cur} bilen çaklanylýan dükan bahasy",
-  "shop_title": "Täze satyn almak we ulanylan satmak {a}: {cur} bilen gram başyna dükan bahalary",
-  "gp_title": "{country} ýerli bazarynda altyn gramynyň bahasy",
-  "gp_board": "Ýerli bazar bahasy",
-  "gp_diff": "Spot bahadan tapawut",
-  "gp_note_excl": "Bazar bahalaryna {term} — dükanlaryň her haryda goşýan ýasamak tölegi — we salgyt girmeýär. Tapawut bazar bahasyny şu günki spot bahadan hasaplanan gram bahasy bilen deňeşdirýär.",
-  "gp_note_incl": "Bazar bahalaryna {term} (ýasamak tölegi) girýär. Tapawut bazar bahasyny şu günki spot bahadan hasaplanan gram bahasy bilen deňeşdirýär.",
-  "gp_range": "Adaty {term}: {range}.",
-  "gp_faq_q": "{country} ýerli bazarynda altyn gramynyň bahasy näçe?",
-  "gp_faq_a": "{country}da {k}K altyn gramynyň bazar bahasy {date} senesine {p} {cur} ({src}), {term} we salgytdan öň.",
-  "cs_fuel_q": "{country} ýurdunda {fuel} näçe?",
-  "cs_fuel_a": "{country} ýurdunda bir litr {fuel} {price} durýar — takmynan {usd} ABŞ dollary. San {src} çeşmesinden, {date} ýagdaýyna, häzirki alyş-çalyş hümmeti bilen öwrüldi.",
-  "cs_fuel_h": "{country} ýurdunda görnüşi boýunça ýangyç bahalary",
-  "an_title": "{country} ýurdunda {asset} üçin resmi düzgünleşdirilen baha",
-  "an_line": "{label}: {unit} üçin {price} {cur} ({season}). Çeşme: {src}, {date}.",
-  "an_note": "Bu häkimiýetler tarapyndan bellenen düzgünleşdirilen bahadyr, bazar bahasy däl. Ýokardaky global ölçeg deňeşdirmek üçin öwrülen lomaý salgylanmadyr; ol {country} ýurdundaky baha däl.",
-  "an_faq_q": "{country} ýurdunda {asset} üçin resmi baha näçe?",
-  "u_quintal": "kwintal (100 kg)",
-  "u_ardeb": "ardeb (150 kg)",
-  "kerosene": "Kerosin",
-  "est_median_making": "Global çaklama esasy: ortaça ussatlyk haky {p}%.",
-  "est_median_used": "Global çaklama esasy: ulanylan altyn üçin ortaça arzanladyş {p}%.",
-  "est_size_note": "Barlag edilen goşmaçasy bolmadyk ölçegler (ýarym unsiýa, tola) diňe eredilen bahasyny görkezýär.",
-  "scrap_title": "Döwük altyn kalkulýatory",
-  "scrap_discount": "Satyjy arzanladyşy %",
-  "scrap_melt": "Eredilen bahasy",
-  "tax_title": "Altyn salgyt we töleg kalkulýatory",
-  "tax_type": "Haryt görnüşi",
-  "tax_bullion": "Külçe metal (külçeler we teňňeler)",
-  "tax_jewelry": "Şaý-sepler",
-  "tax_duty": "Gümrük salgyty",
-  "tax_vat": "GBS / GST",
-  "tax_total": "Salgytlary goşmak bilen jemi",
-  "tax_nodata": "Bu saýlaw üçin entek barlag edilen salgyt maglumatlary ýok.",
-  "vat_title": "НДС kalkulýatory",
-  "vat_rate": "НДС derejesi %",
-  "vat_mode": "Baha görnüşi",
-  "vat_incl": "НДС girizilen",
-  "vat_excl": "НДС girizilmedik",
-  "vat_net": "НДС-siz baha",
-  "vat_gross": "НДС-li baha",
-  "fc_title": "Altyn bahasynyň çaklamasy",
-  "fc_desc": "Esasy banklaryň altyn bahasy üçin çaklamalary: çap edilen her maksat çeşmesi we senesi bilen, şu günki bahadan göz öňünde tutulýan hereket we altynyň 52 hepdelik aralygy.",
-  "fc_table": "Banklaryň altyn bahasy çaklamalary",
-  "fc_bank": "Bank",
-  "fc_target": "Maksat",
-  "fc_horizon": "Möhlet",
-  "fc_published": "Çap edilen",
-  "fc_implied": "Göz öňünde tutulýan hereket",
-  "fc_current": "Şu gün altyn bahasy",
-  "fc_note": "Çaklama, çap edijiniň beýan edilen çaklamalaryna görä bahalandyrmasydyr, wada däl. Banklar bu maksatlary ýylyň dowamynda üýtgedýärler, we üýtgetmeler tablonyň bir bölegidir.",
-  "fc_context": "Altyn kontekstde",
-  "fc_hi52": "52 hepdelik iň ýokary",
-  "fc_lo52": "52 hepdelik iň pes",
-  "fc_ath": "Ähli döwrüň iň ýokarysy",
-  "fc_ytd": "Şu ýyl",
-  "fc_source": "Çeşme",
-  "fc_drivers": "Çaklamalaryň esaslanýan zatlary",
-  "fc_h_end2026": "2026-njy ýylyň ahyry",
-  "fc_h_q42026": "2026-njy ýylyň 4-nji çärýeginiň ortaça bahasy",
-  "fc_h_end2027": "2027-nji ýylyň ahyry",
-  "fc_h_h22026": "2026-njy ýylyň ikinji ýarymy",
-  "fc_faq1_q": "2026-njy ýyl üçin altyn bahasynyň çaklamasy näme?",
-  "fc_faq1_a": "Ýeke-täk çaklama ýok. Ýokarda yzarlanýan banklar 2026-njy ýylyň ahyry üçin unsiýa başyna {low} bilen {high} aralygynda ABŞ dollary maksatlaryny çap edýärler, hersi merkezi bank satyn almalary, göterim derejeleri we dollar barada dürli çaklamalar esasynda.",
-  "fc_faq2_q": "Banklaryň altyn çaklamalary dogry çykýarmy?",
-  "fc_faq2_a": "Köplenç takyk däl. 2025-nji ýylda çap edilen bank maksatlary altynyň ýyly hakykatda tamamlan derejesinden pesde galdy. Her maksada bir bankyň ssenariýasy hökmünde garaň we onuň nähili üýtgedilýändigini yzarlaň.",
-  "dv_title": "Altyn, metallar, kripto, harytlar, paýnamalar we walýutalar üçin mugt baha API",
-  "dv_desc": "Altyn, kümüş, senagat metallary, nebit, ekinler, 39 kriptowalýuta, paýnamalar, indeksler we 166 walýuta üçin janly we 5 ýyllyk taryh bahalary bilen mugt we tölegli JSON API. Bir minutda mugt açar soraň.",
-  "dv_intro": "Bahalarymyzy programmada, elektron tablisada, botda ýa-da web saýtyňyzda ulanyň. HTTPS üstünden JSON, 5 ýyllyk gündelik taryh, 166 walýuta. Aşakda mugt açar soraň; tölegli meýilnamalar çäkleri ýokarlandyrýar, we Pro, Business we Local her kategoriýany açýar — köp API-leriň satmaýan senagat, oba hojalyk, paýnama we indeks bahalaryny hem goşmak bilen.",
-  "dv_baseurl": "Esasy URL",
-  "dv_spec": "OpenAPI spesifikasiýasy",
-  "dv_plans": "Meýilnamalar",
-  "dv_plan": "Meýilnama",
-  "dv_price": "Baha",
-  "dv_reqmo": "Aýda islegler",
-  "dv_permin": "Minutda",
-  "dv_assets_col": "Aktiwler",
-  "dv_maxage": "Maglumatlaryň iň köp ýaşy",
-  "dv_free_word": "Mugt",
-  "dv_scope_starter": "Gymmat metallar, kripto, energiýa we walýutalar",
-  "dv_scope_local": "Ähli aktiwler + ýurt boýunça ýerli bahalar",
-  "dv_scope_all": "Ähli aktiwler",
-  "dv_plans_note": "Bahalar aýda USD bolup, üýtgäp biler. Mugt açarlar tassyklama talap edýär; tölegli açarlar töleg tassyklanandan soň awtomatiki işjeňleşýär. Kärhana ýa-da has ýokary çäkler üçin:",
-  "dv_app_note": "Tölegli meýilnamalar programmanyň içinde satylmaýar. Abuna ýazylmak ýa-da uzaltmak üçin web saýtymyzdaky işläp düzüjiler sahypasyny açyň — meýilnamaňyz we API açaryňyz şol ýerde hem hut şeýledir.",
-  "dv_app_btn": "Web saýty aç",
-  "dv_contact_us": "biziň bilen habarlaşyň",
-  "dv_getkey": "Açar al",
-  "dv_email": "Elektron poçta",
-  "dv_plan_label": "Meýilnama",
-  "dv_free_approval": "(mugt, tassyklama gerek)",
-  "dv_paywith": "Töleg usuly",
-  "dv_card": "Kart / PayPal (dünýä boýunça)",
-  "dv_crypto": "Kripto (USDT, BTC, ETH...)",
-  "dv_need": "Size näme gerek?",
-  "dv_everything": "Hemme zat",
-  "dv_syms_label": "Ýa-da belli aktiwler (otur bilen bölünen simwollar, mysal: GOLD, SILVER, BTC)",
-  "dv_purpose": "Näme gurarsyňyz? (islege görä)",
-  "dv_req_free": "Mugt açar sora",
-  "dv_continue": "Tölege dowam et",
-  "dv_your_request": "Islegiňiz",
-  "dv_req_id": "Isleg ID",
-  "dv_status_code": "Status kody",
-  "dv_check": "Statusy barla",
-  "dv_approved": "Tassyklandy. API açaryňyz:",
-  "dv_pending": "Tassyklama garaşylýar. Soň barlamak üçin isleg ID {id} we status kody {token} saklaň.",
-  "dv_awaiting": "Töleg tassyklamasyna garaşylýar. Bir minutdan gaýtadan barlaň.",
-  "dv_rejected": "Ret edildi. {note}",
-  "dv_status": "Status: {status}",
-  "dv_notfound": "Tapylmady. ID we kody barlaň.",
-  "dv_received": "Isleg kabul edildi.",
-  "dv_wrong": "Bir zat ýalňyş gitdi. Gaýtadan synanyşyň.",
-  "dv_quick": "Çalt başlangyç",
-  "dv_endpoint": "Endpoint",
-  "dv_returns": "Gaýtarýar",
-  "dv_ep_overview": "Iň soňky baha, gündelik üýtgeşme, öndürijilik (1 hepdeden 5 ýyla), 52 hepdelik we ähli döwür aralygy, çäkleriňizdäki her aktiw üçin 7 günlük grafik",
-  "dv_ep_chart": "Gündelik taryh (gymmat, açylyş, iň ýokary, iň pes)",
-  "dv_ep_rates": "USD garşy 166 walýuta kursy, her sagatda täzelenýär",
-  "dv_ep_symbols": "Her simwol we açaryňyzyň ony gurşap alýanlygy",
-  "dv_ep_usage": "Meýilnamaňyz, çägiňiz we şu günki ulanyşyňyz",
-  "dv_headers_note": "Her jogapdaky headerler: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Çäkden geçseňiz HTTP 429 alarsyňyz. Jogaplary keşde saklaň we saýty görkeziň.",
-  "dv_supported": "Goldanýan aktiwler",
-  "dv_faq_title": "Köp soralýan soraglar",
-  "dv_cat_precious": "Gymmat metallar (altyn, kümüş, platina, palladiý)",
-  "dv_cat_industrial": "Senagat metallary (mis, nikel, sink, litiý...)",
-  "dv_cat_energy": "Energiýa (nebit, gaz, ýangyçlar)",
-  "dv_cat_agri": "Oba hojalygy (bugdaý, kofe, şeker...)",
-  "dv_cat_crypto": "Kriptowalýutalar",
-  "dv_cat_stock": "Paýnamalar",
-  "dv_cat_index": "Paýnama indeksleri",
-  "dv_cat_forex": "Walýuta jübütleri",
-  "dv_k_precious": "gymmat metallar",
-  "dv_k_industrial": "senagat metallary",
-  "dv_k_energy": "energiýa",
-  "dv_k_agri": "oba hojalygy",
-  "dv_k_crypto": "kriptowalýutalar",
-  "dv_k_stock": "paýnamalar",
-  "dv_k_index": "indeksler",
-  "dv_k_forex": "walýuta jübütleri",
-  "dv_faq1_q": "Baha API hakykatdan mugtmy?",
-  "dv_faq1_a": "Hawa. Mugt meýilnama yzarlaýan her aktiwimizi gurşap alýar — köp baha API-leriniň asla daşamaýan seýrek harytlaryny hem goşmak bilen — aýda 150 isleg bilen. Mugt açarlar el bilen tassyklanýar, adatça bir günüň içinde, we biz sizden saýty görkezmegiňizi soraýarys.",
-  "dv_faq2_q": "Maglumatlar näderejede täze?",
-  "dv_faq2_a": "Fýuçersler, paýnamalar we indeksler takmynan her 15 minutda, esasy kriptolar hakyky wagta golaý, we käbir senagat metallary her birnäçe sagatda täzelenýär. Hiç bir meýilnama sekuntma-sekunt maglumat hödürlemeýär. Her jogap täzeleniş wagtyny öz içine alýar.",
-  "dv_faq3_q": "Haýsy aktiwler gurşalýar?",
-  "dv_faq3_a": "{n} aktiw: {list}, goşmaça 166 walýuta üçin walýuta kurslary.",
-  "dv_faq4_q": "Tölegli meýilnamalar nähili işleýär?",
-  "dv_faq4_a": "Meýilnama we gerek kategoriýalaryňyzy saýlaň, kart (dünýä boýunça) ýa-da kripto bilen töläň, we töleg tassyklananda açaryňyz awtomatiki işjeňleşer.",
-  "dv_faq5_q": "Diňe dünýä bahalarynyň deregine ýerli dükan bahalaryny alyp bilerinmi?",
-  "dv_faq5_a": "Hawa — Local meýilnamasy /v1/local arkaly ýurt boýunça bölek satuw maglumatlaryny goşýar: altyn we kümüş salgytlary, import tölegleri, ussatlyk haklary we külçe goşmaçalary, hersi resmi çeşmesi we barlag senesi bilen, saýlan ýurtlaryňyz üçin. Bu ýurtlaryň köpüsi başga hiç bir API tarapyndan satylmaýar.",
-  "dv_faq6_q": "Taryhy maglumatlary alyp bilerinmi?",
-  "dv_faq6_a": "Hawa, /v1/chart arkaly köp aktiwler üçin takmynan 5 ýyla çenli gündelik taryh.",
-  "nw_title": "Bazar habarlary we gündelik gysgaça beýan",
-  "nw_desc": "Janly bahalardan, banklaryň altyn çaklamalaryndan we World Gold Council, LBMA we Silver Institute çeşmeleriniň täzeliklerinden hasaplanan gündelik bazar beýany.",
-  "nw_brief_h": "Şu günki bazar beýany",
-  "share_btn": "Paýlaş",
-  "brief_movers": "Iň uly hereket edijiler",
-  "card_visit": "Radar Price-a giriň",
-  "card_browse": "Ähli janly bahalary görüň",
-  "nw_brief_sub": "Öz baha maglumatlarymyzdan hasaplandy — pikirler ýok, diňe sanlar.",
-  "nw_targets_h": "Banklaryň altyn çaklamalary",
-  "nw_targets_sub": "Esasy banklaryň altyn üçin garaşýan zatlary — çeşmeler we seneler bilen yzarlanýar.",
-  "nw_targets_link": "Doly çaklama sahypasy",
-  "nw_news_h": "Senagatdan",
-  "nw_news_sub": "World Gold Council, LBMA we Silver Institute çeşmeleriniň täzelikleri, hersi öz çeşmesine baglanyşdyrylan.",
-  "nw_source": "Çeşme",
-  "nw_empty": "Täzelikler häzir elýeterli däl — az salymdan gaýtadan barlaň.",
-  "nw_updated": "Täzelendi {t}",
-  "ct_line": "Çyzyk",
-  "ct_candles": "Şemler",
-  "chart_expand": "Grafigi giňelt",
-  "chart_close": "Doly ekrandan çyk",
-  "hist_title": "Baha taryhy",
-  "hist_date": "Sene",
-  "hist_close": "Ýapylyş",
-  "hist_change": "Üýtgeşme",
-  "cat_more": "Has köp görkez",
-  "cat_less": "Has az görkez",
-  "app_dl_cta": "Programmany ýükläp alyň — şu ýere basyň",
-  "app_dl_pc": "Bu kompýuter üçin",
-  "app_dl_phone": "Mobil görnüşi",
-  "app_dl_pc_steps": "Bu kompýutere gurnamak üçin: brauzeriňiziň menýusyny açyň we “Programmany gurna” saýlaň — ýa-da salgy setiriniň sag ujundaky gurnama nyşanyna basyň.",
-  "app_dl_qr": "Programmany almak üçin telefonyňyzyň kamerasyny koda gönükdiriň",
-  "methodology": "Usulyýet we maglumat çeşmeleri",
-  "spec_title": "Bazar we şertnama spesifikasiýalary",
-  "spec_venue": "Birža we söwda meýdançasy",
-  "spec_size": "Şertnamanyň möçberi",
-  "spec_hours": "Söwda sagatlary",
-  "idxfx_title": "{a} beýleki walýutalarda",
-  "idxfx_note": "Nokatlarda görkezilýär. Göni alyş-çalyş kursy boýunça öwrüldi: 1 USD = {r}.",
-  "ni_hma_title": "Indoneziýanyň HMA/HPM nikel salgylanma bahasy",
-  "ni_hma_note": "Indoneziýanyň ESDM ministrligi nikel üçin HMA/HPM salgylanma bahasyny aýda iki gezek, LME bahalarynyň ortaçalaryndan hasaplap belleýär. Bu sahypa LME esasly göni bahany görkezýär: her {u} üçin {p} {cur}.",
-  "pt_med_title": "Lukmançylyk we diş platinasy",
-  "pt_med_note": "Lukmançylyk platinasy diş bejergisinde we lukmançylyk enjamlarynda ulanylýan platina garyndysydyr. Aýratyn dereje hökmünde söwda edilmeýär — onuň gymmaty göni platina spot bahasyna eýerýär (bu ýerde her {u} üçin {p} {cur}), öndüriji ýa-da satyjy tarapyndan bellenen önümçilik goşmaçasy bilen.",
-  "dv_mcp_title": "MCP serweri (AI gurallary üçin)",
-  "dv_mcp_intro": "AI kömekçileri we beýleki MCP müşderileri Model Context Protocol (MCP) arkaly Radar Price-a göni sorag berip bilerler. Ahyrky nokat REST API bilen birmeňzeş API açaryny ulanýar we ähli gurallar diňe okamak üçindir.",
-  "dv_mcp_tools": "Gurallar: simwollaryň sanawy, aktiw gözlegi, häzirki bahalar, gündelik taryh, walýuta we birlik öwrülişi, aktiwleri deňeşdirmek we maglumat çeşmesi hem-de täzeligi barada metamaglumatlar.",
-  "dataset_technique": "Bahalar köpçülikleýin biržalardan we bazar maglumat akymlaryndan awtomatiki ýygnalýar we salgylanma kurslary boýunça öwrülýär; göni akymy bolmadyk sanlar görkezilen resmi çeşmeden öwrenilýär.",
-  "dataset_technique_researched": "Sanlar görkezilen resmi çeşmelerden öwrenilýär, her çeşmäniň iň soňky neşiri bilen barlanylýar we walýuta öwrülişi ulanylýan ýerinde salgylanma kurslary boýunça öwrülýär.",
-  "u_litre": "litr",
-  "units_weight": "Agram",
-  "units_volume": "Göwrüm"
- },
- "assets": {
-  "gold": "Altyn",
-  "silver": "Kümüş",
-  "platinum": "Platina",
-  "palladium": "Palladiý",
-  "copper": "Mis",
-  "aluminum": "Alýuminiý",
-  "nickel": "Nikel",
-  "zinc": "Sink",
-  "lead": "Gurşun",
-  "tin": "Galaýy",
-  "cobalt": "Kobalt",
-  "lithium": "Litiý",
-  "uranium": "Uran",
-  "iron-ore": "Demir magdany",
-  "steel": "Polat",
-  "wti-oil": "WTI çig nebiti",
-  "brent-oil": "Brent çig nebiti",
-  "natural-gas": "Tebigy gaz",
-  "gasoline": "Benzin",
-  "heating-oil": "Gyzdyryş ýagy",
-  "wheat": "Bugdaý",
-  "corn": "Mekgejöwen",
-  "soybeans": "Soýa",
-  "rice": "Tüwi",
-  "sugar": "Şeker",
-  "coffee": "Kofe",
-  "cocoa": "Kakao",
-  "cotton": "Pagta",
-  "bitcoin": "Bitcoin",
-  "ethereum": "Ethereum",
-  "bnb": "BNB",
-  "xrp": "XRP",
-  "solana": "Solana",
-  "cardano": "Cardano",
-  "dogecoin": "Dogecoin",
-  "tron": "TRON",
-  "polkadot": "Polkadot",
-  "chainlink": "Chainlink",
-  "litecoin": "Litecoin",
-  "avalanche": "Avalanche",
-  "sp500": "S&P 500",
-  "nasdaq": "Nasdaq Composite",
-  "dow-jones": "Dow Jones",
-  "ftse-100": "FTSE 100",
-  "dax": "DAX",
-  "cac-40": "CAC 40",
-  "nikkei-225": "Nikkei 225",
-  "hang-seng": "Hang Seng",
-  "shanghai": "Shanghai Composite",
-  "nifty-50": "Nifty 50",
-  "sensex": "Sensex",
-  "egx30": "EGX 30",
-  "tasi": "Tadawul All Share (TASI)",
-  "bist-100": "BIST 100",
-  "bovespa": "Bovespa",
-  "asx-200": "ASX 200",
-  "tsx": "S&P/TSX Composite",
-  "kospi": "KOSPI",
-  "euro-stoxx-50": "Euro Stoxx 50",
-  "soybean-oil": "Soýa ýagy",
-  "soybean-meal": "Soýa küspesi",
-  "oats": "Süle",
-  "orange-juice": "Apelsin şiresi",
-  "live-cattle": "Diri mal",
-  "feeder-cattle": "Semretmek üçin mal",
-  "lean-hogs": "Arryk doňuz eti",
-  "milk": "Süýt (III synp)",
-  "lumber": "Agaç materiallary",
-  "coal": "Kömür (Newcastle)",
-  "tea": "Çaý",
-  "palm-oil": "Palma ýagy",
-  "coconut-oil": "Kokos ýagy",
-  "sunflower-oil": "Günebakar ýagy",
-  "rapeseed-oil": "Raps ýagy",
-  "rubber": "Tebigy kauçuk",
-  "urea": "Karbamid döküni",
-  "dap": "DAP döküni",
-  "potash": "Potaş (kaliý hloridi)",
-  "phosphate-rock": "Fosfat magdany",
-  "beef": "Sygyr eti",
-  "chicken": "Towuk eti",
-  "banana": "Bananlar",
-  "orange": "Apelsinler",
-  "fish-meal": "Balyk uny",
-  "plywood": "Fanera",
-  "sawnwood": "Kesilen agaç (Malaýziýa)",
-  "steel-hrc": "Gyzgyn togalanan polat (HRC)"
- },
- "kw": {
-  "price": "bahasy",
-  "today": "şu gün",
-  "live": "janly",
-  "rate": "kursy",
-  "per_gram": "gramyna",
-  "ounce": "unsiýa",
-  "bar": "külçe",
-  "used": "ulanylan",
-  "karat": "karat",
-  "chart": "grafik",
-  "convert": "öwrüji",
-  "calculator": "kalkulýator",
-  "zakat": "zekat",
-  "forecast": "çaklama",
-  "futures": "fýuçers",
-  "history": "taryh",
-  "jewelry": "şaý-sepler",
-  "news": "habarlar",
-  "scrap": "döwük",
-  "world": "dünýä"
- },
- "legal": {
-  "about": [
-   "{site} altyn, kümüş, beýleki metallar, energiýa, ekinler, paýnamalar, indeksler, kriptowalýutalar we walýutalar üçin köp ýurtlarda we dillerde öz walýutaňyzda janly bahalary görkezýär.",
-   "Bahalar köpçülikleýin bazar maglumat akymlaryndan alynýar we her birnäçe minutda täzelenýär. Käbir bahalar köpçülik sahypalaryndan ýa-da el bilen täzelenýär we çeşmesini görkezýär.",
-   "Ýerli bölek çaklamalar global baha adaty salgytlary, ussatlyk haklaryny we satyjy goşmaçalaryny goşýar, çeşmeler we sene görkezilýär. Olar çaklamadyr, nyrh däldir.",
-   "Şeýle hem altyn gymmaty, zekat, peýda we birlikler üçin hasaplaýjylary, walýuta öwrüjisini we baha duýduryşlaryny hödürleýäris."
-  ],
-  "privacy": [
-   "Biz hasap ýa-da şahsy maglumat talap etmeýäris. Brauzeriňizde diňe diliňizi, ýurduňyzy we tema saýlawyňyzy saklaýarys.",
-   "Mahabatlar açylanda, olar Google AdSense tarapyndan berilýär, ol degişli mahabatlary görkezmek üçin cookie ulanyp biler. Muny Google mahabat sazlamalaryňyzda dolandyryp bilersiňiz.",
-   "Saýty gowulandyrmak üçin anonim, jemlenen sapar statistikasy ýygnalyp bilner.",
-   "Myhmanlaryň saýty nähili ulanýandygyny jemlenen görnüşde düşünmek üçin Google Analytics ulanýarys. Google Analytics girilen sahypalar, takmynan ýerleşiş, enjam we brauzer görnüşi ýaly ulanyş maglumatlaryny ýygnaýar we bu maksat üçin Google-yň öz gizlinlik syýasatyna laýyklykda cookie goýýar. Ýewropa Ykdysady Sebitinde, Beýik Britaniýada we Şweýsariýada analitika we mahabat ammarlary deslapky ýagdaýda öçürilendir. Biz bu maglumatlary aýratyn myhmanlary tanamak üçin hiç haçan ulanmaýarys, we siz islendik wagt Google Analytics brauzer goşundysy arkaly ýüz öwrüp bilersiňiz.",
-   "Habarlaşyk hatlary şeýle hem iberilen tor adresini hasaba alýar, şeýdip biz jogap berip we hyýanatçylygyň öňüni alyp bileris. Maglumatlaryňyzyň pozulmagyny islendik wagt bizden sorap bilersiňiz — maglumatlary pozmak sahypasyna serediň."
-  ],
-  "contact": [
-   "Soraglar, düzedişler ýa-da hyzmatdaşlyk haýyşlary: saýt işe başlansoň, şu sahypada neşir edilen aragatnaşyk salgysyny ulanyň.",
-   "Ýalňyş baha görseňiz, aktiwi, ýurdy we dogry gymmaty nirede görendigiňizi bize aýdyň."
-  ],
-  "terms": [
-   "{site} saýtyny ulanmak bilen şu şertlere razy bolýarsyňyz. Saýt umumy maglumat üçin berilýär.",
-   "Bahalar, grafikler we çaklamalar görkezme häsiýetli bolup, gijikdirilen ýa-da ýalňyş bolup biler we söwda ýa-da satyn alyş üçin ýeke-täk esas hökmünde ulanylmaly däldir.",
-   "Maglumatlary köpçülikleýin göçürip ýa-da gaýtadan satyp bilmersiňiz. Awtomatlaşdyrylan giriş üçin mugt API-myzy ulanyň we saýty çeşme görkeziň.",
-   "Hyzmatyň islendik bölegini islendik wagt üýtgedip ýa-da togtadyp bileris we ony ulanmakdan dörän zyýanlar üçin jogapkär däldiris.",
-   "Hyzmat Radar Price tarapyndan berilýär.",
-   "Tölegli API meýilnamasyny satyn alyp ýatyrsaňyz, häzirki döwrüň ulanylmadyk bölegini ulanylmadyk günlere proporsional ýagdaýda gaýtaryp berýäris; ýatyrýan günüňiz ulanylan gün hasaplanýar. Meýilnama şu şertleri bozany üçin ýatyrylan bolsa, bu güýje girmeýär."
-  ],
-  "disclaimer": [
-   "{site} broker, bank ýa-da maliýe geňeşçisi däldir we maýa goýum maslahatyny bermeýär.",
-   "Ýerli bölek çaklamalar, külçe goşmaçalary we yza satyn alyş sanlary köpçülik çeşmelerinden düzülen çaklamalardyr. Dükanlar tapawutlanýar, bahany hemişe satyjy bilen tassyklaň.",
-   "Geçmiş görkezijiler geljekki netijeleri çaklamaýar. Metallara, paýnamalara we kriptowalýutalara maýa goýmak töwekgelçilikli bolup, goýlan puluň ýitirilmegini hem öz içine alýar."
-  ],
-  "cookies": [
-   "Biz diňe diliňizi, ýurduňyzy we temaňyzy ýatda saklamak üçin zerur bolan brauzer ammarlaryny ulanýarys.",
-   "Mahabatlar açylanda, olar Google AdSense tarapyndan berilýär, ol degişli mahabatlary görkezmek üçin cookie goýup biler. Muny Google mahabat sazlamalaryňyzda dolandyryp bilersiňiz.",
-   "Razylyk talap edilýän sebitlerdäki myhmanlardan mahabat cookie-leri ulanylmazdan öň soralar.",
-   "Analitika cookie-leri: Google Analytics saparlary sanamak we saýtyň jemlenen görnüşde nähili ulanylýandygyny ölçemek üçin cookie goýýar (mysal üçin _ga). Ýewropa Ykdysady Sebitinde, Beýik Britaniýada we Şweýsariýada bu cookie-ler deslapky ýagdaýda öçürilen bolýar."
-  ],
-  "developers": [
-   "Baha API-myz kiçi taslamalar üçin mugtdur. Aşakda açar dörediň we ony x-api-key headerinde iberiň.",
-   "Endpointler: ähli bahalar we görkezijiler üçin /v1/overview, taryh üçin /v1/chart/SYMBOL?days=365, walýuta kurslary üçin /v1/rates.",
-   "Mugt açarlar aýda 150 soraga rugsat berýär (günde iň köp 10). Jogaplar bir minut keşde saklanýar, şondan çalt jaň etmeň.",
-   "Bahalamyzy görkezende saýty çeşme görkeziň."
-  ],
-  "methodology": [
-   "{site} 215 ýurtda we 97 dilde metallaryň, energiýanyň, oba hojalyk harytlarynyň, kriptowalýutalaryň, paý indeksleriniň, paýnamalaryň we walýutalaryň bahalaryny neşir edýär. Bu sahypa sanlaryň nireden gelýändigini, ýerli bahalaryň nähili hasaplanýandygyny we gijikdirmeleri, çaklamalary we ýalňyşlyklary nähili çözýändigimizi düşündirýär — saýtyň özi gurlan şol bir düzgünler.",
-   "Global görkeziji bahalar jemgyýetçilik bazar maglumat akymlaryndan (birža fýuçersleri we spot bahalarynyň salgylanmalary) gelýär. Senagat metallarynyň bahalary görkezilmezden öň birden köp jemgyýetçilik çeşme bilen deňeşdirilýär, kriptowalýuta bahalary bolsa jemgyýetçilik birža maglumatlaryndan gelýär. Eger akym bir aktiw üçin mümkin bolan aralykdan daşda bahany habar berse, baha awtomatik usulda ret edilýär we soňky tassyklanan baha ýerinde galýar.",
-   "Baha taryhy öz maglumat bazamyzda hemişelik saklanýar. Taryhy hatarlar ABŞ-nyň Federal ätiýaçlyk ulgamynyň FRED maglumat bazasyndan we Bütindünýä bankynyň aýlyk haryt bahalary maglumatlaryndan (Pink Sheet) gurulýar, we görkezýän göni akymlarymyzdan günsaýyn uzaldylýar — biz taryhy üçünji tarapyň çyzgysyndan hiç haçan täzeden çyzmaýarys.",
-   "Ýerli baha — häzirki walýuta kursy bilen öwrülen we şol bazarda ulanylýan birlikde aňladylýan global görkezijidir (gram, unsiýa, tola, kilo, barrel, litr we başgalar). Altyn takyk 31.1034768 gramlyk troý unsiýasy bilen öwrülýär, karat bahalary bolsa arassalygy boýunça ölçelen arassa metal bahasydyr (24, 21, 18 we 14 karat). Walýuta kurslary bahalaryň özi bilen bilelikde ýygnalýar, şonuň üçin ýerli görkeziji we onuň global görkezijisi hemişe şol bir pursada degişlidir.",
-   "198 ýurt üçin ýerli satyjylaryň we resmi çeşmeleriň hakykatda näçe alýandygyny — salgytlary, ýasama töleglerini we adaty goşmaça tölegleri goşmak bilen — derňeýäris we bu sanlary çeşmeleri bilen bilelikde görkezýäris. Galan ýurtlar üçin we derňelen görkeziji bolmadyk guýma we teňňe bahalary üçin, derňelen ýurtlaryň medianasyna esaslanýan çaklamany görkezýäris we ony çaklama hökmünde belläýäris. Çaklama hiç haçan derňelen ýerli baha hökmünde görkezilmeýär.",
-   "Bazarlar açyk wagty bahalar her birnäçe minutdan täzelenýär we sahypalar berk tertip boýunça täzeden gurulýar; brauzeriňizde açyk sahypalar her 60 sekuntda iň soňky bahany barlaýar. Bazarlar dynç günleri we baýramçylyklarda ýapylýar, käbir hatarlar bolsa tebigaty boýunça aýlykdyr — şeýle ýagdaýlarda iň soňky elýeterli baha senesi bilen görkezilýär. Eger bahany tapyp bilmesek, ony elýeterli däl hökmünde görkezýäris: biz hiç haçan baha oýlap tapmaýarys, doldurmaýarys ýa-da köne bahany öňe sürüp häzirki baha hökmünde görkezmeýäris.",
-   "Biz çaklamalary hakykat hökmünde neşir etmeýäris. Saýtdaky ýeke-täk çaklama sahypasy atlandyrylan banklaryň we edaralaryň neşir eden baha maksatlaryny, her birini çeşmesi we barlanan senesi bilen sanalýar. Ýalňyşlyk görseňiz, support@radarprice.org salgysyna ýazyň — tassyklanan ýalňyşlyklar maglumatda düzedilýär we saýtdaky her görkeziji şol maglumatdan döredilýändigi üçin, düzediş görkezijiniň görkezilýän ähli ýerinde peýda bolýar."
-  ]
- },
- "content": {
-  "gold": {
-   "about": "Altyn iň giňden saklanylýan gymmat bahaly metal we gymmaty saklamagyň adaty serişdesidir. Onuň bahasy dünýä boýunça troý unsiýasy bilen, köp ýerli bazarlarda bolsa gram ýa-da tola bilen görkezilýär, şaý-sepler 10K-dan 24K çenli karat bilen satylýar.",
-   "drivers": [
-    "Göterim derejeleri we ABŞ dollary",
-    "Inflýasiýa we ykdysady ýa-da syýasy näbellilik",
-    "Merkezi banklaryň satyn almalary we maýa goýum islegi"
-   ],
-   "uses": [
-    "Şaý-sepler we sowgatlar",
-    "Maýa goýum külçeleri we teňňeleri",
-    "Elektronika we stomatologiýa"
-   ]
+  "ui": {
+    "today": "şu gün",
+    "updated": "Täzelendi {t}",
+    "updated_label": "Täzelendi",
+    "delayed": "Gijikdirilen",
+    "per": "{u} başyna",
+    "u_gram": "gram",
+    "u_ounce": "unsiýa",
+    "u_kilo": "kilogram",
+    "u_tola": "tola",
+    "u_g10": "10 gram",
+    "u_ton": "metrik tonna",
+    "u_barrel": "barrel",
+    "u_mmbtu": "MMBtu",
+    "u_gallon": "gallon",
+    "u_bushel": "buşel",
+    "u_lb": "funt",
+    "u_cwt": "100 funt",
+    "u_coin": "teňňe",
+    "u_point": "bal",
+    "global_vs_local": "Global we ýerli baha",
+    "global_price": "Global baha",
+    "local_price": "Ýerli baha",
+    "benchmark_reference": "Global görkeziji (lomaý) — salgylanma üçin öwrülen",
+    "local_estimate": "Ýerli çaklama",
+    "est_retail": "Ussatlyk haky goşulan çaklanylýan bölek satuw bahasy",
+    "est_note": "Diňe çaklama. Dükanlar salgytlarda, ussatlyk haklarynda we goşmaçalarda tapawutlanýar.",
+    "karat_title": "{a} karat boýunça",
+    "karat": "Karat",
+    "purity": "Arassalyk",
+    "price": "Baha",
+    "currencies_title": "{a} bahasy beýleki walýutalarda",
+    "col_ounce": "Unsiýa başyna",
+    "col_gram": "Gram başyna",
+    "col_24h": "24 sagat",
+    "col_7d": "7 gün",
+    "markets_title": "Metallar, energiýa, oba hojalygy we kripto",
+    "markets_sub": "{cur} bilen janly bahalar",
+    "list_title": "{country} ýurdunda metallaryň, energiýanyň, harytlaryň we kriptowalýutanyň bahalary",
+    "list_desc": "{cur} bilen altyn, kümüş, platina, mis, nebit, gaz, bugdaý, kofe, birža indeksleri, Bitcoin we başga-da köp zadyň janly bahalary.",
+    "alerts_title": "Baha duýduryşlary",
+    "alerts_desc": "Baha maksadyňyza ýetende telefonyňyza ýa-da elektron poçtaňyza habar beriň.",
+    "alerts_cta": "Duýduryş döret",
+    "search_ph": "Gözleg, mysal: {country} ýurdunda {a} bahasy…",
+    "search_btn": "Gözleg",
+    "search_country": "Gözleg Ýurt",
+    "r1d": "1D",
+    "r1w": "1W",
+    "r1m": "1M",
+    "r1y": "1Y",
+    "r5y": "5Y",
+    "rall": "Hemmesi",
+    "geo_ask": "{country} üçin bahalary {cur} bilen görkezilsinmi?",
+    "geo_yes": "Hawa, çalşyr",
+    "geo_no": "Ýok, sag boluň",
+    "footer_note": "Bahalar görkezme häsiýetli bolup, gijikdirilen bolup biler. Maýa goýum maslahaty däldir.",
+    "about": "Hakda",
+    "privacy": "Gizlinlik syýasaty",
+    "contact": "Habarlaşmak",
+    "theme": "Tema",
+    "language": "Dil",
+    "country": "Ýurt",
+    "faq_title": "Köp soralýan soraglar",
+    "q1": "Şu gün {country} ýurdunda {a} bahasy näçe?",
+    "a1": "Şu gün {country} ýurdunda {a} bahasy her {u} üçin {p} {cur}. Bu iň soňky walýuta kursy boýunça öwrülen global spot bahasy bolup, her birnäçe minutda täzelenýär.",
+    "a1_bench": "{country} üçin görkezilýän {a} bahasy iň soňky walýuta hümmeti bilen öwrülen global lomaý bençmarkdyr: her {u} üçin {p} {cur}. Bu diňe salgylanma san bolup, ýerinde kesgitlenýän ýerli bölek satuw bahasy däldir.",
+    "a1_local": "{a} bahasy {country}-de häzirki wagtda her {u} üçin {p} {cur}. Bu resmi ýerli bahalar maglumatlaryndan tassyklanan ýerli bahadyr; salgylanma üçin öwrülen global bençmark bu sahypada aýratyn görkezilýär.",
+    "q2": "Näme üçin ýerli baha global bahadan tapawutlanýar?",
+    "a2": "Dükanlar global spot bahasynyň üstüne ussatlyk hakyny, salgytlary, import pajlaryny we satyjynyň goşmaçasyny goşýar, şonuň üçin {country} ýurdundaky bölek baha adatça ýokary bolýar.",
+    "q3": "Baha näçe ýygylykda täzelenýär?",
+    "a3": "Janly bazar bahalary her birnäçe minutda täzelenýär. Janly akymy bolmadyk bahalar el bilen täzelenýär we iň soňky täzeleniş wagtyny görkezýär.",
+    "title": "{country} ýurdunda şu gün {a} bahasy | her {u} {cur} bilen",
+    "desc": "{country} ýurdunda {cur} bilen janly {a} bahasy: gram, unsiýa we kilogram başyna, baha grafigi we global bilen ýerli bahanyň deňeşdirmesi. Her birnäçe minutda täzelenýär.",
+    "title_idx": "Şu gün {a} indeksi | janly görkeziji we grafik",
+    "desc_idx": "Janly {a} indeks görkezijisi, gündelik üýtgeşme we baha grafigi. Her birnäçe minutda täzelenýär.",
+    "history_note": "Taryh gündelik ýapylyş bahalaryndan düzülýär.",
+    "unit_label": "Birlik",
+    "sample_note": "Mysal maglumatlar",
+    "nav_all": "Bazarlar",
+    "nav_rates": "Walýutalar",
+    "nav_calc": "Hasaplaýjylar",
+    "cat_precious": "Gymmat bahaly metallar",
+    "cat_industrial": "Senagat metallary",
+    "cat_energy": "Energiýa",
+    "cat_agri": "Oba hojalygy",
+    "cat_index": "Birža indeksleri",
+    "cat_crypto": "Kripto",
+    "bars_title": "{a} külçeleri we teňňeleri: {cur} bilen satyn alyş we satyş bahasy",
+    "bar_size": "Ölçegi",
+    "bar_buy": "Satyjydan satyn almak",
+    "bar_sell": "Satyja satmak",
+    "bar_prem": "Spot bahasynyň üstüne goşmaça",
+    "bars_note": "Global baha we adaty goşmaça esasynda satyjylaryň adaty bahalary. Hakyky bahalar dükan we gün boýunça tapawutlanýar.",
+    "used_title": "Ulanylan we döwük {a}: {cur} bilen gram başyna yza satyn alyş bahasy",
+    "used_note": "Ulanylan şaý-sepler adatça täze bahadan aşak yza satyn alynýar. Bular adaty çaklamalardyr.",
+    "used_col": "Gram başyna yza satyn alyş",
+    "rates_title": "{cur} garşy walýuta kurslary",
+    "rates_sub": "Orta bazar kurslary, her sagatda täzelenýär",
+    "rates_desc": "Dünýäniň esasy walýutalarynyň {cur} garşy janly kurslary we walýuta öwrüjisi.",
+    "curr_title": "Janly walýuta kurslary — ähli 166 walýuta USD garşy",
+    "curr_desc": "ABŞ dollaryna garşy ähli 166 walýutanyň janly kurslary we walýuta öwrüjisi.",
+    "mg_add": "Add a holding",
+    "mg_asset": "Metal",
+    "mg_bar": "bar",
+    "mg_buy_cur": "Purchase currency",
+    "mg_buy_date": "Purchase date (optional)",
+    "mg_buy_price": "Purchase price (optional)",
+    "mg_cancel": "Cancel",
+    "mg_cost_unknown": "No purchase price recorded",
+    "mg_delete": "Delete",
+    "mg_desc": "Track your gold, silver, platinum and palladium holdings at live prices: total value, purchase cost and gain or loss. Stored only on your device — no account, nothing uploaded.",
+    "mg_display_cur": "Show values in",
+    "mg_edit": "Edit",
+    "mg_empty": "No holdings yet. Add your first piece of gold or silver above to see what it is worth today.",
+    "mg_export": "Export",
+    "mg_gain": "Gain / loss",
+    "mg_holdings": "Your holdings",
+    "mg_import": "Import",
+    "mg_import_err": "That file could not be read as a My Gold export.",
+    "mg_karat": "Karat",
+    "mg_label": "Label (optional)",
+    "mg_label_ph": "e.g. Grandma's bracelet",
+    "mg_melt_note": "Values use the live melt (spot) price, before dealer premiums, making charges and taxes.",
+    "mg_nav": "My Gold",
+    "mg_partial": "Some prices are unavailable, so the total covers {n} of {m} holdings.",
+    "mg_preset": "Coin / bar",
+    "mg_preset_custom": "Custom weight",
+    "mg_prices_link": "See today's shop prices for your country",
+    "mg_privacy": "Private by design: your holdings are stored only in this browser on this device. Nothing is sent to our servers and there is no account.",
+    "mg_ratio": "Gold : silver value ratio",
+    "mg_save": "Save holding",
+    "mg_tag": "What is your gold worth today? Add the pieces you own and see their live value, what you paid, and your gain or loss — updated every minute.",
+    "mg_title": "My Gold — Live Value of Your Gold & Silver Holdings",
+    "mg_total_cost": "Purchase cost",
+    "mg_total_value": "Total value",
+    "mg_unavailable": "Price unavailable",
+    "mg_unit_g": "grams",
+    "mg_unit_oz": "troy ounces",
+    "mg_weight": "Weight",
+    "rates_page_title": "{country} ýurdunda walýuta kurslary we öwrüji",
+    "conv_title": "Walýuta öwrüjisi",
+    "conv_amount": "Mukdar",
+    "conv_from": "Haýsydan",
+    "conv_to": "Haýsa",
+    "conv_result": "{amount} {from} = {value} {to}",
+    "calc_page_title": "{country} ýurdunda altyn hasaplaýjysy we zekat hasaplaýjysy",
+    "calc_page_desc": "{cur} bilen altynyňyzyň agramy we karaty boýunça gymmatyny hasaplaň we şu günki bahalar bilen altyn we kümüş üçin zekaty barlaň.",
+    "calc_title": "Altyn gymmaty hasaplaýjysy",
+    "calc_weight": "Agram",
+    "calc_unit": "Birlik",
+    "calc_karat": "Karat",
+    "calc_value": "Çaklanylýan gymmaty",
+    "calc_note": "Global baha esasynda. Dükanlar ulanylan altyn üçin mundan az töleýär.",
+    "zakat_title": "Altyn we kümüş üçin zekat",
+    "zakat_nisab_gold": "Altyn nisaby (85 gram)",
+    "zakat_nisab_silver": "Kümüş nisaby (595 gram)",
+    "zakat_gold_g": "Altynyňyz, gramda (24K deňi)",
+    "zakat_silver_g": "Kümşüňiz, gramda",
+    "zakat_due": "Tölenmeli zekat (2.5%)",
+    "zakat_note": "Zekat nisabdan ýokary bolup, bir kamer ýyly saklanan baýlyk üçin tölenýär. Bu gollanma, öz ýagdaýyňyz barada alymdan soraň.",
+    "zakat_below": "Nisabdan aşak: bu mukdar üçin zekat tölenmeli däl.",
+    "related_title": "Meşhur gözlegler",
+    "retail_basis": "{n} ýerli çeşme esasynda, {d} senesinde barlanyldy.",
+    "u_share": "paý",
+    "u_rate": "kurs",
+    "u_mbf": "1,000 tagta fut",
+    "cat_stock": "Paýnamalar",
+    "cat_forex": "Walýuta jübütleri",
+    "cat_construction": "Gurluşyk materiallary",
+    "perf_title": "Görkezijiler",
+    "p_7d": "1 hepde",
+    "p_30d": "1 aý",
+    "p_90d": "3 aý",
+    "p_ytd": "Ýyl başyndan bäri",
+    "p_1y": "1 ýyl",
+    "p_5y": "5 ýyl",
+    "range52": "52 hepdelik aralyk",
+    "ath": "Maglumatlarymyzdaky iň ýokary",
+    "atl": "Maglumatlarymyzdaky iň pes",
+    "since": "{d} senesinden bäri taryh",
+    "about_title": "{a} hakda",
+    "drivers_title": "Bahany näme herekete getirýär",
+    "uses_title": "Näme üçin ulanylýar",
+    "source_note": "Çeşme: {s}. Bahalar görkezme häsiýetli bolup, gijikdirilen bolup biler.",
+    "about_stock": "{a} paýnamalary {c} bilen bahalanýar. Sahypa iň soňky gijikdirilen bahany, şu günki we uzak döwürlerdäki üýtgeşmäni we şol bahanyň beýleki walýutalara öwrülen görnüşini görkezýär.",
+    "about_forex": "{a} birinji walýutanyň bir birliginiň ikinji walýutanyň näçesini satyn alýandygyny görkezýär. Kurslar göterim derejelerine, inflýasiýa, söwda we iki ýurduň ykdysady habarlaryna görä üýtgeýär.",
+    "about_crypto": "{a} kriptowalýutadyr. Onuň bahasy gije-gündiz biržalarda söwda bilen kesgitlenýär we çalt üýtgäp bilýär. Sahypa janly bahany, dürli döwürlerdäki üýtgeşmäni we beýleki walýutalardaky bahany görkezýär.",
+    "about_commodity": "{a} söwda edilýän harytdyr. Onuň bahasy üpjünçilige, islege, howa şertlerine, walýutalara we habarlara baglydyr. Sahypa iň soňky bahany, dürli döwürlerdäki üýtgeşmäni we beýleki walýutalardaky bahany görkezýär.",
+    "about_index": "{a} paýnamalar toplumynyň nähili işleýändigini ölçýär. Görkeziji indeks ballarynda bolup, ony düzýän kompaniýalaryň paýnamalarynyň bahalary bilen üýtgeýär.",
+    "tail_list_title": "Paýnamalar, kripto, walýuta jübütleri we başga harytlar",
+    "tail_list_desc": "Global paýnamalaryň, has köp kriptowalýutalaryň, walýuta jübütleriniň we goşmaça harytlaryň grafikler we görkezijiler bilen janly bahalary.",
+    "tail_title": "Şu gün {a} bahasy | janly görkeziji we grafik",
+    "tail_desc": "Grafik we 1 hepde, 1 aý, 1 ýyl we has köp döwürlerdäki görkezijiler bilen janly {a} bahasy. Her birnäçe minutda täzelenýär.",
+    "nav_dev": "Programmistler",
+    "nav_compare": "Deňeşdir",
+    "terms": "Ulanmak şertleri",
+    "disclaimer": "Jogapkärçilikden ýüz öwürme",
+    "cookies": "Cookie syýasaty",
+    "developers": "Programmistler üçin API",
+    "alert_title": "Baha duýduryşy al",
+    "alert_email": "Elektron poçtaňyz",
+    "alert_target": "Maksat baha ({cur})",
+    "alert_above": "Ýokary galanda",
+    "alert_below": "Aşak düşende",
+    "alert_dir": "Ugry",
+    "alert_submit": "Duýduryş döret",
+    "alert_ok": "Duýduryş saklanyldy. Baha maksadyňyzdan geçende size bir gezek elektron poçta ibereris.",
+    "alert_err": "Duýduryş saklanyp bilinmedi. Poçtany we bahany barlap, täzeden synanyşyň.",
+    "alert_privacy": "Poçtaňyzy diňe şu duýduryşy ibermek üçin ulanýarys.",
+    "contact_title": "Bize habar iberiň",
+    "contact_name": "Adyňyz",
+    "contact_email": "Elektron poçtaňyz",
+    "contact_msg": "Habar",
+    "contact_send": "Iber",
+    "contact_ok": "Sag boluň. Habaryňyz iberildi.",
+    "contact_err": "Habar iberilip bilinmedi. Soňrak täzeden synanyşyň.",
+    "dev_title": "Mugt baha API",
+    "dev_desc": "Bahalamyzy öz programmaňyzda ýa-da web sahypaňyzda ulanyň. Mugt açarlar aýda 150 soraga rugsat berýär. Sahypany çeşme hökmünde görkeziň.",
+    "dev_endpoints": "Endpointler",
+    "dev_request": "Mugt API açary al",
+    "dev_email": "Elektron poçtaňyz",
+    "dev_purpose": "Näme gurarsyňyz?",
+    "dev_get": "Açar al",
+    "dev_key": "API açaryňyz (häzir saklaň, ol diňe bir gezek görkezilýär)",
+    "dev_err": "Açar döredilip bilinmedi. Poçtany barlap, täzeden synanyşyň.",
+    "dev_usage": "Açary x-api-key headerinde iberiň.",
+    "cmp_title": "Iki aktiwi deňeşdir",
+    "cmp_a": "Birinji aktiw",
+    "cmp_b": "Ikinji aktiw",
+    "cmp_ratio": "Gatnaşyk (birinji ikinjine bölünen)",
+    "cmp_now": "Häzir",
+    "cmp_desc": "Islendik iki aktiwi deňeşdiriň: wagtyň geçmegi bilen olaryň arasyndaky gatnaşyk, mysal üçin altyn bilen kümşüň gatnaşygy.",
+    "cmp_page_title": "{country} ýurdunda bahalary we gatnaşyklary deňeşdir",
+    "roi_title": "Peýda hasaplaýjysy",
+    "roi_buy": "Satyn alyş bahasy",
+    "roi_amount": "Mukdar",
+    "roi_now": "Häzirki baha",
+    "roi_profit": "Peýda ýa-da zyýan",
+    "roi_pct": "Girdeji",
+    "units_title": "Birlik öwrüjisi",
+    "units_value": "Gymmat",
+    "units_from": "Haýsydan",
+    "units_to": "Haýsa",
+    "calc_tools_desc": "Altyn gymmaty, zekat, peýda we birlikler üçin hasaplaýjylar.",
+    "nav_costs": "Çykdajylar",
+    "costs_title": "{country} ýurdunda ýaşaýyş gymmaty: ýangyç, elektrik we Big Mac bahalary",
+    "costs_desc": "{country} ýurdunda iň soňky ýangyç bahalary, öý elektrik tarifi we Big Mac bahasy, {cur} bilen, çeşmeleri bilen.",
+    "fuel_h": "Ýangyç bahalary",
+    "petrol95": "Benzin (95 oktan)",
+    "diesel": "Dizel",
+    "lpg": "LPG (awtogaz)",
+    "per_litre": "litr başyna",
+    "elec_h": "Öý elektriki",
+    "elec_note": "Ähli salgytlar bilen ortaça öý bahasy, her kWt üçin",
+    "water_h": "Öý suwy",
+    "per_m3": "her kub metr (m³)",
+    "water_note": "Her kub metr üçin çap edilen ýaşaýyş tarifi; esas (blok, lagym, salgytlar) çeşme setirinde atlandyrylýar",
+    "cs_water_q": "{country} ýurdunda öý suwy näçä durýar?",
+    "cs_water_a": "{country} ýurdundaky hojalyklar çap edilen ýaşaýyş tarifi boýunça her kub metr üçin {water} töleýärler ({period}; çeşme: {src}).",
+    "lpg_cyl_h": "Nahak bişirmek üçin suwuklandyrylan gaz balony",
+    "per_cylinder": "her {kg} kg balon",
+    "lpg_cyl_note": "Görkezilen ölçegdäki bir doldurma balonynyň çap edilen bahasy; girew we eltip bermek goşmaça bolup biler",
+    "cs_lpgcyl_q": "{country} ýurdunda suwuklandyrylan gaz balony näçä durýar?",
+    "cs_lpgcyl_a": "{country} ýurdunda {kg} kg suwuklandyrylan gaz balony çap edilen bahada {price} durýar ({period}; çeşme: {src}).",
+    "per_kwh": "her kWt",
+    "bigmac_h": "Big Mac bahasy",
+    "bigmac_note": "{country} ýurdunda bir Big Mac, ýaşaýyş gymmatyny deňeşdirmegiň ýönekeý usuly",
+    "costs_asof": "{date} senesine degişli maglumatlar",
+    "costs_source": "Çeşme: {src}",
+    "costs_note": "Bu sanlar haýal üýtgeýär, her birnäçe aýda täzelenýär we diňe neşir edilen çeşme bar ýerinde görkezilýär.",
+    "u_sheet": "list",
+    "u_m3": "kub metr",
+    "nav_coins": "Teňňeler we birlikler",
+    "coins_title": "{country} ýurdunda altyn teňňeler we birlikler: altyn düzüminiň gymmaty",
+    "coins_desc": "{country} ýurdunda meşhur teňňeleriň we ýerli altyn birlikleriniň janly altyn bahasy esasynda altyn düzüminiň gymmaty, {cur} bilen.",
+    "coin_weight": "Agram",
+    "coin_fine": "Arassalygy",
+    "coin_pure": "Arassa altyn",
+    "coin_value": "Altyn gymmaty",
+    "coins_note": "Diňe altyn düzümi, janly spot bahasy boýunça. Satyjy bahalary goşmaçalary, ussatlyk hakyny we salgytlary goşýar, şonuň üçin olar ýokary bolýar.",
+    "wl_title": "Gözegçilik sanawy",
+    "wl_add": "Gözegçilik sanawyna goş",
+    "wl_remove": "Gözegçilik sanawyndan aýyr",
+    "wl_empty": "Siz entek hiç bir aktiwi yzarlamaýarsyňyz. Islendik baha sahypasyny açyň we ony şu ýere goşmak üçin ýyldyzy basyň.",
+    "pwa_install": "Radar Price gur",
+    "pwa_install_line": "Has çalt girmek üçin programmany baş ekranyňyza goşuň.",
+    "dismiss": "Ret et",
+    "app_title": "Programmany al",
+    "app_sub": "Janly bahalar, duýduryşlar we grafikler — göni baş ekranyňyzda.",
+    "app_ios_steps": "Safari-de Paýlaş ikonasyny basyň, soňra «Baş ekrana goş» saýlaň.",
+    "app_android_steps": "Brauzer menýusynda (⋮) «Programmany gur» ýa-da «Baş ekrana goş» basyň.",
+    "push_btn": "Maňa habar ber",
+    "push_note": "Baha maksadyňyzdan geçende bu enjama bir habarnama ibereris. Hasap ýa-da elektron poçta gerek däl.",
+    "push_saved": "Duýduryş saklanyldy. Baha maksadyňyzdan geçende bu enjamy bir gezek habardar ederis.",
+    "push_err": "Duýduryş saklanyp bilinmedi. Bahany barlaň we gaýtadan synanyşyň.",
+    "push_denied": "Habarnamalar petiklenen. Brauzer sazlamalaryňyzda bu saýt üçin habarnamalara rugsat beriň, soňra gaýtadan synanyşyň.",
+    "push_unsupported": "Bu brauzer enjam habarnamalaryny goldamaýar.",
+    "push_mine": "Enjamyňyzyň duýduryşlary",
+    "push_del": "Duýduryşy poz",
+    "push_digest": "Gündelik baha jemlemesi",
+    "push_digest_note": "Her ertir yzarlaýan bahalaryňyz bilen bir gysga habarnama — ýa-da entek duýduryşyňyz ýok bolsa, günüň iň uly hereket edijileri.",
+    "push_digest_title": "Gündelik jemlemäňiz",
+    "push_digest_body": "Bahalar häzir: {items}",
+    "cs_faq1_q": "{country} ýurdunda benzin näçä durýar?",
+    "cs_faq1_a": "Bir litr benzin (95 oktan) {country} ýurdunda {petrol} durýar — takmynan {usd} ABŞ dollary. Bu san {src} çeşmesinden, {date} senesi boýunça, häzirki walýuta kursy bilen öwrüldi.",
+    "cs_faq2_q": "{country} ýurdunda öý elektriki näçä durýar?",
+    "cs_faq2_a": "{country} ýurdundaky hojalyklar ähli salgytlary goşmak bilen kWt sagat başyna ortaça {elec} töleýärler ({period}; çeşme: {src}).",
+    "cs_faq3_q": "{country} ýurdunda Big Mac näçä durýar?",
+    "cs_faq3_a": "Bir Big Mac {country} ýurdunda {price} durýar — takmynan {usd} ABŞ dollary (The Economist Big Mac indeksi, {date}). Bu ýurtlaryň arasynda ýaşaýyş gymmatyny deňeşdirmegiň ýönekeý usulydyr.",
+    "cs_faq4_q": "Bu bahalar näçe ýygylykda täzelenýär?",
+    "cs_faq4_a": "Ýangyç, elektrik we Big Mac bahalary haýal üýtgeýär, şonuň üçin olar birnäçe aýdan bir gezek täzelenýär — we her san diňe çap edilen çeşmesi bar ýerde, senesi we çeşmesi şu sahypada görkezilip görkezilýär.",
+    "cn_faq1_q": "{country} ýurdunda teňňeleriň altyn gymmaty şu gün näçe?",
+    "cn_faq1_a": "Ýokardaky her teňňe janly spot bahasy boýunça arassa altyn düzümine görä bahalanýar. Bir gram arassa altyn şu gün {country} ýurdunda {gram} durýar, we tablisa her teňňäniň arassa altyn agramyny şol gymmat bilen köpeldýär.",
+    "cn_faq2_q": "Näme üçin satyjylar şu ýerde görkezilen gymmatlardan köp soraýarlar?",
+    "cn_faq2_a": "Bu sahypadaky gymmatlar diňe altyn düzümini, janly spot bahasy boýunça hasaplaýar. Satyjy bahalary goşmaçalary, ussatlyk hakyny we salgytlary goşýar, şonuň üçin olar ýokary bolýar.",
+    "cn_faq3_q": "Teňňäniň altyn gymmaty nähili hasaplanýar?",
+    "cn_faq3_a": "Teňňäniň agramy onuň arassalygy bilen köpeldilip, gramda arassa altyn düzümini berýär, we şol agram janly altyn bahasy boýunça gram başyna bahalanýar.",
+    "rt_faq1_q": "{country} ýurdunda ABŞ dollarynyň walýuta kursy şu gün näçe?",
+    "rt_faq1_a": "Bir ABŞ dollary şu günki orta bazar kursy boýunça {usd} {cur} deňdir. Şu sahypada sanalan walýutalaryň arasynda islendik mukdary öwürmek üçin ýokardaky öwrüjini ulanyň.",
+    "rt_faq2_q": "Orta bazar walýuta kursy näme?",
+    "rt_faq2_a": "Bu global bazarada walýutanyň satyn alyş we satyş bahalarynyň orta nokadydyr — banklaryň öz aralarynda söwda edýän kursy. Banklar we walýuta çalşyş nokatlary goşmaça goşýar, şonuň üçin pul çalşanyňyzda alýan kursuňyz has az amatly bolýar.",
+    "rt_faq3_q": "Bu walýuta kurslary näçe ýygylykda täzelenýär?",
+    "rt_faq3_a": "Bu sahypadaky walýuta kurslary orta bazar kurslarydyr we her sagatda täzelenýär.",
+    "cl_faq1_q": "{country} ýurdunda altynymyň gymmatyny nähili hasaplamaly?",
+    "cl_faq1_a": "Ýokardaky altyn kalkulýatoryna agramy we karaty giriziň. Ol altynyňyzy janly global bahadan bahalaýar — häzir 24 karat altyn üçin {u} başyna {p} {cur} — saýlan karatyňyzyň arassalygyna görä ölçenýär.",
+    "cl_faq2_q": "Altyn we kümüş üçin näçe zekat bermeli?",
+    "cl_faq2_a": "Zekat gymmatyň 2.5% -idir, altynyňyz 85 gram nisaba — kümüş üçin 595 gram — ýetende we ony bir aý ýylynyň dowamynda saklanyňyzda berilýär. Ýokardaky zekat kalkulýatory ony şu günki bahalar boýunça hasaplaýar. Bu bir görkezme; öz ýagdaýyňyz barada alymdan soraň.",
+    "cl_faq3_q": "Näme üçin dükan kalkulýatoryň gymmatyndan az teklip edýär?",
+    "cl_faq3_a": "Kalkulýator global spot bahasyna esaslanýar. Dükanlar ulanylan altyn üçin mundan az töleýär, sebäbi olar ussatlyk hakyny we öz goşmaçasyny aýyrýarlar.",
+    "ladder_title": "{a} külçeleri agram boýunça: eredilen bahasy we {cur} bilen çaklanylýan dükan bahasy",
+    "shop_title": "Täze satyn almak we ulanylan satmak {a}: {cur} bilen gram başyna dükan bahalary",
+    "gp_title": "{country} ýerli bazarynda altyn gramynyň bahasy",
+    "gp_board": "Ýerli bazar bahasy",
+    "gp_diff": "Spot bahadan tapawut",
+    "gp_note_excl": "Bazar bahalaryna {term} — dükanlaryň her haryda goşýan ýasamak tölegi — we salgyt girmeýär. Tapawut bazar bahasyny şu günki spot bahadan hasaplanan gram bahasy bilen deňeşdirýär.",
+    "gp_note_incl": "Bazar bahalaryna {term} (ýasamak tölegi) girýär. Tapawut bazar bahasyny şu günki spot bahadan hasaplanan gram bahasy bilen deňeşdirýär.",
+    "gp_range": "Adaty {term}: {range}.",
+    "gp_faq_q": "{country} ýerli bazarynda altyn gramynyň bahasy näçe?",
+    "gp_faq_a": "{country}da {k}K altyn gramynyň bazar bahasy {date} senesine {p} {cur} ({src}), {term} we salgytdan öň.",
+    "cs_fuel_q": "{country} ýurdunda {fuel} näçe?",
+    "cs_fuel_a": "{country} ýurdunda bir litr {fuel} {price} durýar — takmynan {usd} ABŞ dollary. San {src} çeşmesinden, {date} ýagdaýyna, häzirki alyş-çalyş hümmeti bilen öwrüldi.",
+    "cs_fuel_h": "{country} ýurdunda görnüşi boýunça ýangyç bahalary",
+    "an_title": "{country} ýurdunda {asset} üçin resmi düzgünleşdirilen baha",
+    "an_line": "{label}: {unit} üçin {price} {cur} ({season}). Çeşme: {src}, {date}.",
+    "an_note": "Bu häkimiýetler tarapyndan bellenen düzgünleşdirilen bahadyr, bazar bahasy däl. Ýokardaky global ölçeg deňeşdirmek üçin öwrülen lomaý salgylanmadyr; ol {country} ýurdundaky baha däl.",
+    "an_faq_q": "{country} ýurdunda {asset} üçin resmi baha näçe?",
+    "u_quintal": "kwintal (100 kg)",
+    "u_ardeb": "ardeb (150 kg)",
+    "kerosene": "Kerosin",
+    "est_median_making": "Global çaklama esasy: ortaça ussatlyk haky {p}%.",
+    "est_median_used": "Global çaklama esasy: ulanylan altyn üçin ortaça arzanladyş {p}%.",
+    "est_size_note": "Barlag edilen goşmaçasy bolmadyk ölçegler (ýarym unsiýa, tola) diňe eredilen bahasyny görkezýär.",
+    "scrap_title": "Döwük altyn kalkulýatory",
+    "scrap_discount": "Satyjy arzanladyşy %",
+    "scrap_melt": "Eredilen bahasy",
+    "tax_title": "Altyn salgyt we töleg kalkulýatory",
+    "tax_type": "Haryt görnüşi",
+    "tax_bullion": "Külçe metal (külçeler we teňňeler)",
+    "tax_jewelry": "Şaý-sepler",
+    "tax_duty": "Gümrük salgyty",
+    "tax_vat": "GBS / GST",
+    "tax_total": "Salgytlary goşmak bilen jemi",
+    "tax_nodata": "Bu saýlaw üçin entek barlag edilen salgyt maglumatlary ýok.",
+    "vat_title": "НДС kalkulýatory",
+    "vat_rate": "НДС derejesi %",
+    "vat_mode": "Baha görnüşi",
+    "vat_incl": "НДС girizilen",
+    "vat_excl": "НДС girizilmedik",
+    "vat_net": "НДС-siz baha",
+    "vat_gross": "НДС-li baha",
+    "fc_title": "Altyn bahasynyň çaklamasy",
+    "fc_desc": "Esasy banklaryň altyn bahasy üçin çaklamalary: çap edilen her maksat çeşmesi we senesi bilen, şu günki bahadan göz öňünde tutulýan hereket we altynyň 52 hepdelik aralygy.",
+    "fc_table": "Banklaryň altyn bahasy çaklamalary",
+    "fc_bank": "Bank",
+    "fc_target": "Maksat",
+    "fc_horizon": "Möhlet",
+    "fc_published": "Çap edilen",
+    "fc_implied": "Göz öňünde tutulýan hereket",
+    "fc_current": "Şu gün altyn bahasy",
+    "fc_note": "Çaklama, çap edijiniň beýan edilen çaklamalaryna görä bahalandyrmasydyr, wada däl. Banklar bu maksatlary ýylyň dowamynda üýtgedýärler, we üýtgetmeler tablonyň bir bölegidir.",
+    "fc_context": "Altyn kontekstde",
+    "fc_hi52": "52 hepdelik iň ýokary",
+    "fc_lo52": "52 hepdelik iň pes",
+    "fc_ath": "Ähli döwrüň iň ýokarysy",
+    "fc_ytd": "Şu ýyl",
+    "fc_source": "Çeşme",
+    "fc_drivers": "Çaklamalaryň esaslanýan zatlary",
+    "fc_h_end2026": "2026-njy ýylyň ahyry",
+    "fc_h_q42026": "2026-njy ýylyň 4-nji çärýeginiň ortaça bahasy",
+    "fc_h_end2027": "2027-nji ýylyň ahyry",
+    "fc_h_h22026": "2026-njy ýylyň ikinji ýarymy",
+    "fc_faq1_q": "2026-njy ýyl üçin altyn bahasynyň çaklamasy näme?",
+    "fc_faq1_a": "Ýeke-täk çaklama ýok. Ýokarda yzarlanýan banklar 2026-njy ýylyň ahyry üçin unsiýa başyna {low} bilen {high} aralygynda ABŞ dollary maksatlaryny çap edýärler, hersi merkezi bank satyn almalary, göterim derejeleri we dollar barada dürli çaklamalar esasynda.",
+    "fc_faq2_q": "Banklaryň altyn çaklamalary dogry çykýarmy?",
+    "fc_faq2_a": "Köplenç takyk däl. 2025-nji ýylda çap edilen bank maksatlary altynyň ýyly hakykatda tamamlan derejesinden pesde galdy. Her maksada bir bankyň ssenariýasy hökmünde garaň we onuň nähili üýtgedilýändigini yzarlaň.",
+    "dv_title": "Altyn, metallar, kripto, harytlar, paýnamalar we walýutalar üçin mugt baha API",
+    "dv_desc": "Altyn, kümüş, senagat metallary, nebit, ekinler, 39 kriptowalýuta, paýnamalar, indeksler we 166 walýuta üçin janly we 5 ýyllyk taryh bahalary bilen mugt we tölegli JSON API. Bir minutda mugt açar soraň.",
+    "dv_intro": "Bahalarymyzy programmada, elektron tablisada, botda ýa-da web saýtyňyzda ulanyň. HTTPS üstünden JSON, 5 ýyllyk gündelik taryh, 166 walýuta. Aşakda mugt açar soraň; tölegli meýilnamalar çäkleri ýokarlandyrýar, we Pro, Business we Local her kategoriýany açýar — köp API-leriň satmaýan senagat, oba hojalyk, paýnama we indeks bahalaryny hem goşmak bilen.",
+    "dv_baseurl": "Esasy URL",
+    "dv_spec": "OpenAPI spesifikasiýasy",
+    "dv_plans": "Meýilnamalar",
+    "dv_plan": "Meýilnama",
+    "dv_price": "Baha",
+    "dv_reqmo": "Aýda islegler",
+    "dv_permin": "Minutda",
+    "dv_assets_col": "Aktiwler",
+    "dv_maxage": "Maglumatlaryň iň köp ýaşy",
+    "dv_free_word": "Mugt",
+    "dv_scope_starter": "Gymmat metallar, kripto, energiýa we walýutalar",
+    "dv_scope_local": "Ähli aktiwler + ýurt boýunça ýerli bahalar",
+    "dv_scope_all": "Ähli aktiwler",
+    "dv_plans_note": "Bahalar aýda USD bolup, üýtgäp biler. Mugt açarlar tassyklama talap edýär; tölegli açarlar töleg tassyklanandan soň awtomatiki işjeňleşýär. Kärhana ýa-da has ýokary çäkler üçin:",
+    "dv_app_note": "Tölegli meýilnamalar programmanyň içinde satylmaýar. Abuna ýazylmak ýa-da uzaltmak üçin web saýtymyzdaky işläp düzüjiler sahypasyny açyň — meýilnamaňyz we API açaryňyz şol ýerde hem hut şeýledir.",
+    "dv_app_btn": "Web saýty aç",
+    "dv_contact_us": "biziň bilen habarlaşyň",
+    "dv_getkey": "Açar al",
+    "dv_email": "Elektron poçta",
+    "dv_plan_label": "Meýilnama",
+    "dv_free_approval": "(mugt, tassyklama gerek)",
+    "dv_paywith": "Töleg usuly",
+    "dv_card": "Kart / PayPal (dünýä boýunça)",
+    "dv_crypto": "Kripto (USDT, BTC, ETH...)",
+    "dv_need": "Size näme gerek?",
+    "dv_everything": "Hemme zat",
+    "dv_syms_label": "Ýa-da belli aktiwler (otur bilen bölünen simwollar, mysal: GOLD, SILVER, BTC)",
+    "dv_purpose": "Näme gurarsyňyz? (islege görä)",
+    "dv_req_free": "Mugt açar sora",
+    "dv_continue": "Tölege dowam et",
+    "dv_your_request": "Islegiňiz",
+    "dv_req_id": "Isleg ID",
+    "dv_status_code": "Status kody",
+    "dv_check": "Statusy barla",
+    "dv_approved": "Tassyklandy. API açaryňyz:",
+    "dv_pending": "Tassyklama garaşylýar. Soň barlamak üçin isleg ID {id} we status kody {token} saklaň.",
+    "dv_awaiting": "Töleg tassyklamasyna garaşylýar. Bir minutdan gaýtadan barlaň.",
+    "dv_rejected": "Ret edildi. {note}",
+    "dv_status": "Status: {status}",
+    "dv_notfound": "Tapylmady. ID we kody barlaň.",
+    "dv_received": "Isleg kabul edildi.",
+    "dv_wrong": "Bir zat ýalňyş gitdi. Gaýtadan synanyşyň.",
+    "dv_quick": "Çalt başlangyç",
+    "dv_endpoint": "Endpoint",
+    "dv_returns": "Gaýtarýar",
+    "dv_ep_overview": "Iň soňky baha, gündelik üýtgeşme, öndürijilik (1 hepdeden 5 ýyla), 52 hepdelik we ähli döwür aralygy, çäkleriňizdäki her aktiw üçin 7 günlük grafik",
+    "dv_ep_chart": "Gündelik taryh (gymmat, açylyş, iň ýokary, iň pes)",
+    "dv_ep_rates": "USD garşy 166 walýuta kursy, her sagatda täzelenýär",
+    "dv_ep_symbols": "Her simwol we açaryňyzyň ony gurşap alýanlygy",
+    "dv_ep_usage": "Meýilnamaňyz, çägiňiz we şu günki ulanyşyňyz",
+    "dv_headers_note": "Her jogapdaky headerler: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Çäkden geçseňiz HTTP 429 alarsyňyz. Jogaplary keşde saklaň we saýty görkeziň.",
+    "dv_supported": "Goldanýan aktiwler",
+    "dv_faq_title": "Köp soralýan soraglar",
+    "dv_cat_precious": "Gymmat metallar (altyn, kümüş, platina, palladiý)",
+    "dv_cat_industrial": "Senagat metallary (mis, nikel, sink, litiý...)",
+    "dv_cat_energy": "Energiýa (nebit, gaz, ýangyçlar)",
+    "dv_cat_agri": "Oba hojalygy (bugdaý, kofe, şeker...)",
+    "dv_cat_crypto": "Kriptowalýutalar",
+    "dv_cat_stock": "Paýnamalar",
+    "dv_cat_index": "Paýnama indeksleri",
+    "dv_cat_forex": "Walýuta jübütleri",
+    "dv_k_precious": "gymmat metallar",
+    "dv_k_industrial": "senagat metallary",
+    "dv_k_energy": "energiýa",
+    "dv_k_agri": "oba hojalygy",
+    "dv_k_crypto": "kriptowalýutalar",
+    "dv_k_stock": "paýnamalar",
+    "dv_k_index": "indeksler",
+    "dv_k_forex": "walýuta jübütleri",
+    "dv_faq1_q": "Baha API hakykatdan mugtmy?",
+    "dv_faq1_a": "Hawa. Mugt meýilnama yzarlaýan her aktiwimizi gurşap alýar — köp baha API-leriniň asla daşamaýan seýrek harytlaryny hem goşmak bilen — aýda 150 isleg bilen. Mugt açarlar el bilen tassyklanýar, adatça bir günüň içinde, we biz sizden saýty görkezmegiňizi soraýarys.",
+    "dv_faq2_q": "Maglumatlar näderejede täze?",
+    "dv_faq2_a": "Fýuçersler, paýnamalar we indeksler takmynan her 15 minutda, esasy kriptolar hakyky wagta golaý, we käbir senagat metallary her birnäçe sagatda täzelenýär. Hiç bir meýilnama sekuntma-sekunt maglumat hödürlemeýär. Her jogap täzeleniş wagtyny öz içine alýar.",
+    "dv_faq3_q": "Haýsy aktiwler gurşalýar?",
+    "dv_faq3_a": "{n} aktiw: {list}, goşmaça 166 walýuta üçin walýuta kurslary.",
+    "dv_faq4_q": "Tölegli meýilnamalar nähili işleýär?",
+    "dv_faq4_a": "Meýilnama we gerek kategoriýalaryňyzy saýlaň, kart (dünýä boýunça) ýa-da kripto bilen töläň, we töleg tassyklananda açaryňyz awtomatiki işjeňleşer.",
+    "dv_faq5_q": "Diňe dünýä bahalarynyň deregine ýerli dükan bahalaryny alyp bilerinmi?",
+    "dv_faq5_a": "Hawa — Local meýilnamasy /v1/local arkaly ýurt boýunça bölek satuw maglumatlaryny goşýar: altyn we kümüş salgytlary, import tölegleri, ussatlyk haklary we külçe goşmaçalary, hersi resmi çeşmesi we barlag senesi bilen, saýlan ýurtlaryňyz üçin. Bu ýurtlaryň köpüsi başga hiç bir API tarapyndan satylmaýar.",
+    "dv_faq6_q": "Taryhy maglumatlary alyp bilerinmi?",
+    "dv_faq6_a": "Hawa, /v1/chart arkaly köp aktiwler üçin takmynan 5 ýyla çenli gündelik taryh.",
+    "nw_title": "Bazar habarlary we gündelik gysgaça beýan",
+    "nw_desc": "Janly bahalardan, banklaryň altyn çaklamalaryndan we World Gold Council, LBMA we Silver Institute çeşmeleriniň täzeliklerinden hasaplanan gündelik bazar beýany.",
+    "nw_brief_h": "Şu günki bazar beýany",
+    "share_btn": "Paýlaş",
+    "brief_movers": "Iň uly hereket edijiler",
+    "card_visit": "Radar Price-a giriň",
+    "card_browse": "Ähli janly bahalary görüň",
+    "nw_brief_sub": "Öz baha maglumatlarymyzdan hasaplandy — pikirler ýok, diňe sanlar.",
+    "nw_targets_h": "Banklaryň altyn çaklamalary",
+    "nw_targets_sub": "Esasy banklaryň altyn üçin garaşýan zatlary — çeşmeler we seneler bilen yzarlanýar.",
+    "nw_targets_link": "Doly çaklama sahypasy",
+    "nw_news_h": "Senagatdan",
+    "nw_news_sub": "World Gold Council, LBMA we Silver Institute çeşmeleriniň täzelikleri, hersi öz çeşmesine baglanyşdyrylan.",
+    "nw_source": "Çeşme",
+    "nw_empty": "Täzelikler häzir elýeterli däl — az salymdan gaýtadan barlaň.",
+    "nw_updated": "Täzelendi {t}",
+    "ct_line": "Çyzyk",
+    "ct_candles": "Şemler",
+    "chart_expand": "Grafigi giňelt",
+    "chart_close": "Doly ekrandan çyk",
+    "hist_title": "Baha taryhy",
+    "hist_date": "Sene",
+    "hist_close": "Ýapylyş",
+    "hist_change": "Üýtgeşme",
+    "cat_more": "Has köp görkez",
+    "cat_less": "Has az görkez",
+    "app_dl_cta": "Programmany ýükläp alyň — şu ýere basyň",
+    "app_dl_pc": "Bu kompýuter üçin",
+    "app_dl_phone": "Mobil görnüşi",
+    "app_dl_pc_steps": "Bu kompýutere gurnamak üçin: brauzeriňiziň menýusyny açyň we “Programmany gurna” saýlaň — ýa-da salgy setiriniň sag ujundaky gurnama nyşanyna basyň.",
+    "app_dl_qr": "Programmany almak üçin telefonyňyzyň kamerasyny koda gönükdiriň",
+    "methodology": "Usulyýet we maglumat çeşmeleri",
+    "spec_title": "Bazar we şertnama spesifikasiýalary",
+    "spec_venue": "Birža we söwda meýdançasy",
+    "spec_size": "Şertnamanyň möçberi",
+    "spec_hours": "Söwda sagatlary",
+    "idxfx_title": "{a} beýleki walýutalarda",
+    "idxfx_note": "Nokatlarda görkezilýär. Göni alyş-çalyş kursy boýunça öwrüldi: 1 USD = {r}.",
+    "ni_hma_title": "Indoneziýanyň HMA/HPM nikel salgylanma bahasy",
+    "ni_hma_note": "Indoneziýanyň ESDM ministrligi nikel üçin HMA/HPM salgylanma bahasyny aýda iki gezek, LME bahalarynyň ortaçalaryndan hasaplap belleýär. Bu sahypa LME esasly göni bahany görkezýär: her {u} üçin {p} {cur}.",
+    "pt_med_title": "Lukmançylyk we diş platinasy",
+    "pt_med_note": "Lukmançylyk platinasy diş bejergisinde we lukmançylyk enjamlarynda ulanylýan platina garyndysydyr. Aýratyn dereje hökmünde söwda edilmeýär — onuň gymmaty göni platina spot bahasyna eýerýär (bu ýerde her {u} üçin {p} {cur}), öndüriji ýa-da satyjy tarapyndan bellenen önümçilik goşmaçasy bilen.",
+    "dv_mcp_title": "MCP serweri (AI gurallary üçin)",
+    "dv_mcp_intro": "AI kömekçileri we beýleki MCP müşderileri Model Context Protocol (MCP) arkaly Radar Price-a göni sorag berip bilerler. Ahyrky nokat REST API bilen birmeňzeş API açaryny ulanýar we ähli gurallar diňe okamak üçindir.",
+    "dv_mcp_tools": "Gurallar: simwollaryň sanawy, aktiw gözlegi, häzirki bahalar, gündelik taryh, walýuta we birlik öwrülişi, aktiwleri deňeşdirmek we maglumat çeşmesi hem-de täzeligi barada metamaglumatlar.",
+    "dataset_technique": "Bahalar köpçülikleýin biržalardan we bazar maglumat akymlaryndan awtomatiki ýygnalýar we salgylanma kurslary boýunça öwrülýär; göni akymy bolmadyk sanlar görkezilen resmi çeşmeden öwrenilýär.",
+    "dataset_technique_researched": "Sanlar görkezilen resmi çeşmelerden öwrenilýär, her çeşmäniň iň soňky neşiri bilen barlanylýar we walýuta öwrülişi ulanylýan ýerinde salgylanma kurslary boýunça öwrülýär.",
+    "u_litre": "litr",
+    "units_weight": "Agram",
+    "units_volume": "Göwrüm",
+    "fuel_tier_quota_first": "Birinji kwota ({volume} L/aý)",
+    "fuel_tier_quota_second": "Ikinji kwota ({volume} L/aý)",
+    "fuel_tier_unrestricted": "Çäklendirilmedik",
+    "fuel_tier_subsidised": "Subsidiýa berlen kwota ({volume} L/aý)",
+    "fuel_tier_international": "Halkara bahasy",
+    "fuel_tier_super_premium": "Super Premium 97",
+    "fuel_tiers_note": "Bir litr üçin ähli baha derejeleri: {tiers}.",
+    "mb_title": "{country} ýerli bazarynda {metal} bahasy",
+    "mb_note": "{unit} üçin tagta bahasy, GST we taýýarlama çykdajylary bolmazdan. Tapawut tagta bahasyny şu günki spotdan alnan baha bilen deňeşdirýär.",
+    "gp_wedge": "Tagta bahasy spotdan näme üçin tapawutlanýar: {why} ({date}; çeşme: {src}).",
+    "gas_h": "Öý tebigy gazy",
+    "gas_note": "Salgytlar, ýygymlar we GBS bilen kWh üçin ortaça öý bahasy (Eurostat orta sarp ediş aralygy, ýylda 20–200 GJ), çeşme setiri başgaça aýtmasa.",
+    "cs_gas_q": "{country} ýurdunda öý tebigy gazy näçe?",
+    "cs_gas_a": "{country} ýurdundaky hojalyklar salgytlary goşmak bilen kWh üçin {gas} töleýärler ({period}; çeşme: {src}).",
+    "an_list_h": "{country} ýurdunda resmi düzgünleşdirilen bahalar",
+    "disc_h": "{country} üçin ýerli bazar belligi",
+    "elec_method": "Esas: bu çeşme setirinde ady tutulan çap edilen tarif. Tarifler bloklaýyn bolanda ilkinji ýa-da adaty blok görkezilýär we ady tutulýar; aýda 300 kWh ulanýan hojalyk başga netijeli baha töläp biler."
   },
-  "silver": {
-   "about": "Kümüş hem gymmat bahaly, hem senagat metalydyr. Onuň bahasy troý unsiýasy bilen görkezilýär we 999, 925 we 800 ýaly arassalykda külçeler, teňňeler we şaý-sepler görnüşinde satylýar.",
-   "drivers": [
-    "Gün panellerinden we elektronikadan senagat islegi",
-    "Altyn bahasy we ABŞ dollary",
-    "Külçeler we teňňeler üçin maýa goýum islegi"
-   ],
-   "uses": [
-    "Şaý-sepler we kümüş gap-gaçlar",
-    "Gün panelleri we elektronika",
-    "Maýa goýum külçeleri we teňňeleri"
-   ]
+  "assets": {
+    "gold": "Altyn",
+    "silver": "Kümüş",
+    "platinum": "Platina",
+    "palladium": "Palladiý",
+    "copper": "Mis",
+    "aluminum": "Alýuminiý",
+    "nickel": "Nikel",
+    "zinc": "Sink",
+    "lead": "Gurşun",
+    "tin": "Galaýy",
+    "cobalt": "Kobalt",
+    "lithium": "Litiý",
+    "uranium": "Uran",
+    "iron-ore": "Demir magdany",
+    "steel": "Polat",
+    "wti-oil": "WTI çig nebiti",
+    "brent-oil": "Brent çig nebiti",
+    "natural-gas": "Tebigy gaz",
+    "gasoline": "Benzin",
+    "heating-oil": "Gyzdyryş ýagy",
+    "wheat": "Bugdaý",
+    "corn": "Mekgejöwen",
+    "soybeans": "Soýa",
+    "rice": "Tüwi",
+    "sugar": "Şeker",
+    "coffee": "Kofe",
+    "cocoa": "Kakao",
+    "cotton": "Pagta",
+    "bitcoin": "Bitcoin",
+    "ethereum": "Ethereum",
+    "bnb": "BNB",
+    "xrp": "XRP",
+    "solana": "Solana",
+    "cardano": "Cardano",
+    "dogecoin": "Dogecoin",
+    "tron": "TRON",
+    "polkadot": "Polkadot",
+    "chainlink": "Chainlink",
+    "litecoin": "Litecoin",
+    "avalanche": "Avalanche",
+    "sp500": "S&P 500",
+    "nasdaq": "Nasdaq Composite",
+    "dow-jones": "Dow Jones",
+    "ftse-100": "FTSE 100",
+    "dax": "DAX",
+    "cac-40": "CAC 40",
+    "nikkei-225": "Nikkei 225",
+    "hang-seng": "Hang Seng",
+    "shanghai": "Shanghai Composite",
+    "nifty-50": "Nifty 50",
+    "sensex": "Sensex",
+    "egx30": "EGX 30",
+    "tasi": "Tadawul All Share (TASI)",
+    "bist-100": "BIST 100",
+    "bovespa": "Bovespa",
+    "asx-200": "ASX 200",
+    "tsx": "S&P/TSX Composite",
+    "kospi": "KOSPI",
+    "euro-stoxx-50": "Euro Stoxx 50",
+    "soybean-oil": "Soýa ýagy",
+    "soybean-meal": "Soýa küspesi",
+    "oats": "Süle",
+    "orange-juice": "Apelsin şiresi",
+    "live-cattle": "Diri mal",
+    "feeder-cattle": "Semretmek üçin mal",
+    "lean-hogs": "Arryk doňuz eti",
+    "milk": "Süýt (III synp)",
+    "lumber": "Agaç materiallary",
+    "coal": "Kömür (Newcastle)",
+    "tea": "Çaý",
+    "palm-oil": "Palma ýagy",
+    "coconut-oil": "Kokos ýagy",
+    "sunflower-oil": "Günebakar ýagy",
+    "rapeseed-oil": "Raps ýagy",
+    "rubber": "Tebigy kauçuk",
+    "urea": "Karbamid döküni",
+    "dap": "DAP döküni",
+    "potash": "Potaş (kaliý hloridi)",
+    "phosphate-rock": "Fosfat magdany",
+    "beef": "Sygyr eti",
+    "chicken": "Towuk eti",
+    "banana": "Bananlar",
+    "orange": "Apelsinler",
+    "fish-meal": "Balyk uny",
+    "plywood": "Fanera",
+    "sawnwood": "Kesilen agaç (Malaýziýa)",
+    "steel-hrc": "Gyzgyn togalanan polat (HRC)"
   },
-  "platinum": {
-   "about": "Platina seýrek, dykyz gymmat bahaly metal bolup, köp döwürlerde agramy boýunça altyndan gymmat bolýar. Onuň bahasy troý unsiýasy bilen görkezilýär.",
-   "drivers": [
-    "Awtoulag katalizatorlaryndan isleg",
-    "Esasan Günorta Afrikadan we Russiýadan magdan üpjünçiligi",
-    "Maýa goýum islegi we altyn bahasy"
-   ],
-   "uses": [
-    "Katalizatorlar",
-    "Şaý-sepler",
-    "Himiýa senagaty we wodorod tehnologiýasy"
-   ]
+  "kw": {
+    "price": "bahasy",
+    "today": "şu gün",
+    "live": "janly",
+    "rate": "kursy",
+    "per_gram": "gramyna",
+    "ounce": "unsiýa",
+    "bar": "külçe",
+    "used": "ulanylan",
+    "karat": "karat",
+    "chart": "grafik",
+    "convert": "öwrüji",
+    "calculator": "kalkulýator",
+    "zakat": "zekat",
+    "forecast": "çaklama",
+    "futures": "fýuçers",
+    "history": "taryh",
+    "jewelry": "şaý-sepler",
+    "news": "habarlar",
+    "scrap": "döwük",
+    "world": "dünýä"
   },
-  "palladium": {
-   "about": "Palladiý esasan benzinli awtoulaglaryň katalizatorlarynda ulanylýan seýrek gymmat bahaly metaldyr. Onuň bahasy troý unsiýasy bilen görkezilýär.",
-   "drivers": [
-    "Awtoulag önümçiligi we zyňyndy düzgünleri",
-    "Russiýadan we Günorta Afrikadan magdan üpjünçiligi",
-    "Platina bilen çalşyrylma"
-   ],
-   "uses": [
-    "Katalizatorlar",
-    "Elektronika",
-    "Stomatologiýa we şaý-sepler"
-   ]
+  "legal": {
+    "about": [
+      "{site} altyn, kümüş, beýleki metallar, energiýa, ekinler, paýnamalar, indeksler, kriptowalýutalar we walýutalar üçin köp ýurtlarda we dillerde öz walýutaňyzda janly bahalary görkezýär.",
+      "Bahalar köpçülikleýin bazar maglumat akymlaryndan alynýar we her birnäçe minutda täzelenýär. Käbir bahalar köpçülik sahypalaryndan ýa-da el bilen täzelenýär we çeşmesini görkezýär.",
+      "Ýerli bölek çaklamalar global baha adaty salgytlary, ussatlyk haklaryny we satyjy goşmaçalaryny goşýar, çeşmeler we sene görkezilýär. Olar çaklamadyr, nyrh däldir.",
+      "Şeýle hem altyn gymmaty, zekat, peýda we birlikler üçin hasaplaýjylary, walýuta öwrüjisini we baha duýduryşlaryny hödürleýäris."
+    ],
+    "privacy": [
+      "Biz hasap ýa-da şahsy maglumat talap etmeýäris. Brauzeriňizde diňe diliňizi, ýurduňyzy we tema saýlawyňyzy saklaýarys.",
+      "Mahabatlar açylanda, olar Google AdSense tarapyndan berilýär, ol degişli mahabatlary görkezmek üçin cookie ulanyp biler. Muny Google mahabat sazlamalaryňyzda dolandyryp bilersiňiz.",
+      "Saýty gowulandyrmak üçin anonim, jemlenen sapar statistikasy ýygnalyp bilner.",
+      "Myhmanlaryň saýty nähili ulanýandygyny jemlenen görnüşde düşünmek üçin Google Analytics ulanýarys. Google Analytics girilen sahypalar, takmynan ýerleşiş, enjam we brauzer görnüşi ýaly ulanyş maglumatlaryny ýygnaýar we bu maksat üçin Google-yň öz gizlinlik syýasatyna laýyklykda cookie goýýar. Ýewropa Ykdysady Sebitinde, Beýik Britaniýada we Şweýsariýada analitika we mahabat ammarlary deslapky ýagdaýda öçürilendir. Biz bu maglumatlary aýratyn myhmanlary tanamak üçin hiç haçan ulanmaýarys, we siz islendik wagt Google Analytics brauzer goşundysy arkaly ýüz öwrüp bilersiňiz.",
+      "Habarlaşyk hatlary şeýle hem iberilen tor adresini hasaba alýar, şeýdip biz jogap berip we hyýanatçylygyň öňüni alyp bileris. Maglumatlaryňyzyň pozulmagyny islendik wagt bizden sorap bilersiňiz — maglumatlary pozmak sahypasyna serediň."
+    ],
+    "contact": [
+      "Soraglar, düzedişler ýa-da hyzmatdaşlyk haýyşlary: saýt işe başlansoň, şu sahypada neşir edilen aragatnaşyk salgysyny ulanyň.",
+      "Ýalňyş baha görseňiz, aktiwi, ýurdy we dogry gymmaty nirede görendigiňizi bize aýdyň."
+    ],
+    "terms": [
+      "{site} saýtyny ulanmak bilen şu şertlere razy bolýarsyňyz. Saýt umumy maglumat üçin berilýär.",
+      "Bahalar, grafikler we çaklamalar görkezme häsiýetli bolup, gijikdirilen ýa-da ýalňyş bolup biler we söwda ýa-da satyn alyş üçin ýeke-täk esas hökmünde ulanylmaly däldir.",
+      "Maglumatlary köpçülikleýin göçürip ýa-da gaýtadan satyp bilmersiňiz. Awtomatlaşdyrylan giriş üçin mugt API-myzy ulanyň we saýty çeşme görkeziň.",
+      "Hyzmatyň islendik bölegini islendik wagt üýtgedip ýa-da togtadyp bileris we ony ulanmakdan dörän zyýanlar üçin jogapkär däldiris.",
+      "Hyzmat Radar Price tarapyndan berilýär.",
+      "Tölegli API meýilnamasyny satyn alyp ýatyrsaňyz, häzirki döwrüň ulanylmadyk bölegini ulanylmadyk günlere proporsional ýagdaýda gaýtaryp berýäris; ýatyrýan günüňiz ulanylan gün hasaplanýar. Meýilnama şu şertleri bozany üçin ýatyrylan bolsa, bu güýje girmeýär."
+    ],
+    "disclaimer": [
+      "{site} broker, bank ýa-da maliýe geňeşçisi däldir we maýa goýum maslahatyny bermeýär.",
+      "Ýerli bölek çaklamalar, külçe goşmaçalary we yza satyn alyş sanlary köpçülik çeşmelerinden düzülen çaklamalardyr. Dükanlar tapawutlanýar, bahany hemişe satyjy bilen tassyklaň.",
+      "Geçmiş görkezijiler geljekki netijeleri çaklamaýar. Metallara, paýnamalara we kriptowalýutalara maýa goýmak töwekgelçilikli bolup, goýlan puluň ýitirilmegini hem öz içine alýar."
+    ],
+    "cookies": [
+      "Biz diňe diliňizi, ýurduňyzy we temaňyzy ýatda saklamak üçin zerur bolan brauzer ammarlaryny ulanýarys.",
+      "Mahabatlar açylanda, olar Google AdSense tarapyndan berilýär, ol degişli mahabatlary görkezmek üçin cookie goýup biler. Muny Google mahabat sazlamalaryňyzda dolandyryp bilersiňiz.",
+      "Razylyk talap edilýän sebitlerdäki myhmanlardan mahabat cookie-leri ulanylmazdan öň soralar.",
+      "Analitika cookie-leri: Google Analytics saparlary sanamak we saýtyň jemlenen görnüşde nähili ulanylýandygyny ölçemek üçin cookie goýýar (mysal üçin _ga). Ýewropa Ykdysady Sebitinde, Beýik Britaniýada we Şweýsariýada bu cookie-ler deslapky ýagdaýda öçürilen bolýar."
+    ],
+    "developers": [
+      "Baha API-myz kiçi taslamalar üçin mugtdur. Aşakda açar dörediň we ony x-api-key headerinde iberiň.",
+      "Endpointler: ähli bahalar we görkezijiler üçin /v1/overview, taryh üçin /v1/chart/SYMBOL?days=365, walýuta kurslary üçin /v1/rates.",
+      "Mugt açarlar aýda 150 soraga rugsat berýär (günde iň köp 10). Jogaplar bir minut keşde saklanýar, şondan çalt jaň etmeň.",
+      "Bahalamyzy görkezende saýty çeşme görkeziň."
+    ],
+    "methodology": [
+      "{site} 215 ýurtda we 97 dilde metallaryň, energiýanyň, oba hojalyk harytlarynyň, kriptowalýutalaryň, paý indeksleriniň, paýnamalaryň we walýutalaryň bahalaryny neşir edýär. Bu sahypa sanlaryň nireden gelýändigini, ýerli bahalaryň nähili hasaplanýandygyny we gijikdirmeleri, çaklamalary we ýalňyşlyklary nähili çözýändigimizi düşündirýär — saýtyň özi gurlan şol bir düzgünler.",
+      "Global görkeziji bahalar jemgyýetçilik bazar maglumat akymlaryndan (birža fýuçersleri we spot bahalarynyň salgylanmalary) gelýär. Senagat metallarynyň bahalary görkezilmezden öň birden köp jemgyýetçilik çeşme bilen deňeşdirilýär, kriptowalýuta bahalary bolsa jemgyýetçilik birža maglumatlaryndan gelýär. Eger akym bir aktiw üçin mümkin bolan aralykdan daşda bahany habar berse, baha awtomatik usulda ret edilýär we soňky tassyklanan baha ýerinde galýar.",
+      "Baha taryhy öz maglumat bazamyzda hemişelik saklanýar.",
+      "Ýerli baha — häzirki walýuta kursy bilen öwrülen we şol bazarda ulanylýan birlikde aňladylýan global görkezijidir (gram, unsiýa, tola, kilo, barrel, litr we başgalar). Altyn takyk 31.1034768 gramlyk troý unsiýasy bilen öwrülýär, karat bahalary bolsa arassalygy boýunça ölçelen arassa metal bahasydyr (24, 21, 18 we 14 karat). Walýuta kurslary bahalaryň özi bilen bilelikde ýygnalýar, şonuň üçin ýerli görkeziji we onuň global görkezijisi hemişe şol bir pursada degişlidir.",
+      "198 ýurt üçin ýerli satyjylaryň we resmi çeşmeleriň hakykatda näçe alýandygyny — salgytlary, ýasama töleglerini we adaty goşmaça tölegleri goşmak bilen — derňeýäris we bu sanlary çeşmeleri bilen bilelikde görkezýäris. Galan ýurtlar üçin we derňelen görkeziji bolmadyk guýma we teňňe bahalary üçin, derňelen ýurtlaryň medianasyna esaslanýan çaklamany görkezýäris we ony çaklama hökmünde belläýäris. Çaklama hiç haçan derňelen ýerli baha hökmünde görkezilmeýär.",
+      "Bazarlar açyk wagty bahalar her birnäçe minutdan täzelenýär we sahypalar berk tertip boýunça täzeden gurulýar; brauzeriňizde açyk sahypalar her 60 sekuntda iň soňky bahany barlaýar. Bazarlar dynç günleri we baýramçylyklarda ýapylýar, käbir hatarlar bolsa tebigaty boýunça aýlykdyr — şeýle ýagdaýlarda iň soňky elýeterli baha senesi bilen görkezilýär. Eger bahany tapyp bilmesek, ony elýeterli däl hökmünde görkezýäris: biz hiç haçan baha oýlap tapmaýarys, doldurmaýarys ýa-da köne bahany öňe sürüp häzirki baha hökmünde görkezmeýäris.",
+      "Biz çaklamalary hakykat hökmünde neşir etmeýäris. Saýtdaky ýeke-täk çaklama sahypasy atlandyrylan banklaryň we edaralaryň neşir eden baha maksatlaryny, her birini çeşmesi we barlanan senesi bilen sanalýar. Ýalňyşlyk görseňiz, support@radarprice.org salgysyna ýazyň — tassyklanan ýalňyşlyklar maglumatda düzedilýär we saýtdaky her görkeziji şol maglumatdan döredilýändigi üçin, düzediş görkezijiniň görkezilýän ähli ýerinde peýda bolýar."
+    ]
   },
-  "copper": {
-   "about": "Mis esasy senagat metalydyr. Onuň bahasy metrik tonna bilen görkezilýär we global ykdysady saglygyň alamaty hökmünde synlanýar.",
-   "drivers": [
-    "Gurluşyk we önümçilik islegi, esasan Hytaýda",
-    "Magdan üpjünçiligi we ätiýaçlar",
-    "ABŞ dollary we söwda syýasaty"
-   ],
-   "uses": [
-    "Elektrik simleri we elektrik torlary",
-    "Gurluşyk we santehnika",
-    "Elektrik ulaglary we gaýtadan dikeldilýän energiýa"
-   ]
-  },
-  "aluminum": {
-   "about": "Alýuminiý boksitden köp mukdarda elektrik energiýasy bilen öndürilýän ýeňil, giňden ulanylýan metaldyr. Onuň bahasy metrik tonna bilen görkezilýär.",
-   "drivers": [
-    "Eritmek üçin energiýa çykdajylary",
-    "Awtoulaglardan, gaplamadan we gurluşykdan isleg",
-    "Hytaýda önümçilik we söwda pajlary"
-   ],
-   "uses": [
-    "Gaplama we bankalar",
-    "Awtoulaglar we uçarlar",
-    "Gurluşyk"
-   ]
-  },
-  "nickel": {
-   "about": "Nikel poslamaýan polat we batareýler öndürmek üçin ulanylýan metaldyr. Onuň bahasy London Metal Biržasynda metrik tonna bilen görkezilýär.",
-   "drivers": [
-    "Poslamaýan polat islegi",
-    "Elektrik ulag batareýlerine isleg",
-    "Indoneziýadan we Filippinlerden üpjünçilik"
-   ],
-   "uses": [
-    "Poslamaýan polat",
-    "Batareýler",
-    "Gatşyklar"
-   ]
-  },
-  "zinc": {
-   "about": "Sink esasan polady posdan goramak üçin galvanizlemekde ulanylýar. Onuň bahasy metrik tonna bilen görkezilýär.",
-   "drivers": [
-    "Polat we gurluşyk islegi",
-    "Magdan üpjünçiligi we erediji zawodlaryň önümçiligi",
-    "Ýewropada we Hytaýda energiýa bahalary"
-   ],
-   "uses": [
-    "Polady galvanizlemek",
-    "Bürünç we gatşyklar",
-    "Batareýler"
-   ]
-  },
-  "lead": {
-   "about": "Gurşun esasan ulag batareýlerinde ulanylýan dykyz metaldyr. Onuň bahasy metrik tonna bilen görkezilýär.",
-   "drivers": [
-    "Awtoulag we batareý islegi",
-    "Gaýtadan işlenen üpjünçilik",
-    "Magdan önümçiligi we daşky gurşaw düzgünleri"
-   ],
-   "uses": [
-    "Ulag batareýleri",
-    "Radiasiýadan gorag",
-    "Kabeller we gatşyklar"
-   ]
-  },
-  "tin": {
-   "about": "Galaýy esasan elektronikada lehim hökmünde ulanylýan seýrek metaldyr. Onuň bahasy metrik tonna bilen görkezilýär.",
-   "drivers": [
-    "Elektronika we çip islegi",
-    "Indoneziýadan, Mýanmadan we Perudan magdan üpjünçiligi",
-    "Ätiýaçlar we söwda düzgünleri"
-   ],
-   "uses": [
-    "Elektronika üçin lehim",
-    "Azyk bankalary",
-    "Himikatlar"
-   ]
-  },
-  "cobalt": {
-   "about": "Kobalt esasan Kongo Demokratik Respublikasynda gazylyp alynýan batareý metalydyr. Onuň bahasy metrik tonna bilen görkezilýär.",
-   "drivers": [
-    "Elektrik ulag we batareý islegi",
-    "Kongodaky magdan üpjünçiligi we eksport düzgünleri",
-    "Batareý himiýasyndaky üýtgeşmeler"
-   ],
-   "uses": [
-    "Batareýler",
-    "Super gatşyklar",
-    "Magnitler"
-   ]
-  },
-  "lithium": {
-   "about": "Litiý karbonaty zarýad alýan batareýler üçin esasy çig maldyr. Görkezilýän baha Hytaýda batareý derejeli karbonat üçin bolup, metrik tonna ABŞ dollaryna öwrülendir.",
-   "drivers": [
-    "Elektrik ulag satuwlary",
-    "Täze magdan we arassalaýyş üpjünçiligi",
-    "Batareýler barada hökümet syýasaty"
-   ],
-   "uses": [
-    "Elektrik ulag batareýleri",
-    "Telefonlar we noutbuklar",
-    "Energiýa saklamak"
-   ]
-  },
-  "uranium": {
-   "about": "Uran ýadro elektrik stansiýalarynyň ýangyjydyr. Onuň bahasy U3O8-iň funty üçin ABŞ dollarynda görkezilýär.",
-   "drivers": [
-    "Ýadro stansiýalarynyň gaýtadan işe girizilmegi we täze reaktorlar",
-    "Esasan Gazagystandan we Kanadadan magdan önümçiligi",
-    "Hökümet ätiýaçlary we sanksiýalar"
-   ],
-   "uses": [
-    "Ýadro energiýasy",
-    "Lukmançylyk izotoplary"
-   ]
-  },
-  "iron-ore": {
-   "about": "Demir magdany polat üçin esasy çig maldyr. Görkezilýän baha 62% demir düzümi bilen Hytaýa eltilýän, metrik tonna üçindir.",
-   "drivers": [
-    "Hytaý polat önümçiligi",
-    "Awstraliýadan we Braziliýadan üpjünçilik",
-    "Emläk we infrastruktura çykdajylary"
-   ],
-   "uses": [
-    "Polat öndürmek"
-   ]
-  },
-  "steel": {
-   "about": "Polat demriň gatşygy bolup, tas ähli senagatda ulanylýar. Görkezilýän baha Hytaýda polat armatura üçin bolup, metrik tonna ABŞ dollaryna öwrülendir.",
-   "drivers": [
-    "Gurluşyk islegi",
-    "Demir magdany we koks kömri çykdajylary",
-    "Hökümet önümçilik çäkleri"
-   ],
-   "uses": [
-    "Jaýlar we köprüler",
-    "Awtoulaglar we maşynlar"
-   ]
-  },
-  "steel-hrc": {
-   "about": "Gyzgyn togalanan polat rulony önümçilikde ulanylýan tekiz polat önümidir. Görkezilýän baha ABŞ-nyň Orta Günbataryna eltmek üçin metrik tonna başynadyr.",
-   "drivers": [
-    "Awtoulaglardan we gurluşykdan ABŞ islegi",
-    "Import pajlary we bäsdeşlik",
-    "Çig mal we energiýa çykdajylary"
-   ],
-   "uses": [
-    "Awtoulaglar we öý enjamlary",
-    "Turbalar we gurluşyk"
-   ]
-  },
-  "lumber": {
-   "about": "Agaç fýuçersleri jaý gurluşygynda ulanylýan ýumşak agajyň bahasyny yzarlaýar we 1,000 tagta fut bilen görkezilýär.",
-   "drivers": [
-    "Jaý gurluşygynyň başlangyçlary we ipoteka derejeleri",
-    "Agaç kesýän zawodlaryň önümçiligi we tokaý ýangynlary",
-    "ABŞ bilen Kanadanyň arasyndaky söwda pajlary"
-   ],
-   "uses": [
-    "Jaý karkaslary",
-    "Mebel we gaplama"
-   ]
-  },
-  "wti-oil": {
-   "about": "WTI ABŞ-nyň çig nebit ölçegidir, barrel bilen görkezilýär we Oklahoma ştatynyň Kuşing şäherinde eltilýär.",
-   "drivers": [
-    "OPEC we ABŞ önümçilik kararlary",
-    "Global ykdysady ösüş",
-    "Ätiýaçlar, geosýyasat we ABŞ dollary"
-   ],
-   "uses": [
-    "Benzin, dizel we reaktiw ýangyç",
-    "Plastmassa we himikatlar"
-   ]
-  },
-  "brent-oil": {
-   "about": "Brent çig nebit üçin global ölçegdir, barrel bilen görkezilýär we ABŞ-dan daşarda satylýan nebitiň köpüsini bahalaýar.",
-   "drivers": [
-    "OPEC+ önümçilik kararlary",
-    "Global isleg, esasan Hytaýdan we Hindistandan",
-    "Öndüriji sebitlerdäki konfliktler we sanksiýalar"
-   ],
-   "uses": [
-    "Benzin, dizel we reaktiw ýangyç",
-    "Plastmassa we himikatlar"
-   ]
-  },
-  "natural-gas": {
-   "about": "Tebigy gaz bu ýerde ABŞ-nyň Henry Hub bahasy bilen her MMBtu üçin görkezilýär. Ol gyzdyrmak, elektrik öndürmek we senagat üçin ulanylýar.",
-   "drivers": [
-    "Howa we gyzdyryş islegi",
-    "Ammar derejeleri we önümçilik",
-    "Suwuklandyrylan tebigy gaz eksporty"
-   ],
-   "uses": [
-    "Elektrik öndürmek",
-    "Öý gyzdyrmak we nahar bişirmek",
-    "Dökün we himikatlar"
-   ]
-  },
-  "gasoline": {
-   "about": "Benzin fýuçersleri ABŞ dollarynda gallon başyna lomaý benzin bahalaryny yzarlaýar.",
-   "drivers": [
-    "Çig nebit bahasy",
-    "Nebit arassalaýyş zawodlarynyň önümçiligi we tomus syýahat möwsümi",
-    "Ätiýaçlar we düzgünler"
-   ],
-   "uses": [
-    "Awtoulag ýangyjy"
-   ]
-  },
-  "heating-oil": {
-   "about": "Gyzdyryş ýagy fýuçersleri ABŞ dollarynda gallon başyna lomaý dizel we gyzdyryş ýangyjyny yzarlaýar.",
-   "drivers": [
-    "Çig nebit bahasy",
-    "Gyş howasy",
-    "Ýük awtoulaglaryndan we senagatdan dizel islegi"
-   ],
-   "uses": [
-    "Öý gyzdyrmak",
-    "Dizel ýangyjy"
-   ]
-  },
-  "wheat": {
-   "about": "Bugdaý dünýäniň esasy azyk däneleriniň biridir. Baha Çikago biržasynda buşel bilen görkezilýär.",
-   "drivers": [
-    "Esasy ösýän sebitlerdäki howa",
-    "Russiýadan, Ukrainadan, ABŞ-dan we ÝB-den eksport",
-    "Ätiýaçlar, energiýa bahalary we ABŞ dollary"
-   ],
-   "uses": [
-    "Çörek, makaron we un",
-    "Mal iými"
-   ]
-  },
-  "corn": {
-   "about": "Mekgejöwen esasy azyk we iým dänesi hem-de etanol çeşmesidir. Baha Çikago biržasynda buşel bilen görkezilýär.",
-   "drivers": [
-    "ABŞ we Braziliýa hasyllary",
-    "Etanol we mal iými islegi",
-    "Howa we eksport"
-   ],
-   "uses": [
-    "Mal iými",
-    "Etanol ýangyjy",
-    "Azyk we şerbetler"
-   ]
-  },
-  "soybeans": {
-   "about": "Soýa ýaga we küspä gaýtadan işlenýär. Baha Çikago biržasynda buşel bilen görkezilýär.",
-   "drivers": [
-    "ABŞ, Braziliýa we Argentina ekinleri",
-    "Hytaý import islegi",
-    "Bioýangyç syýasaty"
-   ],
-   "uses": [
-    "Nahar ýagy",
-    "Mal iými",
-    "Biodizel"
-   ]
-  },
-  "rice": {
-   "about": "Şaly milliardlarça adam üçin esasy azykdyr. Baha Çikago biržasynda 100 funt bilen görkezilýär.",
-   "drivers": [
-    "Aziýada musson we hasyl şertleri",
-    "Hindistanyň, Taýlandyň we Wýetnamiň eksport düzgünleri",
-    "Ätiýaçlar we azyk bahalary"
-   ],
-   "uses": [
-    "Azyk"
-   ]
-  },
-  "sugar": {
-   "about": "Çig şeker fýuçersleri şekeriň dünýä bahasyny yzarlaýar we ABŞ dollarynda funt bilen görkezilýär.",
-   "drivers": [
-    "Braziliýa we Hindistan şekerçiňrik hasyllary",
-    "Braziliýada etanol islegi",
-    "Howa we walýutalar"
-   ],
-   "uses": [
-    "Azyk we içgiler",
-    "Etanol"
-   ]
-  },
-  "coffee": {
-   "about": "Arabika kofe fýuçersleri kofe däneleriniň dünýä bahasyny yzarlaýar we ABŞ dollarynda funt bilen görkezilýär.",
-   "drivers": [
-    "Braziliýada we Kolumbiýada howa",
-    "Ätiýaçlar we eksport",
-    "Walýutalar we isleg"
-   ],
-   "uses": [
-    "Kofe içgileri"
-   ]
-  },
-  "cocoa": {
-   "about": "Kakao fýuçersleri kakao däneleriniň bahasyny yzarlaýar we ABŞ dollarynda metrik tonna bilen görkezilýär.",
-   "drivers": [
-    "Pili süňki kenarynda we Ganada hasyllar",
-    "Kesel we howa",
-    "Şokolad islegi"
-   ],
-   "uses": [
-    "Şokolad we süýjüler",
-    "Kosmetika"
-   ]
-  },
-  "cotton": {
-   "about": "Pagta fýuçersleri çig pagtanyň dünýä bahasyny yzarlaýar we ABŞ dollarynda funt bilen görkezilýär.",
-   "drivers": [
-    "ABŞ-da, Hindistanda we Hytaýda howa",
-    "Dokma islegi",
-    "Nebit bahalary we walýutalar"
-   ],
-   "uses": [
-    "Egin-eşik we dokma önümleri"
-   ]
-  },
-  "bitcoin": {
-   "about": "Bitcoin ilkinji we iň uly kriptowalýutadyr. Ol biržalarda gije-gündiz söwda edilýär we üpjünçiligi 21 million teňňe bilen çäklendirilendir.",
-   "drivers": [
-    "Maýadar islegi we ETF akymlary",
-    "Göterim derejeleri we töwekgelçilik islegi",
-    "Düzgünleşdirme we habarlar"
-   ]
-  },
-  "ethereum": {
-   "about": "Ethereum akylly şertnamalar we programmalar üçin blokçeýndir, onuň teňňesi efir ikinji iň uly kriptowalýutadyr.",
-   "drivers": [
-    "Ethereum programmalarynyň ulanylyşy",
-    "Tor täzelenmeleri we tölegler",
-    "Bazar duýgusy"
-   ]
-  },
-  "bnb": {
-   "about": "BNB, BNB Chain we Binance birža ekosistemasynyň teňňesidir.",
-   "drivers": [
-    "Birža işjeňligi we tölegler",
-    "Token ýakylmalary",
-    "Düzgünleşdirme"
-   ]
-  },
-  "xrp": {
-   "about": "XRP, XRP Ledger-de çalt halkara tölegler üçin ulanylýan kriptowalýutadyr.",
-   "drivers": [
-    "Kazyýet we düzgünleşdirme habarlary",
-    "Bank we töleg hyzmatdaşlyklary",
-    "Bazar duýgusy"
-   ]
-  },
-  "solana": {
-   "about": "Solana programmalar we tölegler üçin çalt blokçeýndir, SOL onuň teňňesidir.",
-   "drivers": [
-    "Programma we token işjeňligi",
-    "Tor ygtybarlylygy",
-    "Bazar duýgusy"
-   ]
-  },
-  "cardano": {
-   "about": "Cardano proof-of-stake blokçeýndir, ADA onuň teňňesidir.",
-   "drivers": [
-    "Ösüş öňegidişligi",
-    "Steýking",
-    "Bazar duýgusy"
-   ]
-  },
-  "dogecoin": {
-   "about": "Dogecoin degişme teňňesi hökmünde başlandy we iň köp söwda edilýän kriptowalýutalaryň birine öwrüldi.",
-   "drivers": [
-    "Sosial media ünsi",
-    "Bazar duýgusy",
-    "Töleg kabul edilişi"
-   ]
-  },
-  "tron": {
-   "about": "TRON stabilkoin geçirimleri üçin giňden ulanylýan blokçeýndir, TRX onuň teňňesidir.",
-   "drivers": [
-    "Stabilkoin geçirim işjeňligi",
-    "Tor tölegleri",
-    "Bazar duýgusy"
-   ]
-  },
-  "polkadot": {
-   "about": "Polkadot köp blokçeýnleri birleşdirýär, DOT onuň teňňesidir.",
-   "drivers": [
-    "Tor ösüşi",
-    "Steýking",
-    "Bazar duýgusy"
-   ]
-  },
-  "chainlink": {
-   "about": "Chainlink blokçeýnlere hakyky dünýä maglumatlaryny berýär, LINK onuň teňňesidir.",
-   "drivers": [
-    "Beýleki programmalar tarapyndan ulanylyşy",
-    "Hyzmatdaşlyklar",
-    "Bazar duýgusy"
-   ]
-  },
-  "litecoin": {
-   "about": "Litecoin Bitcoin-dan has çalt tölegler üçin döredilen iň gadymy kriptowalýutalaryň biridir.",
-   "drivers": [
-    "Bitcoin bahasy",
-    "Töleg kabul edilişi",
-    "Bazar duýgusy"
-   ]
-  },
-  "avalanche": {
-   "about": "Avalanche çalt blokçeýn platformasydyr, AVAX onuň teňňesidir.",
-   "drivers": [
-    "Programma işjeňligi",
-    "Tor täzelenmeleri",
-    "Bazar duýgusy"
-   ]
-  },
-  "sp500": {
-   "about": "S&P 500 ABŞ-nyň 500 iň uly kompaniýasyny yzarlaýar we ABŞ paýnama bazarynyň esasy ölçegidir.",
-   "drivers": [
-    "Kompaniýalaryň girdejileri",
-    "Göterim derejeleri we inflýasiýa",
-    "Ykdysady we syýasy habarlar"
-   ]
-  },
-  "nasdaq": {
-   "about": "Nasdaq Composite Nasdaq-da hasaba alnan müňlerçe paýnamany yzarlaýar, tehnologiýa kompaniýalarynda güýçli agramy bar.",
-   "drivers": [
-    "Kompaniýalaryň girdejileri",
-    "Göterim derejeleri we inflýasiýa",
-    "Ykdysady we syýasy habarlar"
-   ]
-  },
-  "dow-jones": {
-   "about": "Dow Jones Industrial Average ABŞ-nyň 30 uly kompaniýasyny yzarlaýar.",
-   "drivers": [
-    "Kompaniýalaryň girdejileri",
-    "Göterim derejeleri we inflýasiýa",
-    "Ykdysady we syýasy habarlar"
-   ]
-  },
-  "ftse-100": {
-   "about": "FTSE 100 Londonda hasaba alnan 100 iň uly kompaniýany yzarlaýar.",
-   "drivers": [
-    "Kompaniýalaryň girdejileri",
-    "Göterim derejeleri we inflýasiýa",
-    "Ykdysady we syýasy habarlar"
-   ]
-  },
-  "dax": {
-   "about": "DAX Frankfurt-da hasaba alnan 40 uly nemes kompaniýasyny yzarlaýar.",
-   "drivers": [
-    "Kompaniýalaryň girdejileri",
-    "Göterim derejeleri we inflýasiýa",
-    "Ykdysady we syýasy habarlar"
-   ]
-  },
-  "cac-40": {
-   "about": "CAC 40 Parižde hasaba alnan 40 uly kompaniýany yzarlaýar.",
-   "drivers": [
-    "Kompaniýalaryň girdejileri",
-    "Göterim derejeleri we inflýasiýa",
-    "Ykdysady we syýasy habarlar"
-   ]
-  },
-  "nikkei-225": {
-   "about": "Nikkei 225 Tokioda hasaba alnan 225 uly kompaniýany yzarlaýar.",
-   "drivers": [
-    "Kompaniýalaryň girdejileri",
-    "Göterim derejeleri we inflýasiýa",
-    "Ykdysady we syýasy habarlar"
-   ]
-  },
-  "hang-seng": {
-   "about": "Hang Seng indeksi Gonkongda hasaba alnan iň uly kompaniýalary yzarlaýar.",
-   "drivers": [
-    "Kompaniýalaryň girdejileri",
-    "Göterim derejeleri we inflýasiýa",
-    "Ykdysady we syýasy habarlar"
-   ]
-  },
-  "shanghai": {
-   "about": "Shanghai Composite Şanhaý biržasynda hasaba alnan ähli paýnamalary yzarlaýar.",
-   "drivers": [
-    "Kompaniýalaryň girdejileri",
-    "Göterim derejeleri we inflýasiýa",
-    "Ykdysady we syýasy habarlar"
-   ]
-  },
-  "nifty-50": {
-   "about": "Nifty 50 Hindistanyň Milli biržasyndaky 50 uly kompaniýany yzarlaýar.",
-   "drivers": [
-    "Kompaniýalaryň girdejileri",
-    "Göterim derejeleri we inflýasiýa",
-    "Ykdysady we syýasy habarlar"
-   ]
-  },
-  "sensex": {
-   "about": "Sensex Bombeý biržasyndaky 30 uly kompaniýany yzarlaýar.",
-   "drivers": [
-    "Kompaniýalaryň girdejileri",
-    "Göterim derejeleri we inflýasiýa",
-    "Ykdysady we syýasy habarlar"
-   ]
-  },
-  "egx30": {
-   "about": "EGX 30 Müsür biržasyndaky 30 iň işjeň kompaniýany yzarlaýar.",
-   "drivers": [
-    "Kompaniýalaryň girdejileri",
-    "Göterim derejeleri we inflýasiýa",
-    "Ykdysady we syýasy habarlar"
-   ]
-  },
-  "tasi": {
-   "about": "Tadawul All Share indeksi Saud paýnama biržasynda hasaba alnan ähli kompaniýalary yzarlaýar.",
-   "drivers": [
-    "Kompaniýalaryň girdejileri",
-    "Göterim derejeleri we inflýasiýa",
-    "Ykdysady we syýasy habarlar"
-   ]
-  },
-  "bist-100": {
-   "about": "BIST 100 Borsa Istanbul-daky 100 iň uly kompaniýany yzarlaýar.",
-   "drivers": [
-    "Kompaniýalaryň girdejileri",
-    "Göterim derejeleri we inflýasiýa",
-    "Ykdysady we syýasy habarlar"
-   ]
-  },
-  "bovespa": {
-   "about": "Bovespa Braziliýanyň B3 biržasynyň esasy kompaniýalaryny yzarlaýar.",
-   "drivers": [
-    "Kompaniýalaryň girdejileri",
-    "Göterim derejeleri we inflýasiýa",
-    "Ykdysady we syýasy habarlar"
-   ]
-  },
-  "asx-200": {
-   "about": "ASX 200 Awstraliýa biržasyndaky 200 iň uly kompaniýany yzarlaýar.",
-   "drivers": [
-    "Kompaniýalaryň girdejileri",
-    "Göterim derejeleri we inflýasiýa",
-    "Ykdysady we syýasy habarlar"
-   ]
-  },
-  "tsx": {
-   "about": "S&P/TSX Composite Toronto biržasynyň esasy kompaniýalaryny yzarlaýar.",
-   "drivers": [
-    "Kompaniýalaryň girdejileri",
-    "Göterim derejeleri we inflýasiýa",
-    "Ykdysady we syýasy habarlar"
-   ]
-  },
-  "kospi": {
-   "about": "KOSPI Koreýa biržasyndaky ähli adaty paýnamalary yzarlaýar.",
-   "drivers": [
-    "Kompaniýalaryň girdejileri",
-    "Göterim derejeleri we inflýasiýa",
-    "Ykdysady we syýasy habarlar"
-   ]
-  },
-  "euro-stoxx-50": {
-   "about": "Euro Stoxx 50 ýewro zonasynyň 50 uly kompaniýasyny yzarlaýar.",
-   "drivers": [
-    "Kompaniýalaryň girdejileri",
-    "Göterim derejeleri we inflýasiýa",
-    "Ykdysady we syýasy habarlar"
-   ]
+  "content": {
+    "gold": {
+      "about": "Altyn iň giňden saklanylýan gymmat bahaly metal we gymmaty saklamagyň adaty serişdesidir. Onuň bahasy dünýä boýunça troý unsiýasy bilen, köp ýerli bazarlarda bolsa gram ýa-da tola bilen görkezilýär, şaý-sepler 10K-dan 24K çenli karat bilen satylýar.",
+      "drivers": [
+        "Göterim derejeleri we ABŞ dollary",
+        "Inflýasiýa we ykdysady ýa-da syýasy näbellilik",
+        "Merkezi banklaryň satyn almalary we maýa goýum islegi"
+      ],
+      "uses": [
+        "Şaý-sepler we sowgatlar",
+        "Maýa goýum külçeleri we teňňeleri",
+        "Elektronika we stomatologiýa"
+      ]
+    },
+    "silver": {
+      "about": "Kümüş hem gymmat bahaly, hem senagat metalydyr. Onuň bahasy troý unsiýasy bilen görkezilýär we 999, 925 we 800 ýaly arassalykda külçeler, teňňeler we şaý-sepler görnüşinde satylýar.",
+      "drivers": [
+        "Gün panellerinden we elektronikadan senagat islegi",
+        "Altyn bahasy we ABŞ dollary",
+        "Külçeler we teňňeler üçin maýa goýum islegi"
+      ],
+      "uses": [
+        "Şaý-sepler we kümüş gap-gaçlar",
+        "Gün panelleri we elektronika",
+        "Maýa goýum külçeleri we teňňeleri"
+      ]
+    },
+    "platinum": {
+      "about": "Platina seýrek, dykyz gymmat bahaly metal bolup, köp döwürlerde agramy boýunça altyndan gymmat bolýar. Onuň bahasy troý unsiýasy bilen görkezilýär.",
+      "drivers": [
+        "Awtoulag katalizatorlaryndan isleg",
+        "Esasan Günorta Afrikadan we Russiýadan magdan üpjünçiligi",
+        "Maýa goýum islegi we altyn bahasy"
+      ],
+      "uses": [
+        "Katalizatorlar",
+        "Şaý-sepler",
+        "Himiýa senagaty we wodorod tehnologiýasy"
+      ]
+    },
+    "palladium": {
+      "about": "Palladiý esasan benzinli awtoulaglaryň katalizatorlarynda ulanylýan seýrek gymmat bahaly metaldyr. Onuň bahasy troý unsiýasy bilen görkezilýär.",
+      "drivers": [
+        "Awtoulag önümçiligi we zyňyndy düzgünleri",
+        "Russiýadan we Günorta Afrikadan magdan üpjünçiligi",
+        "Platina bilen çalşyrylma"
+      ],
+      "uses": [
+        "Katalizatorlar",
+        "Elektronika",
+        "Stomatologiýa we şaý-sepler"
+      ]
+    },
+    "copper": {
+      "about": "Mis esasy senagat metalydyr. Onuň bahasy metrik tonna bilen görkezilýär we global ykdysady saglygyň alamaty hökmünde synlanýar.",
+      "drivers": [
+        "Gurluşyk we önümçilik islegi, esasan Hytaýda",
+        "Magdan üpjünçiligi we ätiýaçlar",
+        "ABŞ dollary we söwda syýasaty"
+      ],
+      "uses": [
+        "Elektrik simleri we elektrik torlary",
+        "Gurluşyk we santehnika",
+        "Elektrik ulaglary we gaýtadan dikeldilýän energiýa"
+      ]
+    },
+    "aluminum": {
+      "about": "Alýuminiý boksitden köp mukdarda elektrik energiýasy bilen öndürilýän ýeňil, giňden ulanylýan metaldyr. Onuň bahasy metrik tonna bilen görkezilýär.",
+      "drivers": [
+        "Eritmek üçin energiýa çykdajylary",
+        "Awtoulaglardan, gaplamadan we gurluşykdan isleg",
+        "Hytaýda önümçilik we söwda pajlary"
+      ],
+      "uses": [
+        "Gaplama we bankalar",
+        "Awtoulaglar we uçarlar",
+        "Gurluşyk"
+      ]
+    },
+    "nickel": {
+      "about": "Nikel poslamaýan polat we batareýler öndürmek üçin ulanylýan metaldyr. Onuň bahasy London Metal Biržasynda metrik tonna bilen görkezilýär.",
+      "drivers": [
+        "Poslamaýan polat islegi",
+        "Elektrik ulag batareýlerine isleg",
+        "Indoneziýadan we Filippinlerden üpjünçilik"
+      ],
+      "uses": [
+        "Poslamaýan polat",
+        "Batareýler",
+        "Gatşyklar"
+      ]
+    },
+    "zinc": {
+      "about": "Sink esasan polady posdan goramak üçin galvanizlemekde ulanylýar. Onuň bahasy metrik tonna bilen görkezilýär.",
+      "drivers": [
+        "Polat we gurluşyk islegi",
+        "Magdan üpjünçiligi we erediji zawodlaryň önümçiligi",
+        "Ýewropada we Hytaýda energiýa bahalary"
+      ],
+      "uses": [
+        "Polady galvanizlemek",
+        "Bürünç we gatşyklar",
+        "Batareýler"
+      ]
+    },
+    "lead": {
+      "about": "Gurşun esasan ulag batareýlerinde ulanylýan dykyz metaldyr. Onuň bahasy metrik tonna bilen görkezilýär.",
+      "drivers": [
+        "Awtoulag we batareý islegi",
+        "Gaýtadan işlenen üpjünçilik",
+        "Magdan önümçiligi we daşky gurşaw düzgünleri"
+      ],
+      "uses": [
+        "Ulag batareýleri",
+        "Radiasiýadan gorag",
+        "Kabeller we gatşyklar"
+      ]
+    },
+    "tin": {
+      "about": "Galaýy esasan elektronikada lehim hökmünde ulanylýan seýrek metaldyr. Onuň bahasy metrik tonna bilen görkezilýär.",
+      "drivers": [
+        "Elektronika we çip islegi",
+        "Indoneziýadan, Mýanmadan we Perudan magdan üpjünçiligi",
+        "Ätiýaçlar we söwda düzgünleri"
+      ],
+      "uses": [
+        "Elektronika üçin lehim",
+        "Azyk bankalary",
+        "Himikatlar"
+      ]
+    },
+    "cobalt": {
+      "about": "Kobalt esasan Kongo Demokratik Respublikasynda gazylyp alynýan batareý metalydyr. Onuň bahasy metrik tonna bilen görkezilýär.",
+      "drivers": [
+        "Elektrik ulag we batareý islegi",
+        "Kongodaky magdan üpjünçiligi we eksport düzgünleri",
+        "Batareý himiýasyndaky üýtgeşmeler"
+      ],
+      "uses": [
+        "Batareýler",
+        "Super gatşyklar",
+        "Magnitler"
+      ]
+    },
+    "lithium": {
+      "about": "Litiý karbonaty zarýad alýan batareýler üçin esasy çig maldyr. Görkezilýän baha Hytaýda batareý derejeli karbonat üçin bolup, metrik tonna ABŞ dollaryna öwrülendir.",
+      "drivers": [
+        "Elektrik ulag satuwlary",
+        "Täze magdan we arassalaýyş üpjünçiligi",
+        "Batareýler barada hökümet syýasaty"
+      ],
+      "uses": [
+        "Elektrik ulag batareýleri",
+        "Telefonlar we noutbuklar",
+        "Energiýa saklamak"
+      ]
+    },
+    "uranium": {
+      "about": "Uran ýadro elektrik stansiýalarynyň ýangyjydyr. Onuň bahasy U3O8-iň funty üçin ABŞ dollarynda görkezilýär.",
+      "drivers": [
+        "Ýadro stansiýalarynyň gaýtadan işe girizilmegi we täze reaktorlar",
+        "Esasan Gazagystandan we Kanadadan magdan önümçiligi",
+        "Hökümet ätiýaçlary we sanksiýalar"
+      ],
+      "uses": [
+        "Ýadro energiýasy",
+        "Lukmançylyk izotoplary"
+      ]
+    },
+    "iron-ore": {
+      "about": "Demir magdany polat üçin esasy çig maldyr. Görkezilýän baha 62% demir düzümi bilen Hytaýa eltilýän, metrik tonna üçindir.",
+      "drivers": [
+        "Hytaý polat önümçiligi",
+        "Awstraliýadan we Braziliýadan üpjünçilik",
+        "Emläk we infrastruktura çykdajylary"
+      ],
+      "uses": [
+        "Polat öndürmek"
+      ]
+    },
+    "steel": {
+      "about": "Polat demriň gatşygy bolup, tas ähli senagatda ulanylýar. Görkezilýän baha Hytaýda polat armatura üçin bolup, metrik tonna ABŞ dollaryna öwrülendir.",
+      "drivers": [
+        "Gurluşyk islegi",
+        "Demir magdany we koks kömri çykdajylary",
+        "Hökümet önümçilik çäkleri"
+      ],
+      "uses": [
+        "Jaýlar we köprüler",
+        "Awtoulaglar we maşynlar"
+      ]
+    },
+    "steel-hrc": {
+      "about": "Gyzgyn togalanan polat rulony önümçilikde ulanylýan tekiz polat önümidir. Görkezilýän baha ABŞ-nyň Orta Günbataryna eltmek üçin metrik tonna başynadyr.",
+      "drivers": [
+        "Awtoulaglardan we gurluşykdan ABŞ islegi",
+        "Import pajlary we bäsdeşlik",
+        "Çig mal we energiýa çykdajylary"
+      ],
+      "uses": [
+        "Awtoulaglar we öý enjamlary",
+        "Turbalar we gurluşyk"
+      ]
+    },
+    "lumber": {
+      "about": "Agaç fýuçersleri jaý gurluşygynda ulanylýan ýumşak agajyň bahasyny yzarlaýar we 1,000 tagta fut bilen görkezilýär.",
+      "drivers": [
+        "Jaý gurluşygynyň başlangyçlary we ipoteka derejeleri",
+        "Agaç kesýän zawodlaryň önümçiligi we tokaý ýangynlary",
+        "ABŞ bilen Kanadanyň arasyndaky söwda pajlary"
+      ],
+      "uses": [
+        "Jaý karkaslary",
+        "Mebel we gaplama"
+      ]
+    },
+    "wti-oil": {
+      "about": "WTI ABŞ-nyň çig nebit ölçegidir, barrel bilen görkezilýär we Oklahoma ştatynyň Kuşing şäherinde eltilýär.",
+      "drivers": [
+        "OPEC we ABŞ önümçilik kararlary",
+        "Global ykdysady ösüş",
+        "Ätiýaçlar, geosýyasat we ABŞ dollary"
+      ],
+      "uses": [
+        "Benzin, dizel we reaktiw ýangyç",
+        "Plastmassa we himikatlar"
+      ]
+    },
+    "brent-oil": {
+      "about": "Brent çig nebit üçin global ölçegdir, barrel bilen görkezilýär we ABŞ-dan daşarda satylýan nebitiň köpüsini bahalaýar.",
+      "drivers": [
+        "OPEC+ önümçilik kararlary",
+        "Global isleg, esasan Hytaýdan we Hindistandan",
+        "Öndüriji sebitlerdäki konfliktler we sanksiýalar"
+      ],
+      "uses": [
+        "Benzin, dizel we reaktiw ýangyç",
+        "Plastmassa we himikatlar"
+      ]
+    },
+    "natural-gas": {
+      "about": "Tebigy gaz bu ýerde ABŞ-nyň Henry Hub bahasy bilen her MMBtu üçin görkezilýär. Ol gyzdyrmak, elektrik öndürmek we senagat üçin ulanylýar.",
+      "drivers": [
+        "Howa we gyzdyryş islegi",
+        "Ammar derejeleri we önümçilik",
+        "Suwuklandyrylan tebigy gaz eksporty"
+      ],
+      "uses": [
+        "Elektrik öndürmek",
+        "Öý gyzdyrmak we nahar bişirmek",
+        "Dökün we himikatlar"
+      ]
+    },
+    "gasoline": {
+      "about": "Benzin fýuçersleri ABŞ dollarynda gallon başyna lomaý benzin bahalaryny yzarlaýar.",
+      "drivers": [
+        "Çig nebit bahasy",
+        "Nebit arassalaýyş zawodlarynyň önümçiligi we tomus syýahat möwsümi",
+        "Ätiýaçlar we düzgünler"
+      ],
+      "uses": [
+        "Awtoulag ýangyjy"
+      ]
+    },
+    "heating-oil": {
+      "about": "Gyzdyryş ýagy fýuçersleri ABŞ dollarynda gallon başyna lomaý dizel we gyzdyryş ýangyjyny yzarlaýar.",
+      "drivers": [
+        "Çig nebit bahasy",
+        "Gyş howasy",
+        "Ýük awtoulaglaryndan we senagatdan dizel islegi"
+      ],
+      "uses": [
+        "Öý gyzdyrmak",
+        "Dizel ýangyjy"
+      ]
+    },
+    "wheat": {
+      "about": "Bugdaý dünýäniň esasy azyk däneleriniň biridir. Baha Çikago biržasynda buşel bilen görkezilýär.",
+      "drivers": [
+        "Esasy ösýän sebitlerdäki howa",
+        "Russiýadan, Ukrainadan, ABŞ-dan we ÝB-den eksport",
+        "Ätiýaçlar, energiýa bahalary we ABŞ dollary"
+      ],
+      "uses": [
+        "Çörek, makaron we un",
+        "Mal iými"
+      ]
+    },
+    "corn": {
+      "about": "Mekgejöwen esasy azyk we iým dänesi hem-de etanol çeşmesidir. Baha Çikago biržasynda buşel bilen görkezilýär.",
+      "drivers": [
+        "ABŞ we Braziliýa hasyllary",
+        "Etanol we mal iými islegi",
+        "Howa we eksport"
+      ],
+      "uses": [
+        "Mal iými",
+        "Etanol ýangyjy",
+        "Azyk we şerbetler"
+      ]
+    },
+    "soybeans": {
+      "about": "Soýa ýaga we küspä gaýtadan işlenýär. Baha Çikago biržasynda buşel bilen görkezilýär.",
+      "drivers": [
+        "ABŞ, Braziliýa we Argentina ekinleri",
+        "Hytaý import islegi",
+        "Bioýangyç syýasaty"
+      ],
+      "uses": [
+        "Nahar ýagy",
+        "Mal iými",
+        "Biodizel"
+      ]
+    },
+    "rice": {
+      "about": "Şaly milliardlarça adam üçin esasy azykdyr. Baha Çikago biržasynda 100 funt bilen görkezilýär.",
+      "drivers": [
+        "Aziýada musson we hasyl şertleri",
+        "Hindistanyň, Taýlandyň we Wýetnamiň eksport düzgünleri",
+        "Ätiýaçlar we azyk bahalary"
+      ],
+      "uses": [
+        "Azyk"
+      ]
+    },
+    "sugar": {
+      "about": "Çig şeker fýuçersleri şekeriň dünýä bahasyny yzarlaýar we ABŞ dollarynda funt bilen görkezilýär.",
+      "drivers": [
+        "Braziliýa we Hindistan şekerçiňrik hasyllary",
+        "Braziliýada etanol islegi",
+        "Howa we walýutalar"
+      ],
+      "uses": [
+        "Azyk we içgiler",
+        "Etanol"
+      ]
+    },
+    "coffee": {
+      "about": "Arabika kofe fýuçersleri kofe däneleriniň dünýä bahasyny yzarlaýar we ABŞ dollarynda funt bilen görkezilýär.",
+      "drivers": [
+        "Braziliýada we Kolumbiýada howa",
+        "Ätiýaçlar we eksport",
+        "Walýutalar we isleg"
+      ],
+      "uses": [
+        "Kofe içgileri"
+      ]
+    },
+    "cocoa": {
+      "about": "Kakao fýuçersleri kakao däneleriniň bahasyny yzarlaýar we ABŞ dollarynda metrik tonna bilen görkezilýär.",
+      "drivers": [
+        "Pili süňki kenarynda we Ganada hasyllar",
+        "Kesel we howa",
+        "Şokolad islegi"
+      ],
+      "uses": [
+        "Şokolad we süýjüler",
+        "Kosmetika"
+      ]
+    },
+    "cotton": {
+      "about": "Pagta fýuçersleri çig pagtanyň dünýä bahasyny yzarlaýar we ABŞ dollarynda funt bilen görkezilýär.",
+      "drivers": [
+        "ABŞ-da, Hindistanda we Hytaýda howa",
+        "Dokma islegi",
+        "Nebit bahalary we walýutalar"
+      ],
+      "uses": [
+        "Egin-eşik we dokma önümleri"
+      ]
+    },
+    "bitcoin": {
+      "about": "Bitcoin ilkinji we iň uly kriptowalýutadyr. Ol biržalarda gije-gündiz söwda edilýär we üpjünçiligi 21 million teňňe bilen çäklendirilendir.",
+      "drivers": [
+        "Maýadar islegi we ETF akymlary",
+        "Göterim derejeleri we töwekgelçilik islegi",
+        "Düzgünleşdirme we habarlar"
+      ]
+    },
+    "ethereum": {
+      "about": "Ethereum akylly şertnamalar we programmalar üçin blokçeýndir, onuň teňňesi efir ikinji iň uly kriptowalýutadyr.",
+      "drivers": [
+        "Ethereum programmalarynyň ulanylyşy",
+        "Tor täzelenmeleri we tölegler",
+        "Bazar duýgusy"
+      ]
+    },
+    "bnb": {
+      "about": "BNB, BNB Chain we Binance birža ekosistemasynyň teňňesidir.",
+      "drivers": [
+        "Birža işjeňligi we tölegler",
+        "Token ýakylmalary",
+        "Düzgünleşdirme"
+      ]
+    },
+    "xrp": {
+      "about": "XRP, XRP Ledger-de çalt halkara tölegler üçin ulanylýan kriptowalýutadyr.",
+      "drivers": [
+        "Kazyýet we düzgünleşdirme habarlary",
+        "Bank we töleg hyzmatdaşlyklary",
+        "Bazar duýgusy"
+      ]
+    },
+    "solana": {
+      "about": "Solana programmalar we tölegler üçin çalt blokçeýndir, SOL onuň teňňesidir.",
+      "drivers": [
+        "Programma we token işjeňligi",
+        "Tor ygtybarlylygy",
+        "Bazar duýgusy"
+      ]
+    },
+    "cardano": {
+      "about": "Cardano proof-of-stake blokçeýndir, ADA onuň teňňesidir.",
+      "drivers": [
+        "Ösüş öňegidişligi",
+        "Steýking",
+        "Bazar duýgusy"
+      ]
+    },
+    "dogecoin": {
+      "about": "Dogecoin degişme teňňesi hökmünde başlandy we iň köp söwda edilýän kriptowalýutalaryň birine öwrüldi.",
+      "drivers": [
+        "Sosial media ünsi",
+        "Bazar duýgusy",
+        "Töleg kabul edilişi"
+      ]
+    },
+    "tron": {
+      "about": "TRON stabilkoin geçirimleri üçin giňden ulanylýan blokçeýndir, TRX onuň teňňesidir.",
+      "drivers": [
+        "Stabilkoin geçirim işjeňligi",
+        "Tor tölegleri",
+        "Bazar duýgusy"
+      ]
+    },
+    "polkadot": {
+      "about": "Polkadot köp blokçeýnleri birleşdirýär, DOT onuň teňňesidir.",
+      "drivers": [
+        "Tor ösüşi",
+        "Steýking",
+        "Bazar duýgusy"
+      ]
+    },
+    "chainlink": {
+      "about": "Chainlink blokçeýnlere hakyky dünýä maglumatlaryny berýär, LINK onuň teňňesidir.",
+      "drivers": [
+        "Beýleki programmalar tarapyndan ulanylyşy",
+        "Hyzmatdaşlyklar",
+        "Bazar duýgusy"
+      ]
+    },
+    "litecoin": {
+      "about": "Litecoin Bitcoin-dan has çalt tölegler üçin döredilen iň gadymy kriptowalýutalaryň biridir.",
+      "drivers": [
+        "Bitcoin bahasy",
+        "Töleg kabul edilişi",
+        "Bazar duýgusy"
+      ]
+    },
+    "avalanche": {
+      "about": "Avalanche çalt blokçeýn platformasydyr, AVAX onuň teňňesidir.",
+      "drivers": [
+        "Programma işjeňligi",
+        "Tor täzelenmeleri",
+        "Bazar duýgusy"
+      ]
+    },
+    "sp500": {
+      "about": "S&P 500 ABŞ-nyň 500 iň uly kompaniýasyny yzarlaýar we ABŞ paýnama bazarynyň esasy ölçegidir.",
+      "drivers": [
+        "Kompaniýalaryň girdejileri",
+        "Göterim derejeleri we inflýasiýa",
+        "Ykdysady we syýasy habarlar"
+      ]
+    },
+    "nasdaq": {
+      "about": "Nasdaq Composite Nasdaq-da hasaba alnan müňlerçe paýnamany yzarlaýar, tehnologiýa kompaniýalarynda güýçli agramy bar.",
+      "drivers": [
+        "Kompaniýalaryň girdejileri",
+        "Göterim derejeleri we inflýasiýa",
+        "Ykdysady we syýasy habarlar"
+      ]
+    },
+    "dow-jones": {
+      "about": "Dow Jones Industrial Average ABŞ-nyň 30 uly kompaniýasyny yzarlaýar.",
+      "drivers": [
+        "Kompaniýalaryň girdejileri",
+        "Göterim derejeleri we inflýasiýa",
+        "Ykdysady we syýasy habarlar"
+      ]
+    },
+    "ftse-100": {
+      "about": "FTSE 100 Londonda hasaba alnan 100 iň uly kompaniýany yzarlaýar.",
+      "drivers": [
+        "Kompaniýalaryň girdejileri",
+        "Göterim derejeleri we inflýasiýa",
+        "Ykdysady we syýasy habarlar"
+      ]
+    },
+    "dax": {
+      "about": "DAX Frankfurt-da hasaba alnan 40 uly nemes kompaniýasyny yzarlaýar.",
+      "drivers": [
+        "Kompaniýalaryň girdejileri",
+        "Göterim derejeleri we inflýasiýa",
+        "Ykdysady we syýasy habarlar"
+      ]
+    },
+    "cac-40": {
+      "about": "CAC 40 Parižde hasaba alnan 40 uly kompaniýany yzarlaýar.",
+      "drivers": [
+        "Kompaniýalaryň girdejileri",
+        "Göterim derejeleri we inflýasiýa",
+        "Ykdysady we syýasy habarlar"
+      ]
+    },
+    "nikkei-225": {
+      "about": "Nikkei 225 Tokioda hasaba alnan 225 uly kompaniýany yzarlaýar.",
+      "drivers": [
+        "Kompaniýalaryň girdejileri",
+        "Göterim derejeleri we inflýasiýa",
+        "Ykdysady we syýasy habarlar"
+      ]
+    },
+    "hang-seng": {
+      "about": "Hang Seng indeksi Gonkongda hasaba alnan iň uly kompaniýalary yzarlaýar.",
+      "drivers": [
+        "Kompaniýalaryň girdejileri",
+        "Göterim derejeleri we inflýasiýa",
+        "Ykdysady we syýasy habarlar"
+      ]
+    },
+    "shanghai": {
+      "about": "Shanghai Composite Şanhaý biržasynda hasaba alnan ähli paýnamalary yzarlaýar.",
+      "drivers": [
+        "Kompaniýalaryň girdejileri",
+        "Göterim derejeleri we inflýasiýa",
+        "Ykdysady we syýasy habarlar"
+      ]
+    },
+    "nifty-50": {
+      "about": "Nifty 50 Hindistanyň Milli biržasyndaky 50 uly kompaniýany yzarlaýar.",
+      "drivers": [
+        "Kompaniýalaryň girdejileri",
+        "Göterim derejeleri we inflýasiýa",
+        "Ykdysady we syýasy habarlar"
+      ]
+    },
+    "sensex": {
+      "about": "Sensex Bombeý biržasyndaky 30 uly kompaniýany yzarlaýar.",
+      "drivers": [
+        "Kompaniýalaryň girdejileri",
+        "Göterim derejeleri we inflýasiýa",
+        "Ykdysady we syýasy habarlar"
+      ]
+    },
+    "egx30": {
+      "about": "EGX 30 Müsür biržasyndaky 30 iň işjeň kompaniýany yzarlaýar.",
+      "drivers": [
+        "Kompaniýalaryň girdejileri",
+        "Göterim derejeleri we inflýasiýa",
+        "Ykdysady we syýasy habarlar"
+      ]
+    },
+    "tasi": {
+      "about": "Tadawul All Share indeksi Saud paýnama biržasynda hasaba alnan ähli kompaniýalary yzarlaýar.",
+      "drivers": [
+        "Kompaniýalaryň girdejileri",
+        "Göterim derejeleri we inflýasiýa",
+        "Ykdysady we syýasy habarlar"
+      ]
+    },
+    "bist-100": {
+      "about": "BIST 100 Borsa Istanbul-daky 100 iň uly kompaniýany yzarlaýar.",
+      "drivers": [
+        "Kompaniýalaryň girdejileri",
+        "Göterim derejeleri we inflýasiýa",
+        "Ykdysady we syýasy habarlar"
+      ]
+    },
+    "bovespa": {
+      "about": "Bovespa Braziliýanyň B3 biržasynyň esasy kompaniýalaryny yzarlaýar.",
+      "drivers": [
+        "Kompaniýalaryň girdejileri",
+        "Göterim derejeleri we inflýasiýa",
+        "Ykdysady we syýasy habarlar"
+      ]
+    },
+    "asx-200": {
+      "about": "ASX 200 Awstraliýa biržasyndaky 200 iň uly kompaniýany yzarlaýar.",
+      "drivers": [
+        "Kompaniýalaryň girdejileri",
+        "Göterim derejeleri we inflýasiýa",
+        "Ykdysady we syýasy habarlar"
+      ]
+    },
+    "tsx": {
+      "about": "S&P/TSX Composite Toronto biržasynyň esasy kompaniýalaryny yzarlaýar.",
+      "drivers": [
+        "Kompaniýalaryň girdejileri",
+        "Göterim derejeleri we inflýasiýa",
+        "Ykdysady we syýasy habarlar"
+      ]
+    },
+    "kospi": {
+      "about": "KOSPI Koreýa biržasyndaky ähli adaty paýnamalary yzarlaýar.",
+      "drivers": [
+        "Kompaniýalaryň girdejileri",
+        "Göterim derejeleri we inflýasiýa",
+        "Ykdysady we syýasy habarlar"
+      ]
+    },
+    "euro-stoxx-50": {
+      "about": "Euro Stoxx 50 ýewro zonasynyň 50 uly kompaniýasyny yzarlaýar.",
+      "drivers": [
+        "Kompaniýalaryň girdejileri",
+        "Göterim derejeleri we inflýasiýa",
+        "Ykdysady we syýasy habarlar"
+      ]
+    }
   }
- }
 }
