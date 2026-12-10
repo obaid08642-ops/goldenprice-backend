@@ -559,7 +559,12 @@
     "cs_gas_a": "{country} için haneler, vergiler dahil, kWh başına {gas} öder ({period}; kaynak: {src}).",
     "an_list_h": "{country} için resmi yönetilen fiyatlar",
     "disc_h": "{country} için yerel piyasa notu",
-    "elec_method": "Esas: bu, kaynak satırında adı geçen yayımlanmış tarifedir. Tarifeler kademeli olduğunda ilk veya olağan blok gösterilir ve adlandırılır; ayda 300 kWh kullanan bir hane farklı bir etkin fiyat ödeyebilir."
+    "elec_method": "Esas: bu, kaynak satırında adı geçen yayımlanmış tarifedir. Tarifeler kademeli olduğunda ilk veya olağan blok gösterilir ve adlandırılır; ayda 300 kWh kullanan bir hane farklı bir etkin fiyat ödeyebilir.",
+    "crypto_title": "Bugünkü Kripto Fiyatları — 39 Coin",
+    "crypto_desc": "39 kripto paranın ABD doları ve {cur} karşısındaki canlı fiyatları; 24 saatlik değişim, arama ve kripto dönüştürücü ile.",
+    "crypto_sub": "Açık sayfalar, hızlı hareket eden piyasalarda (altın, gümüş, enerji, kripto paralar) en son fiyatı her 30 saniyede bir kontrol eder. Bitcoin ve Ethereum her 15 saniyede bir güncellenir. Diğer fiyatlar bazen gecikebilir; canlı verisi olmayan fiyatlar son güncelleme tarihini gösterir.",
+    "crypto_search": "Coin ara",
+    "crypto_conv_title": "Kripto dönüştürücü"
   },
   "assets": {
     "gold": "Altın",
@@ -1113,7 +1118,7 @@
       ]
     },
     "bnb": {
-      "about": "BNB, BNB Chain'in ve Binance borsa ekosisteminin coin'idir.",
+      "about": "BNB, BNB Chain'in coinidir; ağ ücretlerini ödemek ve uygulamaları çalıştırmak için kullanılır.",
       "drivers": [
         "Borsa hareketliliği ve ücretler",
         "Token yakımları",
@@ -1343,6 +1348,87 @@
         "Faiz oranları ve enflasyon",
         "Ekonomik ve siyasi haberler"
       ]
+    },
+    "shiba-inu": {
+      "about": "Shiba Inu, Dogecoin'den esinlenen ve çok büyük token arzına sahip bir meme coindir."
+    },
+    "toncoin": {
+      "about": "Toncoin, hızlı ödemeler ve uygulamalar için yapılan TON zincirinin coinidir."
+    },
+    "bitcoin-cash": {
+      "about": "Bitcoin Cash, daha ucuz günlük ödemeler için yapılan bir Bitcoin çatallanmasıdır."
+    },
+    "stellar": {
+      "about": "Stellar, hızlı ve düşük maliyetli uluslararası ödemeler için bir ağdır ve XLM onun coinidir."
+    },
+    "cosmos": {
+      "about": "Cosmos, bağımsız zincirleri veri ve token alışverişi için bağlar ve ATOM onun coinidir."
+    },
+    "ethereum-classic": {
+      "about": "Ethereum Classic, 2016'daki bölünmeden sonra orijinal Ethereum zincirini korudu ve ETC onun coinidir."
+    },
+    "monero": {
+      "about": "Monero, her ödemenin gönderenini, alıcısını ve tutarını gizleyen bir gizlilik coinidir."
+    },
+    "near-protocol": {
+      "about": "NEAR Protocol, uygulamalar için hızlı bir zincirdir ve NEAR onun coinidir."
+    },
+    "uniswap": {
+      "about": "Uniswap, token takası için merkeziyetsiz bir borsadır ve UNI onun yönetişim coinidir."
+    },
+    "internet-computer": {
+      "about": "Internet Computer, geliştiricilerin site ve uygulamaları tamamen bir zincirde çalıştırmasını sağlar ve ICP onun coinidir."
+    },
+    "aptos": {
+      "about": "Aptos, ödemeler ve uygulamalar için hızlı bir zincirdir ve APT onun coinidir."
+    },
+    "filecoin": {
+      "about": "Filecoin, boş depolama alanını kiralayanlara ödeme yapar ve FIL onun coinidir."
+    },
+    "hedera": {
+      "about": "Hedera, hızlı ve düşük maliyetli işlemler için halka açık bir ağdır ve HBAR onun coinidir."
+    },
+    "vechain": {
+      "about": "VeChain, ürünleri tedarik zincirlerinde izler ve VET onun coinidir."
+    },
+    "algorand": {
+      "about": "Algorand, ödemeler ve uygulamalar için hızlı ve düşük ücretli bir zincirdir ve ALGO onun coinidir."
+    },
+    "aave": {
+      "about": "Aave, kullanıcıların kripto borç alıp verdiği bir kredi protokolüdür ve AAVE onun coinidir."
+    },
+    "arbitrum": {
+      "about": "Arbitrum, Ethereum işlemlerini daha hızlı ve ucuz yapar ve ARB onun yönetişim coinidir."
+    },
+    "optimism": {
+      "about": "Optimism, Ethereum üzerinde ücretleri düşürüp işlemleri hızlandıran ikinci bir katmandır ve OP onun yönetişim coinidir."
+    },
+    "injective": {
+      "about": "Injective, ticaret ve finans uygulamaları için yapılan bir zincirdir ve INJ onun coinidir."
+    },
+    "sui": {
+      "about": "Sui, uygulamalar ve oyunlar için hızlı bir zincirdir ve SUI onun coinidir."
+    },
+    "pepe": {
+      "about": "Pepe, Pepe the Frog karakterine dayanan bir meme coindir."
+    },
+    "cronos": {
+      "about": "Cronos, uygulamalar ve ödemeler için bir zincirdir ve CRO onun coinidir."
+    },
+    "thorchain": {
+      "about": "THORChain, farklı zincirler arasında coin takasına izin verir ve RUNE onun coinidir."
+    },
+    "the-sandbox": {
+      "about": "The Sandbox, oyuncuların dijital arazi inşa edip sahip olduğu sanal bir dünyadır ve SAND onun coinidir."
+    },
+    "decentraland": {
+      "about": "Decentraland, kullanıcılarına ait sanal bir dünyadır ve MANA onun coinidir."
+    },
+    "the-graph": {
+      "about": "The Graph, uygulamaların arayabilmesi için zincir verilerini dizinler ve GRT onun coinidir."
+    },
+    "multiversx": {
+      "about": "MultiversX, uygulamalar ve ödemeler için hızlı bir zincirdir ve EGLD onun coinidir."
     }
   }
 }
