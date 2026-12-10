@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/check-fallback.mjs && node scripts/check-card-domain.mjs && node scripts/check-schema.mjs && node scripts/world-redirects.mjs && node scripts/check-pages.mjs && node scripts/check-a11y.mjs && node scripts/check-copy-truth.mjs && node scripts/check-administered.mjs && node scripts/check-links.mjs && node scripts/indexnow-ping.mjs",
+    "build": "astro build && node scripts/check-fallback.mjs && node scripts/check-card-domain.mjs && node scripts/check-schema.mjs && node scripts/world-redirects.mjs && node scripts/check-pages.mjs && node scripts/check-a11y.mjs && node scripts/check-copy-truth.mjs && node scripts/check-administered.mjs && node scripts/check-links.mjs && node scripts/check-filecount.mjs && node scripts/indexnow-ping.mjs",
     "preview": "astro preview",
     "check": "node scripts/check-retail.mjs $(ls src/data/retail | sed 's/\\.json//' | grep -v '^_') && NODE_USE_ENV_PROXY=1 node scripts/check-costs.mjs && NODE_USE_ENV_PROXY=1 node scripts/check-datasets.mjs && node scripts/check-i18n.mjs $(ls src/i18n/lang | sed 's/\\.json//') && node scripts/check-seo.mjs && node scripts/check-wiring.mjs && node scripts/check-kw2.mjs"
   },

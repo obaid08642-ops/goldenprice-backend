@@ -64,7 +64,7 @@ const fetchText = async (u) => {
 try {
   // --- new state: the sitemap files this build just produced
   const dist = join(process.cwd(), "dist");
-  const files = readdirSync(dist).filter((f) => /^sitemap(-[a-z-]+)?\.xml$/.test(f) && f !== "sitemap.xml");
+  const files = readdirSync(dist).filter((f) => /^sitemap(-[a-z0-9-]+)?\.xml$/.test(f) && f !== "sitemap.xml");
   const fresh = new Map();
   for (const f of files) {
     for (const [loc, lm] of parseSitemap(readFileSync(join(dist, f), "utf8"))) {
