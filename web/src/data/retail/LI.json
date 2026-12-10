@@ -1,40 +1,49 @@
 {
-  "country": "LI",
-  "tier": 2,
-  "verifiedAt": "2026-11-28",
-  "confidence": "low",
-  "defaultKarat": 18,
-  "gold": {
-    "vatJewelryPct": 8.1,
-    "vatBullionPct": 0,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+ "country": "LI",
+ "tier": 2,
+ "verifiedAt": "2026-12-10",
+ "confidence": "low",
+ "defaultKarat": 18,
+ "gold": {
+  "vatJewelryPct": 8.1,
+  "vatBullionPct": 0,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {
+   "1g": 12.66,
+   "10g": 3.27,
+   "100g": 1.21
   },
-  "silver": {
-    "vatJewelryPct": 8.1,
-    "vatBullionPct": 8.1,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "silver": {
+  "vatJewelryPct": 8.1,
+  "vatBullionPct": 8.1,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {},
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "notes": "Wave3 2026-12-10 two samples ~55-70min apart, median premium vs spot x FX per size; research confidence: low (willbe/LLB vault fractional, sale gram + withdrawal fee excl delivery/storage). Cash discounts declared in research, not deducted. Low confidence coded pending verbatim-quote capture.",
+ "sources": [
+  {
+   "name": "Liechtenstein Fiscal Authority (llv.li) - Tax Rates, Value Added Tax",
+   "url": "https://www.llv.li/en/national-administration/fiscal-authority/value-added-tax/vat-rates",
+   "what": "Read 2026-11-28: the standard VAT rate is 8.1% from 1 January 2024",
+   "quote": "Standard rate — valid until 31.12.2023: 7.7% — valid from 01.01.2024: 8.1%"
   },
-  "notes": "VAT (MWST) 8.1% since 1 Jan 2024 (LI shares the Swiss VAT territory/rates). Bullion EXEMPT: MWSTV art. 45 exempts turnover in investment gold (cast bars, stamped wafers, granules >=995 fine), with input credit. Silver: art. 45 is gold-only - 8.1/8.1. Duty null (Swiss Tares is an interactive database).",
-  "sources": [
-    {
-      "name": "Liechtenstein Fiscal Authority (llv.li) - Tax Rates, Value Added Tax",
-      "url": "https://www.llv.li/en/national-administration/fiscal-authority/value-added-tax/vat-rates",
-      "what": "Read 2026-11-28: the standard VAT rate is 8.1% from 1 January 2024",
-      "quote": "Standard rate — valid until 31.12.2023: 7.7% — valid from 01.01.2024: 8.1%"
-    },
-    {
-      "name": "Mehrwertsteuerverordnung (Landesgesetzblatt 2013 No. 379, gesetze.li), art. 45",
-      "url": "https://nextapi.gesetze.li/chrono/pdf/2013379000",
-      "what": "Read 2026-11-28: turnover in gold for investment purposes (min. 995 fineness, cast bars/stamped wafers) is exempt from the tax",
-      "quote": "Von der Steuer sind befreit die Umsätze von: b) Gold zu Anlagezwecken im Mindestfeingehalt von 995 Tausendsteln"
-    }
-  ]
+  {
+   "name": "Mehrwertsteuerverordnung (Landesgesetzblatt 2013 No. 379, gesetze.li), art. 45",
+   "url": "https://nextapi.gesetze.li/chrono/pdf/2013379000",
+   "what": "Read 2026-11-28: turnover in gold for investment purposes (min. 995 fineness, cast bars/stamped wafers) is exempt from the tax",
+   "quote": "Von der Steuer sind befreit die Umsätze von: b) Gold zu Anlagezwecken im Mindestfeingehalt von 995 Tausendsteln"
+  },
+  {
+   "name": "willbe / Liechtensteinische Landesbank (LLB), Vaduz",
+   "url": "https://willbe-invest.com/en/invest/buy-gold",
+   "what": "Wave3 2026-12-10 licensed-seller bar ladder, two samples ~55-70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis). Source class: bank vault product, fractional ownership."
+  }
+ ]
 }
