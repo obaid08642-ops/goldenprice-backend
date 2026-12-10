@@ -1,51 +1,77 @@
 {
-  "country": "CA",
-  "tier": 2,
-  "verifiedAt": "2026-11-27",
-  "confidence": "medium",
-  "defaultKarat": 14,
-  "gold": {
-    "vatJewelryPct": null,
-    "vatBullionPct": 0,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {
-      "1g": 29.0,
-      "5g": 8.4,
-      "10g": 3.5,
-      "31.1g": 3.9
-    },
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+ "country": "CA",
+ "tier": 2,
+ "verifiedAt": "2026-12-10",
+ "confidence": "low",
+ "defaultKarat": 14,
+ "gold": {
+  "vatJewelryPct": null,
+  "vatBullionPct": 0,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {
+   "1g": 27.77,
+   "2.5g": 13.97,
+   "5g": 6.84,
+   "10g": 5.28,
+   "31.1035g": 2.51,
+   "100g": 2.23
   },
-  "silver": {
-    "vatJewelryPct": null,
-    "vatBullionPct": 0,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "silver": {
+  "vatJewelryPct": null,
+  "vatBullionPct": 0,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {
+   "31.1035g": 6.65,
+   "311.035g": 6.55,
+   "1000g": 6.17
   },
-  "notes": "GST/HST: investment precious metals are exempt supplies (Excise Tax Act - financial services), so bullion is 0% in every province; jewellery is taxed at province-varying GST/HST rates, so no whole-country jewellery figure is coded. Premiums recomputed 2026-11-28 from CanAm Bullion's own Valcambi prices vs spot 167.47 CAD/g (USD spot at the Bank of Canada rate).",
-  "sources": [
-    {
-      "name": "Department of Justice Canada (laws-lois.justice.gc.ca) - Excise Tax Act, s.123(1) and Schedules V/VI",
-      "url": "https://laws-lois.justice.gc.ca/eng/acts/E-15/FullText.html",
-      "what": "Read 2026-11-28: the Act defines precious metal (gold/platinum >= 99.5%, silver >= 99.9% purity) as a financial instrument; supplies of financial services are exempt (Schedule V, Part VII), so investment bars/coins carry 0% GST/HST for the buyer in every province.",
-      "quote": "precious metal means a bar, ingot, coin or wafer that is composed of gold, silver or platinum and that is refined to a purity level of at least (a) 99.5% in the case of gold and platinum, and (b) 99.9% in the case of silver"
-    },
-    {
-      "name": "CanAm Bullion (canambullion.ca) - gold bars store listing",
-      "url": "https://canambullion.ca/product-category/gold/gold-bars/",
-      "what": "Read 2026-11-28: the dealer's own store lists Valcambi bar prices (1g CAD 216.06, 5g CAD 907.60, 10g CAD 1,732.64, 1oz CAD 5,410.62); premiums are computed against spot converted at the Bank of Canada rate below, see notes.",
-      "quote": "1 gram Gold Bar | Valcambi — CAD 216.06 · 5 gram Gold Bar | Valcambi — CAD 907.60 · 10 gram Gold Bar | Valcambi — CAD 1,732.64 · 1 oz Gold Bar | Valcambi — CAD 5,410.62"
-    },
-    {
-      "name": "Bank of Canada (bankofcanada.ca) - daily exchange rate USD/CAD (Valet)",
-      "url": "https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json",
-      "what": "Read 2026-11-28: the Bank's 2026-11-27 USD/CAD rate (1.4247) used to convert spot (USD 3,656.02/oz) into CAD per gram (167.47).",
-      "quote": "FXUSDCAD 2026-11-27 — 1.4247"
-    }
-  ]
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "notes": "Wave2 2026-12-10 two samples ~70min apart, median premium vs spot x FX per size; research confidence: high. Gram gap 22.49% Cash discounts declared in research, not deducted. Low confidence coded pending verbatim-quote capture.",
+ "sources": [
+  {
+   "name": "Department of Justice Canada (laws-lois.justice.gc.ca) - Excise Tax Act, s.123(1) and Schedules V/VI",
+   "url": "https://laws-lois.justice.gc.ca/eng/acts/E-15/FullText.html",
+   "what": "Read 2026-11-28: the Act defines precious metal (gold/platinum >= 99.5%, silver >= 99.9% purity) as a financial instrument; supplies of financial services are exempt (Schedule V, Part VII), so investment bars/coins carry 0% GST/HST for the buyer in every province.",
+   "quote": "precious metal means a bar, ingot, coin or wafer that is composed of gold, silver or platinum and that is refined to a purity level of at least (a) 99.5% in the case of gold and platinum, and (b) 99.9% in the case of silver"
+  },
+  {
+   "name": "CanAm Bullion (canambullion.ca) - gold bars store listing",
+   "url": "https://canambullion.ca/product-category/gold/gold-bars/",
+   "what": "Read 2026-11-28: the dealer's own store lists Valcambi bar prices (1g CAD 216.06, 5g CAD 907.60, 10g CAD 1,732.64, 1oz CAD 5,410.62); premiums are computed against spot converted at the Bank of Canada rate below, see notes.",
+   "quote": "1 gram Gold Bar | Valcambi — CAD 216.06 · 5 gram Gold Bar | Valcambi — CAD 907.60 · 10 gram Gold Bar | Valcambi — CAD 1,732.64 · 1 oz Gold Bar | Valcambi — CAD 5,410.62"
+  },
+  {
+   "name": "Bank of Canada (bankofcanada.ca) - daily exchange rate USD/CAD (Valet)",
+   "url": "https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json",
+   "what": "Read 2026-11-28: the Bank's 2026-11-27 USD/CAD rate (1.4247) used to convert spot (USD 3,656.02/oz) into CAD per gram (167.47).",
+   "quote": "FXUSDCAD 2026-11-27 — 1.4247"
+  },
+  {
+   "name": "Canada Gold",
+   "url": "https://canadagold.ca/buy-from-us/bullion/",
+   "what": "Wave2 2026-12-10 licensed-seller bar ladder, two samples ~70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis)."
+  },
+  {
+   "name": "AU Bullion",
+   "url": "https://aubullion.ca/product-category/all-precious-metals/",
+   "what": "Wave2 2026-12-10 licensed-seller bar ladder, two samples ~70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis)."
+  },
+  {
+   "name": "Toronto Gold Bullion",
+   "url": "https://torontogoldbullion.com/catalogsearch/result/index/?cat=34&mode=list&q=gram",
+   "what": "Wave2 2026-12-10 licensed-seller bar ladder, two samples ~70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis)."
+  },
+  {
+   "name": "Silver Gold Bull Canada",
+   "url": "https://silvergoldbull.ca/1-g-assorted-gold-wafer-bar",
+   "what": "Wave2 2026-12-10 licensed-seller bar ladder, two samples ~70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis)."
+  }
+ ]
 }

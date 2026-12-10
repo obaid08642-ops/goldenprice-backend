@@ -1,7 +1,7 @@
 {
  "country": "FR",
  "tier": 2,
- "verifiedAt": "2026-11-27",
+ "verifiedAt": "2026-12-10",
  "confidence": "low",
  "defaultKarat": 18,
  "gold": {
@@ -10,7 +10,12 @@
   "importDutyPct": null,
   "makingPct": null,
   "barPremiumPct": {
-   "10g": 6.9
+   "5g": 8.94,
+   "10g": 6.42,
+   "20g": 4.89,
+   "31.1035g": 3.9,
+   "50g": 3.0,
+   "100g": 2.9
   },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
@@ -20,11 +25,13 @@
   "vatBullionPct": null,
   "importDutyPct": null,
   "makingPct": null,
-  "barPremiumPct": {},
+  "barPremiumPct": {
+   "500g": 32.09
+  },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "Only a 10 g bar premium was computed. A second French dealer lists the 10 g at 1150 EUR (similar premium). Investment gold is VAT exempt but sales of bars face a separate flat tax regime (not verified here).",
+ "notes": "Wave2 2026-12-10 two samples ~70min apart, median premium vs spot x FX per size; research confidence: low-medium (1 direct buy ladder Godot & Fils + Comptoir National de l'Or cours corroboration, not a second buy ladder). Gram gap -0.2% Cash discounts declared in research, not deducted. Low confidence coded pending verbatim-quote capture.",
  "sources": [
   {
    "name": "Achat-or-et-argent 10g lingot",
@@ -40,6 +47,16 @@
    "name": "Wikipedia EU VAT rates",
    "url": "https://en.wikipedia.org/wiki/European_Union_value-added_tax",
    "what": "Standard VAT rate FR 20% (applied to jewelry; read 2026-11-27)"
+  },
+  {
+   "name": "Godot & Fils / Achat Or et Argent",
+   "url": "https://www.achat-or-et-argent.fr/les-cours",
+   "what": "Wave2 2026-12-10 licensed-seller bar ladder, two samples ~70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis)."
+  },
+  {
+   "name": "Comptoir National de l'Or / Gold.fr",
+   "url": "https://www.gold.fr/achat-lingot-or/",
+   "what": "Wave2 2026-12-10 licensed-seller bar ladder, two samples ~70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis)."
   }
  ]
 }

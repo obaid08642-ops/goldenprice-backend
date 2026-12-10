@@ -1,7 +1,7 @@
 {
  "country": "CL",
  "tier": 2,
- "verifiedAt": "2026-11-27",
+ "verifiedAt": "2026-12-10",
  "confidence": "low",
  "defaultKarat": 18,
  "gold": {
@@ -9,7 +9,13 @@
   "vatBullionPct": 0,
   "importDutyPct": null,
   "makingPct": null,
-  "barPremiumPct": {},
+  "barPremiumPct": {
+   "1g": 21.23,
+   "3.11035g": 12.96,
+   "7.7759g": 11.65,
+   "15.5517g": 11.13,
+   "31.1035g": 11.13
+  },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
@@ -18,16 +24,40 @@
   "vatBullionPct": null,
   "importDutyPct": null,
   "makingPct": null,
-  "barPremiumPct": {},
+  "barPremiumPct": {
+   "31.1035g": 54.32,
+   "100g": 54.49,
+   "500g": 54.34
+  },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "24K gold bars are IVA-free in Chile per BioBioChile (Oct 2026, citing Aurus Joyeria); other gold formats are taxed (jewellery rate not recorded). Casa de Moneda de Chile sells small bars with purchase limits. No same-day dealer ask prices found, so premiums are null.",
+ "notes": "Wave2 2026-12-10 two samples ~70min apart, median premium vs spot x FX per size; research confidence: high. Gram gap 10.1% Cash discounts declared in research, not deducted. Low confidence coded pending verbatim-quote capture.",
  "sources": [
   {
    "name": "BioBioChile gold bars and IVA",
    "url": "https://www.biobiochile.cl/noticias/economia/actualidad-economica/2026/10/12/el-creciente-negocio-de-venta-de-lingotes-de-oro-no-pagan-iva-en-chile.shtml",
    "what": "24K bars sold IVA-free; other formats taxed; context on demand, article dated 2026-10-12"
+  },
+  {
+   "name": "Compreoro / Golden Puma",
+   "url": "https://compreoro.com/producto/lingote-de-oro-24k-1-onza/",
+   "what": "Wave2 2026-12-10 licensed-seller bar ladder, two samples ~70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis)."
+  },
+  {
+   "name": "Aurus Joyería",
+   "url": "https://www.aurusjoyeria.cl/invierte-en-oro/lingotes",
+   "what": "Wave2 2026-12-10 licensed-seller bar ladder, two samples ~70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis)."
+  },
+  {
+   "name": "OroCash Chile",
+   "url": "https://www.orocash.cl/mini-lingote-o-barra-acunada-de-oro-24k-peso-10-gramos-origen-espana-certificacion-lbma",
+   "what": "Wave2 2026-12-10 licensed-seller bar ladder, two samples ~70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis)."
+  },
+  {
+   "name": "Joyas Barón",
+   "url": "https://tiendaonline.joyasbaron.cl/lingote-de-oro-puro-24k-de-1/10-onza-troy-31-g-pureza-9999",
+   "what": "Wave2 2026-12-10 licensed-seller bar ladder, two samples ~70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis)."
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "country": "BE",
  "tier": 2,
- "verifiedAt": "2026-11-27",
+ "verifiedAt": "2026-12-10",
  "confidence": "low",
  "defaultKarat": 18,
  "gold": {
@@ -10,14 +10,13 @@
   "importDutyPct": null,
   "makingPct": null,
   "barPremiumPct": {
-   "5g": 7.0,
-   "10g": 7.2,
-   "20g": 3.0,
-   "50g": 2.0,
-   "100g": 1.4,
-   "250g": 0.8,
-   "500g": 0.75,
-   "1000g": 0.7
+   "2.5g": 29.29,
+   "5g": 12.9,
+   "10g": 6.02,
+   "20g": 4.82,
+   "31.1035g": 4.87,
+   "50g": 2.28,
+   "100g": 1.6
   },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
@@ -31,7 +30,7 @@
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "Argentor Essayeurs (Antwerp) publishes premiums per bar size; 10 g value is the Metalor bar, others Emeko. Gold bars are VAT free. Buyback rates are live on its site but no percentage was captured.",
+ "notes": "Wave2 2026-12-10 two samples ~70min apart, median premium vs spot x FX per size; research confidence: high (2 direct live ladders both samples). Gram gap 0.0% Cash discounts declared in research, not deducted. Low confidence coded pending verbatim-quote capture.",
  "sources": [
   {
    "name": "Argentor Essayeurs (argentorshop.be)",
@@ -42,6 +41,16 @@
    "name": "Wikipedia EU VAT rates",
    "url": "https://en.wikipedia.org/wiki/European_Union_value-added_tax",
    "what": "Standard VAT rate BE 21% (applied to jewelry; read 2026-11-27)"
+  },
+  {
+   "name": "La Mine de Diamant",
+   "url": "https://laminedediamant.eu/nl/goud-kopen/",
+   "what": "Wave2 2026-12-10 licensed-seller bar ladder, two samples ~70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis)."
+  },
+  {
+   "name": "The House",
+   "url": "https://www.the-house.be/nl/gold/pdf",
+   "what": "Wave2 2026-12-10 licensed-seller bar ladder, two samples ~70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis)."
   }
  ]
 }
