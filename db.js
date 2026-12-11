@@ -9,12 +9,13 @@
 // is hidden by a cache. DB_CADENCE_WINDOW_MIN=1 is the rollback lever.
 import { neon } from "@neondatabase/serverless";
 import crypto from "node:crypto";
-import { CadenceCache, KeyedCadenceCache, WindowFlusher, TouchTracker, aggregateTicks, mergeQueuedTicks, applyQueuedDaily, cuModel, windowMsFromEnv } from "./db-cadence.js";
+import { CadenceCache, KeyedCadenceCache, WindowFlusher, TouchTracker, aggregateTicks, mergeQueuedTicks, applyQueuedDaily, cuModel, windowMsFromEnv, egressSaverFromEnv } from "./db-cadence.js";
 
 const URL = process.env.DATABASE_URL || "";
 const rawSql = URL ? neon(URL) : null;
 export const dbEnabled = !!rawSql;
 export const DB_WINDOW_MS = windowMsFromEnv();
+export const EGRESS_SAVER = egressSaverFromEnv();
 
 // Every SQL call through this wrapper is counted for /api/health. (A nested
 // sql`` fragment built as a parameter also counts; that only happens on
@@ -243,7 +244,7 @@ export async function recordPrice(symbol, price, src = "", force = false) {
 
 export const PAGE_HITS_RETENTION_DAYS = 180;
 export async function pruneTicks() {
-  if (!sql) return;
+  if (!sql || !EGRESS_SAVER.prune) return; // paused by egress saver
   await sql`DELETE FROM price_ticks WHERE ts < now() - interval '30 days'`;
   // page_hits retention: daily rows older than the retention window are
   // folded into the monthly rollup and deleted in one atomic statement,
@@ -265,15 +266,17 @@ export async function pruneTicks() {
 // History/ticks/symbols snapshots: refreshed at most once per cadence
 // window per key; queued (unflushed) ticks are merged into every read so
 // chart/history/ticks are exact, not window-stale.
-const historyCache = new KeyedCadenceCache({ windowMs: DB_WINDOW_MS });
-const ticksCache = new KeyedCadenceCache({ windowMs: DB_WINDOW_MS });
+const historyCache = new KeyedCadenceCache({ windowMs: EGRESS_SAVER.historyWindowMs });
+const ticksCache = new KeyedCadenceCache({ windowMs: EGRESS_SAVER.ticksWindowMs });
 const symbolsCache = new CadenceCache({
-  windowMs: DB_WINDOW_MS,
+  windowMs: EGRESS_SAVER.symbolsWindowMs,
   load: async () => (await sql`SELECT DISTINCT symbol FROM price_daily ORDER BY symbol`).map((r) => r.symbol),
 });
 
 export async function dailyHistory(symbol, days = 365) {
   if (!sql) return null;
+  days = Math.min(EGRESS_SAVER.maxHistoryDays, Math.max(1, Number(days) || 365));
+  if (EGRESS_SAVER.enabled) days = [30, 90, 365, 1825, 3650].find((b) => days <= b) || 3650;
   const rows = await historyCache.get(`${symbol}|${days}`, async () => sql`SELECT to_char(day,'YYYY-MM-DD') AS date, close AS value, open, high, low, src
     FROM price_daily WHERE symbol = ${symbol} AND day >= (now() AT TIME ZONE 'UTC')::date - ${days}::int
     ORDER BY day`);
@@ -330,7 +333,7 @@ export async function repairDailyOhlc(symbol, rows) {
 // every rebuild, so displayed prices and poll cadence are unchanged. Only
 // the sparkline's final (today) point and performance references can lag
 // by up to one window.
-const overviewCache = new CadenceCache({ windowMs: DB_WINDOW_MS, load: loadOverviewStats });
+const overviewCache = new CadenceCache({ windowMs: EGRESS_SAVER.overviewWindowMs, load: loadOverviewStats });
 export async function overviewStats() {
   if (!sql) return null;
   return overviewCache.get();
@@ -361,7 +364,7 @@ export async function keyActive(key) { if (!sql) return false; const r = await s
 // mutation below updates/invalidates its snapshot immediately, so a new
 // alert can fire on the next evaluation and a fired/cancelled one cannot
 // fire twice. Only the 90-day expiry boundary can lag by one window.
-const emailAlertsCache = new CadenceCache({ windowMs: DB_WINDOW_MS, load: async () => sql`SELECT id, email, sym, dir, target, label, lang, token FROM alerts WHERE fired_at IS NULL AND created_at > now() - interval '90 days'` });
+const emailAlertsCache = new CadenceCache({ windowMs: EGRESS_SAVER.alertsWindowMs, load: async () => sql`SELECT id, email, sym, dir, target, label, lang, token FROM alerts WHERE fired_at IS NULL AND created_at > now() - interval '90 days'` });
 export async function addAlert(a) { if (!sql) return false; await sql`INSERT INTO alerts (email, sym, dir, target, label, lang, token) VALUES (${a.email}, ${a.sym}, ${a.dir}, ${a.target}, ${a.label}, ${a.lang}, ${a.token})`; emailAlertsCache.invalidate(); return true; }
 export async function activeAlerts() { if (!sql) return []; return emailAlertsCache.get(); } // alerts expire after 90 days
 export async function markAlertFired(id) { if (!sql) return; await sql`UPDATE alerts SET fired_at = now() WHERE id = ${id}`; emailAlertsCache.removeWhere((a) => a.id === id); }
@@ -372,9 +375,9 @@ export async function cancelAlert(token) { if (!sql) return 0; const n = (await 
 // keeps the visitor-facing "amount CUR" text for the notification body. sub_hash is
 // sha256(endpoint) — the only handle the client needs for list/delete, so the raw
 // endpoint never travels in a URL.
-const pushAlertsCache = new CadenceCache({ windowMs: DB_WINDOW_MS, load: async () => sql`SELECT a.id, a.sym, a.dir, a.target, a.label, a.currency, a.lang, s.endpoint, s.p256dh, s.auth, s.cc FROM push_alerts a JOIN push_subscriptions s ON s.endpoint = a.endpoint WHERE a.active AND a.created_at > now() - interval '90 days'` });
-const digestCache = new CadenceCache({ windowMs: DB_WINDOW_MS, load: async () => sql`SELECT endpoint, p256dh, auth, lang, cc FROM push_subscriptions WHERE digest AND (last_digest_date IS NULL OR last_digest_date < (now() AT TIME ZONE 'UTC')::date)` });
-const pushSymsCache = new KeyedCadenceCache({ windowMs: DB_WINDOW_MS });
+const pushAlertsCache = new CadenceCache({ windowMs: EGRESS_SAVER.alertsWindowMs, load: async () => sql`SELECT a.id, a.sym, a.dir, a.target, a.label, a.currency, a.lang, s.endpoint, s.p256dh, s.auth, s.cc FROM push_alerts a JOIN push_subscriptions s ON s.endpoint = a.endpoint WHERE a.active AND a.created_at > now() - interval '90 days'` });
+const digestCache = new CadenceCache({ windowMs: EGRESS_SAVER.alertsWindowMs, load: async () => sql`SELECT endpoint, p256dh, auth, lang, cc FROM push_subscriptions WHERE digest AND (last_digest_date IS NULL OR last_digest_date < (now() AT TIME ZONE 'UTC')::date)` });
+const pushSymsCache = new KeyedCadenceCache({ windowMs: EGRESS_SAVER.alertsWindowMs });
 export async function savePushSubscription(s) { if (!sql) return false; const subHash = crypto.createHash("sha256").update(String(s.endpoint)).digest("hex"); await sql`INSERT INTO push_subscriptions (endpoint, p256dh, auth, lang, cc, sub_hash) VALUES (${s.endpoint}, ${s.p256dh}, ${s.auth}, ${s.lang}, ${s.cc}, ${subHash}) ON CONFLICT (endpoint) DO UPDATE SET p256dh = EXCLUDED.p256dh, auth = EXCLUDED.auth, lang = EXCLUDED.lang, cc = EXCLUDED.cc, sub_hash = EXCLUDED.sub_hash, updated_at = now()`; pushAlertsCache.invalidate(); digestCache.invalidate(); return true; }
 export async function setPushDigest(subHash, on) { if (!sql) return 0; const n = (await sql`UPDATE push_subscriptions SET digest = ${!!on} WHERE sub_hash = ${subHash} RETURNING 1`).length; if (n) digestCache.invalidate(); return n; }
 export async function pushDigestState(subHash) { if (!sql) return null; const r = await sql`SELECT digest FROM push_subscriptions WHERE sub_hash = ${subHash}`; return r.length ? !!r[0].digest : null; }
@@ -394,7 +397,7 @@ export async function deletePushSubscription(endpoint) { if (!sql) return; await
 // 90-day expiry). Targets are stored in the canonical (USD) price, exactly like
 // the other twins; label keeps the user-facing amount text the subscriber
 // typed (e.g. "4,300 EGP/gram" or "$3,000 / ounce").
-const tgAlertsCache = new CadenceCache({ windowMs: DB_WINDOW_MS, load: async () => sql`SELECT id, chat_id, sym, dir, target, label, lang, cc FROM tg_alerts WHERE active AND created_at > now() - interval '90 days'` });
+const tgAlertsCache = new CadenceCache({ windowMs: EGRESS_SAVER.alertsWindowMs, load: async () => sql`SELECT id, chat_id, sym, dir, target, label, lang, cc FROM tg_alerts WHERE active AND created_at > now() - interval '90 days'` });
 export async function addTgAlert(a) { if (!sql) return false; await sql`INSERT INTO tg_alerts (chat_id, sym, dir, target, label, lang, cc) VALUES (${a.chatId}, ${a.sym}, ${a.dir}, ${a.target}, ${a.label}, ${a.lang}, ${a.cc})`; tgAlertsCache.invalidate(); return true; }
 export async function countTgAlerts(chatId) { if (!sql) return 0; const r = await sql`SELECT count(*)::int AS n FROM tg_alerts WHERE chat_id = ${chatId} AND active`; return r[0]?.n || 0; }
 export async function activeTgAlerts() { if (!sql) return []; return tgAlertsCache.get(); } // same 90-day expiry as the other alert twins
@@ -407,7 +410,7 @@ export async function deleteTgAlert(id, chatId) { if (!sql) return 0; const n = 
 // and unit, exactly as published — no canonical conversion. Change
 // subscriptions live 365 days (fuel rows can sit unchanged for a year);
 // threshold rows keep the twins' 90-day expiry.
-const tgLocalAlertsCache = new CadenceCache({ windowMs: DB_WINDOW_MS, load: async () => sql`SELECT id, chat_id, cc, series, grams, mode, dir, target, lang, last_value, last_cur FROM tg_local_alerts WHERE active AND created_at > now() - (CASE WHEN mode = 'change' THEN interval '365 days' ELSE interval '90 days' END)` });
+const tgLocalAlertsCache = new CadenceCache({ windowMs: EGRESS_SAVER.alertsWindowMs, load: async () => sql`SELECT id, chat_id, cc, series, grams, mode, dir, target, lang, last_value, last_cur FROM tg_local_alerts WHERE active AND created_at > now() - (CASE WHEN mode = 'change' THEN interval '365 days' ELSE interval '90 days' END)` });
 export async function addTgLocalAlert(a) { if (!sql) return false; await sql`INSERT INTO tg_local_alerts (chat_id, cc, series, grams, mode, dir, target, lang, last_value, last_cur) VALUES (${a.chatId}, ${a.cc}, ${a.series}, ${a.grams}, ${a.mode}, ${a.dir}, ${a.target}, ${a.lang}, ${a.lastValue}, ${a.lastCur})`; tgLocalAlertsCache.invalidate(); return true; }
 export async function countTgLocalAlerts(chatId) { if (!sql) return 0; const r = await sql`SELECT count(*)::int AS n FROM tg_local_alerts WHERE chat_id = ${chatId} AND active`; return r[0]?.n || 0; }
 export async function activeTgLocalAlerts() { if (!sql) return []; return tgLocalAlertsCache.get(); }
@@ -429,7 +432,7 @@ export async function deleteTgLocalAlert(id, chatId) { if (!sql) return 0; const
 // the UTC day (the database session timezone is UTC), matching the
 // previous CURRENT_DATE bucketing.
 export async function recordHit(p, ref, country, device, lang) {
-  if (!sql) return;
+  if (!sql || !EGRESS_SAVER.pageHits) return; // paused by egress saver
   const r = { day: new Date().toISOString().slice(0, 10), path: p, ref: ref || "", country: country || "", device: device || "", lang: lang || "", hits: 1, queuedAt: Date.now() };
   const key = [r.day, r.path, r.ref, r.country, r.device, r.lang].join("\u0000");
   const cur = hitQueue.get(key);
@@ -471,7 +474,7 @@ export async function hitsStats(days = 30) {
 
 // ---- history-backfill run log (backfill automation, server.js) ----
 export async function recordBackfillRun(trigger, summary) {
-  if (!sql) return;
+  if (!sql || EGRESS_SAVER.enabled) return; // paused by egress saver
   await sql`INSERT INTO backfill_runs (trigger, summary) VALUES (${trigger}, ${JSON.stringify(summary)}::jsonb)`;
 }
 export async function latestBackfillRun() {
@@ -510,6 +513,7 @@ export async function deleteWebauthnCredential(id) {
 export function dbHealth() {
   return {
     enabled: dbEnabled,
+    egressSaver: EGRESS_SAVER.enabled,
     windowMin: DB_WINDOW_MS / 60000,
     ...touchTracker.stats(),
     batch: flusher.stats(),

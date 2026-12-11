@@ -27,6 +27,30 @@
 
 export const DEFAULT_WINDOW_MS = 15 * 60 * 1000;
 
+// Emergency egress saver (2026-12-12): Neon free plan public network
+// transfer (5 GB/project/month) hit 100%. Public transfer is data Neon
+// SENDS to Render, so the lever is fewer/smaller DB reads, not writes.
+// ON by default until the owner upgrades or the month resets; set
+// DB_EGRESS_SAVER=0 on Render to restore normal cadence. Windows stretch
+// only read snapshots whose inputs change at most daily (overview stats,
+// history, symbols) or slowly (alert lists); live prices never come from
+// the DB, so displayed prices/poll cadence are unchanged.
+export function egressSaverFromEnv(env = process.env) {
+  const enabled = String(env.DB_EGRESS_SAVER ?? "1") !== "0";
+  const H = 60 * 60 * 1000;
+  return {
+    enabled,
+    overviewWindowMs: enabled ? 6 * H : DEFAULT_WINDOW_MS,
+    historyWindowMs: enabled ? 6 * H : DEFAULT_WINDOW_MS,
+    ticksWindowMs: enabled ? H : DEFAULT_WINDOW_MS,
+    alertsWindowMs: enabled ? H : DEFAULT_WINDOW_MS,
+    symbolsWindowMs: enabled ? 6 * H : DEFAULT_WINDOW_MS,
+    maxHistoryDays: enabled ? 3650 : 36500,
+    pageHits: !enabled, // nonessential analytics writes paused while saving
+    prune: !enabled, // retention sweep paused; resumes when saver is off
+  };
+}
+
 export function windowMsFromEnv(env = process.env) {
   const min = Number(env.DB_CADENCE_WINDOW_MIN);
   if (!Number.isFinite(min) || min <= 0) return DEFAULT_WINDOW_MS;
