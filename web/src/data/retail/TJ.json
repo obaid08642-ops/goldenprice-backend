@@ -1,7 +1,7 @@
 {
   "country": "TJ",
   "tier": 2,
-  "verifiedAt": "2026-11-28",
+  "verifiedAt": "2026-12-11",
   "confidence": "low",
   "defaultKarat": 18,
   "gold": {
@@ -9,7 +9,13 @@
     "vatBullionPct": 0,
     "importDutyPct": null,
     "makingPct": null,
-    "barPremiumPct": {},
+    "barPremiumPct": {
+      "5g": 4.3,
+      "10g": 3.21,
+      "20g": 2.62,
+      "50g": 2.23,
+      "100g": 2.16
+    },
     "barBuybackDiscountPct": null,
     "usedGoldDiscountPct": null
   },
@@ -22,13 +28,18 @@
     "barBuybackDiscountPct": null,
     "usedGoldDiscountPct": null
   },
-  "notes": "VAT: the supply of precious metals and of jewellery made from them is EXEMPT (Tax Code art. 251(3)) - gold and silver, both forms, coded 0. General VAT is 14% for 2024-2026 (art. 397(4); statutory 15%, 13% from 2027). Caveats: andoz.tj text is the Tax Committees own unofficial English translation; art. 251(4) exempts precious-metal imports only by the National Bank/MoF. Duty null.",
+  "notes": "VAT exempt (Tax Code art. 251(3)). Wave6 2026-12-11: National Bank daily measured-bar sell TJS 5g 5,826.16, 10g 11,530.40, 20g 22,927.39, 50g 57,101.40, 100g 114,127.65 (repurchase about 2% below sell); premium vs same-day spot-equivalent about 1,117 TJS/g. Daily-fixed central-bank ladder, single source, low.",
   "sources": [
     {
       "name": "Tax Committee under the Government of the Republic of Tajikistan (andoz.tj) - Tax Code, consolidated text as amended 14 May 2025, art. 251(3)",
       "url": "https://andoz.tj/docs/kodex/Kodex_14_05_2025_Nav_ENG_en.pdf",
       "what": "Read 2026-11-28: the supply of precious metals and jewellery made of precious metals and precious stones is exempt from VAT",
       "quote": "Supply, precious metals and precious stones, jewelry made of precious metals and precious stones, primary aluminum, concentrates of natural resources, commercial ore, scrap of ferrous and non-ferrous metals and other metals produced in the Republic of Tajikistan, precious metal ingots of the National Bank of Tajikistan"
+    },
+    {
+      "name": "National Bank of Tajikistan - daily price of measured gold bars",
+      "url": "https://nbt.tj:443/en/kurs/gold.php",
+      "what": "Read 2026-12-11: daily table dated 11.12.2026, sell/repurchase TJS 5g 5,826.16/5,710.79, 10g 11,530.40/11,302.08, 20g 22,927.39/22,473.38, 50g 57,101.40/55,970.68, 100g 114,127.65/111,867.70."
     }
   ]
 }
