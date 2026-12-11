@@ -21,7 +21,7 @@ import { CATALOG } from "../../../catalog.js";
 import { assetSource } from "../../../data-sources.js";
 import { iconHtml } from "../lib/icons";
 import { url, assetHref, isPrimary, pageExists } from "../lib/paths";
-import { allCurrencies, assetName, hasPrice, local, renderBars, renderBuySellGuide, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderLocalGram, renderMakingCalc, renderMetalBoard, renderDisclosure, renderAdminNotice, renderSide, renderStats, renderContent, renderTicker, renderHomeCats, renderUsed, renderWeights, statusChipHtml, unitLabel, type Ctx, renderBrief, fuelTierNote } from "../lib/render";
+import { allCurrencies, assetName, hasPrice, local, renderBars, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderLocalGram, renderMakingCalc, renderBeforeYouBuy, renderMetalBoard, renderDisclosure, renderAdminNotice, renderSide, renderStats, renderContent, renderTicker, renderHomeCats, renderUsed, renderWeights, statusChipHtml, unitLabel, type Ctx, renderBrief, fuelTierNote } from "../lib/render";
 
 interface Props { lang: Lang; country: Country; view: "asset" | "home" | "markets" | "rates" | "calc" | "compare"; asset?: Asset | null; tail?: boolean }
 const { lang, country, view, asset = null, tail = false } = Astro.props;
@@ -463,8 +463,8 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
         <div class="stack" id="bars" set:html={renderBars(c)} />
         {a.sym === "GOLD" && <div class="stack" id="used" set:html={renderUsed(c)} />}
         {a.sym === "GOLD" && <div class="stack" id="localgram" set:html={renderLocalGram(c)} />}
-        {a.sym === "GOLD" && <Fragment set:html={renderBuySellGuide(c)} />}
         {a.sym === "GOLD" && <Fragment set:html={renderMakingCalc(c)} />}
+        {a.sym === "GOLD" && <div class="stack" id="beforebuy-wrap" set:html={renderBeforeYouBuy(c)} />}
         {a.sym === "SILVER" && <div class="stack" id="metalboard" set:html={renderMetalBoard(c)} />}
       </>
     )}
