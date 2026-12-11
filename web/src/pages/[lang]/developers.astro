@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import AdSlot from "../../components/AdSlot.astro";
 import "../../i18n/load";
 import { COUNTRIES, langsFor } from "../../data/countries";
 import { LANG_CODES, type Lang } from "../../data/languages";
@@ -49,9 +50,11 @@ const boot = JSON.stringify({ api, kinds: KINDS, catNames, ui, assets: ASSETS.ma
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/developers/`} alternates={alternates} title={`${title} | ${SITE_NAME}`} description={description} jsonld={jsonld}>
   <main class="m" id="dev" data-boot={boot}>
+    <div class="withrail"><div class="railmain">
     <section class="card prose"><h1>{title}</h1>
       <p>{t(lang, "dv_intro")}</p>
       <p>{t(lang, "dv_baseurl")}: <code>{pubApi}</code> · {t(lang, "dv_spec")}: <a href="/openapi.json"><code>/openapi.json</code></a></p></section>
+    <AdSlot name="mid" lang={lang} />
 
     <section class="card"><h2>{t(lang, "dv_plans")}</h2><div class="tbl"><table class="twide"><thead><tr><th>{t(lang, "dv_plan")}</th><th class="n">{t(lang, "dv_price")}</th><th class="n">{t(lang, "dv_reqmo")}</th><th class="n">{t(lang, "dv_cred_day")}</th><th class="n">{t(lang, "dv_permin")}</th><th class="n">{t(lang, "dv_bandwidth")}</th><th>{t(lang, "dv_assets_col")}</th></tr></thead><tbody>
       {Object.entries(PLANS).map(([k, p]: [string, any]) => <tr><td><b>{p.name}</b></td><td class="n">{p.price ? `$${p.price}/mo` : t(lang, "dv_free_word")}</td><td class="n">{fmt(lang, p.monthly || 0, 0)}</td><td class="n">{fmt(lang, p.daily || 0, 0)}</td><td class="n">{p.perMin}</td><td class="n">{p.bandwidthMB >= 1024 ? `${p.bandwidthMB / 1024} GB` : `${p.bandwidthMB} MB`}</td><td>{k === "starter" ? t(lang, "dv_scope_starter") : k === "local" ? t(lang, "dv_scope_local") : t(lang, "dv_scope_all")}</td></tr>)}
@@ -101,6 +104,8 @@ curl -H "x-api-key: YOUR_KEY" ${pubApi}/v1/rates`}</pre>
     )}
 
     <section class="card faq"><h2>{t(lang, "dv_faq_title")}</h2>{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</section>
+    </div><aside class="adrail"><AdSlot name="rail" lang={lang} /></aside></div>
+    <AdSlot name="bottom" lang={lang} />
   </main>
   <script>
     const root = document.getElementById("dev")!;

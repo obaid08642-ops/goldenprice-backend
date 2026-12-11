@@ -413,7 +413,10 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
     )}
 
     {isHome && (
+      <div class="homeintro">
       <section class="card prose"><p>{t(lang, "list_desc", { cur: country.cur })}</p><p><a href={`/${lang}/methodology/`}>{t(lang, "methodology")} →</a></p></section>
+      {briefHtml && <section class="card" id="brief" set:html={briefHtml} />}
+      </div>
     )}
 
     {view === "asset" && (
@@ -428,7 +431,6 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
       </section>
     )}
 
-    {isHome && briefHtml && <section class="card" id="brief" set:html={briefHtml} />}
 
     {isHome && <div class="stack" id="cats" set:html={homeCatsTop} />}
 
@@ -452,7 +454,7 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
         at ~half page width with ad space beside/above/below them instead
         of stretching full width. Non-asset views keep display:contents
         (global.css) and are unchanged. */}
-    <div class:list={["railwrap", { withrail: view === "asset" }]}>
+    <div class:list={["railwrap", { withrail: view !== "home" }]}>
     <div class="railmain">
     {view === "asset" && srcInfo && (
       <p class="k small">{t(lang, "source_note", { s: sourceName })}</p>
@@ -670,7 +672,7 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
 
     {!(view === "asset" && (a.sym === "GOLD" || a.sym === "SILVER")) && <AdSlot name="mid" lang={lang} />}
     </div>
-    {view === "asset" && <aside class="adrail"><AdSlot name="rail" lang={lang} /></aside>}
+    {view !== "home" && <aside class="adrail"><AdSlot name="rail" lang={lang} /></aside>}
     </div>
     {!isHome && view !== "calc" && view !== "rates" && view !== "compare" && (
       <div class="tiles">

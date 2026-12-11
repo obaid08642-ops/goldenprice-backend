@@ -1,5 +1,6 @@
 ---
 import Base from "../../../layouts/Base.astro";
+import AdSlot from "../../../components/AdSlot.astro";
 import "../../../i18n/load";
 import { combos, url } from "../../../lib/paths";
 import { langsFor, allLangsFor } from "../../../data/countries";
@@ -30,12 +31,16 @@ const jsonld = [{ "@context": "https://schema.org", "@type": "FAQPage", mainEnti
 ---
 <Base lang={lang} country={country} slug="coins" title={title} description={description} alternates={alternates} jsonld={jsonld}>
   <main class="m">
+    <div class="withrail"><div class="railmain">
     <section class="card prose"><h1>{t(lang, "coins_title", { country: name })}</h1><p>{description}</p></section>
+    <AdSlot name="mid" lang={lang} />
     <section class="card"><div class="tbl"><table><thead><tr><th></th><th class="n">{t(lang, "coin_weight")}</th><th class="n">{t(lang, "coin_fine")}</th><th class="n">{t(lang, "coin_pure")}</th><th class="n">{t(lang, "coin_value")}</th></tr></thead><tbody>
       {coins.map((c) => <tr><td>{c.name}</td><td class="n">{nf(c.grams)} g</td><td class="n">{nf(c.fine * 1000, 1)}‰</td><td class="n">{nf(c.grams * c.fine)} g</td><td class="n"><b>{money(c.grams * c.fine * gramVal)}</b></td></tr>)}
     </tbody></table></div><div class="k small">{t(lang, "coins_note")}</div></section>
     <section class="card faq"><h2>{t(lang, "faq_title")}</h2>
       {faq.map(([q, ans]) => <details><summary>{q}</summary><p>{ans}</p></details>)}
     </section>
+    </div><aside class="adrail"><AdSlot name="rail" lang={lang} /></aside></div>
+    <AdSlot name="bottom" lang={lang} />
   </main>
 </Base>

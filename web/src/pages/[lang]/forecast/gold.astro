@@ -1,5 +1,6 @@
 ---
 import Base from "../../../layouts/Base.astro";
+import AdSlot from "../../../components/AdSlot.astro";
 import "../../../i18n/load";
 import { LANG_CODES, type Lang } from "../../../data/languages";
 import { COUNTRIES, langsFor } from "../../../data/countries";
@@ -48,7 +49,9 @@ const jsonld = [
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/forecast/gold/`} alternates={alternates} title={`${t(lang, "fc_title")} | ${SITE_NAME}`} description={t(lang, "fc_desc")} jsonld={jsonld}>
   <main class="m">
+    <div class="withrail"><div class="railmain">
     <section class="card prose"><h1>{t(lang, "fc_title")}</h1><p>{t(lang, "fc_desc")}</p></section>
+    <AdSlot name="mid" lang={lang} />
 
     <section class="card"><h2>{t(lang, "fc_current")}</h2>
       <div class="bigprice">{price != null ? `$${fmt(lang, price, 2)}` : "—"}<span class="k"> USD / oz</span></div>
@@ -80,5 +83,7 @@ const jsonld = [
       <section class="card" id="kw2-forecast"><h2>{t(lang, "related_title")}</h2>
         <div class="chipsrow">{fcPhrases.map((p) => <a class="chip2" href={`/${lang}/forecast/gold/`}>{p}</a>)}</div></section>
     )}
+    </div><aside class="adrail"><AdSlot name="rail" lang={lang} /></aside></div>
+    <AdSlot name="bottom" lang={lang} />
   </main>
 </Base>
