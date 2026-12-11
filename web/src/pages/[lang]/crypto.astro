@@ -6,7 +6,7 @@ import { ALL_LANGS, LANG_CODES, absLangUrl, bcpOf, type Lang } from "../../data/
 import { COUNTRIES, langsFor } from "../../data/countries";
 import { ASSETS } from "../../data/assets";
 import { t, kwOf, contentOf } from "../../i18n/ui";
-import { pct } from "../../lib/format";
+import { fmt, pct } from "../../lib/format";
 import { getData } from "../../lib/api";
 import { assetName, pricedCore } from "../../lib/render";
 import { SITE_NAME, assetHref, url } from "../../lib/paths";
@@ -62,6 +62,39 @@ const usdValues: Record<string, number> = { USD: 1 };
 if (local !== "USD") usdValues[local] = 1 / localRate;
 for (const r of rows) if (r.price != null) usdValues[r.a.sym] = r.price;
 const convInit = usdValues[convFrom] && usdValues[convTo] ? usdValues[convFrom] / usdValues[convTo] : null;
+
+// Original editorial analysis (AdSense low-value fix, plan item A5): breadth
+// across the tracked board, the biggest mover, and how the local-currency
+// figures are derived — computed from this page's own snapshot, selected by
+// the actual figures. EN/AR inline (the #514 pattern). No upstream provider
+// is named; the displayed source is the Radar Price database. This is market
+// description, not investment advice.
+const arK = lang === "ar";
+const pricedCoins = rows.filter((r) => r.price != null && r.change != null);
+const coinsUp = pricedCoins.filter((r) => r.change! > 0).length;
+const coinsDown = pricedCoins.filter((r) => r.change! < 0).length;
+const coinMovers = pricedCoins.slice().sort((x, y) => Math.abs(y.change!) - Math.abs(x.change!));
+const absChanges = pricedCoins.map((r) => Math.abs(r.change!)).sort((x, y) => x - y);
+const medianAbs = absChanges.length ? absChanges[Math.floor(absChanges.length / 2)] : null;
+const btcRow = rows.find((r) => r.a.sym === "BTC");
+const cryptoParas: string[] = [];
+if ((lang === "en" || arK) && pricedCoins.length > 0 && coinMovers[0]) {
+  const tone = coinsUp >= pricedCoins.length * 0.6
+    ? (arK ? "جلسة صاعدة واسعة" : "a broadly rising session")
+    : coinsDown >= pricedCoins.length * 0.6
+      ? (arK ? "جلسة هابطة واسعة" : "a broadly falling session")
+      : (arK ? "جلسة مختلطة بلا اتجاه واحد" : "a mixed session with no single direction");
+  cryptoParas.push(arK
+    ? `يُظهر اتساع اللوحة اليوم ${tone}: ارتفعت ${fmt(lang, coinsUp, 0)} من أصل ${fmt(lang, pricedCoins.length, 0)} عملة مسعّرة نتتبعها وانخفضت ${fmt(lang, coinsDown, 0)} خلال 24 ساعة. أكبر حركة كانت في ${coinMovers[0].name} بنسبة ${pct(lang, coinMovers[0].change)} إلى ${fmtP(coinMovers[0].price)} دولارًا${coinMovers[1] ? `، تليها ${coinMovers[1].name} بنسبة ${pct(lang, coinMovers[1].change)}` : ""}. قراءة عملة واحدة وحدها مضللة في هذا السوق: حين تتحرك أغلب اللوحة معًا فالحركة غالبًا مزاج سوق عام، وحين تنفرد عملة عن الاتساع فابحث عن خبرها الخاص قبل أن تنسب حركتها للسوق كله.`
+    : `Breadth across the board today shows ${tone}: ${fmt(lang, coinsUp, 0)} of the ${fmt(lang, pricedCoins.length, 0)} priced coins we track are up over 24 hours and ${fmt(lang, coinsDown, 0)} are down. The biggest move is ${coinMovers[0].name} at ${pct(lang, coinMovers[0].change)} to $${fmtP(coinMovers[0].price)}${coinMovers[1] ? `, followed by ${coinMovers[1].name} at ${pct(lang, coinMovers[1].change)}` : ""}. Reading one coin alone misleads in this market: when most of the board moves together the driver is usually general market mood, and when a coin breaks away from the breadth, look for its own news before attributing its move to the whole market.`);
+  if (medianAbs != null && btcRow?.price != null) {
+    cryptoParas.push(arK
+      ? `حجم الحركة المعتاد هنا مختلف عن الأسواق التقليدية: الوسيط المطلق لتغير 24 ساعة عبر اللوحة اليوم ${fmtP(Number(medianAbs.toFixed(2)))}٪، أي أن نصف العملات تحركت بهذا القدر أو أكثر في يوم واحد — تقلب يجعل أي «سعر اليوم» لقطة سريعة التقادم، ويجعل مقارنة الأسعار بين منصات في لحظات مختلفة مصدر فروق وهمية. أسعار ${local} على البطاقات مشتقة حسابيًا من السعر بالدولار مضروبًا في سعر صرف ${local} الحالي${local !== "USD" ? ` (بيتكوين عند ${fmtP(btcRow.price)} دولارًا يعادل ${fmtP(btcRow.localPrice)} ${local} بهذا الاشتقاق)` : ""}، فهي تحويل مرجعي لا سعر تعامل على منصة محلية، والفارق بينهما هو هامش المنصة ورسومها. المصدر: قاعدة بيانات رادار الأسعار. هذا وصف للسوق لا نصيحة استثمارية.`
+      : `The usual size of a move here differs from traditional markets: the median absolute 24-hour change across the board today is ${fmtP(Number(medianAbs.toFixed(2)))}%, meaning half the coins moved that much or more in a single day — volatility that makes any "today's price" a fast-ageing snapshot, and makes comparing prices across platforms at different moments a source of phantom differences. The ${local} figures on the cards are derived arithmetically from the dollar price times the current ${local} exchange rate${local !== "USD" ? ` (Bitcoin at $${fmtP(btcRow.price)} equals ${fmtP(btcRow.localPrice)} ${local} by that derivation)` : ""}, so they are a reference conversion, not a dealing price on a local platform; the gap between the two is the platform's margin and fees. Source: Radar Price database. This is market description, not investment advice.`);
+  }
+}
+const cryptoHead = arK ? "قراءتنا للوحة — تحليل رادار الأسعار" : "Reading this board — Radar Price analysis";
+
 const title = `${t(lang, "crypto_title")} – ${SITE_NAME}`;
 const description = t(lang, "crypto_desc", { cur: local });
 // Freshness stamp = the data snapshot's own update time, never the build
@@ -116,6 +149,12 @@ const chips = rows.slice(0, 12).map((r) => ({ text: `${r.name} ${kwOf(lang, "pri
       </div>
       <div class="cb-trade-disc" id="cb-trade-disc" hidden></div>
     </section>
+    {cryptoParas.length > 0 && (
+      <section class="card prose" id="analysis"><h2>{cryptoHead}</h2>
+        {cryptoParas.map((p) => <p>{p}</p>)}
+        <p class="k small"><a href={`/${lang}/methodology/`}>{arK ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p>
+      </section>
+    )}
     <section class="card">
       <h2>{t(lang, "related_title")}</h2>
       <div class="chipsrow">{chips.map((c) => <a class="chip2" href={c.href}>{c.text}</a>)}</div>

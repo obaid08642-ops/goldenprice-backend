@@ -20,6 +20,71 @@ const HEADLINE = ["GOLD", "SILVER", "PLAT", "COPPER", "BRENT", "WTI", "BTC", "ET
 const rows = HEADLINE.map((sym) => ({ sym, item: data.items?.[sym], asset: ASSETS.find((a) => a.sym === sym) })).filter((r) => r.item && r.asset);
 const entries = FC.entries.slice().sort((a, b) => b.targetUSD - a.targetUSD).slice(0, 5);
 const usd = (v: number) => "$" + new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(v);
+
+// Computed analytical brief (AdSense low-value fix, plan item A1): original
+// analysis derived only from this page's own snapshot — breadth across every
+// priced asset, the headline movers, gold's position in its 52-week range,
+// the gold/silver ratio, the Brent-WTI spread and where today's gold price
+// stands against each tracked bank target. Sentences are selected by the
+// actual figures (near the top/bottom of the range, broad/narrow breadth,
+// targets above/below spot), never by rotation. Long-form copy is EN/AR
+// inline (the #514 pattern: check-i18n requires all 97 dictionaries to
+// mirror English, so editorial paragraphs live in the template); other
+// languages keep the computed tables below. No upstream provider is named;
+// the displayed source is the Radar Price database.
+const priced = ASSETS.map((a) => ({ a, it: data.items?.[a.sym] })).filter((r) => r.it?.price != null && r.it?.changePct != null);
+const up = priced.filter((r) => r.it!.changePct! > 0).length;
+const down = priced.filter((r) => r.it!.changePct! < 0).length;
+const breadth = priced.length ? Math.round((up / priced.length) * 100) : null;
+const movers = rows.filter((r) => r.item!.changePct != null).slice().sort((x, y) => Math.abs(y.item!.changePct!) - Math.abs(x.item!.changePct!));
+const gold = data.items?.GOLD, silver = data.items?.SILVER;
+const rangePos = gold?.price != null && gold.hi52 != null && gold.lo52 != null && gold.hi52 > gold.lo52
+  ? Math.max(0, Math.min(100, Math.round(((gold.price - gold.lo52) / (gold.hi52 - gold.lo52)) * 100))) : null;
+const gsRatio = gold?.price != null && silver?.price ? gold.price / silver.price : null;
+const spread = data.items?.BRENT?.price != null && data.items?.WTI?.price != null ? data.items.BRENT.price - data.items.WTI.price : null;
+const targets = FC.entries.map((e) => e.targetUSD).sort((x, y) => x - y);
+const medianTarget = targets.length ? targets[Math.floor(targets.length / 2)] : null;
+const aboveSpot = gold?.price != null ? targets.filter((v) => v > gold.price!).length : null;
+const briefDate = data.updated ? new Date(data.updated).toISOString().slice(0, 10) : null;
+const ar = lang === "ar";
+const briefParas: string[] = [];
+if (lang === "en" || ar) {
+  if (breadth != null && movers[0]) {
+    const tone = breadth >= 60 ? (ar ? "حركة صاعدة واسعة" : "a broadly rising session") : breadth <= 40 ? (ar ? "حركة هابطة واسعة" : "a broadly falling session") : (ar ? "جلسة مختلطة بلا اتجاه واحد" : "a mixed session with no single direction");
+    briefParas.push(ar
+      ? `يُظهر موجز اليوم ${tone}: ارتفع ${fmt(lang, up, 0)} من أصل ${fmt(lang, priced.length, 0)} أصلًا مسعّرًا نتتبعه (${fmt(lang, breadth, 0)}٪) وانخفض ${fmt(lang, down, 0)}. أكبر حركة بين الأصول الرئيسية كانت في ${assetName(lang, movers[0].asset!)} بنسبة ${pct(lang, movers[0].item!.changePct)} إلى ${fmt(lang, movers[0].item!.price, 2)} دولارًا${movers[1] ? `، يليه ${assetName(lang, movers[1].asset!)} بنسبة ${pct(lang, movers[1].item!.changePct)}` : ""}. اتساع الحركة بهذا الشكل يعني أن تغيّر سعر أصل واحد اليوم لا يُقرأ وحده: قارنه دائمًا بعدد الأصول الصاعدة والهابطة قبل أن تستنتج اتجاه السوق.`
+      : `Today's brief shows ${tone}: ${fmt(lang, up, 0)} of the ${fmt(lang, priced.length, 0)} priced assets we track are up (${fmt(lang, breadth, 0)}%) and ${fmt(lang, down, 0)} are down. The biggest move among the headline assets is ${assetName(lang, movers[0].asset!)} at ${pct(lang, movers[0].item!.changePct)} to $${fmt(lang, movers[0].item!.price, 2)}${movers[1] ? `, followed by ${assetName(lang, movers[1].asset!)} at ${pct(lang, movers[1].item!.changePct)}` : ""}. Breadth like this is why one asset's move should never be read alone: compare it with how many assets rose and fell before calling it a market direction.`);
+  }
+  if (gold?.price != null && rangePos != null) {
+    const where = rangePos >= 85 ? (ar ? "قرب قمة نطاقه السنوي، حيث يصبح الشراء الجديد أكثر حساسية لأي تراجع" : "near the top of its yearly range, where new buying is most exposed to any pullback")
+      : rangePos <= 15 ? (ar ? "قرب قاع نطاقه السنوي، حيث تكون الأسعار تاريخيًا أرخص لكن الاتجاه لم يثبت انعكاسه بعد" : "near the bottom of its yearly range, where prices are historically cheaper but no reversal is proven yet")
+      : (ar ? "في المنطقة الوسطى من نطاقه السنوي، بعيدًا عن القمة والقاع معًا" : "in the middle of its yearly range, away from both the high and the low");
+    briefParas.push(ar
+      ? `الذهب عند ${fmt(lang, gold.price, 2)} دولارًا للأونصة (${pct(lang, gold.changePct)} اليوم${gold.perf?.d30 != null ? `، ${pct(lang, gold.perf.d30)} خلال شهر` : ""}${gold.perf?.y1 != null ? `، ${pct(lang, gold.perf.y1)} خلال سنة` : ""})، أي عند ${fmt(lang, rangePos, 0)}٪ من نطاق 52 أسبوعًا بين ${fmt(lang, gold.lo52, 2)} و${fmt(lang, gold.hi52, 2)} دولارًا — ${where}.${gsRatio != null ? ` نسبة الذهب إلى الفضة الآن ${fmt(lang, gsRatio, 1)}، أي أن أونصة الذهب تشتري نحو ${fmt(lang, gsRatio, 0)} أونصة فضة؛ كلما ارتفعت النسبة كانت الفضة أرخص نسبيًا مقابل الذهب، والعكس صحيح.` : ""}`
+      : `Gold is at $${fmt(lang, gold.price, 2)} an ounce (${pct(lang, gold.changePct)} today${gold.perf?.d30 != null ? `, ${pct(lang, gold.perf.d30)} over a month` : ""}${gold.perf?.y1 != null ? `, ${pct(lang, gold.perf.y1)} over a year` : ""}), which puts it at ${fmt(lang, rangePos, 0)}% of its 52-week range between $${fmt(lang, gold.lo52, 2)} and $${fmt(lang, gold.hi52, 2)} — ${where}.${gsRatio != null ? ` The gold-to-silver ratio is now ${fmt(lang, gsRatio, 1)}: one ounce of gold buys about ${fmt(lang, gsRatio, 0)} ounces of silver, so a higher ratio means silver is relatively cheaper against gold, and the reverse when it falls.` : ""}`);
+  }
+  if (gold?.price != null && medianTarget != null && aboveSpot != null) {
+    const implied = ((medianTarget - gold.price) / gold.price) * 100;
+    briefParas.push(ar
+      ? `مقابل توقعات البنوك المتتبعة أدناه، يقف السعر الحالي دون ${fmt(lang, aboveSpot, 0)} من أصل ${fmt(lang, targets.length, 0)} أهداف منشورة. الهدف الأوسط ${usd(medianTarget)} للأونصة، أي ${pct(lang, Math.round(implied * 10) / 10)} من سعر اليوم؛ أدنى هدف ${usd(targets[0])} وأعلاه ${usd(targets[targets.length - 1])}. هذه ليست وعودًا: كل هدف سيناريو بنك واحد بافتراضاته وتاريخ نشره، وقيمته العملية في اتجاه مراجعاته عبر السنة لا في الرقم وحده — ولهذا نعرض التاريخ بجانب كل هدف.`
+      : `Against the bank forecasts tracked below, today's price sits below ${fmt(lang, aboveSpot, 0)} of the ${fmt(lang, targets.length, 0)} published targets. The median target is ${usd(medianTarget)} an ounce, ${pct(lang, Math.round(implied * 10) / 10)} from today's price; the lowest target is ${usd(targets[0])} and the highest ${usd(targets[targets.length - 1])}. None of these is a promise: each is one bank's scenario under its own assumptions and publication date, and its practical value is the direction of its revisions through the year, not the number alone — which is why every target below carries its date.`);
+  }
+  if (spread != null) {
+    briefParas.push(ar
+      ? `في الطاقة، يتداول خام برنت عند ${fmt(lang, data.items.BRENT!.price, 2)} دولارًا (${pct(lang, data.items.BRENT!.changePct)}) وخام غرب تكساس عند ${fmt(lang, data.items.WTI!.price, 2)} دولارًا (${pct(lang, data.items.WTI!.changePct)})، بفارق ${fmt(lang, Math.abs(spread), 2)} دولارًا لصالح ${spread >= 0 ? "برنت" : "غرب تكساس"}. هذا الفارق هو ما يدفعه السوق مقابل اختلاف موقع التسليم ونوع الخام، واتساعه أو ضيقه يخبرك أين يتركز ضغط الإمداد أكثر مما يخبرك سعر واحد وحده.`
+      : `In energy, Brent trades at $${fmt(lang, data.items.BRENT!.price, 2)} (${pct(lang, data.items.BRENT!.changePct)}) and WTI at $${fmt(lang, data.items.WTI!.price, 2)} (${pct(lang, data.items.WTI!.changePct)}), a spread of $${fmt(lang, Math.abs(spread), 2)} in favour of ${spread >= 0 ? "Brent" : "WTI"}. That spread is what the market pays for the difference in delivery point and crude grade, and whether it widens or narrows says more about where supply pressure sits than either price alone.`);
+  }
+}
+const briefHead = ar ? "تحليل اليوم — محسوب من بياناتنا" : "Today's analysis — computed from our data";
+const briefByline = ar
+  ? `تحرير رادار الأسعار${briefDate ? ` · ${briefDate}` : ""} · المصدر: قاعدة بيانات رادار الأسعار. كل رقم في هذا الموجز محسوب من لقطة الأسعار نفسها المعروضة في الجداول أدناه، ويُعاد حسابه مع كل تحديث — بلا آراء وبلا أرقام منقولة.`
+  : `Radar Price editorial${briefDate ? ` · ${briefDate}` : ""} · Source: Radar Price database. Every figure in this brief is computed from the same price snapshot shown in the tables below and recalculated on each update — no opinions, no copied numbers.`;
+const howCalc = ar ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?";
+const toolsHead = ar ? "أدواتنا الأصلية" : "Our original tools";
+const toolsText = ar
+  ? "ما يميّز رادار الأسعار ليس جدول الأسعار بل ما نحسبه فوقه: أسعار محلية بعوامل لكل حجم سبيكة من بائعين مرخّصين، وحاسبات ذهب وزكاة وخردة وضريبة، ومحول عملات، وواجهة برمجية للمطورين. ابدأ من هنا:"
+  : "What sets Radar Price apart is not the price table but what we compute on top of it: local prices with a researched factor per bar size from licensed sellers, gold, zakat, scrap and tax calculators, a currency converter, and a developer API. Start here:";
+
 const api = (import.meta.env.PUBLIC_API_URL as string) || "https://api.radarprice.org";
 const site = (Astro.site?.toString() ?? "").replace(/\/$/, "");
 const dataDate = data.updated ? new Date(data.updated).toISOString() : null;
@@ -34,6 +99,13 @@ const jsonld = [
     <section class="card prose"><h1>{t(lang, "nw_title")}</h1><p>{t(lang, "nw_desc")}</p></section>
     <AdSlot name="mid" lang={lang} />
 
+    {briefParas.length > 0 && (
+      <section class="card prose" id="analysis"><h2>{briefHead}</h2>
+        {briefParas.map((p) => <p>{p}</p>)}
+        <p class="k small">{briefByline} <a href={`/${lang}/methodology/`}>{howCalc}</a></p>
+      </section>
+    )}
+
     {rows.length > 0 && <section class="card"><h2>{t(lang, "nw_brief_h")}</h2><p class="k">{t(lang, "nw_brief_sub")}</p>
       <div class="tbl"><table><tbody>
         {rows.map(({ sym, item, asset }) => (
@@ -46,23 +118,29 @@ const jsonld = [
 
     {entries.length > 0 && <section class="card"><h2>{t(lang, "nw_targets_h")}</h2><p class="k">{t(lang, "nw_targets_sub")}</p>
       <div class="tbl"><table><tbody>
-        {entries.map((e) => (<tr><td>{e.bank}</td><td class="n">{usd(e.targetUSD)}</td><td class="n k">{e.published}</td></tr>))}
+        {entries.map((e) => (<tr><td>{e.bank}</td><td class="n">{usd(e.targetUSD)}</td><td class={"n " + (gold?.price != null && e.targetUSD >= gold.price ? "up" : "dn")}>{gold?.price != null ? pct(lang, Math.round(((e.targetUSD - gold.price) / gold.price) * 1000) / 10) : "—"}</td><td class="n k">{e.published}</td></tr>))}
       </tbody></table></div>
       <p><a href={`/${lang}/forecast/gold/`}>{t(lang, "nw_targets_link")} →</a></p>
     </section>}
 
-    <section class="card" id="nw-section" hidden><h2>{t(lang, "nw_news_h")}</h2><p class="k">{t(lang, "nw_news_sub")}</p>
-      <ul class="nw" id="nw-list"><li class="k">{t(lang, "nw_empty")}</li></ul>
+    <section class="card" id="nw-headlines" hidden><h2>{t(lang, "nw_news_h")}</h2><p class="k">{t(lang, "nw_news_sub")}</p>
+      <ul class="nw" id="nw-list"></ul>
     </section>
+
+    {(lang === "en" || lang === "ar") && (
+      <section class="card prose"><h2>{toolsHead}</h2><p>{toolsText}</p>
+        <p><a href={`/${lang}/${country.code.toLowerCase()}/calculators/`}>{t(lang, "nav_calc")}</a> · <a href={`/${lang}/currencies/`}>{t(lang, "curr_title")}</a> · <a href={`/${lang}/my-gold/`}>{t(lang, "mg_nav")}</a> · <a href={`/${lang}/developers/`}>{t(lang, "developers")}</a> · <a href={`/${lang}/methodology/`}>{t(lang, "methodology")}</a></p>
+      </section>
+    )}
     </div><aside class="adrail"><AdSlot name="rail" lang={lang} /></aside></div>
     <AdSlot name="bottom" lang={lang} />
   </main>
-  <script is:inline define:vars={{ api, emptyText: t(lang, "nw_empty"), sourceLabel: t(lang, "nw_source") }}>
+  <script is:inline define:vars={{ api, sourceLabel: t(lang, "nw_source") }}>
     fetch(api + "/api/news").then((r) => r.json()).then((j) => {
       const ul = document.getElementById("nw-list");
       if (!ul) return;
       if (!j || !j.ok || !Array.isArray(j.items) || !j.items.length) return;
-      document.getElementById("nw-section")?.removeAttribute("hidden");
+      document.getElementById("nw-headlines")?.removeAttribute("hidden");
       ul.innerHTML = "";
       for (const it of j.items.slice(0, 20)) {
         const li = document.createElement("li");
