@@ -46,7 +46,27 @@ Once zone codes arrive they enter the rotation by configuration only
 (`hilltopads`/`clickadu` entries in `AD_NETWORKS`, currently
 `enabled: false, configured: false, weight: 0`) — no template changes.
 
-## Adcash — Autotag deliberately NOT installed
+## Adcash — Display zones ACTIVE 2026-12-11; Autotag still refused
+
+Owner created manual **Display** zones (screenshots 2026-12-11) and they
+are wired into the rotation (`ADCASH_ZONES` in `web/src/lib/ads.ts`,
+kill switch `ADCASH_ENABLED`, weight 25 beside Adsterra's 25, AdSense
+primary at 100 when its unit ids land):
+
+| Size | Zone ID | Slots |
+|---|---|---|
+| 300x250 | 12549694 | side, afterData, mid, listing |
+| 728x90 | 12549702 | mid, listing (wide contexts) |
+| 250x250 | 12549710 | mobile/narrow fallback (square, owner's pick over 320x50) |
+
+No skyscraper/native zone yet, so rail/bottom stay Adsterra. The loader
+loads `https://acscdn.com/script/aclib.js` once and calls
+`aclib.runBanner({zoneId})` inside the slot div — the documented
+structure. Owner still owes: delete/disable the Autotag zone in the
+panel, written adult/sexual exclusion per zone, daily creative
+monitoring at first, any `ads.txt` line exactly as given.
+
+## Adcash — Autotag deliberately NOT installed (history)
 
 The owner registered radarprice.org (Website ID 1678328) and the
 dashboard offered an **Autotag** zone. Its own description says it
@@ -73,12 +93,12 @@ build if `aclib`/`runAutoTag`/`acscdn.com` ever appears in a template.
    registration) and send any `ads.txt` line exactly as given — never
    invent one.
 
-Adcash then enters the same rotation by configuration only, like the
-others. Until manual zone codes arrive, `adcash` stays disabled and
-unconfigured in the registry — no invented IDs.
+That is exactly what happened the same evening: the three Display
+zones above entered the rotation by configuration only.
 
 ## Already live
 
-Adsterra banner/native (see `docs/ADSTERRA.md`), AdSense slots awaiting
+Adsterra banner/native (see `docs/ADSTERRA.md`), Adcash Display zones
+(above), AdSense slots awaiting
 unit IDs. Registration-only so far: Infolinks, Revcontent, Coinzilla,
 Media.net — each enters the rotation the same way when its codes arrive.

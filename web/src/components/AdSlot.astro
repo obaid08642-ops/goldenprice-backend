@@ -1,6 +1,6 @@
 ---
 import {
-  ADSENSE_CLIENT, AD_SLOTS, adLabel, adsterraSlotHtml,
+  ADSENSE_CLIENT, AD_SLOTS, adLabel, adcashSlotHtml, adsterraSlotHtml,
   pickNetwork, type AdSlotName,
 } from "../lib/ads";
 
@@ -8,7 +8,7 @@ import {
 // registry in lib/ads.ts decides which enabled+configured network fills
 // this slot on this page (deterministic per path+slot+week, max 3
 // networks per page); AdSense additionally fails closed on unsupported
-// languages and empty unit ids, Adsterra fills meanwhile. No network
+// languages and empty unit ids, Adsterra/Adcash fill meanwhile. No network
 // chosen = no markup at all, never a placeholder box. Styling lives in
 // styles/global.css (.adslot/.adlabel) so adSlotHtml() string markup
 // and rail/side contexts share it. Pop/push/social formats do not exist
@@ -16,7 +16,10 @@ import {
 interface Props { name: AdSlotName; lang: string }
 const { name, lang } = Astro.props;
 const net = pickNetwork(name, lang, Astro.url.pathname);
-const adsterra = net === "adsterra" ? adsterraSlotHtml(name, lang) : "";
+const rotated =
+  net === "adsterra" ? adsterraSlotHtml(name, lang)
+  : net === "adcash" ? adcashSlotHtml(name, lang)
+  : "";
 ---
 {net === "adsense" && (
   <div class="adslot" data-ad-network="adsense" data-ad-slot-name={name} role="complementary" aria-label="Advertisement">
@@ -25,4 +28,4 @@ const adsterra = net === "adsterra" ? adsterraSlotHtml(name, lang) : "";
     <script is:inline>(adsbygoogle = window.adsbygoogle || []).push({});</script>
   </div>
 )}
-{adsterra && <Fragment set:html={adsterra} />}
+{rotated && <Fragment set:html={rotated} />}
