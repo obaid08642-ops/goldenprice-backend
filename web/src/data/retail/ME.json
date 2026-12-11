@@ -1,40 +1,55 @@
 {
-  "country": "ME",
-  "tier": 2,
-  "verifiedAt": "2026-11-28",
-  "confidence": "low",
-  "defaultKarat": 18,
-  "gold": {
-    "vatJewelryPct": 21,
-    "vatBullionPct": 0,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+ "country": "ME",
+ "tier": 2,
+ "verifiedAt": "2026-12-11",
+ "confidence": "low",
+ "defaultKarat": 18,
+ "gold": {
+  "vatJewelryPct": 21,
+  "vatBullionPct": 0,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {
+   "1g": 24.39,
+   "2g": 19.4,
+   "5g": 14.77,
+   "10g": 12.77,
+   "20g": 11.5,
+   "31.1035g": 10.49,
+   "50g": 10.28,
+   "100g": 8.29
   },
-  "silver": {
-    "vatJewelryPct": 21,
-    "vatBullionPct": 21,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "silver": {
+  "vatJewelryPct": 21,
+  "vatBullionPct": 21,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {},
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "notes": "Wave5 2026-12-11: Kerber Gold LLC Podgorica VAT-free 999.9 bars EUR 137/263/632/1242/2456/3785/6073/11926 for 1/2/5/10/20/31.1/50/100g in stock; premium vs spot EUR/g. Single seller, low confidence.",
+ "sources": [
+  {
+   "name": "Government of Montenegro (wapi.gov.me) - Law on VAT (consolidated), Član 24",
+   "url": "https://wapi.gov.me/download/342db8ef-d4da-486e-9c43-5b18854a8ab9?version=1.0",
+   "what": "Read 2026-11-28: Član 24 sets the general VAT rate at 21% on supplies and imports unless a reduced or zero rate is prescribed.",
+   "quote": "PDV se obračunava i plaća po opštoj stopi od 21% od svakog prometa proizvoda, usluga i uvoza proizvoda"
   },
-  "notes": "Corrected per reviewer: jewellery 21% (Law on VAT, Član 24). Bullion EXEMPT (0), not 21: Član 49a(2) of the same consolidated law provides VAT is not paid on the supply/import of investment gold (>=995 fineness bars/plate and qualifying coins). Silver has no such article and takes 21%.",
-  "sources": [
-    {
-      "name": "Government of Montenegro (wapi.gov.me) - Law on VAT (consolidated), Član 24",
-      "url": "https://wapi.gov.me/download/342db8ef-d4da-486e-9c43-5b18854a8ab9?version=1.0",
-      "what": "Read 2026-11-28: Član 24 sets the general VAT rate at 21% on supplies and imports unless a reduced or zero rate is prescribed.",
-      "quote": "PDV se obračunava i plaća po opštoj stopi od 21% od svakog prometa proizvoda, usluga i uvoza proizvoda"
-    },
-    {
-      "name": "Government of Montenegro (wapi.gov.me) - Law on VAT (consolidated), Član 49a",
-      "url": "https://wapi.gov.me/download/342db8ef-d4da-486e-9c43-5b18854a8ab9?version=1.0",
-      "what": "Read 2026-11-28: Član 49a(2) provides that VAT is not paid on the supply and import of investment gold (bars/plate of fineness >= 995 thousandths, and qualifying coins, per 49a(1)).",
-      "quote": "PDV se ne plaća na: 1) promet i uvoz investicionog zlata"
-    }
-  ]
+  {
+   "name": "Government of Montenegro (wapi.gov.me) - Law on VAT (consolidated), Član 49a",
+   "url": "https://wapi.gov.me/download/342db8ef-d4da-486e-9c43-5b18854a8ab9?version=1.0",
+   "what": "Read 2026-11-28: Član 49a(2) provides that VAT is not paid on the supply and import of investment gold (bars/plate of fineness >= 995 thousandths, and qualifying coins, per 49a(1)).",
+   "quote": "PDV se ne plaća na: 1) promet i uvoz investicionog zlata"
+  },
+  {
+   "name": "Kerber Gold LLC (kerbergold.me) — 1oz gold bar",
+   "url": "https://kerbergold.me/en/product/gold-bar-1oz/",
+   "what": "Read 2026-12-11: 1 ounce 999.9 bar EUR 3,785 in stock, Novaka Miloseva 6 Podgorica; sibling pages 1g EUR137 to 100g EUR11,926.",
+   "quote": "Buy investment gold in Montenegro – safe, legal, and VAT-free."
+  }
+ ]
 }

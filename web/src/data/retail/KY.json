@@ -1,34 +1,42 @@
 {
-  "country": "KY",
-  "tier": 2,
-  "verifiedAt": "2026-11-28",
-  "confidence": "low",
-  "defaultKarat": 18,
-  "gold": {
-    "vatJewelryPct": null,
-    "vatBullionPct": null,
-    "importDutyPct": 4,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+ "country": "KY",
+ "tier": 2,
+ "verifiedAt": "2026-12-11",
+ "confidence": "low",
+ "defaultKarat": 18,
+ "gold": {
+  "vatJewelryPct": null,
+  "vatBullionPct": null,
+  "importDutyPct": 4,
+  "makingPct": null,
+  "barPremiumPct": {},
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "silver": {
+  "vatJewelryPct": null,
+  "vatBullionPct": null,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {
+   "31.1035g": 14.97
   },
-  "silver": {
-    "vatJewelryPct": null,
-    "vatBullionPct": null,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "notes": "Wave5 2026-12-11: CIMA Sea Life 1oz .999 silver bullion coin US$50.00 (KYD 40.75) cash only, currently available at 133 Elgin Avenue; coin coded at 31.1035g as bar-size proxy; fixed programme price may be stale. Gold: no priced local seller found. Low.",
+ "sources": [
+  {
+   "name": "Customs Tariff (Amendment of Schedule 1) Order 2022 (gov.ky)",
+   "url": "https://gov.ky/documents/35692/0/CustomsTariff+%28Amendment+of+Schedule1%29+Order+2022.pdf/c78ca0a2-0a0f-8845-cb01-97dae447250c?t=1763439695934",
+   "what": "Read 2026-11-28: gold bullion, non-monetary (7108.12.10) carries 4.0% duty",
+   "quote": "7108.12.10 Gold bullion, non-monetary G 4.0%"
   },
-  "notes": "The Cayman Islands levy NO VAT/sales tax (and no direct taxes; revenue comes mainly from import duties - gov.ky), so VAT fields are null. Import duty: HS 7108 is split - gold bullion (7108.12.10) and semi-manufactured gold (7108.13.00) are 4%, powder and other unwrought forms 22%, monetary gold 0% (Customs Tariff Order 2022). The coded 4 is the bullion line. Silver duty not coded.",
-  "sources": [
-    {
-      "name": "Customs Tariff (Amendment of Schedule 1) Order 2022 (gov.ky)",
-      "url": "https://gov.ky/documents/35692/0/CustomsTariff+%28Amendment+of+Schedule1%29+Order+2022.pdf/c78ca0a2-0a0f-8845-cb01-97dae447250c?t=1763439695934",
-      "what": "Read 2026-11-28: gold bullion, non-monetary (7108.12.10) carries 4.0% duty",
-      "quote": "7108.12.10 Gold bullion, non-monetary G 4.0%"
-    }
-  ]
+  {
+   "name": "Cayman Islands Monetary Authority (cima.ky) — Sea Life coin programme",
+   "url": "https://www.cima.ky/cayman-islands-sea-life-coin-programme",
+   "what": "Read 2026-12-11: 1oz .999 silver bullion coin US$50.00 / KYD$40.75 cash only, currently available for purchase.",
+   "quote": "currently available for purchase"
+  }
+ ]
 }

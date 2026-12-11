@@ -1,34 +1,45 @@
 {
-  "country": "IL",
-  "tier": 2,
-  "verifiedAt": "2026-11-28",
-  "confidence": "low",
-  "defaultKarat": 18,
-  "gold": {
-    "vatJewelryPct": 18,
-    "vatBullionPct": 18,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+ "country": "IL",
+ "tier": 2,
+ "verifiedAt": "2026-12-11",
+ "confidence": "low",
+ "defaultKarat": 18,
+ "gold": {
+  "vatJewelryPct": 18,
+  "vatBullionPct": 18,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {
+   "5g": 42.97,
+   "10g": 36.57,
+   "50g": 29.36,
+   "100g": 28.34
   },
-  "silver": {
-    "vatJewelryPct": 18,
-    "vatBullionPct": 18,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "silver": {
+  "vatJewelryPct": 18,
+  "vatBullionPct": 18,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {},
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "notes": "Wave5 2026-12-11: Israel Mint (Holy Land Mint) 999.9 bars ILS 2837/5420/25668/50933 for 5/10/50/100g in stock, price includes import, insurance and 18% VAT; bank-transfer vs card table declared, headline price coded. Single seller, low.",
+ "sources": [
+  {
+   "name": "Israel Tax Authority - Interpretation Directive 01/2025 (VAT rate rise to 18%)",
+   "url": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/represent-info-051224-2/he/vat_represent-info-051224-2.pdf",
+   "what": "Read 2026-11-28: from 1 Jan 2025 the VAT rate on a transaction in Israel and on the import of goods is 18%",
+   "quote": "החל מיום 01 בינואר 2025 ישתנה שיעור המע\"מ המוטל על עסקה בישראל ועל יבוא טובין מ17% ל-18%"
   },
-  "notes": "Israel Tax Authority interpretation directive 01/2025: VAT is 18% on every transaction and on imports from 1 Jan 2025; the directive has no gold carve-out and Israel has no investment-gold exemption, so bullion and jewellery are both 18%; silver likewise. Customs duty on gold not quantified on an opened primary page, null. No primary same-day spot, so premiums/buyback null.",
-  "sources": [
-    {
-      "name": "Israel Tax Authority - Interpretation Directive 01/2025 (VAT rate rise to 18%)",
-      "url": "https://www.gov.il/BlobFolder/dynamiccollectorresultitem/represent-info-051224-2/he/vat_represent-info-051224-2.pdf",
-      "what": "Read 2026-11-28: from 1 Jan 2025 the VAT rate on a transaction in Israel and on the import of goods is 18%",
-      "quote": "החל מיום 01 בינואר 2025 ישתנה שיעור המע\"מ המוטל על עסקה בישראל ועל יבוא טובין מ17% ל-18%"
-    }
-  ]
+  {
+   "name": "Israel Mint (il.israelmint.com) — 10g gold bar",
+   "url": "https://il.israelmint.com/he/33043010.html",
+   "what": "Read 2026-12-11: 10g bar ILS 5,420 in stock; 5g ILS 2,837, 50g ILS 25,668, 100g ILS 50,933 on sibling pages; 40 branches.",
+   "quote": "המחיר נקבע על בסיס שער המתכת בזמן אמת וכולל עלויות יבוא, ביטוח ו-18% מע\"מ."
+  }
+ ]
 }
