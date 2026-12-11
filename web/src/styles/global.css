@@ -385,18 +385,25 @@ code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px;direction:lt
 .vslot[hidden]{display:none}
 .vslot video{display:block;margin:0 auto;width:min(100%,360px);aspect-ratio:9/16;max-height:640px;object-fit:cover;background:#000;border-radius:calc(var(--r) - 4px)}
 /* gold page: video + weights table. DOM order is video first (mobile:
-   full-width video above the table); desktop placement below reverses
-   them visually. The two-column layout applies ONLY while the slot is
+   full-width video above the table); desktop placement below puts them
+   opposite each other in ONE row. Both items MUST pin grid-row:1 —
+   with explicit columns only, grid auto-placement follows DOM order
+   and drops the weights table (second in DOM, column 1) into row 2
+   under the video, leaving empty space beside the player (owner
+   screenshot 2026-12-11). Grid lines follow the inline direction, so
+   RTL mirrors automatically: weights at inline-start, video at
+   inline-end. The two-column layout applies ONLY while the slot is
    actually shown (live.ts unhides it for eligible visitors with a video
    on record) — otherwise the table keeps the full row width and no
-   empty column is reserved. */
+   empty column is reserved. Both cards stretch to the row height and
+   the player centres in its card, so no empty gap sits beside either. */
 .vidrow{display:grid;gap:14px;min-width:0}
 .vidrow>.vslot{margin:0}
 .vidrow:not(:has(>#weights)):not(:has(>.vslot:not([hidden]))){display:none}
 @media(min-width:901px){
-.vidrow:has(>#weights):has(>.vslot:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(200px,23%)}
-.vidrow>#weights{grid-column:1;min-width:0}
-.vidrow:has(>#weights)>.vslot{grid-column:2;align-self:start;width:100%}
+.vidrow:has(>#weights):has(>.vslot:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(200px,23%);align-items:stretch}
+.vidrow>#weights{grid-column:1;grid-row:1;min-width:0}
+.vidrow:has(>#weights)>.vslot{grid-column:2;grid-row:1;width:100%;display:flex;flex-direction:column;justify-content:center}
 .vidrow:has(>#weights)>.vslot video{width:100%;max-height:none}
 .vidrow:has(>#weights)>.vslot .vdate{width:100%}
 /* no weights table to sit beside (or the home brief): small card, not a band */

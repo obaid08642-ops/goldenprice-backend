@@ -62,7 +62,19 @@ for (const p of PARTNER_REGISTRY) {
   const all = [p.titleEn, p.titleAr, p.bodyEn, p.bodyAr, p.ctaEn, p.ctaAr].join(" ");
   assert.ok(!/discount|\$15|خصم|guaranteed|مضمون|profit/i.test(all), `${p.id} copy carries a banned claim`);
 }
-assert.ok(defPub.partners.tradingview.titleAr.includes("تداول مع شريكنا"));
+// Owner 2026-12-11: TradingView headline drops «شريكنا / our partner»
+// (disclosure below the card still says partner link); the live-charts
+// body line stays. Plans sentence is neutral (monthly/annual plans and
+// pricing on TradingView's website) — no discounts/offers wording, per
+// TradingView partner Rule 1.10.
+assert.equal(defPub.partners.tradingview.titleAr, "تداول مع TradingView");
+assert.equal(defPub.partners.tradingview.titleEn, "Trade with TradingView");
+assert.ok(!/شريكنا|our partner/i.test(defPub.partners.tradingview.titleAr + defPub.partners.tradingview.titleEn));
+assert.ok(defPub.partners.tradingview.bodyAr.includes("رسوم بيانية مباشرة"));
+assert.ok(defPub.partners.tradingview.bodyAr.includes("اطّلع على خطط TradingView الشهرية والسنوية وأسعارها الحالية على موقع TradingView."));
+assert.ok(defPub.partners.tradingview.bodyEn.includes("See TradingView's current monthly and annual plans and pricing on its website."));
+assert.ok(!/discount|offer|خصم|عرض خاص/i.test(defPub.partners.tradingview.bodyAr + defPub.partners.tradingview.bodyEn));
+assert.ok(defPub.disclosure.ar.includes("رابط شريك"));
 assert.ok(defPub.partners.tradingview.ctaAr.includes("اضغط هنا"));
 // Crypto buttons are the same card: crypto primary TradingView carries the
 // upgraded copy; enabling Ledger (crypto secondary) exposes its copy too.
