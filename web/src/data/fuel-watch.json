@@ -1,6 +1,6 @@
 {
  "_about": "Change-watch registry for verified local fuel prices. Owner rule: a local price stays fixed when the global price moves; it changes only when a verified local update replaces it (full evidence bundle: official source + URL + date + verbatim quote containing the figure, passing check-costs rules); if no update source exists, it stays as-is. scripts/change-watch.mjs computes due rows from cadence+lastVerified, auto-verifies mode=auto rows by scraping their stable source page, and due-lists the rest. scripts/check-change-watch.mjs guards registry/row consistency and the 550-day hard cap in the production build.",
- "generated": "2026-12-10",
+ "generated": "2026-12-11",
  "countries": {
   "AE": {
    "cadence": "monthly",
@@ -553,13 +553,13 @@
    "cadenceBasis": "documented",
    "window": "Fuel Pricing Committee quarterly review",
    "mode": "due-list",
-   "source": "Egypt Ministry of Petroleum — Fuel Pricing Committee (levels in force since 10 Mar 2026, held unchanged by the committee decision of 15 Oct 2026)",
-   "url": "https://www.almasryalyoum.com/news/details/4388713",
+   "source": "Egypt Ministry of Petroleum — Fuel Pricing Committee decision effective midnight 9 Dec 2026 (press reproduction, Al-Masry Al-Youm)",
+   "url": "https://www.almasryalyoum.com/news/details/4433939",
    "rowFile": "costs-extra/EG.json",
-   "rowDate": "2026-03-10",
-   "lastVerified": "2026-10-15",
-   "nextDue": "2027-01-15",
-   "note": "Levels in force since 2026-03-10, held unchanged 2026-10-15; next quarterly decision is the watch point."
+   "rowDate": "2026-12-09",
+   "lastVerified": "2026-12-11",
+   "nextDue": "2027-03-11",
+   "note": "Levels in force since 2026-12-09 (petrol95 26.50, diesel 22.50 EGP/L), verified 2026-12-11; next quarterly decision is the watch point."
   },
   "ES": {
    "cadence": "automated",
