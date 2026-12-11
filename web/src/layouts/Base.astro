@@ -628,6 +628,38 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
         else if (e.key === "End") { vis[vis.length - 1]?.focus(); e.preventDefault(); }
       });
     }
+    // Hide-on-scroll header (owner 2026-12-11): down hides, up reveals.
+    // rAF-throttled passive listener; an 8px accumulated delta ignores
+    // jitter/rubber-banding, and it only hides once past the header's own
+    // height so the top of the page always shows it. Never hides while
+    // focus is inside the header or a dropdown/mobile menu is open —
+    // keyboard and touch users keep their controls. Transform-only in
+    // CSS, so content never jumps; reduced-motion drops the slide.
+    (() => {
+      const hd = document.querySelector<HTMLElement>(".hd");
+      if (!hd) return;
+      let lastY = window.scrollY, acc = 0, ticking = false;
+      const busy = () =>
+        hd.contains(document.activeElement) ||
+        !!hd.querySelector('[aria-expanded="true"]') ||
+        !!document.querySelector(".mnavp:not([hidden])");
+      const update = () => {
+        ticking = false;
+        const y = Math.max(0, window.scrollY);
+        const dy = y - lastY;
+        lastY = y;
+        if (y <= hd.offsetHeight) { hd.classList.remove("hd-hide"); acc = 0; return; }
+        if (busy()) { hd.classList.remove("hd-hide"); acc = 0; return; }
+        acc = Math.sign(dy) === Math.sign(acc) ? acc + dy : dy;
+        if (acc > 8) { hd.classList.add("hd-hide"); acc = 0; }
+        else if (acc < -8) { hd.classList.remove("hd-hide"); acc = 0; }
+      };
+      addEventListener("scroll", () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      }, { passive: true });
+      hd.addEventListener("focusin", () => hd.classList.remove("hd-hide"));
+      addEventListener("hashchange", () => hd.classList.remove("hd-hide"));
+    })();
   </script>
   <script is:inline>
     try { var bd = JSON.stringify({ p: location.pathname, r: document.referrer || "" }); var bu = "https://api.radarprice.org/api/hit"; if (!(navigator.sendBeacon && navigator.sendBeacon(bu, new Blob([bd], { type: "application/json" })))) fetch(bu, { method: "POST", body: bd, headers: { "Content-Type": "application/json" }, keepalive: true }).catch(function () {}); } catch (e) {}
