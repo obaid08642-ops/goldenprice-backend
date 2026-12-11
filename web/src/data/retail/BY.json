@@ -1,34 +1,48 @@
 {
-  "country": "BY",
-  "tier": 2,
-  "verifiedAt": "2026-11-28",
-  "confidence": "low",
-  "defaultKarat": 18,
-  "gold": {
-    "vatJewelryPct": 20,
-    "vatBullionPct": 0,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+ "country": "BY",
+ "tier": 2,
+ "verifiedAt": "2026-12-11",
+ "confidence": "low",
+ "defaultKarat": 18,
+ "gold": {
+  "vatJewelryPct": 20,
+  "vatBullionPct": 0,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {
+   "1g": 27.3,
+   "5g": 20.66,
+   "10g": 17.61,
+   "20g": 14.01,
+   "50g": 10.97,
+   "100g": 10.69,
+   "250g": 6.27
   },
-  "silver": {
-    "vatJewelryPct": 20,
-    "vatBullionPct": 0,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "silver": {
+  "vatJewelryPct": 20,
+  "vatBullionPct": 0,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {},
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "notes": "Wave5 2026-12-11: Belagroprombank sell column (cena prodazhi) effective 10:00 11.12.2026, BYN 460/2180/4250/8240/20050/40000/96000 for 1/5/10/20/50/100/250g, cash/transfer/card; 500/1000g dropped (premium rises). Silver ladder exceeds checker caps, not coded. Single bank, low.",
+ "sources": [
+  {
+   "name": "Tax Code of the Republic of Belarus, Special Part (pravo.by National Legal Internet Portal), arts. 122 and 118",
+   "url": "https://pravo.by/document/?guid=3871&p0=hk0900071",
+   "what": "Read 2026-11-28: the standard VAT rate is twenty (20) percent, and art. 118(1.17.5) exempts sales of bank/measured ingots and bullion coins of precious metals through banks",
+   "quote": "реализации организациями банкам, между банками, банками организациям и физическим лицам банковских и мерных слитков из драгоценных металлов, слитковых (инвестиционных) монет из драгоценных металлов"
   },
-  "notes": "VAT standard 20% (Tax Code art. 122(3)). Bullion EXEMPT via the banking channel: art. 118(1.17.5) exempts sales of bank/measured ingots and bullion coins of precious metals (organisations to banks, between banks, banks to organisations and individuals). It covers silver ingots/coins too - silver bullion coded 0; other bullion forms sit outside the quoted exemption. Duty null.",
-  "sources": [
-    {
-      "name": "Tax Code of the Republic of Belarus, Special Part (pravo.by National Legal Internet Portal), arts. 122 and 118",
-      "url": "https://pravo.by/document/?guid=3871&p0=hk0900071",
-      "what": "Read 2026-11-28: the standard VAT rate is twenty (20) percent, and art. 118(1.17.5) exempts sales of bank/measured ingots and bullion coins of precious metals through banks",
-      "quote": "реализации организациями банкам, между банками, банками организациям и физическим лицам банковских и мерных слитков из драгоценных металлов, слитковых (инвестиционных) монет из драгоценных металлов"
-    }
-  ]
+  {
+   "name": "Belagroprombank (belapb.by) — precious metals",
+   "url": "https://belapb.by/about/spravochnaya-informatsiya/vitriny/dragotsennye-metally/",
+   "what": "Read 2026-12-11: gold bars 999.9, sell prices BYN 460 (1g) to 96,000 (250g), effective from 10:00 11.12.2026.",
+   "quote": "Действуют с 11.12.2026 с 10:00"
+  }
+ ]
 }

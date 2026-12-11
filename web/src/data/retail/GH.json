@@ -1,7 +1,7 @@
 {
  "country": "GH",
  "tier": 2,
- "verifiedAt": "2026-11-27",
+ "verifiedAt": "2026-11-24",
  "confidence": "low",
  "defaultKarat": 18,
  "gold": {
@@ -9,7 +9,11 @@
   "vatBullionPct": null,
   "importDutyPct": null,
   "makingPct": null,
-  "barPremiumPct": {},
+  "barPremiumPct": {
+   "1g": 40.34,
+   "5g": 33.66,
+   "31g": 33.36
+  },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
@@ -22,7 +26,7 @@
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "GRA lists VAT standard rate 15% (plus levies); gold not found among exemptions on the page opened, so jewellery assumed taxable. 2026 VAT exemption covers only mandatory gold sales by large miners to the state. No dealer ask prices found.",
+ "notes": "Wave5 dated evidence 2026-11-24: GoldBod Jewellery tablets GHc 1,903.13/9,062.53/56,061.97 for 1/5/31g (10g dropped, premium rises), taxes incl., reviewed Mondays; premium vs Nov-24 spot ~US$3,608/oz x interbank GHc11.69. Secondary report, official page unpriced, low.",
  "sources": [
   {
    "name": "GRA VAT exemptions",
@@ -33,6 +37,12 @@
    "name": "VATupdate Ghana gold",
    "url": "https://www.vatupdate.com/2026/09/04/ghana-exempts-mandatory-gold-sales-to-the-state-from-vat/",
    "what": "VAT exemption only for 30% mandated gold sales to the Ghana Gold Board"
+  },
+  {
+   "name": "Business Post Online (businesspostonline.com) — GoldBod tablets",
+   "url": "https://businesspostonline.com/2026/11/24/gold-price-slump-erodes-cedi-value-of-ghanas-gold-coins-and-tablets/",
+   "what": "Published 2026-11-24: displayed retail prices GHc1,903.13 1g, GHc9,062.53 5g, GHc18,161.88 10g, GHc56,061.97 31g; interbank GHc11.69/USD.",
+   "quote": "GH¢1,903.13 for a one-gram tablet, GH¢9,062.53 for five grams"
   }
  ]
 }
