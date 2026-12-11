@@ -1,5 +1,5 @@
 // Space-audit guard (2026-12-11): every page type keeps its desktop
-// space contract — narrow tables compressed beside the sticky rail
+// space contract — narrow tables compressed beside the in-flow rail
 // (mid above, rail beside, bottom below), prose paired with sibling
 // content instead of an empty half-card, wide boards full width with
 // mid/bottom. Fails if a template drops its rail/pairing or exceeds
@@ -24,6 +24,11 @@ for (const f of ["pages/[lang]/crypto.astro","pages/[lang]/currencies.astro"])
   need(f, ['class="pairintro"','<AdSlot name="mid"','<AdSlot name="bottom"']);
 // AssetPage markers are view-conditional (7 markers, max 5 on any one view)
 need("components/AssetPage.astro", ['class="homeintro"','withrail: view !== "home"','view !== "home" && <aside class="adrail"'], 7);
-need("styles/global.css", [".homeintro:has(>#brief)",".pairintro{grid-template-columns",".withrail:has(>.adrail .adslot)"]);
+need("styles/global.css", [".homeintro:has(>#brief)",".pairintro{grid-template-columns",
+  ".withrail{grid-template-columns:minmax(0,680px)",
+  ".withrail:has(>.adrail .adslot:not([data-ad-empty",
+  ".withrail table:not(.twide){width:100%}"]);
+// Owner 2026-12-12: rail ad must stay in-flow, never sticky/fixed.
+if (/\.adrail\{[^}]*position:(sticky|fixed)/.test(read("styles/global.css"))) { console.error("STICKY RAIL adrail must be static in-flow"); fail++; }
 if (fail) { console.error(`check-space-layout: ${fail} failure(s)`); process.exit(1); }
 console.log("check-space-layout OK");
