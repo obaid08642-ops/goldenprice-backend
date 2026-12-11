@@ -1,34 +1,42 @@
 {
-  "country": "CR",
-  "tier": 2,
-  "verifiedAt": "2026-11-28",
-  "confidence": "low",
-  "defaultKarat": 18,
-  "gold": {
-    "vatJewelryPct": 13,
-    "vatBullionPct": 13,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+ "country": "CR",
+ "tier": 2,
+ "verifiedAt": "2026-12-11",
+ "confidence": "low",
+ "defaultKarat": 18,
+ "gold": {
+  "vatJewelryPct": 13,
+  "vatBullionPct": 13,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {
+   "31.1035g": 23.18
   },
-  "silver": {
-    "vatJewelryPct": 13,
-    "vatBullionPct": 13,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "silver": {
+  "vatJewelryPct": 13,
+  "vatBullionPct": 13,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {},
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "notes": "Wave4 2026-12-11 two samples ~65min apart (06:06/07:11 UTC), single licensed seller RR Joyeria Alajuela, Valcambi 1oz bar CRC 2,000,000 cash/transfer/SINPE price as published; mean premium vs spot x FX. IVA 13% in file rates. Low confidence: single seller, single size.",
+ "sources": [
+  {
+   "name": "Asamblea Legislativa - Sistema Nacional de Legislación Vigente (SINAlevi, sinalevi.go.cr), Ley 9635 (text of Ley 6826 as integrally reformed), art. 10",
+   "url": "https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=32526&param2=138364&param3=1&param4=",
+   "what": "Read 2026-11-28: the VAT rate is thirteen percent (13%) for all operations subject to the tax",
+   "quote": "Artículo 10- Tarifa del impuesto. La tarifa del impuesto es del trece por ciento (13%) para todas las operaciones sujetas al pago del impuesto, de acuerdo con lo previsto en el artículo 1 de esta ley."
   },
-  "notes": "IVA 13% (Ley 9635, art. 10, La Gaceta text). The complete art. 8 exemption and art. 9 non-subjection lists were read in the gazette text: gold and precious metals appear in neither, and the reduced rates in art. 11 do not mention them; art. 19 lists jewellery and gold objects among purchases with no input credit (except habitual dealers). Duty null (tariff is an interactive system).",
-  "sources": [
-    {
-      "name": "Asamblea Legislativa - Sistema Nacional de Legislación Vigente (SINAlevi, sinalevi.go.cr), Ley 9635 (text of Ley 6826 as integrally reformed), art. 10",
-      "url": "https://sinalevi.go.cr/ResultadosNormativa/Informacion?param1=32526&param2=138364&param3=1&param4=",
-      "what": "Read 2026-11-28: the VAT rate is thirteen percent (13%) for all operations subject to the tax",
-      "quote": "Artículo 10- Tarifa del impuesto. La tarifa del impuesto es del trece por ciento (13%) para todas las operaciones sujetas al pago del impuesto, de acuerdo con lo previsto en el artículo 1 de esta ley."
-    }
-  ]
+  {
+   "name": "RR Joyeria, Alajuela",
+   "url": "https://rrjoyeriacr.com/catalogo/inversion/",
+   "what": "Wave4 2026-12-11 two samples ~65min apart; Valcambi 24K 31.1g bar CRC 2,000,000 InStock; cash/transfer/SINPE price declared.",
+   "quote": "Estos precios aplican pagando en efectivo, transferencia o SINPE Móvil."
+  }
+ ]
 }

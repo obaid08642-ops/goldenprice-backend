@@ -8,7 +8,7 @@ import { t, kwOf, contentOf } from "../../i18n/ui";
 import { pct } from "../../lib/format";
 import { getData } from "../../lib/api";
 import { assetName, pricedCore } from "../../lib/render";
-import { SITE_NAME, assetHref, brandName, url } from "../../lib/paths";
+import { SITE_NAME, assetHref, url } from "../../lib/paths";
 export function getStaticPaths() { return LANG_CODES.map((lang) => ({ params: { lang }, props: { lang } })); }
 const { lang } = Astro.props as { lang: Lang };
 // Full 97-language hreflang cluster across both hosts (Base absolutises each
@@ -84,7 +84,7 @@ const chips = rows.slice(0, 12).map((r) => ({ text: `${r.name} ${kwOf(lang, "pri
       <h1>{t(lang, "crypto_title")}</h1>
       <p>{description}</p>
       <div class="k">{t(lang, "crypto_sub")} · <span class="n">{rows.length}</span> · <span id="cb-updated">{t(lang, "updated_label")} <span class="n">{stamp}</span></span></div>
-      <p class="k small">{t(lang, "source_note", { s: brandName(lang) })}</p>
+      <p class="k small">{t(lang, "source_note", { s: lang === "ar" ? "قاعدة بيانات رادار الأسعار" : "Radar Price database" })}</p>
     </section>
     <section class="card fxconv" id="cb-conv" data-conv-result={t(lang, "conv_result")}>
       <h2>{t(lang, "crypto_conv_title")}</h2>
