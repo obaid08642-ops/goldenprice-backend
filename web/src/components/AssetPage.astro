@@ -108,6 +108,13 @@ let description = view === "asset" ? (tail ? t(lang, "tail_desc", { a: aName }) 
 // Guarantee per-country uniqueness without touching 51 dictionaries.
 if (!tail && !title.includes(cn)) title += ` | ${cn}`;
 if (!tail && !description.includes(cn)) description += ` — ${cn}.`;
+// Benchmark-origin naming (2026-12-11): title/meta name the benchmark the
+// figure is (Henry Hub, CBOT, LME…) — venue/grade identity, not the
+// upstream provider (never named). Proper noun, untranslated.
+if (benchmark && a.benchmarkOrigin && view === "asset" && !tail) {
+  if (!title.includes(a.benchmarkOrigin)) title += ` | ${a.benchmarkOrigin}`;
+  if (!description.includes(a.benchmarkOrigin)) description += ` ${a.benchmarkOrigin}.`;
+}
 const allSlugs = ASSETS.filter((x) => hasPrice(data, x)).map((x) => x.slug);
 const pricedCoreSlugs = CORE.filter((x) => data.items[x.sym]?.price != null).map((x) => x.slug);
 const primary = tail ? true : isPrimary(lang, country);

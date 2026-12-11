@@ -37,6 +37,7 @@ for (const c of CATALOG) {
   if (c.pricing !== "market" && c.pricing !== "benchmark" && c.pricing !== "administered") { console.log(`check-administered: catalog asset "${c.slug}" has invalid pricing "${c.pricing}"`); process.exit(1); }
 }
 const ADMIN = CATALOG.filter((c) => c.pricing === "administered" || c.pricing === "benchmark").map((c) => c.slug);
+const ORIGIN = Object.fromEntries(CATALOG.filter((c) => c.pricing === "benchmark").map((c) => [c.slug, c.benchmarkOrigin]));
 if (!ADMIN.length) { console.log("check-administered: no administered/benchmark assets in the catalog — gate not exercised"); process.exit(1); }
 
 // The label strings of every language, from the same dicts the site
@@ -80,6 +81,7 @@ const walk = (dir) => {
     const hero = heroOf(fs.readFileSync(p, "utf8"));
     if (!hero) { fail(rel, "hero block not found"); continue; }
     if (!hero.includes(L.bench)) fail(rel, "hero lacks the benchmark-reference label");
+    if (ORIGIN[slug] && !hero.includes(ORIGIN[slug])) fail(rel, `hero does not name its benchmark origin "${ORIGIN[slug]}"`);
     // The caption attached to the converted hero price itself: the first
     // price-label span after the [data-price] element must be the
     // benchmark-reference label.

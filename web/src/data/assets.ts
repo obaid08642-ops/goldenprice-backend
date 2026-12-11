@@ -2,8 +2,8 @@
 import { CATALOG, defaultUnitFor as catalogDefaultUnitFor } from "../../../catalog.js";
 export type Kind = "precious" | "industrial" | "energy" | "agri" | "crypto" | "stock" | "index" | "forex";
 export interface Unit { key: string; f: number } // price per unit = canonical USD price x f
-export interface Asset { slug: string; sym: string; kind: Kind; code: string; name: string; units: Unit[]; karats?: number[]; purities?: number[]; tail: boolean; nativeCur?: string; pricing: "market" | "benchmark" | "administered" }
-export const ASSETS: Asset[] = (CATALOG as any[]).map((c) => ({ slug: c.slug, sym: c.sym, kind: c.kind, code: c.code, name: c.name, units: c.units, karats: c.karats, purities: c.purities, tail: !!c.tail, nativeCur: c.nativeCur, pricing: c.pricing }));
+export interface Asset { slug: string; sym: string; kind: Kind; code: string; name: string; units: Unit[]; karats?: number[]; purities?: number[]; tail: boolean; nativeCur?: string; pricing: "market" | "benchmark" | "administered"; benchmarkOrigin?: string }
+export const ASSETS: Asset[] = (CATALOG as any[]).map((c) => ({ slug: c.slug, sym: c.sym, kind: c.kind, code: c.code, name: c.name, units: c.units, karats: c.karats, purities: c.purities, tail: !!c.tail, nativeCur: c.nativeCur, pricing: c.pricing, benchmarkOrigin: c.benchmarkOrigin }));
 export const CORE = ASSETS.filter((a) => !a.tail);
 export const TAIL = ASSETS.filter((a) => a.tail);
 export const assetBySlug = (s: string) => ASSETS.find((a) => a.slug === s)!;
