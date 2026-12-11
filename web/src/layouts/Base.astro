@@ -375,6 +375,8 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
         {pageExists(lang, country, "compare", allSlugs) && <a href={url(lang, country.code, "compare")}>{t(lang, "nav_compare")}</a>}
         {hasCosts(country.code) && <a href={url(lang, country.code, "costs")}>{t(lang, "nav_costs")}</a>}
         <a href={`/${lang}/news/`}>{t(lang, "nw_title")}</a>
+        <a href={`/${lang}/my-gold/`}>{t(lang, "mg_nav")}</a>
+        <a href={`/${lang}/currencies/`}>{t(lang, "curr_title")}</a>
         <a href={`/${lang}/developers/`}>{t(lang, "nav_dev")}</a>
       </div>
     </div>
@@ -428,6 +430,9 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
       {hasCosts(country.code) && <a href={url(lang, country.code, "costs")} class:list={{ on: slug === "costs" }}>{t(lang, "nav_costs")}</a>}
       {hasCoins(country.code) && <a href={url(lang, country.code, "coins")} class:list={{ on: slug === "coins" }}>{t(lang, "nav_coins")}</a>}
       {IS_WORLD && hasCityPage(lang, country.code) && <a href={url(lang, country.code, "cities")} class:list={{ on: slug === "cities" }}>{cstr(lang, "nav_cities")}</a>}
+      <a href={`/${lang}/news/`}>{lang === "ar" ? "الأخبار والموجز" : lang === "en" ? "News & brief" : t(lang, "nw_title")}</a>
+      <a href={`/${lang}/my-gold/`}>{t(lang, "mg_nav")}</a>
+      <a href={`/${lang}/developers/`}>{t(lang, "nav_dev")}</a>
     </nav></div></header>
   <slot />
   {/* "Get the app" hub: store URLs come from src/data/app.ts — while a store

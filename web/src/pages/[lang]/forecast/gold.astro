@@ -38,6 +38,52 @@ const faq = [
 const fcPhrases: string[] = kw2Enabled(lang)
   ? ((forecastPhrases as Record<string, string[]>)[lang] ?? []).filter((p) => !isDenied(lang, p, "gold"))
   : [];
+
+// Original editorial analysis (AdSense low-value fix, plan item A5): what the
+// tracked targets imply from today's price, computed here — median target,
+// dispersion between banks, and gold's position in its 52-week range. EN/AR
+// inline (the #514 pattern); other languages keep the table/context sections.
+// No upstream provider is named; bank names are the forecast publishers
+// already credited in the table with their own source links.
+const arF = lang === "ar";
+const allTargets = entries.map((e) => e.targetUSD).sort((x, y) => x - y);
+const medianT = allTargets.length ? allTargets[Math.floor(allTargets.length / 2)] : null;
+const dispersion = allTargets.length > 1 && medianT ? ((allTargets[allTargets.length - 1] - allTargets[0]) / medianT) * 100 : null;
+const fcPos = price != null && gold && gold.hi52 != null && gold.lo52 != null && gold.hi52 > gold.lo52
+  ? Math.max(0, Math.min(100, Math.round(((price - gold.lo52) / (gold.hi52 - gold.lo52)) * 100))) : null;
+const fcParas: string[] = [];
+if ((lang === "en" || arF) && price != null && medianT != null && allTargets.length > 0) {
+  const impliedMedian = Math.round(((medianT - price) / price) * 1000) / 10;
+  const lowT = allTargets[0];
+  const highT = allTargets[allTargets.length - 1];
+  if (arF) {
+    let p1 = "كيف تُقرأ هذه الأهداف؟ سعر الذهب اليوم " + usd(price) + " للأونصة، والهدف الأوسط بين البنوك المتتبعة " + usd(medianT) + "، أي " + pct(lang, impliedMedian) + " من السعر الحالي.";
+    p1 += " الفارق بين أدنى هدف (" + usd(lowT) + ") وأعلاه (" + usd(highT) + ")";
+    if (dispersion != null) p1 += " يعادل " + fmt(lang, dispersion, 0) + "٪ من الهدف الأوسط";
+    p1 += "، وهذا التشتت نفسه معلومة: البنوك لا تتفق، لأن كل هدف مبني على افتراضات مختلفة عن مشتريات البنوك المركزية وأسعار الفائدة والدولار.";
+    fcParas.push(p1);
+    if (fcPos != null && gold && gold.lo52 != null && gold.hi52 != null) {
+      let p2 = "السياق الذي يغيب عن جداول التوقعات: الذهب الآن عند " + fmt(lang, fcPos, 0) + "٪ من نطاق 52 أسبوعًا (" + usd(gold.lo52) + "–" + usd(gold.hi52) + ")";
+      if (gold.perf && gold.perf.ytd != null) p2 += " وبنسبة " + pct(lang, gold.perf.ytd) + " منذ بداية السنة";
+      p2 += ". هدفٌ نُشر قبل صعود كبير قد يبدو اليوم متحفظًا لا لأنه تغيّر، بل لأن السعر لحق به — ولهذا نعرض تاريخ نشر كل هدف، ونراجع الأهداف على صفحات البنوك نفسها، ونحدّث هذه الصفحة عندما تراجع البنوك أرقامها. اتجاه المراجعات عبر السنة إشارة أصدق من أي رقم منفرد. المصدر: قاعدة بيانات رادار الأسعار، والأهداف منشورة بأسماء بنوكها وتواريخها في الجدول أعلاه.";
+      fcParas.push(p2);
+    }
+  } else {
+    let p1 = "How should these targets be read? Gold is at " + usd(price) + " an ounce today and the median tracked bank target is " + usd(medianT) + ", " + pct(lang, impliedMedian) + " from the current price.";
+    p1 += " The gap between the lowest target (" + usd(lowT) + ") and the highest (" + usd(highT) + ")";
+    if (dispersion != null) p1 += " equals " + fmt(lang, dispersion, 0) + "% of the median";
+    p1 += ", and that dispersion is itself information: the banks do not agree, because each target rests on different assumptions about central-bank buying, interest rates and the dollar.";
+    fcParas.push(p1);
+    if (fcPos != null && gold && gold.lo52 != null && gold.hi52 != null) {
+      let p2 = "The context forecast tables usually omit: gold now sits at " + fmt(lang, fcPos, 0) + "% of its 52-week range (" + usd(gold.lo52) + "–" + usd(gold.hi52) + ")";
+      if (gold.perf && gold.perf.ytd != null) p2 += " and " + pct(lang, gold.perf.ytd) + " since the start of the year";
+      p2 += ". A target published before a large rise can look conservative today not because it changed, but because the price caught up with it — which is why every target here carries its publication date, why we verify targets on the banks' own pages, and why this page updates when banks revise. The direction of revisions through the year is a truer signal than any single number. Source: Radar Price database; targets are published under their banks' names and dates in the table above.";
+      fcParas.push(p2);
+    }
+  }
+}
+const fcHead = arF ? "قراءتنا للأهداف — تحليل رادار الأسعار" : "Reading the targets — Radar Price analysis";
+
 const site = (Astro.site?.toString() ?? "").replace(/\/$/, "");
 const api = (import.meta.env.PUBLIC_API_URL as string) || "https://api.radarprice.org";
 const jsonld = [
@@ -71,6 +117,13 @@ const jsonld = [
       <tr><td>{t(lang, "fc_lo52")}</td><td class="n">{gold?.lo52 != null ? `$${fmt(lang, gold.lo52, 2)}` : "—"}</td></tr>
       <tr><td>{t(lang, "fc_ath")}</td><td class="n">{gold?.ath != null ? `$${fmt(lang, gold.ath, 2)}` : "—"}{gold?.athDay ? ` (${gold.athDay})` : ""}</td></tr>
     </tbody></table></div></section>
+
+    {fcParas.length > 0 && (
+      <section class="card prose" id="analysis"><h2>{fcHead}</h2>
+        {fcParas.map((p) => <p>{p}</p>)}
+        <p class="k small"><a href={`/${lang}/news/`}>{t(lang, "nw_title")}</a> · <a href={`/${lang}/methodology/`}>{t(lang, "methodology")}</a> · <a href={`/${lang}/developers/`}>{t(lang, "developers")}</a></p>
+      </section>
+    )}
 
     {content && (
       <section class="card prose"><h2>{t(lang, "fc_drivers")}</h2><p>{content.about}</p>
