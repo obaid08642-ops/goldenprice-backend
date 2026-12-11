@@ -65,8 +65,8 @@ if (lang === "en" || ar) {
   if (gold?.price != null && medianTarget != null && aboveSpot != null) {
     const implied = ((medianTarget - gold.price) / gold.price) * 100;
     briefParas.push(ar
-      ? `مقابل توقعات البنوك المتتبعة أدناه، يقف السعر الحالي دون ${fmt(lang, aboveSpot, 0)} من أصل ${fmt(lang, targets.length, 0)} أهداف منشورة. الهدف الأوسط ${usd(medianTarget)} للأونصة، أي ${pct(lang, Number(implied.toFixed(1)))} من سعر اليوم؛ أدنى هدف ${usd(targets[0])} وأعلاه ${usd(targets[targets.length - 1])}. هذه ليست وعودًا: كل هدف سيناريو بنك واحد بافتراضاته وتاريخ نشره، وقيمته العملية في اتجاه مراجعاته عبر السنة لا في الرقم وحده — ولهذا نعرض التاريخ بجانب كل هدف.`
-      : `Against the bank forecasts tracked below, today's price sits below ${fmt(lang, aboveSpot, 0)} of the ${fmt(lang, targets.length, 0)} published targets. The median target is ${usd(medianTarget)} an ounce, ${pct(lang, Number(implied.toFixed(1)))} from today's price; the lowest target is ${usd(targets[0])} and the highest ${usd(targets[targets.length - 1])}. None of these is a promise: each is one bank's scenario under its own assumptions and publication date, and its practical value is the direction of its revisions through the year, not the number alone — which is why every target below carries its date.`);
+      ? `مقابل توقعات البنوك المتتبعة أدناه، يقف السعر الحالي دون ${fmt(lang, aboveSpot, 0)} من أصل ${fmt(lang, targets.length, 0)} أهداف منشورة. الهدف الأوسط ${usd(medianTarget)} للأونصة، أي ${pct(lang, Math.round(implied * 10) / 10)} من سعر اليوم؛ أدنى هدف ${usd(targets[0])} وأعلاه ${usd(targets[targets.length - 1])}. هذه ليست وعودًا: كل هدف سيناريو بنك واحد بافتراضاته وتاريخ نشره، وقيمته العملية في اتجاه مراجعاته عبر السنة لا في الرقم وحده — ولهذا نعرض التاريخ بجانب كل هدف.`
+      : `Against the bank forecasts tracked below, today's price sits below ${fmt(lang, aboveSpot, 0)} of the ${fmt(lang, targets.length, 0)} published targets. The median target is ${usd(medianTarget)} an ounce, ${pct(lang, Math.round(implied * 10) / 10)} from today's price; the lowest target is ${usd(targets[0])} and the highest ${usd(targets[targets.length - 1])}. None of these is a promise: each is one bank's scenario under its own assumptions and publication date, and its practical value is the direction of its revisions through the year, not the number alone — which is why every target below carries its date.`);
   }
   if (spread != null) {
     briefParas.push(ar
@@ -115,7 +115,7 @@ const jsonld = [
 
     {entries.length > 0 && <section class="card"><h2>{t(lang, "nw_targets_h")}</h2><p class="k">{t(lang, "nw_targets_sub")}</p>
       <div class="tbl"><table><tbody>
-        {entries.map((e) => (<tr><td>{e.bank}</td><td class="n">{usd(e.targetUSD)}</td><td class={"n " + (gold?.price != null && e.targetUSD >= gold.price ? "up" : "dn")}>{gold?.price != null ? pct(lang, Number((((e.targetUSD - gold.price) / gold.price) * 100).toFixed(1))) : "—"}</td><td class="n k">{e.published}</td></tr>))}
+        {entries.map((e) => (<tr><td>{e.bank}</td><td class="n">{usd(e.targetUSD)}</td><td class={"n " + (gold?.price != null && e.targetUSD >= gold.price ? "up" : "dn")}>{gold?.price != null ? pct(lang, Math.round(((e.targetUSD - gold.price) / gold.price) * 1000) / 10) : "—"}</td><td class="n k">{e.published}</td></tr>))}
       </tbody></table></div>
       <p><a href={`/${lang}/forecast/gold/`}>{t(lang, "nw_targets_link")} →</a></p>
     </section>}
