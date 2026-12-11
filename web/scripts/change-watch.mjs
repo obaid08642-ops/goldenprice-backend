@@ -67,8 +67,9 @@ const printedNumbers = (q) => { const toks = q.match(/(?<![0-9])[0-9]{1,3}(?:[ \
 const GALLON_LITRES = { us_gallon: 3.785411784, imperial_gallon: 4.54609 };
 const gallonIn = (q, v, x) => { const litres = GALLON_LITRES[x.quoted_unit]; if (!litres) return false; const word = x.quoted_unit === "imperial_gallon" ? /(?<![A-Za-zÀ-ÿ])(gallons?|IG)(?![A-Za-zÀ-ÿ])/ : /(?<![A-Za-zÀ-ÿ])(gal[oó]n(es)?|gallons?)(?![A-Za-zÀ-ÿ])/i; if (!word.test(q)) return false; const dec = String(v).includes(".") ? String(v).split(".")[1].length : 0; const tol = 0.5 * 10 ** -dec + 1e-9; return printedNumbers(q).some((n) => Math.abs(n / litres - v) <= tol); };
 const canIn = (q, v, x) => { if (x.quoted_unit !== "can_20l") return false; if (!/(20[-\s]?(liter|litre)[-\s]can|20\s*لتر)/i.test(q)) return false; return printedNumbers(q).some((n) => Math.abs(n / 20 - v) < 1e-9); };
-const numIn = (q, v) => [String(v), Number(v).toFixed(1), Number(v).toFixed(2), Number(v).toFixed(3),
-  Number(v).toLocaleString("en"), String(v).replace(".", ",")].some((x) => q.includes(x));
+const normDigits = (q) => q.replace(/[\u17e0-\u17e9\u0660-\u0669\u06f0-\u06f9]/g, (c) => String(c.codePointAt(0) % 16 % 10));
+const numIn = (q0, v) => { const q = normDigits(q0); return [String(v), Number(v).toFixed(1), Number(v).toFixed(2), Number(v).toFixed(3),
+  Number(v).toLocaleString("en"), String(v).replace(".", ",")].some((x) => q.includes(x)); };
 const denomIn = (q, v, x) => {
   if (x.subunit !== 1000 || !SUBUNIT_WORD[x.cur]) return false;
   const n = v * 1000; if (Math.abs(n - Math.round(n)) > 1e-9) return false;

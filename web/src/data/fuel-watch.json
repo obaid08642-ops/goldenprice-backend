@@ -927,16 +927,16 @@
   },
   "KH": {
    "cadence": "weekly",
-   "cadenceBasis": "default",
-   "window": "Re-verify against the official source at the cadence interval (default re-verification policy; row researched 2026-12-10)",
+   "cadenceBasis": "documented",
+   "window": "Ministry of Commerce notice on the 1st, 11th and 21st, effective that day until the next notice",
    "mode": "due-list",
-   "source": "Cambodia Ministry of Commerce — retail fuel prices effective 1 Dec 2026 until 11 Dec 2026 (regular gasoline 92, the grade in the ministry notice, stored in the petrol95 field)",
-   "url": "https://phnompenhpost.com/business/fuel-prices-fall-close-to-pre-iran-war-levels/",
+   "source": "Cambodia Ministry of Commerce — retail fuel prices effective 11 Dec 2026 until 21 Dec 2026 (regular gasoline 92, the grade in the ministry notice, stored in the petrol95 field; notice issued 10 Dec 2026)",
+   "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0YYwHBor7DetdNuFGZLUNYX72FXEq2RvBqiNDTRTSwYnSPzXWcTWQDJG7zMMR7W9Ql&id=100071859034010",
    "rowFile": "costs-extra/KH.json",
-   "rowDate": "2026-12-01",
-   "lastVerified": "2026-12-10",
-   "nextDue": "2026-12-17",
-   "note": "Registry entry created in the 2026-12-10 PR-queue rescue: the fuel row merged (phases 1-4 / unblocks) without a change-watch entry, which made check-change-watch fail the production build. Cadence is the conservative default re-verification policy, not a researched announcement cycle."
+   "rowDate": "2026-12-11",
+   "lastVerified": "2026-12-11",
+   "nextDue": "2026-12-18",
+   "note": "Petrol up 200 to 4,000 riel, diesel down 100 to 4,550 riel for 11-21 Dec 2026 (was 3,800/4,650 for 1-11 Dec), from 1pm 11 Dec. Ministry notice carried as image/caption (Khmer numerals) on the linked post and corroborated on the Ministry of Commerce official Facebook page (facebook.com/moc.gov.kh, verified) with the same sealed notice and figures; English-language press had not yet carried the 11 Dec round at verification. Weekly cadence retained as the conservative re-verification interval (next notice 21 Dec)."
   },
   "KM": {
    "cadence": "monthly",
@@ -1581,13 +1581,13 @@
    "cadenceBasis": "documented",
    "window": "Aramco announces ~the 10th, effective the 11th",
    "mode": "due-list",
-   "source": "Saudi Aramco — November 2026 retail fuel list, effective 11 Nov 2026 (91/95 capped since Jul 2021; diesel set 1 Jan 2026)",
-   "url": "https://petronews24.com/en/article/34458",
+   "source": "Saudi Aramco — December 2026 retail fuel list, seen on the official Aramco fuel page on 10 Dec 2026 (91/95 capped since Jul 2021; diesel reviewed annually each January, set 1 Jan 2026; shipped grades unchanged)",
+   "url": "https://www.3rabmirror.com/petrol-prices-saudi/",
    "rowFile": "costs-extra/SA.json",
-   "rowDate": "2026-11-11",
-   "lastVerified": "2026-11-11",
-   "nextDue": "2026-12-11",
-   "note": "Only petrol98 moves monthly; petrol95 capped since Jul 2021 and diesel reviewed annually each January, so the shipped figures cannot move in a monthly list — the watch is a confirmation refresh. Aramco page is JS-rendered; list taken from press reproduction."
+   "rowDate": "2026-12-10",
+   "lastVerified": "2026-12-11",
+   "nextDue": "2027-01-11",
+   "note": "Petrol95 capped since Jul 2021 and diesel reviewed annually each January, so shipped figures unchanged in the December 2026 list — confirmation refresh (checked 11 Dec 2026). Aramco page is JS-rendered (prices not in text layer); December list taken from press reproduction of the official page. Petrol98 reports conflict between reproductions and it is not a shipped grade, so no 98 figure is recorded."
   },
   "SB": {
    "cadence": "monthly",
