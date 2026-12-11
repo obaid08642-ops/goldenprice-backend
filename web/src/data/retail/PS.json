@@ -1,34 +1,41 @@
 {
-  "country": "PS",
-  "tier": 2,
-  "verifiedAt": "2026-11-28",
-  "confidence": "low",
-  "defaultKarat": 18,
-  "gold": {
-    "vatJewelryPct": 16,
-    "vatBullionPct": 16,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+ "country": "PS",
+ "tier": 2,
+ "verifiedAt": "2026-12-11",
+ "confidence": "low",
+ "defaultKarat": 18,
+ "gold": {
+  "vatJewelryPct": 16,
+  "vatBullionPct": 16,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {
+   "1g": 2.3
   },
-  "silver": {
-    "vatJewelryPct": 16,
-    "vatBullionPct": 16,
-    "importDutyPct": null,
-    "makingPct": null,
-    "barPremiumPct": {},
-    "barBuybackDiscountPct": null,
-    "usedGoldDiscountPct": null
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "silver": {
+  "vatJewelryPct": 16,
+  "vatBullionPct": 16,
+  "importDutyPct": null,
+  "makingPct": null,
+  "barPremiumPct": {},
+  "barBuybackDiscountPct": null,
+  "usedGoldDiscountPct": null
+ },
+ "notes": "Wave6 2026-12-11: Ramallah news board Fri 11 Dec 2026, 24K sell ILS399.95/g = $122.24 vs spot $3714.89/oz ($119.44/g) = +2.3%; 21K sell 349.95 ILS. Single gram size, low confidence.",
+ "sources": [
+  {
+   "name": "Ministry of Finance (pmof.ps) - Decree-Law No. 26 of 2024 on Value Added Tax, art. 2(1)",
+   "url": "https://www.pmof.ps/documents/vat/vatLaw.23072025.pdf",
+   "what": "Read 2026-11-28: the tax is imposed at 16% on all transactions concluded in the State and on the import of goods",
+   "quote": "تفرض الضريبة بنسبة 16% على كافة الصفقات التي تعقد في الدولة وعلى استيراد البضائع"
   },
-  "notes": "VAT 16% (Decree-Law No. 26 of 2024, art. 2(1)) - Palestine's first VAT law, kept at the Paris Protocol band rate after Israel moved to 18%. Relief provisions read: art. 4 exempts non-profit activities (not goods) and the art. 32 zero-rating list (17 categories) has no gold item, so bullion takes 16%. Duty null (customs union with Israel).",
-  "sources": [
-    {
-      "name": "Ministry of Finance (pmof.ps) - Decree-Law No. 26 of 2024 on Value Added Tax, art. 2(1)",
-      "url": "https://www.pmof.ps/documents/vat/vatLaw.23072025.pdf",
-      "what": "Read 2026-11-28: the tax is imposed at 16% on all transactions concluded in the State and on the import of goods",
-      "quote": "تفرض الضريبة بنسبة 16% على كافة الصفقات التي تعقد في الدولة وعلى استيراد البضائع"
-    }
-  ]
+  {
+   "name": "Smart Index Palestine gold prices Friday",
+   "url": "https://www.smartindex.ps/تعرف-على-أسعار-الذهب-في-أسواق-فلسطين-ليوم-الجمعة-110255.html",
+   "what": "Opened 2026-12-11: 11 Dec 2026 Ramallah sell prices 24K 399.95 ILS ($122.24), 21K 349.95 ILS ($106.96) per gram"
+  }
+ ]
 }
