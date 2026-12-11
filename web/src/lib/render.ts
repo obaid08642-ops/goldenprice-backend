@@ -8,7 +8,6 @@ import type { Costs, FuelTier } from "../data/costs";
 import type { GoldPremium } from "../data/gold-premium";
 import type { AdminNotice } from "../data/admin-notices";
 import type { Disclosure } from "../data/disclosures";
-import { COINS } from "../data/coins";
 import { assetLabel, contentOf, kwOf, t } from "../i18n/ui";
 import { countryName, currencyName, fmt, pct } from "./format";
 import { adSlotHtml } from "./ads";
@@ -274,93 +273,6 @@ export function renderUsed(c: Ctx) {
   return `<section class="card"><h2>${t(lang, "used_title", { a: assetName(lang, asset), cur: country.cur })}</h2><div class="tbl"><table><thead><tr><th>${t(lang, "karat")}</th><th class="n">${t(lang, "price")}</th><th class="n">${t(lang, "used_col")}</th></tr></thead><tbody>${rows}</tbody></table></div><div class="k small">${t(lang, "used_note")}</div></section>`;
 }
 
-/** gold bar ladder by weight: melt (pure spot) in USD and in the page
-    currency for every gold country, plus an estimated shop price column
-    that renders everywhere. Estimate basis, in order: the researched
-    per-size premium (usable countries only — renderBars' exact math),
-    else the country's own researched making charge, else the global
-    median making charge across researched countries. The footnote states
-    which basis was used; a median figure is never presented as local
-    researched data. Premiums are never interpolated for sizes without a
-    researched key (half-ounce, tola) — they use the making-charge bases
-    above, declared in the footnote, or repeat the melt value marked †.
-    No cell is left blank. */
-function barLadderInner(c: Ctx): { table: string; note: string } | null {
-  const { lang, country, asset, data, retail } = c;
-  if (asset.sym !== "GOLD") return null;
-  const g = local(c, asset, "gram");
-  const usd = data.items[asset.sym]?.price;
-  const perGramUsd = usd != null ? perUnit(asset, usd, "gram") : null;
-  if (g == null || perGramUsd == null) return null;
-  // Per-size bar factor: a researched ladder (>=3 sizes, checker-guarded
-  // monotonic + sourced + fresh) is used even at low confidence - it is
-  // strictly better than a flat making % for every size, and the footnote
-  // declares the basis/date. renderBars (dealer table) stays medium+.
-  const ladder = retail?.gold?.barPremiumPct && Object.keys(retail.gold.barPremiumPct).length >= 3 ? retail.gold : null;
-  const rule = usable(retail) ? retail.gold : ladder;
-  const sizes: { label: string; grams: number; premiumKey: string | null }[] = [
-    { label: `0.25 ${t(lang, "u_gram")}`, grams: 0.25, premiumKey: "0.25g" },
-    { label: `0.5 ${t(lang, "u_gram")}`, grams: 0.5, premiumKey: "0.5g" },
-    { label: `1 ${t(lang, "u_gram")}`, grams: 1, premiumKey: "1g" },
-    { label: `2.5 ${t(lang, "u_gram")}`, grams: 2.5, premiumKey: "2.5g" },
-    { label: `5 ${t(lang, "u_gram")}`, grams: 5, premiumKey: "5g" },
-    { label: `10 ${t(lang, "u_gram")}`, grams: 10, premiumKey: "10g" },
-    ...(country.tola ? [{ label: `1 ${t(lang, "u_tola")}`, grams: 11.6638, premiumKey: "11.6638g" }] : []),
-    { label: `½ ${t(lang, "u_ounce")}`, grams: TROY_OZ_G / 2, premiumKey: null },
-    { label: `20 ${t(lang, "u_gram")}`, grams: 20, premiumKey: "20g" },
-    { label: `1 ${t(lang, "u_ounce")}`, grams: TROY_OZ_G, premiumKey: "31.1g" },
-    { label: `50 ${t(lang, "u_gram")}`, grams: 50, premiumKey: "50g" },
-    { label: `100 ${t(lang, "u_gram")}`, grams: 100, premiumKey: "100g" },
-    { label: `500 ${t(lang, "u_gram")}`, grams: 500, premiumKey: "500g" },
-    { label: `1 ${t(lang, "u_kilo")}`, grams: 1000, premiumKey: "1000g" },
-  ];
-  let countryBasis = false, medianBasis = false, makingFallback = false, meltFallback = false;
-  const rows = sizes.map(({ label, grams, premiumKey }) => {
-    const meltLocal = g * grams;
-    let prem: number | null = null;
-    if (rule && premiumKey && rule.barPremiumPct?.[premiumKey] != null) { prem = rule.barPremiumPct[premiumKey]; countryBasis = true; }
-    else if (retail?.gold.makingPct) { prem = retail.gold.makingPct.typical; countryBasis = true; makingFallback = true; }
-    else if (GOLD_ESTIMATE_BASIS.makingMedianPct != null) { prem = GOLD_ESTIMATE_BASIS.makingMedianPct; medianBasis = true; }
-    // No blank estimate cells: with no premium/making basis at all the
-    // estimate column repeats the melt value, marked † and declared in
-    // the note — the shop price will be higher, it is not quoted as one.
-    if (prem == null) meltFallback = true;
-    const est = prem != null ? meltLocal * (1 + prem / 100) : meltLocal;
-    return `<tr><td>${label}</td><td class="n">${fmt(lang, perGramUsd * grams)}</td><td class="n">${fmt(lang, meltLocal)}</td><td class="n">${fmt(lang, est)}${prem == null ? " †" : ""}</td></tr>`;
-  }).join("");
-  // Local gold-pound coin (8 g at 21K = 7 g pure) where the coins dataset
-  // carries that exact specification (today: Egypt). Melt columns show the
-  // gold-content value, the same basis as the coins page; no researched
-  // coin premium exists in the data and the bar/making bases do not
-  // honestly cover a coin, so the estimate cell repeats the melt value
-  // marked † (declared in the note) instead of a blank. The label is
-  // composed from existing unit vocabulary only (u_gram + u_coin).
-  const pound = COINS[country.code]?.find((cn) => cn.grams === 8 && cn.fine === 0.875);
-  if (pound) meltFallback = true;
-  const coinRow = pound ? `<tr><td>8 ${t(lang, "u_gram")} · 21K ${t(lang, "u_coin")}</td><td class="n">${fmt(lang, perGramUsd * 8 * 0.875)}</td><td class="n">${fmt(lang, g * 8 * 0.875)}</td><td class="n">${fmt(lang, g * 8 * 0.875)} †</td></tr>` : "";
-  // «قيمة الصهر» spelled out: the melt columns are the pure gold content
-  // at the global price (header says so too, scrap_melt + global_price);
-  // the estimate column is the shop price on top of it. The basis lines
-  // after it declare which premium/making factor was added, per size.
-  let note = `${t(lang, "melt_explain_note")} ${t(lang, "est_note")}`;
-  if (countryBasis) note += ` ${t(lang, "bars_note")} ${t(lang, "retail_basis", { n: retail!.sources.length, d: retail!.verifiedAt })}`;
-  if (makingFallback && retail?.gold.makingPct) note += ` ${t(lang, "lg_factor", { p: fmt(lang, retail.gold.makingPct.typical, 1) })}`;
-  if (medianBasis) note += ` ${t(lang, "est_median_making", { p: fmt(lang, GOLD_ESTIMATE_BASIS.makingMedianPct!, 1) })}`;
-  if (meltFallback) note += ` † ${t(lang, "est_size_note")}`;
-  const meltHead = `${t(lang, "scrap_melt")} (${t(lang, "global_price")})`;
-  return {
-    table: `<div class="tbl"><table class="ptbl"><thead><tr><th>${t(lang, "bar_size")}</th><th class="n">${meltHead} · USD</th><th class="n">${meltHead} · ${country.cur}</th><th class="n">${t(lang, "local_estimate")} · ${country.cur}</th></tr></thead><tbody>${rows}${coinRow}</tbody></table></div>`,
-    note,
-  };
-}
-
-export function renderBarLadder(c: Ctx) {
-  const inner = barLadderInner(c);
-  if (!inner) return "";
-  const { lang, country, asset } = c;
-  return `<section class="card"><h2>${t(lang, "ladder_title", { a: assetName(lang, asset), cur: country.cur })}</h2>${inner.table}<div class="k small">${inner.note}</div></section>`;
-}
-
 /** Estimate bases for the combined shop table: the country's own researched
     figures first; where a figure is missing, the global median across
     researched countries (GOLD_ESTIMATE_BASIS), flagged via the *FromMedian
@@ -509,11 +421,10 @@ function gramFactor(c: Ctx): { pct: number; kind: "making" | "bar" | "median"; a
     board price (dated, sourced, excludes the making charge — the
     renderGoldPremium figure), the spot-derived gram price, and the factor
     estimate (labelled, factor % declared in the footnote — the
-    renderShopTable figure, with its used-buyback column kept). The bar
-    ladder follows inside the same section under its own heading instead of
-    repeating as a separate card. Supersedes the three former cards
-    (barladder + shoptable + goldpremium) so no number is presented twice;
-    those renderers stay exported for other surfaces. */
+    renderShopTable figure, with its used-buyback column kept).
+    Supersedes the former separate cards so no number is presented twice.
+    The melt-value bar ladder table was removed entirely at the owner's
+    order (2026-12-11) — do not re-add it. */
 export function renderLocalGram(c: Ctx) {
   const { lang, country, asset, retail, gp } = c;
   if (asset.sym !== "GOLD") return "";
@@ -565,9 +476,7 @@ export function renderLocalGram(c: Ctx) {
   if (countryFigure && retail) note += ` ${t(lang, "retail_basis", { n: retail.sources.length, d: retail.verifiedAt })}`;
   if (hasEst) note += ` ${t(lang, "est_note")}`;
   if (hasUsed) note += ` ${t(lang, "used_note")}`;
-  const ladder = barLadderInner(c);
-  const ladderHtml = ladder ? `<h3>${t(lang, "ladder_title", { a: assetName(lang, asset), cur: country.cur })}</h3>${ladder.table}<div class="k small">${ladder.note}</div>` : "";
-  return `<section class="card" id="localgram"><h2>${t(lang, "lg_title", { country: countryName(lang, country.code) })}</h2><div class="tbl"><table class="ptbl"><thead><tr><th>${t(lang, "karat")}</th>${hasBoard ? `<th class="n">${t(lang, "gp_board")} · ${country.cur}</th>` : ""}<th class="n">${t(lang, "global_price")} · ${country.cur}</th>${hasEst ? `<th class="n">${t(lang, "local_estimate")} · ${country.cur}</th>` : ""}${hasUsed ? `<th class="n">${t(lang, "used_col")} · ${country.cur}</th>` : ""}</tr></thead><tbody>${rowsHtml}</tbody></table></div>${adSlotHtml("afterTable")}<div class="k small">${note}</div>${ladderHtml}</section>`;
+  return `<section class="card" id="localgram"><h2>${t(lang, "lg_title", { country: countryName(lang, country.code) })}</h2><div class="tbl"><table class="ptbl"><thead><tr><th>${t(lang, "karat")}</th>${hasBoard ? `<th class="n">${t(lang, "gp_board")} · ${country.cur}</th>` : ""}<th class="n">${t(lang, "global_price")} · ${country.cur}</th>${hasEst ? `<th class="n">${t(lang, "local_estimate")} · ${country.cur}</th>` : ""}${hasUsed ? `<th class="n">${t(lang, "used_col")} · ${country.cur}</th>` : ""}</tr></thead><tbody>${rowsHtml}</tbody></table></div>${adSlotHtml("afterTable")}<div class="k small">${note}</div></section>`;
 }
 
 /** Interactive making-charge calculator, rendered once (static) under the
