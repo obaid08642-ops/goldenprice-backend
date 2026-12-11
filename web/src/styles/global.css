@@ -570,7 +570,7 @@ html.rp-app .withrail{grid-template-columns:minmax(0,680px)!important}
    stretched the full 1240px row; 2026-12-12 the compressed tables
    then looked broken floating inside wide cards). The whole data
    stack of asset and narrow-table pages is one fixed 680px column
-   beside a 300px sticky rail from 1024px up; see the .withrail rules
+   beside a 300px in-flow rail from 1024px up; see the .withrail rules
    below. Density is unchanged — same manual units, no new placements,
    and compression no longer depends on an ad filling. */
 .railwrap{display:contents}
@@ -594,7 +594,10 @@ html.rp-app .withrail{grid-template-columns:minmax(0,680px)!important}
    Logical/grid placement only, so RTL mirrors automatically. */
 .withrail{grid-template-columns:minmax(0,680px);justify-content:center;align-items:start}
 .withrail:has(>.adrail .adslot:not([data-ad-empty="1"])){grid-template-columns:minmax(0,680px) 300px;gap:22px}
-.withrail:has(>.adrail .adslot:not([data-ad-empty="1"])) .adrail{position:sticky;top:84px}
+/* Owner 2026-12-12: rail ad is part of the page, never fixed/sticky —
+   the sticky rail squeezed the whole page into the remaining width and
+   read as a distortion. Static in-flow: it scrolls away with content. */
+.withrail:has(>.adrail .adslot:not([data-ad-empty="1"])) .adrail{position:static}
 /* mid/listing inside the 680px column fit 468x60 (Adsterra), not the
    wide-context 728x90: cap the frame so the loader picks 468 and the
    reserve matches. Adcash has no 468 zone, so its frame caps to the
@@ -665,3 +668,14 @@ table:not(.twide){width:min(100%,640px);margin-inline:auto}
 th,td{padding-inline:14px}
 th.n,td.n{width:1%}
 }
+
+/* Owner screenshots 2026-12-12: huge dead gaps on home — tile rows
+   stretched to the tallest wrapped label, leaving blank bands under
+   short tiles, and paired intro cards stretched to equal height.
+   Tiles/cards size to their own content; no equal-height void. */
+.htiles{align-items:start}
+.htile{height:auto;align-self:start}
+.ttools{align-items:start}
+@media(min-width:1024px){.homeintro:has(>#brief),.pairintro{align-items:start}}
+/* clipped text guard: long labels/values wrap instead of cutting off */
+.htile .tn,.htile .tp,.card td,.card th{overflow-wrap:anywhere}
