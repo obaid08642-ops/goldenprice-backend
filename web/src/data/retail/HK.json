@@ -1,7 +1,7 @@
 {
  "country": "HK",
  "tier": 1,
- "verifiedAt": "2026-12-10",
+ "verifiedAt": "2026-12-11",
  "confidence": "low",
  "defaultKarat": 24,
  "gold": {
@@ -23,11 +23,15 @@
   "vatBullionPct": null,
   "importDutyPct": null,
   "makingPct": null,
-  "barPremiumPct": {},
+  "barPremiumPct": {
+   "31.1035g": 37.05,
+   "100g": 25.32,
+   "1000g": 18.28
+  },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "Wave1 2026-12-10 two samples: Hang Seng+Emperio; tael bank row excluded from ladder (basis split). Free port: no VAT/sales tax, no import duty on gold. Bank bar buy-back (CMB Wing Lung) is set at market buy-back price and may be substantially lower than sell price, no percentage published. Bars/jewellery trade in taels (1 tael = 37.43 g) and 99/9999 kilo bars. No dealer ask prices with same-day sp",
+ "notes": "Wave1 gold ladder unchanged. Wave4 2026-12-11 silver added: Emperio HK cash/wire prices, two samples ~65min apart, mean premium vs spot x FX; card prices ~4.2% higher declared, not used; 250g dropped (premium rose vs 100g, monotonic rule). Free port: no VAT/duty. Low confidence.",
  "sources": [
   {
    "name": "BullionStar: Gold Tax and VAT Across Asia",
@@ -58,6 +62,12 @@
    "name": "Emperio HK",
    "url": "https://emperio.hk",
    "what": "Wave1 2026-12-10 licensed-seller bar ladder sample 1 ~11:23 UTC + sample 2 ~12:33 UTC (news/Telegram/social corroboration only, never sole basis); median premium vs global spot x FX per size."
+  },
+  {
+   "name": "Emperio Gold and Silver Coins (HK) Ltd",
+   "url": "https://emperiogoldcoins.com/en_US/heraeus-9999-silver-bar-classic-1-kg-26-7172-tael-with-a-heraeus-certificate",
+   "what": "Wave4 2026-12-11 silver ladder two samples ~65min apart, cash/wire basis; 1oz/100g/1kg product pages opened.",
+   "quote": "Each bar is struck from 1 kilogram of 99.99% fine silver"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "country": "AU",
  "tier": 1,
- "verifiedAt": "2026-12-10",
+ "verifiedAt": "2026-12-11",
  "confidence": "medium",
  "defaultKarat": 24,
  "gold": {
@@ -30,11 +30,13 @@
   "vatBullionPct": null,
   "importDutyPct": null,
   "makingPct": null,
-  "barPremiumPct": {},
+  "barPremiumPct": {
+   "1000g": 14.62
+  },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "Wave1 2026-12-10 two samples: City Gold/ABC/Jaggards/Geelong median; GST-free investment gold. GST: jewellery 10% (ATO), investment bullion 0 (GSTR 2003/10). Premiums recomputed 2026-11-28 from the Perth Mint's own page vs its own spot ask A$177.65/g (bar rows: 1g $221.82, 5g $964.65, 10g $1,889.29, 20g $3,688.06, 1oz $5,690.75, 50g $9,120.41, 100g $18,180.29, 1kg $180,641.81); buyback: 1oz buys $",
+ "notes": "Wave1 gold ladder unchanged. Wave4 2026-12-11 silver added: Perth Mint 1kg cast bar, Imperial Bullion + Brisbane/Canberra group standard prices, two samples ~65min apart, median premium vs spot x FX; 2% bank-transfer/cash discount declared, not deducted. GST-free investment bullion basis as gold.",
  "sources": [
   {
    "name": "Australian Taxation Office (ato.gov.au) - How GST works",
@@ -59,6 +61,18 @@
    "url": "https://citygold.com.au",
    "what": "Wave1 2026-12-10 licensed-seller bar ladder sample 1 ~11:23 UTC + sample 2 ~12:33 UTC (news/Telegram/social corroboration only, never sole basis); median premium vs global spot x FX per size.",
    "quote": "City Gold Bullion live prices list crawled 2026-12-10, gold bar asks per size"
+  },
+  {
+   "name": "Imperial Bullion (Queensland)",
+   "url": "https://imperialbullion.com.au/product/pm-ag-1kg/",
+   "what": "Wave4 2026-12-11 Perth Mint 1kg silver cast bar AUD 2,342.00 then 2,435.75 instock, two samples ~65min apart.",
+   "quote": "These 99.99% bullion cast bars are stamped with The Perth Mint’s London Bullion Market Association registered mark"
+  },
+  {
+   "name": "Brisbane Gold Brokers",
+   "url": "https://www.brisbanegoldbrokers.com.au/silver/cast-bars/1kg-silver-cast-bar-perth-mint-9999",
+   "what": "Wave4 2026-12-11 Perth Mint 1kg silver standard price AUD 2,423.53 then 2,430.91; 2% cash/transfer discount declared not deducted.",
+   "quote": "2% DISCOUNT BANK TRANSFER / PAYID / CASH"
   }
  ]
 }

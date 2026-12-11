@@ -1,7 +1,7 @@
 {
  "country": "LI",
  "tier": 2,
- "verifiedAt": "2026-12-10",
+ "verifiedAt": "2026-12-11",
  "confidence": "low",
  "defaultKarat": 18,
  "gold": {
@@ -22,11 +22,13 @@
   "vatBullionPct": 8.1,
   "importDutyPct": null,
   "makingPct": null,
-  "barPremiumPct": {},
+  "barPremiumPct": {
+   "1000g": 12.59
+  },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "Wave3 2026-12-10 two samples ~55-70min apart, median premium vs spot x FX per size; research confidence: low (willbe/LLB vault fractional, sale gram + withdrawal fee excl delivery/storage). Cash discounts declared in research, not deducted. Low confidence coded pending verbatim-quote capture.",
+ "notes": "Wave3 gold ladder unchanged. Wave4 2026-12-11 silver added: willbe/LLB Vaduz vault sale CHF 1,258.76/kg + CHF 80 withdrawal bullion fee excl delivery/storage/VAT, same basis as wave3 gold; two samples ~65min apart, mean premium vs spot x FX. Vault-only premium ~+5.9%. Low confidence.",
  "sources": [
   {
    "name": "Liechtenstein Fiscal Authority (llv.li) - Tax Rates, Value Added Tax",
@@ -44,6 +46,12 @@
    "name": "willbe / Liechtensteinische Landesbank (LLB), Vaduz",
    "url": "https://willbe-invest.com/en/invest/buy-gold",
    "what": "Wave3 2026-12-10 licensed-seller bar ladder, two samples ~55-70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis). Source class: bank vault product, fractional ownership."
+  },
+  {
+   "name": "willbe / Liechtensteinische Landesbank (LLB), Vaduz",
+   "url": "https://willbe-invest.com/en/invest/silver-depot",
+   "what": "Wave4 2026-12-11 silver sale price + withdrawal fee, two samples ~65min apart.",
+   "quote": "There is a flat-rate delivery fee of CHF 150, plus division and bullion fees and Liechtenstein value-added tax of currently 8.1%."
   }
  ]
 }
