@@ -16,9 +16,9 @@ import type { Data } from "./api";
 import { barBuySell, calcMaking, defaultMakingPerGram, karatGramPrice, localGramRows, makingBoundsPerGram } from "./making-calc";
 
 export interface Ctx { lang: Lang; country: Country; asset: Asset; unit: string; data: Data; retail: Retail | null; fuel?: Costs["fuel"] | null; gp?: GoldPremium | null; notice?: AdminNotice | null; disclosure?: Disclosure | null; heroHref?: string }
-const UNIT_KEY: Record<string, string> = { gram: "u_gram", ounce: "u_ounce", kilo: "u_kilo", tola: "u_tola", g10: "u_g10", ton: "u_ton", lb: "u_lb", share: "u_share", rate: "u_rate", mbf: "u_mbf", barrel: "u_barrel", mmbtu: "u_mmbtu", gallon: "u_gallon", igallon: "u_igallon", litre: "u_litre", bushel: "u_bushel", cwt: "u_cwt", quintal: "u_quintal", ardeb: "u_ardeb", coin: "u_coin", point: "u_point" };
+const UNIT_KEY: Record<string, string> = { gram: "u_gram", ounce: "u_ounce", kilo: "u_kilo", tola: "u_tola", g10: "u_g10", ton: "u_ton", lb: "u_lb", share: "u_share", rate: "u_rate", mbf: "u_mbf", barrel: "u_barrel", mmbtu: "u_mmbtu", gallon: "u_gallon", igallon: "u_igallon", litre: "u_litre", bushel: "u_bushel", cwt: "u_cwt", quintal: "u_quintal", ardeb: "u_ardeb", coin: "u_coin", point: "u_point", sheet: "u_sheet", m3: "u_m3" };
 export const assetName = (lang: Lang, a: Asset) => assetLabel(lang, a.slug, a.name);
-export const unitLabel = (lang: Lang, unit: string) => t(lang, UNIT_KEY[unit] ?? "u_coin");
+export const unitLabel = (lang: Lang, unit: string) => (UNIT_KEY[unit] ? t(lang, UNIT_KEY[unit]) : unit);
 export const defaultUnit = (a: Asset) => a.units[0].key;
 export const hasPrice = (data: Data, a: Asset) => data.items[a.sym]?.price != null;
 /** slugs of CORE assets with a price in this snapshot — the set that gets country pages */
@@ -233,7 +233,7 @@ export function renderWeights(c: Ctx) {
   const rowHtml = rowsDef.map(({ label, g }) => `<tr><td>${label}</td><td class="n">${fmt(lang, perGramUsd * g)}</td><td class="n">${fmt(lang, perGramLocal * g)}</td></tr>`);
   const inAd = adSlotHtml("inTable");
   if (inAd && rowHtml.length > 8) rowHtml.splice(8, 0, `<tr class="adrow"><td colspan="3">${inAd}</td></tr>`);
-  return `<div class="tbl"><table><thead><tr><th>${t(lang, "bar_size")}</th><th class="n">${t(lang, "global_price")} · USD</th><th class="n">${t(lang, "price")} · ${country.cur}</th></tr></thead><tbody>${rowHtml.join("")}</tbody></table></div>${adSlotHtml("afterTable")}`;
+  return `<div class="tbl"><table><thead><tr><th>${t(lang, "coin_weight")}</th><th class="n">${t(lang, "global_price")} · USD</th><th class="n">${t(lang, "price")} · ${country.cur}</th></tr></thead><tbody>${rowHtml.join("")}</tbody></table></div>${adSlotHtml("afterTable")}`;
 }
 
 const gramsOf = (k: string) => parseFloat(k);
@@ -270,7 +270,7 @@ export function renderUsed(c: Ctx) {
   if (g == null) return "";
   const d = retail.gold.usedGoldDiscountPct.typical;
   const rows = [24, 22, 21, 18, 14].map((k) => `<tr><td>${k}K</td><td class="n">${fmt(lang, g * (k / 24))}</td><td class="n">${fmt(lang, g * (k / 24) * (1 - d / 100))}</td></tr>`).join("");
-  return `<section class="card"><h2>${t(lang, "used_title", { a: assetName(lang, asset), cur: country.cur })}</h2><div class="tbl"><table><thead><tr><th>${t(lang, "karat")}</th><th class="n">${t(lang, "price")}</th><th class="n">${t(lang, "used_col")}</th></tr></thead><tbody>${rows}</tbody></table></div><div class="k small">${t(lang, "used_note")}</div></section>`;
+  return `<section class="card"><h2>${t(lang, "used_title", { a: assetName(lang, asset), cur: country.cur })}</h2><div class="tbl"><table><thead><tr><th>${t(lang, "karat")}</th><th class="n">${t(lang, "global_price")}</th><th class="n">${t(lang, "used_col")}</th></tr></thead><tbody>${rows}</tbody></table></div><div class="k small">${t(lang, "used_note")}</div></section>`;
 }
 
 /** Estimate bases for the combined shop table: the country's own researched
@@ -538,6 +538,41 @@ export function renderMakingCalc(c: Ctx) {
 <div class="k small">${note}</div></section>`;
 }
 
+/** «قبل ما تشتري» / Before you buy — plain-language buying guide that
+    replaces the removed melt-value bar ladder (owner order 2026-12-11):
+    the buy/sell spread with this country's own figures (or the disclosed
+    global medians), the making charge by karat with the pure-gold value,
+    weight conversion, and the premium in simple words. Every number is
+    computed from the page snapshot and the same estimate bases the shop
+    table uses; the estimate and median disclosures ride along. */
+export function renderBeforeYouBuy(c: Ctx) {
+  const { lang, country, asset, retail } = c;
+  if (asset.sym !== "GOLD") return "";
+  const g = local(c, asset, "gram");
+  if (g == null) return "";
+  const k = retail?.defaultKarat ?? 21;
+  const pure = g * (k / 24);
+  const gold = retail?.gold;
+  const makingPct = gold?.makingPct?.typical ?? GOLD_ESTIMATE_BASIS.makingMedianPct;
+  const usedDisc = gold?.usedGoldDiscountPct?.typical ?? GOLD_ESTIMATE_BASIS.usedMedianPct;
+  const vat = gold?.vatJewelryPct ?? 0;
+  const vatOnMaking = gold?.vatJewelryOnMakingOnly === true;
+  const lines: string[] = [];
+  if (makingPct != null && usedDisc != null) {
+    const buy = vatOnMaking ? pure * (1 + makingPct / 100) + pure * (makingPct / 100) * (vat / 100) : pure * (1 + makingPct / 100) * (1 + vat / 100);
+    const sell = pure * (1 - usedDisc / 100);
+    lines.push(`<p>${t(lang, "byb_spread", { k, buy: fmt(lang, buy), sell: fmt(lang, sell), cur: country.cur })}</p>`);
+  }
+  lines.push(`<p>${t(lang, "byb_making", { k, pure: fmt(lang, (k / 24) * 100, 1), p: fmt(lang, pure), cur: country.cur })}</p>`);
+  lines.push(`<p>${t(lang, "byb_weight")}</p>`);
+  lines.push(`<p>${t(lang, "byb_premium")}</p>`);
+  let note = t(lang, "est_note");
+  if (gold?.makingPct == null && makingPct != null) note += ` ${t(lang, "est_median_making", { p: fmt(lang, makingPct, 1) })}`;
+  if (gold?.usedGoldDiscountPct == null && usedDisc != null) note += ` ${t(lang, "est_median_used", { p: fmt(lang, usedDisc, 1) })}`;
+  if ((gold?.makingPct != null || gold?.usedGoldDiscountPct != null) && retail) note += ` ${t(lang, "retail_basis", { n: retail.sources.length, d: retail.verifiedAt })}`;
+  return `<section class="card" id="beforebuy"><h2>${t(lang, "byb_title")}</h2>${lines.join("")}<div class="k small">${note}</div></section>`;
+}
+
 /** Other metals on the same publisher board as the gold board (e.g. IBJA
     silver 999 per kg): observed board figure beside the spot-derived price
     in the same unit, with the difference. Excludes GST/making charges. */
@@ -554,7 +589,7 @@ export function renderMetalBoard(c: Ctx) {
   const diff = board - spot, pctv = spot ? (diff / spot) * 100 : 0;
   const unitLbl = unitLabel(lang, unit);
   const note = `${t(lang, "mb_note", { unit: unitLbl })} ${t(lang, "costs_asof", { date: mb.date ?? gp.date })} · ${t(lang, "costs_source", { src: gp.src })}`;
-  return `<section class="card"><h2>${t(lang, "mb_title", { metal: assetName(lang, asset), country: countryName(lang, country.code) })}</h2><div class="tbl"><table class="ptbl"><thead><tr><th>${mb.purity}</th><th class="n">${t(lang, "gp_board")} · ${country.cur}</th><th class="n">${t(lang, "global_price")} · ${country.cur}</th><th class="n">${t(lang, "gp_diff")} · ${country.cur}</th></tr></thead><tbody><tr><td>${unitLbl}</td><td class="n">${fmt(lang, board)}</td><td class="n">${fmt(lang, spot)}</td><td class="n">${diff >= 0 ? "+" : "−"}${fmt(lang, Math.abs(diff))} (${diff >= 0 ? "+" : "−"}${fmt(lang, Math.abs(pctv), 1)}%)</td></tr></tbody></table></div><div class="k small">${note}</div></section>`;
+  return `<section class="card"><h2>${t(lang, "mb_title", { metal: assetName(lang, asset), country: countryName(lang, country.code) })}</h2><div class="tbl"><table class="ptbl"><thead><tr><th>${t(lang, "purity")} ${mb.purity}</th><th class="n">${t(lang, "gp_board")} · ${country.cur}</th><th class="n">${t(lang, "global_price")} · ${country.cur}</th><th class="n">${t(lang, "gp_diff")} · ${country.cur}</th></tr></thead><tbody><tr><td>${unitLbl}</td><td class="n">${fmt(lang, board)}</td><td class="n">${fmt(lang, spot)}</td><td class="n">${diff >= 0 ? "+" : "−"}${fmt(lang, Math.abs(diff))} (${diff >= 0 ? "+" : "−"}${fmt(lang, Math.abs(pctv), 1)}%)</td></tr></tbody></table></div><div class="k small">${note}</div></section>`;
 }
 
 /** Parallel-market / P2P disclosure note (data/disclosures.json): where a
@@ -642,10 +677,10 @@ export function renderCurrencies(c: Ctx) {
     const r = data.rates[cur] ?? 1;
     const a = usd != null ? usd * r : null;
     const b = usd != null && second ? perUnit(asset, usd, second) * r : null;
-    return `<tr><td>${currencyName(lang, cur)} <span class="k">${cur}</span></td><td class="n">${fmt(lang, a)}</td>${second ? `<td class="n">${fmt(lang, b)}</td>` : ""}<td class="n ${cls(it?.changePct)}">${pct(lang, it?.changePct)}</td></tr>`;
+    return `<tr><td>${currencyName(lang, cur)} <span class="k">${cur}</span></td><td class="n">${fmt(lang, a)}</td>${second ? `<td class="n">${fmt(lang, b)}</td>` : ""}</tr>`;
   }).join("");
-  const h1 = asset.kind === "precious" ? t(lang, "col_ounce") : t(lang, "price");
-  return `<div class="tbl"><table><thead><tr><th></th><th class="n">${h1}</th>${second ? `<th class="n">${t(lang, "col_gram")}</th>` : ""}<th class="n">${t(lang, "col_24h")}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  const h1 = asset.kind === "precious" ? t(lang, "col_ounce") : `${t(lang, "price")} · ${t(lang, "per", { u: unitLabel(lang, defaultUnit(asset)) })}`;
+  return `<div class="tbl"><table><thead><tr><th></th><th class="n">${h1}</th>${second ? `<th class="n">${t(lang, "col_gram")}</th>` : ""}</tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 function marketRows(c: Ctx, list: Asset[]) {
@@ -654,7 +689,7 @@ function marketRows(c: Ctx, list: Asset[]) {
     const it = data.items[a.sym];
     const up = (it?.changePct ?? 0) >= 0;
     const href = assetHref(lang, country, a, pricedCore(data));
-    return `<tr><td>${href ? `<a class="as" href="${href}">${iconHtml(a)}${assetName(lang, a)}</a>` : `<span class="as">${iconHtml(a)}${assetName(lang, a)}</span>`}</td><td class="n">${fmt(lang, local(c, a, defaultUnit(a)))}</td><td class="n ${cls(it?.changePct)}">${pct(lang, it?.changePct)}</td><td class="n">${spark(it?.spark ?? [], up)}</td></tr>`;
+    return `<tr><td>${href ? `<a class="as" href="${href}">${iconHtml(a)}${assetName(lang, a)}</a>` : `<span class="as">${iconHtml(a)}${assetName(lang, a)}</span>`}</td><td class="n">${fmt(lang, local(c, a, defaultUnit(a)))} <small class="tu">${unitLabel(lang, defaultUnit(a))}</small></td><td class="n ${cls(it?.changePct)}">${pct(lang, it?.changePct)}</td><td class="n">${spark(it?.spark ?? [], up)}</td></tr>`;
   }).join("");
 }
 /** compact table of the most important assets (sidebar on asset pages) */
@@ -679,7 +714,7 @@ export function renderTicker(c: Ctx) {
   const build = (dup: boolean) => ASSETS.filter((a) => keys.includes(a.sym) && hasPrice(data, a)).map((a) => {
     const it = data.items[a.sym];
     const href = assetHref(lang, country, a, pricedCore(data));
-    const inner = `${assetName(lang, a)} <b class="n">${fmt(lang, it?.price)}</b> <span class="n ${cls(it?.changePct)}">${pct(lang, it?.changePct)}</span>`;
+    const inner = `${assetName(lang, a)} <b class="n">${fmt(lang, it?.price)}</b> <small class="tu">${a.kind === "index" ? t(lang, "u_point") : `USD/${unitLabel(lang, defaultUnit(a))}`}</small> <span class="n ${cls(it?.changePct)}">${pct(lang, it?.changePct)}</span>`;
     // The marquee loop duplicate is aria-hidden, so its links must also
     // leave the tab order — focusable content inside aria-hidden is an
     // a11y defect (check-a11y now gates it).
@@ -798,8 +833,9 @@ export function renderStats(c: Ctx) {
   const p = it.perf;
   const rows = p ? ([["p_7d", p.d7], ["p_30d", p.d30], ["p_90d", p.d90], ["p_ytd", p.ytd], ["p_1y", p.y1], ["p_5y", p.y5]] as const).filter(([, v]) => v != null).map(([k, v]) => `<div class="row"><span>${t(lang, k)}</span><b class="n ${cls(v)}">${pct(lang, v)}</b></div>`).join("") : "";
   const price = local(c, asset, c.unit), lo = conv(it.lo52), hi = conv(it.hi52);
-  const range = price != null && lo != null && hi != null ? `<div class="k" style="margin-top:12px">${t(lang, "range52")}</div>${rangeBar(price, lo, hi)}<div class="row"><span class="n">${fmt(lang, lo)}</span><span class="n">${fmt(lang, hi)}</span></div>` : "";
-  const ext = it.ath != null && it.atl != null && conv(it.ath) != null ? `<div class="row"><span>${t(lang, "ath")}${it.athDay ? ` · ${it.athDay}` : ""}</span><b class="n">${fmt(lang, conv(it.ath))}</b></div><div class="row"><span>${t(lang, "atl")}${it.atlDay ? ` · ${it.atlDay}` : ""}</span><b class="n">${fmt(lang, conv(it.atl))}</b></div>` : "";
+  const qual = hasFx(asset) ? ` · ${country.cur} ${t(lang, "per", { u: unitLabel(lang, c.unit) })}` : ` · ${t(lang, "u_point")}`;
+  const range = price != null && lo != null && hi != null ? `<div class="k" style="margin-top:12px">${t(lang, "range52")}${qual}</div>${rangeBar(price, lo, hi)}<div class="row"><span class="n">${fmt(lang, lo)}</span><span class="n">${fmt(lang, hi)}</span></div>` : "";
+  const ext = it.ath != null && it.atl != null && conv(it.ath) != null ? `<div class="row"><span>${t(lang, "ath")}${qual}${it.athDay ? ` · ${it.athDay}` : ""}</span><b class="n">${fmt(lang, conv(it.ath))}</b></div><div class="row"><span>${t(lang, "atl")}${qual}${it.atlDay ? ` · ${it.atlDay}` : ""}</span><b class="n">${fmt(lang, conv(it.atl))}</b></div>` : "";
   const since = it.since ? `<div class="k small">${t(lang, "since", { d: it.since })} ${t(lang, "history_note")}</div>` : "";
   return `<h2>${t(lang, "perf_title")}</h2>${rows}${range}${ext}${since}`;
 }
