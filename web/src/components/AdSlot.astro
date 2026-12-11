@@ -1,9 +1,13 @@
 ---
-import { ADSENSE_CLIENT, AD_SLOTS, type AdSlotName } from "../lib/ads";
+import { ADSENSE_CLIENT, AD_SLOTS, adsSupported, type AdSlotName } from "../lib/ads";
 
-interface Props { name: AdSlotName }
-const { name } = Astro.props;
-const slot = AD_SLOTS[name];
+// lang is required and fails closed: Google ad code must not render on
+// pages whose primary language AdSense does not support (lib/ads.ts).
+// Styling lives in styles/global.css (.adslot) — the old scoped <style>
+// here never reached adSlotHtml() markup or rail/side contexts.
+interface Props { name: AdSlotName; lang: string }
+const { name, lang } = Astro.props;
+const slot = adsSupported(lang) ? AD_SLOTS[name] : "";
 ---
 {slot && (
   <div class="adslot" role="complementary" aria-label="Advertisement">
@@ -11,6 +15,3 @@ const slot = AD_SLOTS[name];
     <script is:inline>(adsbygoogle = window.adsbygoogle || []).push({});</script>
   </div>
 )}
-<style>
-  .adslot { margin: 14px 0; text-align: center; min-height: 90px; }
-</style>

@@ -532,3 +532,33 @@ html.rp-app #rp-splash{position:fixed;inset:0;z-index:2000;background:linear-gra
 .chartbox #ranges{flex-wrap:nowrap}
 .chartbox #ranges button{flex:1 1 0;min-width:0;padding-inline:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
+
+/* AdSense manual units (2026-12-11): global .adslot — the component-scoped
+   style in AdSlot.astro never applied to adSlotHtml() string markup.
+   Empty/unconfigured units render no markup at all, so nothing here can
+   reserve space for an ad that does not exist. */
+.adslot{margin:14px 0;text-align:center;min-height:90px;overflow:hidden}
+.adslot ins{display:block;max-width:100%}
+.side .adslot{margin:0}
+/* Sidebar ad rail: one long asset-page stack (.railmain) beside a sticky
+   300px rail on desktop. Logical/grid placement only, so RTL mirrors the
+   rail to the inline-end side automatically. The :has() guard collapses
+   the rail column entirely while the rail unit is unconfigured or the
+   page language is not AdSense-supported (no .adslot in the aside), so
+   the stack keeps the full row width and no empty gutter appears. */
+.railwrap{display:contents}
+.railwrap .railmain{display:contents}
+.withrail{display:grid;gap:14px;min-width:0}
+.withrail .railmain{display:grid;gap:14px;min-width:0;align-content:start}
+.adrail{min-width:0}
+.adrail:not(:has(.adslot)){display:none}
+.adrail .adslot{margin:0}
+@media(min-width:1200px){
+.withrail:has(>.adrail .adslot){grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.withrail .adrail{position:sticky;top:84px;width:300px}
+.withrail .adrail .adslot{min-height:250px}
+/* compressed tables/cards in the narrowed rail context */
+.withrail .card{padding:18px 20px}
+.withrail td{padding:8px 5px}
+.withrail table thead th{padding:8px 5px}
+}

@@ -74,6 +74,10 @@ const tailNotices = ["palm-oil", "urea", "dap"].map((slug) => { const notice = a
 // floors) as one citable list; crops without a catalogue asset page are
 // only reachable here.
 const noticeRows = noticesForCountry(country.code).map(({ slug, notice: n }) => ({ slug, label: lang === "ar" && n.labelAr ? n.labelAr : n.label, price: `${n.valueMax != null && n.valueMax !== n.value ? `${n.value}–${n.valueMax}` : n.value} ${n.cur} / ${n.unit.startsWith("bag") ? `${n.kgPerUnit} kg bag` : n.unit.startsWith("bushel") ? "bushel" : n.unit}`, season: n.season, src: n.src, date: n.date }));
+{
+  const seenFaq = new Set<string>();
+  for (let i = 0; i < faq.length; i++) { const k = faq[i][0].trim().toLowerCase().replace(/\s+/g, " "); if (!k || seenFaq.has(k)) { faq.splice(i, 1); i--; } else seenFaq.add(k); }
+}
 const siteRoot = (Astro.site?.toString() ?? "").replace(/\/$/, "");
 const pageUrl = siteRoot + url(lang, country.code, "costs");
 // dateModified must be a full ISO day (YYYY-MM-DD): electricity "period"
@@ -96,7 +100,7 @@ const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: ti
   <main class="m">
     <section class="card prose"><h1>{title}</h1><p>{description}</p></section>
     {rows.length > 0 && <section class="card" id="fuel"><h2>{t(lang, "cs_fuel_h", { country: name })}</h2>
-      <div class="tbl"><table><tbody>{rows.map((r) => <tr id={r.id}><td>{r.label}<div class="k small">{r.src} · {r.date}</div></td><td class="n">{r.value} <span class="k">{r.unit}</span></td><td class="n k">{r.sub}</td></tr>)}</tbody></table></div>
+      <div class="tbl"><table><tbody>{rows.map((r) => <tr id={r.id}><td>{r.label}</td><td class="n">{r.value} <span class="k">{r.unit}</span></td><td class="n k">{r.sub}</td></tr>)}</tbody></table></div>
       {rows.map((r) => <p id={`${r.id}-price`}>{r.line}</p>)}
       <div class="k small">{t(lang, "costs_asof", { date: c.fuel!.date })} · {t(lang, "costs_source", { src: c.fuel!.src })}</div></section>}
     {c.electricity && <section class="card"><h2>{t(lang, "elec_h")}</h2>
