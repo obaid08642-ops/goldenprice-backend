@@ -95,6 +95,24 @@ for (const dir of ["script-src", "frame-src"]) {
   if (!seg.includes("https://bauval.org")) bad(`CSP ${dir} missing Adsterra tag host`);
 }
 
+// Ownership-verification metas (owner screenshots 2026-12-11) must stay
+// in BOTH Base.astro and the root index.astro (networks check the root
+// page, which does not use Base), and no bundled intrusive loader
+// (Adcash Autotag aclib/runAutoTag, HilltopAds MultiTag) may ever be
+// pasted into a template — manual banner/native zones only.
+const VERIFY_METAS = [
+  '<meta name="clckd" content="60e0622655c1b0e69437a8ccbceceb6e" />',
+  '<meta name="b865b8ec38dfb7d76043f18cbe11c772ce4e7660" content="b865b8ec38dfb7d76043f18cbe11c772ce4e7660" />',
+];
+for (const file of ["src/layouts/Base.astro", "src/pages/index.astro"]) {
+  if (!existsSync(new URL(file, root))) continue;
+  const src = read(file);
+  for (const meta of VERIFY_METAS)
+    if (!src.includes(meta)) bad(`${file}: missing ownership-verification meta ${meta.slice(0, 40)}...`);
+  for (const banned of ["aclib", "runAutoTag", "acscdn.com", "runMultiTag"])
+    if (src.includes(banned)) bad(`${file}: banned bundled loader "${banned}" (manual zones only)`);
+}
+
 // Density: templates that exist in this tree (full tree in CI).
 const TEMPLATES = [
   ["src/components/AssetPage.astro", 7],
