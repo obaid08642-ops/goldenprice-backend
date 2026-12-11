@@ -19,7 +19,7 @@ export const AD_SLOTS = {
   // Asset/home hero aside, under the sidebar estimate/karat cards.
   // Owner creates a unit named "Side" and pastes its id here.
   side: "",
-  // Desktop sticky rail beside the long asset-page data stack (>=1200px;
+  // Desktop sticky rail beside the long asset-page data stack (>=1024px;
   // in-flow below that). Owner creates a unit named "Rail".
   rail: "",
   // Asset pages: between the stats/about data block and the alert form.
