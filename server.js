@@ -2041,7 +2041,7 @@ app.post("/api/admin/telegram-video", async (req, res) => {
     const inserted = await dbSql`INSERT INTO video_posts (channel, message_id, url, mp4, poster, sha) VALUES (${process.env.TELEGRAM_CHANNEL_ID || ""}, ${sent.messageId}, ${url}, ${buf}, ${posterBuf}, ${sha}) RETURNING at`;
     // Bound storage: only the newest row keeps file bytes.
     await dbSql`UPDATE video_posts SET mp4 = NULL, poster = NULL WHERE mp4 IS NOT NULL AND at < (SELECT MAX(at) FROM video_posts)`;
-    videoLatestCache.invalidate();
+    videoLatestCache.invalidate(); videoBytesCache.clear();
     res.json({ ok: true, url, videoUrl: `/api/video/latest.mp4?v=${sha}`, ...videoPublishFields(inserted[0]?.at) });
   } catch (e) {
     if (e && e.status === 413) return res.status(413).json({ ok: false, error: "file too large" });
@@ -2078,16 +2078,29 @@ app.get("/api/video/latest", async (req, res) => {
 // Direct MP4/poster serving for the native site player. Versioned URL
 // (?v=<sha>) + immutable caching: Cloudflare edge absorbs viewer traffic;
 // Render only fills the cache. Range support for seek/resume.
+// In-memory bytes cache: the MP4 (~1.7 MB) lives in Neon as BYTEA, and
+// every origin fill / Range request used to pull the whole file out of
+// the database again — public network transfer is metered on exactly
+// that. Pull once per sha per process; serve Range/304 from memory.
+// Invalidated wherever videoLatestCache is (publish + backfill).
+const videoBytesCache = new Map(); // kind -> { sha, data }
 async function serveLatestVideoFile(req, res, kind) {
   if (!dbSql) return res.status(404).json({ error: "no video" });
   try {
     await ensureVideoPosts();
-    const rows = kind === "poster"
-      ? await dbSql`SELECT poster AS data, sha FROM video_posts WHERE poster IS NOT NULL ORDER BY at DESC LIMIT 1`
-      : await dbSql`SELECT mp4 AS data, sha FROM video_posts WHERE mp4 IS NOT NULL ORDER BY at DESC LIMIT 1`;
-    if (!rows.length || !rows[0].data) return res.status(404).json({ error: "no video" });
-    const data = Buffer.isBuffer(rows[0].data) ? rows[0].data : Buffer.from(rows[0].data);
-    const etag = `"${rows[0].sha || data.length}-${kind}"`;
+    const latest = await videoLatestCache.get().catch(() => null);
+    const wantSha = latest?.videoUrl?.split("v=")[1] || "";
+    let entry = videoBytesCache.get(kind);
+    if (!entry || (wantSha && entry.sha !== wantSha)) {
+      const rows = kind === "poster"
+        ? await dbSql`SELECT poster AS data, sha FROM video_posts WHERE poster IS NOT NULL ORDER BY at DESC LIMIT 1`
+        : await dbSql`SELECT mp4 AS data, sha FROM video_posts WHERE mp4 IS NOT NULL ORDER BY at DESC LIMIT 1`;
+      if (!rows.length || !rows[0].data) return res.status(404).json({ error: "no video" });
+      entry = { sha: rows[0].sha || "", data: Buffer.isBuffer(rows[0].data) ? rows[0].data : Buffer.from(rows[0].data) };
+      videoBytesCache.set(kind, entry);
+    }
+    const data = entry.data;
+    const etag = `"${entry.sha || data.length}-${kind}"`;
     res.setHeader("Content-Type", kind === "poster" ? "image/jpeg" : "video/mp4");
     res.setHeader("Cache-Control", "public, max-age=86400, s-maxage=604800, immutable");
     res.setHeader("ETag", etag);
@@ -2125,7 +2138,7 @@ app.post("/api/admin/video-file", async (req, res) => {
     const sha = crypto.createHash("sha256").update(part.buf).digest("hex").slice(0, 16);
     const rows = await dbSql`UPDATE video_posts SET mp4 = ${part.buf}, poster = ${posterBuf}, sha = ${sha} WHERE at = (SELECT MAX(at) FROM video_posts) RETURNING url, at`;
     if (!rows.length) return res.status(404).json({ ok: false, error: "no video row to backfill" });
-    videoLatestCache.invalidate();
+    videoLatestCache.invalidate(); videoBytesCache.clear();
     res.json({ ok: true, url: rows[0].url, videoUrl: `/api/video/latest.mp4?v=${sha}`, ...videoPublishFields(rows[0].at) });
   } catch (e) { console.error("video-file error", e.message || e); res.status(500).json({ ok: false, error: "failed" }); }
 });
