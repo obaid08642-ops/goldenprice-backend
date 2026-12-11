@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "radarprice"
+version = "0.1.0"
+description = "Client for the Radar Price API — live gold, metals, energy, agriculture, crypto, FX and stock prices, per-country local prices and verified local fuel prices. Free tier."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Radar Price", email = "support@radarprice.org" }]
+requires-python = ">=3.9"
+keywords = ["gold price", "silver", "commodities", "crypto", "forex", "fuel prices", "api"]
+classifiers = ["License :: OSI Approved :: MIT License", "Programming Language :: Python :: 3", "Topic :: Office/Business :: Financial"]
+
+[project.urls]
+Homepage = "https://radarprice.org/en/developers/"
+
+[tool.setuptools.packages.find]
+where = ["src"]
