@@ -52,6 +52,11 @@
 //     and pass the same USD plausibility bounds, with floor_exception
 //     required for sub-floor administered tiers. Existing rows without
 //     tiers are untouched.
+//  8) Native-digit quote matching: a verbatim quote printed in Khmer
+//     (U+17E0-17E9), Arabic-Indic (U+0660-0669) or Eastern Arabic-Indic
+//     (U+06F0-06F9) digits evidences the stored value when the digits,
+//     transliterated 1:1 to Latin, match exactly (Cambodia's Ministry of
+//     Commerce notice prints ៤០០០ / ៤៥៥០). No digit is added or altered.
 import fs from "node:fs";
 const BLOCK = /globalpetrolprices|numbeo|zahabprice|goodreturns|statista|tradingeconomics|wikipedia|quora|reddit/i;
 const TIER_LABELS = ["quota_first", "quota_second", "unrestricted", "subsidised", "international", "super_premium"];
@@ -64,7 +69,8 @@ const errs = []; const now = Date.now();
 const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 // space-thousands forms (allowance 4 above): exact digits, space/NBSP/narrow-NBSP grouping only
 const spaceForms = (v) => { const [i, d] = String(v).split("."); if (i.length < 4) return []; const g = i.replace(/\B(?=(\d{3})+(?!\d))/g, " "); return [" ", "\u00a0", "\u202f"].flatMap((sp) => { const b = g.replaceAll(" ", sp); return d ? [`${b}.${d}`, `${b},${d}`] : [b, `${b},0`, `${b}.0`]; }); };
-const numIn = (q, v) => { const f = [String(v), Number(v).toFixed(1), Number(v).toFixed(2), Number(v).toFixed(3), Number(v).toLocaleString("en"), String(v).replace(".", ",")]; if (v >= 1000) f.push(v.toLocaleString("de-DE"), v.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })); return f.some((x) => q.includes(x)) || spaceForms(v).some((x) => new RegExp(`(^|[^0-9])${escRe(x)}(?![0-9]|[.,][0-9])`).test(q)); };
+const normDigits = (q) => q.replace(/[\u17e0-\u17e9\u0660-\u0669\u06f0-\u06f9]/g, (c) => String(c.codePointAt(0) % 16 % 10));
+const numIn = (q0, v) => { const q = normDigits(q0); const f = [String(v), Number(v).toFixed(1), Number(v).toFixed(2), Number(v).toFixed(3), Number(v).toLocaleString("en"), String(v).replace(".", ",")]; if (v >= 1000) f.push(v.toLocaleString("de-DE"), v.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })); return f.some((x) => q.includes(x)) || spaceForms(v).some((x) => new RegExp(`(^|[^0-9])${escRe(x)}(?![0-9]|[.,][0-9])`).test(q)); };
 // denomination evidence (allowance 1 above): the printed subunit figure must be a standalone number
 // in the quote, accompanied by the subunit name for the row's currency
 const SUBUNIT_WORD = { KWD: ["fils"], JOD: ["fils", "فلس"], OMR: ["baisa", "bzs"], BHD: ["fils"], TND: ["millimes"], BMD: ["cents?", "¢"], SBD: ["cents?"], EGP: ["piastres?", "قرش"], SAR: ["halalas?", "هللة"], AED: ["fils"], QAR: ["dirhams?"], MAD: ["centimes?"], ZAR: ["cents?", "c\\b"], DZD: ["centimes?", "cDA"], GBP: ["pence"], GHS: ["GHp"] };
