@@ -29,6 +29,8 @@ const headers = read("public/_headers");
 
 if (!/export const ADSTERRA_ENABLED = true;/.test(ads))
   bad("ADSTERRA_ENABLED is not true (owner activation 2026-12-11)");
+if (!/export const ADCASH_ENABLED = true;/.test(ads))
+  bad("ADCASH_ENABLED is not true (owner Display zones 2026-12-11)");
 if (!/export const MAX_NETWORKS_PER_PAGE = [123];/.test(ads))
   bad("MAX_NETWORKS_PER_PAGE must be 1-3");
 
@@ -44,18 +46,31 @@ const EXPECTED = ["adsense", "adsterra", "infolinks", "hilltopads",
 if (entries.map((e) => e.name).join() !== EXPECTED.join())
   bad(`registry networks ${entries.map((e) => e.name)} != ${EXPECTED}`);
 const APPROVED_SIZES = new Set(["160x300", "160x600", "300x250", "320x50",
-  "468x60", "728x90", "native", "responsive", "intext"]);
+  "468x60", "728x90", "250x250", "native", "responsive", "intext"]);
 for (const e of entries) {
   for (const sz of [...e.sizes.matchAll(/"([^"]+)"/g)].map((x) => x[1]))
     if (!APPROVED_SIZES.has(sz)) bad(`${e.name}: unapproved size/format "${sz}"`);
   // Only networks with real owner codes may be enabled+configured.
-  if (!["adsense", "adsterra"].includes(e.name) &&
+  if (!["adsense", "adsterra", "adcash"].includes(e.name) &&
       (e.configured || e.enabled !== "false" || e.weight !== 0))
     bad(`${e.name}: enabled/configured/weighted without owner codes`);
 }
 const adsterra = entries.find((e) => e.name === "adsterra");
 if (adsterra && adsterra.enabled !== "ADSTERRA_ENABLED")
   bad("adsterra kill switch must be ADSTERRA_ENABLED");
+const adcash = entries.find((e) => e.name === "adcash");
+if (adcash && adcash.enabled !== "ADCASH_ENABLED")
+  bad("adcash kill switch must be ADCASH_ENABLED");
+if (adcash && adcash.slots.includes('"rail"'))
+  bad("adcash has no skyscraper zone; rail must stay out of its slots");
+// Adcash: exactly the three owner Display zones, runBanner only.
+for (const zone of ['"300x250": { width: 300, height: 250, zoneId: "12549694" }',
+    '"728x90": { width: 728, height: 90, zoneId: "12549702" }',
+    '"250x250": { width: 250, height: 250, zoneId: "12549710" }'])
+  if (!ads.includes(zone)) bad(`adcash zone missing/changed: ${zone}`);
+if (!ads.includes("aclib.runBanner")) bad("adcash loader lost runBanner");
+if (/runAutoTag/i.test(ads.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "")))
+  bad("ads.ts: banned Adcash auto-tag call");
 
 // Banned formats as behaviour (comments documenting the ban are fine:
 // strip // and /* */ comments before scanning code).
@@ -93,13 +108,14 @@ const csp = headers.split("\n").find((l) => l.includes("Content-Security-Policy"
 for (const dir of ["script-src", "frame-src"]) {
   const seg = csp.split(";").find((x) => x.trim().startsWith(dir)) || "";
   if (!seg.includes("https://bauval.org")) bad(`CSP ${dir} missing Adsterra tag host`);
+  if (!seg.includes("https://acscdn.com")) bad(`CSP ${dir} missing Adcash lib host`);
 }
 
 // Ownership-verification metas (owner screenshots 2026-12-11) must stay
 // in BOTH Base.astro and the root index.astro (networks check the root
 // page, which does not use Base), and no bundled intrusive loader
-// (Adcash Autotag aclib/runAutoTag, HilltopAds MultiTag) may ever be
-// pasted into a template — manual banner/native zones only.
+// (Adcash Autotag runAutoTag, HilltopAds MultiTag) may ever be pasted
+// into a template — Adcash runs only via lib/ads.ts runBanner zones.
 const VERIFY_METAS = [
   '<meta name="clckd" content="60e0622655c1b0e69437a8ccbceceb6e" />',
   '<meta name="b865b8ec38dfb7d76043f18cbe11c772ce4e7660" content="b865b8ec38dfb7d76043f18cbe11c772ce4e7660" />',

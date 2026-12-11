@@ -83,6 +83,7 @@ export const adSlotHtml = (
   if (net === "adsense")
     return `<div class="adslot" data-ad-network="adsense" data-ad-slot-name="${name}" role="complementary" aria-label="Advertisement"><span class="adlabel">${adLabel(lang)}</span><ins class="adsbygoogle" style="display:block" data-ad-client="${ADSENSE_CLIENT}" data-ad-slot="${AD_SLOTS[name]}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>`;
   if (net === "adsterra") return adsterraSlotHtml(name, lang);
+  if (net === "adcash") return adcashSlotHtml(name, lang);
   return "";
 };
 
@@ -113,6 +114,8 @@ export const adSlotHtml = (
 export const ADSTERRA_ENABLED = true;
 export const ADSTERRA_PUBLISHER_ID = "6271819";
 export const ADSTERRA_TAG_HOST = "https://bauval.org";
+/** Adcash library URL (defined here: interpolated into AD_LOADER_JS). */
+export const ADCASH_LIB_URL = "https://acscdn.com/script/aclib.js";
 
 export const ADSTERRA_BANNERS = {
   "160x300": { width: 160, height: 300, key: "0272326d1bb0dd62b9e50c8845a31e8e" },
@@ -169,14 +172,69 @@ export const adsterraSlotHtml = (name: AdSlotName, lang?: string | null): string
   return `<div class="adslot" data-ad-network="adsterra" data-ad-slot-name="${name}" data-ad-sizes="${sizes}"${pick} style="${style}" role="complementary" aria-label="Advertisement">${label}</div><script>${AD_LOADER_JS}</script>`;
 };
 
-/** One tiny loader for every Adsterra slot on the page (guarded, so the
+/** One tiny loader for every Adsterra/Adcash slot on the page (guarded, so the
     repeated <script> AdSlot emits per slot runs once). It waits until a
     slot nears the viewport, then fills slots strictly one at a time:
     Adsterra banners read the global `atOptions`, so parallel injection
     would cross-wire sizes/keys. Never runs inside the Capacitor app
     shell (web ad tags do not belong in the store apps; CSS also hides
     .adslot there). No pop/push/social formats exist in this loader. */
-export const AD_LOADER_JS = `(function(){if(window.__rpAds)return;window.__rpAds=1;function fill(el,done){var nat=el.getAttribute("data-ad-native");if(nat){var n=document.createElement("script");n.async=true;n.setAttribute("data-cfasync","false");n.src=nat;el.appendChild(n);done();return}var opts=el.getAttribute("data-ad-sizes").split(",").map(function(p){var a=p.split(":"),d=a[0].split("x");return{w:+d[0],h:+d[1],k:a[1]}});var pick=opts[opts.length-1];if(el.getAttribute("data-ad-pick")==="viewport"){pick=window.innerWidth>=1024?opts[0]:pick}else{var avail=el.clientWidth-22;for(var j=0;j<opts.length;j++)if(opts[j].w<=avail){pick=opts[j];break}}window.atOptions={key:pick.k,format:"iframe",height:pick.h,width:pick.w,params:{}};var s=document.createElement("script");s.setAttribute("data-cfasync","false");s.src="${ADSTERRA_TAG_HOST}/22/"+pick.k;var called=false;function fin(){if(!called){called=true;done()}}s.onload=s.onerror=fin;setTimeout(fin,3500);el.appendChild(s)}function run(){if(window.Capacitor)return;var els=[].slice.call(document.querySelectorAll('.adslot[data-ad-network="adsterra"]:not([data-ad-done])'));var queue=[],busy=false;function pump(){if(busy||!queue.length)return;busy=true;var el=queue.shift();el.setAttribute("data-ad-done","1");fill(el,function(){busy=false;pump()})}function enqueue(el){queue.push(el);pump()}if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);enqueue(e.target)}})},{rootMargin:"600px"});els.forEach(function(el){io.observe(el)})}else els.forEach(enqueue)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run()})();`;
+export const AD_LOADER_JS = `(function(){if(window.__rpAds)return;window.__rpAds=1;var aclibReady=null;function fillCash(el,done){var opts=el.getAttribute("data-adcash-sizes").split(",").map(function(p){var a=p.split(":"),d=a[0].split("x");return{w:+d[0],h:+d[1],z:a[1]}});var pick=opts[opts.length-1];var avail=el.clientWidth-22;for(var j=0;j<opts.length;j++)if(opts[j].w<=avail){pick=opts[j];break}function run(){var s=document.createElement("script");s.type="text/javascript";s.text="aclib.runBanner({zoneId:'"+pick.z+"'});";el.appendChild(s);done()}if(window.aclib){run();return}if(!aclibReady){aclibReady=new Promise(function(res){var l=document.createElement("script");l.id="aclib";l.type="text/javascript";l.src="${ADCASH_LIB_URL}";l.onload=l.onerror=function(){res()};document.head.appendChild(l);setTimeout(res,3500)})}aclibReady.then(run)}function fill(el,done){if(el.getAttribute("data-ad-network")==="adcash"){fillCash(el,done);return}var nat=el.getAttribute("data-ad-native");if(nat){var n=document.createElement("script");n.async=true;n.setAttribute("data-cfasync","false");n.src=nat;el.appendChild(n);done();return}var opts=el.getAttribute("data-ad-sizes").split(",").map(function(p){var a=p.split(":"),d=a[0].split("x");return{w:+d[0],h:+d[1],k:a[1]}});var pick=opts[opts.length-1];if(el.getAttribute("data-ad-pick")==="viewport"){pick=window.innerWidth>=1024?opts[0]:pick}else{var avail=el.clientWidth-22;for(var j=0;j<opts.length;j++)if(opts[j].w<=avail){pick=opts[j];break}}window.atOptions={key:pick.k,format:"iframe",height:pick.h,width:pick.w,params:{}};var s=document.createElement("script");s.setAttribute("data-cfasync","false");s.src="${ADSTERRA_TAG_HOST}/22/"+pick.k;var called=false;function fin(){if(!called){called=true;done()}}s.onload=s.onerror=fin;setTimeout(fin,3500);el.appendChild(s)}function run(){if(window.Capacitor)return;var els=[].slice.call(document.querySelectorAll('.adslot[data-ad-network="adsterra"]:not([data-ad-done]),.adslot[data-ad-network="adcash"]:not([data-ad-done])'));var queue=[],busy=false;function pump(){if(busy||!queue.length)return;busy=true;var el=queue.shift();el.setAttribute("data-ad-done","1");fill(el,function(){busy=false;pump()})}function enqueue(el){queue.push(el);pump()}if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);enqueue(e.target)}})},{rootMargin:"600px"});els.forEach(function(el){io.observe(el)})}else els.forEach(enqueue)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run()})();`;
+
+// ---------------------------------------------------------------------------
+// Adcash (owner account, Website ID 1678328) — ACTIVE, Display zones only.
+//
+// Owner created manual Display zones 2026-12-11 (screenshots): 300x250,
+// 728x90 and 250x250 (the square instead of a 320x50 mobile strip).
+// The bundled Autotag zone the dashboard first offered was refused and
+// must stay deleted/disabled: it rotates pop/interstitial/in-page-push/
+// video-slider formats, all banned here. Only aclib.runBanner() for the
+// three zone ids below may ever run; check-ads.mjs fails the build on
+// any auto-tag call. OWNER PRE-CHECKS: confirm adult/sexual categories
+// are excluded on every zone (written support reply), delete/disable
+// the Autotag zone in the panel, monitor creatives daily at first; any
+// pop/sexual/misleading creative = flip ADCASH_ENABLED to false at once.
+// CSP (report-only): acscdn.com allowed in script-src/frame-src/
+// connect-src. Full notes: docs/AD-NETWORKS.md
+export const ADCASH_ENABLED = true;
+export const ADCASH_WEBSITE_ID = "1678328";
+
+export const ADCASH_ZONES = {
+  "300x250": { width: 300, height: 250, zoneId: "12549694" },
+  "728x90": { width: 728, height: 90, zoneId: "12549702" },
+  "250x250": { width: 250, height: 250, zoneId: "12549710" },
+} as const;
+
+export type AdcashZoneSize = keyof typeof ADCASH_ZONES;
+
+/** Adcash slot plan: candidate sizes per slot, best first; the loader
+    measures the slot width and picks the largest that fits (728x90 in
+    wide contexts, the 300x250/250x250 squares in the compressed column
+    and on mobile). No skyscraper/native zone exists yet, so rail and
+    bottom stay Adsterra/native territory. Reserved heights match
+    AD_SLOT_PLAN so rotation never shifts layout. */
+export const ADCASH_SLOT_PLAN: Partial<
+  Record<AdSlotName, { sizes: AdcashZoneSize[]; reserveD: number; reserveM: number }>
+> = {
+  side: { sizes: ["300x250", "250x250"], reserveD: 250, reserveM: 250 },
+  afterData: { sizes: ["300x250", "250x250"], reserveD: 60, reserveM: 250 },
+  mid: { sizes: ["728x90", "300x250", "250x250"], reserveD: 90, reserveM: 250 },
+  listing: { sizes: ["728x90", "300x250", "250x250"], reserveD: 60, reserveM: 250 },
+};
+
+/** Markup for one Adcash slot; the shared loader (AD_LOADER_JS) loads
+    aclib once and injects the runBanner call inside this div, exactly
+    the structure Adcash documents. "" while disabled/unplanned. */
+export const adcashSlotHtml = (name: AdSlotName, lang?: string | null): string => {
+  if (!ADCASH_ENABLED) return "";
+  const plan = ADCASH_SLOT_PLAN[name];
+  if (!plan) return "";
+  const style = `--adh:${plan.reserveD}px;--adhm:${plan.reserveM}px`;
+  const sizes = plan.sizes
+    .map((sz) => `${sz}:${ADCASH_ZONES[sz].zoneId}`)
+    .join(",");
+  return `<div class="adslot" data-ad-network="adcash" data-ad-slot-name="${name}" data-adcash-sizes="${sizes}" style="${style}" role="complementary" aria-label="Advertisement"><span class="adlabel">${adLabel(lang)}</span></div><script>${AD_LOADER_JS}</script>`;
+};
 
 // ---------------------------------------------------------------------------
 // Rotation registry — every approved network plugs in by config only.
@@ -223,14 +281,15 @@ export const AD_NETWORKS: AdNetworkConfig[] = [
     slots: ["side", "rail", "afterData", "mid", "listing", "bottom"],
     sizes: ["160x300", "160x600", "300x250", "320x50", "468x60", "728x90", "native"], weight: 25 },
   // Awaiting owner codes — config-only plug-in points, never invented ids.
+  // (Adcash plugged in 2026-12-11 from owner zone screenshots, below.)
   { name: "infolinks", enabled: false, configured: false,
     slots: [], sizes: ["intext"], weight: 0 },
   { name: "hilltopads", enabled: false, configured: false,
     slots: ["rail", "bottom"], sizes: ["300x250", "160x600", "728x90", "320x50"], weight: 0 },
   { name: "clickadu", enabled: false, configured: false,
     slots: ["rail", "mid"], sizes: ["300x250", "468x60", "320x50"], weight: 0 },
-  { name: "adcash", enabled: false, configured: false,
-    slots: ["rail", "mid"], sizes: ["300x250", "468x60", "320x50"], weight: 0 },
+  { name: "adcash", enabled: ADCASH_ENABLED, configured: true,
+    slots: ["side", "afterData", "mid", "listing"], sizes: ["300x250", "728x90", "250x250"], weight: 25 },
   { name: "revcontent", enabled: false, configured: false,
     slots: ["bottom"], sizes: ["native"], weight: 0 },
   { name: "coinzilla", enabled: false, configured: false,
@@ -277,7 +336,7 @@ export const pageNetworks = (pageKey: string): AdNetworkName[] =>
 
 /** Which network fills one slot on one page, or null (slot collapses).
     AdSense additionally requires a pasted unit id for the slot and an
-    AdSense-supported page language; Adsterra has no language gate, so
+    AdSense-supported page language; Adsterra/Adcash have no language gate, so
     the 48 unsupported languages still monetize through rotation. */
 export const pickNetwork = (
   slot: AdSlotName,
