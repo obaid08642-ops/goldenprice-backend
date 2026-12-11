@@ -200,6 +200,12 @@ th{font-size:12px;color:var(--mut);font-weight:600;padding:8px 6px;text-align:st
    used to be the sole carriers of it (the ptbl class is now redundant). */
 table thead th{background:var(--thbg);color:var(--thfg);font-size:12.5px;font-weight:600;padding:10px 6px;border-bottom:3px solid var(--acc)}
 td{padding:11px 6px;border-bottom:1px solid var(--line);font-size:14px;font-weight:500}
+/* clear column separators + quiet zebra (owner 2026-12-12: compressed
+   tables read as loose floating numbers with no column structure).
+   Logical border mirrors in RTL; hover below still wins on its row. */
+td+td,th+th{border-inline-start:1px solid var(--line)}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--accbg) 38%,transparent)}
+td.n{white-space:nowrap}
 tr:last-child td{border:0}
 tbody tr:hover td{background:color-mix(in srgb,var(--lime) 7%,transparent)}
 tr.adrow td{padding:6px}
@@ -543,7 +549,13 @@ html.rp-app #rp-splash{position:fixed;inset:0;z-index:2000;background:linear-gra
    from AD_SLOT_PLAN in lib/ads.ts; +37px = label row, padding, borders)
    so a filling creative never shifts layout. The visible label keeps
    every unit honestly marked as advertising in both directions. */
-.adslot{position:relative;margin:14px 0;text-align:center;min-height:calc(var(--adh,90px) + 37px);overflow:hidden;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:var(--r);padding:26px 10px 10px;box-sizing:border-box}
+/* Frame hugs the creative (owner 2026-12-12: full-column frames around
+   a 468px banner left ~200px of empty frame each side and read broken):
+   --adw (inline from lib/ads.ts) is the picked banner width + 2px of
+   border, so the loader measures exactly the size it will inject.
+   No --adw (AdSense responsive, native bottom) = full column width. */
+.adslot{position:relative;width:min(100%,var(--adw,100%));margin:14px auto;text-align:center;min-height:calc(var(--adh,90px) + 37px);overflow:hidden;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:var(--r);padding:26px 0 10px;box-sizing:border-box}
+.adslot[data-ad-empty="1"]{display:none}
 .adslot .adlabel{position:absolute;top:6px;inset-inline-start:12px;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 .adslot ins{display:block;max-width:100%;margin-inline:auto}
 .adslot iframe{display:block;max-width:100%;margin-inline:auto;border:0}
@@ -552,52 +564,60 @@ html.rp-app #rp-splash{position:fixed;inset:0;z-index:2000;background:linear-gra
    guards); hide the frames and give the rail column back to content */
 html.rp-app .adslot{display:none}
 html.rp-app .adrail{display:none!important}
-html.rp-app .withrail{grid-template-columns:minmax(0,1fr)!important}
-.side .adslot{margin:0}
-/* Desktop asset-page layout (owner complaint 2026-12-11: tables stretched
-   the full 1240px row and the empty desktop space carried no ad slots).
-   Root cause was twofold: the rail only engaged at >=1200px as a narrow
-   300px column (tables still ~900px wide), and it stopped before the
-   currencies/markets tables. Now the whole asset data stack is one
-   .railmain column at ~54% of the row beside a ~46% sticky rail column
-   from 1024px up, so every table (weights, bars, stats, specs, history,
-   currencies, markets) sits at roughly half page width with the rail
-   unit beside it and the afterData/mid/bottom units above/below tables
-   in-flow. Logical/grid placement only, so RTL mirrors the rail to the
-   inline-end side automatically. The :has() guard collapses the rail
-   column entirely while the rail unit is unconfigured or the page
-   language is not AdSense-supported (no .adslot in the aside): the stack
-   then keeps the full row width and no empty gutter or placeholder box
-   appears. Density is unchanged — same manual units, no new placements. */
+html.rp-app .withrail{grid-template-columns:minmax(0,680px)!important}
+.side .adslot{margin-block:0}
+/* Desktop data-column layout (owner complaints 2026-12-11 tables
+   stretched the full 1240px row; 2026-12-12 the compressed tables
+   then looked broken floating inside wide cards). The whole data
+   stack of asset and narrow-table pages is one fixed 680px column
+   beside a 300px sticky rail from 1024px up; see the .withrail rules
+   below. Density is unchanged — same manual units, no new placements,
+   and compression no longer depends on an ad filling. */
 .railwrap{display:contents}
 .railwrap .railmain{display:contents}
 .withrail{display:grid;gap:14px;min-width:0}
 .withrail .railmain{display:grid;gap:14px;min-width:0;align-content:start}
 .adrail{min-width:0}
-.adrail:not(:has(.adslot)){display:none}
-.adrail .adslot{margin:0 auto;max-width:220px}
+.adrail:not(:has(.adslot:not([data-ad-empty="1"]))){display:none}
+.adrail .adslot{margin-block:0}
 @media(min-width:1024px){
-.withrail:has(>.adrail .adslot){grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
-.withrail:has(>.adrail .adslot) .adrail{position:sticky;top:84px}
-.withrail:has(>.adrail .adslot) .adrail .adslot{max-width:220px;margin-inline:auto}
-/* mid inside the compressed column fits 468x60, not the wide-context
-   728x90 its reserve assumes; match the reserve to the context */
-.withrail .railmain .adslot[data-ad-slot-name="mid"]{--adh:60px}
-/* compressed tables/cards in the narrowed rail context: tighter columns
-   so figures stay on one line at half width instead of wrapping */
-.withrail:has(>.adrail .adslot) .card{padding:18px 20px}
-.withrail:has(>.adrail .adslot) td{padding:8px 5px;font-size:13.5px}
-.withrail:has(>.adrail .adslot) th{padding:8px 5px}
-.withrail:has(>.adrail .adslot) table thead th{padding:8px 5px}
-.withrail:has(>.adrail .adslot) td.n,.withrail:has(>.adrail .adslot) th.n{white-space:nowrap}
-.withrail:has(>.adrail .adslot) .as{gap:7px}
-.withrail:has(>.adrail .adslot) .as i{width:26px;height:26px}
-/* paired blocks (stats/about, calculators, currencies/markets) stack at
-   the compressed column width instead of halving again to quarter width */
-.withrail:has(>.adrail .adslot) .two{grid-template-columns:1fr}
+/* Fixed 680px data column (owner 2026-12-12, root-cause fix): the old
+   layout compressed only when a rail slot rendered (1fr+300px = 878px
+   main column) and then floated a 440-480px table centred inside an
+   838px card, so every table card had ~180-200px of dead card on each
+   side, headings sat far from their tables, and stacked tables had
+   ragged widths. Now the data column is 680px whether or not any ad
+   fills (compression never depends on monetisation), tables fill
+   their card edge-to-edge at one consistent width, and the 300px
+   rail sits beside it; the pair centres in the 1200px row. An empty
+   or unconfigured rail collapses without stretching the data column.
+   Logical/grid placement only, so RTL mirrors automatically. */
+.withrail{grid-template-columns:minmax(0,680px);justify-content:center;align-items:start}
+.withrail:has(>.adrail .adslot:not([data-ad-empty="1"])){grid-template-columns:minmax(0,680px) 300px;gap:22px}
+.withrail:has(>.adrail .adslot:not([data-ad-empty="1"])) .adrail{position:sticky;top:84px}
+/* mid/listing inside the 680px column fit 468x60 (Adsterra), not the
+   wide-context 728x90: cap the frame so the loader picks 468 and the
+   reserve matches. Adcash has no 468 zone, so its frame caps to the
+   300x250 square it will actually inject. */
+.withrail .railmain .adslot[data-ad-network="adsterra"][data-ad-slot-name="mid"]{--adw:470px;--adh:60px}
+.withrail .railmain .adslot[data-ad-network="adcash"][data-ad-slot-name="mid"],
+.withrail .railmain .adslot[data-ad-network="adcash"][data-ad-slot-name="listing"]{--adw:302px}
+/* one card/table rhythm in the data column at any ad configuration */
+.withrail .card{padding:18px 20px}
+.withrail td{padding:9px 14px;font-size:13.5px}
+.withrail th{padding:9px 14px}
+.withrail table thead th{padding:10px 14px}
+.withrail .as{gap:7px}
+.withrail .as i{width:26px;height:26px}
+/* paired blocks (stats/about, calculators, currencies/markets) stack
+   at the column width instead of halving again to quarter width */
+.withrail .two{grid-template-columns:1fr}
 /* gold video + weights: keep the portrait player usable beside the
-   already-compressed weights table */
-.withrail:has(>.adrail .adslot) .vidrow:has(>#weights):has(>.vslot:not([hidden])){grid-template-columns:minmax(0,1fr) 180px}
+   weights table */
+.withrail .vidrow:has(>#weights):has(>.vslot:not([hidden])){grid-template-columns:minmax(0,1fr) 170px}
+.withrail .card.prose{max-width:none}
+.withrail .railmain>.adslot{margin-block:0}
+.withrail table.twide{min-width:min(100%,600px)}
 }
 
 /* Space audit, all page types (owner 2026-12-11): the asset rail above
@@ -615,8 +635,8 @@ html.rp-app .withrail{grid-template-columns:minmax(0,1fr)!important}
    - wide boards that genuinely fill the row (home category tiles,
      crypto/currency card grids) stay full width, with mid above and
      bottom below instead of a rail that would halve their columns.
-   The :has() guard in the rail block still collapses the rail column
-   while units are unconfigured, so no empty gutter ever appears. */
+   The data column keeps its fixed width while units are
+   unconfigured, so no empty gutter or stretched table ever appears. */
 .homeintro,.pairintro{display:grid;gap:14px;min-width:0}
 .homeintro>*{min-width:0}.pairintro>*{min-width:0}
 @media(min-width:1024px){
@@ -625,25 +645,23 @@ html.rp-app .withrail{grid-template-columns:minmax(0,1fr)!important}
 .pairintro{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:stretch}
 .pairintro .card.prose{max-width:none}
 .pairintro .fxconv-row>*{flex:1 1 140px;min-width:0}
-/* in-rail prose/faq use the compressed column fully (70ch cap would
-   re-open an empty strip inside the card at half width) */
-.withrail:has(>.adrail .adslot) .card.prose{max-width:none}
-.withrail:has(>.adrail .adslot) .railmain>.adslot{margin:0}
-/* wide tables inside the compressed column scroll in .tbl (existing
-   rule) rather than crushing; keep their readable minimum */
-.withrail:has(>.adrail .adslot) table.twide{min-width:600px}
 }
 
-/* Table compression to content width (owner 2026-12-11: 3-column tables
-   still spanned the full row with huge column gaps — the rail only
-   engages when a slot renders, and table{width:100%} stretched every
-   table to its card even inside the compressed column). Desktop only:
-   ordinary tables now size to their content (480px floor so label/value
-   tables keep readable columns, 100% cap so wide tables fill the card
-   and scroll in .tbl as before), centred in the card; .twide dense
-   tables keep full width. Mobile is untouched: full-width, scroll-safe.
-   Numbers already tabular via .n; RTL mirrors via logical centring. */
+/* Tables at one consistent compressed width (owner 2026-12-12): inside
+   the 680px data column a table fills its card (640px, ~53% of the
+   1200px row, down from the original ~1150px full-row stretch) so
+   card, heading and table share the same edges on every template;
+   numeric columns shrink to their figures (width:1% + nowrap) and
+   group at the inline-end with column separators, instead of the
+   label-to-value void of the old full-width tables or the floating
+   centred island of the 440px rule. Outside the data column (home
+   side card, compare, status) tables cap at the same 640px. .twide
+   dense tables keep their readable minimum and scroll in .tbl.
+   Mobile is untouched apart from separators/zebra: full-width,
+   scroll-safe. RTL mirrors via logical properties throughout. */
 @media(min-width:1024px){
-table:not(.twide){width:auto;min-width:min(100%,480px);max-width:100%;margin-inline:auto}
-.withrail:has(>.adrail .adslot) table:not(.twide){min-width:min(100%,440px)}
+table:not(.twide){width:min(100%,640px);margin-inline:auto}
+.withrail table:not(.twide){width:100%}
+th,td{padding-inline:14px}
+th.n,td.n{width:1%}
 }

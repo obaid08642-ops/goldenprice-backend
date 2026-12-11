@@ -24,6 +24,9 @@ for (const f of ["pages/[lang]/crypto.astro","pages/[lang]/currencies.astro"])
   need(f, ['class="pairintro"','<AdSlot name="mid"','<AdSlot name="bottom"']);
 // AssetPage markers are view-conditional (7 markers, max 5 on any one view)
 need("components/AssetPage.astro", ['class="homeintro"','withrail: view !== "home"','view !== "home" && <aside class="adrail"'], 7);
-need("styles/global.css", [".homeintro:has(>#brief)",".pairintro{grid-template-columns",".withrail:has(>.adrail .adslot)"]);
+need("styles/global.css", [".homeintro:has(>#brief)",".pairintro{grid-template-columns",
+  ".withrail{grid-template-columns:minmax(0,680px)",
+  ".withrail:has(>.adrail .adslot:not([data-ad-empty",
+  ".withrail table:not(.twide){width:100%}"]);
 if (fail) { console.error(`check-space-layout: ${fail} failure(s)`); process.exit(1); }
 console.log("check-space-layout OK");
