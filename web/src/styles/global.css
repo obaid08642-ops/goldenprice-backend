@@ -536,16 +536,27 @@ html.rp-app #rp-splash{position:fixed;inset:0;z-index:2000;background:linear-gra
 /* AdSense manual units (2026-12-11): global .adslot — the component-scoped
    style in AdSlot.astro never applied to adSlotHtml() string markup.
    Empty/unconfigured units render no markup at all, so nothing here can
-   reserve space for an ad that does not exist. */
-.adslot{margin:14px 0;text-align:center;min-height:90px;overflow:hidden}
-.adslot ins{display:block;max-width:100%}
+   reserve space for an ad that does not exist. Filled units get a quiet
+   premium frame (card surface, gold top rule — the table-header accent)
+   so the space reads as a designed slot, never a stray box. */
+.adslot{margin:14px 0;text-align:center;min-height:90px;overflow:hidden;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:var(--r);padding:10px;box-sizing:border-box}
+.adslot ins{display:block;max-width:100%;margin-inline:auto}
 .side .adslot{margin:0}
-/* Sidebar ad rail: one long asset-page stack (.railmain) beside a sticky
-   300px rail on desktop. Logical/grid placement only, so RTL mirrors the
-   rail to the inline-end side automatically. The :has() guard collapses
-   the rail column entirely while the rail unit is unconfigured or the
-   page language is not AdSense-supported (no .adslot in the aside), so
-   the stack keeps the full row width and no empty gutter appears. */
+/* Desktop asset-page layout (owner complaint 2026-12-11: tables stretched
+   the full 1240px row and the empty desktop space carried no ad slots).
+   Root cause was twofold: the rail only engaged at >=1200px as a narrow
+   300px column (tables still ~900px wide), and it stopped before the
+   currencies/markets tables. Now the whole asset data stack is one
+   .railmain column at ~54% of the row beside a ~46% sticky rail column
+   from 1024px up, so every table (weights, bars, stats, specs, history,
+   currencies, markets) sits at roughly half page width with the rail
+   unit beside it and the afterData/mid/bottom units above/below tables
+   in-flow. Logical/grid placement only, so RTL mirrors the rail to the
+   inline-end side automatically. The :has() guard collapses the rail
+   column entirely while the rail unit is unconfigured or the page
+   language is not AdSense-supported (no .adslot in the aside): the stack
+   then keeps the full row width and no empty gutter or placeholder box
+   appears. Density is unchanged — same manual units, no new placements. */
 .railwrap{display:contents}
 .railwrap .railmain{display:contents}
 .withrail{display:grid;gap:14px;min-width:0}
@@ -553,12 +564,23 @@ html.rp-app #rp-splash{position:fixed;inset:0;z-index:2000;background:linear-gra
 .adrail{min-width:0}
 .adrail:not(:has(.adslot)){display:none}
 .adrail .adslot{margin:0}
-@media(min-width:1200px){
-.withrail:has(>.adrail .adslot){grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
-.withrail .adrail{position:sticky;top:84px;width:300px}
-.withrail .adrail .adslot{min-height:250px}
-/* compressed tables/cards in the narrowed rail context */
-.withrail .card{padding:18px 20px}
-.withrail td{padding:8px 5px}
-.withrail table thead th{padding:8px 5px}
+@media(min-width:1024px){
+.withrail:has(>.adrail .adslot){grid-template-columns:minmax(0,54fr) minmax(300px,46fr);gap:22px;align-items:start}
+.withrail:has(>.adrail .adslot) .adrail{position:sticky;top:84px}
+.withrail:has(>.adrail .adslot) .adrail .adslot{min-height:280px}
+/* compressed tables/cards in the narrowed rail context: tighter columns
+   so figures stay on one line at half width instead of wrapping */
+.withrail:has(>.adrail .adslot) .card{padding:18px 20px}
+.withrail:has(>.adrail .adslot) td{padding:8px 5px;font-size:13.5px}
+.withrail:has(>.adrail .adslot) th{padding:8px 5px}
+.withrail:has(>.adrail .adslot) table thead th{padding:8px 5px}
+.withrail:has(>.adrail .adslot) td.n,.withrail:has(>.adrail .adslot) th.n{white-space:nowrap}
+.withrail:has(>.adrail .adslot) .as{gap:7px}
+.withrail:has(>.adrail .adslot) .as i{width:26px;height:26px}
+/* paired blocks (stats/about, calculators, currencies/markets) stack at
+   the compressed column width instead of halving again to quarter width */
+.withrail:has(>.adrail .adslot) .two{grid-template-columns:1fr}
+/* gold video + weights: keep the portrait player usable beside the
+   already-compressed weights table */
+.withrail:has(>.adrail .adslot) .vidrow:has(>#weights):has(>.vslot:not([hidden])){grid-template-columns:minmax(0,1fr) 180px}
 }
