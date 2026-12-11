@@ -10,7 +10,7 @@
   "importDutyPct": null,
   "makingPct": null,
   "barPremiumPct": {
-   "10g": 5.62
+   "10g": 3.3
   },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
@@ -24,22 +24,37 @@
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "VAT 5% jewellery; 24K bullion zero-rated per calculator site, unconfirmed. Wave6 2026-12-11: named-chain 24K board OMR/g Malabar 46.70, Joyalukkas 47.85, Kalyan 47.75 (checked 09:04 Oman), median 47.75 vs same-page market reference 45.21, coded at representative 10g (flat per-gram board, excl. making). Compilation, low.",
+ "notes": "VAT 5% jewellery; investment gold zero-rated (VAT Law Art.51). 2026-12-11 two samples 11:34/12:40 UTC: 24K board OMR/g Malabar 47.60->47.70, Joyalukkas 47.60, Kalyan 48.30 on 10 Dec; vs global spot gram ~OMR 46.17 premium ~3.3%, coded representative 10g (flat per-gram board, excl. making, not a size ladder). Low.",
  "sources": [
   {
-   "name": "PwC Worldwide Tax Summaries - Oman",
-   "url": "https://taxsummaries.pwc.com/oman/corporate/other-taxes",
-   "what": "Standard VAT 5% from 16 Apr 2021 (reviewed 7 Jul 2026)."
+   "name": "Malabar Gold & Diamonds - Oman retail gold rate",
+   "url": "https://www.malabargoldanddiamonds.com/us/stores/canada",
+   "what": "Chain retail board read 2026-12-11 11:34 and 12:40 UTC: Oman 22kt 44.65->44.75 OMR/g, 24kt 47.60->47.70 OMR/g. Real Oman shops incl. Barka (Lulu Hypermarket).",
+   "quote": "Gold rate for our retail stores | Oman | 44.75 OMR | 47.70 OMR |"
   },
   {
-   "name": "ZahabPrice Oman",
-   "url": "https://www.zahabprice.com/en-om/bullion/10-gram",
-   "what": "Page states 24K bullion VAT-exempt and 5% VAT on lower karats; modelled (not dealer) prices, 27 Nov 2026; not used for premiums."
+   "name": "Joyalukkas Ruwi Main, Muscat",
+   "url": "https://stores.joyalukkas.com/om/city/muscat/muscat-ruwi-main",
+   "what": "Store board read 2026-12-11 12:40 UTC, page updated 11 Dec 2026 3:07 PM Oman: 24Kt OMR 47.600/g, 22Kt 44.650, 18Kt 35.500.",
+   "quote": "Gold 24Kt Rate: OMR 47.600 Gold 22Kt Rate: OMR 44.650 Gold 18Kt Rate: OMR 35.500"
   },
   {
-   "name": "GoldRateOman - Muscat gold rate, jeweller board comparison",
-   "url": "https://goldrateoman.com/gold-rate-today-muscat/",
-   "what": "Read 2026-12-11: chain 24K board rates checked 11 Dec 09:04 Oman time from each brand site - Malabar OMR 46.70/g, Joyalukkas 47.85, Kalyan 47.75; same-page market reference 45.21/g; board excludes making charges."
+   "name": "Kalyan Jewellers - Oman gold rate",
+   "url": "https://www.kalyanjewellers.net/kalyan_gold_rates/gold-rate/todays-gold-rate-in-sultanate-of-oman",
+   "what": "Own Oman board page (numeric rate script-loaded, not extractable); declared secondary check 10 Dec 2026 14:53 Oman gave Kalyan 24K OMR 48.30/g, same as Malabar and Joyalukkas that day.",
+   "quote": "Kalyan brings you the daily updated gold rates on a per gram basis."
+  },
+  {
+   "name": "GoldRateOman - jeweller board comparison (declared secondary)",
+   "url": "https://goldrateoman.com/jeweller-gold-rates-oman/",
+   "what": "Secondary compilation: 10 Dec 2026 14:52-14:53 Oman all three chains 24K OMR 48.30/g vs its reference 46.75 (+3.3%); 11 Dec 09:04 Oman Malabar 46.70 vs reference 45.21 (+3.3%), Joyalukkas/Kalyan boards lagged at 47.85/47.75 and were excluded from the premium mean.",
+   "quote": "Jeweller board rates last checked 10 December 2026, 2:53 pm (Oman time) from each brand's own website. Board rates exclude making charges"
+  },
+  {
+   "name": "Oman Tax Authority - VAT Law (Royal Decree 121/2020)",
+   "url": "https://tms.taxoman.gov.om/portal/documents/20126/1414820/VAT+Law+.pdf/9cbe8926-066b-d48d-2b7f-14f41b4c19a8?t=1733169733344",
+   "what": "Article 51 zero-rates supply of investment gold, silver and platinum; standard VAT 5% applies to jewellery.",
+   "quote": "The following supplies are subject to Tax at the zero rate"
   }
  ]
 }
