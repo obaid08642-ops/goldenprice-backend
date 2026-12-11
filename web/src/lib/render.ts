@@ -233,7 +233,7 @@ export function renderWeights(c: Ctx) {
   const rowHtml = rowsDef.map(({ label, g }) => `<tr><td>${label}</td><td class="n">${fmt(lang, perGramUsd * g)}</td><td class="n">${fmt(lang, perGramLocal * g)}</td></tr>`);
   const inAd = adSlotHtml("inTable");
   if (inAd && rowHtml.length > 8) rowHtml.splice(8, 0, `<tr class="adrow"><td colspan="3">${inAd}</td></tr>`);
-  return `<div class="tbl"><table><thead><tr><th>${t(lang, "bar_size")}</th><th class="n">${t(lang, "global_price")} · USD</th><th class="n">${t(lang, "price")} · ${country.cur}</th></tr></thead><tbody>${rowHtml.join("")}</tbody></table></div>${adSlotHtml("afterTable")}`;
+  return `<div class="tbl"><table><thead><tr><th>${t(lang, "coin_weight")}</th><th class="n">${t(lang, "global_price")} · USD</th><th class="n">${t(lang, "price")} · ${country.cur}</th></tr></thead><tbody>${rowHtml.join("")}</tbody></table></div>${adSlotHtml("afterTable")}`;
 }
 
 const gramsOf = (k: string) => parseFloat(k);
@@ -260,16 +260,6 @@ export function renderBars(c: Ctx) {
   return `<section class="card"><h2>${t(lang, "bars_title", { a: assetName(lang, asset), cur: country.cur })}</h2><div class="tbl"><table><thead><tr><th>${t(lang, "bar_size")}</th><th class="n">${t(lang, "bar_buy")}</th><th class="n">${t(lang, "bar_sell")}</th><th class="n">${t(lang, "bar_prem")}</th></tr></thead><tbody>${rows}</tbody></table></div><div class="k small">${t(lang, "bars_note")} ${sellNote} ${t(lang, "retail_basis", { n: retail!.sources.length, d: retail!.verifiedAt })}</div></section>`;
 }
 
-/** Plain-language buy/sell explainer in the slot the removed melt-value
-    ladder occupied (owner: melt table confusing). No new numbers: it
-    defines the three prices the gold page already shows. */
-export function renderBuySellGuide(c: Ctx) {
-  const { lang, asset } = c;
-  if (asset.sym !== "GOLD") return "";
-  const row = (k: string) => `<div class="row"><span>${t(lang, k)}</span></div>`;
-  return `<section class="card" id="buysellguide"><h2>${t(lang, "bs_title")}</h2>${row("bs_buy")}${row("bs_sell")}${row("bs_making")}</section>`;
-}
-
 export function renderUsed(c: Ctx) {
   const { lang, country, asset, retail } = c;
   // Wherever the combined shop table renders, it presents the used buyback
@@ -280,7 +270,7 @@ export function renderUsed(c: Ctx) {
   if (g == null) return "";
   const d = retail.gold.usedGoldDiscountPct.typical;
   const rows = [24, 22, 21, 18, 14].map((k) => `<tr><td>${k}K</td><td class="n">${fmt(lang, g * (k / 24))}</td><td class="n">${fmt(lang, g * (k / 24) * (1 - d / 100))}</td></tr>`).join("");
-  return `<section class="card"><h2>${t(lang, "used_title", { a: assetName(lang, asset), cur: country.cur })}</h2><div class="tbl"><table><thead><tr><th>${t(lang, "karat")}</th><th class="n">${t(lang, "price")}</th><th class="n">${t(lang, "used_col")}</th></tr></thead><tbody>${rows}</tbody></table></div><div class="k small">${t(lang, "used_note")}</div></section>`;
+  return `<section class="card"><h2>${t(lang, "used_title", { a: assetName(lang, asset), cur: country.cur })}</h2><div class="tbl"><table><thead><tr><th>${t(lang, "karat")}</th><th class="n">${t(lang, "global_price")}</th><th class="n">${t(lang, "used_col")}</th></tr></thead><tbody>${rows}</tbody></table></div><div class="k small">${t(lang, "used_note")}</div></section>`;
 }
 
 /** Estimate bases for the combined shop table: the country's own researched
@@ -548,6 +538,41 @@ export function renderMakingCalc(c: Ctx) {
 <div class="k small">${note}</div></section>`;
 }
 
+/** «قبل ما تشتري» / Before you buy — plain-language buying guide that
+    replaces the removed melt-value bar ladder (owner order 2026-12-11):
+    the buy/sell spread with this country's own figures (or the disclosed
+    global medians), the making charge by karat with the pure-gold value,
+    weight conversion, and the premium in simple words. Every number is
+    computed from the page snapshot and the same estimate bases the shop
+    table uses; the estimate and median disclosures ride along. */
+export function renderBeforeYouBuy(c: Ctx) {
+  const { lang, country, asset, retail } = c;
+  if (asset.sym !== "GOLD") return "";
+  const g = local(c, asset, "gram");
+  if (g == null) return "";
+  const k = retail?.defaultKarat ?? 21;
+  const pure = g * (k / 24);
+  const gold = retail?.gold;
+  const makingPct = gold?.makingPct?.typical ?? GOLD_ESTIMATE_BASIS.makingMedianPct;
+  const usedDisc = gold?.usedGoldDiscountPct?.typical ?? GOLD_ESTIMATE_BASIS.usedMedianPct;
+  const vat = gold?.vatJewelryPct ?? 0;
+  const vatOnMaking = gold?.vatJewelryOnMakingOnly === true;
+  const lines: string[] = [];
+  if (makingPct != null && usedDisc != null) {
+    const buy = vatOnMaking ? pure * (1 + makingPct / 100) + pure * (makingPct / 100) * (vat / 100) : pure * (1 + makingPct / 100) * (1 + vat / 100);
+    const sell = pure * (1 - usedDisc / 100);
+    lines.push(`<p>${t(lang, "byb_spread", { k, buy: fmt(lang, buy), sell: fmt(lang, sell), cur: country.cur })}</p>`);
+  }
+  lines.push(`<p>${t(lang, "byb_making", { k, pure: fmt(lang, (k / 24) * 100, 1), p: fmt(lang, pure), cur: country.cur })}</p>`);
+  lines.push(`<p>${t(lang, "byb_weight")}</p>`);
+  lines.push(`<p>${t(lang, "byb_premium")}</p>`);
+  let note = t(lang, "est_note");
+  if (gold?.makingPct == null && makingPct != null) note += ` ${t(lang, "est_median_making", { p: fmt(lang, makingPct, 1) })}`;
+  if (gold?.usedGoldDiscountPct == null && usedDisc != null) note += ` ${t(lang, "est_median_used", { p: fmt(lang, usedDisc, 1) })}`;
+  if ((gold?.makingPct != null || gold?.usedGoldDiscountPct != null) && retail) note += ` ${t(lang, "retail_basis", { n: retail.sources.length, d: retail.verifiedAt })}`;
+  return `<section class="card" id="beforebuy"><h2>${t(lang, "byb_title")}</h2>${lines.join("")}<div class="k small">${note}</div></section>`;
+}
+
 /** Other metals on the same publisher board as the gold board (e.g. IBJA
     silver 999 per kg): observed board figure beside the spot-derived price
     in the same unit, with the difference. Excludes GST/making charges. */
@@ -564,7 +589,7 @@ export function renderMetalBoard(c: Ctx) {
   const diff = board - spot, pctv = spot ? (diff / spot) * 100 : 0;
   const unitLbl = unitLabel(lang, unit);
   const note = `${t(lang, "mb_note", { unit: unitLbl })} ${t(lang, "costs_asof", { date: mb.date ?? gp.date })} · ${t(lang, "costs_source", { src: gp.src })}`;
-  return `<section class="card"><h2>${t(lang, "mb_title", { metal: assetName(lang, asset), country: countryName(lang, country.code) })}</h2><div class="tbl"><table class="ptbl"><thead><tr><th>${mb.purity}</th><th class="n">${t(lang, "gp_board")} · ${country.cur}</th><th class="n">${t(lang, "global_price")} · ${country.cur}</th><th class="n">${t(lang, "gp_diff")} · ${country.cur}</th></tr></thead><tbody><tr><td>${unitLbl}</td><td class="n">${fmt(lang, board)}</td><td class="n">${fmt(lang, spot)}</td><td class="n">${diff >= 0 ? "+" : "−"}${fmt(lang, Math.abs(diff))} (${diff >= 0 ? "+" : "−"}${fmt(lang, Math.abs(pctv), 1)}%)</td></tr></tbody></table></div><div class="k small">${note}</div></section>`;
+  return `<section class="card"><h2>${t(lang, "mb_title", { metal: assetName(lang, asset), country: countryName(lang, country.code) })}</h2><div class="tbl"><table class="ptbl"><thead><tr><th>${t(lang, "purity")} ${mb.purity}</th><th class="n">${t(lang, "gp_board")} · ${country.cur}</th><th class="n">${t(lang, "global_price")} · ${country.cur}</th><th class="n">${t(lang, "gp_diff")} · ${country.cur}</th></tr></thead><tbody><tr><td>${unitLbl}</td><td class="n">${fmt(lang, board)}</td><td class="n">${fmt(lang, spot)}</td><td class="n">${diff >= 0 ? "+" : "−"}${fmt(lang, Math.abs(diff))} (${diff >= 0 ? "+" : "−"}${fmt(lang, Math.abs(pctv), 1)}%)</td></tr></tbody></table></div><div class="k small">${note}</div></section>`;
 }
 
 /** Parallel-market / P2P disclosure note (data/disclosures.json): where a

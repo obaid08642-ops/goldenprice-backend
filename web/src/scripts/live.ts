@@ -5,7 +5,7 @@ import { COUNTRIES, langsFor } from "../data/countries";
 import { registerDict, t, assetLabel } from "../i18n/ui";
 import { countryName, fmt, pct } from "../lib/format";
 import { adSlotHtml } from "../lib/ads";
-import { renderBars, renderCurrencies, renderHero, renderHomeCatRest, renderMarkets, renderMarketsAll, renderRates, renderLocalGram, renderSide, renderStats, renderTicker, renderUsed, renderWatchlist, renderWeights, local, type Ctx, renderBrief } from "../lib/render";
+import { renderBars, renderCurrencies, renderHero, renderHomeCatRest, renderMarkets, renderMarketsAll, renderRates, renderLocalGram, renderBeforeYouBuy, renderSide, renderStats, renderTicker, renderUsed, renderWatchlist, renderWeights, local, type Ctx, renderBrief } from "../lib/render";
 import { assetHref } from "../lib/paths";
 import { calcMaking, defaultMakingPerGram, karatGramPrice, makingBoundsPerGram } from "../lib/making-calc";
 import { track, trackOnce } from "./analytics";
@@ -123,6 +123,7 @@ if (page) {
       if ($("bars")) $("bars")!.innerHTML = renderBars(c);
       if ($("used")) $("used")!.innerHTML = renderUsed(c);
       if ($("localgram")) $("localgram")!.innerHTML = renderLocalGram(c);
+      if ($("beforebuy-wrap")) $("beforebuy-wrap")!.innerHTML = renderBeforeYouBuy(c);
     }
     if ($("brief")) $("brief")!.innerHTML = renderBrief(c);
     fillVslot(); // paint() re-renders the brief block on every poll, wiping the injected widget: re-embed it
