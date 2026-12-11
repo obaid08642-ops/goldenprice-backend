@@ -384,9 +384,12 @@ if (page) {
       if (!r.ok) return;
       const j = await r.json();
       if (!j?.videoUrl) return;
+      // videoUrl is backend-relative in KV mode, absolute (Cloudflare
+      // R2 public URL) in R2 mode — only prefix the relative form.
+      const absUrl = (u: string) => (/^https?:\/\//.test(u) ? u : `${boot.api}${u}`);
       videoFile = {
-        src: `${boot.api}${j.videoUrl}`,
-        poster: j.posterUrl ? `${boot.api}${j.posterUrl}` : undefined,
+        src: absUrl(j.videoUrl),
+        poster: j.posterUrl ? absUrl(j.posterUrl) : undefined,
         // Riyadh publish date; fall back to deriving it from the ISO
         // instant for an older API response without publishedDate.
         publishedDate: typeof j.publishedDate === "string" ? j.publishedDate

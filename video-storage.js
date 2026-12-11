@@ -1,0 +1,132 @@
+// video-storage.js — daily-video bytes live on Cloudflare, never in Neon.
+//
+// Owner order 2026-12-12: the daily MP4 (~1.7 MB) must NOT be stored in
+// the database (Neon free public-network transfer hit 100% because the
+// BYTEA file was pulled out of Postgres on origin fills). The DB keeps
+// metadata only: date, sha, video URL, poster URL, size, publishedAt.
+//
+// Two Cloudflare backends, chosen by env (R2 wins when both are set):
+//   1. R2 (preferred long-term): objects uploaded via the Cloudflare REST
+//      API, served from a public base URL (custom domain or r2.dev), so
+//      viewers never touch Render or Neon. Needs R2 enabled on the
+//      account (dashboard + payment method; free tier 10 GB, egress $0).
+//   2. Workers KV (interim, no billing surface): values up to 25 MiB
+//      (the episode is ~1.7 MB), free plan 1,000 writes/day and
+//      100,000 reads/day — we write 2 keys/day and read once per sha
+//      per process (in-memory cache in server.js), then serve
+//      Range/ETag from memory. KV has no public URL, so the backend
+//      proxies; Neon egress for video is still zero.
+//
+// Env (set on Render, never in chat or git):
+//   CF_ACCOUNT_ID, CF_API_TOKEN            (both modes)
+//   CF_KV_NAMESPACE_ID                     (KV mode)
+//   CF_R2_BUCKET, VIDEO_PUBLIC_BASE_URL    (R2 mode, e.g. https://video.radarprice.org)
+
+export const KV_MAX_VALUE_BYTES = 25 * 1024 * 1024; // Workers KV value cap
+
+const CF_API = "https://api.cloudflare.com/client/v4";
+
+export function videoStorageConfig(env = process.env) {
+  const accountId = String(env.CF_ACCOUNT_ID || "").trim();
+  const token = String(env.CF_API_TOKEN || "").trim();
+  const namespaceId = String(env.CF_KV_NAMESPACE_ID || "").trim();
+  const bucket = String(env.CF_R2_BUCKET || "").trim();
+  const publicBase = String(env.VIDEO_PUBLIC_BASE_URL || "").trim().replace(/\/+$/, "");
+  if (!accountId || !token) return { mode: null, accountId, token, namespaceId, bucket, publicBase };
+  if (bucket && /^https:\/\/[^/]+/.test(publicBase))
+    return { mode: "r2", accountId, token, namespaceId, bucket, publicBase };
+  if (namespaceId) return { mode: "kv", accountId, token, namespaceId, bucket, publicBase };
+  return { mode: null, accountId, token, namespaceId, bucket, publicBase };
+}
+
+export function videoKeys(sha) {
+  if (!/^[a-f0-9]{8,64}$/i.test(String(sha || ""))) throw new Error("invalid video sha");
+  return { mp4: `video/${sha}.mp4`, poster: `poster/${sha}.jpg` };
+}
+
+export function isAbsoluteHttpUrl(u) {
+  return /^https?:\/\//i.test(String(u || ""));
+}
+
+function storageError(code, status) {
+  const e = new Error(code);
+  e.code = code;
+  if (status) e.status = status;
+  return e;
+}
+
+async function cfCall(cfg, method, path, { body, contentType, fetchImpl } = {}) {
+  const doFetch = fetchImpl || fetch;
+  const res = await doFetch(`${CF_API}${path}`, {
+    method,
+    headers: {
+      Authorization: `Bearer ${cfg.token}`,
+      ...(body ? { "Content-Type": contentType || "application/octet-stream" } : {}),
+    },
+    body,
+    signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(30000) : undefined,
+  });
+  return res;
+}
+
+function kvPath(cfg, key) {
+  return `/accounts/${cfg.accountId}/storage/kv/namespaces/${cfg.namespaceId}/values/${encodeURIComponent(key)}`;
+}
+function r2Path(cfg, key) {
+  return `/accounts/${cfg.accountId}/r2/buckets/${cfg.bucket}/objects/${key.split("/").map(encodeURIComponent).join("/")}`;
+}
+function objectPath(cfg, key) {
+  return cfg.mode === "r2" ? r2Path(cfg, key) : kvPath(cfg, key);
+}
+
+async function putObject(cfg, key, buf, contentType, fetchImpl) {
+  const res = await cfCall(cfg, "PUT", objectPath(cfg, key), { body: buf, contentType, fetchImpl });
+  if (!res.ok) throw storageError("video_storage_upload_failed", res.status);
+}
+
+// Upload MP4 (+ optional poster) for one episode. Returns the URLs the
+// DB metadata row should store: absolute for R2, backend-relative for KV
+// (the proxy endpoint reads KV once per sha, then serves from memory).
+export async function uploadVideoAssets(cfg, { buf, posterBuf, sha }, { fetchImpl } = {}) {
+  if (!cfg || !cfg.mode) throw storageError("video_storage_not_configured");
+  if (!buf || !buf.length) throw storageError("video_empty");
+  if (cfg.mode === "kv" && buf.length > KV_MAX_VALUE_BYTES) throw storageError("video_too_large_for_kv");
+  const keys = videoKeys(sha);
+  await putObject(cfg, keys.mp4, buf, "video/mp4", fetchImpl);
+  let posterUrl = null;
+  if (posterBuf && posterBuf.length) {
+    await putObject(cfg, keys.poster, posterBuf, "image/jpeg", fetchImpl);
+    posterUrl = cfg.mode === "r2" ? `${cfg.publicBase}/${keys.poster}` : `/api/video/latest.jpg?v=${sha}`;
+  }
+  return {
+    storage: cfg.mode === "r2" ? "cloudflare-r2" : "cloudflare-kv",
+    videoUrl: cfg.mode === "r2" ? `${cfg.publicBase}/${keys.mp4}` : `/api/video/latest.mp4?v=${sha}`,
+    posterUrl,
+  };
+}
+
+// KV proxy read (R2 never needs this: viewers go straight to the public
+// URL). Returns a Buffer, or null when the key is absent.
+export async function fetchStoredVideoAsset(cfg, kind, sha, { fetchImpl } = {}) {
+  if (!cfg || cfg.mode !== "kv") return null;
+  const keys = videoKeys(sha);
+  const res = await cfCall(cfg, "GET", kvPath(cfg, kind === "poster" ? keys.poster : keys.mp4), { fetchImpl });
+  if (res.status === 404) return null;
+  if (!res.ok) throw storageError("video_storage_read_failed", res.status);
+  return Buffer.from(await res.arrayBuffer());
+}
+
+// Best-effort prune of the previous episode's objects so KV/R2 storage
+// stays ~one file instead of growing 1.7 MB/day. Never throws.
+export async function deleteVideoAssets(cfg, sha, { fetchImpl } = {}) {
+  if (!cfg || !cfg.mode || !sha) return false;
+  try {
+    const keys = videoKeys(sha);
+    for (const key of [keys.mp4, keys.poster]) {
+      await cfCall(cfg, "DELETE", objectPath(cfg, key), { fetchImpl }).catch(() => null);
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
