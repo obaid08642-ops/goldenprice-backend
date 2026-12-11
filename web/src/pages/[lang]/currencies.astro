@@ -37,6 +37,30 @@ const api = (import.meta.env.PUBLIC_API_URL as string) || "https://api.radarpric
 const convFrom = "USD";
 const convTo = local === "USD" ? "EUR" : local;
 const convInit = (data.rates[convTo] ?? 1) / (data.rates[convFrom] ?? 1);
+
+// Original editorial analysis (AdSense low-value fix, plan item A5): how to
+// read this board, computed from the page's own rates — coverage count, a
+// worked cross-rate through USD with the page's local currency, and why a
+// reference rate is not the rate a bank or exchange office will give you.
+// EN/AR inline (the #514 pattern); other languages keep the board/converter.
+// No upstream provider is named; the displayed source is the Radar Price
+// database, and every figure here is a reference rate, not a dealing quote.
+const arC = lang === "ar";
+const eurRate = data.rates["EUR"] ?? null;
+const crossEurLocal = eurRate && local !== "USD" && local !== "EUR" ? localRate / eurRate : null;
+const currParas: string[] = [];
+if (lang === "en" || arC) {
+  currParas.push(arC
+    ? `تغطي هذه اللوحة ${fmt(lang, rows.length, 0)} عملة مقابل الدولار الأمريكي، وكل سعر فيها مرجعي: نقطة الوسط بين الشراء والبيع في السوق، لا السعر الذي ستحصل عليه فعليًا من بنك أو مكتب صرافة. الفارق بين السعر المرجعي وسعر التعامل هو هامش الجهة التي تصرف عندها، ويتسع عادة في المطارات والمبالغ الصغيرة والعملات قليلة التداول — فإذا عرض عليك سعر يبتعد عن المرجعي هنا بأكثر من بضعة بالمئة، فأنت تدفع هامشًا كبيرًا لا «سعر السوق». قارن دائمًا بالنسبة المئوية لا بالرقم المطلق، خصوصًا في العملات ذات الأرقام الكبيرة مقابل الدولار حيث يبدو الفارق ضخمًا وهو صغير نسبيًا.`
+    : `This board covers ${fmt(lang, rows.length, 0)} currencies against the US dollar, and every rate on it is a reference rate: the mid-point between buying and selling in the market, not the rate a bank or exchange office will actually give you. The gap between the reference rate and a dealing rate is that counterparty's margin, and it usually widens at airports, on small amounts and in thinly traded currencies — so if you are offered a rate more than a few percent away from the reference here, you are paying a large margin, not "the market rate". Always compare in percent, not in absolute numbers, especially for currencies quoted in large numbers per dollar, where a gap can look huge while being small in relative terms.`);
+  if (local !== "USD") {
+    currParas.push(arC
+      ? `كيف حُسب هذا الرقم؟ كل الأسعار هنا مخزنة مقابل دولار واحد، وأي تحويل بين عملتين أخريين يمر عبر الدولار حسابيًا: سعر ${local} مقابل اليورو مثلًا هو (سعر ${local} مقابل الدولار) مقسومًا على (سعر اليورو مقابل الدولار)${crossEurLocal != null ? `، أي ${fmt(lang, localRate)} ÷ ${fmt(lang, eurRate)} = ${fmt(lang, crossEurLocal)} ${local} لليورو الواحد اليوم` : ""}. لهذا لا توجد «أسعار سرية» بين العملات: أي زوج يمكن اشتقاقه من جدول الدولار نفسه، والمحول أعلاه يفعل ذلك مباشرة. وانتبه لاتجاه التسعير: «1 دولار = ${fmt(lang, localRate)} ${local}» لا تعني أن ${local} الواحدة تساوي الرقم نفسه بالدولار، بل مقلوبه — وهو الخطأ الأشهر عند قراءة لوحات العملات. المصدر: قاعدة بيانات رادار الأسعار.`
+      : `How was this number calculated? Every rate here is stored against one US dollar, and any conversion between two other currencies passes through the dollar arithmetically: the ${local}-per-euro rate, for example, is (${local} per dollar) divided by (euros per dollar)${crossEurLocal != null ? `, that is ${fmt(lang, localRate)} ÷ ${fmt(lang, eurRate)} = ${fmt(lang, crossEurLocal)} ${local} per euro today` : ""}. That is why there are no "secret" rates between currencies: any pair can be derived from the same dollar table, and the converter above does exactly that. Mind the quoting direction: "1 USD = ${fmt(lang, localRate)} ${local}" does not mean one ${local} is worth that number of dollars, but its reciprocal — the commonest mistake when reading currency boards. Source: Radar Price database.`);
+  }
+}
+const currHead = arC ? "قراءتنا للوحة — تحليل رادار الأسعار" : "Reading this board — Radar Price analysis";
+
 const site = (Astro.site?.toString() ?? "").replace(/\/$/, "");
 const title = `${t(lang, "curr_title", { cur: "USD" })} – ${SITE_NAME}`;
 const description = t(lang, "curr_desc", { cur: "USD" });
@@ -70,6 +94,12 @@ const jsonld = [
       <div class="fxconv-out n" id="fxc-out">{t(lang, "conv_result", { amount: "1", from: convFrom, value: fmt(lang, convInit), to: convTo })}</div>
       <script type="application/json" id="fxc-rates" set:html={JSON.stringify(data.rates)}></script>
     </section>
+    {currParas.length > 0 && (
+      <section class="card prose" id="analysis"><h2>{currHead}</h2>
+        {currParas.map((p) => <p>{p}</p>)}
+        <p class="k small"><a href={`/${lang}/methodology/`}>{arC ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p>
+      </section>
+    )}
     <section class="card">
       <input class="fxq" id="fx-q" type="search" placeholder={t(lang, "nav_rates")} aria-label={t(lang, "nav_rates")} autocomplete="off" />
       <div class="fxgrid" id="fx-grid">

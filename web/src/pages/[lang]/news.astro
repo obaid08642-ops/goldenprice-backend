@@ -115,12 +115,12 @@ const jsonld = [
 
     {entries.length > 0 && <section class="card"><h2>{t(lang, "nw_targets_h")}</h2><p class="k">{t(lang, "nw_targets_sub")}</p>
       <div class="tbl"><table><tbody>
-        {entries.map((e) => (<tr><td>{e.bank}</td><td class="n">{usd(e.targetUSD)}</td><td class={"n " + (gold?.price != null && e.targetUSD >= gold.price ? "up" : "dn")}>{gold?.price != null ? pct(lang, Math.round(((e.targetUSD - gold.price) / gold.price) * 1000) / 10) : "—"}</td><td class="n k">{e.published}</td></tr>))}
+        {entries.map((e) => (<tr><td>{e.bank}</td><td class="n">{usd(e.targetUSD)}</td><td class={"n " + (gold?.price != null && e.targetUSD >= gold.price ? "up" : "dn")}>{gold?.price != null ? pct(lang, Number((((e.targetUSD - gold.price) / gold.price) * 100).toFixed(1))) : "—"}</td><td class="n k">{e.published}</td></tr>))}
       </tbody></table></div>
       <p><a href={`/${lang}/forecast/gold/`}>{t(lang, "nw_targets_link")} →</a></p>
     </section>}
 
-    <section class="card" id="nw-section" hidden><h2>{t(lang, "nw_news_h")}</h2><p class="k">{t(lang, "nw_news_sub")}</p>
+    <section class="card" id="nw-headlines" hidden><h2>{t(lang, "nw_news_h")}</h2><p class="k">{t(lang, "nw_news_sub")}</p>
       <ul class="nw" id="nw-list"></ul>
     </section>
 
@@ -135,7 +135,7 @@ const jsonld = [
       const ul = document.getElementById("nw-list");
       if (!ul) return;
       if (!j || !j.ok || !Array.isArray(j.items) || !j.items.length) return;
-      document.getElementById("nw-section")?.removeAttribute("hidden");
+      document.getElementById("nw-headlines")?.removeAttribute("hidden");
       ul.innerHTML = "";
       for (const it of j.items.slice(0, 20)) {
         const li = document.createElement("li");
