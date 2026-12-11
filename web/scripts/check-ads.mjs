@@ -1,0 +1,122 @@
+// Ad-network guard (owner activation 2026-12-11): the rotation registry
+// in lib/ads.ts is the only place networks plug in, and only approved
+// banner/native formats may ever render. Fails if:
+//  - a banned format (pop/pop-under/fullscreen/push/social-bar/
+//    smartlink/autotag/multitag) appears as a configured size or loader
+//    behaviour in ads.ts / AdSlot.astro;
+//  - a network without owner codes is enabled/configured (invented ids),
+//    or any network lacks the enabled kill switch;
+//  - more than 3 networks may serve one page, or a slot plan uses a size
+//    outside the approved set, or Adsterra leaves its approved slots;
+//  - density regresses: any template renders >5 AdSlot units (AssetPage
+//    view-conditional cap 7 markers, same contract as check-space-layout);
+//  - CSP loses the Adsterra tag host, the loader loses its Capacitor
+//    app-shell guard, or slots lose their visible ad label / reserved
+//    height (CLS) rules.
+// ADS_CHECK_ROOT overrides the tree root for negative-test fixtures.
+import { readFileSync, existsSync } from "node:fs";
+const root = process.env.ADS_CHECK_ROOT
+  ? new URL(`file://${process.env.ADS_CHECK_ROOT}/`)
+  : new URL("../", import.meta.url);
+const read = (p) => readFileSync(new URL(p, root), "utf8");
+let fail = 0;
+const bad = (m) => { console.error(`ADS ${m}`); fail++; };
+
+const ads = read("src/lib/ads.ts");
+const slot = read("src/components/AdSlot.astro");
+const css = read("src/styles/global.css");
+const headers = read("public/_headers");
+
+if (!/export const ADSTERRA_ENABLED = true;/.test(ads))
+  bad("ADSTERRA_ENABLED is not true (owner activation 2026-12-11)");
+if (!/export const MAX_NETWORKS_PER_PAGE = [123];/.test(ads))
+  bad("MAX_NETWORKS_PER_PAGE must be 1-3");
+
+// Registry entries: one object literal per network, name first.
+const entries = [...ads.matchAll(
+  /\{ name: "(\w+)", enabled: ([^,]+), configured: (\w+),\s*slots: \[([^\]]*)\],\s*sizes: \[([^\]]*)\], weight: (\d+) \}/g,
+)].map((m) => ({
+  name: m[1], enabled: m[2].trim(), configured: m[3] === "true",
+  slots: m[4], sizes: m[5], weight: +m[6],
+}));
+const EXPECTED = ["adsense", "adsterra", "infolinks", "hilltopads",
+  "clickadu", "adcash", "revcontent", "coinzilla", "medianet"];
+if (entries.map((e) => e.name).join() !== EXPECTED.join())
+  bad(`registry networks ${entries.map((e) => e.name)} != ${EXPECTED}`);
+const APPROVED_SIZES = new Set(["160x300", "160x600", "300x250", "320x50",
+  "468x60", "728x90", "native", "responsive", "intext"]);
+for (const e of entries) {
+  for (const sz of [...e.sizes.matchAll(/"([^"]+)"/g)].map((x) => x[1]))
+    if (!APPROVED_SIZES.has(sz)) bad(`${e.name}: unapproved size/format "${sz}"`);
+  // Only networks with real owner codes may be enabled+configured.
+  if (!["adsense", "adsterra"].includes(e.name) &&
+      (e.configured || e.enabled !== "false" || e.weight !== 0))
+    bad(`${e.name}: enabled/configured/weighted without owner codes`);
+}
+const adsterra = entries.find((e) => e.name === "adsterra");
+if (adsterra && adsterra.enabled !== "ADSTERRA_ENABLED")
+  bad("adsterra kill switch must be ADSTERRA_ENABLED");
+
+// Banned formats as behaviour (comments documenting the ban are fine:
+// strip // and /* */ comments before scanning code).
+const code = (s) => s.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+for (const [file, src] of [["ads.ts", ads], ["AdSlot.astro", slot]]) {
+  const c = code(src).toLowerCase();
+  for (const banned of ["popunder", "pop-under", "socialbar", "social-bar",
+    "smartlink", "autotag", "multitag", "document.write", "window.open"])
+    if (c.includes(banned)) bad(`${file}: banned format/behaviour "${banned}"`);
+}
+
+// Slot plan: approved sizes only, native only at bottom, rail skyscraper.
+const plan = ads.slice(ads.indexOf("export const AD_SLOT_PLAN"), ads.indexOf("export const adsterraSlotHtml"));
+for (const m of plan.matchAll(/"(\d+x\d+)"/g))
+  if (!APPROVED_SIZES.has(m[1])) bad(`slot plan size ${m[1]} not approved`);
+if (!/rail: \{ sizes: \["160x600", "160x300"\]/.test(plan))
+  bad("rail plan must be 160x600 desktop / 160x300 fallback");
+if (!/bottom: \{ sizes: "native"/.test(plan))
+  bad("bottom plan must be the native unit");
+// "native" appears in the plan type union + the bottom entry only.
+if ((plan.match(/"native"/g) || []).length !== 2)
+  bad("native may appear only in the bottom slot plan");
+
+// Loader + label + CLS + app-shell contracts.
+if (!ads.includes("window.Capacitor")) bad("loader lost Capacitor guard");
+if (!ads.includes("IntersectionObserver")) bad("loader lost lazy fill");
+if (!slot.includes("adLabel(lang)")) bad("AdSlot lost visible ad label");
+if (!css.includes(".adslot .adlabel")) bad("global.css lost .adlabel rule");
+if (!css.includes("min-height:calc(var(--adh")) bad("global.css lost reserved ad height");
+if (!css.includes("html.rp-app .adslot{display:none}")) bad("global.css lost app-shell ad hide");
+if (!css.includes("table:not(.twide){width:auto")) bad("global.css lost content-width tables");
+
+// CSP: tag host in script-src and frame-src (report-only today).
+const csp = headers.split("\n").find((l) => l.includes("Content-Security-Policy")) || "";
+for (const dir of ["script-src", "frame-src"]) {
+  const seg = csp.split(";").find((x) => x.trim().startsWith(dir)) || "";
+  if (!seg.includes("https://bauval.org")) bad(`CSP ${dir} missing Adsterra tag host`);
+}
+
+// Density: templates that exist in this tree (full tree in CI).
+const TEMPLATES = [
+  ["src/components/AssetPage.astro", 7],
+  ["src/pages/[lang]/crypto.astro", 5],
+  ["src/pages/[lang]/currencies.astro", 5],
+  ["src/pages/[lang]/news.astro", 5],
+  ["src/pages/[lang]/my-gold.astro", 5],
+  ["src/pages/[lang]/developers.astro", 5],
+  ["src/pages/[lang]/forecast/gold.astro", 5],
+  ["src/pages/[lang]/[country]/costs.astro", 5],
+  ["src/pages/[lang]/[country]/coins.astro", 5],
+  ["src/pages/[lang]/[country]/cities/index.astro", 5],
+  ["src/pages/[lang]/[country]/cities/[city].astro", 5],
+];
+for (const [file, cap] of TEMPLATES) {
+  if (!existsSync(new URL(file, root))) continue;
+  const units = [...read(file).matchAll(/<AdSlot name="(\w+)"/g)].map((x) => x[1]);
+  if (units.length > cap) bad(`density ${units.length} units in ${file} (cap ${cap})`);
+  for (const u of units)
+    if (!["side", "rail", "afterData", "mid", "listing", "bottom"].includes(u))
+      bad(`unknown slot "${u}" in ${file}`);
+}
+
+if (fail) { console.error(`check-ads: ${fail} failure(s)`); process.exit(1); }
+console.log("check-ads OK");

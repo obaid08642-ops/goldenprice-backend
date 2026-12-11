@@ -1,32 +1,67 @@
-# Adsterra — stored tags, DISABLED
+# Adsterra — ACTIVE (owner override 2026-12-11)
 
-Owner registered 2026-12-11 (publisher id in `web/src/lib/ads.ts`).
-Tags are stored in site config with `ADSTERRA_ENABLED = false` and are
-**not wired into any template**: no Adsterra script loads anywhere.
+Owner registered 2026-12-11 (publisher id in `web/src/lib/ads.ts`) and on
+2026-12-11 evening explicitly ordered activation now instead of waiting
+for the AdSense reapplication. `ADSTERRA_ENABLED = true`; Adsterra fills
+the existing manual slots through `AdSlot.astro` / `adSlotHtml()` and the
+rotation registry in `lib/ads.ts`. When AdSense unit ids are pasted into
+`AD_SLOTS`, AdSense becomes primary on side/afterData/mid/listing
+(weight 100 vs Adsterra 25 rotation/passback share); the rail rotates
+among performance networks only and bottom is the native slot.
 
-## Why disabled
-AdSense plan: install only after the AdSense reapplication
-(3–4 weeks of growth + editorial layer complete). Registering now is fine;
-rendering third-party performance-network ads before reapplication risks
-reinforcing the "low value content" judgement.
+## ⚠️ Owner pre-checks (do these in the Adsterra dashboard now)
+1. **Block adult/sexual categories** for radarprice.org (get it in
+   writing from support if the toggle is not self-serve).
+   Betting/dating are owner-acceptable; sexual is not.
+2. **Monitor creatives daily at first** (different geographies if
+   possible). Any pop, sexual or misleading creative: flip
+   `ADSTERRA_ENABLED` to `false` in `web/src/lib/ads.ts` (kill switch —
+   every slot collapses, no placeholder) and tell the network in writing.
+3. **ads.txt**: no Adsterra line has been added. No official Adsterra
+   ads.txt line could be verified from Adsterra's public documentation
+   (2026-12-11 check), and an invented line is worse than none. Fetch
+   the exact line from the dashboard/support and add it verbatim to
+   `web/public/ads.txt` (the Google line already there stays).
+4. Confirm no Popunder / Social Bar / Smartlink / Push units exist on
+   the account for this site — only the banner + native units below.
 
-## Formats verified (2026-12-11)
-Supplied tags are iframe **banners only** — 160x300, 160x600, 300x250,
-320x50, 468x60, 728x90 — plus one **native banner**. No Popunder,
-Social Bar, Smartlink or Push tags were supplied or stored. None may be
-added: owner ban on pop formats, and Google prohibits AdSense on sites
-that launch pop-unders.
+## Formats live (verified tags, 2026-12-11)
+Iframe **banners only** — 160x300, 160x600, 300x250, 320x50, 468x60,
+728x90 — plus one **native banner** (bottom slot). No Popunder, Social
+Bar, Smartlink or Push tags were supplied, stored or rendered; the
+`check-ads.mjs` guard fails the build if a banned format ever appears
+as configured behaviour. Google prohibits AdSense on sites that launch
+pop-unders, so this ban also protects the AdSense account.
 
-## Before enabling (owner-approved step)
-1. In the Adsterra dashboard, confirm adult/sexual categories are blocked
-   for radarprice.org (get it in writing from support if the toggle is
-   not self-serve); betting/dating are owner-acceptable.
-2. Re-verify the current tag-serving host — supplied snippets use
-   `https://bauval.org`; Adsterra rotates domains. Update
-   `ADSTERRA_TAG_HOST` if it changed.
-3. CSP (`web/public/_headers`, currently report-only): add the tag host
-   to `script-src` and `frame-src`. `img-src`/`connect-src` already
-   allow `https:`.
-4. Wire `adsterraBannerHtml` / `adsterraNativeHtml` into chosen slots
-   only (density budget in ads.ts applies across networks), flip
-   `ADSTERRA_ENABLED`, deploy, and monitor creatives daily at first.
+## Slot × size map
+| Slot | Desktop | Mobile | Notes |
+|---|---|---|---|
+| side | 300x250 | 300x250 (320x50 if too narrow) | hero aside |
+| rail | 160x600 sticky | 160x300 in-flow | beside compressed tables |
+| afterData | 468x60 | 300x250 | inside railmain column |
+| mid | 728x90 wide / 468x60 in railmain | 320x50 | loader picks by measured width |
+| listing | 468x60 | 300x250 | markets/rates |
+| bottom | native | native | below tables/FAQ, full content width |
+
+Density is unchanged from the AdSense budget: gold/silver asset pages
+≤4 units, other asset pages ≤5, home 3, listing 4, narrow-table pages
+3, crypto/currencies boards 2. Every unit is visibly labelled
+(«إعلان» / "Advertisement"), reserves its exact height before filling
+(no layout shift), and never renders inside the Capacitor store apps.
+
+## Rotation framework
+`AD_NETWORKS` in `lib/ads.ts` registers all nine approved networks
+(AdSense, Adsterra, Infolinks, HilltopAds, Clickadu, Adcash,
+Revcontent, Coinzilla, Media.net). Only AdSense + Adsterra have codes;
+the rest are disabled/unconfigured plug-in points — **no invented ids**.
+When owner codes arrive for a network: add its unit map, implement its
+markup branch, set `configured: true`, flip `enabled`, set its weight.
+Selection is deterministic per (page path, slot, ISO week) at build
+time, weighted, at most 3 networks per page, zero client JS for the
+decision. Each network's `enabled` flag is its kill switch.
+
+## CSP / tag host
+`web/public/_headers` (report-only) allows `https://bauval.org` in
+script-src, frame-src and connect-src. Adsterra rotates serving
+domains: if tags stop filling, re-verify the current host in the
+dashboard and update `ADSTERRA_TAG_HOST` + `_headers` together.

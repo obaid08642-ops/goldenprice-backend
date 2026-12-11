@@ -62,41 +62,55 @@ export const ADSENSE_LANGS = new Set([
 export const adsSupported = (lang: string | null | undefined): boolean =>
   !!lang && ADSENSE_LANGS.has(lang.toLowerCase());
 
+/** Visible + accessible ad label. Arabic pages get the Arabic word; every
+    other language keeps the plain English label (the aria-label has always
+    been English). No dictionary keys: this must never wait on 97 locales. */
+export const adLabel = (lang?: string | null): string =>
+  lang?.toLowerCase() === "ar" ? "إعلان" : "Advertisement";
+
 /** The exact markup AdSlot.astro renders, for string-built tables and rows
     (lib/render.ts, scripts/live.ts) that cannot mount the Astro component.
-    Returns "" while the unit id is unconfigured or the page language is
-    not AdSense-supported — no placeholder, ever. Callers must pass the
-    page language; omitting it fails closed. */
-export const adSlotHtml = (name: AdSlotName, lang?: string | null): string => {
-  const slot = AD_SLOTS[name];
-  return slot && adsSupported(lang)
-    ? `<div class="adslot" role="complementary" aria-label="Advertisement"><ins class="adsbygoogle" style="display:block" data-ad-client="${ADSENSE_CLIENT}" data-ad-slot="${slot}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>`
-    : "";
+    Network choice goes through the rotation registry below; returns ""
+    when no enabled+configured network may fill the slot — no placeholder,
+    ever. Callers must pass the page language; omitting it fails closed
+    for AdSense (Adsterra has no language restriction). */
+export const adSlotHtml = (
+  name: AdSlotName,
+  lang?: string | null,
+  pageKey = "",
+): string => {
+  const net = pickNetwork(name, lang, pageKey);
+  if (net === "adsense")
+    return `<div class="adslot" data-ad-network="adsense" data-ad-slot-name="${name}" role="complementary" aria-label="Advertisement"><span class="adlabel">${adLabel(lang)}</span><ins class="adsbygoogle" style="display:block" data-ad-client="${ADSENSE_CLIENT}" data-ad-slot="${AD_SLOTS[name]}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>`;
+  if (net === "adsterra") return adsterraSlotHtml(name, lang);
+  return "";
 };
 
 // ---------------------------------------------------------------------------
-// Adsterra (owner account, registered 2026-12-11) — STORED, DISABLED.
+// Adsterra (owner account, registered 2026-12-11) — ACTIVE.
 //
-// Owner decision / AdSense plan: do NOT install or render any Adsterra tag
-// before the AdSense reapplication (3-4 weeks of growth + editorial layer).
-// ADSTERRA_ENABLED stays false until then; nothing in the templates imports
-// or renders these units, so no Adsterra script loads anywhere on the site.
+// Owner override 2026-12-11 (evening): activate now instead of waiting for
+// the AdSense reapplication. Adsterra fills the existing manual slots
+// through AdSlot.astro / adSlotHtml() and the rotation registry below;
+// when AdSense unit ids are pasted into AD_SLOTS above, AdSense becomes
+// primary on its slots and Adsterra rotates as passback/comparison.
 //
 // Formats supplied and verified 2026-12-11: iframe BANNERS only
 // (160x300, 160x600, 300x250, 320x50, 468x60, 728x90) + one NATIVE banner.
 // No Popunder, Social Bar, Smartlink or Push tags were supplied or stored,
 // and none may be added (owner ban; pop-unders also conflict with AdSense).
-// Before enabling: confirm in the Adsterra dashboard that adult/sexual
-// categories are blocked for this site, and re-check creative quality live.
+// OWNER PRE-CHECKS (documented in docs/ADSTERRA.md, repeated in the PR):
+// confirm in the Adsterra dashboard that adult/sexual categories are
+// blocked for this site, and monitor creatives daily at first. Any pop,
+// sexual or misleading creative = flip ADSTERRA_ENABLED to false at once
+// (kill switch; every slot collapses, layout returns to pre-ads state).
 //
-// CSP needed WHEN enabling (web/public/_headers, report-only today):
-//   script-src  += https://bauval.org   (tag host in the supplied snippets;
-//                                         Adsterra rotates serving domains —
-//                                         re-verify the current host first)
-//   frame-src   += https://bauval.org   (iframe banners)
-//   img-src / connect-src already allow https: generally.
+// CSP (web/public/_headers, report-only): the tag host is allowed in
+// script-src, frame-src and connect-src. Adsterra rotates serving
+// domains — if tags stop filling, re-verify the current host in the
+// dashboard and update ADSTERRA_TAG_HOST + _headers together.
 // Full notes: docs/ADSTERRA.md
-export const ADSTERRA_ENABLED = false;
+export const ADSTERRA_ENABLED = true;
 export const ADSTERRA_PUBLISHER_ID = "6271819";
 export const ADSTERRA_TAG_HOST = "https://bauval.org";
 
@@ -116,18 +130,173 @@ export const ADSTERRA_NATIVE = {
 
 export type AdsterraBannerSize = keyof typeof ADSTERRA_BANNERS;
 
-/** Markup for one Adsterra banner. Returns "" while ADSTERRA_ENABLED is
-    false — fail closed, exactly like the AdSense slots above. Wiring this
-    into templates is a separate, owner-approved step after AdSense
-    reapplication. */
-export const adsterraBannerHtml = (size: AdsterraBannerSize): string => {
-  if (!ADSTERRA_ENABLED) return "";
-  const u = ADSTERRA_BANNERS[size];
-  return `<div class="adslot" role="complementary" aria-label="Advertisement"><script>atOptions={'key':'${u.key}','format':'iframe','height':${u.height},'width':${u.width},'params':{}};</script><script data-cfasync="false" src="${ADSTERRA_TAG_HOST}/22/${u.key}"></script></div>`;
+/** Slot plan: candidate sizes per existing slot, best first. The loader
+    measures the rendered slot width and picks the largest candidate that
+    fits, so one slot name serves the wide home/board context (728x90)
+    and the compressed railmain column (468x60) without template changes.
+    `reserveD`/`reserveM` are the creative heights reserved in CSS
+    (--adh/--adhm) so filling never shifts layout (CLS-safe); the empty
+    state is a labelled frame of exactly that height, never a placeholder
+    of a different size. Rail picks by viewport instead of width: the
+    160x600 skyscraper only in the desktop sticky rail, 160x300 in-flow
+    below 1024px. Bottom is the native unit (below tables/FAQ, full
+    content width, adapts to any column). */
+export const AD_SLOT_PLAN: Record<
+  AdSlotName,
+  { sizes: AdsterraBannerSize[] | "native"; reserveD: number; reserveM: number }
+> = {
+  side: { sizes: ["300x250", "320x50"], reserveD: 250, reserveM: 250 },
+  rail: { sizes: ["160x600", "160x300"], reserveD: 600, reserveM: 300 },
+  afterData: { sizes: ["468x60", "300x250", "320x50"], reserveD: 60, reserveM: 250 },
+  mid: { sizes: ["728x90", "468x60", "320x50"], reserveD: 90, reserveM: 50 },
+  listing: { sizes: ["468x60", "300x250", "320x50"], reserveD: 60, reserveM: 250 },
+  bottom: { sizes: "native", reserveD: 260, reserveM: 260 },
 };
 
-/** Markup for the Adsterra native banner. "" while disabled (see above). */
-export const adsterraNativeHtml = (): string =>
-  ADSTERRA_ENABLED
-    ? `<div class="adslot" role="complementary" aria-label="Advertisement"><script async fetchpriority="high" data-cfasync="false" src="${ADSTERRA_TAG_HOST}/21/${ADSTERRA_NATIVE.key}"></script><div id="${ADSTERRA_NATIVE.containerId}"></div></div>`
-    : "";
+/** Markup for one Adsterra slot (banner candidates or native). The loader
+    script (AD_LOADER_JS) fills it client-side; "" while disabled. */
+export const adsterraSlotHtml = (name: AdSlotName, lang?: string | null): string => {
+  if (!ADSTERRA_ENABLED) return "";
+  const plan = AD_SLOT_PLAN[name];
+  const style = `--adh:${plan.reserveD}px;--adhm:${plan.reserveM}px`;
+  const label = `<span class="adlabel">${adLabel(lang)}</span>`;
+  if (plan.sizes === "native")
+    return `<div class="adslot" data-ad-network="adsterra" data-ad-slot-name="${name}" data-ad-native="${ADSTERRA_TAG_HOST}/21/${ADSTERRA_NATIVE.key}" style="${style}" role="complementary" aria-label="Advertisement">${label}<div id="${ADSTERRA_NATIVE.containerId}"></div></div><script>${AD_LOADER_JS}</script>`;
+  const sizes = plan.sizes
+    .map((sz) => `${sz}:${ADSTERRA_BANNERS[sz].key}`)
+    .join(",");
+  const pick = name === "rail" ? ` data-ad-pick="viewport"` : "";
+  return `<div class="adslot" data-ad-network="adsterra" data-ad-slot-name="${name}" data-ad-sizes="${sizes}"${pick} style="${style}" role="complementary" aria-label="Advertisement">${label}</div><script>${AD_LOADER_JS}</script>`;
+};
+
+/** One tiny loader for every Adsterra slot on the page (guarded, so the
+    repeated <script> AdSlot emits per slot runs once). It waits until a
+    slot nears the viewport, then fills slots strictly one at a time:
+    Adsterra banners read the global `atOptions`, so parallel injection
+    would cross-wire sizes/keys. Never runs inside the Capacitor app
+    shell (web ad tags do not belong in the store apps; CSS also hides
+    .adslot there). No pop/push/social formats exist in this loader. */
+export const AD_LOADER_JS = `(function(){if(window.__rpAds)return;window.__rpAds=1;function fill(el,done){var nat=el.getAttribute("data-ad-native");if(nat){var n=document.createElement("script");n.async=true;n.setAttribute("data-cfasync","false");n.src=nat;el.appendChild(n);done();return}var opts=el.getAttribute("data-ad-sizes").split(",").map(function(p){var a=p.split(":"),d=a[0].split("x");return{w:+d[0],h:+d[1],k:a[1]}});var pick=opts[opts.length-1];if(el.getAttribute("data-ad-pick")==="viewport"){pick=window.innerWidth>=1024?opts[0]:pick}else{var avail=el.clientWidth-22;for(var j=0;j<opts.length;j++)if(opts[j].w<=avail){pick=opts[j];break}}window.atOptions={key:pick.k,format:"iframe",height:pick.h,width:pick.w,params:{}};var s=document.createElement("script");s.setAttribute("data-cfasync","false");s.src="${ADSTERRA_TAG_HOST}/22/"+pick.k;var called=false;function fin(){if(!called){called=true;done()}}s.onload=s.onerror=fin;setTimeout(fin,3500);el.appendChild(s)}function run(){if(window.Capacitor)return;var els=[].slice.call(document.querySelectorAll('.adslot[data-ad-network="adsterra"]:not([data-ad-done])'));var queue=[],busy=false;function pump(){if(busy||!queue.length)return;busy=true;var el=queue.shift();el.setAttribute("data-ad-done","1");fill(el,function(){busy=false;pump()})}function enqueue(el){queue.push(el);pump()}if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);enqueue(e.target)}})},{rootMargin:"600px"});els.forEach(function(el){io.observe(el)})}else els.forEach(enqueue)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run()})();`;
+
+// ---------------------------------------------------------------------------
+// Rotation registry — every approved network plugs in by config only.
+//
+// Owner plan (AD-SLOT-ALLOCATION-PLAN-AR-2026-12-11): registering in many
+// networks is not running them all; at most MAX_NETWORKS_PER_PAGE serve a
+// page, each slot has one primary with rotation/passback alternatives,
+// and every network has an `enabled` kill switch. Networks without codes
+// yet are registered here DISABLED and unconfigured — no invented ids;
+// when the owner supplies codes, add the unit map beside Adsterra's,
+// implement its markup branch in adSlotHtml/AdSlot, flip enabled, done.
+//
+// Selection is deterministic per pageview-equivalent: pages are static,
+// so the choice is hashed from (page path, slot, ISO week) at build time
+// and rotates weekly on rebuild — the plan's A/B comparison cadence —
+// with zero client JS for the decision itself. Weights are relative
+// shares among candidates for a slot. AdSense is primary wherever its
+// unit id exists (weight 100 vs Adsterra 25); the rail rotates among
+// performance networks only (AdSense excluded there), and bottom is the
+// native slot (Revcontent primary when its codes arrive, Adsterra now).
+export type AdNetworkName =
+  | "adsense" | "adsterra" | "infolinks" | "hilltopads" | "clickadu"
+  | "adcash" | "revcontent" | "coinzilla" | "medianet";
+
+export interface AdNetworkConfig {
+  name: AdNetworkName;
+  /** Kill switch. False = never renders, whatever else is configured. */
+  enabled: boolean;
+  /** True only when real owner-supplied codes exist in this file. */
+  configured: boolean;
+  slots: AdSlotName[];
+  /** Approved formats/sizes only — pop, pop-under, fullscreen,
+      push, social-bar and smartlink are banned for every network. */
+  sizes: string[];
+  weight: number;
+}
+
+export const MAX_NETWORKS_PER_PAGE = 3;
+
+export const AD_NETWORKS: AdNetworkConfig[] = [
+  { name: "adsense", enabled: true, configured: true,
+    slots: ["side", "afterData", "mid", "listing"], sizes: ["responsive"], weight: 100 },
+  { name: "adsterra", enabled: ADSTERRA_ENABLED, configured: true,
+    slots: ["side", "rail", "afterData", "mid", "listing", "bottom"],
+    sizes: ["160x300", "160x600", "300x250", "320x50", "468x60", "728x90", "native"], weight: 25 },
+  // Awaiting owner codes — config-only plug-in points, never invented ids.
+  { name: "infolinks", enabled: false, configured: false,
+    slots: [], sizes: ["intext"], weight: 0 },
+  { name: "hilltopads", enabled: false, configured: false,
+    slots: ["rail", "bottom"], sizes: ["300x250", "160x600", "728x90", "320x50"], weight: 0 },
+  { name: "clickadu", enabled: false, configured: false,
+    slots: ["rail", "mid"], sizes: ["300x250", "468x60", "320x50"], weight: 0 },
+  { name: "adcash", enabled: false, configured: false,
+    slots: ["rail", "mid"], sizes: ["300x250", "468x60", "320x50"], weight: 0 },
+  { name: "revcontent", enabled: false, configured: false,
+    slots: ["bottom"], sizes: ["native"], weight: 0 },
+  { name: "coinzilla", enabled: false, configured: false,
+    slots: ["mid", "bottom"], sizes: ["728x90", "300x250", "320x50", "native"], weight: 0 },
+  { name: "medianet", enabled: false, configured: false,
+    slots: ["mid", "afterData"], sizes: ["728x90", "300x250", "320x50"], weight: 0 },
+];
+
+/** Rail/bottom are performance/native rotation slots: full weight there,
+    passback share elsewhere (see registry comment). */
+const slotWeight = (net: AdNetworkConfig, slot: AdSlotName): number =>
+  net.name === "adsterra" && (slot === "rail" || slot === "bottom")
+    ? 100
+    : net.weight;
+
+const hashStr = (s: string): number => {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+};
+
+/** ISO-week bucket so rotation turns over weekly at rebuild time. */
+const weekBucket = (): string => {
+  const d = new Date();
+  const day = (d.getUTCDay() + 6) % 7;
+  d.setUTCDate(d.getUTCDate() - day + 3);
+  const yearStart = Date.UTC(d.getUTCFullYear(), 0, 4);
+  const week = 1 + Math.round(((d.getTime() - yearStart) / 86400000 - 3) / 7);
+  return `${d.getUTCFullYear()}W${week}`;
+};
+
+/** Networks allowed on this page at all (cap: MAX_NETWORKS_PER_PAGE),
+    chosen deterministically from enabled+configured networks. */
+export const pageNetworks = (pageKey: string): AdNetworkName[] =>
+  AD_NETWORKS.filter((n) => n.enabled && n.configured)
+    .sort((a, b) =>
+      hashStr(`${pageKey}|${a.name}|${weekBucket()}`) -
+      hashStr(`${pageKey}|${b.name}|${weekBucket()}`))
+    .slice(0, MAX_NETWORKS_PER_PAGE)
+    .map((n) => n.name);
+
+/** Which network fills one slot on one page, or null (slot collapses).
+    AdSense additionally requires a pasted unit id for the slot and an
+    AdSense-supported page language; Adsterra has no language gate, so
+    the 48 unsupported languages still monetize through rotation. */
+export const pickNetwork = (
+  slot: AdSlotName,
+  lang?: string | null,
+  pageKey = "",
+): AdNetworkName | null => {
+  const allowed = new Set(pageNetworks(pageKey));
+  const candidates = AD_NETWORKS.filter(
+    (n) =>
+      n.enabled && n.configured && allowed.has(n.name) &&
+      n.slots.includes(slot) && slotWeight(n, slot) > 0 &&
+      (n.name !== "adsense" || (!!AD_SLOTS[slot] && adsSupported(lang))),
+  );
+  if (!candidates.length) return null;
+  const total = candidates.reduce((sum, n) => sum + slotWeight(n, slot), 0);
+  let roll = hashStr(`${pageKey}|${slot}|${weekBucket()}`) % total;
+  for (const n of candidates) {
+    roll -= slotWeight(n, slot);
+    if (roll < 0) return n.name;
+  }
+  return candidates[candidates.length - 1].name;
+};

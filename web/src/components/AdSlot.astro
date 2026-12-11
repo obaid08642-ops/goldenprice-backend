@@ -1,17 +1,28 @@
 ---
-import { ADSENSE_CLIENT, AD_SLOTS, adsSupported, type AdSlotName } from "../lib/ads";
+import {
+  ADSENSE_CLIENT, AD_SLOTS, adLabel, adsterraSlotHtml,
+  pickNetwork, type AdSlotName,
+} from "../lib/ads";
 
-// lang is required and fails closed: Google ad code must not render on
-// pages whose primary language AdSense does not support (lib/ads.ts).
-// Styling lives in styles/global.css (.adslot) — the old scoped <style>
-// here never reached adSlotHtml() markup or rail/side contexts.
+// One choke point for every manual ad slot on the site. The rotation
+// registry in lib/ads.ts decides which enabled+configured network fills
+// this slot on this page (deterministic per path+slot+week, max 3
+// networks per page); AdSense additionally fails closed on unsupported
+// languages and empty unit ids, Adsterra fills meanwhile. No network
+// chosen = no markup at all, never a placeholder box. Styling lives in
+// styles/global.css (.adslot/.adlabel) so adSlotHtml() string markup
+// and rail/side contexts share it. Pop/push/social formats do not exist
+// here by design (owner ban; see docs/ADSTERRA.md).
 interface Props { name: AdSlotName; lang: string }
 const { name, lang } = Astro.props;
-const slot = adsSupported(lang) ? AD_SLOTS[name] : "";
+const net = pickNetwork(name, lang, Astro.url.pathname);
+const adsterra = net === "adsterra" ? adsterraSlotHtml(name, lang) : "";
 ---
-{slot && (
-  <div class="adslot" role="complementary" aria-label="Advertisement">
-    <ins class="adsbygoogle" style="display:block" data-ad-client={ADSENSE_CLIENT} data-ad-slot={slot} data-ad-format="auto" data-full-width-responsive="true"></ins>
+{net === "adsense" && (
+  <div class="adslot" data-ad-network="adsense" data-ad-slot-name={name} role="complementary" aria-label="Advertisement">
+    <span class="adlabel">{adLabel(lang)}</span>
+    <ins class="adsbygoogle" style="display:block" data-ad-client={ADSENSE_CLIENT} data-ad-slot={AD_SLOTS[name]} data-ad-format="auto" data-full-width-responsive="true"></ins>
     <script is:inline>(adsbygoogle = window.adsbygoogle || []).push({});</script>
   </div>
 )}
+{adsterra && <Fragment set:html={adsterra} />}
