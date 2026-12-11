@@ -539,8 +539,20 @@ html.rp-app #rp-splash{position:fixed;inset:0;z-index:2000;background:linear-gra
    reserve space for an ad that does not exist. Filled units get a quiet
    premium frame (card surface, gold top rule — the table-header accent)
    so the space reads as a designed slot, never a stray box. */
-.adslot{margin:14px 0;text-align:center;min-height:90px;overflow:hidden;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:var(--r);padding:10px;box-sizing:border-box}
+/* Reserved height per slot (--adh desktop / --adhm mobile, set inline
+   from AD_SLOT_PLAN in lib/ads.ts; +37px = label row, padding, borders)
+   so a filling creative never shifts layout. The visible label keeps
+   every unit honestly marked as advertising in both directions. */
+.adslot{position:relative;margin:14px 0;text-align:center;min-height:calc(var(--adh,90px) + 37px);overflow:hidden;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:var(--r);padding:26px 10px 10px;box-sizing:border-box}
+.adslot .adlabel{position:absolute;top:6px;inset-inline-start:12px;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 .adslot ins{display:block;max-width:100%;margin-inline:auto}
+.adslot iframe{display:block;max-width:100%;margin-inline:auto;border:0}
+@media(max-width:1023px){.adslot{min-height:calc(var(--adhm,50px) + 37px)}}
+/* web ad tags never run inside the Capacitor store apps (loader also
+   guards); hide the frames and give the rail column back to content */
+html.rp-app .adslot{display:none}
+html.rp-app .adrail{display:none!important}
+html.rp-app .withrail{grid-template-columns:minmax(0,1fr)!important}
 .side .adslot{margin:0}
 /* Desktop asset-page layout (owner complaint 2026-12-11: tables stretched
    the full 1240px row and the empty desktop space carried no ad slots).
@@ -563,11 +575,14 @@ html.rp-app #rp-splash{position:fixed;inset:0;z-index:2000;background:linear-gra
 .withrail .railmain{display:grid;gap:14px;min-width:0;align-content:start}
 .adrail{min-width:0}
 .adrail:not(:has(.adslot)){display:none}
-.adrail .adslot{margin:0}
+.adrail .adslot{margin:0 auto;max-width:220px}
 @media(min-width:1024px){
-.withrail:has(>.adrail .adslot){grid-template-columns:minmax(0,54fr) minmax(300px,46fr);gap:22px;align-items:start}
+.withrail:has(>.adrail .adslot){grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
 .withrail:has(>.adrail .adslot) .adrail{position:sticky;top:84px}
-.withrail:has(>.adrail .adslot) .adrail .adslot{min-height:280px}
+.withrail:has(>.adrail .adslot) .adrail .adslot{max-width:220px;margin-inline:auto}
+/* mid inside the compressed column fits 468x60, not the wide-context
+   728x90 its reserve assumes; match the reserve to the context */
+.withrail .railmain .adslot[data-ad-slot-name="mid"]{--adh:60px}
 /* compressed tables/cards in the narrowed rail context: tighter columns
    so figures stay on one line at half width instead of wrapping */
 .withrail:has(>.adrail .adslot) .card{padding:18px 20px}
@@ -617,4 +632,18 @@ html.rp-app #rp-splash{position:fixed;inset:0;z-index:2000;background:linear-gra
 /* wide tables inside the compressed column scroll in .tbl (existing
    rule) rather than crushing; keep their readable minimum */
 .withrail:has(>.adrail .adslot) table.twide{min-width:600px}
+}
+
+/* Table compression to content width (owner 2026-12-11: 3-column tables
+   still spanned the full row with huge column gaps — the rail only
+   engages when a slot renders, and table{width:100%} stretched every
+   table to its card even inside the compressed column). Desktop only:
+   ordinary tables now size to their content (480px floor so label/value
+   tables keep readable columns, 100% cap so wide tables fill the card
+   and scroll in .tbl as before), centred in the card; .twide dense
+   tables keep full width. Mobile is untouched: full-width, scroll-safe.
+   Numbers already tabular via .n; RTL mirrors via logical centring. */
+@media(min-width:1024px){
+table:not(.twide){width:auto;min-width:min(100%,480px);max-width:100%;margin-inline:auto}
+.withrail:has(>.adrail .adslot) table:not(.twide){min-width:min(100%,440px)}
 }
