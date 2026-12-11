@@ -16,6 +16,7 @@ import { hasCoins } from "../data/coins";
 import { hasCityPage } from "../data/cities";
 import { cstr } from "../data/city-strings";
 import { assetName } from "../lib/render";
+import { adsSupported } from "../lib/ads";
 
 interface Props {
   lang: Lang; country: Country; slug: string; title: string; description: string;
@@ -110,8 +111,11 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-VHDQWFSFRM"></script>
   {/* Google AdSense loader (owner account). Manual ad units only — placements are
       fixed in the templates via AdSlot; no pop-ups or vignettes are ever injected.
+      The loader itself is gated to AdSense-supported languages (lib/ads.ts):
+      Google ad code must not run on unsupported-language pages at all.
       The loader is injected only on the website: inside the store apps (Capacitor)
       it must not run — AdSense is a web product; app advertising would be AdMob. */}
+  {adsSupported(lang) && (
   <script is:inline>
     if (!window.Capacitor) {
       const s = document.createElement("script");
@@ -121,6 +125,7 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
       document.head.appendChild(s);
     }
   </script>
+  )}
   {/* App-shell gate: mark the document when running inside the Capacitor app
       (same window.Capacitor detection as the GA/AdSense gates above) so the
       loading-splash overlay below can display. Web visitors never get the
