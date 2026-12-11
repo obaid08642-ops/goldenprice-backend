@@ -508,6 +508,9 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
     )}
 
     {isHome && briefHtml && <section class="card" id="brief" set:html={briefHtml} />}
+    {isHome && analysisParas.length === 0 && (
+      <p class="k small">{t(lang, "source_note", { s: sourceName })} <a href={`/${lang}/methodology/`}>{howCalcLabel}</a></p>
+    )}
 
     {isHome && analysisParas.length > 0 && (
       <section class="card prose" id="analysis"><h2>{analysisTitle}</h2>
