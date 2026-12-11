@@ -31,9 +31,9 @@ export const PAGE_TYPES = ["tradable", "gold", "fx", "crypto", "stock"];
 // admin. `linkHint` tells the owner exactly what to paste.
 export const PARTNER_REGISTRY = [
   { id: "tradingview", name: "TradingView", pageTypes: ["tradable", "gold", "fx", "crypto", "stock"], linkHint: "Partner link from tradingview.com/partner-program dashboard (URL with your partner ID)",
-    titleEn: "Trade with our partner TradingView", titleAr: "تداول مع شريكنا TradingView",
-    bodyEn: "Live charts and pro tools for every market — click through, create your account and follow the price like a trader.",
-    bodyAr: "رسوم بيانية مباشرة وأدوات احترافية لكل سوق — اضغط للانتقال، أنشئ حسابك وتابع السعر كالمتداولين.",
+    titleEn: "Trade with TradingView", titleAr: "تداول مع TradingView",
+    bodyEn: "Live charts and pro tools for every market — click through, create your account and follow the price like a trader. See TradingView's current monthly and annual plans and pricing on its website.",
+    bodyAr: "رسوم بيانية مباشرة وأدوات احترافية لكل سوق — اضغط للانتقال، أنشئ حسابك وتابع السعر كالمتداولين. اطّلع على خطط TradingView الشهرية والسنوية وأسعارها الحالية على موقع TradingView.",
     ctaEn: "Click here — start with TradingView", ctaAr: "اضغط هنا — ابدأ مع TradingView" },
   { id: "bullionvault", name: "BullionVault", pageTypes: ["gold"], linkHint: "Referral link: https://www.bullionvaultaffiliate.com/YOURUSERNAME/en",
     titleEn: "Own real gold with our partner BullionVault", titleAr: "امتلك ذهبًا حقيقيًا مع شريكنا BullionVault",
