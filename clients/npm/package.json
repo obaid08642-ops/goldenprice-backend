@@ -1,0 +1,38 @@
+{
+ "author": "Radar Price <support@radarprice.org>",
+ "description": "Client for the Radar Price API \u2014 live gold, metals, energy, agriculture, crypto, FX and stock prices, per-country local prices and verified local fuel prices. Free tier.",
+ "engines": {
+  "node": ">=18"
+ },
+ "exports": {
+  ".": {
+   "import": "./src/index.js",
+   "types": "./src/index.d.ts"
+  }
+ },
+ "files": [
+  "src",
+  "README.md",
+  "LICENSE"
+ ],
+ "homepage": "https://radarprice.org/en/developers/",
+ "keywords": [
+  "gold price",
+  "silver",
+  "commodities",
+  "crypto",
+  "forex",
+  "fuel prices",
+  "api",
+  "radar price"
+ ],
+ "license": "MIT",
+ "main": "src/index.js",
+ "name": "radarprice",
+ "scripts": {
+  "test": "node --test test/client.test.js"
+ },
+ "type": "module",
+ "types": "src/index.d.ts",
+ "version": "0.1.0"
+}
