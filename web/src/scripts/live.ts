@@ -4,7 +4,6 @@ import { ASSETS, perUnit, TROY_OZ_G } from "../data/assets";
 import { COUNTRIES, langsFor } from "../data/countries";
 import { registerDict, t, assetLabel } from "../i18n/ui";
 import { countryName, fmt, pct } from "../lib/format";
-import { adSlotHtml } from "../lib/ads";
 import { renderBars, renderCurrencies, renderHero, renderHomeCatRest, renderMarkets, renderMarketsAll, renderRates, renderLocalGram, renderBeforeYouBuy, renderSide, renderStats, renderTicker, renderUsed, renderWatchlist, renderWeights, local, type Ctx, renderBrief } from "../lib/render";
 import { assetHref } from "../lib/paths";
 import { calcMaking, defaultMakingPerGram, karatGramPrice, makingBoundsPerGram } from "../lib/making-calc";
@@ -1038,8 +1037,6 @@ if (page) {
         const chg = prev ? ((d.value - prev) / prev) * 100 : null;
         return `<tr${i >= 10 ? " hidden" : ""}><td>${new Date(d.date).toLocaleDateString(boot.lang, { day: "numeric", month: "short", year: "numeric" })}</td><td class="n">${fmt(boot.lang, cvv(d.value))}</td><td class="n ${chg != null && chg < 0 ? "dn" : "up"}">${chg != null ? (chg >= 0 ? "+" : "") + chg.toFixed(2) + "%" : "—"}</td></tr>`;
       });
-      const histAd = adSlotHtml("inTable");
-      if (histAd && histRows.length > 9) histRows.splice(9, 0, `<tr class="adrow"><td colspan="3">${histAd}</td></tr>`);
       body.innerHTML = histRows.join("");
       sec.hidden = false;
       // Gold page only: the per-karat previous-days table reuses this same
