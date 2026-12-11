@@ -16,38 +16,67 @@ const country = COUNTRIES.find((c) => langsFor(c)[0] === lang) ?? COUNTRIES.find
 const title = t(lang, legal);
 const paras = legalOf(lang, legal, SITE_NAME);
 const api = import.meta.env.PUBLIC_API_URL || "https://api.radarprice.org";
+
+// Editorial depth for the trust pages (AdSense low-value-content fix,
+// 2026-12-11). The dictionaries stay untouched: check-i18n requires every
+// one of the 97 dicts to mirror the English array lengths, so long-form
+// EN/AR copy lives here, following the existing en/ar-only pattern used
+// for the compare/partners footer links. Other languages keep their
+// translated paragraphs above plus the tools card below. No upstream
+// provider is ever named; the displayed source is the Radar Price
+// database («المصدر: قاعدة بيانات رادار الأسعار»).
+const EDITORIAL: Record<string, Record<string, { h: string; p: string }[]>> = {
+  about: {
+    en: [
+      { h: "Why Radar Price exists", p: "A global gold price in dollars per ounce does not answer the question most people actually ask: what does a gram of 21-karat gold cost today in my country, in my currency, at a real shop? The same gap applies to fuel, silver, currencies and everyday commodities. Radar Price (رادار الأسعار) was built to close that gap — one place that shows the global benchmark and the local price side by side, in the reader's own language, with the difference explained instead of hidden." },
+      { h: "What is original here", p: "The local layer is our own research, not a copied feed. For 198 countries we research what licensed local sellers and official boards actually charge: bar and coin prices by size, the making charge (مصنعية) added to jewellery, typical dealer premiums, buy-back discounts and the taxes that apply to each. Premiums are recorded per bar size, because a 1-gram bar and a 100-gram bar never carry the same percentage over the metal value — smaller bars cost more per gram to make and distribute, and our tables show that curve instead of a single blended number." },
+      { h: "Honest labels, always", p: "Where we have researched a local price, the page says so and shows its date. Where we have not, the figure is labelled an estimate and built transparently from the global price, the exchange rate and the median premium of researched countries. An estimate is never dressed up as a researched price, a stale price is never presented as current, and if we cannot source a price we show it as unavailable rather than inventing one. The source shown for our data is «المصدر: قاعدة بيانات رادار الأسعار» (Source: the Radar Price database)." },
+      { h: "Tools, not just tables", p: "Prices are only useful if you can act on them, so the site is built around tools: calculators for gold value by weight and karat, zakat on gold and silver, profit and unit conversion; a converter for all 166 currencies against the dollar and any pair; price alerts; a private My Gold tracker that stores your holdings only in your own browser; embeddable widgets; and a free API — with an MCP interface for AI agents — so developers and other services can build on the same data, including the researched local prices." },
+      { h: "A daily brief, in plain language", p: "Every day we publish a market brief and, for Arabic readers, a short daily video summarising what moved and why it matters, generated from our own stored price history. The forecast page does not invent predictions: it lists price targets published by named banks and institutions, each with its source and the date we checked it, so readers can judge the forecast by who made it." },
+      { h: "Who it is for", p: "Radar Price is for the person buying or selling gold jewellery who wants to know how much of the shop price is metal and how much is making charge; for savers comparing bar sizes and premiums; for families checking fuel, currency and living costs before a trip or a transfer; for shopkeepers and journalists who need a dated, citable local figure; and for developers who need local prices, not just global ones, through an API." },
+      { h: "Corrections policy", p: "If you spot a wrong price, write to support@radarprice.org with the asset, the country and where you saw the correct value. Confirmed errors are corrected in the underlying data, and because every page, table, calculator and API response is generated from that data, the correction appears everywhere the figure is shown. We would rather mark a price unavailable than leave a wrong one standing." },
+      { h: "Who runs it", p: "Radar Price (رادار الأسعار) is an independent price-information service. We do not sell gold, hold customer money, or execute trades, and nothing on the site is investment advice. The single point of contact for questions, corrections and partnerships is support@radarprice.org." },
+    ],
+    ar: [
+      { h: "لماذا يوجد رادار الأسعار؟", p: "السعر العالمي للذهب بالدولار للأونصة لا يجيب عن السؤال الذي يسأله معظم الناس فعلًا: كم سعر جرام الذهب عيار 21 اليوم في بلدي، بعملتي، وعند محل حقيقي؟ والفجوة نفسها تنطبق على الوقود والفضة والعملات والسلع اليومية. بُني رادار الأسعار (Radar Price) لسد هذه الفجوة: مكان واحد يعرض السعر العالمي المرجعي والسعر المحلي جنبًا إلى جنب، بلغة القارئ نفسه، مع شرح الفرق بدل إخفائه." },
+      { h: "ما الذي هو أصيل هنا؟", p: "الطبقة المحلية هي بحثنا الخاص، وليست خلاصة منسوخة. في 198 دولة نبحث فيما تتقاضاه فعلًا جهات البيع المحلية المرخصة واللوحات الرسمية: أسعار السبائك والعملات حسب الحجم، والمصنعية المضافة إلى المشغولات، وعلاوات التجار المعتادة، وخصومات إعادة الشراء، والضرائب المطبقة على كل منها. وتُسجَّل العلاوات لكل حجم سبيكة على حدة، لأن سبيكة الجرام الواحد وسبيكة المئة جرام لا تحملان أبدًا النسبة نفسها فوق قيمة المعدن — فالسبائك الأصغر تكلف أكثر لكل جرام في التصنيع والتوزيع، وجداولنا تعرض هذا المنحنى بدل رقم واحد مدمج." },
+      { h: "تسميات صادقة دائمًا", p: "حيث بحثنا سعرًا محليًا، تقول الصفحة ذلك وتعرض تاريخه. وحيث لم نبحث، يُسمّى الرقم تقديرًا صراحة ويُبنى بشفافية من السعر العالمي وسعر الصرف ووسيط علاوات الدول المدروسة. ولا يُقدَّم التقدير أبدًا على أنه سعر مدروس، ولا يُعرض سعر قديم على أنه حالي، وإذا تعذر علينا توفير سعر من مصدر نعرضه على أنه غير متاح بدل اختراعه. والمصدر المعروض لبياناتنا هو «المصدر: قاعدة بيانات رادار الأسعار»." },
+      { h: "أدوات، لا جداول فقط", p: "الأسعار لا تفيد إلا إذا أمكن التصرف بناءً عليها، لذلك بُني الموقع حول الأدوات: حاسبات لقيمة الذهب حسب الوزن والعيار، وزكاة الذهب والفضة، والربح وتحويل الوحدات؛ ومحول لكل العملات الـ166 مقابل الدولار وأي زوج عملات؛ وتنبيهات أسعار؛ ومتتبع «ذهبي» خاص يحفظ مقتنياتك في متصفحك فقط؛ وعناصر قابلة للتضمين؛ وواجهة برمجية (API) مجانية — مع واجهة MCP لوكلاء الذكاء الاصطناعي — ليبني المطورون والخدمات الأخرى على البيانات نفسها، بما فيها الأسعار المحلية المدروسة." },
+      { h: "موجز يومي بلغة بسيطة", p: "ننشر كل يوم موجزًا للسوق، وللقراء بالعربية فيديو يوميًا قصيرًا يلخص ما تحرك ولماذا يهم، مولّدًا من سجل الأسعار التاريخي المحفوظ لدينا. وصفحة التوقعات لا تخترع تنبؤات: بل تعرض أهدافًا سعرية نشرتها بنوك ومؤسسات بأسمائها، كلٌّ مع مصدره وتاريخ التحقق منه، ليحكم القارئ على التوقع بحسب من أصدره." },
+      { h: "لمن هذا الموقع؟", p: "رادار الأسعار لمن يشتري أو يبيع المشغولات الذهبية ويريد أن يعرف كم من سعر المحل معدن وكم مصنعية؛ وللمدّخرين الذين يقارنون أحجام السبائك وعلاواتها؛ وللأسر التي تتحقق من الوقود والعملات وتكاليف المعيشة قبل سفر أو تحويل؛ ولأصحاب المحلات والصحفيين الذين يحتاجون رقمًا محليًا مؤرخًا قابلًا للاستشهاد؛ وللمطورين الذين يحتاجون الأسعار المحلية، لا العالمية فقط، عبر واجهة برمجية." },
+      { h: "سياسة التصحيح", p: "إذا لاحظت سعرًا خاطئًا، راسلنا على support@radarprice.org مع ذكر الأصل والدولة والمكان الذي رأيت فيه القيمة الصحيحة. تُصحَّح الأخطاء المؤكدة في البيانات الأساسية، ولأن كل صفحة وجدول وحاسبة واستجابة واجهة برمجية مولّدة من تلك البيانات، يظهر التصحيح في كل موضع يظهر فيه الرقم. ونفضّل أن نعرض السعر على أنه غير متاح على أن نترك سعرًا خاطئًا قائمًا." },
+      { h: "من يدير الموقع؟", p: "رادار الأسعار (Radar Price) خدمة مستقلة لمعلومات الأسعار. لا نبيع الذهب ولا نحتفظ بأموال العملاء ولا ننفذ صفقات، ولا شيء في الموقع يُعد نصيحة استثمارية. ونقطة التواصل الوحيدة للأسئلة والتصحيحات والشراكات هي support@radarprice.org." },
+    ],
+  },
+  methodology: {
+    en: [
+      { h: "How the local research is done", p: "For each researched country we sample several licensed sellers with real shops or published boards, more than once and hours apart, and record the median premium for each bar size separately. A single shop's promotional price never becomes the country figure, and a figure that cannot be corroborated is left out rather than guessed. Each researched record carries the date it was verified, and records are refreshed in waves, country by country, so the date on the page tells you exactly how fresh the local layer is." },
+      { h: "Making charges and premiums, explained", p: "Two different costs sit on top of the metal value and we keep them separate. The making charge is the workmanship fee on jewellery, usually quoted per gram, and it is largely lost on resale. The premium is what a bar or coin costs above its metal content, and it falls as size grows because minting, assay, packaging and distribution are spread over more grams. Showing both numbers — instead of one shop price — is what lets a buyer judge whether a quote is fair before paying it." },
+      { h: "What we refuse to do", p: "We never nudge a displayed price between updates to make a page look alive; the pulse on a price means the underlying value actually changed. We never fill a missing price with a plausible-looking invention, never present an estimate as a researched local price, and never publish a forecast without naming who made it. Where a market is closed or a series is monthly, the latest real value is shown with its date." },
+      { h: "Corrections and accountability", p: "Every figure on the site — page, table, calculator, widget and API alike — is generated from one stored dataset, so a correction made once is a correction made everywhere. Report a suspected error to support@radarprice.org with the asset, country and the value you saw elsewhere; confirmed errors are fixed in the data and the affected pages regenerate from it. The source line shown with our data is «المصدر: قاعدة بيانات رادار الأسعار» (Source: the Radar Price database)." },
+    ],
+    ar: [
+      { h: "كيف يُجرى البحث المحلي؟", p: "في كل دولة مدروسة نأخذ عينات من عدة جهات بيع مرخصة لها محلات حقيقية أو لوحات منشورة، أكثر من مرة وبفاصل ساعات، ونسجل وسيط العلاوة لكل حجم سبيكة على حدة. ولا يصبح السعر الترويجي لمحل واحد هو رقم الدولة أبدًا، والرقم الذي لا يمكن تأكيده يُترك بدل تخمينه. ويحمل كل سجل مدروس تاريخ التحقق منه، وتُحدَّث السجلات على موجات، دولة بعد دولة، فيخبرك التاريخ على الصفحة بمدى حداثة الطبقة المحلية بالضبط." },
+      { h: "المصنعية والعلاوة، مشروحتين", p: "تكلفتان مختلفتان تجلسان فوق قيمة المعدن ونبقيهما منفصلتين. المصنعية هي أجر تصنيع المشغولات، ويُذكر عادة لكل جرام، ويُفقد معظمه عند إعادة البيع. والعلاوة هي ما تكلفه السبيكة أو العملة فوق محتواها المعدني، وتنخفض كلما كبر الحجم لأن السك والفحص والتغليف والتوزيع تتوزع على جرامات أكثر. وعرض الرقمين — بدل سعر محل واحد — هو ما يمكّن المشتري من الحكم على عدالة العرض قبل دفعه." },
+      { h: "ما نرفض فعله", p: "لا نحرّك أبدًا سعرًا معروضًا بين التحديثات لجعل الصفحة تبدو حية؛ فنبض السعر يعني أن القيمة الأساسية تغيرت فعلًا. ولا نملأ أبدًا سعرًا مفقودًا باختراع يبدو معقولًا، ولا نقدم تقديرًا على أنه سعر محلي مدروس، ولا ننشر توقعًا دون تسمية من أصدره. وحيث يكون السوق مغلقًا أو السلسلة شهرية، تُعرض أحدث قيمة حقيقية مع تاريخها." },
+      { h: "التصحيح والمساءلة", p: "كل رقم في الموقع — الصفحة والجدول والحاسبة والعنصر القابل للتضمين والواجهة البرمجية على السواء — مولّد من مجموعة بيانات محفوظة واحدة، فالتصحيح الذي يُجرى مرة واحدة هو تصحيح في كل مكان. أبلغ عن خطأ مشتبه به على support@radarprice.org مع ذكر الأصل والدولة والقيمة التي رأيتها في مكان آخر؛ فالأخطاء المؤكدة تُصلح في البيانات وتُعاد توليد الصفحات المتأثرة منها. وسطر المصدر المعروض مع بياناتنا هو «المصدر: قاعدة بيانات رادار الأسعار»." },
+    ],
+  },
+};
+const editorial = EDITORIAL[legal]?.[lang] ?? [];
+const toolsHeading = lang === "ar" ? "أدواتنا الأصلية وصفحات الثقة" : lang === "en" ? "Our original tools and trust pages" : t(lang, "about");
+
 const ui = { ok: t(lang, legal === "contact" ? "contact_ok" : "dev_key"), err: t(lang, legal === "contact" ? "contact_err" : "dev_err") };
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/${legal}/`} alternates={alternates} title={`${title} – ${SITE_NAME}`} description={paras[0] ?? title}>
   <main class="m" id="page" data-api={api} data-ui={JSON.stringify(ui)}>
-    <section class="card prose"><h1>{title}</h1>{paras.map((p) => <p>{p}</p>)}</section>
-    {/* Trust/editorial sections (AdSense readiness, 2026-12-11). The legal
-        arrays in every dictionary must keep identical lengths for the i18n
-        parity checker, so the dated enrichment with real links lives here
-        for English/Arabic instead of as new array entries; the privacy
-        advertising disclosure additionally renders in English on every
-        other language so the Google disclosure is present wherever ads
-        may run. */}
-    {legal === "about" && lang === "en" && (
-      <section class="card prose">
-        <h2>Who we are and what this site is for</h2>
-        <p>Radar Price is an independent price-information service operated by Radar Price. Its purpose is to show, in one place and in the visitor's own language and currency, what metals, energy, commodities, cryptocurrencies, indices, shares and currencies cost globally — and, where we have researched it, what they actually cost locally after taxes, making charges and dealer premiums.</p>
-        <p>That local research is our original work: for 198 countries we check what local dealers, associations and official sources charge, and we publish the figure with its source and date beside it. Where no verified local figure exists, the page says so and shows the global price converted at the current exchange rate, labelled as such — never dressed up as a local quote.</p>
-        <h2>Editorial and corrections policy</h2>
-        <p>Prices are data, not opinion: we do not publish predictions as facts, and the one forecast page lists bank targets with their publisher and the date checked. If a price, source or date on any page is wrong, tell us through the <a href={`/${lang}/contact/`}>contact page</a> or at <a href="mailto:support@radarprice.org">support@radarprice.org</a> — confirmed errors are corrected and the corrected figure keeps its source and date visible. How every number is produced is explained on the <a href={`/${lang}/methodology/`}>methodology page</a>.</p>
-        <p>Last updated: 11 December 2026.</p>
-      </section>
-    )}
-    {legal === "about" && lang === "ar" && (
-      <section class="card prose">
-        <h2>من نحن وما الغرض من هذا الموقع</h2>
-        <p>«رادار الأسعار» خدمة مستقلة لمعلومات الأسعار يديرها «رادار الأسعار». والغرض منها أن تعرض في مكان واحد وبلغة الزائر وعملته أسعار المعادن والطاقة والسلع والعملات المشفرة والمؤشرات والأسهم والعملات عالميًا — وحيثما بحثنا الأمر، ما تكلّفه فعليًا محليًا بعد الضرائب والمصنعية وعلاوات التجار.</p>
-        <p>هذا البحث المحلي هو عملنا الأصلي: ففي 198 دولة نتحقق مما تتقاضاه جهات البيع المحلية والجمعيات والمصادر الرسمية، وننشر الرقم مع مصدره وتاريخه بجانبه. وحيثما لا يوجد رقم محلي موثّق، تقول الصفحة ذلك صراحة وتعرض السعر العالمي محوَّلًا بسعر الصرف الحالي وموسومًا بذلك — ولا يُقدَّم أبدًا على أنه عرض سعر محلي.</p>
-        <h2>سياسة التحرير والتصحيح</h2>
-        <p>الأسعار بيانات لا آراء: لا ننشر التوقعات على أنها حقائق، وصفحة التوقعات الوحيدة تعرض أهداف البنوك مع ناشرها وتاريخ التحقق منها. وإذا كان أي سعر أو مصدر أو تاريخ في أي صفحة خاطئًا، أخبرنا عبر <a href={`/${lang}/contact/`}>صفحة الاتصال</a> أو على <a href="mailto:support@radarprice.org">support@radarprice.org</a> — فالأخطاء المؤكدة تُصحَّح ويبقى مصدر الرقم المصحَّح وتاريخه ظاهرين. وكيفية إنتاج كل رقم مشروحة في <a href={`/${lang}/methodology/`}>صفحة المنهجية</a>.</p>
-        <p>آخر تحديث: 11 ديسمبر 2026.</p>
-      </section>
-    )}
+    <section class="card prose"><h1>{title}</h1>{paras.map((p) => <p>{p}</p>)}{editorial.map((s) => (<><h2>{s.h}</h2><p>{s.p}</p></>))}</section>
+    {/* Privacy advertising disclosure + terms affiliate/indicative-price
+        sections (AdSense readiness, 2026-12-11; re-ported onto main after
+        #514 added the about/methodology editorial depth above, so the
+        duplicate about sections from the original slice are dropped).
+        The privacy disclosure renders in English on non-ar languages so
+        the Google disclosure is present wherever ads may run. */}
     {legal === "privacy" && (
       <section class="card prose" lang={lang === "ar" ? "ar" : "en"}>
         <h2>{lang === "ar" ? "الإعلانات وملفات تعريف الارتباط الخاصة بأطراف ثالثة" : "Advertising and third-party cookies"}</h2>
@@ -83,6 +112,11 @@ const ui = { ok: t(lang, legal === "contact" ? "contact_ok" : "dev_key"), err: t
         <p>قد تحمل الصفحات إعلانات موسومة بوضوح تعرضها Google AdSense. وتحمل بعض الصفحات أيضًا روابط شركاء (تسويق بالعمولة) مُفصحًا عنها بجانب الرابط نفسه؛ فإذا اشتريت عبر أحدها فقد نكسب عمولة دون أي تكلفة إضافية عليك. ولا تغيّر علاقات الإعلان أو العمولة أبدًا الأسعار أو التقديرات أو الترتيب المعروض.</p>
         <p>آخر تحديث لهذه الشروط: 11 ديسمبر 2026. للأسئلة: <a href="mailto:support@radarprice.org">support@radarprice.org</a>.</p>
       </section>
+    )}
+    {(legal === "about" || legal === "methodology") && (
+      <section class="card prose"><h2>{toolsHeading}</h2><p>
+        <a href={`/${lang}/currencies/`}>{t(lang, "curr_title")}</a> · <a href={`/${lang}/my-gold/`}>{t(lang, "mg_nav")}</a> · <a href={`/${lang}/news/`}>{t(lang, "nw_title")}</a> · <a href={`/${lang}/developers/`}>{t(lang, "developers")}</a> · <a href={`/${lang}/${legal === "about" ? "methodology" : "about"}/`}>{t(lang, legal === "about" ? "methodology" : "about")}</a> · <a href={`/${lang}/contact/`}>{t(lang, "contact")}</a>
+      </p></section>
     )}
     {legal === "privacy" && (lang === "en" || lang === "ar") && (
       <section class="card prose"><p><a href={`/${lang}/data-deletion/`}>{DELETION[lang].privacyLinkLabel}</a> — {DELETION[lang].privacyLinkLine}</p></section>

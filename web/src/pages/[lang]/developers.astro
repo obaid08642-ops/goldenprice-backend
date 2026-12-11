@@ -43,7 +43,7 @@ const jsonld = [
     { "@type": "Dataset", name: t(lang, "costs_title", { country: countryName(lang, country.code) }), url: `${site}/${lang}/${cc}/costs/` },
     { "@type": "Dataset", name: t(lang, "fc_table"), url: `${site}/${lang}/forecast/gold/` } ] },
   { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
-  ...Object.values(PLANS).filter((p: any) => p.price > 0).map((p: any) => ({ "@context": "https://schema.org", "@type": "Product", name: `${SITE_NAME} API ${p.name}`, description: `${(p.monthly || 0).toLocaleString("en")} ${t(lang, "dv_reqmo")}`, offers: { "@type": "Offer", price: p.price, priceCurrency: "USD", availability: "https://schema.org/InStock" } })),
+  ...Object.values(PLANS).map((p: any) => ({ "@context": "https://schema.org", "@type": "Product", name: `${SITE_NAME} API ${p.name}`, description: `${(p.monthly || 0).toLocaleString("en")} ${t(lang, "dv_reqmo")}`, offers: { "@type": "Offer", price: p.price, priceCurrency: "USD", availability: "https://schema.org/InStock" } })),
 ];
 const boot = JSON.stringify({ api, kinds: KINDS, catNames, ui, assets: ASSETS.map((a) => ({ sym: a.sym, name: a.name, kind: a.kind })) });
 ---
