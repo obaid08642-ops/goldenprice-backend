@@ -371,14 +371,39 @@ code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px;direction:lt
 .ft-soc a{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--mut)}
 .ft-soc a:hover{color:var(--fg);border-color:var(--lime)}
 .ft-soc svg{width:17px;height:17px}
-/* daily video post (Telegram channel embed): the .vslot ships empty +
-   hidden in the home brief block and under the gold hero; live.ts injects
-   a native <video> player (MP4 from our API, no caption text) only when the backend has a video file
-   on record — no post, no box (no placeholder). Navy card on both themes,
-   echoing the header surface. */
-.vslot{background:var(--hd);border-radius:var(--r);padding:10px;margin:14px 0;box-shadow:var(--sh);text-align:center}
+/* daily video post: the .vslot ships empty + hidden in the home brief
+   block and beside the gold weights table (.vidrow in AssetPage.astro);
+   live.ts injects a native <video> player (MP4 from our API, no caption
+   text) only when the backend has a video file on record — no post, no
+   box (no placeholder). Navy card on both themes, echoing the header
+   surface. Desktop layout (owner 2026-12-11): never a full-width navy
+   band with the portrait player stranded in its centre. On the gold
+   page the video takes a <=23% column beside the compressed weights
+   table; in the home brief it is a small centred card. Mobile keeps
+   the full-width card with the player capped at 360px. */
+.vslot{background:var(--hd);border:1px solid color-mix(in srgb,var(--hdonfg) 35%,transparent);border-radius:var(--r);padding:10px;margin:14px 0;box-shadow:var(--sh);text-align:center}
 .vslot[hidden]{display:none}
 .vslot video{display:block;margin:0 auto;width:min(100%,360px);aspect-ratio:9/16;max-height:640px;object-fit:cover;background:#000;border-radius:calc(var(--r) - 4px)}
+/* gold page: video + weights table. DOM order is video first (mobile:
+   full-width video above the table); desktop placement below reverses
+   them visually. The two-column layout applies ONLY while the slot is
+   actually shown (live.ts unhides it for eligible visitors with a video
+   on record) — otherwise the table keeps the full row width and no
+   empty column is reserved. */
+.vidrow{display:grid;gap:14px;min-width:0}
+.vidrow>.vslot{margin:0}
+.vidrow:not(:has(>#weights)):not(:has(>.vslot:not([hidden]))){display:none}
+@media(min-width:901px){
+.vidrow:has(>#weights):has(>.vslot:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(200px,23%)}
+.vidrow>#weights{grid-column:1;min-width:0}
+.vidrow:has(>#weights)>.vslot{grid-column:2;align-self:start;width:100%}
+.vidrow:has(>#weights)>.vslot video{width:100%;max-height:none}
+.vidrow:has(>#weights)>.vslot .vdate{width:100%}
+/* no weights table to sit beside (or the home brief): small card, not a band */
+.vidrow:not(:has(>#weights))>.vslot{width:min(280px,100%);margin-inline:auto}
+#brief .vslot{width:min(280px,100%);margin:14px auto 0}
+#brief .vslot video,#brief .vslot .vdate{width:100%}
+}
 /* publish-date chip under the player: the episode's fixed prices are
    as of this date and may have changed since (owner 2026-12-11).
    Navy/gold, RTL-safe (logical properties, centered inline-flex). */

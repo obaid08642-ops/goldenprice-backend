@@ -14,7 +14,7 @@ import { countryName, currencyName, fmt, pct } from "./format";
 import { adSlotHtml } from "./ads";
 import { assetHref, brandName, url } from "./paths";
 import type { Data } from "./api";
-import { calcMaking, defaultMakingPerGram, karatGramPrice, localGramRows, makingBoundsPerGram } from "./making-calc";
+import { barBuySell, calcMaking, defaultMakingPerGram, karatGramPrice, localGramRows, makingBoundsPerGram } from "./making-calc";
 
 export interface Ctx { lang: Lang; country: Country; asset: Asset; unit: string; data: Data; retail: Retail | null; fuel?: Costs["fuel"] | null; gp?: GoldPremium | null; notice?: AdminNotice | null; disclosure?: Disclosure | null; heroHref?: string }
 const UNIT_KEY: Record<string, string> = { gram: "u_gram", ounce: "u_ounce", kilo: "u_kilo", tola: "u_tola", g10: "u_g10", ton: "u_ton", lb: "u_lb", share: "u_share", rate: "u_rate", mbf: "u_mbf", barrel: "u_barrel", mmbtu: "u_mmbtu", gallon: "u_gallon", igallon: "u_igallon", litre: "u_litre", bushel: "u_bushel", cwt: "u_cwt", quintal: "u_quintal", ardeb: "u_ardeb", coin: "u_coin", point: "u_point" };
@@ -248,11 +248,17 @@ export function renderBars(c: Ctx) {
   const sizes = Object.entries(rule.barPremiumPct).sort((a, b) => gramsOf(a[0]) - gramsOf(b[0]));
   if (sizes.length < 3) return "";
   const bb = rule.barBuybackDiscountPct?.typical;
+  // No blank sell cells: without a researched buyback discount the
+  // sell-to-dealer column shows the melt value (pure metal content at the
+  // global price), marked † and declared in the note as the global price,
+  // not a dealer quote. Buy-from-dealer is melt plus the premium shown.
   const rows = sizes.map(([k, prem]) => {
     const gr = gramsOf(k);
-    return `<tr><td>${gr === 31.1 ? "1 " + t(lang, "u_ounce") : k.replace("g", " " + t(lang, "u_gram"))}</td><td class="n">${fmt(lang, g * gr * (1 + prem / 100))}</td><td class="n">${bb != null ? fmt(lang, g * gr * (1 - bb / 100)) : "—"}</td><td class="n">+${fmt(lang, prem, 1)}%</td></tr>`;
+    const { buy, sell, sellIsMelt } = barBuySell({ melt: g * gr, premiumPct: prem, buybackDiscountPct: bb });
+    return `<tr><td>${gr === 31.1 ? "1 " + t(lang, "u_ounce") : k.replace("g", " " + t(lang, "u_gram"))}</td><td class="n">${fmt(lang, buy)}</td><td class="n">${fmt(lang, sell)}${sellIsMelt ? " †" : ""}</td><td class="n">+${fmt(lang, prem, 1)}%</td></tr>`;
   }).join("");
-  return `<section class="card"><h2>${t(lang, "bars_title", { a: assetName(lang, asset), cur: country.cur })}</h2><div class="tbl"><table><thead><tr><th>${t(lang, "bar_size")}</th><th class="n">${t(lang, "bar_buy")}</th><th class="n">${t(lang, "bar_sell")}</th><th class="n">${t(lang, "bar_prem")}</th></tr></thead><tbody>${rows}</tbody></table></div><div class="k small">${t(lang, "bars_note")} ${t(lang, "retail_basis", { n: retail!.sources.length, d: retail!.verifiedAt })}</div></section>`;
+  const sellNote = bb != null ? t(lang, "used_note") : t(lang, "bar_sell_melt_note");
+  return `<section class="card"><h2>${t(lang, "bars_title", { a: assetName(lang, asset), cur: country.cur })}</h2><div class="tbl"><table><thead><tr><th>${t(lang, "bar_size")}</th><th class="n">${t(lang, "bar_buy")}</th><th class="n">${t(lang, "bar_sell")}</th><th class="n">${t(lang, "bar_prem")}</th></tr></thead><tbody>${rows}</tbody></table></div><div class="k small">${t(lang, "bars_note")} ${sellNote} ${t(lang, "retail_basis", { n: retail!.sources.length, d: retail!.verifiedAt })}</div></section>`;
 }
 
 export function renderUsed(c: Ctx) {
@@ -277,7 +283,8 @@ export function renderUsed(c: Ctx) {
     which basis was used; a median figure is never presented as local
     researched data. Premiums are never interpolated for sizes without a
     researched key (half-ounce, tola) — they use the making-charge bases
-    above or show melt only, as the footnote's size note states. */
+    above, declared in the footnote, or repeat the melt value marked †.
+    No cell is left blank. */
 function barLadderInner(c: Ctx): { table: string; note: string } | null {
   const { lang, country, asset, data, retail } = c;
   if (asset.sym !== "GOLD") return null;
@@ -307,32 +314,42 @@ function barLadderInner(c: Ctx): { table: string; note: string } | null {
     { label: `500 ${t(lang, "u_gram")}`, grams: 500, premiumKey: "500g" },
     { label: `1 ${t(lang, "u_kilo")}`, grams: 1000, premiumKey: "1000g" },
   ];
-  let countryBasis = false, medianBasis = false, plainSizeNoBasis = false, anyEstimate = false;
+  let countryBasis = false, medianBasis = false, makingFallback = false, meltFallback = false;
   const rows = sizes.map(({ label, grams, premiumKey }) => {
     const meltLocal = g * grams;
     let prem: number | null = null;
     if (rule && premiumKey && rule.barPremiumPct?.[premiumKey] != null) { prem = rule.barPremiumPct[premiumKey]; countryBasis = true; }
-    else if (retail?.gold.makingPct) { prem = retail.gold.makingPct.typical; countryBasis = true; }
+    else if (retail?.gold.makingPct) { prem = retail.gold.makingPct.typical; countryBasis = true; makingFallback = true; }
     else if (GOLD_ESTIMATE_BASIS.makingMedianPct != null) { prem = GOLD_ESTIMATE_BASIS.makingMedianPct; medianBasis = true; }
-    if (prem == null && premiumKey == null) plainSizeNoBasis = true;
-    if (prem != null) anyEstimate = true;
-    const est = prem != null ? meltLocal * (1 + prem / 100) : null;
-    return `<tr><td>${label}</td><td class="n">${fmt(lang, perGramUsd * grams)}</td><td class="n">${fmt(lang, meltLocal)}</td><td class="n">${est != null ? fmt(lang, est) : "—"}</td></tr>`;
+    // No blank estimate cells: with no premium/making basis at all the
+    // estimate column repeats the melt value, marked † and declared in
+    // the note — the shop price will be higher, it is not quoted as one.
+    if (prem == null) meltFallback = true;
+    const est = prem != null ? meltLocal * (1 + prem / 100) : meltLocal;
+    return `<tr><td>${label}</td><td class="n">${fmt(lang, perGramUsd * grams)}</td><td class="n">${fmt(lang, meltLocal)}</td><td class="n">${fmt(lang, est)}${prem == null ? " †" : ""}</td></tr>`;
   }).join("");
   // Local gold-pound coin (8 g at 21K = 7 g pure) where the coins dataset
   // carries that exact specification (today: Egypt). Melt columns show the
-  // gold-content value, the same basis as the coins page; the estimate
-  // column stays "—" — no researched coin premium exists in the data and
-  // the bar/making bases do not honestly cover a coin. The label is
+  // gold-content value, the same basis as the coins page; no researched
+  // coin premium exists in the data and the bar/making bases do not
+  // honestly cover a coin, so the estimate cell repeats the melt value
+  // marked † (declared in the note) instead of a blank. The label is
   // composed from existing unit vocabulary only (u_gram + u_coin).
   const pound = COINS[country.code]?.find((cn) => cn.grams === 8 && cn.fine === 0.875);
-  const coinRow = pound ? `<tr><td>8 ${t(lang, "u_gram")} · 21K ${t(lang, "u_coin")}</td><td class="n">${fmt(lang, perGramUsd * 8 * 0.875)}</td><td class="n">${fmt(lang, g * 8 * 0.875)}</td><td class="n">—</td></tr>` : "";
-  let note = t(lang, "est_note");
+  if (pound) meltFallback = true;
+  const coinRow = pound ? `<tr><td>8 ${t(lang, "u_gram")} · 21K ${t(lang, "u_coin")}</td><td class="n">${fmt(lang, perGramUsd * 8 * 0.875)}</td><td class="n">${fmt(lang, g * 8 * 0.875)}</td><td class="n">${fmt(lang, g * 8 * 0.875)} †</td></tr>` : "";
+  // «قيمة الصهر» spelled out: the melt columns are the pure gold content
+  // at the global price (header says so too, scrap_melt + global_price);
+  // the estimate column is the shop price on top of it. The basis lines
+  // after it declare which premium/making factor was added, per size.
+  let note = `${t(lang, "melt_explain_note")} ${t(lang, "est_note")}`;
   if (countryBasis) note += ` ${t(lang, "bars_note")} ${t(lang, "retail_basis", { n: retail!.sources.length, d: retail!.verifiedAt })}`;
+  if (makingFallback && retail?.gold.makingPct) note += ` ${t(lang, "lg_factor", { p: fmt(lang, retail.gold.makingPct.typical, 1) })}`;
   if (medianBasis) note += ` ${t(lang, "est_median_making", { p: fmt(lang, GOLD_ESTIMATE_BASIS.makingMedianPct!, 1) })}`;
-  if (plainSizeNoBasis && anyEstimate) note += ` ${t(lang, "est_size_note")}`;
+  if (meltFallback) note += ` † ${t(lang, "est_size_note")}`;
+  const meltHead = `${t(lang, "scrap_melt")} (${t(lang, "global_price")})`;
   return {
-    table: `<div class="tbl"><table class="ptbl"><thead><tr><th>${t(lang, "bar_size")}</th><th class="n">${t(lang, "scrap_melt")} · USD</th><th class="n">${t(lang, "scrap_melt")} · ${country.cur}</th><th class="n">${t(lang, "local_estimate")} · ${country.cur}</th></tr></thead><tbody>${rows}${coinRow}</tbody></table></div>`,
+    table: `<div class="tbl"><table class="ptbl"><thead><tr><th>${t(lang, "bar_size")}</th><th class="n">${meltHead} · USD</th><th class="n">${meltHead} · ${country.cur}</th><th class="n">${t(lang, "local_estimate")} · ${country.cur}</th></tr></thead><tbody>${rows}${coinRow}</tbody></table></div>`,
     note,
   };
 }
@@ -384,10 +401,15 @@ export function renderShopTable(c: Ctx) {
   if (g == null) return "";
   const vat = b.gold.vatJewelryPct ?? 0;
   const vatOnMaking = b.gold.vatJewelryOnMakingOnly === true;
+  // No blank cells: a side with no premium/discount basis at all repeats
+  // the melt value (pure gold at the global price) marked †, declared in
+  // the note — never presented as a researched shop/buyback figure.
+  let meltFallback = false;
   const rows = [24, 22, 21, 18, 14].map((k) => {
     const melt = g * (k / 24);
-    const nw = b.newPrem != null ? fmt(lang, vatOnMaking ? melt * (1 + b.newPrem / 100) + melt * (b.newPrem / 100) * (vat / 100) : melt * (1 + b.newPrem / 100) * (1 + vat / 100)) : "—";
-    const us = b.usedDisc != null ? fmt(lang, melt * (1 - b.usedDisc / 100)) : "—";
+    if (b.newPrem == null || b.usedDisc == null) meltFallback = true;
+    const nw = b.newPrem != null ? fmt(lang, vatOnMaking ? melt * (1 + b.newPrem / 100) + melt * (b.newPrem / 100) * (vat / 100) : melt * (1 + b.newPrem / 100) * (1 + vat / 100)) : `${fmt(lang, melt)} †`;
+    const us = b.usedDisc != null ? fmt(lang, melt * (1 - b.usedDisc / 100)) : `${fmt(lang, melt)} †`;
     return `<tr><td>${k}K</td><td class="n">${nw}</td><td class="n">${us}</td></tr>`;
   });
   const shopAd = adSlotHtml("inTable");
@@ -397,6 +419,7 @@ export function renderShopTable(c: Ctx) {
   if (b.countryFigure) note += ` ${t(lang, "retail_basis", { n: retail!.sources.length, d: retail!.verifiedAt })}`;
   if (b.newFromMedian) note += ` ${t(lang, "est_median_making", { p: fmt(lang, GOLD_ESTIMATE_BASIS.makingMedianPct!, 1) })}`;
   if (b.usedFromMedian) note += ` ${t(lang, "est_median_used", { p: fmt(lang, GOLD_ESTIMATE_BASIS.usedMedianPct!, 1) })}`;
+  if (meltFallback) note += ` † ${t(lang, "est_size_note")}`;
   return `<section class="card"><h2>${t(lang, "shop_title", { a: assetName(lang, asset), cur: country.cur })}</h2><div class="tbl"><table class="ptbl"><thead><tr><th>${t(lang, "karat")}</th><th class="n">${t(lang, "est_retail")} · ${country.cur}</th><th class="n">${t(lang, "used_col")} · ${country.cur}</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>${adSlotHtml("afterTable")}<div class="k small">${note}</div></section>`;
 }
 
@@ -510,7 +533,15 @@ export function renderLocalGram(c: Ctx) {
   const hasBoard = rows.some((r) => r.board != null);
   const hasEst = rows.some((r) => r.estimate != null);
   const hasUsed = rows.some((r) => r.used != null);
-  const rowsHtml = rows.map((r) => `<tr><td>${r.k}K</td>${hasBoard ? `<td class="n">${r.board != null ? fmt(lang, r.board) : "—"}</td>` : ""}<td class="n">${fmt(lang, r.spot)}</td>${hasEst ? `<td class="n">${r.estimate != null ? fmt(lang, r.estimate) : "—"}</td>` : ""}${hasUsed ? `<td class="n">${r.used != null ? fmt(lang, r.used) : "—"}</td>` : ""}</tr>`).join("");
+  // Karats the board does not publish (e.g. SA publishes 24/22 only) are
+  // filled in the local-market column with the purity-scaled estimate
+  // from the board's anchor karat, marked † and declared in the note —
+  // same basis as the board column, not an observed board price, and
+  // distinct from the factor estimate column (making charge + tax).
+  const boardEstAnchor = rows.find((r) => r.boardEst != null)?.boardEstAnchor ?? null;
+  const boardCell = (r: (typeof rows)[number]) => r.board != null ? fmt(lang, r.board)
+    : r.boardEst != null ? `${fmt(lang, r.boardEst)} †` : "—";
+  const rowsHtml = rows.map((r) => `<tr><td>${r.k}K</td>${hasBoard ? `<td class="n">${boardCell(r)}</td>` : ""}<td class="n">${fmt(lang, r.spot)}</td>${hasEst ? `<td class="n">${r.estimate != null ? fmt(lang, r.estimate) : "—"}</td>` : ""}${hasUsed ? `<td class="n">${r.used != null ? fmt(lang, r.used) : "—"}</td>` : ""}</tr>`).join("");
   const term = makingTerm(c);
   let note = "";
   if (gp && hasBoard) {
@@ -519,6 +550,7 @@ export function renderLocalGram(c: Ctx) {
     if (gp.wedge) note += ` ${t(lang, "gp_wedge", { why: lang === "ar" && gp.wedge.whyAr ? gp.wedge.whyAr : gp.wedge.why, date: gp.wedge.date, src: gp.wedge.src })}`;
     note += ` ${t(lang, "costs_asof", { date: gp.date })} · ${t(lang, "costs_source", { src: gp.src })}`;
   }
+  if (boardEstAnchor != null) note += `${note ? " " : ""}† ${t(lang, "lg_board_est_note", { a: boardEstAnchor })}`;
   if (factor && hasEst) {
     const p = fmt(lang, factor.pct, 1);
     const vatDecl = vat != null && vat > 0
