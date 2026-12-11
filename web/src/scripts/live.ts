@@ -286,24 +286,25 @@ if (page) {
     });
   }
 
-  // ---- daily video post: the newest Telegram channel video, embedded
-  // with Telegram's official post widget inside the .vslot that the home
-  // brief block and the gold hero ship empty + hidden. Fetched ONCE per
-  // page view; any failure (no post on record, network, malformed URL)
-  // leaves every slot hidden — no placeholder, ever. paint() re-renders
-  // the brief block every 60 s poll, so fillVslot() also runs from paint.
-  let videoPost: string | null = null; // "<channel>/<message_id>"
+  // ---- daily video: native player ONLY (owner fix 2026-12-11). The
+  // Telegram post widget duplicated the full caption text on the page;
+  // the site now plays the MP4 directly from our API with a premium
+  // native <video> (poster + controls, no caption text anywhere). The
+  // Telegram message itself is unchanged. No file on record = hidden.
+  let videoFile: { src: string; poster?: string } | null = null;
   function fillVslot() {
-    if (!videoPost) return;
+    if (!videoFile) return;
     document.querySelectorAll<HTMLElement>(".vslot").forEach((slot) => {
-      if (slot.querySelector("iframe, script")) { slot.hidden = false; return; }
+      if (slot.querySelector("video")) { slot.hidden = false; return; }
       slot.innerHTML = "";
-      const s = document.createElement("script");
-      s.async = true;
-      s.src = "https://telegram.org/js/telegram-widget.js?22";
-      s.setAttribute("data-telegram-post", videoPost!);
-      s.setAttribute("data-width", "100%");
-      slot.appendChild(s);
+      const v = document.createElement("video");
+      v.controls = true;
+      v.playsInline = true;
+      v.preload = "metadata";
+      v.src = videoFile!.src;
+      if (videoFile!.poster) v.poster = videoFile!.poster;
+      v.setAttribute("aria-label", "Radar Price daily video");
+      slot.appendChild(v);
       slot.hidden = false;
     });
   }
@@ -313,11 +314,13 @@ if (page) {
       const r = await fetch(`${boot.api}/api/video/latest`);
       if (!r.ok) return;
       const j = await r.json();
-      const m = /t\.me\/([^/]+)\/(\d+)/.exec(String(j?.url || ""));
-      if (!m) return;
-      videoPost = `${m[1]}/${m[2]}`;
+      if (!j?.videoUrl) return;
+      videoFile = {
+        src: `${boot.api}${j.videoUrl}`,
+        poster: j.posterUrl ? `${boot.api}${j.posterUrl}` : undefined,
+      };
       fillVslot();
-    } catch { /* no video post: the slots stay hidden */ }
+    } catch { /* no video file: the slots stay hidden */ }
   })();
 
   let ratesAt = 0; // FX table refreshes hourly upstream; refetch at most every 5 min

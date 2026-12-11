@@ -1763,6 +1763,14 @@ async function ensureVideoPosts() {
   if (!dbSql) return false;
   if (!videoTableReady) {
     await dbSql`CREATE TABLE IF NOT EXISTS video_posts (channel TEXT, message_id BIGINT, url TEXT, at TIMESTAMPTZ DEFAULT now())`;
+    // Direct-file columns (2026-12-11 owner fix): the site plays the MP4
+    // natively, never the Telegram post embed (caption duplicated page
+    // text). Only the newest row keeps bytes (see prune below), so Neon
+    // holds ~one 1.7 MB file; Cloudflare caches /api/* at the edge, so
+    // Render egress is origin fills only, not per-viewer.
+    await dbSql`ALTER TABLE video_posts ADD COLUMN IF NOT EXISTS mp4 BYTEA`;
+    await dbSql`ALTER TABLE video_posts ADD COLUMN IF NOT EXISTS poster BYTEA`;
+    await dbSql`ALTER TABLE video_posts ADD COLUMN IF NOT EXISTS sha TEXT`;
     videoTableReady = true;
   }
   return true;
@@ -1918,28 +1926,33 @@ function readRawBody(req, maxBytes) {
     req.on("error", (e) => { if (!dead) { dead = true; reject(e); } });
   });
 }
-function extractMultipartFile(body, contentType) {
+function extractMultipartFiles(body, contentType) {
+  const files = [];
   const m = /boundary=(?:"([^"]+)"|([^;]+))/.exec(String(contentType || ""));
-  if (!m) return null;
+  if (!m) return files;
   const boundary = Buffer.from(`--${m[1] || m[2]}`);
   let pos = 0;
   while (pos < body.length) {
     const start = body.indexOf(boundary, pos);
-    if (start < 0) return null;
+    if (start < 0) break;
     const headEnd = body.indexOf("\r\n\r\n", start);
-    if (headEnd < 0) return null;
+    if (headEnd < 0) break;
     const head = body.subarray(start + boundary.length, headEnd).toString("utf8");
     const dataStart = headEnd + 4;
     const next = body.indexOf(boundary, dataStart);
-    if (next < 0) return null;
+    if (next < 0) break;
     if (/filename=/.test(head)) {
       const filename = /filename="([^"]*)"/.exec(head)?.[1] || "brief.mp4";
       const type = (/content-type:\s*([^\r\n]+)/i.exec(head)?.[1] || "").trim().toLowerCase();
-      return { buf: body.subarray(dataStart, Math.max(dataStart, next - 2)), filename, type };
+      const name = /name="([^"]+)"/.exec(head)?.[1] || "";
+      files.push({ name, buf: body.subarray(dataStart, Math.max(dataStart, next - 2)), filename, type });
     }
     pos = next;
   }
-  return null;
+  return files;
+}
+function extractMultipartFile(body, contentType) {
+  return extractMultipartFiles(body, contentType)[0] || null;
 }
 // Text fields from a multipart body (caption extras ride along with the
 // video file part). Returns { name: value } for non-file parts only.
@@ -1969,12 +1982,15 @@ app.post("/api/admin/telegram-video", async (req, res) => {
   if (!dbSql) return res.status(503).json({ error: "storage unavailable" });
   const MAX_VIDEO = 50 * 1024 * 1024;
   try {
-    let buf = null, filename = "brief.mp4", captionExtras = {};
+    let buf = null, filename = "brief.mp4", captionExtras = {}, posterBuf = null;
     const ct = String(req.headers["content-type"] || "");
     if (ct.includes("multipart/form-data")) {
       const body = await readRawBody(req, MAX_VIDEO + 1024 * 1024);
       captionExtras = extractMultipartFields(body, ct);
-      const part = extractMultipartFile(body, ct);
+      const files = extractMultipartFiles(body, ct);
+      const part = files.find((f) => f.name === "video") || files[0];
+      const poster = files.find((f) => f.name === "poster");
+      if (poster && poster.buf.length && poster.buf.length <= 2 * 1024 * 1024) posterBuf = poster.buf;
       if (!part) return res.status(400).json({ ok: false, error: "no file part in upload" });
       if (part.type && !part.type.startsWith("video/")) return res.status(400).json({ ok: false, error: "uploaded part is not a video" });
       buf = part.buf; filename = part.filename || filename;
@@ -2020,9 +2036,12 @@ app.post("/api/admin/telegram-video", async (req, res) => {
     if (sent.messageId == null) return res.status(502).json({ ok: false, error: "telegram returned no message_id" });
     const url = `https://t.me/${uname}/${sent.messageId}`;
     await ensureVideoPosts();
-    await dbSql`INSERT INTO video_posts (channel, message_id, url) VALUES (${process.env.TELEGRAM_CHANNEL_ID || ""}, ${sent.messageId}, ${url})`;
+    const sha = crypto.createHash("sha256").update(buf).digest("hex").slice(0, 16);
+    await dbSql`INSERT INTO video_posts (channel, message_id, url, mp4, poster, sha) VALUES (${process.env.TELEGRAM_CHANNEL_ID || ""}, ${sent.messageId}, ${url}, ${buf}, ${posterBuf}, ${sha})`;
+    // Bound storage: only the newest row keeps file bytes.
+    await dbSql`UPDATE video_posts SET mp4 = NULL, poster = NULL WHERE mp4 IS NOT NULL AND at < (SELECT MAX(at) FROM video_posts)`;
     videoLatestCache.invalidate();
-    res.json({ ok: true, url });
+    res.json({ ok: true, url, videoUrl: `/api/video/latest.mp4?v=${sha}` });
   } catch (e) {
     if (e && e.status === 413) return res.status(413).json({ ok: false, error: "file too large" });
     console.error("telegram-video error", e.message || e);
@@ -2035,8 +2054,10 @@ const videoLatestCache = new CadenceCache({
   windowMs: DB_WINDOW_MS,
   load: async () => {
     await ensureVideoPosts();
-    const rows = await dbSql`SELECT url, at FROM video_posts WHERE url IS NOT NULL ORDER BY at DESC LIMIT 1`;
-    return rows.length ? { url: rows[0].url, at: rows[0].at } : null;
+    const rows = await dbSql`SELECT url, at, sha, (mp4 IS NOT NULL) AS has_mp4, (poster IS NOT NULL) AS has_poster, octet_length(mp4) AS size FROM video_posts WHERE url IS NOT NULL ORDER BY at DESC LIMIT 1`;
+    if (!rows.length) return null;
+    const r = rows[0];
+    return { url: r.url, at: r.at, ...(r.has_mp4 ? { videoUrl: `/api/video/latest.mp4?v=${r.sha || ""}`, mime: "video/mp4", size: Number(r.size) || null, ...(r.has_poster ? { posterUrl: `/api/video/latest.jpg?v=${r.sha || ""}` } : {}) } : {}) };
   },
 });
 app.get("/api/video/latest", async (req, res) => {
@@ -2047,6 +2068,60 @@ app.get("/api/video/latest", async (req, res) => {
     if (!latest) return res.status(404).json({ error: "no video" });
     res.json(latest);
   } catch (e) { console.error("video latest error", e.message || e); res.status(404).json({ error: "no video" }); }
+});
+// Direct MP4/poster serving for the native site player. Versioned URL
+// (?v=<sha>) + immutable caching: Cloudflare edge absorbs viewer traffic;
+// Render only fills the cache. Range support for seek/resume.
+async function serveLatestVideoFile(req, res, kind) {
+  if (!dbSql) return res.status(404).json({ error: "no video" });
+  try {
+    await ensureVideoPosts();
+    const rows = kind === "poster"
+      ? await dbSql`SELECT poster AS data, sha FROM video_posts WHERE poster IS NOT NULL ORDER BY at DESC LIMIT 1`
+      : await dbSql`SELECT mp4 AS data, sha FROM video_posts WHERE mp4 IS NOT NULL ORDER BY at DESC LIMIT 1`;
+    if (!rows.length || !rows[0].data) return res.status(404).json({ error: "no video" });
+    const data = Buffer.isBuffer(rows[0].data) ? rows[0].data : Buffer.from(rows[0].data);
+    const etag = `"${rows[0].sha || data.length}-${kind}"`;
+    res.setHeader("Content-Type", kind === "poster" ? "image/jpeg" : "video/mp4");
+    res.setHeader("Cache-Control", "public, max-age=86400, s-maxage=604800, immutable");
+    res.setHeader("ETag", etag);
+    res.setHeader("Accept-Ranges", "bytes");
+    if (req.headers["if-none-match"] === etag) return res.status(304).end();
+    const m = /^bytes=(\d*)-(\d*)$/.exec(String(req.headers.range || ""));
+    if (m && kind !== "poster") {
+      let start = m[1] === "" ? Math.max(0, data.length - Number(m[2] || 0)) : Number(m[1]);
+      let end = m[1] === "" || m[2] === "" ? data.length - 1 : Math.min(Number(m[2]), data.length - 1);
+      if (!(start >= 0 && start < data.length && end >= start)) { res.setHeader("Content-Range", `bytes */${data.length}`); return res.status(416).end(); }
+      res.status(206);
+      res.setHeader("Content-Range", `bytes ${start}-${end}/${data.length}`);
+      res.setHeader("Content-Length", end - start + 1);
+      return res.end(data.subarray(start, end + 1));
+    }
+    res.setHeader("Content-Length", data.length);
+    return res.end(data);
+  } catch (e) { console.error("video file error", e.message || e); return res.status(404).json({ error: "no video" }); }
+}
+app.get("/api/video/latest.mp4", (req, res) => serveLatestVideoFile(req, res, "mp4"));
+app.get("/api/video/latest.jpg", (req, res) => serveLatestVideoFile(req, res, "poster"));
+// Backfill file bytes onto the newest row WITHOUT a new Telegram post
+// (e.g. the episode published before direct serving existed).
+app.post("/api/admin/video-file", async (req, res) => {
+  if (!okAdminPost(req)) return res.status(401).json({ error: "unauthorized" });
+  if (!dbSql) return res.status(503).json({ error: "storage unavailable" });
+  try {
+    const body = await readRawBody(req, 52 * 1024 * 1024);
+    const files = extractMultipartFiles(body, String(req.headers["content-type"] || ""));
+    const part = files.find((f) => f.name === "video") || files[0];
+    if (!part || !part.buf.length) return res.status(400).json({ ok: false, error: "no video file part" });
+    const poster = files.find((f) => f.name === "poster");
+    const posterBuf = poster && poster.buf.length && poster.buf.length <= 2 * 1024 * 1024 ? poster.buf : null;
+    await ensureVideoPosts();
+    const sha = crypto.createHash("sha256").update(part.buf).digest("hex").slice(0, 16);
+    const rows = await dbSql`UPDATE video_posts SET mp4 = ${part.buf}, poster = ${posterBuf}, sha = ${sha} WHERE at = (SELECT MAX(at) FROM video_posts) RETURNING url`;
+    if (!rows.length) return res.status(404).json({ ok: false, error: "no video row to backfill" });
+    videoLatestCache.invalidate();
+    res.json({ ok: true, url: rows[0].url, videoUrl: `/api/video/latest.mp4?v=${sha}` });
+  } catch (e) { console.error("video-file error", e.message || e); res.status(500).json({ ok: false, error: "failed" }); }
 });
 app.get("/api/metals", (req, res) => {
   const list = (req.query.list || "platinum,palladium,copper,aluminum,nickel,zinc,lead,tin,iron,steel,cobalt,lithium,uranium")

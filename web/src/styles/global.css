@@ -363,12 +363,12 @@ code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px;direction:lt
 .ft-soc svg{width:17px;height:17px}
 /* daily video post (Telegram channel embed): the .vslot ships empty +
    hidden in the home brief block and under the gold hero; live.ts injects
-   Telegram's official post widget only when the backend has a video post
+   a native <video> player (MP4 from our API, no caption text) only when the backend has a video file
    on record — no post, no box (no placeholder). Navy card on both themes,
    echoing the header surface. */
-.vslot{background:var(--hd);color:var(--onhd);border-radius:var(--r);padding:14px;margin:14px 0;box-shadow:var(--sh)}
+.vslot{background:var(--hd);border-radius:var(--r);padding:10px;margin:14px 0;box-shadow:var(--sh);text-align:center}
 .vslot[hidden]{display:none}
-.vslot iframe{max-width:100%;border:0}
+.vslot video{display:block;margin:0 auto;width:min(100%,360px);aspect-ratio:9/16;max-height:640px;object-fit:cover;background:#000;border-radius:calc(var(--r) - 4px)}
 
 /* Liquid-glass dropdowns + app download chooser (owner spec 2026-12-05).
    The --glass / --glassline / --glasssh tokens live with the theme tokens
