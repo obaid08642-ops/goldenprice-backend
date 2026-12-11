@@ -39,6 +39,7 @@ import { sourceRegistry } from "./data-sources.js";
 import { buildBrief, buildWeeklyBrief } from "./brief.js";
 import { getNews } from "./news.js";
 import { videoPublishFields } from "./video-date.js";
+import { videoStorageConfig, uploadVideoAssets, fetchStoredVideoAsset, deleteVideoAssets, isAbsoluteHttpUrl } from "./video-storage.js";
 import { fetchIndustrial, fetchFred, fetchPinksheetMonthly, FRED } from "./sources.js";
 import { loadMonthly } from "./monthly.js";
 import { getJSON, getText, setEgressRecorder } from "./egress-fetch.js";
@@ -1764,17 +1765,50 @@ async function ensureVideoPosts() {
   if (!dbSql) return false;
   if (!videoTableReady) {
     await dbSql`CREATE TABLE IF NOT EXISTS video_posts (channel TEXT, message_id BIGINT, url TEXT, at TIMESTAMPTZ DEFAULT now())`;
-    // Direct-file columns (2026-12-11 owner fix): the site plays the MP4
-    // natively, never the Telegram post embed (caption duplicated page
-    // text). Only the newest row keeps bytes (see prune below), so Neon
-    // holds ~one 1.7 MB file; Cloudflare caches /api/* at the edge, so
-    // Render egress is origin fills only, not per-viewer.
+    // Owner order 2026-12-12: video bytes live on Cloudflare (R2/KV, see
+    // video-storage.js), NEVER in Neon — the BYTEA copy burned the free
+    // public-network transfer quota. The DB keeps metadata only: sha,
+    // video_url, poster_url, size (+ url/at = Telegram post/publish time).
+    // mp4/poster BYTEA columns are legacy-only: read exactly once by the
+    // one-time migration below, then nulled; nothing writes them anymore.
     await dbSql`ALTER TABLE video_posts ADD COLUMN IF NOT EXISTS mp4 BYTEA`;
     await dbSql`ALTER TABLE video_posts ADD COLUMN IF NOT EXISTS poster BYTEA`;
     await dbSql`ALTER TABLE video_posts ADD COLUMN IF NOT EXISTS sha TEXT`;
+    await dbSql`ALTER TABLE video_posts ADD COLUMN IF NOT EXISTS video_url TEXT`;
+    await dbSql`ALTER TABLE video_posts ADD COLUMN IF NOT EXISTS poster_url TEXT`;
+    await dbSql`ALTER TABLE video_posts ADD COLUMN IF NOT EXISTS size BIGINT`;
     videoTableReady = true;
   }
   return true;
+}
+
+// Cloudflare video storage config from env (Render). Unconfigured =
+// publish refuses (503) rather than falling back to DB bytes.
+const videoStorage = () => videoStorageConfig();
+// One-time migration of the pre-2026-12-12 episode whose bytes still sit
+// in Neon: upload them to Cloudflare once, store URL metadata, null the
+// BYTEA. Idempotent and single-flight; triggered by the admin endpoint
+// or lazily by the first file request after Cloudflare env is set, so
+// the current episode self-migrates with no owner/cron re-render.
+let videoMigrationInFlight = null;
+function migrateLegacyVideo() {
+  if (videoMigrationInFlight) return videoMigrationInFlight;
+  videoMigrationInFlight = (async () => {
+    const cfg = videoStorage();
+    if (!cfg.mode) return { migrated: false, reason: "video_storage_not_configured" };
+    await ensureVideoPosts();
+    const rows = await dbSql`SELECT mp4, poster, sha, at, url FROM video_posts WHERE mp4 IS NOT NULL ORDER BY at DESC LIMIT 1`;
+    if (!rows.length || !rows[0].mp4) return { migrated: false, reason: "no_legacy_bytes" };
+    const buf = Buffer.isBuffer(rows[0].mp4) ? rows[0].mp4 : Buffer.from(rows[0].mp4);
+    const posterBuf = rows[0].poster ? (Buffer.isBuffer(rows[0].poster) ? rows[0].poster : Buffer.from(rows[0].poster)) : null;
+    const sha = rows[0].sha || crypto.createHash("sha256").update(buf).digest("hex").slice(0, 16);
+    const up = await uploadVideoAssets(cfg, { buf, posterBuf, sha });
+    await dbSql`UPDATE video_posts SET sha = ${sha}, video_url = ${up.videoUrl}, poster_url = ${up.posterUrl}, size = ${buf.length}, mp4 = NULL, poster = NULL WHERE at = ${rows[0].at}`;
+    await dbSql`UPDATE video_posts SET mp4 = NULL, poster = NULL WHERE mp4 IS NOT NULL`;
+    videoLatestCache.invalidate(); videoBytesCache.clear();
+    return { migrated: true, sha, size: buf.length, ...up, ...videoPublishFields(rows[0].at) };
+  })().finally(() => { videoMigrationInFlight = null; });
+  return videoMigrationInFlight;
 }
 
 // ---------- durable key/value store (app_kv) ----------
@@ -2032,17 +2066,28 @@ app.post("/api/admin/telegram-video", async (req, res) => {
     const extras = { ...captionExtras };
     if (typeof extras.aiDisclosure === "string" && /^(false|0|no)$/i.test(extras.aiDisclosure.trim())) extras.aiDisclosure = false;
     const caption = buildVideoCaption(briefCaption, extras);
+    // Bytes go to Cloudflare first (owner order 2026-12-12: never Neon).
+    // Unconfigured/failed storage aborts BEFORE the Telegram post, so a
+    // retry never double-posts and yesterday's episode stays up.
+    const cfg = videoStorage();
+    if (!cfg.mode) return res.status(503).json({ ok: false, error: "video storage not configured (Cloudflare KV/R2 env missing); refusing to store video in database" });
+    const sha = crypto.createHash("sha256").update(buf).digest("hex").slice(0, 16);
+    let up;
+    try { up = await uploadVideoAssets(cfg, { buf, posterBuf, sha }); }
+    catch (e) { console.error("video storage upload error", e.code || e.message || e, e.status || ""); return res.status(502).json({ ok: false, error: "video storage upload failed" }); }
     const sent = await sendChannelVideo(buf, filename, caption);
     if (!sent.ok) return res.status(502).json({ ok: false, error: sent.reason || "telegram send failed" });
     if (sent.messageId == null) return res.status(502).json({ ok: false, error: "telegram returned no message_id" });
     const url = `https://t.me/${uname}/${sent.messageId}`;
     await ensureVideoPosts();
-    const sha = crypto.createHash("sha256").update(buf).digest("hex").slice(0, 16);
-    const inserted = await dbSql`INSERT INTO video_posts (channel, message_id, url, mp4, poster, sha) VALUES (${process.env.TELEGRAM_CHANNEL_ID || ""}, ${sent.messageId}, ${url}, ${buf}, ${posterBuf}, ${sha}) RETURNING at`;
-    // Bound storage: only the newest row keeps file bytes.
-    await dbSql`UPDATE video_posts SET mp4 = NULL, poster = NULL WHERE mp4 IS NOT NULL AND at < (SELECT MAX(at) FROM video_posts)`;
+    const prev = await dbSql`SELECT sha FROM video_posts WHERE url IS NOT NULL ORDER BY at DESC LIMIT 1`;
+    // Metadata only — no file bytes ever enter the database again.
+    const inserted = await dbSql`INSERT INTO video_posts (channel, message_id, url, sha, video_url, poster_url, size) VALUES (${process.env.TELEGRAM_CHANNEL_ID || ""}, ${sent.messageId}, ${url}, ${sha}, ${up.videoUrl}, ${up.posterUrl}, ${buf.length}) RETURNING at`;
+    // Zero any legacy BYTEA left on older rows.
+    await dbSql`UPDATE video_posts SET mp4 = NULL, poster = NULL WHERE mp4 IS NOT NULL`;
+    if (prev[0]?.sha && prev[0].sha !== sha) deleteVideoAssets(cfg, prev[0].sha).catch(() => {});
     videoLatestCache.invalidate(); videoBytesCache.clear();
-    res.json({ ok: true, url, videoUrl: `/api/video/latest.mp4?v=${sha}`, ...videoPublishFields(inserted[0]?.at) });
+    res.json({ ok: true, url, videoUrl: up.videoUrl, ...(up.posterUrl ? { posterUrl: up.posterUrl } : {}), storage: up.storage, sha, size: buf.length, ...videoPublishFields(inserted[0]?.at) });
   } catch (e) {
     if (e && e.status === 413) return res.status(413).json({ ok: false, error: "file too large" });
     console.error("telegram-video error", e.message || e);
@@ -2055,7 +2100,7 @@ const videoLatestCache = new CadenceCache({
   windowMs: DB_WINDOW_MS,
   load: async () => {
     await ensureVideoPosts();
-    const rows = await dbSql`SELECT url, at, sha, (mp4 IS NOT NULL) AS has_mp4, (poster IS NOT NULL) AS has_poster, octet_length(mp4) AS size FROM video_posts WHERE url IS NOT NULL ORDER BY at DESC LIMIT 1`;
+    const rows = await dbSql`SELECT url, at, sha, video_url, poster_url, size, (mp4 IS NOT NULL) AS has_mp4, (poster IS NOT NULL) AS has_poster, octet_length(mp4) AS legacy_size FROM video_posts WHERE url IS NOT NULL ORDER BY at DESC LIMIT 1`;
     if (!rows.length) return null;
     const r = rows[0];
     // publishedAt/publishedDate: the stored row's publish instant +
@@ -2063,7 +2108,13 @@ const videoLatestCache = new CadenceCache({
     // in the episode with the date they are as of (owner 2026-12-11).
     // `at` kept for compatibility, normalized to the same ISO instant.
     const pub = videoPublishFields(r.at);
-    return { url: r.url, at: pub.publishedAt ?? r.at, ...pub, ...(r.has_mp4 ? { videoUrl: `/api/video/latest.mp4?v=${r.sha || ""}`, mime: "video/mp4", size: Number(r.size) || null, ...(r.has_poster ? { posterUrl: `/api/video/latest.jpg?v=${r.sha || ""}` } : {}) } : {}) };
+    const base = { url: r.url, at: pub.publishedAt ?? r.at, ...pub, sha: r.sha || null };
+    if (r.video_url) return { ...base, videoUrl: r.video_url, mime: "video/mp4", size: Number(r.size) || null, storage: isAbsoluteHttpUrl(r.video_url) ? "cloudflare-r2" : "cloudflare-kv", ...(r.poster_url ? { posterUrl: r.poster_url } : {}) };
+    // Transitional: episode published before Cloudflare storage existed.
+    // Its bytes migrate on first file request once env is set (see
+    // migrateLegacyVideo); until then the old endpoint serves it.
+    if (r.has_mp4) return { ...base, videoUrl: `/api/video/latest.mp4?v=${r.sha || ""}`, mime: "video/mp4", size: Number(r.legacy_size) || null, storage: "legacy-db", ...(r.has_poster ? { posterUrl: `/api/video/latest.jpg?v=${r.sha || ""}` } : {}) };
+    return base;
   },
 });
 app.get("/api/video/latest", async (req, res) => {
@@ -2075,55 +2126,83 @@ app.get("/api/video/latest", async (req, res) => {
     res.json(latest);
   } catch (e) { console.error("video latest error", e.message || e); res.status(404).json({ error: "no video" }); }
 });
-// Direct MP4/poster serving for the native site player. Versioned URL
-// (?v=<sha>) + immutable caching: Cloudflare edge absorbs viewer traffic;
-// Render only fills the cache. Range support for seek/resume.
-// In-memory bytes cache: the MP4 (~1.7 MB) lives in Neon as BYTEA, and
-// every origin fill / Range request used to pull the whole file out of
-// the database again — public network transfer is metered on exactly
-// that. Pull once per sha per process; serve Range/304 from memory.
-// Invalidated wherever videoLatestCache is (publish + backfill).
+// Direct MP4/poster serving for the native site player. Bytes live on
+// Cloudflare (owner order 2026-12-12), never in Neon:
+//  - R2 mode: stored URL is absolute; this endpoint 302-redirects to it
+//    so pages/bookmarks built on /api/video/latest.mp4 keep working and
+//    viewers stream straight from Cloudflare (zero Render/Neon egress).
+//  - KV mode: KV has no public URL, so read the value once per sha per
+//    process into memory and serve Range/ETag/304 from there; the
+//    versioned URL (?v=<sha>) + immutable caching lets the Cloudflare
+//    edge absorb viewer traffic. Neon is never touched for bytes.
+//  - Legacy row (bytes still in Neon): migrate to Cloudflare on first
+//    request once env is set; until then serve from memory cache as
+//    before (#532), with a one-time warning.
 const videoBytesCache = new Map(); // kind -> { sha, data }
+let legacyVideoWarned = false;
+function serveVideoBuffer(req, res, kind, entry) {
+  const data = entry.data;
+  const etag = `"${entry.sha || data.length}-${kind}"`;
+  res.setHeader("Content-Type", kind === "poster" ? "image/jpeg" : "video/mp4");
+  res.setHeader("Cache-Control", "public, max-age=86400, s-maxage=604800, immutable");
+  res.setHeader("ETag", etag);
+  res.setHeader("Accept-Ranges", "bytes");
+  if (req.headers["if-none-match"] === etag) return res.status(304).end();
+  const m = /^bytes=(\d*)-(\d*)$/.exec(String(req.headers.range || ""));
+  if (m && kind !== "poster") {
+    let start = m[1] === "" ? Math.max(0, data.length - Number(m[2] || 0)) : Number(m[1]);
+    let end = m[1] === "" || m[2] === "" ? data.length - 1 : Math.min(Number(m[2]), data.length - 1);
+    if (!(start >= 0 && start < data.length && end >= start)) { res.setHeader("Content-Range", `bytes */${data.length}`); return res.status(416).end(); }
+    res.status(206);
+    res.setHeader("Content-Range", `bytes ${start}-${end}/${data.length}`);
+    res.setHeader("Content-Length", end - start + 1);
+    return res.end(data.subarray(start, end + 1));
+  }
+  res.setHeader("Content-Length", data.length);
+  return res.end(data);
+}
 async function serveLatestVideoFile(req, res, kind) {
   if (!dbSql) return res.status(404).json({ error: "no video" });
   try {
     await ensureVideoPosts();
-    const latest = await videoLatestCache.get().catch(() => null);
-    const wantSha = latest?.videoUrl?.split("v=")[1] || "";
+    let latest = await videoLatestCache.get().catch(() => null);
+    if (!latest?.videoUrl) return res.status(404).json({ error: "no video" });
+    // Legacy episode: self-migrate once Cloudflare env exists.
+    if (latest.storage === "legacy-db" && videoStorage().mode) {
+      const mig = await migrateLegacyVideo().catch((e) => { console.error("video migrate error", e.code || e.message || e); return null; });
+      if (mig?.migrated) latest = await videoLatestCache.get().catch(() => latest);
+    }
+    const target = kind === "poster" ? latest.posterUrl : latest.videoUrl;
+    if (!target) return res.status(404).json({ error: "no video" });
+    if (isAbsoluteHttpUrl(target)) {
+      res.setHeader("Cache-Control", "public, max-age=3600, s-maxage=86400");
+      return res.redirect(302, target);
+    }
+    const sha = latest.sha || target.split("v=")[1] || "";
     let entry = videoBytesCache.get(kind);
-    if (!entry || (wantSha && entry.sha !== wantSha)) {
-      const rows = kind === "poster"
-        ? await dbSql`SELECT poster AS data, sha FROM video_posts WHERE poster IS NOT NULL ORDER BY at DESC LIMIT 1`
-        : await dbSql`SELECT mp4 AS data, sha FROM video_posts WHERE mp4 IS NOT NULL ORDER BY at DESC LIMIT 1`;
-      if (!rows.length || !rows[0].data) return res.status(404).json({ error: "no video" });
-      entry = { sha: rows[0].sha || "", data: Buffer.isBuffer(rows[0].data) ? rows[0].data : Buffer.from(rows[0].data) };
+    if (!entry || (sha && entry.sha !== sha)) {
+      let data = null;
+      if (latest.storage === "cloudflare-kv") {
+        data = await fetchStoredVideoAsset(videoStorage(), kind, sha);
+      } else {
+        // Transitional legacy serving until Cloudflare env is set.
+        if (!legacyVideoWarned) { legacyVideoWarned = true; console.error("video: serving legacy DB bytes; set Cloudflare KV/R2 env to migrate (see docs/VIDEO-STORAGE-OWNER-AR.md)"); }
+        const rows = kind === "poster"
+          ? await dbSql`SELECT poster AS data, sha FROM video_posts WHERE poster IS NOT NULL ORDER BY at DESC LIMIT 1`
+          : await dbSql`SELECT mp4 AS data, sha FROM video_posts WHERE mp4 IS NOT NULL ORDER BY at DESC LIMIT 1`;
+        if (rows.length && rows[0].data) data = Buffer.isBuffer(rows[0].data) ? rows[0].data : Buffer.from(rows[0].data);
+      }
+      if (!data || !data.length) return res.status(404).json({ error: "no video" });
+      entry = { sha, data };
       videoBytesCache.set(kind, entry);
     }
-    const data = entry.data;
-    const etag = `"${entry.sha || data.length}-${kind}"`;
-    res.setHeader("Content-Type", kind === "poster" ? "image/jpeg" : "video/mp4");
-    res.setHeader("Cache-Control", "public, max-age=86400, s-maxage=604800, immutable");
-    res.setHeader("ETag", etag);
-    res.setHeader("Accept-Ranges", "bytes");
-    if (req.headers["if-none-match"] === etag) return res.status(304).end();
-    const m = /^bytes=(\d*)-(\d*)$/.exec(String(req.headers.range || ""));
-    if (m && kind !== "poster") {
-      let start = m[1] === "" ? Math.max(0, data.length - Number(m[2] || 0)) : Number(m[1]);
-      let end = m[1] === "" || m[2] === "" ? data.length - 1 : Math.min(Number(m[2]), data.length - 1);
-      if (!(start >= 0 && start < data.length && end >= start)) { res.setHeader("Content-Range", `bytes */${data.length}`); return res.status(416).end(); }
-      res.status(206);
-      res.setHeader("Content-Range", `bytes ${start}-${end}/${data.length}`);
-      res.setHeader("Content-Length", end - start + 1);
-      return res.end(data.subarray(start, end + 1));
-    }
-    res.setHeader("Content-Length", data.length);
-    return res.end(data);
-  } catch (e) { console.error("video file error", e.message || e); return res.status(404).json({ error: "no video" }); }
+    return serveVideoBuffer(req, res, kind, entry);
+  } catch (e) { console.error("video file error", e.code || e.message || e); return res.status(404).json({ error: "no video" }); }
 }
 app.get("/api/video/latest.mp4", (req, res) => serveLatestVideoFile(req, res, "mp4"));
 app.get("/api/video/latest.jpg", (req, res) => serveLatestVideoFile(req, res, "poster"));
-// Backfill file bytes onto the newest row WITHOUT a new Telegram post
-// (e.g. the episode published before direct serving existed).
+// Backfill the newest row's file WITHOUT a new Telegram post: bytes
+// go to Cloudflare, the row keeps URL metadata only, legacy BYTEA nulled.
 app.post("/api/admin/video-file", async (req, res) => {
   if (!okAdminPost(req)) return res.status(401).json({ error: "unauthorized" });
   if (!dbSql) return res.status(503).json({ error: "storage unavailable" });
@@ -2134,13 +2213,33 @@ app.post("/api/admin/video-file", async (req, res) => {
     if (!part || !part.buf.length) return res.status(400).json({ ok: false, error: "no video file part" });
     const poster = files.find((f) => f.name === "poster");
     const posterBuf = poster && poster.buf.length && poster.buf.length <= 2 * 1024 * 1024 ? poster.buf : null;
+    const cfg = videoStorage();
+    if (!cfg.mode) return res.status(503).json({ ok: false, error: "video storage not configured (Cloudflare KV/R2 env missing); refusing to store video in database" });
     await ensureVideoPosts();
     const sha = crypto.createHash("sha256").update(part.buf).digest("hex").slice(0, 16);
-    const rows = await dbSql`UPDATE video_posts SET mp4 = ${part.buf}, poster = ${posterBuf}, sha = ${sha} WHERE at = (SELECT MAX(at) FROM video_posts) RETURNING url, at`;
+    let up;
+    try { up = await uploadVideoAssets(cfg, { buf: part.buf, posterBuf, sha }); }
+    catch (e) { console.error("video storage upload error", e.code || e.message || e, e.status || ""); return res.status(502).json({ ok: false, error: "video storage upload failed" }); }
+    const prev = await dbSql`SELECT sha FROM video_posts WHERE url IS NOT NULL ORDER BY at DESC LIMIT 1`;
+    const rows = await dbSql`UPDATE video_posts SET sha = ${sha}, video_url = ${up.videoUrl}, poster_url = ${up.posterUrl}, size = ${part.buf.length}, mp4 = NULL, poster = NULL WHERE at = (SELECT MAX(at) FROM video_posts) RETURNING url, at`;
     if (!rows.length) return res.status(404).json({ ok: false, error: "no video row to backfill" });
+    if (prev[0]?.sha && prev[0].sha !== sha) deleteVideoAssets(cfg, prev[0].sha).catch(() => {});
     videoLatestCache.invalidate(); videoBytesCache.clear();
-    res.json({ ok: true, url: rows[0].url, videoUrl: `/api/video/latest.mp4?v=${sha}`, ...videoPublishFields(rows[0].at) });
+    res.json({ ok: true, url: rows[0].url, videoUrl: up.videoUrl, ...(up.posterUrl ? { posterUrl: up.posterUrl } : {}), storage: up.storage, sha, size: part.buf.length, ...videoPublishFields(rows[0].at) });
   } catch (e) { console.error("video-file error", e.message || e); res.status(500).json({ ok: false, error: "failed" }); }
+});
+// One-time migration: move any legacy BYTEA episode bytes from Neon to
+// Cloudflare and null them. Idempotent; also runs lazily on first file
+// request after Cloudflare env is set, so this is a manual trigger only.
+app.post("/api/admin/video-migrate", async (req, res) => {
+  if (!okAdminPost(req)) return res.status(401).json({ error: "unauthorized" });
+  if (!dbSql) return res.status(503).json({ error: "storage unavailable" });
+  try {
+    const out = await migrateLegacyVideo();
+    if (!out.migrated && out.reason === "video_storage_not_configured")
+      return res.status(503).json({ ok: false, error: "video storage not configured (Cloudflare KV/R2 env missing)" });
+    res.json({ ok: true, ...out });
+  } catch (e) { console.error("video-migrate error", e.code || e.message || e); res.status(502).json({ ok: false, error: "migration failed" }); }
 });
 app.get("/api/metals", (req, res) => {
   const list = (req.query.list || "platinum,palladium,copper,aluminum,nickel,zinc,lead,tin,iron,steel,cobalt,lithium,uranium")

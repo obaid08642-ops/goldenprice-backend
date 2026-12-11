@@ -35,3 +35,16 @@ services:
         sync: false
       - key: ALERT_EMAIL
         sync: false
+      # Daily video on Cloudflare, never in Neon (owner 2026-12-12).
+      # KV interim: CF_ACCOUNT_ID + CF_API_TOKEN + CF_KV_NAMESPACE_ID.
+      # R2 later: add CF_R2_BUCKET + VIDEO_PUBLIC_BASE_URL (R2 wins).
+      - key: CF_ACCOUNT_ID
+        sync: false
+      - key: CF_API_TOKEN
+        sync: false
+      - key: CF_KV_NAMESPACE_ID
+        sync: false
+      - key: CF_R2_BUCKET
+        sync: false
+      - key: VIDEO_PUBLIC_BASE_URL
+        sync: false
