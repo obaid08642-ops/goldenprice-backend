@@ -101,7 +101,26 @@ if (!slot.includes("adLabel(lang)")) bad("AdSlot lost visible ad label");
 if (!css.includes(".adslot .adlabel")) bad("global.css lost .adlabel rule");
 if (!css.includes("min-height:calc(var(--adh")) bad("global.css lost reserved ad height");
 if (!css.includes("html.rp-app .adslot{display:none}")) bad("global.css lost app-shell ad hide");
-if (!css.includes("table:not(.twide){width:auto")) bad("global.css lost content-width tables");
+// Table/ad-frame layout contract (owner 2026-12-12): fixed data column,
+// tables fill their card, column separators, frames hug the creative,
+// empty slots collapse. The old centred 440px table island must not return.
+for (const marker of [".withrail{grid-template-columns:minmax(0,680px)",
+  "table:not(.twide){width:min(100%,640px)",
+  ".withrail table:not(.twide){width:100%}",
+  "td+td,th+th{border-inline-start:1px solid var(--line)}",
+  "width:min(100%,var(--adw,100%))",
+  '.adslot[data-ad-empty="1"]{display:none}'])
+  if (!css.includes(marker)) bad(`global.css lost layout rule ${marker}`);
+if (css.includes("min-width:min(100%,440px)")) bad("global.css regained the floating 440px table island");
+if (!ads.includes("--adw:")) bad("ads.ts lost frame-hugging --adw emission");
+if (!ads.includes("data-ad-empty")) bad("loader lost empty-slot collapse");
+if (ads.includes("clientWidth-22")) bad("loader still measures the old padded frame width");
+// Reserve height must cover the first (desktop-picked) creative in every
+// slot plan, or the overflow:hidden frame clips the banner (2026-12-12).
+for (const [label, slice] of [["adsterra", plan],
+  ["adcash", ads.slice(ads.indexOf("export const ADCASH_SLOT_PLAN"), ads.indexOf("export const adcashSlotHtml"))]])
+  for (const m of slice.matchAll(/(\w+): \{ sizes: \["(\d+)x(\d+)"[^}]*reserveD: (\d+)/g))
+    if (+m[4] < +m[3]) bad(`${label} ${m[1]} reserveD ${m[4]} clips ${m[2]}x${m[3]} creative`);
 
 // CSP: tag host in script-src and frame-src (report-only today).
 const csp = headers.split("\n").find((l) => l.includes("Content-Security-Policy")) || "";
