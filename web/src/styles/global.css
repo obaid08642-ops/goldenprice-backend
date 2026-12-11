@@ -379,6 +379,13 @@ code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px;direction:lt
 .vslot{background:var(--hd);border-radius:var(--r);padding:10px;margin:14px 0;box-shadow:var(--sh);text-align:center}
 .vslot[hidden]{display:none}
 .vslot video{display:block;margin:0 auto;width:min(100%,360px);aspect-ratio:9/16;max-height:640px;object-fit:cover;background:#000;border-radius:calc(var(--r) - 4px)}
+/* publish-date chip under the player: the episode's fixed prices are
+   as of this date and may have changed since (owner 2026-12-11).
+   Navy/gold, RTL-safe (logical properties, centered inline-flex). */
+.vslot .vdate{display:flex;justify-content:center;margin:10px auto 2px;width:min(100%,360px)}
+.vslot .vdate[hidden]{display:none}
+.vslot .vdate time{display:inline-flex;align-items:center;gap:7px;background:var(--hdon);color:var(--onhd);border:1px solid color-mix(in srgb,var(--hdonfg) 45%,transparent);border-radius:99px;padding:5px 14px;font-size:13px;font-weight:600;line-height:1.5}
+.vslot .vdate time::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--hdonfg)}
 
 /* Liquid-glass dropdowns + app download chooser (owner spec 2026-12-05).
    The --glass / --glassline / --glasssh tokens live with the theme tokens

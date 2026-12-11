@@ -311,7 +311,32 @@ if (page) {
   // evaluated on load from this page's boot lang/cc and the next page
   // re-evaluates with its own. fillVslot() re-checks on every paint()
   // poll anyway, so a re-rendered brief block can never resurrect it.
-  let videoFile: { src: string; poster?: string } | null = null;
+  let videoFile: { src: string; poster?: string; publishedDate?: string } | null = null;
+  // Publish-date label (owner 2026-12-11): the episode's prices are
+  // fixed as of its publish date and may have changed since, so the
+  // player carries a small date chip under the frame. Wording reuses
+  // the existing costs_asof dict key ("Data as of {date}" /
+  // "البيانات بتاريخ {date}", present in all 97 dictionaries — no new
+  // keys, no extra static files); the date itself is locale-formatted
+  // with Intl in the page language, pinned to the Riyadh calendar day
+  // the API returns as publishedDate. Missing/invalid date, or the
+  // dictionary not loaded yet, hides the chip; fillVslot() runs on
+  // every paint() poll, so it appears as soon as the dict lands.
+  function videoDateLabel(): { text: string; iso: string } | null {
+    const iso = videoFile?.publishedDate;
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+    const d = new Date(`${iso}T12:00:00Z`); // noon UTC: no zone shifts the day
+    if (Number.isNaN(d.getTime())) return null;
+    let date: string;
+    try {
+      date = new Intl.DateTimeFormat(boot.lang || "en", {
+        timeZone: "Asia/Riyadh", day: "numeric", month: "long", year: "numeric",
+      }).format(d);
+    } catch { return null; }
+    const text = t(boot.lang, "costs_asof", { date });
+    if (!text || text.includes("costs_asof") || text.includes("{date}")) return null;
+    return { text, iso };
+  }
   function fillVslot() {
     if (!videoEligible) {
       document.querySelectorAll<HTMLElement>(".vslot").forEach((slot) => { slot.hidden = true; slot.innerHTML = ""; });
@@ -319,16 +344,36 @@ if (page) {
     }
     if (!videoFile) return;
     document.querySelectorAll<HTMLElement>(".vslot").forEach((slot) => {
-      if (slot.querySelector("video")) { slot.hidden = false; return; }
-      slot.innerHTML = "";
-      const v = document.createElement("video");
-      v.controls = true;
-      v.playsInline = true;
-      v.preload = "metadata";
-      v.src = videoFile!.src;
-      if (videoFile!.poster) v.poster = videoFile!.poster;
-      v.setAttribute("aria-label", "Radar Price daily video");
-      slot.appendChild(v);
+      if (!slot.querySelector("video")) {
+        slot.innerHTML = "";
+        const v = document.createElement("video");
+        v.controls = true;
+        v.playsInline = true;
+        v.preload = "metadata";
+        v.src = videoFile!.src;
+        if (videoFile!.poster) v.poster = videoFile!.poster;
+        v.setAttribute("aria-label", "Radar Price daily video");
+        slot.appendChild(v);
+      }
+      // Date chip under the frame; refreshed on every fill so it
+      // appears once the dictionary loads and never duplicates.
+      let chip = slot.querySelector<HTMLElement>(".vdate");
+      const label = videoDateLabel();
+      if (label) {
+        if (!chip) {
+          chip = document.createElement("p");
+          chip.className = "vdate";
+          slot.appendChild(chip);
+        }
+        const time = document.createElement("time");
+        time.dateTime = label.iso;
+        time.textContent = label.text;
+        chip.replaceChildren(time);
+        chip.hidden = false;
+      } else if (chip) {
+        chip.hidden = true;
+        chip.textContent = "";
+      }
       slot.hidden = false;
     });
   }
@@ -342,6 +387,16 @@ if (page) {
       videoFile = {
         src: `${boot.api}${j.videoUrl}`,
         poster: j.posterUrl ? `${boot.api}${j.posterUrl}` : undefined,
+        // Riyadh publish date; fall back to deriving it from the ISO
+        // instant for an older API response without publishedDate.
+        publishedDate: typeof j.publishedDate === "string" ? j.publishedDate
+          : (() => { try {
+              const d = new Date(j.publishedAt || j.at);
+              return Number.isNaN(d.getTime()) ? undefined
+                : new Intl.DateTimeFormat("en-CA", {
+                    timeZone: "Asia/Riyadh", year: "numeric", month: "2-digit", day: "2-digit",
+                  }).format(d);
+            } catch { return undefined; } })(),
       };
       fillVslot();
     } catch { /* no video file: the slots stay hidden */ }

@@ -38,6 +38,7 @@ import { classifyStatus, priceModel, publicEntry, publicSrc, validatePrice, vali
 import { sourceRegistry } from "./data-sources.js";
 import { buildBrief, buildWeeklyBrief } from "./brief.js";
 import { getNews } from "./news.js";
+import { videoPublishFields } from "./video-date.js";
 import { fetchIndustrial, fetchFred, fetchPinksheetMonthly, FRED } from "./sources.js";
 import { loadMonthly } from "./monthly.js";
 import { getJSON, getText, setEgressRecorder } from "./egress-fetch.js";
@@ -2037,11 +2038,11 @@ app.post("/api/admin/telegram-video", async (req, res) => {
     const url = `https://t.me/${uname}/${sent.messageId}`;
     await ensureVideoPosts();
     const sha = crypto.createHash("sha256").update(buf).digest("hex").slice(0, 16);
-    await dbSql`INSERT INTO video_posts (channel, message_id, url, mp4, poster, sha) VALUES (${process.env.TELEGRAM_CHANNEL_ID || ""}, ${sent.messageId}, ${url}, ${buf}, ${posterBuf}, ${sha})`;
+    const inserted = await dbSql`INSERT INTO video_posts (channel, message_id, url, mp4, poster, sha) VALUES (${process.env.TELEGRAM_CHANNEL_ID || ""}, ${sent.messageId}, ${url}, ${buf}, ${posterBuf}, ${sha}) RETURNING at`;
     // Bound storage: only the newest row keeps file bytes.
     await dbSql`UPDATE video_posts SET mp4 = NULL, poster = NULL WHERE mp4 IS NOT NULL AND at < (SELECT MAX(at) FROM video_posts)`;
     videoLatestCache.invalidate();
-    res.json({ ok: true, url, videoUrl: `/api/video/latest.mp4?v=${sha}` });
+    res.json({ ok: true, url, videoUrl: `/api/video/latest.mp4?v=${sha}`, ...videoPublishFields(inserted[0]?.at) });
   } catch (e) {
     if (e && e.status === 413) return res.status(413).json({ ok: false, error: "file too large" });
     console.error("telegram-video error", e.message || e);
@@ -2057,7 +2058,12 @@ const videoLatestCache = new CadenceCache({
     const rows = await dbSql`SELECT url, at, sha, (mp4 IS NOT NULL) AS has_mp4, (poster IS NOT NULL) AS has_poster, octet_length(mp4) AS size FROM video_posts WHERE url IS NOT NULL ORDER BY at DESC LIMIT 1`;
     if (!rows.length) return null;
     const r = rows[0];
-    return { url: r.url, at: r.at, ...(r.has_mp4 ? { videoUrl: `/api/video/latest.mp4?v=${r.sha || ""}`, mime: "video/mp4", size: Number(r.size) || null, ...(r.has_poster ? { posterUrl: `/api/video/latest.jpg?v=${r.sha || ""}` } : {}) } : {}) };
+    // publishedAt/publishedDate: the stored row's publish instant +
+    // Riyadh calendar date, so the player can label the fixed prices
+    // in the episode with the date they are as of (owner 2026-12-11).
+    // `at` kept for compatibility, normalized to the same ISO instant.
+    const pub = videoPublishFields(r.at);
+    return { url: r.url, at: pub.publishedAt ?? r.at, ...pub, ...(r.has_mp4 ? { videoUrl: `/api/video/latest.mp4?v=${r.sha || ""}`, mime: "video/mp4", size: Number(r.size) || null, ...(r.has_poster ? { posterUrl: `/api/video/latest.jpg?v=${r.sha || ""}` } : {}) } : {}) };
   },
 });
 app.get("/api/video/latest", async (req, res) => {
@@ -2117,10 +2123,10 @@ app.post("/api/admin/video-file", async (req, res) => {
     const posterBuf = poster && poster.buf.length && poster.buf.length <= 2 * 1024 * 1024 ? poster.buf : null;
     await ensureVideoPosts();
     const sha = crypto.createHash("sha256").update(part.buf).digest("hex").slice(0, 16);
-    const rows = await dbSql`UPDATE video_posts SET mp4 = ${part.buf}, poster = ${posterBuf}, sha = ${sha} WHERE at = (SELECT MAX(at) FROM video_posts) RETURNING url`;
+    const rows = await dbSql`UPDATE video_posts SET mp4 = ${part.buf}, poster = ${posterBuf}, sha = ${sha} WHERE at = (SELECT MAX(at) FROM video_posts) RETURNING url, at`;
     if (!rows.length) return res.status(404).json({ ok: false, error: "no video row to backfill" });
     videoLatestCache.invalidate();
-    res.json({ ok: true, url: rows[0].url, videoUrl: `/api/video/latest.mp4?v=${sha}` });
+    res.json({ ok: true, url: rows[0].url, videoUrl: `/api/video/latest.mp4?v=${sha}`, ...videoPublishFields(rows[0].at) });
   } catch (e) { console.error("video-file error", e.message || e); res.status(500).json({ ok: false, error: "failed" }); }
 });
 app.get("/api/metals", (req, res) => {

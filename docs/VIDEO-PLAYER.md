@@ -33,3 +33,24 @@ the Telegram message is unchanged.
   `/api/video/latest`. Country/language switches are full navigations
   (Base.astro dropdown anchors + `pref`), so the gate re-evaluates on
   each page load; `fillVslot()` also re-checks on every `paint()` poll.
+
+## Publish-date label (2026-12-11)
+- Owner request: viewers must know the episode's fixed prices are as
+  of its publish date and may have changed since.
+- Source of truth: `video_posts.at` (database timestamp set at the
+  publish insert; the `video-file` backfill never touches it). The
+  daily pipeline passes no date — server date is authoritative.
+- `GET /api/video/latest` now also returns `publishedAt` (ISO
+  instant) and `publishedDate` (Riyadh calendar date, YYYY-MM-DD);
+  `at` is kept, normalized to the same ISO instant. The admin
+  publish/backfill responses carry the same two fields. Missing or
+  unparseable stored date omits the fields (`video-date.js`).
+- Frontend: a small navy/gold date chip under the player frame
+  (`.vdate`, `<time datetime>`), wording reuses the existing
+  `costs_asof` dictionary key ("Data as of {date}" /
+  "البيانات بتاريخ {date}", already in all 97 dictionaries) with the
+  date locale-formatted via `Intl` in the page language, pinned to
+  Asia/Riyadh. No new dict keys, zero extra static files, Arab
+  gate and video-only rule unchanged. No date = no chip.
+- Tests: `node --test video-date.test.mjs` (Riyadh day rollover,
+  localized formatting, missing/invalid hides gracefully).
