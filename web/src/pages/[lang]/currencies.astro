@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import AdSlot from "../../components/AdSlot.astro";
 import "../../i18n/load";
 import { LANG_CODES, bcpOf, type Lang } from "../../data/languages";
 import { COUNTRIES, langsFor } from "../../data/countries";
@@ -54,6 +55,7 @@ const jsonld = [
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/currencies/`} alternates={alternates} title={title} description={description} jsonld={jsonld}>
   <main class="m" id="page" data-api={api} data-cur={local} data-bcp={bcpOf(lang)}>
+    <div class="pairintro">
     <section class="card prose">
       <h1>{t(lang, "rates_title", { cur: "USD" })}</h1>
       <p>{description}</p>
@@ -70,6 +72,8 @@ const jsonld = [
       <div class="fxconv-out n" id="fxc-out">{t(lang, "conv_result", { amount: "1", from: convFrom, value: fmt(lang, convInit), to: convTo })}</div>
       <script type="application/json" id="fxc-rates" set:html={JSON.stringify(data.rates)}></script>
     </section>
+    </div>
+    <AdSlot name="mid" lang={lang} />
     <section class="card">
       <input class="fxq" id="fx-q" type="search" placeholder={t(lang, "nav_rates")} aria-label={t(lang, "nav_rates")} autocomplete="off" />
       <div class="fxgrid" id="fx-grid">
@@ -82,6 +86,7 @@ const jsonld = [
         ))}
       </div>
     </section>
+    <AdSlot name="bottom" lang={lang} />
   </main>
   <script>
     const page = document.getElementById("page")!;

@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import AdSlot from "../../components/AdSlot.astro";
 import "../../i18n/load";
 import { LANG_CODES, type Lang } from "../../data/languages";
 import { COUNTRIES, langsFor } from "../../data/countries";
@@ -29,7 +30,9 @@ const jsonld = [
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/news/`} alternates={alternates} title={`${t(lang, "nw_title")} | ${SITE_NAME}`} description={t(lang, "nw_desc")} jsonld={jsonld}>
   <main class="m">
+    <div class="withrail"><div class="railmain">
     <section class="card prose"><h1>{t(lang, "nw_title")}</h1><p>{t(lang, "nw_desc")}</p></section>
+    <AdSlot name="mid" lang={lang} />
 
     {rows.length > 0 && <section class="card"><h2>{t(lang, "nw_brief_h")}</h2><p class="k">{t(lang, "nw_brief_sub")}</p>
       <div class="tbl"><table><tbody>
@@ -51,6 +54,8 @@ const jsonld = [
     <section class="card" id="nw-section" hidden><h2>{t(lang, "nw_news_h")}</h2><p class="k">{t(lang, "nw_news_sub")}</p>
       <ul class="nw" id="nw-list"><li class="k">{t(lang, "nw_empty")}</li></ul>
     </section>
+    </div><aside class="adrail"><AdSlot name="rail" lang={lang} /></aside></div>
+    <AdSlot name="bottom" lang={lang} />
   </main>
   <script is:inline define:vars={{ api, emptyText: t(lang, "nw_empty"), sourceLabel: t(lang, "nw_source") }}>
     fetch(api + "/api/news").then((r) => r.json()).then((j) => {

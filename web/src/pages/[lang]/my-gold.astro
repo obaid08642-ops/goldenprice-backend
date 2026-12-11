@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import AdSlot from "../../components/AdSlot.astro";
 import "../../i18n/load";
 import { LANG_CODES, bcpOf, type Lang } from "../../data/languages";
 import { COUNTRIES, langsFor } from "../../data/countries";
@@ -39,11 +40,13 @@ const KARATS = [24, 21, 18, 14];
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/my-gold/`} alternates={alternates} title={title} description={description} jsonld={jsonld}>
   <main class="m" id="mg-page" data-api={API} data-boot={JSON.stringify(boot)}>
+    <div class="withrail"><div class="railmain">
     <section class="card prose">
       <h1>{t(lang, "mg_nav")}</h1>
       <p>{t(lang, "mg_tag")}</p>
       <p class="k">{t(lang, "mg_privacy")}</p>
     </section>
+    <AdSlot name="mid" lang={lang} />
 
     <section class="card">
       <div class="mg-sum">
@@ -89,6 +92,8 @@ const KARATS = [24, 21, 18, 14];
       <p class="k" id="mg-empty">{t(lang, "mg_empty")}</p>
       <div class="stack" id="mg-list"></div>
     </section>
+    </div><aside class="adrail"><AdSlot name="rail" lang={lang} /></aside></div>
+    <AdSlot name="bottom" lang={lang} />
   </main>
   <script>import "../../scripts/mygold.ts";</script>
   <style>

@@ -584,3 +584,37 @@ html.rp-app #rp-splash{position:fixed;inset:0;z-index:2000;background:linear-gra
    already-compressed weights table */
 .withrail:has(>.adrail .adslot) .vidrow:has(>#weights):has(>.vslot:not([hidden])){grid-template-columns:minmax(0,1fr) 180px}
 }
+
+/* Space audit, all page types (owner 2026-12-11): the asset rail above
+   was the only compressed layout; every other template stacked full-
+   1240px cards, so 2-3 column tables (costs, coins, cities, news,
+   developers endpoints, forecast context) stretched label-to-value
+   across the row, .prose cards (70ch text) left their inline-end half
+   empty, and those pages carried no ad units at all. Root-cause fix,
+   same Design B tokens/frame as the asset rail:
+   - narrow-table pages now wrap their stack in .withrail/.railmain +
+     .adrail (mid above the data, rail beside it, bottom below it);
+   - home/country pairs the prose intro with the daily brief, and
+     crypto/currencies pair prose with their converter, so the empty
+     half is filled by real sibling content at any ad configuration;
+   - wide boards that genuinely fill the row (home category tiles,
+     crypto/currency card grids) stay full width, with mid above and
+     bottom below instead of a rail that would halve their columns.
+   The :has() guard in the rail block still collapses the rail column
+   while units are unconfigured, so no empty gutter ever appears. */
+.homeintro,.pairintro{display:grid;gap:14px;min-width:0}
+.homeintro>*{min-width:0}.pairintro>*{min-width:0}
+@media(min-width:1024px){
+.homeintro:has(>#brief){grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+.homeintro:has(>#brief) .card.prose{max-width:none}
+.pairintro{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:stretch}
+.pairintro .card.prose{max-width:none}
+.pairintro .fxconv-row>*{flex:1 1 140px;min-width:0}
+/* in-rail prose/faq use the compressed column fully (70ch cap would
+   re-open an empty strip inside the card at half width) */
+.withrail:has(>.adrail .adslot) .card.prose{max-width:none}
+.withrail:has(>.adrail .adslot) .railmain>.adslot{margin:0}
+/* wide tables inside the compressed column scroll in .tbl (existing
+   rule) rather than crushing; keep their readable minimum */
+.withrail:has(>.adrail .adslot) table.twide{min-width:600px}
+}

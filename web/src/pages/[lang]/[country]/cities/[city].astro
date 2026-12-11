@@ -1,5 +1,6 @@
 ---
 import Base from "../../../../layouts/Base.astro";
+import AdSlot from "../../../../components/AdSlot.astro";
 import "../../../../i18n/load";
 import { combos, url, SITE_NAME } from "../../../../lib/paths";
 import { citiesFor, hasCities, cityList, cityLangs, sortedItems, citySources, cityDate, type CityEntry } from "../../../../data/cities";
@@ -39,7 +40,9 @@ const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: ti
 ---
 <Base lang={lang} country={country} slug="cities" canonicalHost="world" path={pagePath} title={title} description={description} alternates={alternates} jsonld={jsonld}>
   <main class="m">
+    <div class="withrail"><div class="railmain">
     <section class="card prose"><h1>{cstr(lang, "city_title", { city: city.name, country: name })}</h1><p>{description}</p></section>
+    <AdSlot name="mid" lang={lang} />
     <section class="card">
       <div class="tbl"><table><thead><tr><th>{cstr(lang, "col_item")}</th><th>{t(lang, "price")}</th><th></th></tr></thead>
       <tbody>{rows.map(([k, x]) => <tr><td>{itemLabel(lang, k)}</td><td class="n">{money(x.value)} <span class="k">{unitLabel(lang, x.unit)}</span></td><td class="n k">{usd(x.value)}</td></tr>)}</tbody></table></div>
@@ -48,5 +51,7 @@ const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: ti
       {sources.map((s) => <div class="k small">{t(lang, "costs_asof", { date: s.date })} · {t(lang, "costs_source", { src: s.src })} · <a href={s.url} rel="nofollow noopener" target="_blank">{s.url}</a></div>)}
     </section>
     <p class="k small"><a href={url(lang, country.code, "cities")}>{cstr(lang, "all_cities", { country: name })}</a> · {t(lang, "costs_note")}</p>
+    </div><aside class="adrail"><AdSlot name="rail" lang={lang} /></aside></div>
+    <AdSlot name="bottom" lang={lang} />
   </main>
 </Base>

@@ -1,5 +1,6 @@
 ---
 import Base from "../../../layouts/Base.astro";
+import AdSlot from "../../../components/AdSlot.astro";
 import "../../../i18n/load";
 import { combos, url, SITE_NAME } from "../../../lib/paths";
 import { langsFor, allLangsFor } from "../../../data/countries";
@@ -98,7 +99,9 @@ const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: ti
 ---
 <Base lang={lang} country={country} slug="costs" title={title} description={description} alternates={alternates} jsonld={jsonld}>
   <main class="m">
+    <div class="withrail"><div class="railmain">
     <section class="card prose"><h1>{title}</h1><p>{description}</p></section>
+    <AdSlot name="mid" lang={lang} />
     {rows.length > 0 && <section class="card" id="fuel"><h2>{t(lang, "cs_fuel_h", { country: name })}</h2>
       <div class="tbl"><table><tbody>{rows.map((r) => <tr id={r.id}><td>{r.label}</td><td class="n">{r.value} <span class="k">{r.unit}</span></td><td class="n k">{r.sub}</td></tr>)}</tbody></table></div>
       {rows.map((r) => <p id={`${r.id}-price`}>{r.line}</p>)}
@@ -129,5 +132,7 @@ const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: ti
       {faq.map(([q, ans]) => <details><summary>{q}</summary><p>{ans}</p></details>)}
     </section>
     <p class="k small">{t(lang, "costs_note")}</p>
+    </div><aside class="adrail"><AdSlot name="rail" lang={lang} /></aside></div>
+    <AdSlot name="bottom" lang={lang} />
   </main>
 </Base>

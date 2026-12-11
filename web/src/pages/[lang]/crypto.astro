@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import AdSlot from "../../components/AdSlot.astro";
 import "../../i18n/load";
 import { ALL_LANGS, LANG_CODES, absLangUrl, bcpOf, type Lang } from "../../data/languages";
 import { COUNTRIES, langsFor } from "../../data/countries";
@@ -80,6 +81,7 @@ const chips = rows.slice(0, 12).map((r) => ({ text: `${r.name} ${kwOf(lang, "pri
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/crypto/`} alternates={alternates} title={title} description={description} jsonld={jsonld}>
   <main class="m" id="page" data-api={api} data-cur={local} data-rate={localRate} data-bcp={bcpOf(lang)}>
+    <div class="pairintro">
     <section class="card prose">
       <h1>{t(lang, "crypto_title")}</h1>
       <p>{description}</p>
@@ -97,6 +99,8 @@ const chips = rows.slice(0, 12).map((r) => ({ text: `${r.name} ${kwOf(lang, "pri
       <div class="fxconv-out n" id="cbc-out">{convInit != null ? t(lang, "conv_result", { amount: "1", from: convFrom, value: fmtP(convInit), to: convTo }) : ""}</div>
       <script type="application/json" id="cbc-values" set:html={JSON.stringify(usdValues)}></script>
     </section>
+    </div>
+    <AdSlot name="mid" lang={lang} />
     <section class="card">
       <input class="fxq" id="cb-q" type="search" placeholder={t(lang, "crypto_search")} aria-label={t(lang, "crypto_search")} autocomplete="off" />
       <div class="fxgrid" id="cb-grid">
@@ -116,6 +120,7 @@ const chips = rows.slice(0, 12).map((r) => ({ text: `${r.name} ${kwOf(lang, "pri
       <h2>{t(lang, "related_title")}</h2>
       <div class="chipsrow">{chips.map((c) => <a class="chip2" href={c.href}>{c.text}</a>)}</div>
     </section>
+    <AdSlot name="bottom" lang={lang} />
   </main>
   <script>
     const page = document.getElementById("page")!;

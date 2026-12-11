@@ -12,14 +12,19 @@
 // which could stack several units inside one long table stack. A gold or
 // silver asset page now carries at most four units (side, rail, afterData,
 // bottom — mid is suppressed there); other asset pages at most five; home
-// three (side, mid, bottom); listing pages three (listing, mid, bottom).
+// three (side, mid, bottom); listing pages four (listing, rail, mid,
+// bottom); calculators/compare three (rail, mid, bottom); narrow-table
+// pages (costs, coins, cities, news, developers, forecast, my-gold) three
+// (mid above the data, rail beside it, bottom below it); crypto/currencies
+// boards two (mid above the board, bottom below it — no rail, their card
+// grids fill the row). No page exceeds five, no new slot names.
 export const ADSENSE_CLIENT = "ca-pub-3802691403744261";
 
 export const AD_SLOTS = {
   // Asset/home hero aside, under the sidebar estimate/karat cards.
   // Owner creates a unit named "Side" and pastes its id here.
   side: "",
-  // Desktop sticky rail beside the long asset-page data stack (>=1024px;
+  // Desktop sticky rail beside the compressed data stack (>=1024px;
   // in-flow below that). Owner creates a unit named "Rail".
   rail: "",
   // Asset pages: between the stats/about data block and the alert form.
