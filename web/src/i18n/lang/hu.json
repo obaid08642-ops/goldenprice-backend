@@ -563,7 +563,12 @@
     "cs_gas_a": "A háztartások {country} területén {gas} árat fizetnek kWh-nként, adókkal együtt ({period}; forrás: {src}).",
     "an_list_h": "Hivatalos szabályozott árak {country} területén",
     "disc_h": "Megjegyzés a helyi piacról: {country}",
-    "elec_method": "Alap: ez a forrássorban megnevezett közzétett tarifa. Sávos tarifáknál az első vagy szokásos blokk látható és meg van nevezve; egy havonta 300 kWh-t fogyasztó háztartás eltérő tényleges árat fizethet."
+    "elec_method": "Alap: ez a forrássorban megnevezett közzétett tarifa. Sávos tarifáknál az első vagy szokásos blokk látható és meg van nevezve; egy havonta 300 kWh-t fogyasztó háztartás eltérő tényleges árat fizethet.",
+    "crypto_title": "Kriptóárak ma — 39 érme",
+    "crypto_desc": "39 kriptovaluta élő ára az amerikai dollárral és {cur} szemben, 24 órás változással, kereséssel és kriptóváltóval.",
+    "crypto_sub": "A nyitott oldalak 30 másodpercenként ellenőrzik a legfrissebb árat a gyorsan mozgó piacokon (arany, ezüst, energia, kriptovaluták). A Bitcoin és az Ethereum 15 másodpercenként frissül. Más árak néha késhetnek; az élő adat nélküli árak az utolsó frissítés dátumát mutatják.",
+    "crypto_search": "Érmék keresése",
+    "crypto_conv_title": "Kriptóváltó"
   },
   "content": {
     "bovespa": {
@@ -1154,7 +1159,7 @@
         "Tokenégetések",
         "Szabályozás"
       ],
-      "about": "A BNB a BNB Chain és a BNB tőzsdei ökoszisztéma érméje."
+      "about": "A BNB a BNB Chain érméje, hálózati díjakra és alkalmazások futtatására szolgál."
     },
     "heating-oil": {
       "drivers": [
@@ -1183,6 +1188,87 @@
         "Kamatlábak és infláció",
         "Gazdasági és politikai hírek"
       ]
+    },
+    "shiba-inu": {
+      "about": "A Shiba Inu a Dogecoin által ihletett mémérme hatalmas tokenkínálattal."
+    },
+    "toncoin": {
+      "about": "A Toncoin a TON lánc érméje, gyors fizetésekre és alkalmazásokra készült."
+    },
+    "bitcoin-cash": {
+      "about": "A Bitcoin Cash a Bitcoin elágazása olcsóbb mindennapi fizetésekre."
+    },
+    "stellar": {
+      "about": "A Stellar gyors, olcsó nemzetközi fizetések hálózata, és az XLM az érméje."
+    },
+    "cosmos": {
+      "about": "A Cosmos független láncokat köt össze adat- és tokencserére, és az ATOM az érméje."
+    },
+    "ethereum-classic": {
+      "about": "Az Ethereum Classic megtartotta az eredeti Ethereum-láncot a 2016-os szakadás után, és az ETC az érméje."
+    },
+    "monero": {
+      "about": "A Monero adatvédelmi érme, amely elrejti minden fizetés küldőjét, címzettjét és összegét."
+    },
+    "near-protocol": {
+      "about": "A NEAR Protocol gyors lánc alkalmazásokhoz, és a NEAR az érméje."
+    },
+    "uniswap": {
+      "about": "Az Uniswap decentralizált tőzsde tokencserére, és az UNI az irányítási érméje."
+    },
+    "internet-computer": {
+      "about": "Az Internet Computer lehetővé teszi weboldalak és alkalmazások teljes láncon futtatását, és az ICP az érméje."
+    },
+    "aptos": {
+      "about": "Az Aptos gyors lánc fizetésekhez és alkalmazásokhoz, és az APT az érméje."
+    },
+    "filecoin": {
+      "about": "A Filecoin fizet azoknak, akik szabad tárhelyet adnak bérbe, és a FIL az érméje."
+    },
+    "hedera": {
+      "about": "A Hedera nyilvános hálózat gyors, olcsó tranzakciókhoz, és a HBAR az érméje."
+    },
+    "vechain": {
+      "about": "A VeChain termékeket követ nyomon ellátási láncokban, és a VET az érméje."
+    },
+    "algorand": {
+      "about": "Az Algorand gyors, olcsó lánc fizetésekhez és alkalmazásokhoz, és az ALGO az érméje."
+    },
+    "aave": {
+      "about": "Az Aave hitelprotokoll, ahol a felhasználók kriptót vesznek és adnak kölcsön, és az AAVE az érméje."
+    },
+    "arbitrum": {
+      "about": "Az Arbitrum gyorsabbá és olcsóbbá teszi az Ethereum-tranzakciókat, és az ARB az irányítási érméje."
+    },
+    "optimism": {
+      "about": "Az Optimism második réteg az Ethereumon, amely csökkenti a díjakat és gyorsítja a tranzakciókat, és az OP az irányítási érméje."
+    },
+    "injective": {
+      "about": "Az Injective kereskedési és pénzügyi alkalmazásokra készült lánc, és az INJ az érméje."
+    },
+    "sui": {
+      "about": "A Sui gyors lánc alkalmazásokhoz és játékokhoz, és a SUI az érméje."
+    },
+    "pepe": {
+      "about": "A Pepe a Pepe the Frog karakteren alapuló mémérme."
+    },
+    "cronos": {
+      "about": "A Cronos lánc alkalmazásokhoz és fizetésekhez, és a CRO az érméje."
+    },
+    "thorchain": {
+      "about": "A THORChain lehetővé teszi érmék cseréjét különböző láncok között, és a RUNE az érméje."
+    },
+    "the-sandbox": {
+      "about": "A The Sandbox virtuális világ, ahol a játékosok digitális földet építenek és birtokolnak, és a SAND az érméje."
+    },
+    "decentraland": {
+      "about": "A Decentraland felhasználói tulajdonú virtuális világ, és a MANA az érméje."
+    },
+    "the-graph": {
+      "about": "A The Graph indexeli a láncok adatait, hogy az alkalmazások kereshessék, és a GRT az érméje."
+    },
+    "multiversx": {
+      "about": "A MultiversX gyors lánc alkalmazásokhoz és fizetésekhez, és az EGLD az érméje."
     }
   },
   "assets": {

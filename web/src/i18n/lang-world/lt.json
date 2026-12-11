@@ -563,7 +563,12 @@
     "cs_gas_a": "Namų ūkiai {country} moka {gas} už kWh, įskaitant mokesčius ({period}; šaltinis: {src}).",
     "an_list_h": "Oficialios reguliuojamos kainos {country}",
     "disc_h": "Pastaba apie vietinę rinką {country}",
-    "elec_method": "Pagrindas: tai šaltinio eilutėje įvardytas paskelbtas tarifas. Kai tarifai yra blokiniai, rodomas ir įvardijamas pirmas arba įprastas blokas; namų ūkis, naudojantis 300 kWh per mėnesį, gali mokėti kitą efektyvią kainą."
+    "elec_method": "Pagrindas: tai šaltinio eilutėje įvardytas paskelbtas tarifas. Kai tarifai yra blokiniai, rodomas ir įvardijamas pirmas arba įprastas blokas; namų ūkis, naudojantis 300 kWh per mėnesį, gali mokėti kitą efektyvią kainą.",
+    "crypto_title": "Kriptovaliutų kainos šiandien — 39 monetos",
+    "crypto_desc": "39 kriptovaliutų gyvos kainos JAV dolerio ir {cur} atžvilgiu, su 24 valandų pokyčiu, paieška ir kripto keitikliu.",
+    "crypto_sub": "Atviri puslapiai kas 30 sekundžių tikrina naujausią kainą greitose rinkose (auksas, sidabras, energija, kriptovaliutos). Bitcoin ir Ethereum atnaujinami kas 15 sekundžių. Kitos kainos kartais gali vėluoti; kainos be tiesioginių duomenų rodo paskutinio atnaujinimo datą.",
+    "crypto_search": "Ieškoti monetų",
+    "crypto_conv_title": "Kripto keitiklis"
   },
   "assets": {
     "gold": "Auksas",
@@ -1117,7 +1122,7 @@
       ]
     },
     "bnb": {
-      "about": "BNB yra „BNB Chain“ ir „BNB“ biržos ekosistemos moneta.",
+      "about": "BNB yra BNB Chain moneta, naudojama tinklo mokesčiams mokėti ir programoms leisti.",
       "drivers": [
         "Biržos veikla ir mokesčiai",
         "Žetonų deginimas",
@@ -1347,6 +1352,87 @@
         "Palūkanų normos ir infliacija",
         "Ekonominės ir politinės naujienos"
       ]
+    },
+    "shiba-inu": {
+      "about": "Shiba Inu yra Dogecoin įkvėpta meme moneta su milžiniška žetonų pasiūla."
+    },
+    "toncoin": {
+      "about": "Toncoin yra TON grandinės moneta, sukurta greitiems mokėjimams ir programoms."
+    },
+    "bitcoin-cash": {
+      "about": "Bitcoin Cash yra Bitcoin atšaka pigesniems kasdieniams mokėjimams."
+    },
+    "stellar": {
+      "about": "Stellar yra greitų ir pigių tarptautinių mokėjimų tinklas, XLM yra jo moneta."
+    },
+    "cosmos": {
+      "about": "Cosmos jungia nepriklausomas grandines duomenims ir žetonams keistis, ATOM yra jo moneta."
+    },
+    "ethereum-classic": {
+      "about": "Ethereum Classic po 2016 m. skilimo išlaikė pradinę Ethereum grandinę, ETC yra jo moneta."
+    },
+    "monero": {
+      "about": "Monero yra privatumo moneta, slepianti kiekvieno mokėjimo siuntėją, gavėją ir sumą."
+    },
+    "near-protocol": {
+      "about": "NEAR Protocol yra greita grandinė programoms, NEAR yra jo moneta."
+    },
+    "uniswap": {
+      "about": "Uniswap yra decentralizuota birža žetonams keisti, UNI yra jos valdymo moneta."
+    },
+    "internet-computer": {
+      "about": "Internet Computer leidžia kūrėjams svetaines ir programas visiškai leisti grandinėje, ICP yra jo moneta."
+    },
+    "aptos": {
+      "about": "Aptos yra greita grandinė mokėjimams ir programoms, APT yra jo moneta."
+    },
+    "filecoin": {
+      "about": "Filecoin moka žmonėms, nuomojantiems laisvą saugojimo vietą, FIL yra jo moneta."
+    },
+    "hedera": {
+      "about": "Hedera yra viešas tinklas greitoms ir pigioms operacijoms, HBAR yra jo moneta."
+    },
+    "vechain": {
+      "about": "VeChain seka produktus tiekimo grandinėse, VET yra jo moneta."
+    },
+    "algorand": {
+      "about": "Algorand yra greita ir pigi grandinė mokėjimams ir programoms, ALGO yra jo moneta."
+    },
+    "aave": {
+      "about": "Aave yra skolinimo protokolas, kur naudotojai skolinasi ir skolina kripto, AAVE yra jo moneta."
+    },
+    "arbitrum": {
+      "about": "Arbitrum Ethereum operacijas padaro greitesnes ir pigesnes, ARB yra jo valdymo moneta."
+    },
+    "optimism": {
+      "about": "Optimism yra antras sluoksnis Ethereum tinkle, mažinantis mokesčius ir greitinantis operacijas, OP yra jo valdymo moneta."
+    },
+    "injective": {
+      "about": "Injective yra grandinė prekybos ir finansų programoms, INJ yra jo moneta."
+    },
+    "sui": {
+      "about": "Sui yra greita grandinė programoms ir žaidimams, SUI yra jo moneta."
+    },
+    "pepe": {
+      "about": "Pepe yra meme moneta pagal Pepe the Frog veikėją."
+    },
+    "cronos": {
+      "about": "Cronos yra grandinė programoms ir mokėjimams, CRO yra jo moneta."
+    },
+    "thorchain": {
+      "about": "THORChain leidžia keisti monetas tarp skirtingų grandinių, RUNE yra jo moneta."
+    },
+    "the-sandbox": {
+      "about": "The Sandbox yra virtualus pasaulis, kur žaidėjai stato ir valdo skaitmeninę žemę, SAND yra jo moneta."
+    },
+    "decentraland": {
+      "about": "Decentraland yra naudotojams priklausantis virtualus pasaulis, MANA yra jo moneta."
+    },
+    "the-graph": {
+      "about": "The Graph indeksuoja grandinių duomenis, kad programos galėtų ieškoti, GRT yra jo moneta."
+    },
+    "multiversx": {
+      "about": "MultiversX yra greita grandinė programoms ir mokėjimams, EGLD yra jo moneta."
     }
   }
 }
