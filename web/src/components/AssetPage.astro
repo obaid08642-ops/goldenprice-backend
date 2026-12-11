@@ -405,8 +405,6 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
       </div>
     )}
 
-    {view === "asset" && a.slug === "gold" && <div class="vslot" hidden></div>}
-
     {view === "asset" && (
       <section class="card" id="push-alert" data-push-saved={t(lang, "push_saved")} data-push-err={t(lang, "push_err")} data-push-denied={t(lang, "push_denied")} data-push-unsupported={t(lang, "push_unsupported")} data-push-del={t(lang, "push_del")} hidden>
         <h2>{t(lang, "push_btn")}</h2>
@@ -449,7 +447,12 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
       <p class="k"><a href={`/${lang}/forecast/gold/`}>{t(lang, "nw_targets_link")} →</a></p>
     )}
 
-    {weightsHtml && <section class="card" id="weights" set:html={weightsHtml} />}
+    {view === "asset" && a.slug === "gold" ? (
+      <div class="vidrow">
+        <div class="vslot" hidden></div>
+        {weightsHtml && <section class="card" id="weights" set:html={weightsHtml} />}
+      </div>
+    ) : weightsHtml && <section class="card" id="weights" set:html={weightsHtml} />}
 
     {view === "asset" && notice && <div class="stack" id="adminnotice" set:html={renderAdminNotice(c)} />}
     {view === "asset" && a.sym === "PLATINUM" && <div class="stack" id="metalboard" set:html={renderMetalBoard(c)} />}
