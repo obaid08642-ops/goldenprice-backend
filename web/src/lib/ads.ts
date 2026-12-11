@@ -68,3 +68,61 @@ export const adSlotHtml = (name: AdSlotName, lang?: string | null): string => {
     ? `<div class="adslot" role="complementary" aria-label="Advertisement"><ins class="adsbygoogle" style="display:block" data-ad-client="${ADSENSE_CLIENT}" data-ad-slot="${slot}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>`
     : "";
 };
+
+// ---------------------------------------------------------------------------
+// Adsterra (owner account, registered 2026-12-11) — STORED, DISABLED.
+//
+// Owner decision / AdSense plan: do NOT install or render any Adsterra tag
+// before the AdSense reapplication (3-4 weeks of growth + editorial layer).
+// ADSTERRA_ENABLED stays false until then; nothing in the templates imports
+// or renders these units, so no Adsterra script loads anywhere on the site.
+//
+// Formats supplied and verified 2026-12-11: iframe BANNERS only
+// (160x300, 160x600, 300x250, 320x50, 468x60, 728x90) + one NATIVE banner.
+// No Popunder, Social Bar, Smartlink or Push tags were supplied or stored,
+// and none may be added (owner ban; pop-unders also conflict with AdSense).
+// Before enabling: confirm in the Adsterra dashboard that adult/sexual
+// categories are blocked for this site, and re-check creative quality live.
+//
+// CSP needed WHEN enabling (web/public/_headers, report-only today):
+//   script-src  += https://bauval.org   (tag host in the supplied snippets;
+//                                         Adsterra rotates serving domains —
+//                                         re-verify the current host first)
+//   frame-src   += https://bauval.org   (iframe banners)
+//   img-src / connect-src already allow https: generally.
+// Full notes: docs/ADSTERRA.md
+export const ADSTERRA_ENABLED = false;
+export const ADSTERRA_PUBLISHER_ID = "6271819";
+export const ADSTERRA_TAG_HOST = "https://bauval.org";
+
+export const ADSTERRA_BANNERS = {
+  "160x300": { width: 160, height: 300, key: "0272326d1bb0dd62b9e50c8845a31e8e" },
+  "160x600": { width: 160, height: 600, key: "9d2e225c4770ad600cdc472df94e1988" },
+  "300x250": { width: 300, height: 250, key: "3ea0108a9393b9fe35a61bd5b66116c0" },
+  "320x50": { width: 320, height: 50, key: "4f154e968dffaf4201bdd7795900c97b" },
+  "468x60": { width: 468, height: 60, key: "31d90345d761a2e03d589ee9e3c82c64" },
+  "728x90": { width: 728, height: 90, key: "d93423cdf8655c0b55f26f4d4774b9e5" },
+} as const;
+
+export const ADSTERRA_NATIVE = {
+  key: "0f2e802ece2d7171089ed5d07d888f70",
+  containerId: "container-0f2e802ece2d7171089ed5d07d888f70",
+} as const;
+
+export type AdsterraBannerSize = keyof typeof ADSTERRA_BANNERS;
+
+/** Markup for one Adsterra banner. Returns "" while ADSTERRA_ENABLED is
+    false — fail closed, exactly like the AdSense slots above. Wiring this
+    into templates is a separate, owner-approved step after AdSense
+    reapplication. */
+export const adsterraBannerHtml = (size: AdsterraBannerSize): string => {
+  if (!ADSTERRA_ENABLED) return "";
+  const u = ADSTERRA_BANNERS[size];
+  return `<div class="adslot" role="complementary" aria-label="Advertisement"><script>atOptions={'key':'${u.key}','format':'iframe','height':${u.height},'width':${u.width},'params':{}};</script><script data-cfasync="false" src="${ADSTERRA_TAG_HOST}/22/${u.key}"></script></div>`;
+};
+
+/** Markup for the Adsterra native banner. "" while disabled (see above). */
+export const adsterraNativeHtml = (): string =>
+  ADSTERRA_ENABLED
+    ? `<div class="adslot" role="complementary" aria-label="Advertisement"><script async fetchpriority="high" data-cfasync="false" src="${ADSTERRA_TAG_HOST}/21/${ADSTERRA_NATIVE.key}"></script><div id="${ADSTERRA_NATIVE.containerId}"></div></div>`
+    : "";
