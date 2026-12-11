@@ -6,7 +6,12 @@
 //
 // Honesty rules encoded here:
 //  - a board gram price is an observed figure and is never blended with the
-//    factor estimate; localGramRows keeps them in separate fields;
+//    factor estimate; localGramRows keeps them in separate fields, and a
+//    karat the board does not publish gets a separate purity-scaled
+//    boardEst (boardKaratEstimate), labelled as an estimate by the caller;
+//  - a bar sell-back price without a researched buyback discount is the
+//    melt value, flagged sellIsMelt so it is labelled as the global price,
+//    never left blank and never passed off as a dealer quote;
 //  - the estimate is spot gram x (1 + factor%) with the factor declared by
 //    the caller in the footnote — this module never invents a factor;
 //  - making-charge bounds come only from an evidenced range (gold-premium
@@ -36,11 +41,57 @@ export function estimateGram(o: {
   return o.vatOnMakingOnly ? withFactor + spot * f * v : withFactor * (1 + v);
 }
 
+/** Bar buy/sell pair from the melt value (pure metal content at the global
+    price). Buy-from-dealer is always melt plus the researched premium %.
+    Sell-to-dealer is melt minus the researched buyback discount % where
+    one exists; where none exists it is the melt value itself, flagged via
+    sellIsMelt so the caller labels it as the global/melt price — never a
+    blank cell, and never presented as a researched dealer quote (a dealer
+    may pay less). */
+export function barBuySell(o: {
+  melt: number; premiumPct: number; buybackDiscountPct?: number | null;
+}): { buy: number; sell: number; sellIsMelt: boolean } {
+  const melt = pos(o.melt);
+  const bb = o.buybackDiscountPct;
+  return {
+    buy: melt * (1 + pos(o.premiumPct) / 100),
+    sell: bb != null ? melt * (1 - Math.min(100, pos(bb)) / 100) : melt,
+    sellIsMelt: bb == null,
+  };
+}
+
+/** Local-market gram estimate for a karat the board does not publish,
+    derived by purity scaling from the board's own anchor karat (24K where
+    published, else the highest published karat): anchor price x k/anchorK.
+    This preserves the board's local basis (its wedge vs spot, and whether
+    it includes the making charge) instead of substituting the spot price,
+    but it is an estimate, not an observed board price — callers mark it
+    (†) and declare the anchor in the footnote. Null without a usable
+    anchor. */
+export function boardKaratEstimate(
+  board: Record<string, number> | null | undefined, k: number,
+): { value: number; anchorK: number } | null {
+  if (!board || !(k > 0)) return null;
+  const anchors = Object.entries(board)
+    .map(([ak, v]) => ({ ak: Number(ak), v }))
+    .filter(({ ak, v }) => ak > 0 && Number.isFinite(v) && v > 0)
+    .sort((a, b) => b.ak - a.ak);
+  const anchor = anchors.find(({ ak }) => ak === 24) ?? anchors[0];
+  if (!anchor || anchor.ak === k) return null;
+  return { value: anchor.v * (k / anchor.ak), anchorK: anchor.ak };
+}
+
 export interface LocalGramRow {
   k: number;
   /** observed board gram price in page currency, null where the board does
       not publish this karat (or there is no board) */
   board: number | null;
+  /** purity-scaled local-market estimate (boardKaratEstimate), filled only
+      where `board` is null but an anchor karat exists; labelled estimate,
+      never blended into `board` */
+  boardEst: number | null;
+  /** anchor karat boardEst was scaled from, null where boardEst is null */
+  boardEstAnchor: number | null;
   /** spot-derived gram price at this karat */
   spot: number;
   /** factor estimate, null when no factor basis exists at all */
@@ -65,9 +116,13 @@ export function localGramRows(o: {
   return [...o.karats].sort((a, b) => b - a).map((k) => {
     const spot = karatGramPrice(o.spot24, k);
     const b = o.board?.[String(k)];
+    const board = b != null && Number.isFinite(b) && b > 0 ? b : null;
+    const derived = board == null ? boardKaratEstimate(o.board, k) : null;
     return {
       k,
-      board: b != null && Number.isFinite(b) && b > 0 ? b : null,
+      board,
+      boardEst: derived?.value ?? null,
+      boardEstAnchor: derived?.anchorK ?? null,
       spot,
       estimate: o.factorPct != null
         ? estimateGram({ spotGram: spot, factorPct: o.factorPct, vatPct: o.vatPct, vatOnMakingOnly: o.vatOnMakingOnly, applyVat: o.factorApplyVat })

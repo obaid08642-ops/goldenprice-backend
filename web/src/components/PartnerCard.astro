@@ -29,9 +29,17 @@ const tpl = {
   data-tpl-title={tpl.title} data-tpl-body={tpl.body} data-tpl-cta={tpl.cta} data-tpl-disclosure={tpl.disclosure} hidden></div>
 <script is:inline>
   (() => {
-    const els = document.querySelectorAll("[data-partner-slot]");
-    if (!els.length || window.__rpPartners) return;
+    if (window.__rpPartners) return;
     window.__rpPartners = true;
+    // Wait for the full document: this inline script is emitted with the
+    // FIRST slot (under the chart) and runs mid-parse, before the
+    // secondary slot lower on the page exists in the DOM. Querying slots
+    // immediately therefore only ever found the primary, and the
+    // __rpPartners guard then blocked the secondary slot's own copy of
+    // this script — the secondary button could never render.
+    const init = () => {
+    const els = document.querySelectorAll("[data-partner-slot]");
+    if (!els.length) return;
     const api = els[0].dataset.api;
     fetch(api + "/api/partners", { credentials: "omit" })
       .then((r) => (r.ok ? r.json() : null))
@@ -67,16 +75,19 @@ const tpl = {
           disc.className = "partner-disclosure";
           disc.textContent = disclosure;
           if (primary && title) {
+            const copy = document.createElement("div");
+            copy.className = "partner-copy";
             const h = document.createElement("div");
             h.className = "partner-title";
             h.textContent = title;
-            card.append(h);
+            copy.append(h);
             if (body) {
               const b = document.createElement("div");
               b.className = "partner-body";
               b.textContent = body;
-              card.append(b);
+              copy.append(b);
             }
+            card.append(copy);
           }
           card.append(a, disc);
           el.replaceChildren(card);
@@ -88,14 +99,79 @@ const tpl = {
         }
       })
       .catch(() => {});
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
+    else init();
   })();
 </script>
-<style>
-  .partner-slot { margin: 14px 0; }
-  .partner-card { border: 1px solid var(--line, #e4e4e4); border-radius: 12px; padding: 14px; text-align: center; }
-  .partner-title { font-weight: 800; font-size: 1.08em; margin-bottom: 4px; }
-  .partner-body { opacity: 0.85; margin-bottom: 10px; }
-  .partner-cta { display: inline-block; background: #141d33; color: #d0f010; font-weight: 700; padding: 10px 22px; border-radius: 999px; text-decoration: none; }
-  .partner-small .partner-cta { padding: 7px 16px; font-size: 0.92em; }
-  .partner-disclosure { margin-top: 8px; font-size: 0.8em; opacity: 0.72; }
+<style is:global>
+  /* is:global is REQUIRED, not a preference: the card's children are
+     created client-side via the DOM API, so they never receive Astro's
+     scoped-style data-astro-cid attribute and every scoped .partner-*
+     rule silently failed to match — the card shipped as a plain
+     unstyled text line under the chart (owner screenshot 2026-12-11).
+     Only the server-rendered .partner-slot shell matched, which is why
+     the margin applied but no card/button styling did. Premium design B:
+     navy #141d33 surface, gold rule/CTA, cream text (theme-invariant,
+     like .globox — the card reads the same in light and dark mode). */
+  .partner-slot { margin: 14px 0 4px; }
+  .partner-slot[hidden] { display: none; }
+  .partner-card {
+    position: relative; overflow: hidden;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center; gap: 6px 20px;
+    background:
+      radial-gradient(420px 180px at 92% -30%, rgba(233, 199, 102, .28), transparent 70%),
+      linear-gradient(135deg, #1b2745, #141d33 55%, #0e1526);
+    border: 1px solid rgba(233, 199, 102, .45);
+    border-radius: 18px; padding: 18px 20px 14px;
+    box-shadow: 0 12px 32px rgba(20, 29, 51, .28), inset 0 1px 0 rgba(243, 233, 207, .14);
+    color: #f3e9cf; text-align: start;
+  }
+  .partner-card::before {
+    content: ""; position: absolute; inset-block-start: 0; inset-inline: 0; height: 3px;
+    background: linear-gradient(90deg, transparent, #c9a227, #e9c766, #c9a227, transparent);
+  }
+  .partner-copy { min-width: 0; }
+  /* no title copy configured: centre the lone CTA instead of stranding
+     it in the copy column */
+  .partner-card:not(.partner-small):not(:has(.partner-copy)) { grid-template-columns: 1fr; justify-items: center; }
+  .partner-card:not(.partner-small):not(:has(.partner-copy)) .partner-disclosure { text-align: center; }
+  .partner-title { font-weight: 800; font-size: 1.12em; line-height: 1.35; letter-spacing: -.01em; }
+  .partner-body { color: #d8d0ba; font-size: .94em; line-height: 1.55; margin-top: 3px; }
+  .partner-cta {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 50px; padding: 12px 26px; border-radius: 999px;
+    background: linear-gradient(180deg, #f0d47c, #c9a227);
+    color: #141d33; font-weight: 800; font-size: 1em; line-height: 1.25;
+    text-decoration: none; white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(201, 162, 39, .35), inset 0 1px 0 rgba(255, 255, 255, .55);
+    transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+  }
+  .partner-cta::after { content: "\2197"; font-weight: 700; }
+  [dir="rtl"] .partner-cta::after { transform: scaleX(-1); }
+  .partner-cta:hover { filter: brightness(1.06); transform: translateY(-1px); box-shadow: 0 10px 24px rgba(201, 162, 39, .45), inset 0 1px 0 rgba(255, 255, 255, .55); }
+  .partner-cta:focus-visible { outline: 2px solid #e9c766; outline-offset: 3px; }
+  .partner-disclosure { grid-column: 1 / -1; font-size: .78em; line-height: 1.45; color: rgba(243, 233, 207, .68); }
+  /* Secondary slot: a compact premium button, not a second full card. */
+  .partner-card.partner-small {
+    display: grid; grid-template-columns: 1fr; justify-items: center; gap: 8px;
+    background: none; border: 0; box-shadow: none; padding: 6px 0 0; color: inherit;
+  }
+  .partner-card.partner-small::before { content: none; }
+  .partner-small .partner-cta {
+    min-height: 46px; padding: 10px 24px; font-size: .95em;
+    background: #141d33; color: #e9c766; border: 1px solid rgba(201, 162, 39, .65);
+    box-shadow: 0 8px 22px rgba(20, 29, 51, .25);
+  }
+  .partner-small .partner-disclosure { color: var(--mut); text-align: center; }
+  /* Mobile: stacked, CTA is a full-width 54px tap target — the card can
+     no longer be mistaken for a stray text line or missed entirely. */
+  @media (max-width: 719px) {
+    .partner-card { grid-template-columns: 1fr; gap: 12px; padding: 16px 16px 12px; border-radius: 16px; }
+    .partner-title { font-size: 1.06em; }
+    .partner-cta { width: 100%; min-height: 54px; white-space: normal; text-align: center; }
+    .partner-small .partner-cta { width: auto; min-height: 48px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .partner-cta { transition: none; } .partner-cta:hover { transform: none; } }
 </style>
