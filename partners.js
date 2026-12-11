@@ -14,6 +14,15 @@
 //   disclosure renders adjacent to every partner link.
 // - Pop/push/vignette networks are owner-banned and have no registry
 //   entry here by construction.
+// - Copy honesty (verified 2026-12-11 on tradingview.com/partner-program
+//   + /partner-rules, rules eff. 2026-10-30): a referred new user DOES get
+//   a benefit — "Your audience gets a $15 discount on their next plan,
+//   once they've bought their first" — but Rule 1.10 bars including
+//   discounts/special offers in partner messages unless site-wide or
+//   "specifically authorised by TradingView in writing", and Rule 1.4
+//   bars exaggerated/misleading claims. So NO discount claim ships in
+//   card copy until TradingView authorises it in writing; the card sells
+//   the product, never a price cut, profit or guaranteed outcome.
 
 export const PAGE_TYPES = ["tradable", "gold", "fx", "crypto", "stock"];
 
@@ -21,15 +30,51 @@ export const PAGE_TYPES = ["tradable", "gold", "fx", "crypto", "stock"];
 // default fit; the owner can reassign primary/secondary per page type in
 // admin. `linkHint` tells the owner exactly what to paste.
 export const PARTNER_REGISTRY = [
-  { id: "tradingview", name: "TradingView", pageTypes: ["tradable", "gold", "fx", "crypto", "stock"], linkHint: "Partner link from tradingview.com/partner-program dashboard (URL with your partner ID)", ctaEn: "Trade with TradingView", ctaAr: "تداول مع TradingView" },
-  { id: "bullionvault", name: "BullionVault", pageTypes: ["gold"], linkHint: "Referral link: https://www.bullionvaultaffiliate.com/YOURUSERNAME/en", ctaEn: "Buy physical gold on BullionVault", ctaAr: "اشترِ ذهبًا فعليًا عبر BullionVault" },
-  { id: "goldbroker", name: "GoldBroker", pageTypes: ["gold"], linkHint: "Affiliate link from your GoldBroker partner account", ctaEn: "Buy & store gold with GoldBroker", ctaAr: "اشترِ وخزّن الذهب مع GoldBroker" },
-  { id: "kinesis", name: "Kinesis", pageTypes: ["gold", "crypto"], linkHint: "Referrer link from your verified Kinesis account", ctaEn: "Gold-backed money on Kinesis", ctaAr: "نقود مدعومة بالذهب على Kinesis" },
-  { id: "wise", name: "Wise", pageTypes: ["fx"], linkHint: "Partnerize tracking link for Wise", ctaEn: "Send money abroad with Wise", ctaAr: "حوّل أموالك للخارج مع Wise" },
-  { id: "ledger", name: "Ledger", pageTypes: ["crypto"], linkHint: "Ledger affiliate link (Impact or in-house)", ctaEn: "Secure your crypto with Ledger", ctaAr: "أمّن عملاتك الرقمية مع Ledger" },
-  { id: "trezor", name: "Trezor", pageTypes: ["crypto"], linkHint: "Trezor affiliate link", ctaEn: "Secure your crypto with Trezor", ctaAr: "أمّن عملاتك الرقمية مع Trezor" },
-  { id: "stockanalysis", name: "StockAnalysis.com", pageTypes: ["stock"], linkHint: "StockAnalysis affiliate link", ctaEn: "Stock analysis on StockAnalysis.com", ctaAr: "تحليل الأسهم على StockAnalysis.com" },
-  { id: "tipranks", name: "TipRanks", pageTypes: ["stock"], linkHint: "TipRanks affiliate link (Impact)", ctaEn: "Analyst ratings on TipRanks", ctaAr: "تقييمات المحللين على TipRanks" },
+  { id: "tradingview", name: "TradingView", pageTypes: ["tradable", "gold", "fx", "crypto", "stock"], linkHint: "Partner link from tradingview.com/partner-program dashboard (URL with your partner ID)",
+    titleEn: "Trade with our partner TradingView", titleAr: "تداول مع شريكنا TradingView",
+    bodyEn: "Live charts and pro tools for every market — click through, create your account and follow the price like a trader.",
+    bodyAr: "رسوم بيانية مباشرة وأدوات احترافية لكل سوق — اضغط للانتقال، أنشئ حسابك وتابع السعر كالمتداولين.",
+    ctaEn: "Click here — start with TradingView", ctaAr: "اضغط هنا — ابدأ مع TradingView" },
+  { id: "bullionvault", name: "BullionVault", pageTypes: ["gold"], linkHint: "Referral link: https://www.bullionvaultaffiliate.com/YOURUSERNAME/en",
+    titleEn: "Own real gold with our partner BullionVault", titleAr: "امتلك ذهبًا حقيقيًا مع شريكنا BullionVault",
+    bodyEn: "Buy physical gold and store it in professional vaults — click through and open your account today.",
+    bodyAr: "اشترِ ذهبًا فعليًا وخزّنه في خزائن احترافية — اضغط للانتقال وافتح حسابك اليوم.",
+    ctaEn: "Click here — buy gold on BullionVault", ctaAr: "اضغط هنا — اشترِ الذهب عبر BullionVault" },
+  { id: "goldbroker", name: "GoldBroker", pageTypes: ["gold"], linkHint: "Affiliate link from your GoldBroker partner account",
+    titleEn: "Buy & store gold with our partner GoldBroker", titleAr: "اشترِ وخزّن الذهب مع شريكنا GoldBroker",
+    bodyEn: "Physical gold bars and coins, stored securely for you — click through and get started today.",
+    bodyAr: "سبائك وعملات ذهبية فعلية تُخزَّن بأمان لصالحك — اضغط للانتقال وابدأ اليوم.",
+    ctaEn: "Click here — start with GoldBroker", ctaAr: "اضغط هنا — ابدأ مع GoldBroker" },
+  { id: "kinesis", name: "Kinesis", pageTypes: ["gold", "crypto"], linkHint: "Referrer link from your verified Kinesis account",
+    titleEn: "Gold-backed money with our partner Kinesis", titleAr: "نقود مدعومة بالذهب مع شريكنا Kinesis",
+    bodyEn: "Hold and spend money backed by physical gold and silver — click through and open your account.",
+    bodyAr: "احتفظ وأنفق نقودًا مدعومة بالذهب والفضة الفعليين — اضغط للانتقال وافتح حسابك.",
+    ctaEn: "Click here — start with Kinesis", ctaAr: "اضغط هنا — ابدأ مع Kinesis" },
+  { id: "wise", name: "Wise", pageTypes: ["fx"], linkHint: "Partnerize tracking link for Wise",
+    titleEn: "Send money abroad with our partner Wise", titleAr: "حوّل أموالك للخارج مع شريكنا Wise",
+    bodyEn: "International transfers at the real exchange rate — click through and see your rate before you send.",
+    bodyAr: "تحويلات دولية بسعر الصرف الحقيقي — اضغط للانتقال وشاهد سعرك قبل أن ترسل.",
+    ctaEn: "Click here — start with Wise", ctaAr: "اضغط هنا — ابدأ مع Wise" },
+  { id: "ledger", name: "Ledger", pageTypes: ["crypto"], linkHint: "Ledger affiliate link (Impact or in-house)",
+    titleEn: "Secure your crypto with our partner Ledger", titleAr: "أمّن عملاتك الرقمية مع شريكنا Ledger",
+    bodyEn: "Keep your coins in your own hands with a hardware wallet — click through and choose yours today.",
+    bodyAr: "احتفظ بعملاتك بين يديك بمحفظة أجهزة — اضغط للانتقال واختر محفظتك اليوم.",
+    ctaEn: "Click here — shop Ledger wallets", ctaAr: "اضغط هنا — تسوّق محافظ Ledger" },
+  { id: "trezor", name: "Trezor", pageTypes: ["crypto"], linkHint: "Trezor affiliate link",
+    titleEn: "Secure your crypto with our partner Trezor", titleAr: "أمّن عملاتك الرقمية مع شريكنا Trezor",
+    bodyEn: "Hold your own keys with a hardware wallet — click through and pick the model that fits you.",
+    bodyAr: "احتفظ بمفاتيحك بنفسك بمحفظة أجهزة — اضغط للانتقال واختر الطراز المناسب لك.",
+    ctaEn: "Click here — shop Trezor wallets", ctaAr: "اضغط هنا — تسوّق محافظ Trezor" },
+  { id: "stockanalysis", name: "StockAnalysis.com", pageTypes: ["stock"], linkHint: "StockAnalysis affiliate link",
+    titleEn: "Analyse stocks with our partner StockAnalysis.com", titleAr: "حلّل الأسهم مع شريكنا StockAnalysis.com",
+    bodyEn: "Financials, forecasts and screening tools in one place — click through and dig into any stock.",
+    bodyAr: "بيانات مالية وتوقعات وأدوات فرز في مكان واحد — اضغط للانتقال وتعمّق في أي سهم.",
+    ctaEn: "Click here — start with StockAnalysis.com", ctaAr: "اضغط هنا — ابدأ مع StockAnalysis.com" },
+  { id: "tipranks", name: "TipRanks", pageTypes: ["stock"], linkHint: "TipRanks affiliate link (Impact)",
+    titleEn: "Analyst ratings with our partner TipRanks", titleAr: "تقييمات المحللين مع شريكنا TipRanks",
+    bodyEn: "See what analysts rate and forecast before you decide — click through and check any stock.",
+    bodyAr: "شاهد تقييمات المحللين وتوقعاتهم قبل أن تقرر — اضغط للانتقال وافحص أي سهم.",
+    ctaEn: "Click here — start with TipRanks", ctaAr: "اضغط هنا — ابدأ مع TipRanks" },
 ];
 
 export const DEFAULT_DISCLOSURE = {
@@ -111,7 +156,7 @@ export function publicPartnerConfig(cfg) {
   for (const p of PARTNER_REGISTRY) {
     const v = cfg.partners?.[p.id];
     if (v?.enabled && isHttpsUrl(v.link)) {
-      partners[p.id] = { name: p.name, link: v.link, ctaEn: p.ctaEn, ctaAr: p.ctaAr };
+      partners[p.id] = { name: p.name, link: v.link, titleEn: p.titleEn, titleAr: p.titleAr, bodyEn: p.bodyEn, bodyAr: p.bodyAr, ctaEn: p.ctaEn, ctaAr: p.ctaAr };
     }
   }
   const placements = {};
