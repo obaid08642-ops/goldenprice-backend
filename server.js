@@ -42,7 +42,8 @@ import { fetchIndustrial, fetchFred, fetchPinksheetMonthly, FRED } from "./sourc
 import { loadMonthly } from "./monthly.js";
 import { getJSON, getText, setEgressRecorder } from "./egress-fetch.js";
 import { isOpen, classFor, CADENCE_B, EgressGuard, egressSeedFromEnv, scheduleCadence } from "./cadence.js";
-import { sql as dbSql } from "./db.js";
+import { sql as dbSql, dbHealth, flushDbBatches, DB_WINDOW_MS } from "./db.js";
+import { alignedExpiry, nextWindowBoundary, CadenceCache } from "./db-cadence.js";
 import { dbEnabled, initDb, recordPrice, pruneTicks, dailyHistory, recentTicks, listSymbols, bulkDaily, repairDailyOhlc, overviewStats, saveContact, createKey, keyActive, addAlert, activeAlerts, markAlertFired, cancelAlert, savePushSubscription, addPushAlert, countPushAlerts, activePushAlerts, markPushAlertFired, listPushAlerts, deletePushAlert, deletePushSubscription, addTgAlert, countTgAlerts, activeTgAlerts, markTgAlertFired, listTgAlerts, deleteTgAlert, addTgLocalAlert, countTgLocalAlerts, activeTgLocalAlerts, markTgLocalAlertSent, retireTgLocalAlert, listTgLocalAlerts, deleteTgLocalAlert, setPushDigest, pushDigestState, digestSubscribers, pushAlertSyms, markDigestSent, recordHit, hitsStats, apiStats, recordBackfillRun, latestBackfillRun, saveWebauthnCredential, listWebauthnCredentials, getWebauthnCredential, updateWebauthnCounter, deleteWebauthnCredential } from "./db.js";
 import webpush from "web-push";
 
@@ -1241,7 +1242,13 @@ app.use("/api", (req, res, next) => {
   });
   next();
 });
-app.get("/api/health", (req, res) => res.json({ ok: true, ts: Date.now(), lastUpdate: cache.lastUpdate, egress: egressGuard.status(), crossCheck: lastCrossCheck, alerts: { fxTripwire: lastFxCheck, staleSeries: flatlineReport() } }));
+app.get("/api/health", (req, res) => {
+  // Database cadence summary (memory only — health never touches the DB):
+  // touches/hour and batch-queue depth prove the compute can scale to zero
+  // between 15-minute windows. Full detail is on /api/admin/health.
+  const db = dbHealth();
+  res.json({ ok: true, ts: Date.now(), lastUpdate: cache.lastUpdate, egress: egressGuard.status(), crossCheck: lastCrossCheck, alerts: { fxTripwire: lastFxCheck, staleSeries: flatlineReport() }, db: { enabled: db.enabled, windowMin: db.windowMin, touchesLastHour: db.touchesLastHour, lastTouchAgeSec: db.lastTouchAgeSec, batchQueued: db.batch.queued, batchOldestAgeSec: db.batch.oldestQueuedAgeSec, lastFlushAgeSec: db.batch.lastFlushAgeSec } });
+});
 // Public freshness: every symbol's source and data age (no admin data exposed).
 // Transparency for users and answer engines: which prices are live, which are stale.
 app.get("/api/freshness", (req, res) => {
@@ -1759,12 +1766,40 @@ async function ensureAppKv() {
   }
   return true;
 }
+// app_kv reads are served from a write-through memory cache refreshed on
+// the database cadence window: the 5-minute telegram/digest checks and the
+// partner/badge config reads no longer wake the database by themselves.
+// Own writes update the cache immediately, so config changes and the brief
+// dedupe day are never stale inside this process.
+const kvCache = new Map(); // key -> {value, expiresAt}
+const kvPersistTimers = new Map(); // key -> timer (deferred writes)
 async function kvGet(key) {
-  if (!(await ensureAppKv())) return null;
+  const hit = kvCache.get(key);
+  if (hit && Date.now() < hit.expiresAt) return hit.value;
+  if (!(await ensureAppKv())) return hit ? hit.value : null;
   const rows = await dbSql`SELECT value FROM app_kv WHERE key = ${key}`;
-  return rows.length ? rows[0].value : null;
+  const value = rows.length ? rows[0].value : null;
+  kvCache.set(key, { value, expiresAt: alignedExpiry(Date.now(), DB_WINDOW_MS) });
+  return value;
 }
-async function kvSet(key, value) {
+async function kvSet(key, value, opts = {}) {
+  kvCache.set(key, { value, expiresAt: alignedExpiry(Date.now(), DB_WINDOW_MS) });
+  if (opts.defer) {
+    // Loss-tolerant counters (partner clicks): persist in the next cadence
+    // window instead of waking the database per click. A crash can lose
+    // up to one window of clicks; config/dedupe writes never defer.
+    if (!kvPersistTimers.has(key)) {
+      const delay = Math.max(0, nextWindowBoundary(Date.now(), DB_WINDOW_MS) - Date.now());
+      const timer = setTimeout(() => {
+        kvPersistTimers.delete(key);
+        const cur = kvCache.get(key);
+        if (cur && cur.value != null) kvSet(key, cur.value).catch(() => {});
+      }, delay);
+      timer.unref?.();
+      kvPersistTimers.set(key, timer);
+    }
+    return;
+  }
   if (!(await ensureAppKv())) return;
   await dbSql`INSERT INTO app_kv (key, value) VALUES (${key}, ${value}) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`;
 }
@@ -1798,7 +1833,7 @@ app.post("/api/partners/click", async (req, res) => {
     const raw = await kvGet(PARTNER_CLICKS_KV_KEY);
     const clicks = raw ? JSON.parse(raw) : {};
     clicks[id] = (clicks[id] || 0) + 1;
-    await kvSet(PARTNER_CLICKS_KV_KEY, JSON.stringify(clicks));
+    await kvSet(PARTNER_CLICKS_KV_KEY, JSON.stringify(clicks), { defer: true });
   } catch {}
   res.json({ ok: true });
 });
@@ -1967,6 +2002,7 @@ app.post("/api/admin/telegram-video", async (req, res) => {
     const url = `https://t.me/${uname}/${sent.messageId}`;
     await ensureVideoPosts();
     await dbSql`INSERT INTO video_posts (channel, message_id, url) VALUES (${process.env.TELEGRAM_CHANNEL_ID || ""}, ${sent.messageId}, ${url})`;
+    videoLatestCache.invalidate();
     res.json({ ok: true, url });
   } catch (e) {
     if (e && e.status === 413) return res.status(413).json({ ok: false, error: "file too large" });
@@ -1974,14 +2010,23 @@ app.post("/api/admin/telegram-video", async (req, res) => {
     res.status(500).json({ ok: false, error: "failed" });
   }
 });
+// Latest-video pointer: cadence-window snapshot (invalidated on publish),
+// so site polls of this endpoint do not wake the database.
+const videoLatestCache = new CadenceCache({
+  windowMs: DB_WINDOW_MS,
+  load: async () => {
+    await ensureVideoPosts();
+    const rows = await dbSql`SELECT url, at FROM video_posts WHERE url IS NOT NULL ORDER BY at DESC LIMIT 1`;
+    return rows.length ? { url: rows[0].url, at: rows[0].at } : null;
+  },
+});
 app.get("/api/video/latest", async (req, res) => {
   if (limited(clientIp(req), "video", 3000, 3600 * 1000)) return res.status(429).json({ error: "too many requests" });
   if (!dbSql) return res.status(404).json({ error: "no video" });
   try {
-    await ensureVideoPosts();
-    const rows = await dbSql`SELECT url, at FROM video_posts WHERE url IS NOT NULL ORDER BY at DESC LIMIT 1`;
-    if (!rows.length) return res.status(404).json({ error: "no video" });
-    res.json({ url: rows[0].url, at: rows[0].at });
+    const latest = await videoLatestCache.get();
+    if (!latest) return res.status(404).json({ error: "no video" });
+    res.json(latest);
   } catch (e) { console.error("video latest error", e.message || e); res.status(404).json({ error: "no video" }); }
 });
 app.get("/api/metals", (req, res) => {
@@ -2334,6 +2379,7 @@ app.get("/api/admin/health", (req, res) => {
     server: { uptimeMin: Math.round(process.uptime() / 60), db: dbEnabled, time: new Date().toISOString() },
     prices: { ok: items.filter((i) => i.state === "ok").length, stale: items.filter((i) => i.state === "stale").length, missing: items.filter((i) => i.state === "missing").length, attention: items.filter((i) => i.state !== "ok") },
     datasets: datasetFreshness(),
+    dbCadence: dbHealth(),
   });
 });
 app.get("/api/admin/stats", async (req, res) => {
@@ -2660,6 +2706,19 @@ initDb().then((on) => {
 }).catch((e) => console.error("DB init failed", e.message || e));
 setInterval(() => { ingestLocalHistory(dbSql).catch(() => {}); }, 24 * 60 * 60 * 1000);
 setInterval(() => pruneTicks().catch(() => {}), 6 * 60 * 60 * 1000);
+// Flush batched database writes on shutdown so a deploy/restart does not
+// lose the current cadence window of ticks/hits (bounded wait, then exit).
+let shuttingDown = false;
+for (const sig of ["SIGTERM", "SIGINT"]) {
+  process.once(sig, async () => {
+    if (shuttingDown) return;
+    shuttingDown = true;
+    try {
+      await Promise.race([flushDbBatches("shutdown"), new Promise((r) => setTimeout(r, 3000))]);
+    } catch {}
+    process.exit(0);
+  });
+}
 // Final error handler: API clients always get JSON, never the Express HTML page.
 // eslint-disable-next-line no-unused-vars
 app.use((err, req, res, next) => {

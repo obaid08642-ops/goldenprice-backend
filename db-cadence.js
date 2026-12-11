@@ -1,0 +1,342 @@
+// db-cadence.js — database touch cadence: aligned snapshot caches, batched
+// writes and touch accounting.
+//
+// Why: the database compute only scales to zero after an idle tail
+// (modelled as 5 minutes). Touching it every 60 s (cache warming) or every
+// 5 min (alert scans) keeps it awake around the clock: ~730 active hours a
+// month at the 0.25 CU floor is ~183 CU-hours, over the 100 CU-hour free
+// allowance, and the repeated overview query set dominates egress.
+//
+// The redesign keeps every user-visible cadence unchanged (overview rebuild
+// 10 s, alert evaluation 5 min, live prices in memory) but moves the
+// DATABASE touches into one aligned window every 15 minutes:
+//   - read snapshots (overview stats, alert lists, history, ticks) are
+//     served from memory and refreshed at most once per window;
+//   - writes (price ticks + daily OHLC, page hits, API hits) accumulate in
+//     memory and flush as a few multi-row statements in the same window;
+//   - mutations made by this process update/invalidate their snapshot
+//     immediately, so a newly created alert is never hidden by the cache.
+// Model: 4 wakes/hour x 24 x 30.44 days = 2,922 wakes; each wake costs the
+// ~5 min idle tail (+ seconds of query time) at 0.25 CU, i.e. ~61-67
+// CU-hours/month, leaving headroom for user-driven touches (history/chart
+// cache misses, alert creation, admin actions). See cuModel() below and
+// tests/db-cadence.test.mjs.
+//
+// Rollback lever: DB_CADENCE_WINDOW_MIN=1 restores near-immediate
+// flush/refresh behaviour without a code change (clamped to 1..60).
+
+export const DEFAULT_WINDOW_MS = 15 * 60 * 1000;
+
+export function windowMsFromEnv(env = process.env) {
+  const min = Number(env.DB_CADENCE_WINDOW_MIN);
+  if (!Number.isFinite(min) || min <= 0) return DEFAULT_WINDOW_MS;
+  return Math.min(60, Math.max(1, min)) * 60 * 1000;
+}
+
+// Next epoch-aligned window boundary strictly after `now`. Alignment is the
+// point: independent 15-minute TTLs expiring at scattered offsets would
+// wake the compute every few minutes and defeat scale-to-zero.
+export function nextWindowBoundary(now, windowMs = DEFAULT_WINDOW_MS) {
+  return (Math.floor(now / windowMs) + 1) * windowMs;
+}
+
+// A value loaded at `loadedAt` stays valid until the first window boundary
+// at least `minAgeMs` later, so refreshes cluster on boundaries while a
+// value loaded just before a boundary is not instantly stale.
+export function alignedExpiry(loadedAt, windowMs = DEFAULT_WINDOW_MS, minAgeMs = windowMs * 2 / 3) {
+  let exp = nextWindowBoundary(loadedAt, windowMs);
+  while (exp - loadedAt < minAgeMs) exp += windowMs;
+  return exp;
+}
+
+// Single-value snapshot cache: single-flight loads, stale-on-error (a
+// database outage serves the last good snapshot instead of hammering the
+// database on every caller), immediate invalidation/mutation for writes
+// made by this process.
+export class CadenceCache {
+  constructor({ load, windowMs = DEFAULT_WINDOW_MS, now = () => Date.now() } = {}) {
+    if (typeof load !== "function") throw new TypeError("CadenceCache needs a load function");
+    this.load = load;
+    this.windowMs = windowMs;
+    this.now = now;
+    this.value = undefined;
+    this.hasValue = false;
+    this.loadedAt = 0;
+    this.expiresAt = 0;
+    this.inflight = null;
+    this.generation = 0;
+    this.loads = 0;
+    this.hits = 0;
+    this.errors = 0;
+  }
+  async get() {
+    const t = this.now();
+    if (this.hasValue && t < this.expiresAt) { this.hits++; return this.value; }
+    if (this.inflight) return this.inflight;
+    const gen = this.generation;
+    this.inflight = (async () => {
+      try {
+        const v = await this.load();
+        this.loads++;
+        // A mutation invalidated us mid-load: the loaded value may predate
+        // it, so return it to this caller but do not cache it.
+        if (gen === this.generation) {
+          this.value = v; this.hasValue = true;
+          this.loadedAt = this.now();
+          this.expiresAt = alignedExpiry(this.loadedAt, this.windowMs);
+        }
+        return v;
+      } catch (e) {
+        this.errors++;
+        if (this.hasValue) {
+          // Serve stale and retry next window, not on every caller.
+          this.expiresAt = alignedExpiry(this.now(), this.windowMs);
+          return this.value;
+        }
+        throw e;
+      } finally {
+        this.inflight = null;
+      }
+    })();
+    return this.inflight;
+  }
+  invalidate() {
+    this.generation++;
+    this.expiresAt = 0;
+  }
+  // Apply a local mutation to the cached snapshot (e.g. drop a fired alert)
+  // without a database round-trip. No-op when nothing is cached yet: the
+  // first load will read the post-mutation state from the database.
+  mutate(fn) {
+    if (!this.hasValue) return false;
+    const next = fn(this.value);
+    if (next !== undefined) this.value = next;
+    return true;
+  }
+  removeWhere(pred) {
+    return this.mutate((v) => (Array.isArray(v) ? v.filter((x) => !pred(x)) : v));
+  }
+  stats() {
+    const t = this.now();
+    return {
+      cached: this.hasValue,
+      ageSec: this.hasValue ? Math.max(0, Math.round((t - this.loadedAt) / 1000)) : null,
+      expiresInSec: this.hasValue ? Math.max(0, Math.round((this.expiresAt - t) / 1000)) : null,
+      loads: this.loads, hits: this.hits, errors: this.errors,
+    };
+  }
+}
+
+// Keyed variant (per symbol / per symbol+range) with a hard key cap so a
+// scan of distinct keys cannot grow memory without bound.
+export class KeyedCadenceCache {
+  constructor({ windowMs = DEFAULT_WINDOW_MS, now = () => Date.now(), maxKeys = 512 } = {}) {
+    this.windowMs = windowMs;
+    this.now = now;
+    this.maxKeys = maxKeys;
+    this.entries = new Map(); // key -> CadenceCache
+  }
+  async get(key, load) {
+    let e = this.entries.get(key);
+    if (!e) {
+      if (this.entries.size >= this.maxKeys) {
+        // Evict the entry expiring soonest (oldest snapshot first).
+        let worstKey = null, worstExp = Infinity;
+        for (const [k, v] of this.entries) if (v.expiresAt < worstExp) { worstExp = v.expiresAt; worstKey = k; }
+        if (worstKey != null) this.entries.delete(worstKey);
+      }
+      e = new CadenceCache({ load, windowMs: this.windowMs, now: this.now });
+      this.entries.set(key, e);
+    } else {
+      e.load = load; // loader closure may capture fresher parameters
+    }
+    return e.get();
+  }
+  invalidateAll() { for (const e of this.entries.values()) e.invalidate(); }
+  stats() {
+    let loads = 0, hits = 0, errors = 0;
+    for (const e of this.entries.values()) { loads += e.loads; hits += e.hits; errors += e.errors; }
+    return { keys: this.entries.size, loads, hits, errors };
+  }
+}
+
+// One aligned flusher for every write batch: the first queued item arms a
+// timer for the next window boundary; at the boundary all non-empty queues
+// flush sequentially inside the same database wake.
+export class WindowFlusher {
+  constructor({ windowMs = DEFAULT_WINDOW_MS, now = () => Date.now(), setTimer = setTimeout, clearTimer = clearTimeout } = {}) {
+    this.windowMs = windowMs;
+    this.now = now;
+    this.setTimer = setTimer;
+    this.clearTimer = clearTimer;
+    this.queues = new Map(); // name -> { size(), flush(), oldestAt() }
+    this.timer = null;
+    this.inflight = null;
+    this.lastFlushAt = 0;
+    this.flushes = 0;
+    this.failures = 0;
+    this.lastError = null;
+  }
+  register(name, hooks) { this.queues.set(name, hooks); }
+  poke() {
+    if (this.timer || this.inflight) return;
+    const delay = Math.max(0, nextWindowBoundary(this.now(), this.windowMs) - this.now());
+    this.timer = this.setTimer(() => { this.timer = null; this.flushNow("window").catch(() => {}); }, delay);
+    this.timer?.unref?.();
+  }
+  async flushNow(reason = "manual") {
+    if (this.inflight) return this.inflight;
+    if (this.timer) { this.clearTimer(this.timer); this.timer = null; }
+    this.inflight = (async () => {
+      let flushed = 0;
+      for (const [name, q] of this.queues) {
+        if (!q.size()) continue;
+        try { flushed += await q.flush(reason); }
+        catch (e) {
+          // The queue hook is responsible for re-queueing its items; record
+          // and keep flushing the other queues in this wake.
+          this.failures++;
+          this.lastError = `${name}: ${e?.message || e}`;
+        }
+      }
+      this.flushes++;
+      this.lastFlushAt = this.now();
+      return flushed;
+    })();
+    try { return await this.inflight; }
+    finally {
+      this.inflight = null;
+      // Items queued during the flush (or re-queued after a failure) wait
+      // for the next window, never a tight retry loop.
+      for (const q of this.queues.values()) if (q.size()) { this.poke(); break; }
+    }
+  }
+  stats() {
+    const t = this.now();
+    const queues = {};
+    let queued = 0, oldestAt = 0;
+    for (const [name, q] of this.queues) {
+      const size = q.size();
+      const old = size && q.oldestAt ? q.oldestAt() : 0;
+      queues[name] = { queued: size, oldestAgeSec: old ? Math.max(0, Math.round((t - old) / 1000)) : null };
+      queued += size;
+      if (old && (!oldestAt || old < oldestAt)) oldestAt = old;
+    }
+    return {
+      windowMin: this.windowMs / 60000,
+      queued,
+      oldestQueuedAgeSec: oldestAt ? Math.max(0, Math.round((t - oldestAt) / 1000)) : null,
+      lastFlushAt: this.lastFlushAt || null,
+      lastFlushAgeSec: this.lastFlushAt ? Math.max(0, Math.round((t - this.lastFlushAt) / 1000)) : null,
+      flushes: this.flushes, failures: this.failures, lastError: this.lastError,
+      queues,
+    };
+  }
+}
+
+// Counts every SQL call issued through the wrapped client so /api/health
+// can report touches/hour and last-touch age without touching the database.
+export class TouchTracker {
+  constructor({ now = () => Date.now(), cap = 20000 } = {}) {
+    this.now = now;
+    this.cap = cap;
+    this.times = [];
+    this.total = 0;
+    this.capped = false;
+  }
+  record() {
+    const t = this.now();
+    this.total++;
+    this.times.push(t);
+    if (this.times.length > this.cap) { this.times.splice(0, this.times.length - this.cap); this.capped = true; }
+  }
+  stats() {
+    const t = this.now();
+    const cutoff24 = t - 24 * 3600 * 1000;
+    while (this.times.length && this.times[0] < cutoff24) this.times.shift();
+    const cutoff1 = t - 3600 * 1000;
+    let lastHour = 0;
+    for (let i = this.times.length - 1; i >= 0 && this.times[i] >= cutoff1; i--) lastHour++;
+    const last = this.times.length ? this.times[this.times.length - 1] : 0;
+    return {
+      touchesLastHour: lastHour,
+      touchesLast24h: this.times.length,
+      totalTouches: this.total,
+      capped: this.capped,
+      lastTouchAt: last || null,
+      lastTouchAgeSec: last ? Math.max(0, Math.round((t - last) / 1000)) : null,
+    };
+  }
+}
+
+// Group queued ticks into one daily-OHLC row per symbol+UTC day, preserving
+// arrival order for open/close. Ticks: {symbol, price, src, ts(ms)}.
+export function aggregateTicks(ticks) {
+  const by = new Map();
+  for (const tk of [...ticks].sort((a, b) => a.ts - b.ts)) {
+    const day = new Date(tk.ts).toISOString().slice(0, 10);
+    const key = `${tk.symbol}|${day}`;
+    let r = by.get(key);
+    if (!r) {
+      r = { symbol: tk.symbol, day, open: tk.price, high: tk.price, low: tk.price, close: tk.price, n: 0, src: tk.src || "" };
+      by.set(key, r);
+    }
+    r.high = Math.max(r.high, tk.price);
+    r.low = Math.min(r.low, tk.price);
+    r.close = tk.price;
+    r.src = tk.src || r.src;
+    r.n++;
+  }
+  return [...by.values()];
+}
+
+// Merge not-yet-flushed ticks into a recentTicks() result so the ticks
+// endpoint is exact even inside the batch window. Rows: {ts, value}.
+export function mergeQueuedTicks(rows, queued, symbol, sinceMs) {
+  const fresh = (rows || []).filter((r) => new Date(r.ts).getTime() >= sinceMs);
+  const seen = new Set(fresh.map((r) => `${new Date(r.ts).getTime()}|${r.value}`));
+  const extra = queued
+    .filter((tk) => tk.symbol === symbol && tk.ts >= sinceMs && !seen.has(`${tk.ts}|${tk.price}`))
+    .map((tk) => ({ ts: new Date(tk.ts).toISOString(), value: tk.price }));
+  return [...fresh, ...extra].sort((a, b) => new Date(a.ts) - new Date(b.ts));
+}
+
+// Fold not-yet-flushed ticks into dailyHistory() rows so chart/history show
+// today's true high/low/close inside the batch window. Queued ticks are by
+// construction newer than the last flush, so their close wins; `n` grows by
+// the queued count exactly as the per-tick upsert would have incremented it.
+export function applyQueuedDaily(rows, queued, symbol) {
+  const mine = aggregateTicks(queued.filter((tk) => tk.symbol === symbol));
+  if (!mine.length) return rows;
+  const out = (rows || []).map((r) => ({ ...r }));
+  for (const agg of mine) {
+    const row = out.find((r) => r.date === agg.day);
+    if (row) {
+      row.high = Math.max(row.high ?? agg.high, agg.high);
+      row.low = Math.min(row.low ?? agg.low, agg.low);
+      row.value = agg.close;
+      if ("close" in row) row.close = agg.close;
+      if (typeof row.n === "number") row.n += agg.n;
+      row.src = agg.src || row.src;
+    } else {
+      out.push({ date: agg.day, value: agg.close, open: agg.open, high: agg.high, low: agg.low, src: agg.src });
+    }
+  }
+  return out.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+}
+
+// Compute-hour model. `tailMin` is the idle time before scale-to-zero;
+// `workMin` is the query time inside one wake. Extra isolated wakes are
+// user-driven touches landing outside a window (each pays a full tail).
+export function cuModel({ cu = 0.25, windowMin = 15, tailMin = 5, workMin = 0.5, daysPerMonth = 30.44, extraWakesPerDay = 0 } = {}) {
+  const hoursPerMonth = 24 * daysPerMonth;
+  const wakes = (60 / windowMin) * hoursPerMonth + extraWakesPerDay * daysPerMonth;
+  const activeHours = Math.min(hoursPerMonth, wakes * (tailMin + workMin) / 60);
+  return {
+    cu, windowMin, tailMin, workMin,
+    wakesPerMonth: Math.round(wakes),
+    activeHours: Math.round(activeHours * 10) / 10,
+    cuHours: Math.round(activeHours * cu * 10) / 10,
+    alwaysOnCuHours: Math.round(hoursPerMonth * cu * 10) / 10,
+  };
+}
