@@ -1,7 +1,7 @@
 {
  "country": "GB",
  "tier": 1,
- "verifiedAt": "2026-12-10",
+ "verifiedAt": "2026-12-11",
  "confidence": "low",
  "defaultKarat": 9,
  "gold": {
@@ -26,11 +26,15 @@
   "vatBullionPct": 20,
   "importDutyPct": null,
   "makingPct": null,
-  "barPremiumPct": {},
+  "barPremiumPct": {
+   "250g": 60.8,
+   "500g": 44.4,
+   "1000g": 35.5
+  },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "Wave1 2026-12-10 two samples: Chards/Gold Investments/Kettner/BullionByPost, VAT-exempt delivery incl. Investment gold (bars, qualifying coins) is VAT-exempt; jewellery and other gold are 20% standard-rated; silver bullion is standard-rated. Used gold is also VAT-relevant (HMRC special accounting scheme for scrap). Dealer sites (Bullion By Post, gold.co.uk, Royal Mint etc.) could not be opened, so",
+ "notes": "Wave7 2026-12-11 silver, VAT 20% incl.: 1kg median of Hatton/Tavex/Atkinsons/Royal Mint, samples 08:06+11:06 (spot GBP33.42/33.97 per oz); 250g Chards/BullionByPost, 500g median Chards/Atkinsons/Royal Mint ex-VAT+20%. Margin-scheme/pre-owned (Baird, Gold Traders) and out-of-stock excluded; 100g median 68.2% exceeds checker cap, not coded. Gold ladder unchanged.",
  "sources": [
   {
    "name": "HMRC VAT Notice 701/21 Gold",
@@ -61,6 +65,27 @@
    "name": "Kettner UK",
    "url": "https://kettner.co.uk",
    "what": "Wave1 2026-12-10 licensed-seller bar ladder sample 1 ~11:23 UTC + sample 2 ~12:33 UTC (news/Telegram/social corroboration only, never sole basis); median premium vs global spot x FX per size."
+  },
+  {
+   "name": "MetalsAlpha 1kg silver bar comparison",
+   "url": "https://www.metalsalpha.com/prices/1kg-silver-bar?range=1y",
+   "what": "Wave7 read 2026-12-11: prices read 11:06 (spot GBP33.97/oz at 11:00) Hatton Garden 1420.28, Tavex 1440.68+5.00 delivery, Atkinsons 1483.36, Royal Mint 1495.19; earlier 08:06 Atkinsons 1462.13, Royal Mint 1478.22 at spot 33.42. Baird 1166.89 and Gold Traders 1253.50 excluded as margin-scheme basis; Physical Gold out of stock excluded.",
+   "quote": "Prices include 20% VAT"
+  },
+  {
+   "name": "Chards Metalor silver bars",
+   "url": "https://www.chards.co.uk/category/buy-bars/a/gold/silver/metalor/",
+   "what": "Wave7: in-stock new Metalor bars marked Taxable: 100g 183.70, 250g 438.86, 500g 831.12, 1kg 1493.84 GBP incl. VAT (crawl ~3d before 2026-12-11); pre-owned/special-scheme bars excluded."
+  },
+  {
+   "name": "Atkinsons Bullion silver bars",
+   "url": "https://atkinsonsbullion.com/silver/silver-bars/1kg-silver-bars/metalor-1kg-silver-bar",
+   "what": "Wave7: silver bars subject to 20% VAT; 100g Germania 187.27, 500g Metalor 738.92/Germania 756.56, 1kg Metalor 1443.62/Germania 1484.39 GBP (crawls 2026-12-10/11)."
+  },
+  {
+   "name": "BullionByPost Metalor silver bars",
+   "url": "https://www.bullionbypost.co.uk/bullion-refiners/metalor/",
+   "what": "Wave7 corroboration: 250g from 439.08 GBP; 100g/500g/1kg from-prices materially below VAT-inclusive peers, treated as non-comparable basis and excluded from those medians."
   }
  ]
 }

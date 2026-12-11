@@ -1,8 +1,8 @@
 {
  "country": "DE",
  "tier": 1,
- "verifiedAt": "2026-12-10",
- "confidence": "medium",
+ "verifiedAt": "2026-12-11",
+ "confidence": "low",
  "defaultKarat": 14,
  "gold": {
   "vatJewelryPct": 19,
@@ -29,11 +29,17 @@
   "vatBullionPct": 19,
   "importDutyPct": null,
   "makingPct": null,
-  "barPremiumPct": {},
+  "barPremiumPct": {
+   "31.1035g": 49.9,
+   "100g": 41.6,
+   "250g": 32.1,
+   "500g": 27.5,
+   "1000g": 24.9
+  },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "Wave1 2026-12-10 two samples: philoro+Ahlden n=2; investment gold VAT-free. VAT: jewellery 19% (UStG s.12), investment gold exempt (s.25c); silver has no exemption and takes 19%. Premiums recomputed 2026-11-28 from philoro's official list vs spot 107.37 EUR/g printed on gold.de's bar page the same day; philoro bids sit 2.3-3.2% under spot, supporting buyback typical 2.5. Used-gold and silver bar p",
+ "notes": "Wave7 2026-12-11 silver, VAT 19% incl.: median philoro customer-buy list + Degussa comparison (silver $44.31/oz, EUR/USD 1.0767); ESG 1kg resale 2026-12-10 corroborates. MP secondary/tarnished ware and stale-high Kettner excluded. Confidence lowered to low (comparison-source mix); gold ladder unchanged.",
  "sources": [
   {
    "name": "Bundesministerium der Justiz (gesetze-im-internet.de) - Umsatzsteuergesetz s.12(1)",
@@ -58,6 +64,21 @@
    "url": "https://philoro.de",
    "what": "Wave1 2026-12-10 licensed-seller bar ladder sample 1 ~11:23 UTC + sample 2 ~12:33 UTC (news/Telegram/social corroboration only, never sole basis); median premium vs global spot x FX per size.",
    "quote": "| 2401 | Goldbarren 1 g - philoro | 1 g | 110,93 € | 125,93 € |"
+  },
+  {
+   "name": "philoro Deutschland price list",
+   "url": "https://philoro.de/preisliste/alle",
+   "what": "Wave7 fetched 2026-12-11 12:52 UTC: silver bar customer-buy (Kaufpreis) 31.10g 58.64, 100g 186.66, 250g 436.91, 500g 852.40, 1000g 1652.43 EUR; sell-back column lower, confirming column semantics."
+  },
+  {
+   "name": "Degussa silver bars via The Metal Vein",
+   "url": "https://www.themetalvein.com/en/silver/bars/degussa/",
+   "what": "Wave7 prices read 2026-12-11: Degussa 1oz 64.74, 100g 188.14, 500g 834.19, 1kg 1643.39 EUR; ESG Edelmetall-Service 1kg resale 1695.33 measured 24h earlier."
+  },
+  {
+   "name": "pro aurum silver bars",
+   "url": "https://www.proaurum.de/shop/silber/silberbarren/?p=1",
+   "what": "Wave7 VAT basis: investment gold VAT-exempt in Germany, all other products incl. silver bars full 19% VAT."
   }
  ]
 }

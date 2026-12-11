@@ -1,7 +1,7 @@
 {
  "country": "PL",
  "tier": 2,
- "verifiedAt": "2026-12-10",
+ "verifiedAt": "2026-12-11",
  "confidence": "low",
  "defaultKarat": 14,
  "gold": {
@@ -30,11 +30,17 @@
   "vatBullionPct": 23,
   "importDutyPct": null,
   "makingPct": null,
-  "barPremiumPct": {},
+  "barPremiumPct": {
+   "31.1035g": 56.8,
+   "100g": 44.9,
+   "250g": 36.7,
+   "500g": 35.0,
+   "1000g": 28.1
+  },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "Wave2 2026-12-10 two samples ~70min apart, median premium vs spot x FX per size; research confidence: high (Mennica Polska + IDF Metale; Mennica materially pricier). Gram gap 0.7% Cash discounts declared in research, not deducted. Low confidence coded pending verbatim-quote capture.",
+ "notes": "Wave7 2026-12-11 silver, VAT 23% incl.: cheapest-offer basis across 43 dealers, samples 12:44+13:51 local averaged vs spot 5.87/5.84 PLN/g; LBMA sizes, 100g non-LBMA (no LBMA 100g shown). Goldenmark/Mennica Skarbowa materially pricier, declared not median. Gold ladder unchanged.",
  "sources": [
   {
    "name": "Sejm ISAP - VAT Act of 11 March 2004 (consolidated text, Dz.U. 2023 poz. 1570)",
@@ -51,6 +57,26 @@
    "name": "Mennica Polska",
    "url": "https://cennik.mennica.com.pl/",
    "what": "Wave2 2026-12-10 licensed-seller bar ladder, two samples ~70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis)."
+  },
+  {
+   "name": "Ceny Zlota silver comparison",
+   "url": "https://ceny-zlota.pl/srebro",
+   "what": "Wave7 fetched 2026-12-11: 808 offers/43 dealers, checked every 10 min; 13:51 local spot 5.84 PLN/g, cheapest LBMA 1oz 287, 250g 2006, 500g 3983, 1kg 7494, non-LBMA 100g 867 PLN; 12:44 sample spot 5.87, LBMA 284/1996/3919/7511, 100g 830. Silver in Poland usually 23% VAT."
+  },
+  {
+   "name": "Ceny Zlota 1kg silver bar offers",
+   "url": "https://ceny-zlota.pl/srebro/sztabki/sztabka-srebra/1-kg",
+   "what": "Wave7 checked 2026-12-11 10:31 local: Smocza Mennica 7469, Mennica.pl 7543, Mennica Polska 7615, Nadir 7639, Valcambi 7662 PLN, higher dealers to 9293; named-dealer spread declared."
+  },
+  {
+   "name": "Goldenmark 1kg silver bar",
+   "url": "https://goldenmark.com/pl/sztabka-srebra-1-kilogram-6035/",
+   "what": "Wave7: 8593 PLN, VAT 23% on silver, salons across Poland; materially above cheapest offers, declared outlier not in median."
+  },
+  {
+   "name": "Mennica Skarbowa KGHM silver bars",
+   "url": "https://en.mennicaskarbowa.pl/srebrne-sztabki/4215-500-g-sztabka-srebra-kghm-wysylka-24-h.html",
+   "what": "Wave7: KGHM 500g 4425 PLN, 250g 2329 PLN; physical investment silver in Poland subject to full 23% VAT; branches exist. Pricier than cheapest offers, declared."
   }
  ]
 }
