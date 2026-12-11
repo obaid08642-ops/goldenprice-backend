@@ -10,7 +10,6 @@ import type { AdminNotice } from "../data/admin-notices";
 import type { Disclosure } from "../data/disclosures";
 import { assetLabel, contentOf, kwOf, t } from "../i18n/ui";
 import { countryName, currencyName, fmt, pct } from "./format";
-import { adSlotHtml } from "./ads";
 import { assetHref, brandName, url } from "./paths";
 import type { Data } from "./api";
 import { barBuySell, calcMaking, defaultMakingPerGram, karatGramPrice, localGramRows, makingBoundsPerGram } from "./making-calc";
@@ -231,9 +230,7 @@ export function renderWeights(c: Ctx) {
     ...(asset.sym === "GOLD" || asset.sym === "SILVER" ? [{ label: `5 ${t(lang, "u_kilo")}`, g: 5000 }] : []),
   ];
   const rowHtml = rowsDef.map(({ label, g }) => `<tr><td>${label}</td><td class="n">${fmt(lang, perGramUsd * g)}</td><td class="n">${fmt(lang, perGramLocal * g)}</td></tr>`);
-  const inAd = adSlotHtml("inTable");
-  if (inAd && rowHtml.length > 8) rowHtml.splice(8, 0, `<tr class="adrow"><td colspan="3">${inAd}</td></tr>`);
-  return `<div class="tbl"><table><thead><tr><th>${t(lang, "coin_weight")}</th><th class="n">${t(lang, "global_price")} · USD</th><th class="n">${t(lang, "price")} · ${country.cur}</th></tr></thead><tbody>${rowHtml.join("")}</tbody></table></div>${adSlotHtml("afterTable")}`;
+  return `<div class="tbl"><table><thead><tr><th>${t(lang, "coin_weight")}</th><th class="n">${t(lang, "global_price")} · USD</th><th class="n">${t(lang, "price")} · ${country.cur}</th></tr></thead><tbody>${rowHtml.join("")}</tbody></table></div>`;
 }
 
 const gramsOf = (k: string) => parseFloat(k);
@@ -324,15 +321,13 @@ export function renderShopTable(c: Ctx) {
     const us = b.usedDisc != null ? fmt(lang, melt * (1 - b.usedDisc / 100)) : `${fmt(lang, melt)} †`;
     return `<tr><td>${k}K</td><td class="n">${nw}</td><td class="n">${us}</td></tr>`;
   });
-  const shopAd = adSlotHtml("inTable");
-  if (shopAd && rows.length >= 4) rows.splice(3, 0, `<tr class="adrow"><td colspan="3">${shopAd}</td></tr>`);
   const rowsHtml = rows.join("");
   let note = `${t(lang, "est_note")} ${t(lang, "used_note")}`;
   if (b.countryFigure) note += ` ${t(lang, "retail_basis", { n: retail!.sources.length, d: retail!.verifiedAt })}`;
   if (b.newFromMedian) note += ` ${t(lang, "est_median_making", { p: fmt(lang, GOLD_ESTIMATE_BASIS.makingMedianPct!, 1) })}`;
   if (b.usedFromMedian) note += ` ${t(lang, "est_median_used", { p: fmt(lang, GOLD_ESTIMATE_BASIS.usedMedianPct!, 1) })}`;
   if (meltFallback) note += ` † ${t(lang, "est_size_note")}`;
-  return `<section class="card"><h2>${t(lang, "shop_title", { a: assetName(lang, asset), cur: country.cur })}</h2><div class="tbl"><table class="ptbl"><thead><tr><th>${t(lang, "karat")}</th><th class="n">${t(lang, "est_retail")} · ${country.cur}</th><th class="n">${t(lang, "used_col")} · ${country.cur}</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>${adSlotHtml("afterTable")}<div class="k small">${note}</div></section>`;
+  return `<section class="card"><h2>${t(lang, "shop_title", { a: assetName(lang, asset), cur: country.cur })}</h2><div class="tbl"><table class="ptbl"><thead><tr><th>${t(lang, "karat")}</th><th class="n">${t(lang, "est_retail")} · ${country.cur}</th><th class="n">${t(lang, "used_col")} · ${country.cur}</th></tr></thead><tbody>${rowsHtml}</tbody></table></div><div class="k small">${note}</div></section>`;
 }
 
 /** Local market board gold price (association / official / market publisher,
@@ -476,7 +471,7 @@ export function renderLocalGram(c: Ctx) {
   if (countryFigure && retail) note += ` ${t(lang, "retail_basis", { n: retail.sources.length, d: retail.verifiedAt })}`;
   if (hasEst) note += ` ${t(lang, "est_note")}`;
   if (hasUsed) note += ` ${t(lang, "used_note")}`;
-  return `<section class="card" id="localgram"><h2>${t(lang, "lg_title", { country: countryName(lang, country.code) })}</h2><div class="tbl"><table class="ptbl"><thead><tr><th>${t(lang, "karat")}</th>${hasBoard ? `<th class="n">${t(lang, "gp_board")} · ${country.cur}</th>` : ""}<th class="n">${t(lang, "global_price")} · ${country.cur}</th>${hasEst ? `<th class="n">${t(lang, "local_estimate")} · ${country.cur}</th>` : ""}${hasUsed ? `<th class="n">${t(lang, "used_col")} · ${country.cur}</th>` : ""}</tr></thead><tbody>${rowsHtml}</tbody></table></div>${adSlotHtml("afterTable")}<div class="k small">${note}</div></section>`;
+  return `<section class="card" id="localgram"><h2>${t(lang, "lg_title", { country: countryName(lang, country.code) })}</h2><div class="tbl"><table class="ptbl"><thead><tr><th>${t(lang, "karat")}</th>${hasBoard ? `<th class="n">${t(lang, "gp_board")} · ${country.cur}</th>` : ""}<th class="n">${t(lang, "global_price")} · ${country.cur}</th>${hasEst ? `<th class="n">${t(lang, "local_estimate")} · ${country.cur}</th>` : ""}${hasUsed ? `<th class="n">${t(lang, "used_col")} · ${country.cur}</th>` : ""}</tr></thead><tbody>${rowsHtml}</tbody></table></div><div class="k small">${note}</div></section>`;
 }
 
 /** Interactive making-charge calculator, rendered once (static) under the

@@ -71,6 +71,48 @@ const ui = { ok: t(lang, legal === "contact" ? "contact_ok" : "dev_key"), err: t
 <Base lang={lang} country={country} slug="" path={`/${lang}/${legal}/`} alternates={alternates} title={`${title} – ${SITE_NAME}`} description={paras[0] ?? title}>
   <main class="m" id="page" data-api={api} data-ui={JSON.stringify(ui)}>
     <section class="card prose"><h1>{title}</h1>{paras.map((p) => <p>{p}</p>)}{editorial.map((s) => (<><h2>{s.h}</h2><p>{s.p}</p></>))}</section>
+    {/* Privacy advertising disclosure + terms affiliate/indicative-price
+        sections (AdSense readiness, 2026-12-11; re-ported onto main after
+        #514 added the about/methodology editorial depth above, so the
+        duplicate about sections from the original slice are dropped).
+        The privacy disclosure renders in English on non-ar languages so
+        the Google disclosure is present wherever ads may run. */}
+    {legal === "privacy" && (
+      <section class="card prose" lang={lang === "ar" ? "ar" : "en"}>
+        <h2>{lang === "ar" ? "الإعلانات وملفات تعريف الارتباط الخاصة بأطراف ثالثة" : "Advertising and third-party cookies"}</h2>
+        {lang === "ar" ? (
+          <>
+          <p>يدير هذا الموقع «رادار الأسعار». تُعرض الإعلانات، عند تفعيلها، بواسطة Google AdSense. وتستخدم جهات خارجية، ومنها Google، ملفات تعريف الارتباط لعرض الإعلانات بناءً على زياراتك السابقة لهذا الموقع أو لمواقع أخرى؛ وتتيح ملفات تعريف ارتباط الإعلانات من Google وشركائها عرض إعلانات مخصصة لك.</p>
+          <p>قد يجمع عرض الإعلانات أيضًا عنوان IP الخاص بك ونوع الجهاز والمتصفح وعنوان الصفحة التي تشاهدها، وقد يستخدم إشارات ويب (web beacons) أو وحدات بكسل لقياس عرض الإعلان والتفاعل معه. وفي المناطق التي تشترط الموافقة، لا تُستخدم ملفات تعريف الارتباط الإعلانية قبل موافقتك.</p>
+          <p>يمكنك إيقاف الإعلانات المخصصة من <a href="https://adssettings.google.com/" target="_blank" rel="noopener">إعدادات إعلانات Google</a>، أو إيقاف استخدام جهات خارجية لملفات تعريف الارتباط للإعلانات المخصصة عبر <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info</a>. وتشرح Google كيفية استخدامها للمعلومات من المواقع التي تستخدم خدماتها في <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">سياستها الخاصة بمواقع الشركاء</a>.</p>
+          <p>لأي سؤال عن الخصوصية أو طلب حذف بياناتك، راسلنا على <a href="mailto:support@radarprice.org">support@radarprice.org</a>. آخر تحديث: 11 ديسمبر 2026.</p>
+          </>
+        ) : (
+          <>
+          <p>This site is operated by Radar Price. Ads, when enabled, are served by Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this site or other sites; Google's advertising cookies enable it and its partners to serve personalized ads to you.</p>
+          <p>Ad serving may also collect your IP address, device and browser type and the URL of the page you are viewing, and may use web beacons or pixels to measure ad delivery and interaction. In regions that require consent, advertising cookies are not used before you consent.</p>
+          <p>You can opt out of personalized advertising in <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google Ads Settings</a>, or opt out of third-party vendors' use of cookies for personalized advertising at <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info</a>. How Google uses information from sites that use its services is explained in its <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">partner-sites policy</a>.</p>
+          <p>For any privacy question or data-deletion request, write to <a href="mailto:support@radarprice.org">support@radarprice.org</a>. Last updated: 11 December 2026.</p>
+          </>
+        )}
+      </section>
+    )}
+    {legal === "terms" && lang === "en" && (
+      <section class="card prose">
+        <h2>Indicative prices, advertising and affiliate links</h2>
+        <p>Every price, chart and estimate on this site is indicative information only: it may be delayed, converted at a rate that has since moved, or simply wrong, and it is not a quote, an offer to buy or sell, or financial advice. Always confirm the final price with the seller before you trade or buy.</p>
+        <p>Pages may carry clearly labelled advertising served by Google AdSense. Some pages also carry partner (affiliate) links, disclosed beside the link itself; if you buy through one we may earn a commission at no extra cost to you. Advertising and affiliate relationships never change the prices, estimates or rankings shown.</p>
+        <p>These terms were last updated on 11 December 2026. Questions: <a href="mailto:support@radarprice.org">support@radarprice.org</a>.</p>
+      </section>
+    )}
+    {legal === "terms" && lang === "ar" && (
+      <section class="card prose">
+        <h2>الأسعار التقريبية والإعلانات وروابط الشركاء</h2>
+        <p>كل سعر ورسم بياني وتقدير في هذا الموقع معلومات تقريبية فقط: فقد يتأخر، أو يكون محوَّلًا بسعر صرف تغيّر منذ ذلك الحين، أو يكون ببساطة غير دقيق، وهو ليس عرض سعر ولا عرض شراء أو بيع ولا نصيحة مالية. تأكد دائمًا من السعر النهائي لدى البائع قبل أن تتداول أو تشتري.</p>
+        <p>قد تحمل الصفحات إعلانات موسومة بوضوح تعرضها Google AdSense. وتحمل بعض الصفحات أيضًا روابط شركاء (تسويق بالعمولة) مُفصحًا عنها بجانب الرابط نفسه؛ فإذا اشتريت عبر أحدها فقد نكسب عمولة دون أي تكلفة إضافية عليك. ولا تغيّر علاقات الإعلان أو العمولة أبدًا الأسعار أو التقديرات أو الترتيب المعروض.</p>
+        <p>آخر تحديث لهذه الشروط: 11 ديسمبر 2026. للأسئلة: <a href="mailto:support@radarprice.org">support@radarprice.org</a>.</p>
+      </section>
+    )}
     {(legal === "about" || legal === "methodology") && (
       <section class="card prose"><h2>{toolsHeading}</h2><p>
         <a href={`/${lang}/currencies/`}>{t(lang, "curr_title")}</a> · <a href={`/${lang}/my-gold/`}>{t(lang, "mg_nav")}</a> · <a href={`/${lang}/news/`}>{t(lang, "nw_title")}</a> · <a href={`/${lang}/developers/`}>{t(lang, "developers")}</a> · <a href={`/${lang}/${legal === "about" ? "methodology" : "about"}/`}>{t(lang, legal === "about" ? "methodology" : "about")}</a> · <a href={`/${lang}/contact/`}>{t(lang, "contact")}</a>
