@@ -15,7 +15,7 @@ import { keywordsFor } from "../data/keywords";
 import { composePhrases, composeGeneral, questionStemsFor, isDenied, localFormsFor } from "../data/kw2";
 import { SPECS, VENUE_HOURS } from "../data/specs";
 import { kwOf, t } from "../i18n/ui";
-import { countryName, currencyName, fmt, pct } from "../lib/format";
+import { countryName, currencyName, fmt } from "../lib/format";
 import { API, getData } from "../lib/api";
 import { CATALOG } from "../../../catalog.js";
 import { assetSource } from "../../../data-sources.js";
@@ -346,96 +346,6 @@ const popularHref = pagePath + (a.kind === "precious" ? "#weights" : "");
 // composed as fill), cycled client-side by the inline script below.
 const kwRot: string[] = view === "asset" ? [...(kw?.[a.slug] ?? []), ...(kw?.[`${a.slug}__structured`] ?? []), ...popular].filter((s) => !isDenied(lang, s)).slice(0, 3) : [];
 
-
-// Original analysis block + «how was this number calculated?» (AdSense
-// low-value fix, plan items A2/A3): computed in this template from the
-// page's own snapshot, so it multiplies across every asset x country page
-// with no new files. Every figure is derived from data already on the page
-// (price, daily/monthly/yearly performance, 52-week range, the researched
-// local board/premium where one exists, the page currency's rate); the
-// interpretation sentences are selected by the actual values (range
-// position, trend agreement, local-vs-global gap), never rotated. EN/AR
-// long-form inline (the #514 pattern — check-i18n mirrors all 97 dicts);
-// other languages keep the stats/content sections and get the methodology
-// link line. No upstream provider is named anywhere below.
-const arLang = lang === "ar";
-const analysisParas: string[] = [];
-let howCalcText: string | null = null;
-if ((view === "asset" || view === "home") && (lang === "en" || arLang)) {
-  const it = data.items[a.sym];
-  const lp = local(c, a, unit);
-  const cur = isFx ? "" : isIdx ? (arLang ? "نقطة" : "points") : country.cur;
-  if (it?.price != null && lp != null) {
-    const pos = it.hi52 != null && it.lo52 != null && it.hi52 > it.lo52
-      ? Math.max(0, Math.min(100, Math.round(((it.price - it.lo52) / (it.hi52 - it.lo52)) * 100))) : null;
-    const fromHigh = it.hi52 ? ((it.price - it.hi52) / it.hi52) * 100 : null;
-    const d30 = it.perf?.d30 ?? null, y1 = it.perf?.y1 ?? null;
-    const trend = d30 != null && y1 != null
-      ? Math.sign(d30) === Math.sign(y1)
-        ? (arLang ? `اتجاه الشهر والسنة متفقان (${pct(lang, d30)} شهريًا، ${pct(lang, y1)} سنويًا)، فالحركة الحالية جزء من اتجاه أطول لا قفزة معزولة` : `the monthly and yearly trends agree (${pct(lang, d30)} over a month, ${pct(lang, y1)} over a year), so the current move is part of a longer trend rather than an isolated jump`)
-        : (arLang ? `اتجاه الشهر (${pct(lang, d30)}) يعاكس اتجاه السنة (${pct(lang, y1)})، وهي إشارة تصحيح أو انعكاس لم يثبت بعد — لا تبنِ قرارًا على أحدهما وحده` : `the monthly trend (${pct(lang, d30)}) runs against the yearly trend (${pct(lang, y1)}), the signature of a correction or an unproven reversal — do not base a decision on either one alone`)
-      : null;
-    const where = pos == null ? null
-      : pos >= 85 ? (arLang ? `عند ${fmt(lang, pos, 0)}٪ من نطاق 52 أسبوعًا، أي قرب قمته${fromHigh != null ? ` وبفارق ${fmt(lang, Math.abs(fromHigh), 1)}٪ فقط عن أعلى سعر في السنة` : ""} — الشراء هنا يدفع سعرًا قريبًا من أغلى ما دفعه السوق في سنة` : `at ${fmt(lang, pos, 0)}% of its 52-week range, near the top${fromHigh != null ? ` and only ${fmt(lang, Math.abs(fromHigh), 1)}% below the year's highest price` : ""} — buying here pays close to the most the market has paid in a year`)
-      : pos <= 15 ? (arLang ? `عند ${fmt(lang, pos, 0)}٪ من نطاق 52 أسبوعًا، أي قرب قاعه — أرخص تاريخيًا، لكن القاع وحده لا يعني أن الهبوط انتهى` : `at ${fmt(lang, pos, 0)}% of its 52-week range, near the bottom — historically cheaper, but a low price alone does not mean the fall is over`)
-      : (arLang ? `عند ${fmt(lang, pos, 0)}٪ من نطاق 52 أسبوعًا، في منطقته الوسطى بعيدًا عن القمة والقاع` : `at ${fmt(lang, pos, 0)}% of its 52-week range, in the middle ground away from both high and low`);
-    const pricePhrase = isIdx ? (arLang ? `${fmt(lang, lp)} نقطة` : `${fmt(lang, lp)} points`)
-      : isFx ? fmt(lang, lp) : arLang ? `${fmt(lang, lp)} ${cur} لكل ${uName}` : `${fmt(lang, lp)} ${cur} per ${uName}`;
-    analysisParas.push(arLang
-      ? `${aName} في ${cn} عند ${pricePhrase} (${pct(lang, it.changePct)} اليوم)${where ? `، وهو ${where}` : ""}.${trend ? ` ${trend}.` : ""}${!isFx && it.ath != null && it.price < it.ath ? ` أعلى سعر عالمي في بياناتنا ${fmt(lang, it.ath)} ${isIdx ? "نقطة" : (a.nativeCur ?? "USD")}${it.athDay ? ` بتاريخ ${it.athDay}` : ""}، أي أن السعر الحالي أدنى منه بنسبة ${fmt(lang, Math.abs(((it.price - it.ath) / it.ath) * 100), 1)}٪.` : ""}`
-      : `${aName} in ${cn} is at ${pricePhrase} (${pct(lang, it.changePct)} today)${where ? `, ${where}` : ""}.${trend ? ` ${trend[0].toUpperCase() + trend.slice(1)}.` : ""}${!isFx && it.ath != null && it.price < it.ath ? ` The highest global price in our data is ${fmt(lang, it.ath)} ${isIdx ? "points" : (a.nativeCur ?? "USD")}${it.athDay ? ` on ${it.athDay}` : ""}, so today's price sits ${fmt(lang, Math.abs(((it.price - it.ath) / it.ath) * 100), 1)}% below it.` : ""}`);
-    // Local meaning: researched board/premium where it exists, else the
-    // currency-translation layer every local price carries.
-    if (a.sym === "GOLD" && gp) {
-      const k = Math.max(...Object.keys(gp.grams ?? {}).map(Number));
-      const perGram = gp.quotedUnit === "tola" ? gp.grams[String(k)] / 11.6638 : gp.grams[String(k)];
-      const board = (perGram / (data.rates[gp.cur] ?? NaN)) * (data.rates[country.cur] ?? 1);
-      const globalGram = local(c, a, "gram") != null ? local(c, a, "gram")! * (k / 24) : null;
-      if (Number.isFinite(board) && globalGram) {
-        const gap = ((board - globalGram) / globalGram) * 100;
-        analysisParas.push(arLang
-          ? `محليًا، سعر السوق المرصود في ${cn} لجرام ${fmt(lang, k, 0)} قيراط هو ${fmt(lang, board)} ${country.cur} بتاريخ ${gp.date}، بفارق ${pct(lang, Number(gap.toFixed(1)))} عن القيمة العالمية لمحتوى الذهب الخالص في جرام ${fmt(lang, k, 0)} قيراط اليوم (${fmt(lang, globalGram)} ${country.cur}). هذا الفارق هو بصمة السوق المحلية فوق القيمة العالمية أو دونها — مصنعية وضرائب وهوامش وقيود استيراد حيث توجد، وسعرٌ دون قيمة الذهب الخالص يستحق سؤالًا عن العيار وشروط إعادة الشراء قبل الدفع — وهو الجزء الذي يختلف من دولة لأخرى ومن متجر لآخر، ولهذا نرصده من السوق نفسه ولا نشتقه من السعر العالمي.${retail ? ` أسعار السبائك أدناه مبنية على ${fmt(lang, (retail.sources?.length ?? 0), 0)} مصادر محلية فُحصت بتاريخ ${retail.verifiedAt}، بعامل مختلف لكل حجم لأن العلاوة تنخفض كلما كبرت السبيكة.` : ""}`
-          : `Locally, the observed market price in ${cn} for a ${fmt(lang, k, 0)}K gram is ${fmt(lang, board)} ${country.cur} as of ${gp.date}, ${pct(lang, Number(gap.toFixed(1)))} against today's global value of the pure gold in a ${fmt(lang, k, 0)}K gram (${fmt(lang, globalGram)} ${country.cur}). That gap is the local market's fingerprint against the global value — making charges, taxes, margins and import constraints where they exist, and a price below the pure-gold value deserves a question about karat and buy-back terms before paying — and it is the part that differs by country and by shop, which is why we observe it in the market itself instead of deriving it from the global price.${retail ? ` The bar prices below rest on ${fmt(lang, (retail.sources?.length ?? 0), 0)} local sources checked on ${retail.verifiedAt}, with a separate factor per size because the premium falls as bars get bigger.` : ""}`);
-      }
-    } else if (!isFx && !isIdx && country.cur !== "USD" && data.rates[country.cur]) {
-      analysisParas.push(arLang
-        ? `السعر المحلي في ${cn} طبقتان: السعر العالمي بالدولار وسعر صرف ${country.cur} (الدولار الواحد = ${fmt(lang, data.rates[country.cur])} ${country.cur} الآن). لذلك يتحرك سعر ${aName} عندك حتى لو ثبت عالميًا: تغيّر العملة بنسبة 1٪ وحده يغيّر الرقم المحلي بنحو ${fmt(lang, Math.abs(lp) * 0.01)} ${cur} لكل ${uName}. عند مقارنة سعر اليوم بسعر أمس، اسأل أي الطبقتين تحركت قبل أن تنسب الحركة إلى ${aName} نفسه.${administered || benchmark ? ` وانتبه: هذا الرقم تحويل للسعر العالمي بالجملة إلى عملتك ووحدتك، لا سعر متجر محلي — الأسعار الرسمية أو المحلية المرصودة، حيث وثّقناها، تظهر في أقسامها الخاصة أدناه بتاريخها.` : ""}`
-        : `The local price in ${cn} has two layers: the global price in dollars and the ${country.cur} exchange rate (one dollar = ${fmt(lang, data.rates[country.cur])} ${country.cur} right now). So ${aName} can move for you even when it is flat globally: a 1% currency move alone changes the local figure by about ${fmt(lang, Math.abs(lp) * 0.01)} ${cur} per ${uName}. When comparing today with yesterday, ask which layer moved before attributing the change to ${aName} itself.${administered || benchmark ? ` Note also that this figure converts the global wholesale price into your currency and unit; it is not a local shop price — official or observed local prices, where we have documented them, appear in their own dated sections below.` : ""}`);
-    } else if (a.sym === "GOLD" && retail) {
-      analysisParas.push(arLang
-        ? `أسعار السبائك المحلية أدناه ليست تحويلًا آليًا للسعر العالمي: بُنيت على ${fmt(lang, (retail.sources?.length ?? 0), 0)} مصادر محلية فُحصت بتاريخ ${retail.verifiedAt}، بعامل علاوة مختلف لكل حجم سبيكة لأن العلاوة تنخفض كلما كبر الحجم. قارن دائمًا سعر الجرام داخل السبيكة لا سعرها الكلي، واسأل عن سعر إعادة الشراء قبل الشراء — الفرق بينهما هو كلفة الخروج الحقيقية.`
-        : `The local bar prices below are not a mechanical conversion of the global price: they rest on ${fmt(lang, (retail.sources?.length ?? 0), 0)} local sources checked on ${retail.verifiedAt}, with a separate premium factor per bar size because the premium falls as size grows. Always compare the per-gram price inside a bar, not its total, and ask for the buy-back price before buying — the gap between the two is your real cost of exit.`);
-    }
-    // What to check before acting, by asset class and observed volatility.
-    const vol = it.perf?.d7 != null ? Math.abs(it.perf.d7) : null;
-    analysisParas.push(arLang
-      ? `قبل أي قرار: ${vol != null && vol >= 5 ? `تحرك ${aName} بنسبة ${pct(lang, it.perf!.d7)} في أسبوع واحد، فتوقّع أن يتغير أي سعر تعرضه اليوم قبل أن تنفّذ — ثبّت السعر مع البائع لحظة الشراء لا قبله.` : `قارن السعر المعروض عليك بسعر هذه الصفحة في اللحظة نفسها، واعرف ما الذي يشمله: مصنعية؟ ضريبة؟ علاوة؟`} الأسعار هنا استرشادية وقد تتأخر، وكل رقم موسوم بما هو عليه — مرصود محليًا بتاريخه، أو تقديري موسوم كتقدير، أو عالمي محوّل — ولا نخلط بينها أبدًا. أدوات الحساب في صفحة الحاسبات تحوّل هذا السعر إلى وزن وعيار وزكاة وضريبة بأرقامك أنت.`
-      : `Before acting: ${vol != null && vol >= 5 ? `${aName} moved ${pct(lang, it.perf!.d7)} in a single week, so expect any price quoted today to change before you transact — lock the price with the seller at the moment of purchase, not before.` : `compare any price you are quoted with this page's price at the same moment, and know what it includes: making charge, tax, premium?`} Prices here are indicative and may be delayed, and every figure is labelled for what it is — locally observed with its date, an estimate labelled as an estimate, or a converted global price — and we never mix the three. The calculators page turns this price into your own weight, karat, zakat and tax figures.`);
-    // How this number was calculated, with this page's own inputs.
-    const rate = data.rates[country.cur];
-    if (isIdx) {
-      howCalcText = arLang
-        ? `كيف حُسب هذا الرقم؟ المؤشر يُقاس بالنقاط لا بعملة، فلا تحويل هنا: الرقم هو مستوى المؤشر كما هو في قاعدة بيانات رادار الأسعار${idxUsd != null ? `، وقيمته المعادلة بالدولار وبعملة ${cn} محسوبة بسعر الصرف الحالي في القسم الخاص أدناه` : ""}.`
-        : `How was this number calculated? An index is measured in points, not a currency, so there is no conversion: the figure is the index level as held in the Radar Price database${idxUsd != null ? `, with its dollar and ${cn} equivalents computed at the current exchange rate in the dedicated section below` : ""}.`;
-    } else if (isFx) {
-      howCalcText = arLang
-        ? `كيف حُسب هذا الرقم؟ هو سعر الصرف نفسه كما هو في قاعدة بيانات رادار الأسعار، بلا تحويل وبلا هامش مضاف — سعر البنك أو الصرافة الذي تتعامل معه سيختلف عنه بمقدار هامشه.`
-        : `How was this number calculated? It is the exchange rate itself as held in the Radar Price database, with no conversion and no margin added — the rate your bank or exchange office gives you will differ by their margin.`;
-    } else if (a.nativeCur && data.rates[a.nativeCur] && rate) {
-      howCalcText = arLang
-        ? `كيف حُسب هذا الرقم؟ السعر الأصلي ${fmt(lang, it.price)} ${a.nativeCur}، حُوّل إلى الدولار ثم إلى ${country.cur} بسعري الصرف الحاليين في قاعدة بيانات رادار الأسعار (الدولار = ${fmt(lang, rate)} ${country.cur})، فكانت النتيجة ${fmt(lang, lp)} ${country.cur} لكل ${uName}. المصدر: قاعدة بيانات رادار الأسعار.`
-        : `How was this number calculated? The original price is ${fmt(lang, it.price)} ${a.nativeCur}, converted through the dollar into ${country.cur} at the current rates in the Radar Price database (one dollar = ${fmt(lang, rate)} ${country.cur}), giving ${fmt(lang, lp)} ${country.cur} per ${uName}. Source: Radar Price database.`;
-    } else if (rate) {
-      const factor = a.units.find((x) => x.key === unit)?.f ?? 1;
-      howCalcText = arLang
-        ? `كيف حُسب هذا الرقم؟ السعر العالمي ${fmt(lang, it.price)} دولارًا، ضُرب في معامل وحدة ${uName} (${fmt(lang, factor, 6)}) ثم في سعر صرف ${country.cur} الحالي (الدولار = ${fmt(lang, rate)} ${country.cur})، فكانت النتيجة ${fmt(lang, lp)} ${country.cur} لكل ${uName}.${administered || benchmark ? ` هذا تحويل للسعر العالمي بالجملة، لا سعر سوق محلي.` : ` العلاوات والمصنعية والضرائب المحلية، حيث رصدناها، تظهر منفصلة أدناه ولا تُخفى داخل هذا الرقم.`} المصدر: قاعدة بيانات رادار الأسعار.`
-        : `How was this number calculated? The global price of $${fmt(lang, it.price)} is multiplied by the ${uName} unit factor (${fmt(lang, factor, 6)}) and then by the current ${country.cur} rate (one dollar = ${fmt(lang, rate)} ${country.cur}), giving ${fmt(lang, lp)} ${country.cur} per ${uName}.${administered || benchmark ? ` This converts the global wholesale price; it is not a local market price.` : ` Local premiums, making charges and taxes, where we have observed them, are shown separately below and are never hidden inside this figure.`} Source: Radar Price database.`;
-    }
-  }
-}
-const analysisTitle = arLang ? `تحليل ${aName} في ${cn} — محسوب من بياناتنا` : `${aName} in ${cn}: our computed analysis`;
-const howCalcLabel = arLang ? "كيف حُسب هذا الرقم؟" : lang === "en" ? "How was this number calculated?" : t(lang, "methodology");
-
 const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: country.cur, view, slug: a.slug, sym: a.sym, unit, tola: !!country.tola, heroHref: view === "home" ? url(lang, country.code, "gold") : undefined, api: import.meta.env.PUBLIC_API_URL || "https://api.radarprice.org",
   ui: { geo_ask: t(lang, "geo_ask", { country: "{country}", cur: "{cur}" }), geo_yes: t(lang, "geo_yes"), geo_no: t(lang, "geo_no"), updated: t(lang, "updated_label"), conv_result: t(lang, "conv_result", { amount: "{amount}", from: "{from}", value: "{value}", to: "{to}" }), calc_value: t(lang, "calc_value"), zakat_due: t(lang, "zakat_due"), zakat_below: t(lang, "zakat_below"), tax_nodata: t(lang, "tax_nodata"), wl_add: t(lang, "wl_add"), wl_remove: t(lang, "wl_remove") },
   statics: `/boot/${lang}.json` });
@@ -519,16 +429,6 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
     )}
 
     {isHome && briefHtml && <section class="card" id="brief" set:html={briefHtml} />}
-    {isHome && analysisParas.length === 0 && (
-      <p class="k small">{t(lang, "source_note", { s: sourceName })} <a href={`/${lang}/methodology/`}>{howCalcLabel}</a></p>
-    )}
-
-    {isHome && analysisParas.length > 0 && (
-      <section class="card prose" id="analysis"><h2>{analysisTitle}</h2>
-        {analysisParas.map((p) => <p>{p}</p>)}
-        {howCalcText && <p class="k small">{howCalcText} <a href={`/${lang}/methodology/`}>{howCalcLabel}</a></p>}
-      </section>
-    )}
 
     {isHome && <div class="stack" id="cats" set:html={homeCatsTop} />}
 
@@ -549,7 +449,7 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
     <div class:list={["railwrap", { withrail: view === "asset" }]}>
     <div class="railmain">
     {view === "asset" && srcInfo && (
-      <p class="k small">{t(lang, "source_note", { s: sourceName })} <a href={`/${lang}/methodology/`}>{howCalcLabel}</a></p>
+      <p class="k small">{t(lang, "source_note", { s: sourceName })}</p>
     )}
 
     {view === "asset" && faq.length > 0 && (
@@ -616,13 +516,6 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
         <section class="card" id="stats" set:html={renderStats(c)} />
         <section class="card about" set:html={renderContent(c)} />
       </div>
-    )}
-
-    {view === "asset" && analysisParas.length > 0 && (
-      <section class="card prose" id="analysis"><h2>{analysisTitle}</h2>
-        {analysisParas.map((p) => <p>{p}</p>)}
-        {howCalcText && <p class="k small">{howCalcText} <a href={`/${lang}/methodology/`}>{howCalcLabel}</a>{pageExists(lang, country, "calculators", pricedCoreSlugs) && <> · <a href={`/${lang}/${country.code.toLowerCase()}/calculators/`}>{t(lang, "nav_calc")}</a></>} · <a href={`/${lang}/developers/`}>{t(lang, "developers")}</a></p>}
-      </section>
     )}
 
     {view === "asset" && spec && (
