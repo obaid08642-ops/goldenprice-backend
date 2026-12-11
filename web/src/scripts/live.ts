@@ -291,8 +291,32 @@ if (page) {
   // the site now plays the MP4 directly from our API with a premium
   // native <video> (poster + controls, no caption text anywhere). The
   // Telegram message itself is unchanged. No file on record = hidden.
+  //
+  // Audience gate (owner rule 2026-12-11): the episode is Arabic, so it
+  // shows ONLY when the page language is Arabic OR the selected country
+  // (boot.cc, the /{lang}/{cc}/ page country) is an Arab country. Any
+  // other country/language: .vslot stays empty + hidden
+  // (.vslot[hidden]{display:none} = no empty gap) and NOTHING is
+  // fetched — not even /api/video/latest — so no bandwidth is spent.
+  // The 22 Arab League member states, explicitly. ER (Eritrea) is
+  // deliberately absent: it is an Arab League observer, not a member;
+  // an Arabic-language ER page still shows the video via the lang rule.
+  const ARAB_CC = new Set(["EG", "SA", "AE", "KW", "QA", "BH", "OM", "JO", "IQ", "SY", "LB", "PS", "YE", "LY", "DZ", "MA", "TN", "SD", "MR", "SO", "DJ", "KM"]);
+  const videoEligible =
+    String(boot.lang || "").toLowerCase().split("-")[0] === "ar" ||
+    ARAB_CC.has(String(boot.cc || "").toUpperCase());
+  // Country/language switching is a full navigation on this site (the
+  // Base.astro dropdowns are plain anchors that record `pref` and
+  // follow the href; the geo banner does the same), so the gate is
+  // evaluated on load from this page's boot lang/cc and the next page
+  // re-evaluates with its own. fillVslot() re-checks on every paint()
+  // poll anyway, so a re-rendered brief block can never resurrect it.
   let videoFile: { src: string; poster?: string } | null = null;
   function fillVslot() {
+    if (!videoEligible) {
+      document.querySelectorAll<HTMLElement>(".vslot").forEach((slot) => { slot.hidden = true; slot.innerHTML = ""; });
+      return;
+    }
     if (!videoFile) return;
     document.querySelectorAll<HTMLElement>(".vslot").forEach((slot) => {
       if (slot.querySelector("video")) { slot.hidden = false; return; }
@@ -309,7 +333,7 @@ if (page) {
     });
   }
   (async () => {
-    if (!document.querySelector(".vslot")) return;
+    if (!videoEligible || !document.querySelector(".vslot")) return;
     try {
       const r = await fetch(`${boot.api}/api/video/latest`);
       if (!r.ok) return;
