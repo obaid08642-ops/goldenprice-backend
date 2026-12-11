@@ -172,6 +172,13 @@ if (view === "asset" && faq.length) {
     for (const qa of cand) { if (faq.length >= 5) break; if (!seenQ.has(qa[0])) { faq.push(qa); seenQ.add(qa[0]); } }
   }
 }
+// Duplicate-FAQ guard: the board/administered/keyword pushes above can
+// repeat a dict question (same wording, second answer) — one entry per
+// normalised question wins, for both the rendered FAQ and its JSON-LD.
+{
+  const seenFaq = new Set<string>();
+  faq = faq.filter(([q]) => { const k = q.trim().toLowerCase().replace(/\s+/g, " "); if (!k || seenFaq.has(k)) return false; seenFaq.add(k); return true; });
+}
 // Market & contract specifications (Phase 4: the Phase 2 F14 carry + the
 // Phase 3 §3.4 market-hours carry). Data: src/data/specs.ts, generated from
 // the keyword records' mined venue facts; contract size renders only where
@@ -333,7 +340,7 @@ const ownSeen = new Set([...(kw?.[a.slug] ?? []), ...(kw?.[`${a.slug}__structure
 // top-3 placeholder rotation), so the dedupe erased the forms from EVERY
 // surface (B1 finding; root-caused and fixed in Phase 2).
 for (const f of localFormsFor(lang, country.code, a.slug)) ownSeen.delete(f.toLowerCase().replace(/\s+/g, " ").trim());
-const popular: string[] = view === "asset" ? composePhrases(lang, country, a, { limit: 12, exclude: ownSeen }) : [];
+const popular: string[] = view === "asset" ? [...new Map(composePhrases(lang, country, a, { limit: 12, exclude: ownSeen }).map((s) => s.trim()).filter(Boolean).map((s) => [s.toLowerCase(), s] as const)).values()] : [];
 const popularHref = pagePath + (a.kind === "precious" ? "#weights" : "");
 // Search placeholder rotation: the asset's top-3 phrases (harvested first,
 // composed as fill), cycled client-side by the inline script below.
@@ -401,8 +408,12 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
           {view === "asset" && <PartnerCard pageType={partnerPageType} lang={lang} slot="primary" />}
           <div class="pollbar" id="pollbar" aria-hidden="true"><i></i></div>
         </section>
-        {!isIdx && <aside class="side" id="side" set:html={renderSide(c)} />}
+        {!isIdx && <aside class="side"><div class="stack" id="side" set:html={renderSide(c)} /><AdSlot name="side" lang={lang} /></aside>}
       </div>
+    )}
+
+    {isHome && (
+      <section class="card prose"><p>{t(lang, "list_desc", { cur: country.cur })}</p><p><a href={`/${lang}/methodology/`}>{t(lang, "methodology")} →</a></p></section>
     )}
 
     {view === "asset" && (
@@ -435,6 +446,8 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
 
     {isHome && <div class="stack" set:html={homeCatsRest} />}
 
+    <div class:list={["railwrap", { withrail: view === "asset" }]}>
+    <div class="railmain">
     {view === "asset" && srcInfo && (
       <p class="k small">{t(lang, "source_note", { s: sourceName })}</p>
     )}
@@ -469,7 +482,6 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
       </>
     )}
 
-    {view === "asset" && (a.sym === "GOLD" || a.sym === "SILVER") && <AdSlot name="afterBars" />}
 
     {view === "asset" && a.sym === "GOLD" && (
       <section class="card prose"><h2>{t(lang, "mg_nav")}</h2><p>{t(lang, "mg_tag")}</p><p><a class="btn" href={`/${lang}/my-gold/`}>{t(lang, "mg_nav")}</a></p></section>
@@ -532,10 +544,10 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
     )}
 
 
-    {view === "asset" && <AdSlot name="afterData" />}
+    {view === "asset" && <AdSlot name="afterData" lang={lang} />}
 
     {view === "asset" && !isHome && (
-      <section class="card" id="hist" hidden><h2>{t(lang, "hist_title")}</h2><div class="tbl"><table><thead><tr><th>{t(lang, "hist_date")}</th><th class="n">{t(lang, "hist_close")}</th><th class="n">{t(lang, "hist_change")}</th></tr></thead><tbody id="hist-body"></tbody></table></div><AdSlot name="afterTable" /><button class="btn ghost hist-more" id="hist-more" type="button" hidden aria-expanded="false" data-more={t(lang, "cat_more")} data-less={t(lang, "cat_less")}>{t(lang, "cat_more")}</button></section>
+      <section class="card" id="hist" hidden><h2>{t(lang, "hist_title")}</h2><div class="tbl"><table><thead><tr><th>{t(lang, "hist_date")}</th><th class="n">{t(lang, "hist_close")}</th><th class="n">{t(lang, "hist_change")}</th></tr></thead><tbody id="hist-body"></tbody></table></div><button class="btn ghost hist-more" id="hist-more" type="button" hidden aria-expanded="false" data-more={t(lang, "cat_more")} data-less={t(lang, "cat_less")}>{t(lang, "cat_more")}</button></section>
     )}
 
     {view === "asset" && a.slug === "gold" && (
@@ -552,6 +564,10 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
           <button class="btn" type="submit">{t(lang, "alert_submit")}</button><div class="msg" id="alert-msg" role="status"></div><div class="k small">{t(lang, "alert_privacy")}</div></form></section>
     )}
 
+    </div>
+    {view === "asset" && <aside class="adrail"><AdSlot name="rail" lang={lang} /></aside>}
+    </div>
+
     {view === "compare" && (
       <section class="card" id="compare"><h2>{t(lang, "cmp_title")}</h2>
         <div class="conv"><label>{t(lang, "cmp_a")}<select id="cmp-a">{CORE.filter((x) => hasPrice(data, x) && hasFx(x)).map((x) => <option value={x.slug} selected={x.slug === "gold"}>{assetName(lang, x)}</option>)}</select></label>
@@ -563,7 +579,7 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
 
     {view === "markets" && <div class="stack" id="markets-all" set:html={renderMarketsAll(c)} />}
 
-    {view === "markets" && <AdSlot name="listing" />}
+    {view === "markets" && <AdSlot name="listing" lang={lang} />}
 
     {view === "rates" && (
       <>
@@ -576,7 +592,7 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
       </>
     )}
 
-    {view === "rates" && <AdSlot name="listing" />}
+    {view === "rates" && <AdSlot name="listing" lang={lang} />}
 
     {view === "calc" && (
       <section class="card" id="calc-index"><div class="chipsrow">
@@ -650,7 +666,7 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
       </div>
     )}
 
-    <AdSlot name="mid" />
+    {!(view === "asset" && (a.sym === "GOLD" || a.sym === "SILVER")) && <AdSlot name="mid" lang={lang} />}
     {!isHome && view !== "calc" && view !== "rates" && view !== "compare" && (
       <div class="tiles">
 {sameKind.map((x) => <a class:list={["tile", { on: x.slug === a.slug && view === "asset" }]} href={assetHref(lang, country, x, pricedCoreSlugs) ?? url(lang, country.code)}><Fragment set:html={iconHtml(x)} />{assetName(lang, x)}</a>)}
@@ -675,7 +691,7 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
         {faq.map(([q, ans]) => <details><summary>{q}</summary><p>{ans}</p></details>)}
       </section>
     )}
-    <AdSlot name="bottom" />
+    <AdSlot name="bottom" lang={lang} />
   </main>
   <script>
     import "../scripts/live.ts";

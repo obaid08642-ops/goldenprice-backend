@@ -31,7 +31,7 @@ const jsonld = [
   <main class="m">
     <section class="card prose"><h1>{t(lang, "nw_title")}</h1><p>{t(lang, "nw_desc")}</p></section>
 
-    <section class="card"><h2>{t(lang, "nw_brief_h")}</h2><p class="k">{t(lang, "nw_brief_sub")}</p>
+    {rows.length > 0 && <section class="card"><h2>{t(lang, "nw_brief_h")}</h2><p class="k">{t(lang, "nw_brief_sub")}</p>
       <div class="tbl"><table><tbody>
         {rows.map(({ sym, item, asset }) => (
           <tr><td>{assetName(lang, asset!)}</td><td class="n">${fmt(lang, item!.price, 2)}</td>
@@ -39,16 +39,16 @@ const jsonld = [
         ))}
       </tbody></table></div>
       {data.updated && <p class="k">{t(lang, "updated_label")}</p>}
-    </section>
+    </section>}
 
-    <section class="card"><h2>{t(lang, "nw_targets_h")}</h2><p class="k">{t(lang, "nw_targets_sub")}</p>
+    {entries.length > 0 && <section class="card"><h2>{t(lang, "nw_targets_h")}</h2><p class="k">{t(lang, "nw_targets_sub")}</p>
       <div class="tbl"><table><tbody>
         {entries.map((e) => (<tr><td>{e.bank}</td><td class="n">{usd(e.targetUSD)}</td><td class="n k">{e.published}</td></tr>))}
       </tbody></table></div>
       <p><a href={`/${lang}/forecast/gold/`}>{t(lang, "nw_targets_link")} →</a></p>
-    </section>
+    </section>}
 
-    <section class="card"><h2>{t(lang, "nw_news_h")}</h2><p class="k">{t(lang, "nw_news_sub")}</p>
+    <section class="card" id="nw-section" hidden><h2>{t(lang, "nw_news_h")}</h2><p class="k">{t(lang, "nw_news_sub")}</p>
       <ul class="nw" id="nw-list"><li class="k">{t(lang, "nw_empty")}</li></ul>
     </section>
   </main>
@@ -57,6 +57,7 @@ const jsonld = [
       const ul = document.getElementById("nw-list");
       if (!ul) return;
       if (!j || !j.ok || !Array.isArray(j.items) || !j.items.length) return;
+      document.getElementById("nw-section")?.removeAttribute("hidden");
       ul.innerHTML = "";
       for (const it of j.items.slice(0, 20)) {
         const li = document.createElement("li");
