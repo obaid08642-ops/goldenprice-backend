@@ -136,7 +136,8 @@ for (const marker of [".withrail{grid-template-columns:minmax(0,860px)",
   '.adslot[data-ad-filled="1"] .adlabel{opacity:1',
   ".withrail>.adrail{order:1;grid-template-columns:162px 162px",
   "@media(min-width:1440px)",
-  "max-width:1480px",
+  ".m{max-width:1258px",
+  "max-width:1486px",
   "grid-template-columns:minmax(0,900px) 336px",
   "minmax(0,900px) 336px 162px",
   ".adrail2{display:none"])
@@ -346,11 +347,17 @@ if (!nativeMarkup.includes('const pb = `300x250:'))
 if (nativeMarkup.includes("320x50") || nativeMarkup.includes("250x250"))
   bad("native bottom fallback regained non-300x250 size");
 for (const marker of ["@media(max-width:380px)", "@media(max-width:329px)",
-    ".withrail:has(>.adrail .adslot){grid-template-columns:minmax(0,860px) 336px",
-    ".withrail:has(>.adrail .adslot){grid-template-columns:minmax(0,900px) 336px"])
-  if (!css.includes(marker)) bad(`global.css lost phase3/stable-rail rule ${marker}`);
-if (/\.withrail:has\(>\.adrail \.adslot:not\(\[data-ad-empty[^}]*grid-template-columns/.test(css))
-  bad("rail collapse recenters the data column again (phase 1.7)");
+    '.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]),>.adrail .adslot[data-ad-filled="1"]){grid-template-columns:minmax(0,860px) 336px',
+    '.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]),>.adrail .adslot[data-ad-filled="1"]){grid-template-columns:minmax(0,900px) 336px'])
+  if (!css.includes(marker)) bad(`global.css lost phase3/empty-rail-track rule ${marker}`);
+// Audit 2026-12-12 (supersedes phase 1.7 stable track): the 336px rail
+// track must NOT be reserved when every rail unit collapsed — a bare
+// :has(.adslot) track rule is exactly that dead gutter. Partial
+// collapse keeps the track via the :not([data-ad-empty]) form above.
+if (css.includes(".withrail:has(>.adrail .adslot){") ||
+    css.includes(".withrail:has(>.adrail2 .adslot){") ||
+    css.includes(":has(>.adrail .adslot):has(>.adrail2 .adslot)"))
+  bad("empty rail track reserved again (bare :has(.adslot) grid track)");
 if (css.includes('.adslot[data-ad-empty="1"]{display:none}'))
   bad("filled slot can be hidden again (collapse rule lost filled exemption)");
 if (!slot.includes('setAttribute("data-ad-empty","1")'))
@@ -382,20 +389,42 @@ if (existsSync(new URL("src/layouts/Base.astro", root))) {
     if (!base.includes(marker)) bad(`Base.astro lost noAds gate ${marker}`);
 }
 
-// Approved end-rail contract (2026-12-12 mockup): content inline-start,
-// two-column stacked strip inline-end, in-content units kept, strip
-// stack desktop-only, Hilltop floating re-enabled by owner.
+// Approved end-rail contract (2026-12-12 mockup + audit fix): content
+// inline-start, two-column stacked strip inline-end, in-content units
+// kept, strip stack desktop-only, Hilltop floating re-enabled by owner.
+// Audit fixes pinned here: strip renders from rail2 (DOM rail, rail2,
+// rail3/4/5 — never inside rail before rail2), loader reserves the
+// sole 160x300 key for rail2 by priority, rail4 spans both columns
+// (no lone 160 column, no 160 fallback in a spanning frame), row is
+// 1258px so 860+22+336 fits and content is truly 860px.
 for (const marker of ['"rail3", "rail4", "rail5"',
-  'rail3: { sizes: ["300x250", "160x300"]',
-  'rail4: { sizes: ["160x300", "320x50"]',
-  'rail5: { sizes: ["320x50", "160x300"]'])
+  'rail3: { sizes: ["300x250"]',
+  'rail4: { sizes: ["320x50"]',
+  'rail5: { sizes: ["320x50"]',
+  'rail4: { sizes: ["250x250"]',
+  "function prio(el)",
+  'n==="rail"?0:n==="rail2"?1'])
   if (!ads.includes(marker)) bad(`end-rail strip lost ${marker}`);
+if (adcash && !adcash.slots.includes('"rail4"'))
+  bad("adcash lost rail4 spanning slot (250x250 fill)");
+if (!slot.includes('const strip = name === "rail2"'))
+  bad("strip must render from rail2 (DOM after rail2), not inside rail");
+if (slot.includes('const strip = name === "rail"'))
+  bad("strip regained inside-rail rendering (steals rail2 160x300)");
 for (const marker of ["grid-template-columns:minmax(0,860px) 336px",
   ".withrail>.railmain{order:0}",
   ".withrail>.adrail{order:1;grid-template-columns:162px 162px",
-  '.adrail .adslot[data-ad-slot-name="rail3"]',
-  "grid-column:1/-1"])
+  '.adrail .adslot[data-ad-slot-name="rail3"],.adrail .adslot[data-ad-slot-name="rail4"],.adrail .adslot[data-ad-slot-name="rail5"]{display:block;grid-column:1/-1}',
+  ".adrail .adslot{align-self:start}",
+  ".m{max-width:1258px"])
   if (!css.includes(marker)) bad(`end-rail css lost ${marker}`);
+if (css.includes(".m{max-width:1240px"))
+  bad("row back to 1240px: 860+22+336=1218 > 1200 inner, content squeezed");
+// Hilltop mutual exclusion (audit 2026-12-12): the guard must be READ
+// at fire time, not only written — push+slider both fired when the
+// check was deleted. Exactly one floating format per pageview.
+if (!ads.includes("function goFloat(){if(window.__rpHtFloat)return;window.__rpHtFloat=c.n;"))
+  bad("hilltop floating mutual exclusion lost (goFloat must check __rpHtFloat before firing)");
 
 if (fail) { console.error(`check-ads: ${fail} failure(s)`); process.exit(1); }
 console.log("check-ads OK");

@@ -12,8 +12,8 @@
 // content on the inline-START side (RTL right / LTR left), the ad
 // strip on the inline-END side as TWO 160px columns side by side with
 // varied stacked units below (rail 160x600 + rail2 160x300, then
-// rail3 300x250 spanning both, rail4 160x300, rail5 320x50 spanning
-// both), rotating networks; in-content/top/bottom units KEPT exactly
+// rail3 300x250, rail4 320x50/250x250 and rail5 320x50, each spanning
+// both columns), rotating networks; in-content/top/bottom units KEPT exactly
 // as before per owner. Rendered density <=9/page (6 kept + 3 strip
 // stack, each collapsing empty with no white box when its distinct
 // key/zone is already used on the page) and <=3 networks/page.
@@ -62,10 +62,13 @@ export const AD_SLOTS = {
   feed: "",
   // Full-row leaderboard between full-width sections (home, boards).
   wide: "",
-  // End-rail stacked units (approved mockup): rail3 spans both 160px
-  // columns under rail/rail2, rail4 is a second 160 column unit,
-  // rail5 a spanning strip. Desktop strip only (hidden <1024px,
-  // loader collapses them there without consuming a key/zone).
+  // End-rail stacked units (approved mockup, audit fix 2026-12-12):
+  // rail3/rail4/rail5 each span BOTH 160px columns under rail/rail2.
+  // rail4 was a lone second-column 160x300: it competed for the sole
+  // Adsterra 160x300 key (Adcash has no 160 zone) and left its row's
+  // other column empty, so it is now a spanning strip. Desktop strip
+  // only (hidden <1024px, loader collapses them there without
+  // consuming a key/zone).
   rail3: "",
   rail4: "",
   rail5: "",
@@ -204,9 +207,12 @@ export const AD_SLOT_PLAN: Record<
   // Clickadu 160x600 zone exists; pickNetwork never routes railL to
   // Adsterra/Adcash (duplicate-key blank), so this plan never injects.
   railL: { sizes: ["160x600", "160x300"], reserveD: 600, reserveM: 300 },
-  rail3: { sizes: ["300x250", "160x300"], reserveD: 250, reserveM: 250 },
-  rail4: { sizes: ["160x300", "320x50"], reserveD: 300, reserveM: 300 },
-  rail5: { sizes: ["320x50", "160x300"], reserveD: 50, reserveM: 50 },
+  // Strip units span both columns: no 160x300 fallback ever (a 160
+  // creative centred in the 336px strip is dead frame, and the sole
+  // 160x300 key is reserved for rail2 beside the 160x600 rail).
+  rail3: { sizes: ["300x250"], reserveD: 250, reserveM: 250 },
+  rail4: { sizes: ["320x50"], reserveD: 50, reserveM: 50 },
+  rail5: { sizes: ["320x50"], reserveD: 50, reserveM: 50 },
 };
 
 /** Phase 3 mobile plan (<=380px, owner screenshots 2026-12-12): a
@@ -301,8 +307,12 @@ export const adsterraSlotHtml = (name: AdSlotName, lang?: string | null): string
     data-ad-empty (CSS hides it and the rail column with it) instead of
     leaving a labelled empty frame. It waits until a
     slot nears the viewport, then fills slots strictly one at a time.
-    Sizes/keys are pre-assigned in DOM order at run() (scroll order can
-    no longer steal a key from an earlier slot); a slot whose fitting
+    Sizes/keys are pre-assigned at run() in priority order — rail,
+    then rail2 (sole 160x300 key reserved for it beside the 160x600
+    rail), then in-content slots in DOM order, then the rail3/4/5
+    strip — so neither scroll order nor a strip/in-content fallback
+    can steal rail2's only fitting size (audit 2026-12-12: the strip
+    rendered inside rail, before rail2 in DOM, and took it); a slot whose fitting
     sizes are all already used, or which fits no candidate at all
     (narrow phones), collapses instead of reusing a duplicate
     Adsterra key / Adcash zone (second instance renders blank) or
@@ -358,7 +368,7 @@ function fillCash(el,pick,tried,done){fit(el,pick);function run(){var s=document
 function fill(el,pick,tried,done){if(pick.native)tried.native=1;else tried[pick.net]=1;el.setAttribute("data-ad-network",pick.net);if(pick.net==="adcash"){fillCash(el,pick,tried,done);return}if(pick.native){var n=document.createElement("script");n.async=true;n.setAttribute("data-cfasync","false");n.src=el.getAttribute("data-ad-native");n.onerror=function(){el.__rpErr=true};el.appendChild(n);done();waitAttempt(el,function(r){settle(el,tried,r)},attemptBudget(el));return}fit(el,pick);window.atOptions={key:pick.id,format:"iframe",height:pick.h,width:pick.w,params:{}};var s=document.createElement("script");s.setAttribute("data-cfasync","false");s.src="${ADSTERRA_TAG_HOST}/22/"+pick.id;s.onerror=function(){el.__rpErr=true};el.appendChild(s);waitAttempt(el,function(r){done();settle(el,tried,r)},attemptBudget(el))}
 function pump(net){if(busy[net]||!queues[net].length)return;busy[net]=true;var job=queues[net].shift();job.el.setAttribute("data-ad-done","1");fill(job.el,job.pick,job.tried,function(){busy[net]=false;pump(net)})}
 function enqueue(el,pick,tried){if(MOBILE380&&!el.__rpDeadline)el.__rpDeadline=Date.now()+6000;queues[pick.net].push({el:el,pick:pick,tried:tried||{}});pump(pick.net)}
-function run(){if(window.Capacitor)return;var els=[].slice.call(document.querySelectorAll('.adslot[data-ad-network="adsterra"]:not([data-ad-done]),.adslot[data-ad-network="adcash"]:not([data-ad-done])'));var jobs=[];if(MOBILE380){els.forEach(function(el){if(el.getAttribute("data-ad-native"))jobs.push({el:el,pick:{net:"adsterra",native:true,w:300,h:250}})});jobs=jobs.concat(chooseMobile(els))}else{els.forEach(function(el){var p=choose(el);if(!p){el.setAttribute("data-ad-empty","1");return}if(!p.native)fit(el,p);jobs.push({el:el,pick:p})})}jobs.sort(function(a,b){return els.indexOf(a.el)-els.indexOf(b.el)});if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);var j=e.target.__rpJob;if(j)enqueue(j.el,j.pick,{})}})},{rootMargin:"600px"});jobs.forEach(function(j){j.el.__rpJob=j;if(j.el.getBoundingClientRect().top<window.innerHeight)enqueue(j.el,j.pick,{});else io.observe(j.el)})}else jobs.forEach(function(j){enqueue(j.el,j.pick,{})})}
+function run(){if(window.Capacitor)return;var els=[].slice.call(document.querySelectorAll('.adslot[data-ad-network="adsterra"]:not([data-ad-done]),.adslot[data-ad-network="adcash"]:not([data-ad-done])'));var jobs=[];if(MOBILE380){els.forEach(function(el){if(el.getAttribute("data-ad-native"))jobs.push({el:el,pick:{net:"adsterra",native:true,w:300,h:250}})});jobs=jobs.concat(chooseMobile(els))}else{function prio(el){var n=el.getAttribute("data-ad-slot-name");return n==="rail"?0:n==="rail2"?1:(n==="rail3"||n==="rail4"||n==="rail5")?3:2}els.slice().sort(function(a,b){return prio(a)-prio(b)||els.indexOf(a)-els.indexOf(b)}).forEach(function(el){var p=choose(el);if(!p){el.setAttribute("data-ad-empty","1");return}if(!p.native)fit(el,p);jobs.push({el:el,pick:p})})}jobs.sort(function(a,b){return els.indexOf(a.el)-els.indexOf(b.el)});if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);var j=e.target.__rpJob;if(j)enqueue(j.el,j.pick,{})}})},{rootMargin:"600px"});jobs.forEach(function(j){j.el.__rpJob=j;if(j.el.getBoundingClientRect().top<window.innerHeight)enqueue(j.el,j.pick,{});else io.observe(j.el)})}else jobs.forEach(function(j){enqueue(j.el,j.pick,{})})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run()})();`;
 
 // ---------------------------------------------------------------------------
@@ -408,6 +418,9 @@ export const ADCASH_SLOT_PLAN: Partial<
   feed: { sizes: ["300x250", "250x250"], reserveD: 250, reserveM: 250 },
   wide: { sizes: ["728x90", "300x250", "250x250"], reserveD: 90, reserveM: 250 },
   rail3: { sizes: ["300x250", "250x250"], reserveD: 250, reserveM: 250 },
+  // rail4 spanning strip: Adcash has no 320x50/160 zone, so its
+  // 250x250 square is the Adcash fill (Adsterra 320x50 passback).
+  rail4: { sizes: ["250x250"], reserveD: 250, reserveM: 250 },
   rail5: { sizes: ["250x250"], reserveD: 250, reserveM: 250 },
 };
 
@@ -534,7 +547,7 @@ export const AD_NETWORKS: AdNetworkConfig[] = [
   { name: "clickadu", enabled: false, configured: false,
     slots: ["railL", "rail", "mid"], sizes: ["160x600", "300x250", "468x60", "320x50"], weight: 0 },
   { name: "adcash", enabled: ADCASH_ENABLED, configured: true,
-    slots: ["side", "afterData", "mid", "listing", "side2", "rail2", "feed", "wide", "rail3", "rail5"], sizes: ["300x250", "728x90", "250x250"], weight: 25 },
+    slots: ["side", "afterData", "mid", "listing", "side2", "rail2", "feed", "wide", "rail3", "rail4", "rail5"], sizes: ["300x250", "728x90", "250x250"], weight: 25 },
   { name: "revcontent", enabled: false, configured: false,
     slots: ["bottom"], sizes: ["native"], weight: 0 },
   { name: "coinzilla", enabled: false, configured: false,
@@ -615,7 +628,11 @@ export const pickNetwork = (
 // contacted HilltopAds to stop +18 content from the panel settings
 // and ordered the notification + corner video back ON (not off
 // entirely). The second stacked card in the screenshot was Infolinks
-// (still OFF), so exactly one push card can show; each floating
+// (still OFF). Audit 2026-12-12: the __rpHtFloat mutual-exclusion
+// guard was written but never READ, so push (25s) and slider (15s)
+// both fired on one pageview; goFloat now checks it at fire time —
+// whichever floating format fires first wins, the other stays silent
+// that pageview and consumes no cap/cooldown. Each floating
 // format keeps its own 1/page cap + cooldown. Any sexual creative
 // again = flip that format off at once. VAST stays in-player only.
 // Original trial note:
@@ -667,5 +684,5 @@ export const hilltopTrialHtml = (name: HilltopTrialName): string => {
   if (!HILLTOP_TRIAL_ENABLED || !f.enabled || !f.codeUrl.startsWith("https://"))
     return "";
   const cfg = JSON.stringify({ n: name, u: f.codeUrl, p: f.maxPerPage, d: f.maxPerDay, c: f.cooldownMin, s: f.delaySec });
-  return `<script>(function(){if(window.Capacitor)return;var c=${cfg};var k="rp-ht-"+c.n;try{var st=JSON.parse(localStorage.getItem(k)||"{}");var today=new Date().toISOString().slice(0,10);if(st.day!==today)st={day:today,count:0,last:0};if(st.count>=c.d)return;if(Date.now()-st.last<c.c*60000)return;window.__rpHt=window.__rpHt||{};if((window.__rpHt[c.n]||0)>=c.p)return;function mark(){window.__rpHt[c.n]=(window.__rpHt[c.n]||0)+1;st.count++;st.last=Date.now();try{localStorage.setItem(k,JSON.stringify(st))}catch(e){}}function goFloat(){window.__rpHtFloat=c.n;var s=document.createElement("script");s.async=true;s.settings={};s.referrerPolicy="no-referrer-when-downgrade";s.src=c.u;document.body.appendChild(s);mark()}function goVast(v){mark();v.pause();var done=false;function resume(){if(done)return;done=true;var o=document.getElementById("rp-ht-vast");if(o)o.remove();v.play().catch(function(){})}fetch(c.u).then(function(r){return r.text()}).then(function(x){var doc=new DOMParser().parseFromString(x,"text/xml");var mf=doc.querySelector("MediaFile");var src=mf&&(mf.textContent||"").trim();if(!src||src.indexOf("https://")!==0){resume();return}var host=v.parentElement;if(!host){resume();return}if(getComputedStyle(host).position==="static")host.style.position="relative";var o=document.createElement("div");o.id="rp-ht-vast";o.style.cssText="position:absolute;z-index:5;background:#000;top:"+v.offsetTop+"px;left:"+v.offsetLeft+"px;width:"+v.offsetWidth+"px;height:"+v.offsetHeight+"px";var av=document.createElement("video");av.src=src;av.controls=true;av.autoplay=true;av.playsInline=true;av.style.cssText="width:100%;height:100%;display:block";var lab=document.createElement("span");lab.textContent="Ad";lab.style.cssText="position:absolute;top:6px;inset-inline-start:6px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;padding:2px 6px;border-radius:4px";var sk=document.createElement("button");sk.type="button";sk.textContent="Skip ad";sk.style.cssText="position:absolute;bottom:10px;inset-inline-end:10px;display:none;background:rgba(0,0,0,.7);color:#fff;border:1px solid #fff;border-radius:4px;padding:4px 10px;cursor:pointer";sk.onclick=resume;av.onended=resume;av.onerror=resume;setTimeout(function(){sk.style.display="block"},5000);setTimeout(resume,60000);o.appendChild(av);o.appendChild(lab);o.appendChild(sk);host.appendChild(o);av.play().catch(resume)}).catch(resume)}if(c.n==="vast"){var v=document.querySelector("video");if(v)v.addEventListener("play",function h(){v.removeEventListener("play",h);if(!v.dataset.rpHtVast){v.dataset.rpHtVast="1";goVast(v)}})}else setTimeout(goFloat,c.s*1000)}catch(e){}})();</script>`;
+  return `<script>(function(){if(window.Capacitor)return;var c=${cfg};var k="rp-ht-"+c.n;try{var st=JSON.parse(localStorage.getItem(k)||"{}");var today=new Date().toISOString().slice(0,10);if(st.day!==today)st={day:today,count:0,last:0};if(st.count>=c.d)return;if(Date.now()-st.last<c.c*60000)return;window.__rpHt=window.__rpHt||{};if((window.__rpHt[c.n]||0)>=c.p)return;function mark(){window.__rpHt[c.n]=(window.__rpHt[c.n]||0)+1;st.count++;st.last=Date.now();try{localStorage.setItem(k,JSON.stringify(st))}catch(e){}}function goFloat(){if(window.__rpHtFloat)return;window.__rpHtFloat=c.n;var s=document.createElement("script");s.async=true;s.settings={};s.referrerPolicy="no-referrer-when-downgrade";s.src=c.u;document.body.appendChild(s);mark()}function goVast(v){mark();v.pause();var done=false;function resume(){if(done)return;done=true;var o=document.getElementById("rp-ht-vast");if(o)o.remove();v.play().catch(function(){})}fetch(c.u).then(function(r){return r.text()}).then(function(x){var doc=new DOMParser().parseFromString(x,"text/xml");var mf=doc.querySelector("MediaFile");var src=mf&&(mf.textContent||"").trim();if(!src||src.indexOf("https://")!==0){resume();return}var host=v.parentElement;if(!host){resume();return}if(getComputedStyle(host).position==="static")host.style.position="relative";var o=document.createElement("div");o.id="rp-ht-vast";o.style.cssText="position:absolute;z-index:5;background:#000;top:"+v.offsetTop+"px;left:"+v.offsetLeft+"px;width:"+v.offsetWidth+"px;height:"+v.offsetHeight+"px";var av=document.createElement("video");av.src=src;av.controls=true;av.autoplay=true;av.playsInline=true;av.style.cssText="width:100%;height:100%;display:block";var lab=document.createElement("span");lab.textContent="Ad";lab.style.cssText="position:absolute;top:6px;inset-inline-start:6px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;padding:2px 6px;border-radius:4px";var sk=document.createElement("button");sk.type="button";sk.textContent="Skip ad";sk.style.cssText="position:absolute;bottom:10px;inset-inline-end:10px;display:none;background:rgba(0,0,0,.7);color:#fff;border:1px solid #fff;border-radius:4px;padding:4px 10px;cursor:pointer";sk.onclick=resume;av.onended=resume;av.onerror=resume;setTimeout(function(){sk.style.display="block"},5000);setTimeout(resume,60000);o.appendChild(av);o.appendChild(lab);o.appendChild(sk);host.appendChild(o);av.play().catch(resume)}).catch(resume)}if(c.n==="vast"){var v=document.querySelector("video");if(v)v.addEventListener("play",function h(){v.removeEventListener("play",h);if(!v.dataset.rpHtVast){v.dataset.rpHtVast="1";goVast(v)}})}else setTimeout(goFloat,c.s*1000)}catch(e){}})();</script>`;
 };
