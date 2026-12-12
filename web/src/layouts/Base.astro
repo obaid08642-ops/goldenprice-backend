@@ -16,7 +16,7 @@ import { hasCoins } from "../data/coins";
 import { hasCityPage } from "../data/cities";
 import { cstr } from "../data/city-strings";
 import { assetName } from "../lib/render";
-import { AD_SLOTS, adsSupported, hilltopTrialHtml, infolinksHtml } from "../lib/ads";
+import { AD_SLOTS, adsSupported, cointrafficHtml, hilltopTrialHtml, infolinksHtml } from "../lib/ads";
 
 interface Props {
   lang: Lang; country: Country; slug: string; title: string; description: string;
@@ -159,6 +159,8 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       tags; their zones plug into lib/ads.ts rotation once the owner sends
       banner/native codes. HilltopAds site 935893 (Mainstream). */}
   <meta name="clckd" content="60e0622655c1b0e69437a8ccbceceb6e" />
+  {/* Bitmedia ownership verification (owner code 2026-12-12). Verification only. */}
+  <meta name="bitmedia-site-verification" content="9eae2620b8e41ce01eaccd7ab35c3716" />
   <meta name="b865b8ec38dfb7d76043f18cbe11c772ce4e7660" content="b865b8ec38dfb7d76043f18cbe11c772ce4e7660" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="icon" href="/favicon.ico" sizes="any" /><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="manifest" href="/manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link rel="stylesheet" href={fontsHref} />
@@ -730,6 +732,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
     </div>
   </div>
   {!noAds && <Fragment set:html={infolinksHtml()} />}
+  {!noAds && <Fragment set:html={cointrafficHtml()} />}
   {!noAds && <Fragment set:html={hilltopTrialHtml("videoSlider")} />}
   {!noAds && <Fragment set:html={hilltopTrialHtml("inPagePush")} />}
   {!noAds && <Fragment set:html={hilltopTrialHtml("vast")} />}

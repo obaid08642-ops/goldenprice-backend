@@ -497,7 +497,7 @@ export const CLICKADU_RAILL_ZONE = "";
 // native slot (Revcontent primary when its codes arrive, Adsterra now).
 export type AdNetworkName =
   | "adsense" | "adsterra" | "infolinks" | "hilltopads" | "clickadu"
-  | "adcash" | "revcontent" | "coinzilla" | "medianet";
+  | "adcash" | "revcontent" | "coinzilla" | "medianet" | "cointraffic" | "bitmedia";
 
 export interface AdNetworkConfig {
   name: AdNetworkName;
@@ -513,6 +513,22 @@ export interface AdNetworkConfig {
 }
 
 export const MAX_NETWORKS_PER_PAGE = 3;
+
+
+// Cointraffic (owner unified code 2026-12-12; screenshot: no active
+// placements yet, manager approval pending). Unified loader in body per
+// their instruction; in-page banner placement code plugs in when the
+// manager approves placements. Kill switch below; never in Capacitor.
+export const COINTRAFFIC_ENABLED = true;
+export const COINTRAFFIC_SCRIPT_URL =
+  "https://appsha.adsgravity.io/js/script.js?wkey=KsHDFGb2sT";
+export const cointrafficHtml = (): string => {
+  if (!COINTRAFFIC_ENABLED) return "";
+  return `<script>(function(){if(window.__rpCointraffic||window.Capacitor)return;window.__rpCointraffic=1;var s=document.createElement("script");s.async=true;s.src="${COINTRAFFIC_SCRIPT_URL}";document.body.appendChild(s)})();</script>`;
+};
+// Bitmedia: ownership meta only (Base.astro + root index.astro, owner
+// code 2026-12-12) until application approval + banner codes arrive.
+export const BITMEDIA_ENABLED = false;
 
 /** HilltopAds trial master kill switch (formats + codes at file end). */
 export const HILLTOP_TRIAL_ENABLED = true;
@@ -541,6 +557,10 @@ export const AD_NETWORKS: AdNetworkConfig[] = [
     slots: ["mid", "bottom"], sizes: ["728x90", "300x250", "320x50", "native"], weight: 0 },
   { name: "medianet", enabled: false, configured: false,
     slots: ["mid", "afterData"], sizes: ["728x90", "300x250", "320x50"], weight: 0 },
+  { name: "cointraffic", enabled: COINTRAFFIC_ENABLED, configured: true,
+    slots: [], sizes: ["native"], weight: 0 },
+  { name: "bitmedia", enabled: false, configured: false,
+    slots: ["mid", "bottom"], sizes: ["728x90", "300x250", "320x50", "native"], weight: 0 },
 ];
 
 /** Rail/bottom are performance/native rotation slots: full weight there,
