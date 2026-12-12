@@ -72,6 +72,14 @@ export const AD_SLOTS = {
   rail3: "",
   rail4: "",
   rail5: "",
+  // Strip continuation (owner video 2026-12-12: end side empty for
+  // most of a long page): rail6 = Adcash 250x250 square (distinct
+  // zone, fits the 336px strip), rail7 = Adsterra 468x60 (fits only
+  // the >=1600px wide strip; loader collapses it unconsumed where
+  // the strip is 336px). Both collapse with no white box when their
+  // key/zone is already used in-content — never a duplicate key.
+  rail6: "",
+  rail7: "",
   // Second desktop ad column (inline-end, >=1440px only): Clickadu
   // 160x600 ONLY, distinct inventory. Empty zone = renders nothing at
   // all (no white box); Adsterra/Adcash must never fill it (their
@@ -243,6 +251,10 @@ export const AD_SLOT_PLAN: Record<
   rail3: { sizes: ["300x250"], reserveD: 250, reserveM: 250 },
   rail4: { sizes: ["320x50"], reserveD: 50, reserveM: 50 },
   rail5: { sizes: ["320x50"], reserveD: 50, reserveM: 50 },
+  // rail6 Adsterra plan is passback-only documentation (320x50);
+  // registry routes rail6 to Adcash 250x250 first (see ADCASH plan).
+  rail6: { sizes: ["320x50"], reserveD: 250, reserveM: 250 },
+  rail7: { sizes: ["468x60"], reserveD: 60, reserveM: 60 },
 };
 
 /** Phase 3 mobile plan (<=509px; owner screenshots 2026-12-12, breakpoint
@@ -285,6 +297,8 @@ export const MOBILE_SLOT_PLAN: Record<AdSlotName, MobileAdCandidate[]> = {
   rail3: [],
   rail4: [],
   rail5: [],
+  rail6: [],
+  rail7: [],
 };
 
 /** data-ad-mobile attribute: the slot's <=509px candidates with the
@@ -422,8 +436,8 @@ function slotName(el){return el.getAttribute("data-ad-slot-name")||""}
 function inRail(el){return !!(el.closest&&el.closest(".adrail,.adrail2"))}
 function adjacent(a,b){try{var r=document.createRange();r.setStartAfter(a);r.setEndBefore(b);var f=r.cloneContents();var junk=f.querySelectorAll(".adslot,script,style,[hidden]");for(var i=0;i<junk.length;i++)junk[i].remove();return !(f.textContent||"").trim()&&!f.querySelector("img,table,input,select,textarea,video,canvas,svg")}catch(e){return false}}
 function rank(el){var n=slotName(el);if(window.innerWidth>=1024)return n==="wide"?5:n==="bottom"?4:3;return n==="bottom"?5:n==="rail2"?1:n==="rail"?0:3}
-function prune(els){var kept=[];els.forEach(function(el){var n=slotName(el);if((n==="rail"||n==="rail3"||n==="rail4"||n==="rail5")&&window.innerWidth<1024){el.setAttribute("data-ad-empty","1");return}var prev=kept[kept.length-1];if(prev&&adjacent(prev,el)){var exempt=(slotName(prev)==="side"&&n==="side2")||(window.innerWidth>=1024&&(inRail(prev)||inRail(el)));if(!exempt){if(rank(el)>rank(prev)){prev.setAttribute("data-ad-empty","1");kept[kept.length-1]=el;return}el.setAttribute("data-ad-empty","1");return}}kept.push(el)});return kept}
-function run(){if(window.Capacitor)return;var els=prune([].slice.call(document.querySelectorAll('.adslot[data-ad-network="adsterra"]:not([data-ad-done]),.adslot[data-ad-network="adcash"]:not([data-ad-done])')));var jobs=[];if(MOBILE509){els.forEach(function(el){if(el.getAttribute("data-ad-native"))jobs.push({el:el,pick:{net:"adsterra",native:true,w:300,h:250}})});jobs=jobs.concat(chooseMobile(els))}else{function prio(el){var n=el.getAttribute("data-ad-slot-name");return n==="rail"?0:n==="rail2"?1:(n==="rail3"||n==="rail4"||n==="rail5")?3:2}els.slice().sort(function(a,b){return prio(a)-prio(b)||els.indexOf(a)-els.indexOf(b)}).forEach(function(el){var p=choose(el);if(!p){el.setAttribute("data-ad-empty","1");return}if(!p.native)fit(el,p);jobs.push({el:el,pick:p})})}jobs.sort(function(a,b){return els.indexOf(a.el)-els.indexOf(b.el)});if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);var j=e.target.__rpJob;if(j)enqueue(j.el,j.pick,{})}})},{rootMargin:"600px"});jobs.forEach(function(j){j.el.__rpJob=j;if(j.el.getBoundingClientRect().top<window.innerHeight)enqueue(j.el,j.pick,{});else io.observe(j.el)})}else jobs.forEach(function(j){enqueue(j.el,j.pick,{})})}
+function prune(els){var kept=[];els.forEach(function(el){var n=slotName(el);if((n==="rail"||n==="rail3"||n==="rail4"||n==="rail5"||n==="rail6"||n==="rail7")&&window.innerWidth<1024){el.setAttribute("data-ad-empty","1");return}var prev=kept[kept.length-1];if(prev&&adjacent(prev,el)){var exempt=(slotName(prev)==="side"&&n==="side2")||(window.innerWidth>=1024&&(inRail(prev)||inRail(el)));if(!exempt){if(rank(el)>rank(prev)){prev.setAttribute("data-ad-empty","1");kept[kept.length-1]=el;return}el.setAttribute("data-ad-empty","1");return}}kept.push(el)});return kept}
+function run(){if(window.Capacitor)return;var els=prune([].slice.call(document.querySelectorAll('.adslot[data-ad-network="adsterra"]:not([data-ad-done]),.adslot[data-ad-network="adcash"]:not([data-ad-done])')));var jobs=[];if(MOBILE509){els.forEach(function(el){if(el.getAttribute("data-ad-native"))jobs.push({el:el,pick:{net:"adsterra",native:true,w:300,h:250}})});jobs=jobs.concat(chooseMobile(els))}else{function prio(el){var n=el.getAttribute("data-ad-slot-name");return n==="rail"?0:n==="rail2"?1:(n==="rail3"||n==="rail4"||n==="rail5"||n==="rail6"||n==="rail7")?3:2}els.slice().sort(function(a,b){return prio(a)-prio(b)||els.indexOf(a)-els.indexOf(b)}).forEach(function(el){var p=choose(el);if(!p){el.setAttribute("data-ad-empty","1");return}if(!p.native)fit(el,p);jobs.push({el:el,pick:p})})}jobs.sort(function(a,b){return els.indexOf(a.el)-els.indexOf(b.el)});if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);var j=e.target.__rpJob;if(j)enqueue(j.el,j.pick,{})}})},{rootMargin:"600px"});jobs.forEach(function(j){j.el.__rpJob=j;if(j.el.getBoundingClientRect().top<window.innerHeight)enqueue(j.el,j.pick,{});else io.observe(j.el)})}else jobs.forEach(function(j){enqueue(j.el,j.pick,{})})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run()})();`;
 
 // ---------------------------------------------------------------------------
@@ -477,6 +491,8 @@ export const ADCASH_SLOT_PLAN: Partial<
   // 250x250 square is the Adcash fill (Adsterra 320x50 passback).
   rail4: { sizes: ["250x250"], reserveD: 250, reserveM: 250 },
   rail5: { sizes: ["250x250"], reserveD: 250, reserveM: 250 },
+  rail6: { sizes: ["250x250"], reserveD: 250, reserveM: 250 },
+  rail7: { sizes: ["300x250", "250x250"], reserveD: 250, reserveM: 250 },
 };
 
 /** Markup for one Adcash slot; the shared loader (AD_LOADER_JS) loads
@@ -587,6 +603,19 @@ export const MAX_NETWORKS_PER_PAGE = 3;
 // placements yet, manager approval pending). Unified loader in body per
 // their instruction; in-page banner placement code plugs in when the
 // manager approves placements. Kill switch below; never in Capacitor.
+// Pop-under verification 2026-12-12 (owner: verify before killing):
+// live browser check saw ONE click-triggered pop-under tab (EatCells)
+// on the English gold page while this unified script was the only
+// unapproved-format loader on the page (Hilltop zones are the owner
+// in-page-push/video-slider/VAST codes, Monetag is In-Page Push zone
+// only, Adsterra/Adcash are banner/native zones). Cointraffic's own
+// format list includes pop-under desktop/mobile and its unified code
+// serves most formats from one tag; no placement was approved and no
+// written format lock (pop-under OFF) exists, so the specific
+// creative cannot be proven to a network, but this is the only
+// loader that could serve it. It therefore stays OFF until the
+// manager approves placements AND confirms pop-under disabled in
+// writing — then flip true. Guard enforces this.
 export const COINTRAFFIC_ENABLED = false; // pop-under kill 2026-12-12: unified script, no approved placement/format proof
 export const COINTRAFFIC_SCRIPT_URL =
   "https://appsha.adsgravity.io/js/script.js?wkey=KsHDFGb2sT";
@@ -611,7 +640,7 @@ export const AD_NETWORKS: AdNetworkConfig[] = [
   { name: "adsense", enabled: true, configured: true,
     slots: ["side", "afterData", "mid", "listing", "side2", "feed", "wide"], sizes: ["responsive"], weight: 100 },
   { name: "adsterra", enabled: ADSTERRA_ENABLED, configured: true,
-    slots: ["side", "rail", "afterData", "mid", "listing", "bottom", "side2", "rail2", "feed", "wide", "rail3", "rail4", "rail5"],
+    slots: ["side", "rail", "afterData", "mid", "listing", "bottom", "side2", "rail2", "feed", "wide", "rail3", "rail4", "rail5", "rail7"],
     sizes: ["160x300", "160x600", "300x250", "320x50", "468x60", "728x90", "native"], weight: 25 },
   // Awaiting owner codes — config-only plug-in points, never invented ids.
   // (Adcash plugged in 2026-12-11 from owner zone screenshots, below.)
@@ -624,7 +653,7 @@ export const AD_NETWORKS: AdNetworkConfig[] = [
   { name: "clickadu", enabled: false, configured: false,
     slots: ["railL", "rail", "mid"], sizes: ["160x600", "300x250", "468x60", "320x50"], weight: 0 },
   { name: "adcash", enabled: ADCASH_ENABLED, configured: true,
-    slots: ["side", "afterData", "mid", "listing", "side2", "rail2", "feed", "wide", "rail3", "rail4", "rail5"], sizes: ["300x250", "728x90", "250x250"], weight: 25 },
+    slots: ["side", "afterData", "mid", "listing", "side2", "rail2", "feed", "wide", "rail3", "rail4", "rail5", "rail6", "rail7"], sizes: ["300x250", "728x90", "250x250"], weight: 25 },
   { name: "revcontent", enabled: false, configured: false,
     slots: ["bottom"], sizes: ["native"], weight: 0 },
   { name: "coinzilla", enabled: false, configured: false,
@@ -645,7 +674,7 @@ export const AD_NETWORKS: AdNetworkConfig[] = [
 /** Rail/bottom are performance/native rotation slots: full weight there,
     passback share elsewhere (see registry comment). */
 const slotWeight = (net: AdNetworkConfig, slot: AdSlotName): number =>
-  net.name === "adsterra" && (slot === "rail" || slot === "rail2" || slot === "rail3" || slot === "rail4" || slot === "rail5" || slot === "bottom")
+  net.name === "adsterra" && (slot === "rail" || slot === "rail2" || slot === "rail3" || slot === "rail4" || slot === "rail5" || slot === "rail6" || slot === "rail7" || slot === "bottom")
     ? 100
     : net.weight;
 
