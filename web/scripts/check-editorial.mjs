@@ -2,8 +2,10 @@
 // (plan ADSENSE-LOWVALUE-PLAN-AR.md, items A1/A2/A3/A5): the computed
 // analytical brief on /news/, the per-page analysis block in the asset
 // template, the «كيف حُسب هذا الرقم؟» methodology line, and the editorial
-// pieces inside forecast/currencies/crypto, and the second batch inside
-// compare/my-gold/coins/costs/partners, must not silently disappear in a
+// pieces inside forecast/currencies/crypto, the second batch inside
+// compare/my-gold/coins/costs/partners, the third inside
+// developers/widget/status/cities/tail-list, and the fourth inside the
+// rates/calculators/compare/markets views and the single-city page, must not silently disappear in a
 // later template edit, and the news page must never render an empty-state
 // ("unavailable") section again. Presence checks only — copy quality stays
 // a human review matter. Usage: node scripts/check-editorial.mjs [repoRoot]
@@ -54,6 +56,29 @@ const checks = [
   ["web/src/pages/[lang]/partners.astro",
     ["partnerParas", "partnerHead", "قاعدة بيانات رادار الأسعار", "methodology/"],
     []],
+  // Editorial batch 3 (developers/widget/status/cities index/tail list).
+  ["web/src/pages/[lang]/developers.astro",
+    ["devParas", "devHead", "قاعدة بيانات رادار الأسعار", "methodology/"],
+    []],
+  ["web/src/pages/[lang]/widget.astro",
+    ["widParas", "widHead", "قاعدة بيانات رادار الأسعار", "methodology/"],
+    []],
+  ["web/src/pages/[lang]/status.astro",
+    ["stParas", "stHead", "قاعدة بيانات رادار الأسعار", "methodology/"],
+    []],
+  ["web/src/pages/[lang]/[country]/cities/index.astro",
+    ["ciParas", "ciHead", "قاعدة بيانات رادار الأسعار", "methodology/"],
+    []],
+  ["web/src/pages/[lang]/p/index.astro",
+    ["pParas", "pHead", "قاعدة بيانات رادار الأسعار", "methodology/"],
+    []],
+  // Editorial batch 4 (rates/calculators/compare/markets views + city page).
+  ["web/src/components/AssetPage.astro",
+    ["ratesParas", "calcParas", "cmpViewParas", "mktParas", "ed4Paras", "قاعدة بيانات رادار الأسعار"],
+    []],
+  ["web/src/pages/[lang]/[country]/cities/[city].astro",
+    ["cityParas", "cityHead", "قاعدة بيانات رادار الأسعار", "methodology/"],
+    []],
   // Tools/API surfaced in primary navigation (plan A4).
   ["web/src/layouts/Base.astro",
     ["news/", "developers/", "my-gold/"],
@@ -72,4 +97,4 @@ for (const [rel, must, mustNot] of checks) {
   }
 }
 if (failures) { console.error(`check-editorial: ${failures} failure(s)`); process.exit(1); }
-console.log("check-editorial: OK (brief, per-page analysis, how-calculated line and both editorial batches present; no news empty state)");
+console.log("check-editorial: OK (brief, per-page analysis, how-calculated line and all four editorial batches present; no news empty state)");
