@@ -21,7 +21,7 @@ import { API, getData } from "../lib/api";
 import { CATALOG } from "../../../catalog.js";
 import { assetSource } from "../../../data-sources.js";
 import { iconHtml } from "../lib/icons";
-import { url, assetHref, isPrimary, pageExists } from "../lib/paths";
+import { url, assetHref, isPrimary, pageExists, sourceDbName } from "../lib/paths";
 import { allCurrencies, assetName, hasPrice, local, renderBars, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderLocalGram, renderMakingCalc, renderBeforeYouBuy, renderMetalBoard, renderDisclosure, renderAdminNotice, renderSide, renderStats, renderContent, renderTicker, renderHomeCats, renderUsed, renderWeights, statusChipHtml, unitLabel, type Ctx, renderBrief, fuelTierNote } from "../lib/render";
 
 interface Props { lang: Lang; country: Country; view: "asset" | "home" | "markets" | "rates" | "calc" | "compare"; asset?: Asset | null; tail?: boolean }
@@ -278,7 +278,7 @@ const idxLocal = idxUsd != null && data.rates[country.cur] ? idxUsd * data.rates
 // never an upstream provider. The dict source_note template supplies the
 // localised "Source:" prefix in all 97 languages; {s} is this phrase.
 const srcInfo = view === "asset" ? assetSource((CATALOG as any[]).find((x) => x.sym === a.sym)!) : null;
-const sourceName = lang === "ar" ? "قاعدة بيانات رادار الأسعار" : "Radar Price database";
+const sourceName = sourceDbName(lang);
 const dataDate = data.updated ? new Date(data.updated).toISOString() : null;
 const jsonld: unknown[] = [
   { "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: lang, url: site + pagePath, ...(dataDate ? { dateModified: dataDate } : {}) },

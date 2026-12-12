@@ -409,9 +409,9 @@ if (existsSync(new URL("src/pages/[lang]/data-deletion.astro", root)) &&
 if (existsSync(new URL("src/layouts/Base.astro", root))) {
   const base = read("src/layouts/Base.astro");
   for (const marker of ['{!noAds && <Fragment set:html={infolinksHtml()} />}',
-      '{!noAds && <Fragment set:html={hilltopTrialHtml("videoSlider")} />}',
-      '{!noAds && <Fragment set:html={hilltopTrialHtml("inPagePush")} />}',
-      '{!noAds && <Fragment set:html={hilltopTrialHtml("vast")} />}',
+      '{!noAds && <Fragment set:html={hilltopTrialHtml("videoSlider", lang)} />}',
+      '{!noAds && <Fragment set:html={hilltopTrialHtml("inPagePush", lang)} />}',
+      '{!noAds && <Fragment set:html={hilltopTrialHtml("vast", lang)} />}',
       '{!noAds && <Fragment set:html={monetagHtml("inPagePush")} />}',
       "{!noAds && adsSupported(lang)"])
     if (!base.includes(marker)) bad(`Base.astro lost noAds gate ${marker}`);
