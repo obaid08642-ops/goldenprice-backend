@@ -104,11 +104,41 @@ export const ADSENSE_LANGS = new Set([
 export const adsSupported = (lang: string | null | undefined): boolean =>
   !!lang && ADSENSE_LANGS.has(lang.toLowerCase());
 
-/** Visible + accessible ad label. Arabic pages get the Arabic word; every
-    other language keeps the plain English label (the aria-label has always
-    been English). No dictionary keys: this must never wait on 97 locales. */
+/** Visible + accessible ad label. Major-language map (2026-12-12
+    translation audit): the dictionaries carry no ad-label vocabulary to
+    derive all 97 from, so languages not listed here fall back to the
+    English label, declared, until the full retranslation batch supplies
+    dict keys. Same map drives the VAST "Ad" / "Skip ad" labels. */
+const AD_LABELS: Record<string, [string, string]> = {
+  ar: ["إعلان", "تخطي الإعلان"], es: ["Publicidad", "Saltar anuncio"],
+  fr: ["Publicité", "Passer l'annonce"], de: ["Werbung", "Anzeige überspringen"],
+  pt: ["Publicidade", "Pular anúncio"], ru: ["Реклама", "Пропустить рекламу"],
+  tr: ["Reklam", "Reklamı atla"], hi: ["विज्ञापन", "विज्ञापन छोड़ें"],
+  ur: ["اشتہار", "اشتہار چھوڑیں"], id: ["Iklan", "Lewati iklan"],
+  it: ["Pubblicità", "Salta annuncio"], nl: ["Advertentie", "Advertentie overslaan"],
+  pl: ["Reklama", "Pomiń reklamę"], uk: ["Реклама", "Пропустити рекламу"],
+  ja: ["広告", "広告をスキップ"], ko: ["광고", "광고 건너뛰기"],
+  zh: ["广告", "跳过广告"], "zh-tw": ["廣告", "略過廣告"],
+  vi: ["Quảng cáo", "Bỏ qua quảng cáo"], th: ["โฆษณา", "ข้ามโฆษณา"],
+  ms: ["Iklan", "Langkau iklan"], fa: ["تبلیغات", "رد کردن تبلیغ"],
+  he: ["פרסומת", "דלג על הפרסומת"], el: ["Διαφήμιση", "Παράλειψη διαφήμισης"],
+  cs: ["Reklama", "Přeskočit reklamu"], da: ["Annonce", "Spring annonce over"],
+  sv: ["Annons", "Hoppa över annons"], no: ["Annonse", "Hopp over annonse"],
+  fi: ["Mainos", "Ohita mainos"], ro: ["Publicitate", "Omite reclama"],
+  hu: ["Hirdetés", "Hirdetés kihagyása"], bg: ["Реклама", "Пропусни рекламата"],
+  hr: ["Oglas", "Preskoči oglas"], sk: ["Reklama", "Preskočiť reklamu"],
+  sr: ["Oglas", "Preskoči oglas"], bn: ["বিজ্ঞাপন", "বিজ্ঞাপন এড়িয়ে যান"],
+  ta: ["விளம்பரம்", "விளம்பரத்தைத் தவிர்"], te: ["ప్రకటన", "ప్రకటనను దాటవేయండి"],
+  ml: ["പരസ്യം", "പരസ്യം ഒഴിവാക്കുക"], mr: ["जाहिरात", "जाहिरात वगळा"],
+  gu: ["જાહેરાત", "જાહેરાત છોડો"], pa: ["ਇਸ਼ਤਿਹਾਰ", "ਇਸ਼ਤਿਹਾਰ ਛੱਡੋ"],
+  kn: ["ಜಾಹೀರಾತು", "ಜಾಹೀರಾತನ್ನು ಬಿಟ್ಟುಬಿಡಿ"], sw: ["Tangazo", "Ruka tangazo"],
+  az: ["Reklam", "Reklamı keç"], uz: ["Reklama", "Reklamani o'tkazib yuborish"],
+  kk: ["Жарнама", "Жарнаманы өткізіп жіберу"], fil: ["Ad", "Laktawan ang ad"],
+};
 export const adLabel = (lang?: string | null): string =>
-  lang?.toLowerCase() === "ar" ? "إعلان" : "Advertisement";
+  AD_LABELS[lang?.toLowerCase() ?? ""]?.[0] ?? "Advertisement";
+export const adSkipLabel = (lang?: string | null): string =>
+  AD_LABELS[lang?.toLowerCase() ?? ""]?.[1] ?? "Skip ad";
 
 /** The exact markup AdSlot.astro renders, for string-built tables and rows
     (lib/render.ts, scripts/live.ts) that cannot mount the Astro component.
@@ -735,12 +765,12 @@ export type HilltopTrialName = keyof typeof HILLTOP_TRIAL;
     plays its media file in an overlay sized exactly to our <video>
     element (skippable after 5s), then resumes the daily video; any
     failure resumes content silently. Never in the Capacitor shell. */
-export const hilltopTrialHtml = (name: HilltopTrialName): string => {
+export const hilltopTrialHtml = (name: HilltopTrialName, lang?: string | null): string => {
   const f = HILLTOP_TRIAL[name];
   if (!HILLTOP_TRIAL_ENABLED || !f.enabled || !f.codeUrl.startsWith("https://"))
     return "";
-  const cfg = JSON.stringify({ n: name, u: f.codeUrl, p: f.maxPerPage, d: f.maxPerDay, c: f.cooldownMin, s: f.delaySec });
-  return `<script>(function(){if(window.Capacitor)return;var c=${cfg};var k="rp-ht-"+c.n;try{var st=JSON.parse(localStorage.getItem(k)||"{}");var today=new Date().toISOString().slice(0,10);if(st.day!==today)st={day:today,count:0,last:0};if(st.count>=c.d)return;if(Date.now()-st.last<c.c*60000)return;window.__rpHt=window.__rpHt||{};if((window.__rpHt[c.n]||0)>=c.p)return;function mark(){window.__rpHt[c.n]=(window.__rpHt[c.n]||0)+1;st.count++;st.last=Date.now();try{localStorage.setItem(k,JSON.stringify(st))}catch(e){}}function goFloat(){if(window.__rpFloat||window.__rpHtFloat)return;window.__rpFloat=c.n;window.__rpHtFloat=c.n;var s=document.createElement("script");s.async=true;s.settings={};s.referrerPolicy="no-referrer-when-downgrade";s.src=c.u;document.body.appendChild(s);mark()}function goVast(v){mark();v.pause();var done=false;function resume(){if(done)return;done=true;var o=document.getElementById("rp-ht-vast");if(o)o.remove();v.play().catch(function(){})}fetch(c.u).then(function(r){return r.text()}).then(function(x){var doc=new DOMParser().parseFromString(x,"text/xml");var mf=doc.querySelector("MediaFile");var src=mf&&(mf.textContent||"").trim();if(!src||src.indexOf("https://")!==0){resume();return}var host=v.parentElement;if(!host){resume();return}if(getComputedStyle(host).position==="static")host.style.position="relative";var o=document.createElement("div");o.id="rp-ht-vast";o.style.cssText="position:absolute;z-index:5;background:#000;top:"+v.offsetTop+"px;left:"+v.offsetLeft+"px;width:"+v.offsetWidth+"px;height:"+v.offsetHeight+"px";var av=document.createElement("video");av.src=src;av.controls=true;av.autoplay=true;av.playsInline=true;av.style.cssText="width:100%;height:100%;display:block";var lab=document.createElement("span");lab.textContent=document.documentElement.lang==="ar"?"إعلان":"Ad";lab.style.cssText="position:absolute;top:6px;inset-inline-start:6px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;padding:2px 6px;border-radius:4px";var sk=document.createElement("button");sk.type="button";sk.textContent=document.documentElement.lang==="ar"?"تخطي الإعلان":"Skip ad";sk.style.cssText="position:absolute;bottom:10px;inset-inline-end:10px;display:none;background:rgba(0,0,0,.7);color:#fff;border:1px solid #fff;border-radius:4px;padding:4px 10px;cursor:pointer";sk.onclick=resume;av.onended=resume;av.onerror=resume;setTimeout(function(){sk.style.display="block"},5000);setTimeout(resume,60000);o.appendChild(av);o.appendChild(lab);o.appendChild(sk);host.appendChild(o);av.play().catch(resume)}).catch(resume)}if(c.n==="vast"){var v=document.querySelector("video");if(v)v.addEventListener("play",function h(){v.removeEventListener("play",h);if(!v.dataset.rpHtVast){v.dataset.rpHtVast="1";goVast(v)}})}else setTimeout(goFloat,c.s*1000)}catch(e){}})();</script>`;
+  const cfg = JSON.stringify({ n: name, u: f.codeUrl, p: f.maxPerPage, d: f.maxPerDay, c: f.cooldownMin, s: f.delaySec, al: adLabel(lang), sk: adSkipLabel(lang) });
+  return `<script>(function(){if(window.Capacitor)return;var c=${cfg};var k="rp-ht-"+c.n;try{var st=JSON.parse(localStorage.getItem(k)||"{}");var today=new Date().toISOString().slice(0,10);if(st.day!==today)st={day:today,count:0,last:0};if(st.count>=c.d)return;if(Date.now()-st.last<c.c*60000)return;window.__rpHt=window.__rpHt||{};if((window.__rpHt[c.n]||0)>=c.p)return;function mark(){window.__rpHt[c.n]=(window.__rpHt[c.n]||0)+1;st.count++;st.last=Date.now();try{localStorage.setItem(k,JSON.stringify(st))}catch(e){}}function goFloat(){if(window.__rpFloat||window.__rpHtFloat)return;window.__rpFloat=c.n;window.__rpHtFloat=c.n;var s=document.createElement("script");s.async=true;s.settings={};s.referrerPolicy="no-referrer-when-downgrade";s.src=c.u;document.body.appendChild(s);mark()}function goVast(v){mark();v.pause();var done=false;function resume(){if(done)return;done=true;var o=document.getElementById("rp-ht-vast");if(o)o.remove();v.play().catch(function(){})}fetch(c.u).then(function(r){return r.text()}).then(function(x){var doc=new DOMParser().parseFromString(x,"text/xml");var mf=doc.querySelector("MediaFile");var src=mf&&(mf.textContent||"").trim();if(!src||src.indexOf("https://")!==0){resume();return}var host=v.parentElement;if(!host){resume();return}if(getComputedStyle(host).position==="static")host.style.position="relative";var o=document.createElement("div");o.id="rp-ht-vast";o.style.cssText="position:absolute;z-index:5;background:#000;top:"+v.offsetTop+"px;left:"+v.offsetLeft+"px;width:"+v.offsetWidth+"px;height:"+v.offsetHeight+"px";var av=document.createElement("video");av.src=src;av.controls=true;av.autoplay=true;av.playsInline=true;av.style.cssText="width:100%;height:100%;display:block";var lab=document.createElement("span");lab.textContent=c.al||"Ad";lab.style.cssText="position:absolute;top:6px;inset-inline-start:6px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;padding:2px 6px;border-radius:4px";var sk=document.createElement("button");sk.type="button";sk.textContent=c.sk||"Skip ad";sk.style.cssText="position:absolute;bottom:10px;inset-inline-end:10px;display:none;background:rgba(0,0,0,.7);color:#fff;border:1px solid #fff;border-radius:4px;padding:4px 10px;cursor:pointer";sk.onclick=resume;av.onended=resume;av.onerror=resume;setTimeout(function(){sk.style.display="block"},5000);setTimeout(resume,60000);o.appendChild(av);o.appendChild(lab);o.appendChild(sk);host.appendChild(o);av.play().catch(resume)}).catch(resume)}if(c.n==="vast"){var v=document.querySelector("video");if(v)v.addEventListener("play",function h(){v.removeEventListener("play",h);if(!v.dataset.rpHtVast){v.dataset.rpHtVast="1";goVast(v)}})}else setTimeout(goFloat,c.s*1000)}catch(e){}})();</script>`;
 };
 
 // Monetag — owner zone created 2026-12-12 (code text):
