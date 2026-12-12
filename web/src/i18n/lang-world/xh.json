@@ -170,7 +170,7 @@
     "est_median_used": "Isiseko soqikelelo sehlabathi: isaphulelo segolide esetyenzisiweyo esiphakathi {p}%.",
     "est_size_note": "Ubungakanani obungenapremium iphandiweyo (isiqingatha seounce, itola) bubonisa ixabiso lokunyibilika kuphela.",
     "rates_title": "Amazinga okutshintshiselana achasene ne{cur}",
-    "rates_sub": "Amazinga aphakathi emarike — ngamanye amaxesha anokulibaziseka",
+    "rates_sub": "Amaxabiso esalathiso (indawo ephakathi yokuthenga nokuthengisa) — ngamanye amaxesha angalibaziseka",
     "rates_desc": "Amazinga aphilayo okutshintshiselana eemali eziphambili zehlabathi achasene ne{cur}, kunye nesiguquli semali.",
     "curr_title": "Amazinga okutshintshiselana aphilayo — Zonke iimali eziyi-166 ngokuchasene neUSD",
     "curr_desc": "Amazinga okutshintshiselana aphilayo azo zonke iimali eziyi-166 ngokuchasene nedola yaseMelika, kunye nesiguquli semali.",
@@ -414,7 +414,7 @@
     "dv_scope_starter": "Iintsimbi ezixabisekileyo, ikripto, amandla kunye neemali",
     "dv_scope_local": "Zonke ii-asethi + amaxabiso asekuhlaleni ngokwelizwe",
     "dv_scope_all": "Zonke ii-asethi",
-    "dv_plans_note": "Amaxabiso yiUSD ngenyanga kwaye angatshintsha. Izitshixo zasimahla zifuna ukuvunywa; izitshixo ezihlawulwayo ziyasebenza ngokuzenzekelayo emva kokuba intlawulo iqinisekisiwe. I-Enterprise okanye imida ephezulu: Credits: price=1, rates=2, chart=10, overview=25; daily = burst cap.",
+    "dv_plans_note": "Amaxabiso yi-USD ngenyanga kwaye angatshintsha. Imida yi-credits, hayi izicelo ezikrwada: ixabiso elinye libiza i-1 credit, amaxabiso otshintshiselwano 2, itshathi/imbali 10, isishwankathelo esipheleleyo 25, iisimboli 5 kunye neseti yedatha yasekhaya 10. Inani lemihla ngemihla ngumda wemihla ngemihla; umda wenyanga ngumda oqhubekayo. I-bandwidth ngumda we-fair-use kwii-byte zeempendulo ezithunyelwe ngokwenene (iimpendulo zicinezelwe nge-gzip). Izitshixo zasimahla zifuna imvume; izitshixo ezihlawulwayo zivulwa ngokuzenzekelayo emva kokuba intlawulo iqinisekisiwe. Izitshixo ezihlawulwayo ezivunyiweyo ngaphambi kokuba ileli ye-credits iqale ukusebenza zigcina ukubala kwazo kwangaphambili de kube kukuhlaziywa kwazo kokuqala — akukho mntu wehlisiweyo. Akukho sicwangciso sodwa esinika amalungelo okusetyenziswa kwezorhwebo okanye ukusasazwa kwakhona. Kwishishini elikhulu okanye imida ephezulu:",
     "dv_app_note": "Iiplani ezihlawulwayo azithengiswa ngaphakathi kwi-app. Ukuze ubhalise okanye uhlaziye, vula iphepha labaphuhlisi kwiwebhusayithi yethu — iplani yakho kunye nesitshixo se-API ziyafana kanye apho.",
     "dv_app_btn": "Vula iwebhusayithi",
     "dv_contact_us": "qhagamshelana nathi",
@@ -451,7 +451,7 @@
     "dv_ep_rates": "Amazinga eemali eziyi166 achasene neUSD",
     "dv_ep_symbols": "Yonke isimboli kwaye nokuba isitshixo sakho siyayigubungela",
     "dv_ep_usage": "Iplani yakho, isikophu kunye nokusetyenziswa kwanamhlanje",
-    "dv_headers_note": "Iiheader kwimpendulo nganye: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Ngaphezu komda ufumana iHTTP 429. Nceda ugcine iimpendulo kwaye unike udumo kwisayithi.",
+    "dv_headers_note": "Iintloko kuyo yonke impendulo: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Ukuba udlula umda ufumana i-HTTP 429. Nceda ugcine iimpendulo kwi-cache kwaye ukhankanye isayithi.",
     "dv_supported": "Ii-asethi ezixhasiweyo",
     "dv_faq_title": "Imibuzo ebuzwa rhoqo",
     "dv_cat_precious": "Iintsimbi ezixabisekileyo (igolide, isilivere, iplatinam, ipalladium)",
@@ -471,7 +471,7 @@
     "dv_k_index": "izalathiso",
     "dv_k_forex": "izibini zeemali",
     "dv_faq1_q": "Ngaba i-API yamaxabiso isimahla ngokwenene?",
-    "dv_faq1_a": "Ewe. Iplani yeSimahla igubungela yonke i-asethi esiyilandelayo — kubandakanya iimpahla ezinomsila omde uninzi lwee-API zamaxabiso ezingazithwali kwaphela — ngezicelo eziyi10,500 ngenyanga. Izitshixo zasimahla zivunywa ngesandla, ngokuqhelekileyo kwisithuba sosuku, kwaye sikucela ukuba unike udumo kwisayithi.",
+    "dv_faq1_a": "Ewe. Isicwangciso se-Free sigubungela yonke i-asethi esiyilandelayo — kuquka iimpahla ze-long-tail ezingekhoyo kwii-API zamaxabiso ezininzi — nge-10,500 credits ngenyanga (1,050 credits/ngosuku, umda wemihla ngemihla, 110 credits/ngomzuzu, 100 MB/ngenyanga i-bandwidth ye-fair-use). Ukubiza ixabiso elinye kubiza i-1 credit, amaxabiso otshintshiselwano 2, itshathi 10 kunye nesishwankathelo esipheleleyo 25. Izitshixo zasimahla zivunywa ngesandla, ngokuqhelekileyo phakathi kosuku olunye, kwaye sicela ukuba ukhankanye isayithi.",
     "dv_faq2_q": "Idata itsha kangakanani?",
     "dv_faq2_a": "I-Bitcoin ne-Ethereum zihlaziywa rhoqo ngemizuzwana eli-15. Kwigolide, isilivere nezinye iimali ze-crypto, amaphepha avuliweyo ahlola ixabiso lamva nje rhoqo ngemizuzwana engama-30. Amanye amaxabiso ahlaziywa rhoqo xa iimarike zawo zivuliwe kwaye ngamanye amaxesha anokulibaziseka. Akukho sicwangciso sinika idatha ye-tick-by-tick okanye ubudala bedatha obukhulu obuqinisekisiweyo. Impendulo nganye inexesha lokuhlaziya.",
     "dv_faq3_q": "Zeziphi ii-asethi ezigutyungelweyo?",
@@ -705,11 +705,11 @@
       "{site} — Iirekhodi zamaxabiso ezingama-323 — izinto ezili-157 kunye neemali ezili-166 ngokuchasene nedola yaseMelika — kumazwe ali-215 nakwiilwimi ezingama-97 (ezili-49 ku-radarprice.org nezinye ezili-48 ku-world.radarprice.org), namaxabiso endawo aqinisekisiweyo ne-API yasimahla.",
       "Amaxabiso avela kwidatha yemarike yoluntu. Amaphepha avuliweyo ahlola ixabiso lamva nje rhoqo ngemizuzwana engama-30 kwiimarike ezikhawulezayo (igolide, isilivere, amandla, iimali ze-crypto); amanye amaxabiso ngamanye amaxesha anokulibaziseka. Amanye amaxabiso ahlaziywa kumaphepha oluntu okanye ngesandla abonise umhla.",
       "Uqikelelo lokuthengisa lwasekhaya longeza iirhafu eziqhelekileyo, iintlawulo zokwenza kunye neepremium zabathengisi kwixabiso lehlabathi, kunye nemithombo kunye nomhla obonisiweyo. Luqikelelo, ayilo maxabiso aqinisekileyo.",
-      "Sikwabonelela ngezibali zexabiso legolide, izakat, inzuzo kunye neeyunithi, isiguquli semali kunye nezilumkiso zamaxabiso."
+      "Sikwanika kwakhona ii-calculator zexabiso legolide, zakat, inzuzo kunye neeyunithi, isiguquli semali kunye nezilumkiso zamaxabiso. I-Radar Price yinkonzo ezimeleyo yolwazi lwamaxabiso: injongo yayo kukubonisa amaxabiso ehlabathi ngolwimi lwakho nemali yakho, kunye nophando lwasekhaya loqobo — oko abathengisi, imibutho kunye nemithombo esemthethweni kumazwe angama-198 bakubiza ngokwenene, kupapashwe kunye nomthombo kunye nomhla. Sipapasha idatha, hayi uqikelelo njengeenyani; iimpazamo eziqinisekisiweyo ezixelwe ku-support@radarprice.org ziyalungiswa, kwaye iphepha lendlela lichaza ukuba inani ngalinye lenziwa njani."
     ],
     "privacy": [
       "IRadar Price ibonelelwa yiRadar Price. Isayithi ayinazo iiakhawunti okanye ukungena. Ukuba usebenzisa ifomu yoqhagamshelwano, useta isilumkiso sexabiso okanye ucela isitshixo se-API, sigcina iinkcukacha osinika zona (ezifana nedilesi ye-imeyile yakho) kuphela ukuze siqhube elo nkonzo. Ukhetho lwakho lolwimi, ilizwe kunye nomxholo lugcinwa kwibrowser yakho.",
-      "Iintengiso, xa zivunyelwe, zinikezelwa yiGoogle AdSense, enokusebenzisa iikhukhi ukubonisa iintengiso ezifanelekileyo. Ungayilawula oku kwisethingi zentengiso zeGoogle zakho.",
+      "Iintengiso, xa zivuliwe, zinikezelwa yiGoogle AdSense, enokusebenzisa ii-cookies ukubonisa iintengiso ezifanelekileyo. Ungakulawula oku kwizicwangciso zakho zeentengiso zeGoogle. Abathengisi beqela lesithathu, kuquka uGoogle, basebenzisa ii-cookies ukunikezela iintengiso ngokusekelwe kutyelelo lwakho lwangaphambili kule sayithi okanye kwezinye iisayithi, kwaye ii-cookies zeentengiso zikaGoogle zenza iintengiso ezizezakho zibekho. Ukunikezelwa kweentengiso kunokuqokelela idilesi yakho ye-IP, uhlobo lwesixhobo nesikhangeli kunye ne-URL yephepha, kwaye kunokusebenzisa ii-web beacons okanye ii-pixels. Ungaphuma kwintengiso eyeyakho kwi-Google Ads Settings (adssettings.google.com) okanye ku-aboutads.info. Lo mgaqo-nkqubo usetyenziswa yiRadar Price, uhlaziywe okokugqibela nge-11 Disemba 2026; qhagamshelana no-support@radarprice.org.",
       "Sibala utyelelo ngesibali sethu seqela lokuqala. Ekujongweni kwephepha ngalinye sigcina kuphela indlela yephepha, igama lesayithi ekuthumele kuso, ilizwe, uhlobo lwesixhobo kunye nolwimi. Esi sibali asoze sigcine iidilesi zeIP, iikhukhi okanye nantoni na ekuchazayo, kwaye la manani asetyenziswa kuphela ngokudibeneyo ukuphucula isayithi.",
       "Sisebenzisa iGoogle Analytics ukuze siqonde, ngokudibeneyo, ukuba iindwendwe ziyisebenzisa njani isayithi. IGoogle Analytics iqokelela idata yokusetyenziswa efana namaphepha atyelelweyo, indawo eqikelelweyo, kunye nohlobo lwesixhobo kunye nebrowser, kwaye iseta iikhukhi ngenxa yale njongo, phantsi komgaqo-nkqubo wabucala weGoogle ngokwayo. KwiEuropean Economic Area, eUnited Kingdom kunye naseSwitzerland, ugcino lwe-analytics kunye nentengiso luvaliwe ngokwendalo. Asisokuze sisebenzise le data ukuchaza iindwendwe nganye nganye, kwaye ungala nangaliphi na ixesha nge Google Analytics opt-out browser add-on.",
       "Imiyalezo yoqhagamshelwano irekhoda nedilesi yenethiwekhi ethunyelwe kuyo, ukuze siphendule kwaye sithintele ukusetyenziswa kakubi. Ungasicela ukuba sicime idata yakho nangaliphi na ixesha — jonga iphepha lokucinywa kwedata."
@@ -719,8 +719,8 @@
       "Ukuba ubona ixabiso elingelilo, sixelele i-asethi, ilizwe kunye nendawo owabona ixabiso elichanekileyo kuyo."
     ],
     "terms": [
-      "Ngokusebenzisa i{site} uyavumelana nale miqathango. Isayithi ibonelelwa ngolwazi jikelele.",
-      "Amaxabiso, iitshathi kunye noqikelelo abonisa kuphela, angalibaziseka okanye angabi ngawona, kwaye akufanelanga asetyenziswe njengesiseko sodwa sorhwebo okanye ukuthenga.",
+      "Ngokusebenzisa {site} uyavuma le migaqo. Isayithi inikezelwa ngolwazi oluqhelekileyo. Ihlaziywe okokugqibela: 11 Disemba 2026. Amaphepha angaba nentengiso enelebhile kunye namakhonkco amaqabane (affiliate) adiziweyo; ukuthenga ngekhonkco le-affiliate kunokusinika ikhomishini ngaphandle kweendleko ezongezelelweyo kuwe, kwaye intengiso ayiwatshintshi amaxabiso okanye uqikelelo olubonisiweyo.",
+      "Amaxabiso, iitshathi kunye noqikelelo zizalathisi, zinokulibaziseka okanye zibe nephutha, kwaye akufanele zisetyenziswe njengesiseko sodwa sentengiselwano okanye ukuthenga. Soloko uqinisekisa ixabiso lokugqibela nomthengisi phambi kwentengiselwano okanye ukuthenga.",
       "Awuvumelekanga ukukopa idata ngobuninzi okanye uyithengise kwakhona. Ukuze ufikelele ngokuzenzekelayo sebenzisa i-API yethu yasimahla kwaye unike udumo kwisayithi.",
       "Singatshintsha okanye simise nayiphi na inxalenye yenkonzo nangaliphi na ixesha kwaye asinoxanduva lwelahleko evela ekusetyenzisweni kwayo.",
       "Inkonzo ibonelelwa yiRadar Price.",
@@ -733,7 +733,7 @@
     ],
     "cookies": [
       "Sisebenzisa kuphela ugcino lwebrowser olufunekayo ukukhumbula ulwimi lwakho, ilizwe kunye nomxholo.",
-      "Iintengiso, xa zivunyelwe, zinikezelwa yiGoogle AdSense, enokuseta iikhukhi ukubonisa iintengiso ezifanelekileyo. Ungayilawula oku kwisethingi zentengiso zeGoogle zakho.",
+      "Iintengiso, xa zivuliwe, zinikezelwa yiGoogle AdSense, enokubeka ii-cookies ukubonisa iintengiso ezifanelekileyo. Ungakulawula oku kwizicwangciso zakho zeentengiso zeGoogle. Abathengisi beqela lesithathu, kuquka uGoogle, basebenzisa ii-cookies ukunikezela iintengiso ezizezakho ngokusekelwe kutyelelo lwakho lwangaphambili; ungaphuma kwi-Google Ads Settings (adssettings.google.com) okanye ku-aboutads.info.",
       "Iindwendwe ezikwimimandla efuna imvume ziza kubuzwa phambi kokuba iikhukhi zentengiso zisetyenziswe.",
       "Iikhukhi ze-analytics: IGoogle Analytics iseta iikhukhi (ezifana ne _ga) ukubala utyelelo kunye nokulinganisa ukuba isayithi isetyenziswa njani ngokudibeneyo. KwiEuropean Economic Area, eUnited Kingdom kunye naseSwitzerland, ezi khukhi zihlala zivaliwe ngokwendalo."
     ],

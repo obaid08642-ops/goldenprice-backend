@@ -170,7 +170,7 @@
     "est_median_used": "Bhâsis perkiraan global: diskon emmas bekas mèdian {p}%.",
     "est_size_note": "Okora sè ta' anḍi' prèmium sè èteliti (satengnga ons, tola) namong nèdhâ'âghi nilai lèbur.",
     "rates_title": "Kurs alabân {cur}",
-    "rates_sub": "Kurs tengnga pasar — kadhang bisa telat",
+    "rates_sub": "Kurs referensi (titik tengah melle ban ajhuwâl) — kadhâng bisa tatunda",
     "rates_desc": "Kurs langsung mata obâng otama dhunnya alabân {cur}, ètambâ konvèrtèr mata obâng.",
     "curr_title": "Kurs Langsung — Kabbi 166 Mata Obâng vs USD",
     "curr_desc": "Kurs langsung kaangghuy kabbi 166 mata obâng alabân dolar AS, ètambâ konvèrtèr mata obâng.",
@@ -414,7 +414,7 @@
     "dv_scope_starter": "Logam moljâ, kripto, ènergi & mata obâng",
     "dv_scope_local": "Kabbi aset + arghâ lokal menorot naghârâ",
     "dv_scope_all": "Kabbi aset",
-    "dv_plans_note": "Arghâ ḍâlem USD per bulân bân bisa aobâ. Konci gratis parlo pasetujuwan; konci abâjâr aktif otomatès samarèna pam bâjâran èkonfirmasi. Bâtes parusahaan otabâ lebbi tèngghi: Credits: price=1, rates=2, chart=10, overview=25; daily = burst cap.",
+    "dv_plans_note": "Arghâ panèka USD per bulân ban bisa aoba. Batas panèka credits, bânnè requests mentah: settong arghâ arghâna 1 credit, kurs 2, grafik/riwayat 10, ringkasan lengkap 25, simbol 5 ban dataset lokal 10. Angka sabbhân arè panèka batas sabbhân arè; batas bulânan panèka batas sè ètettapaghi. Bandwidth panèka batas fair-use è byte respons sè sabenderrâ èkèrèm (respons èkompresi gzip). Kunci gratis parlo persetujuan; kunci abhâjâr aktif otomatis saamponna pembayaran èkonfirmasi. Kunci abhâjâr sè èsetujui sabellunna tangga credits berlaku tettep ngangghuy pangètongan sabellunna kantos perpanjangan pertama — ta' bâdâ sè ètoronaghi. Ta' bâdâ paket sè dhibi'na aberri' hak panggunaan komersial otabâ redistribusi. Kaangghuy enterprise otabâ batas sè lebbi tèngghi:",
     "dv_app_note": "Pakèt abâjâr ta' èjuel è ḍâlem aplikasi. Kaangghuy alangganan otabâ aperpanjang, bukka' kaca pangembang è situs wèb kaulâ — pakèt bân konci API bâ'na persis padâ è rowa.",
     "dv_app_btn": "Bukka' situs wèb",
     "dv_contact_us": "hubungi kaulâ",
@@ -451,7 +451,7 @@
     "dv_ep_rates": "166 kurs mata obâng alabân USD",
     "dv_ep_symbols": "Bhânnya' simbol bân apa konci bâ'na ngako panèka",
     "dv_ep_usage": "Pakèt, lingkup bân pangangghuy bâ'na arèya",
-    "dv_headers_note": "Header è bhânnya' rèspon: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. È attas bâtes bâ'na narèma HTTP 429. Tolong cache rèspon bân sebbhut situsna.",
+    "dv_headers_note": "Header è sabbhân respons: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Bilâ bâ'na alèbâdi batas, bâ'na narèma HTTP 429. Tolong cache respons ban sebbut situs panèka.",
     "dv_supported": "Aset sè èdokong",
     "dv_faq_title": "Potanya'an sè segghut ètanya'aghi",
     "dv_cat_precious": "Logam moljâ (emmas, salaka, platina, paladium)",
@@ -471,7 +471,7 @@
     "dv_k_index": "indèks",
     "dv_k_forex": "pasangan mata obâng",
     "dv_faq1_q": "Apa API arghâ saongghuna gratis?",
-    "dv_faq1_a": "Èngghi. Pakèt Gratis ngako bhânnya' aset sè èlacak kaulâ — tamaso' komoditas langka sè ta' èbâbâ kabânnya'an API arghâ — kalabân 10,500 paminta per bulân. Konci gratis èsetujuwè sacara manual, biasana ḍâlem sa'arè, bân kaulâ nyoon bâ'na nyebbhut situsna.",
+    "dv_faq1_a": "Èngghi. Paket Free nyakop sabbhân aset sè kaulâ pantau — tamaso' komoditas long-tail sè sabâgiyân rajâ API arghâ ta' andi' sakalè — kalabân 10,500 credits per bulân (1,050 credits/arè, batas sabbhân arè, 110 credits/menit, 100 MB/bulân bandwidth fair-use). Panggilan settong arghâ arghâna 1 credit, kurs 2, grafik 10 ban ringkasan lengkap 25. Kunci gratis èsetujui manual, biasana dâlâm settong arè, ban kaulâ nyoon bâ'na nyebbut situs panèka.",
     "dv_faq2_q": "Sèbârâ sebbhâk datana?",
     "dv_faq2_a": "Bitcoin ban Ethereum eanyari sabban 15 detik. Kaangguy emas, perak ban mata uang kripto laen, kaca se abuka mriksa arga se paleng anyar sabban 30 detik. Arga laen eanyari ajeg e bakto pasarna abuka ban kadhang bisa telat. Ta' badha paket se aberri' data sabban tick otaba omor data maksimal se eajamin. Sabban jawaban ngandung bakto anyar.",
     "dv_faq3_q": "Aset ponapa sè èako?",
@@ -705,11 +705,11 @@
       "{site} — 323 cathetan arga — 157 aset etamba 166 mata uang ka dolar AS — e 215 nagara ban 97 basa (49 e radarprice.org ban 48 pole e world.radarprice.org), kalaban arga lokal se eferifikasi ban API gratis.",
       "Arga asalla dhari data pasar umum. Kaca se abuka mriksa arga se paleng anyar sabban 30 detik e pasar se ceppet (emas, perak, energi, mata uang kripto); arga laen kadhang bisa telat. Pan-barampan arga eanyari dhari kaca umum otaba manual ban nodhu'agi tanggalla.",
       "Perkiraan ècèr lokal nambâ pajek sè khas, ongkos ghâbây bân prèmium padâghâng ka arghâ global, kalabân sombher bân tanggâl sè ètèdhâ'âghi. Panèka perkiraan, bhunten panabârân.",
-      "Kaulâ jhughân nawâraghi kalkulator kaangghuy nilai emmas, zakat, kaontongan bân satuan, konvèrtèr mata obâng bân pangèngat arghâ."
+      "Kaulâ jhughân nyadiyaaghi kalkulator kaangghuy arghâ emmas, zakat, kaontongan ban satuan, konverter mata uang ban pangèngat arghâ. Radar Price panèka layanan informasi arghâ sè mandiri: tojjhuwânna kaangghuy nampilaghi arghâ global è bhâsa ban mata uang bâ'na, sareng penelitian lokal asli — sabârâmpa sè sabenderrâ ètaghi dealer, asosiasi ban sumber resmi è 198 naghârâ, èterbitaghi sareng sumber ban tangghal. Kaulâ nerbitaghi data, bânnè ramalan mènangka fakta; kasala'an sè èkonfirmasi sè èlapooraghi ka support@radarprice.org èbâccè', ban kaca metodologi ajellasaghi cara bhânnya' angka èghâbây."
     ],
     "privacy": [
       "Radar Price èsadiyaaghi sareng Radar Price. Situs panèka ta' anḍi' akun otabâ login. Bilâ bâ'na ngangghuy formulir kontak, nyètèl pangèngat arghâ otabâ nyoon konci API, kaulâ nyèmpèn wincikan sè èparèngaghi bâ'na (misalla alamat surèl bâ'na) namong kaangghuy ajhâlânaghi fitur rowa. Pèlèyan bhâsa, naghârâ bân tèma bâ'na èsèmpèn è browser bâ'na.",
-      "Iklan, bilâ èaktifaghi, èsadiyaaghi sareng Google AdSense, sè bisa ngangghuy cookie kaangghuy nèdhâ'âghi iklan sè relevan. Bâ'na bisa ngator panèka è pangaturan iklan Google bâ'na.",
+      "Iklan, bilâ èaktifaghi, èsadiyaaghi sareng Google AdSense, sè bisa aghunaaghi cookies kaangghuy nampilaghi iklan sè relevan. Bâ'na bisa ngator panèka è pangaturan iklan Google bâ'na. Vendor pihak katello', tamaso' Google, aghunaaghi cookies kaangghuy nyadiyaaghi iklan adhasar kunjungan bâ'na sabellunna ka situs panèka otabâ situs laèn, ban cookies iklan Google mamungkinaghi iklan sè èpersonalisasi. Panyadiyaan iklan bisa ngompolaghi alamat IP bâ'na, jenis perangkat ban browser ban URL kaca, ban bisa aghunaaghi web beacons otabâ pixels. Bâ'na bisa opt out dâri iklan sè èpersonalisasi è Google Ads Settings (adssettings.google.com) otabâ è aboutads.info. Kabijakan panèka èjalanaghi sareng Radar Price, èperbarui terakhir 11 Desember 2026; hubungi support@radarprice.org.",
       "Kaulâ ngètom kunjungan kalabân counter pihak partama kaulâ dhibi'. Kaangghuy bhânnya' tampilan kaca kaulâ namong nyèmpèn jalur kaca, nyama situs sè aroju', naghârâ, jenis alat bân bhâsa. Counter panèka ta' toman nyèmpèn alamat IP, cookie otabâ napah bhâi sè ngèdèntifikasi bâ'na, bân statistik panèka namong èghunaaghi sacara agrègat kaangghuy mabâgus situs.",
       "Kaulâ ngangghuy Google Analytics kaangghuy ngartè, sacara agrègat, barâmma pangunjung ngangghuy situs. Google Analytics ngompolaghi data pangangghuy misalla kaca sè èkunjungè, lokasi perkiraan, bân jenis alat bân browser, bân nyètèl cookie kaangghuy tojjhuwân panèka, menorot kebijakan privasi Google dhibi'. È Wewengkon Èkonomi Èropa, Inggris bân Swiss, panyèmpènan analitik bân iklan ènonaktifaghi sacara standar. Kaulâ ta' toman ngangghuy data panèka kaangghuy ngèdèntifikasi pangunjung dhibi', bân bâ'na bisa kalowar bilâ bhâi kalabân tambâan browser opt-out Google Analytics.",
       "Pessan kontak jhughân ngarèkam alamat jaringan kennengan èkèrèmma, sopajâ kaulâ bisa abâles bân nyegghâ panyalahghunaan. Bâ'na bisa nyoon kaulâ ngahapos data bâ'na bilâ bhâi — tèngghu kaca panghapossan data."
@@ -719,8 +719,8 @@
       "Bilâ bâ'na nèngghu arghâ sè sala, kabârè kaulâ asetna, naghârâna bân è dimma bâ'na nèngghu nilai sè bhenḍer."
     ],
     "terms": [
-      "Kalabân ngangghuy {site} bâ'na asatuju ka syarat panèka. Situs panèka èsadiyaaghi kaangghuy informasi umum.",
-      "Arghâ, grafik bân perkiraan namong indikasi, bisa telat otabâ sala, bân ta' kodhu èghunaaghi mènangka bhâsis sèttong-sèttongnga kaangghuy adâghâng otabâ melli.",
+      "Kalabân aghunaaghi {site} bâ'na satuju sareng syarat panèka. Situs panèka èsadiyaaghi kaangghuy informasi umum. Èperbarui terakhir: 11 Desember 2026. Kaca bisa ngemot iklan sè èlabèli ban tautan mitra (affiliate) sè èungkapaghi; pembelian lèbât tautan affiliate bisa aberri' kaulâ komisi tanpa biaya tambahan ka bâ'na, ban iklan ta' toman aoba arghâ otabâ perkiraan sè ètampilaghi.",
+      "Arghâ, grafik ban perkiraan panèka indikatif, bisa tatunda otabâ sala, ban ta' olle èghunaaghi mènangka settong-sattona dasar transaksi otabâ pembelian. Salanjhângnga konfirmasi arghâ akhir ka panjual sabellunna transaksi otabâ melle.",
       "Bâ'na ta' ollè nyalin data sacara massal otabâ ajuel polè. Kaangghuy aksès otomatès ghunaaghi API gratis kaulâ bân sebbhut situsna.",
       "Kaulâ bisa ngobâ otabâ ngahentèaghi bâgiyân napah bhâi ḍâri layanan bilâ bhâi bân kaulâ ta' atanggong jâwâb attas karogian ḍâri pangangghuyanna.",
       "Layanan panèka èsadiyaaghi sareng Radar Price.",
@@ -733,7 +733,7 @@
     ],
     "cookies": [
       "Kaulâ namong ngangghuy panyèmpènan browser sè èparloaghi kaangghuy ngèngatè bhâsa, naghârâ bân tèma bâ'na.",
-      "Iklan, bilâ èaktifaghi, èsadiyaaghi sareng Google AdSense, sè bisa nyètèl cookie kaangghuy nèdhâ'âghi iklan sè relevan. Bâ'na bisa ngator panèka è pangaturan iklan Google bâ'na.",
+      "Iklan, bilâ èaktifaghi, èsadiyaaghi sareng Google AdSense, sè bisa masang cookies kaangghuy nampilaghi iklan sè relevan. Bâ'na bisa ngator panèka è pangaturan iklan Google bâ'na. Vendor pihak katello', tamaso' Google, aghunaaghi cookies kaangghuy nyadiyaaghi iklan sè èpersonalisasi adhasar kunjungan bâ'na sabellunna; bâ'na bisa opt out è Google Ads Settings (adssettings.google.com) otabâ è aboutads.info.",
       "Pangunjung è wewengkon sè mèrlowaghi idin bhâkal èsoro sabellunna cookie iklan èghunaaghi.",
       "Cookie analitik: Google Analytics nyètèl cookie (misalla _ga) kaangghuy ngètom kunjungan bân ngokor barâmma situs èghunaaghi sacara agrègat. È Wewengkon Èkonomi Èropa, Inggris bân Swiss, cookie panèka pagghun nonaktif sacara standar."
     ],

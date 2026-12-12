@@ -705,7 +705,7 @@
     "about_title": "Over {a}",
     "fc_faq2_q": "Komen de goudprognoses van banken uit?",
     "p_7d": "1 week",
-    "dv_plans_note": "Prijzen zijn USD per maand en kunnen wijzigen. Gratis sleutels vereisen goedkeuring; betaalde sleutels worden automatisch geactiveerd nadat de betaling is bevestigd. Enterprise of hogere limieten: Credits: price=1, rates=2, chart=10, overview=25; daily = burst cap.",
+    "dv_plans_note": "Prijzen zijn in USD per maand en kunnen veranderen. Limieten zijn credits, geen raw requests: één prijs kost 1 credit, koersen 2, grafiek/geschiedenis 10, het volledige overzicht 25, symbolen 5 en een lokale dataset 10. Het dagcijfer is een daglimiet; het maandmaximum is de duurzame limiet. Bandbreedte is een fair-use-limiet op werkelijk verzonden response-bytes (responses zijn gzip-gecomprimeerd). Gratis keys vereisen goedkeuring; betaalde keys worden automatisch geactiveerd nadat de betaling is bevestigd. Betaalde keys die zijn goedgekeurd voordat de credit ladder van kracht werd, behouden hun eerdere telling tot hun eerste verlenging — niemand wordt gedegradeerd. Geen enkel plan verleent op zichzelf rechten voor commercieel gebruik of herdistributie. Voor Enterprise of hogere limieten:",
     "dv_app_note": "Betaalde abonnementen worden niet in de app verkocht. Om u te abonneren of uw abonnement te verlengen, opent u de ontwikkelaarspagina op onze website — uw abonnement en uw API-sleutel zijn daar precies hetzelfde.",
     "dv_app_btn": "Open de website",
     "dv_status_code": "Statuscode",
@@ -784,7 +784,7 @@
     "push_digest_body": "Prijzen nu: {items}",
     "dv_faq2_a": "Bitcoin en Ethereum worden elke 15 seconden bijgewerkt. Voor goud, zilver en andere cryptovaluta controleren open pagina's elke 30 seconden de nieuwste prijs. Andere prijzen worden regelmatig bijgewerkt zolang hun markten open zijn en kunnen soms vertraagd zijn. Geen plan biedt tick-voor-tickgegevens of een gegarandeerde maximale gegevensleeftijd. Elk antwoord bevat de updatetijd.",
     "cat_precious": "Edelmetalen",
-    "dv_headers_note": "Headers bij elk antwoord: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Boven de limiet krijgt u HTTP 429. Cache antwoorden en vermeld de site als bron.",
+    "dv_headers_note": "Headers op elke response: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Boven een limiet krijgt u HTTP 429. Cache responses en vermeld de site (credit).",
     "u_bushel": "bushel",
     "calc_weight": "Gewicht",
     "alert_target": "Doelprijs ({cur})",
@@ -1083,7 +1083,7 @@
     "ct_line": "Lijn",
     "title_idx": "{a}-index vandaag | live waarde en grafiek",
     "dv_free_word": "Gratis",
-    "dv_faq1_a": "Ja. Het Free-abonnement dekt elke asset die wij volgen — inclusief long-tail grondstoffen die de meeste prijs-API's helemaal niet aanbieden — met 10,500 verzoeken per maand. Gratis sleutels worden handmatig goedgekeurd, meestal binnen een dag, en wij vragen u de site als bron te vermelden.",
+    "dv_faq1_a": "Ja. Het Free-plan dekt elk asset dat we volgen — inclusief long-tail grondstoffen die de meeste prijs-API's helemaal niet aanbieden — met 10,500 credits per maand (1,050 credits/day, daglimiet, 110 credits/minute, 100 MB/month fair-use bandbreedte). Een aanroep voor één prijs kost 1 credit, koersen 2, grafiek 10 en het volledige overzicht 25. Gratis keys worden handmatig goedgekeurd, meestal binnen een dag, en we vragen u de site te vermelden (credit).",
     "dv_endpoint": "Eindpunt",
     "dv_baseurl": "Basis-URL",
     "dv_quick": "Snel aan de slag",
@@ -1099,7 +1099,7 @@
     "dv_faq5_a": "Ja — het Local-abonnement voegt via /v1/local retailgegevens per land toe: belastingen op goud en zilver, invoerrechten, maaklonen en premies op baren, elk met de officiële bron en verificatiedatum, voor de landen die u kiest. De meeste van deze landen worden door geen enkele andere API verkocht.",
     "dv_title": "Gratis prijs-API voor goud, metalen, crypto, grondstoffen, aandelen en valuta's",
     "theme": "Thema",
-    "rates_sub": "Middenkoersen — kunnen soms vertraagd zijn",
+    "rates_sub": "Referentiekoersen (middelpunt van koop en verkoop) — kunnen soms vertraagd zijn",
     "dv_cat_stock": "Aandelen",
     "about_stock": "Aandelen van {a} worden verhandeld in {c}. De pagina toont de laatste vertraagde koers, de verandering vandaag en over langere periodes, en dezelfde prijs omgerekend naar andere valuta.",
     "calc_karat": "Karaat",
@@ -1404,7 +1404,7 @@
   "legal": {
     "privacy": [
       "Radar Price wordt aangeboden door Radar Price. De site heeft geen accounts of logins. Als je het contactformulier gebruikt, een prijsmelding instelt of een API-sleutel aanvraagt, slaan we de gegevens die je ons geeft (zoals je e-mailadres) alleen op om die functie te laten werken. Je keuze van taal, land en thema wordt opgeslagen in je browser.",
-      "Advertenties, indien ingeschakeld, worden geleverd door Google AdSense, dat cookies kan gebruiken om relevante advertenties te tonen. Je kunt dit beheren in je Google-advertentie-instellingen.",
+      "Advertenties worden, wanneer ingeschakeld, geleverd door Google AdSense, dat cookies kan gebruiken om relevante advertenties te tonen. U kunt dit beheren in uw Google-advertentie-instellingen. Externe leveranciers, waaronder Google, gebruiken cookies om advertenties te leveren op basis van uw eerdere bezoeken aan deze site of andere sites, en de advertentiecookies van Google maken gepersonaliseerde advertenties mogelijk. Bij het leveren van advertenties kunnen uw IP-adres, apparaat- en browsertype en de pagina-URL worden verzameld, en kunnen web beacons of pixels worden gebruikt. U kunt zich afmelden voor gepersonaliseerde advertenties in Google Ads Settings (adssettings.google.com) of op aboutads.info. Dit beleid wordt beheerd door Radar Price, laatst bijgewerkt op 11 december 2026; contact: support@radarprice.org.",
       "Wij tellen bezoeken met onze eigen teller. Bij elke paginaweergave slaan we alleen het paginapad, de naam van de site waar u vandaan komt, het land, het apparaattype en de taal op. Deze teller slaat nooit IP-adressen, cookies of iets dat u identificeert op, en de statistieken worden alleen geaggregeerd gebruikt om de site te verbeteren.",
       "We gebruiken Google Analytics om in geaggregeerde vorm te begrijpen hoe bezoekers de site gebruiken. Google Analytics verzamelt gebruiksgegevens zoals de bezochte pagina's, de geschatte locatie en het apparaat- en browsertype, en plaatst voor dit doel cookies, onder het eigen privacybeleid van Google. In de Europese Economische Ruimte, het Verenigd Koninkrijk en Zwitserland is opslag voor analyse en advertenties standaard uitgeschakeld. We gebruiken deze gegevens nooit om individuele bezoekers te identificeren, en u kunt zich op elk moment afmelden met de browser-add-on voor opt-out van Google Analytics.",
       "Contactberichten registreren ook het netwerkadres vanwaar ze zijn verzonden, zodat we kunnen antwoorden en misbruik kunnen voorkomen. Je kunt ons op elk moment vragen je gegevens te verwijderen — zie de pagina over gegevensverwijdering."
@@ -1413,7 +1413,7 @@
       "{site} — 323 prijsrecords — 157 activa plus 166 valuta tegenover de Amerikaanse dollar — in 215 landen en 97 talen (49 op radarprice.org en nog 48 op world.radarprice.org), met geverifieerde lokale prijzen en een gratis API.",
       "Prijzen komen uit openbare marktgegevens. Open pagina's controleren elke 30 seconden de nieuwste prijs op snel bewegende markten (goud, zilver, energie, cryptovaluta); andere prijzen kunnen soms vertraagd zijn. Sommige prijzen worden bijgewerkt vanaf openbare pagina's of handmatig en tonen hun datum.",
       "Lokale winkelprijzen zijn schattingen: ze tellen gebruikelijke belastingen, maakloon en handelaarsopslagen op bij de wereldprijs. Bronnen en datum worden getoond. Het zijn schattingen, geen offertes.",
-      "We bieden daarnaast rekenmachines voor goudwaarde, zakat, winst en eenheden, een valutaomrekenaar en prijsalerts."
+      "We bieden ook rekenmachines voor goudwaarde, zakat, winst en eenheden, een valutaomzetter en prijsalerts. Radar Price is een onafhankelijke prijsinformatiedienst: het doel is wereldprijzen in uw taal en valuta te tonen, samen met origineel lokaal onderzoek — wat handelaren, verenigingen en officiële bronnen in 198 landen werkelijk rekenen, gepubliceerd met bron en datum. We publiceren gegevens, geen voorspellingen als feiten; bevestigde fouten die aan support@radarprice.org worden gemeld, worden gecorrigeerd, en de methodologiepagina legt uit hoe elk getal tot stand komt."
     ],
     "developers": [
       "Onze prijs-API is gratis voor kleine projecten. Maak hieronder een sleutel aan en stuur die in de header x-api-key.",
@@ -1423,7 +1423,7 @@
     ],
     "cookies": [
       "We gebruiken alleen de browseropslag die nodig is om je taal, land en thema te onthouden.",
-      "Advertenties worden, wanneer ingeschakeld, geleverd door Google AdSense, dat cookies mag plaatsen om relevante advertenties te tonen. Je kunt dit beheren in je Google-advertentie-instellingen.",
+      "Advertenties worden, wanneer ingeschakeld, geleverd door Google AdSense, dat cookies kan plaatsen om relevante advertenties te tonen. U kunt dit beheren in uw Google-advertentie-instellingen. Externe leveranciers, waaronder Google, gebruiken cookies om gepersonaliseerde advertenties te leveren op basis van uw eerdere bezoeken; u kunt zich afmelden in Google Ads Settings (adssettings.google.com) of op aboutads.info.",
       "Bezoekers in regio's die toestemming vereisen, worden gevraagd voordat advertentiecookies worden gebruikt.",
       "Analysecookies: Google Analytics plaatst cookies (zoals _ga) om bezoeken te tellen en te meten hoe de site in geaggregeerde vorm wordt gebruikt. In de Europese Economische Ruimte, het Verenigd Koninkrijk en Zwitserland blijven deze cookies standaard uitgeschakeld."
     ],
@@ -1437,8 +1437,8 @@
       "Het verleden voorspelt de toekomst niet. Beleggen in metalen, aandelen en cryptovaluta's brengt risico's met zich mee, waaronder het verlies van het belegde geld."
     ],
     "terms": [
-      "Door {site} te gebruiken ga je akkoord met deze voorwaarden. De site is bedoeld als algemene informatie.",
-      "Prijzen, grafieken en schattingen zijn indicatief, kunnen vertraagd of onjuist zijn en mogen niet als enige basis voor een handel of aankoop worden gebruikt.",
+      "Door {site} te gebruiken, gaat u akkoord met deze voorwaarden. De site wordt aangeboden voor algemene informatie. Laatst bijgewerkt: 11 december 2026. Pagina's kunnen gelabelde advertenties en vermelde partnerlinks (affiliate) bevatten; een aankoop via een affiliate-link kan ons een commissie opleveren zonder extra kosten voor u, en advertenties veranderen nooit de getoonde prijzen of schattingen.",
+      "Prijzen, grafieken en schattingen zijn indicatief, kunnen vertraagd of onjuist zijn en mogen niet als enige basis voor een transactie of aankoop worden gebruikt. Bevestig altijd de definitieve prijs bij de verkoper voordat u handelt of koopt.",
       "Je mag de gegevens niet in bulk kopiëren of doorverkopen. Voor geautomatiseerde toegang gebruik je onze gratis API en vermeld je de site als bron.",
       "We kunnen elk onderdeel van de dienst op elk moment wijzigen of stopzetten, en we zijn niet aansprakelijk voor verliezen door het gebruik ervan.",
       "De dienst wordt aangeboden door Radar Price.",

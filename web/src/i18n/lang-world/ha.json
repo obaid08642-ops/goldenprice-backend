@@ -170,7 +170,7 @@
     "est_median_used": "Tushen ƙima na duniya: matsakaicin rangwamen zinariya tsohuwa {p}%.",
     "est_size_note": "Ma'aunin da ba su da ƙarin da aka bincika (rabin auns, tola) suna nuna ƙimar narkewa kawai.",
     "rates_title": "Farashin musaya da {cur}",
-    "rates_sub": "Farashin tsakiyar kasuwa — wani lokaci na iya jinkirta",
+    "rates_sub": "Ƙididdigar tunani (tsakiyar saye da sayarwa) — na iya jinkirta a wasu lokuta",
     "rates_desc": "Farashin musaya kai tsaye na manyan kuɗaɗen duniya da {cur}, tare da na'urar juya kuɗi.",
     "curr_title": "Farashin musaya kai tsaye — Duk kuɗaɗe 166 da USD",
     "curr_desc": "Farashin musaya kai tsaye na duk kuɗaɗe 166 da dalar Amurka, tare da na'urar juya kuɗi.",
@@ -414,7 +414,7 @@
     "dv_scope_starter": "Karafa masu daraja, kirifto, makamashi da kuɗaɗe",
     "dv_scope_local": "Duk kadarori + farashin gida bisa ƙasa",
     "dv_scope_all": "Duk kadarori",
-    "dv_plans_note": "Farashi a dalar Amurka ne a wata kuma yana iya canzawa. Makullan kyauta suna buƙatar amincewa; makullan da aka biya suna kunna kai tsaye bayan an tabbatar da biyan kuɗi. Don kasuwanci ko iyaka mafi girma: Credits: price=1, rates=2, chart=10, overview=25; daily = burst cap.",
+    "dv_plans_note": "Farashi USD ne a kowane wata kuma na iya canzawa. Iyaka credits ne, ba buƙatu danye ba: farashi guda yana kashe 1 credit, ƙididdiga 2, jadawali/tarihi 10, cikakken bayani 25, alamomi 5 da saitin bayanan gida 10. Lambar yau da kullum ita ce iyakar yau da kullum; iyakar wata ita ce iyaka mai ɗorewa. Bandwidth iyaka ce ta amfani mai adalci a kan bytes na amsa da aka aika a zahiri (amsoshin gzip ne aka matse). Maɓallan kyauta suna buƙatar amincewa; maɓallan da aka biya suna kunnawa ta atomatik bayan an tabbatar da biyan kuɗi. Maɓallan da aka biya da aka amince kafin matakin credits ya fara aiki suna riƙe ƙidayarsu ta baya har zuwa sabuntawarsu ta farko — ba a sauke kowa ba. Babu wani tsari da kansa ke ba da haƙƙin amfani na kasuwanci ko sake rarrabawa. Iyakar kamfani ko mafi girma:",
     "dv_app_note": "Ba a sayar da tsare-tsaren da ake biya a cikin manhajar. Don yin rajista ko sabuntawa, buɗe shafin masu haɓakawa a shafinmu na yanar gizo — tsarinka da makullin API ɗinka iri ɗaya ne a can.",
     "dv_app_btn": "Buɗe shafin yanar gizo",
     "dv_contact_us": "tuntuɓe mu",
@@ -451,7 +451,7 @@
     "dv_ep_rates": "Farashin kuɗaɗe 166 a kan USD",
     "dv_ep_symbols": "Kowace alama da ko makullinka ya ƙunshe ta",
     "dv_ep_usage": "Tsarinka, ikonka da amfaninka na yau",
-    "dv_headers_note": "Taken kan kowane amsa: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Idan ka wuce iyaka za ka sami HTTP 429. Ka ajiye amsoshi a ƙwaƙwalwar wucin gadi (cache) kuma ka ambaci shafin.",
+    "dv_headers_note": "Headers a kowane amsa: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Sama da iyaka za ka sami HTTP 429. Da fatan za a adana amsoshi a cache kuma ka ba shafin yabo.",
     "dv_supported": "Kadarorin da ake goyon baya",
     "dv_faq_title": "Tambayoyin da ake yawan yi",
     "dv_cat_precious": "Karafa masu daraja (zinariya, azurfa, platinum, palladium)",
@@ -471,7 +471,7 @@
     "dv_k_index": "fihirisa",
     "dv_k_forex": "ma'auratan kuɗi",
     "dv_faq1_q": "Shin API na farashi kyauta ne da gaske?",
-    "dv_faq1_a": "I. Tsarin Kyauta yana ƙunshe da kowace kadara da muke bi — har da kayayyaki masu nisa da yawancin API na farashi ba sa ɗauka ko kaɗan — da buƙatun 10,500 a wata. Ana amincewa da makullan kyauta da hannu, yawanci cikin rana ɗaya, kuma muna roƙon ka ambaci shafin.",
+    "dv_faq1_a": "I. Tsarin kyauta yana rufe kowace kadara da muke bibiya — ciki har da kayayyaki masu dogon wutsiya da yawancin API na farashi ba su ɗauka kwata-kwata — da 10,500 credits a kowane wata (1,050 credits/day, iyakar yau da kullum, 110 credits/minute, 100 MB/month bandwidth na amfani mai adalci). Kiran farashi guda yana kashe 1 credit, ƙididdiga 2, jadawali 10 da cikakken bayani 25. Ana amince da maɓallan kyauta da hannu, yawanci cikin rana, kuma muna roƙon ka ba shafin yabo.",
     "dv_faq2_q": "Sau nawa bayanai suke sabuntawa?",
     "dv_faq2_a": "Bitcoin da Ethereum suna sabunta kowane daƙiƙa 15. Don zinariya, azurfa da sauran kuɗin crypto, shafukan da ke buɗe suna duba farashi na baya-bayan nan kowane daƙiƙa 30. Sauran farashi suna sabunta akai-akai yayin da kasuwanninsu ke buɗe kuma wani lokaci na iya jinkirta. Babu shirin da ke ba da bayanan tick-by-tick ko tabbataccen matsakaicin shekarun bayanai. Kowace amsa tana da lokacin sabuntawa.",
     "dv_faq3_q": "Waɗanne kadarori aka ƙunsa?",
@@ -705,12 +705,12 @@
       "{site} — Bayanan farashi 323 — kadarori 157 da kuɗaɗe 166 a kan dalar Amurka — a ƙasashe 215 da harsuna 97 (49 a radarprice.org da ƙarin 48 a world.radarprice.org), tare da farashin gida da aka tabbatar da API kyauta.",
       "Farashi yana fitowa daga bayanan kasuwa na jama'a. Shafukan da ke buɗe suna duba farashi na baya-bayan nan kowane daƙiƙa 30 a kasuwanni masu sauri (zinariya, azurfa, makamashi, kuɗin crypto); sauran farashi wani lokaci na iya jinkirta. Wasu farashi suna sabunta daga shafukan jama'a ko da hannu kuma suna nuna ranarsu.",
       "Ƙimar dillali na gida tana ƙara haraji na yau da kullum, kuɗin aiki da ƙarin ɗan kasuwa a kan farashin duniya, tare da tushe da ranar da aka nuna. Ƙimomi ne, ba farashin da aka ƙayyade ba.",
-      "Muna kuma bayar da na'urorin lissafi don ƙimar zinariya, zakka, riba da ma'auni, na'urar juya kuɗi da faɗakarwar farashi."
+      "Muna kuma bayar da na'urorin lissafi na darajar zinariya, zakka, riba da naú'o'i, mai canza kuɗi da faɗakarwar farashi. Radar Price sabis ne mai zaman kansa na bayanin farashi: manufarsa ita ce nuna farashin duniya cikin harshenka da kuɗinka, tare da bincike na gida na asali — abin da 'yan kasuwa, ƙungiyoyi da tushe na hukuma a ƙasashe 198 ke karɓa a zahiri, an buga shi da tushe da kwanan wata. Muna buga bayanai, ba hasashe a matsayin gaskiya ba; ana gyara kurakurai da aka tabbatar da aka ruwaito zuwa support@radarprice.org, kuma shafin hanyar aiki yana bayanin yadda ake samar da kowane lamba."
     ],
     "privacy": [
-      "Ba ma neman asusun ko bayanan sirri. Muna ajiye zaɓin harshenka, ƙasarka da jigona ne kawai a burauzarka.",
-      "Tallace-tallace, idan an kunna su, Google AdSense ne ke bayar da su, wanda zai iya amfani da kukis don nuna tallace-tallace masu dacewa. Za ka iya sarrafa wannan a saitunan tallan Google naka.",
-      "Ana iya tattara ƙididdigar ziyara ba tare da suna ba, a dunkule, don inganta shafin.",
+      "Radar Price ke bayar da Radar Price. Shafin ba shi da asusu ko shiga. Idan ka yi amfani da fom ɗin tuntuɓa, ka saita faɗakarwar farashi ko ka nemi maɓallin API, muna adana bayanan da ka ba mu (kamar adireshin imel ɗinka) don gudanar da wannan fasalin kawai. Zaɓin harshenka, ƙasarka da jigonka ana adana su a burauzarka.",
+      "Tallace-tallace, idan an kunna su, Google AdSense ke bayar da su, wanda zai iya amfani da kukis don nuna tallace-tallace masu dacewa. Za ka iya sarrafa wannan a saitunan tallan Google ɗinka. Masu sayarwa na ɓangare na uku, ciki har da Google, suna amfani da kukis don bayar da tallace-tallace bisa ziyarar da ka yi a baya zuwa wannan shafi ko wasu shafuka, kuma kukis na tallan Google suna ba da damar tallace-tallace na keɓancewa. Bayar da talla na iya tattara adireshin IP ɗinka, nau'in na'ura da burauza da URL na shafin, kuma na iya amfani da web beacons ko pixels. Za ka iya fita daga tallan keɓancewa a Google Ads Settings (adssettings.google.com) ko a aboutads.info. Radar Price ke gudanar da wannan manufa, an sabunta ta ƙarshe 11 December 2026; tuntuɓa support@radarprice.org.",
+      "Muna ƙidaya ziyara da mai ƙidayarmu na ɓangare na farko. Ga kowane kallon shafi muna adana hanyar shafin, sunan shafin da ya turo, ƙasa, nau'in na'ura da harshe kawai. Wannan mai ƙidaya ba ya adana adiresoshin IP, kukis ko duk abin da ke gane ka, kuma ana amfani da waɗannan ƙididdiga a jimlace kawai don inganta shafin.",
       "Muna amfani da Google Analytics don fahimtar, a dunkule, yadda baƙi suke amfani da shafin. Google Analytics yana tattara bayanan amfani kamar shafukan da aka ziyarta, kimanin wuri, da nau'in na'ura da burauza, kuma yana sanya kukis don wannan manufa, bisa manufar sirri ta Google kanta. A Yankin Tattalin Arziki na Turai, Birtaniya da Switzerland, ana kashe ajiyar nazari da tallace-tallace ta asali. Ba mu taɓa amfani da wannan bayanai don gano baƙi ɗaya ɗaya ba, kuma za ka iya fita a kowane lokaci da ƙarin burauza na fita daga Google Analytics (Google Analytics opt-out browser add-on).",
       "Saƙonnin tuntuɓa suna kuma yin rikodin adireshin hanyar sadarwa da aka aiko su, domin mu iya ba da amsa da hana cin zarafi. Za ka iya roƙon mu mu goge bayananka a kowane lokaci — duba shafin goge bayanai."
     ],
@@ -719,8 +719,8 @@
       "Idan ka ga farashi mara daidai, gaya mana kadara, ƙasa da inda ka ga ƙimar da ta dace."
     ],
     "terms": [
-      "Ta amfani da {site} ka yarda da waɗannan sharuɗɗa. An bayar da shafin don bayani na gama-gari.",
-      "Farashi, taswira da ƙimomi ƙima ce, tana iya jinkirta ko kuskure, kuma ba za a yi amfani da su a matsayin tushe ɗaya kawai na ciniki ko saya ba.",
+      "Ta hanyar amfani da {site} ka yarda da waɗannan sharuɗɗa. Ana bayar da shafin don bayani na gaba ɗaya. Sabuntawa na ƙarshe: 11 December 2026. Shafuka na iya ɗauke da tallace-tallace masu alama da hanyoyin haɗin abokan tarayya da aka bayyana (affiliate); saye ta hanyar haɗin affiliate na iya samun mana kwamishan ba tare da ƙarin kuɗi a gare ka ba, kuma talla ba ya canza farashi ko kimantawar da aka nuna.",
+      "Farashi, jadawali da kimantawa na nuni ne, na iya jinkirta ko kuskure, kuma bai kamata a yi amfani da su a matsayin tushe kaɗai na ciniki ko saye ba. Kullum tabbatar da farashi na ƙarshe tare da mai sayarwa kafin ciniki ko saye.",
       "Ba za ka iya kwafar bayanai da yawa ko sake sayar da su ba. Don shiga ta atomatik ka yi amfani da API namu kyauta kuma ka ambaci shafin.",
       "Za mu iya canzawa ko dakatar da kowane ɓangare na sabis a kowane lokaci kuma ba mu da alhakin asara daga amfani da shi.",
       "Radar Price ne ke bayar da sabis ɗin.",
@@ -733,7 +733,7 @@
     ],
     "cookies": [
       "Muna amfani da ajiyar burauza da ake buƙata ne kawai don tunawa da harshenka, ƙasarka da jigona.",
-      "Tallace-tallace, idan an kunna su, Google AdSense ne ke bayar da su, wanda zai iya saita kukis don nuna tallace-tallace masu dacewa. Za ka iya sarrafa wannan a saitunan tallan Google naka.",
+      "Tallace-tallace, idan an kunna su, Google AdSense ke bayar da su, wanda zai iya saita kukis don nuna tallace-tallace masu dacewa. Za ka iya sarrafa wannan a saitunan tallan Google ɗinka. Masu sayarwa na ɓangare na uku, ciki har da Google, suna amfani da kukis don bayar da tallace-tallace na keɓancewa bisa ziyarar da ka yi a baya; za ka iya fita a Google Ads Settings (adssettings.google.com) ko a aboutads.info.",
       "Za a tambayi baƙi a yankunan da ke buƙatar izini kafin a yi amfani da kukis na talla.",
       "Kukis na nazari: Google Analytics yana sanya kukis (kamar _ga) don ƙidaya ziyara da auna yadda ake amfani da shafin a dunkule. A Yankin Tattalin Arziki na Turai, Birtaniya da Switzerland, waɗannan kukis suna kashe ta asali."
     ],

@@ -26,7 +26,7 @@
     "p_5y": "5 tahun",
     "dv_faq3_q": "Aset apa saja yang dicakup?",
     "fc_lo52": "Terendah 52 minggu",
-    "dv_plans_note": "Harga dalam USD per bulan dan dapat berubah. Kunci gratis memerlukan persetujuan; kunci berbayar aktif secara otomatis setelah pembayaran terkonfirmasi. Batas Enterprise atau yang lebih tinggi: Kredit: harga=1, kurs=2, grafik/riwayat=10, tampilan lengkap=25, simbol=5, data lokal=10; angka harian adalah batas harian.",
+    "dv_plans_note": "Harga dalam USD per bulan dan dapat berubah. Batasnya adalah kredit, bukan permintaan mentah: satu harga berbiaya 1 kredit, kurs 2, grafik/riwayat 10, ikhtisar lengkap 25, simbol 5, dan kumpulan data lokal 10. Angka harian adalah batas harian; batas atas bulanan adalah batas berkelanjutan. Bandwidth adalah batas atas penggunaan wajar pada byte respons yang benar-benar dikirim (respons dikompresi gzip). Kunci gratis memerlukan persetujuan; kunci berbayar aktif otomatis setelah pembayaran dikonfirmasi. Kunci berbayar yang disetujui sebelum tangga kredit berlaku mempertahankan penghitungan sebelumnya hingga perpanjangan pertama — tidak ada yang diturunkan. Tidak ada paket yang dengan sendirinya memberikan hak penggunaan komersial atau redistribusi. Untuk batas enterprise atau lebih tinggi:",
     "dv_app_note": "Paket berbayar tidak dijual di dalam aplikasi. Untuk berlangganan atau memperpanjang, buka halaman pengembang di situs web kami — paket dan kunci API Anda sama persis di sana.",
     "dv_app_btn": "Buka situs web",
     "used_note": "Perhiasan bekas biasanya dibeli kembali di bawah harga baru. Ini adalah estimasi umum.",
@@ -53,7 +53,7 @@
     "cat_more": "Tampilkan lebih banyak",
     "history_note": "Riwayat dibuat dari harga penutupan harian.",
     "cat_construction": "Bahan konstruksi",
-    "dv_faq1_a": "Ya. Paket Free mencakup setiap aset yang kami lacak — termasuk komoditas long-tail yang tidak tersedia sama sekali di sebagian besar API harga — dengan 10.500 kredit per bulan. Kunci gratis disetujui secara manual, biasanya dalam sehari, dan kami meminta Anda mencantumkan kredit untuk situs ini.",
+    "dv_faq1_a": "Ya. Paket Free mencakup setiap aset yang kami lacak — termasuk komoditas ekor panjang yang tidak dimiliki sebagian besar API harga sama sekali — dengan 10,500 kredit per bulan (1,050 kredit/hari, batas harian, 110 kredit/menit, 100 MB/bulan bandwidth penggunaan wajar). Panggilan satu harga berbiaya 1 kredit, kurs 2, grafik 10, dan ikhtisar lengkap 25. Kunci gratis disetujui manual, biasanya dalam sehari, dan kami meminta Anda mencantumkan situs.",
     "hist_date": "Tanggal",
     "dev_purpose": "Apa yang akan Anda buat?",
     "contact_ok": "Terima kasih. Pesan Anda sudah terkirim.",
@@ -199,7 +199,7 @@
     "conv_title": "Konverter mata uang",
     "nw_updated": "Diperbarui {t}",
     "calc_tools_desc": "Kalkulator nilai emas, zakat, keuntungan, dan satuan.",
-    "rates_sub": "Kurs tengah pasar — kadang dapat tertunda",
+    "rates_sub": "Kurs referensi (titik tengah beli dan jual) — terkadang dapat tertunda",
     "atl": "Terendah dalam data kami",
     "calc_unit": "Satuan",
     "nw_empty": "Berita utama saat ini tidak tersedia — silakan periksa kembali sebentar lagi.",
@@ -494,7 +494,7 @@
     "price": "Harga",
     "dv_need": "Apa yang Anda butuhkan?",
     "dv_k_industrial": "logam industri",
-    "dv_headers_note": "Header pada setiap respons: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Melebihi batas Anda akan menerima HTTP 429. Harap simpan respons dalam cache dan cantumkan kredit untuk situs ini.",
+    "dv_headers_note": "Header pada setiap respons: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Di atas batas, Anda mendapat HTTP 429. Harap simpan respons dalam cache dan cantumkan situs.",
     "nw_brief_h": "Ringkasan pasar hari ini",
     "share_btn": "Bagikan",
     "brief_movers": "Pergerakan terbesar",
@@ -1382,7 +1382,7 @@
   "legal": {
     "cookies": [
       "Kami hanya menggunakan penyimpanan peramban yang diperlukan untuk mengingat bahasa, negara, dan tema Anda.",
-      "Iklan, jika diaktifkan, ditampilkan oleh Google AdSense, yang dapat memasang cookie untuk menampilkan iklan yang relevan. Anda dapat mengelolanya di pengaturan iklan Google Anda.",
+      "Iklan, bila diaktifkan, ditayangkan oleh Google AdSense, yang dapat memasang cookie untuk menampilkan iklan yang relevan. Anda dapat mengelolanya di setelan iklan Google Anda. Vendor pihak ketiga, termasuk Google, menggunakan cookie untuk menayangkan iklan yang dipersonalisasi berdasarkan kunjungan Anda sebelumnya; Anda dapat memilih keluar di Google Ads Settings (adssettings.google.com) atau di aboutads.info.",
       "Pengunjung di wilayah yang mewajibkan persetujuan akan diminta izin sebelum cookie iklan digunakan.",
       "Cookie analitik: Google Analytics memasang cookie (seperti _ga) untuk menghitung kunjungan dan mengukur bagaimana situs digunakan secara agregat. Di Wilayah Ekonomi Eropa, Britania Raya, dan Swiss, cookie ini tetap dinonaktifkan secara default."
     ],
@@ -1395,7 +1395,7 @@
       "{site} — 323 catatan harga — 157 aset ditambah 166 mata uang terhadap dolar AS — di 215 negara dan 97 bahasa (49 di radarprice.org dan 48 lagi di world.radarprice.org), dengan harga lokal terverifikasi dan API gratis.",
       "Harga berasal dari data pasar publik. Halaman yang terbuka memeriksa harga terbaru setiap 30 detik di pasar yang bergerak cepat (emas, perak, energi, mata uang kripto); harga lain kadang dapat tertunda. Beberapa harga diperbarui dari halaman publik atau secara manual dan menampilkan tanggalnya.",
       "Estimasi harga eceran lokal menambahkan pajak, ongkos pembuatan, dan premi pedagang yang umum ke harga global, dengan sumber dan tanggal yang ditampilkan. Ini adalah estimasi, bukan penawaran harga.",
-      "Kami juga menyediakan kalkulator nilai emas, zakat, keuntungan, dan satuan, konverter mata uang, serta peringatan harga."
+      "Kami juga menawarkan kalkulator nilai emas, zakat, keuntungan dan unit, konverter mata uang, dan peringatan harga. Radar Price adalah layanan informasi harga independen: tujuannya menampilkan harga global dalam bahasa dan mata uang Anda, bersama riset lokal orisinal — berapa yang sebenarnya dikenakan dealer, asosiasi, dan sumber resmi di 198 negara, diterbitkan dengan sumber dan tanggal. Kami menerbitkan data, bukan prediksi sebagai fakta; kesalahan terkonfirmasi yang dilaporkan ke support@radarprice.org diperbaiki, dan halaman metodologi menjelaskan bagaimana setiap angka dibuat."
     ],
     "developers": [
       "API harga kami gratis untuk proyek kecil. Buat kunci di bawah dan kirimkan di header x-api-key.",
@@ -1405,7 +1405,7 @@
     ],
     "privacy": [
       "Radar Price disediakan oleh Radar Price. Situs ini tidak memiliki akun atau login. Jika Anda menggunakan formulir kontak, menetapkan peringatan harga, atau meminta kunci API, kami menyimpan detail yang Anda berikan (seperti alamat email Anda) hanya untuk menjalankan fitur tersebut. Pilihan bahasa, negara, dan tema Anda disimpan di peramban Anda.",
-      "Iklan, jika diaktifkan, disajikan oleh Google AdSense, yang mungkin menggunakan cookie untuk menampilkan iklan yang relevan. Anda dapat mengaturnya di pengaturan iklan Google.",
+      "Iklan, bila diaktifkan, ditayangkan oleh Google AdSense, yang dapat menggunakan cookie untuk menampilkan iklan yang relevan. Anda dapat mengelolanya di setelan iklan Google Anda. Vendor pihak ketiga, termasuk Google, menggunakan cookie untuk menayangkan iklan berdasarkan kunjungan Anda sebelumnya ke situs ini atau situs lain, dan cookie periklanan Google memungkinkan iklan yang dipersonalisasi. Penayangan iklan dapat mengumpulkan alamat IP, jenis perangkat dan peramban, serta URL halaman Anda, dan dapat menggunakan suar web atau piksel. Anda dapat memilih keluar dari periklanan yang dipersonalisasi di Google Ads Settings (adssettings.google.com) atau di aboutads.info. Kebijakan ini dioperasikan oleh Radar Price, terakhir diperbarui 11 Desember 2026; kontak support@radarprice.org.",
       "Kami menghitung kunjungan dengan penghitung kami sendiri. Pada setiap tampilan halaman kami hanya menyimpan jalur halaman, nama situs asal Anda, negara, jenis perangkat, dan bahasa. Penghitung ini tidak pernah menyimpan alamat IP, cookie, atau apa pun yang mengidentifikasi Anda, dan statistik ini hanya digunakan secara agregat untuk meningkatkan situs.",
       "Kami menggunakan Google Analytics untuk memahami, secara agregat, bagaimana pengunjung menggunakan situs ini. Google Analytics mengumpulkan data penggunaan seperti halaman yang dikunjungi, perkiraan lokasi, serta jenis perangkat dan peramban, dan memasang cookie untuk tujuan ini, berdasarkan kebijakan privasi Google sendiri. Di Wilayah Ekonomi Eropa, Britania Raya, dan Swiss, penyimpanan analitik dan iklan dinonaktifkan secara default. Kami tidak pernah menggunakan data ini untuk mengidentifikasi pengunjung secara individu, dan Anda dapat memilih untuk tidak ikut serta kapan saja dengan add-on peramban opt-out Google Analytics.",
       "Pesan kontak juga mencatat alamat jaringan asal pengirimannya, agar kami dapat membalas dan mencegah penyalahgunaan. Anda dapat meminta kami menghapus data Anda kapan saja — lihat halaman penghapusan data."
@@ -1415,8 +1415,8 @@
       "Jika Anda melihat harga yang salah, beri tahu kami asetnya, negaranya, dan di mana Anda melihat nilai yang benar."
     ],
     "terms": [
-      "Dengan menggunakan {site}, Anda menyetujui ketentuan ini. Situs ini disediakan untuk informasi umum.",
-      "Harga, grafik, dan estimasi bersifat indikatif, dapat tertunda atau keliru, dan tidak boleh dijadikan satu-satunya dasar untuk transaksi atau pembelian.",
+      "Dengan menggunakan {site}, Anda menyetujui ketentuan ini. Situs disediakan untuk informasi umum. Terakhir diperbarui: 11 Desember 2026. Halaman dapat memuat iklan berlabel dan tautan mitra (afiliasi) yang diungkapkan; pembelian melalui tautan afiliasi dapat memberi kami komisi tanpa biaya tambahan bagi Anda, dan iklan tidak pernah mengubah harga atau perkiraan yang ditampilkan.",
+      "Harga, grafik, dan perkiraan bersifat indikatif, dapat tertunda atau salah, dan tidak boleh digunakan sebagai satu-satunya dasar transaksi atau pembelian. Selalu konfirmasi harga akhir dengan penjual sebelum bertransaksi atau membeli.",
       "Anda tidak boleh menyalin data dalam jumlah besar atau menjualnya kembali. Untuk akses otomatis, gunakan API gratis kami dan cantumkan nama situs.",
       "Kami dapat mengubah atau menghentikan bagian mana pun dari layanan kapan saja dan kami tidak bertanggung jawab atas kerugian akibat penggunaannya.",
       "Layanan ini disediakan oleh Radar Price.",

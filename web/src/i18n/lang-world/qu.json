@@ -170,7 +170,7 @@
     "est_median_used": "Tukuy pachapa yupaypa tiyaninmi: chawpi usasqa quri descuento {p}%.",
     "est_size_note": "Maskasqa yapay mana kaq sayaykunaqa (kuskan unsa, tola ima) chullusqa chanillatam rikuchinku.",
     "rates_title": "{cur} contra tikray ratekuna",
-    "rates_sub": "Chawpi qhatu ratekuna — mayninpi qhipayta atin",
+    "rates_sub": "Referencia tasakuna (rantiy hinaspa qhatuy chawpi) — wakin pachakuna unayman",
     "rates_desc": "Kawsaypi tikray ratekuna, pachapa hatun qullqi layakuna {cur} contra, qullqi tikraq ima.",
     "curr_title": "Kawsaypi tikray ratekuna — Tukuy 166 qullqi USD contra",
     "curr_desc": "Tukuy 166 qullqikunapaq kawsaypi tikray ratekuna Hukllachasqa Amirika Suyukunaqa dólarpa contranpi, qullqi tikraqwanpas.",
@@ -414,7 +414,7 @@
     "dv_scope_starter": "Chaniyuq metal kuna, crypto, energía, qullqi layakuna ima",
     "dv_scope_local": "Tukuy imakuna + sapa llaqta rantiy chanikuna",
     "dv_scope_all": "Tukuy imakuna",
-    "dv_plans_note": "Chanikunaqa USD sapa killa, tikrakunmanmi. Mana chaniyuq llavekunaqa aprobaciónta munan; pagay llavekunaqa pagay confirmakuptin kikillanmanta activakun. Empresa utaq aswan hatun limitekuna: Credits: price=1, rates=2, chart=10, overview=25; daily = burst cap.",
+    "dv_plans_note": "Preciokunaqa USD killapi hinaspa tikrakunman. Limitkunaqa credits, manam mañakuy cruda: huk precioqa 1 credit, tasakuna 2, grafico/historia 10, hunt'asqa resumen 25, simbolokuna 5 hinaspa huk local dato huñu 10. P'unchay yupayqa p'unchay limite; killa topeqa sostenido limite. Ancho de bandaqa uso justo tope respuesta byte cheqaq apachisqa patapi (respuestakuna gzip-comprimido). Qollqenaq llavekunaqa aprobacion munanku; pagasqa llavekunaqa kikillan activo pago cheqaqchasqa qhipa. Pagasqa llavekuna credits escalera qallariy ñawpaq aprobasqa ñawpaq yupayninkuta waqaychanku ñawpaq musuqchayninkukama — manam pipas uraykachisqachu. Manam ima plan sapallan qonchu comercial llamk'achiy utaq hukmanta rakiy derechokunata. Empresa utaq aswan hatun limitkuna:",
     "dv_app_note": "Pagay plankunaqa manam app ukhupi qhatukunchu. Suscribinaykipaq utaq musuqchinaykipaq, web sitiuykupi ruwakukuna p'anqata kichay — chaypi planiyki, API llaveyki ima kikillan kan.",
     "dv_app_btn": "Web sitiota kichay",
     "dv_contact_us": "ñuqaykuwan tupay",
@@ -451,7 +451,7 @@
     "dv_ep_rates": "166 qullqi laya ratekuna USD contra",
     "dv_ep_symbols": "Tukuy simbolokuna, llaveyki paykunata hunt'anchu manachu ima",
     "dv_ep_usage": "Planiyki, alcance nisqayki, kunan p'unchaw usayki ima",
-    "dv_headers_note": "Sapa kutichiy pi headerkuna: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Limiteta yalliruptiykiqa HTTP 429 chaskinki. Kutichiykunata waqaychay, sitioman credito quy.",
+    "dv_headers_note": "Headers sapa respuestapi: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Limite patapi HTTP 429 chaskinki. Ama hina kaspa respuesta cachepi waqaychay hinaspa sitioman credito qoy.",
     "dv_supported": "Yanapasqa imakuna",
     "dv_faq_title": "Sapa kuti tapukuykuna",
     "dv_cat_precious": "Chaniyuq metal kuna (quri, qullqi, platino, palladium)",
@@ -471,7 +471,7 @@
     "dv_k_index": "índisekuna",
     "dv_k_forex": "qullqi laya paarkuna",
     "dv_faq1_q": "¿Chiqaptachu chanin API mana chaniyuq?",
-    "dv_faq1_a": "Arí. Mana chaniyuq planqa tukuy qatisqayku imakunata hunt'an — achka chanin APIkuna mana apamun imakunata ima hunt'aspa — sapa killapi 10,500 mañakuykunawan. Mana chaniyuq llavekunaqa makiwan aprobasqa kan, sapa kuti huk p'unchaw ukhupi, sitioman credito quyta mañayku.",
+    "dv_faq1_a": "Arí. Qollqenaq planqa llapan activo qhawakusqaykuta qatan — mercancía cola larga achka precio API mana apaqkunawan kuska — 10,500 credits killapi (1,050 credits/day, p'unchay limite, 110 credits/minute, 100 MB/month uso justo ancho de banda)wan. Huk precio waqayqa 1 credit, tasakuna 2, grafico 10 hinaspa hunt'asqa resumen 25. Qollqenaq llavekunaqa makiwan aprobasqa, yachaqlla huk p'unchay ukhupi, hinaspa mañayku sitioman credito qonaykita.",
     "dv_faq2_q": "¿Hayk'aqmi willakuy musuq?",
     "dv_faq2_a": "Bitcoinwan Ethereumwan sapa 15 segundokuna musuqchakun. Quri, qullqi, huk criptomonedakunapaq kichasqa p'anqakuna sapa 30 segundokuna qhipa chaninta qhawan. Huk chanikuna qhatunkuna kichasqa kaptin sapa kuti musuqchakun, mayninpi qhipayta atin. Mana mayqin planpas tick-by-tick datota nitaq garantisqa aswan hatun dato watata qunchu. Sapa kutichiy musuqchay pachayuqmi.",
     "dv_faq3_q": "¿Ima imakunataq hunt'asqa kan?",
@@ -705,12 +705,12 @@
       "{site} — 323 chani qillqakuna — 157 kaqkuna, 166 qullqikuna US dolarpa contranpi — 215 llaqtakunapi, 97 simikunapi (49 radarprice.orgpi, 48 astawan world.radarprice.orgpi), qhawasqa llaqta chanikunawan, mana qullqiyuq APIwan.",
       "Chanikuna runa qhatu datomanta hamun. Kichasqa p'anqakuna utqay qhatukunapi (quri, qullqi, energia, criptomonedakuna) sapa 30 segundokuna qhipa chaninta qhawan; huk chanikuna mayninpi qhipayta atin. Wakin chanikuna runa p'anqakunamanta icha makiwan musuqchakun, p'unchawnintapas rikuchin.",
       "Kay llaqta rantiy yupaykunaqa sapa kuti imanakunata, ruwana chanikunata, qhatuq yapaykunata ima tukuy pachapa chaninman yapan, fuentekuna, p'unchaw ima qhachisqa. Yupaykunam, manam cotizacionchu.",
-      "Quri chanin, zakat, ganancia, unidadkuna yupana kunata, qullqi tikraqta, chanin yuyaykuchikunata ima qunayku."
+      "Quspanchis calculadorakunata quri chaninpaq, zakat, ganancia hinaspa unidadkunapaq, qolqe tikraqta hinaspa precio willakuykunata. Radar Priceqa huk independiente precio willakuy servicio: paypa munayninmi qawachiy precio mundialkunata qampa simiykipi hinaspa qolqeykipi, investigación local originalwan kuska — ima rantisqankuta comerciantekuna, asociacionkuna hinaspa oficial pukyukuna 198 suyukunapi, pukyu hinaspa p'unchaywan lloqsichisqa. Ñoqaykuqa dato lloqsichiyku, manam prediccionkuna cheqaq hina; pantaykuna cheqaqchasqa support@radarprice.org-man willakusqa allinchasqa, hinaspa metodología p'anqaqa sut'inchan imayna sapa yupay ruwasqa."
     ],
     "privacy": [
-      "Manam cuentakunata, kikin willakuykunata mañaykuchu. Simiykita, llaqtaykita, temayki akllayllatam navegadorniykipi waqaychayku.",
-      "Anunciokuna, k'anchachisqa kaptinqa, Google AdSense nisqawanmi qhachisqa kan, payqa cookies nisqata usayta atinman allin anunciokunata qhachinapaq. Kayta Google anuncio kamachiykunaykipi kamachiyta atinki.",
-      "Mana sutiyuq, huñusqa watukuy yupaykunaqa huñusqata kanman sitiota allinchanapaq.",
+      "Radar Priceqa Radar Price qosqa. Sitioqa manam cuentakunayuqchu nitaq yaykuykunayuqchu. Sichus contacto formulariota llamk'achinki, precio willakuyta churanki utaq API llave mañanki, ñoqayku waqaychayku willakuykuna qosqaykita (qampa correo direccionniyki hina) chay funcionta purichinapaqlla. Qampa simi, suyu hinaspa tema akllaykuna waqaychasqa navegadorniykipi.",
+      "Anunciokuna, activo kaptin, Google AdSense qosqa, payqa cookie llamk'achinman anuncio pertinente qawachinapaq. Kayta kamachiyta atinki Google anuncio configuracionniykipi. Tercero vendejkuna, Googlewan kuska, cookie llamk'achinku anuncio qonapaq ñawpaq watukuykikuna kay sitioman utaq huk sitiokunaman hina, hinaspa Google anuncio cookie personalizado anunciokunata kichan. Anuncio qoyqa huñunman IP direccionniykita, dispositivo hinaspa navegador laya hinaspa p'anqa URL, hinaspa web beacon utaq pixel llamk'achinman. Personalizado anunciomanta lloqsiyta atinki Google Ads Settings (adssettings.google.com) utaq aboutads.info-pi. Kay politicaqa Radar Price purichisqa, qhipa musuqchasqa 11 December 2026; contacto support@radarprice.org.",
+      "Ñoqayku watukuykunata yupayku ñoqaykuq primera parte contadornikuwan. Sapa p'anqa qawaypaq waqaychayku p'anqa ñanta, sitio referenciaqpa sutinta, suyuta, dispositivo layata hinaspa simita. Kay contadorqa manam hayk'aqpas waqaychanchu IP direccionkunata, cookiekunata nitaq ima qamta riqsiqta, hinaspa kay estadisticakunaqa llamk'achisqa huñullapi sitiota allinchanapaq.",
       "Google Analytics nisqata usayku, huñupi, imayna visitakuna sitiota usasqankuta entiendenaykupaq. Google Analyticsqa usay willakuykunata huñun, aknata qhawasqa p'anqakuna, yaqa maypi kasqan, aparato, browser laya ima, chaypaq cookie nisqakunata churan, kikin Google pakay políticanhina. Europa Economía Área, Reino Unido, Suiza nisqakunapitaq, analítica, publicidad waqaychay ima ñawpaqmantapacha desactivasqa kan. Kay willakuykunataqa manam sapakama visitata riqsinapaqchu usayku, hayk'aqpas Google Analytics opt-out browser yapayninwan lluqsiyta atinki.",
       "Tupay willaykunaqa maymanta apachisqa kasqan red direcciontapas registranku, kutichinaykupaq, mana allin ruway hark'anaykupaq ima. Hayk'aqpas willakuyniykita borrachiyta mañakuwankiman — willakuy borray p'anqata qhaway."
     ],
@@ -719,8 +719,8 @@
       "Mana allin chaninta qhawaqtiykiqa, imata, llaqtata, maypi allin chaninta tarirqanki chayta willamuwayku."
     ],
     "terms": [
-      "{site} usaspaqa, kay kamachikuykunawanmi ari nichinki. Sitioqa general willakuypaqmi qukusqa.",
-      "Chanikuna, siq'ikuna, yupaykunaqa yuyaypaqlla, qhipakunataq, mana allinpas kanman, manam huklla qhatuy utaq rantiy ruwanapaq sapallanchu usakunman.",
+      "{site} llamk'achispayki kay condicionkunata arí ninki. Sitioqa qosqa general willakuypaq. Qhipa musuqchasqa: 11 December 2026. P'anqakunaqa apanman etiquetado anuncio hinaspa socio enlace willakusqa (affiliate); huk rantikuy affiliate enlacewan ñoqaykuman comision qonman qampaq mana yapasqa costowan, hinaspa anuncioqa manam hayk'aqpas tikranchu precio utaq estimacion qawachisqakunata.",
+      "Preciokuna, graficokuna hinaspa estimacionkunaqa indicativo, unayman utaq pantasqa kanman, hinaspa manam llamk'achina sapallan cimientohina huk comerciopaq utaq rantikuypaq. Wiñaypaq cheqaqchay qhipa preciota vendejwan comerciay utaq rantikuy ñawpaq.",
       "Manam willakuykunata achkata copiayta, yapayta qhatuyta atinkichu. Automatico haykunapaqqa mana chaniyuq API nisqaykuta usay, sitioman credito quy.",
       "Serviciopa ima partenpas tikrayta utaq sayachiyta atiyku mayk'aqpas, usayninmanta pérdidas nisqamantaqa manam responsablechu kayku.",
       "Serviciotaqa Radar Price qun.",
@@ -733,7 +733,7 @@
     ],
     "cookies": [
       "Navegador waqaychayllata usayku simiykita, llaqtaykita, temaykita yuyarinapaq.",
-      "Anunciokuna, k'anchachisqa kaptinqa, Google AdSense nisqawanmi qhachisqa kan, chayqa cookies nisqata churarqunman allin anunciokunata qhachinapaq. Kayta Google anuncio kamachiykunaykipi kamachiyta atinki.",
+      "Anunciokuna, activo kaptin, Google AdSense qosqa, payqa cookie churanman anuncio pertinente qawachinapaq. Kayta kamachiyta atinki Google anuncio configuracionniykipi. Tercero vendejkuna, Googlewan kuska, cookie llamk'achinku personalizado anuncio qonapaq ñawpaq watukuykikuna hina; lloqsiyta atinki Google Ads Settings (adssettings.google.com) utaq aboutads.info-pi.",
       "Consentimiento nisqa necesario kaq regionkunapi watukuqkunaqa tapusqa kanqaku publicidad cookies nisqakuna usakunankumanta ñawpaq.",
       "Analítica cookie kuna: Google Analyticsqa cookie nisqakunata churan (aknata _ga) visitakunata yupananpaq, imayna sitio huñupi usakusqanta tupunanpaq ima. Europa Economía Área, Reino Unido, Suiza nisqakunapitaq, kay cookie kunaqa ñawpaqmantapacha desactivasqakuna kanku."
     ],

@@ -170,7 +170,7 @@
     "est_median_used": "Bingeha texmîna cîhanî: erzaniya zêrê bikarhatî ya navincî %{p}.",
     "est_size_note": "Mezinahiyên ku prîma wan a lêkolînkirî tune ye (nîv ons, tola) tenê nirxa helandinê nîşan didin.",
     "rates_title": "Rêjeyên danûstandinê li hember {cur}",
-    "rates_sub": "Rêjeyên navîna bazarê — carinan dikarin dereng bimînin",
+    "rates_sub": "Rêjeyên referansê (navenda kirîn û firotinê) — dibe ku carinan dereng bikevin",
     "rates_desc": "Rêjeyên danûstandinê yên zindî yên diravên sereke yên cîhanê li hember {cur}, tevî veguherînereke diravan.",
     "curr_title": "Rêjeyên danûstandinê yên zindî — Hemû 166 dirav li hember USD",
     "curr_desc": "Rêjeyên danûstandinê yên zindî yên hemû 166 diravan li hember dolarê Amerîkî, tevî veguherînera diravan.",
@@ -414,7 +414,7 @@
     "dv_scope_starter": "Metalên hêja, krîpto, enerjî û dirav",
     "dv_scope_local": "Hemû sermaye + buhayên herêmî li gorî welatan",
     "dv_scope_all": "Hemû sermaye",
-    "dv_plans_note": "Buha bi dolarên Amerîkî mehane ne û dikarin biguherin. Mifteyên belaş hewceyî pejirandinê ne; mifteyên bi pere piştî piştrastkirina dayînê bixweber çalak dibin. Ji bo sînorên şîrketî an bilindtir: Credits: price=1, rates=2, chart=10, overview=25; daily = burst cap.",
+    "dv_plans_note": "Buha USD mehane ne û dibe ku biguherin. Sînor credits in, ne daxwazên xav: buhayekî tenê 1 credit e, rêje 2, grafîk/dîrok 10, nihêrîna giştî ya tam 25, sembol 5 û komeke daneyên herêmî 10. Hejmarê rojane sînorekî rojane ye; sînorê mehane sînorê domdar e. Firehiya bandê sînorekî bikaranîna dadperwer e li ser byteyên bersivê yên ku bi rastî hatine şandin (bersiv gzip-compressed in). Mifteyên belaş pêdivî bi pejirandinê hene; mifteyên bi pere piştî piştrastkirina dravdanê bixweber çalak dibin. Mifteyên bi pere yên ku berî ketina meriyetê ya pêpelûka credits hatine pejirandin heta nûkirina xwe ya yekem hejmartina xwe ya berê diparêzin — kes nayê daxistin. Tu plan bi tena serê xwe mafên bikaranîna bazirganî an ji nû ve belavkirinê nade. Ji bo pargîdanî an sînorên bilindtir:",
     "dv_app_note": "Planên bi pere di nav sepanê de nayên firotin. Ji bo abonebûn an nûkirinê, rûpela pêşvebiran li ser malpera me veke — plana te û mifteya te ya API li wir tam heman in.",
     "dv_app_btn": "Malperê veke",
     "dv_contact_us": "bi me re têkilî dayne",
@@ -451,7 +451,7 @@
     "dv_ep_rates": "166 rêjeyên diravan li hember USD",
     "dv_ep_symbols": "Her sembol û gelo mifteya te wê digire",
     "dv_ep_usage": "Plana te, çarçoveya te û bikaranîna te ya îro",
-    "dv_headers_note": "Sernivîsên li ser her bersivê: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Li ser sînorê tu HTTP 429 distînî. Ji kerema xwe bersivan tomar bike (cache) û malperê binav bike.",
+    "dv_headers_note": "Serlavokên di her bersivê de: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Ger tu ji sînorekî derbas bibî tu HTTP 429 digirî. Ji kerema xwe bersivan cache bike û malperê bi nav bike.",
     "dv_supported": "Sermayeyên piştgirîkirî",
     "dv_faq_title": "Pirsên ku gelek caran tên pirsîn",
     "dv_cat_precious": "Metalên hêja (zêr, zîv, platîn, paladyûm)",
@@ -471,7 +471,7 @@
     "dv_k_index": "îndeks",
     "dv_k_forex": "cotên diravan",
     "dv_faq1_q": "API ya buhayan bi rastî belaş e?",
-    "dv_faq1_a": "Erê. Plana Belaş her sermayeya ku em dişopînin digire — tevî kelûpelên dûrdirêj ên ku piraniya APIyên buhayan qet nagirin — bi 10,500 daxwazan mehane. Mifteyên belaş bi destan tên pejirandin, bi gelemperî di nav rojekê de, û em ji te dixwazin ku tu malperê binav bikî.",
+    "dv_faq1_a": "Erê. Plana Free her hebûna ku em dişopînin digire nav xwe — di nav de kelûpelên dûvik-dirêj ên ku piraniya APIyên buhayê qet nînin — bi 10,500 credits mehane (1,050 credits/roj, sînorê rojane, 110 credits/deqîqe, 100 MB/meh firehiya banda bikaranîna dadperwer). Bangeke buhayê tenê 1 credit e, rêje 2, grafîk 10 û nihêrîna giştî ya tam 25. Mifteyên belaş bi destan tên pejirandin, bi gelemperî di nav rojekê de, û em dixwazin ku tu malperê bi nav bikî.",
     "dv_faq2_q": "Dane çend teze ne?",
     "dv_faq2_a": "Bitcoin û Ethereum her 15 çirkeyan têne nûkirin. Ji bo zêr, zîv û krîptopereyên din, rûpelên vekirî her 30 çirkeyan bihayê herî dawî kontrol dikin. Bihayên din dema bazarên wan vekirî ne bi rêkûpêk têne nûkirin û carinan dikarin dereng bimînin. Tu plan daneyên tick-by-tick an temenê herî zêde yê daneyan ê garantîkirî nade. Her bersiv dema nûkirinê dihewîne.",
     "dv_faq3_q": "Kîjan sermaye tên girtin?",
@@ -705,11 +705,11 @@
       "{site} — 323 tomarên bihayê — 157 hebûn û 166 pere li hember dolarê DYA — li 215 welatan û 97 zimanan (49 li radarprice.org û 48 yên din li world.radarprice.org), bi bihayên herêmî yên piştrastkirî û API-ya belaş.",
       "Biha ji daneyên bazarê yên giştî tên. Rûpelên vekirî li bazarên bilez (zêr, zîv, enerjî, krîptopere) her 30 çirkeyan bihayê herî dawî kontrol dikin; bihayên din carinan dikarin dereng bimînin. Hin biha ji rûpelên giştî an bi destan têne nûkirin û dîrokê nîşan didin.",
       "Texmînên firotanê yên herêmî bacên asayî, mesrefên çêkirinê û prîmên firoşkaran li buhaya cîhanî zêde dikin, bi çavkanî û tarîxê têne nîşandan. Ew texmîn in, ne pêşniyarên buhayê ne.",
-      "Em her wiha hesibandinên ji bo nirxa zêr, zekat, qezenc û yekîneyan, veguherînereke diravan û hişyariyên buhayan pêşkêş dikin."
+      "Em her weha hesabkeran ji bo nirxê zêr, zekatê, qezencê û yekîneyan, veguherînerekî pereyan û hişyariyên buhayê pêşkêş dikin. Radar Price xizmeteke serbixwe ya agahdariya buhayê ye: armanca wê nîşandana buhayên gerdûnî bi ziman û pereyê te ye, ligel lêkolîna herêmî ya resen — tiştê ku firoşkar, komele û çavkaniyên fermî yên 198 welatan bi rastî dixwazin, bi çavkanî û tarîxê ve tê weşandin. Em daneyan diweşînin, ne pêşbîniyan wek rastiyan; xeletiyên piştrastkirî yên ku ji support@radarprice.org re tên ragihandin tên rastkirin, û rûpela metodolojiyê rave dike ka her hejmar çawa tê çêkirin."
     ],
     "privacy": [
       "Radar Price ji aliyê Radar Price ve tê pêşkêşkirin. Malperê hesab an têketin tune ye. Ger tu forma têkiliyê bi kar bînî, hişyariya buhayê destnîşan bikî an mifteyeke API bixwazî, em hûrguliyên ku tu didî me (wekî navnîşana e-nameya te) tenê ji bo xebitandina wê taybetmendiyê tomar dikin. Hilbijartinên te yên ziman, welat û temayê di geroka te de tên tomarkirin.",
-      "Reklam, dema çalak bin, ji aliyê Google AdSense ve tên pêşkêşkirin, ku dibe ku cookieyan bi kar bîne da ku reklamên têkildar nîşan bide. Tu dikarî vê di mîhengên reklamê yên Google de birêve bibî.",
+      "Reklam, dema çalak bin, ji aliyê Google AdSense ve tên pêşkêşkirin, ku dibe ku ji bo nîşandana reklamên têkildar cookies bi kar bîne. Tu dikarî vê di mîhengên reklamê yên Google de birêve bibî. Firoşkarên aliyê sêyem, Google jî tê de, cookies bi kar tînin da ku reklamên li gorî serdanên te yên berê yên vê malperê an malperên din pêşkêş bikin, û cookies reklamê yên Google reklamên kesane gengaz dikin. Pêşkêşkirina reklamê dibe ku navnîşana IP ya te, cureya cîhaz û gerokê û URL ya rûpelê berhev bike, û dibe ku web beacons an pixels bi kar bîne. Tu dikarî di Google Ads Settings (adssettings.google.com) an li aboutads.info ji reklama kesane derkevî. Ev polîtîka ji aliyê Radar Price ve tê rêvebirin, cara dawî di 11ê Kanûna 2026an de hatiye nûkirin; bi support@radarprice.org re têkilî dayne.",
       "Em serdanan bi jimêreke aliyê yekem a xwe dijimêrin. Ji bo her dîtina rûpelê em tenê rêya rûpelê, navê malpera şander, welat, cureya amûrê û ziman tomar dikin. Ev jimêr qet navnîşanên IP, cookie an tiştekî ku te nas bike tomar nake, û ev amar tenê bi tevahî ji bo baştirkirina malperê tên bikaranîn.",
       "Em Google Analytics bi kar tînin da ku bi tevahî fêm bikin ka mêvan malperê çawa bi kar tînin. Google Analytics daneyên bikaranînê yên wekî rûpelên ku hatine dîtin, cihê nêzîk, û cureya amûr û gerokê kom dike, û ji bo vê armancê cookieyan destnîşan dike, li gorî siyaseta nepenîtiyê ya Google bixwe. Li Herêma Aborî ya Ewropayê, Keyaniya Yekbûyî û Swîsreyê, tomarkirina analîtîk û reklamê bi awayekî asayî qedexe ye. Em qet van daneyan ji bo naskirina mêvanên takekesî bi kar naynin, û tu dikarî her dem bi pêveka gerokê ya neçalakkirina Google Analytics veqetî.",
       "Peyamên têkiliyê her wiha navnîşana torê ya ku jê hatine şandin tomar dikin, da ku em bersiv bidin û nebaşiyê asteng bikin. Tu dikarî her dem ji me bixwazî ku daneyên te jê bibin — rûpela jêbirina daneyan bibîne."
@@ -719,8 +719,8 @@
       "Ger tu buhayekî şaş bibînî, sermaye, welat û cihê ku te nirxa rast dîtiye ji me re bibêje."
     ],
     "terms": [
-      "Bi bikaranîna {site} tu van mercan dipejirînî. Malper ji bo agahiyên giştî tê pêşkêşkirin.",
-      "Buha, nexşe û texmîn nîşander in, dibe ku dereng an şaş bin, û divê wekî bingeha yekane ya bazirganî an kirînê neyên bikaranîn.",
+      "Bi bikaranîna {site} tu van mercan qebûl dikî. Malper ji bo agahdariya giştî tê pêşkêşkirin. Nûkirina dawî: 11ê Kanûna 2026an. Rûpel dibe ku reklamên nîşankirî û girêdanên hevkarên (affiliate) eşkerekirî hebin; kirînek bi riya girêdana affiliate dibe ku bêyî lêçûneke zêde ji bo te ji me re komîsyonekê bîne, û reklam qet buhayên an texmînên nîşandayî naguherîne.",
+      "Buha, grafîk û texmîn nîşan in, dibe ku dereng bikevin an xelet bin, û divê wek bingeha tenê ya danûstandin an kirînê neyên bikaranîn. Berî danûstandin an kirînê her tim buhayê dawî bi firoşkar re piştrast bike.",
       "Tu nikarî daneyan bi girseyî kopî bikî an ji nû ve bifroşî. Ji bo gihîştina otomatîk API ya me ya belaş bi kar bîne û malperê binav bike.",
       "Em dikarin her beşekî xizmetê her dem biguherînin an rawestînin û em ji ziyanên ji bikaranîna wê ne berpirsiyar in.",
       "Xizmet ji aliyê Radar Price ve tê pêşkêşkirin.",
@@ -733,7 +733,7 @@
     ],
     "cookies": [
       "Em tenê depoya gerokê ya ku ji bo bîranîna ziman, welat û temaya te hewce ye bi kar tînin.",
-      "Reklam, dema çalak bin, ji aliyê Google AdSense ve tên pêşkêşkirin, ku dibe ku cookieyan destnîşan bike da ku reklamên têkildar nîşan bide. Tu dikarî vê di mîhengên reklamê yên Google de birêve bibî.",
+      "Reklam, dema çalak bin, ji aliyê Google AdSense ve tên pêşkêşkirin, ku dibe ku ji bo nîşandana reklamên têkildar cookies deyne. Tu dikarî vê di mîhengên reklamê yên Google de birêve bibî. Firoşkarên aliyê sêyem, Google jî tê de, cookies bi kar tînin da ku reklamên kesane yên li gorî serdanên te yên berê pêşkêş bikin; tu dikarî di Google Ads Settings (adssettings.google.com) an li aboutads.info derkevî.",
       "Mêvanên li herêmên ku destûrê dixwazin, berî ku cookieyên reklamê werin bikaranîn dê werin pirsîn.",
       "Cookieyên analîtîkê: Google Analytics cookieyan (wekî _ga) destnîşan dike da ku serdanan bijimêre û çawa malper bi tevahî tê bikaranîn bipîve. Li Herêma Aborî ya Ewropayê, Keyaniya Yekbûyî û Swîsreyê, ev cookie bi awayekî asayî qedexe dimînin."
     ],

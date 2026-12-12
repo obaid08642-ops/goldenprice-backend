@@ -170,7 +170,7 @@
     "est_median_used": "Batayan ng pandaigdigang pagtatantya: median na diskwento para sa ginamit na ginto {p}%.",
     "est_size_note": "Ang mga sukat na walang sinaliksik na premium (kalahating onsa, tola) ay nagpapakita lamang ng halaga sa pagkatunaw.",
     "rates_title": "Mga exchange rate laban sa {cur}",
-    "rates_sub": "Mid-market na rate — minsan ay maaaring maantala",
+    "rates_sub": "Mga reference rate (gitna ng bili at benta) — maaaring maantala kung minsan",
     "rates_desc": "Live na exchange rate ng mga pangunahing pera sa mundo laban sa {cur}, kasama ang currency converter.",
     "curr_title": "Live na Exchange Rate — Lahat ng 166 Currency laban sa USD",
     "curr_desc": "Live na exchange rate ng lahat ng 166 pera laban sa dolyar ng US, kasama ang currency converter.",
@@ -422,7 +422,7 @@
     "dv_ep_symbols": "Bawat simbolo at kung saklaw ito ng iyong key",
     "dv_ep_usage": "Ang iyong plano, saklaw at paggamit ngayon",
     "dv_everything": "Lahat",
-    "dv_faq1_a": "Oo. Saklaw ng Free plan ang bawat asset na sinusubaybayan namin — kabilang ang long-tail commodities na hindi man lang dala ng karamihan sa mga price API — na may 10,500 request bawat buwan. Manu-manong inaaprubahan ang mga libreng key, karaniwan sa loob ng isang araw, at hinihiling namin na i-credit mo ang site.",
+    "dv_faq1_a": "Oo. Saklaw ng Free plan ang bawat asset na sinusubaybayan namin — kabilang ang long-tail na mga kalakal na wala talaga sa karamihan ng price API — na may 10,500 credits bawat buwan (1,050 credits/araw, pang-araw-araw na limit, 110 credits/minuto, 100 MB/buwan fair-use bandwidth). Ang single-price call ay nagkakahalaga ng 1 credit, rates 2, chart 10 at buong overview 25. Manu-manong inaaprubahan ang mga libreng key, karaniwan sa loob ng isang araw, at hinihiling naming banggitin ang site.",
     "dv_faq1_q": "Totoo bang libre ang price API?",
     "dv_faq2_a": "Nag-a-update ang Bitcoin at Ethereum bawat 15 segundo. Para sa ginto, pilak at iba pang cryptocurrency, sinusuri ng mga bukas na pahina ang pinakabagong presyo bawat 30 segundo. Regular na nag-a-update ang ibang presyo habang bukas ang kanilang merkado at minsan ay maaaring maantala. Walang planong nagbibigay ng tick-by-tick na datos o garantisadong pinakamataas na edad ng datos. Kasama sa bawat sagot ang oras ng update.",
     "dv_faq2_q": "Gaano kabago ang data?",
@@ -438,7 +438,7 @@
     "dv_free_approval": "(libre, kailangan ng pag-apruba)",
     "dv_free_word": "Libre",
     "dv_getkey": "Kumuha ng key",
-    "dv_headers_note": "Mga header sa bawat tugon: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Kapag lumampas sa limit, makakakuha ka ng HTTP 429. Mangyaring i-cache ang mga tugon at i-credit ang site.",
+    "dv_headers_note": "Mga header sa bawat response: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Kapag lumampas sa limit, makakakuha ka ng HTTP 429. Paki-cache ang mga response at banggitin ang site.",
     "dv_intro": "Gamitin ang aming mga presyo sa iyong app, spreadsheet, bot o website. JSON sa HTTPS, 5 taon ng pang-araw-araw na history, 166 currency. Humingi ng libreng key sa ibaba; itinataas ng mga bayad na plano ang mga limit, at binubuksan ng Pro, Business at Local ang bawat kategorya — kabilang ang mga presyo ng metal na pang-industriya, sakahan, stock at index na hindi ibinebenta ng karamihan sa mga API. 323 tala ng presyo — 157 asset at 166 pera laban sa dolyar ng US — sa 215 bansa at 97 wika (49 sa radarprice.org at 48 pa sa world.radarprice.org), na may na-verify na lokal na presyo at libreng API.",
     "dv_k_agri": "agrikultura",
     "dv_k_crypto": "mga cryptocurrency",
@@ -459,7 +459,7 @@
     "dv_plan": "Plano",
     "dv_plan_label": "Plano",
     "dv_plans": "Mga plano",
-    "dv_plans_note": "Ang mga presyo ay USD bawat buwan at maaaring magbago. Kailangan ng pag-apruba ang mga libreng key; awtomatikong maa-activate ang mga bayad na key pagkatapos makumpirma ang bayad. Enterprise o mas mataas na limit: Credits: price=1, rates=2, chart=10, overview=25; daily = burst cap.",
+    "dv_plans_note": "Ang mga presyo ay USD bawat buwan at maaaring magbago. Ang mga limit ay credits, hindi raw na requests: ang isang presyo ay nagkakahalaga ng 1 credit, rates 2, chart/history 10, ang buong overview 25, symbols 5 at lokal na dataset 10. Ang pang-araw-araw na bilang ay pang-araw-araw na limit; ang buwanang cap ang pangmatagalang limit. Ang bandwidth ay fair-use cap sa response bytes na talagang ipinadala (gzip-compressed ang mga response). Kailangan ng pag-apruba ang mga libreng key; awtomatikong nag-a-activate ang mga bayad na key pagkatapos makumpirma ang bayad. Ang mga bayad na key na naaprubahan bago nagkabisa ang credit ladder ay pinananatili ang dating pagbibilang hanggang sa unang renewal — walang ibinababa. Walang plano na sa sarili nito ay nagbibigay ng karapatan sa komersyal na paggamit o muling pamamahagi. Para sa enterprise o mas mataas na limit:",
     "dv_app_note": "Hindi ibinebenta ang mga bayad na plano sa loob ng app. Para mag-subscribe o mag-renew, buksan ang pahina ng mga developer sa aming website — eksaktong pareho ang iyong plano at API key doon.",
     "dv_app_btn": "Buksan ang website",
     "dv_price": "Presyo",
@@ -705,11 +705,11 @@
       "{site} — 323 tala ng presyo — 157 asset at 166 pera laban sa dolyar ng US — sa 215 bansa at 97 wika (49 sa radarprice.org at 48 pa sa world.radarprice.org), na may na-verify na lokal na presyo at libreng API.",
       "Nagmumula ang mga presyo sa pampublikong datos ng merkado. Sinusuri ng mga bukas na pahina ang pinakabagong presyo bawat 30 segundo sa mabilis na mga merkado (ginto, pilak, enerhiya, cryptocurrency); ang ibang presyo ay minsan maaaring maantala. Ang ilang presyo ay ina-update mula sa pampublikong pahina o mano-mano at nagpapakita ng petsa.",
       "Idinaragdag ng mga lokal na tantiya sa tingian ang karaniwang buwis, making charge at premium ng dealer sa global na presyo, kasama ang pinagmulan at petsa. Tantiya ang mga ito, hindi quotation.",
-      "Nag-aalok din kami ng calculator para sa halaga ng ginto, zakat, kita at unit, currency converter, at price alert."
+      "Nag-aalok din kami ng mga calculator para sa halaga ng ginto, zakat, tubo at mga yunit, currency converter at mga alerto sa presyo. Ang Radar Price ay isang independiyenteng serbisyo ng impormasyon sa presyo: layunin nitong ipakita ang mga pandaigdigang presyo sa iyong wika at pera, kasama ang orihinal na lokal na pananaliksik — kung magkano talaga ang sinisingil ng mga dealer, asosasyon at opisyal na pinagmulan sa 198 bansa, inilathala nang may pinagmulan at petsa. Naglalathala kami ng datos, hindi mga hula bilang katotohanan; ang mga kumpirmadong pagkakamaling iniulat sa support@radarprice.org ay itinatama, at ipinaliliwanag ng pahina ng metodolohiya kung paano ginagawa ang bawat numero."
     ],
     "privacy": [
       "Ang Radar Price ay ibinibigay ng Radar Price. Walang account o login ang site. Kung gagamitin mo ang contact form, magtatakda ng price alert o hihingi ng API key, iimbakin lamang namin ang mga detalyeng ibinigay mo (gaya ng email address mo) upang patakbuhin ang feature na iyon. Ang mga pinili mong wika, bansa at tema ay iniimbak sa browser mo.",
-      "Kapag naka-enable ang ads, ipinapakita ang mga ito ng Google AdSense, na maaaring gumamit ng cookies para magpakita ng kaugnay na ads. Mapamamahalaan mo ito sa iyong Google ad settings.",
+      "Ang mga ad, kapag naka-enable, ay inihahatid ng Google AdSense, na maaaring gumamit ng cookies upang magpakita ng mga kaugnay na ad. Maaari mo itong pamahalaan sa iyong Google ad settings. Gumagamit ang mga third-party vendor, kabilang ang Google, ng cookies upang maghatid ng mga ad batay sa iyong mga nakaraang pagbisita sa site na ito o iba pang site, at pinapagana ng advertising cookies ng Google ang personalized na mga ad. Maaaring mangolekta ang paghahatid ng ad ng iyong IP address, uri ng device at browser at URL ng pahina, at maaaring gumamit ng web beacons o pixels. Maaari kang mag-opt out sa personalized na advertising sa Google Ads Settings (adssettings.google.com) o sa aboutads.info. Ang patakarang ito ay pinatatakbo ng Radar Price, huling na-update noong 11 Disyembre 2026; makipag-ugnayan sa support@radarprice.org.",
       "Binibilang namin ang mga pagbisita gamit ang sarili naming counter. Sa bawat pagtingin sa pahina, iniimbak lamang namin ang landas ng pahina, ang pangalan ng site na pinanggalingan mo, ang bansa, ang uri ng device at ang wika. Hindi kailanman nag-iimbak ang counter na ito ng mga IP address, cookies o anumang bagay na kumikilala sa iyo, at ang mga estadistikang ito ay ginagamit lamang nang pinagsama-sama upang mapabuti ang site.",
       "Gumagamit kami ng Google Analytics upang maunawaan, nang pinagsama-sama, kung paano ginagamit ng mga bisita ang site. Nangongolekta ang Google Analytics ng datos sa paggamit gaya ng mga pahinang binisita, tinatayang lokasyon, at uri ng device at browser, at nagtatakda ng cookies para sa layuning ito, sa ilalim ng sariling patakaran sa privacy ng Google. Sa European Economic Area, United Kingdom at Switzerland, naka-disable bilang default ang analytics at advertising storage. Hindi namin kailanman ginagamit ang datos na ito upang kilalanin ang mga indibidwal na bisita, at maaari kang mag-opt out anumang oras gamit ang Google Analytics opt-out browser add-on.",
       "Itinatala rin ng mga mensahe sa contact ang network address kung saan ipinadala ang mga ito, upang makasagot kami at maiwasan ang pang-aabuso. Maaari mong hilingin sa amin na burahin ang datos mo anumang oras — tingnan ang pahina ng pagbura ng datos."
@@ -719,8 +719,8 @@
       "Kung makakita ka ng maling presyo, sabihin sa amin ang asset, bansa, at kung saan mo nakita ang tamang halaga."
     ],
     "terms": [
-      "Sa paggamit ng {site}, sumasang-ayon ka sa mga tuntuning ito. Ibinibigay ang site para sa pangkalahatang impormasyon.",
-      "Ang mga presyo, chart at tantiya ay tinatayang lamang, maaaring may pagkaantala o mali, at hindi dapat gamitin bilang tanging batayan sa anumang kalakalan o pagbili.",
+      "Sa paggamit ng {site}, sumasang-ayon ka sa mga tuntuning ito. Ang site ay ibinibigay para sa pangkalahatang impormasyon. Huling na-update: 11 Disyembre 2026. Maaaring may label na advertising at isiniwalat na partner (affiliate) links ang mga pahina; ang pagbili sa pamamagitan ng affiliate link ay maaaring magbigay sa amin ng komisyon nang walang dagdag na gastos sa iyo, at hindi kailanman binabago ng advertising ang mga ipinapakitang presyo o tantiya.",
+      "Ang mga presyo, chart at tantiya ay indikasyon lamang, maaaring maantala o mali, at hindi dapat gamitin bilang tanging batayan ng transaksyon o pagbili. Palaging kumpirmahin ang panghuling presyo sa nagbebenta bago makipagtransaksyon o bumili.",
       "Hindi ka maaaring kopyahin nang maramihan o ibenta muli ang datos. Para sa automated na access, gamitin ang libreng API namin at pakilagay ang credit sa site.",
       "Maaari naming baguhin o itigil ang anumang bahagi ng serbisyo anumang oras, at hindi kami mananagot sa pagkalugi mula sa paggamit nito.",
       "Ang serbisyo ay ibinibigay ng Radar Price.",
@@ -733,7 +733,7 @@
     ],
     "cookies": [
       "Gumagamit lamang kami ng browser storage na kailangan para maalala ang iyong wika, bansa at tema.",
-      "Kapag naka-enable ang ads, maaaring magtakda ng cookies ang Google AdSense para magpakita ng kaugnay na ads. Mapamamahalaan mo ito sa iyong Google ad settings.",
+      "Ang mga ad, kapag naka-enable, ay inihahatid ng Google AdSense, na maaaring maglagay ng cookies upang magpakita ng mga kaugnay na ad. Maaari mo itong pamahalaan sa iyong Google ad settings. Gumagamit ang mga third-party vendor, kabilang ang Google, ng cookies upang maghatid ng personalized na mga ad batay sa iyong mga nakaraang pagbisita; maaari kang mag-opt out sa Google Ads Settings (adssettings.google.com) o sa aboutads.info.",
       "Hihingin ang pahintulot ng mga bisita sa mga rehiyong nangangailangan nito bago gamitin ang advertising cookies.",
       "Analytics cookies: nagtatakda ang Google Analytics ng cookies (gaya ng _ga) upang bilangin ang mga pagbisita at sukatin kung paano ginagamit ang site nang pinagsama-sama. Sa European Economic Area, United Kingdom at Switzerland, nananatiling naka-disable bilang default ang mga cookie na ito."
     ],

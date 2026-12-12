@@ -19,7 +19,7 @@
     "range52": "Rango de 52 semanas",
     "u_mmbtu": "MMBtu",
     "dv_faq1_q": "¿La API de precios es realmente gratuita?",
-    "dv_faq1_a": "Sí. El plan Free cubre todos los activos que seguimos, incluidas materias primas poco comunes que la mayoría de las API de precios ni siquiera ofrecen, con 10.500 créditos al mes. Las claves gratuitas se aprueban manualmente, normalmente en un día, y te pedimos que acredites el sitio.",
+    "dv_faq1_a": "Sí. El plan Free cubre todos los activos que seguimos, incluidas materias primas de cola larga que la mayoría de las API de precios ni siquiera ofrecen, con 10,500 créditos al mes (1,050 créditos/día, límite diario, 110 créditos/minuto, 100 MB/mes de ancho de banda de uso justo). Una llamada de precio único cuesta 1 crédito, tipos 2, gráfico 10 y la visión general completa 25. Las claves gratuitas se aprueban manualmente, normalmente en un día, y pedimos que cites el sitio.",
     "a2": "Las tiendas añaden hechura, impuestos, aranceles de importación y un margen del distribuidor sobre el precio global, por eso el precio minorista en {country} suele ser más alto.",
     "calc_page_title": "Calculadora de oro y de zakat en {country}",
     "cmp_desc": "Compara cualquier par de activos: la relación entre ambos a lo largo del tiempo, por ejemplo la relación oro-plata.",
@@ -108,8 +108,8 @@
     "cat_forex": "Pares de divisas",
     "nw_updated": "Actualizado {t}",
     "fc_target": "Objetivo",
-    "dv_headers_note": "Encabezados en cada respuesta: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Si superas el límite, recibirás HTTP 429. Guarda las respuestas en caché y acredita el sitio.",
-    "dv_plans_note": "Los precios son en USD al mes y pueden cambiar. Las claves gratuitas necesitan aprobación; las claves de pago se activan automáticamente una vez confirmado el pago. Para Enterprise o límites superiores: Créditos: precio=1, tasas=2, gráfico/historial=10, vista completa=25, símbolos=5, datos locales=10; la cifra diaria es un límite diario.",
+    "dv_headers_note": "Encabezados en cada respuesta: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Por encima de un límite recibes HTTP 429. Almacena las respuestas en caché y cita el sitio, por favor.",
+    "dv_plans_note": "Los precios son en USD al mes y pueden cambiar. Los límites son créditos, no solicitudes sin procesar: un precio único cuesta 1 crédito, tipos 2, gráfico/historial 10, la visión general completa 25, símbolos 5 y un conjunto de datos local 10. La cifra diaria es un límite diario; el tope mensual es el límite sostenido. El ancho de banda es un tope de uso justo sobre los bytes de respuesta realmente enviados (las respuestas están comprimidas con gzip). Las claves gratuitas necesitan aprobación; las claves de pago se activan automáticamente tras confirmarse el pago. Las claves de pago aprobadas antes de que entrara en vigor la escala de créditos conservan su recuento anterior hasta su primera renovación: nadie baja de nivel. Ningún plan por sí solo concede derechos de uso comercial o redistribución. Para límites empresariales o superiores:",
     "dv_app_note": "Los planes de pago no se venden dentro de la aplicación. Para suscribirte o renovar, abre la página de desarrolladores en nuestro sitio web: tu plan y tu clave API son exactamente los mismos allí.",
     "dv_app_btn": "Abrir el sitio web",
     "nav_coins": "Monedas y unidades",
@@ -247,7 +247,7 @@
     "conv_from": "De",
     "col_7d": "7 días",
     "p_7d": "1 semana",
-    "rates_sub": "Tipos de cambio medios del mercado — pueden retrasarse a veces",
+    "rates_sub": "Tipos de referencia (punto medio de compra y venta): pueden estar retrasados a veces",
     "per_kwh": "por kWh",
     "dv_crypto": "Criptomonedas (USDT, BTC, ETH...)",
     "q3": "¿Con qué frecuencia se actualiza el precio?",
@@ -1403,8 +1403,8 @@
   },
   "legal": {
     "terms": [
-      "Al usar {site} aceptas estas condiciones. El sitio se ofrece con fines informativos generales.",
-      "Los precios, gráficos y estimaciones son orientativos, pueden tener retraso o errores, y no deben usarse como única base para una operación o compra.",
+      "Al usar {site} aceptas estos términos. El sitio se ofrece con fines de información general. Última actualización: 11 de diciembre de 2026. Las páginas pueden llevar publicidad etiquetada y enlaces de socios (afiliados) revelados; una compra mediante un enlace de afiliado puede generarnos una comisión sin coste adicional para ti, y la publicidad nunca cambia los precios ni las estimaciones mostrados.",
+      "Los precios, gráficos y estimaciones son orientativos, pueden estar retrasados o ser erróneos, y no deben usarse como única base para una operación o compra. Confirma siempre el precio final con el vendedor antes de operar o comprar.",
       "No puedes copiar los datos en masa ni revenderlos. Para el acceso automatizado usa nuestra API gratuita y cita el sitio.",
       "Podemos modificar o detener cualquier parte del servicio en cualquier momento y no respondemos de las pérdidas derivadas de su uso.",
       "El servicio es proporcionado por Radar Price.",
@@ -1414,7 +1414,7 @@
       "{site} — 323 registros de precios — 157 activos más 166 divisas frente al dólar estadounidense — en 215 países y 97 idiomas (49 en radarprice.org y 48 más en world.radarprice.org), con precios locales verificados y una API gratuita.",
       "Los precios proceden de datos públicos del mercado. Las páginas abiertas comprueban el precio más reciente cada 30 segundos en los mercados de movimiento rápido (oro, plata, energía, criptomonedas); otros precios pueden retrasarse a veces. Algunos precios se actualizan desde páginas públicas o a mano y muestran su fecha.",
       "Las estimaciones minoristas locales añaden al precio global los impuestos, la hechura y los márgenes habituales de los distribuidores, con las fuentes y la fecha indicadas. Son estimaciones, no cotizaciones.",
-      "También ofrecemos calculadoras de valor del oro, zakat, beneficios y unidades, un conversor de divisas y alertas de precio."
+      "También ofrecemos calculadoras de valor del oro, zakat, beneficios y unidades, un conversor de divisas y alertas de precios. Radar Price es un servicio independiente de información de precios: su propósito es mostrar precios mundiales en tu idioma y moneda, junto con investigación local original: lo que realmente cobran comerciantes, asociaciones y fuentes oficiales en 198 países, publicado con fuente y fecha. Publicamos datos, no predicciones como hechos; los errores confirmados comunicados a support@radarprice.org se corrigen, y la página de metodología explica cómo se produce cada número."
     ],
     "contact": [
       "Preguntas, correcciones o solicitudes de colaboración: escríbenos a support@radarprice.org o usa el formulario de abajo.",
@@ -1422,14 +1422,14 @@
     ],
     "privacy": [
       "Radar Price es proporcionado por Radar Price. El sitio no tiene cuentas ni inicios de sesión. Si usas el formulario de contacto, configuras una alerta de precio o solicitas una clave API, guardamos los datos que nos das (como tu dirección de correo electrónico) solo para hacer funcionar esa función. Tu elección de idioma, país y tema se guarda en tu navegador.",
-      "Los anuncios, cuando están activos, los sirve Google AdSense, que puede usar cookies para mostrar anuncios relevantes. Puedes gestionarlo en la configuración de anuncios de Google.",
+      "Los anuncios, cuando están activados, los sirve Google AdSense, que puede usar cookies para mostrar anuncios relevantes. Puedes gestionarlo en tu configuración de anuncios de Google. Proveedores externos, incluido Google, usan cookies para servir anuncios según tus visitas anteriores a este sitio u otros, y las cookies publicitarias de Google permiten anuncios personalizados. La publicación de anuncios puede recopilar tu dirección IP, tipo de dispositivo y navegador y la URL de la página, y puede usar balizas web o píxeles. Puedes optar por no recibir publicidad personalizada en Google Ads Settings (adssettings.google.com) o en aboutads.info. Esta política la opera Radar Price, actualizada por última vez el 11 de diciembre de 2026; contacto support@radarprice.org.",
       "Contamos las visitas con nuestro propio contador. En cada vista de página guardamos solo la ruta de la página, el nombre del sitio desde el que llegas, el país, el tipo de dispositivo y el idioma. Este contador nunca guarda direcciones IP, cookies ni nada que te identifique, y las estadísticas se usan solo de forma agregada para mejorar el sitio.",
       "Utilizamos Google Analytics para comprender, de forma agregada, cómo utilizan el sitio los visitantes. Google Analytics recopila datos de uso como las páginas visitadas, la ubicación aproximada y el tipo de dispositivo y navegador, y establece cookies con este fin, conforme a la propia política de privacidad de Google. En el Espacio Económico Europeo, el Reino Unido y Suiza, el almacenamiento analítico y publicitario está desactivado por defecto. Nunca utilizamos estos datos para identificar a visitantes individuales, y puedes optar por excluirte en cualquier momento con el complemento del navegador para inhabilitar Google Analytics.",
       "Los mensajes de contacto también registran la dirección de red desde la que se enviaron, para que podamos responder y evitar abusos. Puedes pedirnos que eliminemos tus datos en cualquier momento — consulta la página de eliminación de datos."
     ],
     "cookies": [
       "Solo usamos el almacenamiento del navegador necesario para recordar tu idioma, país y tema.",
-      "Los anuncios, cuando están activados, los sirve Google AdSense, que puede instalar cookies para mostrar anuncios relevantes. Puedes gestionarlo en tu configuración de anuncios de Google.",
+      "Los anuncios, cuando están activados, los sirve Google AdSense, que puede colocar cookies para mostrar anuncios relevantes. Puedes gestionarlo en tu configuración de anuncios de Google. Proveedores externos, incluido Google, usan cookies para servir anuncios personalizados según tus visitas anteriores; puedes optar por no recibirlos en Google Ads Settings (adssettings.google.com) o en aboutads.info.",
       "A los visitantes de regiones que exigen consentimiento se les pedirá permiso antes de usar cookies publicitarias.",
       "Cookies analíticas: Google Analytics establece cookies (como _ga) para contar las visitas y medir cómo se utiliza el sitio de forma agregada. En el Espacio Económico Europeo, el Reino Unido y Suiza, estas cookies permanecen desactivadas por defecto."
     ],

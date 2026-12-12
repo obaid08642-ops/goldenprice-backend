@@ -170,7 +170,7 @@
     "est_median_used": "Dasar perkiraan global: diskon emas tilas median {p}%.",
     "est_size_note": "Ukuran tanpa prémium anu ditalungtik (satengah ons, tola) ngan némbongkeun nilai lebur.",
     "rates_title": "Kurs ngalawan {cur}",
-    "rates_sub": "Kurs tengah pasar — sakapeung bisa telat",
+    "rates_sub": "Kurs référénsi (titik tengah meuli jeung ngajual) — sakapeung bisa telat",
     "rates_desc": "Kurs langsung mata uang utama dunya ngalawan {cur}, ditambah konvérter mata uang.",
     "curr_title": "Kurs Langsung — Sadaya 166 Mata Uang vs USD",
     "curr_desc": "Kurs langsung pikeun sadaya 166 mata uang ngalawan dolar AS, ditambah konvérter mata uang.",
@@ -414,7 +414,7 @@
     "dv_scope_starter": "Logam mulia, kripto, énergi & mata uang",
     "dv_scope_local": "Sadaya aset + harga lokal dumasar nagara",
     "dv_scope_all": "Sadaya aset",
-    "dv_plans_note": "Harga dina USD per bulan sareng tiasa robih. Konci gratis peryogi persetujuan; konci mayar aktip sacara otomatis saatos pamayaran dikonfirmasi. Wates perusahaan atanapi langkung luhur: Credits: price=1, rates=2, chart=10, overview=25; daily = burst cap.",
+    "dv_plans_note": "Harga nyaéta USD per bulan jeung bisa robah. Wates nyaéta credits, lain requests atah: hiji harga hargana 1 credit, kurs 2, grafik/riwayat 10, ringkesan lengkep 25, simbol 5 jeung dataset lokal 10. Angka poéan nyaéta wates poéan; wates bulanan nyaéta wates anu tetep. Bandwidth nyaéta wates fair-use kana byte réspon anu sabenerna dikirim (réspon dikomprés gzip). Konci gratis butuh persetujuan; konci mayar aktip otomatis sanggeus pamayaran dikonfirmasi. Konci mayar anu disatujuan saméméh tangga credits lumaku tetep ngagunakeun itungan saméméhna nepi ka perpanjangan kahiji — teu aya anu diturunkeun. Teu aya paket anu sorangan méré hak panggunaan komersial atawa redistribusi. Pikeun enterprise atawa wates anu leuwih luhur:",
     "dv_app_note": "Pakét mayar teu dijual di jero aplikasi. Pikeun ngalanggan atanapi manjangkeun, buka kaca pangembang dina situs wéb kami — pakét sareng konci API anjeun persis sami di ditu.",
     "dv_app_btn": "Buka situs wéb",
     "dv_contact_us": "hubungi kami",
@@ -451,7 +451,7 @@
     "dv_ep_rates": "166 kurs mata uang ngalawan USD",
     "dv_ep_symbols": "Unggal simbol sareng naha konci anjeun ngawengku éta",
     "dv_ep_usage": "Pakét, lingkup sareng pamakéan anjeun dinten ieu",
-    "dv_headers_note": "Header dina unggal réspon: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Di luhur wates anjeun kénging HTTP 429. Mangga cache réspon sareng sebatkeun situsna.",
+    "dv_headers_note": "Header dina unggal réspon: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Nalika anjeun ngaleuwihan wates, anjeun meunang HTTP 429. Mangga cache réspon jeung sebutkeun situs ieu.",
     "dv_supported": "Aset anu didukung",
     "dv_faq_title": "Patarosan anu sering ditaroskeun",
     "dv_cat_precious": "Logam mulia (emas, pérak, platina, paladium)",
@@ -471,7 +471,7 @@
     "dv_k_index": "indéks",
     "dv_k_forex": "pasangan mata uang",
     "dv_faq1_q": "Naha API harga leres-leres gratis?",
-    "dv_faq1_a": "Leres. Pakét Gratis ngawengku unggal aset anu kami lacak — kalebet komoditas langka anu teu dibawa ku kalolobaan API harga — kalayan 10,500 pamundut per bulan. Konci gratis disatujuan sacara manual, biasana dina sadinten, sareng kami nyungkeun anjeun nyebatkeun situsna.",
+    "dv_faq1_a": "Enya. Paket Free nyakup unggal aset anu kami pantau — kaasup komoditas long-tail anu kalolobaan API harga teu boga pisan — kalayan 10,500 credits per bulan (1,050 credits/poé, wates poéan, 110 credits/menit, 100 MB/bulan bandwidth fair-use). Panggilan hiji harga hargana 1 credit, kurs 2, grafik 10 jeung ringkesan lengkep 25. Konci gratis disatujuan manual, biasana dina sapoé, jeung kami menta anjeun nyebatkeun situs ieu.",
     "dv_faq2_q": "Sakumaha seger datana?",
     "dv_faq2_a": "Bitcoin jeung Ethereum dianyarkeun unggal 15 detik. Pikeun emas, pérak jeung mata uang kripto séjén, kaca nu kabuka mariksa harga panganyarna unggal 30 detik. Harga séjén dianyarkeun rutin nalika pasar kabuka jeung sakapeung bisa telat. Teu aya pakét nu méré data unggal tick atawa umur data maksimum nu dijamin. Unggal jawaban ngandung waktu anyar.",
     "dv_faq3_q": "Aset naon waé anu kawengku?",
@@ -705,11 +705,11 @@
       "{site} — 323 catetan harga — 157 aset ditambah 166 mata uang ngalawan dolar AS — di 215 nagara jeung 97 basa (49 di radarprice.org jeung 48 deui di world.radarprice.org), kalawan harga lokal nu diverifikasi jeung API gratis.",
       "Harga asalna ti data pasar umum. Kaca nu kabuka mariksa harga panganyarna unggal 30 detik di pasar nu gancang (emas, pérak, énergi, mata uang kripto); harga séjén sakapeung bisa telat. Sababaraha harga dianyarkeun ti kaca umum atawa manual jeung némbongkeun tanggalna.",
       "Perkiraan éceran lokal nambihkeun pajeg anu has, ongkos damel sareng prémium padagang kana harga global, kalayan sumber sareng tanggal anu ditembongkeun. Éta perkiraan, sanés panawaran.",
-      "Kami ogé nawiskeun kalkulator pikeun nilai emas, zakat, kauntungan sareng hijian, konvérter mata uang sareng pangéling harga."
+      "Kami ogé nawarkeun kalkulator pikeun nilai emas, zakat, kauntungan jeung satuan, konverter mata uang jeung pangéling harga. Radar Price nyaéta layanan informasi harga anu mandiri: tujuanana pikeun nampilkeun harga global dina basa jeung mata uang anjeun, babarengan jeung panalungtikan lokal asli — sabaraha anu sabenerna ditagih ku dealer, asosiasi jeung sumber resmi di 198 nagara, diterbitkeun jeung sumber jeung tanggal. Kami nerbitkeun data, lain ramalan salaku fakta; kasalahan anu dikonfirmasi anu dilaporkeun ka support@radarprice.org dibenerkeun, jeung kaca metodologi ngajelaskeun kumaha unggal angka dijieun."
     ],
     "privacy": [
       "Radar Price disayogikeun ku Radar Price. Situs ieu teu gaduh akun atanapi login. Upami anjeun nganggo formulir kontak, nyetél pangéling harga atanapi nyungkeun konci API, kami nyimpen wincikan anu anjeun pasihkeun (sapertos alamat surélék anjeun) ngan pikeun ngajalankeun fitur éta. Pilihan basa, nagara sareng téma anjeun disimpen dina panyungsi anjeun.",
-      "Iklan, nalika diaktipkeun, disayogikeun ku Google AdSense, anu tiasa nganggo cookie pikeun némbongkeun iklan anu relevan. Anjeun tiasa ngatur ieu dina setélan iklan Google anjeun.",
+      "Iklan, nalika diaktipkeun, disadiakeun ku Google AdSense, anu bisa ngagunakeun cookies pikeun nampilkeun iklan anu relevan. Anjeun bisa ngatur ieu dina setélan iklan Google anjeun. Vendor pihak katilu, kaasup Google, ngagunakeun cookies pikeun nyadiakeun iklan dumasar kana kunjungan anjeun saméméhna ka situs ieu atawa situs séjén, jeung cookies iklan Google ngamungkinkeun iklan anu dipersonalisasi. Panyadiaan iklan bisa ngumpulkeun alamat IP anjeun, jinis alat jeung browser jeung URL kaca, jeung bisa ngagunakeun web beacons atawa pixels. Anjeun bisa opt out tina iklan anu dipersonalisasi di Google Ads Settings (adssettings.google.com) atawa di aboutads.info. Kawijakan ieu dijalankeun ku Radar Price, panungtung diropéa 11 Désémber 2026; hubungi support@radarprice.org.",
       "Kami ngitung kunjungan ku counter pihak kahiji kami sorangan. Pikeun unggal tampilan kaca kami ngan nyimpen jalur kaca, nami situs anu ngarujuk, nagara, jenis alat sareng basa. Counter ieu henteu pernah nyimpen alamat IP, cookie atanapi naon waé anu ngaidéntifikasi anjeun, sareng statistik ieu ngan dipaké sacara agrégat pikeun ningkatkeun situs.",
       "Kami nganggo Google Analytics pikeun ngartos, sacara agrégat, kumaha pangunjung nganggo situs. Google Analytics ngumpulkeun data pamakéan sapertos kaca anu dikunjungi, lokasi perkiraan, sareng jenis alat sareng panyungsi, sareng nyetél cookie pikeun tujuan ieu, dumasar kawijakan privasi Google sorangan. Di Wewengkon Ékonomi Éropa, Inggris sareng Swiss, panyimpenan analitik sareng iklan dinonaktipkeun sacara standar. Kami henteu pernah nganggo data ieu pikeun ngaidéntifikasi pangunjung individu, sareng anjeun tiasa kaluar iraha waé ku tambihan panyungsi opt-out Google Analytics.",
       "Pesen kontak ogé ngarékam alamat jaringan ti mana éta dikirim, supados kami tiasa ngawaler sareng nyegah panyalahgunaan. Anjeun tiasa nyungkeun kami ngahapus data anjeun iraha waé — tingali kaca panghapusan data."
@@ -719,8 +719,8 @@
       "Upami anjeun ningali harga anu lepat, béjaan kami asetna, nagarana sareng dimana anjeun ningali nilai anu leres."
     ],
     "terms": [
-      "Ku nganggo {site} anjeun satuju kana sarat ieu. Situs ieu disayogikeun pikeun informasi umum.",
-      "Harga, grafik sareng perkiraan mangrupikeun indikasi, tiasa katunda atanapi lepat, sareng teu kedah dipaké salaku hiji-hijina dasar pikeun dagang atanapi mésér.",
+      "Ku ngagunakeun {site} anjeun satuju kana sarat ieu. Situs ieu disadiakeun pikeun informasi umum. Panungtung diropéa: 11 Désémber 2026. Kaca bisa ngandung iklan anu dilabélan jeung tautan mitra (affiliate) anu diungkabkeun; pameseran ngaliwatan tautan affiliate bisa méré kami komisi tanpa biaya tambahan pikeun anjeun, jeung iklan moal pernah ngarobah harga atawa perkiraan anu ditampilkeun.",
+      "Harga, grafik jeung perkiraan sipatna indikatif, bisa telat atawa salah, jeung teu meunang digunakeun salaku hiji-hijina dasar transaksi atawa pameseran. Salawasna konfirmasi harga ahir ka anu ngajual saméméh transaksi atawa meuli.",
       "Anjeun teu kénging nyalin data sacara massal atanapi ngajual deui. Pikeun aksés otomatis anggo API gratis kami sareng sebatkeun situsna.",
       "Kami tiasa ngarobih atanapi ngeureunkeun bagian mana waé tina layanan iraha waé sareng kami teu tanggung jawab kana karugian tina pamakéanana.",
       "Layanan ieu disayogikeun ku Radar Price.",
@@ -733,7 +733,7 @@
     ],
     "cookies": [
       "Kami ngan nganggo panyimpenan panyungsi anu diperyogikeun pikeun nginget basa, nagara sareng téma anjeun.",
-      "Iklan, nalika diaktipkeun, disayogikeun ku Google AdSense, anu tiasa nyetél cookie pikeun némbongkeun iklan anu relevan. Anjeun tiasa ngatur ieu dina setélan iklan Google anjeun.",
+      "Iklan, nalika diaktipkeun, disadiakeun ku Google AdSense, anu bisa masang cookies pikeun nampilkeun iklan anu relevan. Anjeun bisa ngatur ieu dina setélan iklan Google anjeun. Vendor pihak katilu, kaasup Google, ngagunakeun cookies pikeun nyadiakeun iklan anu dipersonalisasi dumasar kana kunjungan anjeun saméméhna; anjeun bisa opt out di Google Ads Settings (adssettings.google.com) atawa di aboutads.info.",
       "Pangunjung di wewengkon anu meryogikeun idin bakal dipénta sateuacan cookie iklan dipaké.",
       "Cookie analitik: Google Analytics nyetél cookie (sapertos _ga) pikeun ngitung kunjungan sareng ngukur kumaha situs dipaké sacara agrégat. Di Wewengkon Ékonomi Éropa, Inggris sareng Swiss, cookie ieu tetep nonaktip sacara standar."
     ],

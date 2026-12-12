@@ -29,7 +29,7 @@
     "coin_weight": "Hmotnost",
     "tail_title": "Cena {a} dnes | aktuální hodnota a graf",
     "coins_desc": "Hodnota zlata v oblíbených mincích a místních zlatých jednotkách v zemi {country}, v měně {cur}, podle aktuální ceny zlata.",
-    "rates_sub": "Střední kurzy — někdy mohou být zpožděné",
+    "rates_sub": "Referenční kurzy (střed nákupu a prodeje) — občas mohou být zpožděné",
     "desc": "Aktuální cena {a} v {country} v {cur}: za gram, unci a kilogram, graf vývoje ceny a světová vs. místní cena. Tato stránka kontroluje nejnovější cenu každých 30 sekund. Ceny jsou orientační a někdy mohou být zpožděné.",
     "delayed": "Zpožděno",
     "dev_title": "Bezplatné API cen",
@@ -112,7 +112,7 @@
     "units_to": "Na",
     "rates_page_title": "Směnné kurzy a převodník měn v zemi {country}",
     "calc_title": "Kalkulačka hodnoty zlata",
-    "dv_faq1_a": "Ano. Plán Free pokrývá každé aktivum, které sledujeme — včetně okrajových komodit, které většina cenových API vůbec nenabízí — se 10,500 požadavky měsíčně. Bezplatné klíče schvalujeme ručně, obvykle do jednoho dne, a prosíme vás, abyste uvedli zdroj stránky.",
+    "dv_faq1_a": "Ano. Plán Free pokrývá každé aktivum, které sledujeme — včetně komodit s dlouhým ocasem, které většina cenových API vůbec nenabízí — s 10,500 kredity měsíčně (1,050 kreditů/den, denní limit, 110 kreditů/minutu, 100 MB/měsíc šířky pásma v rámci spravedlivého použití). Volání jedné ceny stojí 1 kredit, kurzy 2, graf 10 a úplný přehled 25. Bezplatné klíče se schvalují ručně, obvykle do dne, a žádáme o uvedení webu.",
     "hist_title": "Historie cen",
     "dv_wrong": "Něco se pokazilo. Zkuste to znovu.",
     "alert_title": "Nastavit cenové upozornění",
@@ -229,7 +229,7 @@
     "zakat_gold_g": "Vaše zlato v gramech (ekvivalent 24K)",
     "about": "O nás",
     "dev_endpoints": "Koncové body",
-    "dv_headers_note": "Hlavičky u každé odpovědi: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Při překročení limitu dostanete HTTP 429. Ukládejte odpovědi do mezipaměti a uveďte zdroj stránky.",
+    "dv_headers_note": "Hlavičky u každé odpovědi: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Nad limitem dostanete HTTP 429. Prosím ukládejte odpovědi do mezipaměti a uvádějte web.",
     "markets_sub": "Aktuální ceny v {cur}",
     "purity": "Čistota",
     "fc_drivers": "Na čem prognózy stojí",
@@ -340,7 +340,7 @@
     "cmp_a": "První aktivum",
     "today": "dnes",
     "fc_h_q42026": "Průměr za 4. čtvrtletí 2026",
-    "dv_plans_note": "Ceny jsou v USD za měsíc a mohou se změnit. Bezplatné klíče vyžadují schválení; placené klíče se aktivují automaticky po potvrzení platby. Enterprise nebo vyšší limity: Credits: price=1, rates=2, chart=10, overview=25; daily = burst cap.",
+    "dv_plans_note": "Ceny jsou v USD měsíčně a mohou se měnit. Limity jsou kredity, ne hrubé požadavky: jedna cena stojí 1 kredit, kurzy 2, graf/historie 10, úplný přehled 25, symboly 5 a místní datová sada 10. Denní číslo je denní limit; měsíční strop je udržitelný limit. Šířka pásma je strop spravedlivého použití na skutečně odeslané bajty odpovědí (odpovědi jsou komprimovány gzip). Bezplatné klíče vyžadují schválení; placené klíče se aktivují automaticky po potvrzení platby. Placené klíče schválené před zavedením kreditového žebříku si ponechají předchozí počítání do prvního obnovení — nikdo není přeřazen níže. Žádný plán sám o sobě neuděluje práva ke komerčnímu použití ani dalšímu šíření. Pro podnikové nebo vyšší limity:",
     "dv_app_note": "Placené plány se v aplikaci neprodávají. Chcete-li se předplatit nebo předplatné obnovit, otevřete stránku pro vývojáře na našem webu — váš plán a API klíč jsou tam naprosto stejné.",
     "dv_app_btn": "Otevřít web",
     "alert_above": "Vzroste nad",
@@ -1406,7 +1406,7 @@
       "{site} — 323 záznamů cen — 157 aktiv plus 166 měn vůči americkému dolaru — v 215 zemích a 97 jazycích (49 na radarprice.org a dalších 48 na world.radarprice.org), s ověřenými místními cenami a bezplatným API.",
       "Ceny pocházejí z veřejných tržních dat. Otevřené stránky kontrolují nejnovější cenu každých 30 sekund na rychle se měnících trzích (zlato, stříbro, energie, kryptoměny); jiné ceny někdy mohou být zpožděné. Některé ceny se aktualizují z veřejných stránek nebo ručně a ukazují své datum.",
       "Místní maloobchodní odhady přičítají k světové ceně typické daně, zpracovatelské přirážky a marže prodejců. Zdroje a datum jsou uvedeny. Jde o odhady, nikoli o nabídky.",
-      "Nabízíme také kalkulačky hodnoty zlata, zakátu, zisku a jednotek, převodník měn a cenová upozornění."
+      "Nabízíme také kalkulačky hodnoty zlata, zakátu, zisku a jednotek, převodník měn a cenová upozornění. Radar Price je nezávislá služba cenových informací: jejím cílem je zobrazovat světové ceny ve vašem jazyce a měně spolu s původním místním výzkumem — kolik skutečně účtují prodejci, sdružení a oficiální zdroje ve 198 zemích, zveřejněno se zdrojem a datem. Zveřejňujeme data, ne předpovědi jako fakta; potvrzené chyby nahlášené na support@radarprice.org opravujeme a stránka metodiky vysvětluje, jak každé číslo vzniká."
     ],
     "disclaimer": [
       "{site} není makléř, banka ani finanční poradce a neposkytuje investiční doporučení.",
@@ -1415,14 +1415,14 @@
     ],
     "privacy": [
       "Službu Radar Price poskytuje Radar Price. Web nemá žádné účty ani přihlašování. Pokud použijete kontaktní formulář, nastavíte upozornění na cenu nebo si vyžádáte klíč API, ukládáme údaje, které nám poskytnete (například vaši e-mailovou adresu), pouze za účelem provozování dané funkce. Vaše volba jazyka, země a motivu je uložena ve vašem prohlížeči.",
-      "Reklamy, pokud jsou zapnuty, zobrazuje Google AdSense, který může používat cookies k zobrazování relevantních reklam. Můžete je spravovat v nastavení reklam Google.",
+      "Reklamy, jsou-li zapnuté, zobrazuje Google AdSense, který může používat soubory cookie k zobrazování relevantních reklam. Můžete to spravovat v nastavení reklam Google. Dodavatelé třetích stran, včetně Google, používají soubory cookie k zobrazování reklam na základě vašich předchozích návštěv tohoto nebo jiných webů a reklamní soubory cookie Google umožňují personalizované reklamy. Zobrazování reklam může shromažďovat vaši IP adresu, typ zařízení a prohlížeče a URL stránky a může používat webové majáky nebo pixely. Personalizovanou reklamu můžete odmítnout v Google Ads Settings (adssettings.google.com) nebo na aboutads.info. Tyto zásady provozuje Radar Price, naposledy aktualizováno 11. prosince 2026; kontakt support@radarprice.org.",
       "Návštěvy počítáme vlastním počítadlem. Při každém zobrazení stránky ukládáme pouze cestu stránky, název webu, ze kterého přicházíte, zemi, typ zařízení a jazyk. Toto počítadlo nikdy neukládá IP adresy, soubory cookie ani nic, co by vás identifikovalo, a statistiky slouží pouze souhrnně ke zlepšení webu.",
       "Používáme Google Analytics, abychom v souhrnu porozuměli tomu, jak návštěvníci web používají. Google Analytics shromažďuje údaje o používání, jako jsou navštívené stránky, přibližná poloha a typ zařízení a prohlížeče, a pro tento účel nastavuje soubory cookie, a to podle vlastních zásad ochrany osobních údajů společnosti Google. V Evropském hospodářském prostoru, Spojeném království a Švýcarsku je úložiště pro analýzu a reklamu ve výchozím nastavení deaktivováno. Tyto údaje nikdy nepoužíváme k identifikaci jednotlivých návštěvníků a kdykoli se můžete odhlásit pomocí doplňku prohlížeče pro deaktivaci Google Analytics.",
       "Kontaktní zprávy zaznamenávají také síťovou adresu, ze které byly odeslány, abychom na ně mohli odpovědět a zabránit zneužití. Kdykoli nás můžete požádat o smazání svých údajů — viz stránka pro smazání údajů."
     ],
     "cookies": [
       "Používáme pouze úložiště prohlížeče potřebné k zapamatování jazyka, země a motivu.",
-      "Reklamy, pokud jsou zapnuty, zajišťuje Google AdSense, který může nastavovat cookies k zobrazování relevantních reklam. Můžete to spravovat v nastavení reklam Google.",
+      "Reklamy, jsou-li zapnuté, zobrazuje Google AdSense, který může ukládat soubory cookie k zobrazování relevantních reklam. Můžete to spravovat v nastavení reklam Google. Dodavatelé třetích stran, včetně Google, používají soubory cookie k zobrazování personalizovaných reklam na základě vašich předchozích návštěv; odmítnout je můžete v Google Ads Settings (adssettings.google.com) nebo na aboutads.info.",
       "Návštěvníkům z regionů, kde je vyžadován souhlas, bude před použitím reklamních cookies položen dotaz.",
       "Analytické soubory cookie: Google Analytics nastavuje soubory cookie (například _ga) k počítání návštěv a měření toho, jak je web v souhrnu používán. V Evropském hospodářském prostoru, Spojeném království a Švýcarsku zůstávají tyto soubory cookie ve výchozím nastavení deaktivovány."
     ],
@@ -1433,8 +1433,8 @@
       "Při zobrazování našich cen prosím uveďte web jako zdroj."
     ],
     "terms": [
-      "Používáním {site} souhlasíte s těmito podmínkami. Web slouží k obecnému informování.",
-      "Ceny, grafy a odhady jsou orientační, mohou být zpožděné nebo chybné a nesmí být jediným podkladem pro obchod nebo nákup.",
+      "Používáním {site} souhlasíte s těmito podmínkami. Web je poskytován pro obecné informace. Naposledy aktualizováno: 11. prosince 2026. Stránky mohou obsahovat označenou reklamu a zveřejněné partnerské (affiliate) odkazy; nákup přes affiliate odkaz nám může přinést provizi bez dodatečných nákladů pro vás a reklama nikdy nemění zobrazené ceny ani odhady.",
+      "Ceny, grafy a odhady jsou orientační, mohou být zpožděné nebo chybné a nesmí se používat jako jediný základ obchodu či nákupu. Před obchodem nebo nákupem si vždy ověřte konečnou cenu u prodejce.",
       "Údaje nesmíte kopírovat ve velkém rozsahu ani dále prodávat. Pro automatizovaný přístup použijte naše bezplatné API a uveďte web jako zdroj.",
       "Kteroukoli část služby můžeme kdykoli změnit nebo ukončit a neodpovídáme za ztráty vzniklé jejím používáním.",
       "Službu poskytuje Radar Price.",

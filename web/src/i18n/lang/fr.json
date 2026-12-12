@@ -389,12 +389,12 @@
     "fc_current": "Prix de l'or aujourd'hui",
     "fc_implied": "Variation implicite",
     "country": "Pays",
-    "dv_headers_note": "En-têtes présents dans chaque réponse : X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Au-delà de la limite, vous recevez HTTP 429. Veuillez mettre les réponses en cache et mentionner le site comme source.",
+    "dv_headers_note": "En-têtes sur chaque réponse : X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Au-delà d'une limite, vous recevez HTTP 429. Veuillez mettre les réponses en cache et citer le site.",
     "retail_basis": "Basé sur {n} sources locales, vérifié {d}.",
     "hist_close": "Prix de clôture",
     "currencies_title": "Prix de {a} dans d'autres devises",
     "cat_crypto": "Crypto",
-    "rates_sub": "Taux moyens du marché — peuvent parfois être différés",
+    "rates_sub": "Taux de référence (point médian entre achat et vente) — peuvent parfois être retardés",
     "roi_buy": "Prix d'achat",
     "fc_faq1_a": "Il n'existe pas de prévision unique. Les banques suivies ci-dessus publient des objectifs de {low} à {high} dollars américains l'once troy pour la fin 2026, chacun selon des hypothèses différentes sur les achats des banques centrales, les taux d'intérêt et le dollar.",
     "cmp_a": "Premier actif",
@@ -426,9 +426,9 @@
     "contact_name": "Votre nom",
     "since": "Historique depuis {d}",
     "zakat_note": "Le zakat est dû sur les biens détenus pendant une année lunaire au-delà du nisab. Ce guide est indicatif ; interrogez un savant musulman pour votre cas.",
-    "dv_faq1_a": "Oui. L'offre Free couvre chaque actif que nous suivons — y compris les matières premières de niche que la plupart des API de prix ne proposent pas du tout — avec 10 500 crédits par mois. Les clés gratuites sont approuvées manuellement, généralement sous un jour, et nous vous demandons de mentionner le site comme source.",
+    "dv_faq1_a": "Oui. Le plan Free couvre chaque actif que nous suivons — y compris les matières premières de longue traîne que la plupart des API de prix ne proposent pas du tout — avec 10,500 crédits par mois (1,050 crédits/jour, limite quotidienne, 110 crédits/minute, 100 MB/mois de bande passante d'utilisation équitable). Un appel de prix unique coûte 1 crédit, les taux 2, le graphique 10 et l'aperçu complet 25. Les clés gratuites sont approuvées manuellement, généralement sous un jour, et nous demandons de citer le site.",
     "dv_title": "API gratuite de prix pour l'or, les métaux, les cryptomonnaies, les matières premières, les actions et les devises",
-    "dv_plans_note": "Les prix sont en USD par mois et peuvent changer. Les clés gratuites doivent être approuvées ; les clés payantes s'activent automatiquement une fois le paiement confirmé. Pour Enterprise ou des limites supérieures : Crédits : prix=1, taux=2, graphique/historique=10, vue complète=25, symboles=5, données locales=10 ; le chiffre quotidien est une limite quotidienne.",
+    "dv_plans_note": "Les prix sont en USD par mois et peuvent changer. Les limites sont des crédits, pas des requêtes brutes : un prix unique coûte 1 crédit, les taux 2, graphique/historique 10, l'aperçu complet 25, les symboles 5 et un jeu de données local 10. Le chiffre quotidien est une limite quotidienne ; le plafond mensuel est la limite durable. La bande passante est un plafond d'utilisation équitable sur les octets de réponse réellement envoyés (les réponses sont compressées en gzip). Les clés gratuites nécessitent une approbation ; les clés payantes s'activent automatiquement après confirmation du paiement. Les clés payantes approuvées avant l'entrée en vigueur de l'échelle de crédits conservent leur comptage antérieur jusqu'à leur premier renouvellement — personne n'est rétrogradé. Aucun plan ne confère à lui seul de droits d'utilisation commerciale ou de redistribution. Pour des limites entreprise ou supérieures :",
     "dv_app_note": "Les offres payantes ne sont pas vendues dans l'application. Pour vous abonner ou renouveler votre abonnement, ouvrez la page des développeurs sur notre site web — votre offre et votre clé API y sont exactement les mêmes.",
     "dv_app_btn": "Ouvrir le site web",
     "contact_title": "Écrivez-nous",
@@ -1404,7 +1404,7 @@
   "legal": {
     "privacy": [
       "Radar Price est fourni par Radar Price. Le site ne comporte ni comptes ni connexions. Si vous utilisez le formulaire de contact, définissez une alerte de prix ou demandez une clé API, nous ne conservons les informations que vous nous fournissez (comme votre adresse e-mail) que pour faire fonctionner cette fonctionnalité. Vos choix de langue, de pays et de thème sont conservés dans votre navigateur.",
-      "Les publicités, lorsqu'elles sont activées, sont diffusées par Google AdSense, qui peut utiliser des cookies pour afficher des annonces pertinentes. Vous pouvez gérer cela dans vos paramètres publicitaires Google.",
+      "Les annonces, lorsqu'elles sont activées, sont diffusées par Google AdSense, qui peut utiliser des cookies pour afficher des annonces pertinentes. Vous pouvez gérer cela dans vos paramètres d'annonces Google. Des fournisseurs tiers, dont Google, utilisent des cookies pour diffuser des annonces selon vos visites antérieures sur ce site ou d'autres, et les cookies publicitaires de Google permettent des annonces personnalisées. La diffusion d'annonces peut collecter votre adresse IP, le type d'appareil et de navigateur et l'URL de la page, et peut utiliser des balises web ou des pixels. Vous pouvez refuser la publicité personnalisée dans Google Ads Settings (adssettings.google.com) ou sur aboutads.info. Cette politique est exploitée par Radar Price, dernière mise à jour le 11 décembre 2026 ; contact support@radarprice.org.",
       "Nous comptons les visites avec notre propre compteur. À chaque affichage de page, nous n'enregistrons que le chemin de la page, le nom du site d'où vous venez, le pays, le type d'appareil et la langue. Ce compteur n'enregistre jamais d'adresses IP, de cookies ni quoi que ce soit qui vous identifie, et ces statistiques ne sont utilisées que de manière agrégée pour améliorer le site.",
       "Nous utilisons Google Analytics pour comprendre, de manière agrégée, comment les visiteurs utilisent le site. Google Analytics collecte des données d'utilisation telles que les pages visitées, la localisation approximative, ainsi que le type d'appareil et de navigateur, et dépose des cookies à cette fin, conformément à la propre politique de confidentialité de Google. Dans l'Espace économique européen, au Royaume-Uni et en Suisse, le stockage analytique et publicitaire est désactivé par défaut. Nous n'utilisons jamais ces données pour identifier des visiteurs individuels, et vous pouvez vous y opposer à tout moment grâce au module complémentaire de navigateur pour la désactivation de Google Analytics.",
       "Les messages de contact enregistrent également l'adresse réseau depuis laquelle ils ont été envoyés, afin que nous puissions répondre et prévenir les abus. Vous pouvez nous demander à tout moment de supprimer vos données — voir la page de suppression des données."
@@ -1421,7 +1421,7 @@
     ],
     "cookies": [
       "Nous utilisons uniquement le stockage du navigateur nécessaire pour mémoriser votre langue, votre pays et votre thème.",
-      "Les publicités, lorsqu'elles sont activées, sont diffusées par Google AdSense, qui peut déposer des cookies pour afficher des annonces pertinentes. Vous pouvez gérer cela dans vos paramètres de publicité Google.",
+      "Les annonces, lorsqu'elles sont activées, sont diffusées par Google AdSense, qui peut placer des cookies pour afficher des annonces pertinentes. Vous pouvez gérer cela dans vos paramètres d'annonces Google. Des fournisseurs tiers, dont Google, utilisent des cookies pour diffuser des annonces personnalisées selon vos visites antérieures ; vous pouvez les refuser dans Google Ads Settings (adssettings.google.com) ou sur aboutads.info.",
       "Les visiteurs des régions qui exigent un consentement seront interrogés avant l'utilisation de cookies publicitaires.",
       "Cookies analytiques : Google Analytics dépose des cookies (tels que _ga) pour compter les visites et mesurer, de manière agrégée, la façon dont le site est utilisé. Dans l'Espace économique européen, au Royaume-Uni et en Suisse, ces cookies restent désactivés par défaut."
     ],
@@ -1434,11 +1434,11 @@
       "{site} — 323 enregistrements de prix — 157 actifs plus 166 devises par rapport au dollar américain — dans 215 pays et 97 langues (49 sur radarprice.org et 48 de plus sur world.radarprice.org), avec des prix locaux vérifiés et une API gratuite.",
       "Les prix proviennent de flux publics de données de marché. Les pages ouvertes vérifient le prix le plus récent toutes les 30 secondes sur les marchés rapides (or, argent, énergie, cryptomonnaies) ; d'autres prix peuvent parfois être différés. Certains prix sont mis à jour depuis des pages publiques ou à la main et affichent leur date.",
       "Les estimations de détail locales ajoutent au cours mondial les taxes, façons et primes de revendeur habituelles. Ce sont des estimations, pas des devis.",
-      "Nous proposons aussi des calculateurs de valeur de l'or, de zakat, de gains et d'unités, un convertisseur de devises et des alertes de cours."
+      "Nous proposons aussi des calculateurs de valeur de l'or, de zakat, de profit et d'unités, un convertisseur de devises et des alertes de prix. Radar Price est un service indépendant d'information sur les prix : son but est d'afficher les prix mondiaux dans votre langue et votre devise, avec une recherche locale originale — ce que les négociants, associations et sources officielles de 198 pays facturent réellement, publié avec source et date. Nous publions des données, pas des prévisions comme des faits ; les erreurs confirmées signalées à support@radarprice.org sont corrigées, et la page de méthodologie explique comment chaque nombre est produit."
     ],
     "terms": [
-      "En utilisant {site}, vous acceptez ces conditions. Le site est fourni à titre d'information générale.",
-      "Les cours, graphiques et estimations sont indicatifs, peuvent être différés ou erronés, et ne doivent pas servir de seule base à une transaction ou à un achat.",
+      "En utilisant {site}, vous acceptez ces conditions. Le site est fourni à titre d'information générale. Dernière mise à jour : 11 décembre 2026. Les pages peuvent contenir de la publicité étiquetée et des liens partenaires (affiliés) divulgués ; un achat via un lien d'affiliation peut nous rapporter une commission sans coût supplémentaire pour vous, et la publicité ne modifie jamais les prix ni les estimations affichés.",
+      "Les prix, graphiques et estimations sont indicatifs, peuvent être retardés ou erronés, et ne doivent pas servir de seule base à une transaction ou un achat. Confirmez toujours le prix final auprès du vendeur avant de négocier ou d'acheter.",
       "Vous ne pouvez pas copier les données en masse ni les revendre. Pour un accès automatisé, utilisez notre API gratuite et citez le site.",
       "Nous pouvons modifier ou arrêter à tout moment toute partie du service, et nous ne sommes pas responsables des pertes liées à son utilisation.",
       "Le service est fourni par Radar Price.",

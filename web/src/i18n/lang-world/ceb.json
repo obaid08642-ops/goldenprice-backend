@@ -170,7 +170,7 @@
     "est_median_used": "Base sa global nga banabana: median nga diskwento sa gigamit nga bulawan {p}%.",
     "est_size_note": "Ang mga gidak-on nga walay giresearch nga premium (tunga sa onsa, tola) nagpakita lamang sa bili sa pagtunaw.",
     "rates_title": "Mga exchange rate batok sa {cur}",
-    "rates_sub": "Mid-market rates — usahay mahimong malangan",
+    "rates_sub": "Mga reference rate (tunga-tunga sa pagpalit ug pagbaligya) — mahimong malangay usahay",
     "rates_desc": "Live nga mga exchange rate sa mga nag-unang currency sa kalibotan batok sa {cur}, dugang usa ka currency converter.",
     "curr_title": "Live nga mga Exchange Rate — Tanan 166 ka Currency vs USD",
     "curr_desc": "Live nga mga exchange rate alang sa tanang 166 ka currency batok sa US dollar, dugang usa ka currency converter.",
@@ -414,7 +414,7 @@
     "dv_scope_starter": "Bililhong mga metal, crypto, enerhiya & mga currency",
     "dv_scope_local": "Tanan nga asset + lokal nga mga presyo sumala sa nasod",
     "dv_scope_all": "Tanan nga asset",
-    "dv_plans_note": "Ang mga presyo USD kada bulan ug mahimong mausab. Ang libre nga mga key nagkinahanglan og pag-aprobar; ang bayad nga mga key moaktibo awtomatiko human makonpirma ang bayad. Enterprise o mas taas nga mga limit: Credits: price=1, rates=2, chart=10, overview=25; daily = burst cap.",
+    "dv_plans_note": "Ang mga presyo USD matag bulan ug mahimong mausab. Ang mga limit credits, dili hilaw nga requests: ang usa ka presyo nagkantidad og 1 credit, rates 2, chart/history 10, ang tibuok overview 25, symbols 5 ug lokal nga dataset 10. Ang adlaw-adlaw nga numero usa ka adlaw-adlaw nga limit; ang binulan nga cap mao ang padayon nga limit. Ang bandwidth usa ka fair-use cap sa response bytes nga tinuod nga gipadala (ang mga response gzip-compressed). Ang libre nga mga key nagkinahanglan og pag-aprobar; ang bayad nga mga key awtomatikong mo-activate human makumpirma ang bayad. Ang bayad nga mga key nga gi-aprobahan sa dili pa miepekto ang credit ladder magpabilin sa ilang nangaging pag-ihap hangtod sa unang renewal — walay gipaubos. Walay plano nga sa iyang kaugalingon maghatag og katungod sa komersyal nga paggamit o pag-apod-apod pag-usab. Alang sa enterprise o mas taas nga mga limit:",
     "dv_app_note": "Ang bayad nga mga plano dili ibaligya sulod sa app. Aron mag-subscribe o mag-renew, ablihi ang panid sa mga developer sa among website — ang imong plano ug API key pareho ra didto.",
     "dv_app_btn": "Ablihi ang website",
     "dv_contact_us": "kontaka mi",
@@ -451,7 +451,7 @@
     "dv_ep_rates": "166 ka currency rates batok sa USD",
     "dv_ep_symbols": "Matag simbolo ug kung ang imong key naglangkob ba niini",
     "dv_ep_usage": "Imong plano, sakup ug paggamit karon",
-    "dv_headers_note": "Mga header sa matag tubag: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Ibabaw sa limit makadawat ka og HTTP 429. Palihog i-cache ang mga tubag ug isulti ang site.",
+    "dv_headers_note": "Mga header sa matag response: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Kung molapas ka sa limit makakuha ka og HTTP 429. Palihug i-cache ang mga response ug hisgoti ang site.",
     "dv_supported": "Gisuportahan nga mga asset",
     "dv_faq_title": "Kanunay nga gipangutana",
     "dv_cat_precious": "Bililhong mga metal (bulawan, pilak, platinum, palladium)",
@@ -471,7 +471,7 @@
     "dv_k_index": "mga index",
     "dv_k_forex": "mga pares sa currency",
     "dv_faq1_q": "Tinuod ba nga libre ang price API?",
-    "dv_faq1_a": "Oo. Ang Libre nga plano naglangkob sa matag asset nga among gisubay — apil ang talagsaong mga komodidad nga dili dad-on sa kadaghanang price API — uban sa 10,500 ka request matag bulan. Ang libre nga mga key gi-aprobahan sa kamut, kasagaran sulod sa usa ka adlaw, ug among gihangyo nga isulti nimo ang site.",
+    "dv_faq1_a": "Oo. Ang Free plan naglangkob sa matag asset nga among gisubay — lakip ang long-tail nga mga komoditi nga wala gayod sa kadaghanan sa price API — uban sa 10,500 credits matag bulan (1,050 credits/adlaw, adlaw-adlaw nga limit, 110 credits/minuto, 100 MB/bulan fair-use bandwidth). Ang single-price call nagkantidad og 1 credit, rates 2, chart 10 ug ang tibuok overview 25. Ang libre nga mga key gi-aprobahan nga mano-mano, kasagaran sulod sa usa ka adlaw, ug nangayo kami nga hisgotan nimo ang site.",
     "dv_faq2_q": "Unsa ka-presko ang datos?",
     "dv_faq2_a": "Ang Bitcoin ug Ethereum mag-update matag 15 segundos. Para sa bulawan, pilak ug ubang cryptocurrency, ang abli nga mga panid nagsusi sa labing bag-ong presyo matag 30 segundos. Ang ubang presyo regular nga mag-update samtang abli ang ilang merkado ug usahay mahimong malangan. Walay plano nga naghatag og tick-by-tick nga datos o garantisadong labing taas nga edad sa datos. Ang matag tubag adunay oras sa update.",
     "dv_faq3_q": "Unsang mga asset ang gilangkob?",
@@ -705,11 +705,11 @@
       "{site} — 323 ka rekord sa presyo — 157 ka asset ug 166 ka kwarta batok sa dolyar sa US — sa 215 ka nasod ug 97 ka pinulongan (49 sa radarprice.org ug 48 pa sa world.radarprice.org), uban sa napamatud-ang lokal nga presyo ug libre nga API.",
       "Ang mga presyo gikan sa publiko nga datos sa merkado. Ang abli nga mga panid nagsusi sa labing bag-ong presyo matag 30 segundos sa paspas nga mga merkado (bulawan, pilak, enerhiya, cryptocurrency); ang ubang presyo usahay mahimong malangan. Ang ubang presyo gi-update gikan sa publiko nga panid o mano-mano ug nagpakita sa petsa.",
       "Ang lokal nga retail nga mga banabana modugang og kasagarang buhis, bayad sa paghimo ug mga premium sa dealer sa global nga presyo, uban sa mga tinubdan ug petsa nga gipakita. Kini mga banabana, dili mga tanyag.",
-      "Nagtanyag usab kami og mga calculator alang sa bili sa bulawan, zakat, ginansya ug mga yunit, usa ka currency converter ug mga alerto sa presyo."
+      "Nagtanyag usab kami og mga calculator alang sa bili sa bulawan, zakat, ginansya ug mga yunit, currency converter ug mga alerto sa presyo. Ang Radar Price usa ka independente nga serbisyo sa impormasyon sa presyo: ang katuyoan niini mao ang pagpakita sa mga presyo sa tibuok kalibotan sa imong pinulongan ug salapi, uban sa orihinal nga lokal nga panukiduki — kon pila gayod ang gipangayo sa mga dealer, asosasyon ug opisyal nga tinubdan sa 198 ka nasod, gimantala uban sa tinubdan ug petsa. Nagmantala kami og datos, dili mga panagna isip kamatuoran; ang nakumpirma nga mga sayop nga gitaho sa support@radarprice.org gitul-id, ug ang panid sa metodolohiya nagpatin-aw kon giunsa paghimo ang matag numero."
     ],
     "privacy": [
       "Ang Radar Price gihatag sa Radar Price. Ang site walay mga account o login. Kung mogamit ka sa contact form, magbutang og alerto sa presyo o mangayo og API key, among gitipigan ang mga detalye nga imong gihatag (sama sa imong email address) aron lamang padaganon ang maong feature. Ang imong mga pagpili sa pinulongan, nasod ug tema gitipigan sa imong browser.",
-      "Ang mga ad, kung gi-enable, gihatag sa Google AdSense, nga mahimong mogamit og cookies aron ipakita ang may kalabotan nga mga ad. Mahimo nimo kini dumalahon sa imong Google ad settings.",
+      "Ang mga ad, kung gi-enable, gihatag sa Google AdSense, nga mahimong mogamit og cookies aron magpakita og may kalabotan nga mga ad. Mahimo nimo kini madumala sa imong Google ad settings. Ang mga third-party vendor, lakip ang Google, mogamit og cookies aron maghatag og mga ad base sa imong nangaging mga pagbisita niini nga site o sa ubang mga site, ug ang advertising cookies sa Google makapahimo sa personalized nga mga ad. Ang paghatag og ad mahimong mokuha sa imong IP address, tipo sa device ug browser ug URL sa panid, ug mahimong mogamit og web beacons o pixels. Mahimo kang mo-opt out sa personalized nga advertising sa Google Ads Settings (adssettings.google.com) o sa aboutads.info. Kini nga polisiya gipadagan sa Radar Price, kataposang gi-update niadtong 11 Disyembre 2026; kontaka ang support@radarprice.org.",
       "Among giihap ang mga pagbisita gamit ang among kaugalingong first-party counter. Alang sa matag pagtan-aw sa panid among gitipigan lamang ang agianan sa panid, ang ngalan sa nag-refer nga site, ang nasod, ang matang sa device ug ang pinulongan. Kini nga counter dili gyud magtipig og IP addresses, cookies o bisan unsa nga moila kanimo, ug kini nga mga estadistika gigamit lamang sa kinatibuk-an aron mapaayo ang site.",
       "Gigamit namo ang Google Analytics aron masabtan, sa kinatibuk-an, kung giunsa paggamit sa mga bisita ang site. Ang Google Analytics nagkolekta og datos sa paggamit sama sa mga panid nga gibisita, gibanabanang lokasyon, ug matang sa device ug browser, ug nagbutang og cookies alang niini nga katuyoan, ubos sa kaugalingong privacy policy sa Google. Sa European Economic Area, United Kingdom ug Switzerland, ang analytics ug advertising storage gi-disable pinaagi sa default. Dili namo gyud gamiton kini nga datos aron maila ang tagsa-tagsa ka bisita, ug mahimo ka mo-opt out bisan kanus-a gamit ang Google Analytics opt-out browser add-on.",
       "Ang mga mensahe sa kontak nagrekord usab sa network address diin kini gipadala, aron makatubag kami ug mapugngan ang pag-abuso. Mahimo nimo kami hangyoon nga papason ang imong datos bisan kanus-a — tan-awa ang panid sa pagpapas sa datos."
@@ -719,8 +719,8 @@
       "Kung makakita ka og sayop nga presyo, sultihi kami sa asset, sa nasod ug asa nimo nakita ang sakto nga bili."
     ],
     "terms": [
-      "Pinaagi sa paggamit sa {site} miuyon ka niini nga mga termino. Ang site gihatag alang sa kinatibuk-ang impormasyon.",
-      "Ang mga presyo, mga tsart ug mga banabana indikasyon lamang, mahimong nalangan o sayop, ug dili angay gamiton isip bugtong basehan sa usa ka patigayon o pagpalit.",
+      "Sa paggamit sa {site} mouyon ka niini nga mga termino. Ang site gihatag alang sa kinatibuk-ang impormasyon. Kataposang gi-update: 11 Disyembre 2026. Ang mga panid mahimong adunay gimarkahan nga advertising ug gipadayag nga partner (affiliate) links; ang pagpalit pinaagi sa affiliate link mahimong makahatag kanamo og komisyon nga walay dugang gasto kanimo, ug ang advertising dili gayod mag-usab sa gipakita nga mga presyo o banabana.",
+      "Ang mga presyo, chart ug banabana timailhan lamang, mahimong malangay o masayop, ug dili angay gamiton isip bugtong basehan sa transaksyon o pagpalit. Kanunay kumpirmaha ang kataposang presyo sa magbabaligya sa dili pa magtransaksyon o mopalit.",
       "Dili ka mahimong mokopya sa datos sa kinabag-an o ibaligya kini pag-usab. Alang sa awtomatikong access gamita ang among libre nga API ug isulti ang site.",
       "Mahimo namo usbon o hunongon ang bisan unsang bahin sa serbisyo bisan kanus-a ug dili kami responsable sa mga kapildihan gikan sa paggamit niini.",
       "Ang serbisyo gihatag sa Radar Price.",
@@ -733,7 +733,7 @@
     ],
     "cookies": [
       "Gigamit lamang namo ang browser storage nga gikinahanglan aron mahinumdoman ang imong pinulongan, nasod ug tema.",
-      "Ang mga ad, kung gi-enable, gihatag sa Google AdSense, nga mahimong magbutang og cookies aron ipakita ang may kalabotan nga mga ad. Mahimo nimo kini dumalahon sa imong Google ad settings.",
+      "Ang mga ad, kung gi-enable, gihatag sa Google AdSense, nga mahimong magbutang og cookies aron magpakita og may kalabotan nga mga ad. Mahimo nimo kini madumala sa imong Google ad settings. Ang mga third-party vendor, lakip ang Google, mogamit og cookies aron maghatag og personalized nga mga ad base sa imong nangaging mga pagbisita; mahimo kang mo-opt out sa Google Ads Settings (adssettings.google.com) o sa aboutads.info.",
       "Ang mga bisita sa mga rehiyon nga nagkinahanglan og pagtugot pagapangayoon una sa dili pa gamiton ang advertising cookies.",
       "Analytics cookies: ang Google Analytics nagbutang og cookies (sama sa _ga) aron maihap ang mga pagbisita ug masukod kung giunsa paggamit ang site sa kinatibuk-an. Sa European Economic Area, United Kingdom ug Switzerland, kini nga mga cookie magpabilin nga disabled pinaagi sa default."
     ],

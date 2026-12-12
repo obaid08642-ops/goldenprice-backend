@@ -170,7 +170,7 @@
     "est_median_used": "Saldhigga qiyaasta adduunka: dhimista dahabka la isticmaalay ee dhexe {p}%.",
     "est_size_note": "Cabbirrada aan lahayn kordhin la baaray (nus wiqiyad, toola) waxay muujiyaan qiimaha dhalaalka oo keliya.",
     "rates_title": "Sicirka sarifka ee ka dhanka ah {cur}",
-    "rates_sub": "Sicirrada bartamaha suuqa — mararka qaarkood way daahi karaan",
+    "rates_sub": "Sicirrada tixraaca (bartamaha iibsashada iyo iibinta) — mararka qaarkood way daahi karaan",
     "rates_desc": "Sicirrada sarifka tooska ah ee lacagaha waaweyn ee adduunka oo ka dhanka ah {cur}, iyo beddele lacageed.",
     "curr_title": "Sicirka sarifka toos ah — Dhammaan 166 lacag oo ka dhan ah USD",
     "curr_desc": "Sicirka sarifka toos ah ee dhammaan 166 lacag oo ka dhan ah dollarka Maraykanka, iyo beddelaha lacagta.",
@@ -414,7 +414,7 @@
     "dv_scope_starter": "Macdanta qaaliga ah, crypto, tamarta iyo lacagaha",
     "dv_scope_local": "Dhammaan hantida + qiimayaasha maxalliga ah dal ahaan",
     "dv_scope_all": "Dhammaan hantida",
-    "dv_plans_note": "Qiimayaashu waa doollarka Maraykanka bishii wayna isbeddeli karaan. Furayaasha bilaashka ah waxay u baahan yihiin oggolaansho; furayaasha lacagta ah si otomaati ah ayay u shaqeeyaan ka dib marka lacag bixinta la xaqiijiyo. Xadad ganacsi ama ka sarreeya: Credits: price=1, rates=2, chart=10, overview=25; daily = burst cap.",
+    "dv_plans_note": "Qiimuhu waa USD bishii wayna isbeddeli karaan. Xadadku waa credits, ma aha codsiyo cayriin: qiimo keliya wuxuu ku kacaa 1 credit, sicirrada 2, jaantus/taariikh 10, dulmar buuxa 25, calaamadaha 5 iyo xog maxalli ah 10. Tirada maalinlaha ah waa xadka maalinlaha ah; xadka bishii waa xadka joogtada ah. Bandwidth waa xad isticmaal caddaalad ah oo ku saabsan bytes-ka jawaabta dhab ahaantii la diray (jawaabuhu waa gzip-compressed). Furayaasha bilaashka ah waxay u baahan yihiin oggolaansho; furayaasha la bixiyay waxay si toos ah u shaqeeyaan ka dib markii lacag bixinta la xaqiijiyo. Furayaasha la bixiyay ee la oggolaaday ka hor intaan jaranjarada credits dhaqan gelin waxay haystaan tirintoodii hore ilaa cusboonaysiintooda ugu horreysa — qofna lama hoos dhigo. Qorshe keligii ma bixiyo xuquuq isticmaal ganacsi ama dib-u-qaybin. Xadad shirkad ama ka sarreeya:",
     "dv_app_note": "Qorshayaasha lacagta ah lagama iibiyo app-ka dhexdiisa. Si aad u isdiiwaangeliso ama u cusbooneysiiso, fur bogga horumarayaasha ee boggeenna — qorshahaaga iyo furahaaga API waa isla kuwii halkaas.",
     "dv_app_btn": "Fur bogga",
     "dv_contact_us": "nala soo xiriir",
@@ -451,7 +451,7 @@
     "dv_ep_rates": "166 sicir lacageed oo ka dhanka ah USD",
     "dv_ep_symbols": "Calaamad kasta iyo in furahaagu daboolo",
     "dv_ep_usage": "Qorshahaaga, baaxaddaada iyo isticmaalkaaga maanta",
-    "dv_headers_note": "Header-yo jawaab kasta: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Xadka haddii aad dhaafto waxaad helaysaa HTTP 429. Fadlan jawaabaha kaydi oo xus site-ka.",
+    "dv_headers_note": "Headers jawaab kasta: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Xadka ka sarreeya waxaad helaysaa HTTP 429. Fadlan kaydi jawaabaha cache oo sii goobta ammaan.",
     "dv_supported": "Hantida la taageero",
     "dv_faq_title": "Su'aalaha inta badan la isweydiiyo",
     "dv_cat_precious": "Macdanta qaaliga ah (dahab, qalin, balatinum, palladium)",
@@ -471,7 +471,7 @@
     "dv_k_index": "tusayaasha",
     "dv_k_forex": "lamaanayaasha lacagaha",
     "dv_faq1_q": "API-ga qiimuhu ma dhab ahaan waa bilaash?",
-    "dv_faq1_a": "Haa. Qorshaha Bilaashku wuxuu daboolayaa hanti kasta oo aan la soconno — oo ay ku jiraan badeecado badan oo API-yada qiimaha badankoodu aysan wadin haba yaraatee — isagoo leh 10,500 codsi bishii. Furayaasha bilaashka ah waxaa loo oggolaadaa gacanta, badanaa maalin gudaheed, waxaana ku weydiisannaa inaad xusato site-ka.",
+    "dv_faq1_a": "Haa. Qorshaha bilaashka ah wuxuu daboolayaa hanti kasta oo aan raadraacno — oo ay ku jiraan badeecooyin dabodheer oo API-yada qiimaha intooda badan aysan qaadin gabi ahaanba — oo leh 10,500 credits bishii (1,050 credits/day, xadka maalinlaha ah, 110 credits/minute, 100 MB/month bandwidth isticmaal caddaalad ah). Wicitaan qiimo keliya wuxuu ku kacaa 1 credit, sicirrada 2, jaantus 10 iyo dulmar buuxa 25. Furayaasha bilaashka ah gacanta ayaa loo oggolaadaa, badanaa maalin gudaheed, waxaanan ku weydiisanaynaa inaad goobta siiso ammaan.",
     "dv_faq2_q": "Xogtu intee ayay cusub tahay?",
     "dv_faq2_a": "Bitcoin iyo Ethereum waxay cusboonaadaan 15 ilbiriqsi kasta. Dahab, qalin iyo lacagaha kale ee crypto, bogagga furan waxay hubiyaan qiimaha ugu dambeeyay 30 ilbiriqsi kasta. Qiimaha kale si joogto ah ayay u cusboonaadaan inta suuqyadoodu furan yihiin mararka qaarkoodna way daahi karaan. Qorshe ma bixiyo xog tick-by-tick ama da'da xogta ugu badan ee la dammaanad qaaday. Jawaab kasta waxay leedahay waqtiga cusboonaysiinta.",
     "dv_faq3_q": "Hantidee la daboolay?",
@@ -705,12 +705,12 @@
       "{site} — 323 diiwaan qiime — 157 hanti iyo 166 lacag oo ka soo horjeeda doolarka Maraykanka — 215 dal iyo 97 luuqadood (49 radarprice.org iyo 48 kale world.radarprice.org), qiime deegaan oo la xaqiijiyay iyo API bilaash ah.",
       "Qiimuhu waxay ka yimaadaan xogta suuqa dadweynaha. Bogagga furan waxay hubiyaan qiimaha ugu dambeeyay 30 ilbiriqsi kasta suuqyada degdegga ah (dahab, qalin, tamar, lacagaha crypto); qiimaha kale mararka qaarkood way daahi karaan. Qiimaha qaarkood waxay ka cusboonaadaan bogagga dadweynaha ama gacanta waxayna muujiyaan taariikhda.",
       "Qiyaasaha tafaariiqda maxalliga ahi waxay ku daraan canshuuraha caadiga ah, kharashka farsamaynta iyo kordhinta ganacsatada qiimaha adduunka, iyadoo ilaha iyo taariikhda la muujiyay. Waa qiyaaso, ma aha qiime rasmi ah.",
-      "Waxaan sidoo kale bixinnaa xisaabiyeyaal qiimaha dahabka, sekada, faa'iidada iyo halbeegyada, beddele lacageed iyo digniino qiime."
+      "Waxaan sidoo kale bixinaa xisaabiyeyaal qiimaha dahabka, sakada, faa'iidada iyo cutubyada, beddele lacag iyo digniino qiimo. Radar Price waa adeeg macluumaad qiimo oo madax-bannaan: ujeeddadiisu waa inuu muujiyo qiimaha adduunka luqaddaada iyo lacagtaada, oo ay la socoto cilmi-baaris maxalli ah oo asal ah — waxa dilaaliinta, ururada iyo ilaha rasmiga ah ee 198 waddan dhab ahaantii qaataan, oo la daabacay il iyo taariikh. Waxaan daabacnaa xog, ma aha saadaal xaqiiqo ahaan; khaladaadka la xaqiijiyay ee loo soo sheego support@radarprice.org waa la saxaa, bogga habka wuxuu sharxaa sida lambar kasta loo soo saaro."
     ],
     "privacy": [
-      "Ma weydiisanno akoonno ama xog shakhsi ah. Waxaan ku kaydinnaa browser-kaaga oo keliya doorashadaada luqadda, dalka iyo muuqaalka.",
-      "Xayeysiisyada, marka la furo, waxaa bixiya Google AdSense, kaas oo isticmaali kara cookies si uu u muujiyo xayeysiisyo khuseeya. Tan waxaad ka maamuli kartaa dejimahaaga xayeysiiska Google.",
-      "Tirakoobyo booqasho oo aan la aqoonsan karin oo isku celcelis ah ayaa la ururin karaa si loo hagaajiyo site-ka.",
+      "Radar Price waxaa bixiya Radar Price. Goobtu ma laha xisaab ama galitaan. Haddii aad isticmaasho foomka xiriirka, aad dejiso digniin qiimo ama aad codsato furaha API, waxaan kaydinnaa faahfaahinta aad na siiso (sida cinwaanka iimaylkaaga) kaliya si aan u socodsiino shaqadaas. Doorashooyinkaaga luqadda, waddanka iyo mawduuca waxaa lagu kaydiyaa biraawsarkaaga.",
+      "Xayeysiisyada, marka la furo, waxaa bixiya Google AdSense, kaas oo isticmaali kara cookies si uu u muujiyo xayeysiisyo khuseeya. Waxaad tan ku maamuli kartaa dejinta xayeysiiska Google-gaaga. Iibiyeyaasha dhinac saddexaad, oo ay ku jirto Google, waxay isticmaalaan cookies si ay u bixiyaan xayeysiisyo ku salaysan booqashooyinkaagii hore ee goobtan ama goobo kale, cookies-ka xayeysiiska Google waxay suurtageliyaan xayeysiisyo shakhsiyeed. Bixinta xayeysiisku waxay ururin kartaa cinwaanka IP-gaaga, nooca qalabka iyo biraawsarka iyo URL-ka bogga, waxayna isticmaali kartaa web beacons ama pixels. Waxaad ka bixi kartaa xayeysiiska shakhsiyeed Google Ads Settings (adssettings.google.com) ama aboutads.info. Siyaasaddan waxaa socodsiiya Radar Price, ugu dambeysay la cusboonaysiiyay 11 December 2026; xiriir support@radarprice.org.",
+      "Waxaan booqashooyinka ku tirinnaa tiriyaha dhinac koowaad ee annaga. Aragti bog kasta waxaan kaydinnaa kaliya waddada bogga, magaca goobta tixraacaysa, waddanka, nooca qalabka iyo luqadda. Tiriyahan marnaba ma kaydiyo cinwaanno IP, cookies ama wax ku aqoonsada, tirakoobyadan waxaa loo isticmaalaa kaliya wadajir si loo hagaajiyo goobta.",
       "Waxaan isticmaalnaa Google Analytics si aan isku celcelis ahaan u fahanno sida booqdayaashu u isticmaalaan site-ka. Google Analytics wuxuu ururiyaa xog isticmaal sida bogagga la booqday, goobta qiyaasta ah, iyo nooca qalabka iyo browser-ka, wuxuuna u dejiyaa cookies ujeeddadan, isagoo raacaya siyaasaddiisa qarsoodiga ah. Aagga Dhaqaalaha Yurub, Boqortooyada Ingiriiska iyo Switzerland, kaydinta falanqaynta iyo xayeysiisku waa dansan yihiin asal ahaan. Xogtan weligeen uma isticmaalno inaan ku aqoonsanno booqdayaasha shakhsiga ah, wakhti kastana waad ka bixi kartaa adoo isticmaalaya kordhinta browser-ka ee Google Analytics opt-out.",
       "Farriimaha xiriirku waxay sidoo kale diiwaan geliyaan cinwaanka shabakadda ee laga soo diray, si aan uugu jawaabno ugana hortagno xadgudubka. Wakhti kasta waad na weydiisan kartaa inaan xogtaada tirtirno — arag bogga tirtiridda xogta."
     ],
@@ -719,8 +719,8 @@
       "Haddii aad aragto qiime khaldan, noo sheeg hantida, dalka iyo meesha aad ku aragtay qiimaha saxda ah."
     ],
     "terms": [
-      "Markaad isticmaasho {site} waxaad oggolaatay shuruudahan. Site-ka waxaa loo bixiyaa macluumaad guud.",
-      "Qiimayaasha, jaantusyada iyo qiyaasuhu waa tilmaamayaal, way dib u dhici karaan ama khaldami karaan, mana aha in loo isticmaalo saldhigga keliya ee ganacsi ama iibsi.",
+      "Isticmaalka {site} waxaad ku oggolaanaysaa shuruudahan. Goobta waxaa loo bixiyaa macluumaad guud. Cusboonaysiintii ugu dambeysay: 11 December 2026. Bogaggu waxay qaadi karaan xayeysiis calaamadaysan iyo xiriiriyeyaal la-hawlgalayaal (affiliate) oo la shaaciyay; iibsasho xiriiriye affiliate waxay noo heli kartaa komishan kharash dheeraad ah la'aan adiga, xayeysiiskuna marnaba ma beddelo qiimaha ama qiyaasta la muujiyay.",
+      "Qiimaha, jaantusyada iyo qiyaastu waa tilmaam, way daahi karaan ama way khaldanaan karaan, waana inaan loo isticmaalin saldhig keliya ganacsi ama iibsasho. Had iyo jeer xaqiiji qiimaha ugu dambeeya iibiyaha ka hor ganacsiga ama iibsashada.",
       "Ma nuqulin kartid xogta guud ahaan mana dib u iibin kartid. Helitaanka otomaatiga ah u isticmaal API-geenna bilaashka ah oo xus site-ka.",
       "Waxaan beddeli karnaa ama joojin karnaa qayb kasta oo adeegga ah wakhti kasta mana mas'uul ka nihin khasaaro ka dhasha isticmaalkiisa.",
       "Adeegga waxaa bixiya Radar Price.",
@@ -733,7 +733,7 @@
     ],
     "cookies": [
       "Waxaan isticmaalnaa oo keliya kaydinta browser-ka ee loo baahan yahay si loo xasuusto luqaddaada, dalkaaga iyo muuqaalkaaga.",
-      "Xayeysiisyada, marka la furo, waxaa bixiya Google AdSense, kaas oo dejin kara cookies si uu u muujiyo xayeysiisyo khuseeya. Tan waxaad ka maamuli kartaa dejimahaaga xayeysiiska Google.",
+      "Xayeysiisyada, marka la furo, waxaa bixiya Google AdSense, kaas oo dejin kara cookies si uu u muujiyo xayeysiisyo khuseeya. Waxaad tan ku maamuli kartaa dejinta xayeysiiska Google-gaaga. Iibiyeyaasha dhinac saddexaad, oo ay ku jirto Google, waxay isticmaalaan cookies si ay u bixiyaan xayeysiisyo shakhsiyeed ku salaysan booqashooyinkaagii hore; waxaad ka bixi kartaa Google Ads Settings (adssettings.google.com) ama aboutads.info.",
       "Booqdayaasha gobollada u baahan oggolaansho waxaa la weydiin doonaa ka hor inta aan cookies-ka xayeysiiska la isticmaalin.",
       "Cookies-ka falanqaynta: Google Analytics wuxuu dejiyaa cookies (sida _ga) si uu u tiriyo booqashooyinka uguna cabbiro sida site-ka loo isticmaalo isku celcelis ahaan. Aagga Dhaqaalaha Yurub, Boqortooyada Ingiriiska iyo Switzerland, cookies-kani asal ahaan way dansan yihiin."
     ],

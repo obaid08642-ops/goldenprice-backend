@@ -170,7 +170,7 @@
     "est_median_used": "Basis pakiroan global: diskon ameh bakeh median {p}%.",
     "est_size_note": "Ukuran nan indak ado premium nan diteliti (satangah ons, tola) hanyo manampilkan nilai labua.",
     "rates_title": "Kurs malawan {cur}",
-    "rates_sub": "Kurs tangah pasa — kadang bisa talambek",
+    "rates_sub": "Kurs referensi (titik tangah mambali jo manjua) — kadang dapek talambek",
     "rates_desc": "Kurs langsuang mato uang utamo dunia malawan {cur}, ditambah konverter mato uang.",
     "curr_title": "Kurs Langsuang — Sado 166 Mato Uang vs USD",
     "curr_desc": "Kurs langsuang untuak sado 166 mato uang malawan dolar AS, ditambah konverter mato uang.",
@@ -414,7 +414,7 @@
     "dv_scope_starter": "Logam mulia, kripto, energi & mato uang",
     "dv_scope_local": "Sado aset + harago lokal manuruik nagari",
     "dv_scope_all": "Sado aset",
-    "dv_plans_note": "Harago dalam USD per bulan jo dapek barubah. Kunci gratis paralu persetujuan; kunci babayia aktif sacaro otomatis sasudah pambayia dikonfirmasi. Bateh parusahaan atau labiah tinggi: Credits: price=1, rates=2, chart=10, overview=25; daily = burst cap.",
+    "dv_plans_note": "Harago adolah USD per bulan jo dapek barubah. Bateh adolah credits, bukan requests mantah: satu harago barago 1 credit, kurs 2, grafik/riwayek 10, ringkasan langkok 25, simbol 5 jo dataset lokal 10. Angko harian adolah bateh harian; bateh bulanan adolah bateh nan batahan. Bandwidth adolah bateh fair-use pado byte respons nan sabananyo dikirim (respons dikompresi gzip). Kunci gratis paralu pasatujuan; kunci babayia aktif sacaro otomatis sasudah pambayaran takonfirmasi. Kunci babayia nan disatujui sabalun tanggo credits balaku tatap manggunokan pangituangan sabalunnyo sampai perpanjangan partamo — indak ado nan diturunan. Indak ado paket nan surangnyo maagiah hak panggunoan komersial atau redistribusi. Untuak enterprise atau bateh nan labiah tinggi:",
     "dv_app_note": "Paket babayia indak dijua di dalam aplikasi. Untuak balangganan atau mamanjang, bukak laman pangambang di situs web kami — paket jo kunci API awak tapek samo di sinan.",
     "dv_app_btn": "Bukak situs web",
     "dv_contact_us": "hubungi kami",
@@ -451,7 +451,7 @@
     "dv_ep_rates": "166 kurs mato uang malawan USD",
     "dv_ep_symbols": "Satiok simbol jo apokah kunci awak mancakupnyo",
     "dv_ep_usage": "Paket, lingkup jo panggunoan awak hari ko",
-    "dv_headers_note": "Header di satiok respon: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Di ateh bateh awak mandapek HTTP 429. Tolong cache respon jo sabuik situsnyo.",
+    "dv_headers_note": "Header pado satiok respons: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Katiko awak malabihi bateh, awak mandapek HTTP 429. Tolong cache respons jo sabuik situs iko.",
     "dv_supported": "Aset nan didukuang",
     "dv_faq_title": "Patanyaan nan acok ditanyo",
     "dv_cat_precious": "Logam mulia (ameh, perak, platina, paladium)",
@@ -471,7 +471,7 @@
     "dv_k_index": "indeks",
     "dv_k_forex": "pasangan mato uang",
     "dv_faq1_q": "Apokah API harago bana-bana gratis?",
-    "dv_faq1_a": "Iyo. Paket Gratis mancakup satiok aset nan kami lacak — tamasuak komoditas langka nan indak dibawo dek kabanyakan API harago — jo 10,500 pamintaan per bulan. Kunci gratis disetujui sacaro manual, biasonyo dalam sahari, jo kami mintak awak manyabuik situsnyo.",
+    "dv_faq1_a": "Iyo. Paket Free mancakuik satiok aset nan kami pantau — tamasuak komoditas long-tail nan sabagian gadang API harago indak punyo samo sakali — jo 10,500 credits per bulan (1,050 credits/hari, bateh harian, 110 credits/menik, 100 MB/bulan bandwidth fair-use). Panggilan satu harago barago 1 credit, kurs 2, grafik 10 jo ringkasan langkok 25. Kunci gratis disatujui sacaro manual, biasonyo dalam satu hari, jo kami mintak awak manyabuik situs iko.",
     "dv_faq2_q": "Saketek apo kasagaran datanyo?",
     "dv_faq2_a": "Bitcoin jo Ethereum dipabarui satiok 15 detik. Untuak ameh, perak jo mato uang kripto lain, laman nan tabukak mamariso harago paliang baru satiok 30 detik. Harago lain dipabarui sacaro rutin katiko pasanyo tabukak dan kadang bisa talambek. Indak ado paket nan maagiah data satiok tick atau umua data maksimum nan dijamin. Satiok jawaban manganduang wakatu pambaruan.",
     "dv_faq3_q": "Aset apo sajo nan dicakup?",
@@ -705,11 +705,11 @@
       "{site} — 323 catatan harago — 157 aset ditambah 166 mato uang tahadok dolar AS — di 215 nagaro jo 97 bahaso (49 di radarprice.org jo 48 lai di world.radarprice.org), jo harago lokal nan diverifikasi jo API gratis.",
       "Harago barasa dari data pasa umum. Laman nan tabukak mamariso harago paliang baru satiok 30 detik di pasa nan capek (ameh, perak, energi, mato uang kripto); harago lain kadang bisa talambek. Babarapo harago dipabarui dari laman umum atau manual dan manunjuakan tanggalnyo.",
       "Pakiroan eceran lokal manambah pajak nan khas, ongkos buek jo premium padagang ka harago global, jo sumber jo tanggal nan ditampilkan. Iko pakiroan, bukan panawaran.",
-      "Kami juo manawarkan kalkulator untuak nilai ameh, zakat, kauntuangan jo satuan, konverter mato uang jo pangiaik harago."
+      "Kami juo manyadiokan kalkulator untuak nilai ameh, zakat, kauntuangan jo satuan, konverter mato uang jo paringatan harago. Radar Price adolah layanan informasi harago nan mandiri: tujuannyo manampilkan harago global dalam bahaso jo mato uang awak, basamo panalitian lokal asli — bara sabananyo nan ditagiah dealer, asosiasi jo sumber rasmi di 198 nagaro, ditabikkan jo sumber jo tanggal. Kami manabikkan data, bukan ramalan sabagai fakta; kasalahan nan takonfirmasi nan dilaporan ka support@radarprice.org dipaeloki, jo laman metodologi manjalehan baa satiok angko dibuek."
     ],
     "privacy": [
       "Radar Price disadiokan dek Radar Price. Situs ko indak ado akun atau login. Jiko awak manggunokan formulir kontak, manyetel pangiaik harago atau mamintak kunci API, kami manyimpan rincian nan awak agiah (sarupo alamat email awak) hanyo untuak manjalankan fitur tu. Pilihan baso, nagari jo tema awak disimpan di browser awak.",
-      "Iklan, bilo diaktifkan, disadiokan dek Google AdSense, nan dapek manggunokan cookie untuak manampilkan iklan nan relevan. Awak dapek maatur ko di pangaturan iklan Google awak.",
+      "Iklan, katiko diaktifkan, disadiokan dek Google AdSense, nan dapek manggunokan cookies untuak manampilkan iklan nan relevan. Awak dapek mangatur iko di pangaturan iklan Google awak. Vendor pihak katigo, tamasuak Google, manggunokan cookies untuak manyadiokan iklan badasarkan kunjungan awak sabalunnyo ka situs iko atau situs lain, jo cookies iklan Google mamungkinkan iklan nan dipersonalisasi. Panyadioan iklan dapek mangumpuakan alamat IP awak, jinih parangkek jo browser jo URL laman, jo dapek manggunokan web beacons atau pixels. Awak dapek opt out dari iklan nan dipersonalisasi di Google Ads Settings (adssettings.google.com) atau di aboutads.info. Kabijakan iko dijalankan dek Radar Price, tarakhir dipabarui 11 Desember 2026; hubungi support@radarprice.org.",
       "Kami mahituang kunjungan jo counter pihak partamo kami surang. Untuak satiok tampilan laman kami hanyo manyimpan jalur laman, namo situs nan marujuak, nagari, jinih parangkek jo baso. Counter ko indak pernah manyimpan alamat IP, cookie atau apo sajo nan mangidentifikasi awak, jo statistik ko hanyo digunokan sacaro agregat untuak mampaelok situs.",
       "Kami manggunokan Google Analytics untuak mamahami, sacaro agregat, baa pangunjung manggunokan situs. Google Analytics mangumpulkan data panggunoan sarupo laman nan dikunjungi, pakiroan lokasi, jo jinih parangkek jo browser, jo manyetel cookie untuak tujuan ko, manuruik kebijakan privasi Google surang. Di Kawasan Ekonomi Eropa, Inggirih jo Swiss, panyimpanan analitik jo iklan dinonaktifkan sacaro default. Kami indak pernah manggunokan data ko untuak mangidentifikasi pangunjung surang-surang, jo awak dapek kalua kapan sajo jo tambahan browser opt-out Google Analytics.",
       "Pasan kontak juo marekam alamat jaringan tampek inyo dikirim, supayo kami dapek mambaleh jo mancagah panyalahgunoan. Awak dapek mamintak kami mahapuih data awak kapan sajo — caliak laman panghapusan data."
@@ -719,8 +719,8 @@
       "Jiko awak maliek harago nan salah, agiah tau kami asetnyo, nagarinyo jo di mano awak maliek nilai nan bana."
     ],
     "terms": [
-      "Jo manggunokan {site} awak satuju jo syarat ko. Situs ko disadiokan untuak informasi umum.",
-      "Harago, grafik jo pakiroan hanyo indikasi, dapek talambek atau salah, jo indak buliah digunokan sabagai ciek-cieknyo dasar untuak badagang atau mambali.",
+      "Jo manggunokan {site} awak satuju jo syarat iko. Situs iko disadiokan untuak informasi umum. Tarakhir dipabarui: 11 Desember 2026. Laman dapek mamuek iklan nan balabel jo tautan mitra (affiliate) nan diungkapan; pambalian malalui tautan affiliate dapek maagiah kami komisi tanpa biaya tambahan untuak awak, jo iklan indak pernah maubah harago atau pakiroan nan ditampilkan.",
+      "Harago, grafik jo pakiroan basipaik indikatif, dapek talambek atau salah, jo indak buliah digunokan sabagai satu-satunyo dasar transaksi atau pambalian. Salalu konfirmasi harago akhir ka panjua sabalun transaksi atau mambali.",
       "Awak indak buliah manyalin data sacaro massal atau manjua baliak. Untuak akses otomatis gunokan API gratis kami jo sabuik situsnyo.",
       "Kami dapek maubah atau mahantian bagian mano sajo dari layanan kapan sajo jo kami indak batanggung jawek ateh karugian dari panggunoannyo.",
       "Layanan ko disadiokan dek Radar Price.",
@@ -733,7 +733,7 @@
     ],
     "cookies": [
       "Kami hanyo manggunokan panyimpanan browser nan diparalukan untuak maingek baso, nagari jo tema awak.",
-      "Iklan, bilo diaktifkan, disadiokan dek Google AdSense, nan dapek manyetel cookie untuak manampilkan iklan nan relevan. Awak dapek maatur ko di pangaturan iklan Google awak.",
+      "Iklan, katiko diaktifkan, disadiokan dek Google AdSense, nan dapek mamasang cookies untuak manampilkan iklan nan relevan. Awak dapek mangatur iko di pangaturan iklan Google awak. Vendor pihak katigo, tamasuak Google, manggunokan cookies untuak manyadiokan iklan nan dipersonalisasi badasarkan kunjungan awak sabalunnyo; awak dapek opt out di Google Ads Settings (adssettings.google.com) atau di aboutads.info.",
       "Pangunjung di kawasan nan mamaralukan izin ka dimintak sabalun cookie iklan digunokan.",
       "Cookie analitik: Google Analytics manyetel cookie (sarupo _ga) untuak mahituang kunjungan jo mangukua baa situs digunokan sacaro agregat. Di Kawasan Ekonomi Eropa, Inggirih jo Swiss, cookie ko tetap nonaktif sacaro default."
     ],
