@@ -41,10 +41,17 @@ need("pages/[lang]/p/index.astro", ['<AdSlot name="wide"','<AdSlot name="bottom"
 // side/side2/wide/mid/bottom, calc+compare feed/mid/rail/rail2/bottom).
 need("components/AssetPage.astro", ['class="homeintro"','withrail: view !== "home"',
   'view !== "home" && <aside class="adrail"','<AdSlot name="side2"','<AdSlot name="wide"',
-  '<AdSlot name="feed"','<AdSlot name="rail2"'], 13);
+  '<AdSlot name="feed"','<AdSlot name="rail2"','class="adrail2"','<AdSlot name="railL"',
+  '!CLICKADU_RAILL_ZONE'], 14);
 need("styles/global.css", [".homeintro:has(>#brief)",".pairintro{grid-template-columns",
   ".adrail{min-width:0;display:grid;gap:14px;align-content:start}",
-  ".withrail{grid-template-columns:minmax(0,680px)",
+  ".withrail{grid-template-columns:minmax(0,860px)",
+  "grid-template-columns:302px minmax(0,860px)",
+  ".withrail>.adrail{order:-1}",
+  "@media(min-width:1440px)",
+  "grid-template-columns:302px minmax(0,900px)",
+  "302px minmax(0,900px) 162px",
+  ".adrail2{display:none",
   ".withrail:has(>.adrail .adslot:not([data-ad-empty",
   ".withrail table:not(.twide){width:100%}"]);
 // Owner 2026-12-12: rail ad must stay in-flow, never sticky/fixed.

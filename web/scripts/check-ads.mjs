@@ -110,7 +110,7 @@ if (!/bottom: \{ sizes: "native"/.test(plan))
 for (const marker of [
   'side2: { sizes: ["300x250", "320x50", "160x300"], reserveD: 250',
   'rail2: { sizes: ["300x250", "320x50", "160x300"], reserveD: 250',
-  'feed: { sizes: ["468x60", "300x250", "320x50"], reserveD: 60',
+  'feed: { sizes: ["728x90", "468x60", "300x250", "320x50"], reserveD: 90',
   'wide: { sizes: ["728x90", "468x60", "320x50"], reserveD: 90'])
   if (!plan.includes(marker)) bad(`slot plan lost empty-space size match: ${marker}`);
 // "native" appears in the plan type union + the bottom entry only.
@@ -127,12 +127,19 @@ if (!css.includes("html.rp-app .adslot{display:none}")) bad("global.css lost app
 // Table/ad-frame layout contract (owner 2026-12-12): fixed data column,
 // tables fill their card, column separators, frames hug the creative,
 // empty slots collapse. The old centred 440px table island must not return.
-for (const marker of [".withrail{grid-template-columns:minmax(0,680px)",
-  "table:not(.twide){width:min(100%,640px)",
+for (const marker of [".withrail{grid-template-columns:minmax(0,860px)",
+  "table:not(.twide){width:min(100%,860px)",
   ".withrail table:not(.twide){width:100%}",
   "td+td,th+th{border-inline-start:1px solid var(--line)}",
   "width:min(100%,var(--adw,100%))",
-  '.adslot[data-ad-empty="1"]{display:none}'])
+  '.adslot[data-ad-empty="1"]:not([data-ad-filled="1"]){display:none}',
+  '.adslot[data-ad-filled="1"] .adlabel{opacity:1',
+  ".withrail>.adrail{order:-1}",
+  "@media(min-width:1440px)",
+  "max-width:1480px",
+  "grid-template-columns:302px minmax(0,900px)",
+  "302px minmax(0,900px) 162px",
+  ".adrail2{display:none"])
   if (!css.includes(marker)) bad(`global.css lost layout rule ${marker}`);
 if (css.includes("min-width:min(100%,440px)")) bad("global.css regained the floating 440px table island");
 if (!ads.includes("--adw:")) bad("ads.ts lost frame-hugging --adw emission");
@@ -149,7 +156,7 @@ for (const [label, slice] of [["adsterra", plan],
 // on scroll): per-network queues, 1200px early fill, filled-creative
 // detection with a 12s grace + MutationObserver un-hide, per-page size
 // dedupe, and frame chrome only on data-ad-filled.
-for (const marker of ['rootMargin:"1200px"', "MutationObserver", "data-ad-filled", "queues={adsterra:[],adcash:[]}", "12000"])
+for (const marker of ['rootMargin:"1200px"', "MutationObserver", "data-ad-filled", "queues={adsterra:[],adcash:[]}", "12000", "60000", "waitAttempt", "altPick", "scrub", '"undefined"', "8000"])
   if (!ads.includes(marker)) bad(`loader lost v2 behaviour ${marker}`);
 if (!css.includes('.adslot[data-ad-filled="1"]')) bad("global.css lost filled-only ad frame chrome");
 // Loader v3 contract (2026-12-12 deep defect hunt): sizes/keys are
@@ -160,12 +167,12 @@ if (!css.includes('.adslot[data-ad-filled="1"]')) bad("global.css lost filled-on
 // offsetHeight 0, so the iframe's width/height attributes count too);
 // the rail column is 302px so rail2's 300x250 actually fits its frame
 // (300px column -> 298px measured -> 160x300 fallback, dead column).
-for (const marker of ["function choose(el)", "__rpPick", 'getAttribute("height")', "pick.net", "Passback plan"])
+for (const marker of ["function choose(el)", "__rpJob", 'getAttribute("height")', "pick.net", "Passback plan"])
   if (!ads.includes(marker)) bad(`loader lost v3 behaviour ${marker}`);
 if (ads.includes("fitting=[opts[opts.length-1]]") || ads.includes("return fitting[0]"))
   bad("loader regained duplicate-key / oversized-banner fallback");
-if (!css.includes("grid-template-columns:minmax(0,680px) 302px"))
-  bad("rail column must be 302px or rail2 can never pick 300x250");
+if (!css.includes("grid-template-columns:302px minmax(0,860px)"))
+  bad("rail must be 302px on inline-start beside 860px data (rail2 300x250 fit + owner widen/rail-side order)");
 // AdSense loader stays out while every unit id is empty (dead script).
 if (existsSync(new URL("src/layouts/Base.astro", root)) &&
     !read("src/layouts/Base.astro").includes("Object.values(AD_SLOTS).some"))
@@ -182,8 +189,8 @@ for (const dir of ["script-src", "frame-src"]) {
 
 // Infolinks contract (owner code 2026-12-12): InText/InArticle only,
 // https script, text-heavy-page + Capacitor gates, kill switch wired.
-if (!/export const INFOLINKS_ENABLED = true;/.test(ads))
-  bad("INFOLINKS_ENABLED is not true (owner install 2026-12-12)");
+if (!/export const INFOLINKS_ENABLED = false;/.test(ads))
+  bad("INFOLINKS_ENABLED must stay false until WSID + Customize InText/InArticle-only proof (Phase A 2026-12-12)");
 if (!ads.includes("INFOLINKS_PID = 3443494")) bad("infolinks pid missing/changed");
 if (!ads.includes("https://resources.infolinks.com/js/infolinks_main.js"))
   bad("infolinks script must be the https resources URL");
@@ -221,7 +228,7 @@ for (const file of ["src/layouts/Base.astro", "src/pages/index.astro"]) {
 
 // Density: templates that exist in this tree (full tree in CI).
 const TEMPLATES = [
-  ["src/components/AssetPage.astro", 13],
+  ["src/components/AssetPage.astro", 14],
   ["src/pages/[lang]/crypto.astro", 4],
   ["src/pages/[lang]/currencies.astro", 3],
   ["src/pages/[lang]/news.astro", 5],
@@ -245,7 +252,7 @@ for (const [file, cap] of TEMPLATES) {
   const units = [...read(file).matchAll(/<AdSlot name="(\w+)"/g)].map((x) => x[1]);
   if (units.length > cap) bad(`density ${units.length} units in ${file} (cap ${cap})`);
   for (const u of units)
-    if (!["side", "rail", "afterData", "mid", "listing", "bottom", "side2", "rail2", "feed", "wide"].includes(u))
+    if (!["side", "rail", "afterData", "mid", "listing", "bottom", "side2", "rail2", "feed", "wide", "railL"].includes(u))
       bad(`unknown slot "${u}" in ${file}`);
 }
 
@@ -264,9 +271,14 @@ const trial = ads.slice(ads.indexOf("export const HILLTOP_TRIAL:"));
 const trialFormats = [...trial.matchAll(/\{ enabled: (\w+), codeUrl: "([^"]*)"/g)];
 if (trialFormats.length !== 3)
   bad(`hilltop trial formats ${trialFormats.length} != 3`);
+// Phase A: floating formats OFF (stacked +18 sexual card seen), VAST
+// in-player only ON. Order in HILLTOP_TRIAL: inPagePush, videoSlider, vast.
+const trialStates = trialFormats.map((m) => m[1]).join(",");
+if (trialStates !== "false,false,true")
+  bad(`hilltop trial states ${trialStates} != false,false,true (floating off, VAST only)`);
 for (const m of trialFormats)
-  if (m[1] !== "true" || !m[2].startsWith("https://"))
-    bad("hilltop trial format disabled or non-https codeUrl");
+  if (!m[2].startsWith("https://"))
+    bad("hilltop trial format non-https codeUrl");
 if (ads.includes("requestFullscreen"))
   bad("hilltop VAST must never go fullscreen");
 const hilltop = entries.find((e) => e.name === "hilltopads");
@@ -278,6 +290,23 @@ if (!csp.includes("https://juvenilechoice.com"))
   bad("CSP missing HilltopAds zone script host");
 if (!csp.includes("https://troubled-entertainment.com"))
   bad("CSP missing HilltopAds VAST host");
+
+// Layout/ads phases contract (2026-12-12): single notification (no
+// floating Hilltop, no Infolinks), label/frame only when filled,
+// undefined scrub + other-network passback, sequential fill waiting
+// for the creative (no onload+400 advance), filled never hidden,
+// second column zone-gated distinct inventory only.
+if (ads.includes("setTimeout(fin,400)")) bad("loader regained onload+400 queue advance (atOptions overwrite race)");
+if (!ads.includes('if (slot === "railL") return CLICKADU_RAILL_ZONE ? "clickadu" : null;'))
+  bad("railL must stay distinct-inventory gated (no duplicate-key blank)");
+if (!/export const CLICKADU_RAILL_ZONE = "";/.test(ads))
+  bad("CLICKADU_RAILL_ZONE must stay empty until owner supplies Clickadu 160x600 zone + no-sexual confirmation");
+const clickadu = entries.find((e) => e.name === "clickadu");
+if (clickadu && !clickadu.slots.includes('"railL"')) bad("clickadu registry lost railL slot");
+if (adsterra && adsterra.slots.includes('"railL"')) bad("adsterra must never fill railL (duplicate 160x600 key)");
+if (adcash && adcash.slots.includes('"railL"')) bad("adcash has no 160x600 zone; must never fill railL");
+if (hilltop && hilltop.sizes.includes("inpagepush")) bad("hilltop registry regained floating inpagepush");
+if (hilltop && hilltop.sizes.includes("videoslider")) bad("hilltop registry regained floating videoslider");
 
 if (fail) { console.error(`check-ads: ${fail} failure(s)`); process.exit(1); }
 console.log("check-ads OK");
