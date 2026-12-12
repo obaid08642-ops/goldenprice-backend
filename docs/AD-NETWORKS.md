@@ -102,3 +102,20 @@ Adsterra banner/native (see `docs/ADSTERRA.md`), Adcash Display zones
 (above), AdSense slots awaiting
 unit IDs. Registration-only so far: Infolinks, Revcontent, Coinzilla,
 Media.net — each enters the rotation the same way when its codes arrive.
+
+## Infolinks — installed 2026-12-12, site approval pending
+
+Owner supplied the 1-Minute Integration code (pid in `lib/ads.ts`,
+wsid 0). Installed via `infolinksHtml()` in Base.astro with code gates:
+https script only (the dashboard snippet's `http://` was upgraded),
+never in the Capacitor app shell, lazy after load, and only on
+text-heavy pages (>= 6 paragraphs, >= 2500 chars of paragraph text).
+It is not a slot network and never enters the slot rotation/page cap.
+
+**Owner action in Infolinks -> Customize (format toggles live there,
+not in code): turn ON InText and InArticle only; turn OFF InScreen
+(full-screen interstitial), InFold (sticky bottom bar), InTop
+(sticky top bar), InFrame and InTag.** Those formats are banned on
+this site. Until the site is approved Infolinks serves nothing, so
+set Customize now, before approval lands. Kill switch if anything
+intrusive ever appears: `INFOLINKS_ENABLED=false` in `lib/ads.ts`.

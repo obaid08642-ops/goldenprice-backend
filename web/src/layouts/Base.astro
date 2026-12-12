@@ -16,7 +16,7 @@ import { hasCoins } from "../data/coins";
 import { hasCityPage } from "../data/cities";
 import { cstr } from "../data/city-strings";
 import { assetName } from "../lib/render";
-import { adsSupported } from "../lib/ads";
+import { adsSupported, infolinksHtml } from "../lib/ads";
 
 interface Props {
   lang: Lang; country: Country; slug: string; title: string; description: string;
@@ -713,5 +713,6 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
       <p class="apppop-msg" id="apppop-msg" hidden></p>
     </div>
   </div>
+  <Fragment set:html={infolinksHtml()} />
 </body>
 </html>

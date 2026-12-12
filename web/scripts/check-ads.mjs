@@ -46,12 +46,12 @@ const EXPECTED = ["adsense", "adsterra", "infolinks", "hilltopads",
 if (entries.map((e) => e.name).join() !== EXPECTED.join())
   bad(`registry networks ${entries.map((e) => e.name)} != ${EXPECTED}`);
 const APPROVED_SIZES = new Set(["160x300", "160x600", "300x250", "320x50",
-  "468x60", "728x90", "250x250", "native", "responsive", "intext"]);
+  "468x60", "728x90", "250x250", "native", "responsive", "intext", "inarticle"]);
 for (const e of entries) {
   for (const sz of [...e.sizes.matchAll(/"([^"]+)"/g)].map((x) => x[1]))
     if (!APPROVED_SIZES.has(sz)) bad(`${e.name}: unapproved size/format "${sz}"`);
   // Only networks with real owner codes may be enabled+configured.
-  if (!["adsense", "adsterra", "adcash"].includes(e.name) &&
+  if (!["adsense", "adsterra", "adcash", "infolinks"].includes(e.name) &&
       (e.configured || e.enabled !== "false" || e.weight !== 0))
     bad(`${e.name}: enabled/configured/weighted without owner codes`);
 }
@@ -137,6 +137,28 @@ for (const dir of ["script-src", "frame-src"]) {
   if (!seg.includes("https://bauval.org")) bad(`CSP ${dir} missing Adsterra tag host`);
   if (!seg.includes("https://acscdn.com")) bad(`CSP ${dir} missing Adcash lib host`);
 }
+
+
+// Infolinks contract (owner code 2026-12-12): InText/InArticle only,
+// https script, text-heavy-page + Capacitor gates, kill switch wired.
+if (!/export const INFOLINKS_ENABLED = true;/.test(ads))
+  bad("INFOLINKS_ENABLED is not true (owner install 2026-12-12)");
+if (!ads.includes("INFOLINKS_PID = 3443494")) bad("infolinks pid missing/changed");
+if (!ads.includes("https://resources.infolinks.com/js/infolinks_main.js"))
+  bad("infolinks script must be the https resources URL");
+if (ads.includes("http://resources.infolinks.com"))
+  bad("infolinks http:// script (mixed content) must never ship");
+for (const marker of ["infolinksHtml", "ps.length<6", "chars<2500", "__rpInfolinks"])
+  if (!ads.includes(marker)) bad(`infolinks loader lost gate ${marker}`);
+const infolinks = entries.find((e) => e.name === "infolinks");
+if (infolinks && infolinks.enabled !== "INFOLINKS_ENABLED")
+  bad("infolinks kill switch must be INFOLINKS_ENABLED");
+if (infolinks && infolinks.slots.trim() !== "")
+  bad("infolinks is non-slot (InText/InArticle); slots must stay empty");
+if (!ads.includes("n.slots.length > 0"))
+  bad("pageNetworks must exclude non-slot networks from the page cap");
+if (!csp.includes("https://resources.infolinks.com"))
+  bad("CSP missing Infolinks script host");
 
 // Ownership-verification metas (owner screenshots 2026-12-11) must stay
 // in BOTH Base.astro and the root index.astro (networks check the root
