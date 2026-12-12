@@ -15,7 +15,7 @@ import type { Data } from "./api";
 import { barBuySell, calcMaking, defaultMakingPerGram, karatGramPrice, localGramRows, makingBoundsPerGram } from "./making-calc";
 
 export interface Ctx { lang: Lang; country: Country; asset: Asset; unit: string; data: Data; retail: Retail | null; fuel?: Costs["fuel"] | null; gp?: GoldPremium | null; notice?: AdminNotice | null; disclosure?: Disclosure | null; heroHref?: string }
-const UNIT_KEY: Record<string, string> = { gram: "u_gram", ounce: "u_ounce", kilo: "u_kilo", tola: "u_tola", g10: "u_g10", ton: "u_ton", lb: "u_lb", share: "u_share", rate: "u_rate", mbf: "u_mbf", barrel: "u_barrel", mmbtu: "u_mmbtu", gallon: "u_gallon", igallon: "u_igallon", litre: "u_litre", bushel: "u_bushel", cwt: "u_cwt", quintal: "u_quintal", ardeb: "u_ardeb", coin: "u_coin", point: "u_point", sheet: "u_sheet", m3: "u_m3" };
+const UNIT_KEY: Record<string, string> = { gram: "u_gram", ounce: "u_ounce", kilo: "u_kilo", tola: "u_tola", g10: "u_g10", ton: "u_ton", lb: "u_lb", share: "u_share", rate: "u_rate", mbf: "u_mbf", barrel: "u_barrel", mmbtu: "u_mmbtu", gallon: "u_gallon", igallon: "u_igallon", litre: "u_litre", bushel: "u_bushel", cwt: "u_cwt", quintal: "u_quintal", ardeb: "u_ardeb", coin: "u_coin", point: "u_point", sheet: "u_sheet", m3: "u_m3", therm: "u_therm", mwh: "u_mwh", kwh: "u_kwh", saca: "u_saca", candy: "u_candy", kgu: "u_kgu", bag50: "u_bag50", bag64: "u_bag64", shortton: "u_shortton" };
 export const assetName = (lang: Lang, a: Asset) => assetLabel(lang, a.slug, a.name);
 export const unitLabel = (lang: Lang, unit: string) => (UNIT_KEY[unit] ? t(lang, UNIT_KEY[unit]) : unit);
 export const defaultUnit = (a: Asset) => a.units[0].key;
@@ -176,7 +176,7 @@ export function renderHero(c: Ctx) {
   // On the home view the hero is a doorway to the full gold page: the asset
   // name and the price itself link to /{lang}/{cc}/gold/. The [data-price]
   // flash logic in live.ts targets the attribute, so it works on the anchor.
-  const nameHtml = `${assetName(lang, asset)}${per} · ${countryName(lang, country.code)}`;
+  const nameHtml = `${assetName(lang, asset)}${per} · ${countryName(lang, country.code)}${benchmark && asset.benchmarkOrigin ? ` · ${asset.benchmarkOrigin}` : ""}`;
   const priceInner = `${fmt(lang, price)}<small>${curLabel(c)}</small>`;
   const priceBlock = c.heroHref ? `<a class="p n plink" data-price href="${c.heroHref}">${priceInner}</a>` : `<div class="p n" data-price>${priceInner}</div>`;
   // Visible byline in the hero (Phase 4, §4.5 / gap 2.3): publisher name +
@@ -198,7 +198,7 @@ export function renderHero(c: Ctx) {
   const topLabel = curLabel(c) ? "" : `<span class="plabel">${asset.code}</span>`;
   const nameTag = c.heroHref ? "div" : "h1";
   return `<div class="hh"><${nameTag} class="k">${c.heroHref ? `<a class="hname" href="${c.heroHref}">${nameHtml}</a>` : nameHtml}</${nameTag}>${seg}</div>
-<div class="prices">${localFuelHtml}<div class="pwrap">${topLabel}${priceBlock}${administered || benchmark ? `<span class="plabel bench">${t(lang, "benchmark_reference")}</span>` : `<span class="plabel loc">${t(lang, "local_price")}</span>`}</div>${second}</div>
+<div class="prices">${localFuelHtml}<div class="pwrap">${topLabel}${priceBlock}${administered || benchmark ? `<span class="plabel bench">${t(lang, "benchmark_reference")}</span>${benchmark && asset.benchmarkOrigin ? `<span class="plabel origin">${asset.benchmarkOrigin}</span>` : ""}` : `<span class="plabel loc">${t(lang, "local_price")}</span>`}</div>${second}</div>
 <div class="chips">${chips}</div>${byline}`;
 }
 

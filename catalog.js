@@ -11,6 +11,13 @@
 // "administered" — the consumer price is set locally (state committee / regulated retail) and diverges from the global
 // benchmark by multiples, so pages must label the converted figure as a benchmark reference, never as the country's
 // price, unless a verified local series leads (Phase B; enforced by web/scripts/check-administered.mjs)
+// benchmarkOrigin (2026-12-11, remaining-queue slice): the named benchmark
+// the figure IS — venue/grade/delivery basis (Henry Hub, CBOT SRW, LME,
+// ICE Brent, 62% Fe CFR China…). This is the price-setter's identity, the
+// same class as a ministry/board name on a local price, NOT the upstream
+// data provider: providers and feed symbology stay unnamed (owner rule,
+// check-source-names.mjs bans provider names; venue names are not banned
+// there). Proper nouns, rendered untranslated in every language.
 const OZ = 31.1035, LB_KG = 0.45359237;
 export const U = {
   // All four precious metals carry the full unit set (gram/ounce/kilo plus
@@ -62,33 +69,33 @@ export const CATALOG = [
   a("PLATINUM", "platinum", "precious", "Pt", "Platinum", U.precious({ tola: true, g10: true }), { yahoo: "PL=F", min: 500, max: 3500 }),
   a("PALLADIUM", "palladium", "precious", "Pd", "Palladium", U.precious({ tola: true, g10: true }), { yahoo: "PA=F", min: 500, max: 4000 }),
   // industrial
-  a("COPPER", "copper", "industrial", "Cu", "Copper", U.ton(), { yahoo: "HG=F", factor: 2204.62, min: 5000, max: 20000, pricing: "benchmark" }),
-  a("ALUMINUM", "aluminum", "industrial", "Al", "Aluminum", U.ton(), { yahoo: "ALI=F", min: 1500, max: 5000, pricing: "benchmark" }),
-  a("NICKEL", "nickel", "industrial", "Ni", "Nickel", U.ton(), { manual: true, min: 8000, max: 40000, pricing: "benchmark" }),
-  a("ZINC", "zinc", "industrial", "Zn", "Zinc", U.ton(), { manual: true, min: 1500, max: 6000, pricing: "benchmark" }),
-  a("LEAD", "lead", "industrial", "Pb", "Lead", U.ton(), { manual: true, min: 1500, max: 4000, pricing: "benchmark" }),
-  a("TIN", "tin", "industrial", "Sn", "Tin", U.ton(), { manual: true, min: 15000, max: 60000, pricing: "benchmark" }),
-  a("COBALT", "cobalt", "industrial", "Co", "Cobalt", U.ton(), { manual: true, min: 15000, max: 80000, pricing: "benchmark" }),
-  a("LITHIUM", "lithium", "industrial", "Li", "Lithium carbonate", U.ton(), { manual: true, min: 5000, max: 100000, pricing: "benchmark" }),
-  a("URANIUM", "uranium", "industrial", "U", "Uranium", U.lb(), { manual: true, min: 30, max: 250, pricing: "benchmark" }),
-  a("IRON", "iron-ore", "industrial", "Fe", "Iron ore", U.ton(), { manual: true, min: 50, max: 250, pricing: "benchmark" }),
-  a("STEEL", "steel", "industrial", "St", "Steel rebar (China)", U.ton(), { manual: true, min: 300, max: 1500, pricing: "benchmark" }),
-  a("STEELHRC", "steel-hrc", "industrial", "HRC", "Hot-rolled steel coil (US)", U.ton(), { yahoo: "HRC=F", min: 300, max: 3000, tail: true }),
+  a("COPPER", "copper", "industrial", "Cu", "Copper", U.ton(), { yahoo: "HG=F", factor: 2204.62, min: 5000, max: 20000, pricing: "benchmark", benchmarkOrigin: "COMEX copper" }),
+  a("ALUMINUM", "aluminum", "industrial", "Al", "Aluminum", U.ton(), { yahoo: "ALI=F", min: 1500, max: 5000, pricing: "benchmark", benchmarkOrigin: "COMEX aluminum" }),
+  a("NICKEL", "nickel", "industrial", "Ni", "Nickel", U.ton(), { manual: true, min: 8000, max: 40000, pricing: "benchmark", benchmarkOrigin: "LME nickel" }),
+  a("ZINC", "zinc", "industrial", "Zn", "Zinc", U.ton(), { manual: true, min: 1500, max: 6000, pricing: "benchmark", benchmarkOrigin: "LME zinc" }),
+  a("LEAD", "lead", "industrial", "Pb", "Lead", U.ton(), { manual: true, min: 1500, max: 4000, pricing: "benchmark", benchmarkOrigin: "LME lead" }),
+  a("TIN", "tin", "industrial", "Sn", "Tin", U.ton(), { manual: true, min: 15000, max: 60000, pricing: "benchmark", benchmarkOrigin: "LME tin" }),
+  a("COBALT", "cobalt", "industrial", "Co", "Cobalt", U.ton(), { manual: true, min: 15000, max: 80000, pricing: "benchmark", benchmarkOrigin: "cobalt assessment" }),
+  a("LITHIUM", "lithium", "industrial", "Li", "Lithium carbonate", U.ton(), { manual: true, min: 5000, max: 100000, pricing: "benchmark", benchmarkOrigin: "lithium carbonate (China)" }),
+  a("URANIUM", "uranium", "industrial", "U", "Uranium", [...U.lb(), { key: "kgu", f: 2.6 }], { manual: true, min: 30, max: 250, pricing: "benchmark", benchmarkOrigin: "U3O8 spot" }),
+  a("IRON", "iron-ore", "industrial", "Fe", "Iron ore", U.ton(), { manual: true, min: 50, max: 250, pricing: "benchmark", benchmarkOrigin: "62% Fe CFR China" }),
+  a("STEEL", "steel", "industrial", "St", "Steel rebar (China)", U.ton(), { manual: true, min: 300, max: 1500, pricing: "benchmark", benchmarkOrigin: "China rebar" }),
+  a("STEELHRC", "steel-hrc", "industrial", "HRC", "Hot-rolled steel coil (US)", [...U.ton(), { key: "shortton", f: 0.90718474 }], { yahoo: "HRC=F", min: 300, max: 3000, tail: true }),
   // energy
-  a("WTI", "wti-oil", "energy", "WTI", "WTI crude oil", U.one("barrel"), { yahoo: "CL=F", min: 20, max: 250, pricing: "benchmark" }),
-  a("BRENT", "brent-oil", "energy", "BRT", "Brent crude oil", U.one("barrel"), { yahoo: "BZ=F", min: 20, max: 250, pricing: "benchmark" }),
-  a("NATGAS", "natural-gas", "energy", "NG", "Natural gas", U.one("mmbtu"), { yahoo: "NG=F", min: 0.5, max: 30, pricing: "benchmark" }),
+  a("WTI", "wti-oil", "energy", "WTI", "WTI crude oil", U.one("barrel"), { yahoo: "CL=F", min: 20, max: 250, pricing: "benchmark", benchmarkOrigin: "NYMEX WTI (Cushing)" }),
+  a("BRENT", "brent-oil", "energy", "BRT", "Brent crude oil", U.one("barrel"), { yahoo: "BZ=F", min: 20, max: 250, pricing: "benchmark", benchmarkOrigin: "ICE Brent" }),
+  a("NATGAS", "natural-gas", "energy", "NG", "Natural gas", [{ key: "mmbtu", f: 1 }, { key: "therm", f: 0.1 }, { key: "mwh", f: 3.4121416 }, { key: "kwh", f: 0.0034121416 }], { yahoo: "NG=F", min: 0.5, max: 30, pricing: "benchmark", benchmarkOrigin: "Henry Hub (NYMEX)" }),
   a("GASOLINE", "gasoline", "energy", "RB", "Gasoline", U.fuel(), { yahoo: "RB=F", pricing: "administered", min: 0.5, max: 8 }),
   a("HEATOIL", "heating-oil", "energy", "HO", "Heating oil", U.fuel(), { yahoo: "HO=F", pricing: "administered", min: 0.5, max: 8 }),
   // agriculture
-  a("WHEAT", "wheat", "agri", "ZW", "Wheat", U.bushel(60, [100, 150]), { yahoo: "ZW=F", factor: 0.01, min: 2, max: 20, pricing: "benchmark" }),
-  a("CORN", "corn", "agri", "ZC", "Corn", U.bushel(56), { yahoo: "ZC=F", factor: 0.01, min: 1.5, max: 12, pricing: "benchmark" }),
-  a("SOYBEANS", "soybeans", "agri", "ZS", "Soybeans", U.bushel(60), { yahoo: "ZS=F", factor: 0.01, min: 5, max: 25, pricing: "benchmark" }),
-  a("RICE", "rice", "agri", "ZR", "Rice", U.cwt([100]), { yahoo: "ZR=F", min: 5, max: 40, pricing: "benchmark" }),
-  a("SUGAR", "sugar", "agri", "SB", "Sugar", [...U.lb(), { key: "quintal", f: 100 / LB_KG }], { yahoo: "SB=F", factor: 0.01, min: 0.05, max: 1, pricing: "benchmark" }),
-  a("COFFEE", "coffee", "agri", "KC", "Coffee", U.lb(), { yahoo: "KC=F", factor: 0.01, min: 0.4, max: 7, pricing: "benchmark" }),
-  a("COCOA", "cocoa", "agri", "CC", "Cocoa", U.ton(), { yahoo: "CC=F", min: 1000, max: 20000, pricing: "benchmark" }),
-  a("COTTON", "cotton", "agri", "CT", "Cotton", U.lb(), { yahoo: "CT=F", factor: 0.01, min: 0.3, max: 2.5, pricing: "benchmark" }),
+  a("WHEAT", "wheat", "agri", "ZW", "Wheat", U.bushel(60, [100, 150]), { yahoo: "ZW=F", factor: 0.01, min: 2, max: 20, pricing: "benchmark", benchmarkOrigin: "CBOT SRW wheat" }),
+  a("CORN", "corn", "agri", "ZC", "Corn", U.bushel(56), { yahoo: "ZC=F", factor: 0.01, min: 1.5, max: 12, pricing: "benchmark", benchmarkOrigin: "CBOT corn" }),
+  a("SOYBEANS", "soybeans", "agri", "ZS", "Soybeans", U.bushel(60), { yahoo: "ZS=F", factor: 0.01, min: 5, max: 25, pricing: "benchmark", benchmarkOrigin: "CBOT soybeans" }),
+  a("RICE", "rice", "agri", "ZR", "Rice", U.cwt([100]), { yahoo: "ZR=F", min: 5, max: 40, pricing: "benchmark", benchmarkOrigin: "CBOT rough rice" }),
+  a("SUGAR", "sugar", "agri", "SB", "Sugar", [...U.lb(), { key: "quintal", f: 100 / LB_KG }], { yahoo: "SB=F", factor: 0.01, min: 0.05, max: 1, pricing: "benchmark", benchmarkOrigin: "ICE Sugar No. 11" }),
+  a("COFFEE", "coffee", "agri", "KC", "Coffee", [...U.lb(), { key: "saca", f: 60 / LB_KG }], { yahoo: "KC=F", factor: 0.01, min: 0.4, max: 7, pricing: "benchmark", benchmarkOrigin: "ICE Coffee C" }),
+  a("COCOA", "cocoa", "agri", "CC", "Cocoa", [...U.ton(), { key: "bag64", f: 0.064 }], { yahoo: "CC=F", min: 1000, max: 20000, pricing: "benchmark", benchmarkOrigin: "ICE cocoa" }),
+  a("COTTON", "cotton", "agri", "CT", "Cotton", [...U.lb(), { key: "candy", f: 355.56 / LB_KG }], { yahoo: "CT=F", factor: 0.01, min: 0.3, max: 2.5, pricing: "benchmark", benchmarkOrigin: "ICE Cotton No. 2" }),
   // crypto (top 12 get a page in every country, the rest one page per language)
   crypto("BTC", "bitcoin", "₿", "Bitcoin", "BTC-USD", false, { live: false }), crypto("ETH", "ethereum", "Ξ", "Ethereum", "ETH-USD", false, { live: false }),
   crypto("BNB", "bnb", "BNB", "BNB", "BNB-USD", false), crypto("XRP", "xrp", "XRP", "XRP", "XRP-USD", false), crypto("SOL", "solana", "SOL", "Solana", "SOL-USD", false),
@@ -139,16 +146,16 @@ export const CATALOG = [
   a("HOGS", "lean-hogs", "agri", "HE", "Lean hogs", U.lb(), { yahoo:"HE=F", factor:0.01, min:0.2, max:3, tail: true }),
   a("MILK", "milk", "agri", "DC", "Milk (Class III)", U.one("cwt"), { yahoo:"DC=F", min:5, max:60, tail: true }),
   a("LUMBER", "lumber", "industrial", "LBR", "Lumber", U.one("mbf"), { yahoo:"LBR=F", min:150, max:2500, tail: true }),
-  a("COAL", "coal", "energy", "MTF", "Coal (Newcastle)", U.ton(), { yahoo:"MTF=F", min:30, max:600, tail: true }),
+  a("COAL", "coal", "energy", "MTF", "Coal (Newcastle)", [...U.ton(), { key: "shortton", f: 0.90718474 }], { yahoo:"MTF=F", min:30, max:600, tail: true }),
   a("TEA", "tea", "agri", "Tea", "Tea", U.lb(), { manual: true, monthly: true, factor: 0.45359237, min: 0.2, max: 10, tail: true }),
   a("PALMOIL", "palm-oil", "agri", "PO", "Palm oil", U.ton(), { manual: true, monthly: true, factor: 1, min: 300, max: 3500, tail: true }),
   a("COCONUTOIL", "coconut-oil", "agri", "CO", "Coconut oil", U.ton(), { manual: true, monthly: true, factor: 1, min: 300, max: 6000, tail: true }),
   a("SUNFLOWEROIL", "sunflower-oil", "agri", "SO", "Sunflower oil", U.ton(), { manual: true, monthly: true, factor: 1, min: 400, max: 4500, tail: true }),
   a("RAPESEEDOIL", "rapeseed-oil", "agri", "RO", "Rapeseed oil", U.ton(), { manual: true, monthly: true, factor: 1, min: 400, max: 3500, tail: true }),
   a("RUBBER", "rubber", "industrial", "RB", "Natural rubber", U.lb(), { manual: true, monthly: true, factor: 0.45359237, min: 0.2, max: 6, tail: true }),
-  a("UREA", "urea", "industrial", "Ur", "Urea fertilizer", U.ton(), { manual: true, monthly: true, factor: 1, min: 100, max: 1800, tail: true }),
-  a("DAP", "dap", "industrial", "DAP", "DAP fertilizer", U.ton(), { manual: true, monthly: true, factor: 1, min: 100, max: 1800, tail: true }),
-  a("POTASH", "potash", "industrial", "KCl", "Potash (potassium chloride)", U.ton(), { manual: true, monthly: true, factor: 1, min: 100, max: 1500, tail: true }),
+  a("UREA", "urea", "industrial", "Ur", "Urea fertilizer", [...U.ton(), { key: "bag50", f: 0.05 }], { manual: true, monthly: true, factor: 1, min: 100, max: 1800, tail: true }),
+  a("DAP", "dap", "industrial", "DAP", "DAP fertilizer", [...U.ton(), { key: "bag50", f: 0.05 }], { manual: true, monthly: true, factor: 1, min: 100, max: 1800, tail: true }),
+  a("POTASH", "potash", "industrial", "KCl", "Potash (potassium chloride)", [...U.ton(), { key: "bag50", f: 0.05 }], { manual: true, monthly: true, factor: 1, min: 100, max: 1500, tail: true }),
   a("PHOSPHATE", "phosphate-rock", "industrial", "PR", "Phosphate rock", U.ton(), { manual: true, monthly: true, factor: 1, min: 30, max: 600, tail: true }),
   a("BEEF", "beef", "agri", "Bf", "Beef", U.lb(), { manual: true, monthly: true, factor: 0.45359237, min: 0.5, max: 8, tail: true }),
   a("CHICKEN", "chicken", "agri", "Ch", "Chicken", U.lb(), { manual: true, monthly: true, factor: 0.45359237, min: 0.3, max: 6, tail: true }),
@@ -180,6 +187,11 @@ for (const key of ["sym", "slug"]) {
 // local-price framing — fail at import time.
 for (const c of CATALOG) {
   if (c.pricing !== "market" && c.pricing !== "benchmark" && c.pricing !== "administered") throw new Error(`catalog.js: asset "${c.slug}" has invalid pricing "${c.pricing}" (expected "market" | "benchmark" | "administered")`);
+  // Benchmark-origin guard: a benchmark asset without its named origin
+  // would silently revert to the anonymous wholesale caption; an origin
+  // on a non-benchmark asset would mislabel a market/local price.
+  if (c.pricing === "benchmark" && !c.benchmarkOrigin) throw new Error(`catalog.js: benchmark asset "${c.slug}" has no benchmarkOrigin`);
+  if (c.pricing !== "benchmark" && c.benchmarkOrigin) throw new Error(`catalog.js: non-benchmark asset "${c.slug}" carries benchmarkOrigin "${c.benchmarkOrigin}"`);
 }
 export const BY_SYM = Object.fromEntries(CATALOG.map((c) => [c.sym, c]));
 export const BY_SLUG = Object.fromEntries(CATALOG.map((c) => [c.slug, c]));
@@ -227,6 +239,14 @@ export const COUNTRY_DEFAULT_UNIT = {
   // gold/silver/platinum/palladium; IL jewellers quote per gram.
   AL: "gram", BA: "gram", BY: "gram", HR: "gram", IL: "gram",
   LV: "gram", ME: "gram", RS: "gram",
+  // promoted 2026-12-11 from the research table's medium rows
+  // (UNIT-CONVENTIONS-RESEARCH.md): AF Kabul goldsmiths' union publishes
+  // per gram first; CH retail/jewellers per gram (bank kilo/ounce is
+  // wholesale); SD/YE per-gram retail, 21K benchmark. All four already
+  // opened on gram via the fallback — this records them as established,
+  // it does not change any page. Remaining unestablished countries keep
+  // the gram fallback until individually researched.
+  AF: "gram", CH: "gram", SD: "gram", YE: "gram",
 };
 // Per-asset overrides win over the country map. India: gold is quoted per
 // 10 grams and silver per kilo (researched); platinum/palladium follow
