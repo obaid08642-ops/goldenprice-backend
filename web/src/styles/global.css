@@ -690,8 +690,7 @@ html.rp-app .withrail{grid-template-columns:minmax(0,860px)!important}
 /* gold video + weights: keep the portrait player usable beside the
    weights table */
 .withrail .vidrow:has(>#weights):has(>.vslot:not([hidden])){grid-template-columns:minmax(0,1fr) 170px}
-.withrail .card.prose{max-width:none}
-.withrail .railmain>.adslot{margin-block:0}
+.withrail .card.withrail .railmain>.adslot{margin-block:0}
 .withrail table.twide{min-width:min(100%,600px)}
 }
 
@@ -716,10 +715,8 @@ html.rp-app .withrail{grid-template-columns:minmax(0,860px)!important}
 .homeintro>*{min-width:0}.pairintro>*{min-width:0}
 @media(min-width:1024px){
 .homeintro:has(>#brief){grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
-.homeintro:has(>#brief) .card.prose{max-width:none}
-.pairintro{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:stretch}
-.pairintro .card.prose{max-width:none}
-.pairintro .fxconv-row>*{flex:1 1 140px;min-width:0}
+.homeintro:has(>#brief) .card.pairintro{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:stretch}
+.pairintro .card.pairintro .fxconv-row>*{flex:1 1 140px;min-width:0}
 }
 
 /* Tables at one consistent compressed width (owner 2026-12-12): inside
@@ -768,3 +765,31 @@ th.n,td.n{width:1%}
 @media(min-width:1024px){.homeintro:has(>#brief),.pairintro{align-items:start}}
 /* clipped text guard: long labels/values wrap instead of cutting off */
 .htile .tn,.htile .tp,.card td,.card th{overflow-wrap:anywhere}
+/* Large desktop fill (owner 2026-12-12 late, live 1920px check): the
+   row stopped at 1486px, leaving ~217px dead gutter each side at
+   1920px plus ~186px unused inside the row (empty adrail2 track).
+   From 1600px the SAME strip units re-flow into THREE columns
+   (162+162+322=670px: rail 160x600, rail2 160x300, then rail3
+   300x250 / rail4 320x50 / rail5 320x50 stacked in the 322px third
+   column, each size-matched to its column) beside the 900px content
+   column: 900+24+670=1594px inner, row 1634px. No new slots, no
+   density change, no duplicate keys — existing inventory spread
+   across the width that was empty. From 1900px content widens to
+   1100px (1100+24+670=1794 inner, row 1834px) so a 1920px screen
+   keeps only a normal ~43px page margin. Content stays inline-start,
+   strip inline-end (RTL mirrors). Empty units still collapse; if the
+   whole strip collapses the track goes and content recentres. */
+@media(min-width:1600px){
+.m,.hd-in,.hd-nav,.ft,.appstrip{max-width:1634px}
+.withrail{grid-template-columns:minmax(0,1024px)}
+.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]),>.adrail .adslot[data-ad-filled="1"]){grid-template-columns:minmax(0,900px) 670px;gap:24px}
+.withrail>.adrail{grid-template-columns:162px 162px 322px;gap:12px}
+.adrail .adslot[data-ad-slot-name="rail3"],.adrail .adslot[data-ad-slot-name="rail4"],.adrail .adslot[data-ad-slot-name="rail5"]{grid-column:3}
+.withrail .two{align-items:start}
+.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]),>.adrail .adslot[data-ad-filled="1"]):has(>.adrail2 .adslot:not([data-ad-empty="1"]),>.adrail2 .adslot[data-ad-filled="1"]){grid-template-columns:minmax(0,760px) 670px 162px;gap:24px}
+}
+@media(min-width:1900px){
+.m,.hd-in,.hd-nav,.ft,.appstrip{max-width:1834px}
+.withrail{grid-template-columns:minmax(0,1200px)}
+.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]),>.adrail .adslot[data-ad-filled="1"]){grid-template-columns:minmax(0,1100px) 670px;gap:24px}
+}
