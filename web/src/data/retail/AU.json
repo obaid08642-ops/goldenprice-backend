@@ -1,7 +1,7 @@
 {
  "country": "AU",
  "tier": 1,
- "verifiedAt": "2026-12-11",
+ "verifiedAt": "2026-12-12",
  "confidence": "medium",
  "defaultKarat": 24,
  "gold": {
@@ -31,12 +31,15 @@
   "importDutyPct": null,
   "makingPct": null,
   "barPremiumPct": {
-   "1000g": 14.62
+   "31.1035g": 21.02,
+   "311.035g": 18.64,
+   "500g": 17.29,
+   "1000g": 13.95
   },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "Wave1 gold ladder unchanged. Wave4 2026-12-11 silver added: Perth Mint 1kg cast bar, Imperial Bullion + Brisbane/Canberra group standard prices, two samples ~65min apart, median premium vs spot x FX; 2% bank-transfer/cash discount declared, not deducted. GST-free investment bullion basis as gold.",
+ "notes": "Wave1 gold unchanged. Wave11 2026-12-12 silver ladder 31.1035/311.035/500/1000g: Perth Mint direct + City Gold + Jaggards + Imperial, cheapest plain bar per seller/size, two samples 78min apart (13:18+14:36 UTC), median premium vs spot A$67.18/oz; coins/generic assorted excluded; GST-free investment bullion basis as gold.",
  "sources": [
   {
    "name": "Australian Taxation Office (ato.gov.au) - How GST works",
@@ -73,6 +76,30 @@
    "url": "https://www.brisbanegoldbrokers.com.au/silver/cast-bars/1kg-silver-cast-bar-perth-mint-9999",
    "what": "Wave4 2026-12-11 Perth Mint 1kg silver standard price AUD 2,423.53 then 2,430.91; 2% cash/transfer discount declared not deducted.",
    "quote": "2% DISCOUNT BANK TRANSFER / PAYID / CASH"
+  },
+  {
+   "name": "The Perth Mint - Kangaroo 1oz Minted Silver Bar",
+   "url": "https://www.perthmint.com/shop/bullion/minted-bars/kangaroo-1oz-minted-silver-bar-in-pouch/",
+   "what": "Wave11 2026-12-12 samples 13:18 + 14:36 UTC (78min apart): 1oz minted bar AUD 81.30 instock both samples (see evidence).",
+   "quote": "Each 1oz Silver Kangaroo Minted bar is presented inside a lighthouse plastic pouch."
+  },
+  {
+   "name": "City Gold Bullion - silver range",
+   "url": "https://citygoldbullion.com.au/silver/",
+   "what": "Wave11 2026-12-12 two samples 78min apart (13:18+14:36 UTC): cheapest plain bars 1oz/10oz/500g/1kg AUD asks per sample in evidence; official ABC/Perth Mint distributor.",
+   "quote": "As an official distributor of ABC Bullion and The Perth Mint, we can explain the differences between products"
+  },
+  {
+   "name": "Jaggards - ABC/Perth Mint silver cast bars",
+   "url": "https://www.jaggards.com.au/category/abc-bullion/abc-silver-cast-bars/",
+   "what": "Wave11 2026-12-12 two samples 78min apart (13:18+14:36 UTC): cheapest plain 10oz/500g/1kg cast bar asks per sample in evidence; trusted ABC distributor.",
+   "quote": "ABC Bullion has chosen Jaggards as a trusted distributor for their silver bullion products"
+  },
+  {
+   "name": "Imperial Bullion - silver range",
+   "url": "https://imperialbullion.com.au/buy/silver/",
+   "what": "Wave11 2026-12-12 two samples 78min apart (13:18+14:36 UTC): cheapest branded plain 1oz/10oz/1kg bar asks per sample in evidence; generic assorted excluded.",
+   "quote": "Premium silver bullion for investors and collectors. Bars and coins at competitive prices, backed by expert knowledge."
   }
  ]
 }
