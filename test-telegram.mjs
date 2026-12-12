@@ -236,6 +236,30 @@ ok("buildVideoCaption extras override defaults and can omit them", () => {
   assert.ok(noBrief.endsWith(DEFAULT_VIDEO_HASHTAGS));
 });
 
+ok("caption trim never cuts a UTM link: photo + video captions keep both links whole", () => {
+  // Realistic brief: AR+EN combined exceeds the 1024 photo cap once the
+  // asset-count footer is added, and the EN UTM link sits at the very end —
+  // a plain slice() used to publish "…/en/eg/gol" with no UTM at all.
+  const overview = { items: { GOLD: { price: 2654.3, changePct: 0.84 }, SILVER: { price: 31.25, changePct: -0.4 }, BTC: { price: 97432.1, changePct: 2.31 } } };
+  const b = buildBriefTexts({ overview, rates: RATES, now: new Date("2026-12-04T05:00:00Z") });
+  const arUrl = "https://radarprice.org/ar/eg/gold/?utm_source=telegram&utm_medium=social&utm_campaign=daily-brief";
+  const enUrl = "https://radarprice.org/en/eg/gold/?utm_source=telegram&utm_medium=social&utm_campaign=daily-brief";
+  const photo = buildBriefCaption(b, 150);
+  assert.ok(photo.length <= 1024, "photo caption within Telegram's cap");
+  assert.ok(photo.includes(arUrl) && photo.includes(enUrl), "both UTM links survive the photo trim whole");
+  assert.ok(!/radarprice\.org\/\S*$/.test(photo.split("\n\n📊")[0].trimEnd().replace(arUrl, "").replace(enUrl, "")), "no partial URL left behind");
+  assert.ok(photo.endsWith("more assets on the site"), "asset-count footer intact");
+  const video = buildVideoCaption(`${b.ar}\n\n➖ ➖ ➖\n\n${b.en}`);
+  assert.ok(video.length <= VIDEO_CAPTION_LIMIT, "video caption within budget");
+  assert.ok(video.includes(arUrl) && video.includes(enUrl), "both UTM links survive the video trim whole");
+  assert.ok(video.endsWith(DEFAULT_VIDEO_HASHTAGS) && video.includes(DEFAULT_AI_DISCLOSURE), "disclosure + hashtags intact");
+  // Weekly body through the same video path keeps its weekly-report tags.
+  const weeklyBody = `حصاد الأسبوع\n\nhttps://radarprice.org/ar/eg/gold/?utm_source=telegram&utm_medium=social&utm_campaign=weekly-report\n\n${"x".repeat(2000)}\n\nhttps://radarprice.org/en/eg/gold/?utm_source=telegram&utm_medium=social&utm_campaign=weekly-report`;
+  const wv = buildVideoCaption(weeklyBody);
+  assert.equal((wv.match(/utm_campaign=weekly-report/g) || []).length, 2, "both weekly UTM links survive");
+  assert.ok(!wv.includes("daily-brief"), "no daily tag introduced");
+});
+
 ok("menu: category keyboard lists all 8 kinds + the costs site link", () => {
   const kb = buildCategoryKeyboard("en", "EG");
   const flat = kb.inline_keyboard.flat();
