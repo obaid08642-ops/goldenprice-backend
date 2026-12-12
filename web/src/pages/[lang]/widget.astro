@@ -51,6 +51,25 @@ const badgeSlugs = Object.fromEntries(
 );
 const regionNames = (() => { try { return new Intl.DisplayNames([lang], { type: "region" }); } catch { return null; } })();
 const badgeCountries = COUNTRIES.map((c) => ({ code: c.code, cur: c.cur, name: regionNames?.of(c.code) ?? c.code }));
+
+const fmt0 = (n: number) => n.toLocaleString(lang === "ar" ? "ar-EG" : "en");
+// Editorial batch 3: deep original piece (EN/AR; this page is EN/AR only).
+// Figures computed from the gallery/picker composition above. No upstream
+// provider named; local figures are labelled estimates where derived.
+const widAr = lang === "ar";
+const widParas: string[] = [
+  widAr
+    ? `يعرض المعرض أعلاه ${fmt0(featured.length)} ودجت جاهزًا، بينما يتيح المنشئ الاختيار من ${fmt0(pickerSyms.size)} أصلًا موزعة على ${fmt0(groups.length)} فئات، من المعادن والطاقة إلى العملات الرقمية والأسهم. اختيار الأصل هو نصف القرار فقط؛ النصف الآخر هو مطابقة الودجت لسياق الصفحة التي سيعيش فيها. ودجت ذهب على صفحة أخبار محلية يجيب عن سؤال «كم الغرام اليوم عندنا؟» بينما ودجت النفط الخام على الصفحة نفسها يجيب عن سؤال عالمي لا علاقة له بقارئها. كلما كان الأصل أقرب إلى ما يقرره القارئ فعلًا — شراء، بيع، مقارنة، أو مجرد متابعة — زادت قيمة الودجت وقلّت زخرفته.`
+    : `The gallery above shows ${fmt0(featured.length)} ready-made widgets, while the builder lets you pick from ${fmt0(pickerSyms.size)} assets across ${fmt0(groups.length)} categories, from metals and energy to cryptocurrencies and stocks. Choosing the asset is only half the decision; the other half is matching the widget to the context of the page it will live on. A gold widget on a local news page answers "what is a gram worth here today?", while a crude-oil widget on the same page answers a global question its reader never asked. The closer the asset is to something the reader actually decides — buying, selling, comparing, or simply following — the more the widget earns its place instead of decorating the page.`,
+  widAr
+    ? `طريقتا التضمين ليستا متكافئتين في كل شيء. الإطار المضمّن يعزل الودجت تمامًا عن تنسيقات موقعك وبرمجياته، فلا يتعارض معها ولا يرث أخطاءها، وهو الخيار الأسلم لمعظم المواقع. أما السكربت فيندمج في الصفحة نفسها ويتأقلم مع عرضها بمرونة أكبر، لكنه يشاركها بيئتها، فاختبره على قالبك الفعلي لا على صفحة فارغة. وفي الحالتين حمّل الودجت كسولًا كما في الأمثلة أعلاه، وضع له عنوانًا وصفيًا لقارئات الشاشة، ولا تكدّس ودجتات كثيرة في شاشة واحدة: كل ودجت طلبٌ إضافي وحركةٌ إضافية تنافس نصّك، وثلاثة ودجتات مقروءة خير من عشرة تُتجاهل.`
+    : `The two embed methods are not equivalent in everything. An iframe isolates the widget completely from your site's styles and scripts, so it neither clashes with them nor inherits their faults, and it is the safer choice for most sites. The script blends into the page itself and adapts to its width more flexibly, but it shares the page's environment, so test it on your real template, not on an empty page. Either way, load the widget lazily as in the examples above, give it a descriptive title for screen readers, and do not stack many widgets in one screen: each widget is an extra request and extra motion competing with your text, and three widgets that get read beat ten that get ignored.`,
+  widAr
+    ? `وأخيرًا، عامل الرقم المعروض بما يستحقه من سياق. سعر عالمي بالدولار ليس سعر متجر في مدينتك: بينهما سعر الصرف وهامش البائع والضرائب والمصنعية إن كان ذهبًا مشغولًا، وأي شارة محلية مشتقة حسابيًا هي تقدير مرجعي موسوم كذلك، لا عرض بيع. أبقِ نسبة المصدر ظاهرة كما يولّدها الكود، لأنها ما يجعل قارئك يثق بالرقم ويعرف أين يتحقق منه، ولا تعرض ودجتًا بلا وقت تحديث ثم تلومه إن بدا قديمًا في عطلة سوق. الودجت الجيد صغير في الحجم وكامل في السياق: أصلٌ مناسب، ووحدة وعملة واضحتان، ومصدر ظاهر، وتقادمٌ معلن لا مخفي. المصدر: قاعدة بيانات رادار الأسعار.`
+    : `Finally, give the displayed number the context it deserves. A global price in dollars is not a shop price in your city: between them sit the exchange rate, the seller's margin, taxes and, for worked gold, workmanship — and any local badge derived arithmetically is a labelled reference estimate, not a selling offer. Keep the source attribution visible exactly as the generated code produces it, because that is what lets your reader trust the number and know where to verify it, and do not show a widget without an update time and then blame it for looking old on a market holiday. A good widget is small in size and complete in context: the right asset, a clear unit and currency, a visible source, and staleness declared rather than hidden. Source: Radar Price database.`,
+];
+const widHead = widAr ? "اختيار ودجت يخدم القارئ لا يزخرف الصفحة" : "Choosing a widget that serves the reader, not the decoration";
+
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/widget/`} alternates={alternates} title={`${w.title} – ${SITE_NAME}`} description={w.intro}>
   <main class="m" id="page" data-api={api} data-names={JSON.stringify(names)} data-config-api={API} data-badge-slugs={JSON.stringify(badgeSlugs)} data-lang={lang}>
@@ -154,6 +173,9 @@ const badgeCountries = COUNTRIES.map((c) => ({ code: c.code, cur: c.cur, name: r
           <button class="btn" type="button" id="wg-b-copy" data-copied={w.copiedLabel}>{w.copyLabel}</button>
         </form>
       </section>
+      <h2>{widHead}</h2>
+      {widParas.map((p) => <p>{p}</p>)}
+      <p><a href={`/${lang}/methodology/`}>{widAr ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p>
       <h2>{w.noteH}</h2>
       <ul>
         {w.notes.map((n) => (
