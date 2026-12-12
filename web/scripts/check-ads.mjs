@@ -49,7 +49,7 @@ if (entries.map((e) => e.name).join() !== EXPECTED.join())
   bad(`registry networks ${entries.map((e) => e.name)} != ${EXPECTED}`);
 const APPROVED_SIZES = new Set(["160x300", "160x600", "300x250", "320x50",
   "468x60", "728x90", "250x250", "native", "responsive", "intext", "inarticle",
-  "inpagepush", "videoslider", "vast", "pushnotifications"]);
+  "inpagepush", "videoslider", "vast"]);
 for (const e of entries) {
   for (const sz of [...e.sizes.matchAll(/"([^"]+)"/g)].map((x) => x[1]))
     if (!APPROVED_SIZES.has(sz)) bad(`${e.name}: unapproved size/format "${sz}"`);
@@ -329,7 +329,7 @@ if (adcash && adcash.slots.includes('"railL"')) bad("adcash has no 160x600 zone;
 if (hilltop && !hilltop.sizes.includes("inpagepush")) bad("hilltop registry lost inpagepush (owner re-enable)");
 if (hilltop && !hilltop.sizes.includes("videoslider")) bad("hilltop registry lost videoslider (owner re-enable)");
 
-// Phase 3 mobile contract (<=380px, 2026-12-12): separate
+// Phase 3 mobile contract (<=509px, 2026-12-12; breakpoint widened in the positions re-audit — 390/412/430px phones must stay on the matching plan, and below 510px the 468x60 cannot fit the content column): separate
 // non-competing per-slot plans from existing keys/zones only
 // (320x50/300x250, never 160x300 in a wide frame), matching
 // assignment with immediate collapse for unplaced slots, 600px
@@ -341,8 +341,8 @@ const mobilePlan = ads.slice(ads.indexOf("export const MOBILE_SLOT_PLAN"),
 if (!mobilePlan) bad("MOBILE_SLOT_PLAN missing");
 for (const m of mobilePlan.matchAll(/"(\d+x\d+)"/g))
   if (!["300x250", "320x50"].includes(m[1]))
-    bad(`mobile plan size ${m[1]} not 320x50/300x250 (<=380px rule)`);
-if (mobilePlan.includes("160x300")) bad("mobile plan regained 160x300 at <=380px");
+    bad(`mobile plan size ${m[1]} not 320x50/300x250 (<=509px rule)`);
+if (mobilePlan.includes("160x300")) bad("mobile plan regained 160x300 at <=509px");
 for (const name of ["side", "side2", "afterData", "mid", "feed", "wide",
     "listing", "rail", "rail2", "bottom"])
   if (!new RegExp(`^  ${name}: \\[`, "m").test(mobilePlan))
@@ -350,7 +350,7 @@ for (const name of ["side", "side2", "afterData", "mid", "feed", "wide",
 if (!/bottom: \[\{ net: "adsterra", size: "300x250" \}, \{ net: "adcash", size: "300x250" \}\]/.test(mobilePlan))
   bad("bottom mobile fallback must be 300x250 only");
 if (!/railL: \[\]/.test(mobilePlan)) bad("railL mobile plan must stay empty (distinct inventory only)");
-for (const marker of ["MOBILE380", '"(max-width:380px)"', "chooseMobile",
+for (const marker of ["MOBILE509", '"(max-width:509px)"', "chooseMobile",
     "data-ad-mobile", "mobileOpts", "__rpDeadline=Date.now()+6000",
     "attemptBudget", 'rootMargin:"600px"',
     "getBoundingClientRect().top<window.innerHeight"])
@@ -363,7 +363,7 @@ if (!nativeMarkup.includes('const pb = `300x250:'))
   bad("native bottom fallback must be 300x250");
 if (nativeMarkup.includes("320x50") || nativeMarkup.includes("250x250"))
   bad("native bottom fallback regained non-300x250 size");
-for (const marker of ["@media(max-width:380px)", "@media(max-width:329px)",
+for (const marker of ["@media(max-width:509px)", "@media(max-width:329px)",
     '.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]),>.adrail .adslot[data-ad-filled="1"]){grid-template-columns:minmax(0,860px) 336px',
     '.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]),>.adrail .adslot[data-ad-filled="1"]){grid-template-columns:minmax(0,900px) 336px'])
   if (!css.includes(marker)) bad(`global.css lost phase3/empty-rail-track rule ${marker}`);
@@ -403,7 +403,6 @@ if (existsSync(new URL("src/layouts/Base.astro", root))) {
       '{!noAds && <Fragment set:html={hilltopTrialHtml("inPagePush")} />}',
       '{!noAds && <Fragment set:html={hilltopTrialHtml("vast")} />}',
       '{!noAds && <Fragment set:html={monetagHtml("inPagePush")} />}',
-      '{!noAds && <Fragment set:html={monetagHtml("push")} />}',
       "{!noAds && adsSupported(lang)"])
     if (!base.includes(marker)) bad(`Base.astro lost noAds gate ${marker}`);
 }
@@ -442,44 +441,79 @@ if (css.includes(".m{max-width:1240px"))
 // Hilltop mutual exclusion (audit 2026-12-12): the guard must be READ
 // at fire time, not only written — push+slider both fired when the
 // check was deleted. Exactly one floating format per pageview.
-if (!ads.includes("function goFloat(){if(window.__rpHtFloat||window.__rpFloat)return;window.__rpFloat=c.n;window.__rpHtFloat=c.n;"))
-  bad("hilltop floating mutual exclusion lost (goFloat must check __rpHtFloat before firing)");
+if (!ads.includes("function goFloat(){if(window.__rpFloat||window.__rpHtFloat)return;window.__rpFloat=c.n;window.__rpHtFloat=c.n;"))
+  bad("hilltop floating mutual exclusion lost (goFloat must check __rpFloat+__rpHtFloat before firing)");
 
-// Monetag contract (owner zones 2026-12-12): In-Page Push 12479643 +
-// Push Notifications 12479645 ONLY. MultiTag/OnClick/Vignette/Direct
-// Link stay banned (loader scan above + no such hosts/zones here).
-// Caps before load, shared __rpFloat anti-stack flag with HilltopAds,
-// kill switch MONETAG_ENABLED, non-slot registry entry, CSP hosts,
-// and the Monetag worker merged into our PWA sw.js (never replacing
-// price-alert push / offline shell).
+// Monetag contract (owner zone 2026-12-12): In-Page Push 12479643
+// (nap5k.com) ONLY. Push Notifications are NOT installed — a second
+// push service worker would conflict with our price-alert push, so
+// /sw.js must stay free of any Monetag worker and no push zone/host
+// may appear in the loader, Base, or CSP. MultiTag/OnClick/Vignette/
+// Direct Link stay banned. Caps before load, shared
+// __rpFloat/__rpHtFloat anti-stack flags with HilltopAds (exactly
+// one floating format per pageview), kill switch MONETAG_ENABLED,
+// non-slot registry entry, CSP host nap5k.com only.
 if (!/export const MONETAG_ENABLED = true;/.test(ads))
   bad("MONETAG_ENABLED is not true (owner activation 2026-12-12)");
 for (const marker of ['MONETAG_INPAGE_ZONE = "12479643"',
-    'MONETAG_PUSH_ZONE = "12479645"',
     "https://nap5k.com/tag.min.js",
-    "https://5gvci.com/act/files/tag.min.js?z=12479645",
-    "monetagHtml", "__rpMonetagInPage", "__rpMonetagPush",
-    "st.count>=3", "240*60000", "7*24*3600000",
+    "monetagHtml", "__rpMonetagInPage",
+    "st.count>=3", "240*60000",
     'window.__rpFloat="monetag-inpage"',
-    "if(window.__rpHtFloat||window.__rpFloat)return;window.__rpFloat=c.n"])
+    "if(window.__rpFloat||window.__rpHtFloat)return;window.__rpFloat=c.n;window.__rpHtFloat=c.n"])
   if (!ads.includes(marker)) bad(`monetag loader lost ${marker}`);
 const monetag = entries.find((e) => e.name === "monetag");
 if (monetag && monetag.enabled !== "MONETAG_ENABLED")
   bad("monetag kill switch must be MONETAG_ENABLED");
 if (monetag && monetag.slots.trim() !== "")
-  bad("monetag is non-slot (in-page push + push); slots must stay empty");
+  bad("monetag is non-slot (in-page push only); slots must stay empty");
 if (monetag && (!monetag.sizes.includes("inpagepush") ||
-    !monetag.sizes.includes("pushnotifications")))
-  bad("monetag registry lost inpagepush/pushnotifications");
-for (const host of ["https://nap5k.com", "https://5gvci.com"])
-  if (!headers.includes(host)) bad(`CSP missing Monetag host ${host}`);
-if (existsSync(new URL("public/sw.js", root))) {
-  const sw = read("public/sw.js");
-  for (const marker of ["zoneId: 12479645",
-      "https://5gvci.com/act/files/service-worker.min.js?r=sw",
-      'addEventListener("push"', "price-alert"])
-    if (!sw.includes(marker)) bad(`sw.js lost merged-worker marker ${marker}`);
-}
+    monetag.sizes.includes("push" + "notifications")))
+  bad("monetag registry must be inpagepush only (push notifications not installed)");
+if (!headers.includes("https://nap5k.com"))
+  bad("CSP missing Monetag host https://nap5k.com");
+// Forbidden push format: zone/host/worker must not reappear anywhere
+// in the loader, layout, CSP, or our service worker. The forbidden
+// literals are assembled so this guard file itself stays clean.
+const forbiddenPush = ["1247" + "9645", "5g" + "vci", "__rpMonetag" + "Push",
+  "MONETAG_" + "PUSH", 'monetagHtml("pu' + 'sh")'];
+const swText = existsSync(new URL("public/sw.js", root))
+  ? read("public/sw.js") : "";
+const baseText = existsSync(new URL("src/layouts/Base.astro", root))
+  ? read("src/layouts/Base.astro") : "";
+for (const [where, text] of [["ads.ts", ads], ["Base.astro", baseText],
+    ["_headers", headers], ["sw.js", swText]])
+  for (const marker of forbiddenPush)
+    if (text.includes(marker))
+      bad(`monetag push format must not be installed (${marker} in ${where})`);
+if (swText && !swText.includes('addEventListener("push"'))
+  bad("sw.js lost our price-alert push handler");
+
+// Positions re-audit contract (2026-12-12): prune() enforces "never
+// stacked adjacently without content between" in the loader (below
+// 1024px feed+rail+rail2+bottom stacked filled on prose pages,
+// mid+rail+rail2 on asset pages, wide+bottom on currencies at every
+// width), the 160px rail never assigns below 1024px (dead gaps both
+// sides of a 160x300 in a full-width column), the mobile matching
+// breakpoint stays at 509px, and the reserved frame height is exact
+// (26+10 padding + 4 borders = 40px; the old 37px reserve shifted
+// layout 3px on every fill).
+for (const marker of ["function prune(els)", "function adjacent(a,b)",
+    "function rank(el)", "createRange",
+    '(n==="rail"||n==="rail3"||n==="rail4"||n==="rail5")&&window.innerWidth<1024',
+    'slotName(prev)==="side"&&n==="side2"',
+    "pick.h+40"])
+  if (!ads.includes(marker)) bad(`loader lost positions re-audit behaviour ${marker}`);
+if (ads.includes("MOBILE380") || ads.includes("(max-width:380px)"))
+  bad("mobile matching breakpoint regressed to 380px (390px+ phones back on greedy 160x300)");
+if (ads.includes("pick.h+37")) bad("fit() reserve regressed to 37px (3px fill shift)");
+if (!css.includes('.adslot[data-ad-slot-name="rail"]:not([data-ad-filled="1"]){display:none}'))
+  bad("global.css lost below-1024 rail frame hide (blank reserve in single-column flow)");
+if (!css.includes("calc(var(--adh,90px) + 40px)"))
+  bad("global.css reserved height must be creative + 40px exact frame");
+if (css.includes("+ 37px)")) bad("global.css reserve regressed to 37px (3px fill shift)");
+if (css.includes("@media(max-width:380px)"))
+  bad("global.css mobile ad rules regressed to 380px");
 
 if (fail) { console.error(`check-ads: ${fail} failure(s)`); process.exit(1); }
 console.log("check-ads OK");
