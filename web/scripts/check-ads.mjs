@@ -246,6 +246,8 @@ for (const file of ["src/layouts/Base.astro", "src/pages/index.astro"]) {
 // verification meta only until approval (enabled must stay false).
 if (!ads.includes("https://appsha.adsgravity.io/js/script.js?wkey=KsHDFGb2sT"))
   bad("cointraffic unified code missing/changed");
+if (!/export const COINTRAFFIC_ENABLED = false;/.test(ads))
+  bad("COINTRAFFIC_ENABLED must stay false until placements approved and format proven pop-free");
 for (const marker of ["cointrafficHtml", "__rpCointraffic", "COINTRAFFIC_ENABLED"])
   if (!ads.includes(marker)) bad(`cointraffic loader lost ${marker}`);
 if (!/export const BITMEDIA_ENABLED = false;/.test(ads))

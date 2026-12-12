@@ -181,9 +181,11 @@ function wireCrosshair() {
     vl.textContent = values;
     readoutEl.append(dl, vl);
     readoutEl.style.display = "block";
-    readoutEl.style.left = `${param.point.x}px`;
-    readoutEl.style.top = `${param.point.y}px`;
-    readoutEl.classList.toggle("flip", param.point.x > (container?.clientWidth ?? 0) / 2);
+    const rw = readoutEl.offsetWidth, rh = readoutEl.offsetHeight;
+    const cw = container?.clientWidth ?? 0, ch = container?.clientHeight ?? 0;
+    readoutEl.style.left = `${Math.max(4, Math.min(param.point.x, Math.max(4, cw - rw - 16)))}px`;
+    readoutEl.style.top = `${Math.max(rh / 2 + 4, Math.min(param.point.y, Math.max(rh / 2 + 4, ch - rh / 2 - 4)))}px`;
+    readoutEl.classList.remove("flip");
   });
 }
 
@@ -288,9 +290,9 @@ function ensureChart(box: HTMLElement) {
       attributionLogo: false,
     },
     grid: { vertLines: { color: p.line }, horzLines: { color: p.line } },
-    rightPriceScale: { visible: !rtl, borderColor: p.line },
-    leftPriceScale: { visible: rtl, borderColor: p.line },
-    timeScale: { borderColor: p.line, timeVisible: false, secondsVisible: false, tickMarkFormatter: tickFormatter },
+    rightPriceScale: { visible: !rtl, borderColor: p.line, entireTextOnly: true },
+    leftPriceScale: { visible: rtl, borderColor: p.line, entireTextOnly: true },
+    timeScale: { borderColor: p.line, timeVisible: false, secondsVisible: false, tickMarkFormatter: tickFormatter, tickMarkMaxCharacterLength: 12 },
     crosshair: {
       vertLine: { color: p.mut, labelBackgroundColor: p.mut },
       horzLine: { color: p.mut, labelBackgroundColor: p.mut },

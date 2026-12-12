@@ -104,7 +104,10 @@ if (page) {
   function paint() {
     if (!data) return;
     const c = ctx();
-    $("ticker")!.innerHTML = renderTicker(c);
+    { const tk = $("ticker")!; const fresh = new DOMParser().parseFromString(renderTicker(c), "text/html");
+      const oldI = tk.querySelectorAll(".tk-i"), newI = fresh.querySelectorAll(".tk-i");
+      if (oldI.length && oldI.length === newI.length) oldI.forEach((el, i) => { el.innerHTML = newI[i].innerHTML; });
+      else tk.innerHTML = renderTicker(c); }
     if (boot.view === "asset" || boot.view === "home") {
       $("hero")!.innerHTML = renderHero(c);
       // Fullscreen chart overlay: the big live price that stays readable
