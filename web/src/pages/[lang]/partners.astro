@@ -14,6 +14,20 @@ const alternates = [
   { hreflang: "ar", href: `/ar/partners/` },
   { hreflang: "x-default", href: `/en/partners/` },
 ];
+// Original editorial analysis (AdSense depth batch): how a shop or publisher
+// should judge any embedded price feed before putting it in front of its own
+// customers. EN/AR only (this route exists only in those two languages); no
+// upstream provider is named and the displayed source is the Radar Price
+// database.
+const arPt = lang === "ar";
+const partnerHead = arPt ? "قبل أن تضع سعرًا أمام عملائك: أسئلة يجب أن يجيب عنها أي مصدر أسعار — تحليل رادار الأسعار" : "Before putting a price in front of your customers: questions any price feed must answer — Radar Price analysis";
+const partnerParas: string[] = arPt ? [
+  "السعر المعروض في متجر أو موقع شريك ليس زينة؛ العميل يبني عليه قرار شراء، وأي رقم قديم أو بلا وحدة يتحول إلى نزاع عند الكاشير. قبل اعتماد أي مصدر أسعار اسأل أربعة أسئلة: هل يحمل الرقم وقت تحديثه ظاهرًا للزائر لا مخفيًا في كود، وهل الوحدة والعملة والعيار مكتوبة بجانبه لا مفهومة ضمنًا، وهل يفرّق المصدر بين سعر عالمي مرجعي وسعر محلي تقديري موسوم كتقدير، وماذا يحدث عند تعطل التحديث — هل يتجمد الرقم بصمت أم يظهر تنبيه أنه قديم؟ مصدر لا يجيب عن السؤال الأخير بوضوح سيعرض يومًا ما سعر أمس بثقة سعر اليوم.",
+  "واسأل أيضًا عن حدود الرقم: السعر المرجعي لا يشمل مصنعية ولا ضريبة ولا هامش بيعك، فإذا عرضته كما هو دون إضافة هامشك المعلن فأنت تعد العميل بسعر لن تبيعه به. الصيغة السليمة أن يكون المرجع قاعدة حساب شفافة — «السعر العالمي كذا، وسعرنا يضيف كذا» — بدل رقم نهائي غامض المصدر. وافصل الإعلان عن جدول الأسعار بصريًا حتى لا يقرأ الزائر إعلانًا كتوصية منك، واحتفظ بصفحة منهجية أو رابط شرح يجيب عن سؤال «كيف حُسب هذا الرقم؟» قبل أن يسأله العميل. المصدر المعروض عندنا: قاعدة بيانات رادار الأسعار، ومنهجيتنا منشورة لهذا الغرض تحديدًا.",
+] : [
+  "A price shown in a partner shop or site is not decoration; a customer builds a purchase decision on it, and any stale or unit-less figure becomes a dispute at the till. Before adopting any price source, ask four questions: does the figure carry its update time visibly for the visitor, not hidden in code; are the unit, currency and karat written beside it rather than implied; does the source separate a global reference price from a labelled local estimate; and what happens when updating fails — does the number freeze silently, or does a notice say it is old? A source that cannot answer the last question clearly will one day display yesterday's price with today's confidence.",
+  "Ask also about the figure's limits: a reference price includes no workmanship, tax or your selling margin, so displaying it as-is without your declared margin promises the customer a price you will not sell at. The sound form is a transparent calculation base — \"the global price is this, and our price adds that\" — instead of a final number of obscure origin. Separate advertising visually from the price table so a visitor never reads an ad as your recommendation, and keep a methodology page or explanation link that answers \"how was this number calculated?\" before the customer asks. The source we display is the Radar Price database, and our methodology is published for exactly that purpose.",
+];
 const country = COUNTRIES.find((x) => langsFor(x)[0] === lang) ?? COUNTRIES.find((x) => langsFor(x).includes(lang)) ?? COUNTRIES.find((x) => x.code === "US")!;
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/partners/`} alternates={alternates} title={`${p.title} – ${SITE_NAME}`} description={p.intro}>
@@ -36,6 +50,9 @@ const country = COUNTRIES.find((x) => langsFor(x)[0] === lang) ?? COUNTRIES.find
       <p><a href={`/${lang}/developers/`}>{p.apiLink}</a></p>
       <h3>{p.tablesH}</h3>
       <p>{p.tablesP}</p>
+      <h2 id="analysis">{partnerHead}</h2>
+      {partnerParas.map((x) => <p>{x}</p>)}
+      <p class="k small"><a href={`/${lang}/methodology/`}>{arPt ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p>
       <h2>{p.joinH}</h2>
       <p>{p.joinP}</p>
       <p><a href="mailto:support@radarprice.org">support@radarprice.org</a> · <a href={`/${lang}/contact/`}>{p.contactLink}</a></p>

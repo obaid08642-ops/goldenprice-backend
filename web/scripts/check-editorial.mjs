@@ -2,7 +2,8 @@
 // (plan ADSENSE-LOWVALUE-PLAN-AR.md, items A1/A2/A3/A5): the computed
 // analytical brief on /news/, the per-page analysis block in the asset
 // template, the «كيف حُسب هذا الرقم؟» methodology line, and the editorial
-// pieces inside forecast/currencies/crypto must not silently disappear in a
+// pieces inside forecast/currencies/crypto, and the second batch inside
+// compare/my-gold/coins/costs/partners, must not silently disappear in a
 // later template edit, and the news page must never render an empty-state
 // ("unavailable") section again. Presence checks only — copy quality stays
 // a human review matter. Usage: node scripts/check-editorial.mjs [repoRoot]
@@ -38,6 +39,21 @@ const checks = [
   ["web/src/pages/[lang]/crypto.astro",
     ["cryptoParas", "قاعدة بيانات رادار الأسعار", "methodology/"],
     []],
+  ["web/src/pages/[lang]/compare/index.astro",
+    ["cmpParas", "cmpHead", "قاعدة بيانات رادار الأسعار", "methodology/"],
+    []],
+  ["web/src/pages/[lang]/my-gold.astro",
+    ["mgParas", "mgHead", "قاعدة بيانات رادار الأسعار", "methodology/"],
+    []],
+  ["web/src/pages/[lang]/[country]/coins.astro",
+    ["coinParas", "coinHead", "قاعدة بيانات رادار الأسعار", "methodology/"],
+    []],
+  ["web/src/pages/[lang]/[country]/costs.astro",
+    ["costParas", "costHead", "قاعدة بيانات رادار الأسعار", "methodology/"],
+    []],
+  ["web/src/pages/[lang]/partners.astro",
+    ["partnerParas", "partnerHead", "قاعدة بيانات رادار الأسعار", "methodology/"],
+    []],
   // Tools/API surfaced in primary navigation (plan A4).
   ["web/src/layouts/Base.astro",
     ["news/", "developers/", "my-gold/"],
@@ -56,4 +72,4 @@ for (const [rel, must, mustNot] of checks) {
   }
 }
 if (failures) { console.error(`check-editorial: ${failures} failure(s)`); process.exit(1); }
-console.log("check-editorial: OK (brief, per-page analysis, how-calculated line and editorial pieces present; no news empty state)");
+console.log("check-editorial: OK (brief, per-page analysis, how-calculated line and both editorial batches present; no news empty state)");

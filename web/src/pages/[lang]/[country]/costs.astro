@@ -79,6 +79,20 @@ const noticeRows = noticesForCountry(country.code).map(({ slug, notice: n }) => 
   const seenFaq = new Set<string>();
   for (let i = 0; i < faq.length; i++) { const k = faq[i][0].trim().toLowerCase().replace(/\s+/g, " "); if (!k || seenFaq.has(k)) { faq.splice(i, 1); i--; } else seenFaq.add(k); }
 }
+// Original editorial analysis (AdSense depth batch): how to read this
+// country's administered and surveyed prices without comparing unlike
+// things, computed from the sections this page actually renders. EN/AR
+// inline; other languages keep the tables and FAQ unchanged. No upstream
+// provider is named; the displayed source is the Radar Price database.
+const arCs = lang === "ar";
+const costHead = arCs ? `كيف تقرأ أسعار ${name} هنا دون مقارنة خاطئة؟ — تحليل رادار الأسعار` : `How to read the ${name} prices here without a false comparison — Radar Price analysis`;
+const costParas: string[] = (lang === "en" || arCs) ? (arCs ? [
+  `تعرض هذه الصفحة ${costSections.length} قسمًا فعليًا ل${name} (${costSections.join("، ")})، وغياب قسم ما يعني أننا لا نملك رقمًا موثقًا له هنا، لا أن سعره صفر أو أنه غير مهم. أهم تمييز عند القراءة هو بين سعر مُدار تحدده جهة رسمية ويبقى ثابتًا حتى قرار جديد، وسعر سوق يتحرك مع العرض والطلب وسعر الصرف: الأول لا «يتأخر» عن السوق بل ينتظر قرارًا، ومقارنته بسعر دولة مجاورة دون ذكر الضريبة والدعم تقارن سياستين لا سلعتين. لهذا نعرض التاريخ أو فترة الإبلاغ بجانب كل رقم، فالرقم بلا تاريخه نصف معلومة.`,
+  `انتبه أيضًا لوحدة كل رقم قبل مقارنته: الوقود باللتر، والكهرباء والغاز بالكيلوواط ساعة، والماء بالمتر المكعب، وأسطوانة الغاز بوزنها الكلي — خلط الوحدات هو أشهر مصدر لاستنتاجات خاطئة عن «الأرخص». وحين يُعرض رقم محوّل إلى ${country.cur} بسعر الصرف الحالي، فقد يتحرك الرقم المعروض حتى لو لم يتغير السعر المحلي الأصلي، لأن التحويل نفسه تحرك؛ الرقم الأصلي بعملته وفترته هو المرجع، والتحويل وسيلة مقارنة لا سعر جديد. أما مؤشر الشطيرة فهو مقياس تقريبي لقوة العملة الشرائية عبر سلعة واحدة موحدة، لا مؤشر تضخم ولا تكلفة معيشة كاملة، وقراءته كذلك تبالغ في دلالته. المصدر: قاعدة بيانات رادار الأسعار.`,
+] : [
+  `This page shows ${costSections.length} actual sections for ${name} (${costSections.join(", ")}), and a missing section means we hold no documented figure for it here — not that its price is zero or unimportant. The key distinction when reading is between an administered price set by an official body, which stays fixed until a new decision, and a market price that moves with supply, demand and the exchange rate: the first does not "lag" the market, it awaits a decision, and comparing it with a neighbouring country's price without mentioning tax and subsidy compares two policies, not two goods. That is why each figure carries its date or reporting period; a number without its date is half a fact.`,
+  `Mind each figure's unit before comparing it: fuel per litre, electricity and gas per kilowatt-hour, water per cubic metre, and a gas cylinder by its total weight — mixing units is the commonest source of false "cheapest" conclusions. And when a figure is converted into ${country.cur} at the current exchange rate, the displayed number can move even if the original local price has not, because the conversion itself moved; the original figure in its own currency and period is the reference, and the conversion is a comparison aid, not a new price. The sandwich index, finally, is a rough gauge of a currency's purchasing power through one standardised item, not an inflation index or a full cost of living, and reading it as either overstates what it says. Source: Radar Price database.`,
+]) : [];
 const siteRoot = (Astro.site?.toString() ?? "").replace(/\/$/, "");
 const pageUrl = siteRoot + url(lang, country.code, "costs");
 // dateModified must be a full ISO day (YYYY-MM-DD): electricity "period"
@@ -128,6 +142,12 @@ const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: ti
     {noticeRows.length > 0 && <section class="card" id="administered"><h2>{t(lang, "an_list_h", { country: name })}</h2>
       <div class="tbl"><table><tbody>{noticeRows.map((r) => <tr id={`notice-${r.slug}`}><td>{r.label}</td><td class="n">{r.price}</td><td class="k">{r.season}</td></tr>)}</tbody></table></div>
 </section>}
+    {costParas.length > 0 && (
+      <section class="card prose" id="analysis"><h2>{costHead}</h2>
+        {costParas.map((p) => <p>{p}</p>)}
+        <p class="k small"><a href={`/${lang}/methodology/`}>{arCs ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p>
+      </section>
+    )}
     <section class="card faq"><h2>{t(lang, "faq_title")}</h2>
       {faq.map(([q, ans]) => <details><summary>{q}</summary><p>{ans}</p></details>)}
     </section>
