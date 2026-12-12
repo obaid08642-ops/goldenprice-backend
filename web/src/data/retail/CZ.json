@@ -1,7 +1,7 @@
 {
  "country": "CZ",
  "tier": 2,
- "verifiedAt": "2026-12-10",
+ "verifiedAt": "2026-12-12",
  "confidence": "low",
  "defaultKarat": 14,
  "gold": {
@@ -29,11 +29,15 @@
   "vatBullionPct": 21,
   "importDutyPct": null,
   "makingPct": null,
-  "barPremiumPct": {},
+  "barPremiumPct": {
+   "250g": 47.9,
+   "500g": 46.58,
+   "1000g": 36.02
+  },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "Wave2 2026-12-10 two samples ~70min apart, median premium vs spot x FX per size; research confidence: medium (Golden House full ladder both samples + EMS 100g). Gram gap 0.0% Cash discounts declared in research, not deducted. Low confidence coded pending verbatim-quote capture.",
+ "notes": "Wave9 silver 2026-12-12 samples 10:14 and 11:27 UTC (~73min): median cheapest-bar premium vs spot 992.98 CZK/oz (43.937 USD), avg of samples; Zlataky/Bessergold/Golden House/EMS/AurumPro, VAT-incl asks. 100g excluded: median +83.8% above checker band. Gold unchanged; low confidence pending older quotes.",
  "sources": [
   {
    "name": "Czech Financial Administration - The Czech tax system (VAT)",
@@ -60,6 +64,60 @@
    "name": "EMS Gold Investments / Zlato-eu",
    "url": "https://www.zlato-eu.cz/zlaty-slitek-argor-heraeus-100-g/?ln=en",
    "what": "Wave2 2026-12-10 licensed-seller bar ladder, two samples ~70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis)."
+  },
+  {
+   "name": "Zlataky / Stribrnaky silver in stock",
+   "url": "https://stribrnaky.zlataky.cz/investicni-stribro-skladem",
+   "what": "Wave9 silver ladder read 2026-12-12 sample1 10:14 UTC and sample2 11:27 UTC (~73 min apart); cheapest ordinary bar per size, median premium vs spot, averaged across samples. CZK VAT-incl asks, identical both samples; spot quote included.",
+   "quote": "Cena stříbra 43.937 USD/oz 992,98 Kč/oz; 250g Argor Heraeus 11 804 Kč; 500g 23 398 Kč; 1000g Argor Heraeus 43 931 Kč"
+  },
+  {
+   "name": "Bessergold silver bars",
+   "url": "https://www.bessergold.cz/en/investicni-stribro/stribrne-slitky-cihly-prodej-praha.html?object_type=271",
+   "what": "Wave9 silver ladder read 2026-12-12 sample1 10:14 UTC and sample2 11:27 UTC (~73 min apart); cheapest ordinary bar per size, median premium vs spot, averaged across samples. CZK higher VAT-incl ask, identical both samples; no 1000g listed.",
+   "quote": "100g CZK 7,438.97; 250g CZK 13,655.36; 500g CZK 24,490.75"
+  },
+  {
+   "name": "Golden House silver bar 250g",
+   "url": "https://goldenhouse.cz/en/c/stribro-en/argor-heraeus-investment-silver-bar-250g",
+   "what": "Wave9 silver ladder read 2026-12-12 sample1 10:14 UTC and sample2 11:27 UTC (~73 min apart); cheapest ordinary bar per size, median premium vs spot, averaged across samples. USD ask, identical both samples.",
+   "quote": "Argor Heraeus Investment Silver Bar 250g 589,7 $; Price: 589.7 USD; Availability: InStock"
+  },
+  {
+   "name": "Golden House silver ingot 500g",
+   "url": "https://goldenhouse.cz/en/c/stribro-en/argor-heraeus-investment-silver-ingot-500g",
+   "what": "Wave9 silver ladder read 2026-12-12 sample1 10:14 UTC and sample2 11:27 UTC (~73 min apart); cheapest ordinary bar per size, median premium vs spot, averaged across samples. USD ask, identical both samples.",
+   "quote": "Argor Heraeus Investment Silver Ingot 500g 1 125,4 $; Price: 1125.4 USD; Availability: InStock"
+  },
+  {
+   "name": "Golden House silver bar 1000g",
+   "url": "https://goldenhouse.cz/en/c/stribro-en/argor-heraeus-investment-silver-bar-1000g",
+   "what": "Wave9 silver ladder read 2026-12-12 sample1 10:14 UTC and sample2 11:27 UTC (~73 min apart); cheapest ordinary bar per size, median premium vs spot, averaged across samples. USD ask, identical both samples.",
+   "quote": "Argor Heraeus Investment Silver Bar 1000g 2 178,8 $; Price: 2178.8 USD; Availability: InStock"
+  },
+  {
+   "name": "EMS / Zlato-eu silver bar 250g Nadir",
+   "url": "https://www.zlato-eu.cz/stribrny-slitek-250-g-nadir-metal-rafineri/",
+   "what": "Wave9 silver ladder read 2026-12-12 sample1 10:14 UTC and sample2 11:27 UTC (~73 min apart); cheapest ordinary bar per size, median premium vs spot, averaged across samples. CZK VAT-incl ask, identical both samples.",
+   "quote": "Stříbrný slitek 250 g Nadir Metal Rafineri; Cena s DPH | 11 595 Kč | 475,22 EUR"
+  },
+  {
+   "name": "EMS / Zlato-eu silver bar 500g Nadir",
+   "url": "https://www.zlato-eu.cz/stribrny-slitek-500-g-nadir-metal-rafineri/",
+   "what": "Wave9 silver ladder read 2026-12-12 sample1 10:14 UTC and sample2 11:27 UTC (~73 min apart); cheapest ordinary bar per size, median premium vs spot, averaged across samples. CZK VAT-incl ask, identical both samples.",
+   "quote": "Stříbrný slitek 500 g Nadir Metal Rafineri; Cena s DPH | 22 065 Kč | 904,31 EUR"
+  },
+  {
+   "name": "EMS / Zlato-eu investment silver category",
+   "url": "https://www.zlato-eu.cz/investicni-stribro/?seradit=nazev",
+   "what": "Wave9 silver ladder read 2026-12-12 sample1 10:14 UTC and sample2 11:27 UTC (~73 min apart); cheapest ordinary bar per size, median premium vs spot, averaged across samples. CZK VAT-incl 1000g ask, identical both samples.",
+   "quote": "Argor Heraeus 1000g bez DPH 35 350 Kč s DPH 42 773 Kč"
+  },
+  {
+   "name": "AurumPro silver bars",
+   "url": "https://www.aurumpro.cz/heimerle-meule-1",
+   "what": "Wave9 silver ladder read 2026-12-12 sample1 10:14 UTC and sample2 11:27 UTC (~73 min apart); cheapest ordinary bar per size, median premium vs spot, averaged across samples. CZK asks, identical both samples.",
+   "quote": "100g 4 878 Kč; 250g 11 311 Kč; 500g 22 470 Kč; 1000g 42 915 Kč"
   }
  ]
 }

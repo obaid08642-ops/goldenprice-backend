@@ -1,7 +1,7 @@
 {
  "country": "SK",
  "tier": 2,
- "verifiedAt": "2026-12-10",
+ "verifiedAt": "2026-12-12",
  "confidence": "low",
  "defaultKarat": 14,
  "gold": {
@@ -25,11 +25,16 @@
   "vatBullionPct": 23,
   "importDutyPct": null,
   "makingPct": null,
-  "barPremiumPct": {},
+  "barPremiumPct": {
+   "100g": 63.14,
+   "250g": 34.84,
+   "500g": 32.81,
+   "1000g": 29.37
+  },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "Wave2 2026-12-10 two samples ~70min apart, median premium vs spot x FX per size; research confidence: low (Euronumis ladder search-crawl 7-8 days old + VIPgold 100g via comparison site 9 Dec; no fresh direct ladder). Cash discounts declared in research, not deducted. Low confidence coded pending verbatim-quote capture.",
+ "notes": "Wave9 silver 2026-12-12 samples 10:14 and 11:27 UTC (~73min): median cheapest-bar premium vs spot EUR40.63/oz, avg of samples; Zlata Huta + EMS (VAT-incl) 100-1000g, Zlataky SK 1000g only, so 2 sellers/size except 1000g (3). Gold unchanged; low confidence pending older quotes.",
  "sources": [
   {
    "name": "PwC Tax Summaries - Slovak Republic, Corporate Other taxes",
@@ -50,6 +55,42 @@
    "name": "VIPgold via Investičné Zlato",
    "url": "https://www.investicnezlato.info/cena-zlata-dnes",
    "what": "Wave2 2026-12-10 licensed-seller bar ladder, two samples ~70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis)."
+  },
+  {
+   "name": "Zlata Huta investment silver",
+   "url": "https://zlatahuta.sk/kategorie/investicne-striebro",
+   "what": "Wave9 silver ladder read 2026-12-12 sample1 10:14 UTC and sample2 11:27 UTC (~73 min apart); cheapest ordinary bar per size, median premium vs spot, averaged across samples. EUR cheapest ordinary bar per size, identical both samples; shops Bratislava/Levice/Trencin listed on page.",
+   "quote": "Tehla strieborná Zlatá huta, 100 g 196,00 €; Tehla strieborná Metalor, 250 g 430,00 €; Tehla strieborná Metalor, 500 g 820,00 €; Tehla strieborná Philoro, 1000 g 1 630,00 €"
+  },
+  {
+   "name": "EMS Slovakia silver bar 100g Nadir",
+   "url": "https://www.zlato-eu.sk/strieborny-zliatok-100-g-nadir-metal-rafineri-2/",
+   "what": "Wave9 silver ladder read 2026-12-12 sample1 10:14 UTC and sample2 11:27 UTC (~73 min apart); cheapest ordinary bar per size, median premium vs spot, averaged across samples. EUR VAT-incl ask, identical both samples.",
+   "quote": "Strieborný zliatok 100 g Nadir Metal Rafineri; Cena s DPH 230,23 EUR"
+  },
+  {
+   "name": "EMS Slovakia silver bar 250g Nadir",
+   "url": "https://www.zlato-eu.sk/strieborny-zliatok-nadir-metal-rafineri-250-g/",
+   "what": "Wave9 silver ladder read 2026-12-12 sample1 10:14 UTC and sample2 11:27 UTC (~73 min apart); cheapest ordinary bar per size, median premium vs spot, averaged across samples. EUR VAT-incl ask, identical both samples.",
+   "quote": "Strieborný zliatok Nadir Metal Rafineri, 250 g; Cena s DPH 450,71 EUR"
+  },
+  {
+   "name": "EMS Slovakia silver bar 500g Argor Heraeus",
+   "url": "https://www.zlato-eu.sk/strieborny-zliatok-argor-heraeus-500-g/",
+   "what": "Wave9 silver ladder read 2026-12-12 sample1 10:14 UTC and sample2 11:27 UTC (~73 min apart); cheapest ordinary bar per size, median premium vs spot, averaged across samples. EUR VAT-incl ask, identical both samples; page also shows Dostupnost: Skladem.",
+   "quote": "Strieborný zliatok Argor Heraeus 500 g; Cena s DPH 914,99 EUR; Dostupnosť: Skladem"
+  },
+  {
+   "name": "EMS Slovakia silver bar 1000g Argor Heraeus",
+   "url": "https://www.zlato-eu.sk/strieborny-zliatok-argor-heraeus-1000-g/",
+   "what": "Wave9 silver ladder read 2026-12-12 sample1 10:14 UTC and sample2 11:27 UTC (~73 min apart); cheapest ordinary bar per size, median premium vs spot, averaged across samples. EUR VAT-incl ask, identical both samples.",
+   "quote": "Strieborný zliatok Argor Heraeus 1000 g; Cena s DPH 1 740,79 EUR; Dostupnosť: Skladem"
+  },
+  {
+   "name": "Zlataky SK recommended silver",
+   "url": "https://stribrnaky.zlataky.sk/odporucame?produkt_id=311&do=ajaxPridatOblibene",
+   "what": "Wave9 silver ladder read 2026-12-12 sample1 10:14 UTC and sample2 11:27 UTC (~73 min apart); cheapest ordinary bar per size, median premium vs spot, averaged across samples. EUR 1000g ask only, identical both samples; spot quote included.",
+   "quote": "Cena striebra 43.937 USD/oz; 1000g Argor Heraeus / Heraeus Investičná strieborná tehlička; Skladom; 1 690,00 EUR"
   }
  ]
 }
