@@ -44,17 +44,17 @@ const entries = [...ads.matchAll(
   slots: m[4], sizes: m[5], weight: +m[6],
 }));
 const EXPECTED = ["adsense", "adsterra", "infolinks", "hilltopads",
-  "clickadu", "adcash", "revcontent", "coinzilla", "medianet"];
+  "clickadu", "adcash", "revcontent", "coinzilla", "medianet", "monetag"];
 if (entries.map((e) => e.name).join() !== EXPECTED.join())
   bad(`registry networks ${entries.map((e) => e.name)} != ${EXPECTED}`);
 const APPROVED_SIZES = new Set(["160x300", "160x600", "300x250", "320x50",
   "468x60", "728x90", "250x250", "native", "responsive", "intext", "inarticle",
-  "inpagepush", "videoslider", "vast"]);
+  "inpagepush", "videoslider", "vast", "pushnotifications"]);
 for (const e of entries) {
   for (const sz of [...e.sizes.matchAll(/"([^"]+)"/g)].map((x) => x[1]))
     if (!APPROVED_SIZES.has(sz)) bad(`${e.name}: unapproved size/format "${sz}"`);
   // Only networks with real owner codes may be enabled+configured.
-  if (!["adsense", "adsterra", "adcash", "infolinks", "hilltopads"].includes(e.name) &&
+  if (!["adsense", "adsterra", "adcash", "infolinks", "hilltopads", "monetag"].includes(e.name) &&
       (e.configured || e.enabled !== "false" || e.weight !== 0))
     bad(`${e.name}: enabled/configured/weighted without owner codes`);
 }
@@ -365,7 +365,7 @@ if (!slot.includes('setAttribute("data-ad-empty","1")'))
 for (const file of ["src/pages/404.astro", "src/pages/[lang]/data-deletion.astro"]) {
   if (!existsSync(new URL(file, root))) continue;
   const src = read(file);
-  for (const marker of ["<AdSlot", "adsbygoogle", "infolinks", "hilltop", "bauval", "aclib"])
+  for (const marker of ["<AdSlot", "adsbygoogle", "infolinks", "hilltop", "bauval", "aclib", "monetag"])
     if (src.toLowerCase().includes(marker.toLowerCase()))
       bad(`${file}: ad-free surface regained ad code "${marker}"`);
 }
@@ -378,6 +378,8 @@ if (existsSync(new URL("src/layouts/Base.astro", root))) {
       '{!noAds && <Fragment set:html={hilltopTrialHtml("videoSlider")} />}',
       '{!noAds && <Fragment set:html={hilltopTrialHtml("inPagePush")} />}',
       '{!noAds && <Fragment set:html={hilltopTrialHtml("vast")} />}',
+      '{!noAds && <Fragment set:html={monetagHtml("inPagePush")} />}',
+      '{!noAds && <Fragment set:html={monetagHtml("push")} />}',
       "{!noAds && adsSupported(lang)"])
     if (!base.includes(marker)) bad(`Base.astro lost noAds gate ${marker}`);
 }
@@ -396,6 +398,42 @@ for (const marker of ["grid-template-columns:minmax(0,860px) 336px",
   '.adrail .adslot[data-ad-slot-name="rail3"]',
   "grid-column:1/-1"])
   if (!css.includes(marker)) bad(`end-rail css lost ${marker}`);
+
+// Monetag contract (owner zones 2026-12-12): In-Page Push 12479643 +
+// Push Notifications 12479645 ONLY. MultiTag/OnClick/Vignette/Direct
+// Link stay banned (loader scan above + no such hosts/zones here).
+// Caps before load, shared __rpFloat anti-stack flag with HilltopAds,
+// kill switch MONETAG_ENABLED, non-slot registry entry, CSP hosts,
+// and the Monetag worker merged into our PWA sw.js (never replacing
+// price-alert push / offline shell).
+if (!/export const MONETAG_ENABLED = true;/.test(ads))
+  bad("MONETAG_ENABLED is not true (owner activation 2026-12-12)");
+for (const marker of ['MONETAG_INPAGE_ZONE = "12479643"',
+    'MONETAG_PUSH_ZONE = "12479645"',
+    "https://nap5k.com/tag.min.js",
+    "https://5gvci.com/act/files/tag.min.js?z=12479645",
+    "monetagHtml", "__rpMonetagInPage", "__rpMonetagPush",
+    "st.count>=3", "240*60000", "7*24*3600000",
+    'window.__rpFloat="monetag-inpage"',
+    "if(window.__rpFloat)return;window.__rpFloat=c.n"])
+  if (!ads.includes(marker)) bad(`monetag loader lost ${marker}`);
+const monetag = entries.find((e) => e.name === "monetag");
+if (monetag && monetag.enabled !== "MONETAG_ENABLED")
+  bad("monetag kill switch must be MONETAG_ENABLED");
+if (monetag && monetag.slots.trim() !== "")
+  bad("monetag is non-slot (in-page push + push); slots must stay empty");
+if (monetag && (!monetag.sizes.includes("inpagepush") ||
+    !monetag.sizes.includes("pushnotifications")))
+  bad("monetag registry lost inpagepush/pushnotifications");
+for (const host of ["https://nap5k.com", "https://5gvci.com"])
+  if (!headers.includes(host)) bad(`CSP missing Monetag host ${host}`);
+if (existsSync(new URL("public/sw.js", root))) {
+  const sw = read("public/sw.js");
+  for (const marker of ["zoneId: 12479645",
+      "https://5gvci.com/act/files/service-worker.min.js?r=sw",
+      'addEventListener("push"', "price-alert"])
+    if (!sw.includes(marker)) bad(`sw.js lost merged-worker marker ${marker}`);
+}
 
 if (fail) { console.error(`check-ads: ${fail} failure(s)`); process.exit(1); }
 console.log("check-ads OK");

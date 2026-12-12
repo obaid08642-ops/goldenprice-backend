@@ -497,7 +497,7 @@ export const CLICKADU_RAILL_ZONE = "";
 // native slot (Revcontent primary when its codes arrive, Adsterra now).
 export type AdNetworkName =
   | "adsense" | "adsterra" | "infolinks" | "hilltopads" | "clickadu"
-  | "adcash" | "revcontent" | "coinzilla" | "medianet";
+  | "adcash" | "revcontent" | "coinzilla" | "medianet" | "monetag";
 
 export interface AdNetworkConfig {
   name: AdNetworkName;
@@ -541,6 +541,11 @@ export const AD_NETWORKS: AdNetworkConfig[] = [
     slots: ["mid", "bottom"], sizes: ["728x90", "300x250", "320x50", "native"], weight: 0 },
   { name: "medianet", enabled: false, configured: false,
     slots: ["mid", "afterData"], sizes: ["728x90", "300x250", "320x50"], weight: 0 },
+  // Monetag (owner zones 2026-12-12, below): In-Page Push + Push
+  // Notifications only — MultiTag/OnClick(popunder)/Vignette/Direct
+  // Link stay banned. Non-slot like HilltopAds trial, weight 0.
+  { name: "monetag", enabled: MONETAG_ENABLED, configured: true,
+    slots: [], sizes: ["inpagepush", "pushnotifications"], weight: 0 },
 ];
 
 /** Rail/bottom are performance/native rotation slots: full weight there,
@@ -667,5 +672,46 @@ export const hilltopTrialHtml = (name: HilltopTrialName): string => {
   if (!HILLTOP_TRIAL_ENABLED || !f.enabled || !f.codeUrl.startsWith("https://"))
     return "";
   const cfg = JSON.stringify({ n: name, u: f.codeUrl, p: f.maxPerPage, d: f.maxPerDay, c: f.cooldownMin, s: f.delaySec });
-  return `<script>(function(){if(window.Capacitor)return;var c=${cfg};var k="rp-ht-"+c.n;try{var st=JSON.parse(localStorage.getItem(k)||"{}");var today=new Date().toISOString().slice(0,10);if(st.day!==today)st={day:today,count:0,last:0};if(st.count>=c.d)return;if(Date.now()-st.last<c.c*60000)return;window.__rpHt=window.__rpHt||{};if((window.__rpHt[c.n]||0)>=c.p)return;function mark(){window.__rpHt[c.n]=(window.__rpHt[c.n]||0)+1;st.count++;st.last=Date.now();try{localStorage.setItem(k,JSON.stringify(st))}catch(e){}}function goFloat(){window.__rpHtFloat=c.n;var s=document.createElement("script");s.async=true;s.settings={};s.referrerPolicy="no-referrer-when-downgrade";s.src=c.u;document.body.appendChild(s);mark()}function goVast(v){mark();v.pause();var done=false;function resume(){if(done)return;done=true;var o=document.getElementById("rp-ht-vast");if(o)o.remove();v.play().catch(function(){})}fetch(c.u).then(function(r){return r.text()}).then(function(x){var doc=new DOMParser().parseFromString(x,"text/xml");var mf=doc.querySelector("MediaFile");var src=mf&&(mf.textContent||"").trim();if(!src||src.indexOf("https://")!==0){resume();return}var host=v.parentElement;if(!host){resume();return}if(getComputedStyle(host).position==="static")host.style.position="relative";var o=document.createElement("div");o.id="rp-ht-vast";o.style.cssText="position:absolute;z-index:5;background:#000;top:"+v.offsetTop+"px;left:"+v.offsetLeft+"px;width:"+v.offsetWidth+"px;height:"+v.offsetHeight+"px";var av=document.createElement("video");av.src=src;av.controls=true;av.autoplay=true;av.playsInline=true;av.style.cssText="width:100%;height:100%;display:block";var lab=document.createElement("span");lab.textContent="Ad";lab.style.cssText="position:absolute;top:6px;inset-inline-start:6px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;padding:2px 6px;border-radius:4px";var sk=document.createElement("button");sk.type="button";sk.textContent="Skip ad";sk.style.cssText="position:absolute;bottom:10px;inset-inline-end:10px;display:none;background:rgba(0,0,0,.7);color:#fff;border:1px solid #fff;border-radius:4px;padding:4px 10px;cursor:pointer";sk.onclick=resume;av.onended=resume;av.onerror=resume;setTimeout(function(){sk.style.display="block"},5000);setTimeout(resume,60000);o.appendChild(av);o.appendChild(lab);o.appendChild(sk);host.appendChild(o);av.play().catch(resume)}).catch(resume)}if(c.n==="vast"){var v=document.querySelector("video");if(v)v.addEventListener("play",function h(){v.removeEventListener("play",h);if(!v.dataset.rpHtVast){v.dataset.rpHtVast="1";goVast(v)}})}else setTimeout(goFloat,c.s*1000)}catch(e){}})();</script>`;
+  return `<script>(function(){if(window.Capacitor)return;var c=${cfg};var k="rp-ht-"+c.n;try{var st=JSON.parse(localStorage.getItem(k)||"{}");var today=new Date().toISOString().slice(0,10);if(st.day!==today)st={day:today,count:0,last:0};if(st.count>=c.d)return;if(Date.now()-st.last<c.c*60000)return;window.__rpHt=window.__rpHt||{};if((window.__rpHt[c.n]||0)>=c.p)return;function mark(){window.__rpHt[c.n]=(window.__rpHt[c.n]||0)+1;st.count++;st.last=Date.now();try{localStorage.setItem(k,JSON.stringify(st))}catch(e){}}function goFloat(){if(window.__rpFloat)return;window.__rpFloat=c.n;window.__rpHtFloat=c.n;var s=document.createElement("script");s.async=true;s.settings={};s.referrerPolicy="no-referrer-when-downgrade";s.src=c.u;document.body.appendChild(s);mark()}function goVast(v){mark();v.pause();var done=false;function resume(){if(done)return;done=true;var o=document.getElementById("rp-ht-vast");if(o)o.remove();v.play().catch(function(){})}fetch(c.u).then(function(r){return r.text()}).then(function(x){var doc=new DOMParser().parseFromString(x,"text/xml");var mf=doc.querySelector("MediaFile");var src=mf&&(mf.textContent||"").trim();if(!src||src.indexOf("https://")!==0){resume();return}var host=v.parentElement;if(!host){resume();return}if(getComputedStyle(host).position==="static")host.style.position="relative";var o=document.createElement("div");o.id="rp-ht-vast";o.style.cssText="position:absolute;z-index:5;background:#000;top:"+v.offsetTop+"px;left:"+v.offsetLeft+"px;width:"+v.offsetWidth+"px;height:"+v.offsetHeight+"px";var av=document.createElement("video");av.src=src;av.controls=true;av.autoplay=true;av.playsInline=true;av.style.cssText="width:100%;height:100%;display:block";var lab=document.createElement("span");lab.textContent="Ad";lab.style.cssText="position:absolute;top:6px;inset-inline-start:6px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;padding:2px 6px;border-radius:4px";var sk=document.createElement("button");sk.type="button";sk.textContent="Skip ad";sk.style.cssText="position:absolute;bottom:10px;inset-inline-end:10px;display:none;background:rgba(0,0,0,.7);color:#fff;border:1px solid #fff;border-radius:4px;padding:4px 10px;cursor:pointer";sk.onclick=resume;av.onended=resume;av.onerror=resume;setTimeout(function(){sk.style.display="block"},5000);setTimeout(resume,60000);o.appendChild(av);o.appendChild(lab);o.appendChild(sk);host.appendChild(o);av.play().catch(resume)}).catch(resume)}if(c.n==="vast"){var v=document.querySelector("video");if(v)v.addEventListener("play",function h(){v.removeEventListener("play",h);if(!v.dataset.rpHtVast){v.dataset.rpHtVast="1";goVast(v)}})}else setTimeout(goFloat,c.s*1000)}catch(e){}})();</script>`;
+};
+
+// Monetag — owner zones created 2026-12-12 (screenshots + code text):
+// In-Page Push zone 12479643 (nap5k.com/tag.min.js, owner snippet) and
+// Push Notifications zone 12479645 (5gvci.com/act/files/tag.min.js,
+// screenshot; the pasted text duplicated the In-Page code, zone/host
+// taken from the Push screenshot). ONLY these two formats: MultiTag,
+// OnClick popunder, Vignette and Direct Link are banned here.
+// Caps are ours, enforced before any Monetag script loads, on top of
+// panel frequency settings: In-Page Push 1/page, max 3/day, 4h
+// cooldown, 20s delay, and the shared __rpFloat flag means it never
+// stacks with the HilltopAds floating card on one pageview (the
+// double-notification defect). Push tag loads at most once per 7 days
+// per browser (permission-prompt nagging cap), 35s delay; subscribers
+// keep receiving via the service worker without the tag. The Monetag
+// service worker is MERGED into our PWA /sw.js (never replaces it:
+// price-alert push + offline shell live there). Kill switch:
+// MONETAG_ENABLED=false removes both loaders at next build; per-format
+// flags below. Never in the Capacitor shell, never on noAds surfaces
+// (Base gates the fragments). Sexual/misleading creative = flip
+// MONETAG_ENABLED to false at once and redeploy.
+export const MONETAG_ENABLED = true;
+export const MONETAG_INPAGE_ENABLED = true;
+export const MONETAG_PUSH_ENABLED = true;
+export const MONETAG_INPAGE_ZONE = "12479643";
+export const MONETAG_PUSH_ZONE = "12479645";
+export const MONETAG_INPAGE_SRC = "https://nap5k.com/tag.min.js";
+export const MONETAG_PUSH_SRC =
+  "https://5gvci.com/act/files/tag.min.js?z=12479645";
+
+export type MonetagFormat = "inPagePush" | "push";
+
+/** Page-level Monetag loader markup (Base.astro, before </body>). */
+export const monetagHtml = (format: MonetagFormat): string => {
+  if (!MONETAG_ENABLED) return "";
+  if (format === "inPagePush") {
+    if (!MONETAG_INPAGE_ENABLED) return "";
+    return `<script>(function(){if(window.Capacitor||window.__rpMonetagInPage)return;window.__rpMonetagInPage=1;try{var k="rp-monetag-inpage";var st=JSON.parse(localStorage.getItem(k)||"{}");var today=new Date().toISOString().slice(0,10);if(st.day!==today)st={day:today,count:0,last:0};if(st.count>=3)return;if(Date.now()-st.last<240*60000)return;setTimeout(function(){if(window.__rpFloat)return;window.__rpFloat="monetag-inpage";st.count++;st.last=Date.now();try{localStorage.setItem(k,JSON.stringify(st))}catch(e){}var s=document.createElement("script");s.dataset.zone="${MONETAG_INPAGE_ZONE}";s.src="${MONETAG_INPAGE_SRC}";(document.documentElement||document.body).appendChild(s)},20000)}catch(e){}})();</script>`;
+  }
+  if (!MONETAG_PUSH_ENABLED) return "";
+  return `<script>(function(){if(window.Capacitor||window.__rpMonetagPush)return;window.__rpMonetagPush=1;try{if("Notification" in window&&Notification.permission==="denied")return;var k="rp-monetag-push";var last=+localStorage.getItem(k)||0;if(Date.now()-last<7*24*3600000)return;setTimeout(function(){try{localStorage.setItem(k,String(Date.now()))}catch(e){}var s=document.createElement("script");s.async=true;s.dataset.cfasync="false";s.src="${MONETAG_PUSH_SRC}";document.body.appendChild(s)},35000)}catch(e){}})();</script>`;
 };
