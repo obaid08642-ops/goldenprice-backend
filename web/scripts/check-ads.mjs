@@ -44,7 +44,7 @@ const entries = [...ads.matchAll(
   slots: m[4], sizes: m[5], weight: +m[6],
 }));
 const EXPECTED = ["adsense", "adsterra", "infolinks", "hilltopads",
-  "clickadu", "adcash", "revcontent", "coinzilla", "medianet", "monetag"];
+  "clickadu", "adcash", "revcontent", "coinzilla", "medianet", "cointraffic", "bitmedia", "monetag"];
 if (entries.map((e) => e.name).join() !== EXPECTED.join())
   bad(`registry networks ${entries.map((e) => e.name)} != ${EXPECTED}`);
 const APPROVED_SIZES = new Set(["160x300", "160x600", "300x250", "320x50",
@@ -54,7 +54,7 @@ for (const e of entries) {
   for (const sz of [...e.sizes.matchAll(/"([^"]+)"/g)].map((x) => x[1]))
     if (!APPROVED_SIZES.has(sz)) bad(`${e.name}: unapproved size/format "${sz}"`);
   // Only networks with real owner codes may be enabled+configured.
-  if (!["adsense", "adsterra", "adcash", "infolinks", "hilltopads", "monetag"].includes(e.name) &&
+  if (!["adsense", "adsterra", "adcash", "infolinks", "hilltopads", "cointraffic", "monetag"].includes(e.name) &&
       (e.configured || e.enabled !== "false" || e.weight !== 0))
     bad(`${e.name}: enabled/configured/weighted without owner codes`);
 }
@@ -136,7 +136,8 @@ for (const marker of [".withrail{grid-template-columns:minmax(0,860px)",
   '.adslot[data-ad-filled="1"] .adlabel{opacity:1',
   ".withrail>.adrail{order:1;grid-template-columns:162px 162px",
   "@media(min-width:1440px)",
-  "max-width:1480px",
+  ".m{max-width:1258px",
+  "max-width:1486px",
   "grid-template-columns:minmax(0,900px) 336px",
   "minmax(0,900px) 336px 162px",
   ".adrail2{display:none"])
@@ -218,6 +219,7 @@ if (!csp.includes("https://resources.infolinks.com"))
 const VERIFY_METAS = [
   '<meta name="clckd" content="60e0622655c1b0e69437a8ccbceceb6e" />',
   '<meta name="b865b8ec38dfb7d76043f18cbe11c772ce4e7660" content="b865b8ec38dfb7d76043f18cbe11c772ce4e7660" />',
+  '<meta name="bitmedia-site-verification" content="9eae2620b8e41ce01eaccd7ab35c3716" />',
 ];
 for (const file of ["src/layouts/Base.astro", "src/pages/index.astro"]) {
   if (!existsSync(new URL(file, root))) continue;
@@ -227,6 +229,22 @@ for (const file of ["src/layouts/Base.astro", "src/pages/index.astro"]) {
   for (const banned of ["aclib", "runAutoTag", "acscdn.com", "runMultiTag"])
     if (src.includes(banned)) bad(`${file}: banned bundled loader "${banned}" (manual zones only)`);
 }
+
+
+// Cointraffic + Bitmedia contract (owner codes 2026-12-12): unified
+// loader https owner wkey, kill switch, Capacitor guard; Bitmedia
+// verification meta only until approval (enabled must stay false).
+if (!ads.includes("https://appsha.adsgravity.io/js/script.js?wkey=KsHDFGb2sT"))
+  bad("cointraffic unified code missing/changed");
+for (const marker of ["cointrafficHtml", "__rpCointraffic", "COINTRAFFIC_ENABLED"])
+  if (!ads.includes(marker)) bad(`cointraffic loader lost ${marker}`);
+if (!/export const BITMEDIA_ENABLED = false;/.test(ads))
+  bad("BITMEDIA_ENABLED must stay false until approval + banner codes");
+if (!csp.includes("https://appsha.adsgravity.io"))
+  bad("CSP missing Cointraffic script host");
+const adsTxt = read("public/ads.txt");
+if (!adsTxt.includes("cointraffic.com, 119019, DIRECT"))
+  bad("ads.txt missing Cointraffic DIRECT line");
 
 // Density: templates that exist in this tree (full tree in CI).
 const TEMPLATES = [
@@ -346,11 +364,17 @@ if (!nativeMarkup.includes('const pb = `300x250:'))
 if (nativeMarkup.includes("320x50") || nativeMarkup.includes("250x250"))
   bad("native bottom fallback regained non-300x250 size");
 for (const marker of ["@media(max-width:380px)", "@media(max-width:329px)",
-    ".withrail:has(>.adrail .adslot){grid-template-columns:minmax(0,860px) 336px",
-    ".withrail:has(>.adrail .adslot){grid-template-columns:minmax(0,900px) 336px"])
-  if (!css.includes(marker)) bad(`global.css lost phase3/stable-rail rule ${marker}`);
-if (/\.withrail:has\(>\.adrail \.adslot:not\(\[data-ad-empty[^}]*grid-template-columns/.test(css))
-  bad("rail collapse recenters the data column again (phase 1.7)");
+    '.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]),>.adrail .adslot[data-ad-filled="1"]){grid-template-columns:minmax(0,860px) 336px',
+    '.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]),>.adrail .adslot[data-ad-filled="1"]){grid-template-columns:minmax(0,900px) 336px'])
+  if (!css.includes(marker)) bad(`global.css lost phase3/empty-rail-track rule ${marker}`);
+// Audit 2026-12-12 (supersedes phase 1.7 stable track): the 336px rail
+// track must NOT be reserved when every rail unit collapsed — a bare
+// :has(.adslot) track rule is exactly that dead gutter. Partial
+// collapse keeps the track via the :not([data-ad-empty]) form above.
+if (css.includes(".withrail:has(>.adrail .adslot){") ||
+    css.includes(".withrail:has(>.adrail2 .adslot){") ||
+    css.includes(":has(>.adrail .adslot):has(>.adrail2 .adslot)"))
+  bad("empty rail track reserved again (bare :has(.adslot) grid track)");
 if (css.includes('.adslot[data-ad-empty="1"]{display:none}'))
   bad("filled slot can be hidden again (collapse rule lost filled exemption)");
 if (!slot.includes('setAttribute("data-ad-empty","1")'))
@@ -384,20 +408,42 @@ if (existsSync(new URL("src/layouts/Base.astro", root))) {
     if (!base.includes(marker)) bad(`Base.astro lost noAds gate ${marker}`);
 }
 
-// Approved end-rail contract (2026-12-12 mockup): content inline-start,
-// two-column stacked strip inline-end, in-content units kept, strip
-// stack desktop-only, Hilltop floating re-enabled by owner.
+// Approved end-rail contract (2026-12-12 mockup + audit fix): content
+// inline-start, two-column stacked strip inline-end, in-content units
+// kept, strip stack desktop-only, Hilltop floating re-enabled by owner.
+// Audit fixes pinned here: strip renders from rail2 (DOM rail, rail2,
+// rail3/4/5 — never inside rail before rail2), loader reserves the
+// sole 160x300 key for rail2 by priority, rail4 spans both columns
+// (no lone 160 column, no 160 fallback in a spanning frame), row is
+// 1258px so 860+22+336 fits and content is truly 860px.
 for (const marker of ['"rail3", "rail4", "rail5"',
-  'rail3: { sizes: ["300x250", "160x300"]',
-  'rail4: { sizes: ["160x300", "320x50"]',
-  'rail5: { sizes: ["320x50", "160x300"]'])
+  'rail3: { sizes: ["300x250"]',
+  'rail4: { sizes: ["320x50"]',
+  'rail5: { sizes: ["320x50"]',
+  'rail4: { sizes: ["250x250"]',
+  "function prio(el)",
+  'n==="rail"?0:n==="rail2"?1'])
   if (!ads.includes(marker)) bad(`end-rail strip lost ${marker}`);
+if (adcash && !adcash.slots.includes('"rail4"'))
+  bad("adcash lost rail4 spanning slot (250x250 fill)");
+if (!slot.includes('const strip = name === "rail2"'))
+  bad("strip must render from rail2 (DOM after rail2), not inside rail");
+if (slot.includes('const strip = name === "rail"'))
+  bad("strip regained inside-rail rendering (steals rail2 160x300)");
 for (const marker of ["grid-template-columns:minmax(0,860px) 336px",
   ".withrail>.railmain{order:0}",
   ".withrail>.adrail{order:1;grid-template-columns:162px 162px",
-  '.adrail .adslot[data-ad-slot-name="rail3"]',
-  "grid-column:1/-1"])
+  '.adrail .adslot[data-ad-slot-name="rail3"],.adrail .adslot[data-ad-slot-name="rail4"],.adrail .adslot[data-ad-slot-name="rail5"]{display:block;grid-column:1/-1}',
+  ".adrail .adslot{align-self:start}",
+  ".m{max-width:1258px"])
   if (!css.includes(marker)) bad(`end-rail css lost ${marker}`);
+if (css.includes(".m{max-width:1240px"))
+  bad("row back to 1240px: 860+22+336=1218 > 1200 inner, content squeezed");
+// Hilltop mutual exclusion (audit 2026-12-12): the guard must be READ
+// at fire time, not only written — push+slider both fired when the
+// check was deleted. Exactly one floating format per pageview.
+if (!ads.includes("function goFloat(){if(window.__rpHtFloat||window.__rpFloat)return;window.__rpFloat=c.n;window.__rpHtFloat=c.n;"))
+  bad("hilltop floating mutual exclusion lost (goFloat must check __rpHtFloat before firing)");
 
 // Monetag contract (owner zones 2026-12-12): In-Page Push 12479643 +
 // Push Notifications 12479645 ONLY. MultiTag/OnClick/Vignette/Direct
@@ -415,7 +461,7 @@ for (const marker of ['MONETAG_INPAGE_ZONE = "12479643"',
     "monetagHtml", "__rpMonetagInPage", "__rpMonetagPush",
     "st.count>=3", "240*60000", "7*24*3600000",
     'window.__rpFloat="monetag-inpage"',
-    "if(window.__rpFloat)return;window.__rpFloat=c.n"])
+    "if(window.__rpHtFloat||window.__rpFloat)return;window.__rpFloat=c.n"])
   if (!ads.includes(marker)) bad(`monetag loader lost ${marker}`);
 const monetag = entries.find((e) => e.name === "monetag");
 if (monetag && monetag.enabled !== "MONETAG_ENABLED")
