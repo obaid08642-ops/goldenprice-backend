@@ -30,6 +30,27 @@ const pageUrl = siteRoot + url(lang, country.code, "cities");
 const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: lang, url: pageUrl, ...(modified ? { dateModified: modified } : {}) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name, item: siteRoot + url(lang, country.code) }, { "@type": "ListItem", position: 2, name: cstr(lang, "index_title", { country: name }), item: pageUrl }] },
   { "@context": "https://schema.org", "@type": "ItemList", name: title, itemListElement: cities.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, url: siteRoot + url(lang, country.code, `cities/${c.slug}`) })) }];
+
+// Editorial batch 3: deep original piece, EN/AR inline only; other city
+// languages keep the page unchanged. Figures computed from this country's
+// own city list. No upstream provider named in the added copy.
+const ciAr = lang === "ar";
+const ciItems = cities.reduce((n, c) => n + Object.keys(c.items).length, 0);
+const ciAvg = cities.length ? Number((ciItems / cities.length).toFixed(1)) : 0;
+const ciParas: string[] = [];
+if (lang === "en" || ciAr) {
+  ciParas.push(ciAr
+    ? `تغطي هذه الصفحة ${cities.length} مدينة في ${name}، بما مجموعه ${ciItems} بند سعر مسجل، أي بمتوسط ${ciAvg} بندًا للمدينة الواحدة، وكلها بعملة ${d.cur}. اختلاف السعر بين مدينة وأخرى داخل البلد نفسه ليس خطأ بالضرورة: كلفة النقل والتوزيع، وحجم المنافسة المحلية، وتوقيت آخر تحديث لكل مدينة، كلها تصنع فروقًا حقيقية صغيرة. لكن الفرق الكبير المفاجئ يستحق التدقيق قبل التصديق، وأول ما يُدقق هو التاريخ: مقارنة سعر اليوم في مدينة بسعر الأسبوع الماضي في أخرى ليست مقارنة مدن، بل مقارنة تواريخ متنكرة.`
+    : `This page covers ${cities.length} cities in ${name}, with ${ciItems} recorded price items in total — an average of ${ciAvg} items per city — all in ${d.cur}. A price difference between two cities in the same country is not necessarily an error: transport and distribution costs, the strength of local competition, and when each city was last updated all create small, real gaps. A large, sudden gap, though, deserves scrutiny before belief, and the first thing to check is the date: comparing today's price in one city with last week's in another is not a comparison of cities, it is a comparison of dates in disguise.`);
+  ciParas.push(ciAr
+    ? `قارن البند نفسه بالوحدة نفسها والمواصفة نفسها. سعر لتر وقود في مدينة وسعر صفيحة في أخرى، أو غرام ذهب بعيار مختلف، أو كيلو بمواصفة جودة مختلفة، فروقٌ في التعريف لا في السوق. وانتبه لنوع السعر: بعض البنود أسعار رسمية مُدارة لا تتحرك إلا بقرار، وبعضها أسعار سوق حرة تتحرك يوميًا، وخلط النوعين في استنتاج واحد عن «الغلاء» يضلل. لهذا تعرض كل مدينة تاريخ تحديثها بجانب بنودها، وتعرض هذه الصفحة مصادرها وتواريخها أسفل الجدول: الرقم بلا تاريخه نصف معلومة.`
+    : `Compare the same item, in the same unit, to the same specification. A litre of fuel in one city against a tin in another, a gram of gold at a different karat, or a kilo of a different quality grade are differences of definition, not of market. Mind the kind of price, too: some items are officially administered prices that move only by decision, others are free-market prices that move daily, and mixing the two into one conclusion about "expensiveness" misleads. That is why each city shows its update date beside its items, and this page lists its sources and their dates below the table: a number without its date is half a fact.`);
+  ciParas.push(ciAr
+    ? `وأخيرًا، لا تجعل فرق سعر صغير يبرر رحلة. ما يبدو توفيرًا على بند واحد قد تلتهمه كلفة التنقل والوقت، خصوصًا في البنود المدعومة أو المُدارة حيث الفرق بين المدن محدود أصلًا. قيمة هذه الصفحات الحقيقية هي الرصد عبر الزمن: أي مدينة تتحرك أولًا، وأي بند يقود الموجة، وهل الفرق بين مدينتين يتسع أم يضيق شهرًا بعد شهر. من يقرأ الاتجاه والفروق معًا يفهم سوق بلده؛ ومن يطارد أرخص رقم مفرد يطارد غالبًا أقدم تاريخ تحديث. المصدر: قاعدة بيانات رادار الأسعار.`
+    : `Finally, do not let a small price gap justify a journey. What looks like a saving on one item can be eaten by the cost of travel and time, especially for subsidised or administered items where inter-city gaps are limited to begin with. The real value of these pages is watching over time: which city moves first, which item leads the wave, and whether the gap between two cities is widening or narrowing month after month. Reading the trend and the gaps together is how you understand your country's market; chasing the single cheapest number usually means chasing the oldest update date. Source: Radar Price database.`);
+}
+const ciHead = ciAr ? "لماذا تختلف الأسعار بين مدن البلد الواحد؟" : "Why do prices differ between cities in the same country?";
+
 ---
 <Base lang={lang} country={country} slug="cities" canonicalHost="world" title={title} description={description} alternates={alternates} jsonld={jsonld}>
   <main class="m">
@@ -42,6 +63,10 @@ const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: ti
     <section class="card"><h2>{cstr(lang, "sources_h")}</h2>
       {sources.map((s) => <div class="k small">{t(lang, "costs_asof", { date: s.date })} · {t(lang, "costs_source", { src: s.src })} · <a href={s.url} rel="nofollow noopener" target="_blank">{s.url}</a></div>)}
     </section>
+    {ciParas.length > 0 && (
+      <section class="card prose"><h2>{ciHead}</h2>{ciParas.map((p) => <p>{p}</p>)}
+      <p><a href={`/${lang}/methodology/`}>{ciAr ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p></section>
+    )}
     <p class="k small">{t(lang, "costs_note")}</p>
     </div><aside class="adrail"><AdSlot name="rail" lang={lang} /></aside></div>
     <AdSlot name="bottom" lang={lang} />

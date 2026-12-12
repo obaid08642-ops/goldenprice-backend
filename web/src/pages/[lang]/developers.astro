@@ -46,6 +46,28 @@ const jsonld = [
   { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   ...Object.values(PLANS).filter((p: any) => p.price > 0).map((p: any) => ({ "@context": "https://schema.org", "@type": "Product", name: `${SITE_NAME} API ${p.name}`, description: `${(p.monthly || 0).toLocaleString("en")} ${t(lang, "dv_reqmo")}`, offers: { "@type": "Offer", price: p.price, priceCurrency: "USD", availability: "https://schema.org/InStock" } })),
 ];
+
+// Editorial batch 3 (AdSense low-value fix): deep original piece, EN/AR
+// inline (established pattern); other languages keep the page unchanged.
+// Figures computed from this page's own catalog/plan data. No upstream
+// provider named; estimates labelled; integration guidance, not advice.
+const devAr = lang === "ar";
+const devPlans: any[] = Object.values(PLANS);
+const devFree: any = devPlans.find((p: any) => !p.price) ?? devPlans[0];
+const devBigKind = KINDS.slice().sort((a, b) => (counts[b] || 0) - (counts[a] || 0))[0];
+const devParas: string[] = [];
+if (lang === "en" || devAr) {
+  devParas.push(devAr
+    ? `أصعب جزء في أي تكامل أسعار ليس جلب الرقم، بل ألا يكذب الرقم على قارئه بعد جلبه. الكتالوج هنا يضم ${fmt(lang, ASSETS.length, 0)} أصلًا في ${fmt(lang, KINDS.length, 0)} فئة، أكبرها ${catNames[devBigKind]} بعدد ${fmt(lang, counts[devBigKind], 0)} أصلًا، ولكل أصل وحدة تسعير أصلية مختلفة: أونصة أو غرام أو برميل أو طن أو رطل. التكامل الأمين يخزّن مع كل قيمة أربعة أشياء لا قيمة واحدة: الرقم، ووحدته، وعملته، ووقت آخر تحديث له. رقم بلا وحدة هو خطأ مؤجل، ورقم بلا وقت تحديث يبدو «حيًا» حتى وهو قديم، وهذان هما مصدرا أغلب الشكاوى من أي واجهة أسعار، لا دقة الرقم نفسه.`
+    : `The hard part of any price integration is not fetching the number; it is stopping the number from misleading its reader after you fetch it. The catalog here holds ${fmt(lang, ASSETS.length, 0)} assets across ${fmt(lang, KINDS.length, 0)} categories, the largest being ${catNames[devBigKind]} with ${fmt(lang, counts[devBigKind], 0)} assets, and each asset carries a different native pricing unit: ounce, gram, barrel, tonne or pound. An honest integration stores four things with every value, not one: the number, its unit, its currency, and when it last updated. A number without a unit is a delayed error, and a number without an update time looks "live" even when it is old — those two, not the accuracy of the figure itself, cause most complaints about any price interface.`);
+  devParas.push(devAr
+    ? `صمّم على افتراض أن البيانات ستتقادم أحيانًا، لأنها ستفعل: أسواق تغلق في العطلات، وأصول قليلة التداول لا تتحرك كل دقيقة، وأي مصدر قد يتأخر. لذلك اعرض عمر البيانات بجانبها بدل إخفائه، وميّز بصريًا بين قيمة حديثة وقيمة قديمة، ولا تستبدل أبدًا قيمة مفقودة بصفر أو بآخر رقم معروف دون وسمه بأنه قديم — الصفر سعرٌ كاذب، والرقم القديم بلا وسم كذبة أهدأ. والقاعدة نفسها تنطبق على التحويلات: سعر محلي مشتق من سعر عالمي مضروبًا في سعر صرف هو تقدير مرجعي يجب وسمه كتقدير، لا سعر تعامل في متجر أو بنك، والخلط بينهما هو ما يجعل المستخدم يلوم الواجهة على هامش لم تصنعه.`
+    : `Design on the assumption that data will sometimes go stale, because it will: markets close on holidays, thinly traded assets do not move every minute, and any source can lag. So show the age of the data next to it instead of hiding it, distinguish a fresh value visually from an old one, and never replace a missing value with zero or with the last known figure without labelling it old — zero is a false price, and an unlabelled old figure is a quieter falsehood. The same rule governs conversions: a local price derived from a global price multiplied by an exchange rate is a reference estimate and must be labelled an estimate, not a dealing price at a shop or bank, and confusing the two is what makes users blame the interface for a margin it never set.`);
+  devParas.push(devAr
+    ? `أما حدود الاستخدام فهي جزء من التصميم لا عقبة أمامه. الخطة المجانية هنا تمنح ${fmt(lang, devFree?.monthly || 0, 0)} طلبًا شهريًا و${fmt(lang, devFree?.daily || 0, 0)} يوميًا وبمعدل ${fmt(lang, devFree?.perMin || 0, 0)} في الدقيقة، وهي أرقام تكفي موقعًا يخزّن مؤقتًا ويحدّث على فترات معقولة، ولا تكفي من يستعلم مع كل مشاهدة صفحة. خزّن الاستجابة على خادمك، وشاركها بين زوارك، وخفّض التردد حين تكون الأسواق مغلقة، وعامل خطأ حد المعدل بإعادة محاولة متباعدة تدريجيًا لا بسيل طلبات. واطلب أضيق نطاق يغطي حاجتك — فئة أو رموزًا بعينها — فالنطاق الضيق أسرع مراجعة وأقل تعرضًا إن تسرب المفتاح، والمفتاح نفسه مكانه الخادم لا متصفح الزائر. المصدر: قاعدة بيانات رادار الأسعار.`
+    : `Usage limits are part of the design, not an obstacle to it. The free plan here allows ${fmt(lang, devFree?.monthly || 0, 0)} requests a month, ${fmt(lang, devFree?.daily || 0, 0)} a day and ${fmt(lang, devFree?.perMin || 0, 0)} a minute — enough for a site that caches and refreshes at sensible intervals, and not enough for one that queries on every page view. Cache the response on your server, share it across your visitors, slow down while markets are closed, and answer a rate-limit error with gradually spaced retries, not a flood of requests. Ask for the narrowest scope that covers your need — one category or named symbols — because a narrow scope is reviewed faster and exposes less if the key leaks, and the key itself belongs on your server, never in the visitor's browser. Source: Radar Price database.`);
+}
+const devHead = devAr ? "تكامل أسعار لا يكذب على قارئه" : "A price integration that does not mislead its reader";
 const boot = JSON.stringify({ api, kinds: KINDS, catNames, ui, assets: ASSETS.map((a) => ({ sym: a.sym, name: a.name, kind: a.kind })) });
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/developers/`} alternates={alternates} title={`${title} | ${SITE_NAME}`} description={description} jsonld={jsonld}>
@@ -101,6 +123,11 @@ curl -H "x-api-key: YOUR_KEY" ${pubApi}/v1/rates`}</pre>
         <p><a href={`/${lang}/widget/`}>{WIDGET[lang].linkLabel}</a> — {WIDGET[lang].linkLine}</p>
         <p><a href={`/${lang}/status/`}>{STATUS[lang].linkLabel}</a> — {STATUS[lang].linkLine}</p>
       </section>
+    )}
+
+    {devParas.length > 0 && (
+      <section class="card prose"><h2>{devHead}</h2>{devParas.map((p) => <p>{p}</p>)}
+      <p><a href={`/${lang}/methodology/`}>{devAr ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p></section>
     )}
 
     <section class="card faq"><h2>{t(lang, "dv_faq_title")}</h2>{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</section>
