@@ -46,12 +46,13 @@ const EXPECTED = ["adsense", "adsterra", "infolinks", "hilltopads",
 if (entries.map((e) => e.name).join() !== EXPECTED.join())
   bad(`registry networks ${entries.map((e) => e.name)} != ${EXPECTED}`);
 const APPROVED_SIZES = new Set(["160x300", "160x600", "300x250", "320x50",
-  "468x60", "728x90", "250x250", "native", "responsive", "intext", "inarticle"]);
+  "468x60", "728x90", "250x250", "native", "responsive", "intext", "inarticle",
+  "inpagepush", "videoslider", "vast"]);
 for (const e of entries) {
   for (const sz of [...e.sizes.matchAll(/"([^"]+)"/g)].map((x) => x[1]))
     if (!APPROVED_SIZES.has(sz)) bad(`${e.name}: unapproved size/format "${sz}"`);
   // Only networks with real owner codes may be enabled+configured.
-  if (!["adsense", "adsterra", "adcash", "infolinks"].includes(e.name) &&
+  if (!["adsense", "adsterra", "adcash", "infolinks", "hilltopads"].includes(e.name) &&
       (e.configured || e.enabled !== "false" || e.weight !== 0))
     bad(`${e.name}: enabled/configured/weighted without owner codes`);
 }
@@ -200,6 +201,36 @@ for (const [file, cap] of TEMPLATES) {
     if (!["side", "rail", "afterData", "mid", "listing", "bottom"].includes(u))
       bad(`unknown slot "${u}" in ${file}`);
 }
+
+// HilltopAds trial contract (owner codes + activation 2026-12-12):
+// three formats, each own kill switch + caps, https owner zone URLs on
+// the expected hosts only, floating formats mutually exclusive per
+// page, VAST inside our video player frame only, never fullscreen.
+if (!/export const HILLTOP_TRIAL_ENABLED = true;/.test(ads))
+  bad("HILLTOP_TRIAL_ENABLED is not true (owner trial 2026-12-12)");
+for (const marker of ["inPagePush:", "videoSlider:", "vast:",
+  "maxPerPage", "maxPerDay", "cooldownMin", 'startsWith("https://")',
+  "__rpHtFloat", "rp-ht-vast", 'querySelector("video")',
+  "https://juvenilechoice.com/", "https://troubled-entertainment.com/"])
+  if (!ads.includes(marker)) bad(`hilltop trial lost ${marker}`);
+const trial = ads.slice(ads.indexOf("export const HILLTOP_TRIAL:"));
+const trialFormats = [...trial.matchAll(/\{ enabled: (\w+), codeUrl: "([^"]*)"/g)];
+if (trialFormats.length !== 3)
+  bad(`hilltop trial formats ${trialFormats.length} != 3`);
+for (const m of trialFormats)
+  if (m[1] !== "true" || !m[2].startsWith("https://"))
+    bad("hilltop trial format disabled or non-https codeUrl");
+if (ads.includes("requestFullscreen"))
+  bad("hilltop VAST must never go fullscreen");
+const hilltop = entries.find((e) => e.name === "hilltopads");
+if (hilltop && hilltop.enabled !== "HILLTOP_TRIAL_ENABLED")
+  bad("hilltopads kill switch must be HILLTOP_TRIAL_ENABLED");
+if (hilltop && hilltop.slots.trim() !== "")
+  bad("hilltopads trial is non-slot; slots must stay empty");
+if (!csp.includes("https://juvenilechoice.com"))
+  bad("CSP missing HilltopAds zone script host");
+if (!csp.includes("https://troubled-entertainment.com"))
+  bad("CSP missing HilltopAds VAST host");
 
 if (fail) { console.error(`check-ads: ${fail} failure(s)`); process.exit(1); }
 console.log("check-ads OK");
