@@ -6,6 +6,40 @@ import { hasCoins } from "../data/coins";
 export const SITE_NAME = "Radar Price"; // brand name; change here only
 export const SITE_NAME_AR = "رادار الأسعار";
 export const brandName = (lang: string) => (lang === "ar" ? SITE_NAME_AR : SITE_NAME);
+/** Localised "Radar Price database" source name (owner source-display rule:
+    the displayed source is our own database, never an upstream provider).
+    Major-language map (2026-12-12 translation audit): the dictionaries carry
+    no "database" vocabulary to derive all 97 from, so languages not listed
+    here fall back to the English phrase inside the localised source_note
+    template until the full retranslation batch supplies dict keys. */
+const SOURCE_DB: Record<string, string> = {
+  ar: "قاعدة بيانات رادار الأسعار", es: "base de datos de Radar Price",
+  fr: "base de données Radar Price", de: "Radar Price-Datenbank",
+  pt: "base de dados Radar Price", ru: "база данных Radar Price",
+  tr: "Radar Price veritabanı", hi: "Radar Price डेटाबेस",
+  ur: "Radar Price ڈیٹا بیس", id: "basis data Radar Price",
+  it: "database Radar Price", nl: "Radar Price-database",
+  pl: "baza danych Radar Price", uk: "база даних Radar Price",
+  ja: "Radar Price データベース", ko: "Radar Price 데이터베이스",
+  zh: "Radar Price 数据库", "zh-tw": "Radar Price 資料庫",
+  vi: "cơ sở dữ liệu Radar Price", th: "ฐานข้อมูล Radar Price",
+  ms: "pangkalan data Radar Price", fa: "پایگاه داده Radar Price",
+  he: "מסד הנתונים של Radar Price", el: "βάση δεδομένων Radar Price",
+  cs: "databáze Radar Price", da: "Radar Price-database",
+  sv: "Radar Price-databas", no: "Radar Price-database",
+  fi: "Radar Price -tietokanta", ro: "baza de date Radar Price",
+  hu: "Radar Price-adatbázis", bg: "база данни Radar Price",
+  hr: "baza podataka Radar Price", sk: "databáza Radar Price",
+  sr: "baza podataka Radar Price", bn: "Radar Price ডাটাবেস",
+  ta: "Radar Price தரவுத்தளம்", te: "Radar Price డేటాబేస్",
+  ml: "Radar Price ഡാറ്റാബേസ്", mr: "Radar Price डेटाबेस",
+  gu: "Radar Price ડેટાબેઝ", pa: "Radar Price ਡੇਟਾਬੇਸ",
+  kn: "Radar Price ಡೇಟಾಬೇಸ್", sw: "hifadhidata ya Radar Price",
+  az: "Radar Price verilənlər bazası", uz: "Radar Price ma'lumotlar bazasi",
+  kk: "Radar Price дерекқоры", fil: "database ng Radar Price",
+};
+export const sourceDbName = (lang: string): string =>
+  SOURCE_DB[lang?.toLowerCase()] ?? "Radar Price database";
 /** home = "", gold = "gold", rates = "rates", calculators = "calculators", other assets = slug */
 export const url = (lang: Lang, cc: string, slug = "") => `/${lang}/${cc.toLowerCase()}/${slug ? slug + "/" : ""}`;
 // Primary = the country's own languages + English: fully built (every page) and indexed.

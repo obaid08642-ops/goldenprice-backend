@@ -9,7 +9,7 @@ import { t, kwOf, contentOf } from "../../i18n/ui";
 import { fmt, pct } from "../../lib/format";
 import { getData } from "../../lib/api";
 import { assetName, pricedCore } from "../../lib/render";
-import { SITE_NAME, assetHref, url } from "../../lib/paths";
+import { SITE_NAME, assetHref, sourceDbName, url } from "../../lib/paths";
 export function getStaticPaths() { return LANG_CODES.map((lang) => ({ params: { lang }, props: { lang } })); }
 const { lang } = Astro.props as { lang: Lang };
 // Full 97-language hreflang cluster across both hosts (Base absolutises each
@@ -124,7 +124,7 @@ const chips = rows.slice(0, 12).map((r) => ({ text: `${r.name} ${kwOf(lang, "pri
       <h1>{t(lang, "crypto_title")}</h1>
       <p>{description}</p>
       <div class="k">{t(lang, "crypto_sub")} · <span class="n">{rows.length}</span> · <span id="cb-updated">{t(lang, "updated_label")} <time class="n" datetime={dataDate ?? undefined}>{stamp}</time></span></div>
-      <p class="k small">{t(lang, "source_note", { s: lang === "ar" ? "قاعدة بيانات رادار الأسعار" : "Radar Price database" })}</p>
+      <p class="k small">{t(lang, "source_note", { s: sourceDbName(lang) })}</p>
     </section>
     <section class="card fxconv" id="cb-conv" data-conv-result={t(lang, "conv_result")}>
       <h2>{t(lang, "crypto_conv_title")}</h2>
@@ -247,7 +247,7 @@ const chips = rows.slice(0, 12).map((r) => ({ text: `${r.name} ${kwOf(lang, "pri
     .cb-trade{margin-top:10px}.cb-trade-a{display:inline-block;background:#141d33;color:#d0f010;font-weight:700;font-size:13px;padding:7px 16px;border-radius:999px;text-decoration:none}
     .cb-trade-disc{margin-top:10px;font-size:12px;opacity:.72;text-align:center}
   </style>
-  <script is:inline define:vars={{ lang }}>
+  <script is:inline define:vars={{ lang, partnerCtaTpl: t(lang, "partner_cta", { name: "{name}" }), partnerDiscTpl: t(lang, "partner_disclosure") }}>
     // TradingView trade button on every coin card, driven by the same
     // owner-managed partner config as PartnerCard (/api/partners):
     // renders only when TradingView is enabled with a real link.
@@ -264,13 +264,18 @@ const chips = rows.slice(0, 12).map((r) => ({ text: `${r.name} ${kwOf(lang, "pri
           const tv = cfg && cfg.enabled && cfg.partners ? cfg.partners.tradingview : null;
           if (!tv || !tv.link) return;
           const ar = lang === "ar";
+          // ar/en use the owner-editable registry copy; every other language
+          // uses the translated dict partner_* templates (PartnerCard pattern),
+          // never the English registry copy.
+          const specific = ar || lang === "en";
+          const fillName = (s) => String(s || "").replaceAll("{name}", tv.name || "TradingView");
           document.querySelectorAll("[data-trade-btn]").forEach((el) => {
             const a = document.createElement("a");
             a.className = "cb-trade-a";
             a.href = tv.link;
             a.target = "_blank";
             a.rel = "sponsored nofollow noopener";
-            a.textContent = ar ? tv.ctaAr : tv.ctaEn;
+            a.textContent = (specific ? (ar ? tv.ctaAr : tv.ctaEn) : "") || fillName(partnerCtaTpl);
             a.addEventListener("click", () => {
               try { window.gtag && gtag("event", "partner_click", { partner: "tradingview", slot: "crypto-board-card", page_type: "crypto", symbol: el.dataset.tradeBtn }); } catch {}
               try { navigator.sendBeacon(api + "/api/partners/click", JSON.stringify({ partner: "tradingview", slot: "crypto-board-card", pageType: "crypto" })); } catch {}
@@ -279,7 +284,7 @@ const chips = rows.slice(0, 12).map((r) => ({ text: `${r.name} ${kwOf(lang, "pri
             el.hidden = false;
           });
           const disc = document.getElementById("cb-trade-disc");
-          if (disc) { disc.textContent = ar ? cfg.disclosure.ar : cfg.disclosure.en; disc.hidden = false; }
+          if (disc) { disc.textContent = (specific && cfg.disclosure ? (ar ? cfg.disclosure.ar : cfg.disclosure.en) : "") || partnerDiscTpl; disc.hidden = false; }
         })
         .catch(() => {});
     })();
