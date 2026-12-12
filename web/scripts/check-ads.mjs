@@ -308,7 +308,7 @@ if (adcash && adcash.slots.includes('"railL"')) bad("adcash has no 160x600 zone;
 if (hilltop && hilltop.sizes.includes("inpagepush")) bad("hilltop registry regained floating inpagepush");
 if (hilltop && hilltop.sizes.includes("videoslider")) bad("hilltop registry regained floating videoslider");
 
-// Phase 3 mobile contract (<=380px, 2026-12-12): separate
+// Phase 3 mobile contract (<=509px, 2026-12-12; breakpoint widened in the positions re-audit — 390/412/430px phones must stay on the matching plan, and below 510px the 468x60 cannot fit the content column): separate
 // non-competing per-slot plans from existing keys/zones only
 // (320x50/300x250, never 160x300 in a wide frame), matching
 // assignment with immediate collapse for unplaced slots, 600px
@@ -320,8 +320,8 @@ const mobilePlan = ads.slice(ads.indexOf("export const MOBILE_SLOT_PLAN"),
 if (!mobilePlan) bad("MOBILE_SLOT_PLAN missing");
 for (const m of mobilePlan.matchAll(/"(\d+x\d+)"/g))
   if (!["300x250", "320x50"].includes(m[1]))
-    bad(`mobile plan size ${m[1]} not 320x50/300x250 (<=380px rule)`);
-if (mobilePlan.includes("160x300")) bad("mobile plan regained 160x300 at <=380px");
+    bad(`mobile plan size ${m[1]} not 320x50/300x250 (<=509px rule)`);
+if (mobilePlan.includes("160x300")) bad("mobile plan regained 160x300 at <=509px");
 for (const name of ["side", "side2", "afterData", "mid", "feed", "wide",
     "listing", "rail", "rail2", "bottom"])
   if (!new RegExp(`^  ${name}: \\[`, "m").test(mobilePlan))
@@ -329,7 +329,7 @@ for (const name of ["side", "side2", "afterData", "mid", "feed", "wide",
 if (!/bottom: \[\{ net: "adsterra", size: "300x250" \}, \{ net: "adcash", size: "300x250" \}\]/.test(mobilePlan))
   bad("bottom mobile fallback must be 300x250 only");
 if (!/railL: \[\]/.test(mobilePlan)) bad("railL mobile plan must stay empty (distinct inventory only)");
-for (const marker of ["MOBILE380", '"(max-width:380px)"', "chooseMobile",
+for (const marker of ["MOBILE509", '"(max-width:509px)"', "chooseMobile",
     "data-ad-mobile", "mobileOpts", "__rpDeadline=Date.now()+6000",
     "attemptBudget", 'rootMargin:"600px"',
     "getBoundingClientRect().top<window.innerHeight"])
@@ -342,7 +342,7 @@ if (!nativeMarkup.includes('const pb = `300x250:'))
   bad("native bottom fallback must be 300x250");
 if (nativeMarkup.includes("320x50") || nativeMarkup.includes("250x250"))
   bad("native bottom fallback regained non-300x250 size");
-for (const marker of ["@media(max-width:380px)", "@media(max-width:329px)",
+for (const marker of ["@media(max-width:509px)", "@media(max-width:329px)",
     ".withrail:has(>.adrail .adslot){grid-template-columns:302px minmax(0,860px)",
     ".withrail:has(>.adrail .adslot){grid-template-columns:302px minmax(0,900px)"])
   if (!css.includes(marker)) bad(`global.css lost phase3/stable-rail rule ${marker}`);
@@ -352,6 +352,33 @@ if (css.includes('.adslot[data-ad-empty="1"]{display:none}'))
   bad("filled slot can be hidden again (collapse rule lost filled exemption)");
 if (!slot.includes('setAttribute("data-ad-empty","1")'))
   bad("AdSense slot lost no-fill collapse (blank reserve forever)");
+
+
+// Positions re-audit contract (2026-12-12): prune() enforces "never
+// stacked adjacently without content between" in the loader (below
+// 1024px feed+rail+rail2+bottom stacked filled on prose pages,
+// mid+rail+rail2 on asset pages, wide+bottom on currencies at every
+// width), the 160px rail never assigns below 1024px (dead gaps both
+// sides of a 160x300 in a full-width column), the mobile matching
+// breakpoint stays at 509px, and the reserved frame height is exact
+// (26+10 padding + 4 borders = 40px; the old 37px reserve shifted
+// layout 3px on every fill).
+for (const marker of ["function prune(els)", "function adjacent(a,b)",
+    "function rank(el)", "createRange",
+    'n==="rail"&&window.innerWidth<1024',
+    'slotName(prev)==="side"&&n==="side2"',
+    "pick.h+40"])
+  if (!ads.includes(marker)) bad(`loader lost positions re-audit behaviour ${marker}`);
+if (ads.includes("MOBILE380") || ads.includes("(max-width:380px)"))
+  bad("mobile matching breakpoint regressed to 380px (390px+ phones back on greedy 160x300)");
+if (ads.includes("pick.h+37")) bad("fit() reserve regressed to 37px (3px fill shift)");
+if (!css.includes('.adslot[data-ad-slot-name="rail"]:not([data-ad-filled="1"]){display:none}'))
+  bad("global.css lost below-1024 rail frame hide (blank reserve in single-column flow)");
+if (!css.includes("calc(var(--adh,90px) + 40px)"))
+  bad("global.css reserved height must be creative + 40px exact frame");
+if (css.includes("+ 37px)")) bad("global.css reserve regressed to 37px (3px fill shift)");
+if (css.includes("@media(max-width:380px)"))
+  bad("global.css mobile ad rules regressed to 380px");
 
 if (fail) { console.error(`check-ads: ${fail} failure(s)`); process.exit(1); }
 console.log("check-ads OK");

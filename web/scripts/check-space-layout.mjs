@@ -53,8 +53,14 @@ need("styles/global.css", [".homeintro:has(>#brief)",".pairintro{grid-template-c
   "302px minmax(0,900px) 162px",
   ".adrail2{display:none",
   ".withrail:has(>.adrail .adslot){grid-template-columns:302px minmax(0,860px)",
-  "@media(max-width:380px)","@media(max-width:329px)",
+  "@media(max-width:509px)","@media(max-width:329px)",
+  '.adslot[data-ad-slot-name="rail"]:not([data-ad-filled="1"]){display:none}',
   ".withrail table:not(.twide){width:100%}"]);
+// Positions re-audit (2026-12-12): the loader prunes adjacent stacked
+// slots and never assigns the desktop rail below 1024px, so the
+// single-column flow cannot end in a filled ad stack.
+need("lib/ads.ts", ["function prune(els)", "function adjacent(a,b)",
+  'n==="rail"&&window.innerWidth<1024', '"(max-width:509px)"'], 99);
 // Owner 2026-12-12: rail ad must stay in-flow, never sticky/fixed.
 if (/\.adrail\{[^}]*position:(sticky|fixed)/.test(read("styles/global.css"))) { console.error("STICKY RAIL adrail must be static in-flow"); fail++; }
 if (fail) { console.error(`check-space-layout: ${fail} failure(s)`); process.exit(1); }
