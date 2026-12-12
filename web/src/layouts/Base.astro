@@ -82,7 +82,17 @@ const curLang = langOpts.find((l) => l.code === lang) ?? ALL_LANGS.find((l) => l
 // the woff2 files stays blocked on a binary upload route (see git history).
 // Only the pages whose script needs a Noto family still load it from Google Fonts.
 const NOTO: Partial<Record<string, string>> = { hi: "Noto+Sans+Devanagari", zh: "Noto+Sans+SC", "zh-tw": "Noto+Sans+SC", ja: "Noto+Sans+JP" };
-const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[lang]}:wght@400;600&display=swap` : null;
+// CWV (2026-12-12, measured): Readex Pro only ships to Arabic-script pages.
+// Every other page previously paid for its @font-face CSS (font CSS 4,730 ->
+// 2,506 bytes) and downloaded the 22.9 KB Arabic subset just to render the
+// language switcher's native names; those now use the system Arabic font in
+// the dropdown only. The Noto family rides the same single stylesheet
+// request instead of a second render-blocking one (hi/zh/ja), and the
+// duplicated preconnect pair is gone. Weight ranges are narrowed to what
+// the CSS actually uses (400/500/600/700, plus 800 headings in Inter).
+const ARABIC_SCRIPT = new Set(["ar", "bal", "ckb", "fa", "ps", "sd", "ur"]);
+const fontFamilies = ["Inter+Tight:wght@400..800", ...(ARABIC_SCRIPT.has(lang) ? ["Readex+Pro:wght@400..700"] : []), ...(NOTO[lang] ? [`${NOTO[lang]}:wght@400;600`] : [])].sort();
+const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join("&family=")}&display=swap`;
 ---
 <!doctype html>
 <html lang={htmlLang} dir={dirOf(lang)}>
@@ -148,8 +158,7 @@ const notoFont = NOTO[lang] ? `https://fonts.googleapis.com/css2?family=${NOTO[l
   <meta name="clckd" content="60e0622655c1b0e69437a8ccbceceb6e" />
   <meta name="b865b8ec38dfb7d76043f18cbe11c772ce4e7660" content="b865b8ec38dfb7d76043f18cbe11c772ce4e7660" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="icon" href="/favicon.ico" sizes="any" /><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="manifest" href="/manifest.webmanifest" />
-  {notoFont && <link rel="preconnect" href="https://fonts.googleapis.com" />}{notoFont && <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />}
-  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Readex+Pro:wght@160..700&display=swap" />{notoFont && <link rel="stylesheet" href={notoFont} />}
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link rel="stylesheet" href={fontsHref} />
   <script is:inline>try{var s=localStorage.getItem("theme");if(s==="dark"||s==="light")document.documentElement.setAttribute("data-theme",s)}catch(e){}</script>
   {slug === "" && !tail && <script type="application/ld+json" set:html={JSON.stringify([{ "@context": "https://schema.org", "@type": "Organization", name: brandName(lang), description: legalOf(lang, "about", brandName(lang))[0], url: site + "/", logo: site + "/logo.png", sameAs: [SOCIAL_LINKS.telegram, SOCIAL_LINKS.whatsapp, APP_LINKS.play, "https://www.wikidata.org/wiki/Q142381375"], contactPoint: { "@type": "ContactPoint", email: "support@radarprice.org", contactType: "customer support" } }, { "@context": "https://schema.org", "@type": "WebSite", name: brandName(lang), description: legalOf(lang, "about", brandName(lang))[0], url: site + "/" }, { "@context": "https://schema.org", "@type": "MobileApplication", name: brandName(lang), operatingSystem: "Android", applicationCategory: "FinanceApplication", url: APP_LINKS.play, downloadUrl: APP_LINKS.play, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, publisher: { "@type": "Organization", name: brandName(lang), url: site + "/" } }])} />}
   {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
