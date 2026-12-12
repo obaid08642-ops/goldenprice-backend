@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import AdSlot from "./AdSlot.astro";
+import { CLICKADU_RAILL_ZONE } from "../lib/ads";
 import PartnerCard from "./PartnerCard.astro";
 import "../i18n/load";
 import { ASSETS, CORE, KINDS, defaultUnitFor, hasFx, perUnit, type Asset } from "../data/assets";
@@ -914,9 +915,10 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
       </div>
     )}
 
-    {view === "asset" && (a.sym === "GOLD" || a.sym === "SILVER") ? <AdSlot name="feed" lang={lang} /> : <AdSlot name="mid" lang={lang} />}
+    {!CLICKADU_RAILL_ZONE && (view === "asset" && (a.sym === "GOLD" || a.sym === "SILVER") ? <AdSlot name="feed" lang={lang} /> : <AdSlot name="mid" lang={lang} />)}
     </div>
     {view !== "home" && <aside class="adrail"><AdSlot name="rail" lang={lang} /><AdSlot name="rail2" lang={lang} /></aside>}
+    {view !== "home" && <aside class="adrail2"><AdSlot name="railL" lang={lang} /></aside>}
     </div>
     {!isHome && view !== "calc" && view !== "rates" && view !== "compare" && (
       <div class="tiles">
