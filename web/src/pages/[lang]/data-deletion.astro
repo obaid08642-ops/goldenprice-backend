@@ -15,6 +15,23 @@ const alternates = [
   { hreflang: "x-default", href: `/en/data-deletion/` },
 ];
 const country = COUNTRIES.find((x) => langsFor(x)[0] === lang) ?? COUNTRIES.find((x) => langsFor(x).includes(lang)) ?? COUNTRIES.find((x) => x.code === "US")!;
+
+// Editorial batch 5: deep original piece, EN/AR (this route is en/ar only).
+// Figures computed from this page's own item/exception lists above.
+const delAr = lang === "ar";
+const delHead = delAr ? "حدود الحذف: ما يصل إليه طلبك وما لا يصل" : "The limits of deletion: what your request reaches, and what it cannot";
+const delParas: string[] = [
+  delAr
+    ? `تعدد هذه الصفحة ${d.items.length} فئات قد نحتفظ بها عنك و${d.exceptions.length} استثناءين صريحين، والفهم الصحيح لطلب الحذف يبدأ من هذا التقسيم لا من وعد عام بأن «كل شيء سيختفي». ما نحتفظ به مرتبط ببريدك أو جهازك لغرض محدد طلبته أنت — مفتاح واجهة برمجية، أو تنبيه سعر، أو رسالة تواصل — وحذفه ينهي ذلك الغرض معه: مفتاح محذوف لا يعمل، وتنبيه محذوف لا يصلك. لهذا نطلب أن يأتي الطلب من البريد نفسه المسجل لدينا؛ فمن دون إثبات الملكية يصبح الحذف نفسه بابًا لحذف بيانات غيرك أو تعطيل مفاتيحهم.`
+    : `This page lists ${d.items.length} categories we may hold about you and ${d.exceptions.length} explicit exceptions, and understanding a deletion request correctly starts from that division, not from a general promise that "everything will disappear". What we hold is tied to your email or device for a specific purpose you asked for — an API key, a price alert, a contact message — and deleting it ends that purpose with it: a deleted key stops working, a deleted alert stops reaching you. That is why the request must come from the email on file; without proof of ownership, deletion itself would become a door to deleting other people's data or disabling their keys.`,
+  delAr
+    ? `وما لا يصل إليه طلبك ثلاث طبقات يجب تمييزها. بيانات على جهازك أنت — تفضيلات اللغة والدولة ومقتنيات أداة «ذهبي» المحفوظة في متصفحك — لا نملكها أصلًا فلا نحذفها عنك؛ حذفها من متصفحك بيدك وحدك. وسجلات جهات خارجية عالجت دفعة أو عرضت إعلانًا تبقى عندها وفق سياساتها وواجباتها القانونية، ولا يملك موقع أن يأمر بحذف سجلات غيره. وإحصاءات الزيارات المجهولة مجاميع يومية بلا معرّف شخصي، فلا يوجد فيها «أنت» حتى تُحذف. طلب يفرّق بين هذه الطبقات يُنجز بسرعة؛ وطلب يطالب بحذف ما لا نملكه يدور في مراسلات لا تنتهي.`
+    : `What your request cannot reach falls into three layers worth distinguishing. Data on your own device — language and country preferences, and My Gold holdings stored in your browser — we never hold in the first place, so we cannot delete it for you; removing it from your browser is in your hands alone. Records of third parties that processed a payment or served an ad remain with them under their own policies and legal duties, and no site can order the deletion of another party's records. And anonymous visit statistics are daily totals with no personal identifier, so there is no "you" in them to delete. A request that distinguishes these layers is completed quickly; one demanding deletion of what we do not hold circles in endless correspondence.`,
+  delAr
+    ? `بعد الحذف يصلك تأكيد يسمي ما حُذف، وهذا التسمية هي جوهر الثقة هنا: لا «تم» عامة، بل قائمة تقابل الفئات أعلاه فتتحقق بنفسك. وإن عدت لاحقًا وطلبت مفتاحًا أو تنبيهًا جديدًا فذلك سجل جديد بإرادتك، لا بعث للسجل المحذوف. ولاحظ أن حذف بياناتك لا يحذف الأسعار العامة في الموقع ولا يؤثر في صفحات الدول والأصول؛ فتلك بيانات سوق منشورة للجميع، لا بيانات عنك. المصدر: قاعدة بيانات رادار الأسعار.`
+    : `After deletion you receive a confirmation naming what was deleted, and that naming is the core of trust here: not a generic "done", but a list matching the categories above so you can verify it yourself. If you later request a new key or alert, that is a new record created by your choice, not a resurrection of the deleted one. And note that deleting your data does not delete the site's public prices or affect country and asset pages; those are market data published for everyone, not data about you. Source: Radar Price database.`,
+];
+
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/data-deletion/`} alternates={alternates} title={`${d.title} – ${SITE_NAME}`} description={d.intro}>
   <main class="m" id="page">
@@ -39,6 +56,9 @@ const country = COUNTRIES.find((x) => langsFor(x)[0] === lang) ?? COUNTRIES.find
           <li>{x}</li>
         ))}
       </ul>
+      <h2>{delHead}</h2>
+      {delParas.map((p) => <p>{p}</p>)}
+      <p><a href={`/${lang}/methodology/`}>{delAr ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p>
     </section>
   </main>
 </Base>

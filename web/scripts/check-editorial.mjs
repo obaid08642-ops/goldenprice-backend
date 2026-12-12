@@ -5,7 +5,7 @@
 // pieces inside forecast/currencies/crypto, the second batch inside
 // compare/my-gold/coins/costs/partners, the third inside
 // developers/widget/status/cities/tail-list, and the fourth inside the
-// rates/calculators/compare/markets views and the single-city page, must not silently disappear in a
+// rates/calculators/compare/markets views and the single-city page, and the fifth inside the\n// single-comparison, disclaimer, cookies, contact and data-deletion pages, must not silently disappear in a
 // later template edit, and the news page must never render an empty-state
 // ("unavailable") section again. Presence checks only — copy quality stays
 // a human review matter. Usage: node scripts/check-editorial.mjs [repoRoot]
@@ -79,6 +79,16 @@ const checks = [
   ["web/src/pages/[lang]/[country]/cities/[city].astro",
     ["cityParas", "cityHead", "قاعدة بيانات رادار الأسعار", "methodology/"],
     []],
+  // Editorial batch 5 (single comparison/disclaimer/cookies/contact/deletion).
+  ["web/src/pages/[lang]/compare/[cmp].astro",
+    ["cmpOneParas", "cmpOneHead", "قاعدة بيانات رادار الأسعار", "methodology/"],
+    []],
+  ["web/src/pages/[lang]/[legal].astro",
+    ["discParas", "cookParas", "contactParas", "ed5Paras", "قاعدة بيانات رادار الأسعار", "methodology/"],
+    []],
+  ["web/src/pages/[lang]/data-deletion.astro",
+    ["delParas", "delHead", "قاعدة بيانات رادار الأسعار", "methodology/"],
+    []],
   // Tools/API surfaced in primary navigation (plan A4).
   ["web/src/layouts/Base.astro",
     ["news/", "developers/", "my-gold/"],
@@ -97,4 +107,4 @@ for (const [rel, must, mustNot] of checks) {
   }
 }
 if (failures) { console.error(`check-editorial: ${failures} failure(s)`); process.exit(1); }
-console.log("check-editorial: OK (brief, per-page analysis, how-calculated line and all four editorial batches present; no news empty state)");
+console.log("check-editorial: OK (brief, per-page analysis, how-calculated line and all five editorial batches present; no news empty state)");
