@@ -21,8 +21,11 @@ import { AD_SLOTS, adsSupported, hilltopTrialHtml, infolinksHtml } from "../lib/
 interface Props {
   lang: Lang; country: Country; slug: string; title: string; description: string;
   alternates?: { hreflang: string; href: string }[]; canonicalHost?: "main" | "world"; noindex?: boolean; jsonld?: unknown[]; path?: string; tail?: boolean; tailSlug?: string; ogImage?: string;
+  // Utility/legal-action pages (data deletion) carry no ad code at all:
+  // no slots in the template and no network injectors from the layout.
+  noAds?: boolean;
 }
-const { lang, country, slug, title, description, alternates = [], canonicalHost, noindex = false, jsonld = [], path: pathProp, tail = false, tailSlug = "", ogImage } = Astro.props;
+const { lang, country, slug, title, description, alternates = [], canonicalHost, noindex = false, jsonld = [], path: pathProp, tail = false, tailSlug = "", ogImage, noAds = false } = Astro.props;
 const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
 // Alternates point at each language's canonical host (the catalogue spans the
 // main and world subdomains); on the main build this equals site + href.
@@ -129,7 +132,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       empty: no unit can render, so pagead2 would be dead weight (and a
       third-party script) on every page for nothing. Pasting the first
       unit id lights the loader up with no further change. */}
-  {adsSupported(lang) && Object.values(AD_SLOTS).some((v) => v) && (
+  {!noAds && adsSupported(lang) && Object.values(AD_SLOTS).some((v) => v) && (
   <script is:inline>
     if (!window.Capacitor) {
       const s = document.createElement("script");
@@ -726,9 +729,9 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       <p class="apppop-msg" id="apppop-msg" hidden></p>
     </div>
   </div>
-  <Fragment set:html={infolinksHtml()} />
-  <Fragment set:html={hilltopTrialHtml("videoSlider")} />
-  <Fragment set:html={hilltopTrialHtml("inPagePush")} />
-  <Fragment set:html={hilltopTrialHtml("vast")} />
+  {!noAds && <Fragment set:html={infolinksHtml()} />}
+  {!noAds && <Fragment set:html={hilltopTrialHtml("videoSlider")} />}
+  {!noAds && <Fragment set:html={hilltopTrialHtml("inPagePush")} />}
+  {!noAds && <Fragment set:html={hilltopTrialHtml("vast")} />}
 </body>
 </html>
