@@ -192,6 +192,69 @@ if (view === "asset" && faq.length) {
 // the keyword records' mined venue facts; contract size renders only where
 // the asset's own record states the figure.
 const spec = view === "asset" ? SPECS[a.slug] : undefined;
+// Arabic spec values (terminology slice 2026-12-12): the spec labels come
+// from the dictionaries, but the venue/hours VALUES in specs.ts are English
+// strings, so Arabic asset pages showed e.g. "Interbank spot FX" and
+// "Mon-Fri 09:30-16:00 ET" inside an otherwise Arabic table. Hours are a
+// closed set (24 venue classes) and are fully arabized below; venues are
+// arabized by exact match for the generic/high-frequency strings and the
+// named exchanges with standard Arabic names, while proper-name long-tail
+// strings (contract-specific venue lists) stay as recorded. Times, days and
+// venue facts are unchanged -- only the wording is Arabic. Guard:
+// scripts/check-spec-ar.mjs (every hours key arabized; every venue used by
+// >=10 specs arabized).
+const SPEC_HOURS_AR: Record<string, string> = {
+  lme: "الاثنين–الجمعة · 01:00–19:00 بتوقيت لندن (LMEselect)",
+  cme: "الأحد–الجمعة · 18:00–17:00 بتوقيت شرق أمريكا، استراحة يومية 17:00–18:00 (CME Globex)",
+  ice: "الاثنين–الجمعة · 01:00–23:00 بتوقيت لندن",
+  mcx: "الاثنين–الجمعة · 09:00–23:30 بتوقيت الهند",
+  shfe: "الاثنين–الجمعة · 09:00–15:00 + جلسة ليلية (شنغهاي)",
+  tadawul: "الأحد–الخميس · 10:00–15:00 (الرياض)",
+  "us-eq": "الاثنين–الجمعة · 09:30–16:00 بتوقيت شرق أمريكا",
+  euronext: "الاثنين–الجمعة · 09:00–17:30 بتوقيت وسط أوروبا",
+  eurex: "الاثنين–الجمعة · 09:00–17:30 بتوقيت وسط أوروبا (Xetra)",
+  lse: "الاثنين–الجمعة · 08:00–16:30 بتوقيت لندن",
+  six: "الاثنين–الجمعة · 09:00–17:30 بتوقيت وسط أوروبا (زيورخ)",
+  jpx: "الاثنين–الجمعة · 09:00–15:00 بتوقيت اليابان",
+  hkex: "الاثنين–الجمعة · 09:30–16:00 بتوقيت هونغ كونغ",
+  krx: "الاثنين–الجمعة · 09:00–15:30 بتوقيت كوريا",
+  "india-eq": "الاثنين–الجمعة · 09:15–15:30 بتوقيت الهند",
+  b3: "الاثنين–الجمعة · 10:00–18:00 (ساو باولو)",
+  asx: "الاثنين–الجمعة · 10:00–16:00 (سيدني)",
+  tsx: "الاثنين–الجمعة · 09:30–16:00 بتوقيت شرق أمريكا",
+  egx: "الأحد–الخميس · 10:00–14:30 (القاهرة)",
+  bist: "الاثنين–الجمعة · 09:40–18:10 (إسطنبول)",
+  sse: "الاثنين–الجمعة · 09:30–15:00 (شنغهاي)",
+  crypto24: "على مدار الساعة طوال أيام الأسبوع",
+  fx24: "24 ساعة، الاثنين–الجمعة",
+  monthly: "مؤشر مرجعي يُقيَّم شهريًا",
+};
+const SPEC_VENUE_AR: Record<string, string> = {
+  "Interbank spot FX": "سوق الصرف الفوري بين البنوك",
+  "Interbank spot FX · central-bank reference rates": "سوق الصرف الفوري بين البنوك · أسعار البنوك المركزية المرجعية",
+  "Spot crypto markets": "أسواق العملات الرقمية الفورية",
+  "Spot markets aggregated": "أسعار مجمّعة من الأسواق الفورية",
+  "US market": "السوق الأمريكية",
+  "CME/CBOT or ICE": "CME/CBOT أو ICE",
+  "Saudi Exchange": "تداول السعودية",
+  "Egyptian Exchange": "البورصة المصرية",
+  "Borsa Istanbul": "بورصة إسطنبول",
+  "Euronext Paris": "يورونكست باريس",
+  "Hong Kong Exchange": "بورصة هونغ كونغ",
+  "Korea Exchange": "بورصة كوريا",
+  "National Stock Exchange of India": "البورصة الوطنية الهندية",
+  "Australian Securities Exchange": "بورصة الأوراق المالية الأسترالية",
+  "London Stock Exchange": "بورصة لندن",
+  "Frankfurt / Deutsche Börse": "فرانكفورت / بورصة ألمانيا",
+  "SIX Swiss Exchange": "بورصة SIX السويسرية",
+  "Japan Exchange": "بورصة اليابان",
+  "Shanghai Stock Exchange": "بورصة شنغهاي",
+  "Tokyo Stock Exchange": "بورصة طوكيو",
+  "Toronto Stock Exchange": "بورصة تورونتو",
+  "Nasdaq": "ناسداك",
+};
+const specVenue = spec ? (lang === "ar" ? SPEC_VENUE_AR[spec.venue] ?? spec.venue : spec.venue) : undefined;
+const specHours = spec?.hours ? (lang === "ar" ? SPEC_HOURS_AR[spec.hours] ?? VENUE_HOURS[spec.hours] : VENUE_HOURS[spec.hours]) : undefined;
 // Index conversion surface (Keyword Layer v2, F8): indices are point-quoted
 // with no catalog nativeCur — the points are denominated in the listing
 // exchange's currency (KRX → KRW, JPX → JPY, LSE → GBP, …), mapped here from
@@ -787,10 +850,10 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
 
     {view === "asset" && spec && (
       <section class="card" id="specs"><h2>{t(lang, "spec_title")}</h2><div class="tbl"><table><tbody>
-        <tr><th scope="row">{t(lang, "spec_venue")}</th><td>{spec.venue}</td></tr>
+        <tr><th scope="row">{t(lang, "spec_venue")}</th><td>{specVenue}</td></tr>
         {spec.size && <tr><th scope="row">{t(lang, "spec_size")}</th><td class="n">{spec.size[0]} {unitLabel(lang, spec.size[1])}</td></tr>}
         {spec.extraSizes?.map((xs) => <tr><th scope="row">{t(lang, "spec_size")} · {xs[0]}</th><td class="n">{xs[1]} {unitLabel(lang, xs[2])}</td></tr>)}
-        {spec.hours && VENUE_HOURS[spec.hours] && <tr><th scope="row">{t(lang, "spec_hours")}</th><td>{VENUE_HOURS[spec.hours]}</td></tr>}
+        {specHours && <tr><th scope="row">{t(lang, "spec_hours")}</th><td>{specHours}</td></tr>}
       </tbody></table></div></section>
     )}
 
