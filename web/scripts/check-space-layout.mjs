@@ -52,7 +52,8 @@ need("styles/global.css", [".homeintro:has(>#brief)",".pairintro{grid-template-c
   "grid-template-columns:302px minmax(0,900px)",
   "302px minmax(0,900px) 162px",
   ".adrail2{display:none",
-  ".withrail:has(>.adrail .adslot:not([data-ad-empty",
+  ".withrail:has(>.adrail .adslot){grid-template-columns:302px minmax(0,860px)",
+  "@media(max-width:380px)","@media(max-width:329px)",
   ".withrail table:not(.twide){width:100%}"]);
 // Owner 2026-12-12: rail ad must stay in-flow, never sticky/fixed.
 if (/\.adrail\{[^}]*position:(sticky|fixed)/.test(read("styles/global.css"))) { console.error("STICKY RAIL adrail must be static in-flow"); fail++; }

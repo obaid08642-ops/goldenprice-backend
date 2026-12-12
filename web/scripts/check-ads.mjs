@@ -156,7 +156,7 @@ for (const [label, slice] of [["adsterra", plan],
 // on scroll): per-network queues, 1200px early fill, filled-creative
 // detection with a 12s grace + MutationObserver un-hide, per-page size
 // dedupe, and frame chrome only on data-ad-filled.
-for (const marker of ['rootMargin:"1200px"', "MutationObserver", "data-ad-filled", "queues={adsterra:[],adcash:[]}", "12000", "60000", "waitAttempt", "altPick", "scrub", '"undefined"', "8000"])
+for (const marker of ['rootMargin:"600px"', "MutationObserver", "data-ad-filled", "queues={adsterra:[],adcash:[]}", "12000", "60000", "waitAttempt", "altPick", "scrub", '"undefined"', "8000"])
   if (!ads.includes(marker)) bad(`loader lost v2 behaviour ${marker}`);
 if (!css.includes('.adslot[data-ad-filled="1"]')) bad("global.css lost filled-only ad frame chrome");
 // Loader v3 contract (2026-12-12 deep defect hunt): sizes/keys are
@@ -307,6 +307,51 @@ if (adsterra && adsterra.slots.includes('"railL"')) bad("adsterra must never fil
 if (adcash && adcash.slots.includes('"railL"')) bad("adcash has no 160x600 zone; must never fill railL");
 if (hilltop && hilltop.sizes.includes("inpagepush")) bad("hilltop registry regained floating inpagepush");
 if (hilltop && hilltop.sizes.includes("videoslider")) bad("hilltop registry regained floating videoslider");
+
+// Phase 3 mobile contract (<=380px, 2026-12-12): separate
+// non-competing per-slot plans from existing keys/zones only
+// (320x50/300x250, never 160x300 in a wide frame), matching
+// assignment with immediate collapse for unplaced slots, 600px
+// approach range with above-fold early start, ~6s collapse after
+// passback, native bottom 300x250-only fallback, stable desktop
+// rail track (collapse never recenters the data column).
+const mobilePlan = ads.slice(ads.indexOf("export const MOBILE_SLOT_PLAN"),
+  ads.indexOf("/** Markup for one Adsterra slot"));
+if (!mobilePlan) bad("MOBILE_SLOT_PLAN missing");
+for (const m of mobilePlan.matchAll(/"(\d+x\d+)"/g))
+  if (!["300x250", "320x50"].includes(m[1]))
+    bad(`mobile plan size ${m[1]} not 320x50/300x250 (<=380px rule)`);
+if (mobilePlan.includes("160x300")) bad("mobile plan regained 160x300 at <=380px");
+for (const name of ["side", "side2", "afterData", "mid", "feed", "wide",
+    "listing", "rail", "rail2", "bottom"])
+  if (!new RegExp(`^  ${name}: \\[`, "m").test(mobilePlan))
+    bad(`mobile plan lost slot ${name}`);
+if (!/bottom: \[\{ net: "adsterra", size: "300x250" \}, \{ net: "adcash", size: "300x250" \}\]/.test(mobilePlan))
+  bad("bottom mobile fallback must be 300x250 only");
+if (!/railL: \[\]/.test(mobilePlan)) bad("railL mobile plan must stay empty (distinct inventory only)");
+for (const marker of ["MOBILE380", '"(max-width:380px)"', "chooseMobile",
+    "data-ad-mobile", "mobileOpts", "__rpDeadline=Date.now()+6000",
+    "attemptBudget", 'rootMargin:"600px"',
+    "getBoundingClientRect().top<window.innerHeight"])
+  if (!ads.includes(marker)) bad(`loader lost phase3 mobile behaviour ${marker}`);
+if (ads.includes('rootMargin:"1200px"'))
+  bad("loader regained 1200px approach range (fills behind fast scrollers)");
+const nativeMarkup = ads.slice(ads.indexOf('if (plan.sizes === "native")'),
+  ads.indexOf("const sizes = plan.sizes"));
+if (!nativeMarkup.includes('const pb = `300x250:'))
+  bad("native bottom fallback must be 300x250");
+if (nativeMarkup.includes("320x50") || nativeMarkup.includes("250x250"))
+  bad("native bottom fallback regained non-300x250 size");
+for (const marker of ["@media(max-width:380px)", "@media(max-width:329px)",
+    ".withrail:has(>.adrail .adslot){grid-template-columns:302px minmax(0,860px)",
+    ".withrail:has(>.adrail .adslot){grid-template-columns:302px minmax(0,900px)"])
+  if (!css.includes(marker)) bad(`global.css lost phase3/stable-rail rule ${marker}`);
+if (/\.withrail:has\(>\.adrail \.adslot:not\(\[data-ad-empty[^}]*grid-template-columns/.test(css))
+  bad("rail collapse recenters the data column again (phase 1.7)");
+if (css.includes('.adslot[data-ad-empty="1"]{display:none}'))
+  bad("filled slot can be hidden again (collapse rule lost filled exemption)");
+if (!slot.includes('setAttribute("data-ad-empty","1")'))
+  bad("AdSense slot lost no-fill collapse (blank reserve forever)");
 
 if (fail) { console.error(`check-ads: ${fail} failure(s)`); process.exit(1); }
 console.log("check-ads OK");

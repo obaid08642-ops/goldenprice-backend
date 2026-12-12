@@ -25,7 +25,7 @@ const rotated =
   <div class="adslot" data-ad-network="adsense" data-ad-slot-name={name} role="complementary" aria-label="Advertisement">
     <span class="adlabel">{adLabel(lang)}</span>
     <ins class="adsbygoogle" style="display:block" data-ad-client={ADSENSE_CLIENT} data-ad-slot={AD_SLOTS[name]} data-ad-format="auto" data-full-width-responsive="true"></ins>
-    <script is:inline>(adsbygoogle = window.adsbygoogle || []).push({});(function(d){var iv=setInterval(function(){if(d.querySelector("iframe")){d.setAttribute("data-ad-filled","1");clearInterval(iv)}},500);setTimeout(function(){clearInterval(iv)},60000)})(document.currentScript.parentElement);</script>
+    <script is:inline>(adsbygoogle = window.adsbygoogle || []).push({});(function(d){var iv=setInterval(function(){if(d.querySelector("iframe")){d.setAttribute("data-ad-filled","1");clearInterval(iv)}},500);setTimeout(function(){clearInterval(iv);if(d.getAttribute("data-ad-filled")!=="1")d.setAttribute("data-ad-empty","1")},12000)})(document.currentScript.parentElement);</script>
   </div>
 )}
 {rotated && <Fragment set:html={rotated} />}
