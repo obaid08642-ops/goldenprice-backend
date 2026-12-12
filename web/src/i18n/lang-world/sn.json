@@ -170,7 +170,7 @@
     "est_median_used": "Hwaro hwekufungidzira hwepasi rose: kuderedzwa kwegoridhe rakashandiswa kwepakati {p}%.",
     "est_size_note": "Masaizi asina premium yakatsvakwa (hafu yeaunsi, tola) anoratidza ukoshi hwekunyungudika chete.",
     "rates_title": "Mitengo yekuchinjana inopesana ne{cur}",
-    "rates_sub": "Mitengo yepakati pemusika — dzimwe nguva inogona kunonoka",
+    "rates_sub": "Marate ereferensi (pakati pekutenga nekutengesa) — dzimwe nguva anogona kunonoka",
     "rates_desc": "Mitengo mhenyu yekuchinjana yemari huru dzepasi rose inopesana ne{cur}, pamwe nechishanduro chemari.",
     "curr_title": "Mitengo yekuchinjana mhenyu — Mari dzese 166 dzinopesana neUSD",
     "curr_desc": "Mitengo yekuchinjana mhenyu yemari dzese 166 dzinopesana nedhora reAmerica, pamwe chete nechishanduro chemari.",
@@ -414,7 +414,7 @@
     "dv_scope_starter": "Simbi dzinokosha, kripto, simba nemari",
     "dv_scope_local": "Zvinhu zvese + mitengo yemuno nenyika",
     "dv_scope_all": "Zvinhu zvese",
-    "dv_plans_note": "Mitengo iUSD pamwedzi uye inogona kuchinja. Makiyi emahara anoda kubvumidzwa; makiyi anobhadharwa anoitwa mushure mekunge kubhadhara kwasimbiswa. Enterprise kana miganhu yakakwira: Credits: price=1, rates=2, chart=10, overview=25; daily = burst cap.",
+    "dv_plans_note": "Mitengo iUSD pamwedzi uye inogona kuchinja. Miganhu icredits, kwete zvikumbiro zvisina kugadzirwa: mutengo mumwe unodhura 1 credit, marate 2, chati/nhoroondo 10, pfupiso yakazara 25, zviratidzo 5 nedataset yepanzvimbo 10. Nhamba yezuva nezuva muganhu wezuva nezuva; muganhu wemwedzi ndiwo muganhu unogara. Bandwidth muganhu wefair-use pamabyte emhinduro anotumirwa chaizvo (mhinduro dzakamanikidzwa negzip). Makiyi emahara anoda kubvumirwa; makiyi anobhadharwa anotanga ega mushure mekunge kubhadhara kwasimbiswa. Makiyi anobhadharwa akabvumirwa manhanho ecredits asati atanga kushanda anochengeta kuverenga kwavo kwakare kusvika pakuvandudza kwavo kwekutanga — hapana anodzikiswa. Hapana purani inopa yega kodzero dzekushandisa kwebhizinesi kana kugovera zvakare. Kune mabhizinesi makuru kana miganhu yakakwirira:",
     "dv_app_note": "Mapurani anobhadharwa haatengeswi mukati mepurogiramu. Kuti unyore kana kuvandudza, vhura peji yevagadziri pawebhusaiti yedu — purani yako nekiyi yeAPI zvakangofanana ipapo.",
     "dv_app_btn": "Vhura webhusaiti",
     "dv_contact_us": "tibatei",
@@ -451,7 +451,7 @@
     "dv_ep_rates": "Mitengo yemari 166 inopesana neUSD",
     "dv_ep_symbols": "Chiratidzo chega chega uye kana kiyi yako ichichivhara",
     "dv_ep_usage": "Purani yako, chikamu chako nekushandisa kwanhasi",
-    "dv_headers_note": "Maheader pane yega yega mhinduro: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Kupfuura muganhu unowana HTTP 429. Ndapota chengeta mhinduro uye kumbira saiti.",
+    "dv_headers_note": "Mamusoro emhinduro yega yega: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Kana mukapfuura muganhu munowana HTTP 429. Ndapota chengetai mhinduro mucache uye mutaure saiti.",
     "dv_supported": "Zvinhu zvinotsigirwa",
     "dv_faq_title": "Mibvunzo inowanzobvunzwa",
     "dv_cat_precious": "Simbi dzinokosha (goridhe, sirivha, platinamu, palladium)",
@@ -471,7 +471,7 @@
     "dv_k_index": "maindisi",
     "dv_k_forex": "maviri emari",
     "dv_faq1_q": "API yemutengo ndeyemahara zvechokwadi here?",
-    "dv_faq1_a": "Hongu. Purani yeMahara inovhara chinhu chega chega chatinotevera — kusanganisira zvinhu zvinotengeswa zvine muswe murefu izvo maAPI mazhinji emitengo asingatore zvachose — nezvikumbiro 10,500 pamwedzi. Makiyi emahara anobvumidzwa nemaoko, kazhinji mukati mezuva, uye tinokukumbira kuti ukumbire saiti.",
+    "dv_faq1_a": "Hongu. Purani yeFree inovhara pfuma yega yega yatinotevera — kusanganisira zvinhu zvelong-tail izvo maAPI mazhinji emitengo asina zvachose — ne10,500 credits pamwedzi (1,050 credits/zuva, muganhu wezuva nezuva, 110 credits/miniti, 100 MB/mwedzi bandwidth yefair-use). Kudaidza mutengo mumwe kunodhura 1 credit, marate 2, chati 10 nepfupiso yakazara 25. Makiyi emahara anobvumirwa nemaoko, kazhinji mukati mezuva rimwe, uye tinokumbira kuti mutaure saiti.",
     "dv_faq2_q": "Data ichangoburwa zvakadii?",
     "dv_faq2_a": "Bitcoin neEthereum zvinogadziridzwa masekonzi 15 ega ega. Kugoridhe, sirivha nemamwe mari e-crypto, mapeji akavhurika anoongorora mutengo wekupedzisira masekonzi 30 ega ega. Mimwe mitengo inogadziridzwa nguva dzose misika yayo yakavhurika uye dzimwe nguva inogona kunonoka. Hapana hurongwa hunopa data re-tick-by-tick kana zera redatha rakakura rakavimbiswa. Mhinduro imwe neimwe ine nguva yekugadziridza.",
     "dv_faq3_q": "Zvinhu zvipi zvinovharwa?",
@@ -705,11 +705,11 @@
       "{site} — Zvinyorwa zvemitengo 323 — zvinhu 157 nemari 166 zvichipesana nedhora reUS — munyika 215 nemitauro 97 (49 pa radarprice.org nemamwe 48 pa world.radarprice.org), nemitengo yemuno yakasimbiswa neAPI yemahara.",
       "Mitengo inobva kudata yemusika weruzhinji. Mapeji akavhurika anoongorora mutengo wekupedzisira masekonzi 30 ega ega mumisika inokurumidza (goridhe, sirivha, simba, mari ye-crypto); mimwe mitengo dzimwe nguva inogona kunonoka. Mimwe mitengo inogadziridzwa kubva kumapeji eruzhinji kana nemaoko uye inoratidza zuva.",
       "Mafungidziro emitengo yekutengesa yemuno anowedzera mitero yakajairika, mari yekugadzira nemapremium evatengesi pamutengo wepasi rose, nezvinyorwa nezuva zvakaratidzwa. Mafungidziro, kwete mitengo chaiyo.",
-      "Tinewo zviverengero zveukoshi hwegoridhe, zakat, purofiti nemayuniti, chishanduro chemari nezviziviso zvemitengo."
+      "Tinopawo macalculator ehuwandu hwegoridhe, zakat, purofiti nemayunitsi, chinoshandura mari nemayambiro emitengo. Radar Price ibasa rakazvimirira reruzivo rwemitengo: chinangwa chayo ndechekuratidza mitengo yepasi rose mumutauro wenyu nemari yenyu, pamwe netsvakurudzo yepanzvimbo yepakutanga — izvo vatengesi, masangano nemabviro epamutemo munyika 198 vanonyatsobhadharisa, zvakabudiswa nebviro nezuva. Tinobudisa data, kwete kufanotaura sechokwadi; zvikanganiso zvakasimbiswa zvinoshumwa ku support@radarprice.org zvinogadziriswa, uye peji yenzira inotsanangura kuti nhamba yega yega inogadzirwa sei."
     ],
     "privacy": [
       "Radar Price inopiwa naRadar Price. Saiti haina maakaundi kana kupinda. Kana ukashandisa fomu rekutaura, isa chiziviso chemutengo kana kukumbira kiyi yeAPI, tinochengeta zvinhu zvaunotipa (sekero yeemail yako) chete kuti tishandise basa iroro. Sarudzo dzako dzemutauro, nyika nechitarisiko zvinochengetwa mubrowser yako.",
-      "Zviziviso, kana zvabvumidzwa, zvinopiwa neGoogle AdSense, iyo inogona kushandisa makuki kuratidza zviziviso zvinoenderana newe. Unogona kutonga izvi muzvirongwa zvezviziviso zveGoogle zvako.",
+      "Mashambadziro, kana avhurwa, anopiwa neGoogle AdSense, iyo inogona kushandisa makuki kuratidza mashambadziro akakodzera. Munogona kuzvitonga muzvigadziriso zvenyu zvemashambadziro zveGoogle. Vatengesi vechitatu, kusanganisira Google, vanoshandisa makuki kupa mashambadziro zvichibva pakushanya kwenyu kwakapfuura pasaiti ino kana dzimwe saiti, uye makuki ekushambadzira eGoogle anogonesa mashambadziro emunhu oga. Kupa mashambadziro kunogona kuunganidza kero yenyu yeIP, rudzi rwemudziyo nebrowser neURL yepeji, uye kunogona kushandisa maweb beacons kana mapixels. Munogona kuramba kushambadzira kwemunhu oga muGoogle Ads Settings (adssettings.google.com) kana pa aboutads.info. Mutemo uyu unofambiswa neRadar Price, wakapedzisira kuvandudzwa musi wa11 Zvita 2026; batai support@radarprice.org.",
       "Tinoverenga kushanya nechiverengero chedu chekutanga. Pakutarisa peji yega yega tinochengeta chete nzira yepeji, zita resaiti yakakutuma, nyika, rudzi rwechishandiso nemutauro. Chiverengero ichi hachimbochegeti kero dzeIP, makuki kana chero chinhu chinokuzivisa, uye nhamba idzi dzinoshandiswa chete pamwe chete kuvandudza saiti.",
       "Tinoshandisa Google Analytics kuti tinzwisise, pamwe chete, kuti vashanyi vanoshandisa sei saiti. Google Analytics inounganidza data yekushandisa yakadai semapeji akashanyirwa, nzvimbo inofungidzirwa, uye rudzi rwechishandiso nebrowser, uye inoisa makuki nekuda kweizvi, pasi pegwaro rekuvanzika reGoogle pachayo. MuEuropean Economic Area, United Kingdom neSwitzerland, kuchengetwa kwegoogle analytics nezviziviso kwakavharwa kubva pakutanga. Hatimboshandisi data iyi kuzivisa vashanyi mumwe nemumwe, uye unogona kuramba chero nguva neGoogle Analytics opt-out browser add-on.",
       "Meseji dzekutaura dzinorekodhawo kero yenetwork kwadzakatumirwa, kuti tigone kupindura nekudzivirira kushungurudzwa. Unogona kutikumbira kuti tibvise data rako chero nguva — ona peji yekubvisa data."
@@ -719,8 +719,8 @@
       "Kana ukaona mutengo usiri iwo, tiudze chinhu, nyika uye pawakawona ukoshi chaihwo."
     ],
     "terms": [
-      "Nekushandisa {site} unobvuma mitemo iyi. Saiti inopiwa yeruzivo rwese.",
-      "Mitengo, machati nemafungidziro zvinoratidza chete, zvinogona kunonoka kana kukanganisa, uye hazvifanirwe kushandiswa sehwaro hwega hwekutengeserana kana kutenga.",
+      "Nekushandisa {site} munobvumirana nemitemo iyi. Saiti inopiwa kuti ipe ruzivo rwese. Yakapedzisira kuvandudzwa: 11 Zvita 2026. Mapeji anogona kuva nekushambadzira kwakanyorwa nemalink evabatsiri (affiliate) akaburitswa pachena; kutenga kuburikidza nelink yeaffiliate kunogona kutipa komisheni pasina mari yekuwedzera kwamuri, uye kushambadzira hakumboshanduri mitengo kana fungidziro dzinoratidzwa.",
+      "Mitengo, machati nefungidziro zvinongova chiratidzo, zvinogona kunonoka kana kukanganisa, uye hazvifaniri kushandiswa sehwaro hwega hwekutengeserana kana kutenga. Gara muchisimbisa mutengo wekupedzisira nemutengesi musati matengeserana kana kutenga.",
       "Haubvumirwi kukopa data yakawanda kana kuitengesa zvakare. Kuti uwane otomatiki shandisa API yedu yemahara uye kumbira saiti.",
       "Tingachinja kana kumisa chero chikamu chebasa chero nguva uye hatina mutoro wekurasikirwa kunobva mukushandiswa kwaro.",
       "Basa rinopiwa naRadar Price.",
@@ -733,7 +733,7 @@
     ],
     "cookies": [
       "Tinongoshandisa kuchengetwa kwebrowser kunodiwa kuyeuka mutauro wako, nyika nechitarisiko.",
-      "Zviziviso, kana zvabvumidzwa, zvinopiwa neGoogle AdSense, iyo inogona kuisa makuki kuratidza zviziviso zvinoenderana newe. Unogona kutonga izvi muzvirongwa zvezviziviso zveGoogle zvako.",
+      "Mashambadziro, kana avhurwa, anopiwa neGoogle AdSense, iyo inogona kuisa makuki kuratidza mashambadziro akakodzera. Munogona kuzvitonga muzvigadziriso zvenyu zvemashambadziro zveGoogle. Vatengesi vechitatu, kusanganisira Google, vanoshandisa makuki kupa mashambadziro emunhu oga zvichibva pakushanya kwenyu kwakapfuura; munogona kuramba muGoogle Ads Settings (adssettings.google.com) kana pa aboutads.info.",
       "Vashanyi vari munzvimbo dzinoda mvumo vachabvunzwa makuki ezviziviso asati ashandiswa.",
       "Makuki e analytics: Google Analytics inoisa makuki (akadai se _ga) kuverenga kushanya nekuyera kuti saiti inoshandiswa sei pamwe chete. MuEuropean Economic Area, United Kingdom neSwitzerland, makuki aya anogara akavharwa kubva pakutanga."
     ],

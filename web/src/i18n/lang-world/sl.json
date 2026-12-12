@@ -170,7 +170,7 @@
     "est_median_used": "Podlaga svetovne ocene: mediana popusta za rabljeno zlato {p} %.",
     "est_size_note": "Velikosti brez raziskane premije (pol unče, tola) prikazujejo le talilno vrednost.",
     "rates_title": "Menjalni tečaji glede na {cur}",
-    "rates_sub": "Srednji tržni tečaji — včasih lahko zamujajo",
+    "rates_sub": "Referenčni tečaji (sredina nakupa in prodaje) — včasih lahko zamujajo",
     "rates_desc": "Menjalni tečaji glavnih svetovnih valut v živo glede na {cur} in pretvornik valut.",
     "curr_title": "Menjalni tečaji v živo — vseh 166 valut glede na USD",
     "curr_desc": "Menjalni tečaji v živo za vseh 166 valut glede na ameriški dolar in pretvornik valut.",
@@ -414,7 +414,7 @@
     "dv_scope_starter": "Plemenite kovine, kripto, energija in valute",
     "dv_scope_local": "Vsa sredstva + lokalne cene po državah",
     "dv_scope_all": "Vsa sredstva",
-    "dv_plans_note": "Cene so v USD na mesec in se lahko spremenijo. Brezplačni ključi potrebujejo odobritev; plačljivi ključi se aktivirajo samodejno po potrditvi plačila. Podjetniške ali višje omejitve: Credits: price=1, rates=2, chart=10, overview=25; daily = burst cap.",
+    "dv_plans_note": "Cene so v USD na mesec in se lahko spremenijo. Omejitve so credits, ne surove zahteve: ena cena stane 1 credit, tečaji 2, graf/zgodovina 10, celoten pregled 25, simboli 5 in lokalni nabor podatkov 10. Dnevna številka je dnevna omejitev; mesečna zgornja meja je trajna omejitev. Pasovna širina je zgornja meja poštene uporabe za dejansko poslane bajte odgovorov (odgovori so stisnjeni z gzip). Brezplačni ključi potrebujejo odobritev; plačljivi ključi se aktivirajo samodejno po potrditvi plačila. Plačljivi ključi, odobreni pred uveljavitvijo lestvice credits, ohranijo prejšnje štetje do prve obnovitve — nihče ni znižan. Noben paket sam po sebi ne podeljuje pravic do komercialne uporabe ali nadaljnjega razširjanja. Za podjetja ali višje omejitve:",
     "dv_app_note": "Plačljivi paketi se ne prodajajo v aplikaciji. Za naročnino ali podaljšanje odprite stran za razvijalce na našem spletnem mestu — vaš paket in ključ API sta tam popolnoma enaka.",
     "dv_app_btn": "Odprite spletno mesto",
     "dv_contact_us": "pišite nam",
@@ -451,7 +451,7 @@
     "dv_ep_rates": "166 menjalnih tečajev glede na USD",
     "dv_ep_symbols": "Vsak simbol in ali ga vaš ključ pokriva",
     "dv_ep_usage": "Vaš paket, obseg in današnja uporaba",
-    "dv_headers_note": "Glave pri vsakem odgovoru: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Nad omejitvijo prejmete HTTP 429. Prosimo, shranjujte odgovore v predpomnilnik in navedite vir.",
+    "dv_headers_note": "Glave v vsakem odgovoru: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Če presežete omejitev, prejmete HTTP 429. Prosimo, predpomnite odgovore in navedite spletno mesto.",
     "dv_supported": "Podprta sredstva",
     "dv_faq_title": "Pogosta vprašanja",
     "dv_cat_precious": "Plemenite kovine (zlato, srebro, platina, paladij)",
@@ -471,7 +471,7 @@
     "dv_k_index": "indeksi",
     "dv_k_forex": "valutni pari",
     "dv_faq1_q": "Ali je API za cene res brezplačen?",
-    "dv_faq1_a": "Da. Brezplačni paket pokriva vsako sredstvo, ki ga spremljamo — vključno z nišnimi surovinami, ki jih večina API-jev za cene sploh nima — s 10,500 zahtevami na mesec. Brezplačne ključe odobrimo ročno, običajno v enem dnevu, in prosimo vas, da navedete vir.",
+    "dv_faq1_a": "Da. Paket Free pokriva vsako sredstvo, ki ga spremljamo — vključno z blagom z dolgim repom, ki ga večina API-jev za cene sploh nima — z 10,500 credits na mesec (1,050 credits/dan, dnevna omejitev, 110 credits/minuto, 100 MB/mesec pasovne širine poštene uporabe). Klic ene cene stane 1 credit, tečaji 2, graf 10 in celoten pregled 25. Brezplačni ključi se odobrijo ročno, običajno v enem dnevu, in prosimo, da navedete spletno mesto.",
     "dv_faq2_q": "Kako sveži so podatki?",
     "dv_faq2_a": "Bitcoin in Ethereum se posodabljata vsakih 15 sekund. Za zlato, srebro in druge kriptovalute odprte strani vsakih 30 sekund preverijo najnovejšo ceno. Druge cene se redno posodabljajo, dokler so njihovi trgi odprti, in včasih lahko zamujajo. Noben načrt ne ponuja podatkov tick za tickom ali zajamčene največje starosti podatkov. Vsak odgovor vsebuje čas posodobitve.",
     "dv_faq3_q": "Katera sredstva so pokrita?",
@@ -705,11 +705,11 @@
       "{site} — 323 zapisov cen — 157 sredstev in 166 valut proti ameriškemu dolarju — v 215 državah in 97 jezikih (49 na radarprice.org in še 48 na world.radarprice.org), s preverjenimi lokalnimi cenami in brezplačnim API-jem.",
       "Cene prihajajo iz javnih tržnih podatkov. Odprte strani vsakih 30 sekund preverijo najnovejšo ceno na hitrih trgih (zlato, srebro, energija, kriptovalute); druge cene včasih lahko zamujajo. Nekatere cene se posodabljajo z javnih strani ali ročno in pokažejo datum.",
       "Lokalne maloprodajne ocene svetovni ceni dodajo običajne davke, stroške izdelave in premije trgovcev, s prikazanimi viri in datumom. To so ocene, ne ponudbe.",
-      "Ponujamo tudi kalkulatorje za vrednost zlata, zakat, dobiček in enote, pretvornik valut in opozorila o cenah."
+      "Ponujamo tudi kalkulatorje za vrednost zlata, zakat, dobiček in enote, pretvornik valut in opozorila o cenah. Radar Price je neodvisna storitev za informacije o cenah: njen namen je prikazovati svetovne cene v vašem jeziku in valuti skupaj z izvirnimi lokalnimi raziskavami — koliko trgovci, združenja in uradni viri v 198 državah dejansko zaračunavajo, objavljeno z virom in datumom. Objavljamo podatke, ne napovedi kot dejstev; potrjene napake, prijavljene na support@radarprice.org, popravimo, stran z metodologijo pa pojasnjuje, kako nastane vsaka številka."
     ],
     "privacy": [
       "Radar Price zagotavlja Radar Price. Spletno mesto nima računov ali prijav. Če uporabite kontaktni obrazec, nastavite opozorilo o ceni ali zahtevate ključ API, shranimo podatke, ki nam jih posredujete (na primer vaš e-poštni naslov), le za delovanje te funkcije. Vaše izbire jezika, države in teme so shranjene v vašem brskalniku.",
-      "Oglase, kadar so omogočeni, prikazuje Google AdSense, ki lahko uporablja piškotke za prikaz ustreznih oglasov. To lahko upravljate v svojih Googlovih nastavitvah oglasov.",
+      "Oglase, ko so omogočeni, prikazuje Google AdSense, ki lahko uporablja piškotke za prikaz ustreznih oglasov. To lahko upravljate v svojih nastavitvah oglasov Google. Tretji ponudniki, vključno z Googlom, uporabljajo piškotke za prikaz oglasov na podlagi vaših prejšnjih obiskov tega ali drugih spletnih mest, Googlovi oglaševalski piškotki pa omogočajo prilagojene oglase. Prikaz oglasov lahko zbira vaš naslov IP, vrsto naprave in brskalnika ter URL strani in lahko uporablja spletne svetilnike ali piksle. Prilagojenemu oglaševanju se lahko izognete v Google Ads Settings (adssettings.google.com) ali na aboutads.info. To politiko upravlja Radar Price, nazadnje posodobljena 11. decembra 2026; obrnite se na support@radarprice.org.",
       "Obiske štejemo z lastnim števcem prve osebe. Za vsak ogled strani shranimo le pot strani, ime napotitvenega spletnega mesta, državo, vrsto naprave in jezik. Ta števec nikoli ne shranjuje naslovov IP, piškotkov ali česar koli, kar bi vas identificiralo, in ta statistika se uporablja le v agregatu za izboljšanje spletnega mesta.",
       "Google Analytics uporabljamo, da v agregatu razumemo, kako obiskovalci uporabljajo spletno mesto. Google Analytics zbira podatke o uporabi, kot so obiskane strani, približna lokacija ter vrsta naprave in brskalnika, in v ta namen nastavi piškotke po Googlovi lastni politiki zasebnosti. V Evropskem gospodarskem prostoru, Združenem kraljestvu in Švici sta shranjevanje za analitiko in oglaševanje privzeto onemogočena. Teh podatkov nikoli ne uporabljamo za prepoznavanje posameznih obiskovalcev, odjavo pa lahko kadar koli izvedete z dodatkom za brskalnik za odjavo od Google Analytics.",
       "Kontaktna sporočila zabeležijo tudi omrežni naslov, s katerega so bila poslana, da lahko odgovorimo in preprečimo zlorabe. Kadar koli lahko zahtevate izbris svojih podatkov — glejte stran za izbris podatkov."
@@ -719,8 +719,8 @@
       "Če opazite napačno ceno, nam sporočite sredstvo, državo in kje ste videli pravilno vrednost."
     ],
     "terms": [
-      "Z uporabo {site} se strinjate s temi pogoji. Spletno mesto je namenjeno splošnim informacijam.",
-      "Cene, grafikoni in ocene so okvirni, lahko zamujajo ali so napačni in ne smejo biti edina podlaga za trgovanje ali nakup.",
+      "Z uporabo {site} se strinjate s temi pogoji. Spletno mesto je namenjeno splošnim informacijam. Nazadnje posodobljeno: 11. december 2026. Strani lahko vsebujejo označeno oglaševanje in razkrite partnerske (affiliate) povezave; nakup prek affiliate povezave nam lahko prinese provizijo brez dodatnih stroškov za vas, oglaševanje pa nikoli ne spremeni prikazanih cen ali ocen.",
+      "Cene, grafi in ocene so okvirni, lahko zamujajo ali so napačni in se ne smejo uporabljati kot edina podlaga za posel ali nakup. Pred poslom ali nakupom vedno potrdite končno ceno pri prodajalcu.",
       "Podatkov ne smete kopirati v velikem obsegu ali jih preprodajati. Za samodejni dostop uporabite naš brezplačni API in navedite vir.",
       "Kateri koli del storitve lahko kadar koli spremenimo ali ukinemo in nismo odgovorni za izgube zaradi njene uporabe.",
       "Storitev zagotavlja Radar Price.",
@@ -733,7 +733,7 @@
     ],
     "cookies": [
       "Uporabljamo le shranjevanje v brskalniku, potrebno za zapomnitev vašega jezika, države in teme.",
-      "Oglase, kadar so omogočeni, prikazuje Google AdSense, ki lahko nastavi piškotke za prikaz ustreznih oglasov. To lahko upravljate v svojih Googlovih nastavitvah oglasov.",
+      "Oglase, ko so omogočeni, prikazuje Google AdSense, ki lahko nastavi piškotke za prikaz ustreznih oglasov. To lahko upravljate v svojih nastavitvah oglasov Google. Tretji ponudniki, vključno z Googlom, uporabljajo piškotke za prikaz prilagojenih oglasov na podlagi vaših prejšnjih obiskov; izognete se lahko v Google Ads Settings (adssettings.google.com) ali na aboutads.info.",
       "Obiskovalci v regijah, kjer je potrebno soglasje, bodo vprašani, preden se uporabijo oglaševalski piškotki.",
       "Analitični piškotki: Google Analytics nastavi piškotke (kot je _ga) za štetje obiskov in merjenje uporabe spletnega mesta v agregatu. V Evropskem gospodarskem prostoru, Združenem kraljestvu in Švici ti piškotki privzeto ostanejo onemogočeni."
     ],

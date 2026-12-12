@@ -99,7 +99,7 @@
     "used_note": "Imitako yakoreshejwe isanzwe igurwa iri munsi y'igiciro gishya. Ibi ni ibigereranyo bisanzwe.",
     "used_col": "Ibyo amaduka akwishyura, kuri garama imwe",
     "rates_title": "Ibipimo by'ivunjisha ugereranije na {cur}",
-    "rates_sub": "Ibipimo byo hagati y'isoko — rimwe na rimwe bishobora gutinda",
+    "rates_sub": "Ibipimo byerekeza (hagati yo kugura no kugurisha) — bishobora gutinda rimwe na rimwe",
     "rates_desc": "Ibipimo by'ivunjisha bizima by'amafaranga akomeye y'isi ugereranije na {cur}, hamwe n'ihinduza ry'amafaranga.",
     "curr_title": "Ibipimo by'ivunjisha bizima — Amafaranga 166 yose ugereranije na USD",
     "curr_desc": "Ibipimo by'ivunjisha bizima by'amafaranga 166 yose ugereranije na dolari ya Amerika, hamwe n'ihinduza ry'amafaranga.",
@@ -414,7 +414,7 @@
     "dv_scope_starter": "Ibyuma by'agaciro kanini, kripto, ingufu n'amafaranga",
     "dv_scope_local": "Ibicuruzwa byose + ibiciro by'iwacu hakurikijwe igihugu",
     "dv_scope_all": "Ibicuruzwa byose",
-    "dv_plans_note": "Ibiciro ni amadolari y'Amerika ku kwezi kandi bishobora guhinduka. Urufunguzo rw'ubuntu rusaba kwemerwa; urufunguzo rwishyuwe rukora ako kanya nyuma yo kwemeza ubwishyu. Gahunda y'ikigo cyangwa imipaka irenze: Credits: price=1, rates=2, chart=10, overview=25; daily = burst cap.",
+    "dv_plans_note": "Ibiciro ni USD ku kwezi kandi bishobora guhinduka. Imipaka ni credits, atari ibisabwa bisanzwe: igiciro kimwe gihenda 1 credit, ibipimo 2, igishushanyo/amateka 10, incamake yuzuye 25, ibimenyetso 5 n'urutonde rw'amakuru y'imbere 10. Umubare wa buri munsi ni umupaka wa buri munsi; umupaka w'ukwezi ni umupaka urambye. Bandwidth ni umupaka w'ikoreshwa ryiza ku ma-byte y'ibisubizo byoherejwe mu by'ukuri (ibisubizo ni gzip-compressed). Impfunguzo z'ubuntu zisaba kwemerwa; impfunguzo zishyuwe zikora byikora nyuma yo kwemeza kwishyura. Impfunguzo zishyuwe zemerewe mbere y'uko urwego rwa credits rutangira gukora zibika kubara kwazo kwabanje kugeza ku kuvugurura kwazo kwa mbere — nta muntu umanurwa. Nta gahunda yonyine itanga uburenganzira bw'ikoreshwa ry'ubucuruzi cyangwa kongera gukwirakwiza. Imipaka y'ikigo cyangwa iruta:",
     "dv_app_note": "Gahunda zishyurwa ntizigurishwa muri porogaramu. Kwiyandikisha cyangwa kongera, fungura urupapuro rw'abateza imbere ku rubuga rwacu — gahunda yawe n'urufunguzo rwa API yawe ni bimwe neza aho.",
     "dv_app_btn": "Fungura urubuga",
     "dv_contact_us": "tuvugishe",
@@ -451,7 +451,7 @@
     "dv_ep_rates": "Ibipimo by'amafaranga 166 ugereranije n'idolari ry'Amerika",
     "dv_ep_symbols": "Buri kimenyetso niba urufunguzo rwawe rukigira",
     "dv_ep_usage": "Gahunda yawe, urwego rwawe n'ikoreshwa ry'uyu munsi",
-    "dv_headers_note": "Imitwe kuri buri gisubizo: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Kurenza umupaka ubona HTTP 429. Nyamuneka bika ibisubizo mu bubiko bw'agateganyo kandi utange inkomoko y'urubuga.",
+    "dv_headers_note": "Headers kuri buri gisubizo: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Hejuru y'umupaka ubona HTTP 429. Nyamuneka bika ibisubizo muri cache kandi uhe urubuga icyubahiro.",
     "dv_supported": "Ibicuruzwa byemewe",
     "dv_faq_title": "Ibibazo bikunze kubazwa",
     "dv_cat_precious": "Ibyuma by'agaciro kanini (zahabu, ifeza, platine, paladiyumu)",
@@ -471,7 +471,7 @@
     "dv_k_index": "ibipimo",
     "dv_k_forex": "amafaranga abiri",
     "dv_faq1_q": "API y'ibiciro ni ubuntu koko?",
-    "dv_faq1_a": "Yego. Gahunda y'Ubuntu ikubiyemo buri gicuruzwa dukurikira — harimo ibicuruzwa bidasanzwe API nyinshi z'ibiciro zitagira na rimwe — hamwe n'ibisabwa 10,500 ku kwezi. Urufunguzo rw'ubuntu rwemerwa n'intoki, akenshi mu munsi umwe, kandi turagusaba gutanga inkomoko y'urubuga.",
+    "dv_faq1_a": "Yego. Gahunda y'ubuntu ikubiyemo buri mutungo dukurikirana — harimo ibicuruzwa by'umurizo muremure API nyinshi z'ibiciro zitwara na gato — hamwe na 10,500 credits ku kwezi (1,050 credits/day, umupaka wa buri munsi, 110 credits/minute, 100 MB/month bandwidth y'ikoreshwa ryiza). Guhamagara igiciro kimwe bihenda 1 credit, ibipimo 2, igishushanyo 10 n'incamake yuzuye 25. Impfunguzo z'ubuntu zemerwa n'intoki, akenshi mu munsi umwe, kandi tugusaba guha urubuga icyubahiro.",
     "dv_faq2_q": "Amakuru ni mashya angahe?",
     "dv_faq2_a": "Bitcoin na Ethereum bivugururwa buri masegonda 15. Ku zahabu, ifeza n'andi mafaranga ya crypto, impapuro zifunguye zisuzuma igiciro giheruka buri masegonda 30. Ibindi biciro bivugururwa buri gihe amasoko yabyo afunguye kandi rimwe na rimwe bishobora gutinda. Nta gahunda itanga amakuru tick-by-tick cyangwa imyaka y'amakuru ntarengwa yizewe. Igisubizo cyose gifite igihe cy'ivugurura.",
     "dv_faq3_q": "Ni ibihe bicuruzwa bikubiyemo?",
@@ -705,12 +705,12 @@
       "{site} — Inyandiko z'ibiciro 323 — umutungo 157 n'amafaranga 166 ugereranyije n'idolari ry'Amerika — mu bihugu 215 no mu ndimi 97 (49 kuri radarprice.org na 48 zindi kuri world.radarprice.org), hamwe n'ibiciro byo mu gihugu byemejwe na API y'ubuntu.",
       "Ibiciro bituruka ku makuru y'isoko rusange. Impapuro zifunguye zisuzuma igiciro giheruka buri masegonda 30 ku masoko yihuta (zahabu, ifeza, ingufu, amafaranga ya crypto); ibindi biciro rimwe na rimwe bishobora gutinda. Ibiciro bimwe bivugururwa biva ku mpapuro rusange cyangwa n'intoki bikerekana itariki.",
       "Ibigereranyo by'ibiciro byo kugurisha iwacu byongeraho imisoro isanzwe, imirimo n'inyongera z'abacuruzi ku giciro cy'isi, hamwe n'inkomoko n'itariki byerekanwa. Ni ibigereranyo, si ibiciro byemejwe.",
-      "Dutanga kandi ibibara by'agaciro ka zahabu, zakat, inyungu n'ibipimo, ihinduza ry'amafaranga n'imenyesha ry'ibiciro."
+      "Dutanga kandi ibibara by'agaciro k'izahabu, zakat, inyungu n'ibipimo, ihindurwaho ry'ifaranga n'impuruza z'ibiciro. Radar Price ni serivisi yigenga y'amakuru y'ibiciro: intego yayo ni ukugaragaza ibiciro by'isi mu rurimi rwawe n'ifaranga ryawe, hamwe n'ubushakashatsi bw'imbere bw'umwimerere — ibyo abacuruzi, amashyirahamwe n'inkomoko zemewe mu bihugu 198 bishyuza mu by'ukuri, byatangajwe hamwe n'inkomoko n'itariki. Dutangaza amakuru, atari ibiteganijwe nk'ukuri; amakosa yemejwe yatanzwe kuri support@radarprice.org arakosorwa, kandi urupapuro rw'uburyo rusobanura uko buri mubare ukorwa."
     ],
     "privacy": [
-      "Ntidusaba konti cyangwa amakuru bwite. Tubika gusa ururimi, igihugu n'insanganyamatsiko wahisemo muri mushakisha wawe.",
-      "Amatangazo, iyo akora, atangwa na Google AdSense, ishobora gukoresha cookies mu kwerekana amatagazo ajyanye nawe. Ushobora kuyagenzura mu igenamiterere ry'amatangazo ya Google yawe.",
-      "Imibare itagaragaza nyirabayazana y'amasura ishobora gukusanywa mu kunoza urubuga.",
+      "Radar Price itangwa na Radar Price. Urubuga nta konti cyangwa kwinjira rufite. Niba ukoresha ifishi y'itumanaho, ushyiraho impuruza y'igiciro cyangwa usaba urufunguzo rwa API, tubika amakuru uduha (nk'aderesi ya imeri yawe) gusa kugira ngo iyo mikorere ikore. Amahitamo yawe y'ururimi, igihugu n'insanganyamatsiko bibikwa muri mushakisha wawe.",
+      "Amatangazo, iyo akora, atangwa na Google AdSense, ishobora gukoresha cookies kugaragaza amatangazo ajyanye. Ushobora kubigenzura mu igenamiterere ry'amatangazo ya Google. Abacuruzi b'abandi, harimo Google, bakoresha cookies gutanga amatangazo ashingiye ku gusura kwawe kwabanje kuri uru rubuga cyangwa izindi mbuga, kandi cookies z'amatangazo za Google zishoboza amatangazo yihariye. Gutanga amatangazo bishobora gukusanya aderesi ya IP yawe, ubwoko bw'igikoresho na mushakisha na URL y'urupapuro, kandi bishobora gukoresha web beacons cyangwa pixels. Ushobora kuva mu matangazo yihariye muri Google Ads Settings (adssettings.google.com) cyangwa kuri aboutads.info. Iyi politiki ikorwa na Radar Price, yavuguruwe bwa nyuma 11 December 2026; itumanaho support@radarprice.org.",
+      "Tubara gusura dukoresheje umubare wacu w'uruhande rwa mbere. Kuri buri kureba urupapuro tubika gusa inzira y'urupapuro, izina ry'urubuga rwerekeje, igihugu, ubwoko bw'igikoresho n'ururimi. Uyu mubare ntabwo ubika aderesi za IP, cookies cyangwa ikintu icyo ari cyo cyose kikumenya, kandi izo mibare zikoreshwa gusa mu rusange kunoza urubuga.",
       "Dukoresha Google Analytics kugira ngo twumve, muri rusange, uko abasura bakoresha urubuga. Google Analytics ikusanya amakuru y'ikoreshwa nk'amapaji yasuwe, ahantu hagereranya, n'ubwoko bw'igikoresho na mushakisha, kandi igashyiraho cookies kubw'iyi ntego, hakurikijwe politiki y'ibanga ya Google ubwayo. Mu Karere k'Ekonomiya y'Uburayi, mu Bwongereza no mu Busuwisi, ububiko bw'isesengura n'ubw'amamaza buzimye byemewe ku ikubitiro. Ntitwigeze dukoresha aya makuru kugira ngo tumenye abasura ku giti cyabo, kandi ushobora guhagarika igihe icyo aricyo cyose ukoresheje inyongera ya mushakisha ya Google Analytics opt-out.",
       "Ubutumwa bwo kuvugana bunandika aderesi y'urusobe bwaturutseho, kugira ngo tubashe gusubiza no kwirinda ikoreshwa nabi. Ushobora gusaba ko dusiba amakuru yawe igihe icyo aricyo cyose — reba urupapuro rwo gusiba amakuru."
     ],
@@ -719,8 +719,8 @@
       "Niba ubonye igiciro kitari cyo, tubwire igicuruzwa, igihugu n'aho wabonye agaciro nyako."
     ],
     "terms": [
-      "Ukoresha {site} wemera aya mabwiriza. Urubuga rutangwa ku makuru rusange.",
-      "Ibiciro, ibishushanyo n'ibigereranyo ni ibigereranyo, bishobora gutinda cyangwa kuba bitari byo, kandi ntibigomba gukoreshwa nk'ishingiro ryonyine ry'ubucuruzi cyangwa igura.",
+      "Mu gukoresha {site} wemera aya mabwiriza. Urubuga rutangwa ku makuru rusange. Ivugurura rya nyuma: 11 December 2026. Impapuro zishobora gutwara amatangazo yanditseho n'amahuza y'abafatanyabikorwa yatangajwe (affiliate); kugura binyuze mu ihuza rya affiliate bishobora kuduhesha komisiyo nta kiguzi cyiyongera kuri wowe, kandi amatangazo ntabwo ahindura ibiciro cyangwa ibigereranyo byagaragajwe.",
+      "Ibiciro, ibishushanyo n'ibigereranyo ni ibimenyetso, bishobora gutinda cyangwa bikaba bitari byo, kandi ntibigomba gukoreshwa nk'ishingiro ryonyine ry'ubucuruzi cyangwa kugura. Buri gihe emeza igiciro cya nyuma n'umucuruzi mbere y'ubucuruzi cyangwa kugura.",
       "Ntushobora gukoporora amakuru ari menshi cyangwa kuyagurisha. Ku buryo bwikora koresha API yacu y'ubuntu kandi utange inkomoko y'urubuga.",
       "Dushobora guhindura cyangwa guhagarika igice icyo ari cyo cyose cya serivisi igihe icyo ari cyo cyose kandi ntitwishingira ibura ryavuye mu kuyikoresha.",
       "Serivisi itangwa na Radar Price.",
@@ -733,7 +733,7 @@
     ],
     "cookies": [
       "Dukoresha gusa ububiko bwa mushakisha bukenewe mu kwibuka ururimi, igihugu n'insanganyamatsiko byawe.",
-      "Amatangazo, iyo akora, atangwa na Google AdSense, ishobora gushyiraho cookies mu kwerekana amatagazo ajyanye nawe. Ushobora kuyagenzura mu igenamiterere ry'amatangazo ya Google yawe.",
+      "Amatangazo, iyo akora, atangwa na Google AdSense, ishobora gushyiraho cookies kugaragaza amatangazo ajyanye. Ushobora kubigenzura mu igenamiterere ry'amatangazo ya Google. Abacuruzi b'abandi, harimo Google, bakoresha cookies gutanga amatangazo yihariye ashingiye ku gusura kwawe kwabanje; ushobora kuva muri Google Ads Settings (adssettings.google.com) cyangwa kuri aboutads.info.",
       "Abasura bo mu turere dusaba uruhushya bazabibazwa mbere y'uko cookies z'amatangazo zikoreshwa.",
       "Cookies z'isesengura: Google Analytics ishyiraho cookies (nka _ga) kugira ngo ibarure amasura no gupima uko urubuga rukoreshwa muri rusange. Mu Karere k'Ekonomiya y'Uburayi, mu Bwongereza no mu Busuwisi, izi cookies ziguma zizimye ku ikubitiro."
     ],

@@ -823,7 +823,7 @@
     "dev_request": "Obter uma chave de API gratuita",
     "dv_free_approval": "(gratuito, precisa de aprovação)",
     "uses_title": "Para que é usado",
-    "rates_sub": "Taxas médias de mercado — podem estar atrasados por vezes",
+    "rates_sub": "Taxas de referência (ponto médio de compra e venda) — podem estar atrasadas por vezes",
     "coin_fine": "Pureza",
     "fc_h_h22026": "Segundo semestre de 2026",
     "fc_ath": "Máximo histórico",
@@ -904,7 +904,7 @@
     "fc_published": "Publicado",
     "cat_crypto": "Cripto",
     "contact_msg": "Mensagem",
-    "dv_plans_note": "Os preços são em USD por mês e podem mudar. As chaves gratuitas precisam de aprovação; as chaves pagas são ativadas automaticamente após a confirmação do pagamento. Para Enterprise ou limites superiores: Créditos: preço=1, taxas=2, gráfico/histórico=10, vista completa=25, símbolos=5, dados locais=10; o valor diário é um limite diário.",
+    "dv_plans_note": "Os preços são em USD por mês e podem mudar. Os limites são credits, não raw requests: um preço custa 1 credit, taxas 2, gráfico/histórico 10, a visão geral completa 25, símbolos 5 e um conjunto de dados local 10. O valor diário é um limite diário; o máximo mensal é o limite sustentado. A largura de banda é um limite fair-use sobre os bytes de resposta realmente enviados (as respostas são gzip-compressed). As chaves gratuitas precisam de aprovação; as chaves pagas ativam-se automaticamente após a confirmação do pagamento. As chaves pagas aprovadas antes de a credit ladder entrar em vigor mantêm a contagem anterior até à primeira renovação — ninguém é rebaixado. Nenhum plano, por si só, concede direitos de uso comercial ou redistribuição. Para Enterprise ou limites mais altos:",
     "dv_app_note": "Os planos pagos não são vendidos na aplicação. Para subscrever ou renovar, abra a página dos desenvolvedores no nosso site — o seu plano e a sua chave API são exatamente os mesmos lá.",
     "dv_app_btn": "Abrir o site",
     "dv_continue": "Continuar para o pagamento",
@@ -1125,9 +1125,9 @@
     "dv_paywith": "Pagar com",
     "cmp_ratio": "Razão (primeiro dividido pelo segundo)",
     "conv_from": "De",
-    "dv_headers_note": "Cabeçalhos em todas as respostas: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Acima do limite, recebe HTTP 429. Guarde as respostas em cache e credite o sítio.",
+    "dv_headers_note": "Headers em cada resposta: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Acima de um limite, recebe HTTP 429. Por favor, faça cache das respostas e credite o site.",
     "dv_k_agri": "agricultura",
-    "dv_faq1_a": "Sim. O plano Free abrange todos os ativos que acompanhamos — incluindo matérias-primas de nicho que a maioria das API de preços nem sequer disponibiliza — com 10.500 créditos por mês. As chaves gratuitas são aprovadas manualmente, normalmente no prazo de um dia, e pedimos que credite o sítio.",
+    "dv_faq1_a": "Sim. O plano Free cobre cada asset que acompanhamos — incluindo mercadorias long-tail que a maioria das APIs de preços nem sequer tem — com 10,500 credits por mês (1,050 credits/day, limite diário, 110 credits/minute, 100 MB/month de largura de banda fair-use). Uma chamada de um preço custa 1 credit, taxas 2, gráfico 10 e a visão geral completa 25. As chaves gratuitas são aprovadas manualmente, normalmente dentro de um dia, e pedimos que credite o site.",
     "zakat_nisab_silver": "Nisab da prata (595 gramas)",
     "u_m3": "metro cúbico",
     "dv_faq5_q": "Posso obter preços de lojas locais em vez de apenas preços mundiais?",
@@ -1386,7 +1386,7 @@
     ],
     "cookies": [
       "Usamos apenas o armazenamento do navegador necessário para lembrar seu idioma, país e tema.",
-      "Os anúncios, quando ativos, são exibidos pelo Google AdSense, que pode definir cookies para mostrar anúncios relevantes. Você pode gerenciar isso nas configurações de anúncios do Google.",
+      "Os anúncios, quando ativados, são servidos pelo Google AdSense, que pode definir cookies para mostrar anúncios relevantes. Pode gerir isto nas suas definições de anúncios do Google. Fornecedores terceiros, incluindo a Google, usam cookies para servir anúncios personalizados com base nas suas visitas anteriores; pode optar por sair nas Google Ads Settings (adssettings.google.com) ou em aboutads.info.",
       "Visitantes de regiões que exigem consentimento serão consultados antes do uso de cookies de publicidade.",
       "Cookies de análise: o Google Analytics define cookies (como _ga) para contar visitas e medir como o site é usado de forma agregada. No Espaço Econômico Europeu, no Reino Unido e na Suíça, esses cookies permanecem desativados por padrão."
     ],
@@ -1397,8 +1397,8 @@
       "Cite o site quando exibir nossos preços."
     ],
     "terms": [
-      "Ao usar o {site}, você concorda com estes termos. O site é oferecido para informação geral.",
-      "Preços, gráficos e estimativas são indicativos, podem estar atrasados ou errados e não devem ser usados como única base para uma negociação ou compra.",
+      "Ao usar {site}, concorda com estes termos. O site é fornecido para informação geral. Última atualização: 11 de dezembro de 2026. As páginas podem conter publicidade identificada e links de parceiros divulgados (affiliate); uma compra através de um link affiliate pode render-nos uma comissão sem custo adicional para si, e a publicidade nunca altera os preços ou estimativas mostrados.",
+      "Preços, gráficos e estimativas são indicativos, podem estar atrasados ou errados e não devem ser usados como única base para uma negociação ou compra. Confirme sempre o preço final com o vendedor antes de negociar ou comprar.",
       "Você não pode copiar os dados em massa nem revendê-los. Para acesso automatizado, use nossa API gratuita e cite o site.",
       "Podemos alterar ou interromper qualquer parte do serviço a qualquer momento e não nos responsabilizamos por perdas decorrentes do seu uso.",
       "O serviço é fornecido por Radar Price.",
@@ -1408,7 +1408,7 @@
       "{site} — 323 registos de preços — 157 ativos mais 166 moedas face ao dólar americano — em 215 países e 97 idiomas (49 em radarprice.org e mais 48 em world.radarprice.org), com preços locais verificados e uma API gratuita.",
       "Os preços vêm de dados públicos do mercado. As páginas abertas verificam o preço mais recente a cada 30 segundos nos mercados rápidos (ouro, prata, energia, criptomoedas); outros preços podem estar atrasados por vezes. Alguns preços são atualizados a partir de páginas públicas ou manualmente e mostram a sua data.",
       "As estimativas de varejo local acrescentam ao preço global os impostos, a mão de obra e os ágios típicos dos revendedores. São estimativas, não cotações.",
-      "Também oferecemos calculadoras de valor do ouro, zakat, lucro e unidades, um conversor de moedas e alertas de preço."
+      "Também oferecemos calculadoras de valor do ouro, zakat, lucro e unidades, um conversor de moedas e alertas de preços. A Radar Price é um serviço independente de informações de preços: o seu objetivo é mostrar preços mundiais no seu idioma e na sua moeda, juntamente com pesquisa local original — quanto cobram realmente comerciantes, associações e fontes oficiais em 198 países, publicado com fonte e data. Publicamos dados, não previsões como factos; erros confirmados comunicados para support@radarprice.org são corrigidos, e a página de metodologia explica como cada número é produzido."
     ],
     "disclaimer": [
       "O {site} não é corretora, banco nem consultor financeiro e não oferece recomendação de investimento.",
@@ -1417,7 +1417,7 @@
     ],
     "privacy": [
       "Radar Price é fornecido por Radar Price. O site não tem contas nem inícios de sessão. Se você usar o formulário de contato, definir um alerta de preço ou solicitar uma chave API, guardamos os dados que você nos fornece (como seu endereço de e-mail) apenas para operar esse recurso. Sua escolha de idioma, país e tema é guardada no seu navegador.",
-      "Anúncios, quando ativados, são exibidos pelo Google AdSense, que pode usar cookies para mostrar anúncios relevantes. Você pode gerenciar isso nas configurações de anúncios do Google.",
+      "Os anúncios, quando ativados, são servidos pelo Google AdSense, que pode usar cookies para mostrar anúncios relevantes. Pode gerir isto nas suas definições de anúncios do Google. Fornecedores terceiros, incluindo a Google, usam cookies para servir anúncios com base nas suas visitas anteriores a este site ou a outros sites, e os cookies de publicidade da Google permitem anúncios personalizados. A exibição de anúncios pode recolher o seu endereço IP, tipo de dispositivo e navegador e o URL da página, e pode usar web beacons ou pixels. Pode optar por não receber publicidade personalizada nas Google Ads Settings (adssettings.google.com) ou em aboutads.info. Esta política é operada pela Radar Price, última atualização em 11 de dezembro de 2026; contacto support@radarprice.org.",
       "Contamos as visitas com o nosso próprio contador. Em cada visualização de página guardamos apenas o caminho da página, o nome do site de onde veio, o país, o tipo de dispositivo e o idioma. Este contador nunca guarda endereços IP, cookies ou qualquer coisa que o identifique, e estas estatísticas são usadas apenas de forma agregada para melhorar o site.",
       "Usamos o Google Analytics para entender, de forma agregada, como os visitantes usam o site. O Google Analytics coleta dados de uso, como as páginas visitadas, a localização aproximada e o tipo de dispositivo e navegador, e define cookies para essa finalidade, de acordo com a própria política de privacidade do Google. No Espaço Econômico Europeu, no Reino Unido e na Suíça, o armazenamento de análise e de publicidade está desativado por padrão. Nunca usamos esses dados para identificar visitantes individuais, e você pode optar por desativá-lo a qualquer momento com o complemento do navegador para desativação do Google Analytics.",
       "As mensagens de contato também registram o endereço de rede de onde foram enviadas, para que possamos responder e evitar abusos. Você pode nos pedir para excluir seus dados a qualquer momento — consulte a página de exclusão de dados."

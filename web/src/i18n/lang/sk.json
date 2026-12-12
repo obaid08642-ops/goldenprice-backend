@@ -170,7 +170,7 @@
     "est_median_used": "Globálny základ odhadu: medián zľavy za použité zlato {p} %.",
     "est_size_note": "Veľkosti bez preskúmanej prirážky (pol unce, tola) zobrazujú len hodnotu tavenia.",
     "rates_title": "Výmenné kurzy voči {cur}",
-    "rates_sub": "Stredné trhové kurzy — niekedy môžu byť oneskorené",
+    "rates_sub": "Referenčné kurzy (stred medzi nákupom a predajom) — niekedy môžu byť oneskorené",
     "rates_desc": "Kurzy hlavných svetových mien voči {cur} v reálnom čase, spolu s prevodníkom mien.",
     "curr_title": "Výmenné kurzy v reálnom čase — všetkých 166 mien voči americkému doláru",
     "curr_desc": "Kurzy všetkých 166 mien voči americkému doláru v reálnom čase, spolu s prevodníkom mien.",
@@ -422,7 +422,7 @@
     "dv_ep_symbols": "Každý symbol a informácia, či ho váš kľúč pokrýva",
     "dv_ep_usage": "Váš plán, rozsah a dnešné využitie",
     "dv_everything": "Všetko",
-    "dv_faq1_a": "Áno. Plán Free pokrýva každé aktívum, ktoré sledujeme — vrátane okrajových komodít, ktoré väčšina cenových API vôbec neponúka — so 10,500 požiadavkami mesačne. Bezplatné kľúče schvaľujeme manuálne, zvyčajne do jedného dňa, a prosíme vás, aby ste uviedli zdroj stránky.",
+    "dv_faq1_a": "Áno. Plán Free pokrýva každý asset, ktorý sledujeme — vrátane long-tail komodít, ktoré väčšina cenových API vôbec nemá — s 10,500 credits mesačne (1,050 credits/day, denný limit, 110 credits/minute, 100 MB/month fair-use šírky pásma). Volanie jednej ceny stojí 1 credit, kurzy 2, graf 10 a úplný prehľad 25. Bezplatné kľúče sa schvaľujú ručne, zvyčajne do jedného dňa, a žiadame vás, aby ste stránku uviedli (credit).",
     "dv_faq1_q": "Je cenové API naozaj bezplatné?",
     "dv_faq2_a": "Bitcoin a Ethereum sa aktualizujú každých 15 sekúnd. Pri zlate, striebre a iných kryptomenách otvorené stránky kontrolujú najnovšiu cenu každých 30 sekúnd. Iné ceny sa pravidelne aktualizujú, kým sú ich trhy otvorené, a niekedy môžu byť oneskorené. Žiadny plán neponúka dáta tick po ticku ani zaručené maximálne stárie dát. Každá odpoveď obsahuje čas aktualizácie.",
     "dv_faq2_q": "Ako aktuálne sú údaje?",
@@ -438,7 +438,7 @@
     "dv_free_approval": "(bezplatné, vyžaduje schválenie)",
     "dv_free_word": "Free",
     "dv_getkey": "Získať kľúč",
-    "dv_headers_note": "Hlavičky pri každej odpovedi: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Pri prekročení limitu dostanete HTTP 429. Ukladajte odpovede do vyrovnávacej pamäte a uveďte zdroj stránky.",
+    "dv_headers_note": "Headers v každej odpovedi: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Nad limitom dostanete HTTP 429. Prosím, ukladajte odpovede do cache a uvádzajte stránku (credit).",
     "dv_intro": "Použite naše ceny vo svojej aplikácii, tabuľke, botovi alebo na webovej stránke. JSON cez HTTPS, 5 rokov dennej histórie, 166 mien. Požiadajte nižšie o bezplatný kľúč; platené plány zvyšujú limity a plány Pro, Business a Local odomykajú všetky kategórie — vrátane cien priemyselných kovov, poľnohospodárskych plodín, akcií a indexov, ktoré väčšina API nepredáva. 323 záznamov cien — 157 aktív plus 166 mien voči americkému doláru — v 215 krajinách a 97 jazykoch (49 na radarprice.org a ďalších 48 na world.radarprice.org), s overenými miestnymi cenami a bezplatným API.",
     "dv_k_agri": "poľnohospodárstvo",
     "dv_k_crypto": "kryptomeny",
@@ -459,7 +459,7 @@
     "dv_plan": "Plán",
     "dv_plan_label": "Plán",
     "dv_plans": "Plány",
-    "dv_plans_note": "Ceny sú v USD za mesiac a môžu sa zmeniť. Bezplatné kľúče vyžadujú schválenie; platené kľúče sa aktivujú automaticky po potvrdení platby. Enterprise alebo vyššie limity: Credits: price=1, rates=2, chart=10, overview=25; daily = burst cap.",
+    "dv_plans_note": "Ceny sú v USD mesačne a môžu sa meniť. Limity sú credits, nie raw requests: jedna cena stojí 1 credit, kurzy 2, graf/história 10, úplný prehľad 25, symboly 5 a miestny súbor údajov 10. Denné číslo je denný limit; mesačné maximum je trvalý limit. Šírka pásma je fair-use limit na skutočne odoslané bajty odpovedí (odpovede sú gzip-compressed). Bezplatné kľúče potrebujú schválenie; platené kľúče sa aktivujú automaticky po potvrdení platby. Platené kľúče schválené pred nadobudnutím účinnosti credit ladder si zachovávajú predchádzajúce počítanie do prvého obnovenia — nikto nie je degradovaný. Žiadny plán sám osebe neudeľuje práva na komerčné použitie ani redistribúciu. Pre Enterprise alebo vyššie limity:",
     "dv_app_note": "Platené plány sa v aplikácii nepredávajú. Ak sa chcete predplatiť alebo predplatné obnoviť, otvorte stránku pre vývojárov na našom webe — váš plán a API kľúč sú tam úplne rovnaké.",
     "dv_app_btn": "Otvoriť web",
     "dv_price": "Cena",
@@ -705,11 +705,11 @@
       "{site} — 323 záznamov cien — 157 aktív plus 166 mien voči americkému doláru — v 215 krajinách a 97 jazykoch (49 na radarprice.org a ďalších 48 na world.radarprice.org), s overenými miestnymi cenami a bezplatným API.",
       "Ceny pochádzajú z verejných trhových dát. Otvorené stránky kontrolujú najnovšiu cenu každých 30 sekúnd na rýchlych trhoch (zlato, striebro, energia, kryptomeny); iné ceny niekedy môžu byť oneskorené. Niektoré ceny sa aktualizujú z verejných stránok alebo ručne a ukazujú svoj dátum.",
       "Odhady miestnych maloobchodných cien pripočítavajú ku svetovej cene typické dane, poplatky za výrobu a prirážky predajcov, pričom sa zobrazuje zdroj a dátum. Ide o odhady, nie o ponuky.",
-      "Ponúkame tiež kalkulačky hodnoty zlata, zakátu, zisku a jednotiek, prevodník mien a cenové upozornenia."
+      "Ponúkame aj kalkulačky hodnoty zlata, zakátu, zisku a jednotiek, menový prevodník a cenové upozornenia. Radar Price je nezávislá služba cenových informácií: jej účelom je zobrazovať svetové ceny vo vašom jazyku a mene spolu s pôvodným miestnym výskumom — koľko obchodníci, združenia a oficiálne zdroje v 198 krajinách skutočne účtujú, publikované so zdrojom a dátumom. Publikujeme údaje, nie predpovede ako fakty; potvrdené chyby nahlásené na support@radarprice.org sa opravujú a stránka metodológie vysvetľuje, ako sa každé číslo vytvára."
     ],
     "privacy": [
       "Službu Radar Price poskytuje Radar Price. Stránka nemá žiadne účty ani prihlasovanie. Ak použijete kontaktný formulár, nastavíte si upozornenie na cenu alebo požiadate o kľúč API, ukladáme údaje, ktoré nám poskytnete (napríklad vašu e-mailovú adresu), iba na prevádzkovanie danej funkcie. Vaša voľba jazyka, krajiny a témy je uložená vo vašom prehliadači.",
-      "Reklamy, ak sú zapnuté, poskytuje Google AdSense, ktorý môže používať cookies na zobrazovanie relevantných reklám. Tieto nastavenia môžete spravovať v nastaveniach reklám Google.",
+      "Reklamy, keď sú povolené, poskytuje Google AdSense, ktorý môže používať súbory cookie na zobrazovanie relevantných reklám. Môžete to spravovať v nastaveniach reklám Google. Dodávatelia tretích strán vrátane Google používajú súbory cookie na poskytovanie reklám na základe vašich predchádzajúcich návštev tejto stránky alebo iných stránok a reklamné súbory cookie Google umožňujú personalizované reklamy. Poskytovanie reklám môže zhromažďovať vašu IP adresu, typ zariadenia a prehliadača a URL stránky a môže používať web beacons alebo pixely. Z personalizovanej reklamy sa môžete odhlásiť v Google Ads Settings (adssettings.google.com) alebo na aboutads.info. Tieto zásady prevádzkuje Radar Price, posledná aktualizácia 11. decembra 2026; kontakt support@radarprice.org.",
       "Návštevy počítame vlastným počítadlom. Pri každom zobrazení stránky ukladáme iba cestu stránky, názov webu, z ktorého prichádzate, krajinu, typ zariadenia a jazyk. Toto počítadlo nikdy neukladá IP adresy, súbory cookie ani nič, čo by vás identifikovalo, a štatistiky slúžia iba súhrnne na zlepšenie webu.",
       "Používame Google Analytics, aby sme v súhrnnej podobe porozumeli tomu, ako návštevníci stránku používajú. Google Analytics zhromažďuje údaje o používaní, ako sú navštívené stránky, približná poloha a typ zariadenia a prehliadača, a na tento účel nastavuje súbory cookie, a to podľa vlastných zásad ochrany osobných údajov spoločnosti Google. V Európskom hospodárskom priestore, Spojenom kráľovstve a Švajčiarsku je úložisko na analytické a reklamné účely predvolene zakázané. Tieto údaje nikdy nepoužívame na identifikáciu jednotlivých návštevníkov a kedykoľvek sa môžete odhlásiť pomocou doplnku prehliadača na zrušenie Google Analytics.",
       "Kontaktné správy zaznamenávajú aj sieťovú adresu, z ktorej boli odoslané, aby sme na ne mohli odpovedať a zabrániť zneužitiu. Kedykoľvek nás môžete požiadať o vymazanie svojich údajov — pozrite si stránku na vymazanie údajov."
@@ -719,8 +719,8 @@
       "Ak vidíte nesprávnu cenu, uveďte nám aktívum, krajinu a to, kde ste videli správnu hodnotu."
     ],
     "terms": [
-      "Používaním {site} súhlasíte s týmito podmienkami. Stránka slúži na všeobecné informácie.",
-      "Ceny, grafy a odhady sú orientačné, môžu byť oneskorené alebo nesprávne a nesmú sa používať ako jediný podklad pre obchod alebo nákup.",
+      "Používaním {site} súhlasíte s týmito podmienkami. Stránka sa poskytuje na všeobecné informácie. Posledná aktualizácia: 11. decembra 2026. Stránky môžu obsahovať označenú reklamu a zverejnené partnerské (affiliate) odkazy; nákup cez affiliate odkaz nám môže priniesť províziu bez dodatočných nákladov pre vás a reklama nikdy nemení zobrazené ceny ani odhady.",
+      "Ceny, grafy a odhady sú orientačné, môžu byť oneskorené alebo nesprávne a nesmú sa používať ako jediný základ obchodu alebo nákupu. Pred obchodovaním alebo nákupom si vždy potvrďte konečnú cenu u predajcu.",
       "Údaje nesmiete kopírovať vo veľkom rozsahu ani ich ďalej predávať. Na automatizovaný prístup používajte naše bezplatné API a uveďte zdroj stránky.",
       "Kedykoľvek môžeme zmeniť alebo ukončiť ktorúkoľvek časť služby a nezodpovedáme za straty vzniknuté jej použitím.",
       "Službu poskytuje Radar Price.",
@@ -733,7 +733,7 @@
     ],
     "cookies": [
       "Používame iba úložisko prehliadača potrebné na zapamätanie vášho jazyka, krajiny a témy.",
-      "Reklamy, ak sú zapnuté, poskytuje Google AdSense, ktorý môže nastavovať cookies na zobrazovanie relevantných reklám. Tieto nastavenia môžete spravovať v nastaveniach reklám Google.",
+      "Reklamy, keď sú povolené, poskytuje Google AdSense, ktorý môže nastavovať súbory cookie na zobrazovanie relevantných reklám. Môžete to spravovať v nastaveniach reklám Google. Dodávatelia tretích strán vrátane Google používajú súbory cookie na poskytovanie personalizovaných reklám na základe vašich predchádzajúcich návštev; môžete sa odhlásiť v Google Ads Settings (adssettings.google.com) alebo na aboutads.info.",
       "Návštevníkov z regiónov, ktoré vyžadujú súhlas, požiadame o súhlas predtým, ako sa použijú reklamné cookies.",
       "Analytické súbory cookie: Google Analytics nastavuje súbory cookie (napríklad _ga) na počítanie návštev a meranie toho, ako sa stránka používa v súhrnnej podobe. V Európskom hospodárskom priestore, Spojenom kráľovstve a Švajčiarsku zostávajú tieto súbory cookie predvolene zakázané."
     ],

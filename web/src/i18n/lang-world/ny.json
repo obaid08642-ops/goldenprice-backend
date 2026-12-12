@@ -170,7 +170,7 @@
     "est_median_used": "Maziko oyerekezera a dziko lonse: kuchotsera kwa golide wogwiritsidwa ntchito kwapakati {p}%.",
     "est_size_note": "Makulidwe opanda premium yofufuzidwa (theka la aunsi, tola) amaonetsa mtengo wosungunuka wokha.",
     "rates_title": "Mitengo yakusinthanitsa motsutsana ndi {cur}",
-    "rates_sub": "Mitengo ya msika wapakatikati — nthawi zina imatha kuchedwa",
+    "rates_sub": "Ma rate aumboni (pakati pa kugula ndi kugulitsa) — nthawi zina angachedwe",
     "rates_desc": "Mitengo yakusinthanitsa yamoyo ya ndalama zazikulu za dziko lonse motsutsana ndi {cur}, ndi chosinthira ndalama.",
     "curr_title": "Mitengo yakusinthanitsa ya moyo — Ndalama zonse 166 motsutsana ndi USD",
     "curr_desc": "Mitengo yakusinthanitsa ya moyo ya ndalama zonse 166 motsutsana ndi dola ya US, komanso chosinthira ndalama.",
@@ -414,7 +414,7 @@
     "dv_scope_starter": "Zitsulo zamtengo wapatali, crypto, mphamvu ndi ndalama",
     "dv_scope_local": "Zinthu zonse + mitengo ya komweko molingana ndi dziko",
     "dv_scope_all": "Zinthu zonse",
-    "dv_plans_note": "Mitengo ndi madola aku US pa mwezi ndipo ingasinthe. Makiyi aulere amafuna kuvomerezedwa; makiyi olipiridwa amayamba kugwira ntchito okhaokha ndalama zikatsimikiziridwa. Malire a bizinesi kapena apamwamba: Credits: price=1, rates=2, chart=10, overview=25; daily = burst cap.",
+    "dv_plans_note": "Mitengo ndi USD pamwezi ndipo ingasinthe. Malire ndi credits, osati zopempha zosakonzedwa: mtengo umodzi umawononga 1 credit, ma rate 2, chart/mbiri 10, chidule chonse 25, zizindikiro 5 ndi deta ya m'deralo 10. Nambala ya tsiku ndi tsiku ndi malire a tsiku ndi tsiku; malire a pamwezi ndi malire okhalitsa. Bandwidth ndi malire a fair-use pa ma byte a yankho omwe atumizidwa kwenikweni (mayankho amapanikizidwa ndi gzip). Makiyi aulere amafuna kuvomerezedwa; makiyi olipira amayamba okha malipiro atatsimikiziridwa. Makiyi olipira omwe anavomerezedwa makwerero a credits asanayambe kugwira ntchito amasunga kuwerengera kwawo kwakale mpaka kukonzanso kwawo koyamba — palibe amene amatsitsidwa. Palibe pulani imene yokha imapereka ufulu wogwiritsa ntchito malonda kapena kugawa. Kwa mabungwe akuluakulu kapena malire apamwamba:",
     "dv_app_note": "Mapulani olipiridwa sagulitsidwa mkati mwa pulogalamu. Kuti mulembetse kapena kukonzanso, tsegulani tsamba la opanga mapulogalamu pa webusaiti yathu — pulani yanu ndi kiyi ya API ndi zomwezo komweko.",
     "dv_app_btn": "Tsegulani webusaiti",
     "dv_contact_us": "tilumikizane nafe",
@@ -451,7 +451,7 @@
     "dv_ep_rates": "Mitengo ya ndalama 166 motsutsana ndi USD",
     "dv_ep_symbols": "Chizindikiro chilichonse ndi ngati kiyi yanu imachikwirira",
     "dv_ep_usage": "Pulani yanu, mlingo ndi kagwiritsidwe ntchito ka lero",
-    "dv_headers_note": "Ma-header pa yankho lililonse: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Mukadutsa malire mumalandira HTTP 429. Chonde sungani mayankho mu cache ndipo tchulani tsambali.",
+    "dv_headers_note": "Ma header pa yankho lililonse: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Mukadutsa malire mumalandira HTTP 429. Chonde sungani mayankho mu cache ndipo tchulani tsambali.",
     "dv_supported": "Zinthu zothandizidwa",
     "dv_faq_title": "Mafunso omwe amafunsidwa kawirikawiri",
     "dv_cat_precious": "Zitsulo zamtengo wapatali (golide, siliva, pulatinamu, paladiyamu)",
@@ -471,7 +471,7 @@
     "dv_k_index": "ndondomeko",
     "dv_k_forex": "mapeya a ndalama",
     "dv_faq1_q": "Kodi API ya mitengo ndi yaulere kwenikweni?",
-    "dv_faq1_a": "Inde. Pulani yaulere imakwirira chinthu chilichonse chimene timatsatira — kuphatikiza zinthu zogulitsana zakutali zimene ma-API ambiri a mitengo satenga konse — ndi zopempha 10,500 pa mwezi. Makiyi aulere amavomerezedwa ndi manja, nthawi zambiri mkati mwa tsiku limodzi, ndipo timakupemphani kuti mutchule tsambali.",
+    "dv_faq1_a": "Inde. Pulani ya Free imaphimba chuma chilichonse chimene timachitsatira — kuphatikiza katundu wa long-tail umene ma API ambiri a mitengo alibe konse — ndi 10,500 credits pamwezi (1,050 credits/tsiku, malire a tsiku ndi tsiku, 110 credits/mphindi, 100 MB/mwezi bandwidth ya fair-use). Kuyimbira mtengo umodzi kumawononga 1 credit, ma rate 2, chart 10 ndi chidule chonse 25. Makiyi aulere amavomerezedwa ndi manja, nthawi zambiri mkati mwa tsiku limodzi, ndipo timakupemphani kuti mutchule tsambali.",
     "dv_faq2_q": "Kodi data ndi yatsopano bwanji?",
     "dv_faq2_a": "Bitcoin ndi Ethereum amasinthidwa masekondi 15 aliwonse. Kwa golide, siliva ndi ndalama zina za crypto, masamba otseguka amayang'ana mtengo waposachedwa masekondi 30 aliwonse. Mitengo ina imasinthidwa nthawi zonse misika yake ikatseguka ndipo nthawi zina imatha kuchedwa. Palibe dongosolo lomwe limapereka deta ya tick-by-tick kapena zaka za deta zotsimikizika. Yankho lililonse lili ndi nthawi yosintha.",
     "dv_faq3_q": "Kodi ndi zinthu ziti zomwe zakwiriridwa?",
@@ -705,11 +705,11 @@
       "{site} — Zolemba za mitengo 323 — katundu 157 ndi ndalama 166 motsutsana ndi dola ya US — m'mayiko 215 ndi zilankhulo 97 (49 pa radarprice.org ndi 48 zina pa world.radarprice.org), ndi mitengo ya kwanuko yotsimikizika ndi API yaulere.",
       "Mitengo imachokera ku deta ya msika wa anthu. Masamba otseguka amayang'ana mtengo waposachedwa masekondi 30 aliwonse m'misika yachangu (golide, siliva, mphamvu, ndalama za crypto); mitengo ina nthawi zina imatha kuchedwa. Mitengo ina imasinthidwa kuchokera ku masamba a anthu kapena pamanja ndipo imasonyeza tsiku.",
       "Zoyerekezera zogulitsira za komweko zimaonjezera misonkho yodziwika, ndalama zopangira ndi ma-premium a ogulitsa pa mtengo wa dziko lonse, ndi magwero ndi tsiku zosonyezedwa. Ndi zoyerekezera, si ma-quotation.",
-      "Timaperekanso zowerengera mtengo wa golide, zakat, phindu ndi mayunitsi, chosinthira ndalama ndi machenjezo a mitengo."
+      "Timaperekanso ma-calculator a mtengo wa golide, zakat, phindu ndi mayunitsi, chosinthira ndalama ndi machenjezo a mitengo. Radar Price ndi ntchito yodziyimira yokha ya uthenga wa mitengo: cholinga chake ndi kusonyeza mitengo ya padziko lonse m'chinenero chanu ndi ndalama zanu, pamodzi ndi kafukufuku woyambirira wa m'deralo — zomwe ogulitsa, mabungwe ndi magwero ovomerezeka m'maiko 198 amalipiritsa kwenikweni, zofalitsidwa ndi gwero ndi tsiku. Timafalitsa deta, osati zoneneratu ngati zoona; zolakwika zotsimikiziridwa zomwe zanenedwa ku support@radarprice.org zimakonzedwa, ndipo tsamba la njira limafotokoza momwe nambala iliyonse imapangidwira."
     ],
     "privacy": [
       "Radar Price imaperekedwa ndi Radar Price. Tsambali lilibe ma-akaunti kapena kulowa. Ngati mugwiritsa ntchito fomu yolumikizana, kukhazikitsa chenjezo la mtengo kapena kupempha kiyi ya API, timasunga zambiri zomwe mumatipatsa (monga adilesi yanu ya imelo) pokhapokha kuti tigwiritse ntchito mbali imeneyo. Zosankha zanu za chilankhulo, dziko ndi mawonekedwe zimasungidwa mu msakatuli wanu.",
-      "Zotsatsa, zikaloleka, zimaperekedwa ndi Google AdSense, yomwe ingagwiritse ntchito ma-cookie kuti ionetse zotsatsa zoyenera. Mutha kuwongolera izi mu makonzedwe anu a zotsatsa za Google.",
+      "Zotsatsa, zikayatsidwa, zimaperekedwa ndi Google AdSense, yomwe ingagwiritse ntchito ma cookies kusonyeza zotsatsa zoyenera. Mutha kuyang'anira izi mu zoikika zanu za zotsatsa za Google. Ogulitsa a chipani chachitatu, kuphatikiza Google, amagwiritsa ntchito ma cookies kupereka zotsatsa potengera maulendo anu am'mbuyomu pa tsambali kapena masamba ena, ndipo ma cookies otsatsa a Google amalola zotsatsa zapayekha. Kupereka zotsatsa kungatolere adiresi yanu ya IP, mtundu wa chipangizo ndi msakatuli ndi URL ya tsamba, ndipo kungagwiritse ntchito ma web beacons kapena ma pixels. Mutha kusankha kusalandira zotsatsa zapayekha mu Google Ads Settings (adssettings.google.com) kapena pa aboutads.info. Ndondomekoyi imayendetsedwa ndi Radar Price, yosinthidwa komaliza pa 11 Disembala 2026; funsani support@radarprice.org.",
       "Timawerengera maulendo ndi chowerengera chathu cha mbali yoyamba. Pa ulendo uliwonse wa tsamba timasunga njira ya tsamba yokha, dzina la tsamba lotumizira, dziko, mtundu wa chipangizo ndi chilankhulo. Chowerengera ichi sichimasunga ma-adilesi a IP, ma-cookie kapena chilichonse chomwe chimakudziwitsani, ndipo ziwerengerozi zimagwiritsidwa ntchito pamodzi pokhapokha kuti ziwongolere tsambali.",
       "Timagwiritsa ntchito Google Analytics kuti timvetse, pamodzi, momwe alendo amagwiritsira ntchito tsambali. Google Analytics imasonkhanitsa data yogwiritsira ntchito monga masamba ochezera, malo pafupifupi, ndi mtundu wa chipangizo ndi msakatuli, ndipo imayika ma-cookie kaamba ka ichi, pansi pa ndondomeko yake ya zachinsinsi ya Google. Mu European Economic Area, United Kingdom ndi Switzerland, kusunga kwa kusanthula ndi kutsatsa kumakhala kotsekedwa poyambira. Sitigwiritsa ntchito data iyi kuti tidziwe alendo payekha, ndipo mutha kusiya nthawi iliyonse ndi chowonjezera cha msakatuli cha Google Analytics opt-out.",
       "Mauthenga olumikizana amalembanso adilesi ya netiweki yomwe anatumizidwa kuchokera, kuti tiyankhe ndi kupewa nkhanza. Mutha kutipempha kuti tichotse data yanu nthawi iliyonse — onani tsamba lochotsa data."
@@ -719,8 +719,8 @@
       "Ngati muwona mtengo wolakwika, tiwuzeni chinthucho, dzikolo ndi komwe munawona mtengo wolondola."
     ],
     "terms": [
-      "Pogwiritsa ntchito {site} mukuvomereza migwirizano iyi. Tsambali limaperekedwa kaamba ka chidziwitso chonse.",
-      "Mitengo, machati ndi zoyerekezera ndi zosonyeza, zingachedwe kapena kulakwika, ndipo siziyenera kugwiritsidwa ntchito ngati maziko okha a malonda kapena kugula.",
+      "Pogwiritsa ntchito {site} mukuvomera mfundozi. Tsambali limaperekedwa kuti lipereke uthenga wamba. Yosinthidwa komaliza: 11 Disembala 2026. Masamba angakhale ndi zotsatsa zolembedwa ndi maulalo a anzathu (affiliate) owululidwa; kugula kudzera pa ulalo wa affiliate kungatipatsa komishoni popanda ndalama zowonjezera kwa inu, ndipo zotsatsa sizimasintha mitengo kapena zoyerekeza zosonyezedwa.",
+      "Mitengo, ma chart ndi zoyerekeza ndi zosonyeza chabe, zingachedwe kapena kukhala zolakwika, ndipo siziyenera kugwiritsidwa ntchito ngati maziko okhawo a malonda kapena kugula. Nthawi zonse tsimikizirani mtengo womaliza ndi wogulitsa musanachite malonda kapena kugula.",
       "Simukuloledwa kukopera data yambiri kapena kuigulitsanso. Kuti mupeze mwaokha gwiritsani ntchito API yathu yaulere ndipo tchulani tsambali.",
       "Titha kusintha kapena kuyimitsa mbali iliyonse ya utumiki nthawi iliyonse ndipo sitili ndi udindo pa kutayika kuchokera pakugwiritsa ntchito kwake.",
       "Utumiki umaperekedwa ndi Radar Price.",
@@ -733,7 +733,7 @@
     ],
     "cookies": [
       "Timagwiritsa ntchito kusunga kwa msakatuli komwe kumafunika pokhapokha kuti tikumbukire chilankhulo chanu, dziko ndi mawonekedwe anu.",
-      "Zotsatsa, zikaloleka, zimaperekedwa ndi Google AdSense, yomwe ingayike ma-cookie kuti ionetse zotsatsa zoyenera. Mutha kuwongolera izi mu makonzedwe anu a zotsatsa za Google.",
+      "Zotsatsa, zikayatsidwa, zimaperekedwa ndi Google AdSense, yomwe ingayike ma cookies kusonyeza zotsatsa zoyenera. Mutha kuyang'anira izi mu zoikika zanu za zotsatsa za Google. Ogulitsa a chipani chachitatu, kuphatikiza Google, amagwiritsa ntchito ma cookies kupereka zotsatsa zapayekha potengera maulendo anu am'mbuyomu; mutha kusankha kusalandira mu Google Ads Settings (adssettings.google.com) kapena pa aboutads.info.",
       "Alendo omwe ali m'madera omwe amafuna chilolezo adzafunsidwa ma-cookie otsatsa asanagwiritsidwe ntchito.",
       "Ma-cookie osanthula: Google Analytics imayika ma-cookie (monga _ga) kuti iwerengere maulendo ndi kuyeza momwe tsambali limagwiritsidwira ntchito pamodzi. Mu European Economic Area, United Kingdom ndi Switzerland, ma-cookie amenewa amakhala otsekedwa poyambira."
     ],

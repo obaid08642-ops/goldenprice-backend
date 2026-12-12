@@ -170,7 +170,7 @@
     "est_median_used": "Globalt estimatgrunnlag: median rabatt for brukt gull {p} %.",
     "est_size_note": "Størrelser uten undersøkt påslag (halv unse, tola) viser bare smelteverdien.",
     "rates_title": "Valutakurser mot {cur}",
-    "rates_sub": "Midtkurser — kan noen ganger være forsinket",
+    "rates_sub": "Referansekurser (midtpunktet mellom kjøp og salg) — kan til tider være forsinket",
     "rates_desc": "Sanntidskurser for verdens viktigste valutaer mot {cur}, pluss en valutaomregner.",
     "curr_title": "Valutakurser i sanntid — alle 166 valutaer mot amerikanske dollar",
     "curr_desc": "Sanntidskurser for alle 166 valutaer mot amerikanske dollar, pluss en valutaomregner.",
@@ -422,7 +422,7 @@
     "dv_ep_symbols": "Hvert symbol og om nøkkelen din dekker det",
     "dv_ep_usage": "Planen din, omfanget og dagens bruk",
     "dv_everything": "Alt",
-    "dv_faq1_a": "Ja. Free-planen dekker hvert aktivum vi sporer – inkludert nisjeråvarer som de fleste pris-API-er ikke har i det hele tatt – med 10,500 forespørsler per måned. Gratisnøkler godkjennes manuelt, vanligvis innen en dag, og vi ber deg kreditere nettstedet.",
+    "dv_faq1_a": "Ja. Free-planen dekker hvert asset vi følger — inkludert long-tail råvarer som de fleste pris-API-er ikke har i det hele tatt — med 10,500 credits per måned (1,050 credits/day, dagsgrense, 110 credits/minute, 100 MB/month fair-use båndbredde). Et enkeltpriskall koster 1 credit, kurser 2, diagram 10 og full oversikt 25. Gratis keys godkjennes manuelt, vanligvis innen en dag, og vi ber deg kreditere nettstedet.",
     "dv_faq1_q": "Er pris-API-et virkelig gratis?",
     "dv_faq2_a": "Bitcoin og Ethereum oppdateres hvert 15. sekund. For gull, sølv og andre kryptovalutaer kontrollerer åpne sider den nyeste prisen hvert 30. sekund. Andre priser oppdateres regelmessig mens markedene deres er åpne, og kan noen ganger være forsinket. Ingen plan tilbyr tick-for-tick-data eller garantert maksimal dataalder. Hvert svar inneholder oppdateringstiden.",
     "dv_faq2_q": "Hvor ferske er dataene?",
@@ -438,7 +438,7 @@
     "dv_free_approval": "(gratis, krever godkjenning)",
     "dv_free_word": "Gratis",
     "dv_getkey": "Få en nøkkel",
-    "dv_headers_note": "Overskrifter på hvert svar: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Over grensen får du HTTP 429. Mellomlagre svarene og krediter nettstedet.",
+    "dv_headers_note": "Headers på hver response: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Over en grense får du HTTP 429. Vennligst cache responses og krediter nettstedet.",
     "dv_intro": "Bruk prisene våre i appen, regnearket, boten eller nettstedet ditt. JSON over HTTPS, 5 års daglig historikk, 166 valutaer. Be om en gratis nøkkel nedenfor; betalte planer øker grensene, og Pro, Business og Local låser opp alle kategorier – inkludert prisene på industri, landbruk, aksjer og indekser som de fleste API-er ikke selger. 323 prisoppføringer — 157 aktiva pluss 166 valutaer mot den amerikanske dollaren — i 215 land og på 97 språk (49 på radarprice.org og ytterligere 48 på world.radarprice.org), med verifiserte lokale priser og et gratis API.",
     "dv_k_agri": "landbruk",
     "dv_k_crypto": "kryptovalutaer",
@@ -459,7 +459,7 @@
     "dv_plan": "Plan",
     "dv_plan_label": "Plan",
     "dv_plans": "Planer",
-    "dv_plans_note": "Prisene er i USD per måned og kan endres. Gratisnøkler krever godkjenning; betalte nøkler aktiveres automatisk etter at betalingen er bekreftet. Enterprise eller høyere grenser: Credits: price=1, rates=2, chart=10, overview=25; daily = burst cap.",
+    "dv_plans_note": "Prisene er USD per måned og kan endres. Grensene er credits, ikke raw requests: én pris koster 1 credit, kurser 2, diagram/historikk 10, full oversikt 25, symboler 5 og et lokalt datasett 10. Dagstallet er en dagsgrense; månedsmaksimumet er den vedvarende grensen. Båndbredde er en fair-use-grense for response-bytes som faktisk sendes (responses er gzip-komprimert). Gratis keys krever godkjenning; betalte keys aktiveres automatisk etter at betalingen er bekreftet. Betalte keys godkjent før credit ladder trådte i kraft beholder sin tidligere telling frem til første fornyelse — ingen nedgraderes. Ingen plan gir i seg selv rettigheter til kommersiell bruk eller videredistribusjon. For Enterprise eller høyere grenser:",
     "dv_app_note": "Betalte planer selges ikke i appen. For å abonnere eller fornye åpner du utviklersiden på nettstedet vårt — planen og API-nøkkelen din er nøyaktig de samme der.",
     "dv_app_btn": "Åpne nettstedet",
     "dv_price": "Pris",
@@ -705,11 +705,11 @@
       "{site} — 323 prisoppføringer — 157 aktiva pluss 166 valutaer mot den amerikanske dollaren — i 215 land og på 97 språk (49 på radarprice.org og ytterligere 48 på world.radarprice.org), med verifiserte lokale priser og et gratis API.",
       "Priser kommer fra offentlige markedsdata. Åpne sider kontrollerer den nyeste prisen hvert 30. sekund på raske markeder (gull, sølv, energi, kryptovalutaer); andre priser kan noen ganger være forsinket. Noen priser oppdateres fra offentlige sider eller manuelt og viser datoen sin.",
       "Lokale utsalgsanslag legger typiske avgifter, produksjonstillegg og forhandlerpåslag til globalprisen, med kilder og dato vist. De er anslag, ikke tilbud.",
-      "Vi tilbyr også kalkulatorer for gullverdi, zakat, fortjeneste og enheter, en valutaomregner og prisvarsler."
+      "Vi tilbyr også kalkulatorer for gullverdi, zakat, fortjeneste og enheter, en valutaomregner og prisvarsler. Radar Price er en uavhengig prisinformasjonstjeneste: formålet er å vise verdenspriser på ditt språk og i din valuta, sammen med original lokal research — hva forhandlere, foreninger og offisielle kilder i 198 land faktisk tar betalt, publisert med kilde og dato. Vi publiserer data, ikke spådommer som fakta; bekreftede feil rapportert til support@radarprice.org rettes, og metodesiden forklarer hvordan hvert tall produseres."
     ],
     "privacy": [
       "Radar Price leveres av Radar Price. Nettstedet har ingen kontoer eller innlogginger. Hvis du bruker kontaktskjemaet, angir et prisvarsel eller ber om en API-nøkkel, lagrer vi opplysningene du gir oss (for eksempel e-postadressen din) bare for å drive den funksjonen. Språk-, land- og temavalget ditt lagres i nettleseren din.",
-      "Annonser, når de er aktivert, leveres av Google AdSense, som kan bruke informasjonskapsler for å vise relevante annonser. Du kan administrere dette i innstillingene for Google-annonser.",
+      "Annonser leveres, når de er aktivert, av Google AdSense, som kan bruke informasjonskapsler for å vise relevante annonser. Du kan administrere dette i Google-annonseinnstillingene dine. Tredjepartsleverandører, inkludert Google, bruker informasjonskapsler for å levere annonser basert på dine tidligere besøk på dette nettstedet eller andre nettsteder, og Googles annonseinformasjonskapsler muliggjør personaliserte annonser. Annonselevering kan samle inn IP-adressen din, enhets- og nettlesertype og side-URL-en, og kan bruke web beacons eller piksler. Du kan velge bort personalisert annonsering i Google Ads Settings (adssettings.google.com) eller på aboutads.info. Denne policyen drives av Radar Price, sist oppdatert 11. desember 2026; kontakt support@radarprice.org.",
       "Vi teller besøk med vår egen teller. Ved hver sidevisning lagrer vi bare sidens sti, navnet på nettstedet du kom fra, landet, enhetstypen og språket. Denne telleren lagrer aldri IP-adresser, informasjonskapsler eller noe som identifiserer deg, og statistikken brukes bare samlet til å forbedre nettstedet.",
       "Vi bruker Google Analytics for å forstå, i samlet form, hvordan besøkende bruker nettstedet. Google Analytics samler inn bruksdata som sidene som besøkes, omtrentlig plassering og enhets- og nettlesertype, og setter informasjonskapsler for dette formålet, i henhold til Googles egen personvernpolicy. I Det europeiske økonomiske samarbeidsområdet, Storbritannia og Sveits er lagring for analyse og annonsering deaktivert som standard. Vi bruker aldri disse dataene til å identifisere enkelte besøkende, og du kan når som helst velge bort dette med nettlesertillegget for bortvalg av Google Analytics.",
       "Kontaktmeldinger registrerer også nettverksadressen de ble sendt fra, slik at vi kan svare og forhindre misbruk. Du kan når som helst be oss om å slette dataene dine — se siden for sletting av data."
@@ -719,8 +719,8 @@
       "Hvis du ser en feil pris, fortell oss eiendelen, landet og hvor du så riktig verdi."
     ],
     "terms": [
-      "Ved å bruke {site} godtar du disse vilkårene. Nettstedet leveres som generell informasjon.",
-      "Priser, grafer og anslag er veiledende, kan være forsinket eller feil, og må ikke brukes som eneste grunnlag for en handel eller et kjøp.",
+      "Ved å bruke {site} godtar du disse vilkårene. Nettstedet tilbys for generell informasjon. Sist oppdatert: 11. desember 2026. Sider kan inneholde merket annonsering og oppgitte partnerlenker (affiliate); et kjøp via en affiliate-lenke kan gi oss provisjon uten ekstra kostnad for deg, og annonsering endrer aldri prisene eller estimatene som vises.",
+      "Priser, diagrammer og estimater er veiledende, kan være forsinket eller feil, og må ikke brukes som eneste grunnlag for en handel eller et kjøp. Bekreft alltid den endelige prisen med selgeren før du handler eller kjøper.",
       "Du kan ikke kopiere dataene i stort omfang eller videreselge dem. Til automatisert tilgang bruker du vårt gratis API og oppgir kilden.",
       "Vi kan når som helst endre eller stoppe deler av tjenesten, og vi er ikke ansvarlige for tap som følger av bruken.",
       "Tjenesten leveres av Radar Price.",
@@ -733,7 +733,7 @@
     ],
     "cookies": [
       "Vi bruker bare nettleserlagring som trengs for å huske språk-, land- og temavalget ditt.",
-      "Annonser, når de er aktivert, leveres av Google AdSense, som kan sette informasjonskapsler for å vise relevante annonser. Du kan administrere dette i innstillingene for Google-annonser.",
+      "Annonser leveres, når de er aktivert, av Google AdSense, som kan sette informasjonskapsler for å vise relevante annonser. Du kan administrere dette i Google-annonseinnstillingene dine. Tredjepartsleverandører, inkludert Google, bruker informasjonskapsler for å levere personaliserte annonser basert på dine tidligere besøk; du kan velge bort i Google Ads Settings (adssettings.google.com) eller på aboutads.info.",
       "Besøkende i områder som krever samtykke, får spørsmål før annonseinformasjonskapsler tas i bruk.",
       "Analyseinformasjonskapsler: Google Analytics setter informasjonskapsler (som _ga) for å telle besøk og måle hvordan nettstedet brukes i samlet form. I Det europeiske økonomiske samarbeidsområdet, Storbritannia og Sveits forblir disse informasjonskapslene deaktivert som standard."
     ],

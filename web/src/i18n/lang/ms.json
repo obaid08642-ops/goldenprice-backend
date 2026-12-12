@@ -170,7 +170,7 @@
     "est_median_used": "Asas anggaran global: median diskaun emas terpakai {p}%.",
     "est_size_note": "Saiz tanpa premium yang dikaji (setengah auns, tola) hanya menunjukkan nilai lebur.",
     "rates_title": "Kadar tukaran berbanding {cur}",
-    "rates_sub": "Kadar tengah pasaran — kadangkala boleh tertunda",
+    "rates_sub": "Kadar rujukan (titik tengah beli dan jual) — kadangkala mungkin tertunda",
     "rates_desc": "Kadar tukaran semasa mata wang utama dunia berbanding {cur}, serta penukar mata wang.",
     "curr_title": "Kadar Tukaran Semasa — Semua 166 Mata Wang berbanding Dolar AS",
     "curr_desc": "Kadar tukaran semasa semua 166 mata wang berbanding dolar AS, serta penukar mata wang.",
@@ -422,7 +422,7 @@
     "dv_ep_symbols": "Setiap simbol dan sama ada kunci anda meliputinya",
     "dv_ep_usage": "Pelan, skop dan penggunaan anda hari ini",
     "dv_everything": "Semua",
-    "dv_faq1_a": "Ya. Pelan Free meliputi setiap aset yang kami jejaki — termasuk komoditi long-tail yang tidak ditawarkan langsung oleh kebanyakan API harga — dengan 10,500 permintaan sebulan. Kunci percuma diluluskan secara manual, biasanya dalam sehari, dan kami meminta anda memberi kredit kepada laman ini.",
+    "dv_faq1_a": "Ya. Pelan Free meliputi setiap aset yang kami jejaki — termasuk komoditi ekor panjang yang kebanyakan API harga langsung tidak bawa — dengan 10,500 kredit sebulan (1,050 kredit/hari, had harian, 110 kredit/minit, 100 MB/bulan lebar jalur penggunaan saksama). Panggilan satu harga berharga 1 kredit, kadar 2, carta 10 dan gambaran keseluruhan penuh 25. Kunci percuma diluluskan secara manual, biasanya dalam sehari, dan kami meminta anda memberi kredit kepada tapak.",
     "dv_faq1_q": "Adakah API harga ini benar-benar percuma?",
     "dv_faq2_a": "Bitcoin dan Ethereum dikemas kini setiap 15 saat. Untuk emas, perak dan mata wang kripto lain, halaman yang terbuka menyemak harga terkini setiap 30 saat. Harga lain dikemas kini secara berkala semasa pasaran mereka dibuka dan kadangkala boleh tertunda. Tiada pelan menawarkan data setiap tick atau usia data maksimum yang dijamin. Setiap respons menyertakan masa kemas kini.",
     "dv_faq2_q": "Seberapa baharu datanya?",
@@ -438,7 +438,7 @@
     "dv_free_approval": "(percuma, perlu kelulusan)",
     "dv_free_word": "Percuma",
     "dv_getkey": "Dapatkan kunci",
-    "dv_headers_note": "Header pada setiap respons: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Melebihi had anda akan menerima HTTP 429. Sila cache respons dan beri kredit kepada laman ini.",
+    "dv_headers_note": "Pengepala pada setiap respons: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Melebihi had, anda mendapat HTTP 429. Sila cache respons dan beri kredit kepada tapak.",
     "dv_intro": "Gunakan harga kami dalam aplikasi, hamparan, bot atau laman web anda. JSON melalui HTTPS, sejarah harian 5 tahun, 166 mata wang. Minta kunci percuma di bawah; pelan berbayar menaikkan had, dan Pro, Business serta Local membuka setiap kategori — termasuk harga logam industri, pertanian, saham dan indeks yang tidak dijual oleh kebanyakan API. 323 rekod harga — 157 aset ditambah 166 mata wang berbanding dolar AS — di 215 negara dan 97 bahasa (49 di radarprice.org dan 48 lagi di world.radarprice.org), dengan harga tempatan disahkan dan API percuma.",
     "dv_k_agri": "pertanian",
     "dv_k_crypto": "mata wang kripto",
@@ -459,7 +459,7 @@
     "dv_plan": "Pelan",
     "dv_plan_label": "Pelan",
     "dv_plans": "Pelan",
-    "dv_plans_note": "Harga adalah USD sebulan dan boleh berubah. Kunci percuma memerlukan kelulusan; kunci berbayar diaktifkan secara automatik selepas pembayaran disahkan. Had Enterprise atau lebih tinggi: Credits: price=1, rates=2, chart=10, overview=25; daily = burst cap.",
+    "dv_plans_note": "Harga adalah dalam USD sebulan dan boleh berubah. Had ialah kredit, bukan permintaan mentah: satu harga berharga 1 kredit, kadar 2, carta/sejarah 10, gambaran keseluruhan penuh 25, simbol 5 dan set data tempatan 10. Angka harian ialah had harian; had atas bulanan ialah had berterusan. Lebar jalur ialah had atas penggunaan saksama pada bait respons yang benar-benar dihantar (respons dimampatkan gzip). Kunci percuma memerlukan kelulusan; kunci berbayar diaktifkan secara automatik selepas pembayaran disahkan. Kunci berbayar yang diluluskan sebelum tangga kredit berkuat kuasa mengekalkan pengiraan terdahulu sehingga pembaharuan pertama — tiada siapa diturunkan. Tiada pelan dengan sendirinya memberikan hak penggunaan komersial atau pengagihan semula. Untuk had perusahaan atau lebih tinggi:",
     "dv_app_note": "Pelan berbayar tidak dijual dalam aplikasi. Untuk melanggan atau memperbaharui, buka halaman pembangun di laman web kami — pelan dan kunci API anda sama persis di sana.",
     "dv_app_btn": "Buka laman web",
     "dv_price": "Harga",
@@ -705,11 +705,11 @@
       "{site} — 323 rekod harga — 157 aset ditambah 166 mata wang berbanding dolar AS — di 215 negara dan 97 bahasa (49 di radarprice.org dan 48 lagi di world.radarprice.org), dengan harga tempatan disahkan dan API percuma.",
       "Harga datang daripada data pasaran awam. Halaman yang terbuka menyemak harga terkini setiap 30 saat di pasaran yang bergerak pantas (emas, perak, tenaga, mata wang kripto); harga lain kadangkala boleh tertunda. Sesetengah harga dikemas kini daripada halaman awam atau secara manual dan menunjukkan tarikhnya.",
       "Anggaran runcit tempatan menambah cukai, caj pembuatan dan premium peniaga yang biasa kepada harga global, dengan sumber dan tarikh dipaparkan. Ini ialah anggaran, bukan sebut harga.",
-      "Kami juga menawarkan kalkulator nilai emas, zakat, untung dan unit, penukar mata wang serta makluman harga."
+      "Kami juga menawarkan kalkulator nilai emas, zakat, keuntungan dan unit, penukar mata wang dan amaran harga. Radar Price ialah perkhidmatan maklumat harga bebas: tujuannya memaparkan harga global dalam bahasa dan mata wang anda, bersama penyelidikan tempatan asal — apa yang sebenarnya dikenakan oleh peniaga, persatuan dan sumber rasmi di 198 negara, diterbitkan dengan sumber dan tarikh. Kami menerbitkan data, bukan ramalan sebagai fakta; kesilapan yang disahkan dilaporkan kepada support@radarprice.org dibetulkan, dan halaman metodologi menerangkan cara setiap nombor dihasilkan."
     ],
     "privacy": [
       "Radar Price disediakan oleh Radar Price. Laman ini tidak mempunyai akaun atau log masuk. Jika anda menggunakan borang hubungan, menetapkan amaran harga atau meminta kunci API, kami menyimpan butiran yang anda berikan (seperti alamat e-mel anda) hanya untuk menjalankan ciri tersebut. Pilihan bahasa, negara dan tema anda disimpan dalam pelayar anda.",
-      "Iklan, jika diaktifkan, disediakan oleh Google AdSense, yang mungkin menggunakan kuki untuk memaparkan iklan yang relevan. Anda boleh mengurusnya dalam tetapan iklan Google anda.",
+      "Iklan, apabila diaktifkan, disampaikan oleh Google AdSense, yang mungkin menggunakan kuki untuk menunjukkan iklan yang berkaitan. Anda boleh menguruskannya dalam tetapan iklan Google anda. Vendor pihak ketiga, termasuk Google, menggunakan kuki untuk menyampaikan iklan berdasarkan lawatan terdahulu anda ke tapak ini atau tapak lain, dan kuki pengiklanan Google membolehkan iklan diperibadikan. Penyampaian iklan mungkin mengumpul alamat IP, jenis peranti dan pelayar serta URL halaman anda, dan mungkin menggunakan suar web atau piksel. Anda boleh memilih keluar daripada pengiklanan diperibadikan dalam Google Ads Settings (adssettings.google.com) atau di aboutads.info. Dasar ini dikendalikan oleh Radar Price, dikemas kini terakhir pada 11 Disember 2026; hubungi support@radarprice.org.",
       "Kami mengira lawatan dengan pembilang kami sendiri. Pada setiap paparan halaman kami hanya menyimpan laluan halaman, nama laman asal anda, negara, jenis peranti dan bahasa. Pembilang ini tidak pernah menyimpan alamat IP, kuki atau apa-apa yang mengenal pasti anda, dan statistik ini hanya digunakan secara agregat untuk menambah baik laman.",
       "Kami menggunakan Google Analytics untuk memahami, secara agregat, cara pelawat menggunakan laman ini. Google Analytics mengumpul data penggunaan seperti halaman yang dilawati, lokasi anggaran, dan jenis peranti serta pelayar, dan menetapkan kuki untuk tujuan ini, di bawah dasar privasi Google sendiri. Di Kawasan Ekonomi Eropah, United Kingdom dan Switzerland, storan analitik dan pengiklanan dilumpuhkan secara lalai. Kami tidak pernah menggunakan data ini untuk mengenal pasti pelawat individu, dan anda boleh menarik diri pada bila-bila masa dengan alat tambah pelayar Google Analytics opt-out.",
       "Mesej hubungan juga merekodkan alamat rangkaian dari mana mesej itu dihantar, supaya kami boleh membalas dan mencegah penyalahgunaan. Anda boleh meminta kami memadamkan data anda pada bila-bila masa — lihat halaman pemadaman data."
@@ -719,8 +719,8 @@
       "Jika anda melihat harga yang salah, beritahu kami aset, negara dan tempat anda melihat nilai yang betul."
     ],
     "terms": [
-      "Dengan menggunakan {site}, anda bersetuju dengan syarat ini. Laman ini disediakan untuk maklumat umum.",
-      "Harga, carta dan anggaran bersifat petunjuk, mungkin tertangguh atau salah, dan tidak boleh dijadikan satu-satunya asas untuk dagangan atau pembelian.",
+      "Dengan menggunakan {site}, anda bersetuju dengan terma ini. Tapak disediakan untuk maklumat am. Dikemas kini terakhir: 11 Disember 2026. Halaman mungkin membawa pengiklanan berlabel dan pautan rakan kongsi (afiliasi) yang didedahkan; pembelian melalui pautan afiliasi mungkin memberi kami komisen tanpa kos tambahan kepada anda, dan pengiklanan tidak pernah mengubah harga atau anggaran yang dipaparkan.",
+      "Harga, carta dan anggaran bersifat petunjuk, mungkin tertunda atau salah, dan tidak boleh digunakan sebagai satu-satunya asas untuk dagangan atau pembelian. Sentiasa sahkan harga akhir dengan penjual sebelum berdagang atau membeli.",
       "Anda tidak boleh menyalin data secara besar-besaran atau menjualnya semula. Untuk akses automatik, gunakan API percuma kami dan nyatakan sumber laman.",
       "Kami boleh mengubah atau menghentikan mana-mana bahagian perkhidmatan pada bila-bila masa dan kami tidak bertanggungjawab atas kerugian daripada penggunaannya.",
       "Perkhidmatan ini disediakan oleh Radar Price.",
@@ -733,7 +733,7 @@
     ],
     "cookies": [
       "Kami hanya menggunakan storan pelayar yang diperlukan untuk mengingati bahasa, negara dan tema anda.",
-      "Iklan, apabila diaktifkan, disediakan oleh Google AdSense, yang mungkin menetapkan kuki untuk menunjukkan iklan yang relevan. Anda boleh mengurusnya dalam tetapan iklan Google anda.",
+      "Iklan, apabila diaktifkan, disampaikan oleh Google AdSense, yang mungkin meletakkan kuki untuk menunjukkan iklan yang berkaitan. Anda boleh menguruskannya dalam tetapan iklan Google anda. Vendor pihak ketiga, termasuk Google, menggunakan kuki untuk menyampaikan iklan diperibadikan berdasarkan lawatan terdahulu anda; anda boleh memilih keluar dalam Google Ads Settings (adssettings.google.com) atau di aboutads.info.",
       "Pelawat di wilayah yang memerlukan persetujuan akan ditanya sebelum kuki iklan digunakan.",
       "Kuki analitik: Google Analytics menetapkan kuki (seperti _ga) untuk mengira lawatan dan mengukur cara laman digunakan secara agregat. Di Kawasan Ekonomi Eropah, United Kingdom dan Switzerland, kuki ini kekal dilumpuhkan secara lalai."
     ],
