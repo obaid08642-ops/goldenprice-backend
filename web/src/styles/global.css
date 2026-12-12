@@ -86,6 +86,9 @@ a{color:inherit;text-decoration:none}
    surfaces) and made this button look washed out there */
 .pwa .btn{background:var(--appbtn);color:var(--onappbtn)}
 .pwa .pw-x{background:none;border:0;color:var(--hdmut);font-size:19px;cursor:pointer;padding:4px 8px}
+body.pwa-on .ft{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+.pwa{flex-wrap:wrap}.pwa .btn{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:400px){.pwa .pw-ic{padding:5px}.pwa .pw-ic svg{width:19px;height:19px}}
 .lg i{width:28px;height:28px;border-radius:9px;background:var(--acc);display:grid;place-items:center;color:var(--onacc);font:normal 700 14px "Inter Tight"}
 .nav{display:flex;gap:2px;margin-inline:12px auto;flex:1;min-width:0;align-items:center}
 .nav a{padding:10px 14px;border-radius:99px;color:var(--hdmut);font-weight:500;font-size:14px;white-space:nowrap}
@@ -95,7 +98,7 @@ a{color:inherit;text-decoration:none}
 .ic{width:40px;height:40px;padding:0;display:grid;place-items:center;font-size:15px}
 
 .m{max-width:1258px;margin:16px auto 40px;padding:0 20px;display:grid;gap:14px}
-.tk{display:flex;overflow:hidden;white-space:nowrap;font-size:13px;color:var(--mut);padding:2px 4px}
+.tk{display:flex;overflow:hidden;white-space:nowrap;font-size:13px;color:var(--mut);padding:6px 4px;mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
 .tk b{color:var(--fg);font-weight:600}
 .sr{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:7px 8px;padding-inline-start:16px;box-shadow:var(--sh)}
 .sr input{flex:1;border:0;background:transparent;font:inherit;color:var(--fg);padding:6px 0;min-width:0}.sr input:focus{outline:none}
@@ -168,7 +171,7 @@ a{color:inherit;text-decoration:none}
 .chartbox:fullscreen #chart{flex:1;height:auto;min-height:0}
 .chartbox.fsx{position:fixed;inset:0;z-index:200;background:var(--card);padding:14px 16px;display:flex;flex-direction:column;overflow:auto}
 .chartbox.fsx #chart{flex:1;height:auto;min-height:300px}
-#chart .c-readout{position:absolute;z-index:4;pointer-events:none;background:var(--ink);color:var(--onink);font-size:12px;line-height:1.5;padding:5px 9px;border-radius:8px;white-space:nowrap;display:none;transform:translate(12px,-50%)}
+#chart .c-readout{position:absolute;z-index:4;pointer-events:none;background:var(--ink);color:var(--onink);font-size:12px;line-height:1.5;padding:5px 9px;border-radius:8px;white-space:normal;max-width:min(92%,340px);display:none;transform:translate(12px,-50%)}
 #chart .c-readout.flip{transform:translate(calc(-100% - 12px),-50%)}
 #chart .c-readout .cr-d{opacity:.75;font-size:11px}
 #chart .c-dot{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--chartln);color:var(--chartln);border:1.5px solid var(--card);transform:translate(-50%,-50%);pointer-events:none;z-index:3;animation:cdotpulse 2.4s ease-in-out infinite}
@@ -292,13 +295,13 @@ code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px;direction:lt
 @media(max-width:900px){.mnav{display:grid}}
 @media(min-width:901px) and (max-width:1180px){.nav a{padding:9px 8px;font-size:13px}}
 .tk-in{display:flex;gap:26px;padding-inline-end:26px;flex:none;align-items:center;animation:tkx 38s linear infinite}
-.tk:hover .tk-in{animation-play-state:paused}
+.tk:hover .tk-in,.tk:focus-within .tk-in{animation-play-state:paused}
 @keyframes tkx{to{transform:translateX(-100%)}}
 [dir="rtl"] .tk-in{animation-name:tkxr}
 @keyframes tkxr{to{transform:translateX(100%)}}
 .tk a.tk-i{color:inherit}
 .tk a.tk-i:hover{color:var(--acc)}
-@media (prefers-reduced-motion: reduce){.tk-in{animation:none}}
+@media (prefers-reduced-motion: reduce){.tk{overflow-x:auto;mask-image:none}.tk-in{animation:none}.tk-in[aria-hidden="true"]{display:none}}
 .htiles{grid-template-columns:repeat(auto-fill,minmax(108px,1fr))}
 .htile .tn{display:block}
 .htile .tp{display:block;font-size:14px;margin-top:3px}
