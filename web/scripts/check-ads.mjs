@@ -246,6 +246,12 @@ for (const file of ["src/layouts/Base.astro", "src/pages/index.astro"]) {
 // verification meta only until approval (enabled must stay false).
 if (!ads.includes("https://appsha.adsgravity.io/js/script.js?wkey=KsHDFGb2sT"))
   bad("cointraffic unified code missing/changed");
+for (const marker of ['rail6: { sizes: ["250x250"]', 'rail7: { sizes: ["468x60"]',
+  '"rail3", "rail4", "rail5", "rail6", "rail7"'])
+  if (!ads.includes(marker) && !slot.includes(marker))
+    bad(`strip continuation lost ${marker}`);
+if (!css.includes('.adrail .adslot[data-ad-slot-name="rail7"]{order:7}'))
+  bad("global.css lost rail7 strip order");
 if (!/export const COINTRAFFIC_ENABLED = false;/.test(ads))
   bad("COINTRAFFIC_ENABLED must stay false until placements approved and format proven pop-free");
 for (const marker of ["cointrafficHtml", "__rpCointraffic", "COINTRAFFIC_ENABLED"])
@@ -284,7 +290,7 @@ for (const [file, cap] of TEMPLATES) {
   const units = [...read(file).matchAll(/<AdSlot name="(\w+)"/g)].map((x) => x[1]);
   if (units.length > cap) bad(`density ${units.length} units in ${file} (cap ${cap})`);
   for (const u of units)
-    if (!["side", "rail", "afterData", "mid", "listing", "bottom", "side2", "rail2", "feed", "wide", "railL", "rail3", "rail4", "rail5"].includes(u))
+    if (!["side", "rail", "afterData", "mid", "listing", "bottom", "side2", "rail2", "feed", "wide", "railL", "rail3", "rail4", "rail5", "rail6", "rail7"].includes(u))
       bad(`unknown slot "${u}" in ${file}`);
 }
 

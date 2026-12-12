@@ -656,12 +656,14 @@ html.rp-app .withrail{grid-template-columns:minmax(0,860px)!important}
 .withrail>.adrail{order:1;grid-template-columns:162px 162px;gap:12px}
 .withrail>.adrail2{order:2}
 .adrail .adslot{align-self:start}
-.adrail .adslot[data-ad-slot-name="rail3"],.adrail .adslot[data-ad-slot-name="rail4"],.adrail .adslot[data-ad-slot-name="rail5"]{display:block;grid-column:1/-1}
+.adrail .adslot[data-ad-slot-name="rail3"],.adrail .adslot[data-ad-slot-name="rail4"],.adrail .adslot[data-ad-slot-name="rail5"],.adrail .adslot[data-ad-slot-name="rail6"],.adrail .adslot[data-ad-slot-name="rail7"]{display:block;grid-column:1/-1}
 .adrail .adslot[data-ad-slot-name="rail"]{order:1}
 .adrail .adslot[data-ad-slot-name="rail2"]{order:2}
 .adrail .adslot[data-ad-slot-name="rail3"]{order:3}
 .adrail .adslot[data-ad-slot-name="rail4"]{order:4}
 .adrail .adslot[data-ad-slot-name="rail5"]{order:5}
+.adrail .adslot[data-ad-slot-name="rail6"]{order:6}
+.adrail .adslot[data-ad-slot-name="rail7"]{order:7}
 .adrail .adslot[data-ad-empty="1"]:not([data-ad-filled="1"]){display:none}
 /* Owner 2026-12-12: rail ad is part of the page, never fixed/sticky —
    the sticky rail squeezed the whole page into the remaining width and
