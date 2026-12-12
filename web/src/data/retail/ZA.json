@@ -1,7 +1,7 @@
 {
  "country": "ZA",
  "tier": 1,
- "verifiedAt": "2026-12-10",
+ "verifiedAt": "2026-12-12",
  "confidence": "low",
  "defaultKarat": 9,
  "gold": {
@@ -25,13 +25,17 @@
   "vatBullionPct": 15,
   "importDutyPct": null,
   "makingPct": null,
-  "barPremiumPct": {},
+  "barPremiumPct": {
+   "100g": 52.54,
+   "500g": 31.16,
+   "1000g": 30.54
+  },
   "barBuybackDiscountPct": {
    "typical": 5
   },
   "usedGoldDiscountPct": null
  },
- "notes": "Wave1 2026-12-10 two samples: Krugerrand fractional fine-gram ladder 3 sellers; minted bars VAT-incl ~24-28% not blended. SARS standard VAT is 15%: bars and jewellery are standard-rated; only SARB gold coins (Krugerrands) are zero-rated (VAT Act s11(1)(k)). MetCon's published buy-back table: minted gold bars at metal price -2%, silver bars -5% (VAT added back for SA residents on undamaged bars bou",
+ "notes": "Wave10 silver 2026-12-12 samples 11:49 and ~13:00 UTC (~70min): median cheapest plain-bar premium vs spot R761.70/oz, avg of samples, VAT 15% incl; Knox/SA Bullion/African Bullion/Silver-Sphere/MetCon (100g MetCon only, declared). Coins/collectible excluded. Gold ladder unchanged wave1; low confidence pending quotes on older sources.",
  "sources": [
   {
    "name": "South African Revenue Service - Value-Added Tax",
@@ -67,6 +71,36 @@
    "name": "Knox",
    "url": "https://knox.co.za",
    "what": "Wave1 2026-12-10 licensed-seller bar ladder sample 1 ~11:23 UTC + sample 2 ~12:33 UTC (news/Telegram/social corroboration only, never sole basis); median premium vs global spot x FX per size."
+  },
+  {
+   "name": "Knox bullion shop",
+   "url": "https://knox.co.za/bullion/",
+   "what": "Wave10 silver sample 2026-12-12: 1kg fine silver cast bar R31,569.18; authorised Krugerrand dealer (Rand Refinery directory).",
+   "quote": "1kg Fine Silver Cast Bar R31,569.18 Add to basket"
+  },
+  {
+   "name": "SA Bullion shop",
+   "url": "https://sabullion.co.za/shop",
+   "what": "Wave10 silver sample 2026-12-12: 500g cast bar ZAR 16,369.90, 1kg cast bar ZAR 32,740.82, 1oz minted bar ZAR 1,267.27.",
+   "quote": "500g SA Bullion Silver Bar (99.99) SA Bullion ZAR 16,369.90"
+  },
+  {
+   "name": "African Bullion shop",
+   "url": "https://africanbullion.co.za/shop/",
+   "what": "Wave10 silver sample 2026-12-12: 1kg Rand Refinery bar R31,989.78, 1oz Rand Refinery bar R1,012.60.",
+   "quote": "1 kg Silver Rand Refinery Bar R31,989.78 Add to basket"
+  },
+  {
+   "name": "Silver-Sphere 500g MetCon bar",
+   "url": "https://www.silver-sphere.co.za/product/500-gram-metcon-silver-bar-99-99/",
+   "what": "Wave10 silver sample 2026-12-12: 500g cast bar R15,750.00 incl. VAT; 1kg Rand Refinery bar R31,600.00 incl. VAT.",
+   "quote": "500 Gram Out of Africa Silver Bar 99.99% R15,750.00 incl. VAT"
+  },
+  {
+   "name": "MetCon silver shop",
+   "url": "https://wealth.metcon.co.za/shop/?filter_shop-by-metal=silver&per_page=30",
+   "what": "Wave10 silver sample 2026-12-12: 100g minted bar R3,736.55, 1kg cast bar R32,308.49, 1oz minted bar R1,223.23 (refiner-direct, VAT incl).",
+   "quote": "100g Fine Silver Minted Bar MC Square R3,736.55"
   }
  ]
 }
