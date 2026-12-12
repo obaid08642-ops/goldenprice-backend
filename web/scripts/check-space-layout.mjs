@@ -62,7 +62,15 @@ need("styles/global.css", [".homeintro:has(>#brief)",".pairintro{grid-template-c
   "grid-column:1/-1",
   "@media(max-width:509px)",
   '.adslot[data-ad-slot-name="rail"]:not([data-ad-filled="1"]){display:none}',"@media(max-width:329px)",
-  ".withrail table:not(.twide){width:100%}"]);
+  ".withrail table:not(.twide){width:100%}",
+  // Large-desktop fill (owner 2026-12-12 late): row must keep widening
+  // past 1486px and the strip must re-flow to three columns, or a
+  // 1920px screen gets ~217px dead gutters each side again.
+  "@media(min-width:1600px)","max-width:1634px",
+  "grid-template-columns:minmax(0,900px) 670px",
+  "grid-template-columns:162px 162px 322px",
+  "@media(min-width:1900px)","max-width:1834px",
+  "grid-template-columns:minmax(0,1100px) 670px"]);
 if (read("styles/global.css").includes(".withrail:has(>.adrail .adslot){")) { console.error("EMPTY RAIL TRACK reserved when all rail units collapse"); fail++; }
 // Positions re-audit (2026-12-12): the loader prunes adjacent stacked
 // slots and never assigns the desktop rail below 1024px, so the
