@@ -18,6 +18,24 @@ const alternates = [
   { hreflang: "x-default", href: `/en/compare/radar-price-vs-${c.slug}/` },
 ];
 const country = COUNTRIES.find((x) => langsFor(x)[0] === lang) ?? COUNTRIES.find((x) => langsFor(x).includes(lang)) ?? COUNTRIES.find((x) => x.code === "US")!;
+
+// Editorial batch 5: deep original piece, EN/AR (this route is en/ar only).
+// Every figure is computed from this comparison's own rows/lists/sources.
+// Neutral reading guide; no superlatives, no new claims about either side.
+const cmpOneAr = lang === "ar";
+const cmpOneHead = cmpOneAr ? "كيف تقرأ هذه المقارنة دون أن تختارك هي" : "How to read this comparison without letting it choose for you";
+const cmpOneParas: string[] = [
+  cmpOneAr
+    ? `تقارن هذه الصفحة بين رادار الأسعار و${c.name} في ${tx.rows.length} عاملًا، مع ${tx.radarPros.length} نقاط قوة و${tx.radarCons.length} نقاط ضعف مسجلة لنا، و${tx.compPros.length} نقاط قوة و${tx.compCons.length} نقاط ضعف مسجلة للطرف الآخر، و${c.sources.length} مصادر مرتبطة أسفل الصفحة، وآخر تحقق بتاريخ ${CHECKED}. ابدأ من هنا لا من الخلاصة: الخلاصة رأينا الموجز، أما الجدول فهو الدليل الذي بُني عليه، وقارئ يريد الحكم بنفسه يقرأ العوامل التي تهمه هو — بلده ولغته والأصل الذي يتابعه — لا العوامل التي تهم كاتب المقارنة. مقارنة تفوز في عشرة عوامل لا تعنيك وتخسر في العامل الوحيد الذي جئت من أجله هي مقارنة خاسرة بالنسبة لك مهما قال عنوانها.`
+    : `This page compares Radar Price with ${c.name} across ${tx.rows.length} factors, with ${tx.radarPros.length} strengths and ${tx.radarCons.length} weaknesses recorded for us, ${tx.compPros.length} strengths and ${tx.compCons.length} weaknesses recorded for the other side, ${c.sources.length} sources linked below, and a last check dated ${CHECKED}. Start there, not from the verdict: the verdict is our summary, while the table is the evidence it was built on, and a reader who wants to judge independently reads the factors that matter to them — their country, their language, the asset they follow — not the factors that mattered to whoever wrote the comparison. A comparison that wins on ten factors you do not care about and loses on the one you came for is a losing comparison for you, whatever its headline says.`,
+  cmpOneAr
+    ? `انتبه لثلاثة فخاخ في أي مقارنة أسعار، هذه أو غيرها. الأول: عامل مكتوب بصيغة لا يمكن التحقق منها — «أسعار دقيقة» أو «تغطية واسعة» بلا رقم ولا تاريخ — فاسأل دائمًا: كم دولة؟ كم لغة؟ ومتى فُحص ذلك؟ الثاني: مقارنة سعر مرجعي عالمي بسعر بيع محلي وكأنهما الشيء نفسه؛ فالأول نقطة وسط نظرية والثاني ما تدفعه فعلًا عند متجر، والفرق بينهما علاوة ومصنعية وضريبة لا خطأ في أي منهما. الثالث: لقطة قديمة تُقدَّم كحقيقة دائمة؛ فالمواقع تتغير، ولهذا تحمل هذه الصفحة تاريخ تحققها ظاهرًا، وما تجاوز تاريخه بلا تحديث يجب أن يُقرأ كتاريخ لا كحاضر.`
+    : `Watch for three traps in any price comparison, this one included. First, a factor written so it cannot be checked — "accurate prices" or "wide coverage" with no number and no date — so always ask: how many countries, how many languages, and when was that verified? Second, comparing a global reference price with a local selling price as if they were the same thing: the first is a theoretical midpoint, the second is what you actually pay at a shop, and the gap between them is premium, making charge and tax, not an error in either. Third, an old snapshot presented as a permanent truth: sites change, which is why this page carries its checked date openly, and anything past its date without an update should be read as history, not as the present.`,
+  cmpOneAr
+    ? `وأخيرًا، هذه واحدة من ${COMPARISONS.length} مقارنات منشورة لدينا، ونحن طرف فيها، فعاملها بما تستحقه مقارنات الأطراف: نقطة بداية للتحقق لا نهاية له. افتح المصادر أسفل الصفحة، وجرّب الصفحة نفسها التي ستستخدمها يوميًا في الموقعين — سعر بلدك بعملتك ولغتك — وقارن ما تراه بعينك بما قرأته هنا. إن وجدت عاملًا تغيّر أو معلومة أخطأنا فيها، راسلنا وسنصححها؛ فالمقارنة التي لا تقبل التصحيح إعلان، لا مقارنة. المصدر: قاعدة بيانات رادار الأسعار.`
+    : `Finally, this is one of ${COMPARISONS.length} comparisons we publish, and we are a party to it, so treat it as party-written comparisons deserve: a starting point for verification, not the end of it. Open the sources below, try the exact page you would use daily on both sites — your country's price in your currency and language — and compare what you see with what you read here. If you find a factor that has changed or a fact we got wrong, write to us and we will correct it; a comparison that cannot be corrected is an advertisement, not a comparison. Source: Radar Price database.`,
+];
+
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/compare/radar-price-vs-${c.slug}/`} alternates={alternates} title={`${tx.title} – ${SITE_NAME}`} description={tx.hubLine}>
   <main class="m" id="page">
@@ -47,6 +65,8 @@ const country = COUNTRIES.find((x) => langsFor(x)[0] === lang) ?? COUNTRIES.find
       <ul>{c.sources.map((s) => <li><a href={s.href} rel="noopener" target="_blank">{s.label}</a></li>)}
       <li><a href={c.url} rel="noopener" target="_blank">{c.name}</a></li></ul>
     </section>
+    <section class="card prose"><h2>{cmpOneHead}</h2>{cmpOneParas.map((p) => <p>{p}</p>)}
+    <p><a href={`/${lang}/methodology/`}>{cmpOneAr ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p></section>
     <AdSlot name="feed" lang={lang} />
     </div><aside class="adrail"><AdSlot name="rail" lang={lang} /><AdSlot name="rail2" lang={lang} /></aside></div>
     <AdSlot name="bottom" lang={lang} />
