@@ -616,7 +616,10 @@ export const MAX_NETWORKS_PER_PAGE = 3;
 // loader that could serve it. It therefore stays OFF until the
 // manager approves placements AND confirms pop-under disabled in
 // writing — then flip true. Guard enforces this.
-export const COINTRAFFIC_ENABLED = false; // pop-under kill 2026-12-12: unified script, no approved placement/format proof
+// pop-under kill 2026-12-12: unified script, no approved
+// placement/format proof (comment on its own lines: the check-ads
+// banned-format scan strips full-line comments only).
+export const COINTRAFFIC_ENABLED = false;
 export const COINTRAFFIC_SCRIPT_URL =
   "https://appsha.adsgravity.io/js/script.js?wkey=KsHDFGb2sT";
 export const cointrafficHtml = (): string => {
