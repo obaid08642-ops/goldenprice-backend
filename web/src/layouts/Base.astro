@@ -16,7 +16,7 @@ import { hasCoins } from "../data/coins";
 import { hasCityPage } from "../data/cities";
 import { cstr } from "../data/city-strings";
 import { assetName } from "../lib/render";
-import { AD_SLOTS, adsSupported, cointrafficHtml, hilltopTrialHtml, infolinksHtml } from "../lib/ads";
+import { AD_SLOTS, adsSupported, cointrafficHtml, hilltopTrialHtml, infolinksHtml, monetagHtml } from "../lib/ads";
 
 interface Props {
   lang: Lang; country: Country; slug: string; title: string; description: string;
@@ -736,5 +736,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
   {!noAds && <Fragment set:html={hilltopTrialHtml("videoSlider")} />}
   {!noAds && <Fragment set:html={hilltopTrialHtml("inPagePush")} />}
   {!noAds && <Fragment set:html={hilltopTrialHtml("vast")} />}
+  {!noAds && <Fragment set:html={monetagHtml("inPagePush")} />}
+  {!noAds && <Fragment set:html={monetagHtml("push")} />}
 </body>
 </html>
