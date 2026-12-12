@@ -8,7 +8,7 @@ import { costsFor, hasCosts } from "../../../data/costs";
 import MandiTable from "../../../components/MandiTable.astro";
 import { adminNoticeFor, noticesForCountry } from "../../../data/admin-notices";
 import { ASSETS } from "../../../data/assets";
-import { renderAdminNotice } from "../../../lib/render";
+import { renderAdminNotice, unitLabel } from "../../../lib/render";
 import { getData } from "../../../lib/api";
 import { t } from "../../../i18n/ui";
 import { countryName, fmt } from "../../../lib/format";
@@ -74,7 +74,7 @@ const tailNotices = ["palm-oil", "urea", "dap"].map((slug) => { const notice = a
 // Every administered notice for this country (India MSP table, procurement
 // floors) as one citable list; crops without a catalogue asset page are
 // only reachable here.
-const noticeRows = noticesForCountry(country.code).map(({ slug, notice: n }) => ({ slug, label: lang === "ar" && n.labelAr ? n.labelAr : n.label, price: `${n.valueMax != null && n.valueMax !== n.value ? `${n.value}–${n.valueMax}` : n.value} ${n.cur} / ${n.unit.startsWith("bag") ? `${n.kgPerUnit} kg bag` : n.unit.startsWith("bushel") ? "bushel" : n.unit}`, season: n.season, src: n.src, date: n.date }));
+const noticeRows = noticesForCountry(country.code).map(({ slug, notice: n }) => ({ slug, label: lang === "ar" && n.labelAr ? n.labelAr : n.label, price: `${n.valueMax != null && n.valueMax !== n.value ? `${n.value}–${n.valueMax}` : n.value} ${n.cur} / ${n.unit.startsWith("bag") || n.unit.startsWith("bushel") ? unitLabel(lang, n.unit) : n.unit}`, season: n.season, src: n.src, date: n.date }));
 {
   const seenFaq = new Set<string>();
   for (let i = 0; i < faq.length; i++) { const k = faq[i][0].trim().toLowerCase().replace(/\s+/g, " "); if (!k || seenFaq.has(k)) { faq.splice(i, 1); i--; } else seenFaq.add(k); }

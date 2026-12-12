@@ -158,7 +158,7 @@ if (view === "asset" && a.sym === "GOLD" && gp && faq.length) {
 // publisher and date, only where a verified notice exists.
 if (view === "asset" && notice && faq.length) {
   const label = lang === "ar" && notice.labelAr ? notice.labelAr : notice.label;
-  const unit = notice.unit === "bag64" ? "64 kg bag" : notice.unit === "litre" ? t(lang, "per_litre") : unitLabel(lang, notice.unit);
+  const unit = notice.unit === "bag64" ? unitLabel(lang, "bag64") : notice.unit === "litre" ? t(lang, "per_litre") : unitLabel(lang, notice.unit);
   const price = notice.valueMax != null && notice.valueMax !== notice.value ? `${fmt(lang, notice.value)}–${fmt(lang, notice.valueMax)}` : fmt(lang, notice.value);
   faq.push([t(lang, "an_faq_q", { asset: aName, country: cn }), `${t(lang, "an_line", { label, price, cur: notice.cur, unit, season: notice.season, src: notice.src, date: notice.date })} ${t(lang, "an_note", { country: cn })}`]);
 }

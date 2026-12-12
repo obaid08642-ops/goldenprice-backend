@@ -123,6 +123,16 @@ if (!ads.includes("IntersectionObserver")) bad("loader lost lazy fill");
 if (!slot.includes("adLabel(lang)")) bad("AdSlot lost visible ad label");
 if (!css.includes(".adslot .adlabel")) bad("global.css lost .adlabel rule");
 if (!css.includes("min-height:calc(var(--adh")) bad("global.css lost reserved ad height");
+// Reserve must equal the real frame: 26px top pad + 10px bottom pad +
+// 4px borders = 40px (audit 2026-12-12: +37 shifted/clipped every fill).
+if (css.includes("+ 37px") || ads.includes("pick.h+37"))
+  bad("ad reserve back to +37px (3px short of the 40px frame)");
+if (!ads.includes("pick.h+40") || !css.includes("+ 40px"))
+  bad("ad reserve lost exact +40px frame height");
+// Visible label and aria-label must come from the same localized
+// adLabel(lang) — a hard-coded English aria-label leaked into AR pages.
+if (ads.includes('aria-label="Advertisement"') || slot.includes('aria-label="Advertisement"'))
+  bad("hard-coded English aria-label on ad slot (use adLabel(lang))");
 if (!css.includes("html.rp-app .adslot{display:none}")) bad("global.css lost app-shell ad hide");
 // Table/ad-frame layout contract (owner 2026-12-12): fixed data column,
 // tables fill their card, column separators, frames hug the creative,
@@ -502,7 +512,7 @@ for (const marker of ["function prune(els)", "function adjacent(a,b)",
     "function rank(el)", "createRange",
     '(n==="rail"||n==="rail3"||n==="rail4"||n==="rail5")&&window.innerWidth<1024',
     'slotName(prev)==="side"&&n==="side2"',
-    "pick.h+40"])
+    "pick.h+40", "about:blank", "naturalWidth>0"])
   if (!ads.includes(marker)) bad(`loader lost positions re-audit behaviour ${marker}`);
 if (ads.includes("MOBILE380") || ads.includes("(max-width:380px)"))
   bad("mobile matching breakpoint regressed to 380px (390px+ phones back on greedy 160x300)");
