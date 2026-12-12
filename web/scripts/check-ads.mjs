@@ -134,11 +134,11 @@ for (const marker of [".withrail{grid-template-columns:minmax(0,860px)",
   "width:min(100%,var(--adw,100%))",
   '.adslot[data-ad-empty="1"]:not([data-ad-filled="1"]){display:none}',
   '.adslot[data-ad-filled="1"] .adlabel{opacity:1',
-  ".withrail>.adrail{order:-1}",
+  ".withrail>.adrail{order:1;grid-template-columns:162px 162px",
   "@media(min-width:1440px)",
   "max-width:1480px",
-  "grid-template-columns:302px minmax(0,900px)",
-  "302px minmax(0,900px) 162px",
+  "grid-template-columns:minmax(0,900px) 336px",
+  "minmax(0,900px) 336px 162px",
   ".adrail2{display:none"])
   if (!css.includes(marker)) bad(`global.css lost layout rule ${marker}`);
 if (css.includes("min-width:min(100%,440px)")) bad("global.css regained the floating 440px table island");
@@ -171,8 +171,10 @@ for (const marker of ["function choose(el)", "__rpJob", 'getAttribute("height")'
   if (!ads.includes(marker)) bad(`loader lost v3 behaviour ${marker}`);
 if (ads.includes("fitting=[opts[opts.length-1]]") || ads.includes("return fitting[0]"))
   bad("loader regained duplicate-key / oversized-banner fallback");
-if (!css.includes("grid-template-columns:302px minmax(0,860px)"))
-  bad("rail must be 302px on inline-start beside 860px data (rail2 300x250 fit + owner widen/rail-side order)");
+if (!css.includes("grid-template-columns:minmax(0,860px) 336px"))
+  bad("content must be inline-start 860px, end-rail strip 336px two 160px columns (approved mockup 2026-12-12)");
+if (css.includes(".withrail>.adrail{order:-1}"))
+  bad("rail regained inline-start order (content must start, ads end)");
 // AdSense loader stays out while every unit id is empty (dead script).
 if (existsSync(new URL("src/layouts/Base.astro", root)) &&
     !read("src/layouts/Base.astro").includes("Object.values(AD_SLOTS).some"))
@@ -252,7 +254,7 @@ for (const [file, cap] of TEMPLATES) {
   const units = [...read(file).matchAll(/<AdSlot name="(\w+)"/g)].map((x) => x[1]);
   if (units.length > cap) bad(`density ${units.length} units in ${file} (cap ${cap})`);
   for (const u of units)
-    if (!["side", "rail", "afterData", "mid", "listing", "bottom", "side2", "rail2", "feed", "wide", "railL"].includes(u))
+    if (!["side", "rail", "afterData", "mid", "listing", "bottom", "side2", "rail2", "feed", "wide", "railL", "rail3", "rail4", "rail5"].includes(u))
       bad(`unknown slot "${u}" in ${file}`);
 }
 
@@ -271,11 +273,12 @@ const trial = ads.slice(ads.indexOf("export const HILLTOP_TRIAL:"));
 const trialFormats = [...trial.matchAll(/\{ enabled: (\w+), codeUrl: "([^"]*)"/g)];
 if (trialFormats.length !== 3)
   bad(`hilltop trial formats ${trialFormats.length} != 3`);
-// Phase A: floating formats OFF (stacked +18 sexual card seen), VAST
-// in-player only ON. Order in HILLTOP_TRIAL: inPagePush, videoSlider, vast.
+// Owner re-enabled floating 2026-12-12 evening (owner contacted
+// HilltopAds re +18 panel settings; second card was Infolinks, still
+// off, so one push card). Order: inPagePush, videoSlider, vast.
 const trialStates = trialFormats.map((m) => m[1]).join(",");
-if (trialStates !== "false,false,true")
-  bad(`hilltop trial states ${trialStates} != false,false,true (floating off, VAST only)`);
+if (trialStates !== "true,true,true")
+  bad(`hilltop trial states ${trialStates} != true,true,true (owner re-enable 2026-12-12)`);
 for (const m of trialFormats)
   if (!m[2].startsWith("https://"))
     bad("hilltop trial format non-https codeUrl");
@@ -305,8 +308,8 @@ const clickadu = entries.find((e) => e.name === "clickadu");
 if (clickadu && !clickadu.slots.includes('"railL"')) bad("clickadu registry lost railL slot");
 if (adsterra && adsterra.slots.includes('"railL"')) bad("adsterra must never fill railL (duplicate 160x600 key)");
 if (adcash && adcash.slots.includes('"railL"')) bad("adcash has no 160x600 zone; must never fill railL");
-if (hilltop && hilltop.sizes.includes("inpagepush")) bad("hilltop registry regained floating inpagepush");
-if (hilltop && hilltop.sizes.includes("videoslider")) bad("hilltop registry regained floating videoslider");
+if (hilltop && !hilltop.sizes.includes("inpagepush")) bad("hilltop registry lost inpagepush (owner re-enable)");
+if (hilltop && !hilltop.sizes.includes("videoslider")) bad("hilltop registry lost videoslider (owner re-enable)");
 
 // Phase 3 mobile contract (<=380px, 2026-12-12): separate
 // non-competing per-slot plans from existing keys/zones only
@@ -343,8 +346,8 @@ if (!nativeMarkup.includes('const pb = `300x250:'))
 if (nativeMarkup.includes("320x50") || nativeMarkup.includes("250x250"))
   bad("native bottom fallback regained non-300x250 size");
 for (const marker of ["@media(max-width:380px)", "@media(max-width:329px)",
-    ".withrail:has(>.adrail .adslot){grid-template-columns:302px minmax(0,860px)",
-    ".withrail:has(>.adrail .adslot){grid-template-columns:302px minmax(0,900px)"])
+    ".withrail:has(>.adrail .adslot){grid-template-columns:minmax(0,860px) 336px",
+    ".withrail:has(>.adrail .adslot){grid-template-columns:minmax(0,900px) 336px"])
   if (!css.includes(marker)) bad(`global.css lost phase3/stable-rail rule ${marker}`);
 if (/\.withrail:has\(>\.adrail \.adslot:not\(\[data-ad-empty[^}]*grid-template-columns/.test(css))
   bad("rail collapse recenters the data column again (phase 1.7)");
@@ -378,6 +381,21 @@ if (existsSync(new URL("src/layouts/Base.astro", root))) {
       "{!noAds && adsSupported(lang)"])
     if (!base.includes(marker)) bad(`Base.astro lost noAds gate ${marker}`);
 }
+
+// Approved end-rail contract (2026-12-12 mockup): content inline-start,
+// two-column stacked strip inline-end, in-content units kept, strip
+// stack desktop-only, Hilltop floating re-enabled by owner.
+for (const marker of ['"rail3", "rail4", "rail5"',
+  'rail3: { sizes: ["300x250", "160x300"]',
+  'rail4: { sizes: ["160x300", "320x50"]',
+  'rail5: { sizes: ["320x50", "160x300"]'])
+  if (!ads.includes(marker)) bad(`end-rail strip lost ${marker}`);
+for (const marker of ["grid-template-columns:minmax(0,860px) 336px",
+  ".withrail>.railmain{order:0}",
+  ".withrail>.adrail{order:1;grid-template-columns:162px 162px",
+  '.adrail .adslot[data-ad-slot-name="rail3"]',
+  "grid-column:1/-1"])
+  if (!css.includes(marker)) bad(`end-rail css lost ${marker}`);
 
 if (fail) { console.error(`check-ads: ${fail} failure(s)`); process.exit(1); }
 console.log("check-ads OK");

@@ -20,6 +20,21 @@ const rotated =
   net === "adsterra" ? adsterraSlotHtml(name, lang)
   : net === "adcash" ? adcashSlotHtml(name, lang)
   : "";
+// Approved end-rail strip (2026-12-12 mockup): the rail slot also
+// renders the stacked varied units under rail/rail2 (rail3 spanning
+// both 160px columns, rail4 second-column, rail5 spanning strip),
+// rotating through the same registry. One choke point here gives
+// every withrail template the full strip without template edits;
+// in-content/top/bottom slots are untouched. Strip stack is
+// desktop-only via CSS (<1024px hidden, loader collapses it there
+// without consuming a key/zone).
+const strip = name === "rail"
+  ? (["rail3", "rail4", "rail5"] as const).map((n) => {
+      const sn = pickNetwork(n, lang, Astro.url.pathname);
+      return sn === "adsterra" ? adsterraSlotHtml(n, lang)
+        : sn === "adcash" ? adcashSlotHtml(n, lang) : "";
+    }).join("")
+  : "";
 ---
 {net === "adsense" && (
   <div class="adslot" data-ad-network="adsense" data-ad-slot-name={name} role="complementary" aria-label="Advertisement">
@@ -29,3 +44,4 @@ const rotated =
   </div>
 )}
 {rotated && <Fragment set:html={rotated} />}
+{strip && <Fragment set:html={strip} />}

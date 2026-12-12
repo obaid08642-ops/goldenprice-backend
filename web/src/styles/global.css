@@ -580,6 +580,7 @@ html.rp-app .adslot{display:none}
 html.rp-app .adrail{display:none!important}
 html.rp-app .adrail2{display:none!important}
 html.rp-app .withrail{grid-template-columns:minmax(0,860px)!important}
+.adslot[data-ad-slot-name="rail3"],.adslot[data-ad-slot-name="rail4"],.adslot[data-ad-slot-name="rail5"]{display:none}
 .side .adslot{margin-block:0}
 /* Desktop data-column layout (owner complaints 2026-12-11 tables
    stretched the full 1240px row; 2026-12-12 the compressed tables
@@ -620,15 +621,28 @@ html.rp-app .withrail{grid-template-columns:minmax(0,860px)!important}
 /* Rail track is stable once a rail slot rendered: if both rail units
    no-fill and collapse, the data column keeps its position instead
    of recentering (Phase 1.7) — no page jump on collapse. */
-/* Layout phases 2026-12-12 (owner: content ~70%, rail inline-start):
-   data column 680 -> 860px (900px at >=1440 below), rail column FIRST
-   in grid order = inline-start side (RTL right, LTR left) via logical
-   grid flow; DOM order unchanged. 302+22+860=1184 <= 1200px row. */
+/* APPROVED end-rail layout 2026-12-12 evening (mockups layout-ar/en):
+   content FIRST in grid order = inline-START side (RTL right, LTR
+   left — reading start), ad strip LAST = inline-END side (RTL left,
+   LTR right) via logical grid flow; DOM order unchanged. Strip is
+   TWO 160px columns side by side (162+12+162=336px) with varied
+   stacked units: rail 160x600 + rail2 160x300 side by side, rail3
+   300x250 spanning both, rail4 160x300, rail5 320x50 spanning both.
+   In-content/top/bottom units kept. 860+22+336=1218, content flexes
+   to the 1200px row. Empty strip units collapse, no white boxes. */
 .withrail{grid-template-columns:minmax(0,860px);justify-content:center;align-items:start}
-.withrail:has(>.adrail .adslot){grid-template-columns:302px minmax(0,860px);gap:22px}
-.withrail>.adrail{order:-1}
+.withrail:has(>.adrail .adslot){grid-template-columns:minmax(0,860px) 336px;gap:22px}
 .withrail>.railmain{order:0}
-.withrail>.adrail2{order:1}
+.withrail>.adrail{order:1;grid-template-columns:162px 162px;gap:12px}
+.withrail>.adrail2{order:2}
+.adrail .adslot[data-ad-slot-name="rail3"],.adrail .adslot[data-ad-slot-name="rail4"],.adrail .adslot[data-ad-slot-name="rail5"]{display:block}
+.adrail .adslot[data-ad-slot-name="rail3"],.adrail .adslot[data-ad-slot-name="rail5"]{grid-column:1/-1}
+.adrail .adslot[data-ad-slot-name="rail"]{order:1}
+.adrail .adslot[data-ad-slot-name="rail2"]{order:2}
+.adrail .adslot[data-ad-slot-name="rail3"]{order:3}
+.adrail .adslot[data-ad-slot-name="rail4"]{order:4}
+.adrail .adslot[data-ad-slot-name="rail5"]{order:5}
+.adrail .adslot[data-ad-empty="1"]:not([data-ad-filled="1"]){display:none}
 /* Owner 2026-12-12: rail ad is part of the page, never fixed/sticky —
    the sticky rail squeezed the whole page into the remaining width and
    read as a distortion. Static in-flow: it scrolls away with content. */
@@ -721,9 +735,9 @@ th.n,td.n{width:1%}
 @media(min-width:1440px){
 .m,.hd-in,.hd-nav,.ft,.appstrip{max-width:1480px}
 .withrail{grid-template-columns:minmax(0,1000px)}
-.withrail:has(>.adrail .adslot){grid-template-columns:302px minmax(0,900px);gap:24px}
+.withrail:has(>.adrail .adslot){grid-template-columns:minmax(0,900px) 336px;gap:24px}
 .withrail:has(>.adrail2 .adslot){grid-template-columns:minmax(0,900px) 162px;gap:24px}
-.withrail:has(>.adrail .adslot):has(>.adrail2 .adslot){grid-template-columns:302px minmax(0,900px) 162px;gap:24px}
+.withrail:has(>.adrail .adslot):has(>.adrail2 .adslot){grid-template-columns:minmax(0,900px) 336px 162px;gap:24px}
 .adrail2:has(.adslot:not([data-ad-empty="1"]),.adslot[data-ad-filled="1"]){display:grid;gap:14px}
 }
 .htiles{align-items:start}

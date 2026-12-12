@@ -7,10 +7,17 @@
 //
 // Manual units only: no Auto ads, pop-ups or vignettes are ever injected.
 //
-// Density budget (owner empty-space order, 2026-12-12; layout phases
-// 2026-12-12: data column widened to 860/900px, rail on inline-start,
-// second 160px column structured but zone-gated — rendered density
-// unchanged, still <=6/page and <=3 networks/page): every dead area
+// Density budget (owner empty-space order, 2026-12-12; APPROVED
+// end-rail layout 2026-12-12 evening, mockups layout-ar/en.png:
+// content on the inline-START side (RTL right / LTR left), the ad
+// strip on the inline-END side as TWO 160px columns side by side with
+// varied stacked units below (rail 160x600 + rail2 160x300, then
+// rail3 300x250 spanning both, rail4 160x300, rail5 320x50 spanning
+// both), rotating networks; in-content/top/bottom units KEPT exactly
+// as before per owner. Rendered density <=9/page (6 kept + 3 strip
+// stack, each collapsing empty with no white box when its distinct
+// key/zone is already used on the page) and <=3 networks/page.
+// Every dead area
 // carries a size-matched in-flow slot, capped at six units per page and
 // never stacked adjacently without content between. Gold/silver asset
 // six (side, afterData, feed, rail, rail2, bottom — mid stays suppressed
@@ -55,6 +62,13 @@ export const AD_SLOTS = {
   feed: "",
   // Full-row leaderboard between full-width sections (home, boards).
   wide: "",
+  // End-rail stacked units (approved mockup): rail3 spans both 160px
+  // columns under rail/rail2, rail4 is a second 160 column unit,
+  // rail5 a spanning strip. Desktop strip only (hidden <1024px,
+  // loader collapses them there without consuming a key/zone).
+  rail3: "",
+  rail4: "",
+  rail5: "",
   // Second desktop ad column (inline-end, >=1440px only): Clickadu
   // 160x600 ONLY, distinct inventory. Empty zone = renders nothing at
   // all (no white box); Adsterra/Adcash must never fill it (their
@@ -190,6 +204,9 @@ export const AD_SLOT_PLAN: Record<
   // Clickadu 160x600 zone exists; pickNetwork never routes railL to
   // Adsterra/Adcash (duplicate-key blank), so this plan never injects.
   railL: { sizes: ["160x600", "160x300"], reserveD: 600, reserveM: 300 },
+  rail3: { sizes: ["300x250", "160x300"], reserveD: 250, reserveM: 250 },
+  rail4: { sizes: ["160x300", "320x50"], reserveD: 300, reserveM: 300 },
+  rail5: { sizes: ["320x50", "160x300"], reserveD: 50, reserveM: 50 },
 };
 
 /** Phase 3 mobile plan (<=380px, owner screenshots 2026-12-12): a
@@ -223,6 +240,9 @@ export const MOBILE_SLOT_PLAN: Record<AdSlotName, MobileAdCandidate[]> = {
   rail2: [{ net: "adsterra", size: "300x250" }, { net: "adcash", size: "300x250" }, { net: "adsterra", size: "320x50" }],
   bottom: [{ net: "adsterra", size: "300x250" }, { net: "adcash", size: "300x250" }],
   railL: [],
+  rail3: [],
+  rail4: [],
+  rail5: [],
 };
 
 /** data-ad-mobile attribute: the slot's <=380px candidates with the
@@ -387,6 +407,8 @@ export const ADCASH_SLOT_PLAN: Partial<
   rail2: { sizes: ["300x250", "250x250"], reserveD: 250, reserveM: 250 },
   feed: { sizes: ["300x250", "250x250"], reserveD: 250, reserveM: 250 },
   wide: { sizes: ["728x90", "300x250", "250x250"], reserveD: 90, reserveM: 250 },
+  rail3: { sizes: ["300x250", "250x250"], reserveD: 250, reserveM: 250 },
+  rail5: { sizes: ["250x250"], reserveD: 250, reserveM: 250 },
 };
 
 /** Markup for one Adcash slot; the shared loader (AD_LOADER_JS) loads
@@ -499,7 +521,7 @@ export const AD_NETWORKS: AdNetworkConfig[] = [
   { name: "adsense", enabled: true, configured: true,
     slots: ["side", "afterData", "mid", "listing", "side2", "feed", "wide"], sizes: ["responsive"], weight: 100 },
   { name: "adsterra", enabled: ADSTERRA_ENABLED, configured: true,
-    slots: ["side", "rail", "afterData", "mid", "listing", "bottom", "side2", "rail2", "feed", "wide"],
+    slots: ["side", "rail", "afterData", "mid", "listing", "bottom", "side2", "rail2", "feed", "wide", "rail3", "rail4", "rail5"],
     sizes: ["160x300", "160x600", "300x250", "320x50", "468x60", "728x90", "native"], weight: 25 },
   // Awaiting owner codes — config-only plug-in points, never invented ids.
   // (Adcash plugged in 2026-12-11 from owner zone screenshots, below.)
@@ -508,11 +530,11 @@ export const AD_NETWORKS: AdNetworkConfig[] = [
   // Trial formats only (owner codes 2026-12-12, below): non-slot like
   // Infolinks, so rotation slots stay empty and weight 0.
   { name: "hilltopads", enabled: HILLTOP_TRIAL_ENABLED, configured: true,
-    slots: [], sizes: ["vast"], weight: 0 },
+    slots: [], sizes: ["vast", "inpagepush", "videoslider"], weight: 0 },
   { name: "clickadu", enabled: false, configured: false,
     slots: ["railL", "rail", "mid"], sizes: ["160x600", "300x250", "468x60", "320x50"], weight: 0 },
   { name: "adcash", enabled: ADCASH_ENABLED, configured: true,
-    slots: ["side", "afterData", "mid", "listing", "side2", "rail2", "feed", "wide"], sizes: ["300x250", "728x90", "250x250"], weight: 25 },
+    slots: ["side", "afterData", "mid", "listing", "side2", "rail2", "feed", "wide", "rail3", "rail5"], sizes: ["300x250", "728x90", "250x250"], weight: 25 },
   { name: "revcontent", enabled: false, configured: false,
     slots: ["bottom"], sizes: ["native"], weight: 0 },
   { name: "coinzilla", enabled: false, configured: false,
@@ -524,7 +546,7 @@ export const AD_NETWORKS: AdNetworkConfig[] = [
 /** Rail/bottom are performance/native rotation slots: full weight there,
     passback share elsewhere (see registry comment). */
 const slotWeight = (net: AdNetworkConfig, slot: AdSlotName): number =>
-  net.name === "adsterra" && (slot === "rail" || slot === "rail2" || slot === "bottom")
+  net.name === "adsterra" && (slot === "rail" || slot === "rail2" || slot === "rail3" || slot === "rail4" || slot === "rail5" || slot === "bottom")
     ? 100
     : net.weight;
 
@@ -589,14 +611,13 @@ export const pickNetwork = (
 
 // ---------------------------------------------------------------------------
 // HilltopAds TRIAL formats — owner codes received + activated 2026-12-12.
-// PHASE A STOP-BLEED 2026-12-12: inPagePush + videoSlider DISABLED —
-// owner screenshots showed two stacked notification cards, one +18
-// sexual; the trial's own removal condition ("remove if annoying /
-// sexual appears") is met. No code-side category filter exists, so
-// floating formats stay off until HilltopAds confirms in writing a
-// Mainstream/no-sexual channel AND a single total floating cap.
-// VAST stays: it runs only inside our own daily-video player frame on
-// visitor play, never floating/fullscreen (single-notification rule).
+// RE-ENABLED 2026-12-12 evening by explicit owner order: the owner
+// contacted HilltopAds to stop +18 content from the panel settings
+// and ordered the notification + corner video back ON (not off
+// entirely). The second stacked card in the screenshot was Infolinks
+// (still OFF), so exactly one push card can show; each floating
+// format keeps its own 1/page cap + cooldown. Any sexual creative
+// again = flip that format off at once. VAST stays in-player only.
 // Original trial note:
 // Owner approved a trial of three small formats, removable if annoying:
 //   1. inPagePush — small notification-style card.
@@ -626,8 +647,8 @@ export const HILLTOP_TRIAL: Record<
   "inPagePush" | "videoSlider" | "vast",
   HilltopTrialFormat
 > = {
-  inPagePush: { enabled: false, codeUrl: "https://juvenilechoice.com/b/X-V/shd.G_l-0lY/W/cm/seTmy9dutZEUelSk/PVTMc/3eMgj/IOweO/DOkBtWNUz/c/yXMmj/A/5XMGwl", maxPerPage: 1, maxPerDay: 3, cooldownMin: 240, delaySec: 25 },
-  videoSlider: { enabled: false, codeUrl: "https://juvenilechoice.com/bMXkV.sFdfGYlG0kY/W/cM/neOmY9/u/ZoUelwkaPJTxcA3IMcjLIBwNNVz/MXt/NczpcIyZMfjRA/3_N/wn", maxPerPage: 1, maxPerDay: 3, cooldownMin: 240, delaySec: 15 },
+  inPagePush: { enabled: true, codeUrl: "https://juvenilechoice.com/b/X-V/shd.G_l-0lY/W/cm/seTmy9dutZEUelSk/PVTMc/3eMgj/IOweO/DOkBtWNUz/c/yXMmj/A/5XMGwl", maxPerPage: 1, maxPerDay: 3, cooldownMin: 240, delaySec: 25 },
+  videoSlider: { enabled: true, codeUrl: "https://juvenilechoice.com/bMXkV.sFdfGYlG0kY/W/cM/neOmY9/u/ZoUelwkaPJTxcA3IMcjLIBwNNVz/MXt/NczpcIyZMfjRA/3_N/wn", maxPerPage: 1, maxPerDay: 3, cooldownMin: 240, delaySec: 15 },
   // VAST zone 7722065: at most once per visitor per day, only when the
   // visitor presses play on our daily video, inside its frame only.
   vast: { enabled: true, codeUrl: "https://troubled-entertainment.com/dDm/Fkz/d.GKN/vNZ-GeUu/XePm/9KuXZfUxl/koPdTpcP3/MzjXIfwpNcjNUUt/NGz/cjyQM/jwAM2sOuQu", maxPerPage: 1, maxPerDay: 1, cooldownMin: 1440, delaySec: 0 },
@@ -646,5 +667,5 @@ export const hilltopTrialHtml = (name: HilltopTrialName): string => {
   if (!HILLTOP_TRIAL_ENABLED || !f.enabled || !f.codeUrl.startsWith("https://"))
     return "";
   const cfg = JSON.stringify({ n: name, u: f.codeUrl, p: f.maxPerPage, d: f.maxPerDay, c: f.cooldownMin, s: f.delaySec });
-  return `<script>(function(){if(window.Capacitor)return;var c=${cfg};var k="rp-ht-"+c.n;try{var st=JSON.parse(localStorage.getItem(k)||"{}");var today=new Date().toISOString().slice(0,10);if(st.day!==today)st={day:today,count:0,last:0};if(st.count>=c.d)return;if(Date.now()-st.last<c.c*60000)return;window.__rpHt=window.__rpHt||{};if((window.__rpHt[c.n]||0)>=c.p)return;function mark(){window.__rpHt[c.n]=(window.__rpHt[c.n]||0)+1;st.count++;st.last=Date.now();try{localStorage.setItem(k,JSON.stringify(st))}catch(e){}}function goFloat(){if(window.__rpHtFloat)return;window.__rpHtFloat=c.n;var s=document.createElement("script");s.async=true;s.settings={};s.referrerPolicy="no-referrer-when-downgrade";s.src=c.u;document.body.appendChild(s);mark()}function goVast(v){mark();v.pause();var done=false;function resume(){if(done)return;done=true;var o=document.getElementById("rp-ht-vast");if(o)o.remove();v.play().catch(function(){})}fetch(c.u).then(function(r){return r.text()}).then(function(x){var doc=new DOMParser().parseFromString(x,"text/xml");var mf=doc.querySelector("MediaFile");var src=mf&&(mf.textContent||"").trim();if(!src||src.indexOf("https://")!==0){resume();return}var host=v.parentElement;if(!host){resume();return}if(getComputedStyle(host).position==="static")host.style.position="relative";var o=document.createElement("div");o.id="rp-ht-vast";o.style.cssText="position:absolute;z-index:5;background:#000;top:"+v.offsetTop+"px;left:"+v.offsetLeft+"px;width:"+v.offsetWidth+"px;height:"+v.offsetHeight+"px";var av=document.createElement("video");av.src=src;av.controls=true;av.autoplay=true;av.playsInline=true;av.style.cssText="width:100%;height:100%;display:block";var lab=document.createElement("span");lab.textContent="Ad";lab.style.cssText="position:absolute;top:6px;inset-inline-start:6px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;padding:2px 6px;border-radius:4px";var sk=document.createElement("button");sk.type="button";sk.textContent="Skip ad";sk.style.cssText="position:absolute;bottom:10px;inset-inline-end:10px;display:none;background:rgba(0,0,0,.7);color:#fff;border:1px solid #fff;border-radius:4px;padding:4px 10px;cursor:pointer";sk.onclick=resume;av.onended=resume;av.onerror=resume;setTimeout(function(){sk.style.display="block"},5000);setTimeout(resume,60000);o.appendChild(av);o.appendChild(lab);o.appendChild(sk);host.appendChild(o);av.play().catch(resume)}).catch(resume)}if(c.n==="vast"){var v=document.querySelector("video");if(v)v.addEventListener("play",function h(){v.removeEventListener("play",h);if(!v.dataset.rpHtVast){v.dataset.rpHtVast="1";goVast(v)}})}else setTimeout(goFloat,c.s*1000)}catch(e){}})();</script>`;
+  return `<script>(function(){if(window.Capacitor)return;var c=${cfg};var k="rp-ht-"+c.n;try{var st=JSON.parse(localStorage.getItem(k)||"{}");var today=new Date().toISOString().slice(0,10);if(st.day!==today)st={day:today,count:0,last:0};if(st.count>=c.d)return;if(Date.now()-st.last<c.c*60000)return;window.__rpHt=window.__rpHt||{};if((window.__rpHt[c.n]||0)>=c.p)return;function mark(){window.__rpHt[c.n]=(window.__rpHt[c.n]||0)+1;st.count++;st.last=Date.now();try{localStorage.setItem(k,JSON.stringify(st))}catch(e){}}function goFloat(){window.__rpHtFloat=c.n;var s=document.createElement("script");s.async=true;s.settings={};s.referrerPolicy="no-referrer-when-downgrade";s.src=c.u;document.body.appendChild(s);mark()}function goVast(v){mark();v.pause();var done=false;function resume(){if(done)return;done=true;var o=document.getElementById("rp-ht-vast");if(o)o.remove();v.play().catch(function(){})}fetch(c.u).then(function(r){return r.text()}).then(function(x){var doc=new DOMParser().parseFromString(x,"text/xml");var mf=doc.querySelector("MediaFile");var src=mf&&(mf.textContent||"").trim();if(!src||src.indexOf("https://")!==0){resume();return}var host=v.parentElement;if(!host){resume();return}if(getComputedStyle(host).position==="static")host.style.position="relative";var o=document.createElement("div");o.id="rp-ht-vast";o.style.cssText="position:absolute;z-index:5;background:#000;top:"+v.offsetTop+"px;left:"+v.offsetLeft+"px;width:"+v.offsetWidth+"px;height:"+v.offsetHeight+"px";var av=document.createElement("video");av.src=src;av.controls=true;av.autoplay=true;av.playsInline=true;av.style.cssText="width:100%;height:100%;display:block";var lab=document.createElement("span");lab.textContent="Ad";lab.style.cssText="position:absolute;top:6px;inset-inline-start:6px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;padding:2px 6px;border-radius:4px";var sk=document.createElement("button");sk.type="button";sk.textContent="Skip ad";sk.style.cssText="position:absolute;bottom:10px;inset-inline-end:10px;display:none;background:rgba(0,0,0,.7);color:#fff;border:1px solid #fff;border-radius:4px;padding:4px 10px;cursor:pointer";sk.onclick=resume;av.onended=resume;av.onerror=resume;setTimeout(function(){sk.style.display="block"},5000);setTimeout(resume,60000);o.appendChild(av);o.appendChild(lab);o.appendChild(sk);host.appendChild(o);av.play().catch(resume)}).catch(resume)}if(c.n==="vast"){var v=document.querySelector("video");if(v)v.addEventListener("play",function h(){v.removeEventListener("play",h);if(!v.dataset.rpHtVast){v.dataset.rpHtVast="1";goVast(v)}})}else setTimeout(goFloat,c.s*1000)}catch(e){}})();</script>`;
 };
