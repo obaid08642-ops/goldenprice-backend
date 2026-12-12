@@ -732,6 +732,34 @@ export function buildBriefTexts({ overview, rates, site = SITE, now = new Date()
   return { ar, en };
 }
 
+// Trim a caption body to `room` chars without ever cutting a line — and
+// never a URL — in half. The brief's UTM links sit at the END of each
+// language block, so a plain slice() lands inside the EN link
+// ("…/en/eg/gol") and publishes a broken, untagged URL. Instead: back off
+// to the last paragraph break inside the budget, then re-append any URL
+// the trim dropped (reserving its space first), so every link the body
+// carried survives whole — measurement links are never the casualty.
+function trimCaptionBody(body, room) {
+  const text = String(body || "");
+  if (room <= 0) return "";
+  if (text.length <= room) return text;
+  const urls = [...new Set(text.match(/https?:\/\/\S+/g) || [])];
+  let budget = room;
+  for (let i = 0; i < 4; i++) {
+    let cut = text.slice(0, budget);
+    const para = cut.lastIndexOf("\n\n");
+    const line = cut.lastIndexOf("\n");
+    cut = (para > 0 ? cut.slice(0, para) : line > 0 ? cut.slice(0, line) : cut).trimEnd();
+    const missing = urls.filter((u) => !cut.includes(u));
+    if (!missing.length) return cut;
+    const tail = `\n${missing.join("\n")}`;
+    if (cut.length + tail.length <= room) return cut + tail;
+    budget = room - tail.length;
+    if (budget <= 0) return tail.trim().slice(0, room);
+  }
+  return text.slice(0, room).trimEnd();
+}
+
 // Bilingual caption for the brief photo: the combined brief text
 // (texts.combined when the caller provides one, else AR + divider + EN) plus
 // the live-asset-count footer. Telegram caps photo captions at 1024 chars,
@@ -740,7 +768,7 @@ export function buildBriefCaption(texts, assetCount) {
   if (!texts) return "";
   const body = texts.combined || `${texts.ar}\n\n➖ ➖ ➖\n\n${texts.en}`;
   const foot = assetCount ? `\n\n📊 +${assetCount} أصل تاني على الموقع\n📊 +${assetCount} more assets on the site` : "";
-  return body.length + foot.length <= 1024 ? body + foot : body.slice(0, 1024 - foot.length) + foot;
+  return body.length + foot.length <= 1024 ? body + foot : trimCaptionBody(body, 1024 - foot.length) + foot;
 }
 
 // Caption for the channel brief VIDEO (POST /api/admin/telegram-video).
@@ -772,11 +800,11 @@ export function buildVideoCaption(body, extras = {}) {
   if (e.aiDisclosure !== undefined) disclosure = e.aiDisclosure === false ? "" : clean(e.aiDisclosure).slice(0, 200);
   const foot = [extra, disclosure, tags].filter(Boolean).join("\n");
   const text = String(body || "").trim();
-  if (!foot) return text.slice(0, VIDEO_CAPTION_LIMIT);
+  if (!foot) return trimCaptionBody(text, VIDEO_CAPTION_LIMIT);
   if (!text) return foot.slice(0, VIDEO_CAPTION_LIMIT);
   const sep = "\n\n";
   const room = VIDEO_CAPTION_LIMIT - sep.length - foot.length;
-  return (room > 0 ? text.slice(0, room).trimEnd() : "") + sep + foot;
+  return (room > 0 ? trimCaptionBody(text, room) : "") + sep + foot;
 }
 
 // ---------- weekly channel report ----------
@@ -884,7 +912,7 @@ export async function sendChannelVideo(fileBuffer, filename, caption) {
   const form = new FormData();
   form.append("chat_id", CHANNEL);
   form.append("supports_streaming", "true");
-  if (caption) form.append("caption", String(caption).slice(0, 1000));
+  if (caption) form.append("caption", trimCaptionBody(String(caption), 1000));
   form.append("video", new Blob([fileBuffer], { type: "video/mp4" }), filename || "brief.mp4");
   let j = null;
   try {
