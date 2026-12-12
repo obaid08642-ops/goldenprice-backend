@@ -112,6 +112,26 @@ if ((lang === "en" || ed5Ar) && legal === "contact") {
 const ed5Paras = legal === "disclaimer" ? discParas : legal === "cookies" ? cookParas : contactParas;
 const ed5Head = legal === "disclaimer" ? discHead : legal === "cookies" ? cookHead : contactHead;
 
+
+// Editorial batch 6: deep original piece for the terms page (piece 30 of
+// 30), EN/AR inline (established pattern); other languages keep their
+// translated paragraphs unchanged. Figures computed from this page's own
+// data; no upstream provider named.
+const termsParas: string[] = [];
+let termsHead = "";
+if ((lang === "en" || ed5Ar) && legal === "terms") {
+  termsHead = ed5Ar ? "الشروط عمليًا: ما الذي تسمح به هذه الصفحات، وما الذي لا تسمح به" : "The terms in practice: what these pages allow, and what they do not";
+  termsParas.push(ed5Ar
+    ? `شروط الاستخدام ليست جدارًا قانونيًا حول الموقع، بل عقد قراءة بيننا وبينك يغطي ${COUNTRIES.length} دولة بـ${ALL_LANGS.length} لغة. جوهره الأول أن كل رقم هنا معلومات استرشادية: سعر عالمي محوَّل تقديري موسوم، أو سعر محلي مرصود بتاريخه، ولا أي منهما عرض بيع أو شراء ملزم ولا سعر تنفيذ مضمون عند أي بائع. الفرق عملي لا نظري: من يقرأ الرقم كمرجع يقارن ويسأل ويتحقق قبل الدفع، ومن يقرأه كوعد يصطدم بأول متجر يضيف مصنعية وعلاوة وضريبة لم تكن في الرقم أصلًا. الشروط تحميك من القراءة الثانية بقدر ما تحمينا.`
+    : `The terms of use are not a legal wall around the site; they are a reading contract between us and you, covering ${COUNTRIES.length} countries in ${ALL_LANGS.length} languages. Its first core point is that every figure here is indicative information: a labelled converted global estimate, or an observed local price with its date, and neither is a binding offer to buy or sell or a guaranteed execution price at any seller. The difference is practical, not theoretical: whoever reads the figure as a reference compares, asks and verifies before paying, while whoever reads it as a promise collides with the first shop that adds a making charge, premium and tax that were never in the figure. The terms protect you from the second reading as much as they protect us.`);
+  termsParas.push(ed5Ar
+    ? `الجوهر الثاني هو حدود إعادة الاستخدام. القراءة الشخصية والمشاركة برابط الصفحة مرحب بهما دائمًا، أما أخذ البيانات آليًا وبناء خدمة عليها فطريقه المعلن هو الواجهة البرمجية في صفحة المطورين، بمفتاحك وحدود استخدامها، لا كشط الصفحات. والسبب ليس احتكارًا: البيانات تُصحح وتُحدّث في مصدر واحد، ومن ينسخها نسخًا جامدًا ينشر أرقامًا تتقادم بصمت ويتحمل هو تبعة قِدمها، بينما مستخدم الواجهة يأخذ الرقم الحالي بتاريخه ووسمه. وبالمثل، الاستشهاد برقم من هنا يكون بتاريخه وطبقته — مرصود أم تقديري — لا بالرقم مجردًا.`
+    : `The second core point is the boundary of reuse. Personal reading and sharing a page link are always welcome, while taking the data automatically and building a service on it has a declared route: the API on the developers page, with your key and its usage limits, not scraping the pages. The reason is not monopoly: the data is corrected and updated in one source, and whoever copies it as a frozen snapshot publishes figures that silently age and bears the consequence of their staleness, while an API user receives the current figure with its date and label. Likewise, citing a figure from here means citing it with its date and layer — observed or estimate — not as a bare number.`);
+  termsParas.push(ed5Ar
+    ? `والجوهر الثالث فصل المال عن الرقم. الصفحات قد تحمل إعلانات موسومة وروابط شركاء مُفصحًا عنها بجانب الرابط نفسه، وقد نكسب عمولة إن اشتريت عبرها دون تكلفة إضافية عليك، لكن لا الإعلان ولا العمولة يغيران سعرًا أو تقديرًا أو ترتيبًا معروضًا؛ فالرقم يُحسب من البيانات قبل أن توجد أي علاقة تجارية حول الصفحة. ولا شيء هنا نصيحة استثمارية، ولا نبيع ذهبًا ولا نحتفظ بأموال ولا ننفذ صفقات. إن وجدت رقمًا تظنه خاطئًا فطريقك صفحة التواصل بالدليل، والتصحيح المؤكد يظهر في كل موضع يعرض الرقم. المصدر: قاعدة بيانات رادار الأسعار.`
+    : `The third core point is separating money from the figure. Pages may carry labelled advertising and partner links disclosed beside the link itself, and we may earn a commission if you buy through one at no extra cost to you, but neither advertising nor commission changes any price, estimate or ranking shown; the figure is computed from the data before any commercial relationship around the page exists. Nothing here is investment advice, and we do not sell gold, hold money or execute trades. If you find a figure you believe is wrong, your route is the contact page with the evidence, and a confirmed correction appears everywhere the figure is shown. Source: Radar Price database.`);
+}
+
 const toolsHeading = lang === "ar" ? "أدواتنا الأصلية وصفحات الثقة" : lang === "en" ? "Our original tools and trust pages" : t(lang, "about");
 
 const ui = { ok: t(lang, legal === "contact" ? "contact_ok" : "dev_key"), err: t(lang, legal === "contact" ? "contact_err" : "dev_err") };
@@ -122,6 +142,10 @@ const ui = { ok: t(lang, legal === "contact" ? "contact_ok" : "dev_key"), err: t
     <section class="card prose"><h1>{title}</h1>{paras.map((p) => <p>{p}</p>)}{editorial.map((s) => (<><h2>{s.h}</h2><p>{s.p}</p></>))}</section>
     {ed5Paras.length > 0 && (
       <section class="card prose"><h2>{ed5Head}</h2>{ed5Paras.map((p) => <p>{p}</p>)}
+      <p><a href={`/${lang}/methodology/`}>{ed5Ar ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p></section>
+    )}
+    {termsParas.length > 0 && (
+      <section class="card prose"><h2>{termsHead}</h2>{termsParas.map((p) => <p>{p}</p>)}
       <p><a href={`/${lang}/methodology/`}>{ed5Ar ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p></section>
     )}
     {(legal === "about" || legal === "methodology") && (

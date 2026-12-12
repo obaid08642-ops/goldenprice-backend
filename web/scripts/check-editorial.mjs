@@ -6,7 +6,8 @@
 // compare/my-gold/coins/costs/partners, the third inside
 // developers/widget/status/cities/tail-list, and the fourth inside the
 // rates/calculators/compare/markets views and the single-city page, and the fifth inside the
-// single-comparison, disclaimer, cookies, contact and data-deletion pages, must not silently disappear in a
+// single-comparison, disclaimer, cookies, contact and data-deletion pages, and the sixth inside the
+// country home, tail-asset and terms pages, must not silently disappear in a
 // later template edit, and the news page must never render an empty-state
 // ("unavailable") section again. Presence checks only — copy quality stays
 // a human review matter. Usage: node scripts/check-editorial.mjs [repoRoot]
@@ -85,10 +86,14 @@ const checks = [
     ["cmpOneParas", "cmpOneHead", "قاعدة بيانات رادار الأسعار", "methodology/"],
     []],
   ["web/src/pages/[lang]/[legal].astro",
-    ["discParas", "cookParas", "contactParas", "ed5Paras", "قاعدة بيانات رادار الأسعار", "methodology/"],
+    ["discParas", "cookParas", "contactParas", "termsParas", "ed5Paras", "قاعدة بيانات رادار الأسعار", "methodology/"],
     []],
   ["web/src/pages/[lang]/data-deletion.astro",
     ["delParas", "delHead", "قاعدة بيانات رادار الأسعار", "methodology/"],
+    []],
+  // Editorial batch 6 (country home/tail asset/terms — pieces 28-30 of 30).
+  ["web/src/components/AssetPage.astro",
+    ["homeParas", "tailParas", "ed6Paras", "قاعدة بيانات رادار الأسعار"],
     []],
   // Tools/API surfaced in primary navigation (plan A4).
   ["web/src/layouts/Base.astro",
@@ -108,4 +113,4 @@ for (const [rel, must, mustNot] of checks) {
   }
 }
 if (failures) { console.error(`check-editorial: ${failures} failure(s)`); process.exit(1); }
-console.log("check-editorial: OK (brief, per-page analysis, how-calculated line and all five editorial batches present; no news empty state)");
+console.log("check-editorial: OK (brief, per-page analysis, how-calculated line and all six editorial batches present; no news empty state)");
