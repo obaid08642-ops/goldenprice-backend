@@ -248,6 +248,37 @@ export const adcashSlotHtml = (name: AdSlotName, lang?: string | null): string =
 };
 
 // ---------------------------------------------------------------------------
+// Infolinks (owner account, integration code supplied 2026-12-12) —
+// INSTALLED, site approval still pending at Infolinks (owner screenshot:
+// pid supplied, wsid 0). Owner decision: InText + InArticle ONLY.
+// Format on/off is a dashboard setting (Infolinks -> Customize), not a
+// code variable, so the code gate below is necessary but not sufficient:
+// OWNER MUST in Customize turn ON InText and InArticle and turn OFF
+// InScreen (full-screen interstitial), InFold (sticky bottom bar),
+// InTop (sticky top bar), InFrame and InTag before/without exception —
+// those formats are banned here (owner ban; interstitial also conflicts
+// with AdSense). Code-side gates: https script only (owner snippet said
+// http:// — upgraded, never ship mixed content), never inside the
+// Capacitor app shell, lazy after page load, and only on text-heavy
+// pages (>= 6 paragraphs / >= 2500 chars of paragraph text) so data
+// tables and thin pages never get keyword highlighting. Kill switch:
+// INFOLINKS_ENABLED=false removes the loader everywhere at next build.
+export const INFOLINKS_ENABLED = true;
+export const INFOLINKS_PID = 3443494;
+export const INFOLINKS_WSID = 0;
+export const INFOLINKS_SCRIPT_URL =
+  "https://resources.infolinks.com/js/infolinks_main.js";
+
+/** Page-level Infolinks loader markup (Base.astro, before </body>).
+    Not a slot: InText highlights words inside editorial text and
+    InArticle expands inside the article after engagement, so it never
+    enters the slot rotation or the per-page network cap. */
+export const infolinksHtml = (): string => {
+  if (!INFOLINKS_ENABLED) return "";
+  return `<script>(function(){if(window.__rpInfolinks||window.Capacitor)return;window.__rpInfolinks=1;function go(){var ps=document.querySelectorAll("main p,article p");var chars=0;for(var i=0;i<ps.length;i++)chars+=(ps[i].textContent||"").length;if(ps.length<6||chars<2500)return;window.infolinks_pid=${INFOLINKS_PID};window.infolinks_wsid=${INFOLINKS_WSID};var s=document.createElement("script");s.async=true;s.src="${INFOLINKS_SCRIPT_URL}";document.body.appendChild(s)}if(document.readyState==="complete")setTimeout(go,1500);else window.addEventListener("load",function(){setTimeout(go,1500)})})();</script>`;
+};
+
+// ---------------------------------------------------------------------------
 // Rotation registry — every approved network plugs in by config only.
 //
 // Owner plan (AD-SLOT-ALLOCATION-PLAN-AR-2026-12-11): registering in many
@@ -293,8 +324,8 @@ export const AD_NETWORKS: AdNetworkConfig[] = [
     sizes: ["160x300", "160x600", "300x250", "320x50", "468x60", "728x90", "native"], weight: 25 },
   // Awaiting owner codes — config-only plug-in points, never invented ids.
   // (Adcash plugged in 2026-12-11 from owner zone screenshots, below.)
-  { name: "infolinks", enabled: false, configured: false,
-    slots: [], sizes: ["intext"], weight: 0 },
+  { name: "infolinks", enabled: INFOLINKS_ENABLED, configured: true,
+    slots: [], sizes: ["intext", "inarticle"], weight: 0 },
   { name: "hilltopads", enabled: false, configured: false,
     slots: ["rail", "bottom"], sizes: ["300x250", "160x600", "728x90", "320x50"], weight: 0 },
   { name: "clickadu", enabled: false, configured: false,
@@ -338,7 +369,7 @@ const weekBucket = (): string => {
 /** Networks allowed on this page at all (cap: MAX_NETWORKS_PER_PAGE),
     chosen deterministically from enabled+configured networks. */
 export const pageNetworks = (pageKey: string): AdNetworkName[] =>
-  AD_NETWORKS.filter((n) => n.enabled && n.configured)
+  AD_NETWORKS.filter((n) => n.enabled && n.configured && n.slots.length > 0)
     .sort((a, b) =>
       hashStr(`${pageKey}|${a.name}|${weekBucket()}`) -
       hashStr(`${pageKey}|${b.name}|${weekBucket()}`))
