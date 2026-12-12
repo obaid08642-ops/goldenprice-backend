@@ -353,5 +353,31 @@ if (css.includes('.adslot[data-ad-empty="1"]{display:none}'))
 if (!slot.includes('setAttribute("data-ad-empty","1")'))
   bad("AdSense slot lost no-fill collapse (blank reserve forever)");
 
+// Ad-free surfaces (AdSense reapply gate 6, 2026-12-12): the 404 and
+// the data-deletion page carry no ad code at all — no AdSlot units and
+// no layout network injectors (Infolinks/Hilltop/AdSense loader). The
+// data-deletion template opts out via Base's noAds prop; Base must
+// gate every injector on it, so a future unit-id paste or network
+// enable cannot light ads up on a legal-action page.
+for (const file of ["src/pages/404.astro", "src/pages/[lang]/data-deletion.astro"]) {
+  if (!existsSync(new URL(file, root))) continue;
+  const src = read(file);
+  for (const marker of ["<AdSlot", "adsbygoogle", "infolinks", "hilltop", "bauval", "aclib"])
+    if (src.toLowerCase().includes(marker.toLowerCase()))
+      bad(`${file}: ad-free surface regained ad code "${marker}"`);
+}
+if (existsSync(new URL("src/pages/[lang]/data-deletion.astro", root)) &&
+    !read("src/pages/[lang]/data-deletion.astro").includes("noAds"))
+  bad("data-deletion page lost its Base noAds opt-out");
+if (existsSync(new URL("src/layouts/Base.astro", root))) {
+  const base = read("src/layouts/Base.astro");
+  for (const marker of ['{!noAds && <Fragment set:html={infolinksHtml()} />}',
+      '{!noAds && <Fragment set:html={hilltopTrialHtml("videoSlider")} />}',
+      '{!noAds && <Fragment set:html={hilltopTrialHtml("inPagePush")} />}',
+      '{!noAds && <Fragment set:html={hilltopTrialHtml("vast")} />}',
+      "{!noAds && adsSupported(lang)"])
+    if (!base.includes(marker)) bad(`Base.astro lost noAds gate ${marker}`);
+}
+
 if (fail) { console.error(`check-ads: ${fail} failure(s)`); process.exit(1); }
 console.log("check-ads OK");
