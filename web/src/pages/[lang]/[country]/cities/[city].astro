@@ -37,6 +37,25 @@ const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: ti
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name, item: siteRoot + url(lang, country.code) }, { "@type": "ListItem", position: 2, name: cstr(lang, "index_title", { country: name }), item: siteRoot + url(lang, country.code, "cities") }, { "@type": "ListItem", position: 3, name: title, item: pageUrl }] },
   { "@context": "https://schema.org", "@type": "Dataset", name: title, description, license: `${siteRoot}/${lang}/terms/`, inLanguage: lang, url: pageUrl, creator: { "@type": "Organization", name: SITE_NAME }, measurementTechnique: t(lang, "dataset_technique_researched"), ...(modified ? { dateModified: modified } : {}), ...(sources[0] ? { isBasedOn: sources[0].url } : {}),
     variableMeasured: rows.map(([k, x]) => ({ "@type": "PropertyValue", name: itemLabel(lang, k), value: x.value, unitText: x.unit })), distribution: { "@type": "DataDownload", encodingFormat: "text/html", contentUrl: pageUrl } }];
+
+// Editorial batch 4: deep original piece, EN/AR inline only; other city
+// languages keep the page unchanged. Figures computed from this city's own
+// rows/sources. No upstream provider named in the added copy.
+const cityAr = lang === "ar";
+const cityParas: string[] = [];
+if (lang === "en" || cityAr) {
+  cityParas.push(cityAr
+    ? `تعرض هذه الصفحة ${rows.length} بند سعر في ${city.name} بعملة ${d.cur}${modified ? `، آخر تحديث لها بتاريخ ${modified}` : ""}، وبجانب كل بند قيمته المعادلة بالدولار بسعر الصرف الحالي للمقارنة فقط. التاريخ هنا ليس تفصيلًا إداريًا بل جزء من السعر نفسه: بند حُدّث هذا الأسبوع وبند لم يتغير منذ أشهر لا يقفان على أرض واحدة، وأي مقارنة بين مدينتين أو بين اليوم وأمس تبدأ من مقارنة تاريخي التحديث قبل مقارنة الرقمين. لهذا نعرض المصادر وتواريخها أسفل الجدول، ونوسم كل بند بوحدته، فالسعر بلا تاريخه ووحدته نصف معلومة قد تضلل أكثر مما تنفع.`
+    : `This page shows ${rows.length} price items in ${city.name} in ${d.cur}${modified ? `, last updated on ${modified}` : ""}, each with its dollar equivalent at the current exchange rate for comparison only. The date here is not administrative detail but part of the price itself: an item updated this week and one unchanged for months do not stand on the same ground, and any comparison between two cities, or between today and yesterday, begins by comparing update dates before comparing the two numbers. That is why we list the sources and their dates below the table and label every item with its unit: a price without its date and unit is half a fact, and can mislead more than it helps.`);
+  cityParas.push(cityAr
+    ? `وفرّق بين أنواع البنود قبل أن تستنتج شيئًا عن «الغلاء» في ${city.name}. بعض الأسعار مُدارة رسميًا لا تتحرك إلا بقرار — كوقود أو خبز مدعوم في بلدان كثيرة — وبعضها أسعار سوق حرة تتحرك مع العرض والطلب والموسم، وبعضها متوسطات مرصودة من متاجر بعينها قد تختلف عن متجر حيّك. خلط هذه الأنواع في حكم واحد يظلم المدينة أو يجمّلها بلا حق. وقيمة الدولار المعادلة بجانب كل بند تحويل حسابي بسعر صرف اليوم، لا سعر بيع بالدولار في ${city.name}، فلا تبنِ عليها قرار شراء محلي.`
+    : `And distinguish the kinds of items before concluding anything about "expensiveness" in ${city.name}. Some prices are officially administered and move only by decision — fuel or subsidised bread in many countries — some are free-market prices moving with supply, demand and season, and some are averages observed at particular shops that may differ from your neighbourhood store. Mixing these kinds into one judgement wrongs the city or flatters it without cause. The dollar equivalent beside each item is an arithmetic conversion at today's exchange rate, not a dollar selling price in ${city.name}, so do not base a local buying decision on it.`);
+  cityParas.push(cityAr
+    ? `القيمة الحقيقية لصفحة مدينة واحدة تظهر عبر الزمن والمقارنة المنضبطة: هل يتحرك بند في ${city.name} قبل بقية مدن ${name} أم بعدها؟ هل الفرق بينها وبين مدينة مجاورة يتسع شهرًا بعد شهر أم يضيق؟ وهل الحركة في البند نفسه أم في سعر صرف ${d.cur} الذي يلوّن كل الأرقام معًا؟ من يقرأ هذه الأسئلة الثلاثة يفهم سوق مدينته؛ ومن يطارد أرخص رقم مفرد في جدول يطارد غالبًا أقدم تاريخ تحديث أو أصغر وحدة. المصدر: قاعدة بيانات رادار الأسعار.`
+    : `The real value of a single-city page appears over time and through disciplined comparison: does an item in ${city.name} move before the rest of ${name}'s cities or after them? Is the gap with a neighbouring city widening month after month or narrowing? And is the movement in the item itself, or in the ${d.cur} exchange rate that colours every figure at once? Reading those three questions is how you understand your city's market; chasing the single cheapest number in a table usually means chasing the oldest update date or the smallest unit. Source: Radar Price database.`);
+}
+const cityHead = cityAr ? `كيف تقرأ أسعار ${city.name} دون أن تخدعك المقارنة` : `How to read prices in ${city.name} without being misled by comparison`;
+
 ---
 <Base lang={lang} country={country} slug="cities" canonicalHost="world" path={pagePath} title={title} description={description} alternates={alternates} jsonld={jsonld}>
   <main class="m">
@@ -47,6 +66,10 @@ const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: ti
       <div class="tbl"><table><thead><tr><th>{cstr(lang, "col_item")}</th><th>{t(lang, "price")}</th><th></th></tr></thead>
       <tbody>{rows.map(([k, x]) => <tr><td>{itemLabel(lang, k)}</td><td class="n">{money(x.value)} <span class="k">{unitLabel(lang, x.unit)}</span></td><td class="n k">{usd(x.value)}</td></tr>)}</tbody></table></div>
     </section>
+    {cityParas.length > 0 && (
+      <section class="card prose"><h2>{cityHead}</h2>{cityParas.map((p) => <p>{p}</p>)}
+      <p><a href={`/${lang}/methodology/`}>{cityAr ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p></section>
+    )}
     <section class="card"><h2>{cstr(lang, "sources_h")}</h2>
       {sources.map((s) => <div class="k small">{t(lang, "costs_asof", { date: s.date })} · {t(lang, "costs_source", { src: s.src })} · <a href={s.url} rel="nofollow noopener" target="_blank">{s.url}</a></div>)}
     </section>
