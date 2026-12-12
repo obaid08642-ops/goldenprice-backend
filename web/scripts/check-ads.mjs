@@ -108,8 +108,8 @@ if (!/bottom: \{ sizes: "native"/.test(plan))
 // Size-matched empty-space plans: rail2/side2 are the 300px column /
 // aside square, feed the in-column banner, wide the full-row leader.
 for (const marker of [
-  'side2: { sizes: ["300x250", "160x300", "320x50"], reserveD: 250',
-  'rail2: { sizes: ["300x250", "160x300", "320x50"], reserveD: 250',
+  'side2: { sizes: ["300x250", "320x50", "160x300"], reserveD: 250',
+  'rail2: { sizes: ["300x250", "320x50", "160x300"], reserveD: 250',
   'feed: { sizes: ["468x60", "300x250", "320x50"], reserveD: 60',
   'wide: { sizes: ["728x90", "468x60", "320x50"], reserveD: 90'])
   if (!plan.includes(marker)) bad(`slot plan lost empty-space size match: ${marker}`);
@@ -152,6 +152,24 @@ for (const [label, slice] of [["adsterra", plan],
 for (const marker of ['rootMargin:"1200px"', "MutationObserver", "data-ad-filled", "queues={adsterra:[],adcash:[]}", "12000"])
   if (!ads.includes(marker)) bad(`loader lost v2 behaviour ${marker}`);
 if (!css.includes('.adslot[data-ad-filled="1"]')) bad("global.css lost filled-only ad frame chrome");
+// Loader v3 contract (2026-12-12 deep defect hunt): sizes/keys are
+// pre-assigned in DOM order; a slot with no fitting unused size
+// collapses instead of reusing a duplicate key/zone (blank second
+// instance) or injecting an oversized banner the frame clips; a late
+// fill after the 12s collapse is still detectable (display:none makes
+// offsetHeight 0, so the iframe's width/height attributes count too);
+// the rail column is 302px so rail2's 300x250 actually fits its frame
+// (300px column -> 298px measured -> 160x300 fallback, dead column).
+for (const marker of ["function choose(el)", "__rpPick", 'getAttribute("height")', "pick.net", "Passback plan"])
+  if (!ads.includes(marker)) bad(`loader lost v3 behaviour ${marker}`);
+if (ads.includes("fitting=[opts[opts.length-1]]") || ads.includes("return fitting[0]"))
+  bad("loader regained duplicate-key / oversized-banner fallback");
+if (!css.includes("grid-template-columns:minmax(0,680px) 302px"))
+  bad("rail column must be 302px or rail2 can never pick 300x250");
+// AdSense loader stays out while every unit id is empty (dead script).
+if (existsSync(new URL("src/layouts/Base.astro", root)) &&
+    !read("src/layouts/Base.astro").includes("Object.values(AD_SLOTS).some"))
+  bad("Base.astro AdSense loader lost its empty-unit-ids gate");
 
 // CSP: tag host in script-src and frame-src (report-only today).
 const csp = headers.split("\n").find((l) => l.includes("Content-Security-Policy")) || "";

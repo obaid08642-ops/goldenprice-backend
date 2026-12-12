@@ -581,7 +581,11 @@ html.rp-app .withrail{grid-template-columns:minmax(0,680px)!important}
 .railwrap .railmain{display:contents}
 .withrail{display:grid;gap:14px;min-width:0}
 .withrail .railmain{display:grid;gap:14px;min-width:0;align-content:start}
-/* rail stack: skyscraper + rail2 300x250 in-flow, one column rhythm */
+/* rail stack: skyscraper + rail2 300x250 in-flow, one column rhythm.
+   Column is 302px, not 300: the rail2 frame is banner+2px border, and
+   in a 300px column the loader measured 298px of content width and
+   rejected the 300x250 it exists to show, falling back to a 160x300
+   with ~140px of dead column beside it (measured 2026-12-12). */
 .adrail{min-width:0;display:grid;gap:14px;align-content:start}
 .adrail:not(:has(.adslot:not([data-ad-empty="1"]))){display:none}
 .adrail .adslot{margin-block:0}
@@ -598,7 +602,7 @@ html.rp-app .withrail{grid-template-columns:minmax(0,680px)!important}
    or unconfigured rail collapses without stretching the data column.
    Logical/grid placement only, so RTL mirrors automatically. */
 .withrail{grid-template-columns:minmax(0,680px);justify-content:center;align-items:start}
-.withrail:has(>.adrail .adslot:not([data-ad-empty="1"])){grid-template-columns:minmax(0,680px) 300px;gap:22px}
+.withrail:has(>.adrail .adslot:not([data-ad-empty="1"])){grid-template-columns:minmax(0,680px) 302px;gap:22px}
 /* Owner 2026-12-12: rail ad is part of the page, never fixed/sticky —
    the sticky rail squeezed the whole page into the remaining width and
    read as a distortion. Static in-flow: it scrolls away with content. */

@@ -164,14 +164,14 @@ export const AD_SLOT_PLAN: Record<
   AdSlotName,
   { sizes: AdsterraBannerSize[] | "native"; reserveD: number; reserveM: number }
 > = {
-  side: { sizes: ["300x250", "160x300", "320x50"], reserveD: 250, reserveM: 250 },
+  side: { sizes: ["300x250", "320x50", "160x300"], reserveD: 250, reserveM: 250 },
   rail: { sizes: ["160x600", "160x300"], reserveD: 600, reserveM: 300 },
-  afterData: { sizes: ["468x60", "300x250", "160x300", "320x50"], reserveD: 60, reserveM: 250 },
+  afterData: { sizes: ["468x60", "300x250", "320x50", "160x300"], reserveD: 60, reserveM: 250 },
   mid: { sizes: ["728x90", "468x60", "320x50", "300x250"], reserveD: 90, reserveM: 50 },
-  listing: { sizes: ["468x60", "300x250", "160x300", "320x50"], reserveD: 60, reserveM: 250 },
+  listing: { sizes: ["468x60", "300x250", "320x50", "160x300"], reserveD: 60, reserveM: 250 },
   bottom: { sizes: "native", reserveD: 260, reserveM: 260 },
-  side2: { sizes: ["300x250", "160x300", "320x50"], reserveD: 250, reserveM: 250 },
-  rail2: { sizes: ["300x250", "160x300", "320x50"], reserveD: 250, reserveM: 250 },
+  side2: { sizes: ["300x250", "320x50", "160x300"], reserveD: 250, reserveM: 250 },
+  rail2: { sizes: ["300x250", "320x50", "160x300"], reserveD: 250, reserveM: 250 },
   feed: { sizes: ["468x60", "300x250", "320x50"], reserveD: 60, reserveM: 250 },
   wide: { sizes: ["728x90", "468x60", "320x50"], reserveD: 90, reserveM: 50 },
 };
@@ -192,7 +192,16 @@ export const adsterraSlotHtml = (name: AdSlotName, lang?: string | null): string
     .map((sz) => `${sz}:${ADSTERRA_BANNERS[sz].key}`)
     .join(",");
   const pick = name === "rail" ? ` data-ad-pick="viewport"` : "";
-  return `<div class="adslot" data-ad-network="adsterra" data-ad-slot-name="${name}" data-ad-sizes="${sizes}"${pick} style="${style}" role="complementary" aria-label="Advertisement">${label}</div><script>${AD_LOADER_JS}</script>`;
+  // Passback plan: rotation assigns networks per slot blind to each
+  // network's size inventory (Adcash has 3 zones, Adsterra 6 sizes), so
+  // a page can draw more Adcash slots than zones that fit — the loader
+  // then fills this slot from the other network instead of reusing a
+  // duplicate key/zone (blank) or collapsing a sellable slot.
+  const cash = ADCASH_ENABLED ? ADCASH_SLOT_PLAN[name] : undefined;
+  const alt = cash
+    ? ` data-adcash-sizes="${cash.sizes.map((sz) => `${sz}:${ADCASH_ZONES[sz].zoneId}`).join(",")}"`
+    : "";
+  return `<div class="adslot" data-ad-network="adsterra" data-ad-slot-name="${name}" data-ad-sizes="${sizes}"${alt}${pick} style="${style}" role="complementary" aria-label="Advertisement">${label}</div><script>${AD_LOADER_JS}</script>`;
 };
 
 /** One tiny loader for every Adsterra/Adcash slot on the page (guarded, so the
@@ -202,12 +211,21 @@ export const adsterraSlotHtml = (name: AdSlotName, lang?: string | null): string
     produces no filled creative within 12 seconds collapses via
     data-ad-empty (CSS hides it and the rail column with it) instead of
     leaving a labelled empty frame. It waits until a
-    slot nears the viewport, then fills slots strictly one at a time:
+    slot nears the viewport, then fills slots strictly one at a time.
+    Sizes/keys are pre-assigned in DOM order at run() (scroll order can
+    no longer steal a key from an earlier slot); a slot whose fitting
+    sizes are all already used, or which fits no candidate at all
+    (narrow phones), collapses instead of reusing a duplicate
+    Adsterra key / Adcash zone (second instance renders blank) or
+    injecting an oversized banner the frame would clip; before
+    collapsing it tries the other network's plan for the same slot
+    (passback markup in adsterraSlotHtml/adcashSlotHtml), and the
+    final network decides which fill queue the slot joins:
     Adsterra banners read the global `atOptions`, so parallel injection
     would cross-wire sizes/keys. Never runs inside the Capacitor app
     shell (web ad tags do not belong in the store apps; CSS also hides
     .adslot there). No pop/push/social formats exist in this loader. */
-export const AD_LOADER_JS = `(function(){if(window.__rpAds)return;window.__rpAds=1;var aclibReady=null,used={};function filled(el){var f=el.querySelectorAll("iframe,img");for(var i=0;i<f.length;i++){var n=f[i];if(n.tagName==="IMG"&&n.src)return true;var src=n.getAttribute("src")||"";if(src&&src!=="about:blank"&&n.offsetHeight>0)return true}var c=el.querySelector("[id^=container-]");return !!(c&&(c.querySelector("img,a")||c.textContent.trim().length>20))}function watch(el){function check(){if(filled(el)){el.removeAttribute("data-ad-empty");el.setAttribute("data-ad-filled","1");return true}return false}if(check())return;if("MutationObserver" in window){var mo=new MutationObserver(function(){if(check())mo.disconnect()});mo.observe(el,{childList:true,subtree:true,attributes:true});setTimeout(function(){mo.disconnect()},30000)}setTimeout(function(){if(!check())el.setAttribute("data-ad-empty","1")},12000)}function fit(el,h){el.style.minHeight=(h+37)+"px"}function pickSize(el,attr,idKey){var opts=el.getAttribute(attr).split(",").map(function(p){var a=p.split(":"),d=a[0].split("x");return{w:+d[0],h:+d[1],id:a[1]}});var avail=el.clientWidth-2;var fitting=opts.filter(function(o){return o.w<=avail});if(!fitting.length)fitting=[opts[opts.length-1]];for(var j=0;j<fitting.length;j++)if(!used[idKey+fitting[j].id]){used[idKey+fitting[j].id]=1;return fitting[j]}return fitting[0]}function fillCash(el,done){var pick=pickSize(el,"data-adcash-sizes","c:");fit(el,pick.h);function run(){var s=document.createElement("script");s.type="text/javascript";s.text="aclib.runBanner({zoneId:'"+pick.id+"'});";el.appendChild(s);watch(el);done()}if(window.aclib){run();return}if(!aclibReady){aclibReady=new Promise(function(res){var l=document.createElement("script");l.id="aclib";l.type="text/javascript";l.src="${ADCASH_LIB_URL}";l.onload=l.onerror=function(){res()};document.head.appendChild(l);setTimeout(res,3500)})}aclibReady.then(run)}function fill(el,done){if(el.getAttribute("data-ad-network")==="adcash"){fillCash(el,done);return}var nat=el.getAttribute("data-ad-native");if(nat){var n=document.createElement("script");n.async=true;n.setAttribute("data-cfasync","false");n.src=nat;el.appendChild(n);watch(el);done();return}var pick;if(el.getAttribute("data-ad-pick")==="viewport"){var opts=el.getAttribute("data-ad-sizes").split(",").map(function(p){var a=p.split(":"),d=a[0].split("x");return{w:+d[0],h:+d[1],id:a[1]}});pick=window.innerWidth>=1024?opts[0]:opts[opts.length-1];used["a:"+pick.id]=1}else pick=pickSize(el,"data-ad-sizes","a:");fit(el,pick.h);window.atOptions={key:pick.id,format:"iframe",height:pick.h,width:pick.w,params:{}};var s=document.createElement("script");s.setAttribute("data-cfasync","false");s.src="${ADSTERRA_TAG_HOST}/22/"+pick.id;var called=false;function fin(){if(!called){called=true;done()}}s.onload=function(){setTimeout(fin,400)};s.onerror=fin;setTimeout(fin,5000);el.appendChild(s);watch(el)}function run(){if(window.Capacitor)return;var els=[].slice.call(document.querySelectorAll('.adslot[data-ad-network="adsterra"]:not([data-ad-done]),.adslot[data-ad-network="adcash"]:not([data-ad-done])'));var queues={adsterra:[],adcash:[]},busy={};function pump(net){if(busy[net]||!queues[net].length)return;busy[net]=true;var el=queues[net].shift();el.setAttribute("data-ad-done","1");fill(el,function(){busy[net]=false;pump(net)})}function enqueue(el){var net=el.getAttribute("data-ad-network");queues[net].push(el);pump(net)}if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);enqueue(e.target)}})},{rootMargin:"1200px"});els.forEach(function(el){io.observe(el)})}else els.forEach(enqueue)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run()})();`;
+export const AD_LOADER_JS = `(function(){if(window.__rpAds)return;window.__rpAds=1;var aclibReady=null,used={};function filled(el){var f=el.querySelectorAll("iframe,img");for(var i=0;i<f.length;i++){var n=f[i];if(n.tagName==="IMG"&&n.src)return true;var src=n.getAttribute("src")||"";if(src&&src!=="about:blank"&&(n.offsetHeight>0||(+n.getAttribute("height")>0&&+n.getAttribute("width")>0)))return true}var c=el.querySelector("[id^=container-]");return !!(c&&(c.querySelector("img,a")||c.textContent.trim().length>20))}function watch(el){function check(){if(filled(el)){el.removeAttribute("data-ad-empty");el.setAttribute("data-ad-filled","1");return true}return false}if(check())return;if("MutationObserver" in window){var mo=new MutationObserver(function(){if(check())mo.disconnect()});mo.observe(el,{childList:true,subtree:true,attributes:true});setTimeout(function(){mo.disconnect()},30000)}setTimeout(function(){if(!check())el.setAttribute("data-ad-empty","1")},12000)}function fit(el,h){el.style.minHeight=(h+37)+"px"}function pickSize(el,attr,idKey){var opts=el.getAttribute(attr).split(",").map(function(p){var a=p.split(":"),d=a[0].split("x");return{w:+d[0],h:+d[1],id:a[1]}});var avail=el.clientWidth-2;var fitting=opts.filter(function(o){return o.w<=avail});for(var j=0;j<fitting.length;j++)if(!used[idKey+fitting[j].id]){used[idKey+fitting[j].id]=1;return fitting[j]}return null}function choose(el){if(el.getAttribute("data-ad-native"))return"native";var net=el.getAttribute("data-ad-network"),pick=null;if(net==="adcash"){pick=pickSize(el,"data-adcash-sizes","c:");if(pick){pick.net="adcash";return pick}if(el.getAttribute("data-ad-sizes")){pick=pickSize(el,"data-ad-sizes","a:");if(pick)pick.net="adsterra";return pick}return null}if(el.getAttribute("data-ad-pick")==="viewport"){var opts=el.getAttribute("data-ad-sizes").split(",").map(function(p){var a=p.split(":"),d=a[0].split("x");return{w:+d[0],h:+d[1],id:a[1]}});pick=window.innerWidth>=1024?opts[0]:opts[opts.length-1];if(used["a:"+pick.id])return null;used["a:"+pick.id]=1;pick.net="adsterra";return pick}pick=pickSize(el,"data-ad-sizes","a:");if(pick){pick.net="adsterra";return pick}if(el.getAttribute("data-adcash-sizes")){pick=pickSize(el,"data-adcash-sizes","c:");if(pick)pick.net="adcash";return pick}return null}function fillCash(el,done){var pick=el.__rpPick||choose(el);if(!pick){el.setAttribute("data-ad-empty","1");done();return}fit(el,pick.h);function run(){var s=document.createElement("script");s.type="text/javascript";s.text="aclib.runBanner({zoneId:'"+pick.id+"'});";el.appendChild(s);watch(el);done()}if(window.aclib){run();return}if(!aclibReady){aclibReady=new Promise(function(res){var l=document.createElement("script");l.id="aclib";l.type="text/javascript";l.src="${ADCASH_LIB_URL}";l.onload=l.onerror=function(){res()};document.head.appendChild(l);setTimeout(res,3500)})}aclibReady.then(run)}function fill(el,done){if(el.getAttribute("data-ad-network")==="adcash"){fillCash(el,done);return}var nat=el.getAttribute("data-ad-native");if(nat){var n=document.createElement("script");n.async=true;n.setAttribute("data-cfasync","false");n.src=nat;el.appendChild(n);watch(el);done();return}var pick=el.__rpPick||choose(el);if(!pick){el.setAttribute("data-ad-empty","1");done();return}fit(el,pick.h);window.atOptions={key:pick.id,format:"iframe",height:pick.h,width:pick.w,params:{}};var s=document.createElement("script");s.setAttribute("data-cfasync","false");s.src="${ADSTERRA_TAG_HOST}/22/"+pick.id;var called=false;function fin(){if(!called){called=true;done()}}s.onload=function(){setTimeout(fin,400)};s.onerror=fin;setTimeout(fin,5000);el.appendChild(s);watch(el)}function run(){if(window.Capacitor)return;var els=[].slice.call(document.querySelectorAll('.adslot[data-ad-network="adsterra"]:not([data-ad-done]),.adslot[data-ad-network="adcash"]:not([data-ad-done])'));els=els.filter(function(el){var p=choose(el);el.__rpPick=p;if(!p){el.setAttribute("data-ad-empty","1");return false}if(p.net)el.setAttribute("data-ad-network",p.net);return true});var queues={adsterra:[],adcash:[]},busy={};function pump(net){if(busy[net]||!queues[net].length)return;busy[net]=true;var el=queues[net].shift();el.setAttribute("data-ad-done","1");fill(el,function(){busy[net]=false;pump(net)})}function enqueue(el){var net=el.getAttribute("data-ad-network");queues[net].push(el);pump(net)}if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);enqueue(e.target)}})},{rootMargin:"1200px"});els.forEach(function(el){io.observe(el)})}else els.forEach(enqueue)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run()})();`;
 
 // ---------------------------------------------------------------------------
 // Adcash (owner account, Website ID 1678328) — ACTIVE, Display zones only.
@@ -268,7 +286,12 @@ export const adcashSlotHtml = (name: AdSlotName, lang?: string | null): string =
   const sizes = plan.sizes
     .map((sz) => `${sz}:${ADCASH_ZONES[sz].zoneId}`)
     .join(",");
-  return `<div class="adslot" data-ad-network="adcash" data-ad-slot-name="${name}" data-adcash-sizes="${sizes}" style="${style}" role="complementary" aria-label="Advertisement"><span class="adlabel">${adLabel(lang)}</span></div><script>${AD_LOADER_JS}</script>`;
+  // Passback plan (see adsterraSlotHtml): Adsterra sizes for this slot.
+  const aplan = AD_SLOT_PLAN[name];
+  const alt = ADSTERRA_ENABLED && aplan.sizes !== "native"
+    ? ` data-ad-sizes="${aplan.sizes.map((sz) => `${sz}:${ADSTERRA_BANNERS[sz].key}`).join(",")}"`
+    : "";
+  return `<div class="adslot" data-ad-network="adcash" data-ad-slot-name="${name}" data-adcash-sizes="${sizes}"${alt} style="${style}" role="complementary" aria-label="Advertisement"><span class="adlabel">${adLabel(lang)}</span></div><script>${AD_LOADER_JS}</script>`;
 };
 
 // ---------------------------------------------------------------------------
