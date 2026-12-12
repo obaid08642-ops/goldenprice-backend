@@ -122,6 +122,14 @@ for (const [label, slice] of [["adsterra", plan],
   for (const m of slice.matchAll(/(\w+): \{ sizes: \["(\d+)x(\d+)"[^}]*reserveD: (\d+)/g))
     if (+m[4] < +m[3]) bad(`${label} ${m[1]} reserveD ${m[4]} clips ${m[2]}x${m[3]} creative`);
 
+// Loader v2 contract (owner 2026-12-12 blank white boxes / ads vanishing
+// on scroll): per-network queues, 1200px early fill, filled-creative
+// detection with a 12s grace + MutationObserver un-hide, per-page size
+// dedupe, and frame chrome only on data-ad-filled.
+for (const marker of ['rootMargin:"1200px"', "MutationObserver", "data-ad-filled", "queues={adsterra:[],adcash:[]}", "12000"])
+  if (!ads.includes(marker)) bad(`loader lost v2 behaviour ${marker}`);
+if (!css.includes('.adslot[data-ad-filled="1"]')) bad("global.css lost filled-only ad frame chrome");
+
 // CSP: tag host in script-src and frame-src (report-only today).
 const csp = headers.split("\n").find((l) => l.includes("Content-Security-Policy")) || "";
 for (const dir of ["script-src", "frame-src"]) {
