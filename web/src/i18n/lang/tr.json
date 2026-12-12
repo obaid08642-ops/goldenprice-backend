@@ -90,7 +90,7 @@
     "a1": "Bugün {country} için {a} fiyatı {p} {cur} / {u}. En son döviz kuruyla çevrilmiş küresel fiyattır; fiyatlar bazen gecikebilir.",
     "a1_fast": "Bugün {country} için {a} fiyatı {p} {cur} / {u}. En son döviz kuruyla çevrilmiş küresel fiyattır; fiyatlar bazen gecikebilir. Bu sayfa en son fiyatı her 30 saniyede bir kontrol eder. Fiyatlar gösterge niteliğindedir ve bazen gecikebilir.",
     "a1_bench": "{country} için gösterilen {a} fiyatı, en güncel döviz kuruyla dönüştürülen küresel toptan satış göstergesidir: {u} başına {p} {cur}. Bu yalnızca bir referans rakamıdır, yerel olarak belirlenen yerel perakende fiyatı değildir.",
-    "a1_local": "{a} fiyatı {country} içinde bugün {u} başına {p} {cur}. Bu, resmi yerel fiyat verilerinden doğrulanmış yerel fiyattır; referans için dönüştürülen küresel gösterge bu sayfada ayrıca gösterilmektedir.",
+    "a1_local": "{a} fiyatı {country} içinde bugün {u} başına {p} {cur}. Bu, resmi yerel fiyat verilerinden doğrulanmış yerel fiyattır; referans için dönüştürülen küresel toptan fiyat bu sayfada ayrıca gösterilmektedir.",
     "q2": "Yerel fiyat neden küresel fiyattan farklı?",
     "a2": "Dükkânlar küresel fiyatın üzerine işçilik, vergi, ithalat gümrük vergisi ve bayi kârı ekler; bu yüzden {country} içindeki perakende fiyat genellikle daha yüksektir.",
     "q3": "Fiyat ne sıklıkla güncellenir?",
@@ -370,7 +370,7 @@
     "coin_fine": "Saflık",
     "coin_pure": "Saf altın",
     "coin_value": "Altın değeri",
-    "coins_note": "Yalnızca altın içeriği, canlı fiyattan. Satıcı fiyatları prim, işçilik ve vergi içerdiği için daha yüksektir.",
+    "coins_note": "Yalnızca altın içeriği, canlı küresel fiyattan. Satıcı fiyatları prim, işçilik ve vergi içerdiği için daha yüksektir.",
     "fc_ath": "Tüm zamanların en yükseği",
     "fc_bank": "Banka",
     "fc_context": "Altın: genel görünüm",
@@ -1030,7 +1030,7 @@
       ]
     },
     "wheat": {
-      "about": "Buğday dünyanın başlıca gıda tahıllarından biridir. Fiyatı Chicago borsasında bushel başına verilir.",
+      "about": "Buğday dünyanın başlıca gıda tahıllarından biridir. Fiyatı Chicago borsasında buşel başına verilir.",
       "drivers": [
         "Başlıca yetiştirme bölgelerindeki hava durumu",
         "Rusya, Ukrayna, ABD ve AB'den ihracat",

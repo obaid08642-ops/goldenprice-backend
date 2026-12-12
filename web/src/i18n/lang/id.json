@@ -98,7 +98,7 @@
     "a1": "Harga {a} di {country} hari ini adalah {p} {cur} per {u}. Ini adalah harga global yang dikonversi dengan kurs terbaru; harga kadang dapat tertunda.",
     "a1_fast": "Harga {a} di {country} hari ini adalah {p} {cur} per {u}. Ini adalah harga global yang dikonversi dengan kurs terbaru; harga kadang dapat tertunda. Halaman ini memeriksa harga terbaru setiap 30 detik. Harga bersifat indikatif dan kadang dapat tertunda.",
     "a1_bench": "Harga {a} yang ditampilkan untuk {country} adalah patokan grosir global yang dikonversi dengan nilai tukar terbaru: {p} {cur} per {u}. Ini hanya angka referensi, bukan harga eceran lokal, yang ditentukan secara lokal.",
-    "a1_local": "Harga {a} di {country} hari ini adalah {p} {cur} per {u}. Ini adalah harga lokal terverifikasi dari data harga lokal resmi; patokan global, yang dikonversi untuk referensi, ditampilkan terpisah di halaman ini.",
+    "a1_local": "Harga {a} di {country} hari ini adalah {p} {cur} per {u}. Ini adalah harga lokal terverifikasi dari data harga lokal resmi; harga grosir global, yang dikonversi untuk referensi, ditampilkan terpisah di halaman ini.",
     "alert_submit": "Buat peringatan",
     "developers": "API untuk pengembang",
     "calc_note": "Berdasarkan harga global. Toko membeli emas bekas di bawah angka ini.",
@@ -256,7 +256,7 @@
     "nav_costs": "Biaya",
     "alert_below": "Turun di bawah",
     "alert_dir": "Arah",
-    "dv_returns": "Mengembalikan",
+    "dv_returns": "Return",
     "nw_title": "Berita pasar & ringkasan harian",
     "cmp_ratio": "Rasio (pertama dibagi kedua)",
     "alert_privacy": "Kami hanya menggunakan email Anda untuk mengirim peringatan ini.",
@@ -293,11 +293,11 @@
     "cs_lpgcyl_a": "Tabung LPG {kg} kg di {country} berharga {price} pada harga yang diterbitkan ({period}; sumber: {src}).",
     "dv_cat_forex": "Pasangan mata uang",
     "disclaimer": "Penyangkalan",
-    "coins_note": "Hanya kandungan emas, pada harga langsung. Harga toko menambahkan premi, ongkos pembuatan, dan pajak, sehingga lebih tinggi.",
+    "coins_note": "Hanya kandungan emas, pada harga global langsung. Harga toko menambahkan premi, ongkos pembuatan, dan pajak, sehingga lebih tinggi.",
     "dv_faq2_a": "Bitcoin dan Ethereum diperbarui setiap 15 detik. Untuk emas, perak, dan mata uang kripto lainnya, halaman yang terbuka memeriksa harga terbaru setiap 30 detik. Harga lain diperbarui secara berkala selama pasarnya buka dan kadang dapat tertunda. Tidak ada paket yang menawarkan data per tick atau usia data maksimum yang terjamin. Setiap respons menyertakan waktu pembaruan.",
     "geo_no": "Tidak, terima kasih",
     "fc_bank": "Bank",
-    "u_lb": "pon",
+    "u_lb": "pon (lb)",
     "dv_faq4_q": "Bagaimana cara kerja paket berbayar?",
     "dv_faq6_q": "Bisakah saya mendapatkan data historis?",
     "about_crypto": "{a} adalah aset kripto. Harganya ditentukan oleh perdagangan di bursa yang berlangsung 24 jam dan bisa berubah dengan cepat. Halaman ini menampilkan harga langsung, perubahan dalam berbagai periode, dan harga dalam mata uang lain.",
@@ -692,7 +692,7 @@
       ]
     },
     "lumber": {
-      "about": "Kontrak berjangka kayu gergajian mengikuti harga kayu lunak yang digunakan untuk membangun rumah, dikutip per 1.000 board feet.",
+      "about": "Kontrak berjangka kayu gergajian mengikuti harga kayu lunak yang digunakan untuk membangun rumah, dikutip per 1.000 kaki papan (board feet).",
       "uses": [
         "Rangka rumah",
         "Furnitur dan kemasan"
@@ -805,7 +805,7 @@
       "about": "Timbal adalah logam padat yang sebagian besar digunakan dalam baterai kendaraan. Harganya dikutip per ton metrik."
     },
     "rice": {
-      "about": "Gabah adalah makanan pokok bagi miliaran orang. Harganya dikutip per hundredweight di bursa Chicago.",
+      "about": "Gabah adalah makanan pokok bagi miliaran orang. Harganya dikutip per hundredweight (45,4 kg) di bursa Chicago.",
       "uses": [
         "Pangan"
       ],
