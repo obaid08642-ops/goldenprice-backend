@@ -167,7 +167,10 @@ for (const [label, slice] of [["adsterra", plan],
 // on scroll): per-network queues, 1200px early fill, filled-creative
 // detection with a 12s grace + MutationObserver un-hide, per-page size
 // dedupe, and frame chrome only on data-ad-filled.
-for (const marker of ['rootMargin:"600px"', "MutationObserver", "data-ad-filled", "queues={adsterra:[],adcash:[]}", "12000", "60000", "waitAttempt", "altPick", "scrub", '"undefined"', "8000"])
+for (const marker of ['rootMargin:"600px"', "MutationObserver", "data-ad-filled", "queues={adsterra:[],adcash:[]}", "12000", "60000", "waitAttempt", "altPick", "scrub", '"undefined"',
+  // #586 capped every attempt at 3000ms (was 8000 desktop): pin the
+  // exact budget function so a silent revert to the slow path fails.
+  "function attemptBudget(el){if(!el.__rpDeadline)return 3000;return Math.max(800,Math.min(3000,el.__rpDeadline-Date.now()))}"])
   if (!ads.includes(marker)) bad(`loader lost v2 behaviour ${marker}`);
 if (!css.includes('.adslot[data-ad-filled="1"]')) bad("global.css lost filled-only ad frame chrome");
 // Loader v3 contract (2026-12-12 deep defect hunt): sizes/keys are
@@ -450,7 +453,7 @@ if (slot.includes('const strip = name === "rail"'))
 for (const marker of ["grid-template-columns:minmax(0,860px) 336px",
   ".withrail>.railmain{order:0}",
   ".withrail>.adrail{order:1;grid-template-columns:162px 162px",
-  '.adrail .adslot[data-ad-slot-name="rail3"],.adrail .adslot[data-ad-slot-name="rail4"],.adrail .adslot[data-ad-slot-name="rail5"]{display:block;grid-column:1/-1}',
+  '.adrail .adslot[data-ad-slot-name="rail3"],.adrail .adslot[data-ad-slot-name="rail4"],.adrail .adslot[data-ad-slot-name="rail5"],.adrail .adslot[data-ad-slot-name="rail6"],.adrail .adslot[data-ad-slot-name="rail7"]{display:block;grid-column:1/-1}',
   ".adrail .adslot{align-self:start}",
   ".m{max-width:1258px"])
   if (!css.includes(marker)) bad(`end-rail css lost ${marker}`);
@@ -518,7 +521,7 @@ if (swText && !swText.includes('addEventListener("push"'))
 // layout 3px on every fill).
 for (const marker of ["function prune(els)", "function adjacent(a,b)",
     "function rank(el)", "createRange",
-    '(n==="rail"||n==="rail3"||n==="rail4"||n==="rail5")&&window.innerWidth<1024',
+    '(n==="rail"||n==="rail3"||n==="rail4"||n==="rail5"||n==="rail6"||n==="rail7")&&window.innerWidth<1024',
     'slotName(prev)==="side"&&n==="side2"',
     "pick.h+40", "about:blank", "naturalWidth>0"])
   if (!ads.includes(marker)) bad(`loader lost positions re-audit behaviour ${marker}`);
