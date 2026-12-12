@@ -250,6 +250,19 @@ export const COUNTRY_DEFAULT_UNIT = {
   // it does not change any page. Remaining unestablished countries keep
   // the gram fallback until individually researched.
   AF: "gram", CH: "gram", SD: "gram", YE: "gram",
+  // promoted 2026-12-12 (evidence batch 4, sources in the PR body):
+  // SY official precious-metals authority bulletin per gram (via SANA);
+  // PS local press per-gram shop prices; IE/SE/NO/FI/BE local dealer
+  // buy boards per gram by fineness; GE national press per gram by
+  // fineness. All eight already opened on gram via the fallback — this
+  // records them as established, it does not change any page. Examined
+  // and NOT promoted in the same pass: IQ (headline unit is the mithqal,
+  // 5 g — needs its own unit before it can be established), GR
+  // (sovereign-coin bulletin), PT/HU/BG/DK/UY/EC/EE/LT (aggregator-only
+  // evidence found). Remaining unestablished countries keep the gram
+  // fallback until individually researched.
+  SY: "gram", PS: "gram", IE: "gram", SE: "gram",
+  NO: "gram", FI: "gram", BE: "gram", GE: "gram",
 };
 // Per-asset overrides win over the country map. India: gold is quoted per
 // 10 grams and silver per kilo (researched); platinum/palladium follow
@@ -320,6 +333,15 @@ export const FUEL_UNIT_BY_COUNTRY = {
   LR: "gallon", NI: "gallon", SV: "gallon",
   AG: "igallon", DM: "igallon", GD: "igallon", KN: "igallon",
   KY: "igallon", LC: "igallon", VC: "igallon", VG: "igallon",
+  // verified 2026-12-12 (evidence batch 4, sources in the PR body):
+  // GU local press prices gasoline per US gallon (this CHANGES the Guam
+  // fuel default from the litre fallback to gallon); PR pump prices are
+  // posted per litre (consumer-affairs ranges via local press — the
+  // gallon figures there are conversions); JM national refinery weekly
+  // ex-refinery schedule per litre (via national press); TT fixed retail
+  // price per litre (budget/ministerial order via national press).
+  GU: "gallon",
+  PR: "litre", JM: "litre", TT: "litre",
 };
 // Where the imperial-gallon unit is offered at all (toggle + card
 // validation), mirroring TOLA_COUNTRIES for precious metals.
@@ -336,7 +358,10 @@ export const FUEL_ASSETS = new Set(["gasoline", "heating-oil"]);
 // Egypt wheat per ardeb (150 kg — Cabinet procurement decisions). Only
 // evidenced conventions are seeded; every other country keeps the contract
 // unit (bushel/cwt), and every unit stays selectable everywhere.
-export const AGRI_TON_COUNTRIES = new Set(["AT","BE","BG","CY","CZ","DE","DK","EE","ES","FI","FR","GR","HR","HU","IE","IT","LT","LU","LV","MT","NL","PL","PT","RO","SE","SI","SK"]);
+// GB added 2026-12-12 (evidence batch 4): AHDB arable reports quote UK
+// feed/bread wheat in £/tonne (futures and delivered) — bushel/cwt pages
+// for GB now open per metric ton like the EU set.
+export const AGRI_TON_COUNTRIES = new Set(["AT","BE","BG","CY","CZ","DE","DK","EE","ES","FI","FR","GB","GR","HR","HU","IE","IT","LT","LU","LV","MT","NL","PL","PT","RO","SE","SI","SK"]);
 export const AGRI_UNIT_BY_COUNTRY = {
   IN: { wheat: "quintal", rice: "quintal", sugar: "quintal" },
   EG: { wheat: "ardeb" },
