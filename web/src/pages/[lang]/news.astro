@@ -127,12 +127,13 @@ const jsonld = [
       <ul class="nw" id="nw-list"></ul>
     </section>
 
+    <AdSlot name="feed" lang={lang} />
     {(lang === "en" || lang === "ar") && (
       <section class="card prose"><h2>{toolsHead}</h2><p>{toolsText}</p>
         <p><a href={`/${lang}/${country.code.toLowerCase()}/calculators/`}>{t(lang, "nav_calc")}</a> · <a href={`/${lang}/currencies/`}>{t(lang, "curr_title")}</a> · <a href={`/${lang}/my-gold/`}>{t(lang, "mg_nav")}</a> · <a href={`/${lang}/developers/`}>{t(lang, "developers")}</a> · <a href={`/${lang}/methodology/`}>{t(lang, "methodology")}</a></p>
       </section>
     )}
-    </div><aside class="adrail"><AdSlot name="rail" lang={lang} /></aside></div>
+    </div><aside class="adrail"><AdSlot name="rail" lang={lang} /><AdSlot name="rail2" lang={lang} /></aside></div>
     <AdSlot name="bottom" lang={lang} />
   </main>
   <script is:inline define:vars={{ api, sourceLabel: t(lang, "nw_source") }}>

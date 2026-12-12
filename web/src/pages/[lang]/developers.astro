@@ -130,8 +130,9 @@ curl -H "x-api-key: YOUR_KEY" ${pubApi}/v1/rates`}</pre>
       <p><a href={`/${lang}/methodology/`}>{devAr ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p></section>
     )}
 
+    <AdSlot name="feed" lang={lang} />
     <section class="card faq"><h2>{t(lang, "dv_faq_title")}</h2>{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</section>
-    </div><aside class="adrail"><AdSlot name="rail" lang={lang} /></aside></div>
+    </div><aside class="adrail"><AdSlot name="rail" lang={lang} /><AdSlot name="rail2" lang={lang} /></aside></div>
     <AdSlot name="bottom" lang={lang} />
   </main>
   <script>

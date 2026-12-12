@@ -108,13 +108,14 @@ const mgParas: string[] = (lang === "en" || arMg) ? (arMg ? [
       <p class="k" id="mg-empty">{t(lang, "mg_empty")}</p>
       <div class="stack" id="mg-list"></div>
     </section>
+    <AdSlot name="feed" lang={lang} />
     {mgParas.length > 0 && (
       <section class="card prose" id="analysis"><h2>{mgHead}</h2>
         {mgParas.map((p) => <p>{p}</p>)}
         <p class="k small"><a href={`/${lang}/methodology/`}>{arMg ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p>
       </section>
     )}
-    </div><aside class="adrail"><AdSlot name="rail" lang={lang} /></aside></div>
+    </div><aside class="adrail"><AdSlot name="rail" lang={lang} /><AdSlot name="rail2" lang={lang} /></aside></div>
     <AdSlot name="bottom" lang={lang} />
   </main>
   <script>import "../../scripts/mygold.ts";</script>

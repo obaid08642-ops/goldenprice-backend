@@ -130,13 +130,14 @@ const jsonld = [
         <ul>{content.drivers.map((d) => <li>{d}</li>)}</ul></section>
     )}
 
+    <AdSlot name="feed" lang={lang} />
     <section class="card prose"><h2>{t(lang, "faq_title")}</h2>{faq.map(([q, a]) => (<><h3>{q}</h3><p>{a}</p></>))}</section>
 
     {fcPhrases.length > 0 && (
       <section class="card" id="kw2-forecast"><h2>{t(lang, "related_title")}</h2>
         <div class="chipsrow">{fcPhrases.map((p) => <a class="chip2" href={`/${lang}/forecast/gold/`}>{p}</a>)}</div></section>
     )}
-    </div><aside class="adrail"><AdSlot name="rail" lang={lang} /></aside></div>
+    </div><aside class="adrail"><AdSlot name="rail" lang={lang} /><AdSlot name="rail2" lang={lang} /></aside></div>
     <AdSlot name="bottom" lang={lang} />
   </main>
 </Base>

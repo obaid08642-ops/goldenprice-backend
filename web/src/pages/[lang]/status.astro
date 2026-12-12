@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import AdSlot from "../../components/AdSlot.astro";
 import "../../i18n/load";
 import { COUNTRIES, langsFor } from "../../data/countries";
 import { SITE_NAME } from "../../lib/paths";
@@ -40,6 +41,7 @@ const stHead = stAr ? "كيف تقرأ حداثة البيانات دون أن �
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/status/`} alternates={alternates} title={`${s.title} – ${SITE_NAME}`} description={s.intro}>
   <main class="m" id="page" data-api={api} data-ui={JSON.stringify(ui)}>
+    <div class="withrail"><div class="railmain">
     <section class="card prose">
       <h1>{s.title}</h1>
       <p>{s.intro}</p>
@@ -54,6 +56,9 @@ const stHead = stAr ? "كيف تقرأ حداثة البيانات دون أن �
       <p><a href={`/${lang}/methodology/`}>{stAr ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p>
 
     </section>
+    <AdSlot name="feed" lang={lang} />
+    </div><aside class="adrail"><AdSlot name="rail" lang={lang} /><AdSlot name="rail2" lang={lang} /></aside></div>
+    <AdSlot name="bottom" lang={lang} />
   </main>
   <script>
     const page = document.getElementById("page")!;

@@ -67,8 +67,9 @@ const ciHead = ciAr ? "لماذا تختلف الأسعار بين مدن الب
       <section class="card prose"><h2>{ciHead}</h2>{ciParas.map((p) => <p>{p}</p>)}
       <p><a href={`/${lang}/methodology/`}>{ciAr ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p></section>
     )}
+    <AdSlot name="feed" lang={lang} />
     <p class="k small">{t(lang, "costs_note")}</p>
-    </div><aside class="adrail"><AdSlot name="rail" lang={lang} /></aside></div>
+    </div><aside class="adrail"><AdSlot name="rail" lang={lang} /><AdSlot name="rail2" lang={lang} /></aside></div>
     <AdSlot name="bottom" lang={lang} />
   </main>
 </Base>

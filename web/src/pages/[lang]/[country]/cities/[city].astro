@@ -70,11 +70,12 @@ const cityHead = cityAr ? `كيف تقرأ أسعار ${city.name} دون أن �
       <section class="card prose"><h2>{cityHead}</h2>{cityParas.map((p) => <p>{p}</p>)}
       <p><a href={`/${lang}/methodology/`}>{cityAr ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p></section>
     )}
+    <AdSlot name="feed" lang={lang} />
     <section class="card"><h2>{cstr(lang, "sources_h")}</h2>
       {sources.map((s) => <div class="k small">{t(lang, "costs_asof", { date: s.date })} · {t(lang, "costs_source", { src: s.src })} · <a href={s.url} rel="nofollow noopener" target="_blank">{s.url}</a></div>)}
     </section>
     <p class="k small"><a href={url(lang, country.code, "cities")}>{cstr(lang, "all_cities", { country: name })}</a> · {t(lang, "costs_note")}</p>
-    </div><aside class="adrail"><AdSlot name="rail" lang={lang} /></aside></div>
+    </div><aside class="adrail"><AdSlot name="rail" lang={lang} /><AdSlot name="rail2" lang={lang} /></aside></div>
     <AdSlot name="bottom" lang={lang} />
   </main>
 </Base>

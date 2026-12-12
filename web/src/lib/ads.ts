@@ -7,17 +7,25 @@
 //
 // Manual units only: no Auto ads, pop-ups or vignettes are ever injected.
 //
-// Density budget (AdSense readiness audit, 2026-12-11): the desktop side +
-// rail units replace the old in-table / after-bars / after-table placements,
-// which could stack several units inside one long table stack. A gold or
-// silver asset page now carries at most four units (side, rail, afterData,
-// bottom — mid is suppressed there); other asset pages at most five; home
-// three (side, mid, bottom); listing pages four (listing, rail, mid,
-// bottom); calculators/compare three (rail, mid, bottom); narrow-table
-// pages (costs, coins, cities, news, developers, forecast, my-gold) three
-// (mid above the data, rail beside it, bottom below it); crypto/currencies
-// boards two (mid above the board, bottom below it — no rail, their card
-// grids fill the row). No page exceeds five, no new slot names.
+// Density budget (owner empty-space order, 2026-12-12): every dead area
+// carries a size-matched in-flow slot, capped at six units per page and
+// never stacked adjacently without content between. Gold/silver asset
+// six (side, afterData, feed, rail, rail2, bottom — mid stays suppressed
+// there, feed is its in-column replacement); other asset pages six
+// (side, afterData, mid, rail, rail2, bottom); home five (side, side2,
+// wide, mid, bottom); markets/rates five (listing, mid, rail, rail2,
+// bottom); calculators five (feed, mid, rail, rail2, bottom); compare
+// view five (feed, mid, rail, rail2, bottom); narrow-table pages five
+// (mid, feed, rail, rail2, bottom); crypto four (mid, wide, feed,
+// bottom); currencies three (mid, wide, bottom); prose pages that had
+// no slots at all (compare hub/detail, partners, status, widget) four
+// (feed, rail, rail2, bottom) inside the same compressed withrail
+// column; legal three (rail, rail2, bottom); tail list two (wide,
+// bottom). rail2 fills the 300px rail column under the 160px
+// skyscraper (300x250, the column's exact width); side2 fills the home
+// hero aside under side; feed is the in-column 468x60/300x250 between
+// sections; wide is the full-row 728x90. Empty slots collapse (loader
+// data-ad-empty), so no configuration leaves a white box or a gutter.
 export const ADSENSE_CLIENT = "ca-pub-3802691403744261";
 
 export const AD_SLOTS = {
@@ -36,6 +44,14 @@ export const AD_SLOTS = {
   listing: "",
   // Every page type: bottom of the content, after the FAQ.
   bottom: "",
+  // Home hero aside, under side (fills the aside column's dead height).
+  side2: "",
+  // In-flow rail column, under rail: 300x250 = the column's exact width.
+  rail2: "",
+  // Between content sections inside the 680px data column / prose stack.
+  feed: "",
+  // Full-row leaderboard between full-width sections (home, boards).
+  wide: "",
 } as const;
 
 export type AdSlotName = keyof typeof AD_SLOTS;
@@ -154,6 +170,10 @@ export const AD_SLOT_PLAN: Record<
   mid: { sizes: ["728x90", "468x60", "320x50", "300x250"], reserveD: 90, reserveM: 50 },
   listing: { sizes: ["468x60", "300x250", "160x300", "320x50"], reserveD: 60, reserveM: 250 },
   bottom: { sizes: "native", reserveD: 260, reserveM: 260 },
+  side2: { sizes: ["300x250", "160x300", "320x50"], reserveD: 250, reserveM: 250 },
+  rail2: { sizes: ["300x250", "160x300", "320x50"], reserveD: 250, reserveM: 250 },
+  feed: { sizes: ["468x60", "300x250", "320x50"], reserveD: 60, reserveM: 250 },
+  wide: { sizes: ["728x90", "468x60", "320x50"], reserveD: 90, reserveM: 50 },
 };
 
 /** Markup for one Adsterra slot (banner candidates or native). The loader
@@ -231,6 +251,10 @@ export const ADCASH_SLOT_PLAN: Partial<
   afterData: { sizes: ["300x250", "250x250"], reserveD: 250, reserveM: 250 },
   mid: { sizes: ["728x90", "300x250", "250x250"], reserveD: 90, reserveM: 250 },
   listing: { sizes: ["728x90", "300x250", "250x250"], reserveD: 90, reserveM: 250 },
+  side2: { sizes: ["300x250", "250x250"], reserveD: 250, reserveM: 250 },
+  rail2: { sizes: ["300x250", "250x250"], reserveD: 250, reserveM: 250 },
+  feed: { sizes: ["300x250", "250x250"], reserveD: 250, reserveM: 250 },
+  wide: { sizes: ["728x90", "300x250", "250x250"], reserveD: 90, reserveM: 250 },
 };
 
 /** Markup for one Adcash slot; the shared loader (AD_LOADER_JS) loads
@@ -321,9 +345,9 @@ export const HILLTOP_TRIAL_ENABLED = true;
 
 export const AD_NETWORKS: AdNetworkConfig[] = [
   { name: "adsense", enabled: true, configured: true,
-    slots: ["side", "afterData", "mid", "listing"], sizes: ["responsive"], weight: 100 },
+    slots: ["side", "afterData", "mid", "listing", "side2", "feed", "wide"], sizes: ["responsive"], weight: 100 },
   { name: "adsterra", enabled: ADSTERRA_ENABLED, configured: true,
-    slots: ["side", "rail", "afterData", "mid", "listing", "bottom"],
+    slots: ["side", "rail", "afterData", "mid", "listing", "bottom", "side2", "rail2", "feed", "wide"],
     sizes: ["160x300", "160x600", "300x250", "320x50", "468x60", "728x90", "native"], weight: 25 },
   // Awaiting owner codes — config-only plug-in points, never invented ids.
   // (Adcash plugged in 2026-12-11 from owner zone screenshots, below.)
@@ -336,7 +360,7 @@ export const AD_NETWORKS: AdNetworkConfig[] = [
   { name: "clickadu", enabled: false, configured: false,
     slots: ["rail", "mid"], sizes: ["300x250", "468x60", "320x50"], weight: 0 },
   { name: "adcash", enabled: ADCASH_ENABLED, configured: true,
-    slots: ["side", "afterData", "mid", "listing"], sizes: ["300x250", "728x90", "250x250"], weight: 25 },
+    slots: ["side", "afterData", "mid", "listing", "side2", "rail2", "feed", "wide"], sizes: ["300x250", "728x90", "250x250"], weight: 25 },
   { name: "revcontent", enabled: false, configured: false,
     slots: ["bottom"], sizes: ["native"], weight: 0 },
   { name: "coinzilla", enabled: false, configured: false,
@@ -348,7 +372,7 @@ export const AD_NETWORKS: AdNetworkConfig[] = [
 /** Rail/bottom are performance/native rotation slots: full weight there,
     passback share elsewhere (see registry comment). */
 const slotWeight = (net: AdNetworkConfig, slot: AdSlotName): number =>
-  net.name === "adsterra" && (slot === "rail" || slot === "bottom")
+  net.name === "adsterra" && (slot === "rail" || slot === "rail2" || slot === "bottom")
     ? 100
     : net.weight;
 

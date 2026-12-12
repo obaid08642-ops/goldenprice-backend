@@ -154,12 +154,14 @@ const chips = rows.slice(0, 12).map((r) => ({ text: `${r.name} ${kwOf(lang, "pri
       </div>
       <div class="cb-trade-disc" id="cb-trade-disc" hidden></div>
     </section>
+    <AdSlot name="wide" lang={lang} />
     {cryptoParas.length > 0 && (
       <section class="card prose" id="analysis"><h2>{cryptoHead}</h2>
         {cryptoParas.map((p) => <p>{p}</p>)}
         <p class="k small"><a href={`/${lang}/methodology/`}>{arK ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p>
       </section>
     )}
+    <AdSlot name="feed" lang={lang} />
     <section class="card">
       <h2>{t(lang, "related_title")}</h2>
       <div class="chipsrow">{chips.map((c) => <a class="chip2" href={c.href}>{c.text}</a>)}</div>

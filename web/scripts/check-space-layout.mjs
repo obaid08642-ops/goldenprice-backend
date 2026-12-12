@@ -1,14 +1,19 @@
-// Space-audit guard (2026-12-11): every page type keeps its desktop
-// space contract — narrow tables compressed beside the in-flow rail
-// (mid above, rail beside, bottom below), prose paired with sibling
-// content instead of an empty half-card, wide boards full width with
-// mid/bottom. Fails if a template drops its rail/pairing or exceeds
-// the ad density budget in lib/ads.ts (max 5 units, no new slot names).
+// Space-audit guard (2026-12-11, empty-space fill 2026-12-12): every
+// page type keeps its desktop space contract — narrow tables compressed
+// beside the in-flow rail stack (mid above, feed between sections,
+// rail+rail2 beside, bottom below), prose paired with sibling content
+// or compressed beside the rail instead of an empty half-card, wide
+// boards full width with mid/wide/feed/bottom, home aside filled with
+// side+side2 and a full-row wide. Fails if a template drops a slot or
+// exceeds the density budget in lib/ads.ts (max 6 units on any view).
+// SPACE_CHECK_ROOT overrides the src root for negative-test fixtures.
 import { readFileSync } from "node:fs";
-const root = new URL("../src/", import.meta.url);
+const root = process.env.SPACE_CHECK_ROOT
+  ? new URL(`file://${process.env.SPACE_CHECK_ROOT}/`)
+  : new URL("../src/", import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), "utf8");
 let fail = 0;
-const need = (file, markers, maxUnits = 5) => {
+const need = (file, markers, maxUnits = 6) => {
   const s = read(file);
   for (const m of markers) if (!s.includes(m)) { console.error(`MISSING ${m} in ${file}`); fail++; }
   const units = [...s.matchAll(/<AdSlot name="(\w+)"/g)].map((x) => x[1]);
@@ -19,12 +24,26 @@ for (const f of ["pages/[lang]/[country]/costs.astro","pages/[lang]/[country]/co
   "pages/[lang]/[country]/cities/index.astro","pages/[lang]/[country]/cities/[city].astro",
   "pages/[lang]/news.astro","pages/[lang]/developers.astro","pages/[lang]/forecast/gold.astro",
   "pages/[lang]/my-gold.astro"])
-  need(f, ['class="withrail"','class="railmain"','class="adrail"','<AdSlot name="mid"','<AdSlot name="rail"','<AdSlot name="bottom"']);
-for (const f of ["pages/[lang]/crypto.astro","pages/[lang]/currencies.astro"])
-  need(f, ['class="pairintro"','<AdSlot name="mid"','<AdSlot name="bottom"']);
-// AssetPage markers are view-conditional (7 markers, max 5 on any one view)
-need("components/AssetPage.astro", ['class="homeintro"','withrail: view !== "home"','view !== "home" && <aside class="adrail"'], 7);
+  need(f, ['class="withrail"','class="railmain"','class="adrail"','<AdSlot name="mid"','<AdSlot name="feed"','<AdSlot name="rail"','<AdSlot name="rail2"','<AdSlot name="bottom"'], 5);
+need("pages/[lang]/crypto.astro",
+  ['class="pairintro"','<AdSlot name="mid"','<AdSlot name="wide"','<AdSlot name="feed"','<AdSlot name="bottom"'], 4);
+need("pages/[lang]/currencies.astro",
+  ['class="pairintro"','<AdSlot name="mid"','<AdSlot name="wide"','<AdSlot name="bottom"'], 3);
+// Prose pages that carried no slots: compressed beside the rail stack.
+for (const f of ["pages/[lang]/compare/index.astro","pages/[lang]/compare/[cmp].astro",
+  "pages/[lang]/partners.astro","pages/[lang]/status.astro","pages/[lang]/widget.astro"])
+  need(f, ['class="withrail"','class="railmain"','class="adrail"','<AdSlot name="feed"','<AdSlot name="rail"','<AdSlot name="rail2"','<AdSlot name="bottom"'], 4);
+need("pages/[lang]/[legal].astro",
+  ['class="withrail"','class="railmain"','class="adrail"','<AdSlot name="rail"','<AdSlot name="rail2"','<AdSlot name="bottom"'], 3);
+need("pages/[lang]/p/index.astro", ['<AdSlot name="wide"','<AdSlot name="bottom"'], 2);
+// AssetPage markers are view-conditional (13 markers; max 6 on any one
+// view: asset side/afterData/feed-or-mid/rail/rail2/bottom, home
+// side/side2/wide/mid/bottom, calc+compare feed/mid/rail/rail2/bottom).
+need("components/AssetPage.astro", ['class="homeintro"','withrail: view !== "home"',
+  'view !== "home" && <aside class="adrail"','<AdSlot name="side2"','<AdSlot name="wide"',
+  '<AdSlot name="feed"','<AdSlot name="rail2"'], 13);
 need("styles/global.css", [".homeintro:has(>#brief)",".pairintro{grid-template-columns",
+  ".adrail{min-width:0;display:grid;gap:14px;align-content:start}",
   ".withrail{grid-template-columns:minmax(0,680px)",
   ".withrail:has(>.adrail .adslot:not([data-ad-empty",
   ".withrail table:not(.twide){width:100%}"]);
