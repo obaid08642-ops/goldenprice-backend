@@ -1,7 +1,7 @@
 {
  "country": "DZ",
  "tier": 2,
- "verifiedAt": "2026-11-27",
+ "verifiedAt": "2026-12-11",
  "confidence": "low",
  "defaultKarat": 18,
  "gold": {
@@ -9,7 +9,9 @@
   "vatBullionPct": null,
   "importDutyPct": null,
   "makingPct": null,
-  "barPremiumPct": {},
+  "barPremiumPct": {
+   "1g": 9.5
+  },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
@@ -22,7 +24,7 @@
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "Standard VAT 19% (jewelry assumed standard-rated, unconfirmed). Since 23 Jul 2026 new rules ban unhallmarked and illegally imported jewelry, with a one-year compliance period for jewelers. Market uses parallel euro rate widely; official dinar rate used here. No dealer data found.",
+ "notes": "Wave6: Algiers jewellers board 1 Dec 2026, new local 18K DA24200/g vs parallel-FX melt ~DA22100 (spot $3668/oz, parallel ~DA250/USD; official ~131 not used) = +9.5%. Jewellery gram, single size, low confidence.",
  "sources": [
   {
    "name": "Tax Rates By Country",
@@ -33,6 +35,11 @@
    "name": "TSA Algerie",
    "url": "https://www.tsa-algerie.com/lalgerie-interdit-les-bijoux-sans-poincon-et-importes-illegalement/",
    "what": "23 Jul 2026 article on new ministerial order tightening jeweler licensing and hallmark rules."
+  },
+  {
+   "name": "Algerie360 gold gram price 1 Dec 2026",
+   "url": "https://www.algerie360.com/cours-or-prix-gramme-algerie-1er-decembre-2026/",
+   "what": "Opened 2026-12-11: 1 Dec 2026 Algiers new local 18K 24200 DA/g, Italian 26300; parallel dollar near 250 DA vs official 131; 18K melt at parallel ~22100 DA"
   }
  ]
 }

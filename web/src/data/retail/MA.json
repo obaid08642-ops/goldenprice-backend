@@ -1,7 +1,7 @@
 {
  "country": "MA",
  "tier": 2,
- "verifiedAt": "2026-11-27",
+ "verifiedAt": "2026-12-11",
  "confidence": "low",
  "defaultKarat": 18,
  "gold": {
@@ -9,7 +9,9 @@
   "vatBullionPct": null,
   "importDutyPct": null,
   "makingPct": null,
-  "barPremiumPct": {},
+  "barPremiumPct": {
+   "10g": 1.5
+  },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
@@ -22,12 +24,22 @@
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "Standard VAT 20% (FY2026) applies to jewelry; imports also taxed at 20%. 18K hallmarked jewelry dominates; investment bullion treatment, making charges and dealer premiums not found.",
+ "notes": "Wave6 2026-12-11: local indicative shop board, 10g investment bar DH12543.70 vs raw DH12363.70 = +1.5% (24K raw 1236.37 DH/g). Single size, board not named seller, low confidence.",
  "sources": [
   {
    "name": "PwC Worldwide Tax Summaries - Morocco",
    "url": "https://taxsummaries.pwc.com/morocco/corporate/other-taxes",
    "what": "VAT rates for FY2026 incl. 20% standard rate and 20% on imports (reviewed 30 Apr 2026)."
+  },
+  {
+   "name": "Elhadat24 Morocco gold prices",
+   "url": "https://www.elhadat24.com/prix-or-maroc/",
+   "what": "Opened 2026-12-11: updated 2026-12-11, 24K raw 1236.37 DH/g, indicative shop 10g bar 12543.70 DH vs raw 12363.70"
+  },
+  {
+   "name": "Dhab.ma local market board",
+   "url": "https://dhab.ma/fr",
+   "what": "Opened 2026-12-11: updated 2026-12-11 10:13 Casablanca, local raw 24K 1215 DH/g calibrated on local market"
   }
  ]
 }

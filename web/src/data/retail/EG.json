@@ -1,7 +1,7 @@
 {
  "country": "EG",
  "tier": 2,
- "verifiedAt": "2026-12-10",
+ "verifiedAt": "2026-12-11",
  "confidence": "medium",
  "defaultKarat": 21,
  "gold": {
@@ -37,19 +37,20 @@
   "importDutyPct": null,
   "makingPct": null,
   "barPremiumPct": {
-   "5g": 70.8,
-   "10g": 56.8,
-   "20g": 50.7,
-   "50g": 44.2,
-   "100g": 20.6,
-   "250g": 12.0,
-   "500g": 11.6,
-   "1000g": 10.9
+   "5g": 26.8,
+   "10g": 22.0,
+   "20g": 21.3,
+   "31.1035g": 18.8,
+   "50g": 18.5,
+   "100g": 15.9,
+   "250g": 8.5,
+   "500g": 7.4,
+   "1000g": 6.0
   },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "Wave1 silver 2026-12-10: BTC official via Jumia + Goldady/Gold Era; metal exempt, making in price. Gold ladder unchanged. Bar premium per size = BTC/Gold Era listed price / (grams x global spot in EGP 6,538.75/g at official FX, 2026-12-10) -1; bundles the ~4.4% local-market gap (fagwa) plus making (EGP 187/g at 1g to 77/g at 100g). VAT 14% on jewellery making only. Making ~3%, used ~2.5% vs local ",
+ "notes": "Wave6 silver refresh 2026-12-11: median of 4 companies (BTC/Nagm El Din/Sam/Junior) incl making, raw 999 EGP80/g; premiums vs spot $43.57/oz x parallel USD/EGP 56.01 (official ~54.24 declared, not used). Replaces stale ladder.",
  "sources": [
   {
    "name": "Gold Era official store - gold bars",
@@ -92,6 +93,12 @@
    "url": "https://shop.btcegyptgold.com",
    "what": "Wave1 2026-12-10 licensed-seller bar ladder sample 1 ~11:23 UTC + sample 2 ~12:33 UTC (news/Telegram/social corroboration only, never sole basis); median premium vs global spot x FX per size.",
    "quote": "BTC Egypt official store silver bars 5g EGP 670, 10g 1,230, 100g 11,255"
+  },
+  {
+   "name": "Sabayek Egypt silver bullion comparison",
+   "url": "https://www.sabayekegypt.com/silver-bullion/",
+   "what": "Opened 2026-12-11 11:25 UTC, updated 11 Dec 2026 13:20 Cairo: 4-company table, raw 999 gram EGP80, medians 5g 500, 100g 9150, 1000g 83750 EGP incl making",
+   "quote": "الأسعار بالجنيه المصري شاملة المصنعية"
   }
  ]
 }
