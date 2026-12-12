@@ -1,7 +1,7 @@
 {
  "country": "VN",
  "tier": 2,
- "verifiedAt": "2026-12-10",
+ "verifiedAt": "2026-12-12",
  "confidence": "low",
  "defaultKarat": 24,
  "gold": {
@@ -20,11 +20,14 @@
   "vatBullionPct": null,
   "importDutyPct": null,
   "makingPct": null,
-  "barPremiumPct": {},
+  "barPremiumPct": {
+   "37.5g": 17.59,
+   "1000g": 15.86
+  },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "Wave1 2026-12-10: tael 37.5g sell board SJC/PNJ/DOJI/BTMC/Phu Quy; no gram ladder. VAT 10% applies only to the dealer's value added (direct method, VAT Law 48/2024 Art. 12); imported bar/ingot gold not subject to VAT (Art. 5.22). Law text read on a provincial government legal portal; no GDT/MOF page carrying it could be opened. Bar import duty not found (SBV licence regime), null. Premium, buyback",
+ "notes": "Wave1 gold unchanged. Wave12 2026-12-12 silver 37.5g/1000g sell-board median of Phu Quy, Ancarat, Sacombank-SBJ (+DOJI 37.5g), boards reported 09:20+10:01 VN and re-checked 21:52 VN (Phu Quy rounded unchanged); premium vs spot 43.69 USD/oz x 26,250 VND/USD; confidence low (press-reported boards, 2 sizes); VAT fields unchanged.",
  "sources": [
   {
    "name": "VAT Law No. 48/2024/QH15 (Ca Mau provincial government legal portal, full text)",
@@ -35,6 +38,36 @@
    "name": "SJC",
    "url": "https://sjc.com.vn",
    "what": "Wave1 2026-12-10 licensed-seller bar ladder sample 1 ~11:23 UTC + sample 2 ~12:33 UTC (news/Telegram/social corroboration only, never sole basis); median premium vs global spot x FX per size."
+  },
+  {
+   "name": "Phu Quy board via Nhan Dan, 2026-12-12 morning",
+   "url": "https://nhandan.vn/sang-1212-gia-bac-trong-nuoc-va-the-gioi-dong-loat-tang-post1009661.html",
+   "what": "Wave12: Phu Quy 999 silver sell board 1,602,000 VND per luong (37.5g) and 42,719,893 VND/kg, reported 2026-12-12 morning VN time.",
+   "quote": "Tập đoàn Vàng bạc Đá quý Phú Quý niêm yết giá bạc miếng và bạc thỏi 999 ở 2 chiều mua vào-bán ra lần lượt là 1.554.000 đồng/lượng và 1.602.000 đồng/lượng. Giá bạc thỏi Phú Quý 999 1kg được giao dịch ở mức 41.439.896 đồng/kg (mua vào) và bán ra ở mức 42.719.893 đồng/kg."
+  },
+  {
+   "name": "Ancarat board via Nhan Dan, 2026-12-12 morning",
+   "url": "https://nhandan.vn/sang-1212-gia-bac-trong-nuoc-va-the-gioi-dong-loat-tang-post1009661.html",
+   "what": "Wave12: Ancarat silver sell board 1,589,000 VND per luong (37.5g) and 42,373,000 VND/kg, reported 2026-12-12 morning VN time.",
+   "quote": "Ancarat niêm yết giá bạc mua vào-bán ra ở mức 1.536.000-1.589.000 đồng/lượng. Giá bạc thỏi của thương hiệu này được niêm yết ở mức 40.960.000 đồng/kg (mua vào)-42.373.000 đồng/kg (bán ra)."
+  },
+  {
+   "name": "Sacombank-SBJ board via Nhan Dan, 2026-12-12 morning",
+   "url": "https://nhandan.vn/sang-1212-gia-bac-trong-nuoc-va-the-gioi-dong-loat-tang-post1009661.html",
+   "what": "Wave12: Sacombank-SBJ silver sell board 1,650,000 VND per luong (37.5g) and 44,000,000 VND/kg, reported 2026-12-12 morning VN time.",
+   "quote": "Công ty Sacombank-SBJ niêm yết giá bạc mua vào 1.599.000 đồng/lượng, bán ra 1.650.000 đồng/lượng. Giá bạc thỏi của thương hiệu này được niêm yết ở mức 42.640.000 đồng/kg (mua vào)-44.000.000 đồng/kg (bán ra)."
+  },
+  {
+   "name": "DOJI board via Lao Dong, 2026-12-12 09:20 VN",
+   "url": "https://laodong.vn/tien-te-dau-tu/bien-dong-gia-bac-1212-tang-tro-lai-nhung-van-doi-mat-rui-ro-giam-sau-1815185.ldo",
+   "what": "Wave12: DOJI 999 silver sell board 1,715,000 VND per luong (37.5g) at 09:20 VN 2026-12-12; same report pins world silver at 43.65 USD/oz at 09:20 VN (43.69 USD/oz used from the 10:01 VN report).",
+   "quote": "Giá bạc 999 (1 lượng) của Công ty Cổ phần Tập đoàn Vàng bạc Đá quý DOJI niêm yết ở ngưỡng 1,645 - 1,715 triệu đồng/lượng (mua vào - bán ra)"
+  },
+  {
+   "name": "Vietcombank USD board via VOV, 2026-12-12 morning",
+   "url": "https://vov.vn/thi-truong/ty-gia-usd-hom-nay-1212-gia-usd-giu-on-dinh-tai-nhieu-ngan-hang-post1357695.vov",
+   "what": "Wave12 FX basis: Vietcombank USD sell rate 26,250 VND/USD on the morning of 2026-12-12.",
+   "quote": "Đầu giờ sáng 12/12, Ngân hàng Vietcombank niêm yết tỷ giá 25.840 đồng/USD mua vào và bán ra ở 26.250 đồng/USD"
   }
  ]
 }
