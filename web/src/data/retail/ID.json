@@ -1,7 +1,7 @@
 {
  "country": "ID",
  "tier": 2,
- "verifiedAt": "2026-12-10",
+ "verifiedAt": "2026-12-11",
  "confidence": "low",
  "defaultKarat": 24,
  "gold": {
@@ -22,14 +22,17 @@
  },
  "silver": {
   "vatJewelryPct": null,
-  "vatBullionPct": null,
+  "vatBullionPct": 11,
   "importDutyPct": null,
   "makingPct": null,
-  "barPremiumPct": {},
+  "barPremiumPct": {
+   "250g": 40.0,
+   "500g": 33.2
+  },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "Wave1 2026-12-10: Antam/Galeri24/UBS ex-tax base; Antam 50g+ ~11% excluded from ladder (brand split declared). PMK 48/PMK.03/2023 (28 Apr 2023, eff. 1 May 2023) on the DJP portal: jewellery VAT to end consumer 15% x 11% = 1.65% (1.1% trade-to-trade). Bullion VAT not collected if bar form, min. 99.99%, certified (DJP article; Pasal 20 defers non-reserve bullion to PP 49/2022). Buyback 13.8% from An",
+ "notes": "Wave7 silver: Antam/Logam Mulia documented daily fixing, PPN 11% INCL. (unlike gold ex-tax base): 2026-12-10 250g Rp9,518,250/500g Rp18,148,500 and 2026-12-11 Rp8,810,625/Rp16,733,250, averaged vs contemporaneous spot x FX. Only 250g/500g bars evidenced. Gold ladder unchanged.",
  "sources": [
   {
    "name": "Directorate General of Taxes (DJP) - Full text of PMK 48/PMK.03/2023 on gold jewellery and bullion",
@@ -58,6 +61,21 @@
    "name": "Galeri24",
    "url": "https://galeri24.co.id",
    "what": "Wave1 2026-12-10 licensed-seller bar ladder sample 1 ~11:23 UTC + sample 2 ~12:33 UTC (news/Telegram/social corroboration only, never sole basis); median premium vs global spot x FX per size."
+  },
+  {
+   "name": "Logam Mulia silver fixing 2026-12-11 via Investor Daily",
+   "url": "https://investor.id/market/465331/harga-perak-antam-antm-berubah-arah-kini-terkoreksi-parah",
+   "what": "Wave7 daily fixing 2026-12-11: silver Rp30,150/g; 250g base Rp7,937,500 incl. 11% PPN Rp8,810,625; 500g base Rp15,075,000 incl. PPN Rp16,733,250."
+  },
+  {
+   "name": "Logam Mulia silver fixing 2026-12-10",
+   "url": "https://lapor.co.id/berita/harga-perak-antam-10-desember-2026-tembus-rp-32-700-per-gram",
+   "what": "Wave7 daily fixing updated 2026-12-10 06:26 WIB: silver Rp32,700/g; 250g base Rp8,575,000 incl. 11% PPN Rp9,518,250; 500g base Rp16,350,000 incl. PPN Rp18,148,500."
+  },
+  {
+   "name": "Logam Mulia silver product list",
+   "url": "https://www.logammulia.com/index.php/en/product-list/perak",
+   "what": "Wave7: official list confirms Perak Murni 99.95% 250g and 500g bars exist; current prices script-rendered, fixings taken from dated reports above."
   }
  ]
 }
