@@ -316,6 +316,9 @@ export interface AdNetworkConfig {
 
 export const MAX_NETWORKS_PER_PAGE = 3;
 
+/** HilltopAds trial master kill switch (formats + codes at file end). */
+export const HILLTOP_TRIAL_ENABLED = true;
+
 export const AD_NETWORKS: AdNetworkConfig[] = [
   { name: "adsense", enabled: true, configured: true,
     slots: ["side", "afterData", "mid", "listing"], sizes: ["responsive"], weight: 100 },
@@ -326,8 +329,10 @@ export const AD_NETWORKS: AdNetworkConfig[] = [
   // (Adcash plugged in 2026-12-11 from owner zone screenshots, below.)
   { name: "infolinks", enabled: INFOLINKS_ENABLED, configured: true,
     slots: [], sizes: ["intext", "inarticle"], weight: 0 },
-  { name: "hilltopads", enabled: false, configured: false,
-    slots: ["rail", "bottom"], sizes: ["300x250", "160x600", "728x90", "320x50"], weight: 0 },
+  // Trial formats only (owner codes 2026-12-12, below): non-slot like
+  // Infolinks, so rotation slots stay empty and weight 0.
+  { name: "hilltopads", enabled: HILLTOP_TRIAL_ENABLED, configured: true,
+    slots: [], sizes: ["inpagepush", "videoslider", "vast"], weight: 0 },
   { name: "clickadu", enabled: false, configured: false,
     slots: ["rail", "mid"], sizes: ["300x250", "468x60", "320x50"], weight: 0 },
   { name: "adcash", enabled: ADCASH_ENABLED, configured: true,
@@ -400,4 +405,57 @@ export const pickNetwork = (
     if (roll < 0) return n.name;
   }
   return candidates[candidates.length - 1].name;
+};
+
+// ---------------------------------------------------------------------------
+// HilltopAds TRIAL formats — owner codes received + activated 2026-12-12.
+// Owner approved a trial of three small formats, removable if annoying:
+//   1. inPagePush — small notification-style card.
+//   2. videoSlider — small rectangle in the bottom corner.
+//   3. vast — video ad INSIDE our own daily-video player frame only,
+//      never outside it, never fullscreen.
+// Each format has its OWN kill switch + frequency caps (per-page +
+// per-day + cooldown, localStorage counters). The two floating formats
+// are mutually exclusive per pageview: whichever fires first wins, the
+// other stays silent that page. Pop-under stays banned; no pop zone was
+// created. Any pop/sexual/annoying creative = flip that format (or
+// HILLTOP_TRIAL_ENABLED above) to false at once and redeploy.
+export interface HilltopTrialFormat {
+  /** Per-format kill switch. */
+  enabled: boolean;
+  /** Owner-supplied zone URL (https only). */
+  codeUrl: string;
+  maxPerPage: number;
+  maxPerDay: number;
+  /** Minimum minutes between two shows for one visitor. */
+  cooldownMin: number;
+  /** Delay after page load before first show (seconds). */
+  delaySec: number;
+}
+
+export const HILLTOP_TRIAL: Record<
+  "inPagePush" | "videoSlider" | "vast",
+  HilltopTrialFormat
+> = {
+  inPagePush: { enabled: true, codeUrl: "https://juvenilechoice.com/b/X-V/shd.G_l-0lY/W/cm/seTmy9dutZEUelSk/PVTMc/3eMgj/IOweO/DOkBtWNUz/c/yXMmj/A/5XMGwl", maxPerPage: 1, maxPerDay: 3, cooldownMin: 240, delaySec: 25 },
+  videoSlider: { enabled: true, codeUrl: "https://juvenilechoice.com/bMXkV.sFdfGYlG0kY/W/cM/neOmY9/u/ZoUelwkaPJTxcA3IMcjLIBwNNVz/MXt/NczpcIyZMfjRA/3_N/wn", maxPerPage: 1, maxPerDay: 3, cooldownMin: 240, delaySec: 15 },
+  // VAST zone 7722065: at most once per visitor per day, only when the
+  // visitor presses play on our daily video, inside its frame only.
+  vast: { enabled: true, codeUrl: "https://troubled-entertainment.com/dDm/Fkz/d.GKN/vNZ-GeUu/XePm/9KuXZfUxl/koPdTpcP3/MzjXIfwpNcjNUUt/NGz/cjyQM/jwAM2sOuQu", maxPerPage: 1, maxPerDay: 1, cooldownMin: 1440, delaySec: 0 },
+};
+
+export type HilltopTrialName = keyof typeof HILLTOP_TRIAL;
+
+/** Trial loader: enforces caps before injecting a zone script.
+    Floating formats replicate the owner snippet (settings + referrer
+    policy) and never both show on one pageview. VAST fetches the XML,
+    plays its media file in an overlay sized exactly to our <video>
+    element (skippable after 5s), then resumes the daily video; any
+    failure resumes content silently. Never in the Capacitor shell. */
+export const hilltopTrialHtml = (name: HilltopTrialName): string => {
+  const f = HILLTOP_TRIAL[name];
+  if (!HILLTOP_TRIAL_ENABLED || !f.enabled || !f.codeUrl.startsWith("https://"))
+    return "";
+  const cfg = JSON.stringify({ n: name, u: f.codeUrl, p: f.maxPerPage, d: f.maxPerDay, c: f.cooldownMin, s: f.delaySec });
+  return `<script>(function(){if(window.Capacitor)return;var c=${cfg};var k="rp-ht-"+c.n;try{var st=JSON.parse(localStorage.getItem(k)||"{}");var today=new Date().toISOString().slice(0,10);if(st.day!==today)st={day:today,count:0,last:0};if(st.count>=c.d)return;if(Date.now()-st.last<c.c*60000)return;window.__rpHt=window.__rpHt||{};if((window.__rpHt[c.n]||0)>=c.p)return;function mark(){window.__rpHt[c.n]=(window.__rpHt[c.n]||0)+1;st.count++;st.last=Date.now();try{localStorage.setItem(k,JSON.stringify(st))}catch(e){}}function goFloat(){if(window.__rpHtFloat)return;window.__rpHtFloat=c.n;var s=document.createElement("script");s.async=true;s.settings={};s.referrerPolicy="no-referrer-when-downgrade";s.src=c.u;document.body.appendChild(s);mark()}function goVast(v){mark();v.pause();var done=false;function resume(){if(done)return;done=true;var o=document.getElementById("rp-ht-vast");if(o)o.remove();v.play().catch(function(){})}fetch(c.u).then(function(r){return r.text()}).then(function(x){var doc=new DOMParser().parseFromString(x,"text/xml");var mf=doc.querySelector("MediaFile");var src=mf&&(mf.textContent||"").trim();if(!src||src.indexOf("https://")!==0){resume();return}var host=v.parentElement;if(!host){resume();return}if(getComputedStyle(host).position==="static")host.style.position="relative";var o=document.createElement("div");o.id="rp-ht-vast";o.style.cssText="position:absolute;z-index:5;background:#000;top:"+v.offsetTop+"px;left:"+v.offsetLeft+"px;width:"+v.offsetWidth+"px;height:"+v.offsetHeight+"px";var av=document.createElement("video");av.src=src;av.controls=true;av.autoplay=true;av.playsInline=true;av.style.cssText="width:100%;height:100%;display:block";var lab=document.createElement("span");lab.textContent="Ad";lab.style.cssText="position:absolute;top:6px;inset-inline-start:6px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;padding:2px 6px;border-radius:4px";var sk=document.createElement("button");sk.type="button";sk.textContent="Skip ad";sk.style.cssText="position:absolute;bottom:10px;inset-inline-end:10px;display:none;background:rgba(0,0,0,.7);color:#fff;border:1px solid #fff;border-radius:4px;padding:4px 10px;cursor:pointer";sk.onclick=resume;av.onended=resume;av.onerror=resume;setTimeout(function(){sk.style.display="block"},5000);setTimeout(resume,60000);o.appendChild(av);o.appendChild(lab);o.appendChild(sk);host.appendChild(o);av.play().catch(resume)}).catch(resume)}if(c.n==="vast"){var v=document.querySelector("video");if(v)v.addEventListener("play",function h(){v.removeEventListener("play",h);if(!v.dataset.rpHtVast){v.dataset.rpHtVast="1";goVast(v)}})}else setTimeout(goFloat,c.s*1000)}catch(e){}})();</script>`;
 };
