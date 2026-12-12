@@ -515,6 +515,48 @@ if (ed4 && view === "markets") {
 const ed4Paras = view === "rates" ? ratesParas : view === "calc" ? calcParas : view === "compare" ? cmpViewParas : view === "markets" ? mktParas : [];
 const ed4Head = view === "rates" ? ratesHead : view === "calc" ? calcHead : view === "compare" ? cmpViewHead : mktHead;
 
+
+// Editorial batch 6 (AdSense low-value fix, pieces 28-29 toward 30): deep
+// original pieces for the two AssetPage surfaces that had none — the
+// country home view and the tail-asset global page (plan A7 tail context).
+// EN/AR inline (established pattern); other languages keep the views
+// unchanged. Every figure is computed from data already on the page.
+// No upstream provider named; derived values labelled; not advice.
+const homeParas: string[] = [];
+const tailParas: string[] = [];
+let homeHead = "", tailHead = "";
+if (ed4 && view === "home") {
+  const pricedHome = CORE.filter((x) => hasPrice(data, x));
+  const upHome = pricedHome.filter((x) => (data.items[x.sym]?.changePct ?? 0) > 0).length;
+  const downHome = pricedHome.filter((x) => (data.items[x.sym]?.changePct ?? 0) < 0).length;
+  homeHead = arLang ? `صفحة ${cn} الرئيسية: كيف تُبنى، وكيف تقرأها` : `The ${cn} home page: how it is built, and how to read it`;
+  homeParas.push(arLang
+    ? `هذه الصفحة ليست قائمة أسعار عشوائية، بل بوابة ${cn} إلى موقع يغطي ${fmt(lang, COUNTRIES.length, 0)} دولة بـ${fmt(lang, ALL_LANGS.length, 0)} لغة، وكل رقم فيها بعملة ${country.cur} وبالوحدات المعتادة هنا. تتصدرها أسعار الذهب لأنها السؤال الأكثر طرحًا في معظم الدول، ثم تأتي الفئات مرتبة — معادن وطاقة وعملات وغيرها من ${fmt(lang, KINDS.length, 0)} فئة — ولكل أصل صفحته الخاصة بتاريخه وحاسباته. والاتساع أول ما يُقرأ: من ${fmt(lang, pricedHome.length, 0)} أصلًا أساسيًا مسعّرًا الآن، ${fmt(lang, upHome, 0)} صاعد اليوم و${fmt(lang, downHome, 0)} هابط، فتعرف من نظرة واحدة إن كانت الحركة موجة عامة أم قصصًا منفصلة قبل أن تغوص في أي سعر مفرد.`
+    : `This page is not a random price list; it is ${cn}'s gateway into a site covering ${fmt(lang, COUNTRIES.length, 0)} countries in ${fmt(lang, ALL_LANGS.length, 0)} languages, with every figure in ${country.cur} and in the units customary here. Gold leads because it is the most-asked question in most countries, then the categories follow in order — metals, energy, currencies and the rest of ${fmt(lang, KINDS.length, 0)} families — each asset with its own page, history and calculators. Breadth is the first thing to read: of ${fmt(lang, pricedHome.length, 0)} priced core assets right now, ${fmt(lang, upHome, 0)} are up today and ${fmt(lang, downHome, 0)} are down, so one glance tells you whether the movement is a general wave or separate stories before you dive into any single price.`);
+  homeParas.push(arLang
+    ? `وكل رقم هنا طبقتان يجب فصلهما ذهنيًا: سعر عالمي وسعر صرف ${country.cur}. الرقم المحوّل من العالمي تقدير مرجعي موسوم بما هو عليه، أما السعر المحلي المرصود — حيث وثّقناه من بائعين مرخصين أو لوحات رسمية — فيظهر بتاريخه ولا يُخلط بالتقدير أبدًا.${gp || retail ? ` وفي ${cn} تحديدًا توجد طبقة محلية موثقة للذهب تظهر في صفحته بأقسامها المؤرخة، فهي مرجعك الأول عند مقارنة سعر متجر، لا الرقم المحوّل.` : ` وحيث لا توجد طبقة محلية موثقة بعد، يبقى الرقم المحوّل مرجعًا للمقارنة والسؤال، لا سعر متجر في مدينتك.`} وقد يتحرك الرقم عندك لأن عملتك تحركت لا لأن الأصل تحرك، فاسأل دائمًا أي الطبقتين تغيّرت قبل أن تنسب الحركة إلى السوق.`
+    : `Every figure here is two layers to keep apart mentally: a global price and the ${country.cur} exchange rate. A figure converted from the global price is a labelled reference estimate, while an observed local price — where we have documented one from licensed sellers or official boards — appears with its date and is never mixed into the estimate.${gp || retail ? ` In ${cn} specifically there is a documented local gold layer, shown in dated sections on its page, and that is your first reference when comparing a shop quote, not the converted figure.` : ` And where no documented local layer exists yet, the converted figure remains a reference for comparing and questioning, not a shop price in your city.`} A figure can also move for you because your currency moved, not because the asset did, so always ask which layer changed before attributing the move to the market.`);
+  homeParas.push(arLang
+    ? `استخدم الصفحة كما صُممت: ابدأ بالاتساع، ثم ادخل صفحة الأصل الذي يعنيك لتقرأ تحليله المحسوب وتاريخه وطريقة حساب رقمه، ثم الحاسبات لتحويل السعر إلى وزنك وعيارك وضريبتك. وقائمة المتابعة التي تبنيها هنا تُحفظ في متصفحك أنت، لا عندنا.${country.lite ? ` ولاحظ أن ${cn} من الدول الخفيفة عندنا: تُنشر لها صفحات المعادن الثمينة أساسًا، فغياب صفحة أصل آخر هنا قرار تغطية معلن لا عطل، وتجده في صفحته العالمية.` : ``} الأسعار استرشادية وقد تتأخر، ولا شيء هنا نصيحة شراء أو بيع. المصدر: قاعدة بيانات رادار الأسعار.`
+    : `Use the page as designed: start with breadth, then open the asset page that matters to you for its computed analysis, history and how its figure was calculated, then the calculators to turn the price into your weight, karat and tax. The watchlist you build here is stored in your own browser, not with us.${country.lite ? ` Note that ${cn} is one of our lite countries: mainly the precious-metal pages are published for it, so a missing asset page here is a declared coverage decision, not a fault, and that asset lives on its global page.` : ``} Prices are indicative and may be delayed, and nothing here is buy or sell advice. Source: Radar Price database.`);
+}
+if (ed4 && view === "asset" && tail) {
+  const tailCount = ASSETS.length - CORE.length;
+  const itT = data.items[a.sym];
+  tailHead = arLang ? `لماذا يعيش ${aName} على صفحة عالمية، وكيف تقرأ سعره` : `Why ${aName} lives on a global page, and how to read its price`;
+  tailParas.push(arLang
+    ? `ينتمي ${aName} إلى أصول الذيل الطويل عندنا: ${fmt(lang, tailCount, 0)} أصلًا من أصل ${fmt(lang, ASSETS.length, 0)} لا تُبنى لها صفحة لكل دولة، بل صفحة عالمية واحدة لكل لغة كهذه الصفحة. السبب صدق التغطية لا كسلها: بناء صفحة دولة لأصل لا نملك له سعرًا محليًا مرصودًا فيها سيوحي بمعرفة محلية لا نملكها. لذلك سياق الدولة هنا هو دولة لغتك الافتراضية (${cn}) وعملتها ${country.cur} لمجرد عرض الرقم بوحدة مألوفة، والسعر المعروض لكل ${uName} تحويل مرجعي موسوم، لا سعر سوق محلي في بلدك ولا عرض بيع من أي جهة.`
+    : `${aName} belongs to our long tail: ${fmt(lang, tailCount, 0)} of ${fmt(lang, ASSETS.length, 0)} assets that get one global page per language, like this one, instead of a page per country. The reason is honest coverage, not laziness: building a country page for an asset with no observed local price there would imply local knowledge we do not have. So the country context here is simply your language's home country (${cn}) and its currency, ${country.cur}, to display the figure in a familiar unit, and the price shown per ${uName} is a labelled reference conversion — not a local market price in your country and not a selling offer from anyone.`);
+  tailParas.push(arLang
+    ? `أصول الذيل تحتاج قراءة أبطأ من الأصول الأساسية. كثير منها أسواق أضيق أو عقود بمواصفات خاصة — حجم العقد ووحدة التسعير وساعات التداول في قسم المواصفات أعلاه حيث توفرت — فقد يبدو السعر ثابتًا لأن سوقه مغلقة أو لأن آخر صفقة قديمة، لا لأن قيمته مستقرة.${itT?.changePct != null ? ` حركة ${aName} اليوم ${pct(lang, itT.changePct)}${itT.perf?.d30 != null ? ` وشهريًا ${pct(lang, itT.perf.d30)}` : ``}، وقارنها دائمًا بتقلّبه هو المعتاد لا بحركة الذهب أو العملات.` : ``} وانتبه للوحدة قبل الرقم: سعر لكل ${uName} لا يُقارن بسعر لكل وحدة أخرى دون تحويل، وخلط الوحدات أشهر مصدر لفروق وهمية ضخمة في هذه الفئة.`
+    : `Tail assets need slower reading than core assets. Many are narrower markets or contracts with specific terms — contract size, pricing unit and trading hours in the specifications section above where available — so a price can look flat because its market is closed or its last trade is old, not because its value is stable.${itT?.changePct != null ? ` ${aName} is ${pct(lang, itT.changePct)} today${itT.perf?.d30 != null ? ` and ${pct(lang, itT.perf.d30)} over a month` : ``}; always compare that with its own usual volatility, not with gold's or currencies' moves.` : ``} And mind the unit before the number: a price per ${uName} cannot be compared with a price per another unit without conversion, and unit mix-ups are the commonest source of huge imaginary gaps in this family.`);
+  tailParas.push(arLang
+    ? `ما الذي تفعله بهذه الصفحة إذن؟ تستخدمها مرجعًا عالميًا مؤرخًا: تعرف مستوى السعر واتجاهه وموضعه من نطاقه السنوي في التحليل أعلاه، ثم تسأل السوق المحلي الحقيقي — تاجرًا أو جهة مرخصة في بلدك — عن سعره الفعلي بما فيه من علاوة ورسوم وضرائب وشروط تسليم، لأن الفارق بين المرجع العالمي والسعر المحلي في أصول الذيل أوسع عادة منه في الذهب. وإن وجدت مصدرًا محليًا موثقًا لهذا الأصل في دولتك فراسلنا به؛ فترقية أصل من الذيل إلى صفحات الدول تبدأ من دليل محلي لا من رغبة في التوسع. المصدر: قاعدة بيانات رادار الأسعار.`
+    : `So what is this page for? A dated global reference: you learn the price level, its direction and its place in its yearly range from the analysis above, then ask the real local market — a merchant or licensed party in your country — for its actual price including premium, fees, taxes and delivery terms, because the gap between the global reference and a local price is usually wider in tail assets than in gold. And if you know a documented local source for this asset in your country, write to us with it; promoting an asset from the tail to country pages starts from local evidence, not from a desire to expand. Source: Radar Price database.`);
+}
+const ed6Paras = view === "home" ? homeParas : tailParas;
+const ed6Head = view === "home" ? homeHead : tailHead;
+
 const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: country.cur, view, slug: a.slug, sym: a.sym, unit, tola: !!country.tola, heroHref: view === "home" ? url(lang, country.code, "gold") : undefined, api: import.meta.env.PUBLIC_API_URL || "https://api.radarprice.org",
   ui: { geo_ask: t(lang, "geo_ask", { country: "{country}", cur: "{cur}" }), geo_yes: t(lang, "geo_yes"), geo_no: t(lang, "geo_no"), updated: t(lang, "updated_label"), conv_result: t(lang, "conv_result", { amount: "{amount}", from: "{from}", value: "{value}", to: "{to}" }), calc_value: t(lang, "calc_value"), zakat_due: t(lang, "zakat_due"), zakat_below: t(lang, "zakat_below"), tax_nodata: t(lang, "tax_nodata"), wl_add: t(lang, "wl_add"), wl_remove: t(lang, "wl_remove") },
   statics: `/boot/${lang}.json` });
@@ -857,6 +899,11 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
 
     {ed4Paras.length > 0 && (
       <section class="card prose" id="editorial"><h2>{ed4Head}</h2>{ed4Paras.map((p) => <p>{p}</p>)}
+      <p><a href={`/${lang}/methodology/`}>{arLang ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p></section>
+    )}
+
+    {ed6Paras.length > 0 && (
+      <section class="card prose" id="editorial6"><h2>{ed6Head}</h2>{ed6Paras.map((p) => <p>{p}</p>)}
       <p><a href={`/${lang}/methodology/`}>{arLang ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p></section>
     )}
 
