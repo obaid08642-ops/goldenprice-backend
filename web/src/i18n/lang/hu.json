@@ -9,7 +9,7 @@
     "fc_table": "A bankok aranyár-előrejelzései",
     "dv_everything": "Mindenre",
     "contact_ok": "Köszönjük. Üzenetét elküldtük.",
-    "rates_sub": "Középárfolyamok — néha késhetnek",
+    "rates_sub": "Referenciaárfolyamok (vétel és eladás középpontja) — időnként késhetnek",
     "tail_desc": "{a} élő ára grafikonnal és teljesítménnyel 1 hétre, 1 hónapra, 1 évre és tovább. Az árak tájékoztató jellegűek és néha késhetnek.",
     "a2": "Az üzletek a globális árhoz készítési díjat, adókat, importvámot és kereskedői árrést adnak, ezért a kiskereskedelmi ár {country} területén általában magasabb.",
     "hist_date": "Dátum",
@@ -161,7 +161,7 @@
     "fc_ath": "Történelmi csúcs",
     "u_sheet": "lap",
     "markets_sub": "Élő árak {cur} pénznemben",
-    "dv_plans_note": "Az árak USD-ben, havonta értendők, és változhatnak. Az ingyenes kulcsokhoz jóváhagyás szükséges; a fizetős kulcsok a fizetés megerősítése után automatikusan aktiválódnak. Enterprise vagy magasabb limitek: Credits: price=1, rates=2, chart=10, overview=25; daily = burst cap.",
+    "dv_plans_note": "Az árak havonta USD-ben értendők és változhatnak. A korlátok kreditek, nem nyers kérések: egyetlen ár 1 kredit, árfolyamok 2, diagram/előzmények 10, a teljes áttekintés 25, szimbólumok 5 és egy helyi adatkészlet 10. A napi szám napi korlát; a havi plafon a tartós korlát. A sávszélesség méltányos használatú plafon a ténylegesen elküldött válaszbájtokra (a válaszok gzip-tömörítettek). Az ingyenes kulcsok jóváhagyást igényelnek; a fizetős kulcsok a fizetés megerősítése után automatikusan aktiválódnak. A kreditlétra hatálybalépése előtt jóváhagyott fizetős kulcsok első megújításukig megtartják korábbi számításukat — senkit nem sorolunk lejjebb. Egyetlen csomag önmagában nem ad kereskedelmi használati vagy újraterjesztési jogokat. Vállalati vagy magasabb korlátokért:",
     "dv_app_note": "A fizetős csomagok nem vásárolhatók meg az alkalmazásban. Az előfizetéshez vagy a megújításhoz nyissa meg weboldalunkon a fejlesztői oldalt — csomagja és API-kulcsa ott pontosan ugyanazok.",
     "dv_app_btn": "Nyissa meg a weboldalt",
     "cat_index": "Tőzsdeindexek",
@@ -284,7 +284,7 @@
     "zakat_below": "A nisszáb alatt: ezen összeg után nem jár zakát.",
     "dv_need": "Mire van szüksége?",
     "nav_compare": "Összehasonlítás",
-    "dv_faq1_a": "Igen. A Free csomag minden általunk követett eszközt lefed — beleértve a hosszú farok nyersanyagokat is, amelyeket a legtöbb ár API egyáltalán nem kínál — havi 10,500 kéréssel. Az ingyenes kulcsokat manuálisan hagyjuk jóvá, általában egy napon belül, és kérjük, tüntesse fel a weboldalt forrásként.",
+    "dv_faq1_a": "Igen. A Free csomag minden általunk követett eszközt lefed — beleértve a hosszú farok árucikkeket, amelyeket a legtöbb ár-API egyáltalán nem hordoz — havi 10,500 kredittel (1,050 kredit/nap, napi korlát, 110 kredit/perc, 100 MB/hónap méltányos használatú sávszélesség). Egyetlen áras hívás 1 kredit, árfolyamok 2, diagram 10 és a teljes áttekintés 25. Az ingyenes kulcsokat manuálisan hagyjuk jóvá, általában egy napon belül, és kérjük, hivatkozzon a webhelyre.",
     "related_title": "Népszerű keresések",
     "alert_title": "Árriasztás kérése",
     "nw_desc": "Napi piaci összefoglaló élő árakból, a bankok aranyár-előrejelzéseiből, valamint a World Gold Council, az LBMA és a Silver Institute híreiből számítva.",
@@ -465,7 +465,7 @@
     "calc_value": "Becsült érték",
     "q3": "Milyen gyakran frissül az ár?",
     "theme": "Téma",
-    "dv_headers_note": "Fejlécek minden válaszban: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. A limit túllépésekor HTTP 429 választ kap. Kérjük, gyorsítótárazza a válaszokat, és tüntesse fel a weboldalt forrásként.",
+    "dv_headers_note": "Fejlécek minden válaszon: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Korlát felett HTTP 429 választ kap. Kérjük, gyorsítótárazza a válaszokat és hivatkozzon a webhelyre.",
     "p_90d": "3 hónap",
     "dv_scope_all": "Minden eszköz",
     "zakat_due": "Fizetendő zakát (2,5%)",
@@ -1404,7 +1404,7 @@
   "legal": {
     "privacy": [
       "A(z) Radar Price szolgáltatást a(z) Radar Price nyújtja. Az oldalon nincsenek fiókok és nincs bejelentkezés. Ha használja a kapcsolatfelvételi űrlapot, árriasztást állít be vagy API-kulcsot igényel, az Ön által megadott adatokat (például az e-mail-címét) csak az adott funkció működtetéséhez tároljuk. A nyelv, az ország és a téma választása az Ön böngészőjében tárolódik.",
-      "A hirdetéseket, ha be vannak kapcsolva, a Google AdSense jeleníti meg, amely sütiket használhat a releváns hirdetések megjelenítéséhez. Ezt a Google hirdetési beállításaiban kezelheti.",
+      "A hirdetéseket, ha engedélyezettek, a Google AdSense szolgálja ki, amely cookie-kat használhat releváns hirdetések megjelenítésére. Ezt a Google hirdetési beállításaiban kezelheti. Harmadik fél szállítók, köztük a Google, cookie-kat használnak hirdetések kiszolgálására az ezen vagy más webhelyeken tett korábbi látogatásai alapján, és a Google hirdetési cookie-jai lehetővé teszik a személyre szabott hirdetéseket. A hirdetéskiszolgálás gyűjtheti IP-címét, eszköz- és böngészőtípusát és az oldal URL-jét, és webjelzőket vagy pixeleket használhat. A személyre szabott hirdetésről a Google Ads Settings (adssettings.google.com) felületen vagy az aboutads.info oldalon iratkozhat le. Ezt a szabályzatot a Radar Price üzemelteti, utolsó frissítés: 2026. december 11.; kapcsolat: support@radarprice.org.",
       "A látogatásokat saját számlálóval számoljuk. Minden oldalmegtekintésnél csak az oldal útvonalát, annak a webhelynek a nevét, ahonnan érkezett, az országot, az eszköztípust és a nyelvet tároljuk. Ez a számláló soha nem tárol IP-címeket, sütiket vagy bármit, ami azonosítaná Önt, és a statisztikákat csak összesítve használjuk az oldal fejlesztésére.",
       "A Google Analytics szolgáltatást használjuk annak megértésére, összesített formában, hogy a látogatók hogyan használják az oldalt. A Google Analytics használati adatokat gyűjt, például a meglátogatott oldalakat, a hozzávetőleges tartózkodási helyet, valamint az eszköz és a böngésző típusát, és e célból sütiket állít be, a Google saját adatvédelmi irányelvei szerint. Az Európai Gazdasági Térségben, az Egyesült Királyságban és Svájcban az elemzési és hirdetési tárolás alapértelmezés szerint ki van kapcsolva. Ezeket az adatokat soha nem használjuk egyes látogatók azonosítására, és bármikor leiratkozhat a Google Analytics letiltási böngészőbővítményével.",
       "A kapcsolatfelvételi üzenetek rögzítik azt a hálózati címet is, amelyről küldték őket, hogy válaszolhassunk és megelőzhessük a visszaéléseket. Bármikor kérheti tőlünk adatai törlését — lásd az adattörlési oldalt."
@@ -1417,11 +1417,11 @@
       "{site} — 323 árrekord — 157 eszköz plusz 166 valuta az amerikai dollárral szemben — 215 országban és 97 nyelven (49 a radarprice.org oldalon és további 48 a world.radarprice.org oldalon), ellenőrzött helyi árakkal és ingyenes API-val.",
       "Az árak nyilvános piaci adatokból származnak. A nyitott oldalak 30 másodpercenként ellenőrzik a legfrissebb árat a gyorsan mozgó piacokon (arany, ezüst, energia, kriptovaluták); más árak néha késhetnek. Egyes árak nyilvános oldalakról vagy kézzel frissülnek, és mutatják dátumukat.",
       "A helyi kiskereskedelmi becslések a globális árhoz hozzáadják a szokásos adókat, készítési díjakat és kereskedői felárakat, a források és a dátum feltüntetésével. Ezek becslések, nem ajánlatok.",
-      "Emellett aranyérték-, zakát-, haszon- és mértékegység-kalkulátort, valutaváltót és árriasztásokat is kínálunk."
+      "Aranyérték-, zakat-, nyereség- és egységkalkulátorokat, valutaváltót és árriasztásokat is kínálunk. A Radar Price független árinformációs szolgáltatás: célja a globális árak megjelenítése az Ön nyelvén és pénznemében, eredeti helyi kutatással együtt — mit számítanak fel ténylegesen a kereskedők, szövetségek és hivatalos források 198 országban, forrással és dátummal közzétéve. Adatokat teszünk közzé, nem előrejelzéseket tényként; a support@radarprice.org címre jelentett megerősített hibákat javítjuk, és a módszertani oldal elmagyarázza, hogyan készül minden szám."
     ],
     "terms": [
-      "A(z) {site} használatával elfogadja ezeket a feltételeket. Az oldal általános tájékoztatást nyújt.",
-      "Az árak, grafikonok és becslések tájékoztató jellegűek, késhetnek vagy hibásak lehetnek, és nem szolgálhatnak az egyetlen alapul kereskedéshez vagy vásárláshoz.",
+      "A {site} használatával elfogadja ezeket a feltételeket. A webhely általános tájékoztatásra szolgál. Utolsó frissítés: 2026. december 11. Az oldalak jelölt hirdetést és közzétett partneri (affiliate) hivatkozásokat tartalmazhatnak; egy affiliate hivatkozáson keresztüli vásárlás jutalékot hozhat nekünk, Önnek többletköltség nélkül, és a hirdetés soha nem változtatja meg a megjelenített árakat vagy becsléseket.",
+      "Az árak, diagramok és becslések tájékoztató jellegűek, késhetnek vagy hibásak lehetnek, és nem használhatók ügylet vagy vásárlás egyetlen alapjaként. Kereskedés vagy vásárlás előtt mindig erősítse meg a végső árat az eladóval.",
       "Az adatokat tömegesen másolni vagy továbbértékesíteni nem szabad. Automatizált hozzáféréshez használja ingyenes API-nkat, és tüntesse fel az oldalt forrásként.",
       "Bármely szolgáltatásrészt bármikor módosíthatunk vagy megszüntethetünk, és nem vállalunk felelősséget a használatából eredő veszteségekért.",
       "A szolgáltatást a(z) Radar Price nyújtja.",
@@ -1435,7 +1435,7 @@
     ],
     "cookies": [
       "Csak azt a böngészőbeli tárolót használjuk, amely a nyelv, az ország és a téma megjegyzéséhez szükséges.",
-      "A hirdetéseket, ha be vannak kapcsolva, a Google AdSense jeleníti meg, amely sütiket állíthat be a releváns hirdetések megjelenítéséhez. Ezt a Google hirdetési beállításaiban kezelheti.",
+      "A hirdetéseket, ha engedélyezettek, a Google AdSense szolgálja ki, amely cookie-kat helyezhet el releváns hirdetések megjelenítésére. Ezt a Google hirdetési beállításaiban kezelheti. Harmadik fél szállítók, köztük a Google, cookie-kat használnak személyre szabott hirdetések kiszolgálására korábbi látogatásai alapján; a Google Ads Settings (adssettings.google.com) felületen vagy az aboutads.info oldalon iratkozhat le.",
       "Az engedélyt igénylő régiókból érkező látogatóktól a reklámsütik használata előtt hozzájárulást kérünk.",
       "Elemzési sütik: a Google Analytics sütiket (például _ga) állít be a látogatások számlálására és az oldal használatának összesített mérésére. Az Európai Gazdasági Térségben, az Egyesült Királyságban és Svájcban ezek a sütik alapértelmezés szerint kikapcsolva maradnak."
     ],

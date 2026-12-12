@@ -170,7 +170,7 @@
     "est_median_used": "Pasaulinės sąmatos pagrindas: naudoto aukso nuolaidos mediana {p} %.",
     "est_size_note": "Dydžiai be ištirtos priemokos (pusė uncijos, tola) rodo tik lydinio vertę.",
     "rates_title": "Valiutų kursai {cur} atžvilgiu",
-    "rates_sub": "Vidutiniai rinkos kursai — kartais gali vėluoti",
+    "rates_sub": "Orientaciniai kursai (pirkimo ir pardavimo vidurio taškas) – kartais gali vėluoti",
     "rates_desc": "Tiesioginiai pagrindinių pasaulio valiutų kursai {cur} atžvilgiu ir valiutų keitiklis.",
     "curr_title": "Tiesioginiai valiutų kursai — visos 166 valiutos USD atžvilgiu",
     "curr_desc": "Visų 166 valiutų tiesioginiai kursai JAV dolerio atžvilgiu ir valiutų keitiklis.",
@@ -414,7 +414,7 @@
     "dv_scope_starter": "Taurieji metalai, kripto, energetika ir valiutos",
     "dv_scope_local": "Visas turtas + vietinės kainos pagal šalį",
     "dv_scope_all": "Visas turtas",
-    "dv_plans_note": "Kainos nurodytos USD per mėnesį ir gali keistis. Nemokamiems raktams reikia patvirtinimo; mokami raktai suaktyvinami automatiškai, patvirtinus mokėjimą. Įmonių ar didesni limitai: Credits: price=1, rates=2, chart=10, overview=25; daily = burst cap.",
+    "dv_plans_note": "Kainos nurodytos USD per mėnesį ir gali keistis. Limitai yra credits, o ne neapdorotos užklausos: viena kaina kainuoja 1 credit, kursai 2, grafikas/istorija 10, visa apžvalga 25, simboliai 5, o vietinis duomenų rinkinys 10. Dienos skaičius yra dienos limitas; mėnesio riba yra nuolatinis limitas. Pralaidumas yra sąžiningo naudojimo riba faktiškai išsiųstiems atsakymo baitams (atsakymai suspausti gzip). Nemokamiems raktams reikia patvirtinimo; mokami raktai aktyvuojami automatiškai patvirtinus mokėjimą. Mokami raktai, patvirtinti prieš įsigaliojant credits kopėčioms, išlaiko ankstesnį skaičiavimą iki pirmojo atnaujinimo – niekas nėra pažeminamas. Joks planas pats savaime nesuteikia komercinio naudojimo ar platinimo teisių. Įmonėms ar didesniems limitams:",
     "dv_app_note": "Mokami planai programoje neparduodami. Norėdami užsiprenumeruoti ar pratęsti, atidarykite kūrėjų puslapį mūsų svetainėje — jūsų planas ir API raktas ten yra lygiai tokie patys.",
     "dv_app_btn": "Atidaryti svetainę",
     "dv_contact_us": "susisiekite su mumis",
@@ -451,7 +451,7 @@
     "dv_ep_rates": "166 valiutų kursai USD atžvilgiu",
     "dv_ep_symbols": "Kiekvienas simbolis ir ar jūsų raktas jį apima",
     "dv_ep_usage": "Jūsų planas, aprėptis ir šiandienos naudojimas",
-    "dv_headers_note": "Antraštės kiekviename atsakyme: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Viršijus limitą gaunate HTTP 429. Talpinkite atsakymus į talpyklą ir nurodykite svetainę kaip šaltinį.",
+    "dv_headers_note": "Antraštės kiekviename atsakyme: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Viršijus limitą gausite HTTP 429. Prašome talpinti atsakymus į talpyklą ir nurodyti svetainę.",
     "dv_supported": "Palaikomas turtas",
     "dv_faq_title": "Dažniausiai užduodami klausimai",
     "dv_cat_precious": "Taurieji metalai (auksas, sidabras, platina, paladis)",
@@ -471,7 +471,7 @@
     "dv_k_index": "indeksai",
     "dv_k_forex": "valiutų poros",
     "dv_faq1_q": "Ar kainų API tikrai nemokama?",
-    "dv_faq1_a": "Taip. Nemokamas planas apima kiekvieną mūsų stebimą turtą — įskaitant nišines žaliavas, kurių dauguma kainų API visai neturi — su 10,500 užklausų per mėnesį. Nemokami raktai tvirtinami rankiniu būdu, paprastai per dieną, ir prašome nurodyti svetainę kaip šaltinį.",
+    "dv_faq1_a": "Taip. „Free“ planas apima kiekvieną mūsų stebimą turtą – įskaitant ilgauodeges žaliavas, kurių dauguma kainų API apskritai neturi – su 10,500 credits per mėnesį (1,050 credits/dieną, dienos limitas, 110 credits/minutę, 100 MB/mėn. sąžiningo naudojimo pralaidumo). Vienos kainos užklausa kainuoja 1 credit, kursai 2, grafikas 10, o visa apžvalga 25. Nemokami raktai patvirtinami rankiniu būdu, paprastai per dieną, ir prašome nurodyti svetainę.",
     "dv_faq2_q": "Kiek švieži yra duomenys?",
     "dv_faq2_a": "Bitcoin ir Ethereum atnaujinami kas 15 sekundžių. Auksui, sidabrui ir kitoms kriptovaliutoms atviri puslapiai kas 30 sekundžių tikrina naujausią kainą. Kitos kainos reguliariai atnaujinamos, kol rinkos atviros, ir kartais gali vėluoti. Joks planas neteikia tick-by-tick duomenų ar garantuoto didžiausio duomenų amžiaus. Kiekviename atsakyme yra atnaujinimo laikas.",
     "dv_faq3_q": "Koks turtas apimamas?",
@@ -705,11 +705,11 @@
       "{site} — 323 kainų įrašai — 157 turtas ir 166 valiutos JAV dolerio atžvilgiu — 215 šalių ir 97 kalbomis (49 radarprice.org ir dar 48 world.radarprice.org), su patikrintomis vietinėmis kainomis ir nemokamu API.",
       "Kainos gaunamos iš viešų rinkos duomenų. Atviri puslapiai kas 30 sekundžių tikrina naujausią kainą greitose rinkose (auksas, sidabras, energija, kriptovaliutos); kitos kainos kartais gali vėluoti. Kai kurios kainos atnaujinamos iš viešų puslapių ar ranka ir rodo datą.",
       "Vietinės mažmeninės sąmatos prie pasaulinės kainos prideda tipinius mokesčius, pagaminimo mokesčius ir pardavėjų priemokas, su nurodytais šaltiniais ir data. Tai yra sąmatos, o ne pasiūlymai.",
-      "Taip pat siūlome aukso vertės, zakato, pelno ir vienetų skaičiuokles, valiutų keitiklį ir kainų įspėjimus."
+      "Taip pat siūlome skaičiuotuvus aukso vertei, zakat, pelnui ir vienetams, valiutų keitiklį ir kainų įspėjimus. „Radar Price“ yra nepriklausoma kainų informacijos paslauga: jos tikslas – rodyti pasaulines kainas jūsų kalba ir valiuta kartu su originaliais vietiniais tyrimais – kiek iš tikrųjų ima prekiautojai, asociacijos ir oficialūs šaltiniai 198 šalyse, skelbiama su šaltiniu ir data. Skelbiame duomenis, o ne prognozes kaip faktus; patvirtintos klaidos, apie kurias pranešta adresu support@radarprice.org, ištaisomos, o metodikos puslapyje paaiškinama, kaip gaunamas kiekvienas skaičius."
     ],
     "privacy": [
       "„Radar Price“ teikia „Radar Price“. Svetainėje nėra paskyrų ar prisijungimų. Jei naudojate kontaktų formą, nustatote kainos įspėjimą arba užsisakote API raktą, jūsų pateiktus duomenis (pvz., el. pašto adresą) saugome tik tai funkcijai veikti. Jūsų kalbos, šalies ir temos pasirinkimai saugomi jūsų naršyklėje.",
-      "Skelbimus, kai jie įjungti, teikia „Google AdSense“, kuri gali naudoti slapukus, kad rodytų tinkamus skelbimus. Tai galite tvarkyti „Google“ skelbimų nustatymuose.",
+      "Reklamas, kai jos įjungtos, teikia „Google AdSense“, kuri gali naudoti slapukus atitinkamoms reklamoms rodyti. Tai galite tvarkyti „Google“ reklamos nustatymuose. Trečiųjų šalių tiekėjai, įskaitant „Google“, naudoja slapukus reklamoms teikti pagal jūsų ankstesnius apsilankymus šioje ar kitose svetainėse, o „Google“ reklamos slapukai leidžia suasmenintas reklamas. Teikiant reklamas gali būti renkami jūsų IP adresas, įrenginio ir naršyklės tipas bei puslapio URL, taip pat gali būti naudojami žiniatinklio švyturiai ar pikseliai. Suasmenintos reklamos galite atsisakyti „Google Ads Settings“ (adssettings.google.com) arba svetainėje aboutads.info. Šią politiką vykdo „Radar Price“, paskutinį kartą atnaujinta 2026 m. gruodžio 11 d.; susisiekite adresu support@radarprice.org.",
       "Apsilankymus skaičiuojame savo pirmosios šalies skaitikliu. Kiekvienam puslapio peržiūrėjimui saugome tik puslapio kelią, nukreipusios svetainės pavadinimą, šalį, įrenginio tipą ir kalbą. Šis skaitiklis niekada nesaugo IP adresų, slapukų ar nieko, kas jus identifikuotų, o ši statistika naudojama tik bendrai svetainei tobulinti.",
       "„Google Analytics“ naudojame, kad bendrai suprastume, kaip lankytojai naudoja svetainę. „Google Analytics“ renka naudojimo duomenis, pvz., aplankytus puslapius, apytikslę buvimo vietą bei įrenginio ir naršyklės tipą, ir šiam tikslui nustato slapukus pagal savo privatumo politiką. Europos ekonominėje erdvėje, Jungtinėje Karalystėje ir Šveicarijoje analitikos ir reklamos saugykla pagal numatytuosius nustatymus yra išjungta. Šių duomenų niekada nenaudojame atskiriems lankytojams identifikuoti, o atsisakyti galite bet kada naudodami „Google Analytics“ atsisakymo naršyklės priedą.",
       "Kontaktinės žinutės taip pat įrašo tinklo adresą, iš kurio buvo išsiųstos, kad galėtume atsakyti ir užkirsti kelią piktnaudžiavimui. Bet kada galite paprašyti ištrinti savo duomenis — žr. duomenų ištrynimo puslapį."
@@ -719,8 +719,8 @@
       "Jei pastebėjote neteisingą kainą, praneškite mums turtą, šalį ir kur matėte teisingą vertę."
     ],
     "terms": [
-      "Naudodamiesi {site} sutinkate su šiomis sąlygomis. Svetainė skirta bendrai informacijai.",
-      "Kainos, grafikai ir sąmatos yra orientaciniai, gali vėluoti arba būti neteisingi ir negali būti vienintelis prekybos ar pirkimo pagrindas.",
+      "Naudodamiesi {site} sutinkate su šiomis sąlygomis. Svetainė teikiama bendrai informacijai. Paskutinį kartą atnaujinta: 2026 m. gruodžio 11 d. Puslapiuose gali būti pažymėta reklama ir atskleistos partnerių (affiliate) nuorodos; pirkinys per affiliate nuorodą gali mums atnešti komisinį mokestį be papildomų išlaidų jums, o reklama niekada nekeičia rodomų kainų ar įverčių.",
+      "Kainos, grafikai ir įverčiai yra orientaciniai, gali vėluoti ar būti klaidingi ir neturi būti naudojami kaip vienintelis sandorio ar pirkimo pagrindas. Prieš sandorį ar pirkimą visada patvirtinkite galutinę kainą su pardavėju.",
       "Negalite kopijuoti duomenų dideliais kiekiais ar jų perparduoti. Automatinei prieigai naudokite mūsų nemokamą API ir nurodykite svetainę kaip šaltinį.",
       "Galime bet kada pakeisti arba nutraukti bet kurią paslaugos dalį ir neatsakome už nuostolius dėl jos naudojimo.",
       "Paslaugą teikia „Radar Price“.",
@@ -733,7 +733,7 @@
     ],
     "cookies": [
       "Naudojame tik naršyklės saugyklą, reikalingą jūsų kalbai, šaliai ir temai įsiminti.",
-      "Skelbimus, kai jie įjungti, teikia „Google AdSense“, kuri gali nustatyti slapukus, kad rodytų tinkamus skelbimus. Tai galite tvarkyti „Google“ skelbimų nustatymuose.",
+      "Reklamas, kai jos įjungtos, teikia „Google AdSense“, kuri gali nustatyti slapukus atitinkamoms reklamoms rodyti. Tai galite tvarkyti „Google“ reklamos nustatymuose. Trečiųjų šalių tiekėjai, įskaitant „Google“, naudoja slapukus suasmenintoms reklamoms teikti pagal jūsų ankstesnius apsilankymus; atsisakyti galite „Google Ads Settings“ (adssettings.google.com) arba svetainėje aboutads.info.",
       "Lankytojų regionuose, kuriuose reikalingas sutikimas, bus klausiama prieš naudojant reklaminius slapukus.",
       "Analitiniai slapukai: „Google Analytics“ nustato slapukus (pvz., _ga), kad skaičiuotų apsilankymus ir bendrai matuotų, kaip svetainė naudojama. Europos ekonominėje erdvėje, Jungtinėje Karalystėje ir Šveicarijoje šie slapukai pagal numatytuosius nustatymus lieka išjungti."
     ],

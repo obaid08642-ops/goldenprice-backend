@@ -170,7 +170,7 @@
     "est_median_used": "Batayan ti global a pattapatta: median a diskuento ti nagamit a balitok {p}%.",
     "est_size_note": "Dagiti kadakkel nga awan nasukisok a premium (gudua nga onsa, tola) ket ipakitada laeng ti balor ti panagrunaw.",
     "rates_title": "Dagiti exchange rate a maibusor iti {cur}",
-    "rates_sub": "Mid-market rates — sagpaminsan mabalin a maladaw",
+    "rates_sub": "Dagiti reference rate (tengnga ti panaggatang ken panaglako) — mabalin a mataktak no dadduma",
     "rates_desc": "Live nga exchange rate dagiti kangrunaan a kuarta ti lubong a maibusor iti {cur}, mainayon ti maysa a currency converter.",
     "curr_title": "Live nga Exchange Rate — Amin a 166 a Kuarta vs USD",
     "curr_desc": "Live nga exchange rate para iti amin a 166 a kuarta a maibusor iti US dollar, mainayon ti maysa a currency converter.",
@@ -414,7 +414,7 @@
     "dv_scope_starter": "Nabaknang a metal, crypto, enerhia & dagiti kuarta",
     "dv_scope_local": "Amin nga asset + lokal a presio babaen ti pagilian",
     "dv_scope_all": "Amin nga asset",
-    "dv_plans_note": "Dagiti presio ket USD kada bulan ken mabalin nga agbaliw. Dagiti libre a tulbek ket kasapulan ti pannakaaprobar; dagiti nabayadan a tulbek ket automatiko nga agaktibo kalpasan a makumpirma ti bayad. Enterprise wenno nangatngato a limit: Credits: price=1, rates=2, chart=10, overview=25; daily = burst cap.",
+    "dv_plans_note": "Dagiti presio ket USD tunggal bulan ken mabalin nga agbaliw. Dagiti limit ket credits, saan a hilaw a requests: ti maysa a presio ket aggatad iti 1 credit, rates 2, chart/history 10, ti sibubukel nga overview 25, symbols 5 ken lokal a dataset 10. Ti inaldaw a numero ket inaldaw a limit; ti binulan a cap ket ti agtultuloy a limit. Ti bandwidth ket fair-use cap kadagiti response bytes a pudno a naipatulod (dagiti response ket gzip-compressed). Dagiti libre a key ket kasapulanda ti aprobasion; dagiti nabayadan a key ket automatiko nga ag-activate kalpasan a makumpirma ti bayad. Dagiti nabayadan a key a naaprobahan sakbay nga nagbisa ti credit ladder ket agtalinaed iti dati a panagbilangda agingga iti umuna a renewal — awan ti naipababa. Awan ti plano a bukbukodna a mangted iti karapatan ti komersial a panagusar wenno panangwaras manen. Para iti enterprise wenno nangatngato a limit:",
     "dv_app_note": "Dagiti mabayadan a plano ket saan a mailako iti uneg ti app. Tapno ag-subscribe wenno ag-renew, lukatan ti panid dagiti developer iti websitemi — ti planom ken API keymo ket agpada met laeng idiay.",
     "dv_app_btn": "Lukatan ti website",
     "dv_contact_us": "kontakennakami",
@@ -451,7 +451,7 @@
     "dv_ep_rates": "166 a rate ti kuarta a maibusor iti USD",
     "dv_ep_symbols": "Tunggal simbolo ken no sakupen ti tulbekmo daytoy",
     "dv_ep_usage": "Ti planom, saklaw ken panagusarmo ita",
-    "dv_headers_note": "Dagiti header iti tunggal sungbat: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Iti ngato ti limit ket makaawatka iti HTTP 429. Pangngaasim ta i-cache dagiti sungbat ken inaganam ti site.",
+    "dv_headers_note": "Dagiti header iti tunggal response: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. No lumabeska iti limit makaalaka iti HTTP 429. Pangngaasiyo ta i-cache dagiti response ken dakamaten ti site.",
     "dv_supported": "Dagiti masuportaran nga asset",
     "dv_faq_title": "Masansan a maisaludsod",
     "dv_cat_precious": "Nabaknang a metal (balitok, pirak, platinum, palladium)",
@@ -471,7 +471,7 @@
     "dv_k_index": "dagiti index",
     "dv_k_forex": "dagiti paris ti kuarta",
     "dv_faq1_q": "Pudno kadi a libre ti price API?",
-    "dv_faq1_a": "Wen. Ti Libre a plano ket sakupenna ti tunggal asset a surotenmi — a mairaman dagiti manmano a komodidad a saan nga awaten ti kaaduan a price API — a kaduana ti 10,500 a kiddaw tunggal bulan. Dagiti libre a tulbek ket maaprobaran a manual, kadawyan iti las-ud ti maysa nga aldaw, ken kidawenmi a inaganam ti site.",
+    "dv_faq1_a": "Wen. Ti Free plan ket sakupenna ti tunggal asset a subsubaybayanmi — agraman dagiti long-tail a komoditi nga awan a pulos iti kaaduan a price API — nga addaan iti 10,500 credits tunggal bulan (1,050 credits/aldaw, inaldaw a limit, 110 credits/minuto, 100 MB/bulan fair-use bandwidth). Ti single-price call ket aggatad iti 1 credit, rates 2, chart 10 ken ti sibubukel nga overview 25. Dagiti libre a key ket maaprobahan a mano-mano, kadawyan iti uneg ti maysa nga aldaw, ken dawatentayo a dakamaten ti site.",
     "dv_faq2_q": "Kasanu kapresko ti datos?",
     "dv_faq2_a": "Ti Bitcoin ken Ethereum ket ma-update tunggal 15 a segundo. Para iti balitok, pirak ken sabali a cryptocurrency, dagiti silulukat a panid ket kitaenda ti kabaruan a presio tunggal 30 a segundo. Dagiti sabali a presio ket regular a ma-update bayat a silulukat dagiti merkadoda ken sagpaminsan mabalin a maladaw. Awan plano a mangted iti tick-by-tick a datos wenno garantisado a kangatuan nga edad ti datos. Tunggal sungbat ket addaan oras ti update.",
     "dv_faq3_q": "Ania dagiti asset a masakupan?",
@@ -705,11 +705,11 @@
       "{site} — 323 a rekord ti presio — 157 nga asset ken 166 a kuarta maibusor iti dolyar ti US — iti 215 a pagilian ken 97 a pagsasao (49 iti radarprice.org ken 48 pay iti world.radarprice.org), agraman naberipika a lokal a presio ken libre nga API.",
       "Dagiti presio ket aggapu iti publiko a datos ti merkado. Dagiti silulukat a panid ket kitaenda ti kabaruan a presio tunggal 30 a segundo kadagiti napartak a merkado (balitok, pirak, enerhia, cryptocurrency); dagiti sabali a presio sagpaminsan mabalin a maladaw. Dadduma a presio ket ma-update manipud kadagiti publiko a panid wenno manual ken ipakitada ti petsada.",
       "Dagiti lokal a retail a pattapatta ket mangnayonda iti kadawyan a buis, bayad ti panagaramid ken dagiti premium ti aglaklako iti global a presio, a kaduada dagiti taudan ken petsa a maipakita. Dagitoy ket pattapatta, saan a dagiti ited.",
-      "Kami met ket mangitukon kadagiti calculator para iti balor ti balitok, zakat, ganansia ken dagiti yunit, maysa a currency converter ken dagiti alerto ti presio."
+      "Agitukon kami pay kadagiti calculator para iti balor ti balitok, zakat, ganansia ken dagiti yunit, currency converter ken dagiti alerto ti presio. Ti Radar Price ket maysa nga independente a serbisio ti impormasion ti presio: ti panggepna ket ipakita dagiti presio iti sangalubongan iti pagsasaom ken kuartam, agraman ti orihinal a lokal a panagsukisok — no mano a talaga ti singiren dagiti dealer, asosasion ken opisial a pagtaudan iti 198 a pagilian, a naipablaak agraman ti pagtaudan ken petsa. Agipablaak kami iti datos, saan a dagiti padto kas kinapudno; dagiti nakumpirma a biddut a naireport iti support@radarprice.org ket makorehir, ken ti panid ti metodolohia ket ilawlawagna no kasano a maaramid ti tunggal numero."
     ],
     "privacy": [
       "Ti Radar Price ket ited ti Radar Price. Ti site ket awan dagiti account wenno login. No usarem ti contact form, agaramidka iti alerto ti presio wenno agkiddawka iti API key, isalaknmi dagiti detalye nga itedmo (kas ti email addressmo) tapno mapataray laeng dayta a feature. Dagiti pilim a pagsasao, pagilian ken tema ket maisalakan iti browsermo.",
-      "Dagiti ad, no ma-enable, ket ited ti Google AdSense, a mabalin nga agusar kadagiti cookie tapno ipakita dagiti mainaig nga ad. Mabalinmo a turayen daytoy iti Google ad settingsmo.",
+      "Dagiti ad, no na-enable, ket ited ti Google AdSense, a mabalin nga agusar kadagiti cookies tapno agipakita kadagiti mainaig nga ad. Mabalinmo a tarawidwidan daytoy iti Google ad settings-mo. Dagiti third-party vendor, agraman ti Google, ket agusar kadagiti cookies tapno mangted kadagiti ad maibasar kadagiti napalabas a panagbisitam iti daytoy a site wenno kadagiti sabali a site, ken dagiti advertising cookies ti Google ket mangpalubos kadagiti personalized nga ad. Ti panangted iti ad ket mabalin a mangala iti IP address-mo, kita ti device ken browser ken URL ti panid, ken mabalin nga agusar kadagiti web beacons wenno pixels. Mabalin ka nga ag-opt out iti personalized nga advertising iti Google Ads Settings (adssettings.google.com) wenno iti aboutads.info. Daytoy a polisiya ket patarayen ti Radar Price, naudi a na-update idi 11 Disiembre 2026; kontaken ti support@radarprice.org.",
       "Bilanginmi dagiti panagsarungkar babaen ti bukodmi a first-party counter. Para iti tunggal panagkita iti panid isalaknmi laeng ti dalan ti panid, ti nagan ti nangitudo a site, ti pagilian, ti kita ti aparato ken ti pagsasao. Daytoy a counter ket pulos a saan a mangsalakan kadagiti IP address, cookie wenno ania man a mangilasin kenka, ken dagitoy nga estadistika ket mausar laeng iti pakabuklan tapno mapaadu ti site.",
       "Usarenmi ti Google Analytics tapno maawatanmi, iti pakabuklan, no kasanu nga usaren dagiti agsarungkar ti site. Ti Google Analytics ket mangurnong kadagiti datos ti panagusar kas dagiti panid a nasarungkaran, pattapatta a lokasion, ken kita ti aparato ken browser, ken mangikabil kadagiti cookie para iti daytoy a panggep, babaen ti bukodna a privacy policy ti Google. Iti European Economic Area, United Kingdom ken Switzerland, ti analytics ken advertising storage ket naka-disable babaen ti default. Saanmi pulos nga usaren daytoy a datos tapno mailasin ti tunggal agsarungkar, ken mabalinmo ti ag-opt out iti ania man a panawen babaen ti Google Analytics opt-out browser add-on.",
       "Dagiti mensahe ti kontak ket irekordda met ti network address a nangipatulodanda, tapno makasungbatkami ken malapdan ti panagabuso. Mabalinmo a kidawen kadakami nga ikkaten ti datosmo iti ania man a panawen — kitaen ti panid ti pannakaikkaten ti datos."
@@ -719,8 +719,8 @@
       "No makitam ti maysa a biddut a presio, ibagam kadakami ti asset, ti pagilian ken sadino a nakitam ti umno a balor."
     ],
     "terms": [
-      "Babaen ti panagusar iti {site} umanamongka kadagitoy a termino. Ti site ket maited para iti sapasap a pakaammo.",
-      "Dagiti presio, tsart ken pattapatta ket indikasio laeng, mabalin a naladaw wenno biddut, ken saan a rumbeng a mausar kas ti kakaisuna a batayan ti maysa a panagtagilako wenno panaggatang.",
+      "Babaen ti panagusar iti {site} umanamongka kadagitoy a termino. Ti site ket naited para iti sapasap nga impormasion. Naudi a na-update: 11 Disiembre 2026. Dagiti panid ket mabalin nga addaan iti namarkaan nga advertising ken naipakaammo a partner (affiliate) links; ti panaggatang babaen ti affiliate link ket mabalin a mangted kadakami iti komision nga awan ti nayon a gastos kenka, ken ti advertising ket pulos a saan a mangbaliw kadagiti maipakpakita a presio wenno pattapatta.",
+      "Dagiti presio, chart ken pattapatta ket pangtanda laeng, mabalin a mataktak wenno agbiddut, ken saan a rumbeng nga usaren kas is-isu a pagbatayan ti transaksion wenno panaggatang. Kanayon a kumpirmaen ti maudi a presio iti aglaklako sakbay ti transaksion wenno panaggatang.",
       "Saanmo a mabalin a kopiaen ti datos iti adu wenno ilako manen. Para iti automatiko a pannakaserrek usaren ti libremi nga API ken inaganam ti site.",
       "Mabalinmi a baliwan wenno isardeng ti ania man a paset ti serbisio iti ania man a panawen ken saankami nga akinkukua kadagiti pannakaabak manipud iti panagusarna.",
       "Ti serbisio ket ited ti Radar Price.",
@@ -733,7 +733,7 @@
     ],
     "cookies": [
       "Usarenmi laeng ti panagsalakan ti browser a kasapulan tapno malagip ti pagsasaom, pagilian ken temam.",
-      "Dagiti ad, no ma-enable, ket ited ti Google AdSense, a mabalin a mangikabil kadagiti cookie tapno ipakita dagiti mainaig nga ad. Mabalinmo a turayen daytoy iti Google ad settingsmo.",
+      "Dagiti ad, no na-enable, ket ited ti Google AdSense, a mabalin a mangikabil kadagiti cookies tapno agipakita kadagiti mainaig nga ad. Mabalinmo a tarawidwidan daytoy iti Google ad settings-mo. Dagiti third-party vendor, agraman ti Google, ket agusar kadagiti cookies tapno mangted kadagiti personalized nga ad maibasar kadagiti napalabas a panagbisitam; mabalin ka nga ag-opt out iti Google Ads Settings (adssettings.google.com) wenno iti aboutads.info.",
       "Dagiti agsarungkar kadagiti rehion a masapul ti pammalubos ket masaludsodda sakbay a mausar dagiti advertising cookie.",
       "Dagiti analytics cookie: ti Google Analytics ket mangikabil kadagiti cookie (kas ti _ga) tapno bilangin dagiti panagsarungkar ken rukoden no kasanu a mausar ti site iti pakabuklan. Iti European Economic Area, United Kingdom ken Switzerland, dagitoy a cookie ket agtalinaedda a naka-disable babaen ti default."
     ],

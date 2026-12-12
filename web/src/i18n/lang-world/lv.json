@@ -170,7 +170,7 @@
     "est_median_used": "Globālā novērtējuma pamats: lietota zelta atlaides mediāna {p}%.",
     "est_size_note": "Izmēri bez izpētītas piemaksas (pusunce, tola) rāda tikai kausēšanas vērtību.",
     "rates_title": "Valūtu kursi pret {cur}",
-    "rates_sub": "Vidējie tirgus kursi — dažreiz var kavēties",
+    "rates_sub": "Atsauces kursi (pirkšanas un pārdošanas viduspunkts) — dažkārt var kavēties",
     "rates_desc": "Pasaules galveno valūtu kursi tiešraidē pret {cur}, kā arī valūtas konvertētājs.",
     "curr_title": "Valūtu kursi tiešraidē — visas 166 valūtas pret USD",
     "curr_desc": "Visu 166 valūtu kursi tiešraidē pret ASV dolāru, kā arī valūtas konvertētājs.",
@@ -414,7 +414,7 @@
     "dv_scope_starter": "Dārgmetāli, kriptovalūtas, enerģija un valūtas",
     "dv_scope_local": "Visi aktīvi + vietējās cenas pa valstīm",
     "dv_scope_all": "Visi aktīvi",
-    "dv_plans_note": "Cenas ir ASV dolāros mēnesī un var mainīties. Bezmaksas atslēgām vajadzīgs apstiprinājums; maksas atslēgas aktivizējas automātiski pēc maksājuma apstiprināšanas. Uzņēmumu vai augstākiem limitiem: Credits: price=1, rates=2, chart=10, overview=25; daily = burst cap.",
+    "dv_plans_note": "Cenas ir USD mēnesī un var mainīties. Limiti ir credits, nevis neapstrādāti pieprasījumi: viena cena maksā 1 credit, kursi 2, grafiks/vēsture 10, pilns pārskats 25, simboli 5 un vietēja datu kopa 10. Dienas skaitlis ir dienas limits; mēneša griesti ir pastāvīgais limits. Joslas platums ir godīgas lietošanas griesti faktiski nosūtītajiem atbildes baitiem (atbildes ir gzip saspiestas). Bezmaksas atslēgām nepieciešams apstiprinājums; maksas atslēgas aktivizējas automātiski pēc maksājuma apstiprināšanas. Maksas atslēgas, kas apstiprinātas pirms credits kāpņu stāšanās spēkā, saglabā iepriekšējo uzskaiti līdz pirmajai atjaunošanai — neviens netiek pazemināts. Neviens plāns pats par sevi nepiešķir komerciālas lietošanas vai tālākizplatīšanas tiesības. Uzņēmumiem vai lielākiem limitiem:",
     "dv_app_note": "Maksas plāni netiek pārdoti lietotnē. Lai abonētu vai atjaunotu, atveriet izstrādātāju lapu mūsu vietnē — jūsu plāns un API atslēga tur ir tieši tādi paši.",
     "dv_app_btn": "Atvērt vietni",
     "dv_contact_us": "sazinieties ar mums",
@@ -451,7 +451,7 @@
     "dv_ep_rates": "166 valūtu kursi pret USD",
     "dv_ep_symbols": "Katrs simbols un vai jūsu atslēga to aptver",
     "dv_ep_usage": "Jūsu plāns, tvērums un šodienas lietojums",
-    "dv_headers_note": "Galvenes katrā atbildē: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Pārsniedzot limitu, saņemsiet HTTP 429. Lūdzu, kešojiet atbildes un norādiet vietni kā avotu.",
+    "dv_headers_note": "Galvenes katrā atbildē: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Pārsniedzot limitu, saņemsiet HTTP 429. Lūdzu, kešojiet atbildes un norādiet vietni.",
     "dv_supported": "Atbalstītie aktīvi",
     "dv_faq_title": "Biežāk uzdotie jautājumi",
     "dv_cat_precious": "Dārgmetāli (zelts, sudrabs, platīns, palādijs)",
@@ -471,7 +471,7 @@
     "dv_k_index": "indeksi",
     "dv_k_forex": "valūtu pāri",
     "dv_faq1_q": "Vai cenu API tiešām ir bezmaksas?",
-    "dv_faq1_a": "Jā. Bezmaksas plāns aptver visus aktīvus, kuriem sekojam — tostarp retas preces, ko vairums cenu API vispār nepiedāvā — ar 10,500 pieprasījumiem mēnesī. Bezmaksas atslēgas tiek apstiprinātas manuāli, parasti dienas laikā, un mēs lūdzam norādīt vietni kā avotu.",
+    "dv_faq1_a": "Jā. Free plāns aptver katru mūsu izsekoto aktīvu — tostarp garās astes preces, kuru lielākajai daļai cenu API vispār nav — ar 10,500 credits mēnesī (1,050 credits/dienā, dienas limits, 110 credits/minūtē, 100 MB/mēn. godīgas lietošanas joslas platuma). Vienas cenas izsaukums maksā 1 credit, kursi 2, grafiks 10 un pilns pārskats 25. Bezmaksas atslēgas apstiprina manuāli, parasti vienas dienas laikā, un mēs lūdzam norādīt vietni.",
     "dv_faq2_q": "Cik svaigi ir dati?",
     "dv_faq2_a": "Bitcoin un Ethereum tiek atjaunināti ik pēc 15 sekundēm. Zeltam, sudrabam un citām kriptovalūtām atvērtās lapas ik pēc 30 sekundēm pārbauda jaunāko cenu. Citas cenas regulāri tiek atjauninātas, kamēr tirgi atvērti, un dažreiz var kavēties. Neviens plāns nedod tick-by-tick datus vai garantētu maksimālo datu vecumu. Katrā atbildē ir atjaunināšanas laiks.",
     "dv_faq3_q": "Kuri aktīvi tiek aptverti?",
@@ -705,11 +705,11 @@
       "{site} — 323 cenu ieraksti — 157 aktīvi un 166 valūtas pret ASV dolāru — 215 valstīs un 97 valodās (49 radarprice.org un vēl 48 world.radarprice.org), ar pārbaudītām vietējām cenām un bezmaksas API.",
       "Cenas nāk no publiskiem tirgus datiem. Atvērtās lapas ik pēc 30 sekundēm pārbauda jaunāko cenu ātrajos tirgos (zelts, sudrabs, enerģija, kriptovalūtas); citas cenas dažreiz var kavēties. Dažas cenas tiek atjauninātas no publiskām lapām vai manuāli un rāda datumu.",
       "Vietējie mazumtirdzniecības novērtējumi globālajai cenai pievieno tipiskus nodokļus, izgatavošanas maksas un tirgotāju piemaksas, norādot avotus un datumu. Tie ir novērtējumi, nevis piedāvājumi.",
-      "Mēs piedāvājam arī kalkulatorus zelta vērtībai, zakātam, peļņai un vienībām, valūtas konvertētāju un cenu brīdinājumus."
+      "Mēs piedāvājam arī kalkulatorus zelta vērtībai, zakat, peļņai un vienībām, valūtas konvertētāju un cenu brīdinājumus. Radar Price ir neatkarīgs cenu informācijas pakalpojums: tā mērķis ir rādīt globālās cenas jūsu valodā un valūtā kopā ar oriģinālu vietējo pētījumu — ko tirgotāji, asociācijas un oficiālie avoti 198 valstīs patiešām prasa, publicēts ar avotu un datumu. Mēs publicējam datus, nevis prognozes kā faktus; apstiprinātas kļūdas, par kurām ziņots uz support@radarprice.org, tiek labotas, un metodoloģijas lapa izskaidro, kā katrs skaitlis tiek iegūts."
     ],
     "privacy": [
       "Radar Price nodrošina Radar Price. Vietnei nav kontu vai pieteikšanās. Ja izmantojat saziņas formu, iestatāt cenu brīdinājumu vai pieprasāt API atslēgu, mēs saglabājam jūsu sniegto informāciju (piemēram, e-pasta adresi) tikai šīs funkcijas darbībai. Jūsu valodas, valsts un motīva izvēles tiek glabātas jūsu pārlūkā.",
-      "Reklāmas, kad tās ir iespējotas, nodrošina Google AdSense, kas var izmantot sīkdatnes, lai rādītu atbilstošas reklāmas. To varat pārvaldīt savos Google reklāmu iestatījumos.",
+      "Reklāmas, kad tās ir ieslēgtas, piegādā Google AdSense, kas var izmantot sīkfailus, lai rādītu atbilstošas reklāmas. To varat pārvaldīt savos Google reklāmas iestatījumos. Trešo pušu piegādātāji, tostarp Google, izmanto sīkfailus, lai piegādātu reklāmas, pamatojoties uz jūsu iepriekšējiem apmeklējumiem šajā vai citās vietnēs, un Google reklāmas sīkfaili ļauj personalizētas reklāmas. Reklāmu piegādes laikā var tikt apkopota jūsu IP adrese, ierīces un pārlūkprogrammas veids un lapas URL, kā arī var tikt izmantoti tīmekļa bākas vai pikseļi. No personalizētas reklāmas varat atteikties Google Ads Settings (adssettings.google.com) vai vietnē aboutads.info. Šo politiku īsteno Radar Price, pēdējo reizi atjaunināta 2026. gada 11. decembrī; sazinieties ar support@radarprice.org.",
       "Mēs skaitām apmeklējumus ar savu pirmās puses skaitītāju. Katram lapas skatījumam mēs saglabājam tikai lapas ceļu, atsauces vietnes nosaukumu, valsti, ierīces veidu un valodu. Šis skaitītājs nekad neglabā IP adreses, sīkdatnes vai neko, kas jūs identificē, un šī statistika tiek izmantota tikai apkopotā veidā vietnes uzlabošanai.",
       "Mēs izmantojam Google Analytics, lai apkopotā veidā izprastu, kā apmeklētāji izmanto vietni. Google Analytics vāc lietojuma datus, piemēram, apmeklētās lapas, aptuveno atrašanās vietu, ierīces un pārlūka veidu, un šim nolūkam iestata sīkdatnes saskaņā ar Google privātuma politiku. Eiropas Ekonomikas zonā, Apvienotajā Karalistē un Šveicē analītikas un reklāmas glabāšana pēc noklusējuma ir atspējota. Mēs nekad neizmantojam šos datus, lai identificētu atsevišķus apmeklētājus, un jūs jebkurā laikā varat atteikties ar Google Analytics atteikšanās pārlūka papildinājumu.",
       "Saziņas ziņas reģistrē arī tīkla adresi, no kuras tās nosūtītas, lai varētu atbildēt un novērst ļaunprātīgu izmantošanu. Jūs jebkurā laikā varat lūgt dzēst savus datus — skatiet datu dzēšanas lapu."
@@ -719,8 +719,8 @@
       "Ja redzat nepareizu cenu, pastāstiet mums aktīvu, valsti un kur redzējāt pareizo vērtību."
     ],
     "terms": [
-      "Izmantojot {site}, jūs piekrītat šiem noteikumiem. Vietne tiek nodrošināta vispārīgai informācijai.",
-      "Cenas, grafiki un novērtējumi ir indikatīvi, var būt aizkavēti vai nepareizi, un tos nedrīkst izmantot kā vienīgo pamatu darījumam vai pirkumam.",
+      "Izmantojot {site}, jūs piekrītat šiem noteikumiem. Vietne ir paredzēta vispārīgai informācijai. Pēdējo reizi atjaunināts: 2026. gada 11. decembris. Lapās var būt marķēta reklāma un atklātas partneru (affiliate) saites; pirkums caur affiliate saiti var mums nest komisiju bez papildu izmaksām jums, un reklāma nekad nemaina parādītās cenas vai aplēses.",
+      "Cenas, grafiki un aplēses ir orientējoši, var kavēties vai būt kļūdaini, un tos nedrīkst izmantot kā vienīgo darījuma vai pirkuma pamatu. Pirms darījuma vai pirkuma vienmēr apstipriniet galīgo cenu ar pārdevēju.",
       "Jūs nedrīkstat masveidā kopēt datus vai tos tālāk pārdot. Automatizētai piekļuvei izmantojiet mūsu bezmaksas API un norādiet vietni kā avotu.",
       "Mēs jebkurā laikā varam mainīt vai pārtraukt jebkuru pakalpojuma daļu, un mēs neesam atbildīgi par zaudējumiem no tā izmantošanas.",
       "Pakalpojumu nodrošina Radar Price.",
@@ -733,7 +733,7 @@
     ],
     "cookies": [
       "Mēs izmantojam tikai to pārlūka glabātuvi, kas vajadzīga jūsu valodas, valsts un motīva atcerēšanai.",
-      "Reklāmas, kad tās ir iespējotas, nodrošina Google AdSense, kas var iestatīt sīkdatnes, lai rādītu atbilstošas reklāmas. To varat pārvaldīt savos Google reklāmu iestatījumos.",
+      "Reklāmas, kad tās ir ieslēgtas, piegādā Google AdSense, kas var iestatīt sīkfailus, lai rādītu atbilstošas reklāmas. To varat pārvaldīt savos Google reklāmas iestatījumos. Trešo pušu piegādātāji, tostarp Google, izmanto sīkfailus, lai piegādātu personalizētas reklāmas, pamatojoties uz jūsu iepriekšējiem apmeklējumiem; atteikties varat Google Ads Settings (adssettings.google.com) vai vietnē aboutads.info.",
       "Apmeklētājiem reģionos, kur vajadzīga piekrišana, tiks lūgts apstiprinājums pirms reklāmas sīkdatņu izmantošanas.",
       "Analītikas sīkdatnes: Google Analytics iestata sīkdatnes (piemēram, _ga), lai skaitītu apmeklējumus un mērītu, kā vietne tiek izmantota apkopotā veidā. Eiropas Ekonomikas zonā, Apvienotajā Karalistē un Šveicē šīs sīkdatnes pēc noklusējuma paliek atspējotas."
     ],

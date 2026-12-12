@@ -99,7 +99,7 @@
     "used_note": "Bijou ize yo anjeneral rachete anba pri nèf la. Sa yo se estimasyon tipik.",
     "used_col": "Sa boutik yo peye w, pa gram",
     "rates_title": "To chanj kont {cur}",
-    "rates_sub": "To mwayen mache a — pafwa ka an reta",
+    "rates_sub": "To referans (mitan achte ak vann) — yo ka an reta pafwa",
     "rates_desc": "To chanj an dirèk prensipal lajan nan mond lan kont {cur}, plis yon konvètisè lajan.",
     "curr_title": "To chanj an dirèk — Tout 166 lajan kont USD",
     "curr_desc": "To chanj an dirèk pou tout 166 lajan kont dola ameriken an, plis yon konvètisè lajan.",
@@ -414,7 +414,7 @@
     "dv_scope_starter": "Metal presye, kripto, enèji ak lajan",
     "dv_scope_local": "Tout byen + pri lokal pa peyi",
     "dv_scope_all": "Tout byen",
-    "dv_plans_note": "Pri yo an dola ameriken pa mwa epi yo ka chanje. Kle gratis bezwen apwobasyon; kle peye aktive otomatikman apre peman an konfime. Limit antrepriz oswa pi wo: Credits: price=1, rates=2, chart=10, overview=25; daily = burst cap.",
+    "dv_plans_note": "Pri yo an USD pa mwa epi yo ka chanje. Limit yo se credits, pa demann brit: yon sèl pri koute 1 credit, to yo 2, graf/istwa 10, apèsi konplè a 25, senbòl yo 5 ak yon seri done lokal 10. Chif chak jou a se yon limit chak jou; limit chak mwa a se limit soutni an. Band pass se yon limit itilizasyon jis sou byte repons yo vrèman voye (repons yo konprese an gzip). Kle gratis bezwen apwobasyon; kle peye aktive otomatikman apre peman an konfime. Kle peye yo te apwouve anvan echèl credits la te antre an vigè kenbe ansyen kontaj yo jiska premye renouvèlman yo — pèsonn pa desann. Okenn plan pou kont li pa bay dwa itilizasyon komèsyal oswa redistribisyon. Limit antrepriz oswa pi wo:",
     "dv_app_note": "Plan peye pa vann andedan aplikasyon an. Pou w abòne oswa renouvle, louvri paj devlopè sou sit entènèt nou an — plan ou ak kle API ou se menm bagay la la.",
     "dv_app_btn": "Louvri sit entènèt la",
     "dv_contact_us": "kontakte nou",
@@ -451,7 +451,7 @@
     "dv_ep_rates": "To 166 lajan kont dola ameriken",
     "dv_ep_symbols": "Chak senbòl ak si kle ou kouvri l",
     "dv_ep_usage": "Plan ou, kad ou ak itilizasyon jodi a",
-    "dv_headers_note": "Antèt sou chak repons: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Lè w depase limit la ou jwenn HTTP 429. Tanpri mete repons yo nan kach epi mansyone sit la.",
+    "dv_headers_note": "Headers sou chak repons: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Pi wo pase yon limit ou jwenn HTTP 429. Tanpri mete repons yo nan cache epi bay sit la kredi.",
     "dv_supported": "Byen sipòte yo",
     "dv_faq_title": "Kesyon moun poze souvan",
     "dv_cat_precious": "Metal presye (lò, ajan, platin, paladyòm)",
@@ -471,7 +471,7 @@
     "dv_k_index": "endis",
     "dv_k_forex": "pè lajan",
     "dv_faq1_q": "Èske API pri a vrèman gratis?",
-    "dv_faq1_a": "Wi. Plan Gratis la kouvri chak byen nou suiv — menm machandiz ra pifò API pri pa genyen ditou — ak 10,500 demann pa mwa. Kle gratis yo apwouve alamen, anjeneral nan yon jou, epi nou mande w mansyone sit la.",
+    "dv_faq1_a": "Wi. Plan gratis la kouvri chak byen nou swiv — enkli pwodui long ke pifò API pri pa pote ditou — ak 10,500 credits pa mwa (1,050 credits/day, limit chak jou, 110 credits/minute, 100 MB/month band pass itilizasyon jis). Yon apèl yon sèl pri koute 1 credit, to yo 2, graf 10 ak apèsi konplè a 25. Kle gratis apwouve manyèlman, anjeneral nan yon jou, epi nou mande ou bay sit la kredi.",
     "dv_faq2_q": "Ki jan done yo fre?",
     "dv_faq2_a": "Bitcoin ak Ethereum mete ajou chak 15 segonn. Pou lò, ajan ak lòt kriptomonnen, paj ki louvri yo tcheke dènye pri a chak 30 segonn. Lòt pri mete ajou regilyèman pandan mache yo louvri epi pafwa yo ka an reta. Okenn plan pa bay done tick pa tick ni laj done maksimòm garanti. Chak repons gen lè mizajou a.",
     "dv_faq3_q": "Ki byen ki kouvri?",
@@ -705,12 +705,12 @@
       "{site} — 323 anrejistreman pri — 157 byen plis 166 lajan kont dola ameriken — nan 215 peyi ak 97 lang (49 sou radarprice.org epi 48 lòt sou world.radarprice.org), ak pri lokal verifye epi yon API gratis.",
       "Pri yo soti nan done mache piblik. Paj ki louvri yo tcheke dènye pri a chak 30 segonn sou mache rapid yo (lò, ajan, enèji, kriptomonnen); lòt pri pafwa ka an reta. Gen pri ki mete ajou apati paj piblik oswa alamen epi yo montre dat yo.",
       "Estimasyon an detay lokal yo ajoute taks tipik, frè fabrikasyon ak prim komèsan sou pri mondyal la, ak sous yo ak dat la ki parèt. Se estimasyon yo ye, se pa devis.",
-      "Nou ofri tou kalkilatris pou valè lò, zakat, pwofi ak inite, yon konvètisè lajan ak alèt pri."
+      "Nou ofri tou kalkilatè pou valè lò, zakat, pwofi ak inite, yon konvètisè lajan ak alèt pri. Radar Price se yon sèvis enfòmasyon sou pri ki endepandan: objektif li se montre pri mondyal nan lang ou ak lajan ou, ansanm ak rechèch lokal orijinal — sa machann, asosyasyon ak sous ofisyèl nan 198 peyi vrèman chaje, pibliye ak sous ak dat. Nou pibliye done, pa prediksyon kòm reyalite; erè konfime yo rapòte bay support@radarprice.org yo korije, epi paj metodoloji a eksplike kijan chak chif pwodui."
     ],
     "privacy": [
-      "Nou pa mande kont ni done pèsonèl. Nou sere sèlman chwa lang, peyi ak tèm ou nan navigatè ou.",
-      "Piblisite, lè yo aktive, se Google AdSense ki sèvi yo, epi li ka sèvi ak cookie pou montre piblisite ki enpòtan. Ou ka jere sa nan paramèt piblisite Google ou.",
-      "Yo ka kolekte estatistik vizit anonim ak agregè pou amelyore sit la.",
+      "Radar Price bay Radar Price. Sit la pa gen kont ni koneksyon. Si ou itilize fòm kontak la, ou mete yon alèt pri oswa ou mande yon kle API, nou estoke detay ou ban nou yo (tankou adrès imèl ou) sèlman pou fè fonksyon sa a mache. Chwa lang, peyi ak tèm ou yo estoke nan navigatè ou.",
+      "Piblisite, lè yo aktive, Google AdSense sèvi yo, ki ka itilize cookies pou montre piblisite ki enpòtan. Ou ka jere sa nan paramèt piblisite Google ou. Vandè twazyèm pati, enkli Google, itilize cookies pou sèvi piblisite ki baze sou vizit ou te fè anvan sou sit sa a oswa lòt sit, epi cookies piblisite Google yo pèmèt piblisite pèsonalize. Sèvi piblisite ka kolekte adrès IP ou, kalite aparèy ak navigatè ak URL paj la, epi li ka itilize web beacons oswa pixels. Ou ka soti nan piblisite pèsonalize nan Google Ads Settings (adssettings.google.com) oswa nan aboutads.info. Règleman sa a Radar Price opere li, dènye mizajou 11 December 2026; kontak support@radarprice.org.",
+      "Nou konte vizit ak pwòp kontè premye pati nou. Pou chak paj yo gade nou estoke sèlman chemen paj la, non sit ki refere a, peyi a, kalite aparèy la ak lang la. Kontè sa a pa janm estoke adrès IP, cookies oswa anyen ki idantifye ou, epi estatistik sa yo itilize sèlman an total pou amelyore sit la.",
       "Nou sèvi ak Google Analytics pou konprann, nan ansanm, kijan vizitè yo sèvi ak sit la. Google Analytics kolekte done itilizasyon tankou paj vizite, lokalizasyon apeprè, ak tip aparèy ak navigatè, epi li mete cookie pou sa, dapre pwòp politik konfidansyalite Google. Nan Espas Ekonomik Ewopeyen, Wayòm Ini ak Swis, depo analiz ak piblisite dezaktive pa defo. Nou pa janm sèvi ak done sa yo pou idantifye vizitè endividyèl, epi ou ka dezaktive l nenpòt ki lè ak ekstansyon navigatè Google Analytics opt-out la.",
       "Mesaj kontak yo anrejistre tou adrès rezo yo te voye soti a, pou nou ka reponn epi anpeche abi. Ou ka mande nou efase done ou nenpòt ki lè — gade paj sipresyon done a."
     ],
@@ -719,8 +719,8 @@
       "Si w wè yon move pri, di nou byen an, peyi a ak kote ou te wè valè ki kòrèk la."
     ],
     "terms": [
-      "Lè w sèvi ak {site}, ou dakò ak kondisyon sa yo. Sit la bay enfòmasyon jeneral.",
-      "Pri, graf ak estimasyon yo endikatif, yo ka an reta oswa yo ka pa kòrèk, epi ou pa dwe sèvi ak yo kòm sèl baz pou yon komès oswa yon acha.",
+      "Lè ou itilize {site} ou dakò ak kondisyon sa yo. Sit la bay pou enfòmasyon jeneral. Dènye mizajou: 11 December 2026. Paj yo ka pote piblisite ki make ak lyen patnè (affiliate) ki divilge; yon acha atravè yon lyen affiliate ka fè nou touche yon komisyon san okenn depans anplis pou ou, epi piblisite pa janm chanje pri oswa estimasyon yo montre yo.",
+      "Pri, graf ak estimasyon yo endikatif, yo ka an reta oswa yo ka mal, epi yo pa dwe itilize kòm sèl baz pou yon tranzaksyon oswa yon acha. Toujou konfime pri final la ak vandè a anvan ou fè tranzaksyon oswa achte.",
       "Ou pa gen dwa kopye done yo an gwo ni revann yo. Pou aksè otomatize, sèvi ak API gratis nou an epi mansyone sit la.",
       "Nou ka chanje oswa sispann nenpòt pati nan sèvis la nenpòt ki lè, epi nou pa responsab pèt ki soti nan itilizasyon li.",
       "Se Radar Price ki bay sèvis la.",
@@ -733,7 +733,7 @@
     ],
     "cookies": [
       "Nou sèvi ak sèlman depo navigatè ki nesesè pou sonje lang, peyi ak tèm ou.",
-      "Piblisite, lè yo aktive, se Google AdSense ki sèvi yo, epi li ka mete cookie pou montre piblisite ki enpòtan. Ou ka jere sa nan paramèt piblisite Google ou.",
+      "Piblisite, lè yo aktive, Google AdSense sèvi yo, ki ka mete cookies pou montre piblisite ki enpòtan. Ou ka jere sa nan paramèt piblisite Google ou. Vandè twazyèm pati, enkli Google, itilize cookies pou sèvi piblisite pèsonalize ki baze sou vizit ou te fè anvan; ou ka soti nan Google Ads Settings (adssettings.google.com) oswa nan aboutads.info.",
       "Vizitè nan rejyon ki egzije konsantman ap resevwa yon demann anvan yo sèvi ak cookie piblisite.",
       "Cookie analiz: Google Analytics mete cookie (tankou _ga) pou konte vizit epi mezire kijan yo sèvi ak sit la nan ansanm. Nan Espas Ekonomik Ewopeyen, Wayòm Ini ak Swis, cookie sa yo rete dezaktive pa defo."
     ],

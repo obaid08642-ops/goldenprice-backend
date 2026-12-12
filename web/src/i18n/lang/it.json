@@ -100,7 +100,7 @@
     "coin_value": "Valore dell'oro",
     "list_title": "Prezzi di metalli, energia, materie prime e cripto in {country}",
     "fc_published": "Pubblicato",
-    "dv_plans_note": "I prezzi sono in USD al mese e possono cambiare. Le chiavi gratuite richiedono approvazione; le chiavi a pagamento si attivano automaticamente dopo la conferma del pagamento. Enterprise o limiti superiori: Credits: price=1, rates=2, chart=10, overview=25; daily = burst cap.",
+    "dv_plans_note": "I prezzi sono in USD al mese e possono cambiare. I limiti sono crediti, non richieste grezze: un singolo prezzo costa 1 credito, tassi 2, grafico/cronologia 10, la panoramica completa 25, simboli 5 e un set di dati locale 10. La cifra giornaliera è un limite giornaliero; il tetto mensile è il limite sostenibile. La banda è un tetto di uso equo sui byte di risposta effettivamente inviati (le risposte sono compresse gzip). Le chiavi gratuite richiedono approvazione; le chiavi a pagamento si attivano automaticamente dopo la conferma del pagamento. Le chiavi a pagamento approvate prima dell'entrata in vigore della scala dei crediti mantengono il conteggio precedente fino al primo rinnovo — nessuno viene declassato. Nessun piano da solo concede diritti di uso commerciale o ridistribuzione. Per limiti aziendali o superiori:",
     "dv_app_note": "I piani a pagamento non sono venduti all'interno dell'app. Per abbonarti o rinnovare, apri la pagina degli sviluppatori sul nostro sito web: il tuo piano e la tua chiave API sono esattamente gli stessi.",
     "dv_app_btn": "Apri il sito web",
     "desc_idx": "Valore in tempo reale dell'indice {a}, variazione giornaliera e grafico. Questa pagina controlla il prezzo più recente ogni 30 secondi. I prezzi sono indicativi e a volte possono essere ritardati.",
@@ -161,7 +161,7 @@
     "p_7d": "1 settimana",
     "dv_faq4_a": "Scegli un piano e le categorie di cui hai bisogno, paga con carta (in tutto il mondo) o criptovalute, e la tua chiave viene attivata automaticamente quando il pagamento è confermato.",
     "nw_source": "Fonte",
-    "rates_sub": "Tassi medi di mercato — a volte possono essere ritardati",
+    "rates_sub": "Tassi di riferimento (punto medio di acquisto e vendita) — a volte possono essere ritardati",
     "cat_energy": "Energia",
     "search_ph": "Cerca, es. prezzo di {a} in {country}…",
     "calc_tools_desc": "Calcolatori per valore dell'oro, zakat, profitto e unità.",
@@ -218,7 +218,7 @@
     "dv_scope_local": "Tutti gli asset + prezzi locali per paese",
     "developers": "API per sviluppatori",
     "conv_to": "A",
-    "dv_faq1_a": "Sì. Il piano Free copre ogni asset che monitoriamo — incluse materie prime di nicchia che la maggior parte delle API dei prezzi non offre affatto — con 10,500 richieste al mese. Le chiavi gratuite vengono approvate manualmente, di solito entro un giorno, e ti chiediamo di citare il sito come fonte.",
+    "dv_faq1_a": "Sì. Il piano Free copre ogni asset che seguiamo — incluse materie prime a coda lunga che la maggior parte delle API sui prezzi non offre affatto — con 10,500 crediti al mese (1,050 crediti/giorno, limite giornaliero, 110 crediti/minuto, 100 MB/mese di banda a uso equo). Una chiamata a prezzo singolo costa 1 credito, tassi 2, grafico 10 e la panoramica completa 25. Le chiavi gratuite sono approvate manualmente, di solito entro un giorno, e chiediamo di citare il sito.",
     "dv_k_stock": "azioni",
     "cmp_desc": "Confronta due asset qualsiasi: il rapporto tra loro nel tempo, ad esempio il rapporto oro/argento.",
     "dv_everything": "Tutto",
@@ -272,7 +272,7 @@
     "dv_plan": "Piano",
     "alert_title": "Ricevi un avviso di prezzo",
     "used_note": "I gioielli usati di solito vengono riacquistati sotto il prezzo del nuovo. Sono stime indicative.",
-    "dv_headers_note": "Intestazioni in ogni risposta: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Oltre il limite ricevi HTTP 429. Memorizza le risposte nella cache e cita il sito come fonte.",
+    "dv_headers_note": "Intestazioni su ogni risposta: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Oltre un limite ricevi HTTP 429. Memorizza le risposte nella cache e cita il sito, per favore.",
     "q2": "Perché il prezzo locale è diverso da quello globale?",
     "fc_lo52": "Minimo a 52 settimane",
     "fc_hi52": "Massimo a 52 settimane",
@@ -1411,11 +1411,11 @@
       "{site} — 323 registrazioni di prezzo — 157 attività più 166 valute rispetto al dollaro USA — in 215 paesi e 97 lingue (49 su radarprice.org e altre 48 su world.radarprice.org), con prezzi locali verificati e un'API gratuita.",
       "I prezzi provengono da dati pubblici di mercato. Le pagine aperte controllano il prezzo più recente ogni 30 secondi sui mercati rapidi (oro, argento, energia, criptovalute); altri prezzi a volte possono essere ritardati. Alcuni prezzi sono aggiornati da pagine pubbliche o a mano e mostrano la loro data.",
       "Le stime al dettaglio locali aggiungono al prezzo globale le tasse, i costi di lavorazione e i premi tipici dei rivenditori, con le fonti e la data indicate. Sono stime, non quotazioni.",
-      "Offriamo anche calcolatori per il valore dell'oro, lo zakat, il profitto e le unità, un convertitore di valute e avvisi di prezzo."
+      "Offriamo anche calcolatori per valore dell'oro, zakat, profitto e unità, un convertitore di valuta e avvisi sui prezzi. Radar Price è un servizio indipendente di informazioni sui prezzi: il suo scopo è mostrare i prezzi globali nella tua lingua e valuta, insieme a ricerca locale originale — quanto addebitano davvero rivenditori, associazioni e fonti ufficiali in 198 paesi, pubblicato con fonte e data. Pubblichiamo dati, non previsioni come fatti; gli errori confermati segnalati a support@radarprice.org vengono corretti e la pagina della metodologia spiega come viene prodotto ogni numero."
     ],
     "cookies": [
       "Usiamo solo l'archiviazione del browser necessaria per ricordare la tua lingua, il Paese e il tema.",
-      "Gli annunci, quando attivi, sono forniti da Google AdSense, che può impostare cookie per mostrare annunci pertinenti. Puoi gestirlo nelle impostazioni annunci di Google.",
+      "Gli annunci, quando attivi, sono serviti da Google AdSense, che può impostare cookie per mostrare annunci pertinenti. Puoi gestirlo nelle impostazioni degli annunci Google. Fornitori terzi, incluso Google, usano cookie per servire annunci personalizzati in base alle tue visite precedenti; puoi rinunciarvi in Google Ads Settings (adssettings.google.com) o su aboutads.info.",
       "Ai visitatori delle regioni che richiedono il consenso sarà chiesto il permesso prima dell'uso dei cookie pubblicitari.",
       "Cookie analitici: Google Analytics imposta cookie (come _ga) per contare le visite e misurare in forma aggregata come viene utilizzato il sito. Nello Spazio economico europeo, nel Regno Unito e in Svizzera, questi cookie restano disattivati per impostazione predefinita."
     ],
@@ -1424,8 +1424,8 @@
       "Se vedi un prezzo errato, indicaci il bene, il paese e dove hai visto il valore corretto."
     ],
     "terms": [
-      "Utilizzando {site} accetti questi termini. Il sito è offerto a scopo di informazione generale.",
-      "Prezzi, grafici e stime sono indicativi, possono essere in ritardo o errati e non devono essere usati come unica base per un'operazione o un acquisto.",
+      "Usando {site} accetti questi termini. Il sito è fornito per informazioni generali. Ultimo aggiornamento: 11 dicembre 2026. Le pagine possono contenere pubblicità etichettata e link partner (affiliazione) dichiarati; un acquisto tramite un link di affiliazione può farci guadagnare una commissione senza costi aggiuntivi per te, e la pubblicità non modifica mai i prezzi o le stime mostrati.",
+      "Prezzi, grafici e stime sono indicativi, possono essere ritardati o errati e non devono essere usati come unica base per un'operazione o un acquisto. Conferma sempre il prezzo finale con il venditore prima di operare o acquistare.",
       "Non puoi copiare i dati in blocco né rivenderli. Per l'accesso automatizzato usa la nostra API gratuita e cita il sito.",
       "Possiamo modificare o interrompere in qualsiasi momento qualsiasi parte del servizio e non siamo responsabili delle perdite derivanti dal suo utilizzo.",
       "Il servizio è fornito da Radar Price.",
@@ -1439,7 +1439,7 @@
     ],
     "privacy": [
       "Radar Price è fornito da Radar Price. Il sito non ha account né accessi. Se usi il modulo di contatto, imposti un avviso di prezzo o richiedi una chiave API, memorizziamo i dati che ci fornisci (come il tuo indirizzo e-mail) solo per far funzionare quella funzione. La tua scelta di lingua, paese e tema è memorizzata nel tuo browser.",
-      "Gli annunci, quando attivi, sono forniti da Google AdSense, che può usare cookie per mostrare annunci pertinenti. Puoi gestirli nelle impostazioni annunci di Google.",
+      "Gli annunci, quando attivi, sono serviti da Google AdSense, che può usare cookie per mostrare annunci pertinenti. Puoi gestirlo nelle impostazioni degli annunci Google. Fornitori terzi, incluso Google, usano cookie per servire annunci in base alle tue visite precedenti a questo o ad altri siti e i cookie pubblicitari di Google consentono annunci personalizzati. La pubblicazione di annunci può raccogliere il tuo indirizzo IP, tipo di dispositivo e browser e l'URL della pagina, e può usare web beacon o pixel. Puoi rinunciare alla pubblicità personalizzata in Google Ads Settings (adssettings.google.com) o su aboutads.info. Questa informativa è gestita da Radar Price, ultimo aggiornamento 11 dicembre 2026; contatto support@radarprice.org.",
       "Contiamo le visite con un nostro contatore. A ogni visualizzazione di pagina salviamo solo il percorso della pagina, il nome del sito da cui provieni, il paese, il tipo di dispositivo e la lingua. Questo contatore non salva mai indirizzi IP, cookie o qualsiasi cosa che ti identifichi, e le statistiche sono usate solo in forma aggregata per migliorare il sito.",
       "Utilizziamo Google Analytics per capire, in forma aggregata, come i visitatori usano il sito. Google Analytics raccoglie dati di utilizzo come le pagine visitate, la posizione approssimativa e il tipo di dispositivo e browser, e imposta cookie a questo scopo, in base alla propria informativa sulla privacy di Google. Nello Spazio economico europeo, nel Regno Unito e in Svizzera, l'archiviazione analitica e pubblicitaria è disattivata per impostazione predefinita. Non utilizziamo mai questi dati per identificare i singoli visitatori e puoi disattivarlo in qualsiasi momento con il componente aggiuntivo del browser per la disattivazione di Google Analytics.",
       "I messaggi di contatto registrano anche l'indirizzo di rete da cui sono stati inviati, in modo che possiamo rispondere e prevenire abusi. Puoi chiederci di eliminare i tuoi dati in qualsiasi momento — vedi la pagina di eliminazione dei dati."

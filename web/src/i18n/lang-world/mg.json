@@ -170,7 +170,7 @@
     "est_median_used": "Fototra tombana maneran-tany: fihenam-bidy mediana ho an'ny volamena efa nampiasaina {p}%.",
     "est_size_note": "Ny habe tsy misy fanampiny voafanta (antsasaky ny onsa, tola) dia ny sanda rendrika ihany no aseho.",
     "rates_title": "Sandam-bola raha oharina amin'ny {cur}",
-    "rates_sub": "Sanda antonony eny an-tsena — indraindray mety tara",
+    "rates_sub": "Taha fanondroana (afovoan'ny fividianana sy fivarotana) — mety ho tara indraindray",
     "rates_desc": "Sandam-bola mivantana ho an'ny vola lehibe eran-tany raha oharina amin'ny {cur}, miampy mpamadika vola.",
     "curr_title": "Sandan'ny fifanakalozana mivantana — Ny vola 166 rehetra manohitra ny USD",
     "curr_desc": "Sandan'ny fifanakalozana mivantana ho an'ny vola 166 rehetra manohitra ny dolara amerikanina, miaraka amin'ny mpamadika vola.",
@@ -414,7 +414,7 @@
     "dv_scope_starter": "Metaly sarobidy, kripto, angovo ary vola",
     "dv_scope_local": "Fananana rehetra + vidiny eto an-toerana araka ny firenena",
     "dv_scope_all": "Fananana rehetra",
-    "dv_plans_note": "Ny vidiny dia amin'ny dolara amerikana isam-bolana ary mety hiova. Mila fankatoavana ny fanalahidy maimaim-poana; ny fanalahidy andoavam-bola dia mihetsika ho azy rehefa voamarina ny fandoavam-bola. Fetra ho an'ny orinasa na ambony kokoa: Credits: price=1, rates=2, chart=10, overview=25; daily = burst cap.",
+    "dv_plans_note": "Ny vidiny dia USD isam-bolana ary mety hiova. Ny fetra dia credits, fa tsy fangatahana manta: ny vidiny tokana dia mitentina 1 credit, ny taha 2, tabilao/tantara 10, ny topimaso feno 25, ny marika 5 ary ny angona eo an-toerana 10. Ny isa isan'andro dia fetra isan'andro; ny fetra isam-bolana dia fetra maharitra. Ny bandwidth dia fetra fampiasana ara-drariny amin'ny byte valiny tena nalefa (ny valiny dia gzip-compressed). Ny fanalahidy maimaim-poana dia mila fankatoavana; ny fanalahidy voaloa dia mihetsika ho azy rehefa voamarina ny fandoavam-bola. Ny fanalahidy voaloa nankatoavina talohan'ny nidiran'ny tohatra credits dia mitazona ny fanisany teo aloha hatramin'ny fanavaozana voalohany — tsy misy ampidinina. Tsy misy drafitra irery manome zo fampiasana ara-barotra na fizarana indray. Fetra orinasa na ambony kokoa:",
     "dv_app_note": "Tsy amidy ao anatin'ny fampiharana ny drafitra andoavam-bola. Mba hisoratra anarana na hanavao, sokafy ny pejy mpamorona ao amin'ny tranokalanay — ny drafitrao sy ny fanalahidinao API dia mitovy tanteraka any.",
     "dv_app_btn": "Sokafy ny tranokala",
     "dv_contact_us": "mifandraisa aminay",
@@ -451,7 +451,7 @@
     "dv_ep_rates": "Sanda vola 166 manoloana ny dolara amerikana",
     "dv_ep_symbols": "Ny marika rehetra sy raha mahafaoka azy ny fanalahidinao",
     "dv_ep_usage": "Ny drafitrao, ny sehatrao ary ny fampiasanao androany",
-    "dv_headers_note": "Lohateny amin'ny valiny rehetra: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Mihoatra ny fetra dia mahazo HTTP 429 ianao. Tehirizo anaty cache ny valiny ary lazao ny loharanon'ny tranokala azafady.",
+    "dv_headers_note": "Headers amin'ny valiny tsirairay: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Ambony fetra dia mahazo HTTP 429 ianao. Azafady tehirizo ao amin'ny cache ny valiny ary omeo voninahitra ny tranonkala.",
     "dv_supported": "Fananana tohanana",
     "dv_faq_title": "Fanontaniana apetraka matetika",
     "dv_cat_precious": "Metaly sarobidy (volamena, volafotsy, platina, paladioma)",
@@ -471,7 +471,7 @@
     "dv_k_index": "tondrom-bola",
     "dv_k_forex": "vola tsiroaroa",
     "dv_faq1_q": "Tena maimaim-poana ve ny API vidiny?",
-    "dv_faq1_a": "Eny. Ny drafitra Maimaim-poana dia mahafaoka ny fananana rehetra arahina — anisan'izany ny entana tsy fahita firy izay tsy entin'ny ankamaroan'ny API vidiny mihitsy — miaraka amin'ny fangatahana 10,500 isam-bolana. Ankatoavina amin'ny tanana ny fanalahidy maimaim-poana, matetika ao anatin'ny andro iray, ary mangataka anao izahay hilaza ny loharanon'ny tranokala.",
+    "dv_faq1_a": "Eny. Ny drafitra Maimaim-poana dia mandrakotra ny fananana rehetra arahintsika — anisan'izany ny entana lava rambo izay tsy entin'ny ankamaroan'ny API vidiny mihitsy — miaraka amin'ny 10,500 credits isam-bolana (1,050 credits/day, fetra isan'andro, 110 credits/minute, 100 MB/month bandwidth fampiasana ara-drariny). Ny antso vidiny tokana dia mitentina 1 credit, ny taha 2, tabilao 10 ary ny topimaso feno 25. Ny fanalahidy maimaim-poana dia ankatoavina amin'ny tanana, matetika ao anatin'ny iray andro, ary mangataka anao izahay hanome voninahitra ny tranonkala.",
     "dv_faq2_q": "Vaovao toy inona ny angona?",
     "dv_faq2_a": "Bitcoin sy Ethereum dia havaozina isaky ny 15 segondra. Ho an'ny volamena, volafotsy sy vola kripto hafa, ny pejy misokatra dia manamarina ny vidiny farany isaky ny 30 segondra. Ny vidiny hafa dia havaozina tsy tapaka rehefa misokatra ny tsenany ary indraindray mety tara. Tsy misy drafitra manome angona tick-by-tick na taona angona ambony indrindra azo antoka. Ny valiny tsirairay dia misy ny fotoana fanavaozana.",
     "dv_faq3_q": "Fananana inona avy no voafaoka?",
@@ -705,12 +705,12 @@
       "{site} — Firaketana vidiny 323 — fananana 157 miampy vola 166 manoloana ny dolara amerikana — amin'ny firenena 215 sy fiteny 97 (49 ao amin'ny radarprice.org ary 48 hafa ao amin'ny world.radarprice.org), miaraka amin'ny vidiny eo an-toerana voamarina sy API maimaim-poana.",
       "Ny vidiny dia avy amin'ny angona tsena ho an'ny daholobe. Ny pejy misokatra dia manamarina ny vidiny farany isaky ny 30 segondra amin'ny tsena haingana (volamena, volafotsy, angovo, vola kripto); ny vidiny hafa indraindray mety tara. Ny vidiny sasany dia havaozina avy amin'ny pejy ho an'ny daholobe na amin'ny tanana ary mampiseho ny datiny.",
       "Ny tombana antsinjarany eto an-toerana dia manampy hetra mahazatra, saram-panamboarana ary fanampin'ny mpivarotra amin'ny vidiny maneran-tany, miaraka amin'ny loharano sy ny daty aseho. Tombana izy ireo fa tsy vidiny ofisialy.",
-      "Manolotra kajy ho an'ny sandan'ny volamena, zakata, tombom-barotra ary refy koa izahay, mpamadika vola ary fampandrenesana vidiny."
+      "Manome koa kalkilatôra ho an'ny sandan'ny volamena, zakat, tombony ary vondrona, mpanova vola ary fampitandremana vidiny. Radar Price dia serivisy fampahalalana momba ny vidiny mahaleo tena: ny tanjony dia ny mampiseho ny vidiny maneran-tany amin'ny fiteninao sy ny volanao, miaraka amin'ny fikarohana eo an-toerana tany am-boalohany — izay tena aloan'ny mpivarotra, fikambanana ary loharano ofisialy any amin'ny firenena 198, navoaka miaraka amin'ny loharano sy daty. Mamoaka angona izahay, fa tsy vinavina ho zava-misy; ny fahadisoana voamarina notaterina tany amin'ny support@radarprice.org dia ahitsy, ary ny pejin'ny fomba fiasa dia manazava ny fomba famokarana ny isa tsirairay."
     ],
     "privacy": [
-      "Tsy mangataka kaonty na angona manokana izahay. Ny fiteninao, ny firenenao ary ny safidinao momba ny endrika ihany no tehirizinay ao amin'ny mpitety tranokalanao.",
-      "Ny doka, rehefa alefa, dia omen'ny Google AdSense, izay mety hampiasa cookies mba hanehoana doka mifanaraka aminao. Azonao atao ny mitantana izany ao amin'ny fikiranao doka Google.",
-      "Mety hangonina ny antontan'isa momba ny fitsidihana tsy mitonona anarana sy mitambatra mba hanatsarana ny tranokala.",
+      "Radar Price no manome ny Radar Price. Ny tranonkala dia tsy manana kaonty na fidirana. Raha mampiasa ny taratasy fifandraisana ianao, mametraka fampitandremana vidiny na mangataka fanalahidy API, dia tehirizinay ny antsipiriany omenao anay (toy ny adiresy mailakao) mba hampandehanana io endri-javatra io ihany. Ny safidinao momba ny fiteny, firenena ary lohahevitra dia tehirizina ao amin'ny navigateur-nao.",
+      "Ny dokam-barotra, rehefa alefa, dia omen'ny Google AdSense, izay mety mampiasa cookies hampisehoana dokam-barotra mifandraika. Azonao atao ny mitantana izany ao amin'ny fikirana dokam-barotra Google-nao. Ireo mpivarotra antoko fahatelo, anisan'izany Google, dia mampiasa cookies hanomezana dokam-barotra mifototra amin'ny fitsidihanao teo aloha ity tranonkala ity na tranonkala hafa, ary ny cookies dokam-barotra Google dia mamela dokam-barotra manokana. Ny fanomezana dokam-barotra dia mety manangona ny adiresy IP-nao, ny karazana fitaovana sy navigateur ary ny URL-n'ny pejy, ary mety mampiasa web beacons na pixels. Azonao atao ny miala amin'ny dokam-barotra manokana ao amin'ny Google Ads Settings (adssettings.google.com) na ao amin'ny aboutads.info. Ity politika ity dia tantanin'ny Radar Price, nohavaozina farany 11 December 2026; fifandraisana support@radarprice.org.",
+      "Manisa ny fitsidihana amin'ny alalan'ny mpanisantsika voalohany izahay. Ho an'ny fijerena pejy tsirairay dia tehirizinay fotsiny ny lalan'ny pejy, ny anaran'ny tranonkala nanondro, ny firenena, ny karazana fitaovana ary ny fiteny. Ity mpanisa ity dia tsy mitahiry adiresy IP, cookies na izay rehetra mamantatra anao mihitsy, ary ireo antontan'isa ireo dia ampiasaina amin'ny fitambarany ihany hanatsarana ny tranonkala.",
       "Mampiasa Google Analytics izahay mba hahatakarana, amin'ny ankapobeny, ny fomba ampiasan'ny mpitsidika ny tranokala. Manangona angona momba ny fampiasana ny Google Analytics, toy ny pejy notsidihina, ny toerana eo ho eo, ary ny karazana fitaovana sy mpitety tranokala, ary mametraka cookies ho amin'izany araka ny politikam-piainana manokan'ny Google. Any amin'ny Faritra Ara-toekarena Eoropeana, ny Fanjakana Mitambatra ary Soisa, ny fitahirizana ho an'ny fanadihadiana sy ny doka dia tsy alefa mialoha. Tsy mampiasa izany angona izany mihitsy izahay mba hamantarana mpitsidika tsirairay, ary azonao atao ny misafidy tsy handray anjara amin'ny fotoana rehetra amin'ny alalan'ny fanampiny mpitety tranokala fijanonana Google Analytics.",
       "Ny hafatra fifandraisana dia mirakitra ihany koa ny adiresin'ny tambajotra nandefasana azy, mba hahafahanay mamaly sy misakana ny fanararaotana. Azonao atao ny mangataka aminay hamafa ny angonao amin'ny fotoana rehetra — jereo ny pejy famafana angona."
     ],
@@ -719,8 +719,8 @@
       "Raha mahita vidiny diso ianao, lazao anay ny fananana, ny firenena ary ny toerana nahitanao ny sanda marina."
     ],
     "terms": [
-      "Amin'ny fampiasana ny {site} dia manaiky ireto fepetra ireto ianao. Omena ho fampahalalana ankapobeny ny tranokala.",
-      "Ny vidiny, ny grafika ary ny tombana dia tombana ihany, mety ho taraiky na diso, ary tsy tokony ho fototra tokana amin'ny varotra na fividianana.",
+      "Amin'ny fampiasana {site} dia manaiky ireto fepetra ireto ianao. Ny tranonkala dia omena ho an'ny fampahalalana ankapobeny. Fanavaozana farany: 11 December 2026. Ny pejy dia mety mitondra dokam-barotra misy marika sy rohy mpiara-miombon'antoka (affiliate) nambara; ny fividianana amin'ny alalan'ny rohy affiliate dia mety hahazoanay komisiona tsy misy vidiny fanampiny ho anao, ary ny dokam-barotra dia tsy manova velively ny vidiny na ny tombana aseho.",
+      "Ny vidiny, tabilao ary tombana dia famantarana, mety ho tara na diso, ary tsy tokony ampiasaina ho fototra tokana ho an'ny varotra na fividianana. Hamarino foana amin'ny mpivarotra ny vidiny farany alohan'ny varotra na fividianana.",
       "Tsy azonao atao ny mandika ny angona amin'ny ampahany betsaka na mivarotra azy indray. Ho an'ny fidirana mandeha ho azy dia ampiasao ny API maimaim-poananay ary lazao ny loharanon'ny tranokala.",
       "Azonay atao ny manova na mampiato ny ampahany rehetra amin'ny serivisy amin'ny fotoana rehetra ary tsy tompon'andraikitra amin'ny fatiantoka avy amin'ny fampiasana azy izahay.",
       "Ny serivisy dia omen'ny Radar Price.",
@@ -733,7 +733,7 @@
     ],
     "cookies": [
       "Ny fitahirizana ao amin'ny mpitety tranokala ilaina mba hahatsiarovana ny fiteninao, ny firenenao ary ny endrikao ihany no ampiasainay.",
-      "Ny doka, rehefa alefa, dia omen'ny Google AdSense, izay mety hametraka cookies mba hanehoana doka mifanaraka aminao. Azonao atao ny mitantana izany ao amin'ny fikiranao doka Google.",
+      "Ny dokam-barotra, rehefa alefa, dia omen'ny Google AdSense, izay mety mametraka cookies hampisehoana dokam-barotra mifandraika. Azonao atao ny mitantana izany ao amin'ny fikirana dokam-barotra Google-nao. Ireo mpivarotra antoko fahatelo, anisan'izany Google, dia mampiasa cookies hanomezana dokam-barotra manokana mifototra amin'ny fitsidihanao teo aloha; azonao atao ny miala ao amin'ny Google Ads Settings (adssettings.google.com) na ao amin'ny aboutads.info.",
       "Ny mpitsidika any amin'ny faritra mitaky fanekena dia hanontaniana alohan'ny hampiasana ny cookies ho an'ny doka.",
       "Cookies ho an'ny fanadihadiana: mametraka cookies ny Google Analytics (toy ny _ga) mba hanisana ny fitsidihana sy handrefesana ny fomba ampiasana ny tranokala amin'ny ankapobeny. Any amin'ny Faritra Ara-toekarena Eoropeana, ny Fanjakana Mitambatra ary Soisa, dia mijanona ho tsy alefa ireo cookies ireo raha tsy misy fanekena."
     ],

@@ -170,7 +170,7 @@
     "est_median_used": "Globalna osnova procjene: medijan popusta za rabljeno zlato {p} %.",
     "est_size_note": "Veličine bez istražene premije (pola unce, tola) prikazuju samo vrijednost taljenja.",
     "rates_title": "Tečajevi u odnosu na {cur}",
-    "rates_sub": "Srednji tečajevi — ponekad mogu kasniti",
+    "rates_sub": "Referentni tečajevi (sredina kupnje i prodaje) — ponekad mogu kasniti",
     "rates_desc": "Tečajevi glavnih svjetskih valuta uživo u odnosu na {cur}, uz pretvarač valuta.",
     "curr_title": "Tečajevi uživo — svih 166 valuta u odnosu na američki dolar",
     "curr_desc": "Tečajevi svih 166 valuta uživo u odnosu na američki dolar, uz pretvarač valuta.",
@@ -422,7 +422,7 @@
     "dv_ep_symbols": "Svaki simbol i podatak o tome pokriva li ga vaš ključ",
     "dv_ep_usage": "Vaš plan, opseg i današnja potrošnja",
     "dv_everything": "Sve",
-    "dv_faq1_a": "Da. Free plan pokriva svaku imovinu koju pratimo — uključujući rijetke robe koje većina API-ja za cijene uopće ne nudi — sa 10,500 zahtjeva mjesečno. Besplatni ključevi odobravaju se ručno, obično u roku od jednog dana, i molimo vas da navedete stranicu kao izvor.",
+    "dv_faq1_a": "Da. Plan Free pokriva svaku imovinu koju pratimo — uključujući robe dugog repa koje većina API-ja za cijene uopće nema — s 10,500 kredita mjesečno (1,050 kredita/dan, dnevno ograničenje, 110 kredita/minutu, 100 MB/mjesec širine pojasa poštene upotrebe). Poziv jedne cijene košta 1 kredit, tečajevi 2, grafikon 10 i potpuni pregled 25. Besplatni ključevi odobravaju se ručno, obično unutar dana, i molimo da navedete stranicu.",
     "dv_faq1_q": "Je li API za cijene doista besplatan?",
     "dv_faq2_a": "Bitcoin i Ethereum ažuriraju se svakih 15 sekundi. Za zlato, srebro i druge kriptovalute otvorene stranice provjeravaju najnoviju cijenu svakih 30 sekundi. Druge cijene redovito se ažuriraju dok su njihova tržišta otvorena i ponekad mogu kasniti. Nijedan plan ne nudi podatke tick po tick ni zajamčenu maksimalnu starost podataka. Svaki odgovor sadrži vrijeme ažuriranja.",
     "dv_faq2_q": "Koliko su podaci svježi?",
@@ -438,7 +438,7 @@
     "dv_free_approval": "(besplatno, potrebno odobrenje)",
     "dv_free_word": "Free",
     "dv_getkey": "Zatražite ključ",
-    "dv_headers_note": "Zaglavlja u svakom odgovoru: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Ako prijeđete ograničenje, dobit ćete HTTP 429. Molimo vas da predmemorirate odgovore i navedete ovu stranicu kao izvor.",
+    "dv_headers_note": "Zaglavlja na svakom odgovoru: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Iznad ograničenja dobivate HTTP 429. Molimo predmemorirajte odgovore i navedite stranicu.",
     "dv_intro": "Koristite naše cijene u svojoj aplikaciji, proračunskoj tablici, botu ili na web stranici. JSON preko HTTPS-a, 5 godina dnevne povijesti, 166 valuta. Zatražite besplatan ključ u nastavku; plaćeni planovi podižu ograničenja, a Pro, Business i Local otključavaju sve kategorije — uključujući cijene industrijskih metala, poljoprivrednih proizvoda, dionica i indeksa koje većina API-ja ne prodaje. 323 zapisa o cijenama — 157 imovina plus 166 valuta prema američkom dolaru — u 215 zemalja i na 97 jezika (49 na radarprice.org i još 48 na world.radarprice.org), s provjerenim lokalnim cijenama i besplatnim API-jem.",
     "dv_k_agri": "poljoprivreda",
     "dv_k_crypto": "kriptovalute",
@@ -459,7 +459,7 @@
     "dv_plan": "Plan",
     "dv_plan_label": "Plan",
     "dv_plans": "Planovi",
-    "dv_plans_note": "Cijene su u USD mjesečno i mogu se promijeniti. Besplatni ključevi zahtijevaju odobrenje; plaćeni ključevi aktiviraju se automatski nakon potvrde uplate. Za Enterprise ili veća ograničenja: Credits: price=1, rates=2, chart=10, overview=25; daily = burst cap.",
+    "dv_plans_note": "Cijene su u USD mjesečno i mogu se promijeniti. Ograničenja su krediti, ne sirovi zahtjevi: jedna cijena košta 1 kredit, tečajevi 2, grafikon/povijest 10, potpuni pregled 25, simboli 5 i lokalni skup podataka 10. Dnevni broj je dnevno ograničenje; mjesečna gornja granica je trajno ograničenje. Širina pojasa je gornja granica poštene upotrebe na stvarno poslane bajtove odgovora (odgovori su gzip-komprimirani). Besplatni ključevi trebaju odobrenje; plaćeni ključevi aktiviraju se automatski nakon potvrde plaćanja. Plaćeni ključevi odobreni prije stupanja na snagu ljestvice kredita zadržavaju prethodno brojanje do prvog obnavljanja — nitko se ne spušta niže. Nijedan plan sam po sebi ne daje prava komercijalne upotrebe ni daljnje distribucije. Za poduzetnička ili viša ograničenja:",
     "dv_app_note": "Plaćeni planovi ne prodaju se u aplikaciji. Da biste se pretplatili ili obnovili pretplatu, otvorite stranicu za razvojne programere na našoj web stranici — vaš plan i API ključ tamo su potpuno isti.",
     "dv_app_btn": "Otvorite web stranicu",
     "dv_price": "Cijena",
@@ -705,11 +705,11 @@
       "{site} — 323 zapisa o cijenama — 157 imovina plus 166 valuta prema američkom dolaru — u 215 zemalja i na 97 jezika (49 na radarprice.org i još 48 na world.radarprice.org), s provjerenim lokalnim cijenama i besplatnim API-jem.",
       "Cijene dolaze iz javnih tržišnih podataka. Otvorene stranice provjeravaju najnoviju cijenu svakih 30 sekundi na brzim tržištima (zlato, srebro, energija, kriptovalute); druge cijene ponekad mogu kasniti. Neke cijene ažuriraju se s javnih stranica ili ručno i pokazuju svoj datum.",
       "Procjene lokalnih maloprodajnih cijena dodaju svjetskoj cijeni uobičajene poreze, naknade za izradu i premije trgovaca, uz prikaz izvora i datuma. To su procjene, a ne ponude.",
-      "Nudimo i kalkulatore za vrijednost zlata, zekat, dobit i jedinice, pretvarač valuta te obavijesti o cijenama."
+      "Nudimo i kalkulatore vrijednosti zlata, zekata, dobiti i jedinica, pretvarač valuta i upozorenja o cijenama. Radar Price je neovisna usluga informacija o cijenama: svrha joj je prikazati globalne cijene na vašem jeziku i u vašoj valuti, zajedno s izvornim lokalnim istraživanjem — što trgovci, udruge i službeni izvori u 198 zemalja stvarno naplaćuju, objavljeno s izvorom i datumom. Objavljujemo podatke, ne predviđanja kao činjenice; potvrđene pogreške prijavljene na support@radarprice.org ispravljaju se, a stranica metodologije objašnjava kako nastaje svaki broj."
     ],
     "privacy": [
       "Uslugu Radar Price pruža Radar Price. Stranica nema račune ni prijave. Ako koristite obrazac za kontakt, postavite upozorenje o cijeni ili zatražite API ključ, podatke koje nam date (kao što je vaša adresa e-pošte) pohranjujemo samo radi rada te značajke. Vaš odabir jezika, države i teme pohranjen je u vašem pregledniku.",
-      "Oglasi, kada su uključeni, prikazuju se putem Google AdSense-a, koji može koristiti kolačiće za prikaz relevantnih oglasa. Ovim možete upravljati u postavkama Google oglasa.",
+      "Oglase, kada su omogućeni, poslužuje Google AdSense, koji može koristiti kolačiće za prikaz relevantnih oglasa. To možete upravljati u postavkama Google oglasa. Dobavljači trećih strana, uključujući Google, koriste kolačiće za posluživanje oglasa na temelju vaših prethodnih posjeta ovoj ili drugim stranicama, a Googleovi oglašivački kolačići omogućuju personalizirane oglase. Posluživanje oglasa može prikupljati vašu IP adresu, vrstu uređaja i preglednika i URL stranice te može koristiti web svjetionike ili piksele. Personalizirano oglašavanje možete isključiti u Google Ads Settings (adssettings.google.com) ili na aboutads.info. Ovom politikom upravlja Radar Price, zadnje ažuriranje 11. prosinca 2026.; kontakt support@radarprice.org.",
       "Posjete brojimo vlastitim brojačem. Pri svakom pregledu stranice pohranjujemo samo putanju stranice, naziv stranice s koje dolazite, državu, vrstu uređaja i jezik. Ovaj brojač nikada ne pohranjuje IP adrese, kolačiće ni bilo što što vas identificira, a statistika se koristi samo zbirno za poboljšanje stranice.",
       "Koristimo Google Analytics kako bismo u zbirnom obliku razumjeli kako posjetitelji koriste stranicu. Google Analytics prikuplja podatke o korištenju, kao što su posjećene stranice, približna lokacija te vrsta uređaja i preglednika, i za tu svrhu postavlja kolačiće, u skladu s vlastitim pravilima privatnosti tvrtke Google. U Europskom gospodarskom prostoru, Ujedinjenom Kraljevstvu i Švicarskoj pohrana za analitiku i oglašavanje onemogućena je prema zadanim postavkama. Ove podatke nikada ne koristimo za identifikaciju pojedinačnih posjetitelja, a u bilo kojem trenutku možete ih isključiti pomoću dodatka za preglednik za onemogućavanje Google Analyticsa.",
       "Poruke poslane putem obrasca za kontakt bilježe i mrežnu adresu s koje su poslane, kako bismo mogli odgovoriti i spriječiti zlouporabu. U bilo kojem trenutku možete zatražiti brisanje svojih podataka — pogledajte stranicu za brisanje podataka."
@@ -719,8 +719,8 @@
       "Ako vidite pogrešnu cijenu, javite nam imovinu, državu i gdje ste vidjeli ispravnu vrijednost."
     ],
     "terms": [
-      "Korištenjem {site} prihvaćate ove uvjete. Stranica se pruža radi općih informacija.",
-      "Cijene, grafikoni i procjene su orijentacijski, mogu kasniti ili biti netočni te se ne smiju koristiti kao jedina osnova za trgovanje ili kupnju.",
+      "Korištenjem {site} pristajete na ove uvjete. Stranica se pruža za opće informacije. Zadnje ažuriranje: 11. prosinca 2026. Stranice mogu sadržavati označeno oglašavanje i otkrivene partnerske (affiliate) poveznice; kupnja putem affiliate poveznice može nam donijeti proviziju bez dodatnog troška za vas, a oglašavanje nikada ne mijenja prikazane cijene ni procjene.",
+      "Cijene, grafikoni i procjene su indikativni, mogu kasniti ili biti pogrešni i ne smiju se koristiti kao jedina osnova za trgovinu ili kupnju. Uvijek potvrdite konačnu cijenu s prodavateljem prije trgovanja ili kupnje.",
       "Podatke ne smijete kopirati u većem opsegu niti ih preprodavati. Za automatizirani pristup koristite naš besplatni API i navedite izvor stranice.",
       "Možemo u bilo kojem trenutku promijeniti ili obustaviti bilo koji dio usluge te ne odgovaramo za gubitke nastale njezinim korištenjem.",
       "Uslugu pruža Radar Price.",
@@ -733,7 +733,7 @@
     ],
     "cookies": [
       "Koristimo samo pohranu preglednika potrebnu za pamćenje jezika, države i teme.",
-      "Oglasi, kada su uključeni, prikazuju se putem Google AdSense-a, koji može postavljati kolačiće radi prikaza relevantnih oglasa. Ovim možete upravljati u postavkama Google oglasa.",
+      "Oglase, kada su omogućeni, poslužuje Google AdSense, koji može postaviti kolačiće za prikaz relevantnih oglasa. To možete upravljati u postavkama Google oglasa. Dobavljači trećih strana, uključujući Google, koriste kolačiće za posluživanje personaliziranih oglasa na temelju vaših prethodnih posjeta; možete se isključiti u Google Ads Settings (adssettings.google.com) ili na aboutads.info.",
       "Posjetiteljima u regijama koje zahtijevaju privolu prije korištenja oglasnih kolačića bit će postavljeno pitanje.",
       "Analitički kolačići: Google Analytics postavlja kolačiće (kao što je _ga) za brojenje posjeta i mjerenje načina na koji se stranica koristi u zbirnom obliku. U Europskom gospodarskom prostoru, Ujedinjenom Kraljevstvu i Švicarskoj ti kolačići prema zadanim postavkama ostaju onemogućeni."
     ],
