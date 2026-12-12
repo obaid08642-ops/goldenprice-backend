@@ -60,9 +60,15 @@ need("styles/global.css", [".homeintro:has(>#brief)",".pairintro{grid-template-c
   '.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]),>.adrail .adslot[data-ad-filled="1"]){grid-template-columns:minmax(0,860px) 336px',
   '.adrail .adslot[data-ad-slot-name="rail4"]',
   "grid-column:1/-1",
-  "@media(max-width:380px)","@media(max-width:329px)",
+  "@media(max-width:509px)",
+  '.adslot[data-ad-slot-name="rail"]:not([data-ad-filled="1"]){display:none}',"@media(max-width:329px)",
   ".withrail table:not(.twide){width:100%}"]);
 if (read("styles/global.css").includes(".withrail:has(>.adrail .adslot){")) { console.error("EMPTY RAIL TRACK reserved when all rail units collapse"); fail++; }
+// Positions re-audit (2026-12-12): the loader prunes adjacent stacked
+// slots and never assigns the desktop rail below 1024px, so the
+// single-column flow cannot end in a filled ad stack.
+need("lib/ads.ts", ["function prune(els)", "function adjacent(a,b)",
+  '(n==="rail"||n==="rail3"||n==="rail4"||n==="rail5")&&window.innerWidth<1024', '"(max-width:509px)"'], 99);
 // Owner 2026-12-12: rail ad must stay in-flow, never sticky/fixed.
 if (/\.adrail\{[^}]*position:(sticky|fixed)/.test(read("styles/global.css"))) { console.error("STICKY RAIL adrail must be static in-flow"); fail++; }
 if (fail) { console.error(`check-space-layout: ${fail} failure(s)`); process.exit(1); }
