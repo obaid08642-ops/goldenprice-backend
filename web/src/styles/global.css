@@ -554,7 +554,11 @@ html.rp-app #rp-splash{position:fixed;inset:0;z-index:2000;background:linear-gra
    --adw (inline from lib/ads.ts) is the picked banner width + 2px of
    border, so the loader measures exactly the size it will inject.
    No --adw (AdSense responsive, native bottom) = full column width. */
-.adslot{position:relative;width:min(100%,var(--adw,100%));margin:14px auto;text-align:center;min-height:calc(var(--adh,90px) + 37px);overflow:hidden;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--acc);border-radius:var(--r);padding:26px 0 10px;box-sizing:border-box}
+/* Frame chrome only once a creative actually filled (data-ad-filled,
+   set by the loader): a slow/no-fill slot keeps its reserved height
+   for CLS but no longer reads as a blank white labelled box. */
+.adslot{position:relative;width:min(100%,var(--adw,100%));margin:14px auto;text-align:center;min-height:calc(var(--adh,90px) + 37px);overflow:hidden;background:transparent;border:1px solid transparent;border-top:3px solid transparent;border-radius:var(--r);padding:26px 0 10px;box-sizing:border-box}
+.adslot[data-ad-filled="1"]{background:var(--card);border-color:var(--line);border-top-color:var(--acc)}
 .adslot[data-ad-empty="1"]{display:none}
 .adslot .adlabel{position:absolute;top:6px;inset-inline-start:12px;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 .adslot ins{display:block;max-width:100%;margin-inline:auto}
