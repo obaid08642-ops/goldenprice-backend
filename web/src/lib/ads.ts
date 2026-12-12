@@ -370,3 +370,59 @@ export const pickNetwork = (
   }
   return candidates[candidates.length - 1].name;
 };
+
+// ---------------------------------------------------------------------------
+// HilltopAds TRIAL formats (owner approval 2026-12-12) — config only,
+// awaiting owner zone codes. Nothing renders today: every code field is
+// empty and every kill switch is off. Owner approved a trial of three
+// formats he judged small/non-fullscreen, with removal if annoying:
+//   1. inPagePush — small notification-style card.
+//   2. videoSlider — small corner rectangle, bottom corner only.
+//   3. vast — video ad INSIDE our own daily-video player frame only,
+//      never outside it, never fullscreen.
+// Each format has its OWN kill switch + frequency caps enforced by the
+// loader below (per-page + per-day + cooldown, localStorage counters),
+// so a trial can be stopped per format without touching the others.
+// Pop-under and banner zones that bundle pops stay banned (check-ads).
+// When codes arrive: paste each zone's https script URL, set that
+// format's enabled=true, add its host to CSP in web/public/_headers,
+// deploy, monitor daily; any pop/sexual/annoying creative = flip that
+// format (or HILLTOP_TRIAL_ENABLED) to false at once.
+export const HILLTOP_TRIAL_ENABLED = false;
+
+export interface HilltopTrialFormat {
+  /** Per-format kill switch. */
+  enabled: boolean;
+  /** Owner-supplied zone script URL (https only). Empty = unconfigured. */
+  codeUrl: string;
+  maxPerPage: number;
+  maxPerDay: number;
+  /** Minimum minutes between two shows for one visitor. */
+  cooldownMin: number;
+  /** Delay after page load before first show (seconds). */
+  delaySec: number;
+}
+
+export const HILLTOP_TRIAL: Record<
+  "inPagePush" | "videoSlider" | "vast",
+  HilltopTrialFormat
+> = {
+  inPagePush: { enabled: false, codeUrl: "", maxPerPage: 1, maxPerDay: 3, cooldownMin: 240, delaySec: 20 },
+  videoSlider: { enabled: false, codeUrl: "", maxPerPage: 1, maxPerDay: 3, cooldownMin: 240, delaySec: 15 },
+  // VAST: at most once per visitor per day, only when the visitor
+  // presses play on our daily video (loader checks the player frame).
+  vast: { enabled: false, codeUrl: "", maxPerPage: 1, maxPerDay: 1, cooldownMin: 1440, delaySec: 0 },
+};
+
+export type HilltopTrialName = keyof typeof HILLTOP_TRIAL;
+
+/** Trial loader: enforces caps before injecting a zone script.
+    VAST additionally requires our video player element on the page and
+    injects inside its frame only. Never in the Capacitor app shell. */
+export const hilltopTrialHtml = (name: HilltopTrialName): string => {
+  const f = HILLTOP_TRIAL[name];
+  if (!HILLTOP_TRIAL_ENABLED || !f.enabled || !f.codeUrl.startsWith("https://"))
+    return "";
+  const cfg = JSON.stringify({ n: name, u: f.codeUrl, p: f.maxPerPage, d: f.maxPerDay, c: f.cooldownMin, s: f.delaySec });
+  return `<script>(function(){if(window.Capacitor)return;var c=${cfg};var k="rp-ht-"+c.n;try{var st=JSON.parse(localStorage.getItem(k)||"{}");var today=new Date().toISOString().slice(0,10);if(st.day!==today)st={day:today,count:0,last:0};if(st.count>=c.d)return;if(Date.now()-st.last<c.c*60000)return;window.__rpHt=window.__rpHt||{};if((window.__rpHt[c.n]||0)>=c.p)return;function go(){if(c.n==="vast"){var v=document.querySelector("video");if(!v)return;var host=v.parentElement;if(!host)return;var s=document.createElement("script");s.async=true;s.src=c.u;host.appendChild(s)}else{var s2=document.createElement("script");s2.async=true;s2.src=c.u;document.body.appendChild(s2)}window.__rpHt[c.n]=(window.__rpHt[c.n]||0)+1;st.count++;st.last=Date.now();localStorage.setItem(k,JSON.stringify(st))}if(c.n==="vast"){var v2=document.querySelector("video");if(v2)v2.addEventListener("play",go,{once:true})}else setTimeout(go,c.s*1000)}catch(e){}})();</script>`;
+};

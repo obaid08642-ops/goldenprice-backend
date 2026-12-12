@@ -179,5 +179,19 @@ for (const [file, cap] of TEMPLATES) {
       bad(`unknown slot "${u}" in ${file}`);
 }
 
+
+// HilltopAds trial contract (owner 2026-12-12): three formats, each with
+// its own kill switch + caps, all OFF and unconfigured until owner codes
+// arrive; VAST only inside our video player; https code URLs only.
+for (const marker of ["HILLTOP_TRIAL_ENABLED = false", "inPagePush:", "videoSlider:", "vast:",
+  "maxPerPage", "maxPerDay", "cooldownMin", 'startsWith("https://")', "window.Capacitor"])
+  if (!ads.includes(marker)) bad(`hilltop trial lost ${marker}`);
+const trial = ads.slice(ads.indexOf("export const HILLTOP_TRIAL:"));
+for (const m of trial.matchAll(/\{ enabled: (\w+), codeUrl: "([^"]*)"/g))
+  if (m[1] !== "false" || m[2] !== "")
+    bad("hilltop trial format enabled/configured without owner codes in this PR");
+if (!trial.includes('querySelector("video")'))
+  bad("hilltop VAST must stay inside our video player frame");
+
 if (fail) { console.error(`check-ads: ${fail} failure(s)`); process.exit(1); }
 console.log("check-ads OK");
