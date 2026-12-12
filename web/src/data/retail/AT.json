@@ -1,7 +1,7 @@
 {
  "country": "AT",
  "tier": 2,
- "verifiedAt": "2026-12-10",
+ "verifiedAt": "2026-12-12",
  "confidence": "low",
  "defaultKarat": 18,
  "gold": {
@@ -27,11 +27,16 @@
   "vatBullionPct": 20,
   "importDutyPct": null,
   "makingPct": null,
-  "barPremiumPct": {},
+  "barPremiumPct": {
+   "100g": 64.78,
+   "250g": 45.88,
+   "500g": 36.06,
+   "1000g": 34.15
+  },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "Wave2 2026-12-10 two samples ~70min apart, median premium vs spot x FX per size; research confidence: medium (Alpengold full ladder both samples + Gold & Co 50g corroboration). Cash discounts declared in research, not deducted. Low confidence coded pending verbatim-quote capture.",
+ "notes": "Wave9 silver 2026-12-12 samples 10:14 and 11:27 UTC (~73min): median cheapest-bar premium vs spot EUR40.63/oz, avg of samples; philoro/Alpengold/Oegussa (+20% VAT on ex-VAT list)/Gold & Co (100g). Coin bars excluded. Gold ladder unchanged wave2; low confidence pending quotes on older sources.",
  "sources": [
   {
    "name": "philoro price list (Goldbarren)",
@@ -60,6 +65,30 @@
    "name": "Gold & Co",
    "url": "https://www.goldundco.at/en/shop/goldbarren-muenze-oesterreich-50-gramm/",
    "what": "Wave2 2026-12-10 licensed-seller bar ladder, two samples ~70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis)."
+  },
+  {
+   "name": "philoro silver price list",
+   "url": "https://philoro.at/en/pricelist/all",
+   "what": "Wave9 silver ladder read 2026-12-12 sample1 10:14 UTC and sample2 11:27 UTC (~73 min apart); cheapest ordinary bar per size, median premium vs spot, averaged across samples. EUR customer ask (higher Buying price column); spot EUR40.63/oz.",
+   "quote": "Silver bar 100 g various manufacturers | 100.00 g | 110,05 € | 241,87 €; Silver bar 250 g various manufacturers | 250.00 g | 304,92 € | 491,29 €; Silver bar 500 g various manufacturers | 500.00 g | 597,82 € | 861,75 €; Silver cast bar 1000 g various manufacturers | 1000.00 g | 1.230,50 € | 1.739,32 €"
+  },
+  {
+   "name": "Alpengold silver",
+   "url": "https://www.alpen-gold.at/Silber/",
+   "what": "Wave9 silver ladder read 2026-12-12 sample1 10:14 UTC and sample2 11:27 UTC (~73 min apart); cheapest ordinary bar per size, median premium vs spot, averaged across samples. EUR asks sample1/sample2; page spot quote included.",
+   "quote": "Aktueller Silberpreis pro Unze 40,63 €; sample1: 100g 189,73 €, 250g 456,53 €, 500g 888,67 €, 1000g 1.752,42 €; sample2: 100g 189,74 €, 250g 456,57 €, 500g 888,75 €, 1000g 1.752,59 €"
+  },
+  {
+   "name": "Oegussa daily rates",
+   "url": "https://www.oegussa.at/tageskurse.html",
+   "what": "Wave9 silver ladder read 2026-12-12 sample1 10:14 UTC and sample2 11:27 UTC (~73 min apart); cheapest ordinary bar per size, median premium vs spot, averaged across samples. Published ex-VAT EUR asks converted x1.20 for 20% VAT before premium calc; identical both samples.",
+   "quote": "ÖGUSSA-Feinsilberbarren / Verkaufspreise exkl. 20 % MwSt.; 100 g 174,01 €; 250 g 397,02 €; 500 g 766,05 €; 1000 g 1.500,10 €"
+  },
+  {
+   "name": "Gold & Co silver bar 100g",
+   "url": "https://www.goldundco.at/en/shop/argor-heraeus-silberbarren-100g/",
+   "what": "Wave9 silver ladder read 2026-12-12 sample1 10:14 UTC and sample2 11:27 UTC (~73 min apart); cheapest ordinary bar per size, median premium vs spot, averaged across samples. EUR 100g ask only, identical both samples.",
+   "quote": "Argor Heraeus Silberbarren 100g 221,70 EUR"
   }
  ]
 }
