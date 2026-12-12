@@ -170,7 +170,7 @@
     "est_median_used": "Globaali arvioperuste: käytetyn kullan alennuksen mediaani {p} %.",
     "est_size_note": "Koot, joilla ei ole tutkittua preemiota (puoli unssia, tola), näyttävät vain sulatusarvon.",
     "rates_title": "Valuuttakurssit suhteessa valuuttaan {cur}",
-    "rates_sub": "Keskikurssit — voivat joskus viivästyä",
+    "rates_sub": "Viitekurssit (oston ja myynnin keskipiste) — voivat ajoittain olla viivästyneitä",
     "rates_desc": "Maailman tärkeimpien valuuttojen reaaliaikaiset kurssit suhteessa valuuttaan {cur} sekä valuuttamuuntaja.",
     "curr_title": "Reaaliaikaiset valuuttakurssit — kaikki 166 valuuttaa suhteessa Yhdysvaltain dollariin",
     "curr_desc": "Kaikkien 166 valuutan reaaliaikaiset kurssit suhteessa Yhdysvaltain dollariin sekä valuuttamuuntaja.",
@@ -422,7 +422,7 @@
     "dv_ep_symbols": "Jokainen symboli ja kattaako avaimesi sen",
     "dv_ep_usage": "Tilauksesi, laajuutesi ja tämän päivän käyttö",
     "dv_everything": "Kaikki",
-    "dv_faq1_a": "Kyllä. Free-tilaus kattaa jokaisen seuraamamme omaisuuserän – mukaan lukien erikoishyödykkeet, joita useimmilla hinta-API:illa ei ole lainkaan – 10,500 pyynnöllä kuukaudessa. Ilmaiset avaimet hyväksytään manuaalisesti, yleensä päivän kuluessa, ja pyydämme sinua mainitsemaan sivuston lähteenä.",
+    "dv_faq1_a": "Kyllä. Free-suunnitelma kattaa jokaisen seuraamamme omaisuuserän — mukaan lukien pitkän hännän hyödykkeet, joita useimmilla hinta-API:illa ei ole lainkaan — 10,500 credits kuukaudessa (1,050 credits/päivä, päiväraja, 110 credits/minuutti, 100 MB/kuukausi kohtuullisen käytön kaistanleveyttä). Yksittäisen hinnan kutsu maksaa 1 credit, kurssit 2, kaavio 10 ja täysi yleiskatsaus 25. Ilmaiset avaimet hyväksytään manuaalisesti, yleensä päivän sisällä, ja pyydämme mainitsemaan sivuston.",
     "dv_faq1_q": "Onko hinta-API todella ilmainen?",
     "dv_faq2_a": "Bitcoin ja Ethereum päivittyvät 15 sekunnin välein. Kullan, hopean ja muiden kryptovaluuttojen osalta avoimet sivut tarkistavat uusimman hinnan 30 sekunnin välein. Muut hinnat päivittyvät säännöllisesti markkinoiden ollessa auki ja voivat joskus viivästyä. Mikään paketti ei tarjoa tick-kohtaista dataa tai taattua datan enimmäisikää. Jokainen vastaus sisältää päivitysajan.",
     "dv_faq2_q": "Kuinka tuoreita tiedot ovat?",
@@ -438,7 +438,7 @@
     "dv_free_approval": "(ilmainen, vaatii hyväksynnän)",
     "dv_free_word": "Ilmainen",
     "dv_getkey": "Hanki avain",
-    "dv_headers_note": "Otsikot jokaisessa vastauksessa: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Rajan ylityksestä saat HTTP 429. Tallenna vastaukset välimuistiin ja mainitse sivusto lähteenä.",
+    "dv_headers_note": "Otsakkeet jokaisessa vastauksessa: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Rajan yli saat HTTP 429. Välimuistita vastaukset ja mainitse sivusto.",
     "dv_intro": "Käytä hintojamme sovelluksessasi, laskentataulukossasi, botissasi tai verkkosivustollasi. JSON HTTPS-yhteydellä, 5 vuoden päivittäinen historia, 166 valuuttaa. Pyydä ilmainen avain alta; maksulliset tilaukset nostavat rajoja, ja Pro, Business ja Local avaavat kaikki kategoriat – mukaan lukien teollisuuden, maatalouden, osakkeiden ja indeksien hinnat, joita useimmat API:t eivät myy. 323 hintatietuetta — 157 omaisuuserää ja 166 valuuttaa Yhdysvaltain dollaria vastaan — 215 maassa ja 97 kielellä (49 radarprice.org-sivustolla ja 48 lisää world.radarprice.org-sivustolla), vahvistetuilla paikallisilla hinnoilla ja ilmaisella API:lla.",
     "dv_k_agri": "maatalous",
     "dv_k_crypto": "kryptovaluutat",
@@ -459,7 +459,7 @@
     "dv_plan": "Tilaus",
     "dv_plan_label": "Tilaus",
     "dv_plans": "Tilaukset",
-    "dv_plans_note": "Hinnat ovat USD kuukaudessa ja voivat muuttua. Ilmaiset avaimet vaativat hyväksynnän; maksulliset avaimet aktivoituvat automaattisesti, kun maksu on vahvistettu. Enterprise tai korkeammat rajat: Credits: price=1, rates=2, chart=10, overview=25; daily = burst cap.",
+    "dv_plans_note": "Hinnat ovat USD kuukaudessa ja voivat muuttua. Rajat ovat credits, eivät raakoja pyyntöjä: yksittäinen hinta maksaa 1 credit, kurssit 2, kaavio/historia 10, täysi yleiskatsaus 25, symbolit 5 ja paikallinen aineisto 10. Päivittäinen luku on päiväraja; kuukausikatto on kestävä raja. Kaistanleveys on kohtuullisen käytön katto todella lähetetyille vastaustavuille (vastaukset on gzip-pakattu). Ilmaiset avaimet vaativat hyväksynnän; maksulliset avaimet aktivoituvat automaattisesti maksun vahvistuksen jälkeen. Ennen credit-portaikon voimaantuloa hyväksytyt maksulliset avaimet säilyttävät aiemman laskentansa ensimmäiseen uusimiseensa asti — ketään ei alenneta. Mikään suunnitelma ei yksin anna kaupallisen käytön tai uudelleenjakelun oikeuksia. Yritys- tai korkeammille rajoille:",
     "dv_app_note": "Maksullisia tilauksia ei myydä sovelluksen sisällä. Jos haluat tilata tai uusia tilauksen, avaa kehittäjäsivu verkkosivustollamme – tilauksesi ja API-avaimesi ovat siellä täsmälleen samat.",
     "dv_app_btn": "Avaa verkkosivusto",
     "dv_price": "Hinta",
@@ -705,11 +705,11 @@
       "{site} — 323 hintatietuetta — 157 omaisuuserää ja 166 valuuttaa Yhdysvaltain dollaria vastaan — 215 maassa ja 97 kielellä (49 radarprice.org-sivustolla ja 48 lisää world.radarprice.org-sivustolla), vahvistetuilla paikallisilla hinnoilla ja ilmaisella API:lla.",
       "Hinnat tulevat julkisesta markkinadatasta. Avoimet sivut tarkistavat uusimman hinnan 30 sekunnin välein nopeilla markkinoilla (kulta, hopea, energia, kryptovaluutat); muut hinnat voivat joskus viivästyä. Jotkin hinnat päivitetään julkisilta sivuilta tai käsin ja näyttävät päivämääränsä.",
       "Paikalliset vähittäisarviot lisäävät maailmanmarkkinahintaan tavanomaiset verot, valmistuspalkkiot ja jälleenmyyjien lisähinnat, ja lähde ja päivämäärä näkyvät. Ne ovat arvioita, eivät tarjouksia.",
-      "Tarjoamme myös laskureita kullan arvolle, zakatille, voitolle ja yksiköille, valuuttamuuntajan ja hintahälytyksiä."
+      "Tarjoamme myös kullan arvon, zakatin, voiton ja yksiköiden laskureita, valuuttamuuntimen ja hintahälytyksiä. Radar Price on riippumaton hintatietopalvelu: sen tarkoitus on näyttää maailmanhinnat kielelläsi ja valuutassasi sekä alkuperäistä paikallista tutkimusta — mitä jälleenmyyjät, yhdistykset ja viralliset lähteet 198 maassa todella veloittavat, julkaistuna lähteen ja päivämäärän kanssa. Julkaisemme dataa, emme ennusteita tosiasioina; osoitteeseen support@radarprice.org ilmoitetut vahvistetut virheet korjataan, ja menetelmäsivu selittää, miten jokainen luku tuotetaan."
     ],
     "privacy": [
       "Radar Price-palvelun tarjoaa Radar Price. Sivustolla ei ole tilejä tai kirjautumisia. Jos käytät yhteydenottolomaketta, asetat hintahälytyksen tai pyydät API-avainta, tallennamme antamasi tiedot (kuten sähköpostiosoitteesi) vain kyseisen toiminnon toteuttamiseksi. Kieli-, maa- ja teemavalintasi tallennetaan selaimeesi.",
-      "Mainokset, kun ne ovat käytössä, toimittaa Google AdSense, joka voi käyttää evästeitä relevanttien mainosten näyttämiseen. Voit hallita tätä Googlen mainosasetuksissa.",
+      "Mainokset, kun ne ovat käytössä, toimittaa Google AdSense, joka voi käyttää evästeitä relevanttien mainosten näyttämiseen. Voit hallita tätä Google-mainosasetuksissasi. Kolmannet osapuolet, mukaan lukien Google, käyttävät evästeitä mainosten toimittamiseen aiempien käyntiesi perusteella tällä tai muilla sivustoilla, ja Googlen mainosevästeet mahdollistavat personoidut mainokset. Mainosten toimitus voi kerätä IP-osoitteesi, laite- ja selaintyyppisi ja sivun URL-osoitteen ja voi käyttää verkkojäljitteitä tai pikseleitä. Voit kieltäytyä personoidusta mainonnasta Google Ads Settings (adssettings.google.com) -asetuksissa tai osoitteessa aboutads.info. Tätä käytäntöä ylläpitää Radar Price, viimeksi päivitetty 11. joulukuuta 2026; yhteys support@radarprice.org.",
       "Laskemme käynnit omalla laskurillamme. Jokaisella sivun katselulla tallennamme vain sivun polun, sen sivuston nimen, jolta tulit, maan, laitetyypin ja kielen. Tämä laskuri ei koskaan tallenna IP-osoitteita, evästeitä tai mitään, mikä tunnistaisi sinut, ja tilastoja käytetään vain koottuna sivuston parantamiseen.",
       "Käytämme Google Analyticsia ymmärtääksemme koottuna, miten kävijät käyttävät sivustoa. Google Analytics kerää käyttötietoja, kuten vieraillut sivut, likimääräisen sijainnin sekä laite- ja selaintyypin, ja asettaa evästeitä tähän tarkoitukseen Googlen oman tietosuojakäytännön mukaisesti. Euroopan talousalueella, Yhdistyneessä kuningaskunnassa ja Sveitsissä analytiikan ja mainonnan tallennus on oletusarvoisesti poistettu käytöstä. Emme koskaan käytä näitä tietoja yksittäisten kävijöiden tunnistamiseen, ja voit milloin tahansa kieltäytyä käytöstä Google Analyticsin käytön estävällä selainlisäosalla.",
       "Yhteydenottoviesteihin tallennetaan myös verkko-osoite, josta ne lähetettiin, jotta voimme vastata ja estää väärinkäytön. Voit milloin tahansa pyytää meitä poistamaan tietosi — katso tietojen poistamista koskeva sivu."
@@ -719,8 +719,8 @@
       "Jos näet virheellisen hinnan, kerro kohde, maa ja mistä näit oikean arvon."
     ],
     "terms": [
-      "Käyttämällä {site}-palvelua hyväksyt nämä ehdot. Sivusto tarjotaan yleiseksi tiedoksi.",
-      "Hinnat, kaaviot ja arviot ovat suuntaa antavia, ne voivat viivästyä tai olla virheellisiä, eikä niitä saa käyttää ainoana perusteena kaupalle tai ostolle.",
+      "Käyttämällä {site} hyväksyt nämä ehdot. Sivusto on yleistä tietoa varten. Viimeksi päivitetty: 11. joulukuuta 2026. Sivuilla voi olla merkittyä mainontaa ja ilmoitettuja kumppanilinkkejä (affiliate); osto affiliate-linkin kautta voi tuottaa meille provision ilman lisäkustannuksia sinulle, eikä mainonta koskaan muuta näytettyjä hintoja tai arvioita.",
+      "Hinnat, kaaviot ja arviot ovat viitteellisiä, voivat olla viivästyneitä tai vääriä, eikä niitä pidä käyttää kaupan tai oston ainoana perusteena. Vahvista aina lopullinen hinta myyjältä ennen kauppaa tai ostoa.",
       "Datan kopiointi suuressa mittakaavassa tai sen jälleenmyynti on kielletty. Automaattista käyttöä varten käytä ilmaista API-rajapintaamme ja mainitse sivusto lähteenä.",
       "Voimme muuttaa tai lopettaa palvelun osia milloin tahansa, emmekä vastaa käytöstä aiheutuvista tappioista.",
       "Palvelun tarjoaa Radar Price.",
@@ -733,7 +733,7 @@
     ],
     "cookies": [
       "Käytämme vain selaimen tallennustilaa, joka tarvitaan kieli-, maa- ja teemavalintasi muistamiseen.",
-      "Mainokset, kun ne ovat käytössä, toimittaa Google AdSense, joka voi asettaa evästeitä relevanttien mainosten näyttämiseen. Voit hallita tätä Googlen mainosasetuksissa.",
+      "Mainokset, kun ne ovat käytössä, toimittaa Google AdSense, joka voi asettaa evästeitä relevanttien mainosten näyttämiseen. Voit hallita tätä Google-mainosasetuksissasi. Kolmannet osapuolet, mukaan lukien Google, käyttävät evästeitä personoitujen mainosten toimittamiseen aiempien käyntiesi perusteella; voit kieltäytyä Google Ads Settings (adssettings.google.com) -asetuksissa tai osoitteessa aboutads.info.",
       "Alueilla, joilla vaaditaan suostumus, kävijältä kysytään ennen mainosevästeiden käyttöä.",
       "Analytiikkaevästeet: Google Analytics asettaa evästeitä (kuten _ga) käyntien laskemiseksi ja sen mittaamiseksi, miten sivustoa käytetään koottuna. Euroopan talousalueella, Yhdistyneessä kuningaskunnassa ja Sveitsissä nämä evästeet pysyvät oletusarvoisesti pois käytöstä."
     ],

@@ -170,7 +170,7 @@
     "est_median_used": "Globaalse hinnangu alus: kasutatud kulla allahindluse mediaan {p}%.",
     "est_size_note": "Suurused, millel pole uuritud lisatasu (pool untsi, tola), näitavad ainult sulamisväärtust.",
     "rates_title": "Vahetuskursid {cur} suhtes",
-    "rates_sub": "Keskmised turukursid — võivad mõnikord hilineda",
+    "rates_sub": "Viitekursid (ostu ja müügi keskpunkt) — võivad aeg-ajalt viibida",
     "rates_desc": "Maailma peamiste valuutade reaalajas vahetuskursid {cur} suhtes ning valuutakalkulaator.",
     "curr_title": "Reaalajas vahetuskursid — kõik 166 valuutat USD suhtes",
     "curr_desc": "Kõigi 166 valuuta reaalajas vahetuskursid USA dollari suhtes, lisaks valuutakalkulaator.",
@@ -414,7 +414,7 @@
     "dv_scope_starter": "Väärismetallid, krüpto, energia ja valuutad",
     "dv_scope_local": "Kõik varad + kohalikud hinnad riikide kaupa",
     "dv_scope_all": "Kõik varad",
-    "dv_plans_note": "Hinnad on USA dollarites kuus ja võivad muutuda. Tasuta võtmed vajavad heakskiitu; tasulised võtmed aktiveeruvad automaatselt pärast makse kinnitamist. Ettevõtte või kõrgemate limiitide jaoks: Credits: price=1, rates=2, chart=10, overview=25; daily = burst cap.",
+    "dv_plans_note": "Hinnad on USD kuus ja võivad muutuda. Piirangud on credits, mitte töötlemata päringud: üksik hind maksab 1 credit, kursid 2, graafik/ajalugu 10, täielik ülevaade 25, sümbolid 5 ja kohalik andmestik 10. Päevane arv on päevapiirang; kuine ülempiir on püsiv piirang. Ribalaius on õiglase kasutuse ülempiir tegelikult saadetud vastuse baitidele (vastused on gzip-pakitud). Tasuta võtmed vajavad heakskiitu; tasulised võtmed aktiveeruvad automaatselt pärast makse kinnitamist. Enne credit-astmestiku jõustumist heaks kiidetud tasulised võtmed säilitavad oma varasema arvestuse kuni esimese uuendamiseni — kedagi ei alandata. Ükski plaan üksi ei anna ärilise kasutamise ega edasijagamise õigusi. Ettevõtete või kõrgemate piirangute jaoks:",
     "dv_app_note": "Tasulisi plaane ei müüda rakenduses. Tellimiseks või uuendamiseks avage arendajate leht meie veebisaidil — teie plaan ja API võti on seal täpselt samad.",
     "dv_app_btn": "Ava veebisait",
     "dv_contact_us": "võtke meiega ühendust",
@@ -451,7 +451,7 @@
     "dv_ep_rates": "166 valuuta kurssi USD suhtes",
     "dv_ep_symbols": "Iga sümbol ja kas teie võti seda katab",
     "dv_ep_usage": "Teie plaan, ulatus ja tänane kasutus",
-    "dv_headers_note": "Päised igas vastuses: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Limiidi ületamisel saate HTTP 429. Palun salvestage vastused vahemällu ja viidake saidile.",
+    "dv_headers_note": "Päised igas vastuses: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Piirangu ületamisel saate HTTP 429. Palun puhverdage vastused ja viidake saitile.",
     "dv_supported": "Toetatud varad",
     "dv_faq_title": "Korduma kippuvad küsimused",
     "dv_cat_precious": "Väärismetallid (kuld, hõbe, plaatina, pallaadium)",
@@ -471,7 +471,7 @@
     "dv_k_index": "indeksid",
     "dv_k_forex": "valuutapaarid",
     "dv_faq1_q": "Kas hinna API on tõesti tasuta?",
-    "dv_faq1_a": "Jah. Tasuta plaan katab kõik varad, mida jälgime — sealhulgas haruldased kaubad, mida enamik hinna API-sid üldse ei paku — 10,500 päringuga kuus. Tasuta võtmed kiidetakse heaks käsitsi, tavaliselt päeva jooksul, ja palume teil saidile viidata.",
+    "dv_faq1_a": "Jah. Free plaan hõlmab kõiki varasid, mida jälgime — sealhulgas pika saba kaupu, mida enamikul hinna-API-del üldse ei ole — 10,500 credits kuus (1,050 credits/päevas, päevapiirang, 110 credits/minutis, 100 MB/kuus õiglase kasutuse ribalaiust). Üksiku hinna kõne maksab 1 credit, kursid 2, graafik 10 ja täielik ülevaade 25. Tasuta võtmed kiidetakse heaks käsitsi, tavaliselt ühe päeva jooksul, ja palume teil saiti viidata.",
     "dv_faq2_q": "Kui värsked andmed on?",
     "dv_faq2_a": "Bitcoin ja Ethereum uuenevad iga 15 sekundi järel. Kulla, hõbeda ja teiste krüptovaluutade puhul kontrollivad avatud lehed iga 30 sekundi järel uusimat hinda. Teised hinnad uuenevad regulaarselt, kuni turud on avatud, ja võivad mõnikord hilineda. Ükski plaan ei anna tick-by-tick andmeid ega garanteeritud maksimaalset andmete vanust. Igas vastuses on uuendusaeg.",
     "dv_faq3_q": "Millised varad on kaetud?",
@@ -705,11 +705,11 @@
       "{site} — 323 hinnakirjet — 157 vara ja 166 valuutat USA dollari vastu — 215 riigis ja 97 keeles (49 radarprice.org-is ja veel 48 world.radarprice.org-is), kontrollitud kohalike hindade ja tasuta API-ga.",
       "Hinnad tulevad avalikest turuandmetest. Avatud lehed kontrollivad iga 30 sekundi järel uusimat hinda kiiretel turgudel (kuld, hõbe, energia, krüptovaluutad); teised hinnad võivad mõnikord hilineda. Mõned hinnad uuenevad avalikelt lehtedelt või käsitsi ja näitavad kuupäeva.",
       "Kohalikud jaehinnangud lisavad globaalsele hinnale tüüpilised maksud, valmistamistasud ja edasimüüjate lisatasud koos allikate ja kuupäevaga. Need on hinnangud, mitte pakkumised.",
-      "Pakume ka kalkulaatoreid kulla väärtuse, zakati, kasumi ja ühikute jaoks, valuutakalkulaatorit ja hinnateavitusi."
+      "Pakume ka kalkulaatoreid kulla väärtuse, zakati, kasumi ja ühikute jaoks, valuutamuundurit ja hinnateavitusi. Radar Price on sõltumatu hinnateabe teenus: selle eesmärk on näidata ülemaailmseid hindu teie keeles ja valuutas koos algupärase kohaliku uurimusega — mida edasimüüjad, ühendused ja ametlikud allikad 198 riigis tegelikult küsivad, avaldatud koos allika ja kuupäevaga. Avaldame andmeid, mitte ennustusi faktidena; aadressile support@radarprice.org teatatud kinnitatud vead parandatakse ning metoodika leht selgitab, kuidas iga number koostatakse."
     ],
     "privacy": [
       "Radar Price'i pakub Radar Price. Saidil pole kontosid ega sisselogimist. Kui kasutate kontaktivormi, määrate hinnateavituse või taotlete API võtit, salvestame teie antud andmed (näiteks teie e-posti aadressi) ainult selle funktsiooni käitamiseks. Teie keele-, riigi- ja teemavalikud salvestatakse teie brauserisse.",
-      "Reklaame, kui need on lubatud, edastab Google AdSense, mis võib kasutada küpsiseid asjakohaste reklaamide näitamiseks. Seda saate hallata oma Google'i reklaamiseadetes.",
+      "Reklaame, kui need on lubatud, edastab Google AdSense, mis võib asjakohaste reklaamide näitamiseks kasutada küpsiseid. Saate seda hallata oma Google'i reklaamiseadetes. Kolmandad osapooled, sealhulgas Google, kasutavad küpsiseid reklaamide edastamiseks teie varasemate külastuste põhjal sellel või teistel saitidel ning Google'i reklaamiküpsised võimaldavad isikupärastatud reklaame. Reklaamide edastamisel võidakse koguda teie IP-aadressi, seadme ja brauseri tüüpi ning lehe URL-i ja kasutada veebimajakaid või piksleid. Isikupärastatud reklaamist saate loobuda Google Ads Settings (adssettings.google.com) või aadressil aboutads.info. Seda poliitikat haldab Radar Price, viimati uuendatud 11. detsembril 2026; võtke ühendust aadressil support@radarprice.org.",
       "Loendame külastusi oma esimese osapoole loenduriga. Iga lehevaatuse kohta salvestame ainult lehe tee, viitava saidi nime, riigi, seadme tüübi ja keele. See loendur ei salvesta kunagi IP-aadresse, küpsiseid ega midagi, mis teid tuvastaks, ja seda statistikat kasutatakse ainult koondatud kujul saidi parandamiseks.",
       "Kasutame Google Analyticsit, et koondatud kujul mõista, kuidas külastajad saiti kasutavad. Google Analytics kogub kasutusandmeid, näiteks külastatud lehed, ligikaudse asukoha ning seadme ja brauseri tüübi, ja määrab selleks küpsiseid Google'i enda privaatsuspoliitika alusel. Euroopa Majanduspiirkonnas, Ühendkuningriigis ja Šveitsis on analüütika- ja reklaamisalvestus vaikimisi keelatud. Me ei kasuta neid andmeid kunagi üksikute külastajate tuvastamiseks ja saate igal ajal loobuda Google Analyticsi loobumise brauserilaiendiga.",
       "Kontaktisõnumid salvestavad ka võrguaadressi, millelt need saadeti, et saaksime vastata ja väärkasutust vältida. Saate igal ajal paluda oma andmed kustutada — vaadake andmete kustutamise lehte."
@@ -719,8 +719,8 @@
       "Kui näete valet hinda, öelge meile vara, riik ja kus nägite õiget väärtust."
     ],
     "terms": [
-      "{site} kasutades nõustute nende tingimustega. Sait on mõeldud üldiseks teabeks.",
-      "Hinnad, graafikud ja hinnangud on soovituslikud, võivad olla viivitusega või valed ning neid ei tohi kasutada tehingu või ostu ainsa alusena.",
+      "Kasutades {site}, nõustute nende tingimustega. Sait on mõeldud üldiseks teabeks. Viimati uuendatud: 11. detsember 2026. Lehtedel võib olla märgistatud reklaami ja avalikustatud partneri- (sidusettevõtte) linke; ost siduslingi kaudu võib tuua meile komisjonitasu ilma teile lisakuluta ning reklaam ei muuda kunagi kuvatavaid hindu ega hinnanguid.",
+      "Hinnad, graafikud ja hinnangud on soovituslikud, võivad viibida või olla valed ning neid ei tohi kasutada tehingu või ostu ainsa alusena. Kinnitage enne tehingut või ostu alati müüjaga lõplik hind.",
       "Te ei tohi andmeid hulgi kopeerida ega edasi müüa. Automaatse juurdepääsu jaoks kasutage meie tasuta API-t ja viidake saidile.",
       "Võime igal ajal muuta või peatada teenuse mis tahes osa ja me ei vastuta selle kasutamisest tulenevate kahjude eest.",
       "Teenust pakub Radar Price.",
@@ -733,7 +733,7 @@
     ],
     "cookies": [
       "Kasutame ainult brauseri salvestusruumi, mis on vajalik teie keele, riigi ja teema meelespidamiseks.",
-      "Reklaame, kui need on lubatud, edastab Google AdSense, mis võib määrata küpsiseid asjakohaste reklaamide näitamiseks. Seda saate hallata oma Google'i reklaamiseadetes.",
+      "Reklaame, kui need on lubatud, edastab Google AdSense, mis võib asjakohaste reklaamide näitamiseks seada küpsiseid. Saate seda hallata oma Google'i reklaamiseadetes. Kolmandad osapooled, sealhulgas Google, kasutavad küpsiseid isikupärastatud reklaamide edastamiseks teie varasemate külastuste põhjal; loobuda saate Google Ads Settings (adssettings.google.com) või aadressil aboutads.info.",
       "Külastajatelt piirkondades, kus on vaja nõusolekut, küsitakse enne reklaamiküpsiste kasutamist.",
       "Analüütikaküpsised: Google Analytics määrab küpsiseid (näiteks _ga), et loendada külastusi ja mõõta, kuidas saiti koondatud kujul kasutatakse. Euroopa Majanduspiirkonnas, Ühendkuningriigis ja Šveitsis jäävad need küpsised vaikimisi keelatuks."
     ],

@@ -170,7 +170,7 @@
     "est_median_used": "Base d'estimació global: descompte mitjà de l'or usat del {p}%.",
     "est_size_note": "Les mides sense prima investigada (mitja unça, tola) mostren només el valor de fusió.",
     "rates_title": "Tipus de canvi contra {cur}",
-    "rates_sub": "Tipus mitjans de mercat — de vegades poden retardar-se",
+    "rates_sub": "Tipus de referència (punt mitjà de compra i venda) — de vegades poden estar retardats",
     "rates_desc": "Tipus de canvi en directe de les principals monedes del món contra {cur}, més un convertidor de moneda.",
     "curr_title": "Tipus de canvi en directe — Les 166 monedes contra l'USD",
     "curr_desc": "Tipus de canvi en directe de les 166 monedes contra el dòlar dels EUA, més un convertidor de moneda.",
@@ -414,7 +414,7 @@
     "dv_scope_starter": "Metalls preciosos, cripto, energia i divises",
     "dv_scope_local": "Tots els actius + preus locals per país",
     "dv_scope_all": "Tots els actius",
-    "dv_plans_note": "Preus en USD al mes i poden canviar. Les claus gratuïtes necessiten aprovació; les claus de pagament s'activen automàticament després de confirmar-se el pagament. Límits empresarials o superiors: Credits: price=1, rates=2, chart=10, overview=25; daily = burst cap.",
+    "dv_plans_note": "Els preus són en USD al mes i poden canviar. Els límits són credits, no sol·licituds en brut: un preu individual costa 1 credit, els tipus de canvi 2, el gràfic/historial 10, la visió general completa 25, els símbols 5 i un conjunt de dades local 10. La xifra diària és un límit diari; el topall mensual és el límit sostingut. L'amplada de banda és un topall d'ús just sobre els bytes de resposta realment enviats (les respostes estan comprimides amb gzip). Les claus gratuïtes necessiten aprovació; les claus de pagament s'activen automàticament un cop confirmat el pagament. Les claus de pagament aprovades abans que entrés en vigor l'escala de credits mantenen el seu recompte anterior fins a la primera renovació — ningú no és rebaixat. Cap pla per si sol atorga drets d'ús comercial ni de redistribució. Per a empreses o límits superiors:",
     "dv_app_note": "Els plans de pagament no es venen dins de l'aplicació. Per subscriure't o renovar, obre la pàgina de desenvolupadors al nostre lloc web — el teu pla i la teva clau d'API hi són exactament iguals.",
     "dv_app_btn": "Obre el lloc web",
     "dv_contact_us": "contacta'ns",
@@ -451,7 +451,7 @@
     "dv_ep_rates": "166 tipus de canvi contra USD",
     "dv_ep_symbols": "Cada símbol i si la teva clau el cobreix",
     "dv_ep_usage": "El teu pla, abast i ús d'avui",
-    "dv_headers_note": "Capçaleres a cada resposta: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Si superes el límit reps un HTTP 429. Si us plau, desa les respostes a la memòria cau i cita el lloc.",
+    "dv_headers_note": "Capçaleres a cada resposta: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Si supereu un límit rebreu HTTP 429. Deseu les respostes a la memòria cau i citeu el lloc, si us plau.",
     "dv_supported": "Actius admesos",
     "dv_faq_title": "Preguntes freqüents",
     "dv_cat_precious": "Metalls preciosos (or, plata, platí, pal·ladi)",
@@ -471,7 +471,7 @@
     "dv_k_index": "índexs",
     "dv_k_forex": "parells de divises",
     "dv_faq1_q": "L'API de preus és realment gratuïta?",
-    "dv_faq1_a": "Sí. El pla Gratuït cobreix tots els actius que seguim — incloses matèries primeres de cua llarga que la majoria d'API de preus no ofereixen en absolut — amb 10,500 sol·licituds al mes. Les claus gratuïtes s'aproven manualment, normalment en un dia, i et demanem que citis el lloc.",
+    "dv_faq1_a": "Sí. El pla Free cobreix tots els actius que seguim — incloses les matèries primeres de cua llarga que la majoria d'API de preus ni tan sols tenen — amb 10,500 credits al mes (1,050 credits/dia, límit diari, 110 credits/minut, 100 MB/mes d'amplada de banda d'ús just). Una trucada de preu individual costa 1 credit, els tipus de canvi 2, el gràfic 10 i la visió general completa 25. Les claus gratuïtes s'aproven manualment, normalment en un dia, i us demanem que citeu el lloc.",
     "dv_faq2_q": "Com de fresques són les dades?",
     "dv_faq2_a": "Bitcoin i Ethereum s'actualitzen cada 15 segons. Per a l'or, la plata i altres criptomonedes, les pàgines obertes comproven el preu més recent cada 30 segons. Altres preus s'actualitzen regularment mentre els seus mercats són oberts i de vegades poden retardar-se. Cap pla no ofereix dades tick a tick ni una antiguitat màxima garantida. Cada resposta inclou l'hora d'actualització.",
     "dv_faq3_q": "Quins actius es cobreixen?",
@@ -705,11 +705,11 @@
       "{site} — 323 registres de preus — 157 actius més 166 monedes davant del dòlar dels EUA — en 215 països i 97 llengües (49 a radarprice.org i 48 més a world.radarprice.org), amb preus locals verificats i una API gratuïta.",
       "Els preus provenen de dades públiques de mercat. Les pàgines obertes comproven el preu més recent cada 30 segons als mercats ràpids (or, plata, energia, criptomonedes); altres preus de vegades poden retardar-se. Alguns preus s'actualitzen des de pàgines públiques o a mà i mostren la data.",
       "Les estimacions locals de venda afegeixen impostos típics, costos de fabricació i primes dels venedors al preu global, amb les fonts i la data indicades. Són estimacions, no ofertes.",
-      "També oferim calculadores per al valor de l'or, el zakat, el benefici i les unitats, un convertidor de moneda i alertes de preu."
+      "També oferim calculadores del valor de l'or, de la zakat, de beneficis i d'unitats, un convertidor de divises i alertes de preu. Radar Price és un servei independent d'informació de preus: el seu objectiu és mostrar els preus globals en la vostra llengua i moneda, juntament amb recerca local original — el que cobren realment els comerciants, les associacions i les fonts oficials de 198 països, publicat amb la font i la data. Publiquem dades, no prediccions com a fets; els errors confirmats comunicats a support@radarprice.org es corregeixen, i la pàgina de metodologia explica com es produeix cada xifra."
     ],
     "privacy": [
       "Radar Price és proporcionat per Radar Price. El lloc no té comptes ni inicis de sessió. Si fas servir el formulari de contacte, configures una alerta de preu o demanes una clau d'API, desem les dades que ens dones (com ara la teva adreça de correu electrònic) només per fer funcionar aquella funció. Les teves eleccions d'idioma, país i tema es desen al teu navegador.",
-      "Els anuncis, quan estan activats, els serveix Google AdSense, que pot fer servir galetes per mostrar anuncis rellevants. Pots gestionar-ho a la configuració d'anuncis de Google.",
+      "Els anuncis, quan estan activats, els serveix Google AdSense, que pot utilitzar cookies per mostrar anuncis rellevants. Podeu gestionar-ho a la vostra configuració d'anuncis de Google. Els proveïdors tercers, inclòs Google, utilitzen cookies per servir anuncis segons les vostres visites anteriors a aquest lloc o a altres llocs, i les cookies publicitàries de Google permeten anuncis personalitzats. La publicació d'anuncis pot recollir la vostra adreça IP, el tipus de dispositiu i de navegador i l'URL de la pàgina, i pot utilitzar web beacons o píxels. Podeu desactivar la publicitat personalitzada a Google Ads Settings (adssettings.google.com) o a aboutads.info. Aquesta política l'opera Radar Price, actualitzada per última vegada l'11 de desembre de 2026; contacteu amb support@radarprice.org.",
       "Comptem les visites amb el nostre propi comptador de primera part. Per a cada visualització de pàgina desem només la ruta de la pàgina, el nom del lloc de referència, el país, el tipus de dispositiu i l'idioma. Aquest comptador mai no desa adreces IP, galetes ni res que t'identifiqui, i aquestes estadístiques només es fan servir de manera agregada per millorar el lloc.",
       "Fem servir Google Analytics per entendre, de manera agregada, com els visitants fan servir el lloc. Google Analytics recull dades d'ús com ara les pàgines visitades, la ubicació aproximada i el tipus de dispositiu i de navegador, i estableix galetes amb aquesta finalitat, segons la pròpia política de privadesa de Google. A l'Espai Econòmic Europeu, el Regne Unit i Suïssa, l'emmagatzematge d'analítica i de publicitat està desactivat per defecte. Mai no fem servir aquestes dades per identificar visitants individuals, i pots desactivar-ho en qualsevol moment amb el complement de navegador de desactivació de Google Analytics.",
       "Els missatges de contacte també registren l'adreça de xarxa des de la qual s'han enviat, perquè puguem respondre i evitar abusos. Pots demanar-nos que suprimim les teves dades en qualsevol moment — consulta la pàgina de supressió de dades."
@@ -719,8 +719,8 @@
       "Si veus un preu incorrecte, digue'ns l'actiu, el país i on has vist el valor correcte."
     ],
     "terms": [
-      "En fer servir {site} acceptes aquestes condicions. El lloc es proporciona per a informació general.",
-      "Els preus, els gràfics i les estimacions són indicatius, poden tenir retard o ser incorrectes, i no s'han de fer servir com a única base per a una operació o una compra.",
+      "En utilitzar {site} accepteu aquests termes. El lloc es proporciona per a informació general. Última actualització: 11 de desembre de 2026. Les pàgines poden contenir publicitat etiquetada i enllaços de socis (afiliats) declarats; una compra mitjançant un enllaç d'afiliat ens pot generar una comissió sense cap cost addicional per a vosaltres, i la publicitat mai no canvia els preus ni les estimacions mostrats.",
+      "Els preus, els gràfics i les estimacions són orientatius, poden estar retardats o ser erronis, i no s'han d'utilitzar com a única base d'una operació o compra. Confirmeu sempre el preu final amb el venedor abans d'operar o comprar.",
       "No pots copiar les dades en massa ni revendre-les. Per a l'accés automatitzat fes servir la nostra API gratuïta i cita el lloc.",
       "Podem canviar o aturar qualsevol part del servei en qualsevol moment i no som responsables de les pèrdues derivades del seu ús.",
       "El servei és proporcionat per Radar Price.",
@@ -733,7 +733,7 @@
     ],
     "cookies": [
       "Només fem servir l'emmagatzematge del navegador necessari per recordar el teu idioma, país i tema.",
-      "Els anuncis, quan estan activats, els serveix Google AdSense, que pot establir galetes per mostrar anuncis rellevants. Pots gestionar-ho a la configuració d'anuncis de Google.",
+      "Els anuncis, quan estan activats, els serveix Google AdSense, que pot instal·lar cookies per mostrar anuncis rellevants. Podeu gestionar-ho a la vostra configuració d'anuncis de Google. Els proveïdors tercers, inclòs Google, utilitzen cookies per servir anuncis personalitzats segons les vostres visites anteriors; podeu desactivar-ho a Google Ads Settings (adssettings.google.com) o a aboutads.info.",
       "Els visitants de les regions que requereixen consentiment seran consultats abans que es facin servir galetes publicitàries.",
       "Galetes d'analítica: Google Analytics estableix galetes (com ara _ga) per comptar visites i mesurar com es fa servir el lloc de manera agregada. A l'Espai Econòmic Europeu, el Regne Unit i Suïssa, aquestes galetes romanen desactivades per defecte."
     ],

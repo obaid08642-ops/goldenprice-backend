@@ -51,15 +51,15 @@
     "cl_faq3_a": "Der Rechner basiert auf dem globalen Weltmarktpreis. Händler zahlen für Altgold weniger, weil sie Verarbeitungskosten und ihre eigene Marge abziehen.",
     "p_ytd": "Seit Jahresbeginn",
     "atl": "Tiefststand in unseren Daten",
-    "dv_faq1_a": "Ja. Der Free-Tarif deckt jedes Asset ab, das wir verfolgen — einschließlich Long-Tail-Rohstoffen, die die meisten Preis-APIs überhaupt nicht führen — mit 10.500 Credits pro Monat. Kostenlose Schlüssel werden manuell genehmigt, in der Regel innerhalb eines Tages, und wir bitten Sie, die Website als Quelle zu nennen.",
+    "dv_faq1_a": "Ja. Der Free-Plan deckt jeden von uns verfolgten Vermögenswert ab — einschließlich Long-Tail-Rohstoffen, die die meisten Preis-APIs gar nicht führen — mit 10,500 Credits pro Monat (1,050 Credits/Tag, Tageslimit, 110 Credits/Minute, 100 MB/Monat Fair-Use-Bandbreite). Ein Einzelpreisaufruf kostet 1 Credit, Kurse 2, Chart 10 und die vollständige Übersicht 25. Kostenlose Schlüssel werden manuell genehmigt, in der Regel innerhalb eines Tages, und wir bitten Sie, die Website zu nennen.",
     "dv_status_code": "Statuscode",
-    "dv_plans_note": "Die Preise sind USD pro Monat und können sich ändern. Kostenlose Schlüssel müssen genehmigt werden; kostenpflichtige Schlüssel werden nach Bestätigung der Zahlung automatisch aktiviert. Enterprise oder höhere Limits: Credits: Preis=1, Kurse=2, Chart/Verlauf=10, Gesamtübersicht=25, Symbole=5, lokale Daten=10; der Tageswert ist ein Tageslimit.",
+    "dv_plans_note": "Die Preise verstehen sich in USD pro Monat und können sich ändern. Die Limits sind Credits, keine Rohanfragen: Ein Einzelpreis kostet 1 Credit, Kurse 2, Chart/Verlauf 10, die vollständige Übersicht 25, Symbole 5 und ein lokaler Datensatz 10. Die Tageszahl ist ein Tageslimit; die Monatsobergrenze ist das dauerhafte Limit. Bandbreite ist eine Fair-Use-Obergrenze für die tatsächlich gesendeten Antwort-Bytes (Antworten sind gzip-komprimiert). Kostenlose Schlüssel benötigen eine Genehmigung; kostenpflichtige Schlüssel werden nach Bestätigung der Zahlung automatisch aktiviert. Kostenpflichtige Schlüssel, die vor Inkrafttreten der Credit-Leiter genehmigt wurden, behalten ihre bisherige Zählung bis zu ihrer ersten Verlängerung — niemand wird herabgestuft. Kein Plan allein gewährt Rechte zur kommerziellen Nutzung oder Weiterverbreitung. Für Enterprise- oder höhere Limits:",
     "dv_app_note": "Bezahlte Tarife werden nicht in der App verkauft. Um einen Tarif abzuschließen oder zu verlängern, öffnen Sie die Entwicklerseite auf unserer Website — Ihr Tarif und Ihr API-Schlüssel sind dort genau dieselben.",
     "dv_app_btn": "Website öffnen",
     "dv_k_index": "Indizes",
     "tail_list_title": "Aktien, Krypto, Währungspaare und weitere Rohstoffe",
     "price": "Preis",
-    "rates_sub": "Mittelkurse — können zeitweise verzögert sein",
+    "rates_sub": "Referenzkurse (Mittelpunkt von Kauf und Verkauf) — können zeitweise verzögert sein",
     "fc_faq2_a": "Oft nicht exakt. 2025 lagen die veröffentlichten Kursziele der Banken unter dem Niveau, auf dem Gold das Jahr tatsächlich beendete. Behandeln Sie jedes Ziel als Szenario einer einzelnen Bank und beobachten Sie, wie es revidiert wird.",
     "dev_email": "Ihre E-Mail",
     "dv_purpose": "Was werden Sie entwickeln? (optional)",
@@ -214,7 +214,7 @@
     "q3": "Wie oft wird der Preis aktualisiert?",
     "dv_plan": "Tarif",
     "units_value": "Wert",
-    "dv_headers_note": "Header bei jeder Antwort: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Über dem Limit erhalten Sie HTTP 429. Bitte speichern Sie Antworten im Cache und nennen Sie die Website als Quelle.",
+    "dv_headers_note": "Header bei jeder Antwort: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Über einem Limit erhalten Sie HTTP 429. Bitte cachen Sie Antworten und nennen Sie die Website.",
     "alerts_title": "Preisalarme",
     "nw_desc": "Täglicher Marktüberblick, berechnet aus Live-Preisen, Goldprognosen der Banken und Schlagzeilen des World Gold Council, der LBMA und des Silver Institute.",
     "desc_idx": "Aktueller Stand des {a}-Index, tägliche Veränderung und Kursverlauf. Diese Seite prüft alle 30 Sekunden den neuesten Preis. Die Preise sind Richtwerte und können zeitweise verzögert sein.",
@@ -1408,8 +1408,8 @@
       "Frühere Wertentwicklungen lassen keine Rückschlüsse auf künftige Ergebnisse zu. Investitionen in Metalle, Aktien und Kryptowährungen bergen Risiken, einschließlich des Verlusts des eingesetzten Geldes."
     ],
     "terms": [
-      "Mit der Nutzung von {site} stimmen Sie diesen Bedingungen zu. Die Seite dient der allgemeinen Information.",
-      "Preise, Charts und Schätzungen sind unverbindlich, können verzögert oder fehlerhaft sein und dürfen nicht als alleinige Grundlage für einen Kauf oder Verkauf dienen.",
+      "Mit der Nutzung von {site} stimmen Sie diesen Bedingungen zu. Die Website dient der allgemeinen Information. Zuletzt aktualisiert: 11. Dezember 2026. Seiten können gekennzeichnete Werbung und offengelegte Partnerlinks (Affiliate) enthalten; ein Kauf über einen Affiliate-Link kann uns eine Provision einbringen, ohne zusätzliche Kosten für Sie, und Werbung verändert niemals die gezeigten Preise oder Schätzungen.",
+      "Preise, Charts und Schätzungen sind Richtwerte, können verzögert oder falsch sein und dürfen nicht als alleinige Grundlage für einen Handel oder Kauf verwendet werden. Bestätigen Sie den Endpreis vor einem Handel oder Kauf immer beim Verkäufer.",
       "Die Daten dürfen nicht in großem Umfang kopiert oder weiterverkauft werden. Für automatisierten Zugriff nutzen Sie bitte unsere kostenlose API und nennen die Seite als Quelle.",
       "Wir können jeden Teil des Dienstes jederzeit ändern oder einstellen und haften nicht für Verluste, die durch seine Nutzung entstehen.",
       "Der Dienst wird von Radar Price bereitgestellt.",
@@ -1417,7 +1417,7 @@
     ],
     "cookies": [
       "Wir verwenden nur den Browserspeicher, der nötig ist, um Sprache, Land und Design zu speichern.",
-      "Werbung wird, sofern aktiviert, von Google AdSense ausgespielt, das Cookies setzen kann, um passende Anzeigen zu zeigen. Sie können dies in Ihren Google-Anzeigeneinstellungen verwalten.",
+      "Anzeigen werden, wenn aktiviert, von Google AdSense ausgeliefert, das Cookies setzen kann, um relevante Anzeigen zu zeigen. Sie können dies in Ihren Google-Anzeigeneinstellungen verwalten. Drittanbieter, einschließlich Google, verwenden Cookies, um personalisierte Anzeigen auf Grundlage Ihrer früheren Besuche auszuliefern; Sie können in den Google Ads Settings (adssettings.google.com) oder unter aboutads.info widersprechen.",
       "Besucherinnen und Besucher aus Regionen, in denen eine Einwilligung erforderlich ist, werden gefragt, bevor Werbe-Cookies verwendet werden.",
       "Analyse-Cookies: Google Analytics setzt Cookies (wie _ga), um Besuche zu zählen und zu messen, wie die Website in zusammengefasster Form genutzt wird. Im Europäischen Wirtschaftsraum, im Vereinigten Königreich und in der Schweiz bleiben diese Cookies standardmäßig deaktiviert."
     ],
@@ -1433,7 +1433,7 @@
     ],
     "privacy": [
       "Radar Price wird von Radar Price bereitgestellt. Die Website hat keine Konten und keine Anmeldung. Wenn Sie das Kontaktformular nutzen, eine Preisbenachrichtigung einrichten oder einen API-Schlüssel anfordern, speichern wir die von Ihnen angegebenen Daten (wie Ihre E-Mail-Adresse) nur, um diese Funktion zu betreiben. Ihre Wahl von Sprache, Land und Design wird in Ihrem Browser gespeichert.",
-      "Werbung, sofern aktiviert, wird von Google AdSense ausgeliefert, das Cookies verwenden kann, um passende Anzeigen zu zeigen. Sie können dies in Ihren Google-Anzeigeneinstellungen verwalten.",
+      "Anzeigen werden, wenn aktiviert, von Google AdSense ausgeliefert, das Cookies verwenden kann, um relevante Anzeigen zu zeigen. Sie können dies in Ihren Google-Anzeigeneinstellungen verwalten. Drittanbieter, einschließlich Google, verwenden Cookies, um Anzeigen auf Grundlage Ihrer früheren Besuche auf dieser oder anderen Websites auszuliefern, und Googles Werbe-Cookies ermöglichen personalisierte Anzeigen. Die Anzeigenauslieferung kann Ihre IP-Adresse, Geräte- und Browsertyp und die Seiten-URL erfassen und Web-Beacons oder Pixel verwenden. Sie können personalisierter Werbung in den Google Ads Settings (adssettings.google.com) oder unter aboutads.info widersprechen. Diese Richtlinie wird von Radar Price betrieben, zuletzt aktualisiert am 11. Dezember 2026; Kontakt support@radarprice.org.",
       "Wir zählen Besuche mit einem eigenen Zähler. Bei jedem Seitenaufruf speichern wir nur den Seitenpfad, den Namen der Website, von der Sie kommen, das Land, den Gerätetyp und die Sprache. Dieser Zähler speichert niemals IP-Adressen, Cookies oder irgendetwas, das Sie identifiziert, und die Statistiken werden nur in zusammengefasster Form zur Verbesserung der Website verwendet.",
       "Wir nutzen Google Analytics, um in zusammengefasster Form zu verstehen, wie Besucherinnen und Besucher die Website nutzen. Google Analytics erhebt Nutzungsdaten wie die besuchten Seiten, den ungefähren Standort sowie den Geräte- und Browsertyp und setzt zu diesem Zweck Cookies, gemäß Googles eigener Datenschutzrichtlinie. Im Europäischen Wirtschaftsraum, im Vereinigten Königreich und in der Schweiz sind Analyse- und Werbespeicherung standardmäßig deaktiviert. Wir verwenden diese Daten niemals, um einzelne Besucherinnen und Besucher zu identifizieren, und Sie können sich jederzeit mit dem Browser-Add-on zur Deaktivierung von Google Analytics abmelden.",
       "Kontaktnachrichten erfassen auch die Netzwerkadresse, von der sie gesendet wurden, damit wir antworten und Missbrauch verhindern können. Sie können uns jederzeit bitten, Ihre Daten zu löschen — siehe die Seite zur Datenlöschung."
@@ -1442,7 +1442,7 @@
       "{site} — 323 Preisdatensätze — 157 Assets plus 166 Währungen gegenüber dem US-Dollar — in 215 Ländern und 97 Sprachen (49 auf radarprice.org und 48 weitere auf world.radarprice.org), mit geprüften lokalen Preisen und einer kostenlosen API.",
       "Die Preise stammen aus öffentlichen Marktdaten-Feeds. Offene Seiten prüfen alle 30 Sekunden den neuesten Preis an schnelllebigen Märkten (Gold, Silber, Energie, Kryptowährungen); andere Preise können zeitweise verzögert sein. Manche Preise werden von öffentlichen Seiten oder von Hand aktualisiert und zeigen ihr Datum.",
       "Lokale Einzelhandelsschätzungen rechnen übliche Steuern, Verarbeitungsaufschläge und Händleraufschläge auf den Weltmarktpreis auf. Quellen und Datum werden angezeigt. Es handelt sich um Schätzungen, nicht um verbindliche Angebote.",
-      "Außerdem bieten wir Rechner für Goldwert, Zakat, Gewinn und Einheiten, einen Währungsrechner und Preisalarme an."
+      "Wir bieten auch Rechner für Goldwert, Zakat, Gewinn und Einheiten, einen Währungsumrechner und Preisalarme. Radar Price ist ein unabhängiger Preisinformationsdienst: Sein Zweck ist es, weltweite Preise in Ihrer Sprache und Währung zu zeigen, zusammen mit eigener lokaler Recherche — was Händler, Verbände und offizielle Quellen in 198 Ländern tatsächlich verlangen, veröffentlicht mit Quelle und Datum. Wir veröffentlichen Daten, keine Prognosen als Tatsachen; bestätigte Fehler, die an support@radarprice.org gemeldet werden, werden korrigiert, und die Methodikseite erklärt, wie jede Zahl entsteht."
     ],
     "methodology": [
       "{site} veröffentlicht Preise für Metalle, Energie, Agrarrohstoffe, Kryptowährungen, Aktienindizes, Aktien und Währungen in 215 Ländern und 97 Sprachen. Diese Seite erklärt, woher die Zahlen stammen, wie lokale Preise berechnet werden und wie wir mit Verzögerungen, Schätzungen und Fehlern umgehen — dieselben Regeln, auf denen die Website selbst aufgebaut ist.",
