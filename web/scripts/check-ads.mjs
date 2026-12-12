@@ -44,7 +44,7 @@ const entries = [...ads.matchAll(
   slots: m[4], sizes: m[5], weight: +m[6],
 }));
 const EXPECTED = ["adsense", "adsterra", "infolinks", "hilltopads",
-  "clickadu", "adcash", "revcontent", "coinzilla", "medianet"];
+  "clickadu", "adcash", "revcontent", "coinzilla", "medianet", "cointraffic", "bitmedia"];
 if (entries.map((e) => e.name).join() !== EXPECTED.join())
   bad(`registry networks ${entries.map((e) => e.name)} != ${EXPECTED}`);
 const APPROVED_SIZES = new Set(["160x300", "160x600", "300x250", "320x50",
@@ -54,7 +54,7 @@ for (const e of entries) {
   for (const sz of [...e.sizes.matchAll(/"([^"]+)"/g)].map((x) => x[1]))
     if (!APPROVED_SIZES.has(sz)) bad(`${e.name}: unapproved size/format "${sz}"`);
   // Only networks with real owner codes may be enabled+configured.
-  if (!["adsense", "adsterra", "adcash", "infolinks", "hilltopads"].includes(e.name) &&
+  if (!["adsense", "adsterra", "adcash", "infolinks", "hilltopads", "cointraffic"].includes(e.name) &&
       (e.configured || e.enabled !== "false" || e.weight !== 0))
     bad(`${e.name}: enabled/configured/weighted without owner codes`);
 }
@@ -218,6 +218,7 @@ if (!csp.includes("https://resources.infolinks.com"))
 const VERIFY_METAS = [
   '<meta name="clckd" content="60e0622655c1b0e69437a8ccbceceb6e" />',
   '<meta name="b865b8ec38dfb7d76043f18cbe11c772ce4e7660" content="b865b8ec38dfb7d76043f18cbe11c772ce4e7660" />',
+  '<meta name="bitmedia-site-verification" content="9eae2620b8e41ce01eaccd7ab35c3716" />',
 ];
 for (const file of ["src/layouts/Base.astro", "src/pages/index.astro"]) {
   if (!existsSync(new URL(file, root))) continue;
@@ -227,6 +228,22 @@ for (const file of ["src/layouts/Base.astro", "src/pages/index.astro"]) {
   for (const banned of ["aclib", "runAutoTag", "acscdn.com", "runMultiTag"])
     if (src.includes(banned)) bad(`${file}: banned bundled loader "${banned}" (manual zones only)`);
 }
+
+
+// Cointraffic + Bitmedia contract (owner codes 2026-12-12): unified
+// loader https owner wkey, kill switch, Capacitor guard; Bitmedia
+// verification meta only until approval (enabled must stay false).
+if (!ads.includes("https://appsha.adsgravity.io/js/script.js?wkey=KsHDFGb2sT"))
+  bad("cointraffic unified code missing/changed");
+for (const marker of ["cointrafficHtml", "__rpCointraffic", "COINTRAFFIC_ENABLED"])
+  if (!ads.includes(marker)) bad(`cointraffic loader lost ${marker}`);
+if (!/export const BITMEDIA_ENABLED = false;/.test(ads))
+  bad("BITMEDIA_ENABLED must stay false until approval + banner codes");
+if (!csp.includes("https://appsha.adsgravity.io"))
+  bad("CSP missing Cointraffic script host");
+const adsTxt = read("public/ads.txt");
+if (!adsTxt.includes("cointraffic.com, 119019, DIRECT"))
+  bad("ads.txt missing Cointraffic DIRECT line");
 
 // Density: templates that exist in this tree (full tree in CI).
 const TEMPLATES = [
