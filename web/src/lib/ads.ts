@@ -517,6 +517,16 @@ export const MAX_NETWORKS_PER_PAGE = 3;
 /** HilltopAds trial master kill switch (formats + codes at file end). */
 export const HILLTOP_TRIAL_ENABLED = true;
 
+/** Monetag master kill switch (zones + loaders at file end). */
+export const MONETAG_ENABLED = true;
+export const MONETAG_INPAGE_ENABLED = true;
+export const MONETAG_PUSH_ENABLED = true;
+export const MONETAG_INPAGE_ZONE = "12479643";
+export const MONETAG_PUSH_ZONE = "12479645";
+export const MONETAG_INPAGE_SRC = "https://nap5k.com/tag.min.js";
+export const MONETAG_PUSH_SRC =
+  "https://5gvci.com/act/files/tag.min.js?z=12479645";
+
 export const AD_NETWORKS: AdNetworkConfig[] = [
   { name: "adsense", enabled: true, configured: true,
     slots: ["side", "afterData", "mid", "listing", "side2", "feed", "wide"], sizes: ["responsive"], weight: 100 },
@@ -694,14 +704,6 @@ export const hilltopTrialHtml = (name: HilltopTrialName): string => {
 // flags below. Never in the Capacitor shell, never on noAds surfaces
 // (Base gates the fragments). Sexual/misleading creative = flip
 // MONETAG_ENABLED to false at once and redeploy.
-export const MONETAG_ENABLED = true;
-export const MONETAG_INPAGE_ENABLED = true;
-export const MONETAG_PUSH_ENABLED = true;
-export const MONETAG_INPAGE_ZONE = "12479643";
-export const MONETAG_PUSH_ZONE = "12479645";
-export const MONETAG_INPAGE_SRC = "https://nap5k.com/tag.min.js";
-export const MONETAG_PUSH_SRC =
-  "https://5gvci.com/act/files/tag.min.js?z=12479645";
 
 export type MonetagFormat = "inPagePush" | "push";
 
