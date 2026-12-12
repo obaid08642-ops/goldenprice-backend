@@ -1,7 +1,7 @@
 {
  "country": "AE",
  "tier": 2,
- "verifiedAt": "2026-12-11",
+ "verifiedAt": "2026-12-12",
  "confidence": "low",
  "defaultKarat": 22,
  "gold": {
@@ -32,12 +32,14 @@
   "importDutyPct": null,
   "makingPct": null,
   "barPremiumPct": {
+   "250g": 24.03,
+   "500g": 22.68,
    "1000g": 13.54
   },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "Wave1 gold ladder unchanged. Wave4 2026-12-11 silver added: MINT Jewels Dubai/Sharjah/Abu Dhabi, 11 in-stock 1kg brands median AED 5,720 then 5,740, two samples ~65min apart, mean premium vs spot x FX; 250/500g out of stock excluded. Investment bars VAT zero-rated. Low confidence.",
+ "notes": "Wave1 gold ladder unchanged. Wave4 2026-12-11 silver 1kg 13.54 (MINT median) kept. Wave13 2026-12-12 silver depth: 250/500g median of iGold (lic. 531844, Deira), FK Jewellers UAE and Best Gold LLC (lic. 822612, Deira) in-stock plain 999 bars vs spot 43.77 USD/oz x AED peg 3.6725; MINT 250/500 out of stock online excluded. Investment bars VAT zero-rated. Low confidence.",
  "sources": [
   {
    "name": "UAE Ministry of Finance - Executive Regulation of Federal Decree-Law No. 8 of 2017 (Cabinet Decision No. 52 of 2017), Article 36",
@@ -88,6 +90,24 @@
    "url": "https://www.mintjewels.com/silver/bars",
    "what": "Wave4 2026-12-11 silver 1kg in-stock median, two samples ~65min apart; seller states lowest premium AED 660 over metal value.",
    "quote": "Today the 1kg Tigris Gold Silver Bar has the lowest premium: AED 660 over its metal value of AED 5,050 (13.1%)."
+  },
+  {
+   "name": "iGold (Kuber Jewellery LLC, Deira Gold Souk, trade licence 531844)",
+   "url": "https://igold.ae/silver-bars",
+   "what": "Wave13 2026-12-12 sample 1 14:57 UTC in-stock plain Emirates 999 bars: 250g AED 1,568.08, 500g AED 2,991.15 (1000g AED 5,842.30 not coded; wave4 1kg kept). Median input.",
+   "quote": "250 Gram Silver Bar Emirates Gold 250 Gram Silver Bar Emirates Gold 1,568.08 AED"
+  },
+  {
+   "name": "FK Jewellers UAE",
+   "url": "https://ae.fkjewellers.com/products/emirates-250-grams-silver-bar-in-999-silver-fkjgbrsl2184",
+   "what": "Wave13 2026-12-12 sample 1 14:58 UTC in-stock plain 999 bars: 250g Emirates AED 1,695.00, 500g BTC AED 3,341.40 (cheapest 500g on site). Median input.",
+   "quote": "Emirates 250 Grams Silver Bar in 999 Silver - FKJGBRSL2184, In stock, 1,695.00"
+  },
+  {
+   "name": "Best Gold LLC (Deira Gold Souq, Dubai licence 822612)",
+   "url": "https://web.bestgold.ae/en/products/emirates-gold-250g-silver-cast-bar",
+   "what": "Wave13 median seller: 250g AED 1,602.50 and 500g AED 3,170.00 in stock (2 items each; prices read in search index crawl 2026-12-11, stock re-confirmed on opened pages 2026-12-12 14:58 UTC, price field JS-rendered). Median of the three sellers at both sizes.",
+   "quote": "Emirates Gold 250g Silver Cast Bar AED 1,602.50 SKU : 250SEG |Available in Stock (2 Items)"
   }
  ]
 }
