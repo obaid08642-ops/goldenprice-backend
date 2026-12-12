@@ -558,6 +558,34 @@ if (ed4 && view === "asset" && tail) {
 const ed6Paras = view === "home" ? homeParas : tailParas;
 const ed6Head = view === "home" ? homeHead : tailHead;
 
+// Editorial batch 7 (AdSense low-value fix, pieces 31-32 beyond the 30):
+// the price-alert reading piece — the one AssetPage surface still without
+// a deep piece after batch 6 (#550). Salvaged from the parallel batch-6
+// branch in #551 (close-only duplicate of home/tail/terms) and rebased on
+// current main; EN/AR inline (established pattern); every figure computed
+// from data already on the page; no upstream provider named; no
+// update-interval claim is made for any asset class.
+const alertParas: string[] = [];
+let alertHead = "";
+if (ed4 && view === "asset") {
+  const it = data.items[a.sym];
+  const lp = local(c, a, unit);
+  const vol7 = it?.perf?.d7 != null ? Math.abs(it.perf.d7) : null;
+  const band = lp != null && vol7 != null && vol7 > 0 ? Math.abs(lp) * vol7 / 100 : null;
+  if (lp != null) {
+  alertHead = arLang ? `تنبيه سعر ${aName}: كيف تختار عتبة لا تزعجك ولا تفوتك` : `A price alert for ${aName}: choosing a threshold that neither nags nor misses`;
+  alertParas.push(arLang
+    ? `التنبيه الجيد يبدأ من تقلّب الأصل نفسه لا من رقم تتمناه. ${aName} عند ${fmt(lang, lp)} ${isIdx ? "نقطة" : country.cur} لكل ${uName} الآن${vol7 != null ? `، وتحرّك بنسبة ${pct(lang, it!.perf!.d7)} في الأسبوع الماضي وحده` : ""}. عتبة أقرب إلى السعر الحالي من حركة أسبوع عادية ستُطلق التنبيه على ضجيج السوق اليومي حتى تتجاهله، وعتبة أبعد بكثير من أي حركة معقولة لن تُطلق أبدًا. القاعدة العملية: ضع العتبة عند مستوى يغيّر قرارك فعلًا لو بُلغ، لا عند مستوى يثير فضولك فقط${band != null ? ` — فحركة أسبوع كالماضية تعادل هنا نحو ${fmt(lang, band)} ${isIdx ? "نقطة" : country.cur} لكل ${uName}، وهي مقياس طبيعي لأدنى مسافة ذات معنى` : ""}.`
+    : `A good alert starts from the asset's own volatility, not from a number you wish for. ${aName} stands at ${fmt(lang, lp)} ${isIdx ? "points" : country.cur} per ${uName} now${vol7 != null ? `, and moved ${pct(lang, it!.perf!.d7)} in the past week alone` : ""}. A threshold closer to the current price than an ordinary week's move will fire on daily market noise until you start ignoring it, while one far beyond any plausible move will never fire at all. The practical rule: set the threshold at a level that would actually change your decision if reached, not one that merely satisfies curiosity${band != null ? ` — a week like the last one is worth about ${fmt(lang, band)} ${isIdx ? "points" : country.cur} per ${uName} here, a natural yardstick for the smallest meaningful distance` : ""}.`);
+  alertParas.push(arLang
+    ? `وفرّق بين اتجاهين يختلطان كثيرًا: تنبيه «فوق» يخبرك أن السعر تجاوز عتبتك صعودًا، وهو ما يهم من ينتظر فرصة بيع أو يخشى غلاء شراء قادم، وتنبيه «تحت» يخبرك أنه هبط دونها، وهو ما يهم من ينتظر سعر شراء. الرقم نفسه باتجاهين مختلفين رسالتان مختلفتان تمامًا. وتذكّر أن العتبة بعملة هذه الصفحة ووحدتها: إن تحرك سعر صرف ${country.cur} وحده فقد يُطلق التنبيه دون أن يتحرك ${aName} عالميًا، لأن الرقم المحلي طبقتان كما تشرح هذه الصفحة.`
+    : `Separate two directions that are often confused: an "above" alert tells you the price crossed your threshold upward, which matters if you await a selling opportunity or fear a dearer purchase ahead, while a "below" alert tells you it fell under it, which matters if you await a buying price. The same number in opposite directions is two entirely different messages. And remember the threshold is in this page's currency and unit: if the ${country.cur} exchange rate alone moves, the alert can fire without ${aName} moving globally at all, because the local figure has two layers, as this page explains.`);
+  alertParas.push(arLang
+    ? `أخيرًا، التنبيه إشارة للنظر لا أمر تنفيذ: حين يصلك، افتح الصفحة وقارن السعر عندها بسعر بائعك الفعلي بما فيه من علاوة ومصنعية وضريبة، فقد يكون السوق تحرك مجددًا بين إطلاق التنبيه وقراءتك. تنبيه واحد مدروس عند مستوى يهمك خير من عشرة تنبيهات عند مستويات متقاربة تحوّل هاتفك إلى شريط أسعار. المصدر: قاعدة بيانات رادار الأسعار.`
+    : `Finally, an alert is a signal to look, not an instruction to act: when it reaches you, open the page and compare the price then with your seller's actual price, premium, making charge and tax included, because the market may have moved again between the alert firing and your reading it. One considered alert at a level that matters to you beats ten alerts at nearby levels that turn your phone into a price ticker. Source: Radar Price database.`);
+  }
+}
+
 const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: country.cur, view, slug: a.slug, sym: a.sym, unit, tola: !!country.tola, heroHref: view === "home" ? url(lang, country.code, "gold") : undefined, api: import.meta.env.PUBLIC_API_URL || "https://api.radarprice.org",
   ui: { geo_ask: t(lang, "geo_ask", { country: "{country}", cur: "{cur}" }), geo_yes: t(lang, "geo_yes"), geo_no: t(lang, "geo_no"), updated: t(lang, "updated_label"), conv_result: t(lang, "conv_result", { amount: "{amount}", from: "{from}", value: "{value}", to: "{to}" }), calc_value: t(lang, "calc_value"), zakat_due: t(lang, "zakat_due"), zakat_below: t(lang, "zakat_below"), tax_nodata: t(lang, "tax_nodata"), wl_add: t(lang, "wl_add"), wl_remove: t(lang, "wl_remove") },
   statics: `/boot/${lang}.json` });
@@ -905,6 +933,11 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
 
     {ed6Paras.length > 0 && (
       <section class="card prose" id="editorial6"><h2>{ed6Head}</h2>{ed6Paras.map((p) => <p>{p}</p>)}
+      <p><a href={`/${lang}/methodology/`}>{arLang ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p></section>
+    )}
+
+    {view === "asset" && alertParas.length > 0 && (
+      <section class="card prose" id="editorial7"><h2>{alertHead}</h2>{alertParas.map((p) => <p>{p}</p>)}
       <p><a href={`/${lang}/methodology/`}>{arLang ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p></section>
     )}
 

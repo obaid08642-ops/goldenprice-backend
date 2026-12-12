@@ -132,6 +132,26 @@ if ((lang === "en" || ed5Ar) && legal === "terms") {
     : `The third core point is separating money from the figure. Pages may carry labelled advertising and partner links disclosed beside the link itself, and we may earn a commission if you buy through one at no extra cost to you, but neither advertising nor commission changes any price, estimate or ranking shown; the figure is computed from the data before any commercial relationship around the page exists. Nothing here is investment advice, and we do not sell gold, hold money or execute trades. If you find a figure you believe is wrong, your route is the contact page with the evidence, and a confirmed correction appears everywhere the figure is shown. Source: Radar Price database.`);
 }
 
+
+// Editorial batch 7: deep original piece for the privacy page (piece 32
+// beyond the 30) — the last legal page without one after batch 6 (#550
+// terms). Salvaged from #551 and rebased on current main; EN/AR inline;
+// figures computed; no upstream provider named.
+const privParas: string[] = [];
+let privHead = "";
+if ((lang === "en" || ed5Ar) && legal === "privacy") {
+  privHead = ed5Ar ? "ما البيانات التي تحتاجها صفحة أسعار أصلًا؟" : "What data does a price page actually need?";
+  privParas.push(ed5Ar
+    ? `ابدأ من سؤال بسيط: ما الذي يحتاجه موقع يعرض أسعارًا في ${COUNTRIES.length} دولة بـ${ALL_LANGS.length} لغة ليعمل؟ يحتاج أن يعرف لغتك ودولتك وعملتك المفضلة ليعرض الرقم الصحيح من أول مرة، وهذا اختيار تحفظه أنت في متصفحك ويبقى عندك. ويحتاج أن يرى طلب الصفحة نفسه كما يراه أي خادم ويب. ما لا يحتاجه هو اسمك أو موقعك الدقيق أو سجل تصفحك لعرض سعر غرام ذهب؛ فالسعر واحد لكل الزوار في اللحظة نفسها، ولا يتغير بحسب من يقرأه. كل بيان يُطلب فوق ذلك يجب أن يبرر نفسه بخدمة اخترتها أنت.`
+    : `Start from a simple question: what does a site showing prices in ${COUNTRIES.length} countries and ${ALL_LANGS.length} languages need in order to work? It needs to know your preferred language, country and currency so it shows the right figure first time, and that is a choice stored in your own browser, staying with you. It needs to see the page request itself, as any web server does. What it does not need is your name, your precise location, or your browsing history in order to show a gram price for gold; the price is the same for every visitor at the same moment and does not change according to who reads it. Any data asked for beyond that must justify itself by a service you chose.`);
+  privParas.push(ed5Ar
+    ? `لهذا تنقسم بياناتك هنا إلى ثلاث طبقات لا تخلط بينها. طبقة عندك: تفضيلاتك ومقتنياتك في أداة «ذهبي» محفوظة في متصفحك، لا تصل إلينا ولا نستطيع قراءتها أو حذفها عنك. وطبقة عندنا بطلبك: بريدك حين تطلب مفتاح واجهة برمجية أو تنبيه سعر أو تراسلنا، وهو ما يمكّن الخدمة نفسها ويمكنك طلب حذفه من صفحة حذف البيانات. وطبقة عند أطراف الإعلان والقياس المسماة في القسم التالي، وهي ليست لازمة لعرض الأسعار بل لتمويل الموقع، وفي المناطق التي تشترط الموافقة لا تعمل قبل موافقتك. معرفة أي طبقة يقع فيها بيان ما هي معرفة من تطلب منه حذفه.`
+    : `Your data here therefore falls into three layers that should not be confused. A layer with you: your preferences and your holdings in the My Gold tool are stored in your browser, never reach us, and we can neither read nor delete them for you. A layer with us at your request: your email when you ask for an API key or a price alert or write to us, which is what makes that service possible and which you can ask to delete through the data-deletion page. And a layer with the advertising and measurement parties named in the section below, which is not needed to show prices but to fund the site, and in regions that require consent does not operate before you consent. Knowing which layer a piece of data sits in is knowing whom to ask to delete it.`);
+  privParas.push(ed5Ar
+    ? `القاعدة التي نحاسب أنفسنا بها: لا نجمع بيانًا لا نستطيع شرح خدمته لك بجملة واحدة، ولا نبيع بياناتك، ولا نربط سعرًا تراه بهوية من يراه. وإن وجدت في أي صفحة طلبًا لبيان لا يطابق هذه القاعدة فراسلنا على بريد الدعم مع رابط الصفحة، فإما أن نشرح الخدمة أو نزيل الطلب. الخصوصية عندنا ليست نصًا في أسفل الموقع، بل نتيجة لتصميم لا يحتاج بياناتك ليعرض رقمه. المصدر: قاعدة بيانات رادار الأسعار.`
+    : `The rule we hold ourselves to: we collect no data whose service to you we cannot explain in one sentence, we do not sell your data, and we do not tie a price you see to the identity of who sees it. If you find any page asking for data that does not fit that rule, write to the support email with the page link, and we will either explain the service or remove the request. Privacy here is not a text at the foot of the site; it is the result of a design that does not need your data to show its number. Source: Radar Price database.`);
+}
+
 const toolsHeading = lang === "ar" ? "أدواتنا الأصلية وصفحات الثقة" : lang === "en" ? "Our original tools and trust pages" : t(lang, "about");
 
 const ui = { ok: t(lang, legal === "contact" ? "contact_ok" : "dev_key"), err: t(lang, legal === "contact" ? "contact_err" : "dev_err") };
@@ -146,6 +166,10 @@ const ui = { ok: t(lang, legal === "contact" ? "contact_ok" : "dev_key"), err: t
     )}
     {termsParas.length > 0 && (
       <section class="card prose"><h2>{termsHead}</h2>{termsParas.map((p) => <p>{p}</p>)}
+      <p><a href={`/${lang}/methodology/`}>{ed5Ar ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p></section>
+    )}
+    {privParas.length > 0 && (
+      <section class="card prose"><h2>{privHead}</h2>{privParas.map((p) => <p>{p}</p>)}
       <p><a href={`/${lang}/methodology/`}>{ed5Ar ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p></section>
     )}
     {(legal === "about" || legal === "methodology") && (
