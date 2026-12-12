@@ -52,9 +52,17 @@ need("styles/global.css", [".homeintro:has(>#brief)",".pairintro{grid-template-c
   "grid-template-columns:minmax(0,900px) 336px",
   "minmax(0,900px) 336px 162px",
   ".adrail2{display:none",
-  ".withrail:has(>.adrail .adslot){grid-template-columns:minmax(0,860px) 336px",
+  // Audit 2026-12-12: row 1258px (860+22+336 fits, content truly
+  // 860px); rail track only while a rail unit is uncollapsed (no
+  // dead 336px gutter when all collapse); rail4 spans both columns.
+  ".m{max-width:1258px",
+  "max-width:1486px",
+  '.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]),>.adrail .adslot[data-ad-filled="1"]){grid-template-columns:minmax(0,860px) 336px',
+  '.adrail .adslot[data-ad-slot-name="rail4"]',
+  "grid-column:1/-1",
   "@media(max-width:380px)","@media(max-width:329px)",
   ".withrail table:not(.twide){width:100%}"]);
+if (read("styles/global.css").includes(".withrail:has(>.adrail .adslot){")) { console.error("EMPTY RAIL TRACK reserved when all rail units collapse"); fail++; }
 // Owner 2026-12-12: rail ad must stay in-flow, never sticky/fixed.
 if (/\.adrail\{[^}]*position:(sticky|fixed)/.test(read("styles/global.css"))) { console.error("STICKY RAIL adrail must be static in-flow"); fail++; }
 if (fail) { console.error(`check-space-layout: ${fail} failure(s)`); process.exit(1); }

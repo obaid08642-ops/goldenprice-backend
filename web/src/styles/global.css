@@ -29,7 +29,7 @@ a{color:inherit;text-decoration:none}
 .hd.hd-hide{transform:translateY(-100%)}
 .hd:focus-within{transform:none}
 @media (prefers-reduced-motion:reduce){.hd{transition:none}}
-.hd-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:0 20px;height:64px}
+.hd-in{max-width:1258px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:0 20px;height:64px}
 .lg{flex:none;font-weight:700;font-size:20px;display:flex;align-items:center;gap:8px;white-space:nowrap}
 .lv{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin-inline-start:2px}
 /* The header's Live label sits on the navy bar, not on a card: --mut is tuned
@@ -94,7 +94,7 @@ a{color:inherit;text-decoration:none}
 .sel,.dd-b,.ic{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:99px;font:inherit;font-size:13px;font-weight:500;padding:7px 12px;cursor:pointer;max-width:200px}
 .ic{width:40px;height:40px;padding:0;display:grid;place-items:center;font-size:15px}
 
-.m{max-width:1240px;margin:16px auto 40px;padding:0 20px;display:grid;gap:14px}
+.m{max-width:1258px;margin:16px auto 40px;padding:0 20px;display:grid;gap:14px}
 .tk{display:flex;overflow:hidden;white-space:nowrap;font-size:13px;color:var(--mut);padding:2px 4px}
 .tk b{color:var(--fg);font-weight:600}
 .sr{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:7px 8px;padding-inline-start:16px;box-shadow:var(--sh)}
@@ -217,7 +217,7 @@ th.n,td.n{text-align:end}
 .al .b{width:44px;height:44px;border-radius:14px;background:var(--acc);display:grid;place-items:center;color:var(--onacc);font-size:18px}
 .al .go{margin-inline-start:auto;background:var(--ink);color:var(--onink);border-radius:12px;padding:9px 18px;font-weight:600;white-space:nowrap}
 .faq details{border-bottom:1px solid var(--line);padding:12px 0}.faq summary{cursor:pointer;font-weight:600}.faq p{margin-top:8px;color:var(--mut)}
-.ft{max-width:1240px;margin:0 auto;padding:6px 20px calc(40px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;color:var(--mut);font-size:12px}
+.ft{max-width:1258px;margin:0 auto;padding:6px 20px calc(40px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;color:var(--mut);font-size:12px}
 .ft nav{display:flex;flex-wrap:wrap;gap:6px 16px;min-width:0}.ft>*{min-width:0}
 h1{font-size:23px;font-weight:800;letter-spacing:-.01em}
 .prose{max-width:70ch}.prose p{margin:10px 0;color:var(--fg)}.prose h1{margin-bottom:10px}
@@ -322,14 +322,14 @@ code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px;direction:lt
 .fxstrip .fxi{font-size:13.5px;color:var(--mut);white-space:nowrap}
 .fxstrip .fxi b{color:var(--fg)}
 
-.hd-nav{max-width:1240px;margin:0 auto;padding:0 20px 9px}
+.hd-nav{max-width:1258px;margin:0 auto;padding:0 20px 9px}
 /* The nav row must never push an item off-screen: .nav is a nowrap flex
    row whose items cannot shrink below their (long, esp. Arabic) labels,
    and body{overflow-x:hidden} clipped the excess — on EG pages the 13th
    item (coins) lost its tail mid-word. Wrapping is the guarantee: any
    item that cannot fit flows to a second row inside the navy band
    instead of running off the edge. The >=1181px band below tightens
-   padding/font just enough that AR + EN keep one line at the 1200px
+   padding/font just enough that AR + EN keep one line at the 1218px
    content cap; wrap remains as the net for narrower desktops and for
    wider-rendering languages/fonts. */
 .hd-nav .nav{margin-inline:0;flex-wrap:wrap}
@@ -356,7 +356,7 @@ code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px;direction:lt
    so small accents keep >=3:1 contrast on the cream background). It is used
    only for these small accents, the live dot and table-row hover — never
    for large surfaces or body text. */
-.appstrip{max-width:1240px;margin:26px auto 0;padding:20px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line)}
+.appstrip{max-width:1258px;margin:26px auto 0;padding:20px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line)}
 .appstrip[hidden]{display:none}
 .app-main{flex:1 1 420px;min-width:0}
 .app-h{font-size:17px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
@@ -618,25 +618,36 @@ html.rp-app .withrail{grid-template-columns:minmax(0,860px)!important}
    rail sits beside it; the pair centres in the 1200px row. An empty
    or unconfigured rail collapses without stretching the data column.
    Logical/grid placement only, so RTL mirrors automatically. */
-/* Rail track is stable once a rail slot rendered: if both rail units
-   no-fill and collapse, the data column keeps its position instead
-   of recentering (Phase 1.7) — no page jump on collapse. */
+/* Rail track exists only while at least one rail unit is uncollapsed
+   (audit 2026-12-12, supersedes Phase 1.7 stable track): partial
+   collapse keeps the track; total collapse drops it instead of
+   reserving a dead 336px gutter beside the content. */
 /* APPROVED end-rail layout 2026-12-12 evening (mockups layout-ar/en):
    content FIRST in grid order = inline-START side (RTL right, LTR
    left — reading start), ad strip LAST = inline-END side (RTL left,
    LTR right) via logical grid flow; DOM order unchanged. Strip is
    TWO 160px columns side by side (162+12+162=336px) with varied
-   stacked units: rail 160x600 + rail2 160x300 side by side, rail3
-   300x250 spanning both, rail4 160x300, rail5 320x50 spanning both.
-   In-content/top/bottom units kept. 860+22+336=1218, content flexes
-   to the 1200px row. Empty strip units collapse, no white boxes. */
+   stacked units: rail 160x600 + rail2 160x300 side by side, then
+   rail3 300x250, rail4 320x50/250x250 and rail5 320x50, each
+   spanning both columns (audit fix: rail4 as a lone 160 column left
+   its row's other column empty and competed for the sole 160x300
+   key). In-content/top/bottom units kept. Row widened 1240->1258px
+   (1218px inner) so 860+22+336=1218 fits exactly and content is
+   truly 860px, not squeezed to 842px. The ~300px under rail2 beside
+   the 600px rail is inventory-bound (one Adsterra 160x300 key,
+   Adcash has no 160 zone — no second 160 unit exists to stack
+   there); frames hug their creative (align-self:start) so it reads
+   as page background, never an empty stretched frame. Empty strip
+   units collapse, no white boxes; if EVERY rail unit collapses the
+   336px track itself goes and content recentres (audit fix — the
+   track was reserved even when all units were empty). */
 .withrail{grid-template-columns:minmax(0,860px);justify-content:center;align-items:start}
-.withrail:has(>.adrail .adslot){grid-template-columns:minmax(0,860px) 336px;gap:22px}
+.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]),>.adrail .adslot[data-ad-filled="1"]){grid-template-columns:minmax(0,860px) 336px;gap:22px}
 .withrail>.railmain{order:0}
 .withrail>.adrail{order:1;grid-template-columns:162px 162px;gap:12px}
 .withrail>.adrail2{order:2}
-.adrail .adslot[data-ad-slot-name="rail3"],.adrail .adslot[data-ad-slot-name="rail4"],.adrail .adslot[data-ad-slot-name="rail5"]{display:block}
-.adrail .adslot[data-ad-slot-name="rail3"],.adrail .adslot[data-ad-slot-name="rail5"]{grid-column:1/-1}
+.adrail .adslot{align-self:start}
+.adrail .adslot[data-ad-slot-name="rail3"],.adrail .adslot[data-ad-slot-name="rail4"],.adrail .adslot[data-ad-slot-name="rail5"]{display:block;grid-column:1/-1}
 .adrail .adslot[data-ad-slot-name="rail"]{order:1}
 .adrail .adslot[data-ad-slot-name="rail2"]{order:2}
 .adrail .adslot[data-ad-slot-name="rail3"]{order:3}
@@ -728,16 +739,18 @@ th.n,td.n{width:1%}
 /* >=1280px the data column is truly 860px, so paired blocks sit side
    by side again instead of stacking with dead width beside them. */
 @media(min-width:1280px){.withrail .two{grid-template-columns:1fr 1fr}}
-/* >=1440px: row widens to 1480px, data 900px (~70% of the occupied
+/* >=1440px: row widens to 1486px, data 900px (~70% of the occupied
    rail+data width), rail 302px inline-start; the 160px second column
    (inline-end) joins ONLY when its distinct-inventory slot rendered
    and is not empty — otherwise the pair simply centres, no gutter. */
 @media(min-width:1440px){
-.m,.hd-in,.hd-nav,.ft,.appstrip{max-width:1480px}
+/* 1486px row (1446px inner): 900+24+336+24+162=1446 fits exactly —
+   at 1480px the second column squeezed content by 6px. */
+.m,.hd-in,.hd-nav,.ft,.appstrip{max-width:1486px}
 .withrail{grid-template-columns:minmax(0,1000px)}
-.withrail:has(>.adrail .adslot){grid-template-columns:minmax(0,900px) 336px;gap:24px}
-.withrail:has(>.adrail2 .adslot){grid-template-columns:minmax(0,900px) 162px;gap:24px}
-.withrail:has(>.adrail .adslot):has(>.adrail2 .adslot){grid-template-columns:minmax(0,900px) 336px 162px;gap:24px}
+.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]),>.adrail .adslot[data-ad-filled="1"]){grid-template-columns:minmax(0,900px) 336px;gap:24px}
+.withrail:has(>.adrail2 .adslot:not([data-ad-empty="1"]),>.adrail2 .adslot[data-ad-filled="1"]){grid-template-columns:minmax(0,900px) 162px;gap:24px}
+.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]),>.adrail .adslot[data-ad-filled="1"]):has(>.adrail2 .adslot:not([data-ad-empty="1"]),>.adrail2 .adslot[data-ad-filled="1"]){grid-template-columns:minmax(0,900px) 336px 162px;gap:24px}
 .adrail2:has(.adslot:not([data-ad-empty="1"]),.adslot[data-ad-filled="1"]){display:grid;gap:14px}
 }
 .htiles{align-items:start}

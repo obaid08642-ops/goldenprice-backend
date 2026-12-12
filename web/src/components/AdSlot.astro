@@ -20,15 +20,20 @@ const rotated =
   net === "adsterra" ? adsterraSlotHtml(name, lang)
   : net === "adcash" ? adcashSlotHtml(name, lang)
   : "";
-// Approved end-rail strip (2026-12-12 mockup): the rail slot also
-// renders the stacked varied units under rail/rail2 (rail3 spanning
-// both 160px columns, rail4 second-column, rail5 spanning strip),
-// rotating through the same registry. One choke point here gives
-// every withrail template the full strip without template edits;
+// Approved end-rail strip (2026-12-12 mockup; audit fix same day):
+// the rail2 slot also renders the stacked varied units under
+// rail/rail2 (rail3/rail4/rail5, each spanning both 160px columns),
+// rotating through the same registry. It renders from rail2, NOT
+// rail, so DOM order is rail, rail2, rail3, rail4, rail5 — rendering
+// it inside rail put the strip before rail2 and the loader's greedy
+// assignment stole the sole Adsterra 160x300 key from rail2 (the
+// loader also reserves that key by priority now; see lib/ads.ts).
+// Every withrail template pairs rail+rail2, so one choke point here
+// gives them all the full strip without template edits;
 // in-content/top/bottom slots are untouched. Strip stack is
 // desktop-only via CSS (<1024px hidden, loader collapses it there
 // without consuming a key/zone).
-const strip = name === "rail"
+const strip = name === "rail2"
   ? (["rail3", "rail4", "rail5"] as const).map((n) => {
       const sn = pickNetwork(n, lang, Astro.url.pathname);
       return sn === "adsterra" ? adsterraSlotHtml(n, lang)
