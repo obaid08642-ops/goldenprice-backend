@@ -46,13 +46,13 @@ need("components/AssetPage.astro", ['class="homeintro"','withrail: view !== "hom
 need("styles/global.css", [".homeintro:has(>#brief)",".pairintro{grid-template-columns",
   ".adrail{min-width:0;display:grid;gap:14px;align-content:start}",
   ".withrail{grid-template-columns:minmax(0,860px)",
-  "grid-template-columns:302px minmax(0,860px)",
-  ".withrail>.adrail{order:-1}",
+  "grid-template-columns:minmax(0,860px) 336px",
+  ".withrail>.adrail{order:1;grid-template-columns:162px 162px",
   "@media(min-width:1440px)",
-  "grid-template-columns:302px minmax(0,900px)",
-  "302px minmax(0,900px) 162px",
+  "grid-template-columns:minmax(0,900px) 336px",
+  "minmax(0,900px) 336px 162px",
   ".adrail2{display:none",
-  ".withrail:has(>.adrail .adslot){grid-template-columns:302px minmax(0,860px)",
+  ".withrail:has(>.adrail .adslot){grid-template-columns:minmax(0,860px) 336px",
   "@media(max-width:380px)","@media(max-width:329px)",
   ".withrail table:not(.twide){width:100%}"]);
 // Owner 2026-12-12: rail ad must stay in-flow, never sticky/fixed.
