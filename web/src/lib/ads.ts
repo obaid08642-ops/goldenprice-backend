@@ -106,7 +106,7 @@ export const adSlotHtml = (
 ): string => {
   const net = pickNetwork(name, lang, pageKey);
   if (net === "adsense")
-    return `<div class="adslot" data-ad-network="adsense" data-ad-slot-name="${name}" role="complementary" aria-label="Advertisement"><span class="adlabel">${adLabel(lang)}</span><ins class="adsbygoogle" style="display:block" data-ad-client="${ADSENSE_CLIENT}" data-ad-slot="${AD_SLOTS[name]}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});(function(d){var iv=setInterval(function(){if(d.querySelector("iframe")){d.setAttribute("data-ad-filled","1");clearInterval(iv)}},500);setTimeout(function(){clearInterval(iv)},60000)})(document.currentScript.parentElement);</script></div>`;
+    return `<div class="adslot" data-ad-network="adsense" data-ad-slot-name="${name}" role="complementary" aria-label="Advertisement"><span class="adlabel">${adLabel(lang)}</span><ins class="adsbygoogle" style="display:block" data-ad-client="${ADSENSE_CLIENT}" data-ad-slot="${AD_SLOTS[name]}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});(function(d){var iv=setInterval(function(){if(d.querySelector("iframe")){d.setAttribute("data-ad-filled","1");clearInterval(iv)}},500);setTimeout(function(){clearInterval(iv);if(d.getAttribute("data-ad-filled")!=="1")d.setAttribute("data-ad-empty","1")},12000)})(document.currentScript.parentElement);</script></div>`;
   if (net === "adsterra") return adsterraSlotHtml(name, lang);
   if (net === "adcash") return adcashSlotHtml(name, lang);
   // clickadu railL: zone id alone is not a loader; until its banner
@@ -192,6 +192,51 @@ export const AD_SLOT_PLAN: Record<
   railL: { sizes: ["160x600", "160x300"], reserveD: 600, reserveM: 300 },
 };
 
+/** Phase 3 mobile plan (<=380px, owner screenshots 2026-12-12): a
+    SEPARATE, non-competing size plan per slot, built only from the
+    existing keys/zones (no invented inventory). At <=380px the only
+    banner units that exist are Adsterra 320x50, Adsterra 300x250 and
+    Adcash 300x250 — three distinct units for up to six slots — so
+    each slot lists those units in its own preference order (in-column
+    strips prefer 320x50, squares prefer a 300x250, side/side2 prefer
+    opposite networks' 300x250) and the loader assigns them by
+    matching (max filled slots, DOM/preference tie-break) instead of
+    greedy DOM theft. Losers collapse immediately at assignment: no
+    160x300 in a wide frame ever at <=380px, no reserve, no label.
+    A guaranteed first size per slot still needs duplicate
+    placements from the panels (Phase 4 owner codes); this is the
+    maximum non-competing assignment the current inventory allows.
+    bottom keeps native first with a 300x250-only fallback. */
+export type MobileAdCandidate = {
+  net: "adsterra" | "adcash";
+  size: "300x250" | "320x50";
+};
+export const MOBILE_SLOT_PLAN: Record<AdSlotName, MobileAdCandidate[]> = {
+  side: [{ net: "adsterra", size: "300x250" }, { net: "adcash", size: "300x250" }, { net: "adsterra", size: "320x50" }],
+  side2: [{ net: "adcash", size: "300x250" }, { net: "adsterra", size: "300x250" }, { net: "adsterra", size: "320x50" }],
+  afterData: [{ net: "adsterra", size: "320x50" }, { net: "adcash", size: "300x250" }, { net: "adsterra", size: "300x250" }],
+  mid: [{ net: "adsterra", size: "320x50" }, { net: "adsterra", size: "300x250" }, { net: "adcash", size: "300x250" }],
+  feed: [{ net: "adcash", size: "300x250" }, { net: "adsterra", size: "300x250" }, { net: "adsterra", size: "320x50" }],
+  wide: [{ net: "adsterra", size: "320x50" }, { net: "adcash", size: "300x250" }, { net: "adsterra", size: "300x250" }],
+  listing: [{ net: "adsterra", size: "300x250" }, { net: "adsterra", size: "320x50" }, { net: "adcash", size: "300x250" }],
+  rail: [{ net: "adsterra", size: "320x50" }, { net: "adcash", size: "300x250" }, { net: "adsterra", size: "300x250" }],
+  rail2: [{ net: "adsterra", size: "300x250" }, { net: "adcash", size: "300x250" }, { net: "adsterra", size: "320x50" }],
+  bottom: [{ net: "adsterra", size: "300x250" }, { net: "adcash", size: "300x250" }],
+  railL: [],
+};
+
+/** data-ad-mobile attribute: the slot's <=380px candidates with the
+    real existing key/zone for each, in preference order. */
+const mobileAttr = (name: AdSlotName): string => {
+  const cands = MOBILE_SLOT_PLAN[name].filter((c) =>
+    c.net === "adsterra" ? ADSTERRA_ENABLED : ADCASH_ENABLED);
+  if (!cands.length) return "";
+  const list = cands.map((c) => c.net === "adsterra"
+    ? `a:${c.size}:${ADSTERRA_BANNERS[c.size].key}`
+    : `c:${c.size}:${ADCASH_ZONES[c.size].zoneId}`).join(",");
+  return ` data-ad-mobile="${list}"`;
+};
+
 /** Markup for one Adsterra slot (banner candidates or native). The loader
     script (AD_LOADER_JS) fills it client-side; "" while disabled. */
 export const adsterraSlotHtml = (name: AdSlotName, lang?: string | null): string => {
@@ -206,11 +251,11 @@ export const adsterraSlotHtml = (name: AdSlotName, lang?: string | null): string
     // Passback sizes: if the native unit no-fills or injects a bare
     // "undefined", the loader clears it and fills 300x250 from the
     // other network instead of leaving a white 260px box.
-    const pb = `300x250:${ADSTERRA_BANNERS["300x250"].key},320x50:${ADSTERRA_BANNERS["320x50"].key}`;
+    const pb = `300x250:${ADSTERRA_BANNERS["300x250"].key}`;
     const pbc = ADCASH_ENABLED
-      ? ` data-adcash-sizes="300x250:${ADCASH_ZONES["300x250"].zoneId},250x250:${ADCASH_ZONES["250x250"].zoneId}"`
+      ? ` data-adcash-sizes="300x250:${ADCASH_ZONES["300x250"].zoneId}"`
       : "";
-    return `<div class="adslot" data-ad-network="adsterra" data-ad-slot-name="${name}" data-ad-native="${ADSTERRA_TAG_HOST}/21/${ADSTERRA_NATIVE.key}" data-ad-sizes="${pb}"${pbc} style="${style}" role="complementary" aria-label="Advertisement">${label}<div id="${ADSTERRA_NATIVE.containerId}"></div></div><script>${AD_LOADER_JS}</script>`;
+    return `<div class="adslot" data-ad-network="adsterra" data-ad-slot-name="${name}" data-ad-native="${ADSTERRA_TAG_HOST}/21/${ADSTERRA_NATIVE.key}" data-ad-sizes="${pb}"${pbc}${mobileAttr(name)} style="${style}" role="complementary" aria-label="Advertisement">${label}<div id="${ADSTERRA_NATIVE.containerId}"></div></div><script>${AD_LOADER_JS}</script>`;
   }
   const sizes = plan.sizes
     .map((sz) => `${sz}:${ADSTERRA_BANNERS[sz].key}`)
@@ -225,7 +270,7 @@ export const adsterraSlotHtml = (name: AdSlotName, lang?: string | null): string
   const alt = cash
     ? ` data-adcash-sizes="${cash.sizes.map((sz) => `${sz}:${ADCASH_ZONES[sz].zoneId}`).join(",")}"`
     : "";
-  return `<div class="adslot" data-ad-network="adsterra" data-ad-slot-name="${name}" data-ad-sizes="${sizes}"${alt}${pick} style="${style}" role="complementary" aria-label="Advertisement">${label}</div><script>${AD_LOADER_JS}</script>`;
+  return `<div class="adslot" data-ad-network="adsterra" data-ad-slot-name="${name}" data-ad-sizes="${sizes}"${alt}${mobileAttr(name)}${pick} style="${style}" role="complementary" aria-label="Advertisement">${label}</div><script>${AD_LOADER_JS}</script>`;
 };
 
 /** One tiny loader for every Adsterra/Adcash slot on the page (guarded, so the
@@ -260,26 +305,40 @@ export const adsterraSlotHtml = (name: AdSlotName, lang?: string | null): string
     passback is exhausted, the observer/poll runs 60s, a late fill
     un-hides, and a filled slot is NEVER hidden again. fit() hugs the
     frame width (--adw) to the size actually picked, not the first
-    candidate. */
+    candidate. Phase 3 mobile (<=380px): separate non-competing
+    per-slot plans (MOBILE_SLOT_PLAN, 320x50/300x250 only — never
+    160x300 in a wide frame) assigned by matching over the three
+    existing banner units; unassigned slots collapse immediately
+    with no reserve/label. Fill starts above the fold at once and
+    otherwise within a 600px approach range (not 1200px, so fast
+    scrolling cannot fill behind the reader); each mobile attempt
+    is capped at 3s so passback to the other network and collapse
+    land within ~6s of entering that range, while a late fill
+    still un-hides via the 60s watch. Native bottom falls back to
+    300x250 only. */
 export const AD_LOADER_JS = `(function(){if(window.__rpAds)return;window.__rpAds=1;var aclibReady=null,used={},queues={adsterra:[],adcash:[]},busy={};
+var MOBILE380=window.matchMedia?window.matchMedia("(max-width:380px)").matches:window.innerWidth<=380;
 function badText(el){var t=(el.textContent||"").replace(/Advertisement|إعلان/g,"").trim();return t==="undefined"||(/^undefined[\s\S]{0,40}$/.test(t)&&!el.querySelector("iframe,img,a"))}
 function scrub(el){var hit=false,nodes=el.querySelectorAll("*");for(var i=nodes.length-1;i>=0;i--){var n=nodes[i];if(n.className==="adlabel")continue;if((n.textContent||"").trim()==="undefined"&&!n.querySelector("iframe,img")){n.remove();hit=true}}var tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);var tn=[];while(tw.nextNode())tn.push(tw.currentNode);tn.forEach(function(x){if(x.nodeValue.trim()==="undefined"){x.nodeValue="";hit=true}});return hit}
 function filled(el){if(el.getAttribute("data-ad-filled")==="1")return true;var f=el.querySelectorAll("iframe,img");for(var i=0;i<f.length;i++){var n=f[i];if(n.tagName==="IMG"&&n.src&&(n.offsetWidth>0||n.naturalWidth>0))return true;if(n.tagName==="IFRAME"&&((n.offsetWidth>0&&n.offsetHeight>0)||(+n.getAttribute("height")>0&&+n.getAttribute("width")>0)))return true}var c=el.querySelector("[id^=container-]");return !!(c&&(c.querySelector("img,a")||(c.textContent.trim().length>20&&c.textContent.trim()!=="undefined")))}
 function markFilled(el){el.removeAttribute("data-ad-empty");el.setAttribute("data-ad-filled","1")}
-function finalWatch(el){if(filled(el)){markFilled(el);return}var t0=Date.now(),mo=null;var iv=setInterval(function(){scrub(el);if(filled(el)){markFilled(el);clearInterval(iv);if(mo)mo.disconnect();return}if(Date.now()-t0>=12000&&el.getAttribute("data-ad-filled")!=="1")el.setAttribute("data-ad-empty","1");if(Date.now()-t0>=60000){clearInterval(iv);if(mo)mo.disconnect()}},2000);if("MutationObserver" in window){mo=new MutationObserver(function(){if(filled(el)){markFilled(el);clearInterval(iv);mo.disconnect()}});mo.observe(el,{childList:true,subtree:true,attributes:true})}}
+function finalWatch(el){if(filled(el)){markFilled(el);return}var t0=Date.now(),collapseAt=el.__rpDeadline||(t0+12000),mo=null;var iv=setInterval(function(){scrub(el);if(filled(el)){markFilled(el);clearInterval(iv);if(mo)mo.disconnect();return}if(Date.now()>=collapseAt&&el.getAttribute("data-ad-filled")!=="1")el.setAttribute("data-ad-empty","1");if(Date.now()-t0>=60000){clearInterval(iv);if(mo)mo.disconnect()}},500);if("MutationObserver" in window){mo=new MutationObserver(function(){if(filled(el)){markFilled(el);clearInterval(iv);mo.disconnect()}});mo.observe(el,{childList:true,subtree:true,attributes:true})}}
 function fit(el,pick){el.style.minHeight=(pick.h+37)+"px";el.style.setProperty("--adw",(pick.w+2)+"px")}
 function opts(el,attr){if(!el.getAttribute(attr))return[];return el.getAttribute(attr).split(",").map(function(p){var a=p.split(":"),d=a[0].split("x");return{w:+d[0],h:+d[1],id:a[1]}})}
+function mobileOpts(el){if(!el.getAttribute("data-ad-mobile"))return[];var avail=(el.parentElement?el.parentElement.clientWidth:el.clientWidth)-2;return el.getAttribute("data-ad-mobile").split(",").map(function(p){var a=p.split(":"),d=a[1].split("x");return{net:a[0]==="c"?"adcash":"adsterra",w:+d[0],h:+d[1],id:a[2]}}).filter(function(c){return c.w<=avail})}
 function pickSize(el,attr,idKey){var o=opts(el,attr),avail=el.clientWidth-2;for(var j=0;j<o.length;j++)if(o[j].w<=avail&&!used[idKey+o[j].id]){used[idKey+o[j].id]=1;return o[j]}return null}
 function choose(el){if(el.getAttribute("data-ad-native"))return{net:"adsterra",native:true,w:300,h:250};var net=el.getAttribute("data-ad-network"),pick=null;if(net==="adcash"){pick=pickSize(el,"data-adcash-sizes","c:");if(pick){pick.net="adcash";return pick}pick=pickSize(el,"data-ad-sizes","a:");if(pick)pick.net="adsterra";return pick}if(el.getAttribute("data-ad-pick")==="viewport"){var o=opts(el,"data-ad-sizes");pick=window.innerWidth>=1024?o[0]:o[o.length-1];if(!pick||used["a:"+pick.id]){pick=pickSize(el,"data-adcash-sizes","c:");if(pick)pick.net="adcash";return pick}used["a:"+pick.id]=1;pick.net="adsterra";return pick}pick=pickSize(el,"data-ad-sizes","a:");if(pick){pick.net="adsterra";return pick}pick=pickSize(el,"data-adcash-sizes","c:");if(pick)pick.net="adcash";return pick}
-function altPick(el,tried){var pick=null;if(!tried.adcash){pick=pickSize(el,"data-adcash-sizes","c:");if(pick){pick.net="adcash";return pick}}if(!tried.adsterra){pick=pickSize(el,"data-ad-sizes","a:");if(pick){pick.net="adsterra";return pick}}return null}
+function chooseMobile(els){var slots=els.filter(function(el){return!el.getAttribute("data-ad-native")}),best=null;function rec(i,assign,score){if(i===slots.length){var n=assign.filter(Boolean).length,key=n*10000+score;if(!best||key>best.key)best={key:key,assign:assign.slice()};return}var el=slots[i];mobileOpts(el).forEach(function(c,ci){var k=(c.net==="adcash"?"c:":"a:")+c.id;if(used[k])return;used[k]=1;assign[i]=c;rec(i+1,assign,score+(slots.length-i)*10+(3-ci));delete used[k]});assign[i]=null;rec(i+1,assign,score)}rec(0,[],0);var jobs=[];slots.forEach(function(el,i){var p=best.assign[i];if(!p){el.setAttribute("data-ad-empty","1");return}used[(p.net==="adcash"?"c:":"a:")+p.id]=1;fit(el,p);jobs.push({el:el,pick:p})});return jobs}
+function altPick(el,tried){var pick=null;if(MOBILE380){var cands=mobileOpts(el);for(var j=0;j<cands.length;j++){var c=cands[j],k=(c.net==="adcash"?"c:":"a:")+c.id;if(!tried[c.net]&&!used[k]){used[k]=1;return c}}return null}if(!tried.adcash){pick=pickSize(el,"data-adcash-sizes","c:");if(pick){pick.net="adcash";return pick}}if(!tried.adsterra){pick=pickSize(el,"data-ad-sizes","a:");if(pick){pick.net="adsterra";return pick}}return null}
 function clearCreative(el){[].slice.call(el.children).forEach(function(n){if(n.className!=="adlabel")n.remove()});el.removeAttribute("data-ad-filled")}
-function waitAttempt(el,cb){var t0=Date.now();var iv=setInterval(function(){var bad=scrub(el)||badText(el);if(filled(el)){clearInterval(iv);cb("filled");return}if(bad){clearInterval(iv);cb("undefined");return}if(el.__rpErr){clearInterval(iv);cb("error");return}if(Date.now()-t0>=8000){clearInterval(iv);cb(filled(el)?"filled":"timeout")}},250)}
+function attemptBudget(el){if(!MOBILE380||!el.__rpDeadline)return 8000;return Math.max(800,Math.min(3000,el.__rpDeadline-Date.now()))}
+function waitAttempt(el,cb,timeoutMs){var t0=Date.now();var iv=setInterval(function(){var bad=scrub(el)||badText(el);if(filled(el)){clearInterval(iv);cb("filled");return}if(bad){clearInterval(iv);cb("undefined");return}if(el.__rpErr){clearInterval(iv);cb("error");return}if(Date.now()-t0>=timeoutMs){clearInterval(iv);cb(filled(el)?"filled":"timeout")}},250)}
 function settle(el,tried,result){if(result==="filled"){markFilled(el);return}var alt=altPick(el,tried);if(!alt&&el.getAttribute("data-ad-native")&&!tried.banner){tried.banner=1;alt=pickSize(el,"data-ad-sizes","a:");if(alt)alt.net="adsterra"}if(alt){clearCreative(el);el.__rpErr=false;enqueue(el,alt,tried);return}finalWatch(el)}
-function fillCash(el,pick,tried,done){fit(el,pick);function run(){var s=document.createElement("script");s.type="text/javascript";s.text="aclib.runBanner({zoneId:'"+pick.id+"'});";el.appendChild(s);waitAttempt(el,function(r){done();settle(el,tried,r)})}if(window.aclib){run();return}if(!aclibReady){aclibReady=new Promise(function(res){var l=document.createElement("script");l.id="aclib";l.type="text/javascript";l.src="${ADCASH_LIB_URL}";l.onload=l.onerror=function(){res()};document.head.appendChild(l);setTimeout(res,3500)})}aclibReady.then(run)}
-function fill(el,pick,tried,done){tried[pick.net]=1;el.setAttribute("data-ad-network",pick.net);if(pick.net==="adcash"){fillCash(el,pick,tried,done);return}if(pick.native){var n=document.createElement("script");n.async=true;n.setAttribute("data-cfasync","false");n.src=el.getAttribute("data-ad-native");n.onerror=function(){el.__rpErr=true};el.appendChild(n);done();waitAttempt(el,function(r){settle(el,tried,r)});return}fit(el,pick);window.atOptions={key:pick.id,format:"iframe",height:pick.h,width:pick.w,params:{}};var s=document.createElement("script");s.setAttribute("data-cfasync","false");s.src="${ADSTERRA_TAG_HOST}/22/"+pick.id;s.onerror=function(){el.__rpErr=true};el.appendChild(s);waitAttempt(el,function(r){done();settle(el,tried,r)})}
+function fillCash(el,pick,tried,done){fit(el,pick);function run(){var s=document.createElement("script");s.type="text/javascript";s.text="aclib.runBanner({zoneId:'"+pick.id+"'});";el.appendChild(s);waitAttempt(el,function(r){done();settle(el,tried,r)},attemptBudget(el))}if(window.aclib){run();return}if(!aclibReady){aclibReady=new Promise(function(res){var l=document.createElement("script");l.id="aclib";l.type="text/javascript";l.src="${ADCASH_LIB_URL}";l.onload=l.onerror=function(){res()};document.head.appendChild(l);setTimeout(res,3500)})}aclibReady.then(run)}
+function fill(el,pick,tried,done){if(pick.native)tried.native=1;else tried[pick.net]=1;el.setAttribute("data-ad-network",pick.net);if(pick.net==="adcash"){fillCash(el,pick,tried,done);return}if(pick.native){var n=document.createElement("script");n.async=true;n.setAttribute("data-cfasync","false");n.src=el.getAttribute("data-ad-native");n.onerror=function(){el.__rpErr=true};el.appendChild(n);done();waitAttempt(el,function(r){settle(el,tried,r)},attemptBudget(el));return}fit(el,pick);window.atOptions={key:pick.id,format:"iframe",height:pick.h,width:pick.w,params:{}};var s=document.createElement("script");s.setAttribute("data-cfasync","false");s.src="${ADSTERRA_TAG_HOST}/22/"+pick.id;s.onerror=function(){el.__rpErr=true};el.appendChild(s);waitAttempt(el,function(r){done();settle(el,tried,r)},attemptBudget(el))}
 function pump(net){if(busy[net]||!queues[net].length)return;busy[net]=true;var job=queues[net].shift();job.el.setAttribute("data-ad-done","1");fill(job.el,job.pick,job.tried,function(){busy[net]=false;pump(net)})}
-function enqueue(el,pick,tried){queues[pick.net].push({el:el,pick:pick,tried:tried||{}});pump(pick.net)}
-function run(){if(window.Capacitor)return;var els=[].slice.call(document.querySelectorAll('.adslot[data-ad-network="adsterra"]:not([data-ad-done]),.adslot[data-ad-network="adcash"]:not([data-ad-done])'));var jobs=[];els.forEach(function(el){var p=choose(el);if(!p){el.setAttribute("data-ad-empty","1");return}jobs.push({el:el,pick:p})});if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);var j=e.target.__rpJob;if(j)enqueue(j.el,j.pick,{})}})},{rootMargin:"1200px"});jobs.forEach(function(j){j.el.__rpJob=j;io.observe(j.el)})}else jobs.forEach(function(j){enqueue(j.el,j.pick,{})})}
+function enqueue(el,pick,tried){if(MOBILE380&&!el.__rpDeadline)el.__rpDeadline=Date.now()+6000;queues[pick.net].push({el:el,pick:pick,tried:tried||{}});pump(pick.net)}
+function run(){if(window.Capacitor)return;var els=[].slice.call(document.querySelectorAll('.adslot[data-ad-network="adsterra"]:not([data-ad-done]),.adslot[data-ad-network="adcash"]:not([data-ad-done])'));var jobs=[];if(MOBILE380){els.forEach(function(el){if(el.getAttribute("data-ad-native"))jobs.push({el:el,pick:{net:"adsterra",native:true,w:300,h:250}})});jobs=jobs.concat(chooseMobile(els))}else{els.forEach(function(el){var p=choose(el);if(!p){el.setAttribute("data-ad-empty","1");return}if(!p.native)fit(el,p);jobs.push({el:el,pick:p})})}jobs.sort(function(a,b){return els.indexOf(a.el)-els.indexOf(b.el)});if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);var j=e.target.__rpJob;if(j)enqueue(j.el,j.pick,{})}})},{rootMargin:"600px"});jobs.forEach(function(j){j.el.__rpJob=j;if(j.el.getBoundingClientRect().top<window.innerHeight)enqueue(j.el,j.pick,{});else io.observe(j.el)})}else jobs.forEach(function(j){enqueue(j.el,j.pick,{})})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run()})();`;
 
 // ---------------------------------------------------------------------------
@@ -346,7 +405,7 @@ export const adcashSlotHtml = (name: AdSlotName, lang?: string | null): string =
   const alt = ADSTERRA_ENABLED && aplan.sizes !== "native"
     ? ` data-ad-sizes="${aplan.sizes.map((sz) => `${sz}:${ADSTERRA_BANNERS[sz].key}`).join(",")}"`
     : "";
-  return `<div class="adslot" data-ad-network="adcash" data-ad-slot-name="${name}" data-adcash-sizes="${sizes}"${alt} style="${style}" role="complementary" aria-label="Advertisement"><span class="adlabel">${adLabel(lang)}</span></div><script>${AD_LOADER_JS}</script>`;
+  return `<div class="adslot" data-ad-network="adcash" data-ad-slot-name="${name}" data-adcash-sizes="${sizes}"${alt}${mobileAttr(name)} style="${style}" role="complementary" aria-label="Advertisement"><span class="adlabel">${adLabel(lang)}</span></div><script>${AD_LOADER_JS}</script>`;
 };
 
 // ---------------------------------------------------------------------------

@@ -565,6 +565,15 @@ html.rp-app #rp-splash{position:fixed;inset:0;z-index:2000;background:linear-gra
 .adslot ins{display:block;max-width:100%;margin-inline:auto}
 .adslot iframe{display:block;max-width:100%;margin-inline:auto;border:0}
 @media(max-width:1023px){.adslot{min-height:calc(var(--adhm,50px) + 37px)}}
+/* Phase 3 mobile (<=380px): only 320x50/300x250 units exist in the
+   loader's mobile plan (never 160x300 in a wide frame); a slot the
+   matching assignment could not place collapses immediately with
+   no reserve and no label, and the frame hugs the picked unit. */
+@media(max-width:380px){.adslot[data-ad-empty="1"]:not([data-ad-filled="1"]){display:none}.adslot:not([data-ad-filled="1"]) .adlabel{opacity:0;visibility:hidden}}
+/* <=329px even a 300px unit cannot fit the content column, so banner
+   slots reserve nothing at all before the loader runs (native bottom
+   is fluid and stays; AdSense responsive is untouched). */
+@media(max-width:329px){.adslot[data-ad-network="adsterra"]:not([data-ad-native]),.adslot[data-ad-network="adcash"]{display:none}}
 /* web ad tags never run inside the Capacitor store apps (loader also
    guards); hide the frames and give the rail column back to content */
 html.rp-app .adslot{display:none}
@@ -608,12 +617,15 @@ html.rp-app .withrail{grid-template-columns:minmax(0,860px)!important}
    rail sits beside it; the pair centres in the 1200px row. An empty
    or unconfigured rail collapses without stretching the data column.
    Logical/grid placement only, so RTL mirrors automatically. */
+/* Rail track is stable once a rail slot rendered: if both rail units
+   no-fill and collapse, the data column keeps its position instead
+   of recentering (Phase 1.7) — no page jump on collapse. */
 /* Layout phases 2026-12-12 (owner: content ~70%, rail inline-start):
    data column 680 -> 860px (900px at >=1440 below), rail column FIRST
    in grid order = inline-start side (RTL right, LTR left) via logical
    grid flow; DOM order unchanged. 302+22+860=1184 <= 1200px row. */
 .withrail{grid-template-columns:minmax(0,860px);justify-content:center;align-items:start}
-.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]),>.adrail .adslot[data-ad-filled="1"]){grid-template-columns:302px minmax(0,860px);gap:22px}
+.withrail:has(>.adrail .adslot){grid-template-columns:302px minmax(0,860px);gap:22px}
 .withrail>.adrail{order:-1}
 .withrail>.railmain{order:0}
 .withrail>.adrail2{order:1}
@@ -709,9 +721,9 @@ th.n,td.n{width:1%}
 @media(min-width:1440px){
 .m,.hd-in,.hd-nav,.ft,.appstrip{max-width:1480px}
 .withrail{grid-template-columns:minmax(0,1000px)}
-.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]),>.adrail .adslot[data-ad-filled="1"]){grid-template-columns:302px minmax(0,900px);gap:24px}
-.withrail:has(>.adrail2 .adslot:not([data-ad-empty="1"]),>.adrail2 .adslot[data-ad-filled="1"]){grid-template-columns:minmax(0,900px) 162px;gap:24px}
-.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]),>.adrail .adslot[data-ad-filled="1"]):has(>.adrail2 .adslot:not([data-ad-empty="1"]),>.adrail2 .adslot[data-ad-filled="1"]){grid-template-columns:302px minmax(0,900px) 162px;gap:24px}
+.withrail:has(>.adrail .adslot){grid-template-columns:302px minmax(0,900px);gap:24px}
+.withrail:has(>.adrail2 .adslot){grid-template-columns:minmax(0,900px) 162px;gap:24px}
+.withrail:has(>.adrail .adslot):has(>.adrail2 .adslot){grid-template-columns:302px minmax(0,900px) 162px;gap:24px}
 .adrail2:has(.adslot:not([data-ad-empty="1"]),.adslot[data-ad-filled="1"]){display:grid;gap:14px}
 }
 .htiles{align-items:start}
