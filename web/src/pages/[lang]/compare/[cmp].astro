@@ -1,5 +1,6 @@
 ---
 import Base from "../../../layouts/Base.astro";
+import AdSlot from "../../../components/AdSlot.astro";
 import "../../../i18n/load";
 import { COUNTRIES, langsFor } from "../../../data/countries";
 import { SITE_NAME } from "../../../lib/paths";
@@ -20,6 +21,7 @@ const country = COUNTRIES.find((x) => langsFor(x)[0] === lang) ?? COUNTRIES.find
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/compare/radar-price-vs-${c.slug}/`} alternates={alternates} title={`${tx.title} – ${SITE_NAME}`} description={tx.hubLine}>
   <main class="m" id="page">
+    <div class="withrail"><div class="railmain">
     <section class="card prose">
       <h1>{tx.title}</h1>
       <p class="cmp-disc">{ui.disclaimer(c.name)}</p>
@@ -45,6 +47,9 @@ const country = COUNTRIES.find((x) => langsFor(x)[0] === lang) ?? COUNTRIES.find
       <ul>{c.sources.map((s) => <li><a href={s.href} rel="noopener" target="_blank">{s.label}</a></li>)}
       <li><a href={c.url} rel="noopener" target="_blank">{c.name}</a></li></ul>
     </section>
+    <AdSlot name="feed" lang={lang} />
+    </div><aside class="adrail"><AdSlot name="rail" lang={lang} /><AdSlot name="rail2" lang={lang} /></aside></div>
+    <AdSlot name="bottom" lang={lang} />
   </main>
   <style>
     .cmp-disc{border-inline-start:3px solid var(--c1);padding-inline-start:.6rem;opacity:.85}

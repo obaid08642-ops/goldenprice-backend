@@ -577,7 +577,7 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
           {view === "asset" && <PartnerCard pageType={partnerPageType} lang={lang} slot="primary" />}
           <div class="pollbar" id="pollbar" aria-hidden="true"><i></i></div>
         </section>
-        {!isIdx && <aside class="side"><div class="stack" id="side" set:html={renderSide(c)} /><AdSlot name="side" lang={lang} /></aside>}
+        {!isIdx && <aside class="side"><div class="stack" id="side" set:html={renderSide(c)} /><AdSlot name="side" lang={lang} />{isHome && <AdSlot name="side2" lang={lang} />}</aside>}
       </div>
     )}
 
@@ -610,6 +610,8 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
         {howCalcText && <p class="k small">{howCalcText} <a href={`/${lang}/methodology/`}>{howCalcLabel}</a></p>}
       </section>
     )}
+
+    {isHome && <AdSlot name="wide" lang={lang} />}
 
     {isHome && <div class="stack" id="cats" set:html={homeCatsTop} />}
 
@@ -767,6 +769,8 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
         <div id="chart" role="img" aria-label={title}></div></section>
     )}
 
+    {view === "compare" && <AdSlot name="feed" lang={lang} />}
+
     {view === "markets" && <div class="stack" id="markets-all" set:html={renderMarketsAll(c)} />}
 
     {view === "markets" && <AdSlot name="listing" lang={lang} />}
@@ -795,6 +799,8 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
         <a class="chip2" href="#vat">{t(lang, "vat_title")}</a>
       </div></section>
     )}
+
+    {view === "calc" && <AdSlot name="feed" lang={lang} />}
 
     {view === "calc" && (
       <div class="two" id="calc" data-gold={data.items.GOLD?.price ?? ""} data-silver={data.items.SILVER?.price ?? ""} data-rate={data.rates[country.cur] ?? 1}>
@@ -861,9 +867,9 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
       </div>
     )}
 
-    {!(view === "asset" && (a.sym === "GOLD" || a.sym === "SILVER")) && <AdSlot name="mid" lang={lang} />}
+    {view === "asset" && (a.sym === "GOLD" || a.sym === "SILVER") ? <AdSlot name="feed" lang={lang} /> : <AdSlot name="mid" lang={lang} />}
     </div>
-    {view !== "home" && <aside class="adrail"><AdSlot name="rail" lang={lang} /></aside>}
+    {view !== "home" && <aside class="adrail"><AdSlot name="rail" lang={lang} /><AdSlot name="rail2" lang={lang} /></aside>}
     </div>
     {!isHome && view !== "calc" && view !== "rates" && view !== "compare" && (
       <div class="tiles">

@@ -58,10 +58,11 @@ const jsonld = [{ "@context": "https://schema.org", "@type": "FAQPage", mainEnti
         <p class="k small"><a href={`/${lang}/methodology/`}>{arCn ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p>
       </section>
     )}
+    <AdSlot name="feed" lang={lang} />
     <section class="card faq"><h2>{t(lang, "faq_title")}</h2>
       {faq.map(([q, ans]) => <details><summary>{q}</summary><p>{ans}</p></details>)}
     </section>
-    </div><aside class="adrail"><AdSlot name="rail" lang={lang} /></aside></div>
+    </div><aside class="adrail"><AdSlot name="rail" lang={lang} /><AdSlot name="rail2" lang={lang} /></aside></div>
     <AdSlot name="bottom" lang={lang} />
   </main>
 </Base>

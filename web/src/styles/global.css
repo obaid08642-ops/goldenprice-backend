@@ -581,7 +581,8 @@ html.rp-app .withrail{grid-template-columns:minmax(0,680px)!important}
 .railwrap .railmain{display:contents}
 .withrail{display:grid;gap:14px;min-width:0}
 .withrail .railmain{display:grid;gap:14px;min-width:0;align-content:start}
-.adrail{min-width:0}
+/* rail stack: skyscraper + rail2 300x250 in-flow, one column rhythm */
+.adrail{min-width:0;display:grid;gap:14px;align-content:start}
 .adrail:not(:has(.adslot:not([data-ad-empty="1"]))){display:none}
 .adrail .adslot{margin-block:0}
 @media(min-width:1024px){
@@ -606,8 +607,10 @@ html.rp-app .withrail{grid-template-columns:minmax(0,680px)!important}
    wide-context 728x90: cap the frame so the loader picks 468 and the
    reserve matches. Adcash has no 468 zone, so its frame caps to the
    300x250 square it will actually inject. */
-.withrail .railmain .adslot[data-ad-network="adsterra"][data-ad-slot-name="mid"]{--adw:470px;--adh:60px}
+.withrail .railmain .adslot[data-ad-network="adsterra"][data-ad-slot-name="mid"],
+.withrail .railmain .adslot[data-ad-network="adsterra"][data-ad-slot-name="feed"]{--adw:470px;--adh:60px}
 .withrail .railmain .adslot[data-ad-network="adcash"][data-ad-slot-name="mid"],
+.withrail .railmain .adslot[data-ad-network="adcash"][data-ad-slot-name="feed"],
 .withrail .railmain .adslot[data-ad-network="adcash"][data-ad-slot-name="listing"]{--adw:302px}
 /* one card/table rhythm in the data column at any ad configuration */
 .withrail .card{padding:18px 20px}

@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import AdSlot from "../../components/AdSlot.astro";
 import "../../i18n/load";
 import { COUNTRIES, langsFor } from "../../data/countries";
 import { SITE_NAME } from "../../lib/paths";
@@ -73,6 +74,7 @@ const widHead = widAr ? "اختيار ودجت يخدم القارئ لا يزخ
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/widget/`} alternates={alternates} title={`${w.title} – ${SITE_NAME}`} description={w.intro}>
   <main class="m" id="page" data-api={api} data-names={JSON.stringify(names)} data-config-api={API} data-badge-slugs={JSON.stringify(badgeSlugs)} data-lang={lang}>
+    <div class="withrail"><div class="railmain">
     <section class="card prose">
       <h1>{w.title}</h1>
       <p>{w.intro}</p>
@@ -183,6 +185,9 @@ const widHead = widAr ? "اختيار ودجت يخدم القارئ لا يزخ
         ))}
       </ul>
     </section>
+    <AdSlot name="feed" lang={lang} />
+    </div><aside class="adrail"><AdSlot name="rail" lang={lang} /><AdSlot name="rail2" lang={lang} /></aside></div>
+    <AdSlot name="bottom" lang={lang} />
   </main>
   <style>
     .wg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 14px; margin: 12px 0 6px; }

@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import AdSlot from "../../components/AdSlot.astro";
 import "../../i18n/load";
 import { LANG_CODES, ALL_LANGS } from "../../data/languages";
 import { COUNTRIES, langsFor } from "../../data/countries";
@@ -70,6 +71,7 @@ const ui = { ok: t(lang, legal === "contact" ? "contact_ok" : "dev_key"), err: t
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/${legal}/`} alternates={alternates} title={`${title} – ${SITE_NAME}`} description={paras[0] ?? title}>
   <main class="m" id="page" data-api={api} data-ui={JSON.stringify(ui)}>
+    <div class="withrail"><div class="railmain">
     <section class="card prose"><h1>{title}</h1>{paras.map((p) => <p>{p}</p>)}{editorial.map((s) => (<><h2>{s.h}</h2><p>{s.p}</p></>))}</section>
     {(legal === "about" || legal === "methodology") && (
       <section class="card prose"><h2>{toolsHeading}</h2><p>
@@ -128,7 +130,8 @@ const ui = { ok: t(lang, legal === "contact" ? "contact_ok" : "dev_key"), err: t
           <button class="btn" type="submit">{t(lang, "contact_send")}</button><div class="msg" id="form-msg" role="status"></div></form></section>
       </>
     )}
-
+    </div><aside class="adrail"><AdSlot name="rail" lang={lang} /><AdSlot name="rail2" lang={lang} /></aside></div>
+    <AdSlot name="bottom" lang={lang} />
   </main>
   <script>
     // contact + API-key forms post to the backend; the honeypot field stays empty for people

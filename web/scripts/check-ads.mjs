@@ -8,8 +8,10 @@
 //    or any network lacks the enabled kill switch;
 //  - more than 3 networks may serve one page, or a slot plan uses a size
 //    outside the approved set, or Adsterra leaves its approved slots;
-//  - density regresses: any template renders >5 AdSlot units (AssetPage
-//    view-conditional cap 7 markers, same contract as check-space-layout);
+//  - density regresses: any template renders >6 AdSlot units (AssetPage
+//    view-conditional cap 13 markers, max 6 per view, same contract as
+//    check-space-layout), or a new empty-space slot (side2/rail2/feed/
+//    wide) loses its size-matched plan / rotation registration;
 //  - CSP loses the Adsterra tag host, the loader loses its Capacitor
 //    app-shell guard, or slots lose their visible ad label / reserved
 //    height (CLS) rules.
@@ -62,8 +64,20 @@ if (adsterra && adsterra.enabled !== "ADSTERRA_ENABLED")
 const adcash = entries.find((e) => e.name === "adcash");
 if (adcash && adcash.enabled !== "ADCASH_ENABLED")
   bad("adcash kill switch must be ADCASH_ENABLED");
-if (adcash && adcash.slots.includes('"rail"'))
+if (adcash && adcash.slots.includes('"rail"') && !adcash.slots.includes('"rail2"'))
+  bad("adcash rail slot naming drifted");
+if (adcash && /(^|[, ])\"rail\"/.test(adcash.slots))
   bad("adcash has no skyscraper zone; rail must stay out of its slots");
+// Empty-space slots (2026-12-12) stay registered for rotation: Adsterra
+// fills all four, Adcash all four (300x250/728x90 zones), AdSense all
+// but rail2 (rail column stays performance-network territory).
+for (const name of ['"side2"', '"rail2"', '"feed"', '"wide"']) {
+  if (adsterra && !adsterra.slots.includes(name)) bad(`adsterra lost empty-space slot ${name}`);
+  if (adcash && !adcash.slots.includes(name)) bad(`adcash lost empty-space slot ${name}`);
+}
+const adsense = entries.find((e) => e.name === "adsense");
+if (adsense && adsense.slots.includes('"rail2"'))
+  bad("adsense must stay out of the rail column (rail2)");
 // Adcash: exactly the three owner Display zones, runBanner only.
 for (const zone of ['"300x250": { width: 300, height: 250, zoneId: "12549694" }',
     '"728x90": { width: 728, height: 90, zoneId: "12549702" }',
@@ -91,6 +105,14 @@ if (!/rail: \{ sizes: \["160x600", "160x300"\]/.test(plan))
   bad("rail plan must be 160x600 desktop / 160x300 fallback");
 if (!/bottom: \{ sizes: "native"/.test(plan))
   bad("bottom plan must be the native unit");
+// Size-matched empty-space plans: rail2/side2 are the 300px column /
+// aside square, feed the in-column banner, wide the full-row leader.
+for (const marker of [
+  'side2: { sizes: ["300x250", "160x300", "320x50"], reserveD: 250',
+  'rail2: { sizes: ["300x250", "160x300", "320x50"], reserveD: 250',
+  'feed: { sizes: ["468x60", "300x250", "320x50"], reserveD: 60',
+  'wide: { sizes: ["728x90", "468x60", "320x50"], reserveD: 90'])
+  if (!plan.includes(marker)) bad(`slot plan lost empty-space size match: ${marker}`);
 // "native" appears in the plan type union + the bottom entry only.
 if ((plan.match(/"native"/g) || []).length !== 2)
   bad("native may appear only in the bottom slot plan");
@@ -181,9 +203,9 @@ for (const file of ["src/layouts/Base.astro", "src/pages/index.astro"]) {
 
 // Density: templates that exist in this tree (full tree in CI).
 const TEMPLATES = [
-  ["src/components/AssetPage.astro", 7],
-  ["src/pages/[lang]/crypto.astro", 5],
-  ["src/pages/[lang]/currencies.astro", 5],
+  ["src/components/AssetPage.astro", 13],
+  ["src/pages/[lang]/crypto.astro", 4],
+  ["src/pages/[lang]/currencies.astro", 3],
   ["src/pages/[lang]/news.astro", 5],
   ["src/pages/[lang]/my-gold.astro", 5],
   ["src/pages/[lang]/developers.astro", 5],
@@ -192,13 +214,20 @@ const TEMPLATES = [
   ["src/pages/[lang]/[country]/coins.astro", 5],
   ["src/pages/[lang]/[country]/cities/index.astro", 5],
   ["src/pages/[lang]/[country]/cities/[city].astro", 5],
+  ["src/pages/[lang]/compare/index.astro", 4],
+  ["src/pages/[lang]/compare/[cmp].astro", 4],
+  ["src/pages/[lang]/partners.astro", 4],
+  ["src/pages/[lang]/status.astro", 4],
+  ["src/pages/[lang]/widget.astro", 4],
+  ["src/pages/[lang]/[legal].astro", 3],
+  ["src/pages/[lang]/p/index.astro", 2],
 ];
 for (const [file, cap] of TEMPLATES) {
   if (!existsSync(new URL(file, root))) continue;
   const units = [...read(file).matchAll(/<AdSlot name="(\w+)"/g)].map((x) => x[1]);
   if (units.length > cap) bad(`density ${units.length} units in ${file} (cap ${cap})`);
   for (const u of units)
-    if (!["side", "rail", "afterData", "mid", "listing", "bottom"].includes(u))
+    if (!["side", "rail", "afterData", "mid", "listing", "bottom", "side2", "rail2", "feed", "wide"].includes(u))
       bad(`unknown slot "${u}" in ${file}`);
 }
 

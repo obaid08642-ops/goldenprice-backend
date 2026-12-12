@@ -1,5 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
+import AdSlot from "../../components/AdSlot.astro";
 import "../../i18n/load";
 import { COUNTRIES, langsFor } from "../../data/countries";
 import { SITE_NAME } from "../../lib/paths";
@@ -32,6 +33,7 @@ const country = COUNTRIES.find((x) => langsFor(x)[0] === lang) ?? COUNTRIES.find
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/partners/`} alternates={alternates} title={`${p.title} – ${SITE_NAME}`} description={p.intro}>
   <main class="m" id="page">
+    <div class="withrail"><div class="railmain">
     <section class="card prose">
       <h1>{p.title}</h1>
       <p>{p.intro}</p>
@@ -62,5 +64,8 @@ const country = COUNTRIES.find((x) => langsFor(x)[0] === lang) ?? COUNTRIES.find
       <textarea readonly dir="ltr" rows="4" style="width:100%" aria-label={p.badgeH}>{p.badgeCode}</textarea>
       <p>{p.badgeNote}</p>
     </section>
+    <AdSlot name="feed" lang={lang} />
+    </div><aside class="adrail"><AdSlot name="rail" lang={lang} /><AdSlot name="rail2" lang={lang} /></aside></div>
+    <AdSlot name="bottom" lang={lang} />
   </main>
 </Base>
