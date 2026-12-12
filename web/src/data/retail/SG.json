@@ -1,7 +1,7 @@
 {
  "country": "SG",
  "tier": 1,
- "verifiedAt": "2026-12-10",
+ "verifiedAt": "2026-12-12",
  "confidence": "medium",
  "defaultKarat": 22,
  "gold": {
@@ -30,13 +30,16 @@
   "importDutyPct": null,
   "makingPct": null,
   "barPremiumPct": {
-   "100g": 11.2,
-   "1000g": 9.0
+   "31.1035g": 17.69,
+   "100g": 16.31,
+   "311.035g": 10.71,
+   "500g": 8.02,
+   "1000g": 7.14
   },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "Wave1 2026-12-10 two samples: dealer ladder (UOB bank 1g +26.5% vs dealers 46-48%); silver 100g/1kg corrected down. GST 9% on jewellery (IRAS worked examples); investment precious metals exempt since 2012 (IRAS s.1.2, Customs). Duty 0 (Customs: gold is not a dutiable category). Premiums are Silver Bullion's own stated over-spot figures read 2026-11-28 (cast bars: 1kg 1.8, 100g 3.1, 50g 3.3, 1oz 3.",
+ "notes": "Wave14 2026-12-12 silver ladder refresh, two samples 63min apart (Sat, market closed), median of BullionStar/Big Bullion/Bullion King/Indigo cheapest plain bars vs spot S$56.81/oz; 250g dropped (non-monotonic). GST 9% jewellery; IPM exempt since 2012 (IRAS/Customs); duty 0. Gold ladder wave1 unchanged.",
  "sources": [
   {
    "name": "Inland Revenue Authority of Singapore (iras.gov.sg) - e-Tax Guide: GST and the Gold Jewellery Industry",
@@ -79,6 +82,30 @@
    "url": "https://indigopreciousmetals.com",
    "what": "Wave1 2026-12-10 licensed-seller bar ladder sample 1 ~11:23 UTC + sample 2 ~12:33 UTC (news/Telegram/social corroboration only, never sole basis); median premium vs global spot x FX per size.",
    "quote": "1 oz Gold Britannia 31.1 grams US$ 3,913.38"
+  },
+  {
+   "name": "BullionStar",
+   "url": "https://www.bullionstar.com/buy/silver",
+   "what": "Wave14 2026-12-12 silver samples 16:26 + 17:29 UTC; cheapest plain Nadir bars per size, median premium vs spot.",
+   "quote": "Price: 1947.33 SGD Availability: InStock Tax Status: No Tax/No GST"
+  },
+  {
+   "name": "Big Bullion",
+   "url": "https://bigbullionsg.com/buy/silver?type=bar",
+   "what": "Wave14 2026-12-12 silver samples; 311/500/1000g asks, GST-exempt IPM.",
+   "quote": "1kg Nadir Silver Bar 1,000 g S$1,970 Silver is S$1,831.60 a kilogram at the spot price right now"
+  },
+  {
+   "name": "Bullion King",
+   "url": "https://bullionking.sg/shop?sort=per-gram",
+   "what": "Wave14 2026-12-12 silver samples; 100/500/1000g Nadir asks.",
+   "quote": "1 Kilo Nadir Silver Cast Bar S$1,967.00 500 gram Nadir Silver Cast Bar S$988.00"
+  },
+  {
+   "name": "Indigo Precious Metals",
+   "url": "https://www.indigopreciousmetals.com/price-index/silver-price",
+   "what": "Wave14 2026-12-12 silver samples; cheapest plain bar per size in USD, converted at USD/SGD 1.2956.",
+   "quote": "500 Gram Nadir Silver Cast Bar Price: US$ 743.68 Premium: 5.15%"
   }
  ]
 }
