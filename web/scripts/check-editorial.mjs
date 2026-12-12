@@ -5,7 +5,8 @@
 // pieces inside forecast/currencies/crypto, the second batch inside
 // compare/my-gold/coins/costs/partners, the third inside
 // developers/widget/status/cities/tail-list, and the fourth inside the
-// rates/calculators/compare/markets views and the single-city page, and the fifth inside the\n// single-comparison, disclaimer, cookies, contact and data-deletion pages, must not silently disappear in a
+// rates/calculators/compare/markets views and the single-city page, and the fifth inside the
+// single-comparison, disclaimer, cookies, contact and data-deletion pages, must not silently disappear in a
 // later template edit, and the news page must never render an empty-state
 // ("unavailable") section again. Presence checks only — copy quality stays
 // a human review matter. Usage: node scripts/check-editorial.mjs [repoRoot]
