@@ -37,6 +37,22 @@ const boot = {
   metalNames: { GOLD: assetLabel(lang, "gold", "Gold"), SILVER: assetLabel(lang, "silver", "Silver"), PLATINUM: assetLabel(lang, "platinum", "Platinum"), PALLADIUM: assetLabel(lang, "palladium", "Palladium") },
 };
 const KARATS = [24, 21, 18, 14];
+// Original editorial analysis (AdSense depth batch): melt value versus what
+// a buyer will actually pay, with the karat arithmetic worked from this
+// page's own presets. EN/AR inline (the established pattern); other
+// languages keep the tool unchanged. No upstream provider is named; the
+// displayed source is the Radar Price database. Description, not advice.
+const arMg = lang === "ar";
+const mgHead = arMg ? "قيمة الصهر ليست سعر البيع — تحليل رادار الأسعار" : "Melt value is not a selling price — Radar Price analysis";
+const mgParas: string[] = (lang === "en" || arMg) ? (arMg ? [
+  `الأداة أعلاه تحسب قيمة الصهر: الوزن مضروبًا في النقاء مضروبًا في سعر الغرام الحالي، وفيها ${presets.length} إعدادًا جاهزًا منها ${coinPresets.length} عملة بمواصفاتها. العيار هو كسر النقاء نفسه: قطعة 10 غرامات عيار 21 تحمل ${(10 * 21 / 24).toFixed(2)} غرام ذهب خالص، وعيار 18 بالوزن نفسه يحمل ${(10 * 18 / 24).toFixed(2)} غرام فقط — لهذا لا تُقارن قطعتان بالوزن وحده أبدًا. أدخل الوزن والعيار كما هما على القطعة أو فاتورتها، فخطأ عيار واحد يغيّر القيمة بنسبة أكبر من حركة يوم كامل في السوق غالبًا.`,
+  "لكن قيمة الصهر سقف نظري لا عرض شراء: البائع الذي يشتري منك يخصم هامشه وتكلفة الفحص وإعادة الصهر، والمصنعية التي دفعتها عند الشراء لا تعود إليك عند البيع لأن المشتري يدفع ثمن المعدن لا ثمن التصميم. الفارق بين سعر شرائك وقيمة الصهر اليوم ليس «خسارة» بالضرورة ولا ربحًا محققًا حتى تبيع فعلًا؛ هو صورة لحظية. وانتبه لعملة الشراء وتاريخه اللذين تسجلهما الأداة: جزء من «الربح» الظاهر قد يكون هبوط عملتك المحلية أمام الدولار لا صعود الذهب نفسه، وفصل الأثرين هو الفرق بين قراءة محفظتك وقراءة سعر الصرف.",
+  "قاعدة عملية قبل أي بيع: احسب قيمة الصهر هنا، ثم اطلب عرضين من مشتريين مختلفين وقارن كل عرض كنسبة مئوية من قيمة الصهر لا كرقم مطلق، واسأل هل الخصم مقابل الفحص أم هامش ثابت. عرض يبتعد كثيرًا عن الصهر في قطعة قياسية كسبيكة مختومة يستحق سؤالًا، أما في حُليّ مصنعية عالية فالفارق متوقع بنيويًا. المصدر: قاعدة بيانات رادار الأسعار. هذا وصف للحساب لا نصيحة بيع أو شراء.",
+] : [
+  `The tool above computes melt value: weight times fineness times the current gram price, with ${presets.length} ready presets including ${coinPresets.length} coins at their specifications. Karat is simply the fineness fraction: a 10-gram 21K piece holds ${(10 * 21 / 24).toFixed(2)} grams of pure gold, while 18K at the same weight holds only ${(10 * 18 / 24).toFixed(2)} grams — which is why two pieces are never compared by weight alone. Enter the weight and karat exactly as stamped on the piece or its invoice; a one-karat error changes the value by more than a full day's market move usually does.`,
+  "Melt value is a theoretical ceiling, not a purchase offer: a buyer purchasing from you deducts a margin plus assay and re-melting costs, and the workmanship you paid for when buying does not come back when selling, because the buyer pays for metal, not design. The gap between your purchase price and today's melt value is neither a realised loss nor a realised gain until you actually sell; it is a snapshot. Mind the purchase currency and date the tool records: part of an apparent gain may be your local currency falling against the dollar rather than gold itself rising, and separating the two effects is the difference between reading your holdings and reading an exchange rate.",
+  "A practical rule before any sale: compute the melt value here, then take two offers from different buyers and compare each as a percentage of melt value, not as an absolute figure, and ask whether the deduction is for assay or a fixed margin. An offer far below melt on a standard stamped bar deserves a question; on high-workmanship jewellery the gap is structural and expected. Source: Radar Price database. This describes the calculation, not advice to buy or sell.",
+]) : [];
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/my-gold/`} alternates={alternates} title={title} description={description} jsonld={jsonld}>
   <main class="m" id="mg-page" data-api={API} data-boot={JSON.stringify(boot)}>
@@ -92,6 +108,12 @@ const KARATS = [24, 21, 18, 14];
       <p class="k" id="mg-empty">{t(lang, "mg_empty")}</p>
       <div class="stack" id="mg-list"></div>
     </section>
+    {mgParas.length > 0 && (
+      <section class="card prose" id="analysis"><h2>{mgHead}</h2>
+        {mgParas.map((p) => <p>{p}</p>)}
+        <p class="k small"><a href={`/${lang}/methodology/`}>{arMg ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p>
+      </section>
+    )}
     </div><aside class="adrail"><AdSlot name="rail" lang={lang} /></aside></div>
     <AdSlot name="bottom" lang={lang} />
   </main>

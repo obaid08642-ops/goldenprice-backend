@@ -27,6 +27,21 @@ const faq: [string, string][] = [
   [t(lang, "cn_faq2_q"), t(lang, "cn_faq2_a")],
   [t(lang, "cn_faq3_q"), t(lang, "cn_faq3_a")],
 ];
+// Original editorial analysis (AdSense depth batch): how each coin value on
+// this page is derived and why a dealer's price differs from it, computed
+// from this country's own coin list and gram value. EN/AR inline; other
+// languages keep the table and FAQ unchanged. No upstream provider is
+// named; the displayed source is the Radar Price database.
+const arCn = lang === "ar";
+const pureCoins = coins.map((c) => ({ ...c, pure: c.grams * c.fine })).sort((a, b) => b.pure - a.pure);
+const coinHead = arCn ? `قراءتنا لعملات ${name} — تحليل رادار الأسعار` : `Reading the ${name} coin table — Radar Price analysis`;
+const coinParas: string[] = ((lang === "en" || arCn) && Number.isFinite(gramVal) && pureCoins.length > 0) ? (arCn ? [
+  `كل قيمة في الجدول مشتقة بخطوتين لا أكثر: الوزن الكلي مضروبًا في النقاء يعطي غرامات الذهب الخالص، ثم تُضرب في قيمة الغرام اليوم (${money(gramVal)}). أكبر عملة هنا من حيث الذهب الخالص هي ${pureCoins[0].name}: ${nf(pureCoins[0].grams)} غرام بدرجة نقاء ${nf(pureCoins[0].fine * 1000, 1)}‰ أي ${nf(pureCoins[0].pure)} غرام خالص، قيمتها الصهرية ${money(pureCoins[0].pure * gramVal)}. لهذا قد تتفوق عملة أخف وزنًا على أثقل منها إذا كان نقاؤها أعلى — قارن عمود الذهب الخالص لا عمود الوزن.`,
+  `الجدول يعرض ${coins.length} عملة متداولة في ${name}، وقيمتها هنا قيمة معدن لا سعر محل: عند الشراء تدفع علاوة فوق الصهر مقابل السكّ والتوزيع وندرة الإصدار أحيانًا، وعند البيع يعرض المشتري عادة أقل من الصهر بهامشه. العلاوة المعقولة تختلف بين عملة استثمارية شائعة تُباع وتُشترى يوميًا وعملة تذكارية سوقها ضيق؛ فإذا قارنت عرضين، احسب كلًا منهما كنسبة من قيمة الصهر في الجدول بدل مقارنة الرقمين وحدهما، وتأكد من الوزن والنقاء المختومين على العملة نفسها لا من اسمها التجاري. المصدر: قاعدة بيانات رادار الأسعار.`,
+] : [
+  `Every value in the table is derived in two steps: total weight times fineness gives grams of pure gold, which is then multiplied by today's gram value (${money(gramVal)}). The largest coin here by pure content is ${pureCoins[0].name}: ${nf(pureCoins[0].grams)} g at ${nf(pureCoins[0].fine * 1000, 1)}‰ fineness, that is ${nf(pureCoins[0].pure)} g pure, for a melt value of ${money(pureCoins[0].pure * gramVal)}. That is why a lighter coin can be worth more than a heavier one if its fineness is higher — compare the pure-gold column, not the weight column.`,
+  `The table lists ${coins.length} coins traded in ${name}, and the figure shown is metal value, not a shop price: when buying you pay a premium over melt for minting, distribution and sometimes scarcity of issue, and when selling a buyer usually offers below melt by their margin. A reasonable premium differs between a common investment coin bought and sold daily and a commemorative issue with a thin market; so when comparing two offers, express each as a percentage of the melt value in this table rather than comparing the two numbers alone, and verify the weight and fineness stamped on the coin itself, not its trade name. Source: Radar Price database.`,
+]) : [];
 const jsonld = [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }];
 ---
 <Base lang={lang} country={country} slug="coins" title={title} description={description} alternates={alternates} jsonld={jsonld}>
@@ -37,6 +52,12 @@ const jsonld = [{ "@context": "https://schema.org", "@type": "FAQPage", mainEnti
     <section class="card"><div class="tbl"><table><thead><tr><th></th><th class="n">{t(lang, "coin_weight")}</th><th class="n">{t(lang, "coin_fine")}</th><th class="n">{t(lang, "coin_pure")}</th><th class="n">{t(lang, "coin_value")}</th></tr></thead><tbody>
       {coins.map((c) => <tr><td>{c.name}</td><td class="n">{nf(c.grams)} g</td><td class="n">{nf(c.fine * 1000, 1)}‰</td><td class="n">{nf(c.grams * c.fine)} g</td><td class="n"><b>{money(c.grams * c.fine * gramVal)}</b></td></tr>)}
     </tbody></table></div><div class="k small">{t(lang, "coins_note")}</div></section>
+    {coinParas.length > 0 && (
+      <section class="card prose" id="analysis"><h2>{coinHead}</h2>
+        {coinParas.map((p) => <p>{p}</p>)}
+        <p class="k small"><a href={`/${lang}/methodology/`}>{arCn ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p>
+      </section>
+    )}
     <section class="card faq"><h2>{t(lang, "faq_title")}</h2>
       {faq.map(([q, ans]) => <details><summary>{q}</summary><p>{ans}</p></details>)}
     </section>

@@ -3,7 +3,7 @@ import Base from "../../../layouts/Base.astro";
 import "../../../i18n/load";
 import { COUNTRIES, langsFor } from "../../../data/countries";
 import { SITE_NAME } from "../../../lib/paths";
-import { COMPARISONS, CMP_UI } from "../../../data/comparisons";
+import { COMPARISONS, CMP_UI, CHECKED } from "../../../data/comparisons";
 export function getStaticPaths() {
   return (["en", "ar"] as const).map((lang) => ({ params: { lang }, props: { lang } }));
 }
@@ -13,6 +13,22 @@ const alternates = [
   { hreflang: "en", href: `/en/compare/` },
   { hreflang: "ar", href: `/ar/compare/` },
   { hreflang: "x-default", href: `/en/compare/` },
+];
+// Original editorial analysis (AdSense depth batch): how to judge any price
+// site before trusting a number on it — written for this hub, computed from
+// the comparison set actually published here. EN/AR only (this route exists
+// only in those two languages); no competitor is named in this block and no
+// upstream provider is named anywhere. Source shown: Radar Price database.
+const arCmp = lang === "ar";
+const cmpHead = arCmp ? "كيف تحكم على أي موقع أسعار قبل أن تثق برقمه؟ — تحليل رادار الأسعار" : "How to judge any price site before trusting its number — Radar Price analysis";
+const cmpParas: string[] = arCmp ? [
+  `هذه الصفحة لا تنشر إلا ${COMPARISONS.length} مقارنات معمّقة، وهذا مقصود: مقارنة واحدة مدروسة بجدول عوامل ومثال عملي ومصادر قابلة للفتح أفيد من شبكة ضخمة من الصفحات المتشابهة التي تبدّل الاسم فقط. كل مقارنة هنا فُحصت بتاريخ ${CHECKED}، فإذا قرأت حكمًا قديمًا على أي موقع — عندنا أو عند غيرنا — عامله كصورة من يوم الفحص لا كحقيقة دائمة، لأن الأسعار والخطط واللغات تتغير. اسأل دائمًا: متى فُحص هذا الادعاء، وهل تستطيع فتح مصدره بنفسك؟`,
+  "المعيار الأول ليس سرعة الرقم وحده بل قابليته للتدقيق: هل يوضح الموقع وحدة السعر وعملته، وهل يفرّق بين السعر العالمي المرجعي والسعر المحلي الذي ستدفعه فعلًا عند بائع، وهل يسمّي التقدير تقديرًا بدل تقديمه كسعر مشاهد؟ موقع يعرض رقمًا محليًا بلا شرح لكيف اشتُق — تحويل عملة فقط، أم هامش بائع، أم ضريبة — يطلب منك الثقة العمياء. والمعيار الثاني هو الاتساع الصادق: عدد الأصول والدول واللغات لا قيمة له إذا كانت الصفحات قوالب فارغة؛ افتح صفحة بعيدة عن الذهب، كسلعة زراعية أو عملة صغيرة، وانظر هل فيها تاريخ ووحدة وسياق أم رقم وحيد.",
+  "والمعيار الثالث هو ما يحدث عند الخطأ: هل توجد منهجية منشورة تشرح الحساب، وصفحة حالة أو تواصل لتصحيح رقم، وفصل واضح بين الإعلان والمحتوى حتى لا يبدو الإعلان توصية؟ طبّق الأسئلة نفسها علينا: منهجيتنا منشورة، والمصدر المعروض عندنا هو «قاعدة بيانات رادار الأسعار»، والتقديرات موسومة. إن وجدت موقعًا يجيب عن هذه الأسئلة أوضح منا في نقطة ما، فتلك نقطة تستحق أن نتعلمها — ولهذا ننشر المقارنة بعيوبنا مذكورة فيها لا بمزايانا فقط.",
+] : [
+  `This hub publishes only ${COMPARISONS.length} deep comparisons, and that is deliberate: one studied comparison with a factor table, a worked example and sources you can open is worth more than a huge grid of look-alike pages that only swap the name. Each comparison here was checked on ${CHECKED}, so treat any verdict you read — ours or anyone else's — as a photograph from the check date, not a permanent truth, because prices, plans and languages change. Always ask: when was this claim checked, and can you open its source yourself?`,
+  "The first test is not how fast a number moves but whether it can be audited: does the site state the unit and currency, separate the global reference price from the local price you would actually pay a seller, and call an estimate an estimate instead of presenting it as an observed price? A site showing a local figure with no account of how it was derived — currency conversion only, a seller margin, a tax — is asking for blind trust. The second test is honest breadth: counts of assets, countries and languages mean little if the pages are empty templates; open a page far from gold, such as an agricultural commodity or a small currency, and see whether it carries a date, a unit and context, or a lone number.",
+  "The third test is what happens when something is wrong: is there a published methodology explaining the calculation, a status or contact route for correcting a figure, and a clear separation between advertising and content so an ad never looks like a recommendation? Apply the same questions to us: our methodology is published, the source we display is the Radar Price database, and estimates are labelled. If you find a site that answers one of these questions better than we do, that is a point worth learning from — which is why each comparison here lists our own cons, not only our pros.",
 ];
 const country = COUNTRIES.find((x) => langsFor(x)[0] === lang) ?? COUNTRIES.find((x) => langsFor(x).includes(lang)) ?? COUNTRIES.find((x) => x.code === "US")!;
 ---
@@ -29,6 +45,9 @@ const country = COUNTRIES.find((x) => langsFor(x)[0] === lang) ?? COUNTRIES.find
       <h2>{ui.pairH}</h2>
       <p>{ui.pairText}</p>
       <p><a class="btn" href={`/${lang}/${country.code.toLowerCase()}/compare/`}>{ui.pairCta}</a></p>
+      <h2 id="analysis">{cmpHead}</h2>
+      {cmpParas.map((p) => <p>{p}</p>)}
+      <p class="k small"><a href={`/${lang}/methodology/`}>{arCmp ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p>
       <h2 id="methodology">{ui.methodH}</h2>
       <p>{ui.method}</p>
       <p>{ui.checked}</p>
