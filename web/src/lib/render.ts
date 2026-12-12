@@ -17,7 +17,16 @@ import { barBuySell, calcMaking, defaultMakingPerGram, karatGramPrice, localGram
 export interface Ctx { lang: Lang; country: Country; asset: Asset; unit: string; data: Data; retail: Retail | null; fuel?: Costs["fuel"] | null; gp?: GoldPremium | null; notice?: AdminNotice | null; disclosure?: Disclosure | null; heroHref?: string }
 const UNIT_KEY: Record<string, string> = { gram: "u_gram", ounce: "u_ounce", kilo: "u_kilo", tola: "u_tola", g10: "u_g10", ton: "u_ton", lb: "u_lb", share: "u_share", rate: "u_rate", mbf: "u_mbf", barrel: "u_barrel", mmbtu: "u_mmbtu", gallon: "u_gallon", igallon: "u_igallon", litre: "u_litre", bushel: "u_bushel", cwt: "u_cwt", quintal: "u_quintal", ardeb: "u_ardeb", coin: "u_coin", point: "u_point", sheet: "u_sheet", m3: "u_m3", therm: "u_therm", mwh: "u_mwh", kwh: "u_kwh", saca: "u_saca", candy: "u_candy", kgu: "u_kgu", bag50: "u_bag50", bag64: "u_bag64", shortton: "u_shortton" };
 export const assetName = (lang: Lang, a: Asset) => assetLabel(lang, a.slug, a.name);
-export const unitLabel = (lang: Lang, unit: string) => (UNIT_KEY[unit] ? t(lang, UNIT_KEY[unit]) : unit);
+export const unitLabel = (lang: Lang, unit: string) => {
+  if (UNIT_KEY[unit]) return t(lang, UNIT_KEY[unit]);
+  // Administered-notice units bag45/bag60/bushel56/bushel60 have no dict
+  // key of their own; derive from the localized bag50/bushel labels
+  // instead of leaking English ("60 kg bag") or the raw key into AR pages.
+  const bag = unit.match(/^bag(\d+)$/);
+  if (bag) return t(lang, "u_bag50").replace("50", bag[1]);
+  if (/^bushel\d+$/.test(unit)) return t(lang, "u_bushel");
+  return unit;
+};
 export const defaultUnit = (a: Asset) => a.units[0].key;
 export const hasPrice = (data: Data, a: Asset) => data.items[a.sym]?.price != null;
 /** slugs of CORE assets with a price in this snapshot — the set that gets country pages */
@@ -609,7 +618,7 @@ export function renderAdminNotice(c: Ctx) {
   const { lang, country, asset, notice: n } = c;
   if (!n) return "";
   const label = lang === "ar" && n.labelAr ? n.labelAr : n.label;
-  const unit = n.unit.startsWith("bag") ? `${n.kgPerUnit} kg bag` : n.unit === "litre" ? t(lang, "per_litre") : n.unit.startsWith("bushel") ? unitLabel(lang, "bushel") : unitLabel(lang, n.unit);
+  const unit = n.unit.startsWith("bag") ? unitLabel(lang, n.unit) : n.unit === "litre" ? t(lang, "per_litre") : n.unit.startsWith("bushel") ? unitLabel(lang, "bushel") : unitLabel(lang, n.unit);
   const price = n.valueMax != null && n.valueMax !== n.value ? `${fmt(lang, n.value)}–${fmt(lang, n.valueMax)}` : fmt(lang, n.value);
   const line = t(lang, "an_line", { label, price, cur: n.cur, unit, season: n.season, src: n.src, date: n.date });
   // per-tonne equivalent in the page currency, exact kg conversion only
