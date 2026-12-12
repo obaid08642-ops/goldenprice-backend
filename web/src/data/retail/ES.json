@@ -1,7 +1,7 @@
 {
  "country": "ES",
  "tier": 2,
- "verifiedAt": "2026-12-10",
+ "verifiedAt": "2026-12-11",
  "confidence": "low",
  "defaultKarat": 18,
  "gold": {
@@ -23,14 +23,19 @@
  },
  "silver": {
   "vatJewelryPct": null,
-  "vatBullionPct": null,
+  "vatBullionPct": 21,
   "importDutyPct": null,
   "makingPct": null,
-  "barPremiumPct": {},
+  "barPremiumPct": {
+   "100g": 59.03,
+   "250g": 38.31,
+   "500g": 34.81,
+   "1000g": 31.65
+  },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "Wave2 2026-12-10 two samples ~70min apart, median premium vs spot x FX per size; research confidence: high (2 direct ladders; Quickgold list unchanged between samples). Cash discounts declared in research, not deducted. Low confidence coded pending verbatim-quote capture.",
+ "notes": "Wave8 silver 2026-12-11 two samples ~70min apart: CMC/La Dobla/Dracma/Andorrano cheapest bar per seller, median per size vs spot x FX; prices incl. 21% VAT. Ciode excluded (own-site ex-VAT vs comparison gross-up), Kettner stale-high, granalla/pre-sale excluded. Gold unchanged.",
  "sources": [
   {
    "name": "StoneX Bullion Spain 10g bars",
@@ -56,6 +61,30 @@
    "name": "Valoro",
    "url": "https://www.valoro.es/lingotes-de-oro",
    "what": "Wave2 2026-12-10 licensed-seller bar ladder, two samples ~70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis)."
+  },
+  {
+   "name": "La veta de oro silver comparison",
+   "url": "https://www.lavetadeoro.com/category/plata/",
+   "what": "Wave8 samples 22:41+23:53 UTC 2026-12-11 (identical prices) updated 11-12-2026 23:36 local; per-store silver bar prices/premiums for CMC, La Dobla, Dracma, Andorrano; Ciode rows excluded from median",
+   "quote": "Actualizado: 11-12-2026 23:36; Lingote de PLATA de inversión de 1Kg de Germania Mint. | 1.643,18 € | 26,30 % | Cmc; Lingote de Plata 1.000 g – GERMANIA MINT | 1.692,93 € | 30,13 % | La Dobla; Lingote de Plata Sempsa de 1000 gr | 1.740,59 € | 33,79 % | Dracma; Lingote de Plata Germania Mint de 1kg | 1.752,27 € | 34,69 % | Andorrano"
+  },
+  {
+   "name": "CMC Metales de Inversión silver 1kg",
+   "url": "https://www.metalesdeinversioncmc.com/product/lingote-de-plata-de-inversion-de-1kg-de-germania-mint/",
+   "what": "Wave8 direct seller page 2026-12-11 22:43 UTC corroborating comparison 1kg price, VAT 21% included",
+   "quote": "1.643,18 € Impuestos incluidos - Fiscalidad: IVA 21% incluido"
+  },
+  {
+   "name": "La Dobla Bullion silver 1000g",
+   "url": "https://ladoblabullion.com/producto/lingote-de-plata-1-000-g-germania-mint/",
+   "what": "Wave8 direct seller page 2026-12-11 22:43 UTC corroborating comparison 1kg price; spot 1,31€/g and IVA 21% shown",
+   "quote": "Venta 1.692,93 € Spot: 1.000,00g Ag × 1,31€/g → 1.310,00€ Premium +89,12€ (6,80%) - IVA +293,81€ (21%) IVA Incluido."
+  },
+  {
+   "name": "Dracma Metales silver 1000g",
+   "url": "https://www.dracmametales.com/lingotes-de-plata/1000gr-plata-lingote",
+   "what": "Wave8 direct seller page 2026-12-11 22:43 UTC corroborating comparison 1kg price",
+   "quote": "Lingote de Plata Sempsa de 1000 gr Price: 1740.59 EUR Availability: InStock"
   }
  ]
 }

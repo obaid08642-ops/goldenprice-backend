@@ -1,7 +1,7 @@
 {
  "country": "CH",
  "tier": 1,
- "verifiedAt": "2026-12-10",
+ "verifiedAt": "2026-12-11",
  "confidence": "low",
  "defaultKarat": 18,
  "gold": {
@@ -24,14 +24,19 @@
  },
  "silver": {
   "vatJewelryPct": null,
-  "vatBullionPct": null,
+  "vatBullionPct": 8.1,
   "importDutyPct": null,
   "makingPct": null,
-  "barPremiumPct": {},
+  "barPremiumPct": {
+   "100g": 40.58,
+   "250g": 28.86,
+   "500g": 22.52,
+   "1000g": 18.57
+  },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "Wave1 2026-12-10 two samples: philoro/Degussa/pro aurum; VAT-free investment gold. Swiss standard VAT rate is 8.1%. Swiss dealer price lists and buyback pages were not reachable, so bar premiums, buyback and used-gold discounts are null. Commercial buyers of used precious metals must be registered with the federal Precious Metals Control Office since 2024 (about 360 registered); 18K is the usual j",
+ "notes": "Wave8 silver 2026-12-11 two samples ~70min apart: philoro/Geiger full ladders + Degussa 1kg; cheapest bar per seller, median per size vs spot x FX; prices incl. 8.1% VAT; Samoa coin bars/CombiBars excluded. Gold ladder unchanged.",
  "sources": [
   {
    "name": "ESTV Federal Tax Administration VAT",
@@ -62,6 +67,24 @@
    "name": "pro aurum CH",
    "url": "https://www.proaurum.ch",
    "what": "Wave1 2026-12-10 licensed-seller bar ladder sample 1 ~11:23 UTC + sample 2 ~12:33 UTC (news/Telegram/social corroboration only, never sole basis); median premium vs global spot x FX per size."
+  },
+  {
+   "name": "philoro CH silver bars",
+   "url": "https://philoro.ch/preisliste/silberbarren",
+   "what": "Wave8 samples 22:41+23:53 UTC 2026-12-11 (identical prices) 2026-12-11 22:41 UTC customer-buy (Kaufpreis) silver bars 100g/250g/500g/1000g CHF",
+   "quote": "Silberbarren 100 g diverse Hersteller | 100.00 g | 116,15 CHF | 171,65 CHF; Silberbarren 250 g diverse Hersteller | 250.00 g | 288,36 CHF | 394,00 CHF; Silberbarren 500 g diverse Hersteller | 500.00 g | 586,70 CHF | 739,36 CHF; Silberbarren 1000 g gegossen - philoro | 1000.00 g | 1.193,39 CHF | 1.446,29 CHF"
+  },
+  {
+   "name": "Geiger Edelmetalle CH price list",
+   "url": "https://www.geiger-edelmetalle.ch/Preisliste/Preisliste-regulaer/",
+   "what": "Wave8 samples 22:41+23:53 UTC 2026-12-11 (identical prices) updated 22:40:50 11.12.2026; Verkauf (brutto) incl. 8.1% MwSt; silver spot 37,94 CHF/oz on page",
+   "quote": "Letzte Preisaktualisierung: 22:40:50 11.12.2026; Silberbarren Umicore - 100 g .999 geprägt LBMA | 8,1 % | 171,30 CHF; Silberbarren Geiger original - 250 g .999 quadratisch verschweißt | 8,1 % | 391,90 CHF; Silberbarren - 500 g .999 ARGOR-HERAEUS | 8,1 % | 755,10 CHF; Silberbarren Geiger original - 1 kg .999 Prägebarren | 8,1 % | 1.407,80 CHF"
+  },
+  {
+   "name": "Degussa Schweiz silver bar 1000g",
+   "url": "https://degussa.com/ch-en/silver-bar-1000-g-degussa-new-design-p9319/",
+   "what": "Wave8 samples 22:41+23:53 UTC 2026-12-11 (identical prices) 2026-12-11 22:41 UTC 1000g silver bar CHF incl. 8.1% VAT, Zurich/Geneva available",
+   "quote": "Silver bar - 1000 g - Degussa New Design CHF 1’493.94 incl. 8,1% VAT"
   }
  ]
 }
