@@ -170,7 +170,7 @@ const ui = { ok: t(lang, legal === "contact" ? "contact_ok" : "dev_key"), err: t
     )}
     {privParas.length > 0 && (
       <section class="card prose"><h2>{privHead}</h2>{privParas.map((p) => <p>{p}</p>)}
-      <p><a href={`/${lang}/methodology/`}>{ed5Ar ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p></section>
+      <p><a href={`/${lang}/methodology/`}>{ed5Ar ? "كيف حُسب هذا الرقم؟" : lang === "en" ? "How was this number calculated?" : t(lang, "methodology")}</a></p></section>
     )}
     {(legal === "about" || legal === "methodology") && (
       <section class="card prose"><h2>{toolsHeading}</h2><p>
@@ -178,8 +178,8 @@ const ui = { ok: t(lang, legal === "contact" ? "contact_ok" : "dev_key"), err: t
       </p></section>
     )}
     {(legal === "about" || legal === "methodology") && (lang === "en" || lang === "ar") && (<p class="k small">{lang === "ar" ? "آخر تحديث: 11 ديسمبر 2026." : "Last updated: 11 December 2026."}</p>)}
-    {legal === "privacy" && (
-      <section class="card prose" lang={lang === "ar" ? "ar" : "en"}>
+    {legal === "privacy" && (lang === "en" || lang === "ar") && (
+      <section class="card prose" lang={lang}>
         <h2>{lang === "ar" ? "الإعلانات وملفات تعريف الارتباط الخاصة بأطراف ثالثة" : "Advertising and third-party cookies"}</h2>
         {lang === "ar" ? (
           <>
