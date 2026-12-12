@@ -98,9 +98,14 @@ const cryptoHead = arK ? "قراءتنا للوحة — تحليل رادار ا
 const title = `${t(lang, "crypto_title")} – ${SITE_NAME}`;
 const description = t(lang, "crypto_desc", { cur: local });
 // Freshness stamp = the data snapshot's own update time, never the build
-// date (same rule as currencies.astro).
+// date (same rule as currencies.astro). The stamp carries the full date,
+// not just the time of day: this static first paint can be served hours
+// after the snapshot (and is all a crawler / no-JS reader ever sees), so a
+// bare "06:30:58 UTC" reads as fresh today when it may be yesterday's
+// snapshot. The poll below replaces it with the live payload's own
+// `updated`, in the same dated format.
 const dataDate = data.updated ? new Date(data.updated).toISOString() : null;
-const stamp = data.updated ? new Date(data.updated).toISOString().slice(11, 19) + " UTC" : "";
+const stamp = dataDate ? dataDate.slice(0, 19).replace("T", " ") + " UTC" : "";
 const jsonld = [
   { "@context": "https://schema.org", "@type": "WebPage", name: title, description, url: absLangUrl(lang, `/${lang}/crypto/`), ...(dataDate ? { dateModified: dataDate } : {}) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: absLangUrl(lang, `/${lang}/`) }, { "@type": "ListItem", position: 2, name: t(lang, "cat_crypto"), item: absLangUrl(lang, `/${lang}/crypto/`) }] },
@@ -118,7 +123,7 @@ const chips = rows.slice(0, 12).map((r) => ({ text: `${r.name} ${kwOf(lang, "pri
     <section class="card prose">
       <h1>{t(lang, "crypto_title")}</h1>
       <p>{description}</p>
-      <div class="k">{t(lang, "crypto_sub")} · <span class="n">{rows.length}</span> · <span id="cb-updated">{t(lang, "updated_label")} <span class="n">{stamp}</span></span></div>
+      <div class="k">{t(lang, "crypto_sub")} · <span class="n">{rows.length}</span> · <span id="cb-updated">{t(lang, "updated_label")} <time class="n" datetime={dataDate ?? undefined}>{stamp}</time></span></div>
       <p class="k small">{t(lang, "source_note", { s: lang === "ar" ? "قاعدة بيانات رادار الأسعار" : "Radar Price database" })}</p>
     </section>
     <section class="card fxconv" id="cb-conv" data-conv-result={t(lang, "conv_result")}>
@@ -185,9 +190,18 @@ const chips = rows.slice(0, 12).map((r) => ({ text: `${r.name} ${kwOf(lang, "pri
           document.querySelectorAll<HTMLElement>(`[data-local="${sym}"]`).forEach((el) => { el.textContent = `${fmtP(price * rate)} ${cur}`; });
           if (change != null) document.querySelectorAll<HTMLElement>(`[data-chg="${sym}"]`).forEach((el) => { el.textContent = fmtPct(change); el.className = change >= 0 ? "up" : "dn"; });
         }
-        if (j.updated) {
+        // Stamp = the live payload's own update time (full date + time,
+        // same format as the static snapshot stamp it replaces), never
+        // the poll's arrival time: a stale payload must look stale.
+        const upd = j.updated ? new Date(j.updated) : null;
+        if (upd && Number.isFinite(upd.getTime())) {
           const el = document.getElementById("cb-updated");
-          if (el) el.querySelector(".n")!.textContent = new Date(j.updated).toISOString().slice(11, 19) + " UTC";
+          const timeEl = el?.querySelector("time");
+          if (timeEl) {
+            const iso = upd.toISOString();
+            timeEl.textContent = iso.slice(0, 19).replace("T", " ") + " UTC";
+            timeEl.setAttribute("datetime", iso);
+          }
         }
         convert();
       } catch { /* keep the build-time values */ }
