@@ -32,8 +32,6 @@ const SAME_OK = new Set(["ui.conv_result", "assets.tasi", "ui.dv_crypto", "ui.lg
 // Remove baseline entries as the 95-language legal retranslation lands.
 const LEGAL_STALE_ALL = new Set(["legal.about[3]", "legal.privacy[1]", "legal.terms[0]", "legal.cookies[1]"]);
 const LEGAL_BASELINE = {
-  // extra "10/day" API limit not in en (audit dict §4)
-  "legal.developers[2]": new Set(["am","km","ml","my","ps","ta","as","gn","gu","ha","ht","ig","jv","kk","kn","ky","lo","mg","mn","mr","or","pa","qu","rw","sd","so","sq","te","tg","ti","tk","yo"]),
   "legal.methodology[4]": new Set(["fi"]), // fi adds the 215-country figure
   // xh/zu attach the ku- locative prefix to domains/emails (ku-radarprice.org)
   "legal.about[0]": new Set(["xh","zu"]),
