@@ -99,7 +99,7 @@
     "used_note": "Ulanylan şaý-sepler adatça täze bahadan aşak yza satyn alynýar. Bular adaty çaklamalardyr.",
     "used_col": "Dükanlaryň size töläni, gramyna",
     "rates_title": "{cur} garşy walýuta kurslary",
-    "rates_sub": "Orta bazar kurslary — käwagt gijigip biler",
+    "rates_sub": "Salgylanma kurslary (satyn almak we satmak orta nokady) — käwagt gijigip biler",
     "rates_desc": "Dünýäniň esasy walýutalarynyň {cur} garşy janly kurslary we walýuta öwrüjisi.",
     "curr_title": "Janly walýuta kurslary — ähli 166 walýuta USD garşy",
     "curr_desc": "ABŞ dollaryna garşy ähli 166 walýutanyň janly kurslary we walýuta öwrüjisi.",
@@ -414,7 +414,7 @@
     "dv_scope_starter": "Gymmat metallar, kripto, energiýa we walýutalar",
     "dv_scope_local": "Ähli aktiwler + ýurt boýunça ýerli bahalar",
     "dv_scope_all": "Ähli aktiwler",
-    "dv_plans_note": "Bahalar aýda USD bolup, üýtgäp biler. Mugt açarlar tassyklama talap edýär; tölegli açarlar töleg tassyklanandan soň awtomatiki işjeňleşýär. Kärhana ýa-da has ýokary çäkler üçin: Credits: price=1, rates=2, chart=10, overview=25; daily = burst cap.",
+    "dv_plans_note": "Bahalar aýda USD we üýtgäp biler. Çäkler credits, çig haýyşlar däl: bir baha 1 credit, kurslar 2, grafik/taryh 10, doly syn 25, nyşanlar 5 we ýerli maglumat toplumy 10. Gündelik san gündelik çäkdir; aýlyk çäk durnukly çäkdir. Zolak giňligi hakykatdan iberilen jogap baýtlaryna fair-use çägidir (jogaplar gzip bilen gysylýar). Mugyt açarlar rugsat talap edýär; tölegli açarlar töleg tassyklanandan soň awtomatiki işjeňleşýär. Credits basgançagy güýje girmezden öň tassyklanan tölegli açarlar ilkinji täzelenýänçä öňki hasaplamasyny saklaýar — hiç kim peseldilmeýär. Hiç bir meýilnama öz-özünden täjirçilik ulanmak ýa-da gaýtadan ýaýratmak hukukyny bermeýär. Kärhana ýa-da has ýokary çäkler üçin:",
     "dv_app_note": "Tölegli meýilnamalar programmanyň içinde satylmaýar. Abuna ýazylmak ýa-da uzaltmak üçin web saýtymyzdaky işläp düzüjiler sahypasyny açyň — meýilnamaňyz we API açaryňyz şol ýerde hem hut şeýledir.",
     "dv_app_btn": "Web saýty aç",
     "dv_contact_us": "biziň bilen habarlaşyň",
@@ -451,7 +451,7 @@
     "dv_ep_rates": "USD garşy 166 walýuta kursy",
     "dv_ep_symbols": "Her simwol we açaryňyzyň ony gurşap alýanlygy",
     "dv_ep_usage": "Meýilnamaňyz, çägiňiz we şu günki ulanyşyňyz",
-    "dv_headers_note": "Her jogapdaky headerler: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Çäkden geçseňiz HTTP 429 alarsyňyz. Jogaplary keşde saklaň we saýty görkeziň.",
+    "dv_headers_note": "Her jogapdaky atlar: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Çäkden geçseňiz HTTP 429 alarsyňyz. Jogaplary cache ediň we saýty agzaň.",
     "dv_supported": "Goldanýan aktiwler",
     "dv_faq_title": "Köp soralýan soraglar",
     "dv_cat_precious": "Gymmat metallar (altyn, kümüş, platina, palladiý)",
@@ -471,7 +471,7 @@
     "dv_k_index": "indeksler",
     "dv_k_forex": "walýuta jübütleri",
     "dv_faq1_q": "Baha API hakykatdan mugtmy?",
-    "dv_faq1_a": "Hawa. Mugt meýilnama yzarlaýan her aktiwimizi gurşap alýar — köp baha API-leriniň asla daşamaýan seýrek harytlaryny hem goşmak bilen — aýda 10,500 isleg bilen. Mugt açarlar el bilen tassyklanýar, adatça bir günüň içinde, we biz sizden saýty görkezmegiňizi soraýarys.",
+    "dv_faq1_a": "Hawa. Free meýilnamasy yzarlaýan her aktiwimizi öz içine alýar — baha API-larynyň köpüsinde asla ýok long-tail harytlary hem içinde — aýda 10,500 credits bilen (1,050 credits/gün, gündelik çäk, 110 credits/minut, 100 MB/aý fair-use zolak giňligi). Bir baha çagyryşy 1 credit, kurslar 2, grafik 10 we doly syn 25. Mugyt açarlar el bilen tassyklanýar, adatça bir günüň içinde we saýty agzamagyňyzy haýyş edýäris.",
     "dv_faq2_q": "Maglumatlar näderejede täze?",
     "dv_faq2_a": "Bitcoin we Ethereum her 15 sekuntda täzelenýär. Altyn, kümüş we beýleki kriptowalýutalar üçin açyk sahypalar her 30 sekuntda iň soňky bahany barlaýar. Beýleki bahalar bazarlary açyk wagty yzygiderli täzelenýär we käwagt gijigip biler. Hiç bir meýilnama tick-by-tick maglumat ýa-da kepillendirilen iň ýokary maglumat ýaşyny bermeýär. Her jogapda täzelenme wagty bar.",
     "dv_faq3_q": "Haýsy aktiwler gurşalýar?",
@@ -705,12 +705,12 @@
       "{site} — 323 baha ýazgysy — 157 aktiw we ABŞ dollaryna garşy 166 walýuta — 215 ýurtda we 97 dilde (49-sy radarprice.org-da we ýene 48-si world.radarprice.org-da), barlanan ýerli bahalar we mugt API bilen.",
       "Bahalar jemgyýet bazar maglumatlaryndan gelýär. Açyk sahypalar çalt bazarlarda (altyn, kümüş, energiýa, kriptowalýutalar) her 30 sekuntda iň soňky bahany barlaýar; beýleki bahalar käwagt gijigip biler. Käbir bahalar jemgyýet sahypalaryndan ýa-da el bilen täzelenip senesini görkezýär.",
       "Ýerli bölek çaklamalar global baha adaty salgytlary, ussatlyk haklaryny we satyjy goşmaçalaryny goşýar, çeşmeler we sene görkezilýär. Olar çaklamadyr, nyrh däldir.",
-      "Şeýle hem altyn gymmaty, zekat, peýda we birlikler üçin hasaplaýjylary, walýuta öwrüjisini we baha duýduryşlaryny hödürleýäris."
+      "Biz altynyň bahasy, zekat, peýda we birlikler üçin kalkulýatorlar, walýuta öwrüjisi we baha duýduryşlaryny hem hödürleýäris. Radar Price garaşsyz baha maglumat hyzmatydyr: onuň maksady global bahalary siziň diliňizde we walýutaňyzda, asyl ýerli barlag bilen bilelikde görkezmekdir — 198 ýurtda söwdagärleriň, birleşmeleriň we resmi çeşmeleriň hakykatdan näçe alýandygyny, çeşmesi we senesi bilen çap edilen. Biz maglumat çap edýäris, çaklamalary hakykat hökmünde däl; support@radarprice.org salgysyna habar berlen tassyklanan ýalňyşlar düzedilýär we metodologiýa sahypasy her sanyň nädip döredilýändigini düşündirýär."
     ],
     "privacy": [
-      "Biz hasap ýa-da şahsy maglumat talap etmeýäris. Brauzeriňizde diňe diliňizi, ýurduňyzy we tema saýlawyňyzy saklaýarys.",
-      "Mahabatlar açylanda, olar Google AdSense tarapyndan berilýär, ol degişli mahabatlary görkezmek üçin cookie ulanyp biler. Muny Google mahabat sazlamalaryňyzda dolandyryp bilersiňiz.",
-      "Saýty gowulandyrmak üçin anonim, jemlenen sapar statistikasy ýygnalyp bilner.",
+      "Radar Price, Radar Price tarapyndan berilýär. Saýtyň hasaplary ýa-da girişleri ýok. Habarlaşmak formasyny ulansaňyz, baha duýduryşy goýsaňyz ýa-da API açaryny sorasaňyz, bize berýän maglumatlaryňyzy (e-poçta salgyňyz ýaly) diňe şol funksiýany işletmek üçin saklaýarys. Dil, ýurt we tema saýlawyňyz brauzeriňizde saklanýar.",
+      "Mahabatlar, açyk bolanda, degişli mahabatlary görkezmek üçin cookies ulanyp bilýän Google AdSense tarapyndan berilýär. Muny Google mahabat sazlamalaryňyzda dolandyryp bilersiňiz. Google hem içinde bolmak bilen üçünji tarap satyjylar bu saýta ýa-da beýleki saýtlara öňki baryşlaryňyza esaslanyp mahabat bermek üçin cookies ulanýarlar we Google-yň mahabat cookies-lary şahsylaşdyrylan mahabatlary mümkin edýär. Mahabat bermek IP salgyňyzy, enjam we brauzer görnüşiňizi we sahypa URL-yny ýygnap biler we web beacons ýa-da pixels ulanyp biler. Şahsylaşdyrylan mahabatdan Google Ads Settings (adssettings.google.com) ýa-da aboutads.info salgysynda ýüz öwrüp bilersiňiz. Bu syýasaty Radar Price dolandyrýar, iň soňky 11-nji dekabr 2026-njy ýylda täzelendi; support@radarprice.org bilen habarlaşyň.",
+      "Biz baryşlary öz first-party hasaplaýjymyz bilen hasaplaýarys. Her sahypa görüşi üçin diňe sahypa ýoluny, salgylanma saýtynyň adyny, ýurdy, enjam görnüşini we dili saklaýarys. Bu hasaplaýjy hiç haçan IP salgylar, cookies ýa-da sizi tanadýan zat saklamaýar we bu statistika diňe saýty gowulandyrmak üçin jemleýin ulanylýar.",
       "Myhmanlaryň saýty nähili ulanýandygyny jemlenen görnüşde düşünmek üçin Google Analytics ulanýarys. Google Analytics girilen sahypalar, takmynan ýerleşiş, enjam we brauzer görnüşi ýaly ulanyş maglumatlaryny ýygnaýar we bu maksat üçin Google-yň öz gizlinlik syýasatyna laýyklykda cookie goýýar. Ýewropa Ykdysady Sebitinde, Beýik Britaniýada we Şweýsariýada analitika we mahabat ammarlary deslapky ýagdaýda öçürilendir. Biz bu maglumatlary aýratyn myhmanlary tanamak üçin hiç haçan ulanmaýarys, we siz islendik wagt Google Analytics brauzer goşundysy arkaly ýüz öwrüp bilersiňiz.",
       "Habarlaşyk hatlary şeýle hem iberilen tor adresini hasaba alýar, şeýdip biz jogap berip we hyýanatçylygyň öňüni alyp bileris. Maglumatlaryňyzyň pozulmagyny islendik wagt bizden sorap bilersiňiz — maglumatlary pozmak sahypasyna serediň."
     ],
@@ -719,8 +719,8 @@
       "Ýalňyş baha görseňiz, aktiwi, ýurdy we dogry gymmaty nirede görendigiňizi bize aýdyň."
     ],
     "terms": [
-      "{site} saýtyny ulanmak bilen şu şertlere razy bolýarsyňyz. Saýt umumy maglumat üçin berilýär.",
-      "Bahalar, grafikler we çaklamalar görkezme häsiýetli bolup, gijikdirilen ýa-da ýalňyş bolup biler we söwda ýa-da satyn alyş üçin ýeke-täk esas hökmünde ulanylmaly däldir.",
+      "{site} ulanmak bilen bu şertler bilen ylalaşýarsyňyz. Saýt umumy maglumat üçin berilýär. Iň soňky täzelendi: 11-nji dekabr 2026. Sahypalarda bellikli mahabat we açyk görkezilen hyzmatdaş (affiliate) baglanyşyklary bolup biler; affiliate baglanyşygy arkaly satyn almak size goşmaça çykdajysyz bize komissiýa getirip biler we mahabat görkezilen bahalary ýa-da bahalandyrmalary hiç haçan üýtgetmeýär.",
+      "Bahalar, grafikler we bahalandyrmalar görkeziji häsiýetlidir, gijigip ýa-da ýalňyş bolup biler we geleşik ýa-da satyn almak üçin ýeke-täk esas hökmünde ulanylmaly däldir. Geleşikden ýa-da satyn almakdan öň hemişe soňky bahany satyjy bilen tassyklap alyň.",
       "Maglumatlary köpçülikleýin göçürip ýa-da gaýtadan satyp bilmersiňiz. Awtomatlaşdyrylan giriş üçin mugt API-myzy ulanyň we saýty çeşme görkeziň.",
       "Hyzmatyň islendik bölegini islendik wagt üýtgedip ýa-da togtadyp bileris we ony ulanmakdan dörän zyýanlar üçin jogapkär däldiris.",
       "Hyzmat Radar Price tarapyndan berilýär.",
@@ -733,7 +733,7 @@
     ],
     "cookies": [
       "Biz diňe diliňizi, ýurduňyzy we temaňyzy ýatda saklamak üçin zerur bolan brauzer ammarlaryny ulanýarys.",
-      "Mahabatlar açylanda, olar Google AdSense tarapyndan berilýär, ol degişli mahabatlary görkezmek üçin cookie goýup biler. Muny Google mahabat sazlamalaryňyzda dolandyryp bilersiňiz.",
+      "Mahabatlar, açyk bolanda, degişli mahabatlary görkezmek üçin cookies goýup bilýän Google AdSense tarapyndan berilýär. Muny Google mahabat sazlamalaryňyzda dolandyryp bilersiňiz. Google hem içinde bolmak bilen üçünji tarap satyjylar öňki baryşlaryňyza esaslanyp şahsylaşdyrylan mahabat bermek üçin cookies ulanýarlar; Google Ads Settings (adssettings.google.com) ýa-da aboutads.info salgysynda ýüz öwrüp bilersiňiz.",
       "Razylyk talap edilýän sebitlerdäki myhmanlardan mahabat cookie-leri ulanylmazdan öň soralar.",
       "Analitika cookie-leri: Google Analytics saparlary sanamak we saýtyň jemlenen görnüşde nähili ulanylýandygyny ölçemek üçin cookie goýýar (mysal üçin _ga). Ýewropa Ykdysady Sebitinde, Beýik Britaniýada we Şweýsariýada bu cookie-ler deslapky ýagdaýda öçürilen bolýar."
     ],

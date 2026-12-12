@@ -208,7 +208,7 @@
     "dev_title": "API ya bei bure",
     "alert_target": "Bei lengwa ({cur})",
     "alerts_desc": "Pata arifa bei inapofikia lengo lako, kwenye simu yako au kwa barua pepe.",
-    "rates_sub": "Viwango vya katikati ya soko — wakati mwingine zinaweza kuchelewa",
+    "rates_sub": "Viwango vya rejea (katikati ya kununua na kuuza) — vinaweza kuchelewa wakati mwingine",
     "r1m": "Mwezi 1",
     "dv_faq4_a": "Chagua mpango na kategoria unazohitaji, lipa kwa kadi (duniani kote) au kripto, na ufunguo wako utaamilishwa kiotomatiki malipo yakithibitishwa.",
     "cat_agri": "Kilimo",
@@ -294,7 +294,7 @@
     "dv_received": "Ombi limepokelewa.",
     "petrol95": "Petroli (oktani 95)",
     "ct_line": "Mstari",
-    "dv_faq1_a": "Ndiyo. Mpango wa Free unashughulikia kila rasilimali tunayoifuatilia — ikiwa ni pamoja na bidhaa za long-tail ambazo API nyingi za bei hazina kabisa — kwa maombi 10,500 kwa mwezi. Funguo za bure huidhinishwa kwa mikono, kwa kawaida ndani ya siku moja, na tunakuomba utaje tovuti hii.",
+    "dv_faq1_a": "Ndiyo. Mpango wa Free unashughulikia kila asset tunayofuatilia — ikiwa ni pamoja na bidhaa za long-tail ambazo API nyingi za bei hazina kabisa — ukiwa na credits 10,500 kwa mwezi (credits 1,050/day, mpaka wa kila siku, credits 110/minute, bandwidth ya fair-use 100 MB/month). Mwito wa bei moja hugharimu 1 credit, viwango 2, chati 10 na muhtasari kamili 25. Funguo za bure huidhinishwa kwa mkono, kwa kawaida ndani ya siku moja, na tunakuomba utoe credit kwa tovuti.",
     "conv_from": "Kutoka",
     "alert_title": "Pata tahadhari ya bei",
     "fc_drivers": "Mambo ambayo utabiri unategemea",
@@ -340,7 +340,7 @@
     "fc_hi52": "Bei ya juu zaidi ya wiki 52",
     "cmp_ratio": "Uwiano (ya kwanza kugawanywa na ya pili)",
     "geo_no": "Hapana, asante",
-    "dv_plans_note": "Bei ni USD kwa mwezi na zinaweza kubadilika. Funguo za bure zinahitaji idhini; funguo za kulipia huamilishwa kiotomatiki baada ya malipo kuthibitishwa. Vikomo vya Enterprise au vya juu zaidi: Credits: price=1, rates=2, chart=10, overview=25; daily = burst cap.",
+    "dv_plans_note": "Bei ni USD kwa mwezi na zinaweza kubadilika. Mipaka ni credits, si raw requests: bei moja hugharimu 1 credit, viwango 2, chati/historia 10, muhtasari kamili 25, alama 5 na seti ya data ya kienyeji 10. Nambari ya kila siku ni mpaka wa kila siku; kiwango cha juu cha mwezi ni mpaka endelevu. Bandwidth ni mpaka wa fair-use kwa baiti za majibu zinazotumwa kweli (majibu ni gzip-compressed). Funguo za bure zinahitaji idhini; funguo za kulipia huwashwa kiotomatiki baada ya malipo kuthibitishwa. Funguo za kulipia zilizoidhinishwa kabla ya credit ladder kuanza kutumika huhifadhi hesabu yao ya awali hadi uhuishaji wa kwanza — hakuna anayeshushwa. Hakuna mpango unaotoa peke yake haki za matumizi ya kibiashara au usambazaji upya. Kwa Enterprise au mipaka ya juu zaidi:",
     "dv_app_note": "Mipango ya kulipia haiuzwi ndani ya programu. Ili kujisajili au kuhuisha usajili wako, fungua ukurasa wa wasanidi programu kwenye tovuti yetu — mpango wako na ufunguo wako wa API ni sawa kabisa huko.",
     "dv_app_btn": "Fungua tovuti",
     "fc_context": "Dhahabu katika muktadha",
@@ -502,7 +502,7 @@
     "bigmac_h": "Bei ya Big Mac",
     "dv_faq2_q": "Data ni mpya kiasi gani?",
     "costs_title": "Gharama za maisha nchini {country}: bei za mafuta, umeme na Big Mac",
-    "dv_headers_note": "Vichwa kwenye kila jibu: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Ukizidi kikomo utapata HTTP 429. Tafadhali hifadhi majibu kwenye akiba na utaje tovuti hii.",
+    "dv_headers_note": "Headers kwenye kila jibu: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Ukizidi mpaka unapata HTTP 429. Tafadhali cache majibu na toa credit kwa tovuti.",
     "units_from": "Kutoka",
     "q3": "Bei inasasishwa mara ngapi?",
     "nw_brief_sub": "Umokokotolewa kutoka kwa data yetu wenyewe ya bei — hakuna maoni, ni nambari tu.",
@@ -1403,8 +1403,8 @@
   },
   "legal": {
     "terms": [
-      "Kwa kutumia {site} unakubali masharti haya. Tovuti hii imetolewa kwa taarifa za jumla.",
-      "Bei, chati na makadirio ni ya kukadiria, yanaweza kucheleweshwa au kuwa si sahihi, na hayapaswi kutumika kama msingi pekee wa biashara au ununuzi.",
+      "Kwa kutumia {site} unakubali masharti haya. Tovuti hutolewa kwa taarifa za jumla. Ilisasishwa mwisho: 11 Desemba 2026. Kurasa zinaweza kuwa na matangazo yenye lebo na viungo vya washirika vilivyofichuliwa (affiliate); ununuzi kupitia kiungo cha affiliate unaweza kutupatia kamisheni bila gharama ya ziada kwako, na matangazo kamwe hayabadilishi bei au makadirio yanayoonyeshwa.",
+      "Bei, chati na makadirio ni ya kuonyesha, yanaweza kuchelewa au kuwa makosa, na hayapaswi kutumiwa kama msingi pekee wa biashara au ununuzi. Daima thibitisha bei ya mwisho na muuzaji kabla ya kufanya biashara au kununua.",
       "Hairuhusiwi kunakili data kwa wingi au kuiuza tena. Kwa ufikiaji wa kiotomatiki, tumia API yetu ya bure na utaje tovuti.",
       "Tunaweza kubadilisha au kusimamisha sehemu yoyote ya huduma wakati wowote na hatuwajibiki kwa hasara zinazotokana na matumizi yake.",
       "Huduma hii inatolewa na Radar Price.",
@@ -1412,7 +1412,7 @@
     ],
     "cookies": [
       "Tunatumia hifadhi ya kivinjari inayohitajika tu kukumbuka lugha, nchi na mandhari yako.",
-      "Matangazo, yakiwashwa, yanatolewa na Google AdSense, ambayo inaweza kuweka vidakuzi ili kuonyesha matangazo yanayofaa. Unaweza kuyadhibiti kwenye mipangilio yako ya matangazo ya Google.",
+      "Matangazo, yanapowezeshwa, hutolewa na Google AdSense, ambayo inaweza kuweka vidakuzi kuonyesha matangazo husika. Unaweza kusimamia hili katika mipangilio yako ya matangazo ya Google. Wachuuzi wa wahusika wengine, ikiwa ni pamoja na Google, hutumia vidakuzi kutoa matangazo yaliyobinafsishwa kulingana na ziara zako za awali; unaweza kujiondoa katika Google Ads Settings (adssettings.google.com) au kwenye aboutads.info.",
       "Wageni kutoka maeneo yanayohitaji ridhaa wataulizwa kabla ya vidakuzi vya matangazo kutumika.",
       "Vidakuzi vya uchanganuzi: Google Analytics huweka vidakuzi (kama vile _ga) kuhesabu ziara na kupima jinsi tovuti inavyotumika kwa jumla. Katika Eneo la Kiuchumi la Ulaya, Uingereza na Uswisi, vidakuzi hivi hubaki vimezimwa kwa chaguo-msingi."
     ],
@@ -1435,11 +1435,11 @@
       "{site} — Rekodi 323 za bei — mali 157 pamoja na sarafu 166 dhidi ya dola ya Marekani — katika nchi 215 na lugha 97 (49 kwenye radarprice.org na nyingine 48 kwenye world.radarprice.org), zikiwa na bei za ndani zilizothibitishwa na API ya bure.",
       "Bei hutoka kwenye data ya soko la umma. Kurasa zilizo wazi huangalia bei ya hivi karibuni kila sekunde 30 katika masoko yanayosonga haraka (dhahabu, fedha, nishati, sarafu za kidijitali); bei nyingine wakati mwingine zinaweza kuchelewa. Bei nyingine husasishwa kutoka kurasa za umma au kwa mkono na huonyesha tarehe yake.",
       "Makadirio ya bei ya rejareja ya ndani huongeza kodi, gharama za utengenezaji na faida ya kawaida ya wauzaji juu ya bei ya kimataifa, pamoja na vyanzo na tarehe vinavyoonyeshwa. Ni makadirio, si nukuu rasmi.",
-      "Pia tunatoa vikokotoo vya thamani ya dhahabu, zaka, faida na vipimo, kibadilishaji cha sarafu na tahadhari za bei."
+      "Pia tunatoa vikokotoo vya thamani ya dhahabu, zakat, faida na vitengo, kibadilishaji sarafu na arifa za bei. Radar Price ni huduma huru ya taarifa za bei: kusudi lake ni kuonyesha bei za dunia kwa lugha na sarafu yako, pamoja na utafiti wa awali wa kienyeji — kile wafanyabiashara, vyama na vyanzo rasmi katika nchi 198 wanachotoza kweli, kilichochapishwa na chanzo na tarehe. Tunachapisha data, si utabiri kama ukweli; makosa yaliyothibitishwa yaliyoripotiwa kwa support@radarprice.org husahihishwa, na ukurasa wa mbinu unaeleza jinsi kila nambari inavyotengenezwa."
     ],
     "privacy": [
       "Radar Price inatolewa na Radar Price. Tovuti haina akaunti wala kuingia. Ukitumia fomu ya mawasiliano, ukiweka arifa ya bei au ukiomba ufunguo wa API, tunahifadhi maelezo unayotupa (kama vile anwani yako ya barua pepe) ili kuendesha kipengele hicho tu. Chaguo lako la lugha, nchi na mandhari huhifadhiwa kwenye kivinjari chako.",
-      "Matangazo, yanapowezeshwa, yanatolewa na Google AdSense, ambayo inaweza kutumia vidakuzi kuonyesha matangazo yanayofaa. Unaweza kuyasimamia katika mipangilio yako ya matangazo ya Google.",
+      "Matangazo, yanapowezeshwa, hutolewa na Google AdSense, ambayo inaweza kutumia vidakuzi kuonyesha matangazo husika. Unaweza kusimamia hili katika mipangilio yako ya matangazo ya Google. Wachuuzi wa wahusika wengine, ikiwa ni pamoja na Google, hutumia vidakuzi kutoa matangazo kulingana na ziara zako za awali kwenye tovuti hii au tovuti nyingine, na vidakuzi vya matangazo vya Google huwezesha matangazo yaliyobinafsishwa. Utoaji wa matangazo unaweza kukusanya anwani yako ya IP, aina ya kifaa na kivinjari na URL ya ukurasa, na unaweza kutumia web beacons au pixels. Unaweza kujiondoa kwenye matangazo yaliyobinafsishwa katika Google Ads Settings (adssettings.google.com) au kwenye aboutads.info. Sera hii inaendeshwa na Radar Price, ilisasishwa mwisho 11 Desemba 2026; wasiliana na support@radarprice.org.",
       "Tunahesabu ziara kwa kihesabu chetu wenyewe. Kila ukurasa unapotazamwa huhifadhi tu njia ya ukurasa, jina la tovuti uliyotoka, nchi, aina ya kifaa na lugha. Kihesabu hiki kamwe hakihifadhi anwani za IP, vidakuzi au chochote kinachokutambulisha, na takwimu hizi hutumiwa kwa jumla tu kuboresha tovuti.",
       "Tunatumia Google Analytics kuelewa, kwa jumla, jinsi wageni wanavyotumia tovuti. Google Analytics hukusanya data ya matumizi kama vile kurasa zilizotembelewa, makadirio ya eneo, na aina ya kifaa na kivinjari, na huweka vidakuzi kwa madhumuni haya, chini ya sera ya faragha ya Google yenyewe. Katika Eneo la Kiuchumi la Ulaya, Uingereza na Uswisi, hifadhi ya uchanganuzi na matangazo imezimwa kwa chaguo-msingi. Kamwe hatutumii data hii kumtambua mgeni mmoja mmoja, na unaweza kujiondoa wakati wowote kwa kutumia kiendelezi cha kivinjari cha kujiondoa cha Google Analytics.",
       "Ujumbe wa mawasiliano pia hurekodi anwani ya mtandao uliotumwa kutoka kwayo, ili tuweze kujibu na kuzuia matumizi mabaya. Unaweza kutuomba tufute data yako wakati wowote — tazama ukurasa wa kufuta data."
