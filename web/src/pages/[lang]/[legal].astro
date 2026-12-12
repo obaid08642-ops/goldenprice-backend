@@ -112,6 +112,38 @@ if ((lang === "en" || ed5Ar) && legal === "contact") {
 const ed5Paras = legal === "disclaimer" ? discParas : legal === "cookies" ? cookParas : contactParas;
 const ed5Head = legal === "disclaimer" ? discHead : legal === "cookies" ? cookHead : contactHead;
 
+// Editorial batch 6: deep original pieces for the two trust pages that
+// still had none (privacy / terms), completing the set of seven legal
+// pages. EN/AR inline; figures computed; no upstream provider named.
+const privParas: string[] = [], termsParas: string[] = [];
+let privHead = "", termsHead = "";
+if ((lang === "en" || ed5Ar) && legal === "privacy") {
+  privHead = ed5Ar ? "ما البيانات التي تحتاجها صفحة أسعار أصلًا؟" : "What data does a price page actually need?";
+  privParas.push(ed5Ar
+    ? `ابدأ من سؤال بسيط: ما الذي يحتاجه موقع يعرض أسعارًا في ${COUNTRIES.length} دولة بـ${ALL_LANGS.length} لغة ليعمل؟ يحتاج أن يعرف لغتك ودولتك وعملتك المفضلة ليعرض الرقم الصحيح من أول مرة، وهذا اختيار تحفظه أنت في متصفحك ويبقى عندك. ويحتاج أن يرى طلب الصفحة نفسه كما يراه أي خادم ويب. ما لا يحتاجه هو اسمك أو موقعك الدقيق أو سجل تصفحك لعرض سعر غرام ذهب؛ فالسعر واحد لكل الزوار في اللحظة نفسها، ولا يتغير بحسب من يقرأه. كل بيان يُطلب فوق ذلك يجب أن يبرر نفسه بخدمة اخترتها أنت.`
+    : `Start from a simple question: what does a site showing prices in ${COUNTRIES.length} countries and ${ALL_LANGS.length} languages need in order to work? It needs to know your preferred language, country and currency so it shows the right figure first time, and that is a choice stored in your own browser, staying with you. It needs to see the page request itself, as any web server does. What it does not need is your name, your precise location, or your browsing history in order to show a gram price for gold; the price is the same for every visitor at the same moment and does not change according to who reads it. Any data asked for beyond that must justify itself by a service you chose.`);
+  privParas.push(ed5Ar
+    ? `لهذا تنقسم بياناتك هنا إلى ثلاث طبقات لا تخلط بينها. طبقة عندك: تفضيلاتك ومقتنياتك في أداة «ذهبي» محفوظة في متصفحك، لا تصل إلينا ولا نستطيع قراءتها أو حذفها عنك. وطبقة عندنا بطلبك: بريدك حين تطلب مفتاح واجهة برمجية أو تنبيه سعر أو تراسلنا، وهو ما يمكّن الخدمة نفسها ويمكنك طلب حذفه من صفحة حذف البيانات. وطبقة عند أطراف الإعلان والقياس المسماة في القسم التالي، وهي ليست لازمة لعرض الأسعار بل لتمويل الموقع، وفي المناطق التي تشترط الموافقة لا تعمل قبل موافقتك. معرفة أي طبقة يقع فيها بيان ما هي معرفة من تطلب منه حذفه.`
+    : `Your data here therefore falls into three layers that should not be confused. A layer with you: your preferences and your holdings in the My Gold tool are stored in your browser, never reach us, and we can neither read nor delete them for you. A layer with us at your request: your email when you ask for an API key or a price alert or write to us, which is what makes that service possible and which you can ask to delete through the data-deletion page. And a layer with the advertising and measurement parties named in the section below, which is not needed to show prices but to fund the site, and in regions that require consent does not operate before you consent. Knowing which layer a piece of data sits in is knowing whom to ask to delete it.`);
+  privParas.push(ed5Ar
+    ? `القاعدة التي نحاسب أنفسنا بها: لا نجمع بيانًا لا نستطيع شرح خدمته لك بجملة واحدة، ولا نبيع بياناتك، ولا نربط سعرًا تراه بهوية من يراه. وإن وجدت في أي صفحة طلبًا لبيان لا يطابق هذه القاعدة فراسلنا على بريد الدعم مع رابط الصفحة، فإما أن نشرح الخدمة أو نزيل الطلب. الخصوصية عندنا ليست نصًا في أسفل الموقع، بل نتيجة لتصميم لا يحتاج بياناتك ليعرض رقمه. المصدر: قاعدة بيانات رادار الأسعار.`
+    : `The rule we hold ourselves to: we collect no data whose service to you we cannot explain in one sentence, we do not sell your data, and we do not tie a price you see to the identity of who sees it. If you find any page asking for data that does not fit that rule, write to the support email with the page link, and we will either explain the service or remove the request. Privacy here is not a text at the foot of the site; it is the result of a design that does not need your data to show its number. Source: Radar Price database.`);
+}
+if ((lang === "en" || ed5Ar) && legal === "terms") {
+  termsHead = ed5Ar ? "استخدام الأسعار بعدل: ما المسموح، وما الذي له طريق آخر" : "Using the prices fairly: what is welcome, and what has another route";
+  termsParas.push(ed5Ar
+    ? `هذه الشروط لا تهدف إلى منعك من استخدام الأسعار، بل إلى حماية معناها. اقرأ الرقم وقارنه بسعر متجرك، وشارك رابط الصفحة مع من تشاء، واستشهد بالسعر في بحث أو مقال مع ذكر تاريخه ورابطه — فالسعر بلا تاريخ يتحول سريعًا إلى معلومة مضللة، ونسبته إلى «قاعدة بيانات رادار الأسعار» مع رابط الصفحة يجعل قارئك قادرًا على التحقق من الرقم الحالي بنفسه. موقع يغطي ${COUNTRIES.length} دولة و${ALL_LANGS.length} لغة يعيش على أن تصل أرقامه إلى الناس منسوبة ومؤرخة، لا على حبسها.`
+    : `These terms are not meant to stop you using the prices; they protect what the prices mean. Read a figure and compare it with your shop's, share a page link with whomever you like, and cite a price in research or an article with its date and link — a price without a date quickly becomes misinformation, and attributing it to the Radar Price database with the page link lets your reader verify the current figure themselves. A site covering ${COUNTRIES.length} countries and ${ALL_LANGS.length} languages lives on its numbers reaching people attributed and dated, not on locking them away.`);
+  termsParas.push(ed5Ar
+    ? `ما له طريق آخر هو الاستخدام الآلي الكثيف. كشط آلاف الصفحات المولّدة لاستخراج الأرقام يستهلك موارد الموقع ويعطيك بيانات بلا وسومها: تقدير موسوم قد يُنشر عندك كسعر محلي مرصود، وسعر مؤرخ قد يبدو حيًا. الطريق الصحيح هو الواجهة البرمجية المجانية من صفحة المطورين، التي تعطي الرقم نفسه مع نوعه وتاريخه وحدود استخدام واضحة، وبمفتاح مجاني. ومن يعيد نشر أرقامنا على أنها خلاصة حية خاصة به، أو يزيل وسوم التقدير والتاريخ عنها، يضلل قراءه قبل أن يضرنا؛ فالوسم جزء من الرقم لا زخرفة حوله.`
+    : `What has another route is heavy automated use. Scraping thousands of generated pages to extract figures consumes the site's resources and gives you data stripped of its labels: a labelled estimate can be republished by you as an observed local price, and a dated price can look live. The right route is the free API from the developers page, which returns the same figure with its type, its date and clear usage limits, under a free key. And whoever republishes our figures as their own live feed, or strips the estimate and date labels from them, misleads their readers before they harm us; the label is part of the number, not decoration around it.`);
+  termsParas.push(ed5Ar
+    ? `وأخيرًا، افهم حدود ما تعد به الشروط: الأسعار استرشادية وقد تتأخر أو تخطئ، والإعلانات وروابط الشركاء المُفصح عنها بجانبها تموّل الموقع دون أن تغيّر رقمًا أو ترتيبًا، ولا شيء هنا عرض بيع أو نصيحة مالية. إن وجدت رقمًا خاطئًا فطريقك صفحة التواصل بلا تحديد مسبق للمسؤولية، وإن وجدت استخدامًا لبياناتنا يضلل الناس فأبلغنا عنه أيضًا. الشروط العادلة تحمي القارئ والموقع معًا، أو لا تحمي أحدًا. المصدر: قاعدة بيانات رادار الأسعار.`
+    : `Finally, understand the limits of what these terms promise: prices are indicative and may be delayed or wrong, advertising and partner links disclosed beside them fund the site without changing any figure or ranking, and nothing here is an offer to sell or financial advice. If you find a wrong figure, your route is the contact page, with no prior argument about liability; if you find a use of our data that misleads people, report that too. Fair terms protect the reader and the site together, or they protect no one. Source: Radar Price database.`);
+}
+const ed6LegalParas = legal === "privacy" ? privParas : termsParas;
+const ed6LegalHead = legal === "privacy" ? privHead : termsHead;
+
 const toolsHeading = lang === "ar" ? "أدواتنا الأصلية وصفحات الثقة" : lang === "en" ? "Our original tools and trust pages" : t(lang, "about");
 
 const ui = { ok: t(lang, legal === "contact" ? "contact_ok" : "dev_key"), err: t(lang, legal === "contact" ? "contact_err" : "dev_err") };
@@ -122,6 +154,10 @@ const ui = { ok: t(lang, legal === "contact" ? "contact_ok" : "dev_key"), err: t
     <section class="card prose"><h1>{title}</h1>{paras.map((p) => <p>{p}</p>)}{editorial.map((s) => (<><h2>{s.h}</h2><p>{s.p}</p></>))}</section>
     {ed5Paras.length > 0 && (
       <section class="card prose"><h2>{ed5Head}</h2>{ed5Paras.map((p) => <p>{p}</p>)}
+      <p><a href={`/${lang}/methodology/`}>{ed5Ar ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p></section>
+    )}
+    {ed6LegalParas.length > 0 && (
+      <section class="card prose"><h2>{ed6LegalHead}</h2>{ed6LegalParas.map((p) => <p>{p}</p>)}
       <p><a href={`/${lang}/methodology/`}>{ed5Ar ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p></section>
     )}
     {(legal === "about" || legal === "methodology") && (

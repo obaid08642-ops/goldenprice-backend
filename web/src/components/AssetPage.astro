@@ -515,6 +515,67 @@ if (ed4 && view === "markets") {
 const ed4Paras = view === "rates" ? ratesParas : view === "calc" ? calcParas : view === "compare" ? cmpViewParas : view === "markets" ? mktParas : [];
 const ed4Head = view === "rates" ? ratesHead : view === "calc" ? calcHead : view === "compare" ? cmpViewHead : mktHead;
 
+// Editorial batch 6 (AdSense low-value fix, completing ~30 deep pieces):
+// country-home orientation, long-tail asset pages, and price-alert
+// reading — the three AssetPage surfaces that still had no deep piece.
+// EN/AR inline (established pattern); every figure computed from data
+// already on the page; no upstream provider named; no update-interval
+// claim is made for any asset class.
+const ed6 = lang === "en" || arLang;
+const homeParas: string[] = [];
+const tailParas: string[] = [];
+const alertParas: string[] = [];
+let homeHead = "", tailHead = "", alertHead = "";
+if (ed6 && view === "home") {
+  const priced = CORE.filter((x) => hasPrice(data, x));
+  const up = priced.filter((x) => (data.items[x.sym]?.changePct ?? 0) > 0).length;
+  const down = priced.filter((x) => (data.items[x.sym]?.changePct ?? 0) < 0).length;
+  const mover = priced.reduce((best, x) => Math.abs(data.items[x.sym]?.changePct ?? 0) > Math.abs(data.items[best.sym]?.changePct ?? 0) ? x : best, priced[0]);
+  const moverPct = mover ? data.items[mover.sym]?.changePct ?? 0 : 0;
+  homeHead = arLang ? `صفحة ${cn} الرئيسية: من أين تبدأ القراءة` : `The ${cn} home page: where to start reading`;
+  homeParas.push(arLang
+    ? `هذه الصفحة ليست قائمة أسعار فقط، بل خريطة ${cn} في الأسواق العالمية: ${fmt(lang, priced.length, 0)} أصلًا أساسيًا مسعّرًا في ${fmt(lang, KINDS.length, 0)} فئة، معروضة بعملة ${country.cur} وبالوحدات المعتادة هنا. ابدأ بالاتساع قبل أي رقم مفرد: الآن ${fmt(lang, up, 0)} أصلًا صاعدًا اليوم مقابل ${fmt(lang, down, 0)} هابطًا. إن مال الاتساع بقوة إلى جهة واحدة فالمحرك غالبًا عام — الدولار أو شهية المخاطرة — وإن تقارب الطرفان فكل أصل يحكي قصته الخاصة، وعندها يستحق أكبر متحرك انتباهك أولًا${mover ? `: ${assetName(lang, mover)} بنسبة ${pct(lang, moverPct)} اليوم` : ""}.`
+    : `This page is not just a price list; it is ${cn}'s map of the global markets: ${fmt(lang, priced.length, 0)} priced core assets across ${fmt(lang, KINDS.length, 0)} categories, shown in ${country.cur} and in the units customary here. Start with breadth before any single figure: right now ${fmt(lang, up, 0)} assets are up today against ${fmt(lang, down, 0)} down. If breadth leans strongly one way the driver is usually common — the dollar, or risk appetite — while a near-even split means each asset is telling its own story, and then the biggest mover deserves your attention first${mover ? `: ${assetName(lang, mover)}, ${pct(lang, moverPct)} today` : ""}.`);
+  homeParas.push(arLang
+    ? `ثم انتبه لطبقتَي كل رقم بعملة ${country.cur}: حركة الأصل عالميًا وحركة عملتك أمام الدولار. قد تصعد أسعار كثيرة عندك في يوم هبطت فيه عالميًا لأن ${country.cur} ضعفت، والعكس صحيح، فلا تنسب كل صعود محلي إلى قوة الأصل نفسه. ولهذا تُوسم الأرقام المحوّلة من السعر العالمي بأنها تقديرات مرجعية، بينما تظهر الأسعار المحلية المرصودة — حيث وثّقناها من السوق نفسه — في صفحات أصولها بتاريخها، منفصلة عن التقدير ولا مخلوطة به. مقارنة الطبقتين هي الفرق بين قراءة السوق وقراءة عملتك.`
+    : `Then mind the two layers inside every figure in ${country.cur}: the asset's global move and your currency's move against the dollar. Many prices can rise for you on a day they fell globally because ${country.cur} weakened, and the reverse holds too, so do not credit every local rise to the asset itself. That is why figures converted from the global price are labelled reference estimates, while observed local prices — where we have documented them from the market itself — appear on their asset pages with their dates, separate from the estimate and never blended into it. Comparing the two layers is the difference between reading the market and reading your currency.`);
+  homeParas.push(arLang
+    ? `استخدم الصفحة على ثلاث خطوات: الاتساع لمعرفة طقس السوق، ثم الفئة التي تهمك لترى أصولها تتحرك معًا أو يشذ أحدها عن رفاقه، ثم صفحة الأصل نفسه حيث تجد التحليل المحسوب وطريقة حساب الرقم والحاسبات. الرقم على هذه الصفحة بداية سؤال جيد، لا نهاية قرار؛ والقرار يحتاج سعر البائع الفعلي بما فيه من علاوة ومصنعية وضريبة في لحظة الشراء نفسها. المصدر: قاعدة بيانات رادار الأسعار.`
+    : `Use the page in three steps: breadth for the market's weather, then the category you care about to see its assets move together or one break ranks, then the asset's own page for the computed analysis, the calculation behind the figure, and the calculators. A number on this page is the start of a good question, not the end of a decision; a decision needs the seller's actual price, premium, making charge and tax included, at the moment of purchase itself. Source: Radar Price database.`);
+}
+if (ed6 && tail && view === "asset") {
+  const it = data.items[a.sym];
+  const sameKind = ASSETS.filter((x) => x.kind === a.kind && hasPrice(data, x)).length;
+  const pricedAll = ASSETS.filter((x) => hasPrice(data, x)).length;
+  tailHead = arLang ? `لماذا لـ${aName} صفحة عالمية واحدة؟` : `Why ${aName} has one global page`;
+  tailParas.push(arLang
+    ? `${aName} من الأصول ذات الذيل الطويل في كتالوجنا: ${fmt(lang, pricedAll, 0)} أصلًا مسعّرًا في المجمل، منها ${fmt(lang, sameKind, 0)} في فئته نفسها. الأصول الأساسية وحدها تحصل على صفحة لكل دولة، لأن الطلب عليها محلي والأسعار المحلية المرصودة موجودة؛ أما أصل كهذا فسوقه عالمية واحدة وسعره المرجعي واحد، فتكراره في مئات صفحات الدول لن يضيف معلومة بل يضيف نسخًا رقيقة متطابقة. لهذا تعيش صفحته هنا مرة واحدة بكل لغة، والدولة الظاهرة في سياقها هي دولة لغتك الافتراضية لعرض العملة والوحدة، لا ادعاء بأن لدينا سعر سوق محليًا مرصودًا له فيها.`
+    : `${aName} is a long-tail asset in our catalogue: ${fmt(lang, pricedAll, 0)} priced assets in total, ${fmt(lang, sameKind, 0)} of them in its own category. Only core assets get a page per country, because demand for them is local and observed local prices exist; an asset like this has one global market and one reference price, so repeating it across hundreds of country pages would add no information, only thin identical copies. That is why its page lives here once per language, and the country in its context is your language's home country for showing currency and unit — not a claim that we hold an observed local market price for it there.`);
+  tailParas.push(arLang
+    ? `اقرأ الرقم على هذا الأساس: ${aName} عند ${fmt(lang, local(c, a, unit))} ${isIdx ? "نقطة" : country.cur} لكل ${uName}${it?.changePct != null ? `، بتغيّر ${pct(lang, it.changePct)} اليوم` : ""}، وهو تحويل مرجعي موسوم من السعر العالمي، لا سعر متجر ولا سعر تعامل مضمون. أصول الذيل الطويل غالبًا أقل سيولة من الأصول الأساسية، فالفارق بين سعر الشراء وسعر البيع عند أي جهة تتعامل معها قد يكون أوسع، والسعر المعروض عليك فعليًا قد يبتعد عن المرجعي أكثر مما يحدث في الذهب أو العملات الرئيسية. كلما صغرت السوق، ازدادت أهمية سؤال البائع عن سعريه معًا — شراءً وبيعًا — قبل أي خطوة.`
+    : `Read the figure on that basis: ${aName} stands at ${fmt(lang, local(c, a, unit))} ${isIdx ? "points" : country.cur} per ${uName}${it?.changePct != null ? `, ${pct(lang, it.changePct)} today` : ""}, a labelled reference conversion of the global price, not a shop price and not a guaranteed dealing price. Long-tail assets are usually less liquid than core ones, so the gap between a counterparty's buying and selling prices can be wider, and the price actually quoted to you can sit further from the reference than it would for gold or a major currency. The smaller the market, the more it matters to ask for both prices — buying and selling — before any step.`);
+  tailParas.push(arLang
+    ? `وإن كنت تحتاج ${aName} بسعر محلي في دولة بعينها، فالطريق الصادق هو أن تسألنا عبر صفحة التواصل مع تسمية الأصل والدولة: إن وُجدت لوحة رسمية أو بائعون مرخصون يمكن توثيقهم أضفنا الطبقة المحلية بتاريخها، وإن لم يوجد بقي الرقم تقديرًا مرجعيًا موسومًا بدل اختراع سعر محلي يبدو مقنعًا. غياب الصفحة المحلية هنا معلومة بحد ذاته: لا سوق محلية موثقة لدينا بعد. المصدر: قاعدة بيانات رادار الأسعار.`
+    : `If you need ${aName} at a local price in a specific country, the honest route is to ask us through the contact page, naming the asset and the country: if an official board or licensed sellers can be documented, we add the local layer with its date, and if not, the figure stays a labelled reference estimate instead of an invented local price that merely looks convincing. The absence of a local page here is information in itself: we have no documented local market for it yet. Source: Radar Price database.`);
+}
+if (ed6 && view === "asset") {
+  const it = data.items[a.sym];
+  const lp = local(c, a, unit);
+  const vol7 = it?.perf?.d7 != null ? Math.abs(it.perf.d7) : null;
+  const band = lp != null && vol7 != null && vol7 > 0 ? Math.abs(lp) * vol7 / 100 : null;
+  alertHead = arLang ? `تنبيه سعر ${aName}: كيف تختار عتبة لا تزعجك ولا تفوتك` : `A price alert for ${aName}: choosing a threshold that neither nags nor misses`;
+  alertParas.push(arLang
+    ? `التنبيه الجيد يبدأ من تقلّب الأصل نفسه لا من رقم تتمناه. ${aName} عند ${fmt(lang, lp)} ${isIdx ? "نقطة" : country.cur} لكل ${uName} الآن${vol7 != null ? `، وتحرّك بنسبة ${pct(lang, it!.perf!.d7)} في الأسبوع الماضي وحده` : ""}. عتبة أقرب إلى السعر الحالي من حركة أسبوع عادية ستُطلق التنبيه على ضجيج السوق اليومي حتى تتجاهله، وعتبة أبعد بكثير من أي حركة معقولة لن تُطلق أبدًا. القاعدة العملية: ضع العتبة عند مستوى يغيّر قرارك فعلًا لو بُلغ، لا عند مستوى يثير فضولك فقط${band != null ? ` — فحركة أسبوع كالماضية تعادل هنا نحو ${fmt(lang, band)} ${isIdx ? "نقطة" : country.cur} لكل ${uName}، وهي مقياس طبيعي لأدنى مسافة ذات معنى` : ""}.`
+    : `A good alert starts from the asset's own volatility, not from a number you wish for. ${aName} stands at ${fmt(lang, lp)} ${isIdx ? "points" : country.cur} per ${uName} now${vol7 != null ? `, and moved ${pct(lang, it!.perf!.d7)} in the past week alone` : ""}. A threshold closer to the current price than an ordinary week's move will fire on daily market noise until you start ignoring it, while one far beyond any plausible move will never fire at all. The practical rule: set the threshold at a level that would actually change your decision if reached, not one that merely satisfies curiosity${band != null ? ` — a week like the last one is worth about ${fmt(lang, band)} ${isIdx ? "points" : country.cur} per ${uName} here, a natural yardstick for the smallest meaningful distance` : ""}.`);
+  alertParas.push(arLang
+    ? `وفرّق بين اتجاهين يختلطان كثيرًا: تنبيه «فوق» يخبرك أن السعر تجاوز عتبتك صعودًا، وهو ما يهم من ينتظر فرصة بيع أو يخشى غلاء شراء قادم، وتنبيه «تحت» يخبرك أنه هبط دونها، وهو ما يهم من ينتظر سعر شراء. الرقم نفسه باتجاهين مختلفين رسالتان مختلفتان تمامًا. وتذكّر أن العتبة بعملة هذه الصفحة ووحدتها: إن تحرك سعر صرف ${country.cur} وحده فقد يُطلق التنبيه دون أن يتحرك ${aName} عالميًا، لأن الرقم المحلي طبقتان كما تشرح هذه الصفحة.`
+    : `Separate two directions that are often confused: an "above" alert tells you the price crossed your threshold upward, which matters if you await a selling opportunity or fear a dearer purchase ahead, while a "below" alert tells you it fell under it, which matters if you await a buying price. The same number in opposite directions is two entirely different messages. And remember the threshold is in this page's currency and unit: if the ${country.cur} exchange rate alone moves, the alert can fire without ${aName} moving globally at all, because the local figure has two layers, as this page explains.`);
+  alertParas.push(arLang
+    ? `أخيرًا، التنبيه إشارة للنظر لا أمر تنفيذ: حين يصلك، افتح الصفحة وقارن السعر عندها بسعر بائعك الفعلي بما فيه من علاوة ومصنعية وضريبة، فقد يكون السوق تحرك مجددًا بين إطلاق التنبيه وقراءتك. تنبيه واحد مدروس عند مستوى يهمك خير من عشرة تنبيهات عند مستويات متقاربة تحوّل هاتفك إلى شريط أسعار. المصدر: قاعدة بيانات رادار الأسعار.`
+    : `Finally, an alert is a signal to look, not an instruction to act: when it reaches you, open the page and compare the price then with your seller's actual price, premium, making charge and tax included, because the market may have moved again between the alert firing and your reading it. One considered alert at a level that matters to you beats ten alerts at nearby levels that turn your phone into a price ticker. Source: Radar Price database.`);
+}
+const ed6Paras = view === "home" ? homeParas : tail ? tailParas : alertParas;
+
 const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: country.cur, view, slug: a.slug, sym: a.sym, unit, tola: !!country.tola, heroHref: view === "home" ? url(lang, country.code, "gold") : undefined, api: import.meta.env.PUBLIC_API_URL || "https://api.radarprice.org",
   ui: { geo_ask: t(lang, "geo_ask", { country: "{country}", cur: "{cur}" }), geo_yes: t(lang, "geo_yes"), geo_no: t(lang, "geo_no"), updated: t(lang, "updated_label"), conv_result: t(lang, "conv_result", { amount: "{amount}", from: "{from}", value: "{value}", to: "{to}" }), calc_value: t(lang, "calc_value"), zakat_due: t(lang, "zakat_due"), zakat_below: t(lang, "zakat_below"), tax_nodata: t(lang, "tax_nodata"), wl_add: t(lang, "wl_add"), wl_remove: t(lang, "wl_remove") },
   statics: `/boot/${lang}.json` });
@@ -609,6 +670,11 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
         {analysisParas.map((p) => <p>{p}</p>)}
         {howCalcText && <p class="k small">{howCalcText} <a href={`/${lang}/methodology/`}>{howCalcLabel}</a></p>}
       </section>
+    )}
+
+    {isHome && homeParas.length > 0 && (
+      <section class="card prose" id="editorial-home"><h2>{homeHead}</h2>{homeParas.map((p) => <p>{p}</p>)}
+      <p><a href={`/${lang}/methodology/`}>{arLang ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p></section>
     )}
 
     {isHome && <AdSlot name="wide" lang={lang} />}
@@ -712,6 +778,16 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
         {analysisParas.map((p) => <p>{p}</p>)}
         {howCalcText && <p class="k small">{howCalcText} <a href={`/${lang}/methodology/`}>{howCalcLabel}</a>{pageExists(lang, country, "calculators", pricedCoreSlugs) && <> · <a href={`/${lang}/${country.code.toLowerCase()}/calculators/`}>{t(lang, "nav_calc")}</a></>} · <a href={`/${lang}/developers/`}>{t(lang, "developers")}</a></p>}
       </section>
+    )}
+
+    {tail && tailParas.length > 0 && (
+      <section class="card prose" id="editorial-tail"><h2>{tailHead}</h2>{tailParas.map((p) => <p>{p}</p>)}
+      <p><a href={`/${lang}/methodology/`}>{arLang ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p></section>
+    )}
+
+    {view === "asset" && alertParas.length > 0 && (
+      <section class="card prose" id="editorial-alert"><h2>{alertHead}</h2>{alertParas.map((p) => <p>{p}</p>)}
+      <p><a href={`/${lang}/methodology/`}>{arLang ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p></section>
     )}
 
     {view === "asset" && spec && (
