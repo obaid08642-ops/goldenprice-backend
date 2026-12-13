@@ -49,7 +49,14 @@ const jsonld = [
     { "@type": "Dataset", name: t(lang, "costs_title", { country: countryName(lang, country.code) }), description: `${t(lang, "costs_title", { country: countryName(lang, country.code) })} — ${description}`, url: `${site}/${lang}/${cc}/costs/`, inLanguage: lang, creator: dsCreator, license: dsLicense },
     { "@type": "Dataset", name: t(lang, "fc_table"), description: `${t(lang, "fc_table")} — ${description}`, url: `${site}/${lang}/forecast/gold/`, inLanguage: lang, creator: dsCreator, license: dsLicense } ] },
   { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
-  ...Object.entries(PLANS).filter(([, p]: any) => p.price > 0).map(([key, p]: any) => ({ "@context": "https://schema.org", "@type": "Product", name: `${SITE_NAME} API ${p.name}`, description: `${(p.monthly || 0).toLocaleString("en")} ${t(lang, "dv_reqmo")}`, image: `${site}/logo.png`, brand: { "@type": "Organization", name: SITE_NAME }, sku: `radarprice-api-${key}`, offers: { "@type": "Offer", price: p.price, priceCurrency: "USD", availability: "https://schema.org/InStock", url: `${site}/${lang}/developers/`, seller: { "@type": "Organization", name: SITE_NAME } } })),
+  // GSC warnings 2026-12-13: API plans are digital subscriptions, not
+  // merchant products. Product markup made Google ask for review/
+  // aggregateRating, shippingDetails, hasMerchantReturnPolicy and GTIN —
+  // none of which exist honestly here (no reviews collected, nothing
+  // ships, no merchant return policy, no GTIN issued). Service +
+  // OfferCatalog states the same visible plans/prices truthfully with
+  // no merchant-listing expectations; never fake the missing fields.
+  { "@context": "https://schema.org", "@type": "Service", name: `${SITE_NAME} API`, serviceType: "Price data API subscription", description, url: `${site}/${lang}/developers/`, provider: { "@type": "Organization", name: SITE_NAME }, termsOfService: `${site}/${lang}/terms/`, hasOfferCatalog: { "@type": "OfferCatalog", name: `${SITE_NAME} API plans`, itemListElement: Object.entries(PLANS).map(([key, p]: any) => ({ "@type": "Offer", identifier: `radarprice-api-${key}`, url: `${site}/${lang}/developers/`, itemOffered: { "@type": "Service", name: `${SITE_NAME} API ${p.name}`, description: `${(p.monthly || 0).toLocaleString("en")} ${t(lang, "dv_reqmo")}` }, priceSpecification: { "@type": "UnitPriceSpecification", price: p.price, priceCurrency: "USD", unitText: "month" } })) } },
 ];
 
 // Editorial batch 3 (AdSense low-value fix): deep original piece, EN/AR
