@@ -25,18 +25,29 @@ const SAME_OK = new Set(["ui.conv_result", "assets.tasi", "ui.dv_crypto", "ui.lg
 // Legal numeric/link parity guard (2026-12-12 translation audit): numbers,
 // emails and domains in legal.* must match en (digit scripts and thousands/
 // decimal separators normalised). This is the check that would have caught
-// the en/ar legal update never reaching the other 95 languages. Known
-// pre-existing staleness is BASELINED below, not hidden: baselined
-// mismatches print as warnings with counts, and any NEW mismatch (a key or
-// language not in the baseline, or ar/en regressing) fails the check.
-// Remove baseline entries as the 95-language legal retranslation lands.
-const LEGAL_STALE_ALL = new Set(["legal.about[3]", "legal.privacy[1]", "legal.terms[0]", "legal.cookies[1]"]);
+// the en/ar legal update never reaching the other 95 languages.
+// Re-verified 2026-12-13 against main 61b27b7 (97 dicts x 1071 keys): the
+// 95-language legal retranslation has landed (#580) — support email,
+// aboutads.info, adssettings.google.com, 198 and 2026 are present in
+// 97/97 dicts — so the blanket LEGAL_STALE_ALL baseline for
+// about[3]/privacy[1]/terms[0]/cookies[1] in every non-ar language is
+// removed. The only remaining parity warnings (24 cells) are verified
+// false positives, baselined explicitly per language below, not hidden:
+// baselined mismatches print as warnings with counts, and any NEW
+// mismatch (a key or language not in the baseline) fails the check.
 const LEGAL_BASELINE = {
   "legal.methodology[4]": new Set(["fi"]), // fi adds the 215-country figure
-  // xh/zu attach the ku- locative prefix to domains/emails (ku-radarprice.org)
+  // xh/zu attach the ku- locative prefix to domains/emails (ku-radarprice.org);
+  // he attaches the l- prefix to the support email in about[3]
   "legal.about[0]": new Set(["xh","zu"]),
+  "legal.about[3]": new Set(["he","xh","zu"]),
   "legal.methodology[6]": new Set(["xh","zu"]),
   "legal.contact[0]": new Set(["zu"]),
+  // ja/ko/vi/zh/zh-tw write the December date with a numeric month
+  // (2026-12-11), adding a "12" en spells out; xh/zu as above
+  "legal.privacy[1]": new Set(["ja","ko","vi","xh","zh","zh-tw","zu"]),
+  "legal.terms[0]": new Set(["ja","ko","vi","zh","zh-tw"]),
+  "legal.cookies[1]": new Set(["ko","xh","zu"]),
 };
 const DIGIT_MAP = {};
 "٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹०१२३४५६७८९০১২৩৪৫৬৭৮৯".split("").forEach((c, i) => { DIGIT_MAP[c] = String(i % 10); });
@@ -63,7 +74,7 @@ function checkLegalParity(code, d, errs) {
       if (typeof dv !== "string") return; // walk() already reports it
       if (legalNums(v) === legalNums(dv) && legalLinks(v) === legalLinks(dv)) return;
       const key = `legal.${sec}[${i}]`;
-      const baselined = (LEGAL_STALE_ALL.has(key) && code !== "ar") || LEGAL_BASELINE[key]?.has(code);
+      const baselined = LEGAL_BASELINE[key]?.has(code);
       if (baselined) legalWarn[key] = (legalWarn[key] ?? 0) + 1;
       else errs.push(`${key}: numbers/links differ from en (en nums [${legalNums(v)}] links [${legalLinks(v)}]; ${code} nums [${legalNums(dv)}] links [${legalLinks(dv)}])`);
     });
