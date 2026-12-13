@@ -70,7 +70,11 @@ need("styles/global.css", [".homeintro:has(>#brief)",".pairintro{grid-template-c
   "grid-template-columns:minmax(0,900px) 670px",
   "grid-template-columns:162px 162px 322px",
   "@media(min-width:1900px)","max-width:1834px",
-  "grid-template-columns:minmax(0,1100px) 670px"]);
+  "grid-template-columns:minmax(0,1100px) 670px",
+  // Owner screenshot 2026-12-13: paired tables must not halve equally
+  // (markets name column crushed) and cells must not break anywhere.
+  ".withrail .two{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:start}",
+  ".card td,.card th{overflow-wrap:break-word}",".as{min-width:150px}"]);
 if (read("styles/global.css").includes(".withrail:has(>.adrail .adslot){")) { console.error("EMPTY RAIL TRACK reserved when all rail units collapse"); fail++; }
 // Positions re-audit (2026-12-12): the loader prunes adjacent stacked
 // slots and never assigns the desktop rail below 1024px, so the
@@ -79,5 +83,7 @@ need("lib/ads.ts", ["function prune(els)", "function adjacent(a,b)",
   '(n==="rail"||n==="rail3"||n==="rail4"||n==="rail5"||n==="rail6"||n==="rail7")&&window.innerWidth<1024', '"(max-width:509px)"'], 99);
 // Owner 2026-12-12: rail ad must stay in-flow, never sticky/fixed.
 if (/\.adrail\{[^}]*position:(sticky|fixed)/.test(read("styles/global.css"))) { console.error("STICKY RAIL adrail must be static in-flow"); fail++; }
+if (/\.card td[^}]*overflow-wrap:anywhere/.test(read("styles/global.css"))) { console.error("CELL BREAK anywhere crushes Arabic names"); fail++; }
+if (read("styles/global.css").includes("@media(min-width:1280px){.withrail .two{grid-template-columns:1fr 1fr}}")) { console.error("EQUAL HALVES crush paired markets table"); fail++; }
 if (fail) { console.error(`check-space-layout: ${fail} failure(s)`); process.exit(1); }
 console.log("check-space-layout OK");
