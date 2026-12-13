@@ -1,7 +1,7 @@
 {
  "country": "FI",
  "tier": 2,
- "verifiedAt": "2026-12-10",
+ "verifiedAt": "2026-12-13",
  "confidence": "low",
  "defaultKarat": 14,
  "gold": {
@@ -31,11 +31,15 @@
   "vatBullionPct": 25.5,
   "importDutyPct": null,
   "makingPct": null,
-  "barPremiumPct": {},
+  "barPremiumPct": {
+   "250g": 53.16,
+   "500g": 45.62,
+   "1000g": 32.5
+  },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "Wave3 2026-12-10 two samples ~55-70min apart, median premium vs spot x FX per size; research confidence: low (Tavex Finland only); silver 1kg +48.46 VAT-incl excluded by checker band. Cash discounts declared in research, not deducted. Low confidence coded pending verbatim-quote capture.",
+ "notes": "Wave16 2026-12-13 silver ladder, two samples 69min apart (Sun, market closed), median cheapest plain bars vs spot EUR1306.43/kg, 25.5% VAT incl.; 250/500g one seller, 1000g two sellers. Gold ladder unchanged.",
  "sources": [
   {
    "name": "Finnish Tax Administration (Vero) - VAT procedure for importation guidance",
@@ -56,6 +60,18 @@
    "name": "Tavex Finland / TAVEX OY, Fabianinkatu 14, 00100 Helsinki",
    "url": "https://tavex.fi/en/gold-silver-pricelist/",
    "what": "Wave3 2026-12-10 licensed-seller bar ladder, two samples ~55-70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis). Source class: licensed dealer, real shop."
+  },
+  {
+   "name": "Jalonom",
+   "url": "https://www.jalonom.com/shop/hopeaharkko-500g-umicore-631",
+   "what": "Wave16 2026-12-13 silver samples; 250g/500g/1000g plain bar asks, VAT incl., in stock.",
+   "quote": "Umicore hopeaharkko 500g, Pitoisuus 999,0/1000, Paino: 500 g, Harkoissa sarjanumero., Hinta sisältää arvonlisäveron."
+  },
+  {
+   "name": "Tavex Oy Helsinki",
+   "url": "https://tavex.fi/en/silver/1-kg-valcambi-silver-bars/",
+   "what": "Wave16 2026-12-13 silver samples; 1kg Valcambi ask, in stock, Helsinki office pickup.",
+   "quote": "You are welcome to come and collect your products at our office in Helsinki the same day that we have received your payment."
   }
  ]
 }
