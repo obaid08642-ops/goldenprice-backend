@@ -86,6 +86,19 @@ export const AD_SLOTS = {
   // 160x600/300 keys are already used by rail/rail2 — a duplicate key
   // renders blank). Owner zone needed: CLICKADU_RAILL_ZONE below.
   railL: "",
+  // In-content continuation (owner screenshots 2026-12-13: the end
+  // strip ended ~1400px into a ~6000px page, leaving the whole
+  // inline-end side empty below it, and he ordered every empty space
+  // filled with fixed size-matched banners). feed2/feed3 distribute
+  // the strip-tail inventory (320x50 / 468x60) BETWEEN content
+  // sections down the page instead of stacking rail5/rail6/rail7
+  // under the strip, so filled units appear along the whole scroll.
+  // Distinct keys/zones only: repeating a key renders blank, so the
+  // filled ceiling stays the 10 distinct units that exist today
+  // (Adsterra 6 banners + native, Adcash 3 zones) until Clickadu /
+  // Mondiad / RollerAds / extra Placements add inventory.
+  feed2: "",
+  feed3: "",
 } as const;
 
 export type AdSlotName = keyof typeof AD_SLOTS;
@@ -255,6 +268,11 @@ export const AD_SLOT_PLAN: Record<
   // registry routes rail6 to Adcash 250x250 first (see ADCASH plan).
   rail6: { sizes: ["320x50"], reserveD: 250, reserveM: 250 },
   rail7: { sizes: ["468x60"], reserveD: 60, reserveM: 60 },
+  // feed2 = small strip between sections (320x50 first, the size the
+  // owner pointed at); feed3 = 468x60 between sections. Fallbacks are
+  // passback sizes only — the loader never reuses a used key/zone.
+  feed2: { sizes: ["320x50", "468x60", "300x250"], reserveD: 50, reserveM: 50 },
+  feed3: { sizes: ["468x60", "728x90", "320x50"], reserveD: 60, reserveM: 50 },
 };
 
 /** Phase 3 mobile plan (<=509px; owner screenshots 2026-12-12, breakpoint
@@ -299,6 +317,8 @@ export const MOBILE_SLOT_PLAN: Record<AdSlotName, MobileAdCandidate[]> = {
   rail5: [],
   rail6: [],
   rail7: [],
+  feed2: [{ net: "adsterra", size: "320x50" }, { net: "adcash", size: "300x250" }, { net: "adsterra", size: "300x250" }],
+  feed3: [{ net: "adsterra", size: "320x50" }, { net: "adcash", size: "300x250" }, { net: "adsterra", size: "300x250" }],
 };
 
 /** data-ad-mobile attribute: the slot's <=509px candidates with the
@@ -493,6 +513,8 @@ export const ADCASH_SLOT_PLAN: Partial<
   rail5: { sizes: ["250x250"], reserveD: 250, reserveM: 250 },
   rail6: { sizes: ["250x250"], reserveD: 250, reserveM: 250 },
   rail7: { sizes: ["300x250", "250x250"], reserveD: 250, reserveM: 250 },
+  feed2: { sizes: ["250x250", "300x250"], reserveD: 250, reserveM: 250 },
+  feed3: { sizes: ["728x90", "300x250", "250x250"], reserveD: 90, reserveM: 250 },
 };
 
 /** Markup for one Adcash slot; the shared loader (AD_LOADER_JS) loads
@@ -650,9 +672,9 @@ export const MONETAG_INPAGE_SRC = "https://nap5k.com/tag.min.js";
 
 export const AD_NETWORKS: AdNetworkConfig[] = [
   { name: "adsense", enabled: true, configured: true,
-    slots: ["side", "afterData", "mid", "listing", "side2", "feed", "wide"], sizes: ["responsive"], weight: 100 },
+    slots: ["side", "afterData", "mid", "listing", "side2", "feed", "wide", "feed2", "feed3"], sizes: ["responsive"], weight: 100 },
   { name: "adsterra", enabled: ADSTERRA_ENABLED, configured: true,
-    slots: ["side", "rail", "afterData", "mid", "listing", "bottom", "side2", "rail2", "feed", "wide", "rail3", "rail4", "rail5", "rail7"],
+    slots: ["side", "rail", "afterData", "mid", "listing", "bottom", "side2", "rail2", "feed", "wide", "rail3", "rail4", "feed2", "feed3"],
     sizes: ["160x300", "160x600", "300x250", "320x50", "468x60", "728x90", "native"], weight: 25 },
   // Awaiting owner codes — config-only plug-in points, never invented ids.
   // (Adcash plugged in 2026-12-11 from owner zone screenshots, below.)
@@ -665,7 +687,7 @@ export const AD_NETWORKS: AdNetworkConfig[] = [
   { name: "clickadu", enabled: false, configured: false,
     slots: ["railL", "rail", "mid"], sizes: ["160x600", "300x250", "468x60", "320x50"], weight: 0 },
   { name: "adcash", enabled: ADCASH_ENABLED, configured: true,
-    slots: ["side", "afterData", "mid", "listing", "side2", "rail2", "feed", "wide", "rail3", "rail4", "rail5", "rail6", "rail7"], sizes: ["300x250", "728x90", "250x250"], weight: 25 },
+    slots: ["side", "afterData", "mid", "listing", "side2", "rail2", "feed", "wide", "rail3", "rail4", "feed2", "feed3"], sizes: ["300x250", "728x90", "250x250"], weight: 25 },
   { name: "revcontent", enabled: false, configured: false,
     slots: ["bottom"], sizes: ["native"], weight: 0 },
   { name: "coinzilla", enabled: false, configured: false,

@@ -665,10 +665,18 @@ html.rp-app .withrail{grid-template-columns:minmax(0,860px)!important}
 .adrail .adslot[data-ad-slot-name="rail6"]{order:6}
 .adrail .adslot[data-ad-slot-name="rail7"]{order:7}
 .adrail .adslot[data-ad-empty="1"]:not([data-ad-filled="1"]){display:none}
-/* Owner 2026-12-12: rail ad is part of the page, never fixed/sticky —
-   the sticky rail squeezed the whole page into the remaining width and
-   read as a distortion. Static in-flow: it scrolls away with content. */
-.withrail:has(>.adrail .adslot:not([data-ad-empty="1"])) .adrail{position:static}
+/* Owner 2026-12-13 (supersedes the 2026-12-12 static order): fixed
+   banners in the screen, part of the page, filling the empty
+   inline-end side along the WHOLE scroll — his screenshots showed
+   the strip ending ~1400px into a ~6000px gold page with the side
+   empty below it. The strip is sticky INSIDE its reserved 336px
+   track only: content column width never changes, nothing overlays
+   text, no squeeze/zoom (the 2026-12-12 distortion was the old
+   full-width sticky squeezing the page, not this reserved track).
+   Strip tail (rail5/6/7) moved in-content as feed2/feed3 so the
+   sticky stack (600 + 250 + 50 + labels/gaps) fits one viewport. */
+.withrail>.adrail{position:sticky;top:88px;align-self:start;max-height:calc(100vh - 104px)}
+.withrail>.adrail2{position:sticky;top:88px;align-self:start}
 /* mid/feed inside the widened 860/900px column now fit the 728x90
    leaderboard size-matched (loader hugs --adw to the size actually
    picked, so a fallback 468/300 never sits in a wide white frame).
