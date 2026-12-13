@@ -71,9 +71,9 @@ const CITIES = {
 // "Swiss bars" wording per language (default: the Latin proper adjective).
 const SWISS = { ar: "سويسري" };
 // Gram word per language where everyday search usage differs from the
-// dictionary's MSA term (ar: Egyptians search جرام, the dict has غرام).
+// dictionary's MSA term (ar: Egyptians search جرام — owner spelling, dict included).
 const GRAM = { ar: "جرام" };
-// Kilo word per language (ar: Egyptians search كيلو, the dict has كيلوغرام).
+// Kilo word per language (ar: Egyptians search كيلو, the dict has كيلوجرام).
 const KILO = { ar: "كيلو" };
 // Fractional bar weights spelled as words (ar: ربع/نصف جرام, not 0.25/0.5).
 const WEIGHT_WORDS = { ar: { "0.25": "ربع", "0.5": "نصف" } };
