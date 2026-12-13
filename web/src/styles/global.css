@@ -746,7 +746,8 @@ th.n,td.n{width:1%}
    Tiles/cards size to their own content; no equal-height void. */
 /* >=1280px the data column is truly 860px, so paired blocks sit side
    by side again instead of stacking with dead width beside them. */
-@media(min-width:1280px){.withrail .two{grid-template-columns:1fr 1fr}}
+/* Owner screenshot 2026-12-13: equal halves gave the 5-column markets table ~430px inside the 860px column, crushing its name column while the 3-column currencies card beside it left a huge empty area below. Unequal pair (second card wider), cards size to content, and when every rail unit collapsed the content widens to 1000px instead of centring 860px with ~200px dead gutters each side. */
+@media(min-width:1280px){.withrail{grid-template-columns:minmax(0,1000px)}.withrail .two{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:start}}
 /* >=1440px: row widens to 1486px, data 900px (~70% of the occupied
    rail+data width), rail 302px inline-start; the 160px second column
    (inline-end) joins ONLY when its distinct-inventory slot rendered
@@ -766,7 +767,10 @@ th.n,td.n{width:1%}
 .ttools{align-items:start}
 @media(min-width:1024px){.homeintro:has(>#brief),.pairintro{align-items:start}}
 /* clipped text guard: long labels/values wrap instead of cutting off */
-.htile .tn,.htile .tp,.card td,.card th{overflow-wrap:anywhere}
+.htile .tn,.htile .tp{overflow-wrap:anywhere}
+/* Owner screenshot 2026-12-13: overflow-wrap:anywhere on cells broke Arabic asset names letter-by-letter (الذهب stacked) when the paired markets table was halved. Cells wrap at word boundaries only; the name cell keeps a readable floor and .tbl scrolls rather than crushing. */
+.card td,.card th{overflow-wrap:break-word}
+.as{min-width:150px}
 /* Large desktop fill (owner 2026-12-12 late, live 1920px check): the
    row stopped at 1486px, leaving ~217px dead gutter each side at
    1920px plus ~186px unused inside the row (empty adrail2 track).
