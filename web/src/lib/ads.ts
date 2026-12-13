@@ -581,7 +581,8 @@ export const CLICKADU_RAILL_ZONE = "";
 // native slot (Revcontent primary when its codes arrive, Adsterra now).
 export type AdNetworkName =
   | "adsense" | "adsterra" | "infolinks" | "hilltopads" | "clickadu"
-  | "adcash" | "revcontent" | "coinzilla" | "medianet" | "cointraffic" | "bitmedia" | "monetag";
+  | "adcash" | "revcontent" | "coinzilla" | "medianet" | "cointraffic" | "bitmedia" | "monetag"
+  | "mondiad" | "rollerads";
 
 export interface AdNetworkConfig {
   name: AdNetworkName;
@@ -629,6 +630,14 @@ export const cointrafficHtml = (): string => {
 // Bitmedia: ownership meta only (Base.astro + root index.astro, owner
 // code 2026-12-12) until application approval + banner codes arrive.
 export const BITMEDIA_ENABLED = false;
+// Mondiad: ownership meta only (Base.astro + root index.astro, owner
+// screenshot 2026-12-13) until site verification + zone codes arrive.
+// Approved formats when codes come: native/banner/in-page push only.
+export const MONDIAD_ENABLED = false;
+// RollerAds: ownership file only (web/public/3619259.txt, owner upload
+// 2026-12-13) until moderation approval + placement codes arrive.
+// Approved format when codes come: in-page push only.
+export const ROLLERADS_ENABLED = false;
 
 /** HilltopAds trial master kill switch (formats + codes at file end). */
 export const HILLTOP_TRIAL_ENABLED = true;
@@ -671,6 +680,12 @@ export const AD_NETWORKS: AdNetworkConfig[] = [
   // Push Notifications are NOT installed (service-worker conflict
   // with our price-alert push). Non-slot, weight 0.
   { name: "monetag", enabled: MONETAG_ENABLED, configured: true,
+    slots: [], sizes: ["inpagepush"], weight: 0 },
+  // Mondiad + RollerAds (owner verification 2026-12-13): verification
+  // only, no zone codes yet — disabled/unconfigured, weight 0.
+  { name: "mondiad", enabled: false, configured: false,
+    slots: [], sizes: ["native", "inpagepush"], weight: 0 },
+  { name: "rollerads", enabled: false, configured: false,
     slots: [], sizes: ["inpagepush"], weight: 0 },
 ];
 
