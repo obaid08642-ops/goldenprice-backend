@@ -1,7 +1,7 @@
 {
  "country": "BG",
  "tier": 2,
- "verifiedAt": "2026-12-10",
+ "verifiedAt": "2026-12-13",
  "confidence": "low",
  "defaultKarat": 14,
  "gold": {
@@ -28,11 +28,15 @@
   "vatBullionPct": 20,
   "importDutyPct": null,
   "makingPct": null,
-  "barPremiumPct": {},
+  "barPremiumPct": {
+   "250g": 49.11,
+   "500g": 43.14,
+   "1000g": 38.21
+  },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "Wave2 2026-12-10 two samples ~70min apart, median premium vs spot x FX per size; research confidence: low (1 seller declared: Tavex only current ladder, priced in EUR with dual BGN display). Cash discounts declared in research, not deducted. Low confidence coded pending verbatim-quote capture.",
+ "notes": "Wave16 2026-12-13 silver ladder, two samples 69min apart (Sun, market closed), median cheapest plain bars vs spot EUR1306.43/kg, 20% VAT incl.; 250/500g one seller, 1000g two sellers. Gold ladder unchanged.",
  "sources": [
   {
    "name": "Ministry of Finance (minfin.bg) - VAT rates",
@@ -55,6 +59,18 @@
    "name": "Tavex Bulgaria",
    "url": "https://tavex.bg/zlato/100-grama-zlatno-kulche-valcambi/",
    "what": "Wave2 2026-12-10 licensed-seller bar ladder, two samples ~70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis)."
+  },
+  {
+   "name": "Sara Trade",
+   "url": "https://sara-trade.bg/invest-02",
+   "what": "Wave16 2026-12-13 silver samples; 250g/500g/1000g own-refinery bar asks, VAT incl. per site terms, shops Rakovski/Plovdiv.",
+   "quote": "Посочените цени в уебсайта са с включен ДДС !"
+  },
+  {
+   "name": "Tavex Bulgaria",
+   "url": "https://tavex.bg/srebro/1-kg-valcambi-sreburno-kiulche/",
+   "what": "Wave16 2026-12-13 silver samples; 1kg Valcambi ask VAT incl., in stock.",
+   "quote": "Цена (вкл. ДДС) 1758,31 €"
   }
  ]
 }
