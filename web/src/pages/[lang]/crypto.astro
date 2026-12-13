@@ -126,6 +126,7 @@ const chips = rows.slice(0, 12).map((r) => ({ text: `${r.name} ${kwOf(lang, "pri
       <div class="k">{t(lang, "crypto_sub")} · <span class="n">{rows.length}</span> · <span id="cb-updated">{t(lang, "updated_label")} <time class="n" datetime={dataDate ?? undefined}>{stamp}</time></span></div>
       <p class="k small">{t(lang, "source_note", { s: sourceDbName(lang) })}</p>
     </section>
+    <AdSlot name="feed2" lang={lang} />
     <section class="card fxconv" id="cb-conv" data-conv-result={t(lang, "conv_result")}>
       <h2>{t(lang, "crypto_conv_title")}</h2>
       <div class="fxconv-row">

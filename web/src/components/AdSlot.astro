@@ -22,7 +22,10 @@ const rotated =
   : "";
 // Approved end-rail strip (2026-12-12 mockup; audit fix same day):
 // the rail2 slot also renders the stacked varied units under
-// rail/rail2 (rail3/rail4/rail5/rail6/rail7, each spanning both 160px columns),
+// rail/rail2 (rail3/rail4, each spanning both 160px columns; the old
+// rail5/rail6/rail7 tail moved in-content as feed2/feed3 2026-12-13
+// so the sticky strip fits one viewport and filled units distribute
+// down the page instead of stacking past the first screen),
 // rotating through the same registry. It renders from rail2, NOT
 // rail, so DOM order is rail, rail2, rail3, rail4, rail5 — rendering
 // it inside rail put the strip before rail2 and the loader's greedy
@@ -34,7 +37,7 @@ const rotated =
 // desktop-only via CSS (<1024px hidden, loader collapses it there
 // without consuming a key/zone).
 const strip = name === "rail2"
-  ? (["rail3", "rail4", "rail5", "rail6", "rail7"] as const).map((n) => {
+  ? (["rail3", "rail4"] as const).map((n) => {
       const sn = pickNetwork(n, lang, Astro.url.pathname);
       return sn === "adsterra" ? adsterraSlotHtml(n, lang)
         : sn === "adcash" ? adcashSlotHtml(n, lang) : "";

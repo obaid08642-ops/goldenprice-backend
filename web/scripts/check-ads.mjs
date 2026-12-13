@@ -251,10 +251,13 @@ for (const file of ["src/layouts/Base.astro", "src/pages/index.astro"]) {
 // verification meta only until approval (enabled must stay false).
 if (!ads.includes("https://appsha.adsgravity.io/js/script.js?wkey=KsHDFGb2sT"))
   bad("cointraffic unified code missing/changed");
-for (const marker of ['rail6: { sizes: ["250x250"]', 'rail7: { sizes: ["468x60"]',
-  '"rail3", "rail4", "rail5", "rail6", "rail7"'])
+for (const marker of ['feed2: { sizes: ["320x50", "468x60", "300x250"], reserveD: 50',
+  'feed3: { sizes: ["468x60", "728x90", "320x50"], reserveD: 60',
+  '"rail3", "rail4"'])
   if (!ads.includes(marker) && !slot.includes(marker))
-    bad(`strip continuation lost ${marker}`);
+    bad(`in-content continuation lost ${marker}`);
+if (slot.includes('"rail5", "rail6", "rail7"'))
+  bad("strip tail rail5/6/7 back under the sticky strip (must stay in-content feed2/feed3)");
 if (!css.includes('.adrail .adslot[data-ad-slot-name="rail7"]{order:7}'))
   bad("global.css lost rail7 strip order");
 if (!/export const COINTRAFFIC_ENABLED = false;/.test(ads))
@@ -281,10 +284,10 @@ if (!adsTxt.includes("cointraffic.com, 119019, DIRECT"))
 
 // Density: templates that exist in this tree (full tree in CI).
 const TEMPLATES = [
-  ["src/components/AssetPage.astro", 14],
-  ["src/pages/[lang]/crypto.astro", 4],
-  ["src/pages/[lang]/currencies.astro", 3],
-  ["src/pages/[lang]/news.astro", 5],
+  ["src/components/AssetPage.astro", 16], // view-conditional markers; asset view renders 8 + strip rail3/rail4, filled <=10 distinct units
+  ["src/pages/[lang]/crypto.astro", 5],
+  ["src/pages/[lang]/currencies.astro", 4],
+  ["src/pages/[lang]/news.astro", 6],
   ["src/pages/[lang]/my-gold.astro", 5],
   ["src/pages/[lang]/developers.astro", 5],
   ["src/pages/[lang]/forecast/gold.astro", 5],
@@ -305,7 +308,7 @@ for (const [file, cap] of TEMPLATES) {
   const units = [...read(file).matchAll(/<AdSlot name="(\w+)"/g)].map((x) => x[1]);
   if (units.length > cap) bad(`density ${units.length} units in ${file} (cap ${cap})`);
   for (const u of units)
-    if (!["side", "rail", "afterData", "mid", "listing", "bottom", "side2", "rail2", "feed", "wide", "railL", "rail3", "rail4", "rail5", "rail6", "rail7"].includes(u))
+    if (!["side", "rail", "afterData", "mid", "listing", "bottom", "side2", "rail2", "feed", "wide", "railL", "rail3", "rail4", "rail5", "rail6", "rail7", "feed2", "feed3"].includes(u))
       bad(`unknown slot "${u}" in ${file}`);
 }
 
@@ -448,10 +451,9 @@ if (existsSync(new URL("src/layouts/Base.astro", root))) {
 // sole 160x300 key for rail2 by priority, rail4 spans both columns
 // (no lone 160 column, no 160 fallback in a spanning frame), row is
 // 1258px so 860+22+336 fits and content is truly 860px.
-for (const marker of ['"rail3", "rail4", "rail5"',
+for (const marker of ['"rail3", "rail4"',
   'rail3: { sizes: ["300x250"]',
   'rail4: { sizes: ["320x50"]',
-  'rail5: { sizes: ["320x50"]',
   'rail4: { sizes: ["250x250"]',
   "function prio(el)",
   'n==="rail"?0:n==="rail2"?1'])

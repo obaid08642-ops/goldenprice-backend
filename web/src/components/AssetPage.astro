@@ -806,6 +806,8 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
     )}
 
 
+    {view === "asset" && <AdSlot name="feed2" lang={lang} />}
+
     {view === "asset" && a.sym === "GOLD" && (
       <section class="card prose"><h2>{t(lang, "mg_nav")}</h2><p>{t(lang, "mg_tag")}</p><p><a class="btn" href={`/${lang}/my-gold/`}>{t(lang, "mg_nav")}</a></p></section>
     )}
@@ -840,6 +842,8 @@ const boot = JSON.stringify({ retail, fuel, gp, lang, cc: country.code, cur: cou
         <section class="card about" set:html={renderContent(c)} />
       </div>
     )}
+
+    {view === "asset" && <AdSlot name="feed3" lang={lang} />}
 
     {view === "asset" && analysisParas.length > 0 && (
       <section class="card prose" id="analysis"><h2>{analysisTitle}</h2>
