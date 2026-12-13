@@ -95,7 +95,15 @@ function checkNode(node, page, ctx) {
   }
   if (t === "DataCatalog") {
     if (!Array.isArray(node.dataset) || !node.dataset.length) fail(page, "DataCatalog without dataset entries");
-    else for (const d of node.dataset) if (!d.name || !d.url) fail(page, "DataCatalog entry missing name/url");
+    else for (const d of node.dataset) {
+      if (!d.name || !d.url) fail(page, "DataCatalog entry missing name/url");
+      // GSC 2026-12-13: Google parses nested entries as Datasets too —
+      // description (critical) + creator/license must be on each entry,
+      // not only on the catalog. Negative-tested by removing each field.
+      if (typeof d.description !== "string" || d.description.length < 50) fail(page, `DataCatalog Dataset entry description missing/under 50 chars: ${d.name}`);
+      if (!d.creator) fail(page, `DataCatalog Dataset entry missing creator: ${d.name}`);
+      if (!d.license) fail(page, `DataCatalog Dataset entry missing license: ${d.name}`);
+    }
   }
   if (t === "ItemList") {
     if (node.itemListElement != null && (!Array.isArray(node.itemListElement) || !node.itemListElement.length)) fail(page, "ItemList present but empty");
@@ -107,7 +115,15 @@ function checkNode(node, page, ctx) {
       }
     }
   }
-  if (t === "Product") { need("name"); if (node.offers != null && typeof node.offers.price !== "number") fail(page, "Product offers.price not numeric"); }
+  if (t === "Product") {
+    // GSC 2026-12-13: image is critical for Product/merchant listings;
+    // brand is the honest identifier for our own API plans (no GTIN exists).
+    // review/aggregateRating stay banned by the fabrication guard above, and
+    // shippingDetails/hasMerchantReturnPolicy are deliberately absent: a
+    // digital subscription ships nothing and has no merchant return policy.
+    need("name", "image", "brand");
+    if (node.offers != null && typeof node.offers.price !== "number") fail(page, "Product offers.price not numeric");
+  }
   if (t === "MobileApplication") { need("operatingSystem", "applicationCategory"); if (node.offers != null && node.offers.price == null) fail(page, "MobileApplication offers missing price"); }
   if (t === "WebApplication") need("name", "applicationCategory");
   if (t === "WebAPI") need("name", "provider");
