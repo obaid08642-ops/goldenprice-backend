@@ -44,7 +44,8 @@ const entries = [...ads.matchAll(
   slots: m[4], sizes: m[5], weight: +m[6],
 }));
 const EXPECTED = ["adsense", "adsterra", "infolinks", "hilltopads",
-  "clickadu", "adcash", "revcontent", "coinzilla", "medianet", "cointraffic", "bitmedia", "monetag"];
+  "clickadu", "adcash", "revcontent", "coinzilla", "medianet", "cointraffic", "bitmedia", "monetag",
+  "mondiad", "rollerads"];
 if (entries.map((e) => e.name).join() !== EXPECTED.join())
   bad(`registry networks ${entries.map((e) => e.name)} != ${EXPECTED}`);
 const APPROVED_SIZES = new Set(["160x300", "160x600", "300x250", "320x50",
@@ -233,6 +234,7 @@ const VERIFY_METAS = [
   '<meta name="clckd" content="60e0622655c1b0e69437a8ccbceceb6e" />',
   '<meta name="b865b8ec38dfb7d76043f18cbe11c772ce4e7660" content="b865b8ec38dfb7d76043f18cbe11c772ce4e7660" />',
   '<meta name="bitmedia-site-verification" content="9eae2620b8e41ce01eaccd7ab35c3716" />',
+  '<meta name="mnd-ver" content="eddcsbkaiclaylvputt0g" />',
 ];
 for (const file of ["src/layouts/Base.astro", "src/pages/index.astro"]) {
   if (!existsSync(new URL(file, root))) continue;
@@ -261,6 +263,16 @@ for (const marker of ["cointrafficHtml", "__rpCointraffic", "COINTRAFFIC_ENABLED
   if (!ads.includes(marker)) bad(`cointraffic loader lost ${marker}`);
 if (!/export const BITMEDIA_ENABLED = false;/.test(ads))
   bad("BITMEDIA_ENABLED must stay false until approval + banner codes");
+// Mondiad + RollerAds contract (owner verification 2026-12-13):
+// verification only until approval + zone codes; RollerAds ownership
+// file must stay at the site root with its exact id content.
+if (!/export const MONDIAD_ENABLED = false;/.test(ads))
+  bad("MONDIAD_ENABLED must stay false until verification + zone codes");
+if (!/export const ROLLERADS_ENABLED = false;/.test(ads))
+  bad("ROLLERADS_ENABLED must stay false until moderation + placement codes");
+if (!existsSync(new URL("public/3619259.txt", root)) ||
+    read("public/3619259.txt").trim() !== "3619259")
+  bad("public/3619259.txt RollerAds ownership file missing/changed");
 if (!csp.includes("https://appsha.adsgravity.io"))
   bad("CSP missing Cointraffic script host");
 const adsTxt = read("public/ads.txt");
