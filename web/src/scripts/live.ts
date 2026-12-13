@@ -163,7 +163,7 @@ if (page) {
   // Intervals per class below. The interval
   // is a ceiling on staleness, never a promise of new data: the backend
   // refreshes gold/silver/crypto every 210 s (BTC/ETH stream at 15 s),
-  // catalog Yahoo feeds every 15 min, industrial scrapes every 3 h and FX
+  // catalog feeds every 15 min, industrial scrapes every 3 h and FX
   // hourly — and the hero flash/dot below fire ONLY when a poll returns a
   // genuinely different price. Unchanged polls revalidate to a 304
   // (strong ETag) and skip the repaint entirely, so the fast cadence

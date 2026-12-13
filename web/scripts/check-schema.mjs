@@ -10,7 +10,13 @@ import fs from "node:fs";
 import path from "node:path";
 
 const DIST = process.argv[2] || "dist";
-const ALLOWED = new Set(["Organization", "WebSite", "WebPage", "BreadcrumbList", "FAQPage", "Dataset", "DataCatalog", "ItemList", "Product", "WebAPI", "WebApplication", "MobileApplication"]);
+// Product / SoftwareApplication (incl. Mobile/WebApplication) are
+// deliberately NOT in the vocabulary: Product invites merchant-listing
+// expectations (review, shipping, returns, GTIN) and SoftwareApplication
+// requires a rating/review — none exist honestly on this site, and
+// inventing them violates Google review/structured-data policy.
+// API plans are a Service with an OfferCatalog instead (2026-12-13).
+const ALLOWED = new Set(["Organization", "WebSite", "WebPage", "BreadcrumbList", "FAQPage", "Dataset", "DataCatalog", "ItemList", "Service", "WebAPI"]);
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}/;
 const errs = [];
 const typeCount = {};
@@ -38,6 +44,11 @@ function deepScan(node, page, trail) {
     for (const [k, v] of Object.entries(node)) {
       if (k === "aggregateRating" || k === "review") fail(page, `fabrication guard: "${k}" present at ${trail} (§6.1 forbids review markup)`);
       if (k === "@type" && (v === "AggregateRating" || v === "Review")) fail(page, `fabrication guard: @type ${v} at ${trail}`);
+      // Merchant-fabrication guard: nothing here ships, there is no
+      // merchant return policy and no GTIN/MPN/SKU product identity —
+      // these fields must never be invented to silence GSC warnings.
+      if (k === "shippingDetails" || k === "hasMerchantReturnPolicy" || k === "hasShippingService" || /^gtin/i.test(k) || k === "mpn" || k === "sku") fail(page, `merchant fabrication guard: "${k}" present at ${trail}`);
+      if (k === "@type" && (v === "Product" || v === "SoftwareApplication" || v === "MobileApplication" || v === "WebApplication")) fail(page, `merchant fabrication guard: @type ${v} at ${trail} (use Service/WebPage — no honest rating/shipping/returns/GTIN exists)`);
       if ((k === "dateModified" || k === "datePublished") && v != null && !ISO_DAY.test(String(v))) fail(page, `${k} not ISO-dated at ${trail}: ${v}`);
       deepScan(v, page, `${trail}.${k}`);
     }
@@ -115,17 +126,19 @@ function checkNode(node, page, ctx) {
       }
     }
   }
-  if (t === "Product") {
-    // GSC 2026-12-13: image is critical for Product/merchant listings;
-    // brand is the honest identifier for our own API plans (no GTIN exists).
-    // review/aggregateRating stay banned by the fabrication guard above, and
-    // shippingDetails/hasMerchantReturnPolicy are deliberately absent: a
-    // digital subscription ships nothing and has no merchant return policy.
-    need("name", "image", "brand");
-    if (node.offers != null && typeof node.offers.price !== "number") fail(page, "Product offers.price not numeric");
+  if (t === "Service") {
+    need("name", "provider");
+    const cat = node.hasOfferCatalog;
+    if (cat != null) {
+      const el = cat.itemListElement;
+      if (!Array.isArray(el) || !el.length) fail(page, "Service hasOfferCatalog without offers");
+      else for (const o of el) {
+        if (!o.itemOffered?.name) fail(page, "Service offer missing itemOffered.name");
+        const ps = o.priceSpecification;
+        if (!ps || typeof ps.price !== "number" || !/^[A-Z]{3}$/.test(ps.priceCurrency ?? "")) fail(page, `Service offer bad priceSpecification: ${o.itemOffered?.name}`);
+      }
+    }
   }
-  if (t === "MobileApplication") { need("operatingSystem", "applicationCategory"); if (node.offers != null && node.offers.price == null) fail(page, "MobileApplication offers missing price"); }
-  if (t === "WebApplication") need("name", "applicationCategory");
   if (t === "WebAPI") need("name", "provider");
 }
 

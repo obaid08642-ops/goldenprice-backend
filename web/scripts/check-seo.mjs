@@ -52,7 +52,10 @@ const smIndex = read("src/pages/sitemap.xml.ts");
 if (!smIndex.includes("data.updated")) fail("sitemap index lastmod is not derived from the data snapshot (§7.2)");
 for (const [f, src] of [["src/pages/sitemap-[lang].xml.ts", sm], ["src/pages/sitemap.xml.ts", smIndex]])
   if (src.includes("new Date().toISOString()")) fail(`${f} stamps the build date as lastmod (§7.2 forbids it)`);
-if (!fs.existsSync("public/indexnow-placeholder.txt")) fail("missing IndexNow placeholder file");
+// The real IndexNow key file ships in public/; a placeholder file must
+// never be served again (no-placeholder rule, 2026-12-13 audit).
+if (fs.existsSync("public/indexnow-placeholder.txt")) fail("stale IndexNow placeholder file is being served");
+if (!fs.readdirSync("public").some((f) => /^[0-9a-f]{32}\.txt$/.test(f))) fail("missing real IndexNow key file in public/");
 const headers = read("public/_headers");
 for (const h of ["X-Content-Type-Options", "Cache-Control"]) if (!headers.includes(h)) fail(`_headers missing ${h}`);
 
