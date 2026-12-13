@@ -132,13 +132,13 @@ const L = {
     perGram: "per gram", powered: "Prices by Radar Price",
   },
   ar: {
-    goldGram: (k) => `الذهب عيار ${k} · للغرام`, fuel: "بنزين 95 · للتر",
+    goldGram: (k) => `الذهب عيار ${k} · للجرام`, fuel: "بنزين 95 · للتر",
     board: "سعر السوق المحلي", estimate: "تقدير (معامل محلي)",
     converted: "محوّل من السعر العالمي",
     benchmark: "مرجع عالمي (جملة) — ليس سعر المحطة المحلي",
     localPrice: "السعر المحلي", asOf: (d) => `بتاريخ ${d}`, source: (s) => `المصدر: ${s}`,
     derived: (k, from) => `عيار ${k} مشتق من سعر عيار ${from} بالسوق`,
-    perGram: "للغرام", powered: "الأسعار من رادار الأسعار",
+    perGram: "للجرام", powered: "الأسعار من رادار الأسعار",
   },
 };
 export const badgeLang = (raw) => (String(raw || "").toLowerCase().startsWith("ar") ? "ar" : "en");
