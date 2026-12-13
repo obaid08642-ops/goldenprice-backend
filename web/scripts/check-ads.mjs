@@ -190,6 +190,35 @@ if (!css.includes("grid-template-columns:minmax(0,860px) 336px"))
   bad("content must be inline-start 860px, end-rail strip 336px two 160px columns (approved mockup 2026-12-12)");
 if (css.includes(".withrail>.adrail{order:-1}"))
   bad("rail regained inline-start order (content must start, ads end)");
+// Blank-white contract (owner 2026-12-13: white rectangle + English
+// word read as "Empire"): a cross-origin iframe's mere presence/src/
+// size must NEVER count as filled again — that marked no-fill
+// placeholders filled at injection, switched on frame+label, and
+// blocked passback/collapse forever. Fill requires load + 700ms
+// settle at the exact picked size, a postMessage from that frame, or
+// readable same-origin/native content; parent-DOM empty/undefined
+// text and post-load shrink/removal passback as suspected no-fill;
+// exhausted attempts collapse immediately; unverified creatives stay
+// invisible + non-clickable in CSS. AdSense inline scripts (both
+// copies) obey the same load+settle rule, never iframe presence.
+for (const marker of ["function nofillText", "function watchFrame",
+    "function armWatch", "function suspect", "__rpLoadAt",
+    "Date.now()-n.__rpLoadAt>=700", "el.__rpMsg", "sizeOk(el,n)",
+    'cb("nofill")', "(tried.__n||0)>=3",
+    'el.setAttribute("data-ad-empty","1");finalWatch(el)'])
+  if (!ads.includes(marker)) bad(`loader lost blank-white guard ${marker}`);
+if (ads.includes('src.indexOf("javascript:")!==0)return true'))
+  bad("filled() regained iframe-presence-is-filled (blank white box)");
+if (ads.includes('if(d.querySelector("iframe")){d.setAttribute("data-ad-filled"') ||
+    slot.includes('if(d.querySelector("iframe")){d.setAttribute("data-ad-filled"'))
+  bad("AdSense inline regained iframe-presence-is-filled");
+for (const marker of ["loadAt=Date.now()", "Date.now()-loadAt>=700"])
+  if (!ads.includes(marker) || !slot.includes(marker))
+    bad(`AdSense inline lost load+settle verdict ${marker}`);
+for (const marker of ['.adslot:not([data-ad-filled="1"]){pointer-events:none}',
+    '.adslot:not([data-ad-filled="1"]) iframe'])
+  if (!css.includes(marker)) bad(`global.css lost hide-unverified-creative rule ${marker}`);
+
 // AdSense loader stays out while every unit id is empty (dead script).
 if (existsSync(new URL("src/layouts/Base.astro", root)) &&
     !read("src/layouts/Base.astro").includes("Object.values(AD_SLOTS).some"))
@@ -537,7 +566,7 @@ for (const marker of ["function prune(els)", "function adjacent(a,b)",
     "function rank(el)", "createRange",
     '(n==="rail"||n==="rail3"||n==="rail4"||n==="rail5"||n==="rail6"||n==="rail7")&&window.innerWidth<1024',
     'slotName(prev)==="side"&&n==="side2"',
-    "pick.h+40", "about:blank", "naturalWidth>0"])
+    "pick.h+40", "about:blank", "naturalWidth>=50"])
   if (!ads.includes(marker)) bad(`loader lost positions re-audit behaviour ${marker}`);
 if (ads.includes("MOBILE380") || ads.includes("(max-width:380px)"))
   bad("mobile matching breakpoint regressed to 380px (390px+ phones back on greedy 160x300)");

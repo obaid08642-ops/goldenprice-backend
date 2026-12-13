@@ -567,6 +567,14 @@ html.rp-app #rp-splash{position:fixed;inset:0;z-index:2000;background:linear-gra
 .adslot[data-ad-filled="1"] .adlabel{opacity:1;visibility:visible}
 .adslot ins{display:block;max-width:100%;margin-inline:auto}
 .adslot iframe{display:block;max-width:100%;margin-inline:auto;border:0}
+/* Blank-white fix (2026-12-13): an unverified creative (network iframe
+   not yet load+settle-verified by the loader) is invisible and
+   non-clickable — its white no-fill placeholder/"empty" word can never
+   show; it fades in only with data-ad-filled. Reserved height stays
+   for CLS, frame+label already wait for the same verdict. */
+.adslot:not([data-ad-filled="1"]){pointer-events:none}
+.adslot:not([data-ad-filled="1"]) iframe,.adslot:not([data-ad-filled="1"]) img,.adslot:not([data-ad-filled="1"]) ins,.adslot[data-ad-native]:not([data-ad-filled="1"])>div{opacity:0}
+.adslot iframe,.adslot img{transition:opacity .18s}
 /* Below 1024px the rail skyscraper is desktop-column inventory only:
    the loader never assigns it there (prune in lib/ads.ts), and CSS
    hides its frame pre-loader so it reserves no blank height either;
