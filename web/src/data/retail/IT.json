@@ -1,7 +1,7 @@
 {
  "country": "IT",
  "tier": 2,
- "verifiedAt": "2026-12-10",
+ "verifiedAt": "2026-12-13",
  "confidence": "low",
  "defaultKarat": 18,
  "gold": {
@@ -20,15 +20,18 @@
   "usedGoldDiscountPct": null
  },
  "silver": {
-  "vatJewelryPct": null,
-  "vatBullionPct": null,
+  "vatJewelryPct": 22,
+  "vatBullionPct": 22,
   "importDutyPct": null,
   "makingPct": null,
-  "barPremiumPct": {},
+  "barPremiumPct": {
+   "500g": 45.37,
+   "1000g": 39.3
+  },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "Wave2 2026-12-10 two samples ~70min apart, median premium vs spot x FX per size; research confidence: high (2 direct ladders; premiums high vs spot, seller spread wide). Gram gap 1.1% Cash discounts declared in research, not deducted. Low confidence coded pending verbatim-quote capture.",
+ "notes": "Wave15 2026-12-13 silver ladder, two samples 66min apart (Sun, market closed), median cheapest plain bars vs spot EUR1307.22/kg, 22% VAT incl.; 100/250g evidenced but over checker band, not coded. Gold ladder wave2 unchanged.",
  "sources": [
   {
    "name": "StoneX Bullion Italy 10g bars",
@@ -49,6 +52,42 @@
    "name": "Orodei24",
    "url": "https://orodei24.com/",
    "what": "Wave2 2026-12-10 licensed-seller bar ladder, two samples ~70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis)."
+  },
+  {
+   "name": "Orovilla",
+   "url": "https://www.orovilla.com/lingotti-argento.htm",
+   "what": "Wave15 2026-12-13 silver samples; 500g/1000g cast asks IVA inclusa.",
+   "quote": "I prezzi esposti, sempre aggiornati in tempo reale in base alle quotazioni di mercato, sono comprensivi di IVA al 22%"
+  },
+  {
+   "name": "Italpreziosi",
+   "url": "https://shop.italpreziosi.it/investimento/lingotti/argento/lingotto-argento-1-kg/",
+   "what": "Wave15 2026-12-13 silver samples; 1kg ask incl. 22% VAT, in stock.",
+   "quote": "Il prodotto include IVA al 22%"
+  },
+  {
+   "name": "Euronummus",
+   "url": "https://www.euronummus.it/300-lingotto-argento-puro-argor-heraeus-1000-grammi.html",
+   "what": "Wave15 2026-12-13 silver samples; 1kg ask IVA inclusa.",
+   "quote": "il Lingotto argento Argor Heraeus 1.000 grammi (1 kg) costa 1.770 € IVA inclusa"
+  },
+  {
+   "name": "Orovilla",
+   "url": "https://www.orovilla.com/lingotti-argento.htm",
+   "what": "Wave15 2026-12-13 silver samples; 500g/1000g cast asks IVA inclusa.",
+   "quote": "I prezzi esposti, sempre aggiornati in tempo reale in base alle quotazioni di mercato, sono comprensivi di IVA al 22%"
+  },
+  {
+   "name": "Italpreziosi",
+   "url": "https://shop.italpreziosi.it/investimento/lingotti/argento/lingotto-argento-1-kg/",
+   "what": "Wave15 2026-12-13 silver samples; 1kg ask incl. 22% VAT, in stock.",
+   "quote": "Il prodotto include IVA al 22%"
+  },
+  {
+   "name": "Euronummus",
+   "url": "https://www.euronummus.it/300-lingotto-argento-puro-argor-heraeus-1000-grammi.html",
+   "what": "Wave15 2026-12-13 silver samples; 1kg ask IVA inclusa.",
+   "quote": "il Lingotto argento Argor Heraeus 1.000 grammi (1 kg) costa 1.770 € IVA inclusa"
   }
  ]
 }

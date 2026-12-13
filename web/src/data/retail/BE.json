@@ -1,7 +1,7 @@
 {
  "country": "BE",
  "tier": 2,
- "verifiedAt": "2026-12-10",
+ "verifiedAt": "2026-12-13",
  "confidence": "low",
  "defaultKarat": 18,
  "gold": {
@@ -22,15 +22,18 @@
   "usedGoldDiscountPct": null
  },
  "silver": {
-  "vatJewelryPct": null,
-  "vatBullionPct": null,
+  "vatJewelryPct": 21,
+  "vatBullionPct": 21,
   "importDutyPct": null,
   "makingPct": null,
-  "barPremiumPct": {},
+  "barPremiumPct": {
+   "500g": 56.27,
+   "1000g": 35.27
+  },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "Wave2 2026-12-10 two samples ~70min apart, median premium vs spot x FX per size; research confidence: high (2 direct live ladders both samples). Gram gap 0.0% Cash discounts declared in research, not deducted. Low confidence coded pending verbatim-quote capture.",
+ "notes": "Wave15 2026-12-13 silver ladder, two samples 66min apart (Sun, market closed), median cheapest plain bars vs spot EUR1307.22/kg, 21% VAT incl. basis; 100/250g evidenced but over checker band, not coded. Gold ladder wave2 unchanged.",
  "sources": [
   {
    "name": "Argentor Essayeurs (argentorshop.be)",
@@ -51,6 +54,30 @@
    "name": "The House",
    "url": "https://www.the-house.be/nl/gold/pdf",
    "what": "Wave2 2026-12-10 licensed-seller bar ladder, two samples ~70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis)."
+  },
+  {
+   "name": "Edelmetaal Richard",
+   "url": "https://www.edelmetaalrichard.be/en/precious-metals/buy-silver-bars",
+   "what": "Wave15 2026-12-13 silver samples; new Umicore 500g/1000g asks, 21% VAT incl.",
+   "quote": "Our pricing for silver bars and silver granules includes 21% VAT calculated over the total transaction value."
+  },
+  {
+   "name": "GFI Gold & Forex International",
+   "url": "https://www.goldforex.be/en/13-other-metals",
+   "what": "Wave15 2026-12-13 silver samples; 1kg buy ask excl. VAT, converted +21% to VAT-incl. basis.",
+   "quote": "Silver bar 1 kg (+21% VAT) Find out more You sell at 1 240,00 € with premium: -5.07% You buy at 1 426,00 €"
+  },
+  {
+   "name": "Edelmetaal Richard",
+   "url": "https://www.edelmetaalrichard.be/en/precious-metals/buy-silver-bars",
+   "what": "Wave15 2026-12-13 silver samples; new Umicore 500g/1000g asks, 21% VAT incl.",
+   "quote": "Our pricing for silver bars and silver granules includes 21% VAT calculated over the total transaction value."
+  },
+  {
+   "name": "GFI Gold & Forex International",
+   "url": "https://www.goldforex.be/en/13-other-metals",
+   "what": "Wave15 2026-12-13 silver samples; 1kg buy ask excl. VAT, converted +21% to VAT-incl. basis.",
+   "quote": "Silver bar 1 kg (+21% VAT) Find out more You sell at 1 240,00 € with premium: -5.07% You buy at 1 426,00 €"
   }
  ]
 }
