@@ -1156,7 +1156,7 @@ app.get("/api/ticks/:symbol", async (req, res) => {
   try {
     const rows = await recentTicks(symbol, Math.min(720, Number(req.query.hours || 24)));
     res.json({ symbol, data: rows || [] });
-  } catch (e) { res.status(500).json({ error: "db error" }); }
+  } catch (e) { console.error("ticks db error", e.message || e); res.set("Cache-Control", "public, max-age=60"); res.json({ symbol, source: "cache", data: [] }); }
 });
 
 app.get("/api/symbols", async (req, res) => {
@@ -1249,7 +1249,7 @@ app.get("/api/health", (req, res) => {
   // touches/hour and batch-queue depth prove the compute can scale to zero
   // between 15-minute windows. Full detail is on /api/admin/health.
   const db = dbHealth();
-  res.json({ ok: true, ts: Date.now(), lastUpdate: cache.lastUpdate, egress: egressGuard.status(), crossCheck: lastCrossCheck, alerts: { fxTripwire: lastFxCheck, staleSeries: flatlineReport() }, db: { enabled: db.enabled, windowMin: db.windowMin, touchesLastHour: db.touchesLastHour, lastTouchAgeSec: db.lastTouchAgeSec, batchQueued: db.batch.queued, batchOldestAgeSec: db.batch.oldestQueuedAgeSec, lastFlushAgeSec: db.batch.lastFlushAgeSec } });
+  res.json({ ok: true, ts: Date.now(), lastUpdate: cache.lastUpdate, egress: egressGuard.status(), crossCheck: lastCrossCheck, alerts: { fxTripwire: lastFxCheck, staleSeries: flatlineReport() }, db: { enabled: db.enabled, egressSaver: db.egressSaver, overviewCacheErrors: db.caches?.overview?.errors ?? null, historyCacheErrors: db.caches?.history?.errors ?? null, windowMin: db.windowMin, touchesLastHour: db.touchesLastHour, lastTouchAgeSec: db.lastTouchAgeSec, batchQueued: db.batch.queued, batchOldestAgeSec: db.batch.oldestQueuedAgeSec, lastFlushAgeSec: db.batch.lastFlushAgeSec } });
 });
 // Public freshness: every symbol's source and data age (no admin data exposed).
 // Transparency for users and answer engines: which prices are live, which are stale.
@@ -1661,7 +1661,11 @@ async function getOverviewBody() {
   const items = {};
   for (const sym of OVERVIEW) {
     const cur = cache.prices[sym];
-    const hist = histBy[sym] || [];
+    // DB-down fallback (Neon quota): the in-memory daily history (one live
+    // close per day, persisted in cache.json) still yields an honest
+    // changePct/spark instead of null/empty for the whole catalog.
+    const hist = (histBy[sym] && histBy[sym].length) ? histBy[sym]
+      : (cache.history?.[sym] || []).map((h) => ({ date: h.date, value: h.value, src: "live-cache" }));
     const closes = hist.map((h) => h.value);
     const price = cur ? cur.price : closes[closes.length - 1] ?? null;
     // Gold/silver are fed from spot sources while history is futures, so skip the change until a live-recorded previous close exists.
@@ -1669,7 +1673,8 @@ async function getOverviewBody() {
     const comparable = prevRow && (!String(prevRow.src || "").startsWith("backfill") || !["GOLD", "SILVER"].includes(sym));
     const pc = (ref) => (price && ref ? Number((((price - ref) / ref) * 100).toFixed(2)) : null);
     const ag = st?.agg[sym];
-    const perf = st ? { d7: pc(st.refs.d7[sym]?.close), d30: pc(st.refs.d30[sym]?.close), d90: pc(st.refs.d90[sym]?.close), ytd: pc(st.refs.ytd[sym]?.close), y1: pc(st.refs.y1[sym]?.close), y5: pc(st.refs.y5[sym]?.close) } : null;
+    const perf = st ? { d7: pc(st.refs.d7[sym]?.close), d30: pc(st.refs.d30[sym]?.close), d90: pc(st.refs.d90[sym]?.close), ytd: pc(st.refs.ytd[sym]?.close), y1: pc(st.refs.y1[sym]?.close), y5: pc(st.refs.y5[sym]?.close) }
+      : { d7: pc(hist[Math.max(0, hist.length - 8)]?.value), d30: pc(hist[0]?.value), d90: null, ytd: null, y1: null, y5: null };
     // Phase 5 (§5.1/§5.2): every overview price carries the standard
     // data model — status taxonomy, delay and exchange status, expected
     // update interval, provider and validation timestamp (data-quality.js).
@@ -2124,7 +2129,7 @@ app.get("/api/video/latest", async (req, res) => {
     const latest = await videoLatestCache.get();
     if (!latest) return res.status(404).json({ error: "no video" });
     res.json(latest);
-  } catch (e) { console.error("video latest error", e.message || e); res.status(404).json({ error: "no video" }); }
+  } catch (e) { console.error("video latest error", e.message || e); res.status(503).json({ error: "video temporarily unavailable" }); }
 });
 // Direct MP4/poster serving for the native site player. Bytes live on
 // Cloudflare (owner order 2026-12-12), never in Neon:
@@ -2197,7 +2202,7 @@ async function serveLatestVideoFile(req, res, kind) {
       videoBytesCache.set(kind, entry);
     }
     return serveVideoBuffer(req, res, kind, entry);
-  } catch (e) { console.error("video file error", e.code || e.message || e); return res.status(404).json({ error: "no video" }); }
+  } catch (e) { console.error("video file error", e.code || e.message || e); return res.status(503).json({ error: "video temporarily unavailable" }); }
 }
 app.get("/api/video/latest.mp4", (req, res) => serveLatestVideoFile(req, res, "mp4"));
 app.get("/api/video/latest.jpg", (req, res) => serveLatestVideoFile(req, res, "poster"));

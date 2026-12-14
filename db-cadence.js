@@ -92,16 +92,24 @@ export class CadenceCache {
     this.loads = 0;
     this.hits = 0;
     this.errors = 0;
+    this.retryAt = 0; // negative-cache deadline after a failed load with no stale value
+    this.lastError = null;
   }
   async get() {
     const t = this.now();
     if (this.hasValue && t < this.expiresAt) { this.hits++; return this.value; }
+    // Circuit breaker: with no stale value to serve, a failing database
+    // (e.g. Neon transfer quota exhausted) must not be retried by every
+    // caller — overview rebuilds every 10 s and each attempt is 8 queries.
+    // Re-throw the cached error until the backoff deadline, then retry once.
+    if (!this.hasValue && this.lastError && t < this.retryAt) throw this.lastError;
     if (this.inflight) return this.inflight;
     const gen = this.generation;
     this.inflight = (async () => {
       try {
         const v = await this.load();
         this.loads++;
+        this.lastError = null; this.retryAt = 0;
         // A mutation invalidated us mid-load: the loaded value may predate
         // it, so return it to this caller but do not cache it.
         if (gen === this.generation) {
@@ -112,6 +120,10 @@ export class CadenceCache {
         return v;
       } catch (e) {
         this.errors++;
+        this.lastError = e;
+        // Backoff: at least a minute, at most 15, never longer than the
+        // snapshot window itself.
+        this.retryAt = this.now() + Math.min(15 * 60 * 1000, Math.max(60 * 1000, this.windowMs));
         if (this.hasValue) {
           // Serve stale and retry next window, not on every caller.
           this.expiresAt = alignedExpiry(this.now(), this.windowMs);
@@ -127,6 +139,8 @@ export class CadenceCache {
   invalidate() {
     this.generation++;
     this.expiresAt = 0;
+    this.retryAt = 0;
+    this.lastError = null;
   }
   // Apply a local mutation to the cached snapshot (e.g. drop a fired alert)
   // without a database round-trip. No-op when nothing is cached yet: the

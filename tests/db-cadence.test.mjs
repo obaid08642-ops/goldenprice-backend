@@ -194,3 +194,19 @@ test("compute model: always-on ~183 CU-h, 15-minute windows ~61-67", () => {
   // A 5-minute cadence never scales to zero (tail fills the gap).
   assert.ok(cuModel({ windowMin: 5 }).cuHours > 150);
 });
+
+test("circuit breaker: failed load with no stale value is not retried until backoff", async () => {
+  let t = 1_700_000_000_000, calls = 0;
+  const c = new CadenceCache({ windowMs: 6 * 60 * MIN, now: () => t, load: async () => { calls++; throw new Error("quota"); } });
+  await assert.rejects(() => c.get(), /quota/);
+  await assert.rejects(() => c.get(), /quota/);
+  t += 5 * MIN;
+  await assert.rejects(() => c.get(), /quota/);
+  assert.equal(calls, 1); // negative-cached, DB not hammered
+  t += 11 * MIN; // past the 15-minute backoff cap
+  await assert.rejects(() => c.get(), /quota/);
+  assert.equal(calls, 2);
+  c.invalidate();
+  await assert.rejects(() => c.get(), /quota/);
+  assert.equal(calls, 3); // invalidate clears the breaker
+});
