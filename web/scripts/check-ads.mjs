@@ -29,6 +29,37 @@ const slot = read("src/components/AdSlot.astro");
 const css = read("src/styles/global.css");
 const headers = read("public/_headers");
 
+// The emitted loader must PARSE as JavaScript. AD_LOADER_JS is a TS
+// template literal, so a single-escaped sequence inside it (e.g. \/
+// in a regex) loses its backslash on emission and can turn the rest
+// of a line into a comment — that shipped once and silently killed
+// every banner slot (2026-12-13, #596). Rebuild the emitted string
+// with template-literal semantics and syntax-check it; never run it.
+{
+  const m = ads.match(/export const AD_LOADER_JS = `([\s\S]*?)`;/);
+  if (!m) bad("AD_LOADER_JS template not found in ads.ts");
+  else {
+    try {
+      const tpl = m[1].replace(/\$\{[^}]*\}/g, "0");
+      const emitted = Function("return `" + tpl + "`")();
+      new Function(emitted);
+    } catch (e) {
+      bad(`AD_LOADER_JS emitted script does not parse: ${e.message}`);
+    }
+  }
+}
+// Same parse contract for every other inline network script emitted
+// from ads.ts (Hilltop/Monetag/Infolinks/Cointraffic injectors).
+for (const m of ads.matchAll(/`<script>([\s\S]*?)<\/script>`/g)) {
+  try {
+    const tpl = m[1].replace(/\$\{[^}]*\}/g, "0");
+    const emitted = Function("return `" + tpl + "`")();
+    new Function(emitted);
+  } catch (e) {
+    bad(`inline network script in ads.ts does not parse: ${e.message}`);
+  }
+}
+
 if (!/export const ADSTERRA_ENABLED = true;/.test(ads))
   bad("ADSTERRA_ENABLED is not true (owner activation 2026-12-11)");
 if (!/export const ADCASH_ENABLED = true;/.test(ads))
