@@ -30,7 +30,7 @@ export const unitLabel = (lang: Lang, unit: string) => {
 export const defaultUnit = (a: Asset) => a.units[0].key;
 export const hasPrice = (data: Data, a: Asset) => data.items[a.sym]?.price != null;
 /** slugs of CORE assets with a price in this snapshot — the set that gets country pages */
-export const pricedCore = (data: Data) => CORE.filter((a) => data.items[a.sym]?.price != null).map((a) => a.slug);
+export const pricedCore = (_data: Data) => CORE.map((a) => a.slug); // CORE pages exist unconditionally; tiles still only render priced assets
 const rateOf = (c: Ctx) => c.data.rates[c.country.cur] ?? 1;
 /** Multi-tier local fuel prices (Iran/Venezuela): the lead tier is the
  * row's petrol95 hero figure; every tier is also named in the FAQ/card

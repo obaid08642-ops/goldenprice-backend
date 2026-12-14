@@ -81,8 +81,8 @@ export const switcherHref = (l: Lang, country: Country, slug: string, assetSlugs
  * generated only for priced CORE assets (in lite countries only for the
  * litePage set); long-tail assets live on the global page /{lang}/p/{slug}/.
  * Returns null when the asset has no page in this country, so callers can
- * fall back instead of linking to a 404. pricedCore = slugs of CORE assets
- * that have a price in the current data snapshot (mirrors [page].astro). */
+ * fall back instead of linking to a 404. pricedCore = slugs of all CORE
+ * assets (their pages are generated unconditionally, mirrors [page].astro). */
 export const assetHref = (lang: Lang, c: Country, a: { slug: string; tail: boolean }, pricedCore: string[]): string | null =>
   a.tail ? `/${lang}/p/${a.slug}/` : pageExists(lang, c, a.slug, pricedCore) ? url(lang, c.code, a.slug) : null;
 export { ASSETS };

@@ -14,8 +14,10 @@ import { SITEMAP_CHUNKS, sitemapChunkIds } from "../lib/sitemap-chunks";
 export function getStaticPaths() { return sitemapChunkIds().map((lang) => ({ params: { lang } })); }
 export async function GET({ params }: { params: { lang: string } }) {
   const data = await getData();
-  const has = (a: { sym: string }) => data.items[a.sym]?.price != null;
-  const slugs = ["", "gold", "rates", "calculators", "compare", "costs", "coins", ...CORE.filter((a) => a.slug !== "gold" && has(a)).map((a) => a.slug)];
+  // Every CORE/tail page is generated unconditionally, so the sitemap
+  // lists them all; a temporarily unavailable price does not remove a
+  // page from the site or the sitemap.
+  const slugs = ["", "gold", "rates", "calculators", "compare", "costs", "coins", ...CORE.filter((a) => a.slug !== "gold").map((a) => a.slug)];
   // §7.2 lastmod policy: a sitemap date is a CONTENT date, never the build
   // date. Price/data pages carry the date their underlying data last changed
   // (a single-asset page uses the asset's own data timestamp — the same
@@ -74,7 +76,7 @@ export async function GET({ params }: { params: { lang: string } }) {
   // pages use their own asset date, like the country asset pages above.
   if (ownHost) for (const e of [`/${lang}/p/`, `/${lang}/forecast/gold/`, `/${lang}/currencies/`, `/${lang}/crypto/`, `/${lang}/news/`])
     out.push(`<url><loc>${absLangUrl(lang, e)}</loc>${lm(dataDay)}</url>`);
-  if (ownHost) for (const a of TAIL.filter(has))
+  if (ownHost) for (const a of TAIL)
     out.push(`<url><loc>${absLangUrl(lang, `/${lang}/p/${a.slug}/`)}</loc>${lm(assetDay(a.slug))}</url>`);
   // Editorial pages carry no lastmod (the §7.2 policy above). "methodology"
   // ships in the Phase 4 delta; this entry takes effect on the combined

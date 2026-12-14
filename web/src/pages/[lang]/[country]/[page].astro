@@ -1,13 +1,16 @@
 ---
 import AssetPage from "../../../components/AssetPage.astro";
 import { CORE } from "../../../data/assets";
-import { getData } from "../../../lib/api";
 import { combos, litePage } from "../../../lib/paths";
 import { costsFor } from "../../../data/costs";
 export async function getStaticPaths() {
-  const data = await getData();
-  // assets without a price yet get no page; long-tail assets live on /{lang}/p/{slug}/
-  const assets = CORE.filter((a) => a.slug !== "gold" && data.items[a.sym]?.price != null);
+  // CORE pages are generated unconditionally: page existence must never
+  // depend on the live feed. When a feed value is temporarily unavailable
+  // (cobalt/uranium price=null on 2026-12-14) the page still builds and
+  // renders the honest unavailable state ("—", status chip) instead of
+  // vanishing from the site and failing the administered/benchmark gate.
+  // Long-tail assets live on /{lang}/p/{slug}/.
+  const assets = CORE.filter((a) => a.slug !== "gold");
   return combos().flatMap((c) => {
     const pages: { page: string; view: string; asset: any }[] = [];
     if (c.primary) pages.push({ page: "rates", view: "rates", asset: null }, { page: "calculators", view: "calc", asset: null }, { page: "compare", view: "compare", asset: null }, ...assets.map((a) => ({ page: a.slug, view: "asset", asset: a as any })));

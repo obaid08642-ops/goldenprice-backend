@@ -3,9 +3,10 @@ import AssetPage from "../../../components/AssetPage.astro";
 import { COUNTRIES } from "../../../data/countries";
 import { TAIL } from "../../../data/assets";
 import { LANG_CODES } from "../../../data/languages";
-import { getData } from "../../../lib/api";
 export async function getStaticPaths() {
-  const data = await getData();
+  // Tail pages are generated unconditionally (same rule as CORE country
+  // pages): a temporarily unavailable feed value renders the honest
+  // unavailable state instead of deleting the page from the site.
   const us = COUNTRIES.find((c) => c.code === "US")!;
   // Tail pages exist in every language, so the country context must be one whose
   // pages actually exist in that language (US pages are only built for en/es).
@@ -13,7 +14,7 @@ export async function getStaticPaths() {
   // listing it, else US.
   const homeFor = (lang: (typeof LANG_CODES)[number]) =>
     COUNTRIES.find((c) => c.langs[0] === lang) || COUNTRIES.find((c) => c.langs.includes(lang)) || us;
-  return LANG_CODES.flatMap((lang) => TAIL.filter((a) => data.items[a.sym]?.price != null).map((a) => ({ params: { lang, slug: a.slug }, props: { lang, asset: a, country: homeFor(lang) } })));
+  return LANG_CODES.flatMap((lang) => TAIL.map((a) => ({ params: { lang, slug: a.slug }, props: { lang, asset: a, country: homeFor(lang) } })));
 }
 const { lang, asset, country } = Astro.props;
 ---
