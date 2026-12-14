@@ -7,12 +7,12 @@
 // history/chart cache misses) still touch it immediately. Local mutations
 // update or invalidate their snapshot at once, so nothing a user just did
 // is hidden by a cache. DB_CADENCE_WINDOW_MIN=1 is the rollback lever.
-import { neon } from "@neondatabase/serverless";
+import { makeSql, createPool } from "./pg-sql-tag.js";
 import crypto from "node:crypto";
 import { CadenceCache, KeyedCadenceCache, WindowFlusher, TouchTracker, aggregateTicks, mergeQueuedTicks, applyQueuedDaily, cuModel, windowMsFromEnv, egressSaverFromEnv } from "./db-cadence.js";
 
 const URL = process.env.DATABASE_URL || "";
-const rawSql = URL ? neon(URL) : null;
+const rawSql = URL ? makeSql(createPool(URL)) : null;
 export const dbEnabled = !!rawSql;
 export const DB_WINDOW_MS = windowMsFromEnv();
 export const EGRESS_SAVER = egressSaverFromEnv();

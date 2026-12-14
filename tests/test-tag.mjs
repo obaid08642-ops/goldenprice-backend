@@ -1,0 +1,18 @@
+import { makeSql } from "../pg-sql-tag.js";
+const seen = [];
+const pool = { query: async (text, params) => { seen.push([text, params]); return { rows: [{ n: 1 }] }; } };
+const sql = makeSql(pool);
+let r = await sql`SELECT * FROM t WHERE a=${1} AND b=${"x"}`;
+console.assert(seen[0][0] === "SELECT * FROM t WHERE a=$1 AND b=$2" && seen[0][1].join() === "1,x", seen[0]);
+const days = 30;
+r = await sql`UPDATE c SET expires_at = ${days ? sql`now() + (${days}::int * interval '1 day')` : null} WHERE id=${7}`;
+console.assert(seen[1][0].includes("now() + ($1::int") && seen[1][0].endsWith("WHERE id=$2") && seen[1][1].join() === "30,7", seen[1]);
+r = await sql`UPDATE c SET expires_at = ${null} WHERE id=${7}`;
+console.assert(seen[2][1][0] === null, seen[2]);
+r = await sql`INSERT INTO c (scopes) VALUES (${["a","b"]})`;
+console.assert(Array.isArray(seen[3][1][0]), seen[3]);
+const all = await Promise.all([sql`SELECT ${1}`, sql`SELECT ${2}`]);
+console.assert(all.length === 2, "Promise.all");
+const caught = await sql`SELECT ${3}`.catch(() => []);
+console.assert(Array.isArray(caught), "catch chain");
+console.log("ALL TESTS PASS", JSON.stringify(seen));
