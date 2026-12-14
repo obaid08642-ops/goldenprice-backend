@@ -48,6 +48,7 @@ import { sql as dbSql, dbHealth, flushDbBatches, DB_WINDOW_MS } from "./db.js";
 import { alignedExpiry, nextWindowBoundary, CadenceCache } from "./db-cadence.js";
 import { dbEnabled, initDb, recordPrice, pruneTicks, dailyHistory, recentTicks, listSymbols, bulkDaily, repairDailyOhlc, overviewStats, saveContact, createKey, keyActive, addAlert, activeAlerts, markAlertFired, cancelAlert, savePushSubscription, addPushAlert, countPushAlerts, activePushAlerts, markPushAlertFired, listPushAlerts, deletePushAlert, deletePushSubscription, addTgAlert, countTgAlerts, activeTgAlerts, markTgAlertFired, listTgAlerts, deleteTgAlert, addTgLocalAlert, countTgLocalAlerts, activeTgLocalAlerts, markTgLocalAlertSent, retireTgLocalAlert, listTgLocalAlerts, deleteTgLocalAlert, setPushDigest, pushDigestState, digestSubscribers, pushAlertSyms, markDigestSent, recordHit, hitsStats, apiStats, recordBackfillRun, latestBackfillRun, saveWebauthnCredential, listWebauthnCredentials, getWebauthnCredential, updateWebauthnCounter, deleteWebauthnCredential } from "./db.js";
 import webpush from "web-push";
+import { runPrismaMigration, MIGRATE_CONFIRM, REPLACE_CONFIRM } from "./db-migrate.js";
 
 // ---------- paths ----------
 const __filename = fileURLToPath(import.meta.url);
@@ -2302,6 +2303,23 @@ function okAdmin(req) {
 function okAdminPost(req) {
   return adminTokenOk(req) || okAdminSession(req);
 }
+
+// TEMPORARY one-shot Neon -> Prisma Postgres copy (see db-migrate.js).
+// Admin-gated, explicit confirm string, counts-only response, no secrets or
+// row data ever leave the server. Delete with db-migrate.js after the switch.
+app.post("/api/admin/db-migrate-prisma", async (req, res) => {
+  if (!okAdminPost(req)) return res.status(401).json({ error: "unauthorized" });
+  const confirm = String(req.body?.confirm || "");
+  if (confirm !== MIGRATE_CONFIRM && confirm !== REPLACE_CONFIRM)
+    return res.status(400).json({ error: "confirm string required" });
+  try {
+    await flushDbBatches("pre-migrate").catch(() => {});
+    const report = await runPrismaMigration({ replace: confirm === REPLACE_CONFIRM });
+    res.status(report.ok ? 200 : 500).json(report);
+  } catch (e) {
+    res.status(500).json({ ok: false, error: String(e?.message || e).slice(0, 300) });
+  }
+});
 
 // ---- Admin device sessions (see admin-session.js) ----
 // A successful token sign-in on the dashboard mints a 30-day httpOnly
