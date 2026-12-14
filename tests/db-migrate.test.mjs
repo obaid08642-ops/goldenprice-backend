@@ -82,9 +82,15 @@ const data = {
   video_posts: [{ channel: "tg", mp4: Buffer.from("secret-bytes"), poster: Buffer.from("img") }],
 };
 
-// 1) fresh copy: counts match, video BYTEA nulled, sequence restored
+// 1) fresh copy: counts match, video BYTEA nulled, sequence restored.
+// PG17 NOT NULL constraint rows (contype 'n') must not be re-emitted as
+// table constraints (live failure 2026-12-15: syntax error at or near "NOT").
 {
-  const source = mockDb({ columns, data, sequences: ["alerts_id_seq"] });
+  const constraints = { price_daily: [
+    { name: "price_daily_pkey", type: "p", def: "PRIMARY KEY (symbol, day)" },
+    { name: "price_daily_symbol_not_null", type: "n", def: "NOT NULL" },
+  ] };
+  const source = mockDb({ columns, data, constraints, sequences: ["alerts_id_seq"] });
   const target = mockDb({ columns, data: {} });
   const r = await migrateDatabases({ source, target });
   assert.equal(r.ok, true);
@@ -92,6 +98,10 @@ const data = {
   assert.equal(target.state.data.video_posts[0].mp4, null);
   assert.equal(target.state.data.price_daily[0].day, "2026-12-14");
   assert.deepEqual(target.state.setval, ["42", true]);
+  const createSql = target.state.log.find((t) => t.includes('"price_daily"') && t.startsWith("CREATE TABLE"));
+  assert.match(createSql, /"symbol" text NOT NULL/);
+  assert.match(createSql, /CONSTRAINT "price_daily_pkey" PRIMARY KEY/);
+  assert.doesNotMatch(createSql, /CONSTRAINT "[^"]+" NOT NULL/);
   console.log("fresh copy OK");
 }
 // 2) non-empty target refused without replace

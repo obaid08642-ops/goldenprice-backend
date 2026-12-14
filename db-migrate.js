@@ -118,6 +118,10 @@ function createTableSql(table, columns, constraints) {
   });
   for (const con of constraints) {
     if (con.type === "f") continue; // foreign keys after data
+    // PostgreSQL 17 records NOT NULL as pg_constraint rows (contype 'n',
+    // def "NOT NULL"). Column NOT NULL is already emitted above; emitting
+    // it again as a table constraint is a syntax error at NOT.
+    if (con.type === "n") continue;
     parts.push(`CONSTRAINT ${quoteIdent(con.name)} ${con.def}`);
   }
   return `CREATE TABLE IF NOT EXISTS public.${quoteIdent(table)} (${parts.join(", ")})`;
