@@ -372,12 +372,20 @@ for (const [file, cap] of TEMPLATES) {
       bad(`unknown slot "${u}" in ${file}`);
 }
 
-// HilltopAds trial contract (owner codes + activation 2026-12-12):
-// three formats, each own kill switch + caps, https owner zone URLs on
-// the expected hosts only, floating formats mutually exclusive per
-// page, VAST inside our video player frame only, never fullscreen.
+// HilltopAds trial contract (owner codes + activation 2026-12-12;
+// floating formats OFF 2026-12-14, owner click-pop report): three
+// formats, each own kill switch + caps, https owner zone URLs on the
+// expected hosts only, floating formats mutually exclusive per page
+// (loader behaviour kept for any future re-enable), VAST inside our
+// video player frame only, never fullscreen. The master switch stays
+// true so VAST keeps running; only the floating MultiTag zones
+// (inPagePush + videoSlider, juvenilechoice.com) are off, because
+// MultiTag bundles pops with the banner and opened another ad page
+// on click. Re-enabling either floating format must fail this guard
+// until the owner confirms in writing that HilltopAds has disabled
+// pops on those zones — then update this contract in the same PR.
 if (!/export const HILLTOP_TRIAL_ENABLED = true;/.test(ads))
-  bad("HILLTOP_TRIAL_ENABLED is not true (owner trial 2026-12-12)");
+  bad("HILLTOP_TRIAL_ENABLED is not true (VAST in-player stays on; floating off 2026-12-14)");
 for (const marker of ["inPagePush:", "videoSlider:", "vast:",
   "maxPerPage", "maxPerDay", "cooldownMin", 'startsWith("https://")',
   "__rpHtFloat", "rp-ht-vast", 'querySelector("video")',
@@ -387,12 +395,14 @@ const trial = ads.slice(ads.indexOf("export const HILLTOP_TRIAL:"));
 const trialFormats = [...trial.matchAll(/\{ enabled: (\w+), codeUrl: "([^"]*)"/g)];
 if (trialFormats.length !== 3)
   bad(`hilltop trial formats ${trialFormats.length} != 3`);
-// Owner re-enabled floating 2026-12-12 evening (owner contacted
-// HilltopAds re +18 panel settings; second card was Infolinks, still
-// off, so one push card). Order: inPagePush, videoSlider, vast.
+// Floating OFF 2026-12-14 (owner click-pop report: MultiTag zones
+// served popunder/onclick on click; supersedes the 2026-12-12
+// evening re-enable). VAST stays on. Order: inPagePush,
+// videoSlider, vast. Any floating format back on = build failure
+// until owner written pop-off confirmation from HilltopAds.
 const trialStates = trialFormats.map((m) => m[1]).join(",");
-if (trialStates !== "true,true,true")
-  bad(`hilltop trial states ${trialStates} != true,true,true (owner re-enable 2026-12-12)`);
+if (trialStates !== "false,false,true")
+  bad(`hilltop trial states ${trialStates} != false,false,true (floating MultiTag off 2026-12-14 owner click-pop report; re-enable only after owner written pop-off confirmation)`);
 for (const m of trialFormats)
   if (!m[2].startsWith("https://"))
     bad("hilltop trial format non-https codeUrl");
@@ -422,8 +432,8 @@ const clickadu = entries.find((e) => e.name === "clickadu");
 if (clickadu && !clickadu.slots.includes('"railL"')) bad("clickadu registry lost railL slot");
 if (adsterra && adsterra.slots.includes('"railL"')) bad("adsterra must never fill railL (duplicate 160x600 key)");
 if (adcash && adcash.slots.includes('"railL"')) bad("adcash has no 160x600 zone; must never fill railL");
-if (hilltop && !hilltop.sizes.includes("inpagepush")) bad("hilltop registry lost inpagepush (owner re-enable)");
-if (hilltop && !hilltop.sizes.includes("videoslider")) bad("hilltop registry lost videoslider (owner re-enable)");
+if (hilltop && !hilltop.sizes.includes("inpagepush")) bad("hilltop registry lost inpagepush (format stays registered, disabled 2026-12-14)");
+if (hilltop && !hilltop.sizes.includes("videoslider")) bad("hilltop registry lost videoslider (format stays registered, disabled 2026-12-14)");
 
 // Phase 3 mobile contract (<=509px, 2026-12-12; breakpoint widened in the positions re-audit — 390/412/430px phones must stay on the matching plan, and below 510px the 468x60 cannot fit the content column): separate
 // non-competing per-slot plans from existing keys/zones only
@@ -505,7 +515,8 @@ if (existsSync(new URL("src/layouts/Base.astro", root))) {
 
 // Approved end-rail contract (2026-12-12 mockup + audit fix): content
 // inline-start, two-column stacked strip inline-end, in-content units
-// kept, strip stack desktop-only, Hilltop floating re-enabled by owner.
+// kept, strip stack desktop-only, Hilltop floating off since
+// 2026-12-14 (owner click-pop report; contract above).
 // Audit fixes pinned here: strip renders from rail2 (DOM rail, rail2,
 // rail3/4/5 — never inside rail before rail2), loader reserves the
 // sole 160x300 key for rail2 by priority, rail4 spans both columns

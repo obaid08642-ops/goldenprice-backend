@@ -691,7 +691,9 @@ export const MONDIAD_ENABLED = false;
 // Approved format when codes come: in-page push only.
 export const ROLLERADS_ENABLED = false;
 
-/** HilltopAds trial master kill switch (formats + codes at file end). */
+/** HilltopAds trial master kill switch (formats + codes at file end).
+    Stays true so the in-player VAST keeps running; the two floating
+    MultiTag formats are individually OFF since 2026-12-14 (below). */
 export const HILLTOP_TRIAL_ENABLED = true;
 
 /** Monetag master kill switch (zones + loaders at file end). */
@@ -809,6 +811,17 @@ export const pickNetwork = (
 
 // ---------------------------------------------------------------------------
 // HilltopAds TRIAL formats — owner codes received + activated 2026-12-12.
+// FLOATING FORMATS DISABLED 2026-12-14 (owner click-pop report): the
+// owner reported that clicking the screen sometimes opens another ad
+// page (popunder/onclick behaviour) and ordered that type cancelled.
+// The two floating zones below are HilltopAds MultiTag codes
+// (juvenilechoice.com) — MultiTag bundles pops with the banner in one
+// code and opens ads in a new tab — so inPagePush + videoSlider are
+// OFF. They must stay off until the owner confirms in writing that
+// HilltopAds has disabled pops on these zones (check-ads.mjs enforces
+// false,false,true). VAST inside our own player is unaffected and
+// stays ON. Monetag In-Page Push (zone 12479643, not an Onclick zone)
+// is a separate format and is not touched by this change.
 // RE-ENABLED 2026-12-12 evening by explicit owner order: the owner
 // contacted HilltopAds to stop +18 content from the panel settings
 // and ordered the notification + corner video back ON (not off
@@ -849,8 +862,11 @@ export const HILLTOP_TRIAL: Record<
   "inPagePush" | "videoSlider" | "vast",
   HilltopTrialFormat
 > = {
-  inPagePush: { enabled: true, codeUrl: "https://juvenilechoice.com/b/X-V/shd.G_l-0lY/W/cm/seTmy9dutZEUelSk/PVTMc/3eMgj/IOweO/DOkBtWNUz/c/yXMmj/A/5XMGwl", maxPerPage: 1, maxPerDay: 3, cooldownMin: 240, delaySec: 25 },
-  videoSlider: { enabled: true, codeUrl: "https://juvenilechoice.com/bMXkV.sFdfGYlG0kY/W/cM/neOmY9/u/ZoUelwkaPJTxcA3IMcjLIBwNNVz/MXt/NczpcIyZMfjRA/3_N/wn", maxPerPage: 1, maxPerDay: 3, cooldownMin: 240, delaySec: 15 },
+  // OFF 2026-12-14: MultiTag floating zones serving popunder/onclick
+  // on click (owner report above). Do not re-enable without the
+  // owner's written confirmation that pops are disabled on the zone.
+  inPagePush: { enabled: false, codeUrl: "https://juvenilechoice.com/b/X-V/shd.G_l-0lY/W/cm/seTmy9dutZEUelSk/PVTMc/3eMgj/IOweO/DOkBtWNUz/c/yXMmj/A/5XMGwl", maxPerPage: 1, maxPerDay: 3, cooldownMin: 240, delaySec: 25 },
+  videoSlider: { enabled: false, codeUrl: "https://juvenilechoice.com/bMXkV.sFdfGYlG0kY/W/cM/neOmY9/u/ZoUelwkaPJTxcA3IMcjLIBwNNVz/MXt/NczpcIyZMfjRA/3_N/wn", maxPerPage: 1, maxPerDay: 3, cooldownMin: 240, delaySec: 15 },
   // VAST zone 7722065: at most once per visitor per day, only when the
   // visitor presses play on our daily video, inside its frame only.
   vast: { enabled: true, codeUrl: "https://troubled-entertainment.com/dDm/Fkz/d.GKN/vNZ-GeUu/XePm/9KuXZfUxl/koPdTpcP3/MzjXIfwpNcjNUUt/NGz/cjyQM/jwAM2sOuQu", maxPerPage: 1, maxPerDay: 1, cooldownMin: 1440, delaySec: 0 },
