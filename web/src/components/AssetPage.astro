@@ -117,7 +117,7 @@ if (benchmark && a.benchmarkOrigin && view === "asset" && !tail) {
   if (!description.includes(a.benchmarkOrigin)) description += ` ${a.benchmarkOrigin}.`;
 }
 const allSlugs = ASSETS.filter((x) => hasPrice(data, x)).map((x) => x.slug);
-const pricedCoreSlugs = CORE.filter((x) => data.items[x.sym]?.price != null).map((x) => x.slug);
+const pricedCoreSlugs = CORE.map((x) => x.slug); // every CORE page is generated unconditionally; name kept for call sites
 const primary = tail ? true : isPrimary(lang, country);
 // hreflang: this page in the other indexable languages of the same country, plus x-default.
 // The combined (both-hosts) catalogue is used, and Base.astro addresses each
