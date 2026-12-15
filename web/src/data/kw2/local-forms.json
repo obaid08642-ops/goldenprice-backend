@@ -1,7 +1,7 @@
 {
   "_note": "Layer C local forms: product/brand/coin phrasing verified by the Phase-1 research (plan section 1.3) or already shipped as verified OVERLAYS in scripts/expand-keywords-v3.mjs. Keyed by <lang>-<cc> then asset slug. NEVER add a form here without a research source; generic composition covers the rest. B0 nickel batch (2026-12-06): every nickel form carries a research citation in kw2/records/nickel.json.",
   "ar-eg": {
-    "gold": ["سعر الجنيه الذهب اليوم في مصر", "سعر جنيه ذهب عيار 21", "سعر نصف جنيه ذهب", "سعر ربع جنيه ذهب", "سعر الذهب اليوم بالمصنعية", "سعر شراء الذهب المستعمل اليوم"],
+    "gold": ["سعر الجنيه الذهب اليوم في مصر", "سعر جنيه ذهب عيار 21", "سعر نصف جنيه ذهب", "سعر ربع جنيه ذهب", "سعر الذهب اليوم بالمصنعية", "سعر شراء الذهب المستعمل اليوم", "سعر الجنيه الذهب اليوم", "سعر سبيكة الذهب 10 جرام"],
     "nickel": ["سعر النيكل الخردة", "سعر كيلو النيكل اليوم"],
     "copper": ["سعر النحاس الخردة اليوم", "سعر النحاس الخردة"],
     "aluminum": ["سعر الألومنيوم اليوم بالكيلو", "سعر الألومنيوم اليوم بالكيلو في مصر", "سعر الألومنيوم الخردة اليوم"],
@@ -15,12 +15,12 @@
     "egx30": ["مؤشر إيجي إكس 30", "المؤشر الرئيسي EGX30", "مؤشر البورصة المصرية اليوم", "سعر سهم egx 30", "egx 30 today", "مؤشر البورصة المصرية egx 30 اليوم"]
   },
   "id-id": {
-    "gold": ["harga emas Antam hari ini", "harga emas Antam per gram", "harga buyback emas Antam", "harga emas perhiasan hari ini", "harga emas batangan hari ini"],
-    "silver": ["harga perak per gram hari ini", "harga perak Antam"],
+    "gold": ["harga emas Antam hari ini", "harga emas Antam per gram", "harga buyback emas Antam", "harga emas perhiasan hari ini", "harga emas batangan hari ini", "berapa harga emas 1 gram di Antam?", "harga emas 1 suku", "harga emas batangan 1 gram"],
+    "silver": ["harga perak per gram hari ini", "harga perak Antam", "harga perak Antam hari ini di Indonesia"],
     "gasoline": ["harga Pertamax hari ini", "harga Pertalite hari ini", "harga bensin pertamax", "harga bensin pertamax hari ini", "harga bensin pertalite"],
-    "nickel": ["harga nikel per kilo", "harga nikel dalam rupiah", "hpm nikel hari ini", "harga mineral acuan nikel"],
-    "copper": ["harga tembaga kabel per kg", "harga tembaga hari ini per kilo"],
-    "aluminum": ["harga aluminium per kg rongsok 2026", "lme aluminium hari ini", "harga aluminium hari ini per kg"],
+    "nickel": ["harga nikel per kilo", "harga nikel dalam rupiah", "hpm nikel hari ini", "harga mineral acuan nikel", "harga rongsok nikel per kg (rongsok)"],
+    "copper": ["harga tembaga kabel per kg", "harga tembaga hari ini per kilo", "harga rongsok tembaga per kg (rongsok)"],
+    "aluminum": ["harga aluminium per kg rongsok 2026", "lme aluminium hari ini", "harga aluminium hari ini per kg", "harga rongsok aluminium per kg (rongsok)"],
     "lead": ["harga timbal per kg", "harga timbal bekas per kg", "harga timbal aki per kg"],
     "tin": ["harga timah solder", "harga timah bekas per kg", "harga timah hitam per kg"],
     "cobalt": ["harga kobalt per kg", "harga kobalt per ton"],
@@ -39,7 +39,8 @@
     "polkadot": ["harga polkadot hari ini", "harga polkadot idr", "berita polkadot hari ini"],
     "solana": ["harga solana hari ini", "harga solana hari ini dollar", "harga solana hari ini rupiah"],
     "tron": ["harga tron hari ini", "saham tron hari ini", "berita tron hari ini"],
-    "xrp": ["harga xrp hari ini", "harga xrp hari ini rupiah", "harga xrp hari ini indodax"]
+    "xrp": ["harga xrp hari ini", "harga xrp hari ini rupiah", "harga xrp hari ini indodax"],
+    "zinc": ["harga rongsok seng per kg (rongsok)"]
   },
   "tr-tr": {
     "gold": ["gram altın fiyatı", "çeyrek altın fiyatı", "yarım altın fiyatı", "tam altın fiyatı", "Cumhuriyet altını fiyatı", "22 ayar bilezik fiyatı", "altın fiyatları alış satış", "Kapalıçarşı altın fiyatları"],
@@ -69,7 +70,7 @@
     "gasoline": ["precio gasolina magna hoy", "precio gasolina premium hoy", "precio gasolina cdmx", "precio gasolina hoy", "precio gasolina magna", "gasolina hoy precio"],
     "bitcoin": ["precio bitcoin hoy en dólares"],
     "nickel": ["precio níquel chatarra", "precio níquel kilo chatarra"],
-    "gold": ["precio oro 14k hoy", "precio oro 10k hoy"],
+    "gold": ["precio oro 14k hoy", "precio oro 10k hoy", "precio del Centenario de oro hoy"],
     "silver": ["precio plata 925 hoy"],
     "copper": ["precio cobre chatarra", "precio cobre por kilo chatarra"],
     "aluminum": ["precio aluminio chatarra", "lme aluminio hoy"],
@@ -79,7 +80,7 @@
     "cobalt": ["precio cobalto chatarra"]
   },
   "hi-in": {
-    "gold": ["आज सोने का भाव", "सोना चांदी का भाव आज"],
+    "gold": ["आज सोने का भाव", "सोना चांदी का भाव आज", "1 तोला सोना कितने का है?", "सर्राफा बाजार में सोने की कीमत", "सोने का भाव प्रति तोला"],
     "silver": ["आज चांदी का भाव", "चांदी का भाव प्रति किलो"],
     "aluminum": ["aluminium bhav per kg"],
     "steel": ["steel bhav per kg"],
@@ -96,7 +97,7 @@
     "sensex": ["सेंसेक्स शेयर भाव", "सेंसेक्स आज का भावी", "सेंसेक्स आज भारत", "सेंसेक्स आज का", "सेंसेक्स आज की कीमत"]
   },
   "ur-pk": {
-    "gold": ["آج سونے کا ریٹ فی تولہ", "سونے کی قیمت آج پاکستان میں", "آج سونے کا ریٹ 10 گرام"],
+    "gold": ["آج سونے کا ریٹ فی تولہ", "سونے کی قیمت آج پاکستان میں", "آج سونے کا ریٹ 10 گرام", "24 قیراط سونا فی تولہ", "سونے کی قیمت فی تولہ"],
     "silver": ["چاندی کا ریٹ فی تولہ"]
   },
   "pt-br": {
@@ -115,7 +116,7 @@
     "bovespa": ["preço ibovespa hoje", "ibovespa preço alvo", "ibovespa preço lucro", "ibovespa preço alvo 2026", "ibovespa preço alvo 2025", "ibovespa preço ação"]
   },
   "fr-fr": {
-    "gold": ["cours de l'or aujourd'hui", "prix or gramme", "prix or 18 carats"],
+    "gold": ["cours de l'or aujourd'hui", "prix or gramme", "prix or 18 carats", "cours du Napoléon 20 francs", "prime du Napoléon par rapport à la valeur métal", "prix des lingotins d'or 100 g", "prix du lingot d'or 1 kg"],
     "nickel": ["prix nickel chez ferrailleur", "prix nickel au kilo"],
     "copper": ["prix cuivre ferrailleur", "prix cuivre au kilo ferrailleur"],
     "aluminum": ["prix aluminium ferrailleur", "prix aluminium au kilo ferrailleur", "lme aluminium aujourd hui"],
@@ -227,12 +228,14 @@
     "amazon": ["amazon سعر السهم", "سعر امازون", "سعر امازون اليوم", "amazon اليوم الوطني", "امازون اليوم الوطني", "امازون اليوم"],
     "saudi-aramco": ["سهم أرامكو السعودية", "سعر سهم أرامكو", "saudi aramco today", "saudi aramco today news"],
     "al-rajhi-bank": ["al rajhi bank today rate india", "al rajhi bank today rate pakistan", "al rajhi bank today rate bangladesh", "al rajhi bank today rate", "al rajhi bank today open time", "al rajhi bank today open"],
-    "tasi": ["مؤشر السوق السعودي", "مؤشر تاسي", "مؤشر تاسي اليوم", "tadawul tasi today"]
+    "tasi": ["مؤشر السوق السعودي", "مؤشر تاسي", "مؤشر تاسي اليوم", "tadawul tasi today"],
+    "gold": ["أسعار سبائك الذهب اليوم", "سعر تولة الذهب عيار 24"]
   },
   "zh-cn": {
     "nickel": ["镍价格", "伦镍价格", "沪镍价格", "电解镍价格"],
     "zinc": ["lme 锌 价格"],
-    "cobalt": ["lme 钴 价格"]
+    "cobalt": ["lme 钴 价格"],
+    "gold": ["100克金条多少钱?", "上海黄金交易所Au9999价格", "足金9999最新价格元/克", "足金999价格每克", "金条价格每克"]
   },
   "ro-ro": { "platinum": ["pret platina 950"] },
   "en-us": {
@@ -562,5 +565,12 @@
   "de-ch": { "nestle": ["nestle preis", "nestle preiserhöhung", "preis nestle aktie", "ankerkraut nestlé preis", "yfood nestle preis", "migros nestlé preisstreit"] },
   "da-dk": { "novo-nordisk": ["novo nordisk pris aktie", "novo nordisk prisen 2026", "novo nordisk prissætning", "novo nordisk priser usa", "novo nordisk prissänkning"] },
   "ja-jp": { "nikkei-225": ["日経平均株価", "日経平均株価 今日"] },
-  "ko-kr": { "kospi": ["코스피 전종목 시세", "코스피 야간선물 시세", "오늘 코스피 시세", "오늘 주식 시세 코스피", "오늘 주식 시세 코스피 삼성전자", "현재 코스피 시세"] }
+  "ko-kr": { "kospi": ["코스피 전종목 시세", "코스피 야간선물 시세", "오늘 코스피 시세", "오늘 주식 시세 코스피", "오늘 주식 시세 코스피 삼성전자", "현재 코스피 시세"] },
+  "fa-ir": {
+    "gold": ["شمش یک گرم طلا قیمت", "طلای آبشده امروز", "قیمت سکه امامی امروز", "قیمت سکه گرمی امروز", "مثقال طلا امروز", "مظنه تهران امروز"]
+  },
+  "gu-in": {
+    "palm-oil": ["પામોલીનના આજના ભાવ", "પામતેલના ભાવ 10 કિલોદીઠ"],
+    "urea": ["યુરિયાની થેલીનો ભાવ", "યુરિયાની થેલીની કિંમત"]
+  }
 }

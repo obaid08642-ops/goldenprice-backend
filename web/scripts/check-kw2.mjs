@@ -11,6 +11,8 @@
 //     llms-full digest uses composePhrases.
 //  6. Denylist filtering is applied inside composePhrases and to the
 //     harvested rows at render (isDenied imported by AssetPage).
+// 11. Install guards: cap 8/slug/combo, no normalized duplicates, slugs
+//     exist in catalog.js, length bound, SKIP keys empty, counters.
 import fs from "node:fs";
 import path from "node:path";
 const root = path.dirname(new URL(import.meta.url).pathname) + "/..";
@@ -180,6 +182,42 @@ const deniedHitScoped = (lang, s, slug) => {
   if (!kw2Src.includes('uranium: ["F6:price,asset,scrap"]')) fail("kw2.ts: uranium F6-scrap composition exclusion missing");
   let urRec; try { urRec = JSON.parse(read("src/data/kw2/records/uranium.json")); } catch { urRec = null; }
   if (!String(urRec?.intents?.F6 ?? "").includes("never")) fail("records/uranium.json: F6 disposition no longer records the never-render policy (guard anchor lost)");
+}
+
+
+// --- 11. Install guards (kw tier-A install, 2026-12-15) ---
+// Cap 8 phrases per slug/combo (total, not per-batch), no normalized
+// duplicates, every slug must exist in catalog.js (a non-catalog key such
+// as "lpg"/"barley" passes table checks but can never render — composePhrases
+// is only called with catalog slugs), phrase length bound, SKIP keys carry
+// no local forms, and counters so install diffs are auditable from CI logs.
+{
+  const catalogSrc = fs.readFileSync(path.join(root, "../catalog.js"), "utf8");
+  const catalogSlugs = new Set([...catalogSrc.matchAll(/(?:^|\s)(?:a|crypto|index|stock|fx)\("[^"]+",\s*"([^"]+)"/g)].map((m) => m[1]));
+  if (!catalogSlugs.size) fail("catalog.js: no slugs parsed (guard anchor lost)");
+  const skipSet = new Set(skipA ? skipA.split(",").filter(Boolean) : []);
+  let lfTotal = 0, lfCombos = 0;
+  for (const [combo, bySlug] of Object.entries(forms)) {
+    if (combo.startsWith("_")) continue;
+    lfCombos++;
+    const lang = combo.split("-")[0];
+    if (skipSet.has(lang)) fail(`local-forms key ${combo}: SKIP language must have no local forms`);
+    for (const [slug, phrases] of Object.entries(bySlug)) {
+      if (!catalogSlugs.has(slug)) fail(`local-forms ${combo}/${slug}: slug not in catalog (can never render)`);
+      if (!Array.isArray(phrases)) { fail(`local-forms ${combo}/${slug}: not an array`); continue; }
+      if (phrases.length > 8) fail(`local-forms ${combo}/${slug}: ${phrases.length} phrases > cap 8`);
+      const seen = new Set();
+      for (const p of phrases) {
+        lfTotal++;
+        const n = normS(p);
+        if (seen.has(n)) fail(`local-forms ${combo}/${slug}: duplicate "${p}"`);
+        seen.add(n);
+        if (p.length > 90 || p.split(/\s+/).length > 12) fail(`local-forms ${combo}/${slug}: phrase too long: "${p}"`);
+      }
+    }
+  }
+  const denyTotal = Object.entries(deny).filter(([k]) => !k.startsWith("_")).reduce((n, [, v]) => n + v.length, 0);
+  console.log(`kw2 counters: local-forms phrases=${lfTotal} combos=${lfCombos} denylist patterns=${denyTotal} question langs=${Object.keys(qs).filter((k) => !k.startsWith("_")).length}`);
 }
 
 console.log(bad ? `check-kw2: ${bad} problem(s)` : `check-kw2: OK (${kw2Files.length} kw2 tables, SKIP=${skipA || "(none)"}, ${Object.keys(qs).filter((k) => !k.startsWith("_")).length} question-stem languages)`);
