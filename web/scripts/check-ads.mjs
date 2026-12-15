@@ -457,10 +457,22 @@ if (!/bottom: \[\{ net: "adsterra", size: "300x250" \}, \{ net: "adcash", size: 
   bad("bottom mobile fallback must be 300x250 only");
 if (!/railL: \[\]/.test(mobilePlan)) bad("railL mobile plan must stay empty (distinct inventory only)");
 for (const marker of ["MOBILE509", '"(max-width:509px)"', "chooseMobile",
-    "data-ad-mobile", "mobileOpts", "__rpDeadline=Date.now()+6000",
+    "data-ad-mobile", "mobileOpts", "__rpDeadline=Date.now()+3500",
     "attemptBudget", 'rootMargin:"600px"',
     "getBoundingClientRect().top<window.innerHeight"])
   if (!ads.includes(marker)) bad(`loader lost phase3 mobile behaviour ${marker}`);
+// 2026-12-15 fill fix: the per-attempt deadline starts when fill()
+// actually starts, not at enqueue — serial per-network queues meant
+// late jobs began with the 800ms budget floor and collapsed at once.
+// Passback prefers the other network, then a same-network unused
+// size/key (used{} still prevents duplicate-key blanks).
+for (const marker of ["function fill(el,pick,tried,done){el.__rpDeadline=Date.now()+3500;",
+    "collapseAt=Math.max(el.__rpDeadline||0,t0+4000)",
+    'var order=tried.adcash&&!tried.adsterra?["adsterra","adcash"]:["adcash","adsterra"]',
+    "for(var pass=0;pass<2;pass++)"])
+  if (!ads.includes(marker)) bad(`loader lost 2026-12-15 fill fix ${marker}`);
+if (ads.includes("__rpDeadline=Date.now()+6000"))
+  bad("loader regained enqueue-time deadline (queue wait eats attempt budget)");
 if (ads.includes('rootMargin:"1200px"'))
   bad("loader regained 1200px approach range (fills behind fast scrollers)");
 const nativeMarkup = ads.slice(ads.indexOf('if (plan.sizes === "native")'),
