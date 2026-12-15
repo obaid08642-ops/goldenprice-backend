@@ -1,7 +1,7 @@
 {
  "country": "LT",
  "tier": 2,
- "verifiedAt": "2026-12-10",
+ "verifiedAt": "2026-12-15",
  "confidence": "low",
  "defaultKarat": 18,
  "gold": {
@@ -27,11 +27,13 @@
   "vatBullionPct": 21,
   "importDutyPct": null,
   "makingPct": null,
-  "barPremiumPct": {},
+  "barPremiumPct": {
+   "1000g": 37.54
+  },
   "barBuybackDiscountPct": null,
   "usedGoldDiscountPct": null
  },
- "notes": "Wave2 2026-12-10 two samples ~70min apart, median premium vs spot x FX per size; research confidence: medium (3 named dealers via fresh comparison page timestamped 2026-12-10 14:13-14:24 UTC; sample2 fetch 15:33 UTC return. Cash discounts declared in research, not deducted. Low confidence coded pending verbatim-quote capture.",
+ "notes": "Gold wave2 2026-12-10 two samples, median premium vs spot x FX; cash discounts declared, not deducted. Silver 1000g 2026-12-15 two samples (Tavex in stock both; Eurodata in stock sample1, pre-order 10-15 working days sample2), VAT-incl median premiums +37.82%/+37.26%, coded avg +37.54%. Low confidence pending verbatim gold quotes.",
  "sources": [
   {
    "name": "State Tax Inspectorate (vmi.lt) - Law on Value Added Tax, arts. 2(32) and 112(1)",
@@ -49,6 +51,30 @@
    "name": "Tavex Lietuva / Lietuvos monetu kalykla / Nacionalinis aukso bankas via Gold Intelligence",
    "url": "https://goldintelligence.tech/dealers/lt?lang=en",
    "what": "Wave2 2026-12-10 licensed-seller bar ladder, two samples ~70min apart; median premium vs global spot x FX per size (news/Telegram/social corroboration only, never sole basis)."
+  },
+  {
+   "name": "Tavex Lietuva - 1kg Valcambi silver bar",
+   "url": "https://tavex.lt/en/silver/1kg-valcambi-silver-bar/",
+   "what": "2026-12-15 sample1 EUR 1,718.20 and sample2 EUR 1,721.58, VAT-incl, in stock both samples (Tavex SIA entity, sells/delivers to Lithuania).",
+   "quote": "In Stock & Shipping Now"
+  },
+  {
+   "name": "Eurodata (UAB, Vilnius) - 1kg Germania Mint silver bar",
+   "url": "https://www.eurodata.lt/en-gb/silver-bars/1-kg-silver-cast-bar-germania-mint-999-9-12208664",
+   "what": "2026-12-15 sample1 EUR 1,734.96 in stock; sample2 EUR 1,740.06 pre-order 10-15 working days. Prices VAT-incl per terms cl. 8.1; investment silver 21% VAT per FAQ.",
+   "quote": "PRE-ORDER (10-15 WORKING DAYS)"
+  },
+  {
+   "name": "Eurodata terms and conditions cl. 8.1",
+   "url": "https://www.eurodata.lt/terms-and-conditions",
+   "what": "VAT basis for Eurodata silver prices read 2026-12-15.",
+   "quote": "The prices of the Goods in the order placed with https://www.eurodata.lt shall be quoted in euros including VAT, except where the Goods are exempt from VAT."
+  },
+  {
+   "name": "MeltValue EU silver price (spot reference)",
+   "url": "https://meltvalue.com/eu/silver-price",
+   "what": "Contemporaneous spot: sample1 EUR 1,252.75/kg, sample2 EUR 1,261.01/kg on 2026-12-15.",
+   "quote": "As of 15 December 2026 at 02:36 CET, silver in the Eurozone is €1.26 per gram, €39.22 per troy ounce and €1,261 per kilo, in euros (EUR)."
   }
  ]
 }
