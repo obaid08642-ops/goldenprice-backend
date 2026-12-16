@@ -453,9 +453,8 @@ code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px;direction:lt
 .dd-i[aria-selected="true"]{background:var(--accbg)}
 .dd-fl{flex:none;width:36px;height:25px;display:grid;place-items:center;font-size:16px;line-height:1;background:color-mix(in srgb,var(--acc) 13%,transparent);border:1px solid var(--glassline);border-radius:7px;overflow:hidden}
 .dd-b .dd-fl{width:30px;height:21px;font-size:14px}
-.dd-tx{display:grid;min-width:0;flex:1}
-.dd-nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dd-cu{font-size:12px;color:var(--mut);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dd-tx{display:grid;min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dd-tx small{font-size:12px;color:var(--mut);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dd-ck{flex:none;color:var(--acc);font-weight:700}
 /* Mobile: the .dd wrappers sit mid-header (the logo's auto inline-end margin
    and flex wrapping push them away from the viewport's inline-end edge), so a
@@ -830,3 +829,11 @@ footer a{display:inline-block;padding-block:6px}
 .pwa .pw-ic:hover{color:#d0f010}
 input,select,textarea{border-color:color-mix(in srgb,var(--mut) 55%,var(--line))}
 .pwa .pw-ic{min-width:44px;min-height:44px}
+
+/* Agent4 2026-12-16: remaining tap targets >=44px, search focus ring,
+   in-text link affordance, 12px floor for micro-labels. */
+.apppop-x,.pw-x{min-width:44px;min-height:44px}
+.chip2,.seg button,.rg button,.sel,.dd-b{min-height:44px}
+.sr:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.chartfoot a,.prose a,.faq a{text-decoration:underline;text-underline-offset:2px}
+.adslot .adlabel,.chartfoot{font-size:12px}

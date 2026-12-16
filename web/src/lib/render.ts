@@ -3,18 +3,19 @@ import { ASSETS, CORE, CONSTRUCTION, KINDS, TROY_OZ_G, defaultUnitFor, hasFx, pe
 import { TOP_CURRENCIES, type Country } from "../data/countries";
 import { type Lang } from "../data/languages";
 import { iconHtml } from "./icons";
-import { GOLD_ESTIMATE_BASIS, type Retail } from "../data/retail";
+import type { Retail } from "../data/retail";
 import type { Costs, FuelTier } from "../data/costs";
 import type { GoldPremium } from "../data/gold-premium";
 import type { AdminNotice } from "../data/admin-notices";
 import type { Disclosure } from "../data/disclosures";
 import { assetLabel, contentOf, kwOf, t } from "../i18n/ui";
 import { countryName, currencyName, fmt, pct } from "./format";
-import { assetHref, brandName, url } from "./paths";
+import { assetHref, brandName, url } from "./paths-core";
 import type { Data } from "./api";
 import { barBuySell, calcMaking, defaultMakingPerGram, karatGramPrice, localGramRows, makingBoundsPerGram } from "./making-calc";
 
-export interface Ctx { lang: Lang; country: Country; asset: Asset; unit: string; data: Data; retail: Retail | null; fuel?: Costs["fuel"] | null; gp?: GoldPremium | null; notice?: AdminNotice | null; disclosure?: Disclosure | null; heroHref?: string }
+export interface GoldBasis { makingMedianPct: number | null; usedMedianPct: number | null; researchedCountries: number }
+export interface Ctx { lang: Lang; country: Country; asset: Asset; unit: string; data: Data; retail: Retail | null; fuel?: Costs["fuel"] | null; gp?: GoldPremium | null; notice?: AdminNotice | null; disclosure?: Disclosure | null; heroHref?: string; basis?: GoldBasis | null; gasTier?: string[] }
 const UNIT_KEY: Record<string, string> = { gram: "u_gram", ounce: "u_ounce", kilo: "u_kilo", tola: "u_tola", g10: "u_g10", ton: "u_ton", lb: "u_lb", share: "u_share", rate: "u_rate", mbf: "u_mbf", barrel: "u_barrel", mmbtu: "u_mmbtu", gallon: "u_gallon", igallon: "u_igallon", litre: "u_litre", bushel: "u_bushel", cwt: "u_cwt", quintal: "u_quintal", ardeb: "u_ardeb", coin: "u_coin", point: "u_point", sheet: "u_sheet", m3: "u_m3", therm: "u_therm", mwh: "u_mwh", kwh: "u_kwh", saca: "u_saca", candy: "u_candy", kgu: "u_kgu", bag50: "u_bag50", bag64: "u_bag64", shortton: "u_shortton" };
 export const assetName = (lang: Lang, a: Asset) => assetLabel(lang, a.slug, a.name);
 export const unitLabel = (lang: Lang, unit: string) => {
@@ -281,7 +282,7 @@ export function renderUsed(c: Ctx) {
 
 /** Estimate bases for the combined shop table: the country's own researched
     figures first; where a figure is missing, the global median across
-    researched countries (GOLD_ESTIMATE_BASIS), flagged via the *FromMedian
+    researched countries (c.basis, computed server-side and passed in Ctx/boot), flagged via the *FromMedian
     markers so the footnote discloses it. Returns null when the country has
     no gold retail data in any form, or when neither side has any basis at
     all — the table then does not render. */
@@ -291,8 +292,8 @@ function shopBases(c: Ctx) {
   const gold = retail.gold;
   const hasGoldData = gold.makingPct != null || gold.usedGoldDiscountPct != null || Object.keys(gold.barPremiumPct ?? {}).length > 0 || gold.vatJewelryPct != null;
   if (!hasGoldData) return null;
-  const newPrem = gold.makingPct?.typical ?? GOLD_ESTIMATE_BASIS.makingMedianPct;
-  const usedDisc = gold.usedGoldDiscountPct?.typical ?? GOLD_ESTIMATE_BASIS.usedMedianPct;
+  const newPrem = gold.makingPct?.typical ?? (c.basis ?? { makingMedianPct: null, usedMedianPct: null, researchedCountries: 0 }).makingMedianPct;
+  const usedDisc = gold.usedGoldDiscountPct?.typical ?? (c.basis ?? { makingMedianPct: null, usedMedianPct: null, researchedCountries: 0 }).usedMedianPct;
   if (newPrem == null && usedDisc == null) return null;
   return {
     gold,
@@ -333,8 +334,8 @@ export function renderShopTable(c: Ctx) {
   const rowsHtml = rows.join("");
   let note = `${t(lang, "est_note")} ${t(lang, "used_note")}`;
   if (b.countryFigure) note += ` ${t(lang, "retail_basis", { n: retail!.sources.length, d: retail!.verifiedAt })}`;
-  if (b.newFromMedian) note += ` ${t(lang, "est_median_making", { p: fmt(lang, GOLD_ESTIMATE_BASIS.makingMedianPct!, 1) })}`;
-  if (b.usedFromMedian) note += ` ${t(lang, "est_median_used", { p: fmt(lang, GOLD_ESTIMATE_BASIS.usedMedianPct!, 1) })}`;
+  if (b.newFromMedian) note += ` ${t(lang, "est_median_making", { p: fmt(lang, (c.basis ?? { makingMedianPct: null, usedMedianPct: null, researchedCountries: 0 }).makingMedianPct!, 1) })}`;
+  if (b.usedFromMedian) note += ` ${t(lang, "est_median_used", { p: fmt(lang, (c.basis ?? { makingMedianPct: null, usedMedianPct: null, researchedCountries: 0 }).usedMedianPct!, 1) })}`;
   if (meltFallback) note += ` † ${t(lang, "est_size_note")}`;
   return `<section class="card"><h2>${t(lang, "shop_title", { a: assetName(lang, asset), cur: country.cur })}</h2><div class="tbl"><table class="ptbl"><thead><tr><th>${t(lang, "karat")}</th><th class="n">${t(lang, "est_retail")} · ${country.cur}</th><th class="n">${t(lang, "used_col")} · ${country.cur}</th></tr></thead><tbody>${rowsHtml}</tbody></table></div><div class="k small">${note}</div></section>`;
 }
@@ -416,7 +417,7 @@ function gramFactor(c: Ctx): { pct: number; kind: "making" | "bar" | "median"; a
   if (gold?.makingPct) return { pct: gold.makingPct.typical, kind: "making", applyVat: true };
   const bar1g = gold?.barPremiumPct?.["1g"];
   if (bar1g != null) return { pct: bar1g, kind: "bar", applyVat: false };
-  if (GOLD_ESTIMATE_BASIS.makingMedianPct != null) return { pct: GOLD_ESTIMATE_BASIS.makingMedianPct, kind: "median", applyVat: true };
+  if ((c.basis ?? { makingMedianPct: null, usedMedianPct: null, researchedCountries: 0 }).makingMedianPct != null) return { pct: (c.basis ?? { makingMedianPct: null, usedMedianPct: null, researchedCountries: 0 }).makingMedianPct, kind: "median", applyVat: true };
   return null;
 }
 
@@ -557,8 +558,8 @@ export function renderBeforeYouBuy(c: Ctx) {
   const k = retail?.defaultKarat ?? 21;
   const pure = g * (k / 24);
   const gold = retail?.gold;
-  const makingPct = gold?.makingPct?.typical ?? GOLD_ESTIMATE_BASIS.makingMedianPct;
-  const usedDisc = gold?.usedGoldDiscountPct?.typical ?? GOLD_ESTIMATE_BASIS.usedMedianPct;
+  const makingPct = gold?.makingPct?.typical ?? (c.basis ?? { makingMedianPct: null, usedMedianPct: null, researchedCountries: 0 }).makingMedianPct;
+  const usedDisc = gold?.usedGoldDiscountPct?.typical ?? (c.basis ?? { makingMedianPct: null, usedMedianPct: null, researchedCountries: 0 }).usedMedianPct;
   const vat = gold?.vatJewelryPct ?? 0;
   const vatOnMaking = gold?.vatJewelryOnMakingOnly === true;
   const lines: string[] = [];
@@ -692,7 +693,7 @@ function marketRows(c: Ctx, list: Asset[]) {
   return list.map((a) => {
     const it = data.items[a.sym];
     const up = (it?.changePct ?? 0) >= 0;
-    const href = assetHref(lang, country, a, pricedCore(data));
+    const href = assetHref(lang, country, a, pricedCore(data), c.gasTier);
     return `<tr><td>${href ? `<a class="as" href="${href}">${iconHtml(a)}${assetName(lang, a)}</a>` : `<span class="as">${iconHtml(a)}${assetName(lang, a)}</span>`}</td><td class="n">${fmt(lang, local(c, a, defaultUnit(a)))} <small class="tu">${unitLabel(lang, defaultUnit(a))}</small></td><td class="n ${cls(it?.changePct)}">${pct(lang, it?.changePct)}</td><td class="n">${spark(it?.spark ?? [], up)}</td></tr>`;
   }).join("");
 }
@@ -717,7 +718,7 @@ export function renderTicker(c: Ctx) {
   const keys = ["GOLD", "SILVER", "PLATINUM", "COPPER", "BRENT", "BTC", "ETH", "SP500"];
   const build = (dup: boolean) => ASSETS.filter((a) => keys.includes(a.sym) && hasPrice(data, a)).map((a) => {
     const it = data.items[a.sym];
-    const href = assetHref(lang, country, a, pricedCore(data));
+    const href = assetHref(lang, country, a, pricedCore(data), c.gasTier);
     const inner = `${assetName(lang, a)} <b class="n">${fmt(lang, it?.price)}</b> <small class="tu">${a.kind === "index" ? t(lang, "u_point") : `USD/${unitLabel(lang, defaultUnit(a))}`}</small> <span class="n ${cls(it?.changePct)}">${pct(lang, it?.changePct)}</span>`;
     // The marquee loop duplicate is aria-hidden, so its links must also
     // leave the tab order — focusable content inside aria-hidden is an
@@ -735,7 +736,7 @@ const homeTile = (c: Ctx, x: Asset, rest: boolean) => {
   // Precious tiles price in the country's default unit, agreeing with the
   // asset page the tile links to; every other kind keeps its catalog unit.
   const du = x.kind === "precious" ? defaultUnitFor(country.code, x) : defaultUnit(x);
-  return `<a class="tile htile${rest ? " hx" : ""}"${rest ? " hidden" : ""} href="${assetHref(lang, country, x, pricedCore(data)) ?? url(lang, country.code)}">${iconHtml(x)}<span class="tn">${assetName(lang, x)}</span><b class="n tp">${fmt(lang, local(c, x, du))}${x.kind === "precious" || x.kind === "crypto" ? "" : ` <small class="tu">${unitLabel(lang, du)}</small>`}</b><span class="n tc ${cls(it?.changePct)}">${pct(lang, it?.changePct)}</span></a>`;
+  return `<a class="tile htile${rest ? " hx" : ""}"${rest ? " hidden" : ""} href="${assetHref(lang, country, x, pricedCore(data), c.gasTier) ?? url(lang, country.code)}">${iconHtml(x)}<span class="tn">${assetName(lang, x)}</span><b class="n tp">${fmt(lang, local(c, x, du))}${x.kind === "precious" || x.kind === "crypto" ? "" : ` <small class="tu">${unitLabel(lang, du)}</small>`}</b><span class="n tc ${cls(it?.changePct)}">${pct(lang, it?.changePct)}</span></a>`;
 };
 
 /** homepage discovery: one tile section per asset kind, first 8 rendered by the
