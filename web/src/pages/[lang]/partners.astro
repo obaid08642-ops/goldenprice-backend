@@ -32,7 +32,7 @@ const partnerParas: string[] = arPt ? [
 const country = COUNTRIES.find((x) => langsFor(x)[0] === lang) ?? COUNTRIES.find((x) => langsFor(x).includes(lang)) ?? COUNTRIES.find((x) => x.code === "US")!;
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/partners/`} alternates={alternates} title={`${p.title} – ${SITE_NAME}`} description={p.intro}>
-  <main class="m" id="page">
+  <main class="m" id="main" tabindex="-1">
     <div class="withrail"><div class="railmain">
     <section class="card prose">
       <h1>{p.title}</h1>

@@ -83,7 +83,7 @@ const devHead = devAr ? "تكامل أسعار لا يكذب على قارئه" 
 const boot = JSON.stringify({ api, kinds: KINDS, catNames, ui, assets: ASSETS.map((a) => ({ sym: a.sym, name: a.name, kind: a.kind })) });
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/developers/`} alternates={alternates} title={`${title} | ${SITE_NAME}`} description={description} jsonld={jsonld}>
-  <main class="m" id="dev" data-boot={boot}>
+  <main class="m" id="main" tabindex="-1" data-boot={boot}>
     <div class="withrail"><div class="railmain">
     <section class="card prose"><h1>{title}</h1>
       <p>{t(lang, "dv_intro")}</p>
@@ -148,7 +148,7 @@ curl -H "x-api-key: YOUR_KEY" ${pubApi}/v1/rates`}</pre>
     <AdSlot name="bottom" lang={lang} />
   </main>
   <script>
-    const root = document.getElementById("dev")!;
+    const root = document.getElementById("main")!;
     const boot = JSON.parse(root.dataset.boot || "{}");
     const ui = boot.ui || {};
     const $ = (id: string) => document.getElementById(id)!;

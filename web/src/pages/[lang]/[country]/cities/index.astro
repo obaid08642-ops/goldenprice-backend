@@ -53,7 +53,7 @@ const ciHead = ciAr ? "لماذا تختلف الأسعار بين مدن الب
 
 ---
 <Base lang={lang} country={country} slug="cities" canonicalHost="world" title={title} description={description} alternates={alternates} jsonld={jsonld}>
-  <main class="m">
+  <main class="m" id="main" tabindex="-1">
     <div class="withrail"><div class="railmain">
     <section class="card prose"><h1>{cstr(lang, "index_title", { country: name })}</h1><p>{description}</p></section>
     <AdSlot name="mid" lang={lang} />

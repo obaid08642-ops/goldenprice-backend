@@ -157,7 +157,7 @@ const toolsHeading = lang === "ar" ? "أدواتنا الأصلية وصفحات
 const ui = { ok: t(lang, legal === "contact" ? "contact_ok" : "dev_key"), err: t(lang, legal === "contact" ? "contact_err" : "dev_err") };
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/${legal}/`} alternates={alternates} title={`${title} – ${SITE_NAME}`} description={paras[0] ?? title}>
-  <main class="m" id="page" data-api={api} data-ui={JSON.stringify(ui)}>
+  <main class="m" id="main" tabindex="-1" data-api={api} data-ui={JSON.stringify(ui)}>
     <div class="withrail"><div class="railmain">
     <section class="card prose"><h1>{title}</h1>{paras.map((p) => <p>{p}</p>)}{editorial.map((s) => (<><h2>{s.h}</h2><p>{s.p}</p></>))}</section>
     {ed5Paras.length > 0 && (
@@ -234,7 +234,7 @@ const ui = { ok: t(lang, legal === "contact" ? "contact_ok" : "dev_key"), err: t
   </main>
   <script>
     // contact + API-key forms post to the backend; the honeypot field stays empty for people
-    const page = document.getElementById("page")!;
+    const page = document.getElementById("main")!;
     const api = page.dataset.api!, ui = JSON.parse(page.dataset.ui || "{}");
     for (const [id, path] of [["contact-form", "/api/contact"]] as const) {
       const f = document.getElementById(id) as HTMLFormElement | null;

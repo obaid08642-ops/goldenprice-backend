@@ -78,7 +78,7 @@ const jsonld = [
 ];
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/currencies/`} alternates={alternates} title={title} description={description} jsonld={jsonld}>
-  <main class="m" id="page" data-api={api} data-cur={local} data-bcp={bcpOf(lang)}>
+  <main class="m" id="main" tabindex="-1" data-api={api} data-cur={local} data-bcp={bcpOf(lang)}>
     <div class="pairintro">
     <section class="card prose">
       <h1>{t(lang, "rates_title", { cur: "USD" })}</h1>
@@ -121,7 +121,7 @@ const jsonld = [
     <AdSlot name="bottom" lang={lang} />
   </main>
   <script>
-    const page = document.getElementById("page")!;
+    const page = document.getElementById("main")!;
     const api = page.dataset.api!;
     const cur = page.dataset.cur!;
     const loc = `${page.dataset.bcp}-u-nu-latn`;

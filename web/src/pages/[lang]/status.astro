@@ -40,7 +40,7 @@ const stHead = stAr ? "كيف تقرأ حداثة البيانات دون أن �
 
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/status/`} alternates={alternates} title={`${s.title} – ${SITE_NAME}`} description={s.intro}>
-  <main class="m" id="page" data-api={api} data-ui={JSON.stringify(ui)}>
+  <main class="m" id="main" tabindex="-1" data-api={api} data-ui={JSON.stringify(ui)}>
     <div class="withrail"><div class="railmain">
     <section class="card prose">
       <h1>{s.title}</h1>
@@ -61,7 +61,7 @@ const stHead = stAr ? "كيف تقرأ حداثة البيانات دون أن �
     <AdSlot name="bottom" lang={lang} />
   </main>
   <script>
-    const page = document.getElementById("page")!;
+    const page = document.getElementById("main")!;
     const api = page.dataset.api!;
     const ui = JSON.parse(page.dataset.ui || "{}");
     const body = document.getElementById("st-body")!;

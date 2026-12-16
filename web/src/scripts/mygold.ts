@@ -16,7 +16,7 @@ interface Boot {
   metalNames: Record<string, string>;
 }
 
-const bootEl = document.getElementById("mg-page");
+const bootEl = document.getElementById("main");
 if (bootEl) {
   const boot = JSON.parse(bootEl.dataset.boot || "{}") as Boot;
   const lang = boot.lang as any;
