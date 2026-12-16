@@ -8,6 +8,39 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 /*.html
-  Cache-Control: public, max-age=300
+  Cache-Control: public, max-age=0, s-maxage=120, stale-while-revalidate=600
+# PageSpeed 2026-12-16: directory URLs (/ar/eg/gold/) never matched /*.html,
+# so HTML shipped max-age=0 with no shared-cache lifetime and cf-cache-status
+# DYNAMIC on every request (field TTFB p75 1.0 s). Browsers still revalidate
+# (max-age=0); the edge may serve 120 s + stale-while-revalidate. Prices are
+# live-polled from the API, so baked HTML age does not stale displayed prices.
+# Edge caching also needs the zone Cache Rule (HTML eligible for cache);
+# s-maxage here is the origin contract that rule respects.
+/*/
+  Cache-Control: public, max-age=0, s-maxage=120, stale-while-revalidate=600
+/
+  Cache-Control: public, max-age=0, s-maxage=120, stale-while-revalidate=600
+/icons3d/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/icons-vec/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/favicon.svg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/favicon.ico
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/favicon-32.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/apple-touch-icon.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/og.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/logo.svg
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/manifest.webmanifest
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/robots.txt
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/sw.js
+  Cache-Control: no-cache
 /boot/*
   Cache-Control: public, max-age=3600

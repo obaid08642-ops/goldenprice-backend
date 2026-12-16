@@ -20,7 +20,7 @@ export const iconFor = (a: { slug: string; kind: string }) => {
 // (nav rows); otherwise page CSS sizes it like it sized the <img> before.
 export const iconTag = (a: { slug: string; kind: string }, px?: number) => {
   const own3d = have.get(a.slug);
-  if (own3d) return `<img src="/icons3d/${own3d}" alt=""${px ? ` width="${px}" height="${px}"` : ""} loading="lazy" decoding="async">`;
+  if (own3d) return `<img src="/icons3d/${own3d}" alt="" width="${px ?? 42}" height="${px ?? 42}" loading="lazy" decoding="async">`;
   const cell = ICON_SPRITE[a.slug];
   if (cell) {
     const [kind, idx, n] = cell;
@@ -31,6 +31,6 @@ export const iconTag = (a: { slug: string; kind: string }, px?: number) => {
     // per kind (.ics.k-<kind>), instead of a full inline style per span.
     return `<span class="ics k-${kind}" aria-hidden="true" style="${size}--bp:${pos.toFixed(2)}%"></span>`;
   }
-  return `<img src="${iconFor(a)}" alt=""${px ? ` width="${px}" height="${px}"` : ""} loading="lazy" decoding="async">`;
+  return `<img src="${iconFor(a)}" alt="" width="${px ?? 42}" height="${px ?? 42}" loading="lazy" decoding="async">`;
 };
 export const iconHtml = (a: { slug: string; kind: string }) => `<i class="ic3" data-k="${a.kind}">${iconTag(a)}</i>`;

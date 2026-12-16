@@ -815,3 +815,18 @@ th.n,td.n{width:1%}
 .withrail{grid-template-columns:minmax(0,1200px)}
 .withrail:has(>.adrail .adslot:not([data-ad-empty="1"]),>.adrail .adslot[data-ad-filled="1"]){grid-template-columns:minmax(0,1100px) 670px;gap:24px}
 }
+
+/* PageSpeed/a11y audit 2026-12-16: tap targets >=44px (WCAG 2.5.8 AA is
+   24px, Lighthouse/Apple guidance 44-48px) and contrast fixes. Visual
+   size of glyphs unchanged; only hit area / state colours grow. */
+.ic{width:44px;height:44px}
+.wl-star{width:44px;height:44px}
+.chart-expand{width:44px;height:44px}
+.dd-i{min-height:44px}
+.faq summary{min-height:44px;display:flex;align-items:center}
+.ft-soc a{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+footer a{display:inline-block;padding-block:6px}
+.al-bell.on{background:#0369a1;border-color:#0369a1;color:#fff}
+.pwa .pw-ic:hover{color:#d0f010}
+input,select,textarea{border-color:color-mix(in srgb,var(--mut) 55%,var(--line))}
+.pwa .pw-ic{min-width:44px;min-height:44px}
