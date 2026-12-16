@@ -47,8 +47,8 @@ const cmpOneParas: string[] = [
       <p>{tx.verdict}</p>
       <h2>{ui.glance}</h2>
       <div class="cmp-tblwrap"><table class="cmp-tbl">
-        <thead><tr><th>{ui.factor}</th><th>{ui.radar}</th><th>{c.name}</th></tr></thead>
-        <tbody>{tx.rows.map(([f, r, o]) => <tr><th>{f}</th><td>{r}</td><td>{o}</td></tr>)}</tbody>
+        <thead><tr><th scope="col">{ui.factor}</th><th scope="col">{ui.radar}</th><th scope="col">{c.name}</th></tr></thead>
+        <tbody>{tx.rows.map(([f, r, o]) => <tr><th scope="row">{f}</th><td>{r}</td><td>{o}</td></tr>)}</tbody>
       </table></div>
       <div class="cmp-pc">
         <div><h3>{ui.radar} — {ui.pros}</h3><ul>{tx.radarPros.map((x) => <li>{x}</li>)}</ul>

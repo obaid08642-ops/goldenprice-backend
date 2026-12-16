@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import AdSlot from "../../components/AdSlot.astro";
 import "../../i18n/load";
-import { LANG_CODES, type Lang } from "../../data/languages";
+import { ALL_LANGS, LANG_CODES, type Lang } from "../../data/languages";
 import { COUNTRIES, langsFor } from "../../data/countries";
 import { ASSETS } from "../../data/assets";
 import { assetName } from "../../lib/render";
@@ -13,7 +13,7 @@ import { SITE_NAME } from "../../lib/paths";
 import FC from "../../data/forecasts.json";
 export function getStaticPaths() { return LANG_CODES.map((lang) => ({ params: { lang }, props: { lang } })); }
 const { lang } = Astro.props as { lang: Lang };
-const alternates = [...LANG_CODES.map((l) => ({ hreflang: l, href: `/${l}/news/` })), { hreflang: "x-default", href: `/en/news/` }];
+const alternates = [...ALL_LANGS.map((l) => ({ hreflang: l.code, href: `/${l.code}/news/` })), { hreflang: "x-default", href: `/en/news/` }];
 const country = COUNTRIES.find((c) => langsFor(c)[0] === lang) ?? COUNTRIES.find((c) => langsFor(c).includes(lang)) ?? COUNTRIES.find((c) => c.code === "US")!;
 const data = await getData();
 const HEADLINE = ["GOLD", "SILVER", "PLAT", "COPPER", "BRENT", "WTI", "BTC", "ETH"];

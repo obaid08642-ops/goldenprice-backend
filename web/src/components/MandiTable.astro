@@ -27,7 +27,7 @@ const inr = (v: number) => `₹${v.toLocaleString("en-IN")}`;
     <h2>{t.h}</h2>
     <p class="k">{t.sub}</p>
     <div class="tbl"><table>
-      <thead><tr><th>{t.commodity}</th><th class="n">{t.median}</th><th class="n">{t.range}</th><th class="n">{t.perKg}</th></tr></thead>
+      <thead><tr><th scope="col">{t.commodity}</th><th class="n" scope="col">{t.median}</th><th class="n" scope="col">{t.range}</th><th class="n" scope="col">{t.perKg}</th></tr></thead>
       <tbody>
         {x.rows.map((r) => (
           <tr id={`mandi-${r.id}`}>

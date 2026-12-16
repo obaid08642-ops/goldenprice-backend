@@ -3,7 +3,7 @@ import Base from "../../../layouts/Base.astro";
 import AdSlot from "../../../components/AdSlot.astro";
 import "../../../i18n/load";
 import { COUNTRIES } from "../../../data/countries";
-import { LANG_CODES } from "../../../data/languages";
+import { ALL_LANGS, LANG_CODES } from "../../../data/languages";
 import { getData } from "../../../lib/api";
 import { t } from "../../../i18n/ui";
 import { assetName, renderMarketsAll, defaultUnit } from "../../../lib/render";
@@ -33,7 +33,7 @@ if (lang === "en" || pAr) {
 const pHead = pAr ? "أسواق الذيل الطويل: كيف تقرأ أصلًا قليل الشهرة؟" : "Long-tail markets: how to read a little-known asset";
 
 ---
-<Base lang={lang} country={country} slug="" path={`/${lang}/p/`} tail={true} tailSlug="" title={t(lang, "tail_list_title")} description={t(lang, "tail_list_desc")}>
+<Base lang={lang} country={country} slug="" path={`/${lang}/p/`} tail={true} tailSlug="" title={t(lang, "tail_list_title")} description={t(lang, "tail_list_desc")} alternates={[...ALL_LANGS.map((l) => ({ hreflang: l.code, href: `/${l.code}/p/` })), { hreflang: "x-default", href: "/en/p/" }]}>
   <main class="m" id="main" tabindex="-1"><h1>{t(lang, "tail_list_title")}</h1><div class="stack" set:html={renderMarketsAll(c as any, true)} />
     <AdSlot name="wide" lang={lang} />
     {pParas.length > 0 && (

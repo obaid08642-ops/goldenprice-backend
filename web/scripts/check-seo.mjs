@@ -59,5 +59,45 @@ if (!fs.readdirSync("public").some((f) => /^[0-9a-f]{32}\.txt$/.test(f))) fail("
 const headers = read("public/_headers");
 for (const h of ["X-Content-Type-Options", "Cache-Control"]) if (!headers.includes(h)) fail(`_headers missing ${h}`);
 
+
+// PageSpeed final pass 2026-12-17 guards (meta cap, hreflang reciprocity,
+// table scope, source-map decision). Each fails the build on regression.
+if (!base.includes("const metaDesc =")) fail("Base.astro missing 160-char meta description cap");
+if (!base.includes('name="description" content={metaDesc}')) fail("meta description not using capped metaDesc");
+if (!base.includes('property="og:description" content={metaDesc}')) fail("og:description not using capped metaDesc");
+// Hub pages generated per build-set language exist across BOTH hosts, so
+// their hreflang cluster must list ALL_LANGS; LANG_CODES (build set only)
+// breaks reciprocity between the two hosts.
+for (const f of ["src/pages/[lang]/currencies.astro", "src/pages/[lang]/developers.astro", "src/pages/[lang]/forecast/gold.astro", "src/pages/[lang]/my-gold.astro", "src/pages/[lang]/news.astro", "src/pages/[lang]/p/index.astro"]) {
+  const src = read(f);
+  if (!src.includes("ALL_LANGS.map")) fail(`${f} hreflang alternates must use ALL_LANGS (reciprocity across hosts)`);
+  if (/alternates = \[\.\.\.LANG_CODES\.map/.test(src)) fail(`${f} hreflang alternates regressed to LANG_CODES`);
+}
+// City pages: full cluster incl. en, absolute on the world host, x-default.
+for (const f of ["src/pages/[lang]/[country]/cities/index.astro", "src/pages/[lang]/[country]/cities/[city].astro"]) {
+  const src = read(f);
+  if (!src.includes("HOST_BASE.world + url(")) fail(`${f} city alternates must be absolute world-host URLs`);
+  if (!src.includes('"x-default"')) fail(`${f} city alternates missing x-default`);
+  if (src.includes('hostOf(l) === "world"')) fail(`${f} city alternates regressed to world-languages-only (breaks en self-reference)`);
+}
+// Root/404/manifest descriptions are static strings: cap them at 160 chars.
+for (const f of ["src/pages/index.astro", "src/pages/404.astro"]) {
+  for (const m of read(f).matchAll(/name="description" content="([^"]*)"|property="og:description" content="([^"]*)"/g))
+    if ((m[1] ?? m[2]).length > 160) fail(`${f} static description exceeds 160 chars`);
+}
+try {
+  const man = JSON.parse(read("public/manifest.webmanifest"));
+  if ((man.description ?? "").length > 160) fail("manifest description exceeds 160 chars");
+  if (man.background_color !== man.theme_color) fail("manifest background_color must match theme_color");
+} catch { fail("manifest.webmanifest is not valid JSON"); }
+// No public source maps (20,000-file cap + source exposure); the
+// valid-source-maps diagnostic failure is accepted deliberately.
+if (!read("astro.config.mjs").includes("sourcemap: false")) fail("astro.config.mjs must keep sourcemap: false explicit");
+// Every table header cell carries scope (col/row) — td-has-header audit.
+const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`]);
+for (const f of walk("src").filter((f) => /\.(astro|ts)$/.test(f)))
+  for (const m of read(f).matchAll(/<th(?=[\s>])[^>]*>/g))
+    if (!/\bscope=/.test(m[0])) fail(`${f} table header without scope: ${m[0].slice(0, 60)}`);
+
 console.log(bad ? `check-seo: ${bad} problem(s)` : "check-seo: OK");
 process.exit(bad ? 1 : 0);
