@@ -5,7 +5,7 @@ import { COUNTRIES, langsFor } from "../data/countries";
 import { registerDict, t, assetLabel } from "../i18n/ui";
 import { countryName, fmt, pct } from "../lib/format";
 import { renderBars, renderCurrencies, renderHero, renderHomeCatRest, renderMarkets, renderMarketsAll, renderRates, renderLocalGram, renderBeforeYouBuy, renderSide, renderStats, renderTicker, renderUsed, renderWatchlist, renderWeights, local, type Ctx, renderBrief } from "../lib/render";
-import { assetHref } from "../lib/paths";
+import { assetHref } from "../lib/paths-core";
 import { calcMaking, defaultMakingPerGram, karatGramPrice, makingBoundsPerGram } from "../lib/making-calc";
 import { track, trackOnce } from "./analytics";
 // The chart renderer (./chart — Lightweight Charts, ~190 KB of this page's
@@ -34,7 +34,7 @@ if (page) {
   let data: Data | null = null;
   let updatedAt = 0;
   const $ = (id: string) => document.getElementById(id);
-  const ctx = (): Ctx => ({ lang: boot.lang, country, asset, unit, data: data!, retail: boot.retail, fuel: boot.fuel ?? null, gp: boot.gp ?? null, heroHref: boot.heroHref });
+  const ctx = (): Ctx => ({ lang: boot.lang, country, asset, unit, data: data!, retail: boot.retail, fuel: boot.fuel ?? null, gp: boot.gp ?? null, heroHref: boot.heroHref, basis: boot.basis ?? null, gasTier: boot.gasTier ?? [] });
   const num = (id: string) => parseFloat(($(id) as HTMLInputElement)?.value || "0") || 0;
 
   // ---- geo suggestion (never a forced redirect, so search engines and users keep the page they asked for) ----
@@ -84,7 +84,7 @@ if (page) {
         if (cur?.tail) targetHref = `/${target.lang}/p/${cur.slug}/`;
         else if (cur && (cur.slug === "gold" || !tc?.lite || ["silver", "platinum", "palladium"].includes(cur.slug))) targetHref += `${cur.slug}/`;
       }
-      $("geo-yes")!.onclick = () => { localStorage.setItem("pref", JSON.stringify({ path: targetHref })); location.href = targetHref; };
+      $("geo-yes")!.onclick = () => { localStorage.setItem("pref", JSON.stringify({ path: targetHref })); try { document.cookie = "pref=" + encodeURIComponent(targetHref) + "; Path=/; Max-Age=31536000; SameSite=Lax; Secure"; } catch {} location.href = targetHref; };
       $("geo-no")!.onclick = () => { localStorage.setItem("geo-dismissed", "1"); $("geo")!.classList.remove("show"); };
     } catch { /* not on Cloudflare (local dev): no suggestion */ }
   })();
@@ -93,12 +93,14 @@ if (page) {
     // Dictionaries ride in the /boot/<lang>.json payload (field `dict`);
     // the separate /i18n-data/<lang>.json files were retired to free
     // dist file-count headroom (20,000-file Pages cap, 2026-12-10).
-    for (const l of new Set(["en", boot.lang])) {
+    // Parallel, and the page language reuses loadStatic()'s single fetch
+    // (it was downloaded + parsed twice: once here, once at idle).
+    await Promise.all([...new Set(["en", boot.lang])].map(async (l) => {
       try {
-        const j = await fetch(`/boot/${l}.json`).then((r) => r.json());
+        const j = l === boot.lang ? await loadStatic() : await fetch(`/boot/${l}.json`).then((r) => r.json());
         if (j?.dict?.ui) registerDict(l, j.dict);
       } catch { /* keep server-rendered text */ }
-    }
+    }));
   }
 
   function paint() {
@@ -1016,7 +1018,7 @@ if (page) {
     const tc = COUNTRIES.find((x) => x.code === tCode);
     const asset = a ? ASSETS.find((x) => x.slug === a.slug) : undefined;
     const priced = st.assets.filter((x: any) => !x.tail).map((x: any) => x.slug);
-    location.href = (asset && tc ? assetHref(tLang, tc, asset, priced) : null) ?? `/${tLang}/${tCode.toLowerCase()}/`;
+    location.href = (asset && tc ? assetHref(tLang, tc, asset, priced, boot.gasTier ?? []) : null) ?? `/${tLang}/${tCode.toLowerCase()}/`;
   });
 
   // ---- geo suggestion lives at the top of init (see the hoisted block after

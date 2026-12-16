@@ -135,8 +135,16 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
         s.src = "https://www.googletagmanager.com/gtag/js?id=G-VHDQWFSFRM";
         document.head.appendChild(s);
       }
-      if (document.readyState === "complete") load();
-      else { window.addEventListener("load", load, { once: true }); setTimeout(load, 3000); }
+      // Agent4 2026-12-16: load in an idle slice after window load so
+      // gtag's long task cannot land inside the first INP window;
+      // 5 s idle timeout + 8 s hard cap keep measurement bounded.
+      function idle() {
+        if ("requestIdleCallback" in window) requestIdleCallback(load, { timeout: 5000 });
+        else setTimeout(load, 1200);
+      }
+      if (document.readyState === "complete") idle();
+      else window.addEventListener("load", idle, { once: true });
+      setTimeout(load, 8000);
     })();
   </script>
   {/* Google AdSense loader (owner account). Manual ad units only — placements are
@@ -262,11 +270,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       <div class="dd-p" aria-label={t(lang, "country")} hidden>
         <div class="dd-s"><input class="dd-si" type="search" placeholder={t(lang, "search_country")} aria-label={t(lang, "search_country")} autocomplete="off" /></div>
         {countryOpts.map((o) => (
-          <a class="dd-i" aria-current={o.code === country.code ? "true" : undefined} href={o.href} data-pref={o.href} data-search={`${o.name} ${o.full} ${o.code} ${o.cur} ${o.curName}`}>
-            <span class="dd-fl" aria-hidden="true">{flagOf(o.code)}</span>
-            <span class="dd-tx"><span class="dd-nm">{o.name}</span><span class="dd-cu">{o.curName} · {o.cur}</span></span>
-            {o.code === country.code && <span class="dd-ck" aria-hidden="true">✓</span>}
-          </a>
+          <a class="dd-i" aria-current={o.code === country.code ? "true" : undefined} href={o.href} data-pref={o.href} data-search={`${o.name} ${o.full} ${o.code} ${o.cur} ${o.curName}`}><span class="dd-fl" aria-hidden="true">{flagOf(o.code)}</span><span class="dd-tx">{o.name}<small>{o.curName} · {o.cur}</small></span>{o.code === country.code && <span class="dd-ck" aria-hidden="true">✓</span>}</a>
         ))}
       </div>
     </div>
@@ -277,10 +281,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       </button>
       <div class="dd-p" aria-label={t(lang, "language")} hidden>
         {langOpts.map((l) => (
-          <a class="dd-i" aria-current={l.code === lang ? "true" : undefined} href={l.href} data-pref={l.href}>
-            <span class="dd-tx"><span class="dd-nm">{l.native}</span></span>
-            {l.code === lang && <span class="dd-ck" aria-hidden="true">✓</span>}
-          </a>
+          <a class="dd-i" aria-current={l.code === lang ? "true" : undefined} href={l.href} data-pref={l.href}><span class="dd-tx">{l.native}</span>{l.code === lang && <span class="dd-ck" aria-hidden="true">✓</span>}</a>
         ))}
       </div>
     </div>
@@ -487,8 +488,12 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       document.addEventListener("click", (e) => { if (!dd.contains(e.target as Node)) setOpen(false); });
       panel.addEventListener("click", (e) => {
         const a = (e.target as HTMLElement).closest<HTMLElement>(".dd-i");
-        if (a?.dataset.pref?.startsWith("/")) { try { localStorage.setItem("pref", JSON.stringify({ path: a.dataset.pref })); } catch {} }
+        if (a?.dataset.pref?.startsWith("/")) { try { localStorage.setItem("pref", JSON.stringify({ path: a.dataset.pref })); document.cookie = "pref=" + encodeURIComponent(a.dataset.pref) + "; Path=/; Max-Age=31536000; SameSite=Lax; Secure"; } catch {} }
       });
+      // PageSpeed agent3 2026-12-16: mirror an existing localStorage pref
+      // into a cookie (path only, no identifiers) one publish BEFORE any
+      // root redirect Function, so explicit choice stays visible server-side.
+      try { const p = JSON.parse(localStorage.getItem("pref") || "null"); if (p && /^\/[a-z-]+\/[a-z]{2}\//.test(p.path || "") && decodeURIComponent(/(?:^|;\s*)pref=([^;]*)/.exec(document.cookie)?.[1] || "") !== p.path) document.cookie = "pref=" + encodeURIComponent(p.path) + "; Path=/; Max-Age=31536000; SameSite=Lax; Secure"; } catch {}
       search?.addEventListener("input", () => {
         const q = norm(search.value.trim());
         for (const i of items) i.classList.toggle("dd-hide", !!q && !norm(i.dataset.search ?? "").includes(q));
