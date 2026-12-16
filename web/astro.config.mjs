@@ -9,5 +9,5 @@ export default defineConfig({
   output: "static",
   trailingSlash: "always",
   build: { inlineStylesheets: "auto" },
-  vite: { define: { __BUILD_SET__: JSON.stringify(process.env.BUILD_SET === "world" ? "world" : "main") }, server: { fs: { allow: [".."] } } }, // the asset catalog lives one level up (../catalog.js)
+  vite: { build: { sourcemap: false }, define: { __BUILD_SET__: JSON.stringify(process.env.BUILD_SET === "world" ? "world" : "main") }, server: { fs: { allow: [".."] } } }, // the asset catalog lives one level up (../catalog.js)
 });

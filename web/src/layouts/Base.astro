@@ -29,7 +29,7 @@ const { lang, country, slug, title, description, alternates = [], canonicalHost,
 const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
 // Alternates point at each language's canonical host (the catalogue spans the
 // main and world subdomains); on the main build this equals site + href.
-const altHref = (href: string) => { const seg = href.split("/")[1] as Lang; return ALL_LANGS.some((x) => x.code === seg) ? absLangUrl(seg, href) : site + href; };
+const altHref = (href: string) => { if (/^https?:\/\//.test(href)) return href; const seg = href.split("/")[1] as Lang; return ALL_LANGS.some((x) => x.code === seg) ? absLangUrl(seg, href) : site + href; };
 const path = pathProp ?? url(lang, country.code, slug);
 // The document language is the page's own self-referencing hreflang locale
 // when the page carries region-qualified alternates (e.g. "en-EG" on
@@ -39,7 +39,7 @@ const path = pathProp ?? url(lang, country.code, slug);
 // alternates are language-only too, so the two stay consistent there as
 // well. (Phase-0 gap 1.12: the mismatch class behind the 41 SEOnaut
 // ERROR_HREFLANG_MISMATCHING_LANG alerts.)
-const selfAlt = alternates.find((a) => a.href === path && a.hreflang !== "x-default");
+const selfAlt = alternates.find((a) => (a.href === path || a.href.endsWith(path)) && a.hreflang !== "x-default");
 const htmlLang = selfAlt ? selfAlt.hreflang : bcpOf(lang);
 // The canonical lives on the language's canonical host (the catalogue spans
 // radarprice.org + world.radarprice.org), not on whichever host served the
@@ -48,6 +48,13 @@ const htmlLang = selfAlt ? selfAlt.hreflang : bcpOf(lang);
 // the hreflang cluster altHref() emits below. World-only page families
 // (cities) pass canonicalHost="world" to override their language's host.
 const canonical = canonicalHost ? HOST_BASE[canonicalHost] + path : absLangUrl(lang, path);
+// PageSpeed/SEO 2026-12-17: meta + og descriptions capped at 160 chars
+// (audit measured 217-355 on country/asset pages; search results truncate
+// there anyway). Word-boundary cut with ellipsis; scripts without spaces
+// (zh/ja/th) hard-cut by code point. The full description still ships in
+// JSON-LD and page body — only the meta surface is capped, centrally, so
+// no template can regress it.
+const metaDesc = (() => { const d = description.trim(); const chars = Array.from(d); if (chars.length <= 160) return d; const cut = chars.slice(0, 159).join(""); const sp = cut.lastIndexOf(" "); return (sp >= 100 ? cut.slice(0, sp) : cut).replace(/[\s,;:·—.!?؟-]+$/, "") + "…"; })();
 const bySlug = (s: string) => ASSETS.find((a) => a.slug === s)!;
 const data = await getData();
 const priced = (a: (typeof ASSETS)[number]) => data.items[a.sym]?.price != null;
@@ -103,11 +110,11 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <title>{title}</title>
-  <meta name="description" content={description} />
+  <meta name="description" content={metaDesc} />
   <link rel="canonical" href={canonical} />
   <meta name="robots" content={noindex ? "noindex,follow,max-image-preview:large" : "max-image-preview:large"} />
   {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={altHref(a.href)} />)}
-  <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:type" content="website" /><meta property="og:url" content={canonical} /><meta property="og:site_name" content={SITE_NAME} />
+  <meta property="og:title" content={title} /><meta property="og:description" content={metaDesc} /><meta property="og:type" content="website" /><meta property="og:url" content={canonical} /><meta property="og:site_name" content={SITE_NAME} />
   <meta property="og:image" content={ogImage ?? site + "/og.png"} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content={ogImage ?? site + "/og.png"} />
   <meta name="theme-color" content="#141d33" />
   {/* Google Analytics 4 (owner property, measurement ID G-VHDQWFSFRM) with Consent

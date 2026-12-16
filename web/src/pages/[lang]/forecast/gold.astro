@@ -2,7 +2,7 @@
 import Base from "../../../layouts/Base.astro";
 import AdSlot from "../../../components/AdSlot.astro";
 import "../../../i18n/load";
-import { LANG_CODES, type Lang } from "../../../data/languages";
+import { ALL_LANGS, LANG_CODES, type Lang } from "../../../data/languages";
 import { COUNTRIES, langsFor } from "../../../data/countries";
 import { contentOf, t } from "../../../i18n/ui";
 import { fmt, pct } from "../../../lib/format";
@@ -13,7 +13,7 @@ import { isDenied, kw2Enabled } from "../../../data/kw2";
 import forecastPhrases from "../../../data/kw2/forecast-phrases.json";
 export function getStaticPaths() { return LANG_CODES.map((lang) => ({ params: { lang }, props: { lang } })); }
 const { lang } = Astro.props as { lang: Lang };
-const alternates = [...LANG_CODES.map((l) => ({ hreflang: l, href: `/${l}/forecast/gold/` })), { hreflang: "x-default", href: `/en/forecast/gold/` }];
+const alternates = [...ALL_LANGS.map((l) => ({ hreflang: l.code, href: `/${l.code}/forecast/gold/` })), { hreflang: "x-default", href: `/en/forecast/gold/` }];
 const country = COUNTRIES.find((c) => langsFor(c)[0] === lang) ?? COUNTRIES.find((c) => langsFor(c).includes(lang)) ?? COUNTRIES.find((c) => c.code === "US")!;
 const data = await getData();
 const gold = data.items?.GOLD;
@@ -105,7 +105,7 @@ const jsonld = [
     </section>
 
     <section class="card"><h2>{t(lang, "fc_table")}</h2><div class="tbl"><table class="twide">
-      <thead><tr><th>{t(lang, "fc_bank")}</th><th class="n">{t(lang, "fc_target")}</th><th>{t(lang, "fc_horizon")}</th><th class="n">{t(lang, "fc_published")}</th><th class="n">{t(lang, "fc_implied")}</th><th>{t(lang, "fc_source")}</th></tr></thead>
+      <thead><tr><th scope="col">{t(lang, "fc_bank")}</th><th class="n" scope="col">{t(lang, "fc_target")}</th><th scope="col">{t(lang, "fc_horizon")}</th><th class="n" scope="col">{t(lang, "fc_published")}</th><th class="n" scope="col">{t(lang, "fc_implied")}</th><th scope="col">{t(lang, "fc_source")}</th></tr></thead>
       <tbody>{entries.map((e) => { const im = implied(e.targetUSD); return (
         <tr><td><b>{e.bank}</b></td><td class="n">{usd(e.targetUSD)}</td><td>{t(lang, "fc_h_" + e.horizonKey)}</td><td class="n">{e.published}</td>
         <td class={"n " + (im != null && im >= 0 ? "up" : "dn")}>{im != null ? pct(lang, Math.round(im * 10) / 10) : "—"}</td>

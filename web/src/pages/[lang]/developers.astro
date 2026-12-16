@@ -3,7 +3,7 @@ import Base from "../../layouts/Base.astro";
 import AdSlot from "../../components/AdSlot.astro";
 import "../../i18n/load";
 import { COUNTRIES, langsFor } from "../../data/countries";
-import { LANG_CODES, type Lang } from "../../data/languages";
+import { ALL_LANGS, LANG_CODES, type Lang } from "../../data/languages";
 import { ASSETS, KINDS } from "../../data/assets";
 import { assetName } from "../../lib/render";
 import { t } from "../../i18n/ui";
@@ -14,7 +14,7 @@ import { WIDGET } from "../../data/widget";
 import { STATUS } from "../../data/status";
 export function getStaticPaths() { return LANG_CODES.map((lang) => ({ params: { lang }, props: { lang } })); }
 const { lang } = Astro.props as { lang: Lang };
-const alternates = [...LANG_CODES.map((l) => ({ hreflang: l, href: `/${l}/developers/` })), { hreflang: "x-default", href: `/en/developers/` }];
+const alternates = [...ALL_LANGS.map((l) => ({ hreflang: l.code, href: `/${l.code}/developers/` })), { hreflang: "x-default", href: `/en/developers/` }];
 const country = COUNTRIES.find((c) => langsFor(c)[0] === lang) ?? COUNTRIES.find((c) => langsFor(c).includes(lang)) ?? COUNTRIES.find((c) => c.code === "US")!;
 const api = (import.meta.env.PUBLIC_API_URL as string) || "https://api.radarprice.org";
 // Printed API base for customers: /v1 is proxied through the site domain
@@ -90,7 +90,7 @@ const boot = JSON.stringify({ api, kinds: KINDS, catNames, ui, assets: ASSETS.ma
       <p>{t(lang, "dv_baseurl")}: <code>{pubApi}</code> · {t(lang, "dv_spec")}: <a href="/openapi.json"><code>/openapi.json</code></a></p></section>
     <AdSlot name="mid" lang={lang} />
 
-    <section class="card"><h2>{t(lang, "dv_plans")}</h2><div class="tbl"><table class="twide"><thead><tr><th>{t(lang, "dv_plan")}</th><th class="n">{t(lang, "dv_price")}</th><th class="n">{t(lang, "dv_reqmo")}</th><th class="n">{t(lang, "dv_cred_day")}</th><th class="n">{t(lang, "dv_permin")}</th><th class="n">{t(lang, "dv_bandwidth")}</th><th>{t(lang, "dv_assets_col")}</th></tr></thead><tbody>
+    <section class="card"><h2>{t(lang, "dv_plans")}</h2><div class="tbl"><table class="twide"><thead><tr><th scope="col">{t(lang, "dv_plan")}</th><th class="n" scope="col">{t(lang, "dv_price")}</th><th class="n" scope="col">{t(lang, "dv_reqmo")}</th><th class="n" scope="col">{t(lang, "dv_cred_day")}</th><th class="n" scope="col">{t(lang, "dv_permin")}</th><th class="n" scope="col">{t(lang, "dv_bandwidth")}</th><th scope="col">{t(lang, "dv_assets_col")}</th></tr></thead><tbody>
       {Object.entries(PLANS).map(([k, p]: [string, any]) => <tr><td><b>{p.name}</b></td><td class="n">{p.price ? `$${p.price}/mo` : t(lang, "dv_free_word")}</td><td class="n">{fmt(lang, p.monthly || 0, 0)}</td><td class="n">{fmt(lang, p.daily || 0, 0)}</td><td class="n">{p.perMin}</td><td class="n">{p.bandwidthMB >= 1024 ? `${p.bandwidthMB / 1024} GB` : `${p.bandwidthMB} MB`}</td><td>{k === "starter" ? t(lang, "dv_scope_starter") : k === "local" ? t(lang, "dv_scope_local") : t(lang, "dv_scope_all")}</td></tr>)}
     </tbody></table></div><div class="k small">{t(lang, "dv_plans_note")} <a href={`/${lang}/contact/`}>{t(lang, "dv_contact_us")}</a>.</div></section>
 
@@ -114,7 +114,7 @@ const boot = JSON.stringify({ api, kinds: KINDS, catNames, ui, assets: ASSETS.ma
       <pre>{`curl -H "x-api-key: YOUR_KEY" ${pubApi}/v1/overview
 curl -H "x-api-key: YOUR_KEY" "${pubApi}/v1/chart/GOLD?days=365"
 curl -H "x-api-key: YOUR_KEY" ${pubApi}/v1/rates`}</pre>
-      <div class="tbl"><table><thead><tr><th>{t(lang, "dv_endpoint")}</th><th>{t(lang, "dv_returns")}</th></tr></thead><tbody>
+      <div class="tbl"><table><thead><tr><th scope="col">{t(lang, "dv_endpoint")}</th><th scope="col">{t(lang, "dv_returns")}</th></tr></thead><tbody>
         <tr><td><code>/v1/overview</code></td><td>{t(lang, "dv_ep_overview")}</td></tr>
         <tr><td><code>/v1/chart/SYMBOL?days=365&amp;points=400</code></td><td>{t(lang, "dv_ep_chart")}</td></tr>
         <tr><td><code>/v1/rates</code></td><td>{t(lang, "dv_ep_rates")}</td></tr>

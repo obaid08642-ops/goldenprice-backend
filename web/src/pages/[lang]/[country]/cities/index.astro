@@ -7,7 +7,7 @@ import { citiesFor, hasCities, cityList, cityLangs, citySources, cityDate } from
 import { cstr } from "../../../../data/city-strings";
 import { t } from "../../../../i18n/ui";
 import { countryName } from "../../../../lib/format";
-import { hostOf } from "../../../../data/languages";
+import { HOST_BASE } from "../../../../data/languages";
 // World build only: cityLangs() is empty on the main build, so this route
 // generates nothing there (the main build is at the hosting file cap).
 export function getStaticPaths() {
@@ -21,10 +21,11 @@ const title = cstr(lang, "index_title", { country: name }) + " | " + SITE_NAME;
 const description = cstr(lang, "index_desc", { n: cities.length, country: name, cur: d.cur });
 const sources = citySources(cities.map((c) => c.items));
 const modified = cityDate(cities.map((c) => c.items));
-// Alternates: only the languages whose canonical host is the world host —
-// Base resolves each alternate at its language's canonical host, and the
-// main host does not carry city pages (an "en" alternate would 404 there).
-const alternates = cityLangs(country.code).filter((l) => hostOf(l) === "world").map((l) => ({ hreflang: `${l}-${country.code}`, href: url(l, country.code, "cities") }));
+// Alternates: the full reciprocal cluster — every language this page is
+// generated in (cityLangs, incl. en), addressed absolutely on the world
+// host, the only host carrying city pages. The previous world-languages-
+// only list left the en page with no self-reference and broke reciprocity.
+const alternates = [...cityLangs(country.code).map((l) => ({ hreflang: `${l}-${country.code}`, href: HOST_BASE.world + url(l, country.code, "cities") })), { hreflang: "x-default", href: HOST_BASE.world + url("en", country.code, "cities") }];
 const siteRoot = (Astro.site?.toString() ?? "").replace(/\/$/, "");
 const pageUrl = siteRoot + url(lang, country.code, "cities");
 const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: lang, url: pageUrl, ...(modified ? { dateModified: modified } : {}) },

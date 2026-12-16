@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import AdSlot from "../../components/AdSlot.astro";
 import "../../i18n/load";
-import { LANG_CODES, bcpOf, type Lang } from "../../data/languages";
+import { ALL_LANGS, LANG_CODES, bcpOf, type Lang } from "../../data/languages";
 import { COUNTRIES, langsFor } from "../../data/countries";
 import { t } from "../../i18n/ui";
 import { fmt, currencyName } from "../../lib/format";
@@ -11,7 +11,7 @@ import { allCurrencies } from "../../lib/render";
 import { SITE_NAME } from "../../lib/paths";
 export function getStaticPaths() { return LANG_CODES.map((lang) => ({ params: { lang }, props: { lang } })); }
 const { lang } = Astro.props as { lang: Lang };
-const alternates = [...LANG_CODES.map((l) => ({ hreflang: l, href: `/${l}/currencies/` })), { hreflang: "x-default", href: "/en/currencies/" }];
+const alternates = [...ALL_LANGS.map((l) => ({ hreflang: l.code, href: `/${l.code}/currencies/` })), { hreflang: "x-default", href: "/en/currencies/" }];
 const country = COUNTRIES.find((c) => langsFor(c)[0] === lang) ?? COUNTRIES.find((c) => langsFor(c).includes(lang)) ?? COUNTRIES.find((c) => c.code === "US")!;
 const data = await getData();
 // Every currency the rates feed carries (the country rates page already lists
