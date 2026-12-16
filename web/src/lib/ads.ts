@@ -351,7 +351,7 @@ export const adsterraSlotHtml = (name: AdSlotName, lang?: string | null): string
     const pbc = ADCASH_ENABLED
       ? ` data-adcash-sizes="300x250:${ADCASH_ZONES["300x250"].zoneId}"`
       : "";
-    return `<div class="adslot" data-ad-network="adsterra" data-ad-slot-name="${name}" data-ad-native="${ADSTERRA_TAG_HOST}/21/${ADSTERRA_NATIVE.key}" data-ad-sizes="${pb}"${pbc}${mobileAttr(name)} style="${style}" role="complementary" aria-label="${adLabel(lang)}">${label}<div id="${ADSTERRA_NATIVE.containerId}"></div></div><script>${AD_LOADER_JS}</script>`;
+    return `<div class="adslot" data-ad-network="adsterra" data-ad-slot-name="${name}" data-ad-native="${ADSTERRA_TAG_HOST}/21/${ADSTERRA_NATIVE.key}" data-ad-sizes="${pb}"${pbc}${mobileAttr(name)} style="${style}" role="complementary" aria-label="${adLabel(lang)}">${label}<div id="${ADSTERRA_NATIVE.containerId}"></div></div>`;
   }
   const sizes = plan.sizes
     .map((sz) => `${sz}:${ADSTERRA_BANNERS[sz].key}`)
@@ -366,11 +366,15 @@ export const adsterraSlotHtml = (name: AdSlotName, lang?: string | null): string
   const alt = cash
     ? ` data-adcash-sizes="${cash.sizes.map((sz) => `${sz}:${ADCASH_ZONES[sz].zoneId}`).join(",")}"`
     : "";
-  return `<div class="adslot" data-ad-network="adsterra" data-ad-slot-name="${name}" data-ad-sizes="${sizes}"${alt}${mobileAttr(name)}${pick} style="${style}" role="complementary" aria-label="${adLabel(lang)}">${label}</div><script>${AD_LOADER_JS}</script>`;
+  return `<div class="adslot" data-ad-network="adsterra" data-ad-slot-name="${name}" data-ad-sizes="${sizes}"${alt}${mobileAttr(name)}${pick} style="${style}" role="complementary" aria-label="${adLabel(lang)}">${label}</div>`;
 };
 
-/** One tiny loader for every Adsterra/Adcash slot on the page (guarded, so the
-    repeated <script> AdSlot emits per slot runs once). Before injecting it
+/** One tiny loader for every Adsterra/Adcash slot on the page. AdSlot.astro
+    emits it ONCE per page (Astro.locals gate at the first rotated slot);
+    slot markup itself carries no script. Before 2026-12-16 every slot
+    repeated this ~13 KB inline script (10 copies / ~130 KB on the gold
+    page), parsed on the main thread during HTML parse (PageSpeed audit:
+    field FCP p75 2.2 s). The window.__rpAds guard stays as a belt. Before injecting it
     sets the frame to the exact picked creative height (fit), so a reserve
     that assumed a different size can never clip the banner; a slot that
     produces no filled creative within 12 seconds collapses via
@@ -457,7 +461,7 @@ var MOBILE509=window.matchMedia?window.matchMedia("(max-width:509px)").matches:w
 function nofillText(t){return /^(undefined|empty|no ad|no ads|ad empty|advertisement empty)$/i.test(t)}
 function badText(el){var t=(el.textContent||"").replace(/Advertisement|إعلان/g,"").trim();return nofillText(t)||(/^(undefined|empty)[\s\S]{0,40}$/i.test(t)&&!el.querySelector("iframe,img,a"))}
 function scrub(el){var hit=false,nodes=el.querySelectorAll("*");for(var i=nodes.length-1;i>=0;i--){var n=nodes[i];if(n.className==="adlabel")continue;if(nofillText((n.textContent||"").trim())&&!n.querySelector("iframe,img")){n.remove();hit=true}}var tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);var tn=[];while(tw.nextNode())tn.push(tw.currentNode);tn.forEach(function(x){if(nofillText(x.nodeValue.trim())){x.nodeValue="";hit=true}});return hit}
-function watchFrame(el,n){if(n.__rpWatch)return;n.__rpWatch=1;n.__rpSeenAt=Date.now();n.__rpSrc=(n.getAttribute("src")||"").trim();n.addEventListener("load",function(){n.__rpLoads=(n.__rpLoads||0)+1;n.__rpLoadAt=Date.now();n.__rpLoadSrc=(n.getAttribute("src")||"").trim()})}
+function watchFrame(el,n){if(!n.title)n.title=el.getAttribute("aria-label")||"Advertisement";if(n.__rpWatch)return;n.__rpWatch=1;n.__rpSeenAt=Date.now();n.__rpSrc=(n.getAttribute("src")||"").trim();n.addEventListener("load",function(){n.__rpLoads=(n.__rpLoads||0)+1;n.__rpLoadAt=Date.now();n.__rpLoadSrc=(n.getAttribute("src")||"").trim()})}
 function scanFrames(el){var f=el.querySelectorAll("iframe");for(var i=0;i<f.length;i++)watchFrame(el,f[i]);if(f.length){el.__rpSeenFrame=1;el.__rpFrameGoneAt=0}else if(el.__rpSeenFrame&&!el.__rpFrameGoneAt)el.__rpFrameGoneAt=Date.now();return f}
 function armWatch(el){scanFrames(el);if(el.__rpMo||!("MutationObserver" in window))return;el.__rpMo=new MutationObserver(function(){scanFrames(el)});el.__rpMo.observe(el,{childList:true,subtree:true})}
 window.addEventListener("message",function(e){if(!e.source||(e.origin||"").indexOf("https://")!==0)return;var fs=document.querySelectorAll(".adslot iframe");for(var i=0;i<fs.length;i++)if(fs[i].contentWindow===e.source){var el=fs[i].closest?fs[i].closest(".adslot"):null;if(el){el.__rpMsg=1;if(filled(el))markFilled(el)}return}});
@@ -563,7 +567,7 @@ export const adcashSlotHtml = (name: AdSlotName, lang?: string | null): string =
   const alt = ADSTERRA_ENABLED && aplan.sizes !== "native"
     ? ` data-ad-sizes="${aplan.sizes.map((sz) => `${sz}:${ADSTERRA_BANNERS[sz].key}`).join(",")}"`
     : "";
-  return `<div class="adslot" data-ad-network="adcash" data-ad-slot-name="${name}" data-adcash-sizes="${sizes}"${alt}${mobileAttr(name)} style="${style}" role="complementary" aria-label="${adLabel(lang)}"><span class="adlabel">${adLabel(lang)}</span></div><script>${AD_LOADER_JS}</script>`;
+  return `<div class="adslot" data-ad-network="adcash" data-ad-slot-name="${name}" data-adcash-sizes="${sizes}"${alt}${mobileAttr(name)} style="${style}" role="complementary" aria-label="${adLabel(lang)}"><span class="adlabel">${adLabel(lang)}</span></div>`;
 };
 
 // ---------------------------------------------------------------------------

@@ -60,6 +60,19 @@ for (const m of ads.matchAll(/`<script>([\s\S]*?)<\/script>`/g)) {
   }
 }
 
+// PageSpeed 2026-12-16: slot markup must not carry the loader script.
+// It was repeated inline after every slot (10 copies / ~130 KB on the gold
+// page, parsed on the main thread). AdSlot.astro emits AD_LOADER_JS once
+// per page behind the Astro.locals gate; both halves are guarded here.
+if (ads.includes("<script>${AD_LOADER_JS}</script>"))
+  bad("slot markup regained per-slot inline AD_LOADER_JS (emit once in Base)");
+{
+  const baseForLoader = read("src/layouts/Base.astro");
+  const emissions = baseForLoader.split("set:html={AD_LOADER_JS}").length - 1;
+  if (emissions !== 1)
+    bad(`Base must emit AD_LOADER_JS exactly once per page (found ${emissions})`);
+}
+
 if (!/export const ADSTERRA_ENABLED = true;/.test(ads))
   bad("ADSTERRA_ENABLED is not true (owner activation 2026-12-11)");
 if (!/export const ADCASH_ENABLED = true;/.test(ads))

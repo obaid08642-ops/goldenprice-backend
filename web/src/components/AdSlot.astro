@@ -43,6 +43,8 @@ const strip = name === "rail2"
         : sn === "adcash" ? adcashSlotHtml(n, lang) : "";
     }).join("")
   : "";
+// The shared banner loader is emitted once per page by Base.astro
+// (PageSpeed 2026-12-16); slot markup carries no script.
 ---
 {net === "adsense" && (
   <div class="adslot" data-ad-network="adsense" data-ad-slot-name={name} role="complementary" aria-label={adLabel(lang)}>

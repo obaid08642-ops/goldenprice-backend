@@ -27,7 +27,11 @@ const tpl = {
 ---
 <div class="partner-slot" data-partner-slot={slot} data-page-type={pageType} data-lang={lang} data-api={API}
   data-tpl-title={tpl.title} data-tpl-body={tpl.body} data-tpl-cta={tpl.cta} data-tpl-disclosure={tpl.disclosure} hidden></div>
-<script is:inline>
+{/* PageSpeed 2026-12-16: processed (not is:inline) script — Astro bundles
+    component scripts and includes them once per page, instead of repeating
+    this ~3.7 KB inline after every partner slot. It waits for
+    DOMContentLoaded and queries every slot, so behaviour is unchanged. */}
+<script>
   (() => {
     if (window.__rpPartners) return;
     window.__rpPartners = true;

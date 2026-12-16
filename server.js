@@ -71,6 +71,9 @@ const SLX_PAIR_ADDRESS = (process.env.SLX_PAIR_ADDRESS || "0x7c755e961a8d415c407
 
 // ---------- app ----------
 const app = express();
+// Page-view beacon sends text/plain (simple request, no CORS preflight —
+// application/json beacon failed preflight on every page, PageSpeed 2026-12-16).
+app.use("/api/hit", express.text({ type: "text/plain", limit: "4kb" }));
 app.use(express.json({ limit: "256kb", verify: (req, _res, buf) => { if (String(req.url).startsWith("/api/billing/")) req.rawBody = buf; } }));
 // Baseline security headers, scoped: the documented embed surfaces must stay
 // loadable from third-party sites — /widget.js is included via <script src> and
@@ -2629,7 +2632,7 @@ app.post("/api/hit", (req, res) => {
     const ua = String(req.headers["user-agent"] || "");
     if (/bot|crawler|spider|preview|headless/i.test(ua)) return;
     if (limited(clientIp(req), "hit", 120, 60000)) return;
-    const b = req.body || {};
+    let b = req.body || {}; if (typeof b === "string") { try { b = JSON.parse(b); } catch { b = {}; } }
     const pth = typeof b.p === "string" && b.p.startsWith("/") ? b.p.split("?")[0].slice(0, 200) : null;
     if (!pth) return;
     let ref = "";
