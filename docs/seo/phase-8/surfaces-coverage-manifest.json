@@ -1,7 +1,7 @@
 {
- "_note": "Coverage manifest only. No phrases, no rendering, no runtime data. publishable=false until owner opens surfaces + native review of display languages + dist measurement. Counts recounted 2026-12-16 by a 4-agent group from actual files; layers are never merged into a bare 100%.",
- "date": "2026-12-16",
- "base_main": "cfd0e244",
+ "_note": "Coverage manifest only. No phrases, no rendering, no runtime data. publishable=false until owner opens surfaces + native review of display languages + dist measurement. Ledger counts are the consolidated evidence ledger at the 2026-12-16 23:58 Riyadh cutoff; post-cutoff local waves are not counted here. Layers are never merged into a bare 100%.",
+ "date": "2026-12-17",
+ "base_main": "37282cac",
  "publishable": false,
  "native_reviewed": false,
  "native_review_langs": "0/97",
@@ -85,6 +85,29 @@
     "non_prominent_only": 28
    },
    "note": "126 is a staged delta, not installed and not publishable today"
+  },
+  "evidence_ledger_2026_12_16_2358": {
+   "cutoff_riyadh": "2026-12-16 23:58",
+   "unique_phrases": 4383,
+   "cells": "1713/30555",
+   "cells_pct": 5.61,
+   "slugs": 161,
+   "langs_as_written": 85,
+   "ready_at_gates": 626,
+   "ready_existing_local_forms": 358,
+   "ready_new_surface_low_risk": 268,
+   "conditional": 2834,
+   "blocked": 703,
+   "already_in_existing_layers": 220,
+   "already_breakdown_union": {
+    "installed": 117,
+    "staged": 21,
+    "old_evidenced": 189,
+    "union": 220
+   },
+   "net_new_upper_bound": 4163,
+   "displayable_today": 0,
+   "note": "ready_at_gates is a ledger classification only, not installed and not displayable: native review 0/97, surfaces calculator+related not opened by owner, and dist not measured. No phrase from this ledger is installed by the manifest update."
   }
  },
  "remaining": {
