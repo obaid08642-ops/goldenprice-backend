@@ -38,6 +38,7 @@ const SOURCE_DB: Record<string, string> = {
   kk: "Radar Price дерекқоры", fil: "database ng Radar Price",
 };
 export const sourceDbName = (lang: string): string =>
+  SOURCE_DB[lang?.toLowerCase()] ?? "Radar Price database";
 // Primary = the country's own languages + English: fully built (every page) and indexed.
 export const isPrimary = (lang: Lang, c: Country) => langsFor(c).includes(lang);
 // Other languages work in every country, but only for the lightweight pages (home + gold) and are noindex.
