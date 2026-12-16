@@ -1,0 +1,116 @@
+{
+ "_note": "Coverage manifest only. No phrases, no rendering, no runtime data. publishable=false until owner opens surfaces + native review of display languages + dist measurement. Counts recounted 2026-12-16 by a 4-agent group from actual files; layers are never merged into a bare 100%.",
+ "date": "2026-12-16",
+ "base_main": "cfd0e244",
+ "publishable": false,
+ "native_reviewed": false,
+ "native_review_langs": "0/97",
+ "installable_today_without_owner_native_dist_decision": 0,
+ "denominator": {
+  "records": 323,
+  "assets": 157,
+  "currency_records": 166,
+  "unique_slugs": 315,
+  "alias_duplicates": 8,
+  "languages": 97,
+  "countries": 215,
+  "language_cells": 30555,
+  "country_layers": 67725,
+  "published_combos": 704
+ },
+ "layers": {
+  "expanded_corpus": {
+   "phrases": 4700331,
+   "not_applicable": 219519,
+   "slots": 4919850,
+   "status": "all COMPOSED",
+   "evidenced_inside": 0,
+   "publishable": false
+  },
+  "old_corpus": {
+   "rows": 982273,
+   "evidenced": 12892,
+   "evidenced_pct": 1.31,
+   "composed": 969353,
+   "rejected_policy": 28,
+   "cells_with_at_least_1_evidenced": "3541/30555",
+   "country_layers_with_at_least_1_evidenced": "2033/67725"
+  },
+  "installed_local_forms": {
+   "phrases": 3699,
+   "combos": 109,
+   "slugs": 157,
+   "langs_recounted": 64,
+   "note": "merged in code; live state is a separate layer and is not claimed here"
+  },
+  "surfaces_staged": {
+   "total": 3422,
+   "combos": 64,
+   "slugs": 142,
+   "langs": 61,
+   "combo_slug_groups": 1583,
+   "by_surface": {
+    "faq": 1513,
+    "calculator": 679,
+    "alerts": 565,
+    "internal-search": 487,
+    "comparison": 162,
+    "related": 16
+   },
+   "risk_split": {
+    "low_risk_calculator_related": 695,
+    "conditional_faq_comparison": 1675,
+    "non_prominent_only_alerts_internal_search": 1052
+   },
+   "caps": {
+    "per_surface_combo_slug_max_observed": 3,
+    "per_combo_slug_max_observed": 7,
+    "page_cap_new_surfaces": 12
+   },
+   "staged_sha256": "54d449736e7d7bf65bdb403144176907ea48c4d0e7dc70d2319c81110c25658d"
+  },
+  "evidence_waves_2026_12_16": {
+   "wave1_rows": 130,
+   "wave2_rows": 39,
+   "between_wave_duplicates": 0,
+   "already_installed_same_combo": 19,
+   "blocked_lang_ru": 7,
+   "combo_not_published": 3,
+   "capped_at_8": 14,
+   "safe_delta_within_caps": 126,
+   "safe_delta_by_tier": {
+    "local_forms_existing_surface": 24,
+    "new_surface_low_risk": 28,
+    "conditional": 46,
+    "non_prominent_only": 28
+   },
+   "note": "126 is a staged delta, not installed and not publishable today"
+  }
+ },
+ "remaining": {
+  "language_cells_without_any_evidenced": 27014,
+  "country_layers_without_any_evidenced": 65692,
+  "old_corpus_not_evidenced": 969381,
+  "native_review_langs": "97/97 open",
+  "phase4_retail_tax_making_documented": "0/215",
+  "phase4_metal_unit_evidenced": "75/215",
+  "phase4_fuel_evidenced": "83/215"
+ },
+ "blocked_langs_until_native_for_surfaces": [
+  "ru",
+  "uk",
+  "pl",
+  "cs",
+  "el"
+ ],
+ "owner_gates": [
+  "open surfaces decision",
+  "native review of display languages",
+  "build + dist file count",
+  "publish decision",
+  "GSC/GA4 baseline export",
+  "Keyword Planner / Mangools renewal decision",
+  "single-currency and LPG/barley/diesel/electricity slug decisions",
+  "parallel-market/MCX denylist decision"
+ ]
+}
