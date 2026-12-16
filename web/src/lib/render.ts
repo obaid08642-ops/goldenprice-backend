@@ -240,7 +240,7 @@ export function renderWeights(c: Ctx) {
     ...(asset.sym === "GOLD" || asset.sym === "SILVER" ? [{ label: `5 ${t(lang, "u_kilo")}`, g: 5000 }] : []),
   ];
   const rowHtml = rowsDef.map(({ label, g }) => `<tr><td>${label}</td><td class="n">${fmt(lang, perGramUsd * g)}</td><td class="n">${fmt(lang, perGramLocal * g)}</td></tr>`);
-  return `<div class="tbl"><table><thead><tr><th>${t(lang, "coin_weight")}</th><th class="n">${t(lang, "global_price")} · USD</th><th class="n">${t(lang, "price")} · ${country.cur}</th></tr></thead><tbody>${rowHtml.join("")}</tbody></table></div>`;
+  return `<div class="tbl"><table><thead><tr><th scope="col">${t(lang, "coin_weight")}</th><th class="n" scope="col">${t(lang, "global_price")} · USD</th><th class="n" scope="col">${t(lang, "price")} · ${country.cur}</th></tr></thead><tbody>${rowHtml.join("")}</tbody></table></div>`;
 }
 
 const gramsOf = (k: string) => parseFloat(k);
@@ -264,7 +264,7 @@ export function renderBars(c: Ctx) {
     return `<tr><td>${gr === 31.1 ? "1 " + t(lang, "u_ounce") : k.replace("g", " " + t(lang, "u_gram"))}</td><td class="n">${fmt(lang, buy)}</td><td class="n">${fmt(lang, sell)}${sellIsMelt ? " †" : ""}</td><td class="n">+${fmt(lang, prem, 1)}%</td></tr>`;
   }).join("");
   const sellNote = bb != null ? t(lang, "used_note") : t(lang, "bar_sell_melt_note");
-  return `<section class="card"><h2>${t(lang, "bars_title", { a: assetName(lang, asset), cur: country.cur })}</h2><div class="tbl"><table><thead><tr><th>${t(lang, "bar_size")}</th><th class="n">${t(lang, "bar_buy")}</th><th class="n">${t(lang, "bar_sell")}</th><th class="n">${t(lang, "bar_prem")}</th></tr></thead><tbody>${rows}</tbody></table></div><div class="k small">${t(lang, "bars_note")} ${sellNote} ${t(lang, "retail_basis", { n: retail!.sources.length, d: retail!.verifiedAt })}</div></section>`;
+  return `<section class="card"><h2>${t(lang, "bars_title", { a: assetName(lang, asset), cur: country.cur })}</h2><div class="tbl"><table><thead><tr><th scope="col">${t(lang, "bar_size")}</th><th class="n" scope="col">${t(lang, "bar_buy")}</th><th class="n" scope="col">${t(lang, "bar_sell")}</th><th class="n" scope="col">${t(lang, "bar_prem")}</th></tr></thead><tbody>${rows}</tbody></table></div><div class="k small">${t(lang, "bars_note")} ${sellNote} ${t(lang, "retail_basis", { n: retail!.sources.length, d: retail!.verifiedAt })}</div></section>`;
 }
 
 export function renderUsed(c: Ctx) {
@@ -277,7 +277,7 @@ export function renderUsed(c: Ctx) {
   if (g == null) return "";
   const d = retail.gold.usedGoldDiscountPct.typical;
   const rows = [24, 22, 21, 18, 14].map((k) => `<tr><td>${k}K</td><td class="n">${fmt(lang, g * (k / 24))}</td><td class="n">${fmt(lang, g * (k / 24) * (1 - d / 100))}</td></tr>`).join("");
-  return `<section class="card"><h2>${t(lang, "used_title", { a: assetName(lang, asset), cur: country.cur })}</h2><div class="tbl"><table><thead><tr><th>${t(lang, "karat")}</th><th class="n">${t(lang, "global_price")}</th><th class="n">${t(lang, "used_col")}</th></tr></thead><tbody>${rows}</tbody></table></div><div class="k small">${t(lang, "used_note")}</div></section>`;
+  return `<section class="card"><h2>${t(lang, "used_title", { a: assetName(lang, asset), cur: country.cur })}</h2><div class="tbl"><table><thead><tr><th scope="col">${t(lang, "karat")}</th><th class="n" scope="col">${t(lang, "global_price")}</th><th class="n" scope="col">${t(lang, "used_col")}</th></tr></thead><tbody>${rows}</tbody></table></div><div class="k small">${t(lang, "used_note")}</div></section>`;
 }
 
 /** Estimate bases for the combined shop table: the country's own researched
@@ -337,7 +337,7 @@ export function renderShopTable(c: Ctx) {
   if (b.newFromMedian) note += ` ${t(lang, "est_median_making", { p: fmt(lang, (c.basis ?? { makingMedianPct: null, usedMedianPct: null, researchedCountries: 0 }).makingMedianPct!, 1) })}`;
   if (b.usedFromMedian) note += ` ${t(lang, "est_median_used", { p: fmt(lang, (c.basis ?? { makingMedianPct: null, usedMedianPct: null, researchedCountries: 0 }).usedMedianPct!, 1) })}`;
   if (meltFallback) note += ` † ${t(lang, "est_size_note")}`;
-  return `<section class="card"><h2>${t(lang, "shop_title", { a: assetName(lang, asset), cur: country.cur })}</h2><div class="tbl"><table class="ptbl"><thead><tr><th>${t(lang, "karat")}</th><th class="n">${t(lang, "est_retail")} · ${country.cur}</th><th class="n">${t(lang, "used_col")} · ${country.cur}</th></tr></thead><tbody>${rowsHtml}</tbody></table></div><div class="k small">${note}</div></section>`;
+  return `<section class="card"><h2>${t(lang, "shop_title", { a: assetName(lang, asset), cur: country.cur })}</h2><div class="tbl"><table class="ptbl"><thead><tr><th scope="col">${t(lang, "karat")}</th><th class="n" scope="col">${t(lang, "est_retail")} · ${country.cur}</th><th class="n" scope="col">${t(lang, "used_col")} · ${country.cur}</th></tr></thead><tbody>${rowsHtml}</tbody></table></div><div class="k small">${note}</div></section>`;
 }
 
 /** Local market board gold price (association / official / market publisher,
@@ -372,7 +372,7 @@ export function renderGoldPremium(c: Ctx) {
   if (gp.range) note += ` ${t(lang, "gp_range", { term, range: gpRangeLabel(c) })}`;
   if (gp.wedge) note += ` ${t(lang, "gp_wedge", { why: lang === "ar" && gp.wedge.whyAr ? gp.wedge.whyAr : gp.wedge.why, date: gp.wedge.date, src: gp.wedge.src })}`;
   note += ` ${t(lang, "costs_asof", { date: gp.date })} · ${t(lang, "costs_source", { src: gp.src })}`;
-  return `<section class="card"><h2>${t(lang, "gp_title", { country: countryName(lang, country.code) })}</h2><div class="tbl"><table class="ptbl"><thead><tr><th>${t(lang, "karat")}</th><th class="n">${t(lang, "gp_board")} · ${country.cur}</th><th class="n">${t(lang, "global_price")} · ${country.cur}</th><th class="n">${t(lang, "gp_diff")} · ${country.cur}</th></tr></thead><tbody>${rows}</tbody></table></div><div class="k small">${note}</div></section>`;
+  return `<section class="card"><h2>${t(lang, "gp_title", { country: countryName(lang, country.code) })}</h2><div class="tbl"><table class="ptbl"><thead><tr><th scope="col">${t(lang, "karat")}</th><th class="n" scope="col">${t(lang, "gp_board")} · ${country.cur}</th><th class="n" scope="col">${t(lang, "global_price")} · ${country.cur}</th><th class="n" scope="col">${t(lang, "gp_diff")} · ${country.cur}</th></tr></thead><tbody>${rows}</tbody></table></div><div class="k small">${note}</div></section>`;
 }
 
 
@@ -481,7 +481,7 @@ export function renderLocalGram(c: Ctx) {
   if (countryFigure && retail) note += ` ${t(lang, "retail_basis", { n: retail.sources.length, d: retail.verifiedAt })}`;
   if (hasEst) note += ` ${t(lang, "est_note")}`;
   if (hasUsed) note += ` ${t(lang, "used_note")}`;
-  return `<section class="card" id="localgram"><h2>${t(lang, "lg_title", { country: countryName(lang, country.code) })}</h2><div class="tbl"><table class="ptbl"><thead><tr><th>${t(lang, "karat")}</th>${hasBoard ? `<th class="n">${t(lang, "gp_board")} · ${country.cur}</th>` : ""}<th class="n">${t(lang, "global_price")} · ${country.cur}</th>${hasEst ? `<th class="n">${t(lang, "local_estimate")} · ${country.cur}</th>` : ""}${hasUsed ? `<th class="n">${t(lang, "used_col")} · ${country.cur}</th>` : ""}</tr></thead><tbody>${rowsHtml}</tbody></table></div><div class="k small">${note}</div></section>`;
+  return `<section class="card" id="localgram"><h2>${t(lang, "lg_title", { country: countryName(lang, country.code) })}</h2><div class="tbl"><table class="ptbl"><thead><tr><th scope="col">${t(lang, "karat")}</th>${hasBoard ? `<th class="n" scope="col">${t(lang, "gp_board")} · ${country.cur}</th>` : ""}<th class="n" scope="col">${t(lang, "global_price")} · ${country.cur}</th>${hasEst ? `<th class="n" scope="col">${t(lang, "local_estimate")} · ${country.cur}</th>` : ""}${hasUsed ? `<th class="n" scope="col">${t(lang, "used_col")} · ${country.cur}</th>` : ""}</tr></thead><tbody>${rowsHtml}</tbody></table></div><div class="k small">${note}</div></section>`;
 }
 
 /** Interactive making-charge calculator, rendered once (static) under the
@@ -594,7 +594,7 @@ export function renderMetalBoard(c: Ctx) {
   const diff = board - spot, pctv = spot ? (diff / spot) * 100 : 0;
   const unitLbl = unitLabel(lang, unit);
   const note = `${t(lang, "mb_note", { unit: unitLbl })} ${t(lang, "costs_asof", { date: mb.date ?? gp.date })} · ${t(lang, "costs_source", { src: gp.src })}`;
-  return `<section class="card"><h2>${t(lang, "mb_title", { metal: assetName(lang, asset), country: countryName(lang, country.code) })}</h2><div class="tbl"><table class="ptbl"><thead><tr><th>${t(lang, "purity")} ${mb.purity}</th><th class="n">${t(lang, "gp_board")} · ${country.cur}</th><th class="n">${t(lang, "global_price")} · ${country.cur}</th><th class="n">${t(lang, "gp_diff")} · ${country.cur}</th></tr></thead><tbody><tr><td>${unitLbl}</td><td class="n">${fmt(lang, board)}</td><td class="n">${fmt(lang, spot)}</td><td class="n">${diff >= 0 ? "+" : "−"}${fmt(lang, Math.abs(diff))} (${diff >= 0 ? "+" : "−"}${fmt(lang, Math.abs(pctv), 1)}%)</td></tr></tbody></table></div><div class="k small">${note}</div></section>`;
+  return `<section class="card"><h2>${t(lang, "mb_title", { metal: assetName(lang, asset), country: countryName(lang, country.code) })}</h2><div class="tbl"><table class="ptbl"><thead><tr><th scope="col">${t(lang, "purity")} ${mb.purity}</th><th class="n" scope="col">${t(lang, "gp_board")} · ${country.cur}</th><th class="n" scope="col">${t(lang, "global_price")} · ${country.cur}</th><th class="n" scope="col">${t(lang, "gp_diff")} · ${country.cur}</th></tr></thead><tbody><tr><td>${unitLbl}</td><td class="n">${fmt(lang, board)}</td><td class="n">${fmt(lang, spot)}</td><td class="n">${diff >= 0 ? "+" : "−"}${fmt(lang, Math.abs(diff))} (${diff >= 0 ? "+" : "−"}${fmt(lang, Math.abs(pctv), 1)}%)</td></tr></tbody></table></div><div class="k small">${note}</div></section>`;
 }
 
 /** Parallel-market / P2P disclosure note (data/disclosures.json): where a
@@ -660,10 +660,10 @@ export function renderSide(c: Ctx) {
     const gramPrice = local(c, asset, "gram") ?? 0;
     if (asset.karats) {
       const rows = asset.karats.map((k) => `<tr><td>${k}K</td><td class="n">${((k / 24) * 100).toFixed(1)}%</td><td class="n">${fmt(lang, gramPrice * (k / 24))}</td></tr>`).join("");
-      out += `<div class="card"><div class="k">${t(lang, "karat_title", { a: name })}</div><div class="tbl"><table><thead><tr><th>${t(lang, "karat")}</th><th class="n">${t(lang, "purity")}</th><th class="n">${priceHead}</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+      out += `<div class="card"><div class="k">${t(lang, "karat_title", { a: name })}</div><div class="tbl"><table><thead><tr><th scope="col">${t(lang, "karat")}</th><th class="n" scope="col">${t(lang, "purity")}</th><th class="n" scope="col">${priceHead}</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
     } else {
       const rows = asset.purities!.map((k) => `<tr><td>${k}</td><td class="n">${fmt(lang, gramPrice * (k / 1000))}</td></tr>`).join("");
-      out += `<div class="card"><div class="k">${name} · ${t(lang, "purity")}</div><div class="tbl"><table><thead><tr><th>${t(lang, "purity")}</th><th class="n">${priceHead}</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+      out += `<div class="card"><div class="k">${name} · ${t(lang, "purity")}</div><div class="tbl"><table><thead><tr><th scope="col">${t(lang, "purity")}</th><th class="n" scope="col">${priceHead}</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
     }
   } else if (hasFx(asset)) {
     const units = unitsFor(asset, country);
@@ -685,7 +685,7 @@ export function renderCurrencies(c: Ctx) {
     return `<tr><td>${currencyName(lang, cur)} <span class="k">${cur}</span></td><td class="n">${fmt(lang, a)}</td>${second ? `<td class="n">${fmt(lang, b)}</td>` : ""}</tr>`;
   }).join("");
   const h1 = asset.kind === "precious" ? t(lang, "col_ounce") : `${t(lang, "price")} · ${t(lang, "per", { u: unitLabel(lang, defaultUnit(asset)) })}`;
-  return `<div class="tbl"><table><thead><tr><th></th><th class="n">${h1}</th>${second ? `<th class="n">${t(lang, "col_gram")}</th>` : ""}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  return `<div class="tbl"><table><thead><tr><th scope="col"></th><th class="n" scope="col">${h1}</th>${second ? `<th class="n" scope="col">${t(lang, "col_gram")}</th>` : ""}</tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 function marketRows(c: Ctx, list: Asset[]) {
@@ -701,7 +701,7 @@ function marketRows(c: Ctx, list: Asset[]) {
 export function renderMarkets(c: Ctx) {
   const { lang, country, data } = c;
   const list = ASSETS.filter((a) => !a.tail && hasPrice(data, a)).slice(0, 12);
-  return `<div class="tbl"><table class="mk"><thead><tr><th></th><th class="n">${country.cur}</th><th class="n">${t(lang, "col_24h")}</th><th class="n">${t(lang, "col_7d")}</th></tr></thead><tbody>${marketRows(c, list)}</tbody></table></div>`;
+  return `<div class="tbl"><table class="mk"><thead><tr><th scope="col"></th><th class="n" scope="col">${country.cur}</th><th class="n" scope="col">${t(lang, "col_24h")}</th><th class="n" scope="col">${t(lang, "col_7d")}</th></tr></thead><tbody>${marketRows(c, list)}</tbody></table></div>`;
 }
 /** full markets page: one table per category */
 export function renderMarketsAll(c: Ctx, tailOnly = false) {
@@ -709,7 +709,7 @@ export function renderMarketsAll(c: Ctx, tailOnly = false) {
   const groups: [string, Asset[]][] = [...KINDS.map((k): [string, Asset[]] => [k, ASSETS.filter((a) => a.kind === k && a.tail === tailOnly && hasPrice(data, a))]), ...(tailOnly ? [] : [["construction", ASSETS.filter((a) => CONSTRUCTION.includes(a.slug) && hasPrice(data, a))] as [string, Asset[]]])];
   return groups.map(([k, list]) => {
     if (!list.length) return "";
-    return `<section class="card"><h2>${t(lang, "cat_" + k)}</h2><div class="tbl"><table class="mk"><thead><tr><th></th><th class="n">${list[0].kind === "forex" ? t(lang, "u_rate") : hasFx(list[0]) ? country.cur : t(lang, "u_point")}</th><th class="n">${t(lang, "col_24h")}</th><th class="n">${t(lang, "col_7d")}</th></tr></thead><tbody>${marketRows(c, list)}</tbody></table></div></section>`;
+    return `<section class="card"><h2>${t(lang, "cat_" + k)}</h2><div class="tbl"><table class="mk"><thead><tr><th scope="col"></th><th class="n" scope="col">${list[0].kind === "forex" ? t(lang, "u_rate") : hasFx(list[0]) ? country.cur : t(lang, "u_point")}</th><th class="n" scope="col">${t(lang, "col_24h")}</th><th class="n" scope="col">${t(lang, "col_7d")}</th></tr></thead><tbody>${marketRows(c, list)}</tbody></table></div></section>`;
   }).join("");
 }
 
@@ -824,7 +824,7 @@ export function renderRates(c: Ctx) {
   const { lang, country, data } = c;
   const local1 = data.rates[country.cur] ?? 1;
   const rows = allCurrencies(data).filter((x) => x !== country.cur).map((cur) => `<tr><td>${currencyName(lang, cur)} <span class="k">${cur}</span></td><td class="n">1 ${cur} = ${fmt(lang, local1 / data.rates[cur])} ${country.cur}</td><td class="n">1 ${country.cur} = ${fmt(lang, data.rates[cur] / local1)} ${cur}</td></tr>`).join("");
-  return `<div class="tbl"><table><thead><tr><th></th><th class="n">${cur(country)}</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  return `<div class="tbl"><table><thead><tr><th scope="col"></th><th class="n" scope="col">${cur(country)}</th><th scope="col"></th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 const cur = (c: Country) => c.cur;
 

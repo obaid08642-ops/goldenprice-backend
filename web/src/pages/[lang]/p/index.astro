@@ -34,7 +34,7 @@ const pHead = pAr ? "أسواق الذيل الطويل: كيف تقرأ أصل�
 
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/p/`} tail={true} tailSlug="" title={t(lang, "tail_list_title")} description={t(lang, "tail_list_desc")}>
-  <main class="m"><h1>{t(lang, "tail_list_title")}</h1><div class="stack" set:html={renderMarketsAll(c as any, true)} />
+  <main class="m" id="main" tabindex="-1"><h1>{t(lang, "tail_list_title")}</h1><div class="stack" set:html={renderMarketsAll(c as any, true)} />
     <AdSlot name="wide" lang={lang} />
     {pParas.length > 0 && (
       <section class="card prose"><h2>{pHead}</h2>{pParas.map((p) => <p>{p}</p>)}

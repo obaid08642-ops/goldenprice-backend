@@ -18,7 +18,7 @@ let chartModulePromise: Promise<typeof import("./chart")> | null = null;
 function loadChartModule() { return (chartModulePromise ??= import("./chart")); }
 import type { Data } from "../lib/api";
 
-const page = document.getElementById("page");
+const page = document.getElementById("main");
 if (page) {
   const boot = JSON.parse(page.dataset.boot || "{}");
   // Search/geo/compare data lives in one cached file per language (/boot/<lang>.json),

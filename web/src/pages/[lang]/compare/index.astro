@@ -34,7 +34,7 @@ const cmpParas: string[] = arCmp ? [
 const country = COUNTRIES.find((x) => langsFor(x)[0] === lang) ?? COUNTRIES.find((x) => langsFor(x).includes(lang)) ?? COUNTRIES.find((x) => x.code === "US")!;
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/compare/`} alternates={alternates} title={`${ui.hubTitle} – ${SITE_NAME}`} description={ui.hubIntro}>
-  <main class="m" id="page">
+  <main class="m" id="main" tabindex="-1">
     <div class="withrail"><div class="railmain">
     <section class="card prose">
       <h1>{ui.hubTitle}</h1>

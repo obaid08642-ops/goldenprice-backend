@@ -94,7 +94,7 @@ const jsonld = [
 ];
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/news/`} alternates={alternates} title={`${t(lang, "nw_title")} | ${SITE_NAME}`} description={t(lang, "nw_desc")} jsonld={jsonld}>
-  <main class="m">
+  <main class="m" id="main" tabindex="-1">
     <div class="withrail"><div class="railmain">
     <section class="card prose"><h1>{t(lang, "nw_title")}</h1><p>{t(lang, "nw_desc")}</p></section>
     <AdSlot name="mid" lang={lang} />

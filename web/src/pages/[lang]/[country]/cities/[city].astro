@@ -58,7 +58,7 @@ const cityHead = cityAr ? `كيف تقرأ أسعار ${city.name} دون أن �
 
 ---
 <Base lang={lang} country={country} slug="cities" canonicalHost="world" path={pagePath} title={title} description={description} alternates={alternates} jsonld={jsonld}>
-  <main class="m">
+  <main class="m" id="main" tabindex="-1">
     <div class="withrail"><div class="railmain">
     <section class="card prose"><h1>{cstr(lang, "city_title", { city: city.name, country: name })}</h1><p>{description}</p></section>
     <AdSlot name="mid" lang={lang} />

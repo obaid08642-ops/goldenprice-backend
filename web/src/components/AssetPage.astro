@@ -654,7 +654,7 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
   statics: `/boot/${lang}.json` });
 ---
 <Base lang={lang} country={country} slug={slug} path={pagePath} tail={tail} tailSlug={tail ? asset!.slug : ""} title={title} description={description} alternates={primary ? alternates : []} noindex={!primary} jsonld={jsonld} ogImage={cardUrl}>
-  <main class="m" id="page" data-boot={boot}>
+  <main class="m" id="main" tabindex="-1" data-boot={boot}>
     <div class="geo" id="geo"><span id="geo-text" role="status"></span><button class="y" id="geo-yes" type="button">{t(lang, "geo_yes")}</button><button id="geo-no" type="button">{t(lang, "geo_no")}</button></div>
     <script is:inline>
       // Start the geo-suggestion country lookup during parse. live.ts is a

@@ -159,12 +159,30 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       unit id lights the loader up with no further change. */}
   {!noAds && adsSupported(lang) && Object.values(AD_SLOTS).some((v) => v) && (
   <script is:inline>
+    // PageSpeed 2026-12-16: when the first AdSense unit id is pasted
+    // into AD_SLOTS, do not let pagead2 compete with first paint the
+    // way gtag used to. Slot push() calls queue on window.adsbygoogle
+    // before the library arrives (standard AdSense pattern), so
+    // deferring the library to an idle slice after load only delays
+    // fill start, bounded by the 8 s hard cap. Zero effect while
+    // AD_SLOTS is empty (this whole block is not emitted then).
     if (!window.Capacitor) {
-      const s = document.createElement("script");
-      s.async = true;
-      s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3802691403744261";
-      s.crossOrigin = "anonymous";
-      document.head.appendChild(s);
+      var __rpAdsenseDone = false;
+      var __rpAdsenseLoad = function () {
+        if (__rpAdsenseDone) return; __rpAdsenseDone = true;
+        const s = document.createElement("script");
+        s.async = true;
+        s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3802691403744261";
+        s.crossOrigin = "anonymous";
+        document.head.appendChild(s);
+      };
+      var __rpAdsenseIdle = function () {
+        if ("requestIdleCallback" in window) requestIdleCallback(__rpAdsenseLoad, { timeout: 5000 });
+        else setTimeout(__rpAdsenseLoad, 1200);
+      };
+      if (document.readyState === "complete") __rpAdsenseIdle();
+      else window.addEventListener("load", __rpAdsenseIdle, { once: true });
+      setTimeout(__rpAdsenseLoad, 8000);
     }
   </script>
   )}
@@ -206,6 +224,14 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
   {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
 </head>
 <body>
+  {/* PageSpeed/a11y 2026-12-16: skip link — pages carry 617-681 links
+      (header country/language lists) before main content. Target
+      id="main" is unified on <main> in every Base consumer (19/19
+      templates, verified 2026-12-16). Text is ar/en with English
+      fallback elsewhere: NOT i18n-complete — moving it to ui dict key
+      skip_to_content needs real translations in all 97 dictionaries
+      (check-i18n rejects missing/English-identical values), pending. */}
+  <a class="skip" href="#main">{lang === "ar" ? "تخطَّ إلى المحتوى" : "Skip to content"}</a>
   {/* App-shell loading splash: covers the gap between the native splash
       hiding and the remote page's first live paint. Displayed ONLY inside
       the Capacitor app (CSS keys off html.rp-app, set by the head gate);

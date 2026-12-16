@@ -58,7 +58,7 @@ const mgParas: string[] = (lang === "en" || arMg) ? (arMg ? [
 ]) : [];
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/my-gold/`} alternates={alternates} title={title} description={description} jsonld={jsonld}>
-  <main class="m" id="mg-page" data-api={API} data-boot={JSON.stringify(boot)}>
+  <main class="m" id="main" tabindex="-1" data-api={API} data-boot={JSON.stringify(boot)}>
     <div class="withrail"><div class="railmain">
     <section class="card prose">
       <h1>{t(lang, "mg_nav")}</h1>

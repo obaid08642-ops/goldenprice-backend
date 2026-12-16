@@ -118,7 +118,7 @@ const jsonld = [
 const chips = rows.slice(0, 12).map((r) => ({ text: `${r.name} ${kwOf(lang, "price")} ${kwOf(lang, "today")}`, href: r.href }));
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/crypto/`} alternates={alternates} title={title} description={description} jsonld={jsonld}>
-  <main class="m" id="page" data-api={api} data-cur={local} data-rate={localRate} data-bcp={bcpOf(lang)}>
+  <main class="m" id="main" tabindex="-1" data-api={api} data-cur={local} data-rate={localRate} data-bcp={bcpOf(lang)}>
     <div class="pairintro">
     <section class="card prose">
       <h1>{t(lang, "crypto_title")}</h1>
@@ -170,7 +170,7 @@ const chips = rows.slice(0, 12).map((r) => ({ text: `${r.name} ${kwOf(lang, "pri
     <AdSlot name="bottom" lang={lang} />
   </main>
   <script>
-    const page = document.getElementById("page")!;
+    const page = document.getElementById("main")!;
     const api = page.dataset.api!;
     const cur = page.dataset.cur!;
     const rate = parseFloat(page.dataset.rate || "1") || 1;
@@ -256,7 +256,7 @@ const chips = rows.slice(0, 12).map((r) => ({ text: `${r.name} ${kwOf(lang, "pri
     // Links carry rel="sponsored nofollow noopener"; clicks fire GA4
     // partner_click. DOM API only (check-links false-positive lesson).
     (() => {
-      const page = document.getElementById("page");
+      const page = document.getElementById("main");
       const api = page && page.dataset.api;
       if (!api) return;
       fetch(api + "/api/partners", { credentials: "omit" })

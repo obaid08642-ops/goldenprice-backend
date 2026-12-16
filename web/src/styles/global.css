@@ -837,3 +837,8 @@ input,select,textarea{border-color:color-mix(in srgb,var(--mut) 55%,var(--line))
 .sr:focus-within{outline:2px solid var(--acc);outline-offset:2px}
 .chartfoot a,.prose a,.faq a{text-decoration:underline;text-underline-offset:2px}
 .adslot .adlabel,.chartfoot{font-size:12px}
+
+/* PageSpeed/a11y 2026-12-16: skip link, visible on focus only. */
+.skip{position:absolute;inset-inline-start:8px;top:-60px;z-index:200;background:var(--hd,#141d33);color:#fff;padding:12px 18px;border-radius:0 0 10px 10px;font-size:15px;transition:top .15s}
+.skip:focus{top:0}
+#main:focus{outline:none}

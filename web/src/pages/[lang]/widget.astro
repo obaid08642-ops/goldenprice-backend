@@ -73,7 +73,7 @@ const widHead = widAr ? "اختيار ودجت يخدم القارئ لا يزخ
 
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/widget/`} alternates={alternates} title={`${w.title} – ${SITE_NAME}`} description={w.intro}>
-  <main class="m" id="page" data-api={api} data-names={JSON.stringify(names)} data-config-api={API} data-badge-slugs={JSON.stringify(badgeSlugs)} data-lang={lang}>
+  <main class="m" id="main" tabindex="-1" data-api={api} data-names={JSON.stringify(names)} data-config-api={API} data-badge-slugs={JSON.stringify(badgeSlugs)} data-lang={lang}>
     <div class="withrail"><div class="railmain">
     <section class="card prose">
       <h1>{w.title}</h1>
@@ -195,7 +195,7 @@ const widHead = widAr ? "اختيار ودجت يخدم القارئ لا يزخ
     .wg-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
   </style>
   <script>
-    const page = document.getElementById("page")!;
+    const page = document.getElementById("main")!;
     const api = page.dataset.api!;
     const names = JSON.parse(page.dataset.names || "{}");
     const sym = document.getElementById("wg-sym") as HTMLSelectElement;
