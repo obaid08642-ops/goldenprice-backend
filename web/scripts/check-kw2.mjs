@@ -11,6 +11,7 @@
 //     llms-full digest uses composePhrases.
 //  6. Denylist filtering is applied inside composePhrases and to the
 //     harvested rows at render (isDenied imported by AssetPage).
+// 12. Surfaces coverage manifest closure guard (staged 3,422, publishable=false).
 // 11. Install guards: cap 8/slug/combo, no normalized duplicates, slugs
 //     exist in catalog.js, length bound, SKIP keys empty, counters.
 import fs from "node:fs";
@@ -218,6 +219,50 @@ const deniedHitScoped = (lang, s, slug) => {
   }
   const denyTotal = Object.entries(deny).filter(([k]) => !k.startsWith("_")).reduce((n, [, v]) => n + v.length, 0);
   console.log(`kw2 counters: local-forms phrases=${lfTotal} combos=${lfCombos} denylist patterns=${denyTotal} question langs=${Object.keys(qs).filter((k) => !k.startsWith("_")).length}`);
+}
+
+
+// --- 12. Surfaces coverage manifest closure guard (2026-12-16) ---
+// 3,422 evidenced phrases are staged for new surfaces (faq/calculator/
+// alerts/internal-search/comparison/related) but NOT installed: opening
+// surfaces needs an owner decision + native review of display languages
+// (0/97) + a measured dist file count. This section pins the manifest
+// counts and fails on any premature install, so staged data cannot slip
+// in unguarded (a `_surfaces` key would otherwise be skipped by sections
+// 3/7/11) and publishable cannot flip silently. Opening surfaces must
+// update the manifest and this guard together in the opening PR.
+{
+  let man = null;
+  try { man = JSON.parse(fs.readFileSync(path.join(root, "../docs/seo/phase-8/surfaces-coverage-manifest.json"), "utf8")); }
+  catch (e) { fail(`surfaces manifest: missing or invalid JSON (${e.message})`); }
+  if (man) {
+    if (man.publishable !== false) fail("surfaces manifest: publishable must stay false until the opening PR");
+    if (man.installable_today_without_owner_native_dist_decision !== 0) fail("surfaces manifest: installable_today must stay 0 until owner+native+dist gates clear");
+    const st = man.layers?.surfaces_staged ?? {};
+    const bySurface = Object.values(st.by_surface ?? {}).reduce((n, v) => n + v, 0);
+    const byRisk = Object.values(st.risk_split ?? {}).reduce((n, v) => n + v, 0);
+    if (st.total !== 3422 || bySurface !== 3422) fail(`surfaces manifest: staged total/by_surface must be 3422 (got ${st.total}/${bySurface})`);
+    if (byRisk !== 3422) fail(`surfaces manifest: risk_split must sum to 3422 (got ${byRisk})`);
+    if (st.risk_split?.low_risk_calculator_related !== (st.by_surface?.calculator ?? 0) + (st.by_surface?.related ?? 0)) fail("surfaces manifest: low_risk must equal calculator+related");
+    const waves = man.layers?.evidence_waves_2026_12_16 ?? {};
+    const waveParts = (waves.already_installed_same_combo ?? 0) + (waves.blocked_lang_ru ?? 0) + (waves.combo_not_published ?? 0) + (waves.capped_at_8 ?? 0) + (waves.safe_delta_within_caps ?? 0);
+    if ((waves.wave1_rows ?? 0) + (waves.wave2_rows ?? 0) !== waveParts) fail(`surfaces manifest: evidence waves must reconcile (rows=${(waves.wave1_rows ?? 0) + (waves.wave2_rows ?? 0)} parts=${waveParts})`);
+    // Installed counters must match the manifest, so any future install
+    // diff is forced to update the manifest in the same PR.
+    let lfTotal = 0, lfCombos = 0;
+    for (const [combo, bySlug] of Object.entries(forms)) {
+      if (combo.startsWith("_")) continue;
+      lfCombos++;
+      for (const phrases of Object.values(bySlug)) if (Array.isArray(phrases)) lfTotal += phrases.length;
+    }
+    const inst = man.layers?.installed_local_forms ?? {};
+    if (inst.phrases !== lfTotal || inst.combos !== lfCombos) fail(`surfaces manifest: installed local-forms drift (manifest ${inst.phrases}/${inst.combos} vs actual ${lfTotal}/${lfCombos}) — update the manifest in the same PR`);
+    console.log(`kw2 surfaces manifest: staged=${st.total} low=${st.risk_split?.low_risk_calculator_related} conditional=${st.risk_split?.conditional_faq_comparison} nonprominent=${st.risk_split?.non_prominent_only_alerts_internal_search} waves_safe_delta=${waves.safe_delta_within_caps} publishable=false installable_today=0`);
+  }
+  // Negative guard: no surfaces data or accessor before the opening PR.
+  if ("surfaces" in forms || "_surfaces" in forms) fail("local-forms: surfaces/_surfaces key present before the surfaces-opening PR (unguarded staged data)");
+  if (kw2.includes("surfacesFor")) fail("kw2.ts: surfacesFor accessor present before the surfaces-opening PR");
+  if (page.includes("surfacesFor")) fail("AssetPage.astro: surfacesFor present before the surfaces-opening PR");
 }
 
 console.log(bad ? `check-kw2: ${bad} problem(s)` : `check-kw2: OK (${kw2Files.length} kw2 tables, SKIP=${skipA || "(none)"}, ${Object.keys(qs).filter((k) => !k.startsWith("_")).length} question-stem languages)`);
