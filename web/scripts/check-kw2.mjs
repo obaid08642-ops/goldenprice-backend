@@ -244,9 +244,9 @@ const deniedHitScoped = (lang, s, slug) => {
     if (st.total !== 3422 || bySurface !== 3422) fail(`surfaces manifest: staged total/by_surface must be 3422 (got ${st.total}/${bySurface})`);
     if (byRisk !== 3422) fail(`surfaces manifest: risk_split must sum to 3422 (got ${byRisk})`);
     if (st.risk_split?.low_risk_calculator_related !== (st.by_surface?.calculator ?? 0) + (st.by_surface?.related ?? 0)) fail("surfaces manifest: low_risk must equal calculator+related");
-    const ledger = man.layers?.evidence_ledger_2026_12_17_1300 ?? {};
+    const ledger = man.layers?.evidence_ledger_2026_12_17_1310 ?? {};
     const ledgerParts = (ledger.ready_at_gates ?? 0) + (ledger.conditional ?? 0) + (ledger.blocked ?? 0) + (ledger.already_in_existing_layers ?? 0);
-    if (ledger.unique_phrases !== 5675 || ledgerParts !== 5675) fail(`surfaces manifest: evidence ledger must reconcile to 5675 (got ${ledger.unique_phrases}/${ledgerParts})`);
+    if (ledger.unique_phrases !== 5704 || ledgerParts !== 5704) fail(`surfaces manifest: evidence ledger must reconcile to 5704 (got ${ledger.unique_phrases}/${ledgerParts})`);
     if ((ledger.ready_existing_local_forms ?? 0) + (ledger.ready_new_surface_low_risk ?? 0) !== ledger.ready_at_gates) fail("surfaces manifest: ready split must equal ready_at_gates");
     if (ledger.net_new_upper_bound !== ledger.unique_phrases - ledger.already_in_existing_layers) fail("surfaces manifest: ledger net_new_upper_bound must equal unique minus already");
     if (ledger.displayable_today !== 0) fail("surfaces manifest: ledger displayable_today must stay 0 until owner+native+dist gates clear");
