@@ -19,9 +19,10 @@
 // a stale pipeline instead.
 // Usage (from web/): node scripts/check-change-watch.mjs
 // CHANGE_WATCH_TODAY=YYYY-MM-DD overrides "today" (tests).
-import { HARD_CAP_DAYS, loadAll, nextDue, parseDate, iso } from "./change-watch.mjs";
+import { HARD_CAP_DAYS, loadAll, nextDue, parseDate, iso, validDay } from "./change-watch.mjs";
 
 const today = parseDate(process.env.CHANGE_WATCH_TODAY || iso(new Date()));
+if (Number.isNaN(today.getTime())) { console.log("FAIL\nCHANGE_WATCH_TODAY is not a calendar-valid YYYY-MM-DD date"); process.exit(1); }
 const { registry, data, auto } = loadAll(".");
 const errs = [];
 const CADENCES = ["weekly", "monthly", "quarterly", "annual", "frozen", "automated"];
@@ -38,6 +39,10 @@ for (const [cc, e] of Object.entries(registry.countries)) {
   const row = e.mode === "automated" ? auto.fuel[cc] : data[cc]?.fuel;
   if (!row) { if (e.mode !== "automated") errs.push(`${cc}: registry entry has no fuel row`); continue; }
   if (e.rowDate !== row.date) errs.push(`${cc}: registry rowDate ${e.rowDate} != row date ${row.date} (registry drift)`);
+  // Calendar validity first: NaN ages make every cap/future comparison
+  // false, so a garbage row date used to sail past the 550-day hard cap.
+  for (const [k, v] of [["row date", row.date], ["lastVerified", e.lastVerified], ["nextDue", e.nextDue], ...(e.dueAnchor ? [["dueAnchor", e.dueAnchor]] : [])])
+    if (!validDay(v)) errs.push(`${cc}: ${k} ${v} is not a calendar-valid YYYY-MM-DD date`);
   if (parseDate(e.lastVerified) < parseDate(row.date)) errs.push(`${cc}: lastVerified ${e.lastVerified} predates row date ${row.date}`);
   if (e.nextDue !== nextDue(e)) errs.push(`${cc}: stored nextDue ${e.nextDue} != computed ${nextDue(e)}`);
   if (e.mode === "auto") {
@@ -52,6 +57,7 @@ for (const [cc, e] of Object.entries(registry.countries)) {
     if (age < -2) errs.push(`${cc}: fuel row date ${row.date} is in the future`);
   }
 }
+if (!Object.keys(registry.countries).length) errs.push("fuel-watch registry is empty (vacuous pass refused)"); // 0320
 console.log(errs.length ? "FAIL\n" + errs.join("\n")
   : `OK (${Object.keys(registry.countries).length} watched fuel countries)`);
 process.exit(errs.length ? 1 : 0);

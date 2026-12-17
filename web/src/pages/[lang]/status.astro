@@ -2,8 +2,8 @@
 import Base from "../../layouts/Base.astro";
 import AdSlot from "../../components/AdSlot.astro";
 import "../../i18n/load";
-import { COUNTRIES, langsFor } from "../../data/countries";
-import { SITE_NAME } from "../../lib/paths";
+import { COUNTRIES } from "../../data/countries";
+import { SITE_NAME, langHomeCountry } from "../../lib/paths";
 import { STATUS } from "../../data/status";
 export function getStaticPaths() {
   return (["en", "ar"] as const).map((lang) => ({ params: { lang }, props: { lang } }));
@@ -15,7 +15,7 @@ const alternates = [
   { hreflang: "ar", href: `/ar/status/` },
   { hreflang: "x-default", href: `/en/status/` },
 ];
-const country = COUNTRIES.find((x) => langsFor(x)[0] === lang) ?? COUNTRIES.find((x) => langsFor(x).includes(lang)) ?? COUNTRIES.find((x) => x.code === "US")!;
+const country = langHomeCountry(lang) ?? COUNTRIES.find((c) => c.code === "US")!; // 0335: home-country pins (zh->CN, zh-tw->TW, ru->RU, en->US, ka->GE) — the raw first-match scan landed en on IE, zh on SG, zh-tw on HK, ru on KZ
 const api = import.meta.env.PUBLIC_API_URL || "https://api.radarprice.org";
 const ui = { fresh: s.fresh, stale: s.stale, error: s.error, feed: lang === "ar" ? "مصدر رادار الأسعار" : "Radar Price feed" };
 
@@ -65,21 +65,39 @@ const stHead = stAr ? "كيف تقرأ حداثة البيانات دون أن �
     const api = page.dataset.api!;
     const ui = JSON.parse(page.dataset.ui || "{}");
     const body = document.getElementById("st-body")!;
-    const age = (sec: number) => (sec < 60 ? `${sec}s` : sec < 3600 ? `${Math.floor(sec / 60)}m` : sec < 86400 ? `${Math.floor(sec / 3600)}h` : `${Math.floor(sec / 86400)}d`);
+    // 0153: a missing/NaN/negative ageSec rendered "NaNd"/"-5s" and counted
+    // as fresh-or-stale by accident; invalid ages show the dash and stale.
+    // 0755: a huge finite ageSec (epoch-ms or epoch-sec sent as an age)
+    // rendered astronomical days ("20370370d"); an age implying a last
+    // update before 2000-01-01 (the plausibleStamp window, 0720) is not a
+    // real feed age, so it takes the same dash. Honest stale ages below
+    // that bound still show in full.
+    const age = (sec: number) => (!Number.isFinite(sec) || sec < 0 || sec > (Date.now() - Date.UTC(2000, 0, 1)) / 1000 ? "—" : sec < 60 ? `${Math.floor(sec)}s` : sec < 3600 ? `${Math.floor(sec / 60)}m` : sec < 86400 ? `${Math.floor(sec / 3600)}h` : `${Math.floor(sec / 86400)}d`);
+    let loadBusy = false; // 0153: interval + visibilitychange could overlap a slow fetch; an older response then overwrote a newer one
     async function load() {
+      if (loadBusy) return;
+      loadBusy = true;
+      const ctl = new AbortController();
+      const tm = setTimeout(() => ctl.abort(), 15_000);
       try {
-        const j = await fetch(`${api}/api/status`).then((r) => r.json());
+        const j = await fetch(`${api}/api/status`, { signal: ctl.signal }).then((r) => r.json());
         if (!j?.ok || !Array.isArray(j.feeds)) throw new Error("bad");
-        body.innerHTML = j.feeds.map((f: any, i: number) => {
-          const fresh = f.ageSec <= 900;
+        const html = j.feeds.map((f: any, i: number) => {
+          const sec = f?.ageSec; // 0755: a null feed element threw here and the catch replaced the whole table with the error row; it now shows dash+stale in its own numbered row
+          const fresh = Number.isFinite(sec) && sec >= 0 && sec <= 900;
           const name = `${ui.feed} ${i + 1}`; // upstream feed ids are never displayed (owner rule)
-          return `<tr><td>${name}</td><td class="n">${age(f.ageSec)}</td><td><span class="sdot ${fresh ? "fresh" : "stale"}"></span>${fresh ? ui.fresh : ui.stale}</td></tr>`;
+          return `<tr><th scope="row">${name}</th><td class="n">${age(sec)}</td><td><span class="sdot ${fresh ? "fresh" : "stale"}"></span>${fresh ? ui.fresh : ui.stale}</td></tr>`;
         }).join("");
+        if (body.innerHTML !== html) body.innerHTML = html; // 0310: 60 s poll re-parsed the whole table even when no age bucket moved
       } catch {
-        body.innerHTML = `<tr><td colspan="3" class="k">${ui.error}</td></tr>`;
-      }
+        // 0315: a repeated failure re-parsed the identical error row
+        // every 60 s poll (the success path got its skip in 0310).
+        const errHtml = `<tr><td colspan="3" class="k">${ui.error}</td></tr>`;
+        if (body.innerHTML !== errHtml) body.innerHTML = errHtml;
+      } finally { clearTimeout(tm); loadBusy = false; }
     }
     load();
-    setInterval(load, 60_000);
+    setInterval(() => { if (!document.hidden) load(); }, 60_000); // 0130: no polling from hidden tabs (live.ts pattern); refresh on return
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
   </script>
 </Base>

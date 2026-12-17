@@ -1,22 +1,33 @@
 // Usage: node scripts/check-retail.mjs <CC> [<CC> ...]   (run from web/)
 import fs from "node:fs";
 let bad = 0;
-const num = (v, lo, hi) => v === null || (typeof v === "number" && v >= lo && v <= hi);
-for (const cc of process.argv.slice(2)) {
+const num = (v, lo, hi) => v === null || (typeof v === "number" && Number.isFinite(v) && v >= lo && v <= hi);
+const validDay = (s) => {
+  if (typeof s !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const [y, m, d] = s.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+};
+const ccs = process.argv.slice(2);
+if (!ccs.length) { console.log("FAIL: no country codes given (vacuous pass refused)"); process.exit(1); }
+for (const cc of ccs) {
   const errs = []; let d;
   try { d = JSON.parse(fs.readFileSync(`src/data/retail/${cc}.json`, "utf8")); } catch (e) { console.log(`${cc}: INVALID JSON ${e.message}`); bad++; continue; }
+  if (!d || typeof d !== "object" || Array.isArray(d)) { console.log(`${cc}: FAIL\n  top level must be an object`); bad++; continue; }
   if (d.country !== cc) errs.push("country code mismatch");
   if (![1, 2].includes(d.tier)) errs.push("tier must be 1 or 2");
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(d.verifiedAt || "")) errs.push("verifiedAt YYYY-MM-DD");
+  if (!validDay(d.verifiedAt)) errs.push("verifiedAt must be a calendar-valid YYYY-MM-DD date");
+  else if ((Date.now() - Date.parse(d.verifiedAt)) / 864e5 < -2) errs.push(`verifiedAt ${d.verifiedAt} is in the future`);
   if (!["low", "medium", "high"].includes(d.confidence)) errs.push("confidence low|medium|high");
   if (!Array.isArray(d.sources) || d.sources.length < (d.tier === 1 ? 3 : 1)) errs.push(`need >= ${d.tier === 1 ? 3 : 1} sources`);
-  else d.sources.forEach((s, i) => { if (d.confidence !== "low" && (typeof s.quote !== "string" || s.quote.length < 20)) errs.push(`sources[${i}].quote (verbatim sentence read on the page, 20+ chars) is required unless confidence is low`); if (!/^https?:\/\//.test(s.url || "")) errs.push(`sources[${i}].url`); if (!s.what) errs.push(`sources[${i}].what`); });
+  else d.sources.forEach((s0, i) => { const s = s0 && typeof s0 === "object" ? s0 : {}; if (d.confidence !== "low" && (typeof s.quote !== "string" || s.quote.length < 20)) errs.push(`sources[${i}].quote (verbatim sentence read on the page, 20+ chars) is required unless confidence is low`); if (!/^https?:\/\//.test(s.url || "")) errs.push(`sources[${i}].url`); if (!s.what) errs.push(`sources[${i}].what`); });
   for (const m of ["gold", "silver"]) {
-    const g = d[m]; if (!g) { errs.push(`missing ${m}`); continue; }
+    const g = d[m]; if (!g || typeof g !== "object" || Array.isArray(g)) { errs.push(`missing ${m} object`); continue; }
     for (const k of ["vatJewelryPct", "vatBullionPct", "importDutyPct"]) if (!(k in g) || !num(g[k], 0, 40)) errs.push(`${m}.${k} must be number 0-40 or null`);
     for (const k of ["makingPct", "usedGoldDiscountPct"]) {
       const v = g[k]; if (v === undefined) { errs.push(`${m}.${k} missing (use null)`); continue; }
-      if (v !== null) { for (const f of ["typical", "min", "max"]) if (f in v && !num(v[f], 0, k === "makingPct" ? 35 : 60)) errs.push(`${m}.${k}.${f} out of range`); if (!("typical" in v)) errs.push(`${m}.${k}.typical required`); }
+      if (v !== null && (typeof v !== "object" || Array.isArray(v))) errs.push(`${m}.${k} must be an object or null`);
+      else if (v !== null) { for (const f of ["typical", "min", "max"]) if (f in v && !num(v[f], 0, k === "makingPct" ? 35 : 60)) errs.push(`${m}.${k}.${f} out of range`); if (!("typical" in v)) errs.push(`${m}.${k}.typical required`); }
     }
     if (!g.barPremiumPct || typeof g.barPremiumPct !== "object") errs.push(`${m}.barPremiumPct must be an object (may be empty)`);
     else {
@@ -45,7 +56,7 @@ for (const cc of process.argv.slice(2)) {
         if (!(age >= -1 && age <= 120)) errs.push(`${m}.barPremiumPct ladder stale: verifiedAt ${d.verifiedAt} (>120d)`);
       }
     }
-    if (g.barBuybackDiscountPct !== null && g.barBuybackDiscountPct !== undefined && !num(g.barBuybackDiscountPct.typical, 0, 40)) errs.push(`${m}.barBuybackDiscountPct.typical`);
+    if (g.barBuybackDiscountPct !== null && g.barBuybackDiscountPct !== undefined && (typeof g.barBuybackDiscountPct !== "object" || !num(g.barBuybackDiscountPct.typical, 0, 40))) errs.push(`${m}.barBuybackDiscountPct.typical`);
   }
   if (typeof d.notes !== "string" || d.notes.length > 400) errs.push("notes string <= 400 chars");
   console.log(errs.length ? `${cc}: FAIL\n  ` + errs.join("\n  ") : `${cc}: OK`); if (errs.length) bad++;

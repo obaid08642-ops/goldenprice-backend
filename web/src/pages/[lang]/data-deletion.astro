@@ -1,8 +1,8 @@
 ---
 import Base from "../../layouts/Base.astro";
 import "../../i18n/load";
-import { COUNTRIES, langsFor } from "../../data/countries";
-import { SITE_NAME } from "../../lib/paths";
+import { COUNTRIES } from "../../data/countries";
+import { SITE_NAME, langHomeCountry } from "../../lib/paths";
 import { DELETION } from "../../data/deletion";
 export function getStaticPaths() {
   return (["en", "ar"] as const).map((lang) => ({ params: { lang }, props: { lang } }));
@@ -14,7 +14,7 @@ const alternates = [
   { hreflang: "ar", href: `/ar/data-deletion/` },
   { hreflang: "x-default", href: `/en/data-deletion/` },
 ];
-const country = COUNTRIES.find((x) => langsFor(x)[0] === lang) ?? COUNTRIES.find((x) => langsFor(x).includes(lang)) ?? COUNTRIES.find((x) => x.code === "US")!;
+const country = langHomeCountry(lang) ?? COUNTRIES.find((c) => c.code === "US")!; // 0335: home-country pins (zh->CN, zh-tw->TW, ru->RU, en->US, ka->GE) — the raw first-match scan landed en on IE, zh on SG, zh-tw on HK, ru on KZ
 
 // Editorial batch 5: deep original piece, EN/AR (this route is en/ar only).
 // Figures computed from this page's own item/exception lists above.

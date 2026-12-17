@@ -97,10 +97,15 @@ const deniedHit = (lang, s) => { const p = normS(s); return [...(deny["*"] ?? []
 // it are still filtered at compose/render time by isDenied in kw2.ts.
 const deniedPhraseHit = (lang, s) => { const p = normS(s); return [...(deny["*"] ?? []), ...(deny[lang] ?? [])].some((pat) => pat && normS(pat) !== p && p.includes(normS(pat))); };
 const titleKeys = ["title", "desc", "title_idx", "desc_idx", "tail_title", "tail_desc", "list_title", "list_desc"];
+// 0325: missing/emptied dict dirs, keyword dir or records dir used to
+// skip their sections silently (vacuous pass). Censuses below fail loud;
+// the 97-dict count matches check-copy-truth/check-source-names.
+let kw2DictCount = 0;
 for (const dir of ["src/i18n/lang", "src/i18n/lang-world"]) {
   const abs = path.join(root, dir);
-  if (!fs.existsSync(abs)) continue;
+  if (!fs.existsSync(abs)) { fail(`${dir}: dict dir missing — gate not exercised`); continue; }
   for (const f of fs.readdirSync(abs).filter((x) => x.endsWith(".json"))) {
+    kw2DictCount++;
     const lang = f.replace(/\.json$/, "");
     let d; try { d = JSON.parse(read(`${dir}/${f}`)); } catch { continue; }
     for (const [k, v] of Object.entries(d.kw ?? {})) if (typeof v === "string" && v.includes(" ") && deniedPhraseHit(lang, v)) fail(`dict ${lang} kw.${k} contains a denylisted pattern: ${v}`);
@@ -116,13 +121,16 @@ for (const dir of ["src/i18n/lang", "src/i18n/lang-world"]) {
 }
 for (const [combo, bySlug] of Object.entries(forms)) { if (combo.startsWith("_")) continue; const lang = combo.split("-")[0]; for (const arr of Object.values(bySlug)) for (const s of arr) if (deniedHit(lang, s)) fail(`local-forms ${combo}: denylisted phrase survives: ${s}`); }
 for (const [lang, arr] of Object.entries(qs)) { if (lang.startsWith("_")) continue; for (const s of arr) if (deniedHit(lang, s)) fail(`questions ${lang}: denylisted stem: ${s}`); }
+if (kw2DictCount !== 97) fail(`expected 97 dicts title-checked, found ${kw2DictCount} — gate not exercised`);
 let deniedTops = 0, totalTops = 0;
 const kwDir = path.join(root, "src/data/keywords");
-if (fs.existsSync(kwDir)) for (const f of fs.readdirSync(kwDir).filter((x) => x.endsWith(".json"))) {
+if (!fs.existsSync(kwDir)) fail("src/data/keywords: dir missing — harvested-top census not exercised");
+else for (const f of fs.readdirSync(kwDir).filter((x) => x.endsWith(".json"))) {
   const lang = f.split("-")[0];
   let d; try { d = JSON.parse(read(`src/data/keywords/${f}`)); } catch { continue; }
   for (const [k, arr] of Object.entries(d)) { if (k.endsWith("__structured") || k === "_general" || !Array.isArray(arr) || !arr[0]) continue; totalTops++; if (deniedHit(lang, arr[0])) deniedTops++; }
 }
+if (!totalTops) fail("no harvested top phrases counted — safety census not exercised");
 console.log(`check-kw2 safety: ${deniedTops}/${totalTops} harvested top phrases are denylist-dropped at render`);
 
 // --- 8/9. Keyword-mastery record guards (B0, standards section 3.5) ---
@@ -132,7 +140,10 @@ console.log(`check-kw2 safety: ${deniedTops}/${totalTops} harvested top phrases 
 // 9. Every local-forms addition a record declares must carry a citation and
 //    must be present in local-forms.json — no citation, no wiring.
 const recDir = path.join(root, "src/data/kw2/records");
-if (fs.existsSync(recDir)) for (const f of fs.readdirSync(recDir).filter((x) => x.endsWith(".json"))) {
+let recCount = 0;
+if (!fs.existsSync(recDir)) fail("src/data/kw2/records: dir missing — record guards not exercised");
+else for (const f of fs.readdirSync(recDir).filter((x) => x.endsWith(".json"))) {
+  recCount++;
   let rec; try { rec = JSON.parse(read(`src/data/kw2/records/${f}`)); } catch { fail(`records/${f} is not valid JSON`); continue; }
   for (const p of rec.phrases ?? []) {
     if (typeof p.satisfiable_by === "string" && p.satisfiable_by.startsWith("DENIED") && !deniedHit(p.lang, p.text)) fail(`records/${f}: phrase marked DENIED is not denylist-dropped (${p.lang}): ${p.text}`);
@@ -143,6 +154,11 @@ if (fs.existsSync(recDir)) for (const f of fs.readdirSync(recDir).filter((x) => 
     if (!wired.includes(lf.form)) fail(`records/${f}: local form declared but not wired in local-forms.json (${lf.combo}): ${lf.form}`);
   }
 }
+
+if (!recCount) fail("src/data/kw2/records: no records checked — record guards not exercised");
+for (const [name, table] of [["local-forms", forms], ["cities", cities], ["questions", qs]])
+  if (!Object.keys(table).filter((k) => !k.startsWith("_")).length)
+    fail(`kw2/${name}.json: no entries — table gate not exercised`);
 
 // --- 10. Phase-2 engine guards (2026-12-06) ---
 // (a) Every denylist pattern is stored in normalized form (normS): a pattern

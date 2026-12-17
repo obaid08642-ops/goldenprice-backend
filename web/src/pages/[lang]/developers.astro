@@ -2,20 +2,20 @@
 import Base from "../../layouts/Base.astro";
 import AdSlot from "../../components/AdSlot.astro";
 import "../../i18n/load";
-import { COUNTRIES, langsFor } from "../../data/countries";
+import { COUNTRIES } from "../../data/countries";
 import { ALL_LANGS, LANG_CODES, type Lang } from "../../data/languages";
 import { ASSETS, KINDS } from "../../data/assets";
 import { assetName } from "../../lib/render";
 import { t } from "../../i18n/ui";
 import { countryName, fmt } from "../../lib/format";
-import { SITE_NAME } from "../../lib/paths";
+import { SITE_NAME, langHomeCountry } from "../../lib/paths";
 import { PLANS } from "../../../../plans.js";
 import { WIDGET } from "../../data/widget";
 import { STATUS } from "../../data/status";
 export function getStaticPaths() { return LANG_CODES.map((lang) => ({ params: { lang }, props: { lang } })); }
 const { lang } = Astro.props as { lang: Lang };
 const alternates = [...ALL_LANGS.map((l) => ({ hreflang: l.code, href: `/${l.code}/developers/` })), { hreflang: "x-default", href: `/en/developers/` }];
-const country = COUNTRIES.find((c) => langsFor(c)[0] === lang) ?? COUNTRIES.find((c) => langsFor(c).includes(lang)) ?? COUNTRIES.find((c) => c.code === "US")!;
+const country = langHomeCountry(lang) ?? COUNTRIES.find((c) => c.code === "US")!; // 0335: home-country pins (zh->CN, zh-tw->TW, ru->RU, en->US, ka->GE) — the raw first-match scan landed en on IE, zh on SG, zh-tw on HK, ru on KZ
 const api = (import.meta.env.PUBLIC_API_URL as string) || "https://api.radarprice.org";
 // Printed API base for customers: /v1 is proxied through the site domain
 // (web/functions/v1/[[path]].js), so the public base is radarprice.org.
@@ -91,7 +91,7 @@ const boot = JSON.stringify({ api, kinds: KINDS, catNames, ui, assets: ASSETS.ma
     <AdSlot name="mid" lang={lang} />
 
     <section class="card"><h2>{t(lang, "dv_plans")}</h2><div class="tbl"><table class="twide"><thead><tr><th scope="col">{t(lang, "dv_plan")}</th><th class="n" scope="col">{t(lang, "dv_price")}</th><th class="n" scope="col">{t(lang, "dv_reqmo")}</th><th class="n" scope="col">{t(lang, "dv_cred_day")}</th><th class="n" scope="col">{t(lang, "dv_permin")}</th><th class="n" scope="col">{t(lang, "dv_bandwidth")}</th><th scope="col">{t(lang, "dv_assets_col")}</th></tr></thead><tbody>
-      {Object.entries(PLANS).map(([k, p]: [string, any]) => <tr><td><b>{p.name}</b></td><td class="n">{p.price ? `$${p.price}/mo` : t(lang, "dv_free_word")}</td><td class="n">{fmt(lang, p.monthly || 0, 0)}</td><td class="n">{fmt(lang, p.daily || 0, 0)}</td><td class="n">{p.perMin}</td><td class="n">{p.bandwidthMB >= 1024 ? `${p.bandwidthMB / 1024} GB` : `${p.bandwidthMB} MB`}</td><td>{k === "starter" ? t(lang, "dv_scope_starter") : k === "local" ? t(lang, "dv_scope_local") : t(lang, "dv_scope_all")}</td></tr>)}
+      {Object.entries(PLANS).map(([k, p]: [string, any]) => <tr><th scope="row"><b>{p.name}</b></th><td class="n">{p.price ? `$${p.price}/mo` : t(lang, "dv_free_word")}</td><td class="n">{fmt(lang, p.monthly || 0, 0)}</td><td class="n">{fmt(lang, p.daily || 0, 0)}</td><td class="n">{p.perMin}</td><td class="n">{p.bandwidthMB >= 1024 ? `${p.bandwidthMB / 1024} GB` : `${p.bandwidthMB} MB`}</td><td>{k === "starter" ? t(lang, "dv_scope_starter") : k === "local" ? t(lang, "dv_scope_local") : t(lang, "dv_scope_all")}</td></tr>)}
     </tbody></table></div><div class="k small">{t(lang, "dv_plans_note")} <a href={`/${lang}/contact/`}>{t(lang, "dv_contact_us")}</a>.</div></section>
 
     <section class="card"><h2>{t(lang, "dv_getkey")}</h2>
@@ -107,7 +107,7 @@ const boot = JSON.stringify({ api, kinds: KINDS, catNames, ui, assets: ASSETS.ma
         <button class="btn" type="submit" id="req-btn">{t(lang, "dv_req_free")}</button><div class="msg" id="req-msg" role="status"></div></form>
       <div class="k" id="app-note" hidden><p>{t(lang, "dv_app_note")}</p><p><a class="btn" href={`https://radarprice.org/${lang}/developers/`} target="_system" rel="noopener">{t(lang, "dv_app_btn")}</a></p></div>
       <div id="status-box" hidden><h3>{t(lang, "dv_your_request")}</h3><div id="status-text" class="msg"></div><pre id="key-out" hidden></pre></div>
-      <form class="form" id="chk-form"><div class="conv"><label>{t(lang, "dv_req_id")}<input name="id" inputmode="numeric" /></label><label>{t(lang, "dv_status_code")}<input name="token" /></label></div><button class="btn" type="submit">{t(lang, "dv_check")}</button></form>
+      <form class="form" id="chk-form"><div class="conv"><label>{t(lang, "dv_req_id")}<input name="id" inputmode="numeric" required autocomplete="off" /></label><label>{t(lang, "dv_status_code")}<input name="token" required autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" /></label></div><button class="btn" type="submit">{t(lang, "dv_check")}</button></form>
     </section>
 
     <section class="card"><h2>{t(lang, "dv_quick")}</h2>
@@ -115,11 +115,11 @@ const boot = JSON.stringify({ api, kinds: KINDS, catNames, ui, assets: ASSETS.ma
 curl -H "x-api-key: YOUR_KEY" "${pubApi}/v1/chart/GOLD?days=365"
 curl -H "x-api-key: YOUR_KEY" ${pubApi}/v1/rates`}</pre>
       <div class="tbl"><table><thead><tr><th scope="col">{t(lang, "dv_endpoint")}</th><th scope="col">{t(lang, "dv_returns")}</th></tr></thead><tbody>
-        <tr><td><code>/v1/overview</code></td><td>{t(lang, "dv_ep_overview")}</td></tr>
-        <tr><td><code>/v1/chart/SYMBOL?days=365&amp;points=400</code></td><td>{t(lang, "dv_ep_chart")}</td></tr>
-        <tr><td><code>/v1/rates</code></td><td>{t(lang, "dv_ep_rates")}</td></tr>
-        <tr><td><code>/v1/symbols</code></td><td>{t(lang, "dv_ep_symbols")}</td></tr>
-        <tr><td><code>/v1/usage</code></td><td>{t(lang, "dv_ep_usage")}</td></tr></tbody></table></div>
+        <tr><th scope="row"><code>/v1/overview</code></th><td>{t(lang, "dv_ep_overview")}</td></tr>
+        <tr><th scope="row"><code>/v1/chart/SYMBOL?days=365&amp;points=400</code></th><td>{t(lang, "dv_ep_chart")}</td></tr>
+        <tr><th scope="row"><code>/v1/rates</code></th><td>{t(lang, "dv_ep_rates")}</td></tr>
+        <tr><th scope="row"><code>/v1/symbols</code></th><td>{t(lang, "dv_ep_symbols")}</td></tr>
+        <tr><th scope="row"><code>/v1/usage</code></th><td>{t(lang, "dv_ep_usage")}</td></tr></tbody></table></div>
       <div class="k small">{t(lang, "dv_headers_note")}</div></section>
 
     <section class="card"><h2>{t(lang, "dv_mcp_title")}</h2>
@@ -164,33 +164,52 @@ curl -H "x-api-key: YOUR_KEY" ${pubApi}/v1/rates`}</pre>
       $("app-note").hidden = false;
     }
     // only offer payment methods the server has switched on
-    fetch(`${boot.api}/v1/plans`).then((r) => r.json()).then((j) => { const sel = document.querySelector('select[name="provider"]') as HTMLSelectElement; for (const o of [...sel.options]) if (j.providers && !j.providers[o.value]) o.remove(); if (j.providers && !sel.options.length) { for (const o of [...plan.options]) if (o.value !== "free") o.remove(); } }).catch(() => {});
+    (() => { const ctl = new AbortController(); setTimeout(() => ctl.abort(), 15000); return fetch(`${boot.api}/v1/plans`, { signal: ctl.signal }); })().then((r) => r.json()) /* 0300: hung plans fetch left disabled providers offered */.then((j) => { const sel = document.querySelector('select[name="provider"]') as HTMLSelectElement; for (const o of [...sel.options]) if (j.providers && !j.providers[o.value]) o.remove(); if (j.providers && !sel.options.length) { for (const o of [...plan.options]) if (o.value !== "free") o.remove(); } }).catch(() => {});
     const fill = (s: string, v: Record<string, string | number>) => String(s || "").replace(/\{(\w+)\}/g, (_m, n) => String(v[n] ?? ""));
-    const showStatus = (j: any, id: number, token: string) => {
+    const showStatus = (j: any, id: number, token: string, focus = false) => {
       $("status-box").hidden = false;
       const t = $("status-text"); t.className = "msg" + (j.status === "approved" ? " ok" : "");
       t.textContent = j.status === "approved" ? ui.approved : j.status === "pending" ? fill(ui.pending, { id, token }) : j.status === "awaiting_payment" ? ui.awaiting : j.status === "rejected" ? fill(ui.rejected, { note: j.note || "" }) : fill(ui.status, { status: j.status });
       const out = $("key-out"); out.hidden = !j.key; if (j.key) out.textContent = j.key;
+      // 0134: user-initiated checks move focus to the result heading;
+      // the auto-check from query params on load must not steal it.
+      if (focus) { const h = $("status-box").querySelector<HTMLElement>("h3"); h?.setAttribute("tabindex", "-1"); h?.focus(); }
     };
-    const check = async (id: string, token: string) => {
-      try { const r = await fetch(`${boot.api}/api/keys/status?id=${encodeURIComponent(id)}&token=${encodeURIComponent(token)}`); const j = await r.json(); if (!r.ok) throw 0; showStatus(j, Number(id), token); } catch { $("status-box").hidden = false; $("status-text").className = "msg err"; $("status-text").textContent = ui.notfound; }
+    const timed = () => { const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 20000); return { signal: ctl.signal, done: () => clearTimeout(tm) }; }; // 0255: a hung request must not lock the 0134 guards (or leave "…") forever
+    let checking = false; // 0134: double-submit guard
+    const check = async (id: string, token: string, focus = false) => {
+      if (checking) return;
+      checking = true;
+      const ps = timed();
+      try { const r = await fetch(`${boot.api}/api/keys/status?id=${encodeURIComponent(id)}&token=${encodeURIComponent(token)}`, { signal: ps.signal }); const j = await r.json(); if (!r.ok) throw 0; showStatus(j, Number(id), token, focus); } catch { $("status-box").hidden = false; $("status-text").className = "msg err"; $("status-text").textContent = ui.notfound; if (focus) { $("status-text").setAttribute("tabindex", "-1"); $("status-text").focus(); } } finally { ps.done(); checking = false; }
     };
+    let requesting = false; // 0134: double-submit guard (duplicate key/checkout requests)
     $("req-form").addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (requesting) return;
+      requesting = true;
       const f = e.target as HTMLFormElement, fd = new FormData(f), msg = $("req-msg");
       const kinds = fd.getAll("kind").map(String), syms = String(fd.get("syms") || "").split(/[,\s]+/).filter(Boolean).map((s) => s.toUpperCase());
       const scopes = [...(kinds.includes("all") ? ["all"] : kinds.map((k) => `kind:${k}`)), ...syms.map((s) => `sym:${s}`)];
       msg.className = "msg"; msg.textContent = "…";
+      const ps = timed();
       try {
         const free = fd.get("plan") === "free";
-        const r = await fetch(boot.api + (free ? "/api/keys" : "/api/billing/checkout"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: fd.get("email"), plan: fd.get("plan"), provider: fd.get("provider"), purpose: fd.get("purpose"), scopes, website: fd.get("website") }) });
+        const r = await fetch(boot.api + (free ? "/api/keys" : "/api/billing/checkout"), { method: "POST", headers: { "Content-Type": "application/json" }, signal: ps.signal, body: JSON.stringify({ email: fd.get("email"), plan: fd.get("plan"), provider: fd.get("provider"), purpose: fd.get("purpose"), scopes, website: fd.get("website") }) });
         const j = await r.json();
         if (!r.ok || !j.ok) throw new Error(j.error || "failed");
-        if (!free) { location.href = j.url; return; }
-        msg.className = "msg ok"; msg.textContent = ui.received; showStatus({ status: "pending" }, j.id, j.statusToken);
+        // 0405: the checkout URL is backend-supplied and was assigned
+        // raw — a javascript:/data: value would execute in this page
+        // and any other scheme/host is an open redirect from a
+        // trusted page. Same https-only rule as partner/news links
+        // (0134/0153), userinfo rejected so the visible host is the
+        // real one; a bad URL lands in the existing error message.
+        if (!free) { if (!/^https:\/\/[^/?#@\s\\]+(?:[/?#][^\s\\]*)?$/i.test(String(j.url || ""))) throw new Error(ui.wrong); location.href = j.url; return; }
+        msg.className = "msg ok"; msg.textContent = ui.received; showStatus({ status: "pending" }, j.id, j.statusToken, true);
       } catch (err: any) { msg.className = "msg err"; msg.textContent = err?.message || ui.wrong; }
+      finally { ps.done(); requesting = false; }
     });
-    $("chk-form").addEventListener("submit", (e) => { e.preventDefault(); const fd = new FormData(e.target as HTMLFormElement); check(String(fd.get("id")), String(fd.get("token"))); });
+    $("chk-form").addEventListener("submit", (e) => { e.preventDefault(); const fd = new FormData(e.target as HTMLFormElement); check(String(fd.get("id")), String(fd.get("token")), true); });
     const q = new URLSearchParams(location.search);
     if (q.get("client") && q.get("token")) check(q.get("client")!, q.get("token")!);
   </script>

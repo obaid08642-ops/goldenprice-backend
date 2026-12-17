@@ -19,8 +19,10 @@ const { lang, country, city } = Astro.props as { lang: any; country: any; city: 
 const d = citiesFor(country.code)!;
 const data = await getData();
 const name = countryName(lang, country.code), loc = `${bcpOf(lang)}-u-nu-latn`;
-const money = (v: number) => new Intl.NumberFormat(loc, { style: "currency", currency: d.cur, maximumFractionDigits: 2, minimumFractionDigits: 2 }).format(v);
-const usd = (v: number) => { const u = v / (data.rates[d.cur] ?? NaN); return Number.isFinite(u) ? new Intl.NumberFormat(loc, { style: "currency", currency: "USD", maximumFractionDigits: 2 }).format(u) : ""; };
+const moneyFmt = new Intl.NumberFormat(loc, { style: "currency", currency: d.cur, maximumFractionDigits: 2, minimumFractionDigits: 2 }); // 0147: hoisted, not per row
+const money = (v: number) => moneyFmt.format(v);
+const usdFmt = new Intl.NumberFormat(loc, { style: "currency", currency: "USD", maximumFractionDigits: 2 });
+const usd = (v: number) => { const u = v / (data.rates[d.cur] ?? NaN); return Number.isFinite(u) ? usdFmt.format(u) : ""; };
 const rows = sortedItems(city.items);
 const sources = citySources([city.items]);
 const modified = cityDate([city.items]);
@@ -65,7 +67,7 @@ const cityHead = cityAr ? `كيف تقرأ أسعار ${city.name} دون أن �
     <AdSlot name="mid" lang={lang} />
     <section class="card">
       <div class="tbl"><table><thead><tr><th scope="col">{cstr(lang, "col_item")}</th><th scope="col">{t(lang, "price")}</th><th scope="col"><span class="sr-only">USD</span></th></tr></thead>
-      <tbody>{rows.map(([k, x]) => <tr><td>{itemLabel(lang, k)}</td><td class="n">{money(x.value)} <span class="k">{unitLabel(lang, x.unit)}</span></td><td class="n k">{usd(x.value)}</td></tr>)}</tbody></table></div>
+      <tbody>{rows.map(([k, x]) => <tr><th scope="row">{itemLabel(lang, k)}</th><td class="n">{money(x.value)} <span class="k">{unitLabel(lang, x.unit)}</span></td><td class="n k">{usd(x.value)}</td></tr>)}</tbody></table></div>
     </section>
     {cityParas.length > 0 && (
       <section class="card prose"><h2>{cityHead}</h2>{cityParas.map((p) => <p>{p}</p>)}

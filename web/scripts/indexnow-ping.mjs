@@ -110,6 +110,20 @@ try {
   for (const loc of live.keys()) if (!fresh.has(loc)) removed.push(loc);
   const list = [...added, ...changed, ...removed];
   console.log(`[indexnow] diff: ${added.length} added, ${changed.length} changed, ${removed.length} removed -> ${list.length} to submit`);
+  // Bulk guard: an added+removed delta covering most of the site is not a
+  // real edit — it is a broken read (live children fetched as 200 HTML
+  // error pages parse to zero URLs, so every fresh URL looks "added"; a
+  // truncated fresh sitemap makes most live URLs look "removed" and would
+  // send a mass deletion signal). Submitting that is exactly the bulk
+  // pattern this script exists to avoid, so submit nothing. Changed-only
+  // deltas are exempt: the documented first deployment after a lastmod
+  // policy change is legitimately sitewide. A genuine sitewide restructure
+  // overrides explicitly with INDEXNOW_ALLOW_BULK=1.
+  const churn = added.length + removed.length;
+  if (process.env.INDEXNOW_ALLOW_BULK !== "1" && churn > Math.max(fresh.size, live.size) / 2) {
+    console.log(`[indexnow] implausible churn (${churn} added+removed vs fresh=${fresh.size} live=${live.size}) — submitting nothing (never bulk; INDEXNOW_ALLOW_BULK=1 overrides a genuine restructure)`);
+    process.exit(0);
+  }
   if (DRY) {
     console.log("[indexnow] dry run — nothing submitted");
     process.exit(0);

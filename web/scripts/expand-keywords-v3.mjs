@@ -45,6 +45,18 @@ const BCP = { zh: "zh-CN", "zh-tw": "zh-TW" };
 const args = process.argv.slice(2);
 const only = ((args.find((a) => a.startsWith("--only=")) || "").replace("--only=", "")).split(",").filter(Boolean);
 const force = args.includes("--force");
+// 0330: unknown flags were ignored and a typo'd --only combo matched
+// zero jobs, both ending "done 0 combos" with exit 0 — a vacuous
+// success indistinguishable from a real run. Refuse both loudly.
+const unknownArgs = args.filter((a) => a !== "--force" && !a.startsWith("--only="));
+if (unknownArgs.length) {
+  console.error(`expand-keywords-v3: unknown argument(s): ${unknownArgs.join(" ")} (usage: [--only=lang-cc,...] [--force])`);
+  process.exit(2);
+}
+if (!COUNTRIES.length) {
+  console.error("expand-keywords-v3: 0 countries parsed from src/data/countries.ts — gate not exercised, refusing a vacuous run");
+  process.exit(1);
+}
 const dict = (l) => JSON.parse(fs.readFileSync(`${root}src/i18n/lang/${l}.json`, "utf8"));
 const norm = (s) => s.toLowerCase().replace(/\s+/g, " ").trim();
 
@@ -319,6 +331,16 @@ function buildStructured({ l, cc, cur }) {
 const jobs = [];
 for (const c of COUNTRIES) for (const l of new Set([...c.langs, "en"]))
   if (!only.length || only.includes(`${l}-${c.code.toLowerCase()}`)) jobs.push({ l, cc: c.code, cur: c.cur });
+// 0330: every --only combo must name a real job; a typo used to select
+// nothing and still exit 0.
+if (only.length) {
+  const known = new Set(jobs.map(({ l, cc }) => `${l}-${cc.toLowerCase()}`));
+  const bad = only.filter((o) => !known.has(o));
+  if (bad.length) {
+    console.error(`expand-keywords-v3: --only combo(s) match no country/language job: ${bad.join(", ")}`);
+    process.exit(2);
+  }
+}
 
 let done = 0, expanded = 0;
 for (const { l, cc, cur } of jobs) {
@@ -341,3 +363,9 @@ for (const { l, cc, cur } of jobs) {
   console.log(`${done}/${jobs.length} ${l}-${cc.toLowerCase()} +${added} structured`);
 }
 console.log(`done ${done} combos, ${expanded} structured phrases`);
+// 0330: every job skipped for a missing keyword file is also a vacuous
+// run (wrong tree / wrong combo), not a success.
+if (!done) {
+  console.error(`expand-keywords-v3: 0 of ${jobs.length} combos processed (all keyword files missing) — refusing vacuous success`);
+  process.exit(1);
+}

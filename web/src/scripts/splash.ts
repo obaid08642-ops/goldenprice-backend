@@ -39,6 +39,11 @@
       const RIM  = PALETTE.map(c => shade(c, 0.78));
 
       const cv = document.getElementById('rp-sphere');
+      const rc0 = document.getElementById('rp-radar');
+      // 0143: the overlay is removed on rp:boot/load/a 3.5 s cap, but this
+      // chunk is a dynamic import — on a slow app network it can resolve
+      // AFTER removal, and getContext on null threw uncaught in the shell.
+      if (!cv || !rc0) return;
       const ctx = cv.getContext('2d');
       let W = 0, H = 0, CX = 0, CY = 0, R = 0;
 
@@ -48,7 +53,7 @@
         cv.width = s * dpr; cv.height = s * dpr;
         W = cv.width; H = cv.height; CX = W / 2; CY = H / 2; R = W * 0.44;
       }
-      window.addEventListener('resize', () => { fit(); if (reduced) drawSphere(SPIN0); });
+      window.addEventListener('resize', () => { if (!cv.isConnected) return; fit(); fitRadar(); if (reduced) { drawSphere(SPIN0); drawRadar(-0.6); } }); // 0143: no sizing a detached canvas; 0320: radar canvas was never refit on resize/rotation, so it stayed at its first size (blurred/clipped) while the sphere refit
 
       function project(spin){
         const cs = Math.cos(spin), sn = Math.sin(spin);
@@ -115,7 +120,7 @@
       }
 
       /* ---------- radar sweep (navy/gold on light) ---------- */
-      const rc = document.getElementById('rp-radar');
+      const rc = rc0;
       const rctx = rc.getContext('2d');
       let RW = 0, RC = 0, RR = 0;
       const SWEEP_MS = 3600;

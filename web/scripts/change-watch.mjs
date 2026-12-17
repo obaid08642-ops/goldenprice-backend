@@ -32,7 +32,16 @@ export const HARD_CAP_DAYS = 550; // same freshness window check-costs enforces
 const BLOCK = /globalpetrolprices|numbeo|zahabprice|goodreturns|statista|tradingeconomics|wikipedia|quora|reddit/i;
 const SUBUNIT_WORD = { KWD: ["fils"], JOD: ["fils"], OMR: ["baisa", "bzs"], BHD: ["fils"] };
 
-export const parseDate = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+// Calendar-valid YYYY-MM-DD only: a garbage/rollover date must become an
+// Invalid Date (NaN age) that callers explicitly reject, never silently
+// roll to a different day or slip past the 550-day cap via NaN comparisons.
+export const validDay = (s) => {
+  if (typeof s !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const [y, m, d] = s.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+};
+export const parseDate = (s) => validDay(s) ? new Date(`${s}T00:00:00Z`) : new Date(NaN);
 export const iso = (d) => d.toISOString().slice(0, 10);
 const addMonths = (d, n) => { const x = new Date(d); const day = x.getUTCDate(); x.setUTCDate(1); x.setUTCMonth(x.getUTCMonth() + n); const dim = new Date(Date.UTC(x.getUTCFullYear(), x.getUTCMonth() + 1, 0)).getUTCDate(); x.setUTCDate(Math.min(day, dim)); return x; };
 const step = (cadence, d) => cadence === "weekly" ? new Date(d.getTime() + 7 * 864e5)
@@ -40,6 +49,7 @@ const step = (cadence, d) => cadence === "weekly" ? new Date(d.getTime() + 7 * 8
   : cadence === "quarterly" ? addMonths(d, 3)
   : addMonths(d, 12); // annual | frozen
 export function nextDue(entry) {
+  if (!validDay(entry.lastVerified) || (entry.dueAnchor && !validDay(entry.dueAnchor))) return "invalid-date";
   const last = parseDate(entry.lastVerified);
   if (entry.cadence === "automated") { // costs.yml runs monthly on day 3
     const settle = new Date(last.getTime() + 14 * 864e5);
@@ -89,7 +99,7 @@ export function validateBundle(cc, x, fx, today) {
   if (!x.src || BLOCK.test(x.src) || /\b(report|reports|reported|news|wire|according to)\b/i.test(x.src))
     errs.push(`${cc}: src must name the official body, not a report about it`);
   const age = (today - parseDate(x.date)) / 864e5;
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(x.date || "") || age > HARD_CAP_DAYS || age < -2)
+  if (!validDay(x.date) || age > HARD_CAP_DAYS || age < -2)
     errs.push(`${cc}: date ${x.date} outside the 18-month window`);
   if (x.subunit != null && x.subunit !== 1000) errs.push(`${cc}: subunit must be 1000 when declared`);
   if (x.floor_exception != null && x.floor_exception !== "administered") errs.push(`${cc}: bad floor_exception`);
@@ -127,7 +137,12 @@ export function extractCandidate(cc, entry, current, text, today) {
   let effective = null;
   if (ex.effective) {
     const s = grab(ex.effective); const m = s && s.match(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/);
-    if (m && MONTHS[m[2].toLowerCase()] != null) effective = iso(new Date(Date.UTC(Number(m[3]), MONTHS[m[2].toLowerCase()], Number(m[1]))));
+    if (m && MONTHS[m[2].toLowerCase()] != null) {
+      const cand = iso(new Date(Date.UTC(Number(m[3]), MONTHS[m[2].toLowerCase()], Number(m[1]))));
+      // "31 February" must not roll over to 3 March and get written as the
+      // board's effective date; an impossible date is no effective date.
+      if (validDay(cand) && Number(cand.slice(8, 10)) === Number(m[1])) effective = cand;
+    }
   } else if (ex.month) {
     const s = grab(ex.month); const mi = s ? MONTHS[s.toLowerCase()] : null;
     if (mi != null) { let y = today.getUTCFullYear(); if (mi > today.getUTCMonth() + 1) y -= 1; effective = iso(new Date(Date.UTC(y, mi, 1))); }
@@ -147,16 +162,19 @@ async function main() {
     const m = a.match(/^--([^=]+)(?:=(.*))?$/); return m ? [m[1], m[2] ?? true] : [a, true];
   }));
   const today = parseDate(args.today || process.env.CHANGE_WATCH_TODAY || iso(new Date()));
+  if (Number.isNaN(today.getTime())) { console.error("hard error: --today/CHANGE_WATCH_TODAY is not a calendar-valid YYYY-MM-DD date"); process.exit(1); }
   const { registry, data, extra, auto } = loadAll(".");
   let fx = null;
+  // 0310: bounded FX fetch — a hung endpoint stalled the run until the platform timeout
   try { fx = process.env.FX_JSON ? JSON.parse(fs.readFileSync(process.env.FX_JSON, "utf8"))
-    : await (await fetch("https://open.er-api.com/v6/latest/USD")).json(); } catch { fx = null; }
+    : await (await fetch("https://open.er-api.com/v6/latest/USD", { signal: AbortSignal.timeout(20000) })).json(); } catch { fx = null; }
 
   const dueList = [], verified = [], candidates = [], hard = [], pipeline = [];
   let notDue = 0;
   for (const [cc, e] of Object.entries(registry.countries).sort()) {
     const row = e.mode === "automated" ? auto.fuel[cc] : data[cc]?.fuel;
     if (!row) { hard.push(`${cc}: registry entry has no fuel row`); continue; }
+    if (!validDay(row.date)) hard.push(`${cc}: fuel row date ${row.date} is not a calendar-valid YYYY-MM-DD date`);
     const rowAge = (today - parseDate(row.date)) / 864e5;
     if (e.mode !== "automated" && rowAge > HARD_CAP_DAYS)
       hard.push(`${cc}: row date ${row.date} is ${Math.floor(rowAge)}d old — past the ${HARD_CAP_DAYS}d cap; check-costs will fail and the build guard blocks deploys until re-verified`);
@@ -170,7 +188,7 @@ async function main() {
       try {
         if (args["fixture-dir"]) text = htmlToText(fs.readFileSync(path.join(args["fixture-dir"], `${cc}.html`), "utf8"));
         else {
-          const r = await fetch(e.extract.url, { headers: { "User-Agent": "Mozilla/5.0 (RadarPrice change-watch)" } });
+          const r = await fetch(e.extract.url, { headers: { "User-Agent": "Mozilla/5.0 (RadarPrice change-watch)" }, signal: AbortSignal.timeout(30000) }); // 0310: one hung source page stalled the whole watch run
           if (!r.ok) throw new Error(`HTTP ${r.status}`);
           text = htmlToText(await r.text());
         }

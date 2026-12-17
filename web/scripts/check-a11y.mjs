@@ -16,6 +16,17 @@
 //     only "&nbsp;" is not a label; a placeholder is not a label).
 // Exempt by construction: type="hidden" inputs and aria-hidden="true"
 // honeypots (not interactive), and redirect stubs (no controls).
+//   - the built CSS lacks the global [hidden]{display:none!important}
+//     rule: component display rules (.wl-star, .form label, .chk)
+//     outrank the UA [hidden] rule, so elements JS hides (watchlist
+//     star, push bell, form rows) rendered anyway (0250), or
+//   - a built-CSS [aria-*] state selector names an attribute that
+//     appears in no built HTML page and no built JS bundle — a dead
+//     selector that can never match (0340: .dd-i[aria-selected] while
+//     the dropdowns mark the current item aria-current, so the current
+//     country/language never got its highlight). JS-set attributes
+//     (aria-busy & co.) are evidenced by the bundle text, so only
+//     selectors nothing can ever produce fail.
 // Client-side JS re-renders the same shared templates (render.ts /
 // live.ts), so the server-rendered census this gate checks is the same
 // markup the browser ends up with. Usage (from web/):
@@ -30,8 +41,10 @@ const decode = (s) => s
   .replace(/&nbsp;|&#0*160;|&#x0*a0;/gi, " ")
   .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
   .replace(/&quot;/g, '"').replace(/&#0*39;|&apos;/g, "'")
-  .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
-  .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
+  // 0150: an out-of-range numeric entity (&#999999999;) made fromCodePoint
+  // throw RangeError and crash the gate instead of failing the page.
+  .replace(/&#(\d+);/g, (m, n) => (+n <= 0x10ffff ? String.fromCodePoint(+n) : m))
+  .replace(/&#x([0-9a-f]+);/gi, (m, n) => (parseInt(n, 16) <= 0x10ffff ? String.fromCodePoint(parseInt(n, 16)) : m));
 const attr = (tag, name) => {
   const m = tag.match(new RegExp(`\\b${name}\\s*=\\s*"([^"]*)"`, "i")) || tag.match(new RegExp(`\\b${name}\\s*=\\s*'([^']*)'`, "i"));
   return m ? decode(m[1]) : null;
@@ -68,16 +81,304 @@ const sigOf = (tag, attrs, kind) => {
   return `${tag}${id ? "#" + id : cls ? "." + cls.split(/\s+/)[0] : ""} — ${kind}`;
 };
 
+// 0250: the global hidden rule may ship in a bundled .css file or, if the
+// bundler inlines styles, in a page <style> block — accept either. The
+// minifier's exact spacing is not assumed; whitespace is stripped first.
+const hasHiddenRule = (css) => /\[hidden\]\{display:none!important;?\}/.test(css.replace(/\s+/g, ""));
+let hiddenRuleFound = false;
+// 0340: aria-* attributes named by built-CSS state selectors vs the
+// aria-* attributes built HTML/JS can actually produce (see header).
+const cssAriaAttrs = new Set();
+const liveAriaAttrs = new Set();
+const collectCssAria = (css) => {
+  // Comments stripped first: a comment naming the dead selector it
+  // replaced must not re-register it (unminified CSS keeps comments).
+  for (const m of css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/\[(aria-[a-z-]+)/gi))
+    cssAriaAttrs.add(m[1].toLowerCase());
+};
+const collectLiveAria = (text) => {
+  for (const m of text.matchAll(/\baria-[a-z-]+/gi)) liveAriaAttrs.add(m[0].toLowerCase());
+};
+const walkCss = (dir) => {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) walkCss(p);
+    else if (e.name.endsWith(".css")) {
+      const css = fs.readFileSync(p, "utf8");
+      if (!hiddenRuleFound) hiddenRuleFound = hasHiddenRule(css);
+      collectCssAria(css);
+    } else if (e.name.endsWith(".js")) collectLiveAria(fs.readFileSync(p, "utf8"));
+  }
+};
+walkCss(DIST);
+
 let pages = 0, buttons = 0, links = 0, fields = 0;
 for (const file of walk(DIST)) {
   const html = fs.readFileSync(file, "utf8");
-  if (/http-equiv\s*=\s*"refresh"/i.test(html)) continue; // redirect stub
+  if (!hiddenRuleFound && html.includes("[hidden]")) hiddenRuleFound = hasHiddenRule(html);
+  // 0340: inline <style> selectors join the CSS census; the live-attr
+  // evidence is the page with <style> blocks stripped, so a dead
+  // selector cannot evidence itself.
+  for (const m of html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)) collectCssAria(m[1]);
+  collectLiveAria(html.replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ""));
+  // 0130: a refresh inside <noscript> is a no-JS fallback, not a redirect
+  // stub — the root page carries exactly that and was being skipped
+  // wholesale, so its title/meta/links were never gated at all.
+  const refreshOutsideNoscript = /<meta\b[^>]*\bhttp-equiv\s*=\s*["']?refresh/i.test(html.replace(/<noscript\b[\s\S]*?<\/noscript>/gi, ""));
+  // 0147: a refresh on a page WITH <main id="main"> is a content page being
+  // yanked on a timer (and was previously skipped wholesale as a "stub",
+  // ungated); only main-less stubs keep the exemption. No template emits
+  // refresh outside noscript (census 0147), so this cannot break the build.
+  if (refreshOutsideNoscript && /<main\b[^>]*\bid\s*=\s*["']main["']/i.test(html))
+    fail("meta refresh outside noscript on content page (timing-adjustable)", urlOf(file));
+  else if (refreshOutsideNoscript) continue; // redirect stub
   pages++;
   const url = urlOf(file);
+  // PageSpeed residual 2026-12-17 guards: every Base page carries the
+  // skip link to #main with an explicit lang (English fallback must not
+  // be pronounced as the page language), and no id is duplicated on a
+  // page (the localgram duplicate-id defect class). Root/redirect stubs
+  // are already skipped above; pages without <main id="main"> are not
+  // Base pages and are exempt from the skip-link requirement.
+  // 0130: scope to Base pages (header.hd) — root/404 carry <main id="main">
+  // with no header link list to skip past and no skip link by design.
+  if (/<main\b[^>]*\bid\s*=\s*["']main["']/i.test(html) && /<header\b[^>]*\bclass\s*=\s*["'][^"']*\bhd\b/i.test(html)) {
+    const skip = html.match(/<a\b([^>]*\bclass\s*=\s*["'][^"']*\bskip\b[^"']*["'][^>]*)>/i); // 0153: single-quoted class/href escaped the skip-link guard (0150 fixed main/id only)
+    if (!skip) fail("a.skip — skip link missing on page with #main", url);
+    else {
+      if (attr(skip[1], "href") !== "#main") fail("a.skip — href is not #main", url);
+      if (!/\blang\s*=/i.test(skip[1])) fail("a.skip — missing lang attribute", url);
+    }
+  }
+  // td-has-header (Lighthouse, 4/12 runs 2026-12-16): in a data table
+  // (has thead th or >=3 body rows) every body row must start with
+  // <th scope="row"> so data cells have a row header. render.ts emits
+  // this; the guard keeps a future template from regressing it.
+  for (const tm of html.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/gi)) {
+    const inner = tm[1];
+    const body = (inner.match(/<tbody\b[^>]*>([\s\S]*?)<\/tbody>/i) || [null, inner])[1];
+    const rows = [...body.matchAll(/<tr\b[^>]*>\s*<(td|th)\b([^>]*)>/gi)];
+    if (!/<thead\b/i.test(inner) && rows.length < 3) continue;
+    for (const row of rows) {
+      // 0130: a single cell spanning the whole table (loading/error row)
+      // is not a data row and needs no row header.
+      const cs = attr(row[2], "colspan");
+      if (cs && +cs >= 2) continue;
+      if (row[1].toLowerCase() !== "th" || (attr(row[2], "scope") || "").toLowerCase() !== "row") // 0153: scope='row' false-failed
+        fail("table — body row without th scope=row (td-has-header)", url);
+    }
+  }
+  {
+    const seen = new Set(), dup = new Set();
+    for (const m of html.matchAll(/\bid\s*=\s*(?:"([^"]+)"|'([^']+)')/gi)) { // 0150: single-quoted ids escaped duplicate/aria-target census
+      const idv = m[1] ?? m[2];
+      if (seen.has(idv)) dup.add(idv); else seen.add(idv);
+    }
+    for (const id of dup) fail(`#${id} — duplicate id`, url);
+    // 2026-12-17 (0123): aria-controls / aria-labelledby must point at an
+    // id that exists on the same page (a dangling reference is announced
+    // as controlling/labelling nothing — the catmore aria-controls fix
+    // class, one step further). Empty values fail too: presence alone was
+    // previously counted as an accessible name by hasAriaName below.
+    for (const m of html.matchAll(/<([a-zA-Z][\w-]*)\b([^>]*)>/g)) {
+      for (const ref of ["aria-controls", "aria-labelledby", "aria-describedby"]) { // 0126: describedby dangling/empty is the same defect class (mk-src in render.ts is the live example)
+        const v = attr(m[2], ref);
+        if (v == null) continue;
+        const tokens = v.split(/\s+/).filter(Boolean);
+        if (!tokens.length) fail(sigOf(m[1].toLowerCase(), m[2], `${ref} is empty`), url);
+        for (const tok of tokens) if (!seen.has(tok))
+          fail(sigOf(m[1].toLowerCase(), m[2], `${ref} target #${tok} does not exist on page`), url);
+      }
+    }
+  }
+
+  // PageSpeed residual guards 2026-12-17 (0055): aria-prohibited-attr
+  // class (aria-label/labelledby on a plain div/span with no role — the
+  // .dd-p dropdown panels shipped exactly this), positive tabindex
+  // (tab-order hijack), target=_blank without rel=noopener, and <img>
+  // without width+height (unsized-images / CLS; icons.ts + Base emit both).
+  for (const m of html.matchAll(/<(div|span)\b([^>]*)>/gi)) {
+    if (/\baria-(label|labelledby)\s*=/i.test(m[2]) && !/\brole\s*=/i.test(m[2]))
+      fail(sigOf(m[1].toLowerCase(), m[2], "aria-label on element with no role (aria-prohibited-attr)"), url);
+  }
+  for (const m of html.matchAll(/<([a-zA-Z][\w-]*)\b([^>]*\btabindex\s*=\s*["'](\d+)["'][^>]*)>/gi)) { // 0153: tabindex='1' escaped
+    if (+m[3] > 0) fail(sigOf(m[1].toLowerCase(), m[2], "positive tabindex"), url);
+  }
+  for (const m of html.matchAll(/<a\b([^>]*)>/gi)) {
+    if ((attr(m[1], "target") || "").toLowerCase() === "_blank" && !/\bnoopener\b/i.test(attr(m[1], "rel") || "")) // 0153: target='_blank' escaped
+      fail(sigOf("a", m[1], "target=_blank without rel=noopener"), url);
+  }
+  for (const m of html.matchAll(/<img\b([^>]*)>/gi)) {
+    if (!/\bwidth\s*=/i.test(m[1]) || !/\bheight\s*=/i.test(m[1]))
+      fail(sigOf("img", m[1], "img without width+height (unsized-images/CLS)"), url);
+    // 2026-12-17 (0108): alt attribute must exist (empty alt="" is the
+    // deliberate decorative marker; a missing alt is read as the file
+    // name by assistive tech — image-alt audit class).
+    if (!/\balt\s*=/i.test(m[1]))
+      fail(sigOf("img", m[1], "img without alt attribute (image-alt)"), url);
+  }
+
+  // PageSpeed residual guards 2026-12-17 (0113): document basics that
+  // Lighthouse audits directly (html-has-lang, document-title,
+  // meta-viewport, frame-title) plus the meta-description <=160 rule —
+  // the root page hardcoded 229 chars outside the central clamp, so the
+  // gate now covers every built page, root included. A first-CI hit on
+  // a bypassing template means fix that template, not weaken the gate.
+  {
+    const htmlTag = html.match(/<html\b([^>]*)>/i);
+    if (!htmlTag || !(attr(htmlTag[1], "lang") || "").trim()) // 0153: lang='en' false-failed
+      fail("html — missing lang attribute (html-has-lang)", url);
+    const title = html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i);
+    if (!title || !textOf(title[1])) fail("title — missing or empty (document-title)", url);
+    const viewport = [...html.matchAll(/<meta\b[^>]*>/gi)].map((m) => m[0]).find((m) => (attr(m, "name") || "").toLowerCase() === "viewport"); // 0153: name='viewport' read as missing
+    if (!viewport) fail("meta viewport — missing (meta-viewport)", url);
+    else {
+      const content = attr(viewport, "content") || "";
+      if (/user-scalable\s*=\s*(no|0)/i.test(content))
+        fail("meta viewport — user-scalable disabled (meta-viewport)", url);
+      const maxScale = content.match(/maximum-scale\s*=\s*([\d.]+)/i);
+      if (maxScale && +maxScale[1] < 5)
+        fail("meta viewport — maximum-scale < 5 (meta-viewport)", url);
+    }
+    const desc = [...html.matchAll(/<meta\b[^>]*>/gi)].map((m) => m[0]).find((m) => (attr(m, "name") || "").toLowerCase() === "description");
+    if (!desc) fail("meta description — missing (meta-description)", url);
+    else {
+      const content = attr(desc, "content") || "";
+      if (!content.trim()) fail("meta description — empty (meta-description)", url);
+      else if ([...content].length > 160)
+        fail(`meta description — ${[...content].length} chars > 160`, url);
+    }
+    // 2026-12-17 (0117): every <th> carries an explicit scope (the
+    // scope=col/row sweep must not regress template by template),
+    // role="img" must have an accessible name (the #chart fix), and an
+    // aria-expanded control must name what it expands (aria-controls;
+    // the catmore button shipped without it).
+    for (const m of html.matchAll(/<th\b([^>]*)>/gi)) {
+      if (!/^(col|row|colgroup|rowgroup)$/i.test(attr(m[1], "scope") || "")) // 0153: scope='col' false-failed
+        fail(sigOf("th", m[1], "th without scope (td-has-header)"), url);
+    }
+    for (const m of html.matchAll(/<([a-zA-Z][\w-]*)\b([^>]*\brole\s*=\s*["']img["'][^>]*)>/gi)) { // 0153: role='img' escaped the name guard
+      const al = attr(m[2], "aria-label");
+      if ((!al || !al.trim()) && !/\baria-labelledby\s*=/i.test(m[2]))
+        fail(sigOf(m[1].toLowerCase(), m[2], 'role="img" with no accessible name'), url);
+    }
+    for (const m of html.matchAll(/<([a-zA-Z][\w-]*)\b([^>]*\baria-expanded\s*=[^>]*)>/gi)) {
+      if (!(attr(m[2], "aria-controls") || "").trim())
+        fail(sigOf(m[1].toLowerCase(), m[2], "aria-expanded without aria-controls"), url);
+    }
+    // 2026-12-17 (0126): a dialog must have an accessible name (apppop
+    // carries aria-label; an unnamed aria-modal is announced as bare
+    // "dialog"), and a heading must not be empty (empty-heading audit;
+    // heading ORDER is deliberately not gated here — template-by-template
+    // order fixes are outside this package and would block the upload).
+    for (const m of html.matchAll(/<([a-zA-Z][\w-]*)\b([^>]*\brole\s*=\s*["'](dialog|alertdialog)["'][^>]*)>/gi)) {
+      const al = attr(m[2], "aria-label");
+      if ((!al || !al.trim()) && !(attr(m[2], "aria-labelledby") || "").trim())
+        fail(sigOf(m[1].toLowerCase(), m[2], 'role="dialog" with no accessible name'), url);
+    }
+    for (const m of html.matchAll(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/gi)) {
+      if (!textOf(m[2])) fail(`h${m[1]} — empty heading`, url);
+    }
+    // 0130: summary is the disclosure control — an empty one is an
+    // unnamed button; aria state values must be valid tokens (an
+    // aria-expanded="yes" is announced as collapsed by some AT);
+    // javascript: hrefs are a best-practices/security defect class.
+    for (const m of html.matchAll(/<summary\b([^>]*)>([\s\S]*?)<\/summary>/gi)) {
+      const al = attr(m[1], "aria-label");
+      if ((!al || !al.trim()) && !textOf(m[2])) fail(sigOf("summary", m[1], "summary with no accessible name"), url);
+    }
+    for (const m of html.matchAll(/<([a-zA-Z][\w-]*)\b([^>]*)>/g)) {
+      for (const [name, ok] of [["aria-expanded", ["true", "false"]], ["aria-pressed", ["true", "false", "mixed"]], ["aria-current", ["true", "false", "page", "step", "location", "date", "time"]]]) {
+        const v = attr(m[2], name);
+        if (v != null && !ok.includes(v.trim().toLowerCase()))
+          fail(sigOf(m[1].toLowerCase(), m[2], `${name}="${v}" is not a valid token`), url);
+      }
+      if (m[1].toLowerCase() === "a") {
+        const href = attr(m[2], "href");
+        if (href && /^\s*javascript:/i.test(href)) fail(sigOf("a", m[2], "javascript: href"), url);
+      }
+    }
+    // 0130: exactly one title/canonical/viewport — duplicates make
+    // crawlers pick arbitrarily (only Base/root/404 emit these).
+    if ((html.match(/<title\b/gi) || []).length > 1) fail("title — more than one <title>", url);
+    if ([...html.matchAll(/<link\b[^>]*>/gi)].filter((m) => (attr(m[0], "rel") || "").toLowerCase() === "canonical").length > 1) fail("link — more than one canonical", url); // 0153: rel='canonical' duplicates escaped
+    if ([...html.matchAll(/<meta\b[^>]*>/gi)].filter((m) => (attr(m[0], "name") || "").toLowerCase() === "viewport").length > 1) fail("meta viewport — more than one", url);
+    for (const m of html.matchAll(/<iframe\b([^>]*)>/gi)) {
+      const t = attr(m[1], "title");
+      if (!t || !t.trim()) fail(sigOf("iframe", m[1], "iframe without title (frame-title)"), url);
+    }
+    // 0134: label-for must point at an id on the page (dangling label =
+    // unlabelled control, the aria-ref class for native labels); a button
+    // with no type defaults to submit inside any form it lands in; an
+    // empty href reloads the page; a hidden-attribute interactive input
+    // (the my-gold file import) is keyboard-unreachable behind its label.
+    const pageIds = new Set([...html.matchAll(/\bid\s*=\s*(?:"([^"]+)"|'([^']+)')/gi)].map((x) => x[1] ?? x[2])); // 0153: id='x' made a valid label-for read as dangling
+    for (const m of html.matchAll(/<label\b([^>]*)>/gi)) {
+      const forId = attr(m[1], "for"); // 0153: for='x' escaped the dangling-label guard
+      if (forId && !pageIds.has(forId)) fail(`label — for="#${forId}" target does not exist on page`, url);
+    }
+    for (const m of html.matchAll(/<button\b([^>]*)>/gi)) {
+      if (!/^(button|submit|reset)$/i.test(attr(m[1], "type") || "")) // 0153: type='button' false-failed
+        fail(sigOf("button", m[1], "button without explicit type"), url);
+    }
+    for (const m of html.matchAll(/<a\b([^>]*)>/gi)) {
+      const href = attr(m[1], "href");
+      if (href != null && !href.trim()) fail(sigOf("a", m[1], "empty href"), url);
+    }
+    for (const m of html.matchAll(/<input\b([^>]*)>/gi)) {
+      const type = (attr(m[1], "type") || "text").toLowerCase();
+      if (type !== "hidden" && /(^|\s)hidden(\s|=|$)/i.test(m[1]))
+        fail(sigOf("input", m[1], "interactive input with hidden attribute (keyboard-unreachable)"), url);
+    }
+    // 0139: a honeypot (.hp) must be invisible to AT as well as to the
+    // keyboard — the AssetPage alert honeypot shipped tabindex=-1 without
+    // aria-hidden, so screen readers met an unlabelled text field (the
+    // contact/developers honeypots already carried both). An email input
+    // without autocomplete loses the autofill the other three forms have
+    // (WCAG 1.3.5 identify-input-purpose). A decorative <svg> must be
+    // aria-hidden, or named via role="img" + aria-label/labelledby —
+    // every shipped svg is decorative and already aria-hidden. And every
+    // built page declares its charset (Base/root/404/offline all do);
+    // without it the browser guesses the encoding of 97 languages.
+    for (const m of html.matchAll(/<input\b([^>]*)>/gi)) {
+      const cls = attr(m[1], "class") || "";
+      if (/(^|\s)hp(\s|$)/.test(cls) && (attr(m[1], "aria-hidden") !== "true" || attr(m[1], "tabindex") !== "-1"))
+        fail(sigOf("input", m[1], "honeypot without aria-hidden=true + tabindex=-1"), url);
+      if ((attr(m[1], "type") || "").toLowerCase() === "email" && !attr(m[1], "autocomplete"))
+        fail(sigOf("input", m[1], "email input without autocomplete (identify-input-purpose)"), url);
+    }
+    for (const m of html.matchAll(/<svg\b([^>]*)>/gi)) {
+      if (attr(m[1], "aria-hidden") === "true") continue;
+      const named = (attr(m[1], "role") || "").toLowerCase() === "img" && ((attr(m[1], "aria-label") || "").trim() || attr(m[1], "aria-labelledby"));
+      if (!named) fail(sigOf("svg", m[1], "svg neither aria-hidden nor named role=img"), url);
+    }
+    // 0143: a decorative <canvas> follows the svg rule — aria-hidden, or
+    // named via role="img" + aria-label/labelledby (the two splash canvases
+    // are aria-hidden; the chart canvas is client-created inside #chart).
+    // And every <img> decodes async like the rest of the site — the partners
+    // badge preview/snippet were the last holdouts; the snippet rides in a
+    // <textarea> as literal markup, so this guard covers copied code too.
+    for (const m of html.matchAll(/<canvas\b([^>]*)>/gi)) {
+      if (attr(m[1], "aria-hidden") === "true") continue;
+      const named = (attr(m[1], "role") || "").toLowerCase() === "img" && ((attr(m[1], "aria-label") || "").trim() || attr(m[1], "aria-labelledby"));
+      if (!named) fail(sigOf("canvas", m[1], "canvas neither aria-hidden nor named role=img"), url);
+    }
+    for (const m of html.matchAll(/<img\b([^>]*)>/gi)) {
+      if ((attr(m[1], "decoding") || "").toLowerCase() !== "async")
+        fail(sigOf("img", m[1], "img without decoding=async"), url);
+    }
+    if (!/<meta\b[^>]*\bcharset\s*=/i.test(html)) fail("meta charset — missing", url);
+    // 0147: autofocus steals focus/screen-reader position on load;
+    // census before adding: nowhere in templates. (Meta-refresh guard
+    // lives at the redirect-stub skip above.)
+    for (const m of html.matchAll(/<(input|select|textarea|button|a)\b([^>]*)>/gi)) {
+      if (/\bautofocus\b/i.test(m[2])) fail(sigOf(m[1].toLowerCase(), m[2], "autofocus steals focus on load"), url);
+    }
+  }
 
   // label associations for this page
   const labelFor = new Set();
-  for (const m of html.matchAll(/<label\b[^>]*\bfor\s*=\s*"([^"]+)"/gi)) labelFor.add(m[1]);
+  for (const m of html.matchAll(/<label\b([^>]*)>/gi)) { const fv = attr(m[1], "for"); if (fv) labelFor.add(fv); } // 0153: for='x' left its field reading as unlabelled
   const labelSpans = [];
   for (const m of html.matchAll(/<label\b[^>]*>([\s\S]*?)<\/label>/gi)) labelSpans.push([m.index, m.index + m[0].length, m[1]]);
   const wrappingLabelText = (pos) => {
@@ -177,6 +478,9 @@ for (const file of walk(DIST)) {
   for (const m of html.matchAll(/<textarea\b([^>]*)>[\s\S]*?<\/textarea>/gi)) checkField("textarea", m[1], m.index);
 }
 
+if (!hiddenRuleFound) fail("css — global [hidden]{display:none!important} rule missing (hidden attribute loses to component display rules)", "(dist css)");
+for (const a of [...cssAriaAttrs].sort())
+  if (!liveAriaAttrs.has(a)) fail(`css — [${a}] state selector matches no built HTML/JS (dead aria-state selector)`, "(dist css)");
 console.log(`check-a11y: ${pages} pages, ${buttons} buttons, ${links} links, ${fields} form fields checked`);
 if (!pages) { console.log("check-a11y: no pages found — gate not exercised"); process.exit(1); }
 if (failures.size) {

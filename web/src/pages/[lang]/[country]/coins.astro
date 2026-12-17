@@ -3,7 +3,7 @@ import Base from "../../../layouts/Base.astro";
 import AdSlot from "../../../components/AdSlot.astro";
 import "../../../i18n/load";
 import { combos, url } from "../../../lib/paths";
-import { langsFor, allLangsFor } from "../../../data/countries";
+import { allLangsFor } from "../../../data/countries";
 import { COINS, hasCoins } from "../../../data/coins";
 import { getData } from "../../../lib/api";
 import { t } from "../../../i18n/ui";
@@ -16,8 +16,11 @@ const { lang, country } = Astro.props;
 const data = await getData(), coins = COINS[country.code];
 const name = countryName(lang, country.code), loc = `${bcpOf(lang)}-u-nu-latn`;
 const gramVal = ((data.items.GOLD?.price ?? NaN) / 31.1035) * (data.rates[country.cur] ?? NaN);
-const money = (v: number) => Number.isFinite(v) ? new Intl.NumberFormat(loc, { style: "currency", currency: country.cur, maximumFractionDigits: v > 1000 ? 0 : 2 }).format(v) : "–";
-const nf = (v: number, d = 3) => new Intl.NumberFormat(loc, { maximumFractionDigits: d }).format(v);
+const money0 = new Intl.NumberFormat(loc, { style: "currency", currency: country.cur, maximumFractionDigits: 0 }); // 0147: hoisted, not per coin row
+const money2 = new Intl.NumberFormat(loc, { style: "currency", currency: country.cur, maximumFractionDigits: 2 });
+const money = (v: number) => Number.isFinite(v) ? (v > 1000 ? money0 : money2).format(v) : "–";
+const nfCache = new Map<number, Intl.NumberFormat>();
+const nf = (v: number, d = 3) => { let f = nfCache.get(d); if (!f) { f = new Intl.NumberFormat(loc, { maximumFractionDigits: d }); nfCache.set(d, f); } return f.format(v); };
 // No brand suffix (Phase 4, §4.1 long-title fix — see costs.astro).
 const title = t(lang, "coins_title", { country: name });
 const description = t(lang, "coins_desc", { country: name, cur: country.cur });
@@ -50,7 +53,7 @@ const jsonld = [{ "@context": "https://schema.org", "@type": "FAQPage", mainEnti
     <section class="card prose"><h1>{t(lang, "coins_title", { country: name })}</h1><p>{description}</p></section>
     <AdSlot name="mid" lang={lang} />
     <section class="card"><div class="tbl"><table><thead><tr><th scope="col"><span class="sr-only">{t(lang, "coins_title", { country: name })}</span></th><th class="n" scope="col">{t(lang, "coin_weight")}</th><th class="n" scope="col">{t(lang, "coin_fine")}</th><th class="n" scope="col">{t(lang, "coin_pure")}</th><th class="n" scope="col">{t(lang, "coin_value")}</th></tr></thead><tbody>
-      {coins.map((c) => <tr><td>{c.name}</td><td class="n">{nf(c.grams)} g</td><td class="n">{nf(c.fine * 1000, 1)}‰</td><td class="n">{nf(c.grams * c.fine)} g</td><td class="n"><b>{money(c.grams * c.fine * gramVal)}</b></td></tr>)}
+      {coins.map((c) => <tr><th scope="row">{c.name}</th><td class="n">{nf(c.grams)} g</td><td class="n">{nf(c.fine * 1000, 1)}‰</td><td class="n">{nf(c.grams * c.fine)} g</td><td class="n"><b>{money(c.grams * c.fine * gramVal)}</b></td></tr>)}
     </tbody></table></div><div class="k small">{t(lang, "coins_note")}</div></section>
     {coinParas.length > 0 && (
       <section class="card prose" id="analysis"><h2>{coinHead}</h2>

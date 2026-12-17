@@ -45,7 +45,7 @@ const tpl = {
     const els = document.querySelectorAll("[data-partner-slot]");
     if (!els.length) return;
     const api = els[0].dataset.api;
-    fetch(api + "/api/partners", { credentials: "omit" })
+    (() => { const ctl = new AbortController(); setTimeout(() => ctl.abort(), 15000); return fetch(api + "/api/partners", { credentials: "omit", signal: ctl.signal }); })() // 0300: hung partner config fetch never settled
       .then((r) => (r.ok ? r.json() : null))
       .then((cfg) => {
         if (!cfg || !cfg.enabled) return;
@@ -53,15 +53,25 @@ const tpl = {
           const pl = (cfg.placements || {})[el.dataset.pageType] || {};
           const id = pl[el.dataset.partnerSlot];
           const p = id && cfg.partners ? cfg.partners[id] : null;
-          if (!p || !p.link) continue;
+          // 0134: only https partner links render (an admin-entered
+          // javascript:/data: URL must never become a live href).
+          if (!p || !/^https:\/\//i.test(p.link || "")) continue;
           const lang = el.dataset.lang;
           const ar = lang === "ar";
           const specific = ar || lang === "en";
-          const fill = (s) => String(s || "").replaceAll("{name}", p.name || "");
-          const title = specific ? (ar ? p.titleAr : p.titleEn) : fill(el.dataset.tplTitle);
-          const body = specific ? (ar ? p.bodyAr : p.bodyEn) : fill(el.dataset.tplBody);
-          const cta = specific ? (ar ? p.ctaAr : p.ctaEn) : fill(el.dataset.tplCta);
-          const disclosure = specific && cfg.disclosure ? (ar ? cfg.disclosure.ar : cfg.disclosure.en) : el.dataset.tplDisclosure;
+          // 0935: function replacer — the partner name is admin free
+          // text; as a string replacement, "$&"/"$$"/"$'"/"$`" inside
+          // it would be expanded by replaceAll instead of printed.
+          const fill = (s) => String(s || "").replaceAll("{name}", () => p.name || "");
+          // 0134: ar/en registry copy falls back to the translated dict
+          // template when a field is empty (crypto.astro already did this;
+          // here an empty ctaAr/ctaEn shipped a link with no accessible
+          // name but the decorative arrow).
+          const title = (specific ? (ar ? p.titleAr : p.titleEn) : "") || fill(el.dataset.tplTitle);
+          const body = (specific ? (ar ? p.bodyAr : p.bodyEn) : "") || fill(el.dataset.tplBody);
+          const cta = (specific ? (ar ? p.ctaAr : p.ctaEn) : "") || fill(el.dataset.tplCta);
+          const disclosure = (specific && cfg.disclosure ? (ar ? cfg.disclosure.ar : cfg.disclosure.en) : "") || el.dataset.tplDisclosure;
+          if (!cta) continue;
           // Build via DOM API, not innerHTML string concatenation: an
           // href="..." + expr pattern in inline JS is extracted by
           // check-links as thousands of broken internal links and fails
@@ -152,7 +162,7 @@ const tpl = {
     box-shadow: 0 6px 18px rgba(201, 162, 39, .35), inset 0 1px 0 rgba(255, 255, 255, .55);
     transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
   }
-  .partner-cta::after { content: "\2197"; font-weight: 700; }
+  .partner-cta::after { content: "\2197"; content: "\2197" / ""; font-weight: 700; }
   [dir="rtl"] .partner-cta::after { transform: scaleX(-1); }
   .partner-cta:hover { filter: brightness(1.06); transform: translateY(-1px); box-shadow: 0 10px 24px rgba(201, 162, 39, .45), inset 0 1px 0 rgba(255, 255, 255, .55); }
   .partner-cta:focus-visible { outline: 2px solid #e9c766; outline-offset: 3px; }

@@ -120,9 +120,19 @@ const GUARDED = [
 ];
 for (const { file, rules } of GUARDED) {
   if (!fs.existsSync(file)) { failures.push(`${path.relative(ROOT, file)}: guarded-copy file is missing — gate not exercised`); continue; }
+  // 0330: a guarded file whose call sites were renamed away matched
+  // zero rule lines and passed vacuously — the conditional-copy gate
+  // was silently unexercised. Census each rule's matches.
+  const matched = rules.map(() => 0);
   fs.readFileSync(file, "utf8").split("\n").forEach((line, i) => {
-    for (const { re, guard, why } of rules)
-      if (re.test(line) && !guard.test(line)) failures.push(`${path.relative(ROOT, file)}:${i + 1}: ${why} — ${line.trim().slice(0, 160)}`);
+    rules.forEach(({ re, guard, why }, ri) => {
+      if (!re.test(line)) return;
+      matched[ri]++;
+      if (!guard.test(line)) failures.push(`${path.relative(ROOT, file)}:${i + 1}: ${why} — ${line.trim().slice(0, 160)}`);
+    });
+  });
+  rules.forEach(({ why }, ri) => {
+    if (!matched[ri]) failures.push(`${path.relative(ROOT, file)}: guarded-copy rule matched 0 lines (${why}) — gate not exercised`);
   });
 }
 

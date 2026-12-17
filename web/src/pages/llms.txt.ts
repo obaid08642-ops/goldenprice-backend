@@ -1,12 +1,29 @@
 import { ASSETS } from "../data/assets";
 import { COUNTRIES, langsFor } from "../data/countries";
-import { ALL_LANGS } from "../data/languages";
+import { ALL_LANGS, absLangUrl } from "../data/languages";
 import { url, SITE_NAME } from "../lib/paths";
 import { RETAIL_COUNTRY_COUNT } from "../data/retail";
 export function GET({ site }: { site?: URL }) {
   const base = (site?.toString() ?? "").replace(/\/$/, "");
-  const lines = [`# ${SITE_NAME}`, "", `> ${SITE_NAME} tracks 323 live price records — ${ASSETS.length} assets (gold, silver, platinum, palladium, 39 cryptocurrencies, energy, industrial metals, agriculture, stocks and indices) plus 166 currencies against the US dollar — across ${COUNTRIES.length} countries and ${ALL_LANGS.length} languages (49 on radarprice.org and 48 more at https://world.radarprice.org), with verified local fuel and gold prices, price charts, a currency converter, gold/zakat calculators and a free API. Open pages check for the latest gold, silver and crypto prices every 30 seconds; Bitcoin and Ethereum pages check every 15 seconds; other prices may be delayed at times.`, "", "## Main pages per country (language shown is the country's main language)", ""];
-  for (const c of COUNTRIES) { const l = langsFor(c)[0]; lines.push(`- ${c.code} (${c.cur}): [gold](${base}${url(l, c.code, "gold")}) · [all prices](${base}${url(l, c.code)}) · [currencies](${base}${url(l, c.code, "rates")}) · [calculators](${base}${url(l, c.code, "calculators")})`); }
-  lines.push("", "## Notes", "", "- Prices are indicative and may be delayed. Local retail figures, where shown, are estimates with their sources and date.", `- 323 price records: ${ASSETS.length} assets (metals, energy, agriculture, crypto, stocks, indices) plus 166 currencies against the US dollar. Languages: 97 total — 49 on radarprice.org, 48 more at https://world.radarprice.org.`, `- Sitemap: ${base}/sitemap.xml`, `- Crypto board: live prices for the 39 catalogue cryptocurrencies against USD, with a converter: ${base}/en/crypto/`, `- All currencies: live exchange rates against USD for every currency, with a converter: ${base}/en/currencies/`, `- Free embeddable live-price widget for any website: ${base}/en/widget/`, `- Public service status (data-feed freshness): ${base}/en/status/`, `- Developer API with a free tier (live prices for all assets and ${RETAIL_COUNTRY_COUNT} countries of local data): ${base}/en/developers/`, `- MCP server for AI tools (Model Context Protocol, read-only tools for prices, history, conversion, comparison and data-source/freshness metadata; same API key as the REST API): ${base}/mcp`);
+  // Counts derived from the catalogue/registry, never hardcoded: the old
+  // literals (record/crypto/language totals) silently went stale the
+  // moment an asset or language was added.
+  const CUR = 166; // currencies vs USD (no exported constant exists yet)
+  const total = ASSETS.length + CUR;
+  const crypto = ASSETS.filter((a) => a.kind === "crypto").length;
+  const mainLangs = ALL_LANGS.filter((l) => l.host === "main").length;
+  const worldLangs = ALL_LANGS.length - mainLangs;
+  const lines = [`# ${SITE_NAME}`, "", `> ${SITE_NAME} tracks ${total} live price records — ${ASSETS.length} assets (gold, silver, platinum, palladium, ${crypto} cryptocurrencies, energy, industrial metals, agriculture, stocks and indices) plus ${CUR} currencies against the US dollar — across ${COUNTRIES.length} countries and ${ALL_LANGS.length} languages (${mainLangs} on radarprice.org and ${worldLangs} more at https://world.radarprice.org), with verified local fuel and gold prices, price charts, a currency converter, gold/zakat calculators and a free API. Open pages check for the latest gold, silver and crypto prices every 30 seconds; Bitcoin and Ethereum pages check every 15 seconds; other prices may be delayed at times.`, "", "## Main pages per country (language shown is the country's main language)", ""];
+  // 0655: canonical host per language, as llms-full.txt got in 0211 — this
+  // file still built every country link on the BUILD's host, so the apex
+  // llms.txt linked world-host languages under radarprice.org (only /ka/*
+  // has a handover 301 in _redirects; the rest 404 there) and the world
+  // llms.txt linked main-host languages (en/ar/…) under
+  // world.radarprice.org, at best a handover redirect away from the
+  // canonical page AI crawlers are being pointed at. The English notes
+  // links below are main-host pages too. Sitemap and /mcp stay on `base`:
+  // each build serves its own sitemap and its own /mcp Function.
+  for (const c of COUNTRIES) { const l = langsFor(c)[0]; lines.push(`- ${c.code} (${c.cur}): [gold](${absLangUrl(l, url(l, c.code, "gold"))}) · [all prices](${absLangUrl(l, url(l, c.code))}) · [currencies](${absLangUrl(l, url(l, c.code, "rates"))}) · [calculators](${absLangUrl(l, url(l, c.code, "calculators"))})`); }
+  lines.push("", "## Notes", "", "- Prices are indicative and may be delayed. Local retail figures, where shown, are estimates with their sources and date.", `- ${total} price records: ${ASSETS.length} assets (metals, energy, agriculture, crypto, stocks, indices) plus ${CUR} currencies against the US dollar. Languages: ${ALL_LANGS.length} total — ${mainLangs} on radarprice.org, ${worldLangs} more at https://world.radarprice.org.`, `- Sitemap: ${base}/sitemap.xml`, `- Crypto board: live prices for the ${crypto} catalogue cryptocurrencies against USD, with a converter: ${absLangUrl("en", "/en/crypto/")}`, `- All currencies: live exchange rates against USD for every currency, with a converter: ${absLangUrl("en", "/en/currencies/")}`, `- Free embeddable live-price widget for any website: ${absLangUrl("en", "/en/widget/")}`, `- Public service status (data-feed freshness): ${absLangUrl("en", "/en/status/")}`, `- Developer API with a free tier (live prices for all assets and ${RETAIL_COUNTRY_COUNT} countries of local data): ${absLangUrl("en", "/en/developers/")}`, `- MCP server for AI tools (Model Context Protocol, read-only tools for prices, history, conversion, comparison and data-source/freshness metadata; same API key as the REST API): ${base}/mcp`);
   return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }

@@ -21,7 +21,7 @@ export function bars(rows) {
   }
   return out;
 }
-if (process.argv[1].endsWith("scrape-bars.mjs")) {
+if (process.argv[1]?.endsWith("scrape-bars.mjs")) {
   const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
   const b = await chromium.launch({ proxy: proxy ? { server: proxy } : undefined });
   const ctx = await b.newContext({ ignoreHTTPSErrors: true, userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36" });

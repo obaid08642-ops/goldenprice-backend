@@ -15,9 +15,12 @@ import { track, trackOnce } from "./analytics";
 // below already places after LCP; until then the reserved chart box stays
 // empty — the same state a no-JS visitor sees.
 let chartModulePromise: Promise<typeof import("./chart")> | null = null;
-function loadChartModule() { return (chartModulePromise ??= import("./chart")); }
-import type { Data } from "../lib/api";
+function loadChartModule() { return (chartModulePromise ??= import("./chart").catch((e) => { chartModulePromise = null; throw e; })); } // 0300: a failed chunk load must not poison every later paintChart for the session
+import { plausibleStamp, sanitizeItemChangeSpark, sanitizeItemDates, sanitizeItemPrices, sanitizeItemStamps, sanitizeItemStats, sanitizeRates, type Data } from "../lib/api"; // 0530: the poll sanitizers getData() applies at build (see loadOnce); 0720: stamp plausibility too
 
+// 0126: #623 unified <main id="main"> in every consumer; the staged
+// copy still read the pre-#623 id "page" (no such id exists), which
+// would throw at page.addEventListener and kill catmore/chart/search/poll.
 const page = document.getElementById("main");
 if (page) {
   const boot = JSON.parse(page.dataset.boot || "{}");
@@ -25,7 +28,23 @@ if (page) {
   // not inlined into every page. Loaded lazily, and preloaded when the browser is idle.
   let staticsP: Promise<any> | null = null;
   let staticsCache: any = null;
-  const loadStatic = () => (staticsP ??= fetch(boot.statics).then((r) => r.json()).then((j) => (staticsCache = j)).catch(() => (staticsCache = { assets: [], countries: [], currencies: [] })));
+  // 0300: read fetches get the same budget discipline as the 0255 form
+  // POSTs (15 s, the polling-load budget). A hung one-shot GET used to
+  // poison its cached promise for the whole session: loadStatic never
+  // settled (search/share/compare dead, share losing its user-activation
+  // window) and ensureFull's fullLoading never cleared (chart dead).
+  const readSignal = () => { const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 15000); return { signal: ctl.signal, done: () => clearTimeout(tm) }; };
+  // (named readJson, not fetchJson: the poll loader below already owns
+  // that name with its 25 s + no-cache semantics — a duplicate const in
+  // this scope would kill the whole script.)
+  const readJson = async (u: string, init?: RequestInit) => { const rs = readSignal(); try { return await fetch(u, { ...init, signal: rs.signal }).then((x) => x.json()); } finally { rs.done(); } };
+  // A failed statics load returns the empty shape for THIS caller but
+  // clears the cached promise, so the next search/share retries instead
+  // of inheriting one transient failure (idle preload included) forever.
+  const loadStatic = () => (staticsP ??= (async () => {
+    try { return (staticsCache = await readJson(boot.statics)); }
+    catch { staticsP = null; return (staticsCache = { assets: [], countries: [], currencies: [] }); }
+  })());
   if (typeof requestIdleCallback === "function") requestIdleCallback(() => loadStatic(), { timeout: 3000 }); else setTimeout(loadStatic, 2500);
   const country = COUNTRIES.find((x) => x.code === boot.cc)!;
   const asset = ASSETS.find((x) => x.slug === boot.slug)!;
@@ -35,7 +54,26 @@ if (page) {
   let updatedAt = 0;
   const $ = (id: string) => document.getElementById(id);
   const ctx = (): Ctx => ({ lang: boot.lang, country, asset, unit, data: data!, retail: boot.retail, fuel: boot.fuel ?? null, gp: boot.gp ?? null, heroHref: boot.heroHref, basis: boot.basis ?? null, gasTier: boot.gasTier ?? [] });
-  const num = (id: string) => parseFloat(($(id) as HTMLInputElement)?.value || "0") || 0;
+  const num = (id: string) => { const v = parseFloat(($(id) as HTMLInputElement)?.value || "0"); return Number.isFinite(v) && v > 0 ? v : 0; }; // 0300: every num() input is min="0" in markup, but typed -10 / 1e999 bypassed it (negative zakat/melt, Infinity results); making-calc already pos()-clamps
+  // 0255: search matching folds diacritics like the header country
+  // dropdown (Base.astro norm) — "dolar" must find "dólar" and unvowelled
+  // Arabic a vowelled name; plain toLowerCase missed both.
+  const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+  // 0255: form POSTs get a 20 s budget like the read fetches; a hung
+  // connection must surface the error message and release the
+  // double-submit guard instead of leaving "…" forever.
+  const postSignal = () => { const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 20000); return { signal: ctl.signal, done: () => clearTimeout(tm) }; };
+  // 0305: alert targets were the last number inputs with no min and no
+  // client validation — a typed -5 / 0 created a nonsense alert and
+  // 1e999 sent target:null (JSON.stringify(Infinity)); the push form
+  // even asked for notification permission before anyone looked at
+  // the value. A price target must be finite and positive (the
+  // factor-divided canonical value too, so a poisoned factor cannot
+  // smuggle 0/Infinity past the raw check).
+  const validTarget = (raw: string, factor: number): number | null => {
+    const t = Number(raw) / factor;
+    return Number.isFinite(t) && t > 0 ? t : null;
+  };
 
   // ---- geo suggestion (never a forced redirect, so search engines and users keep the page they asked for) ----
   // Hoisted to the top of init and fed by the parse-time prefetch in
@@ -48,7 +86,14 @@ if (page) {
   // the statics download either; text and target hrefs are unchanged.
   (async () => {
     try {
-      if (localStorage.getItem("geo-dismissed") || localStorage.getItem("pref")) return;
+      // 0310: storage access itself can throw (blocked site data); the
+      // AssetPage prefetch already degrades to this fallback, but this
+      // unguarded read then killed the banner outright. Blocked storage
+      // means no stored preference — the yes/no handlers already guard
+      // their writes, so the suggestion can still show and navigate.
+      let stored = false;
+      try { stored = !!(localStorage.getItem("geo-dismissed") || localStorage.getItem("pref")); } catch { /* blocked: treat as no preference */ }
+      if (stored) return;
       // Same 1.5 s budget as the root router's trace fetch: a stalled trace
       // endpoint must not leave this hanging forever. The prefetched promise
       // cannot be aborted, so it is raced against the budget instead; the
@@ -65,9 +110,12 @@ if (page) {
       const found = COUNTRIES.find((x) => x.code === loc);
       if (!found || found.code === boot.cc) return;
       const target = { code: found.code, name: countryName(boot.lang, found.code), cur: found.cur, lang: langsFor(found).includes(boot.lang) ? boot.lang : langsFor(found)[0] };
+      // 0134: unhide before setting the role=status text (the 0126/0130
+      // status-order class — this banner was the last path setting text
+      // inside a display:none container, so it may never announce).
+      $("geo")!.classList.add("show");
       $("geo-text")!.textContent = boot.ui.geo_ask.replace("{country}", target.name).replace("{cur}", target.cur);
       $("geo-yes")!.textContent = boot.ui.geo_yes; $("geo-no")!.textContent = boot.ui.geo_no;
-      $("geo")!.classList.add("show");
       // Keep the visitor on the same page in the target country ONLY when that
       // page is actually generated there; otherwise land on the country's home.
       // (Country pages exist for priced core assets; lite countries only for
@@ -84,8 +132,8 @@ if (page) {
         if (cur?.tail) targetHref = `/${target.lang}/p/${cur.slug}/`;
         else if (cur && (cur.slug === "gold" || !tc?.lite || ["silver", "platinum", "palladium"].includes(cur.slug))) targetHref += `${cur.slug}/`;
       }
-      $("geo-yes")!.onclick = () => { localStorage.setItem("pref", JSON.stringify({ path: targetHref })); try { document.cookie = "pref=" + encodeURIComponent(targetHref) + "; Path=/; Max-Age=31536000; SameSite=Lax; Secure"; } catch {} location.href = targetHref; };
-      $("geo-no")!.onclick = () => { localStorage.setItem("geo-dismissed", "1"); $("geo")!.classList.remove("show"); };
+      $("geo-yes")!.onclick = () => { try { localStorage.setItem("pref", JSON.stringify({ path: targetHref })); } catch { /* storage blocked: cookie + navigation must still happen (0134) */ } try { document.cookie = "pref=" + encodeURIComponent(targetHref) + "; Path=/; Max-Age=31536000; SameSite=Lax; Secure"; } catch {} location.href = targetHref; }; // 0126: pref-cookie mirror restored (staged copy had dropped the main-line mirror; root-function gate depends on it)
+      $("geo-no")!.onclick = () => { try { localStorage.setItem("geo-dismissed", "1"); } catch { /* storage blocked: still dismiss (0134) */ } $("geo")!.classList.remove("show"); };
     } catch { /* not on Cloudflare (local dev): no suggestion */ }
   })();
 
@@ -97,42 +145,90 @@ if (page) {
     // (it was downloaded + parsed twice: once here, once at idle).
     await Promise.all([...new Set(["en", boot.lang])].map(async (l) => {
       try {
-        const j = l === boot.lang ? await loadStatic() : await fetch(`/boot/${l}.json`).then((r) => r.json());
+        const j = l === boot.lang ? await loadStatic() : await readJson(`/boot/${l}.json`);
         if (j?.dict?.ui) registerDict(l, j.dict);
       } catch { /* keep server-rendered text */ }
     }));
   }
+
+  // PageSpeed 2026-12-17: below-the-fold sections were re-rendered with
+  // innerHTML on every poll (15-30 s) even while far off-screen — pure
+  // parse/layout cost on the main thread (INP/TBT) for pixels nobody sees.
+  // paintSection defers those sections until they approach the viewport
+  // (600 px rootMargin, same margin the ad loader uses), then renders with
+  // the LATEST ctx() at trigger time, so a deferred section is never stale
+  // when it becomes visible and a unit switch is honoured on approach.
+  // Hero/weights/side/stats/ticker stay immediate (above the fold / sticky).
+  // No IntersectionObserver (old webview) => render immediately, as before.
+  const deferredPaint = new Map<string, () => void>();
+  let paintIO: IntersectionObserver | null = null;
+  function paintSection(id: string, render: () => void) {
+    const el = $(id);
+    if (!el) return;
+    if (!("IntersectionObserver" in window)) { render(); return; }
+    const r = el.getBoundingClientRect();
+    if (r.bottom > -600 && r.top < window.innerHeight + 600) {
+      deferredPaint.delete(id);
+      render();
+      return;
+    }
+    deferredPaint.set(id, render);
+    paintIO ??= new IntersectionObserver((es) => {
+      for (const e of es) {
+        if (!e.isIntersecting) continue;
+        const fn = deferredPaint.get(e.target.id);
+        if (fn) { deferredPaint.delete(e.target.id); fn(); }
+        paintIO!.unobserve(e.target);
+      }
+    }, { rootMargin: "600px" });
+    paintIO.observe(el);
+  }
+
+  // 0315: unchanged-section skip. paint() runs when ANY symbol moved;
+  // sections whose rendered HTML is byte-identical to what is on screen
+  // (weights/stats/markets on a tick that moved another asset) were
+  // still re-parsed via innerHTML, dropping focus/selection inside
+  // them. Same compare-then-write the status table got in 0310.
+  const setHtml = (el: HTMLElement | null, html: string) => {
+    if (el && el.innerHTML !== html) el.innerHTML = html;
+  };
 
   function paint() {
     if (!data) return;
     const c = ctx();
     { const tk = $("ticker")!; const fresh = new DOMParser().parseFromString(renderTicker(c), "text/html");
       const oldI = tk.querySelectorAll(".tk-i"), newI = fresh.querySelectorAll(".tk-i");
-      if (oldI.length && oldI.length === newI.length) oldI.forEach((el, i) => { el.innerHTML = newI[i].innerHTML; });
+      if (oldI.length && oldI.length === newI.length) oldI.forEach((el, i) => { if (el.innerHTML !== newI[i].innerHTML) el.innerHTML = newI[i].innerHTML; }); // 0310: unchanged ticker items were re-parsed every poll
       else tk.innerHTML = renderTicker(c); }
     if (boot.view === "asset" || boot.view === "home") {
-      $("hero")!.innerHTML = renderHero(c);
+      setHtml($("hero"), renderHero(c));
       // Fullscreen chart overlay: the big live price that stays readable
       // while the chart is expanded (CSS shows it only in fullscreen).
       const fp = $("fs-price");
       if (fp) {
         const p = local(c, asset, unit), chg = data.items[asset.sym]?.changePct;
-        fp.innerHTML = p != null ? `<span class="n">${fmt(boot.lang, p)} <small>${country.cur}</small></span>${chg != null ? `<span class="n ${chg >= 0 ? "up" : "dn"}">${chg >= 0 ? "▲" : "▼"} ${pct(boot.lang, chg)}</span>` : ""}` : "";
+        setHtml(fp, p != null ? `<span class="n">${fmt(boot.lang, p)} <small>${country.cur}</small></span>${chg != null ? `<span class="n ${chg >= 0 ? "up" : "dn"}">${chg >= 0 ? "▲" : "▼"} ${pct(boot.lang, chg)}</span>` : ""}` : "");
       }
-      if ($("weights")) $("weights")!.innerHTML = renderWeights(c);
-      if ($("side")) $("side")!.innerHTML = renderSide(c);
-      if ($("stats")) $("stats")!.innerHTML = renderStats(c);
-      if ($("currencies")) $("currencies")!.innerHTML = renderCurrencies(c);
-      if ($("markets")) $("markets")!.innerHTML = renderMarkets(c);
-      if ($("bars")) $("bars")!.innerHTML = renderBars(c);
-      if ($("used")) $("used")!.innerHTML = renderUsed(c);
-      if ($("localgram")) $("localgram")!.innerHTML = renderLocalGram(c);
-      if ($("beforebuy-wrap")) $("beforebuy-wrap")!.innerHTML = renderBeforeYouBuy(c);
+      if ($("weights")) setHtml($("weights"), renderWeights(c));
+      if ($("side")) setHtml($("side"), renderSide(c));
+      if ($("stats")) setHtml($("stats"), renderStats(c));
+      paintSection("currencies", () => setHtml($("currencies"), renderCurrencies(ctx())));
+      paintSection("markets", () => setHtml($("markets"), renderMarkets(ctx())));
+      paintSection("bars", () => setHtml($("bars"), renderBars(ctx())));
+      paintSection("used", () => setHtml($("used"), renderUsed(ctx())));
+      // Target the wrapper, not the inner <section id="localgram"> that
+      // renderLocalGram returns: since the wrapper was renamed to
+      // localgram-wrap (duplicate-id fix), painting into #localgram nested
+      // a second section#localgram inside the first on every poll.
+      paintSection("localgram-wrap", () => setHtml($("localgram-wrap"), renderLocalGram(ctx())));
+      paintSection("beforebuy-wrap", () => setHtml($("beforebuy-wrap"), renderBeforeYouBuy(ctx())));
     }
-    if ($("brief")) $("brief")!.innerHTML = renderBrief(c);
-    fillVslot(); // paint() re-renders the brief block on every poll, wiping the injected widget: re-embed it
-    if ($("markets-all")) $("markets-all")!.innerHTML = renderMarketsAll(c);
-    if ($("rates-table")) { $("rates-table")!.innerHTML = renderRates(c); convert(); }
+    // brief + its video slot defer together: fillVslot re-embeds the widget
+    // that re-rendering brief wipes, so they must stay in the same step.
+    paintSection("brief", () => { $("brief")!.innerHTML = renderBrief(ctx()); fillVslot(); });
+    fillVslot(); // idempotent; a .vslot outside brief must not wait for brief
+    paintSection("markets-all", () => setHtml($("markets-all"), renderMarketsAll(ctx())));
+    paintSection("rates-table", () => { setHtml($("rates-table"), renderRates(ctx())); convert(); });
     if ($("calc") || $("makingcalc")) calc();
     if (boot.view === "compare") loadStatic().then(() => compare());
     renderWlStrip();
@@ -150,8 +246,11 @@ if (page) {
     const it: any = data?.items?.[asset.sym];
     return typeof it?.t === "number" && it.t ? it.t : updatedAt;
   };
+  let chipEl: HTMLElement | null | undefined; // 0315: cached — the 1 s ticker re-queried it (and the poll bar) every second
   function stampChip() {
-    const chip = page!.querySelector("[data-updated]");
+    // isConnected guard: the chip lives inside #hero, whose innerHTML a
+    // changed paint replaces — a detached cache entry must re-query.
+    const chip = chipEl?.isConnected ? chipEl : (chipEl = page!.querySelector<HTMLElement>("[data-updated]"));
     if (chip && stampMs() && !chip.querySelector(".livedot")) {
       chip.textContent = "";
       const dot = document.createElement("i");
@@ -188,8 +287,9 @@ if (page) {
   // refresh cycle only; it never touches the displayed values. Pauses while
   // the tab is hidden.
   let pollElapsed = 0;
+  let pollFillEl: HTMLElement | null | undefined; // 0315: cached for the 1 s ticker (see stampChip)
   const paintPollBar = () => {
-    const fill = document.querySelector("#pollbar i") as HTMLElement | null;
+    const fill = pollFillEl?.isConnected ? pollFillEl : (pollFillEl = document.querySelector<HTMLElement>("#pollbar i"));
     if (fill) fill.style.width = `${Math.min(100, (pollElapsed / pollDelay) * 100)}%`;
   };
 
@@ -209,7 +309,7 @@ if (page) {
     // tiles fill in as soon as the first poll lands.
     ($("wl-empty") as HTMLElement).hidden = true;
     if (!data) return;
-    $("wl-tiles")!.innerHTML = renderWatchlist(ctx(), list);
+    setHtml($("wl-tiles"), renderWatchlist(ctx(), list)); // 0315: unchanged tiles not re-parsed per paint
   }
   const star = $("wl-star") as HTMLButtonElement | null;
   if (star && boot.view === "asset") {
@@ -327,16 +427,41 @@ if (page) {
   // the API returns as publishedDate. Missing/invalid date, or the
   // dictionary not loaded yet, hides the chip; fillVslot() runs on
   // every paint() poll, so it appears as soon as the dict lands.
+  let videoDateFmt: Intl.DateTimeFormat | null | undefined; // 0150: built once, not per slot per paint() poll
   function videoDateLabel(): { text: string; iso: string } | null {
     const iso = videoFile?.publishedDate;
-    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+    if (!m) return null;
     const d = new Date(`${iso}T12:00:00Z`); // noon UTC: no zone shifts the day
-    if (Number.isNaN(d.getTime())) return null;
+    // 0605: shape + NaN alone let an impossible calendar day roll over
+    // into a real one — "2026-02-31" parsed as 3 March and the chip
+    // displayed that rolled date as the publish date while its
+    // <time dateTime> carried the impossible day. Every other date
+    // guard in the tree (mygold-math validDay, cities validCityDay,
+    // the check-* scripts) requires a calendar-valid round-trip; this
+    // was the lone shape-only one. A rolled/NaN date hides the chip,
+    // the documented invalid-date behaviour above.
+    if (d.getUTCFullYear() !== +m[1] || d.getUTCMonth() !== +m[2] - 1 || d.getUTCDate() !== +m[3]) return null;
+    // 0740: calendar-valid alone still let an implausible publish day
+    // onto the chip — "1914-01-15", "0001-01-01" and "9999-12-31" as
+    // publishedDate, and the publishedAt/at fallback (NaN-only at
+    // ingestion) deriving 1970-01-21 from a seconds-unit stamp, 1914
+    // from a negative, 1970-01-01 from boolean true. Same plausibility
+    // window as plausibleStamp (0720, mirrored 0735): the day must lie
+    // in [2000-01-01, now+2d] — checked here at the sink so both the
+    // publishedDate string and the derived fallback pass it. An
+    // implausible day hides the chip, the documented invalid-date
+    // behaviour; the video itself still plays.
+    if (d.getTime() < Date.UTC(2000, 0, 1) || d.getTime() > Date.now() + 2 * 86_400_000) return null;
     let date: string;
     try {
-      date = new Intl.DateTimeFormat(boot.lang || "en", {
-        timeZone: "Asia/Riyadh", day: "numeric", month: "long", year: "numeric",
-      }).format(d);
+      if (videoDateFmt === undefined) {
+        try { videoDateFmt = new Intl.DateTimeFormat(boot.lang || "en", {
+          timeZone: "Asia/Riyadh", day: "numeric", month: "long", year: "numeric",
+        }); } catch { videoDateFmt = null; }
+      }
+      if (!videoDateFmt) return null;
+      date = videoDateFmt.format(d);
     } catch { return null; }
     const text = t(boot.lang, "costs_asof", { date });
     if (!text || text.includes("costs_asof") || text.includes("{date}")) return null;
@@ -354,10 +479,12 @@ if (page) {
         const v = document.createElement("video");
         v.controls = true;
         v.playsInline = true;
-        v.preload = "metadata";
+        // Poster + CSS aspect-ratio reserve the box; metadata range
+        // requests only compete with price data until the user plays.
+        v.preload = "none";
         v.src = videoFile!.src;
         if (videoFile!.poster) v.poster = videoFile!.poster;
-        v.setAttribute("aria-label", "Radar Price daily video");
+        v.lang = "en"; v.setAttribute("aria-label", "Radar Price daily video"); // no dict key yet; lang keeps the English fallback pronounced correctly (cf. skip link)
         slot.appendChild(v);
       }
       // Date chip under the frame; refreshed on every fill so it
@@ -370,10 +497,16 @@ if (page) {
           chip.className = "vdate";
           slot.appendChild(chip);
         }
-        const time = document.createElement("time");
-        time.dateTime = label.iso;
-        time.textContent = label.text;
-        chip.replaceChildren(time);
+        // 0150: fillVslot runs on every paint() poll — only touch the DOM
+        // when the label actually changed, not replaceChildren every poll.
+        if (chip.dataset.iso !== label.iso || chip.dataset.text !== label.text) {
+          const time = document.createElement("time");
+          time.dateTime = label.iso;
+          time.textContent = label.text;
+          chip.replaceChildren(time);
+          chip.dataset.iso = label.iso;
+          chip.dataset.text = label.text;
+        }
         chip.hidden = false;
       } else if (chip) {
         chip.hidden = true;
@@ -385,16 +518,36 @@ if (page) {
   (async () => {
     if (!videoEligible || !document.querySelector(".vslot")) return;
     try {
-      const r = await fetch(`${boot.api}/api/video/latest`);
-      if (!r.ok) return;
-      const j = await r.json();
+      const rs = readSignal();
+      let j: any;
+      try { const r = await fetch(`${boot.api}/api/video/latest`, { signal: rs.signal }); if (!r.ok) return; j = await r.json(); } finally { rs.done(); }
       if (!j?.videoUrl) return;
-      // videoUrl is backend-relative in KV mode, absolute (Cloudflare
-      // R2 public URL) in R2 mode — only prefix the relative form.
-      const absUrl = (u: string) => (/^https?:\/\//.test(u) ? u : `${boot.api}${u}`);
+      // videoUrl is backend-relative in one mode, absolute https in
+      // the other — only prefix the relative form. 0405: the old
+      // prefix-anything-else form let a malformed/compromised payload
+      // hijack the host ("@evil.example/v.mp4" becomes userinfo on
+      // boot.api, so the browser loads the video/poster from evil)
+      // and accepted plain-http absolutes. Only an https absolute
+      // without userinfo, or a root-relative path (single slash —
+      // "//" and "/\" are protocol-relative), survives; anything
+      // else hides the slot, same https-only rule as partner/news
+      // links (0134/0153).
+      const absUrl = (u: unknown): string | null => {
+        if (typeof u !== "string" || /[\s\\]/.test(u)) return null;
+        if (/^https:\/\/[^/?#@]+(?:[/?#]|$)/i.test(u)) return u;
+        if (/^\/(?![/])/.test(u)) return `${boot.api}${u}`;
+        // Bare relative path: insert the slash the old form omitted,
+        // so "@evil.example/v.mp4" stays a path on boot.api instead
+        // of becoming its userinfo. A scheme ("javascript:…") is
+        // never a relative path.
+        if (u && !u.startsWith("//") && !/^[a-z][a-z0-9+.-]*:/i.test(u)) return `${boot.api}/${u}`;
+        return null;
+      };
+      const videoSrc = absUrl(j.videoUrl);
+      if (!videoSrc) return;
       videoFile = {
-        src: absUrl(j.videoUrl),
-        poster: j.posterUrl ? absUrl(j.posterUrl) : undefined,
+        src: videoSrc,
+        poster: absUrl(j.posterUrl) ?? undefined,
         // Riyadh publish date; fall back to deriving it from the ISO
         // instant for an older API response without publishedDate.
         publishedDate: typeof j.publishedDate === "string" ? j.publishedDate
@@ -413,7 +566,24 @@ if (page) {
   let ratesAt = 0; // FX table refreshes hourly upstream; refetch at most every 5 min
   let liteAt = 0; // last full lite resync (delta polls in between)
   let chartAt = 0;
-  async function load(): Promise<boolean> {
+  // PageSpeed residual 2026-12-17 (0110): visibilitychange can fire tick()
+  // while a scheduled poll is still in flight — coalesce overlapping
+  // load() calls into one fetch+paint instead of duplicating both, and
+  // bound each poll fetch so a hung connection cannot stall the scheduler
+  // forever (25 s anti-hang cap, well above slow-mobile response times;
+  // a timeout lands in the existing catch/backoff path unchanged).
+  let loadInFlight: Promise<boolean> | null = null;
+  function load(): Promise<boolean> {
+    loadInFlight ??= loadOnce().finally(() => { loadInFlight = null; });
+    return loadInFlight;
+  }
+  const fetchJson = async (u: string) => {
+    const ctl = new AbortController();
+    const tm = setTimeout(() => ctl.abort(), 25_000);
+    try { return await fetch(u, { cache: "no-cache", signal: ctl.signal }).then((x) => x.json()); }
+    finally { clearTimeout(tm); }
+  };
+  async function loadOnce(): Promise<boolean> {
     // F6: remember the hero price so a REAL change can flash after the paint.
     // The displayed value itself only ever changes here, from poll data.
     const prevPrice = data?.items?.[asset.sym]?.price;
@@ -426,18 +596,36 @@ if (page) {
       const delta = lite && prevUpdated && Date.now() - liteAt < 300_000;
       if (lite && !delta) liteAt = Date.now();
       const [o, r] = await Promise.all([
-        fetch(`${boot.api}/api/overview${lite ? `?lite=1${delta ? `&since=${prevUpdated}` : ""}` : ""}`, { cache: "no-cache" }).then((x) => x.json()),
-        wantRates ? fetch(`${boot.api}/api/rates`, { cache: "no-cache" }).then((x) => x.json()) : Promise.resolve(null),
+        fetchJson(`${boot.api}/api/overview${lite ? `?lite=1${delta ? `&since=${prevUpdated}` : ""}` : ""}`),
+        wantRates ? fetchJson(`${boot.api}/api/rates`) : Promise.resolve(null),
       ]);
-      if (r?.rates) ratesAt = Date.now();
-      if (o?.items && (r?.rates || data?.rates)) {
+      // 0530: the live poll bypassed every build-time sanitizer in
+      // getData() (0355 rate keys, 0400 dates, 0505 prices, 0515 stats,
+      // 0525 change/spark) and painted the raw payload via innerHTML:
+      // a malformed rate key interpolated raw into renderRates'
+      // markup (currencyName falls back to the raw code), a non-array
+      // spark threw inside spark() mid-paint, and zero/negative/string
+      // prices, non-finite change/perf and bad extremes rendered or
+      // sorted as if real — the exact defects the build path refuses.
+      // Apply the same sanitizers here. Items are sanitized AFTER the
+      // lite/delta merge, never on the raw delta: a delta entry that
+      // omits spark must keep the merged sparkline, not the [] a
+      // pre-merge sanitizeItemChangeSpark would stamp onto it. A
+      // rates payload with no surviving code keeps the previous table
+      // (and does not arm the hourly ratesAt gate, so it retries).
+      const cleanRates = r?.rates ? sanitizeRates(r.rates) : null;
+      const rates = cleanRates && Object.keys(cleanRates).length ? cleanRates : data?.rates;
+      if (cleanRates && Object.keys(cleanRates).length) ratesAt = Date.now();
+      if (o?.items && typeof o.items === "object" && rates) {
         const items = lite
           ? { ...data!.items, ...Object.fromEntries(Object.entries(o.items).map(([sym, it]: [string, any]) => [sym, { ...data!.items[sym], ...it }])) }
           : o.items;
-        data = { items, rates: r?.rates || data!.rates, live: true, updated: o.updated || undefined }; updatedAt = o.updated || Date.now();
+        sanitizeItemPrices(items); sanitizeItemStats(items); sanitizeItemChangeSpark(items); sanitizeItemDates(items); sanitizeItemStamps(items); // 0720: t/validated plausible or null, as at build
+        const upd = plausibleStamp(o.updated); // 0530: a string/Infinity stamp rode into the delta `since=` query; 0720: finite-only also let a seconds-unit (1970) or far-future stamp delta from junk — implausible is undefined, so the next poll resyncs
+        data = { items, rates, live: true, updated: upd }; updatedAt = upd || Date.now();
         // Backend only moves `updated` when prices actually change; an
         // unchanged poll (the common case at 15 s) skips repaint + chart.
-        const changed = o.updated !== prevUpdated;
+        const changed = upd !== prevUpdated;
         if (changed || !prevUpdated) {
           paint();
           if (Date.now() - chartAt > 60_000) { chartAt = Date.now(); drawChart(); }
@@ -517,13 +705,13 @@ if (page) {
       if (src) src.textContent = boardPrice != null ? d.srcBoard : d.srcSpot;
     }
     const gramPrice = parseFloat(pEl.value) || 0;
-    const bounds = makingBoundsPerGram(d.range, gramPrice, d.fx ?? 1);
+    const bounds = makingBoundsPerGram(d.range, gramPrice, d.fx ?? NaN) // 0900: missing fx is not parity 1;
     if (rEl && bounds) {
       rEl.min = String(bounds.min); rEl.max = String(bounds.max);
       rEl.step = String(Math.max((bounds.max - bounds.min) / 100, 0.01));
     }
     if (!mkMakingDirty) {
-      const def = defaultMakingPerGram({ range: d.range, gramPrice, fx: d.fx ?? 1, factorPct: d.factorPct });
+      const def = defaultMakingPerGram({ range: d.range, gramPrice, fx: d.fx ?? NaN, factorPct: d.factorPct });
       mEl.value = String(Math.round(def * 10000) / 10000);
     }
     if (rEl && sourceId !== "mk-r") rEl.value = mEl.value;
@@ -556,19 +744,21 @@ if (page) {
     }
     // Fall back to the build-time values rendered on #calc when the live API has
     // not answered yet, so the gold/zakat calculators work from first paint.
-    const rate = data?.rates[country.cur] ?? (parseFloat(box.dataset.rate || "") || 1);
+    const rawRate = data?.rates[country.cur] ?? parseFloat(box.dataset.rate || "");
+    const rate = Number.isFinite(rawRate) && rawRate > 0 ? rawRate : null; // 0835: missing/corrupt rate must not default to invented parity (1); rate-priced outputs clear, tax/VAT below are rate-independent
+    if (rate == null) for (const id of ["gc-out", "zk-ng", "zk-ns", "zk-out", "sc-melt", "sc-out"]) { const el = $(id); if (el) el.textContent = ""; }
     const gold = data?.items.GOLD?.price ?? (parseFloat(box.dataset.gold || "") || null);
     const silver = data?.items.SILVER?.price ?? (parseFloat(box.dataset.silver || "") || null);
     if (gold == null && silver == null) return;
     const unitsG: Record<string, number> = { gram: 1, ounce: TROY_OZ_G, kilo: 1000, tola: 11.6638 };
-    if (gold != null) {
+    if (gold != null && rate != null) {
       const grams = num("gc-w") * (unitsG[($("gc-u") as HTMLSelectElement).value] ?? 1);
       const k = parseFloat(($("gc-k") as HTMLSelectElement).value);
       $("gc-out")!.textContent = `${fmt(boot.lang, (gold / TROY_OZ_G) * rate * grams * (k / 24))} ${country.cur}`;
       $("zk-ng")!.textContent = `${fmt(boot.lang, (gold / TROY_OZ_G) * rate * 85)} ${country.cur}`;
     }
-    if (silver != null) $("zk-ns")!.textContent = `${fmt(boot.lang, (silver / TROY_OZ_G) * rate * 595)} ${country.cur}`;
-    if (gold != null && silver != null) {
+    if (silver != null && rate != null) $("zk-ns")!.textContent = `${fmt(boot.lang, (silver / TROY_OZ_G) * rate * 595)} ${country.cur}`;
+    if (gold != null && silver != null && rate != null) {
       // Purity-corrected: the visitor's grams are at the karat / fineness
       // they picked (zk-gk, zk-sk), while the nisab — 85 g of gold, 595 g of
       // silver — is defined on PURE metal. Convert to pure-equivalent grams
@@ -587,7 +777,7 @@ if (page) {
     if ($("sc-out")) {
       const [metal, pur] = (($("sc-p") as HTMLSelectElement).value || "g:0.875").split(":");
       const price = metal === "s" ? silver : gold;
-      if (price != null) {
+      if (price != null && rate != null) {
         const grams = num("sc-w") * (unitsG[($("sc-u") as HTMLSelectElement).value] ?? 1);
         const melt = (price / TROY_OZ_G) * rate * grams * parseFloat(pur);
         const disc = Math.min(90, Math.max(0, num("sc-d")));
@@ -609,7 +799,16 @@ if (page) {
           const dutyAmt = sel.duty != null ? (base * sel.duty) / 100 : null;
           const isBullion = ($("tx-t") as HTMLSelectElement).value === "bullion";
           const vatPct = isBullion ? sel.vb : sel.vj;
-          const vatAmt = vatPct != null ? (!isBullion && sel.vm ? (sel.mk != null ? ((base * sel.mk) / 100) * vatPct / 100 : null) : ((base + (dutyAmt ?? 0)) * vatPct) / 100) : null;
+          // 0925: a null duty/VAT is unevidenced, not an evidenced 0%
+          // (check-retail: "number 0-40 or null"; a country enters this
+          // calculator with ANY one component researched). VAT charged
+          // on base+duty therefore needs the duty too — with duty
+          // unknown its amount is unknown, not base-only — and the
+          // total below is only printed when BOTH components are
+          // evidenced; a partial total silently priced the unknown
+          // component at 0, identical to a researched 0%. Known rows
+          // still show; making-only VAT does not depend on duty.
+          const vatAmt = vatPct != null ? (!isBullion && sel.vm ? (sel.mk != null ? ((base * sel.mk) / 100) * vatPct / 100 : null) : dutyAmt != null ? ((base + dutyAmt) * vatPct) / 100 : null) : null;
           $("tx-base")!.textContent = `${fmt(boot.lang, base)} ${sel.cur}`;
           $("tx-duty-row")!.style.display = dutyAmt == null ? "none" : "";
           $("tx-vat-row")!.style.display = vatAmt == null ? "none" : "";
@@ -617,7 +816,7 @@ if (page) {
           if (vatAmt != null) $("tx-vat")!.textContent = `${fmt(boot.lang, vatAmt)} ${sel.cur} (${fmt(boot.lang, vatPct)}%)`;
           const noData = dutyAmt == null && vatAmt == null;
           $("tx-nodata")!.hidden = !noData;
-          $("tx-out")!.textContent = noData ? "—" : `${fmt(boot.lang, base + (dutyAmt ?? 0) + (vatAmt ?? 0))} ${sel.cur}`;
+          $("tx-out")!.textContent = dutyAmt == null || vatAmt == null ? "—" : `${fmt(boot.lang, base + dutyAmt + vatAmt)} ${sel.cur}`;
         }
       } catch { /* keep the server-rendered state */ }
     }
@@ -641,6 +840,38 @@ if (page) {
   let plain = false; // plain = ratio chart (no currency label)
   let chartDrawn = false; // a chart is on screen: transient fetch failures must not blank it
   type Pt = { x: number; v: number; o?: number; h?: number; l?: number };
+  // 0535: chart/tick/history values were accepted on `typeof number`
+  // alone, so a zero/negative/NaN/Infinity close or OHLC leg from
+  // /api/chart or /api/ticks rendered as a real price: a false plunge
+  // in the series and bucket extremes, a negative history/karat row,
+  // an "Infinity%"/fabricated -100% day change, and a negative compare
+  // ratio. Every catalog kind is a positive quote (0505, api.ts), so
+  // series values get the same finite-positive rule at ingestion;
+  // chart.ts shape() only dropped non-finite points, never <= 0.
+  const posNum = (v: any): v is number => typeof v === "number" && Number.isFinite(v) && v > 0;
+  // 0555: the value got the 0535 rule but the row's own date/ts did not —
+  // a malformed stamp made x NaN (or epoch 0 for null) and still passed
+  // ingestion. At either end of the tick list that poisons
+  // aggregateCandles' span, so bucket width is NaN and every tick folds
+  // into one NaN-x candle: the whole 1D series collapses and shape()
+  // drops the survivor. An all-bad payload also overwrote the good
+  // fullRows/tickPts already on screen (rows.length was the only gate).
+  // Same finite-date rule loadHistory has had since 0255, plus > 0 so a
+  // null stamp's epoch 0 cannot pose as a real point (every window here
+  // is at most 3650 days back). Bad stamp = bad row, dropped whole.
+  // 0610: finite + > 0 still let an impossible ISO calendar day roll
+  // over into a real one — "2026-02-31" parsed as 3 March and passed
+  // every chart/tick/compare filter as a point on a day the payload
+  // never named (the 0605 video-chip class, at the series sink; the
+  // history table below was weaker still, finite-only, so a null/false
+  // date became a displayed 1 Jan 1970 row and the previous-close
+  // lookup fabricated the next row's day change from it). An ISO
+  // YYYY-MM-DD date part must now be calendar-valid (days-in-month,
+  // leap years included — checked on the components, so a timezone
+  // offset cannot shift the verdict); numeric epochs and non-ISO
+  // instants keep the finite + > 0 rule unchanged, and loadHistory
+  // uses this same predicate instead of its finite-only one.
+  const posTime = (v: any): boolean => { const x = new Date(v).getTime(); if (!Number.isFinite(x) || x <= 0) return false; const m = typeof v === "string" ? /^(\d{4})-(\d{2})-(\d{2})(?:$|[T ])/.exec(v.trim()) : null; if (!m) return true; const dim = [31, (+m[1] % 4 === 0 && (+m[1] % 100 !== 0 || +m[1] % 400 === 0)) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][+m[2] - 1]; return dim != null && +m[3] >= 1 && +m[3] <= dim; };
   let series: Pt[] = [];
   // Canonical (unconverted) rows behind the current view, kept so unit and
   // chart-type toggles re-derive the series without refetching: the FULL
@@ -751,8 +982,8 @@ if (page) {
     if (fullLoading) return fullLoading;
     fullLoading = (async () => {
       try {
-        const j = await fetch(`${boot.api}/api/chart/${asset.sym}?days=3650&points=1500`).then((x) => x.json());
-        const rows = (j.data || []).filter((d: any) => typeof d.value === "number").map((d: any) => ({ x: new Date(d.date).getTime(), v: d.value, o: d.open, h: d.high, l: d.low }));
+        const j = await readJson(`${boot.api}/api/chart/${asset.sym}?days=3650&points=1500`);
+        const rows = [...new Map((j.data || []).filter((d: any) => posNum(d.value) && posTime(d.date)).map((d: any) => ({ x: new Date(d.date).getTime(), v: d.value, o: posNum(d.open) ? d.open : undefined, h: posNum(d.high) ? d.high : undefined, l: posNum(d.low) ? d.low : undefined })).sort((a: Pt, b: Pt) => a.x - b.x).map((r: Pt) => [r.x, r] as [number, Pt])).values()]; // 1045: duplicate instants dedupe at ingestion (Map last-wins after the stable sort, the 1010 loadHistory / 1035 compare convention and the same winner chart.ts shape() picked downstream) — twins used to survive into dayRows, so bucketize took a bucket's open from the superseded first twin and its high/low extremes from both, drawing a weekly/monthly candle no real row supports; a duplicate-free payload is unchanged. 0535: bad OHLC leg -> close-only row, never a poisoned bucket extreme; 0555: bad date -> row dropped; 0600: order was assumed, never enforced — bucketize takes open from the first row it sees in a bucket and close from the last, so a descending/shuffled payload swapped every weekly/monthly candle's open and close (chart.ts shape() sorting masked it for the area line only). Sort ascending at ingestion; an already-ordered payload is unchanged (stable sort)
         if (rows.length) { fullRows = rows; fullAt = Date.now(); }
       } catch { /* keep whatever history is already loaded */ }
       fullLoading = null;
@@ -764,7 +995,9 @@ if (page) {
     const box = $("chart");
     if (!box || !data) return;
     if (boot.view === "compare") return compare();
-    const rate = hasFxLocal() ? data.rates[country.cur] ?? 1 : 1;
+    const rawRate = hasFxLocal() ? data.rates[country.cur] : 1;
+    if (hasFxLocal() && !(Number.isFinite(rawRate) && rawRate > 0)) return; // 0835: no real page-currency rate — keep the reserved/previous chart instead of plotting USD values labelled as local currency at invented parity
+    const rate = rawRate;
     cvFn = (v: any) => (typeof v === "number" ? (hasFxLocal() ? perUnit(asset, v, unit) * rate : v) : undefined);
     if (days === 1) {
       // The daily history loads alongside the ticks (same cached fetch
@@ -776,8 +1009,8 @@ if (page) {
       await ensureFull();
       dayRows = fullRows;
       try {
-        const j = await fetch(`${boot.api}/api/ticks/${asset.sym}?hours=24`).then((x) => x.json());
-        const pts = (j.data || []).filter((d: any) => typeof d.value === "number").map((d: any) => ({ x: new Date(d.ts).getTime(), v: d.value }));
+        const j = await readJson(`${boot.api}/api/ticks/${asset.sym}?hours=24`);
+        const pts = [...new Map((j.data || []).filter((d: any) => posNum(d.value) && posTime(d.ts)).map((d: any) => ({ x: new Date(d.ts).getTime(), v: d.value })).sort((a: { x: number }, b: { x: number }) => a.x - b.x).map((p: { x: number; v: number }) => [p.x, p] as [number, { x: number; v: number }])).values()]; // 1055: duplicate instants dedupe at ingestion (Map last-wins after the stable sort, the 1010 loadHistory / 1035 compare / 1045 ensureFull convention and the same winner chart.ts shape() picked downstream) — twins used to survive into tickPts, so aggregateCandles took a bucket open/high/low from the superseded twin, drawing a 1D candle no real tick supports, and twins alone passed the tickPts.length < 2 fallback gate; a duplicate-free payload is unchanged. 0535; 0555: bad ts -> tick dropped, never a NaN bucket width; 0600: aggregateCandles reads the span off the two END ticks and open/close off encounter order, and applySeries anchors the 1D window on tickPts[0] — a descending payload made the span negative (bucket width floored at 15 min, ~3x the candles) and swapped each bucket's open/close
         if (pts.length) tickPts = pts; // a failed/empty poll keeps the ticks already on screen
       } catch { /* keep previous ticks */ }
       if (tickPts.length < 2) {
@@ -831,7 +1064,9 @@ if (page) {
   }
 
   // ---- compare two assets: ratio over time ----
+  let cmpSeq = 0; // 0300: stale-response guard — a slow earlier pair must not overwrite the pair the selects now show
   async function compare() {
+    const seq = ++cmpSeq;
     const box = $("chart");
     if (!box || !data) return;
     const sa = (staticsCache?.assets ?? []).find((x: any) => x.slug === ($("cmp-a") as HTMLSelectElement).value), sb = (staticsCache?.assets ?? []).find((x: any) => x.slug === ($("cmp-b") as HTMLSelectElement).value);
@@ -839,30 +1074,41 @@ if (page) {
     const pa = data.items[sa.sym]?.price, pb = data.items[sb.sym]?.price;
     $("cmp-now")!.textContent = pa && pb ? fmt(boot.lang, pa / pb) : "—";
     try {
-      const [ja, jb] = await Promise.all([sa.sym, sb.sym].map((s) => fetch(`${boot.api}/api/chart/${s}?days=${days}&points=300`).then((x) => x.json())));
-      const mb = new Map<string, number>((jb.data || []).map((d: any) => [d.date, d.value]));
-      series = (ja.data || []).filter((d: any) => mb.has(d.date)).map((d: any) => ({ x: new Date(d.date).getTime(), v: d.value / mb.get(d.date)! }));
-    } catch { series = []; }
+      const [ja, jb] = await Promise.all([sa.sym, sb.sym].map((s) => readJson(`${boot.api}/api/chart/${s}?days=${days}&points=300`)));
+      if (seq !== cmpSeq) return;
+      const mb = new Map<number, number>((jb.data || []).filter((d: any) => posNum(d.value) && posTime(d.date)).map((d: any) => [new Date(d.date).getTime(), d.value])); // 0535: a zero/negative denominator made an Infinity/negative ratio; 1035: keyed by instant, not raw date text — "2026-12-15" vs "2026-12-15T00:00:00.000Z" (or an offset shape) are the same moment but never met as strings, dropping a real ratio point; posTime on the denominator too, so a calendar-invalid denominator ("2026-02-31" rolls to 3 Mar) cannot match the rolled-over day it never named
+      series = [...new Map((ja.data || []).filter((d: any) => posNum(d.value) && posTime(d.date) && mb.has(new Date(d.date).getTime())).map((d: any) => { const x = new Date(d.date).getTime(); return [x, { x, v: d.value / mb.get(x)! }] as [number, Pt]; })).values()]; // 0555: a malformed date matching on both sides still made an NaN-x ratio point; 1035: duplicate numerator instants dedupe here (Map last-wins, the same winner chart.ts shape() picked downstream) instead of surviving as twin points shape() hid by payload order
+    } catch { if (seq !== cmpSeq) return; series = []; }
     plain = true; await paintChart(box);
   }
 
   // ---- price alert ----
+  let alertSending = false; // 0255: double-submit guard (0134 class — developers/legal had it, this form did not; a double tap created duplicate alerts)
   $("alert-form")?.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (alertSending) return;
+    alertSending = true;
     const f = e.target as HTMLFormElement, msg = $("alert-msg")!;
+    f.setAttribute("aria-busy", "true");
     const fd = Object.fromEntries(new FormData(f)) as Record<string, string>;
     msg.className = "msg"; msg.textContent = "…";
+    let ps: ReturnType<typeof postSignal> | undefined; // started at the POST below, not before the load() retry
     try {
+      if (validTarget(fd.target, 1) == null) throw new Error("bad target"); // 0305: reject -5/0/1e999 before any fetch
       if (!data) await load(); // a slow first load should not fail the alert; retry once
       if (!data) throw new Error("no data");
       const c = ctx(), loc = local(c, asset, unit), usd = data.items[asset.sym]?.price;
-      const factor = loc && usd ? loc / usd : 1; // display price per canonical price
-      const r = await fetch(`${boot.api}/api/alerts`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: fd.email, sym: asset.sym, dir: fd.dir, target: Number(fd.target) / factor, label: `${fd.target} ${hasFxLocal() ? country.cur : ""}`.trim(), lang: boot.lang, website: fd.website }) });
+      const factor = loc && usd ? loc / usd : hasFxLocal() ? NaN : 1; // display price per canonical price; 1025: a missing local figure (page-currency rate absent from the poll table, native rate absent, or price sanitized to null) defaulted the factor to invented parity 1, so the typed local-currency target was stored as the canonical USD target (250000 EGP kept as 250000 USD/oz — an above alert that can never fire, a below alert already true); NaN makes validTarget reject it with the existing error instead. Index/forex keep factor 1 definitionally: local() returns the canonical price itself there
+      const target = validTarget(fd.target, factor);
+      if (target == null) throw new Error("bad target");
+      ps = postSignal();
+      const r = await fetch(`${boot.api}/api/alerts`, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ps.signal, body: JSON.stringify({ email: fd.email, sym: asset.sym, dir: fd.dir, target, label: `${fd.target} ${hasFxLocal() ? country.cur : ""}`.trim(), lang: boot.lang, website: fd.website }) });
       const j = await r.json();
       if (!r.ok || !j.ok) throw new Error(j.error || "failed");
       track("alert_create", { method: "email", asset: asset.sym });
       msg.className = "msg ok"; msg.textContent = (document.querySelector("[data-alert-ok]") as HTMLElement)?.dataset.alertOk || "OK"; f.reset();
     } catch { msg.className = "msg err"; msg.textContent = (document.querySelector("[data-alert-err]") as HTMLElement)?.dataset.alertErr || "Error"; }
+    finally { ps?.done(); alertSending = false; f.removeAttribute("aria-busy"); }
   });
 
   // ---- web push price alerts: the bell next to the watchlist star. The whole
@@ -882,11 +1128,14 @@ if (page) {
       const box = $("push-mine"), list = $("push-list");
       if (!box || !list || !psubHash) return;
       try {
-        const r = await fetch(`${boot.api}/api/push/alerts?sub=${psubHash}`); const j = await r.json();
+        const j = await readJson(`${boot.api}/api/push/alerts?sub=${psubHash}`);
         if (digestBox && typeof j.digest === "boolean") digestBox.checked = j.digest;
         const rows = (j.alerts || []) as { id: number; sym: string; dir: string; target: number; label?: string }[];
         box.hidden = !rows.length;
-        list.innerHTML = rows.map((a) => `<li><span>${a.sym} · ${a.dir === "below" ? "↓" : "↑"} ${a.label || a.target}</span><button class="btn ghost" type="button" data-del="${a.id}" aria-label="${ptxt("pushDel", "Delete")}">×</button></li>`).join("");
+        // 0130: label/sym come back from the API (label is user-typed) —
+        // escape before innerHTML, incl. quotes for the aria-label attr.
+        const esc = (s: unknown) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+        list.innerHTML = rows.map((a) => `<li><span>${esc(a.sym)} · ${a.dir === "below" ? "↓" : "↑"} ${esc(a.label || a.target)}</span><button class="btn ghost" type="button" data-del="${esc(a.id)}" aria-label="${esc(ptxt("pushDel", "Delete"))}">×</button></li>`).join("");
       } catch { /* the list is a nicety; saving still works without it */ }
     };
     const ensureSub = async (): Promise<PushSubscription | null> => {
@@ -898,16 +1147,17 @@ if (page) {
       psub = await reg.pushManager.getSubscription();
       if (!psub) psub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: vapidBytes(vapid) });
       psubHash = await sha256Hex(psub.endpoint);
-      await fetch(`${boot.api}/api/push/subscribe`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ subscription: psub.toJSON(), lang: boot.lang, cc: boot.cc }) }).catch(() => {});
+      await readJson(`${boot.api}/api/push/subscribe`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ subscription: psub.toJSON(), lang: boot.lang, cc: boot.cc }) }).catch(() => {}); // 0300: hung subscribe locked the 0255 push guard forever (its timeout starts after ensureSub)
       return psub;
     };
     (async () => {
       try {
         if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return;
         if (Notification.permission === "denied") return;
-        const r = await fetch(`${boot.api}/api/push/key`);
-        if (r.status !== 200) return; // no VAPID key configured: stay dark
-        const j = await r.json(); if (!j.key) return;
+        const rs = readSignal();
+        let j: any;
+        try { const r = await fetch(`${boot.api}/api/push/key`, { signal: rs.signal }); if (r.status !== 200) return; j = await r.json(); } finally { rs.done(); } // no VAPID key configured: stay dark
+        if (!j.key) return;
         vapid = j.key; bell.hidden = false;
         const reg = await navigator.serviceWorker.ready;
         psub = await reg.pushManager.getSubscription();
@@ -916,6 +1166,7 @@ if (page) {
     })();
     bell.addEventListener("click", async () => {
       pushSec.hidden = !pushSec.hidden;
+      bell.setAttribute("aria-expanded", String(!pushSec.hidden)); // 0130: bell declares aria-expanded/controls in AssetPage
       // The bell lights its sky accent while the panel is open, and stays
       // lit once this browser holds a subscription.
       if (!pushSec.hidden) bell.classList.add("on"); else if (!psub) bell.classList.remove("on");
@@ -927,17 +1178,28 @@ if (page) {
       } catch { /* leave the target empty */ }
       if (psubHash) renderMine();
     });
+    let pushSending = false; // 0255: double-submit guard (0134 class; a double tap ran ensureSub + duplicate push alerts)
     $("push-form")?.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (pushSending) return;
+      pushSending = true;
       const f = e.target as HTMLFormElement, fd = Object.fromEntries(new FormData(f)) as Record<string, string>;
+      f.setAttribute("aria-busy", "true");
       pmsg.className = "msg"; pmsg.textContent = "…";
+      let ps: ReturnType<typeof postSignal> | undefined; // started at the POST below — ensureSub may wait on the permission prompt
       try {
+        // 0305: validate before ensureSub — never spend the browser's
+        // one notification-permission prompt on a -5/0/1e999 target.
+        if (validTarget(fd.target, 1) == null) throw new Error("bad target");
         const s = await ensureSub(); if (!s) return; // ensureSub already explained in the msg area
         if (!data) await load();
         if (!data) throw new Error("no data");
         const c = ctx(), loc = local(c, asset, unit), usd = data.items[asset.sym]?.price;
-        const factor = loc && usd ? loc / usd : 1;
-        const r = await fetch(`${boot.api}/api/push/alerts`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ endpoint: s.endpoint, keys: s.toJSON().keys, sym: asset.sym, dir: fd.dir, target: Number(fd.target) / factor, label: `${fd.target} ${hasFxLocal() ? country.cur : ""}`.trim(), currency: country.cur, lang: boot.lang }) });
+        const factor = loc && usd ? loc / usd : hasFxLocal() ? NaN : 1; // 1025: same invented-parity factor as the email form above — a push target typed in local currency was stored canonical when the local figure was missing; NaN rejects via validTarget, index/forex keep definitional 1
+        const target = validTarget(fd.target, factor);
+        if (target == null) throw new Error("bad target");
+        ps = postSignal();
+        const r = await fetch(`${boot.api}/api/push/alerts`, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ps.signal, body: JSON.stringify({ endpoint: s.endpoint, keys: s.toJSON().keys, sym: asset.sym, dir: fd.dir, target, label: `${fd.target} ${hasFxLocal() ? country.cur : ""}`.trim(), currency: country.cur, lang: boot.lang }) });
         const j = await r.json();
         if (!r.ok || !j.ok) throw new Error(j.error || "failed");
         track("alert_create", { method: "push", asset: asset.sym });
@@ -945,31 +1207,51 @@ if (page) {
         bell.classList.add("on");
         renderMine();
       } catch { pmsg.className = "msg err"; pmsg.textContent = ptxt("pushErr", "Error"); }
+      finally { ps?.done(); pushSending = false; f.removeAttribute("aria-busy"); }
     });
     digestBox?.addEventListener("change", async () => {
       const want = digestBox.checked;
       try {
         const s = await ensureSub(); if (!s) { digestBox.checked = false; return; } // ensureSub already explained in the msg area
-        const r = await fetch(`${boot.api}/api/push/digest`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sub: psubHash, on: want }) });
-        const j = await r.json();
-        if (!r.ok || !j.ok) throw new Error(j.error || "failed");
+        const rs = readSignal();
+        let j: any, ok = false;
+        try { const r = await fetch(`${boot.api}/api/push/digest`, { method: "POST", headers: { "Content-Type": "application/json" }, signal: rs.signal, body: JSON.stringify({ sub: psubHash, on: want }) }); ok = r.ok; j = await r.json(); } finally { rs.done(); }
+        if (!ok || !j.ok) throw new Error(j.error || "failed");
         pmsg.className = "msg ok"; pmsg.textContent = ptxt("pushSaved", "OK");
       } catch { digestBox.checked = !want; pmsg.className = "msg err"; pmsg.textContent = ptxt("pushErr", "Error"); }
     });
     $("push-list")?.addEventListener("click", async (e) => {
       const b = (e.target as HTMLElement).closest("[data-del]") as HTMLElement | null;
       if (!b || !psubHash) return;
-      try { await fetch(`${boot.api}/api/push/alerts/${b.dataset.del}?sub=${psubHash}`, { method: "DELETE" }); } catch { /* ignore */ }
+      // 0540: the alert id comes back from the API (renderMine stamps it
+      // into data-del; esc() there only neutralises & < " for the
+      // attribute) and was interpolated raw into this DELETE path — a
+      // malformed/compromised id like "../../keys/7" (or the backslash
+      // form, which the URL parser also treats as separators) escaped
+      // /api/push/alerts/ entirely and aimed the DELETE at another API
+      // route, and "1?sub=…"/"1#…" injected query/fragment ahead of the
+      // real sub. Encode it as one path segment (developers-page parity
+      // for API-bound values); a bare "."/".." id is refused outright
+      // because even %2E%2E is a dot segment to the URL parser, and an
+      // empty id would DELETE the collection URL.
+      const delId = b.dataset.del || "";
+      if (!delId || delId === "." || delId === "..") return;
+      try { await readJson(`${boot.api}/api/push/alerts/${encodeURIComponent(delId)}?sub=${psubHash}`, { method: "DELETE" }); } catch { /* ignore */ }
       renderMine();
     });
   }
 
   // ---- controls ----
+  // Toggle groups rendered server-side (chart ranges / chart type) carry
+  // their selected state only as the .on class; mirror it into
+  // aria-pressed on init (clicks keep it in sync below). The unit seg is
+  // rendered by render.ts with aria-pressed already.
+  document.querySelectorAll("#ranges button, #ctypes button").forEach((x) => x.setAttribute("aria-pressed", String(x.classList.contains("on"))));
   page.addEventListener("click", async (e) => {
     const b = (e.target as HTMLElement).closest("button");
     if (!b) return;
     if (b.dataset.unit) { unit = b.dataset.unit; paint(); drawChart(); track("unit_switch", { unit: b.dataset.unit, asset: asset.sym }); }
-    if (b.dataset.days) { days = +b.dataset.days; $("ranges")!.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); drawChart(); track("chart_range", { range_days: +b.dataset.days, asset: asset.sym }); }
+    if (b.dataset.days) { days = +b.dataset.days; $("ranges")!.querySelectorAll("button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", String(x === b)); }); drawChart(); track("chart_range", { range_days: +b.dataset.days, asset: asset.sym }); }
     if (b.classList.contains("catmore")) {
       const sec = b.closest(".catsec");
       const open = sec?.classList.toggle("open");
@@ -982,10 +1264,11 @@ if (page) {
         if (data) { sec.querySelector(".tiles")?.insertAdjacentHTML("beforeend", renderHomeCatRest(ctx(), b.dataset.kind)); sec.classList.add("loaded"); }
       }
       sec?.querySelectorAll(".hx").forEach((x) => { (x as HTMLElement).hidden = !open; });
+      b.setAttribute("aria-expanded", String(!!open));
       b.querySelector(".cm-a")?.toggleAttribute("hidden", !!open);
       b.querySelector(".cm-b")?.toggleAttribute("hidden", !open);
     }
-    if (b.dataset.ctype) { chartMode = b.dataset.ctype; try { localStorage.setItem("chart-mode", chartMode); } catch {} $("ctypes")?.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); const box = $("chart"); if (box) { applySeries(); paintChart(box, true); } track("chart_type", { chart_type: b.dataset.ctype, asset: asset.sym }); }
+    if (b.dataset.ctype) { chartMode = b.dataset.ctype; try { localStorage.setItem("chart-mode", chartMode); } catch {} $("ctypes")?.querySelectorAll("button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", String(x === b)); }); const box = $("chart"); if (box) { applySeries(); paintChart(box, true); } track("chart_type", { chart_type: b.dataset.ctype, asset: asset.sym }); }
   });
   page.addEventListener("change", (e) => { if (((e.target as HTMLElement).id || "").startsWith("cmp-")) { compare(); track("compare_use", { asset: asset.sym }); } });
   page.addEventListener("input", (e) => {
@@ -997,7 +1280,9 @@ if (page) {
       const tool = ({ gc: "gold_calculator", zk: "zakat_calculator", roi: "roi_calculator", un: "unit_converter", sc: "silver_calculator", tx: "tax_calculator", vt: "vat_calculator", mk: "making_calculator" } as Record<string, string>)[prefix] || prefix;
       trackOnce(`calc:${prefix}`, "calculator_use", { calculator: tool, asset: asset.sym });
     }
-    if (id.startsWith("cmp-")) compare();
+    // 0300: no cmp- branch here — a <select> fires input AND change, so
+    // compare() ran twice per pick (double chart fetches + a self-race);
+    // the change handler above is the canonical one.
   });
   $("search")?.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -1005,8 +1290,10 @@ if (page) {
     if (!q) return;
     track("search", { search_term: q });
     const st = await loadStatic();
-    const a = st.assets.find((x: any) => q.includes(x.name.toLowerCase()) || q.includes(x.en.toLowerCase()) || x.name.toLowerCase().includes(q));
-    const c = st.countries.find((x: any) => q.includes(x.name.toLowerCase()) || q.includes(x.cur.toLowerCase()));
+    const nq = norm(q);
+    const hit = (s: unknown, both = false) => { const n = norm(String(s ?? "")); return !!n && (nq.includes(n) || (both && n.includes(nq))); }; // 0255: diacritic-folded (norm above); empty names never match (q.includes("") was always true)
+    const a = st.assets.find((x: any) => hit(x.name, true) || hit(x.en));
+    const c = st.countries.find((x: any) => hit(x.name) || hit(x.cur));
     if (a?.tail) { location.href = `/${boot.lang}/p/${a.slug}/`; return; }
     // Route through the same page-existence check the tiles use (assetHref):
     // a core asset with no page in the target country (e.g. an unpriced asset
@@ -1029,21 +1316,24 @@ if (page) {
   async function loadHistory() {
     const sec = $("hist"), body = $("hist-body"), more = $("hist-more") as HTMLButtonElement | null;
     if (!sec || !body || !data) return;
+    const rawRate = hasFxLocal() ? data.rates[country.cur] : 1;
+    if (hasFxLocal() && !(Number.isFinite(rawRate) && rawRate > 0)) return; // 0835: history/karat tables must not print USD closes as local currency at invented parity; section stays hidden/previous
+    const rate = rawRate;
     try {
       // 31 days are fetched so the table can show 10 rows and expand to 30
       // (the 31st close is the previous close the oldest row's change needs).
       // Expanding re-uses this one response — no extra request is made.
-      const j = await fetch(`${boot.api}/api/chart/${asset.sym}?days=31&points=31`).then((x) => x.json());
-      const rows = (j.data || []).filter((d: any) => typeof d.value === "number");
+      const j = await readJson(`${boot.api}/api/chart/${asset.sym}?days=31&points=31`);
+      const rows = [...new Map((j.data || []).filter((d: any) => posNum(d.value) && posTime(d.date)).sort((a: any, b: any) => new Date(a.date).getTime() - new Date(b.date).getTime()).map((d: any) => [new Date(d.date).getTime(), d])).values()]; // 0255: one malformed date made Intl throw and hid both history tables; 0535: a non-positive/non-finite close rendered as a real history/karat price and a fabricated day change; 0600: slice(-30).reverse() + previous-row lookup assume ascending order — a descending payload listed oldest first and inverted every day-change sign; 0610: finite-only let null/false/0 pose as 1 Jan 1970 (displayed row + fabricated next-row change) and an impossible day roll over — same posTime as the chart ingestion; 1010: duplicate-date rows survived filter+sort, so the table printed two closes for one day and the later duplicate's day change was computed against its same-day twin (a fabricated move), duplicates also pushed real days out of slice(-30) and repeated in the karat table — dedupe by timestamp at ingestion, last row wins, the same Map semantics chart.ts shape() already applies to the series sink; a duplicate-free payload is unchanged
       if (rows.length < 2) return;
-      const rate = hasFxLocal() ? data.rates[country.cur] ?? 1 : 1;
       const cvv = (v: number) => (hasFxLocal() ? perUnit(asset, v, unit) * rate : v);
       const last = rows.slice(-30).reverse();
+      const histDateFmt = new Intl.DateTimeFormat(boot.lang, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }); // 0150: one formatter for both history tables; 0255: d.date is a YYYY-MM-DD calendar day (UTC midnight parsed) — without timeZone:"UTC" every visitor west of UTC saw the previous day (chart axis already pins UTC)
       const histRows = last.map((d: any, i: number) => {
         const idx = rows.indexOf(d);
         const prev = idx > 0 ? rows[idx - 1].value : null;
         const chg = prev ? ((d.value - prev) / prev) * 100 : null;
-        return `<tr${i >= 10 ? " hidden" : ""}><td>${new Date(d.date).toLocaleDateString(boot.lang, { day: "numeric", month: "short", year: "numeric" })}</td><td class="n">${fmt(boot.lang, cvv(d.value))}</td><td class="n ${chg != null && chg < 0 ? "dn" : "up"}">${chg != null ? (chg >= 0 ? "+" : "") + chg.toFixed(2) + "%" : "—"}</td></tr>`;
+        return `<tr${i >= 10 ? " hidden" : ""}><th scope="row">${histDateFmt.format(new Date(d.date))}</th><td class="n">${fmt(boot.lang, cvv(d.value))}</td><td class="n ${chg != null && chg < 0 ? "dn" : "up"}">${chg != null ? (chg >= 0 ? "+" : "") + chg.toFixed(2) + "%" : "—"}</td></tr>`;
       });
       body.innerHTML = histRows.join("");
       sec.hidden = false;
@@ -1056,7 +1346,7 @@ if (page) {
           const oz = hasFxLocal() ? perUnit(asset, d.value, "ounce") * rate : d.value;
           const g24 = oz / 31.1035;
           const cells = [24, 22, 21, 18].map((k) => `<td class="n">${fmt(boot.lang, g24 * (k / 24))}</td>`).join("");
-          return `<tr><td>${new Date(d.date).toLocaleDateString(boot.lang, { day: "numeric", month: "short", year: "numeric" })}</td>${cells}</tr>`;
+          return `<tr><th scope="row">${histDateFmt.format(new Date(d.date))}</th>${cells}</tr>`;
         }).join("");
         ksec.hidden = false;
       }
@@ -1100,13 +1390,16 @@ if (page) {
     let pollTimer: ReturnType<typeof setTimeout> | undefined;
     const schedule = () => { clearTimeout(pollTimer); pollTimer = setTimeout(tick, pollDelay); };
     const tick = async () => {
-      if (document.hidden) { schedule(); return; }
+      // 0123: hidden tabs do not reschedule — the visibilitychange handler
+      // below ticks immediately on return, so a hidden wakeup every
+      // pollDelay bought nothing.
+      if (document.hidden) return;
       const ok = await load();
       pollDelay = ok ? POLL_MS : Math.min(pollDelay * 2, 300_000);
       schedule();
     };
     schedule();
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) { pollDelay = POLL_MS; tick(); } });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { pollDelay = POLL_MS; stampChip(); paintPollBar(); tick(); } });
   };
   try {
     let lcpTimer: ReturnType<typeof setTimeout> | undefined;
@@ -1119,9 +1412,26 @@ if (page) {
   } catch { /* no LCP API — the timers below still gate the boot */ }
   window.addEventListener("load", () => setTimeout(startBoot, 400));
   setTimeout(startBoot, 2500);
+  // PageSpeed 2026-12-17: pause the marquee ticker animation while it is
+  // off-screen (code-audit 2.11). Transform-only, but a permanently running
+  // compositor animation still costs battery/paint on weak phones once the
+  // user has scrolled past it. Hover/focus pause and reduced-motion rules
+  // in CSS are untouched; no IO => animation runs exactly as before.
+  const tkEl = document.getElementById("ticker");
+  if (tkEl && "IntersectionObserver" in window) {
+    new IntersectionObserver((es) => {
+      for (const e of es) tkEl.classList.toggle("tk-off", !e.isIntersecting);
+    }).observe(tkEl);
+  }
   // 1 s ticker: freshness-stamp ageing (F2) + poll progress bar (F6). Frozen
   // while the tab is hidden so neither display overstates elapsed time.
-  setInterval(() => { if (!document.hidden) { pollElapsed += 1000; paintPollBar(); } stampChip(); }, 1000);
+  // 0123: the interval is actually cleared while hidden (previously it kept
+  // waking every second just to early-return) and restarted on return;
+  // pollElapsed semantics are unchanged (visible seconds only).
+  let secTimer: ReturnType<typeof setInterval> | undefined;
+  const secStart = () => { if (secTimer === undefined && !document.hidden) secTimer = setInterval(() => { if (document.hidden) return; pollElapsed += 1000; paintPollBar(); stampChip(); }, 1000); };
+  document.addEventListener("visibilitychange", () => { if (document.hidden) { clearInterval(secTimer); secTimer = undefined; } else secStart(); });
+  secStart();
 }
 
 // Store-app push registration (no-op in browsers).

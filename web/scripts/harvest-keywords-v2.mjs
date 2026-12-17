@@ -97,7 +97,17 @@ async function run({ l, cc }) {
     }
     return [...seen].slice(0, 12);
   };
-  for (const a of [...CORE, ...TAIL]) { if (force || !res[a.slug]) res[a.slug] = await harvest(a); }
+  for (const a of [...CORE, ...TAIL]) {
+    if (force || !res[a.slug]?.length) {
+      const got = await harvest(a);
+      // 0325: suggest pools swallow failures into [], so an outage used
+      // to overwrite stored phrases with [] (force) or pin a slug to []
+      // forever (!res[slug] is false for []). Empty means "no evidence
+      // this run": keep whatever was stored, retry next run.
+      if (got.length || !res[a.slug]?.length) res[a.slug] = got;
+    }
+  }
+  if (!Object.values(res).some((a) => Array.isArray(a) && a.length)) { console.log(`SKIP ${l}-${gl}: harvest empty (network?) — existing file kept`); done++; return; }
   fs.writeFileSync(out, JSON.stringify(res, null, 1));
   done++; console.log(`${done}/${jobs.length} ${l}-${gl}`);
 }

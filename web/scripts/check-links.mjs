@@ -94,14 +94,24 @@ for (const file of walk(DIST)) {
     .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, "");
   pages++;
   const hrefs = [];
-  for (const m of html.matchAll(/<a\b[^>]*\bhref\s*=\s*"([^"]*)"/gi)) hrefs.push(m[1]);
-  for (const m of html.matchAll(/<link\b[^>]*\brel\s*=\s*"alternate"[^>]*\bhref\s*=\s*"([^"]*)"/gi)) hrefs.push(m[1]);
-  for (const m of html.matchAll(/<link\b[^>]*\bhref\s*=\s*"([^"]*)"[^>]*\brel\s*=\s*"alternate"/gi)) hrefs.push(m[1]);
+  // Both quote styles; (?<![-\w]) keeps data-href= out of the scan.
+  for (const m of html.matchAll(/<a\b[^>]*?(?<![-\w])href\s*=\s*"([^"]*)"/gi)) hrefs.push(m[1]);
+  for (const m of html.matchAll(/<a\b[^>]*?(?<![-\w])href\s*=\s*'([^']*)'/gi)) hrefs.push(m[1]);
+  for (const m of html.matchAll(/<link\b[^>]*?(?<![-\w])rel\s*=\s*["']alternate["'][^>]*?(?<![-\w])href\s*=\s*"([^"]*)"/gi)) hrefs.push(m[1]);
+  for (const m of html.matchAll(/<link\b[^>]*?(?<![-\w])rel\s*=\s*["']alternate["'][^>]*?(?<![-\w])href\s*=\s*'([^']*)'/gi)) hrefs.push(m[1]);
+  for (const m of html.matchAll(/<link\b[^>]*?(?<![-\w])href\s*=\s*"([^"]*)"[^>]*?(?<![-\w])rel\s*=\s*["']alternate["']/gi)) hrefs.push(m[1]);
+  for (const m of html.matchAll(/<link\b[^>]*?(?<![-\w])href\s*=\s*'([^']*)'[^>]*?(?<![-\w])rel\s*=\s*["']alternate["']/gi)) hrefs.push(m[1]);
   for (let h of hrefs) {
+    h = h.trim().replace(/&amp;/gi, "&");
     links++;
     if (!h || h.startsWith("#") || /^(mailto|tel|sms|javascript|data):/i.test(h)) continue;
     let p = null;
-    if (h.startsWith("/")) {
+    if (h.startsWith("//")) {
+      // Protocol-relative: external unless it names one of our own hosts —
+      // reducing it to a pathname would check an external path as internal.
+      try { const u = new URL(`https:${h}`); if (hosts.has(u.origin)) p = u.pathname; } catch { fail(page, `unparseable href: ${h}`); }
+    }
+    else if (h.startsWith("/")) {
       // Root-relative href: reduce to a pure pathname like the other two
       // branches (which go through URL parsing). A fragment or query is
       // not part of the target file's path — checking for a file literally
@@ -129,6 +139,7 @@ for (const file of walk(DIST)) {
   }
 }
 
+if (!pages) { console.log("check-links: no pages found — gate not exercised"); process.exit(1); } // 0320: empty dist passed OK
 console.log(`check-links: ${pages} pages, ${links} hrefs scanned, ${checked} internal targets checked, ${crossHost} cross-host targets skipped (sister build's catalogue), ${broken.size} broken`);
 if (errs.length) { console.log("FAIL\n" + errs.slice(0, 40).join("\n") + (errs.length > 40 ? `\n… and ${errs.length - 40} more` : "")); process.exit(1); }
 console.log("OK");

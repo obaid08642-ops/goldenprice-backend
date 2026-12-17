@@ -2,8 +2,8 @@
 import Base from "../../../layouts/Base.astro";
 import AdSlot from "../../../components/AdSlot.astro";
 import "../../../i18n/load";
-import { COUNTRIES, langsFor } from "../../../data/countries";
-import { SITE_NAME } from "../../../lib/paths";
+import { COUNTRIES } from "../../../data/countries";
+import { SITE_NAME, langHomeCountry } from "../../../lib/paths";
 import { COMPARISONS, CMP_UI, CHECKED, type Cmp } from "../../../data/comparisons";
 export function getStaticPaths() {
   return (["en", "ar"] as const).flatMap((lang) =>
@@ -17,7 +17,7 @@ const alternates = [
   { hreflang: "ar", href: `/ar/compare/radar-price-vs-${c.slug}/` },
   { hreflang: "x-default", href: `/en/compare/radar-price-vs-${c.slug}/` },
 ];
-const country = COUNTRIES.find((x) => langsFor(x)[0] === lang) ?? COUNTRIES.find((x) => langsFor(x).includes(lang)) ?? COUNTRIES.find((x) => x.code === "US")!;
+const country = langHomeCountry(lang) ?? COUNTRIES.find((c) => c.code === "US")!; // 0335: home-country pins (zh->CN, zh-tw->TW, ru->RU, en->US, ka->GE) — the raw first-match scan landed en on IE, zh on SG, zh-tw on HK, ru on KZ
 
 // Editorial batch 5: deep original piece, EN/AR (this route is en/ar only).
 // Every figure is computed from this comparison's own rows/lists/sources.

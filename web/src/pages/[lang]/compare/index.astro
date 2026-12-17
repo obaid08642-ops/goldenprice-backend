@@ -2,8 +2,8 @@
 import Base from "../../../layouts/Base.astro";
 import AdSlot from "../../../components/AdSlot.astro";
 import "../../../i18n/load";
-import { COUNTRIES, langsFor } from "../../../data/countries";
-import { SITE_NAME } from "../../../lib/paths";
+import { COUNTRIES } from "../../../data/countries";
+import { SITE_NAME, langHomeCountry } from "../../../lib/paths";
 import { COMPARISONS, CMP_UI, CHECKED } from "../../../data/comparisons";
 export function getStaticPaths() {
   return (["en", "ar"] as const).map((lang) => ({ params: { lang }, props: { lang } }));
@@ -31,7 +31,7 @@ const cmpParas: string[] = arCmp ? [
   "The first test is not how fast a number moves but whether it can be audited: does the site state the unit and currency, separate the global reference price from the local price you would actually pay a seller, and call an estimate an estimate instead of presenting it as an observed price? A site showing a local figure with no account of how it was derived — currency conversion only, a seller margin, a tax — is asking for blind trust. The second test is honest breadth: counts of assets, countries and languages mean little if the pages are empty templates; open a page far from gold, such as an agricultural commodity or a small currency, and see whether it carries a date, a unit and context, or a lone number.",
   "The third test is what happens when something is wrong: is there a published methodology explaining the calculation, a status or contact route for correcting a figure, and a clear separation between advertising and content so an ad never looks like a recommendation? Apply the same questions to us: our methodology is published, the source we display is the Radar Price database, and estimates are labelled. If you find a site that answers one of these questions better than we do, that is a point worth learning from — which is why each comparison here lists our own cons, not only our pros.",
 ];
-const country = COUNTRIES.find((x) => langsFor(x)[0] === lang) ?? COUNTRIES.find((x) => langsFor(x).includes(lang)) ?? COUNTRIES.find((x) => x.code === "US")!;
+const country = langHomeCountry(lang) ?? COUNTRIES.find((c) => c.code === "US")!; // 0335: home-country pins (zh->CN, zh-tw->TW, ru->RU, en->US, ka->GE) — the raw first-match scan landed en on IE, zh on SG, zh-tw on HK, ru on KZ
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/compare/`} alternates={alternates} title={`${ui.hubTitle} – ${SITE_NAME}`} description={ui.hubIntro}>
   <main class="m" id="main" tabindex="-1">

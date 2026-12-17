@@ -4,10 +4,22 @@ import { defineConfig } from "astro/config";
 // world.radarprice.org variant (English + reserve/new languages, see
 // src/data/languages.ts); anything else builds the main radarprice.org set.
 // It is injected as a compile-time constant so server and client bundles agree.
+// Fail loud on a malformed deploy env instead of silently shipping the
+// wrong catalogue: a BUILD_SET typo ("World") used to build the main set
+// onto the world host, and a SITE without scheme/path-free origin breaks
+// every canonical, hreflang, sitemap and robots URL the build emits.
+const buildSet = process.env.BUILD_SET;
+if (buildSet !== undefined && buildSet !== "" && buildSet !== "main" && buildSet !== "world")
+  throw new Error(`BUILD_SET must be "main" or "world", got ${JSON.stringify(buildSet)}`);
+const siteEnv = process.env.SITE || "https://radarprice.org";
+let siteUrl;
+try { siteUrl = new URL(siteEnv); } catch { throw new Error(`SITE is not a valid URL: ${JSON.stringify(siteEnv)}`); }
+if (siteUrl.protocol !== "https:" || siteUrl.pathname !== "/" || siteUrl.search || siteUrl.hash)
+  throw new Error(`SITE must be an https origin with no path/query/hash, got ${JSON.stringify(siteEnv)}`);
 export default defineConfig({
-  site: process.env.SITE || "https://radarprice.org",
+  site: siteUrl.origin,
   output: "static",
   trailingSlash: "always",
   build: { inlineStylesheets: "auto" },
-  vite: { build: { sourcemap: false }, define: { __BUILD_SET__: JSON.stringify(process.env.BUILD_SET === "world" ? "world" : "main") }, server: { fs: { allow: [".."] } } }, // the asset catalog lives one level up (../catalog.js)
+  vite: { build: { sourcemap: false }, define: { __BUILD_SET__: JSON.stringify(buildSet === "world" ? "world" : "main") }, server: { fs: { allow: [".."] } } }, // the asset catalog lives one level up (../catalog.js)
 });

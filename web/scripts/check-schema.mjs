@@ -156,7 +156,9 @@ function checkFile(file) {
   const page = pagePathOf(file);
   const title = (html.match(/<title>([\s\S]*?)<\/title>/) || [])[1] ?? "";
   const ctx = { title, text: null, pagePath: page };
-  const re = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;
+  // Any attribute order/extra attrs/either quote: a JSON-LD block the guard
+  // cannot see is a block it silently passes unchecked.
+  const re = /<script\b[^>]*?(?<![-\w])type\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
   let m;
   while ((m = re.exec(html))) {
     blocks++;
@@ -165,7 +167,8 @@ function checkFile(file) {
     const list = Array.isArray(parsed) ? parsed : [parsed];
     for (const node of list) {
       nodes++;
-      if (!String(node["@context"] ?? "").startsWith("https://schema.org")) fail(page, `node @context is not schema.org: ${node["@context"]}`);
+      const ctxOk = (Array.isArray(node["@context"]) ? node["@context"] : [node["@context"]]).some((c) => String(c ?? "").startsWith("https://schema.org"));
+      if (!ctxOk) fail(page, `node @context is not schema.org: ${JSON.stringify(node["@context"])}`);
       deepScan(node, page, node["@type"] ?? "?");
       if (node["@type"] === "FAQPage" && ctx.text === null) ctx.text = visibleText(html);
       checkNode(node, page, ctx);
@@ -176,6 +179,7 @@ function checkFile(file) {
 if (!fs.existsSync(DIST)) { console.log(`check-schema: no dist at ${DIST} — build first`); process.exit(1); }
 walk(DIST);
 const census = Object.entries(typeCount).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(" · ");
+if (!pages) { console.log("check-schema: no pages found — gate not exercised"); process.exit(1); } // 0320: empty dist passed OK
 console.log(`check-schema: ${pages} pages, ${blocks} blocks, ${nodes} nodes — ${census}`);
 if (errs.length) { console.log("FAIL\n" + errs.slice(0, 40).join("\n") + (errs.length > 40 ? `\n… and ${errs.length - 40} more` : "")); process.exit(1); }
 console.log("OK");

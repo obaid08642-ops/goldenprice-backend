@@ -3,23 +3,29 @@ import Base from "../../layouts/Base.astro";
 import AdSlot from "../../components/AdSlot.astro";
 import "../../i18n/load";
 import { ALL_LANGS, LANG_CODES, type Lang } from "../../data/languages";
-import { COUNTRIES, langsFor } from "../../data/countries";
+import { COUNTRIES } from "../../data/countries";
 import { ASSETS } from "../../data/assets";
 import { assetName } from "../../lib/render";
 import { t } from "../../i18n/ui";
 import { fmt, pct } from "../../lib/format";
 import { getData } from "../../lib/api";
-import { SITE_NAME } from "../../lib/paths";
+import { SITE_NAME, langHomeCountry } from "../../lib/paths";
 import FC from "../../data/forecasts.json";
 export function getStaticPaths() { return LANG_CODES.map((lang) => ({ params: { lang }, props: { lang } })); }
 const { lang } = Astro.props as { lang: Lang };
 const alternates = [...ALL_LANGS.map((l) => ({ hreflang: l.code, href: `/${l.code}/news/` })), { hreflang: "x-default", href: `/en/news/` }];
-const country = COUNTRIES.find((c) => langsFor(c)[0] === lang) ?? COUNTRIES.find((c) => langsFor(c).includes(lang)) ?? COUNTRIES.find((c) => c.code === "US")!;
+const country = langHomeCountry(lang) ?? COUNTRIES.find((c) => c.code === "US")!; // 0335: home-country pins (zh->CN, zh-tw->TW, ru->RU, en->US, ka->GE) — the raw first-match scan landed en on IE, zh on SG, zh-tw on HK, ru on KZ
 const data = await getData();
-const HEADLINE = ["GOLD", "SILVER", "PLAT", "COPPER", "BRENT", "WTI", "BTC", "ETH"];
+// 0445: "PLAT" matched nothing — the overview item, the catalog asset
+// sym (AssetPage/render/mygold all key on "PLATINUM") and the FALLBACK
+// snapshot all use PLATINUM, so the filter below silently dropped
+// platinum from the headline table and from the movers analysis on
+// every news page. The other seven symbols all exist verbatim.
+const HEADLINE = ["GOLD", "SILVER", "PLATINUM", "COPPER", "BRENT", "WTI", "BTC", "ETH"];
 const rows = HEADLINE.map((sym) => ({ sym, item: data.items?.[sym], asset: ASSETS.find((a) => a.sym === sym) })).filter((r) => r.item && r.asset);
 const entries = FC.entries.slice().sort((a, b) => b.targetUSD - a.targetUSD).slice(0, 5);
-const usd = (v: number) => "$" + new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format(v);
+const usdFmt = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }); // 0147: one formatter, not one per call
+const usd = (v: number) => "$" + usdFmt.format(v);
 
 // Computed analytical brief (AdSense low-value fix, plan item A1): original
 // analysis derived only from this page's own snapshot — breadth across every
@@ -45,7 +51,8 @@ const spread = data.items?.BRENT?.price != null && data.items?.WTI?.price != nul
 const targets = FC.entries.map((e) => e.targetUSD).sort((x, y) => x - y);
 const medianTarget = targets.length ? targets[Math.floor(targets.length / 2)] : null;
 const aboveSpot = gold?.price != null ? targets.filter((v) => v > gold.price!).length : null;
-const briefDate = data.updated ? new Date(data.updated).toISOString().slice(0, 10) : null;
+const isoOf = (v: unknown) => { const d = v ? new Date(v as any) : null; return d && Number.isFinite(d.getTime()) ? d.toISOString() : null; }; // 0147: unvalidated backend stamp — toISOString() throws RangeError on invalid/out-of-range, killing the build (sitemap guard of 0143, same class)
+const briefDate = isoOf(data.updated)?.slice(0, 10) ?? null;
 const ar = lang === "ar";
 const briefParas: string[] = [];
 if (lang === "en" || ar) {
@@ -87,7 +94,7 @@ const toolsText = ar
 
 const api = (import.meta.env.PUBLIC_API_URL as string) || "https://api.radarprice.org";
 const site = (Astro.site?.toString() ?? "").replace(/\/$/, "");
-const dataDate = data.updated ? new Date(data.updated).toISOString() : null;
+const dataDate = isoOf(data.updated);
 const jsonld = [
   { "@context": "https://schema.org", "@type": "WebPage", name: `${t(lang, "nw_title")} | ${SITE_NAME}`, description: t(lang, "nw_desc"), url: `${site}/${lang}/news/`, ...(dataDate ? { dateModified: dataDate } : {}) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/${lang}/` }, { "@type": "ListItem", position: 2, name: t(lang, "nw_title"), item: `${site}/${lang}/news/` }] },
@@ -109,7 +116,7 @@ const jsonld = [
     {rows.length > 0 && <section class="card"><h2>{t(lang, "nw_brief_h")}</h2><p class="k">{t(lang, "nw_brief_sub")}</p>
       <div class="tbl"><table><tbody>
         {rows.map(({ sym, item, asset }) => (
-          <tr><td>{assetName(lang, asset!)}</td><td class="n">${fmt(lang, item!.price, 2)}</td>
+          <tr><th scope="row">{assetName(lang, asset!)}</th><td class="n">${fmt(lang, item!.price, 2)}</td>
           <td class={"n " + (item!.changePct != null && item!.changePct < 0 ? "dn" : "up")}>{item!.changePct != null ? pct(lang, item!.changePct) : "—"}</td></tr>
         ))}
       </tbody></table></div>
@@ -118,7 +125,7 @@ const jsonld = [
 
     {entries.length > 0 && <section class="card"><h2>{t(lang, "nw_targets_h")}</h2><p class="k">{t(lang, "nw_targets_sub")}</p>
       <div class="tbl"><table><tbody>
-        {entries.map((e) => (<tr><td>{e.bank}</td><td class="n">{usd(e.targetUSD)}</td><td class={"n " + (gold?.price != null && e.targetUSD >= gold.price ? "up" : "dn")}>{gold?.price != null ? pct(lang, Math.round(((e.targetUSD - gold.price) / gold.price) * 1000) / 10) : "—"}</td><td class="n k">{e.published}</td></tr>))}
+        {entries.map((e) => (<tr><th scope="row">{e.bank}</th><td class="n">{usd(e.targetUSD)}</td><td class={"n " + (gold?.price != null && e.targetUSD >= gold.price ? "up" : "dn")}>{gold?.price != null ? pct(lang, Math.round(((e.targetUSD - gold.price) / gold.price) * 1000) / 10) : "—"}</td><td class="n k">{e.published}</td></tr>))}
       </tbody></table></div>
       <p><a href={`/${lang}/forecast/gold/`}>{t(lang, "nw_targets_link")} →</a></p>
     </section>}
@@ -138,20 +145,42 @@ const jsonld = [
     <AdSlot name="bottom" lang={lang} />
   </main>
   <script is:inline define:vars={{ api, sourceLabel: t(lang, "nw_source") }}>
-    fetch(api + "/api/news").then((r) => r.json()).then((j) => {
+    (() => { const ctl = new AbortController(); setTimeout(() => ctl.abort(), 15000); return fetch(api + "/api/news", { signal: ctl.signal }); })().then((r) => r.json()) /* 0300: hung headlines fetch never settled */.then((j) => {
       const ul = document.getElementById("nw-list");
       if (!ul) return;
       if (!j || !j.ok || !Array.isArray(j.items) || !j.items.length) return;
-      document.getElementById("nw-headlines")?.removeAttribute("hidden");
-      ul.innerHTML = "";
+      // 0315: build first, unhide after — the section used to unhide
+      // before the https filter, so a payload whose items all failed it
+      // left an empty headlines card (and its CLS) on the page. One
+      // fragment append instead of a live-DOM append per headline.
+      const frag = document.createDocumentFragment();
       for (const it of j.items.slice(0, 20)) {
+        // 0153: feed URLs are third-party data — a javascript:/data: href
+        // assigned here is click-XSS (the static gate bans the same class).
+        // 0745: the rest of the item was trusted blindly — a null item
+        // threw and the catch dropped every headline, a missing/blank
+        // title rendered an empty link, and a missing/object source or
+        // garbage/implausible date printed "undefined"/"[object Object]"
+        // or a false date. Skip unusable items; show source/date only
+        // when they are real (date: calendar round-trip + the same
+        // [2000-01-01, now+2d] window as plausibleStamp, 0720).
+        if (!it || typeof it.title !== "string" || !it.title.trim()) continue;
+        if (!/^https:\/\//i.test(String(it.url || ""))) continue;
         const li = document.createElement("li");
         const a = document.createElement("a");
-        a.href = it.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = it.title;
+        a.href = it.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = it.title.trim();
         const meta = document.createElement("span");
-        meta.className = "k"; meta.textContent = " — " + sourceLabel + ": " + it.source + (it.date ? " · " + String(it.date).slice(0, 10) : "");
-        li.append(a, meta); ul.append(li);
+        const src = typeof it.source === "string" && it.source.trim() ? " — " + sourceLabel + ": " + it.source.trim() : "";
+        const dm = typeof it.date === "string" ? /^(\d{4})-(\d{2})-(\d{2})/.exec(it.date) : null;
+        const d = dm ? new Date(Date.UTC(+dm[1], +dm[2] - 1, +dm[3])) : null;
+        const dateOk = d && d.getUTCFullYear() === +dm[1] && d.getUTCMonth() === +dm[2] - 1 && d.getUTCDate() === +dm[3] && d.getTime() >= Date.UTC(2000, 0, 1) && d.getTime() <= Date.now() + 2 * 86_400_000;
+        meta.className = "k"; meta.textContent = src + (dateOk ? (src ? " · " : " — ") + dm[0] : "");
+        li.append(a, meta); frag.append(li);
       }
+      if (!frag.childElementCount) return;
+      ul.innerHTML = "";
+      ul.append(frag);
+      document.getElementById("nw-headlines")?.removeAttribute("hidden");
     }).catch(() => {});
   </script>
 </Base>

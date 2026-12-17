@@ -20,10 +20,20 @@
 export interface MakingRange { min: number; max: number; unit: "per_gram" | "per_tola" | "pct" }
 
 const pos = (v: number): number => (Number.isFinite(v) && v > 0 ? v : 0);
+// 0435: a bar premium / factor % is SIGNED data, not a price: check-retail
+// deliberately allows barPremiumPct down to -2 (a large bar can trade below
+// melt; only a sub-gram bar below 0 is implausible), and renderBars prints
+// that premium in its own column while gramFactor declares a negative 1 g
+// premium in the footnote. pos() clamped both to 0, so the buy/estimate
+// price silently equalled melt/spot while the page declared -1% — the
+// displayed figure and the computed figure disagreed. Keep the sign,
+// bounded above -100 so a corrupt factor can never yield a zero/negative
+// price; non-finite still falls back to 0 (no factor).
+const signedPct = (v: number): number => (Number.isFinite(v) ? Math.max(-99, v) : 0);
 
 /** Spot-derived gram price at karat k from the pure (24K) gram price. */
 export const karatGramPrice = (spot24: number, k: number): number =>
-  pos(spot24) * (Math.min(24, Math.max(0, k)) / 24);
+  pos(spot24) * (Math.min(24, Math.max(0, pos(k))) / 24);
 
 /** Estimated shop gram price: spot gram at this karat plus the declared
     factor (making charge % or 1 g bar premium %). VAT, where the caller
@@ -34,9 +44,9 @@ export function estimateGram(o: {
   spotGram: number; factorPct: number;
   vatPct?: number | null; vatOnMakingOnly?: boolean; applyVat?: boolean;
 }): number {
-  const spot = pos(o.spotGram), f = pos(o.factorPct) / 100;
+  const spot = pos(o.spotGram), f = signedPct(o.factorPct) / 100;
   const withFactor = spot * (1 + f);
-  if (!o.applyVat || o.vatPct == null || !(o.vatPct > 0)) return withFactor;
+  if (!o.applyVat || o.vatPct == null || !(o.vatPct > 0) || !Number.isFinite(o.vatPct)) return withFactor;
   const v = o.vatPct / 100;
   return o.vatOnMakingOnly ? withFactor + spot * f * v : withFactor * (1 + v);
 }
@@ -54,7 +64,7 @@ export function barBuySell(o: {
   const melt = pos(o.melt);
   const bb = o.buybackDiscountPct;
   return {
-    buy: melt * (1 + pos(o.premiumPct) / 100),
+    buy: melt * (1 + signedPct(o.premiumPct) / 100),
     sell: bb != null ? melt * (1 - Math.min(100, pos(bb)) / 100) : melt,
     sellIsMelt: bb == null,
   };
@@ -71,10 +81,10 @@ export function barBuySell(o: {
 export function boardKaratEstimate(
   board: Record<string, number> | null | undefined, k: number,
 ): { value: number; anchorK: number } | null {
-  if (!board || !(k > 0)) return null;
+  if (!board || !(k > 0) || !Number.isFinite(k)) return null;
   const anchors = Object.entries(board)
     .map(([ak, v]) => ({ ak: Number(ak), v }))
-    .filter(({ ak, v }) => ak > 0 && Number.isFinite(v) && v > 0)
+    .filter(({ ak, v }) => ak > 0 && ak <= 24 && Number.isFinite(v) && v > 0)
     .sort((a, b) => b.ak - a.ak);
   const anchor = anchors.find(({ ak }) => ak === 24) ?? anchors[0];
   if (!anchor || anchor.ak === k) return null;
@@ -136,18 +146,22 @@ export function localGramRows(o: {
     `fx` converts the range currency into the page currency (rates ratio);
     a pct range is a share of the gram price at the selected karat, so its
     bounds move with the price. Returns null without an evidenced range —
-    the calculator then shows manual entry only, never an invented slider. */
+    the calculator then shows manual entry only, never an invented slider.
+    0900: a missing/corrupt fx for a currency-denominated range also
+    returns null (manual entry, factor-% default where declared) — it
+    used to default to invented parity 1, printing the range currency's
+    own numbers as page currency; a pct range needs no fx and is exempt. */
 export function makingBoundsPerGram(
-  range: MakingRange | null | undefined, gramPrice: number, fx = 1,
+  range: MakingRange | null | undefined, gramPrice: number, fx?: number,
 ): { min: number; max: number } | null {
-  if (!range || !(range.max >= range.min) || !(range.min >= 0)) return null;
+  if (!range || !Number.isFinite(range.min) || !Number.isFinite(range.max) || !(range.max >= range.min) || !(range.min >= 0)) return null;
   if (range.unit === "pct") {
     const g = pos(gramPrice);
     return g > 0 ? { min: (g * range.min) / 100, max: (g * range.max) / 100 } : null;
   }
+  if (typeof fx !== "number" || !Number.isFinite(fx) || !(fx > 0)) return null;
   const per = range.unit === "per_tola" ? 11.6638 : 1;
-  const rate = Number.isFinite(fx) && fx > 0 ? fx : 1;
-  return { min: (range.min / per) * rate, max: (range.max / per) * rate };
+  return { min: (range.min / per) * fx, max: (range.max / per) * fx };
 }
 
 /** Calculator default making charge per gram: midpoint of the evidenced
@@ -156,9 +170,9 @@ export function makingBoundsPerGram(
 export function defaultMakingPerGram(o: {
   range?: MakingRange | null; gramPrice: number; fx?: number; factorPct?: number | null;
 }): number {
-  const b = makingBoundsPerGram(o.range, o.gramPrice, o.fx ?? 1);
+  const b = makingBoundsPerGram(o.range, o.gramPrice, o.fx); // 0900: no ?? 1 parity
   if (b) return (b.min + b.max) / 2;
-  if (o.factorPct != null && o.factorPct > 0) return (pos(o.gramPrice) * o.factorPct) / 100;
+  if (o.factorPct != null && o.factorPct > 0) return (pos(o.gramPrice) * pos(o.factorPct)) / 100;
   return 0;
 }
 
@@ -176,7 +190,7 @@ export function calcMaking(o: {
   const w = pos(o.weightG);
   const metal = w * pos(o.gramPrice);
   const making = w * pos(o.makingPerGram);
-  const vat = o.vatOn && o.vatPct != null && o.vatPct > 0
+  const vat = o.vatOn && o.vatPct != null && o.vatPct > 0 && Number.isFinite(o.vatPct)
     ? (o.vatOnMakingOnly ? making : metal + making) * (o.vatPct / 100)
     : 0;
   return { metal, making, vat, total: metal + making + vat };

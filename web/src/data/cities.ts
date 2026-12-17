@@ -40,8 +40,21 @@ export const sortedItems = (items: Record<string, CityItem>): [string, CityItem]
 /** Unique (src, date, url) evidence lines for a set of items. */
 export const citySources = (items: Record<string, CityItem>[]): { src: string; date: string; url: string }[] => {
   const seen = new Map<string, { src: string; date: string; url: string }>();
-  for (const it of items) for (const x of Object.values(it)) if (!seen.has(x.src)) seen.set(x.src, { src: x.src, date: x.date, url: x.url });
+  // Key on the full (src, date, url) triple the comment promises: one
+  // publisher (e.g. Bank Indonesia PIHPS) carries a distinct evidence URL
+  // per city/item, and keying on src alone dropped every line but the first.
+  for (const it of items) for (const x of Object.values(it)) { const k = `${x.src}\u0000${x.date}\u0000${x.url}`; if (!seen.has(k)) seen.set(k, { src: x.src, date: x.date, url: x.url }); }
   return [...seen.values()];
 };
+// Latest calendar-valid date only: a malformed/impossible date string sorts
+// last lexically ("2026-99-99") and would otherwise ship as the page's
+// modified date and the sitemap lastmod. check-cities gates the build; this
+// closes the runtime side the same way mandi.ts does.
+const validCityDay = (s: string): boolean => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const [y, m, d] = s.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+};
 export const cityDate = (items: Record<string, CityItem>[]): string =>
-  items.flatMap((it) => Object.values(it).map((x) => x.date)).sort().slice(-1)[0] ?? "";
+  items.flatMap((it) => Object.values(it).map((x) => x.date)).filter(validCityDay).sort().slice(-1)[0] ?? "";

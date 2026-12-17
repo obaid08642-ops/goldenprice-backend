@@ -3,7 +3,10 @@ import { CATALOG } from "../../../catalog.js";
 // proxied through radarprice.org (web/functions/v1/[[path]].js) to the
 // backend, so tools importing this spec call the proxied base directly.
 const api = "https://radarprice.org";
-// OpenAPI 3 description of the public /v1 API (keeps docs, SDK generators and search engines in sync with the code).
+// OpenAPI 3.0.3 description of the public /v1 API. Nullable fields use
+// `nullable: true` (3.0 syntax) — the 3.1 array form type:["integer","null"]
+// is invalid here and strict validators/SDK generators reject the document
+// (0139). (keeps docs, SDK generators and search engines in sync with the code).
 export function GET() {
   const key = [{ ApiKey: [] }];
   const spec = {
@@ -17,8 +20,8 @@ export function GET() {
         Overview: { type: "object", properties: { updated: { type: "number", description: "epoch ms when this overview was assembled" }, items: { type: "object", additionalProperties: { $ref: "#/components/schemas/PriceItem" } } } },
         Chart: { type: "object", properties: { symbol: { type: "string" }, source: { type: "string" }, data: { type: "array", items: { type: "object", properties: { date: { type: "string" }, value: { type: "number" } } } } } },
         Rates: { type: "object", properties: { base: { type: "string", example: "USD" }, rates: { type: "object", additionalProperties: { type: "number" } }, updated: { type: "number" } } },
-        Usage: { type: "object", properties: { plan: { type: "string" }, scopes: { type: "array", items: { type: "string" } }, unit: { type: "string", enum: ["credits"] }, creditCosts: { type: "object", additionalProperties: { type: "integer" } }, grandfathered: { type: "boolean" }, usedToday: { type: "integer", description: "credits used today" }, dailyBurstLimit: { type: "integer" }, usedThisMonth: { type: ["integer", "null"], description: "credits used this month" }, monthlyLimit: { type: ["integer", "null"] }, perMinute: { type: "integer", description: "credits per minute" }, bandwidthUsedBytesThisMonth: { type: "integer" }, bandwidthLimitMB: { type: ["integer", "null"] }, expiresAt: { type: ["string", "null"] } } },
-        Plans: { type: "object", additionalProperties: { type: "object", properties: { name: { type: "string" }, price: { type: "number" }, daily: { type: "integer", description: "credits per day (burst cap)" }, monthly: { type: ["integer", "null"], description: "credits per month" }, perMin: { type: "integer", description: "credits per minute" }, bandwidthMB: { type: "integer", description: "fair-use response bandwidth per month, MB after gzip" }, freshnessSec: { type: "integer", description: "Cache-Control max-age (seconds) sent with /v1 responses for this plan. Not a data-age guarantee: no plan offers tick-by-tick data or a guaranteed maximum data age; each response carries its update time." } } } },
+        Usage: { type: "object", properties: { plan: { type: "string" }, scopes: { type: "array", items: { type: "string" } }, unit: { type: "string", enum: ["credits"] }, creditCosts: { type: "object", additionalProperties: { type: "integer" } }, grandfathered: { type: "boolean" }, usedToday: { type: "integer", description: "credits used today" }, dailyBurstLimit: { type: "integer" }, usedThisMonth: { type: "integer", nullable: true, description: "credits used this month" }, monthlyLimit: { type: "integer", nullable: true }, perMinute: { type: "integer", description: "credits per minute" }, bandwidthUsedBytesThisMonth: { type: "integer" }, bandwidthLimitMB: { type: "integer", nullable: true }, expiresAt: { type: "string", nullable: true } } },
+        Plans: { type: "object", additionalProperties: { type: "object", properties: { name: { type: "string" }, price: { type: "number" }, daily: { type: "integer", description: "credits per day (burst cap)" }, monthly: { type: "integer", nullable: true, description: "credits per month" }, perMin: { type: "integer", description: "credits per minute" }, bandwidthMB: { type: "integer", description: "fair-use response bandwidth per month, MB after gzip" }, freshnessSec: { type: "integer", description: "Cache-Control max-age (seconds) sent with /v1 responses for this plan. Not a data-age guarantee: no plan offers tick-by-tick data or a guaranteed maximum data age; each response carries its update time." } } } },
       },
     },
     security: key,

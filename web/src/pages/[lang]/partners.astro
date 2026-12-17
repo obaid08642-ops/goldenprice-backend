@@ -2,8 +2,8 @@
 import Base from "../../layouts/Base.astro";
 import AdSlot from "../../components/AdSlot.astro";
 import "../../i18n/load";
-import { COUNTRIES, langsFor } from "../../data/countries";
-import { SITE_NAME } from "../../lib/paths";
+import { COUNTRIES } from "../../data/countries";
+import { SITE_NAME, langHomeCountry } from "../../lib/paths";
 import { PARTNERS } from "../../data/partners";
 export function getStaticPaths() {
   return (["en", "ar"] as const).map((lang) => ({ params: { lang }, props: { lang } }));
@@ -29,7 +29,7 @@ const partnerParas: string[] = arPt ? [
   "A price shown in a partner shop or site is not decoration; a customer builds a purchase decision on it, and any stale or unit-less figure becomes a dispute at the till. Before adopting any price source, ask four questions: does the figure carry its update time visibly for the visitor, not hidden in code; are the unit, currency and karat written beside it rather than implied; does the source separate a global reference price from a labelled local estimate; and what happens when updating fails — does the number freeze silently, or does a notice say it is old? A source that cannot answer the last question clearly will one day display yesterday's price with today's confidence.",
   "Ask also about the figure's limits: a reference price includes no workmanship, tax or your selling margin, so displaying it as-is without your declared margin promises the customer a price you will not sell at. The sound form is a transparent calculation base — \"the global price is this, and our price adds that\" — instead of a final number of obscure origin. Separate advertising visually from the price table so a visitor never reads an ad as your recommendation, and keep a methodology page or explanation link that answers \"how was this number calculated?\" before the customer asks. The source we display is the Radar Price database, and our methodology is published for exactly that purpose.",
 ];
-const country = COUNTRIES.find((x) => langsFor(x)[0] === lang) ?? COUNTRIES.find((x) => langsFor(x).includes(lang)) ?? COUNTRIES.find((x) => x.code === "US")!;
+const country = langHomeCountry(lang) ?? COUNTRIES.find((c) => c.code === "US")!; // 0335: home-country pins (zh->CN, zh-tw->TW, ru->RU, en->US, ka->GE) — the raw first-match scan landed en on IE, zh on SG, zh-tw on HK, ru on KZ
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/partners/`} alternates={alternates} title={`${p.title} – ${SITE_NAME}`} description={p.intro}>
   <main class="m" id="main" tabindex="-1">
@@ -60,7 +60,7 @@ const country = COUNTRIES.find((x) => langsFor(x)[0] === lang) ?? COUNTRIES.find
       <p><a href="mailto:support@radarprice.org">support@radarprice.org</a> · <a href={`/${lang}/contact/`}>{p.contactLink}</a></p>
       <h2>{p.badgeH}</h2>
       <p>{p.badgeP}</p>
-      <p><a href="https://radarprice.org" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid #c9ced6;border-radius:999px;text-decoration:none;font-family:sans-serif;font-size:14px;color:#0b1f3a"><img src="/logo.png" alt={lang === "ar" ? "الأسعار من رادار الأسعار" : "Prices by Radar Price"} width="24" height="24" style="border:0" /> {lang === "ar" ? "الأسعار من رادار الأسعار" : "Prices by Radar Price"}</a></p>
+      <p><a href="https://radarprice.org" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;gap:8px;padding:6px 12px;border:1px solid #c9ced6;border-radius:999px;text-decoration:none;font-family:sans-serif;font-size:14px;color:#0b1f3a"><img src="/logo.png" alt={lang === "ar" ? "الأسعار من رادار الأسعار" : "Prices by Radar Price"} width="24" height="24" loading="lazy" decoding="async" style="border:0" /> {lang === "ar" ? "الأسعار من رادار الأسعار" : "Prices by Radar Price"}</a></p>
       <textarea readonly dir="ltr" rows="4" style="width:100%" aria-label={p.badgeH}>{p.badgeCode}</textarea>
       <p>{p.badgeNote}</p>
     </section>

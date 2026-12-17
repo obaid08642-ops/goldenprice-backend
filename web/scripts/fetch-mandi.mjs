@@ -57,10 +57,14 @@ export const commodityFor = (name) => {
 export const parseDate = (s) => {
   const t = String(s ?? "").trim();
   let m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(t);
-  if (m) return `${m[3]}-${m[2]}-${m[1]}`;
-  m = /^(\d{4})-(\d{2})-(\d{2})/.exec(t);
-  if (m) return `${m[1]}-${m[2]}-${m[3]}`;
-  return null;
+  if (!m) { const isoM = /^(\d{4})-(\d{2})-(\d{2})(?=$|[T ])/.exec(t); if (isoM) m = [null, isoM[3], isoM[2], isoM[1]]; }
+  if (!m) return null;
+  const [y, mo, d] = [m[3], m[2], m[1]].map(Number);
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  // Calendar-valid only: "31/02/2026" must drop the row, not become
+  // "2026-02-31" and skew the newest-date window / written snapshot.
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+  return `${m[3]}-${m[2]}-${m[1]}`;
 };
 const quantile = (sorted, q) => {
   if (!sorted.length) return null;
@@ -141,7 +145,7 @@ async function fetchAll(key) {
         url.searchParams.set("limit", "1000");
         url.searchParams.set("offset", String(offset));
         url.searchParams.set("filters[commodity]", alias);
-        const res = await fetch(url, { headers: { accept: "application/json" } });
+        const res = await fetch(url, { headers: { accept: "application/json" }, signal: AbortSignal.timeout(30000) }); // 0310: a hung page fetch stalled the pagination loop (and the workflow) unbounded
         if (!res.ok) throw new Error(`data.gov.in HTTP ${res.status} for commodity alias "${alias}" (key not logged)`);
         const body = await res.json();
         const recs = body.records ?? [];

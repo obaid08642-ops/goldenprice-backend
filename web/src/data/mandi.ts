@@ -39,7 +39,10 @@ export function mandiFor(cc: string, now: Date = new Date()): MandiSnapshot | nu
   const x = snapshot as MandiSnapshot;
   if (x.status !== "ok" || !x.date || !x.rows?.length) return null;
   const ageDays = (now.getTime() - new Date(x.date).getTime()) / 864e5;
-  if (ageDays > MANDI_MAX_RENDER_AGE_DAYS || ageDays < -1) return null;
+  // A calendar-invalid date ("2026-99-99", garbage) makes ageDays NaN and every age
+  // comparison false, so the snapshot would render as fresh forever between
+  // builds. check-mandi gates the build; this closes the runtime side.
+  if (!Number.isFinite(ageDays) || ageDays > MANDI_MAX_RENDER_AGE_DAYS || ageDays < -1) return null;
   return x;
 }
 export const mandiLabel = (id: string, lang: string): string => {

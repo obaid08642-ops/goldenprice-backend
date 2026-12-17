@@ -142,7 +142,8 @@ if (langLocHosts.size !== 1) fail("sitemaps", `sitemap child <loc>s span ${langL
 const buildHost = langLocHosts.size === 1 ? [...langLocHosts][0] : null;
 
 const attr = (tag, name) => {
-  const m = tag.match(new RegExp(`${name}\\s*=\\s*"([^"]*)"`, "i")) || tag.match(new RegExp(`${name}\\s*=\\s*'([^']*)'`, "i"));
+  // (?<![-\w]) so data-name=/data-rel=/data-href= never satisfy name/rel/href.
+  const m = tag.match(new RegExp(`(?<![-\\w])${name}\\s*=\\s*"([^"]*)"`, "i")) || tag.match(new RegExp(`(?<![-\\w])${name}\\s*=\\s*'([^']*)'`, "i"));
   return m ? m[1] : null;
 };
 
@@ -157,7 +158,7 @@ for (const file of walk(DIST)) {
   const url = urlOf(file);
   const html = fs.readFileSync(file, "utf8");
   const is404 = url === "/404.html" || url.endsWith("/404.html");
-  const isStub = /http-equiv\s*=\s*"refresh"/i.test(html);
+  const isStub = /http-equiv\s*=\s*["']\s*refresh\s*["']/i.test(html);
   if (is404 || isStub) {
     stubs++;
     if (sitemapUrls.has(url)) fail(url, "redirect/404 page is listed in a sitemap");
@@ -180,7 +181,7 @@ for (const file of walk(DIST)) {
   const h1s = (html.match(/<h1[\s>]/gi) || []).length;
   if (h1s !== 1) fail(url, `expected exactly 1 <h1>, found ${h1s}`);
   for (const t of html.match(/<img\b[^>]*>/gi) || []) {
-    if (!/\balt\s*=/i.test(t)) fail(url, `<img> without alt attribute: ${t.slice(0, 80)}`);
+    if (attr(t, "alt") === null) fail(url, `<img> without alt attribute: ${t.slice(0, 80)}`);
   }
   const metaTags = html.match(/<meta\b[^>]*>/gi) || [];
   let hasDesc = false, noindex = false, desc = "";
@@ -202,8 +203,9 @@ for (const file of walk(DIST)) {
       }
     }
     const linkTags = html.match(/<link\b[^>]*>/gi) || [];
-    let canonical = null;
-    for (const t of linkTags) if ((attr(t, "rel") || "").toLowerCase() === "canonical") canonical = attr(t, "href");
+    let canonical = null, canonicalCount = 0;
+    for (const t of linkTags) if ((attr(t, "rel") || "").toLowerCase().split(/\s+/).includes("canonical")) { canonical = attr(t, "href"); canonicalCount++; }
+    if (canonicalCount > 1) fail(url, `${canonicalCount} canonical links (exactly one allowed)`);
     if (!canonical) fail(url, "missing canonical");
     else {
       let cpath = null, chost = null;
@@ -233,6 +235,7 @@ for (const u of sitemapUrls) {
   if (!candidates.some((c) => fs.existsSync(c) && fs.statSync(c).isFile())) fail(u, "sitemap URL has no file in dist");
 }
 
+if (!pages) { console.log("check-pages: no content pages found — gate not exercised"); process.exit(1); } // 0320: empty dist passed OK
 console.log(`check-pages: ${pages} content pages, ${stubs} stub/404 pages, ${sitemapUrls.size} sitemap URLs, ${titlesGlobal.size} unique titles, ${crossLangDups} cross-language duplicate titles (warning only), ${crossLangDescDups} cross-language duplicate descriptions (warning only), ${longTitles} titles over 70 chars (warning only), ${noindexPages} noindex utility pages`);
 if (errs.length) { console.log("FAIL\n" + errs.slice(0, 40).join("\n") + (errs.length > 40 ? `\n… and ${errs.length - 40} more` : "")); process.exit(1); }
 console.log("OK");

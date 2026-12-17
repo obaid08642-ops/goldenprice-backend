@@ -12,26 +12,58 @@ const SPEC = {
   sugar: ["kg", 0.2, 5], garlic: ["kg", 0.8, 8], electricity: ["kwh", 0.02, 0.8],
   petrol: ["litre", 0.4, 3], diesel: ["litre", 0.4, 3], lpg: ["cylinder11.67kg", 5, 35],
 };
-const fx = process.env.FX_JSON ? JSON.parse(fs.readFileSync(process.env.FX_JSON, "utf8")) : await (await fetch("https://open.er-api.com/v6/latest/USD")).json();
+const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+// 0430: quote evidence must be a STANDALONE number, not a substring of a
+// larger figure ("2.5" inside "12.50", "82" inside "820", "500" as the
+// decimal tail of "2.500", "25" inside "0.25" all used to evidence it). A form
+// counts only when not preceded by a digit or a decimal separator
+// (digit+separator, or a leading ".25") and not followed by a digit or
+// a decimal tail — except a zero-only tail, which
+// is the same number printed with trailing zeros ("82,00", "805.0000",
+// "88,50" for 88.5). A zero tail of exactly three digits is refused: it
+// is indistinguishable from a thousands group ("82,000" = 82000).
+const standalone = (q, x, decimal) => new RegExp(`(?<![0-9])(?<![0-9][.,])(?<![\\s(]\\.)${escRe(x)}(?:${decimal ? "0+(?![0-9]|[.,][0-9])|" : "[.,](?:0{1,2}|0{4,})(?![0-9])|"}(?![0-9]|[.,][0-9]))`).test(" " + q);
+const validDay = (s) => {
+  if (typeof s !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const [y, m, d] = s.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+};
+const fx = process.env.FX_JSON ? JSON.parse(fs.readFileSync(process.env.FX_JSON, "utf8")) : await (await fetch("https://open.er-api.com/v6/latest/USD", { signal: AbortSignal.timeout(20000) })).json() // 0310: a hung FX endpoint stalled the build/check until the platform timeout;
 const errs = []; let n = 0, nCities = 0;
 for (const f of fs.readdirSync("src/data/cities")) {
   if (!/^[A-Z]{2}\.json$/.test(f)) continue;
-  const cc = f.slice(0, 2), e = JSON.parse(fs.readFileSync(`src/data/cities/${f}`, "utf8"));
+  const cc = f.slice(0, 2), e0 = JSON.parse(fs.readFileSync(`src/data/cities/${f}`, "utf8"));
+  const e = e0 && typeof e0 === "object" ? e0 : {};
   const rate = e.cur === "USD" ? 1 : fx.rates[e.cur];
   if (!rate) { errs.push(`${cc}: unknown currency ${e.cur}`); continue; }
-  for (const [city, c] of Object.entries(e.cities || {})) {
+  const cityEntries = Object.entries(e.cities && typeof e.cities === "object" ? e.cities : {});
+  if (!cityEntries.length) errs.push(`${cc}: no cities (empty country file publishes an empty index)`);
+  const slugs = new Map();
+  for (const [city, c0] of cityEntries) { const c = c0 && typeof c0 === "object" ? c0 : {};
     nCities++;
-    for (const [item, x] of Object.entries(c.items || {})) {
+    // Route identity: citySlug (src/data/cities.ts) strips non-[a-z0-9], so
+    // distinct names can collide ("Istanbul (Avrupa)" vs "Istanbul Avrupa")
+    // or slugify empty — one city then shadows the other / routes nowhere.
+    const slug = city.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+    if (!slug) errs.push(`${cc}.${city}: city name slugifies empty (no route)`);
+    else if (slugs.has(slug)) errs.push(`${cc}.${city}: slug "${slug}" collides with ${slugs.get(slug)}`);
+    else slugs.set(slug, city);
+    if (!c.items || typeof c.items !== "object" || !Object.keys(c.items).length) errs.push(`${cc}.${city}: no items (empty city page)`);
+    for (const [item, x0] of Object.entries(c.items && typeof c.items === "object" ? c.items : {})) {
+      const x = x0 && typeof x0 === "object" ? x0 : {};
       n++; const sp = SPEC[item]; const id = `${cc}.${city}.${item}`;
       if (!sp) { errs.push(`${id}: unknown item`); continue; }
       if (x.unit !== sp[0]) errs.push(`${id}: unit must be ${sp[0]}`);
+      if (typeof x.value !== "number" || !Number.isFinite(x.value)) errs.push(`${id}: value must be a finite number`);
       const u = x.value / rate; if (!(u >= sp[1] && u <= sp[2])) errs.push(`${id}: ${x.value} ${e.cur} = ${u.toFixed(2)} USD per ${sp[0]} outside ${sp[1]}-${sp[2]}`);
       if (!/^https:\/\//.test(x.url || "") || BLOCK.test(x.url)) errs.push(`${id}: url must be an official https page`);
       if (typeof x.quote !== "string" || x.quote.length < 20) errs.push(`${id}: quote required (>=20 chars)`);
-      else if (!x.quote.includes(String(x.value))) errs.push(`${id}: quote does not contain the coded value ${x.value}`);
+      else if (!standalone(x.quote, String(x.value), String(x.value).includes("."))) errs.push(`${id}: quote does not contain the coded value ${x.value} as a standalone number`);
       if (!x.src || BLOCK.test(x.src)) errs.push(`${id}: src missing or not primary`);
-      const age = (Date.now() - new Date(x.date).getTime()) / 864e5; if (isNaN(age) || age > 550 || age < -2) errs.push(`${id}: date out of range`);
+      const age = (Date.now() - Date.parse(x.date)) / 864e5; if (!validDay(x.date) || age > 550 || age < -2) errs.push(`${id}: date must be a calendar-valid YYYY-MM-DD within range`);
     }
   }
 }
+if (!n) errs.push("no city figures found (vacuous pass refused)");
 console.log(errs.length ? "FAIL\n" + errs.slice(0, 40).join("\n") : `OK (${n} figures, ${nCities} cities)`); process.exit(errs.length ? 1 : 0);

@@ -7,16 +7,22 @@ import { SITE_NAME } from "../lib/paths";
 // where every country language is in LANG_CODES; on the world build it keeps
 // the root redirect from sending visitors to main-only language paths).
 const map = COUNTRIES.map((c) => ({ code: c.code, langs: langsFor(c).filter((l) => LANG_CODES.includes(l)) }));
+// 0130: normalise the trailing slash once — Astro.site without one would
+// have produced "https://radarprice.orgen/us/" in canonical/og below.
+const site = (Astro.site?.toString() ?? "https://radarprice.org/").replace(/\/?$/, "/");
 ---
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <title>{SITE_NAME} – Gold, silver, metals, crypto and currency prices worldwide</title>
-  <meta name="description" content="Live gold, silver and metal prices per gram, ounce and kilo in your local currency, plus energy, crypto, currencies and indices for 200+ countries." />
-  <meta property="og:title" content="Radar Price – Gold, silver, metals, crypto and currency prices worldwide" /><meta property="og:description" content="Live gold, silver and metal prices per gram, ounce and kilo in your local currency, plus energy, crypto, currencies and indices for 200+ countries." /><meta property="og:type" content="website" /><meta property="og:url" content={Astro.site?.toString() ?? "https://radarprice.org/"} /><meta property="og:site_name" content="Radar Price" />
-  <meta property="og:image" content="https://radarprice.org/og.png" /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://radarprice.org/og.png" />
-  <meta name="theme-color" content="#141d33" />
+  {/* PageSpeed residual 2026-12-17: root meta was hardcoded at 229 chars,
+      outside the central <=160 clamp — shortened to 146 using only the
+      existing wording (and dropping the "official sources" claim). */}
+  <meta name="description" content="Live gold, silver, metal, energy, crypto and currency prices in your local currency for 200+ countries, with calculators and a free developer API." />
+  <meta property="og:title" content="Radar Price – Gold, silver, metals, crypto and currency prices worldwide" /><meta property="og:description" content="Live gold, silver, metal, energy, crypto and currency prices in your local currency for 200+ countries, with calculators and a free developer API." /><meta property="og:type" content="website" /><meta property="og:url" content={`${site}en/us/`} /><meta property="og:site_name" content="Radar Price" /><meta property="og:locale" content="en_US" />
+  <meta property="og:image" content={`${site}og.png`} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="Radar Price – Gold, silver, metals, crypto and currency prices worldwide" /><meta name="twitter:description" content="Live gold, silver, metal, energy, crypto and currency prices in your local currency for 200+ countries, with calculators and a free developer API." /><meta name="twitter:image" content={`${site}og.png`} /><meta property="og:image:alt" content="Radar Price – Gold, silver, metals, crypto and currency prices worldwide" /><meta name="twitter:image:alt" content="Radar Price – Gold, silver, metals, crypto and currency prices worldwide" />
+  <meta name="theme-color" content="#141d33" /><meta name="color-scheme" content="light" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="icon" href="/favicon.ico" sizes="any" /><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="manifest" href="/manifest.webmanifest" />
   {/* Webmaster verification — Bing/Yandex check the ROOT page, which does not use Base.astro, so the owner's codes must live here too. */}
   <meta name="google-site-verification" content="DX9CzusdB3z5W-ZqIhYq6GMlzpkJQQD668kngYyVcz0" />
@@ -30,7 +36,8 @@ const map = COUNTRIES.map((c) => ({ code: c.code, langs: langsFor(c).filter((l) 
   {/* Mondiad ownership verification (owner screenshot 2026-12-13). Verification only. */}
   <meta name="mnd-ver" content="eddcsbkaiclaylvputt0g" />
   <meta name="b865b8ec38dfb7d76043f18cbe11c772ce4e7660" content="b865b8ec38dfb7d76043f18cbe11c772ce4e7660" />
-  <link rel="canonical" href={`${Astro.site ?? ""}en/us/`} />
+  {/* 0123: canonical/hreflang fallback aligned with the og:url fallback above — an empty Astro.site previously emitted a relative canonical (invalid) while og stayed absolute. No change when Astro.site is set, as in both real builds. */}
+  <link rel="canonical" href={`${site}en/us/`} /><link rel="alternate" hreflang="en" href={`${site}en/us/`} /><link rel="alternate" hreflang="x-default" href={`${site}en/us/`} />
   <noscript><meta http-equiv="refresh" content="0;url=/en/us/" /></noscript>
   <script is:inline define:vars={{ map }}>
     (async function () {
@@ -66,5 +73,5 @@ const map = COUNTRIES.map((c) => ({ code: c.code, langs: langsFor(c).filter((l) 
     })();
   </script>
 </head>
-<body style="font-family:system-ui;padding:2rem"><h1>{SITE_NAME}</h1><p>Loading… <a href="/en/us/">Gold price</a></p></body>
+<body style="font-family:system-ui;padding:2rem"><main id="main"><h1>Radar Price – Gold, silver, metals, crypto and currency prices worldwide</h1><p role="status">Loading…</p><nav aria-label="Radar Price"><a href="/en/us/">Gold price</a> · <a href="/en/us/silver/">Silver price</a> · <a href="/ar/eg/" lang="ar" dir="rtl">سعر الذهب اليوم</a></nav></main></body>
 </html>

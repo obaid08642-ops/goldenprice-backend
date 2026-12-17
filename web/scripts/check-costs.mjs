@@ -62,21 +62,35 @@ const BLOCK = /globalpetrolprices|numbeo|zahabprice|goodreturns|statista|trading
 const TIER_LABELS = ["quota_first", "quota_second", "unrestricted", "subsidised", "international", "super_premium"];
 const data = JSON.parse(fs.readFileSync("src/data/costs-manual.json", "utf8"));
 for (const f of fs.readdirSync("src/data/costs-extra")) if (/^[A-Z]{2}\.json$/.test(f)) data[f.slice(0, 2)] = JSON.parse(fs.readFileSync(`src/data/costs-extra/${f}`, "utf8"));
-const fx = process.env.FX_JSON ? JSON.parse(fs.readFileSync(process.env.FX_JSON, "utf8")) : await (await fetch("https://open.er-api.com/v6/latest/USD")).json();
+const fx = process.env.FX_JSON ? JSON.parse(fs.readFileSync(process.env.FX_JSON, "utf8")) : await (await fetch("https://open.er-api.com/v6/latest/USD", { signal: AbortSignal.timeout(20000) })).json() // 0310: a hung FX endpoint stalled the build/check until the platform timeout;
 const usd = (v, cur) => v / (cur === "USD" ? 1 : fx.rates[cur]);
 const errs = []; const now = Date.now();
 // every figure must carry the verbatim sentence it was read from, and that sentence must contain the number
 const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+// 0430: quote evidence must be a STANDALONE number, not a substring of a
+// larger figure ("2.5" inside "12.50", "82" inside "820", "500" as the
+// decimal tail of "2.500", "25" inside "0.25" all used to evidence it). A form
+// counts only when not preceded by a digit or a decimal separator
+// (digit+separator, or a leading ".25") and not followed by a digit or
+// a decimal tail — except a zero-only tail, which
+// is the same number printed with trailing zeros ("82,00", "805.0000",
+// "88,50" for 88.5). A zero tail of exactly three digits is refused: it
+// is indistinguishable from a thousands group ("82,000" = 82000).
+const standalone = (q, x, decimal) => new RegExp(`(?<![0-9])(?<![0-9][.,])(?<![\\s(]\\.)${escRe(x)}(?:${decimal ? "0+(?![0-9]|[.,][0-9])|" : "[.,](?:0{1,2}|0{4,})(?![0-9])|"}(?![0-9]|[.,][0-9]))`).test(" " + q);
 // space-thousands forms (allowance 4 above): exact digits, space/NBSP/narrow-NBSP grouping only
 const spaceForms = (v) => { const [i, d] = String(v).split("."); if (i.length < 4) return []; const g = i.replace(/\B(?=(\d{3})+(?!\d))/g, " "); return [" ", "\u00a0", "\u202f"].flatMap((sp) => { const b = g.replaceAll(" ", sp); return d ? [`${b}.${d}`, `${b},${d}`] : [b, `${b},0`, `${b}.0`]; }); };
 const normDigits = (q) => q.replace(/[\u17e0-\u17e9\u0660-\u0669\u06f0-\u06f9]/g, (c) => String(c.codePointAt(0) % 16 % 10));
-const numIn = (q0, v) => { const q = normDigits(q0); const f = [String(v), Number(v).toFixed(1), Number(v).toFixed(2), Number(v).toFixed(3), Number(v).toLocaleString("en"), String(v).replace(".", ",")]; if (v >= 1000) f.push(v.toLocaleString("de-DE"), v.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })); return f.some((x) => q.includes(x)) || spaceForms(v).some((x) => new RegExp(`(^|[^0-9])${escRe(x)}(?![0-9]|[.,][0-9])`).test(q)); };
+const numIn = (q0, v) => { const q = normDigits(q0); const frac = String(v).includes("."); const f = [[String(v), frac], [Number(v).toFixed(1), true], [Number(v).toFixed(2), true], [Number(v).toFixed(3), true], [Number(v).toLocaleString("en"), frac], [String(v).replace(".", ","), frac]]; if (v >= 1000) f.push([v.toLocaleString("de-DE"), frac], [v.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }), true]); return f.some(([x, d]) => standalone(q, x, d)) || spaceForms(v).some((x) => standalone(q, x, frac || /[.,]0$/.test(x))); };
 // denomination evidence (allowance 1 above): the printed subunit figure must be a standalone number
 // in the quote, accompanied by the subunit name for the row's currency
 const SUBUNIT_WORD = { KWD: ["fils"], JOD: ["fils", "فلس"], OMR: ["baisa", "bzs"], BHD: ["fils"], TND: ["millimes"], BMD: ["cents?", "¢"], SBD: ["cents?"], EGP: ["piastres?", "قرش"], SAR: ["halalas?", "هللة"], AED: ["fils"], QAR: ["dirhams?"], MAD: ["centimes?"], ZAR: ["cents?", "c\\b"], DZD: ["centimes?", "cDA"], GBP: ["pence"], GHS: ["GHp"] };
 const subunitWordIn = (q, words) => words.some((w) => /[A-Za-z]/.test(w) ? new RegExp(`\\b${w}\\b`, "i").test(q) : q.includes(w));
 const denomIn = (q, v, x) => { const words = SUBUNIT_WORD[x.cur]; if (!words) return false; if (x.subunit === 1000) { const n = v * 1000; if (Math.abs(n - Math.round(n)) > 1e-9) return false; const num = new RegExp(`(^|[^0-9])${Math.round(n)}([^0-9]|$)`); return num.test(q) && (subunitWordIn(q, words) || /converted|subunit/i.test(x.src || "")); } if (x.subunit === 100) { const n = v * 100; if (Math.abs(n * 10000 - Math.round(n * 10000)) > 1e-6) return false; const printed = String(Number(n.toFixed(4))); const [pi, pd] = printed.split("."); const num = new RegExp(`(?<![0-9.])${pi}${pd ? ` ?[.,]${pd}` : ""}(?![0-9])`); return num.test(q) && (subunitWordIn(q, words) || /converted|subunit/i.test(x.src || "")); } return false; };
 const days = (d) => (now - new Date(d).getTime()) / 864e5;
+// A regex-shaped but calendar-invalid date ("2026-99-99", "2026-02-30")
+// must fail: new Date() yields NaN (every age comparison false, so the
+// freshness cap passed) or silently rolls over to a different day.
+const validDay = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); if (!m) return false; const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])); return d.getUTCFullYear() === +m[1] && d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3]; };
 // gallon denomination evidence (allowance 3 above): extract the printed figures from the quote
 // (decimal comma/dot and thousands-grouped forms) and require an exact conversion match
 const GALLON_LITRES = { us_gallon: 3.785411784, imperial_gallon: 4.54609 };
@@ -102,8 +116,14 @@ for (const [cc, e] of Object.entries(data)) {
     if (k === "fuel" && x.quote_diesel_url != null && (!/^https:\/\//.test(x.quote_diesel_url) || BLOCK.test(x.quote_diesel_url))) errs.push(`${cc}.fuel: quote_diesel_url must be an official https page (not an aggregator): ${x.quote_diesel_url}`);
     if (k === "fuel" && x.quote_kerosene_url != null && (!/^https:\/\//.test(x.quote_kerosene_url) || BLOCK.test(x.quote_kerosene_url))) errs.push(`${cc}.fuel: quote_kerosene_url must be an official https page (not an aggregator): ${x.quote_kerosene_url}`);
     const sem = /^(\d{4})-S([12])$/.exec(when || ""); // Eurostat semester periods (2026-S1)
-    const whenDay = sem ? `${sem[1]}-${sem[2] === "1" ? "06-30" : "12-31"}` : when && when.length === 7 ? when + "-28" : when;
-    if (!sem && !/^\d{4}-\d{2}(-\d{2})?/.test(when || "") || days(whenDay) > 550 || days(whenDay) < -2) errs.push(`${cc}.${k}: date must be within the last 18 months`);
+    // Period notes may trail the leading date ("2026-11-29 to 2026-12-05",
+    // "2026-09 bulletin (...)"); freshness is judged on that leading date.
+    // Before, the whole string went to new Date(), yielded NaN, and every
+    // age comparison was false — those rows escaped the cap entirely, as
+    // did calendar-invalid dates ("2026-99-99" / rollover "2026-02-30").
+    const lead = /^(\d{4})-(\d{2})(?:-(\d{2}))?/.exec(when || "");
+    const whenDay = sem ? `${sem[1]}-${sem[2] === "1" ? "06-30" : "12-31"}` : lead ? `${lead[1]}-${lead[2]}-${lead[3] || "28"}` : when;
+    if ((!sem && !lead) || (!sem && !validDay(whenDay)) || days(whenDay) > 550 || days(whenDay) < -2) errs.push(`${cc}.${k}: date must be a valid calendar date within the last 18 months`);
     if (x.basis != null && (typeof x.basis !== "string" || x.basis.length < 10)) errs.push(`${cc}.${k}: basis declaration must be a real sentence when present`);
 
     if (!fx.rates[x.cur] && x.cur !== "USD") errs.push(`${cc}.${k}: unknown currency ${x.cur}`);
@@ -149,4 +169,5 @@ for (const [cc, e] of Object.entries(data)) {
   }
   if (leads !== 1) errs.push(`${cc}.fuel.tiers: exactly one lead tier is required (found ${leads})`);
 }
+if (!Object.keys(data).length) errs.push("no costs countries found (vacuous pass refused)"); // 0320: {} manual + empty extra passed OK
 console.log(errs.length ? "FAIL\n" + errs.join("\n") : `OK (${Object.keys(data).length} countries)`); process.exit(errs.length ? 1 : 0);
