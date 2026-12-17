@@ -19,7 +19,7 @@
 // a stale pipeline instead.
 // Usage (from web/): node scripts/check-change-watch.mjs
 // CHANGE_WATCH_TODAY=YYYY-MM-DD overrides "today" (tests).
-import { HARD_CAP_DAYS, loadAll, nextDue, parseDate, iso, validDay } from "./change-watch.mjs";
+import { HARD_CAP_DAYS, loadAll, nextDue, parseDate, parseRowDate, iso, validDay, validRowDate } from "./change-watch.mjs";
 
 const today = parseDate(process.env.CHANGE_WATCH_TODAY || iso(new Date()));
 if (Number.isNaN(today.getTime())) { console.log("FAIL\nCHANGE_WATCH_TODAY is not a calendar-valid YYYY-MM-DD date"); process.exit(1); }
@@ -41,9 +41,12 @@ for (const [cc, e] of Object.entries(registry.countries)) {
   if (e.rowDate !== row.date) errs.push(`${cc}: registry rowDate ${e.rowDate} != row date ${row.date} (registry drift)`);
   // Calendar validity first: NaN ages make every cap/future comparison
   // false, so a garbage row date used to sail past the 550-day hard cap.
-  for (const [k, v] of [["row date", row.date], ["lastVerified", e.lastVerified], ["nextDue", e.nextDue], ...(e.dueAnchor ? [["dueAnchor", e.dueAnchor]] : [])])
+  // Row dates may be month-precision YYYY-MM when the board publishes no
+  // day (BI/DM/SC); registry bookkeeping dates stay strict YYYY-MM-DD.
+  if (!validRowDate(row.date)) errs.push(`${cc}: row date ${row.date} is not a calendar-valid YYYY-MM-DD or YYYY-MM (month-precision) date`);
+  for (const [k, v] of [["lastVerified", e.lastVerified], ["nextDue", e.nextDue], ...(e.dueAnchor ? [["dueAnchor", e.dueAnchor]] : [])])
     if (!validDay(v)) errs.push(`${cc}: ${k} ${v} is not a calendar-valid YYYY-MM-DD date`);
-  if (parseDate(e.lastVerified) < parseDate(row.date)) errs.push(`${cc}: lastVerified ${e.lastVerified} predates row date ${row.date}`);
+  if (parseDate(e.lastVerified) < parseRowDate(row.date)) errs.push(`${cc}: lastVerified ${e.lastVerified} predates row date ${row.date}`);
   if (e.nextDue !== nextDue(e)) errs.push(`${cc}: stored nextDue ${e.nextDue} != computed ${nextDue(e)}`);
   if (e.mode === "auto") {
     if (!e.extract?.url) errs.push(`${cc}: auto mode without extract.url`);
@@ -52,7 +55,7 @@ for (const [cc, e] of Object.entries(registry.countries)) {
     if (!e.extract?.quoteSpan) errs.push(`${cc}: auto mode without extract.quoteSpan (no evidence quote possible)`);
   }
   if (e.mode !== "automated") {
-    const age = (today - parseDate(row.date)) / 864e5;
+    const age = (today - parseRowDate(row.date)) / 864e5; // month rows judged at month start (conservative cap)
     if (age > HARD_CAP_DAYS) errs.push(`${cc}: fuel row date ${row.date} is ${Math.floor(age)}d old, past the ${HARD_CAP_DAYS}d cap — re-verify or remove the row`);
     if (age < -2) errs.push(`${cc}: fuel row date ${row.date} is in the future`);
   }
