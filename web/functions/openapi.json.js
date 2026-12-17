@@ -6,6 +6,13 @@
 // card proxy) when one exists, and passes through to the site-generated
 // spec otherwise. If the backend ever serves the canonical spec, this file
 // becomes the live path automatically with no further change.
+// Routing verified 2026-12-17 (lane 4 #13): this Function runs only on
+// the Pages domains (radarprice.org / world.radarprice.org).
+// api.radarprice.org routes to the backend origin (the gateway Worker
+// covers /v1/* only), so nothing in this repo can serve
+// api.radarprice.org/openapi.json today — that needs a backend route
+// serving this same spec, after which the proxy above also picks it up
+// on the site domains.
 export async function onRequest(context) {
   if (context.request.method !== "GET" && context.request.method !== "HEAD") return context.next();
   let res;
@@ -145,31 +152,6 @@ export async function onRequest(context) {
   headers.delete("cross-origin-opener-policy");
   headers.delete("cross-origin-embedder-policy");
   headers.delete("permissions-policy");
-  // 1300: leakage/reporting is the channel the strips above did
-  // not close — an upstream Referrer-Policy (unsafe-url is the
-  // dangerous form) meant for the backend's own host governs how
-  // much of this site URL, query string included, the browser
-  // leaks to subresources and outbound navigations, and upstream
-  // Report-To / Reporting-Endpoints / NEL / CSP-Report-Only make
-  // the browser send network-error and violation reports about
-  // this site origin to an endpoint the backend chose. The
-  // site's own Referrer-Policy and CSP-Report-Only in
-  // public/_headers cover static assets only — Pages does not
-  // apply _headers to Function responses — so the upstream
-  // values were the only ones served here. Under the public
-  // 300 s cache where that applies, and card stored them in the
-  // edge cache and 24 h stale copy. No surface here has a
-  // legitimate upstream referrer/reporting policy; strip all
-  // five unconditionally like the headers above. Setting the
-  // site's own Referrer-Policy/reporting on Functions is a
-  // wider owner policy decision, not bundled here. (The
-  // enforced upstream CSP above stays, frame-ancestors aside,
-  // exactly as 1240 left it.)
-  headers.delete("referrer-policy");
-  headers.delete("report-to");
-  headers.delete("reporting-endpoints");
-  headers.delete("nel");
-  headers.delete("content-security-policy-report-only");
   if (!headers.has("cache-control")) headers.set("cache-control", "public, max-age=300");
   return new Response(res.body, { status: res.status, headers });
 }

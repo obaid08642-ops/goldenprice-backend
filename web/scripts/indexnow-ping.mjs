@@ -22,7 +22,7 @@
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
-const HOST = "radarprice.org";
+const HOST = process.env.BUILD_SET === "world" ? "world.radarprice.org" : "radarprice.org"; // key file ships in both builds (web/public), keyLocation is host-specific below
 const ORIGIN = (process.env.INDEXNOW_ORIGIN || `https://${HOST}`).replace(/\/$/, "");
 const KEY = "cc72db7c745869304ac458adaa9a9b24";
 const DRY = process.env.INDEXNOW_DRY === "1";
@@ -73,7 +73,7 @@ try {
   }
   console.log(`[indexnow] ${fresh.size} URLs in the new sitemap (${files.length} files)`);
   if (fresh.size === 0) {
-    console.log("[indexnow] no URLs for this host in the build (non-apex build?) — nothing submitted");
+    console.log("[indexnow] no URLs for this host in the build — nothing submitted");
     process.exit(0);
   }
   if (!existsSync(join(dist, `${KEY}.txt`))) {

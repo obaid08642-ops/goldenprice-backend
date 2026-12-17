@@ -16,7 +16,7 @@ const DIST = process.argv[2] || "dist";
 // requires a rating/review — none exist honestly on this site, and
 // inventing them violates Google review/structured-data policy.
 // API plans are a Service with an OfferCatalog instead (2026-12-13).
-const ALLOWED = new Set(["Organization", "WebSite", "WebPage", "BreadcrumbList", "FAQPage", "Dataset", "DataCatalog", "ItemList", "Service", "WebAPI"]);
+const ALLOWED = new Set(["Organization", "WebSite", "WebPage", "AboutPage", "ContactPage", "BreadcrumbList", "FAQPage", "Dataset", "DataCatalog", "ItemList", "Service", "WebAPI"]);
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}/;
 const errs = [];
 const typeCount = {};
@@ -69,7 +69,7 @@ function checkNode(node, page, ctx) {
   typeCount[t] = (typeCount[t] || 0) + 1;
   const need = (...ks) => { for (const k of ks) if (node[k] == null || node[k] === "") fail(page, `${t} missing ${k}`); };
   if (t === "Organization" || t === "WebSite") need("name", "url");
-  if (t === "WebPage") {
+  if (t === "WebPage" || t === "AboutPage" || t === "ContactPage") {
     need("name");
     if (ctx.title && node.name) {
       const nm = norm(node.name), ti = norm(ctx.title);

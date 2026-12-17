@@ -1,8 +1,8 @@
 // Cross-host language handover + generated redirect rules (build chain step).
 //
 // The two builds are one multilingual site split across two subdomains:
-// the main build publishes the 50 main languages, the world build English
-// + the 47 reserve languages (src/data/languages.ts). A language URL
+// the main build publishes 49 languages, the world build English
+// + 48 reserve languages (49/48 canonical split) (src/data/languages.ts). A language URL
 // requested on the WRONG host used to 404 (only /ka/* had a handover
 // rule) — the 2026-12-10 crawler-log pass measured that as the dominant
 // AI-crawler 404 family (OAI-SearchBot 6,044, GPTBot 4,787 and
