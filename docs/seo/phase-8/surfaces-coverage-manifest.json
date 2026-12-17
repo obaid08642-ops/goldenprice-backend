@@ -1,7 +1,7 @@
 {
- "_note": "Coverage manifest only. No phrases, no rendering, no runtime data. publishable=false until owner opens surfaces + native review of display languages + dist measurement. Ledger counts are the consolidated evidence ledger at the 2026-12-16 23:58 Riyadh cutoff; post-cutoff local waves are not counted here. Layers are never merged into a bare 100%.",
- "date": "2026-12-17",
- "base_main": "37282cac",
+ "_note": "Coverage manifest only. No phrases, no rendering, no runtime data. publishable=false until owner opens surfaces + native review of display languages + dist measurement. Ledger counts are the consolidated evidence ledger at the 2026-12-18 cutoff after merging completed asset-by-asset 97-language evidence folders (250 folders; running folders excluded). Catalogue-inside and outside-catalogue rows are counted separately and never share a percentage denominator. Pending-classification weak rows are excluded from the classified cut until the owner weak-rule decision. Layers are never merged into a bare 100%.",
+ "date": "2026-12-18",
+ "base_main": "6e20c9bf",
  "publishable": false,
  "native_reviewed": false,
  "native_review_langs": "0/97",
@@ -86,28 +86,47 @@
    },
    "note": "126 is a staged delta, not installed and not publishable today"
   },
-  "evidence_ledger_2026_12_16_2358": {
-   "cutoff_riyadh": "2026-12-16 23:58",
-   "unique_phrases": 4383,
-   "cells": "1713/30555",
-   "cells_pct": 5.61,
-   "slugs": 161,
-   "langs_as_written": 85,
-   "ready_at_gates": 626,
-   "ready_existing_local_forms": 358,
-   "ready_new_surface_low_risk": 268,
-   "conditional": 2834,
-   "blocked": 703,
-   "already_in_existing_layers": 220,
-   "already_breakdown_union": {
-    "installed": 117,
-    "staged": 21,
-    "old_evidenced": 189,
-    "union": 220
+  "evidence_ledger_2026_12_18": {
+   "cutoff_riyadh": "2026-12-18",
+   "ledger_total_rows": 20127,
+   "merged_asset_folders": 250,
+   "new_rows_merged": 13850,
+   "duplicates_vs_previous_ledger": 48,
+   "catalogue_inside": {
+    "unique_phrases": 8585,
+    "cells": "3245/30555",
+    "cells_pct": 10.62,
+    "ready_at_gates": 626,
+    "ready_existing_local_forms": 358,
+    "ready_new_surface_low_risk": 268,
+    "conditional": 6304,
+    "blocked": 1430,
+    "already_in_existing_layers": 225,
+    "already_breakdown_union": {
+     "installed": 118,
+     "staged": 25,
+     "old_evidenced": 189,
+     "union": 225
+    },
+    "net_new_upper_bound": 8360,
+    "displayable_today": 0,
+    "total_rows_including_pending": 11022,
+    "pending_classification_excluded": 2437,
+    "cells_including_pending": "4055/30555",
+    "slugs": 157,
+    "langs_as_written": 99
    },
-   "net_new_upper_bound": 4163,
-   "displayable_today": 0,
-   "note": "ready_at_gates is a ledger classification only, not installed and not displayable: native review 0/97, surfaces calculator+related not opened by owner, and dist not measured. No phrase from this ledger is installed by the manifest update."
+   "outside_catalogue": {
+    "total_rows": 9105,
+    "classified": 3280,
+    "conditional": 2504,
+    "blocked": 776,
+    "pending_classification_excluded": 5825,
+    "slugs": 190,
+    "cells": 4374,
+    "note": "Extra crypto/perp-DEX assets outside the 315-slug catalogue; no denominator percentage is claimed for them and they do not count toward catalogue completion. Owner/catalogue decision required before any use."
+   },
+   "note": "ready_at_gates is a ledger classification only, not installed and not displayable: native review 0/97, surfaces calculator+related not opened by owner, and dist not measured. No phrase from this ledger is installed by the manifest update. Strong asset-by-asset rows are conditional, weak rows pending-classification, blocked-language rows (cs/el/pl/ru/uk) blocked."
   }
  },
  "remaining": {
