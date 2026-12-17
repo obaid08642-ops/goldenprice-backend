@@ -41,7 +41,7 @@ const path = pathProp ?? url(lang, country.code, slug);
 // alternates are language-only too, so the two stay consistent there as
 // well. (Phase-0 gap 1.12: the mismatch class behind the 41 SEOnaut
 // ERROR_HREFLANG_MISMATCHING_LANG alerts.)
-const selfAlt = alternates.find((a) => (a.href === path || a.href.endsWith(path)) && a.hreflang !== "x-default");
+const selfAlt = alternates.find((a) => a.href === path && a.hreflang !== "x-default");
 const htmlLang = selfAlt ? selfAlt.hreflang : bcpOf(lang);
 // The canonical lives on the language's canonical host (the catalogue spans
 // radarprice.org + world.radarprice.org), not on whichever host served the
@@ -50,17 +50,13 @@ const htmlLang = selfAlt ? selfAlt.hreflang : bcpOf(lang);
 // the hreflang cluster altHref() emits below. World-only page families
 // (cities) pass canonicalHost="world" to override their language's host.
 const canonical = canonicalHost ? HOST_BASE[canonicalHost] + path : absLangUrl(lang, path);
-// PageSpeed/SEO 2026-12-17: meta + og descriptions capped at 160 chars
-// (audit measured 217-355 on country/asset pages; search results truncate
-// there anyway). Word-boundary cut with ellipsis; scripts without spaces
-// (zh/ja/th) hard-cut by code point. The full description still ships in
-// JSON-LD and page body — only the meta surface is capped, centrally, so
-// no template can regress it.
-const metaDesc = (() => { const d = description.trim(); const chars = Array.from(d); if (chars.length <= 160) return d; const cut = chars.slice(0, 159).join(""); const sp = cut.lastIndexOf(" "); return (sp >= 100 ? cut.slice(0, sp) : cut).replace(/[\s,;:·—.!?؟-]+$/, "") + "…"; })();
-const bySlug = (s: string) => ASSETS.find((a) => a.slug === s)!;
 // 0130: a relative ogImage prop would emit a relative og:image (invalid
 // for crawlers) — same defect class as the 0123/0126 fallbacks. Absolute
 // URLs pass through untouched; the only current caller passes absolute.
+// Meta/OG description capped at 160 chars (PageSpeed final pass
+// 2026-12-17, #625 — restored in audit-fix merge: the package tree
+// had dropped the cap, so long dict descriptions shipped uncapped).
+const metaDesc = (() => { const d = description.trim(); const chars = Array.from(d); if (chars.length <= 160) return d; const cut = chars.slice(0, 159).join(""); const sp = cut.lastIndexOf(" "); return (sp >= 100 ? cut.slice(0, sp) : cut).replace(/[\s,;:·—.!?؟-]+$/, "") + "…"; })();
 const ogImg = ogImage ? (ogImage.startsWith("/") ? site + ogImage : ogImage) : site + "/og.png";
 const data = await getData();
 const priced = (a: (typeof ASSETS)[number]) => data.items[a.sym]?.price != null;
@@ -126,7 +122,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
   <meta name="robots" content={noindex ? "noindex,follow,max-image-preview:large" : "max-image-preview:large"} />
   {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={altHref(a.href)} />)}
   <meta property="og:title" content={title} /><meta property="og:description" content={metaDesc} /><meta property="og:type" content="website" /><meta property="og:url" content={canonical} /><meta property="og:site_name" content={SITE_NAME} />
-  {htmlLang.includes("-") && <meta property="og:locale" content={htmlLang.replace("-", "_")} />}<meta name="twitter:title" content={title} /><meta name="twitter:description" content={metaDesc} />
+  {htmlLang.includes("-") && <meta property="og:locale" content={htmlLang.replace("-", "_")} />}<meta name="twitter:title" content={title} /><meta name="twitter:description" content={description} />
   <meta property="og:image" content={ogImg} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content={title} /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content={ogImg} /><meta name="twitter:image:alt" content={title} />
   <meta name="theme-color" content="#141d33" /><meta name="color-scheme" content="light dark" />
   {/* Google Analytics 4 (owner property, measurement ID G-VHDQWFSFRM) with Consent
@@ -228,7 +224,11 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
   <meta name="b865b8ec38dfb7d76043f18cbe11c772ce4e7660" content="b865b8ec38dfb7d76043f18cbe11c772ce4e7660" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="icon" href="/favicon.ico" sizes="any" /><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="manifest" href="/manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="dns-prefetch" href="https://api.radarprice.org" />{!noAds && adsSupported(lang) && (<><link rel="dns-prefetch" href="https://bauval.org" /></>)}{{/* PageSpeed residual 2026-12-17 (reconciled 0120): above-fold ad slots connect to this host at DOMContentLoaded; dns-prefetch only (no preconnect sockets), ad pages only, nap5k (deferred ~20s) excluded. This host is already in the CSP report-only allowlist and ads.ts; the Adcash CDN host is deliberately NOT prefetched here because check-ads bans that bundled-loader host literal in templates; if a network rotates its host, update/remove here — a stale dns-prefetch is one wasted DNS lookup. */}}{{/* PageSpeed 2026-12-16: font CSS was render-blocking cross-origin.
+  {/* Speed audit 2026-12-17: api.radarprice.org is a required origin on
+      every page (hit beacon below + live price poll on asset/country
+      pages), so preconnect (DNS+TCP+TLS) instead of dns-prefetch only.
+      crossorigin matches the anonymous CORS fetches (credentials omitted);
+      without it the warmed socket would not be reused. */}}<link rel="preconnect" href="https://api.radarprice.org" crossorigin />{!noAds && adsSupported(lang) && <link rel="dns-prefetch" href="https://bauval.org" />}{{/* PageSpeed residual 2026-12-17 (reconciled 0120): above-fold ad slots connect to this host at DOMContentLoaded; dns-prefetch only (no preconnect sockets), ad pages only, nap5k (deferred ~20s) excluded. The host is already in the CSP report-only allowlist and ads.ts; if the network rotates its host, update/remove here — a stale dns-prefetch is one wasted DNS lookup. The second ad host is deliberately NOT prefetched from the template: check-ads bans bundled-loader host strings in templates (manual zones only, via lib/ads.ts). */}}{{/* PageSpeed 2026-12-16: font CSS was render-blocking cross-origin.
       Load it async (preload + onload swap, display=swap already in the
       css2 URL); text paints immediately in the fallback stack and swaps
       when Readex/Inter arrive. noscript keeps the plain stylesheet. */}}
@@ -241,6 +241,44 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       Organization sameAs above and in the visible footer/install links. 0955: both JSON-LD sinks below escape "<" as \u003c, so a closing script tag (or comment opener) inside any name/description/FAQ string cannot break out of the ld+json block; JSON.parse value is unchanged and strings without "<" are byte-identical. */}
   {slug === "" && !tail && <script type="application/ld+json" set:html={JSON.stringify([{ "@context": "https://schema.org", "@type": "Organization", name: brandName(lang), description: legalOf(lang, "about", brandName(lang))[0], url: site + "/", logo: site + "/logo.png", sameAs: [SOCIAL_LINKS.telegram, SOCIAL_LINKS.whatsapp, APP_LINKS.play, "https://www.wikidata.org/wiki/Q142381375"], contactPoint: { "@type": "ContactPoint", email: "support@radarprice.org", contactType: "customer support" } }, { "@context": "https://schema.org", "@type": "WebSite", name: brandName(lang), description: legalOf(lang, "about", brandName(lang))[0], url: site + "/" }]).replace(/</g, "\\u003c")} />}
   {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j).replace(/</g, "\\u003c")} />)}
+  {/* Live-browser audit fixes 2026-12-17 (lane A). CSS lives here because
+      this lane owns Base/AdSlot/ads only, not styles/global.css; selectors
+      carry body/html specificity so they win over global.css regardless of
+      bundle order. Filled-ad rules are untouched: empty collapse stays
+      keyed on data-ad-empty without data-ad-filled (global.css). */}
+  <style is:global>
+    /* 4) Small grey text -> WCAG AA with margin: darken the muted tokens
+       (light --mut #565040 was 7.56:1 on --bg; #4a4436 is 9.11:1, dark
+       #cdc5ae 9.83:1 on --card; header muted likewise on the navy bar). */
+    html:root{--mut:#4a4436;--hdmut:#cec09e}
+    @media (prefers-color-scheme:dark){html:root:not([data-theme="light"]){--mut:#cdc5ae;--hdmut:#b3a888}}
+    html:root[data-theme="dark"]{--mut:#cdc5ae;--hdmut:#b3a888}
+    body #chart .c-readout .cr-d{opacity:.92}
+    /* 2) Ticker edge clipping: inset the marquee and widen the edge fade
+       mask. Animation/RTL keyframes and the duplicated .tk-in tracks are
+       unchanged, so the loop stays seamless in both directions. */
+    body .tk{padding-inline:20px;mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent)}
+    @media (prefers-reduced-motion:reduce){body .tk{mask-image:none;-webkit-mask-image:none}}
+    /* 3) Touch targets >=44px: range buttons were ~36px wide (1D/1W/1M),
+       ticker links ~20px tall, footer links ~36px on the live tree. */
+    body .rg button,body .seg button{min-width:44px;min-height:44px}
+    body .tk a.tk-i{display:inline-flex;align-items:center;min-height:44px}
+    body .ft a{min-height:44px;display:inline-flex;align-items:center}
+    body .nav a,body .mnl a{min-height:44px}
+    /* 5) Install banner must not cover page-end content: reserve real
+       scroll room on body while it is shown (banner wraps to two rows:
+       44px icons + 44px button + padding/gap + 12px offset + safe area),
+       instead of only inflating footer padding. Dismissal (rp_pwa_x) and
+       the 12 s show delay are in the hub script below. */
+    body.pwa-on{padding-bottom:calc(152px + env(safe-area-inset-bottom))}
+    body.pwa-on .ft{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+    /* 7) Chart skeleton reserve (markup is AssetPage.astro chartbox/#chart;
+       global.css already fixes #chart height — restated here so the box
+       can never collapse to 0 before the chart library paints). */
+    body .chartbox #chart{height:260px;min-height:220px}
+    @media(max-width:900px){body .chartbox #chart{height:240px}}
+    body .chartbox:fullscreen #chart,body .chartbox.fsx #chart{height:auto}
+  </style>
 </head>
 <body>
   {/* PageSpeed/a11y 2026-12-16: skip link — pages carry 617-681 links
@@ -290,7 +328,8 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
 
     <button class="ic mnav" id="mnav-btn" type="button" aria-label={t(lang, "nav_all")} aria-expanded="false" aria-controls="mnav-panel">☰</button>
     <div class="mnavp" id="mnav-panel" hidden>
-      {KINDS.map((k) => (
+      {/* Audit 2026-12-17: KINDS includes "crypto", which duplicated the explicit /crypto/ link in the quick list below (same label twice). Skip it here; the explicit link keeps the crypto board (all coins) reachable. */}
+      {KINDS.filter((k) => k !== "crypto").map((k) => (
         <details class="mnc"><summary>{t(lang, "cat_" + k)}</summary>
           <div class="mnl">{ASSETS.filter((a) => a.kind === k && priced(a)).map((a) => <a href={navHref(a)}>{assetName(lang, a)}</a>)}</div>
         </details>
@@ -335,7 +374,8 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
     </div>
     <button class="ic" id="theme-btn" type="button" aria-label={t(lang, "theme")} aria-pressed="false">◐</button>
   </div><div class="hd-nav"><nav class="nav" aria-label={t(lang, "nav_main")}>
-      {KINDS.map((k) => (
+      {/* Audit 2026-12-17: same crypto dedupe as the mobile menu — explicit /crypto/ link below stays. */}
+      {KINDS.filter((k) => k !== "crypto").map((k) => (
         <div class="nvp">
           <a class="nvt" href={url(lang, country.code) + "#cat-" + k}>{t(lang, "cat_" + k)}</a>
           <div class="nvd">
@@ -526,7 +566,10 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
         if (popMsg && strip?.dataset.pcsteps) { popMsg.hidden = false; popMsg.textContent = strip.dataset.pcsteps; } // 0130: unhide first, role=status (the 0126 order fix missed this path)
       });
       document.getElementById("apppop-phone")?.addEventListener("click", () => { if (popQr) popQr.hidden = false; if (popMsg) popMsg.hidden = true; });
-      showBar();
+      // Audit 2026-12-17: do not cover the bottom of the first screen on
+      // arrival — show after 12 s (dismissal stays persisted via rp_pwa_x;
+      // body.pwa-on reserves scroll room in the audit style block below).
+      setTimeout(showBar, 12000);
       document.getElementById("pwa-x")?.addEventListener("click", () => { hideBar(); try { localStorage.setItem("rp_pwa_x", "1"); } catch {} });
       const mine = ios ? "app-ios" : huawei ? "app-huawei" : android ? "app-android" : "app-desktop";
       document.getElementById(mine)?.classList.add("on");

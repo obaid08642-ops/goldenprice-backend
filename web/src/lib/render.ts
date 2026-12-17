@@ -1,7 +1,7 @@
 // Pure HTML renderers used at build time (first paint for SEO) and again in the browser (live updates).
 import { ASSETS, CORE, CONSTRUCTION, GOLD, KINDS, TROY_OZ_G, defaultUnitFor, hasFx, perUnit, unitsFor, type Asset } from "../data/assets";
 import { TOP_CURRENCIES, type Country } from "../data/countries";
-import { type Lang } from "../data/languages";
+import { bcpOf, type Lang } from "../data/languages";
 import { iconHtml } from "./icons";
 import type { Retail } from "../data/retail";
 import type { Costs, FuelTier } from "../data/costs";
@@ -9,8 +9,9 @@ import type { GoldPremium } from "../data/gold-premium";
 import type { AdminNotice } from "../data/admin-notices";
 import type { Disclosure } from "../data/disclosures";
 import { assetLabel, contentOf, kwOf, t } from "../i18n/ui";
-import { countryName, currencyName, fmt, pct } from "./format";
-import { assetHref, brandName, url } from "./paths-core";
+import { DEFUNCT_CURRENCIES, countryName, currencyName, fmt, pct } from "./format";
+import { assetHref, brandName, sourceDbName, url } from "./paths-core";
+export { sourceDbName };
 import type { Data } from "./api";
 import { barBuySell, calcMaking, defaultMakingPerGram, karatGramPrice, localGramRows, makingBoundsPerGram } from "./making-calc";
 
@@ -78,6 +79,44 @@ const cls = (v: number | null | undefined) => (v == null ? "" : v >= 0 ? "up" : 
 const arrow = (v: number | null | undefined) => (v == null ? "" : v >= 0 ? "▲ " : "▼ ");
 const curLabel = (c: Ctx, a = c.asset) => (a.kind === "forex" ? "" : hasFx(a) ? c.country.cur : t(c.lang, "u_point"));
 
+/** Stamp helpers (audit 2026-12-17, lane 4 #1/#9/#10): a baked figure
+ * must carry its own date/age so old HTML never reads as "now". Ages are
+ * computed against the payload assembly time (data.updated) at build and
+ * against the poll time in the browser, never against a guessed clock. */
+export const stampMsOf = (it: Data["items"][string] | undefined, data: Data): number | null => {
+  const v = typeof it?.t === "number" && it.t > 0 ? it.t : typeof data.updated === "number" && data.updated > 0 ? data.updated : null;
+  return v != null && Number.isFinite(v) ? v : null;
+};
+export const isoDay = (ms: number | null): string => (ms == null ? "" : new Date(ms).toISOString().slice(0, 10));
+/** Absolute stamp "YYYY-MM-DD HH:MM UTC" — the owner's standing decision:
+ * update times are absolute, never a relative age ("now"/"5m") that reads
+ * fresh forever on baked HTML or hides a genuinely unchanged price. */
+export const absStamp = (ms: number | null | undefined): string =>
+  ms != null && Number.isFinite(ms) && ms > 0 ? `${isoDay(ms)} ${new Date(ms).toISOString().slice(11, 16)} UTC` : "";
+/** Localised "7 days ago" / "today" for a YYYY-MM-DD date, relative to
+ * `nowMs` (payload time). Empty when the date is unparseable or future. */
+export function ageLabel(lang: Lang, date: string | null | undefined, nowMs: number | null | undefined): string {
+  if (!date || !nowMs) return "";
+  const then = Date.parse(`${date}T00:00:00Z`);
+  if (!Number.isFinite(then)) return "";
+  const days = Math.floor((nowMs - then) / 864e5);
+  if (days < 0) return "";
+  try { return new Intl.RelativeTimeFormat(bcpOf(lang), { numeric: "auto" }).format(-days, "day"); }
+  catch { return days === 0 ? "" : `${days}d`; }
+}
+/** True when the item must not be presented as a fresh/live figure:
+ * explicit stale/status verdict, or its own stamp is over 48h older
+ * than the payload that carries it. */
+export function isDelayedItem(it: Data["items"][string] | undefined, data?: Data): boolean {
+  if (!it || it.price == null) return true;
+  const src = String(it.src || "");
+  const st = it.status;
+  if (it.stale === true || src === "manual" || src.startsWith("history") || /monthly/i.test(src)
+    || (st != null && st !== "" && st !== "real-time" && st !== "near-real-time" && st !== "derived")) return true;
+  const ms = typeof it.t === "number" && it.t > 0 ? it.t : null;
+  return !!(ms && data?.updated && data.updated - ms > 48 * 3600e3);
+}
+
 export function spark(vals: number[], up: boolean, w = 92, h = 28) {
   if (vals.length < 2) return "";
   const mn = Math.min(...vals), mx = Math.max(...vals), p = 2;
@@ -95,7 +134,7 @@ export function spark(vals: number[], up: boolean, w = 92, h = 28) {
  * in all 97 languages: kw.live for a fresh feed value, ui.delayed for
  * everything that is not one (the monthly loader's own contract is
  * "shown as delayed rather than live"). */
-export function statusChipHtml(lang: Lang, it: Data["items"][string] | undefined): string {
+export function statusChipHtml(lang: Lang, it: Data["items"][string] | undefined, data?: Data): string {
   if (!it || it.price == null) return "";
   const src = String(it.src || "");
   // 0620: the status test was a denylist of four values, so the
@@ -107,12 +146,11 @@ export function statusChipHtml(lang: Lang, it: Data["items"][string] | undefined
   // near-real-time, plus derived — a cross computed from fresh inputs,
   // live as before) or the chip is the delayed label. An absent status
   // (older backend snapshot) keeps deriving from src/stale as before.
-  const st = it.status;
-  const delayed = it.stale === true || src === "manual" || src.startsWith("history") || /monthly/i.test(src)
-    || (st != null && st !== "" && st !== "real-time" && st !== "near-real-time" && st !== "derived");
-  return delayed
-    ? `<span class="chip k">${t(lang, "delayed")}</span>`
-    : `<span class="chip lv"><span class="lv-dot"></span>${kwOf(lang, "live")}</span>`;
+  void src;
+  const delayed = isDelayedItem(it, data);
+  if (!delayed) return `<span class="chip lv"><span class="lv-dot"></span>${kwOf(lang, "live")}</span>`;
+  const day = data ? isoDay(stampMsOf(it, data)) : isoDay(typeof it.t === "number" && it.t > 0 ? it.t : null);
+  return `<span class="chip k">${t(lang, "delayed")}${day ? ` · ${day}` : ""}</span>`;
 }
 
 export function renderHero(c: Ctx) {
@@ -123,16 +161,25 @@ export function renderHero(c: Ctx) {
   const seg = units.length > 1
     ? `<div class="seg" role="group" aria-label="${t(lang, "calc_unit")}">${units.map((u) => `<button type="button" data-unit="${u}" class="${u === unit ? "on" : ""}" aria-pressed="${u === unit}">${unitLabel(lang, u)}</button>`).join("")}</div>` : "";
   const usd = it?.price;
-  // Freshness chip is the plain "Updated" label only — every elapsed-age
-  // rendering ("5m", "xh ago") was removed site-wide at the owner's order;
-  // live.ts's stampChip maintains the same plain label after each poll.
-  const upd = c.data.updated ? t(lang, "updated_label") : "";
+  // Audit 2026-12-17 (lane 4 #1): baked HTML can sit for days, so the
+  // chip beside the price carries the figure's own stamp (date + UTC
+  // time) instead of a bare "Updated" that reads as "now" forever.
+  // data-stamp-ms lets the page downgrade the LIVE chip client-side
+  // when the baked stamp is old at view time, before any live poll
+  // succeeds; after a successful poll live.ts re-asserts its label.
+  const stampMs = stampMsOf(it, c.data);
+  const stampText = absStamp(stampMs);
+  const upd = stampText ? t(lang, "updated", { t: stampText }) : "";
   const per = hasFx(asset) && !asset.nativeCur ? ` · ${t(lang, "per", { u: unitLabel(lang, unit) })}` : "";
   // Phase 5 (§5.2): the status chip states the price's actual data
   // status — the LIVE pulse is earned only by a fresh feed value.
-  const live = statusChipHtml(lang, it);
-  const todayChip = `<span class="chip n ${cls(it?.changePct)}">${arrow(it?.changePct)}${pct(lang, it?.changePct)} ${t(lang, "today")}</span>`;
-  const updChip = `<span class="chip k" data-updated>${upd}</span>`;
+  const live = statusChipHtml(lang, it, c.data);
+  // No daily change in the payload is "unavailable as of <date>", never
+  // a bare "— today" (Egypt gold, audit lane 2 #12b).
+  const todayChip = it?.changePct != null && Number.isFinite(it.changePct)
+    ? `<span class="chip n ${cls(it.changePct)}">${arrow(it.changePct)}${pct(lang, it.changePct)} ${t(lang, "today")}</span>`
+    : ""; // status + stamp chips beside it already say delayed + date
+  const updChip = upd ? `<span class="chip k" data-updated${stampMs ? ` data-stamp-ms="${stampMs}" data-delayed-label="${t(lang, "delayed")}"` : ""}>${upd}</span>` : "";
   // Phase B (honesty labelling): an administered asset's converted figure
   // is a wholesale futures benchmark (RBOB / heating-oil futures), not the
   // country's price — its hero caption is the benchmark-reference label,
@@ -181,7 +228,7 @@ export function renderHero(c: Ctx) {
       // The local-price caption stays exactly ui.local_price (the
       // check-administered gate matches it verbatim); the lead tier's
       // label rides in its own span beside it, never inside the caption.
-      localFuelHtml = `<div class="pwrap lfuel" data-local-fuel><div class="p n">${fmt(lang, v)}<small>${curLabel(c)}</small></div><span class="plabel loc">${t(lang, "local_price")}</span>${leadLabel ? `<span class="plabel tier">${leadLabel}</span>` : ""}${tierList}<div class="k small lsrc">${t(lang, "costs_asof", { date: fuelRow.date })} · ${t(lang, "costs_source", { src: fuelRow.src })}</div></div>`;
+      localFuelHtml = `<div class="pwrap lfuel" data-local-fuel><div class="p n">${fmt(lang, v)}<small>${curLabel(c)}</small></div><span class="plabel loc">${t(lang, "local_price")}</span>${leadLabel ? `<span class="plabel tier">${leadLabel}</span>` : ""}${tierList}<div class="k small lsrc">${t(lang, "costs_asof", { date: fuelRow.date })} · ${t(lang, "costs_source", { src: sourceDbName(lang) })}</div></div>`;
     }
   }
   // Local vs global (stacked on mobile via .prices): the local price in the
@@ -221,7 +268,7 @@ export function renderHero(c: Ctx) {
   // order — the dateline carries no date and no age any more.
   // Moved here from the Phase-8-staged ai_discovery patch, whose render.ts
   // hunk is spent — Phase 8 must not re-apply it.
-  const byline = c.data.updated ? `<div class="k small byline">${brandName(lang)} · ${t(lang, "updated_label")}</div>` : "";
+  const byline = upd ? `<div class="k small byline">${brandName(lang)} · ${upd}</div>` : "";
   // Exactly one <h1> per page (Phase 4, §4.2): on the home view AssetPage
   // already emits the page's sr-only <h1> (its title), so the hero name —
   // a doorway link to the gold page there — renders as a plain div. On
@@ -290,7 +337,7 @@ export function renderBars(c: Ctx) {
     return `<tr><th scope="row">${gr === 31.1 ? "1 " + t(lang, "u_ounce") : k.replace("g", " " + t(lang, "u_gram"))}</th><td class="n">${fmt(lang, buy)}</td><td class="n">${fmt(lang, sell)}${sellIsMelt ? " †" : ""}</td><td class="n">${prem < 0 ? "" : "+"}${fmt(lang, prem, 1)}%</td></tr>`;
   }).join("");
   const sellNote = bb != null ? t(lang, "used_note") : t(lang, "bar_sell_melt_note");
-  return `<section class="card"><h2>${t(lang, "bars_title", { a: assetName(lang, asset), cur: country.cur })}</h2><div class="tbl"><table><caption class="sr-only">${t(lang, "bars_title", { a: assetName(lang, asset), cur: country.cur })}</caption><thead><tr><th scope="col">${t(lang, "bar_size")}</th><th scope="col" class="n">${t(lang, "bar_buy")}</th><th scope="col" class="n">${t(lang, "bar_sell")}</th><th scope="col" class="n">${t(lang, "bar_prem")}</th></tr></thead><tbody>${rows}</tbody></table></div><div class="k small">${t(lang, "bars_note")} ${sellNote} ${t(lang, "retail_basis", { n: retail!.sources.length, d: retail!.verifiedAt })}</div></section>`;
+  return `<section class="card"><h2>${t(lang, "bars_title", { a: assetName(lang, asset), cur: country.cur })}</h2><div class="tbl"><table><thead><tr><th scope="col">${t(lang, "bar_size")}</th><th scope="col" class="n">${t(lang, "bar_buy")}</th><th scope="col" class="n">${t(lang, "bar_sell")}</th><th scope="col" class="n">${t(lang, "bar_prem")}</th></tr></thead><tbody>${rows}</tbody></table></div><div class="k small">${t(lang, "bars_note")} ${sellNote} ${t(lang, "retail_basis", { n: retail!.sources.length, d: retail!.verifiedAt })}</div></section>`;
 }
 
 export function renderUsed(c: Ctx) {
@@ -303,7 +350,7 @@ export function renderUsed(c: Ctx) {
   if (g == null) return "";
   const d = retail.gold.usedGoldDiscountPct.typical;
   const rows = [24, 22, 21, 18, 14].map((k) => `<tr><th scope="row">${k}K</th><td class="n">${fmt(lang, g * (k / 24))}</td><td class="n">${fmt(lang, g * (k / 24) * (1 - d / 100))}</td></tr>`).join("");
-  return `<section class="card"><h2>${t(lang, "used_title", { a: assetName(lang, asset), cur: country.cur })}</h2><div class="tbl"><table><caption class="sr-only">${t(lang, "used_title", { a: assetName(lang, asset), cur: country.cur })}</caption><thead><tr><th scope="col">${t(lang, "karat")}</th><th scope="col" class="n">${t(lang, "global_price")}</th><th scope="col" class="n">${t(lang, "used_col")}</th></tr></thead><tbody>${rows}</tbody></table></div><div class="k small">${t(lang, "used_note")}</div></section>`;
+  return `<section class="card"><h2>${t(lang, "used_title", { a: assetName(lang, asset), cur: country.cur })}</h2><div class="tbl"><table><thead><tr><th scope="col">${t(lang, "karat")}</th><th scope="col" class="n">${t(lang, "global_price")}</th><th scope="col" class="n">${t(lang, "used_col")}</th></tr></thead><tbody>${rows}</tbody></table></div><div class="k small">${t(lang, "used_note")}</div></section>`;
 }
 
 /** Estimate bases for the combined shop table: the country's own researched
@@ -377,7 +424,7 @@ export function renderShopTable(c: Ctx) {
   if (b.newFromMedian) note += ` ${t(lang, "est_median_making", { p: fmt(lang, (c.basis ?? { makingMedianPct: null, usedMedianPct: null, researchedCountries: 0 }).makingMedianPct!, 1) })}`;
   if (b.usedFromMedian) note += ` ${t(lang, "est_median_used", { p: fmt(lang, (c.basis ?? { makingMedianPct: null, usedMedianPct: null, researchedCountries: 0 }).usedMedianPct!, 1) })}`;
   if (meltFallback) note += ` † ${t(lang, "est_size_note")}`;
-  return `<section class="card"><h2>${t(lang, "shop_title", { a: assetName(lang, asset), cur: country.cur })}</h2><div class="tbl"><table class="ptbl"><caption class="sr-only">${t(lang, "shop_title", { a: assetName(lang, asset), cur: country.cur })}</caption><thead><tr><th scope="col">${t(lang, "karat")}</th><th scope="col" class="n">${t(lang, "est_retail")} · ${country.cur}</th><th scope="col" class="n">${t(lang, "used_col")} · ${country.cur}</th></tr></thead><tbody>${rowsHtml}</tbody></table></div><div class="k small">${note}</div></section>`;
+  return `<section class="card"><h2>${t(lang, "shop_title", { a: assetName(lang, asset), cur: country.cur })}</h2><div class="tbl"><table class="ptbl"><thead><tr><th scope="col">${t(lang, "karat")}</th><th scope="col" class="n">${t(lang, "est_retail")} · ${country.cur}</th><th scope="col" class="n">${t(lang, "used_col")} · ${country.cur}</th></tr></thead><tbody>${rowsHtml}</tbody></table></div><div class="k small">${note}</div></section>`;
 }
 
 /** Local market board gold price (association / official / market publisher,
@@ -410,9 +457,9 @@ export function renderGoldPremium(c: Ctx) {
   if (!rows) return "";
   let note = t(lang, gp.includesMaking ? "gp_note_incl" : "gp_note_excl", { term });
   if (gp.range) note += ` ${t(lang, "gp_range", { term, range: gpRangeLabel(c) })}`;
-  if (gp.wedge) note += ` ${t(lang, "gp_wedge", { why: lang === "ar" && gp.wedge.whyAr ? gp.wedge.whyAr : gp.wedge.why, date: gp.wedge.date, src: gp.wedge.src })}`;
-  note += ` ${t(lang, "costs_asof", { date: gp.date })} · ${t(lang, "costs_source", { src: gp.src })}`;
-  return `<section class="card"><h2>${t(lang, "gp_title", { country: countryName(lang, country.code) })}</h2><div class="tbl"><table class="ptbl"><caption class="sr-only">${t(lang, "gp_title", { country: countryName(lang, country.code) })}</caption><thead><tr><th scope="col">${t(lang, "karat")}</th><th scope="col" class="n">${t(lang, "gp_board")} · ${country.cur}</th><th scope="col" class="n">${t(lang, "global_price")} · ${country.cur}</th><th scope="col" class="n">${t(lang, "gp_diff")} · ${country.cur}</th></tr></thead><tbody>${rows}</tbody></table></div><div class="k small">${note}</div></section>`;
+  if (gp.wedge) note += ` ${t(lang, "gp_wedge", { why: lang === "ar" && gp.wedge.whyAr ? gp.wedge.whyAr : gp.wedge.why, date: gp.wedge.date, src: sourceDbName(lang) })}`;
+  note += ` ${t(lang, "costs_asof", { date: gp.date })}${ageLabel(lang, gp.date, c.data.updated) ? ` (${ageLabel(lang, gp.date, c.data.updated)})` : ""} · ${t(lang, "costs_source", { src: sourceDbName(lang) })}`;
+  return `<section class="card"><h2>${t(lang, "gp_title", { country: countryName(lang, country.code) })}</h2><div class="tbl"><table class="ptbl"><thead><tr><th scope="col">${t(lang, "karat")}</th><th scope="col" class="n">${t(lang, "gp_board")} · ${country.cur}</th><th scope="col" class="n">${t(lang, "global_price")} · ${country.cur}</th><th scope="col" class="n">${t(lang, "gp_diff")} · ${country.cur}</th></tr></thead><tbody>${rows}</tbody></table></div><div class="k small">${note}</div></section>`;
 }
 
 
@@ -501,12 +548,15 @@ export function renderLocalGram(c: Ctx) {
   const term = makingTerm(c);
   let note = "";
   if (gp && hasBoard) {
-    note += t(lang, gp.includesMaking ? "gp_note_incl" : "gp_note_excl", { term });
+    // The excl/incl sentence rides in the prominent estimate explanation
+    // above the table when that renders; do not repeat it in the footnote.
+    if (!(factor && hasEst && !gp.includesMaking)) note += t(lang, gp.includesMaking ? "gp_note_incl" : "gp_note_excl", { term });
     if (gp.range) note += ` ${t(lang, "gp_range", { term, range: gpRangeLabel(c) })}`;
-    if (gp.wedge) note += ` ${t(lang, "gp_wedge", { why: lang === "ar" && gp.wedge.whyAr ? gp.wedge.whyAr : gp.wedge.why, date: gp.wedge.date, src: gp.wedge.src })}`;
-    note += ` ${t(lang, "costs_asof", { date: gp.date })} · ${t(lang, "costs_source", { src: gp.src })}`;
+    if (gp.wedge) note += ` ${t(lang, "gp_wedge", { why: lang === "ar" && gp.wedge.whyAr ? gp.wedge.whyAr : gp.wedge.why, date: gp.wedge.date, src: sourceDbName(lang) })}`;
+    note += ` ${t(lang, "costs_asof", { date: gp.date })}${ageLabel(lang, gp.date, c.data.updated) ? ` (${ageLabel(lang, gp.date, c.data.updated)})` : ""} · ${t(lang, "costs_source", { src: sourceDbName(lang) })}`;
   }
-  if (boardEstAnchor != null) note += `${note ? " " : ""}† ${t(lang, "lg_board_est_note", { a: boardEstAnchor })}`;
+  if (boardEstAnchor != null) note += `${note ? " " : ""}${t(lang, "lg_board_est_note", { a: boardEstAnchor })}`;
+  let estExplain = "";
   if (factor && hasEst) {
     const p = fmt(lang, factor.pct, 1);
     const vatDecl = vat != null && vat > 0
@@ -515,13 +565,14 @@ export function renderLocalGram(c: Ctx) {
     const decl = factor.kind === "bar" ? t(lang, "lg_factor_bar", { p })
       : factor.kind === "median" ? `${vatDecl} ${t(lang, "est_median_making", { p })}`
       : vatDecl;
-    note += `${note ? " " : ""}${decl}`;
+    // Prominent, above the table: what the estimate column includes and
+    // why it is not comparable with the board/global columns beside it.
+    estExplain = `<p class="k"><strong>${t(lang, "local_estimate")}:</strong> ${decl} ${t(lang, "est_note")}${hasBoard && gp && !gp.includesMaking ? ` ${t(lang, "gp_note_excl", { term })}` : ""}</p>`;
   }
   const countryFigure = factor?.kind === "making" || factor?.kind === "bar" || retail?.gold.usedGoldDiscountPct != null;
   if (countryFigure && retail) note += ` ${t(lang, "retail_basis", { n: retail.sources.length, d: retail.verifiedAt })}`;
-  if (hasEst) note += ` ${t(lang, "est_note")}`;
   if (hasUsed) note += ` ${t(lang, "used_note")}`;
-  return `<section class="card" id="localgram"><h2>${t(lang, "lg_title", { country: countryName(lang, country.code) })}</h2><div class="tbl"><table class="ptbl"><caption class="sr-only">${t(lang, "lg_title", { country: countryName(lang, country.code) })}</caption><thead><tr><th scope="col">${t(lang, "karat")}</th>${hasBoard ? `<th scope="col" class="n">${t(lang, "gp_board")} · ${country.cur}</th>` : ""}<th scope="col" class="n">${t(lang, "global_price")} · ${country.cur}</th>${hasEst ? `<th scope="col" class="n">${t(lang, "local_estimate")} · ${country.cur}</th>` : ""}${hasUsed ? `<th scope="col" class="n">${t(lang, "used_col")} · ${country.cur}</th>` : ""}</tr></thead><tbody>${rowsHtml}</tbody></table></div><div class="k small">${note}</div></section>`;
+  return `<section class="card" id="localgram"><h2>${t(lang, "lg_title", { country: countryName(lang, country.code) })}</h2>${estExplain}<div class="tbl"><table class="ptbl"><thead><tr><th scope="col">${t(lang, "karat")}</th>${hasBoard ? `<th scope="col" class="n">${t(lang, "gp_board")} · ${country.cur}</th>` : ""}<th scope="col" class="n">${t(lang, "global_price")} · ${country.cur}</th>${hasEst ? `<th scope="col" class="n">${t(lang, "local_estimate")} · ${country.cur}</th>` : ""}${hasUsed ? `<th scope="col" class="n">${t(lang, "used_col")} · ${country.cur}</th>` : ""}</tr></thead><tbody>${rowsHtml}</tbody></table></div><div class="k small">${note}</div></section>`;
 }
 
 /** Interactive making-charge calculator, rendered once (static) under the
@@ -559,8 +610,9 @@ export function renderMakingCalc(c: Ctx) {
   }).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   const num = (v: number) => String(Math.round(v * 10000) / 10000);
   const step = bounds ? num(Math.max((bounds.max - bounds.min) / 100, 0.01)) : "any";
+  const sliderLabel = gp?.range ? t(lang, "gp_range", { term, range: gpRangeLabel(c) }) : t(lang, "lg_making_g", { term, cur: country.cur });
   const slider = bounds
-    ? `<label>${t(lang, "lg_making_g", { term, cur: country.cur })}<input id="mk-r" type="range" min="${num(bounds.min)}" max="${num(bounds.max)}" step="${step}" value="${num(defMaking)}" aria-label="${t(lang, "lg_making_g", { term, cur: country.cur })}" /></label>`
+    ? `<label for="mk-r">${sliderLabel}<input id="mk-r" type="range" min="${num(bounds.min)}" max="${num(bounds.max)}" step="${step}" value="${num(defMaking)}" aria-label="${sliderLabel}" /></label>`
     : "";
   const vatRow = vat != null && vat > 0
     ? `<label><input id="mk-vat" type="checkbox" checked /> ${t(lang, "tax_vat")} ${fmt(lang, vat, 1)}%</label>`
@@ -570,7 +622,7 @@ export function renderMakingCalc(c: Ctx) {
     : "";
   let note = t(lang, "est_note");
   if (gp?.range) note += ` ${t(lang, "gp_range", { term, range: gpRangeLabel(c) })}`;
-  if (gp && board) note += ` ${t(lang, "costs_source", { src: gp.src })}`;
+  if (gp && board) note += ` ${t(lang, "costs_source", { src: sourceDbName(lang) })}`;
   return `<section class="card" id="makingcalc" data-mk="${payload}"><h2>${t(lang, "lg_calc_title", { term })}</h2>
 <div class="conv"><label for="mk-k">${t(lang, "calc_karat")}<select id="mk-k">${karats.map((k) => `<option value="${k}"${k === defK ? " selected" : ""}>${k}K</option>`).join("")}</select></label>
 <label for="mk-w">${t(lang, "calc_weight")} (${t(lang, "u_gram")})<input id="mk-w" type="number" inputmode="decimal" value="10" min="0" step="any" /></label>
@@ -633,7 +685,7 @@ export function renderMetalBoard(c: Ctx) {
   if (!Number.isFinite(board)) return "";
   const diff = board - spot, pctv = spot ? (diff / spot) * 100 : 0;
   const unitLbl = unitLabel(lang, unit);
-  const note = `${t(lang, "mb_note", { unit: unitLbl })} ${t(lang, "costs_asof", { date: mb.date ?? gp.date })} · ${t(lang, "costs_source", { src: gp.src })}`;
+  const note = `${t(lang, "mb_note", { unit: unitLbl })} ${t(lang, "costs_asof", { date: mb.date ?? gp.date })}${ageLabel(lang, mb.date ?? gp.date, c.data.updated) ? ` (${ageLabel(lang, mb.date ?? gp.date, c.data.updated)})` : ""} · ${t(lang, "costs_source", { src: sourceDbName(lang) })}`;
   return `<section class="card"><h2>${t(lang, "mb_title", { metal: assetName(lang, asset), country: countryName(lang, country.code) })}</h2><div class="tbl"><table class="ptbl"><thead><tr><th scope="col">${t(lang, "purity")} ${mb.purity}</th><th scope="col" class="n">${t(lang, "gp_board")} · ${country.cur}</th><th scope="col" class="n">${t(lang, "global_price")} · ${country.cur}</th><th scope="col" class="n">${t(lang, "gp_diff")} · ${country.cur}</th></tr></thead><tbody><tr><th scope="row">${unitLbl}</th><td class="n">${fmt(lang, board)}</td><td class="n">${fmt(lang, spot)}</td><td class="n">${diff >= 0 ? "+" : "−"}${fmt(lang, Math.abs(diff))} (${diff >= 0 ? "+" : "−"}${fmt(lang, Math.abs(pctv), 1)}%)</td></tr></tbody></table></div><div class="k small">${note}</div></section>`;
 }
 
@@ -646,7 +698,7 @@ export function renderDisclosure(c: Ctx) {
   if (!d) return "";
   const body = lang === "ar" && d.bodyAr ? d.bodyAr : d.body;
   const figs = d.figures?.length ? `<div class="tbl"><table><tbody>${d.figures.map((f) => `<tr><th scope="row">${f.label}</th><td class="n">${fmt(lang, f.value)} ${f.cur}</td></tr>`).join("")}</tbody></table></div>` : "";
-  return `<section class="card"><h2>${t(lang, "disc_h", { country: countryName(lang, country.code) })}</h2><p>${body}</p>${figs}<div class="k small">${t(lang, "costs_asof", { date: d.date })} · ${t(lang, "costs_source", { src: d.src })}</div></section>`;
+  return `<section class="card"><h2>${t(lang, "disc_h", { country: countryName(lang, country.code) })}</h2><p>${body}</p>${figs}<div class="k small">${t(lang, "costs_asof", { date: d.date })} · ${t(lang, "costs_source", { src: sourceDbName(lang) })}</div></section>`;
 }
 
 /** Administered-price notice (data/admin-notices/<slug>-<CC>.json): the
@@ -661,7 +713,7 @@ export function renderAdminNotice(c: Ctx) {
   const label = lang === "ar" && n.labelAr ? n.labelAr : n.label;
   const unit = n.unit.startsWith("bag") ? unitLabel(lang, n.unit) : n.unit === "litre" ? t(lang, "per_litre") : n.unit.startsWith("bushel") ? unitLabel(lang, "bushel") : unitLabel(lang, n.unit);
   const price = n.valueMax != null && n.valueMax !== n.value ? `${fmt(lang, n.value)}–${fmt(lang, n.valueMax)}` : fmt(lang, n.value);
-  const line = t(lang, "an_line", { label, price, cur: n.cur, unit, season: n.season, src: n.src, date: n.date });
+  const line = t(lang, "an_line", { label, price, cur: n.cur, unit, season: n.season, src: sourceDbName(lang), date: n.date });
   // per-tonne equivalent in the page currency, exact kg conversion only
   let equiv = "";
   if (n.kgPerUnit) {
@@ -733,23 +785,39 @@ export function renderCurrencies(c: Ctx) {
     return `<tr><th scope="row">${currencyName(lang, cur)} <span class="k">${cur}</span></th><td class="n">${fmt(lang, a)}</td>${second ? `<td class="n">${fmt(lang, b)}</td>` : ""}</tr>`;
   }).join("");
   const h1 = asset.kind === "precious" ? t(lang, "col_ounce") : `${t(lang, "price")} · ${t(lang, "per", { u: unitLabel(lang, defaultUnit(asset)) })}`;
-  return `<div class="tbl"><table><thead><tr><th scope="col"><span class="sr-only">${t(lang, "nav_rates")}</span></th><th scope="col" class="n">${h1}</th>${second ? `<th scope="col" class="n">${t(lang, "col_gram")}</th>` : ""}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  return `<div class="tbl"><table><thead><tr><th scope="col"></th><th scope="col" class="n">${h1}</th>${second ? `<th scope="col" class="n">${t(lang, "col_gram")}</th>` : ""}</tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
-function marketRows(c: Ctx, list: Asset[]) {
+function marketCols(c: Ctx, list: Asset[]) {
+  const { data } = c;
+  return {
+    change: list.some((a) => data.items[a.sym]?.changePct != null),
+    spark: list.some((a) => (data.items[a.sym]?.spark?.length ?? 0) >= 2),
+  };
+}
+function marketRows(c: Ctx, list: Asset[], cols = marketCols(c, list)) {
   const { lang, country, data } = c;
   return list.map((a) => {
     const it = data.items[a.sym];
     const up = (it?.changePct ?? 0) >= 0;
     const href = assetHref(lang, country, a, pricedCore(data), c.gasTier);
-    return `<tr><th scope="row">${href ? `<a class="as" href="${href}">${iconHtml(a)}${assetName(lang, a)}</a>` : `<span class="as">${iconHtml(a)}${assetName(lang, a)}</span>`}</th><td class="n">${fmt(lang, local(c, a, defaultUnit(a)))} <small class="tu">${unitLabel(lang, defaultUnit(a))}</small></td><td class="n ${cls(it?.changePct)}">${pct(lang, it?.changePct)}</td><td class="n">${spark(it?.spark ?? [], up)}</td></tr>`;
+    const delayed = isDelayedItem(it, data);
+    const day = isoDay(stampMsOf(it, data));
+    const badge = delayed ? ` <small class="tu">${t(lang, "delayed")}${day ? ` · ${day}` : ""}</small>` : "";
+    // A stale/no-change row shows unavailable-with-date, not 0.00%.
+    const changeCell = !cols.change ? "" : delayed && (it?.changePct == null || it.changePct === 0)
+      ? `<td class="n">—${badge}</td>`
+      : `<td class="n ${cls(it?.changePct)}">${pct(lang, it?.changePct)}${badge}</td>`;
+    return `<tr><th scope="row">${href ? `<a class="as" href="${href}">${iconHtml(a)}${assetName(lang, a)}</a>` : `<span class="as">${iconHtml(a)}${assetName(lang, a)}</span>`}</th><td class="n">${fmt(lang, local(c, a, defaultUnit(a)))} <small class="tu">${unitLabel(lang, defaultUnit(a))}</small></td>${changeCell}${cols.spark ? `<td class="n">${spark(it?.spark ?? [], up)}</td>` : ""}</tr>`;
   }).join("");
 }
 /** compact table of the most important assets (sidebar on asset pages) */
 export function renderMarkets(c: Ctx) {
   const { lang, country, data } = c;
   const list = ASSETS.filter((a) => !a.tail && hasPrice(data, a)).slice(0, 12);
-  return `<div class="tbl"><table class="mk"><thead><tr><th scope="col"><span class="sr-only">${t(lang, "dv_assets_col")}</span></th><th scope="col" class="n">${country.cur}</th><th scope="col" class="n">${t(lang, "col_24h")}</th><th scope="col" class="n">${t(lang, "col_7d")}</th></tr></thead><tbody>${marketRows(c, list)}</tbody></table></div>`;
+  if (!list.length) return "";
+  const cols = marketCols(c, list);
+  return `<div class="tbl"><table class="mk"><thead><tr><th scope="col"></th><th scope="col" class="n">${country.cur}</th>${cols.change ? `<th scope="col" class="n">${t(lang, "col_24h")}</th>` : ""}${cols.spark ? `<th scope="col" class="n">${t(lang, "col_7d")}</th>` : ""}</tr></thead><tbody>${marketRows(c, list, cols)}</tbody></table></div>`;
 }
 /** full markets page: one table per category */
 export function renderMarketsAll(c: Ctx, tailOnly = false) {
@@ -757,21 +825,30 @@ export function renderMarketsAll(c: Ctx, tailOnly = false) {
   const groups: [string, Asset[]][] = [...KINDS.map((k): [string, Asset[]] => [k, ASSETS.filter((a) => a.kind === k && a.tail === tailOnly && hasPrice(data, a))]), ...(tailOnly ? [] : [["construction", ASSETS.filter((a) => CONSTRUCTION.includes(a.slug) && hasPrice(data, a))] as [string, Asset[]]])];
   return groups.map(([k, list]) => {
     if (!list.length) return "";
-    return `<section class="card"><h2>${t(lang, "cat_" + k)}</h2><div class="tbl"><table class="mk"><caption class="sr-only">${t(lang, "cat_" + k)}</caption><thead><tr><th scope="col"><span class="sr-only">${t(lang, "dv_assets_col")}</span></th><th scope="col" class="n">${list[0].kind === "forex" ? t(lang, "u_rate") : hasFx(list[0]) ? country.cur : t(lang, "u_point")}</th><th scope="col" class="n">${t(lang, "col_24h")}</th><th scope="col" class="n">${t(lang, "col_7d")}</th></tr></thead><tbody>${marketRows(c, list)}</tbody></table></div></section>`;
+    const cols = marketCols(c, list);
+    return `<section class="card"><h2>${t(lang, "cat_" + k)}</h2><div class="tbl"><table class="mk"><thead><tr><th scope="col"></th><th scope="col" class="n">${list[0].kind === "forex" ? t(lang, "u_rate") : hasFx(list[0]) ? country.cur : t(lang, "u_point")}</th>${cols.change ? `<th scope="col" class="n">${t(lang, "col_24h")}</th>` : ""}${cols.spark ? `<th scope="col" class="n">${t(lang, "col_7d")}</th>` : ""}</tr></thead><tbody>${marketRows(c, list, cols)}</tbody></table></div></section>`;
   }).join("");
 }
 
 export function renderTicker(c: Ctx) {
   const { lang, country, data } = c;
   const keys = ["GOLD", "SILVER", "PLATINUM", "COPPER", "BRENT", "BTC", "ETH", "SP500"];
+  // Value and unit label MUST come from the same unit (audit 2026-12-17,
+  // lane C #1): the live site showed the per-ounce figure labelled
+  // USD/gram. Both sides now derive from defaultUnit(a) — GOLD/SILVER/
+  // PLATINUM gram (f=1/31.1035), COPPER ton, BRENT barrel, BTC/ETH coin,
+  // SP500 point — and data-unit stamps the pairing for verification.
+  // This renderer is shared build+live (live.ts paint re-renders it), so
+  // the two can never diverge again; the fix is awaiting publish.
   const build = (dup: boolean) => ASSETS.filter((a) => keys.includes(a.sym) && hasPrice(data, a)).map((a) => {
     const it = data.items[a.sym];
     const href = assetHref(lang, country, a, pricedCore(data), c.gasTier);
-    const inner = `${assetName(lang, a)} <b class="n">${fmt(lang, it?.price)}</b> <small class="tu">${a.kind === "index" ? t(lang, "u_point") : `USD/${unitLabel(lang, defaultUnit(a))}`}</small> <span class="n ${cls(it?.changePct)}">${pct(lang, it?.changePct)}</span>`;
+    const du = defaultUnit(a);
+    const inner = `${assetName(lang, a)} <b class="n">${fmt(lang, it?.price != null ? perUnit(a, it.price, du) : null)}</b> <small class="tu">${a.kind === "index" ? t(lang, "u_point") : `USD/${unitLabel(lang, du)}`}</small> <span class="n ${cls(it?.changePct)}">${it?.changePct != null && !(isDelayedItem(it, data) && it.changePct === 0) ? pct(lang, it.changePct) : t(lang, "delayed")}</span>`;
     // The marquee loop duplicate is aria-hidden, so its links must also
     // leave the tab order — focusable content inside aria-hidden is an
     // a11y defect (check-a11y now gates it).
-    return href ? `<a class="tk-i" href="${href}"${dup ? ` tabindex="-1"` : ""}>${inner}</a>` : `<span class="tk-i">${inner}</span>`;
+    return href ? `<a class="tk-i" data-unit="${du}" href="${href}"${dup ? ` tabindex="-1"` : ""}>${inner}</a>` : `<span class="tk-i" data-unit="${du}">${inner}</span>`;
   }).join("");
   return `<div class="tk-in">${build(false)}</div><div class="tk-in" aria-hidden="true">${build(true)}</div>`;
 }
@@ -784,7 +861,7 @@ const homeTile = (c: Ctx, x: Asset, rest: boolean) => {
   // Precious tiles price in the country's default unit, agreeing with the
   // asset page the tile links to; every other kind keeps its catalog unit.
   const du = x.kind === "precious" ? defaultUnitFor(country.code, x) : defaultUnit(x);
-  return `<a class="tile htile${rest ? " hx" : ""}"${rest ? " hidden" : ""} href="${assetHref(lang, country, x, pricedCore(data), c.gasTier) ?? url(lang, country.code)}">${iconHtml(x)}<span class="tn">${assetName(lang, x)}</span><b class="n tp">${fmt(lang, local(c, x, du))}${x.kind === "precious" || x.kind === "crypto" ? "" : ` <small class="tu">${unitLabel(lang, du)}</small>`}</b><span class="n tc ${cls(it?.changePct)}">${pct(lang, it?.changePct)}</span></a>`;
+  return `<a class="tile htile${rest ? " hx" : ""}"${rest ? " hidden" : ""} href="${assetHref(lang, country, x, pricedCore(data), c.gasTier) ?? url(lang, country.code)}">${iconHtml(x)}<span class="tn">${assetName(lang, x)}</span><b class="n tp">${fmt(lang, local(c, x, du))}${x.kind === "precious" || x.kind === "crypto" ? "" : ` <small class="tu">${unitLabel(lang, du)}</small>`}</b><span class="n tc ${cls(it?.changePct)}">${it?.changePct != null && !(isDelayedItem(it, data) && it.changePct === 0) ? pct(lang, it.changePct) : t(lang, "delayed")}</span></a>`;
 };
 
 /** homepage discovery: one tile section per asset kind, first 8 rendered by the
@@ -798,9 +875,8 @@ const homeTile = (c: Ctx, x: Asset, rest: boolean) => {
  * and the five biggest movers by |24h change| — computed from the same
  * overview data as everything else on the page. Server-rendered for the
  * first paint; live.ts re-renders it on every poll. The brief closes with
- * the plain "Updated" label: the snapshot clock time that used to ride
- * here was removed under the owner's no-update-times rule (Phase C-3),
- * the same rule the hero chip and byline already follow. */
+ * the absolute update stamp (owner decision, lane C #3), the same rule
+ * the hero chip and byline follow. */
 export function renderBrief(c: Ctx) {
   const { lang, country, data } = c;
   const gold = GOLD;
@@ -813,12 +889,14 @@ export function renderBrief(c: Ctx) {
   const row = (a: Asset) => {
     const it = data.items[a.sym]!;
     const lbl = curLabel(c, a);
-    return `<div class="row"><span>${assetName(lang, a)}</span><span class="n">${fmt(lang, local(c, a, defaultUnit(a)))}${lbl ? " " + lbl : ""}</span><span class="n ${cls(it.changePct)}">${arrow(it.changePct)}${pct(lang, it.changePct)}</span></div>`;
+    return `<div class="row"><span>${assetName(lang, a)}</span><span class="n">${fmt(lang, local(c, a, defaultUnit(a)))}${lbl ? " " + lbl : ""} / ${unitLabel(lang, defaultUnit(a))}</span><span class="n ${cls(it.changePct)}">${it.changePct != null ? `${arrow(it.changePct)}${pct(lang, it.changePct)}` : t(lang, "delayed")}</span></div>`;
   };
   return `<h2>${t(lang, "nw_brief_h")}</h2>`
-    + (goldPrice != null ? `<div class="row"><span>${assetName(lang, gold)}</span><span class="n">${fmt(lang, goldPrice)} ${country.cur}</span><span class="n ${cls(gi?.changePct)}">${arrow(gi?.changePct)}${pct(lang, gi?.changePct)}</span></div>` : "")
+    + (goldPrice != null ? `<div class="row"><span>${assetName(lang, gold)}</span><span class="n">${fmt(lang, goldPrice)} ${country.cur} / ${unitLabel(lang, "ounce")}</span><span class="n ${cls(gi?.changePct)}">${gi?.changePct != null ? `${arrow(gi.changePct)}${pct(lang, gi.changePct)}` : t(lang, "delayed")}</span></div>` : "")
     + (movers.length ? `<h3>${t(lang, "brief_movers")}</h3>` + movers.map(row).join("") : "")
-    + (data.updated ? `<div class="k small">${t(lang, "updated_label")}</div>` : "")
+    // Absolute stamp, never the bare label (lane C #3): "Updated" with no
+    // time reads as "now" on baked HTML and after an unchanged poll.
+    + (data.updated ? `<div class="k small">${t(lang, "updated", { t: absStamp(data.updated) })}</div>` : "")
     + `<div class="vslot" hidden></div>`;
 }
 
@@ -860,10 +938,13 @@ export function renderHomeCatRest(c: Ctx, kind: string) {
 
 /** every currency the backend holds rates for (~160): the familiar
     TOP_CURRENCIES first in their established order, the rest alphabetical.
-    The backend has always served the full list — only the display was capped. */
+    The backend has always served the full list — only the display was capped.
+    Defunct codes the feed still carries (HRK/SLL/ZWL, replaced by
+    EUR/SLE/ZWG) are dropped here so no display surface quotes them as
+    live dealing currencies (audit 2026-12-17). */
 export const allCurrencies = (data: Data) => {
-  const top = TOP_CURRENCIES.filter((x) => data.rates[x]);
-  const rest = Object.keys(data.rates).filter((x) => !TOP_CURRENCIES.includes(x)).sort();
+  const top = TOP_CURRENCIES.filter((x) => data.rates[x] && !DEFUNCT_CURRENCIES.has(x));
+  const rest = Object.keys(data.rates).filter((x) => !TOP_CURRENCIES.includes(x) && !DEFUNCT_CURRENCIES.has(x)).sort();
   return [...top, ...rest];
 };
 
@@ -876,7 +957,7 @@ export function renderRates(c: Ctx) {
   const lr = data.rates[country.cur];
   const local1 = typeof lr === "number" && Number.isFinite(lr) && lr > 0 ? lr : null;
   const rows = allCurrencies(data).filter((x) => x !== country.cur).map((cur) => { const r = data.rates[cur]; const ok = local1 != null && typeof r === "number" && Number.isFinite(r) && r > 0; return `<tr><th scope="row">${currencyName(lang, cur)} <span class="k">${cur}</span></th><td class="n">1 ${cur} = ${fmt(lang, ok ? local1! / r : null)} ${country.cur}</td><td class="n">1 ${country.cur} = ${fmt(lang, ok ? r / local1! : null)} ${cur}</td></tr>`; }).join("");
-  return `<div class="tbl"><table><thead><tr><th scope="col"><span class="sr-only">${t(lang, "nav_rates")}</span></th><th scope="col" class="n">${cur(country)}</th><th scope="col"><span class="sr-only">${t(lang, "nav_rates")}</span></th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  return `<div class="tbl"><table><thead><tr><th scope="col"></th><th scope="col" class="n">${cur(country)}</th><th scope="col"></th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 const cur = (c: Country) => c.cur;
 
@@ -888,12 +969,16 @@ export function renderStats(c: Ctx) {
   if (!it?.perf && it?.hi52 == null) return "";
   const conv = (x: number | null | undefined) => (x == null ? null : hasFx(asset) ? (asset.nativeCur ? (data.rates[asset.nativeCur] ? (x / data.rates[asset.nativeCur]) * rateOf(c) : null) : perUnit(asset, x, c.unit) * rateOf(c)) : x);
   const p = it.perf;
-  const rows = p ? ([["p_7d", p.d7], ["p_30d", p.d30], ["p_90d", p.d90], ["p_ytd", p.ytd], ["p_1y", p.y1], ["p_5y", p.y5]] as const).filter(([, v]) => v != null).map(([k, v]) => `<div class="row"><span>${t(lang, k)}</span><b class="n ${cls(v)}">${pct(lang, v)}</b></div>`).join("") : "";
+  const perfVals = p ? [p.d7, p.d30, p.d90, p.ytd, p.y1, p.y5].filter((v) => v != null) : [];
+  const perfNoData = perfVals.length > 0 && perfVals.every((v) => v === 0) && (it.changePct == null || isDelayedItem(it, data));
+  const rows = p && !perfNoData ? ([["p_7d", p.d7], ["p_30d", p.d30], ["p_90d", p.d90], ["p_ytd", p.ytd], ["p_1y", p.y1], ["p_5y", p.y5]] as const).filter(([, v]) => v != null).map(([k, v]) => `<div class="row"><span>${t(lang, k)}</span><b class="n ${cls(v)}">${pct(lang, v)}</b></div>`).join("")
+    : perfNoData ? `<div class="row"><span>${t(lang, "delayed")}${isoDay(stampMsOf(it, data)) ? ` · ${isoDay(stampMsOf(it, data))}` : ""}</span><b class="n">—</b></div>` : "";
   const price = local(c, asset, c.unit), lo = conv(it.lo52), hi = conv(it.hi52);
   const qual = hasFx(asset) ? ` · ${country.cur} ${t(lang, "per", { u: unitLabel(lang, c.unit) })}` : ` · ${t(lang, "u_point")}`;
   const range = price != null && lo != null && hi != null ? `<div class="k" style="margin-top:12px">${t(lang, "range52")}${qual}</div>${rangeBar(price, lo, hi)}<div class="row"><span class="n">${fmt(lang, lo)}</span><span class="n">${fmt(lang, hi)}</span></div>` : "";
   const ext = it.ath != null && it.atl != null && conv(it.ath) != null ? `<div class="row"><span>${t(lang, "ath")}${qual}${it.athDay ? ` · ${escHtml(it.athDay)}` : ""}</span><b class="n">${fmt(lang, conv(it.ath))}</b></div><div class="row"><span>${t(lang, "atl")}${qual}${it.atlDay ? ` · ${escHtml(it.atlDay)}` : ""}</span><b class="n">${fmt(lang, conv(it.atl))}</b></div>` : "";
   const since = it.since ? `<div class="k small">${t(lang, "since", { d: escHtml(it.since) })} ${t(lang, "history_note")}</div>` : "";
+  if (!rows && !range && !ext) return "";
   return `<h2>${t(lang, "perf_title")}</h2>${rows}${range}${ext}${since}`;
 }
 

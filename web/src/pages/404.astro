@@ -28,10 +28,54 @@ const rescue = JSON.stringify({
   cmpSlugs: COMPARISONS.map((c) => `radar-price-vs-${c.slug}`),
 });
 ---
-<!doctype html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>404 – {SITE_NAME}</title><meta name="description" content="Page not found on Radar Price. Go to the live gold, silver, metal, crypto and currency prices in your country and language." /><meta name="robots" content="noindex" /><meta name="theme-color" content="#141d33" /><meta name="color-scheme" content="light" /><link rel="icon" href="/favicon.svg" type="image/svg+xml" /></head>
-<body style="font-family:system-ui;padding:2rem;max-width:40rem;margin:auto">
-<main id="main"><h1 id="h">Page not found</h1>
-<p><a id="home" href="/">Go to the live prices</a></p></main>
+<!doctype html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>404 – {SITE_NAME}</title><meta name="description" content="Page not found. Go to the live gold, silver, metal, crypto and currency prices on Radar Price." /><meta name="robots" content="noindex" /><meta name="theme-color" content="#141d33" /><meta name="color-scheme" content="light dark" /><link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="icon" href="/favicon.ico" sizes="any" /><link rel="manifest" href="/manifest.webmanifest" />
+<style>
+  :root{--bg:#faf8f2;--card:#fff;--fg:#1c1a14;--mut:#565040;--line:#e9e2d2;--hd:#141d33;--onhd:#f3e9cf;--acc:#7d621b;--gold:#c9a227}
+  @media (prefers-color-scheme:dark){:root{--bg:#0c1120;--card:#151c30;--fg:#f0ead8;--mut:#c2bba6;--line:#26304a;--hd:#080d1a;--acc:#e9c766}}
+  *{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;background:var(--bg);color:var(--fg)}
+  .skip{position:absolute;inset-inline-start:8px;top:-60px;z-index:20;background:var(--hd);color:#fff;padding:12px 18px;border-radius:0 0 10px 10px;font-size:15px;transition:top .15s}
+  .skip:focus{top:0}
+  .hd{background:var(--hd);color:var(--onhd);border-bottom:3px solid var(--gold)}
+  .hd-in{max-width:72rem;margin:auto;padding:0 16px;min-height:64px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+  .lg{color:var(--onhd);text-decoration:none;font-weight:700;font-size:20px;display:flex;align-items:center;gap:8px;min-height:44px}
+  .nav{display:flex;gap:4px;flex-wrap:wrap}
+  .nav a{color:var(--onhd);text-decoration:none;padding:10px 12px;border-radius:10px;font-size:15px}
+  .nav a:hover{background:rgba(243,233,207,.14)}
+  a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  main{max-width:44rem;margin:3rem auto;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:2rem;box-shadow:0 6px 24px rgba(20,29,51,.08)}
+  .code{font-size:15px;font-weight:700;letter-spacing:.12em;color:var(--acc);margin:0}
+  h1{margin:.25rem 0 .5rem;font-size:2rem;line-height:1.25}
+  .sub{color:var(--mut);margin:0 0 1.5rem}
+  .cta{display:inline-block;background:var(--hd);color:var(--onhd);text-decoration:none;font-weight:700;padding:12px 22px;border-radius:12px;min-height:44px}
+  .links{list-style:none;margin:1.5rem 0 0;padding:1.25rem 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px}
+  .links a{display:inline-block;color:var(--fg);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:9px 16px;min-height:44px}
+  .links a:hover{border-color:var(--gold)}
+</style></head>
+<body>
+<a class="skip" id="skip404" href="#main" lang="en" dir="ltr" data-i18n="skip">Skip to content</a>
+<header class="hd"><div class="hd-in">
+  <a class="lg" id="brand404" href="/en/"><img src="/logo.svg" width="30" height="30" alt="" decoding="async" /><span data-i18n="brand">Radar Price</span></a>
+  <nav class="nav" id="nav404" aria-label="Main navigation">
+    <a href="/en/us/gold/" data-gold data-i18n="gold">Gold prices</a>
+    <a href="/en/currencies/" data-path="currencies/" data-i18n="cur">Currencies</a>
+    <a href="/en/crypto/" data-path="crypto/" data-i18n="crypto">Crypto</a>
+    <a href="/en/news/" data-path="news/" data-i18n="news">News &amp; brief</a>
+  </nav>
+</div></header>
+<main id="main"><div class="card">
+  <p class="code" aria-hidden="true">404</p>
+  <h1 id="h" data-i18n="h">Page not found</h1>
+  <p class="sub" data-i18n="sub">This page may have moved, or is not published in this language and country. Try one of these links:</p>
+  <p><a class="cta" id="home" href="/" data-i18n="home">Go to the live prices</a></p>
+  <ul class="links">
+    <li><a href="/en/us/gold/" data-gold data-i18n="gold">Gold prices</a></li>
+    <li><a href="/en/currencies/" data-path="currencies/" data-i18n="cur">Currencies</a></li>
+    <li><a href="/en/crypto/" data-path="crypto/" data-i18n="crypto">Crypto</a></li>
+    <li><a href="/en/p/" data-path="p/" data-i18n="all">All prices</a></li>
+    <li><a href="/en/news/" data-path="news/" data-i18n="news">News &amp; brief</a></li>
+  </ul>
+</div></main>
 <script define:vars={{ rescue }}>
   const R = JSON.parse(rescue);
   // 0545: seg comes from the requested URL, and plain-object maps answer
@@ -45,9 +89,47 @@ const rescue = JSON.stringify({
   const ar = ["ar", "bal", "ckb", "fa", "ps", "sd", "ur"].includes(lang); // 0130: same Arabic-script set as Base.astro (ckb/ps/sd/bal were LTR)
   document.documentElement.lang = lang;
   if (ar) document.documentElement.dir = "rtl";
-  if (lang === "ar") { document.getElementById("h").textContent = "الصفحة غير موجودة"; document.getElementById("home").textContent = "الذهاب إلى الأسعار المباشرة"; }
-  else if (lang !== "en") { for (const id of ["h", "home"]) { const el = document.getElementById(id); el.lang = "en"; el.dir = "ltr"; } } // 0130: untranslated English text must not be pronounced as the page language
   document.getElementById("home").href = R.hostOf[lang] === R.currentHost ? "/" + lang + "/" : R.hosts[R.hostOf[lang]] + "/" + lang + "/";
+  // Branded shell (audit 2026-12-17): header/nav/useful links in ar/en
+  // (English fallback, explicitly lang-tagged, for every other language).
+  // Links are rewritten to the requested language on ITS canonical host,
+  // so a world-language 404 on the apex (or vice versa) never links to a
+  // same-host path that build does not publish. There is no site-wide
+  // search route/pattern to reuse (only the header country filter in
+  // Base.astro), so no search box is invented here.
+  const T404 = lang === "ar" ? {
+    skip: "تخطَّ إلى المحتوى", brand: "رادار الأسعار", nav: "التنقل الرئيسي",
+    h: "الصفحة غير موجودة", sub: "ربما نُقلت هذه الصفحة أو لم تُنشر بهذه اللغة والدولة. جرّب أحد الروابط التالية:",
+    home: "الذهاب إلى الأسعار المباشرة", gold: "أسعار الذهب", cur: "العملات",
+    crypto: "العملات الرقمية", news: "الأخبار والموجز", all: "كل الأسعار",
+  } : {
+    skip: "Skip to content", brand: "Radar Price", nav: "Main navigation",
+    h: "Page not found", sub: "This page may have moved, or is not published in this language and country. Try one of these links:",
+    home: "Go to the live prices", gold: "Gold prices", cur: "Currencies",
+    crypto: "Crypto", news: "News & brief", all: "All prices",
+  };
+  for (const el of document.querySelectorAll("[data-i18n]")) {
+    el.textContent = T404[el.dataset.i18n];
+    if (lang !== "ar" && lang !== "en") { el.lang = "en"; el.dir = "ltr"; }
+  }
+  document.getElementById("nav404").setAttribute("aria-label", T404.nav);
+  document.getElementById("skip404").lang = lang === "ar" ? "ar" : "en";
+  document.getElementById("skip404").dir = lang === "ar" ? "rtl" : "ltr";
+  const hostBase = R.hostOf[lang] === R.currentHost ? "" : R.hosts[R.hostOf[lang]];
+  document.getElementById("brand404").href = hostBase + "/" + lang + "/";
+  for (const el of document.querySelectorAll("[data-path]"))
+    el.href = hostBase + "/" + lang + "/" + el.dataset.path;
+  // Gold needs a country: the requested one when this language publishes
+  // it, else the ar/en home market, else the language's gold forecast
+  // hub (published in every language) — never a guessed country cell.
+  const reqCc = seg[1];
+  const goldHref =
+    own(R.countryLangs, reqCc) && R.countryLangs[reqCc].includes(lang)
+      ? hostBase + "/" + lang + "/" + reqCc + "/gold/"
+      : lang === "ar" ? hostBase + "/ar/eg/gold/"
+      : lang === "en" ? hostBase + "/en/us/gold/"
+      : hostBase + "/" + lang + "/forecast/gold/";
+  for (const el of document.querySelectorAll("[data-gold]")) el.href = goldHref;
 
   // Nearest published equivalent for an unpublished matrix cell, or null.
   function nearest() {

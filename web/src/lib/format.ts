@@ -1,6 +1,15 @@
 import { bcpOf, type Lang } from "../data/languages";
 const loc = (l: Lang) => `${bcpOf(l)}-u-nu-latn`; // keep Latin digits in every language (common on price sites)
-export function digitsFor(v: number) { return v >= 100000 ? 0 : v >= 1 ? 2 : 4; }
+// Adaptive precision (audit 2026-12-17, sample defects): a fixed 4 decimals
+// below 1 rendered tiny-but-real rates as "0.0000" (1 IRR ≈ 0.0000238 USD),
+// which reads as zero. Below 0.0001 keep ~4 significant digits instead,
+// capped at 10 decimals so dust values stay readable.
+export function digitsFor(v: number) {
+  if (v >= 100000) return 0;
+  if (v >= 1) return 2;
+  if (v >= 0.0001 || v === 0) return 4;
+  return Math.min(10, Math.ceil(-Math.log10(v)) + 3);
+}
 const nfCache = new Map<string, Intl.NumberFormat>(); // 0147: fmt/pct run per table cell on every built page; construction is the expensive part
 const nf = (lang: Lang, d: number) => {
   const k = `${lang}|${d}`;
@@ -32,4 +41,42 @@ const displayName = (lang: Lang, type: "region" | "currency", code: string) => {
   } catch { return code; }
 };
 export const countryName = (lang: Lang, code: string) => displayName(lang, "region", code);
-export const currencyName = (lang: Lang, cur: string) => displayName(lang, "currency", cur);
+// Currencies Intl.DisplayNames does not know (audit 2026-12-17): the feed
+// carries non-ISO codes (Faroese króna, Crown-dependency pounds, Kiribati /
+// Tuvaluan dollars at par with AUD) that rendered as the bare code in every
+// language, and a few ISO codes some locales lack (CLF/XDR/ZWL in ka).
+// Full names below; ka/ar localized, other languages get the English full
+// name rather than a naked code. JOD in ka is overridden because CLDR's
+// Georgian name says "Jordanian dollar" — it is a dinar.
+const CUR_NAME_EN: Record<string, string> = {
+  FOK: "Faroese króna", GGP: "Guernsey pound", IMP: "Manx pound",
+  JEP: "Jersey pound", KID: "Kiribati dollar", TVD: "Tuvaluan dollar",
+  CLF: "Chilean unit of account (UF)", XDR: "Special Drawing Rights",
+  ZWL: "Zimbabwean dollar (2009–2024)",
+};
+const CUR_NAME_LOCAL: Record<string, Record<string, string>> = {
+  ka: {
+    FOK: "ფარერის კრონა", GGP: "გერნზის გირვანქა", IMP: "მენის გირვანქა",
+    JEP: "ჯერსის გირვანქა", KID: "კირიბატის დოლარი", TVD: "ტუვალუს დოლარი",
+    CLF: "ჩილეს საანგარიშო ერთეული (UF)", XDR: "სპეციალური სასესხო უფლებები",
+    ZWL: "ზიმბაბვეს დოლარი (2009–2024)", JOD: "იორდანიული დინარი",
+  },
+  ar: {
+    FOK: "كرونة فاروية", GGP: "جنيه غيرنزي", IMP: "جنيه مانكس",
+    JEP: "جنيه جيرزي", KID: "دولار كيريباتي", TVD: "دولار توفالو",
+    CLF: "وحدة الحساب التشيلية (UF)",
+  },
+};
+export const currencyName = (lang: Lang, cur: string) => {
+  const local = CUR_NAME_LOCAL[lang]?.[cur];
+  if (local) return local;
+  const name = displayName(lang, "currency", cur);
+  return name === cur ? (CUR_NAME_EN[cur] ?? name) : name;
+};
+// Defunct currencies the feed still carries (audit 2026-12-17): HRK was
+// replaced by the euro in Croatia (2023), SLL by SLE in Sierra Leone
+// (2022), ZWL by ZWG in Zimbabwe (2024). They are not dealing currencies
+// any more, so display surfaces (rates table, converter, currencies index)
+// drop them instead of quoting them as live. The feed data itself is left
+// untouched; allCurrencies() in render.ts applies this filter.
+export const DEFUNCT_CURRENCIES: ReadonlySet<string> = new Set(["HRK", "SLL", "ZWL"]);

@@ -3,7 +3,7 @@ import Base from "../../../layouts/Base.astro";
 import AdSlot from "../../../components/AdSlot.astro";
 import "../../../i18n/load";
 import { COUNTRIES } from "../../../data/countries";
-import { ALL_LANGS, LANG_CODES } from "../../../data/languages";
+import { LANG_CODES, ALL_LANGS } from "../../../data/languages";
 import { getData } from "../../../lib/api";
 import { t } from "../../../i18n/ui";
 import { assetName, renderMarketsAll, defaultUnit } from "../../../lib/render";
@@ -33,10 +33,11 @@ if (lang === "en" || pAr) {
     ? `أما قراءة الحركة نفسها فتحتاج صبرًا يناسب هذه الأسواق. أصل قليل التداول قد يقفز بنسبة كبيرة على صفقة واحدة ثم يهدأ أسابيع، فلا تقرأ قفزته كاتجاه ولا هدوءه كاستقرار مضمون. قارن حركته بحركة فئته كلها، وبمداه خلال السنة لا بيومه فقط، واسأل دائمًا عن تاريخ آخر تحديث قبل أي استنتاج. هذه الصفحة وصفٌ للأسواق وأدوات قراءتها، لا نصيحة شراء أو بيع. المصدر: قاعدة بيانات رادار الأسعار.`
     : `Reading the movement itself takes patience suited to these markets. A thinly traded asset can jump by a large percentage on a single deal and then sit quiet for weeks, so do not read its jump as a trend or its quiet as guaranteed stability. Compare its move with its whole category, and with its range over the year rather than its day alone, and always ask for the last update date before drawing any conclusion. This page describes markets and how to read them; it is not advice to buy or sell. Source: Radar Price database.`);
 }
+const alternates = [...ALL_LANGS.map((l) => ({ hreflang: l.code, href: `/${l.code}/p/` })), { hreflang: "x-default", href: "/en/p/" }];
 const pHead = pAr ? "أسواق الذيل الطويل: كيف تقرأ أصلًا قليل الشهرة؟" : "Long-tail markets: how to read a little-known asset";
 
 ---
-<Base lang={lang} country={country} slug="" path={`/${lang}/p/`} tail={true} tailSlug="" title={t(lang, "tail_list_title")} description={t(lang, "tail_list_desc")} alternates={[...ALL_LANGS.map((l) => ({ hreflang: l.code, href: `/${l.code}/p/` })), { hreflang: "x-default", href: "/en/p/" }]}>
+<Base lang={lang} country={country} slug="" path={`/${lang}/p/`} alternates={alternates} tail={true} tailSlug="" title={t(lang, "tail_list_title")} description={t(lang, "tail_list_desc")}>
   <main class="m" id="main" tabindex="-1"><h1>{t(lang, "tail_list_title")}</h1><div class="stack" set:html={renderMarketsAll(c as any, true)} />
     <AdSlot name="wide" lang={lang} />
     {pParas.length > 0 && (

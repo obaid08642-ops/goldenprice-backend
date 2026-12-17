@@ -12,17 +12,19 @@ const api = (import.meta.env.PUBLIC_API_URL as string) || "https://api.radarpric
 // Capacitor paid-plan removal, fetch timeouts, double-submit guards,
 // checkout-URL validation, printed public API base — never reached
 // English visitors. Parity applied here; content/SEO unchanged.
-// Printed API base for customers: /v1 is proxied through the site
-// domain, so the public base is radarprice.org (form calls keep `api`).
-const pubApi = "https://radarprice.org";
+// Printed API base for customers (audit 2026-12-17, lane 4 #13): the
+// dedicated API domain, where the backend serves /v1/* and /mcp
+// directly. Site-domain proxies keep working but are not the
+// documented base. Form calls keep `api` (same origin).
+const pubApi = "https://api.radarprice.org";
 const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
 const title = "Free price API for gold, metals, crypto, commodities, stocks and currencies";
-const description = "Free and paid JSON API with live and 5-year history prices for gold, silver, industrial metals, oil, crops, 39 cryptocurrencies, stocks, indices and 166 currencies. Request a free key in a minute.";
+const description = `Free and paid JSON API with live and 5-year history prices for gold, silver, industrial metals, oil, crops, ${ASSETS.filter((a) => a.kind === "crypto").length} cryptocurrencies, stocks, indices and 166 currencies. Request a free key in a minute.`;
 const catNames: Record<string, string> = { precious: "Precious metals (gold, silver, platinum, palladium)", industrial: "Industrial metals (copper, nickel, zinc, lithium...)", energy: "Energy (oil, gas, fuels)", agri: "Agriculture (wheat, coffee, sugar...)", crypto: "Cryptocurrencies", stock: "Stocks", index: "Stock indices", forex: "Currency pairs" };
 const counts = Object.fromEntries(KINDS.map((k) => [k, ASSETS.filter((a) => a.kind === k).length]));
 const faq: [string, string][] = [
-  ["Is the price API really free?", "Yes. The Free plan gives up to 5 assets or one category with 200 requests per day. Free keys are approved manually, usually within a day, and we ask you to credit the site."],
-  ["How fresh is the data?", "Futures, stocks and indices refresh about every 15 minutes, major crypto in near real time, and some industrial metals every few hours. No plan offers tick-by-tick data. Every response includes the update time."],
+  ["Is the price API really free?", "Yes. The Free plan gives up to 5 assets or one category with " + PLANS.free.daily.toLocaleString("en") + " credits per day (a single-price call costs 1 credit). Free keys are approved manually, usually within a day, and we ask you to credit the site."],
+  ["How fresh is the data?", "Pages check for the latest price every 30 seconds and BTC/ETH update every 15 seconds; slower series may be delayed at times. No plan offers tick-by-tick data. Every response includes the update time."],
   ["Which assets are covered?", `${ASSETS.length} assets: ${KINDS.map((k) => `${counts[k]} ${k}`).join(", ")}, plus exchange rates for 166 currencies.`],
   ["How do paid plans work?", "Pick a plan and the categories you need, pay by card (worldwide) or crypto, and your key is activated automatically when the payment is confirmed."],
   ["Can I get historical data?", "Yes, daily history for up to about 5 years for most assets through /v1/chart."],
@@ -30,7 +32,11 @@ const faq: [string, string][] = [
 const jsonld = [
   { "@context": "https://schema.org", "@type": "WebAPI", name: `${SITE_NAME} price API`, description, documentation: `${site}/en/developers/`, provider: { "@type": "Organization", name: SITE_NAME }, termsOfService: `${site}/en/terms/` },
   { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
-  ...Object.values(PLANS).map((p: any) => ({ "@context": "https://schema.org", "@type": "Product", name: `${SITE_NAME} API ${p.name}`, description: `${p.daily.toLocaleString("en")} requests per day`, offers: { "@type": "Offer", price: p.price, priceCurrency: "USD", availability: "https://schema.org/InStock" } })),
+  // Same Service + OfferCatalog as the [lang] page (audit 2026-12-17,
+  // lane 4 #16): API plans are digital subscriptions, not merchant
+  // products — Product markup (incl. a $0 free-plan Offer) is what
+  // search snippets rendered as "Price: 0 USD".
+  { "@context": "https://schema.org", "@type": "Service", name: `${SITE_NAME} API`, serviceType: "Price data API subscription", description, url: `${site}/en/developers/`, provider: { "@type": "Organization", name: SITE_NAME }, termsOfService: `${site}/en/terms/`, hasOfferCatalog: { "@type": "OfferCatalog", name: `${SITE_NAME} API plans`, itemListElement: Object.entries(PLANS).map(([key, p]: any) => ({ "@type": "Offer", identifier: `radarprice-api-${key}`, url: `${site}/en/developers/`, itemOffered: { "@type": "Service", name: `${SITE_NAME} API ${p.name}`, description: `${(p.monthly || 0).toLocaleString("en")} credits / month` }, ...(p.price ? { priceSpecification: { "@type": "UnitPriceSpecification", price: p.price, priceCurrency: "USD", unitText: "month" } } : {}) })) } },
 ];
 const boot = JSON.stringify({ api, kinds: KINDS, catNames, assets: ASSETS.map((a) => ({ sym: a.sym, name: a.name, kind: a.kind })) });
 ---
@@ -40,8 +46,8 @@ const boot = JSON.stringify({ api, kinds: KINDS, catNames, assets: ASSETS.map((a
       <p>Use our prices in your app, spreadsheet, bot or website. JSON over HTTPS, 5 years of daily history, 166 currencies. Request a free key below; paid plans raise the limits and unlock every category.</p>
       <p>Base URL: <code>{pubApi}</code> · OpenAPI spec: <a href="/openapi.json"><code>/openapi.json</code></a></p></section>
 
-    <section class="card"><h2>Plans</h2><div class="tbl"><table><thead><tr><th>Plan</th><th>Price</th><th>Requests / day</th><th>Per minute</th><th>Assets</th><th>Max data age</th></tr></thead><tbody>
-      {Object.entries(PLANS).map(([k, p]: [string, any]) => <tr><td><b>{p.name}</b></td><td class="n">{p.price ? `$${p.price}/mo` : "Free"}</td><td class="n">{p.daily.toLocaleString("en")}</td><td class="n">{p.perMin}</td><td>{k === "free" ? "1 category or 5 assets" : k === "starter" ? "1 category or 25 assets" : "All categories"}</td><td class="n">{p.freshnessSec}s</td></tr>)}
+    <section class="card"><h2>Plans</h2><div class="tbl"><table><thead><tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col">Requests / day</th><th scope="col">Per minute</th><th scope="col">Assets</th></tr></thead><tbody>
+      {Object.entries(PLANS).map(([k, p]: [string, any]) => <tr><td><b>{p.name}</b></td><td class="n">{p.price ? `$${p.price}/mo` : "Free"}</td><td class="n">{p.daily.toLocaleString("en")}</td><td class="n">{p.perMin}</td><td>{k === "free" ? "1 category or 5 assets" : k === "starter" ? "1 category or 25 assets" : "All categories"}</td></tr>)}
     </tbody></table></div><div class="k small">Prices are USD per month and can change. Free keys need approval; paid keys activate automatically after the payment is confirmed. Enterprise or higher limits: <a href="/en/contact/">contact us</a>.</div></section>
 
     <section class="card"><h2>Get a key</h2>
@@ -60,16 +66,25 @@ const boot = JSON.stringify({ api, kinds: KINDS, catNames, assets: ASSETS.map((a
     </section>
 
     <section class="card"><h2>Quick start</h2>
-      <pre>{`curl -H "x-api-key: YOUR_KEY" ${api}/v1/overview
-curl -H "x-api-key: YOUR_KEY" "${api}/v1/chart/GOLD?days=365"
-curl -H "x-api-key: YOUR_KEY" ${api}/v1/rates`}</pre>
-      <div class="tbl"><table><thead><tr><th>Endpoint</th><th>Returns</th></tr></thead><tbody>
+      <pre>{`curl -H "x-api-key: YOUR_KEY" ${pubApi}/v1/overview
+curl -H "x-api-key: YOUR_KEY" ${pubApi}/v1/price/GOLD
+curl -H "x-api-key: YOUR_KEY" "${pubApi}/v1/chart/GOLD?days=365"
+curl -H "x-api-key: YOUR_KEY" ${pubApi}/v1/rates
+curl -H "x-api-key: YOUR_KEY" ${pubApi}/v1/local/EG`}</pre>
+      <div class="tbl"><table><thead><tr><th scope="col">Endpoint</th><th scope="col">Returns</th></tr></thead><tbody>
         <tr><td><code>/v1/overview</code></td><td>Latest price, daily change, performance (1w to 5y), 52-week and all-time range, 7-day sparkline for every asset in your scope</td></tr>
+        <tr><td><code>/v1/price/SYMBOL</code></td><td>Current price for one symbol (1 credit), with optional ?currency= and ?unit= conversion</td></tr>
         <tr><td><code>/v1/chart/SYMBOL?days=365&amp;points=400</code></td><td>Daily history (value, open, high, low)</td></tr>
-        <tr><td><code>/v1/rates</code></td><td>166 currency rates against USD, updated hourly</td></tr>
+        <tr><td><code>/v1/rates</code></td><td>166 currency rates against USD, with the update time in the response</td></tr>
         <tr><td><code>/v1/symbols</code></td><td>Every symbol and whether your key covers it</td></tr>
+        <tr><td><code>/v1/local</code> · <code>/v1/local/COUNTRY</code></td><td>Local plan only: countries with a researched local dataset, then that country's data (taxes, making charges, bar premiums)</td></tr>
         <tr><td><code>/v1/usage</code></td><td>Your plan, scope and today's usage</td></tr></tbody></table></div>
       <div class="k small">Headers on every response: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Over the limit you get HTTP 429. Please cache responses and credit the site.</div></section>
+
+    <section class="card"><h2>MCP server (for AI tools)</h2>
+      <p>AI assistants and other MCP clients can query Radar Price directly over the Model Context Protocol (MCP). The endpoint takes the same API key as the REST API, and every tool is read-only.</p>
+      <pre>{`curl -H "x-api-key: YOUR_KEY" -H "Content-Type: application/json" -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' ${pubApi}/mcp`}</pre>
+      <p>Tools: list symbols, search assets, current prices, daily history, currency and unit conversion, asset comparison, and data-source and freshness metadata.</p></section>
 
     <section class="card"><h2>Supported assets</h2>
       {KINDS.map((k) => <><h3>{catNames[k]}</h3><p class="syms">{ASSETS.filter((a) => a.kind === k).map((a) => `${a.name} (${a.sym})`).join(" · ")}</p></>)}</section>

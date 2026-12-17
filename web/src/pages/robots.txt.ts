@@ -1,17 +1,35 @@
 // One config list for every named crawler: search engines and AI/search-answer
-// bots are all explicitly allowed (owner decision: default allow).
+// bots are all explicitly allowed (owner decision: default allow). Naming a
+// crawler also protects it from any future blanket rule and from host-level
+// crawler controls that key off the agent name (audit 2026-12-17, lane 2 §8:
+// Bytespider, Amazonbot, cohere-ai, Diffbot and FacebookBot were covered only
+// by the "*" group).
 const CRAWLERS = [
   "Googlebot", "Bingbot", "Applebot", "YandexBot", "Baiduspider", "Naverbot",
   "Seznambot", "DuckDuckBot",
   "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
   "PerplexityBot", "Perplexity-User", "Google-Extended", "CCBot", "Applebot-Extended", "Meta-ExternalAgent",
+  "Bytespider", "Amazonbot", "cohere-ai", "Diffbot", "FacebookBot",
 ];
+// Non-content machine paths only (audit 2026-12-17, lane 2 §7): JSON API
+// proxies, the embed renderer and the per-language boot payloads. None of
+// these prefixes can match a content page — every content URL starts with a
+// language code (/{lang}/…) — so no price page is ever blocked here.
+// Deliberately NOT disallowed: /mcp and /openapi.json (the AI/developer
+// endpoints llms.txt advertises), /widget.js (the embeddable widget script)
+// and /_astro/ (JS/CSS Google needs to render pages).
+const DISALLOW = ["/api/", "/v1/", "/embed/", "/boot/", "/i18n-data/"];
 export function GET({ site }: { site?: URL }) {
   const base = (site?.toString() ?? "").replace(/\/$/, "");
-  const rules = CRAWLERS.map((ua) => `User-agent: ${ua}\nAllow: /`).join("\n");
+  // Robots semantics: a crawler obeys only its most specific group, so the
+  // Disallow lines must be repeated inside every named group — putting them
+  // only under "*" would leave every named crawler free to crawl them.
+  const group = (ua: string) =>
+    [`User-agent: ${ua}`, "Allow: /", ...DISALLOW.map((p) => `Disallow: ${p}`)].join("\n");
+  const rules = ["*", ...CRAWLERS].map(group).join("\n\n");
   // Sitemap must be an absolute URL; with no site configured a relative
   // "Sitemap: /sitemap.xml" is invalid and can be dropped/misread, so the
   // line is omitted rather than emitted broken.
-  const sitemap = base ? `\nSitemap: ${base}/sitemap.xml\n` : "";
-  return new Response(`User-agent: *\nAllow: /\n\n${rules}\n${sitemap}`, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  const sitemap = base ? `\n\nSitemap: ${base}/sitemap.xml\n` : "\n";
+  return new Response(`${rules}${sitemap}`, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 }
