@@ -1,7 +1,7 @@
 {
- "_note": "Coverage manifest only. No phrases, no rendering, no runtime data. publishable=false until owner opens surfaces + native review of display languages + dist measurement. Ledger counts are the consolidated evidence ledger at the 2026-12-16 23:58 Riyadh cutoff; post-cutoff local waves are not counted here. Layers are never merged into a bare 100%.",
+ "_note": "Coverage manifest only. No phrases, no rendering, no runtime data. publishable=false until owner opens surfaces + native review of display languages + dist measurement. Ledger counts are the classified subset of the consolidated evidence ledger at the 2026-12-17 13:00 Riyadh cutoff (5,675 of 6,217 rows; 542 pending-classification weak rows excluded until the owner weak-rule decision); post-cutoff local waves are not counted here. Layers are never merged into a bare 100%.",
  "date": "2026-12-17",
- "base_main": "37282cac",
+ "base_main": "5fce6878",
  "publishable": false,
  "native_reviewed": false,
  "native_review_langs": "0/97",
@@ -86,28 +86,30 @@
    },
    "note": "126 is a staged delta, not installed and not publishable today"
   },
-  "evidence_ledger_2026_12_16_2358": {
-   "cutoff_riyadh": "2026-12-16 23:58",
-   "unique_phrases": 4383,
-   "cells": "1713/30555",
-   "cells_pct": 5.61,
-   "slugs": 161,
-   "langs_as_written": 85,
+  "evidence_ledger_2026_12_17_1300": {
+   "cutoff_riyadh": "2026-12-17 13:00",
+   "unique_phrases": 5675,
+   "cells": "2899/30555",
+   "cells_pct": 9.49,
+   "slugs": 163,
+   "langs_as_written": 89,
    "ready_at_gates": 626,
    "ready_existing_local_forms": 358,
    "ready_new_surface_low_risk": 268,
-   "conditional": 2834,
-   "blocked": 703,
-   "already_in_existing_layers": 220,
+   "conditional": 3790,
+   "blocked": 1034,
+   "already_in_existing_layers": 225,
    "already_breakdown_union": {
-    "installed": 117,
-    "staged": 21,
+    "installed": 118,
+    "staged": 25,
     "old_evidenced": 189,
-    "union": 220
+    "union": 225
    },
-   "net_new_upper_bound": 4163,
+   "net_new_upper_bound": 5450,
    "displayable_today": 0,
-   "note": "ready_at_gates is a ledger classification only, not installed and not displayable: native review 0/97, surfaces calculator+related not opened by owner, and dist not measured. No phrase from this ledger is installed by the manifest update."
+   "ledger_total_rows": 6217,
+   "pending_classification_excluded": 542,
+   "note": "ready_at_gates is a ledger classification only, not installed and not displayable: native review 0/97, surfaces calculator+related not opened by owner, and dist not measured. No phrase from this ledger is installed by the manifest update. The 542 pending-classification weak rows are excluded from this classified cut until the owner weak-rule decision."
   }
  },
  "remaining": {
