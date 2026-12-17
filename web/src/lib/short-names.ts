@@ -341,7 +341,8 @@ export const SHORT_COUNTRY_NAMES: Record<string, Partial<Record<Lang, string>>> 
 // identity), so the wrappers strip a TRAILING parenthetical when no
 // override is registered. The strip never fires for the pairs below,
 // where the parenthetical is load-bearing:
-//  - CD/CG (bg, lv, si, tt, or, qu): stripping would leave BOTH Congos as
+//  - CD/CG (bg, lv, si, tt, or, qu, and zh/zh-tw whose gloss is fullwidth
+//    «刚果（金）»/«剛果（布拉薩）»): stripping would leave BOTH Congos as
 //    bare "Конго"/"Kongo" (or CD bare against CG's already-bare qu form)
 //    — the two Congos must stay distinguishable. Japanese is NOT excluded:
 //    there the results stay full distinct names («コンゴ民主共和国» vs
@@ -360,8 +361,8 @@ export const SHORT_COUNTRY_NAMES: Record<string, Partial<Record<Lang, string>>> 
 // distinguishes them, exactly as in real-world usage and in the pass-1
 // Spanish overrides).
 const PAREN_STRIP_OFF_COUNTRIES: Record<string, readonly string[]> = {
-  CD: ["bg", "lv", "si", "tt", "or", "qu"],
-  CG: ["bg", "lv"],
+  CD: ["bg", "lv", "si", "tt", "or", "qu", "zh", "zh-tw"],
+  CG: ["bg", "lv", "zh", "zh-tw"],
   VG: ["ru", "ky"],
   PF: ["ky"],
 };
@@ -370,7 +371,9 @@ const PAREN_STRIP_OFF_CURRENCIES: Record<string, readonly string[]> = {
 };
 
 const stripTrailingParen = (name: string): string => {
-  const s = name.replace(/\s*\([^()]*\)\s*$/, "").trim();
+  // ASCII and fullwidth （） glosses alike (CLDR uses fullwidth in zh/zh-tw);
+  // the load-bearing fullwidth cases are excluded above, never stripped.
+  const s = name.replace(/\s*(?:\([^()]*\)|（[^（）]*）)\s*$/, "").trim();
   return s.length > 0 ? s : name;
 };
 

@@ -20,7 +20,8 @@ const L = {
   hi: { h: "भारत में आज के मंडी भाव (थोक)", sub: "APMC मंडियों द्वारा रिपोर्ट किए गए मॉडल भावों का राष्ट्रीय माध्य, ₹ प्रति क्विंटल (100 किलो)। रेंज रिपोर्ट करने वाली मंडियों के बीच के आधे हिस्से को दर्शाती है।", commodity: "फसल", median: "माध्य भाव", range: "अधिकांश मंडियाँ (बीच का आधा हिस्सा)", perKg: "≈ ₹/किलो", markets: "मंडियाँ", asof: "नवीनतम मंडी रिपोर्ट", note: "ये थोक मंडी भाव हैं, खुदरा दुकान के भाव नहीं। हर मंडी अपने नीलामी दिन की रिपोर्ट करती है, इसलिए नवीनतम तारीख फसल के अनुसार अलग हो सकती है। बेचने से पहले अपने स्थानीय APMC में भाव की पुष्टि करें।", attrPre: "डेटा", attrMid: "द्वारा प्रकाशित किया गया है और भारत के ओपन गवर्नमेंट डेटा (OGD) प्लेटफ़ॉर्म से लिया गया है:", attrPub: "लाइसेंस:", attrPubPost: " के अंतर्गत प्रकाशित।", attrAgg: "Radar Price द्वारा संकलित (रिपोर्ट करने वाली मंडियों का राष्ट्रीय माध्य); प्रदाता इस उपयोग का समर्थन नहीं करता।" },
 } as const;
 const t = (L as any)[lang] ?? L.en;
-const inr = (v: number) => `₹${v.toLocaleString("en-IN")}`;
+const inrFmt = new Intl.NumberFormat("en-IN"); // 0147: one formatter, not one built per row
+const inr = (v: number) => `₹${inrFmt.format(v)}`;
 ---
 {x && (
   <section class="card" id="mandi">
@@ -31,7 +32,7 @@ const inr = (v: number) => `₹${v.toLocaleString("en-IN")}`;
       <tbody>
         {x.rows.map((r) => (
           <tr id={`mandi-${r.id}`}>
-            <td>{mandiLabel(r.id, lang)}<div class="k small">{r.markets} {t.markets} · {r.latestDate}</div></td>
+            <th scope="row">{mandiLabel(r.id, lang)}<div class="k small">{r.markets} {t.markets} · {r.latestDate}</div></th>
             <td class="n">{inr(r.medianInrPerQuintal)}</td>
             <td class="n k">{inr(r.p25InrPerQuintal)}–{inr(r.p75InrPerQuintal)}</td>
             <td class="n k">₹{(r.medianInrPerQuintal / 100).toFixed(2)}</td>

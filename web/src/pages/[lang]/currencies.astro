@@ -3,16 +3,16 @@ import Base from "../../layouts/Base.astro";
 import AdSlot from "../../components/AdSlot.astro";
 import "../../i18n/load";
 import { ALL_LANGS, LANG_CODES, bcpOf, type Lang } from "../../data/languages";
-import { COUNTRIES, langsFor } from "../../data/countries";
+import { COUNTRIES } from "../../data/countries";
 import { t } from "../../i18n/ui";
 import { fmt, currencyName } from "../../lib/format";
 import { getData } from "../../lib/api";
 import { allCurrencies } from "../../lib/render";
-import { SITE_NAME } from "../../lib/paths";
+import { SITE_NAME, langHomeCountry } from "../../lib/paths";
 export function getStaticPaths() { return LANG_CODES.map((lang) => ({ params: { lang }, props: { lang } })); }
 const { lang } = Astro.props as { lang: Lang };
 const alternates = [...ALL_LANGS.map((l) => ({ hreflang: l.code, href: `/${l.code}/currencies/` })), { hreflang: "x-default", href: "/en/currencies/" }];
-const country = COUNTRIES.find((c) => langsFor(c)[0] === lang) ?? COUNTRIES.find((c) => langsFor(c).includes(lang)) ?? COUNTRIES.find((c) => c.code === "US")!;
+const country = langHomeCountry(lang) ?? COUNTRIES.find((c) => c.code === "US")!; // 0335: home-country pins (zh->CN, zh-tw->TW, ru->RU, en->US, ka->GE) — the raw first-match scan landed en on IE, zh on SG, zh-tw on HK, ru on KZ
 const data = await getData();
 // Every currency the rates feed carries (the country rates page already lists
 // them all per country via allCurrencies — this page is the per-language index
@@ -21,14 +21,22 @@ const data = await getData();
 // endpoint (data-api on <main>, 60s poll).
 const codes = allCurrencies(data).filter((x) => (data.rates[x] ?? 0) > 0);
 const local = country.cur;
-const localRate = data.rates[local] ?? 1;
+// 0815: a missing page-currency rate defaulted to 1, so with EGP absent
+// every card asserted an invented cross rate (1 EUR = 1.11 EGP), the
+// converter opened at "1 USD = 1 EGP" and the editorial paragraph stated
+// "1 USD = 1 EGP" as fact; sanitizeRates drops a corrupt EGP value and
+// getData's floor is only >=20 codes + USD>0, so the absence is
+// reachable at build. No rate = no local figure (perLocal/cross omit,
+// converter dashes), never parity. Same gate as render.ts rateOf (0810).
+const rateOf = (code: string) => { const v = data.rates[code]; return typeof v === "number" && Number.isFinite(v) && v > 0 ? v : null; };
+const localRate = rateOf(local);
 // USD is the unit of account of the whole page (H1/intro), so it stays in the
 // ItemList but gets no "1 USD = 1.00 USD" card in the grid.
 const rows = codes.filter((x) => x !== "USD").map((code) => ({
   code,
   name: currencyName(lang, code),
   rate: data.rates[code],
-  perLocal: local !== "USD" && local !== code ? localRate / data.rates[code] : null,
+  perLocal: localRate != null && local !== "USD" && local !== code ? localRate / data.rates[code] : null,
 }));
 const api = (import.meta.env.PUBLIC_API_URL as string) || "https://api.radarprice.org";
 // Converter (owner amendment): defaults USD -> the page's local currency
@@ -37,7 +45,7 @@ const api = (import.meta.env.PUBLIC_API_URL as string) || "https://api.radarpric
 // Labels reuse the existing conv_* dict keys (already in all 51 dicts).
 const convFrom = "USD";
 const convTo = local === "USD" ? "EUR" : local;
-const convInit = (data.rates[convTo] ?? 1) / (data.rates[convFrom] ?? 1);
+const convToRate = rateOf(convTo); const convFromRate = rateOf(convFrom); const convInit = convToRate != null && convFromRate != null ? convToRate / convFromRate : NaN; // 0815: missing leg dashes via fmt, never parity; legs precomputed — the inline (x ?? NaN)/(y ?? NaN) form made vite fail Unexpected "export" (compiler duplicated getStaticPaths, proven 2026-12-17)
 
 // Original editorial analysis (AdSense low-value fix, plan item A5): how to
 // read this board, computed from the page's own rates — coverage count, a
@@ -47,14 +55,14 @@ const convInit = (data.rates[convTo] ?? 1) / (data.rates[convFrom] ?? 1);
 // No upstream provider is named; the displayed source is the Radar Price
 // database, and every figure here is a reference rate, not a dealing quote.
 const arC = lang === "ar";
-const eurRate = data.rates["EUR"] ?? null;
-const crossEurLocal = eurRate && local !== "USD" && local !== "EUR" ? localRate / eurRate : null;
+const eurRate = rateOf("EUR");
+const crossEurLocal = eurRate && localRate != null && local !== "USD" && local !== "EUR" ? localRate / eurRate : null;
 const currParas: string[] = [];
 if (lang === "en" || arC) {
   currParas.push(arC
     ? `تغطي هذه اللوحة ${fmt(lang, rows.length, 0)} عملة مقابل الدولار الأمريكي، وكل سعر فيها مرجعي: نقطة الوسط بين الشراء والبيع في السوق، لا السعر الذي ستحصل عليه فعليًا من بنك أو مكتب صرافة. الفارق بين السعر المرجعي وسعر التعامل هو هامش الجهة التي تصرف عندها، ويتسع عادة في المطارات والمبالغ الصغيرة والعملات قليلة التداول — فإذا عرض عليك سعر يبتعد عن المرجعي هنا بأكثر من بضعة بالمئة، فأنت تدفع هامشًا كبيرًا لا «سعر السوق». قارن دائمًا بالنسبة المئوية لا بالرقم المطلق، خصوصًا في العملات ذات الأرقام الكبيرة مقابل الدولار حيث يبدو الفارق ضخمًا وهو صغير نسبيًا.`
     : `This board covers ${fmt(lang, rows.length, 0)} currencies against the US dollar, and every rate on it is a reference rate: the mid-point between buying and selling in the market, not the rate a bank or exchange office will actually give you. The gap between the reference rate and a dealing rate is that counterparty's margin, and it usually widens at airports, on small amounts and in thinly traded currencies — so if you are offered a rate more than a few percent away from the reference here, you are paying a large margin, not "the market rate". Always compare in percent, not in absolute numbers, especially for currencies quoted in large numbers per dollar, where a gap can look huge while being small in relative terms.`);
-  if (local !== "USD") {
+  if (local !== "USD" && localRate != null) { // 0815: the paragraph states the local rate as fact; without one it must not print
     currParas.push(arC
       ? `كيف حُسب هذا الرقم؟ كل الأسعار هنا مخزنة مقابل دولار واحد، وأي تحويل بين عملتين أخريين يمر عبر الدولار حسابيًا: سعر ${local} مقابل اليورو مثلًا هو (سعر ${local} مقابل الدولار) مقسومًا على (سعر اليورو مقابل الدولار)${crossEurLocal != null ? `، أي ${fmt(lang, localRate)} ÷ ${fmt(lang, eurRate)} = ${fmt(lang, crossEurLocal)} ${local} لليورو الواحد اليوم` : ""}. لهذا لا توجد «أسعار سرية» بين العملات: أي زوج يمكن اشتقاقه من جدول الدولار نفسه، والمحول أعلاه يفعل ذلك مباشرة. وانتبه لاتجاه التسعير: «1 دولار = ${fmt(lang, localRate)} ${local}» لا تعني أن ${local} الواحدة تساوي الرقم نفسه بالدولار، بل مقلوبه — وهو الخطأ الأشهر عند قراءة لوحات العملات. المصدر: قاعدة بيانات رادار الأسعار.`
       : `How was this number calculated? Every rate here is stored against one US dollar, and any conversion between two other currencies passes through the dollar arithmetically: the ${local}-per-euro rate, for example, is (${local} per dollar) divided by (euros per dollar)${crossEurLocal != null ? `, that is ${fmt(lang, localRate)} ÷ ${fmt(lang, eurRate)} = ${fmt(lang, crossEurLocal)} ${local} per euro today` : ""}. That is why there are no "secret" rates between currencies: any pair can be derived from the same dollar table, and the converter above does exactly that. Mind the quoting direction: "1 USD = ${fmt(lang, localRate)} ${local}" does not mean one ${local} is worth that number of dollars, but its reciprocal — the commonest mistake when reading currency boards. Source: Radar Price database.`);
@@ -68,7 +76,8 @@ const description = t(lang, "curr_desc", { cur: "USD" });
 // Freshness stamp = the rates feed's own update time (same pattern as
 // AssetPage.astro's dataDate), never the build date: a rebuild with stale
 // cached data must not claim a fresher stamp than the data carries.
-const dataDate = data.updated ? new Date(data.updated).toISOString() : null;
+const isoOf = (v: unknown) => { const d = v ? new Date(v as any) : null; return d && Number.isFinite(d.getTime()) ? d.toISOString() : null; }; // 0147: unvalidated backend stamp — toISOString() throws RangeError on invalid/out-of-range, killing the build (sitemap guard of 0143, same class)
+const dataDate = isoOf(data.updated);
 const jsonld = [
   { "@context": "https://schema.org", "@type": "WebPage", name: title, description, url: `${site}/${lang}/currencies/`, ...(dataDate ? { dateModified: dataDate } : {}) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/${lang}/` }, { "@type": "ListItem", position: 2, name: t(lang, "nav_rates"), item: `${site}/${lang}/currencies/` }] },
@@ -106,7 +115,7 @@ const jsonld = [
     )}
     <AdSlot name="mid" lang={lang} />
     <section class="card">
-      <input class="fxq" id="fx-q" type="search" placeholder={t(lang, "nav_rates")} aria-label={t(lang, "nav_rates")} autocomplete="off" />
+      <input class="fxq" id="fx-q" type="search" placeholder={t(lang, "nav_rates")} aria-label={t(lang, "nav_rates")} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" />
       <div class="fxgrid" id="fx-grid">
         {rows.map((r) => (
           <div class="fxc" data-s={`${r.code.toLowerCase()} ${r.name.toLowerCase()}`}>
@@ -126,34 +135,51 @@ const jsonld = [
     const cur = page.dataset.cur!;
     const loc = `${page.dataset.bcp}-u-nu-latn`;
     const digits = (v: number) => (v >= 100000 ? 0 : v >= 1 ? 2 : 4);
-    const fmt = (v: number) => new Intl.NumberFormat(loc, { minimumFractionDigits: digits(Math.abs(v)), maximumFractionDigits: digits(Math.abs(v)) }).format(v);
+    const fmtCache = new Map<number, Intl.NumberFormat>(); // 0147: cached per digit-width, not rebuilt per cell per 60s poll
+    const fmt = (v: number) => { const d = digits(Math.abs(v)); let f = fmtCache.get(d); if (!f) { f = new Intl.NumberFormat(loc, { minimumFractionDigits: d, maximumFractionDigits: d }); fmtCache.set(d, f); } return f.format(v); };
+    // 0310: poll cells cached once; the 60 s poll re-queried the whole
+    // document twice and rewrote every cell even when nothing had moved.
+    const usdCells = [...document.querySelectorAll<HTMLElement>("[data-usd]")];
+    const locCells = [...document.querySelectorAll<HTMLElement>("[data-loc]")];
+    const setText = (el: HTMLElement, v: string) => { if (el.textContent !== v) el.textContent = v; };
+    let loadBusy = false; // 0153: interval + visibilitychange could overlap a slow fetch (older response overwriting newer)
     async function load() {
+      if (loadBusy) return;
+      loadBusy = true;
+      const ctl = new AbortController();
+      const tm = setTimeout(() => ctl.abort(), 15_000);
       try {
-        const j = await fetch(`${api}/api/rates`).then((r) => r.json());
+        const j = await fetch(`${api}/api/rates`, { signal: ctl.signal }).then((r) => r.json());
         if (!j?.rates) return;
-        const lr = j.rates[cur] ?? 1;
-        document.querySelectorAll<HTMLElement>("[data-usd]").forEach((el) => {
+        const lrRaw = j.rates[cur];
+        const lr = Number.isFinite(lrRaw) && lrRaw > 0 ? lrRaw : null; // 0153: Infinity/0 local rate poisoned every converted cell; 0815: missing/corrupt keeps the build-time cells instead of rewriting them at invented parity (lr=1)
+        usdCells.forEach((el) => {
           const code = el.dataset.usd!;
           const rate = j.rates[code];
-          if (rate) el.textContent = `1 USD = ${fmt(rate)} ${code}`;
+          if (Number.isFinite(rate) && rate > 0) setText(el, `1 USD = ${fmt(rate)} ${code}`); // 0153: Infinity passed the truthy check
         });
-        document.querySelectorAll<HTMLElement>("[data-loc]").forEach((el) => {
+        locCells.forEach((el) => {
           const code = el.dataset.loc!;
           const rate = j.rates[code];
-          if (rate) el.textContent = `1 ${code} = ${fmt(lr / rate)} ${cur}`;
+          if (lr != null && Number.isFinite(rate) && rate > 0) setText(el, `1 ${code} = ${fmt(lr / rate)} ${cur}`);
         });
         const convHook = (window as unknown as { __fxConv?: (rates: Record<string, number>) => void }).__fxConv;
         if (convHook) convHook(j.rates);
-      } catch { /* keep the build-time values */ }
+      } catch { /* keep the build-time values */ } finally { clearTimeout(tm); loadBusy = false; }
     }
     load();
-    setInterval(load, 60_000);
+    setInterval(() => { if (!document.hidden) load(); }, 60_000); // 0130: no polling from hidden tabs (live.ts pattern); refresh on return
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
     const q = document.getElementById("fx-q") as HTMLInputElement;
+    const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, ""); // 0255: diacritic-folded like the header country dropdown — "dolar" finds "dólar"
+    // 0315: cards + folded search strings cached on first keystroke —
+    // every input used to re-query the document and re-normalise every
+    // card's search text (NFD + mark-strip per card per keystroke).
+    let cards: { el: HTMLElement; s: string }[] | null = null;
     q.addEventListener("input", () => {
-      const v = q.value.trim().toLowerCase();
-      document.querySelectorAll<HTMLElement>(".fxc").forEach((el) => {
-        el.hidden = !!v && !(el.dataset.s || "").includes(v);
-      });
+      const v = norm(q.value.trim());
+      cards ??= [...document.querySelectorAll<HTMLElement>(".fxc")].map((el) => ({ el, s: norm(el.dataset.s || "") }));
+      for (const c of cards) { const hide = !!v && !c.s.includes(v); if (c.el.hidden !== hide) c.el.hidden = hide; }
     });
     // Converter: cross rate from the same per-1-USD rates map (build-time
     // JSON first, then the live payload load() fetches every 60s).
@@ -166,10 +192,15 @@ const jsonld = [
     const toEl = document.getElementById("fxc-to") as HTMLSelectElement;
     const outEl = document.getElementById("fxc-out")!;
     function convert() {
-      const amt = parseFloat(amtEl.value) || 0;
+      const rawAmt = parseFloat(amtEl.value); const amt = Number.isFinite(rawAmt) && rawAmt > 0 ? rawAmt : 0; // 0300: min="0" bypassed by typed -5 / 1e999
       const rf = convRates[fromEl.value];
       const rt = convRates[toEl.value];
-      if (!rf || !rt) { outEl.textContent = ""; return; }
+      // 0455: the live hook below replaces convRates with the raw
+      // /api/rates payload; the cells in load() reject non-finite or
+      // non-positive rates (0153) but the converter only checked
+      // truthiness, so a negative/Infinity rate the table refused
+      // still produced a negative/Infinity conversion. Same guard.
+      if (!Number.isFinite(rf) || rf <= 0 || !Number.isFinite(rt) || rt <= 0) { outEl.textContent = ""; return; }
       const val = (amt * rt) / rf;
       outEl.textContent = convTpl.replace("{amount}", fmt(amt)).replace("{from}", fromEl.value).replace("{value}", fmt(val)).replace("{to}", toEl.value);
     }
@@ -184,7 +215,7 @@ const jsonld = [
     .fxconv-row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
     .fxconv-f{display:flex;flex-direction:column;gap:5px;flex:1 1 130px;font-size:12.5px;color:var(--mut)}
     .fxconv-f .fxq{width:100%}
-    .fxconv-swap{flex:0 0 auto;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--accbg);color:var(--fg);font-size:19px;cursor:pointer}
+    .fxconv-swap{flex:0 0 auto;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--accbg);color:var(--fg);font-size:19px;cursor:pointer}
     .fxconv-out{margin-top:12px;font-size:19px;font-weight:700}
   </style>
 </Base>

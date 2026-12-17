@@ -3,6 +3,7 @@ import { SITE_NAME } from "../lib/paths";
 import { LANG_CODES, ALL_LANGS, CURRENT_HOST, HOST_BASE } from "../data/languages";
 import { COUNTRIES, allLangsFor } from "../data/countries";
 import { CORE, TAIL } from "../data/assets";
+import { COMPARISONS } from "../data/comparisons";
 // Matrix rescue (2026-12-10 crawler-log pass): crawlers and shared links
 // enumerate unpublished lang×country×asset cells — tail assets under a
 // country path (they live at /<lang>/p/<slug>/), core assets in lite
@@ -20,32 +21,54 @@ const rescue = JSON.stringify({
   core: CORE.map((a) => a.slug),
   lite: COUNTRIES.filter((c) => c.lite).map((c) => c.code.toLowerCase()),
   countryLangs: Object.fromEntries(COUNTRIES.map((c) => [c.code.toLowerCase(), allLangsFor(c)])),
+  // 0245: compare detail pages are en/ar-only like the hub; the rescue
+  // below validates the requested slug against the published set so a
+  // made-up comparison slug stays an honest 404 instead of redirecting
+  // to a second 404.
+  cmpSlugs: COMPARISONS.map((c) => `radar-price-vs-${c.slug}`),
 });
 ---
-<!doctype html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>404 – {SITE_NAME}</title><meta name="description" content="Page not found on Radar Price. Go to the live gold, silver, metal, crypto and currency prices in your country and language." /><meta name="robots" content="noindex" /></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>404 – {SITE_NAME}</title><meta name="description" content="Page not found on Radar Price. Go to the live gold, silver, metal, crypto and currency prices in your country and language." /><meta name="robots" content="noindex" /><meta name="theme-color" content="#141d33" /><meta name="color-scheme" content="light" /><link rel="icon" href="/favicon.svg" type="image/svg+xml" /></head>
 <body style="font-family:system-ui;padding:2rem;max-width:40rem;margin:auto">
-<h1 id="h">Page not found</h1>
-<p><a id="home" href="/">Go to the live prices</a></p>
+<main id="main"><h1 id="h">Page not found</h1>
+<p><a id="home" href="/">Go to the live prices</a></p></main>
 <script define:vars={{ rescue }}>
   const R = JSON.parse(rescue);
+  // 0545: seg comes from the requested URL, and plain-object maps answer
+  // inherited keys — /constructor/… read hostOf.constructor (a function)
+  // as a known language and built an "undefined/constructor/" home link,
+  // while /en/__proto__/ read countryLangs.__proto__ as a language list
+  // and threw on .includes, killing the rescue. Own keys only.
+  const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
   const seg = location.pathname.split("/").filter(Boolean);
-  const lang = R.langs.includes(seg[0]) ? seg[0] : (R.hostOf[seg[0]] ? seg[0] : "en");
-  const ar = lang === "ar" || lang === "fa" || lang === "ur";
+  const lang = R.langs.includes(seg[0]) ? seg[0] : (own(R.hostOf, seg[0]) ? seg[0] : "en");
+  const ar = ["ar", "bal", "ckb", "fa", "ps", "sd", "ur"].includes(lang); // 0130: same Arabic-script set as Base.astro (ckb/ps/sd/bal were LTR)
   document.documentElement.lang = lang;
   if (ar) document.documentElement.dir = "rtl";
   if (lang === "ar") { document.getElementById("h").textContent = "الصفحة غير موجودة"; document.getElementById("home").textContent = "الذهاب إلى الأسعار المباشرة"; }
+  else if (lang !== "en") { for (const id of ["h", "home"]) { const el = document.getElementById(id); el.lang = "en"; el.dir = "ltr"; } } // 0130: untranslated English text must not be pronounced as the page language
   document.getElementById("home").href = R.hostOf[lang] === R.currentHost ? "/" + lang + "/" : R.hosts[R.hostOf[lang]] + "/" + lang + "/";
 
   // Nearest published equivalent for an unpublished matrix cell, or null.
   function nearest() {
     const [l, cc, slug] = seg;
-    if (!R.hostOf[l]) return null;
+    if (!own(R.hostOf, l)) return null;
     const base = R.hostOf[l] === R.currentHost ? "" : R.hosts[R.hostOf[l]];
     const LITE_PAGES = ["", "gold", "rates", "calculators", "silver", "platinum", "palladium"];
     // en/ar-only hub pages requested in another language.
     if (seg.length === 2 && ["widget", "compare", "status", "partners", "data-deletion"].includes(cc) && l !== "en" && l !== "ar")
       return (R.currentHost === "main" ? "" : R.hosts.main) + "/en/" + cc + "/";
-    if (!cc || !R.countryLangs[cc]) return null;
+    // 0245: the same for a compare DETAIL page (en/ar-only, validated
+    // slug) — it used to fall through to the country check, where
+    // "compare" is not a country, and stay a dead 404.
+    if (seg.length === 3 && cc === "compare" && l !== "en" && l !== "ar" && R.cmpSlugs.includes(slug))
+      return (R.currentHost === "main" ? "" : R.hosts.main) + "/en/compare/" + slug + "/";
+    // 0245: /<lang>/forecast/ has no hub page in ANY language (only
+    // forecast/gold exists, in every language) — send it there, on the
+    // language's own host.
+    if (seg.length === 2 && cc === "forecast")
+      return base + "/" + l + "/forecast/gold/";
+    if (!cc || !own(R.countryLangs, cc)) return null;
     const primary = R.countryLangs[cc].includes(l);
     // Tail assets live on the global page, never under a country.
     if (slug && R.tail.includes(slug)) return base + "/" + l + "/p/" + slug + "/";
@@ -59,8 +82,10 @@ const rescue = JSON.stringify({
     if (!primary && (!slug || R.core.includes(slug) || LITE_PAGES.includes(slug)))
       return "/" + "en/" + cc + "/" + (slug ? slug + "/" : "");
     // costs/coins exist only where the data does: fall back to the
-    // country home in the requested (or English) language.
-    if (slug === "costs" || slug === "coins")
+    // country home in the requested (or English) language. 0245: cities
+    // is the same shape (only some countries, only cityLangs languages,
+    // index and city detail alike) and was missing from this branch.
+    if (slug === "costs" || slug === "coins" || slug === "cities")
       return (primary ? base : "") + "/" + (primary ? l : "en") + "/" + cc + "/";
     // Wrong host for an otherwise published cell (the redirect rules
     // normally catch this first; this is the belt-and-braces path).

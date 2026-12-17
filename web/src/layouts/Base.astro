@@ -26,7 +26,9 @@ interface Props {
   noAds?: boolean;
 }
 const { lang, country, slug, title, description, alternates = [], canonicalHost, noindex = false, jsonld = [], path: pathProp, tail = false, tailSlug = "", ogImage, noAds = false } = Astro.props;
-const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
+// 0126: absolute fallback like index.astro (0123) — an absent Astro.site
+// previously emitted relative og:image/twitter:image and JSON-LD url/logo.
+const site = Astro.site?.toString().replace(/\/$/, "") ?? "https://radarprice.org";
 // Alternates point at each language's canonical host (the catalogue spans the
 // main and world subdomains); on the main build this equals site + href.
 const altHref = (href: string) => { if (/^https?:\/\//.test(href)) return href; const seg = href.split("/")[1] as Lang; return ALL_LANGS.some((x) => x.code === seg) ? absLangUrl(seg, href) : site + href; };
@@ -56,11 +58,20 @@ const canonical = canonicalHost ? HOST_BASE[canonicalHost] + path : absLangUrl(l
 // no template can regress it.
 const metaDesc = (() => { const d = description.trim(); const chars = Array.from(d); if (chars.length <= 160) return d; const cut = chars.slice(0, 159).join(""); const sp = cut.lastIndexOf(" "); return (sp >= 100 ? cut.slice(0, sp) : cut).replace(/[\s,;:·—.!?؟-]+$/, "") + "…"; })();
 const bySlug = (s: string) => ASSETS.find((a) => a.slug === s)!;
+// 0130: a relative ogImage prop would emit a relative og:image (invalid
+// for crawlers) — same defect class as the 0123/0126 fallbacks. Absolute
+// URLs pass through untouched; the only current caller passes absolute.
+const ogImg = ogImage ? (ogImage.startsWith("/") ? site + ogImage : ogImage) : site + "/og.png";
 const data = await getData();
 const priced = (a: (typeof ASSETS)[number]) => data.items[a.sym]?.price != null;
-// country pages exist only for priced CORE assets (mirrors [page].astro) —
-// every nav/switcher target below is checked against this set via pageExists
-const allSlugs = CORE.filter(priced).map((a) => a.slug);
+// 0240: every CORE country page is generated unconditionally ([page].astro,
+// sitemap, render.pricedCore, AssetPage.pricedCoreSlugs all agree), so the
+// page-existence set for nav/switcher targets is ALL of CORE — filtering it
+// to priced assets made the language/country switchers drop an unpriced
+// CORE asset page (e.g. cobalt with price=null) to the country home even
+// though the same page exists in the target language/country. The nav
+// LISTS below still render priced assets only, as tiles do.
+const allSlugs = CORE.map((a) => a.slug);
 const navHref = (a: (typeof ASSETS)[number]) => assetHref(lang, country, a, allSlugs) ?? url(lang, country.code);
 // country switch keeps the current page; language falls back to the country's first language (or English)
 // Rich header dropdowns (owner spec 2026-12-05): every country row shows a
@@ -115,8 +126,9 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
   <meta name="robots" content={noindex ? "noindex,follow,max-image-preview:large" : "max-image-preview:large"} />
   {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={altHref(a.href)} />)}
   <meta property="og:title" content={title} /><meta property="og:description" content={metaDesc} /><meta property="og:type" content="website" /><meta property="og:url" content={canonical} /><meta property="og:site_name" content={SITE_NAME} />
-  <meta property="og:image" content={ogImage ?? site + "/og.png"} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content={ogImage ?? site + "/og.png"} />
-  <meta name="theme-color" content="#141d33" />
+  {htmlLang.includes("-") && <meta property="og:locale" content={htmlLang.replace("-", "_")} />}<meta name="twitter:title" content={title} /><meta name="twitter:description" content={metaDesc} />
+  <meta property="og:image" content={ogImg} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content={title} /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content={ogImg} /><meta name="twitter:image:alt" content={title} />
+  <meta name="theme-color" content="#141d33" /><meta name="color-scheme" content="light dark" />
   {/* Google Analytics 4 (owner property, measurement ID G-VHDQWFSFRM) with Consent
       Mode v2: ad/analytics storage denied by default in the EEA, UK and Switzerland
       until the visitor consents (the owner's Funding Choices CMP sends the update),
@@ -216,7 +228,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
   <meta name="b865b8ec38dfb7d76043f18cbe11c772ce4e7660" content="b865b8ec38dfb7d76043f18cbe11c772ce4e7660" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="icon" href="/favicon.ico" sizes="any" /><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="manifest" href="/manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="dns-prefetch" href="https://api.radarprice.org" />{{/* PageSpeed 2026-12-16: font CSS was render-blocking cross-origin.
+  <link rel="dns-prefetch" href="https://api.radarprice.org" />{!noAds && adsSupported(lang) && (<><link rel="dns-prefetch" href="https://bauval.org" /></>)}{{/* PageSpeed residual 2026-12-17 (reconciled 0120): above-fold ad slots connect to this host at DOMContentLoaded; dns-prefetch only (no preconnect sockets), ad pages only, nap5k (deferred ~20s) excluded. This host is already in the CSP report-only allowlist and ads.ts; the Adcash CDN host is deliberately NOT prefetched here because check-ads bans that bundled-loader host literal in templates; if a network rotates its host, update/remove here — a stale dns-prefetch is one wasted DNS lookup. */}}{{/* PageSpeed 2026-12-16: font CSS was render-blocking cross-origin.
       Load it async (preload + onload swap, display=swap already in the
       css2 URL); text paints immediately in the fallback stack and swaps
       when Readex/Inter arrive. noscript keeps the plain stylesheet. */}}
@@ -226,9 +238,9 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
   {/* No MobileApplication node: Google's SoftwareApplication rich result
       requires aggregateRating/review, which we do not collect — inventing
       one would violate review-snippet policy. The Play listing stays in
-      Organization sameAs above and in the visible footer/install links. */}
-  {slug === "" && !tail && <script type="application/ld+json" set:html={JSON.stringify([{ "@context": "https://schema.org", "@type": "Organization", name: brandName(lang), description: legalOf(lang, "about", brandName(lang))[0], url: site + "/", logo: site + "/logo.png", sameAs: [SOCIAL_LINKS.telegram, SOCIAL_LINKS.whatsapp, APP_LINKS.play, "https://www.wikidata.org/wiki/Q142381375"], contactPoint: { "@type": "ContactPoint", email: "support@radarprice.org", contactType: "customer support" } }, { "@context": "https://schema.org", "@type": "WebSite", name: brandName(lang), description: legalOf(lang, "about", brandName(lang))[0], url: site + "/" }])} />}
-  {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
+      Organization sameAs above and in the visible footer/install links. 0955: both JSON-LD sinks below escape "<" as \u003c, so a closing script tag (or comment opener) inside any name/description/FAQ string cannot break out of the ld+json block; JSON.parse value is unchanged and strings without "<" are byte-identical. */}
+  {slug === "" && !tail && <script type="application/ld+json" set:html={JSON.stringify([{ "@context": "https://schema.org", "@type": "Organization", name: brandName(lang), description: legalOf(lang, "about", brandName(lang))[0], url: site + "/", logo: site + "/logo.png", sameAs: [SOCIAL_LINKS.telegram, SOCIAL_LINKS.whatsapp, APP_LINKS.play, "https://www.wikidata.org/wiki/Q142381375"], contactPoint: { "@type": "ContactPoint", email: "support@radarprice.org", contactType: "customer support" } }, { "@context": "https://schema.org", "@type": "WebSite", name: brandName(lang), description: legalOf(lang, "about", brandName(lang))[0], url: site + "/" }]).replace(/</g, "\\u003c")} />}
+  {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j).replace(/</g, "\\u003c")} />)}
 </head>
 <body>
   {/* PageSpeed/a11y 2026-12-16: skip link — pages carry 617-681 links
@@ -237,8 +249,11 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       templates, verified 2026-12-16). Text is ar/en with English
       fallback elsewhere: NOT i18n-complete — moving it to ui dict key
       skip_to_content needs real translations in all 97 dictionaries
-      (check-i18n rejects missing/English-identical values), pending. */}
-  <a class="skip" href="#main">{lang === "ar" ? "تخطَّ إلى المحتوى" : "Skip to content"}</a>
+      (check-i18n rejects missing/English-identical values), pending.
+      Interim (2026-12-17): lang/dir on the link itself so assistive tech
+      pronounces the English fallback correctly on non-en/ar pages; this
+      does NOT complete the 97-dictionary translation. */}
+  <a class="skip" href="#main" lang={lang === "ar" ? "ar" : "en"} dir={lang === "ar" ? "rtl" : "ltr"}>{lang === "ar" ? "تخطَّ إلى المحتوى" : "Skip to content"}</a>
   {/* App-shell loading splash: covers the gap between the native splash
       hiding and the remote page's first live paint. Displayed ONLY inside
       the Capacitor app (CSS keys off html.rp-app, set by the head gate);
@@ -271,9 +286,9 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
     if ((window as any).Capacitor) import("../scripts/splash.ts");
   </script>
   <header class="hd"><div class="hd-in">
-    <a class="lg" href={url(lang, country.code)}><img class="lg-img" src="/logo.svg" width="30" height="30" alt="" />{brandName(lang)}<span class="lv"><span class="lv-dot"></span>{kwOf(lang, "live")}</span></a>
+    <a class="lg" href={url(lang, country.code)}><img class="lg-img" src="/logo.svg" width="30" height="30" alt="" decoding="async" />{brandName(lang)}<span class="lv"><span class="lv-dot"></span>{kwOf(lang, "live")}</span></a>
 
-    <button class="ic mnav" id="mnav-btn" type="button" aria-label={t(lang, "nav_all")} aria-expanded="false">☰</button>
+    <button class="ic mnav" id="mnav-btn" type="button" aria-label={t(lang, "nav_all")} aria-expanded="false" aria-controls="mnav-panel">☰</button>
     <div class="mnavp" id="mnav-panel" hidden>
       {KINDS.map((k) => (
         <details class="mnc"><summary>{t(lang, "cat_" + k)}</summary>
@@ -294,31 +309,31 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       </div>
     </div>
     <div class="dd dd-cc" hidden={tail}>
-      <button class="dd-b" type="button" aria-haspopup="true" aria-expanded="false">
+      <button class="dd-b" type="button" aria-expanded="false" aria-controls="dd-cc-panel">
         <span class="dd-fl" aria-hidden="true">{flagOf(country.code)}</span>
         <span class="dd-bt">{curCountry?.name}</span>
         <span class="dd-bc">{country.cur}</span>
         <span class="dd-cv" aria-hidden="true">▾</span>
       </button>
-      <div class="dd-p" aria-label={t(lang, "country")} hidden>
-        <div class="dd-s"><input class="dd-si" type="search" placeholder={t(lang, "search_country")} aria-label={t(lang, "search_country")} autocomplete="off" /></div>
+      <div class="dd-p" id="dd-cc-panel" role="group" aria-label={t(lang, "country")} hidden>
+        <div class="dd-s"><input class="dd-si" type="search" placeholder={t(lang, "search_country")} aria-label={t(lang, "search_country")} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" /></div>
         {countryOpts.map((o) => (
           <a class="dd-i" aria-current={o.code === country.code ? "true" : undefined} href={o.href} data-pref={o.href} data-search={`${o.name} ${o.full} ${o.code} ${o.cur} ${o.curName}`}><span class="dd-fl" aria-hidden="true">{flagOf(o.code)}</span><span class="dd-tx">{o.name}<small>{o.curName} · {o.cur}</small></span>{o.code === country.code && <span class="dd-ck" aria-hidden="true">✓</span>}</a>
         ))}
       </div>
     </div>
     <div class="dd dd-lg">
-      <button class="dd-b" type="button" aria-haspopup="true" aria-expanded="false">
+      <button class="dd-b" type="button" aria-expanded="false" aria-controls="dd-lg-panel">
         <span class="dd-bt">{curLang?.native}</span>
         <span class="dd-cv" aria-hidden="true">▾</span>
       </button>
-      <div class="dd-p" aria-label={t(lang, "language")} hidden>
+      <div class="dd-p" id="dd-lg-panel" role="group" aria-label={t(lang, "language")} hidden>
         {langOpts.map((l) => (
-          <a class="dd-i" aria-current={l.code === lang ? "true" : undefined} href={l.href} data-pref={l.href}><span class="dd-tx">{l.native}</span>{l.code === lang && <span class="dd-ck" aria-hidden="true">✓</span>}</a>
+          <a class="dd-i" aria-current={l.code === lang ? "true" : undefined} href={l.href} data-pref={l.href}><span class="dd-tx" lang={l.code} dir="auto">{l.native}</span>{l.code === lang && <span class="dd-ck" aria-hidden="true">✓</span>}</a>
         ))}
       </div>
     </div>
-    <button class="ic" id="theme-btn" type="button" aria-label={t(lang, "theme")}>◐</button>
+    <button class="ic" id="theme-btn" type="button" aria-label={t(lang, "theme")} aria-pressed="false">◐</button>
   </div><div class="hd-nav"><nav class="nav" aria-label={t(lang, "nav_main")}>
       {KINDS.map((k) => (
         <div class="nvp">
@@ -329,36 +344,36 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
           </div>
         </div>
       ))}
-      {pageExists(lang, country, "rates", allSlugs) && <a href={url(lang, country.code, "rates")} class:list={{ on: slug === "rates" }}>{t(lang, "nav_rates")}</a>}
-      <a href={`/${lang}/crypto/`}>{t(lang, "cat_crypto")}</a>
-      {pageExists(lang, country, "calculators", allSlugs) && <a href={url(lang, country.code, "calculators")} class:list={{ on: slug === "calculators" }}>{t(lang, "nav_calc")}</a>}
-      {pageExists(lang, country, "compare", allSlugs) && <a href={url(lang, country.code, "compare")} class:list={{ on: slug === "compare" }}>{t(lang, "nav_compare")}</a>}
-      {hasCosts(country.code) && <a href={url(lang, country.code, "costs")} class:list={{ on: slug === "costs" }}>{t(lang, "nav_costs")}</a>}
-      {hasCoins(country.code) && <a href={url(lang, country.code, "coins")} class:list={{ on: slug === "coins" }}>{t(lang, "nav_coins")}</a>}
-      {IS_WORLD && hasCityPage(lang, country.code) && <a href={url(lang, country.code, "cities")} class:list={{ on: slug === "cities" }}>{cstr(lang, "nav_cities")}</a>}
-      <a href={`/${lang}/news/`}>{lang === "ar" ? "الأخبار والموجز" : lang === "en" ? "News & brief" : t(lang, "nw_title")}</a>
-      <a href={`/${lang}/my-gold/`}>{t(lang, "mg_nav")}</a>
-      <a href={`/${lang}/developers/`}>{t(lang, "nav_dev")}</a>
+      {pageExists(lang, country, "rates", allSlugs) && <a href={url(lang, country.code, "rates")} class:list={{ on: slug === "rates" }} aria-current={slug === "rates" ? "page" : undefined}>{t(lang, "nav_rates")}</a>}
+      <a href={`/${lang}/crypto/`} class:list={{ on: path === `/${lang}/crypto/` }} aria-current={path === `/${lang}/crypto/` ? "page" : undefined}>{t(lang, "cat_crypto")}</a>
+      {pageExists(lang, country, "calculators", allSlugs) && <a href={url(lang, country.code, "calculators")} class:list={{ on: slug === "calculators" }} aria-current={slug === "calculators" ? "page" : undefined}>{t(lang, "nav_calc")}</a>}
+      {pageExists(lang, country, "compare", allSlugs) && <a href={url(lang, country.code, "compare")} class:list={{ on: slug === "compare" }} aria-current={slug === "compare" ? "page" : undefined}>{t(lang, "nav_compare")}</a>}
+      {hasCosts(country.code) && <a href={url(lang, country.code, "costs")} class:list={{ on: slug === "costs" }} aria-current={slug === "costs" ? "page" : undefined}>{t(lang, "nav_costs")}</a>}
+      {hasCoins(country.code) && <a href={url(lang, country.code, "coins")} class:list={{ on: slug === "coins" }} aria-current={slug === "coins" ? "page" : undefined}>{t(lang, "nav_coins")}</a>}
+      {IS_WORLD && hasCityPage(lang, country.code) && <a href={url(lang, country.code, "cities")} class:list={{ on: slug === "cities" }} aria-current={slug === "cities" ? "page" : undefined}>{cstr(lang, "nav_cities")}</a>}
+      <a href={`/${lang}/news/`} class:list={{ on: path === `/${lang}/news/` }} aria-current={path === `/${lang}/news/` ? "page" : undefined}>{lang === "ar" ? "الأخبار والموجز" : lang === "en" ? "News & brief" : t(lang, "nw_title")}</a>
+      <a href={`/${lang}/my-gold/`} class:list={{ on: path === `/${lang}/my-gold/` }} aria-current={path === `/${lang}/my-gold/` ? "page" : undefined}>{t(lang, "mg_nav")}</a>
+      <a href={`/${lang}/developers/`} class:list={{ on: path === `/${lang}/developers/` }} aria-current={path === `/${lang}/developers/` ? "page" : undefined}>{t(lang, "nav_dev")}</a>
     </nav></div></header>
   <slot />
   {/* "Get the app" hub: store URLs come from src/data/app.ts — while a store
       URL is empty its button falls back to the PWA flow (the hub script
       below); when the owner fills a URL in, the button becomes a direct
       store link with no other change. */}
-  <section class="appstrip" id="app" aria-label={t(lang, "app_title")} data-ios={t(lang, "app_ios_steps")} data-android={t(lang, "app_android_steps")} data-pcsteps={t(lang, "app_dl_pc_steps")}>
+  <section class="appstrip" id="app" aria-labelledby="app-h" data-ios={t(lang, "app_ios_steps")} data-android={t(lang, "app_android_steps")} data-pcsteps={t(lang, "app_dl_pc_steps")}>
     <div class="app-main">
-      <div class="app-h">{t(lang, "app_title")}</div>
+      <h2 class="app-h" id="app-h">{t(lang, "app_title")}</h2>
       <p class="app-sub">{t(lang, "app_sub")}</p>
       <div class="app-btns">
         <a class="appbtn" id="app-android" data-appbtn="android" data-store={APP_LINKS.play} href={APP_LINKS.play || "#app"}><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 18c0 .55.45 1 1 1h1v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h2v3.5c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5V19h1c.55 0 1-.45 1-1V8H6v10zM3.5 8C2.67 8 2 8.67 2 9.5v7c0 .83.67 1.5 1.5 1.5S5 17.33 5 16.5v-7C5 8.67 4.33 8 3.5 8zm17 0c-.83 0-1.5.67-1.5 1.5v7c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-7c0-.83-.67-1.5-1.5-1.5zm-4.97-5.84l1.3-1.3c.2-.2.2-.51 0-.71-.2-.2-.51-.2-.71 0l-1.48 1.48C13.85 1.23 12.95 1 12 1c-.96 0-1.86.23-2.66.63L7.85.15c-.2-.2-.51-.2-.71 0-.2.2-.2.51 0 .71l1.31 1.31C6.97 3.26 6 5.01 6 7h12c0-1.99-.97-3.75-2.47-4.84zM10 5H9V4h1v1zm5 0h-1V4h1v1z"/></svg><span>Android</span></a>
         <a class="appbtn" id="app-ios" data-appbtn="ios" data-store={APP_LINKS.appStore} href={APP_LINKS.appStore || "#app"}><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103.402 12.09 1.029 2.01 2.254 4.267 3.864 4.182 1.549-.065 2.137-.999 4.008-.999 1.872 0 2.46.999 4.127.94 1.71-.066 2.793-1.545 3.84-3.56.605-1.185.853-2.333.87-2.393-.04-.017-1.67-.64-2.29-2.532-.495-1.514.404-3.757 1.13-4.76-1.325-1.943-3.38-2.16-4.116-2.19-1.833-.155-3.347.999-4.213.999zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.702"/></svg><span>iPhone</span></a>
         <a class="appbtn" id="app-huawei" data-appbtn="huawei" data-store={APP_LINKS.gallery} href={APP_LINKS.gallery || "#app"}><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 1H7c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm0 18H7V5h10v14z"/></svg><span>Huawei</span></a>
-        <button class="appbtn" id="app-desktop" data-appbtn="desktop" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-1.99.9-1.99 2v10c0 1.1.89 2 1.99 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg><span>{t(lang, "app_dl_pc")}</span></button>
+        <button class="appbtn" id="app-desktop" data-appbtn="desktop" type="button" aria-controls="app-qr"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-1.99.9-1.99 2v10c0 1.1.89 2 1.99 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/></svg><span>{t(lang, "app_dl_pc")}</span></button>
       </div>
-      <p class="app-panel" id="app-panel" hidden></p>
+      <p class="app-panel" id="app-panel" role="status" hidden></p>
     </div>
     <figure class="app-qr" id="app-qr">
-      <img src="/qr.svg" width="112" height="112" alt="QR — radarprice.org" loading="lazy" />
+      <img src="/qr.svg" width="112" height="112" alt="QR — radarprice.org" loading="lazy" decoding="async" />
       <figcaption>radarprice.org</figcaption>
     </figure>
   </section>
@@ -374,15 +389,25 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
   <script>
     // theme toggle, language/country switch (any page keeps its place), remembered choice
     const root = document.documentElement;
-    document.getElementById("theme-btn")?.addEventListener("click", () => {
+    const themeBtn = document.getElementById("theme-btn");
+    const syncThemePressed = () => { const dark = root.getAttribute("data-theme") ? root.getAttribute("data-theme") === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; themeBtn?.setAttribute("aria-pressed", String(dark)); };
+    syncThemePressed();
+    themeBtn?.addEventListener("click", () => {
       const dark = root.getAttribute("data-theme") ? root.getAttribute("data-theme") === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
       const next = dark ? "light" : "dark";
       root.setAttribute("data-theme", next);
+      syncThemePressed();
       try { localStorage.setItem("theme", next); } catch {}
     });
     const mnavBtn = document.getElementById("mnav-btn"), mnavPanel = document.getElementById("mnav-panel");
     mnavBtn?.addEventListener("click", () => { const open = mnavPanel!.hidden; mnavPanel!.hidden = !open; mnavBtn.setAttribute("aria-expanded", String(open)); });
-    if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/sw.js").catch(() => {});
+    // PageSpeed/a11y residual 2026-12-17 (0123): the mobile disclosure had
+    // no Escape path (dropdowns and the app dialog both do) — Escape inside
+    // the panel or on its button closes it and returns focus to the button.
+    const closeMnav = () => { if (mnavPanel && !mnavPanel.hidden) { mnavPanel.hidden = true; mnavBtn?.setAttribute("aria-expanded", "false"); mnavBtn?.focus(); } };
+    mnavPanel?.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMnav(); });
+    mnavBtn?.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMnav(); });
+    if ("serviceWorker" in navigator && location.protocol === "https:") { const regSW = () => navigator.serviceWorker.register("/sw.js").catch(() => {}); if (document.readyState === "complete") regSW(); else addEventListener("load", regSW, { once: true }); }
     // "Get the app" hub + corner download card. The card (#pwa) is a slim
     // bottom-corner call-to-action (three platform icons + the lime
     // "get the app" button; the icons replaced the old "download the
@@ -406,7 +431,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       const huawei = /huawei|honor|hmscore/i.test(ua);
       const android = /android/i.test(ua);
       const panel = document.getElementById("app-panel");
-      const showPanel = (msg?: string) => { if (panel && msg) { panel.textContent = msg; panel.hidden = false; } };
+      const showPanel = (msg?: string) => { if (panel && msg) { panel.hidden = false; panel.textContent = msg; } }; // 0126: unhide first, role=status announces the text set after
       const dismissed = () => { try { return !!localStorage.getItem("rp_pwa_x"); } catch { return true; } };
       let deferred: any = null;
       const showBar = () => {
@@ -425,19 +450,30 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       const popQr = document.getElementById("apppop-qr");
       const popMsg = document.getElementById("apppop-msg");
       const storeOf = (id: string) => document.getElementById(id)?.dataset.store || "";
+      // PageSpeed/a11y residual 2026-12-17: the popup declares
+      // aria-modal="true", so Tab must stay inside it and closing must
+      // return focus to the opener (previously focus escaped to the page
+      // behind the modal and was lost on Escape).
+      let popReturnFocus: HTMLElement | null = null;
       const openPop = (mode: "choose" | "ios" | "android") => {
         if (!pop) return;
+        if (pop.hidden) popReturnFocus = document.activeElement as HTMLElement | null;
         if (popCh) popCh.hidden = mode !== "choose";
         if (popQr) popQr.hidden = true;
         if (popMsg) {
           const msg = mode === "ios" ? strip?.dataset.ios : mode === "android" ? strip?.dataset.android : undefined;
-          popMsg.textContent = msg ?? "";
           popMsg.hidden = !msg;
+          popMsg.textContent = msg ?? ""; // 0126: unhide first for role=status
         }
         pop.hidden = false;
         document.getElementById("apppop-x")?.focus();
       };
-      const closePop = () => { if (pop) pop.hidden = true; };
+      const closePop = () => {
+        if (!pop || pop.hidden) return;
+        pop.hidden = true;
+        popReturnFocus?.focus?.();
+        popReturnFocus = null;
+      };
       const openApp = async () => {
         const desktop = !ios && !android && !huawei;
         if (desktop) { openPop("choose"); return; }
@@ -469,10 +505,25 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       document.getElementById("pwa-desktop")?.addEventListener("click", () => openPop("choose"));
       document.getElementById("apppop-x")?.addEventListener("click", closePop);
       pop?.addEventListener("click", (e) => { if (e.target === pop) closePop(); });
-      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && pop && !pop.hidden) closePop(); });
+      document.addEventListener("keydown", (e) => {
+        if (!pop || pop.hidden) return;
+        if (e.key === "Escape") { closePop(); return; }
+        if (e.key !== "Tab") return;
+        // 0123: visibility via getClientRects (offsetParent is null for
+        // fixed-position subtrees in some engines, which silently emptied
+        // the trap list), and focus that somehow sits OUTSIDE the modal
+        // (backdrop click leaves it on <body>) is pulled back in instead
+        // of tabbing through the page behind an aria-modal dialog.
+        const f = [...pop.querySelectorAll<HTMLElement>("button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex='-1'])")].filter((el) => el.getClientRects().length > 0);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (!f.includes(document.activeElement as HTMLElement)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+        else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      });
       document.getElementById("apppop-pc")?.addEventListener("click", async () => {
         if (deferred) { deferred.prompt(); await deferred.userChoice; closePop(); return; }
-        if (popMsg && strip?.dataset.pcsteps) { popMsg.textContent = strip.dataset.pcsteps; popMsg.hidden = false; }
+        if (popMsg && strip?.dataset.pcsteps) { popMsg.hidden = false; popMsg.textContent = strip.dataset.pcsteps; } // 0130: unhide first, role=status (the 0126 order fix missed this path)
       });
       document.getElementById("apppop-phone")?.addEventListener("click", () => { if (popQr) popQr.hidden = false; if (popMsg) popMsg.hidden = true; });
       showBar();
@@ -491,6 +542,18 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
         });
       }
     })();
+    // Skip link: anchor jump alone leaves keyboard focus in the header in
+    // some browsers (consumers' <main id="main"> carries no tabindex).
+    // Move focus explicitly; scroll-margin-top in global.css clears the
+    // sticky header. No-JS keeps the plain anchor behaviour.
+    document.querySelector<HTMLAnchorElement>("a.skip")?.addEventListener("click", (e) => {
+      const main = document.getElementById("main");
+      if (!main) return;
+      e.preventDefault();
+      main.setAttribute("tabindex", "-1");
+      main.focus({ preventScroll: false });
+      history.replaceState(null, "", "#main");
+    });
     // Header dropdowns: button + panel of plain anchors (not a listbox: rows are links), so navigation
     // is native (and works with JS off); the click handler only records
     // the remembered choice — the same pref the old <select>s wrote.
@@ -518,18 +581,36 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
         } else resetFilter();
       };
       btn.addEventListener("click", () => setOpen(panel.hidden));
+      // 0123: keyboard focus leaving the dropdown (Tab past the last row)
+      // closes it — previously aria-expanded stayed true and both panels
+      // could sit open together. relatedTarget must be a real element
+      // outside the dropdown, so mouse clicks on rows (relatedTarget null
+      // in some engines) never hide the panel mid-click and eat navigation.
+      dd.addEventListener("focusout", (e) => { const rt = e.relatedTarget as Node | null; if (rt && !dd.contains(rt) && !panel.hidden) setOpen(false); });
       document.addEventListener("click", (e) => { if (!dd.contains(e.target as Node)) setOpen(false); });
       panel.addEventListener("click", (e) => {
         const a = (e.target as HTMLElement).closest<HTMLElement>(".dd-i");
-        if (a?.dataset.pref?.startsWith("/")) { try { localStorage.setItem("pref", JSON.stringify({ path: a.dataset.pref })); document.cookie = "pref=" + encodeURIComponent(a.dataset.pref) + "; Path=/; Max-Age=31536000; SameSite=Lax; Secure"; } catch {} }
+        // 0250: separate tries — when storage access throws (blocked site
+        // data), the cookie mirror must still be written; sharing one try
+        // silently dropped the mirror the root-function gate depends on.
+        if (a?.dataset.pref?.startsWith("/")) { try { localStorage.setItem("pref", JSON.stringify({ path: a.dataset.pref })); } catch {} try { document.cookie = "pref=" + encodeURIComponent(a.dataset.pref) + "; Path=/; Max-Age=31536000; SameSite=Lax; Secure"; } catch {} }
       });
       // PageSpeed agent3 2026-12-16: mirror an existing localStorage pref
       // into a cookie (path only, no identifiers) one publish BEFORE any
       // root redirect Function, so explicit choice stays visible server-side.
-      try { const p = JSON.parse(localStorage.getItem("pref") || "null"); if (p && /^\/[a-z-]+\/[a-z]{2}\//.test(p.path || "") && decodeURIComponent(/(?:^|;\s*)pref=([^;]*)/.exec(document.cookie)?.[1] || "") !== p.path) document.cookie = "pref=" + encodeURIComponent(p.path) + "; Path=/; Max-Age=31536000; SameSite=Lax; Secure"; } catch {}
+      // 0250: a malformed pref cookie (bad % escape from another writer)
+      // made decodeURIComponent throw and skipped the mirror entirely;
+      // treat an undecodable cookie as absent and overwrite it.
+      try { const p = JSON.parse(localStorage.getItem("pref") || "null"); let cur = ""; try { cur = decodeURIComponent(/(?:^|;\s*)pref=([^;]*)/.exec(document.cookie)?.[1] || ""); } catch {} if (p && /^\/[a-z-]+\/[a-z]{2}\//.test(p.path || "") && cur !== p.path) document.cookie = "pref=" + encodeURIComponent(p.path) + "; Path=/; Max-Age=31536000; SameSite=Lax; Secure"; } catch {}
+      // 0315: folded search strings cached on first keystroke (lazy, so
+      // pages where the dropdown never opens pay nothing at boot) —
+      // every input re-normalised all ~215 country rows (NFD +
+      // mark-strip per row per keystroke). Pref mirror above untouched.
+      let folded: string[] | null = null;
       search?.addEventListener("input", () => {
         const q = norm(search.value.trim());
-        for (const i of items) i.classList.toggle("dd-hide", !!q && !norm(i.dataset.search ?? "").includes(q));
+        folded ??= items.map((i) => norm(i.dataset.search ?? ""));
+        items.forEach((i, ix) => i.classList.toggle("dd-hide", !!q && !folded![ix].includes(q)));
       });
       dd.addEventListener("keydown", (e) => {
         if (e.key === "Escape") { setOpen(false); btn.focus(); return; }
@@ -565,6 +646,15 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       const hd = document.querySelector<HTMLElement>(".hd");
       if (!hd) return;
       let lastY = window.scrollY, acc = 0, ticking = false;
+      // PageSpeed 2026-12-17 (forced-reflow insight, 50-77 ms in lab):
+      // cache the header height instead of reading offsetHeight on every
+      // scroll frame right after class toggles dirty layout. ResizeObserver
+      // (fallback: resize/orientationchange) keeps it exact when the
+      // header wraps at a new width or the font swap lands.
+      let hdH = hd.offsetHeight;
+      const measureHd = () => { hdH = hd.offsetHeight; };
+      if ("ResizeObserver" in window) new ResizeObserver(measureHd).observe(hd);
+      else { addEventListener("resize", measureHd, { passive: true }); addEventListener("orientationchange", measureHd); }
       const busy = () =>
         hd.contains(document.activeElement) ||
         !!hd.querySelector('[aria-expanded="true"]') ||
@@ -574,7 +664,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
         const y = Math.max(0, window.scrollY);
         const dy = y - lastY;
         lastY = y;
-        if (y <= hd.offsetHeight) { hd.classList.remove("hd-hide"); acc = 0; return; }
+        if (y <= hdH) { hd.classList.remove("hd-hide"); acc = 0; return; }
         if (busy()) { hd.classList.remove("hd-hide"); acc = 0; return; }
         acc = Math.sign(dy) === Math.sign(acc) ? acc + dy : dy;
         if (acc > 8) { hd.classList.add("hd-hide"); acc = 0; }
@@ -617,10 +707,10 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
         <button class="appbtn" id="apppop-phone" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17 1H7c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm0 18H7V5h10v14z"/></svg><span>{t(lang, "app_dl_phone")}</span></button>
       </div>
       <figure class="apppop-qr" id="apppop-qr" hidden>
-        <img src="/qr.svg" width="148" height="148" alt="QR — radarprice.org" loading="lazy" />
+        <img src="/qr.svg" width="148" height="148" alt="QR — radarprice.org" loading="lazy" decoding="async" />
         <figcaption>{t(lang, "app_dl_qr")}</figcaption>
       </figure>
-      <p class="apppop-msg" id="apppop-msg" hidden></p>
+      <p class="apppop-msg" id="apppop-msg" role="status" hidden></p>
     </div>
   </div>
   {{/* PageSpeed 2026-12-16: shared Adsterra/Adcash banner loader, emitted

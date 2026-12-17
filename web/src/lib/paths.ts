@@ -52,8 +52,14 @@ export const pageExists = (lang: Lang, c: Country, slug: string, assetSlugs: str
  * Three homes are pinned explicitly (owner decision 2026-12-05, first shipped
  * in the main-host dropdown PR) because raw COUNTRIES order would land them
  * on secondary markets (zh → SG, zh-tw → HK, ru → KZ); the natural homes win
- * instead: zh → CN, zh-tw → TW, ru → RU. */
-const HOME_OVERRIDE: Partial<Record<Lang, string>> = { zh: "CN", "zh-tw": "TW", ru: "RU" };
+ * instead: zh → CN, zh-tw → TW, ru → RU. English and Georgian are pinned too
+ * (2026-12-17): allLangsFor() appends ka + en to EVERY country, so the
+ * first-match scan below lands en on EG (first country listing it) and ka on
+ * IE (first country whose base langs are empty, so ka leads its combined
+ * list) — unreachable via switcherHref (both publish everywhere) but wrong
+ * for the /{lang}/p/ country context that now reads this helper. The pins
+ * match the long-standing /en/ → /en/us/ redirect and ka's home GE. */
+const HOME_OVERRIDE: Partial<Record<Lang, string>> = { zh: "CN", "zh-tw": "TW", ru: "RU", en: "US", ka: "GE" };
 export const langHomeCountry = (l: Lang): Country | undefined => { const ov = HOME_OVERRIDE[l]; if (ov) { const pinned = COUNTRIES.find((c) => c.code === ov); if (pinned) return pinned; } return COUNTRIES.find((c) => allLangsFor(c)[0] === l) || COUNTRIES.find((c) => allLangsFor(c).includes(l)); };
 /**
  * Where the language switcher sends a visitor who picks language `l` on a

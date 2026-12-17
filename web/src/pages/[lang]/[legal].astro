@@ -3,17 +3,17 @@ import Base from "../../layouts/Base.astro";
 import AdSlot from "../../components/AdSlot.astro";
 import "../../i18n/load";
 import { LANG_CODES, ALL_LANGS } from "../../data/languages";
-import { COUNTRIES, langsFor } from "../../data/countries";
+import { COUNTRIES } from "../../data/countries";
 import { legalOf, t } from "../../i18n/ui";
 import { DELETION } from "../../data/deletion";
-import { SITE_NAME } from "../../lib/paths";
+import { SITE_NAME, langHomeCountry } from "../../lib/paths";
 export function getStaticPaths() {
   const PAGES = ["about", "terms", "privacy", "disclaimer", "cookies", "contact", "methodology"];
   return LANG_CODES.flatMap((lang) => PAGES.map((legal) => ({ params: { lang, legal }, props: { lang, legal } })));
 }
 const { lang, legal } = Astro.props;
 const alternates = [...ALL_LANGS.map((l) => ({ hreflang: l.code, href: `/${l.code}/${legal}/` })), { hreflang: "x-default", href: `/en/${legal}/` }];
-const country = COUNTRIES.find((c) => langsFor(c)[0] === lang) ?? COUNTRIES.find((c) => langsFor(c).includes(lang)) ?? COUNTRIES.find((c) => c.code === "US")!;
+const country = langHomeCountry(lang) ?? COUNTRIES.find((c) => c.code === "US")!; // 0335: home-country pins (zh->CN, zh-tw->TW, ru->RU, en->US, ka->GE) — the raw first-match scan landed en on IE, zh on SG, zh-tw on HK, ru on KZ
 const title = t(lang, legal);
 const paras = legalOf(lang, legal, SITE_NAME);
 const api = import.meta.env.PUBLIC_API_URL || "https://api.radarprice.org";
@@ -236,20 +236,26 @@ const ui = { ok: t(lang, legal === "contact" ? "contact_ok" : "dev_key"), err: t
     // contact + API-key forms post to the backend; the honeypot field stays empty for people
     const page = document.getElementById("main")!;
     const api = page.dataset.api!, ui = JSON.parse(page.dataset.ui || "{}");
+    const timed = () => { const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 20000); return { signal: ctl.signal, done: () => clearTimeout(tm) }; }; // 0255: a hung POST must not lock the 0134 guard (or leave "…") forever
     for (const [id, path] of [["contact-form", "/api/contact"]] as const) {
       const f = document.getElementById(id) as HTMLFormElement | null;
+      let sending = false; // 0134: double-submit guard (duplicate contact/API-key posts)
       f?.addEventListener("submit", async (e) => {
         e.preventDefault();
+        if (sending) return;
+        sending = true; f.setAttribute("aria-busy", "true");
         const msg = document.getElementById("form-msg")!, out = document.getElementById("key-out");
         msg.className = "msg"; msg.textContent = "…";
+        const ps = timed();
         try {
-          const r = await fetch(api + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.fromEntries(new FormData(f))) });
+          const r = await fetch(api + path, { method: "POST", headers: { "Content-Type": "application/json" }, signal: ps.signal, body: JSON.stringify(Object.fromEntries(new FormData(f))) });
           const j = await r.json();
           if (!r.ok || !j.ok) throw new Error(j.error || "failed");
           msg.className = "msg ok"; msg.textContent = ui.ok;
           if (out && j.key) { out.hidden = false; out.textContent = j.key; }
           if (!out) f.reset();
         } catch { msg.className = "msg err"; msg.textContent = ui.err; }
+        finally { ps.done(); sending = false; f.removeAttribute("aria-busy"); }
       });
     }
   </script>

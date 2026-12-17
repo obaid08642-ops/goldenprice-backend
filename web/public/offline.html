@@ -4,21 +4,24 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <meta name="robots" content="noindex, nofollow" />
+<meta name="description" content="You are offline. Live prices need a connection; pages you already visited may still open." />
+<meta name="theme-color" content="#141d33" />
+<meta name="color-scheme" content="dark" />
 <title>Radar Price — offline</title>
 <style>
-  body { font-family: system-ui, sans-serif; background: #141d33; color: #f0ead8; display: grid; place-items: center; min-height: 100vh; margin: 0; }
+  body { font-family: system-ui, sans-serif; background: #141d33; color: #f0ead8; display: grid; place-items: center; min-height: 100vh; min-height: 100dvh; /* 0320: mobile browser chrome made 100vh taller than the visible area, pushing the retry button below the fold */ margin: 0; }
   main { text-align: center; padding: 2rem; max-width: 26rem; }
   .mark { width: 54px; height: 54px; margin: 0 auto 1rem; border-radius: 50%; border: 2px solid #e9c766; display: grid; place-items: center; color: #e9c766; font-weight: 700; font-size: 1.05rem; letter-spacing: .02em; }
   h1 { font-size: 1.4rem; margin: .2rem 0 .6rem; }
   p { opacity: .85; line-height: 1.5; margin: 0 0 1.4rem; }
-  button { background: #e9c766; color: #141d33; border: 0; border-radius: .6rem; padding: .7rem 1.4rem; font-size: 1rem; font-weight: 600; cursor: pointer; }
+  button { min-height: 44px; background: #e9c766; color: #141d33; border: 0; border-radius: .6rem; padding: .7rem 1.4rem; font-size: 1rem; font-weight: 600; cursor: pointer; }
   a { color: #e9c766; }
   .home { margin-top: 1.1rem; font-size: .95rem; }
 </style>
 </head>
 <body>
-<main>
-  <div class="mark">RP</div>
+<main id="main">
+  <div class="mark" aria-hidden="true">RP</div>
   <h1>You are offline</h1>
   <p>Live prices need a connection. Pages you already visited may still open; everything else will load as soon as you are back online.</p>
   <button onclick="location.reload()">Try again</button>

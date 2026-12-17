@@ -67,10 +67,15 @@ const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");
 }
 
 // 3) dictionaries — every string except asset about-descriptions.
+// 0325: a missing/emptied dict dir used to skip this section silently
+// (vacuous pass); the 97-dict census is the same one check-copy-truth
+// enforces, so a renamed dir now fails here too instead of passing.
+let dictCount = 0;
 for (const dir of ["web/src/i18n/lang", "web/src/i18n/lang-world"]) {
   const abs = path.join(ROOT, dir);
-  if (!fs.existsSync(abs)) continue;
+  if (!fs.existsSync(abs)) { failures.push(`${dir}: dict dir missing — gate not exercised`); continue; }
   for (const f of fs.readdirSync(abs).filter((x) => x.endsWith(".json"))) {
+    dictCount++;
     const dict = JSON.parse(fs.readFileSync(path.join(abs, f), "utf8"));
     const walk = (o, p) => {
       if (typeof o === "string") {
@@ -82,6 +87,7 @@ for (const dir of ["web/src/i18n/lang", "web/src/i18n/lang-world"]) {
     walk(dict, "");
   }
 }
+if (dictCount !== 97) failures.push(`expected 97 dicts phrase-checked, found ${dictCount} — gate not exercised`);
 
 // 4) rendered templates / public generators, comments stripped.
 const TEMPLATES = [
@@ -100,7 +106,7 @@ const TEMPLATES = [
   "mcp-tools.js",
 ];
 for (const rel of TEMPLATES) {
-  if (!fs.existsSync(path.join(ROOT, rel))) continue;
+  if (!fs.existsSync(path.join(ROOT, rel))) { failures.push(`${rel}: template missing — gate not exercised`); continue; }
   const s = read(rel)
     .replace(/\/\*[\s\S]*?\*\//g, "")
     .replace(/<!--[\s\S]*?-->/g, "")
@@ -139,7 +145,7 @@ for (const rel of TEMPLATES) {
   // snapshot-cache.js / api-limits.js also serialise API bodies (shared
   // snapshot sends, origin gzip) — same raw-tag ban applies there.
   for (const rel of ["server.js", "clients.js", "data-quality.js", "data-sources.js", "mcp-tools.js", "snapshot-cache.js", "api-limits.js"]) {
-    if (!fs.existsSync(path.join(ROOT, rel))) continue;
+    if (!fs.existsSync(path.join(ROOT, rel))) { failures.push(`${rel}: payload file missing — gate not exercised`); continue; }
     const s = read(rel);
     for (const [re, why] of RAW_PAYLOAD)
       // statusReport() is admin-only ops (ageHours shape) and keeps the
@@ -148,7 +154,7 @@ for (const rel of TEMPLATES) {
         failures.push(`${rel}: ${why} (payload provider leak)`);
   }
   for (const [rel, re, why] of REQUIRED) {
-    if (!fs.existsSync(path.join(ROOT, rel))) continue;
+    if (!fs.existsSync(path.join(ROOT, rel))) { failures.push(`${rel}: missing ${why} (file absent — gate not exercised)`); continue; }
     if (!re.test(read(rel))) failures.push(`${rel}: missing ${why} (payload neutralisation removed?)`);
   }
   // clients.js neutralises the rates source on three surfaces
@@ -156,19 +162,21 @@ for (const rel of TEMPLATES) {
   if (fs.existsSync(path.join(ROOT, "clients.js"))) {
     const n = (read("clients.js").match(/source: "Radar Price"/g) ?? []).length;
     if (n < 3) failures.push(`clients.js: neutral rates source on ${n}/3 surfaces (/v1/rates, /v1/currencies, MCP get_rates)`);
-  }
+  } else failures.push("clients.js: missing — neutral-source census not exercised");
 }
 
 // 6) JS bundle surface — no upstream-host fallback, no internal
 //    monthly-series tag anywhere under web/src (code or comments:
 //    comments can survive into shipped source maps / HTML).
 {
+  let bundleFiles = 0;
   const walk = (dir) => {
     if (!fs.existsSync(dir)) return;
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
       const abs = path.join(dir, e.name);
       if (e.isDirectory()) { if (e.name !== "keywords" && e.name !== "kw2") walk(abs); }
       else if (/\.(ts|astro|js|mjs)$/.test(e.name)) {
+        bundleFiles++;
         const s = fs.readFileSync(abs, "utf8");
         const m = s.match(/onrender|pinksheet/i);
         if (m) failures.push(`${path.relative(ROOT, abs)}: bundle surface names "${m[0]}" (upstream host / internal tag)`);
@@ -176,13 +184,17 @@ for (const rel of TEMPLATES) {
     }
   };
   walk(path.join(ROOT, "web/src"));
+  if (!bundleFiles) failures.push("web/src: no bundle-surface files scanned — gate not exercised");
 }
 
 // 7) Related-search keyword data + denylist coverage.
 {
   const kwDir = path.join(ROOT, "web/src/data/keywords");
-  if (fs.existsSync(kwDir)) {
+  let kwFiles = 0;
+  if (!fs.existsSync(kwDir)) failures.push("web/src/data/keywords: dir missing — gate not exercised");
+  else {
     for (const f of fs.readdirSync(kwDir).filter((x) => x.endsWith(".json"))) {
+      kwFiles++;
       const data = JSON.parse(fs.readFileSync(path.join(kwDir, f), "utf8"));
       for (const [slug, phrases] of Object.entries(data)) {
         if (!Array.isArray(phrases)) continue;
@@ -193,8 +205,10 @@ for (const rel of TEMPLATES) {
       }
     }
   }
+  if (!kwFiles) failures.push("web/src/data/keywords: no keyword files scanned — gate not exercised");
   const denyPath = path.join(ROOT, "web/src/data/kw2/denylist.json");
-  if (fs.existsSync(denyPath)) {
+  if (!fs.existsSync(denyPath)) failures.push("web/src/data/kw2/denylist.json: missing — denylist coverage not exercised");
+  else {
     const star = JSON.parse(fs.readFileSync(denyPath, "utf8"))["*"] ?? [];
     for (const brand of KW_DENY_REQUIRED)
       if (!star.includes(brand)) failures.push(`web/src/data/kw2/denylist.json: "*" denylist no longer covers "${brand}"`);
@@ -203,10 +217,11 @@ for (const rel of TEMPLATES) {
 
 // 8) README — public repo front page names no provider.
 if (fs.existsSync(path.join(ROOT, "README.md"))) check("README.md", read("README.md"));
+else failures.push("README.md: missing — gate not exercised");
 
 if (failures.length) {
   console.error(`check-source-names: FAIL (${failures.length})`);
   for (const f of failures.slice(0, 30)) console.error(" -", f);
   process.exit(1);
 }
-console.log("check-source-names: OK (no upstream provider named in public copy)");
+console.log(`check-source-names: OK (no upstream provider named in public copy; ${dictCount} dicts checked)`);

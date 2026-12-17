@@ -94,6 +94,9 @@ let curLine: LinePt[] = [];
 let curCandles: CandlePt[] = [];
 let dotEl: HTMLElement | null = null;
 let readoutEl: HTMLElement | null = null;
+let readoutDateEl: HTMLElement | null = null; // 0315: persistent readout nodes (see wireCrosshair)
+let readoutValEl: HTMLElement | null = null;
+let boxRO: ResizeObserver | null = null; // 0315: disconnected when the container swaps
 let curKey = "";
 let fsWired = false;
 let themeWired = false;
@@ -102,17 +105,37 @@ let crossChart: IChartApi | null = null;
 // ---- data shaping: LW Charts needs ascending, unique, second-resolution times
 function shape(points: ChartPoint[]): { line: LinePt[]; candles: CandlePt[] } {
   const byTime = new Map<number, ChartPoint>();
-  for (const p of points) if (Number.isFinite(p.v)) byTime.set(Math.floor(p.x / 1000), p);
+  // 0143: a non-finite x (NaN timestamp from a malformed feed row) keys the
+  // map by NaN and reaches setData as time:NaN; a NaN/Infinity OHLC leg
+  // passes `!= null` below the same way. Both are dropped like a bad close.
+  for (const p of points) if (Number.isFinite(p.v) && Number.isFinite(p.x)) byTime.set(Math.floor(p.x / 1000), p);
   const sorted = [...byTime.entries()].sort((a, b) => a[0] - b[0]);
   const line: LinePt[] = sorted.map(([t, p]) => ({ time: t as UTCTimestamp, value: p.v }));
   const candles: CandlePt[] = sorted
-    .filter(([, p]) => p.o != null && p.h != null && p.l != null)
+    // 0715: finite legs are not enough — a corrupt/adjusted row whose
+    // close (or open) sits outside [low, high], or whose high is below
+    // its low, drew an impossible candle and readout (close 110 over a
+    // high of 105). Such a row keeps its honest line point above and
+    // loses only the candle; consistent candles are unchanged, and if
+    // too few survive the caller's half-series gate falls back to area.
+    .filter(([, p]) => Number.isFinite(p.o) && Number.isFinite(p.h) && Number.isFinite(p.l) &&
+      p.l! <= Math.min(p.o!, p.v) && Math.max(p.o!, p.v) <= p.h!)
     .map(([t, p]) => ({ time: t as UTCTimestamp, open: p.o!, high: p.h!, low: p.l!, close: p.v }));
   return { line, candles };
 }
 
+// 0143: Intl.DateTimeFormat construction is the expensive part and the tick
+// formatter runs per axis label per frame; cache one formatter per
+// (lang, options) instead of rebuilding it on every call.
+const fmtCache = new Map<string, Intl.DateTimeFormat>();
+const cachedFmt = (lang: string, opts: Intl.DateTimeFormatOptions) => {
+  const k = lang + "|" + JSON.stringify(opts);
+  let f = fmtCache.get(k);
+  if (!f) { f = new Intl.DateTimeFormat(lang, opts); fmtCache.set(k, f); }
+  return f;
+};
 const dateFmt = (lang: string, intraday: boolean) =>
-  new Intl.DateTimeFormat(lang, intraday
+  cachedFmt(lang, intraday
     ? { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }
     : { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
@@ -122,15 +145,15 @@ function tickFormatter(time: number, type: TickMarkType): string {
   switch (type) {
     case TickMarkType.Time:
     case TickMarkType.TimeWithSeconds:
-      return new Intl.DateTimeFormat(lang, { hour: "2-digit", minute: "2-digit" }).format(d);
+      return cachedFmt(lang, { hour: "2-digit", minute: "2-digit" }).format(d);
     case TickMarkType.DayOfMonth:
-      return new Intl.DateTimeFormat(lang, { day: "numeric", month: "short", timeZone: "UTC" }).format(d);
+      return cachedFmt(lang, { day: "numeric", month: "short", timeZone: "UTC" }).format(d);
     case TickMarkType.Month:
-      return new Intl.DateTimeFormat(lang, { month: "short", year: "numeric", timeZone: "UTC" }).format(d);
+      return cachedFmt(lang, { month: "short", year: "numeric", timeZone: "UTC" }).format(d);
     case TickMarkType.Year:
-      return new Intl.DateTimeFormat(lang, { year: "numeric", timeZone: "UTC" }).format(d);
+      return cachedFmt(lang, { year: "numeric", timeZone: "UTC" }).format(d);
     default:
-      return new Intl.DateTimeFormat(lang, { day: "numeric", month: "short", timeZone: "UTC" }).format(d);
+      return cachedFmt(lang, { day: "numeric", month: "short", timeZone: "UTC" }).format(d);
   }
 }
 
@@ -153,7 +176,14 @@ function placeDot() {
   dotEl.style.background = col;
   dotEl.style.color = col;
 }
-const placeDotSoon = () => requestAnimationFrame(placeDot);
+// 0315: coalesce — visible-range changes fire many times per pan/zoom
+// frame, and each queued its own rAF + style writes for the same dot.
+let dotQueued = false;
+const placeDotSoon = () => {
+  if (dotQueued) return;
+  dotQueued = true;
+  requestAnimationFrame(() => { dotQueued = false; placeDot(); });
+};
 
 // ---- crosshair readout ------------------------------------------------------
 function wireCrosshair() {
@@ -173,13 +203,11 @@ function wireCrosshair() {
       if (typeof v !== "number") { readoutEl.style.display = "none"; return; }
       values = `${f(v)}${cur.unitLabel ? ` ${cur.unitLabel}` : ""}`;
     }
-    readoutEl.innerHTML = "";
-    const dl = document.createElement("div");
-    dl.className = "cr-d";
-    dl.textContent = when;
-    const vl = document.createElement("div");
-    vl.textContent = values;
-    readoutEl.append(dl, vl);
+    // 0315: persistent nodes, text written only on change — the readout
+    // used to be emptied and rebuilt (2 node creations + append) on every
+    // crosshair move, then measured, forcing sync layout per pointermove.
+    if (readoutDateEl && readoutDateEl.textContent !== when) readoutDateEl.textContent = when;
+    if (readoutValEl && readoutValEl.textContent !== values) readoutValEl.textContent = values;
     readoutEl.style.display = "block";
     const rw = readoutEl.offsetWidth, rh = readoutEl.offsetHeight;
     const cw = container?.clientWidth ?? 0, ch = container?.clientHeight ?? 0;
@@ -270,10 +298,16 @@ function ensureChart(box: HTMLElement) {
   box.innerHTML = "";
   dotEl = document.createElement("span");
   dotEl.className = "c-dot";
+  dotEl.setAttribute("aria-hidden", "true"); // 0143: visual pulse only
   dotEl.style.display = "none";
   readoutEl = document.createElement("div");
   readoutEl.className = "c-readout";
+  readoutEl.setAttribute("aria-hidden", "true"); // 0143: pointer readout; the chart's text alternative is the page data
   readoutEl.style.display = "none";
+  readoutDateEl = document.createElement("div");
+  readoutDateEl.className = "cr-d";
+  readoutValEl = document.createElement("div");
+  readoutEl.append(readoutDateEl, readoutValEl); // 0315: built once, text updated in place
   const p = palette();
   const rtl = document.documentElement.dir === "rtl";
   chart = createChart(box, {
@@ -304,7 +338,9 @@ function ensureChart(box: HTMLElement) {
   });
   box.append(dotEl, readoutEl);
   chart.timeScale().subscribeVisibleLogicalRangeChange(placeDotSoon);
-  new ResizeObserver(placeDotSoon).observe(box);
+  boxRO?.disconnect(); // 0315: a swapped container left its observer (and box) alive forever
+  boxRO = new ResizeObserver(placeDotSoon);
+  boxRO.observe(box);
   wireTheme();
   wireFullscreen();
 }
@@ -312,8 +348,15 @@ function ensureChart(box: HTMLElement) {
 // sameTimesPrefix: every previous timestamp reappears, in order, at the head
 // of the next series — the poll case, where only the tail can have moved.
 function firstDiffIndex<T extends { time: UTCTimestamp }>(prev: T[], next: T[]): number {
+  // 0315: field compare, not JSON.stringify — the poll path serialised
+  // both series (up to ~1,500 points each) on every draw just to find
+  // that only the tail had moved.
   const n = Math.min(prev.length, next.length);
-  for (let i = 0; i < n; i++) if (JSON.stringify(prev[i]) !== JSON.stringify(next[i])) return i;
+  for (let i = 0; i < n; i++) {
+    const a = prev[i] as Record<string, unknown>, b = next[i] as Record<string, unknown>;
+    if (a.time !== b.time || a.value !== b.value || a.open !== b.open ||
+        a.high !== b.high || a.low !== b.low || a.close !== b.close) return i;
+  }
   return prev.length === next.length ? -1 : n;
 }
 
@@ -391,9 +434,20 @@ export function showChart(box: HTMLElement, view: ChartView) {
     const diff = firstDiffIndex(prev as any, next as any);
     if (!prev.length) { (series as any).setData(next); applyWindow(next, view.visibleDays, view.windowStartMs); }
     else if (diff === -1) { /* identical: nothing to do */ }
-    else if (diff >= prev.length - 1) {
+    else if (diff >= prev.length - 1 && next.length >= prev.length) {
       // Poll path: only the last point moved (or new points appended) — move
       // the live point instead of redrawing the whole series.
+      // 1100: a series that SHRANK by exactly one tail point (a corrected
+      // feed dropping its last row, a tail candle turned inconsistent and
+      // filtered by shape()) also lands here — firstDiffIndex returns
+      // next.length, which is prev.length - 1 — but the update loop below
+      // then runs zero times and update() cannot delete, so the removed
+      // point stayed drawn (and crosshair-readable) while curLine/
+      // curCandles and the dot already followed the shorter series.
+      // Shrinking by two or more already fell through to setData. A
+      // shrink now does too (zoom preserved by the branch below, or a
+      // re-window when nothing is left); tail moves and appends are
+      // unchanged.
       for (let i = diff; i < next.length; i++) (series as any).update(next[i]);
     } else if (prev.length && prev[0].time === (next[0] as any)?.time) {
       // Same window, values changed throughout (unit switch): re-set the data

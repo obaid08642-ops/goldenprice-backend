@@ -49,6 +49,9 @@ for (const f of dictFiles) if (!mainCodes.includes(f)) fail(`dictionary ${f}.jso
 for (const c of worldOnlyCodes) if (!worldDictFiles.includes(c)) fail(`language ${c} registered in WORLD_LANGS but src/i18n/lang-world/${c}.json is missing`);
 for (const f of worldDictFiles) if (!worldCodes.includes(f)) fail(`dictionary ${f}.json exists in src/i18n/lang-world but ${f} is not registered in WORLD_LANGS`);
 for (const f of worldDictFiles) { try { JSON.parse(fs.readFileSync(path.join(root, "src/i18n/lang-world", f + ".json"), "utf8")); } catch (e) { fail(`lang-world/${f}.json is not valid JSON: ${e.message}`); } }
+// Main-set dicts get the same validity check (previously only lang-world was
+// parsed, so a corrupt main dictionary passed this gate).
+for (const f of dictFiles) { try { JSON.parse(fs.readFileSync(path.join(root, "src/i18n/lang", f + ".json"), "utf8")); } catch (e) { fail(`lang/${f}.json is not valid JSON: ${e.message}`); } }
 
 // --- 2. wiring both directions ---
 // A language is wired when a country lists it in its base langs, the world
@@ -80,12 +83,17 @@ for (const c of combos) if (!coveredCombos.has(c)) fail(`matrix combo ${c} has n
 
 // --- 4. template keys exist in en.json ---
 const en = JSON.parse(read("src/i18n/lang/en.json"));
+if (!en.ui || typeof en.ui !== "object") fail("en.json has no ui object");
+if (!en.kw || typeof en.kw !== "object") fail("en.json has no kw object");
+en.ui ??= {}; en.kw ??= {};
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]);
 const usedUi = new Set(), usedKw = new Set(), prefixes = new Set();
 for (const f of walk(path.join(root, "src")).filter((f) => /\.(astro|ts)$/.test(f))) {
   const s = fs.readFileSync(f, "utf8");
-  for (const m of s.matchAll(/\bt\(lang, "([a-z0-9_]+)"(\s*\+)?/g)) (m[2] ? prefixes : usedUi).add(m[1]);
-  for (const m of s.matchAll(/\bkwOf\(lang, "([a-z0-9_]+)"/g)) usedKw.add(m[1]);
+  // Any quote style and spacing: t(lang, 'key') / t( lang , `key` ) used to
+  // escape the scan entirely, so a missing key rendered raw unchecked.
+  for (const m of s.matchAll(/\bt\(\s*lang\s*,\s*["'`]([A-Za-z0-9_-]+)["'`](\s*\+)?/g)) (m[2] ? prefixes : usedUi).add(m[1]);
+  for (const m of s.matchAll(/\bkwOf\(\s*lang\s*,\s*["'`]([A-Za-z0-9_-]+)["'`]/g)) usedKw.add(m[1]);
 }
 for (const k of usedUi) if (!(k in en.ui)) fail(`template uses ui key "${k}" which is missing from en.json (renders as the raw key)`);
 for (const p of prefixes) if (!Object.keys(en.ui).some((k) => k.startsWith(p))) fail(`template builds ui keys with prefix "${p}" but en.json has no such key family`);

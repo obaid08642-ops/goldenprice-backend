@@ -17,7 +17,13 @@
 // enumeration hits: /sitemap-<other-lang>.xml → the owning host, and
 // the en/ar-only hub pages (widget/compare/status/partners/
 // data-deletion — getStaticPaths is en/ar in each) → their English hub
-// for every other language this build publishes.
+// for every other language this build publishes. It also generates the
+// language-root redirects /<lang>/ → /<lang>/<home-country>/ for every
+// language this build publishes (2026-12-17): there is no [lang]/index
+// page, so /ar/, /es/, … 404ed while /en/ redirected — and the breadcrumb
+// schema on the crypto/currencies/forecast/news hubs points at /<lang>/
+// for every language. Foreign languages get no root rule here; their
+// /<lang>/* handover above already covers the root.
 //
 // Language sets are parsed from src/data/languages.ts at build time, so
 // adding a language extends the rules with no second list to maintain.
@@ -35,6 +41,27 @@ const file = join(process.cwd(), "dist", "_redirects");
 const isWorld = process.env.BUILD_SET === "world";
 const HOSTS = { main: "https://radarprice.org", world: "https://world.radarprice.org" };
 const EN_AR_HUBS = ["widget", "compare", "status", "partners", "data-deletion"];
+// Language → home country for the /<lang>/ root redirect. Mirrors
+// langHomeCountry() in src/lib/paths.ts (first country whose combined
+// language list leads with the language, else first listing it) including
+// its pins: zh → CN, zh-tw → TW, ru → RU, en → US, ka → GE. A published
+// language missing here fails the build below instead of shipping a 404
+// root — add the home when adding the language, in both places.
+const LANG_HOME = {
+  "en": "US", "ar": "EG", "es": "ES", "fr": "FR", "de": "DE", "pt": "PT", "ru": "RU", "tr": "TR",
+  "id": "ID", "hi": "IN", "zh": "CN", "zh-tw": "TW", "ja": "JP", "ko": "KR", "vi": "VN", "th": "TH",
+  "it": "IT", "nl": "NL", "pl": "PL", "ro": "RO", "el": "GR", "cs": "CZ", "hu": "HU", "sv": "SE",
+  "uk": "UA", "bn": "BD", "ur": "PK", "fa": "IR", "ms": "MY", "sw": "KE", "he": "IL", "sr": "RS",
+  "bg": "BG", "hr": "HR", "sk": "SK", "da": "DK", "no": "NO", "fi": "FI", "az": "AZ", "uz": "UZ",
+  "ne": "NP", "si": "LK", "fil": "PH", "ps": "AF", "am": "ET", "my": "MM", "ml": "IN", "km": "KH",
+  "ta": "IN", "ka": "GE", "hy": "AM", "as": "IN", "gn": "GN", "gu": "IN", "ha": "NG", "ht": "HT",
+  "ig": "NG", "jv": "ID", "su": "ID", "ceb": "PH", "mad": "ID", "min": "ID", "ilo": "PH", "hil": "PH",
+  "tt": "RU", "bal": "PK", "kk": "KZ", "kn": "IN", "ky": "KG", "lo": "LA", "mg": "MG", "mn": "MN",
+  "mr": "IN", "or": "IN", "pa": "IN", "qu": "PE", "rw": "RW", "sd": "PK", "so": "SO", "sq": "AL",
+  "te": "IN", "tg": "TJ", "ti": "ET", "tk": "TM", "yo": "NG", "om": "ET", "ca": "ES", "sl": "SI",
+  "lt": "LT", "lv": "LV", "et": "EE", "ku": "IQ", "ckb": "IQ", "zu": "ZA", "ny": "MW", "sn": "ZW",
+  "xh": "ZA",
+};
 
 // Parse MAIN_LANGS / WORLD_LANGS ({ code, host } entries) from the source
 // of truth. Fails loudly if the shape changes — a silent empty set would
@@ -44,7 +71,21 @@ function langSets() {
   const block = (name) => {
     const m = new RegExp(`const ${name} = \\[([\\s\\S]*?)\\n\\]`).exec(src);
     if (!m) throw new Error(`world-redirects: ${name} block not found in src/data/languages.ts`);
-    return [...m[1].matchAll(/code: "([a-z-]+)"[^}]*host: "(main|world)"/g)].map((x) => ({ code: x[1], host: x[2] }));
+    const parsed = [...m[1].matchAll(/code: "([a-z-]+)"[^}]*host: "(main|world)"/g)].map((x) => ({ code: x[1], host: x[2] }));
+    // Every `code:` entry in the block must parse. An entry the regex
+    // misses (host written before code, a code shape outside [a-z-],
+    // single quotes) used to vanish silently while the count stayed
+    // above the plausibility floor — that language then ships with no
+    // handover rule and wrong-host requests 404, the exact family this
+    // step exists to kill. Fail loud instead.
+    const declared = [...m[1].matchAll(/\bcode:/g)].length;
+    if (parsed.length !== declared) throw new Error(`world-redirects: ${name} declares ${declared} languages but only ${parsed.length} parsed — entry shape changed in src/data/languages.ts`);
+    const seen = new Set();
+    for (const l of parsed) {
+      if (seen.has(l.code)) throw new Error(`world-redirects: duplicate language code "${l.code}" in ${name}`);
+      seen.add(l.code);
+    }
+    return parsed;
   };
   const main = block("MAIN_LANGS");
   const world = block("WORLD_LANGS");
@@ -73,10 +114,18 @@ const GENERATED = [
   /^\/[a-z-]+\/\* https:\/\/(world\.)?radarprice\.org\/[a-z-]+\/:splat 301$/,
   /^\/sitemap-[a-z-]+\.xml https:\/\/(world\.)?radarprice\.org\/sitemap-[a-z-]+\.xml 301$/,
   new RegExp(`^\\/[a-z-]+\\/(${EN_AR_HUBS.join("|")})\\/ \\/en\\/\\1\\/ 301$`),
+  /^\/[a-z-]+\/? \/[a-z-]+\/[a-z]{2}\/ 301$/,
 ];
 const kept = readFileSync(file, "utf8").split(/\r?\n/).filter((line) => line.trim() && !GENERATED.some((re) => re.test(line.trim())));
 
+for (const l of ownBuild) {
+  if (!LANG_HOME[l.code]) {
+    console.error(`world-redirects: no LANG_HOME entry for published language ${l.code} — its /${l.code}/ root would 404. Add it here and keep src/lib/paths.ts langHomeCountry in step.`);
+    process.exit(1);
+  }
+}
 const statik = [
+  ...ownBuild.flatMap((l) => [`/${l.code} /${l.code}/${LANG_HOME[l.code].toLowerCase()}/ 301`, `/${l.code}/ /${l.code}/${LANG_HOME[l.code].toLowerCase()}/ 301`]),
   ...foreign.map((l) => `/sitemap-${l}.xml ${HOSTS[otherHost]}/sitemap-${l}.xml 301`),
   ...ownBuild.filter((l) => l.code !== "en" && l.code !== "ar").flatMap((l) => EN_AR_HUBS.map((p) => `/${l.code}/${p}/ /en/${p}/ 301`)),
 ];

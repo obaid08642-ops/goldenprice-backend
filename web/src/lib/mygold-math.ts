@@ -74,7 +74,10 @@ export function priceHolding(
   const fx = rateOf(rates, displayCur);
   let value: number | null = null;
   if (typeof spot === "number" && Number.isFinite(spot) && spot > 0 && fx != null) {
-    value = (pg / TROY_OZ_G) * spot * fx;
+    const v = (pg / TROY_OZ_G) * spot * fx;
+    // A finite-but-absurd quantity overflows to Infinity; that is not a
+    // price — report unavailable instead of rendering ∞ downstream.
+    value = Number.isFinite(v) ? v : null;
   }
   let cost: number | null = null;
   if (h.buyPrice != null && Number.isFinite(h.buyPrice) && h.buyPrice >= 0 && h.buyCur) {
@@ -82,7 +85,10 @@ export function priceHolding(
       cost = h.buyPrice;
     } else {
       const from = rateOf(rates, h.buyCur);
-      if (from != null && fx != null) cost = (h.buyPrice / from) * fx;
+      if (from != null && fx != null) {
+        const c = (h.buyPrice / from) * fx;
+        cost = Number.isFinite(c) ? c : null;
+      }
     }
   }
   const gain = value != null && cost != null ? value - cost : null;
@@ -115,9 +121,14 @@ export function summarize(
       }
     }
   });
-  const gain = totalCost != null && costedValue != null ? costedValue - totalCost : null;
-  const gainPct = gain != null && totalCost != null && totalCost > 0 ? (gain / totalCost) * 100 : null;
-  const ratio = goldValue != null && silverValue != null && silverValue > 0 ? goldValue / silverValue : null;
+  // Individually finite rows can still sum to Infinity; a non-finite
+  // aggregate is unavailable, never a displayed figure.
+  const fin = (v: number | null): number | null => (v != null && Number.isFinite(v) ? v : null);
+  totalValue = fin(totalValue); totalCost = fin(totalCost); costedValue = fin(costedValue);
+  goldValue = fin(goldValue); silverValue = fin(silverValue);
+  const gain = fin(totalCost != null && costedValue != null ? costedValue - totalCost : null);
+  const gainPct = fin(gain != null && totalCost != null && totalCost > 0 ? (gain / totalCost) * 100 : null);
+  const ratio = fin(goldValue != null && silverValue != null && silverValue > 0 ? goldValue / silverValue : null);
   return {
     rows,
     totalValue,
@@ -133,6 +144,28 @@ export function summarize(
   };
 }
 
+/** Calendar-valid YYYY-MM-DD (round-trip UTC): shape alone let 2026-99-99 and 2026-02-30 through. */
+const validDay = (s: string): boolean => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+  if (!m) return false;
+  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+  return d.getUTCFullYear() === +m[1] && d.getUTCMonth() === +m[2] - 1 && d.getUTCDate() === +m[3];
+};
+
+/** 0351: a holding id is rendered into data-id attributes via innerHTML
+ *  (mygold.ts) and keys edit/delete. It was the one untrusted field
+ *  sanitizeHolding passed through verbatim — any non-empty string, any
+ *  length — while label is escaped at render, buyDate calendar-checked
+ *  and buyCur regex-checked. A shared import file with id
+ *  `"><img src=x onerror=...>` therefore broke out of the attribute and
+ *  executed in the site origin on import, then persisted in
+ *  localStorage. Only the shape this app itself generates
+ *  (Math.random base36, plus -/_ headroom) survives; anything else is
+ *  regenerated, never rendered. */
+const validId = (s: unknown): s is string =>
+  typeof s === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(s);
+const newId = (): string => Math.random().toString(36).slice(2, 10);
+
 /** Validate + normalise one untrusted record (import file / stored JSON). Returns null when unusable. */
 export function sanitizeHolding(x: unknown): Holding | null {
   if (!x || typeof x !== "object") return null;
@@ -144,19 +177,38 @@ export function sanitizeHolding(x: unknown): Holding | null {
   if (!Number.isFinite(purity) || purity <= 0 || purity > 1) return null;
   const bp = o.buyPrice == null ? null : Number(o.buyPrice);
   return {
-    id: typeof o.id === "string" && o.id ? o.id : Math.random().toString(36).slice(2, 10),
+    id: validId(o.id) ? o.id : newId(),
     sym: o.sym as MetalSym,
     qty,
     unit: o.unit === "oz" ? "oz" : "g",
     purity,
     buyPrice: bp != null && Number.isFinite(bp) && bp >= 0 ? bp : null,
     buyCur: typeof o.buyCur === "string" && /^[A-Z]{3}$/.test(o.buyCur) ? o.buyCur : null,
-    buyDate: typeof o.buyDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(o.buyDate) ? o.buyDate : null,
+    buyDate: typeof o.buyDate === "string" && validDay(o.buyDate) ? o.buyDate : null,
     label: typeof o.label === "string" ? o.label.slice(0, 80) : "",
   };
 }
 
 export function sanitizeHoldings(x: unknown): Holding[] {
   if (!Array.isArray(x)) return [];
-  return x.map(sanitizeHolding).filter((h): h is Holding => h != null).slice(0, 500);
+  // 0305: stop at the 500 cap instead of sanitizing the whole
+  // untrusted array first (map+filter+slice walked every record of a
+  // huge import/stored payload even though only 500 can survive).
+  // Same result: the first 500 valid records, in order.
+  const out: Holding[] = [];
+  const seen = new Set<string>();
+  for (const item of x) {
+    const h = sanitizeHolding(item);
+    if (h != null) {
+      // 0351: duplicate ids in an import made edit/delete act on every
+      // row sharing the id (delete filtered all of them, edit rewrote
+      // all of them). First occurrence keeps its id; later duplicates
+      // are regenerated so each row stays individually addressable.
+      while (seen.has(h.id)) h.id = newId();
+      seen.add(h.id);
+      out.push(h);
+      if (out.length >= 500) break;
+    }
+  }
+  return out;
 }

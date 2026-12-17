@@ -28,7 +28,7 @@ const DIST_ICONS = path.resolve(process.cwd(), "dist/icons3d");
 const SIZE = 128;
 const QUALITY = 80;
 
-const files = (await readdir(DIST_ICONS)).filter((f) => /\.webp$/.test(f));
+const files = (await readdir(DIST_ICONS)).filter((f) => /\.webp$/i.test(f));
 if (!files.length) throw new Error(`resize-icons3d: no icons in ${DIST_ICONS}`);
 
 let before = 0, after = 0;
@@ -37,7 +37,13 @@ for (const f of files) {
   const tmp = src + ".tmp.webp";
   before += (await stat(src)).size;
   const meta = await sharp(src).metadata();
-  if ((meta.width ?? 0) <= SIZE) { after += (await stat(src)).size; continue; }
+  // Fail loud means fail loud: unreadable dimensions must not silently
+  // ship the original (a missing width used to read as 0 <= SIZE and
+  // skip), and a tall-but-narrow icon must not skip on width alone.
+  if (!Number.isFinite(meta.width) || !Number.isFinite(meta.height) || meta.width <= 0 || meta.height <= 0) {
+    throw new Error(`resize-icons3d: unreadable dimensions for ${f} (${meta.width}x${meta.height})`);
+  }
+  if (meta.width <= SIZE && meta.height <= SIZE) { after += (await stat(src)).size; continue; }
   await sharp(src)
     .resize(SIZE, SIZE, { fit: "inside", withoutEnlargement: true })
     .webp({ quality: QUALITY, effort: 6 })

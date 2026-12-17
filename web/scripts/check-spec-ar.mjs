@@ -50,6 +50,12 @@ for (const m of specs.matchAll(/"venue":\s*"([^"]+)"/g))
 for (const [venue, n] of venueCounts)
   if (n >= 10 && !venueAr.has(venue))
     fail.push(`venue "${venue}" used by ${n} specs has no Arabic value`);
+// 0325: hours values were script-checked but venue values were not — an
+// English copy-paste into SPEC_VENUE_AR passed; and a specs.ts with no
+// venue strings at all made the venue census 0/0 (vacuous).
+for (const [venue, ar] of venueAr)
+  if (!/[\u0600-\u06FF]/.test(ar)) fail.push(`venue "${venue}" Arabic value has no Arabic script: ${ar}`);
+if (!venueCounts.size) fail.push("no venue strings found in specs.ts — venue gate not exercised");
 
 if (!page.includes("{specVenue}")) fail.push("AssetPage.astro does not render {specVenue}");
 if (!page.includes("{specHours}")) fail.push("AssetPage.astro does not render {specHours}");

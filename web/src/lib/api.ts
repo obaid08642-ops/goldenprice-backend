@@ -28,11 +28,209 @@ async function j(path: string) {
   }
   return null;
 }
+// 0355: rate KEYS were the one unvalidated backend field. Values are
+// guarded at every consumer, but a key flows raw into built HTML
+// (renderRates interpolates it into set:html markup, and currencyName
+// falls back to the raw code for a malformed one), into the currencies
+// page's JSON-in-<script> block (a "</script>..." key breaks out of
+// it) and into JSON-LD names — one malformed/compromised rates payload
+// would bake script into every page at build. Only ISO-shaped codes
+// with a finite positive value survive; junk keys also no longer
+// inflate the >=20 plausibility floor below.
+export function sanitizeRates(raw: unknown): Record<string, number> {
+  if (!raw || typeof raw !== "object") return {};
+  return Object.fromEntries(
+    Object.entries(raw as Record<string, unknown>).filter(
+      ([code, v]) => /^[A-Z]{3}$/.test(code) && typeof v === "number" && Number.isFinite(v) && v > 0,
+    ),
+  ) as Record<string, number>;
+}
+// 0400: the overview item DATE strings were the next unvalidated
+// backend fields. athDay/atlDay/since flow raw into renderStats'
+// HTML string (set:html at build, innerHTML on every live poll) and
+// `since` into the Dataset JSON-LD temporalCoverage inside a
+// <script type="application/ld+json"> block — a "</script>..." value
+// breaks out of it, exactly like the 0355 rate keys. Only date-shaped
+// values survive (YYYY, YYYY-MM or YYYY-MM-DD, the shapes
+// temporalCoverage already assumes); anything else becomes null and
+// every consumer already treats null as "no date to show".
+// 0615: the shape alone still admitted a literally impossible day
+// ("2026-02-31", "2026-04-31", a non-leap "2023-02-29"): no consumer
+// parses these strings, they print them as-is (renderStats, the
+// forecast ATH row, AssetPage prose) and `since` lands verbatim in
+// temporalCoverage, so the site stated a date that never existed.
+// A full YYYY-MM-DD must now also be calendar-valid (days in month,
+// leap years by 4/100/400, checked on the components); the partial
+// YYYY and YYYY-MM shapes stay valid as before.
+const DAY_SHAPE = /^\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?)?$/;
+function validDay(v: string): boolean {
+  if (!DAY_SHAPE.test(v)) return false;
+  if (v.length < 10) return true;
+  const y = +v.slice(0, 4), m = +v.slice(5, 7), d = +v.slice(8, 10);
+  const dim = [31, y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0) ? 29 : 28,
+    31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];
+  return d <= dim;
+}
+export function sanitizeItemDates<T extends Record<string, unknown>>(items: T): T {
+  if (!items || typeof items !== "object") return items;
+  for (const it of Object.values(items)) {
+    if (!it || typeof it !== "object") continue;
+    const rec = it as Record<string, unknown>;
+    for (const k of ["athDay", "atlDay", "since"]) {
+      const v = rec[k];
+      if (v != null && (typeof v !== "string" || !validDay(v))) rec[k] = null;
+    }
+  }
+  return items;
+}
+// 0720: the epoch-ms STAMPS were the next unvalidated backend fields.
+// `updated` (payload assembly) and each item's `t`/`validated` were
+// guarded finite-only (0530), so a seconds-unit value (~1.8e9) passed
+// as January 1970, a negative as 1914 and a far-future/max-Date value
+// as year 9999 / "+275760-09" — baked into sitemap <lastmod> (the
+// slice(0,10) of an expanded-year ISO string is not a valid date),
+// AssetPage/news/crypto/currencies JSON-LD dateModified and
+// temporalCoverage, the truthiness "Updated" label, and live.ts's
+// delta `since=` query (a future stamp asks for changes after a date
+// that has not happened). A stamp on a price this catalog currently
+// quotes cannot predate 2000 (monthly/manual series are still dated
+// in this century; the floor is what separates an ms stamp from a
+// seconds-unit one), and cannot be more than the 2-day future
+// tolerance check-retail/check-datasets already allow for clock skew.
+// Anything else is "no stamp": updated -> undefined (label/date
+// omitted, next poll resyncs instead of delta-ing from junk), item
+// t/validated -> null (every consumer already falls back: sitemap to
+// the payload day, AssetPage to the payload date, live stamp chip to
+// the payload stamp).
+const STAMP_FLOOR_MS = Date.UTC(2000, 0, 1);
+export function plausibleStamp(v: unknown): number | undefined {
+  return typeof v === "number" && Number.isFinite(v) && v >= STAMP_FLOOR_MS && v <= Date.now() + 2 * 86_400_000
+    ? v
+    : undefined;
+}
+export function sanitizeItemStamps<T extends Record<string, unknown>>(items: T): T {
+  if (!items || typeof items !== "object") return items;
+  for (const it of Object.values(items)) {
+    if (!it || typeof it !== "object") continue;
+    const rec = it as Record<string, unknown>;
+    for (const k of ["t", "validated"]) {
+      if (rec[k] != null && plausibleStamp(rec[k]) === undefined) rec[k] = null;
+    }
+  }
+  return items;
+}
+// 0505: item PRICES were the next unvalidated backend field. getData
+// gated GOLD finite-positive and sanitizeRates guarded the FX table,
+// but every other item's price baked raw into the build: a zero,
+// negative, NaN/Infinity or string price rendered as-is (crypto rows /
+// usdValues, home tiles, movers) because consumers only test
+// `price != null`. Every catalog kind is a positive quote (precious /
+// industrial / energy / agri / crypto / stock prices, index points,
+// forex rates — no yields, spreads or electricity; catalog floors are
+// all > 0, WTI included), so anything not a finite positive number
+// becomes null, the existing "no price to show" value. (The daily
+// change percentage is sign-legitimate; it gets its own finite-only
+// rule in 0525, not this positive one.)
+export function sanitizeItemPrices<T extends Record<string, unknown>>(items: T): T {
+  if (!items || typeof items !== "object") return items;
+  for (const it of Object.values(items)) {
+    if (!it || typeof it !== "object") continue;
+    const rec = it as Record<string, unknown>;
+    const v = rec.price;
+    if (v != null && (typeof v !== "number" || !Number.isFinite(v) || v <= 0)) rec.price = null;
+  }
+  return items;
+}
+// 0515: the item STATS were the next unvalidated backend fields.
+// hi52/lo52/ath/atl are extremes of the same positive quotes 0505
+// guards, but baked raw: fmt() only hides non-finite/string values,
+// so a zero/negative extreme rendered as-is (renderStats range/ext
+// rows, forecast/news hi/lo/ath rows) and skewed the range-position
+// and from-high calculations (AssetPage pos/fromHigh, forecast and
+// news rangePos) behind mere `!= null` / `hi > lo` tests. They get
+// the same finite-positive-or-null rule as prices. perf.* are period
+// change percentages: sign AND zero are legitimate there, so only
+// finiteness is required — a NaN/Infinity/string perf value passed
+// the `v != null` row filter (a "—" row with a down class), made
+// Math.abs(perf.d7) pass the >=5 volatility sentence with a "—%"
+// figure, and fed Math.sign trend prose. A non-object perf becomes
+// null; every consumer already treats null as "no stats to show".
+export function sanitizeItemStats<T extends Record<string, unknown>>(items: T): T {
+  if (!items || typeof items !== "object") return items;
+  for (const it of Object.values(items)) {
+    if (!it || typeof it !== "object") continue;
+    const rec = it as Record<string, unknown>;
+    for (const k of ["hi52", "lo52", "ath", "atl"]) {
+      const v = rec[k];
+      if (v != null && (typeof v !== "number" || !Number.isFinite(v) || v <= 0)) rec[k] = null;
+    }
+    const perf = rec.perf;
+    if (perf != null && typeof perf !== "object") rec.perf = null;
+    else if (perf && typeof perf === "object") {
+      const pr = perf as Record<string, unknown>;
+      for (const k of ["d7", "d30", "d90", "ytd", "y1", "y5"]) {
+        const v = pr[k];
+        if (v != null && (typeof v !== "number" || !Number.isFinite(v))) pr[k] = null;
+      }
+    }
+  }
+  return items;
+}
+// 0525: the daily change and the sparkline were the next unvalidated
+// backend fields. changePct is a period change percentage like perf
+// (0515): sign AND zero are legitimate, so only finiteness is
+// required — but a NaN/Infinity/string value passed every consumer's
+// `changePct != null` test: it entered the movers sort in render.ts
+// and news.astro (Infinity sorts as the biggest mover, a NaN
+// comparator scrambles the order, and the news brief then names it
+// the biggest move at "—%"), inflated the priced denominator of the
+// news/crypto breadth counts while counting as neither up nor down,
+// and rendered a "—" chip/row with a down (NaN/string) or up
+// (Infinity) class and arrow, because pct() hides non-finite values
+// but cls()/arrow() only test `>= 0`. Non-finite/non-number becomes
+// null, the existing "no change to show" value. spark is the 7-day
+// price series of the same positive quotes 0505 guards, but baked
+// raw into render.ts spark(): a non-array value throws there
+// (vals.map / spread of a non-iterable) and fails the build, and a
+// NaN/Infinity/string/null/zero/negative point poisons Math.min/max
+// into NaN/Infinity SVG coordinates or a false zero point. Only
+// finite positive points survive, in order; anything else (or a
+// non-array spark) becomes [], the existing "no sparkline" value
+// (FALLBACK ships [], spark() renders "" below two points).
+export function sanitizeItemChangeSpark<T extends Record<string, unknown>>(items: T): T {
+  if (!items || typeof items !== "object") return items;
+  for (const it of Object.values(items)) {
+    if (!it || typeof it !== "object") continue;
+    const rec = it as Record<string, unknown>;
+    const c = rec.changePct;
+    if (c != null && (typeof c !== "number" || !Number.isFinite(c))) rec.changePct = null;
+    const s = rec.spark;
+    rec.spark = Array.isArray(s)
+      ? s.filter((v) => typeof v === "number" && Number.isFinite(v) && v > 0)
+      : [];
+  }
+  return items;
+}
 let cached: Promise<Data> | null = null;
 export function getData(): Promise<Data> {
   return (cached ??= (async () => {
     const [o, r] = await Promise.all([j("/api/overview"), j("/api/rates")]);
     if (!o?.items || !r?.rates) { throw new Error("[web] backend unreachable at build — refusing to publish fallback sample prices as if they were live data"); }
-    return { items: o.items, rates: r.rates, live: true, updated: o.updated || undefined };
+    // A reachable-but-degraded backend answering 200 with empty tables
+    // ({items:{}} / {rates:{}} are truthy) used to pass the check above
+    // and bake a priceless site. Same philosophy: refuse to publish.
+    // GOLD is the core asset every page family prices from; the rate
+    // floor mirrors check-fallback's truncation guard (>=20).
+    const gold = o.items.GOLD?.price;
+    const rates = sanitizeRates(r.rates); // 0355: count/serve only validated codes
+    const rateCount = Object.keys(rates).length;
+    if (typeof gold !== "number" || !Number.isFinite(gold) || gold <= 0 || rateCount < 20 || !(rates.USD > 0)) {
+      throw new Error(`[web] backend tables implausible at build (GOLD=${gold}, rates=${rateCount}) — refusing to publish a priceless build`);
+    }
+    sanitizeItemPrices(o.items); // 0505: finite-positive prices only, else null (no-price)
+    sanitizeItemStats(o.items); // 0515: finite-positive extremes, finite perf, else null (no-stats)
+    sanitizeItemChangeSpark(o.items); // 0525: finite changePct else null; spark finite-positive points else []
+    sanitizeItemStamps(o.items); // 0720: plausible epoch-ms t/validated only, else null (no stamp)
+    return { items: sanitizeItemDates(o.items), rates, live: true, updated: plausibleStamp(o.updated) }; // 0400: date strings validated before HTML/JSON-LD; 0720: assembly stamp plausible or omitted
   })());
 }

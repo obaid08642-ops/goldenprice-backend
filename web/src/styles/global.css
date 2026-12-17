@@ -4,6 +4,13 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lime:#d0f010;--onlime:#131a02;--bg:#0c1120;--card:#151c30;--fg:#f0ead8;--mut:#c2bba6;--glob:#8ec7ee;--sky:#38bdf8;--onsky:#082f49;--line:#26304a;--grid:#6f83ab;--acc:#e9c766;--chartln:#e9c766;--accbg:#2a3350;--thbg:linear-gradient(180deg,#3b3117,#2c2511);--thfg:#f3e9cf;--onacc:#141d33;--ink:#e9c766;--onink:#141d33;--hd:#080d1a;--onhd:#f3e9cf;--hdmut:#a89c80;--hdon:#232c47;--hdonfg:#e9c766;--hdsel:#1a2338;--hdline:#232c47;--up:#34c98a;--dn:#ff7a85;--c1:#e9c766;--c1b:#38301a;--c2:#93a5cc;--c2b:#232c47;--c3:#dfa668;--c3b:#3a2c1c;--c4:#9db8d6;--c4b:#243144;--c5:#a8c69a;--c5b:#26331f;--sh:none;--glass:rgba(19,25,44,.82);--glassline:rgba(243,233,207,.14);--glasssh:0 18px 50px rgba(0,0,0,.55);color-scheme:dark}}
 :root[data-theme="dark"]{--lime:#d0f010;--onlime:#131a02;--bg:#0c1120;--card:#151c30;--fg:#f0ead8;--mut:#c2bba6;--glob:#8ec7ee;--sky:#38bdf8;--onsky:#082f49;--line:#26304a;--grid:#6f83ab;--acc:#e9c766;--chartln:#e9c766;--accbg:#2a3350;--thbg:linear-gradient(180deg,#3b3117,#2c2511);--thfg:#f3e9cf;--onacc:#141d33;--ink:#e9c766;--onink:#141d33;--hd:#080d1a;--onhd:#f3e9cf;--hdmut:#a89c80;--hdon:#232c47;--hdonfg:#e9c766;--hdsel:#1a2338;--hdline:#232c47;--up:#34c98a;--dn:#ff7a85;--c1:#e9c766;--c1b:#38301a;--c2:#93a5cc;--c2b:#232c47;--c3:#dfa668;--c3b:#3a2c1c;--c4:#9db8d6;--c4b:#243144;--c5:#a8c69a;--c5b:#26331f;--sh:none;--glass:rgba(19,25,44,.82);--glassline:rgba(243,233,207,.14);--glasssh:0 18px 50px rgba(0,0,0,.55);color-scheme:dark}
 *{box-sizing:border-box;margin:0}
+/* 0250: the hidden attribute must always win. Component display rules
+   (.wl-star{display:grid}, .form label{display:grid}, .chk{display:flex})
+   outrank the UA [hidden] rule, so the watchlist star and push bell
+   rendered before JS unhid them and form rows JS hides (pay-row,
+   all-row, badge symbol/karat wraps) never hid at all. The per-component
+   [hidden] rules below stay as documentation of intent. */
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{font:16px/1.6 "Inter Tight","Readex Pro",system-ui,sans-serif;background:var(--bg);color:var(--fg)}
 :lang(ar){font-family:"Readex Pro","Inter Tight",system-ui,sans-serif}
@@ -211,7 +218,6 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--accbg) 38%,transp
 td.n{white-space:nowrap}
 tr:last-child td{border:0}
 tbody tr:hover td{background:color-mix(in srgb,var(--lime) 7%,transparent)}
-tr.adrow td{padding:6px}
 th.n,td.n{text-align:end}
 .as{display:flex;align-items:center;gap:10px}.as i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font:normal 700 11px "Inter Tight";background:var(--accbg);color:var(--acc);flex:none}
 .sp{width:92px;height:28px;display:inline-block;vertical-align:middle}
@@ -220,6 +226,12 @@ th.n,td.n{text-align:end}
 .al .b{width:44px;height:44px;border-radius:14px;background:var(--acc);display:grid;place-items:center;color:var(--onacc);font-size:18px}
 .al .go{margin-inline-start:auto;background:var(--ink);color:var(--onink);border-radius:12px;padding:9px 18px;font-weight:600;white-space:nowrap}
 .faq details{border-bottom:1px solid var(--line);padding:12px 0}.faq summary{cursor:pointer;font-weight:600}.faq p{margin-top:8px;color:var(--mut)}
+/* PageSpeed 2026-12-17: FAQ is long, below the fold, and contains no ad
+   slot or sticky rail, so skipping its off-screen layout/paint is safe.
+   contain-intrinsic-size:auto remembers the real height after first render,
+   so scrollbar/anchor jumps do not shift once it has been seen. Tables and
+   ad-bearing sections deliberately do NOT get this (CLS/sticky risk). */
+.faq{content-visibility:auto;contain-intrinsic-size:auto 600px}
 .ft{max-width:1258px;margin:0 auto;padding:6px 20px calc(40px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px;color:var(--mut);font-size:12px}
 .ft nav{display:flex;flex-wrap:wrap;gap:6px 16px;min-width:0}.ft>*{min-width:0}
 h1{font-size:23px;font-weight:800;letter-spacing:-.01em}
@@ -308,7 +320,6 @@ code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px;direction:lt
 .htile .tc{display:block;font-size:12px}
 .htile[hidden]{display:none}
 .catmore{margin-top:12px}
-.catall{display:inline-block;margin-top:12px;margin-inline-start:14px;font-size:13.5px;font-weight:600}
 /* home tools band: full-width icon tiles between the metals sections and
    Energy — a tinted card so the band reads as its own feature, not a table */
 #tools{background-image:linear-gradient(135deg,var(--accbg),var(--card) 78%)}
@@ -450,7 +461,11 @@ code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px;direction:lt
 .dd-i{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;color:var(--fg);font-size:14px;font-weight:500}
 .dd-i.dd-hide{display:none}
 .dd-i:hover,.dd-i:focus-visible{background:var(--accbg);color:var(--fg)}
-.dd-i[aria-selected="true"]{background:var(--accbg)}
+/* 0340: the current country/language item carries aria-current="true"
+   (Base.astro, both dropdowns; the check mark is .dd-ck) — the old
+   [aria-selected] selector matched nothing anywhere, so the current
+   item never got its highlight background. */
+.dd-i[aria-current="true"]{background:var(--accbg)}
 .dd-fl{flex:none;width:36px;height:25px;display:grid;place-items:center;font-size:16px;line-height:1;background:color-mix(in srgb,var(--acc) 13%,transparent);border:1px solid var(--glassline);border-radius:7px;overflow:hidden}
 .dd-b .dd-fl{width:30px;height:21px;font-size:14px}
 .dd-tx{display:grid;min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -842,3 +857,78 @@ input,select,textarea{border-color:color-mix(in srgb,var(--mut) 55%,var(--line))
 .skip{position:absolute;inset-inline-start:8px;top:-60px;z-index:200;background:var(--hd,#141d33);color:#fff;padding:12px 18px;border-radius:0 0 10px 10px;font-size:15px;transition:top .15s}
 .skip:focus{top:0}
 #main:focus{outline:none}
+
+/* PageSpeed residual 2026-12-17 (after #620/#621/#623; #625 covers
+   meta/hreflang/scope/source-maps separately — not repeated here).
+   Remaining tap targets from the 2026-12-16 a11y audit that earlier
+   passes missed, 12px floor for the last micro-labels, and CLS guards
+   that need no post-publish measurement to be safe. Visual glyph size
+   unchanged; only hit area / reserve grows. Needs ar/en screenshots
+   before upload like every header-touching change. */
+.mnc summary{min-height:44px;display:flex;align-items:center}
+.sr button{min-height:44px}
+.nav a{min-height:44px;display:inline-flex;align-items:center}
+footer nav a{padding-block:10px}
+.lv,.ad,#chart .c-readout .cr-d{font-size:12px}
+/* CLS guards: reserve header/nav heights so the web-font swap
+   (desktop CLS 0.115-0.172 measured pre-#620, nav links the top
+   contributor) cannot re-wrap or grow the bars; metric-adjusted
+   @font-face fallback values are NOT invented here — they wait for
+   the post-publish desktop CLS measurement. */
+.hd-nav{min-height:53px}
+img{height:auto}
+
+/* PageSpeed 2026-12-17: marquee paused off-screen (live.ts toggles
+   .tk-off via IntersectionObserver); hover/focus/reduced-motion unchanged. */
+.tk.tk-off .tk-in{animation-play-state:paused}
+
+/* PageSpeed 2026-12-17 (0041): td-has-header — first body cell is now
+   <th scope="row"> (render.ts); style it exactly like the td it replaces
+   so tables do not change visually. .dd-cv was the last 10px text. */
+tbody th{padding:11px 6px;border-bottom:1px solid var(--line);font-size:14px;font-weight:500;color:inherit;white-space:normal}
+th+td{border-inline-start:1px solid var(--line)}
+tbody tr:nth-child(even) th{background:color-mix(in srgb,var(--accbg) 38%,transparent)}
+tbody tr:hover th{background:color-mix(in srgb,var(--lime) 7%,transparent)}
+tr:last-child th{border:0}
+.dd-cv{font-size:12px}
+
+/* PageSpeed residual 2026-12-17 (0055): last infinite animation not covered
+   by reduced-motion (chart dot pulse), and forced-colors visibility for
+   focus/selection outlines that rely on theme colours. */
+@media (prefers-reduced-motion:reduce){#chart .c-dot{animation:none}}
+@media (forced-colors:active){:focus-visible{outline:2px solid CanvasText}.tile.on{outline:2px solid Highlight}.skip:focus{border:1px solid CanvasText}}
+
+/* PageSpeed residual 2026-12-17 (0110): light theme declares its
+   color-scheme too (dark already did) so UA widgets/scrollbars match a
+   forced-light page on a dark OS; stable scrollbar gutter stops the
+   desktop layout shifting when the scrollbar appears (CLS class);
+   #main scroll-margin clears the sticky header for skip-link/anchor
+   jumps. Screenshots ar/en before upload like every layout-touching
+   change; gutter is a no-op with overlay scrollbars (mobile). */
+:root{color-scheme:light}
+html{scrollbar-gutter:stable}
+#main{scroll-margin-top:96px}
+
+/* PageSpeed residual 2026-12-17 (0126): tap targets still under the 44px
+   floor the earlier passes set — app-strip buttons (~36px), mobile-menu
+   links (~27px), nav dropdown rows (~33px), footer nav links (~38px),
+   price-alert list buttons, and plain .btn (~41px). Hit area only;
+   glyphs unchanged. ar/en screenshots before upload, as before. */
+.appbtn,.btn{min-height:44px}
+.mnl a{min-height:44px;display:inline-flex;align-items:center}
+.nvd .nvi{min-height:44px}
+footer nav a{min-height:44px;display:inline-flex;align-items:center}
+.palist .btn{min-height:44px;display:inline-flex;align-items:center}
+
+/* PageSpeed residual 2026-12-17 (0130): last sub-44px targets the earlier
+   floors missed — geo banner buttons (~39px) and the header logo link
+   (~32px; header bar is 64px so no growth) — plus nowrap parity for
+   numeric row headers (td.n already had it; tbody th reset it). */
+.geo button{min-height:44px}
+.lg{min-height:44px}
+tbody th.n{white-space:nowrap}
+
+/* PageSpeed residual 2026-12-17 (0134): reduced-motion coverage for the
+   last transitions the earlier passes missed — tile hover lift, skip-link
+   slide, app splash fade, ad creative fade-in. */
+@media (prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}.skip{transition:none}html.rp-app #rp-splash{transition:none}.adslot iframe,.adslot img{transition:none}}

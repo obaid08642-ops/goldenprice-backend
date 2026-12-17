@@ -33,8 +33,14 @@ const onlySource = arg("source", "");
 const onlySlugs = arg("slugs", "").split(",").filter(Boolean);
 const onlyLangs = arg("langs", "").split(",").filter(Boolean);
 const limit = Number(arg("limit", "200"));
+// 0325: --limit=abc made limit NaN, every slice(0, NaN) empty, and the
+// run still printed DONE with 0 rows (vacuous success). Fail loud.
+if (!Number.isInteger(limit) || limit <= 0) { console.error(`kw-api-ingest: --limit must be a positive integer, got "${arg("limit", "200")}"`); process.exit(2); }
 const outDir = arg("out", path.join(root, "..", "kw-api-out"));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// 0325: no adapter fetch had a timeout — one hung upstream stalled the
+// whole ingestion run forever (harvest scripts already bound theirs).
+const fetchT = (url, init = {}) => fetch(url, { ...init, signal: AbortSignal.timeout(30000) });
 const today = new Date().toISOString().slice(0, 10);
 
 // ---------- candidates from the mastery records ----------
@@ -95,7 +101,7 @@ async function bing(cands, emit) {
   let n = 0;
   for (const c of cands.slice(0, limit)) {
     const q = encodeURIComponent(c.phrase);
-    const stats = await (await fetch(`${base}/GetKeywordStats?q=${q}&country=${(c.markets[0] ?? "").toLowerCase()}&language=${c.lang}&apikey=${key}`)).json().catch(() => null);
+    const stats = await (await fetchT(`${base}/GetKeywordStats?q=${q}&country=${(c.markets[0] ?? "").toLowerCase()}&language=${c.lang}&apikey=${key}`)).json().catch(() => null);
     emit({ ...c, source: "bing-webmaster-api", evidence_class: SOURCES.bing.evidence, raw: stats?.d ?? null, volume_kind: "impressions" });
     if (++n % 20 === 0) await sleep(250);
   }
@@ -108,7 +114,7 @@ async function googleAds(cands, emit) {
   for (const c of cands.slice(0, limit)) { const k = c.lang; if (!byLang.has(k)) byLang.set(k, []); byLang.get(k).push(c); }
   for (const [, group] of byLang) {
     const body = { keywords: group.map((g) => g.phrase), keywordPlanNetwork: "GOOGLE_SEARCH_AND_PARTNERS" };
-    const r = await fetch(GOOGLE_ADS_ENDPOINT.replace("{customerId}", customer), {
+    const r = await fetchT(GOOGLE_ADS_ENDPOINT.replace("{customerId}", customer), {
       method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, body: JSON.stringify(body),
     });
     const j = await r.json().catch(() => null);
@@ -121,7 +127,7 @@ async function gsc(cands, emit) {
   const token = process.env.GSC_ACCESS_TOKEN, site = process.env.GSC_SITE_URL;
   const end = new Date(), start = new Date(Date.now() - 90 * 864e5);
   const body = { startDate: start.toISOString().slice(0, 10), endDate: end.toISOString().slice(0, 10), dimensions: ["query", "country"], rowLimit: 25000 };
-  const r = await fetch(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/searchAnalytics/query`, {
+  const r = await fetchT(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/searchAnalytics/query`, {
     method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, body: JSON.stringify(body),
   });
   const j = await r.json().catch(() => ({ rows: [] }));
@@ -137,7 +143,7 @@ async function gemini(cands, emit) {
   const key = process.env.GEMINI_API_KEY, model = process.env.GEMINI_MODEL || "gemini-flash-latest"; // confirm the current free-tier model name in AI Studio at activation
   const batch = cands.slice(0, limit);
   const prompt = "Classify each keyword phrase: return a JSON array with {phrase, intent} where intent is one of F1 current price, F2 live price, F3 per-unit price, F7 chart/history, F8 conversion, F10 bare head, OTHER. Phrases:\n" + batch.map((c) => c.phrase).join("\n");
-  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+  const r = await fetchT(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
     method: "POST", headers: { "x-goog-api-key": key, "Content-Type": "application/json" },
     body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
   });
@@ -155,7 +161,7 @@ async function naver(cands, emit) {
     const ts = String(Date.now());
     const sig = crypto.createHmac("sha256", secret).update(`${ts}.GET.${uri}`).digest("base64");
     const url = `https://api.searchad.naver.com${uri}?hintKeywords=${encodeURIComponent(group.map((g) => g.phrase.replace(/\s/g, "")).join(","))}&showDetail=1`;
-    const r = await fetch(url, { headers: { "X-Timestamp": ts, "X-API-KEY": apiKey, "X-Customer": customer, "X-Signature": sig } });
+    const r = await fetchT(url, { headers: { "X-Timestamp": ts, "X-API-KEY": apiKey, "X-Customer": customer, "X-Signature": sig } });
     const j = await r.json().catch(() => null);
     for (const g of group) {
       const hit = (j?.keywordList ?? []).find((k) => String(k.relKeyword).replace(/\s/g, "") === g.phrase.replace(/\s/g, ""));
@@ -177,7 +183,10 @@ if (listOnly) {
   console.log("Owner steps for every key: gp-growth/FREE-API-GUIDE-AR.md (Arabic, step-by-step).");
   process.exit(0);
 }
+// 0325: a typo'd --source matched nothing and exited 0 silently.
+if (onlySource && !SOURCES[onlySource]) { console.error(`kw-api-ingest: unknown --source "${onlySource}" (known: ${Object.keys(SOURCES).join(", ")})`); process.exit(2); }
 fs.mkdirSync(outDir, { recursive: true });
+let failed = 0;
 for (const id of Object.keys(SOURCES)) {
   if (onlySource && onlySource !== id) continue;
   const miss = missing(id);
@@ -185,7 +194,17 @@ for (const id of Object.keys(SOURCES)) {
   const file = path.join(outDir, `${id}-${today}.jsonl`);
   const lines = [];
   const emit = (row) => lines.push(JSON.stringify({ ...row, collected_at: today }));
-  await ADAPTERS[id](cands, emit);
-  fs.writeFileSync(file, lines.join("\n") + (lines.length ? "\n" : ""));
-  console.log(`DONE ${id}: ${lines.length} rows -> ${file}`);
+  // 0325: one adapter throwing (network/timeout) used to abort the run
+  // and lose every later source; isolate per source, keep partial rows
+  // already emitted, and exit non-zero at the end if any source failed.
+  try {
+    await ADAPTERS[id](cands, emit);
+    fs.writeFileSync(file, lines.join("\n") + (lines.length ? "\n" : ""));
+    console.log(`DONE ${id}: ${lines.length} rows -> ${file}`);
+  } catch (e) {
+    failed++;
+    if (lines.length) fs.writeFileSync(file, lines.join("\n") + "\n");
+    console.error(`FAIL ${id}: ${e?.message || e} (${lines.length} partial rows ${lines.length ? `kept in ${file}` : "discarded"})`);
+  }
 }
+if (failed) process.exit(1);

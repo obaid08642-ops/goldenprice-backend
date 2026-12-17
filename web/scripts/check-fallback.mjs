@@ -26,12 +26,22 @@ const BAND_DEFAULT = 0.02;
 const BAND_WIDE = { ARS: 0.1, NGN: 0.1, RUB: 0.1 };
 
 const apiPath = process.argv[2] || path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "src", "lib", "api.ts");
-const src = fs.readFileSync(apiPath, "utf-8");
+// Comments are stripped before parsing: a commented-out FALLBACK_AS_OF
+// stamp or rates table must not satisfy the guard for the live code.
+const src = fs.readFileSync(apiPath, "utf-8")
+  .replace(/\/\*[^]*?\*\//g, "")
+  .replace(/^\s*\/\/.*$/gm, "");
 const fail = (msg) => { console.error(`check-fallback: FAIL — ${msg}`); process.exit(1); };
 
 const asOfMatch = /FALLBACK_AS_OF\s*=\s*"(\d{4}-\d{2}-\d{2})"/.exec(src);
 if (!asOfMatch) fail("FALLBACK_AS_OF stamp not found in api.ts — the fallback snapshot must carry its as-of date");
 const asOf = asOfMatch[1];
+{ // calendar-valid, not merely regex-shaped ("2026-02-30" rolls to Mar 2)
+  const [y, m, d] = asOf.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d)
+    fail(`FALLBACK_AS_OF ${asOf} is not a valid calendar date`);
+}
 const ageDays = Math.floor((Date.now() - Date.parse(`${asOf}T00:00:00Z`)) / 864e5);
 if (!(ageDays >= 0)) fail(`FALLBACK_AS_OF ${asOf} is in the future`);
 if (ageDays > MAX_AGE_DAYS) fail(`fallback snapshot is ${ageDays} days old (as of ${asOf}, limit ${MAX_AGE_DAYS}) — re-snapshot FALLBACK in web/src/lib/api.ts from the live /api/rates table and bump FALLBACK_AS_OF`);
@@ -41,7 +51,15 @@ if (fbIdx < 0) fail("const FALLBACK not found in api.ts");
 const ratesMatch = /rates:\s*\{([^}]*)\}/.exec(src.slice(fbIdx));
 if (!ratesMatch) fail("FALLBACK.rates object not found in api.ts");
 const fallback = {};
-for (const m of ratesMatch[1].matchAll(/([A-Z]{3})\s*:\s*([\d.]+)/g)) fallback[m[1]] = Number(m[2]);
+// Strict tokens: the old [\d.]+ scan parsed "1.2.3" as NaN, and NaN
+// deviation comparisons are all false, so a malformed rate passed the
+// band check; "1e2" was silently truncated to 1; duplicates overwrote.
+for (const m of ratesMatch[1].matchAll(/([A-Z]{3})\s*:\s*([^,}\s]+)/g)) {
+  if (!/^\d+(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(m[2]) || !(Number(m[2]) > 0) || !Number.isFinite(Number(m[2])))
+    fail(`FALLBACK rate ${m[1]}: "${m[2]}" is not a positive finite number`);
+  if (m[1] in fallback) fail(`FALLBACK rate ${m[1]} is declared twice`);
+  fallback[m[1]] = Number(m[2]);
+}
 const codes = Object.keys(fallback);
 if (codes.length < 20) fail(`only ${codes.length} fallback rates parsed — the table looks truncated`);
 
@@ -59,7 +77,7 @@ if (!live) {
 const bad = [];
 for (const [cur, val] of Object.entries(fallback)) {
   const ref = live[cur];
-  if (!ref) { bad.push(`${cur}: missing from the live table`); continue; }
+  if (!(typeof ref === "number" && Number.isFinite(ref) && ref > 0)) { bad.push(`${cur}: missing or invalid in the live table`); continue; }
   const band = BAND_WIDE[cur] ?? BAND_DEFAULT;
   const dev = Math.abs(val - ref) / ref;
   if (dev > band) bad.push(`${cur}: fallback ${val} vs live ${ref} = ${(dev * 100).toFixed(1)}% off (band ${(band * 100).toFixed(0)}%)`);

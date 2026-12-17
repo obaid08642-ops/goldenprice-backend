@@ -11,12 +11,19 @@ import { readFileSync } from "node:fs";
 const root = process.env.SPACE_CHECK_ROOT
   ? new URL(`file://${process.env.SPACE_CHECK_ROOT}/`)
   : new URL("../src/", import.meta.url);
-const read = (p) => readFileSync(new URL(p, root), "utf8");
+// Markers must be live markup/CSS, not comments: a commented-out AdSlot
+// or rail rule previously satisfied the contract (and counted toward the
+// density budget). Full-line //, /* */ and <!-- --> comments are stripped,
+// the same discipline check-seo.mjs applies to its needles.
+const stripComments = (s) => s.replace(/<!--[^]*?-->/g, "").replace(/\/\*[^]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+const read = (p) => stripComments(readFileSync(new URL(p, root), "utf8"));
 let fail = 0;
 const need = (file, markers, maxUnits = 6) => {
   const s = read(file);
   for (const m of markers) if (!s.includes(m)) { console.error(`MISSING ${m} in ${file}`); fail++; }
-  const units = [...s.matchAll(/<AdSlot name="(\w+)"/g)].map((x) => x[1]);
+  // Density counts every AdSlot however written (attribute order/quoting);
+  // the old exact-shape scan let extra single-quoted slots escape the budget.
+  const units = [...s.matchAll(/<AdSlot\b[^>]*\bname\s*=\s*["'](\w+)["']/g)].map((x) => x[1]);
   if (units.length > maxUnits) { console.error(`DENSITY ${units.length} units in ${file}`); fail++; }
   return units;
 };

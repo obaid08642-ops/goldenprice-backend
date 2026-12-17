@@ -100,7 +100,9 @@ function walk(a, b, path, errs, stat, code) {
   for (const k of Object.keys(a)) walk(a[k], b[k], path ? `${path}.${k}` : k, errs, stat, code);
   for (const k of Object.keys(b)) if (!(k in a)) errs.push(`extra key ${path}.${k}`);
 }
-for (const code of process.argv.slice(2).filter((a) => !a.startsWith("--dir="))) {
+const codes = process.argv.slice(2).filter((a) => !a.startsWith("--dir="));
+if (!codes.length) { console.log("FAIL: no language codes given (vacuous pass refused)"); process.exit(1); }
+for (const code of codes) {
   const errs = [], stat = { total: 0, same: 0 };
   let d;
   try { d = JSON.parse(fs.readFileSync(`${DIR}/${code}.json`, "utf8")); } catch (e) { console.log(`${code}: INVALID JSON (${e.message})`); bad++; continue; }

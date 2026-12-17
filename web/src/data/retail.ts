@@ -10,8 +10,13 @@ export const RETAIL_COUNTRY_COUNT = Object.keys(byCc).length;
 const medianOf = (xs: number[]): number | null => {
   // A median of <5 countries is not a global basis (was: AU's lone 23%
   // used discount presented site-wide). Null until the sample is real.
-  if (xs.length < 5) return null;
-  const s = [...xs].sort((a, b) => a - b);
+  // Non-finite typicals (NaN/Infinity from a malformed retail file) must not
+  // poison the median: sorting with NaN is unordered and the basis would
+  // render as NaN site-wide. check-retail gates ranges at build; filter here
+  // too so the estimate basis is finite or null, never NaN.
+  const finite = xs.filter((x) => Number.isFinite(x));
+  if (finite.length < 5) return null;
+  const s = [...finite].sort((a, b) => a - b);
   const m = Math.floor(s.length / 2);
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
 };

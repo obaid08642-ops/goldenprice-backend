@@ -25,7 +25,14 @@ export async function GET({ params }: { params: { lang: string } }) {
   // snapshot date). Editorial pages carry no lastmod rather than a
   // fabricated one. When no data date exists, lastmod is omitted — a
   // rebuild with unchanged data must not move any date.
-  const dayOf = (ms?: number | null) => (ms ? new Date(ms).toISOString().slice(0, 10) : "");
+  // 0143: ms is unvalidated backend JSON (data.updated / item t) — a
+  // non-finite or out-of-range value makes toISOString() throw RangeError
+  // and kills the sitemap build; an unusable date is omitted (§7.2).
+  const dayOf = (ms?: number | null) => {
+    if (!ms || !Number.isFinite(ms)) return "";
+    const d = new Date(ms);
+    return Number.isFinite(d.getTime()) ? d.toISOString().slice(0, 10) : "";
+  };
   const dataDay = dayOf(data.updated);
   const assetSlugs = new Set(ASSETS.map((a) => a.slug));
   const assetDay = (slug: string) => {

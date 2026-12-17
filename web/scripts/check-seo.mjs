@@ -4,8 +4,12 @@ import fs from "node:fs";
 let bad = 0;
 const fail = (m) => { console.log("FAIL", m); bad++; };
 const read = (p) => { try { return fs.readFileSync(p, "utf8"); } catch { return ""; } };
+// Needles must be live code/markup, not comments: a commented-out canonical
+// or verification meta previously satisfied every check below.
+const stripComments = (s) => s.replace(/<!--[^]*?-->/g, "").replace(/\/\*[^]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+const readCode = (p) => stripComments(read(p));
 
-const base = read("src/layouts/Base.astro");
+const base = readCode("src/layouts/Base.astro");
 for (const [label, needle] of [
   ["title element", "<title>"], ["meta description", 'name="description"'],
   ["canonical", 'rel="canonical"'], ["hreflang alternates", 'rel="alternate"'],
@@ -27,36 +31,41 @@ for (const name of ["baidu-site-verification", "naver-site-verification"]) {
   if (m && (!m[1] || /placeholder/i.test(m[1]))) fail(`Base.astro ${name} meta carries a placeholder value`);
 }
 
-const asset = read("src/components/AssetPage.astro");
+const asset = readCode("src/components/AssetPage.astro");
 for (const [label, needle] of [
   ["BreadcrumbList JSON-LD", "BreadcrumbList"], ["FAQPage JSON-LD", "FAQPage"],
   ["Dataset JSON-LD", '"Dataset"'], ["direct-answer block", 'class="card ans"'],
   ["x-default alternate", '"x-default"'],
 ]) if (!asset.includes(needle)) fail(`AssetPage.astro missing ${label}`);
 
-const robots = read("src/pages/robots.txt.ts");
+const robots = readCode("src/pages/robots.txt.ts");
 for (const ua of ["Googlebot","Bingbot","Applebot","YandexBot","Baiduspider","Naverbot","Seznambot","DuckDuckBot","GPTBot","OAI-SearchBot","ClaudeBot","PerplexityBot","Google-Extended","CCBot"])
   if (!robots.includes(`"${ua}"`)) fail(`robots.txt.ts crawler list missing ${ua}`);
 if (!robots.includes("Sitemap:")) fail("robots.txt.ts missing Sitemap line");
 
 for (const f of ["src/pages/sitemap.xml.ts", "src/pages/sitemap-[lang].xml.ts", "src/pages/llms.txt.ts", "src/pages/llms-full.txt.ts"])
   if (!fs.existsSync(f)) fail(`missing endpoint ${f}`);
-const sm = read("src/pages/sitemap-[lang].xml.ts");
+const sm = readCode("src/pages/sitemap-[lang].xml.ts");
 if (!sm.includes("lastmod")) fail("per-language sitemap missing lastmod");
 if (!sm.includes("x-default")) fail("per-language sitemap missing x-default hreflang");
 // §7.2 gate: sitemap lastmod must be a data-derived content date, never the
 // build date. Both sitemap endpoints derive it from the data snapshot
 // (data.updated / per-item t) and neither may stamp the current date.
 if (!sm.includes("data.updated")) fail("per-language sitemap lastmod is not derived from the data snapshot (§7.2)");
-const smIndex = read("src/pages/sitemap.xml.ts");
+const smIndex = readCode("src/pages/sitemap.xml.ts");
 if (!smIndex.includes("data.updated")) fail("sitemap index lastmod is not derived from the data snapshot (§7.2)");
 for (const [f, src] of [["src/pages/sitemap-[lang].xml.ts", sm], ["src/pages/sitemap.xml.ts", smIndex]])
-  if (src.includes("new Date().toISOString()")) fail(`${f} stamps the build date as lastmod (§7.2 forbids it)`);
+  if (/new Date\s*\(\s*\)|Date\.now\s*\(/.test(src)) fail(`${f} stamps the build date as lastmod (§7.2 forbids it)`);
 // The real IndexNow key file ships in public/; a placeholder file must
 // never be served again (no-placeholder rule, 2026-12-13 audit).
 if (fs.existsSync("public/indexnow-placeholder.txt")) fail("stale IndexNow placeholder file is being served");
-if (!fs.readdirSync("public").some((f) => /^[0-9a-f]{32}\.txt$/.test(f))) fail("missing real IndexNow key file in public/");
-const headers = read("public/_headers");
+const keyFiles = fs.readdirSync("public").filter((f) => /^[0-9a-f]{32}\.txt$/.test(f));
+if (!keyFiles.length) fail("missing real IndexNow key file in public/");
+// IndexNow verifies ownership by fetching the key file: its body must be
+// exactly the key (the filename stem), not merely a hex-named file.
+for (const f of keyFiles)
+  if (read(`public/${f}`).trim() !== f.slice(0, -4)) fail(`IndexNow key file public/${f} body does not equal its key`);
+const headers = readCode("public/_headers");
 for (const h of ["X-Content-Type-Options", "Cache-Control"]) if (!headers.includes(h)) fail(`_headers missing ${h}`);
 
 

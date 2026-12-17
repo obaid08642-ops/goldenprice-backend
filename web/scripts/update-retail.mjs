@@ -10,19 +10,22 @@ const only = process.argv.slice(2);
 const dealers = JSON.parse(fs.readFileSync("scripts/dealers.json", "utf8")).filter((d) => !only.length || only.includes(d.cc));
 let ov, fx;
 try {
-  ov = await (await fetch(API + "/api/overview")).json(); fx = await (await fetch(API + "/api/rates")).json();
+  ov = await (await fetch(API + "/api/overview", { signal: AbortSignal.timeout(30000) })).json(); fx = await (await fetch(API + "/api/rates", { signal: AbortSignal.timeout(30000) })).json();
 } catch (e) {
   console.error("update-retail: backend unreachable (" + (e.message || e) + ") — aborting without changes");
   process.exit(1);
 }
 if (!ov?.items || !fx?.rates) { console.error("update-retail: backend returned an unexpected shape — aborting without changes"); process.exit(1); }
-const usdOz = ov.items.GOLD.price, today = new Date().toISOString().slice(0, 10);
+const usdOz = ov.items.GOLD?.price, today = new Date().toISOString().slice(0, 10);
+if (!(usdOz > 0) || !Number.isFinite(usdOz)) { console.error("update-retail: backend GOLD price missing/invalid — aborting without changes"); process.exit(1); }
 const num = (s) => { const t = s.replace(/[\s ]/g, "").replace(/,/g, "."); return /^\d+(\.\d+)?$/.test(t) ? Number(t) : null; };
 const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
 const b = await chromium.launch({ proxy: proxy ? { server: proxy } : undefined });
 const ctx = await b.newContext({ ignoreHTTPSErrors: true, userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36" });
 for (const d of dealers) {
-  const rate = d.cur === "USD" ? 1 : fx.rates[d.cur]; const spotG = (usdOz / 31.1035) * rate;
+  const rate = d.cur === "USD" ? 1 : fx.rates[d.cur];
+  if (!(rate > 0) || !Number.isFinite(rate)) { console.log(d.cc, "skipped: no valid", d.cur, "rate from backend"); continue; }
+  const spotG = (usdOz / 31.1035) * rate;
   const p = await ctx.newPage(); let rows = [];
   try {
     await p.goto(d.url, { waitUntil: "domcontentloaded", timeout: 45000 }); await p.waitForTimeout(4000);

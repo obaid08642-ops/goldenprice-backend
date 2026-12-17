@@ -16,9 +16,19 @@ const WARN = 19500;
 if (!fs.existsSync(DIST)) { console.log(`check-filecount: no dist at ${DIST} — build first`); process.exit(1); }
 
 let count = 0;
+const seenDirs = new Set();
 const walk = (dir) => {
+  // Follow symlinked directories: Dirent.isDirectory() is false for a link,
+  // so a symlinked subtree previously counted as ONE file and a cap breach
+  // behind it passed. Realpath set keeps link cycles from recursing forever.
+  let real; try { real = fs.realpathSync(dir); } catch { return; }
+  if (seenDirs.has(real)) return;
+  seenDirs.add(real);
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (e.isDirectory()) walk(path.join(dir, e.name));
+    const p = path.join(dir, e.name);
+    let isDir = e.isDirectory();
+    if (e.isSymbolicLink()) { try { isDir = fs.statSync(p).isDirectory(); } catch { count++; continue; } }
+    if (isDir) walk(p);
     else count++;
   }
 };

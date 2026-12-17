@@ -8,5 +8,8 @@ const m: any = { ...(manual as any) };
 for (const [f, v] of Object.entries(extra)) m[f.match(/\/([A-Z]{2})\.json$/)![1]] = v; // one file per country: parallel work never conflicts
 const d = raw as any;
 export const costsFor = (cc: string): Costs | null => { // automated official feeds (EU, Eurostat) win; costs-manual.json holds hand-checked official figures for other countries
-  const c: Costs = { fuel: d.fuel[cc] ?? m[cc]?.fuel, electricity: d.electricity[cc] ?? m[cc]?.electricity, water: m[cc]?.water, lpg_cylinder: m[cc]?.lpg_cylinder, gas: m[cc]?.gas, bigmac: d.bigmac[cc] }; return c.fuel || c.electricity || c.water || c.lpg_cylinder || c.gas || c.bigmac ? c : null; };
+  // Optional-chain the automated sections: a costs.json missing a whole
+  // section (truncated refresh, hand edit) must degrade to the manual rows,
+  // not throw and fail every page build that asks hasCosts().
+  const c: Costs = { fuel: d.fuel?.[cc] ?? m[cc]?.fuel, electricity: d.electricity?.[cc] ?? m[cc]?.electricity, water: m[cc]?.water, lpg_cylinder: m[cc]?.lpg_cylinder, gas: m[cc]?.gas, bigmac: d.bigmac?.[cc] }; return c.fuel || c.electricity || c.water || c.lpg_cylinder || c.gas || c.bigmac ? c : null; };
 export const hasCosts = (cc: string) => !!costsFor(cc);

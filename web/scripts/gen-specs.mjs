@@ -86,8 +86,26 @@ const OVERRIDES = {
 };
 
 const out = {};
-for (const f of fs.readdirSync(recDir).filter((x) => x.endsWith(".json")).sort()) {
+const recFiles = fs.readdirSync(recDir).filter((x) => x.endsWith(".json")).sort();
+// 0330: an emptied records dir used to regenerate specs.ts with
+// SPECS = {} and exit 0, silently stripping every asset-page spec
+// block. Refuse the empty projection before anything is written.
+if (!recFiles.length) {
+  console.error(`gen-specs: no records in ${recDir} — refusing to overwrite specs.ts with an empty SPECS table`);
+  process.exit(1);
+}
+for (const f of recFiles) {
   const r = JSON.parse(fs.readFileSync(path.join(recDir, f), "utf8"));
+  // 0330: a record without a slug projected under the key "undefined",
+  // and a duplicate slug silently overwrote the earlier record's spec.
+  if (typeof r.slug !== "string" || !r.slug) {
+    console.error(`gen-specs: record ${f} has no slug — refusing to project it under "undefined"`);
+    process.exit(1);
+  }
+  if (out[r.slug]) {
+    console.error(`gen-specs: duplicate slug "${r.slug}" (${f}) — refusing to overwrite the earlier record's spec`);
+    process.exit(1);
+  }
   const vs = r.venues ?? [];
   let venue = vs.slice(0, 3).map(shorten).filter(Boolean).join(" · ");
   const raw = vs.join(" ");
@@ -139,5 +157,11 @@ export const VENUE_HOURS: Record<string, string> = {
 };
 export const SPECS: Record<string, Spec> = ${JSON.stringify(out, null, 1)};
 `;
+// 0330: records present but none carrying a venue is the same empty
+// overwrite as an empty dir — refuse it too.
+if (!Object.keys(out).length) {
+  console.error(`gen-specs: ${recFiles.length} records but 0 with a venue — refusing to overwrite specs.ts with an empty SPECS table`);
+  process.exit(1);
+}
 fs.writeFileSync("src/data/specs.ts", body);
 console.log(`specs.ts: ${Object.keys(out).length} assets, ${Object.values(out).filter((s) => s.size).length} with contract size, ${Object.values(out).filter((s) => s.hours).length} with hours class`);

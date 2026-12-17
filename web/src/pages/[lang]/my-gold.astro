@@ -3,14 +3,15 @@ import Base from "../../layouts/Base.astro";
 import AdSlot from "../../components/AdSlot.astro";
 import "../../i18n/load";
 import { ALL_LANGS, LANG_CODES, bcpOf, type Lang } from "../../data/languages";
-import { COUNTRIES, langsFor } from "../../data/countries";
+import { COUNTRIES } from "../../data/countries";
+import { langHomeCountry } from "../../lib/paths";
 import { t, assetLabel } from "../../i18n/ui";
 import { COINS } from "../../data/coins";
 import { API } from "../../lib/api";
 export function getStaticPaths() { return LANG_CODES.map((lang) => ({ params: { lang }, props: { lang } })); }
 const { lang } = Astro.props as { lang: Lang };
 const alternates = [...ALL_LANGS.map((l) => ({ hreflang: l.code, href: `/${l.code}/my-gold/` })), { hreflang: "x-default", href: "/en/my-gold/" }];
-const country = COUNTRIES.find((c) => langsFor(c)[0] === lang) ?? COUNTRIES.find((c) => langsFor(c).includes(lang)) ?? COUNTRIES.find((c) => c.code === "US")!;
+const country = langHomeCountry(lang) ?? COUNTRIES.find((c) => c.code === "US")!; // 0335: home-country pins (zh->CN, zh-tw->TW, ru->RU, en->US, ka->GE) — the raw first-match scan landed en on IE, zh on SG, zh-tw on HK, ru on KZ
 const title = t(lang, "mg_title");
 const description = t(lang, "mg_desc");
 // WebPage, not WebApplication: SoftwareApplication markup requires a
@@ -79,24 +80,27 @@ const mgParas: string[] = (lang === "en" || arMg) ? (arMg ? [
       <p class="k">{t(lang, "mg_melt_note")} <a href={`/${lang}/${country.code.toLowerCase()}/`}>{t(lang, "mg_prices_link")}</a></p>
       <div class="mg-tools">
         <button type="button" class="btn" id="mg-export">{t(lang, "mg_export")}</button>
+        {/* 0134: hidden file input + unfocusable label made import
+            keyboard-impossible; visually-hidden-but-focusable input with
+            the focus ring painted on its label (input precedes label). */}
+        <input class="mg-file" type="file" id="mg-import-file" accept="application/json" />
         <label class="btn" for="mg-import-file">{t(lang, "mg_import")}</label>
-        <input type="file" id="mg-import-file" accept="application/json" hidden />
       </div>
-      <p class="k dn" id="mg-import-err" style="display:none"></p>
+      <p class="k dn" id="mg-import-err" role="alert" style="display:none"></p>
     </section>
 
     <section class="card">
-      <h2 id="mg-add-title">{t(lang, "mg_add")}</h2>
+      <h2 id="mg-add-title" tabindex="-1">{t(lang, "mg_add")}</h2>
       <form class="form mg-form" id="mg-form">
         <label><span>{t(lang, "mg_asset")}</span>
           <select class="sel" id="mg-sym"><option value="GOLD">{boot.metalNames.GOLD}</option><option value="SILVER">{boot.metalNames.SILVER}</option><option value="PLATINUM">{boot.metalNames.PLATINUM}</option><option value="PALLADIUM">{boot.metalNames.PALLADIUM}</option></select></label>
         <label><span>{t(lang, "mg_preset")}</span><select class="sel" id="mg-preset"><option value="">{t(lang, "mg_preset_custom")}</option></select></label>
         <label><span>{t(lang, "mg_weight")}</span>
-          <span class="mg-wrow"><input type="number" id="mg-qty" min="0" step="any" inputmode="decimal" required /><select class="sel" id="mg-unit"><option value="g">{t(lang, "mg_unit_g")}</option><option value="oz">{t(lang, "mg_unit_oz")}</option></select></span></label>
+          <span class="mg-wrow"><input type="number" id="mg-qty" min="0" step="any" inputmode="decimal" required /><select class="sel" id="mg-unit" aria-label={t(lang, "unit_label")}><option value="g">{t(lang, "mg_unit_g")}</option><option value="oz">{t(lang, "mg_unit_oz")}</option></select></span></label>
         <label id="mg-karat-row"><span>{t(lang, "mg_karat")}</span>
           <select class="sel" id="mg-karat">{KARATS.map((k) => <option value={k}>{k}K</option>)}</select></label>
         <label><span>{t(lang, "mg_buy_price")}</span>
-          <span class="mg-wrow"><input type="number" id="mg-price" min="0" step="any" inputmode="decimal" /><select class="sel" id="mg-buycur"><option value="USD">USD</option></select></span></label>
+          <span class="mg-wrow"><input type="number" id="mg-price" min="0" step="any" inputmode="decimal" /><select class="sel" id="mg-buycur" aria-label={t(lang, "mg_buy_cur")}><option value="USD">USD</option></select></span></label>
         <label><span>{t(lang, "mg_buy_date")}</span><input type="date" id="mg-date" /></label>
         <label><span>{t(lang, "mg_label")}</span><input type="text" id="mg-label" maxlength="80" placeholder={t(lang, "mg_label_ph")} /></label>
         <div class="mg-tools">
@@ -131,6 +135,8 @@ const mgParas: string[] = (lang === "en" || arMg) ? (arMg ? [
     .mg-wrow { display: flex; gap: 8px; }
     .mg-wrow input { flex: 1 1 auto; min-width: 0; }
     .mg-tools { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .mg-file { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+    .mg-file:focus-visible + label { outline: 2px solid var(--acc); outline-offset: 2px; }
     .mg-form { display: grid; gap: 10px; }
     @media (max-width: 640px) { .mg-row { flex-direction: column; } .mg-row-val { text-align: start; } }
   </style>

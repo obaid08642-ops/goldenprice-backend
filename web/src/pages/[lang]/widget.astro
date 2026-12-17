@@ -2,8 +2,8 @@
 import Base from "../../layouts/Base.astro";
 import AdSlot from "../../components/AdSlot.astro";
 import "../../i18n/load";
-import { COUNTRIES, langsFor } from "../../data/countries";
-import { SITE_NAME } from "../../lib/paths";
+import { COUNTRIES } from "../../data/countries";
+import { SITE_NAME, langHomeCountry } from "../../lib/paths";
 import { WIDGET, WIDGET_FEATURED, WIDGET_PICKER_EXTRA } from "../../data/widget";
 import { ASSETS, CORE, KINDS, type Asset } from "../../data/assets";
 import { assetLabel } from "../../i18n/ui";
@@ -18,7 +18,7 @@ const alternates = [
   { hreflang: "ar", href: `/ar/widget/` },
   { hreflang: "x-default", href: `/en/widget/` },
 ];
-const country = COUNTRIES.find((x) => langsFor(x)[0] === lang) ?? COUNTRIES.find((x) => langsFor(x).includes(lang)) ?? COUNTRIES.find((x) => x.code === "US")!;
+const country = langHomeCountry(lang) ?? COUNTRIES.find((c) => c.code === "US")!; // 0335: home-country pins (zh->CN, zh-tw->TW, ru->RU, en->US, ka->GE) — the raw first-match scan landed en on IE, zh on SG, zh-tw on HK, ru on KZ
 // Embed base is the site domain on purpose: /embed/* and /widget.js are
 // proxied to the backend by Pages Functions (web/functions/embed/[symbol].js
 // and web/functions/widget.js.js), so the code this page shows third
@@ -53,7 +53,8 @@ const badgeSlugs = Object.fromEntries(
 const regionNames = (() => { try { return new Intl.DisplayNames([lang], { type: "region" }); } catch { return null; } })();
 const badgeCountries = COUNTRIES.map((c) => ({ code: c.code, cur: c.cur, name: regionNames?.of(c.code) ?? c.code }));
 
-const fmt0 = (n: number) => n.toLocaleString(lang === "ar" ? "ar-EG" : "en");
+const fmt0Fmt = new Intl.NumberFormat(lang === "ar" ? "ar-EG" : "en"); // 0150: one formatter, not toLocaleString per call
+const fmt0 = (n: number) => fmt0Fmt.format(n);
 // Editorial batch 3: deep original piece (EN/AR; this page is EN/AR only).
 // Figures computed from the gallery/picker composition above. No upstream
 // provider named; local figures are labelled estimates where derived.
@@ -73,7 +74,7 @@ const widHead = widAr ? "اختيار ودجت يخدم القارئ لا يزخ
 
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/widget/`} alternates={alternates} title={`${w.title} – ${SITE_NAME}`} description={w.intro}>
-  <main class="m" id="main" tabindex="-1" data-api={api} data-names={JSON.stringify(names)} data-config-api={API} data-badge-slugs={JSON.stringify(badgeSlugs)} data-lang={lang}>
+  <main class="m" id="main" tabindex="-1" data-api={api} data-names={JSON.stringify(names)} data-config-api={API} data-badge-slugs={JSON.stringify(badgeSlugs)} data-lang={lang} data-widget-title={w.title} data-badge-title={w.badgeH}>
     <div class="withrail"><div class="railmain">
     <section class="card prose">
       <h1>{w.title}</h1>
@@ -83,7 +84,7 @@ const widHead = widAr ? "اختيار ودجت يخدم القارئ لا يزخ
       <div class="wg-grid">
         {featured.map((a) => (
           <div class="wg-tile">
-            <iframe src={`${api}/embed/${a.sym}`} width="300" height="118" style="border:0;border-radius:12px;max-width:100%" loading="lazy" title={`${label(a)} price widget`}></iframe>
+            <iframe src={`${api}/embed/${a.sym}`} width="300" height="118" style="border:0;border-radius:12px;max-width:100%" loading="lazy" title={`${label(a)} — ${w.title}`}></iframe>
             <div class="wg-row">
               <span>{label(a)}</span>
               <button class="btn wg-use" type="button" data-sym={a.sym}>{w.useLabel}</button>
@@ -113,9 +114,9 @@ const widHead = widAr ? "اختيار ودجت يخدم القارئ لا يزخ
           </label>
         </div>
         <p>{w.demoNote}</p>
-        <p><iframe id="wg-demo" src={`${api}/embed/GOLD`} width="300" height="118" style="border:0;border-radius:12px;max-width:100%" loading="lazy" title="Radar Price widget demo"></iframe></p>
+        <p><iframe id="wg-demo" src={`${api}/embed/GOLD`} width="300" height="118" style="border:0;border-radius:12px;max-width:100%" loading="lazy" title={`${names.GOLD} — ${w.title}`}></iframe></p>
         <label>{w.codeLabel}<textarea id="wg-code" rows="4" readonly dir="ltr"></textarea></label>
-        <button class="btn" type="button" id="wg-copy" data-copied={w.copiedLabel}>{w.copyLabel}</button>
+        <button class="btn" type="button" id="wg-copy" aria-live="polite" data-copied={w.copiedLabel}>{w.copyLabel}</button>
       </form>
       <section id="wg-badge" hidden>
         <h2>{w.badgeH}</h2>
@@ -170,9 +171,9 @@ const widHead = widAr ? "اختيار ودجت يخدم القارئ لا يزخ
             </label>
           </div>
           <p>{w.demoNote}</p>
-          <p><iframe id="wg-b-demo" width="300" height="118" style="border:0;border-radius:12px;max-width:100%" loading="lazy" title="Radar Price badge demo"></iframe></p>
+          <p><iframe id="wg-b-demo" width="300" height="118" style="border:0;border-radius:12px;max-width:100%" loading="lazy" title={w.badgeH}></iframe></p>
           <label>{w.codeLabel}<textarea id="wg-b-code" rows="4" readonly dir="ltr"></textarea></label>
-          <button class="btn" type="button" id="wg-b-copy" data-copied={w.copiedLabel}>{w.copyLabel}</button>
+          <button class="btn" type="button" id="wg-b-copy" aria-live="polite" data-copied={w.copiedLabel}>{w.copyLabel}</button>
         </form>
       </section>
       <h2>{widHead}</h2>
@@ -198,6 +199,25 @@ const widHead = widAr ? "اختيار ودجت يخدم القارئ لا يزخ
     const page = document.getElementById("main")!;
     const api = page.dataset.api!;
     const names = JSON.parse(page.dataset.names || "{}");
+    // 0310: copy feedback must be earned. Both copy buttons showed the
+    // "copied" label even when clipboard AND the execCommand fallback
+    // failed (execCommand's boolean was ignored and it can throw), and a
+    // second click inside the 1.6 s window captured "copied" as the
+    // label to restore, sticking it forever. One helper: original label
+    // captured once, timer reset per click, label only on real success.
+    const wireCopy = (btn: HTMLButtonElement, codeEl: HTMLTextAreaElement) => {
+      const original = btn.textContent;
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      btn.addEventListener("click", async () => {
+        let ok = false;
+        try { await navigator.clipboard.writeText(codeEl.value); ok = true; }
+        catch { try { codeEl.select(); ok = document.execCommand("copy"); } catch { ok = false; } }
+        if (!ok) return;
+        btn.textContent = btn.dataset.copied || original;
+        clearTimeout(timer);
+        timer = setTimeout(() => { btn.textContent = original; }, 1600);
+      });
+    };
     const sym = document.getElementById("wg-sym") as HTMLSelectElement;
     const method = document.getElementById("wg-method") as HTMLSelectElement;
     const code = document.getElementById("wg-code") as HTMLTextAreaElement;
@@ -206,8 +226,15 @@ const widHead = widAr ? "اختيار ودجت يخدم القارئ لا يزخ
       const s = sym.value;
       code.value = method.value === "script"
         ? `<div data-gp-widget="${s}"></div>\n<script async src="${api}/widget.js"><\/script>`
-        : `<iframe src="${api}/embed/${s}" width="300" height="118" style="border:0;border-radius:12px" loading="lazy" title="${names[s] || s} price"></iframe>`;
-      demo.src = `${api}/embed/${s}`;
+        : `<iframe src="${api}/embed/${s}" width="300" height="118" style="border:0;border-radius:12px" loading="lazy" title="${(names[s] || s).replace(/"/g, "&quot;")} — Radar Price"></iframe>`;
+      // 0134: build() runs on load with the demo already pointing at GOLD;
+      // re-setting src to the same URL reloads the iframe for nothing.
+      const demoUrl = `${api}/embed/${s}`;
+      if (demo.src !== demoUrl) demo.src = demoUrl;
+      // 0250: the demo iframe title follows the chosen symbol in the page
+      // language (it stayed "Radar Price widget demo" on the ar page).
+      const demoTitle = `${names[s] || s} — ${page.dataset.widgetTitle || ""}`;
+      if (demo.title !== demoTitle) demo.title = demoTitle;
     };
     sym.addEventListener("change", build);
     method.addEventListener("change", build);
@@ -215,13 +242,16 @@ const widHead = widAr ? "اختيار ودجت يخدم القارئ لا يزخ
     document.querySelectorAll(".wg-use").forEach((b) => b.addEventListener("click", () => {
       sym.value = (b as HTMLButtonElement).dataset.sym!;
       build();
-      document.getElementById("wg-form")!.scrollIntoView({ behavior: "smooth", block: "start" });
+      // 0134: JS smooth scroll ignores the CSS reduced-motion rules, and
+      // scrolling without moving focus strands keyboard users on the tile.
+      document.getElementById("wg-form")!.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      sym.focus({ preventScroll: true });
     }));
     // Local-price badge generator: revealed only while the owner flag
     // is on (GET /api/embed-badges, partners pattern). Snippet strings
     // mirror buildSnippet() in embed-badge.js — keep the two in sync.
     const badgeSection = document.getElementById("wg-badge")!;
-    fetch(page.dataset.configApi + "/api/embed-badges", { credentials: "omit" })
+    (() => { const ctl = new AbortController(); setTimeout(() => ctl.abort(), 15000); return fetch(page.dataset.configApi + "/api/embed-badges", { credentials: "omit", signal: ctl.signal }); })() // 0300: hung badge config fetch never settled
       .then((r) => (r.ok ? r.json() : null))
       .then((cfg) => {
         if (!cfg || !cfg.enabled) return;
@@ -248,34 +278,23 @@ const widHead = widAr ? "اختيار ودجت يخدم القارئ لا يزخ
           const href = meta.tail
             ? `${api}/${bLang.value}/p/${meta.slug}/`
             : `${api}/${bLang.value}/${cc.value.toLowerCase()}/${meta.slug}/`;
-          const title = `${names[s] || s} · ${cc.value}`;
+          const title = `${names[s] || s} · ${cc.value}`.replace(/"/g, "&quot;"); // 0134: quote-safe inside copied snippet attrs
           bCode.value = bMethod.value === "img"
-            ? `<a href="${href}" target="_blank" rel="noopener"><img src="${api}/embed/badge.svg?sym=${s}&${qs}" width="300" height="118" alt="${title} — Radar Price" loading="lazy" style="border:0;border-radius:12px"></a>`
+            ? `<a href="${href}" target="_blank" rel="noopener"><img src="${api}/embed/badge.svg?sym=${s}&${qs}" width="300" height="118" alt="${title} — Radar Price" loading="lazy" decoding="async" style="border:0;border-radius:12px"></a>`
             : bMethod.value === "script"
               ? `<div data-gp-widget="${s}" data-variant="${v}" data-cc="${cc.value}" data-lang="${bLang.value}"${v === "gold-gram" ? ` data-karat="${karat.value}"` : ""}></div>\n<script async src="${api}/widget.js"><\/script>`
               : `<iframe src="${api}/embed/${s}?${qs}" width="300" height="118" style="border:0;border-radius:12px" loading="lazy" title="${title}"></iframe>`;
-          bDemo.src = `${api}/embed/${s}?${qs}`;
+          const bDemoUrl = `${api}/embed/${s}?${qs}`;
+          if (bDemo.src !== bDemoUrl) bDemo.src = bDemoUrl;
+          const bDemoTitle = `${names[s] || s} · ${cc.value} — ${page.dataset.badgeTitle || ""}`;
+          if (bDemo.title !== bDemoTitle) bDemo.title = bDemoTitle;
         };
         [variant, bSym, cc, bLang, karat, bMethod].forEach((el) => el.addEventListener("change", buildBadge));
-        const bBtn = document.getElementById("wg-b-copy") as HTMLButtonElement;
-        bBtn.addEventListener("click", async () => {
-          try { await navigator.clipboard.writeText(bCode.value); }
-          catch { bCode.select(); document.execCommand("copy"); }
-          const old = bBtn.textContent;
-          bBtn.textContent = bBtn.dataset.copied || old;
-          setTimeout(() => { bBtn.textContent = old; }, 1600);
-        });
+        wireCopy(document.getElementById("wg-b-copy") as HTMLButtonElement, bCode);
         badgeSection.hidden = false;
         buildBadge();
       })
       .catch(() => {});
-    const btn = document.getElementById("wg-copy") as HTMLButtonElement;
-    btn.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(code.value); }
-      catch { code.select(); document.execCommand("copy"); }
-      const old = btn.textContent;
-      btn.textContent = btn.dataset.copied || old;
-      setTimeout(() => { btn.textContent = old; }, 1600);
-    });
+    wireCopy(document.getElementById("wg-copy") as HTMLButtonElement, code);
   </script>
 </Base>

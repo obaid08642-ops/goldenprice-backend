@@ -37,6 +37,11 @@ async function run({ l, cc }) {
     res[key] = [...seen].slice(0, 12);
     await sleep(150);
   }
+  // 0325: suggest() swallows every failure into [], so a network outage
+  // produced an all-empty res that overwrote the previous harvest (with
+  // --only) and then blocked re-harvest forever (exists-check above).
+  // An all-empty result is a failed harvest, not data: keep the old file.
+  if (!Object.values(res).some((a) => a.length)) { console.log(`SKIP ${l}-${gl}: harvest empty (network?) — existing file kept`); done++; return; }
   fs.writeFileSync(out, JSON.stringify(res, null, 1));
   if (++done % 10 === 0) console.log(`${done}/${jobs.length}`);
 }
