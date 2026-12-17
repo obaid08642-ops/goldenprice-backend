@@ -49,6 +49,25 @@ self.addEventListener("fetch", (e) => {
   // cache.put and would reject), and the runtime cache is pruned like NAV
   // so unbounded icon/image caching cannot evict the app shell on quota.
   if (r.headers.has("range")) return;
+  // 1310: the proxied Function surfaces are dynamic price/API answers,
+  // never app-shell statics — but the extension branch below captured
+  // the card image (/api/card/<cc>/<slug>.png) and the embed badge
+  // (/embed/badge.svg) by their .png/.svg suffix, so this worker
+  // cached a price image and served the stale copy first on the next
+  // visit (and indefinitely offline: Cache Storage has no expiry),
+  // against this file's own "prices are never cached here" rule; and
+  // a navigation to /embed/<symbol>, /widget.js, /openapi.json,
+  // /v1/* or /mcp landed in the NAV cache the same way, evicting real
+  // pages and answering offline with a stale dynamic document. Bypass
+  // every Function mount entirely (no respondWith: the browser's own
+  // HTTP cache and the proxies' cache-control govern them, exactly as
+  // for a client with no worker). Entries a pre-fix worker already
+  // stored under these paths become unreachable; cache names are
+  // unchanged, so no shell/nav eviction is forced.
+  if (u.pathname === "/api/card" || u.pathname.startsWith("/api/card/") ||
+      u.pathname.startsWith("/embed/") || u.pathname === "/widget.js" ||
+      u.pathname === "/openapi.json" || u.pathname === "/v1" ||
+      u.pathname.startsWith("/v1/") || u.pathname === "/mcp") return;
   // 0305: cache writes ride e.waitUntil — floating puts raced service
   // worker termination once the response settled, so the runtime/nav
   // copies (the offline shell's whole point) could silently never
