@@ -175,10 +175,12 @@ const chips = rows.slice(0, 12).map((r) => ({ text: `${r.name} ${kwOf(lang, "pri
       </section>
     )}
     <AdSlot name="feed" lang={lang} />
+    {chips.length > 0 && (
     <section class="card">
       <h2>{t(lang, "related_title")}</h2>
       <div class="chipsrow">{chips.map((c) => <a class="chip2" href={c.href}>{c.text}</a>)}</div>
     </section>
+    )}
     <AdSlot name="bottom" lang={lang} />
   </main>
   <script>

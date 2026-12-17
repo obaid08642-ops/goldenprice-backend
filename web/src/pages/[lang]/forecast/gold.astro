@@ -15,6 +15,13 @@ export function getStaticPaths() { return LANG_CODES.map((lang) => ({ params: { 
 const { lang } = Astro.props as { lang: Lang };
 const alternates = [...ALL_LANGS.map((l) => ({ hreflang: l.code, href: `/${l.code}/forecast/gold/` })), { hreflang: "x-default", href: `/en/forecast/gold/` }];
 const country = langHomeCountry(lang) ?? COUNTRIES.find((c) => c.code === "US")!; // 0335: home-country pins (zh->CN, zh-tw->TW, ru->RU, en->US, ka->GE) — the raw first-match scan landed en on IE, zh on SG, zh-tw on HK, ru on KZ
+// Audit 2026-12-17 (duplicate <title>): cs and sk share the exact fc_title
+// string (correct in both). Append the native language name to the
+// <title>/schema name only when another catalogue language shares the
+// exact string — same rule as [legal].astro; <h1> stays untouched.
+const fcTitleRaw = t(lang, "fc_title");
+const fcNative = ALL_LANGS.find((l) => l.code === lang)?.native ?? lang;
+const fcTitle = ALL_LANGS.some((l) => l.code !== lang && t(l.code, "fc_title") === fcTitleRaw) ? `${fcTitleRaw} (${fcNative})` : fcTitleRaw;
 const data = await getData();
 const gold = data.items?.GOLD;
 const price = gold?.price ?? null;
@@ -88,13 +95,13 @@ const fcHead = arF ? "قراءتنا للأهداف — تحليل رادار ا
 const site = (Astro.site?.toString() ?? "").replace(/\/$/, "");
 const api = (import.meta.env.PUBLIC_API_URL as string) || "https://api.radarprice.org";
 const jsonld = [
-  { "@context": "https://schema.org", "@type": "WebPage", name: `${t(lang, "fc_title")} | ${SITE_NAME}`, description: t(lang, "fc_desc"), url: `${site}/${lang}/forecast/gold/`, dateModified: FC.checkedAt },
+  { "@context": "https://schema.org", "@type": "WebPage", name: `${fcTitle} | ${SITE_NAME}`, description: t(lang, "fc_desc"), url: `${site}/${lang}/forecast/gold/`, dateModified: FC.checkedAt },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/${lang}/` }, { "@type": "ListItem", position: 2, name: t(lang, "fc_title"), item: `${site}/${lang}/forecast/gold/` }] },
   { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   { "@context": "https://schema.org", "@type": "Dataset", name: t(lang, "fc_table"), description: `${t(lang, "fc_desc")} ${t(lang, "fc_note")}`, license: `${site}/${lang}/terms/`, dateModified: FC.checkedAt, creator: { "@type": "Organization", name: SITE_NAME }, measurementTechnique: t(lang, "dataset_technique_researched"), distribution: { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${api}/api/forecasts` } },
 ];
 ---
-<Base lang={lang} country={country} slug="" path={`/${lang}/forecast/gold/`} alternates={alternates} title={`${t(lang, "fc_title")} | ${SITE_NAME}`} description={t(lang, "fc_desc")} jsonld={jsonld}>
+<Base lang={lang} country={country} slug="" path={`/${lang}/forecast/gold/`} alternates={alternates} title={`${fcTitle} | ${SITE_NAME}`} description={t(lang, "fc_desc")} jsonld={jsonld}>
   <main class="m" id="main" tabindex="-1">
     <div class="withrail"><div class="railmain">
     <section class="card prose"><h1>{t(lang, "fc_title")}</h1><p>{t(lang, "fc_desc")}</p></section>

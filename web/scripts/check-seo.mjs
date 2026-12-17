@@ -65,12 +65,15 @@ if (!keyFiles.length) fail("missing real IndexNow key file in public/");
 // exactly the key (the filename stem), not merely a hex-named file.
 for (const f of keyFiles)
   if (read(`public/${f}`).trim() !== f.slice(0, -4)) fail(`IndexNow key file public/${f} body does not equal its key`);
-const headers = readCode("public/_headers");
+const headers = read("public/_headers"); // raw: the /* rule is a path pattern, not a comment
 for (const h of ["X-Content-Type-Options", "Cache-Control"]) if (!headers.includes(h)) fail(`_headers missing ${h}`);
-
 
 // PageSpeed final pass 2026-12-17 guards (meta cap, hreflang reciprocity,
 // table scope, source-map decision). Each fails the build on regression.
+// Restored 2026-12-17 audit-fix: the merged package tree had overwritten
+// this file with a pre-#625 copy, silently dropping every guard below
+// while the regressions they catch were present in the tree. Reads go
+// through readCode so a commented-out needle cannot satisfy a guard.
 if (!base.includes("const metaDesc =")) fail("Base.astro missing 160-char meta description cap");
 if (!base.includes('name="description" content={metaDesc}')) fail("meta description not using capped metaDesc");
 if (!base.includes('property="og:description" content={metaDesc}')) fail("og:description not using capped metaDesc");
@@ -78,20 +81,30 @@ if (!base.includes('property="og:description" content={metaDesc}')) fail("og:des
 // their hreflang cluster must list ALL_LANGS; LANG_CODES (build set only)
 // breaks reciprocity between the two hosts.
 for (const f of ["src/pages/[lang]/currencies.astro", "src/pages/[lang]/developers.astro", "src/pages/[lang]/forecast/gold.astro", "src/pages/[lang]/my-gold.astro", "src/pages/[lang]/news.astro", "src/pages/[lang]/p/index.astro"]) {
-  const src = read(f);
+  const src = readCode(f);
   if (!src.includes("ALL_LANGS.map")) fail(`${f} hreflang alternates must use ALL_LANGS (reciprocity across hosts)`);
   if (/alternates = \[\.\.\.LANG_CODES\.map/.test(src)) fail(`${f} hreflang alternates regressed to LANG_CODES`);
 }
 // City pages: full cluster incl. en, absolute on the world host, x-default.
+// Rule corrected 2026-12-17 audit-fix: cityLangs() on the world build is
+// exactly {en} ∪ world-host languages, so two forms are both complete —
+// (a) every cityLang at HOST_BASE.world + url(…), or (b) the world-host
+// languages (relative hrefs, which Base altHref resolves to the world
+// host) PLUS an explicit en-<CC> self-alternate and x-default as absolute
+// world URLs. The old textual rule banned form (b) outright even though
+// the audit diff had added the en/x-default pushes that make it correct;
+// what must still fail is a world-only filter with NO en self-alternate.
 for (const f of ["src/pages/[lang]/[country]/cities/index.astro", "src/pages/[lang]/[country]/cities/[city].astro"]) {
-  const src = read(f);
-  if (!src.includes("HOST_BASE.world + url(")) fail(`${f} city alternates must be absolute world-host URLs`);
+  const src = readCode(f);
+  const enWorld = src.includes("HOST_BASE.world + url(") || /world\.radarprice\.org" \+ url\("en"/.test(src);
+  if (!enWorld) fail(`${f} city alternates must carry the en self-alternate as an absolute world-host URL`);
   if (!src.includes('"x-default"')) fail(`${f} city alternates missing x-default`);
-  if (src.includes('hostOf(l) === "world"')) fail(`${f} city alternates regressed to world-languages-only (breaks en self-reference)`);
+  if (src.includes('hostOf(l) === "world"') && !/alternates\.push\(\{ hreflang: `en-/.test(src))
+    fail(`${f} city alternates regressed to world-languages-only (breaks en self-reference)`);
 }
 // Root/404/manifest descriptions are static strings: cap them at 160 chars.
 for (const f of ["src/pages/index.astro", "src/pages/404.astro"]) {
-  for (const m of read(f).matchAll(/name="description" content="([^"]*)"|property="og:description" content="([^"]*)"/g))
+  for (const m of readCode(f).matchAll(/name="description" content="([^"]*)"|property="og:description" content="([^"]*)"/g))
     if ((m[1] ?? m[2]).length > 160) fail(`${f} static description exceeds 160 chars`);
 }
 try {
@@ -101,11 +114,11 @@ try {
 } catch { fail("manifest.webmanifest is not valid JSON"); }
 // No public source maps (20,000-file cap + source exposure); the
 // valid-source-maps diagnostic failure is accepted deliberately.
-if (!read("astro.config.mjs").includes("sourcemap: false")) fail("astro.config.mjs must keep sourcemap: false explicit");
+if (!readCode("astro.config.mjs").includes("sourcemap: false")) fail("astro.config.mjs must keep sourcemap: false explicit");
 // Every table header cell carries scope (col/row) — td-has-header audit.
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`]);
 for (const f of walk("src").filter((f) => /\.(astro|ts)$/.test(f)))
-  for (const m of read(f).matchAll(/<th(?=[\s>])[^>]*>/g))
+  for (const m of readCode(f).matchAll(/<th(?=[\s>])[^>]*>/g))
     if (!/\bscope=/.test(m[0])) fail(`${f} table header without scope: ${m[0].slice(0, 60)}`);
 
 console.log(bad ? `check-seo: ${bad} problem(s)` : "check-seo: OK");

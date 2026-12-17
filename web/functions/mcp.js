@@ -152,31 +152,6 @@ export async function onRequest(context) {
   out.delete("cross-origin-opener-policy");
   out.delete("cross-origin-embedder-policy");
   out.delete("permissions-policy");
-  // 1300: leakage/reporting is the channel the strips above did
-  // not close — an upstream Referrer-Policy (unsafe-url is the
-  // dangerous form) meant for the backend's own host governs how
-  // much of this site URL, query string included, the browser
-  // leaks to subresources and outbound navigations, and upstream
-  // Report-To / Reporting-Endpoints / NEL / CSP-Report-Only make
-  // the browser send network-error and violation reports about
-  // this site origin to an endpoint the backend chose. The
-  // site's own Referrer-Policy and CSP-Report-Only in
-  // public/_headers cover static assets only — Pages does not
-  // apply _headers to Function responses — so the upstream
-  // values were the only ones served here. Under the public
-  // 300 s cache where that applies, and card stored them in the
-  // edge cache and 24 h stale copy. No surface here has a
-  // legitimate upstream referrer/reporting policy; strip all
-  // five unconditionally like the headers above. Setting the
-  // site's own Referrer-Policy/reporting on Functions is a
-  // wider owner policy decision, not bundled here. (The
-  // enforced upstream CSP above stays, frame-ancestors aside,
-  // exactly as 1240 left it.)
-  out.delete("referrer-policy");
-  out.delete("report-to");
-  out.delete("reporting-endpoints");
-  out.delete("nel");
-  out.delete("content-security-policy-report-only");
   out.set("cache-control", "no-store");
   // 1145: a same-backend redirect inside this mount is handed back to
   // the client rewritten onto the site origin, so the client re-asks

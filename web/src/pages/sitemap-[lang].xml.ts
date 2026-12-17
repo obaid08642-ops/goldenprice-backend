@@ -25,6 +25,13 @@ export async function GET({ params }: { params: { lang: string } }) {
   // snapshot date). Editorial pages carry no lastmod rather than a
   // fabricated one. When no data date exists, lastmod is omitted — a
   // rebuild with unchanged data must not move any date.
+  // No <changefreq> anywhere (audit 2026-12-17, lane 1 §4): "hourly" on
+  // every country page and "weekly" on city pages claimed a cadence the
+  // build does not keep; Google ignores the element and a false value can
+  // only mislead engines that read it. lastmod above is the one honest
+  // freshness signal. Per-language URL counts for monitoring live in
+  // /sitemap-langs.json (sitemap-langs.json.ts), since the chunked children
+  // no longer split by language.
   // 0143: ms is unvalidated backend JSON (data.updated / item t) — a
   // non-finite or out-of-range value makes toISOString() throw RangeError
   // and kills the sitemap build; an unusable date is omitted (§7.2).
@@ -58,7 +65,7 @@ export async function GET({ params }: { params: { lang: string } }) {
     if (!langsFor(c).includes(lang)) continue;
     for (const s of slugs.filter((x) => pageExists(lang, c, x, slugs))) {
       const alts = allLangsFor(c).map((l) => `<xhtml:link rel="alternate" hreflang="${l}-${c.code}" href="${absLangUrl(l, url(l, c.code, s))}"/>`).join("") + `<xhtml:link rel="alternate" hreflang="x-default" href="${absLangUrl("en", url("en", c.code, s))}"/>`;
-      out.push(`<url><loc>${absLangUrl(lang, url(lang, c.code, s))}</loc>${lm(assetSlugs.has(s) ? assetDay(s) : dataDay)}<changefreq>hourly</changefreq>${alts}</url>`);
+      out.push(`<url><loc>${absLangUrl(lang, url(lang, c.code, s))}</loc>${lm(assetSlugs.has(s) ? assetDay(s) : dataDay)}${alts}</url>`);
     }
   }
   // City pages exist only in the world build (gated in src/data/cities.ts);
@@ -70,8 +77,8 @@ export async function GET({ params }: { params: { lang: string } }) {
       const cities = cityList(cc);
       const mod = cityDate(cities.map((x) => x.items)) || dataDay;
       const altFor = (p: (l: (typeof cls)[number]) => string) => cls.map((l) => `<xhtml:link rel="alternate" hreflang="${l}-${cc}" href="${l === "en" ? HOST_BASE.world + p(l) : absLangUrl(l, p(l))}"/>`).join("") + `<xhtml:link rel="alternate" hreflang="x-default" href="${HOST_BASE.world}${url("en", cc, "cities")}"/>`;
-      out.push(`<url><loc>${HOST_BASE.world}${url(lang, cc, "cities")}</loc>${lm(mod)}<changefreq>weekly</changefreq>${altFor((l) => url(l, cc, "cities"))}</url>`);
-      for (const city of cities) out.push(`<url><loc>${HOST_BASE.world}${url(lang, cc, `cities/${city.slug}`)}</loc>${lm(mod)}<changefreq>weekly</changefreq>${altFor((l) => url(l, cc, `cities/${city.slug}`))}</url>`);
+      out.push(`<url><loc>${HOST_BASE.world}${url(lang, cc, "cities")}</loc>${lm(mod)}${altFor((l) => url(l, cc, "cities"))}</url>`);
+      for (const city of cities) out.push(`<url><loc>${HOST_BASE.world}${url(lang, cc, `cities/${city.slug}`)}</loc>${lm(mod)}${altFor((l) => url(l, cc, `cities/${city.slug}`))}</url>`);
     }
   }
   // global pages (stocks, extra crypto, currency pairs, more commodities) + legal pages exist once per language

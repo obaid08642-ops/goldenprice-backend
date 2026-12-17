@@ -2,13 +2,13 @@
 import Base from "../../../../layouts/Base.astro";
 import AdSlot from "../../../../components/AdSlot.astro";
 import "../../../../i18n/load";
-import { combos, url, SITE_NAME } from "../../../../lib/paths";
+import { combos, url, SITE_NAME, sourceDbName } from "../../../../lib/paths";
 import { citiesFor, hasCities, cityList, cityLangs, sortedItems, citySources, cityDate, type CityEntry } from "../../../../data/cities";
 import { cstr, itemLabel, unitLabel } from "../../../../data/city-strings";
 import { getData } from "../../../../lib/api";
 import { t } from "../../../../i18n/ui";
 import { countryName } from "../../../../lib/format";
-import { bcpOf, HOST_BASE } from "../../../../data/languages";
+import { bcpOf, hostOf } from "../../../../data/languages";
 // World build only: cityLangs() is empty on the main build, so this route
 // generates nothing there (the main build is at the hosting file cap).
 export function getStaticPaths() {
@@ -27,18 +27,47 @@ const rows = sortedItems(city.items);
 const sources = citySources([city.items]);
 const modified = cityDate([city.items]);
 const title = cstr(lang, "city_title", { city: city.name, country: name }) + " | " + SITE_NAME;
-const description = cstr(lang, "city_desc", { city: city.name, country: name, cur: d.cur });
-// Alternates: the full reciprocal cluster — every language this page is
-// generated in (cityLangs, incl. en), addressed absolutely on the world
-// host, the only host carrying city pages. The previous world-languages-
-// only list left the en page with no self-reference and broke reciprocity.
-const alternates = [...cityLangs(country.code).map((l) => ({ hreflang: `${l}-${country.code}`, href: HOST_BASE.world + url(l, country.code, `cities/${city.slug}`) })), { hreflang: "x-default", href: HOST_BASE.world + url("en", country.code, `cities/${city.slug}`) }];
+// Description must promise only what the table carries (audit 2026-12-17:
+// Jakarta's intro promised fuel with no fuel items; Turkish cities carry
+// only fuel). Variant selected by this city's item composition.
+const FUEL_ITEMS = new Set(["petrol", "diesel", "lpg"]);
+const hasFuel = rows.some(([k]) => FUEL_ITEMS.has(k));
+const hasFood = rows.some(([k]) => !FUEL_ITEMS.has(k));
+const description = cstr(lang, hasFuel && hasFood ? "city_desc" : hasFuel ? "city_desc_fuel" : "city_desc_food", { city: city.name, country: name, cur: d.cur });
+// Visible data age: the update date sits under the intro, flagged delayed
+// once it is more than two weeks old at build time (2026-12-01 data read
+// as current on 2026-12-17 with no age shown near the prices).
+const ageDays = modified ? Math.floor((Date.now() - Date.parse(modified + "T00:00:00Z")) / 864e5) : null;
+const stale = ageDays != null && ageDays > 14;
+// Source line: the only source named is the Radar Price database (owner
+// rule); evidence dates are listed, external publisher names/URLs are not.
+const sourceDates = [...new Set(sources.map((x) => x.date))].sort();
+// Alternates: only the languages whose canonical host is the world host —
+// Base resolves each alternate at its language's canonical host, and the
+// main host does not carry city pages (an "en" alternate would 404 there).
+// English city pages decision (audit 2026-12-17, lane 1 §3): they stay on
+// world, deliberately. City pages exist ONLY in the world build (main is at
+// the 20,000-file cap), so the English city page has no apex twin and is
+// not a duplicate; canonicalHost="world" below makes world its canonical
+// host despite English's language host being main, and the world sitemap
+// lists it with en-<CC> + x-default alternates pointing at world
+// (sitemap-[lang].xml.ts city block). The one gap is this HTML alternate
+// list: it cannot carry the en-<CC> self-alternate until Base.astro's
+// altHref() passes absolute URLs through (today it re-resolves any
+// /en/… href to the apex, where the page 404s). One-line Base change,
+// owned by the Base lane: if href starts with "https://", return it as-is;
+// then add { hreflang: `en-${country.code}`, href: HOST_BASE.world + <this page path> }
+// here. Until then the sitemap hreflang cluster is the complete one.
+const alternates = cityLangs(country.code).filter((l) => hostOf(l) === "world").map((l) => ({ hreflang: `${l}-${country.code}`, href: url(l, country.code, `cities/${city.slug}`) }))
+// en self-alternate on world (Base altHref passes absolute URLs through).
+if (cityLangs(country.code).includes("en" as never)) alternates.push({ hreflang: `en-${country.code}`, href: "https://world.radarprice.org" + url("en" as never, country.code, `cities/${city.slug}`) });
+alternates.push({ hreflang: "x-default", href: "https://world.radarprice.org" + url((cityLangs(country.code).includes("en" as never) ? "en" : alternates[0]?.hreflang.split("-")[0] ?? lang) as never, country.code, `cities/${city.slug}`) });
 const siteRoot = (Astro.site?.toString() ?? "").replace(/\/$/, "");
 const pagePath = url(lang, country.code, `cities/${city.slug}`);
 const pageUrl = siteRoot + pagePath;
 const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: lang, url: pageUrl, ...(modified ? { dateModified: modified } : {}) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name, item: siteRoot + url(lang, country.code) }, { "@type": "ListItem", position: 2, name: cstr(lang, "index_title", { country: name }), item: siteRoot + url(lang, country.code, "cities") }, { "@type": "ListItem", position: 3, name: title, item: pageUrl }] },
-  { "@context": "https://schema.org", "@type": "Dataset", name: title, description, license: `${siteRoot}/${lang}/terms/`, inLanguage: lang, url: pageUrl, creator: { "@type": "Organization", name: SITE_NAME }, measurementTechnique: t(lang, "dataset_technique_researched"), ...(modified ? { dateModified: modified } : {}), ...(sources[0] ? { isBasedOn: sources[0].url } : {}),
+  { "@context": "https://schema.org", "@type": "Dataset", name: title, description, license: `${siteRoot}/${lang}/terms/`, inLanguage: lang, url: pageUrl, creator: { "@type": "Organization", name: SITE_NAME }, measurementTechnique: t(lang, "dataset_technique_researched"), ...(modified ? { dateModified: modified } : {}),
     variableMeasured: rows.map(([k, x]) => ({ "@type": "PropertyValue", name: itemLabel(lang, k), value: x.value, unitText: x.unit })), distribution: { "@type": "DataDownload", encodingFormat: "text/html", contentUrl: pageUrl } }];
 
 // Editorial batch 4: deep original piece, EN/AR inline only; other city
@@ -48,8 +77,8 @@ const cityAr = lang === "ar";
 const cityParas: string[] = [];
 if (lang === "en" || cityAr) {
   cityParas.push(cityAr
-    ? `تعرض هذه الصفحة ${rows.length} بند سعر في ${city.name} بعملة ${d.cur}${modified ? `، آخر تحديث لها بتاريخ ${modified}` : ""}، وبجانب كل بند قيمته المعادلة بالدولار بسعر الصرف الحالي للمقارنة فقط. التاريخ هنا ليس تفصيلًا إداريًا بل جزء من السعر نفسه: بند حُدّث هذا الأسبوع وبند لم يتغير منذ أشهر لا يقفان على أرض واحدة، وأي مقارنة بين مدينتين أو بين اليوم وأمس تبدأ من مقارنة تاريخي التحديث قبل مقارنة الرقمين. لهذا نعرض المصادر وتواريخها أسفل الجدول، ونوسم كل بند بوحدته، فالسعر بلا تاريخه ووحدته نصف معلومة قد تضلل أكثر مما تنفع.`
-    : `This page shows ${rows.length} price items in ${city.name} in ${d.cur}${modified ? `, last updated on ${modified}` : ""}, each with its dollar equivalent at the current exchange rate for comparison only. The date here is not administrative detail but part of the price itself: an item updated this week and one unchanged for months do not stand on the same ground, and any comparison between two cities, or between today and yesterday, begins by comparing update dates before comparing the two numbers. That is why we list the sources and their dates below the table and label every item with its unit: a price without its date and unit is half a fact, and can mislead more than it helps.`);
+    ? `تعرض هذه الصفحة ${rows.length} بند سعر في ${city.name} بعملة ${d.cur}${modified ? `، آخر تحديث لها بتاريخ ${modified}` : ""}، وبجانب كل بند قيمته المعادلة بالدولار بسعر الصرف الحالي للمقارنة فقط. التاريخ هنا ليس تفصيلًا إداريًا بل جزء من السعر نفسه: بند حُدّث هذا الأسبوع وبند لم يتغير منذ أشهر لا يقفان على أرض واحدة، وأي مقارنة بين مدينتين أو بين اليوم وأمس تبدأ من مقارنة تاريخي التحديث قبل مقارنة الرقمين. لهذا نعرض المصدر وتواريخ التحديث أسفل الجدول، ونوسم كل بند بوحدته، فالسعر بلا تاريخه ووحدته نصف معلومة قد تضلل أكثر مما تنفع.`
+    : `This page shows ${rows.length} price items in ${city.name} in ${d.cur}${modified ? `, last updated on ${modified}` : ""}, each with its dollar equivalent at the current exchange rate for comparison only. The date here is not administrative detail but part of the price itself: an item updated this week and one unchanged for months do not stand on the same ground, and any comparison between two cities, or between today and yesterday, begins by comparing update dates before comparing the two numbers. That is why we show the source and the update dates below the table and label every item with its unit: a price without its date and unit is half a fact, and can mislead more than it helps.`);
   cityParas.push(cityAr
     ? `وفرّق بين أنواع البنود قبل أن تستنتج شيئًا عن «الغلاء» في ${city.name}. بعض الأسعار مُدارة رسميًا لا تتحرك إلا بقرار — كوقود أو خبز مدعوم في بلدان كثيرة — وبعضها أسعار سوق حرة تتحرك مع العرض والطلب والموسم، وبعضها متوسطات مرصودة من متاجر بعينها قد تختلف عن متجر حيّك. خلط هذه الأنواع في حكم واحد يظلم المدينة أو يجمّلها بلا حق. وقيمة الدولار المعادلة بجانب كل بند تحويل حسابي بسعر صرف اليوم، لا سعر بيع بالدولار في ${city.name}، فلا تبنِ عليها قرار شراء محلي.`
     : `And distinguish the kinds of items before concluding anything about "expensiveness" in ${city.name}. Some prices are officially administered and move only by decision — fuel or subsidised bread in many countries — some are free-market prices moving with supply, demand and season, and some are averages observed at particular shops that may differ from your neighbourhood store. Mixing these kinds into one judgement wrongs the city or flatters it without cause. The dollar equivalent beside each item is an arithmetic conversion at today's exchange rate, not a dollar selling price in ${city.name}, so do not base a local buying decision on it.`);
@@ -63,10 +92,10 @@ const cityHead = cityAr ? `كيف تقرأ أسعار ${city.name} دون أن �
 <Base lang={lang} country={country} slug="cities" canonicalHost="world" path={pagePath} title={title} description={description} alternates={alternates} jsonld={jsonld}>
   <main class="m" id="main" tabindex="-1">
     <div class="withrail"><div class="railmain">
-    <section class="card prose"><h1>{cstr(lang, "city_title", { city: city.name, country: name })}</h1><p>{description}</p></section>
+    <section class="card prose"><h1>{cstr(lang, "city_title", { city: city.name, country: name })}</h1><p>{description}</p>{modified && <p class="k">{stale && <strong>{t(lang, "delayed")} · </strong>}{t(lang, "costs_asof", { date: modified })}</p>}</section>
     <AdSlot name="mid" lang={lang} />
     <section class="card">
-      <div class="tbl"><table><thead><tr><th scope="col">{cstr(lang, "col_item")}</th><th scope="col">{t(lang, "price")}</th><th scope="col"><span class="sr-only">USD</span></th></tr></thead>
+      <div class="tbl"><table><thead><tr><th scope="col">{cstr(lang, "col_item")}</th><th scope="col">{t(lang, "price")}</th><th scope="col"></th></tr></thead>
       <tbody>{rows.map(([k, x]) => <tr><th scope="row">{itemLabel(lang, k)}</th><td class="n">{money(x.value)} <span class="k">{unitLabel(lang, x.unit)}</span></td><td class="n k">{usd(x.value)}</td></tr>)}</tbody></table></div>
     </section>
     {cityParas.length > 0 && (
@@ -75,7 +104,7 @@ const cityHead = cityAr ? `كيف تقرأ أسعار ${city.name} دون أن �
     )}
     <AdSlot name="feed" lang={lang} />
     <section class="card"><h2>{cstr(lang, "sources_h")}</h2>
-      {sources.map((s) => <div class="k small">{t(lang, "costs_asof", { date: s.date })} · {t(lang, "costs_source", { src: s.src })} · <a href={s.url} rel="nofollow noopener" target="_blank">{s.url}</a></div>)}
+      <div class="k small">{t(lang, "costs_source", { src: sourceDbName(lang) })}{sourceDates.map((dt) => <> · {t(lang, "costs_asof", { date: dt })}</>)}</div>
     </section>
     <p class="k small"><a href={url(lang, country.code, "cities")}>{cstr(lang, "all_cities", { country: name })}</a> · {t(lang, "costs_note")}</p>
     </div><aside class="adrail"><AdSlot name="rail" lang={lang} /><AdSlot name="rail2" lang={lang} /></aside></div>

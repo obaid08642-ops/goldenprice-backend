@@ -15,6 +15,10 @@ const alternates = [
   { hreflang: "x-default", href: `/en/data-deletion/` },
 ];
 const country = langHomeCountry(lang) ?? COUNTRIES.find((c) => c.code === "US")!; // 0335: home-country pins (zh->CN, zh-tw->TW, ru->RU, en->US, ka->GE) — the raw first-match scan landed en on IE, zh on SG, zh-tw on HK, ru on KZ
+// Audit 2026-12-17 (lane 4 #16): a document page, not a product —
+// WebPage structured data only, no Product/Offer/price.
+const site = Astro.site?.toString().replace(/\/$/, "") ?? "https://radarprice.org";
+const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: d.title, description: d.intro, inLanguage: lang, url: `${site}/${lang}/data-deletion/`, isPartOf: { "@type": "WebSite", name: SITE_NAME, url: site + "/" } }];
 
 // Editorial batch 5: deep original piece, EN/AR (this route is en/ar only).
 // Figures computed from this page's own item/exception lists above.
@@ -33,7 +37,7 @@ const delParas: string[] = [
 ];
 
 ---
-<Base lang={lang} country={country} slug="" path={`/${lang}/data-deletion/`} alternates={alternates} title={`${d.title} – ${SITE_NAME}`} description={d.intro} noAds>
+<Base lang={lang} country={country} slug="" path={`/${lang}/data-deletion/`} alternates={alternates} title={`${d.title} – ${SITE_NAME}`} description={d.intro} noAds jsonld={jsonld}>
   <main class="m" id="main" tabindex="-1">
     <section class="card prose">
       <h1>{d.title}</h1>

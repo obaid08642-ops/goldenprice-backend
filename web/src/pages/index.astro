@@ -1,8 +1,10 @@
 ---
 // Root: pick a language + country from the saved choice, the visitor's country (Cloudflare) or the browser language; fall back to English/US.
 import { COUNTRIES, langsFor } from "../data/countries";
-import { LANG_CODES } from "../data/languages";
-import { SITE_NAME } from "../lib/paths";
+import { ALL_LANGS, LANG_CODES, absLangUrl, type Lang } from "../data/languages";
+import { CORE } from "../data/assets";
+import { SITE_NAME, langHomeCountry, url } from "../lib/paths";
+import { countryName } from "../lib/format";
 // Only languages this build actually ships (a no-op filter on the main build,
 // where every country language is in LANG_CODES; on the world build it keeps
 // the root redirect from sending visitors to main-only language paths).
@@ -10,6 +12,31 @@ const map = COUNTRIES.map((c) => ({ code: c.code, langs: langsFor(c).filter((l) 
 // 0130: normalise the trailing slash once — Astro.site without one would
 // have produced "https://radarprice.orgen/us/" in canonical/og below.
 const site = (Astro.site?.toString() ?? "https://radarprice.org/").replace(/\/?$/, "/");
+
+// Indexable root content (audit 2026-12-17, lane 1 §6): the redirect script
+// below still sends every human visitor to their language/country page
+// exactly as before (saved pref first, then Cloudflare country + browser
+// language — owner geo/language rule unchanged), but the initial HTML is no
+// longer a bare "Loading…" shell: crawlers and AI fetchers that do not run
+// the redirect get a real answer paragraph and crawlable links. Every link
+// is addressed at its language's canonical host (absLangUrl), so the 49/48
+// main/world split is respected on both builds — e.g. the Arabic Egypt link
+// points at radarprice.org even when this shell is served from world, and
+// Georgian points at world. No price is printed here: a static figure would
+// go stale between builds, so the shell links to the live pages instead.
+// The server-side root-function variant (302 by pref cookie / CF country,
+// 200 content for bots) stays gated on the pref-mirror publish per the
+// 2026-12-17 coordination note and is deliberately not built here.
+const rootAssets = ["gold", "silver", "platinum", "palladium", "bitcoin", "ethereum"]
+  .map((slug) => CORE.find((a) => a.slug === slug)).filter(Boolean)
+  .map((a: any) => ({ label: `${a.name} price`, href: absLangUrl("en", url("en", "US", a.slug)) }));
+const rootCountries = ["US", "EG", "SA", "AE", "KW", "QA", "IN", "PK", "ID", "TR", "GB", "DE", "FR", "BR", "MX", "NG", "ZA", "GE"]
+  .map((code) => COUNTRIES.find((c) => c.code === code)).filter(Boolean)
+  .map((c: any) => { const l = c.code === "US" || c.code === "GB" ? "en" : (c.langs[0] ?? "en"); return { label: countryName("en", c.code), href: absLangUrl(l, url(l, c.code, "gold")) }; });
+const rootLangs = (["en", "ar", "es", "fr", "de", "pt", "ru", "tr", "id", "hi", "zh", "ja", "ko", "ur", "fa", "ka"] as Lang[])
+  .map((l) => { const home = langHomeCountry(l); const meta = ALL_LANGS.find((x) => x.code === l);
+    return home && meta ? { code: l, label: meta.native, dir: meta.dir, href: absLangUrl(l, url(l, home.code)) } : null; })
+  .filter(Boolean);
 ---
 <!doctype html>
 <html lang="en">
@@ -73,5 +100,5 @@ const site = (Astro.site?.toString() ?? "https://radarprice.org/").replace(/\/?$
     })();
   </script>
 </head>
-<body style="font-family:system-ui;padding:2rem"><main id="main"><h1>Radar Price – Gold, silver, metals, crypto and currency prices worldwide</h1><p role="status">Loading…</p><nav aria-label="Radar Price"><a href="/en/us/">Gold price</a> · <a href="/en/us/silver/">Silver price</a> · <a href="/ar/eg/" lang="ar" dir="rtl">سعر الذهب اليوم</a></nav></main></body>
+<body style="font-family:system-ui;padding:2rem;line-height:1.6"><main id="main"><h1>Radar Price – Gold, silver, metals, crypto and currency prices worldwide</h1><p>Radar Price tracks live gold, silver, platinum, metal, energy, cryptocurrency and currency prices in local currency for {COUNTRIES.length} countries, in {ALL_LANGS.length} languages, with karat and zakat calculators, price charts, a currency converter and a free developer API. Pick a country or language below — or wait a moment and we will open your local prices automatically.</p><p role="status">Loading your local prices…</p><nav aria-label="Popular prices"><h2>Popular prices</h2><p>{rootAssets.map((a: any, i: number) => <>{i > 0 ? " · " : ""}<a href={a.href}>{a.label}</a></>)}</p></nav><nav aria-label="Gold price by country"><h2>Gold price by country</h2><p>{rootCountries.map((c: any, i: number) => <>{i > 0 ? " · " : ""}<a href={c.href}>{c.label}</a></>)}</p></nav><nav aria-label="Languages"><h2>Languages</h2><p>{rootLangs.map((l: any, i: number) => <>{i > 0 ? " · " : ""}<a href={l.href} lang={l.code} dir={l.dir}>{l.label}</a></>)}</p></nav></main></body>
 </html>

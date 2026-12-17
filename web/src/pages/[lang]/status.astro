@@ -38,8 +38,33 @@ const stParas: string[] = [
 ];
 const stHead = stAr ? "كيف تقرأ حداثة البيانات دون أن تخدعك" : "How to read data freshness without being misled by it";
 
+// Audit 2026-12-17 (lane 4 #17): embed the last known feed status in the
+// initial HTML instead of a bare "Loading…" row, so no-JS readers and
+// crawlers see real ages with the snapshot time; the script below then
+// refreshes it live every minute. Build-time fetch is best-effort with
+// a short timeout — on failure the honest fallback row explains that
+// live status needs JavaScript, rather than pretending to load forever.
+// Feed identifiers are never displayed (owner rule): numbered rows only.
+type FeedRow = { ageSec: number | null };
+let snapshot: FeedRow[] | null = null;
+let snapshotAt = "";
+try {
+  const r = await fetch(`${api}/api/status`, { signal: AbortSignal.timeout(10000) });
+  const j = r.ok ? await r.json() : null;
+  if (j?.ok && Array.isArray(j.feeds) && j.feeds.length) {
+    snapshot = j.feeds.map((f: any) => ({ ageSec: typeof f?.ageSec === "number" && Number.isFinite(f.ageSec) && f.ageSec >= 0 ? f.ageSec : null }));
+    snapshotAt = new Date().toISOString();
+  }
+} catch { snapshot = null; }
+const ageText = (sec: number | null) => sec == null ? "—" : sec < 60 ? `${Math.floor(sec)}s` : sec < 3600 ? `${Math.floor(sec / 60)}m` : sec < 86400 ? `${Math.floor(sec / 3600)}h` : `${Math.floor(sec / 86400)}d`;
+const snapshotNote = snapshot
+  ? (stAr ? `لقطة وقت بناء الصفحة: ${snapshotAt} (UTC) — تُحدَّث مباشرة في متصفحك كل دقيقة.` : `Snapshot taken when this page was built: ${snapshotAt} (UTC) — refreshed live in your browser every minute.`)
+  : (stAr ? "تعذّر تضمين حالة المصادر وقت بناء الصفحة؛ الحالة المباشرة تُحمَّل في متصفحك وتحتاج تفعيل JavaScript." : "Feed status could not be embedded when this page was built; the live status loads in your browser and needs JavaScript enabled.");
+const site = Astro.site?.toString().replace(/\/$/, "") ?? "https://radarprice.org";
+const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: s.title, description: s.intro, inLanguage: lang, url: `${site}/${lang}/status/`, ...(snapshotAt ? { dateModified: snapshotAt } : {}) }];
+
 ---
-<Base lang={lang} country={country} slug="" path={`/${lang}/status/`} alternates={alternates} title={`${s.title} – ${SITE_NAME}`} description={s.intro}>
+<Base lang={lang} country={country} slug="" path={`/${lang}/status/`} alternates={alternates} title={`${s.title} – ${SITE_NAME}`} description={s.intro} jsonld={jsonld}>
   <main class="m" id="main" tabindex="-1" data-api={api} data-ui={JSON.stringify(ui)}>
     <div class="withrail"><div class="railmain">
     <section class="card prose">
@@ -48,10 +73,13 @@ const stHead = stAr ? "كيف تقرأ حداثة البيانات دون أن �
       <div class="tbl">
         <table>
           <thead><tr><th scope="col">{s.feedCol}</th><th class="n" scope="col">{s.ageCol}</th><th scope="col">{s.stateCol}</th></tr></thead>
-          <tbody id="st-body"><tr><td colspan="3" class="k">{s.loading}</td></tr></tbody>
+          <tbody id="st-body">{snapshot ? snapshot.map((f, i) => (
+            <tr><th scope="row">{ui.feed} {i + 1}</th><td class="n">{ageText(f.ageSec)}</td><td><span class={`sdot ${f.ageSec != null && f.ageSec <= 900 ? "fresh" : "stale"}`}></span>{f.ageSec != null && f.ageSec <= 900 ? s.fresh : s.stale}</td></tr>
+          )) : <tr><td colspan="3" class="k">{snapshotNote}</td></tr>}</tbody>
         </table>
       </div>
-      <p class="k small">{s.note}</p>      <h2>{stHead}</h2>
+      <p class="k small">{s.note}</p>
+      {snapshot && <p class="k small">{snapshotNote}</p>}      <h2>{stHead}</h2>
       {stParas.map((p) => <p>{p}</p>)}
       <p><a href={`/${lang}/methodology/`}>{stAr ? "كيف حُسب هذا الرقم؟" : "How was this number calculated?"}</a></p>
 

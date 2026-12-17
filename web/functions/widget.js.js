@@ -169,31 +169,6 @@ export async function onRequest(context) {
   headers.delete("cross-origin-opener-policy");
   headers.delete("cross-origin-embedder-policy");
   headers.delete("permissions-policy");
-  // 1300: leakage/reporting is the channel the strips above did
-  // not close — an upstream Referrer-Policy (unsafe-url is the
-  // dangerous form) meant for the backend's own host governs how
-  // much of this site URL, query string included, the browser
-  // leaks to subresources and outbound navigations, and upstream
-  // Report-To / Reporting-Endpoints / NEL / CSP-Report-Only make
-  // the browser send network-error and violation reports about
-  // this site origin to an endpoint the backend chose. The
-  // site's own Referrer-Policy and CSP-Report-Only in
-  // public/_headers cover static assets only — Pages does not
-  // apply _headers to Function responses — so the upstream
-  // values were the only ones served here. Under the public
-  // 300 s cache where that applies, and card stored them in the
-  // edge cache and 24 h stale copy. No surface here has a
-  // legitimate upstream referrer/reporting policy; strip all
-  // five unconditionally like the headers above. Setting the
-  // site's own Referrer-Policy/reporting on Functions is a
-  // wider owner policy decision, not bundled here. (The
-  // enforced upstream CSP above stays, frame-ancestors aside,
-  // exactly as 1240 left it.)
-  headers.delete("referrer-policy");
-  headers.delete("report-to");
-  headers.delete("reporting-endpoints");
-  headers.delete("nel");
-  headers.delete("content-security-policy-report-only");
   if (res.status === 200) { if (!headers.has("cache-control")) headers.set("cache-control", "public, max-age=300"); }
   // 0315: force no-store on errors — an upstream error carrying its own
   // public cache-control used to ride it (the absent-only set above

@@ -4,7 +4,7 @@ import { ASSETS, perUnit, TROY_OZ_G } from "../data/assets";
 import { COUNTRIES, langsFor } from "../data/countries";
 import { registerDict, t, assetLabel } from "../i18n/ui";
 import { countryName, fmt, pct } from "../lib/format";
-import { renderBars, renderCurrencies, renderHero, renderHomeCatRest, renderMarkets, renderMarketsAll, renderRates, renderLocalGram, renderBeforeYouBuy, renderSide, renderStats, renderTicker, renderUsed, renderWatchlist, renderWeights, local, type Ctx, renderBrief } from "../lib/render";
+import { absStamp, renderBars, renderCurrencies, renderHero, renderHomeCatRest, renderMarkets, renderMarketsAll, renderRates, renderLocalGram, renderBeforeYouBuy, renderSide, renderStats, renderTicker, renderUsed, renderWatchlist, renderWeights, local, type Ctx, renderBrief } from "../lib/render";
 import { assetHref } from "../lib/paths-core";
 import { calcMaking, defaultMakingPerGram, karatGramPrice, makingBoundsPerGram } from "../lib/making-calc";
 import { track, trackOnce } from "./analytics";
@@ -232,16 +232,31 @@ if (page) {
     if ($("calc") || $("makingcalc")) calc();
     if (boot.view === "compare") loadStatic().then(() => compare());
     renderWlStrip();
+    // Lane C #2: the baked answer card + first FAQ answer carry the same
+    // singlePrice as the hero, so they must move with it — a live hero
+    // beside a build-time answer is two prices on one page. AssetPage
+    // ships the a1 template (boot.ui.a1Tpl, {p} placeholder) only where
+    // its price IS local(asset, boot.unit); administered local-fuel
+    // answers keep their dated baked text instead.
+    if (boot.ui.a1Tpl) {
+      const p = local(c, asset, boot.unit);
+      if (p != null) {
+        const txt = boot.ui.a1Tpl.replace("{p}", fmt(boot.lang, p));
+        page!.querySelectorAll("[data-live-a1]").forEach((el) => { if (el.textContent !== txt) el.textContent = txt; });
+      }
+    }
     stampChip();
   }
 
-  // ---- freshness stamp (F2): the hero chip carries the plain "Updated"
-  // label only. It used to show the price's elapsed age ("5m", "xh"),
-  // re-rendered every second from THIS asset's timestamp in the overview
-  // payload (items[sym].t) or the payload's assembly time; the owner
-  // removed every elapsed-age rendering site-wide, so the stamp now just
-  // re-asserts the plain label after each poll (the server render already
-  // shows it — this keeps the chip stable across paints).
+  // ---- freshness stamp (F2, lane C #3): the hero chip carries the
+  // ABSOLUTE stamp of THIS asset's price (items[sym].t, else the payload
+  // assembly time) — "Updated 2026-12-17 12:03 UTC", never a relative age
+  // and never the bare label. The bare label read as "now" even when the
+  // price had genuinely not moved for minutes (backend refresh is slower
+  // than the poll cadence), which looked like a stalled page. The server
+  // render already ships this stamp; stampChip re-asserts it after each
+  // paint (with the live dot) and updates it only when the stamp itself
+  // moves, so the 1 s ticker does no DOM work in between.
   const stampMs = () => {
     const it: any = data?.items?.[asset.sym];
     return typeof it?.t === "number" && it.t ? it.t : updatedAt;
@@ -251,13 +266,16 @@ if (page) {
     // isConnected guard: the chip lives inside #hero, whose innerHTML a
     // changed paint replaces — a detached cache entry must re-query.
     const chip = chipEl?.isConnected ? chipEl : (chipEl = page!.querySelector<HTMLElement>("[data-updated]"));
-    if (chip && stampMs() && !chip.querySelector(".livedot")) {
-      chip.textContent = "";
-      const dot = document.createElement("i");
-      dot.className = "livedot";
-      dot.setAttribute("aria-hidden", "true");
-      chip.append(dot, document.createTextNode(boot.ui.updated));
-    }
+    const ms = stampMs();
+    if (!chip || !ms || chip.dataset.stamp === String(ms)) return;
+    chip.dataset.stamp = String(ms);
+    const tpl = boot.ui.updatedTpl;
+    const txt = tpl ? tpl.replace("{t}", absStamp(ms)) : `${boot.ui.updated} ${absStamp(ms)}`;
+    chip.textContent = "";
+    const dot = document.createElement("i");
+    dot.className = "livedot";
+    dot.setAttribute("aria-hidden", "true");
+    chip.append(dot, document.createTextNode(txt));
   }
 
   // ---- poll cadence by asset class (cadence plan B, 2026-12-10) ----
@@ -622,10 +640,17 @@ if (page) {
           : o.items;
         sanitizeItemPrices(items); sanitizeItemStats(items); sanitizeItemChangeSpark(items); sanitizeItemDates(items); sanitizeItemStamps(items); // 0720: t/validated plausible or null, as at build
         const upd = plausibleStamp(o.updated); // 0530: a string/Infinity stamp rode into the delta `since=` query; 0720: finite-only also let a seconds-unit (1970) or far-future stamp delta from junk — implausible is undefined, so the next poll resyncs
+        const prevItems = data?.items, prevRates = data?.rates;
         data = { items, rates, live: true, updated: upd }; updatedAt = upd || Date.now();
-        // Backend only moves `updated` when prices actually change; an
-        // unchanged poll (the common case at 15 s) skips repaint + chart.
-        const changed = upd !== prevUpdated;
+        // An unchanged poll (the common case at 15-20 s; the backend
+        // refreshes slower than the cadence) skips repaint + chart. But
+        // `updated` alone must not gate the repaint (lane C #3): a payload
+        // whose prices moved while its assembly stamp did not would merge
+        // into `data` yet never paint, leaving the hero stale until the
+        // stamp happened to move — the page looked frozen. Any moved
+        // price/change or a fresh rates table also counts as changed.
+        const changed = upd !== prevUpdated || rates !== prevRates
+          || Object.entries(items).some(([sym, it]: [string, any]) => prevItems?.[sym]?.price !== it?.price || prevItems?.[sym]?.changePct !== it?.changePct);
         if (changed || !prevUpdated) {
           paint();
           if (Date.now() - chartAt > 60_000) { chartAt = Date.now(); drawChart(); }
@@ -935,9 +960,18 @@ if (page) {
 
   function applySeries() {
     if (days === 1 && tickPts.length) {
+      // Lane C #2: the chart's last point must agree with the hero. The
+      // ticks endpoint can lag the overview poll, so append the hero's
+      // own price at its own stamp (items[sym].t) when that stamp is
+      // newer than the last tick — a real observed price, not an
+      // interpolated one. Daily ranges keep pure daily closes.
+      const it: any = data?.items?.[asset.sym];
+      const livePt = typeof it?.price === "number" && typeof it?.t === "number" && it.t > tickPts[tickPts.length - 1].x
+        ? [{ x: it.t, v: it.price }] : [];
+      const rawTicks = livePt.length ? [...tickPts, ...livePt] : tickPts;
       const ticks = chartMode === "candles"
-        ? aggregateCandles(tickPts).map((c) => ({ x: c.x, v: cvFn(c.v)!, o: cvFn(c.o), h: cvFn(c.h), l: cvFn(c.l) }))
-        : tickPts.map((p) => ({ x: p.x, v: cvFn(p.v)! }));
+        ? aggregateCandles(rawTicks).map((c) => ({ x: c.x, v: cvFn(c.v)!, o: cvFn(c.o), h: cvFn(c.h), l: cvFn(c.l) }))
+        : rawTicks.map((p) => ({ x: p.x, v: cvFn(p.v)! }));
       // Zooming OUT of the 1D view must escalate like every other range
       // (day -> days -> weeks -> months -> all). The wider ranges can do
       // it because their series IS the full daily history with only the

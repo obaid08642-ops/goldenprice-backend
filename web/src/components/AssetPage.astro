@@ -21,8 +21,8 @@ import { API, getData } from "../lib/api";
 import { CATALOG } from "../../../catalog.js";
 import { assetSource } from "../../../data-sources.js";
 import { iconHtml } from "../lib/icons";
-import { url, assetHref, isPrimary, pageExists, sourceDbName, gasTierCountries } from "../lib/paths";
-import { allCurrencies, assetName, hasPrice, local, renderBars, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderLocalGram, renderMakingCalc, renderBeforeYouBuy, renderMetalBoard, renderDisclosure, renderAdminNotice, renderSide, renderStats, renderContent, renderTicker, renderHomeCats, renderUsed, renderWeights, statusChipHtml, unitLabel, type Ctx, renderBrief, fuelTierNote } from "../lib/render";
+import { url, assetHref, isPrimary, pageExists, gasTierCountries } from "../lib/paths";
+import { absStamp, allCurrencies, assetName, hasPrice, local, renderBars, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderLocalGram, renderMakingCalc, renderBeforeYouBuy, renderMetalBoard, renderDisclosure, renderAdminNotice, renderSide, renderStats, renderContent, renderTicker, renderHomeCats, renderUsed, renderWeights, sourceDbName, statusChipHtml, unitLabel, type Ctx, renderBrief, fuelTierNote } from "../lib/render";
 
 interface Props { lang: Lang; country: Country; view: "asset" | "home" | "markets" | "rates" | "calc" | "compare"; asset?: Asset | null; tail?: boolean }
 const { lang, country, view, asset = null, tail = false } = Astro.props;
@@ -78,7 +78,8 @@ const unit = defaultUnitFor(country.code, a);
 const c: Ctx = { lang, country, asset: a, unit, data, retail, fuel, gp, notice, disclosure, heroHref: view === "home" ? url(lang, country.code, "gold") : undefined, basis: GOLD_ESTIMATE_BASIS, gasTier: gasTierCountries() };
 const aName = assetName(lang, a);
 const uName = unitLabel(lang, unit);
-const priceNow = fmt(lang, local(c, a, unit));
+const singlePrice = local(c, a, unit);
+const priceNow = fmt(lang, singlePrice);
 // Phase C-3 (copy honesty): the a1 answer must tell the same truth as the
 // Phase B hero. For an administered asset the converted figure is a
 // wholesale benchmark, not the country's price — so the answer either
@@ -104,7 +105,7 @@ const localFuelFor = (u: string): number | null => {
 // interval-free a1. BTC/ETH additionally update every 15s (FAQ copy).
 const a1Key = administered ? (localFuelFor(unit) != null ? "a1_local" : "a1_bench") : benchmark ? "a1_bench" : ["precious", "crypto", "energy", "stock", "index"].includes(a.kind) ? "a1_fast" : "a1";
 const a1For = (u: string, label: string) => {
-  const answer = t(lang, a1Key, { a: aName, country: cn, p: fmt(lang, a1Key === "a1_local" ? localFuelFor(u) : local(c, a, u)), cur: country.cur, u: label });
+  const answer = t(lang, a1Key, { a: aName, country: cn, p: fmt(lang, a1Key === "a1_local" ? localFuelFor(u) : u === unit ? singlePrice : local(c, a, u)), cur: country.cur, u: label });
   const tiers = a1Key === "a1_local" ? fuelTierNote(lang, fuelRow) : "";
   return tiers ? `${answer} ${tiers}` : answer;
 };
@@ -126,6 +127,19 @@ if (benchmark && a.benchmarkOrigin && view === "asset" && !tail) {
   if (!title.includes(a.benchmarkOrigin)) title += ` | ${a.benchmarkOrigin}`;
   if (!description.includes(a.benchmarkOrigin)) description += ` ${a.benchmarkOrigin}.`;
 }
+// One statement once: some dict templates repeat the update-cadence /
+// delayed sentence, and the appends above can repeat a country sentence.
+// Dedupe exact sentences (decimals have no space after the point, so
+// they never split) for meta and, below, FAQ answers.
+const dedupeSentences = (text: string): string => {
+  const seen = new Set<string>();
+  return text.split(/(?<=[.!؟。])\s+/).filter((part) => {
+    const k = part.trim().toLowerCase().replace(/\s+/g, " ");
+    if (!k || seen.has(k)) return false;
+    seen.add(k); return true;
+  }).join(" ");
+};
+description = dedupeSentences(description);
 const pricedCoreSlugs = CORE.map((x) => x.slug); // every CORE page is generated unconditionally; name kept for call sites
 const primary = tail ? true : isPrimary(lang, country);
 // hreflang: this page in the other indexable languages of the same country, plus x-default.
@@ -161,7 +175,7 @@ if (view === "asset" && a.sym === "GOLD" && gp && faq.length) {
   const k = Math.max(...Object.keys(gp.grams).map(Number));
   const perGram = gp.quotedUnit === "tola" ? gp.grams[String(k)] / 11.6638 : gp.grams[String(k)];
   const p = (perGram / (data.rates[gp.cur] ?? NaN)) * (calcRate ?? NaN);
-  if (Number.isFinite(p)) faq.push([t(lang, "gp_faq_q", { country: cn }), t(lang, "gp_faq_a", { k, country: cn, p: fmt(lang, p), cur: country.cur, date: gp.date, src: gp.src, term: lang === "ar" ? (gp.termAr ?? gp.term) : lang === "en" ? gp.termEn : gp.term })]);
+  if (Number.isFinite(p)) faq.push([t(lang, "gp_faq_q", { country: cn }), t(lang, "gp_faq_a", { k, country: cn, p: fmt(lang, p), cur: country.cur, date: gp.date, src: sourceDbName(lang), term: lang === "ar" ? (gp.termAr ?? gp.term) : lang === "en" ? gp.termEn : gp.term })]);
 }
 // Administered-price FAQ: the citable official figure with its season,
 // publisher and date, only where a verified notice exists.
@@ -169,7 +183,7 @@ if (view === "asset" && notice && faq.length) {
   const label = lang === "ar" && notice.labelAr ? notice.labelAr : notice.label;
   const unit = notice.unit === "bag64" ? unitLabel(lang, "bag64") : notice.unit === "litre" ? t(lang, "per_litre") : unitLabel(lang, notice.unit);
   const price = notice.valueMax != null && notice.valueMax !== notice.value ? `${fmt(lang, notice.value)}–${fmt(lang, notice.valueMax)}` : fmt(lang, notice.value);
-  faq.push([t(lang, "an_faq_q", { asset: aName, country: cn }), `${t(lang, "an_line", { label, price, cur: notice.cur, unit, season: notice.season, src: notice.src, date: notice.date })} ${t(lang, "an_note", { country: cn })}`]);
+  faq.push([t(lang, "an_faq_q", { asset: aName, country: cn }), `${t(lang, "an_line", { label, price, cur: notice.cur, unit, season: notice.season, src: sourceDbName(lang), date: notice.date })} ${t(lang, "an_note", { country: cn })}`]);
 }
 // Keyword Layer v2 (Layer C): +2 keyword-phrased FAQ questions on asset
 // pages, from the verified question stems (data/kw2/questions.json), answered
@@ -181,10 +195,26 @@ if (view === "asset" && faq.length) {
     const ans = (uk: string) => a1For(uk, unitLabel(lang, uk));
     const cand: [string, string][] = [];
     const form = localFormsFor(lang, country.code, a.slug)[0];
-    if (form) cand.push([form.endsWith("?") || form.endsWith("؟") ? form : form + (lang === "ar" ? "؟" : "?"), ans(unit)]);
-    if (stemsQ[0]) cand.push([stemsQ[0].replace("{a}", aName).replace("{country}", cn).replace("{u}", uName), ans(unit)]);
+    // Egyptian gold pound: 8 g at 21K (data/coins.ts EG). Board gram
+    // price where published, else the global gram value; never the
+    // generic per-gram answer copied under a coin question.
+    const goldPound = form && a.sym === "GOLD" && country.code === "EG" && /الجنيه الذهب|gold pound/i.test(form)
+      ? (() => {
+          const board21 = gp?.grams?.["21"] != null ? (gp.grams["21"] / (data.rates[gp.cur] ?? NaN)) * (calcRate ?? NaN) : null;
+          const gram24 = local(c, a, "gram");
+          const per21 = board21 != null && Number.isFinite(board21) ? board21 : gram24 != null ? gram24 * (21 / 24) : null;
+          if (per21 == null) return null;
+          const coin = per21 * 8;
+          return lang === "ar"
+            ? `سعر الجنيه الذهب في مصر اليوم نحو ${fmt(lang, coin)} ${country.cur}، وهو وزن 8 جرامات عيار 21 (جرام عيار 21 نحو ${fmt(lang, per21)} ${country.cur}${board21 != null && Number.isFinite(board21) && gp ? ` بتاريخ ${gp.date}` : ""})، قبل المصنعية والدمغة والضريبة. المصدر: قاعدة بيانات رادار الأسعار.`
+            : `The Egyptian gold pound is about ${fmt(lang, coin)} ${country.cur} today: 8 grams at 21K (a 21K gram is about ${fmt(lang, per21)} ${country.cur}${board21 != null && Number.isFinite(board21) && gp ? ` as of ${gp.date}` : ""}), before making charges, stamp fees and tax. Source: Radar Price database.`;
+        })()
+      : null;
+    if (form && goldPound) cand.push([form.endsWith("?") || form.endsWith("؟") ? form : form + (lang === "ar" ? "؟" : "?"), goldPound]);
+    // stemsQ[0] and a generic local form ask q1's question again in
+    // other words with the identical answer — one question per intent.
     const unit2 = country.tola && a.units.some((x) => x.key === "tola") ? "tola" : a.units.some((x) => x.key === "gram") ? "gram" : null;
-    if (stemsQ[1] && unit2) cand.push([stemsQ[1].replace("{a}", aName).replace("{country}", cn).replace("{u}", unitLabel(lang, unit2)), ans(unit2)]);
+    if (stemsQ[1] && unit2 && unit2 !== unit) cand.push([stemsQ[1].replace("{a}", aName).replace("{country}", cn).replace("{u}", unitLabel(lang, unit2)), ans(unit2)]);
     const seenQ = new Set(faq.map(([q]) => q));
     for (const qa of cand) { if (faq.length >= 5) break; if (!seenQ.has(qa[0])) { faq.push(qa); seenQ.add(qa[0]); } }
   }
@@ -194,7 +224,15 @@ if (view === "asset" && faq.length) {
 // normalised question wins, for both the rendered FAQ and its JSON-LD.
 {
   const seenFaq = new Set<string>();
-  faq = faq.filter(([q]) => { const k = q.trim().toLowerCase().replace(/\s+/g, " "); if (!k || seenFaq.has(k)) return false; seenFaq.add(k); return true; });
+  const seenAns = new Set<string>();
+  faq = faq
+    .map(([q, ans]): [string, string] => [q, dedupeSentences(ans)])
+    .filter(([q, ans]) => {
+      const k = q.trim().toLowerCase().replace(/\s+/g, " ");
+      const ak = ans.trim().toLowerCase().replace(/\s+/g, " ");
+      if (!k || seenFaq.has(k) || (ak && seenAns.has(ak))) return false;
+      seenFaq.add(k); if (ak) seenAns.add(ak); return true;
+    });
 }
 // Market & contract specifications (Phase 4: the Phase 2 F14 carry + the
 // Phase 3 §3.4 market-hours carry). Data: src/data/specs.ts, generated from
@@ -290,6 +328,13 @@ const srcInfo = view === "asset" ? assetSource((CATALOG as any[]).find((x) => x.
 const sourceName = sourceDbName(lang);
 const isoOf = (v: unknown) => { const d = v ? new Date(v as any) : null; return d && Number.isFinite(d.getTime()) ? d.toISOString() : null; }; // 0147: unvalidated backend stamp — toISOString() throws RangeError on invalid/out-of-range, killing the build (sitemap guard of 0143, same class)
 const dataDate = isoOf(data.updated);
+// Lane C #2: baked text (analysis, FAQ, answer card) is computed from
+// singlePrice at build time while the hero updates live. The answer/FAQ
+// price is re-rendered live by live.ts (data-live-a1 + boot.ui.a1Tpl);
+// the analysis keeps its build-time figures and therefore carries this
+// absolute as-of stamp, so it never silently contradicts the live hero.
+const bakedStampMs = (typeof data.items[a.sym]?.t === "number" && data.items[a.sym]!.t! > 0 ? data.items[a.sym]!.t : data.updated) ?? null;
+const bakedStamp = bakedStampMs ? t(lang, "updated", { t: absStamp(bakedStampMs) }) : "";
 const jsonld: unknown[] = [
   { "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: lang, url: site + pagePath, ...(dataDate ? { dateModified: dataDate } : {}) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: cn, item: site + url(lang, country.code) }, ...(slug ? [{ "@type": "ListItem", position: 2, name: title, item: site + pagePath }] : [])] },
@@ -407,9 +452,10 @@ if (view === "asset" && !kw) {
 const generalC: { text: string; href: string }[] = view === "home"
   ? composeGeneral(lang, country, ASSETS.filter((x) => hasPrice(data, x))).flatMap((g) => { const ax = ASSETS.find((x) => x.slug === g.slug)!; const href = assetHref(lang, country, ax, pricedCoreSlugs); return href ? [{ text: g.text, href }] : []; })
   : [];
-const related: { text: string; href: string }[] = view === "asset"
+const related: { text: string; href: string }[] = (view === "asset"
   ? relFill.slice(0, 12)
-  : kw?._general?.length ? kw._general.slice(0, 10).map((text) => ({ text, href: url(lang, country.code) })) : generalC;
+  : kw?._general?.length ? kw._general.slice(0, 10).map((text) => ({ text, href: url(lang, country.code) })) : generalC)
+  .filter((r) => r.text?.trim() && r.href);
 const kwSearch = view === "asset" ? [...(kw?.[a.slug] ?? []), ...(kw?.[`${a.slug}__structured`] ?? [])].find((s) => !isDenied(lang, s)) : undefined;
 // Popular Searches block (Layer C): this asset's own composed phrases,
 // deduped against its harvested/structured phrases. Links stay on this page
@@ -444,7 +490,7 @@ const analysisParas: string[] = [];
 let howCalcText: string | null = null;
 if ((view === "asset" || view === "home") && (lang === "en" || arLang)) {
   const it = data.items[a.sym];
-  const lp = local(c, a, unit);
+  const lp = singlePrice;
   const cur = isFx ? "" : isIdx ? (arLang ? "نقطة" : "points") : country.cur;
   if (it?.price != null && lp != null) {
     const pos = it.hi52 != null && it.lo52 != null && it.hi52 > it.lo52
@@ -462,9 +508,10 @@ if ((view === "asset" || view === "home") && (lang === "en" || arLang)) {
       : (arLang ? `عند ${fmt(lang, pos, 0)}٪ من نطاق 52 أسبوعًا، في منطقته الوسطى بعيدًا عن القمة والقاع` : `at ${fmt(lang, pos, 0)}% of its 52-week range, in the middle ground away from both high and low`);
     const pricePhrase = isIdx ? (arLang ? `${fmt(lang, lp)} نقطة` : `${fmt(lang, lp)} points`)
       : isFx ? fmt(lang, lp) : arLang ? `${fmt(lang, lp)} ${cur} لكل ${uName}` : `${fmt(lang, lp)} ${cur} per ${uName}`;
+    const changePhrase = it.changePct != null && Number.isFinite(it.changePct) ? (arLang ? ` (${pct(lang, it.changePct)} اليوم)` : ` (${pct(lang, it.changePct)} today)`) : "";
     analysisParas.push(arLang
-      ? `${aName} في ${cn} عند ${pricePhrase} (${pct(lang, it.changePct)} اليوم)${where ? `، وهو ${where}` : ""}.${trend ? ` ${trend}.` : ""}${!isFx && it.ath != null && it.price < it.ath ? ` أعلى سعر عالمي في بياناتنا ${fmt(lang, it.ath)} ${isIdx ? "نقطة" : (a.nativeCur ?? "USD")}${it.athDay ? ` بتاريخ ${it.athDay}` : ""}، أي أن السعر الحالي أدنى منه بنسبة ${fmt(lang, Math.abs(((it.price - it.ath) / it.ath) * 100), 1)}٪.` : ""}`
-      : `${aName} in ${cn} is at ${pricePhrase} (${pct(lang, it.changePct)} today)${where ? `, ${where}` : ""}.${trend ? ` ${trend[0].toUpperCase() + trend.slice(1)}.` : ""}${!isFx && it.ath != null && it.price < it.ath ? ` The highest global price in our data is ${fmt(lang, it.ath)} ${isIdx ? "points" : (a.nativeCur ?? "USD")}${it.athDay ? ` on ${it.athDay}` : ""}, so today's price sits ${fmt(lang, Math.abs(((it.price - it.ath) / it.ath) * 100), 1)}% below it.` : ""}`);
+      ? `${aName} في ${cn} عند ${pricePhrase}${changePhrase}${where ? `، وهو ${where}` : ""}.${trend ? ` ${trend}.` : ""}${!isFx && it.ath != null && it.price < it.ath ? ` أعلى سعر عالمي في بياناتنا ${fmt(lang, it.ath)} ${isIdx ? "نقطة" : (a.nativeCur ?? "USD")}${it.athDay ? ` بتاريخ ${it.athDay}` : ""}، أي أن السعر الحالي أدنى منه بنسبة ${fmt(lang, Math.abs(((it.price - it.ath) / it.ath) * 100), 1)}٪.` : ""}`
+      : `${aName} in ${cn} is at ${pricePhrase}${changePhrase}${where ? `, ${where}` : ""}.${trend ? ` ${trend[0].toUpperCase() + trend.slice(1)}.` : ""}${!isFx && it.ath != null && it.price < it.ath ? ` The highest global price in our data is ${fmt(lang, it.ath)} ${isIdx ? "points" : (a.nativeCur ?? "USD")}${it.athDay ? ` on ${it.athDay}` : ""}, so today's price sits ${fmt(lang, Math.abs(((it.price - it.ath) / it.ath) * 100), 1)}% below it.` : ""}`);
     // Local meaning: researched board/premium where it exists, else the
     // currency-translation layer every local price carries.
     if (a.sym === "GOLD" && gp) {
@@ -475,8 +522,8 @@ if ((view === "asset" || view === "home") && (lang === "en" || arLang)) {
       if (Number.isFinite(board) && globalGram) {
         const gap = ((board - globalGram) / globalGram) * 100;
         analysisParas.push(arLang
-          ? `محليًا، سعر السوق المرصود في ${cn} لجرام ${fmt(lang, k, 0)} قيراط هو ${fmt(lang, board)} ${country.cur} بتاريخ ${gp.date}، بفارق ${pct(lang, Math.round(gap * 10) / 10)} عن القيمة العالمية لمحتوى الذهب الخالص في جرام ${fmt(lang, k, 0)} قيراط اليوم (${fmt(lang, globalGram)} ${country.cur}). هذا الفارق هو بصمة السوق المحلية فوق القيمة العالمية أو دونها — مصنعية وضرائب وهوامش وقيود استيراد حيث توجد، وسعرٌ دون قيمة الذهب الخالص يستحق سؤالًا عن العيار وشروط إعادة الشراء قبل الدفع — وهو الجزء الذي يختلف من دولة لأخرى ومن متجر لآخر، ولهذا نرصده من السوق نفسه ولا نشتقه من السعر العالمي.${retail ? ` أسعار السبائك أدناه مبنية على ${fmt(lang, (retail.sources?.length ?? 0), 0)} مصادر محلية فُحصت بتاريخ ${retail.verifiedAt}، بعامل مختلف لكل حجم لأن العلاوة تنخفض كلما كبرت السبيكة.` : ""}`
-          : `Locally, the observed market price in ${cn} for a ${fmt(lang, k, 0)}K gram is ${fmt(lang, board)} ${country.cur} as of ${gp.date}, ${pct(lang, Math.round(gap * 10) / 10)} against today's global value of the pure gold in a ${fmt(lang, k, 0)}K gram (${fmt(lang, globalGram)} ${country.cur}). That gap is the local market's fingerprint against the global value — making charges, taxes, margins and import constraints where they exist, and a price below the pure-gold value deserves a question about karat and buy-back terms before paying — and it is the part that differs by country and by shop, which is why we observe it in the market itself instead of deriving it from the global price.${retail ? ` The bar prices below rest on ${fmt(lang, (retail.sources?.length ?? 0), 0)} local sources checked on ${retail.verifiedAt}, with a separate factor per size because the premium falls as bars get bigger.` : ""}`);
+          ? `محليًا، سعر السوق المرصود في ${cn} لجرام ${fmt(lang, k, 0)} قيراط هو ${fmt(lang, board)} ${country.cur} بتاريخ ${gp.date}، بفارق ${pct(lang, Math.round(gap * 10) / 10)} عن القيمة العالمية لمحتوى الذهب الخالص في جرام ${fmt(lang, k, 0)} قيراط اليوم (${fmt(lang, globalGram)} ${country.cur}). هذا الفارق هو بصمة السوق المحلية فوق القيمة العالمية أو دونها — مصنعية وضرائب وهوامش وقيود استيراد حيث توجد، وسعرٌ دون قيمة الذهب الخالص يستحق سؤالًا عن العيار وشروط إعادة الشراء قبل الدفع — وهو الجزء الذي يختلف من دولة لأخرى ومن متجر لآخر، ولهذا نرصده من السوق نفسه ولا نشتقه من السعر العالمي.${retail ? ` أسعار السبائك أدناه مبنية على ${fmt(lang, (retail.sources?.length ?? 0), 0)} من المصادر المحلية فُحصت بتاريخ ${retail.verifiedAt}، بعامل مختلف لكل حجم لأن العلاوة تنخفض كلما كبرت السبيكة.` : ""}`
+          : `Locally, the observed market price in ${cn} for a ${fmt(lang, k, 0)}K gram is ${fmt(lang, board)} ${country.cur} as of ${gp.date}, ${pct(lang, Math.round(gap * 10) / 10)} against today's global value of the pure gold in a ${fmt(lang, k, 0)}K gram (${fmt(lang, globalGram)} ${country.cur}). That gap is the local market's fingerprint against the global value — making charges, taxes, margins and import constraints where they exist, and a price below the pure-gold value deserves a question about karat and buy-back terms before paying — and it is the part that differs by country and by shop, which is why we observe it in the market itself instead of deriving it from the global price.${retail ? ` The bar prices below rest on ${fmt(lang, (retail.sources?.length ?? 0), 0)} local source(s) checked on ${retail.verifiedAt}, with a separate factor per size because the premium falls as bars get bigger.` : ""}`);
       }
     } else if (!isFx && !isIdx && country.cur !== "USD" && data.rates[country.cur]) {
       analysisParas.push(arLang
@@ -484,8 +531,8 @@ if ((view === "asset" || view === "home") && (lang === "en" || arLang)) {
         : `The local price in ${cn} has two layers: the global price in dollars and the ${country.cur} exchange rate (one dollar = ${fmt(lang, data.rates[country.cur])} ${country.cur} right now). So ${aName} can move for you even when it is flat globally: a 1% currency move alone changes the local figure by about ${fmt(lang, Math.abs(lp) * 0.01)} ${cur} per ${uName}. When comparing today with yesterday, ask which layer moved before attributing the change to ${aName} itself.${administered || benchmark ? ` Note also that this figure converts the global wholesale price into your currency and unit; it is not a local shop price — official or observed local prices, where we have documented them, appear in their own dated sections below.` : ""}`);
     } else if (a.sym === "GOLD" && retail) {
       analysisParas.push(arLang
-        ? `أسعار السبائك المحلية أدناه ليست تحويلًا آليًا للسعر العالمي: بُنيت على ${fmt(lang, (retail.sources?.length ?? 0), 0)} مصادر محلية فُحصت بتاريخ ${retail.verifiedAt}، بعامل علاوة مختلف لكل حجم سبيكة لأن العلاوة تنخفض كلما كبر الحجم. قارن دائمًا سعر الجرام داخل السبيكة لا سعرها الكلي، واسأل عن سعر إعادة الشراء قبل الشراء — الفرق بينهما هو كلفة الخروج الحقيقية.`
-        : `The local bar prices below are not a mechanical conversion of the global price: they rest on ${fmt(lang, (retail.sources?.length ?? 0), 0)} local sources checked on ${retail.verifiedAt}, with a separate premium factor per bar size because the premium falls as size grows. Always compare the per-gram price inside a bar, not its total, and ask for the buy-back price before buying — the gap between the two is your real cost of exit.`);
+        ? `أسعار السبائك المحلية أدناه ليست تحويلًا آليًا للسعر العالمي: بُنيت على ${fmt(lang, (retail.sources?.length ?? 0), 0)} من المصادر المحلية فُحصت بتاريخ ${retail.verifiedAt}، بعامل علاوة مختلف لكل حجم سبيكة لأن العلاوة تنخفض كلما كبر الحجم. قارن دائمًا سعر الجرام داخل السبيكة لا سعرها الكلي، واسأل عن سعر إعادة الشراء قبل الشراء — الفرق بينهما هو كلفة الخروج الحقيقية.`
+        : `The local bar prices below are not a mechanical conversion of the global price: they rest on ${fmt(lang, (retail.sources?.length ?? 0), 0)} local source(s) checked on ${retail.verifiedAt}, with a separate premium factor per bar size because the premium falls as size grows. Always compare the per-gram price inside a bar, not its total, and ask for the buy-back price before buying — the gap between the two is your real cost of exit.`);
     }
     // What to check before acting, by asset class and observed volatility.
     const vol = it.perf?.d7 != null ? Math.abs(it.perf.d7) : null;
@@ -642,7 +689,7 @@ const alertParas: string[] = [];
 let alertHead = "";
 if (ed4 && view === "asset") {
   const it = data.items[a.sym];
-  const lp = local(c, a, unit);
+  const lp = singlePrice;
   const vol7 = it?.perf?.d7 != null ? Math.abs(it.perf.d7) : null;
   const band = lp != null && vol7 != null && vol7 > 0 ? Math.abs(lp) * vol7 / 100 : null;
   if (lp != null) {
@@ -660,7 +707,7 @@ if (ed4 && view === "asset") {
 }
 
 const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasTier: gasTierCountries(), lang, cc: country.code, cur: country.cur, view, slug: a.slug, sym: a.sym, unit, tola: !!country.tola, heroHref: view === "home" ? url(lang, country.code, "gold") : undefined, api: import.meta.env.PUBLIC_API_URL || "https://api.radarprice.org",
-  ui: { geo_ask: t(lang, "geo_ask", { country: "{country}", cur: "{cur}" }), geo_yes: t(lang, "geo_yes"), geo_no: t(lang, "geo_no"), updated: t(lang, "updated_label"), conv_result: t(lang, "conv_result", { amount: "{amount}", from: "{from}", value: "{value}", to: "{to}" }), calc_value: t(lang, "calc_value"), zakat_due: t(lang, "zakat_due"), zakat_below: t(lang, "zakat_below"), tax_nodata: t(lang, "tax_nodata"), wl_add: t(lang, "wl_add"), wl_remove: t(lang, "wl_remove") },
+  ui: { geo_ask: t(lang, "geo_ask", { country: "{country}", cur: "{cur}" }), geo_yes: t(lang, "geo_yes"), geo_no: t(lang, "geo_no"), updated: t(lang, "updated_label"), updatedTpl: t(lang, "updated", { t: "{t}" }), a1Tpl: view === "asset" && a1Key !== "a1_local" ? dedupeSentences(t(lang, a1Key, { a: aName, country: cn, p: "{p}", cur: country.cur, u: uName })) : undefined, conv_result: t(lang, "conv_result", { amount: "{amount}", from: "{from}", value: "{value}", to: "{to}" }), calc_value: t(lang, "calc_value"), zakat_due: t(lang, "zakat_due"), zakat_below: t(lang, "zakat_below"), tax_nodata: t(lang, "tax_nodata"), wl_add: t(lang, "wl_add"), wl_remove: t(lang, "wl_remove") },
   statics: `/boot/${lang}.json` });
 ---
 <Base lang={lang} country={country} slug={slug} path={pagePath} tail={tail} tailSlug={tail ? asset!.slug : ""} title={title} description={description} alternates={primary ? alternates : []} noindex={!primary} jsonld={jsonld} ogImage={cardUrl}>
@@ -713,8 +760,8 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
               <button data-days="1" class="on" type="button">{t(lang, "r1d")}</button><button data-days="7" type="button">{t(lang, "r1w")}</button><button data-days="30" type="button">{t(lang, "r1m")}</button><button data-days="365" type="button">{t(lang, "r1y")}</button><button data-days="1825" type="button">{t(lang, "r5y")}</button><button data-days="3650" type="button">{t(lang, "rall")}</button>
             </div>
             <div class="rg" id="ctypes"><button data-ctype="area" class="on" type="button">{t(lang, "ct_line")}</button><button data-ctype="candles" type="button">{t(lang, "ct_candles")}</button></div>
-            <button id="chart-expand" class="chart-expand" type="button" data-expand={t(lang, "chart_expand")} data-close={t(lang, "chart_close")} aria-label={t(lang, "chart_expand")} title={t(lang, "chart_expand")}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg></button>
-            <div id="chart" role="img" aria-label={aName}></div>
+            <button id="chart-expand" class="chart-expand" type="button" style="width:44px;height:44px" data-expand={t(lang, "chart_expand")} data-close={t(lang, "chart_close")} aria-label={t(lang, "chart_expand")} title={t(lang, "chart_expand")}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9" /><polyline points="9 21 3 21 3 15" /><line x1="21" y1="3" x2="14" y2="10" /><line x1="3" y1="21" x2="10" y2="14" /></svg></button>
+            <div id="chart" role="img" aria-label={aName}><div aria-hidden="true" style="height:100%;border-radius:12px;background:repeating-linear-gradient(to top,var(--line) 0 1px,transparent 1px 52px),linear-gradient(105deg,transparent 40%,color-mix(in srgb,var(--acc) 14%,transparent) 50%,transparent 60%)"></div></div>
             <div class="fs-price" id="fs-price" aria-hidden="true"></div>
             <div class="chartfoot"><a href="https://www.tradingview.com/" target="_blank" rel="noopener">Chart by TradingView Lightweight Charts™</a></div>
           </div>
@@ -750,6 +797,7 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
 
     {isHome && analysisParas.length > 0 && (
       <section class="card prose" id="analysis"><h2>{analysisTitle}</h2>
+        {bakedStamp && <p class="k small">{bakedStamp}</p>}
         {analysisParas.map((p) => <p>{p}</p>)}
         {howCalcText && <p class="k small">{howCalcText} <a href={`/${lang}/methodology/`}>{howCalcLabel}</a></p>}
       </section>
@@ -786,7 +834,7 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
     )}
 
     {view === "asset" && faq.length > 0 && (
-      <section class="card ans"><p>{a1For(unit, uName)}</p><div class="k small" set:html={statusChipHtml(lang, it0)} /></section>
+      <section class="card ans"><p data-live-a1={a1Key !== "a1_local" ? true : undefined}>{a1For(unit, uName)}</p><div class="k small" set:html={statusChipHtml(lang, it0, data)} />{bakedStamp && <div class="k small">{bakedStamp}</div>}</section>
     )}
 
     {view === "asset" && a.slug === "gold" && (
@@ -846,17 +894,18 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
       </div>
     )}
 
-    {view === "asset" && (
+    {view === "asset" && (() => { const statsHtml = renderStats(c); return (
       <div class="two">
-        <section class="card" id="stats" set:html={renderStats(c)} />
+        {statsHtml && <section class="card" id="stats" set:html={statsHtml} />}
         <section class="card about" set:html={renderContent(c)} />
       </div>
-    )}
+    ); })()}
 
     {view === "asset" && <AdSlot name="feed3" lang={lang} />}
 
     {view === "asset" && analysisParas.length > 0 && (
       <section class="card prose" id="analysis"><h2>{analysisTitle}</h2>
+        {bakedStamp && <p class="k small">{bakedStamp}</p>}
         {analysisParas.map((p) => <p>{p}</p>)}
         {howCalcText && <p class="k small">{howCalcText} <a href={`/${lang}/methodology/`}>{howCalcLabel}</a>{pageExists(lang, country, "calculators", pricedCoreSlugs) && <> · <a href={`/${lang}/${country.code.toLowerCase()}/calculators/`}>{t(lang, "nav_calc")}</a></>} · <a href={`/${lang}/developers/`}>{t(lang, "developers")}</a></p>}
       </section>
@@ -914,7 +963,7 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
           <label>{t(lang, "cmp_b")}<select id="cmp-b">{CORE.filter((x) => hasPrice(data, x) && hasFx(x)).map((x) => <option value={x.slug} selected={x.slug === "silver"}>{assetName(lang, x)}</option>)}</select></label></div>
         <div class="conv-out"><span class="k">{t(lang, "cmp_ratio")} · {t(lang, "cmp_now")}</span><div class="big n" id="cmp-now"></div></div>
         <div class="rg" id="ranges"><button data-days="30" type="button">{t(lang, "r1m")}</button><button data-days="365" class="on" type="button">{t(lang, "r1y")}</button><button data-days="1825" type="button">{t(lang, "r5y")}</button><button data-days="3650" type="button">{t(lang, "rall")}</button></div>
-        <div id="chart" role="img" aria-label={title}></div></section>
+        <div id="chart" role="img" aria-label={title}><div aria-hidden="true" style="height:100%;border-radius:12px;background:repeating-linear-gradient(to top,var(--line) 0 1px,transparent 1px 52px),linear-gradient(105deg,transparent 40%,color-mix(in srgb,var(--acc) 14%,transparent) 50%,transparent 60%)"></div></div></section>
     )}
 
     {view === "compare" && <AdSlot name="feed" lang={lang} />}
@@ -930,7 +979,7 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
             <label>{t(lang, "conv_from")}<select id="cv-from">{allCurrencies(data).map((x) => <option value={x} data-rate={data.rates[x]} selected={x === country.cur}>{x} · {currencyName(lang, x)}</option>)}</select></label>
             <label>{t(lang, "conv_to")}<select id="cv-to">{allCurrencies(data).map((x) => <option value={x} data-rate={data.rates[x]} selected={x === (country.cur === "USD" ? "EUR" : "USD")}>{x} · {currencyName(lang, x)}</option>)}</select></label></div>
           <div class="conv-out n" id="cv-out"></div></section>
-        <section class="card"><h2>{t(lang, "rates_title", { cur: country.cur })}</h2><div class="k">{t(lang, "rates_sub")}</div><div class="tbl" id="rates-table" set:html={renderRates(c)} /><p class="k small"><a href={`/${lang}/currencies/`}>{t(lang, "rates_title", { cur: "USD" })} →</a></p></section>
+        <section class="card"><h2>{t(lang, "rates_title", { cur: country.cur })}</h2><div class="k">{t(lang, "rates_sub")}</div><div class="tbl" id="rates-table" set:html={renderRates(c)} /><p class="k small"><a href={`/${lang}/currencies/`}>{t(lang, "rates_title", { cur: "USD" })} →</a>{!(lang === "en" || arLang) && <> · {t(lang, "costs_source", { src: sourceDbName(lang) })}</>}</p></section>
       </>
     )}
 
@@ -1050,14 +1099,20 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
 
     {faq.length > 0 && (
       <section class="card faq"><h2>{t(lang, "faq_title")}</h2>
-        
-        {faq.map(([q, ans]) => <details><summary>{q}</summary><p>{ans}</p></details>)}
+        {bakedStamp && <p class="k small">{bakedStamp}</p>}
+        {faq.map(([q, ans], i) => <details><summary>{q}</summary><p data-live-a1={view === "asset" && i === 0 && a1Key !== "a1_local" ? true : undefined}>{ans}</p></details>)}
       </section>
     )}
     <AdSlot name="bottom" lang={lang} />
   </main>
   <script>
     import "../scripts/live.ts";
+  </script>
+  <script is:inline>
+    // Baked-HTML honesty (audit 2026-12-17): if the hero stamp is over
+    // 24h old at view time, the LIVE chip becomes the delayed label
+    // until a live poll actually refreshes the figure.
+    (function () { try { var chip = document.querySelector("[data-updated][data-stamp-ms]"); if (!chip) return; var ms = Number(chip.getAttribute("data-stamp-ms")); if (!ms || Date.now() - ms < 24 * 3600e3) return; var lv = document.querySelector(".chip.lv"); if (lv) { lv.className = "chip k"; lv.textContent = chip.getAttribute("data-delayed-label") || lv.textContent; } } catch (e) {} })();
   </script>
   <script is:inline>
     // Keyword Layer v2: rotate the search placeholder through the asset's

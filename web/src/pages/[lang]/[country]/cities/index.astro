@@ -2,12 +2,12 @@
 import Base from "../../../../layouts/Base.astro";
 import AdSlot from "../../../../components/AdSlot.astro";
 import "../../../../i18n/load";
-import { combos, url, SITE_NAME } from "../../../../lib/paths";
+import { combos, url, SITE_NAME, sourceDbName } from "../../../../lib/paths";
 import { citiesFor, hasCities, cityList, cityLangs, citySources, cityDate } from "../../../../data/cities";
 import { cstr } from "../../../../data/city-strings";
 import { t } from "../../../../i18n/ui";
 import { countryName } from "../../../../lib/format";
-import { HOST_BASE } from "../../../../data/languages";
+import { hostOf } from "../../../../data/languages";
 // World build only: cityLangs() is empty on the main build, so this route
 // generates nothing there (the main build is at the hosting file cap).
 export function getStaticPaths() {
@@ -18,14 +18,38 @@ const d = citiesFor(country.code)!;
 const cities = cityList(country.code);
 const name = countryName(lang, country.code);
 const title = cstr(lang, "index_title", { country: name }) + " | " + SITE_NAME;
-const description = cstr(lang, "index_desc", { n: cities.length, country: name, cur: d.cur });
+// Same composition rule as the city page: promise food/fuel only where the
+// country's city items actually carry them (ID food-only, TR fuel-only).
+const FUEL_ITEMS = new Set(["petrol", "diesel", "lpg"]);
+const allKeys = cities.flatMap((c) => Object.keys(c.items));
+const hasFuel = allKeys.some((k) => FUEL_ITEMS.has(k));
+const hasFood = allKeys.some((k) => !FUEL_ITEMS.has(k));
+const description = cstr(lang, hasFuel && hasFood ? "index_desc" : hasFuel ? "index_desc_fuel" : "index_desc_food", { n: cities.length, country: name, cur: d.cur });
 const sources = citySources(cities.map((c) => c.items));
 const modified = cityDate(cities.map((c) => c.items));
-// Alternates: the full reciprocal cluster — every language this page is
-// generated in (cityLangs, incl. en), addressed absolutely on the world
-// host, the only host carrying city pages. The previous world-languages-
-// only list left the en page with no self-reference and broke reciprocity.
-const alternates = [...cityLangs(country.code).map((l) => ({ hreflang: `${l}-${country.code}`, href: HOST_BASE.world + url(l, country.code, "cities") })), { hreflang: "x-default", href: HOST_BASE.world + url("en", country.code, "cities") }];
+const ageDays = modified ? Math.floor((Date.now() - Date.parse(modified + "T00:00:00Z")) / 864e5) : null;
+const stale = ageDays != null && ageDays > 14;
+const sourceDates = [...new Set(sources.map((x) => x.date))].sort();
+// Alternates: only the languages whose canonical host is the world host —
+// Base resolves each alternate at its language's canonical host, and the
+// main host does not carry city pages (an "en" alternate would 404 there).
+// English city pages decision (audit 2026-12-17, lane 1 §3): they stay on
+// world, deliberately. City pages exist ONLY in the world build (main is at
+// the 20,000-file cap), so the English city page has no apex twin and is
+// not a duplicate; canonicalHost="world" below makes world its canonical
+// host despite English's language host being main, and the world sitemap
+// lists it with en-<CC> + x-default alternates pointing at world
+// (sitemap-[lang].xml.ts city block). The one gap is this HTML alternate
+// list: it cannot carry the en-<CC> self-alternate until Base.astro's
+// altHref() passes absolute URLs through (today it re-resolves any
+// /en/… href to the apex, where the page 404s). One-line Base change,
+// owned by the Base lane: if href starts with "https://", return it as-is;
+// then add { hreflang: `en-${country.code}`, href: HOST_BASE.world + <this page path> }
+// here. Until then the sitemap hreflang cluster is the complete one.
+const alternates = cityLangs(country.code).filter((l) => hostOf(l) === "world").map((l) => ({ hreflang: `${l}-${country.code}`, href: url(l, country.code, "cities") }))
+// en self-alternate on world (Base altHref passes absolute URLs through).
+if (cityLangs(country.code).includes("en" as never)) alternates.push({ hreflang: `en-${country.code}`, href: "https://world.radarprice.org" + url("en" as never, country.code, "cities") });
+alternates.push({ hreflang: "x-default", href: "https://world.radarprice.org" + url((cityLangs(country.code).includes("en" as never) ? "en" : alternates[0]?.hreflang.split("-")[0] ?? lang) as never, country.code, "cities") });
 const siteRoot = (Astro.site?.toString() ?? "").replace(/\/$/, "");
 const pageUrl = siteRoot + url(lang, country.code, "cities");
 const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: lang, url: pageUrl, ...(modified ? { dateModified: modified } : {}) },
@@ -44,8 +68,8 @@ if (lang === "en" || ciAr) {
     ? `تغطي هذه الصفحة ${cities.length} مدينة في ${name}، بما مجموعه ${ciItems} بند سعر مسجل، أي بمتوسط ${ciAvg} بندًا للمدينة الواحدة، وكلها بعملة ${d.cur}. اختلاف السعر بين مدينة وأخرى داخل البلد نفسه ليس خطأ بالضرورة: كلفة النقل والتوزيع، وحجم المنافسة المحلية، وتوقيت آخر تحديث لكل مدينة، كلها تصنع فروقًا حقيقية صغيرة. لكن الفرق الكبير المفاجئ يستحق التدقيق قبل التصديق، وأول ما يُدقق هو التاريخ: مقارنة سعر اليوم في مدينة بسعر الأسبوع الماضي في أخرى ليست مقارنة مدن، بل مقارنة تواريخ متنكرة.`
     : `This page covers ${cities.length} cities in ${name}, with ${ciItems} recorded price items in total — an average of ${ciAvg} items per city — all in ${d.cur}. A price difference between two cities in the same country is not necessarily an error: transport and distribution costs, the strength of local competition, and when each city was last updated all create small, real gaps. A large, sudden gap, though, deserves scrutiny before belief, and the first thing to check is the date: comparing today's price in one city with last week's in another is not a comparison of cities, it is a comparison of dates in disguise.`);
   ciParas.push(ciAr
-    ? `قارن البند نفسه بالوحدة نفسها والمواصفة نفسها. سعر لتر وقود في مدينة وسعر صفيحة في أخرى، أو جرام ذهب بعيار مختلف، أو كيلو بمواصفة جودة مختلفة، فروقٌ في التعريف لا في السوق. وانتبه لنوع السعر: بعض البنود أسعار رسمية مُدارة لا تتحرك إلا بقرار، وبعضها أسعار سوق حرة تتحرك يوميًا، وخلط النوعين في استنتاج واحد عن «الغلاء» يضلل. لهذا تعرض كل مدينة تاريخ تحديثها بجانب بنودها، وتعرض هذه الصفحة مصادرها وتواريخها أسفل الجدول: الرقم بلا تاريخه نصف معلومة.`
-    : `Compare the same item, in the same unit, to the same specification. A litre of fuel in one city against a tin in another, a gram of gold at a different karat, or a kilo of a different quality grade are differences of definition, not of market. Mind the kind of price, too: some items are officially administered prices that move only by decision, others are free-market prices that move daily, and mixing the two into one conclusion about "expensiveness" misleads. That is why each city shows its update date beside its items, and this page lists its sources and their dates below the table: a number without its date is half a fact.`);
+    ? `قارن البند نفسه بالوحدة نفسها والمواصفة نفسها. سعر لتر وقود في مدينة وسعر صفيحة في أخرى، أو جرام ذهب بعيار مختلف، أو كيلو بمواصفة جودة مختلفة، فروقٌ في التعريف لا في السوق. وانتبه لنوع السعر: بعض البنود أسعار رسمية مُدارة لا تتحرك إلا بقرار، وبعضها أسعار سوق حرة تتحرك يوميًا، وخلط النوعين في استنتاج واحد عن «الغلاء» يضلل. لهذا تعرض كل مدينة تاريخ تحديثها بجانب بنودها، وتعرض هذه الصفحة مصدرها وتواريخ التحديث أسفل الجدول: الرقم بلا تاريخه نصف معلومة.`
+    : `Compare the same item, in the same unit, to the same specification. A litre of fuel in one city against a tin in another, a gram of gold at a different karat, or a kilo of a different quality grade are differences of definition, not of market. Mind the kind of price, too: some items are officially administered prices that move only by decision, others are free-market prices that move daily, and mixing the two into one conclusion about "expensiveness" misleads. That is why each city shows its update date beside its items, and this page shows its source and update dates below the table: a number without its date is half a fact.`);
   ciParas.push(ciAr
     ? `وأخيرًا، لا تجعل فرق سعر صغير يبرر رحلة. ما يبدو توفيرًا على بند واحد قد تلتهمه كلفة التنقل والوقت، خصوصًا في البنود المدعومة أو المُدارة حيث الفرق بين المدن محدود أصلًا. قيمة هذه الصفحات الحقيقية هي الرصد عبر الزمن: أي مدينة تتحرك أولًا، وأي بند يقود الموجة، وهل الفرق بين مدينتين يتسع أم يضيق شهرًا بعد شهر. من يقرأ الاتجاه والفروق معًا يفهم سوق بلده؛ ومن يطارد أرخص رقم مفرد يطارد غالبًا أقدم تاريخ تحديث. المصدر: قاعدة بيانات رادار الأسعار.`
     : `Finally, do not let a small price gap justify a journey. What looks like a saving on one item can be eaten by the cost of travel and time, especially for subsidised or administered items where inter-city gaps are limited to begin with. The real value of these pages is watching over time: which city moves first, which item leads the wave, and whether the gap between two cities is widening or narrowing month after month. Reading the trend and the gaps together is how you understand your country's market; chasing the single cheapest number usually means chasing the oldest update date. Source: Radar Price database.`);
@@ -56,13 +80,13 @@ const ciHead = ciAr ? "لماذا تختلف الأسعار بين مدن الب
 <Base lang={lang} country={country} slug="cities" canonicalHost="world" title={title} description={description} alternates={alternates} jsonld={jsonld}>
   <main class="m" id="main" tabindex="-1">
     <div class="withrail"><div class="railmain">
-    <section class="card prose"><h1>{cstr(lang, "index_title", { country: name })}</h1><p>{description}</p></section>
+    <section class="card prose"><h1>{cstr(lang, "index_title", { country: name })}</h1><p>{description}</p>{modified && <p class="k">{stale && <strong>{t(lang, "delayed")} · </strong>}{t(lang, "costs_asof", { date: modified })}</p>}</section>
     <AdSlot name="mid" lang={lang} />
     <section class="card">
       <div class="tbl"><table><tbody>{cities.map((c) => <tr><th scope="row"><a href={url(lang, country.code, `cities/${c.slug}`)}>{c.name}</a></th><td class="n k">{cstr(lang, "items_count", { n: Object.keys(c.items).length })}</td><td class="n k">{t(lang, "costs_asof", { date: cityDate([c.items]) })}</td></tr>)}</tbody></table></div>
     </section>
     <section class="card"><h2>{cstr(lang, "sources_h")}</h2>
-      {sources.map((s) => <div class="k small">{t(lang, "costs_asof", { date: s.date })} · {t(lang, "costs_source", { src: s.src })} · <a href={s.url} rel="nofollow noopener" target="_blank">{s.url}</a></div>)}
+      <div class="k small">{t(lang, "costs_source", { src: sourceDbName(lang) })}{sourceDates.map((dt) => <> · {t(lang, "costs_asof", { date: dt })}</>)}</div>
     </section>
     {ciParas.length > 0 && (
       <section class="card prose"><h2>{ciHead}</h2>{ciParas.map((p) => <p>{p}</p>)}

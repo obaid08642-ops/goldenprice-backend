@@ -173,10 +173,7 @@ export async function onRequest(context) {
     // 1250: same for an entry cached before the download/isolation
     // strip below (Content-Disposition, COOP, COEP or
     // Permissions-Policy present).
-    // 1300: same for an entry cached before the leakage/reporting
-    // strip below (Referrer-Policy, Report-To, Reporting-
-    // Endpoints, NEL or CSP-Report-Only present).
-    if (hit && !hit.headers.has("refresh") && !hit.headers.has("clear-site-data") && !hit.headers.has("strict-transport-security") && !hit.headers.has("cross-origin-resource-policy") && !hit.headers.has("x-frame-options") && !hit.headers.has("content-disposition") && !hit.headers.has("cross-origin-opener-policy") && !hit.headers.has("cross-origin-embedder-policy") && !hit.headers.has("permissions-policy") && !hit.headers.has("referrer-policy") && !hit.headers.has("report-to") && !hit.headers.has("reporting-endpoints") && !hit.headers.has("nel") && !hit.headers.has("content-security-policy-report-only") && !/(^|[,;\s])frame-ancestors(\s|;|,|$)/i.test(hit.headers.get("content-security-policy") || "") && (variant === "img" ? isImage(hit) : isHtml(hit))) return hit;
+    if (hit && !hit.headers.has("refresh") && !hit.headers.has("clear-site-data") && !hit.headers.has("strict-transport-security") && !hit.headers.has("cross-origin-resource-policy") && !hit.headers.has("x-frame-options") && !hit.headers.has("content-disposition") && !hit.headers.has("cross-origin-opener-policy") && !hit.headers.has("cross-origin-embedder-policy") && !hit.headers.has("permissions-policy") && !/(^|[,;\s])frame-ancestors(\s|;|,|$)/i.test(hit.headers.get("content-security-policy") || "") && (variant === "img" ? isImage(hit) : isHtml(hit))) return hit;
   }
 
   // Serve the long-lived stale copy instead of a backend error (img
@@ -195,11 +192,6 @@ export async function onRequest(context) {
     h.delete("cross-origin-opener-policy"); // 1250: nor isolate the reader either
     h.delete("cross-origin-embedder-policy"); // 1250: nor block its subresources either
     h.delete("permissions-policy"); // 1250: nor govern browser features either
-    h.delete("referrer-policy"); // 1300: nor leak this URL either
-    h.delete("report-to"); // 1300: nor report about this origin either
-    h.delete("reporting-endpoints"); // 1300: nor name a report endpoint either
-    h.delete("nel"); // 1300: nor log network errors upstream either
-    h.delete("content-security-policy-report-only"); // 1300: nor send violation reports upstream either
     const staleCsp = h.get("content-security-policy");
     if (staleCsp && /(^|[,;\s])frame-ancestors(\s|;|,|$)/i.test(staleCsp)) {
       const cleanedStaleCsp = staleCsp.split(",").map((policy) => policy.split(";").map((d) => d.trim())
@@ -390,31 +382,6 @@ export async function onRequest(context) {
   out.delete("cross-origin-opener-policy");
   out.delete("cross-origin-embedder-policy");
   out.delete("permissions-policy");
-  // 1300: leakage/reporting is the channel the strips above did
-  // not close — an upstream Referrer-Policy (unsafe-url is the
-  // dangerous form) meant for the backend's own host governs how
-  // much of this site URL, query string included, the browser
-  // leaks to subresources and outbound navigations, and upstream
-  // Report-To / Reporting-Endpoints / NEL / CSP-Report-Only make
-  // the browser send network-error and violation reports about
-  // this site origin to an endpoint the backend chose. The
-  // site's own Referrer-Policy and CSP-Report-Only in
-  // public/_headers cover static assets only — Pages does not
-  // apply _headers to Function responses — so the upstream
-  // values were the only ones served here. Under the public
-  // 300 s cache where that applies, and card stored them in the
-  // edge cache and 24 h stale copy. No surface here has a
-  // legitimate upstream referrer/reporting policy; strip all
-  // five unconditionally like the headers above. Setting the
-  // site's own Referrer-Policy/reporting on Functions is a
-  // wider owner policy decision, not bundled here. (The
-  // enforced upstream CSP above stays, frame-ancestors aside,
-  // exactly as 1240 left it.)
-  out.delete("referrer-policy");
-  out.delete("report-to");
-  out.delete("reporting-endpoints");
-  out.delete("nel");
-  out.delete("content-security-policy-report-only");
   if (variant === "img" && res.status === 200) {
     out.set("cache-control", "public, max-age=300, stale-while-revalidate=3600, stale-if-error=86400");
   } else if (variant === "img" && res.status === 404) {

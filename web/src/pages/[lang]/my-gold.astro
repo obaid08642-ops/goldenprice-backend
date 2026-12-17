@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import AdSlot from "../../components/AdSlot.astro";
 import "../../i18n/load";
-import { ALL_LANGS, LANG_CODES, bcpOf, type Lang } from "../../data/languages";
+import { ALL_LANGS, LANG_CODES, bcpOf, absLangUrl, type Lang } from "../../data/languages";
 import { COUNTRIES } from "../../data/countries";
 import { langHomeCountry } from "../../lib/paths";
 import { t, assetLabel } from "../../i18n/ui";
@@ -17,7 +17,7 @@ const description = t(lang, "mg_desc");
 // WebPage, not WebApplication: SoftwareApplication markup requires a
 // rating/review for Google eligibility and none exists for this tool —
 // never invent one (review-snippet policy).
-const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: lang }];
+const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: lang, url: absLangUrl(lang, `/${lang}/my-gold/`) }];
 // Coin presets come from the site's own coin specifications (weight x fineness);
 // bar presets are standard bullion sizes at .9999 fine. A preset only fills the
 // form's weight + purity — the visitor's own numbers always win.

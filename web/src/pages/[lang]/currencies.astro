@@ -8,7 +8,7 @@ import { t } from "../../i18n/ui";
 import { fmt, currencyName } from "../../lib/format";
 import { getData } from "../../lib/api";
 import { allCurrencies } from "../../lib/render";
-import { SITE_NAME, langHomeCountry } from "../../lib/paths";
+import { SITE_NAME, langHomeCountry, sourceDbName } from "../../lib/paths";
 export function getStaticPaths() { return LANG_CODES.map((lang) => ({ params: { lang }, props: { lang } })); }
 const { lang } = Astro.props as { lang: Lang };
 const alternates = [...ALL_LANGS.map((l) => ({ hreflang: l.code, href: `/${l.code}/currencies/` })), { hreflang: "x-default", href: "/en/currencies/" }];
@@ -45,7 +45,7 @@ const api = (import.meta.env.PUBLIC_API_URL as string) || "https://api.radarpric
 // Labels reuse the existing conv_* dict keys (already in all 51 dicts).
 const convFrom = "USD";
 const convTo = local === "USD" ? "EUR" : local;
-const convToRate = rateOf(convTo); const convFromRate = rateOf(convFrom); const convInit = convToRate != null && convFromRate != null ? convToRate / convFromRate : NaN; // 0815: missing leg dashes via fmt, never parity; legs precomputed — the inline (x ?? NaN)/(y ?? NaN) form made vite fail Unexpected "export" (compiler duplicated getStaticPaths, proven 2026-12-17)
+const convInit = (rateOf(convTo) ?? NaN) / (rateOf(convFrom) ?? NaN); // 0815: missing leg dashes via fmt, never parity
 
 // Original editorial analysis (AdSense low-value fix, plan item A5): how to
 // read this board, computed from the page's own rates — coverage count, a
@@ -104,7 +104,7 @@ const jsonld = [
         <label class="fxconv-f"><span>{t(lang, "conv_to")}</span><select class="fxq" id="fxc-to">{codes.map((c) => (<option value={c} selected={c === convTo}>{c} — {currencyName(lang, c)}</option>))}</select></label>
       </div>
       <div class="fxconv-out n" id="fxc-out">{t(lang, "conv_result", { amount: "1", from: convFrom, value: fmt(lang, convInit), to: convTo })}</div>
-      <script type="application/json" id="fxc-rates" set:html={JSON.stringify(data.rates)}></script>
+      <script type="application/json" id="fxc-rates" set:html={JSON.stringify(Object.fromEntries(codes.map((c) => [c, data.rates[c]])))}></script>
     </section>
     </div>
     {currParas.length > 0 && (
@@ -126,6 +126,7 @@ const jsonld = [
         ))}
       </div>
     </section>
+    {currParas.length === 0 && <p class="k small">{t(lang, "costs_source", { src: sourceDbName(lang) })}</p>}
     <AdSlot name="wide" lang={lang} />
     <AdSlot name="bottom" lang={lang} />
   </main>
@@ -134,7 +135,9 @@ const jsonld = [
     const api = page.dataset.api!;
     const cur = page.dataset.cur!;
     const loc = `${page.dataset.bcp}-u-nu-latn`;
-    const digits = (v: number) => (v >= 100000 ? 0 : v >= 1 ? 2 : 4);
+    // Adaptive precision, mirroring format.ts digitsFor: fixed 4 decimals
+    // rendered tiny real rates (1 IRR in USD) as "0.0000".
+    const digits = (v: number) => (v >= 100000 ? 0 : v >= 1 ? 2 : v >= 0.0001 || v === 0 ? 4 : Math.min(10, Math.ceil(-Math.log10(v)) + 3));
     const fmtCache = new Map<number, Intl.NumberFormat>(); // 0147: cached per digit-width, not rebuilt per cell per 60s poll
     const fmt = (v: number) => { const d = digits(Math.abs(v)); let f = fmtCache.get(d); if (!f) { f = new Intl.NumberFormat(loc, { minimumFractionDigits: d, maximumFractionDigits: d }); fmtCache.set(d, f); } return f.format(v); };
     // 0310: poll cells cached once; the 60 s poll re-queried the whole

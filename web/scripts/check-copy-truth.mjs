@@ -175,8 +175,35 @@ for (const rel of ["web/src/pages/llms.txt.ts", "web/src/pages/llms-full.txt.ts"
   const file = path.join(ROOT, rel);
   if (!fs.existsSync(file)) { failures.push(`${rel}: missing — gate not exercised`); continue; }
   const text = fs.readFileSync(file, "utf8");
+  // Counts may be derived from the catalogue (total/ASSETS.length/
+  // ALL_LANGS.length/mainLangs/worldLangs) instead of literals — derived
+  // is stricter than hardcoded, so accept either form per figure. But a
+  // bare identifier proves nothing: the derived form only counts when
+  // the definition itself is the catalogue derivation (audit-fix
+  // 2026-12-17 — previously `mainLangs` anywhere in the file passed).
+  const derived = {
+    "323": /\$\{total\}/.test(text) && /const total = ASSETS\.length \+ CUR/.test(text) && /const CUR = 166\b/.test(text),
+    "97": /ALL_LANGS\.length/.test(text),
+    "49": /\$\{mainLangs\}/.test(text) && /const mainLangs = ALL_LANGS\.filter\(\(l\) => l\.host === "main"\)\.length/.test(text),
+    "48": /\$\{worldLangs\}/.test(text) && /const worldLangs = ALL_LANGS\.length - mainLangs/.test(text),
+  };
   for (const n of ["323", "166", "97", "49", "48", "world.radarprice.org", "30 seconds", "15 seconds"])
-    if (!text.includes(n)) failures.push(`${rel}: lacks "${n}" of the description/update truth`);
+    if (!text.includes(n) && !derived[n]) failures.push(`${rel}: lacks "${n}" of the description/update truth`);
+}
+// The static English developers page shadows [lang]/developers for en, so
+// its plan copy is shipped copy too: the free-plan daily limit must be
+// derived from PLANS (credits, not raw requests — plans.js), never a
+// hardcoded figure. It shipped "200 requests per day" against a measured
+// free daily cap of 1,050 credits (audit-fix 2026-12-17).
+{
+  const rel = "web/src/pages/en/developers.astro";
+  const file = path.join(ROOT, rel);
+  if (!fs.existsSync(file)) failures.push(`${rel}: missing — gate not exercised`);
+  else {
+    const text = fs.readFileSync(file, "utf8");
+    if (/\b\d[\d,]* requests per day/.test(text)) failures.push(`${rel}: hardcoded requests-per-day plan claim — derive from PLANS.free.daily (credits)`);
+    if (!text.includes("PLANS.free.daily")) failures.push(`${rel}: free-plan daily limit not derived from PLANS.free.daily — gate not exercised`);
+  }
 }
 console.log(`check-copy-truth: ${dictCount} dicts phrase-checked`);
 if (failures.length) {
