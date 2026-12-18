@@ -115,11 +115,20 @@ const isFx = a.kind === "forex";
 const partnerPageType = (a.sym === "GOLD" || a.sym === "SILVER") ? "gold" : a.kind === "crypto" ? "crypto" : isFx ? "fx" : (a.kind === "stock" || isIdx) ? "stock" : "tradable";
 let title = view === "asset" ? (tail ? t(lang, "tail_title", { a: aName }) : isIdx ? t(lang, "title_idx", { a: aName, country: cn }) : t(lang, "title", { a: aName, country: cn, u: uName, cur: country.cur })) : view === "markets" || view === "home" ? t(lang, "list_title", { country: cn }) : view === "rates" ? t(lang, "rates_page_title", { country: cn }) : view === "compare" ? t(lang, "cmp_page_title", { country: cn }) : t(lang, "calc_page_title", { country: cn });
 let description = view === "asset" ? (tail ? t(lang, "tail_desc", { a: aName }) : isIdx ? t(lang, "desc_idx", { a: aName }) : a.kind === "precious" ? t(lang, "desc", { a: aName, country: cn, cur: country.cur }) : a1For(unit, uName)) : view === "markets" || view === "home" ? t(lang, "list_desc", { country: cn, cur: country.cur }) : view === "rates" ? t(lang, "rates_desc", { cur: country.cur }) : view === "compare" ? t(lang, "cmp_desc") : t(lang, "calc_page_desc", { cur: country.cur });
-// Some templates (index pages, compare) carry no {country} placeholder, which
-// made every country's page share one title/description in a language.
-// Guarantee per-country uniqueness without touching 51 dictionaries.
+// Some templates (index pages, compare, rates, calc, home/list) carry no
+// {country} placeholder — or only {cur}, which same-currency countries
+// share — so every country's page shared one description in a language.
+// The country must lead the description, not trail it: Base.astro caps the
+// meta description at 160 chars, and these templates already run past the
+// cap, so a trailing " — {country}." was cut off before it could make the
+// meta unique (check-pages duplicate-description publish failure,
+// 2026-12-18: /en/ar/asx-200/ vs /en/ae/asx-200/, /en/at/ vs /en/ad/).
+// Prefix "{country} ({cur}):" whenever the country name is absent or sits
+// too deep to survive the cap; templates that already name the country
+// early (precious desc, a1 answers) are left untouched.
 if (!tail && !title.includes(cn)) title += ` | ${cn}`;
-if (!tail && !description.includes(cn)) description += ` — ${cn}.`;
+const cnAt = description.indexOf(cn);
+if (!tail && (cnAt < 0 || cnAt > 110)) description = `${cn} (${country.cur}): ${description}`;
 // Benchmark-origin naming (2026-12-11): title/meta name the benchmark the
 // figure is (Henry Hub, CBOT, LME…) — venue/grade identity, not the
 // upstream provider (never named). Proper noun, untranslated.
