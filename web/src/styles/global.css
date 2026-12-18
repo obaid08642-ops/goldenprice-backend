@@ -43,7 +43,7 @@ a{color:inherit;text-decoration:none}
    for light surfaces (3.11:1 on --hd in light mode). Use the header token. */
 .hd .lg .lv{color:var(--hdmut)}
 .lv-dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 color-mix(in srgb,var(--lime) 55%,transparent);animation:lvpulse 2.4s ease-in-out infinite}
-@keyframes lvpulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--lime) 50%,transparent);transform:scale(1)}50%{box-shadow:0 0 0 6px transparent;transform:scale(1.18)}100%{box-shadow:0 0 0 0 transparent;transform:scale(1)}}
+@keyframes lvpulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.65}}
 /* status page feed dots */
 .sdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:7px;vertical-align:baseline}
 .sdot.fresh{background:var(--up)}.sdot.stale{background:var(--dn)}
@@ -59,7 +59,7 @@ a{color:inherit;text-decoration:none}
    poll returns a genuinely different price (live.ts adds .pulse) */
 .livedot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--up);margin-inline-end:6px;vertical-align:baseline}
 .livedot.pulse{animation:ldpulse 1s ease}
-@keyframes ldpulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--up) 55%,transparent)}100%{box-shadow:0 0 0 9px transparent}}
+@keyframes ldpulse{0%{transform:scale(1);opacity:1}100%{transform:scale(1.8);opacity:.35}}
 @media (prefers-reduced-motion:reduce){.livedot.pulse,.p.flash-up,.p.flash-dn{animation:none}.p.bump{transform:none}}
 /* poll progress: fills between polls, reset by live.ts on each poll */
 .pollbar{height:3px;border-radius:99px;background:color-mix(in srgb,var(--acc) 18%,transparent);overflow:hidden;margin-top:10px}
@@ -182,7 +182,7 @@ body.pwa-on .ft{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 #chart .c-readout.flip{transform:translate(calc(-100% - 12px),-50%)}
 #chart .c-readout .cr-d{opacity:.75;font-size:11px}
 #chart .c-dot{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--chartln);color:var(--chartln);border:1.5px solid var(--card);transform:translate(-50%,-50%);pointer-events:none;z-index:3;animation:cdotpulse 2.4s ease-in-out infinite}
-@keyframes cdotpulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,currentColor 45%,transparent)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes cdotpulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:1}50%{transform:translate(-50%,-50%) scale(1.5);opacity:.6}}
 .side{display:grid;gap:14px;align-content:start}
 .kv{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:8px 0}.kv b{display:block;font-size:22px;font-weight:600}
 .est{background:var(--accbg);border-radius:14px;padding:12px 14px;margin-top:8px}.est b{color:var(--acc);font-size:22px}
@@ -275,7 +275,7 @@ code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px;direction:lt
 .ics.k-forex{background-image:url(/icons-vec/sprite-forex.svg);background-size:100% 1500%}
 .tile i.ic3{width:60px;height:60px;margin:0 auto 8px;border-radius:16px}.tile i.ic3 img,.tile i.ic3 .ics{width:42px;height:42px}
 .as i.ic3{width:34px;height:34px;border-radius:11px}.as i.ic3 img,.as i.ic3 .ics{width:22px;height:22px}
-.tile{transition:transform .15s ease,box-shadow .15s ease}.tile:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(46,42,74,.10)}
+.tile{transition:transform .15s ease}.tile:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(46,42,74,.10)}
 .card{box-shadow:0 1px 2px rgba(46,42,74,.04),0 10px 30px rgba(46,42,74,.05)}
 
 .ic3[data-k=precious]{background:var(--c2b)}.ic3[data-k=industrial]{background:var(--c4b)}.ic3[data-k=energy]{background:var(--c1b)}.ic3[data-k=agri]{background:var(--c5b)}.ic3[data-k=crypto]{background:var(--c4b)}.ic3[data-k=index],.ic3[data-k=stock],.ic3[data-k=forex]{background:var(--c3b)}.ic3[data-k=construction]{background:var(--c2b)}
@@ -937,3 +937,6 @@ tbody th.n{white-space:nowrap}
    off-screen layout/paint like .faq already does; intrinsic size auto
    remembers real height after first render. */
 .catsec,.prose{content-visibility:auto;contain-intrinsic-size:auto 800px}
+
+/* PageSpeed 2026-12-18: footer is below the fold on every template. */
+.ft{content-visibility:auto;contain-intrinsic-size:auto 220px}

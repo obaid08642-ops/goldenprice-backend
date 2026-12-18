@@ -1143,6 +1143,6 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
   <script is:inline>
     // Keyword Layer v2: rotate the search placeholder through the asset's
     // top-3 phrases (data already in the page; no extra requests).
-    (function () { var qi = document.getElementById("q"); if (!qi) return; try { var ph = JSON.parse(qi.getAttribute("data-kwrot") || "[]"); if (ph.length > 1) { var i = 0; setInterval(function () { if (document.hidden || document.activeElement === qi) return; i = (i + 1) % ph.length; qi.placeholder = ph[i]; }, 4000); // 0130: no rotation in hidden tabs or while typing } } catch (e) {} })();
+    (function () { var qi = document.getElementById("q"); if (!qi) return; try { var ph = JSON.parse(qi.getAttribute("data-kwrot") || "[]"); if (ph.length > 1) { var i = 0; setInterval(function () { if (document.hidden || document.activeElement === qi) return; i = (i + 1) % ph.length; qi.placeholder = ph[i]; }, 4000); /* 0130: no rotation in hidden tabs or while typing */ } } catch (e) {} })();
   </script>
 </Base>

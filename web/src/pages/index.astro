@@ -78,11 +78,11 @@ const rootLangs = (["en", "ar", "es", "fr", "de", "pt", "ru", "tr", "id", "hi", 
       // browser's region subtag, then US.
       var loc = "";
       // One trace attempt can die to a transient stall on a slow network, and
-      // the region fallback below is only a locale guess — so allow 1.2s
+      // the region fallback below is only a locale guess — so allow 0.8s
       // (PageSpeed mobile 2026-12-18: worst case was ~5s of shell before
       // the real page; one bounded attempt, then region fallback) on the real signal. Signal order unchanged.
       var grabLoc = async function () {
-        var ctl = new AbortController(); var tm = setTimeout(function () { ctl.abort(); }, 1200);
+        var ctl = new AbortController(); var tm = setTimeout(function () { ctl.abort(); }, 800);
         var t = await (await fetch("/cdn-cgi/trace", { signal: ctl.signal })).text(); clearTimeout(tm);
         return (/loc=([A-Z]{2})/.exec(t) || [])[1] || "";
       };
@@ -99,6 +99,25 @@ const rootLangs = (["en", "ar", "es", "fr", "de", "pt", "ru", "tr", "id", "hi", 
       go("/" + (lang || c.langs[0]) + "/" + c.code.toLowerCase() + "/");
     })();
   </script>
+  {/* Owner 2026-12-18: the root wait must look like the app opening splash,
+      not a plain loading page — same cream gradient, wordmark and coloured
+      logo dots (CSS-only rotation/pulse, inline SVG, zero extra requests,
+      paints on first frame). The indexable content stays in the DOM under
+      the overlay for crawlers/no-JS; the overlay is aria-hidden, removed
+      by the redirect itself, and force-removed after 2.8s if it stalls. */}
+  <style>
+    #rp-root-splash{position:fixed;inset:0;z-index:2000;background:linear-gradient(180deg,#fefcf8 0%,#f7f2e7 55%,#f3ecdd 100%);color:#141d33;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:system-ui,sans-serif}
+    #rp-root-splash .dots{width:min(42vw,180px);height:min(42vw,180px);animation:rp-spin 14s linear infinite}
+    #rp-root-splash .dots circle{animation:rp-pulse 1.6s ease-in-out infinite}
+    #rp-root-splash .dots circle:nth-child(2){animation-delay:.15s}#rp-root-splash .dots circle:nth-child(3){animation-delay:.3s}#rp-root-splash .dots circle:nth-child(4){animation-delay:.45s}#rp-root-splash .dots circle:nth-child(5){animation-delay:.6s}#rp-root-splash .dots circle:nth-child(6){animation-delay:.75s}
+    @keyframes rp-spin{to{transform:rotate(360deg)}}
+    @keyframes rp-pulse{0%,100%{opacity:.55}50%{opacity:1}}
+    #rp-root-splash .wm{margin-top:14px;text-align:center;line-height:1.3}
+    #rp-root-splash .wm b{display:block;font-size:31px;letter-spacing:.3px}
+    #rp-root-splash .wm span{display:block;font-size:20px;font-weight:600;color:#3d4a68}
+    @media (prefers-reduced-motion:reduce){#rp-root-splash .dots,#rp-root-splash .dots circle{animation:none}}
+  </style>
+  <noscript><style>#rp-root-splash{display:none}</style></noscript>
 </head>
-<body style="font-family:system-ui;padding:2rem;line-height:1.6"><main id="main"><h1>Radar Price – Gold, silver, metals, crypto and currency prices worldwide</h1><p>Radar Price tracks live gold, silver, platinum, metal, energy, cryptocurrency and currency prices in local currency for {COUNTRIES.length} countries, in {ALL_LANGS.length} languages, with karat and zakat calculators, price charts, a currency converter and a free developer API. Pick a country or language below — or wait a moment and we will open your local prices automatically.</p><p role="status">Loading your local prices…</p><nav aria-label="Popular prices"><h2>Popular prices</h2><p>{rootAssets.map((a: any, i: number) => <>{i > 0 ? " · " : ""}<a href={a.href}>{a.label}</a></>)}</p></nav><nav aria-label="Gold price by country"><h2>Gold price by country</h2><p>{rootCountries.map((c: any, i: number) => <>{i > 0 ? " · " : ""}<a href={c.href}>{c.label}</a></>)}</p></nav><nav aria-label="Languages"><h2>Languages</h2><p>{rootLangs.map((l: any, i: number) => <>{i > 0 ? " · " : ""}<a href={l.href} lang={l.code} dir={l.dir}>{l.label}</a></>)}</p></nav></main></body>
+<body style="font-family:system-ui;padding:2rem;line-height:1.6"><div id="rp-root-splash" aria-hidden="true"><svg class="dots" viewBox="0 0 512 512" aria-hidden="true"><g stroke="#685f7e" stroke-width="20" stroke-linecap="round" fill="none"><path d="M80 144L256 80M80 144L256 232M80 144L256 432M80 352L256 80M80 352L256 432M256 232L432 256M256 232V432M432 256L256 432M256 80L432 256"/></g><circle cx="80" cy="144" r="56" fill="#94cbd8"/><circle cx="256" cy="80" r="56" fill="#f7968b"/><circle cx="256" cy="232" r="56" fill="#ec6470"/><circle cx="432" cy="256" r="56" fill="#ffce82"/><circle cx="80" cy="352" r="56" fill="#4d9aba"/><circle cx="256" cy="432" r="56" fill="#94cbd8"/></svg><div class="wm"><b dir="ltr">Radar Price</b><span>رادار الأسعار</span></div></div><script is:inline>setTimeout(function(){var e=document.getElementById("rp-root-splash");if(e)e.remove();},2800);</script><main id="main"><h1>Radar Price – Gold, silver, metals, crypto and currency prices worldwide</h1><p>Radar Price tracks live gold, silver, platinum, metal, energy, cryptocurrency and currency prices in local currency for {COUNTRIES.length} countries, in {ALL_LANGS.length} languages, with karat and zakat calculators, price charts, a currency converter and a free developer API. Pick a country or language below — or wait a moment and we will open your local prices automatically.</p><p role="status">Loading your local prices…</p><nav aria-label="Popular prices"><h2>Popular prices</h2><p>{rootAssets.map((a: any, i: number) => <>{i > 0 ? " · " : ""}<a href={a.href}>{a.label}</a></>)}</p></nav><nav aria-label="Gold price by country"><h2>Gold price by country</h2><p>{rootCountries.map((c: any, i: number) => <>{i > 0 ? " · " : ""}<a href={c.href}>{c.label}</a></>)}</p></nav><nav aria-label="Languages"><h2>Languages</h2><p>{rootLangs.map((l: any, i: number) => <>{i > 0 ? " · " : ""}<a href={l.href} lang={l.code} dir={l.dir}>{l.label}</a></>)}</p></nav></main></body>
 </html>
