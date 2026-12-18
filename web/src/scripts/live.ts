@@ -37,7 +37,25 @@ if (page) {
   // (named readJson, not fetchJson: the poll loader below already owns
   // that name with its 25 s + no-cache semantics — a duplicate const in
   // this scope would kill the whole script.)
-  const readJson = async (u: string, init?: RequestInit) => { const rs = readSignal(); try { return await fetch(u, { ...init, signal: rs.signal }).then((x) => x.json()); } finally { rs.done(); } };
+  // 2026-12-19 chart outage: the backend was hibernating and answered
+  // 503 (empty body) while waking; one attempt + silent catch left the
+  // chart box empty with no retry until the poll backoff (x2 to 5 min)
+  // happened to land after the wake. Retry spanning a cold wake and
+  // treat non-OK as failure (a 503 JSON error body used to parse as
+  // data and fail downstream shape checks instead).
+  const readJson = async (u: string, init?: RequestInit) => {
+    let lastErr: unknown;
+    for (const d of [0, 4000, 12000]) {
+      if (d) await new Promise((res) => setTimeout(res, d));
+      const rs = readSignal();
+      try {
+        const x = await fetch(u, { ...init, signal: rs.signal });
+        if (!x.ok) throw new Error(`HTTP ${x.status}`);
+        return await x.json();
+      } catch (e) { lastErr = e; } finally { rs.done(); }
+    }
+    throw lastErr;
+  };
   // A failed statics load returns the empty shape for THIS caller but
   // clears the cached promise, so the next search/share retries instead
   // of inheriting one transient failure (idle preload included) forever.
@@ -598,7 +616,7 @@ if (page) {
   const fetchJson = async (u: string) => {
     const ctl = new AbortController();
     const tm = setTimeout(() => ctl.abort(), 25_000);
-    try { return await fetch(u, { cache: "no-cache", signal: ctl.signal }).then((x) => x.json()); }
+    try { const x = await fetch(u, { cache: "no-cache", signal: ctl.signal }); if (!x.ok) throw new Error(`HTTP ${x.status}`); return await x.json(); }
     finally { clearTimeout(tm); }
   };
   async function loadOnce(): Promise<boolean> {
@@ -1429,7 +1447,10 @@ if (page) {
       // pollDelay bought nothing.
       if (document.hidden) return;
       const ok = await load();
-      pollDelay = ok ? POLL_MS : Math.min(pollDelay * 2, 300_000);
+      // Until the first payload lands (chart undrawn, hero build-time)
+      // retry at a flat 10 s spanning a backend cold wake instead of
+      // backing off x2 to 5 min; backoff applies only once data exists.
+      pollDelay = ok ? POLL_MS : !data ? 10_000 : Math.min(pollDelay * 2, 300_000);
       schedule();
     };
     schedule();
