@@ -78,15 +78,15 @@ const rootLangs = (["en", "ar", "es", "fr", "de", "pt", "ru", "tr", "id", "hi", 
       // browser's region subtag, then US.
       var loc = "";
       // One trace attempt can die to a transient stall on a slow network, and
-      // the region fallback below is only a locale guess — so allow 2.5s and
-      // one retry before giving up on the real signal. Signal order unchanged.
+      // the region fallback below is only a locale guess — so allow 1.2s
+      // (PageSpeed mobile 2026-12-18: worst case was ~5s of shell before
+      // the real page; one bounded attempt, then region fallback) on the real signal. Signal order unchanged.
       var grabLoc = async function () {
-        var ctl = new AbortController(); var tm = setTimeout(function () { ctl.abort(); }, 2500);
+        var ctl = new AbortController(); var tm = setTimeout(function () { ctl.abort(); }, 1200);
         var t = await (await fetch("/cdn-cgi/trace", { signal: ctl.signal })).text(); clearTimeout(tm);
         return (/loc=([A-Z]{2})/.exec(t) || [])[1] || "";
       };
       try { loc = await grabLoc(); } catch (e) {}
-      if (!loc) { try { loc = await grabLoc(); } catch (e) {} }
       var c = map.find(function (x) { return x.code === loc; }) || map.find(function (x) { return x.code === region; }) || map.find(function (x) { return x.code === "US"; });
       // Language: the first browser language this country is actually published in
       // (full locale first, then its base language); if none fits, the country's own
