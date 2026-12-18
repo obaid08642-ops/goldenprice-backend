@@ -263,7 +263,7 @@ const deniedHitScoped = (lang, s, slug) => {
     const ledger = man.layers?.evidence_ledger_2026_12_18 ?? {};
     const inside = ledger.catalogue_inside ?? {};
     const insideParts = (inside.ready_at_gates ?? 0) + (inside.conditional ?? 0) + (inside.blocked ?? 0) + (inside.already_in_existing_layers ?? 0);
-    if (inside.unique_phrases !== 8585 || insideParts !== 8585) fail(`surfaces manifest: catalogue-inside ledger must reconcile to 8585 (got ${inside.unique_phrases}/${insideParts})`);
+    if (inside.unique_phrases !== 9507 || insideParts !== 9507) fail(`surfaces manifest: catalogue-inside ledger must reconcile to 9507 (got ${inside.unique_phrases}/${insideParts})`);
     if ((inside.ready_existing_local_forms ?? 0) + (inside.ready_new_surface_low_risk ?? 0) !== inside.ready_at_gates) fail("surfaces manifest: ready split must equal ready_at_gates");
     if (inside.net_new_upper_bound !== inside.unique_phrases - inside.already_in_existing_layers) fail("surfaces manifest: ledger net_new_upper_bound must equal unique minus already");
     if (inside.displayable_today !== 0) fail("surfaces manifest: ledger displayable_today must stay 0 until owner+native+dist gates clear");
@@ -272,6 +272,8 @@ const deniedHitScoped = (lang, s, slug) => {
     if ((outside.conditional ?? 0) + (outside.blocked ?? 0) !== outside.classified) fail("surfaces manifest: outside classified must equal conditional plus blocked");
     if ((outside.total_rows ?? 0) !== (outside.classified ?? 0) + (outside.pending_classification_excluded ?? 0)) fail("surfaces manifest: outside total must equal classified plus pending");
     if (ledger.ledger_total_rows !== (inside.total_rows_including_pending ?? 0) + (outside.total_rows ?? 0)) fail("surfaces manifest: ledger total must equal inside plus outside");
+    if (ledger.catalogue_assets_complete !== "157/157") fail("surfaces manifest: catalogue assets must stay pinned at 157/157 complete");
+    if ((ledger.currency_records_complete ?? "").split("/")[0] * 1 + (ledger.currency_records_remaining ?? 0) !== 166) fail("surfaces manifest: currency complete plus remaining must equal 166");
     const waves = man.layers?.evidence_waves_2026_12_16 ?? {};
     const waveParts = (waves.already_installed_same_combo ?? 0) + (waves.blocked_lang_ru ?? 0) + (waves.combo_not_published ?? 0) + (waves.capped_at_8 ?? 0) + (waves.safe_delta_within_caps ?? 0);
     if ((waves.wave1_rows ?? 0) + (waves.wave2_rows ?? 0) !== waveParts) fail(`surfaces manifest: evidence waves must reconcile (rows=${(waves.wave1_rows ?? 0) + (waves.wave2_rows ?? 0)} parts=${waveParts})`);
