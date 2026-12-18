@@ -932,3 +932,8 @@ tbody th.n{white-space:nowrap}
    last transitions the earlier passes missed — tile hover lift, skip-link
    slide, app splash fade, ad creative fade-in. */
 @media (prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}.skip{transition:none}html.rp-app #rp-splash{transition:none}.adslot iframe,.adslot img{transition:none}}
+
+/* PageSpeed mobile 2026-12-18: below-fold category/prose sections skip
+   off-screen layout/paint like .faq already does; intrinsic size auto
+   remembers real height after first render. */
+.catsec,.prose{content-visibility:auto;contain-intrinsic-size:auto 800px}
