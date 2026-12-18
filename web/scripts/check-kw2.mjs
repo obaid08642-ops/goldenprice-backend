@@ -263,7 +263,7 @@ const deniedHitScoped = (lang, s, slug) => {
     const ledger = man.layers?.evidence_ledger_2026_12_18 ?? {};
     const inside = ledger.catalogue_inside ?? {};
     const insideParts = (inside.ready_at_gates ?? 0) + (inside.conditional ?? 0) + (inside.blocked ?? 0) + (inside.already_in_existing_layers ?? 0);
-    if (inside.unique_phrases !== 9507 || insideParts !== 9507) fail(`surfaces manifest: catalogue-inside ledger must reconcile to 9507 (got ${inside.unique_phrases}/${insideParts})`);
+    if (inside.unique_phrases !== 11453 || insideParts !== 11453) fail(`surfaces manifest: catalogue-inside ledger must reconcile to 11453 (got ${inside.unique_phrases}/${insideParts})`);
     if ((inside.ready_existing_local_forms ?? 0) + (inside.ready_new_surface_low_risk ?? 0) !== inside.ready_at_gates) fail("surfaces manifest: ready split must equal ready_at_gates");
     if (inside.net_new_upper_bound !== inside.unique_phrases - inside.already_in_existing_layers) fail("surfaces manifest: ledger net_new_upper_bound must equal unique minus already");
     if (inside.displayable_today !== 0) fail("surfaces manifest: ledger displayable_today must stay 0 until owner+native+dist gates clear");
