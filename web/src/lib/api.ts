@@ -20,7 +20,15 @@ const FALLBACK: Data = {
   ),
 };
 async function j(path: string) {
-  for (let i = 0; i < 2; i++) {
+  // 2026-12-19 publish: the backend was hibernating and its wake-up
+  // answered 503 for ~a minute; two immediate attempts both failed in
+  // seconds and the whole world build died on "backend unreachable"
+  // even though the backend came up moments later. Retry with backoff
+  // spanning a cold wake (~2min worst case, build-time only) before
+  // giving up — the refuse-fallback throw in getData() is unchanged.
+  const delays = [0, 5000, 15000, 30000, 60000];
+  for (const d of delays) {
+    if (d) await new Promise((res) => setTimeout(res, d));
     try {
       const r = await fetch(API + path, { signal: AbortSignal.timeout(60000) });
       if (r.ok) return await r.json();
