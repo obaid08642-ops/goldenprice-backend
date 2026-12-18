@@ -1,7 +1,7 @@
 {
- "_note": "Coverage manifest only. No phrases, no rendering, no runtime data. publishable=false until owner opens surfaces + native review of display languages + dist measurement. Ledger counts are the consolidated evidence ledger at the fourth 2026-12-18 cutoff after #637 merged (526 completed folders incl. 23 expanded second-pass results; running folders excluded; catalogue assets 157/157, currency records 162/166). Owner decision 2026-12-18: weak phrases are fully classified (weak_classified, strength tag kept) and ready for Phase 3 install exactly like strong in ledger entry and classification; no pending-classification category remains (pending=0). Blocked-language rows stay blocked. Catalogue-inside and outside-catalogue rows are counted separately and never share a percentage denominator. Layers are never merged into a bare 100%. displayable_today=0 until actual install/publish.",
+ "_note": "Coverage manifest only. No phrases, no rendering, no runtime data. publishable=false until owner opens surfaces + native review of display languages + dist measurement. Ledger counts are the consolidated evidence ledger at the fifth 2026-12-18 cutoff after #639 merged (552 completed folders incl. 24 expanded second-pass results and Phase 2 top-20 deep evidence from post-gate canonical combined files; catalogue assets 157/157, currency records 166/166). Owner decision 2026-12-18: weak phrases are fully classified (weak_classified, strength tag kept) and ready for Phase 3 install exactly like strong in ledger entry and classification; no pending-classification category remains (pending=0). Blocked-language rows stay blocked. Catalogue-inside and outside-catalogue rows are counted separately and never share a percentage denominator. Layers are never merged into a bare 100%. displayable_today=0 until actual install/publish.",
  "date": "2026-12-18",
- "base_main": "0819ef5a",
+ "base_main": "4f3f6221",
  "publishable": false,
  "native_reviewed": false,
  "native_review_langs": "0/97",
@@ -87,20 +87,20 @@
    "note": "126 is a staged delta, not installed and not publishable today"
   },
   "evidence_ledger_2026_12_18": {
-   "cutoff_riyadh": "2026-12-18",
-   "ledger_total_rows": 43970,
-   "merged_asset_folders": 526,
-   "new_rows_merged": 4293,
-   "duplicates_vs_previous_ledger": 33513,
+   "cutoff_riyadh": "2026-12-18 (fifth, after #639)",
+   "ledger_total_rows": 50470,
+   "merged_asset_folders": 552,
+   "new_rows_merged": 6500,
+   "duplicates_vs_previous_ledger": 38019,
    "catalogue_inside": {
-    "unique_phrases": 34761,
-    "cells": "10538/30555",
-    "cells_pct": 34.49,
+    "unique_phrases": 41143,
+    "cells": "10889/30555",
+    "cells_pct": 35.64,
     "ready_at_gates": 626,
     "ready_existing_local_forms": 358,
     "ready_new_surface_low_risk": 268,
-    "conditional": 7466,
-    "blocked": 3660,
+    "conditional": 8572,
+    "blocked": 4171,
     "already_in_existing_layers": 225,
     "already_breakdown_union": {
      "installed": 118,
@@ -108,32 +108,32 @@
      "old_evidenced": 189,
      "union": 225
     },
-    "net_new_upper_bound": 34536,
+    "net_new_upper_bound": 40918,
     "displayable_today": 0,
     "pending_classification_excluded": 0,
-    "cells_including_pending": "10538/30555",
-    "slugs": 311,
+    "cells_including_pending": "10889/30555",
+    "slugs": 315,
     "langs_as_written": 100,
-    "weak_classified": 22784,
-    "total_rows": 34761
+    "weak_classified": 27549,
+    "total_rows": 41143
    },
    "outside_catalogue": {
-    "total_rows": 9209,
-    "classified": 9209,
-    "conditional": 2504,
+    "total_rows": 9327,
+    "classified": 9327,
+    "conditional": 2514,
     "blocked": 785,
     "pending_classification_excluded": 0,
-    "slugs": 193,
-    "cells": 4429,
+    "slugs": 202,
+    "cells": 4451,
     "note": "Extra crypto/perp-DEX assets outside the 315-slug catalogue; no denominator percentage is claimed for them and they do not count toward catalogue completion. Owner/catalogue decision required before any use.",
-    "weak_classified": 5920
+    "weak_classified": 6028
    },
    "note": "ready_at_gates is a ledger classification only, not installed and not displayable: native review 0/97, surfaces not opened, dist not measured. No phrase from this ledger is installed by the manifest update. Strong rows are conditional/ready, weak rows are weak-classified per owner decision 2026-12-18 (fully classified, strength tag kept, ready for Phase 3 install), blocked-language rows (cs/el/pl/ru/uk) blocked. displayable_today=0 until actual install/publish.",
    "catalogue_assets_complete": "157/157",
-   "currency_records_complete": "162/166",
-   "currency_records_remaining": 4,
-   "merged_second_pass_results": 23,
-   "corrections_applied": "AZN/AFN corrected files + 29 snippet-strong downgrades (from #637); owner decision 2026-12-18 reclassified all 24,935 pending rows to weak-classified (19,015 inside + 5,920 outside), pending=0"
+   "currency_records_complete": "166/166",
+   "currency_records_remaining": 0,
+   "merged_second_pass_results": 24,
+   "corrections_applied": "Phase 2 gate canonical combined files used (27 dated/source-less phrases deleted at gate not re-added); owner decision 2026-12-18 weak fully classified, pending=0"
   },
   "phase1_top20_2026_12_18": {
    "plan": "top 20 catalogue assets x 97 languages deep; remaining 137 assets x 18 languages",
@@ -182,10 +182,27 @@
    ],
    "existing_phrases_top20_at_phase1": 2438,
    "note": "Phase 1 list-fixing only; no new phrases, nothing installed or live"
+  },
+  "phase2_top20_2026_12_18": {
+   "scope": "top 20 catalogue assets x 97 languages deep evidence, gate-reviewed",
+   "phrases_before": 2456,
+   "phrases_new": 5643,
+   "new_strong": 1243,
+   "new_weak": 4400,
+   "gate_deleted_dated_or_sourceless": 27,
+   "phrases_after_gate": 8072,
+   "after_strong": 2477,
+   "after_weak": 5595,
+   "producing_cells": "1083/1940",
+   "empty_cells": "857/1940",
+   "cells_5plus": 799,
+   "snippet_only_new": "1940/5643",
+   "egp_crosses_separate": 118,
+   "note": "candidate evidence in ledger only; weak fully classified pending=0 per owner decision; displayable_today=0 until Phase 3 install + Phase 5 publish; native review 0/97"
   }
  },
  "remaining": {
-  "language_cells_without_any_evidenced": 20067,
+  "language_cells_without_any_evidenced": 19666,
   "country_layers_without_any_evidenced": 65692,
   "old_corpus_not_evidenced": 969381,
   "native_review_langs": "97/97 open",
