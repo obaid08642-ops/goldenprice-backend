@@ -937,3 +937,6 @@ tbody th.n{white-space:nowrap}
    off-screen layout/paint like .faq already does; intrinsic size auto
    remembers real height after first render. */
 .catsec,.prose{content-visibility:auto;contain-intrinsic-size:auto 800px}
+
+/* PageSpeed 2026-12-18: footer is below the fold on every template. */
+.ft{content-visibility:auto;contain-intrinsic-size:auto 220px}

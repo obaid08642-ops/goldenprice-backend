@@ -324,7 +324,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
     if ((window as any).Capacitor) import("../scripts/splash.ts");
   </script>
   <header class="hd"><div class="hd-in">
-    <a class="lg" href={url(lang, country.code)}><img class="lg-img" src="/logo.svg" width="30" height="30" alt="" decoding="async" />{brandName(lang)}<span class="lv"><span class="lv-dot"></span>{kwOf(lang, "live")}</span></a>
+    <a class="lg" href={url(lang, country.code)}><img class="lg-img" src="/logo.svg" width="30" height="30" alt="" decoding="async" fetchpriority="low" />{brandName(lang)}<span class="lv"><span class="lv-dot"></span>{kwOf(lang, "live")}</span></a>
 
     <button class="ic mnav" id="mnav-btn" type="button" aria-label={t(lang, "nav_all")} aria-expanded="false" aria-controls="mnav-panel">☰</button>
     <div class="mnavp" id="mnav-panel" hidden>
