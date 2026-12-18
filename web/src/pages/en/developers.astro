@@ -2,9 +2,14 @@
 import Base from "../../layouts/Base.astro";
 import "../../i18n/load";
 import { COUNTRIES } from "../../data/countries";
+import { ALL_LANGS } from "../../data/languages";
 import { ASSETS, KINDS } from "../../data/assets";
 import { SITE_NAME, langHomeCountry } from "../../lib/paths";
 import { PLANS } from "../../../../plans.js";
+// hreflang cluster identical to [lang]/developers.astro (remeasure
+// 2026-12-18: this static en page was the only sitemap URL with zero
+// hreflang, breaking reciprocity for all 97 language versions).
+const alternates = [...ALL_LANGS.map((l) => ({ hreflang: l.code, href: `/${l.code}/developers/` })), { hreflang: "x-default", href: `/en/developers/` }];
 const country = langHomeCountry("en") ?? COUNTRIES.find((c) => c.code === "US")!; // 0420: same home-country pin as [lang] page (en->US)
 const api = (import.meta.env.PUBLIC_API_URL as string) || "https://api.radarprice.org";
 // 0420: this static /en/ page shadows the [lang] developers page for
@@ -43,7 +48,7 @@ const jsonld = [
 ];
 const boot = JSON.stringify({ api, kinds: KINDS, catNames, assets: ASSETS.map((a) => ({ sym: a.sym, name: a.name, kind: a.kind })) });
 ---
-<Base lang="en" country={country} slug="" path="/en/developers/" title={`${title} | ${SITE_NAME}`} description={description} jsonld={jsonld}>
+<Base lang="en" country={country} slug="" path="/en/developers/" alternates={alternates} title={`${title} | ${SITE_NAME}`} description={description} jsonld={jsonld}>
   <main class="m" id="dev" data-boot={boot}>
     <section class="card prose"><h1>{title}</h1>
       <p>Use our prices in your app, spreadsheet, bot or website. JSON over HTTPS, 5 years of daily history, 166 currencies. Request a free key below; paid plans raise the limits and unlock every category.</p>

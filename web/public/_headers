@@ -45,7 +45,7 @@
 /manifest.webmanifest
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 /robots.txt
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
 /sw.js
   Cache-Control: no-cache
 /boot/*
@@ -94,9 +94,9 @@
 # Root ai.txt mirrors /.well-known/ai.txt (audit 2026-12-17: the root
 # copy had no cache rule and shipped max-age=0).
 /ai.txt
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
 /.well-known/ai.txt
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
 /.well-known/security.txt
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 

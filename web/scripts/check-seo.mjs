@@ -39,9 +39,22 @@ for (const [label, needle] of [
 ]) if (!asset.includes(needle)) fail(`AssetPage.astro missing ${label}`);
 
 const robots = readCode("src/pages/robots.txt.ts");
-for (const ua of ["Googlebot","Bingbot","Applebot","YandexBot","Baiduspider","Naverbot","Seznambot","DuckDuckBot","GPTBot","OAI-SearchBot","ClaudeBot","PerplexityBot","Google-Extended","CCBot"])
+for (const ua of ["Googlebot","Bingbot","Applebot","YandexBot","Baiduspider","Naverbot","Seznambot","DuckDuckBot","GPTBot","OAI-SearchBot","ChatGPT-User","ClaudeBot","Claude-SearchBot","Claude-User","PerplexityBot","Perplexity-User","Google-Extended","CCBot","Applebot-Extended","Meta-ExternalAgent","Bytespider","Amazonbot","cohere-ai","Diffbot","FacebookBot"])
   if (!robots.includes(`"${ua}"`)) fail(`robots.txt.ts crawler list missing ${ua}`);
 if (!robots.includes("Sitemap:")) fail("robots.txt.ts missing Sitemap line");
+// Remeasure 2026-12-18: apex live robots was the pre-audit copy (21 agents,
+// zero Disallow) while world served the new one — the machine-path
+// Disallow set and a short stale window are now guard-locked, and the
+// static en/developers page (shadows [lang]) must carry the same
+// ALL_LANGS hreflang cluster; ai.txt ships on both hosts so it must
+// never name one host.
+for (const d of ["/api/","/v1/","/embed/","/boot/","/i18n-data/"])
+  if (!robots.includes(`"${d}"`)) fail(`robots.txt.ts DISALLOW missing ${d}`);
+const enDev = readCode("src/pages/en/developers.astro");
+if (!enDev.includes("ALL_LANGS.map")) fail("en/developers.astro hreflang alternates must use ALL_LANGS");
+if (!enDev.includes("alternates={alternates}")) fail("en/developers.astro must pass alternates to Base");
+for (const f of ["public/ai.txt", "public/.well-known/ai.txt"])
+  if (/radarprice\.org/.test(read(f))) fail(`${f} names one host but ships on both`);
 
 for (const f of ["src/pages/sitemap.xml.ts", "src/pages/sitemap-[lang].xml.ts", "src/pages/llms.txt.ts", "src/pages/llms-full.txt.ts"])
   if (!fs.existsSync(f)) fail(`missing endpoint ${f}`);
