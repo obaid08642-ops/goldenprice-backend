@@ -7986,5 +7986,1337 @@
   "gasoline": [
    "Bensin pris"
   ]
+ },
+ "_phase3": {
+  "ar": {
+   "brent-oil": [
+    ["كم يبلغ سعر برميل النفط", "unit-karat-weight", "side"]
+   ],
+   "coffee": [
+    ["سعر القهوة", "price-today", "hero"]
+   ],
+   "copper": [
+    ["أسئلة شائعة عن سعر النحاس", "price-today", "hero"],
+    ["سعر النحاس اليوم حسب الوزن", "unit-karat-weight", "side"]
+   ],
+   "corn": [
+    ["سعر الذرة", "price-today", "hero"],
+    ["أسعار طن الذرة اليوم", "unit-karat-weight", "side"],
+    ["أسعار الذرة المحلية", "country-local-currency", "hero"]
+   ],
+   "dogecoin": [
+    ["كم سعر Dogecoin اليوم؟", "price-today", "hero"],
+    ["تحويلات DOGE الشائعة", "country-local-currency", "hero"]
+   ],
+   "ethereum": [
+    ["مؤشر أسعار ETH، والرسم البياني المباشر والقيمة السوقية بالدولار الأمريكي", "price-today", "hero"],
+    ["سعر عملة Ethereum: سعر عملة ETH المباشر لليوم", "unit-karat-weight", "side"],
+    ["إحصاءات سعر ETH", "price-today", "hero"]
+   ],
+   "eur-usd": [
+    ["ما هو سعر EUR/USD اليوم؟", "price-today", "hero"],
+    ["سعر اليورو مقابل الدولار EUR/USD", "price-today", "hero"],
+    ["تنبيه سعر اليورو مقابل الدولار الأمريكي", "price-today", "hero"]
+   ],
+   "gold": [
+    ["كم سعر سبائك الذهب عيار 24؟", "unit-karat-weight", "weights"],
+    ["حاسبة سعر الذهب", "converter-calculator", "gold-calc"]
+   ],
+   "natural-gas": [
+    ["اسعار الغاز الطبيعي اليوم", "price-today", "hero"]
+   ],
+   "palladium": [
+    ["سعر البلاديوم", "country-local-currency", "hero"],
+    ["البلاديوم اليوم في لمحة", "price-today", "hero"]
+   ],
+   "platinum": [
+    ["سعر البلاتين", "price-today", "hero"],
+    ["تغييرات أسعار البلاتين خلال الأيام العشرة الماضية", "country-local-currency", "hero"]
+   ],
+   "silver": [
+    ["سعر الفضة اليوم: السعر الفوري مباشر للأونصة والغرام", "price-today", "hero"],
+    ["كم سعر غرام الفضة اليوم؟", "unit-karat-weight", "weights"]
+   ],
+   "sp500": [
+    ["سعر مؤشر إس آند بي 500", "price-today", "hero"],
+    ["الرسم البياني المباشر لـ ستاندرد أند بورز 500", "chart-history", "chartbox"],
+    ["مؤشر إس آند بي 500 اليوم في لمحة", "price-today", "hero"]
+   ],
+   "wheat": [
+    ["السعر العالمي للقمح", "price-today", "hero"],
+    ["كم سعر طن القمح عالميًا؟", "unit-karat-weight", "side"],
+    ["ملخص سعر القمح اليوم", "country-local-currency", "hero"]
+   ],
+   "xrp": [
+    ["سعر الريبل", "price-today", "hero"],
+    ["ما هو سعر الريبل اليوم؟", "price-today", "hero"]
+   ]
+  },
+  "bn": {
+   "aluminum": [
+    ["অ্যালুমিনিয়ম হার", "price-today", "hero"]
+   ],
+   "bitcoin": [
+    ["দামের চার্ট", "country-local-currency", "hero"]
+   ],
+   "brent-oil": [
+    ["বিশ্ববাজারে বাড়ল জ্বালানি তেলের দাম", "price-today", "hero"],
+    ["মধ্যপ্রাচ্যে উত্তেজনা, টানা দ্বিতীয় দিনে বাড়ল তেলের দাম", "price-today", "hero"]
+   ],
+   "coffee": [
+    ["কফির দাম", "country-local-currency", "hero"],
+    ["কফির সরবরাহ কমার আশঙ্কা, এক সপ্তাহেই বাড়ল দাম", "price-today", "hero"]
+   ],
+   "copper": [
+    ["তামা হার", "price-today", "hero"],
+    ["আন্তর্জাতিক বাজারে তামার দাম এক বছরের মধ্যে সর্বনিম্নে, চাপে অ্যালুমিনিয়ামও", "price-today", "hero"]
+   ],
+   "corn": [
+    ["ভুট্টার দাম — চার্ট, ইতিহাস ও বাজারের চালিকাশক্তি", "chart-history", "chartbox"],
+    ["ভরতপুর, রাজস্থান এ ভুট্টা এর আজকের মান্ডি দর", "price-today", "hero"],
+    ["ভুট্টা এর দাম ও আজকের বাজার দর", "country-local-currency", "hero"]
+   ],
+   "dogecoin": [
+    ["এক্সচেঞ্জ অনুযায়ী মূল্য", "price-today", "hero"],
+    ["Dogecoin (DOGE)-এর মার্কেট ক্যাপ কত?", "country-local-currency", "hero"]
+   ],
+   "ethereum": [
+    ["দামের চার্ট", "country-local-currency", "hero"]
+   ],
+   "eur-usd": [
+    ["আজ EUR/USD হারের মান কত?", "price-today", "hero"],
+    ["EURUSD লাইভ চার্ট ও মূল্য ট্র্যাক", "chart-history", "chartbox"]
+   ],
+   "gold": [
+    ["আজ সোনার দাম কত?", "price-today", "hero"],
+    ["সোনার হিসাব ক্যালকুলেটর", "converter-calculator", "gold-calc"]
+   ],
+   "natural-gas": [
+    ["প্রাকৃতিক গ্যাস হার", "price-today", "hero"],
+    ["আজ প্রাকৃতিক গ্যাসের দাম লাইভ", "price-today", "hero"],
+    ["প্রাকৃতিক গ্যাসের দাম, প্রতি এমএমবিটিইউ", "price-today", "hero"]
+   ],
+   "palladium": [
+    ["আজ প্যালাডিয়ামের দাম কত?", "price-today", "hero"],
+    ["আজ প্যালাডিয়ামের দাম – প্রতি আউন্স লাইভ স্পট দাম", "unit-karat-weight", "weights"]
+   ],
+   "platinum": [
+    ["আমার প্ল্যাটিনামের মূল্য কত?", "price-today", "hero"]
+   ],
+   "silver": [
+    ["আজ রুপার ভরি কত", "unit-karat-weight", "weights"],
+    ["আজকের রুপার দাম", "country-local-currency", "hero"],
+    ["ওজন অনুযায়ী রুপার দাম", "unit-karat-weight", "weights"]
+   ],
+   "solana": [
+    ["দামের চার্ট", "country-local-currency", "hero"]
+   ],
+   "sp500": [
+    ["আজ S&P 500", "price-today", "hero"],
+    ["লাইভ সূচক চার্ট", "chart-history", "chartbox"],
+    ["আজ S&P 500 কোন স্তরে?", "price-today", "hero"]
+   ],
+   "usd-egp": [
+    ["আজ USD/EGP হারের মান কত?", "price-today", "hero"],
+    ["মার্কিন ডলার থেকে মিশরীয় পাউন্ড বিনিময় হারের চার্ট", "chart-history", "chartbox"],
+    ["USD/EGP হার বাড়ছে না কমছে?", "price-today", "hero"]
+   ],
+   "wheat": [
+    ["ঢাকার খুচরা বাজারে আজকের দাম", "price-today", "hero"]
+   ],
+   "xrp": [
+    ["আজ XRP-এর দাম", "price-today", "hero"]
+   ]
+  },
+  "da": {
+   "aluminum": [
+    ["Metalpriser: Aluminium", "country-local-currency", "hero"]
+   ],
+   "bitcoin": [
+    ["Pris på Bitcoin i dag", "price-today", "hero"]
+   ],
+   "coffee": [
+    ["Kaffepriser efter type – per kilo", "unit-karat-weight", "side"]
+   ],
+   "eur-usd": [
+    ["Hvad er EUR/USD-kursen i dag?", "price-today", "hero"],
+    ["EUR/USD valutakursoversigt", "converter-calculator", "rates-converter"],
+    ["EUR til USD Diagram over vekselkurser", "chart-history", "chartbox"]
+   ],
+   "gold": [
+    ["Historisk prisudvikling", "chart-history", "chartbox"]
+   ],
+   "silver": [
+    ["Sterling Sølv – 925", "unit-karat-weight", "weights"],
+    ["Sølvpriser i dag", "country-local-currency", "hero"]
+   ],
+   "solana": [
+    ["Pris på Solana i dag", "price-today", "hero"]
+   ],
+   "sp500": [
+    ["S&P 500 i dag", "price-today", "hero"],
+    ["indeksgraf live", "price-today", "hero"],
+    ["Hvor står S&P 500 i dag?", "price-today", "hero"]
+   ],
+   "wheat": [
+    ["Hvedepris per enhed i dag", "price-today", "hero"],
+    ["Hvedepriser efter type – per ton", "unit-karat-weight", "side"],
+    ["Hvedepris beregner – brødhvede, foderhvede og durumhvede", "converter-calculator", "side"]
+   ]
+  },
+  "de": {
+   "bitcoin": [
+    ["BTC-Rechner", "converter-calculator", "side"]
+   ],
+   "brent-oil": [
+    ["Historische Kurse zu Öl (Brent)", "price-today", "hero"],
+    ["Brent-Öl - Preis - Grafik - Historische Daten - Nachrichten", "chart-history", "chartbox"]
+   ],
+   "coffee": [
+    ["Kaffeepreis aktuell", "price-today", "hero"]
+   ],
+   "copper": [
+    ["Aktueller Kupferpreis pro Tonne", "unit-karat-weight", "side"]
+   ],
+   "corn": [
+    ["Maispreis aktuell", "price-today", "hero"],
+    ["Maispreis an der Börse pro Tonne und Dezitonne", "unit-karat-weight", "side"],
+    ["Mais-Chart", "chart-history", "chartbox"]
+   ],
+   "ethereum": [
+    ["Ethereum Kurs", "price-today", "hero"]
+   ],
+   "eur-usd": [
+    ["Wie steht der Wechselkurs EUR zu USD heute?", "price-today", "hero"],
+    ["EUR in USD", "converter-calculator", "rates-converter"],
+    ["Wie hoch ist der Kurs von Euro zu Dollar heute?", "price-today", "hero"]
+   ],
+   "gold": [
+    ["Wie hoch ist der Goldpreis heute?", "price-today", "hero"],
+    ["Was kostet 1 Gramm Gold?", "unit-karat-weight", "weights"]
+   ],
+   "palladium": [
+    ["Live-Palladiumpreis", "price-today", "hero"],
+    ["Palladiumpreis pro Unze", "unit-karat-weight", "weights"]
+   ],
+   "platinum": [
+    ["Platin-Spotpreis · Live", "price-today", "hero"]
+   ],
+   "silver": [
+    ["Silberpreis Historie", "chart-history", "chartbox"]
+   ],
+   "solana": [
+    ["Live-Kurs von Solana (SOL)", "price-today", "hero"]
+   ],
+   "sp500": [
+    ["S&P 500 aktuell", "price-today", "hero"],
+    ["Was ist die S&P 500 Index-Komponente mit der besten Performance?", "chart-history", "chartbox"],
+    ["Was ist der bisher niedrigste Wert von S&P 500 Index?", "price-today", "hero"]
+   ],
+   "xrp": [
+    ["Aktueller Ripple Kurs", "price-today", "hero"]
+   ]
+  },
+  "en": {
+   "aluminum": [
+    ["Aluminium price today", "price-today", "hero"],
+    ["Aluminium price today per kg and tonne", "unit-karat-weight", "side"]
+   ],
+   "bitcoin": [
+    ["BTC converter", "converter-calculator", "side"]
+   ],
+   "brent-oil": [
+    ["Brent crude oil price per unit", "price-today", "hero"],
+    ["Brent Crude Oil Price — Live Chart & Data", "chart-history", "chartbox"]
+   ],
+   "coffee": [
+    ["Coffee Live Chart", "chart-history", "chartbox"],
+    ["Coffee Price Today", "price-today", "hero"]
+   ],
+   "copper": [
+    ["Copper price by year", "price-today", "hero"],
+    ["Copper price today per kg, gram and tonne", "unit-karat-weight", "side"]
+   ],
+   "corn": [
+    ["What is the corn price today?", "price-today", "hero"],
+    ["Corn front month: interactive chart", "chart-history", "chartbox"]
+   ],
+   "dogecoin": [
+    ["How many DOGE coins are in circulation?", "unit-karat-weight", "side"]
+   ],
+   "eur-usd": [
+    ["EUR/USD exchange rate overview", "price-today", "hero"],
+    ["Convert EUR to USD", "converter-calculator", "rates-converter"],
+    ["Euro to US Dollar exchange rate chart", "chart-history", "chartbox"]
+   ],
+   "gold": [
+    ["Gold price by karat", "unit-karat-weight", "weights"],
+    ["Gold price by weight unit", "unit-karat-weight", "weights"],
+    ["Gold price per kilogram: questions", "unit-karat-weight", "weights"]
+   ],
+   "natural-gas": [
+    ["Henry Hub Natural Gas Price", "price-today", "hero"],
+    ["What moves the natural gas price?", "price-today", "hero"]
+   ],
+   "palladium": [
+    ["Palladium price FAQ", "price-today", "hero"],
+    ["Palladium by weight", "unit-karat-weight", "weights"]
+   ],
+   "platinum": [
+    ["How much is 1g of platinum?", "price-today", "hero"],
+    ["Platinum price per gram", "unit-karat-weight", "weights"]
+   ],
+   "silver": [
+    ["What is the price of silver today?", "price-today", "hero"],
+    ["Silver bar and coin prices", "unit-karat-weight", "weights"],
+    ["Silver Price Today — Per Ounce, Gram and Kilo", "unit-karat-weight", "weights"]
+   ],
+   "sp500": [
+    ["What's the S&P 500 Index value today?", "price-today", "hero"],
+    ["S&P 500 Index live chart", "chart-history", "chartbox"],
+    ["What's S&P 500 Index's lowest ever value?", "price-today", "hero"]
+   ],
+   "wheat": [
+    ["Wheat (Chicago) Price Today", "price-today", "hero"],
+    ["How much is Wheat (Chicago) right now?", "price-today", "hero"]
+   ],
+   "xrp": [
+    ["XRP Price FAQ", "price-today", "hero"]
+   ]
+  },
+  "es": {
+   "aluminum": [
+    ["Precio del Aluminio por Kilo hoy", "unit-karat-weight", "side"]
+   ],
+   "brent-oil": [
+    ["Precio del petróleo Brent hoy: cotización en vivo", "price-today", "hero"],
+    ["¿Cómo está el barril Brent hoy?", "unit-karat-weight", "side"]
+   ],
+   "coffee": [
+    ["Precio Café Hoy", "price-today", "hero"],
+    ["Calculadora de precios por unidad y moneda", "unit-karat-weight", "side"]
+   ],
+   "copper": [
+    ["Precio del cobre por año", "price-today", "hero"],
+    ["Precio del cobre por kilo", "unit-karat-weight", "side"]
+   ],
+   "corn": [
+    ["Precio del maíz (CORN): gráfico en directo", "chart-history", "chartbox"]
+   ],
+   "dogecoin": [
+    ["Conversor de DOGE", "converter-calculator", "side"]
+   ],
+   "ethereum": [
+    ["Cotización de ETH en tiempo real", "price-today", "hero"]
+   ],
+   "eur-usd": [
+    ["Tipos de cambio de EUR a USD hoy", "price-today", "hero"],
+    ["Conversor de moneda EUR a USD", "unit-karat-weight", "side"],
+    ["Convertir EUR a USD", "converter-calculator", "rates-converter"]
+   ],
+   "gold": [
+    ["Precio del oro mes a mes", "price-today", "hero"],
+    ["Cuánto vale cada quilataje hoy", "unit-karat-weight", "weights"],
+    ["Calculadora: cuánto vale tu oro", "converter-calculator", "gold-calc"]
+   ],
+   "natural-gas": [
+    ["¿Cuál es el precio de Gas natural?", "price-today", "hero"]
+   ],
+   "palladium": [
+    ["¿Cuánto cuesta 1g de paladio?", "price-today", "hero"],
+    ["Precio del paladio por kilo", "unit-karat-weight", "weights"],
+    ["Precio del paladio por mes", "country-local-currency", "hero"]
+   ],
+   "platinum": [
+    ["Precio del platino por peso", "unit-karat-weight", "weights"],
+    ["Gráfica del precio del platino en pesos", "chart-history", "chartbox"]
+   ],
+   "silver": [
+    ["Calculadora del precio de la plata", "converter-calculator", "weights"]
+   ],
+   "solana": [
+    ["¿Cuánto vale Solana?", "price-today", "hero"],
+    ["Datos del mercado de Solana", "country-local-currency", "hero"]
+   ],
+   "sp500": [
+    ["Cotización del SPX", "price-today", "hero"],
+    ["Gráfico del índice S&P 500", "chart-history", "chartbox"],
+    ["Precio del S&P 500 hoy", "price-today", "hero"]
+   ],
+   "wheat": [
+    ["¿Cuánto vale el trigo hoy?", "price-today", "hero"],
+    ["¿Cuál es el precio del trigo por tonelada?", "unit-karat-weight", "side"],
+    ["Precio del Trigo por Lonja", "country-local-currency", "hero"]
+   ],
+   "xrp": [
+    ["Precio de XRP hoy", "price-today", "hero"],
+    ["Precio de XRP (XRP) — Gráfico en vivo", "chart-history", "chartbox"]
+   ]
+  },
+  "fa": {
+   "aluminum": [
+    ["قیمت آلومینیوم امروز – نمودار لحظه‌ای", "chart-history", "chartbox"]
+   ],
+   "bitcoin": [
+    ["خلاصه قیمت بیت کوین امروز", "price-today", "hero"],
+    ["قیمت بیت کوین در ۲۴ ساعت گذشته چقدر تغییر کرده است؟", "unit-karat-weight", "side"],
+    ["قیمت بیت کوین امروز", "country-local-currency", "hero"]
+   ],
+   "brent-oil": [
+    ["قیمت نفت برنت امروز – نمودار لحظه‌ای", "chart-history", "chartbox"],
+    ["نفت برنت امروز چقدر تغییر کرده است؟", "price-today", "hero"]
+   ],
+   "coffee": [
+    ["قیمت یک کیلو قهوه امروز چند است؟", "unit-karat-weight", "side"]
+   ],
+   "copper": [
+    ["سوالات متداول قیمت مس", "price-today", "hero"],
+    ["نمودار قیمت مس", "chart-history", "chartbox"]
+   ],
+   "corn": [
+    ["قیمت ذرت الان چند است؟", "price-today", "hero"],
+    ["قیمت ذرت امروز – نمودار لحظه‌ای", "chart-history", "chartbox"]
+   ],
+   "dogecoin": [
+    ["قیمت دوج‌کوین الان چند است؟", "price-today", "hero"],
+    ["قیمت دوج‌کوین در ۲۴ ساعت گذشته چقدر تغییر کرده است؟", "unit-karat-weight", "side"],
+    ["نمودار قیمت دوج کوین", "country-local-currency", "hero"]
+   ],
+   "ethereum": [
+    ["قیمت اتریوم الان چند است؟", "price-today", "hero"]
+   ],
+   "eur-usd": [
+    ["قیمت یورو به دلار امروز", "price-today", "hero"],
+    ["جدول تبدیل یورو به دلار", "converter-calculator", "rates-converter"],
+    ["نمودار نرخ ارز یورو به دلار آمریکا", "chart-history", "chartbox"]
+   ],
+   "gold": [
+    ["حباب طلای ۱۸ عیار", "unit-karat-weight", "weights"],
+    ["ماشین حساب قیمت طلا و زیورآلات", "converter-calculator", "gold-calc"],
+    ["قیمت طلای ۱۸ عیار امروز", "unit-karat-weight", "weights"]
+   ],
+   "natural-gas": [
+    ["قیمت گاز طبیعی الان چند است؟", "price-today", "hero"],
+    ["قیمت گاز طبیعی امروز – نمودار لحظه‌ای", "chart-history", "chartbox"]
+   ],
+   "palladium": [
+    ["تغییرات قیمت انس پالادیوم امروز", "country-local-currency", "hero"],
+    ["قیمت انس پالادیوم الان چند است؟", "country-local-currency", "hero"],
+    ["قیمت انس پالادیوم دیروز چند بود؟", "country-local-currency", "hero"]
+   ],
+   "platinum": [
+    ["قیمت انس پلاتین امروز", "price-today", "hero"],
+    ["تفاوت پلاتین ۹۵۰ با پلاتین ۹۹۹ چیست؟", "country-local-currency", "hero"]
+   ],
+   "silver": [
+    ["قیمت نقره امروز", "country-local-currency", "hero"],
+    ["قیمت هر گرم نقرهٔ خالص", "unit-karat-weight", "weights"]
+   ],
+   "solana": [
+    ["قیمت سولانا امروز", "price-today", "hero"],
+    ["قیمت سولانا در ۲۴ ساعت گذشته چقدر تغییر کرده است؟", "unit-karat-weight", "side"]
+   ],
+   "sp500": [
+    ["شاخص اس‌اند‌پی ۵۰۰ امروز", "price-today", "hero"],
+    ["شاخص اس‌اند‌پی ۵۰۰ الان چند است؟", "price-today", "hero"],
+    ["نمودار زنده شاخص", "chart-history", "chartbox"]
+   ],
+   "usd-egp": [
+    ["نمای کلی نرخ ارز USD/EGP", "price-today", "hero"]
+   ],
+   "wheat": [
+    ["گندم شیکاگو امروز چقدر تغییر کرده است؟", "price-today", "hero"]
+   ],
+   "xrp": [
+    ["قیمت ریپل الان چند است؟", "country-local-currency", "hero"]
+   ]
+  },
+  "fr": {
+   "aluminum": [
+    ["Prix de l’aluminium au kilo et à la tonne", "unit-karat-weight", "side"]
+   ],
+   "bitcoin": [
+    ["Convertisseur BTC", "converter-calculator", "side"]
+   ],
+   "brent-oil": [
+    ["Évolution à long terme du prix du Brent (dernière année)", "price-today", "hero"],
+    ["Pétrole Brent - Prix - Graphique - Données Historiques - Nouvelles", "chart-history", "chartbox"]
+   ],
+   "coffee": [
+    ["Prix du café actuel", "price-today", "hero"]
+   ],
+   "copper": [
+    ["Prix Cuivre", "price-today", "hero"]
+   ],
+   "corn": [
+    ["Prix du maïs par région", "price-today", "hero"],
+    ["Maïs - Prix - Graphique - Données Historiques - Nouvelles", "chart-history", "chartbox"],
+    ["Prix du maïs", "price-today", "hero"]
+   ],
+   "dogecoin": [
+    ["Prix du Dogecoin Aujourd'hui", "price-today", "hero"],
+    ["Performance du Dogecoin", "chart-history", "chartbox"]
+   ],
+   "ethereum": [
+    ["Ethereum (ETH) Cours du Jour", "price-today", "hero"],
+    ["Historique du cours de Ethereum", "chart-history", "chartbox"]
+   ],
+   "eur-usd": [
+    ["Taux de change des EUR vers USD aujourd'hui", "price-today", "hero"],
+    ["Convertir EUR en USD", "converter-calculator", "rates-converter"],
+    ["Graphique EUR vers USD", "chart-history", "chartbox"]
+   ],
+   "gold": [
+    ["Cours de l'or en direct", "price-today", "hero"],
+    ["Prix de l'or par kilo", "unit-karat-weight", "weights"]
+   ],
+   "natural-gas": [
+    ["Prix du gaz naturel", "price-today", "hero"],
+    ["Graphique du gaz TTF", "chart-history", "chartbox"]
+   ],
+   "palladium": [
+    ["Courbe de prix du Palladium", "price-today", "hero"],
+    ["Le cours du palladium par titre", "unit-karat-weight", "weights"],
+    ["Fixings de Londres du palladium", "country-local-currency", "hero"]
+   ],
+   "platinum": [
+    ["Cours du platine aujourd’hui", "price-today", "hero"],
+    ["Le cours du platine par titre", "unit-karat-weight", "weights"],
+    ["Graphique du cours du platine en direct", "chart-history", "chartbox"]
+   ],
+   "silver": [
+    ["Cours de l'argent en direct", "price-today", "hero"],
+    ["Prix de l'argent au kilo", "unit-karat-weight", "weights"],
+    ["Prix de l'argent au gramme", "unit-karat-weight", "weights"]
+   ],
+   "solana": [
+    ["Graphique du prix de Solana", "chart-history", "chartbox"],
+    ["Historique du prix de Solana", "chart-history", "chartbox"],
+    ["Prix Solana", "price-today", "hero"]
+   ],
+   "sp500": [
+    ["À combien est le S&P 500 aujourd’hui?", "price-today", "hero"],
+    ["Graphique de l’indice en direct", "chart-history", "chartbox"]
+   ],
+   "usd-egp": [
+    ["Taux de change USD vers EGP aujourd'hui", "price-today", "hero"]
+   ],
+   "wheat": [
+    ["Prix du blé", "price-today", "hero"],
+    ["Prix du blé par région", "price-today", "hero"]
+   ],
+   "xrp": [
+    ["Cours XRP aujourd'hui", "price-today", "hero"],
+    ["Graphique du cours XRP en temps réel", "chart-history", "chartbox"]
+   ]
+  },
+  "hi": {
+   "brent-oil": [
+    ["ब्रेंट क्रूड ऑयल मूल्य इतिहास", "chart-history", "chartbox"],
+    ["तेल की कीमत में लगातार उतार-चढ़ाव क्यों होता है?", "price-today", "hero"],
+    ["एक बैरल तेल की कीमत कितनी है", "unit-karat-weight", "side"]
+   ],
+   "coffee": [
+    ["Coffee का मंडी भाव आज", "price-today", "hero"],
+    ["राज्य के अनुसार Coffee का भाव", "price-today", "hero"],
+    ["1 किलो कॉफ़ी का आज का मंडी भाव इडुक्की में क्या है?", "unit-karat-weight", "side"]
+   ],
+   "copper": [
+    ["तांबा दर", "price-today", "hero"],
+    ["तांबे का भाव आज: लाइव चार्ट", "chart-history", "chartbox"]
+   ],
+   "corn": [
+    ["राज्यों में मक्का का भाव", "price-today", "hero"],
+    ["मक्का का भाव आज", "country-local-currency", "hero"],
+    ["मक्का का भाव: पिछले दिनों में", "price-today", "hero"]
+   ],
+   "dogecoin": [
+    ["आज की डॉज़कॉइन की प्राइस", "price-today", "hero"]
+   ],
+   "ethereum": [
+    ["सभी रेट, लाइव", "country-local-currency", "hero"],
+    ["Ethereum कीमत (ETH)", "price-today", "hero"]
+   ],
+   "eur-usd": [
+    ["अमेरिकी डॉलर से यूरो की विनिमय दर USD/EUR", "price-today", "hero"],
+    ["USD से EUR की विनिमय दर और मुद्रा परिवर्तक", "converter-calculator", "rates-converter"],
+    ["USD/EUR का चार्ट", "chart-history", "chartbox"]
+   ],
+   "gold": [
+    ["ज्वेलरी की कीमत कैसे निकालें", "price-today", "hero"],
+    ["18 कैरेट सोना", "unit-karat-weight", "weights"]
+   ],
+   "natural-gas": [
+    ["प्राकृतिक गैस दर", "price-today", "hero"],
+    ["(Natural Gas) प्राइस/रेट लाइव टुडे इन इंडिया", "price-today", "hero"],
+    ["प्राकृतिक गैस की कीमत की अधिकतम सीमा बढ़ी", "price-today", "hero"]
+   ],
+   "platinum": [
+    ["आज प्लेटिनम का भाव क्या है?", "price-today", "hero"],
+    ["वजन के हिसाब से प्लेटिनम का भाव", "unit-karat-weight", "weights"],
+    ["प्लेटिनम के भाव का इतिहास", "chart-history", "chartbox"]
+   ],
+   "silver": [
+    ["आज का चांदी भाव", "price-today", "hero"],
+    ["आज का चांदी भाव प्रति ग्राम और किलो", "unit-karat-weight", "weights"],
+    ["चांदी भाव का रुझान", "price-today", "hero"]
+   ],
+   "usd-egp": [
+    ["आज यूएस डॉलर से मिस्र पाउंड की विनिमय दर क्या है?", "price-today", "hero"]
+   ],
+   "wheat": [
+    ["गेहूं का भाव आज", "country-local-currency", "hero"],
+    ["गेहूं का भाव: सवाल-जवाब", "country-local-currency", "hero"]
+   ]
+  },
+  "id": {
+   "brent-oil": [
+    ["Sejarah Minyak Brent", "chart-history", "chartbox"],
+    ["Grafik Dan Harga Historis Komoditas Brent Crude (ice)", "chart-history", "chartbox"],
+    ["Harga Minyak Dunia Lanjut Naik Imbas Serangan Tanker di Selat Hormuz", "price-today", "hero"]
+   ],
+   "coffee": [
+    ["Mengapa Harga Kopi Berbeda Jauh?", "price-today", "hero"],
+    ["Berapa harga kopi 1 kg saat ini?", "unit-karat-weight", "side"]
+   ],
+   "copper": [
+    ["1 kilo tembaga harga berapa hari ini?", "unit-karat-weight", "side"],
+    ["Harga tembaga per kg, per gram dan per ton", "unit-karat-weight", "side"]
+   ],
+   "corn": [
+    ["Ringkasan Harga Jagung", "country-local-currency", "hero"],
+    ["Rincian Harga Minimal Jagung dari Petani", "country-local-currency", "hero"]
+   ],
+   "dogecoin": [
+    ["\"Apakah saya harus membeli Dogecoin (DOGE) sekarang?\"", "price-today", "hero"],
+    ["Konversi DOGE Populer", "converter-calculator", "side"]
+   ],
+   "ethereum": [
+    ["Harga Ethereum (ETH) Hari Ini: Grafik & Harga Real-Time", "country-local-currency", "hero"]
+   ],
+   "eur-usd": [
+    ["Harga EUR/USD hari ini", "price-today", "hero"],
+    ["EUR/USD hari ini sekilas", "price-today", "hero"],
+    ["Kurs euro dolar hari ini", "price-today", "hero"]
+   ],
+   "gold": [
+    ["18k berapa per gram?", "unit-karat-weight", "weights"],
+    ["Berapa harga emas Antam hari ini?", "price-today", "hero"]
+   ],
+   "natural-gas": [
+    ["Harga Gas Alam Dunia: Henry Hub", "price-today", "hero"],
+    ["Grafik — Harga Gas Alam AS", "chart-history", "chartbox"]
+   ],
+   "palladium": [
+    ["FAQ Harga Paladium Hari Ini", "price-today", "hero"]
+   ],
+   "platinum": [
+    ["Apakah Harga Platinum Berubah Setiap Hari?", "price-today", "hero"],
+    ["Harga Platinum per Gram dan per Troy Ounce", "unit-karat-weight", "weights"],
+    ["Grafik Harga Platinum Dunia", "chart-history", "chartbox"]
+   ],
+   "silver": [
+    ["Tabel Harga Perak", "price-today", "hero"],
+    ["Grafik Harga Perak", "chart-history", "chartbox"]
+   ],
+   "solana": [
+    ["Kurs SOL ke Fiat", "price-today", "hero"]
+   ],
+   "sp500": [
+    ["Kutipan SPX", "price-today", "hero"],
+    ["Chart Indeks S&P 500", "chart-history", "chartbox"],
+    ["S&P 500 hari ini sekilas", "price-today", "hero"]
+   ],
+   "xrp": [
+    ["Harga XRP Hari Ini dan Analisis Pasar", "price-today", "hero"]
+   ]
+  },
+  "it": {
+   "bitcoin": [
+    ["Valore Bitcoin oggi", "price-today", "hero"],
+    ["Storico del valore di Bitcoin", "chart-history", "chartbox"],
+    ["Dati di mercato di Bitcoin", "price-today", "hero"]
+   ],
+   "brent-oil": [
+    ["Prezzo petrolio Brent e WTI", "price-today", "hero"],
+    ["Prezzo del petrolio Brent (XBRUSD): grafico in tempo reale", "chart-history", "chartbox"]
+   ],
+   "corn": [
+    ["Prezzi del mais per regione", "price-today", "hero"]
+   ],
+   "dogecoin": [
+    ["Massimo storico di Dogecoin", "chart-history", "chartbox"],
+    ["Prezzo di oggi di Dogecoin", "price-today", "hero"]
+   ],
+   "ethereum": [
+    ["Storico del valore di Ethereum", "chart-history", "chartbox"]
+   ],
+   "eur-usd": [
+    ["Cambio EUR/USD oggi", "price-today", "hero"],
+    ["EUR a USD", "converter-calculator", "rates-converter"],
+    ["Grafico: EUR → USD", "chart-history", "chartbox"]
+   ],
+   "gold": [
+    ["Calcola quanto vale il tuo oro", "price-today", "hero"],
+    ["Quanto vale un lingotto d'oro oggi", "unit-karat-weight", "weights"]
+   ],
+   "natural-gas": [
+    ["PSV Gas Oggi", "price-today", "hero"],
+    ["Prezzo del Punto di Scambio Virtuale", "price-today", "hero"]
+   ],
+   "palladium": [
+    ["Prezzo del palladio", "price-today", "hero"],
+    ["Grafico del palladio", "chart-history", "chartbox"],
+    ["Quotazione giornaliera del palladio negli ultimi 30 giorni", "price-today", "hero"]
+   ],
+   "platinum": [
+    ["Ogni quanto si aggiorna il prezzo del platino?", "price-today", "hero"]
+   ],
+   "silver": [
+    ["Quanto vale un grammo d'argento oggi?", "price-today", "hero"],
+    ["Quanto vale un lingotto d'argento oggi", "unit-karat-weight", "weights"]
+   ],
+   "solana": [
+    ["Prezzo di Solana (SOL) in tempo reale", "price-today", "hero"],
+    ["Grafico del prezzo di Solana", "chart-history", "chartbox"]
+   ],
+   "sp500": [
+    ["SPX Quotazioni", "price-today", "hero"],
+    ["S&P 500 Indice Grafico", "chart-history", "chartbox"],
+    ["Qual è il valore più basso mai registrato da Indice S&P 500?", "price-today", "hero"]
+   ],
+   "usd-egp": [
+    ["Tasso di cambio USD / EGP - Dollaro statunitense/Sterlina egiziana", "price-today", "hero"]
+   ],
+   "wheat": [
+    ["Prezzi del grano per regione", "price-today", "hero"]
+   ],
+   "xrp": [
+    ["Prezzo XRP oggi", "price-today", "hero"]
+   ]
+  },
+  "ja": {
+   "bitcoin": [
+    ["ビットコイン 本日の価格", "unit-karat-weight", "side"]
+   ],
+   "brent-oil": [
+    ["概要 — 世界のブレント原油価格", "price-today", "hero"]
+   ],
+   "coffee": [
+    ["ジャワコーヒー豆の価格", "price-today", "hero"],
+    ["ジャワコーヒー豆の価格（米ドル換算）", "converter-calculator", "side"]
+   ],
+   "copper": [
+    ["世界銅価格 本日", "price-today", "hero"],
+    ["チャート — 世界銅価格", "chart-history", "chartbox"]
+   ],
+   "corn": [
+    ["チャート — 世界トウモロコシ価格", "chart-history", "chartbox"]
+   ],
+   "dogecoin": [
+    ["Dogecoin (DOGE)価格", "price-today", "hero"],
+    ["DOGE (Dogecoin)の時価総額を教えてください。", "chart-history", "chartbox"],
+    ["今日、DOGEは何に使われているか？", "price-today", "hero"]
+   ],
+   "ethereum": [
+    ["イーサリアム（ETH）価格・相場", "price-today", "hero"],
+    ["イーサリアム (ETH) 本日の価格", "price-today", "hero"]
+   ],
+   "eur-usd": [
+    ["EURからUSDの為替相場", "price-today", "hero"],
+    ["EUR/USDの両替", "converter-calculator", "rates-converter"],
+    ["EURからUSDのチャート", "chart-history", "chartbox"]
+   ],
+   "platinum": [
+    ["直近1週間のプラチナの相場差額", "price-today", "hero"]
+   ],
+   "solana": [
+    ["価格履歴表", "chart-history", "chartbox"],
+    ["Solana（SOL） 現在価格", "price-today", "hero"]
+   ],
+   "sp500": [
+    ["S&P500チャート", "chart-history", "chartbox"],
+    ["S&P500指数のライブチャート", "chart-history", "chartbox"],
+    ["S&P500指数の最もパフォーマンスが高い構成銘柄は？", "chart-history", "chartbox"]
+   ],
+   "wheat": [
+    ["輸入小麦の政府売渡価格の改定について", "country-local-currency", "hero"],
+    ["チャート — 世界小麦価格", "chart-history", "chartbox"]
+   ],
+   "xrp": [
+    ["XRPの概要", "price-today", "hero"]
+   ]
+  },
+  "ko": {
+   "bitcoin": [
+    ["비트코인 (BTC) 시세와 차트", "chart-history", "chartbox"],
+    ["BTC 가격 통계", "price-today", "hero"],
+    ["Bitcoin을(를) 다른 통화로 변환", "converter-calculator", "side"]
+   ],
+   "copper": [
+    ["구리 시세와 흐름", "price-today", "hero"],
+    ["구리 시세 1kg 오늘 가격, A동(꽈배기) 판별과 강등 막는 법", "price-today", "hero"]
+   ],
+   "corn": [
+    ["세계 옥수수 가격 내역", "price-today", "hero"],
+    ["차트 — 세계 옥수수 가격", "chart-history", "chartbox"]
+   ],
+   "dogecoin": [
+    ["도지코인 (DOGE) 시장 데이터", "price-today", "hero"],
+    ["도지코인 (DOGE) 가격 차트는 어떻게 읽나요?", "chart-history", "chartbox"]
+   ],
+   "ethereum": [
+    ["이더리움(ETH) 시세", "price-today", "hero"],
+    ["ETH 기간별 수익률", "country-local-currency", "hero"]
+   ],
+   "eur-usd": [
+    ["EUR/USD 환전", "converter-calculator", "rates-converter"],
+    ["EUR - USD 차트", "chart-history", "chartbox"]
+   ],
+   "gold": [
+    ["오늘의 귀금속 시세", "price-today", "hero"]
+   ],
+   "palladium": [
+    ["팔라듐 현물 가격", "country-local-currency", "hero"],
+    ["팔라듐 가격 차트", "country-local-currency", "hero"]
+   ],
+   "platinum": [
+    ["백금시세", "price-today", "hero"],
+    ["백금 시세", "price-today", "hero"],
+    ["백금 가격 차트", "chart-history", "chartbox"]
+   ],
+   "silver": [
+    ["국제 은 시세", "price-today", "hero"],
+    ["XAGUSD 차트 - 오늘 은 현물 가격", "chart-history", "chartbox"]
+   ],
+   "solana": [
+    ["주요 지표", "country-local-currency", "hero"],
+    ["관련 시그널", "country-local-currency", "hero"],
+    ["솔라나 시세 요약", "price-today", "hero"]
+   ],
+   "sp500": [
+    ["S&P 500 인덱스의 역대 최저값은 얼마인가요?", "price-today", "hero"],
+    ["S&P 500 인덱스 실시간 차트", "chart-history", "chartbox"],
+    ["현재 S&P 500 인덱스 구성 요소 중 성능이 가장 저조한 것은 무엇입니까?", "price-today", "hero"]
+   ],
+   "wheat": [
+    ["자주 묻는 질문 관련 세계 밀 가격", "price-today", "hero"],
+    ["차트 — 세계 밀 가격", "chart-history", "chartbox"]
+   ],
+   "xrp": [
+    ["XRP 가격 통계", "price-today", "hero"],
+    ["리플 (XRP) 가격, 차트, 시가총액 및 기타 지표", "chart-history", "chartbox"]
+   ]
+  },
+  "ms": {
+   "brent-oil": [
+    ["Ancaman Houthi pacu kenaikan semula harga minyak", "price-today", "hero"]
+   ],
+   "coffee": [
+    ["Harga Kopi Tenom Sekilo", "price-today", "hero"],
+    ["Berapa harga kopi 1 kg saat ini?", "unit-karat-weight", "side"],
+    ["Mengapa Harga Kopi Berbeda Jauh?", "country-local-currency", "hero"]
+   ],
+   "copper": [
+    ["Harga tembaga sekilo, segram dan setan", "price-today", "hero"],
+    ["Berapakah harga tembaga sekilo hari ini?", "price-today", "hero"]
+   ],
+   "dogecoin": [
+    ["Sejarah harga Dogecoin (sepanjang masa)", "chart-history", "chartbox"]
+   ],
+   "eur-usd": [
+    ["Apakah kadar EUR/USD hari ini?", "price-today", "hero"],
+    ["Adakah kadar EUR/USD naik atau turun?", "price-today", "hero"]
+   ],
+   "gold": [
+    ["Harga emas 30 hari dagangan terakhir", "price-today", "hero"],
+    ["Graf harga emas 916 segram", "unit-karat-weight", "weights"],
+    ["Graf Harga Emas", "chart-history", "chartbox"]
+   ],
+   "natural-gas": [
+    ["Harga Langsung Gas Asli (NATGAS) Hari Ini", "price-today", "hero"]
+   ],
+   "palladium": [
+    ["Harga Palladium", "country-local-currency", "hero"],
+    ["Harga Palladium Sebulan Lepas", "country-local-currency", "hero"],
+    ["Soalan Lazim (FAQ) Tentang Harga Palladium", "country-local-currency", "hero"]
+   ],
+   "platinum": [
+    ["Harga Platinum Hari Ini", "price-today", "hero"]
+   ],
+   "silver": [
+    ["Perak 999 hari ini", "unit-karat-weight", "weights"],
+    ["Harga Perak Segram", "country-local-currency", "hero"]
+   ],
+   "solana": [
+    ["Berapakah harga Solana hari ini?", "price-today", "hero"],
+    ["Sejarah harga Solana", "chart-history", "chartbox"],
+    ["Berapakah harga Solana (SOL) hari ini?", "price-today", "hero"]
+   ],
+   "sp500": [
+    ["S&P 500 Hari Ini", "price-today", "hero"],
+    ["Pada paras berapakah S&P 500 hari ini?", "price-today", "hero"]
+   ],
+   "usd-egp": [
+    ["Apakah kadar USD/EGP hari ini?", "price-today", "hero"],
+    ["Adakah kadar USD/EGP naik atau turun?", "price-today", "hero"]
+   ],
+   "wheat": [
+    ["Harga TEPUNG GANDUM NGP Mengikut Negeri", "price-today", "hero"],
+    ["Berapa harga TEPUNG GANDUM NGP sekarang?", "price-today", "hero"]
+   ]
+  },
+  "nl": {
+   "bitcoin": [
+    ["Actuele koers van Bitcoin BTC", "price-today", "hero"],
+    ["Bitcoin koers geschiedenis", "chart-history", "chartbox"]
+   ],
+   "brent-oil": [
+    ["Olie prijs tabellen", "price-today", "hero"],
+    ["Grafiek — Wereldwijde Brent ruwe olieprijs", "chart-history", "chartbox"]
+   ],
+   "coffee": [
+    ["De prijs op de wereldmarkt", "price-today", "hero"]
+   ],
+   "dogecoin": [
+    ["Marktgegevens van Dogecoin", "price-today", "hero"]
+   ],
+   "ethereum": [
+    ["Ethereum marktdata", "country-local-currency", "hero"]
+   ],
+   "eur-usd": [
+    ["Wisselkoersen voor EUR naar USD vandaag", "price-today", "hero"],
+    ["EUR naar USD", "converter-calculator", "rates-converter"],
+    ["Grafiek voor EUR naar USD", "chart-history", "chartbox"]
+   ],
+   "gold": [
+    ["Goud per ounce", "unit-karat-weight", "weights"],
+    ["Goud per kilogram", "unit-karat-weight", "weights"],
+    ["Goudprijzen per karaat vergelijken:", "unit-karat-weight", "weights"]
+   ],
+   "natural-gas": [
+    ["Gasprijs vandaag per m³", "price-today", "hero"]
+   ],
+   "palladium": [
+    ["Wat betalen wij voor een palladiumbaar 1 gram?", "unit-karat-weight", "weights"]
+   ],
+   "silver": [
+    ["Zilverprijs vandaag: koers en grafiek", "chart-history", "chartbox"]
+   ],
+   "solana": [
+    ["Solana koers vandaag", "price-today", "hero"],
+    ["Solana koers geschiedenis", "chart-history", "chartbox"]
+   ],
+   "sp500": [
+    ["S&P 500 koers", "price-today", "hero"],
+    ["Stand S&P 500 vandaag", "price-today", "hero"]
+   ],
+   "usd-egp": [
+    ["Wisselkoersen voor USD naar EGP vandaag", "price-today", "hero"]
+   ],
+   "wheat": [
+    ["Grafiek — Wereldtarweprijs", "chart-history", "chartbox"]
+   ],
+   "xrp": [
+    ["XRP koers vandaag", "price-today", "hero"],
+    ["XRP (XRP) Prijs, Live Grafiek en Marktgegevens", "chart-history", "chartbox"],
+    ["XRP live prijs", "country-local-currency", "hero"]
+   ]
+  },
+  "pt": {
+   "bitcoin": [
+    ["Converter BTC", "converter-calculator", "side"],
+    ["Gráfico de preço de Bitcoin", "chart-history", "chartbox"]
+   ],
+   "brent-oil": [
+    ["Como o petróleo é cotado: por barril", "unit-karat-weight", "side"],
+    ["Preço do petróleo Brent (XBRUSD): gráfico ao vivo", "chart-history", "chartbox"]
+   ],
+   "corn": [
+    ["Preços do milho por região", "price-today", "hero"],
+    ["Mercado do milho", "country-local-currency", "hero"]
+   ],
+   "dogecoin": [
+    ["Preço de Dogecoin DOGE hoje", "price-today", "hero"],
+    ["Informações adicionais", "country-local-currency", "hero"],
+    ["Gráfico de preço de Dogecoin", "chart-history", "chartbox"]
+   ],
+   "ethereum": [
+    ["ETH Preço hoje", "price-today", "hero"],
+    ["Preço do Ethereum hoje", "country-local-currency", "hero"]
+   ],
+   "eur-usd": [
+    ["Cotação EUR/USD", "price-today", "hero"],
+    ["Gráfico de EUR para USD", "chart-history", "chartbox"],
+    ["Tabela de valores de taxas de câmbio de EUR para USD hoje", "price-today", "hero"]
+   ],
+   "gold": [
+    ["Preço à vista e preço na ourivesaria", "price-today", "hero"],
+    ["Preço do grama de ouro por quilate em Portugal", "unit-karat-weight", "weights"],
+    ["Preço do ouro hoje em Portugal: 19,2k, 18k e 24k", "unit-karat-weight", "weights"]
+   ],
+   "natural-gas": [
+    ["Preços do gás natural dos EUA", "price-today", "hero"]
+   ],
+   "palladium": [
+    ["Paládio - Preço - Gráfico - Série Histórica - Notícias", "chart-history", "chartbox"]
+   ],
+   "silver": [
+    ["Sobre o preço de prata por grama", "unit-karat-weight", "weights"],
+    ["Gráfico ao vivo do preço da prata:", "chart-history", "chartbox"],
+    ["Calculadora ao vivo do preço da prata:", "converter-calculator", "weights"]
+   ],
+   "solana": [
+    ["Qual o preço da Solana hoje?", "price-today", "hero"],
+    ["Perguntas frequentes sobre Solana", "country-local-currency", "hero"]
+   ],
+   "sp500": [
+    ["Gráfico e cotação do S&P 500 hoje", "chart-history", "chartbox"],
+    ["S&P 500 Histórico de Preços do Índice", "chart-history", "chartbox"]
+   ],
+   "usd-egp": [
+    ["Tabela de valores de taxas de câmbio de USD para EGP hoje", "price-today", "hero"]
+   ],
+   "wheat": [
+    ["Preços do trigo por região", "price-today", "hero"],
+    ["Análise do Mercado de Trigo", "country-local-currency", "hero"],
+    ["Cotação do Trigo Hoje – Preço do Trigo Atualizado", "country-local-currency", "hero"]
+   ],
+   "xrp": [
+    ["Preço de XRP hoje", "price-today", "hero"],
+    ["Converter XRP", "country-local-currency", "hero"]
+   ]
+  },
+  "th": {
+   "bitcoin": [
+    ["ประวัติราคาของ BTC", "price-today", "hero"],
+    ["กราฟประสิทธิภาพ Bitcoin", "chart-history", "chartbox"],
+    ["ราคา Bitcoin(BTC) วันนี้", "price-today", "hero"]
+   ],
+   "brent-oil": [
+    ["ราคาน้ำมันดิบพุ่ง", "price-today", "hero"],
+    ["ราคาน้ำมันดิบเบรนท์ (XBRUSD): กราฟราคาสด", "chart-history", "chartbox"]
+   ],
+   "coffee": [
+    ["ตารางราคาเมล็ดกาแฟคั่ว", "price-today", "hero"],
+    ["เมล็ดกาแฟคั่ว 1 กิโลกรัม ชงได้กี่แก้ว", "unit-karat-weight", "side"]
+   ],
+   "corn": [
+    ["ราคาข้าวโพดวันนี้", "country-local-currency", "hero"],
+    ["ข้าวโพด : ราคาลดลง", "country-local-currency", "hero"],
+    ["สรุปราคาเกษตรสัปดาห์นี้! ข้าวโพดร่วง", "country-local-currency", "hero"]
+   ],
+   "dogecoin": [
+    ["Dogecoin (DOGE) ราคาวันนี้: กราฟราคาสด DOGE, มูลค่าตลาด & แนวโน้ม", "chart-history", "chartbox"],
+    ["ประวัติราคาของ DOGE", "price-today", "hero"]
+   ],
+   "eur-usd": [
+    ["อัตราแลกเปลี่ยนวันนี้จาก EUR เป็น USD", "price-today", "hero"],
+    ["แปลงเงิน EUR →USD", "converter-calculator", "rates-converter"],
+    ["แผนภูมิ EUR เป็น USD", "chart-history", "chartbox"]
+   ],
+   "natural-gas": [
+    ["ราคาก๊าซธรรมชาติ", "price-today", "hero"],
+    ["กราฟราคา NATGAS", "chart-history", "chartbox"]
+   ],
+   "palladium": [
+    ["ราคาของ แพลเลเดียม วันนี้อยู่ที่เท่าใด", "price-today", "hero"],
+    ["ราคาแพลเลเดียมสปอต", "country-local-currency", "hero"]
+   ],
+   "platinum": [
+    ["แพลตตินัมของฉันมีมูลค่าเท่าไร?", "price-today", "hero"],
+    ["วันนี้ 999 แพลตตินัม ราคาต่อ กรัม ใน เอธิโอเปีย", "unit-karat-weight", "weights"]
+   ],
+   "silver": [
+    ["ราคาเนื้อเงินตามขนาดแท่ง", "unit-karat-weight", "weights"]
+   ],
+   "solana": [
+    ["ประวัติราคา Solana", "price-today", "hero"],
+    ["ราคาปัจจุบันของ Solana คือเท่าไร?", "price-today", "hero"]
+   ],
+   "sp500": [
+    ["ชาร์ตแบบเรียลไทม์ของ ดัชนี S&P 500", "price-today", "hero"],
+    ["มูลค่าที่ต่ำสุดเท่าที่เคยมีมาของ ดัชนี S&P 500 คือเท่าใด?", "price-today", "hero"],
+    ["มูลค่าที่สูงสุดเท่าที่เคยมีมาของ ดัชนี S&P 500 คือเท่าใด?", "price-today", "hero"]
+   ],
+   "usd-egp": [
+    ["1 USD เท่ากับกี่ EGP วันนี้?", "price-today", "hero"]
+   ],
+   "wheat": [
+    ["ราคาข้าวสาลีวันนี้: อัพเดทสด", "price-today", "hero"],
+    ["ราคาสด กราฟ และบทวิเคราะห์ ข้าวสาลี (WHEAT)", "chart-history", "chartbox"]
+   ],
+   "xrp": [
+    ["กราฟราคาสด XRP", "chart-history", "chartbox"]
+   ]
+  },
+  "tr": {
+   "bitcoin": [
+    ["Bitcoin piyasa verileri", "price-today", "hero"],
+    ["Bitcoin çevirici", "converter-calculator", "side"],
+    ["Bitcoin Fiyatı: BTC Kaç TL, Kaç Dolar? Canlı Grafik", "chart-history", "chartbox"]
+   ],
+   "brent-oil": [
+    ["Brent Petrol Fiyatı Ne Kadar?", "price-today", "hero"],
+    ["Brent Petrol Varil Fiyatı Nedir?", "unit-karat-weight", "side"],
+    ["Brent Petrol Fiyatları Neden Değişir?", "price-today", "hero"]
+   ],
+   "corn": [
+    ["Mısır Fiyatları", "price-today", "hero"],
+    ["Mısır Silajı Ton Fiyatı Nasıl Belirlenir?", "unit-karat-weight", "side"],
+    ["Mısır Emtia Fiyatı Nedir?", "price-today", "hero"]
+   ],
+   "dogecoin": [
+    ["DogeCoin Bugünkü Piyasalar", "country-local-currency", "hero"]
+   ],
+   "ethereum": [
+    ["Ethereum Fiyatı", "price-today", "hero"],
+    ["Ethereum Kaç TL?", "country-local-currency", "hero"]
+   ],
+   "eur-usd": [
+    ["EUR/USD Fiyatı", "price-today", "hero"],
+    ["EUR/USD Değişim Oranları", "converter-calculator", "rates-converter"]
+   ],
+   "gold": [
+    ["Ons Altın Nedir?", "unit-karat-weight", "weights"],
+    ["1 Ons Altın Kaç Gramdır?", "unit-karat-weight", "weights"],
+    ["14 AYAR ALTIN", "unit-karat-weight", "weights"]
+   ],
+   "natural-gas": [
+    ["Avrupa Doğal Gazı (TTF) şu an ne kadar?", "price-today", "hero"],
+    ["Avrupa Doğal Gazı (TTF) Fiyatı Bugün – Canlı Grafik", "chart-history", "chartbox"],
+    ["Avrupa Doğal Gazı (TTF) bugün ne kadar değişti?", "price-today", "hero"]
+   ],
+   "palladium": [
+    ["Gram Paladyum özeti", "unit-karat-weight", "weights"],
+    ["Gram Paladyum Kaç TL?", "unit-karat-weight", "weights"],
+    ["Gram Paladyum soruları", "unit-karat-weight", "weights"]
+   ],
+   "platinum": [
+    ["Gram Platin Kaç TL?", "unit-karat-weight", "weights"],
+    ["1 gram platin kaç TL?", "unit-karat-weight", "weights"],
+    ["Canlı Platin Grafiği", "price-today", "hero"]
+   ],
+   "silver": [
+    ["Gram Gümüş Hesaplama: Gram ↔ TL", "unit-karat-weight", "weights"],
+    ["Gümüşün KDV'si var mı?", "country-local-currency", "hero"]
+   ],
+   "solana": [
+    ["Solana (SOL) Fiyatı", "price-today", "hero"],
+    ["Piyasa özeti", "country-local-currency", "hero"]
+   ],
+   "sp500": [
+    ["SPX Fiyatları", "price-today", "hero"],
+    ["S&P 500 Endeksi Canlı Grafik ve Hisseleri", "chart-history", "chartbox"],
+    ["Canlı S&P 500 Grafiği", "price-today", "hero"]
+   ],
+   "wheat": [
+    ["Buğday Fiyatı", "price-today", "hero"],
+    ["Canlı Buğday Grafiği", "price-today", "hero"],
+    ["TMO Buğday Fiyatı Ne Kadar?", "price-today", "hero"]
+   ],
+   "xrp": [
+    ["XRP TL fiyatı", "price-today", "hero"],
+    ["Ripple Kaç Dolar ?", "country-local-currency", "hero"],
+    ["XRP (XRP) Kaç TL? Bugünkü Fiyat", "price-today", "hero"]
+   ]
+  },
+  "ur": {
+   "brent-oil": [
+    ["آج برینٹ خام تیل کی قیمت کتنی ہے؟", "price-today", "hero"],
+    ["برینٹ اور ڈبلیو ٹی آئی کا چارٹ", "chart-history", "chartbox"],
+    ["آج خام تیل کی قیمت", "price-today", "hero"]
+   ],
+   "coffee": [
+    ["نیویارک میں رسد بڑھنے سے کافی اور مالٹے کی قیمتوں پر دباؤ", "price-today", "hero"]
+   ],
+   "copper": [
+    ["تانبے کی بین الاقوامی قیمت", "price-today", "hero"],
+    ["تانبے کی قیمت کی تاریخ", "chart-history", "chartbox"],
+    ["تانبے کی قیمت ایک سال کی کم ترین سطح پر", "price-today", "hero"]
+   ],
+   "corn": [
+    ["ساہیوال میں آج مکئی کا ریٹ", "price-today", "hero"]
+   ],
+   "dogecoin": [
+    ["آج ڈوج کوائن کی قیمت کیا ہے؟", "price-today", "hero"],
+    ["DOGE کنورٹ کریں", "country-local-currency", "hero"]
+   ],
+   "ethereum": [
+    ["آج ایتھیریم کی قیمت کیا ہے؟", "price-today", "hero"]
+   ],
+   "eur-usd": [
+    ["EUR/USD آج کی شرح تبادلہ", "price-today", "hero"],
+    ["یورو سے امریکی ڈالر شرح مبادلہ چارٹ", "chart-history", "chartbox"]
+   ],
+   "gold": [
+    ["ایک تولہ سونا کتنے گرام کا ہوتا ہے؟", "unit-karat-weight", "weights"],
+    ["بڑے شہروں میں سونے کا ریٹ", "country-local-currency", "hero"]
+   ],
+   "natural-gas": [
+    ["آج Natural Gas XNGUSD کی قیمت", "price-today", "hero"],
+    ["قدرتی گیس کی قیمتوں", "price-today", "hero"]
+   ],
+   "palladium": [
+    ["پیلیڈیم (اونس) سے ہنگرین فورنٹ شرح مبادلہ چارٹ", "unit-karat-weight", "weights"]
+   ],
+   "platinum": [
+    ["پلاٹینم کی قیمت کیسے بدلی", "price-today", "hero"],
+    ["پلاٹینم کی بین الاقوامی قیمت", "country-local-currency", "hero"]
+   ],
+   "silver": [
+    ["تولہ، گرام، کلوگرام اور اونس", "unit-karat-weight", "weights"],
+    ["عالمی اسپاٹ چاندی", "country-local-currency", "hero"]
+   ],
+   "solana": [
+    ["Solana کی قیمت", "price-today", "hero"],
+    ["Solana کی مارکیٹ کیپ کتنی ہے؟", "chart-history", "chartbox"]
+   ],
+   "sp500": [
+    ["آج S&P 500", "price-today", "hero"],
+    ["لائیو انڈیکس چارٹ", "chart-history", "chartbox"],
+    ["آج S&P 500 کس سطح پر ہے؟", "price-today", "hero"]
+   ],
+   "usd-egp": [
+    ["آج USD/EGP کی شرح کیا ہے؟", "price-today", "hero"],
+    ["USD/EGP شرح مبادلہ کا جائزہ", "price-today", "hero"]
+   ],
+   "wheat": [
+    ["گندم کا ریٹ آج", "price-today", "hero"],
+    ["گندم (SRW) کی قیمت — چارٹ، تاریخ اور مارکیٹ عوامل", "chart-history", "chartbox"],
+    ["آج گندم کا ریٹ کتنا ہے؟", "price-today", "hero"]
+   ],
+   "xrp": [
+    ["XRP پرائس چارٹ", "chart-history", "chartbox"]
+   ]
+  },
+  "vi": {
+   "brent-oil": [
+    ["Tổng quan Giá dầu thô Brent thế giới", "price-today", "hero"],
+    ["Biểu đồ Giá dầu thô Brent thế giới", "chart-history", "chartbox"]
+   ],
+   "coffee": [
+    ["Giá cà phê hôm nay", "price-today", "hero"],
+    ["Giá sàn quy ra đồng/kg", "unit-karat-weight", "side"]
+   ],
+   "corn": [
+    ["Bảng giá ngô hôm nay mới nhất", "price-today", "hero"],
+    ["Bảng giá ngô hôm nay", "country-local-currency", "hero"],
+    ["Giá ngô trong nước và giá ngô nhập khẩu", "price-today", "hero"]
+   ],
+   "dogecoin": [
+    ["Tỷ Giá DOGE sang Fiat", "price-today", "hero"]
+   ],
+   "ethereum": [
+    ["Giá Ethereum (ETH)", "price-today", "hero"],
+    ["Biểu đồ trực tiếp và Dữ liệu thị trường", "chart-history", "chartbox"]
+   ],
+   "eur-usd": [
+    ["Tỷ giá EUR sang USD hôm nay", "price-today", "hero"],
+    ["Đổi tiền EUR/USD", "converter-calculator", "rates-converter"],
+    ["Biểu đồ chuyển đổi EUR sang USD", "converter-calculator", "rates-converter"]
+   ],
+   "gold": [
+    ["Giá vàng nhẫn", "price-today", "hero"],
+    ["Giá vàng 18K", "unit-karat-weight", "weights"],
+    ["Giá vàng thế giới", "price-today", "hero"]
+   ],
+   "natural-gas": [
+    ["Giá Natural Gas (NG)", "price-today", "hero"],
+    ["Lịch sử giá Natural Gas", "chart-history", "chartbox"],
+    ["Giá khí đốt tự nhiên", "price-today", "hero"]
+   ],
+   "palladium": [
+    ["Biểu đồ giá Paladi", "country-local-currency", "hero"],
+    ["Giá Paladi giao ngay", "country-local-currency", "hero"]
+   ],
+   "platinum": [
+    ["Tổng quan Giá bạch kim thế giới", "price-today", "hero"],
+    ["Thẻ Platinum của tôi trị giá bao nhiêu?", "country-local-currency", "hero"]
+   ],
+   "silver": [
+    ["Giá bạc thỏi trong nước", "unit-karat-weight", "weights"]
+   ],
+   "solana": [
+    ["Thông tin thị trường Solana", "price-today", "hero"],
+    ["Lịch sử giá và biểu đồ Solana", "chart-history", "chartbox"]
+   ],
+   "sp500": [
+    ["Báo giá SPX", "price-today", "hero"],
+    ["Biểu đồ S&P 500", "chart-history", "chartbox"]
+   ],
+   "usd-egp": [
+    ["Đổi tiền USD/EGP", "converter-calculator", "rates-converter"]
+   ],
+   "xrp": [
+    ["Lịch sử giá XRP (XRP)", "chart-history", "chartbox"]
+   ]
+  },
+  "zh": {
+   "bitcoin": [
+    ["今日比特币价格查询_比特币多少钱一个_BTC实时行情换算人民币", "price-today", "hero"],
+    ["比特币价格图表", "chart-history", "chartbox"],
+    ["比特币价格趋势图", "chart-history", "chartbox"]
+   ],
+   "brent-oil": [
+    ["今日原油", "price-today", "hero"],
+    ["布伦特原油价格 (XBRUSD)：实时价格图表", "chart-history", "chartbox"]
+   ],
+   "copper": [
+    ["今天铜价多少钱一吨", "unit-karat-weight", "side"]
+   ],
+   "corn": [
+    ["玉米价格指数", "price-today", "hero"]
+   ],
+   "dogecoin": [
+    ["狗狗币是什么？", "country-local-currency", "hero"],
+    ["狗狗币的总量是多少？", "country-local-currency", "hero"]
+   ],
+   "ethereum": [
+    ["以太坊价格今日行情", "price-today", "hero"],
+    ["以太坊兑人民币换算表", "country-local-currency", "hero"],
+    ["ETH实时K线与走势图", "chart-history", "chartbox"]
+   ],
+   "eur-usd": [
+    ["欧元 兑美元 汇率", "price-today", "hero"],
+    ["EUR 兑 USD 图表", "chart-history", "chartbox"],
+    ["今日 EUR 兑 USD 汇率", "price-today", "hero"]
+   ],
+   "gold": [
+    ["全球黄金实盘行情报表", "price-today", "hero"],
+    ["今日金价多少钱一克", "unit-karat-weight", "weights"],
+    ["国际现货", "country-local-currency", "hero"]
+   ],
+   "palladium": [
+    ["钯金参考行情", "price-today", "hero"],
+    ["国际钯金走势图", "chart-history", "chartbox"],
+    ["国际钯金价格速查", "price-today", "hero"]
+   ],
+   "platinum": [
+    ["铂金今日价格", "price-today", "hero"],
+    ["铂金参考行情", "price-today", "hero"]
+   ],
+   "silver": [
+    ["白银(T+D)今日价格 - 金价速查", "price-today", "hero"],
+    ["白银单位换算：一两、一盎司、一公斤", "unit-karat-weight", "weights"]
+   ],
+   "solana": [
+    ["SOL 价格统计", "price-today", "hero"],
+    ["Solana 历史最高价", "chart-history", "chartbox"],
+    ["SOL 兑美元实时价格", "price-today", "hero"]
+   ],
+   "sp500": [
+    ["SPX报价", "price-today", "hero"],
+    ["S&P 500指数图表", "chart-history", "chartbox"],
+    ["标准普尔500指数的历史最低价是多少？", "chart-history", "chartbox"]
+   ],
+   "wheat": [
+    ["二、今日调价厂点", "price-today", "hero"]
+   ],
+   "xrp": [
+    ["瑞波币兑人民币实时价格", "price-today", "hero"],
+    ["瑞波币 (XRP) 历史价格", "chart-history", "chartbox"]
+   ]
+  }
  }
 }

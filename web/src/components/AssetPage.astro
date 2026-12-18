@@ -13,7 +13,7 @@ import { goldPremiumFor } from "../data/gold-premium";
 import { adminNoticeFor } from "../data/admin-notices";
 import { disclosureFor } from "../data/disclosures";
 import { keywordsFor } from "../data/keywords";
-import { composePhrases, composeGeneral, questionStemsFor, isDenied, localFormsFor } from "../data/kw2";
+import { composePhrases, composeGeneral, questionStemsFor, isDenied, localFormsFor, phase3For } from "../data/kw2";
 import { SPECS, VENUE_HOURS } from "../data/specs";
 import { kwOf, t } from "../i18n/ui";
 import { countryName, currencyName, fmt, pct } from "../lib/format";
@@ -476,11 +476,28 @@ const ownSeen = new Set([...(kw?.[a.slug] ?? []), ...(kw?.[`${a.slug}__structure
 // top-3 placeholder rotation), so the dedupe erased the forms from EVERY
 // surface (B1 finding; root-caused and fixed in Phase 2).
 for (const f of localFormsFor(lang, country.code, a.slug)) ownSeen.delete(f.toLowerCase().replace(/\s+/g, " ").trim());
-const popular: string[] = view === "asset" ? [...new Map(composePhrases(lang, country, a, { limit: 12, exclude: ownSeen }).map((s) => s.trim()).filter(Boolean).map((s) => [s.toLowerCase(), s] as const)).values()] : [];
-const popularHref = pagePath + (a.kind === "precious" ? "#weights" : "");
+// Phase 3 intent phrases lead the Popular block: evidenced phrases for this
+// asset in this language, each linking to the block that answers its intent.
+// The block cap stays 12 in total — composed phrases fill only what remains,
+// deduped against the Phase 3 phrases. Anchor fallbacks keep every href on
+// an element this page actually renders (weights needs its table; the rates
+// converter link is gated by pageExists like every other cross-page link).
+const phase3Href = (anchor: string): string => {
+  if (anchor === "rates-converter") return pageExists(lang, country, "rates", pricedCoreSlugs) ? url(lang, country.code, "rates") + "#converter" : pagePath + "#hero";
+  if (anchor === "weights" && !weightsHtml) return pagePath + "#hero";
+  if (anchor === "side" && isIdx) return pagePath + "#hero";
+  return pagePath + "#" + anchor;
+};
+const phase3: { text: string; href: string }[] = view === "asset"
+  ? phase3For(lang, a.slug).slice(0, 12).map((p) => ({ text: p.text, href: phase3Href(p.anchor) }))
+  : [];
+for (const p of phase3) ownSeen.add(p.text.toLowerCase().replace(/\s+/g, " ").trim());
+const popularFill: string[] = view === "asset" ? [...new Map(composePhrases(lang, country, a, { limit: Math.max(0, 12 - phase3.length), exclude: ownSeen }).map((s) => s.trim()).filter(Boolean).map((s) => [s.toLowerCase(), s] as const)).values()] : [];
+const popularHref = pagePath + (a.kind === "precious" && weightsHtml ? "#weights" : "#hero");
+const popular: { text: string; href: string }[] = [...phase3, ...popularFill.map((text) => ({ text, href: popularHref }))].slice(0, 12);
 // Search placeholder rotation: the asset's top-3 phrases (harvested first,
 // composed as fill), cycled client-side by the inline script below.
-const kwRot: string[] = view === "asset" ? [...(kw?.[a.slug] ?? []), ...(kw?.[`${a.slug}__structured`] ?? []), ...popular].filter((s) => !isDenied(lang, s)).slice(0, 3) : [];
+const kwRot: string[] = view === "asset" ? [...(kw?.[a.slug] ?? []), ...(kw?.[`${a.slug}__structured`] ?? []), ...popular.map((p) => p.text)].filter((s) => !isDenied(lang, s)).slice(0, 3) : [];
 
 
 // Original analysis block + «how was this number calculated?» (AdSense
@@ -1101,7 +1118,7 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
 
     {popular.length > 0 && (
       <section class="card" id="kw2-popular"><h2>{t(lang, "related_title")} · {aName}</h2>
-        <div class="chipsrow">{popular.map((p) => <a class="chip2" href={popularHref}>{p}</a>)}</div></section>
+        <div class="chipsrow">{popular.map((p) => <a class="chip2" href={p.href}>{p.text}</a>)}</div></section>
     )}
 
     {view === "asset" && <PartnerCard pageType={partnerPageType} lang={lang} slot="secondary" />}
