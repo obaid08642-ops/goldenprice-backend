@@ -60,7 +60,10 @@ const jsonld = [
   // ships, no merchant return policy, no GTIN issued). Service +
   // OfferCatalog states the same visible plans/prices truthfully with
   // no merchant-listing expectations; never fake the missing fields.
-  { "@context": "https://schema.org", "@type": "Service", name: `${SITE_NAME} API`, serviceType: "Price data API subscription", description, url: `${site}/${lang}/developers/`, provider: { "@type": "Organization", name: SITE_NAME }, termsOfService: `${site}/${lang}/terms/`, hasOfferCatalog: { "@type": "OfferCatalog", name: `${SITE_NAME} API plans`, itemListElement: Object.entries(PLANS).map(([key, p]: any) => ({ "@type": "Offer", identifier: `radarprice-api-${key}`, url: `${site}/${lang}/developers/`, itemOffered: { "@type": "Service", name: `${SITE_NAME} API ${p.name}`, description: `${(p.monthly || 0).toLocaleString("en")} ${t(lang, "dv_reqmo")}` }, ...(p.price ? { priceSpecification: { "@type": "UnitPriceSpecification", price: p.price, priceCurrency: "USD", unitText: "month" } } : {}) })) } },
+  // Every offer carries priceSpecification, the Free plan included at
+  // price 0: omitting it for a falsy price failed check-schema on all
+  // 49 developers pages and stopped the world publish 2026-12-18.
+  { "@context": "https://schema.org", "@type": "Service", name: `${SITE_NAME} API`, serviceType: "Price data API subscription", description, url: `${site}/${lang}/developers/`, provider: { "@type": "Organization", name: SITE_NAME }, termsOfService: `${site}/${lang}/terms/`, hasOfferCatalog: { "@type": "OfferCatalog", name: `${SITE_NAME} API plans`, itemListElement: Object.entries(PLANS).map(([key, p]: any) => ({ "@type": "Offer", identifier: `radarprice-api-${key}`, url: `${site}/${lang}/developers/`, itemOffered: { "@type": "Service", name: `${SITE_NAME} API ${p.name}`, description: `${(p.monthly || 0).toLocaleString("en")} ${t(lang, "dv_reqmo")}` }, priceSpecification: { "@type": "UnitPriceSpecification", price: p.price ?? 0, priceCurrency: "USD", unitText: "month" } })) } },
 ];
 
 // Editorial batch 3 (AdSense low-value fix): deep original piece, EN/AR
