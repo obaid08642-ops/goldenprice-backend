@@ -266,7 +266,7 @@ const deniedHitScoped = (lang, s, slug) => {
     const ledger = man.layers?.evidence_ledger_2026_12_18 ?? {};
     const inside = ledger.catalogue_inside ?? {};
     const insideParts = (inside.ready_at_gates ?? 0) + (inside.conditional ?? 0) + (inside.blocked ?? 0) + (inside.already_in_existing_layers ?? 0) + (inside.weak_classified ?? 0);
-    if (inside.unique_phrases !== 41143 || insideParts !== 41143) fail(`surfaces manifest: catalogue-inside ledger must reconcile to 41143 (got ${inside.unique_phrases}/${insideParts})`);
+    if (inside.unique_phrases !== 50181 || insideParts !== 50181) fail(`surfaces manifest: catalogue-inside ledger must reconcile to 50181 (got ${inside.unique_phrases}/${insideParts})`);
     // Owner decision 2026-12-18: weak is fully classified, never pending.
     if ((inside.pending_classification_excluded ?? 0) !== 0) fail("surfaces manifest: weak must be fully classified (pending inside must stay 0)");
     if ((inside.ready_existing_local_forms ?? 0) + (inside.ready_new_surface_low_risk ?? 0) !== inside.ready_at_gates) fail("surfaces manifest: ready split must equal ready_at_gates");
@@ -281,6 +281,10 @@ const deniedHitScoped = (lang, s, slug) => {
     const phase2 = man.layers?.phase2_top20_2026_12_18 ?? {};
     if (phase2.phrases_before + phase2.phrases_new - phase2.gate_deleted_dated_or_sourceless !== phase2.phrases_after_gate) fail("surfaces manifest: Phase 2 gate equation must reconcile (before + new - gate-deleted = after)");
     if ((phase2.after_strong ?? 0) + (phase2.after_weak ?? 0) !== phase2.phrases_after_gate) fail("surfaces manifest: Phase 2 after-gate strong+weak must equal phrases_after_gate");
+    const phase4 = man.layers?.phase4_remaining137_2026_12_19 ?? {};
+    if (phase4.phrases_before_gap_completion + phase4.phrases_gap_new !== phase4.phrases_after_gate) fail("surfaces manifest: Phase 4 gate equation must reconcile (before + gap-new = after)");
+    if ((phase4.after_strong ?? 0) + (phase4.after_weak ?? 0) !== phase4.phrases_after_gate) fail("surfaces manifest: Phase 4 after-gate strong+weak must equal phrases_after_gate");
+    if (phase4.quota_unsearched_cells_remaining !== 0) fail("surfaces manifest: Phase 4 quota/unsearched cells must stay 0 at gate");
     if (ledger.catalogue_assets_complete !== "157/157") fail("surfaces manifest: catalogue assets must stay pinned at 157/157 complete");
     if ((ledger.currency_records_complete ?? "").split("/")[0] * 1 + (ledger.currency_records_remaining ?? 0) !== 166) fail("surfaces manifest: currency complete plus remaining must equal 166");
     const waves = man.layers?.evidence_waves_2026_12_16 ?? {};

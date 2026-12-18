@@ -1,7 +1,7 @@
 {
- "_note": "Coverage manifest only. No phrases, no rendering, no runtime data. publishable=false until owner opens surfaces + native review of display languages + dist measurement. Ledger counts are the consolidated evidence ledger at the fifth 2026-12-18 cutoff after #639 merged (552 completed folders incl. 24 expanded second-pass results and Phase 2 top-20 deep evidence from post-gate canonical combined files; catalogue assets 157/157, currency records 166/166). Owner decision 2026-12-18: weak phrases are fully classified (weak_classified, strength tag kept) and ready for Phase 3 install exactly like strong in ledger entry and classification; no pending-classification category remains (pending=0). Blocked-language rows stay blocked. Catalogue-inside and outside-catalogue rows are counted separately and never share a percentage denominator. Layers are never merged into a bare 100%. displayable_today=0 until actual install/publish. Phase 3 install (2026-12-18): 648 evidenced intent phrases installed in code under local-forms.json \"_phase3\" (language-level, top-20 assets, answerable intents only, blocked langs ru/uk/pl/cs/el excluded, citations in kw2/records/<slug>.json \"phase3\"); merged-in-code is not live — publishable stays false and displayable_today stays 0 until the Phase 5 publish verifies live markers. Conditional 236 candidates and snippet-only phrases were not installed.",
- "date": "2026-12-18",
- "base_main": "117a27ad",
+ "_note": "Coverage manifest only. No phrases, no rendering, no runtime data. publishable=false until owner opens surfaces + native review of display languages + dist measurement. Ledger counts are the consolidated evidence ledger at the sixth 2026-12-19 cutoff after #645 merged (689 completed folders incl. 24 expanded second-pass results, Phase 2 top-20 and Phase 4 remaining-137x18 canonical combined files after the 2026-12-19 gate; catalogue assets 157/157, currency records 166/166). Owner decision 2026-12-18: weak phrases are fully classified (weak_classified, strength tag kept) and ready for Phase 3 install exactly like strong in ledger entry and classification; no pending-classification category remains (pending=0). Blocked-language rows stay blocked. Catalogue-inside and outside-catalogue rows are counted separately and never share a percentage denominator. Layers are never merged into a bare 100%. displayable_today=0 until actual install/publish. Phase 3 install (2026-12-18): 648 evidenced intent phrases installed in code under local-forms.json \"_phase3\" (language-level, top-20 assets, answerable intents only, blocked langs ru/uk/pl/cs/el excluded, citations in kw2/records/<slug>.json \"phase3\"); merged-in-code is not live — publishable stays false and displayable_today stays 0 until the Phase 5 publish verifies live markers. Conditional 236 candidates and snippet-only phrases were not installed.",
+ "date": "2026-12-19",
+ "base_main": "4a79f9da",
  "publishable": false,
  "native_reviewed": false,
  "native_review_langs": "0/97",
@@ -87,20 +87,20 @@
    "note": "126 is a staged delta, not installed and not publishable today"
   },
   "evidence_ledger_2026_12_18": {
-   "cutoff_riyadh": "2026-12-18 (fifth, after #639)",
-   "ledger_total_rows": 50470,
-   "merged_asset_folders": 552,
-   "new_rows_merged": 6500,
-   "duplicates_vs_previous_ledger": 38019,
+   "cutoff_riyadh": "2026-12-19 (sixth, after #645; Phase 4 gate)",
+   "ledger_total_rows": 59508,
+   "merged_asset_folders": 689,
+   "new_rows_merged": 9038,
+   "duplicates_vs_previous_ledger": 44871,
    "catalogue_inside": {
-    "unique_phrases": 41143,
-    "cells": "10889/30555",
-    "cells_pct": 35.64,
+    "unique_phrases": 50181,
+    "cells": "11204/30555",
+    "cells_pct": 36.67,
     "ready_at_gates": 626,
     "ready_existing_local_forms": 358,
     "ready_new_surface_low_risk": 268,
-    "conditional": 8572,
-    "blocked": 4171,
+    "conditional": 9265,
+    "blocked": 4643,
     "already_in_existing_layers": 225,
     "already_breakdown_union": {
      "installed": 118,
@@ -108,14 +108,14 @@
      "old_evidenced": 189,
      "union": 225
     },
-    "net_new_upper_bound": 40918,
+    "net_new_upper_bound": 49956,
     "displayable_today": 0,
     "pending_classification_excluded": 0,
-    "cells_including_pending": "10889/30555",
+    "cells_including_pending": "11204/30555",
     "slugs": 315,
     "langs_as_written": 100,
-    "weak_classified": 27549,
-    "total_rows": 41143
+    "weak_classified": 35422,
+    "total_rows": 50181
    },
    "outside_catalogue": {
     "total_rows": 9327,
@@ -133,7 +133,7 @@
    "currency_records_complete": "166/166",
    "currency_records_remaining": 0,
    "merged_second_pass_results": 24,
-   "corrections_applied": "Phase 2 gate canonical combined files used (27 dated/source-less phrases deleted at gate not re-added); owner decision 2026-12-18 weak fully classified, pending=0"
+   "corrections_applied": "Phase 4 gate canonical combined files used (137 assets x 18 langs, quota gaps closed 2026-12-19, snippet sample re-opened 17/20 verified); owner decision 2026-12-18 weak fully classified, pending=0"
   },
   "phase1_top20_2026_12_18": {
    "plan": "top 20 catalogue assets x 97 languages deep; remaining 137 assets x 18 languages",
@@ -295,6 +295,21 @@
    "displayable_today": 0,
    "note": "installed_local_forms (3699 combo phrases) unchanged; total installed evidenced phrases in code = 3699 + 648 = 4347. Language-level phrases render on asset pages of that language only; place/currency-specific candidates were excluded rather than claimed for every market of the language.",
    "total_installed_evidenced_in_code": 4347
+  },
+  "phase4_remaining137_2026_12_19": {
+   "scope": "remaining 137 catalogue assets x 18 languages (ar en es pt fr de it tr ru fa ur hi bn id zh ja ko vi), gate-reviewed 2026-12-19",
+   "phrases_before_gap_completion": 10791,
+   "phrases_gap_new": 1684,
+   "phrases_after_gate": 12475,
+   "after_strong": 2064,
+   "after_weak": 10411,
+   "phase4_new_total": 9337,
+   "snippet_only_tagged_new": 5516,
+   "producing_cells": "2288/2466",
+   "empty_cells": 178,
+   "cells_5plus": 1705,
+   "quota_unsearched_cells_remaining": 0,
+   "note": "candidate evidence in ledger only; weak fully classified pending=0 per owner decision; displayable_today=0; native review 0/97; no Phase 5 before owner merge"
   }
  },
  "remaining": {
