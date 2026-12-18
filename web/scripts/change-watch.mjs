@@ -42,6 +42,18 @@ export const validDay = (s) => {
   return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
 };
 export const parseDate = (s) => validDay(s) ? new Date(`${s}T00:00:00Z`) : new Date(NaN);
+// Some boards publish month-precision row dates only ("2025-12" = the
+// December 2025 reference month; no day exists in the source, so none may
+// be invented in the stored/displayed value — check-costs.mjs and
+// local-history.js already treat YYYY-MM this way). A fuel ROW date may
+// therefore be YYYY-MM; registry bookkeeping dates (lastVerified, nextDue,
+// dueAnchor) and extracted candidate dates stay strict YYYY-MM-DD.
+// For age/cap arithmetic a month row is judged at its earliest possible
+// instant (the 1st, internal bound only): the 550-day cap then bites at
+// most a month early, never late, and a future month still fails.
+export const validMonth = (s) => typeof s === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(s);
+export const validRowDate = (s) => validDay(s) || validMonth(s);
+export const parseRowDate = (s) => validMonth(s) ? new Date(`${s}-01T00:00:00Z`) : parseDate(s);
 export const iso = (d) => d.toISOString().slice(0, 10);
 const addMonths = (d, n) => { const x = new Date(d); const day = x.getUTCDate(); x.setUTCDate(1); x.setUTCMonth(x.getUTCMonth() + n); const dim = new Date(Date.UTC(x.getUTCFullYear(), x.getUTCMonth() + 1, 0)).getUTCDate(); x.setUTCDate(Math.min(day, dim)); return x; };
 const step = (cadence, d) => cadence === "weekly" ? new Date(d.getTime() + 7 * 864e5)
@@ -174,8 +186,8 @@ async function main() {
   for (const [cc, e] of Object.entries(registry.countries).sort()) {
     const row = e.mode === "automated" ? auto.fuel[cc] : data[cc]?.fuel;
     if (!row) { hard.push(`${cc}: registry entry has no fuel row`); continue; }
-    if (!validDay(row.date)) hard.push(`${cc}: fuel row date ${row.date} is not a calendar-valid YYYY-MM-DD date`);
-    const rowAge = (today - parseDate(row.date)) / 864e5;
+    if (!validRowDate(row.date)) hard.push(`${cc}: fuel row date ${row.date} is not a calendar-valid YYYY-MM-DD or YYYY-MM (month-precision) date`);
+    const rowAge = (today - parseRowDate(row.date)) / 864e5;
     if (e.mode !== "automated" && rowAge > HARD_CAP_DAYS)
       hard.push(`${cc}: row date ${row.date} is ${Math.floor(rowAge)}d old — past the ${HARD_CAP_DAYS}d cap; check-costs will fail and the build guard blocks deploys until re-verified`);
     if (e.mode === "automated") {
