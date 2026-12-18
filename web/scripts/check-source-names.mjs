@@ -100,6 +100,7 @@ const TEMPLATES = [
   "web/src/data/specs.ts",
   "web/src/lib/api.ts",
   "web/src/pages/openapi.json.ts",
+  "openapi-spec.js",
   "web/src/lib/render.ts",
   "web/src/layouts/Base.astro",
   "card.js",

@@ -9,10 +9,9 @@
 // Routing verified 2026-12-17 (lane 4 #13): this Function runs only on
 // the Pages domains (radarprice.org / world.radarprice.org).
 // api.radarprice.org routes to the backend origin (the gateway Worker
-// covers /v1/* only), so nothing in this repo can serve
-// api.radarprice.org/openapi.json today — that needs a backend route
-// serving this same spec, after which the proxy above also picks it up
-// on the site domains.
+// covers /v1/* only); the backend now serves GET /openapi.json from the
+// shared builder (/openapi-spec.js), so the API domain answers the same
+// document and this proxy picks it up on the site domains too.
 export async function onRequest(context) {
   if (context.request.method !== "GET" && context.request.method !== "HEAD") return context.next();
   let res;

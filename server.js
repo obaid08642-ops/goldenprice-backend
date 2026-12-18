@@ -34,6 +34,7 @@ import { signSession, verifySession, SESSION_COOKIE, SESSION_TTL_SEC } from "./a
 import { b64url as waB64url, fromB64url as waFromB64url, verifyRegistration, verifyAssertion, createChallengeStore } from "./webauthn.js";
 import WebSocket from "ws";
 import { CATALOG, BY_SYM } from "./catalog.js";
+import { buildOpenApiSpec } from "./openapi-spec.js";
 import { classifyStatus, priceModel, publicEntry, publicSrc, validatePrice, validTimestamp } from "./data-quality.js";
 import { sourceRegistry } from "./data-sources.js";
 import { buildBrief, buildWeeklyBrief } from "./brief.js";
@@ -1247,6 +1248,17 @@ app.use("/api", (req, res, next) => {
     adminFails.set(ip, r);
   });
   next();
+});
+// Public OpenAPI document on the API domain (audit 2026-12-17 item 26):
+// api.radarprice.org/openapi.json reaches this backend origin (the gateway
+// Worker covers /v1/* only) and answered 404 while only the site domain
+// generated the spec. Same shared builder as the site build, so both
+// domains serve one identical document. No key: the spec is public docs.
+const OPENAPI_SPEC_JSON = JSON.stringify(buildOpenApiSpec(CATALOG), null, 1);
+app.get("/openapi.json", (req, res) => {
+  res.set("Content-Type", "application/json; charset=utf-8");
+  res.set("Cache-Control", "public, max-age=300");
+  res.send(OPENAPI_SPEC_JSON);
 });
 app.get("/api/health", (req, res) => {
   // Database cadence summary (memory only — health never touches the DB):
