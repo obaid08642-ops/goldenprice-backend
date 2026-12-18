@@ -11,7 +11,9 @@
 //     llms-full digest uses composePhrases.
 //  6. Denylist filtering is applied inside composePhrases and to the
 //     harvested rows at render (isDenied imported by AssetPage).
-// 12. Surfaces coverage manifest closure guard (staged 3,422, publishable=false).
+// 12. Surfaces manifest closure + Phase 3 install guard (staged 3,422
+//     still uninstalled, publishable=false; _phase3 intent phrases are
+//     validated positively: caps, denylist, citations, anchors, counts).
 // 11. Install guards: cap 8/slug/combo, no normalized duplicates, slugs
 //     exist in catalog.js, length bound, SKIP keys empty, counters.
 import fs from "node:fs";
@@ -62,6 +64,7 @@ const page = read("src/components/AssetPage.astro");
 for (const [label, needle] of [
   ["Layer-C related fill", "composePhrases"], ["related row cap 12", "slice(0, 12)"],
   ["Popular Searches block", 'id="kw2-popular"'], ["keyword FAQ stems", "questionStemsFor"],
+  ["Phase 3 intent phrases", "phase3For"],
   ["home _general composition", "composeGeneral"], ["placeholder rotation", "data-kwrot"],
   ["denylist at render", "isDenied"],
 ]) if (!page.includes(needle)) fail(`AssetPage.astro missing ${label} (${needle})`);
@@ -294,8 +297,108 @@ const deniedHitScoped = (lang, s, slug) => {
     const inst = man.layers?.installed_local_forms ?? {};
     if (inst.phrases !== lfTotal || inst.combos !== lfCombos) fail(`surfaces manifest: installed local-forms drift (manifest ${inst.phrases}/${inst.combos} vs actual ${lfTotal}/${lfCombos}) — update the manifest in the same PR`);
     console.log(`kw2 surfaces manifest: staged=${st.total} low=${st.risk_split?.low_risk_calculator_related} conditional=${st.risk_split?.conditional_faq_comparison} nonprominent=${st.risk_split?.non_prominent_only_alerts_internal_search} waves_safe_delta=${waves.safe_delta_within_caps} ledger_inside=${inside.unique_phrases} ledger_outside=${outside.total_rows} displayable_today=${inside.displayable_today} publishable=false installable_today=0`);
+    // --- Phase 3 install: positive validation of local-forms "_phase3" ---
+    // Language-level evidenced intent phrases (top-20 assets, answerable
+    // intents only). Every phrase must carry a citation in its asset record
+    // (kw2/records/<slug>.json "phase3"), link to the block that answers its
+    // intent, respect the caps, and reconcile with the manifest counts.
+    // Blocked languages stay dark until native review; conditional and
+    // snippet-only candidates were not installed and must not appear here.
+    const p3man = man.layers?.phase3_install ?? {};
+    if (p3man.publishable !== false) fail("phase3 manifest: publishable must stay false until the Phase 5 publish");
+    if (p3man.displayable_today !== 0) fail("phase3 manifest: displayable_today must stay 0 until live markers verify");
+    if (p3man.snippet_only_installed !== 0) fail("phase3 manifest: snippet-only phrases must not be installed");
+    if (p3man.candidates_total !== 1235 || p3man.answerable_candidates !== 999 || p3man.conditional_not_installed !== 236) fail("phase3 manifest: candidate split must stay 1235 = 999 answerable + 236 conditional");
+    const p3 = forms["_phase3"];
+    if (!p3 || typeof p3 !== "object" || !Object.keys(p3).length) fail("local-forms: _phase3 missing or empty (Phase 3 install guard not exercised)");
+    else {
+      const blocked = new Set(man.blocked_langs_until_native_for_surfaces ?? []);
+      for (const l of ["ru", "uk", "pl", "cs", "el"]) if (!blocked.has(l)) fail(`phase3: blocked language ${l} missing from manifest blocked list`);
+      const catalogSrc = fs.readFileSync(path.join(root, "../catalog.js"), "utf8");
+      const catalogSlugs = new Set([...catalogSrc.matchAll(/(?:^|\s)(?:a|crypto|index|stock|fx)\("[^"]+",\s*"([^"]+)"/g)].map((m) => m[1]));
+      const ANSWERABLE = new Set(["price-today", "country-local-currency", "unit-karat-weight", "chart-history", "converter-calculator"]);
+      const PRECIOUS4 = new Set(["gold", "silver", "platinum", "palladium"]);
+      const anchorFor = (slug, intent) =>
+        intent === "price-today" || intent === "country-local-currency" ? "hero"
+        : intent === "chart-history" ? "chartbox"
+        : intent === "unit-karat-weight" ? (PRECIOUS4.has(slug) ? "weights" : "side")
+        : intent === "converter-calculator" ? (slug === "gold" ? "gold-calc" : slug === "silver" ? "weights" : slug === "eur-usd" || slug === "usd-egp" ? "rates-converter" : "side")
+        : null;
+      // Citations from asset records, both directions.
+      const cited = new Map(); // slug -> Map(lang|norm(form) -> entry)
+      for (const f of fs.readdirSync(recDir).filter((x) => x.endsWith(".json"))) {
+        let rec; try { rec = JSON.parse(read(`src/data/kw2/records/${f}`)); } catch { continue; }
+        for (const e of rec.phase3 ?? []) {
+          if (!e.citation || !/^https?:\/\//.test(e.citation)) fail(`records/${f}: phase3 phrase without citation (${e.lang}): ${e.form}`);
+          const key = `${e.lang}|${normS(e.form ?? "")}`;
+          if (!cited.has(rec.slug)) cited.set(rec.slug, new Map());
+          if (cited.get(rec.slug).has(key)) fail(`records/${f}: duplicate phase3 citation (${e.lang}): ${e.form}`);
+          cited.get(rec.slug).set(key, e);
+        }
+      }
+      const existingForms = new Map(); // lang|slug -> Set(norm)
+      for (const [combo, bySlug] of Object.entries(forms)) {
+        if (combo.startsWith("_")) continue;
+        const lang = combo.split("-")[0];
+        for (const [slug, arr] of Object.entries(bySlug)) {
+          const k = `${lang}|${slug}`;
+          if (!existingForms.has(k)) existingForms.set(k, new Set());
+          for (const ph of arr) existingForms.get(k).add(normS(ph));
+        }
+      }
+      let p3Total = 0; const byIntent = {}, byLang = {}, bySlug = {};
+      const wired = new Set();
+      for (const [lang, bySlugP] of Object.entries(p3)) {
+        if (!langCodes.includes(lang)) fail(`_phase3: language ${lang} not registered`);
+        if (blocked.has(lang)) fail(`_phase3: blocked language ${lang} installed before native review`);
+        for (const [slug, rows] of Object.entries(bySlugP)) {
+          if (!catalogSlugs.has(slug)) fail(`_phase3 ${lang}/${slug}: slug not in catalog (can never render)`);
+          if (!Array.isArray(rows) || !rows.length || rows.length > 3) { fail(`_phase3 ${lang}/${slug}: ${rows?.length} phrases, cap is 3 per asset/language`); continue; }
+          const seen = new Set();
+          for (const row of rows) {
+            if (!Array.isArray(row) || row.length !== 3 || row.some((x) => typeof x !== "string" || !x)) { fail(`_phase3 ${lang}/${slug}: row is not [phrase, intent, anchor]: ${JSON.stringify(row)}`); continue; }
+            const [phrase, intent, anchor] = row;
+            p3Total++; byIntent[intent] = (byIntent[intent] ?? 0) + 1; byLang[lang] = (byLang[lang] ?? 0) + 1; bySlug[slug] = (bySlug[slug] ?? 0) + 1;
+            if (!ANSWERABLE.has(intent)) fail(`_phase3 ${lang}/${slug}: intent ${intent} is conditional/unanswerable and must not be installed: ${phrase}`);
+            if (anchor !== anchorFor(slug, intent)) fail(`_phase3 ${lang}/${slug}: anchor ${anchor} does not answer intent ${intent} on this asset (expected ${anchorFor(slug, intent)}): ${phrase}`);
+            if (deniedHitScoped(lang, phrase, slug)) fail(`_phase3 ${lang}/${slug}: denylisted phrase installed: ${phrase}`);
+            if (phrase.length > 90 || phrase.split(/\s+/).length > 12 || phrase.includes("|")) fail(`_phase3 ${lang}/${slug}: phrase too long or title fragment: ${phrase}`);
+            const n = normS(phrase);
+            if (seen.has(n)) fail(`_phase3 ${lang}/${slug}: duplicate "${phrase}"`);
+            seen.add(n);
+            if (existingForms.get(`${lang}|${slug}`)?.has(n)) fail(`_phase3 ${lang}/${slug}: duplicates an installed local form: ${phrase}`);
+            const cit = cited.get(slug)?.get(`${lang}|${n}`);
+            if (!cit) fail(`_phase3 ${lang}/${slug}: no citation in records/${slug}.json phase3: ${phrase}`);
+            else {
+              if (cit.intent !== intent || cit.anchor !== anchor) fail(`_phase3 ${lang}/${slug}: record citation intent/anchor mismatch for: ${phrase}`);
+              wired.add(`${slug}|${lang}|${n}`);
+            }
+          }
+        }
+      }
+      for (const [slug, m] of cited) for (const [key, e] of m)
+        if (!wired.has(`${slug}|${key}`)) fail(`records/${slug}.json: phase3 citation declared but not wired in _phase3 (${e.lang}): ${e.form}`);
+      const eqCounts = (label, actual, expected) => {
+        const keys = new Set([...Object.keys(actual), ...Object.keys(expected ?? {})]);
+        for (const k of keys) if ((actual[k] ?? 0) !== (expected?.[k] ?? 0)) fail(`phase3 manifest: ${label}[${k}] drift (manifest ${expected?.[k] ?? 0} vs actual ${actual[k] ?? 0}) — update the manifest in the same PR`);
+      };
+      if (p3man.phrases !== p3Total) fail(`phase3 manifest: phrases drift (manifest ${p3man.phrases} vs actual ${p3Total})`);
+      if (p3man.langs !== Object.keys(byLang).length) fail(`phase3 manifest: langs drift (manifest ${p3man.langs} vs actual ${Object.keys(byLang).length})`);
+      if (p3man.slugs !== Object.keys(bySlug).length) fail(`phase3 manifest: slugs drift (manifest ${p3man.slugs} vs actual ${Object.keys(bySlug).length})`);
+      eqCounts("by_intent", byIntent, p3man.by_intent);
+      eqCounts("by_lang", byLang, p3man.by_lang);
+      eqCounts("by_slug", bySlug, p3man.by_slug);
+      if (p3man.excluded_from_answerable !== 999 - p3Total) fail("phase3 manifest: excluded_from_answerable must equal 999 - installed");
+      const exclSum = Object.values(p3man.excluded_breakdown ?? {}).reduce((n, v) => n + v, 0);
+      if (exclSum !== p3man.excluded_from_answerable) fail(`phase3 manifest: excluded_breakdown sums to ${exclSum}, not ${p3man.excluded_from_answerable}`);
+      if (p3man.total_installed_evidenced_in_code !== (inst.phrases ?? 0) + p3Total) fail("phase3 manifest: total_installed_evidenced_in_code must equal installed local-forms + phase3 phrases");
+      if (!kw2.includes('forms["_phase3"]') || !kw2.includes("phase3For")) fail("kw2.ts: phase3For accessor missing");
+      console.log(`kw2 phase3 install: phrases=${p3Total} langs=${Object.keys(byLang).length} slugs=${Object.keys(bySlug).length} intents=${Object.entries(byIntent).map(([k, v]) => `${k}:${v}`).join(",")} publishable=false displayable_today=0`);
+    }
   }
-  // Negative guard: no surfaces data or accessor before the opening PR.
+  // Negative guard: staged surfaces data/accessor still banned — Phase 3
+  // installed intent phrases into the existing Popular block, it did not
+  // open the staged faq/calculator/alerts surfaces.
   if ("surfaces" in forms || "_surfaces" in forms) fail("local-forms: surfaces/_surfaces key present before the surfaces-opening PR (unguarded staged data)");
   if (kw2.includes("surfacesFor")) fail("kw2.ts: surfacesFor accessor present before the surfaces-opening PR");
   if (page.includes("surfacesFor")) fail("AssetPage.astro: surfacesFor present before the surfaces-opening PR");

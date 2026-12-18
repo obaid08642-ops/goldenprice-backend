@@ -1,7 +1,7 @@
 {
- "_note": "Coverage manifest only. No phrases, no rendering, no runtime data. publishable=false until owner opens surfaces + native review of display languages + dist measurement. Ledger counts are the consolidated evidence ledger at the fifth 2026-12-18 cutoff after #639 merged (552 completed folders incl. 24 expanded second-pass results and Phase 2 top-20 deep evidence from post-gate canonical combined files; catalogue assets 157/157, currency records 166/166). Owner decision 2026-12-18: weak phrases are fully classified (weak_classified, strength tag kept) and ready for Phase 3 install exactly like strong in ledger entry and classification; no pending-classification category remains (pending=0). Blocked-language rows stay blocked. Catalogue-inside and outside-catalogue rows are counted separately and never share a percentage denominator. Layers are never merged into a bare 100%. displayable_today=0 until actual install/publish.",
+ "_note": "Coverage manifest only. No phrases, no rendering, no runtime data. publishable=false until owner opens surfaces + native review of display languages + dist measurement. Ledger counts are the consolidated evidence ledger at the fifth 2026-12-18 cutoff after #639 merged (552 completed folders incl. 24 expanded second-pass results and Phase 2 top-20 deep evidence from post-gate canonical combined files; catalogue assets 157/157, currency records 166/166). Owner decision 2026-12-18: weak phrases are fully classified (weak_classified, strength tag kept) and ready for Phase 3 install exactly like strong in ledger entry and classification; no pending-classification category remains (pending=0). Blocked-language rows stay blocked. Catalogue-inside and outside-catalogue rows are counted separately and never share a percentage denominator. Layers are never merged into a bare 100%. displayable_today=0 until actual install/publish. Phase 3 install (2026-12-18): 648 evidenced intent phrases installed in code under local-forms.json \"_phase3\" (language-level, top-20 assets, answerable intents only, blocked langs ru/uk/pl/cs/el excluded, citations in kw2/records/<slug>.json \"phase3\"); merged-in-code is not live — publishable stays false and displayable_today stays 0 until the Phase 5 publish verifies live markers. Conditional 236 candidates and snippet-only phrases were not installed.",
  "date": "2026-12-18",
- "base_main": "4f3f6221",
+ "base_main": "117a27ad",
  "publishable": false,
  "native_reviewed": false,
  "native_review_langs": "0/97",
@@ -199,6 +199,102 @@
    "snippet_only_new": "1940/5643",
    "egp_crosses_separate": 118,
    "note": "candidate evidence in ledger only; weak fully classified pending=0 per owner decision; displayable_today=0 until Phase 3 install + Phase 5 publish; native review 0/97"
+  },
+  "phase3_install": {
+   "date": "2026-12-18",
+   "phrases": 648,
+   "langs": 21,
+   "slugs": 19,
+   "by_intent": {
+    "chart-history": 125,
+    "converter-calculator": 32,
+    "country-local-currency": 74,
+    "price-today": 321,
+    "unit-karat-weight": 96
+   },
+   "by_lang": {
+    "ar": 32,
+    "bn": 36,
+    "da": 16,
+    "de": 23,
+    "en": 33,
+    "es": 33,
+    "fa": 38,
+    "fr": 39,
+    "hi": 31,
+    "id": 30,
+    "it": 30,
+    "ja": 24,
+    "ko": 31,
+    "ms": 28,
+    "nl": 25,
+    "pt": 32,
+    "th": 31,
+    "tr": 39,
+    "ur": 33,
+    "vi": 30,
+    "zh": 34
+   },
+   "by_slug": {
+    "aluminum": 7,
+    "bitcoin": 28,
+    "brent-oil": 39,
+    "coffee": 27,
+    "copper": 26,
+    "corn": 39,
+    "dogecoin": 34,
+    "ethereum": 28,
+    "eur-usd": 58,
+    "gold": 45,
+    "natural-gas": 31,
+    "palladium": 39,
+    "platinum": 36,
+    "silver": 40,
+    "solana": 36,
+    "sp500": 55,
+    "usd-egp": 15,
+    "wheat": 37,
+    "xrp": 28
+   },
+   "strength": {
+    "strong": 378,
+    "weak": 270
+   },
+   "caps": {
+    "per_lang_slug_max": 3,
+    "per_page_popular_max": 12
+   },
+   "candidates_total": 1235,
+   "answerable_candidates": 999,
+   "conditional_not_installed": 236,
+   "excluded_from_answerable": 351,
+   "excluded_breakdown": {
+    "blocked_lang_ru_uk_pl": 118,
+    "currency_code_specific": 90,
+    "place_specific": 69,
+    "currency_word_specific": 33,
+    "too_long_over_90_chars_or_12_words": 14,
+    "duplicate_existing_local_form": 12,
+    "title_fragment_pipe": 5,
+    "scrap_misclassified": 4,
+    "brand": 3,
+    "denylist": 2,
+    "bank_specific": 1
+   },
+   "blocked_langs_excluded": [
+    "ru",
+    "uk",
+    "pl",
+    "cs",
+    "el"
+   ],
+   "snippet_only_installed": 0,
+   "native_review_langs": "0/97",
+   "status": "installed in code (local-forms _phase3 + Popular block); not live until Phase 5 publish",
+   "publishable": false,
+   "displayable_today": 0,
+   "note": "installed_local_forms (3699 combo phrases) unchanged; total installed evidenced phrases in code = 3699 + 648 = 4347. Language-level phrases render on asset pages of that language only; place/currency-specific candidates were excluded rather than claimed for every market of the language.",
+   "total_installed_evidenced_in_code": 4347
   }
  },
  "remaining": {

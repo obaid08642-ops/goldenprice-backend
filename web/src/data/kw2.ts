@@ -55,6 +55,23 @@ export const isDenied = (lang: string, phrase: string, slug?: string): boolean =
 };
 export const localFormsFor = (lang: string, cc: string, slug: string): string[] =>
   kw2Enabled(lang) ? ((forms[`${lang}-${cc.toLowerCase()}`]?.[slug] as string[] | undefined) ?? []) : [];
+/** Phase 3 intent phrases (2026-12-18): evidenced search phrases for the
+ * top-20 assets, keyed by LANGUAGE only (local-forms.json "_phase3":
+ * {lang: {slug: [[phrase, intent, anchor], ...]}}) — never copied per
+ * country as a market claim; place/currency-specific candidates were
+ * excluded at install. Each phrase links to the on-page block that answers
+ * its intent (hero/chartbox/weights/side/gold-calc, or the rates converter
+ * for the two FX pairs). Citations live in kw2/records/<slug>.json
+ * ("phase3"); check-kw2 section 12 guards caps, denylist, blocked
+ * languages (ru/uk/pl/cs/el), anchors and citations. */
+export interface Phase3Phrase { text: string; intent: string; anchor: string }
+export const phase3For = (lang: string, slug: string): Phase3Phrase[] => {
+  if (!kw2Enabled(lang)) return [];
+  const rows = (forms["_phase3"]?.[lang]?.[slug] as [string, string, string][] | undefined) ?? [];
+  return rows
+    .filter((r) => Array.isArray(r) && r[0] && !isDenied(lang, r[0], slug))
+    .map((r) => ({ text: r[0], intent: r[1], anchor: r[2] }));
+};
 export const citiesFor = (lang: string, cc: string): string[] => {
   if (!kw2Enabled(lang)) return [];
   const byLang = cities[cc]?.[lang] ?? (lang === "en" ? cities[cc]?.en : undefined);

@@ -26762,5 +26762,33 @@
   "markets_extended": 0,
   "names_completed": 0,
   "composition_opened": "2026-12-08 — composition opened for ru/uk/pl/cs/el (owner decision 2026-12-08); five-language cells filled with the engine's existing composition families"
- }
+ },
+ "phase3": [
+  {"lang": "ar", "form": "أسئلة شائعة عن سعر النحاس", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://eyarak.org/copper-price"},
+  {"lang": "ar", "form": "سعر النحاس اليوم حسب الوزن", "intent": "unit-karat-weight", "anchor": "side", "strength": "strong", "citation": "https://eyarak.org/copper-price-egypt"},
+  {"lang": "bn", "form": "আন্তর্জাতিক বাজারে তামার দাম এক বছরের মধ্যে সর্বনিম্নে, চাপে অ্যালুমিনিয়ামও", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://www.risingbd.com/amp/news/675985"},
+  {"lang": "bn", "form": "তামা হার", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://bengali.economictimes.com/commoditysummary/symbol-COPPER.cms?expiry=2026-06-30"},
+  {"lang": "de", "form": "Aktueller Kupferpreis pro Tonne", "intent": "unit-karat-weight", "anchor": "side", "strength": "weak", "citation": "https://www.produktion.de/technik/kupfer-im-wandel-nachhaltigkeit-und-zukunftsperspektiven-im-blick/2122628"},
+  {"lang": "en", "form": "Copper price by year", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://commodity.org/copper/history/"},
+  {"lang": "en", "form": "Copper price today per kg, gram and tonne", "intent": "unit-karat-weight", "anchor": "side", "strength": "strong", "citation": "https://meltvalue.com/za/copper-price"},
+  {"lang": "es", "form": "Precio del cobre por año", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://meltvalue.com/cl/precio-del-cobre"},
+  {"lang": "es", "form": "Precio del cobre por kilo", "intent": "unit-karat-weight", "anchor": "side", "strength": "strong", "citation": "https://meltvalue.com/cl/precio-del-cobre"},
+  {"lang": "fa", "form": "سوالات متداول قیمت مس", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://ezrate.me/fa/copper"},
+  {"lang": "fa", "form": "نمودار قیمت مس", "intent": "chart-history", "anchor": "chartbox", "strength": "strong", "citation": "https://ezrate.me/fa/copper"},
+  {"lang": "fr", "form": "Prix Cuivre", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://fr.economies.com/commodities/copper"},
+  {"lang": "hi", "form": "तांबा दर", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://hindi.economictimes.com/commoditysummary/symbol-COPPER.cms"},
+  {"lang": "hi", "form": "तांबे का भाव आज: लाइव चार्ट", "intent": "chart-history", "anchor": "chartbox", "strength": "strong", "citation": "https://whatifstack.com/hi/blog/copper-price-india-per-kg/"},
+  {"lang": "id", "form": "1 kilo tembaga harga berapa hari ini?", "intent": "unit-karat-weight", "anchor": "side", "strength": "strong", "citation": "https://meltvalue.com/id/harga-tembaga"},
+  {"lang": "id", "form": "Harga tembaga per kg, per gram dan per ton", "intent": "unit-karat-weight", "anchor": "side", "strength": "strong", "citation": "https://meltvalue.com/id/harga-tembaga"},
+  {"lang": "ja", "form": "チャート — 世界銅価格", "intent": "chart-history", "anchor": "chartbox", "strength": "strong", "citation": "https://www.thitruonghanghoa.com/ja/商品価格/銅?period=3m&notation=1"},
+  {"lang": "ja", "form": "世界銅価格 本日", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://www.thitruonghanghoa.com/ja/商品価格/銅?period=3m&notation=1"},
+  {"lang": "ko", "form": "구리 시세 1kg 오늘 가격, A동(꽈배기) 판별과 강등 막는 법", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://gomulprice.com/blog/price/copper-a-dong/"},
+  {"lang": "ko", "form": "구리 시세와 흐름", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://news.pages.kr/economy/market/hg-f"},
+  {"lang": "ms", "form": "Berapakah harga tembaga sekilo hari ini?", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://meltvalue.com/my/harga-tembaga"},
+  {"lang": "ms", "form": "Harga tembaga sekilo, segram dan setan", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://meltvalue.com/my/harga-tembaga"},
+  {"lang": "ur", "form": "تانبے کی بین الاقوامی قیمت", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://startuppakistan.com.pk/urdu/copper-price-in-pakistan/per-kg/"},
+  {"lang": "ur", "form": "تانبے کی قیمت ایک سال کی کم ترین سطح پر", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://www.around.pk/ur/news/9497?utm_source=share_x&utm_medium=social&utm_campaign=news"},
+  {"lang": "ur", "form": "تانبے کی قیمت کی تاریخ", "intent": "chart-history", "anchor": "chartbox", "strength": "strong", "citation": "https://startuppakistan.com.pk/urdu/copper-price-in-pakistan/per-kg/"},
+  {"lang": "zh", "form": "今天铜价多少钱一吨", "intent": "unit-karat-weight", "anchor": "side", "strength": "strong", "citation": "https://list1.m.mysteel.com/zhishi/jttjdsqyd.html"}
+ ]
 }
