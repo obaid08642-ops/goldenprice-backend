@@ -44,6 +44,11 @@ const asOf = asOfMatch[1];
 }
 const ageDays = Math.floor((Date.now() - Date.parse(`${asOf}T00:00:00Z`)) / 864e5);
 if (!(ageDays >= 0)) fail(`FALLBACK_AS_OF ${asOf} is in the future`);
+// Early warning, not a failure: drift is continuous, so the hard band
+// alone means the first signal is a blocked publish (AUD crossed 2% and
+// stopped the 2026-12-18 world publish). Warn from half the band / 30 days
+// so any CI or build log flags the coming re-snapshot while there is time.
+if (ageDays > 30) console.warn(`check-fallback: WARN — snapshot is ${ageDays}d old (limit ${MAX_AGE_DAYS}d); re-snapshot soon: node scripts/resnapshot-fallback.mjs`);
 if (ageDays > MAX_AGE_DAYS) fail(`fallback snapshot is ${ageDays} days old (as of ${asOf}, limit ${MAX_AGE_DAYS}) — re-snapshot FALLBACK in web/src/lib/api.ts from the live /api/rates table and bump FALLBACK_AS_OF`);
 
 const fbIdx = src.indexOf("const FALLBACK");
@@ -80,7 +85,8 @@ for (const [cur, val] of Object.entries(fallback)) {
   if (!(typeof ref === "number" && Number.isFinite(ref) && ref > 0)) { bad.push(`${cur}: missing or invalid in the live table`); continue; }
   const band = BAND_WIDE[cur] ?? BAND_DEFAULT;
   const dev = Math.abs(val - ref) / ref;
+  if (dev > band / 2 && dev <= band) console.warn(`check-fallback: WARN — ${cur} fallback ${val} vs live ${ref} = ${(dev * 100).toFixed(1)}% off, past half its ${(band * 100).toFixed(0)}% band; re-snapshot soon: node scripts/resnapshot-fallback.mjs`);
   if (dev > band) bad.push(`${cur}: fallback ${val} vs live ${ref} = ${(dev * 100).toFixed(1)}% off (band ${(band * 100).toFixed(0)}%)`);
 }
-if (bad.length) fail(`fallback snapshot deviates from the live table:\n  - ${bad.join("\n  - ")}\nRe-snapshot FALLBACK in web/src/lib/api.ts from ${liveUrl} and bump FALLBACK_AS_OF.`);
+if (bad.length) fail(`fallback snapshot deviates from the live table:\n  - ${bad.join("\n  - ")}\nRun: node scripts/resnapshot-fallback.mjs (rewrites FALLBACK rates + FALLBACK_AS_OF from the live table), review the diff, and commit it.`);
 console.log(`check-fallback: OK — ${codes.length} fallback rates within band of the live table; snapshot ${ageDays}d old (limit ${MAX_AGE_DAYS}d, as of ${asOf}).`);

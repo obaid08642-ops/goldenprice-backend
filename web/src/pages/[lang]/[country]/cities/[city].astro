@@ -33,7 +33,14 @@ const title = cstr(lang, "city_title", { city: city.name, country: name }) + " |
 const FUEL_ITEMS = new Set(["petrol", "diesel", "lpg"]);
 const hasFuel = rows.some(([k]) => FUEL_ITEMS.has(k));
 const hasFood = rows.some(([k]) => !FUEL_ITEMS.has(k));
-const description = cstr(lang, hasFuel && hasFood ? "city_desc" : hasFuel ? "city_desc_fuel" : "city_desc_food", { city: city.name, country: name, cur: d.cur });
+const descBase = cstr(lang, hasFuel && hasFood ? "city_desc" : hasFuel ? "city_desc_fuel" : "city_desc_food", { city: city.name, country: name, cur: d.cur });
+// Dataset descriptions must meet the 50-char standard check-schema enforces
+// (Google Dataset guidance): the short templates (fuel-only Turkish cities
+// in en/ka/ku, Ranchi in as) fell under it and stopped the world publish
+// 2026-12-18. Lengthen only those, with this page's own source line and
+// update date — both already shown on the page; no external source named.
+const description = descBase.length >= 50 ? descBase
+  : `${descBase} ${t(lang, "costs_source", { src: sourceDbName(lang) })}${modified ? ` · ${t(lang, "costs_asof", { date: modified })}` : ""}`;
 // Visible data age: the update date sits under the intro, flagged delayed
 // once it is more than two weeks old at build time (2026-12-01 data read
 // as current on 2026-12-17 with no age shown near the prices).

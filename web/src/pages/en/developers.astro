@@ -36,7 +36,10 @@ const jsonld = [
   // lane 4 #16): API plans are digital subscriptions, not merchant
   // products — Product markup (incl. a $0 free-plan Offer) is what
   // search snippets rendered as "Price: 0 USD".
-  { "@context": "https://schema.org", "@type": "Service", name: `${SITE_NAME} API`, serviceType: "Price data API subscription", description, url: `${site}/en/developers/`, provider: { "@type": "Organization", name: SITE_NAME }, termsOfService: `${site}/en/terms/`, hasOfferCatalog: { "@type": "OfferCatalog", name: `${SITE_NAME} API plans`, itemListElement: Object.entries(PLANS).map(([key, p]: any) => ({ "@type": "Offer", identifier: `radarprice-api-${key}`, url: `${site}/en/developers/`, itemOffered: { "@type": "Service", name: `${SITE_NAME} API ${p.name}`, description: `${(p.monthly || 0).toLocaleString("en")} credits / month` }, ...(p.price ? { priceSpecification: { "@type": "UnitPriceSpecification", price: p.price, priceCurrency: "USD", unitText: "month" } } : {}) })) } },
+  // Every offer carries priceSpecification, Free included at price 0:
+  // omitting it for a falsy price failed check-schema 2026-12-18 (this
+  // static page shadows the [lang] one for English, so fix both).
+  { "@context": "https://schema.org", "@type": "Service", name: `${SITE_NAME} API`, serviceType: "Price data API subscription", description, url: `${site}/en/developers/`, provider: { "@type": "Organization", name: SITE_NAME }, termsOfService: `${site}/en/terms/`, hasOfferCatalog: { "@type": "OfferCatalog", name: `${SITE_NAME} API plans`, itemListElement: Object.entries(PLANS).map(([key, p]: any) => ({ "@type": "Offer", identifier: `radarprice-api-${key}`, url: `${site}/en/developers/`, itemOffered: { "@type": "Service", name: `${SITE_NAME} API ${p.name}`, description: `${(p.monthly || 0).toLocaleString("en")} credits / month` }, priceSpecification: { "@type": "UnitPriceSpecification", price: p.price ?? 0, priceCurrency: "USD", unitText: "month" } })) } },
 ];
 const boot = JSON.stringify({ api, kinds: KINDS, catNames, assets: ASSETS.map((a) => ({ sym: a.sym, name: a.name, kind: a.kind })) });
 ---
