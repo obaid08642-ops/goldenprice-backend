@@ -45,7 +45,7 @@ const api = (import.meta.env.PUBLIC_API_URL as string) || "https://api.radarpric
 // Labels reuse the existing conv_* dict keys (already in all 51 dicts).
 const convFrom = "USD";
 const convTo = local === "USD" ? "EUR" : local;
-const convInit = (rateOf(convTo) ?? NaN) / (rateOf(convFrom) ?? NaN); // 0815: missing leg dashes via fmt, never parity
+const convToRate = rateOf(convTo); const convFromRate = rateOf(convFrom); const convInit = convToRate != null && convFromRate != null ? convToRate / convFromRate : NaN; // 0815: missing leg dashes via fmt, never parity; legs precomputed — the inline (x ?? NaN)/(y ?? NaN) form makes vite fail Unexpected "export" (compiler duplicates getStaticPaths, proven 2026-12-17/18)
 
 // Original editorial analysis (AdSense low-value fix, plan item A5): how to
 // read this board, computed from the page's own rates — coverage count, a
