@@ -260,6 +260,18 @@ const deniedHitScoped = (lang, s, slug) => {
     if (st.total !== 3422 || bySurface !== 3422) fail(`surfaces manifest: staged total/by_surface must be 3422 (got ${st.total}/${bySurface})`);
     if (byRisk !== 3422) fail(`surfaces manifest: risk_split must sum to 3422 (got ${byRisk})`);
     if (st.risk_split?.low_risk_calculator_related !== (st.by_surface?.calculator ?? 0) + (st.by_surface?.related ?? 0)) fail("surfaces manifest: low_risk must equal calculator+related");
+    const ledger = man.layers?.evidence_ledger_2026_12_18 ?? {};
+    const inside = ledger.catalogue_inside ?? {};
+    const insideParts = (inside.ready_at_gates ?? 0) + (inside.conditional ?? 0) + (inside.blocked ?? 0) + (inside.already_in_existing_layers ?? 0);
+    if (inside.unique_phrases !== 8585 || insideParts !== 8585) fail(`surfaces manifest: catalogue-inside ledger must reconcile to 8585 (got ${inside.unique_phrases}/${insideParts})`);
+    if ((inside.ready_existing_local_forms ?? 0) + (inside.ready_new_surface_low_risk ?? 0) !== inside.ready_at_gates) fail("surfaces manifest: ready split must equal ready_at_gates");
+    if (inside.net_new_upper_bound !== inside.unique_phrases - inside.already_in_existing_layers) fail("surfaces manifest: ledger net_new_upper_bound must equal unique minus already");
+    if (inside.displayable_today !== 0) fail("surfaces manifest: ledger displayable_today must stay 0 until owner+native+dist gates clear");
+    if ((inside.total_rows_including_pending ?? 0) !== inside.unique_phrases + (inside.pending_classification_excluded ?? 0)) fail("surfaces manifest: inside total must equal classified plus pending");
+    const outside = ledger.outside_catalogue ?? {};
+    if ((outside.conditional ?? 0) + (outside.blocked ?? 0) !== outside.classified) fail("surfaces manifest: outside classified must equal conditional plus blocked");
+    if ((outside.total_rows ?? 0) !== (outside.classified ?? 0) + (outside.pending_classification_excluded ?? 0)) fail("surfaces manifest: outside total must equal classified plus pending");
+    if (ledger.ledger_total_rows !== (inside.total_rows_including_pending ?? 0) + (outside.total_rows ?? 0)) fail("surfaces manifest: ledger total must equal inside plus outside");
     const waves = man.layers?.evidence_waves_2026_12_16 ?? {};
     const waveParts = (waves.already_installed_same_combo ?? 0) + (waves.blocked_lang_ru ?? 0) + (waves.combo_not_published ?? 0) + (waves.capped_at_8 ?? 0) + (waves.safe_delta_within_caps ?? 0);
     if ((waves.wave1_rows ?? 0) + (waves.wave2_rows ?? 0) !== waveParts) fail(`surfaces manifest: evidence waves must reconcile (rows=${(waves.wave1_rows ?? 0) + (waves.wave2_rows ?? 0)} parts=${waveParts})`);
@@ -273,7 +285,7 @@ const deniedHitScoped = (lang, s, slug) => {
     }
     const inst = man.layers?.installed_local_forms ?? {};
     if (inst.phrases !== lfTotal || inst.combos !== lfCombos) fail(`surfaces manifest: installed local-forms drift (manifest ${inst.phrases}/${inst.combos} vs actual ${lfTotal}/${lfCombos}) — update the manifest in the same PR`);
-    console.log(`kw2 surfaces manifest: staged=${st.total} low=${st.risk_split?.low_risk_calculator_related} conditional=${st.risk_split?.conditional_faq_comparison} nonprominent=${st.risk_split?.non_prominent_only_alerts_internal_search} waves_safe_delta=${waves.safe_delta_within_caps} publishable=false installable_today=0`);
+    console.log(`kw2 surfaces manifest: staged=${st.total} low=${st.risk_split?.low_risk_calculator_related} conditional=${st.risk_split?.conditional_faq_comparison} nonprominent=${st.risk_split?.non_prominent_only_alerts_internal_search} waves_safe_delta=${waves.safe_delta_within_caps} ledger_inside=${inside.unique_phrases} ledger_outside=${outside.total_rows} displayable_today=${inside.displayable_today} publishable=false installable_today=0`);
   }
   // Negative guard: no surfaces data or accessor before the opening PR.
   if ("surfaces" in forms || "_surfaces" in forms) fail("local-forms: surfaces/_surfaces key present before the surfaces-opening PR (unguarded staged data)");
