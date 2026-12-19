@@ -352,8 +352,17 @@ if (!existsSync(new URL("public/3619259.txt", root)) ||
 if (!csp.includes("https://appsha.adsgravity.io"))
   bad("CSP missing Cointraffic script host");
 const adsTxt = read("public/ads.txt");
-if (!adsTxt.includes("cointraffic.com, 119019, DIRECT"))
-  bad("ads.txt missing Cointraffic DIRECT line");
+// ads.txt must match the networks actually active (2026-12-19 audit):
+// Cointraffic is disabled (COINTRAFFIC_ENABLED=false) yet its DIRECT line
+// was the only non-Google line served, while the active networks
+// (Adsterra/Adcash/HilltopAds/Monetag) have no verified ads.txt line on
+// file (docs/ADSTERRA.md, docs/HILLTOP-TRIAL-AR.md, docs/MONETAG-AR.md:
+// never invent one). So: Google line required, disabled-network lines
+// forbidden until that network is re-enabled with its line on record.
+if (!adsTxt.includes("google.com, pub-3802691403744261, DIRECT, f08c47fec0942fa0"))
+  bad("ads.txt missing Google DIRECT line");
+if (/COINTRAFFIC_ENABLED = false/.test(ads) && /cointraffic\.com/i.test(adsTxt))
+  bad("ads.txt lists Cointraffic while COINTRAFFIC_ENABLED=false");
 
 // Density: templates that exist in this tree (full tree in CI).
 const TEMPLATES = [

@@ -4,5 +4,15 @@
 # Policy: AI crawlers are welcome to read, index and cite our public pages
 # for search, retrieval and training alike. This mirrors the allow-all
 # posture declared in robots.txt.
+# Machine-readable entry points:
+#   /llms.txt        — site summary and main pages for AI tools
+#   /llms-full.txt   — full catalogue listing
+#   /sitemap.xml     — every indexable page on this host
+#   /openapi.json    — developer API specification
+#   /mcp             — MCP server for AI tools (read-only price tools;
+#                      requires an API key in the x-api-key header, same
+#                      key as the REST API — see /en/developers/ on the
+#                      main host; unauthenticated calls return 401)
+# Prices are indicative and may be delayed; cite the page's own date.
 User-Agent: *
 Allow: /

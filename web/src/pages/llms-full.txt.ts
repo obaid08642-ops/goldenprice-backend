@@ -1,6 +1,6 @@
 import "../i18n/load";
 import { ASSETS } from "../data/assets";
-import { COUNTRIES, langsFor } from "../data/countries";
+import { COUNTRIES, mainLangFor } from "../data/countries";
 import { composePhrases } from "../data/kw2";
 import { url, SITE_NAME, pageExists } from "../lib/paths";
 import { ALL_LANGS, absLangUrl } from "../data/languages";
@@ -35,7 +35,7 @@ export function GET({ site }: { site?: URL }) {
     "",
   ];
   for (const c of COUNTRIES) {
-    const l = langsFor(c)[0];
+    const l = mainLangFor(c);
     // Only link pages that are actually generated for this country:
     // lite countries have no compare page and costs exists only where
     // hasCosts() — the old unconditional links sent AI crawlers to 404s.
@@ -53,7 +53,7 @@ export function GET({ site }: { site?: URL }) {
   const gold = ASSETS.find((a) => a.slug === "gold")!;
   const silver = ASSETS.find((a) => a.slug === "silver")!;
   for (const c of COUNTRIES) {
-    const l = langsFor(c)[0];
+    const l = mainLangFor(c);
     const phrases = [...composePhrases(l, c, gold, { limit: 3 }), ...composePhrases(l, c, silver, { limit: 2 })];
     if (phrases.length) lines.push(`- ${c.code} (${l}): ${phrases.join(" · ")}`);
   }
