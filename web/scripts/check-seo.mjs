@@ -93,6 +93,17 @@ for (const f of keyFiles)
   if (read(`public/${f}`).trim() !== f.slice(0, -4)) fail(`IndexNow key file public/${f} body does not equal its key`);
 const headers = read("public/_headers"); // raw: the /* rule is a path pattern, not a comment
 for (const h of ["X-Content-Type-Options", "Cache-Control"]) if (!headers.includes(h)) fail(`_headers missing ${h}`);
+// PageSpeed 2026-12-19 post-publish guards: HSTS two-year floor (zone
+// setting raised to match; preload stays an owner decision), enforced
+// CSP subset present, and the last sub-44px tap targets keep their
+// floors (mobile Accessibility 96 was exactly these).
+if (!/Strict-Transport-Security: max-age=(63072000|[7-9]\d{7}|\d{9,})/.test(headers))
+  fail("_headers HSTS max-age below the two-year floor");
+if (!headers.includes("Content-Security-Policy: object-src 'none'; base-uri 'self'; frame-ancestors 'self'"))
+  fail("_headers lost the enforced CSP subset");
+const globalCss = read("src/styles/global.css");
+for (const sel of [".tk a.tk-i{", ".chip{display:inline-flex", ".dd-si{min-height:44px}", ".nvt{min-height:44px", ".share-btn{min-height:44px}"])
+  if (!globalCss.includes(sel)) fail(`global.css lost tap-target floor ${sel}`);
 
 // PageSpeed final pass 2026-12-17 guards (meta cap, hreflang reciprocity,
 // table scope, source-map decision). Each fails the build on regression.
