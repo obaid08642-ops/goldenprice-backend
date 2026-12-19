@@ -123,7 +123,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       saving on world. They now sit right after the viewport meta, before
       any script: api (live poll + hit beacon; crossorigin matches the
       anonymous CORS fetches), fonts.googleapis (font CSS) and
-      fonts.gstatic (woff2, crossorigin as font fetches are CORS). */}}
+      fonts.gstatic (woff2, crossorigin as font fetches are CORS). */}
   <link rel="preconnect" href="https://api.radarprice.org" crossorigin /><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href={fontsHref} onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href={fontsHref} /></noscript>
@@ -238,10 +238,10 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       every page (hit beacon below + live price poll on asset/country
       pages), so preconnect (DNS+TCP+TLS) instead of dns-prefetch only.
       crossorigin matches the anonymous CORS fetches (credentials omitted);
-      without it the warmed socket would not be reused. */}}{!noAds && adsSupported(lang) && <link rel="dns-prefetch" href="https://bauval.org" />}{{/* PageSpeed residual 2026-12-17 (reconciled 0120): above-fold ad slots connect to this host at DOMContentLoaded; dns-prefetch only (no preconnect sockets), ad pages only, nap5k (deferred ~20s) excluded. The host is already in the CSP report-only allowlist and ads.ts; if the network rotates its host, update/remove here — a stale dns-prefetch is one wasted DNS lookup. The second ad host is deliberately NOT prefetched from the template: check-ads bans bundled-loader host strings in templates (manual zones only, via lib/ads.ts). */}}{{/* PageSpeed 2026-12-16: font CSS was render-blocking cross-origin.
+      without it the warmed socket would not be reused. */}{!noAds && adsSupported(lang) && <link rel="dns-prefetch" href="https://bauval.org" />}{/* PageSpeed residual 2026-12-17 (reconciled 0120): above-fold ad slots connect to this host at DOMContentLoaded; dns-prefetch only (no preconnect sockets), ad pages only, nap5k (deferred ~20s) excluded. The host is already in the CSP report-only allowlist and ads.ts; if the network rotates its host, update/remove here — a stale dns-prefetch is one wasted DNS lookup. The second ad host is deliberately NOT prefetched from the template: check-ads bans bundled-loader host strings in templates (manual zones only, via lib/ads.ts). */}{/* PageSpeed 2026-12-16: font CSS was render-blocking cross-origin.
       Load it async (preload + onload swap, display=swap already in the
       css2 URL); text paints immediately in the fallback stack and swaps
-      when Readex/Inter arrive. noscript keeps the plain stylesheet. */}}
+      when Readex/Inter arrive. noscript keeps the plain stylesheet. */}
   <script is:inline>try{var s=localStorage.getItem("theme");if(s==="dark"||s==="light")document.documentElement.setAttribute("data-theme",s)}catch(e){}</script>
   {/* No MobileApplication node: Google's SoftwareApplication rich result
       requires aggregateRating/review, which we do not collect — inventing
@@ -764,11 +764,11 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       <p class="apppop-msg" id="apppop-msg" role="status" hidden></p>
     </div>
   </div>
-  {{/* PageSpeed 2026-12-16: shared Adsterra/Adcash banner loader, emitted
+  {/* PageSpeed 2026-12-16: shared Adsterra/Adcash banner loader, emitted
       ONCE per page here instead of inline after every slot (was up to 10
       copies of ~13 KB parsed on the main thread). It waits for
       DOMContentLoaded and queries every .adslot, so end-of-body emission
-      changes no timing/priority/fill behaviour. noAds pages carry none. */}}
+      changes no timing/priority/fill behaviour. noAds pages carry none. */}
   {!noAds && <script is:inline set:html={AD_LOADER_JS} />}
   {!noAds && <Fragment set:html={infolinksHtml()} />}
   {!noAds && <Fragment set:html={cointrafficHtml()} />}
@@ -776,11 +776,11 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
   {!noAds && <Fragment set:html={hilltopTrialHtml("inPagePush", lang)} />}
   {!noAds && <Fragment set:html={hilltopTrialHtml("vast", lang)} />}
   {!noAds && <Fragment set:html={monetagHtml("inPagePush")} />}
-  {{/* W3C 2026-12-19: Cloudflare Web Analytics auto-install injected its
+  {/* W3C 2026-12-19: Cloudflare Web Analytics auto-install injected its
       beacon AFTER </html> (validator: stray start tag script, fatal).
       Emit the same beacon manually inside body instead; after this
       publishes, auto_install must be switched off in Cloudflare so the
-      beacon is not duplicated. */}}
+      beacon is not duplicated. */}
   <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "202a541a38f54673a7601c6da2c68777"}'></script>
 </body>
 </html>

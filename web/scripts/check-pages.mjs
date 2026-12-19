@@ -157,6 +157,13 @@ let pages = 0, stubs = 0;
 for (const file of walk(DIST)) {
   const url = urlOf(file);
   const html = fs.readFileSync(file, "utf8");
+  // 2026-12-19 live defect: "{{/* comment */}}" in a template is an Astro
+  // expression interpolating an empty object literal, so every Base page
+  // rendered the literal text "[object Object]" (4x, incl. before the
+  // Cloudflare beacon). No rendered page may ever contain it — checked on
+  // every HTML file, stubs and 404 included, before the stub exemption.
+  const objectLeaks = html.split("[object Object]").length - 1;
+  if (objectLeaks) fail(url, `rendered "[object Object]" x${objectLeaks} (template expression interpolated an object — check for "{{/*" comments)`);
   const is404 = url === "/404.html" || url.endsWith("/404.html");
   const isStub = /http-equiv\s*=\s*["']\s*refresh\s*["']/i.test(html);
   if (is404 || isStub) {
