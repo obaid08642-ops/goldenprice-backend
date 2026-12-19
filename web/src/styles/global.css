@@ -972,3 +972,27 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
 .nvt{min-height:44px;display:inline-flex;align-items:center}
 .share-btn{min-height:44px}
 .sr input{min-height:44px}
+
+/* PageSpeed 2026-12-19 post-#662: mobile Accessibility stayed 96 with
+   touch-target notes although #662 floored the last controls at 44px.
+   Root cause class: 44px is the Apple/WCAG-AAA floor, but crowded
+   controls are judged against the 48px Material/Lighthouse guidance,
+   and a few standalone targets were still under the 24px WCAG 2.5.8
+   AA floor (chart attribution link ~19px, checkbox 17px, converter /
+   form inputs ~40px tall, swap button unstyled). Crowded controls now
+   floor at 48px; standalone small targets get real hit area. Glyphs
+   unchanged; every grown box is SSR-sized, so no CLS. */
+.tk a.tk-i,.chip,.chip2,.seg button,.rg button,.nav a,.mnl a,.nvd .nvi,.dd-i,footer a,.btn,.appbtn,.apppop-x,.pw-x,.geo button,.lg,.mnc summary,.faq summary,.palist .btn{min-height:48px}
+.ic,.wl-star,.chart-expand{width:48px;height:48px}
+.ft-soc a,.pwa .pw-ic{min-width:48px;min-height:48px}
+.sel,.dd-b,.nvt,.share-btn,.sr button{min-height:48px}
+.dd-si,.sr input{min-height:48px}
+.chartfoot a{display:inline-flex;align-items:center;min-height:48px}
+.prose a,.faq a,.small a{padding-block:6px}
+td a,th a{display:inline-flex;align-items:center;min-height:24px}
+.chk{min-height:48px}
+.chk input{width:24px;height:24px}
+.push-digest label{display:flex;align-items:center;gap:8px;min-height:48px}
+.push-digest input[type="checkbox"]{width:24px;height:24px;flex:none}
+.conv input,.conv select,.form input,.form select,.fxq{min-height:48px}
+.fxconv-swap{min-width:48px;min-height:48px;align-self:end}
