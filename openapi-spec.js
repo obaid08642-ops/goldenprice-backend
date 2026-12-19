@@ -14,8 +14,19 @@ export function buildOpenApiSpec(CATALOG) {
   const key = [{ ApiKey: [] }];
   const spec = {
     openapi: "3.0.3",
-    info: { title: "Radar Price API: gold, metals, energy, crops, crypto, stocks, indices, currencies", version: "1.1.0", contact: { name: "Radar Price support", email: "support@radarprice.org", url: "https://radarprice.org/en/developers/" }, description: "Live and historical prices. Free and paid plans; request a key on the developer page. Limits are credits, not raw requests: single price = 1 credit, rates = 2, chart/history = 10, full overview = 25, symbols = 5, local dataset = 10. Free: 1,050 credits/day burst, 110 credits/minute, 10,500 credits/month, 100 MB/month fair-use bandwidth. Starter $7: 3,500/day, 150/minute, 63,000/month, 500 MB. Pro $19 and Local $49 (Pro limits + local data): 10,500/day, 300/minute, 210,000/month, 2 GB. Business $49: 105,000/day, 1,000/minute, 2,100,000/month, 20 GB. The daily figure is a burst cap; the monthly cap is the sustained limit. Responses are gzip-compressed when the client sends Accept-Encoding: gzip, and bandwidth counts bytes actually sent. Over any cap the API returns HTTP 429 with a limitScope field. Paid keys approved before the credit ladder took effect keep legacy 1-per-request counting and the higher of the old/new caps until their first renewal. No plan by itself grants commercial-use or redistribution rights. Breaking change in 1.1.0: src/provider/benchmark fields are kept but now carry neutral Radar Price values only (upstream providers are never named); consumers must not parse them for provenance." },
+    info: { title: "Radar Price API: gold, metals, energy, crops, crypto, stocks, indices, currencies", version: "1.1.0", contact: { name: "Radar Price support", email: "support@radarprice.org", url: "https://radarprice.org/en/developers/" }, termsOfService: "https://radarprice.org/en/terms/", description: "Live and historical prices. Free and paid plans; request a key on the developer page. Limits are credits, not raw requests: single price = 1 credit, rates = 2, chart/history = 10, full overview = 25, symbols = 5, local dataset = 10. Free: 1,050 credits/day burst, 110 credits/minute, 10,500 credits/month, 100 MB/month fair-use bandwidth. Starter $7: 3,500/day, 150/minute, 63,000/month, 500 MB. Pro $19 and Local $49 (Pro limits + local data): 10,500/day, 300/minute, 210,000/month, 2 GB. Business $49: 105,000/day, 1,000/minute, 2,100,000/month, 20 GB. The daily figure is a burst cap; the monthly cap is the sustained limit. Responses are gzip-compressed when the client sends Accept-Encoding: gzip, and bandwidth counts bytes actually sent. Over any cap the API returns HTTP 429 with a limitScope field. Paid keys approved before the credit ladder took effect keep legacy 1-per-request counting and the higher of the old/new caps until their first renewal. No plan by itself grants commercial-use or redistribution rights. Breaking change in 1.1.0: src/provider/benchmark fields are kept but now carry neutral Radar Price values only (upstream providers are never named); consumers must not parse them for provenance." },
     servers: [{ url: api }],
+    // Phase 3 tool-readiness (2026-12-19): validators/SDK generators and
+    // API directories score operationId/tags/externalDocs; none existed.
+    externalDocs: { description: "Developer documentation, plans and MCP guide", url: "https://radarprice.org/en/developers/" },
+    tags: [
+      { name: "Prices", description: "Current prices, overview, history and symbols" },
+      { name: "Currencies", description: "Currency rates against USD" },
+      { name: "Local data", description: "Local-plan per-country retail datasets" },
+      { name: "Account", description: "Plans and usage" },
+      { name: "AI agents", description: "MCP endpoint for AI tools" },
+      { name: "Public", description: "Free keyless endpoints used by the website" },
+    ],
     components: {
       securitySchemes: { ApiKey: { type: "apiKey", in: "header", name: "x-api-key" } },
       schemas: {
@@ -47,5 +58,29 @@ export function buildOpenApiSpec(CATALOG) {
       "/api/sources": { get: { summary: "Free keyless per-asset Radar Price registry: update frequency, transformation, conversion and rounding rules, missing-data behaviour", security: [], responses: { "200": { description: "OK" } } } },
     },
   };
+  // Stable operationIds (SDK method names must not churn) + one tag each.
+  const OPS = {
+    "GET /v1/overview": ["getOverview", "Prices"],
+    "GET /v1/chart/{symbol}": ["getChart", "Prices"],
+    "GET /v1/price/{symbol}": ["getPrice", "Prices"],
+    "GET /v1/rates": ["getRates", "Currencies"],
+    "GET /v1/currencies": ["getCurrencies", "Currencies"],
+    "GET /v1/local": ["listLocalCountries", "Local data"],
+    "GET /v1/local/{country}": ["getLocalCountry", "Local data"],
+    "GET /v1/local/{country}/history": ["getLocalHistory", "Local data"],
+    "POST /mcp": ["callMcp", "AI agents"],
+    "GET /v1/symbols": ["listSymbols", "Prices"],
+    "GET /v1/usage": ["getUsage", "Account"],
+    "GET /v1/plans": ["getPlans", "Account"],
+    "GET /api/overview": ["getPublicOverview", "Public"],
+    "GET /api/rates": ["getPublicRates", "Public"],
+    "GET /api/freshness": ["getPublicFreshness", "Public"],
+    "GET /api/sources": ["getPublicSources", "Public"],
+  };
+  for (const [path, item] of Object.entries(spec.paths))
+    for (const [method, op] of Object.entries(item)) {
+      const hit = OPS[`${method.toUpperCase()} ${path}`];
+      if (hit) { op.operationId = hit[0]; op.tags = [hit[1]]; }
+    }
   return spec;
 }

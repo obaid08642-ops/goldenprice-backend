@@ -28,3 +28,19 @@ test("spec serialises cleanly and names no upstream provider", () => {
   assert.ok(json.length > 5000);
   assert.ok(json.includes("support@radarprice.org"));
 });
+
+test("every operation has a unique stable operationId and a declared tag (Phase 3)", () => {
+  const spec = buildOpenApiSpec(CATALOG);
+  assert.equal(spec.info.termsOfService, "https://radarprice.org/en/terms/");
+  assert.ok(spec.externalDocs?.url.includes("/en/developers/"));
+  const declared = new Set(spec.tags.map((t) => t.name));
+  const ids = [];
+  for (const [path, item] of Object.entries(spec.paths))
+    for (const [method, op] of Object.entries(item)) {
+      assert.ok(op.operationId, `${method} ${path} has no operationId`);
+      ids.push(op.operationId);
+      assert.ok(op.tags?.length && op.tags.every((t) => declared.has(t)),
+        `${method} ${path} tag not declared`);
+    }
+  assert.equal(new Set(ids).size, ids.length, "operationIds must be unique");
+});

@@ -99,5 +99,28 @@ for (const k of usedUi) if (!(k in en.ui)) fail(`template uses ui key "${k}" whi
 for (const p of prefixes) if (!Object.keys(en.ui).some((k) => k.startsWith(p))) fail(`template builds ui keys with prefix "${p}" but en.json has no such key family`);
 for (const k of usedKw) if (!(k in en.kw)) fail(`template uses kw key "${k}" which is missing from en.json`);
 
+// --- 5. AI/search crawler discovery wiring (Phase 4, 2026-12-19) ---
+// robots.txt names every documented search/AI crawler explicitly (a named
+// group replaces "*", so the Disallow lines repeat per group in the
+// generator). Losing a name silently drops that crawler back to "*"
+// coverage and to host-level controls keying off the agent name — the
+// exact gap Bytespider/Amazonbot/cohere-ai/Diffbot/FacebookBot had, and
+// DuckAssistBot/MistralAI-*/YouBot/AI2Bot had until this phase. ai.txt
+// (both copies) must keep advertising the same machine entry points.
+const robotsSrc = read("src/pages/robots.txt.ts");
+for (const ua of ["Googlebot", "Bingbot", "YandexBot", "Naverbot", "Seznambot",
+  "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot",
+  "PerplexityBot", "Google-Extended", "CCBot", "Meta-ExternalAgent",
+  "Bytespider", "Amazonbot", "cohere-ai", "Diffbot", "FacebookBot",
+  "DuckAssistBot", "MistralAI-Index", "MistralAI-User", "MistralAI-Training",
+  "YouBot", "AI2Bot"])
+  if (!robotsSrc.includes(`"${ua}"`)) fail(`robots.txt.ts no longer names crawler ${ua}`);
+for (const f of ["public/ai.txt", "public/.well-known/ai.txt"]) {
+  const ai = read(f);
+  for (const ep of ["/llms.txt", "/llms-full.txt", "/sitemap.xml", "/sitemap-langs.json", "/openapi.json", "/mcp"])
+    if (!ai.includes(ep)) fail(`${f} no longer advertises ${ep}`);
+  if (!ai.includes("x-api-key")) fail(`${f} no longer states the MCP x-api-key requirement`);
+}
+
 console.log(bad ? `check-wiring: ${bad} problem(s)` : `check-wiring: OK (${countries.length} countries, ${langCodes.length} languages, ${kwFiles.length} keyword files, ${usedUi.size} ui keys)`);
 process.exit(bad ? 1 : 0);
