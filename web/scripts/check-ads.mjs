@@ -200,6 +200,12 @@ for (const marker of [".withrail{grid-template-columns:minmax(0,860px)",
 if (css.includes("min-width:min(100%,440px)")) bad("global.css regained the floating 440px table island");
 if (!ads.includes("--adw:")) bad("ads.ts lost frame-hugging --adw emission");
 if (!ads.includes("data-ad-empty")) bad("loader lost empty-slot collapse");
+// CLS 2026-12-19: empty-collapse must never fire above the viewport
+// (bottom edge already scrolled past): collapsing then pulls visible
+// content up. Only below-viewport (top>innerHeight) collapse, with
+// in/above-view deferral via the collapse watch.
+if (/\.bottom\s*<\s*0/.test(ads))
+  bad("loader collapses empty slots above the viewport again");
 if (ads.includes("clientWidth-22")) bad("loader still measures the old padded frame width");
 // Reserve height must cover the first (desktop-picked) creative in every
 // slot plan, or the overflow:hidden frame clips the banner (2026-12-12).
