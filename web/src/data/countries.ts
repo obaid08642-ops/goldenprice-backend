@@ -237,6 +237,22 @@ const WORLD_HOME_LANGS: Record<string, Lang[]> = {
 if (IS_WORLD) for (const c of COUNTRIES) { const extra = [...(WORLD_HOME_LANGS[c.code] ?? []), ...WORLD_FULL_LANGS]; c.langs = Array.from(new Set([...c.langs, ...extra])); }
 export const countryByCode = (c: string) => COUNTRIES.find((x) => x.code === c.toUpperCase());
 export const langsFor = (c: Country): Lang[] => Array.from(new Set<Lang>([...c.langs, "en"]));
+/** The country's main language for llms.txt/llms-full.txt country links.
+ * langsFor(c)[0] is wrong on the world build: the overlay above appends
+ * WORLD_FULL_LANGS (Georgian) to EVERY country, so an English-main country
+ * (langs: [], e.g. IE/GH/MT) reported "ka" as its main language and llms.txt
+ * pointed AI crawlers at /ka/ie/gold/ etc. (49 countries, measured live
+ * 2026-12-19). Exclude the world full-set languages unless the country
+ * itself lists one first (GE lists ka), and fall back to English — the
+ * language langs: [] denotes. */
+export const mainLangFor = (c: Country): Lang => {
+  const full = WORLD_FULL_LANGS as readonly string[];
+  // A full-set language listed FIRST with others after it is the country's
+  // own (GE: [ka, ru]); the overlay only ever appends, so a lone full-set
+  // entry is the overlay on an English-main country.
+  if (c.langs.length > 1 && full.includes(c.langs[0])) return c.langs[0];
+  return c.langs.find((l) => !full.includes(l)) ?? "en";
+};
 /** The country's languages across BOTH build sets (its base langs + the world
  * home-language overlay + the world full-set languages + English), whichever
  * build is running. Route building
