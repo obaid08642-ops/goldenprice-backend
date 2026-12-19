@@ -957,3 +957,18 @@ tbody th.n{white-space:nowrap}
 
 /* PageSpeed 2026-12-18: footer is below the fold on every template. */
 .ft{content-visibility:auto;contain-intrinsic-size:auto 220px}
+
+/* PageSpeed 2026-12-19 post-publish: mobile Accessibility 96 — the last
+   sub-44px tap targets the earlier floors missed. Ticker links were
+   ~19px tall (line-height only) and crowded horizontally, .chip ~25px,
+   plain footer links ~32px, dropdown search input ~37px, nav triggers
+   and the share button ~40px, search input ~31px. Hit area only;
+   glyphs unchanged. Ticker bar grows to the 44px floor at parse time
+   (SSR height, so no CLS); footer is content-visibility reserved. */
+.tk a.tk-i{display:inline-flex;align-items:center;min-height:44px}
+.chip{display:inline-flex;align-items:center;min-height:44px}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+.dd-si{min-height:44px}
+.nvt{min-height:44px;display:inline-flex;align-items:center}
+.share-btn{min-height:44px}
+.sr input{min-height:44px}
