@@ -87,20 +87,20 @@
    "note": "126 is a staged delta, not installed and not publishable today"
   },
   "evidence_ledger_2026_12_18": {
-   "cutoff_riyadh": "2026-12-19 (seventh, after #647/#648 merge; wave6 expansion gate)",
-   "ledger_total_rows": 64325,
+   "cutoff_riyadh": "2026-12-19 (eighth, after #651 merge; wave7 recheck+deepen gate)",
+   "ledger_total_rows": 65713,
    "merged_asset_folders": 689,
-   "new_rows_merged": 4817,
-   "duplicates_vs_previous_ledger": 14389,
+   "new_rows_merged": 1388,
+   "duplicates_vs_previous_ledger": 9,
    "catalogue_inside": {
-    "unique_phrases": 54998,
-    "cells": "11699/30555",
-    "cells_pct": 38.29,
+    "unique_phrases": 56386,
+    "cells": "11900/30555",
+    "cells_pct": 38.95,
     "ready_at_gates": 626,
     "ready_existing_local_forms": 358,
     "ready_new_surface_low_risk": 268,
-    "conditional": 9292,
-    "blocked": 5743,
+    "conditional": 9380,
+    "blocked": 5999,
     "already_in_existing_layers": 225,
     "already_breakdown_union": {
      "installed": 118,
@@ -108,14 +108,14 @@
      "old_evidenced": 189,
      "union": 225
     },
-    "net_new_upper_bound": 54773,
+    "net_new_upper_bound": 56161,
     "displayable_today": 0,
     "pending_classification_excluded": 0,
-    "cells_including_pending": "11699/30555",
+    "cells_including_pending": "11900/30555",
     "slugs": 315,
     "langs_as_written": 100,
-    "weak_classified": 39112,
-    "total_rows": 54998
+    "weak_classified": 40156,
+    "total_rows": 56386
    },
    "outside_catalogue": {
     "total_rows": 9327,
@@ -128,12 +128,20 @@
     "note": "Extra crypto/perp-DEX assets outside the 315-slug catalogue; no denominator percentage is claimed for them and they do not count toward catalogue completion. Owner/catalogue decision required before any use.",
     "weak_classified": 6028
    },
-   "note": "ready_at_gates is a ledger classification only, not installed and not displayable: native review 0/97, surfaces not opened, dist not measured. No phrase from this ledger is installed by the manifest update. Strong rows are conditional/ready, weak rows are weak-classified per owner decision 2026-12-18 (fully classified, strength tag kept, ready for Phase 3 install), blocked-language rows (cs/el/pl/ru/uk) blocked. displayable_today=0 until actual install/publish.",
+   "note": "EMPTY is documented absence of an accepted in-language title, not absence of demand; wave7 re-researched all 834 wave6 EMPTY cells (212 gap-flagged) and deepened 344 cells at 3-4 phrases; displayable_today=0; native review 0/97; publishable=false; +0 dist",
    "catalogue_assets_complete": "157/157",
    "currency_records_complete": "166/166",
    "currency_records_remaining": 0,
    "merged_second_pass_results": 24,
-   "corrections_applied": "wave6 gate canonical combined files used (20 assets x79 langs + 117 assets x22 langs, gate 2026-12-19, snippet sample re-opened 22/23 verified); owner decision 2026-12-18 weak fully classified, pending=0"
+   "corrections_applied": "wave6 gate canonical combined files used (20 assets x79 langs + 117 assets x22 langs, gate 2026-12-19, snippet sample re-opened 22/23 verified); owner decision 2026-12-18 weak fully classified, pending=0",
+   "ledger_net_new_rows": 1388,
+   "ledger_net_new_inside_catalogue": 1388,
+   "wave7_recheck_empty_cells_researched": 834,
+   "wave7_recheck_cells_filled": 243,
+   "wave7_gap_cells_researched": 212,
+   "wave7_gap_cells_filled": 91,
+   "wave7_deepen_cells_3to4": 344,
+   "wave7_new_phrases": 1397
   },
   "phase1_top20_2026_12_18": {
    "plan": "top 20 catalogue assets x 97 languages deep; remaining 137 assets x 18 languages",
@@ -348,7 +356,7 @@
   }
  },
  "remaining": {
-  "language_cells_without_any_evidenced": 18856,
+  "language_cells_without_any_evidenced": 18655,
   "country_layers_without_any_evidenced": 65692,
   "old_corpus_not_evidenced": 969381,
   "native_review_langs": "97/97 open",
