@@ -42,6 +42,8 @@ const rootLangs = (["en", "ar", "es", "fr", "de", "pt", "ru", "tr", "id", "hi", 
 <html lang="en">
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  {/* PageSpeed 2026-12-19: the root shell had NO preconnects, so while it waited on /cdn-cgi/trace the destination page's api/fonts sockets stayed cold (world: 310 ms LCP preconnect saving). Warm them during the trace wait; the redirect target reuses the same connections. */}}
+  <link rel="preconnect" href="https://api.radarprice.org" crossorigin /><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <title>{SITE_NAME} – Gold, silver, metals, crypto and currency prices worldwide</title>
   {/* PageSpeed residual 2026-12-17: root meta was hardcoded at 229 chars,
       outside the central <=160 clamp — shortened to 146 using only the
@@ -83,7 +85,7 @@ const rootLangs = (["en", "ar", "es", "fr", "de", "pt", "ru", "tr", "id", "hi", 
       // the real page; one bounded attempt, then region fallback) on the real signal. Signal order unchanged.
       var grabLoc = async function () {
         var ctl = new AbortController(); var tm = setTimeout(function () { ctl.abort(); }, 800);
-        var t = await (await fetch("/cdn-cgi/trace", { signal: ctl.signal })).text(); clearTimeout(tm);
+        var t = await (await fetch("/cdn-cgi/trace", { signal: ctl.signal, priority: "high" })).text(); clearTimeout(tm);
         return (/loc=([A-Z]{2})/.exec(t) || [])[1] || "";
       };
       try { loc = await grabLoc(); } catch (e) {}

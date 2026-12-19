@@ -609,8 +609,8 @@ if (page) {
   // forever (25 s anti-hang cap, well above slow-mobile response times;
   // a timeout lands in the existing catch/backoff path unchanged).
   let loadInFlight: Promise<boolean> | null = null;
-  function load(): Promise<boolean> {
-    loadInFlight ??= loadOnce().finally(() => { loadInFlight = null; });
+  function load(dicts?: Promise<void>): Promise<boolean> {
+    loadInFlight ??= loadOnce(dicts).finally(() => { loadInFlight = null; });
     return loadInFlight;
   }
   const fetchJson = async (u: string) => {
@@ -619,7 +619,7 @@ if (page) {
     try { const x = await fetch(u, { cache: "no-cache", signal: ctl.signal }); if (!x.ok) throw new Error(`HTTP ${x.status}`); return await x.json(); }
     finally { clearTimeout(tm); }
   };
-  async function loadOnce(): Promise<boolean> {
+  async function loadOnce(dicts?: Promise<void>): Promise<boolean> {
     // F6: remember the hero price so a REAL change can flash after the paint.
     // The displayed value itself only ever changes here, from poll data.
     const prevPrice = data?.items?.[asset.sym]?.price;
@@ -667,6 +667,7 @@ if (page) {
         // into `data` yet never paint, leaving the hero stale until the
         // stamp happened to move — the page looked frozen. Any moved
         // price/change or a fresh rates table also counts as changed.
+        if (dicts) await dicts; // dictionaries gate only the paint, never the fetch (chain fix below)
         const changed = upd !== prevUpdated || rates !== prevRates
           || Object.entries(items).some(([sym, it]: [string, any]) => prevItems?.[sym]?.price !== it?.price || prevItems?.[sym]?.changePct !== it?.changePct);
         if (changed || !prevUpdated) {
@@ -1058,10 +1059,11 @@ if (page) {
       // instead of stopping at the edge of the tick window. If it is
       // unavailable the 1D view simply keeps its previous ticks-only
       // behaviour — no placeholder data is ever drawn.
-      await ensureFull();
+      void loadChartModule().catch(() => {}); // chart chunk downloads beside the data fetches, not after them (chain fix)
+      const [, j] = await Promise.all([ensureFull(), readJson(`${boot.api}/api/ticks/${asset.sym}?hours=24`).catch(() => null)]);
       dayRows = fullRows;
       try {
-        const j = await readJson(`${boot.api}/api/ticks/${asset.sym}?hours=24`);
+        if (!j) throw new Error("ticks unavailable");
         const pts = [...new Map((j.data || []).filter((d: any) => posNum(d.value) && posTime(d.ts)).map((d: any) => ({ x: new Date(d.ts).getTime(), v: d.value })).sort((a: { x: number }, b: { x: number }) => a.x - b.x).map((p: { x: number; v: number }) => [p.x, p] as [number, { x: number; v: number }])).values()]; // 1055: duplicate instants dedupe at ingestion (Map last-wins after the stable sort, the 1010 loadHistory / 1035 compare / 1045 ensureFull convention and the same winner chart.ts shape() picked downstream) — twins used to survive into tickPts, so aggregateCandles took a bucket open/high/low from the superseded twin, drawing a 1D candle no real tick supports, and twins alone passed the tickPts.length < 2 fallback gate; a duplicate-free payload is unchanged. 0535; 0555: bad ts -> tick dropped, never a NaN bucket width; 0600: aggregateCandles reads the span off the two END ticks and open/close off encounter order, and applySeries anchors the 1D window on tickPts[0] — a descending payload made the span negative (bucket width floored at 15 min, ~3x the candles) and swapped each bucket's open/close
         if (pts.length) tickPts = pts; // a failed/empty poll keeps the ticks already on screen
       } catch { /* keep previous ticks */ }
@@ -1434,7 +1436,7 @@ if (page) {
   const startBoot = () => {
     if (bootStarted) return;
     bootStarted = true;
-    loadDicts().then(async () => { await load(); loadHistory(); });
+    load(loadDicts()).then(() => loadHistory()); // PageSpeed 2026-12-19 network chain (1,762 ms): boot dicts -> overview/rates -> ticks ran strictly serially; dicts now load in parallel with overview/rates and gate only paint() inside loadOnce
     // Poll scheduler: timeout chain (not setInterval) so a slow response
     // never overlaps the next poll; hidden tabs do not poll at all and
     // catch up immediately on return; consecutive failures back off
