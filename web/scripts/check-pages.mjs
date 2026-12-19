@@ -162,7 +162,11 @@ for (const file of walk(DIST)) {
   // rendered the literal text "[object Object]" (4x, incl. before the
   // Cloudflare beacon). No rendered page may ever contain it — checked on
   // every HTML file, stubs and 404 included, before the stub exemption.
-  const objectLeaks = html.split("[object Object]").length - 1;
+  // Script/style bodies are stripped first: the news pages' inline script
+  // legitimately mentions the string in a code comment (49 pages), and
+  // only visible markup/attribute text is the defect.
+  const visibleHtml = html.replace(/<script\b[\s\S]*?<\/script>/gi, "").replace(/<style\b[\s\S]*?<\/style>/gi, "");
+  const objectLeaks = visibleHtml.split("[object Object]").length - 1;
   if (objectLeaks) fail(url, `rendered "[object Object]" x${objectLeaks} (template expression interpolated an object — check for "{{/*" comments)`);
   const is404 = url === "/404.html" || url.endsWith("/404.html");
   const isStub = /http-equiv\s*=\s*["']\s*refresh\s*["']/i.test(html);
