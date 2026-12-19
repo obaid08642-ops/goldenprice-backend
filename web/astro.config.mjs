@@ -24,6 +24,6 @@ export default defineConfig({
   site: siteUrl.origin,
   output: "static",
   trailingSlash: "always",
-  build: { inlineStylesheets: "always" } // PageSpeed 2026-12-19 render-blocking CSS (13.2 KiB/150 ms): the one global stylesheet inlines into every page; HTML grows ~13 KiB brotli but first paint needs no CSS round-trip on slow 4G,
+  build: { inlineStylesheets: "always" }, // PageSpeed 2026-12-19 render-blocking CSS (13.2 KiB/150 ms): the one global stylesheet inlines into every page; HTML grows ~13 KiB brotli but first paint needs no CSS round-trip on slow 4G
   vite: { build: { sourcemap: false, target: "es2023", cssTarget: "es2022", modulePreload: { polyfill: false } }, define: { __BUILD_SET__: JSON.stringify(buildSet === "world" ? "world" : "main") }, server: { fs: { allow: [".."] } } }, // the asset catalog lives one level up (../catalog.js)
 });
