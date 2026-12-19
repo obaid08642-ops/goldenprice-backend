@@ -405,6 +405,19 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     }
     throw mcpErr(-32602, `unknown tool ${name || ""}`);
   }
+  // Phase 1 audit: GET /mcp fell through to the Express HTML 404, so AI
+  // clients probing the endpoint (and the docs' own discovery flow) got
+  // no protocol-shaped answer. GET now returns the same 401 JSON as a
+  // keyless POST, and with a valid key a discovery document naming the
+  // transport, auth header and tools — matching the developers page.
+  // requireKey applies unchanged (1 credit, like initialize/tools/list).
+  app.get("/mcp", requireKey, (req, res) => res.json({
+    name: "radar-price", version: "1.1.0", transport: "streamable-http",
+    endpoint: "https://api.radarprice.org/mcp", method: "POST",
+    auth: { header: "x-api-key", docs: "https://radarprice.org/en/developers/" },
+    protocol: "JSON-RPC 2.0 (initialize, ping, tools/list, tools/call)",
+    tools: TOOL_DEFS.map((t) => t.name),
+  }));
   app.post("/mcp", requireKey, async (req, res) => {
     const b = req.body || {}, id = b.id ?? null;
     const reply = (result) => res.json({ jsonrpc: "2.0", id, result });
