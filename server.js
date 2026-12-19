@@ -121,6 +121,17 @@ app.use((req, res, next) => {
 });
 app.disable("x-powered-by");
 // Serve only ./public (admin page). Never expose server.js, cache.json or sites.json.
+// Phase 1 audit: the API root answered the Express HTML 404. A JSON
+// index is the discovery surface tools/crawlers probe first; every URL
+// below is a real route on this origin or the canonical docs page.
+app.get("/", (req, res) => res.json({
+  name: "Radar Price API",
+  docs: "https://radarprice.org/en/developers/",
+  openapi: "https://api.radarprice.org/openapi.json",
+  mcp: { endpoint: "https://api.radarprice.org/mcp", method: "POST", auth: "x-api-key header" },
+  v1: { plans: "https://api.radarprice.org/v1/plans", auth: "x-api-key header" },
+  health: "https://api.radarprice.org/api/health",
+}));
 app.use(express.static(path.join(__dirname, "public")));
 
 // ---------- persisted cache (prices + history) ----------
