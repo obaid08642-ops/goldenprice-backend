@@ -504,17 +504,19 @@ if (!nativeMarkup.includes('const pb = `300x250:'))
 if (nativeMarkup.includes("320x50") || nativeMarkup.includes("250x250"))
   bad("native bottom fallback regained non-300x250 size");
 for (const marker of ["@media(max-width:509px)", "@media(max-width:329px)",
-    '.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]),>.adrail .adslot[data-ad-filled="1"]){grid-template-columns:minmax(0,860px) 336px',
-    '.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]),>.adrail .adslot[data-ad-filled="1"]){grid-template-columns:minmax(0,900px) 336px'])
-  if (!css.includes(marker)) bad(`global.css lost phase3/empty-rail-track rule ${marker}`);
-// Audit 2026-12-12 (supersedes phase 1.7 stable track): the 336px rail
-// track must NOT be reserved when every rail unit collapsed — a bare
-// :has(.adslot) track rule is exactly that dead gutter. Partial
-// collapse keeps the track via the :not([data-ad-empty]) form above.
-if (css.includes(".withrail:has(>.adrail .adslot){") ||
-    css.includes(".withrail:has(>.adrail2 .adslot){") ||
-    css.includes(":has(>.adrail .adslot):has(>.adrail2 .adslot)"))
-  bad("empty rail track reserved again (bare :has(.adslot) grid track)");
+    ".withrail:has(>.adrail .adslot){grid-template-columns:minmax(0,860px) 336px",
+    ".withrail:has(>.adrail .adslot){grid-template-columns:minmax(0,900px) 336px"])
+  if (!css.includes(marker)) bad(`global.css lost reserved-rail-track rule ${marker}`);
+// CLS 2026-12-19 (supersedes the 2026-12-12 empty-track audit, and
+// resolves its contradiction with check-space-layout, which made main
+// unpassable): the rail track is reserved by MARKUP presence. Dropping
+// it when every rail unit collapsed widened the content column beside
+// the sticky rail — measured CLS 0.157/0.19 (check-space-layout). The
+// dead-gutter cost of an all-empty rail is cosmetic; the shift is not.
+// The fill-state-dependent form must not return.
+if (css.includes('.adslot:not([data-ad-empty="1"])') &&
+    css.includes(".withrail:has(>.adrail .adslot:not"))
+  bad("rail track depends on fill state again (CLS 0.157/0.19)");
 if (css.includes('.adslot[data-ad-empty="1"]{display:none}'))
   bad("filled slot can be hidden again (collapse rule lost filled exemption)");
 if (!slot.includes('setAttribute("data-ad-empty","1")'))
