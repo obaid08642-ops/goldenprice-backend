@@ -102,7 +102,7 @@ if (!/Strict-Transport-Security: max-age=(63072000|[7-9]\d{7}|\d{9,})/.test(head
 if (!headers.includes("Content-Security-Policy: object-src 'none'; base-uri 'self'; frame-ancestors 'self'"))
   fail("_headers lost the enforced CSP subset");
 const globalCss = read("src/styles/global.css");
-for (const sel of [".tk a.tk-i{", ".chip{display:inline-flex", ".dd-si{min-height:44px}", ".nvt{min-height:44px", ".share-btn{min-height:44px}"])
+for (const sel of [".tk a.tk-i,.chip,.chip2", ".dd-si,.sr input{min-height:48px}", ".sel,.dd-b,.nvt,.share-btn,.sr button{min-height:48px}", ".chartfoot a{display:inline-flex;align-items:center;min-height:48px}", ".chk input{width:24px;height:24px}"])
   if (!globalCss.includes(sel)) fail(`global.css lost tap-target floor ${sel}`);
 
 // PageSpeed final pass 2026-12-17 guards (meta cap, hreflang reciprocity,
