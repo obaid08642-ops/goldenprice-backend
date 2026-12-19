@@ -161,12 +161,18 @@ if (page) {
     // dist file-count headroom (20,000-file Pages cap, 2026-12-10).
     // Parallel, and the page language reuses loadStatic()'s single fetch
     // (it was downloaded + parsed twice: once here, once at idle).
-    await Promise.all([...new Set(["en", boot.lang])].map(async (l) => {
-      try {
-        const j = l === boot.lang ? await loadStatic() : await readJson(`/boot/${l}.json`);
-        if (j?.dict?.ui) registerDict(l, j.dict);
-      } catch { /* keep server-rendered text */ }
-    }));
+    // Perf 2026-12-19: every one of the 97 dictionaries carries the full
+    // ui/assets/kw key set (verified, no missing/empty), so the English
+    // fallback payload (~110 KB second /boot fetch on every non-English
+    // page) is only fetched when the page language's own dict fails.
+    try {
+      const j = await loadStatic();
+      if (j?.dict?.ui) { registerDict(boot.lang, j.dict); return; }
+      throw new Error("dict missing");
+    } catch {
+      if (boot.lang === "en") return; // keep server-rendered text
+      try { const j = await readJson(`/boot/en.json`); if (j?.dict?.ui) registerDict("en", j.dict); } catch { /* keep server-rendered text */ }
+    }
   }
 
   // PageSpeed 2026-12-17: below-the-fold sections were re-rendered with
@@ -453,6 +459,7 @@ if (page) {
   // re-evaluates with its own. fillVslot() re-checks on every paint()
   // poll anyway, so a re-rendered brief block can never resurrect it.
   let videoFile: { src: string; poster?: string; publishedDate?: string } | null = null;
+  let videoGone = false; // definitive no-video verdict: reserved box may collapse (off-viewport only)
   // Publish-date label (owner 2026-12-11): the episode's prices are
   // fixed as of its publish date and may have changed since, so the
   // player carries a small date chip under the frame. Wording reuses
@@ -508,7 +515,26 @@ if (page) {
       document.querySelectorAll<HTMLElement>(".vslot").forEach((slot) => { slot.hidden = true; slot.innerHTML = ""; });
       return;
     }
-    if (!videoFile) return;
+    if (!videoFile) {
+      // CLS 2026-12-19: eligible pages reserve the exact player box from
+      // first script run instead of unhiding a ~640px card (and squeezing
+      // the .vidrow weights grid) whenever the API answered. The
+      // placeholder mirrors the <video> geometry (.vph in global.css)
+      // plus the date-chip row, so fill-in changes no layout. A
+      // definitive no-video verdict collapses it only off-viewport.
+      document.querySelectorAll<HTMLElement>(".vslot").forEach((slot) => {
+        if (videoGone) {
+          const r = slot.getBoundingClientRect();
+          if (slot.hidden || r.top > window.innerHeight) { slot.hidden = true; slot.innerHTML = ""; } // below viewport only: collapsing above it would shift visible content
+          return;
+        }
+        if (!slot.querySelector("video") && !slot.querySelector(".vph")) {
+          slot.innerHTML = '<div class="vph" aria-hidden="true"></div><p class="vdate" aria-hidden="true"><time>&nbsp;</time></p>';
+        }
+        slot.hidden = false;
+      });
+      return;
+    }
     document.querySelectorAll<HTMLElement>(".vslot").forEach((slot) => {
       if (!slot.querySelector("video")) {
         slot.innerHTML = "";
@@ -551,13 +577,14 @@ if (page) {
       slot.hidden = false;
     });
   }
+  fillVslot(); // reserve the eligible box now, not when the API answers
   (async () => {
     if (!videoEligible || !document.querySelector(".vslot")) return;
     try {
       const rs = readSignal();
       let j: any;
-      try { const r = await fetch(`${boot.api}/api/video/latest`, { signal: rs.signal }); if (!r.ok) return; j = await r.json(); } finally { rs.done(); }
-      if (!j?.videoUrl) return;
+      try { const r = await fetch(`${boot.api}/api/video/latest`, { signal: rs.signal }); if (!r.ok) { videoGone = true; fillVslot(); return; } j = await r.json(); } finally { rs.done(); }
+      if (!j?.videoUrl) { videoGone = true; fillVslot(); return; }
       // videoUrl is backend-relative in one mode, absolute https in
       // the other — only prefix the relative form. 0405: the old
       // prefix-anything-else form let a malformed/compromised payload
@@ -580,7 +607,7 @@ if (page) {
         return null;
       };
       const videoSrc = absUrl(j.videoUrl);
-      if (!videoSrc) return;
+      if (!videoSrc) { videoGone = true; fillVslot(); return; }
       videoFile = {
         src: videoSrc,
         poster: absUrl(j.posterUrl) ?? undefined,
@@ -596,7 +623,7 @@ if (page) {
             } catch { return undefined; } })(),
       };
       fillVslot();
-    } catch { /* no video file: the slots stay hidden */ }
+    } catch { videoGone = true; fillVslot(); /* no video file: reserved box collapses off-viewport */ }
   })();
 
   let ratesAt = 0; // FX table refreshes hourly upstream; refetch at most every 5 min
@@ -1059,7 +1086,7 @@ if (page) {
       // instead of stopping at the edge of the tick window. If it is
       // unavailable the 1D view simply keeps its previous ticks-only
       // behaviour — no placeholder data is ever drawn.
-      void loadChartModule().catch(() => {}); // chart chunk downloads beside the data fetches, not after them (chain fix)
+      void chartNear().then(() => loadChartModule()).catch(() => {}); // CLS/perf 2026-12-19: ~190KB chart chunk only once the chart nears the viewport (600px), beside the data fetches
       const [, j] = await Promise.all([ensureFull(), readJson(`${boot.api}/api/ticks/${asset.sym}?hours=24`).catch(() => null)]);
       dayRows = fullRows;
       try {
@@ -1089,9 +1116,25 @@ if (page) {
   // hands it the derived series plus everything it needs to localize: the
   // page language, the currency label (empty on the ratio chart) and the
   // site's own number formatter.
+  // First chart-module load waits until #chart is within 600px of the
+  // viewport (same margin as deferred sections/ads); once loaded, polls
+  // and range switches never re-gate. No IO => load immediately.
+  let chartNearP: Promise<void> | null = null;
+  function chartNear(): Promise<void> {
+    if (chartModulePromise) return Promise.resolve();
+    chartNearP ??= new Promise((res) => {
+      const box = $("chart");
+      if (!box || !("IntersectionObserver" in window)) { res(); return; }
+      const r = box.getBoundingClientRect();
+      if (r.bottom > -600 && r.top < window.innerHeight + 600) { res(); return; }
+      const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); res(); } }, { rootMargin: "600px" });
+      io.observe(box);
+    });
+    return chartNearP;
+  }
   async function paintChart(box: HTMLElement, force = false) {
     let mod: typeof import("./chart");
-    try { mod = await loadChartModule(); }
+    try { await chartNear(); mod = await loadChartModule(); }
     catch { return; } // chart code unreachable (offline): the reserved pane stays; prices are unaffected
     if (series.length < 2) { mod.hideChart(box); return; }
     chartDrawn = true;
@@ -1489,10 +1532,13 @@ if (page) {
   const secStart = () => { if (secTimer === undefined && !document.hidden) secTimer = setInterval(() => { if (document.hidden) return; pollElapsed += 1000; paintPollBar(); stampChip(); }, 1000); };
   document.addEventListener("visibilitychange", () => { if (document.hidden) { clearInterval(secTimer); secTimer = undefined; } else secStart(); });
   secStart();
+  // Store-app push registration (no-op in browsers). CLS/perf
+  // 2026-12-19: this lived OUTSIDE if(page) while referencing boot
+  // (scoped inside it) — every page threw an unhandled rejection in
+  // the idle callback and push never registered. Now inside scope,
+  // and the chunk is not even imported outside the Capacitor shell.
+  if ((window as any).Capacitor) {
+    const __rpPush = () => { import("./push").then(({ initPush }) => initPush(boot.api, boot.lang, boot.cc)).catch(() => {}); };
+    if ("requestIdleCallback" in window) requestIdleCallback(__rpPush, { timeout: 10000 }); else setTimeout(__rpPush, 5000);
+  }
 }
-
-// Store-app push registration (no-op in browsers).
-// PageSpeed 2026-12-19 (long tasks/unused JS): push registration is
-// idle work, never boot work — defer past first paint and interaction.
-const __rpPush = () => { import("./push").then(({ initPush }) => initPush(boot.api, boot.lang, boot.cc)).catch(() => {}); };
-if ("requestIdleCallback" in window) requestIdleCallback(__rpPush, { timeout: 10000 }); else setTimeout(__rpPush, 5000);

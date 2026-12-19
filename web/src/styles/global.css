@@ -93,7 +93,7 @@ a{color:inherit;text-decoration:none}
    surfaces) and made this button look washed out there */
 .pwa .btn{background:var(--appbtn);color:var(--onappbtn)}
 .pwa .pw-x{background:none;border:0;color:var(--hdmut);font-size:19px;cursor:pointer;padding:4px 8px}
-body.pwa-on .ft{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+/* CLS 2026-12-19: no body.pwa-on in-flow padding — install bar is a fixed overlay, showing it must not shift layout */
 .pwa{flex-wrap:wrap}.pwa .btn{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:400px){.pwa .pw-ic{padding:5px}.pwa .pw-ic svg{width:19px;height:19px}}
 .lg i{width:28px;height:28px;border-radius:9px;background:var(--acc);display:grid;place-items:center;color:var(--onacc);font:normal 700 14px "Inter Tight"}
@@ -403,7 +403,7 @@ code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px;direction:lt
    the full-width card with the player capped at 360px. */
 .vslot{background:var(--hd);border:1px solid color-mix(in srgb,var(--hdonfg) 35%,transparent);border-radius:var(--r);padding:10px;margin:14px 0;box-shadow:var(--sh);text-align:center}
 .vslot[hidden]{display:none}
-.vslot video{display:block;margin:0 auto;width:min(100%,360px);aspect-ratio:9/16;max-height:640px;object-fit:cover;background:#000;border-radius:calc(var(--r) - 4px)}
+.vslot video,.vslot .vph{display:block;margin:0 auto;width:min(100%,360px);aspect-ratio:9/16;max-height:640px;object-fit:cover;background:#000;border-radius:calc(var(--r) - 4px)}
 /* gold page: video + weights table. DOM order is video first (mobile:
    full-width video above the table); desktop placement below puts them
    opposite each other in ONE row. Both items MUST pin grid-row:1 —
@@ -424,12 +424,12 @@ code,pre{font-family:ui-monospace,Consolas,monospace;font-size:13px;direction:lt
 .vidrow:has(>#weights):has(>.vslot:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(200px,23%);align-items:stretch}
 .vidrow>#weights{grid-column:1;grid-row:1;min-width:0}
 .vidrow:has(>#weights)>.vslot{grid-column:2;grid-row:1;width:100%;display:flex;flex-direction:column;justify-content:center}
-.vidrow:has(>#weights)>.vslot video{width:100%;max-height:none}
+.vidrow:has(>#weights)>.vslot video,.vidrow:has(>#weights)>.vslot .vph{width:100%;max-height:none}
 .vidrow:has(>#weights)>.vslot .vdate{width:100%}
 /* no weights table to sit beside (or the home brief): small card, not a band */
 .vidrow:not(:has(>#weights))>.vslot{width:min(280px,100%);margin-inline:auto}
 #brief .vslot{width:min(280px,100%);margin:14px auto 0}
-#brief .vslot video,#brief .vslot .vdate{width:100%}
+#brief .vslot video,#brief .vslot .vph,#brief .vslot .vdate{width:100%}
 }
 /* publish-date chip under the player: the episode's fixed prices are
    as of this date and may have changed since (owner 2026-12-11).
@@ -576,6 +576,9 @@ html.rp-app #rp-splash{position:fixed;inset:0;z-index:2000;background:linear-gra
    for CLS but no longer reads as a blank white labelled box. */
 .adslot{position:relative;width:min(100%,var(--adw,100%));margin:14px auto;text-align:center;min-height:calc(var(--adh,90px) + 40px);overflow:hidden;background:transparent;border:1px solid transparent;border-top:3px solid transparent;border-radius:var(--r);padding:26px 0 10px;box-sizing:border-box}
 .adslot[data-ad-filled="1"]{background:var(--card);border-color:var(--line);border-top-color:var(--acc)}
+/* CLS 2026-12-19: native bottom creative height is network-chosen; cap the slot at its reserve so it can never grow in-viewport (overflow hidden on .adslot clips any excess) */
+.adslot[data-ad-native]{height:calc(var(--adh,260px) + 40px)}
+@media(max-width:1023px){.adslot[data-ad-native]{height:calc(var(--adhm,260px) + 40px)}}
 .adslot[data-ad-empty="1"]:not([data-ad-filled="1"]){display:none}
 .adslot .adlabel{position:absolute;top:6px;inset-inline-start:12px;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);opacity:0;visibility:hidden}
 .adslot[data-ad-filled="1"] .adlabel{opacity:1;visibility:visible}

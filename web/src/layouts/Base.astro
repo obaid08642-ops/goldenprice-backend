@@ -128,9 +128,11 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       after that parse — Lighthouse still charged a 310 ms LCP preconnect
       saving on world. They now sit right after the viewport meta, before
       any script: api (live poll + hit beacon; crossorigin matches the
-      anonymous CORS fetches), fonts.googleapis (font CSS) and
-      fonts.gstatic (woff2, crossorigin as font fetches are CORS). */}
-  <link rel="preconnect" href="https://api.radarprice.org" crossorigin /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+      anonymous CORS fetches) and fonts.googleapis (the font CSS preload
+      below fetches it immediately). fonts.gstatic (woff2) is only
+      dns-prefetch: it is not contacted until that CSS parses, and the
+      2-preconnect budget (check-seo) is better spent on the CSS host. */}
+  <link rel="preconnect" href="https://api.radarprice.org" crossorigin /><link rel="preconnect" href="https://fonts.googleapis.com" crossorigin /><link rel="dns-prefetch" href="https://fonts.gstatic.com" />
   <link rel="preload" as="style" href={fontsHref} onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href={fontsHref} /></noscript>
   <title>{title}</title>
@@ -276,13 +278,11 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
     body .tk a.tk-i{display:inline-flex;align-items:center;min-height:44px}
     body .ft a{min-height:44px;display:inline-flex;align-items:center}
     body .nav a,body .mnl a{min-height:44px}
-    /* 5) Install banner must not cover page-end content: reserve real
-       scroll room on body while it is shown (banner wraps to two rows:
-       44px icons + 44px button + padding/gap + 12px offset + safe area),
-       instead of only inflating footer padding. Dismissal (rp_pwa_x) and
-       the 12 s show delay are in the hub script below. */
-    body.pwa-on{padding-bottom:calc(152px + env(safe-area-inset-bottom))}
-    body.pwa-on .ft{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+    /* 5) Install banner is a fixed overlay (.pwa in global.css): CLS
+       2026-12-19 removed the body.pwa-on in-flow padding (152px added
+       12 s after load shifted the whole page end). The bar now overlays
+       the corner with no layout shift; dismissal (rp_pwa_x) and the
+       12 s show delay are in the hub script below. */
     /* 7) Chart skeleton reserve (markup is AssetPage.astro chartbox/#chart;
        global.css already fixes #chart height — restated here so the box
        can never collapse to 0 before the chart library paints). */
@@ -778,6 +778,12 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       Emit the same beacon manually inside body instead; after this
       publishes, auto_install must be switched off in Cloudflare so the
       beacon is not duplicated. */}
-  <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "202a541a38f54673a7601c6da2c68777"}'></script>
+  <script is:inline>
+    // Perf 2026-12-19: analytics beacon is idle work — inject once,
+    // after load + idle, instead of competing with first paint.
+    (function(){var done=false;function go(){if(done)return;done=true;var sc=document.createElement("script");sc.type="module";sc.src="https://static.cloudflareinsights.com/beacon.min.js";sc.setAttribute("data-cf-beacon",'{"token": "202a541a38f54673a7601c6da2c68777"}');document.body.appendChild(sc)}
+    function arm(){if("requestIdleCallback" in window)requestIdleCallback(go,{timeout:5000});else setTimeout(go,2000)}
+    if(document.readyState==="complete")arm();else addEventListener("load",arm,{once:true});})();
+  </script>
 </body>
 </html>

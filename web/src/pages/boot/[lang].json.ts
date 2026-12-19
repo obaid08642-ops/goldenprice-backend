@@ -25,7 +25,12 @@ export async function GET({ params }: { params: { lang: Lang } }) {
     assets: ASSETS.filter((x) => hasPrice(data, x)).map((x) => ({ slug: x.slug, sym: x.sym, tail: x.tail, name: assetName(lang, x), en: assetName("en", x) })),
     countries: COUNTRIES.map((x) => { const l = langsFor(x).includes(lang) ? lang : langsFor(x)[0]; return { code: x.code, name: countryName(lang, x.code), cur: x.cur, lang: l }; }),
     currencies: TOP_CURRENCIES.filter((x) => Number.isFinite(data.rates[x]) && data.rates[x] > 0).map((x) => ({ code: x, name: currencyName(lang, x) })),
-    dict: Object.entries(dictFiles).find(([p]) => p.endsWith(`/${lang}.json`))?.[1] ?? {},
+    // Perf 2026-12-19: client dict subset only. live.ts/render.ts read
+    // ui/assets/kw; legal (~9 KB) and content (~18 KB) are server-only
+    // (legalOf/renderContent run at build) and were downloaded on every
+    // page for nothing. Same URL is safe both ways: old cached payloads
+    // are a superset, and old clients never read the dropped sections.
+    dict: (() => { const d = (Object.entries(dictFiles).find(([p]) => p.endsWith(`/${lang}.json`))?.[1] ?? {}) as any; return { ui: d.ui ?? {}, assets: d.assets ?? {}, kw: d.kw ?? {} }; })(),
   };
   return new Response(JSON.stringify(body), { headers: { "Content-Type": "application/json", "Cache-Control": "public, max-age=3600" } });
 }
