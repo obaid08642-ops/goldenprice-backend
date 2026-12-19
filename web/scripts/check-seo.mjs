@@ -55,6 +55,19 @@ if (!enDev.includes("ALL_LANGS.map")) fail("en/developers.astro hreflang alterna
 if (!enDev.includes("alternates={alternates}")) fail("en/developers.astro must pass alternates to Base");
 for (const f of ["public/ai.txt", "public/.well-known/ai.txt"])
   if (/radarprice\.org/.test(read(f))) fail(`${f} names one host but ships on both`);
+// 2026-12-19 audit: llms country links used langsFor(c)[0], which on the
+// world build is the appended WORLD_FULL_LANGS entry (ka) for every
+// English-main country — 49 countries pointed at /ka/<cc>/gold/. The
+// main-language choice must go through mainLangFor(); and ai.txt must
+// state that /mcp requires the x-api-key header (unauthenticated POST
+// initialize returns 401 on both hosts and on api., measured live).
+for (const f of ["src/pages/llms.txt.ts", "src/pages/llms-full.txt.ts"]) {
+  const src = readCode(f);
+  if (!src.includes("mainLangFor(c)")) fail(`${f} country language must use mainLangFor(c)`);
+  if (/langsFor\(c\)\[0\]/.test(src)) fail(`${f} regressed to langsFor(c)[0] (world ka fallback)`);
+}
+for (const f of ["public/ai.txt", "public/.well-known/ai.txt"])
+  if (!read(f).includes("x-api-key")) fail(`${f} must state /mcp requires the x-api-key header`);
 
 for (const f of ["src/pages/sitemap.xml.ts", "src/pages/sitemap-[lang].xml.ts", "src/pages/llms.txt.ts", "src/pages/llms-full.txt.ts"])
   if (!fs.existsSync(f)) fail(`missing endpoint ${f}`);

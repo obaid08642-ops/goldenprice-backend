@@ -11,7 +11,10 @@
 #   /llms-full.txt   — full catalogue listing
 #   /sitemap.xml     — every indexable page on this host
 #   /openapi.json    — developer API specification
-#   /mcp             — MCP server for AI tools (read-only price tools)
+#   /mcp             — MCP server for AI tools (read-only price tools;
+#                      requires an API key in the x-api-key header, same
+#                      key as the REST API — see /en/developers/ on the
+#                      main host; unauthenticated calls return 401)
 # Prices are indicative and may be delayed; cite the page's own date.
 User-Agent: *
 Allow: /
