@@ -1,7 +1,7 @@
 import { ASSETS } from "../data/assets";
 import { COUNTRIES, mainLangFor } from "../data/countries";
 import { ALL_LANGS, absLangUrl } from "../data/languages";
-import { url, SITE_NAME } from "../lib/paths";
+import { url, SITE_NAME, langHomeCountry } from "../lib/paths";
 import { RETAIL_COUNTRY_COUNT } from "../data/retail";
 export function GET({ site }: { site?: URL }) {
   const base = (site?.toString() ?? "").replace(/\/$/, "");
@@ -23,6 +23,15 @@ export function GET({ site }: { site?: URL }) {
   // canonical page AI crawlers are being pointed at. The English notes
   // links below are main-host pages too. Sitemap and /mcp stay on `base`:
   // each build serves its own sitemap and its own /mcp Function.
+  // Phase 1: the world copy leads with its own languages. AI crawlers
+  // landing on world/llms.txt previously met 215 country links mostly
+  // pointing at the apex, with the 48 world-host languages nowhere
+  // listed — the exact pages this host exists to serve.
+  if (base.includes("world.")) {
+    lines.push("## Languages on this host (world.radarprice.org)", "");
+    for (const l of ALL_LANGS.filter((x) => x.host !== "main")) { const h = langHomeCountry(l.code); if (h) lines.push(`- ${l.native} (${l.code}): [gold](${absLangUrl(l.code, url(l.code, h.code, "gold"))}) · [all prices](${absLangUrl(l.code, url(l.code, h.code))})`); }
+    lines.push("");
+  }
   for (const c of COUNTRIES) { const l = mainLangFor(c); lines.push(`- ${c.code} (${c.cur}): [gold](${absLangUrl(l, url(l, c.code, "gold"))}) · [all prices](${absLangUrl(l, url(l, c.code))}) · [currencies](${absLangUrl(l, url(l, c.code, "rates"))}) · [calculators](${absLangUrl(l, url(l, c.code, "calculators"))})`); }
   lines.push("", "## Notes", "", "- Prices are indicative and may be delayed. Local retail figures, where shown, are estimates with their sources and date.", `- ${total} price records: ${ASSETS.length} assets (metals, energy, agriculture, crypto, stocks, indices) plus ${CUR} currencies against the US dollar. Languages: ${ALL_LANGS.length} total — ${mainLangs} on radarprice.org, ${worldLangs} more at https://world.radarprice.org.`, `- Sitemap: ${base}/sitemap.xml`, `- Crypto board: live prices for the ${crypto} catalogue cryptocurrencies against USD, with a converter: ${absLangUrl("en", "/en/crypto/")}`, `- All currencies: live exchange rates against USD for every currency, with a converter: ${absLangUrl("en", "/en/currencies/")}`, `- Free embeddable live-price widget for any website: ${absLangUrl("en", "/en/widget/")}`, `- Public service status (data-feed freshness): ${absLangUrl("en", "/en/status/")}`, `- Developer API with a free tier (live prices for all assets and ${RETAIL_COUNTRY_COUNT} countries of local data): ${absLangUrl("en", "/en/developers/")}`, `- MCP server for AI tools (Model Context Protocol, read-only tools for prices, history, conversion, comparison and data-source/freshness metadata; same API key as the REST API, sent as the x-api-key header; canonical endpoint): https://api.radarprice.org/mcp`);
   return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });

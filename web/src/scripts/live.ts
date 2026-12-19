@@ -526,7 +526,7 @@ if (page) {
           return;
         }
         if (!slot.querySelector("video") && !slot.querySelector(".vph")) {
-          slot.innerHTML = '<div class="vph" aria-hidden="true"></div><p class="vdate" aria-hidden="true"><time>&nbsp;</time></p>';
+          slot.innerHTML = '<div class="vph" aria-hidden="true"></div><p class="vdate" aria-hidden="true"><span class="vdate-ph">&nbsp;</span></p>';
         }
         slot.hidden = false;
       });

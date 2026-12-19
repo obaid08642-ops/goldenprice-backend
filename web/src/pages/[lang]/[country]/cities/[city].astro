@@ -102,6 +102,8 @@ const cityHead = cityAr ? `كيف تقرأ أسعار ${city.name} دون أن �
     <section class="card prose"><h1>{cstr(lang, "city_title", { city: city.name, country: name })}</h1><p>{description}</p>{modified && <p class="k">{stale && <strong>{t(lang, "delayed")} · </strong>}{t(lang, "costs_asof", { date: modified })}</p>}</section>
     <AdSlot name="mid" lang={lang} />
     <section class="card">
+      {/* Phase 1: as-of/delayed note adjacent to the figures, not only in
+          the intro card above the ad slot. */}{modified && <p class="k">{stale && <strong>{t(lang, "delayed")} · </strong>}{t(lang, "costs_asof", { date: modified })}</p>}
       <div class="tbl"><table><thead><tr><th scope="col">{cstr(lang, "col_item")}</th><th scope="col">{t(lang, "price")}</th><th scope="col"></th></tr></thead>
       <tbody>{rows.map(([k, x]) => <tr><th scope="row">{itemLabel(lang, k)}</th><td class="n">{money(x.value)} <span class="k">{unitLabel(lang, x.unit)}</span></td><td class="n k">{usd(x.value)}</td></tr>)}</tbody></table></div>
     </section>

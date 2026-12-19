@@ -164,5 +164,29 @@ for (const f of walk("src").filter((f) => /\.(astro|ts)$/.test(f)))
   for (const m of readCode(f).matchAll(/<th(?=[\s>])[^>]*>/g))
     if (!/\bscope=/.test(m[0])) fail(`${f} table header without scope: ${m[0].slice(0, 60)}`);
 
+// Phase 1 audit guards (2026-12-19): Nu errors, header scope, sitemap
+// editorial lastmod, root canonical chain, llms world lead, manifest
+// shortcuts — each was a live finding, lock the fix in source.
+for (const f of walk("src").filter((f) => /\.(astro|ts)$/.test(f))) {
+  const src = readCode(f);
+  if (src.includes("<time>&nbsp;</time>")) fail(`${f} placeholder <time> with no datetime (Nu error)`);
+  if (f !== "src/layouts/Base.astro" && src.includes("<noscript><style>#hist")) fail(`${f} noscript style outside <head> (Nu error)`);
+}
+if (!base.includes("<noscript><style>#hist,#khist{display:none}</style></noscript>")) fail("Base.astro head noscript hist rule missing");
+if (/clip:rect/.test(read("src/styles/global.css"))) fail("global.css deprecated clip:rect returned (use clip-path)");
+const hdrs = read("public/_headers");
+if (!hdrs.includes("! Access-Control-Allow-Origin")) fail("_headers must detach ACAO:* from static/HTML");
+if ((hdrs.match(/Cross-Origin-Resource-Policy: same-site/g) || []).length !== 3) fail("_headers CORP same-site must stay HTML-scoped (3 rules)");
+const smap = readCode("src/pages/sitemap-[lang].xml.ts");
+if (!/EDITORIAL_DATE = "\d{4}-\d{2}-\d{2}"/.test(smap) || !smap.includes("lm(e.endsWith")) fail("sitemap editorial lastmod missing");
+const root = readCode("src/pages/index.astro");
+if (!root.includes('rel="canonical" href={absLangUrl("en", "/en/us/")}')) fail("root canonical must point directly at apex /en/us/ (no chain)");
+for (const f of ["src/pages/llms.txt.ts", "src/pages/llms-full.txt.ts"])
+  if (!readCode(f).includes("Languages on this host")) fail(`${f} world-language lead missing`);
+try {
+  const man = JSON.parse(read("public/manifest.webmanifest"));
+  if (!Array.isArray(man.shortcuts) || man.shortcuts.length < 3) fail("manifest shortcuts missing");
+} catch { fail("manifest.webmanifest is not valid JSON"); }
+
 console.log(bad ? `check-seo: ${bad} problem(s)` : "check-seo: OK");
 process.exit(bad ? 1 : 0);

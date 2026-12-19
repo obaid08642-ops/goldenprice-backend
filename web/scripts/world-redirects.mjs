@@ -115,6 +115,7 @@ const GENERATED = [
   /^\/sitemap-[a-z-]+\.xml https:\/\/(world\.)?radarprice\.org\/sitemap-[a-z-]+\.xml 301$/,
   new RegExp(`^\\/[a-z-]+\\/(${EN_AR_HUBS.join("|")})\\/ \\/en\\/\\1\\/ 301$`),
   /^\/[a-z-]+\/? \/[a-z-]+\/[a-z]{2}\/ 301$/,
+  /^\/en\/:cc\/ https:\/\/radarprice\.org\/en\/:cc\/ 301$/,
 ];
 const kept = readFileSync(file, "utf8").split(/\r?\n/).filter((line) => line.trim() && !GENERATED.some((re) => re.test(line.trim())));
 
@@ -130,6 +131,16 @@ const statik = [
   ...ownBuild.filter((l) => l.code !== "en" && l.code !== "ar").flatMap((l) => EN_AR_HUBS.map((p) => `/${l.code}/${p}/ /en/${p}/ 301`)),
 ];
 const dynamic = [
+  // Phase 1: English is built on both hosts (city pages + fallback), so
+  // world /en/<cc>/ country homes served 200 duplicates of the apex
+  // canonical while every other wrong-host language 301s. Redirect the
+  // exact country-home shape to apex; /en/<cc>/cities/... (extra
+  // segment, world-only) and /en/<hub>/ single segments that exist on
+  // apex are unaffected in outcome. Double-slash normalisation is NOT
+  // added: _redirects cannot match // reliably and an invalid rule
+  // risks the whole file at deploy — that belongs to the zone's
+  // Normalize URL setting.
+  ...(isWorld ? ["/en/:cc/ https://radarprice.org/en/:cc/ 301"] : []),
   ...foreign.map((l) => `/${l}/* ${HOSTS[otherHost]}/${l}/:splat 301`),
   ...kept, // hand-authored rules (markets, app) are dynamic; they keep their relative order
 ];

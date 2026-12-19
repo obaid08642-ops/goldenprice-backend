@@ -2,7 +2,7 @@ import "../i18n/load";
 import { ASSETS } from "../data/assets";
 import { COUNTRIES, mainLangFor } from "../data/countries";
 import { composePhrases } from "../data/kw2";
-import { url, SITE_NAME, pageExists } from "../lib/paths";
+import { url, SITE_NAME, pageExists, langHomeCountry } from "../lib/paths";
 import { ALL_LANGS, absLangUrl } from "../data/languages";
 export function GET({ site }: { site?: URL }) {
   const base = (site?.toString() ?? "").replace(/\/$/, "");
@@ -34,6 +34,13 @@ export function GET({ site }: { site?: URL }) {
     "## Pages per country (main language)",
     "",
   ];
+  // Phase 1: world copy leads with its 48 languages (see llms.txt.ts).
+  if (base.includes("world.")) {
+    const lead = ["## Languages on this host (world.radarprice.org)", ""];
+    for (const l of ALL_LANGS.filter((x) => x.host !== "main")) { const h = langHomeCountry(l.code); if (h) lead.push(`- ${l.native} (${l.code}): [gold](${absLangUrl(l.code, url(l.code, h.code, "gold"))}) · [all prices](${absLangUrl(l.code, url(l.code, h.code))})`); }
+    lead.push("");
+    lines.splice(4, 0, ...lead);
+  }
   for (const c of COUNTRIES) {
     const l = mainLangFor(c);
     // Only link pages that are actually generated for this country:

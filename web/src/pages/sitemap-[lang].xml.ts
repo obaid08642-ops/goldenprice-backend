@@ -23,7 +23,8 @@ export async function GET({ params }: { params: { lang: string } }) {
   // (a single-asset page uses the asset's own data timestamp — the same
   // source as its Dataset dateModified; aggregate pages use the data
   // snapshot date). Editorial pages carry no lastmod rather than a
-  // fabricated one. When no data date exists, lastmod is omitted — a
+  // fabricated one (editorial pages use their printed revision date,
+  // below). When no data date exists, lastmod is omitted — a
   // rebuild with unchanged data must not move any date.
   // No <changefreq> anywhere (audit 2026-12-17, lane 1 §4): "hourly" on
   // every country page and "weekly" on city pages claimed a cadence the
@@ -92,11 +93,15 @@ export async function GET({ params }: { params: { lang: string } }) {
     out.push(`<url><loc>${absLangUrl(lang, e)}</loc>${lm(dataDay)}</url>`);
   if (ownHost) for (const a of TAIL)
     out.push(`<url><loc>${absLangUrl(lang, `/${lang}/p/${a.slug}/`)}</loc>${lm(assetDay(a.slug))}</url>`);
-  // Editorial pages carry no lastmod (the §7.2 policy above). "methodology"
-  // ships in the Phase 4 delta; this entry takes effect on the combined
-  // tree, where Phase 4 merges ahead of this change (phase merge order).
+  // Editorial pages carry the date their copy was last revised — the
+  // same 2026-12-17 date the legal/about/methodology pages print as
+  // "Last updated" (audit copy rewrite) — never the build date. Bump
+  // EDITORIAL_DATE when editorial copy is substantively revised; a
+  // rebuild alone must not move it (§7.2). The status hub is data-driven
+  // (its dateModified is the data snapshot), so it takes dataDay.
+  const EDITORIAL_DATE = "2026-12-17";
   const extra = [`/${lang}/developers/`, `/${lang}/my-gold/`, ...["about", "terms", "privacy", "disclaimer", "cookies", "contact", "methodology"].map((p) => `/${lang}/${p}/`), ...cmpExtra, ...delExtra, ...svcExtra, ...ptnExtra];
-  if (ownHost) for (const e of extra) out.push(`<url><loc>${absLangUrl(lang, e)}</loc></url>`);
+  if (ownHost) for (const e of extra) out.push(`<url><loc>${absLangUrl(lang, e)}</loc>${lm(e.endsWith("/status/") ? dataDay : EDITORIAL_DATE)}</url>`);
   return out;
   };
   const all = LANG_CODES.flatMap((l) => entriesFor(l));

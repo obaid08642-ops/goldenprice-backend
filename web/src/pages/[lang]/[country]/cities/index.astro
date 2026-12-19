@@ -83,6 +83,7 @@ const ciHead = ciAr ? "لماذا تختلف الأسعار بين مدن الب
     <section class="card prose"><h1>{cstr(lang, "index_title", { country: name })}</h1><p>{description}</p>{modified && <p class="k">{stale && <strong>{t(lang, "delayed")} · </strong>}{t(lang, "costs_asof", { date: modified })}</p>}</section>
     <AdSlot name="mid" lang={lang} />
     <section class="card">
+      {modified && <p class="k">{stale && <strong>{t(lang, "delayed")} · </strong>}{t(lang, "costs_asof", { date: modified })}</p>}
       <div class="tbl"><table><tbody>{cities.map((c) => <tr><th scope="row"><a href={url(lang, country.code, `cities/${c.slug}`)}>{c.name}</a></th><td class="n k">{cstr(lang, "items_count", { n: Object.keys(c.items).length })}</td><td class="n k">{t(lang, "costs_asof", { date: cityDate([c.items]) })}</td></tr>)}</tbody></table></div>
     </section>
     <section class="card"><h2>{cstr(lang, "sources_h")}</h2>

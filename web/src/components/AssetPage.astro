@@ -991,12 +991,11 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
 
     {view === "asset" && <AdSlot name="afterData" lang={lang} />}
 
-    {view === "asset" && <noscript><style>#hist,#khist{display:none}</style></noscript>}
     {/* CLS 2026-12-19: history/karat sections ship visible with
         &nbsp; skeleton rows (10 / 7 = the exact rows live.ts fills)
         instead of hidden, so first paint reserves the table box and
         fill-in shifts nothing. Definitive no-data collapses them
-        only below the viewport (live.ts); no-JS hides them above. */}
+        only below the viewport (live.ts); no-JS hides them via the Base head noscript rule (a body <style> is invalid HTML). */}
     {view === "asset" && !isHome && (
       <section class="card" id="hist"><h2>{t(lang, "hist_title")}</h2><div class="tbl"><table><thead><tr><th scope="col">{t(lang, "hist_date")}</th><th scope="col" class="n">{t(lang, "hist_close")}</th><th scope="col" class="n">{t(lang, "hist_change")}</th></tr></thead><tbody id="hist-body">{Array.from({ length: 10 }).map(() => <tr aria-hidden="true"><th scope="row">&nbsp;</th><td class="n">&nbsp;</td><td class="n">&nbsp;</td></tr>)}</tbody></table></div><button class="btn ghost hist-more" id="hist-more" type="button" disabled aria-expanded="false" aria-controls="hist-body" data-more={t(lang, "cat_more")} data-less={t(lang, "cat_less")}>{t(lang, "cat_more")}</button></section>
     )}

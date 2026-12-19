@@ -5,6 +5,12 @@
 # manifest/robots SWR — blind-copying it would have regressed field TTFB
 # caching. Re-diff against main at upload time (5fce6878 not in local clone).
 /*
+  # Phase 1 audit: the edge added Access-Control-Allow-Origin: * to every
+  # static response incl. HTML. Detach it site-wide for static assets;
+  # the API/embed/widget/mcp surfaces are Functions (not _headers) and
+  # keep their own CORS. CORP same-site is scoped to HTML documents
+  # below only, so share-card/og/icon images stay loadable cross-origin.
+  ! Access-Control-Allow-Origin
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=63072000; includeSubDomains
@@ -21,6 +27,7 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 /*.html
+  Cross-Origin-Resource-Policy: same-site
   Cache-Control: public, max-age=0, s-maxage=900, stale-while-revalidate=86400, stale-if-error=86400
 # PageSpeed 2026-12-16: directory URLs (/ar/eg/gold/) never matched /*.html,
 # so HTML shipped max-age=0 with no shared-cache lifetime and cf-cache-status
@@ -30,8 +37,10 @@
 # Edge caching also needs the zone Cache Rule (HTML eligible for cache);
 # s-maxage here is the origin contract that rule respects.
 /*/
+  Cross-Origin-Resource-Policy: same-site
   Cache-Control: public, max-age=0, s-maxage=900, stale-while-revalidate=86400, stale-if-error=86400
 /
+  Cross-Origin-Resource-Policy: same-site
   Cache-Control: public, max-age=0, s-maxage=900, stale-while-revalidate=86400, stale-if-error=86400
 /icons3d/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
