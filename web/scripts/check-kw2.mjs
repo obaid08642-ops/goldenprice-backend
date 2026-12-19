@@ -266,7 +266,7 @@ const deniedHitScoped = (lang, s, slug) => {
     const ledger = man.layers?.evidence_ledger_2026_12_18 ?? {};
     const inside = ledger.catalogue_inside ?? {};
     const insideParts = (inside.ready_at_gates ?? 0) + (inside.conditional ?? 0) + (inside.blocked ?? 0) + (inside.already_in_existing_layers ?? 0) + (inside.weak_classified ?? 0);
-    if (inside.unique_phrases !== 56513 || insideParts !== 56513) fail(`surfaces manifest: catalogue-inside ledger must reconcile to 56513 (got ${inside.unique_phrases}/${insideParts})`);
+    if (inside.unique_phrases !== 58677 || insideParts !== 58677) fail(`surfaces manifest: catalogue-inside ledger must reconcile to 58677 (got ${inside.unique_phrases}/${insideParts})`);
     // Owner decision 2026-12-18: weak is fully classified, never pending.
     if ((inside.pending_classification_excluded ?? 0) !== 0) fail("surfaces manifest: weak must be fully classified (pending inside must stay 0)");
     if ((inside.ready_existing_local_forms ?? 0) + (inside.ready_new_surface_low_risk ?? 0) !== inside.ready_at_gates) fail("surfaces manifest: ready split must equal ready_at_gates");
