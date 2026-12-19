@@ -72,7 +72,7 @@ a{color:inherit;text-decoration:none}
 /* CLS 2026-12-19: the watch star (unhidden by live.ts on asset pages)
    and push bell (unhidden only when push is available) used to pop
    into this row and shove the share button sideways. While hidden
-   they keep their exact 44px box, invisible and out of the tab
+   they keep their exact 48px box, invisible and out of the tab
    order / accessibility tree (hidden + visibility:hidden), so
    unhiding changes no geometry. Specificity beats the global
    [hidden] rule above; every other hidden element still collapses. */
@@ -996,3 +996,20 @@ td a,th a{display:inline-flex;align-items:center;min-height:24px}
 .push-digest input[type="checkbox"]{width:24px;height:24px;flex:none}
 .conv input,.conv select,.form input,.form select,.fxq{min-height:48px}
 .fxconv-swap{min-width:48px;min-height:48px;align-self:end}
+
+/* Live defect 2026-12-19: watchlist star overlapped Share, clipping its
+   label to "Shar" (Egypt/US gold, both domains). Root cause: the Share
+   button carries BOTH .wl-star and .share-btn, and #663's 48px floor
+   ".ic,.wl-star,.chart-expand{width:48px}" comes after
+   ".share-btn{width:auto}" at equal specificity, so Share was forced
+   into a 48px circle and its icon+label overflowed under the star.
+   Fix: Share keeps a content-sized pill (48px min height/width floor
+   preserved), every hero action is flex:none so none can shrink or be
+   overlapped, the label never wraps/clips, and the row wraps instead
+   of clipping on narrow cards / long translations. All boxes are
+   SSR-sized (hidden star/bell already reserve their 48px box), so
+   unhiding changes no geometry — no CLS. */
+.hacts{flex-wrap:wrap;min-height:48px}
+.hacts .wl-star{flex:0 0 auto}
+.hacts .share-btn{width:auto;min-width:48px;height:48px;flex:0 0 auto;white-space:nowrap}
+.hacts .share-btn svg,.hacts .share-btn span{flex:none}
