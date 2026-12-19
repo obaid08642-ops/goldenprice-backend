@@ -21314,5 +21314,79 @@
   {"lang": "vi", "form": "Giá Natural Gas (NG)", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://www.hotcoin.com/vi_VN/price/natural-gas-ng/"},
   {"lang": "vi", "form": "Giá khí đốt tự nhiên", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://dqsfintech.tech/gia-khi-dot-tu-nhien-lao-doc-vi-el-nino-va-cuoc-giang-co-xang-e-15-giua-nong-dan-tron"},
   {"lang": "vi", "form": "Lịch sử giá Natural Gas", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "citation": "https://www.hotcoin.com/vi_VN/price/natural-gas-ng/"}
- ]
+ ],
+ "cond43": [
+ {
+  "lang": "ar",
+  "form": "سعر العقود الآجلة لـ Henry Hub Natural Gas اليوم",
+  "intent": "futures-derivatives",
+  "anchor": "specs",
+  "strength": "weak",
+  "citation": "https://www.coinglass.com/ar/currencies/NATGAS"
+ },
+ {
+  "lang": "de",
+  "form": "Was kostet 1 kWh Gas aktuell in Deutschland?",
+  "intent": "household-tariff",
+  "anchor": "household-gas",
+  "strength": "strong",
+  "citation": "https://www.vergleich.de/gaspreise.html"
+ },
+ {
+  "lang": "es",
+  "form": "¿El precio del gas de MIBGAS es el que pago en mi factura?",
+  "intent": "household-tariff",
+  "anchor": "household-gas",
+  "strength": "strong",
+  "citation": "https://cuantohoy.es/gas/"
+ },
+ {
+  "lang": "es",
+  "form": "¿Cuál es el rango de trading de los futuros sobre Gas natural hoy?",
+  "intent": "futures-derivatives",
+  "anchor": "specs",
+  "strength": "weak",
+  "citation": "https://www.tradingkey.com/es/markets/commodities/natural-gas"
+ },
+ {
+  "lang": "fr",
+  "form": "Combien coûte le gaz par m³ et par kWh?",
+  "intent": "household-tariff",
+  "anchor": "household-gas",
+  "strength": "weak",
+  "citation": "https://www.forexsrovnavac.cz/fr/matieres-premieres/gaz-naturel-ttf-eu"
+ },
+ {
+  "lang": "it",
+  "form": "Quanto costa il gas oggi?",
+  "intent": "household-tariff",
+  "anchor": "household-gas",
+  "strength": "strong",
+  "citation": "https://facilissimo.ai/prezzi-oggi/prezzo-gas/"
+ },
+ {
+  "lang": "ja",
+  "form": "天然ガス (ヘンリーハブ) 現物先物 清算値",
+  "intent": "futures-derivatives",
+  "anchor": "specs",
+  "strength": "strong",
+  "citation": "https://www.cmegroup.com/ja/markets/energy/natural-gas/natural-gas/settlements"
+ },
+ {
+  "lang": "nl",
+  "form": "Wat is de actuele gasprijs vandaag?",
+  "intent": "household-tariff",
+  "anchor": "household-gas",
+  "strength": "strong",
+  "citation": "https://selectra.nl/energie/vergelijken/gasprijs"
+ },
+ {
+  "lang": "th",
+  "form": "ราคา Futures Henry Hub Natural Gas วันนี้",
+  "intent": "futures-derivatives",
+  "anchor": "specs",
+  "strength": "weak",
+  "citation": "https://www.coinglass.com/th/currencies/NATGAS"
+ }
+]
 }
