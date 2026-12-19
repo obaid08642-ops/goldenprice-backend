@@ -892,7 +892,7 @@ export const videoEligibleFor = (lang: string, cc: string) =>
     keep the empty hidden slot (no gap, nothing fetched). */
 export const vslotHtml = (lang: string, cc: string) =>
   videoEligibleFor(lang, cc)
-    ? `<div class="vslot"><div class="vph" aria-hidden="true"></div><p class="vdate" aria-hidden="true"><time>&nbsp;</time></p></div>`
+    ? `<div class="vslot"><div class="vph" aria-hidden="true"></div><p class="vdate" aria-hidden="true"><span class="vdate-ph">&nbsp;</span></p></div>`
     : `<div class="vslot" hidden></div>`;
 /** Today's market brief (country home): the gold headline for this country
  * and the five biggest movers by |24h change| — computed from the same
