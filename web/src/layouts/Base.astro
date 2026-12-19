@@ -116,6 +116,17 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  {/* PageSpeed 2026-12-19 (apex+world): preconnects + the async font-CSS
+      preload lived ~110 lines into <head>, behind the GA/AdSense inline
+      stubs and every verification meta, so api/fonts sockets only warmed
+      after that parse — Lighthouse still charged a 310 ms LCP preconnect
+      saving on world. They now sit right after the viewport meta, before
+      any script: api (live poll + hit beacon; crossorigin matches the
+      anonymous CORS fetches), fonts.googleapis (font CSS) and
+      fonts.gstatic (woff2, crossorigin as font fetches are CORS). */}}
+  <link rel="preconnect" href="https://api.radarprice.org" crossorigin /><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href={fontsHref} onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href={fontsHref} /></noscript>
   <title>{title}</title>
   <meta name="description" content={metaDesc} />
   <link rel="canonical" href={canonical} />
@@ -223,17 +234,14 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
   <meta name="mnd-ver" content="eddcsbkaiclaylvputt0g" />
   <meta name="b865b8ec38dfb7d76043f18cbe11c772ce4e7660" content="b865b8ec38dfb7d76043f18cbe11c772ce4e7660" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="icon" href="/favicon.ico" sizes="any" /><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="manifest" href="/manifest.webmanifest" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="dns-prefetch" href="https://fonts.gstatic.com" />
   {/* Speed audit 2026-12-17: api.radarprice.org is a required origin on
       every page (hit beacon below + live price poll on asset/country
       pages), so preconnect (DNS+TCP+TLS) instead of dns-prefetch only.
       crossorigin matches the anonymous CORS fetches (credentials omitted);
-      without it the warmed socket would not be reused. */}}<link rel="preconnect" href="https://api.radarprice.org" crossorigin />{!noAds && adsSupported(lang) && <link rel="dns-prefetch" href="https://bauval.org" />}{{/* PageSpeed residual 2026-12-17 (reconciled 0120): above-fold ad slots connect to this host at DOMContentLoaded; dns-prefetch only (no preconnect sockets), ad pages only, nap5k (deferred ~20s) excluded. The host is already in the CSP report-only allowlist and ads.ts; if the network rotates its host, update/remove here — a stale dns-prefetch is one wasted DNS lookup. The second ad host is deliberately NOT prefetched from the template: check-ads bans bundled-loader host strings in templates (manual zones only, via lib/ads.ts). */}}{{/* PageSpeed 2026-12-16: font CSS was render-blocking cross-origin.
+      without it the warmed socket would not be reused. */}}{!noAds && adsSupported(lang) && <link rel="dns-prefetch" href="https://bauval.org" />}{{/* PageSpeed residual 2026-12-17 (reconciled 0120): above-fold ad slots connect to this host at DOMContentLoaded; dns-prefetch only (no preconnect sockets), ad pages only, nap5k (deferred ~20s) excluded. The host is already in the CSP report-only allowlist and ads.ts; if the network rotates its host, update/remove here — a stale dns-prefetch is one wasted DNS lookup. The second ad host is deliberately NOT prefetched from the template: check-ads bans bundled-loader host strings in templates (manual zones only, via lib/ads.ts). */}}{{/* PageSpeed 2026-12-16: font CSS was render-blocking cross-origin.
       Load it async (preload + onload swap, display=swap already in the
       css2 URL); text paints immediately in the fallback stack and swaps
       when Readex/Inter arrive. noscript keeps the plain stylesheet. */}}
-  <link rel="preload" as="style" href={fontsHref} onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href={fontsHref} /></noscript>
   <script is:inline>try{var s=localStorage.getItem("theme");if(s==="dark"||s==="light")document.documentElement.setAttribute("data-theme",s)}catch(e){}</script>
   {/* No MobileApplication node: Google's SoftwareApplication rich result
       requires aggregateRating/review, which we do not collect — inventing
