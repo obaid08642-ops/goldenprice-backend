@@ -109,7 +109,7 @@ const NOTO: Partial<Record<string, string>> = { hi: "Noto+Sans+Devanagari", zh: 
 // the CSS actually uses (400/500/600/700, plus 800 headings in Inter).
 const ARABIC_SCRIPT = new Set(["ar", "bal", "ckb", "fa", "ps", "sd", "ur"]);
 const fontFamilies = ["Inter+Tight:wght@400..800", ...(ARABIC_SCRIPT.has(lang) ? ["Readex+Pro:wght@400..700"] : []), ...(NOTO[lang] ? [`${NOTO[lang]}:wght@400;600`] : [])].sort();
-const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join("&family=")}&display=swap`;
+const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join("&family=")}&display=optional`;
 ---
 <!doctype html>
 <html lang={htmlLang} dir={dirOf(lang)}>
@@ -124,7 +124,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       any script: api (live poll + hit beacon; crossorigin matches the
       anonymous CORS fetches), fonts.googleapis (font CSS) and
       fonts.gstatic (woff2, crossorigin as font fetches are CORS). */}
-  <link rel="preconnect" href="https://api.radarprice.org" crossorigin /><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://api.radarprice.org" crossorigin /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link rel="dns-prefetch" href="https://fonts.googleapis.com" />
   <link rel="preload" as="style" href={fontsHref} onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href={fontsHref} /></noscript>
   <title>{title}</title>
@@ -164,13 +164,13 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       // Agent4 2026-12-16: load in an idle slice after window load so
       // gtag's long task cannot land inside the first INP window;
       // 5 s idle timeout + 8 s hard cap keep measurement bounded.
-      function idle() {
-        if ("requestIdleCallback" in window) requestIdleCallback(load, { timeout: 5000 });
-        else setTimeout(load, 1200);
-      }
-      if (document.readyState === "complete") idle();
-      else window.addEventListener("load", idle, { once: true });
-      setTimeout(load, 8000);
+      // PageSpeed 2026-12-19 (unused JS 131 KiB / long tasks): gtag is
+      // measurement, not content — load on first interaction or after
+      // 15 s, whichever first; consent stub above queues meanwhile.
+      ["pointerdown", "keydown", "scroll", "touchstart"].forEach(function (ev) {
+        window.addEventListener(ev, load, { once: true, passive: true });
+      });
+      setTimeout(load, 15000);
     })();
   </script>
   {/* Google AdSense loader (owner account). Manual ad units only — placements are
@@ -337,11 +337,11 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
     <button class="ic mnav" id="mnav-btn" type="button" aria-label={t(lang, "nav_all")} aria-expanded="false" aria-controls="mnav-panel">☰</button>
     <div class="mnavp" id="mnav-panel" hidden>
       {/* Audit 2026-12-17: KINDS includes "crypto", which duplicated the explicit /crypto/ link in the quick list below (same label twice). Skip it here; the explicit link keeps the crypto board (all coins) reachable. */}
-      {KINDS.filter((k) => k !== "crypto").map((k) => (
+      <template data-mnav-tpl>{KINDS.filter((k) => k !== "crypto").map((k) => (
         <details class="mnc"><summary>{t(lang, "cat_" + k)}</summary>
           <div class="mnl">{ASSETS.filter((a) => a.kind === k && priced(a)).map((a) => <a href={navHref(a)}>{assetName(lang, a)}</a>)}</div>
         </details>
-      ))}
+      ))}</template>
       <div class="mnl mnq">
         <a href={url(lang, country.code)}>{t(lang, "nav_all")}</a>
         {pageExists(lang, country, "rates", allSlugs) && <a href={url(lang, country.code, "rates")}>{t(lang, "nav_rates")}</a>}
@@ -364,9 +364,9 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       </button>
       <div class="dd-p" id="dd-cc-panel" role="group" aria-label={t(lang, "country")} hidden>
         <div class="dd-s"><input class="dd-si" type="search" placeholder={t(lang, "search_country")} aria-label={t(lang, "search_country")} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" /></div>
-        {countryOpts.map((o) => (
+        <template data-dd-tpl>{countryOpts.map((o) => (
           <a class="dd-i" aria-current={o.code === country.code ? "true" : undefined} href={o.href} data-pref={o.href} data-search={`${o.name} ${o.full} ${o.code} ${o.cur} ${o.curName}`}><span class="dd-fl" aria-hidden="true">{flagOf(o.code)}</span><span class="dd-tx">{o.name}<small>{o.curName} · {o.cur}</small></span>{o.code === country.code && <span class="dd-ck" aria-hidden="true">✓</span>}</a>
-        ))}
+        ))}</template>
       </div>
     </div>
     <div class="dd dd-lg">
@@ -375,9 +375,9 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
         <span class="dd-cv" aria-hidden="true">▾</span>
       </button>
       <div class="dd-p" id="dd-lg-panel" role="group" aria-label={t(lang, "language")} hidden>
-        {langOpts.map((l) => (
+        <template data-dd-tpl>{langOpts.map((l) => (
           <a class="dd-i" aria-current={l.code === lang ? "true" : undefined} href={l.href} data-pref={l.href}><span class="dd-tx" lang={l.code} dir="auto">{l.native}</span>{l.code === lang && <span class="dd-ck" aria-hidden="true">✓</span>}</a>
-        ))}
+        ))}</template>
       </div>
     </div>
     <button class="ic" id="theme-btn" type="button" aria-label={t(lang, "theme")} aria-pressed="false">◐</button>
@@ -448,7 +448,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       try { localStorage.setItem("theme", next); } catch {}
     });
     const mnavBtn = document.getElementById("mnav-btn"), mnavPanel = document.getElementById("mnav-panel");
-    mnavBtn?.addEventListener("click", () => { const open = mnavPanel!.hidden; mnavPanel!.hidden = !open; mnavBtn.setAttribute("aria-expanded", String(open)); });
+    mnavBtn?.addEventListener("click", () => { const tpl = mnavPanel!.querySelector<HTMLTemplateElement>("template[data-mnav-tpl]"); if (tpl) { mnavPanel!.insertBefore(tpl.content.cloneNode(true), tpl); tpl.remove(); } const open = mnavPanel!.hidden; mnavPanel!.hidden = !open; mnavBtn.setAttribute("aria-expanded", String(open)); });
     // PageSpeed/a11y residual 2026-12-17 (0123): the mobile disclosure had
     // no Escape path (dropdowns and the app dialog both do) — Escape inside
     // the panel or on its button closes it and returns focus to the button.
@@ -614,7 +614,11 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       const btn = dd.querySelector<HTMLElement>(".dd-b");
       const panel = dd.querySelector<HTMLElement>(".dd-p");
       if (!btn || !panel) continue;
-      const items = [...panel.querySelectorAll<HTMLElement>(".dd-i")];
+      // PageSpeed 2026-12-19 (DOM size): option rows ship in a
+      // <template> (215 countries + 97 languages) and clone into the
+      // panel on first open — initial DOM drops by ~900 nodes.
+      let items: HTMLElement[] = [];
+      const hydrate = () => { const tpl = panel.querySelector<HTMLTemplateElement>("template[data-dd-tpl]"); if (tpl) { panel.appendChild(tpl.content.cloneNode(true)); tpl.remove(); items = [...panel.querySelectorAll<HTMLElement>(".dd-i")]; } };
       // Country panel only: a search box that live-filters the rendered
       // rows by their data-search text (short name + full name + country
       // and currency codes, in the page's own language — the filter reads
@@ -624,6 +628,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       const visible = () => items.filter((i) => !i.classList.contains("dd-hide"));
       const resetFilter = () => { if (search) search.value = ""; for (const i of items) i.classList.remove("dd-hide"); };
       const setOpen = (open: boolean) => {
+        if (open) hydrate();
         panel.hidden = !open;
         btn.setAttribute("aria-expanded", String(open));
         if (open) {

@@ -630,7 +630,7 @@ html.rp-app .withrail{grid-template-columns:minmax(0,860px)!important}
    rejected the 300x250 it exists to show, falling back to a 160x300
    with ~140px of dead column beside it (measured 2026-12-12). */
 .adrail{min-width:0;display:grid;gap:14px;align-content:start}
-.adrail:not(:has(.adslot:not([data-ad-empty="1"]),.adslot[data-ad-filled="1"])){display:none}
+/* CLS 2026-12-19 (desktop 0.157, GTmetrix 0.19): rail track is reserved by markup presence, never by fill state — empty-marking every rail unit used to drop the 336px track and recentre/widen content in view. Slots still collapse individually; the track stays. */
 .adrail .adslot{margin-block:0}
 /* Second ad column (inline-end, 160px): structured only — hidden
    unless a distinct-inventory slot (Clickadu 160x600, ads.ts
@@ -673,7 +673,7 @@ html.rp-app .withrail{grid-template-columns:minmax(0,860px)!important}
    336px track itself goes and content recentres (audit fix — the
    track was reserved even when all units were empty). */
 .withrail{grid-template-columns:minmax(0,860px);justify-content:center;align-items:start}
-.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]),>.adrail .adslot[data-ad-filled="1"]){grid-template-columns:minmax(0,860px) 336px;gap:22px}
+.withrail:has(>.adrail .adslot){grid-template-columns:minmax(0,860px) 336px;gap:22px}
 .withrail>.railmain{order:0}
 .withrail>.adrail{order:1;grid-template-columns:162px 162px;gap:12px}
 .withrail>.adrail2{order:2}
@@ -787,10 +787,10 @@ th.n,td.n{width:1%}
    at 1480px the second column squeezed content by 6px. */
 .m,.hd-in,.hd-nav,.ft,.appstrip{max-width:1486px}
 .withrail{grid-template-columns:minmax(0,1000px)}
-.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]),>.adrail .adslot[data-ad-filled="1"]){grid-template-columns:minmax(0,900px) 336px;gap:24px}
-.withrail:has(>.adrail2 .adslot:not([data-ad-empty="1"]),>.adrail2 .adslot[data-ad-filled="1"]){grid-template-columns:minmax(0,900px) 162px;gap:24px}
-.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]),>.adrail .adslot[data-ad-filled="1"]):has(>.adrail2 .adslot:not([data-ad-empty="1"]),>.adrail2 .adslot[data-ad-filled="1"]){grid-template-columns:minmax(0,900px) 336px 162px;gap:24px}
-.adrail2:has(.adslot:not([data-ad-empty="1"]),.adslot[data-ad-filled="1"]){display:grid;gap:14px}
+.withrail:has(>.adrail .adslot){grid-template-columns:minmax(0,900px) 336px;gap:24px}
+.withrail:has(>.adrail2 .adslot){grid-template-columns:minmax(0,900px) 162px;gap:24px}
+.withrail:has(>.adrail .adslot):has(>.adrail2 .adslot){grid-template-columns:minmax(0,900px) 336px 162px;gap:24px}
+.adrail2:has(.adslot){display:grid;gap:14px}
 }
 .htiles{align-items:start}
 .htile{height:auto;align-self:start}
@@ -818,16 +818,16 @@ th.n,td.n{width:1%}
 @media(min-width:1600px){
 .m,.hd-in,.hd-nav,.ft,.appstrip{max-width:1634px}
 .withrail{grid-template-columns:minmax(0,1024px)}
-.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]),>.adrail .adslot[data-ad-filled="1"]){grid-template-columns:minmax(0,900px) 670px;gap:24px}
+.withrail:has(>.adrail .adslot){grid-template-columns:minmax(0,900px) 670px;gap:24px}
 .withrail>.adrail{grid-template-columns:162px 162px 322px;gap:12px}
 .adrail .adslot[data-ad-slot-name="rail3"],.adrail .adslot[data-ad-slot-name="rail4"],.adrail .adslot[data-ad-slot-name="rail5"]{grid-column:3}
 .withrail .two{align-items:start}
-.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]),>.adrail .adslot[data-ad-filled="1"]):has(>.adrail2 .adslot:not([data-ad-empty="1"]),>.adrail2 .adslot[data-ad-filled="1"]){grid-template-columns:minmax(0,760px) 670px 162px;gap:24px}
+.withrail:has(>.adrail .adslot):has(>.adrail2 .adslot){grid-template-columns:minmax(0,760px) 670px 162px;gap:24px}
 }
 @media(min-width:1900px){
 .m,.hd-in,.hd-nav,.ft,.appstrip{max-width:1834px}
 .withrail{grid-template-columns:minmax(0,1200px)}
-.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]),>.adrail .adslot[data-ad-filled="1"]){grid-template-columns:minmax(0,1100px) 670px;gap:24px}
+.withrail:has(>.adrail .adslot){grid-template-columns:minmax(0,1100px) 670px;gap:24px}
 }
 
 /* PageSpeed/a11y audit 2026-12-16: tap targets >=44px (WCAG 2.5.8 AA is

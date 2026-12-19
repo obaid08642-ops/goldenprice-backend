@@ -157,6 +157,10 @@ let pages = 0, stubs = 0;
 for (const file of walk(DIST)) {
   const url = urlOf(file);
   const html = fs.readFileSync(file, "utf8");
+  // Best Practices 2026-12-19 (doctype quirks): every emitted document,
+  // stubs and 404 included, must open with the standards doctype as its
+  // very first bytes — anything before it flips quirks mode.
+  if (!/^<!doctype html>/i.test(html)) fail(url, "document does not start with <!doctype html> (quirks mode)");
   // 2026-12-19 live defect: "{{/* comment */}}" in a template is an Astro
   // expression interpolating an empty object literal, so every Base page
   // rendered the literal text "[object Object]" (4x, incl. before the
