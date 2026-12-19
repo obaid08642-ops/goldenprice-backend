@@ -72,6 +72,22 @@ export const phase3For = (lang: string, slug: string): Phase3Phrase[] => {
     .filter((r) => Array.isArray(r) && r[0] && !isDenied(lang, r[0], slug))
     .map((r) => ({ text: r[0], intent: r[1], anchor: r[2] }));
 };
+/** Conditional-43 install (2026-12-19, owner-approved): evidenced phrases
+ * whose intents are now answered by existing-data blocks on the page
+ * (bars buy/sell table, specs identity, household-gas average, zakat and
+ * scrap calculators, rates converter). Keyed like _phase3 in
+ * local-forms.json "_cond43"; combined phase3+cond43 cap is 3 per
+ * asset/language with zero displacement. The Russian 44th phrase stays
+ * out (ru blocked until native review). Citations in records/<slug>.json
+ * "cond43"; check-kw2 section 13 guards caps, blocked languages,
+ * denylist, anchors and citations. */
+export const cond43For = (lang: string, slug: string): Phase3Phrase[] => {
+  if (!kw2Enabled(lang)) return [];
+  const rows = (forms["_cond43"]?.[lang]?.[slug] as [string, string, string][] | undefined) ?? [];
+  return rows
+    .filter((r) => Array.isArray(r) && r[0] && !isDenied(lang, r[0], slug))
+    .map((r) => ({ text: r[0], intent: r[1], anchor: r[2] }));
+};
 export const citiesFor = (lang: string, cc: string): string[] => {
   if (!kw2Enabled(lang)) return [];
   const byLang = cities[cc]?.[lang] ?? (lang === "en" ? cities[cc]?.en : undefined);

@@ -45910,5 +45910,63 @@
   {"lang": "zh", "form": "今日金价多少钱一克", "intent": "unit-karat-weight", "anchor": "weights", "strength": "strong", "citation": "https://www.jinjia68.com/gold-price"},
   {"lang": "zh", "form": "全球黄金实盘行情报表", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://jinjia.hljcgc.com/"},
   {"lang": "zh", "form": "国际现货", "intent": "country-local-currency", "anchor": "hero", "strength": "strong", "citation": "https://www.jinjia68.com/gold-price"}
- ]
+ ],
+ "cond43": [
+ {
+  "lang": "ar",
+  "form": "كم زكاة الذهب عيار 21؟",
+  "intent": "zakat",
+  "anchor": "zakat",
+  "strength": "strong",
+  "citation": "https://saudigoldindex.com/zakat-calculator/"
+ },
+ {
+  "lang": "id",
+  "form": "Harga Jual Emas 18 Karat (18K) Hari Ini per Gram",
+  "intent": "buy-sell",
+  "anchor": "bars",
+  "strength": "strong",
+  "citation": "https://pandaiemas.id/harga-emas-hari-ini/18k"
+ },
+ {
+  "lang": "it",
+  "form": "Quanto vale l'oro 18 carati al grammo?",
+  "intent": "buy-sell",
+  "anchor": "bars",
+  "strength": "strong",
+  "citation": "https://oroatlas.it/quotazione-oro-oggi/"
+ },
+ {
+  "lang": "ja",
+  "form": "金 買取価格",
+  "intent": "buy-sell",
+  "anchor": "bars",
+  "strength": "weak",
+  "citation": "https://www.kaiundo-kaitori.com/blog/20261217"
+ },
+ {
+  "lang": "th",
+  "form": "ราคาทองคำแท่ง 1 บาท ขายออกบาทละ",
+  "intent": "buy-sell",
+  "anchor": "bars",
+  "strength": "weak",
+  "citation": "https://www.sanook.com/money/963143/"
+ },
+ {
+  "lang": "th",
+  "form": "ราคาทองคำแท่ง 1 บาท รับซื้อบาทละ",
+  "intent": "buy-sell",
+  "anchor": "bars",
+  "strength": "weak",
+  "citation": "https://www.sanook.com/money/963143/"
+ },
+ {
+  "lang": "th",
+  "form": "ราคาทองรูปพรรณ 1 บาท รับซื้อบาทละ",
+  "intent": "buy-sell",
+  "anchor": "bars",
+  "strength": "weak",
+  "citation": "https://www.sanook.com/money/963143/"
+ }
+]
 }

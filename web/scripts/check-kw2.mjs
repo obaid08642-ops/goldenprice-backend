@@ -409,6 +409,76 @@ const deniedHitScoped = (lang, s, slug) => {
       console.log(`kw2 phase3 install: phrases=${p3Total} langs=${Object.keys(byLang).length} slugs=${Object.keys(bySlug).length} intents=${Object.entries(byIntent).map(([k, v]) => `${k}:${v}`).join(",")} publishable=false displayable_today=0`);
     }
   }
+
+    // --- Conditional-43 install guard (2026-12-19, owner-approved) ---
+    // Evidenced conditional phrases released by existing-data info blocks.
+    // Russian 44th stays out (ru blocked). Combined phase3+cond43 cap 3
+    // per asset/language, zero displacement, citations both directions.
+    const c43man = man.layers?.cond43_install ?? {};
+    if (c43man.publishable !== false) fail("cond43 manifest: publishable must stay false until publish");
+    if (c43man.displayable_today !== 0) fail("cond43 manifest: displayable_today must stay 0 until live markers verify");
+    if (c43man.snippet_only_installed !== 0) fail("cond43 manifest: snippet-only phrases must not be installed");
+    if (c43man.phrases !== 43) fail(`cond43 manifest: phrases must be 43 (got ${c43man.phrases})`);
+    const c43 = forms["_cond43"];
+    if (!c43 || typeof c43 !== "object" || !Object.keys(c43).length) fail("local-forms: _cond43 missing or empty (cond43 guard not exercised)");
+    else {
+      const blocked43 = new Set(man.blocked_langs_until_native_for_surfaces ?? []);
+      const ANCHOR43 = (slug, intent) =>
+        intent === "buy-sell" ? (slug === "usd-egp" ? "rates-converter" : "bars")
+        : intent === "futures-derivatives" || intent === "arabica-robusta" ? "specs"
+        : intent === "household-tariff" ? "household-gas"
+        : intent === "zakat" ? (slug === "gold" ? "zakat" : "calculators-zakat")
+        : intent === "scrap" ? "calculators-scrap" : null;
+      const cited43 = new Map();
+      for (const f of fs.readdirSync(recDir).filter((x) => x.endsWith(".json"))) {
+        let rec; try { rec = JSON.parse(read(`src/data/kw2/records/${f}`)); } catch { continue; }
+        for (const e of rec.cond43 ?? []) {
+          if (!e.citation || !/^https?:\/\//.test(e.citation)) fail(`records/${f}: cond43 phrase without citation (${e.lang}): ${e.form}`);
+          const key = `${e.lang}|${normS(e.form ?? "")}`;
+          if (!cited43.has(rec.slug)) cited43.set(rec.slug, new Map());
+          if (cited43.get(rec.slug).has(key)) fail(`records/${f}: duplicate cond43 citation (${e.lang}): ${e.form}`);
+          cited43.get(rec.slug).set(key, e);
+        }
+      }
+      let c43Total = 0; const byIntent43 = {}, byLang43 = {}, bySlug43 = {};
+      const wired43 = new Set();
+      for (const [lang, bySlugC] of Object.entries(c43)) {
+        if (!langCodes.includes(lang)) fail(`_cond43: language ${lang} not registered`);
+        if (blocked43.has(lang)) fail(`_cond43: blocked language ${lang} installed before native review`);
+        for (const [slug, rows] of Object.entries(bySlugC)) {
+          const phase3Rows = forms["_phase3"]?.[lang]?.[slug]?.length ?? 0;
+          if (!Array.isArray(rows) || !rows.length || rows.length + phase3Rows > 3) { fail(`_cond43 ${lang}/${slug}: ${rows?.length} phrases + ${phase3Rows} phase3 exceeds combined cap 3`); continue; }
+          const seen43 = new Set((forms["_phase3"]?.[lang]?.[slug] ?? []).map((r) => normS(r[0])));
+          for (const row of rows) {
+            if (!Array.isArray(row) || row.length !== 3 || row.some((x) => typeof x !== "string" || !x)) { fail(`_cond43 ${lang}/${slug}: row is not [phrase, intent, anchor]: ${JSON.stringify(row)}`); continue; }
+            const [phrase, intent, anchor] = row;
+            c43Total++; byIntent43[intent] = (byIntent43[intent] ?? 0) + 1; byLang43[lang] = (byLang43[lang] ?? 0) + 1; bySlug43[slug] = (bySlug43[slug] ?? 0) + 1;
+            if (anchor !== ANCHOR43(slug, intent)) fail(`_cond43 ${lang}/${slug}: anchor ${anchor} does not answer intent ${intent} (expected ${ANCHOR43(slug, intent)}): ${phrase}`);
+            if (deniedHitScoped(lang, phrase, slug)) fail(`_cond43 ${lang}/${slug}: denylisted phrase installed: ${phrase}`);
+            if (phrase.length > 90 || phrase.split(/\s+/).length > 14 || phrase.includes("|")) fail(`_cond43 ${lang}/${slug}: phrase too long or title fragment: ${phrase}`);
+            const n = normS(phrase);
+            if (seen43.has(n)) fail(`_cond43 ${lang}/${slug}: duplicate vs phase3/cond43 "${phrase}"`);
+            seen43.add(n);
+            const cit = cited43.get(slug)?.get(`${lang}|${n}`);
+            if (!cit) fail(`_cond43 ${lang}/${slug}: no citation in records/${slug}.json cond43: ${phrase}`);
+            else {
+              if (cit.intent !== intent || cit.anchor !== anchor) fail(`_cond43 ${lang}/${slug}: record citation intent/anchor mismatch for: ${phrase}`);
+              wired43.add(`${slug}|${lang}|${n}`);
+            }
+          }
+        }
+      }
+      for (const [slug, m] of cited43) for (const [key, e] of m)
+        if (!wired43.has(`${slug}|${key}`)) fail(`records/${slug}.json: cond43 citation declared but not wired in _cond43 (${e.lang}): ${e.form}`);
+      const eq43 = (label, actual, expected) => { for (const k of new Set([...Object.keys(actual), ...Object.keys(expected ?? {})])) if ((actual[k] ?? 0) !== (expected?.[k] ?? 0)) fail(`cond43 manifest: ${label}[${k}] drift (manifest ${expected?.[k] ?? 0} vs actual ${actual[k] ?? 0})`); };
+      if (c43Total !== 43) fail(`cond43: installed phrases ${c43Total}, expected 43`);
+      eq43("cond43 by_intent", byIntent43, c43man.by_intent);
+      eq43("cond43 by_lang", byLang43, c43man.by_lang);
+      eq43("cond43 by_slug", bySlug43, c43man.by_slug);
+      if (!kw2.includes('forms["_cond43"]') || !kw2.includes("cond43For")) fail("kw2.ts: cond43For accessor missing");
+      if (!page.includes("cond43For") || !page.includes('id="household-gas"')) fail("AssetPage.astro: cond43 wiring or household-gas block missing");
+      console.log(`kw2 cond43 install: phrases=${c43Total} langs=${Object.keys(byLang43).length} slugs=${Object.keys(bySlug43).length} publishable=false displayable_today=0`);
+    }
   // Negative guard: staged surfaces data/accessor still banned — Phase 3
   // installed intent phrases into the existing Popular block, it did not
   // open the staged faq/calculator/alerts surfaces.

@@ -12101,5 +12101,15 @@
   {"lang": "ur", "form": "USD/EGP شرح مبادلہ کا جائزہ", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://ur.exchangerates.me/usd/egp"},
   {"lang": "ur", "form": "آج USD/EGP کی شرح کیا ہے؟", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://ur.exchangerates.me/usd/egp"},
   {"lang": "vi", "form": "Đổi tiền USD/EGP", "intent": "converter-calculator", "anchor": "rates-converter", "strength": "weak", "citation": "https://wise.com/vn/currency-converter/usd-to-egp-rate?amount=190"}
- ]
+ ],
+ "cond43": [
+ {
+  "lang": "ar",
+  "form": "ما الفرق بين سعر الشراء وسعر البيع؟",
+  "intent": "buy-sell",
+  "anchor": "rates-converter",
+  "strength": "strong",
+  "citation": "https://eyarak.org/dollar-price-egypt"
+ }
+]
 }

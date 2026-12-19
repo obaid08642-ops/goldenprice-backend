@@ -24626,5 +24626,79 @@
   {"lang": "ur", "form": "نیویارک میں رسد بڑھنے سے کافی اور مالٹے کی قیمتوں پر دباؤ", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://www.nexa.plus/pk/news/15-12-2026/increased-supply-pressures-coffee-and-orange-prices-in-new-york"},
   {"lang": "vi", "form": "Giá cà phê hôm nay", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://denacoffee.com/gia-ca-phe-hom-nay/"},
   {"lang": "vi", "form": "Giá sàn quy ra đồng/kg", "intent": "unit-karat-weight", "anchor": "side", "strength": "strong", "citation": "https://denacoffee.com/gia-ca-phe-hom-nay/"}
- ]
+ ],
+ "cond43": [
+ {
+  "lang": "da",
+  "form": "Kaffepris arabica per enhed i dag",
+  "intent": "arabica-robusta",
+  "anchor": "specs",
+  "strength": "weak",
+  "citation": "https://coffee.xn--gullslv-u1a.com/da/"
+ },
+ {
+  "lang": "en",
+  "form": "Arabica Coffee Price",
+  "intent": "arabica-robusta",
+  "anchor": "specs",
+  "strength": "strong",
+  "citation": "https://www.ifcm.co.uk/market-data/commodities-prices/coffee"
+ },
+ {
+  "lang": "es",
+  "form": "Precio de Café arábica hoy",
+  "intent": "arabica-robusta",
+  "anchor": "specs",
+  "strength": "strong",
+  "citation": "https://price.cloudo3.com/es-es/prices/arabica-coffee"
+ },
+ {
+  "lang": "fa",
+  "form": "قیمت قهوه عربیکا امروز",
+  "intent": "arabica-robusta",
+  "anchor": "specs",
+  "strength": "strong",
+  "citation": "https://alanchand.com/agriculture/coffee-arabica"
+ },
+ {
+  "lang": "ko",
+  "form": "커피 선물 시장",
+  "intent": "futures-derivatives",
+  "anchor": "specs",
+  "strength": "weak",
+  "citation": "https://coffeelibre.kr/article/%EC%95%84%EC%B9%B4%EC%9D%B4%EB%B8%8C/2/14859"
+ },
+ {
+  "lang": "pt",
+  "form": "Preço de Café Arábica hoje",
+  "intent": "arabica-robusta",
+  "anchor": "specs",
+  "strength": "strong",
+  "citation": "https://agroclaro.com.br/precos/cafe?location=INDICADOR+DO+CAF%C3%89+AR%C3%81BICA+CEPEA%2FESALQ&period=all&source=cepea"
+ },
+ {
+  "lang": "pt",
+  "form": "Como é cotado o Café Arábica?",
+  "intent": "arabica-robusta",
+  "anchor": "specs",
+  "strength": "strong",
+  "citation": "https://nowprice.io/pt/materias-primas/coffee-arabica"
+ },
+ {
+  "lang": "pt",
+  "form": "Café Arábica",
+  "intent": "arabica-robusta",
+  "anchor": "specs",
+  "strength": "weak",
+  "citation": "https://nowprice.io/pt/materias-primas/coffee-arabica"
+ },
+ {
+  "lang": "tr",
+  "form": "Amerikan Kahve C Vadeli Canlı Fiyat Grafiği",
+  "intent": "futures-derivatives",
+  "anchor": "specs",
+  "strength": "weak",
+  "citation": "https://tr.investvio.com/instruments/uscoffeec-cfd"
+ }
+]
 }
