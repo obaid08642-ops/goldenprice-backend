@@ -65,7 +65,7 @@ const rootLangs = (["en", "ar", "es", "fr", "de", "pt", "ru", "tr", "id", "hi", 
   <meta name="b865b8ec38dfb7d76043f18cbe11c772ce4e7660" content="b865b8ec38dfb7d76043f18cbe11c772ce4e7660" />
   {/* 0123: canonical/hreflang fallback aligned with the og:url fallback above — an empty Astro.site previously emitted a relative canonical (invalid) while og stayed absolute. No change when Astro.site is set, as in both real builds. */}
   <link rel="canonical" href={`${site}en/us/`} /><link rel="alternate" hreflang="en" href={`${site}en/us/`} /><link rel="alternate" hreflang="x-default" href={`${site}en/us/`} />
-  <noscript><meta http-equiv="refresh" content="0;url=/en/us/" /></noscript>
+  <noscript><meta http-equiv="refresh" content="0; url=/en/us/" /></noscript>
   <script is:inline define:vars={{ map }}>
     (async function () {
       var go = function (p) { location.replace(p); };

@@ -768,5 +768,11 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
   {!noAds && <Fragment set:html={hilltopTrialHtml("inPagePush", lang)} />}
   {!noAds && <Fragment set:html={hilltopTrialHtml("vast", lang)} />}
   {!noAds && <Fragment set:html={monetagHtml("inPagePush")} />}
+  {{/* W3C 2026-12-19: Cloudflare Web Analytics auto-install injected its
+      beacon AFTER </html> (validator: stray start tag script, fatal).
+      Emit the same beacon manually inside body instead; after this
+      publishes, auto_install must be switched off in Cloudflare so the
+      beacon is not duplicated. */}}
+  <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "202a541a38f54673a7601c6da2c68777"}'></script>
 </body>
 </html>

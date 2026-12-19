@@ -174,7 +174,7 @@ export const adSlotHtml = (
 ): string => {
   const net = pickNetwork(name, lang, pageKey);
   if (net === "adsense")
-    return `<div class="adslot" data-ad-network="adsense" data-ad-slot-name="${name}" role="complementary" aria-label="${adLabel(lang)}"><span class="adlabel">${adLabel(lang)}</span><ins class="adsbygoogle" style="display:block" data-ad-client="${ADSENSE_CLIENT}" data-ad-slot="${AD_SLOTS[name]}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});(function(d){var loadAt=0,seen=null;var iv=setInterval(function(){var f=d.querySelector("iframe");if(f&&!f.title)f.title=d.getAttribute("aria-label")||"Advertisement";if(f&&f!==seen){seen=f;f.addEventListener("load",function(){loadAt=Date.now()})}if(f&&loadAt&&Date.now()-loadAt>=700&&f.offsetWidth>=120&&f.offsetHeight>=40){d.removeAttribute("data-ad-empty");d.setAttribute("data-ad-filled","1");clearInterval(iv)}},250);setTimeout(function(){if(d.getAttribute("data-ad-filled")!=="1")d.setAttribute("data-ad-empty","1")},12000);setTimeout(function(){clearInterval(iv)},60000)})(document.currentScript.parentElement);</script></div>`;
+    return `<div class="adslot" data-ad-network="adsense" data-ad-slot-name="${name}" role="complementary" aria-label="${adLabel(lang)} (${name})"><span class="adlabel">${adLabel(lang)}</span><ins class="adsbygoogle" style="display:block" data-ad-client="${ADSENSE_CLIENT}" data-ad-slot="${AD_SLOTS[name]}" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});(function(d){var loadAt=0,seen=null;var iv=setInterval(function(){var f=d.querySelector("iframe");if(f&&!f.title)f.title=d.getAttribute("aria-label")||"Advertisement";if(f&&f!==seen){seen=f;f.addEventListener("load",function(){loadAt=Date.now()})}if(f&&loadAt&&Date.now()-loadAt>=700&&f.offsetWidth>=120&&f.offsetHeight>=40){d.removeAttribute("data-ad-empty");d.setAttribute("data-ad-filled","1");clearInterval(iv)}},250);setTimeout(function(){if(d.getAttribute("data-ad-filled")!=="1")d.setAttribute("data-ad-empty","1")},12000);setTimeout(function(){clearInterval(iv)},60000)})(document.currentScript.parentElement);</script></div>`;
   if (net === "adsterra") return adsterraSlotHtml(name, lang);
   if (net === "adcash") return adcashSlotHtml(name, lang);
   // clickadu railL: zone id alone is not a loader; until its banner
@@ -351,7 +351,7 @@ export const adsterraSlotHtml = (name: AdSlotName, lang?: string | null): string
     const pbc = ADCASH_ENABLED
       ? ` data-adcash-sizes="300x250:${ADCASH_ZONES["300x250"].zoneId}"`
       : "";
-    return `<div class="adslot" data-ad-network="adsterra" data-ad-slot-name="${name}" data-ad-native="${ADSTERRA_TAG_HOST}/21/${ADSTERRA_NATIVE.key}" data-ad-sizes="${pb}"${pbc}${mobileAttr(name)} style="${style}" role="complementary" aria-label="${adLabel(lang)}">${label}<div id="${ADSTERRA_NATIVE.containerId}"></div></div>`;
+    return `<div class="adslot" data-ad-network="adsterra" data-ad-slot-name="${name}" data-ad-native="${ADSTERRA_TAG_HOST}/21/${ADSTERRA_NATIVE.key}" data-ad-sizes="${pb}"${pbc}${mobileAttr(name)} style="${style}" role="complementary" aria-label="${adLabel(lang)} (${name})">${label}<div id="${ADSTERRA_NATIVE.containerId}"></div></div>`;
   }
   const sizes = plan.sizes
     .map((sz) => `${sz}:${ADSTERRA_BANNERS[sz].key}`)
@@ -366,7 +366,7 @@ export const adsterraSlotHtml = (name: AdSlotName, lang?: string | null): string
   const alt = cash
     ? ` data-adcash-sizes="${cash.sizes.map((sz) => `${sz}:${ADCASH_ZONES[sz].zoneId}`).join(",")}"`
     : "";
-  return `<div class="adslot" data-ad-network="adsterra" data-ad-slot-name="${name}" data-ad-sizes="${sizes}"${alt}${mobileAttr(name)}${pick} style="${style}" role="complementary" aria-label="${adLabel(lang)}">${label}</div>`;
+  return `<div class="adslot" data-ad-network="adsterra" data-ad-slot-name="${name}" data-ad-sizes="${sizes}"${alt}${mobileAttr(name)}${pick} style="${style}" role="complementary" aria-label="${adLabel(lang)} (${name})">${label}</div>`;
 };
 
 /** One tiny loader for every Adsterra/Adcash slot on the page. AdSlot.astro
@@ -568,7 +568,7 @@ export const adcashSlotHtml = (name: AdSlotName, lang?: string | null): string =
   const alt = ADSTERRA_ENABLED && aplan.sizes !== "native"
     ? ` data-ad-sizes="${aplan.sizes.map((sz) => `${sz}:${ADSTERRA_BANNERS[sz].key}`).join(",")}"`
     : "";
-  return `<div class="adslot" data-ad-network="adcash" data-ad-slot-name="${name}" data-adcash-sizes="${sizes}"${alt}${mobileAttr(name)} style="${style}" role="complementary" aria-label="${adLabel(lang)}"><span class="adlabel">${adLabel(lang)}</span></div>`;
+  return `<div class="adslot" data-ad-network="adcash" data-ad-slot-name="${name}" data-adcash-sizes="${sizes}"${alt}${mobileAttr(name)} style="${style}" role="complementary" aria-label="${adLabel(lang)} (${name})"><span class="adlabel">${adLabel(lang)}</span></div>`;
 };
 
 // ---------------------------------------------------------------------------
