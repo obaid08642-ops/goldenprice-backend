@@ -873,6 +873,27 @@ const homeTile = (c: Ctx, x: Asset, rest: boolean) => {
     page in the sitemap, and the home sections themselves are the all-assets
     listing (each section carries id="cat-<kind>" so the header nav can anchor
     to it). Prices are the same locally converted figures the asset pages show. */
+/** Daily-video audience gate (owner rule 2026-12-11): the episode is
+    Arabic, so it shows ONLY when the page language is Arabic OR the
+    selected country is an Arab country. The 22 Arab League member
+    states, explicitly. ER (Eritrea) is deliberately absent: it is an
+    Arab League observer, not a member; an Arabic-language ER page
+    still shows the video via the lang rule. Shared by the SSR markup
+    below and live.ts so first paint and the client gate cannot drift. */
+const VIDEO_ARAB_CC = new Set(["EG", "SA", "AE", "KW", "QA", "BH", "OM", "JO", "IQ", "SY", "LB", "PS", "YE", "LY", "DZ", "MA", "TN", "SD", "MR", "SO", "DJ", "KM"]);
+export const videoEligibleFor = (lang: string, cc: string) =>
+  String(lang || "").toLowerCase().split("-")[0] === "ar" ||
+  VIDEO_ARAB_CC.has(String(cc || "").toUpperCase());
+/** Video slot markup: eligible pages ship the .vph placeholder
+    server-side (CLS 2026-12-19) so the first paint already reserves
+    the exact player box + date-chip row live.ts fills in — unhiding
+    a ~640px card (and squeezing the .vidrow weights grid) when the
+    script/API answered was a first-paint shift. Ineligible pages
+    keep the empty hidden slot (no gap, nothing fetched). */
+export const vslotHtml = (lang: string, cc: string) =>
+  videoEligibleFor(lang, cc)
+    ? `<div class="vslot"><div class="vph" aria-hidden="true"></div><p class="vdate" aria-hidden="true"><time>&nbsp;</time></p></div>`
+    : `<div class="vslot" hidden></div>`;
 /** Today's market brief (country home): the gold headline for this country
  * and the five biggest movers by |24h change| — computed from the same
  * overview data as everything else on the page. Server-rendered for the
@@ -899,7 +920,7 @@ export function renderBrief(c: Ctx) {
     // Absolute stamp, never the bare label (lane C #3): "Updated" with no
     // time reads as "now" on baked HTML and after an unchanged poll.
     + (data.updated ? `<div class="k small">${t(lang, "updated", { t: absStamp(data.updated) })}</div>` : "")
-    + `<div class="vslot" hidden></div>`;
+    + vslotHtml(lang, country.code);
 }
 
 export function renderHomeCats(c: Ctx, kinds: readonly string[] = KINDS) {

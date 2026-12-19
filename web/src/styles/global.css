@@ -69,6 +69,20 @@ a{color:inherit;text-decoration:none}
    positioned over the unit switcher and collided with it on narrow cards */
 .hero{position:relative}
 .hacts{display:flex;justify-content:flex-end;gap:8px;margin-bottom:6px}
+/* CLS 2026-12-19: the watch star (unhidden by live.ts on asset pages)
+   and push bell (unhidden only when push is available) used to pop
+   into this row and shove the share button sideways. While hidden
+   they keep their exact 44px box, invisible and out of the tab
+   order / accessibility tree (hidden + visibility:hidden), so
+   unhiding changes no geometry. Specificity beats the global
+   [hidden] rule above; every other hidden element still collapses. */
+#wl-star[hidden],#push-bell[hidden]{display:grid!important;visibility:hidden}
+/* CLS 2026-12-19: watchlist card reserved at parse time for visitors
+   with saved assets (AssetPage inline script): h2 + one tile row +
+   card padding, so live.ts filling the tiles shifts nothing below.
+   Multi-row lists still grow past the reserve — one row is the
+   common case and the floor that removes the usual shift. */
+#watchlist.wl-reserve{min-height:218px}
 .wl-star{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;display:grid;place-items:center;padding:0}
 .wl-star:hover{border-color:var(--acc)}
 .wl-star svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}

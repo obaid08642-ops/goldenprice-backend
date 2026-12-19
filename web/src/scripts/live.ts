@@ -4,7 +4,7 @@ import { ASSETS, perUnit, TROY_OZ_G } from "../data/assets";
 import { COUNTRIES, langsFor } from "../data/countries";
 import { registerDict, t, assetLabel } from "../i18n/ui";
 import { countryName, fmt, pct } from "../lib/format";
-import { absStamp, renderBars, renderCurrencies, renderHero, renderHomeCatRest, renderMarkets, renderMarketsAll, renderRates, renderLocalGram, renderBeforeYouBuy, renderSide, renderStats, renderTicker, renderUsed, renderWatchlist, renderWeights, local, type Ctx, renderBrief } from "../lib/render";
+import { absStamp, renderBars, renderCurrencies, renderHero, renderHomeCatRest, renderMarkets, renderMarketsAll, renderRates, renderLocalGram, renderBeforeYouBuy, renderSide, renderStats, renderTicker, renderUsed, renderWatchlist, renderWeights, local, type Ctx, renderBrief, videoEligibleFor } from "../lib/render";
 import { assetHref } from "../lib/paths-core";
 import { calcMaking, defaultMakingPerGram, karatGramPrice, makingBoundsPerGram } from "../lib/making-calc";
 import { track, trackOnce } from "./analytics";
@@ -445,13 +445,10 @@ if (page) {
   // other country/language: .vslot stays empty + hidden
   // (.vslot[hidden]{display:none} = no empty gap) and NOTHING is
   // fetched — not even /api/video/latest — so no bandwidth is spent.
-  // The 22 Arab League member states, explicitly. ER (Eritrea) is
-  // deliberately absent: it is an Arab League observer, not a member;
-  // an Arabic-language ER page still shows the video via the lang rule.
-  const ARAB_CC = new Set(["EG", "SA", "AE", "KW", "QA", "BH", "OM", "JO", "IQ", "SY", "LB", "PS", "YE", "LY", "DZ", "MA", "TN", "SD", "MR", "SO", "DJ", "KM"]);
-  const videoEligible =
-    String(boot.lang || "").toLowerCase().split("-")[0] === "ar" ||
-    ARAB_CC.has(String(boot.cc || "").toUpperCase());
+  // The member-state list lives in render.ts (videoEligibleFor),
+  // shared with the SSR placeholder so first paint reserves the box
+  // on exactly the pages this gate lets through.
+  const videoEligible = videoEligibleFor(boot.lang, boot.cc);
   // Country/language switching is a full navigation on this site (the
   // Base.astro dropdowns are plain anchors that record `pref` and
   // follow the href; the geo banner does the same), so the gate is
@@ -1412,9 +1409,27 @@ if (page) {
   let histWired = false;
   async function loadHistory() {
     const sec = $("hist"), body = $("hist-body"), more = $("hist-more") as HTMLButtonElement | null;
-    if (!sec || !body || !data) return;
+    // CLS 2026-12-19: the sections ship as visible skeleton reserves
+    // (AssetPage); a definitive no-data verdict collapses them only
+    // while below the viewport — collapsing in/above view would pull
+    // visible content up. Polls until the reader scrolls back above
+    // them, same deferral as the ad/video collapse.
+    const collapseHist = () => {
+      const secs = [sec, $("khist")].filter(Boolean) as HTMLElement[];
+      const tryHide = () => {
+        let pending = false;
+        for (const el of secs) {
+          if (el.hidden) continue;
+          if (el.getBoundingClientRect().top > window.innerHeight) el.hidden = true;
+          else pending = true;
+        }
+        return pending;
+      };
+      if (tryHide()) { const iv = setInterval(() => { if (!tryHide()) clearInterval(iv); }, 1000); }
+    };
+    if (!sec || !body || !data) { collapseHist(); return; }
     const rawRate = hasFxLocal() ? data.rates[country.cur] : 1;
-    if (hasFxLocal() && !(Number.isFinite(rawRate) && rawRate > 0)) return; // 0835: history/karat tables must not print USD closes as local currency at invented parity; section stays hidden/previous
+    if (hasFxLocal() && !(Number.isFinite(rawRate) && rawRate > 0)) { collapseHist(); return; } // 0835: history/karat tables must not print USD closes as local currency at invented parity; section stays hidden/previous
     const rate = rawRate;
     try {
       // 31 days are fetched so the table can show 10 rows and expand to 30
@@ -1422,7 +1437,7 @@ if (page) {
       // Expanding re-uses this one response — no extra request is made.
       const j = await readJson(`${boot.api}/api/chart/${asset.sym}?days=31&points=31`);
       const rows = [...new Map((j.data || []).filter((d: any) => posNum(d.value) && posTime(d.date)).sort((a: any, b: any) => new Date(a.date).getTime() - new Date(b.date).getTime()).map((d: any) => [new Date(d.date).getTime(), d])).values()]; // 0255: one malformed date made Intl throw and hid both history tables; 0535: a non-positive/non-finite close rendered as a real history/karat price and a fabricated day change; 0600: slice(-30).reverse() + previous-row lookup assume ascending order — a descending payload listed oldest first and inverted every day-change sign; 0610: finite-only let null/false/0 pose as 1 Jan 1970 (displayed row + fabricated next-row change) and an impossible day roll over — same posTime as the chart ingestion; 1010: duplicate-date rows survived filter+sort, so the table printed two closes for one day and the later duplicate's day change was computed against its same-day twin (a fabricated move), duplicates also pushed real days out of slice(-30) and repeated in the karat table — dedupe by timestamp at ingestion, last row wins, the same Map semantics chart.ts shape() already applies to the series sink; a duplicate-free payload is unchanged
-      if (rows.length < 2) return;
+      if (rows.length < 2) { collapseHist(); return; }
       const cvv = (v: number) => (hasFxLocal() ? perUnit(asset, v, unit) * rate : v);
       const last = rows.slice(-30).reverse();
       const histDateFmt = new Intl.DateTimeFormat(boot.lang, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }); // 0150: one formatter for both history tables; 0255: d.date is a YYYY-MM-DD calendar day (UTC midnight parsed) — without timeZone:"UTC" every visitor west of UTC saw the previous day (chart axis already pins UTC)
@@ -1450,6 +1465,7 @@ if (page) {
       if (more) {
         // The control only exists when there is more to show.
         more.hidden = last.length <= 10;
+        more.disabled = more.hidden; // SSR ships it disabled (skeleton reserve); live rows make it real
         if (!histWired) {
           histWired = true;
           more.addEventListener("click", () => {
@@ -1460,7 +1476,7 @@ if (page) {
           });
         }
       }
-    } catch { /* history is an enhancement; the page stands without it */ }
+    } catch { collapseHist(); /* history is an enhancement; the page stands without it */ }
   }
   const onRange = document.querySelector("#ranges button.on") as HTMLElement | null;
   if (onRange?.dataset.days) days = +onRange.dataset.days;

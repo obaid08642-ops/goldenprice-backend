@@ -22,7 +22,7 @@ import { CATALOG } from "../../../catalog.js";
 import { assetSource } from "../../../data-sources.js";
 import { iconHtml } from "../lib/icons";
 import { url, assetHref, isPrimary, pageExists, gasTierCountries } from "../lib/paths";
-import { absStamp, allCurrencies, assetName, hasPrice, local, renderBars, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderLocalGram, renderMakingCalc, renderBeforeYouBuy, renderMetalBoard, renderDisclosure, renderAdminNotice, renderSide, renderStats, renderContent, renderTicker, renderHomeCats, renderUsed, renderWeights, sourceDbName, statusChipHtml, unitLabel, type Ctx, renderBrief, fuelTierNote } from "../lib/render";
+import { absStamp, allCurrencies, assetName, hasPrice, local, renderBars, renderCurrencies, renderHero, renderMarkets, renderMarketsAll, renderRates, renderLocalGram, renderMakingCalc, renderBeforeYouBuy, renderMetalBoard, renderDisclosure, renderAdminNotice, renderSide, renderStats, renderContent, renderTicker, renderHomeCats, renderUsed, renderWeights, sourceDbName, statusChipHtml, unitLabel, type Ctx, renderBrief, fuelTierNote, vslotHtml } from "../lib/render";
 
 interface Props { lang: Lang; country: Country; view: "asset" | "home" | "markets" | "rates" | "calc" | "compare"; asset?: Asset | null; tail?: boolean }
 const { lang, country, view, asset = null, tail = false } = Astro.props;
@@ -842,11 +842,24 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
     )}
 
     {isHome && (
+      <>
       <section class="card" id="watchlist" hidden>
         <h2>{t(lang, "wl_title")}</h2>
         <div class="tiles htiles" id="wl-tiles"></div>
         <p class="k" id="wl-empty">{t(lang, "wl_empty")}</p>
       </section>
+      <script is:inline>
+        // CLS 2026-12-19: a returning visitor with saved assets got the
+        // whole watchlist card inserted by the deferred live.ts module,
+        // shifting everything below it. The server cannot know the
+        // localStorage list, so this parse-time script (before the
+        // content below is parsed/painted) unhides the card and
+        // reserves one tile row (.wl-reserve min-height in global.css)
+        // when a list exists; live.ts then fills the tiles into the
+        // reserved box. Empty list: stays hidden, no reserve, no gap.
+        (function () { try { var v = JSON.parse(localStorage.getItem("rp_watch") || "[]"); if (!Array.isArray(v) || !v.length) return; var sec = document.getElementById("watchlist"); if (!sec) return; sec.hidden = false; sec.classList.add("wl-reserve"); var e = document.getElementById("wl-empty"); if (e) e.hidden = true; } catch (err) {} })();
+      </script>
+      </>
     )}
 
     {isHome && <div class="stack" set:html={homeCatsRest} />}
@@ -873,7 +886,7 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
 
     {view === "asset" && a.slug === "gold" ? (
       <div class="vidrow">
-        <div class="vslot" hidden></div>
+        <Fragment set:html={vslotHtml(lang, country.code)} />
         {weightsHtml && <section class="card" id="weights" set:html={weightsHtml} />}
       </div>
     ) : weightsHtml && <section class="card" id="weights" set:html={weightsHtml} />}
@@ -978,12 +991,18 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
 
     {view === "asset" && <AdSlot name="afterData" lang={lang} />}
 
+    {view === "asset" && <noscript><style>#hist,#khist{display:none}</style></noscript>}
+    {/* CLS 2026-12-19: history/karat sections ship visible with
+        &nbsp; skeleton rows (10 / 7 = the exact rows live.ts fills)
+        instead of hidden, so first paint reserves the table box and
+        fill-in shifts nothing. Definitive no-data collapses them
+        only below the viewport (live.ts); no-JS hides them above. */}
     {view === "asset" && !isHome && (
-      <section class="card" id="hist" hidden><h2>{t(lang, "hist_title")}</h2><div class="tbl"><table><thead><tr><th scope="col">{t(lang, "hist_date")}</th><th scope="col" class="n">{t(lang, "hist_close")}</th><th scope="col" class="n">{t(lang, "hist_change")}</th></tr></thead><tbody id="hist-body"></tbody></table></div><button class="btn ghost hist-more" id="hist-more" type="button" hidden aria-expanded="false" aria-controls="hist-body" data-more={t(lang, "cat_more")} data-less={t(lang, "cat_less")}>{t(lang, "cat_more")}</button></section>
+      <section class="card" id="hist"><h2>{t(lang, "hist_title")}</h2><div class="tbl"><table><thead><tr><th scope="col">{t(lang, "hist_date")}</th><th scope="col" class="n">{t(lang, "hist_close")}</th><th scope="col" class="n">{t(lang, "hist_change")}</th></tr></thead><tbody id="hist-body">{Array.from({ length: 10 }).map(() => <tr aria-hidden="true"><th scope="row">&nbsp;</th><td class="n">&nbsp;</td><td class="n">&nbsp;</td></tr>)}</tbody></table></div><button class="btn ghost hist-more" id="hist-more" type="button" disabled aria-expanded="false" aria-controls="hist-body" data-more={t(lang, "cat_more")} data-less={t(lang, "cat_less")}>{t(lang, "cat_more")}</button></section>
     )}
 
     {view === "asset" && a.slug === "gold" && (
-      <section class="card" id="khist" hidden><h2>{t(lang, "hist_title")} · {t(lang, "karat")}</h2><div class="tbl"><table><thead><tr><th scope="col">{t(lang, "hist_date")}</th><th scope="col" class="n">24K</th><th scope="col" class="n">22K</th><th scope="col" class="n">21K</th><th scope="col" class="n">18K</th></tr></thead><tbody id="khist-body"></tbody></table></div></section>
+      <section class="card" id="khist"><h2>{t(lang, "hist_title")} · {t(lang, "karat")}</h2><div class="tbl"><table><thead><tr><th scope="col">{t(lang, "hist_date")}</th><th scope="col" class="n">24K</th><th scope="col" class="n">22K</th><th scope="col" class="n">21K</th><th scope="col" class="n">18K</th></tr></thead><tbody id="khist-body">{Array.from({ length: 7 }).map(() => <tr aria-hidden="true"><th scope="row">&nbsp;</th><td class="n">&nbsp;</td><td class="n">&nbsp;</td><td class="n">&nbsp;</td><td class="n">&nbsp;</td></tr>)}</tbody></table></div></section>
     )}
 
     {view === "asset" && (
