@@ -141,6 +141,12 @@ try {
 // No public source maps (20,000-file cap + source exposure); the
 // valid-source-maps diagnostic failure is accepted deliberately.
 if (!readCode("astro.config.mjs").includes("sourcemap: false")) fail("astro.config.mjs must keep sourcemap: false explicit");
+// PageSpeed 2026-12-19: render-blocking CSS + preconnect budget (>4 audit).
+if (!readCode("astro.config.mjs").includes('inlineStylesheets: "always"')) fail("astro.config.mjs must inline stylesheets (render-blocking audit)");
+for (const f of ["src/layouts/Base.astro", "src/pages/index.astro"]) {
+  const n = (readCode(f).match(/rel="preconnect"/g) || []).length;
+  if (n > 2) fail(`${f} has ${n} preconnects (budget 2; ad networks add their own)`);
+}
 // Every table header cell carries scope (col/row) — td-has-header audit.
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`]);
 for (const f of walk("src").filter((f) => /\.(astro|ts)$/.test(f)))

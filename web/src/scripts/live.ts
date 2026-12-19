@@ -1492,4 +1492,7 @@ if (page) {
 }
 
 // Store-app push registration (no-op in browsers).
-try { const { initPush } = await import("./push"); initPush(boot.api, boot.lang, boot.cc); } catch {}
+// PageSpeed 2026-12-19 (long tasks/unused JS): push registration is
+// idle work, never boot work — defer past first paint and interaction.
+const __rpPush = () => { import("./push").then(({ initPush }) => initPush(boot.api, boot.lang, boot.cc)).catch(() => {}); };
+if ("requestIdleCallback" in window) requestIdleCallback(__rpPush, { timeout: 10000 }); else setTimeout(__rpPush, 5000);

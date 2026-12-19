@@ -24,6 +24,6 @@ export default defineConfig({
   site: siteUrl.origin,
   output: "static",
   trailingSlash: "always",
-  build: { inlineStylesheets: "auto" },
-  vite: { build: { sourcemap: false, target: "es2022", cssTarget: "es2022", modulePreload: { polyfill: false } }, define: { __BUILD_SET__: JSON.stringify(buildSet === "world" ? "world" : "main") }, server: { fs: { allow: [".."] } } }, // the asset catalog lives one level up (../catalog.js)
+  build: { inlineStylesheets: "always" },
+  vite: { build: { sourcemap: false, target: "es2023", cssTarget: "es2022", modulePreload: { polyfill: false } }, define: { __BUILD_SET__: JSON.stringify(buildSet === "world" ? "world" : "main") }, server: { fs: { allow: [".."] } } }, // the asset catalog lives one level up (../catalog.js)
 });

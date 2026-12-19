@@ -67,7 +67,7 @@ need("styles/global.css", [".homeintro:has(>#brief)",".pairintro{grid-template-c
   // dead 336px gutter when all collapse); rail4 spans both columns.
   ".m{max-width:1258px",
   "max-width:1486px",
-  '.withrail:has(>.adrail .adslot:not([data-ad-empty="1"]),>.adrail .adslot[data-ad-filled="1"]){grid-template-columns:minmax(0,860px) 336px',
+  '.withrail:has(>.adrail .adslot){grid-template-columns:minmax(0,860px) 336px',
   '.adrail .adslot[data-ad-slot-name="rail4"]',
   "grid-column:1/-1",
   "@media(max-width:509px)",
@@ -85,7 +85,7 @@ need("styles/global.css", [".homeintro:has(>#brief)",".pairintro{grid-template-c
   // (markets name column crushed) and cells must not break anywhere.
   ".withrail .two{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:start}",
   ".card td,.card th{overflow-wrap:break-word}",".as{min-width:150px}"]);
-if (read("styles/global.css").includes(".withrail:has(>.adrail .adslot){")) { console.error("EMPTY RAIL TRACK reserved when all rail units collapse"); fail++; }
+if (!read("styles/global.css").includes(".withrail:has(>.adrail .adslot){")) { console.error("RAIL TRACK must be reserved by markup presence (CLS 0.157/0.19 when fill state dropped it)"); fail++; }
 // Positions re-audit (2026-12-12): the loader prunes adjacent stacked
 // slots and never assigns the desktop rail below 1024px, so the
 // single-column flow cannot end in a filled ad stack.
