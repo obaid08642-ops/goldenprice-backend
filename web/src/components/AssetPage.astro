@@ -13,7 +13,7 @@ import { goldPremiumFor } from "../data/gold-premium";
 import { adminNoticeFor } from "../data/admin-notices";
 import { disclosureFor } from "../data/disclosures";
 import { keywordsFor } from "../data/keywords";
-import { composePhrases, composeGeneral, questionStemsFor, isDenied, localFormsFor, phase3For } from "../data/kw2";
+import { composePhrases, composeGeneral, questionStemsFor, isDenied, localFormsFor, phase3For, cond43For } from "../data/kw2";
 import { SPECS, VENUE_HOURS } from "../data/specs";
 import { kwOf, t } from "../i18n/ui";
 import { countryName, currencyName, fmt, pct } from "../lib/format";
@@ -482,14 +482,18 @@ for (const f of localFormsFor(lang, country.code, a.slug)) ownSeen.delete(f.toLo
 // deduped against the Phase 3 phrases. Anchor fallbacks keep every href on
 // an element this page actually renders (weights needs its table; the rates
 // converter link is gated by pageExists like every other cross-page link).
+const householdGas = view === "asset" && a.slug === "natural-gas" ? costsFor(country.code)?.gas ?? null : null;
 const phase3Href = (anchor: string): string => {
   if (anchor === "rates-converter") return pageExists(lang, country, "rates", pricedCoreSlugs) ? url(lang, country.code, "rates") + "#converter" : pagePath + "#hero";
+  if (anchor === "calculators-zakat") return pageExists(lang, country, "calculators", pricedCoreSlugs) ? `/${lang}/${country.code.toLowerCase()}/calculators/#zakat` : pagePath + "#hero";
+  if (anchor === "calculators-scrap") return pageExists(lang, country, "calculators", pricedCoreSlugs) ? `/${lang}/${country.code.toLowerCase()}/calculators/#scrap` : pagePath + "#hero";
+  if (anchor === "household-gas" && !householdGas) return pagePath + "#hero";
   if (anchor === "weights" && !weightsHtml) return pagePath + "#hero";
   if (anchor === "side" && isIdx) return pagePath + "#hero";
   return pagePath + "#" + anchor;
 };
 const phase3: { text: string; href: string }[] = view === "asset"
-  ? phase3For(lang, a.slug).slice(0, 12).map((p) => ({ text: p.text, href: phase3Href(p.anchor) }))
+  ? [...phase3For(lang, a.slug), ...cond43For(lang, a.slug)].slice(0, 12).map((p) => ({ text: p.text, href: phase3Href(p.anchor) }))
   : [];
 for (const p of phase3) ownSeen.add(p.text.toLowerCase().replace(/\s+/g, " ").trim());
 const popularFill: string[] = view === "asset" ? [...new Map(composePhrases(lang, country, a, { limit: Math.max(0, 12 - phase3.length), exclude: ownSeen }).map((s) => s.trim()).filter(Boolean).map((s) => [s.toLowerCase(), s] as const)).values()] : [];
@@ -881,6 +885,7 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
     {view === "asset" && (a.sym === "GOLD" || a.sym === "SILVER") && (
       <>
         <div class="stack" id="bars" set:html={renderBars(c)} />
+        {(lang === "ar" || lang === "en") && <section class="card"><p class="k small">{lang === "ar" ? "سعر الشراء من التاجر في الجدول = قيمة المعدن بسعر اليوم + علاوة سبيكة موثقة للدولة؛ وسعر البيع للتاجر = قيمة المعدن ناقص خصم إعادة شراء موثق إن وُجد، وإلا قيمة المعدن نفسها موسومة كذلك. هذه أرقام مرجعية من بحث موثق بتاريخه، لا عرض تاجر مسمّى ولا سعر ملزم؛ أكّد السعر النهائي مع التاجر لحظة الشراء/البيع." : "In the table, the buy-from-dealer price is the metal value at today's price plus a documented bar premium for the country; the sell-to-dealer price is the metal value minus a documented buyback discount where one exists, otherwise the metal value itself, labelled as such. These are reference figures from dated research, not a named dealer's quote or a binding price; confirm the final price with the dealer when you transact."}</p></section>}
         {a.sym === "GOLD" && <div class="stack" id="used" set:html={renderUsed(c)} />}
         {a.sym === "GOLD" && <div class="stack" id="localgram-wrap" set:html={renderLocalGram(c)} />}
         {a.sym === "GOLD" && <Fragment set:html={renderMakingCalc(c)} />}
@@ -943,7 +948,15 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
         {spec.size && <tr><th scope="row">{t(lang, "spec_size")}</th><td class="n">{spec.size[0]} {unitLabel(lang, spec.size[1])}</td></tr>}
         {spec.extraSizes?.map((xs) => <tr><th scope="row">{t(lang, "spec_size")} · {xs[0]}</th><td class="n">{xs[1]} {unitLabel(lang, xs[2])}</td></tr>)}
         {specHours && <tr><th scope="row">{t(lang, "spec_hours")}</th><td>{specHours}</td></tr>}
-      </tbody></table></div></section>
+      </tbody></table></div>
+      {(lang === "ar" || lang === "en") && a.slug === "coffee" && <p class="k small">{lang === "ar" ? "السعر المعروض هنا هو سعر عقود الأرابيكا الآجلة المرجعي العالمي، وليس سعر الروبوستا ولا سعر بن التجزئة أو الفنجان. الروبوستا صنف مختلف بسعر مرجعي منفصل لا يعرضه هذا السعر." : "The price shown here is the global Arabica futures benchmark. It is not the Robusta price, and not a retail or café-cup price. Robusta is a different variety with its own separate benchmark, which this price does not show."}</p>}
+      {(lang === "ar" || lang === "en") && ["brent-oil", "natural-gas", "wheat", "corn", "coffee"].includes(a.slug) && <p class="k small">{lang === "ar" ? "السعر المعروض هو سعر العقد الآجلي المرجعي، وليس سعرًا فوريًا ولا سعر CFD ولا سعر تنفيذ عند وسيط. شهر الاستحقاق المحدد غير معروض هنا، وسعر التنفيذ الفعلي عند وسيطك قد يختلف بالفارق والرسوم." : "The price shown is the futures benchmark. It is not a spot price, not a CFD price, and not an execution price at a broker. The specific expiry month is not shown here, and your broker's execution price may differ by spread and fees."}</p>}
+      </section>
+    )}
+
+    {view === "asset" && householdGas && (
+      <section class="card" id="household-gas"><h2>{t(lang, "gas_h")}</h2>
+        <p>{t(lang, "cs_gas_a", { country: cn, gas: `${fmt(lang, householdGas.kwh, 4)} ${householdGas.cur}`, period: householdGas.period, src: householdGas.src })}</p></section>
     )}
 
     {view === "asset" && isIdx && idxUsd != null && (
