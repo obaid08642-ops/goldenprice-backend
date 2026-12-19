@@ -132,6 +132,27 @@ app.get("/", (req, res) => res.json({
   v1: { plans: "https://api.radarprice.org/v1/plans", auth: "x-api-key header" },
   health: "https://api.radarprice.org/api/health",
 }));
+// CSP violation collector (Phase 3 security): browsers POST report-only
+// violations here so enforcement can be decided from evidence, not guesses.
+// Aggregate counts only (directive + blocked host); no URLs, IPs or bodies
+// stored. Bounded body, always 204 so reporting never breaks a page.
+const cspCounts = new Map();
+app.post("/csp-report", express.raw({ type: "*/*", limit: "32kb" }), (req, res) => {
+  try {
+    const parsed = JSON.parse(Buffer.isBuffer(req.body) ? req.body.toString("utf8") : "{}");
+    const reports = Array.isArray(parsed) ? parsed : [parsed];
+    for (const r of reports.slice(0, 20)) {
+      const body = r["csp-report"] || r.body || r;
+      const directive = String(body["effective-directive"] || body.effectiveDirective || body["violated-directive"] || "unknown").slice(0, 40);
+      let host = "inline/other";
+      try { host = new URL(body["blocked-uri"] || body.blockedURL || "").host || host; } catch {}
+      const key = directive + " " + host;
+      if (cspCounts.size < 500 || cspCounts.has(key)) cspCounts.set(key, (cspCounts.get(key) || 0) + 1);
+    }
+  } catch {}
+  res.status(204).end();
+});
+app.get("/api/csp-report-stats", (req, res) => res.json({ ok: true, counts: Object.fromEntries([...cspCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 100)) }));
 app.use(express.static(path.join(__dirname, "public")));
 
 // ---------- persisted cache (prices + history) ----------

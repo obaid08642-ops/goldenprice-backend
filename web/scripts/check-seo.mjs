@@ -99,6 +99,8 @@ for (const h of ["X-Content-Type-Options", "Cache-Control"]) if (!headers.includ
 // floors (mobile Accessibility 96 was exactly these).
 if (!/Strict-Transport-Security: max-age=(63072000|[7-9]\d{7}|\d{9,})/.test(headers))
   fail("_headers HSTS max-age below the two-year floor");
+if (!headers.includes("report-uri https://api.radarprice.org/csp-report") || !headers.includes('Reporting-Endpoints: csp-endpoint="https://api.radarprice.org/csp-report"'))
+  problems.push("_headers: CSP report-only must collect violations at api /csp-report (report-uri + Reporting-Endpoints)");
 if (!headers.includes("Content-Security-Policy: object-src 'none'; base-uri 'self'; frame-ancestors 'self'"))
   fail("_headers lost the enforced CSP subset");
 const globalCss = read("src/styles/global.css");
