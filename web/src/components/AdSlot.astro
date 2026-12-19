@@ -50,7 +50,7 @@ const strip = name === "rail2"
 // (PageSpeed 2026-12-16); slot markup carries no script.
 ---
 {net === "adsense" && (
-  <div class="adslot" data-ad-network="adsense" data-ad-slot-name={name} role="complementary" aria-label={adLabel(lang)}>
+  <div class="adslot" data-ad-network="adsense" data-ad-slot-name={name} role="complementary" aria-label={`${adLabel(lang)} (${name})`}>
     <span class="adlabel">{adLabel(lang)}</span>
     <ins class="adsbygoogle" style="display:block" data-ad-client={ADSENSE_CLIENT} data-ad-slot={AD_SLOTS[name]} data-ad-format="auto" data-full-width-responsive="true"></ins>
     <script is:inline>(adsbygoogle = window.adsbygoogle || []).push({});(function(d){var loadAt=0,seen=null;var iv=setInterval(function(){var f=d.querySelector("iframe");if(f&&!f.title)f.title=d.getAttribute("aria-label")||"Advertisement";if(f&&f!==seen){seen=f;f.addEventListener("load",function(){loadAt=Date.now()})}if(f&&loadAt&&Date.now()-loadAt>=700&&f.offsetWidth>=120&&f.offsetHeight>=40){d.removeAttribute("data-ad-empty");d.setAttribute("data-ad-filled","1");clearInterval(iv)}},250);setTimeout(function(){if(d.getAttribute("data-ad-filled")!=="1")d.setAttribute("data-ad-empty","1")},12000);setTimeout(function(){clearInterval(iv)},60000)})(document.currentScript.parentElement);</script>
