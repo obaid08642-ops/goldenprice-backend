@@ -804,7 +804,7 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
 
     {isHome && (
       <div class="homeintro">
-      <section class="card prose"><p>{t(lang, "list_desc", { cur: country.cur })}</p><p><a href={`/${lang}/methodology/`}>{t(lang, "methodology")} →</a></p></section>
+      <section class="card prose"><h2 class="sr-only">{t(lang, "list_title", { country: cn })}</h2><p>{t(lang, "list_desc", { cur: country.cur })}</p><p><a href={`/${lang}/methodology/`}>{t(lang, "methodology")} →</a></p></section>
       {briefHtml && <section class="card" id="brief" set:html={briefHtml} />}
       </div>
     )}
@@ -838,7 +838,7 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
     {isHome && <div class="stack" id="cats" set:html={homeCatsTop} />}
 
     {isHome && homeTools.length > 0 && (
-      <section class="card" id="tools"><div class="ttools">{homeTools.map((x) => <a class="tile ttile" href={x.href}><span class="tic"><Fragment set:html={x.icon} /></span><span class="tlab">{x.label}</span></a>)}</div></section>
+      <section class="card" id="tools"><h2 class="sr-only">{t(lang, "nav_calc")}</h2><div class="ttools">{homeTools.map((x) => <a class="tile ttile" href={x.href}><span class="tic"><Fragment set:html={x.icon} /></span><span class="tlab">{x.label}</span></a>)}</div></section>
     )}
 
     {isHome && (
@@ -864,7 +864,7 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
     )}
 
     {view === "asset" && faq.length > 0 && (
-      <section class="card ans"><p data-live-a1={a1Key !== "a1_local" ? true : undefined}>{a1For(unit, uName)}</p><div class="k small" set:html={statusChipHtml(lang, it0, data)} />{bakedStamp && <div class="k small">{bakedStamp}</div>}</section>
+      <section class="card ans"><h2 class="sr-only">{aName} · {cn}</h2><p data-live-a1={a1Key !== "a1_local" ? true : undefined}>{a1For(unit, uName)}</p><div class="k small" set:html={statusChipHtml(lang, it0, data)} />{bakedStamp && <div class="k small">{bakedStamp}</div>}</section>
     )}
 
     {view === "asset" && a.slug === "gold" && (
@@ -885,7 +885,7 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
     {view === "asset" && (a.sym === "GOLD" || a.sym === "SILVER") && (
       <>
         <div class="stack" id="bars" set:html={renderBars(c)} />
-        {(lang === "ar" || lang === "en") && <section class="card"><p class="k small">{lang === "ar" ? "سعر الشراء من التاجر في الجدول = قيمة المعدن بسعر اليوم + علاوة سبيكة موثقة للدولة؛ وسعر البيع للتاجر = قيمة المعدن ناقص خصم إعادة شراء موثق إن وُجد، وإلا قيمة المعدن نفسها موسومة كذلك. هذه أرقام مرجعية من بحث موثق بتاريخه، لا عرض تاجر مسمّى ولا سعر ملزم؛ أكّد السعر النهائي مع التاجر لحظة الشراء/البيع." : "In the table, the buy-from-dealer price is the metal value at today's price plus a documented bar premium for the country; the sell-to-dealer price is the metal value minus a documented buyback discount where one exists, otherwise the metal value itself, labelled as such. These are reference figures from dated research, not a named dealer's quote or a binding price; confirm the final price with the dealer when you transact."}</p></section>}
+        {(lang === "ar" || lang === "en") && <section class="card"><h2 class="sr-only">{lang === "ar" ? "سعر الشراء من التاجر وسعر البيع له" : "Dealer buy and sell prices"}</h2><p class="k small">{lang === "ar" ? "سعر الشراء من التاجر في الجدول = قيمة المعدن بسعر اليوم + علاوة سبيكة موثقة للدولة؛ وسعر البيع للتاجر = قيمة المعدن ناقص خصم إعادة شراء موثق إن وُجد، وإلا قيمة المعدن نفسها موسومة كذلك. هذه أرقام مرجعية من بحث موثق بتاريخه، لا عرض تاجر مسمّى ولا سعر ملزم؛ أكّد السعر النهائي مع التاجر لحظة الشراء/البيع." : "In the table, the buy-from-dealer price is the metal value at today's price plus a documented bar premium for the country; the sell-to-dealer price is the metal value minus a documented buyback discount where one exists, otherwise the metal value itself, labelled as such. These are reference figures from dated research, not a named dealer's quote or a binding price; confirm the final price with the dealer when you transact."}</p></section>}
         {a.sym === "GOLD" && <div class="stack" id="used" set:html={renderUsed(c)} />}
         {a.sym === "GOLD" && <div class="stack" id="localgram-wrap" set:html={renderLocalGram(c)} />}
         {a.sym === "GOLD" && <Fragment set:html={renderMakingCalc(c)} />}
@@ -1025,7 +1025,7 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
     {view === "rates" && <AdSlot name="listing" lang={lang} />}
 
     {view === "calc" && (
-      <section class="card" id="calc-index"><div class="chipsrow">
+      <section class="card" id="calc-index"><h2 class="sr-only">{t(lang, "nav_calc")}</h2><div class="chipsrow">
         <a class="chip2" href="#gold-calc">{t(lang, "calc_title")}</a>
         <a class="chip2" href="#zakat">{t(lang, "zakat_title")}</a>
         <a class="chip2" href="#roi">{t(lang, "roi_title")}</a>

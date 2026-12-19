@@ -288,8 +288,10 @@ export function renderHero(c: Ctx) {
 /** spot price by weight for the precious metals (the only assets quoted per
     gram/ounce/kilo): pure spot in USD and in the page currency, computed from
     the page snapshot — no retail data involved, so it renders in every
-    country. No section title: the table speaks through its column headers
-    (bar_size / global_price / currency code), so no new dict key is needed. */
+    country. No VISIBLE section title: the table speaks through its column
+    headers (bar_size / global_price / currency code), so no new dict key is
+    needed — but the section still carries an sr-only <h2> (W3C "section
+    lacks heading" warning on the gold pages), reusing coin_weight. */
 export function renderWeights(c: Ctx) {
   const { lang, country, asset, data } = c;
   const keys = asset.units.map((u) => u.key);
@@ -313,7 +315,7 @@ export function renderWeights(c: Ctx) {
     ...(asset.sym === "GOLD" || asset.sym === "SILVER" ? [{ label: `5 ${t(lang, "u_kilo")}`, g: 5000 }] : []),
   ];
   const rowHtml = rowsDef.map(({ label, g }) => `<tr><th scope="row">${label}</th><td class="n">${fmt(lang, perGramUsd * g)}</td><td class="n">${fmt(lang, perGramLocal * g)}</td></tr>`);
-  return `<div class="tbl"><table><thead><tr><th scope="col">${t(lang, "coin_weight")}</th><th scope="col" class="n">${t(lang, "global_price")} · USD</th><th scope="col" class="n">${t(lang, "price")} · ${country.cur}</th></tr></thead><tbody>${rowHtml.join("")}</tbody></table></div>`;
+  return `<h2 class="sr-only">${t(lang, "coin_weight")} · ${assetName(lang, asset)}</h2><div class="tbl"><table><thead><tr><th scope="col">${t(lang, "coin_weight")}</th><th scope="col" class="n">${t(lang, "global_price")} · USD</th><th scope="col" class="n">${t(lang, "price")} · ${country.cur}</th></tr></thead><tbody>${rowHtml.join("")}</tbody></table></div>`;
 }
 
 const gramsOf = (k: string) => parseFloat(k);

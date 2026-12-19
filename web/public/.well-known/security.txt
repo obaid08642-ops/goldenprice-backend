@@ -1,4 +1,6 @@
 Contact: mailto:support@radarprice.org
 Expires: 2027-12-05T00:00:00.000Z
-Canonical: https://radarprice.org/.well-known/security.txt
+# No Canonical line: this file ships unchanged in both the apex and the
+# world build, so a fixed Canonical would name the wrong host on one of
+# them. The field is optional (RFC 9116); omitting it is host-neutral.
 Preferred-Languages: en, ar
