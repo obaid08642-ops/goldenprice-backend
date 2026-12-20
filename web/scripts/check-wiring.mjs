@@ -122,5 +122,33 @@ for (const f of ["public/ai.txt", "public/.well-known/ai.txt"]) {
   if (!ai.includes("x-api-key")) fail(`${f} no longer states the MCP x-api-key requirement`);
 }
 
+// --- 6. root redirect document-latency prefetch (2026-12-20) ---
+// The root shell prefetches the region-predicted destination document via
+// speculation rules while /cdn-cgi/trace decides the country (PageSpeed
+// flagged 70-150ms of root document-request latency). Pin the safety
+// contract so a later edit cannot silently break it:
+//  - PREFETCH only, never prerender (prerender would run destination JS,
+//    ads and analytics before a real navigation);
+//  - the guess is gated on a browser region subtag naming a published
+//    country, and skipped on save-data / 2G (no wasted fetch);
+//  - guess and final redirect share pickLang, and the trace (250ms cap)
+//    stays the authoritative country signal ahead of region and US.
+const rootSrc = read("src/pages/index.astro");
+for (const marker of [
+  'HTMLScriptElement.supports("speculationrules")',
+  'spec.type = "speculationrules"',
+  "prefetch: [{ source: \"list\"",
+  'eagerness: "immediate"',
+  "var guess = region && map.find",
+  "conn.saveData",
+  "pickLang(guess)",
+  'go("/" + pickLang(c)',
+  'fetch("/cdn-cgi/trace"',
+  "ctl.abort(); }, 250)",
+])
+  if (!rootSrc.includes(marker)) fail(`index.astro root prefetch/redirect marker missing: ${marker}`);
+if (/prerender\s*:/.test(rootSrc) || rootSrc.includes('"prerender"'))
+  fail("index.astro must speculation-PREFETCH the root destination, never prerender it (ads/analytics would run pre-navigation)");
+
 console.log(bad ? `check-wiring: ${bad} problem(s)` : `check-wiring: OK (${countries.length} countries, ${langCodes.length} languages, ${kwFiles.length} keyword files, ${usedUi.size} ui keys)`);
 process.exit(bad ? 1 : 0);
