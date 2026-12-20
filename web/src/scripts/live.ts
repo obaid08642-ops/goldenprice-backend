@@ -522,7 +522,7 @@ if (page) {
       document.querySelectorAll<HTMLElement>(".vslot").forEach((slot) => {
         if (videoGone) {
           const r = slot.getBoundingClientRect();
-          if (slot.hidden || r.top > window.innerHeight) { slot.hidden = true; slot.innerHTML = ""; } // below viewport only: collapsing above it would shift visible content
+          if (slot.hidden || r.top > window.innerHeight + 600) { slot.hidden = true; slot.innerHTML = ""; } // below viewport only: collapsing above it would shift visible content
           return;
         }
         if (!slot.querySelector("video") && !slot.querySelector(".vph")) {
@@ -1420,7 +1420,7 @@ if (page) {
         let pending = false;
         for (const el of secs) {
           if (el.hidden) continue;
-          if (el.getBoundingClientRect().top > window.innerHeight) el.hidden = true;
+          if (el.getBoundingClientRect().top > window.innerHeight + 600) el.hidden = true;
           else pending = true;
         }
         return pending;

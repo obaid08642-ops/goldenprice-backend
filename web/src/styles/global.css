@@ -1042,3 +1042,13 @@ td a,th a{padding-inline:6px}
    height is network-chosen; collapse is viewport-gated in the loader). */
 .adslot[style*="--adh"]{height:calc(var(--adh) + 40px)}
 @media(max-width:1023px){.adslot[style*="--adh"]{height:calc(var(--adhm,var(--adh)) + 40px)}}
+
+/* CLS 2026-12-20 (desktop 0.159/0.161 after #673): exact-height reserve
+   alone let a network script grow the slot via inline min-height/iframe
+   height in view. Hard-cap reserved slots and their creatives at the
+   reserve; fit() growth below the fold uses min-height on slots whose
+   pick exceeds the reserve, so the cap is keyed to the SSR reserve and
+   fit() below-fold growth still wins via inline min-height. */
+.adslot[style*="--adh"]{max-height:calc(var(--adh) + 40px)}
+@media(max-width:1023px){.adslot[style*="--adh"]{max-height:calc(var(--adhm,var(--adh)) + 40px)}}
+.adslot iframe,.adslot img,.adslot ins{max-height:100%}
