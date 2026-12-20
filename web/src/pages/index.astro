@@ -82,6 +82,42 @@ const rootLangs = (["en", "ar", "es", "fr", "de", "pt", "ru", "tr", "id", "hi", 
       var navs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"]).map(function (l) { return String(l).toLowerCase(); });
       var region = "";
       for (var i = 0; i < navs.length; i++) { var parts = navs[i].split("-"); if (parts.length > 1 && parts[parts.length - 1].length === 2) { region = parts[parts.length - 1].toUpperCase(); break; } }
+      // Language for a country entry: the first browser language this
+      // country is actually published in (full locale first, then its base
+      // language); if none fits, the country's own first language wins —
+      // the owner's fallback rule. Shared by the prefetch guess below and
+      // the final redirect so the two can never drift apart.
+      var pickLang = function (entry) {
+        for (var j = 0; j < navs.length; j++) {
+          if (entry.langs.indexOf(navs[j]) > -1) return navs[j];
+          var base = navs[j].split("-")[0]; if (entry.langs.indexOf(base) > -1) return base;
+        }
+        return entry.langs[0];
+      };
+      // Document-latency overlap (PageSpeed 2026-12-20: root -> destination
+      // document request flagged 70-150ms on world, mobile LCP 3.0/3.8s):
+      // while the trace below decides the country, speculation-rules
+      // PREFETCH (never prerender — no destination JS, ads or analytics run
+      // before the real navigation) the destination the browser's own
+      // region subtag predicts, using the exact pickLang rule above. The
+      // trace stays authoritative: if it returns a different country the
+      // prefetched document is simply unused and the redirect goes to the
+      // trace country exactly as before. Guess only when a region subtag
+      // names a published country (no region = no guess, no wasted fetch),
+      // and never on save-data / 2G. Inserted dynamically from this existing
+      // inline block: no new inline script (CSP inline surface unchanged),
+      // no extra dist file, and browsers without speculation-rules ignore
+      // it. The JSON goes in as a text node, not a script-text assignment.
+      try {
+        var guess = region && map.find(function (x) { return x.code === region; });
+        var conn = navigator.connection;
+        if (guess && guess.langs.length && !(conn && (conn.saveData || /2g/.test(conn.effectiveType || "")))
+            && window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules")) {
+          var spec = document.createElement("script"); spec.type = "speculationrules";
+          spec.appendChild(document.createTextNode(JSON.stringify({ prefetch: [{ source: "list", urls: ["/" + pickLang(guess) + "/" + guess.code.toLowerCase() + "/"], eagerness: "immediate" }] })));
+          document.head.appendChild(spec);
+        }
+      } catch (e) {}
       // Country: Cloudflare's IP location is the strongest signal, then the
       // browser's region subtag, then US.
       var loc = "";
@@ -98,15 +134,7 @@ const rootLangs = (["en", "ar", "es", "fr", "de", "pt", "ru", "tr", "id", "hi", 
       };
       try { loc = await grabLoc(); } catch (e) {}
       var c = map.find(function (x) { return x.code === loc; }) || map.find(function (x) { return x.code === region; }) || map.find(function (x) { return x.code === "US"; });
-      // Language: the first browser language this country is actually published in
-      // (full locale first, then its base language); if none fits, the country's own
-      // first language wins — the owner's fallback rule.
-      var lang = null;
-      for (var j = 0; j < navs.length && !lang; j++) {
-        if (c.langs.indexOf(navs[j]) > -1) lang = navs[j];
-        else { var base = navs[j].split("-")[0]; if (c.langs.indexOf(base) > -1) lang = base; }
-      }
-      go("/" + (lang || c.langs[0]) + "/" + c.code.toLowerCase() + "/");
+      go("/" + pickLang(c) + "/" + c.code.toLowerCase() + "/");
     })();
   </script>
   {/* Owner 2026-12-18: the root wait must look like the app opening splash,
