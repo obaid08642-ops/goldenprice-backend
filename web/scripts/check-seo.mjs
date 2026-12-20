@@ -111,6 +111,15 @@ if (!headers.includes("Content-Security-Policy: object-src 'none'; base-uri 'sel
 // network in the same change (check-ads holds the conditional half).
 if (headers.includes("infolinks.com"))
   fail("_headers names an Infolinks host while the network is disabled (INFOLINKS_ENABLED=false)");
+// Same rule, same day: Cointraffic (COINTRAFFIC_ENABLED=false, absent
+// from ads.txt) and the HilltopAds floating zones (inPagePush +
+// videoSlider off since 2026-12-14, VAST on its own host) lost their
+// report-only hosts too. check-ads holds the conditional half:
+// re-adding a host requires enabling the network/format with it.
+if (headers.includes("adsgravity.io"))
+  fail("_headers names the Cointraffic host while the network is disabled (COINTRAFFIC_ENABLED=false)");
+if (headers.includes("juvenilechoice.com"))
+  fail("_headers names the HilltopAds floating-zone host while inPagePush/videoSlider are off");
 // RUM 404 + Trusted Types report-only (2026-12-20): the manual CF beacon
 // POSTed /cdn-cgi/rum -> 404 both hosts (console error); it stays out
 // until the endpoint is verified, and its CSP hosts stay out with it.
