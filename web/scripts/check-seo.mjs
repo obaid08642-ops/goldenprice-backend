@@ -39,7 +39,7 @@ for (const [label, needle] of [
 ]) if (!asset.includes(needle)) fail(`AssetPage.astro missing ${label}`);
 
 const robots = readCode("src/pages/robots.txt.ts");
-for (const ua of ["Googlebot","Bingbot","Applebot","YandexBot","Baiduspider","Naverbot","Seznambot","DuckDuckBot","GPTBot","OAI-SearchBot","ChatGPT-User","ClaudeBot","Claude-SearchBot","Claude-User","PerplexityBot","Perplexity-User","Google-Extended","CCBot","Applebot-Extended","Meta-ExternalAgent","Bytespider","Amazonbot","cohere-ai","Diffbot","FacebookBot"])
+for (const ua of ["Googlebot","Bingbot","Applebot","YandexBot","Baiduspider","Naverbot","Seznambot","DuckDuckBot","GPTBot","OAI-SearchBot","ChatGPT-User","ClaudeBot","Claude-SearchBot","Claude-User","PerplexityBot","Perplexity-User","Google-Extended","CCBot","Applebot-Extended","Meta-ExternalAgent","Bytespider","Amazonbot","cohere-ai","Diffbot","FacebookBot","DuckAssistBot","MistralAI-Index","MistralAI-User","MistralAI-Training","YouBot","AI2Bot","GoogleOther","Meta-ExternalFetcher","BingPreview","Bravebot"])
   if (!robots.includes(`"${ua}"`)) fail(`robots.txt.ts crawler list missing ${ua}`);
 if (!robots.includes("Sitemap:")) fail("robots.txt.ts missing Sitemap line");
 // Remeasure 2026-12-18: apex live robots was the pre-audit copy (21 agents,
@@ -100,7 +100,7 @@ for (const h of ["X-Content-Type-Options", "Cache-Control"]) if (!headers.includ
 if (!/Strict-Transport-Security: max-age=(63072000|[7-9]\d{7}|\d{9,})/.test(headers))
   fail("_headers HSTS max-age below the two-year floor");
 if (!headers.includes("report-uri https://api.radarprice.org/csp-report") || !headers.includes('Reporting-Endpoints: csp-endpoint="https://api.radarprice.org/csp-report"'))
-  problems.push("_headers: CSP report-only must collect violations at api /csp-report (report-uri + Reporting-Endpoints)");
+  fail("_headers: CSP report-only must collect violations at api /csp-report (report-uri + Reporting-Endpoints)");
 if (!headers.includes("Content-Security-Policy: object-src 'none'; base-uri 'self'; frame-ancestors 'self'"))
   fail("_headers lost the enforced CSP subset");
 const globalCss = read("src/styles/global.css");
@@ -190,5 +190,28 @@ try {
   if (!Array.isArray(man.shortcuts) || man.shortcuts.length < 3) fail("manifest shortcuts missing");
 } catch { fail("manifest.webmanifest is not valid JSON"); }
 
+// Visibility pass 2026-12-20 guards: each was a live finding.
+// (1) Guarani (gn) home country is Paraguay (PY), not Guinea (GN): the
+// WORLD_HOME_LANGS GN entry built /gn/gn/* and hreflang gn-GN.
+// (2) mainLangFor must override English-main countries whose langs list is
+// diaspora languages (GB ur, US es, CA fr live in llms.txt) and world-home
+// main languages (LT/KZ/HT reported en/ru/fr).
+// (3) llms.txt world copy: the country heading must come AFTER the world
+// language lead, not as an empty heading before it.
+// (4) robots meta must not cap snippets; og:locale always emitted.
+// (5) precious-metal meta description leads with the priced answer sentence.
+const countriesSrc = readCode("src/data/countries.ts");
+if (!countriesSrc.includes('PY: ["gn"]') || countriesSrc.includes('GN: ["gn"]'))
+  fail("countries.ts gn home country must be PY, not GN");
+for (const needle of ['GB: "en"', 'US: "en"', 'CA: "en"', 'AU: "en"', 'NZ: "en"', 'SG: "en"', 'LT: "lt"', 'KZ: "kk"', 'HT: "ht"', "MAIN_LANG_OVERRIDE[c.code]"])
+  if (!countriesSrc.includes(needle)) fail(`countries.ts mainLangFor override missing ${needle}`);
+const llmsSrc = readCode("src/pages/llms.txt.ts");
+if (!(llmsSrc.indexOf("Languages on this host") < llmsSrc.indexOf("Main pages per country")))
+  fail("llms.txt.ts country heading must follow the world-language lead");
+if (!llmsSrc.includes("Citing a price")) fail("llms.txt.ts citation guidance missing");
+if (!base.includes("max-snippet:-1")) fail("Base.astro robots meta must allow full snippets");
+if (!base.includes('rel="alternate" type="text/plain" href="/llms.txt"')) fail("Base.astro llms.txt alternate link missing");
+if (!asset.includes('a.kind === "precious" ? `${a1For(unit, uName)}'))
+  fail("AssetPage.astro precious description must lead with the priced answer");
 console.log(bad ? `check-seo: ${bad} problem(s)` : "check-seo: OK");
 process.exit(bad ? 1 : 0);

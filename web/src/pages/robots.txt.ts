@@ -14,6 +14,10 @@ const CRAWLERS = [
   // tokens that were covered only by "*" — naming them protects citation
   // fetchers (DuckAssistBot, MistralAI-Index/User, YouBot) the same way.
   "DuckAssistBot", "MistralAI-Index", "MistralAI-User", "MistralAI-Training", "YouBot", "AI2Bot",
+  // Visibility pass 2026-12-20: documented fetch/index tokens still covered
+  // only by "*": GoogleOther (Google non-search fetching), Meta's fetcher,
+  // Bing's preview renderer and Brave's crawler.
+  "GoogleOther", "Meta-ExternalFetcher", "BingPreview", "Bravebot",
 ];
 // Non-content machine paths only (audit 2026-12-17, lane 2 §7): JSON API
 // proxies, the embed renderer and the per-language boot payloads. None of
