@@ -10,7 +10,7 @@
 ## 2) الطبقات بصدق
 - **الكوربس الموسع:** 4,700,331 عبارة + 219,519 NOT_APPLICABLE = 4,919,850 خانة، كلها COMPOSED، المثبت داخلها **0**، وغير قابلة للنشر البارز.
 - **الكوربس القديم:** 982,273 صفًا، المثبت بمصدر 12,892 = **1.31%** فقط؛ خلايا فيها مثبتة واحدة على الأقل 3,541/30,555، وطبقات دول 2,033/67,725.
-- **المركّب في الكود:** local-forms ‏3,697 عبارة / 109 تركيبات / 157 slug (اللغات بإعادة العدّ 64). الدمج لا يعني الحي.
+- **المركّب في الكود:** local-forms ‏3,642 عبارة / 109 تركيبات / 157 slug (اللغات بإعادة العدّ 64). الدمج لا يعني الحي.
 - **الأسطح المجهزة:** 3,422 عبارة مثبتة بمصدر (faq ‏1,513، calculator ‏679، alerts ‏565، internal-search ‏487، comparison ‏162، related ‏16) على 64 تركيبة/142 slug/61 لغة — مجهزة فقط، غير مركّبة وغير منشورة.
 - **تقسيم مخاطرة الأسطح:** منخفضة 695 (calculator+related)، مشروطة 1,675 (faq+comparison)، غير بارزة فقط 1,052 (alerts+internal-search). القابل للتركيب اليوم بلا قرار مالك وناطق وقياس dist = **0**.
 - **موجتا دليل 2026-12-16:** 130 + 39 صفًا مثبتًا، بينهما صفر تكرار؛ 19 مركّبة أصلًا، 7 لغة محجوبة، 3 تركيبة غير منشورة، 14 محجوزة بسقف 8، ودلتا آمنة ضمن السقوف **126** مجهزة لا مركّبة.
@@ -68,3 +68,79 @@
 - **بوابة wave11 (2026-12-20):** الصافي +208 (strong ‏30 وweak ‏178؛ مشروط +26 ومحجوب +18 وweak مصنّفة +164)، الكلي 69,187 ← 69,395، داخل الكتالوج 59,860 ← 60,068 في 12,146/30,555 خلية (39.75%). عائد البحث 51/1,099 خلية مبحوثة (4.6%) — سقف دليل عملي للخلايا searched_empty بالطريقة الثالثة؛ الجولة التالية الصغيرة للـ87 not_reached والـ22 snippet فقط. 3 ملفات فقط، +0 dist، publishable=false، العرض اليوم 0، مراجعة ناطق أصلي 0/97.
 
 - **بوابة wave12 الختامية (2026-12-20):** بُحثت 87/87 خلية not_reached في 4 مجموعات متوازية، مُلئت 12 و75 searched_empty؛ الخام 19؛ أعيد فتح 22 snippet سابقة: ترقية 1 strong (berkshire-hathaway/he) و21 تعذّر فتحها بقيت weak وصفر حذف؛ فك تكرار ضد ledger13 استبعد 0. الصافي +19 (strong ‏6 وweak ‏13)، الكلي 69,395 ← 69,414، داخل الكتالوج 60,068 ← 60,087 في 12,156/30,555 خلية (39.78%). المتبقي النهائي: 1,048 searched_empty بسقف دليل عملي بعد ثلاث طرق و21 snippet تعذّر فتحها؛ لا جولات أخرى بلا مصدر جديد الصنف. 3 ملفات فقط، +0 dist، publishable=false، العرض اليوم 0، مراجعة ناطق أصلي 0/97.
+
+- **بوابة wave13 مصدر جديد الصنف (2026-12-20، دلتا دفتر 15):** أُعيد بحث 71 من 1,123 خلية `searched_empty` بمنصات بنوك/بورصات/وسطاء بلد اللغة فقط (ويكيبيديا دليل صياغة لا مصدر عبارة)؛ مُلئت 3 خلايا كانت فارغة بـ3 عبارات strong حرفية من عناوين صفحات Nordnet المفتوحة والمتحقق منها (`lvmh/no`، `reliance-industries/no`، `reliance-industries/fi`) وبقيت 68 فارغة؛ فك تكرار NFKC/casefold ضد ledger14 استبعد 0. الصافي +3 (strong ‏3 وweak ‏0، مشروط +3)، الكلي 69,414 ← 69,417، داخل الكتالوج 60,087 ← 60,090 في 12,159/30,555 خلية (39.79%)، pending=0. المتبقي 1,120 `searched_empty` موثقة بأربع طرق، و`cib-egypt/da` خلية السهم النوردية الوحيدة غير المبحوثة (سقف عبارة واحدة). +0 dist، publishable=false، العرض اليوم 0، مراجعة ناطق أصلي 0/97.
+
+## 12) مراجعة لغوية آلية وحذف العيوب المؤكدة (2026-12-20)
+
+- فُحصت العبارات المثبتة كلها آليًا (خطوط/معاجم/أنماط/اتجاه أزواج/بنية/تكرار) بلا ادعاء ناطق أصلي: 4,398 عبارة قبل (local-forms ‏3,697 + phase3 ‏648 + cond43 ‏43 + cond48 ‏10)، مؤكد 60 ومشتبه 121. حُذفت العبارة المعيبة فقط وبقي التوأم السليم حيث وُجد، وحُذفت استشهادات phase3/cond43 وتصريحات local-forms في records بنفس الـPR.
+- أثناء الإصلاح وُجدت عبارة سوق حرّ إنجليزية واحدة فاتت المراجعة (`en-us/usd-try`: «USD TRY TCMB official bank free market rate») فحُذفت أيضًا؛ مجموع المحذوف 61، والمفحوص بعد 4,337 (local-forms ‏3,642 + phase3 ‏645 + cond43 ‏40 + cond48 ‏10). المشتبه 121 لم يُمسّ بانتظار مراجعة بشرية/ناطق.
+- قرار السوق الموازي كما هو واقع الآن: لا يُبرز أبدًا ولا عبارة منه مثبّتة؛ أنماط denylist بكل لغاته (tr/es/id/pt/fr/zh/hu/ka/ro/fi/hr/sq + en/ar) وأنـماط السعر المستهدف (pt/es/fr/de/ja/ko/zh/ar/tr) في البيانات، وحارس `check-kw2` قسم 15 (5 FAIL + 4 WARN + 17 اختبارًا سلبيًا) يمنع رجوع أي فئة، مع بقاء استثناء الذهب F7f.
+- المحذوفات كلها بالاسم:
+  - **سوق موازٍ/حرّ (43):**
+    - `local-forms/es-es/aud-usd`: «AUD/USD en España tipo oficial frente a banco y mercado paralelo»
+    - `local-forms/es-es/gbp-usd`: «GBP/USD en España tipo oficial frente a banco y mercado paralelo»
+    - `local-forms/es-es/usd-cad`: «USD/CAD en España tipo oficial frente a banco y mercado paralelo»
+    - `local-forms/es-es/usd-chf`: «USD/CHF en España tipo oficial frente a banco y mercado paralelo»
+    - `local-forms/es-es/usd-cny`: «USD/CNY en España tipo oficial frente a banco y mercado paralelo»
+    - `local-forms/es-es/usd-inr`: «USD/INR en España tipo oficial frente a banco y mercado paralelo»
+    - `local-forms/es-es/usd-jpy`: «USD/JPY en España tipo oficial frente a banco y mercado paralelo»
+    - `local-forms/es-es/usd-try`: «USD/TRY en España tipo oficial frente a banco y mercado paralelo»
+    - `local-forms/fi-fi/usd-chf`: «USD/CHF Suomessa virallinen pankki- ja rinnakkaismarkkinakurssi erikseen merkitty»
+    - `local-forms/fr-fr/usd-cad`: «USD/CAD en France taux officiel contre bancaire et marché parallèle étiquetés séparément»
+    - `local-forms/fr-fr/usd-chf`: «USD/CHF en France taux officiel contre bancaire et marché parallèle étiquetés séparément»
+    - `local-forms/fr-fr/usd-cny`: «USD/CNY en France taux officiel contre bancaire et marché parallèle étiquetés séparément»
+    - `local-forms/fr-fr/usd-egp`: «USD/EGP en France taux officiel contre bancaire et marché parallèle étiquetés séparément»
+    - `local-forms/hr-hr/usd-chf`: «USD/CHF u Hrvatskoj službeni bankovni i paralelni tržišni tečaj označeni odvojeno»
+    - `local-forms/hu-hu/usd-jpy`: «USD/JPY Magyarországon hivatalos banki és párhuzamos piaci árfolyam külön jelölve»
+    - `local-forms/hu-hu/usd-try`: «USD/TRY Magyarországon hivatalos banki és párhuzamos piaci árfolyam külön jelölve»
+    - `local-forms/id-id/usd-cad`: «USD/CAD di Indonesia kurs resmi versus bank dan pasar paralel berlabel terpisah»
+    - `local-forms/id-id/usd-chf`: «USD/CHF di Indonesia kurs resmi versus bank dan pasar paralel berlabel terpisah»
+    - `local-forms/id-id/usd-cny`: «USD/CNY di Indonesia kurs resmi versus bank dan pasar paralel berlabel terpisah»
+    - `local-forms/id-id/usd-egp`: «USD/EGP di Indonesia kurs resmi versus bank dan pasar paralel berlabel terpisah»
+    - `local-forms/id-id/usd-try`: «USD/TRY di Indonesia kurs resmi versus bank dan pasar paralel Lira Turki»
+    - `local-forms/ka-ge/usd-cny`: «USD/CNY საქართველოში ოფიციალური საბანკო და პარალელური ბაზრის კურსი ცალკე მონიშნული»
+    - `local-forms/ka-ge/usd-try`: «USD/TRY საქართველოში ოფიციალური საბანკო და პარალელური ბაზრის კურსი ცალკე მონიშნული»
+    - `local-forms/pt-br/usd-cad`: «USD/CAD no Brasil taxa oficial versus bancária e mercado paralelo rotulados separadamente»
+    - `local-forms/pt-br/usd-chf`: «USD/CHF no Brasil taxa oficial versus bancária e mercado paralelo rotulados separadamente»
+    - `local-forms/pt-br/usd-cny`: «USD/CNY no Brasil taxa oficial versus bancária e mercado paralelo rotulados separadamente»
+    - `local-forms/pt-br/usd-egp`: «USD/EGP no Brasil taxa oficial versus bancária e mercado paralelo rotulados separadamente»
+    - `local-forms/pt-br/usd-try`: «USD/TRY em Brasil cotação oficial versus bancária e mercado paralelo Lira turca»
+    - `local-forms/ro-ro/usd-chf`: «USD/CHF în România curs oficial bancar și piață paralelă marcate separat»
+    - `local-forms/sq-al/usd-chf`: «USD/CHF në Shqipëri kursi zyrtar bankar dhe tregu paralel të shënuar veçmas»
+    - `local-forms/tr-tr/aud-usd`: «Türkiye'de AUD/USD resmi banka ve serbest piyasa kuru»
+    - `local-forms/tr-tr/gbp-usd`: «Türkiye'de GBP/USD resmi banka ve serbest piyasa kuru»
+    - `local-forms/tr-tr/usd-cad`: «Türkiye'de USD/CAD resmi banka ve serbest piyasa kuru»
+    - `local-forms/tr-tr/usd-cad`: «Türkiye içinde USD/CAD resmi banka ve serbest piyasa kuru ayrı ayrı etiketli»
+    - `local-forms/tr-tr/usd-chf`: «Türkiye'de USD/CHF resmi banka ve serbest piyasa kuru»
+    - `local-forms/tr-tr/usd-chf`: «Türkiye içinde USD/CHF resmi banka ve serbest piyasa kuru ayrı ayrı etiketli»
+    - `local-forms/tr-tr/usd-cny`: «Türkiye'de USD/CNY resmi banka ve serbest piyasa kuru»
+    - `local-forms/tr-tr/usd-inr`: «Türkiye'de USD/INR resmi banka ve serbest piyasa kuru»
+    - `local-forms/tr-tr/usd-jpy`: «Türkiye'de USD/JPY resmi banka ve serbest piyasa kuru»
+    - `local-forms/tr-tr/usd-try`: «Türkiye'de USD/TRY resmi banka ve serbest piyasa kuru»
+    - `local-forms/tr-tr/usd-try`: «Türkiye içinde USD/TRY resmî banka ve serbest piyasa kuru Türk lirası»
+    - `local-forms/zh-cn/usd-cny`: «中国USD/CNY官方中间价对银行与平行市场价 人民币»
+    - `local-forms/zh-cn/usd-cny`: «中国美元兑人民币汇率 USD/CNY官方与银行及平行市场汇率，分别标注»
+  - **اتجاه زوج معكوس (8):**
+    - `local-forms/ar-eg/usd-try`: «سعر صرف ليرة تركية TRY مقابل الدولار الأمريكي USD/TRY»
+    - `local-forms/en-us/usd-try`: «Turkish Lira to US dollar exchange rate USD/TRY»
+    - `local-forms/es-es/usd-try`: «tipo de cambio de lira turca a dólar estadounidense USD/TRY»
+    - `local-forms/fr-fr/usd-try`: «taux de change livre turque en dollar américain USD/TRY»
+    - `phase3/hi/eur-usd`: «अमेरिकी डॉलर से यूरो की विनिमय दर USD/EUR»
+    - `phase3/hi/eur-usd`: «USD/EUR का चार्ट»
+    - `local-forms/id-id/usd-try`: «kurs Lira Turki ke dolar AS USD/TRY»
+    - `local-forms/pt-br/usd-try`: «cotação de Lira turca para dólar americano USD/TRY»
+  - **سعر مستهدف (3):**
+    - `local-forms/pt-br/bovespa`: «ibovespa preço alvo»
+    - `local-forms/pt-br/bovespa`: «ibovespa preço alvo 2026»
+    - `local-forms/pt-br/bovespa`: «ibovespa preço alvo 2025»
+  - **مكسورة/أثر عنوان SEO (4):**
+    - `cond43/ja/silver`: «■ 銀 買取価格»
+    - `cond43/ko/corn`: «[자료 2] 옥수수 선물 가격 추이»
+    - `phase3/zh/bitcoin`: «今日比特币价格查询_比特币多少钱一个_BTC实时行情换算人民币»
+    - `cond43/zh/silver`: «白银价格今天多少一克_现货白银_925银回收-金价速查»
+  - **تكرار حرفي داخل الخلية (2):**
+    - `local-forms/vi-vn/usd-sar`: «tỷ giá đô la Mỹ sang riyal Ả Rập Xê Út USD/SAR»
+    - `local-forms/vi-us/xrp`: «giá xrp vnd»
+  - **سوق حرّ إنجليزي وُجد أثناء الإصلاح (1):**
+    - `local-forms/en-us/usd-try`: «USD TRY TCMB official bank free market rate»
