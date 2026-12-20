@@ -131,7 +131,7 @@ const jsonld = [
     </section>}
 
     <AdSlot name="feed2" lang={lang} />
-    <section class="card" id="nw-headlines" hidden><h2>{t(lang, "nw_news_h")}</h2><p class="k">{t(lang, "nw_news_sub")}</p>
+    <section class="card" id="nw-headlines" hidden data-api={api} data-source-label={t(lang, "nw_source")}><h2>{t(lang, "nw_news_h")}</h2><p class="k">{t(lang, "nw_news_sub")}</p>
       <ul class="nw" id="nw-list"></ul>
     </section>
 
@@ -144,8 +144,9 @@ const jsonld = [
     </div><aside class="adrail"><AdSlot name="rail" lang={lang} /><AdSlot name="rail2" lang={lang} /></aside></div>
     <AdSlot name="bottom" lang={lang} />
   </main>
-  <script is:inline define:vars={{ api, sourceLabel: t(lang, "nw_source") }}>
-    (() => { const ctl = new AbortController(); setTimeout(() => ctl.abort(), 15000); return fetch(api + "/api/news", { signal: ctl.signal }); })().then((r) => r.json()) /* 0300: hung headlines fetch never settled */.then((j) => {
+  <script is:inline>
+    const sec = document.getElementById("nw-headlines"); const api = sec && sec.dataset.api; const sourceLabel = (sec && sec.dataset.sourceLabel) || "";
+    if (api) (() => { const ctl = new AbortController(); setTimeout(() => ctl.abort(), 15000); return fetch(api + "/api/news", { signal: ctl.signal }); })().then((r) => r.json()) /* 0300: hung headlines fetch never settled */.then((j) => {
       const ul = document.getElementById("nw-list");
       if (!ul) return;
       if (!j || !j.ok || !Array.isArray(j.items) || !j.items.length) return;

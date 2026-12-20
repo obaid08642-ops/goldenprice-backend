@@ -98,5 +98,13 @@ if (!read("styles/global.css").includes(".withrail>.adrail{position:sticky;top:8
 if (/\.adrail\{[^}]*position:fixed/.test(read("styles/global.css"))) { console.error("FIXED RAIL adrail must be sticky in-track, never fixed overlay"); fail++; }
 if (/\.card td[^}]*overflow-wrap:anywhere/.test(read("styles/global.css"))) { console.error("CELL BREAK anywhere crushes Arabic names"); fail++; }
 if (read("styles/global.css").includes("@media(min-width:1280px){.withrail .two{grid-template-columns:1fr 1fr}}")) { console.error("EQUAL HALVES crush paired markets table"); fail++; }
+// PageSpeed 2026-12-20: 48px floors in BOTH axes + exact-height ad
+// reserve cap (Accessibility mobile 96 touch targets; world CLS 0.161).
+need("styles/global.css", [
+  ".seg button,.rg button,.chip,.chip2,.nav a,.mnl a,.sel,.dd-b,.nvt,.sr button{min-width:48px}",
+  ".go,.cta,.as,.row a,.al a,.crumbs a,.hname{min-height:48px;display:inline-flex;align-items:center}",
+  '.adslot[style*="--adh"]{height:calc(var(--adh) + 40px)}',
+]);
+need("lib/ads.ts", ["if(belowView(el))el.style.setProperty(\"--adw\""]);
 if (fail) { console.error(`check-space-layout: ${fail} failure(s)`); process.exit(1); }
 console.log("check-space-layout OK");

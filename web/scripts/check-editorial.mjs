@@ -107,6 +107,15 @@ const checks = [
   ["web/src/layouts/Base.astro",
     ["news/", "developers/", "my-gold/"],
     []],
+  // Boot-payload guard (PageSpeed 2026-12-20): the 215-row country
+  // switcher JSON must not re-ship derivable fields per page — no flag
+  // emoji field (derived from the ISO code in hydrate) and no full name
+  // duplicating the short name ("" marker, restored for search text).
+  // Rides this source-level presence gate; there is no speed-specific
+  // source gate, and the dist gates cannot see a per-page JSON field.
+  ["web/src/layouts/Base.astro",
+    ["o.full === o.name ? \"\" : o.full", "127397 + c.charCodeAt(0)", "r[2] || r[1]"],
+    ["flagOf(o.code)"]],
 ];
 
 let failures = 0;

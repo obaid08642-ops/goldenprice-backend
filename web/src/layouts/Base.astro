@@ -93,8 +93,18 @@ const langOpts = ALL_LANGS.map((l) => ({ code: l.code, native: l.native, href: s
 const curLang = langOpts.find((l) => l.code === lang) ?? ALL_LANGS.find((l) => l.code === lang);
 // PageSpeed 2026-12-19 (DOM size): switcher rows + mobile-nav links ship
 // as JSON and build DOM on first open, not ~900 initial nodes.
+// PageSpeed 2026-12-20 (boot payload): the 215-row country JSON repeated
+// two derivable fields on every page — the flag emoji (a pure function of
+// the ISO code, now derived in hydrate below) and the full country name
+// where it equals the short name (the common case; "" marks the duplicate
+// and hydrate restores it for the search text, so the rendered rows and
+// data-search strings are byte-identical). Measured on a reconstructed
+// en/ar/hi payload: -4.2/-5.8/-7.8 KB raw, -0.95/-1.20/-1.22 KB gzip,
+// -0.62/-0.82/-0.86 KB brotli per page; the added derivation rides the
+// cached bundled script, not the HTML. Rows whose short name differs
+// (override or parenthetical strip) keep their full name for search.
 const ddJson = (v: unknown) => JSON.stringify(v).replace(/</g, "\\u003c");
-const countryJson = ddJson(countryOpts.map((o) => [o.code, o.name, o.full, o.cur, o.curName, o.href, flagOf(o.code)]));
+const countryJson = ddJson(countryOpts.map((o) => [o.code, o.name, o.full === o.name ? "" : o.full, o.cur, o.curName, o.href]));
 const langJson = ddJson(langOpts.map((l) => [l.code, l.native, l.href]));
 const mnavJson = ddJson(KINDS.filter((k) => k !== "crypto").map((k) => [t(lang, "cat_" + k), ASSETS.filter((a) => a.kind === k && priced(a)).map((a) => [assetName(lang, a), navHref(a)])]));
 // Inter Tight + Readex Pro load from the Google Fonts CDN (variable woff2
@@ -133,7 +143,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       dns-prefetch: it is not contacted until that CSS parses, and the
       2-preconnect budget (check-seo) is better spent on the CSS host. */}
   <link rel="preconnect" href="https://api.radarprice.org" crossorigin /><link rel="preconnect" href="https://fonts.googleapis.com" crossorigin /><link rel="dns-prefetch" href="https://fonts.gstatic.com" />
-  <link rel="preload" as="style" href={fontsHref} onload="this.onload=null;this.rel='stylesheet'" />
+  <link rel="preload" as="style" href={fontsHref} data-rp-fonts />
   <noscript><link rel="stylesheet" href={fontsHref} /></noscript>
   {/* No-JS: history/karat skeleton tables never fill, so hide them. In
       <head> because a <style> in body/noscript-in-body is a Nu error. */}
@@ -247,9 +257,14 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       pages), so preconnect (DNS+TCP+TLS) instead of dns-prefetch only.
       crossorigin matches the anonymous CORS fetches (credentials omitted);
       without it the warmed socket would not be reused. */}{!noAds && adsSupported(lang) && <link rel="dns-prefetch" href="https://bauval.org" />}{/* PageSpeed residual 2026-12-17 (reconciled 0120): above-fold ad slots connect to this host at DOMContentLoaded; dns-prefetch only (no preconnect sockets), ad pages only, nap5k (deferred ~20s) excluded. The host is already in the CSP report-only allowlist and ads.ts; if the network rotates its host, update/remove here — a stale dns-prefetch is one wasted DNS lookup. The second ad host is deliberately NOT prefetched from the template: check-ads bans bundled-loader host strings in templates (manual zones only, via lib/ads.ts). */}{/* PageSpeed 2026-12-16: font CSS was render-blocking cross-origin.
-      Load it async (preload + onload swap, display=swap already in the
-      css2 URL); text paints immediately in the fallback stack and swaps
-      when Readex/Inter arrive. noscript keeps the plain stylesheet. */}
+      Load it async (preload + swap to stylesheet from the processed hub
+      script below, display=optional already in the css2 URL); text paints
+      immediately in the fallback stack and swaps when Readex/Inter
+      arrive. CSP 2026-12-20: the swap used to be an inline onload
+      attribute — the ONLY inline event handler in web/src — which forced
+      script-src-attr 'unsafe-inline'; the hub module now does it, so
+      script-src-attr can go to 'none' once #667 lands. noscript keeps
+      the plain stylesheet. Guard: scripts/check-csp-inline.mjs. */}
   <script is:inline>try{var s=localStorage.getItem("theme");if(s==="dark"||s==="light")document.documentElement.setAttribute("data-theme",s)}catch(e){}</script>
   {/* No MobileApplication node: Google's SoftwareApplication rich result
       requires aggregateRating/review, which we do not collect — inventing
@@ -433,6 +448,14 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
     </div>
   </footer>
   <script>
+    // CSP 2026-12-20: apply the preloaded font CSS (see data-rp-fonts in
+    // <head>). This processed module is deferred, so first paint is never
+    // blocked; the preload fetch started at head parse, so by now the CSS
+    // is normally cached and the rel swap applies it with no extra fetch.
+    // If the fetch is still in flight the browser reuses it for the
+    // stylesheet. Failure mode is the fallback font stack only.
+    const rpFonts = document.querySelector<HTMLLinkElement>("link[data-rp-fonts]");
+    if (rpFonts) rpFonts.rel = "stylesheet";
     // theme toggle, language/country switch (any page keeps its place), remembered choice
     const root = document.documentElement;
     const themeBtn = document.getElementById("theme-btn");
@@ -613,7 +636,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       const panel = dd.querySelector<HTMLElement>(".dd-p");
       if (!btn || !panel) continue;
       let items: HTMLElement[] = [];
-      const hydrate = () => { const js = panel.querySelector("script[data-dd-json]"); if (!js) return; const rows = JSON.parse(js.textContent || "[]"); const cur = js.getAttribute("data-current"); const kind = js.getAttribute("data-dd-json"); const frag = document.createDocumentFragment(); for (const r of rows) { const a = document.createElement("a"); a.className = "dd-i"; if (kind === "country") { a.href = r[5]; a.dataset.pref = r[5]; a.dataset.search = `${r[1]} ${r[2]} ${r[0]} ${r[3]} ${r[4]}`; if (r[0] === cur) a.setAttribute("aria-current", "true"); const fl = document.createElement("span"); fl.className = "dd-fl"; fl.setAttribute("aria-hidden", "true"); fl.textContent = r[6]; const tx = document.createElement("span"); tx.className = "dd-tx"; tx.textContent = r[1]; const sm = document.createElement("small"); sm.textContent = `${r[4]} · ${r[3]}`; tx.appendChild(sm); a.append(fl, tx); if (r[0] === cur) { const ck = document.createElement("span"); ck.className = "dd-ck"; ck.setAttribute("aria-hidden", "true"); ck.textContent = "✓"; a.appendChild(ck); } } else { a.href = r[2]; a.dataset.pref = r[2]; if (r[0] === cur) a.setAttribute("aria-current", "true"); const tx = document.createElement("span"); tx.className = "dd-tx"; tx.lang = r[0]; tx.dir = "auto"; tx.textContent = r[1]; a.appendChild(tx); if (r[0] === cur) { const ck = document.createElement("span"); ck.className = "dd-ck"; ck.setAttribute("aria-hidden", "true"); ck.textContent = "✓"; a.appendChild(ck); } } frag.appendChild(a); } panel.appendChild(frag); js.remove(); items = [...panel.querySelectorAll<HTMLElement>(".dd-i")]; };
+      const hydrate = () => { const js = panel.querySelector("script[data-dd-json]"); if (!js) return; const rows = JSON.parse(js.textContent || "[]"); const cur = js.getAttribute("data-current"); const kind = js.getAttribute("data-dd-json"); const frag = document.createDocumentFragment(); for (const r of rows) { const a = document.createElement("a"); a.className = "dd-i"; if (kind === "country") { a.href = r[5]; a.dataset.pref = r[5]; a.dataset.search = `${r[1]} ${r[2] || r[1]} ${r[0]} ${r[3]} ${r[4]}`; if (r[0] === cur) a.setAttribute("aria-current", "true"); const fl = document.createElement("span"); fl.className = "dd-fl"; fl.setAttribute("aria-hidden", "true"); fl.textContent = String.fromCodePoint(...[...r[0]].map((c: string) => 127397 + c.charCodeAt(0))); const tx = document.createElement("span"); tx.className = "dd-tx"; tx.textContent = r[1]; const sm = document.createElement("small"); sm.textContent = `${r[4]} · ${r[3]}`; tx.appendChild(sm); a.append(fl, tx); if (r[0] === cur) { const ck = document.createElement("span"); ck.className = "dd-ck"; ck.setAttribute("aria-hidden", "true"); ck.textContent = "✓"; a.appendChild(ck); } } else { a.href = r[2]; a.dataset.pref = r[2]; if (r[0] === cur) a.setAttribute("aria-current", "true"); const tx = document.createElement("span"); tx.className = "dd-tx"; tx.lang = r[0]; tx.dir = "auto"; tx.textContent = r[1]; a.appendChild(tx); if (r[0] === cur) { const ck = document.createElement("span"); ck.className = "dd-ck"; ck.setAttribute("aria-hidden", "true"); ck.textContent = "✓"; a.appendChild(ck); } } frag.appendChild(a); } panel.appendChild(frag); js.remove(); items = [...panel.querySelectorAll<HTMLElement>(".dd-i")]; };
       // Country panel only: a search box that live-filters the rendered
       // rows by their data-search text (short name + full name + country
       // and currency codes, in the page's own language — the filter reads
