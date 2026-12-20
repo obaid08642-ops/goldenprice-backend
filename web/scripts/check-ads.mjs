@@ -362,7 +362,15 @@ if (!/export const ROLLERADS_ENABLED = false;/.test(ads))
 if (!existsSync(new URL("public/3619259.txt", root)) ||
     read("public/3619259.txt").trim() !== "3619259")
   bad("public/3619259.txt RollerAds ownership file missing/changed");
-if (!csp.includes("https://appsha.adsgravity.io"))
+// CSP hosts follow the kill switch (2026-12-20, same contract as
+// Infolinks above): while Cointraffic is disabled its loader host
+// must stay OUT of the report-only policy in every directive
+// (script/img/connect/frame/form-action); enabling the network
+// requires restoring its script host in the same change.
+const cointrafficDisabled = /export const COINTRAFFIC_ENABLED = false;/.test(ads);
+if (cointrafficDisabled && headers.includes("adsgravity.io"))
+  bad("CSP names the Cointraffic host while COINTRAFFIC_ENABLED=false (remove it, or enable the network in the same change)");
+if (!cointrafficDisabled && !csp.includes("https://appsha.adsgravity.io"))
   bad("CSP missing Cointraffic script host");
 const adsTxt = read("public/ads.txt");
 // ads.txt must match the networks actually active (2026-12-19 audit):
@@ -448,7 +456,17 @@ if (hilltop && hilltop.enabled !== "HILLTOP_TRIAL_ENABLED")
   bad("hilltopads kill switch must be HILLTOP_TRIAL_ENABLED");
 if (hilltop && hilltop.slots.trim() !== "")
   bad("hilltopads trial is non-slot; slots must stay empty");
-if (!csp.includes("https://juvenilechoice.com"))
+// Same kill-switch contract for the floating zones (2026-12-20):
+// while inPagePush + videoSlider are both off, their zone host stays
+// OUT of the report-only policy; the VAST host below stays required
+// while vast is on. Re-enabling a floating format (after the owner
+// pop-off confirmation above) requires restoring its host in the
+// same change.
+const hilltopFloatingOff = trialFormats.length === 3 &&
+  trialFormats[0][1] === "false" && trialFormats[1][1] === "false";
+if (hilltopFloatingOff && headers.includes("juvenilechoice.com"))
+  bad("CSP names the HilltopAds floating-zone host while inPagePush/videoSlider are off (remove it, or re-enable a format in the same change)");
+if (!hilltopFloatingOff && !csp.includes("https://juvenilechoice.com"))
   bad("CSP missing HilltopAds zone script host");
 if (!csp.includes("https://troubled-entertainment.com"))
   bad("CSP missing HilltopAds VAST host");
