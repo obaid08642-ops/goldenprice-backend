@@ -572,7 +572,13 @@ if (css.includes('.adslot[data-ad-empty="1"]{display:none}'))
 // pull-up at the viewport edge, desktop 0.159/0.161) and the loader
 // start is idle-deferred so ad scripts stop competing with LCP paint.
 for (const marker of ["r.top>window.innerHeight+600", "q.top>window.innerHeight+600",
-    "sr.top>window.innerHeight+600", "requestIdleCallback(run,{timeout:1200})"])
+    "sr.top>window.innerHeight+600", "requestIdleCallback(run,{timeout:800})",
+    // CLS 2026-12-20 (world desktop 0.160 after #680): body-level
+    // in-flow injection containment + slot inline-geometry scrub +
+    // LCP-gated loader start must not regress.
+    "function contain()", "function guardSlot(el)", "__rpContain",
+    'po.observe({type:"largest-contentful-paint",buffered:true})',
+    "setTimeout(go,2500)", "el.__rpVars"])
   if (!ads.includes(marker)) bad(`loader lost CLS/LCP guard ${marker}`);
 if (/top>window\.innerHeight\)/.test(ads))
   bad("loader collapses at the viewport edge again (CLS grid pull-up)");
