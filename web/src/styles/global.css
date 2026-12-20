@@ -965,7 +965,7 @@ tbody th.n{white-space:nowrap}
    and the share button ~40px, search input ~31px. Hit area only;
    glyphs unchanged. Ticker bar grows to the 44px floor at parse time
    (SSR height, so no CLS); footer is content-visibility reserved. */
-.tk a.tk-i{display:inline-flex;align-items:center;min-height:44px}
+.tk a.tk-i{display:inline-flex;align-items:center;min-height:44px;font-variant-numeric:tabular-nums}
 .chip{display:inline-flex;align-items:center;min-height:44px}
 footer a{min-height:44px;display:inline-flex;align-items:center}
 .dd-si{min-height:44px}
@@ -1054,6 +1054,13 @@ td a,th a{padding-inline:6px}
    reserve; fit() growth below the fold uses min-height on slots whose
    pick exceeds the reserve, so the cap is keyed to the SSR reserve and
    fit() below-fold growth still wins via inline min-height. */
-.adslot[style*="--adh"]{max-height:calc(var(--adh) + 40px)}
-@media(max-width:1023px){.adslot[style*="--adh"]{max-height:calc(var(--adhm,var(--adh)) + 40px)}}
-.adslot iframe,.adslot img,.adslot ins{max-height:100%}
+/* CLS 2026-12-20 (desktop 0.161 after #679, both domains): the cap was
+   normal-weight, so a network script's inline height/min-height could
+   still grow a reserved slot in view (inline styles beat stylesheet
+   rules; only !important stylesheet rules beat inline normal styles).
+   Pin height+max-height !important at the reserve — fit() below-fold
+   growth still works because it raises --adh/--adhm themselves, and the
+   cap follows the vars. Creatives are capped !important too. */
+.adslot[style*="--adh"]{height:calc(var(--adh) + 40px) !important;max-height:calc(var(--adh) + 40px) !important}
+@media(max-width:1023px){.adslot[style*="--adh"]{height:calc(var(--adhm,var(--adh)) + 40px) !important;max-height:calc(var(--adhm,var(--adh)) + 40px) !important}}
+.adslot iframe,.adslot img,.adslot ins{max-height:100% !important}
