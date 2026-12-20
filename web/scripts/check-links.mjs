@@ -139,6 +139,32 @@ for (const file of walk(DIST)) {
   }
 }
 
+// Manifest targets: the same static manifest.webmanifest ships in BOTH
+// builds, and a PWA shortcut/start_url is scoped to the installing host —
+// so unlike page links there is NO cross-host exemption here: every
+// shortcut, start_url and icon must resolve to a file in THIS dist.
+// (2026-12-20: /en/crypto/ and /en/currencies/ shortcuts 301'd from world
+// to apex, leaving the installed app's scope.)
+{
+  const mf = path.join(DIST, "manifest.webmanifest");
+  if (!fs.existsSync(mf)) fail("/manifest.webmanifest", "manifest missing from dist");
+  else {
+    let man = null;
+    try { man = JSON.parse(fs.readFileSync(mf, "utf8")); }
+    catch (e) { fail("/manifest.webmanifest", `unparseable manifest: ${e.message}`); }
+    if (man) {
+      const targets = [man.start_url, ...(man.shortcuts || []).map((s) => s.url),
+        ...(man.icons || []).map((i) => i.src),
+        ...(man.shortcuts || []).flatMap((s) => (s.icons || []).map((i) => i.src))];
+      for (const t of targets) {
+        if (!t || !t.startsWith("/")) { fail("/manifest.webmanifest", `manifest target not root-relative: ${t}`); continue; }
+        checked++;
+        if (!exists(t)) fail("/manifest.webmanifest", `manifest target missing in this build: ${t}`);
+      }
+    }
+  }
+}
+
 if (!pages) { console.log("check-links: no pages found — gate not exercised"); process.exit(1); } // 0320: empty dist passed OK
 console.log(`check-links: ${pages} pages, ${links} hrefs scanned, ${checked} internal targets checked, ${crossHost} cross-host targets skipped (sister build's catalogue), ${broken.size} broken`);
 if (errs.length) { console.log("FAIL\n" + errs.slice(0, 40).join("\n") + (errs.length > 40 ? `\n… and ${errs.length - 40} more` : "")); process.exit(1); }
