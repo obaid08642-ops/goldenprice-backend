@@ -525,6 +525,14 @@ if (css.includes('.adslot:not([data-ad-empty="1"])') &&
   bad("rail track depends on fill state again (CLS 0.157/0.19)");
 if (css.includes('.adslot[data-ad-empty="1"]{display:none}'))
   bad("filled slot can be hidden again (collapse rule lost filled exemption)");
+// CLS 2026-12-20: collapse requires +600px below-fold margin (grid-row
+// pull-up at the viewport edge, desktop 0.159/0.161) and the loader
+// start is idle-deferred so ad scripts stop competing with LCP paint.
+for (const marker of ["r.top>window.innerHeight+600", "q.top>window.innerHeight+600",
+    "sr.top>window.innerHeight+600", "requestIdleCallback(run,{timeout:1200})"])
+  if (!ads.includes(marker)) bad(`loader lost CLS/LCP guard ${marker}`);
+if (/top>window\.innerHeight\)/.test(ads))
+  bad("loader collapses at the viewport edge again (CLS grid pull-up)");
 if (!slot.includes('setAttribute("data-ad-empty","1")'))
   bad("AdSense slot lost no-fill collapse (blank reserve forever)");
 
