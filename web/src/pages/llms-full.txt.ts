@@ -1,5 +1,5 @@
 import "../i18n/load";
-import { ASSETS } from "../data/assets";
+import { ASSETS, CORE } from "../data/assets";
 import { COUNTRIES, mainLangFor } from "../data/countries";
 import { composePhrases } from "../data/kw2";
 import { url, SITE_NAME, pageExists, langHomeCountry } from "../lib/paths";
@@ -29,7 +29,10 @@ export function GET({ site }: { site?: URL }) {
     "",
     "## Assets",
     "",
-    ...ASSETS.map((a) => `- ${a.slug}`),
+    // Link every asset to a citable page (core assets in their US country
+    // context, long-tail assets on the global page) — a bare slug list
+    // gave AI crawlers nothing to fetch or cite per asset.
+    ...ASSETS.map((a) => `- ${a.slug}: ${absLangUrl("en", CORE.some((x) => x.slug === a.slug) ? `/en/us/${a.slug}/` : `/en/p/${a.slug}/`)}`),
     "",
     "## Pages per country (main language)",
     "",

@@ -228,7 +228,7 @@ export const COUNTRIES: Country[] = [
 // output is unchanged (the main host's /ka/* URLs 301 to the world host).
 const WORLD_HOME_LANGS: Record<string, Lang[]> = {
   HT: ["ht"], RU: ["tt"], PH: ["ceb", "ilo", "hil"], RW: ["rw"], MG: ["mg"], SO: ["so"], LA: ["lo"], AL: ["sq"],
-  TM: ["tk"], KG: ["ky"], TJ: ["tg"], MN: ["mn"], GN: ["gn"], KZ: ["kk"],
+  TM: ["tk"], KG: ["ky"], TJ: ["tg"], MN: ["mn"], PY: ["gn"], KZ: ["kk"],
   ET: ["ti", "om"], NG: ["ha", "ig", "yo"], PE: ["qu"], PK: ["sd", "bal"], ID: ["jv", "su", "mad", "min"],
   IN: ["as", "gu", "kn", "mr", "or", "pa", "te"],
   ES: ["ca"], SI: ["sl"], LT: ["lt"], LV: ["lv"], EE: ["et"],
@@ -245,7 +245,22 @@ export const langsFor = (c: Country): Lang[] => Array.from(new Set<Lang>([...c.l
  * 2026-12-19). Exclude the world full-set languages unless the country
  * itself lists one first (GE lists ka), and fall back to English — the
  * language langs: [] denotes. */
+// Countries whose `langs` list is diaspora/minority languages while the
+// main search language is English (GB lists ur/hi/bn/pl, US es/zh/vi/fil,
+// CA fr/zh/ur/hi, AU/NZ/SG likewise): langs[0] pointed llms.txt at
+// /ur/gb/gold/, /es/us/gold/, /fr/ca/gold/ as the "main language" page
+// (measured live 2026-12-20). And countries whose main language is a
+// world-host home language absent from base `langs` (LT/LV/EE/SI/AL/MN/LA
+// have langs: [] and reported "en"; KZ/KG/TJ/TM reported "ru", HT/RW/MG/SO
+// reported "fr"/"ar"): their own language is the citable main page.
+const MAIN_LANG_OVERRIDE: Record<string, Lang> = {
+  GB: "en", US: "en", CA: "en", AU: "en", NZ: "en", SG: "en",
+  LT: "lt", LV: "lv", EE: "et", SI: "sl", AL: "sq", MN: "mn", LA: "lo",
+  KZ: "kk", KG: "ky", TJ: "tg", TM: "tk", HT: "ht", RW: "rw", MG: "mg", SO: "so",
+};
 export const mainLangFor = (c: Country): Lang => {
+  const override = MAIN_LANG_OVERRIDE[c.code];
+  if (override) return override;
   const full = WORLD_FULL_LANGS as readonly string[];
   // A full-set language listed FIRST with others after it is the country's
   // own (GE: [ka, ru]); the overlay only ever appends, so a lone full-set
