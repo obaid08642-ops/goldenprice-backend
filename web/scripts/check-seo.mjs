@@ -101,8 +101,8 @@ if (!/Strict-Transport-Security: max-age=(63072000|[7-9]\d{7}|\d{9,})/.test(head
   fail("_headers HSTS max-age below the two-year floor");
 if (!headers.includes("report-uri https://api.radarprice.org/csp-report") || !headers.includes('Reporting-Endpoints: csp-endpoint="https://api.radarprice.org/csp-report"'))
   fail("_headers: CSP report-only must collect violations at api /csp-report (report-uri + Reporting-Endpoints)");
-if (!headers.includes("Content-Security-Policy: object-src 'none'; base-uri 'self'; frame-ancestors 'self'; script-src-attr 'none'"))
-  fail("_headers lost the enforced CSP subset (incl. script-src-attr 'none' — zero inline handlers, check-csp-inline)");
+if (!headers.includes("Content-Security-Policy: object-src 'none'; base-uri 'self'; frame-ancestors 'self'; script-src-attr 'none'; form-action 'self'; manifest-src 'self'; img-src 'self' data: blob: https:; font-src 'self' https://fonts.gstatic.com data: blob:; media-src 'self' https://api.radarprice.org https: blob:"))
+  fail("_headers lost the enforced CSP subset (script-src-attr 'none' + form-action/manifest/img/font/media — collector-clean directives)");
 // Disabled-network hosts stay out of BOTH CSP headers (2026-12-20):
 // Infolinks is INFOLINKS_ENABLED=false in lib/ads.ts and absent from
 // ads.txt, so its hosts were removed from the report-only policy; a
