@@ -10,6 +10,10 @@ const CRAWLERS = [
   "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User",
   "PerplexityBot", "Perplexity-User", "Google-Extended", "CCBot", "Applebot-Extended", "Meta-ExternalAgent",
   "Bytespider", "Amazonbot", "cohere-ai", "Diffbot", "FacebookBot",
+  // Phase 4 indexing (2026-12-19): documented AI search/user-fetch/training
+  // tokens that were covered only by "*" — naming them protects citation
+  // fetchers (DuckAssistBot, MistralAI-Index/User, YouBot) the same way.
+  "DuckAssistBot", "MistralAI-Index", "MistralAI-User", "MistralAI-Training", "YouBot", "AI2Bot",
 ];
 // Non-content machine paths only (audit 2026-12-17, lane 2 §7): JSON API
 // proxies, the embed renderer and the per-language boot payloads. None of
