@@ -800,17 +800,12 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
   {!noAds && <Fragment set:html={hilltopTrialHtml("inPagePush", lang)} />}
   {!noAds && <Fragment set:html={hilltopTrialHtml("vast", lang)} />}
   {!noAds && <Fragment set:html={monetagHtml("inPagePush")} />}
-  {/* W3C 2026-12-19: Cloudflare Web Analytics auto-install injected its
-      beacon AFTER </html> (validator: stray start tag script, fatal).
-      Emit the same beacon manually inside body instead; after this
-      publishes, auto_install must be switched off in Cloudflare so the
-      beacon is not duplicated. */}
-  <script is:inline>
-    // Perf 2026-12-19: analytics beacon is idle work — inject once,
-    // after load + idle, instead of competing with first paint.
-    (function(){var done=false;function go(){if(done)return;done=true;var sc=document.createElement("script");sc.type="module";sc.src="https://static.cloudflareinsights.com/beacon.min.js";sc.setAttribute("data-cf-beacon",'{"token": "202a541a38f54673a7601c6da2c68777"}');document.body.appendChild(sc)}
-    function arm(){if("requestIdleCallback" in window)requestIdleCallback(go,{timeout:5000});else setTimeout(go,2000)}
-    if(document.readyState==="complete")arm();else addEventListener("load",arm,{once:true});})();
-  </script>
+  {/* RUM 404 fix 2026-12-20: the manual Cloudflare Web Analytics beacon
+      POSTed to /cdn-cgi/rum and got 404 on both hosts (PageSpeed console
+      error, Best Practices 96; verified live POST 404 apex+world). The
+      rum site exists with this token but auto_install is off, so the
+      same-origin endpoint is not provisioned. Beacon removed until the
+      endpoint is verified working; GA4 above remains the analytics.
+      check-seo forbids re-adding cloudflareinsights without that proof. */}
 </body>
 </html>
