@@ -15,8 +15,13 @@
 //     still uninstalled, publishable=false; _phase3 intent phrases are
 //     validated positively: caps, denylist, citations, anchors, counts).
 // 14. Keyword decisions 2026-12-20: nasdaq = Nasdaq Composite only
-//     (_cond48, 10 of 48 conditional), parallel-market never promoted
-//     (denylisted), ru/uk/pl/cs/el stay blocked — with negative tests.
+//     (_cond48, 10 of 48 conditional), parallel/black/free-market never
+//     promoted (15 conditional excluded + 44 installed removed after the
+//     linguistic audit, multilingual denylist), ru/uk/pl/cs/el blocked.
+// 15. Linguistic guard 2026-12-20: every installed phrase (local-forms +
+//     _phaseNN/_condNN) — 5 FAIL rules (multilingual denylist incl.
+//     price-target, reversed pair direction, broken symbols, separator-
+//     unified duplicates, foreign script) + 4 WARN rules, negative tests.
 // 11. Install guards: cap 8/slug/combo, no normalized duplicates, slugs
 //     exist in catalog.js, length bound, SKIP keys empty, counters.
 import fs from "node:fs";
@@ -269,7 +274,7 @@ const deniedHitScoped = (lang, s, slug) => {
     const ledger = man.layers?.evidence_ledger_2026_12_18 ?? {};
     const inside = ledger.catalogue_inside ?? {};
     const insideParts = (inside.ready_at_gates ?? 0) + (inside.conditional ?? 0) + (inside.blocked ?? 0) + (inside.already_in_existing_layers ?? 0) + (inside.weak_classified ?? 0);
-    if (inside.unique_phrases !== 60087 || insideParts !== 60087) fail(`surfaces manifest: catalogue-inside ledger must reconcile to 60087 (got ${inside.unique_phrases}/${insideParts})`);
+    if (inside.unique_phrases !== 60090 || insideParts !== 60090) fail(`surfaces manifest: catalogue-inside ledger must reconcile to 60090 (got ${inside.unique_phrases}/${insideParts})`);
     // Owner decision 2026-12-18: weak is fully classified, never pending.
     if ((inside.pending_classification_excluded ?? 0) !== 0) fail("surfaces manifest: weak must be fully classified (pending inside must stay 0)");
     if ((inside.ready_existing_local_forms ?? 0) + (inside.ready_new_surface_low_risk ?? 0) !== inside.ready_at_gates) fail("surfaces manifest: ready split must equal ready_at_gates");
@@ -415,13 +420,15 @@ const deniedHitScoped = (lang, s, slug) => {
 
     // --- Conditional-43 install guard (2026-12-19, owner-approved) ---
     // Evidenced conditional phrases released by existing-data info blocks.
-    // Russian 44th stays out (ru blocked). Combined phase3+cond43 cap 3
+    // Russian 44th stays out (ru blocked). 43 installed, 3 broken-symbol
+    // phrases removed by the 2026-12-20 linguistic audit, leaving 40.
+    // Combined phase3+cond43 cap 3
     // per asset/language, zero displacement, citations both directions.
     const c43man = man.layers?.cond43_install ?? {};
     if (c43man.publishable !== false) fail("cond43 manifest: publishable must stay false until publish");
     if (c43man.displayable_today !== 0) fail("cond43 manifest: displayable_today must stay 0 until live markers verify");
     if (c43man.snippet_only_installed !== 0) fail("cond43 manifest: snippet-only phrases must not be installed");
-    if (c43man.phrases !== 43) fail(`cond43 manifest: phrases must be 43 (got ${c43man.phrases})`);
+    if (c43man.phrases !== 40) fail(`cond43 manifest: phrases must be 40 after linguistic-audit removals (got ${c43man.phrases})`);
     const c43 = forms["_cond43"];
     if (!c43 || typeof c43 !== "object" || !Object.keys(c43).length) fail("local-forms: _cond43 missing or empty (cond43 guard not exercised)");
     else {
@@ -474,7 +481,7 @@ const deniedHitScoped = (lang, s, slug) => {
       for (const [slug, m] of cited43) for (const [key, e] of m)
         if (!wired43.has(`${slug}|${key}`)) fail(`records/${slug}.json: cond43 citation declared but not wired in _cond43 (${e.lang}): ${e.form}`);
       const eq43 = (label, actual, expected) => { for (const k of new Set([...Object.keys(actual), ...Object.keys(expected ?? {})])) if ((actual[k] ?? 0) !== (expected?.[k] ?? 0)) fail(`cond43 manifest: ${label}[${k}] drift (manifest ${expected?.[k] ?? 0} vs actual ${actual[k] ?? 0})`); };
-      if (c43Total !== 43) fail(`cond43: installed phrases ${c43Total}, expected 43`);
+      if (c43Total !== 40) fail(`cond43: installed phrases ${c43Total}, expected 40 after linguistic-audit removals`);
       eq43("cond43 by_intent", byIntent43, c43man.by_intent);
       eq43("cond43 by_lang", byLang43, c43man.by_lang);
       eq43("cond43 by_slug", bySlug43, c43man.by_slug);
@@ -489,10 +496,15 @@ const deniedHitScoped = (lang, s, slug) => {
   //     installed ("_cond48"); 37 Nasdaq-100 + 1 both stay out (a separate
   //     nasdaq-100 slug is a future proposal, not implemented). The two
   //     pre-existing en-us Nasdaq-100 local forms were removed.
-  // (2) Parallel/black market: never promoted (the page shows no parallel
-  //     price; misleading + Egypt compliance risk outweighs demand). The 15
-  //     parallel-market phrases stay out, no info block targets them, and
-  //     the patterns are denylisted so harvested tops drop at render.
+  // (2) Parallel/black/free market: never promoted (the page shows no
+  //     parallel price; misleading + Egypt compliance risk outweighs
+  //     demand). The 15 conditional phrases stay out, no info block
+  //     targets them, and the patterns are denylisted in every language
+  //     they were found in so harvested tops drop at render. The
+  //     2026-12-20 linguistic audit found 44 such phrases already
+  //     installed as local forms (43 parallel/free family + 1 en
+  //     free-market); all were removed in the same PR that added
+  //     section 15, so "none installed" is now literally true.
   // (3) ru/uk/pl/cs/el stay blocked until native review (0/97); the one
   //     Russian conditional phrase stays out.
   // Negative tests below feed synthetic bad rows through the same predicate
@@ -505,20 +517,20 @@ const deniedHitScoped = (lang, s, slug) => {
     if (dman.snippet_only_installed !== 0) fail("kw-decisions manifest: snippet-only phrases must not be installed");
     if (dman.conditional_candidates !== 48 || dman.nasdaq_composite_installed !== 10 || dman.nasdaq_100_excluded !== 38)
       fail("kw-decisions manifest: candidate split must stay 48 = 10 Composite installed + 38 Nasdaq-100/both excluded");
-    if (dman.parallel_market_excluded !== 15 || dman.parallel_market_installed !== 0)
-      fail("kw-decisions manifest: parallel-market must stay 15 excluded / 0 installed");
+    if (dman.parallel_market_excluded !== 15 || dman.parallel_market_installed !== 0 || dman.parallel_market_removed_installed_2026_12_20 !== 44)
+      fail("kw-decisions manifest: parallel-market must stay 15 excluded / 0 installed / 44 removed by linguistic audit");
     if (dman.ru_conditional_excluded !== 1 || dman.blocked_langs_installed !== 0)
       fail("kw-decisions manifest: the Russian conditional phrase must stay excluded and blocked langs uninstalled");
     const catalogSrcD = fs.readFileSync(path.join(root, "../catalog.js"), "utf8");
     if (!catalogSrcD.includes('index("NASDAQ", "nasdaq", "IXIC", "Nasdaq Composite", "^IXIC")'))
       fail("catalog.js: nasdaq identity is no longer Nasdaq Composite ^IXIC — revisit the 2026-12-20 decision before installing phrases");
-    for (const pat of ["black market", "parallel market"])
+    for (const pat of ["black market", "parallel market", "free market"])
       if (!(deny["*"] ?? []).includes(pat)) fail(`denylist["*"] missing parallel-market pattern: ${pat}`);
     for (const pat of ["السوق السوداء", "سوق سوداء"])
       if (!(deny["ar"] ?? []).includes(pat)) fail(`denylist["ar"] missing parallel-market pattern: ${pat}`);
     const blockedD = new Set(man.blocked_langs_until_native_for_surfaces ?? []);
     const N100 = /nasdaq[-\s]?100|ناسداك\s*100|\bndx\b|\bnq\s*100\b/i;
-    const PARALLEL = /السوق السوداء|سوق سوداء|السوق الموازية|سوق موازية|الموازي|black market|parallel market/i;
+    const PARALLEL = /السوق السوداء|سوق سوداء|السوق الموازية|سوق موازية|الموازي|black market|parallel market|free market|mercado paralelo|mercado negro|marché parallèle|marché noir|pasar paralel|pasar gelap|serbest piyasa|karaborsa|平行市场|黑市|párhuzamos piac|fekete piac|პარალელური ბაზრის|შავი ბაზარი|piață paralelă|piață neagră|rinnakkaismarkkina|musta pörssi|paralelni tržišni|crno tržište|tregu paralel|tregu i zi/i;
     // Returns a violation reason or null. Used for installed rows AND the
     // synthetic negative tests, so the tests exercise the real predicate.
     const kwDecisionViolation = (lang, slug, phrase, intent) => {
@@ -534,6 +546,8 @@ const deniedHitScoped = (lang, s, slug) => {
       ["nasdaq-100 phrase under a benign intent", "ar", "nasdaq", "مؤشر ناسداك 100 اليوم", "price-today"],
       ["parallel-market intent", "ar", "usd-egp", "سعر الدولار في السوق السوداء اليوم", "parallel-market"],
       ["parallel-market phrase under a benign intent", "en", "usd-egp", "dollar black market price today", "price-today"],
+      ["parallel-market phrase in Spanish", "es", "aud-usd", "AUD/USD mercado paralelo", "price-today"],
+      ["free-market phrase in Turkish", "tr", "usd-try", "USD/TRY serbest piyasa kuru", "price-today"],
       ["ru blocked language", "ru", "nasdaq", "Nasdaq Composite", "nasdaq-composite"],
       ["uk blocked language", "uk", "gold", "ціна золота", "price-today"],
     ]) if (!kwDecisionViolation(lang, slug, phrase, intent))
@@ -616,8 +630,181 @@ const deniedHitScoped = (lang, s, slug) => {
       eq48("by_intent", byIntent48, dman.by_intent);
       if (!kw2.includes('forms["_cond48"]') || !kw2.includes("cond48For")) fail("kw2.ts: cond48For accessor missing");
       if (!page.includes("cond48For") || !page.includes('id="nasdaq-identity"')) fail("AssetPage.astro: cond48 wiring or nasdaq-identity block missing");
-      console.log(`kw2 kw-decisions 2026-12-20: cond48 phrases=${c48Total} langs=${Object.keys(byLang48).length} nasdaq100_excluded=38 parallel_excluded=15 ru_excluded=1 negative_tests=6 publishable=false displayable_today=0`);
+      console.log(`kw2 kw-decisions 2026-12-20: cond48 phrases=${c48Total} langs=${Object.keys(byLang48).length} nasdaq100_excluded=38 parallel_excluded=15 ru_excluded=1 negative_tests=8 publishable=false displayable_today=0`);
     }
+  }
+  // --- Linguistic guard (section 15, 2026-12-20) ---
+  // Automated audit of every installed evidenced phrase (local-forms +
+  // _phase3 + _cond43 + _cond48 + any future _phaseNN/_condNN table,
+  // discovered by key prefix so a new install cannot slip past). No
+  // native-speaker claim (native review stays 0/97): script, lexicon and
+  // structure heuristics only. 5 FAIL rules re-prove the 60 confirmed
+  // defects removed in this PR cannot return; 4 WARN rules print the
+  // suspected classes (121 at audit time) without failing, pending
+  // human/native review. Negative tests feed synthetic rows through the
+  // same predicate that validates the installed tables.
+  {
+    const REQUIRED15 = {
+      "*": ["black market", "parallel market", "free market"],
+      ar: ["السوق السوداء", "سوق سوداء", "الموازي", "سعر مستهدف"],
+      es: ["mercado paralelo", "mercado negro", "precio objetivo"],
+      fr: ["marché parallèle", "marché noir", "prix cible"],
+      pt: ["mercado paralelo", "mercado negro", "preço alvo"],
+      id: ["pasar paralel", "pasar gelap"],
+      tr: ["serbest piyasa", "karaborsa", "hedef fiyat"],
+      zh: ["平行市场", "黑市", "目标价"],
+      hu: ["párhuzamos piac", "fekete piac"],
+      ka: ["პარალელური ბაზრის", "შავი ბაზარი"],
+      ro: ["piață paralelă", "piață neagră"],
+      fi: ["rinnakkaismarkkina", "musta pörssi"],
+      hr: ["paralelni tržišni", "crno tržište"],
+      sq: ["tregu paralel", "tregu i zi"],
+      de: ["zielkurs"], ja: ["目標株価"], ko: ["목표주가"],
+    };
+    for (const [lang, pats] of Object.entries(REQUIRED15))
+      for (const pat of pats)
+        if (!(deny[lang] ?? []).includes(pat)) fail(`linguistic guard: denylist[${lang}] missing required pattern: ${pat}`);
+    const PAIRS15 = { "eur-usd": ["EUR", "USD"], "usd-egp": ["USD", "EGP"], "aud-usd": ["AUD", "USD"], "gbp-usd": ["GBP", "USD"], "usd-cad": ["USD", "CAD"], "usd-chf": ["USD", "CHF"], "usd-cny": ["USD", "CNY"], "usd-inr": ["USD", "INR"], "usd-jpy": ["USD", "JPY"], "usd-sar": ["USD", "SAR"], "usd-try": ["USD", "TRY"], "eur-gbp": ["EUR", "GBP"], "eur-jpy": ["EUR", "JPY"], "nzd-usd": ["NZD", "USD"] };
+    const CUR_NAMES15 = {
+      USD: ["dollar", "dólar", "dolar", "الدولار", "دولار", "달러", "ドル", "डॉलर", "ডলার", "ดอลลาร์", "đô la", "dalar", "دلار", "ڈالر"],
+      EUR: ["euro", "اليورو", "يورو", "यूरो", "ইউরো", "ユーロ", "유로", "ยูโร"],
+      GBP: ["pound sterling", "libra esterlina", "livre sterling", "الجنيه الإسترليني", "إسترليني", "sterling"],
+      JPY: ["yen", "iene", "الين الياباني", "ين ياباني", "येन", "ইয়েন", "円", "엔", "เยน", "yên nhật"],
+      EGP: ["egyptian pound", "الجنيه المصري", "جنيه مصري"],
+      SAR: ["saudi riyal", "الريال السعودي", "ريال سعودي", "riyal na saudiyya"],
+      TRY: ["turkish lira", "lira turca", "livre turque", "lira turki", "türk lirası", "الليرة التركية", "ليرة تركية", "لیر ترکیه"],
+      INR: ["rupee", "rupia", "الروبية الهندية", "روبية", "रुपया", "রুপি"],
+      CNY: ["yuan", "renminbi", "اليوان الصيني", "يوان", "یوآن", "人民币", "위안"],
+      CAD: ["canadian dollar", "dólar canadiense", "dólar canadense", "dollar canadien", "الدولار الكندي", "đô la canada", "dolar kanada"],
+      CHF: ["swiss franc", "franco suizo", "franco suíço", "franc suisse", "الفرنك السويسري", "franc thụy"],
+      AUD: ["australian dollar", "dólar australiano", "الدولار الأسترالي"],
+      NZD: ["new zealand dollar", "dólar neozelandés", "الدولار النيوزيلندي"],
+    };
+    const EXPECTED15 = {
+      ar: ["Arabic"], ur: ["Arabic"], fa: ["Arabic"], ps: ["Arabic"], ckb: ["Arabic"], bal: ["Arabic"], sd: ["Arabic"],
+      hi: ["Devanagari"], mr: ["Devanagari"], ne: ["Devanagari"], bn: ["Bengali"], as: ["Bengali"], pa: ["Gurmukhi"],
+      gu: ["Gujarati"], or: ["Odia"], ta: ["Tamil"], te: ["Telugu"], kn: ["Kannada"], ml: ["Malayalam"], si: ["Sinhala"],
+      th: ["Thai"], lo: ["Lao"], km: ["Khmer"], my: ["Myanmar"], am: ["Ethiopic"], ti: ["Ethiopic"], he: ["Hebrew"],
+      hy: ["Armenian"], ka: ["Georgian"], el: ["Greek"], zh: ["Han"], ja: ["Han", "Hiragana", "Katakana"], ko: ["Hangul"],
+      ru: ["Cyrillic"], uk: ["Cyrillic"], bg: ["Cyrillic"], mk: ["Cyrillic"], kk: ["Cyrillic"], ky: ["Cyrillic"],
+      tg: ["Cyrillic"], mn: ["Cyrillic"], tt: ["Cyrillic"], sr: ["Latin", "Cyrillic"],
+    };
+    const DISTINCTIVE15 = { ar: "ٹڈڑےھگچپژڤ", fa: "ٹڈڑےھة", bn: "ৰৱ", uk: "ыэъё", ru: "іїєґ", bg: "ыэёіїєґђћџ", sr: "ыэёіїєґ", mn: "іїєґђћџ", tg: "ыэъёіїєґ", zh: "ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮ" };
+    const scriptOf15 = (ch) => {
+      const o = ch.codePointAt(0);
+      if (o < 0x250 && /\p{L}/u.test(ch)) return "Latin";
+      const ranges = [[0x400, 0x4ff, "Cyrillic"], [0x370, 0x3ff, "Greek"], [0x590, 0x5ff, "Hebrew"], [0x600, 0x6ff, "Arabic"], [0x750, 0x77f, "Arabic"], [0x8a0, 0x8ff, "Arabic"], [0xfb50, 0xfdff, "Arabic"], [0xfe70, 0xfeff, "Arabic"], [0x900, 0x97f, "Devanagari"], [0x980, 0x9ff, "Bengali"], [0xa00, 0xa7f, "Gurmukhi"], [0xa80, 0xaff, "Gujarati"], [0xb00, 0xb7f, "Odia"], [0xb80, 0xbff, "Tamil"], [0xc00, 0xc7f, "Telugu"], [0xc80, 0xcff, "Kannada"], [0xd00, 0xd7f, "Malayalam"], [0xd80, 0xdff, "Sinhala"], [0xe00, 0xe7f, "Thai"], [0xe80, 0xeff, "Lao"], [0x1000, 0x109f, "Myanmar"], [0x10a0, 0x10ff, "Georgian"], [0x1100, 0x11ff, "Hangul"], [0x1200, 0x137f, "Ethiopic"], [0x1780, 0x17ff, "Khmer"], [0x3040, 0x309f, "Hiragana"], [0x30a0, 0x30ff, "Katakana"], [0x4e00, 0x9fff, "Han"], [0x3400, 0x4dbf, "Han"], [0xac00, 0xd7af, "Hangul"], [0x531, 0x58f, "Armenian"], [0x1e00, 0x1eff, "Latin"]];
+      for (const [a, b, s] of ranges) if (a <= o && o <= b) return s;
+      return /\p{L}/u.test(ch) ? "Other" : null;
+    };
+    // Separator-unifying normalization that KEEPS combining marks, so
+    // आज/आजा stay distinct while xrp/vnd == xrp vnd == xrp-vnd.
+    const norm15 = (s) => String(s).toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").replace(/\s+/g, " ").trim();
+    const BROKEN15 = /[■□●◆▶_~^`<>\\]|�|^\[[^\]]{1,12}\]|\{[^}]*\}|%[sd]|https?:\/\/|www\.|<[a-z/]/;
+    // Returns a FAIL rule id or null. cellPhrases = other phrases in the
+    // same (layer, combo/lang, slug) cell, for the duplicate rule.
+    const linguisticViolation = (lang, slug, phrase, cellPhrases = []) => {
+      if (deniedHitScoped(lang, phrase, slug)) return "rule1-denylist";
+      const pair = PAIRS15[slug];
+      if (pair) {
+        const [a, b] = pair, low = phrase.toLowerCase();
+        if (new RegExp(`\\b${b}\\s*[/\\-–]\\s*${a}\\b`, "i").test(phrase) || new RegExp(`\\b${b}\\s+(to|vs\\.?|against)\\s+${a}\\b`, "i").test(phrase)) return "rule2-pair-code";
+        const pos = (code) => { const ps = (CUR_NAMES15[code] ?? []).filter((n) => low.includes(n)).map((n) => low.indexOf(n)); return ps.length ? Math.min(...ps) : null; };
+        const pa = pos(a), pb = pos(b);
+        if (pa !== null && pb !== null && pb < pa) {
+          const between = low.slice(pb, pa);
+          if (["مقابل", "بمقابلہ", " to ", " vs", "against", "contra", "versus", "karşı", " a ", " en ", " para ", " ke ", " zu ", " naar ", " sang ", "إلى", " به ", " zuwa ", "兑", "対", "frente a", "dönüş"].some((m) => between.includes(m))) return "rule2-pair-name";
+        }
+      }
+      if (BROKEN15.test(phrase)) return "rule3-broken";
+      const n = norm15(phrase);
+      if (cellPhrases.some((p) => norm15(p) === n)) return "rule4-duplicate";
+      const exp = EXPECTED15[lang];
+      for (const ch of phrase) {
+        const s = scriptOf15(ch);
+        if (!s || s === "Other") continue;
+        if (exp ? (s !== "Latin" && !exp.includes(s)) : s !== "Latin") return "rule5-script";
+      }
+      if ([...phrase].some((ch) => (DISTINCTIVE15[lang] ?? "").includes(ch))) return "rule5-distinctive";
+      return null;
+    };
+    // Negative tests: reintroducing any removed defect class must FAIL;
+    // the gold forecast exception and mark/currency distinctions must pass.
+    const NEG15 = [
+      ["N1 parallel es", "es", "aud-usd", "AUD/USD mercado paralelo", [], true],
+      ["N1b free tr", "tr", "usd-try", "Türkiye'de USD/TRY serbest piyasa kuru", [], true],
+      ["N1c free en", "en", "usd-try", "USD TRY free market rate", [], true],
+      ["N2 target pt", "pt", "bovespa", "ibovespa preço alvo 2027", [], true],
+      ["N2b target ar", "ar", "bovespa", "سعر مستهدف للمؤشر", [], true],
+      ["N3 pair code hi", "hi", "eur-usd", "USD/EUR का चार्ट", [], true],
+      ["N4 pair name en", "en", "usd-try", "Turkish Lira to US dollar USD/TRY", [], true],
+      ["N5 broken ja", "ja", "silver", "■ 銀 買取価格", [], true],
+      ["N5b bracket ko", "ko", "corn", "[자료 2] 옥수수 선물 가격 추이", [], true],
+      ["N6 underscore zh", "zh", "bitcoin", "价格_多少钱", [], true],
+      ["N7 duplicate vi", "vi", "xrp", "giá xrp vnd", ["giá xrp/vnd"], true],
+      ["N8 script ar", "ar", "gold", "цена золота", [], true],
+      ["N9 gold forecast exception", "en", "gold", "gold price prediction", [], false],
+      ["N9b gold target exception", "pt", "gold", "ouro preço alvo", [], false],
+      ["N10 sound ar", "ar", "gold", "سعر الذهب اليوم بالمصنعية", [], false],
+      ["N11 marks kept hi", "hi", "tron", "ट्रेन आजा", ["ट्रेन आज"], false],
+      ["N12 currency differs en", "en", "cardano", "cardano price usd", ["cardano price aud"], false],
+    ];
+    for (const [label, lang, slug, phrase, cell, mustFail] of NEG15) {
+      const v = linguisticViolation(lang, slug, phrase, cell);
+      if (mustFail && !v) fail(`linguistic guard negative test not rejected (${label}): ${phrase}`);
+      if (!mustFail && v) fail(`linguistic guard negative test wrongly rejected (${label}, ${v}): ${phrase}`);
+    }
+    // Collect every installed row, future tables included.
+    const rows15 = [];
+    for (const [combo, bySlug] of Object.entries(forms)) {
+      if (combo.startsWith("_")) continue;
+      for (const [slug, arr] of Object.entries(bySlug)) if (Array.isArray(arr)) for (const phrase of arr) rows15.push({ layer: "local-forms", cell: combo, lang: combo.split("-")[0], slug, phrase });
+    }
+    for (const key of Object.keys(forms).filter((k) => /^_(phase|cond)/.test(k)))
+      for (const [lang, bySlug] of Object.entries(forms[key] ?? {}))
+        for (const [slug, arr] of Object.entries(bySlug)) if (Array.isArray(arr)) for (const row of arr) if (Array.isArray(row) && typeof row[0] === "string") rows15.push({ layer: key, cell: lang, lang, slug, phrase: row[0] });
+    if (!rows15.length) fail("linguistic guard: no installed phrases examined (guard not exercised)");
+    const cells15 = new Map();
+    for (const r of rows15) {
+      const k = `${r.layer}|${r.cell}|${r.slug}`;
+      if (!cells15.has(k)) cells15.set(k, []);
+      cells15.get(k).push(r);
+    }
+    let fail15 = 0;
+    for (const cellRows of cells15.values())
+      cellRows.forEach((r, i) => {
+        const v = linguisticViolation(r.lang, r.slug, r.phrase, cellRows.slice(0, i).map((x) => x.phrase));
+        if (v) { fail15++; fail(`linguistic guard ${v} ${r.layer} ${r.cell}/${r.slug}: ${r.phrase}`); }
+      });
+    // WARN rules (printed, never failing): suspected classes awaiting
+    // human/native review; an allowlist entry needs a documented source.
+    const warn15 = { latinOnlyNonLatin: 0, nearDuplicate: 0, englishLeak: 0, staleOrTitle: 0 };
+    const EN_LEAK15 = ["today", "price", "prices", "exchange rate", "calculator", "how much", "buy", "sell", "history", "news", "rate", "rates", "market", "near me", "stock", "share price", "gold rate"];
+    const LATIN_OK15 = { tr: "çğışöüâîû", az: "çəğışöü", vi: "àáâãèéêìíòóôõùúýăđơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ", ro: "ăâîșțşţ", pl: "ąćęłńóśźż", cs: "áčďéěíňóřšťúůýž", sk: "áäčďéíĺľňóôŕšťúýž", hr: "čćđšž", sl: "čšž", hu: "áéíóöőúüű", lt: "ąčęėįšųūž", lv: "āčēģīķļņūžš", et: "äöüõšž", fi: "äöå", sv: "äöåé", da: "æøåé", no: "æøåé", de: "äöüßé", fr: "àâçéèêëîïôùûüÿæœ", es: "áéíóúüñ", pt: "áàâãçéêíóôõú", it: "àèéìòù", nl: "ëïéè", ca: "àçèéíïòóúü·", sq: "çë", fil: "ñ", ht: "àèò", ku: "çêîşû", tk: "äňöşüýž", en: "éè" };
+    const FOREIGN_LATIN15 = "ıəșțłżźřůőűþðæøåäöüßñçşğâêîôûàèùăđơưąćęłńśźżčďěňšťžľĺŕäôőűąęėįųūāēģīķļņõàáâãéêíóôõúýÿæœëï";
+    const year15 = new Date().getFullYear();
+    for (const r of rows15) {
+      const exp = EXPECTED15[r.lang];
+      if (exp && ![...r.phrase].some((ch) => exp.includes(scriptOf15(ch))) && (r.phrase.match(/[A-Za-z]{2,}/g) ?? []).length >= 2) warn15.latinOnlyNonLatin++;
+      if (r.lang !== "en" && r.lang !== "fil" && EN_LEAK15.some((w) => new RegExp(`\\b${w.replace(/ /g, "\\s+")}\\b`, "i").test(r.phrase))) warn15.englishLeak++;
+      const stale = [...r.phrase.matchAll(/\b(20\d{2})\b/g)].some((m) => Number(m[1]) < year15);
+      const foreignLatin = LATIN_OK15[r.lang] !== undefined && [...r.phrase.toLowerCase()].some((ch) => FOREIGN_LATIN15.includes(ch) && !LATIN_OK15[r.lang].includes(ch));
+      if (stale || /[:·•|]\s*$/.test(r.phrase) || /[·•|]/.test(r.phrase) || foreignLatin) warn15.staleOrTitle++;
+    }
+    for (const cellRows of cells15.values())
+      for (let i = 0; i < cellRows.length; i++) for (let j = i + 1; j < cellRows.length; j++) {
+        const A = new Set(norm15(cellRows[i].phrase).split(" ").filter(Boolean));
+        const B = new Set(norm15(cellRows[j].phrase).split(" ").filter(Boolean));
+        const inter = [...A].filter((t) => B.has(t)).length;
+        const jac = inter / (A.size + B.size - inter || 1);
+        if (jac < 0.85) continue;
+        const nums = (s) => (s.match(/\d+(?:\.\d+)?/g) ?? []).join(",");
+        const curs = (s) => (s.toUpperCase().match(/\b[A-Z]{3}\b/g) ?? []).sort().join(",");
+        if (nums(cellRows[i].phrase) !== nums(cellRows[j].phrase) || curs(cellRows[i].phrase) !== curs(cellRows[j].phrase)) continue;
+        warn15.nearDuplicate++;
+      }
+    const warnTotal15 = Object.values(warn15).reduce((n, v) => n + v, 0);
+    console.log(`kw2 linguistic guard: examined=${rows15.length} fail=${fail15} warn=${warnTotal15} (latinOnly=${warn15.latinOnlyNonLatin} nearDup=${warn15.nearDuplicate} enLeak=${warn15.englishLeak} staleTitle=${warn15.staleOrTitle}) negative_tests=${NEG15.length}`);
   }
   // Negative guard: staged surfaces data/accessor still banned — Phase 3
   // installed intent phrases into the existing Popular block, it did not

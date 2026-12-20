@@ -76,7 +76,9 @@ export const phase3For = (lang: string, slug: string): Phase3Phrase[] => {
  * whose intents are now answered by existing-data blocks on the page
  * (bars buy/sell table, specs identity, household-gas average, zakat and
  * scrap calculators, rates converter). Keyed like _phase3 in
- * local-forms.json "_cond43"; combined phase3+cond43 cap is 3 per
+ * local-forms.json "_cond43" (43 installed, 40 after the 2026-12-20
+ * linguistic audit removed 3 broken-symbol phrases); combined
+ * phase3+cond43 cap is 3 per
  * asset/language with zero displacement. The Russian 44th phrase stays
  * out (ru blocked until native review). Citations in records/<slug>.json
  * "cond43"; check-kw2 section 13 guards caps, blocked languages,
@@ -93,8 +95,11 @@ export const cond43For = (lang: string, slug: string): Phase3Phrase[] => {
  * only the 10 Composite phrases of the 48 conditional identity candidates
  * are installed ("_cond48"); the 37 Nasdaq-100 + 1 both phrases stay out
  * (higher demand, wrong index — a separate nasdaq-100 slug is a future
- * proposal). (2) Parallel/black-market phrases are never promoted: none
- * installed, patterns denylisted. (3) ru/uk/pl/cs/el stay blocked until
+ * proposal). (2) Parallel/black/free-market phrases are never promoted:
+ * the 15 conditional candidates stay out and the 44 already-installed
+ * local forms found by the 2026-12-20 linguistic audit were removed, so
+ * none are installed; patterns are denylisted in every language they
+ * were found in (check-kw2 section 15). (3) ru/uk/pl/cs/el stay blocked until
  * native review; the one Russian conditional phrase stays out. Citations
  * in records/nasdaq.json "cond48"; check-kw2 section 14 guards all three
  * decisions with negative tests. */
