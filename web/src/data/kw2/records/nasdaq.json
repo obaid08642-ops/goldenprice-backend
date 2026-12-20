@@ -11875,5 +11875,84 @@
   "gap_wired": {},
   "gap_kept": 4,
   "denied_restored": 0
+ },
+ "cond48": [
+  {
+   "lang": "bn",
+   "form": "লাইভ সূচক চার্ট",
+   "intent": "nasdaq-composite",
+   "anchor": "specs",
+   "citation": "https://toolz.trade/bn/nasdaq-composite/"
+  },
+  {
+   "lang": "bn",
+   "form": "আজ Nasdaq Composite",
+   "intent": "nasdaq-composite",
+   "anchor": "specs",
+   "citation": "https://toolz.trade/bn/nasdaq-composite/"
+  },
+  {
+   "lang": "da",
+   "form": "Om Nasdaq Composite",
+   "intent": "nasdaq-composite",
+   "anchor": "specs",
+   "citation": "https://toolz.trade/da/nasdaq-composite/"
+  },
+  {
+   "lang": "en",
+   "form": "Nasdaq Composite Chart",
+   "intent": "nasdaq-composite",
+   "anchor": "nasdaq-identity",
+   "citation": "https://www.indmoney.com/indices/nasdaq-composite-index"
+  },
+  {
+   "lang": "fr",
+   "form": "Prix du NASDAQ",
+   "intent": "nasdaq-composite",
+   "anchor": "specs",
+   "citation": "https://altinla.com/fr/borsa/nasdaq"
+  },
+  {
+   "lang": "fr",
+   "form": "NASDAQ (IXIC) aujourd’hui",
+   "intent": "nasdaq-composite",
+   "anchor": "specs",
+   "citation": "https://altinla.com/fr/borsa/nasdaq"
+  },
+  {
+   "lang": "it",
+   "form": "Quotazione Nasdaq Composite",
+   "intent": "nasdaq-composite",
+   "anchor": "specs",
+   "citation": "https://edubourse.com/it/nasdaq-100-quotazione-etf/"
+  },
+  {
+   "lang": "ko",
+   "form": "나스닥 종합지수",
+   "intent": "nasdaq-composite",
+   "anchor": "specs",
+   "citation": "https://checkout.tradingforaliving.co.kr/markets/us/nasdaq"
+  },
+  {
+   "lang": "pt",
+   "form": "Nasdaq Composite ao vivo",
+   "intent": "nasdaq-composite",
+   "anchor": "specs",
+   "citation": "https://nowprice.io/pt/acoes/nasdaq"
+  },
+  {
+   "lang": "tr",
+   "form": "Nasdaq istatistikleri",
+   "intent": "nasdaq-composite",
+   "anchor": "specs",
+   "citation": "https://www.yorumla.net/piyasalar/endeksler/nasdaq"
+  }
+ ],
+ "kw_decisions_2026_12_20": {
+  "decision": "Nayf 2026-12-20: Muse takes the best decision on the three keyword questions",
+  "nasdaq_identity": "Nasdaq Composite (^IXIC) per catalog.js index(\"NASDAQ\",\"nasdaq\",\"IXIC\",\"Nasdaq Composite\",\"^IXIC\"); installed Composite phrases only (10 of 48 conditional identity candidates); 37 Nasdaq-100 + 1 both excluded (higher demand but mismatched with the displayed price); a separate nasdaq-100 slug is a future proposal, not implemented",
+  "removed_preexisting": "2 en-us Nasdaq-100 local forms removed from local-forms.json (identity mismatch)",
+  "parallel_market": "15 parallel-market phrases (classification-full.csv) excluded, none installed, no info block targeting them; parallel/black-market patterns added to denylist (ar + *) so harvested tops are dropped at render",
+  "ru_blocked": "ru/uk/pl/cs/el stay blocked until native review (0/97); the one Russian conditional phrase stays excluded"
  }
 }

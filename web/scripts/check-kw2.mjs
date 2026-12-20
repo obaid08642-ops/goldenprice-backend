@@ -14,6 +14,9 @@
 // 12. Surfaces manifest closure + Phase 3 install guard (staged 3,422
 //     still uninstalled, publishable=false; _phase3 intent phrases are
 //     validated positively: caps, denylist, citations, anchors, counts).
+// 14. Keyword decisions 2026-12-20: nasdaq = Nasdaq Composite only
+//     (_cond48, 10 of 48 conditional), parallel-market never promoted
+//     (denylisted), ru/uk/pl/cs/el stay blocked — with negative tests.
 // 11. Install guards: cap 8/slug/combo, no normalized duplicates, slugs
 //     exist in catalog.js, length bound, SKIP keys empty, counters.
 import fs from "node:fs";
@@ -479,6 +482,143 @@ const deniedHitScoped = (lang, s, slug) => {
       if (!page.includes("cond43For") || !page.includes('id="household-gas"')) fail("AssetPage.astro: cond43 wiring or household-gas block missing");
       console.log(`kw2 cond43 install: phrases=${c43Total} langs=${Object.keys(byLang43).length} slugs=${Object.keys(bySlug43).length} publishable=false displayable_today=0`);
     }
+  // --- Keyword decisions 2026-12-20 guard (section 14) ---
+  // Nayf: Muse takes the best decision on the three keyword questions.
+  // (1) nasdaq identity = Nasdaq Composite (^IXIC) per catalog.js: only the
+  //     10 Composite phrases of the 48 conditional identity candidates are
+  //     installed ("_cond48"); 37 Nasdaq-100 + 1 both stay out (a separate
+  //     nasdaq-100 slug is a future proposal, not implemented). The two
+  //     pre-existing en-us Nasdaq-100 local forms were removed.
+  // (2) Parallel/black market: never promoted (the page shows no parallel
+  //     price; misleading + Egypt compliance risk outweighs demand). The 15
+  //     parallel-market phrases stay out, no info block targets them, and
+  //     the patterns are denylisted so harvested tops drop at render.
+  // (3) ru/uk/pl/cs/el stay blocked until native review (0/97); the one
+  //     Russian conditional phrase stays out.
+  // Negative tests below feed synthetic bad rows through the same predicate
+  // that validates the installed tables: an installed Nasdaq-100 phrase, an
+  // installed parallel-market phrase, or an installed ru phrase must fail.
+  {
+    const dman = man.layers?.kw_decisions_2026_12_20 ?? {};
+    if (dman.publishable !== false) fail("kw-decisions manifest: publishable must stay false until publish");
+    if (dman.displayable_today !== 0) fail("kw-decisions manifest: displayable_today must stay 0 until live markers verify");
+    if (dman.snippet_only_installed !== 0) fail("kw-decisions manifest: snippet-only phrases must not be installed");
+    if (dman.conditional_candidates !== 48 || dman.nasdaq_composite_installed !== 10 || dman.nasdaq_100_excluded !== 38)
+      fail("kw-decisions manifest: candidate split must stay 48 = 10 Composite installed + 38 Nasdaq-100/both excluded");
+    if (dman.parallel_market_excluded !== 15 || dman.parallel_market_installed !== 0)
+      fail("kw-decisions manifest: parallel-market must stay 15 excluded / 0 installed");
+    if (dman.ru_conditional_excluded !== 1 || dman.blocked_langs_installed !== 0)
+      fail("kw-decisions manifest: the Russian conditional phrase must stay excluded and blocked langs uninstalled");
+    const catalogSrcD = fs.readFileSync(path.join(root, "../catalog.js"), "utf8");
+    if (!catalogSrcD.includes('index("NASDAQ", "nasdaq", "IXIC", "Nasdaq Composite", "^IXIC")'))
+      fail("catalog.js: nasdaq identity is no longer Nasdaq Composite ^IXIC — revisit the 2026-12-20 decision before installing phrases");
+    for (const pat of ["black market", "parallel market"])
+      if (!(deny["*"] ?? []).includes(pat)) fail(`denylist["*"] missing parallel-market pattern: ${pat}`);
+    for (const pat of ["السوق السوداء", "سوق سوداء"])
+      if (!(deny["ar"] ?? []).includes(pat)) fail(`denylist["ar"] missing parallel-market pattern: ${pat}`);
+    const blockedD = new Set(man.blocked_langs_until_native_for_surfaces ?? []);
+    const N100 = /nasdaq[-\s]?100|ناسداك\s*100|\bndx\b|\bnq\s*100\b/i;
+    const PARALLEL = /السوق السوداء|سوق سوداء|السوق الموازية|سوق موازية|الموازي|black market|parallel market/i;
+    // Returns a violation reason or null. Used for installed rows AND the
+    // synthetic negative tests, so the tests exercise the real predicate.
+    const kwDecisionViolation = (lang, slug, phrase, intent) => {
+      if (blockedD.has(lang)) return `blocked language ${lang} installed before native review`;
+      if (intent === "parallel-market" || PARALLEL.test(phrase)) return `parallel-market phrase installed: ${phrase}`;
+      if (slug === "nasdaq" && (intent === "nasdaq-100" || intent === "nasdaq-both" || N100.test(phrase)))
+        return `Nasdaq-100 phrase installed on the Composite page: ${phrase}`;
+      return null;
+    };
+    // Negative tests (synthetic): each must be rejected.
+    for (const [label, lang, slug, phrase, intent] of [
+      ["nasdaq-100 intent", "en", "nasdaq", "Nasdaq-100 price today", "nasdaq-100"],
+      ["nasdaq-100 phrase under a benign intent", "ar", "nasdaq", "مؤشر ناسداك 100 اليوم", "price-today"],
+      ["parallel-market intent", "ar", "usd-egp", "سعر الدولار في السوق السوداء اليوم", "parallel-market"],
+      ["parallel-market phrase under a benign intent", "en", "usd-egp", "dollar black market price today", "price-today"],
+      ["ru blocked language", "ru", "nasdaq", "Nasdaq Composite", "nasdaq-composite"],
+      ["uk blocked language", "uk", "gold", "ціна золота", "price-today"],
+    ]) if (!kwDecisionViolation(lang, slug, phrase, intent))
+      fail(`kw-decisions negative test not rejected (${label}): ${phrase}`);
+    // Scan every installed table with the same predicate.
+    for (const [combo, bySlug] of Object.entries(forms)) {
+      if (combo.startsWith("_")) continue;
+      const lang = combo.split("-")[0];
+      for (const [slug, arr] of Object.entries(bySlug)) for (const phrase of arr) {
+        // Combo local forms predate the blocked-lang install rule (SKIP is
+        // empty); the three decisions still bind their phrases.
+        const v = kwDecisionViolation(lang, slug, phrase, null);
+        if (v && !v.startsWith("blocked language")) fail(`local-forms ${combo}/${slug}: ${v}`);
+      }
+    }
+    for (const table of ["_phase3", "_cond43", "_cond48"])
+      for (const [lang, bySlugT] of Object.entries(forms[table] ?? {}))
+        for (const [slug, rows] of Object.entries(bySlugT)) for (const row of rows) {
+          const v = kwDecisionViolation(lang, slug, row[0], row[1]);
+          if (v) fail(`${table} ${lang}/${slug}: ${v}`);
+        }
+    // Positive validation of _cond48, mirroring cond43.
+    const c48 = forms["_cond48"];
+    if (!c48 || typeof c48 !== "object" || !Object.keys(c48).length) fail("local-forms: _cond48 missing or empty (kw-decisions guard not exercised)");
+    else {
+      const cited48 = new Map();
+      for (const f of fs.readdirSync(recDir).filter((x) => x.endsWith(".json"))) {
+        let rec; try { rec = JSON.parse(read(`src/data/kw2/records/${f}`)); } catch { continue; }
+        for (const e of rec.cond48 ?? []) {
+          if (!e.citation || !/^https?:\/\//.test(e.citation)) fail(`records/${f}: cond48 phrase without citation (${e.lang}): ${e.form}`);
+          const key = `${e.lang}|${normS(e.form ?? "")}`;
+          if (!cited48.has(rec.slug)) cited48.set(rec.slug, new Map());
+          if (cited48.get(rec.slug).has(key)) fail(`records/${f}: duplicate cond48 citation (${e.lang}): ${e.form}`);
+          cited48.get(rec.slug).set(key, e);
+        }
+      }
+      let c48Total = 0; const byLang48 = {}, bySlug48 = {}, byIntent48 = {};
+      const wired48 = new Set();
+      for (const [lang, bySlugC] of Object.entries(c48)) {
+        if (!langCodes.includes(lang)) fail(`_cond48: language ${lang} not registered`);
+        for (const [slug, rows] of Object.entries(bySlugC)) {
+          if (slug !== "nasdaq") fail(`_cond48 ${lang}/${slug}: only nasdaq Composite phrases belong to this decision`);
+          const prior = (forms["_phase3"]?.[lang]?.[slug]?.length ?? 0) + (forms["_cond43"]?.[lang]?.[slug]?.length ?? 0);
+          if (!Array.isArray(rows) || !rows.length || rows.length + prior > 3) { fail(`_cond48 ${lang}/${slug}: ${rows?.length} phrases + ${prior} phase3/cond43 exceeds combined cap 3`); continue; }
+          const seen48 = new Set([
+            ...(forms["_phase3"]?.[lang]?.[slug] ?? []), ...(forms["_cond43"]?.[lang]?.[slug] ?? []),
+          ].map((r) => normS(r[0])));
+          for (const [combo, bySlugF] of Object.entries(forms)) {
+            if (combo.startsWith("_") || combo.split("-")[0] !== lang) continue;
+            for (const ph of bySlugF[slug] ?? []) seen48.add(normS(ph));
+          }
+          const expectedAnchor = lang === "ar" || lang === "en" ? "nasdaq-identity" : "specs";
+          for (const row of rows) {
+            if (!Array.isArray(row) || row.length !== 3 || row.some((x) => typeof x !== "string" || !x)) { fail(`_cond48 ${lang}/${slug}: row is not [phrase, intent, anchor]: ${JSON.stringify(row)}`); continue; }
+            const [phrase, intent, anchor] = row;
+            c48Total++; byLang48[lang] = (byLang48[lang] ?? 0) + 1; bySlug48[slug] = (bySlug48[slug] ?? 0) + 1; byIntent48[intent] = (byIntent48[intent] ?? 0) + 1;
+            if (intent !== "nasdaq-composite") fail(`_cond48 ${lang}/${slug}: intent ${intent} is not nasdaq-composite: ${phrase}`);
+            if (anchor !== expectedAnchor) fail(`_cond48 ${lang}/${slug}: anchor ${anchor} does not answer the identity intent (expected ${expectedAnchor}): ${phrase}`);
+            if (deniedHitScoped(lang, phrase, slug)) fail(`_cond48 ${lang}/${slug}: denylisted phrase installed: ${phrase}`);
+            if (phrase.length > 90 || phrase.split(/\s+/).length > 12 || phrase.includes("|")) fail(`_cond48 ${lang}/${slug}: phrase too long or title fragment: ${phrase}`);
+            const n = normS(phrase);
+            if (seen48.has(n)) fail(`_cond48 ${lang}/${slug}: duplicate vs phase3/cond43/local-forms "${phrase}"`);
+            seen48.add(n);
+            const cit = cited48.get(slug)?.get(`${lang}|${n}`);
+            if (!cit) fail(`_cond48 ${lang}/${slug}: no citation in records/${slug}.json cond48: ${phrase}`);
+            else {
+              if (cit.intent !== intent || cit.anchor !== anchor) fail(`_cond48 ${lang}/${slug}: record citation intent/anchor mismatch for: ${phrase}`);
+              wired48.add(`${slug}|${lang}|${n}`);
+            }
+          }
+        }
+      }
+      for (const [slug, m] of cited48) for (const [key, e] of m)
+        if (!wired48.has(`${slug}|${key}`)) fail(`records/${slug}.json: cond48 citation declared but not wired in _cond48 (${e.lang}): ${e.form}`);
+      const eq48 = (label, actual, expected) => { for (const k of new Set([...Object.keys(actual), ...Object.keys(expected ?? {})])) if ((actual[k] ?? 0) !== (expected?.[k] ?? 0)) fail(`kw-decisions manifest: ${label}[${k}] drift (manifest ${expected?.[k] ?? 0} vs actual ${actual[k] ?? 0})`); };
+      if (c48Total !== 10) fail(`_cond48: installed phrases ${c48Total}, expected 10`);
+      if (dman.phrases !== c48Total) fail(`kw-decisions manifest: phrases drift (manifest ${dman.phrases} vs actual ${c48Total})`);
+      eq48("by_lang", byLang48, dman.by_lang);
+      eq48("by_slug", bySlug48, dman.by_slug);
+      eq48("by_intent", byIntent48, dman.by_intent);
+      if (!kw2.includes('forms["_cond48"]') || !kw2.includes("cond48For")) fail("kw2.ts: cond48For accessor missing");
+      if (!page.includes("cond48For") || !page.includes('id="nasdaq-identity"')) fail("AssetPage.astro: cond48 wiring or nasdaq-identity block missing");
+      console.log(`kw2 kw-decisions 2026-12-20: cond48 phrases=${c48Total} langs=${Object.keys(byLang48).length} nasdaq100_excluded=38 parallel_excluded=15 ru_excluded=1 negative_tests=6 publishable=false displayable_today=0`);
+    }
+  }
   // Negative guard: staged surfaces data/accessor still banned — Phase 3
   // installed intent phrases into the existing Popular block, it did not
   // open the staged faq/calculator/alerts surfaces.

@@ -13,7 +13,7 @@ import { goldPremiumFor } from "../data/gold-premium";
 import { adminNoticeFor } from "../data/admin-notices";
 import { disclosureFor } from "../data/disclosures";
 import { keywordsFor } from "../data/keywords";
-import { composePhrases, composeGeneral, questionStemsFor, isDenied, localFormsFor, phase3For, cond43For } from "../data/kw2";
+import { composePhrases, composeGeneral, questionStemsFor, isDenied, localFormsFor, phase3For, cond43For, cond48For } from "../data/kw2";
 import { SPECS, VENUE_HOURS } from "../data/specs";
 import { kwOf, t } from "../i18n/ui";
 import { countryName, currencyName, fmt, pct } from "../lib/format";
@@ -493,7 +493,7 @@ const phase3Href = (anchor: string): string => {
   return pagePath + "#" + anchor;
 };
 const phase3: { text: string; href: string }[] = view === "asset"
-  ? [...phase3For(lang, a.slug), ...cond43For(lang, a.slug)].slice(0, 12).map((p) => ({ text: p.text, href: phase3Href(p.anchor) }))
+  ? [...phase3For(lang, a.slug), ...cond43For(lang, a.slug), ...cond48For(lang, a.slug)].slice(0, 12).map((p) => ({ text: p.text, href: phase3Href(p.anchor) }))
   : [];
 for (const p of phase3) ownSeen.add(p.text.toLowerCase().replace(/\s+/g, " ").trim());
 const popularFill: string[] = view === "asset" ? [...new Map(composePhrases(lang, country, a, { limit: Math.max(0, 12 - phase3.length), exclude: ownSeen }).map((s) => s.trim()).filter(Boolean).map((s) => [s.toLowerCase(), s] as const)).values()] : [];
@@ -965,6 +965,11 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
       {(lang === "ar" || lang === "en") && a.slug === "coffee" && <p class="k small">{lang === "ar" ? "السعر المعروض هنا هو سعر عقود الأرابيكا الآجلة المرجعي العالمي، وليس سعر الروبوستا ولا سعر بن التجزئة أو الفنجان. الروبوستا صنف مختلف بسعر مرجعي منفصل لا يعرضه هذا السعر." : "The price shown here is the global Arabica futures benchmark. It is not the Robusta price, and not a retail or café-cup price. Robusta is a different variety with its own separate benchmark, which this price does not show."}</p>}
       {(lang === "ar" || lang === "en") && ["brent-oil", "natural-gas", "wheat", "corn", "coffee"].includes(a.slug) && <p class="k small">{lang === "ar" ? "السعر المعروض هو سعر العقد الآجلي المرجعي، وليس سعرًا فوريًا ولا سعر CFD ولا سعر تنفيذ عند وسيط. شهر الاستحقاق المحدد غير معروض هنا، وسعر التنفيذ الفعلي عند وسيطك قد يختلف بالفارق والرسوم." : "The price shown is the futures benchmark. It is not a spot price, not a CFD price, and not an execution price at a broker. The specific expiry month is not shown here, and your broker's execution price may differ by spread and fees."}</p>}
       </section>
+    )}
+
+    {view === "asset" && a.slug === "nasdaq" && (lang === "ar" || lang === "en") && (
+      <section class="card" id="nasdaq-identity"><h2>Nasdaq Composite (^IXIC)</h2>
+        <p>{lang === "ar" ? "السعر المعروض في هذه الصفحة هو مؤشر ناسداك المركّب Nasdaq Composite ورمزه ^IXIC، وهو مؤشر واسع يضم آلاف الأسهم المدرجة في بورصة ناسداك. وهو ليس مؤشر Nasdaq-100 الذي يضم 100 من أكبر الشركات غير المالية المدرجة في ناسداك؛ المؤشران مختلفان في المكوّنات والمستوى، وسعر أحدهما لا يعبّر عن الآخر. هذه الصفحة تعرض المركّب فقط." : "The price shown on this page is the Nasdaq Composite index, symbol ^IXIC — a broad index of thousands of stocks listed on the Nasdaq exchange. It is not the Nasdaq-100, which holds 100 of the largest non-financial companies listed on Nasdaq; the two indexes differ in constituents and level, and neither price stands for the other. This page shows the Composite only."}</p></section>
     )}
 
     {view === "asset" && householdGas && (

@@ -88,6 +88,23 @@ export const cond43For = (lang: string, slug: string): Phase3Phrase[] => {
     .filter((r) => Array.isArray(r) && r[0] && !isDenied(lang, r[0], slug))
     .map((r) => ({ text: r[0], intent: r[1], anchor: r[2] }));
 };
+/** Keyword decisions 2026-12-20 (Nayf: Muse takes the best decision):
+ * (1) the nasdaq page displays Nasdaq Composite (^IXIC) per catalog.js, so
+ * only the 10 Composite phrases of the 48 conditional identity candidates
+ * are installed ("_cond48"); the 37 Nasdaq-100 + 1 both phrases stay out
+ * (higher demand, wrong index — a separate nasdaq-100 slug is a future
+ * proposal). (2) Parallel/black-market phrases are never promoted: none
+ * installed, patterns denylisted. (3) ru/uk/pl/cs/el stay blocked until
+ * native review; the one Russian conditional phrase stays out. Citations
+ * in records/nasdaq.json "cond48"; check-kw2 section 14 guards all three
+ * decisions with negative tests. */
+export const cond48For = (lang: string, slug: string): Phase3Phrase[] => {
+  if (!kw2Enabled(lang)) return [];
+  const rows = (forms["_cond48"]?.[lang]?.[slug] as [string, string, string][] | undefined) ?? [];
+  return rows
+    .filter((r) => Array.isArray(r) && r[0] && !isDenied(lang, r[0], slug))
+    .map((r) => ({ text: r[0], intent: r[1], anchor: r[2] }));
+};
 export const citiesFor = (lang: string, cc: string): string[] => {
   if (!kw2Enabled(lang)) return [];
   const byLang = cities[cc]?.[lang] ?? (lang === "en" ? cities[cc]?.en : undefined);

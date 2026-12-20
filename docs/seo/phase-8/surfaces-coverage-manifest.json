@@ -37,11 +37,11 @@
    "country_layers_with_at_least_1_evidenced": "2033/67725"
   },
   "installed_local_forms": {
-   "phrases": 3699,
+   "phrases": 3697,
    "combos": 109,
    "slugs": 157,
    "langs_recounted": 64,
-   "note": "merged in code; live state is a separate layer and is not claimed here"
+   "note": "merged in code; live state is a separate layer and is not claimed here. 2026-12-20: 2 en-us Nasdaq-100 local forms removed (page displays Nasdaq Composite ^IXIC), 3699 -> 3697"
   },
   "surfaces_staged": {
    "total": 3422,
@@ -331,8 +331,8 @@
    "status": "installed in code (local-forms _phase3 + Popular block); not live until Phase 5 publish",
    "publishable": false,
    "displayable_today": 0,
-   "note": "installed_local_forms (3699 combo phrases) unchanged; total installed evidenced phrases in code = 3699 + 648 = 4347. Language-level phrases render on asset pages of that language only; place/currency-specific candidates were excluded rather than claimed for every market of the language.",
-   "total_installed_evidenced_in_code": 4347
+   "note": "installed_local_forms (3697 combo phrases after the 2026-12-20 Nasdaq-100 removal) + 648 phase3 = 4345; cond43 (43) and cond48-decisions (10) are counted in their own layers. Language-level phrases render on asset pages of that language only; place/currency-specific candidates were excluded rather than claimed for every market of the language.",
+   "total_installed_evidenced_in_code": 4345
   },
   "phase4_remaining137_2026_12_19": {
    "scope": "remaining 137 catalogue assets x 18 languages (ar en es pt fr de it tr ru fa ur hi bn id zh ja ko vi), gate-reviewed 2026-12-19",
@@ -435,6 +435,43 @@
    "publishable": false,
    "displayable_today": 0,
    "note": "Conditional phrases released by existing-data info blocks (bars/specs/household-gas/zakat/scrap/rates-converter); live only after publish + marker verification."
+  },
+  "kw_decisions_2026_12_20": {
+   "date": "2026-12-20",
+   "owner_approval": "Nayf 2026-12-20: Muse takes the best decision instead of him on the three keyword questions",
+   "phrases": 10,
+   "langs": 8,
+   "slugs": 1,
+   "by_lang": {
+    "bn": 2,
+    "da": 1,
+    "en": 1,
+    "fr": 2,
+    "it": 1,
+    "ko": 1,
+    "pt": 1,
+    "tr": 1
+   },
+   "by_slug": {
+    "nasdaq": 10
+   },
+   "by_intent": {
+    "nasdaq-composite": 10
+   },
+   "conditional_candidates": 48,
+   "nasdaq_composite_installed": 10,
+   "nasdaq_100_excluded": 38,
+   "parallel_market_excluded": 15,
+   "parallel_market_installed": 0,
+   "ru_conditional_excluded": 1,
+   "blocked_langs_installed": 0,
+   "snippet_only_installed": 0,
+   "cap_per_cell_including_phase3_cond43": 3,
+   "displaced": 0,
+   "removed_preexisting_nasdaq_100_local_forms": 2,
+   "publishable": false,
+   "displayable_today": 0,
+   "note": "Decision 1: nasdaq page displays Nasdaq Composite (^IXIC) per catalog.js, so only Composite phrases installed; Nasdaq-100 demand is higher but mismatched (future separate nasdaq-100 slug proposed, not implemented). Decision 2: parallel/black-market phrases never promoted (page shows no parallel price; misleading + Egypt compliance risk); denylisted instead. Decision 3: ru/uk/pl/cs/el stay blocked until native review (0/97) for one Russian phrase. Live only after publish + marker verification."
   }
  },
  "remaining": {
@@ -461,6 +498,6 @@
   "GSC/GA4 baseline export",
   "Keyword Planner / Mangools renewal decision",
   "single-currency and LPG/barley/diesel/electricity slug decisions",
-  "parallel-market/MCX denylist decision"
+  "MCX denylist decision (parallel-market decided 2026-12-20: no prominence, denylisted)"
  ]
 }
