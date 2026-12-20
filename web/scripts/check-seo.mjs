@@ -103,6 +103,16 @@ if (!headers.includes("report-uri https://api.radarprice.org/csp-report") || !he
   fail("_headers: CSP report-only must collect violations at api /csp-report (report-uri + Reporting-Endpoints)");
 if (!headers.includes("Content-Security-Policy: object-src 'none'; base-uri 'self'; frame-ancestors 'self'"))
   fail("_headers lost the enforced CSP subset");
+// RUM 404 + Trusted Types report-only (2026-12-20): the manual CF beacon
+// POSTed /cdn-cgi/rum -> 404 both hosts (console error); it stays out
+// until the endpoint is verified, and its CSP hosts stay out with it.
+// Trusted Types collects violations via the same report-only collector
+// before any enforcement decision.
+const baseAstro = read("src/layouts/Base.astro");
+if (baseAstro.includes("beacon.min.js") || headers.includes("cloudflareinsights.com"))
+  fail("cloudflareinsights beacon/CSP host re-added without verified /cdn-cgi/rum endpoint");
+if (!headers.includes("require-trusted-types-for 'script'"))
+  fail("_headers lost Trusted Types report-only directive");
 const globalCss = read("src/styles/global.css");
 for (const sel of [".tk a.tk-i,.chip,.chip2", ".dd-si,.sr input{min-height:48px}", ".sel,.dd-b,.nvt,.share-btn,.sr button{min-height:48px}", ".chartfoot a{display:inline-flex;align-items:center;min-height:48px}", ".chk input{width:24px;height:24px}", ".hacts .share-btn{width:auto;min-width:48px;height:48px;flex:0 0 auto;white-space:nowrap}", ".hacts .wl-star{flex:0 0 auto}"])
   if (!globalCss.includes(sel)) fail(`global.css lost tap-target floor ${sel}`);
@@ -201,7 +211,13 @@ try {
 // (4) robots meta must not cap snippets; og:locale always emitted.
 // (5) precious-metal meta description leads with the priced answer sentence.
 const countriesSrc = readCode("src/data/countries.ts");
-if (!countriesSrc.includes('PY: ["gn"]') || countriesSrc.includes('GN: ["gn"]'))
+// Scope the gn check to the WORLD_HOME_LANGS block on the raw source:
+// stripComments can eat the PY entry (a /* sequence earlier in the file),
+// which made this guard fail on a correct tree and would break publish.
+const countriesRaw = read("src/data/countries.ts");
+const homeStart = countriesRaw.indexOf("WORLD_HOME_LANGS");
+const homeBlock = homeStart >= 0 ? countriesRaw.slice(homeStart, countriesRaw.indexOf("};", homeStart)) : "";
+if (!/PY:\s*\["gn"\]/.test(homeBlock) || /GN:\s*\["gn"\]/.test(homeBlock))
   fail("countries.ts gn home country must be PY, not GN");
 for (const needle of ['GB: "en"', 'US: "en"', 'CA: "en"', 'AU: "en"', 'NZ: "en"', 'SG: "en"', 'LT: "lt"', 'KZ: "kk"', 'HT: "ht"', "MAIN_LANG_OVERRIDE[c.code]"])
   if (!countriesSrc.includes(needle)) fail(`countries.ts mainLangFor override missing ${needle}`);
