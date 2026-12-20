@@ -1013,3 +1013,32 @@ td a,th a{display:inline-flex;align-items:center;min-height:24px}
 .hacts .wl-star{flex:0 0 auto}
 .hacts .share-btn{width:auto;min-width:48px;height:48px;flex:0 0 auto;white-space:nowrap}
 .hacts .share-btn svg,.hacts .share-btn span{flex:none}
+
+/* PageSpeed 2026-12-20 post-#664/#665: Accessibility mobile stayed 96
+   (touch targets) and world desktop CLS returned at 0.161 although
+   #663 floored crowded controls at 48px HEIGHT. Remaining classes:
+   (1) width — range/unit segmented buttons ("1D", "g") were ~40px wide
+   with 2-4px gaps, so crowded in both axes; (2) standalone links the
+   class lists never named (.go, .cta, .as table rows, .row/.al links,
+   breadcrumb/heading links); (3) bare form controls outside .conv/.form
+   (calculator selects/inputs, range slider, file input). Every
+   interactive element now floors at 48px in both axes where it is a
+   standalone control; inline prose/table links keep the WCAG inline
+   exception but get 12px block padding hit area. SSR-sized: no CLS. */
+.seg button,.rg button,.chip,.chip2,.nav a,.mnl a,.sel,.dd-b,.nvt,.sr button{min-width:48px}
+.go,.cta,.as,.row a,.al a,.crumbs a,.hname{min-height:48px;display:inline-flex;align-items:center}
+input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),select,textarea,summary{min-height:48px}
+input[type="range"]{height:48px}
+input[type="checkbox"],input[type="radio"]{width:24px;height:24px}
+.prose a,.faq a,.small a{padding-block:12px}
+td a,th a{padding-inline:6px}
+/* CLS world desktop 0.161: banner slots only had min-height, so a
+   network creative taller than the reserve (passback/native variance)
+   grew the slot in view and pushed content down — intermittent with
+   fill, which is why apex measured 0 and GTmetrix CLS 0. Slots with an
+   SSR reserve (--adh inline) are now exact-height capped like native
+   already was; fit() may still raise min-height below the fold.
+   AdSense responsive slots carry no --adh and stay uncapped (their
+   height is network-chosen; collapse is viewport-gated in the loader). */
+.adslot[style*="--adh"]{height:calc(var(--adh) + 40px)}
+@media(max-width:1023px){.adslot[style*="--adh"]{height:calc(var(--adhm,var(--adh)) + 40px)}}

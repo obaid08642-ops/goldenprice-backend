@@ -130,7 +130,7 @@ const jsonld = [
 const chips = rows.slice(0, 12).map((r) => ({ text: `${r.name} ${kwOf(lang, "price")} ${kwOf(lang, "today")}`, href: r.href }));
 ---
 <Base lang={lang} country={country} slug="" path={`/${lang}/crypto/`} alternates={alternates} title={title} description={description} jsonld={jsonld}>
-  <main class="m" id="main" tabindex="-1" data-api={api} data-cur={local} data-rate={localRate ?? ""} data-bcp={bcpOf(lang)}>
+  <main class="m" id="main" tabindex="-1" data-api={api} data-cur={local} data-rate={localRate ?? ""} data-bcp={bcpOf(lang)} data-lang={lang} data-partner-cta={t(lang, "partner_cta", { name: "{name}" })} data-partner-disc={t(lang, "partner_disclosure")}>
     <div class="pairintro">
     <section class="card prose">
       <h1>{t(lang, "crypto_title")}</h1>
@@ -290,6 +290,48 @@ const chips = rows.slice(0, 12).map((r) => ({ text: `${r.name} ${kwOf(lang, "pri
     [amtEl, fromEl, toEl].forEach((el) => el.addEventListener("input", convert));
     document.getElementById("cbc-swap")!.addEventListener("click", () => { const v = fromEl.value; fromEl.value = toEl.value; toEl.value = v; convert(); });
     convert();
+// TradingView trade button on every coin card, driven by the same
+// owner-managed partner config as PartnerCard (/api/partners):
+// renders only when TradingView is enabled with a real link.
+// Disclosure renders once under the grid, adjacent to the buttons.
+// Links carry rel="sponsored nofollow noopener"; clicks fire GA4
+// partner_click. DOM API only (check-links false-positive lesson).
+(() => {
+  const lang = page.dataset.lang || "en";
+  const partnerCtaTpl = page.dataset.partnerCta || "";
+  const partnerDiscTpl = page.dataset.partnerDisc || "";
+  (() => { const ctl = new AbortController(); setTimeout(() => ctl.abort(), 15000); return fetch(api + "/api/partners", { credentials: "omit", signal: ctl.signal }); })() // 0300: hung partner config fetch never settled
+    .then((r) => (r.ok ? r.json() : null))
+    .then((cfg) => {
+      const tv = cfg && cfg.enabled && cfg.partners ? cfg.partners.tradingview : null;
+      if (!tv || !/^https:\/\//i.test(tv.link || "")) return; // 0134: https only, PartnerCard parity
+      const ar = lang === "ar";
+      // ar/en use the owner-editable registry copy; every other language
+      // uses the translated dict partner_* templates (PartnerCard pattern),
+      // never the English registry copy.
+      const specific = ar || lang === "en";
+      // 0935: function replacer, PartnerCard parity — a "$&"/"$$"
+      // in the admin-entered name must print literally.
+      const fillName = (s: string) => String(s || "").replaceAll("{name}", () => tv.name || "TradingView");
+      document.querySelectorAll<HTMLElement>("[data-trade-btn]").forEach((el) => {
+        const a = document.createElement("a");
+        a.className = "cb-trade-a";
+        a.href = tv.link;
+        a.target = "_blank";
+        a.rel = "sponsored nofollow noopener";
+        a.textContent = (specific ? (ar ? tv.ctaAr : tv.ctaEn) : "") || fillName(partnerCtaTpl);
+        a.addEventListener("click", () => {
+          try { (window as any).gtag && (window as any).gtag("event", "partner_click", { partner: "tradingview", slot: "crypto-board-card", page_type: "crypto", symbol: el.dataset.tradeBtn }); } catch {}
+          try { navigator.sendBeacon(api + "/api/partners/click", JSON.stringify({ partner: "tradingview", slot: "crypto-board-card", pageType: "crypto" })); } catch {}
+        });
+        el.replaceChildren(a);
+        el.hidden = false;
+      });
+      const disc = document.getElementById("cb-trade-disc");
+      if (disc) { disc.textContent = (specific && cfg.disclosure ? (ar ? cfg.disclosure.ar : cfg.disclosure.en) : "") || partnerDiscTpl; disc.hidden = false; }
+    })
+    .catch(() => {});
+})();
   </script>
   <style>
     .fxconv h2{margin:0 0 10px;font-size:19px}
@@ -302,48 +344,4 @@ const chips = rows.slice(0, 12).map((r) => ({ text: `${r.name} ${kwOf(lang, "pri
     .cb-trade{margin-top:10px}.cb-trade-a{display:inline-flex;align-items:center;min-height:44px;background:#141d33;color:#d0f010;font-weight:700;font-size:13px;padding:7px 16px;border-radius:999px;text-decoration:none}
     .cb-trade-disc{margin-top:10px;font-size:12px;opacity:.72;text-align:center}
   </style>
-  <script is:inline define:vars={{ lang, partnerCtaTpl: t(lang, "partner_cta", { name: "{name}" }), partnerDiscTpl: t(lang, "partner_disclosure") }}>
-    // TradingView trade button on every coin card, driven by the same
-    // owner-managed partner config as PartnerCard (/api/partners):
-    // renders only when TradingView is enabled with a real link.
-    // Disclosure renders once under the grid, adjacent to the buttons.
-    // Links carry rel="sponsored nofollow noopener"; clicks fire GA4
-    // partner_click. DOM API only (check-links false-positive lesson).
-    (() => {
-      const page = document.getElementById("main");
-      const api = page && page.dataset.api;
-      if (!api) return;
-      (() => { const ctl = new AbortController(); setTimeout(() => ctl.abort(), 15000); return fetch(api + "/api/partners", { credentials: "omit", signal: ctl.signal }); })() // 0300: hung partner config fetch never settled
-        .then((r) => (r.ok ? r.json() : null))
-        .then((cfg) => {
-          const tv = cfg && cfg.enabled && cfg.partners ? cfg.partners.tradingview : null;
-          if (!tv || !/^https:\/\//i.test(tv.link || "")) return; // 0134: https only, PartnerCard parity
-          const ar = lang === "ar";
-          // ar/en use the owner-editable registry copy; every other language
-          // uses the translated dict partner_* templates (PartnerCard pattern),
-          // never the English registry copy.
-          const specific = ar || lang === "en";
-          // 0935: function replacer, PartnerCard parity — a "$&"/"$$"
-          // in the admin-entered name must print literally.
-          const fillName = (s) => String(s || "").replaceAll("{name}", () => tv.name || "TradingView");
-          document.querySelectorAll("[data-trade-btn]").forEach((el) => {
-            const a = document.createElement("a");
-            a.className = "cb-trade-a";
-            a.href = tv.link;
-            a.target = "_blank";
-            a.rel = "sponsored nofollow noopener";
-            a.textContent = (specific ? (ar ? tv.ctaAr : tv.ctaEn) : "") || fillName(partnerCtaTpl);
-            a.addEventListener("click", () => {
-              try { window.gtag && gtag("event", "partner_click", { partner: "tradingview", slot: "crypto-board-card", page_type: "crypto", symbol: el.dataset.tradeBtn }); } catch {}
-              try { navigator.sendBeacon(api + "/api/partners/click", JSON.stringify({ partner: "tradingview", slot: "crypto-board-card", pageType: "crypto" })); } catch {}
-            });
-            el.replaceChildren(a);
-            el.hidden = false;
-          });
-          const disc = document.getElementById("cb-trade-disc");
-          if (disc) { disc.textContent = (specific && cfg.disclosure ? (ar ? cfg.disclosure.ar : cfg.disclosure.en) : "") || partnerDiscTpl; disc.hidden = false; }
-        })
-        .catch(() => {});
-    })();
-  </script>
 </Base>
