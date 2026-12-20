@@ -1042,6 +1042,11 @@ td a,th a{padding-inline:6px}
    height is network-chosen; collapse is viewport-gated in the loader). */
 .adslot[style*="--adh"]{height:calc(var(--adh) + 40px)}
 @media(max-width:1023px){.adslot[style*="--adh"]{height:calc(var(--adhm,var(--adh)) + 40px)}}
+/* CLS 2026-12-20: pin reserved min-height !important — an inline
+   min-height from a network script otherwise beats max-height and
+   grows an in-view slot; fit() grows --adh/--adhm instead. */
+.adslot[style*="--adh"]{min-height:calc(var(--adh) + 40px) !important}
+@media(max-width:1023px){.adslot[style*="--adh"]{min-height:calc(var(--adhm,var(--adh)) + 40px) !important}}
 
 /* CLS 2026-12-20 (desktop 0.159/0.161 after #673): exact-height reserve
    alone let a network script grow the slot via inline min-height/iframe

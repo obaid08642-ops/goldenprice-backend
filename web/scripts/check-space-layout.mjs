@@ -105,6 +105,6 @@ need("styles/global.css", [
   ".go,.cta,.as,.row a,.al a,.crumbs a,.hname{min-height:48px;display:inline-flex;align-items:center}",
   '.adslot[style*="--adh"]{height:calc(var(--adh) + 40px)}',
 ]);
-need("lib/ads.ts", ["if(belowView(el))el.style.setProperty(\"--adw\""]);
+need("lib/ads.ts", ["function fit(el,pick){if(!belowView(el))return;"]);
 if (fail) { console.error(`check-space-layout: ${fail} failure(s)`); process.exit(1); }
 console.log("check-space-layout OK");

@@ -207,6 +207,18 @@ if (!ads.includes("data-ad-empty")) bad("loader lost empty-slot collapse");
 if (/\.bottom\s*<\s*0/.test(ads))
   bad("loader collapses empty slots above the viewport again");
 if (ads.includes("clientWidth-22")) bad("loader still measures the old padded frame width");
+// CLS 2026-12-20: avail must be the content box itself; clientWidth-2
+// rejected the exact first size (728/300) on every slot and forced
+// taller fallbacks + fit() frame growth. fit() must grow --adh/--adhm,
+// never inline min-height (which beats the CSS max-height cap), and
+// reserved-slot min-height stays !important against network styles.
+if (ads.includes("avail=el.clientWidth-2")) bad("pickSize avail back to clientWidth-2 (exact size rejected)");
+if (!ads.includes("avail=el.clientWidth;")) bad("pickSize lost content-box avail");
+if (ads.includes("style.minHeight")) bad("loader sets inline minHeight again (beats max-height cap)");
+if (!ads.includes('setProperty("--adh",pick.h+"px")')) bad("fit() lost reserve-var growth");
+if (!css.includes("min-height:calc(var(--adh) + 40px) !important")) bad("global.css lost !important reserved min-height");
+if (!ads.includes('data-ad-network="adsense" data-ad-slot-name="${name}" style="--adh:')) bad("AdSense string markup lost plan reserve");
+if (!slot.includes("AD_SLOT_PLAN[name].reserveD")) bad("AdSlot AdSense markup lost plan reserve");
 // Reserve height must cover the first (desktop-picked) creative in every
 // slot plan, or the overflow:hidden frame clips the banner (2026-12-12).
 for (const [label, slice] of [["adsterra", plan],
