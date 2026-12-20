@@ -293,10 +293,14 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
     @media (prefers-reduced-motion:reduce){body .tk{mask-image:none;-webkit-mask-image:none}}
     /* 3) Touch targets >=44px: range buttons were ~36px wide (1D/1W/1M),
        ticker links ~20px tall, footer links ~36px on the live tree. */
-    body .rg button,body .seg button{min-width:44px;min-height:44px}
-    body .tk a.tk-i{display:inline-flex;align-items:center;min-height:44px}
-    body .ft a{min-height:44px;display:inline-flex;align-items:center}
-    body .nav a,body .mnl a{min-height:44px}
+    /* 48px, not 44: these body-prefixed rules beat global.css by
+       specificity, so at 44px they silently undid the 48px floor there
+       (measured live 2026-12-21: ticker/range/footer/nav all computed
+       44px, Accessibility mobile 96 in one PageSpeed run). */
+    body .rg button,body .seg button{min-width:48px;min-height:48px}
+    body .tk a.tk-i{display:inline-flex;align-items:center;min-height:48px}
+    body .ft a{min-height:48px;min-width:48px;display:inline-flex;align-items:center}
+    body .nav a,body .mnl a{min-height:48px;min-width:48px}
     /* 5) Install banner is a fixed overlay (.pwa in global.css): CLS
        2026-12-19 removed the body.pwa-on in-flow padding (152px added
        12 s after load shifted the whole page end). The bar now overlays

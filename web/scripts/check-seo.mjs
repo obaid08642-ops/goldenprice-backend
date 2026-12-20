@@ -131,6 +131,16 @@ if (baseAstro.includes("beacon.min.js") || headers.includes("cloudflareinsights.
 if (!headers.includes("require-trusted-types-for 'script'"))
   fail("_headers lost Trusted Types report-only directive");
 const globalCss = read("src/styles/global.css");
+// Touch floor must not be undone by Base body-prefixed rules (2026-12-21:
+// they computed 44px live, Accessibility mobile 96) and the app bar must
+// keep its three platform marks unshrunk beside the button (owner
+// 2026-12-21: Apple cut, green button covering Android).
+for (const sel of ["body .tk a.tk-i{display:inline-flex;align-items:center;min-height:48px}", "body .rg button,body .seg button{min-width:48px;min-height:48px}"])
+  if (!baseAstro.includes(sel)) fail(`Base.astro lost 48px touch floor ${sel}`);
+if (/body \.(rg|seg|tk|ft|nav|mnl)[^{]*\{[^}]*min-(height|width):44px/.test(baseAstro))
+  fail("Base.astro body-prefixed 44px touch rule returned (beats global 48px floor)");
+for (const sel of [".pwa .pw-ics{flex:none", ".pwa .pw-ic{flex:none;width:48px;height:48px", ".pwa .btn{flex:none"])
+  if (!globalCss.includes(sel)) fail(`global.css lost app-bar no-cover rule ${sel}`);
 for (const sel of [".tk a.tk-i,.chip,.chip2", ".dd-si,.sr input{min-height:48px}", ".sel,.dd-b,.nvt,.share-btn,.sr button{min-height:48px}", ".chartfoot a{display:inline-flex;align-items:center;min-height:48px}", ".chk input{width:24px;height:24px}", ".hacts .share-btn{width:auto;min-width:48px;height:48px;flex:0 0 auto;white-space:nowrap}", ".hacts .wl-star{flex:0 0 auto}"])
   if (!globalCss.includes(sel)) fail(`global.css lost tap-target floor ${sel}`);
 
