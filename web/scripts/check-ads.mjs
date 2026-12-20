@@ -217,6 +217,12 @@ if (!ads.includes("avail=el.clientWidth;")) bad("pickSize lost content-box avail
 if (ads.includes("style.minHeight")) bad("loader sets inline minHeight again (beats max-height cap)");
 if (!ads.includes('setProperty("--adh",pick.h+"px")')) bad("fit() lost reserve-var growth");
 if (!css.includes("min-height:calc(var(--adh) + 40px) !important")) bad("global.css lost !important reserved min-height");
+// CLS 2026-12-20 (desktop 0.161 after #679): height/max-height cap must
+// stay !important — a normal-weight cap loses to a network script's
+// inline height and the reserved slot grows in view. fit() below-fold
+// growth raises --adh/--adhm, and the cap follows the vars.
+if (!css.includes("max-height:calc(var(--adh) + 40px) !important")) bad("global.css lost !important reserved max-height cap");
+if (!css.includes(".adslot iframe,.adslot img,.adslot ins{max-height:100% !important}")) bad("global.css lost !important creative height cap");
 if (!ads.includes('data-ad-network="adsense" data-ad-slot-name="${name}" style="--adh:')) bad("AdSense string markup lost plan reserve");
 if (!slot.includes("AD_SLOT_PLAN[name].reserveD")) bad("AdSlot AdSense markup lost plan reserve");
 // Reserve height must cover the first (desktop-picked) creative in every
@@ -653,6 +659,9 @@ for (const marker of ['MONETAG_INPAGE_ZONE = "12479643"',
     "monetagHtml", "__rpMonetagInPage",
     "st.count>=3", "240*60000",
     'window.__rpFloat="monetag-inpage"',
+    // CLS 2026-12-20: in-page push waits for first interaction or 45s —
+    // the old 20s timer landed inside the CLS session window / PSI trace.
+    "setTimeout(arm,45000)", '"scroll","pointerdown","keydown"', 
     "if(window.__rpFloat||window.__rpHtFloat)return;window.__rpFloat=c.n;window.__rpHtFloat=c.n"])
   if (!ads.includes(marker)) bad(`monetag loader lost ${marker}`);
 const monetag = entries.find((e) => e.name === "monetag");

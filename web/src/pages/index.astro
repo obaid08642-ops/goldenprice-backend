@@ -89,8 +89,10 @@ const rootLangs = (["en", "ar", "es", "fr", "de", "pt", "ru", "tr", "id", "hi", 
       // the region fallback below is only a locale guess — so allow 0.4s
       // (PageSpeed mobile 2026-12-18: worst case was ~5s of shell before
       // the real page; one bounded attempt, then region fallback) on the real signal. Signal order unchanged.
+      // Cap 400->250ms 2026-12-20: mobile LCP 3.0/3.8s includes this wait
+      // on slow networks; trace normally answers <100ms on Cloudflare edge.
       var grabLoc = async function () {
-        var ctl = new AbortController(); var tm = setTimeout(function () { ctl.abort(); }, 400);
+        var ctl = new AbortController(); var tm = setTimeout(function () { ctl.abort(); }, 250);
         var t = await (await fetch("/cdn-cgi/trace", { signal: ctl.signal, priority: "high" })).text(); clearTimeout(tm);
         return (/loc=([A-Z]{2})/.exec(t) || [])[1] || "";
       };

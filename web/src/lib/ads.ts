@@ -953,7 +953,11 @@ export const hilltopTrialHtml = (name: HilltopTrialName, lang?: string | null): 
 // popunder, Vignette and Direct Link are banned here too.
 // Caps are ours, enforced before any Monetag script loads, on top of
 // panel frequency settings: 1/page, max 3/day, 4h cooldown, 20s
-// delay, and the shared __rpFloat/__rpHtFloat flags mean it never
+// delay (CLS 2026-12-20: 20s landed inside the PageSpeed trace and the
+// CLS session window of unengaged readers — in-page push is the only
+// unreserved injection that can shift visible content, so it now waits
+// for first scroll/pointer/key or 45s, caps unchanged), and the shared
+// __rpFloat/__rpHtFloat flags mean it never
 // stacks with the HilltopAds floating card on one pageview (exactly
 // one floating format per pageview). Kill switch:
 // MONETAG_ENABLED=false removes the loader at next build. Never in
@@ -967,5 +971,5 @@ export type MonetagFormat = "inPagePush";
 export const monetagHtml = (format: MonetagFormat): string => {
   if (!MONETAG_ENABLED || format !== "inPagePush") return "";
   if (!MONETAG_INPAGE_ENABLED) return "";
-  return `<script>(function(){if(window.Capacitor||window.__rpMonetagInPage)return;window.__rpMonetagInPage=1;try{var k="rp-monetag-inpage";var st=JSON.parse(localStorage.getItem(k)||"{}");var today=new Date().toISOString().slice(0,10);if(st.day!==today)st={day:today,count:0,last:0};if(st.count>=3)return;if(Date.now()-st.last<240*60000)return;function go(){if(document.hidden){document.addEventListener("visibilitychange",function h(){if(!document.hidden){document.removeEventListener("visibilitychange",h);go()}});return}if(window.__rpFloat||window.__rpHtFloat)return;window.__rpFloat="monetag-inpage";st.count++;st.last=Date.now();try{localStorage.setItem(k,JSON.stringify(st))}catch(e){}var s=document.createElement("script");s.dataset.zone="${MONETAG_INPAGE_ZONE}";s.src="${MONETAG_INPAGE_SRC}";(document.documentElement||document.body).appendChild(s)}setTimeout(go,20000)}catch(e){}})();</script>`;
+  return `<script>(function(){if(window.Capacitor||window.__rpMonetagInPage)return;window.__rpMonetagInPage=1;try{var k="rp-monetag-inpage";var st=JSON.parse(localStorage.getItem(k)||"{}");var today=new Date().toISOString().slice(0,10);if(st.day!==today)st={day:today,count:0,last:0};if(st.count>=3)return;if(Date.now()-st.last<240*60000)return;function go(){if(document.hidden){document.addEventListener("visibilitychange",function h(){if(!document.hidden){document.removeEventListener("visibilitychange",h);go()}});return}if(window.__rpFloat||window.__rpHtFloat)return;window.__rpFloat="monetag-inpage";st.count++;st.last=Date.now();try{localStorage.setItem(k,JSON.stringify(st))}catch(e){}var s=document.createElement("script");s.dataset.zone="${MONETAG_INPAGE_ZONE}";s.src="${MONETAG_INPAGE_SRC}";(document.documentElement||document.body).appendChild(s)}var armed=false;function arm(){if(armed)return;armed=true;go()}["scroll","pointerdown","keydown"].forEach(function(ev){window.addEventListener(ev,arm,{once:true,passive:true})});setTimeout(arm,45000)}catch(e){}})();</script>`;
 };
