@@ -17,14 +17,22 @@
   X-Frame-Options: SAMEORIGIN
   Cross-Origin-Opener-Policy: same-origin-allow-popups
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=(), browsing-topics=()
-  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.google-analytics.com https://bauval.org https://acscdn.com https://resources.infolinks.com https://juvenilechoice.com https://appsha.adsgravity.io https://nap5k.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: https://appsha.adsgravity.io; connect-src 'self' https://api.radarprice.org https://www.google-analytics.com https://*.google-analytics.com https://pagead2.googlesyndication.com https://bauval.org https://acscdn.com https://resources.infolinks.com https://juvenilechoice.com https://troubled-entertainment.com https://appsha.adsgravity.io https://nap5k.com; media-src 'self' https://api.radarprice.org https:; frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://bauval.org https://acscdn.com https://*.infolinks.com https://juvenilechoice.com https://appsha.adsgravity.io https://nap5k.com; worker-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://appsha.adsgravity.io; require-trusted-types-for 'script'; report-uri https://api.radarprice.org/csp-report; report-to csp-endpoint
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://www.google-analytics.com https://bauval.org https://acscdn.com https://juvenilechoice.com https://appsha.adsgravity.io https://nap5k.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: https://appsha.adsgravity.io; connect-src 'self' https://api.radarprice.org https://www.google-analytics.com https://*.google-analytics.com https://pagead2.googlesyndication.com https://bauval.org https://acscdn.com https://juvenilechoice.com https://troubled-entertainment.com https://appsha.adsgravity.io https://nap5k.com; media-src 'self' https://api.radarprice.org https:; frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://bauval.org https://acscdn.com https://juvenilechoice.com https://appsha.adsgravity.io https://nap5k.com; worker-src 'self' blob:; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://appsha.adsgravity.io; require-trusted-types-for 'script'; report-uri https://api.radarprice.org/csp-report; report-to csp-endpoint
   Reporting-Endpoints: csp-endpoint="https://api.radarprice.org/csp-report"
-  # Enforced subset (2026-12-19): directives that cannot break ads or
-  # first-party code — no <object>/<embed> anywhere, no <base>, framing
-  # already SAMEORIGIN. Full script-src enforcement + Trusted Types stay
-  # report-only/owner-decision: ad networks inject inline scripts and
-  # innerHTML from rotating hosts, enforcing would break fill.
-  Content-Security-Policy: object-src 'none'; base-uri 'self'; frame-ancestors 'self'
+  # Enforced subset (2026-12-19, +script-src-attr 2026-12-20):
+  # directives that cannot break first-party code — no <object>/<embed>
+  # anywhere, no <base>, framing already SAMEORIGIN, and zero inline
+  # event-handler attributes / javascript: URLs in web/src
+  # (check-csp-inline hard-fails on both), so script-src-attr 'none'
+  # enforces now even while script-src stays report-only. Disabled ad
+  # networks keep no hosts in the report-only policy above: Infolinks
+  # hosts were removed 2026-12-20 while INFOLINKS_ENABLED=false
+  # (check-ads/check-seo pin this; re-adding a host requires enabling
+  # the network in the same change). Full script-src enforcement +
+  # Trusted Types stay report-only/owner-decision: ad networks inject
+  # inline scripts and innerHTML from rotating hosts, enforcing would
+  # break fill.
+  Content-Security-Policy: object-src 'none'; base-uri 'self'; frame-ancestors 'self'; script-src-attr 'none'
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 /*.html

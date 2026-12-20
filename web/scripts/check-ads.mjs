@@ -301,7 +301,14 @@ if (infolinks && infolinks.slots.trim() !== "")
   bad("infolinks is non-slot (InText/InArticle); slots must stay empty");
 if (!ads.includes("n.slots.length > 0"))
   bad("pageNetworks must exclude non-slot networks from the page cap");
-if (!csp.includes("https://resources.infolinks.com"))
+// CSP hosts follow the kill switch (2026-12-20): while Infolinks is
+// disabled its hosts must stay OUT of the report-only policy (a dead
+// allowlist only widens the future enforced policy); enabling the
+// network requires restoring its script host in the same change.
+const infolinksDisabled = /export const INFOLINKS_ENABLED = false;/.test(ads);
+if (infolinksDisabled && headers.includes("infolinks.com"))
+  bad("CSP names an Infolinks host while INFOLINKS_ENABLED=false (remove it, or enable the network in the same change)");
+if (!infolinksDisabled && !csp.includes("https://resources.infolinks.com"))
   bad("CSP missing Infolinks script host");
 
 // Ownership-verification metas (owner screenshots 2026-12-11) must stay
