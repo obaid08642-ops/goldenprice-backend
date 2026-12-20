@@ -142,7 +142,8 @@ for (const marker of [
   "var guess = region && map.find",
   "conn.saveData",
   "pickLang(guess)",
-  'go("/" + pickLang(c)',
+  "dest(pickLang(guess), guess.code)",
+  "go(dest(pickLang(c), c.code))",
   'fetch("/cdn-cgi/trace"',
   "ctl.abort(); }, 250)",
 ])

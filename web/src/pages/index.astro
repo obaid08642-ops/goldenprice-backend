@@ -9,6 +9,11 @@ import { countryName } from "../lib/format";
 // where every country language is in LANG_CODES; on the world build it keeps
 // the root redirect from sending visitors to main-only language paths).
 const map = COUNTRIES.map((c) => ({ code: c.code, langs: langsFor(c).filter((l) => LANG_CODES.includes(l)) }));
+// Canonical host per language: the root redirect must go DIRECTLY to the
+// language's own host. World root -> /en/us/ on world 301s to apex (en is
+// a main language), adding a full document hop before LCP (world mobile
+// LCP 3.8s, PageSpeed 2026-12-20/21); same for apex -> ka on world.
+const hosts = Object.fromEntries(ALL_LANGS.map((l) => [l.code, l.host]));
 // 0130: normalise the trailing slash once — Astro.site without one would
 // have produced "https://radarprice.orgen/us/" in canonical/og below.
 const site = (Astro.site?.toString() ?? "https://radarprice.org/").replace(/\/?$/, "/");
@@ -43,7 +48,7 @@ const rootLangs = (["en", "ar", "es", "fr", "de", "pt", "ru", "tr", "id", "hi", 
 <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   {/* PageSpeed 2026-12-19: the root shell had NO preconnects, so while it waited on /cdn-cgi/trace the destination page's api/fonts sockets stayed cold (world: 310 ms LCP preconnect saving). Warm them during the trace wait; the redirect target reuses the same connections. */}
-  <link rel="preconnect" href="https://api.radarprice.org" crossorigin /><link rel="dns-prefetch" href="https://fonts.googleapis.com" /><link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+  <link rel="preconnect" href="https://api.radarprice.org" crossorigin /><link rel="preconnect" href={site.includes("world.") ? "https://radarprice.org" : "https://world.radarprice.org"} /><link rel="dns-prefetch" href="https://fonts.googleapis.com" /><link rel="dns-prefetch" href="https://fonts.gstatic.com" />
   <title>{SITE_NAME} – Gold, silver, metals, crypto and currency prices worldwide</title>
   {/* PageSpeed residual 2026-12-17: root meta was hardcoded at 229 chars,
       outside the central <=160 clamp — shortened to 146 using only the
@@ -74,10 +79,11 @@ const rootLangs = (["en", "ar", "es", "fr", "de", "pt", "ru", "tr", "id", "hi", 
       and self-canonical roots + hreflang pair would index two duplicate
       router shells against that rule. */}<link rel="canonical" href={absLangUrl("en", "/en/us/")} /><link rel="alternate" hreflang="en" href={absLangUrl("en", "/en/us/")} /><link rel="alternate" hreflang="x-default" href={absLangUrl("en", "/en/us/")} />
   <noscript><meta http-equiv="refresh" content="0; url=/en/us/" /></noscript>
-  <script is:inline define:vars={{ map }}>
+  <script is:inline define:vars={{ map, hosts }}>
     (async function () {
       var go = function (p) { location.replace(p); };
-      try { var pref = JSON.parse(localStorage.getItem("pref") || "null"); if (pref && pref.path) { var pm = /^\/([a-z-]+)\/([a-z]{2})\//.exec(pref.path); var pc = pm && map.find(function (x) { return x.code === pm[2].toUpperCase(); }); if (pc && pc.langs.indexOf(pm[1]) > -1) return go(pref.path); } } catch (e) {}
+      var dest = function (lang, code) { var h = hosts[lang] === "world" ? "https://world.radarprice.org" : "https://radarprice.org"; return (h === location.origin ? "" : h) + "/" + lang + "/" + code.toLowerCase() + "/"; };
+      try { var pref = JSON.parse(localStorage.getItem("pref") || "null"); if (pref && pref.path) { var pm = /^\/([a-z-]+)\/([a-z]{2})\//.exec(pref.path); var pc = pm && map.find(function (x) { return x.code === pm[2].toUpperCase(); }); if (pc && pc.langs.indexOf(pm[1]) > -1) return go(dest(pm[1], pc.code)); } } catch (e) {}
       // Browser languages, full preference order, normalised (zh-TW -> zh-tw, pt-BR -> pt).
       var navs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"]).map(function (l) { return String(l).toLowerCase(); });
       var region = "";
@@ -114,7 +120,7 @@ const rootLangs = (["en", "ar", "es", "fr", "de", "pt", "ru", "tr", "id", "hi", 
         if (guess && guess.langs.length && !(conn && (conn.saveData || /2g/.test(conn.effectiveType || "")))
             && window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules")) {
           var spec = document.createElement("script"); spec.type = "speculationrules";
-          spec.appendChild(document.createTextNode(JSON.stringify({ prefetch: [{ source: "list", urls: ["/" + pickLang(guess) + "/" + guess.code.toLowerCase() + "/"], eagerness: "immediate" }] })));
+          spec.appendChild(document.createTextNode(JSON.stringify({ prefetch: [{ source: "list", urls: [dest(pickLang(guess), guess.code)], eagerness: "immediate" }] })));
           document.head.appendChild(spec);
         }
       } catch (e) {}
@@ -134,7 +140,7 @@ const rootLangs = (["en", "ar", "es", "fr", "de", "pt", "ru", "tr", "id", "hi", 
       };
       try { loc = await grabLoc(); } catch (e) {}
       var c = map.find(function (x) { return x.code === loc; }) || map.find(function (x) { return x.code === region; }) || map.find(function (x) { return x.code === "US"; });
-      go("/" + pickLang(c) + "/" + c.code.toLowerCase() + "/");
+      go(dest(pickLang(c), c.code));
     })();
   </script>
   {/* Owner 2026-12-18: the root wait must look like the app opening splash,

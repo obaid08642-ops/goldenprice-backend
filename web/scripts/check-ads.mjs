@@ -577,6 +577,7 @@ for (const marker of ["r.top>window.innerHeight+600", "q.top>window.innerHeight+
     // in-flow injection containment + slot inline-geometry scrub +
     // LCP-gated loader start must not regress.
     "function contain()", "function guardSlot(el)", "__rpContain",
+    "subtree:true", "creative(n)", "el.__rpCls",
     'po.observe({type:"largest-contentful-paint",buffered:true})',
     "setTimeout(go,2500)", "el.__rpVars"])
   if (!ads.includes(marker)) bad(`loader lost CLS/LCP guard ${marker}`);

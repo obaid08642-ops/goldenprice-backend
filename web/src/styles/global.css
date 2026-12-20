@@ -1064,3 +1064,22 @@ td a,th a{padding-inline:6px}
 .adslot[style*="--adh"]{height:calc(var(--adh) + 40px) !important;max-height:calc(var(--adh) + 40px) !important}
 @media(max-width:1023px){.adslot[style*="--adh"]{height:calc(var(--adhm,var(--adh)) + 40px) !important;max-height:calc(var(--adhm,var(--adh)) + 40px) !important}}
 .adslot iframe,.adslot img,.adslot ins{max-height:100% !important}
+/* Owner 2026-12-21: app bar — Apple mark looked cut and the green
+   download button grew over Android. Cause: .pw-ics{flex:1;min-width:0}
+   let the flex:1 button squeeze the icon row (icons overflowed/clipped
+   on narrow widths/long translations). The three platform marks now
+   keep a fixed 48px box each, side by side, the button sizes to its
+   label beside them, nothing shrinks or covers anything. */
+.pwa{flex-wrap:nowrap;width:max-content;max-width:calc(100vw - 16px)}
+.pwa .pw-ics{flex:none;gap:2px}
+.pwa .pw-ic{flex:none;width:48px;height:48px;padding:0}
+.pwa .pw-ic svg{width:22px;height:22px;flex:none;overflow:visible}
+.pwa .btn{flex:none;white-space:nowrap}
+.pwa .pw-x{flex:none;width:48px;height:48px;min-width:48px;padding:0}
+@media(max-width:430px){.pwa{gap:6px;padding:10px;inset-inline-end:8px;max-width:calc(100vw - 16px)}.pwa .pw-ic{width:44px;min-width:44px}.pwa .pw-x{width:40px;min-width:40px}.pwa .btn{padding-inline:12px;font-size:13px}}
+/* Remaining measured sub-48 targets (live mobile probe 2026-12-21):
+   footer links 34-47px wide, hero price link 46px tall, prose links
+   46px tall. SSR-sized floors, glyphs unchanged. */
+footer a{min-width:48px;justify-content:center}
+.plink{min-height:48px}
+.prose a,.faq a,.small a{padding-block:14px}
