@@ -20,7 +20,9 @@
 //   - related-search keyword data + the kw2 denylist: no provider or
 //     competitor brand phrases, and the denylist "*" set must keep
 //     covering every brand;
-//   - README.md (public repo front page).
+//   - README.md (public repo front page);
+//   - ai.txt root + .well-known copies: byte-identical, entry points
+//     announced, host-neutral (same bytes ship on both hosts).
 // Local administered/board prices keep their publisher name + date
 // (ministry, Aramco, شعبة الذهب, EU Weekly Oil Bulletin, Eurostat…):
 // that is the price-setter's identity, not our upstream, and is NOT
@@ -219,6 +221,32 @@ for (const rel of TEMPLATES) {
 // 8) README — public repo front page names no provider.
 if (fs.existsSync(path.join(ROOT, "README.md"))) check("README.md", read("README.md"));
 else failures.push("README.md: missing — gate not exercised");
+
+// 9) ai.txt ships twice (root + /.well-known/) from two static files, and
+// the root copy declares it mirrors the well-known one. Nothing pinned
+// that: the copies drifted (audit 2026-12-21 — the well-known copy had
+// lost the named-crawler sentence the root copy gained), so an AI tool
+// reading one path got a different policy statement than the other.
+// Pin byte-identity, the machine entry points both copies announce, and
+// host neutrality (the same bytes ship on apex and world, so a fixed
+// host name would be wrong on one of them).
+{
+  const rootAi = "web/public/ai.txt";
+  const wkAi = "web/public/.well-known/ai.txt";
+  if (!fs.existsSync(path.join(ROOT, rootAi)) || !fs.existsSync(path.join(ROOT, wkAi)))
+    failures.push("ai.txt: root or .well-known copy missing — gate not exercised");
+  else {
+    const a = read(rootAi);
+    const b = read(wkAi);
+    if (a !== b)
+      failures.push("ai.txt: root and .well-known copies differ — sync them byte-for-byte");
+    for (const entry of ["/llms.txt", "/llms-full.txt", "/sitemap.xml", "/sitemap-langs.json", "/openapi.json", "/mcp"])
+      if (!a.includes(entry)) failures.push(`ai.txt: entry point ${entry} no longer announced`);
+    if (/radarprice\.org|world\./i.test(a))
+      failures.push("ai.txt: names a fixed host — both hosts ship these bytes, keep it host-neutral");
+    check("ai.txt", a);
+  }
+}
 
 if (failures.length) {
   console.error(`check-source-names: FAIL (${failures.length})`);
