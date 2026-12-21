@@ -372,6 +372,53 @@ for (const file of walk(DIST)) {
   console.log(`check-links: legal/data-deletion/status breadcrumb pin exercised on ${counts.legal} legal + ${counts["data-deletion"]} data-deletion + ${counts.status} status page(s)`);
 }
 
+// WebSite inLanguage pin (audit 2026-12-21): the layout's top-level
+// WebSite node (Base.astro, slug === "" && !tail — the language-only
+// families and the country homes) carries a localized name/description
+// but declared no language, unlike every WebPage/FAQPage/Dataset node
+// the families emit. It now declares inLanguage = htmlLang, the
+// document's own language: bare lang on language-only families, the
+// region-qualified locale (lang-CC) on country homes — exactly what
+// <html lang> and the self hreflang carry. This gate already walks
+// every built page, so the pin lands here, additive: any page carrying
+// a top-level WebSite node carries exactly one, and its inLanguage
+// equals that page's <html lang>. Nested isPartOf WebSite stubs
+// (legal/data-deletion) are not top-level nodes and stay out of scope;
+// the Organization sibling deliberately gets no inLanguage (not an
+// Organization property). Pages whose family omits the layout nodes
+// (asset/coins/costs/cities/p-tail) are skipped, but a dist with no
+// WebSite node at all fails: both builds emit slug === "" families,
+// so the pin cannot pass vacuously.
+{
+  let webSitePages = 0;
+  for (const file of walk(DIST)) {
+    const page = urlOf(file);
+    const html = fs.readFileSync(file, "utf8");
+    const nodes = [];
+    for (const b of html.matchAll(/<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+      try {
+        const parsed = JSON.parse(b[1]);
+        for (const n of Array.isArray(parsed) ? parsed : [parsed]) {
+          if (n && Array.isArray(n["@graph"])) nodes.push(...n["@graph"]);
+          else if (n) nodes.push(n);
+        }
+      } catch { fail(page, "page carries an unparseable JSON-LD block (WebSite inLanguage pin)"); }
+    }
+    const sites = nodes.filter((n) => n["@type"] === "WebSite");
+    if (!sites.length) continue;
+    webSitePages++;
+    if (sites.length !== 1)
+      fail(page, `page has ${sites.length} top-level WebSite JSON-LD nodes, expected exactly 1`);
+    const langM = html.match(/<html\b[^>]*\blang=["']([^"']*)["']/i);
+    if (!langM) { fail(page, "page with a WebSite node has no <html lang> to compare inLanguage against"); continue; }
+    for (const n of sites)
+      if (n.inLanguage !== langM[1])
+        fail(page, `WebSite inLanguage "${n.inLanguage}" is not the document language "${langM[1]}" (<html lang>)`);
+  }
+  if (!webSitePages) fail("dist", "no page with a top-level WebSite node in dist — the WebSite inLanguage pin was not exercised");
+  else console.log(`check-links: WebSite inLanguage pin exercised on ${webSitePages} page(s)`);
+}
+
 if (!pages) { console.log("check-links: no pages found — gate not exercised"); process.exit(1); } // 0320: empty dist passed OK
 console.log(`check-links: ${pages} pages, ${links} hrefs scanned, ${checked} internal targets checked, ${crossHost} cross-host targets skipped (sister build's catalogue), ${broken.size} broken`);
 if (errs.length) { console.log("FAIL\n" + errs.slice(0, 40).join("\n") + (errs.length > 40 ? `\n… and ${errs.length - 40} more` : "")); process.exit(1); }
