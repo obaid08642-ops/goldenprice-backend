@@ -33,12 +33,26 @@ const sql = rawSql ? sqlFn : null;
 export { sql };
 
 // ---- batched writes: ticks (+daily OHLC), page hits, API hits ----
+// Both hit queues are hard-bounded by distinct keys: hitQueue keys carry
+// caller-controlled path/ref, apiHitQueue keys are per client per day, and
+// neither may grow with a distinct-key flood or a long database outage.
+// An in-flight flush batch reserves its slots (hit/apiFlushInflight), so
+// admission during a flush cannot fill the space the batch needs if the
+// flush fails and re-merges — re-merge therefore always fits and earlier
+// counts are preserved. Existing keys always aggregate and are never
+// evicted; only a NEW key at cap is refused, and every refused unit is
+// counted (droppedHits / droppedApiUsage in dbHealth), never silent.
 const MAX_QUEUED_TICKS = 20000;
-const MAX_QUEUED_HIT_KEYS = 10000;
+export const MAX_QUEUED_HIT_KEYS = 10000;
+export const MAX_QUEUED_API_HIT_KEYS = 20000; // aligns clients.js MAX_CACHED_KEYS
+const API_OVERFLOW_FLUSH_COOLDOWN_MS = 60000;
 const tickQueue = []; // {symbol, price, src, ts}
 const hitQueue = new Map(); // key -> {day,path,ref,country,device,lang,hits,queuedAt}
 const apiHitQueue = new Map(); // key -> {day,clientId,hits,credits,bytes,queuedAt}
 let droppedTicks = 0, droppedHits = 0;
+const droppedApiUsage = { hits: 0, credits: 0, bytes: 0 };
+let hitFlushInflight = 0, apiFlushInflight = 0;
+let apiOverflowFlush = null, lastApiOverflowFailAt = 0;
 const flusher = new WindowFlusher({ windowMs: DB_WINDOW_MS });
 flusher.register("ticks", { size: () => tickQueue.length, oldestAt: () => tickQueue[0]?.ts || 0, flush: flushTicks });
 flusher.register("pageHits", { size: () => hitQueue.size, oldestAt: () => hitQueue.values().next().value?.queuedAt || 0, flush: flushHits });
@@ -53,17 +67,44 @@ export async function flushDbBatches(reason = "manual") {
 // totals when it re-bases its in-memory counters, so batching can never
 // undercount a client's usage (weighted credits or response bytes).
 export function pendingApiUsage(clientId, sinceDay = "") {
+  const id = Number(clientId);
   const out = { hits: 0, credits: 0, bytes: 0 };
-  for (const r of apiHitQueue.values()) if (r.clientId === clientId && r.day >= sinceDay) { out.hits += r.hits; out.credits += r.credits; out.bytes += r.bytes; }
+  for (const r of apiHitQueue.values()) if (r.clientId === id && r.day >= sinceDay) { out.hits += r.hits; out.credits += r.credits; out.bytes += r.bytes; }
   return out;
 }
+// Returns false only for a NEW key refused at cap; an existing key always
+// aggregates, so an admitted client's counting is never broken by the cap.
 function queueApiUsage(clientId, { hits = 0, credits = 0, bytes = 0 }) {
   const day = new Date().toISOString().slice(0, 10);
   const key = `${day}|${clientId}`;
   const cur = apiHitQueue.get(key);
   if (cur) { cur.hits += hits; cur.credits += credits; cur.bytes += bytes; }
+  else if (apiHitQueue.size + apiFlushInflight >= MAX_QUEUED_API_HIT_KEYS) return false;
   else apiHitQueue.set(key, { day, clientId, hits, credits, bytes, queuedAt: Date.now() });
   flusher.poke();
+  return true;
+}
+// A new client at cap is billing-relevant, so before dropping anything we
+// try one coalesced emergency flush: with a healthy database it drains
+// the queue and the usage is admitted with zero loss. Concurrent overflow
+// callers share that single attempt, and after a failed attempt a
+// cooldown stops a distinct-client flood from turning into a flush-retry
+// storm against a down database. Only usage still refused after that is
+// dropped, counted unit-for-unit in droppedApiUsage.
+async function queueApiUsageOrDrop(clientId, usage) {
+  if (queueApiUsage(clientId, usage)) return;
+  if (apiOverflowFlush) {
+    await apiOverflowFlush.catch(() => {});
+    if (queueApiUsage(clientId, usage)) return;
+  } else if (Date.now() - lastApiOverflowFailAt >= API_OVERFLOW_FLUSH_COOLDOWN_MS) {
+    apiOverflowFlush = (async () => { await flushDbBatches("api-queue-full").catch(() => {}); })();
+    try { await apiOverflowFlush; } finally { apiOverflowFlush = null; }
+    if (queueApiUsage(clientId, usage)) return;
+    lastApiOverflowFailAt = Date.now();
+  }
+  droppedApiUsage.hits += usage.hits || 0;
+  droppedApiUsage.credits += usage.credits || 0;
+  droppedApiUsage.bytes += usage.bytes || 0;
 }
 
 async function flushTicks() {
@@ -105,6 +146,7 @@ async function flushHits() {
   const batch = [...hitQueue.values()];
   if (!batch.length) return 0;
   hitQueue.clear();
+  hitFlushInflight = batch.length; // reserve slots for a failure re-merge
   try {
     await sql`INSERT INTO page_hits (day, path, ref, country, device, lang, hits)
       SELECT day, path, ref, country, device, lang, hits FROM unnest(
@@ -119,18 +161,25 @@ async function flushHits() {
   } catch (e) {
     for (const r of batch) mergeHit(r);
     throw e;
+  } finally {
+    hitFlushInflight = 0;
   }
 }
 function mergeHit(r) {
   const key = [r.day, r.path, r.ref, r.country, r.device, r.lang].join("\u0000");
   const cur = hitQueue.get(key);
-  if (cur) cur.hits += r.hits; else hitQueue.set(key, r);
+  if (cur) cur.hits += r.hits;
+  // The inflight reservation guarantees room; this cap is the backstop so
+  // re-merge can never push the queue past MAX_QUEUED_HIT_KEYS.
+  else if (hitQueue.size >= MAX_QUEUED_HIT_KEYS) droppedHits += r.hits;
+  else hitQueue.set(key, r);
 }
 
 async function flushApiHits() {
   const batch = [...apiHitQueue.values()];
   if (!batch.length) return 0;
   apiHitQueue.clear();
+  apiFlushInflight = batch.length; // reserve slots for a failure re-merge
   try {
     await sql`INSERT INTO api_hits (day, client_id, hits, credits, bytes)
       SELECT day, client_id, hits, credits, bytes FROM unnest(
@@ -145,9 +194,16 @@ async function flushApiHits() {
     for (const r of batch) {
       const key = `${r.day}|${r.clientId}`;
       const cur = apiHitQueue.get(key);
-      if (cur) { cur.hits += r.hits; cur.credits += r.credits; cur.bytes += r.bytes; } else apiHitQueue.set(key, r);
+      if (cur) { cur.hits += r.hits; cur.credits += r.credits; cur.bytes += r.bytes; }
+      // Inflight reservation guarantees room; cap is the backstop, and any
+      // unit it ever refuses is counted, not silently lost.
+      else if (apiHitQueue.size >= MAX_QUEUED_API_HIT_KEYS) {
+        droppedApiUsage.hits += r.hits; droppedApiUsage.credits += r.credits; droppedApiUsage.bytes += r.bytes;
+      } else apiHitQueue.set(key, r);
     }
     throw e;
+  } finally {
+    apiFlushInflight = 0;
   }
 }
 
@@ -435,25 +491,30 @@ export async function deleteTgLocalAlert(id, chatId) { if (!sql) return 0; const
 // previous CURRENT_DATE bucketing.
 export async function recordHit(p, ref, country, device, lang) {
   if (!sql || !EGRESS_SAVER.pageHits) return; // paused by egress saver
-  const r = { day: new Date().toISOString().slice(0, 10), path: p, ref: ref || "", country: country || "", device: device || "", lang: lang || "", hits: 1, queuedAt: Date.now() };
+  // Key fields are caller-controlled: bound each one's length (the server
+  // already slices path/ref/country to these sizes) so the key cap also
+  // bounds queued bytes, not just entry count.
+  const r = { day: new Date().toISOString().slice(0, 10), path: String(p || "").slice(0, 200), ref: String(ref || "").slice(0, 100), country: String(country || "").slice(0, 2), device: String(device || "").slice(0, 16), lang: String(lang || "").slice(0, 16), hits: 1, queuedAt: Date.now() };
   const key = [r.day, r.path, r.ref, r.country, r.device, r.lang].join("\u0000");
   const cur = hitQueue.get(key);
   if (cur) cur.hits++;
-  else if (hitQueue.size >= MAX_QUEUED_HIT_KEYS) { droppedHits++; return; }
+  else if (hitQueue.size + hitFlushInflight >= MAX_QUEUED_HIT_KEYS) { droppedHits++; return; }
   else hitQueue.set(key, r);
   flusher.poke();
 }
 export async function recordApiHit(clientId, credits = 1) {
-  if (!sql || !clientId) return;
+  const id = Number(clientId);
+  if (!sql || !Number.isSafeInteger(id) || id <= 0) return;
   const c = Math.max(1, Math.round(Number(credits) || 1));
-  queueApiUsage(clientId, { hits: 1, credits: c });
+  await queueApiUsageOrDrop(id, { hits: 1, credits: c });
 }
 // Response bytes are known only after the body is built; they join the same
 // batched queue (no extra database touch per request) and land in the same
 // window flush as the hit/credits they belong to.
 export async function recordApiBytes(clientId, bytes) {
-  if (!sql || !clientId || !(bytes > 0)) return;
-  queueApiUsage(clientId, { bytes: Math.round(bytes) });
+  const id = Number(clientId);
+  if (!sql || !Number.isSafeInteger(id) || id <= 0 || !(bytes > 0)) return;
+  await queueApiUsageOrDrop(id, { bytes: Math.round(bytes) });
 }
 export async function apiStats(days = 30) {
   if (!sql) return { total: 0, byDay: [], topClients: [] };
@@ -519,8 +580,10 @@ export function dbHealth() {
     windowMin: DB_WINDOW_MS / 60000,
     ...touchTracker.stats(),
     batch: flusher.stats(),
+    queueCaps: { pageHitKeys: MAX_QUEUED_HIT_KEYS, apiHitKeys: MAX_QUEUED_API_HIT_KEYS },
     droppedTicks,
     droppedHits,
+    droppedApiUsage: { ...droppedApiUsage },
     caches: {
       overview: overviewCache.stats(),
       emailAlerts: emailAlertsCache.stats(),
