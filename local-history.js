@@ -28,18 +28,39 @@ const sha256 = (s) => crypto.createHash("sha256").update(String(s)).digest("hex"
 // publish month-precision dates; the precision is stored, never invented)
 export function parseEffectiveDate(raw) {
   const s = String(raw || "").trim();
-  let m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
-  if (m) return { date: `${m[1]}-${m[2]}-${m[3]}`, precision: "day" };
+  // Real calendar dates only, fully anchored. The old prefix match
+  // accepted 2026-13-40 / 2026-02-31 / trailing junk verbatim; the
+  // DATE cast then failed the whole 200-row chunk insert, so one bad
+  // data row silently blocked every observation on every daily run.
+  let m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (m) {
+    const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
+    const dt = new Date(Date.UTC(y, mo - 1, d));
+    if (y < 1900 || dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+    return { date: `${m[1]}-${m[2]}-${m[3]}`, precision: "day" };
+  }
   m = s.match(/^(\d{4})-(\d{2})$/);
-  if (m) return { date: `${m[1]}-${m[2]}-01`, precision: "month" };
+  if (m && Number(m[1]) >= 1900 && Number(m[2]) >= 1 && Number(m[2]) <= 12)
+    return { date: `${m[1]}-${m[2]}-01`, precision: "month" };
   return null;
 }
 
+// A stored price is a JSON number > 0. Number() coercion turned true
+// into 1, "" and [] into 0 — fabricated prices in an append-only
+// history that can never be corrected in place.
+const isPrice = (v) => typeof v === "number" && Number.isFinite(v) && v > 0;
+
 function obs(base, field, value, extra = {}) {
-  if (value == null || !Number.isFinite(Number(value))) return null;
+  if (!(isPrice(value) || (extra.allowZero && value === 0))) return null;
+  // A range whose high end is missing/non-numeric/below the low end is
+  // malformed data, not a range: drop it instead of storing NaN or an
+  // inverted interval. (Making-charge min may legitimately be 0, so
+  // that caller passes allowZero for the low end only.)
+  const vh = "valueHigh" in extra ? extra.valueHigh : null;
+  if (vh !== null && !(typeof vh === "number" && Number.isFinite(vh) && vh >= value)) return null;
   const o = {
     series: base.series, country: base.country, field,
-    value: Number(value), valueHigh: extra.valueHigh ?? null,
+    value, valueHigh: vh,
     currency: extra.currency || base.currency, unit: extra.unit || base.unit,
     effectiveDate: base.effectiveDate, datePrecision: base.datePrecision,
     sourceName: extra.sourceName || base.sourceName || null,
@@ -76,7 +97,7 @@ export function fuelObservations(cc, fuel) {
     if (!t || !t.label) continue;
     const extra = { currency: t.cur || fuel.cur };
     const o = Array.isArray(t.range)
-      ? obs(base, `tier:${t.label}`, t.range[0], { ...extra, valueHigh: Number(t.range[1]) })
+      ? obs(base, `tier:${t.label}`, t.range[0], { ...extra, valueHigh: t.range[1] })
       : obs(base, `tier:${t.label}`, t.value, extra);
     if (o) out.push(o);
   }
@@ -100,21 +121,24 @@ export function goldObservations(cc, row) {
   };
   const out = [];
   for (const [karat, v] of Object.entries(row.grams || {})) {
+    if (!/^\d{1,2}$/.test(karat)) continue;
     const o = obs(base, `karat${karat}_sell`, v);
     if (o) out.push(o);
   }
   for (const [karat, v] of Object.entries(row.buyGrams || {})) {
+    if (!/^\d{1,2}$/.test(karat)) continue;
     const o = obs(base, `karat${karat}_buy`, v);
     if (o) out.push(o);
   }
   const r = row.range;
-  if (r && Number.isFinite(Number(r.min)) && Number.isFinite(Number(r.max))) {
+  if (r && typeof r.min === "number" && Number.isFinite(r.min) && r.min >= 0
+      && typeof r.max === "number" && Number.isFinite(r.max) && r.max >= r.min) {
     const rEff = parseEffectiveDate(r.date) || eff;
     const rBase = { ...base, series: "gold_making_range", unit: r.unit || "per_gram",
       effectiveDate: rEff.date, datePrecision: rEff.precision,
       sourceName: r.src || base.sourceName, sourceUrl: r.url || base.sourceUrl,
       quoteHash: r.quote ? sha256(r.quote) : base.quoteHash };
-    const o = obs(rBase, "range", r.min, { valueHigh: Number(r.max) });
+    const o = obs(rBase, "range", r.min, { valueHigh: r.max, allowZero: true });
     if (o) out.push(o);
   }
   return out;
@@ -192,7 +216,9 @@ export async function insertObservations(sql, observations, origin) {
   for (let i = 0; i < observations.length; i += 200) {
     const chunk = observations.slice(i, i + 200);
     const col = (k) => chunk.map((o) => o[k]);
-    const res = await sql`INSERT INTO local_price_observations
+    let res;
+    try {
+      res = await sql`INSERT INTO local_price_observations
       (series, country, field, value, value_high, currency, unit, effective_date,
        date_precision, source_name, source_url, quote_hash, dedupe_key, origin)
       SELECT s, c, f, v, vh, cur, u, d::date, dp, sn, su, qh, dk, ${origin}
@@ -203,6 +229,13 @@ export async function insertObservations(sql, observations, origin) {
         ${col("dedupeKey")}::text[])
       AS t(s, c, f, v, vh, cur, u, d, dp, sn, su, qh, dk)
       ON CONFLICT (dedupe_key) DO NOTHING RETURNING 1`;
+    } catch (e) {
+      // One rejected chunk must not block every later chunk (and, via
+      // the daily re-run, all history capture) — log and continue; the
+      // idempotent dedupe key makes the next run retry exactly these.
+      console.error("local-history chunk insert failed (continuing)", e.message || e);
+      continue;
+    }
     inserted += res.length;
   }
   return inserted;

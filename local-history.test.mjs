@@ -120,4 +120,39 @@ assert.deepEqual(await mod.ingestLocalHistory(null), { skipped: "no database" })
 const broken = () => Promise.reject(new Error("boom"));
 assert.match((await mod.ingestLocalHistory(broken)).error, /boom/);
 
-console.log("local-history tests OK (census, precedence, tiers, range, tola, month precision, idempotency, append-on-change, query filters, fail-safe)");
+
+// --- poison rows: impossible dates / coerced values never reach the DB ---
+// parseEffectiveDate used to accept 2026-13-40 and 2026-02-31 verbatim:
+// the DATE cast then failed the WHOLE 200-row chunk insert, so one bad
+// data row silently blocked every observation, daily, forever. Values
+// were Number()-coerced (true -> 1, "" -> 0, [] -> 0) and a tier range
+// missing its high end stored valueHigh = NaN.
+for (const bad of ["2026-13-40", "2026-02-31", "2026-02-29", "2026-00-10", "2026-13", "2026-00", "2026-12-09junk", "0000-01-01"])
+  assert.equal(mod.parseEffectiveDate(bad), null, `impossible date rejected: ${bad}`);
+assert.deepEqual(mod.parseEffectiveDate("2028-02-29"), { date: "2028-02-29", precision: "day" }, "leap day kept");
+assert.deepEqual(mod.fuelObservations("EG", { cur: "EGP", date: "2026-13-40", petrol95: 24 }), [], "bad date drops the row, not the batch");
+const coerced = mod.fuelObservations("EG", { cur: "EGP", date: "2026-12-01", petrol95: true, diesel: "", lpg: [], kerosene: -5,
+  tiers: [{ label: "no-high", range: [10] }, { label: "inverted", range: [30, 20] }, { label: "ok", range: [10, 20] }] });
+assert.deepEqual(coerced.map((o) => o.field), ["tier:ok"], "only the well-formed tier survives coercion checks");
+assert.equal(coerced[0].valueHigh, 20);
+const goldBad = mod.goldObservations("EG", { cur: "EGP", date: "2026-12-01",
+  grams: { "24": true, x: 5, "21": 5337.5 }, range: { min: 200, max: 100 } });
+assert.deepEqual(goldBad.map((o) => o.field), ["karat21_sell"], "boolean gram price, non-karat key and inverted range dropped");
+
+// --- one failing chunk does not block the chunks after it ---
+{
+  let calls = 0;
+  const flakySql = (strings) => {
+    if (!strings.join("?").includes("INSERT INTO")) return Promise.resolve([]);
+    calls += 1;
+    if (calls === 1) return Promise.reject(new Error("chunk boom"));
+    return Promise.resolve([{ "?column?": 1 }]);
+  };
+  const many = Array.from({ length: 201 }, (_, i) => ({ series: "fuel", country: "EG", field: "petrol95",
+    value: i + 1, valueHigh: null, currency: "EGP", unit: "litre", effectiveDate: "2026-12-01",
+    datePrecision: "day", sourceName: null, sourceUrl: null, quoteHash: null, dedupeKey: `k${i}` }));
+  assert.equal(await mod.insertObservations(flakySql, many, "capture"), 1, "second chunk still inserted after first failed");
+  assert.equal(calls, 2);
+}
+
+console.log("local-history tests OK (census, precedence, tiers, range, tola, month precision, idempotency, append-on-change, query filters, fail-safe, poison rows, chunk isolation)");

@@ -113,3 +113,28 @@ test("registryDescriptor: shapes the Phase 5 registry record, null-safe (§16 de
   assert.equal(registryDescriptor(assetSource(NICKEL)).backupSource, "Radar Price");
   assert.equal(registryDescriptor(null), null);
 });
+
+test("prototype keys are unknown units/currencies/arguments, never NaN", () => {
+  // "constructor"/"toString" are inherited Object.prototype members: an
+  // `in` lookup found them, so these returned NaN (serialised as null)
+  // instead of the documented unknown-unit/currency error, and
+  // additionalProperties:false waved them through as known arguments.
+  for (const bad of ["constructor", "toString", "hasOwnProperty", "__proto__"]) {
+    assert.throws(() => convertQuantity(1, bad, "gram"), /unknown unit/, bad);
+    assert.throws(() => convertQuantity(1, "gram", bad), /unknown unit/, bad);
+    assert.throws(() => convertCurrencyAmount(1, bad, "USD", { EUR: 0.9 }), /unknown currency/, bad);
+    assert.throws(() => convertCurrencyAmount(1, "USD", bad, { EUR: 0.9 }), /unknown currency/, bad);
+    assert.match(validateArgs(TOOL_DEFS[0].inputSchema, { [bad]: 1 }), /unknown argument/, bad);
+  }
+  // Non-finite / non-numeric amounts and rates are errors, not NaN/Infinity.
+  assert.throws(() => convertQuantity(Infinity, "gram", "kilogram"), /amount/);
+  assert.throws(() => convertQuantity(NaN, "gram", "kilogram"), /amount/);
+  assert.throws(() => convertQuantity("5", "gram", "kilogram"), /amount/);
+  assert.throws(() => convertCurrencyAmount(Infinity, "USD", "EUR", { EUR: 0.9 }), /amount/);
+  assert.throws(() => convertCurrencyAmount(1, "EUR", "USD", { EUR: "0.9" }), /unknown currency/);
+  assert.throws(() => convertCurrencyAmount(1, "EUR", "USD", { EUR: 0 }), /unknown currency/);
+  // Real conversions are unchanged.
+  assert.throws(() => convertCatalogQuantity(GOLD, Infinity, "gram", "tola"), /amount/);
+  assert.ok(near(convertQuantity(1, "kilogram", "gram"), 1000));
+  assert.ok(near(convertCurrencyAmount(90, "EUR", "USD", { EUR: 0.9 }).converted, 100));
+});

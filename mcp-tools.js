@@ -15,10 +15,21 @@ export const GLOBAL_UNITS = {
   volume: { litre: 1, millilitre: 0.001, gallon_us: 3.785411784, barrel_oil: 158.987294928, cubic_meter: 1000, cubic_foot: 28.316846592 },
   energy: { mmbtu: 1, btu: 0.000001, therm: 0.1, kwh: 0.003412141633, gigajoule: 0.94781712 },
 };
-const unitDimension = (u) => Object.keys(GLOBAL_UNITS).find((d) => u in GLOBAL_UNITS[d]) || null;
+// Own-property lookup only: `u in table` also matches inherited
+// Object.prototype members, so "constructor"/"toString" used to pass as
+// units and the conversion silently returned NaN (serialised as null)
+// instead of the unknown-unit error. Same rule for currency rates and
+// argument names below.
+const hasOwn = (o, k) => o != null && Object.prototype.hasOwnProperty.call(o, k);
+const unitDimension = (u) => Object.keys(GLOBAL_UNITS).find((d) => hasOwn(GLOBAL_UNITS[d], u)) || null;
+const finiteAmount = (amount) => {
+  if (typeof amount !== "number" || !Number.isFinite(amount)) throw new Error("amount must be a finite number");
+  return amount;
+};
 
 /** Convert a quantity between two generic units of one dimension. Throws Error with a stable message on unknown units or a dimension mismatch. */
 export function convertQuantity(amount, fromUnit, toUnit) {
+  finiteAmount(amount);
   const df = unitDimension(fromUnit), dt = unitDimension(toUnit);
   if (!df) throw new Error(`unknown unit ${fromUnit}`);
   if (!dt) throw new Error(`unknown unit ${toUnit}`);
@@ -41,6 +52,7 @@ export function priceInUnit(canonicalPrice, entry, unitKey) {
 }
 /** Quantity conversion using an asset's own catalog units (e.g. GOLD gram <-> tola). Returns null when either unit is not one of the asset's units. */
 export function convertCatalogQuantity(entry, amount, fromUnit, toUnit) {
+  finiteAmount(amount);
   const ff = catalogUnitFactor(entry, fromUnit), ft = catalogUnitFactor(entry, toUnit);
   if (ff == null || ft == null) return null;
   return (amount * ff) / ft;
@@ -49,7 +61,13 @@ export function convertCatalogQuantity(entry, amount, fromUnit, toUnit) {
 // ---- currency conversion ----
 // rates: { CODE: units per 1 USD } with USD itself = 1 (the /v1/rates map).
 export function convertCurrencyAmount(amount, from, to, rates) {
-  const rf = from === "USD" ? 1 : rates?.[from], rt = to === "USD" ? 1 : rates?.[to];
+  finiteAmount(amount);
+  const rateOf = (code) => {
+    if (code === "USD") return 1;
+    const r = hasOwn(rates, code) ? rates[code] : null;
+    return typeof r === "number" && Number.isFinite(r) && r > 0 ? r : null;
+  };
+  const rf = rateOf(from), rt = rateOf(to);
   if (!rf) throw new Error(`unknown currency ${from}`);
   if (!rt) throw new Error(`unknown currency ${to}`);
   return { converted: (amount / rf) * rt, rate: rt / rf };
@@ -141,7 +159,7 @@ const TYPE_OK = {
 export function validateArgs(schema, args) {
   if (args == null || typeof args !== "object" || Array.isArray(args)) return "arguments must be an object";
   const props = schema?.properties || {};
-  if (schema?.additionalProperties === false) for (const k of Object.keys(args)) if (!(k in props)) return `unknown argument ${k}`;
+  if (schema?.additionalProperties === false) for (const k of Object.keys(args)) if (!hasOwn(props, k)) return `unknown argument ${k}`;
   for (const k of schema?.required || []) if (args[k] === undefined) return `missing required argument ${k}`;
   for (const [k, spec] of Object.entries(props)) {
     const v = args[k];
