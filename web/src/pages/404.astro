@@ -1,9 +1,10 @@
 ---
 import { SITE_NAME } from "../lib/paths";
-import { LANG_CODES, ALL_LANGS, CURRENT_HOST, HOST_BASE } from "../data/languages";
+import { LANG_CODES, ALL_LANGS, CURRENT_HOST, HOST_BASE, hostOf } from "../data/languages";
 import { COUNTRIES, allLangsFor } from "../data/countries";
 import { CORE, TAIL } from "../data/assets";
 import { COMPARISONS } from "../data/comparisons";
+import { CITY_COUNTRIES, cityList } from "../data/cities";
 // Matrix rescue (2026-12-10 crawler-log pass): crawlers and shared links
 // enumerate unpublished lang×country×asset cells — tail assets under a
 // country path (they live at /<lang>/p/<slug>/), core assets in lite
@@ -26,6 +27,22 @@ const rescue = JSON.stringify({
   // made-up comparison slug stays an honest 404 instead of redirecting
   // to a second 404.
   cmpSlugs: COMPARISONS.map((c) => `radar-price-vs-${c.slug}`),
+  // City pages are the one world-build-only family whose English copy
+  // has no apex handover rule (English is built on both hosts, and the
+  // generated redirects only hand over foreign languages), so an apex
+  // /en/<cc>/cities/… request lands here even though the exact page is
+  // published on the world host. Map each city country to the languages
+  // its city pages are published in and its real city slugs, so the
+  // rescue can send the request to that exact page instead of
+  // downgrading it to the country home. The language set is derived
+  // build-independently — allLangsFor() filtered to English + the
+  // world-host languages equals cityLangs() on the world build
+  // (world LANG_CODES ∩ the country's languages), while cityLangs()
+  // itself is empty on the main build by design.
+  cityPages: Object.fromEntries(CITY_COUNTRIES.map((cc) => [cc.toLowerCase(), {
+    langs: allLangsFor(COUNTRIES.find((c) => c.code === cc)!).filter((l) => l === "en" || hostOf(l) === "world"),
+    cities: cityList(cc).map((c) => c.slug),
+  }])),
 });
 ---
 <!doctype html><html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>404 – {SITE_NAME}</title><meta name="description" content="Page not found. Go to the live gold, silver, metal, crypto and currency prices on Radar Price." /><meta name="robots" content="noindex" /><meta name="theme-color" content="#141d33" /><meta name="color-scheme" content="light dark" /><link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="icon" href="/favicon.ico" sizes="any" /><link rel="manifest" href="/manifest.webmanifest" />
@@ -133,7 +150,7 @@ const rescue = JSON.stringify({
 
   // Nearest published equivalent for an unpublished matrix cell, or null.
   function nearest() {
-    const [l, cc, slug] = seg;
+    const [l, cc, slug, detail] = seg;
     if (!own(R.hostOf, l)) return null;
     const base = R.hostOf[l] === R.currentHost ? "" : R.hosts[R.hostOf[l]];
     const LITE_PAGES = ["", "gold", "rates", "calculators", "silver", "platinum", "palladium"];
@@ -159,14 +176,35 @@ const rescue = JSON.stringify({
     // English) is the nearest in-country equivalent.
     if (slug && R.core.includes(slug) && R.lite.includes(cc) && !LITE_PAGES.includes(slug))
       return (primary ? base : "") + "/" + (primary ? l : "en") + "/" + cc + "/gold/";
+    // City index/detail in a city country: the exact page is published
+    // on the world host in English and the country's world-host
+    // languages (see cityPages above), so rescue to it — a validated
+    // city slug keeps its detail page, an unknown one lands on the
+    // real index rather than a second 404. A primary main-host
+    // language (tr/id/hi/ur) publishes no city page anywhere; it keeps
+    // the language-preserving country-home fallback below. A language
+    // the country does not publish already falls back to English
+    // below, so it gets the English city page, not the English home.
+    if (slug === "cities" && own(R.cityPages, cc)) {
+      const cp = R.cityPages[cc];
+      const cityLang = cp.langs.includes(l) ? l : primary ? null : "en";
+      if (cityLang) {
+        const city = detail && cp.cities.includes(detail) ? detail + "/" : "";
+        const cityPath = "/" + cityLang + "/" + cc + "/cities/" + city;
+        // Already on the exact world page (a real page, so this 404
+        // should not have been served): never redirect onto itself.
+        if (R.currentHost === "world" && cityPath === location.pathname) return null;
+        return R.hosts.world + cityPath;
+      }
+    }
     // A language this country does not publish: the English cell exists
     // for every country (core assets; lite handled above).
     if (!primary && (!slug || R.core.includes(slug) || LITE_PAGES.includes(slug)))
       return "/" + "en/" + cc + "/" + (slug ? slug + "/" : "");
     // costs/coins exist only where the data does: fall back to the
-    // country home in the requested (or English) language. 0245: cities
-    // is the same shape (only some countries, only cityLangs languages,
-    // index and city detail alike) and was missing from this branch.
+    // country home in the requested (or English) language. Cities
+    // reach here only for a non-city country or a primary main-host
+    // language with no city page (handled above otherwise).
     if (slug === "costs" || slug === "coins" || slug === "cities")
       return (primary ? base : "") + "/" + (primary ? l : "en") + "/" + cc + "/";
     // Wrong host for an otherwise published cell (the redirect rules

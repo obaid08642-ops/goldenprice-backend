@@ -18,6 +18,7 @@
 // the egress guard counts what actually leaves.
 import crypto from "node:crypto";
 import zlib from "node:zlib";
+import { acceptsGzip } from "./api-limits.js";
 
 // A cache bound must be a bound even when misconfigured: a non-finite cap
 // falls back to the default, a negative one clamps to zero (retain
@@ -219,7 +220,12 @@ export function sendSnapshot(req, res, { entry, hit }, maxAgeSec) {
   // (#478): snapshot routes bypass res.json/gzipJson, so without this the
   // cap would miss overview/chart/rates/price/local entirely. A 304 above
   // sends no body and reports nothing.
-  if (/\bgzip\b/.test(String(req.headers["accept-encoding"] || "")) && entry.gz.length < entry.json.length) {
+  // acceptsGzip honours q values / "*" / identity: "gzip;q=0" is an
+  // explicit refusal and gets the identity buffer, never entry.gz.
+  // The ETag above is the identity body's hash for both variants and
+  // Vary: Accept-Encoding is always sent, so a shared/private cache
+  // can never replay the gzip variant to a client that refused it.
+  if (acceptsGzip(req.headers["accept-encoding"]) && entry.gz.length < entry.json.length) {
     res.set({ "Content-Encoding": "gzip", "Content-Length": String(entry.gz.length) });
     req.onApiBytes?.(entry.gz.length);
     return res.end(entry.gz);

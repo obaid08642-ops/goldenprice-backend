@@ -10,7 +10,7 @@
 import { makeSql, createPool } from "./pg-sql-tag.js";
 import { pruneGatewayFlushClaims } from "./gateway/backend/flush-prune.js";
 import crypto from "node:crypto";
-import { CadenceCache, KeyedCadenceCache, WindowFlusher, TouchTracker, aggregateTicks, mergeQueuedTicks, applyQueuedDaily, cuModel, windowMsFromEnv, egressSaverFromEnv } from "./db-cadence.js";
+import { CadenceCache, KeyedCadenceCache, WindowFlusher, TouchTracker, aggregateTicks, mergeQueuedTicks, applyQueuedDaily, cuModel, windowMsFromEnv, egressSaverFromEnv, clampIntRange } from "./db-cadence.js";
 
 const URL = process.env.DATABASE_URL || "";
 const rawSql = URL ? makeSql(createPool(URL)) : null;
@@ -333,7 +333,7 @@ const symbolsCache = new CadenceCache({
 
 export async function dailyHistory(symbol, days = 365) {
   if (!sql) return null;
-  days = Math.min(EGRESS_SAVER.maxHistoryDays, Math.max(1, Number(days) || 365));
+  days = clampIntRange(days, 365, EGRESS_SAVER.maxHistoryDays);
   if (EGRESS_SAVER.enabled) days = [30, 90, 365, 1825, 3650].find((b) => days <= b) || 3650;
   const rows = await historyCache.get(`${symbol}|${days}`, async () => sql`SELECT to_char(day,'YYYY-MM-DD') AS date, close AS value, open, high, low, src
     FROM price_daily WHERE symbol = ${symbol} AND day >= (now() AT TIME ZONE 'UTC')::date - ${days}::int
@@ -344,6 +344,7 @@ export async function dailyHistory(symbol, days = 365) {
 
 export async function recentTicks(symbol, hours = 24) {
   if (!sql) return null;
+  hours = clampIntRange(hours, 24, 720);
   const rows = await ticksCache.get(`${symbol}|${hours}`, async () => sql`SELECT ts, price AS value FROM price_ticks
     WHERE symbol = ${symbol} AND ts >= now() - (${hours}::int * interval '1 hour') ORDER BY ts`);
   return mergeQueuedTicks(rows, tickQueue, symbol, Date.now() - hours * 3600 * 1000);

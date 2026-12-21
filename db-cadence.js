@@ -57,6 +57,24 @@ export function windowMsFromEnv(env = process.env) {
   return Math.min(60, Math.max(1, min)) * 60 * 1000;
 }
 
+// Integer range for history/ticks lookbacks, normalised at the database
+// boundary (db.js dailyHistory/recentTicks) before the value reaches a
+// keyed-cache key or an `::int` SQL parameter. The public routes only
+// capped the top (Math.min(720, Number(req.query.hours))), so fractional
+// spellings (24.5, 24.500001, ...), NaN (hours=abc) and negatives flowed
+// through verbatim: each fractional spelling minted a distinct
+// ticksCache/historyCache key — one database query per spelling and
+// eviction of legitimate entries, defeating the cadence cache — and a
+// non-integer/NaN was bound to an ::int cast. Floor (never fetch more
+// than asked), clamp to [1, max], and fall back on missing/malformed/0
+// exactly as dailyHistory's old `Number(days) || 365` did.
+export function clampIntRange(value, fallback, max) {
+  const cap = Math.max(1, Math.floor(Number(max)) || 1);
+  const n = Number(value);
+  if (Number.isNaN(n) || n === 0) return Math.min(cap, Math.max(1, Math.floor(Number(fallback)) || 1));
+  return Math.min(cap, Math.max(1, Math.floor(n)));
+}
+
 // Next epoch-aligned window boundary strictly after `now`. Alignment is the
 // point: independent 15-minute TTLs expiring at scattered offsets would
 // wake the compute every few minutes and defeat scale-to-zero.
