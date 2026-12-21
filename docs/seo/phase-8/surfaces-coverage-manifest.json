@@ -37,11 +37,11 @@
    "country_layers_with_at_least_1_evidenced": "2033/67725"
   },
   "installed_local_forms": {
-   "phrases": 3642,
+   "phrases": 3627,
    "combos": 109,
    "slugs": 157,
    "langs_recounted": 64,
-   "note": "merged in code; live state is a separate layer and is not claimed here. 2026-12-20: 2 en-us Nasdaq-100 local forms removed (page displays Nasdaq Composite ^IXIC), 3699 -> 3697; linguistic audit 2026-12-20 removed 55 more (43 parallel/free-market family + 1 en free-market + 6 reversed pair direction + 3 price-target + 2 normalized duplicates), 3697 -> 3642"
+   "note": "merged in code; live state is a separate layer and is not claimed here. 2026-12-20: 2 en-us Nasdaq-100 local forms removed (page displays Nasdaq Composite ^IXIC), 3699 -> 3697; linguistic audit 2026-12-20 removed 55 more (43 parallel/free-market family + 1 en free-market + 6 reversed pair direction + 3 price-target + 2 normalized duplicates), 3697 -> 3642; suspects121 re-verification 2026-12-21 removed 15 more (8 confirmed-new deletions + 7 outside-121 same-cell entity collisions: hi tron train x4 extra, hi xrp snake x1 extra, fr lvmh fashion-prize x2), 3642 -> 3627; 5 phase3 heading artifacts fixed in place (count unchanged)"
   },
   "surfaces_staged": {
    "total": 3422,
@@ -378,7 +378,7 @@
    "publishable": false,
    "displayable_today": 0,
    "note": "installed_local_forms (3642 combo phrases after the 2026-12-20 Nasdaq-100 removal and linguistic-audit removals) + 645 phase3 = 4287; cond43 (40 after linguistic-audit removals) and cond48-decisions (10) are counted in their own layers. Language-level phrases render on asset pages of that language only; place/currency-specific candidates were excluded rather than claimed for every market of the language.",
-   "total_installed_evidenced_in_code": 4287
+   "total_installed_evidenced_in_code": 4272
   },
   "phase4_remaining137_2026_12_19": {
    "scope": "remaining 137 catalogue assets x 18 languages (ar en es pt fr de it tr ru fa ur hi bn id zh ja ko vi), gate-reviewed 2026-12-19",
@@ -547,6 +547,32 @@
    "publishable": false,
    "displayable_today": 0,
    "note": "Automated script/lexicon/structure audit, no native-speaker claim. Every confirmed defective phrase removed (sound twins kept); citations of removed phase3/cond43 phrases removed from records in the same PR. Suspected 121 left untouched pending human/native review."
+  },
+  "suspects121_reverification_2026_12_21": {
+   "date": "2026-12-21",
+   "suspected_rows": 121,
+   "sound_documented": 78,
+   "unresolved_not_removed": 21,
+   "confirmed_defects": 22,
+   "confirmed_already_removed_2026_12_20": 9,
+   "confirmed_new": 13,
+   "fixed_in_place": 5,
+   "removed_from_13": 8,
+   "removed_outside_121_same_cells": 7,
+   "removed_total": 15,
+   "examined_before": 4337,
+   "examined_after": 4322,
+   "local_forms_before": 3642,
+   "local_forms_after": 3627,
+   "phase3_before": 645,
+   "phase3_after": 645,
+   "cond43_after": 40,
+   "cond48_after": 10,
+   "native_review_langs": "0/97",
+   "guard": "check-kw2 section 16 (heading artifacts, price-today+language-name template, entity collisions; negative tests) + denylist patterns da/en/hi/id/fr/de/zh",
+   "publishable": false,
+   "displayable_today": 0,
+   "note": "Deeper re-verification of the 121 suspected rows (origin records + literal web checks, no native-speaker claim): 78 sound documented and 21 unresolved left untouched; 9 confirmed duplicates were already removed 2026-12-20 (verified absent); 13 confirmed-new fixed/removed plus 7 same-cell collisions outside the 121. Live only after merge + publish + marker verification."
   }
  },
  "remaining": {
