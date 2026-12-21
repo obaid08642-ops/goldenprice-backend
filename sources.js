@@ -34,20 +34,40 @@ export async function fetchWestmetall() {
   if (!m) throw new Error("westmetall layout changed");
   return { COPPER: num(m[1]), TIN: num(m[3]), LEAD: num(m[5]), ZINC: num(m[7]), ALUMINUM: num(m[9]), NICKEL: num(m[11]) };
 }
-/** merged result in USD per canonical unit (ton, lb for uranium); `rates` = USD base rates */
-export async function fetchIndustrial(rates) {
-  const [te, lme] = await Promise.all([fetchTradingEconomics().catch(() => ({})), fetchWestmetall().catch((e) => { console.warn("westmetall:", e.message); return {}; })]);
+const LB_PER_TONNE = 2204.6226218;
+const posFinite = (v) => (typeof v === "number" && Number.isFinite(v) && v > 0 ? v : null);
+/** Pure merge (exported for tests): USD per canonical unit (tonne, lb for
+ * uranium). The page unit was previously ignored, so a quote flipping to
+ * USD/Lbs for a tonne metal (or USD/T for uranium) was stored ~2204x off;
+ * zero/non-finite prices and a poisoned CNY rate (0/negative/NaN/string)
+ * likewise flowed through as prices or NaN. Unknown currency/unit pairs
+ * are dropped rather than guessed. */
+export function mergeIndustrial(te, lme, rates) {
   const out = {};
+  const cny = posFinite(rates?.CNY);
   for (const sym of Object.keys(TE)) {
-    const t = te[sym];
+    const t = te?.[sym];
     let usd = null;
-    if (t) usd = t.cur === "CNY" ? (rates.CNY ? t.price / rates.CNY : null) : t.price;
-    const ref = lme[sym];
+    const price = posFinite(t?.price);
+    if (price != null && (t.cur === "USD" || (t.cur === "CNY" && cny != null))) {
+      usd = t.cur === "CNY" ? price / cny : price;
+      const unit = String(t.unit || "").toLowerCase();
+      if (unit === "lbs" || unit === "lb") { if (sym !== "URANIUM") usd *= LB_PER_TONNE; }
+      else if (unit === "t") { if (sym === "URANIUM") usd /= LB_PER_TONNE; }
+      else usd = null;
+      if (!Number.isFinite(usd) || usd <= 0) usd = null;
+    }
+    const ref = posFinite(lme?.[sym]);
     if (usd != null && ref != null && Math.abs(usd - ref) / ref > 0.12) { console.warn(`${sym}: Trading Economics ${usd} vs LME ${ref} differ >12%, skipped`); continue; }
     if (usd != null) out[sym] = { price: usd, src: ref != null ? "tradingeconomics+lme" : "tradingeconomics" };
     else if (ref != null) out[sym] = { price: ref, src: "lme:westmetall" };
   }
   return out;
+}
+/** merged result in USD per canonical unit (ton, lb for uranium); `rates` = USD base rates */
+export async function fetchIndustrial(rates) {
+  const [te, lme] = await Promise.all([fetchTradingEconomics().catch(() => ({})), fetchWestmetall().catch((e) => { console.warn("westmetall:", e.message); return {}; })]);
+  return mergeIndustrial(te, lme, rates);
 }
 // Decoded-body caps for the three reads below. Each legitimate body is far
 // smaller (FRED monthly CSV: hundreds of rows, tens of KB; FRED API JSON:

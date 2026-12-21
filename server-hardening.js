@@ -8,14 +8,26 @@
 // O(max) allocation per request. These helpers keep the exact
 // sliding-window semantics with amortized O(1) work and hard key caps.
 
+const posInt = (v, fallback) => (Number.isFinite(v) && v >= 1 ? Math.floor(v) : fallback);
+const posMs = (v, fallback) => (Number.isFinite(v) && v > 0 ? v : fallback);
+const stamp = (v) => (Number.isFinite(v) ? v : Date.now());
+
 export class SlidingWindowLimiter {
   constructor({ maxKeys = 50000 } = {}) {
-    this.maxKeys = maxKeys;
+    // A NaN/non-positive cap made `size >= maxKeys` always false: the map
+    // grew without limit, defeating the bound this class exists for.
+    this.maxKeys = posInt(maxKeys, 50000);
     this.buckets = new Map(); // key -> { times: number[], head: number }
   }
   get size() { return this.buckets.size; }
   // Returns true when the caller is over `max` hits inside `windowMs`.
   limited(key, max, windowMs, now = Date.now()) {
+    // NaN windowMs made cutoff NaN: nothing ever expired and each key's
+    // timestamp array grew per request forever. Invalid inputs fall back
+    // to the strictest sane reading instead of disabling the limit.
+    max = posInt(max, 1);
+    windowMs = posMs(windowMs, 60000);
+    now = stamp(now);
     let b = this.buckets.get(key);
     if (!b) {
       if (this.buckets.size >= this.maxKeys) {
@@ -41,6 +53,8 @@ export class SlidingWindowLimiter {
     return false;
   }
   prune(maxAgeMs, now = Date.now()) {
+    maxAgeMs = posMs(maxAgeMs, 60000);
+    now = stamp(now);
     for (const [k, b] of this.buckets) {
       if (!b.times.length || now - b.times[b.times.length - 1] > maxAgeMs) this.buckets.delete(k);
     }
@@ -49,21 +63,23 @@ export class SlidingWindowLimiter {
 
 export class AdminFailTracker {
   constructor({ maxKeys = 10000, threshold = 10, windowMs = 15 * 60 * 1000 } = {}) {
-    this.maxKeys = maxKeys;
-    this.threshold = threshold;
-    this.windowMs = windowMs;
+    this.maxKeys = posInt(maxKeys, 10000);
+    this.threshold = posInt(threshold, 10);
+    this.windowMs = posMs(windowMs, 15 * 60 * 1000);
     this.fails = new Map(); // ip -> { n, until }
   }
   get size() { return this.fails.size; }
   // True while this IP is locked out. Expired records are dropped on sight
   // (previously sub-threshold records were kept forever).
   locked(ip, now = Date.now()) {
+    now = stamp(now);
     const rec = this.fails.get(ip);
     if (!rec) return false;
     if (now >= rec.until) { this.fails.delete(ip); return false; }
     return rec.n >= this.threshold;
   }
   recordFailure(ip, now = Date.now()) {
+    now = stamp(now);
     let rec = this.fails.get(ip);
     if (rec && now >= rec.until) { this.fails.delete(ip); rec = null; }
     if (!rec) {
