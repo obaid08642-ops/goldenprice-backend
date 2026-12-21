@@ -65,5 +65,27 @@ for (const f of fs.readdirSync("src/data/cities")) {
     }
   }
 }
+// JSON-LD canonical-host pin (audit 2026-12-21): city pages canonicalise
+// to the world host (canonicalHost="world", world-build only), so their
+// own pageUrl stays on the build host — but the breadcrumb country-home
+// item (both templates) and the Dataset license ([city]) name pages
+// whose canonical is their LANGUAGE's host. English city pages named
+// the world copies of /en/<cc>/ and /en/terms/, which canonicalise to
+// the apex. Both templates must derive langRoot from absLangUrl(lang, "")
+// and address those two targets through it, never through siteRoot.
+// Source pin, additive: no data rule above is touched.
+for (const [rel, targets] of [
+  ["src/pages/[lang]/[country]/cities/index.astro", ["item: langRoot + url(lang, country.code)"]],
+  ["src/pages/[lang]/[country]/cities/[city].astro", ["item: langRoot + url(lang, country.code)", "license: `${langRoot}/${lang}/terms/`"]],
+]) {
+  const tpl = fs.readFileSync(rel, "utf8");
+  if (!tpl.includes('const langRoot = absLangUrl(lang, "");'))
+    errs.push(`${rel}: JSON-LD langRoot must derive from absLangUrl(lang, "") (canonical host of the named pages)`);
+  for (const target of targets)
+    if (!tpl.includes(target))
+      errs.push(`${rel}: JSON-LD target must use langRoot, missing: ${target}`);
+  if (tpl.includes("item: siteRoot + url(lang, country.code)") || tpl.includes("license: `${siteRoot}/${lang}/terms/`"))
+    errs.push(`${rel}: breadcrumb country-home / Dataset license must not use siteRoot (build host); English canonicalises to the apex`);
+}
 if (!n) errs.push("no city figures found (vacuous pass refused)");
 console.log(errs.length ? "FAIL\n" + errs.slice(0, 40).join("\n") : `OK (${n} figures, ${nCities} cities)`); process.exit(errs.length ? 1 : 0);

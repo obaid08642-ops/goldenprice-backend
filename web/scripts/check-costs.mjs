@@ -169,5 +169,22 @@ for (const [cc, e] of Object.entries(data)) {
   }
   if (leads !== 1) errs.push(`${cc}.fuel.tiers: exactly one lead tier is required (found ${leads})`);
 }
+// JSON-LD canonical-host pin (audit 2026-12-21): the costs template built
+// its structured-data URLs from Astro.site (the BUILD host) while
+// Base.astro canonicalises to the language's host, and English is built
+// on both hosts — the world copy's WebPage/breadcrumb/Dataset URLs named
+// world.radarprice.org for a page whose canonical is the apex. The
+// template must derive siteRoot from absLangUrl(lang, "") and must not
+// read the build host at all. Source pin, additive: no data rule above
+// is touched.
+{
+  const tpl = fs.readFileSync("src/pages/[lang]/[country]/costs.astro", "utf8");
+  if (!tpl.includes('const siteRoot = absLangUrl(lang, "");'))
+    errs.push("costs.astro: JSON-LD siteRoot must derive from absLangUrl(lang, \"\") (canonical host), not the build host");
+  if (tpl.includes("Astro.site?"))
+    errs.push("costs.astro: JSON-LD URLs must not be built from Astro.site (build host); English is built on both hosts");
+  if (!tpl.includes("license: `${siteRoot}/${lang}/terms/`"))
+    errs.push("costs.astro: Dataset license must use the canonical-host siteRoot");
+}
 if (!Object.keys(data).length) errs.push("no costs countries found (vacuous pass refused)"); // 0320: {} manual + empty extra passed OK
 console.log(errs.length ? "FAIL\n" + errs.join("\n") : `OK (${Object.keys(data).length} countries)`); process.exit(errs.length ? 1 : 0);
