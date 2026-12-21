@@ -42,6 +42,51 @@ const API_BASE = (process.env.API_PUBLIC_URL || "https://goldenprice-backend.onr
 const OZ_G = 31.1035; // grams per troy ounce (same constant as catalog.js)
 const STATE_FILE = path.join(__dirname, "telegram-state.json");
 
+// Per-chat prefs ({ lang, cc }) live in state.chats and the whole state is
+// JSON.stringify-rewritten to STATE_FILE on every prefs change (debounced).
+// The map was unbounded: every distinct chat that ever messaged the bot
+// added a permanent entry, so memory, the state file and each rewrite grew
+// forever (200k chats ≈ 5.4 MB rewritten per change). It is now a capped
+// LRU Map (size and recency refresh are O(1); a plain object would need an
+// O(n) key count per new chat): least-recently-seen chats are evicted, and
+// an evicted chat simply re-detects its language on its next message,
+// exactly like a first-time chat. Persisted shape is unchanged (a plain
+// object in telegram-state.json, converted on load/save).
+export const MAX_CHAT_PREFS = 50000;
+/** Persisted plain object -> LRU Map ordered least-recently-seen first.
+ *  Legacy entries without a `seen` stamp count as oldest. */
+export function loadChatPrefs(obj) {
+  if (!obj || typeof obj !== "object" || Array.isArray(obj)) return new Map();
+  const entries = Object.entries(obj)
+    .map(([k, v]) => [k, v && typeof v === "object" ? v : {}])
+    .sort((a, b) => (a[1].seen || 0) - (b[1].seen || 0));
+  return new Map(entries);
+}
+/** Evict least-recently-seen entries until `chats` holds at most `max`.
+ *  Returns how many entries were evicted. */
+export function pruneChatPrefs(chats, max = MAX_CHAT_PREFS) {
+  let evicted = 0;
+  while (chats.size > max) { chats.delete(chats.keys().next().value); evicted++; }
+  return evicted;
+}
+/** The prefs entry for `chatId`, created on first sight and stamped seen.
+ *  Inserting past the cap prunes to 90% of it, so eviction runs in batches
+ *  once per ~10% of cap new chats, not on every new chat. */
+export function touchChatPrefs(chats, chatId, now = Date.now(), max = MAX_CHAT_PREFS) {
+  const key = String(chatId); // persisted keys are strings; Telegram ids are numbers
+  let prefs = chats.get(key);
+  if (prefs) {
+    chats.delete(key); // refresh recency: Map order is eviction order
+    prefs.seen = now;
+    chats.set(key, prefs);
+    return prefs;
+  }
+  prefs = { seen: now };
+  chats.set(key, prefs);
+  if (chats.size > max) pruneChatPrefs(chats, Math.max(1, Math.floor(max * 0.9)));
+  return prefs;
+}
+
 // ---------- webhook secret ----------
 // Telegram's secret_token is max 256 chars of [A-Za-z0-9_-]; a sha256 hex
 // prefix of the token is deterministic, so every boot registers the same
@@ -963,12 +1008,14 @@ export function mountTelegram(deps) {
   // next to the server like cache.json (debounced atomic write).
   let state = { chats: {}, lastBriefDay: "", lastWeeklyDay: "" };
   try { if (fs.existsSync(STATE_FILE)) state = { ...state, ...JSON.parse(fs.readFileSync(STATE_FILE, "utf-8")) }; } catch (e) { console.error("telegram state load error", e.message || e); }
+  state.chats = loadChatPrefs(state.chats); // capped LRU Map in memory, plain object on disk
+  pruneChatPrefs(state.chats); // a state file grown past the cap shrinks on the next save
   let saveTimer = null;
   const saveState = () => {
     if (saveTimer) return;
     saveTimer = setTimeout(() => {
       saveTimer = null;
-      try { const tmp = STATE_FILE + ".tmp"; fs.writeFileSync(tmp, JSON.stringify(state)); fs.renameSync(tmp, STATE_FILE); } catch {}
+      try { const tmp = STATE_FILE + ".tmp"; fs.writeFileSync(tmp, JSON.stringify({ ...state, chats: Object.fromEntries(state.chats) })); fs.renameSync(tmp, STATE_FILE); } catch {}
     }, 1000);
     if (saveTimer.unref) saveTimer.unref();
   };
@@ -1158,7 +1205,7 @@ export function mountTelegram(deps) {
     const msg = update?.message;
     if (!msg || !msg.chat || msg.chat.id == null) return;
     const chatId = msg.chat.id;
-    const prefs = state.chats[chatId] || (state.chats[chatId] = {});
+    const prefs = touchChatPrefs(state.chats, chatId);
     const detected = mapSiteLang(msg.from?.language_code);
     if (!prefs.lang) { prefs.lang = detected; saveState(); }
     const lang = prefs.lang || "en";
@@ -1229,7 +1276,7 @@ export function mountTelegram(deps) {
     if (chatId == null) return;
     const parsed = parseMenuCallback(cq.data);
     if (!parsed) return;
-    const prefs = state.chats[chatId] || (state.chats[chatId] = {});
+    const prefs = touchChatPrefs(state.chats, chatId);
     if (!prefs.lang) { prefs.lang = mapSiteLang(cq.from?.language_code); saveState(); }
     const lang = prefs.lang || "en";
     const ui = uiFor(lang);
