@@ -95,22 +95,45 @@ async function putObject(cfg, key, buf, contentType, fetchImpl) {
 // Streamed, capped read: arrayBuffer() materialised a KV value of ANY size
 // (a corrupt/oversized object could OOM the backend on the proxy path).
 // The cap is the KV value ceiling itself, so no legitimate episode clips.
+// Every body shape is streamed: web ReadableStream (global fetch) via
+// getReader, node-fetch's async-iterable stream via for-await (throwing
+// out of it destroys the upstream stream). arrayBuffer() remains only for
+// a null body, where it can only return empty/tiny bytes; a declared
+// Content-Length over the cap rejects before a single byte is pulled.
 async function readCapped(res, cap) {
+  const declared = Number(res.headers?.get?.("content-length") || 0);
+  if (Number.isFinite(declared) && declared > cap) {
+    cancelBody(res);
+    throw storageError("video_storage_too_large");
+  }
   const reader = res.body?.getReader?.();
-  if (!reader) {
-    const buf = Buffer.from(await res.arrayBuffer());
-    if (buf.length > cap) throw storageError("video_storage_too_large");
-    return buf;
+  if (reader) {
+    const chunks = []; let total = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > cap) { try { await reader.cancel(); } catch {} throw storageError("video_storage_too_large"); }
+      chunks.push(Buffer.from(value));
+    }
+    return Buffer.concat(chunks, total);
   }
-  const chunks = []; let total = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    total += value.byteLength;
-    if (total > cap) { try { await reader.cancel(); } catch {} throw storageError("video_storage_too_large"); }
-    chunks.push(Buffer.from(value));
+  if (res.body && typeof res.body[Symbol.asyncIterator] === "function") {
+    const chunks = []; let total = 0;
+    for await (const value of res.body) {
+      total += value.byteLength ?? value.length;
+      if (total > cap) throw storageError("video_storage_too_large");
+      chunks.push(Buffer.from(value));
+    }
+    return Buffer.concat(chunks, total);
   }
-  return Buffer.concat(chunks, total);
+  if (res.body) { // a body we cannot stream must not be loaded whole
+    cancelBody(res);
+    throw storageError("video_storage_unreadable_body");
+  }
+  const buf = Buffer.from(await res.arrayBuffer());
+  if (buf.length > cap) throw storageError("video_storage_too_large");
+  return buf;
 }
 
 // Upload MP4 (+ optional poster) for one episode. Returns the URLs the
