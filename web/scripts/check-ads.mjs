@@ -578,11 +578,27 @@ for (const marker of ["r.top>window.innerHeight+600", "q.top>window.innerHeight+
     // LCP-gated loader start must not regress.
     "function contain()", "function guardSlot(el)", "__rpContain",
     "subtree:true", "creative(n)", "el.__rpCls",
+    // CLS v3 2026-12-21 (desktop 0.168 after #686): attribute-flip
+    // re-pin + body/html inline-geometry strip must not regress.
+    "__rpSeen", "__rpPinned", "function stripRoot(n)", "function refix(n)",
+    'attributeFilter:["style","class"]', "rootBad",
     'po.observe({type:"largest-contentful-paint",buffered:true})',
     "setTimeout(go,2500)", "el.__rpVars"])
   if (!ads.includes(marker)) bad(`loader lost CLS/LCP guard ${marker}`);
 if (/top>window\.innerHeight\)/.test(ads))
   bad("loader collapses at the viewport edge again (CLS grid pull-up)");
+// LCP 2026-12-21 (mobile 2.9/3.0s after #686): menu data JSON must stay
+// at end of body, after the page slot — in the header it cost ~20KB of
+// inert parse before <main>/hero on every page.
+{
+  const base = read("src/layouts/Base.astro");
+  const slotAt = base.indexOf("<slot />");
+  for (const marker of ['<script type="application/json" data-mnav-json', '<script type="application/json" data-dd-json="country"', '<script type="application/json" data-dd-json="lang"'])
+    if (!(base.indexOf(marker) > slotAt && slotAt > 0))
+      bad(`menu JSON ${marker} back before page content (LCP parse cost)`);
+  if (!base.includes('document.querySelector("script[data-mnav-json]")'))
+    bad("mnav hydration lost document-wide JSON lookup");
+}
 if (!slot.includes('setAttribute("data-ad-empty","1")'))
   bad("AdSense slot lost no-fill collapse (blank reserve forever)");
 

@@ -106,5 +106,13 @@ need("styles/global.css", [
   '.adslot[style*="--adh"]{height:calc(var(--adh) + 40px)}',
 ]);
 need("lib/ads.ts", ["function fit(el,pick){if(!belowView(el))return;"]);
+// App banner 2026-12-21: icon row must never shrink under the green
+// button (Android/desktop covered, Apple glyph clipped on device).
+need("styles/global.css", [
+  ".pwa .pw-ics{flex:none;display:flex;align-items:center;gap:2px}",
+  ".pwa .pw-ic svg{width:22px;height:22px;display:block;flex:none;overflow:visible}",
+  ".pwa{flex-wrap:nowrap}.pwa .btn{flex:1 1 auto;min-width:0;",
+]);
+if (/\.pw-ics\{flex:1/.test(read("styles/global.css"))) { console.error("APPBAR ICONS shrinkable row lets the button cover platform glyphs"); fail++; }
 if (fail) { console.error(`check-space-layout: ${fail} failure(s)`); process.exit(1); }
 console.log("check-space-layout OK");

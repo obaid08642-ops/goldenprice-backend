@@ -18,6 +18,15 @@ const CRAWLERS = [
   // only by "*": GoogleOther (Google non-search fetching), Meta's fetcher,
   // Bing's preview renderer and Brave's crawler.
   "GoogleOther", "Meta-ExternalFetcher", "BingPreview", "Bravebot",
+  // AI-access pass 2026-12-21: operator-documented tokens still covered
+  // only by "*" — OpenAI's ads crawler, Amazon's search/user fetchers,
+  // Meta's web indexer, Google's agent/NotebookLM/Vertex fetchers and
+  // Anthropic's agent token. Naming them keeps the explicit Allow (and
+  // the machine-path Disallow repeat) applying to the fetchers AI
+  // answers cite from, instead of relying on the "*" group alone.
+  "OAI-AdsBot", "Amzn-SearchBot", "Amzn-User", "Meta-WebIndexer",
+  "Google-Agent", "Google-GeminiNotebook", "Google-CloudVertexBot",
+  "Claude-Agent",
 ];
 // Non-content machine paths only (audit 2026-12-17, lane 2 §7): JSON API
 // proxies, the embed renderer and the per-language boot payloads. None of
