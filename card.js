@@ -53,6 +53,14 @@ import satori from "satori";
 import { Resvg } from "@resvg/resvg-js";
 import { CATALOG, availableUnits, defaultUnitFor } from "./catalog.js";
 import { FONT_REGULAR_B64, FONT_BOLD_B64 } from "./card-fonts.js";
+import { BoundedLruCache } from "./snapshot-cache.js";
+
+// Render-cache bounds: the key space (country x asset x language x unit
+// x html/png) is combinatorial and every entry is a full PNG, so a plain
+// Map retained every combination ever requested for the life of the
+// process — the 5-minute TTL only decided freshness, never eviction.
+// Byte caps are the real bound; hot cards stay, cold ones re-render.
+const renderBytes = (e) => (typeof e?.buf === "string" ? Buffer.byteLength(e.buf) : e?.buf?.length ?? 0);
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const BY_SLUG = Object.fromEntries(CATALOG.map((c) => [c.slug, c]));
@@ -504,7 +512,7 @@ export async function renderCardPng({ assetName, countryName, unitKey, value, cu
 }
 
 export function mountCard({ app, limited, clientIp, getOverview, getRates, dailyHistory, getCacheHistory }) {
-  const renders = new Map(); // "CC/slug/lang/unit[#html]" -> { t, buf, html? } — 5-minute render cache
+  const renders = new BoundedLruCache({ maxEntries: 512, maxBytes: 32 * 1024 * 1024, sizeOf: renderBytes }); // "CC/slug/lang/unit[#html]" -> { t, buf, html? } — 5-minute render cache, byte-bounded
   app.get("/api/card/:cc/:file", async (req, res) => {
     const cc = String(req.params.cc || "").toUpperCase();
     const file = String(req.params.file || "");
@@ -791,7 +799,7 @@ export async function renderBriefCardPng({ gold, silver, eg, sa, movers, dateTex
 // Registered from server.js BEFORE mountCard: this literal route must win
 // over /api/card/:cc/:file (which would read "brief" as a country code).
 export function mountBriefCard({ app, limited, clientIp, getOverview, getRates }) {
-  const renders = new Map(); // lang[#html] -> { t, buf, html? } — 5-minute render cache
+  const renders = new BoundedLruCache({ maxEntries: 256, maxBytes: 16 * 1024 * 1024, sizeOf: renderBytes }); // lang[#html] -> { t, buf, html? } — 5-minute render cache, byte-bounded
   app.get("/api/card/brief/today.png", async (req, res) => {
     const lang = resolveLang(req.query.lang);
     const html = prefersHtml(req);

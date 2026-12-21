@@ -57,6 +57,21 @@
 // canonical on those four families, plus the Dataset language where
 // the family carries one (currencies/forecast; crypto deliberately
 // carries no Dataset and news none either).
+// Third named exception (audit 2026-12-21): .tbl wrappers scroll
+// sideways on narrow screens (overflow-x:auto in global.css) but were
+// plain unfocusable <div>s, and most renderer tables contain no link
+// or control — a keyboard-only visitor could not scroll off-screen
+// columns into view (axe scrollable-region-focusable). lib/render.ts
+// (tblRegion) and MandiTable now emit every such wrapper as a labelled
+// focusable region. This census pins the tables only those renderers
+// emit — table.ptbl / table.mk must sit immediately inside a
+// tabindex="0" role="region" wrapper with a non-empty aria-label, as
+// must the mandi table when its snapshot renders — and any .tbl that
+// claims role="region" or a tabindex must carry the full trio, so a
+// half-applied region fails instead of passing silently. Plain .tbl
+// wrappers from page templates outside those renderers are not pinned
+// here (their fix belongs to their own templates); the census line
+// reports how many labelled regions were seen.
 // Usage (from web/): node scripts/check-pages.mjs [distDir]
 import fs from "node:fs";
 import path from "node:path";
@@ -169,7 +184,7 @@ const descs = new Map();        // same-language registry: "lang\ndescription" -
 const descsGlobal = new Map();  // description -> first url, any language
 let crossLangDups = 0, crossLangDescDups = 0, longTitles = 0, noindexPages = 0;
 const langOf = (url) => url.split("/").filter(Boolean)[0] || "";
-let pages = 0, stubs = 0, pIndexPages = 0;
+let pages = 0, stubs = 0, pIndexPages = 0, tblRegions = 0, pinnedTables = 0, mandiRegions = 0;
 const inLangPages = { crypto: 0, currencies: 0, news: 0, "forecast/gold": 0 };
 for (const file of walk(DIST)) {
   const url = urlOf(file);
@@ -215,6 +230,28 @@ for (const file of walk(DIST)) {
   for (const t of html.match(/<img\b[^>]*>/gi) || []) {
     if (attr(t, "alt") === null) fail(url, `<img> without alt attribute: ${t.slice(0, 80)}`);
   }
+  // Scrollable table regions (header note): a .tbl claiming to be a
+  // region must be the full labelled focusable trio; the renderer-only
+  // table classes (ptbl/mk) and the mandi table must sit inside one.
+  const checkTblRegion = (tag, what) => {
+    if (attr(tag, "tabindex") !== "0") fail(url, `${what} scrollable table region is not keyboard-focusable (tabindex="0" missing): ${tag.slice(0, 100)}`);
+    if ((attr(tag, "role") || "").toLowerCase() !== "region") fail(url, `${what} scrollable table region lacks role="region": ${tag.slice(0, 100)}`);
+    if (!(attr(tag, "aria-label") || "").trim()) fail(url, `${what} scrollable table region has no aria-label: ${tag.slice(0, 100)}`);
+  };
+  for (const m of visibleHtml.matchAll(/<div\b[^>]*>/gi)) {
+    const tag = m[0];
+    if (!((attr(tag, "class") || "").split(/\s+/).includes("tbl"))) continue;
+    if ((attr(tag, "role") || "").toLowerCase() === "region" || attr(tag, "tabindex") !== null) {
+      tblRegions++;
+      checkTblRegion(tag, ".tbl");
+    }
+  }
+  for (const m of visibleHtml.matchAll(/<div\b([^>]*)>\s*<table\b[^>]*\bclass="(ptbl|mk)"/gi)) {
+    pinnedTables++;
+    checkTblRegion(`<div${m[1]}>`, `table.${m[2]}`);
+  }
+  const mandiM = visibleHtml.match(/<section\b[^>]*\bid="mandi"[\s>][\s\S]*?<div\b([^>]*)>\s*<table\b/i);
+  if (mandiM) { mandiRegions++; checkTblRegion(`<div${mandiM[1]}>`, "mandi"); }
   const metaTags = html.match(/<meta\b[^>]*>/gi) || [];
   let hasDesc = false, noindex = false, desc = "";
   for (const t of metaTags) {
@@ -425,6 +462,12 @@ if (!pIndexPages) fail("sitemaps", "no /<lang>/p/ long-tail index page found in 
 // the inLanguage pin above pass vacuously for that family.
 for (const [fam, n] of Object.entries(inLangPages))
   if (!n) fail("sitemaps", `no /<lang>/${fam}/ page found in dist — inLanguage pin not exercised`);
-console.log(`check-pages: ${pages} content pages, ${stubs} stub/404 pages, ${sitemapUrls.size} sitemap URLs, ${titlesGlobal.size} unique titles, ${crossLangDups} cross-language duplicate titles (warning only), ${crossLangDescDups} cross-language duplicate descriptions (warning only), ${longTitles} titles over 70 chars (warning only), ${noindexPages} noindex utility pages, ${pIndexPages} long-tail index pages with pinned JSON-LD, inLanguage-pinned pages ${Object.entries(inLangPages).map(([f, n]) => `${f}=${n}`).join(" ")}`);
+// Both builds emit gold/markets pages carrying table.ptbl/table.mk, so a
+// dist with none means those renderers vanished or the census pointed at
+// the wrong tree — never let the scrollable-region pin pass vacuously.
+// (The mandi table renders only with a fresh snapshot, so its count is
+// reported, not floored.)
+if (!pinnedTables) fail("sitemaps", "no table.ptbl/table.mk found in dist — scrollable-region pin not exercised");
+console.log(`check-pages: ${pages} content pages, ${stubs} stub/404 pages, ${sitemapUrls.size} sitemap URLs, ${titlesGlobal.size} unique titles, ${crossLangDups} cross-language duplicate titles (warning only), ${crossLangDescDups} cross-language duplicate descriptions (warning only), ${longTitles} titles over 70 chars (warning only), ${noindexPages} noindex utility pages, ${pIndexPages} long-tail index pages with pinned JSON-LD, inLanguage-pinned pages ${Object.entries(inLangPages).map(([f, n]) => `${f}=${n}`).join(" ")}, ${tblRegions} labelled scrollable table regions (${pinnedTables} pinned ptbl/mk tables, ${mandiRegions} mandi)`);
 if (errs.length) { console.log("FAIL\n" + errs.slice(0, 40).join("\n") + (errs.length > 40 ? `\n… and ${errs.length - 40} more` : "")); process.exit(1); }
 console.log("OK");
