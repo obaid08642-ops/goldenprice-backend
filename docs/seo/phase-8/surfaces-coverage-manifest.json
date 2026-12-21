@@ -87,19 +87,19 @@
       "note": "126 is a staged delta, not installed and not publishable today"
     },
     "evidence_ledger_2026_12_18": {
-      "cutoff_riyadh": "2026-12-21 (sixteenth, big4 expanded layer ar/en/zh/hi x 157 assets)",
-      "ledger_total_rows": 72625,
+      "cutoff_riyadh": "2026-12-21 (seventeenth, big4b second deepening ar/en/zh/hi x 157 assets)",
+      "ledger_total_rows": 74254,
       "merged_asset_folders": 689,
-      "new_rows_merged": 3208,
-      "duplicates_vs_previous_ledger": 0,
+      "new_rows_merged": 1629,
+      "duplicates_vs_previous_ledger": 382,
       "catalogue_inside": {
-        "unique_phrases": 63298,
-        "cells": "12165/30555",
-        "cells_pct": 39.81,
+        "unique_phrases": 64927,
+        "cells": "12168/30555",
+        "cells_pct": 39.82,
         "ready_at_gates": 626,
         "ready_existing_local_forms": 358,
         "ready_new_surface_low_risk": 268,
-        "conditional": 10872,
+        "conditional": 11052,
         "blocked": 6696,
         "already_in_existing_layers": 225,
         "already_breakdown_union": {
@@ -108,14 +108,14 @@
           "old_evidenced": 189,
           "union": 225
         },
-        "net_new_upper_bound": 63073,
+        "net_new_upper_bound": 64702,
         "displayable_today": 0,
         "pending_classification_excluded": 0,
         "cells_including_pending": "12156/30555",
         "slugs": 315,
         "langs_as_written": 100,
-        "weak_classified": 44879,
-        "total_rows": 63298
+        "weak_classified": 46328,
+        "total_rows": 64927
       },
       "outside_catalogue": {
         "total_rows": 9327,
@@ -128,14 +128,14 @@
         "note": "Extra crypto/perp-DEX assets outside the 315-slug catalogue; no denominator percentage is claimed for them and they do not count toward catalogue completion. Owner/catalogue decision required before any use.",
         "weak_classified": 6028
       },
-      "note": "big4 expanded layer 2026-12-21: 157 assets x ar/en/zh/hi deep research in 8 parallel batches, gate kept 3208 new phrases (strong 961, weak 2247; ar 719, en 1206, zh 765, hi 518), 1914 template-substituted rows rejected at gate, dedupe NFKC/casefold vs ledger, pending=0, displayable_today=0, publishable=false, native review 0/97. Candidate evidence only; not installed, not live.",
+      "note": "big4b second deepening 2026-12-21: 157 assets x ar/en/zh/hi, additional source classes (smaller local platforms, banks/exchanges, FAQ, evergreen finance headlines, converter/unit pages), 8 parallel batches, raw 2011, gate kept 1629 new phrases (strong 180, weak 1449; ar 342, en 773, zh 275, hi 239; snippet-only 1405), 382 duplicates vs ledger/internal skipped, dedupe NFKC/casefold, pending=0, displayable_today=0, publishable=false, native review 0/97. No search-volume claim: phrasing evidence is a real dedicated page only. Candidate evidence only; not installed, not live.",
       "catalogue_assets_complete": "157/157",
       "currency_records_complete": "166/166",
       "currency_records_remaining": 0,
       "merged_second_pass_results": 24,
       "corrections_applied": "wave11 gate 2026-12-20: deduped NFKC/casefold vs ledger12 (4 duplicates skipped, 0 internal), snippet verdicts applied (1 deleted), pending=0",
-      "ledger_net_new_rows": 3208,
-      "ledger_net_new_inside_catalogue": 3208,
+      "ledger_net_new_rows": 1629,
+      "ledger_net_new_inside_catalogue": 1629,
       "wave7_recheck_empty_cells_researched": 834,
       "wave7_recheck_cells_filled": 243,
       "wave7_gap_cells_researched": 212,
@@ -231,6 +231,19 @@
         "cells_with_new": 485,
         "newly_filled_cells": 6,
         "template_substituted_rejected": 1914
+      },
+      "big4b_second_deepening_2026_12_21": {
+        "raw": 2011,
+        "kept": 1629,
+        "strong": 180,
+        "weak": 1449,
+        "snippet_only": 1405,
+        "ar": 342,
+        "en": 773,
+        "zh": 275,
+        "hi": 239,
+        "cells_with_new": 447,
+        "new_cells": 3
       }
     },
     "phase1_top20_2026_12_18": {
