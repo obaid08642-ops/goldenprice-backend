@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import "../../i18n/load";
 import { COUNTRIES } from "../../data/countries";
-import { ALL_LANGS } from "../../data/languages";
+import { ALL_LANGS, absLangUrl } from "../../data/languages";
 import { ASSETS, KINDS } from "../../data/assets";
 import { SITE_NAME, langHomeCountry } from "../../lib/paths";
 import { PLANS } from "../../../../plans.js";
@@ -25,7 +25,13 @@ const api = (import.meta.env.PUBLIC_API_URL as string) || "https://api.radarpric
 // directly. Site-domain proxies keep working but are not the
 // documented base. Form calls keep `api` (same origin).
 const pubApi = "https://api.radarprice.org";
-const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
+// JSON-LD host rule (audit 2026-12-21): same rule as the [lang] page
+// this shadow mirrors — structured-data URLs on English's canonical
+// host (the apex), not the build host; this static page is built on
+// both hosts, so Astro.site named world.radarprice.org in the world
+// copy while its canonical pointed at the apex. Byte-identical on the
+// apex build.
+const site = absLangUrl("en", "");
 const title = "Free price API for gold, metals, crypto, commodities, stocks and currencies";
 const description = `Free and paid JSON API with live and 5-year history prices for gold, silver, industrial metals, oil, crops, ${ASSETS.filter((a) => a.kind === "crypto").length} cryptocurrencies, stocks, indices and 166 currencies. Request a free key in a minute.`;
 const catNames: Record<string, string> = { precious: "Precious metals (gold, silver, platinum, palladium)", industrial: "Industrial metals (copper, nickel, zinc, lithium...)", energy: "Energy (oil, gas, fuels)", agri: "Agriculture (wheat, coffee, sugar...)", crypto: "Cryptocurrencies", stock: "Stocks", index: "Stock indices", forex: "Currency pairs" };
