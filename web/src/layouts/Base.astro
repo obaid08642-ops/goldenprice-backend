@@ -281,7 +281,16 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       requires aggregateRating/review, which we do not collect — inventing
       one would violate review-snippet policy. The Play listing stays in
       Organization sameAs above and in the visible footer/install links. 0955: both JSON-LD sinks below escape "<" as \u003c, so a closing script tag (or comment opener) inside any name/description/FAQ string cannot break out of the ld+json block; JSON.parse value is unchanged and strings without "<" are byte-identical. */}
-  {slug === "" && !tail && <script type="application/ld+json" set:html={JSON.stringify([{ "@context": "https://schema.org", "@type": "Organization", name: brandName(lang), description: legalOf(lang, "about", brandName(lang))[0], url: orgSite + "/", logo: orgSite + "/logo.png", sameAs: [SOCIAL_LINKS.telegram, SOCIAL_LINKS.whatsapp, APP_LINKS.play, "https://www.wikidata.org/wiki/Q142381375"], contactPoint: { "@type": "ContactPoint", email: "support@radarprice.org", contactType: "customer support" } }, { "@context": "https://schema.org", "@type": "WebSite", name: brandName(lang), description: legalOf(lang, "about", brandName(lang))[0], url: orgSite + "/" }]).replace(/</g, "\\u003c")} />}
+  {/* inLanguage (audit 2026-12-21): the WebSite node's name/description are
+      localized (brandName/legalOf in this page's language) but it declared
+      no language, unlike every WebPage/FAQPage/Dataset node the families
+      emit. WebSite is a CreativeWork, so inLanguage is its property; the
+      value is htmlLang — the document's own language, bare lang on the
+      language-only families and the region-qualified locale (lang-CC) on
+      country homes, exactly what <html lang> and the self hreflang carry.
+      The Organization sibling gets none: inLanguage is not an Organization
+      property. Guard: scripts/check-links.mjs (WebSite inLanguage pin). */}
+  {slug === "" && !tail && <script type="application/ld+json" set:html={JSON.stringify([{ "@context": "https://schema.org", "@type": "Organization", name: brandName(lang), description: legalOf(lang, "about", brandName(lang))[0], url: orgSite + "/", logo: orgSite + "/logo.png", sameAs: [SOCIAL_LINKS.telegram, SOCIAL_LINKS.whatsapp, APP_LINKS.play, "https://www.wikidata.org/wiki/Q142381375"], contactPoint: { "@type": "ContactPoint", email: "support@radarprice.org", contactType: "customer support" } }, { "@context": "https://schema.org", "@type": "WebSite", name: brandName(lang), description: legalOf(lang, "about", brandName(lang))[0], inLanguage: htmlLang, url: orgSite + "/" }]).replace(/</g, "\\u003c")} />}
   {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j).replace(/</g, "\\u003c")} />)}
   {/* Live-browser audit fixes 2026-12-17 (lane A). CSS lives here because
       this lane owns Base/AdSlot/ads only, not styles/global.css; selectors
