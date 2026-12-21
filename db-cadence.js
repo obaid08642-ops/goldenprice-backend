@@ -181,18 +181,45 @@ export class CadenceCache {
 // in-flight entries are never evicted; when every slot is in flight a
 // new key waits (FIFO, one admission per settled load) instead of
 // starting an unbounded extra load.
+//
+// The admission queue itself must be bounded too: it was not, so a flood
+// of distinct keys while loads block (slow/down database) retained one
+// waiter closure per caller — key + loader closure included — without
+// limit (probe: maxKeys 2, 5,000 distinct keys -> 4,998 waiting), and
+// Array.shift() made draining that queue O(n^2). Now at most maxWaiters
+// callers queue (default 8 per load slot); excess callers are rejected
+// immediately with a 503-coded error — the same failure shape a database
+// error already gives these callers — instead of being retained until
+// memory or the request timeout decides for them. The queue drains via a
+// head index, so waking a waiter is amortized O(1).
 export class KeyedCadenceCache {
-  constructor({ windowMs = DEFAULT_WINDOW_MS, now = () => Date.now(), maxKeys = 512 } = {}) {
+  constructor({ windowMs = DEFAULT_WINDOW_MS, now = () => Date.now(), maxKeys = 512, maxWaiters } = {}) {
     this.windowMs = windowMs;
     this.now = now;
     this.maxKeys = Number.isFinite(maxKeys) ? Math.max(1, Math.floor(maxKeys)) : 512;
+    this.maxWaiters = Number.isFinite(maxWaiters)
+      ? Math.max(0, Math.floor(maxWaiters))
+      : this.maxKeys * 8;
     this.entries = new Map(); // key -> CadenceCache
     this.waiters = []; // FIFO admission queue while all slots are in flight
+    this.waiterHead = 0; // index of the oldest live waiter in `waiters`
+    this.rejectedWaiters = 0;
   }
+  get waiting() { return this.waiters.length - this.waiterHead; }
   // Wake one waiter when a load settles (or a cached hit returns): the
   // waiter re-checks, evicting a now-idle entry if it still needs a slot.
   #track(p) {
-    return p.finally(() => { const wake = this.waiters.shift(); if (wake) wake(); });
+    return p.finally(() => {
+      if (this.waiterHead >= this.waiters.length) return;
+      const wake = this.waiters[this.waiterHead];
+      this.waiters[this.waiterHead++] = undefined; // release the closure
+      if (this.waiterHead >= this.waiters.length) {
+        this.waiters.length = 0; this.waiterHead = 0;
+      } else if (this.waiterHead > 1024 && this.waiterHead * 2 >= this.waiters.length) {
+        this.waiters = this.waiters.slice(this.waiterHead); this.waiterHead = 0;
+      }
+      wake();
+    });
   }
   async get(key, load) {
     for (;;) {
@@ -208,6 +235,14 @@ export class KeyedCadenceCache {
           if (!v.inflight && v.expiresAt < worstExp) { worstExp = v.expiresAt; worstKey = k; }
         }
         if (worstKey == null) {
+          if (this.waiting >= this.maxWaiters) {
+            this.rejectedWaiters++;
+            const err = new Error(
+              `keyed cache admission queue full (${this.maxWaiters} waiting, ${this.maxKeys} loads in flight)`);
+            err.code = "KEYED_CACHE_QUEUE_FULL";
+            err.status = 503;
+            throw err;
+          }
           await new Promise((resolve) => this.waiters.push(resolve));
           continue; // re-check: the key may exist now, or a slot freed
         }
@@ -224,7 +259,10 @@ export class KeyedCadenceCache {
   stats() {
     let loads = 0, hits = 0, errors = 0;
     for (const e of this.entries.values()) { loads += e.loads; hits += e.hits; errors += e.errors; }
-    return { keys: this.entries.size, waiting: this.waiters.length, loads, hits, errors };
+    return {
+      keys: this.entries.size, waiting: this.waiting, maxWaiters: this.maxWaiters,
+      rejectedWaiters: this.rejectedWaiters, loads, hits, errors,
+    };
   }
 }
 

@@ -7,7 +7,7 @@ import { citiesFor, hasCities, cityList, cityLangs, citySources, cityDate } from
 import { cstr } from "../../../../data/city-strings";
 import { t } from "../../../../i18n/ui";
 import { countryName } from "../../../../lib/format";
-import { absLangUrl, hostOf } from "../../../../data/languages";
+import { absLangUrl, hostOf, regionLocale } from "../../../../data/languages";
 // World build only: cityLangs() is empty on the main build, so this route
 // generates nothing there (the main build is at the hosting file cap).
 export function getStaticPaths() {
@@ -46,10 +46,11 @@ const sourceDates = [...new Set(sources.map((x) => x.date))].sort();
 // owned by the Base lane: if href starts with "https://", return it as-is;
 // then add { hreflang: `en-${country.code}`, href: HOST_BASE.world + <this page path> }
 // here. Until then the sitemap hreflang cluster is the complete one.
-const alternates = cityLangs(country.code).filter((l) => hostOf(l) === "world").map((l) => ({ hreflang: `${l}-${country.code}`, href: url(l, country.code, "cities") }))
+const worldCityLangs = cityLangs(country.code).filter((l) => hostOf(l) === "world");
+const alternates = worldCityLangs.map((l) => ({ hreflang: regionLocale(l, country.code), href: url(l, country.code, "cities") }))
 // en self-alternate on world (Base altHref passes absolute URLs through).
 if (cityLangs(country.code).includes("en" as never)) alternates.push({ hreflang: `en-${country.code}`, href: "https://world.radarprice.org" + url("en" as never, country.code, "cities") });
-alternates.push({ hreflang: "x-default", href: "https://world.radarprice.org" + url((cityLangs(country.code).includes("en" as never) ? "en" : alternates[0]?.hreflang.split("-")[0] ?? lang) as never, country.code, "cities") });
+alternates.push({ hreflang: "x-default", href: "https://world.radarprice.org" + url((cityLangs(country.code).includes("en" as never) ? "en" : worldCityLangs[0] ?? lang) as never, country.code, "cities") });
 const siteRoot = (Astro.site?.toString() ?? "").replace(/\/$/, "");
 // JSON-LD host rule (audit 2026-12-21): this page's own canonical is the
 // world host (canonicalHost="world" below; the family is world-build
@@ -68,7 +69,7 @@ const pageUrl = siteRoot + url(lang, country.code, "cities");
 // match against the path, so htmlLang falls back to bcpOf("en")). Bare
 // `lang` disagreed with <html lang> on every world-language city page.
 // Pinned in scripts/check-a11y.mjs (locale inLanguage pin).
-const pageLocale = lang === "en" ? "en" : `${lang}-${country.code}`;
+const pageLocale = lang === "en" ? "en" : regionLocale(lang, country.code);
 const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: pageLocale, url: pageUrl, ...(modified ? { dateModified: modified } : {}) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name, item: langRoot + url(lang, country.code) }, { "@type": "ListItem", position: 2, name: cstr(lang, "index_title", { country: name }), item: pageUrl }] },
   { "@context": "https://schema.org", "@type": "ItemList", name: title, itemListElement: cities.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, url: siteRoot + url(lang, country.code, `cities/${c.slug}`) })) }];

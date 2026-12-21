@@ -8,7 +8,7 @@ import { COINS, hasCoins } from "../../../data/coins";
 import { getData } from "../../../lib/api";
 import { t } from "../../../i18n/ui";
 import { countryName } from "../../../lib/format";
-import { absLangUrl, bcpOf } from "../../../data/languages";
+import { absLangUrl, bcpOf, regionLocale } from "../../../data/languages";
 export function getStaticPaths() {
   return combos().filter((c) => c.primary && hasCoins(c.country.code)).map((c) => ({ params: { lang: c.lang, country: c.country.code.toLowerCase() }, props: { lang: c.lang, country: c.country } }));
 }
@@ -24,7 +24,7 @@ const nf = (v: number, d = 3) => { let f = nfCache.get(d); if (!f) { f = new Int
 // No brand suffix (Phase 4, §4.1 long-title fix — see costs.astro).
 const title = t(lang, "coins_title", { country: name });
 const description = t(lang, "coins_desc", { country: name, cur: country.cur });
-const alternates = [...allLangsFor(country).map((l) => ({ hreflang: `${l}-${country.code}`, href: url(l, country.code, "coins") })), { hreflang: "x-default", href: url("en", country.code, "coins") }];
+const alternates = [...allLangsFor(country).map((l) => ({ hreflang: regionLocale(l, country.code), href: url(l, country.code, "coins") })), { hreflang: "x-default", href: url("en", country.code, "coins") }];
 const faq: [string, string][] = [
   [t(lang, "cn_faq1_q", { country: name }), t(lang, "cn_faq1_a", { country: name, gram: money(gramVal) })],
   [t(lang, "cn_faq2_q"), t(lang, "cn_faq2_a")],
@@ -59,7 +59,9 @@ const coinParas: string[] = ((lang === "en" || arCn) && Number.isFinite(gramVal)
 // in table order. No rating is invented, no upstream provider is named,
 // and no dateModified is emitted: the page prints no checked date to
 // mirror (the gram value is live). Pinned in scripts/check-administered.mjs.
-// inLanguage (audit 2026-12-21): `${lang}-${country.code}` — the exact
+// inLanguage (audit 2026-12-21): regionLocale(lang, country.code) —
+// `${lang}-${country.code}` except zh-tw, whose stacked-region form
+// (zh-tw-HK) is invalid BCP 47 and becomes zh-Hant-<CC>; — the exact
 // self-hreflang locale Base.astro puts in <html lang> for this country
 // family, on WebPage and FAQPage alike. The previous WebPage
 // `${bcpOf(lang)}-${country.code}` disagreed with <html lang> wherever
@@ -70,10 +72,10 @@ const coinParas: string[] = ((lang === "en" || arCn) && Number.isFinite(gramVal)
 const siteRoot = absLangUrl(lang, "");
 const pageUrl = siteRoot + url(lang, country.code, "coins");
 const jsonld = [
-  { "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: `${lang}-${country.code}`, url: pageUrl },
+  { "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: regionLocale(lang, country.code), url: pageUrl },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name, item: siteRoot + url(lang, country.code) }, { "@type": "ListItem", position: 2, name: title, item: pageUrl }] },
   { "@context": "https://schema.org", "@type": "ItemList", name: title, numberOfItems: coins.length, itemListElement: coins.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name })) },
-  { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: `${lang}-${country.code}`, mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+  { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: regionLocale(lang, country.code), mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
 ];
 ---
 <Base lang={lang} country={country} slug="coins" title={title} description={description} alternates={alternates} jsonld={jsonld}>

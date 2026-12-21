@@ -32,6 +32,9 @@
 //     the exact locale Base.astro puts in <html lang> for that family
 //     (locale inLanguage pin, audit 2026-12-21, at the end of this
 //     file), or
+//   - any hreflang value (HTML or sitemap XML) or <html lang> that is
+//     not a valid BCP 47 tag — the zh-tw-HK stacked-region defect
+//     (BCP 47 pin, audit 2026-12-21, at the end of this file), or
 //   - a built /{lang}/partners/ page lacks its page-owned WebPage +
 //     BreadcrumbList JSON-LD, or either node leaves the language's
 //     canonical host (partners pin, audit 2026-12-21, at the end of
@@ -652,15 +655,19 @@ for (const file of walk(DIST)) {
 // /p/<slug>/) still declare bcp-based inLanguage — that component is the
 // keyword lane's file, named remaining, not pinned here.
 {
+  // regionLocale mirror (src/data/languages.ts): zh-tw + country stacks
+  // two region subtags (zh-tw-HK — invalid BCP 47); the valid tag is
+  // zh-Hant-<CC>. Every other code takes the plain `${lang}-${CC}`.
+  const regionLocale = (lang, cc) => (lang === "zh-tw" ? `zh-Hant-${cc.toUpperCase()}` : `${lang}-${cc.toUpperCase()}`);
   const families = [
     { name: "coins", re: /^\/([a-z-]+)\/([a-z]{2})\/coins\/$/, datasets: 0, faqs: 1,
-      locale: (lang, cc) => `${lang}-${cc.toUpperCase()}` },
+      locale: regionLocale },
     { name: "costs", re: /^\/([a-z-]+)\/([a-z]{2})\/costs\/$/, datasets: 1, faqs: 1,
-      locale: (lang, cc) => `${lang}-${cc.toUpperCase()}` },
+      locale: regionLocale },
     { name: "cities", re: /^\/([a-z-]+)\/([a-z]{2})\/cities\/$/, datasets: 0, faqs: 0,
-      locale: (lang, cc) => (lang === "en" ? "en" : `${lang}-${cc.toUpperCase()}`) },
+      locale: (lang, cc) => (lang === "en" ? "en" : regionLocale(lang, cc)) },
     { name: "city", re: /^\/([a-z-]+)\/([a-z]{2})\/cities\/[^/]+\/$/, datasets: 1, faqs: 0,
-      locale: (lang, cc) => (lang === "en" ? "en" : `${lang}-${cc.toUpperCase()}`) },
+      locale: (lang, cc) => (lang === "en" ? "en" : regionLocale(lang, cc)) },
     { name: "p-index", re: /^\/([a-z-]+)\/p\/$/, datasets: 0, faqs: 0,
       locale: (lang) => lang },
   ];
@@ -716,6 +723,54 @@ for (const file of walk(DIST)) {
       fail(`no ${fam.name} page in dist — the locale inLanguage pin was not exercised for that family`, "(dist)");
   }
   console.log(`check-a11y: locale inLanguage pin exercised on ${families.map((f) => `${f.name}=${counts[f.name]}`).join(" ")} page(s)${worldBuild ? " (world build)" : ""}`);
+}
+
+// BCP 47 validity pin (audit 2026-12-21, zh-tw-HK follow-up): every
+// hreflang value in built HTML and sitemap XML, and every <html lang>,
+// must be a parseable language tag. The defect: country alternates were
+// built as `${lang}-${CC}` for every language, and zh-tw — the one
+// hyphenated code, already carrying region tw — produced zh-tw-HK /
+// zh-tw-TW / zh-tw-MO, two stacked region subtags. Intl throws on those
+// tags and search engines drop the alternate (and the same string rode
+// <html lang> via Base's self-alternate derivation and JSON-LD
+// inLanguage on coins/costs). Fixed form: zh-Hant-<CC> (regionLocale in
+// src/data/languages.ts; Base.astro also normalises at emission, which
+// covers AssetPage-built clusters). This pin validates the distinct
+// values actually shipped — x-default exempt — and requires a
+// zh-Hant-<CC> alternate to be present so the pin cannot pass vacuously
+// on a dist whose HK/TW/MO clusters went missing (both builds carry
+// them: main builds the zh-tw pages, world lists them as alternates).
+{
+  const seen = new Map(); // tag -> first page carrying it
+  let zhHant = 0;
+  const collect = (text, page) => {
+    for (const m of text.matchAll(/\bhreflang=["']([^"']+)["']/gi)) {
+      if (!seen.has(m[1])) seen.set(m[1], page);
+      if (/^zh-Hant-[A-Z]{2}$/.test(m[1])) zhHant++;
+    }
+  };
+  for (const file of walk(DIST)) {
+    const html = fs.readFileSync(file, "utf8");
+    const page = urlOf(file);
+    collect(html, page);
+    const langM = html.match(/<html\b[^>]*\blang=["']([^"']*)["']/i);
+    if (langM && langM[1] && !seen.has(langM[1])) seen.set(langM[1], page);
+  }
+  const walkXml = (dir) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) walkXml(p);
+      else if (e.name.endsWith(".xml")) collect(fs.readFileSync(p, "utf8"), "/" + path.relative(DIST, p).split(path.sep).join("/"));
+    }
+  };
+  walkXml(DIST);
+  for (const [tag, page] of seen) {
+    if (tag === "x-default") continue;
+    try { Intl.getCanonicalLocales(tag); }
+    catch { fail(`invalid BCP 47 language tag "${tag}" in hreflang/<html lang> (engines drop it; zh-tw-<CC> must be zh-Hant-<CC>)`, page); }
+  }
+  if (!zhHant) fail("no zh-Hant-<CC> hreflang alternate in dist — BCP 47 pin not exercised for the zh-tw country clusters (HK/TW/MO)", "(dist)");
+  console.log(`check-a11y: BCP 47 pin validated ${seen.size} distinct hreflang/html-lang tag(s), zh-Hant-<CC> alternates=${zhHant}`);
 }
 
 if (!hiddenRuleFound) fail("css — global [hidden]{display:none!important} rule missing (hidden attribute loses to component display rules)", "(dist css)");

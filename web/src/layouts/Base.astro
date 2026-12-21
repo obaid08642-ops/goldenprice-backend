@@ -51,7 +51,14 @@ const path = pathProp ?? url(lang, country.code, slug);
 // alternates are language-only too, so the two stay consistent there as
 // well. (Phase-0 gap 1.12: the mismatch class behind the 41 SEOnaut
 // ERROR_HREFLANG_MISMATCHING_LANG alerts.)
-const selfAlt = alternates.find((a) => a.href === path && a.hreflang !== "x-default");
+// Region-qualified alternates arrive as `${lang}-${CC}` from every page
+// family; for zh-tw that stacks two region subtags (zh-tw-HK/TW/MO —
+// invalid BCP 47, Intl throws, engines drop the alternate). Normalise at
+// this single emission point to zh-Hant-<CC> (see regionLocale in
+// data/languages.ts) so <html lang>, og:locale and the hreflang cluster
+// all carry the valid tag whichever family built the list.
+const normAlternates = alternates.map((a) => ({ ...a, hreflang: a.hreflang.replace(/^zh-tw-([A-Z]{2})$/, "zh-Hant-$1") }));
+const selfAlt = normAlternates.find((a) => a.href === path && a.hreflang !== "x-default");
 const htmlLang = selfAlt ? selfAlt.hreflang : bcpOf(lang);
 // og:locale is language_TERRITORY (lowercase primary subtag, uppercase
 // ISO territory) — it cannot be htmlLang with its first hyphen swapped:
@@ -62,7 +69,8 @@ const htmlLang = selfAlt ? selfAlt.hreflang : bcpOf(lang);
 // it properly: primary subtag of the language's BCP tag (no->nb,
 // sr-Latn->sr, zh-tw->zh) + the explicit uppercase territory in
 // htmlLang when present (en-EG, zh-tw-HK), else the lowercase region
-// baked into a hyphenated language code (zh-tw -> TW), else the page
+// baked into a hyphenated language code (zh-tw -> TW; country pages now
+// arrive normalised as zh-Hant-HK, whose HK the rule above picks up), else the page
 // country (home country on language-only pages, as before).
 const ogLocale = (() => {
   const primary = bcpOf(lang).split("-")[0];
@@ -181,7 +189,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
   <link rel="canonical" href={canonical} />
   <link rel="alternate" type="text/plain" href="/llms.txt" title="Radar Price for AI tools (llms.txt)" />
   <meta name="robots" content={noindex ? "noindex,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" : "max-image-preview:large,max-snippet:-1,max-video-preview:-1"} />
-  {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={altHref(a.href)} />)}
+  {normAlternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={altHref(a.href)} />)}
   <meta property="og:title" content={title} /><meta property="og:description" content={metaDesc} /><meta property="og:type" content="website" /><meta property="og:url" content={canonical} /><meta property="og:site_name" content={SITE_NAME} />
   <meta property="og:locale" content={ogLocale} /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={metaDesc} />
   <meta property="og:image" content={ogImg} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content={title} /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content={ogImg} /><meta name="twitter:image:alt" content={title} />
