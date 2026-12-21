@@ -137,8 +137,8 @@ if (bootEl) {
   }
 
   let loadBusy = false; // 0153: interval + visibilitychange could overlap a slow fetch (older response overwriting newer)
-  async function load() {
-    if (loadBusy) return;
+  async function load(): Promise<boolean> {
+    if (loadBusy) return true; // a poll is already in flight: not a failure, no backoff
     loadBusy = true;
     const ctl = new AbortController();
     const tm = setTimeout(() => ctl.abort(), 15_000);
@@ -157,8 +157,10 @@ if (bootEl) {
         if (!displayCur || !rates[displayCur]) displayCur = rates[displayCur] ? displayCur : detectCurrency();
         buildCurrencySelects();
         render();
+        return true;
       }
-    } catch { /* keep last render; holdings stay visible with unavailable values */ } finally { clearTimeout(tm); loadBusy = false; }
+      return false;
+    } catch { return false; /* keep last render; holdings stay visible with unavailable values */ } finally { clearTimeout(tm); loadBusy = false; }
   }
 
   // ---- form ----
@@ -303,7 +305,18 @@ if (bootEl) {
   if (!displayCur) displayCur = detectCurrency();
   syncFormMode();
   render();
-  load().then(detectFromTrace);
-  setInterval(() => { if (!document.hidden) load(); }, 60_000); // 0130: no polling from hidden tabs (live.ts pattern); refresh on return
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+  // Scale (2026-12-21): was a fixed setInterval — no jitter (every
+  // open tab that landed together polled in lockstep) and no failure
+  // backoff (during an API outage every tab kept hitting it at full
+  // cadence forever). Timeout chain like live.ts: +-15% jitter (cap
+  // +-30 s) around the nominal delay, x2 backoff to 5 min on failure,
+  // reset on success; hidden tabs do not poll or reschedule and
+  // catch up immediately on return (0130 behaviour preserved).
+  let pollDelay = 60_000;
+  let pollTimer: ReturnType<typeof setTimeout> | undefined;
+  const schedule = () => { clearTimeout(pollTimer); const j = Math.min(pollDelay * 0.15, 30_000); pollTimer = setTimeout(tick, pollDelay + (Math.random() * 2 - 1) * j); };
+  const run = async () => { const ok = await load(); pollDelay = ok ? 60_000 : Math.min(pollDelay * 2, 300_000); schedule(); return ok; };
+  const tick = () => { if (!document.hidden) void run(); };
+  run().then(detectFromTrace);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { pollDelay = 60_000; tick(); } });
 }

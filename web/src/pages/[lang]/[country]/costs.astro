@@ -114,10 +114,11 @@ const pageUrl = siteRoot + url(lang, country.code, "costs");
 const isoDay = (v?: string | null) => (v && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : undefined);
 const costsModified = [c.fuel?.date, c.electricity?.period, c.water?.period, c.lpg_cylinder?.period, c.gas?.period, c.bigmac?.date].map(isoDay).find(Boolean);
 const costsMeasured = [...(c.fuel ? FUEL_KEYS.filter(([k]) => (c.fuel as any)[k]).map(([k, key]) => ({ "@type": "PropertyValue", name: t(lang, key), value: Number(conv((c.fuel as any)[k], c.fuel!.cur).toFixed(3)), unitText: `${country.cur} / litre` })) : []), ...(c.electricity ? [{ "@type": "PropertyValue", name: t(lang, "elec_h"), value: Number(conv(c.electricity.kwh, c.electricity.cur).toFixed(3)), unitText: `${country.cur} / kWh` }] : []), ...(c.water ? [{ "@type": "PropertyValue", name: t(lang, "water_h"), value: Number(conv(c.water.m3, c.water.cur).toFixed(3)), unitText: `${country.cur} / m3` }] : []), ...(c.lpg_cylinder ? [{ "@type": "PropertyValue", name: t(lang, "lpg_cyl_h"), value: Number(conv(c.lpg_cylinder.price, c.lpg_cylinder.cur).toFixed(2)), unitText: `${country.cur} / ${c.lpg_cylinder.kg} kg cylinder` }] : []), ...(c.gas ? [{ "@type": "PropertyValue", name: t(lang, "gas_h"), value: Number(conv(c.gas.kwh, c.gas.cur).toFixed(4)), unitText: `${country.cur} / kWh` }] : [])];
-// inLanguage (audit 2026-12-21): `${lang}-${country.code}` on WebPage and
-// Dataset — the exact self-hreflang locale Base.astro puts in <html lang>
-// for this country family; bare `lang` named a less specific language
-// than the document declares. Pinned in scripts/check-a11y.mjs.
+// inLanguage (audit 2026-12-21): `${lang}-${country.code}` on WebPage,
+// Dataset and FAQPage — the exact self-hreflang locale Base.astro puts
+// in <html lang> for this country family; bare `lang` named a less
+// specific language than the document declares, and the FAQPage node
+// declared no language at all. Pinned in scripts/check-a11y.mjs.
 const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: `${lang}-${country.code}`, url: pageUrl, ...(costsModified ? { dateModified: costsModified } : {}) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name, item: siteRoot + url(lang, country.code) }, { "@type": "ListItem", position: 2, name: title, item: pageUrl }] },
   { "@context": "https://schema.org", "@type": "Dataset", name: title, description: `${description} ${t(lang, "costs_note")}`, license: `${siteRoot}/${lang}/terms/`, inLanguage: `${lang}-${country.code}`, url: pageUrl, creator: { "@type": "Organization", name: SITE_NAME }, measurementTechnique: t(lang, "dataset_technique_researched"),
@@ -125,7 +126,7 @@ const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: ti
   // An empty variableMeasured array is an invalid empty value — omit the
   // property entirely when this country has no petrol/electricity figure.
   ...(costsMeasured.length ? { variableMeasured: costsMeasured } : {}), distribution: { "@type": "DataDownload", encodingFormat: "text/html", contentUrl: pageUrl } },
-  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }];
+  { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: `${lang}-${country.code}`, mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }];
 ---
 <Base lang={lang} country={country} slug="costs" title={title} description={description} alternates={alternates} jsonld={jsonld}>
   <main class="m" id="main" tabindex="-1">

@@ -156,5 +156,32 @@ for (const marker of [
 if (/prerender\s*:/.test(rootSrc) || rootSrc.includes('"prerender"'))
   fail("index.astro must speculation-PREFETCH the root destination, never prerender it (ads/analytics would run pre-navigation)");
 
+// --- 7. poll jitter + failure backoff (scale, 2026-12-21) ---
+// Every poller must jitter its wait (+-15%, cap +-30 s) so clients that
+// landed together do not poll in lockstep, and secondary pollers must
+// back off x2 to 5 min on failure instead of hitting a down API at full
+// cadence forever. Pin the mechanism per poller and ban the old fixed
+// setInterval form on those pages.
+const jitter = "pollDelay + (Math.random() * 2 - 1) * j";
+const liveSrc = read("src/scripts/live.ts");
+if (!liveSrc.includes(`pollTimer = setTimeout(tick, ${jitter})`))
+  fail("live.ts poll schedule lost its jitter (lockstep polling fleet)");
+if (!liveSrc.includes("Math.min(pollDelay * 0.15, 30_000)"))
+  fail("live.ts poll jitter cap (+-15%, max +-30 s) missing");
+for (const [file, base] of [
+  ["src/pages/[lang]/crypto.astro", "30_000"],
+  ["src/pages/[lang]/currencies.astro", "60_000"],
+  ["src/pages/[lang]/status.astro", "60_000"],
+  ["src/scripts/mygold.ts", "60_000"],
+]) {
+  const src = read(file);
+  if (!src.includes(`pollTimer = setTimeout(tick, ${jitter})`))
+    fail(`${file} poll schedule lost its jitter (lockstep polling fleet)`);
+  if (!src.includes(`pollDelay = ok ? ${base} : Math.min(pollDelay * 2, 300_000)`))
+    fail(`${file} poll failure backoff (x2 to 5 min, reset on success) missing`);
+  if (new RegExp(`setInterval\\(\\(\\) => \\{ if \\(\\!document\\.hidden\\) load\\(\\); \\}, ${base}\\)`).test(src))
+    fail(`${file} is back on the fixed setInterval poll (no jitter, no backoff)`);
+}
+
 console.log(bad ? `check-wiring: ${bad} problem(s)` : `check-wiring: OK (${countries.length} countries, ${langCodes.length} languages, ${kwFiles.length} keyword files, ${usedUi.size} ui keys)`);
 process.exit(bad ? 1 : 0);

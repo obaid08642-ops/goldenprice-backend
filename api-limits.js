@@ -12,6 +12,40 @@ export function windowSum(entries, now, windowMs = 60000) {
 export function pruneWindow(entries, now, windowMs = 60000) {
   return (entries || []).filter(([t]) => now - t < windowMs);
 }
+
+/**
+ * Insert into a Map with a hard entry cap (LRU by insertion order).
+ * Scale hardening (2026-12-21): the key/IP accounting maps in clients.js
+ * were unbounded and keyed by caller-controlled values (any well-formed
+ * API key, any source IP), so spraying unique keys grew process memory
+ * without limit — the hourly sweeper could never reclaim key entries.
+ * Evicting the least-recently-used entry bounds memory; onEvict lets the
+ * caller drop companion per-key state so it cannot leak either.
+ * Returns the evicted keys (usually []).
+ */
+export function boundedSet(map, key, value, maxEntries, onEvict) {
+  const cap = Math.max(1, Math.floor(maxEntries) || 1);
+  if (map.has(key)) map.delete(key); // refresh LRU position
+  map.set(key, value);
+  const evicted = [];
+  while (map.size > cap) {
+    const oldest = map.keys().next().value;
+    if (oldest === key) break;
+    map.delete(oldest);
+    evicted.push(oldest);
+    if (onEvict) onEvict(oldest);
+  }
+  return evicted;
+}
+
+/** Mark an existing entry as most-recently-used without changing it. */
+export function touchEntry(map, key) {
+  if (!map.has(key)) return false;
+  const value = map.get(key);
+  map.delete(key);
+  map.set(key, value);
+  return true;
+}
 /**
  * Decide whether one call may proceed. Nothing is charged on rejection —
  * the caller commits (window push + counters + persistence) only on ok.

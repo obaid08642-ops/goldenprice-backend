@@ -3,7 +3,7 @@
 import crypto from "node:crypto";
 import { sql, dailyHistory, recordApiHit, recordApiBytes, pendingApiUsage } from "./db.js";
 import { PLANS, KINDS, validateScopes, inScope, CREDIT_COSTS, creditCostFor, effectiveLimits, PLAN_CREDIT_EFFECTIVE_AT } from "./plans.js";
-import { checkCaps, pruneWindow, windowSum, gzipJson } from "./api-limits.js";
+import { checkCaps, pruneWindow, windowSum, gzipJson, boundedSet, touchEntry } from "./api-limits.js";
 import { TOOL_DEFS, validateArgs, searchCatalog, convertCurrencyAmount, convertQuantity, convertCatalogQuantity, priceInUnit, compareRows, sourceDescriptor, freshnessDescriptor, registryDescriptor } from "./mcp-tools.js";
 import { assetSource } from "./data-sources.js";
 import { LOCAL_COUNTRIES, loadLocalCountry, localCoverage } from "./local-data.js";
@@ -72,17 +72,17 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     const days = Number(req.body?.days) > 0 ? Number(req.body.days) : null;
     const r = await sql`UPDATE api_clients SET status = 'approved', plan = ${plan}, scopes = ${scopes}, approved_at = now(), expires_at = ${days ? sql`now() + (${days}::int * interval '1 day')` : null}, api_key = COALESCE(api_key, ${newKey()}) WHERE id = ${id} RETURNING email, api_key`;
     if (!r.length) return res.status(404).json({ error: "not found" });
-    keyCache.clear();
+    keyCache.clear(); negCache.clear();
     if (env.RESEND_API_KEY) sendMail(r[0].email, "Your API key is ready", `Your ${PLANS[plan].name} API key is ready. Open the developer page and check the status of your request, or use this key: ${r[0].api_key}\n`).catch(() => {});
     res.json({ ok: true, key: r[0].api_key });
   }));
-  app.post("/api/admin/clients/:id/reject", adm(async (req, res) => { await sql`UPDATE api_clients SET status = 'rejected', note = ${clean(req.body?.note, 300)} WHERE id = ${Number(req.params.id)}`; keyCache.clear(); res.json({ ok: true }); }));
-  app.post("/api/admin/clients/:id/disable", adm(async (req, res) => { await sql`UPDATE api_clients SET status = 'disabled', note = ${clean(req.body?.note, 300)} WHERE id = ${Number(req.params.id)}`; keyCache.clear(); res.json({ ok: true }); }));
+  app.post("/api/admin/clients/:id/reject", adm(async (req, res) => { await sql`UPDATE api_clients SET status = 'rejected', note = ${clean(req.body?.note, 300)} WHERE id = ${Number(req.params.id)}`; keyCache.clear(); negCache.clear(); res.json({ ok: true }); }));
+  app.post("/api/admin/clients/:id/disable", adm(async (req, res) => { await sql`UPDATE api_clients SET status = 'disabled', note = ${clean(req.body?.note, 300)} WHERE id = ${Number(req.params.id)}`; keyCache.clear(); negCache.clear(); res.json({ ok: true }); }));
 
   // ---- paid plans: checkout + verified webhooks ----
   async function activate(id, plan, until, provider, ref) {
     const r = await sql`UPDATE api_clients SET status = 'approved', plan = ${plan}, scopes = requested_scopes, approved_at = now(), expires_at = ${until}, provider = ${provider}, provider_ref = ${ref}, api_key = COALESCE(api_key, ${newKey()}) WHERE id = ${id} RETURNING email, api_key`;
-    keyCache.clear();
+    keyCache.clear(); negCache.clear();
     if (r.length && env.RESEND_API_KEY) sendMail(r[0].email, "Your API plan is active", `Thank you. Your ${PLANS[plan].name} plan is active. Open the developer page and check your request status to see your key.\n`).catch(() => {});
   }
   app.post("/api/billing/checkout", async (req, res) => {
@@ -162,13 +162,22 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
   // per key, an aggregate per-IP minute cap, and a monthly fair-use
   // bandwidth cap on bytes actually sent. Responses are gzipped at origin.
   app.use(["/v1", "/mcp"], gzipJson);
-  const keyCache = new Map(), minute = new Map(), ipMinute = new Map(), dayMem = new Map(), monthMem = new Map(), bytesMem = new Map();
+  const keyCache = new Map(), negCache = new Map(), minute = new Map(), ipMinute = new Map(), dayMem = new Map(), monthMem = new Map(), bytesMem = new Map();
+  // Hard caps (scale hardening): these maps are keyed by caller-controlled
+  // values, so without a bound, spraying unique well-formed keys / source
+  // IPs grows process memory until OOM. Negative (unknown-key) entries get
+  // their own smaller cache so a spray cannot evict real clients; evicting
+  // a real key is safe because its counters re-base from the persistent
+  // totals + queued usage on the next refresh (pendingApiUsage below).
+  const MAX_CACHED_KEYS = 20000, MAX_NEGATIVE_KEYS = 2000, MAX_IP_WINDOWS = 50000;
+  const dropKeyState = (k) => { dayMem.delete(k); monthMem.delete(k); bytesMem.delete(k); minute.delete(k); };
   const creditEffectiveAt = env.PLAN_CREDIT_EFFECTIVE_AT || PLAN_CREDIT_EFFECTIVE_AT;
   setInterval(() => { for (const k of dayMem.keys()) if (!keyCache.has(k)) { dayMem.delete(k); monthMem.delete(k); bytesMem.delete(k); } for (const [k, v] of minute) if (!v.length || Date.now() - v[v.length - 1][0] > 120000) minute.delete(k); for (const [k, v] of ipMinute) if (!v.length || Date.now() - v[v.length - 1][0] > 120000) ipMinute.delete(k); }, 3600 * 1000);
   async function requireKey(req, res, next) {
     const key = String(req.headers["x-api-key"] || "");
     if (!/^gp_[0-9a-f]{36}$/.test(key)) return res.status(401).json({ error: "missing or invalid x-api-key" });
-    let c = keyCache.get(key);
+    let c = keyCache.get(key) || negCache.get(key);
+    if (c) { touchEntry(keyCache, key); touchEntry(negCache, key); }
     // 15-minute key snapshot (database cadence): admin approve/reject/
     // disable/payment clear this cache in-process, and expiry is checked
     // against the cached row on every request, so the longer TTL only
@@ -197,8 +206,17 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
         monthBase += monthPending.credits;
         bytesBase += monthPending.bytes;
       }
-      c = { t: Date.now(), row, dayBase, monthBase, bytesBase }; keyCache.set(key, c);
-      dayMem.set(key, 0); monthMem.set(key, 0); bytesMem.set(key, 0);
+      c = { t: Date.now(), row, dayBase, monthBase, bytesBase };
+      if (row) {
+        negCache.delete(key);
+        boundedSet(keyCache, key, c, MAX_CACHED_KEYS, dropKeyState);
+        dayMem.set(key, 0); monthMem.set(key, 0); bytesMem.set(key, 0);
+      } else {
+        // Unknown key: cache the negative answer briefly (same 15-min TTL)
+        // in its own bounded cache, with no companion counter state.
+        if (keyCache.delete(key)) dropKeyState(key);
+        boundedSet(negCache, key, c, MAX_NEGATIVE_KEYS);
+      }
     }
     const row = c.row;
     if (!row || row.status !== "approved" || (row.expires_at && new Date(row.expires_at) < new Date())) return res.status(401).json({ error: "key not active (pending, expired or disabled)" });
@@ -210,9 +228,9 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     const m = pruneWindow(minute.get(key), now0), im = pruneWindow(ipMinute.get(ip), now0);
     const used = { day: (c.dayBase || 0) + (dayMem.get(key) || 0), month: (c.monthBase || 0) + (monthMem.get(key) || 0), monthBytes: (c.bytesBase || 0) + (bytesMem.get(key) || 0) };
     const verdict = checkCaps({ limits: p, cost, minuteUsed: windowSum(m, now0), ipMinuteUsed: windowSum(im, now0), used });
-    if (!verdict.ok) { minute.set(key, m); ipMinute.set(ip, im); return res.status(429).json({ error: verdict.error, limitScope: verdict.scope }); }
-    m.push([now0, cost]); minute.set(key, m);
-    im.push([now0, cost]); ipMinute.set(ip, im);
+    if (!verdict.ok) { boundedSet(minute, key, m, MAX_CACHED_KEYS); boundedSet(ipMinute, ip, im, MAX_IP_WINDOWS); return res.status(429).json({ error: verdict.error, limitScope: verdict.scope }); }
+    m.push([now0, cost]); boundedSet(minute, key, m, MAX_CACHED_KEYS);
+    im.push([now0, cost]); boundedSet(ipMinute, ip, im, MAX_IP_WINDOWS);
     dayMem.set(key, (dayMem.get(key) || 0) + cost);
     monthMem.set(key, (monthMem.get(key) || 0) + cost);
     req.onApiBytes = (n) => { bytesMem.set(key, (bytesMem.get(key) || 0) + n); recordApiBytes(row.id, n).catch(() => {}); };
