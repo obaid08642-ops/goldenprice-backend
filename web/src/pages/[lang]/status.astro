@@ -52,7 +52,13 @@ try {
   const r = await fetch(`${api}/api/status`, { signal: AbortSignal.timeout(10000) });
   const j = r.ok ? await r.json() : null;
   if (j?.ok && Array.isArray(j.feeds) && j.feeds.length) {
-    snapshot = j.feeds.map((f: any) => ({ ageSec: typeof f?.ageSec === "number" && Number.isFinite(f.ageSec) && f.ageSec >= 0 ? f.ageSec : null }));
+    // Same plausible-age bound as the client script below (0755): a huge
+    // finite ageSec (epoch-ms/epoch-sec sent as an age, or a feed stamp
+    // near zero) rendered astronomical days ("20370370d") in this
+    // build-time snapshot — the copy no-JS readers and crawlers see —
+    // while the live table dashed it. An age implying a last update
+    // before 2000-01-01 is not a real feed age: dash + stale, both paths.
+    snapshot = j.feeds.map((f: any) => ({ ageSec: typeof f?.ageSec === "number" && Number.isFinite(f.ageSec) && f.ageSec >= 0 && f.ageSec <= (Date.now() - Date.UTC(2000, 0, 1)) / 1000 ? f.ageSec : null }));
     snapshotAt = new Date().toISOString();
   }
 } catch { snapshot = null; }
