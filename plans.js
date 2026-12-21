@@ -70,7 +70,14 @@ export function effectiveLimits(plan, approvedAt, effectiveAt) {
 // Credit cost per call. REST by path, MCP by tool name.
 export const CREDIT_COSTS = { single: 1, rates: 2, symbols: 5, chart: 10, local: 10, overview: 25 };
 export function creditCostFor(pathname, body) {
-  const p = String(pathname || "");
+  // Price the route Express serves, not the spelling the caller sent: the
+  // app sets neither "case sensitive routing" nor "strict routing", so
+  // /V1/OVERVIEW and /v1/overview/ reach the overview handler. Matching
+  // the path literally charged those spellings the 1-credit single price
+  // for a 25-credit overview (likewise rates/symbols/local/MCP). Lowercase
+  // and strip trailing slashes before matching; the symbol/country tail
+  // is only prefix-matched, so its case never mattered.
+  const p = String(pathname || "").toLowerCase().replace(/\/+$/, "") || "/";
   if (p === "/mcp") {
     const name = body?.method === "tools/call" ? body?.params?.name : null;
     if (name === "get_prices") return CREDIT_COSTS.overview;

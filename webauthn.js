@@ -125,12 +125,20 @@ export function parseClientData(buf) {
 }
 
 // The checks every ceremony shares: client-data type, the single-use
-// challenge the server issued, the exact origin, the RP id hash, and the
-// user-present flag. Throws an Error with a plain reason on any mismatch.
+// challenge the server issued, the exact origin, the cross-origin flag,
+// the RP id hash, and the user-present flag. Throws an Error with a plain
+// reason on any mismatch.
 export function checkCeremony({ clientData, authData, type, challenge, origin, rpId }) {
   if (clientData.type !== type) throw new Error(`clientData type "${clientData.type}", expected "${type}"`);
   if (clientData.challenge !== challenge) throw new Error("challenge mismatch");
   if (clientData.origin !== origin) throw new Error(`origin "${clientData.origin}" not accepted`);
+  // CollectedClientData.crossOrigin is true when the ceremony ran inside
+  // a cross-origin iframe — the origin above still names this RP, which
+  // is exactly the case the flag exists to distinguish, and the RP-side
+  // verification steps require checking it. This admin ceremony is never
+  // meant to run cross-origin, so anything but an explicit false (the
+  // value every browser emits same-origin) fails closed.
+  if (clientData.crossOrigin !== false) throw new Error("cross-origin ceremony not accepted");
   if (!crypto.timingSafeEqual(Buffer.from(authData.rpIdHash), sha256(rpId))) throw new Error("rpId hash mismatch");
   if (!authData.flags.up) throw new Error("user-presence flag not set");
 }
