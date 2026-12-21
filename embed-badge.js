@@ -47,6 +47,7 @@ import fs from "fs";
 import path from "path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "url";
+import { BoundedLruCache } from "./snapshot-cache.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OZ_G = 31.1035; // grams per troy ounce (same constant as card.js)
@@ -312,7 +313,7 @@ export function mountEmbedBadges({ app, limited, clientIp, getOverview, getRates
   // of embed-badge.test.mjs promises fixtures only). Production passes
   // nothing and reads the real files, unchanged.
   const data = localData ?? loadLocalData();
-  const renders = new Map(); // key -> { t, body, etag, type } — 60s, card.js pattern
+  const renders = new BoundedLruCache({ maxEntries: 1024, maxBytes: 4 * 1024 * 1024, sizeOf: (e) => Buffer.byteLength(e?.body ?? "") }); // key -> { t, body, etag, type } — 60s, byte-bounded (was a plain Map: no eviction, ever)
   const CACHE = "public, max-age=300, s-maxage=300, stale-while-revalidate=600";
 
   async function payloadFor(req) {
@@ -327,7 +328,16 @@ export function mountEmbedBadges({ app, limited, clientIp, getOverview, getRates
   // rate-limit budget, card.js v3 rule), then limited() reuse, then
   // ETag/304. Returns true when it answered.
   async function respond(req, res, kind) {
-    const key = `${kind}:${req.sym}:${req.variant}:${req.cc}:${badgeLang(req.lang)}:${req.karat || ""}`;
+    // The key carries only dimensions that change the body, in their
+    // effective form. It used to carry the raw karat/cc/sym strings:
+    // buildBadgePayload normalises any unknown karat to 24, so spraying
+    // unique junk karat values minted a fresh cache entry (and a fresh
+    // render) for the identical badge every time — unbounded entries
+    // from one query parameter. Normalised, that spray is one entry.
+    const karat = req.variant === "gold-gram"
+      ? String([24, 22, 21, 18].includes(Number(req.karat)) ? Number(req.karat) : 24)
+      : "";
+    const key = `${kind}:${String(req.sym || "").toUpperCase()}:${req.variant}:${String(req.cc || "").toUpperCase()}:${badgeLang(req.lang)}:${karat}`;
     const hit = renders.get(key);
     const send = (entry) => {
       res.set({ "Content-Type": entry.type, "Cache-Control": CACHE, ETag: entry.etag });

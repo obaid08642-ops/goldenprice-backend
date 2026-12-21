@@ -268,6 +268,16 @@ if (!/PY:\s*\["gn"\]/.test(homeBlock) || /GN:\s*\["gn"\]/.test(homeBlock))
   fail("countries.ts gn home country must be PY, not GN");
 for (const needle of ['GB: "en"', 'US: "en"', 'CA: "en"', 'AU: "en"', 'NZ: "en"', 'SG: "en"', 'LT: "lt"', 'KZ: "kk"', 'HT: "ht"', "MAIN_LANG_OVERRIDE[c.code]"])
   if (!countriesSrc.includes(needle)) fail(`countries.ts mainLangFor override missing ${needle}`);
+// llms-full country-link existence must be judged on the combined
+// catalogue: its links are absolute canonical-host URLs, so build-local
+// pageExists() (this build's langsFor) dropped silver/rates/calculators
+// for the 15 world-home main-language countries (LT/KZ/HT/…) from the
+// apex copy while llms.txt and the world copy listed them.
+const llmsFullSrc = readCode("src/pages/llms-full.txt.ts");
+if (!llmsFullSrc.includes("pageExistsIn(allLangsFor(c)"))
+  fail("llms-full.txt.ts country links must judge existence via pageExistsIn(allLangsFor(c), …)");
+if (/[^In]pageExists\(l, c/.test(llmsFullSrc))
+  fail("llms-full.txt.ts regressed to build-local pageExists(l, c, …) for canonical-host links");
 const llmsSrc = readCode("src/pages/llms.txt.ts");
 if (!(llmsSrc.indexOf("Languages on this host") < llmsSrc.indexOf("Main pages per country")))
   fail("llms.txt.ts country heading must follow the world-language lead");

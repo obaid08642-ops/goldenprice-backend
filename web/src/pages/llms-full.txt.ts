@@ -1,8 +1,8 @@
 import "../i18n/load";
 import { ASSETS, CORE } from "../data/assets";
-import { COUNTRIES, mainLangFor } from "../data/countries";
+import { COUNTRIES, allLangsFor, mainLangFor } from "../data/countries";
 import { composePhrases } from "../data/kw2";
-import { url, SITE_NAME, pageExists, langHomeCountry } from "../lib/paths";
+import { url, SITE_NAME, pageExistsIn, langHomeCountry } from "../lib/paths";
 import { ALL_LANGS, absLangUrl } from "../data/languages";
 export function GET({ site }: { site?: URL }) {
   const base = (site?.toString() ?? "").replace(/\/$/, "");
@@ -49,11 +49,20 @@ export function GET({ site }: { site?: URL }) {
     // Only link pages that are actually generated for this country:
     // lite countries have no compare page and costs exists only where
     // hasCosts() — the old unconditional links sent AI crawlers to 404s.
+    // Existence is judged on the COMBINED catalogue (allLangsFor), not
+    // this build's langsFor: the links below are absolute canonical-host
+    // URLs, so a page the other host generates exists for the crawler
+    // even when this build never builds it. Build-local pageExists()
+    // dropped silver/rates/calculators (and compare/costs where they
+    // exist) for the 15 countries whose main language is a world-home
+    // language (LT lt, KZ kk, HT ht, …) from the apex copy — the copy
+    // AI crawlers land on first — while llms.txt linked them and the
+    // world copy listed them, so the two hosts disagreed per country.
     const links: [string, string][] = [["gold", "gold"], ["silver", "silver"], ["all prices", ""], ["currencies", "rates"], ["calculators", "calculators"], ["compare", "compare"], ["costs", "costs"]];
     // Canonical host per language: on the world build a main-host
     // language linked under the world base only survives via handover
     // redirect; link the host that actually serves the page.
-    const live = links.filter(([, slug]) => pageExists(l, c, slug, ["silver"])).map(([label, slug]) => `[${label}](${absLangUrl(l, url(l, c.code, slug))})`);
+    const live = links.filter(([, slug]) => pageExistsIn(allLangsFor(c), l, c, slug, ["silver"])).map(([label, slug]) => `[${label}](${absLangUrl(l, url(l, c.code, slug))})`);
     lines.push(`- ${c.code} (${c.cur}): ${live.join(" · ")}`);
   }
   // Keyword Layer v2: common-questions digest — the top composed phrases per
