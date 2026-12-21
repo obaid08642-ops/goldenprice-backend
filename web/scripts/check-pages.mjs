@@ -363,6 +363,13 @@ for (const file of walk(DIST)) {
       if (pageCanonical && n.url !== pageCanonical) fail(url, `WebPage JSON-LD url ${n.url} != canonical ${pageCanonical}`);
       if ("aggregateRating" in n) fail(url, "WebPage JSON-LD carries aggregateRating (none is collected — invented rating)");
     }
+    const faqs = nodes.filter((n) => n["@type"] === "FAQPage");
+    const wantFaqs = inLangFam === "forecast/gold" ? 1 : 0;
+    if (faqs.length !== wantFaqs) fail(url, `${inLangFam} page must carry exactly ${wantFaqs} FAQPage JSON-LD node(s), found ${faqs.length}`);
+    for (const n of faqs) {
+      if (n.inLanguage !== lang) fail(url, `FAQPage JSON-LD inLanguage ${JSON.stringify(n.inLanguage)} != page language "${lang}"`);
+      if ("aggregateRating" in n) fail(url, "FAQPage JSON-LD carries aggregateRating (none is collected — invented rating)");
+    }
     const datasets = nodes.filter((n) => n["@type"] === "Dataset");
     const wantDatasets = inLangFam === "currencies" || inLangFam === "forecast/gold" ? 1 : 0;
     if (datasets.length !== wantDatasets) fail(url, `${inLangFam} page must carry exactly ${wantDatasets} Dataset JSON-LD node(s), found ${datasets.length}`);

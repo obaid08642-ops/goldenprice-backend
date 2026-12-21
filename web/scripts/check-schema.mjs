@@ -262,6 +262,14 @@ function checkFile(file) {
         if (!norm(el[0].name)) fail(page, "developers pin: breadcrumb home name empty");
       }
     }
+    // Language pin (audit 2026-12-21): WebAPI/FAQPage/Service on this
+    // family declared no inLanguage while WebPage/DataCatalog/Dataset
+    // did — exactly one of each, declaring the page language.
+    for (const type of ["WebAPI", "FAQPage", "Service"]) {
+      const found = pageNodes.filter((n) => n["@type"] === type);
+      if (found.length !== 1) fail(page, `developers pin: expected exactly 1 ${type} node, found ${found.length}`);
+      else if (found[0].inLanguage !== lang) fail(page, `developers pin: ${type} inLanguage "${found[0].inLanguage}" != page language "${lang}"`);
+    }
     for (const n of [...wp, ...bc]) {
       const walkUrls = (v) => {
         if (typeof v === "string" && /^https?:\/\//.test(v) && !v.startsWith("https://schema.org") && canonicalOrigin && !v.startsWith(canonicalOrigin + "/")) fail(page, `developers pin: ${n["@type"]} URL off canonical origin: ${v}`);
