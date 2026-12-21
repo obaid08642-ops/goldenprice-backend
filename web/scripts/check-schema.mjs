@@ -55,6 +55,51 @@ function deepScan(node, page, trail) {
   }
 }
 
+// Canonical-host rule for page-owned JSON-LD (audit 2026-12-21): the
+// legal / developers / news / forecast / data-deletion families built
+// their structured-data URLs from Astro.site (the BUILD host), while
+// Base.astro canonicalises every page to its language's canonical host.
+// English is built on both hosts (ar too, on the en/ar-only
+// data-deletion family), so the world copies' JSON-LD named
+// world.radarprice.org URLs for pages whose canonical and hreflang
+// cluster point at the apex — contradictory structured data for one
+// page, the same defect class llms.txt fixed in 0655 and the
+// crypto/my-gold/AssetPage JSON-LD already avoids via absLangUrl().
+// The five families now derive `site` from absLangUrl(lang, ""); this
+// pins it in the built HTML: on those pages, every page-owned JSON-LD
+// URL on either site host that addresses the page's own language (or
+// the site root, e.g. isPartOf) must sit on the canonical link's
+// origin. Two named exclusions, both owned by other lanes and NOT
+// silently passed elsewhere: the layout's top-level Organization/
+// WebSite nodes (Base.astro, still build-host based) and
+// /en/developers/ (the static shadow page, held by the en-dev-parity
+// lane — the [lang]/developers route never emits the en path). The
+// currencies/status families carry the same build-host pattern and
+// are likewise held by their own packages; widening this family list
+// is the follow-up once those files are free.
+const CANONICAL_HOST_FAMILIES = /^\/[^/]+\/(?:about|terms|privacy|disclaimer|cookies|contact|methodology|developers|news|data-deletion)\/$|^\/[^/]+\/forecast\/gold\/$/;
+function checkCanonicalHost(node, page, ctx) {
+  if (!CANONICAL_HOST_FAMILIES.test(page) || page === "/en/developers/") return;
+  if (node["@type"] === "Organization" || node["@type"] === "WebSite") return;
+  if (!ctx.canonicalOrigin) { fail(page, "canonical-host guard: page has no absolute canonical link to compare JSON-LD against"); return; }
+  const lang = page.split("/")[1];
+  const walk = (v, trail) => {
+    if (typeof v === "string") {
+      const m = v.match(/^https:\/\/(?:world\.)?radarprice\.org(\/[^\s"']*)?$/);
+      if (m) {
+        const pathname = m[1] || "/";
+        if ((pathname === "/" || pathname.startsWith(`/${lang}/`)) && !v.startsWith(ctx.canonicalOrigin + "/") && v !== ctx.canonicalOrigin) {
+          fail(page, `JSON-LD URL on the wrong host at ${trail}: ${v} (canonical origin is ${ctx.canonicalOrigin})`);
+        }
+      }
+      return;
+    }
+    if (Array.isArray(v)) { v.forEach((x, i) => walk(x, `${trail}[${i}]`)); return; }
+    if (v && typeof v === "object") for (const [k, x] of Object.entries(v)) walk(x, `${trail}.${k}`);
+  };
+  walk(node, node["@type"] ?? "?");
+}
+
 function pagePathOf(file) {
   const rel = path.relative(DIST, file).replace(/\\/g, "/");
   if (rel === "index.html") return "/";
@@ -155,7 +200,11 @@ function checkFile(file) {
   const html = fs.readFileSync(file, "utf8");
   const page = pagePathOf(file);
   const title = (html.match(/<title>([\s\S]*?)<\/title>/) || [])[1] ?? "";
-  const ctx = { title, text: null, pagePath: page };
+  const canonTag = (html.match(/<link\b[^>]*\brel\s*=\s*["']canonical["'][^>]*>/i) || [])[0] ?? "";
+  const canonHref = (canonTag.match(/\bhref\s*=\s*["']([^"']+)["']/i) || [])[1] ?? "";
+  let canonicalOrigin = "";
+  try { canonicalOrigin = new URL(canonHref).origin; } catch { /* relative/absent canonical: the family guard above fails loud */ }
+  const ctx = { title, text: null, pagePath: page, canonicalOrigin };
   // Any attribute order/extra attrs/either quote: a JSON-LD block the guard
   // cannot see is a block it silently passes unchecked.
   const re = /<script\b[^>]*?(?<![-\w])type\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
@@ -172,6 +221,7 @@ function checkFile(file) {
       deepScan(node, page, node["@type"] ?? "?");
       if (node["@type"] === "FAQPage" && ctx.text === null) ctx.text = visibleText(html);
       checkNode(node, page, ctx);
+      checkCanonicalHost(node, page, ctx);
     }
   }
 }
