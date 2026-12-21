@@ -3,12 +3,12 @@ import Base from "../../../layouts/Base.astro";
 import AdSlot from "../../../components/AdSlot.astro";
 import "../../../i18n/load";
 import { COUNTRIES } from "../../../data/countries";
-import { LANG_CODES, ALL_LANGS } from "../../../data/languages";
+import { LANG_CODES, ALL_LANGS, absLangUrl, bcpOf } from "../../../data/languages";
 import { getData } from "../../../lib/api";
 import { t } from "../../../i18n/ui";
 import { assetName, renderMarketsAll, defaultUnit } from "../../../lib/render";
 import { TAIL } from "../../../data/assets";
-import { langHomeCountry } from "../../../lib/paths";
+import { SITE_NAME, langHomeCountry } from "../../../lib/paths";
 export function getStaticPaths() { return LANG_CODES.map((lang) => ({ params: { lang }, props: { lang } })); }
 const { lang } = Astro.props;
 const data = await getData();
@@ -35,10 +35,27 @@ if (lang === "en" || pAr) {
 }
 const alternates = [...ALL_LANGS.map((l) => ({ hreflang: l.code, href: `/${l.code}/p/` })), { hreflang: "x-default", href: "/en/p/" }];
 const pHead = pAr ? "أسواق الذيل الطويل: كيف تقرأ أصلًا قليل الشهرة؟" : "Long-tail markets: how to read a little-known asset";
+const title = t(lang, "tail_list_title");
+const description = t(lang, "tail_list_desc");
+// Page JSON-LD (audit 2026-12-21): this all-language long-tail index was
+// a language-only family with no page-owned structured data at all (only
+// the layout Organization/WebSite nodes), so search/AI consumers got no
+// WebPage/Breadcrumb/ItemList for the index or the tail assets it lists.
+// URLs use absLangUrl (the language's canonical host) — never Astro.site:
+// English is built on both hosts, so the world copy must still name the
+// apex, matching its canonical/hreflang cluster; world languages name the
+// world host. ItemList carries every TAIL asset (their /p/<slug>/ pages
+// are generated unconditionally), named as the page names them. No rating
+// is invented and no upstream provider is named.
+const jsonld = [
+  { "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: bcpOf(lang), url: absLangUrl(lang, `/${lang}/p/`) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: absLangUrl(lang, `/${lang}/`) }, { "@type": "ListItem", position: 2, name: title, item: absLangUrl(lang, `/${lang}/p/`) }] },
+  { "@context": "https://schema.org", "@type": "ItemList", name: title, numberOfItems: TAIL.length, itemListElement: TAIL.map((a, i) => ({ "@type": "ListItem", position: i + 1, name: assetName(lang, a), url: absLangUrl(lang, `/${lang}/p/${a.slug}/`) })) },
+];
 
 ---
-<Base lang={lang} country={country} slug="" path={`/${lang}/p/`} alternates={alternates} tail={true} tailSlug="" title={t(lang, "tail_list_title")} description={t(lang, "tail_list_desc")}>
-  <main class="m" id="main" tabindex="-1"><h1>{t(lang, "tail_list_title")}</h1><div class="stack" set:html={renderMarketsAll(c as any, true)} />
+<Base lang={lang} country={country} slug="" path={`/${lang}/p/`} alternates={alternates} tail={true} tailSlug="" title={title} description={description} jsonld={jsonld}>
+  <main class="m" id="main" tabindex="-1"><h1>{title}</h1><div class="stack" set:html={renderMarketsAll(c as any, true)} />
     <AdSlot name="wide" lang={lang} />
     {pParas.length > 0 && (
       <section class="card prose"><h2>{pHead}</h2>{pParas.map((p) => <p>{p}</p>)}
