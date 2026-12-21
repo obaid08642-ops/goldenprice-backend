@@ -22,6 +22,11 @@
 //     _phaseNN/_condNN) — 5 FAIL rules (multilingual denylist incl.
 //     price-target, reversed pair direction, broken symbols, separator-
 //     unified duplicates, foreign script) + 4 WARN rules, negative tests.
+// 16. Suspects121 re-verification 2026-12-21: heading artifacts (trailing
+//     colon, middle-dot separator, trailing repeated ticker), the
+//     "price today + language-name" template, and entity collisions
+//     (TSX Venture, Hindi train/snake, BNBR, LVMH fashion prize, Swedish
+//     word in Danish) cannot return; manifest layer pinned, negative tests.
 // 11. Install guards: cap 8/slug/combo, no normalized duplicates, slugs
 //     exist in catalog.js, length bound, SKIP keys empty, counters.
 import fs from "node:fs";
@@ -746,7 +751,7 @@ const deniedHitScoped = (lang, s, slug) => {
       ["N9 gold forecast exception", "en", "gold", "gold price prediction", [], false],
       ["N9b gold target exception", "pt", "gold", "ouro preço alvo", [], false],
       ["N10 sound ar", "ar", "gold", "سعر الذهب اليوم بالمصنعية", [], false],
-      ["N11 marks kept hi", "hi", "tron", "ट्रेन आजा", ["ट्रेन आज"], false],
+      ["N11 marks kept hi", "hi", "tron", "ट्रॉन आजा", ["ट्रॉन आज"], false],
       ["N12 currency differs en", "en", "cardano", "cardano price usd", ["cardano price aud"], false],
     ];
     for (const [label, lang, slug, phrase, cell, mustFail] of NEG15) {
@@ -812,6 +817,112 @@ const deniedHitScoped = (lang, s, slug) => {
   if ("surfaces" in forms || "_surfaces" in forms) fail("local-forms: surfaces/_surfaces key present before the surfaces-opening PR (unguarded staged data)");
   if (kw2.includes("surfacesFor")) fail("kw2.ts: surfacesFor accessor present before the surfaces-opening PR");
   if (page.includes("surfacesFor")) fail("AssetPage.astro: surfacesFor present before the surfaces-opening PR");
+}
+
+// --- Suspects121 re-verification guard (section 16, 2026-12-21) ---
+// Deeper re-verification of the 121 suspected rows section 15 left as
+// WARN: 78 sound documented, 21 unresolved (both untouched), 22 confirmed
+// defects — 9 already removed 2026-12-20 (verified absent), 13 new:
+// 5 heading artifacts fixed in place (trailing colon x3, "· Live",
+// trailing repeated ticker), 8 removed ("price today + language-name"
+// template x2, Swedish prissänkning in Danish, TSX Venture entity
+// collision, Hindi train/snake collisions, BNBR stock under bnb), plus
+// 7 same-cell collisions outside the 121 (hi tron train x4 extra,
+// hi xrp snake x1 extra, fr lvmh fashion-prize x2). Examined
+// 4,337 -> 4,322. No native-speaker claim (native review stays 0/97).
+// The predicate below is slug/lang-scoped where a broad pattern would
+// break sound phrases: mid-phrase colons and mid-phrase repeated
+// tickers (es/nl/tr xrp titles, outside the confirmed 13) stay WARN
+// territory, only the trailing heading forms FAIL.
+{
+  const REQUIRED16 = {
+    da: ["prissänkning"], en: ["tsx venture"], hi: ["ट्रेन", "सांप"],
+    id: ["bnbr"], fr: ["lvmh gagnant", "jeunes créateurs"],
+    de: ["price today deutsch", "· live"], zh: ["price today 中文"],
+  };
+  for (const [lang, pats] of Object.entries(REQUIRED16))
+    for (const pat of pats)
+      if (!(deny[lang] ?? []).includes(pat)) fail(`suspects121 guard: denylist[${lang}] missing required pattern: ${pat}`);
+  const LANG_NAME16 = /(?:^|\s)price today\s+(deutsch|中文|english|español|français|português|italiano|nederlands|polski|русский|日本語|한국어|العربية|हिन्दी|bahasa(?:\s+indonesia)?|türkçe|svenska|dansk|norsk|suomi|čeština|magyar|română|ελληνικά|українська|tiếng việt|ไทย)\s*$/i;
+  const suspectsViolation = (lang, slug, phrase) => {
+    if (/:\s*$/.test(phrase)) return "rule1-trailing-colon-heading";
+    if (phrase.includes("·")) return "rule2-middot-heading";
+    if (/\b([A-Za-z]{2,6})\s*\(\1\)\s*$/.test(phrase)) return "rule3-trailing-repeated-ticker";
+    if (LANG_NAME16.test(phrase)) return "rule4-price-today-language-template";
+    if (slug === "tsx" && /\btsx venture\b/i.test(phrase)) return "rule5-entity-tsx-venture";
+    if ((slug === "tron" || slug === "xrp") && (phrase.includes("ट्रेन") || phrase.includes("सांप"))) return "rule6-entity-hindi-train-snake";
+    if (slug === "bnb" && /\bbnbr\b/i.test(phrase)) return "rule7-entity-bnbr";
+    if (slug === "lvmh" && lang === "fr" && (/lvmh gagnant/i.test(phrase) || /jeunes créateurs/i.test(phrase))) return "rule8-entity-lvmh-fashion-prize";
+    if (lang === "da" && phrase.toLowerCase().includes("prissänkning")) return "rule9-swedish-in-danish";
+    return null;
+  };
+  const NEG16 = [
+    ["S1 trailing colon nl", "nl", "gold", "Goudprijzen per karaat vergelijken:", true],
+    ["S1b trailing colon pt", "pt", "silver", "Gráfico ao vivo do preço da prata:", true],
+    ["S2 middot de", "de", "platinum", "Platin-Spotpreis · Live", true],
+    ["S3 trailing ticker vi", "vi", "xrp", "Lịch sử giá XRP (XRP)", true],
+    ["S4 template de", "de", "beef", "Rindfleisch price today deutsch", true],
+    ["S4b template zh", "zh", "chicken", "鸡肉 price today 中文", true],
+    ["S5 tsx venture", "en", "tsx", "s&p tsx venture composite index price", true],
+    ["S6 train hi tron", "hi", "tron", "ट्रेन आजा", true],
+    ["S6b snake hi xrp", "hi", "xrp", "सांप आज", true],
+    ["S7 bnbr id", "id", "bnb", "harga bnbr hari ini", true],
+    ["S8 lvmh prize fr", "fr", "lvmh", "prix lvmh jeunes créateurs", true],
+    ["S9 swedish da", "da", "novo-nordisk", "novo nordisk prissänkning", true],
+    ["S10 fixed colon nl", "nl", "gold", "Goudprijzen per karaat vergelijken", false],
+    ["S11 fixed middot de", "de", "platinum", "Platin-Spotpreis", false],
+    ["S12 fixed ticker vi", "vi", "xrp", "Lịch sử giá XRP", false],
+    ["S13 sound tsx composite", "en", "tsx", "s&p tsx composite index price", false],
+    ["S14 sound bnb id", "id", "bnb", "harga bnb hari ini", false],
+    ["S15 sound tron hi", "hi", "tron", "ट्रॉन की कीमत", false],
+    ["S16 sound xrp hi", "hi", "xrp", "xrp price inr आज", false],
+    ["S17 sound lvmh fr", "fr", "lvmh", "prix lvmh action", false],
+    ["S18 sound danish æ", "da", "novo-nordisk", "novo nordisk prissætning", false],
+    ["S19 sound price today en", "en", "gold", "gold price today 22 carat", false],
+    ["S20 mid colon sound", "nl", "coffee", "koffie: kwaliteit en ICE arabica- en robusta-contract", false],
+    ["S21 mid ticker outside confirmed scope", "es", "xrp", "Precio de XRP (XRP) — Gráfico en vivo", false],
+  ];
+  for (const [label, lang, slug, phrase, mustFail] of NEG16) {
+    const v = suspectsViolation(lang, slug, phrase);
+    if (mustFail && !v) fail(`suspects121 negative test not rejected (${label}): ${phrase}`);
+    if (!mustFail && v) fail(`suspects121 negative test wrongly rejected (${label}, ${v}): ${phrase}`);
+  }
+  const rows16 = [];
+  for (const [combo, bySlug] of Object.entries(forms)) {
+    if (combo.startsWith("_")) continue;
+    for (const [slug, arr] of Object.entries(bySlug)) if (Array.isArray(arr)) for (const phrase of arr) rows16.push({ layer: "local-forms", cell: combo, lang: combo.split("-")[0], slug, phrase });
+  }
+  for (const key of Object.keys(forms).filter((k) => /^_(phase|cond)/.test(k)))
+    for (const [lang, bySlug] of Object.entries(forms[key] ?? {}))
+      for (const [slug, arr] of Object.entries(bySlug)) if (Array.isArray(arr)) for (const row of arr) if (Array.isArray(row) && typeof row[0] === "string") rows16.push({ layer: key, cell: lang, lang, slug, phrase: row[0] });
+  if (!rows16.length) fail("suspects121 guard: no installed phrases examined (guard not exercised)");
+  let fail16 = 0;
+  for (const r of rows16) {
+    const v = suspectsViolation(r.lang, r.slug, r.phrase);
+    if (v) { fail16++; fail(`suspects121 guard ${v} ${r.layer} ${r.cell}/${r.slug}: ${r.phrase}`); }
+  }
+  // Manifest layer closure: equations reconcile and match the tables.
+  let man16 = null;
+  try { man16 = JSON.parse(fs.readFileSync(path.join(root, "../docs/seo/phase-8/surfaces-coverage-manifest.json"), "utf8")); }
+  catch (e) { fail(`suspects121 manifest: missing or invalid JSON (${e.message})`); }
+  const s16 = man16?.layers?.suspects121_reverification_2026_12_21 ?? {};
+  if (s16.suspected_rows !== 121 || s16.sound_documented + s16.unresolved_not_removed + s16.confirmed_defects !== 121)
+    fail("suspects121 manifest: 121 must equal sound + unresolved + confirmed");
+  if (s16.confirmed_already_removed_2026_12_20 + s16.confirmed_new !== s16.confirmed_defects)
+    fail("suspects121 manifest: confirmed must equal already-removed + new");
+  if (s16.fixed_in_place + s16.removed_from_13 !== s16.confirmed_new)
+    fail("suspects121 manifest: confirmed-new must equal fixed + removed");
+  if (s16.removed_from_13 + s16.removed_outside_121_same_cells !== s16.removed_total)
+    fail("suspects121 manifest: removed_total must equal removed-from-13 + outside-121");
+  if (s16.examined_before - s16.removed_total !== s16.examined_after)
+    fail("suspects121 manifest: examined equation must reconcile (before - removed = after)");
+  if (s16.local_forms_before - s16.removed_total !== s16.local_forms_after)
+    fail("suspects121 manifest: local-forms equation must reconcile (before - removed = after)");
+  if (s16.examined_after !== rows16.length)
+    fail(`suspects121 manifest: examined_after ${s16.examined_after} vs actual installed ${rows16.length} — update the manifest layer in the same PR`);
+  if (s16.publishable !== false || s16.displayable_today !== 0)
+    fail("suspects121 manifest: publishable/displayable_today must stay false/0 until publish + live markers");
+  console.log(`kw2 suspects121 guard: examined=${rows16.length} fail=${fail16} fixed=5 removed=15 sound_untouched=78 unresolved_untouched=21 negative_tests=${NEG16.length}`);
 }
 
 console.log(bad ? `check-kw2: ${bad} problem(s)` : `check-kw2: OK (${kw2Files.length} kw2 tables, SKIP=${skipA || "(none)"}, ${Object.keys(qs).filter((k) => !k.startsWith("_")).length} question-stem languages)`);
