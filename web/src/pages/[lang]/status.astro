@@ -3,6 +3,7 @@ import Base from "../../layouts/Base.astro";
 import AdSlot from "../../components/AdSlot.astro";
 import "../../i18n/load";
 import { COUNTRIES } from "../../data/countries";
+import { absLangUrl } from "../../data/languages";
 import { SITE_NAME, langHomeCountry } from "../../lib/paths";
 import { STATUS } from "../../data/status";
 export function getStaticPaths() {
@@ -66,7 +67,15 @@ const ageText = (sec: number | null) => sec == null ? "—" : sec < 60 ? `${Math
 const snapshotNote = snapshot
   ? (stAr ? `لقطة وقت بناء الصفحة: ${snapshotAt} (UTC) — تُحدَّث مباشرة في متصفحك كل دقيقة.` : `Snapshot taken when this page was built: ${snapshotAt} (UTC) — refreshed live in your browser every minute.`)
   : (stAr ? "تعذّر تضمين حالة المصادر وقت بناء الصفحة؛ الحالة المباشرة تُحمَّل في متصفحك وتحتاج تفعيل JavaScript." : "Feed status could not be embedded when this page was built; the live status loads in your browser and needs JavaScript enabled.");
-const site = Astro.site?.toString().replace(/\/$/, "") ?? "https://radarprice.org";
+// JSON-LD host rule (audit 2026-12-21): structured-data URLs live on the
+// language's canonical host, like the canonical link and hreflang cluster
+// Base.astro emits — not on the build host. English is built on both
+// hosts (and ar on the en/ar-only families), so Astro.site named
+// world.radarprice.org in the world copy's JSON-LD while its canonical
+// pointed at the apex: contradictory structured data for one page.
+// absLangUrl(lang, "") is that canonical origin with no trailing slash,
+// so every `${site}/...` URL below is unchanged on the canonical build.
+const site = absLangUrl(lang, "");
 const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: s.title, description: s.intro, inLanguage: lang, url: `${site}/${lang}/status/`, ...(snapshotAt ? { dateModified: snapshotAt } : {}) }];
 
 ---

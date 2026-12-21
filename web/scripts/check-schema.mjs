@@ -55,32 +55,35 @@ function deepScan(node, page, trail) {
   }
 }
 
-// Canonical-host rule for page-owned JSON-LD (audit 2026-12-21): the
-// legal / developers / news / forecast / data-deletion families built
-// their structured-data URLs from Astro.site (the BUILD host), while
-// Base.astro canonicalises every page to its language's canonical host.
-// English is built on both hosts (ar too, on the en/ar-only
-// data-deletion family), so the world copies' JSON-LD named
+// Canonical-host rule for JSON-LD (audit 2026-12-21): page families
+// built their structured-data URLs from Astro.site (the BUILD host),
+// while Base.astro canonicalises every page to its language's
+// canonical host. English is built on both hosts (ar too, on the
+// en/ar-only families), so the world copies' JSON-LD named
 // world.radarprice.org URLs for pages whose canonical and hreflang
 // cluster point at the apex — contradictory structured data for one
 // page, the same defect class llms.txt fixed in 0655 and the
 // crypto/my-gold/AssetPage JSON-LD already avoids via absLangUrl().
-// The five families now derive `site` from absLangUrl(lang, ""); this
-// pins it in the built HTML: on those pages, every page-owned JSON-LD
-// URL on either site host that addresses the page's own language (or
-// the site root, e.g. isPartOf) must sit on the canonical link's
-// origin. Two named exclusions, both owned by other lanes and NOT
-// silently passed elsewhere: the layout's top-level Organization/
-// WebSite nodes (Base.astro, still build-host based) and
-// /en/developers/ (the static shadow page, held by the en-dev-parity
-// lane — the [lang]/developers route never emits the en path). The
-// currencies/status families carry the same build-host pattern and
-// are likewise held by their own packages; widening this family list
-// is the follow-up once those files are free.
-const CANONICAL_HOST_FAMILIES = /^\/[^/]+\/(?:about|terms|privacy|disclaimer|cookies|contact|methodology|developers|news|data-deletion)\/$|^\/[^/]+\/forecast\/gold\/$/;
+// The families below now derive `site` from absLangUrl(lang, "");
+// this pins it in the built HTML: on those pages, every JSON-LD URL
+// on either site host that addresses the page's own language (or the
+// site root, e.g. isPartOf) must sit on the canonical link's origin.
+// The layout's top-level Organization/WebSite nodes are pinned on
+// EVERY page (Base.astro derives them from the canonical origin):
+// url is exactly that origin + "/" and logo sits on it. The cities
+// family is deliberately NOT in the list: its pages are canonical on
+// world while their breadcrumb country-home and Dataset license name
+// language-host pages by design — check-cities.mjs pins that split
+// at the source instead.
+const CANONICAL_HOST_FAMILIES = /^\/[^/]+\/(?:about|terms|privacy|disclaimer|cookies|contact|methodology|developers|news|data-deletion|currencies|status|widget)\/$|^\/[^/]+\/forecast\/gold\/$|^\/[^/]+\/compare\/(?:[^/]+\/)?$|^\/[^/]+\/[^/]+\/costs\/$/;
 function checkCanonicalHost(node, page, ctx) {
-  if (!CANONICAL_HOST_FAMILIES.test(page) || page === "/en/developers/") return;
-  if (node["@type"] === "Organization" || node["@type"] === "WebSite") return;
+  if (node["@type"] === "Organization" || node["@type"] === "WebSite") {
+    if (!ctx.canonicalOrigin) { fail(page, "canonical-host guard: page has no absolute canonical link to compare JSON-LD against"); return; }
+    if (node.url !== ctx.canonicalOrigin + "/") fail(page, `${node["@type"]} url on the wrong host: ${node.url} (canonical origin is ${ctx.canonicalOrigin})`);
+    if (node.logo != null && !String(node.logo).startsWith(ctx.canonicalOrigin + "/")) fail(page, `${node["@type"]} logo on the wrong host: ${node.logo} (canonical origin is ${ctx.canonicalOrigin})`);
+    return;
+  }
+  if (!CANONICAL_HOST_FAMILIES.test(page)) return;
   if (!ctx.canonicalOrigin) { fail(page, "canonical-host guard: page has no absolute canonical link to compare JSON-LD against"); return; }
   const lang = page.split("/")[1];
   const walk = (v, trail) => {

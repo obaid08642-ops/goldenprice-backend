@@ -29,6 +29,16 @@ const { lang, country, slug, title, description, alternates = [], canonicalHost,
 // 0126: absolute fallback like index.astro (0123) — an absent Astro.site
 // previously emitted relative og:image/twitter:image and JSON-LD url/logo.
 const site = Astro.site?.toString().replace(/\/$/, "") ?? "https://radarprice.org";
+// JSON-LD host rule (audit 2026-12-21): the Organization/WebSite nodes
+// below name the site itself, so their url/logo live on the page's
+// canonical origin — the same origin the canonical link uses
+// (HOST_BASE[canonicalHost] for world-canonical families, else the
+// language's canonical host) — not on the build host. English (and ar
+// on en/ar-only families) is built on both hosts, so Astro.site made
+// the world copies' Organization/WebSite name world.radarprice.org for
+// pages canonicalised to the apex. Byte-identical on the canonical
+// build; og:image/altHref above keep the build-host `site` as before.
+const orgSite = canonicalHost ? HOST_BASE[canonicalHost] : absLangUrl(lang, "");
 // Alternates point at each language's canonical host (the catalogue spans the
 // main and world subdomains); on the main build this equals site + href.
 const altHref = (href: string) => { if (/^https?:\/\//.test(href)) return href; const seg = href.split("/")[1] as Lang; return ALL_LANGS.some((x) => x.code === seg) ? absLangUrl(seg, href) : site + href; };
@@ -271,7 +281,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
       requires aggregateRating/review, which we do not collect — inventing
       one would violate review-snippet policy. The Play listing stays in
       Organization sameAs above and in the visible footer/install links. 0955: both JSON-LD sinks below escape "<" as \u003c, so a closing script tag (or comment opener) inside any name/description/FAQ string cannot break out of the ld+json block; JSON.parse value is unchanged and strings without "<" are byte-identical. */}
-  {slug === "" && !tail && <script type="application/ld+json" set:html={JSON.stringify([{ "@context": "https://schema.org", "@type": "Organization", name: brandName(lang), description: legalOf(lang, "about", brandName(lang))[0], url: site + "/", logo: site + "/logo.png", sameAs: [SOCIAL_LINKS.telegram, SOCIAL_LINKS.whatsapp, APP_LINKS.play, "https://www.wikidata.org/wiki/Q142381375"], contactPoint: { "@type": "ContactPoint", email: "support@radarprice.org", contactType: "customer support" } }, { "@context": "https://schema.org", "@type": "WebSite", name: brandName(lang), description: legalOf(lang, "about", brandName(lang))[0], url: site + "/" }]).replace(/</g, "\\u003c")} />}
+  {slug === "" && !tail && <script type="application/ld+json" set:html={JSON.stringify([{ "@context": "https://schema.org", "@type": "Organization", name: brandName(lang), description: legalOf(lang, "about", brandName(lang))[0], url: orgSite + "/", logo: orgSite + "/logo.png", sameAs: [SOCIAL_LINKS.telegram, SOCIAL_LINKS.whatsapp, APP_LINKS.play, "https://www.wikidata.org/wiki/Q142381375"], contactPoint: { "@type": "ContactPoint", email: "support@radarprice.org", contactType: "customer support" } }, { "@context": "https://schema.org", "@type": "WebSite", name: brandName(lang), description: legalOf(lang, "about", brandName(lang))[0], url: orgSite + "/" }]).replace(/</g, "\\u003c")} />}
   {jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j).replace(/</g, "\\u003c")} />)}
   {/* Live-browser audit fixes 2026-12-17 (lane A). CSS lives here because
       this lane owns Base/AdSlot/ads only, not styles/global.css; selectors
