@@ -10,16 +10,42 @@ const FEEDS = [
   { source: "Silver Institute", url: "https://www.silverinstitute.org/feed/" },
 ];
 const dec = (s) => s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").trim();
-export function parseFeed(xml, source) {
+// Retained-item bounds: the download is byte-capped upstream, but what
+// parseFeed RETURNS is cached and re-served on every /api/news request,
+// so an item's title/link and the item count need their own caps — one
+// feed with 500 items and 100k-char titles used to be retained whole
+// (getNews only slices to 30 after parsing). A far-future pubDate is
+// likewise not trusted: it pinned a bogus item to the top of the
+// date-sorted list for the whole cache life. Links carrying credentials
+// are dropped rather than republished.
+export const NEWS_MAX_ITEMS_PER_FEED = 100;
+export const NEWS_MAX_TITLE_CHARS = 300;
+export const NEWS_MAX_LINK_CHARS = 2048;
+const NEWS_MAX_FUTURE_MS = 48 * 60 * 60 * 1000; // clock-skew allowance
+
+export function parseFeed(xml, source, now = Date.now()) {
   const items = [];
-  const blocks = xml.match(/<item[\s\S]*?<\/item>|<entry[\s\S]*?<\/entry>/g) || [];
+  const seenLinks = new Set();
+  const blocks = String(xml || "").match(/<item[\s\S]*?<\/item>|<entry[\s\S]*?<\/entry>/g) || [];
   for (const b of blocks) {
-    const title = dec((b.match(/<title[^>]*>([\s\S]*?)<\/title>/) || [])[1] || "");
+    if (items.length >= NEWS_MAX_ITEMS_PER_FEED) break;
+    const title = dec((b.match(/<title[^>]*>([\s\S]*?)<\/title>/) || [])[1] || "")
+      .replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim()
+      .slice(0, NEWS_MAX_TITLE_CHARS);
     let link = dec((b.match(/<link[^>]*>([\s\S]*?)<\/link>/) || [])[1] || "");
-    if (!link) { const m = b.match(/<link[^>]*href="([^"]+)"/); if (m) link = m[1]; }
+    if (!link) { const m = b.match(/<link[^>]*href="([^"]+)"/); if (m) link = dec(m[1]); }
+    if (!title || !link || link.length > NEWS_MAX_LINK_CHARS || seenLinks.has(link)) continue;
+    let url;
+    try { url = new URL(link); } catch { continue; }
+    if ((url.protocol !== "https:" && url.protocol !== "http:") || url.username || url.password) continue;
     const dateRaw = (b.match(/<(?:pubDate|published|updated|dc:date)>([\s\S]*?)<\/(?:pubDate|published|updated|dc:date)>/) || [])[1] || "";
     const date = new Date(dateRaw.trim());
-    if (title && /^https?:\/\//.test(link)) items.push({ title, url: link, source, date: isNaN(date.getTime()) ? null : date.toISOString() });
+    const t = date.getTime();
+    seenLinks.add(link);
+    items.push({
+      title, url: link, source,
+      date: Number.isNaN(t) || t > now + NEWS_MAX_FUTURE_MS ? null : date.toISOString(),
+    });
   }
   return items;
 }

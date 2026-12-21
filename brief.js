@@ -4,8 +4,37 @@
 // these facts with dictionary templates in each language. One build walks the catalogue's
 // daily history once; server.js caches the result for 30 minutes.
 const HEADLINE = ["GOLD", "SILVER", "PLAT", "COPPER", "BRENT", "WTI", "BTC", "ETH"];
-const pct = (a, b) => (a == null || b == null || !b) ? null : Math.round(((a - b) / b) * 10000) / 100;
-const byDate = (rows) => rows.slice().sort((a, b) => (a.date > b.date ? 1 : a.date < b.date ? -1 : 0));
+// A price is a finite number or a numeric string (the DB's numeric type
+// can arrive either way) — never a boolean (true priced as a fabricated
+// -99% move), never NaN/Infinity, never an empty string coerced to 0.
+const cleanPrice = (v) => {
+  if (typeof v === "number") return Number.isFinite(v) ? v : null;
+  if (typeof v === "string" && v.trim()) { const n = Number(v); return Number.isFinite(n) ? n : null; }
+  return null;
+};
+const pct = (a, b) => {
+  const x = cleanPrice(a), y = cleanPrice(b);
+  if (x == null || y == null || !y) return null;
+  const r = Math.round(((x - y) / y) * 10000) / 100;
+  return Number.isFinite(r) ? r : null;
+};
+// History rows are cleaned once, here, for BOTH briefs: the daily build
+// used to trust rows verbatim (the weekly one filtered), so one poisoned
+// close — boolean, NaN, an impossible 2026-13-40 date — became a priced
+// level/mover and NaN-poisoned the 1y high. Rows need a real calendar
+// date and a clean price; duplicates keep the last valid row per date.
+const cleanRows = (rows) => {
+  const byDay = new Map();
+  for (const r of Array.isArray(rows) ? rows : []) {
+    if (!r || typeof r.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(r.date)) continue;
+    const t = Date.parse(`${r.date}T00:00:00Z`);
+    if (!Number.isFinite(t) || new Date(t).toISOString().slice(0, 10) !== r.date) continue;
+    const value = cleanPrice(r.value);
+    if (value == null) continue;
+    byDay.set(r.date, { date: r.date, value });
+  }
+  return [...byDay.values()].sort((a, b) => (a.date > b.date ? 1 : -1));
+};
 // Bounded fan-out: the catalogue walk used to await one dailyHistory per
 // asset in series (~157 sequential DB round-trips, headline symbols fetched
 // twice), so brief latency was the SUM of every query. Eight in flight caps
@@ -23,7 +52,7 @@ const memoHist = (dailyHistory) => {
   const cache = new Map();
   return (sym, days) => {
     const key = `${sym}:${days}`;
-    if (!cache.has(key)) cache.set(key, (async () => { try { return byDate((await dailyHistory(sym, days)) || []); } catch { return []; } })());
+    if (!cache.has(key)) cache.set(key, (async () => { try { return cleanRows(await dailyHistory(sym, days)); } catch { return []; } })());
     return cache.get(key);
   };
 };
@@ -64,7 +93,7 @@ async function buildBriefOnce({ getOverview, dailyHistory, catalog, bySym }) {
   };
   const levels = (await mapLimit(HEADLINE.filter((sym) => bySym[sym]), async (sym) => {
     const c = await lastChange(sym);
-    return { sym, name: bySym[sym].name, price: c?.price ?? ov.items?.[sym]?.price ?? null, changePct: c?.changePct ?? null, date: c?.date ?? null };
+    return { sym, name: bySym[sym].name, price: c?.price ?? cleanPrice(ov.items?.[sym]?.price), changePct: c?.changePct ?? null, date: c?.date ?? null };
   }));
   const moves = (await mapLimit(catalog, async (c) => {
     const r = await lastChange(c.sym);
@@ -115,7 +144,7 @@ async function buildWeeklyBriefOnce({ getOverview, dailyHistory, catalog, bySym 
   const levels = await mapLimit(HEADLINE.filter((sym) => bySym[sym]), async (sym) => {
     const c = await weekChange(sym);
     if (c) weekBySym[sym] = c;
-    return { sym, name: bySym[sym].name, price: c?.price ?? ov.items?.[sym]?.price ?? null, changePct: c?.changePct ?? null, date: c?.date ?? null, fromDate: c?.fromDate ?? null };
+    return { sym, name: bySym[sym].name, price: c?.price ?? cleanPrice(ov.items?.[sym]?.price), changePct: c?.changePct ?? null, date: c?.date ?? null, fromDate: c?.fromDate ?? null };
   });
   const moves = (await mapLimit(catalog, async (c) => {
     const r = weekBySym[c.sym] || await weekChange(c.sym);
@@ -129,7 +158,7 @@ async function buildWeeklyBriefOnce({ getOverview, dailyHistory, catalog, bySym 
   if (gw) {
     const closes = gw.rows.map((r) => Number(r.value));
     const low = Math.min(...closes), high = Math.max(...closes);
-    const price = ov.items?.GOLD?.price ?? gw.price;
+    const price = cleanPrice(ov.items?.GOLD?.price) ?? gw.price;
     goldWeek = {
       low, high, price, changePct: gw.changePct, fromDate: gw.fromDate, toDate: gw.date,
       positionPct: high > low && price != null ? Math.round(((price - low) / (high - low)) * 10000) / 100 : null,
