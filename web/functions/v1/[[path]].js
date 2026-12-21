@@ -42,7 +42,17 @@ export async function onRequest(context) {
   // 3xx to another origin (open-redirect route, compromised/misrouted
   // upstream) carried the client's x-api-key to that origin. Redirects
   // are handled manually below instead.
-  const init = { method: request.method, headers, redirect: "manual" };
+  // Bounded wait, same 15 s budget as the embed/widget/card proxies and
+  // both first-party API clients' default timeout: this was the only
+  // proxy with no signal, so a hung (not refused) backend held the edge
+  // request — and the client's connection — open indefinitely instead of
+  // answering the 502 below. /v1 is plain request/response JSON (no
+  // streaming surface; that is /mcp, which deliberately stays unbounded),
+  // so the cap cannot cut a legitimate long-lived response. Guarded like
+  // the sibling proxies: a runtime without AbortSignal.timeout keeps the
+  // old unbounded fetch instead of 502ing every request.
+  const init = { method: request.method, headers, redirect: "manual",
+    signal: typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(15000) : undefined };
   if (request.method !== "GET" && request.method !== "HEAD") init.body = request.body;
   let res;
   try {

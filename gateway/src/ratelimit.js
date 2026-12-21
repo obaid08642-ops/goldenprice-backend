@@ -7,7 +7,18 @@ export const utcDay = (nowMs) => new Date(nowMs).toISOString().slice(0, 10);
 export const utcMonth = (nowMs) => new Date(nowMs).toISOString().slice(0, 7);
 
 export function emptyState() {
-  return { minute: [], day: { date: "", n: 0 }, month: { ym: "", n: 0 }, pending: {} };
+  // clientId is part of the persisted state, not instance memory: the
+  // usage-flush alarm can wake a fresh limiter instance (eviction), and
+  // pending deltas are useless — and were silently lost — without the
+  // client they belong to.
+  // inflight: the drained usage batch currently being flushed to the
+  // backend, {flushId, clientId, deltas}, or null. It is persisted
+  // BEFORE the flush POST so a retry after a lost response reposts the
+  // exact same batch under the exact same flushId and the backend can
+  // dedupe it, instead of the deltas rejoining pending and being
+  // reposted as a fresh, indistinguishable batch (double-count).
+  // New usage always accumulates in pending, never in inflight.
+  return { clientId: null, minute: [], day: { date: "", n: 0 }, month: { ym: "", n: 0 }, pending: {}, inflight: null };
 }
 
 /** Seed day/month counters from backend api_hits bases on first sight of a
@@ -49,10 +60,59 @@ export function check(state, { cost = 1, limits, nowMs }) {
 
 /** Drain usage deltas for the backend api_hits flush. Caller re-queues on failure. */
 export function drainPending(state) {
-  const out = Object.entries(state.pending).map(([day, hits]) => ({ day, hits }));
+  const out = Object.entries(state.pending || {}).map(([day, hits]) => ({ day, hits }));
   state.pending = {};
   return out;
 }
 export function requeuePending(state, deltas) {
+  state.pending = state.pending || {};
   for (const { day, hits } of deltas) state.pending[day] = (state.pending[day] || 0) + hits;
+}
+
+/** A persisted inflight batch is only reusable if it is complete: a
+ *  stable id, an attributed client and at least one well-formed delta.
+ *  Anything else (legacy state has no inflight at all; a torn write
+ *  could leave a partial one) must not be posted as-is. */
+export function validInflight(batch) {
+  return !!batch && typeof batch.flushId === "string" && batch.flushId.length > 0
+    && !!batch.clientId && Array.isArray(batch.deltas) && batch.deltas.length > 0
+    && batch.deltas.every((d) => d && typeof d.day === "string" && Number(d.hits) > 0);
+}
+
+/**
+ * beginFlush(state, clientId, makeId) -> batch | null
+ * Returns the batch to POST to the backend usage endpoint:
+ *  - an existing valid inflight batch is returned unchanged (same
+ *    flushId, same deltas) so retries are idempotent;
+ *  - otherwise pending is drained into a NEW inflight batch with a
+ *    fresh flushId from makeId(). The id is minted before draining,
+ *    so a throwing/empty makeId leaves pending untouched.
+ * Caller MUST persist state after beginFlush and before posting, and
+ * must NOT requeue the batch into pending on failure — it stays in
+ * inflight for the next attempt. Returns null when there is nothing
+ * to flush. A malformed inflight has its salvageable deltas returned
+ * to pending rather than dropped.
+ */
+export function beginFlush(state, clientId, makeId) {
+  if (validInflight(state.inflight)) return state.inflight;
+  if (state.inflight) {
+    const salvage = Array.isArray(state.inflight.deltas)
+      ? state.inflight.deltas.filter((d) => d && typeof d.day === "string" && Number(d.hits) > 0)
+      : [];
+    state.inflight = null;
+    requeuePending(state, salvage);
+  }
+  if (!clientId || !Object.keys(state.pending || {}).length) return null;
+  const flushId = makeId();
+  if (typeof flushId !== "string" || !flushId) throw new Error("flush id generator returned no id");
+  const batch = { flushId, clientId, deltas: drainPending(state) };
+  state.inflight = batch;
+  return batch;
+}
+
+/** Clear inflight after the backend acknowledged that exact batch
+ *  (including a duplicate:true acknowledgement). A mismatched id
+ *  clears nothing, so a late ack can never drop a newer batch. */
+export function completeFlush(state, flushId) {
+  if (state.inflight && state.inflight.flushId === flushId) state.inflight = null;
 }
