@@ -31,6 +31,15 @@
 //      error body drains fully, freeing the socket for reuse — then
 //      cancelled/destroyed. Disposal never throws and never masks or
 //      materially delays the HTTP error / its retry.
+//   6. Validator-cache semantics: the cache key used to be the URL alone,
+//      so a variant selected by request headers (language, credentials)
+//      could be served another variant's body on a 304, no-store/Vary: *
+//      responses were stored anyway, spreading a Headers instance silently
+//      dropped every caller header, and the retries argument was unbounded
+//      (Infinity retried forever; NaN/negative threw `undefined` without
+//      ever fetching). The key now covers the request headers, credentialed
+//      / no-store / non-GET / caller-conditional requests bypass the cache,
+//      header shapes are normalised via entries(), and retries are capped.
 
 const MAX_ENTRIES = 64;
 const MAX_BODY = 1_500_000; // chars; larger bodies are never cached
@@ -46,7 +55,11 @@ export const MAX_RESPONSE_BYTES = 8 * 1024 * 1024;
 // delay the throw/retry — past either bound the body is cancelled.
 const MAX_ERROR_BODY_DRAIN_BYTES = 64 * 1024;
 const ERROR_BODY_DRAIN_MS = 250;
-const validators = new Map(); // url -> { etag, lastModified, body }
+// Retry ceiling: every caller passes 0 or 1 (default 1); anything above
+// this is a bug or an unbounded loop, and each retry re-spends egress and
+// upstream quota. 3 keeps a generous bound without changing normal use.
+export const MAX_RETRIES = 3;
+const validators = new Map(); // cacheKey -> { etag, lastModified, body }
 // Entry count alone allowed 64 x 1.5M chars (~96M retained); bound total
 // retained chars too, evicting least-recently-used first.
 const MAX_CACHE_CHARS = 16 * 1024 * 1024;
@@ -62,18 +75,102 @@ function recordEgress(bytes) { try { egressRecorder?.(bytes, "upstream"); } catc
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-function remember(url, etag, lastModified, body) {
-  if (!etag && !lastModified) return;
-  if (body.length > MAX_BODY) return;
-  const old = validators.get(url);
-  if (old) { validatorChars -= old.body.length; validators.delete(url); }
-  validators.set(url, { etag, lastModified, body });
+// Normalise every header shape fetch accepts — plain object, pair array,
+// Headers instance — into a Map of lower-cased name -> [sentName, value].
+// Spreading a Headers instance ({ ...headers }) yields {} and silently
+// dropped all caller headers; entries() is the only faithful conversion.
+// Later duplicates win, matching fetch's own last-write behaviour, and the
+// caller's casing is preserved for the wire.
+function normalizeHeaders(input) {
+  const map = new Map();
+  if (!input) return map;
+  let pairs;
+  if (typeof input.entries === "function" && typeof input.get === "function") {
+    pairs = input.entries(); // Headers instance
+  } else if (Array.isArray(input)) {
+    pairs = input;
+  } else if (typeof input === "object") {
+    pairs = Object.entries(input);
+  } else {
+    return map;
+  }
+  for (const pair of pairs) {
+    if (!pair) continue;
+    const [name, value] = pair;
+    if (name == null || value == null) continue;
+    const sent = String(name);
+    map.set(sent.toLowerCase(), [sent, Array.isArray(value) ? value.join(", ") : String(value)]);
+  }
+  return map;
+}
+
+const hasToken = (value, token) =>
+  !!value && value.toLowerCase().split(",").some((t) => t.trim().split("=")[0].trim() === token);
+
+// Cache key for one request, or null when the validator cache must be
+// bypassed entirely (neither read nor written):
+//  - non-GET: conditional headers and body replay are GET semantics;
+//  - Authorization/Cookie: a credentialed variant must never be served to
+//    another credential (or stored under a key that retains the secret);
+//  - caller-supplied If-None-Match/If-Modified-Since: the caller manages
+//    its own validators and they must not be overwritten or replayed;
+//  - request Cache-Control: no-store/no-cache (or Pragma: no-cache).
+// Otherwise the key is the URL plus every request header (sorted, casing-
+// insensitive): stricter than honouring Vary alone — a header the upstream
+// does not vary on merely misses the cache — but never serves a variant
+// selected by headers the key ignored. Cache-Control/Pragma themselves do
+// not select a representation, so they stay out of the key.
+function cacheKeyFor(url, method, headerMap) {
+  if (method && String(method).toUpperCase() !== "GET") return null;
+  if (headerMap.has("authorization") || headerMap.has("cookie")) return null;
+  if (headerMap.has("if-none-match") || headerMap.has("if-modified-since")) return null;
+  const cc = headerMap.get("cache-control")?.[1];
+  if (hasToken(cc, "no-store") || hasToken(cc, "no-cache")) return null;
+  if (hasToken(headerMap.get("pragma")?.[1], "no-cache")) return null;
+  const parts = [...headerMap.entries()]
+    .filter(([name]) => name !== "cache-control" && name !== "pragma")
+    .sort(([a], [b]) => (a < b ? -1 : 1))
+    .map(([name, [, value]]) => `${name}:${value.trim()}`);
+  return `${url}\n${parts.join("\n")}`;
+}
+
+function forget(key) {
+  const old = validators.get(key);
+  if (!old) return;
+  validatorChars -= old.body.length;
+  validators.delete(key);
+}
+
+// Store a fresh 200 under its key — or evict the previous entry when this
+// response must not be stored (Cache-Control: no-store, Vary: *, oversize,
+// or no validators at all): replaying the old validator afterwards could
+// 304 against a representation that has since changed.
+function remember(key, responseHeaders, body) {
+  if (!key) return;
+  const etag = responseHeaders?.get?.("etag");
+  const lastModified = responseHeaders?.get?.("last-modified");
+  const noStore = hasToken(responseHeaders?.get?.("cache-control"), "no-store");
+  const varyStar = hasToken(responseHeaders?.get?.("vary"), "*");
+  if (noStore || varyStar || (!etag && !lastModified) || body.length > MAX_BODY) {
+    forget(key);
+    return;
+  }
+  forget(key);
+  validators.set(key, { etag, lastModified, body });
   validatorChars += body.length;
   while (validators.size > MAX_ENTRIES || validatorChars > MAX_CACHE_CHARS) {
-    const key = validators.keys().next().value;
-    validatorChars -= validators.get(key).body.length;
-    validators.delete(key);
+    forget(validators.keys().next().value);
   }
+}
+
+// Bound the retries argument: finite values floor-and-clamp to
+// [0, MAX_RETRIES], Infinity clamps to the cap, and NaN/negative/garbage
+// mean a single attempt (previously NaN/negative never fetched at all and
+// threw `undefined`).
+function boundRetries(retries) {
+  if (retries === Infinity) return MAX_RETRIES;
+  if (typeof retries !== "number" || !Number.isFinite(retries) || retries <= 0) return 0;
+  return Math.min(Math.floor(retries), MAX_RETRIES);
 }
 
 function tooLargeError(bytesRead, cap) {
@@ -196,11 +293,16 @@ export async function fetchTextCached(url, opts = {}, retries = 1, fetchFn = fet
   const cap = Number.isFinite(maxResponseBytes) && maxResponseBytes > 0
     ? Math.min(maxResponseBytes, MAX_RESPONSE_BYTES)
     : MAX_RESPONSE_BYTES;
+  const maxRetries = boundRetries(retries);
+  const headerMap = normalizeHeaders(fetchOpts.headers);
+  const cacheKey = cacheKeyFor(url, fetchOpts.method, headerMap);
   let lastErr;
-  for (let i = 0; i <= retries; i++) {
+  for (let i = 0; i <= maxRetries; i++) {
     try {
-      const hit = validators.get(url);
-      const headers = { "Accept-Encoding": "gzip, deflate", ...(fetchOpts.headers || {}) };
+      const hit = cacheKey ? validators.get(cacheKey) : undefined;
+      const headers = {};
+      if (!headerMap.has("accept-encoding")) headers["Accept-Encoding"] = "gzip, deflate";
+      for (const [sent, value] of headerMap.values()) headers[sent] = value;
       if (hit?.etag) headers["If-None-Match"] = hit.etag;
       if (hit?.lastModified) headers["If-Modified-Since"] = hit.lastModified;
       // Hard timeout: a hung upstream must never stall its cadence
@@ -210,7 +312,10 @@ export async function fetchTextCached(url, opts = {}, retries = 1, fetchFn = fet
       const signal = fetchOpts.signal || (typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(12_000) : undefined);
       const r = await fetchFn(url, { ...fetchOpts, headers, signal });
       if (r.status === 304 && hit) {
-        validators.delete(url); validators.set(url, hit); // LRU refresh
+        // A 304 may carry fresher validators; adopt them for next time.
+        hit.etag = r.headers.get("etag") || hit.etag;
+        hit.lastModified = r.headers.get("last-modified") || hit.lastModified;
+        validators.delete(cacheKey); validators.set(cacheKey, hit); // LRU refresh
         // Headers only by spec; drain/cancel any junk body bounded so it
         // cannot occupy the socket, and count what was actually read.
         recordEgress(512 + (await discardErrorBody(r)));
@@ -231,7 +336,7 @@ export async function fetchTextCached(url, opts = {}, retries = 1, fetchFn = fet
       }
       const body = await readBodyCapped(r, cap);
       recordEgress(body.length);
-      remember(url, r.headers.get("etag"), r.headers.get("last-modified"), body);
+      remember(cacheKey, r.headers, body);
       return body;
     } catch (err) {
       lastErr = err;
@@ -242,7 +347,7 @@ export async function fetchTextCached(url, opts = {}, retries = 1, fetchFn = fet
       if (err?.code === "ERR_RESPONSE_TOO_LARGE") recordEgress(err.bytesRead || cap);
       if (err?.nonRetryable) break;
       if (status && status >= 400 && status < 500) break;
-      if (i < retries) await sleep(250);
+      if (i < maxRetries) await sleep(250);
     }
   }
   throw lastErr;
