@@ -103,8 +103,12 @@ const api = (import.meta.env.PUBLIC_API_URL as string) || "https://api.radarpric
 // so every `${site}/...` URL below is unchanged on the canonical build.
 const site = absLangUrl(lang, "");
 const dataDate = isoOf(data.updated);
+// inLanguage (audit 2026-12-21): this all-language family was one of four
+// whose WebPage identity node declared no language at all, while every
+// sibling family declares inLanguage: lang — the same raw language code
+// the alternates/hreflang and <html lang> carry.
 const jsonld = [
-  { "@context": "https://schema.org", "@type": "WebPage", name: `${t(lang, "nw_title")} | ${SITE_NAME}`, description: t(lang, "nw_desc"), url: `${site}/${lang}/news/`, ...(dataDate ? { dateModified: dataDate } : {}) },
+  { "@context": "https://schema.org", "@type": "WebPage", name: `${t(lang, "nw_title")} | ${SITE_NAME}`, description: t(lang, "nw_desc"), inLanguage: lang, url: `${site}/${lang}/news/`, ...(dataDate ? { dateModified: dataDate } : {}) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/${lang}/` }, { "@type": "ListItem", position: 2, name: t(lang, "nw_title"), item: `${site}/${lang}/news/` }] },
 ];
 ---

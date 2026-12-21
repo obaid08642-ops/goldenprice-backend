@@ -47,7 +47,16 @@
 // nodes), so this census pins its WebPage/BreadcrumbList/ItemList
 // presence, WebPage name = <title>, and every site-host URL inside those
 // nodes on the page's canonical origin — the same canonical-host rule the
-// census already enforces for the canonical link itself.
+// census already enforces for the canonical link itself. Second named
+// exception (audit 2026-12-21): the crypto/currencies/forecast/news
+// families were the last all-language families whose WebPage identity
+// node declared no inLanguage (and forecast's Dataset neither), while
+// every sibling family declares inLanguage: lang — the raw language
+// code the hreflang cluster and <html lang> carry. This census pins
+// exactly one WebPage with inLanguage = the URL language and url =
+// canonical on those four families, plus the Dataset language where
+// the family carries one (currencies/forecast; crypto deliberately
+// carries no Dataset and news none either).
 // Usage (from web/): node scripts/check-pages.mjs [distDir]
 import fs from "node:fs";
 import path from "node:path";
@@ -161,6 +170,7 @@ const descsGlobal = new Map();  // description -> first url, any language
 let crossLangDups = 0, crossLangDescDups = 0, longTitles = 0, noindexPages = 0;
 const langOf = (url) => url.split("/").filter(Boolean)[0] || "";
 let pages = 0, stubs = 0, pIndexPages = 0;
+const inLangPages = { crypto: 0, currencies: 0, news: 0, "forecast/gold": 0 };
 for (const file of walk(DIST)) {
   const url = urlOf(file);
   const html = fs.readFileSync(file, "utf8");
@@ -324,6 +334,43 @@ for (const file of walk(DIST)) {
       });
     }
   }
+
+  // inLanguage pin (header note): crypto/currencies/news/forecast-gold
+  // in every language must carry exactly one WebPage node declaring
+  // inLanguage = the URL language (the raw code hreflang/<html lang>
+  // carry) with url = canonical; Dataset nodes (currencies/forecast
+  // exactly one, crypto/news none by design) must declare the same
+  // language. No aggregateRating — none is collected.
+  const inLangFam = !noindex && (url.match(/^\/[^/]+\/(crypto|currencies|news)\/$/)?.[1]
+    || (/^\/[^/]+\/forecast\/gold\/$/.test(url) ? "forecast/gold" : null));
+  if (inLangFam) {
+    inLangPages[inLangFam]++;
+    const lang = langOf(url);
+    const nodes = [];
+    for (const m of html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+      try {
+        const parsed = JSON.parse(m[1]);
+        for (const n of Array.isArray(parsed) ? parsed : [parsed]) {
+          if (n && Array.isArray(n["@graph"])) nodes.push(...n["@graph"]);
+          else if (n) nodes.push(n);
+        }
+      } catch { fail(url, `unparseable JSON-LD block on ${inLangFam} page`); }
+    }
+    const webPages = nodes.filter((n) => n["@type"] === "WebPage");
+    if (webPages.length !== 1) fail(url, `${inLangFam} page must carry exactly one WebPage JSON-LD node, found ${webPages.length}`);
+    for (const n of webPages) {
+      if (n.inLanguage !== lang) fail(url, `WebPage JSON-LD inLanguage ${JSON.stringify(n.inLanguage)} != page language "${lang}"`);
+      if (pageCanonical && n.url !== pageCanonical) fail(url, `WebPage JSON-LD url ${n.url} != canonical ${pageCanonical}`);
+      if ("aggregateRating" in n) fail(url, "WebPage JSON-LD carries aggregateRating (none is collected — invented rating)");
+    }
+    const datasets = nodes.filter((n) => n["@type"] === "Dataset");
+    const wantDatasets = inLangFam === "currencies" || inLangFam === "forecast/gold" ? 1 : 0;
+    if (datasets.length !== wantDatasets) fail(url, `${inLangFam} page must carry exactly ${wantDatasets} Dataset JSON-LD node(s), found ${datasets.length}`);
+    for (const n of datasets) {
+      if (n.inLanguage !== lang) fail(url, `Dataset JSON-LD inLanguage ${JSON.stringify(n.inLanguage)} != page language "${lang}"`);
+      if ("aggregateRating" in n) fail(url, "Dataset JSON-LD carries aggregateRating (none is collected — invented rating)");
+    }
+  }
   if (!noindex) {
     if (pageCanonicalHost && buildHost && pageCanonicalHost !== buildHost) {
       // Foreign-canonical page: its canonical lives on the other host,
@@ -365,6 +412,12 @@ if (!pages) { console.log("check-pages: no content pages found — gate not exer
 // languages), so a dist with none means the route vanished or the census
 // pointed at the wrong tree — never let the pin above pass vacuously.
 if (!pIndexPages) fail("sitemaps", "no /<lang>/p/ long-tail index page found in dist — JSON-LD pin not exercised");
-console.log(`check-pages: ${pages} content pages, ${stubs} stub/404 pages, ${sitemapUrls.size} sitemap URLs, ${titlesGlobal.size} unique titles, ${crossLangDups} cross-language duplicate titles (warning only), ${crossLangDescDups} cross-language duplicate descriptions (warning only), ${longTitles} titles over 70 chars (warning only), ${noindexPages} noindex utility pages, ${pIndexPages} long-tail index pages with pinned JSON-LD`);
+// Both builds emit crypto/currencies/news/forecast-gold in every build
+// language (English on both), so a dist missing a family means the
+// route vanished or the census pointed at the wrong tree — never let
+// the inLanguage pin above pass vacuously for that family.
+for (const [fam, n] of Object.entries(inLangPages))
+  if (!n) fail("sitemaps", `no /<lang>/${fam}/ page found in dist — inLanguage pin not exercised`);
+console.log(`check-pages: ${pages} content pages, ${stubs} stub/404 pages, ${sitemapUrls.size} sitemap URLs, ${titlesGlobal.size} unique titles, ${crossLangDups} cross-language duplicate titles (warning only), ${crossLangDescDups} cross-language duplicate descriptions (warning only), ${longTitles} titles over 70 chars (warning only), ${noindexPages} noindex utility pages, ${pIndexPages} long-tail index pages with pinned JSON-LD, inLanguage-pinned pages ${Object.entries(inLangPages).map(([f, n]) => `${f}=${n}`).join(" ")}`);
 if (errs.length) { console.log("FAIL\n" + errs.slice(0, 40).join("\n") + (errs.length > 40 ? `\n… and ${errs.length - 40} more` : "")); process.exit(1); }
 console.log("OK");
