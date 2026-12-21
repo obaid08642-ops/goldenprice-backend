@@ -82,9 +82,17 @@ const siteRoot = (Astro.site?.toString() ?? "").replace(/\/$/, "");
 const langRoot = absLangUrl(lang, "");
 const pagePath = url(lang, country.code, `cities/${city.slug}`);
 const pageUrl = siteRoot + pagePath;
-const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: lang, url: pageUrl, ...(modified ? { dateModified: modified } : {}) },
+// inLanguage (audit 2026-12-21): the exact locale Base.astro puts in
+// <html lang> — `${lang}-${country.code}` for world languages (their
+// self-hreflang alternate is relative, so Base finds it), bare "en" for
+// English (its self-alternate is an absolute world URL Base does not
+// match against the path, so htmlLang falls back to bcpOf("en")). Bare
+// `lang` disagreed with <html lang> on every world-language city page.
+// Pinned in scripts/check-a11y.mjs (locale inLanguage pin).
+const pageLocale = lang === "en" ? "en" : `${lang}-${country.code}`;
+const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: pageLocale, url: pageUrl, ...(modified ? { dateModified: modified } : {}) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name, item: langRoot + url(lang, country.code) }, { "@type": "ListItem", position: 2, name: cstr(lang, "index_title", { country: name }), item: siteRoot + url(lang, country.code, "cities") }, { "@type": "ListItem", position: 3, name: title, item: pageUrl }] },
-  { "@context": "https://schema.org", "@type": "Dataset", name: title, description, license: `${langRoot}/${lang}/terms/`, inLanguage: lang, url: pageUrl, creator: { "@type": "Organization", name: SITE_NAME }, measurementTechnique: t(lang, "dataset_technique_researched"), ...(modified ? { dateModified: modified } : {}),
+  { "@context": "https://schema.org", "@type": "Dataset", name: title, description, license: `${langRoot}/${lang}/terms/`, inLanguage: pageLocale, url: pageUrl, creator: { "@type": "Organization", name: SITE_NAME }, measurementTechnique: t(lang, "dataset_technique_researched"), ...(modified ? { dateModified: modified } : {}),
     variableMeasured: rows.map(([k, x]) => ({ "@type": "PropertyValue", name: itemLabel(lang, k), value: x.value, unitText: x.unit })), distribution: { "@type": "DataDownload", encodingFormat: "text/html", contentUrl: pageUrl } }];
 
 // Editorial batch 4: deep original piece, EN/AR inline only; other city

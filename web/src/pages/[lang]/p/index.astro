@@ -3,7 +3,7 @@ import Base from "../../../layouts/Base.astro";
 import AdSlot from "../../../components/AdSlot.astro";
 import "../../../i18n/load";
 import { COUNTRIES } from "../../../data/countries";
-import { LANG_CODES, ALL_LANGS, absLangUrl, bcpOf } from "../../../data/languages";
+import { LANG_CODES, ALL_LANGS, absLangUrl } from "../../../data/languages";
 import { getData } from "../../../lib/api";
 import { t } from "../../../i18n/ui";
 import { assetName, renderMarketsAll, defaultUnit } from "../../../lib/render";
@@ -46,9 +46,15 @@ const description = t(lang, "tail_list_desc");
 // apex, matching its canonical/hreflang cluster; world languages name the
 // world host. ItemList carries every TAIL asset (their /p/<slug>/ pages
 // are generated unconditionally), named as the page names them. No rating
-// is invented and no upstream provider is named.
+// is invented and no upstream provider is named. inLanguage is the raw
+// `lang` (audit 2026-12-21): the alternates above carry hreflang = l.code
+// and Base.astro puts that self-hreflang in <html lang>, so bcpOf(lang)
+// disagreed with the document language wherever bcp differs from the raw
+// code (zh -> zh-CN vs html zh, zh-tw/sr/no likewise) — the same rule the
+// crypto/currencies/news/forecast pin enforces. Pinned in
+// scripts/check-a11y.mjs (locale inLanguage pin).
 const jsonld = [
-  { "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: bcpOf(lang), url: absLangUrl(lang, `/${lang}/p/`) },
+  { "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: lang, url: absLangUrl(lang, `/${lang}/p/`) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: absLangUrl(lang, `/${lang}/`) }, { "@type": "ListItem", position: 2, name: title, item: absLangUrl(lang, `/${lang}/p/`) }] },
   { "@context": "https://schema.org", "@type": "ItemList", name: title, numberOfItems: TAIL.length, itemListElement: TAIL.map((a, i) => ({ "@type": "ListItem", position: i + 1, name: assetName(lang, a), url: absLangUrl(lang, `/${lang}/p/${a.slug}/`) })) },
 ];

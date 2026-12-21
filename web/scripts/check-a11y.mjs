@@ -27,6 +27,10 @@
 //     country/language never got its highlight). JS-set attributes
 //     (aria-busy & co.) are evidenced by the bundle text, so only
 //     selectors nothing can ever produce fail.
+//   - a built coins/costs/cities/city/p-index page whose WebPage (and
+//     Dataset, where the family carries one) inLanguage is not the exact
+//     locale Base.astro puts in <html lang> for that family (locale
+//     inLanguage pin, audit 2026-12-21, at the end of this file), or
 //   - a built /{lang}/partners/ page lacks its page-owned WebPage +
 //     BreadcrumbList JSON-LD, or either node leaves the language's
 //     canonical host (partners pin, audit 2026-12-21, at the end of
@@ -615,6 +619,96 @@ for (const file of walk(DIST)) {
   }
   if (!partnersPages) fail("no /{lang}/partners/ page in dist — the partners JSON-LD pin was not exercised", "(dist)");
   else console.log(`check-a11y: partners JSON-LD pin exercised on ${partnersPages} page(s)`);
+}
+
+// Locale inLanguage pin (audit 2026-12-21): Base.astro puts the page's
+// self-hreflang locale in <html lang> (region-qualified `${lang}-${CC}`
+// on country families, the raw language code on language-only families),
+// but five families' JSON-LD disagreed with their own document language:
+// coins declared `${bcpOf(lang)}-${CC}` (zh-CN-EG vs html zh-EG, two
+// region subtags for zh/zh-tw; sr/no likewise), costs and cities/city
+// declared bare `lang` (less specific than html `${lang}-${CC}` on every
+// world-language city page; English city pages are the exception — their
+// self-alternate is an absolute world URL Base does not match, so their
+// <html lang> is bare "en"), and the p index declared bcpOf(lang)
+// (zh-CN vs html zh). Structured data must name the same language the
+// document declares, so this pin requires, on every built page of those
+// five families: <html lang> equals the family locale derived from the
+// URL, exactly one WebPage node with inLanguage = that locale and
+// url = canonical, a Dataset exactly where the family carries one
+// (costs, city) with the same inLanguage and none where it does not
+// (coins, cities index, p index), and no aggregateRating in either node.
+// This gate already walks every built page in the post-build pool and is
+// free of the open PRs holding check-schema/check-links/check-pages, so
+// the pin lands here, additive; the partners pin above is untouched.
+// coins/costs/p-index are built on both hosts, so a dist missing any of
+// them fails (no vacuous pass); cities/city exist only on the world
+// build, detected by a built /ka/ page (ka is world-only), and are
+// required exactly then. AssetPage families (country asset pages, tail
+// /p/<slug>/) still declare bcp-based inLanguage — that component is the
+// keyword lane's file, named remaining, not pinned here.
+{
+  const families = [
+    { name: "coins", re: /^\/([a-z-]+)\/([a-z]{2})\/coins\/$/, datasets: 0,
+      locale: (lang, cc) => `${lang}-${cc.toUpperCase()}` },
+    { name: "costs", re: /^\/([a-z-]+)\/([a-z]{2})\/costs\/$/, datasets: 1,
+      locale: (lang, cc) => `${lang}-${cc.toUpperCase()}` },
+    { name: "cities", re: /^\/([a-z-]+)\/([a-z]{2})\/cities\/$/, datasets: 0,
+      locale: (lang, cc) => (lang === "en" ? "en" : `${lang}-${cc.toUpperCase()}`) },
+    { name: "city", re: /^\/([a-z-]+)\/([a-z]{2})\/cities\/[^/]+\/$/, datasets: 1,
+      locale: (lang, cc) => (lang === "en" ? "en" : `${lang}-${cc.toUpperCase()}`) },
+    { name: "p-index", re: /^\/([a-z-]+)\/p\/$/, datasets: 0,
+      locale: (lang) => lang },
+  ];
+  const counts = Object.fromEntries(families.map((f) => [f.name, 0]));
+  let worldBuild = false;
+  for (const file of walk(DIST)) {
+    const page = urlOf(file);
+    if (page.startsWith("/ka/")) worldBuild = true;
+    const fam = families.find((f) => f.re.test(page));
+    if (!fam) continue;
+    const [, lang, cc] = page.match(fam.re);
+    const want = fam.locale(lang, cc);
+    counts[fam.name]++;
+    const html = fs.readFileSync(file, "utf8");
+    const htmlLang = html.match(/<html\b[^>]*\blang=["']([^"']*)["']/i)?.[1] ?? null;
+    if (htmlLang !== want)
+      fail(`${fam.name} page <html lang> "${htmlLang}" is not the family locale "${want}"`, page);
+    const canonM = html.match(/<link\b[^>]*\brel=["']canonical["'][^>]*\bhref=["']([^"']*)["']/i)
+      || html.match(/<link\b[^>]*\bhref=["']([^"']*)["'][^>]*\brel=["']canonical["']/i);
+    const canon = canonM ? decode(canonM[1]) : null;
+    if (!canon) { fail(`${fam.name} page has no canonical link`, page); continue; }
+    const nodes = [];
+    for (const b of html.matchAll(/<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+      try {
+        const parsed = JSON.parse(b[1]);
+        for (const n of Array.isArray(parsed) ? parsed : [parsed]) {
+          if (n && Array.isArray(n["@graph"])) nodes.push(...n["@graph"]);
+          else if (n) nodes.push(n);
+        }
+      } catch { fail(`${fam.name} page carries an unparseable JSON-LD block`, page); }
+    }
+    const webPages = nodes.filter((n) => n["@type"] === "WebPage");
+    const datasets = nodes.filter((n) => n["@type"] === "Dataset");
+    if (webPages.length !== 1)
+      fail(`${fam.name} page has ${webPages.length} WebPage JSON-LD nodes, expected exactly 1`, page);
+    if (datasets.length !== fam.datasets)
+      fail(`${fam.name} page has ${datasets.length} Dataset JSON-LD nodes, expected exactly ${fam.datasets}`, page);
+    for (const n of [...webPages, ...datasets]) {
+      if (n.inLanguage !== want)
+        fail(`${fam.name} ${n["@type"]} inLanguage "${n.inLanguage}" is not the document locale "${want}"`, page);
+      if ("aggregateRating" in n)
+        fail(`${fam.name} ${n["@type"]} carries an aggregateRating — no rating exists to claim`, page);
+    }
+    if (webPages.length === 1 && webPages[0].url !== canon)
+      fail(`${fam.name} WebPage url ${webPages[0].url} is not the canonical ${canon}`, page);
+  }
+  for (const fam of families) {
+    const required = fam.name === "cities" || fam.name === "city" ? worldBuild : true;
+    if (required && !counts[fam.name])
+      fail(`no ${fam.name} page in dist — the locale inLanguage pin was not exercised for that family`, "(dist)");
+  }
+  console.log(`check-a11y: locale inLanguage pin exercised on ${families.map((f) => `${f.name}=${counts[f.name]}`).join(" ")} page(s)${worldBuild ? " (world build)" : ""}`);
 }
 
 if (!hiddenRuleFound) fail("css — global [hidden]{display:none!important} rule missing (hidden attribute loses to component display rules)", "(dist css)");
