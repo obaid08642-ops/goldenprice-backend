@@ -8,7 +8,7 @@ import { ASSETS, KINDS } from "../../data/assets";
 import { assetName } from "../../lib/render";
 import { t } from "../../i18n/ui";
 import { countryName, fmt } from "../../lib/format";
-import { SITE_NAME, langHomeCountry } from "../../lib/paths";
+import { SITE_NAME, langHomeCountry, pageExists } from "../../lib/paths";
 import { PLANS } from "../../../../plans.js";
 import { WIDGET } from "../../data/widget";
 import { STATUS } from "../../data/status";
@@ -69,7 +69,16 @@ const jsonld = [
   { "@context": "https://schema.org", "@type": "DataCatalog", name: `${SITE_NAME} data catalog`, description, url: `${site}/${lang}/developers/`, inLanguage: lang, creator: { "@type": "Organization", name: SITE_NAME }, dataset: [
     { "@type": "Dataset", name: assetName(lang, goldAsset), description: `${assetName(lang, goldAsset)} — ${description}`, url: `${site}/${lang}/${cc}/gold/`, inLanguage: lang, creator: dsCreator, license: dsLicense },
     { "@type": "Dataset", name: t(lang, "rates_title", { cur: "USD" }), description: `${t(lang, "rates_title", { cur: "USD" })} — ${description}`, url: `${site}/${lang}/currencies/`, inLanguage: lang, creator: dsCreator, license: dsLicense },
-    { "@type": "Dataset", name: t(lang, "costs_title", { country: countryName(lang, country.code) }), description: `${t(lang, "costs_title", { country: countryName(lang, country.code) })} — ${description}`, url: `${site}/${lang}/${cc}/costs/`, inLanguage: lang, creator: dsCreator, license: dsLicense },
+    // Costs Dataset only where that page is actually generated
+    // (audit 2026-12-21): costs.astro builds solely for hasCosts()
+    // countries, but this node linked the language's home-country
+    // costs page unconditionally — a JSON-LD Dataset URL that 404s
+    // for the 7 languages whose home country has no costs data
+    // (uz/UZ, hy/AM, kk/KZ, ky/KG, so/SO, tg/TJ, tk/TM). pageExists()
+    // is the same existence rule the sitemap uses; where it is false
+    // the catalog simply lists the datasets that exist. Guard:
+    // scripts/check-seo.mjs (developers costs Dataset pin).
+    ...(pageExists(lang, country, "costs", []) ? [{ "@type": "Dataset", name: t(lang, "costs_title", { country: countryName(lang, country.code) }), description: `${t(lang, "costs_title", { country: countryName(lang, country.code) })} — ${description}`, url: `${site}/${lang}/${cc}/costs/`, inLanguage: lang, creator: dsCreator, license: dsLicense }] : []),
     { "@type": "Dataset", name: t(lang, "fc_table"), description: `${t(lang, "fc_table")} — ${description}`, url: `${site}/${lang}/forecast/gold/`, inLanguage: lang, creator: dsCreator, license: dsLicense } ] },
   { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: lang, mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   // GSC warnings 2026-12-13: API plans are digital subscriptions, not
