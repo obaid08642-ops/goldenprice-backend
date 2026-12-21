@@ -94,3 +94,35 @@ test("server.js wires the timeout, capped reader and discards into the video URL
   assert.equal((seg.match(/discardResponseBody\(r\)/g) || []).length, 3,
     "all three early exits (!ok, wrong type, declared oversize) discard the body");
 });
+
+test("real chunked HTTP body: capped reader cuts the transfer, under-cap passes intact", async () => {
+  const { createServer } = await import("node:http");
+  let sent = 0;
+  const chunk = Buffer.alloc(MiB, 9);
+  const srv = createServer((req, res) => {
+    res.writeHead(200, { "content-type": "video/mp4" }); // chunked: no Content-Length
+    if (req.url === "/small") { res.end(Buffer.alloc(2 * MiB, 5)); return; }
+    const iv = setInterval(() => {
+      sent += MiB;
+      if (sent > 20 * MiB) { clearInterval(iv); res.end(); }
+      else res.write(chunk);
+    }, 25);
+    req.on("close", () => clearInterval(iv));
+    res.on("error", () => clearInterval(iv));
+  });
+  await new Promise((r) => srv.listen(0, "127.0.0.1", r));
+  try {
+    const base = `http://127.0.0.1:${srv.address().port}`;
+    const small = await fetch(`${base}/small`);
+    assert.equal(small.headers.get("content-length"), null);
+    assert.deepEqual(await readResponseBodyCapped(small, 5 * MiB), Buffer.alloc(2 * MiB, 5));
+    const big = await fetch(`${base}/big`, { signal: AbortSignal.timeout(10000) });
+    assert.equal(big.headers.get("content-length"), null, "declared-length check cannot see this body");
+    await assert.rejects(readResponseBodyCapped(big, 5 * MiB), (e) => e.status === 413);
+    await new Promise((r) => setTimeout(r, 60));
+    assert.ok(sent <= 10 * MiB, `upstream sent ${sent / MiB} MiB of 20 MiB offered; transfer must be cut near the cap`);
+  } finally {
+    srv.closeAllConnections?.();
+    await new Promise((r) => srv.close(r));
+  }
+});

@@ -207,6 +207,10 @@ export function buildBadgePayload(req, deps) {
     const spot = deps.item?.price;
     if (spot == null || !rates[cur]) return { status: 503, error: "price temporarily unavailable" };
     const converted = (spot / OZ_G) * rates[cur] * (karat / 24);
+    // Same finite/positive guard the board, local-fuel and spot paths
+    // apply: a non-finite/non-positive spot price (or rate) must 503,
+    // never render "NaN EGP" / "∞ EGP" / a negative price.
+    if (!Number.isFinite(converted) || converted <= 0) return { status: 503, error: "price temporarily unavailable" };
     const f = deps.localFactors?.[cc]?.goldGram;
     const factor = typeof f === "number" ? f : f?.factor;
     if (Number.isFinite(factor) && factor > 0 && factor !== 1) {
@@ -235,6 +239,7 @@ export function buildBadgePayload(req, deps) {
     const spot = deps.item?.price; // USD per gallon (catalog fuel unit)
     if (spot == null || !rates[cur]) return { status: 503, error: "price temporarily unavailable" };
     const value = (spot / 3.785411784) * rates[cur]; // per litre, converted
+    if (!Number.isFinite(value) || value <= 0) return { status: 503, error: "price temporarily unavailable" };
     return { ...base, title, basis: "benchmark", value,
       valueText: `${fmtNum(value)} ${cur}`, note: t.benchmark };
   }

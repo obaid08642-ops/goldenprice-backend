@@ -931,6 +931,79 @@ export function isWeeklyWindow(now = new Date()) {
   return new Date(`${day}T00:00:00Z`).getUTCDay() === 5; // Friday
 }
 
+// ---------- capped response bodies ----------
+// Every body this file reads is capped while streaming, never buffered
+// whole first: the brief card previously went through an unbounded
+// r.arrayBuffer() (then Buffer.from and Blob copies), so a misrouted or
+// redirected card route could hand the process an arbitrarily large body
+// inside the 30s timeout — and an oversized "card" was uploaded to
+// sendPhoto, whose hard limit is 10 MB, before failing into the text
+// fallback. Telegram API replies (r.json()) had the same unbounded shape.
+// Caps sit at/above every legitimate body: a brief-card PNG under
+// sendPhoto's own limit, and Bot API JSON results (a message echo with
+// caption + keyboard is tens of KB) under 1 MiB. An over-cap body reads
+// as null and each caller keeps its existing failure path — the brief
+// falls back to its combined text post, an API call throws/returns its
+// usual "failed" reason — so semantics are unchanged for real bodies.
+export const MAX_BRIEF_CARD_BYTES = 10 * 1024 * 1024; // Telegram sendPhoto limit
+export const MAX_TELEGRAM_RESPONSE_BYTES = 1024 * 1024;
+
+/** Read a fetch response body as a Buffer, or null when it exceeds
+ *  `maxBytes`. A declared content-length over the cap is refused without
+ *  reading; otherwise the body is consumed chunk by chunk (node-fetch's
+ *  Node stream and the global fetch's web stream alike) and abandoned —
+ *  destroyed/cancelled, so the download stops — the moment it crosses
+ *  the cap. Read errors (incl. the caller's abort timeout) propagate. */
+export async function readCappedBody(response, maxBytes) {
+  const declared = Number(response?.headers?.get?.("content-length"));
+  const body = response?.body;
+  const abandon = () => { try { body?.destroy?.(); } catch {} try { body?.cancel?.()?.catch?.(() => {}); } catch {} };
+  if (Number.isFinite(declared) && declared > maxBytes) { abandon(); return null; }
+  if (!body) { // no stream (e.g. 204): fall back to arrayBuffer, still capped
+    if (typeof response?.arrayBuffer !== "function") return Buffer.alloc(0);
+    const buf = Buffer.from(await response.arrayBuffer());
+    return buf.length > maxBytes ? null : buf;
+  }
+  const chunks = [];
+  let total = 0;
+  const take = (chunk) => {
+    const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+    total += buf.length;
+    if (total > maxBytes) return false;
+    chunks.push(buf);
+    return true;
+  };
+  if (typeof body.getReader === "function") { // web ReadableStream (global fetch)
+    const reader = body.getReader();
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (!take(value)) { try { await reader.cancel(); } catch {} return null; }
+    }
+  } else { // Node stream / async iterable (node-fetch)
+    for await (const chunk of body) {
+      if (!take(chunk)) { abandon(); return null; }
+    }
+  }
+  return Buffer.concat(chunks, total);
+}
+
+/** Parse a Telegram API JSON reply under the response cap; an oversized,
+ *  malformed or unreadable body reads as null — the same value the old
+ *  r.json().catch(() => null) produced — so callers' error paths stand. */
+export async function readCappedJson(response, maxBytes = MAX_TELEGRAM_RESPONSE_BYTES) {
+  // Real fetch responses always carry a body stream when they carry a
+  // payload, so this branch is only for body-less fakes; it preserves the
+  // exact old r.json().catch(() => null) behaviour for them.
+  if (!response?.body && typeof response?.json === "function") {
+    return response.json().catch(() => null);
+  }
+  try {
+    const buf = await readCappedBody(response, maxBytes);
+    return buf ? JSON.parse(buf.toString("utf-8")) : null;
+  } catch { return null; }
+}
+
 // ---------- Bot API ----------
 // Every outbound call carries a timeout: a hung-not-refused Bot API (or
 // our own card route) previously held the brief/alert pass open
@@ -943,7 +1016,7 @@ async function tgApi(method, payload) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   });
-  const j = await r.json().catch(() => null);
+  const j = await readCappedJson(r);
   if (!j || !j.ok) throw new Error(`telegram ${method} failed: ${j?.description || r.status}`);
   return j.result;
 }
@@ -967,7 +1040,7 @@ export async function sendChannelVideo(fileBuffer, filename, caption) {
   let j = null;
   try {
     const r = await globalThis.fetch(`https://api.telegram.org/bot${TOKEN}/sendVideo`, { method: "POST", body: form, signal: AbortSignal.timeout(120000) });
-    j = await r.json().catch(() => null);
+    j = await readCappedJson(r);
     if (!j || !j.ok) return { ok: false, reason: `telegram sendVideo failed: ${j?.description || r.status}` };
   } catch (e) {
     return { ok: false, reason: `telegram sendVideo failed: ${e.message || e}` };
@@ -986,7 +1059,7 @@ async function tgSendPhoto(chatId, buf, caption, replyMarkup) {
   if (caption) { form.append("caption", caption); form.append("parse_mode", "HTML"); }
   if (replyMarkup) form.append("reply_markup", JSON.stringify(replyMarkup));
   const r = await globalThis.fetch(`https://api.telegram.org/bot${TOKEN}/sendPhoto`, { method: "POST", body: form, signal: AbortSignal.timeout(60000) });
-  const j = await r.json().catch(() => null);
+  const j = await readCappedJson(r);
   if (!j || !j.ok) throw new Error(`telegram sendPhoto failed: ${j?.description || r.status}`);
   return j.result;
 }
@@ -1332,8 +1405,11 @@ export function mountTelegram(deps) {
     try {
       const r = await fetch(`${API_BASE}/api/card/brief/today.png`, { signal: AbortSignal.timeout(30000) });
       if (r.ok) {
-        const buf = Buffer.from(await r.arrayBuffer());
-        if (buf.length > 1000) { await tgSendPhoto(CHANNEL, buf, buildBriefCaption(texts, assetCount), kbPhoto); posted = true; }
+        // Capped streaming read: an oversized body (past sendPhoto's own
+        // 10 MB limit) is abandoned mid-download and reads as null, so
+        // the brief falls back to text instead of buffering/uploading it.
+        const buf = await readCappedBody(r, MAX_BRIEF_CARD_BYTES);
+        if (buf && buf.length > 1000) { await tgSendPhoto(CHANNEL, buf, buildBriefCaption(texts, assetCount), kbPhoto); posted = true; }
       }
     } catch (e) { console.warn("telegram brief photo failed, falling back to text:", e.message || e); }
     if (!posted) {
