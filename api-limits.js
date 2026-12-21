@@ -82,14 +82,57 @@ export function checkCaps({ limits, cost, minuteUsed, ipMinuteUsed, used }) {
  * pay. The exact byte count sent is reported via req.onApiBytes (set by
  * the key gate) for the fair-use bandwidth cap.
  */
+/**
+ * Accept-Encoding negotiation for the one coding this origin offers
+ * besides identity: gzip (RFC 9110 §12.5.3). The regex this replaces
+ * (/\bgzip\b/) served gzip to a client that had explicitly refused it
+ * with "gzip;q=0", and ignored "*" entirely.
+ *
+ * Rules: an explicit gzip (or its x-gzip alias) entry wins over "*";
+ * "*" supplies the q for any coding not listed, identity included;
+ * q=0 is a refusal, and a refusal anywhere among duplicate entries
+ * wins (fail closed). Gzip is chosen only when its effective q is
+ * > 0 and not below identity's effective q when identity carries one
+ * (explicitly or via "*") — an explicitly preferred identity is
+ * honoured, a tie goes to gzip for the egress saving. A malformed q
+ * fails closed to identity. An absent/empty header keeps the legacy
+ * identity behaviour instead of RFC 9110's "any coding" reading.
+ * When every coding is refused (e.g. "gzip;q=0, identity;q=0") the
+ * caller still falls back to identity rather than answering 406 —
+ * identity is the only other representation these routes have.
+ */
+export function acceptsGzip(acceptEncoding) {
+  const header = Array.isArray(acceptEncoding) ? acceptEncoding.join(",") : String(acceptEncoding || "");
+  const qByToken = new Map();
+  for (const part of header.split(",")) {
+    const [rawToken, ...params] = part.split(";");
+    const token = rawToken.trim().toLowerCase();
+    if (!token) continue;
+    let q = 1;
+    for (const param of params) {
+      const m = /^\s*q\s*=\s*(.*?)\s*$/i.exec(param);
+      if (!m) continue;
+      const parsed = Number(m[1].replace(/^"|"$/g, ""));
+      q = Math.min(q, Number.isFinite(parsed) ? Math.min(1, Math.max(0, parsed)) : 0);
+    }
+    // Duplicates: keep the lowest q so an explicit q=0 refusal is
+    // never overridden by a second entry for the same coding.
+    if (!qByToken.has(token) || q < qByToken.get(token)) qByToken.set(token, q);
+  }
+  const explicit = [qByToken.get("gzip"), qByToken.get("x-gzip")].filter((q) => q !== undefined);
+  const gzipQ = explicit.length ? Math.min(...explicit) : qByToken.get("*");
+  if (!gzipQ) return false; // unlisted without "*", or refused with q=0
+  const identityQ = qByToken.has("identity") ? qByToken.get("identity") : qByToken.get("*");
+  return identityQ === undefined || gzipQ >= identityQ;
+}
+
 export function gzipJson(req, res, next) {
   const origJson = res.json.bind(res);
   res.json = (body) => {
     let buf;
     try { buf = Buffer.from(JSON.stringify(body)); } catch { return origJson(body); }
-    const accept = String(req.headers?.["accept-encoding"] || "");
     res.set("Vary", "Accept-Encoding");
-    if (buf.length >= 1024 && /\bgzip\b/.test(accept) && !res.get("Content-Encoding")) {
+    if (buf.length >= 1024 && acceptsGzip(req.headers?.["accept-encoding"]) && !res.get("Content-Encoding")) {
       const gz = zlib.gzipSync(buf);
       if (gz.length < buf.length) {
         res.set({ "Content-Type": "application/json; charset=utf-8", "Content-Encoding": "gzip", "Content-Length": String(gz.length) });

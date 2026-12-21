@@ -87,5 +87,33 @@ for (const [rel, targets] of [
   if (tpl.includes("item: siteRoot + url(lang, country.code)") || tpl.includes("license: `${siteRoot}/${lang}/terms/`"))
     errs.push(`${rel}: breadcrumb country-home / Dataset license must not use siteRoot (build host); English canonicalises to the apex`);
 }
+// 404 city-rescue pin: city pages are world-build-only, and English
+// has no apex handover redirect (built on both hosts), so an apex
+// /en/<cc>/cities/… request is served the 404 page. Its rescue must
+// send that request to the exact published world page (validated city
+// slug, index for an unknown one), not downgrade it to the country
+// home as the generic costs/coins/cities branch did. The map must be
+// derived build-independently (cityLangs() is empty on the main
+// build), and the city branch must run before that generic branch.
+{
+  const tpl404 = fs.readFileSync("src/pages/404.astro", "utf8");
+  const pins = [
+    'import { CITY_COUNTRIES, cityList } from "../data/cities";',
+    'langs: allLangsFor(COUNTRIES.find((c) => c.code === cc)!).filter((l) => l === "en" || hostOf(l) === "world")',
+    "cities: cityList(cc).map((c) => c.slug)",
+    'if (slug === "cities" && own(R.cityPages, cc)) {',
+    'const cityLang = cp.langs.includes(l) ? l : primary ? null : "en";',
+    'const city = detail && cp.cities.includes(detail) ? detail + "/" : "";',
+    'if (R.currentHost === "world" && cityPath === location.pathname) return null;',
+    "return R.hosts.world + cityPath;",
+  ];
+  for (const pin of pins)
+    if (!tpl404.includes(pin))
+      errs.push(`src/pages/404.astro: city-rescue pin missing: ${pin}`);
+  const cityBranch = tpl404.indexOf('if (slug === "cities" && own(R.cityPages, cc)) {');
+  const genericBranch = tpl404.indexOf('if (slug === "costs" || slug === "coins" || slug === "cities")');
+  if (cityBranch < 0 || genericBranch < 0 || cityBranch > genericBranch)
+    errs.push("src/pages/404.astro: city rescue must run before the generic costs/coins/cities country-home fallback");
+}
 if (!n) errs.push("no city figures found (vacuous pass refused)");
 console.log(errs.length ? "FAIL\n" + errs.slice(0, 40).join("\n") : `OK (${n} figures, ${nCities} cities)`); process.exit(errs.length ? 1 : 0);
