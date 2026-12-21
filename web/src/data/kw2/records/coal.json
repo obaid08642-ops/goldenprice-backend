@@ -15975,12 +15975,6 @@
    "form": "harga batu bara newcastle hari ini",
    "status": "proposed",
    "citation": "S1 Layer A id-id rank 2 (harvest on disk, mined 2026-12-06); intent F14, satisfiable_by: asset page (benchmark-priced feed + venue naming)"
-  },
-  {
-   "combo": "id-id",
-   "form": "harga batu bara newcastle barchart",
-   "status": "proposed",
-   "citation": "S1 Layer A id-id rank 3 (harvest on disk, mined 2026-12-06); intent F7, satisfiable_by: chart/history surfaces (asset page)"
   }
  ],
  "question_stems": [],
@@ -16036,5 +16030,8 @@
   "markets_extended": 0,
   "names_completed": 0,
   "composition_opened": "2026-12-08 — composition opened for ru/uk/pl/cs/el (owner decision 2026-12-08); five-language cells filled with the engine's existing composition families"
- }
+ },
+ "phase3b": [
+  {"lang": "zh", "form": "进口煤炭指数价格今日报价", "intent": "price-today", "anchor": "hero", "strength": "strong", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://list1.mysteel.com/zhishi/jkmtzsjgjrbj.html"}
+ ]
 }
