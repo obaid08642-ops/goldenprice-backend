@@ -158,3 +158,6 @@
 - 157 assets x ar/en/zh/hi deep research, 8 parallel batches, gate kept 3208 new phrases (strong 961, weak 2247).
 - By language new: ar 719, en 1206, zh 765, hi 518. Template-substituted rows rejected at gate: 1914.
 - Catalogue-inside ledger: 60090 -> 63298 in 12165/30555 cells; total 72625; pending=0, publishable=false, displayable_today=0, native review 0/97.
+
+- big4b second deepening 2026-12-21: raw 2011, gate kept 1629 (strong 180, weak 1449; ar 342, en 773, zh 275, hi 239; snippet-only 1405), 382 duplicates skipped.
+- Catalogue-inside ledger: 63298 -> 64927 in 12168/30555 cells; total 74254; pending=0, publishable=false, displayable_today=0, native review 0/97.
