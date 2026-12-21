@@ -8,7 +8,7 @@ import { COINS, hasCoins } from "../../../data/coins";
 import { getData } from "../../../lib/api";
 import { t } from "../../../i18n/ui";
 import { countryName } from "../../../lib/format";
-import { bcpOf } from "../../../data/languages";
+import { absLangUrl, bcpOf } from "../../../data/languages";
 export function getStaticPaths() {
   return combos().filter((c) => c.primary && hasCoins(c.country.code)).map((c) => ({ params: { lang: c.lang, country: c.country.code.toLowerCase() }, props: { lang: c.lang, country: c.country } }));
 }
@@ -45,7 +45,28 @@ const coinParas: string[] = ((lang === "en" || arCn) && Number.isFinite(gramVal)
   `Every value in the table is derived in two steps: total weight times fineness gives grams of pure gold, which is then multiplied by today's gram value (${money(gramVal)}). The largest coin here by pure content is ${pureCoins[0].name}: ${nf(pureCoins[0].grams)} g at ${nf(pureCoins[0].fine * 1000, 1)}‰ fineness, that is ${nf(pureCoins[0].pure)} g pure, for a melt value of ${money(pureCoins[0].pure * gramVal)}. That is why a lighter coin can be worth more than a heavier one if its fineness is higher — compare the pure-gold column, not the weight column.`,
   `The table lists ${coins.length} coins traded in ${name}, and the figure shown is metal value, not a shop price: when buying you pay a premium over melt for minting, distribution and sometimes scarcity of issue, and when selling a buyer usually offers below melt by their margin. A reasonable premium differs between a common investment coin bought and sold daily and a commemorative issue with a thin market; so when comparing two offers, express each as a percentage of the melt value in this table rather than comparing the two numbers alone, and verify the weight and fineness stamped on the coin itself, not its trade name. Source: Radar Price database.`,
 ]) : [];
-const jsonld = [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }];
+// Page JSON-LD (audit 2026-12-21): this country family carried a lone
+// FAQPage node — no WebPage identity, no breadcrumb, no list of the coins
+// the table prices, and (slug="coins") no layout Organization/WebSite
+// either, so search/AI consumers got structured data with no page it
+// belongs to. Every sibling country family (costs, cities) and the
+// compare/widget/p-index families carry WebPage+BreadcrumbList; coins was
+// the remaining one without. URLs use absLangUrl (the language's
+// canonical host) — never Astro.site: English is built on both hosts, so
+// the world copy must still name the apex, matching its canonical/hreflang
+// cluster; world languages (ka) name the world host. ItemList items are
+// name-only (coins have no pages of their own — the currencies pattern),
+// in table order. No rating is invented, no upstream provider is named,
+// and no dateModified is emitted: the page prints no checked date to
+// mirror (the gram value is live). Pinned in scripts/check-administered.mjs.
+const siteRoot = absLangUrl(lang, "");
+const pageUrl = siteRoot + url(lang, country.code, "coins");
+const jsonld = [
+  { "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: `${bcpOf(lang)}-${country.code}`, url: pageUrl },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name, item: siteRoot + url(lang, country.code) }, { "@type": "ListItem", position: 2, name: title, item: pageUrl }] },
+  { "@context": "https://schema.org", "@type": "ItemList", name: title, numberOfItems: coins.length, itemListElement: coins.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name })) },
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+];
 ---
 <Base lang={lang} country={country} slug="coins" title={title} description={description} alternates={alternates} jsonld={jsonld}>
   <main class="m" id="main" tabindex="-1">

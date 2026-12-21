@@ -21,6 +21,20 @@
 // The covered set is read from catalog.js itself, so an asset is covered
 // the day it is classified. Usage (from web/):
 //   node scripts/check-administered.mjs [distDir]
+//
+// Second section (audit 2026-12-21): coins country pages
+// (/{lang}/{cc}/coins/) carried a lone FAQPage JSON-LD node — no WebPage
+// identity, breadcrumb or coin ItemList, and no layout Organization/
+// WebSite (slug="coins") — structured data belonging to no named page,
+// unlike every sibling country family. This gate already walks every
+// built country page in the post-build pool, so it pins the coins nodes
+// here: exactly one WebPage/BreadcrumbList/ItemList/FAQPage, WebPage
+// url/name matching the built canonical/<title>, breadcrumb ending on the
+// canonical, ItemList honest (numberOfItems = items, name-only, in
+// order), every structured-data URL on the canonical origin (English is
+// built on both hosts; the world copy must still name the apex), and no
+// invented aggregateRating. A dist with no coins page fails — the pin
+// must be exercised, not vacuous.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -59,7 +73,75 @@ const heroOf = (html) => {
 };
 
 let pages = 0;
+let coinsPages = 0;
 const seen = new Set();
+
+// Coins JSON-LD pin (header note). Reads only the built page itself:
+// canonical and <title> are the ground truth the nodes must mirror.
+const decodeEntities = (s) => s.replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d))).replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+const checkCoins = (rel, html, lang, cc) => {
+  const canon = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  if (!canon) { fail(rel, "coins page has no canonical link"); return; }
+  let origin, pathname;
+  try { ({ origin, pathname } = new URL(canon)); } catch { fail(rel, `coins canonical "${canon}" is not an absolute URL`); return; }
+  if (!["https://radarprice.org", "https://world.radarprice.org"].includes(origin)) fail(rel, `coins canonical origin ${origin} is not a site host`);
+  if (pathname !== `/${lang}/${cc}/coins/`) fail(rel, `coins canonical path ${pathname} does not match the built page /${lang}/${cc}/coins/`);
+  const title = decodeEntities(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "");
+  if (!title) fail(rel, "coins page has no <title>");
+  const nodes = [];
+  for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try { const v = JSON.parse(m[1]); nodes.push(...(Array.isArray(v) ? v : [v])); }
+    catch { fail(rel, "coins page carries an unparseable JSON-LD block"); }
+  }
+  const byType = (t) => nodes.filter((n) => n && n["@type"] === t);
+  for (const t of ["WebPage", "BreadcrumbList", "ItemList", "FAQPage"]) {
+    if (byType(t).length !== 1) fail(rel, `coins page must carry exactly one ${t} JSON-LD node, found ${byType(t).length}`);
+  }
+  if (JSON.stringify(nodes).includes("aggregateRating")) fail(rel, "coins JSON-LD carries an aggregateRating — no rating is collected, never invent one");
+  const wp = byType("WebPage")[0];
+  if (wp) {
+    if (wp.url !== canon) fail(rel, `coins WebPage url ${wp.url} != canonical ${canon}`);
+    if (wp.name !== title) fail(rel, `coins WebPage name "${wp.name}" != <title> "${title}"`);
+    if (typeof wp.inLanguage !== "string" || !wp.inLanguage.endsWith(`-${cc.toUpperCase()}`) || wp.inLanguage.length <= cc.length + 1) fail(rel, `coins WebPage inLanguage "${wp.inLanguage}" is not the page locale ending -${cc.toUpperCase()}`);
+  }
+  const bc = byType("BreadcrumbList")[0]?.itemListElement;
+  if (bc) {
+    if (!Array.isArray(bc) || bc.length !== 2) fail(rel, "coins BreadcrumbList must have exactly 2 items (country home, coins page)");
+    else {
+      if (bc[0].position !== 1 || bc[1].position !== 2) fail(rel, "coins BreadcrumbList positions must be 1,2");
+      if (!bc[0].name) fail(rel, "coins BreadcrumbList country item has no name");
+      if (bc[0].item !== `${origin}/${lang}/${cc}/`) fail(rel, `coins BreadcrumbList country item ${bc[0].item} != ${origin}/${lang}/${cc}/`);
+      if (bc[1].item !== canon) fail(rel, `coins BreadcrumbList must end on the canonical ${canon}, found ${bc[1].item}`);
+      if (bc[1].name !== title) fail(rel, `coins BreadcrumbList last name "${bc[1].name}" != <title> "${title}"`);
+    }
+  }
+  const il = byType("ItemList")[0];
+  if (il) {
+    const items = il.itemListElement;
+    if (!Array.isArray(items) || !items.length) fail(rel, "coins ItemList has no items");
+    else {
+      if (il.numberOfItems !== items.length) fail(rel, `coins ItemList numberOfItems ${il.numberOfItems} != ${items.length} items`);
+      items.forEach((it, i) => {
+        if (it.position !== i + 1) fail(rel, `coins ItemList item ${i + 1} position is ${it.position}`);
+        if (typeof it.name !== "string" || !it.name) fail(rel, `coins ItemList item ${i + 1} has no name`);
+        if (it.url || it.item) fail(rel, `coins ItemList item ${i + 1} carries a URL — coins have no pages of their own, items stay name-only`);
+      });
+    }
+  }
+  const faq = byType("FAQPage")[0]?.mainEntity;
+  if (faq && (!Array.isArray(faq) || !faq.length || faq.some((q) => !q.name || !q.acceptedAnswer?.text))) fail(rel, "coins FAQPage must carry questions with answers");
+  // Every structured-data URL lives on the canonical origin, never the
+  // build host (the world build's English coins pages canonicalise to
+  // the apex and their nodes must name the apex too).
+  const walkUrls = (v) => {
+    if (!v || typeof v !== "object") return;
+    for (const [k, x] of Object.entries(v)) {
+      if (["url", "item", "logo"].includes(k) && typeof x === "string" && /^https?:\/\//.test(x) && !x.startsWith(origin + "/")) fail(rel, `coins JSON-LD ${k} ${x} is not on the canonical origin ${origin}`);
+      else walkUrls(x);
+    }
+  };
+  walkUrls(nodes);
+};
 const LOCAL_FUEL_SLUGS = ["gasoline", "heating-oil"];
 const seenLocal = new Set();
 const walk = (dir) => {
@@ -73,6 +155,7 @@ const walk = (dir) => {
     // (/{lang}/p/{slug}/) are global pages, out of this gate's scope.
     if (seg.length !== 4) continue;
     const slug = seg[2];
+    if (slug === "coins") { coinsPages++; checkCoins(rel, fs.readFileSync(p, "utf8"), seg[0], seg[1]); continue; }
     if (!ADMIN.includes(slug)) continue;
     const lang = seg[0];
     const L = label[lang];
@@ -102,5 +185,6 @@ const walk = (dir) => {
 walk(DIST);
 for (const s of ADMIN) if (!seen.has(s)) fail(s, "no built country pages found — gate not exercised for this asset");
 for (const s of LOCAL_FUEL_SLUGS) if (ADMIN.includes(s) && !seenLocal.has(s)) fail(s, "no built country page carries the verified local-fuel block — local promotion not exercised");
-console.log(errs.length ? "FAIL\n" + errs.join("\n") : `OK (${pages} administered/benchmark-asset country pages, assets: ${ADMIN.join(", ")})`);
+if (!coinsPages) fail("coins", "no built /{lang}/{cc}/coins/ page found — coins JSON-LD pin not exercised");
+console.log(errs.length ? "FAIL\n" + errs.join("\n") : `OK (${pages} administered/benchmark-asset country pages, assets: ${ADMIN.join(", ")}; ${coinsPages} coins pages, JSON-LD pin)`);
 process.exit(errs.length ? 1 : 0);
