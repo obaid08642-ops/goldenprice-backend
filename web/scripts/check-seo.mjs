@@ -300,5 +300,13 @@ if (!base.includes("max-snippet:-1")) fail("Base.astro robots meta must allow fu
 if (!base.includes('rel="alternate" type="text/plain" href="/llms.txt"')) fail("Base.astro llms.txt alternate link missing");
 if (!asset.includes('a.kind === "precious" ? `${a1For(unit, uName)}'))
   fail("AssetPage.astro precious description must lead with the priced answer");
+// Developers costs Dataset (audit 2026-12-21): the DataCatalog node
+// linked /<lang>/<home-cc>/costs/ unconditionally, but costs pages are
+// generated only where hasCosts() — the Dataset URL 404ed for uz/UZ,
+// hy/AM, kk/KZ, ky/KG, so/SO, tg/TJ and tk/TM. The node must stay
+// conditional on the same pageExists() rule the sitemap uses.
+const devSrc = readCode("src/pages/[lang]/developers.astro");
+if (!devSrc.includes('...(pageExists(lang, country, "costs", []) ? ['))
+  fail("developers.astro costs Dataset must be conditional on pageExists(lang, country, \"costs\", []) — unconditional link 404s where the home country has no costs page");
 console.log(bad ? `check-seo: ${bad} problem(s)` : "check-seo: OK");
 process.exit(bad ? 1 : 0);

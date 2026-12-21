@@ -28,7 +28,32 @@ const memoHist = (dailyHistory) => {
   };
 };
 
-export async function buildBrief({ getOverview, dailyHistory, catalog, bySym }) {
+// Single-flight (monthly.js pattern): /api/brief caches the result for
+// 30 minutes in server.js, but the cache check-then-build was not shared —
+// at expiry, every concurrent request ran its own full catalogue walk
+// (measured: 20 callers x 157 assets = 20 overview builds and 3,160
+// dailyHistory calls, peak 160 in flight, exactly when the cache was cold
+// and the endpoint busiest). Concurrent callers now share the one
+// in-flight build — including its result object or its rejection — and
+// the slot clears when it settles, success or failure, so the next caller
+// (or a retry after a failure) rebuilds. Nothing is cached beyond the
+// in-flight build; server.js's 30-minute cache owns freshness. While a
+// build is in flight, later callers' arguments are ignored; server.js
+// always passes the same deps. Daily and weekly have separate slots: a
+// weekly build never answers a daily caller or vice versa.
+function singleFlight(build) {
+  let inFlight = null;
+  return (args) => {
+    if (inFlight) return inFlight;
+    const run = build(args);
+    inFlight = run;
+    const clear = () => { if (inFlight === run) inFlight = null; };
+    run.then(clear, clear);
+    return run;
+  };
+}
+
+async function buildBriefOnce({ getOverview, dailyHistory, catalog, bySym }) {
   const ov = await getOverview();
   const hist = memoHist(dailyHistory);
   const lastChange = async (sym) => {
@@ -68,7 +93,7 @@ export async function buildBrief({ getOverview, dailyHistory, catalog, bySym }) 
 // current (overview) price's position in it. moverCount is how many
 // assets had a computable week change; the caller skips the week below 5.
 const dayMs = (d) => { const t = Date.parse(`${d}T00:00:00Z`); return Number.isFinite(t) ? t : null; };
-export async function buildWeeklyBrief({ getOverview, dailyHistory, catalog, bySym }) {
+async function buildWeeklyBriefOnce({ getOverview, dailyHistory, catalog, bySym }) {
   const ov = await getOverview();
   const hist = memoHist(dailyHistory);
   const weekChange = async (sym) => {
@@ -112,3 +137,6 @@ export async function buildWeeklyBrief({ getOverview, dailyHistory, catalog, byS
   }
   return { asOf: ov.updated || null, levels, gainers, losers, moverCount: moves.length, goldWeek };
 }
+
+export const buildBrief = singleFlight(buildBriefOnce);
+export const buildWeeklyBrief = singleFlight(buildWeeklyBriefOnce);

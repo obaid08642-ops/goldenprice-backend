@@ -1,4 +1,6 @@
-// Credit rate-limit accounting + origin gzip for the key-gated API (/v1, /mcp).
+// Credit rate-limit accounting + origin gzip for the key-gated API (/v1, /mcp),
+// plus the bounded response-body reader shared by server.js fetches whose
+// upstream size is not trusted.
 // Pure helpers (window/cap checks) are unit-tested in tests/api-limits.test.mjs;
 // clients.js owns the per-key/per-IP state and persistence (db.js api_hits).
 import zlib from "node:zlib";
@@ -100,4 +102,70 @@ export function gzipJson(req, res, next) {
     return res.end(buf);
   };
   next();
+}
+
+/**
+ * Drop an unread response body so its socket is released instead of being
+ * held by a body nobody will consume (error/wrong-type/oversize exits).
+ * Works for both body shapes this codebase sees: web ReadableStream
+ * (global fetch) and Node streams (node-fetch in server.js).
+ */
+export function discardResponseBody(response) {
+  try {
+    const body = response?.body;
+    if (!body) return;
+    if (typeof body.cancel === "function") {
+      const p = body.cancel();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    } else if (typeof body.destroy === "function") body.destroy();
+  } catch { /* already gone — discarding is best-effort */ }
+}
+
+/**
+ * Read a fetch response body into a Buffer with a hard byte cap enforced
+ * WHILE streaming: the moment the running total passes maxBytes the body
+ * is cancelled/destroyed and an error with status 413 is thrown, so at
+ * most maxBytes + one chunk is ever held. This is the bound the admin
+ * telegram-video URL fetch was missing: it checked Content-Length (absent
+ * on chunked responses, and the compressed size when gzip is in play) and
+ * then arrayBuffer()'d the whole body before comparing against its 50 MB
+ * cap — an 80 MiB chunked video/mp4 was loaded in full before the 413,
+ * and an endless one grew memory until the process died. A body of
+ * exactly maxBytes still passes, preserving the caller's cap semantics.
+ */
+export async function readResponseBodyCapped(response, maxBytes) {
+  const cap = Math.max(0, Math.floor(maxBytes) || 0);
+  const body = response?.body;
+  if (!body) return Buffer.alloc(0);
+  const chunks = [];
+  let total = 0;
+  const push = (chunk) => {
+    const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
+    total += buf.length;
+    if (total > cap) {
+      const err = new Error("file too large");
+      err.status = 413;
+      throw err;
+    }
+    chunks.push(buf);
+  };
+  if (typeof body.getReader === "function") {
+    const reader = body.getReader();
+    try {
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (value) push(value);
+      }
+    } catch (e) {
+      try { await reader.cancel(); } catch { /* upstream already gone */ }
+      throw e;
+    } finally {
+      try { reader.releaseLock(); } catch { /* lock already released */ }
+    }
+  } else {
+    // Node stream (node-fetch): throwing out of for-await destroys it.
+    for await (const chunk of body) push(chunk);
+  }
+  return Buffer.concat(chunks, total);
 }

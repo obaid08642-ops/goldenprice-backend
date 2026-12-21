@@ -51,6 +51,7 @@ import { dbEnabled, initDb, recordPrice, pruneTicks, dailyHistory, recentTicks, 
 import webpush from "web-push";
 import { runPrismaMigration, MIGRATE_CONFIRM, REPLACE_CONFIRM } from "./db-migrate.js";
 import { SlidingWindowLimiter, AdminFailTracker, applyHttpTimeouts } from "./server-hardening.js";
+import { readResponseBodyCapped, discardResponseBody } from "./api-limits.js";
 
 // ---------- paths ----------
 const __filename = fileURLToPath(import.meta.url);
@@ -2078,12 +2079,22 @@ app.post("/api/admin/telegram-video", async (req, res) => {
       let u;
       try { u = new URL(String(req.body.url)); } catch { return res.status(400).json({ ok: false, error: "invalid url" }); }
       if (u.protocol !== "https:") return res.status(400).json({ ok: false, error: "https url required" });
-      const r = await fetch(u.href);
-      if (!r.ok) return res.status(502).json({ ok: false, error: `fetch failed: ${r.status}` });
+      // Bounded fetch: this was the one outbound call left without a
+      // timeout, and its 50 MB cap was checked only AFTER arrayBuffer()
+      // had loaded the whole body (Content-Length is absent on chunked
+      // responses and is the compressed size under gzip), so a huge or
+      // endless video/mp4 body grew process memory without limit and a
+      // hung host held the request forever. 120 s matches the sendVideo
+      // upload bound; the streamed reader enforces MAX_VIDEO as bytes
+      // arrive and cancels the body the moment it is passed (413 via
+      // the outer catch, same as the old post-load check). Early exits
+      // discard the unread body so its socket is released at once.
+      const r = await fetch(u.href, { signal: AbortSignal.timeout(120000) });
+      if (!r.ok) { discardResponseBody(r); return res.status(502).json({ ok: false, error: `fetch failed: ${r.status}` }); }
       const type = String(r.headers.get("content-type") || "").toLowerCase();
-      if (!type.startsWith("video/") && !type.includes("mp4")) return res.status(400).json({ ok: false, error: "url did not return a video" });
-      if (Number(r.headers.get("content-length") || 0) > MAX_VIDEO) return res.status(413).json({ ok: false, error: "file too large" });
-      buf = Buffer.from(await r.arrayBuffer());
+      if (!type.startsWith("video/") && !type.includes("mp4")) { discardResponseBody(r); return res.status(400).json({ ok: false, error: "url did not return a video" }); }
+      if (Number(r.headers.get("content-length") || 0) > MAX_VIDEO) { discardResponseBody(r); return res.status(413).json({ ok: false, error: "file too large" }); }
+      buf = await readResponseBodyCapped(r, MAX_VIDEO);
       const base = path.basename(u.pathname).replace(/[^\w.\-]+/g, "");
       if (base.toLowerCase().endsWith(".mp4")) filename = base;
     } else {
