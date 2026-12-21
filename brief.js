@@ -6,27 +6,45 @@
 const HEADLINE = ["GOLD", "SILVER", "PLAT", "COPPER", "BRENT", "WTI", "BTC", "ETH"];
 const pct = (a, b) => (a == null || b == null || !b) ? null : Math.round(((a - b) / b) * 10000) / 100;
 const byDate = (rows) => rows.slice().sort((a, b) => (a.date > b.date ? 1 : a.date < b.date ? -1 : 0));
+// Bounded fan-out: the catalogue walk used to await one dailyHistory per
+// asset in series (~157 sequential DB round-trips, headline symbols fetched
+// twice), so brief latency was the SUM of every query. Eight in flight caps
+// DB pressure while cutting wall time ~8x; order/results are unchanged.
+const FANOUT = 8;
+async function mapLimit(items, fn) {
+  const out = new Array(items.length); let next = 0;
+  await Promise.all(Array.from({ length: Math.min(FANOUT, items.length) }, async () => {
+    while (next < items.length) { const i = next++; out[i] = await fn(items[i]); }
+  }));
+  return out;
+}
+// Per-build memo: headline/catalogue/gold share one history fetch per symbol.
+const memoHist = (dailyHistory) => {
+  const cache = new Map();
+  return (sym, days) => {
+    const key = `${sym}:${days}`;
+    if (!cache.has(key)) cache.set(key, (async () => { try { return byDate((await dailyHistory(sym, days)) || []); } catch { return []; } })());
+    return cache.get(key);
+  };
+};
 
 export async function buildBrief({ getOverview, dailyHistory, catalog, bySym }) {
   const ov = await getOverview();
-  const hist = async (sym, days) => { try { return byDate((await dailyHistory(sym, days)) || []); } catch { return []; } };
+  const hist = memoHist(dailyHistory);
   const lastChange = async (sym) => {
     const rows = await hist(sym, 10);
     if (rows.length < 2) return null;
     const last = rows[rows.length - 1], prev = rows[rows.length - 2];
     return { price: last.value, changePct: pct(last.value, prev.value), date: last.date };
   };
-  const levels = [];
-  for (const sym of HEADLINE) {
-    if (!bySym[sym]) continue;
+  const levels = (await mapLimit(HEADLINE.filter((sym) => bySym[sym]), async (sym) => {
     const c = await lastChange(sym);
-    levels.push({ sym, name: bySym[sym].name, price: c?.price ?? ov.items?.[sym]?.price ?? null, changePct: c?.changePct ?? null, date: c?.date ?? null });
-  }
-  const moves = [];
-  for (const c of catalog) {
+    return { sym, name: bySym[sym].name, price: c?.price ?? ov.items?.[sym]?.price ?? null, changePct: c?.changePct ?? null, date: c?.date ?? null };
+  }));
+  const moves = (await mapLimit(catalog, async (c) => {
     const r = await lastChange(c.sym);
-    if (r && r.changePct != null) moves.push({ sym: c.sym, name: c.name, kind: c.kind, price: r.price, changePct: r.changePct });
-  }
+    return r && r.changePct != null ? { sym: c.sym, name: c.name, kind: c.kind, price: r.price, changePct: r.changePct } : null;
+  })).filter(Boolean);
   moves.sort((a, b) => b.changePct - a.changePct);
   const gainers = moves.filter((m) => m.changePct > 0).slice(0, 5);
   const losers = moves.filter((m) => m.changePct < 0).slice(-5).reverse();
@@ -52,7 +70,7 @@ export async function buildBrief({ getOverview, dailyHistory, catalog, bySym }) 
 const dayMs = (d) => { const t = Date.parse(`${d}T00:00:00Z`); return Number.isFinite(t) ? t : null; };
 export async function buildWeeklyBrief({ getOverview, dailyHistory, catalog, bySym }) {
   const ov = await getOverview();
-  const hist = async (sym, days) => { try { return byDate((await dailyHistory(sym, days)) || []); } catch { return []; } };
+  const hist = memoHist(dailyHistory);
   const weekChange = async (sym) => {
     const rows = (await hist(sym, 10)).filter((r) => r && r.value != null && Number.isFinite(Number(r.value)) && dayMs(r.date) != null);
     if (rows.length < 2) return null;
@@ -68,19 +86,16 @@ export async function buildWeeklyBrief({ getOverview, dailyHistory, catalog, byS
     if (changePct == null) return null;
     return { price: Number(last.value), changePct, date: last.date, fromDate: anchor.date, rows: rows.filter((r) => dayMs(r.date) >= dayMs(anchor.date)) };
   };
-  const levels = [];
   const weekBySym = {};
-  for (const sym of HEADLINE) {
-    if (!bySym[sym]) continue;
+  const levels = await mapLimit(HEADLINE.filter((sym) => bySym[sym]), async (sym) => {
     const c = await weekChange(sym);
     if (c) weekBySym[sym] = c;
-    levels.push({ sym, name: bySym[sym].name, price: c?.price ?? ov.items?.[sym]?.price ?? null, changePct: c?.changePct ?? null, date: c?.date ?? null, fromDate: c?.fromDate ?? null });
-  }
-  const moves = [];
-  for (const c of catalog) {
+    return { sym, name: bySym[sym].name, price: c?.price ?? ov.items?.[sym]?.price ?? null, changePct: c?.changePct ?? null, date: c?.date ?? null, fromDate: c?.fromDate ?? null };
+  });
+  const moves = (await mapLimit(catalog, async (c) => {
     const r = weekBySym[c.sym] || await weekChange(c.sym);
-    if (r && r.changePct != null) moves.push({ sym: c.sym, name: c.name, kind: c.kind, price: r.price, changePct: r.changePct });
-  }
+    return r && r.changePct != null ? { sym: c.sym, name: c.name, kind: c.kind, price: r.price, changePct: r.changePct } : null;
+  })).filter(Boolean);
   moves.sort((a, b) => b.changePct - a.changePct);
   const gainers = moves.filter((m) => m.changePct > 0).slice(0, 3);
   const losers = moves.filter((m) => m.changePct < 0).slice(-3).reverse();

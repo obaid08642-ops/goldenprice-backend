@@ -349,6 +349,15 @@ const ALL_FAMS = [...new Set(Object.values(LANG_META).map((m) => m.font))];
 // win), then the base family, then every other family as fallback, with the
 // legacy Latin subset last. English keeps the original pair untouched.
 const fontStackCache = new Map();
+// One decoded Buffer per family/weight, shared by every language stack:
+// fontStack used to base64-decode the full fallback set into fresh Buffers
+// per language (~97 stacks x every family retained for the process life).
+const fontBufCache = new Map();
+function fontBuf(fam, w, b64) {
+  const key = `${fam}-${w}`;
+  if (!fontBufCache.has(key)) fontBufCache.set(key, Buffer.from(b64, "base64"));
+  return fontBufCache.get(key);
+}
 function fontStack(lang) {
   if (lang.code === "en") return { fonts: loadFonts(), family: "Noto Sans" };
   if (fontStackCache.has(lang.code)) return fontStackCache.get(lang.code);
@@ -360,7 +369,7 @@ function fontStack(lang) {
   for (const fam of order) for (const w of [400, 700]) {
     const f = loadFam(fam);
     const b64 = f[w] || f[400];
-    if (b64) fonts.push({ name: `RP-${fam}`, data: Buffer.from(b64, "base64"), weight: w, style: "normal" });
+    if (b64) fonts.push({ name: `RP-${fam}`, data: fontBuf(fam, f[w] ? w : 400, b64), weight: w, style: "normal" });
   }
   fonts.push(...loadFonts());
   const stack = { fonts, family: [...order.map((f) => `RP-${f}`), "Noto Sans"].join(", ") };
