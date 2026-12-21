@@ -24,6 +24,23 @@ import { diffKeys } from "./sync.js";
 const json = (obj, status = 200, extra = {}) =>
   new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json; charset=utf-8", "X-Gateway": "edge", ...extra } });
 
+// Bounded origin waits, the discipline every Pages proxy already has
+// (15 s client-facing) and this Worker had on none of its four origin
+// fetches: a hung (not refused) origin held the snapshot singleflight
+// forever — getSnapshot's stale fallback runs only on rejection, so it
+// was unreachable, and every snapshot-route request queued behind the
+// same never-settling promise — and likewise held proxied client
+// requests, the 5-minute key-sync cron and the usage-flush alarm open
+// indefinitely. Client-facing fetches (snapshot, proxy) get the same
+// 15 s budget as the /v1 Pages proxy; the background pair (key sync,
+// usage flush) get 60 s, well inside their 5-minute retry cadence, so
+// a timeout lands in the existing stale/503, next-cron and
+// alarm-reschedule paths instead of hanging. Guarded like the sibling
+// proxies: a runtime without AbortSignal.timeout keeps the old
+// unbounded fetch instead of failing every origin call.
+const originSignal = (ms) =>
+  typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(ms) : undefined;
+
 // ---------- shared snapshot (isolate memory + Cache API, fetch-through) ----------
 // KV is deliberately NOT used for the snapshot: a 60 s refresh would need
 // 1,440 KV writes/day, over the free tier's 1,000. Cache API is free and
@@ -36,6 +53,7 @@ async function fetchSnapshot(env) {
   const sig = await signInternal(env.GATEWAY_SECRET, ts, "GET", "/internal/gateway/snapshot");
   const r = await fetch(`${env.ORIGIN_URL}/internal/gateway/snapshot`, {
     headers: { "X-Gateway-Ts": ts, "X-Gateway-Sig": sig },
+    signal: originSignal(15000),
   });
   if (!r.ok) throw new Error(`snapshot origin ${r.status}`);
   const data = await r.json();
@@ -101,10 +119,20 @@ async function proxy(env, request, url, { cacheTtlSec = 0 } = {}) {
   headers.delete("host");
   headers.set("X-Gateway-Ts", ts);
   headers.set("X-Gateway-Proxy-Sig", sig); // lets origin skip double-counting (see backend/)
-  const r = await fetch(`${env.ORIGIN_URL}${url.pathname}${url.search}`, {
-    method: request.method, headers,
-    body: ["GET", "HEAD"].includes(request.method) ? undefined : request.body,
-  });
+  // A bounded wait needs an error path to land in: this fetch had
+  // neither, so an origin failure (and now a timeout) threw out of the
+  // Worker and API clients got Cloudflare's HTML error page instead of
+  // JSON — the exact failure the /v1 Pages proxy's 502 exists to avoid.
+  let r;
+  try {
+    r = await fetch(`${env.ORIGIN_URL}${url.pathname}${url.search}`, {
+      method: request.method, headers,
+      body: ["GET", "HEAD"].includes(request.method) ? undefined : request.body,
+      signal: originSignal(15000),
+    });
+  } catch {
+    return json({ error: "upstream unavailable" }, 502);
+  }
   const out = new Response(r.body, r);
   out.headers.set("X-Gateway", "edge-proxy");
   if (cacheKey && r.ok) {
@@ -184,6 +212,7 @@ export class KeyLimiter {
       const r = await fetch(`${this.env.ORIGIN_URL}/internal/gateway/usage`, {
         method: "POST", body,
         headers: { "Content-Type": "application/json", "X-Gateway-Ts": ts, "X-Gateway-Sig": sig },
+        signal: originSignal(60000),
       });
       if (!r.ok) throw new Error(String(r.status));
       // Acknowledged (a duplicate:true ack counts: the backend already
@@ -214,6 +243,7 @@ export async function syncKeys(env) {
   const sig = await signInternal(env.GATEWAY_SECRET, ts, "GET", "/internal/gateway/keys");
   const r = await fetch(`${env.ORIGIN_URL}/internal/gateway/keys`, {
     headers: { "X-Gateway-Ts": ts, "X-Gateway-Sig": sig },
+    signal: originSignal(60000),
   });
   if (!r.ok) throw new Error(`keys origin ${r.status}`);
   const { keys } = await r.json();

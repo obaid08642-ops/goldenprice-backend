@@ -18,10 +18,29 @@ export function loadMonthly(args) {
   const run = (async () => {
     const { bulkDaily, cache, saveCache, fetchText = fetchTextCached, catalog = CATALOG } = args;
     const j = JSON.parse(await fetchText(URL_, { signal: AbortSignal.timeout(30000) }, 0)), out = {};
+    // The payload is upstream-shaped, not trusted: one malformed series
+    // or point (null entry, non-array series, invalid day, non-number
+    // value) used to throw out of the whole run — every later series
+    // lost its update and saveCache never ran — or, worse, pass through
+    // (an invalid day reached bulkDaily and cached t: NaN; `true`
+    // coerced to a close of 1). Validate each point and skip only what
+    // is malformed; valid series/points keep the exact old behaviour.
+    const series = j && typeof j === "object" ? j.series : null;
     for (const c of catalog) {
       if (!c.monthly) continue;
-      const pts = j.series?.[c.sym]; if (!pts?.length) continue;
-      const rows = pts.map(([day, v]) => ({ day, close: v * (c.factor || 1) })).filter((x) => x.close >= c.min * 0.4 && x.close <= c.max * 2.5);
+      const pts = series?.[c.sym];
+      if (!Array.isArray(pts) || !pts.length) continue;
+      const rows = [];
+      let malformed = 0;
+      for (const pt of pts) {
+        const [day, v] = Array.isArray(pt) ? pt : [];
+        const t = typeof day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day) ? Date.parse(day + "T00:00:00Z") : NaN;
+        // Round-trip rejects rollover dates Date.parse normalises (2026-02-31).
+        if (!Number.isFinite(t) || new Date(t).toISOString().slice(0, 10) !== day || typeof v !== "number" || !Number.isFinite(v)) { malformed++; continue; }
+        const close = v * (c.factor || 1);
+        if (close >= c.min * 0.4 && close <= c.max * 2.5) rows.push({ day, close });
+      }
+      if (malformed) console.warn(`${c.sym} monthly: skipped ${malformed} malformed point(s)`);
       if (!rows.length) continue;
       const last = rows[rows.length - 1];
       if (last.close < c.min || last.close > c.max) { console.warn(`${c.sym} monthly value rejected: ${last.close}`); continue; }
