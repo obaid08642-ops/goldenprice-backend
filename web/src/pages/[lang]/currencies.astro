@@ -86,8 +86,12 @@ const description = t(lang, "curr_desc", { cur: "USD" });
 // cached data must not claim a fresher stamp than the data carries.
 const isoOf = (v: unknown) => { const d = v ? new Date(v as any) : null; return d && Number.isFinite(d.getTime()) ? d.toISOString() : null; }; // 0147: unvalidated backend stamp — toISOString() throws RangeError on invalid/out-of-range, killing the build (sitemap guard of 0143, same class)
 const dataDate = isoOf(data.updated);
+// inLanguage (audit 2026-12-21): the Dataset node below already declared
+// inLanguage: lang but the WebPage identity node did not — one of four
+// all-language families missing it while every sibling family declares
+// it. Same raw language code as the alternates/hreflang and <html lang>.
 const jsonld = [
-  { "@context": "https://schema.org", "@type": "WebPage", name: title, description, url: `${site}/${lang}/currencies/`, ...(dataDate ? { dateModified: dataDate } : {}) },
+  { "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: lang, url: `${site}/${lang}/currencies/`, ...(dataDate ? { dateModified: dataDate } : {}) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/${lang}/` }, { "@type": "ListItem", position: 2, name: t(lang, "nav_rates"), item: `${site}/${lang}/currencies/` }] },
   { "@context": "https://schema.org", "@type": "ItemList", name: t(lang, "rates_title", { cur: "USD" }), numberOfItems: codes.length, itemListElement: codes.map((code, i) => ({ "@type": "ListItem", position: i + 1, name: `${currencyName(lang, code)} (${code})` })) },
   { "@context": "https://schema.org", "@type": "Dataset", name: t(lang, "rates_title", { cur: "USD" }), description, license: `${site}/${lang}/terms/`, inLanguage: lang, url: `${site}/${lang}/currencies/`, creator: { "@type": "Organization", name: SITE_NAME }, measurementTechnique: t(lang, "dataset_technique"), ...(dataDate ? { dateModified: dataDate } : {}), variableMeasured: rows.slice(0, 12).map((r) => ({ "@type": "PropertyValue", name: `${r.code}/USD`, value: r.rate, unitText: r.code })), distribution: { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${api}/api/rates` } },

@@ -118,8 +118,13 @@ const description = t(lang, "crypto_desc", { cur: local });
 const isoOf = (v: unknown) => { const d = v ? new Date(v as any) : null; return d && Number.isFinite(d.getTime()) ? d.toISOString() : null; }; // 0147: unvalidated backend stamp — toISOString() throws RangeError on invalid/out-of-range, killing the build (sitemap guard of 0143, same class)
 const dataDate = isoOf(data.updated);
 const stamp = dataDate ? dataDate.slice(0, 19).replace("T", " ") + " UTC" : "";
+// inLanguage (audit 2026-12-21): this all-language family was one of four
+// whose WebPage identity node declared no language at all, while every
+// sibling family (compare/widget/partners/my-gold/legal/...) declares
+// inLanguage: lang — the same raw language code the alternates/hreflang
+// and <html lang> carry, so the structured data now agrees with them.
 const jsonld = [
-  { "@context": "https://schema.org", "@type": "WebPage", name: title, description, url: absLangUrl(lang, `/${lang}/crypto/`), ...(dataDate ? { dateModified: dataDate } : {}) },
+  { "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: lang, url: absLangUrl(lang, `/${lang}/crypto/`), ...(dataDate ? { dateModified: dataDate } : {}) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: absLangUrl(lang, `/${lang}/`) }, { "@type": "ListItem", position: 2, name: t(lang, "cat_crypto"), item: absLangUrl(lang, `/${lang}/crypto/`) }] },
   // ItemList only — deliberately no Dataset/DataDownload: the board is a
   // display page and must not advertise a redistribution right.
