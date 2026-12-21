@@ -53,7 +53,18 @@ const cc = country.code.toLowerCase();
 // top-level Dataset nodes elsewhere — name/url alone flagged all three.
 const dsCreator = { "@type": "Organization", name: SITE_NAME };
 const dsLicense = `${site}/${lang}/terms/`;
+// WebPage + BreadcrumbList (audit 2026-12-21): this all-language family
+// (and its static en shadow, fixed identically) carried WebAPI/
+// DataCatalog/FAQPage/Service nodes but no page-identity WebPage and no
+// breadcrumb, unlike its compare/widget/partners siblings — structured
+// data that never names the page it sits on. Name = title (the <title>
+// is `${title} | ${SITE_NAME}`), description = dv_desc, URLs on the
+// language's canonical host via `site` above. No rating is invented, no
+// upstream provider is named, and no dateModified is emitted: the page
+// prints no checked date to mirror. Pinned in scripts/check-schema.mjs.
 const jsonld = [
+  { "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: lang, url: `${site}/${lang}/developers/` },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/${lang}/` }, { "@type": "ListItem", position: 2, name: title, item: `${site}/${lang}/developers/` }] },
   { "@context": "https://schema.org", "@type": "WebAPI", name: `${SITE_NAME} price API`, description, documentation: `${site}/${lang}/developers/`, provider: { "@type": "Organization", name: SITE_NAME }, termsOfService: `${site}/${lang}/terms/` },
   { "@context": "https://schema.org", "@type": "DataCatalog", name: `${SITE_NAME} data catalog`, description, url: `${site}/${lang}/developers/`, inLanguage: lang, creator: { "@type": "Organization", name: SITE_NAME }, dataset: [
     { "@type": "Dataset", name: assetName(lang, goldAsset), description: `${assetName(lang, goldAsset)} — ${description}`, url: `${site}/${lang}/${cc}/gold/`, inLanguage: lang, creator: dsCreator, license: dsLicense },
