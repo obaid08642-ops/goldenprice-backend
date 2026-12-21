@@ -12,7 +12,21 @@ import { SnapshotCache, serveSnapshot } from "./snapshot-cache.js";
 
 const sha = (algo, secret, data) => crypto.createHmac(algo, secret).update(data).digest("hex");
 const safeEq = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
-const sortKeys = (o) => (Array.isArray(o) ? o.map(sortKeys) : o && typeof o === "object" ? Object.fromEntries(Object.keys(o).sort().map((k) => [k, sortKeys(o[k])])) : o);
+// Depth-capped: this runs on the unauthenticated NOWPayments IPN body
+// BEFORE its signature is checked, and the handler is async under
+// Express 4, so a stack-overflow rejection is unhandled and exits the
+// process. A ~30 KB body nested 5k deep (far under the 256 KB JSON
+// limit, and JSON.parse accepts it) crashed the backend in one POST.
+// Real IPNs are flat; 32 levels is generous headroom, and anything
+// deeper is simply not a signable IPN (caller maps it to 401).
+const MAX_SORT_DEPTH = 32;
+const sortKeys = (o, depth = 0) => {
+  if (depth > MAX_SORT_DEPTH) throw new Error("body nested too deep");
+  return Array.isArray(o) ? o.map((v) => sortKeys(v, depth + 1)) : o && typeof o === "object" ? Object.fromEntries(Object.keys(o).sort().map((k) => [k, sortKeys(o[k], depth + 1)])) : o;
+};
+// Expected IPN signature, or null when the body cannot be canonicalised
+// (over-deep) — null never matches, so the gate answers 401 either way.
+const ipnSignature = (secret, body) => { try { return sha("sha512", secret, JSON.stringify(sortKeys(body || {}))); } catch { return null; } };
 const newKey = () => "gp_" + crypto.randomBytes(18).toString("hex");
 // Payment-provider calls (PayPal token/order/verify, NOWPayments invoice)
 // had no timeout: a hung-not-refused provider held the checkout/webhook
@@ -149,7 +163,8 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
   // NOWPayments IPN: HMAC-SHA512 of the key-sorted JSON in x-nowpayments-sig
   app.post("/api/billing/nowpayments", async (req, res) => {
     const secret = env.NOWPAYMENTS_IPN_SECRET;
-    if (!secret || !safeEq(sha("sha512", secret, JSON.stringify(sortKeys(req.body || {}))), req.headers["x-nowpayments-sig"] || "")) return res.status(401).end();
+    const expectedSig = secret ? ipnSignature(secret, req.body) : null;
+    if (!expectedSig || !safeEq(expectedSig, req.headers["x-nowpayments-sig"] || "")) return res.status(401).end();
     if (!need(res)) return;
     try {
       const [id, plan] = String(req.body.order_id || "").split(":"), ref = String(req.body.payment_id || "");

@@ -1,4 +1,5 @@
 // Build-time data for the first paint (SEO). The browser refreshes everything live after load.
+import { CATALOG } from "../../../catalog.js"; // 106: catalog symbols are the only legitimate items keys (sanitizeItemKeys below); plain JS, so the sanitizers stay headless-importable, and the live bundle already carries the catalog via data/assets
 export const API = (import.meta.env?.PUBLIC_API_URL as string) || "https://api.radarprice.org"; // ?. so the sanitizers below stay headless-importable in node tests (Astro always defines env)
 export interface Perf { d7: number | null; d30: number | null; d90: number | null; ytd: number | null; y1: number | null; y5: number | null }
 export interface OverviewItem { price: number | null; changePct: number | null; spark: number[]; stale?: boolean; t?: number | null; src?: string | null; perf?: Perf | null; hi52?: number | null; lo52?: number | null; ath?: number | null; athDay?: string | null; atl?: number | null; atlDay?: string | null; since?: string | null; status?: string; delayStatus?: string; exchangeStatus?: string; updateIntervalSec?: number | null; provider?: string | null; validated?: number | null }
@@ -53,6 +54,35 @@ export function sanitizeRates(raw: unknown): Record<string, number> {
     ),
   ) as Record<string, number>;
 }
+// 106: the item KEY COUNT was the remaining unbounded dimension.
+// Values were sanitized field by field (0400/0505/0515/0525/0720,
+// spark length 0930), but every sanitizer iterated however many keys
+// a malformed/compromised overview payload shipped — and the live
+// poll's delta merge ({...data.items, ...delta}) only ever adds keys,
+// so junk accumulated for the whole session and every 15-20 s poll
+// re-ran all five sanitizers plus the changed-check over the growing
+// table (measured pre-fix: 100,159 keys survived sanitizing, ~2 s of
+// sanitizer time; 20 junky delta polls grew 157 -> 100,157 keys).
+// The backend contract is exactly the catalog symbols (the overview
+// is built from CATALOG) and every consumer looks items up by a
+// catalog symbol only, so a non-catalog key can never be displayed:
+// it is pure growth/contamination ("__proto__"/"constructor"/script-
+// shaped keys included). Drop every non-catalog key; the bound is
+// the catalog size itself and grows only when the catalog does. A
+// deploy-skewed backend shipping a newer symbol loses nothing
+// visible (this build has no page/row for it), and a missing symbol
+// stays the existing no-price case. Each item sanitizer below
+// applies this first, so both callers (getData at build, the live
+// poll) are bounded with no new call sites; the first sanitizer pays
+// the one O(junk) scan, the rest iterate at most the catalog.
+const ITEM_SYMS = new Set((CATALOG as { sym: string }[]).map((c) => c.sym));
+export const ITEM_KEYS_MAX = ITEM_SYMS.size;
+export function sanitizeItemKeys<T extends Record<string, unknown>>(items: T): T {
+  if (!items || typeof items !== "object") return items;
+  const rec = items as Record<string, unknown>;
+  for (const k of Object.keys(rec)) if (!ITEM_SYMS.has(k)) delete rec[k];
+  return items;
+}
 // 0400: the overview item DATE strings were the next unvalidated
 // backend fields. athDay/atlDay/since flow raw into renderStats'
 // HTML string (set:html at build, innerHTML on every live poll) and
@@ -81,6 +111,7 @@ function validDay(v: string): boolean {
 }
 export function sanitizeItemDates<T extends Record<string, unknown>>(items: T): T {
   if (!items || typeof items !== "object") return items;
+  sanitizeItemKeys(items); // 106: bound the key count to the catalog before iterating values
   for (const it of Object.values(items)) {
     if (!it || typeof it !== "object") continue;
     const rec = it as Record<string, unknown>;
@@ -118,6 +149,7 @@ export function plausibleStamp(v: unknown): number | undefined {
 }
 export function sanitizeItemStamps<T extends Record<string, unknown>>(items: T): T {
   if (!items || typeof items !== "object") return items;
+  sanitizeItemKeys(items); // 106: bound the key count to the catalog before iterating values
   for (const it of Object.values(items)) {
     if (!it || typeof it !== "object") continue;
     const rec = it as Record<string, unknown>;
@@ -141,6 +173,7 @@ export function sanitizeItemStamps<T extends Record<string, unknown>>(items: T):
 // rule in 0525, not this positive one.)
 export function sanitizeItemPrices<T extends Record<string, unknown>>(items: T): T {
   if (!items || typeof items !== "object") return items;
+  sanitizeItemKeys(items); // 106: bound the key count to the catalog before iterating values
   for (const it of Object.values(items)) {
     if (!it || typeof it !== "object") continue;
     const rec = it as Record<string, unknown>;
@@ -165,6 +198,7 @@ export function sanitizeItemPrices<T extends Record<string, unknown>>(items: T):
 // null; every consumer already treats null as "no stats to show".
 export function sanitizeItemStats<T extends Record<string, unknown>>(items: T): T {
   if (!items || typeof items !== "object") return items;
+  sanitizeItemKeys(items); // 106: bound the key count to the catalog before iterating values
   for (const it of Object.values(items)) {
     if (!it || typeof it !== "object") continue;
     const rec = it as Record<string, unknown>;
@@ -219,6 +253,7 @@ export function sanitizeItemStats<T extends Record<string, unknown>>(items: T): 
 const SPARK_MAX = 64;
 export function sanitizeItemChangeSpark<T extends Record<string, unknown>>(items: T): T {
   if (!items || typeof items !== "object") return items;
+  sanitizeItemKeys(items); // 106: bound the key count to the catalog before iterating values
   for (const it of Object.values(items)) {
     if (!it || typeof it !== "object") continue;
     const rec = it as Record<string, unknown>;
@@ -251,7 +286,7 @@ export function getData(): Promise<Data> {
     if (typeof gold !== "number" || !Number.isFinite(gold) || gold <= 0 || rateCount < 20 || !(rates.USD > 0)) {
       throw new Error(`[web] backend tables implausible at build (GOLD=${gold}, rates=${rateCount}) — refusing to publish a priceless build`);
     }
-    sanitizeItemPrices(o.items); // 0505: finite-positive prices only, else null (no-price)
+    sanitizeItemPrices(o.items); // 106: keys bounded to the catalog (every item sanitizer); 0505: finite-positive prices only, else null (no-price)
     sanitizeItemStats(o.items); // 0515: finite-positive extremes, finite perf, else null (no-stats)
     sanitizeItemChangeSpark(o.items); // 0525: finite changePct else null; spark finite-positive points else []
     sanitizeItemStamps(o.items); // 0720: plausible epoch-ms t/validated only, else null (no stamp)
