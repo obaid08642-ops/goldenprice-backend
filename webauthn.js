@@ -25,34 +25,43 @@ export const sha256 = (data) => crypto.createHash("sha256").update(data).digest(
 // text strings, arrays, maps and the simple values. Definite lengths only
 // (authenticators do not emit indefinite-length items here). Throws on
 // anything else instead of guessing.
-export function decodeCBOR(buf, offset = 0) {
+export function decodeCBOR(buf, offset = 0, depth = 0) {
+  // This parses attacker-controlled bytes before any signature check, so
+  // every declared length is bounds-checked against the buffer actually
+  // present (a truncated byte/text string must not silently clamp to
+  // whatever bytes remain, and a missing length byte must not yield
+  // undefined/NaN), and nesting is capped far above the ~3 levels real
+  // attestation/COSE structures use so a flood of 0x81 bytes is a clean
+  // rejection instead of a stack-overflow RangeError.
+  if (depth > 32) throw new Error("cbor: nesting too deep");
   const first = buf[offset];
   if (first === undefined) throw new Error("cbor: unexpected end");
   const major = first >> 5, ai = first & 0x1f;
   let pos = offset + 1;
+  const need = (n) => { if (pos + n > buf.length) throw new Error("cbor: truncated"); };
   const readLen = () => {
     if (ai < 24) return ai;
-    if (ai === 24) { const v = buf[pos]; pos += 1; return v; }
-    if (ai === 25) { const v = buf.readUInt16BE(pos); pos += 2; return v; }
-    if (ai === 26) { const v = buf.readUInt32BE(pos); pos += 4; return v; }
-    if (ai === 27) { const v = Number(buf.readBigUInt64BE(pos)); pos += 8; return v; }
+    if (ai === 24) { need(1); const v = buf[pos]; pos += 1; return v; }
+    if (ai === 25) { need(2); const v = buf.readUInt16BE(pos); pos += 2; return v; }
+    if (ai === 26) { need(4); const v = buf.readUInt32BE(pos); pos += 4; return v; }
+    if (ai === 27) { need(8); const v = Number(buf.readBigUInt64BE(pos)); pos += 8; return v; }
     throw new Error("cbor: indefinite length not supported");
   };
   switch (major) {
     case 0: return { value: readLen(), next: pos };
     case 1: return { value: -1 - readLen(), next: pos };
-    case 2: { const n = readLen(); const v = buf.subarray(pos, pos + n); return { value: v, next: pos + n }; }
-    case 3: { const n = readLen(); const v = buf.subarray(pos, pos + n).toString("utf8"); return { value: v, next: pos + n }; }
-    case 4: { const n = readLen(); const arr = []; for (let i = 0; i < n; i++) { const r = decodeCBOR(buf, pos); arr.push(r.value); pos = r.next; } return { value: arr, next: pos }; }
-    case 5: { const n = readLen(); const map = new Map(); for (let i = 0; i < n; i++) { const k = decodeCBOR(buf, pos); pos = k.next; const v = decodeCBOR(buf, pos); pos = v.next; map.set(k.value, v.value); } return { value: map, next: pos }; }
+    case 2: { const n = readLen(); need(n); const v = buf.subarray(pos, pos + n); return { value: v, next: pos + n }; }
+    case 3: { const n = readLen(); need(n); const v = buf.subarray(pos, pos + n).toString("utf8"); return { value: v, next: pos + n }; }
+    case 4: { const n = readLen(); need(n); const arr = []; for (let i = 0; i < n; i++) { const r = decodeCBOR(buf, pos, depth + 1); arr.push(r.value); pos = r.next; } return { value: arr, next: pos }; }
+    case 5: { const n = readLen(); need(2 * n); const map = new Map(); for (let i = 0; i < n; i++) { const k = decodeCBOR(buf, pos, depth + 1); pos = k.next; const v = decodeCBOR(buf, pos, depth + 1); pos = v.next; map.set(k.value, v.value); } return { value: map, next: pos }; }
     case 7: {
       if (ai === 20) return { value: false, next: pos };
       if (ai === 21) return { value: true, next: pos };
       if (ai === 22) return { value: null, next: pos };
       if (ai === 23) return { value: undefined, next: pos };
-      if (ai === 25) { pos += 2; return { value: null, next: pos }; } // float16: not used by our structures
-      if (ai === 26) { const v = buf.readFloatBE(pos); return { value: v, next: pos + 4 }; }
-      if (ai === 27) { const v = buf.readDoubleBE(pos); return { value: v, next: pos + 8 }; }
+      if (ai === 25) { need(2); pos += 2; return { value: null, next: pos }; } // float16: not used by our structures
+      if (ai === 26) { need(4); const v = buf.readFloatBE(pos); return { value: v, next: pos + 4 }; }
+      if (ai === 27) { need(8); const v = buf.readDoubleBE(pos); return { value: v, next: pos + 8 }; }
       throw new Error("cbor: unsupported simple value");
     }
     default: throw new Error("cbor: bad major type");
@@ -73,7 +82,12 @@ export function parseAuthData(buf) {
     coseKey: null,
   };
   if (out.flags.at) {
+    if (buf.length < 55) throw new Error("authData truncated: attested credential data header missing");
     const credLen = buf.readUInt16BE(53);
+    // Credential ids are 1..1023 bytes (WebAuthn authenticator data); a
+    // 0-length id would otherwise be stored as an unusable "" credential.
+    if (credLen < 1 || credLen > 1023) throw new Error("authData: bad credential id length");
+    if (55 + credLen > buf.length) throw new Error("authData truncated: credential id runs past end");
     out.credId = buf.subarray(55, 55 + credLen);
     const r = decodeCBOR(buf, 55 + credLen);
     out.coseKey = r.value;

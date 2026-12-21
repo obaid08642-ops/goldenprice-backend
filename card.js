@@ -62,6 +62,42 @@ import { BoundedLruCache } from "./snapshot-cache.js";
 // Byte caps are the real bound; hot cards stay, cold ones re-render.
 const renderBytes = (e) => (typeof e?.buf === "string" ? Buffer.byteLength(e.buf) : e?.buf?.length ?? 0);
 
+// In-flight render coalescing: the render cache only helps AFTER a
+// render lands, so a burst of identical requests arriving together (a
+// share going viral, a crawler fleet) each ran the full satori+resvg
+// render, overview/history fetch and limiter charge for a byte-identical
+// PNG — measured 20 concurrent same-key requests = 20 renders. The
+// first request for a key claims it; identical requests wait for that
+// render and serve it from the render cache exactly like a cache hit
+// (no limiter charge). If the leader produced nothing cacheable
+// (404/500), one waiter claims the retry and the rest keep waiting, so
+// failure semantics are unchanged. The in-flight map is capped: past
+// CARD_INFLIGHT_MAX distinct keys a render proceeds uncoalesced (the
+// old behaviour) rather than letting hung upstreams accumulate entries
+// for the life of the process.
+export const CARD_INFLIGHT_MAX = 64;
+async function claimRender(inflight, renders, key, blocked) {
+  for (;;) {
+    const pending = inflight.get(key);
+    if (!pending) {
+      // No await between the pending check, the limiter and the claim,
+      // so two same-key requests can never both become the leader.
+      if (blocked()) return { blocked: true };
+      let settle;
+      const run = new Promise((resolve) => { settle = resolve; });
+      if (inflight.size < CARD_INFLIGHT_MAX) inflight.set(key, run);
+      return { end: () => { if (inflight.get(key) === run) inflight.delete(key); settle(); } };
+    }
+    await pending;
+    const hit = renders.get(key);
+    if (hit && Date.now() - hit.t < 300 * 1000) return { hit };
+  }
+}
+const sendRenderHit = (res, hit) => {
+  res.set(hit.html ? { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300", "Vary": "Accept" } : { "Content-Type": "image/png", "Cache-Control": "public, max-age=300", "Vary": "Accept" });
+  return res.send(hit.buf);
+};
+
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const BY_SLUG = Object.fromEntries(CATALOG.map((c) => [c.slug, c]));
 const BY_SYM = Object.fromEntries(CATALOG.map((c) => [c.sym, c]));
@@ -522,6 +558,7 @@ export async function renderCardPng({ assetName, countryName, unitKey, value, cu
 
 export function mountCard({ app, limited, clientIp, getOverview, getRates, dailyHistory, getCacheHistory }) {
   const renders = new BoundedLruCache({ maxEntries: 512, maxBytes: 32 * 1024 * 1024, sizeOf: renderBytes }); // "CC/slug/lang/unit[#html]" -> { t, buf, html? } — 5-minute render cache, byte-bounded
+  const inflight = new Map(); // key -> settle promise of the one in-flight render (claimRender)
   app.get("/api/card/:cc/:file", async (req, res) => {
     const cc = String(req.params.cc || "").toUpperCase();
     const file = String(req.params.file || "");
@@ -556,10 +593,7 @@ export function mountCard({ app, limited, clientIp, getOverview, getRates, daily
     // different documents, so they must not share an entry.
     const key = `${cc}/${slug}/${lang.code}/${unitParam ?? "def"}${karat != null ? `k${karat}` : ""}${html ? "#html" : ""}`;
     const hit = renders.get(key);
-    if (hit && Date.now() - hit.t < 300 * 1000) {
-      res.set(hit.html ? { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300", "Vary": "Accept" } : { "Content-Type": "image/png", "Cache-Control": "public, max-age=300", "Vary": "Accept" });
-      return res.send(hit.buf);
-    }
+    if (hit && Date.now() - hit.t < 300 * 1000) return sendRenderHit(res, hit);
     // Rate limiting AFTER the render cache (owner report 2026-12-08: the
     // limiter ran first, so cached cards still burned budget — and every
     // proxied request shared the Cloudflare egress IPs' single bucket, so
@@ -570,7 +604,9 @@ export function mountCard({ app, limited, clientIp, getOverview, getRates, daily
     // for social-preview traffic. A limited HTML client falls through and
     // still gets the landing document below — it costs no PNG render;
     // only image/JSON clients see the 429.
-    if (limited(clientIp(req), "card", 2000, 3600 * 1000) && !html) return res.status(429).json({ error: "too many requests" });
+    const claim = await claimRender(inflight, renders, key, () => limited(clientIp(req), "card", 2000, 3600 * 1000) && !html);
+    if (claim.hit) return sendRenderHit(res, claim.hit);
+    if (claim.blocked) return res.status(429).json({ error: "too many requests" });
     try {
       const overview = await getOverview();
       const item = overview?.items?.[asset.sym];
@@ -717,6 +753,8 @@ export function mountCard({ app, limited, clientIp, getOverview, getRates, daily
     } catch (e) {
       console.error("card render failed", key, e.message || e);
       res.status(500).json({ error: "card failed" });
+    } finally {
+      claim.end();
     }
   });
 }
@@ -809,19 +847,19 @@ export async function renderBriefCardPng({ gold, silver, eg, sa, movers, dateTex
 // over /api/card/:cc/:file (which would read "brief" as a country code).
 export function mountBriefCard({ app, limited, clientIp, getOverview, getRates }) {
   const renders = new BoundedLruCache({ maxEntries: 256, maxBytes: 16 * 1024 * 1024, sizeOf: renderBytes }); // lang[#html] -> { t, buf, html? } — 5-minute render cache, byte-bounded
+  const inflight = new Map(); // key -> settle promise of the one in-flight render (claimRender)
   app.get("/api/card/brief/today.png", async (req, res) => {
     const lang = resolveLang(req.query.lang);
     const html = prefersHtml(req);
     const key = `${lang.code}${html ? "#html" : ""}`;
     const hit = renders.get(key);
-    if (hit && Date.now() - hit.t < 300 * 1000) {
-      res.set(hit.html ? { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300", "Vary": "Accept" } : { "Content-Type": "image/png", "Cache-Control": "public, max-age=300", "Vary": "Accept" });
-      return res.send(hit.buf);
-    }
+    if (hit && Date.now() - hit.t < 300 * 1000) return sendRenderHit(res, hit);
     // Same limiter discipline as the asset card (see mountCard): after
     // the render cache, real-client-IP key, 2,000/hr, and a limited HTML
     // client still receives the landing instead of bare JSON.
-    if (limited(clientIp(req), "card", 2000, 3600 * 1000) && !html) return res.status(429).json({ error: "too many requests" });
+    const claim = await claimRender(inflight, renders, key, () => limited(clientIp(req), "card", 2000, 3600 * 1000) && !html);
+    if (claim.hit) return sendRenderHit(res, claim.hit);
+    if (claim.blocked) return res.status(429).json({ error: "too many requests" });
     try {
       const overview = await getOverview();
       const items = overview?.items || {};
@@ -872,6 +910,8 @@ export function mountBriefCard({ app, limited, clientIp, getOverview, getRates }
     } catch (e) {
       console.error("brief card render failed", e.message || e);
       res.status(500).json({ error: "card failed" });
+    } finally {
+      claim.end();
     }
   });
 }
