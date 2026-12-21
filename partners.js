@@ -162,9 +162,12 @@ export function publicPartnerConfig(cfg) {
   const placements = {};
   for (const pt of PAGE_TYPES) {
     const pl = cfg.placements?.[pt] || {};
+    // hasOwn, not truthiness: a poisoned stored config naming
+    // "constructor"/"__proto__" would otherwise resolve through
+    // Object.prototype and be served as a placement with no partner.
     placements[pt] = {
-      primary: partners[pl.primary] ? pl.primary : "",
-      secondary: partners[pl.secondary] && pl.secondary !== pl.primary ? pl.secondary : "",
+      primary: Object.hasOwn(partners, pl.primary) ? pl.primary : "",
+      secondary: Object.hasOwn(partners, pl.secondary) && pl.secondary !== pl.primary ? pl.secondary : "",
     };
   }
   return { enabled: Object.keys(partners).length > 0, placements, partners, disclosure: cfg.disclosure };

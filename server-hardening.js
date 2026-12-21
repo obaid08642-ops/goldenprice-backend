@@ -68,12 +68,15 @@ export class AdminFailTracker {
     if (rec && now >= rec.until) { this.fails.delete(ip); rec = null; }
     if (!rec) {
       if (this.fails.size >= this.maxKeys) {
-        // Prefer evicting an expired record; otherwise the oldest one.
-        let evicted = false;
-        for (const [k, v] of this.fails) {
-          if (now >= v.until) { this.fails.delete(k); evicted = true; break; }
-        }
-        if (!evicted) this.fails.delete(this.fails.keys().next().value);
+        // Evict the oldest record. Insertion order is expiry order
+        // (until = creation + windowMs, and a refreshed record
+        // re-inserts at the end), so the oldest is also the earliest
+        // to expire: an expired record, if any, is evicted first,
+        // exactly as the old prefer-expired scan chose. Scanning the
+        // whole map for one made every sprayed new IP at the cap pay
+        // O(maxKeys) CPU (~0.5ms/req at 10k keys) — the bound itself
+        // became the DoS. Bounded memory wins, in O(1).
+        this.fails.delete(this.fails.keys().next().value);
       }
       rec = { n: 0, until: now + this.windowMs };
       this.fails.set(ip, rec);

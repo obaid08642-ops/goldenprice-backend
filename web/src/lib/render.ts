@@ -129,7 +129,13 @@ export function isDelayedItem(it: Data["items"][string] | undefined, data?: Data
 
 export function spark(vals: number[], up: boolean, w = 92, h = 28) {
   if (vals.length < 2) return "";
-  const mn = Math.min(...vals), mx = Math.max(...vals), p = 2;
+  // 0930: loop, never spread vals into Math.min/max — spreading an unbounded
+  // series throws RangeError (call stack) around 200k points. The
+  // sanitizer caps spark at 64 points; this keeps the sink safe for
+  // any caller that bypasses it.
+  let mn = Infinity, mx = -Infinity;
+  for (const v of vals) { if (v < mn) mn = v; if (v > mx) mx = v; }
+  const p = 2;
   const d = vals.map((v, i) => `${i ? "L" : "M"}${(p + ((w - 2 * p) * i) / (vals.length - 1)).toFixed(1)} ${(h - p - ((h - 2 * p) * (v - mn)) / (mx - mn || 1)).toFixed(1)}`).join("");
   return `<svg class="sp ${up ? "up" : "dn"}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }

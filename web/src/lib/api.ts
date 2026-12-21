@@ -1,5 +1,5 @@
 // Build-time data for the first paint (SEO). The browser refreshes everything live after load.
-export const API = (import.meta.env.PUBLIC_API_URL as string) || "https://api.radarprice.org";
+export const API = (import.meta.env?.PUBLIC_API_URL as string) || "https://api.radarprice.org"; // ?. so the sanitizers below stay headless-importable in node tests (Astro always defines env)
 export interface Perf { d7: number | null; d30: number | null; d90: number | null; ytd: number | null; y1: number | null; y5: number | null }
 export interface OverviewItem { price: number | null; changePct: number | null; spark: number[]; stale?: boolean; t?: number | null; src?: string | null; perf?: Perf | null; hi52?: number | null; lo52?: number | null; ath?: number | null; athDay?: string | null; atl?: number | null; atlDay?: string | null; since?: string | null; status?: string; delayStatus?: string; exchangeStatus?: string; updateIntervalSec?: number | null; provider?: string | null; validated?: number | null }
 export interface Data { items: Record<string, OverviewItem>; rates: Record<string, number>; live: boolean; updated?: number }
@@ -205,6 +205,18 @@ export function sanitizeItemStats<T extends Record<string, unknown>>(items: T): 
 // finite positive points survive, in order; anything else (or a
 // non-array spark) becomes [], the existing "no sparkline" value
 // (FALLBACK ships [], spark() renders "" below two points).
+// 0930: the series LENGTH was the remaining unbounded field. The
+// backend contract is closes.slice(-8) (server.js), but 0525 only
+// filtered values: a malformed/compromised payload shipping 200,000
+// finite positive points per item kept them all, and render.ts
+// spark() spread them into Math.min(...vals) — RangeError (maximum
+// call stack) at that size, failing the build / crashing the live
+// paint; below the crash size every point still became ~12 chars of
+// SVG path in every markets table on every built page. Keep only the
+// last 64 valid points (the sparkline is 92px wide; more points are
+// not distinguishable), collecting from the end so junk in the tail
+// does not eat the budget and the scan stops once the cap is filled.
+const SPARK_MAX = 64;
 export function sanitizeItemChangeSpark<T extends Record<string, unknown>>(items: T): T {
   if (!items || typeof items !== "object") return items;
   for (const it of Object.values(items)) {
@@ -213,9 +225,13 @@ export function sanitizeItemChangeSpark<T extends Record<string, unknown>>(items
     const c = rec.changePct;
     if (c != null && (typeof c !== "number" || !Number.isFinite(c))) rec.changePct = null;
     const s = rec.spark;
-    rec.spark = Array.isArray(s)
-      ? s.filter((v) => typeof v === "number" && Number.isFinite(v) && v > 0)
-      : [];
+    if (!Array.isArray(s)) { rec.spark = []; continue; }
+    const kept: number[] = [];
+    for (let i = s.length - 1; i >= 0 && kept.length < SPARK_MAX; i--) {
+      const v = s[i];
+      if (typeof v === "number" && Number.isFinite(v) && v > 0) kept.push(v);
+    }
+    rec.spark = kept.reverse();
   }
   return items;
 }

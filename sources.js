@@ -73,12 +73,56 @@ async function boundedJson(url, cap, fetchFn) {
 }
 // Monthly IMF series from FRED (free CSV) for 5-year history of metals without a futures feed.
 export const FRED = { NICKEL: "PNICKUSDM", ZINC: "PZINCUSDM", LEAD: "PLEADUSDM", TIN: "PTINUSDM", URANIUM: "PURANUSDM", IRON: "PIORECRUSDM" };
+// Poisoned-row guard shared by all three monthly-history legs below (FRED
+// CSV, FRED API, Pink Sheet fallback). monthly.js validates its own Pink
+// Sheet points, but these legs passed upstream rows straight to bulkDaily:
+// a null point / non-array series / null payload threw TypeError out of
+// the fallback, and rollover days (2026-02-31), garbage days, future days,
+// Infinity closes (JSON 1e999, CSV "Infinity"), `true` -> 1, [x] -> x and
+// hex "0x10" -> 16 all passed the old `close > 0` filter — bulkDaily's
+// d::date cast then throws the whole insert, or Infinity is stored as a
+// close. Worse, 12 poison-only FRED rows satisfied the >=12 "usable"
+// threshold, so the API/curl fallbacks never ran. One validator now:
+// real ISO day (round-trip rejects rollover), not future-dated, finite
+// positive decimal close (number or numeric string, the shapes these
+// sources actually send; booleans/arrays/hex/Infinity rejected).
+// Duplicate days resolve last-wins (an upstream correction; bulkDaily's
+// ON CONFLICT DO NOTHING would otherwise keep whichever row the batch
+// happened to insert first), output is ascending, and the row count is
+// capped — a monthly series is hundreds of points (Pink Sheet: 203), so
+// 2400 is 200 years, far above legitimate, while a body at the byte cap
+// can otherwise carry ~100k rows into one bulk insert.
+export const MAX_MONTHLY_ROWS = 2400;
+const DECIMAL_CLOSE = /^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/;
+function cleanMonthlyRows(pairs, label) {
+  const today = new Date().toISOString().slice(0, 10);
+  const byDay = new Map();
+  let dropped = 0;
+  for (const pair of pairs) {
+    const [day, value] = Array.isArray(pair) ? pair : [];
+    if (typeof value === "string" && value.trim() === ".") continue; // FRED missing-month marker, not poison: skip silently
+    const t = typeof day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day) ? Date.parse(day + "T00:00:00Z") : NaN;
+    const close = typeof value === "number" ? value
+      : typeof value === "string" && DECIMAL_CLOSE.test(value.trim()) ? Number(value.trim())
+      : NaN;
+    if (!Number.isFinite(t) || new Date(t).toISOString().slice(0, 10) !== day || day > today
+      || !Number.isFinite(close) || close <= 0) { dropped++; continue; }
+    if (byDay.has(day)) dropped++; // superseded duplicate, counted for the warning
+    byDay.set(day, { day, close });
+  }
+  const rows = [...byDay.values()].sort((a, b) => (a.day < b.day ? -1 : 1));
+  const out = rows.length > MAX_MONTHLY_ROWS ? rows.slice(-MAX_MONTHLY_ROWS) : rows;
+  dropped += rows.length - out.length;
+  if (dropped) console.warn(`${label}: dropped ${dropped} malformed/duplicate/excess monthly row(s), kept ${out.length}`);
+  return out;
+}
 // A real monthly series has hundreds of points; anything shorter means the body
 // was an error page or an empty response, not data — treat it as a failure so
-// the caller can fall back instead of silently storing nothing.
+// the caller can fall back instead of silently storing nothing. The count is
+// of VALID rows: poison no longer satisfies the threshold.
 function parseFredCsv(csv, id) {
-  const rows = String(csv).trim().split("\n").slice(1).map((l) => l.split(","));
-  const out = rows.filter((x) => x[1] && x[1] !== ".").map(([d, v]) => ({ day: d, close: Number(v) })).filter((x) => x.close > 0);
+  const pairs = String(csv).trim().split("\n").slice(1).map((l) => l.split(",").map((x) => x.trim()));
+  const out = cleanMonthlyRows(pairs, `FRED ${id}`);
   if (out.length < 12) throw new Error(`FRED ${id}: unusable response (${out.length} rows parsed)`);
   return out;
 }
@@ -100,7 +144,8 @@ export async function fetchFred(id, fetchFn = fetch, curlFn = null) {
     try {
       const u = `https://api.stlouisfed.org/fred/series/observations?series_id=${id}&api_key=${encodeURIComponent(key)}&file_type=json`;
       const j = await boundedJson(u, SOURCE_BODY_CAPS.fredApi, fetchFn);
-      const out = (j.observations || []).filter((o) => o.value && o.value !== ".").map((o) => ({ day: o.date, close: Number(o.value) })).filter((x) => x.close > 0);
+      const observations = Array.isArray(j?.observations) ? j.observations : [];
+      const out = cleanMonthlyRows(observations.map((o) => [o?.date, o?.value]), `FRED ${id} api`);
       if (out.length < 12) throw new Error(`unusable response (${out.length} rows)`);
       return out;
     } catch (e) { fails.push(`api: ${e.message || e}`); }
@@ -130,6 +175,6 @@ export async function fetchPinksheetMonthly(sym, fetchFn = fetch) {
     if (e?.status) { const err = new Error(`pinksheet HTTP ${e.status}`); err.status = e.status; throw err; }
     throw e;
   }
-  const pts = j.series?.[sym] || [];
-  return pts.map(([day, v]) => ({ day, close: Number(v) })).filter((x) => x.close > 0);
+  const pts = j && typeof j === "object" && Array.isArray(j.series?.[sym]) ? j.series[sym] : [];
+  return cleanMonthlyRows(pts, `pinksheet ${sym}`);
 }

@@ -196,8 +196,14 @@ for (const c of CATALOG) {
   if (c.pricing === "benchmark" && !c.benchmarkOrigin) throw new Error(`catalog.js: benchmark asset "${c.slug}" has no benchmarkOrigin`);
   if (c.pricing !== "benchmark" && c.benchmarkOrigin) throw new Error(`catalog.js: non-benchmark asset "${c.slug}" carries benchmarkOrigin "${c.benchmarkOrigin}"`);
 }
-export const BY_SYM = Object.fromEntries(CATALOG.map((c) => [c.sym, c]));
-export const BY_SLUG = Object.fromEntries(CATALOG.map((c) => [c.slug, c]));
+// Lookup tables are null-prototype: a poisoned key ("constructor",
+// "__proto__", "toString") must read as unknown (undefined), never as an
+// inherited Object.prototype member that truthiness guards downstream
+// (server.js / clients.js `if (!BY_SYM[sym])`) would accept as a real
+// asset. Same for the per-country unit maps below.
+const nullProto = (obj) => Object.assign(Object.create(null), obj);
+export const BY_SYM = nullProto(Object.fromEntries(CATALOG.map((c) => [c.sym, c])));
+export const BY_SLUG = nullProto(Object.fromEntries(CATALOG.map((c) => [c.slug, c])));
 
 // ---------- per-country default units for precious metals ----------
 // A precious-metals page (and its share card) opens on the unit people in
@@ -218,7 +224,7 @@ export const BY_SLUG = Object.fromEntries(CATALOG.map((c) => [c.slug, c]));
 // did for GB/UA. KG was examined in the same pass and stays unestablished
 // (NBKR gram-bar range vs ounce-framed press — no headline hierarchy).
 export const DEFAULT_UNIT_FALLBACK = "gram";
-export const COUNTRY_DEFAULT_UNIT = {
+export const COUNTRY_DEFAULT_UNIT = nullProto({
   EG: "gram", SA: "gram", AE: "gram", KW: "gram", QA: "gram", JO: "gram",
   TR: "gram", CN: "gram", JP: "gram", ID: "gram", MY: "gram", PH: "gram",
   SG: "gram", DE: "gram", FR: "gram", IT: "gram", ES: "gram", RU: "gram",
@@ -263,14 +269,14 @@ export const COUNTRY_DEFAULT_UNIT = {
   // fallback until individually researched.
   SY: "gram", PS: "gram", IE: "gram", SE: "gram",
   NO: "gram", FI: "gram", BE: "gram", GE: "gram",
-};
+});
 // Per-asset overrides win over the country map. India: gold is quoted per
 // 10 grams and silver per kilo (researched); platinum/palladium follow
 // gold's 10-gram convention — a documented judgement call, as the research
 // evidences only gold and silver for India.
-export const COUNTRY_ASSET_DEFAULT_UNIT = {
-  IN: { gold: "g10", silver: "kilo", platinum: "g10", palladium: "g10" },
-};
+export const COUNTRY_ASSET_DEFAULT_UNIT = nullProto({
+  IN: nullProto({ gold: "g10", silver: "kilo", platinum: "g10", palladium: "g10" }),
+});
 // ---------- per-country default units for retail fuels ----------
 // A gasoline / heating-oil page (and its share card) opens on the unit
 // drivers in that country actually buy fuel by. Evidence:
@@ -299,7 +305,7 @@ export const COUNTRY_ASSET_DEFAULT_UNIT = {
 // unit, e.g. an imperial gallon at 4.54609 L, slots in without a
 // resolver change.)
 export const FUEL_DEFAULT_UNIT_FALLBACK = "litre";
-export const FUEL_UNIT_BY_COUNTRY = {
+export const FUEL_UNIT_BY_COUNTRY = nullProto({
   // verified litre — EU Weekly Oil Bulletin (audit §3.1)
   AT: "litre", BE: "litre", BG: "litre", CY: "litre", CZ: "litre",
   DE: "litre", DK: "litre", EE: "litre", ES: "litre", FI: "litre",
@@ -342,7 +348,7 @@ export const FUEL_UNIT_BY_COUNTRY = {
   // price per litre (budget/ministerial order via national press).
   GU: "gallon",
   PR: "litre", JM: "litre", TT: "litre",
-};
+});
 // Where the imperial-gallon unit is offered at all (toggle + card
 // validation), mirroring TOLA_COUNTRIES for precious metals.
 export const IMPERIAL_GALLON_COUNTRIES = new Set(["AG", "DM", "GD", "KN", "KY", "LC", "VC", "VG"]);
@@ -362,10 +368,10 @@ export const FUEL_ASSETS = new Set(["gasoline", "heating-oil"]);
 // feed/bread wheat in £/tonne (futures and delivered) — bushel/cwt pages
 // for GB now open per metric ton like the EU set.
 export const AGRI_TON_COUNTRIES = new Set(["AT","BE","BG","CY","CZ","DE","DK","EE","ES","FI","FR","GB","GR","HR","HU","IE","IT","LT","LU","LV","MT","NL","PL","PT","RO","SE","SI","SK"]);
-export const AGRI_UNIT_BY_COUNTRY = {
-  IN: { wheat: "quintal", rice: "quintal", sugar: "quintal" },
-  EG: { wheat: "ardeb" },
-};
+export const AGRI_UNIT_BY_COUNTRY = nullProto({
+  IN: nullProto({ wheat: "quintal", rice: "quintal", sugar: "quintal" }),
+  EG: nullProto({ wheat: "ardeb" }),
+});
 // Where the extra units are offered at all (toggle + card validation).
 export const TOLA_COUNTRIES = new Set(["PK", "NP", "BD", "IN"]);
 export const G10_COUNTRIES = new Set(["IN"]);
