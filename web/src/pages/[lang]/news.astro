@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import AdSlot from "../../components/AdSlot.astro";
 import "../../i18n/load";
-import { ALL_LANGS, LANG_CODES, type Lang } from "../../data/languages";
+import { ALL_LANGS, LANG_CODES, absLangUrl, type Lang } from "../../data/languages";
 import { COUNTRIES } from "../../data/countries";
 import { ASSETS } from "../../data/assets";
 import { assetName } from "../../lib/render";
@@ -93,7 +93,15 @@ const toolsText = ar
   : "What sets Radar Price apart is not the price table but what we compute on top of it: local prices with a researched factor per bar size from licensed sellers, gold, zakat, scrap and tax calculators, a currency converter, and a developer API. Start here:";
 
 const api = (import.meta.env.PUBLIC_API_URL as string) || "https://api.radarprice.org";
-const site = (Astro.site?.toString() ?? "").replace(/\/$/, "");
+// JSON-LD host rule (audit 2026-12-21): structured-data URLs live on the
+// language's canonical host, like the canonical link and hreflang cluster
+// Base.astro emits — not on the build host. English is built on both
+// hosts (and ar on the en/ar-only families), so Astro.site named
+// world.radarprice.org in the world copy's JSON-LD while its canonical
+// pointed at the apex: contradictory structured data for one page.
+// absLangUrl(lang, "") is that canonical origin with no trailing slash,
+// so every `${site}/...` URL below is unchanged on the canonical build.
+const site = absLangUrl(lang, "");
 const dataDate = isoOf(data.updated);
 const jsonld = [
   { "@context": "https://schema.org", "@type": "WebPage", name: `${t(lang, "nw_title")} | ${SITE_NAME}`, description: t(lang, "nw_desc"), url: `${site}/${lang}/news/`, ...(dataDate ? { dateModified: dataDate } : {}) },
