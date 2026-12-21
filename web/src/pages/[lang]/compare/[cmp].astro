@@ -5,6 +5,7 @@ import "../../../i18n/load";
 import { COUNTRIES } from "../../../data/countries";
 import { SITE_NAME, langHomeCountry } from "../../../lib/paths";
 import { COMPARISONS, CMP_UI, CHECKED, type Cmp } from "../../../data/comparisons";
+import { absLangUrl } from "../../../data/languages";
 export function getStaticPaths() {
   return (["en", "ar"] as const).flatMap((lang) =>
     COMPARISONS.map((c) => ({ params: { lang, cmp: `radar-price-vs-${c.slug}` }, props: { lang, c } })));
@@ -16,6 +17,12 @@ const alternates = [
   { hreflang: "en", href: `/en/compare/radar-price-vs-${c.slug}/` },
   { hreflang: "ar", href: `/ar/compare/radar-price-vs-${c.slug}/` },
   { hreflang: "x-default", href: `/en/compare/radar-price-vs-${c.slug}/` },
+];
+// Page JSON-LD: see compare/index.astro — canonical-host URLs via
+// absLangUrl, dateModified is the printed CHECKED verification date.
+const jsonld = [
+  { "@context": "https://schema.org", "@type": "WebPage", name: tx.title, description: tx.hubLine, inLanguage: lang, url: absLangUrl(lang, `/${lang}/compare/radar-price-vs-${c.slug}/`), dateModified: CHECKED },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: absLangUrl(lang, `/${lang}/`) }, { "@type": "ListItem", position: 2, name: ui.hubTitle, item: absLangUrl(lang, `/${lang}/compare/`) }, { "@type": "ListItem", position: 3, name: tx.title, item: absLangUrl(lang, `/${lang}/compare/radar-price-vs-${c.slug}/`) }] },
 ];
 const country = langHomeCountry(lang) ?? COUNTRIES.find((c) => c.code === "US")!; // 0335: home-country pins (zh->CN, zh-tw->TW, ru->RU, en->US, ka->GE) — the raw first-match scan landed en on IE, zh on SG, zh-tw on HK, ru on KZ
 
@@ -37,7 +44,7 @@ const cmpOneParas: string[] = [
 ];
 
 ---
-<Base lang={lang} country={country} slug="" path={`/${lang}/compare/radar-price-vs-${c.slug}/`} alternates={alternates} title={`${tx.title} – ${SITE_NAME}`} description={tx.hubLine}>
+<Base lang={lang} country={country} slug="" path={`/${lang}/compare/radar-price-vs-${c.slug}/`} alternates={alternates} title={`${tx.title} – ${SITE_NAME}`} description={tx.hubLine} jsonld={jsonld}>
   <main class="m" id="main" tabindex="-1">
     <div class="withrail"><div class="railmain">
     <section class="card prose">
