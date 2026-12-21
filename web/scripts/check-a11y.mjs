@@ -27,12 +27,19 @@
 //     country/language never got its highlight). JS-set attributes
 //     (aria-busy & co.) are evidenced by the bundle text, so only
 //     selectors nothing can ever produce fail.
+//   - a built /{lang}/partners/ page lacks its page-owned WebPage +
+//     BreadcrumbList JSON-LD, or either node leaves the language's
+//     canonical host (partners pin, audit 2026-12-21, at the end of
+//     this file: this gate is the free post-build guard that already
+//     walks every built page; check-schema/check-pages/check-card-
+//     domain/check-administered/check-links are held by open PRs).
 // Client-side JS re-renders the same shared templates (render.ts /
 // live.ts), so the server-rendered census this gate checks is the same
 // markup the browser ends up with. Usage (from web/):
 //   node scripts/check-a11y.mjs [distDir]
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const DIST = process.argv[2] || "dist";
 if (!fs.existsSync(DIST)) { console.log(`check-a11y: no dist at ${DIST} — build first`); process.exit(1); }
@@ -496,6 +503,118 @@ for (const file of walk(DIST)) {
     if (/min-height\s*:\s*44px/.test(css404))
       fail("404 \u2014 min-height:44px touch floor regressed (site floor is 48px)", "/404.html");
   }
+}
+
+// Partners JSON-LD pin (audit 2026-12-21): /{lang}/partners/ (en/ar
+// only) was the remaining language family with no page-owned
+// structured data — only the layout Organization/WebSite nodes —
+// unlike its compare/widget siblings. It now emits WebPage (name =
+// the partners title, the <title> minus its " – SITE_NAME" suffix;
+// description = the page intro; inLanguage = lang) + BreadcrumbList
+// (language home -> page, last name = the WebPage name), every URL
+// built with absLangUrl on the language's canonical host (apex for
+// en/ar, never the build host: en/ar are built on both hosts, so the
+// world copies must still name the apex). This gate already walks
+// every built page and is free of the open PRs holding check-schema/
+// check-pages/check-card-domain/check-administered/check-links, so
+// the pin lands here, additive: exactly one WebPage and one
+// BreadcrumbList per built partners page, canonical on the registry
+// host for that language with the page's own path, WebPage url =
+// canonical, breadcrumb exactly language-home -> canonical, every
+// URL in those two nodes on the canonical origin, and no
+// aggregateRating/dateModified in them (no rating exists to claim;
+// the page prints no checked date to mirror). The layout
+// Organization/WebSite nodes are out of scope here — their host is
+// pinned by check-schema. A dist with no partners page fails: both
+// builds emit the en/ar route, so the pin cannot pass vacuously.
+{
+  // Language registry: canonical host per language, parsed out of
+  // src/data/languages.ts exactly as in check-links. If it cannot be
+  // read, fail loudly rather than guess the canonical host.
+  const langHost = new Map();
+  try {
+    const registry = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "src", "data", "languages.ts");
+    const src = fs.readFileSync(registry, "utf8");
+    const hb = src.match(/HOST_BASE[^=]*=\s*\{\s*main:\s*"https:\/\/([^"/]+)",\s*world:\s*"https:\/\/([^"/]+)"/);
+    if (!hb) throw new Error("HOST_BASE not parsed");
+    const hostBase = { main: hb[1], world: hb[2] };
+    for (const m of src.matchAll(/\{\s*code:\s*"([a-z-]+)",[^}]*?host:\s*"(main|world)"/g)) {
+      const host = hostBase[m[2]];
+      if (langHost.has(m[1]) && langHost.get(m[1]) !== host) throw new Error(`language "${m[1]}" is assigned to two hosts`);
+      langHost.set(m[1], host);
+    }
+    if (!langHost.size) throw new Error("no language entries parsed");
+  } catch (e) {
+    console.log(`check-a11y: cannot read the language registry (${e.message}) — run from the repo checkout`);
+    process.exit(1);
+  }
+  let partnersPages = 0;
+  for (const file of walk(DIST)) {
+    const page = urlOf(file);
+    const m = page.match(/^\/([a-z-]+)\/partners\/$/);
+    if (!m) continue;
+    const lang = m[1];
+    partnersPages++;
+    const html = fs.readFileSync(file, "utf8");
+    const titleM = html.match(/<title>([\s\S]*?)<\/title>/i);
+    const title = titleM ? decode(titleM[1]).trim() : "";
+    if (!title) fail("partners page has no <title>", page);
+    const canonM = html.match(/<link\b[^>]*\brel=["']canonical["'][^>]*\bhref=["']([^"']*)["']/i)
+      || html.match(/<link\b[^>]*\bhref=["']([^"']*)["'][^>]*\brel=["']canonical["']/i);
+    const canon = canonM ? decode(canonM[1]) : null;
+    if (!canon) { fail("partners page has no canonical link", page); continue; }
+    let origin, pathname;
+    try { ({ origin, pathname } = new URL(canon)); } catch { fail(`partners canonical "${canon}" is not an absolute URL`, page); continue; }
+    const regHost = langHost.get(lang);
+    if (!regHost) fail(`partners language "${lang}" is not in the language registry`, page);
+    else if (origin !== `https://${regHost}`) fail(`partners canonical origin ${origin} is not the canonical host https://${regHost} for "${lang}"`, page);
+    if (pathname !== page) fail(`partners canonical path ${pathname} does not match the built page ${page}`, page);
+    const nodes = [];
+    for (const b of html.matchAll(/<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+      try {
+        const parsed = JSON.parse(b[1]);
+        for (const n of Array.isArray(parsed) ? parsed : [parsed]) {
+          if (n && Array.isArray(n["@graph"])) nodes.push(...n["@graph"]);
+          else if (n) nodes.push(n);
+        }
+      } catch { fail("partners page carries an unparseable JSON-LD block", page); }
+    }
+    const ofType = (t) => nodes.filter((n) => n["@type"] === t);
+    const webPages = ofType("WebPage");
+    const crumbs = ofType("BreadcrumbList");
+    if (webPages.length !== 1) fail(`partners page has ${webPages.length} WebPage JSON-LD nodes, expected exactly 1`, page);
+    if (crumbs.length !== 1) fail(`partners page has ${crumbs.length} BreadcrumbList JSON-LD nodes, expected exactly 1`, page);
+    const pinned = [...webPages, ...crumbs];
+    const raw = JSON.stringify(pinned);
+    if (raw.includes("aggregateRating")) fail("partners WebPage/BreadcrumbList carries an aggregateRating — no rating exists to claim", page);
+    if (raw.includes("dateModified")) fail("partners WebPage/BreadcrumbList carries a dateModified — the page prints no checked date to mirror", page);
+    for (const u of raw.matchAll(/https?:\/\/[^"\\\s]+/g)) {
+      if (u[0] === "https://schema.org") continue;
+      let o; try { o = new URL(u[0]).origin; } catch { fail(`partners JSON-LD URL "${u[0]}" is unparseable`, page); continue; }
+      if (o !== origin) fail(`partners JSON-LD URL ${u[0]} is not on the canonical origin ${origin}`, page);
+    }
+    if (webPages.length === 1) {
+      const wp = webPages[0];
+      if (!wp.name || !(title === wp.name || title.startsWith(`${wp.name} – `)))
+        fail(`partners WebPage name "${wp.name}" is not the page title "${title}" minus its site suffix`, page);
+      if (!wp.description) fail("partners WebPage has no description", page);
+      if (wp.inLanguage !== lang) fail(`partners WebPage inLanguage "${wp.inLanguage}" is not "${lang}"`, page);
+      if (wp.url !== canon) fail(`partners WebPage url ${wp.url} is not the canonical ${canon}`, page);
+    }
+    if (crumbs.length === 1) {
+      const items = Array.isArray(crumbs[0].itemListElement) ? crumbs[0].itemListElement : [];
+      const home = `${origin}/${lang}/`;
+      if (items.length !== 2) fail(`partners BreadcrumbList has ${items.length} items, expected exactly 2 (language home -> page)`, page);
+      else {
+        if (items[0].position !== 1 || items[0].item !== home || !items[0].name)
+          fail(`partners breadcrumb item 1 must be a named language home ${home}, got position=${items[0].position} name="${items[0].name}" item=${items[0].item}`, page);
+        if (items[1].position !== 2 || items[1].item !== canon || (webPages.length === 1 && items[1].name !== webPages[0].name))
+          fail(`partners breadcrumb item 2 must end on the canonical with the WebPage name, got position=${items[1].position} name="${items[1].name}" item=${items[1].item}`, page);
+      }
+    }
+  }
+  if (!partnersPages) fail("no /{lang}/partners/ page in dist — the partners JSON-LD pin was not exercised", "(dist)");
+  else console.log(`check-a11y: partners JSON-LD pin exercised on ${partnersPages} page(s)`);
 }
 
 if (!hiddenRuleFound) fail("css — global [hidden]{display:none!important} rule missing (hidden attribute loses to component display rules)", "(dist css)");
