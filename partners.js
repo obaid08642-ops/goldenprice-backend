@@ -106,9 +106,14 @@ export function defaultPartnerConfig() {
   };
 }
 
+export const MAX_PARTNER_LINK = 2048;
 const isHttpsUrl = (s) => {
-  try { return new URL(String(s)).protocol === "https:"; } catch { return false; }
+  if (typeof s !== "string" || s.length > MAX_PARTNER_LINK) return false;
+  try { return new URL(s).protocol === "https:"; } catch { return false; }
 };
+// Error strings echo owner-supplied ids; cap the echo so a sprayed config
+// cannot make the admin response (or logs) carry megabyte "ids".
+const echoId = (id) => String(id).slice(0, 64);
 
 // Sanitise owner-supplied config. Unknown partners/page types are
 // dropped; a partner can only be enabled with a real https link; a
@@ -125,9 +130,9 @@ export function sanitizePartnerConfig(input) {
   }
   const known = new Set(PARTNER_REGISTRY.map((p) => p.id));
   for (const [id, v] of Object.entries(input.partners || {})) {
-    if (!known.has(id)) { errors.push(`unknown partner: ${id}`); continue; }
+    if (!known.has(id)) { errors.push(`unknown partner: ${echoId(id)}`); continue; }
     const link = typeof v?.link === "string" ? v.link.trim() : "";
-    if (link && !isHttpsUrl(link)) { errors.push(`${id}: link must be a valid https URL`); continue; }
+    if (link && !isHttpsUrl(link)) { errors.push(`${id}: link must be a valid https URL (max ${MAX_PARTNER_LINK} chars)`); continue; }
     cfg.partners[id] = { enabled: v?.enabled === true && !!link, link };
     if (v?.enabled === true && !link) errors.push(`${id}: enabled but no link — kept off`);
   }
@@ -136,7 +141,7 @@ export function sanitizePartnerConfig(input) {
     if (!pl) continue;
     for (const slot of ["primary", "secondary"]) {
       const id = typeof pl[slot] === "string" ? pl[slot] : "";
-      if (id && !known.has(id)) { errors.push(`${pt}.${slot}: unknown partner ${id}`); continue; }
+      if (id && !known.has(id)) { errors.push(`${pt}.${slot}: unknown partner ${echoId(id)}`); continue; }
       cfg.placements[pt][slot] = id;
     }
     if (cfg.placements[pt].primary && cfg.placements[pt].primary === cfg.placements[pt].secondary) {
@@ -174,7 +179,8 @@ export function publicPartnerConfig(cfg) {
 }
 
 // Page-type classification shared by templates (kind from catalog.js).
-export function partnerPageType({ sym = "", kind = "" } = {}) {
+export function partnerPageType(input = {}) {
+  const { sym = "", kind = "" } = input && typeof input === "object" ? input : {};
   if (sym === "GOLD" || sym === "SILVER") return "gold";
   if (kind === "crypto") return "crypto";
   if (kind === "forex") return "fx";
