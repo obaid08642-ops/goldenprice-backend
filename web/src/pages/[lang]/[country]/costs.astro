@@ -13,7 +13,7 @@ import { getData } from "../../../lib/api";
 import { t } from "../../../i18n/ui";
 import { countryName, fmt } from "../../../lib/format";
 import { fuelTierLabel, fuelTierNote } from "../../../lib/render";
-import { bcpOf } from "../../../data/languages";
+import { absLangUrl, bcpOf } from "../../../data/languages";
 export function getStaticPaths() {
   return combos().filter((c) => c.primary && hasCosts(c.country.code)).map((c) => ({ params: { lang: c.lang, country: c.country.code.toLowerCase() }, props: { lang: c.lang, country: c.country } }));
 }
@@ -96,7 +96,16 @@ const costParas: string[] = (lang === "en" || arCs) ? (arCs ? [
   `This page shows ${costSections.length} actual sections for ${name} (${costSections.join(", ")}), and a missing section means we hold no documented figure for it here — not that its price is zero or unimportant. The key distinction when reading is between an administered price set by an official body, which stays fixed until a new decision, and a market price that moves with supply, demand and the exchange rate: the first does not "lag" the market, it awaits a decision, and comparing it with a neighbouring country's price without mentioning tax and subsidy compares two policies, not two goods. That is why each figure carries its date or reporting period; a number without its date is half a fact.`,
   `Mind each figure's unit before comparing it: fuel per litre, electricity and gas per kilowatt-hour, water per cubic metre, and a gas cylinder by its total weight — mixing units is the commonest source of false "cheapest" conclusions. And when a figure is converted into ${country.cur} at the current exchange rate, the displayed number can move even if the original local price has not, because the conversion itself moved; the original figure in its own currency and period is the reference, and the conversion is a comparison aid, not a new price. The sandwich index, finally, is a rough gauge of a currency's purchasing power through one standardised item, not an inflation index or a full cost of living, and reading it as either overstates what it says. Source: Radar Price database.`,
 ]) : [];
-const siteRoot = (Astro.site?.toString() ?? "").replace(/\/$/, "");
+// JSON-LD host rule (audit 2026-12-21): structured-data URLs live on the
+// language's canonical host, like the canonical link and hreflang cluster
+// Base.astro emits — not on the build host. English is built on both
+// hosts, so Astro.site named world.radarprice.org in the world copy's
+// JSON-LD (WebPage url, breadcrumb, Dataset license/contentUrl) while
+// its canonical pointed at the apex: contradictory structured data for
+// one page. absLangUrl(lang, "") is that canonical origin with no
+// trailing slash, so every siteRoot URL below is unchanged on the
+// canonical build. Pinned in scripts/check-costs.mjs.
+const siteRoot = absLangUrl(lang, "");
 const pageUrl = siteRoot + url(lang, country.code, "costs");
 // dateModified must be a full ISO day (YYYY-MM-DD): electricity "period"
 // values are reporting periods ("2026-S1", "2026-01"), not dates — emitting
@@ -107,7 +116,7 @@ const costsModified = [c.fuel?.date, c.electricity?.period, c.water?.period, c.l
 const costsMeasured = [...(c.fuel ? FUEL_KEYS.filter(([k]) => (c.fuel as any)[k]).map(([k, key]) => ({ "@type": "PropertyValue", name: t(lang, key), value: Number(conv((c.fuel as any)[k], c.fuel!.cur).toFixed(3)), unitText: `${country.cur} / litre` })) : []), ...(c.electricity ? [{ "@type": "PropertyValue", name: t(lang, "elec_h"), value: Number(conv(c.electricity.kwh, c.electricity.cur).toFixed(3)), unitText: `${country.cur} / kWh` }] : []), ...(c.water ? [{ "@type": "PropertyValue", name: t(lang, "water_h"), value: Number(conv(c.water.m3, c.water.cur).toFixed(3)), unitText: `${country.cur} / m3` }] : []), ...(c.lpg_cylinder ? [{ "@type": "PropertyValue", name: t(lang, "lpg_cyl_h"), value: Number(conv(c.lpg_cylinder.price, c.lpg_cylinder.cur).toFixed(2)), unitText: `${country.cur} / ${c.lpg_cylinder.kg} kg cylinder` }] : []), ...(c.gas ? [{ "@type": "PropertyValue", name: t(lang, "gas_h"), value: Number(conv(c.gas.kwh, c.gas.cur).toFixed(4)), unitText: `${country.cur} / kWh` }] : [])];
 const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: lang, url: pageUrl, ...(costsModified ? { dateModified: costsModified } : {}) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name, item: siteRoot + url(lang, country.code) }, { "@type": "ListItem", position: 2, name: title, item: pageUrl }] },
-  { "@context": "https://schema.org", "@type": "Dataset", name: title, description: `${description} ${t(lang, "costs_note")}`, license: `${(Astro.site?.toString() ?? "").replace(/\/$/, "")}/${lang}/terms/`, inLanguage: lang, url: pageUrl, creator: { "@type": "Organization", name: SITE_NAME }, measurementTechnique: t(lang, "dataset_technique_researched"),
+  { "@context": "https://schema.org", "@type": "Dataset", name: title, description: `${description} ${t(lang, "costs_note")}`, license: `${siteRoot}/${lang}/terms/`, inLanguage: lang, url: pageUrl, creator: { "@type": "Organization", name: SITE_NAME }, measurementTechnique: t(lang, "dataset_technique_researched"),
   ...(costsModified ? { dateModified: costsModified } : {}), ...(c.fuel ? { isBasedOn: c.fuel.url } : {}),
   // An empty variableMeasured array is an invalid empty value — omit the
   // property entirely when this country has no petrol/electricity figure.

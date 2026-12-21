@@ -7,7 +7,7 @@ import { citiesFor, hasCities, cityList, cityLangs, citySources, cityDate } from
 import { cstr } from "../../../../data/city-strings";
 import { t } from "../../../../i18n/ui";
 import { countryName } from "../../../../lib/format";
-import { hostOf } from "../../../../data/languages";
+import { absLangUrl, hostOf } from "../../../../data/languages";
 // World build only: cityLangs() is empty on the main build, so this route
 // generates nothing there (the main build is at the hosting file cap).
 export function getStaticPaths() {
@@ -51,9 +51,18 @@ const alternates = cityLangs(country.code).filter((l) => hostOf(l) === "world").
 if (cityLangs(country.code).includes("en" as never)) alternates.push({ hreflang: `en-${country.code}`, href: "https://world.radarprice.org" + url("en" as never, country.code, "cities") });
 alternates.push({ hreflang: "x-default", href: "https://world.radarprice.org" + url((cityLangs(country.code).includes("en" as never) ? "en" : alternates[0]?.hreflang.split("-")[0] ?? lang) as never, country.code, "cities") });
 const siteRoot = (Astro.site?.toString() ?? "").replace(/\/$/, "");
+// JSON-LD host rule (audit 2026-12-21): this page's own canonical is the
+// world host (canonicalHost="world" below; the family is world-build
+// only), so pageUrl and the ItemList city URLs stay on siteRoot. But the
+// breadcrumb's country-home item names a page whose canonical is its
+// LANGUAGE's host — English city pages named the world copy of
+// /en/<cc>/ while that page canonicalises to the apex. langRoot is that
+// canonical origin; for world languages it equals siteRoot, so only the
+// English breadcrumb changes. Pinned in scripts/check-cities.mjs.
+const langRoot = absLangUrl(lang, "");
 const pageUrl = siteRoot + url(lang, country.code, "cities");
 const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: lang, url: pageUrl, ...(modified ? { dateModified: modified } : {}) },
-  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name, item: siteRoot + url(lang, country.code) }, { "@type": "ListItem", position: 2, name: cstr(lang, "index_title", { country: name }), item: pageUrl }] },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name, item: langRoot + url(lang, country.code) }, { "@type": "ListItem", position: 2, name: cstr(lang, "index_title", { country: name }), item: pageUrl }] },
   { "@context": "https://schema.org", "@type": "ItemList", name: title, itemListElement: cities.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, url: siteRoot + url(lang, country.code, `cities/${c.slug}`) })) }];
 
 // Editorial batch 3: deep original piece, EN/AR inline only; other city
