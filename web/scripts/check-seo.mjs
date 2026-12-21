@@ -278,6 +278,20 @@ if (!llmsFullSrc.includes("pageExistsIn(allLangsFor(c)"))
   fail("llms-full.txt.ts country links must judge existence via pageExistsIn(allLangsFor(c), …)");
 if (/[^In]pageExists\(l, c/.test(llmsFullSrc))
   fail("llms-full.txt.ts regressed to build-local pageExists(l, c, …) for canonical-host links");
+// og:locale format (2026-12-21): language_TERRITORY only. Deriving it
+// from htmlLang by swapping the first hyphen emitted "zh_tw" (zh-tw
+// language pages), "zh_tw-TW"/"zh_tw-HK" (zh-tw country pages),
+// "sr_Latn" (alternates-less sr, bcp sr-Latn) and "no_NO" (bare no
+// instead of nb). Pin the proper derivation in Base and ban the old
+// expression so the invalid forms cannot return.
+if (!base.includes('property="og:locale" content={ogLocale}'))
+  fail("Base.astro og:locale must emit the derived ogLocale");
+if (!base.includes('const primary = bcpOf(lang).split("-")[0]'))
+  fail("Base.astro ogLocale must take the primary subtag of bcpOf(lang)");
+if (!base.includes('parts.find((p) => /^[A-Z]{2}$/.test(p))'))
+  fail("Base.astro ogLocale must take an explicit uppercase territory from htmlLang");
+if (base.includes('htmlLang.includes("-") ? htmlLang'))
+  fail("Base.astro og:locale must not be htmlLang with its first hyphen swapped (zh_tw / zh_tw-TW / sr_Latn)");
 const llmsSrc = readCode("src/pages/llms.txt.ts");
 if (!(llmsSrc.indexOf("Languages on this host") < llmsSrc.indexOf("Main pages per country")))
   fail("llms.txt.ts country heading must follow the world-language lead");
