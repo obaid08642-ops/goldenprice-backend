@@ -40,16 +40,30 @@ const stems = questions as unknown as Record<string, string[]>;
 // check-kw2 section 10 against the gold record's F7f phrases.
 const f7f = (denylist as unknown as Rec)["_f7f"] as Record<string, string[]> | undefined;
 const F7F_OK_ASSETS = new Set(["gold"]);
+// Literal-context exceptions (2026-12-21 big4 review): overbroad patterns
+// that matched innocent phrases (hi वाले in the FAQ template, वाला inside
+// अवालांच/Avalanche, सब inside सबसे/सब्जी, zh 价格表 inside 价格表现,
+// zh a今 from ADA+今日, "apple pay" as a verb, "binance" inside Binance
+// Coin) keep denying everywhere EXCEPT inside the listed contexts in
+// denylist.json "_exceptions". The context is removed before the pattern
+// check, so a second real occurrence in the same phrase still denies.
+// check-kw2 section 17 mirrors this exactly and negative-tests it.
+const exceptions = (denylist as unknown as Rec)["_exceptions"] as
+  Record<string, Record<string, string[]>> | undefined;
 export const isDenied = (lang: string, phrase: string, slug?: string): boolean => {
   const p = norm(phrase);
   const skip = slug && F7F_OK_ASSETS.has(slug)
     ? new Set([...(f7f?.["*"] ?? []), ...(f7f?.[lang] ?? [])].map(norm))
     : null;
-  for (const pat of [...(deny["*"] ?? []), ...(deny[lang] ?? [])]) {
-    if (!pat) continue;
-    const np = norm(pat);
-    if (skip?.has(np)) continue;
-    if (p.includes(np)) return true;
+  for (const key of ["*", lang]) {
+    for (const pat of deny[key] ?? []) {
+      if (!pat) continue;
+      const np = norm(pat);
+      if (skip?.has(np)) continue;
+      let rest = p;
+      for (const ctx of exceptions?.[key]?.[np] ?? []) rest = rest.split(norm(ctx)).join(" ");
+      if (rest.includes(np)) return true;
+    }
   }
   return false;
 };
@@ -68,6 +82,22 @@ export interface Phase3Phrase { text: string; intent: string; anchor: string }
 export const phase3For = (lang: string, slug: string): Phase3Phrase[] => {
   if (!kw2Enabled(lang)) return [];
   const rows = (forms["_phase3"]?.[lang]?.[slug] as [string, string, string][] | undefined) ?? [];
+  return rows
+    .filter((r) => Array.isArray(r) && r[0] && !isDenied(lang, r[0], slug))
+    .map((r) => ({ text: r[0], intent: r[1], anchor: r[2] }));
+};
+/** Big4 review install (2026-12-21): clean ar/en/zh/hi phrases from the
+ * big4+big4b expanded layer (plus zh/hi extra) that survived the audit —
+ * non-snippet or verified_literal only, answerable intents, combined
+ * phase3+phase3b+cond43+cond48 cap 3 per asset/language, max 1 per intent
+ * per cell. Keyed like _phase3 in local-forms.json "_phase3b"; citations
+ * in records/<slug>.json "phase3b"; check-kw2 section 17 guards caps,
+ * denylist (incl. the new competitor brands and context exceptions),
+ * blocked languages, anchors, evidence and citations. Unopened snippet
+ * phrases (~3,045) stay weak in the ledger and are NOT installed here. */
+export const phase3bFor = (lang: string, slug: string): Phase3Phrase[] => {
+  if (!kw2Enabled(lang)) return [];
+  const rows = (forms["_phase3b"]?.[lang]?.[slug] as [string, string, string][] | undefined) ?? [];
   return rows
     .filter((r) => Array.isArray(r) && r[0] && !isDenied(lang, r[0], slug))
     .map((r) => ({ text: r[0], intent: r[1], anchor: r[2] }));
