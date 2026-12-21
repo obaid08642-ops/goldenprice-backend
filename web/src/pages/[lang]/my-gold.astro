@@ -4,7 +4,7 @@ import AdSlot from "../../components/AdSlot.astro";
 import "../../i18n/load";
 import { ALL_LANGS, LANG_CODES, bcpOf, absLangUrl, type Lang } from "../../data/languages";
 import { COUNTRIES } from "../../data/countries";
-import { langHomeCountry } from "../../lib/paths";
+import { SITE_NAME, langHomeCountry } from "../../lib/paths";
 import { t, assetLabel } from "../../i18n/ui";
 import { COINS } from "../../data/coins";
 import { API } from "../../lib/api";
@@ -16,8 +16,21 @@ const title = t(lang, "mg_title");
 const description = t(lang, "mg_desc");
 // WebPage, not WebApplication: SoftwareApplication markup requires a
 // rating/review for Google eligibility and none exists for this tool —
-// never invent one (review-snippet policy).
-const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: lang, url: absLangUrl(lang, `/${lang}/my-gold/`) }];
+// never invent one (review-snippet policy). BreadcrumbList (audit
+// 2026-12-21) joins it, language home -> this page, the compare/widget
+// and p-index pattern: this all-language family was the remaining one
+// with a lone WebPage node and no breadcrumb. URLs use absLangUrl (the
+// language's canonical host) — never Astro.site: English is built on
+// both hosts, so the world copy must still name the apex, matching its
+// canonical/hreflang cluster; world languages name the world host. The
+// breadcrumb's last name is the exact page title. No rating is
+// invented, no upstream provider is named, and no dateModified is
+// emitted: the page prints no checked date to mirror (the holding
+// values are live). Pinned in scripts/check-links.mjs.
+const jsonld = [
+  { "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: lang, url: absLangUrl(lang, `/${lang}/my-gold/`) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: absLangUrl(lang, `/${lang}/`) }, { "@type": "ListItem", position: 2, name: title, item: absLangUrl(lang, `/${lang}/my-gold/`) }] },
+];
 // Coin presets come from the site's own coin specifications (weight x fineness);
 // bar presets are standard bullion sizes at .9999 fine. A preset only fills the
 // form's weight + purity — the visitor's own numbers always win.

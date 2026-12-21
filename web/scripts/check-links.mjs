@@ -166,6 +166,90 @@ for (const file of walk(DIST)) {
   }
 }
 
+// My-gold JSON-LD pin (audit 2026-12-21): /{lang}/my-gold/ is built for
+// every language and carried a lone WebPage node — no BreadcrumbList,
+// unlike the compare/widget, p-index and coins families. It now emits
+// WebPage + BreadcrumbList (language home -> page, last name = the exact
+// page title) with every URL on the language's canonical host
+// (absLangUrl, never the build host: English is built on both hosts, so
+// the world copy must name the apex). This gate already walks every
+// built page and parses the language registry's canonical hosts, so the
+// pin lands here: exactly one WebPage and one BreadcrumbList per built
+// my-gold page, canonical on the registry host for that language with
+// the page's own path, WebPage name = <title> and url = canonical,
+// breadcrumb exactly language-home -> canonical, every URL in those two
+// nodes on the canonical origin, and no aggregateRating/dateModified in
+// them (no rating exists to claim; the page prints no checked date).
+// The layout Organization/WebSite nodes are out of scope here — their
+// host is pinned by check-schema. A dist with no my-gold page fails:
+// both builds emit the route, so the pin cannot pass vacuously.
+{
+  const decode = (s) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#0*39;|&apos;/g, "'");
+  let myGoldPages = 0;
+  for (const file of walk(DIST)) {
+    const page = urlOf(file);
+    const m = page.match(/^\/([a-z-]+)\/my-gold\/$/);
+    if (!m) continue;
+    const lang = m[1];
+    myGoldPages++;
+    const html = fs.readFileSync(file, "utf8");
+    const titleM = html.match(/<title>([\s\S]*?)<\/title>/i);
+    const title = titleM ? decode(titleM[1]).trim() : "";
+    if (!title) fail(page, "my-gold page has no <title>");
+    const canonM = html.match(/<link\b[^>]*\brel=["']canonical["'][^>]*\bhref=["']([^"']*)["']/i)
+      || html.match(/<link\b[^>]*\bhref=["']([^"']*)["'][^>]*\brel=["']canonical["']/i);
+    const canon = canonM ? decode(canonM[1]) : null;
+    if (!canon) { fail(page, "my-gold page has no canonical link"); continue; }
+    let origin, pathname;
+    try { ({ origin, pathname } = new URL(canon)); } catch { fail(page, `my-gold canonical "${canon}" is not an absolute URL`); continue; }
+    const regHost = langHost.get(lang);
+    if (!regHost) fail(page, `my-gold language "${lang}" is not in the language registry`);
+    else if (origin !== `https://${regHost}`) fail(page, `my-gold canonical origin ${origin} is not the canonical host https://${regHost} for "${lang}"`);
+    if (pathname !== page) fail(page, `my-gold canonical path ${pathname} does not match the built page ${page}`);
+    const nodes = [];
+    for (const b of html.matchAll(/<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+      try {
+        const parsed = JSON.parse(b[1]);
+        for (const n of Array.isArray(parsed) ? parsed : [parsed]) {
+          if (n && Array.isArray(n["@graph"])) nodes.push(...n["@graph"]);
+          else if (n) nodes.push(n);
+        }
+      } catch { fail(page, "my-gold page carries an unparseable JSON-LD block"); }
+    }
+    const ofType = (t) => nodes.filter((n) => n["@type"] === t);
+    const webPages = ofType("WebPage");
+    const crumbs = ofType("BreadcrumbList");
+    if (webPages.length !== 1) fail(page, `my-gold page has ${webPages.length} WebPage JSON-LD nodes, expected exactly 1`);
+    if (crumbs.length !== 1) fail(page, `my-gold page has ${crumbs.length} BreadcrumbList JSON-LD nodes, expected exactly 1`);
+    const pinned = [...webPages, ...crumbs];
+    const raw = JSON.stringify(pinned);
+    if (raw.includes("aggregateRating")) fail(page, "my-gold WebPage/BreadcrumbList carries an aggregateRating — no rating exists to claim");
+    if (raw.includes("dateModified")) fail(page, "my-gold WebPage/BreadcrumbList carries a dateModified — the page prints no checked date to mirror");
+    for (const u of raw.matchAll(/https?:\/\/[^"\\\s]+/g)) {
+      if (u[0] === "https://schema.org") continue;
+      let o; try { o = new URL(u[0]).origin; } catch { fail(page, `my-gold JSON-LD URL "${u[0]}" is unparseable`); continue; }
+      if (o !== origin) fail(page, `my-gold JSON-LD URL ${u[0]} is not on the canonical origin ${origin}`);
+    }
+    if (webPages.length === 1) {
+      if (webPages[0].name !== title) fail(page, `my-gold WebPage name "${webPages[0].name}" is not the page title "${title}"`);
+      if (webPages[0].url !== canon) fail(page, `my-gold WebPage url ${webPages[0].url} is not the canonical ${canon}`);
+    }
+    if (crumbs.length === 1) {
+      const items = Array.isArray(crumbs[0].itemListElement) ? crumbs[0].itemListElement : [];
+      const home = `${origin}/${lang}/`;
+      if (items.length !== 2) fail(page, `my-gold BreadcrumbList has ${items.length} items, expected exactly 2 (language home -> page)`);
+      else {
+        if (items[0].position !== 1 || items[0].item !== home || !items[0].name)
+          fail(page, `my-gold breadcrumb item 1 must be a named language home ${home}, got position=${items[0].position} name="${items[0].name}" item=${items[0].item}`);
+        if (items[1].position !== 2 || items[1].item !== canon || items[1].name !== title)
+          fail(page, `my-gold breadcrumb item 2 must end on the canonical with the page title as its name, got position=${items[1].position} name="${items[1].name}" item=${items[1].item}`);
+      }
+    }
+  }
+  if (!myGoldPages) fail("dist", "no /{lang}/my-gold/ page in dist — the my-gold JSON-LD pin was not exercised");
+  else console.log(`check-links: my-gold JSON-LD pin exercised on ${myGoldPages} page(s)`);
+}
+
 if (!pages) { console.log("check-links: no pages found — gate not exercised"); process.exit(1); } // 0320: empty dist passed OK
 console.log(`check-links: ${pages} pages, ${links} hrefs scanned, ${checked} internal targets checked, ${crossHost} cross-host targets skipped (sister build's catalogue), ${broken.size} broken`);
 if (errs.length) { console.log("FAIL\n" + errs.slice(0, 40).join("\n") + (errs.length > 40 ? `\n… and ${errs.length - 40} more` : "")); process.exit(1); }
