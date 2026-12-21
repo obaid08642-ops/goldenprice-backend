@@ -41,7 +41,14 @@
 // Redirect stubs (meta refresh) and the 404 page are a separate class: they
 // are exempt from the content rules but must NOT appear in any sitemap.
 // JSON-LD validity is check-schema's job (§6.4); internal-link targets are
-// check-links' job (§14.1). Usage (from web/): node scripts/check-pages.mjs [distDir]
+// check-links' job (§14.1). One named exception (audit 2026-12-21): the
+// all-language long-tail index /<lang>/p/ carried no page-owned JSON-LD at
+// all (its tail flag also suppresses the layout Organization/WebSite
+// nodes), so this census pins its WebPage/BreadcrumbList/ItemList
+// presence, WebPage name = <title>, and every site-host URL inside those
+// nodes on the page's canonical origin — the same canonical-host rule the
+// census already enforces for the canonical link itself.
+// Usage (from web/): node scripts/check-pages.mjs [distDir]
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -153,7 +160,7 @@ const descs = new Map();        // same-language registry: "lang\ndescription" -
 const descsGlobal = new Map();  // description -> first url, any language
 let crossLangDups = 0, crossLangDescDups = 0, longTitles = 0, noindexPages = 0;
 const langOf = (url) => url.split("/").filter(Boolean)[0] || "";
-let pages = 0, stubs = 0;
+let pages = 0, stubs = 0, pIndexPages = 0;
 for (const file of walk(DIST)) {
   const url = urlOf(file);
   const html = fs.readFileSync(file, "utf8");
@@ -205,7 +212,7 @@ for (const file of walk(DIST)) {
     if ((attr(t, "name") || "").toLowerCase() === "robots" && /noindex/i.test(attr(t, "content") || "")) noindex = true;
   }
   if (noindex) noindexPages++;
-  let pageCanonicalHost = null;
+  let pageCanonicalHost = null, pageCanonical = null;
   if (!noindex) {
     if (!hasDesc) fail(url, "missing meta description");
     else {
@@ -229,12 +236,94 @@ for (const file of walk(DIST)) {
       if (cpath && cpath !== url) fail(url, `canonical points elsewhere: ${cpath}`);
       if (chost) {
         pageCanonicalHost = chost;
+        pageCanonical = canonical;
         const expected = expectedHostOf(url);
         if (expected && chost !== expected) fail(url, `canonical host ${chost} is not the registry canonical host of "${langOf(url)}" (${expected})`);
       }
     }
   }
   if (noindex && sitemapUrls.has(url)) fail(url, "noindex page is listed in a sitemap (noindex conflict)");
+  // Long-tail index JSON-LD pin (header note): /<lang>/p/ in every
+  // language must carry exactly one page-owned WebPage, BreadcrumbList
+  // and ItemList; the WebPage name is the page <title>, its url and the
+  // breadcrumb's last item are the canonical URL itself, the ItemList
+  // enumerates the tail assets' /<lang>/p/<slug>/ pages in order with a
+  // truthful numberOfItems, and no site-host URL inside the three nodes
+  // may sit on the sister host (English is built on both hosts but
+  // canonicalises to the apex; world languages canonicalise to world).
+  // No aggregateRating may appear — none is collected, so any would be
+  // invented.
+  if (!noindex && /^\/[^/]+\/p\/$/.test(url)) {
+    pIndexPages++;
+    const lang = langOf(url);
+    const nodes = [];
+    for (const m of html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+      try {
+        const parsed = JSON.parse(m[1]);
+        for (const n of Array.isArray(parsed) ? parsed : [parsed]) {
+          if (n && Array.isArray(n["@graph"])) nodes.push(...n["@graph"]);
+          else if (n) nodes.push(n);
+        }
+      } catch { fail(url, "unparseable JSON-LD block on long-tail index"); }
+    }
+    const ofType = (type) => nodes.filter((n) => n["@type"] === type);
+    const decode = (s) => String(s ?? "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/\s+/g, " ").trim();
+    const siteHosts = new Set(Object.values(hostBase));
+    const walkNode = (v, type) => {
+      if (typeof v === "string") {
+        let u = null;
+        try { u = new URL(v); } catch { /* not a URL string */ }
+        if (u && siteHosts.has(u.host) && pageCanonicalHost && u.host !== pageCanonicalHost)
+          fail(url, `${type} JSON-LD URL on wrong host ${u.host} (canonical host ${pageCanonicalHost}): ${v}`);
+      } else if (Array.isArray(v)) v.forEach((x) => walkNode(x, type));
+      else if (v && typeof v === "object") {
+        if ("aggregateRating" in v) fail(url, `${type} JSON-LD carries aggregateRating (none is collected — invented rating)`);
+        Object.values(v).forEach((x) => walkNode(x, type));
+      }
+    };
+    for (const type of ["WebPage", "BreadcrumbList", "ItemList"]) {
+      const found = ofType(type);
+      if (found.length !== 1) fail(url, `long-tail index must carry exactly one ${type} JSON-LD node, found ${found.length}`);
+      found.forEach((n) => walkNode(n, type));
+    }
+    const [webPage] = ofType("WebPage");
+    if (webPage) {
+      if (pageCanonical && webPage.url !== pageCanonical) fail(url, `WebPage JSON-LD url ${webPage.url} != canonical ${pageCanonical}`);
+      if (decode(webPage.name) !== decode(title)) fail(url, `WebPage JSON-LD name "${decode(webPage.name).slice(0, 80)}" != page title "${decode(title).slice(0, 80)}"`);
+    }
+    const [crumbs] = ofType("BreadcrumbList");
+    if (crumbs) {
+      const els = Array.isArray(crumbs.itemListElement) ? crumbs.itemListElement : [];
+      if (els.length < 2) fail(url, `BreadcrumbList JSON-LD has ${els.length} items (expected home + index)`);
+      els.forEach((el, i) => { if (el?.position !== i + 1) fail(url, `BreadcrumbList item ${i} position is ${el?.position}, expected ${i + 1}`); });
+      const last = els[els.length - 1];
+      if (pageCanonical && last && last.item !== pageCanonical) fail(url, `BreadcrumbList last item ${last.item} != canonical ${pageCanonical}`);
+      const first = els[0];
+      if (first) {
+        let firstPath = null;
+        try { firstPath = new URL(first.item).pathname; } catch { /* walkNode/host rules already report shape */ }
+        if (firstPath !== `/${lang}/`) fail(url, `BreadcrumbList first item ${first.item} is not the language home /${lang}/`);
+      }
+    }
+    const [itemList] = ofType("ItemList");
+    if (itemList) {
+      const els = Array.isArray(itemList.itemListElement) ? itemList.itemListElement : [];
+      if (!els.length) fail(url, "ItemList JSON-LD enumerates no tail assets");
+      if (itemList.numberOfItems !== els.length) fail(url, `ItemList numberOfItems ${itemList.numberOfItems} != ${els.length} enumerated items`);
+      const seenUrls = new Set();
+      els.forEach((el, i) => {
+        if (el?.position !== i + 1) fail(url, `ItemList item ${i} position is ${el?.position}, expected ${i + 1}`);
+        if (!decode(el?.name)) fail(url, `ItemList item ${i + 1} has no name`);
+        let u = null;
+        try { u = new URL(el?.url); } catch { fail(url, `ItemList item ${i + 1} url is not absolute: ${el?.url}`); }
+        if (u) {
+          if (!new RegExp(`^/${lang}/p/[^/]+/$`).test(u.pathname)) fail(url, `ItemList item ${i + 1} url path ${u.pathname} is not a /${lang}/p/<slug>/ tail page`);
+          if (seenUrls.has(u.href)) fail(url, `ItemList repeats ${u.href}`);
+          seenUrls.add(u.href);
+        }
+      });
+    }
+  }
   if (!noindex) {
     if (pageCanonicalHost && buildHost && pageCanonicalHost !== buildHost) {
       // Foreign-canonical page: its canonical lives on the other host,
@@ -272,6 +361,10 @@ for (const u of sitemapUrls) {
 }
 
 if (!pages) { console.log("check-pages: no content pages found — gate not exercised"); process.exit(1); } // 0320: empty dist passed OK
-console.log(`check-pages: ${pages} content pages, ${stubs} stub/404 pages, ${sitemapUrls.size} sitemap URLs, ${titlesGlobal.size} unique titles, ${crossLangDups} cross-language duplicate titles (warning only), ${crossLangDescDups} cross-language duplicate descriptions (warning only), ${longTitles} titles over 70 chars (warning only), ${noindexPages} noindex utility pages`);
+// Both builds emit /<lang>/p/ (English on both, plus each build's own
+// languages), so a dist with none means the route vanished or the census
+// pointed at the wrong tree — never let the pin above pass vacuously.
+if (!pIndexPages) fail("sitemaps", "no /<lang>/p/ long-tail index page found in dist — JSON-LD pin not exercised");
+console.log(`check-pages: ${pages} content pages, ${stubs} stub/404 pages, ${sitemapUrls.size} sitemap URLs, ${titlesGlobal.size} unique titles, ${crossLangDups} cross-language duplicate titles (warning only), ${crossLangDescDups} cross-language duplicate descriptions (warning only), ${longTitles} titles over 70 chars (warning only), ${noindexPages} noindex utility pages, ${pIndexPages} long-tail index pages with pinned JSON-LD`);
 if (errs.length) { console.log("FAIL\n" + errs.slice(0, 40).join("\n") + (errs.length > 40 ? `\n… and ${errs.length - 40} more` : "")); process.exit(1); }
 console.log("OK");
