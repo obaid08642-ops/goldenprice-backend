@@ -96,21 +96,42 @@ export function isOpen(market, date = new Date()) {
 }
 
 /** Milliseconds until `market` next opens (0 if open now or unknown).
- *  Sessions start on a minute boundary, so scan minute boundaries up to
- *  8 days out (covers the 49 h CME weekend + a holiday Monday). The
- *  scheduler caps its closed-market heartbeat at this value: a plain
- *  6 h heartbeat phase can sleep hours past the reopening (e.g. a tick
- *  in the CME daily halt would otherwise wake 6 h later, long after
- *  the 17:00 CT reopen; a Friday-evening Europe tick could miss most
- *  of Monday's session). */
+ *  Sessions start on a minute boundary, so the answer is a minute
+ *  boundary up to 8 days out (covers the 49 h CME weekend + a holiday
+ *  Monday). The scheduler caps its closed-market heartbeat at this
+ *  value: a plain 6 h heartbeat phase can sleep hours past the
+ *  reopening (e.g. a tick in the CME daily halt would otherwise wake
+ *  6 h later, long after the 17:00 CT reopen; a Friday-evening Europe
+ *  tick could miss most of Monday's session).
+ *  Coarse-to-fine scan: probing every closed minute cost one
+ *  Intl.formatToParts per minute (3,811 calls / ~18 ms synchronous for
+ *  a NYSE weekend, ~250 ms across all markets at a weekend boot when
+ *  every heartbeat recomputes it). Probing every 30 min first is exact
+ *  while no open interval can hide between two probes — the shortest
+ *  session window is 120 min, and even a 1 h spring-forward inside it
+ *  leaves >= 60 min of open UTC time (guarded by
+ *  tests/cadence-ms-until-open-scale.test.mjs) — then only the final
+ *  30-min step is minute-scanned for the exact opening minute. */
 export function msUntilOpen(market, from = new Date()) {
   if (!MARKETS[market] || isOpen(market, from)) return 0;
   const t0 = from.getTime();
-  let cand = Math.floor(t0 / MIN) * MIN + MIN;
+  const first = Math.floor(t0 / MIN) * MIN + MIN;
   const limit = t0 + 8 * 24 * HOUR;
-  while (cand <= limit) {
-    if (isOpen(market, new Date(cand))) return cand - t0;
-    cand += MIN;
+  const STEP = 30 * MIN;
+  let prev = null; // last coarse probe, known closed
+  for (let cand = first; cand <= limit; cand += STEP) {
+    if (isOpen(market, new Date(cand))) {
+      for (let t = Math.max(first, cand - STEP + MIN); t < cand; t += MIN) {
+        if (isOpen(market, new Date(t))) return t - t0;
+      }
+      return cand - t0;
+    }
+    prev = cand;
+  }
+  // No coarse probe landed open: minute-scan the tail past the last
+  // probe so the 8-day limit keeps its original inclusive meaning.
+  for (let t = (prev ?? first - MIN) + MIN; t <= limit; t += MIN) {
+    if (isOpen(market, new Date(t))) return t - t0;
   }
   return 8 * 24 * HOUR;
 }
