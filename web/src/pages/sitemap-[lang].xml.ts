@@ -77,7 +77,7 @@ export async function GET({ params }: { params: { lang: string } }) {
       if (!cls.includes(lang)) continue;
       const cities = cityList(cc);
       const mod = cityDate(cities.map((x) => x.items)) || dataDay;
-      const altFor = (p: (l: (typeof cls)[number]) => string) => cls.map((l) => `<xhtml:link rel="alternate" hreflang="${regionLocale(l, cc)}" href="${l === "en" ? HOST_BASE.world + p(l) : absLangUrl(l, p(l))}"/>`).join("") + `<xhtml:link rel="alternate" hreflang="x-default" href="${HOST_BASE.world}${url("en", cc, "cities")}"/>`;
+      const altFor = (p: (l: (typeof cls)[number]) => string) => cls.map((l) => `<xhtml:link rel="alternate" hreflang="${regionLocale(l, cc)}" href="${l === "en" ? HOST_BASE.world + p(l) : absLangUrl(l, p(l))}"/>`).join("") + `<xhtml:link rel="alternate" hreflang="x-default" href="${HOST_BASE.world}${p("en")}"/>`; // x-default = en version of THIS page (city entries pointed at the cities index, contradicting the HTML cluster)
       out.push(`<url><loc>${HOST_BASE.world}${url(lang, cc, "cities")}</loc>${lm(mod)}${altFor((l) => url(l, cc, "cities"))}</url>`);
       for (const city of cities) out.push(`<url><loc>${HOST_BASE.world}${url(lang, cc, `cities/${city.slug}`)}</loc>${lm(mod)}${altFor((l) => url(l, cc, `cities/${city.slug}`))}</url>`);
     }

@@ -249,8 +249,10 @@ export async function syncKeys(env) {
   const { keys } = await r.json();
   const manifest = (await env.KEYS.get("meta:manifest", "json")) || {};
   const { puts, deletes, nextManifest } = await diffKeys(manifest, keys);
-  for (const p of puts) await env.KEYS.put(`key:${p.id}`, JSON.stringify(p.rec));
+  // Deletes first: revocation must propagate even if a put then fails
+  // (e.g. KV write quota) — puts-first left revoked keys active at edge.
   for (const id of deletes) await env.KEYS.delete(`key:${id}`);
+  for (const p of puts) await env.KEYS.put(`key:${p.id}`, JSON.stringify(p.rec));
   if (puts.length || deletes.length) await env.KEYS.put("meta:manifest", JSON.stringify(nextManifest));
   await env.KEYS.put("meta:lastSync", String(Date.now()));
   return { total: keys.length, puts: puts.length, deletes: deletes.length };

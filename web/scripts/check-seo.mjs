@@ -94,6 +94,13 @@ for (const f of ["src/pages/sitemap.xml.ts", "src/pages/sitemap-[lang].xml.ts", 
 const sm = readCode("src/pages/sitemap-[lang].xml.ts");
 if (!sm.includes("lastmod")) fail("per-language sitemap missing lastmod");
 if (!sm.includes("x-default")) fail("per-language sitemap missing x-default hreflang");
+// City entries: x-default must be the en version of the same page (built
+// from the per-page path builder p), not hardcoded to the cities index —
+// the index target does not reciprocate and contradicts the HTML cluster.
+if (/hreflang="x-default" href="\$\{HOST_BASE\.world\}\$\{url\("en", cc, "cities"\)\}/.test(sm))
+  fail("sitemap city x-default hardcoded to cities index (must be p(\"en\") of the same page)");
+if (!sm.includes('hreflang="x-default" href="${HOST_BASE.world}${p("en")}"'))
+  fail("sitemap city x-default must be built from p(\"en\")");
 // §7.2 gate: sitemap lastmod must be a data-derived content date, never the
 // build date. Both sitemap endpoints derive it from the data snapshot
 // (data.updated / per-item t) and neither may stamp the current date.

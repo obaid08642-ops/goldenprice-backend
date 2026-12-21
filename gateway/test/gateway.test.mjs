@@ -112,6 +112,25 @@ test("sync diff: only changed puts, revoked deletes", async () => {
   assert.deepEqual(third.deletes, ["b"]);
 });
 
+test("sync diff: volatile base counters alone never rewrite a key", async () => {
+  const rec = { id: "a", plan: "pro", baseDay: 10, baseMonth: 100, baseDayDate: "2026-12-21", baseMonthYm: "2026-12" };
+  const first = await diffKeys({}, [rec]);
+  assert.equal(first.puts.length, 1);
+  // A day of 5-minute syncs where only usage counters move: zero puts.
+  let manifest = first.nextManifest;
+  for (let i = 1; i <= 288; i++) {
+    const d = await diffKeys(manifest, [{ ...rec, baseDay: 10 + i, baseMonth: 100 + i }]);
+    assert.equal(d.puts.length, 0, `sync ${i} must not rewrite`);
+    manifest = d.nextManifest;
+  }
+  // Day rollover refreshes the stored snapshot once; plan change puts.
+  const rollover = await diffKeys(manifest, [{ ...rec, baseDay: 0, baseDayDate: "2026-12-22" }]);
+  assert.equal(rollover.puts.length, 1);
+  const plan = await diffKeys(rollover.nextManifest, [{ ...rec, plan: "business", baseDayDate: "2026-12-22" }]);
+  assert.equal(plan.puts.length, 1);
+  assert.equal(plan.puts[0].rec.baseDay, 10, "put carries fresh base snapshot");
+});
+
 test("backend internal signature verify: ok, tampered, stale", () => {
   const ts = "1700000000";
   const bodyHash = crypto.createHash("sha256").update("").digest("hex");

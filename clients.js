@@ -21,7 +21,7 @@ const newKey = () => "gp_" + crypto.randomBytes(18).toString("hex");
 // existing catch (502 checkout / 500 webhook, provider retries later).
 const paySignal = () => AbortSignal.timeout(10000);
 
-export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean, getOverview, getRates, BY_SYM, CATALOG, sendMail }) {
+export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean, getOverview, getRates, BY_SYM, CATALOG, sendMail, sqlImpl = sql }) {
   const env = process.env;
   const SITE = env.SITE_URL || "https://radarprice.org", API_PUBLIC = env.API_PUBLIC_URL || "https://goldenprice-backend.onrender.com";
   const need = (res) => (sql ? true : (res.status(503).json({ ok: false, error: "storage unavailable" }), false));
@@ -168,7 +168,7 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
   // per key, an aggregate per-IP minute cap, and a monthly fair-use
   // bandwidth cap on bytes actually sent. Responses are gzipped at origin.
   app.use(["/v1", "/mcp"], gzipJson);
-  const keyCache = new Map(), negCache = new Map(), minute = new Map(), ipMinute = new Map(), dayMem = new Map(), monthMem = new Map(), bytesMem = new Map();
+  const keyCache = new Map(), negCache = new Map(), keyFlights = new Map(), minute = new Map(), ipMinute = new Map(), dayMem = new Map(), monthMem = new Map(), bytesMem = new Map();
   // Hard caps (scale hardening): these maps are keyed by caller-controlled
   // values, so without a bound, spraying unique well-formed keys / source
   // IPs grows process memory until OOM. Negative (unknown-key) entries get
@@ -178,7 +178,7 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
   const MAX_CACHED_KEYS = 20000, MAX_NEGATIVE_KEYS = 2000, MAX_IP_WINDOWS = 50000;
   const dropKeyState = (k) => { dayMem.delete(k); monthMem.delete(k); bytesMem.delete(k); minute.delete(k); };
   const creditEffectiveAt = env.PLAN_CREDIT_EFFECTIVE_AT || PLAN_CREDIT_EFFECTIVE_AT;
-  setInterval(() => { for (const k of dayMem.keys()) if (!keyCache.has(k)) { dayMem.delete(k); monthMem.delete(k); bytesMem.delete(k); } for (const [k, v] of minute) if (!v.length || Date.now() - v[v.length - 1][0] > 120000) minute.delete(k); for (const [k, v] of ipMinute) if (!v.length || Date.now() - v[v.length - 1][0] > 120000) ipMinute.delete(k); }, 3600 * 1000);
+  setInterval(() => { for (const k of dayMem.keys()) if (!keyCache.has(k)) { dayMem.delete(k); monthMem.delete(k); bytesMem.delete(k); } for (const [k, v] of minute) if (!v.length || Date.now() - v[v.length - 1][0] > 120000) minute.delete(k); for (const [k, v] of ipMinute) if (!v.length || Date.now() - v[v.length - 1][0] > 120000) ipMinute.delete(k); }, 3600 * 1000).unref?.(); // housekeeping must not keep the process alive
   async function requireKey(req, res, next) {
     const key = String(req.headers["x-api-key"] || "");
     if (!/^gp_[0-9a-f]{36}$/.test(key)) return res.status(401).json({ error: "missing or invalid x-api-key" });
@@ -192,14 +192,28 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     // pendingApiUsage keeps the re-based counters exact. approved_at is
     // part of the snapshot: effectiveLimits needs it for grandfathering.
     if (!c || Date.now() - c.t > 15 * 60 * 1000) {
-      const r = sql ? await sql`SELECT id, plan, scopes, status, expires_at, approved_at FROM api_clients WHERE api_key = ${key}`.catch(() => []) : [];
+      // Pre-auth spray guard: an uncached well-formed key costs a DB
+      // SELECT, and the negative cache is bounded (2k), so cycling
+      // >2k distinct keys made every request a miss = 1 SELECT each,
+      // unauthenticated, against a 5-connection pool. Count uncached
+      // misses per IP before touching the DB; cached/stale-known keys
+      // never hit this branch, so legit traffic is unaffected.
+      if (!c && limited(clientIp(req), "v1-key-miss", 600, 60000)) return res.status(429).json({ error: "too many requests" });
+      // Singleflight: concurrent misses for the same key share one
+      // refresh instead of each running the SELECT (+ api_hits sum).
+      let flight = keyFlights.get(key);
+      if (!flight) { flight = refreshKey(key).finally(() => keyFlights.delete(key)); keyFlights.set(key, flight); }
+      c = await flight;
+    }
+    async function refreshKey(key) {
+      const r = sqlImpl ? await sqlImpl`SELECT id, plan, scopes, status, expires_at, approved_at FROM api_clients WHERE api_key = ${key}`.catch(() => []) : [];
       const row = r[0] || null;
       // Day/month credit + byte totals are enforced in memory but re-based
       // on the persistent api_hits totals at every refresh, so a restart
       // can no longer reset them.
       let dayBase = 0, monthBase = 0, bytesBase = 0;
-      if (row && sql) {
-        const h = await sql`SELECT COALESCE(sum(credits) FILTER (WHERE day = CURRENT_DATE), 0)::bigint AS d, COALESCE(sum(credits), 0)::bigint AS m, COALESCE(sum(bytes), 0)::bigint AS b FROM api_hits WHERE client_id = ${row.id} AND day >= date_trunc('month', CURRENT_DATE)::date`.catch(() => []);
+      if (row && sqlImpl) {
+        const h = await sqlImpl`SELECT COALESCE(sum(credits) FILTER (WHERE day = CURRENT_DATE), 0)::bigint AS d, COALESCE(sum(credits), 0)::bigint AS m, COALESCE(sum(bytes), 0)::bigint AS b FROM api_hits WHERE client_id = ${row.id} AND day >= date_trunc('month', CURRENT_DATE)::date`.catch(() => []);
         if (h.length) { dayBase = Number(h[0].d); monthBase = Number(h[0].m); bytesBase = Number(h[0].b); }
       }
       if (row) {
@@ -212,7 +226,7 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
         monthBase += monthPending.credits;
         bytesBase += monthPending.bytes;
       }
-      c = { t: Date.now(), row, dayBase, monthBase, bytesBase };
+      const c = { t: Date.now(), row, dayBase, monthBase, bytesBase };
       if (row) {
         negCache.delete(key);
         boundedSet(keyCache, key, c, MAX_CACHED_KEYS, dropKeyState);
@@ -223,6 +237,7 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
         if (keyCache.delete(key)) dropKeyState(key);
         boundedSet(negCache, key, c, MAX_NEGATIVE_KEYS);
       }
+      return c;
     }
     const row = c.row;
     if (!row || row.status !== "approved" || (row.expires_at && new Date(row.expires_at) < new Date())) return res.status(401).json({ error: "key not active (pending, expired or disabled)" });
