@@ -79,9 +79,38 @@ function objectPath(cfg, key) {
   return cfg.mode === "r2" ? r2Path(cfg, key) : kvPath(cfg, key);
 }
 
+// Error/success bodies we never read must not keep downloading or pin the
+// socket: cancel whatever stream handle exists, never throw doing it.
+function cancelBody(res) {
+  try { res?.body?.cancel?.()?.catch?.(() => {}); } catch {}
+  try { res?.body?.destroy?.(); } catch {}
+}
+
 async function putObject(cfg, key, buf, contentType, fetchImpl) {
   const res = await cfCall(cfg, "PUT", objectPath(cfg, key), { body: buf, contentType, fetchImpl });
+  cancelBody(res);
   if (!res.ok) throw storageError("video_storage_upload_failed", res.status);
+}
+
+// Streamed, capped read: arrayBuffer() materialised a KV value of ANY size
+// (a corrupt/oversized object could OOM the backend on the proxy path).
+// The cap is the KV value ceiling itself, so no legitimate episode clips.
+async function readCapped(res, cap) {
+  const reader = res.body?.getReader?.();
+  if (!reader) {
+    const buf = Buffer.from(await res.arrayBuffer());
+    if (buf.length > cap) throw storageError("video_storage_too_large");
+    return buf;
+  }
+  const chunks = []; let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > cap) { try { await reader.cancel(); } catch {} throw storageError("video_storage_too_large"); }
+    chunks.push(Buffer.from(value));
+  }
+  return Buffer.concat(chunks, total);
 }
 
 // Upload MP4 (+ optional poster) for one episode. Returns the URLs the
@@ -111,9 +140,9 @@ export async function fetchStoredVideoAsset(cfg, kind, sha, { fetchImpl } = {}) 
   if (!cfg || cfg.mode !== "kv") return null;
   const keys = videoKeys(sha);
   const res = await cfCall(cfg, "GET", kvPath(cfg, kind === "poster" ? keys.poster : keys.mp4), { fetchImpl });
-  if (res.status === 404) return null;
-  if (!res.ok) throw storageError("video_storage_read_failed", res.status);
-  return Buffer.from(await res.arrayBuffer());
+  if (res.status === 404) { cancelBody(res); return null; }
+  if (!res.ok) { cancelBody(res); throw storageError("video_storage_read_failed", res.status); }
+  return readCapped(res, KV_MAX_VALUE_BYTES);
 }
 
 // Best-effort prune of the previous episode's objects so KV/R2 storage
@@ -123,7 +152,8 @@ export async function deleteVideoAssets(cfg, sha, { fetchImpl } = {}) {
   try {
     const keys = videoKeys(sha);
     for (const key of [keys.mp4, keys.poster]) {
-      await cfCall(cfg, "DELETE", objectPath(cfg, key), { fetchImpl }).catch(() => null);
+      const res = await cfCall(cfg, "DELETE", objectPath(cfg, key), { fetchImpl }).catch(() => null);
+      cancelBody(res);
     }
     return true;
   } catch {

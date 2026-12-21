@@ -47,6 +47,10 @@ export const MAX_RESPONSE_BYTES = 8 * 1024 * 1024;
 const MAX_ERROR_BODY_DRAIN_BYTES = 64 * 1024;
 const ERROR_BODY_DRAIN_MS = 250;
 const validators = new Map(); // url -> { etag, lastModified, body }
+// Entry count alone allowed 64 x 1.5M chars (~96M retained); bound total
+// retained chars too, evicting least-recently-used first.
+const MAX_CACHE_CHARS = 16 * 1024 * 1024;
+let validatorChars = 0;
 
 // Bandwidth guardrail hook (cadence plan B): server.js registers a recorder
 // so every upstream body counts towards the monthly egress projection.
@@ -61,9 +65,15 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 function remember(url, etag, lastModified, body) {
   if (!etag && !lastModified) return;
   if (body.length > MAX_BODY) return;
-  validators.delete(url);
+  const old = validators.get(url);
+  if (old) { validatorChars -= old.body.length; validators.delete(url); }
   validators.set(url, { etag, lastModified, body });
-  while (validators.size > MAX_ENTRIES) validators.delete(validators.keys().next().value);
+  validatorChars += body.length;
+  while (validators.size > MAX_ENTRIES || validatorChars > MAX_CACHE_CHARS) {
+    const key = validators.keys().next().value;
+    validatorChars -= validators.get(key).body.length;
+    validators.delete(key);
+  }
 }
 
 function tooLargeError(bytesRead, cap) {
@@ -200,6 +210,7 @@ export async function fetchTextCached(url, opts = {}, retries = 1, fetchFn = fet
       const signal = fetchOpts.signal || (typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(12_000) : undefined);
       const r = await fetchFn(url, { ...fetchOpts, headers, signal });
       if (r.status === 304 && hit) {
+        validators.delete(url); validators.set(url, hit); // LRU refresh
         // Headers only by spec; drain/cancel any junk body bounded so it
         // cannot occupy the socket, and count what was actually read.
         recordEgress(512 + (await discardErrorBody(r)));
@@ -248,4 +259,8 @@ export async function getJSON(url, opts = {}, retries = 1) {
 /** Test hook: number of cached validator entries. */
 export function _validatorCount() {
   return validators.size;
+}
+/** Test hook: total retained validator body chars. */
+export function _validatorChars() {
+  return validatorChars;
 }
