@@ -11472,6 +11472,9 @@
   "denied_restored": 0
  },
  "phase3b": [
-  {"lang": "ar", "form": "أداء سهم جي بي مورغان", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://shoofa.ai/ar/us-stocks/JPM"}
+  {"lang": "ar", "form": "أداء سهم جي بي مورغان", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://shoofa.ai/ar/us-stocks/JPM"},
+  {"lang": "en", "form": "JPMorgan Chase & (JPM) stock price today: live and analysis", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://shoofa.ai/en/us-stocks/JPM"},
+  {"lang": "en", "form": "JPMorgan Chase & performance", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://shoofa.ai/en/us-stocks/JPM"},
+  {"lang": "zh", "form": "JPM (摩根大通)：股票价格、报价和在线实时图表", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://www.mql5.com/zh/quotes/stocks/jpm"}
  ]
 }
