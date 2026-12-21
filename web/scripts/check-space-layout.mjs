@@ -114,5 +114,14 @@ need("styles/global.css", [
   ".pwa{flex-wrap:nowrap}.pwa .btn{flex:1 1 auto;min-width:0;",
 ]);
 if (/\.pw-ics\{flex:1/.test(read("styles/global.css"))) { console.error("APPBAR ICONS shrinkable row lets the button cover platform glyphs"); fail++; }
+// Apple mark 2026-12-22 (Nayf): canonical Apple glyph (384x512) in both
+// the app strip and the corner banner; the old 24x24 path read wrong.
+{
+  const base = readFileSync(new URL("../src/layouts/Base.astro", import.meta.url), "utf8");
+  const n = (base.match(/viewBox="0 0 384 512"/g) || []).length;
+  if (n !== 2 || !base.includes("M318.7 268.7"))
+    { console.error(`APPLE MARK regressed: ${n} canonical glyphs, want 2`); fail++; }
+}
 if (fail) { console.error(`check-space-layout: ${fail} failure(s)`); process.exit(1); }
 console.log("check-space-layout OK");
+

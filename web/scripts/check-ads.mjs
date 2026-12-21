@@ -583,7 +583,13 @@ for (const marker of ["r.top>window.innerHeight+600", "q.top>window.innerHeight+
     "__rpSeen", "__rpPinned", "function stripRoot(n)", "function refix(n)",
     'attributeFilter:["style","class"]', "rootBad",
     'po.observe({type:"largest-contentful-paint",buffered:true})',
-    "setTimeout(go,2500)", "el.__rpVars"])
+    "setTimeout(go,2500)", "el.__rpVars",
+    // Overlay v4 2026-12-22 (Nayf video): same-origin media must never
+    // count as a creative (live #markets repaint was pinned fixed over
+    // the whole page), paint containers stay exempt, pinned creatives
+    // keep their close button + height cap.
+    "function xmedia(n)", "xmedia(m[i])", "#markets,#markets-all",
+    "#wl-tiles,.catsec,.tiles", "__rpClose", '"max-height","40vh"'])
   if (!ads.includes(marker)) bad(`loader lost CLS/LCP guard ${marker}`);
 if (/top>window\.innerHeight\)/.test(ads))
   bad("loader collapses at the viewport edge again (CLS grid pull-up)");
@@ -742,3 +748,7 @@ if (css.includes("@media(max-width:380px)"))
 
 if (fail) { console.error(`check-ads: ${fail} failure(s)`); process.exit(1); }
 console.log("check-ads OK");
+
+// Overlay v4 negative pin: the pre-fix any-img creative test must not return.
+if (/querySelector\("iframe,img"\)\)return true/.test(read("src/lib/ads.ts")))
+  bad("contain creative() counts same-origin imgs again (markets overlay)");
