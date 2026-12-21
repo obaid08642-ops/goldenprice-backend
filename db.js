@@ -8,6 +8,7 @@
 // update or invalidate their snapshot at once, so nothing a user just did
 // is hidden by a cache. DB_CADENCE_WINDOW_MIN=1 is the rollback lever.
 import { makeSql, createPool } from "./pg-sql-tag.js";
+import { pruneGatewayFlushClaims } from "./gateway/backend/flush-prune.js";
 import crypto from "node:crypto";
 import { CadenceCache, KeyedCadenceCache, WindowFlusher, TouchTracker, aggregateTicks, mergeQueuedTicks, applyQueuedDaily, cuModel, windowMsFromEnv, egressSaverFromEnv } from "./db-cadence.js";
 
@@ -261,6 +262,7 @@ export async function pruneTicks() {
     SELECT month, path, ref, country, device, lang, hits FROM agg
     ON CONFLICT (month, path, ref, country, device, lang)
     DO UPDATE SET hits = page_hits_monthly.hits + EXCLUDED.hits`;
+  await pruneGatewayFlushClaims(sql);
 }
 
 // History/ticks/symbols snapshots: refreshed at most once per cadence
