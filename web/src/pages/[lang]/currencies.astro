@@ -158,14 +158,14 @@ const jsonld = [
     const locCells = [...document.querySelectorAll<HTMLElement>("[data-loc]")];
     const setText = (el: HTMLElement, v: string) => { if (el.textContent !== v) el.textContent = v; };
     let loadBusy = false; // 0153: interval + visibilitychange could overlap a slow fetch (older response overwriting newer)
-    async function load() {
-      if (loadBusy) return;
+    async function load(): Promise<boolean> {
+      if (loadBusy) return true; // a poll is already in flight: not a failure, no backoff
       loadBusy = true;
       const ctl = new AbortController();
       const tm = setTimeout(() => ctl.abort(), 15_000);
       try {
         const j = await fetch(`${api}/api/rates`, { signal: ctl.signal }).then((r) => r.json());
-        if (!j?.rates) return;
+        if (!j?.rates) return false;
         const lrRaw = j.rates[cur];
         const lr = Number.isFinite(lrRaw) && lrRaw > 0 ? lrRaw : null; // 0153: Infinity/0 local rate poisoned every converted cell; 0815: missing/corrupt keeps the build-time cells instead of rewriting them at invented parity (lr=1)
         usdCells.forEach((el) => {
@@ -180,11 +180,23 @@ const jsonld = [
         });
         const convHook = (window as unknown as { __fxConv?: (rates: Record<string, number>) => void }).__fxConv;
         if (convHook) convHook(j.rates);
-      } catch { /* keep the build-time values */ } finally { clearTimeout(tm); loadBusy = false; }
+        return true;
+      } catch { return false; /* keep the build-time values */ } finally { clearTimeout(tm); loadBusy = false; }
     }
-    load();
-    setInterval(() => { if (!document.hidden) load(); }, 60_000); // 0130: no polling from hidden tabs (live.ts pattern); refresh on return
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+    // Scale (2026-12-21): was a fixed setInterval — no jitter (every
+    // open tab that landed together polled in lockstep) and no failure
+    // backoff (during an API outage every tab kept hitting it at full
+    // cadence forever). Timeout chain like live.ts: +-15% jitter (cap
+    // +-30 s) around the nominal delay, x2 backoff to 5 min on failure,
+    // reset on success; hidden tabs do not poll or reschedule and
+    // catch up immediately on return (0130 behaviour preserved).
+    let pollDelay = 60_000;
+    let pollTimer: ReturnType<typeof setTimeout> | undefined;
+    const schedule = () => { clearTimeout(pollTimer); const j = Math.min(pollDelay * 0.15, 30_000); pollTimer = setTimeout(tick, pollDelay + (Math.random() * 2 - 1) * j); };
+    const run = async () => { const ok = await load(); pollDelay = ok ? 60_000 : Math.min(pollDelay * 2, 300_000); schedule(); return ok; };
+    const tick = () => { if (!document.hidden) void run(); };
+    void run();
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { pollDelay = 60_000; tick(); } });
     const q = document.getElementById("fx-q") as HTMLInputElement;
     const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, ""); // 0255: diacritic-folded like the header country dropdown — "dolar" finds "dólar"
     // 0315: cards + folded search strings cached on first keystroke —

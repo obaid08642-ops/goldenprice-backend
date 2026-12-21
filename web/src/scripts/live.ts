@@ -1501,7 +1501,17 @@ if (page) {
     // catch up immediately on return; consecutive failures back off
     // ×2 up to 5 min, resetting on the first success.
     let pollTimer: ReturnType<typeof setTimeout> | undefined;
-    const schedule = () => { clearTimeout(pollTimer); pollTimer = setTimeout(tick, pollDelay); };
+    // Scale (2026-12-21): the schedule was exact — every client that
+    // landed together (push alert, market open, backend wake) polled in
+    // lockstep forever, and the deterministic x2 backoff / flat 10 s
+    // pre-data retry re-synchronised the whole fleet on the same retry
+    // instants during an outage. Jitter each wait by +-15% (capped at
+    // +-30 s so hourly/agri cadences stay honest) around the nominal
+    // pollDelay: the mean cadence and the backoff ladder are unchanged,
+    // the fleet's phase spreads within one cycle and stays spread
+    // (re-jittered every schedule). pollDelay itself stays nominal, so
+    // the progress bar and backoff doubling read the same values.
+    const schedule = () => { clearTimeout(pollTimer); const j = Math.min(pollDelay * 0.15, 30_000); pollTimer = setTimeout(tick, pollDelay + (Math.random() * 2 - 1) * j); };
     const tick = async () => {
       // 0123: hidden tabs do not reschedule — the visibilitychange handler
       // below ticks immediately on return, so a hidden wakeup every

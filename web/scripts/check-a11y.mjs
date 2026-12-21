@@ -28,9 +28,10 @@
 //     (aria-busy & co.) are evidenced by the bundle text, so only
 //     selectors nothing can ever produce fail.
 //   - a built coins/costs/cities/city/p-index page whose WebPage (and
-//     Dataset, where the family carries one) inLanguage is not the exact
-//     locale Base.astro puts in <html lang> for that family (locale
-//     inLanguage pin, audit 2026-12-21, at the end of this file), or
+//     Dataset/FAQPage, where the family carries one) inLanguage is not
+//     the exact locale Base.astro puts in <html lang> for that family
+//     (locale inLanguage pin, audit 2026-12-21, at the end of this
+//     file), or
 //   - a built /{lang}/partners/ page lacks its page-owned WebPage +
 //     BreadcrumbList JSON-LD, or either node leaves the language's
 //     canonical host (partners pin, audit 2026-12-21, at the end of
@@ -631,16 +632,19 @@ for (const file of walk(DIST)) {
 // world-language city page; English city pages are the exception — their
 // self-alternate is an absolute world URL Base does not match, so their
 // <html lang> is bare "en"), and the p index declared bcpOf(lang)
-// (zh-CN vs html zh). Structured data must name the same language the
-// document declares, so this pin requires, on every built page of those
-// five families: <html lang> equals the family locale derived from the
-// URL, exactly one WebPage node with inLanguage = that locale and
-// url = canonical, a Dataset exactly where the family carries one
-// (costs, city) with the same inLanguage and none where it does not
-// (coins, cities index, p index), and no aggregateRating in either node.
-// This gate already walks every built page in the post-build pool and is
-// free of the open PRs holding check-schema/check-links/check-pages, so
-// the pin lands here, additive; the partners pin above is untouched.
+// (zh-CN vs html zh). The coins/costs FAQPage nodes declared no
+// language at all, unlike the forecast/developers FAQPage nodes.
+// Structured data must name the same language the document declares, so
+// this pin requires, on every built page of those five families:
+// <html lang> equals the family locale derived from the URL, exactly
+// one WebPage node with inLanguage = that locale and url = canonical,
+// a Dataset exactly where the family carries one (costs, city) and a
+// FAQPage exactly where the family carries one (coins, costs), each
+// with the same inLanguage and none where it does not, and no
+// aggregateRating in any of those nodes. This gate already walks every
+// built page in the post-build pool and is free of the open PRs holding
+// check-links/check-kw2, so the pin lands here, additive; the partners
+// pin above is untouched.
 // coins/costs/p-index are built on both hosts, so a dist missing any of
 // them fails (no vacuous pass); cities/city exist only on the world
 // build, detected by a built /ka/ page (ka is world-only), and are
@@ -649,15 +653,15 @@ for (const file of walk(DIST)) {
 // keyword lane's file, named remaining, not pinned here.
 {
   const families = [
-    { name: "coins", re: /^\/([a-z-]+)\/([a-z]{2})\/coins\/$/, datasets: 0,
+    { name: "coins", re: /^\/([a-z-]+)\/([a-z]{2})\/coins\/$/, datasets: 0, faqs: 1,
       locale: (lang, cc) => `${lang}-${cc.toUpperCase()}` },
-    { name: "costs", re: /^\/([a-z-]+)\/([a-z]{2})\/costs\/$/, datasets: 1,
+    { name: "costs", re: /^\/([a-z-]+)\/([a-z]{2})\/costs\/$/, datasets: 1, faqs: 1,
       locale: (lang, cc) => `${lang}-${cc.toUpperCase()}` },
-    { name: "cities", re: /^\/([a-z-]+)\/([a-z]{2})\/cities\/$/, datasets: 0,
+    { name: "cities", re: /^\/([a-z-]+)\/([a-z]{2})\/cities\/$/, datasets: 0, faqs: 0,
       locale: (lang, cc) => (lang === "en" ? "en" : `${lang}-${cc.toUpperCase()}`) },
-    { name: "city", re: /^\/([a-z-]+)\/([a-z]{2})\/cities\/[^/]+\/$/, datasets: 1,
+    { name: "city", re: /^\/([a-z-]+)\/([a-z]{2})\/cities\/[^/]+\/$/, datasets: 1, faqs: 0,
       locale: (lang, cc) => (lang === "en" ? "en" : `${lang}-${cc.toUpperCase()}`) },
-    { name: "p-index", re: /^\/([a-z-]+)\/p\/$/, datasets: 0,
+    { name: "p-index", re: /^\/([a-z-]+)\/p\/$/, datasets: 0, faqs: 0,
       locale: (lang) => lang },
   ];
   const counts = Object.fromEntries(families.map((f) => [f.name, 0]));
@@ -690,11 +694,14 @@ for (const file of walk(DIST)) {
     }
     const webPages = nodes.filter((n) => n["@type"] === "WebPage");
     const datasets = nodes.filter((n) => n["@type"] === "Dataset");
+    const faqs = nodes.filter((n) => n["@type"] === "FAQPage");
     if (webPages.length !== 1)
       fail(`${fam.name} page has ${webPages.length} WebPage JSON-LD nodes, expected exactly 1`, page);
     if (datasets.length !== fam.datasets)
       fail(`${fam.name} page has ${datasets.length} Dataset JSON-LD nodes, expected exactly ${fam.datasets}`, page);
-    for (const n of [...webPages, ...datasets]) {
+    if (faqs.length !== fam.faqs)
+      fail(`${fam.name} page has ${faqs.length} FAQPage JSON-LD nodes, expected exactly ${fam.faqs}`, page);
+    for (const n of [...webPages, ...datasets, ...faqs]) {
       if (n.inLanguage !== want)
         fail(`${fam.name} ${n["@type"]} inLanguage "${n.inLanguage}" is not the document locale "${want}"`, page);
       if ("aggregateRating" in n)

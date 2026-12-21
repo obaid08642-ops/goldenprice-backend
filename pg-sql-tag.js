@@ -5,6 +5,7 @@
 // JS arrays (TEXT[] columns, unnest(${days}::text[])), Date, null.
 // Returns rows array, same as the Neon driver.
 import pg from "pg";
+import { poolOptions, attachPoolErrorHandler } from "./pool-config.js";
 
 const FRAGMENT = Symbol("sql-fragment");
 
@@ -45,12 +46,9 @@ export function makeSql(pool) {
 }
 
 export function createPool(connectionString) {
-  return new pg.Pool({
-    connectionString,
-    // Prisma pooled endpoint (pooled.db.prisma.io) for the app.
-    ssl: { rejectUnauthorized: false },
-    max: 5, // app is batched every 15 min; small pool protects op budget
-    idleTimeoutMillis: 30_000,
-    connectionTimeoutMillis: 10_000,
-  });
+  // Bounded options + idle-error handler live in pool-config.js: a stuck
+  // query times out instead of pinning a connection forever, and an
+  // idle-client error recycles that connection instead of crashing the
+  // process as an unhandled 'error' event.
+  return attachPoolErrorHandler(new pg.Pool(poolOptions(connectionString)));
 }

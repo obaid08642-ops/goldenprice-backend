@@ -127,8 +127,8 @@ const jsonld = [
     // that bound still show in full.
     const age = (sec: number) => (!Number.isFinite(sec) || sec < 0 || sec > (Date.now() - Date.UTC(2000, 0, 1)) / 1000 ? "—" : sec < 60 ? `${Math.floor(sec)}s` : sec < 3600 ? `${Math.floor(sec / 60)}m` : sec < 86400 ? `${Math.floor(sec / 3600)}h` : `${Math.floor(sec / 86400)}d`);
     let loadBusy = false; // 0153: interval + visibilitychange could overlap a slow fetch; an older response then overwrote a newer one
-    async function load() {
-      if (loadBusy) return;
+    async function load(): Promise<boolean> {
+      if (loadBusy) return true; // a poll is already in flight: not a failure, no backoff
       loadBusy = true;
       const ctl = new AbortController();
       const tm = setTimeout(() => ctl.abort(), 15_000);
@@ -142,15 +142,28 @@ const jsonld = [
           return `<tr><th scope="row">${name}</th><td class="n">${age(sec)}</td><td><span class="sdot ${fresh ? "fresh" : "stale"}"></span>${fresh ? ui.fresh : ui.stale}</td></tr>`;
         }).join("");
         if (body.innerHTML !== html) body.innerHTML = html; // 0310: 60 s poll re-parsed the whole table even when no age bucket moved
+        return true;
       } catch {
         // 0315: a repeated failure re-parsed the identical error row
         // every 60 s poll (the success path got its skip in 0310).
         const errHtml = `<tr><td colspan="3" class="k">${ui.error}</td></tr>`;
         if (body.innerHTML !== errHtml) body.innerHTML = errHtml;
+        return false;
       } finally { clearTimeout(tm); loadBusy = false; }
     }
-    load();
-    setInterval(() => { if (!document.hidden) load(); }, 60_000); // 0130: no polling from hidden tabs (live.ts pattern); refresh on return
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+    // Scale (2026-12-21): was a fixed setInterval — no jitter (every
+    // open tab that landed together polled in lockstep) and no failure
+    // backoff (during an API outage every tab kept hitting it at full
+    // cadence forever). Timeout chain like live.ts: +-15% jitter (cap
+    // +-30 s) around the nominal delay, x2 backoff to 5 min on failure,
+    // reset on success; hidden tabs do not poll or reschedule and
+    // catch up immediately on return (0130 behaviour preserved).
+    let pollDelay = 60_000;
+    let pollTimer: ReturnType<typeof setTimeout> | undefined;
+    const schedule = () => { clearTimeout(pollTimer); const j = Math.min(pollDelay * 0.15, 30_000); pollTimer = setTimeout(tick, pollDelay + (Math.random() * 2 - 1) * j); };
+    const run = async () => { const ok = await load(); pollDelay = ok ? 60_000 : Math.min(pollDelay * 2, 300_000); schedule(); return ok; };
+    const tick = () => { if (!document.hidden) void run(); };
+    void run();
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { pollDelay = 60_000; tick(); } });
   </script>
 </Base>
