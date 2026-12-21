@@ -27,6 +27,11 @@
 //     "price today + language-name" template, and entity collisions
 //     (TSX Venture, Hindi train/snake, BNBR, LVMH fashion prize, Swedish
 //     word in Danish) cannot return; manifest layer pinned, negative tests.
+// 17. Big4 review 2026-12-21: ledger delta 18 (-247 confirmed/not-found/
+//     wrong-entity, +65 zh/hi extra, inside 64745, pending=0), _phase3b
+//     install (214 clean non-snippet/verified phrases, combined cap 3,
+//     citations, anchors), denylist brands added + literal-context
+//     exceptions for overbroad patterns, negative tests.
 // 11. Install guards: cap 8/slug/combo, no normalized duplicates, slugs
 //     exist in catalog.js, length bound, SKIP keys empty, counters.
 import fs from "node:fs";
@@ -107,11 +112,23 @@ for (const pat of REQUIRED_STAR) if (!(deny["*"] ?? []).includes(pat)) fail(`den
 // diverge (Phase 2: the old lowercase-only form here missed phrase-initial
 // matches the engine caught, e.g. the leading-space year patterns).
 const normS = (s) => String(s).toLowerCase().replace(/\s+/g, " ").trim();
-const deniedHit = (lang, s) => { const p = normS(s); return [...(deny["*"] ?? []), ...(deny[lang] ?? [])].some((pat) => pat && p.includes(normS(pat))); };
+// Literal-context exceptions (denylist "_exceptions", 2026-12-21): mirror
+// kw2.ts isDenied exactly — remove listed contexts before the pattern
+// check so innocent matches pass and second real occurrences still deny.
+const denyExceptions = deny["_exceptions"] ?? {};
+const deniedInKey = (key, p, skip) => (deny[key] ?? []).some((pat) => {
+  if (!pat) return false;
+  const np = normS(pat);
+  if (skip && skip.has(np)) return false;
+  let rest = p;
+  for (const ctx of denyExceptions[key]?.[np] ?? []) rest = rest.split(normS(ctx)).join(" ");
+  return rest.includes(np);
+});
+const deniedHit = (lang, s) => { const p = normS(s); return deniedInKey("*", p) || deniedInKey(lang, p); };
 // A kw atom that IS the vocabulary word itself (e.g. ur kw.forecast = the Urdu
 // word for forecast) is vocabulary, not a phrase: composed phrases built from
 // it are still filtered at compose/render time by isDenied in kw2.ts.
-const deniedPhraseHit = (lang, s) => { const p = normS(s); return [...(deny["*"] ?? []), ...(deny[lang] ?? [])].some((pat) => pat && normS(pat) !== p && p.includes(normS(pat))); };
+const deniedPhraseHit = (lang, s) => { const p = normS(s); return ["*", lang].some((key) => (deny[key] ?? []).some((pat) => pat && normS(pat) !== p && deniedInKey(key, p, new Set((deny[key] ?? []).filter((x) => normS(x) === p).map(normS))))); };
 const titleKeys = ["title", "desc", "title_idx", "desc_idx", "tail_title", "tail_desc", "list_title", "list_desc"];
 // 0325: missing/emptied dict dirs, keyword dir or records dir used to
 // skip their sections silently (vacuous pass). Censuses below fail loud;
@@ -201,7 +218,7 @@ for (const [k, pats] of Object.entries(f7fIdx)) {
 const deniedHitScoped = (lang, s, slug) => {
   const p = normS(s);
   const skip = slug === "gold" ? new Set([...(f7fIdx["*"] ?? []), ...(f7fIdx[lang] ?? [])].map(normS)) : null;
-  return [...(deny["*"] ?? []), ...(deny[lang] ?? [])].some((pat) => pat && !(skip && skip.has(normS(pat))) && p.includes(normS(pat)));
+  return deniedInKey("*", p, skip) || deniedInKey(lang, p, skip);
 };
 {
   let goldRec; try { goldRec = JSON.parse(read("src/data/kw2/records/gold.json")); } catch { goldRec = null; }
@@ -279,7 +296,7 @@ const deniedHitScoped = (lang, s, slug) => {
     const ledger = man.layers?.evidence_ledger_2026_12_18 ?? {};
     const inside = ledger.catalogue_inside ?? {};
     const insideParts = (inside.ready_at_gates ?? 0) + (inside.conditional ?? 0) + (inside.blocked ?? 0) + (inside.already_in_existing_layers ?? 0) + (inside.weak_classified ?? 0);
-    if (inside.unique_phrases !== 64927 || insideParts !== 64927) fail(`surfaces manifest: catalogue-inside ledger must reconcile to 64927 (got ${inside.unique_phrases}/${insideParts})`);
+    if (inside.unique_phrases !== 64745 || insideParts !== 64745) fail(`surfaces manifest: catalogue-inside ledger must reconcile to 64745 (got ${inside.unique_phrases}/${insideParts})`);
     // Owner decision 2026-12-18: weak is fully classified, never pending.
     if ((inside.pending_classification_excluded ?? 0) !== 0) fail("surfaces manifest: weak must be fully classified (pending inside must stay 0)");
     if ((inside.ready_existing_local_forms ?? 0) + (inside.ready_new_surface_low_risk ?? 0) !== inside.ready_at_gates) fail("surfaces manifest: ready split must equal ready_at_gates");
@@ -568,7 +585,7 @@ const deniedHitScoped = (lang, s, slug) => {
         if (v && !v.startsWith("blocked language")) fail(`local-forms ${combo}/${slug}: ${v}`);
       }
     }
-    for (const table of ["_phase3", "_cond43", "_cond48"])
+    for (const table of ["_phase3", "_phase3b", "_cond43", "_cond48"])
       for (const [lang, bySlugT] of Object.entries(forms[table] ?? {}))
         for (const [slug, rows] of Object.entries(bySlugT)) for (const row of rows) {
           const v = kwDecisionViolation(lang, slug, row[0], row[1]);
@@ -923,6 +940,213 @@ const deniedHitScoped = (lang, s, slug) => {
   if (s16.publishable !== false || s16.displayable_today !== 0)
     fail("suspects121 manifest: publishable/displayable_today must stay false/0 until publish + live markers");
   console.log(`kw2 suspects121 guard: examined=${rows16.length} fail=${fail16} fixed=5 removed=15 sound_untouched=78 unresolved_untouched=21 negative_tests=${NEG16.length}`);
+}
+
+
+// --- Big4 review guard (section 17, 2026-12-21) ---
+// Ledger delta 18 + _phase3b install + denylist repair, from the audit of
+// the 4,837 big4+big4b phrases: 242 audit-confirmed + 2 snippet not_found
+// + 3 wrong_entity deleted, 65 zh/hi extra added (12 snippet-only stay
+// weak), inside 64927 -> 64745, pending=0. 214 clean phrases installed
+// (non-snippet or verified_literal only; ~3,045 unopened snippet phrases
+// stay weak, documented, uninstalled). Denylist: 32 missing competitor
+// brands added to "*", and 7 overbroad patterns (hi वाले/वाला/सब,
+// zh 价格表/a今, apple pay, binance) fixed with literal-context
+// exceptions — the 66 innocent audit matches must pass, real brand /
+// standalone occurrences must still deny. Negative tests feed synthetic
+// bad rows through the same predicates that validate the installed table.
+{
+  const man17 = JSON.parse(fs.readFileSync(path.join(root, "../docs/seo/phase-8/surfaces-coverage-manifest.json"), "utf8"));
+  const b17 = man17.layers?.big4_review_2026_12_21 ?? {};
+  if (b17.deleted_total !== 247 || b17.audit_confirmed_deleted + b17.snippet_not_found_deleted + b17.snippet_wrong_entity_deleted !== 247)
+    fail("big4-review manifest: deletions must be 247 = 242 confirmed + 2 not_found + 3 wrong_entity");
+  if (b17.zh_hi_extra_added !== 65 || b17.added_weak + b17.added_strong !== 65 || b17.added_snippet_only_weak !== 12)
+    fail("big4-review manifest: zh/hi additions must be 65 = 60 weak + 5 strong, 12 snippet-only weak");
+  if (b17.ledger_inside_before - b17.deleted_total + b17.zh_hi_extra_added !== b17.ledger_inside_after || b17.ledger_inside_after !== 64745)
+    fail("big4-review manifest: ledger equation 64927 - 247 + 65 = 64745 must reconcile");
+  if (b17.pending !== 0 || b17.publishable !== false || b17.displayable_today !== 0)
+    fail("big4-review manifest: pending/publishable/displayable_today must stay 0/false/0");
+  if (b17.snippet_unopened_documented_weak !== 3045)
+    fail("big4-review manifest: unopened snippet phrases must stay documented at 3045 weak/uninstalled");
+  const inst17 = b17.install ?? {};
+  if (inst17.snippet_only_installed !== 0 || inst17.blocked_langs_installed !== 0)
+    fail("big4-review manifest: snippet-only and blocked-language installs must stay 0");
+  // Denylist brands + exceptions structure.
+  const BRANDS17 = ["bitget","bybit","okx","欧易","coincodex","indmoney","liveworldmarket","morningstar","coinotag","coinglass","barchart","tradingkey","capticker","thinkmarkets","曲合网","大宗行情中心","groww","newstak","lesprom","tyrian trade","fxempire","testfolio","ifcm","dealplexus","easy sahm","paribu","candlegram","de belegger","استثمار دي بي","gate.io","| gate","fmp"];
+  for (const b of BRANDS17) if (!(deny["*"] ?? []).includes(b)) fail(`big4-review guard: denylist["*"] missing competitor brand: ${b}`);
+  const exc17 = deny["_exceptions"] ?? {};
+  let excPatterns = 0;
+  for (const [k, byPat] of Object.entries(exc17)) {
+    if (k !== "*" && !langCodes.includes(k)) fail(`denylist _exceptions: unregistered language key: ${k}`);
+    for (const [pat, ctxs] of Object.entries(byPat)) {
+      excPatterns++;
+      if (!(deny[k] ?? []).includes(pat)) fail(`denylist _exceptions[${k}]: pattern not in deny[${k}]: ${pat}`);
+      if (!Array.isArray(ctxs) || !ctxs.length) fail(`denylist _exceptions[${k}][${pat}]: no contexts`);
+      for (const ctx of ctxs ?? []) {
+        if (normS(ctx) !== ctx) fail(`denylist _exceptions[${k}][${pat}]: context not normalized: ${ctx}`);
+        if (!ctx.includes(pat)) fail(`denylist _exceptions[${k}][${pat}]: context does not contain the pattern: ${ctx}`);
+      }
+    }
+  }
+  if (excPatterns !== 7 || b17.denylist_exception_patterns !== 7)
+    fail(`big4-review guard: exception patterns must stay 7 (got ${excPatterns})`);
+  if (b17.denylist_brands_added !== BRANDS17.length)
+    fail("big4-review manifest: denylist_brands_added drift");
+  // _phase3b positive validation, mirroring Phase 3 (section 12).
+  const blocked17 = new Set(man17.blocked_langs_until_native_for_surfaces ?? []);
+  const catalogSrc17 = fs.readFileSync(path.join(root, "../catalog.js"), "utf8");
+  const catalogSlugs17 = new Set([...catalogSrc17.matchAll(/(?:^|\s)(?:a|crypto|index|stock|fx)\("[^"]+",\s*"([^"]+)"/g)].map((m) => m[1]));
+  const ANSWERABLE17 = new Set(["price-today", "country-local-currency", "unit-karat-weight", "chart-history", "converter-calculator"]);
+  const PRECIOUS17 = new Set(["gold", "silver", "platinum", "palladium"]);
+  const anchor17 = (slug, intent) =>
+    intent === "price-today" || intent === "country-local-currency" ? "hero"
+    : intent === "chart-history" ? "chartbox"
+    : intent === "unit-karat-weight" ? (PRECIOUS17.has(slug) ? "weights" : "side")
+    : intent === "converter-calculator" ? (slug === "gold" ? "gold-calc" : slug === "silver" ? "weights" : slug === "eur-usd" || slug === "usd-egp" ? "rates-converter" : "side")
+    : null;
+  // One predicate for installed rows AND negative tests. priorRows =
+  // phase3+cond43+cond48 rows already in the cell (cap + intent diversity
+  // + duplicates are judged against them).
+  const big4Violation = (lang, slug, phrase, intent, anchor, evidence, priorRows = []) => {
+    if (!["ar", "en", "zh", "hi"].includes(lang)) return `language ${lang} outside the big4 install scope`;
+    if (blocked17.has(lang)) return `blocked language ${lang} installed before native review`;
+    if (!ANSWERABLE17.has(intent)) return `intent ${intent} is conditional/unanswerable: ${phrase}`;
+    if (anchor !== anchor17(slug, intent)) return `anchor ${anchor} does not answer intent ${intent} (expected ${anchor17(slug, intent)}): ${phrase}`;
+    if (evidence !== "opened_non_snippet" && evidence !== "verified_literal")
+      return `evidence ${evidence} is not opened/verified (unopened snippet must stay uninstalled): ${phrase}`;
+    if (deniedHitScoped(lang, phrase, slug)) return `denylisted phrase installed: ${phrase}`;
+    if (phrase.length > 90 || phrase.split(/\s+/).length > 12 || phrase.includes("|") || phrase.includes("_"))
+      return `phrase too long or title fragment: ${phrase}`;
+    if (priorRows.length >= 3) return `combined cap 3 per asset/language exceeded at ${lang}/${slug}`;
+    if (priorRows.some((r) => r[1] === intent)) return `intent ${intent} already installed in ${lang}/${slug} (max 1 per intent per cell): ${phrase}`;
+    if (priorRows.some((r) => normS(r[0]) === normS(phrase))) return `duplicate vs phase3/cond43/cond48 in ${lang}/${slug}: ${phrase}`;
+    return null;
+  };
+  const NEG17 = [
+    ["B1 bitget zh", "zh", "bitcoin", "如何在 Bitget 查看比特币价格", "price-today", "hero", "opened_non_snippet", [], true],
+    ["B2 bybit en", "en", "ethereum", "Ethereum price on Bybit", "price-today", "hero", "opened_non_snippet", [], true],
+    ["B3 okx zh", "zh", "solana", "欧易 Solana 价格", "price-today", "hero", "opened_non_snippet", [], true],
+    ["B4 gate title suffix", "en", "sp500", "S&P 500 live chart | Gate", "chart-history", "chartbox", "opened_non_snippet", [], true],
+    ["B5 unopened snippet", "ar", "gold", "سعر الذهب اليوم", "price-today", "hero", "snippet_only", [], true],
+    ["B6 blocked ru", "ru", "gold", "цена золота сегодня", "price-today", "hero", "opened_non_snippet", [], true],
+    ["B7 wrong anchor", "en", "bitcoin", "Bitcoin price chart", "chart-history", "hero", "opened_non_snippet", [], true],
+    ["B8 unanswerable intent", "en", "bitcoin", "Where to buy Bitcoin", "where-to-buy", "hero", "opened_non_snippet", [], true],
+    ["B9 cap exceeded", "en", "gold", "Gold price today", "price-today", "hero", "opened_non_snippet",
+      [["a", "chart-history", "chartbox"], ["b", "unit-karat-weight", "weights"], ["c", "converter-calculator", "gold-calc"]], true],
+    ["B10 intent repeat", "en", "gold", "Gold price now", "price-today", "hero", "opened_non_snippet",
+      [["Gold price today", "price-today", "hero"]], true],
+    ["B11 duplicate", "en", "gold", "Gold price today", "chart-history", "chartbox", "opened_non_snippet",
+      [["gold price today", "price-today", "hero"]], true],
+    ["B12 hi FAQ exception sound", "hi", "gold", "सोने के बारे में अक्सर पूछे जाने वाले सवाल", "price-today", "hero", "opened_non_snippet", [], false],
+    ["B13 hi standalone वाले denied", "hi", "gold", "सोना वाले दिन का भाव", "price-today", "hero", "opened_non_snippet", [], true],
+    ["B14 hi Avalanche name sound", "hi", "avalanche", "अवालांच की कीमत आज", "price-today", "hero", "opened_non_snippet", [], false],
+    ["B15 hi सबसे sound", "hi", "gold", "सबसे सस्ता सोना आज", "price-today", "hero", "opened_non_snippet", [], false],
+    ["B16 hi सब्जी sound", "hi", "onion", "सब्जी मंडी में प्याज का भाव", "price-today", "hero", "opened_non_snippet", [], false],
+    ["B17 zh 价格表现 sound", "zh", "gold", "黄金价格表现今日", "price-today", "hero", "opened_non_snippet", [], false],
+    ["B18 zh 价格表 denied", "zh", "gold", "黄金价格表今日", "price-today", "hero", "opened_non_snippet", [], true],
+    ["B19 zh ADA今日 sound", "zh", "cardano", "ADA今日价格是多少", "price-today", "hero", "opened_non_snippet", [], false],
+    ["B20 apple pay verb sound", "en", "apple", "Does Apple pay dividends?", "price-today", "hero", "opened_non_snippet", [], false],
+    ["B21 apple pay wallet denied", "en", "apple", "Apple Pay wallet price", "price-today", "hero", "opened_non_snippet", [], true],
+    ["B22 binance coin sound", "en", "bnb", "Binance Coin price today", "price-today", "hero", "opened_non_snippet", [], false],
+    ["B23 binance second occurrence denied", "en", "bnb", "Binance Coin price on Binance", "price-today", "hero", "opened_non_snippet", [], true],
+    ["B24 verified snippet sound", "ar", "apple", "ما هو سعر سهم Apple اليوم؟", "price-today", "hero", "verified_literal", [], false],
+  ];
+  for (const [label, lang, slug, phrase, intent, anchor, evidence, prior, mustFail] of NEG17) {
+    const v = big4Violation(lang, slug, phrase, intent, anchor, evidence, prior);
+    if (mustFail && !v) fail(`big4-review negative test not rejected (${label}): ${phrase}`);
+    if (!mustFail && v) fail(`big4-review negative test wrongly rejected (${label}, ${v}): ${phrase}`);
+  }
+  const p3b = forms["_phase3b"];
+  if (!p3b || typeof p3b !== "object" || !Object.keys(p3b).length)
+    fail("local-forms: _phase3b missing or empty (big4-review guard not exercised)");
+  else {
+    const cited17 = new Map();
+    for (const f of fs.readdirSync(recDir).filter((x) => x.endsWith(".json"))) {
+      let rec; try { rec = JSON.parse(read(`src/data/kw2/records/${f}`)); } catch { continue; }
+      for (const e of rec.phase3b ?? []) {
+        if (!e.citation || !/^https?:\/\//.test(e.citation)) fail(`records/${f}: phase3b phrase without citation (${e.lang}): ${e.form}`);
+        if (e.snippet_only !== false) fail(`records/${f}: phase3b phrase must declare snippet_only=false (${e.lang}): ${e.form}`);
+        const key = `${e.lang}|${normS(e.form ?? "")}`;
+        if (!cited17.has(rec.slug)) cited17.set(rec.slug, new Map());
+        if (cited17.get(rec.slug).has(key)) fail(`records/${f}: duplicate phase3b citation (${e.lang}): ${e.form}`);
+        cited17.get(rec.slug).set(key, e);
+      }
+    }
+    const existing17 = new Map();
+    for (const [combo, bySlug] of Object.entries(forms)) {
+      if (combo.startsWith("_")) continue;
+      const lang = combo.split("-")[0];
+      for (const [slug, arr] of Object.entries(bySlug)) {
+        const k = `${lang}|${slug}`;
+        if (!existing17.has(k)) existing17.set(k, new Set());
+        for (const ph of arr) existing17.get(k).add(normS(ph));
+      }
+    }
+    let total17 = 0; const byLang17 = {}, byIntent17 = {}, bySlug17 = {}, byStrength17 = {};
+    let verified17 = 0; const wired17 = new Set();
+    for (const [lang, bySlugB] of Object.entries(p3b)) {
+      if (!langCodes.includes(lang)) fail(`_phase3b: language ${lang} not registered`);
+      for (const [slug, rows] of Object.entries(bySlugB)) {
+        if (!catalogSlugs17.has(slug)) fail(`_phase3b ${lang}/${slug}: slug not in catalog (can never render)`);
+        if (!Array.isArray(rows) || !rows.length) { fail(`_phase3b ${lang}/${slug}: empty cell`); continue; }
+        const prior = [
+          ...(forms["_phase3"]?.[lang]?.[slug] ?? []),
+          ...(forms["_cond43"]?.[lang]?.[slug] ?? []),
+          ...(forms["_cond48"]?.[lang]?.[slug] ?? []),
+        ];
+        if (rows.length + prior.length > 3)
+          fail(`_phase3b ${lang}/${slug}: ${rows.length} phrases + ${prior.length} phase3/cond exceeds combined cap 3`);
+        const cellRows = [...prior];
+        for (const row of rows) {
+          if (!Array.isArray(row) || row.length !== 3 || row.some((x) => typeof x !== "string" || !x)) {
+            fail(`_phase3b ${lang}/${slug}: row is not [phrase, intent, anchor]: ${JSON.stringify(row)}`); continue;
+          }
+          const [phrase, intent, anchor] = row;
+          const cit = cited17.get(slug)?.get(`${lang}|${normS(phrase)}`);
+          const v = big4Violation(lang, slug, phrase, intent, anchor, cit?.evidence, cellRows);
+          if (v) fail(`_phase3b ${lang}/${slug}: ${v}`);
+          if (existing17.get(`${lang}|${slug}`)?.has(normS(phrase)))
+            fail(`_phase3b ${lang}/${slug}: duplicates an installed local form: ${phrase}`);
+          if (!cit) fail(`_phase3b ${lang}/${slug}: no citation in records/${slug}.json phase3b: ${phrase}`);
+          else {
+            if (cit.intent !== intent || cit.anchor !== anchor)
+              fail(`_phase3b ${lang}/${slug}: record citation intent/anchor mismatch for: ${phrase}`);
+            wired17.add(`${slug}|${lang}|${normS(phrase)}`);
+            byStrength17[cit.strength] = (byStrength17[cit.strength] ?? 0) + 1;
+            if (cit.evidence === "verified_literal") verified17++;
+          }
+          cellRows.push(row);
+          total17++; byLang17[lang] = (byLang17[lang] ?? 0) + 1;
+          byIntent17[intent] = (byIntent17[intent] ?? 0) + 1;
+          bySlug17[slug] = (bySlug17[slug] ?? 0) + 1;
+        }
+      }
+    }
+    for (const [slug, m] of cited17) for (const [key, e] of m)
+      if (!wired17.has(`${slug}|${key}`)) fail(`records/${slug}.json: phase3b citation declared but not wired in _phase3b (${e.lang}): ${e.form}`);
+    const eq17 = (label, actual, expected) => {
+      const keys = new Set([...Object.keys(actual), ...Object.keys(expected ?? {})]);
+      for (const k of keys) if ((actual[k] ?? 0) !== (expected?.[k] ?? 0))
+        fail(`big4-review manifest: ${label}[${k}] drift (manifest ${expected?.[k] ?? 0} vs actual ${actual[k] ?? 0})`);
+    };
+    if (inst17.phrases !== total17) fail(`big4-review manifest: phrases drift (manifest ${inst17.phrases} vs actual ${total17})`);
+    eq17("by_lang", byLang17, inst17.by_lang);
+    eq17("by_intent", byIntent17, inst17.by_intent);
+    eq17("by_slug", bySlug17, inst17.by_slug);
+    eq17("strength", byStrength17, inst17.strength);
+    if (inst17.verified_literal_installed !== verified17)
+      fail(`big4-review manifest: verified_literal_installed drift (manifest ${inst17.verified_literal_installed} vs actual ${verified17})`);
+    if (inst17.slugs !== Object.keys(bySlug17).length) fail("big4-review manifest: slugs drift");
+    const lf17 = man17.layers?.installed_local_forms?.phrases ?? 0;
+    const p3Total17 = Object.values(forms["_phase3"] ?? {}).reduce((n, by) => n + Object.values(by).reduce((m, r) => m + r.length, 0), 0);
+    const c43Total17 = Object.values(forms["_cond43"] ?? {}).reduce((n, by) => n + Object.values(by).reduce((m, r) => m + r.length, 0), 0);
+    const c48Total17 = Object.values(forms["_cond48"] ?? {}).reduce((n, by) => n + Object.values(by).reduce((m, r) => m + r.length, 0), 0);
+    if (inst17.total_installed_evidenced_in_code !== lf17 + p3Total17 + total17 + c43Total17 + c48Total17)
+      fail("big4-review manifest: total_installed_evidenced_in_code must equal local-forms + phase3 + phase3b + cond43 + cond48");
+    if (!kw2.includes('forms["_phase3b"]') || !kw2.includes("phase3bFor")) fail("kw2.ts: phase3bFor accessor missing");
+    if (!page.includes("phase3bFor")) fail("AssetPage.astro: phase3bFor wiring missing");
+    console.log(`kw2 big4-review install: phrases=${total17} by_lang=${Object.entries(byLang17).map(([k, v]) => `${k}:${v}`).join(",")} slugs=${Object.keys(bySlug17).length} verified_literal=${verified17} snippet_unopened_weak=3045 negative_tests=${NEG17.length} publishable=false displayable_today=0`);
+  }
 }
 
 console.log(bad ? `check-kw2: ${bad} problem(s)` : `check-kw2: OK (${kw2Files.length} kw2 tables, SKIP=${skipA || "(none)"}, ${Object.keys(qs).filter((k) => !k.startsWith("_")).length} question-stem languages)`);

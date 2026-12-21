@@ -161,3 +161,11 @@
 
 - big4b second deepening 2026-12-21: raw 2011, gate kept 1629 (strong 180, weak 1449; ar 342, en 773, zh 275, hi 239; snippet-only 1405), 382 duplicates skipped.
 - Catalogue-inside ledger: 63298 -> 64927 in 12168/30555 cells; total 74254; pending=0, publishable=false, displayable_today=0, native review 0/97.
+
+## Big4 review 2026-12-21 (ledger delta 18 + _phase3b install)
+
+- Audit of the 4,837 big4+big4b phrases: 242 confirmed defects deleted (154 competitor/platform brands, 64 generic section headings, 3 wrong-language, 9 literal duplicates, 14 broken), plus snippet re-open deletions 2 not_found + 3 wrong_entity (arbitrum page carried ETH data); total deleted 247 (ar 46, en 78, zh 107, hi 16; weak 183, strong 64). Parallel/free/black-market: 0.
+- zh/hi extra added: 65 (zh 34, hi 31; strong 5, weak 60; 12 snippet-only stay weak). Catalogue-inside ledger 64927 -> 64745; total 74254 -> 74072; pending=0, publishable=false, displayable_today=0, native review 0/97.
+- Snippet honesty: verified_literal 143 (65 big4 + 78 big4b); opened-but-cannot_open 26; unopened 3045 (1748 + 1297) stay weak, documented, uninstalled — not claimed verified.
+- Install `_phase3b`: 214 clean phrases (ar 41, en 42, zh 82, hi 49; strong 103, weak 111; 10 verified_literal snippet, rest opened non-snippet) across 151 cells / 77 slugs, answerable intents only (price-today 93, chart-history 74, converter-calculator 40, unit-karat-weight 7), combined cap 3/lang/slug with phase3+cond43+cond48, max 1 per intent per cell, citations in records "phase3b", blocked ru/uk/pl/cs/el 0, +0 dist files.
+- Denylist repair: 32 missing competitor brands added to "*" (Bitget/Bybit/OKX/欧易/CoinCodex/INDmoney/LiveWorldMarket/Morningstar/COINOTAG/CoinGlass/Barchart/TradingKey/CapTicker/THINKMARKETS/FMP/曲合网/大宗行情中心/Groww/NewsTak/Lesprom/Tyrian Trade/FXEmpire/Testfolio/IFCM/DealPlexus/Easy Sahm/Paribu/Candlegram/De Belegger/استثمار دي بي/Gate.io/| Gate); 1 installed id-id/coal Barchart local form removed (3627 -> 3626). Overbroad patterns fixed with literal-context exceptions (`_exceptions`): hi वाले (FAQ template), वाला (अवालांच), सब (सबसे/सब्जी), zh 价格表 (价格表现), zh a今 (ADA今日), apple pay as verb, binance in Binance Coin — the 66 innocent audit matches pass, standalone/second occurrences still deny. Guard: check-kw2 section 17, 24 negative tests.

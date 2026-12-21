@@ -315,6 +315,43 @@
    "bikezel"
   ]
  },
+ "_exceptions_note": "2026-12-21 big4 review: overbroad patterns that matched innocent phrases keep denying, except inside the listed literal contexts (the context is removed before the pattern check, so a second real occurrence still denies). hi वाले in the FAQ template, वाला inside अवालांच (Avalanche), सब inside सबसे/सब्जी, zh 价格表 inside 价格表现, zh a今 from ADA+今日 adjacency, apple pay as a verb (Does Apple pay dividends?), binance inside Binance Coin (the asset's former name). Guarded by check-kw2 section 17 with negative tests. Missing competitor brands from the same audit were added to '*'.",
+ "_exceptions": {
+  "*": {
+   "apple pay": [
+    "does apple pay",
+    "apple pay dividends",
+    "apple pay dividend"
+   ],
+   "binance": [
+    "binance coin"
+   ]
+  },
+  "hi": {
+   "वाले": [
+    "पूछे जाने वाले",
+    "जाने वाले सवाल",
+    "जाने वाले प्रश्न",
+    "वाले आम सवाल"
+   ],
+   "वाला": [
+    "अवालांच"
+   ],
+   "सब": [
+    "सबसे",
+    "सब्जी",
+    "सब्ज़ी"
+   ]
+  },
+  "zh": {
+   "价格表": [
+    "价格表现"
+   ],
+   "a今": [
+    "ada今日"
+   ]
+  }
+ },
  "*": [
   "bloomberg",
   "tradingview",
@@ -452,7 +489,39 @@
   "stainless",
   "black market",
   "parallel market",
-  "free market"
+  "free market",
+  "bitget",
+  "bybit",
+  "okx",
+  "欧易",
+  "coincodex",
+  "indmoney",
+  "liveworldmarket",
+  "morningstar",
+  "coinotag",
+  "coinglass",
+  "barchart",
+  "tradingkey",
+  "capticker",
+  "thinkmarkets",
+  "曲合网",
+  "大宗行情中心",
+  "groww",
+  "newstak",
+  "lesprom",
+  "tyrian trade",
+  "fxempire",
+  "testfolio",
+  "ifcm",
+  "dealplexus",
+  "easy sahm",
+  "paribu",
+  "candlegram",
+  "de belegger",
+  "استثمار دي بي",
+  "gate.io",
+  "| gate",
+  "fmp"
  ],
  "fr": [
   "ordinateur portable",
