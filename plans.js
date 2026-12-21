@@ -46,16 +46,24 @@ export const LEGACY_PLANS = {
 // PLAN_CREDIT_EFFECTIVE_AT in the environment) so anyone who paid under
 // the old ladder is covered.
 export const PLAN_CREDIT_EFFECTIVE_AT = "2026-12-11T00:00:00Z";
+// Own-property plan lookup: PLANS["constructor"] / LEGACY_PLANS["toString"]
+// resolve through Object.prototype, so a prototype-colliding plan name used
+// to yield a function instead of a plan — effectiveLimits then returned no
+// limits at all (every cap comparison against undefined passes, i.e.
+// unlimited) and validateScopes accepted it. Only own keys are plans.
+const ownPlan = (table, plan) =>
+  typeof plan === "string" && Object.hasOwn(table, plan) ? table[plan] : undefined;
+
 export function isGrandfathered(plan, approvedAt, effectiveAt = PLAN_CREDIT_EFFECTIVE_AT) {
-  if (!plan || plan === "free" || !LEGACY_PLANS[plan] || !approvedAt) return false;
+  if (!plan || plan === "free" || !ownPlan(LEGACY_PLANS, plan) || !approvedAt) return false;
   const t = new Date(approvedAt).getTime(), e = new Date(effectiveAt).getTime();
   return Number.isFinite(t) && Number.isFinite(e) && t < e;
 }
 /** Limits that actually apply to a key: new ladder, or grandfathered max. */
 export function effectiveLimits(plan, approvedAt, effectiveAt) {
-  const p = PLANS[plan] || PLANS.free;
+  const p = ownPlan(PLANS, plan) || PLANS.free;
   if (!isGrandfathered(plan, approvedAt, effectiveAt)) return { ...p, grandfathered: false };
-  const l = LEGACY_PLANS[plan];
+  const l = ownPlan(LEGACY_PLANS, plan);
   return { ...p, daily: Math.max(p.daily, l.daily), perMin: Math.max(p.perMin, l.perMin),
     monthly: Math.max(p.monthly, l.monthly), bandwidthMB: null, grandfathered: true };
 }
@@ -83,17 +91,20 @@ export function creditCostFor(pathname, body) {
 export const KINDS = ["precious", "industrial", "energy", "agri", "crypto", "stock", "index", "forex"];
 /** scopes: ["all"] | ["kind:crypto", ...] | ["sym:GOLD", ...]; returns null when valid or an error string */
 export function validateScopes(plan, scopes, bySym, localCountries = []) {
-  const p = PLANS[plan];
+  const p = ownPlan(PLANS, plan);
   if (!p || !Array.isArray(scopes) || !scopes.length || scopes.length > 60) return "choose what you need";
   let syms = 0;
   for (const s of scopes) {
+    // Scopes arrive as caller JSON: a non-string entry used to throw
+    // TypeError (500) instead of returning the validation error.
+    if (typeof s !== "string") return `bad scope ${String(s)}`;
     if (s === "all") { if (p.kinds) return "all assets needs the Pro or Business plan"; continue; }
     if (s.startsWith("cc:")) { const cc = s.slice(3).toUpperCase(); if (plan !== "local") return "country scopes need the Local plan"; if (!localCountries.includes(cc)) return `no local dataset for ${cc}`; continue; }
     if (s.startsWith("kind:")) { const k = s.slice(5); if (!KINDS.includes(k)) return `unknown category ${s}`; if (p.kinds && !p.kinds.includes(k)) return `the ${p.name} plan does not include the ${k} category`; continue; }
-    if (s.startsWith("sym:")) { const c = bySym[s.slice(4)]; if (!c) return `unknown asset ${s}`; if (p.kinds && !p.kinds.includes(c.kind)) return `the ${p.name} plan does not include ${s.slice(4)}`; syms++; continue; }
+    if (s.startsWith("sym:")) { const c = bySym && Object.hasOwn(bySym, s.slice(4)) ? bySym[s.slice(4)] : undefined; if (!c) return `unknown asset ${s}`; if (p.kinds && !p.kinds.includes(c.kind)) return `the ${p.name} plan does not include ${s.slice(4)}`; syms++; continue; }
     return `bad scope ${s}`;
   }
   if (plan === "starter" && syms > 25) return "Starter: up to 25 assets";
   return null;
 }
-export const inScope = (scopes, c) => scopes.includes("all") || scopes.includes(`kind:${c.kind}`) || scopes.includes(`sym:${c.sym}`);
+export const inScope = (scopes, c) => Array.isArray(scopes) && (scopes.includes("all") || scopes.includes(`kind:${c.kind}`) || scopes.includes(`sym:${c.sym}`));
