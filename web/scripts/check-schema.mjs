@@ -20,7 +20,7 @@ const ALLOWED = new Set(["Organization", "WebSite", "WebPage", "AboutPage", "Con
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}/;
 const errs = [];
 const typeCount = {};
-let pages = 0, blocks = 0, nodes = 0;
+let pages = 0, blocks = 0, nodes = 0, developersPages = 0;
 
 const fail = (page, msg) => { if (errs.length < 400) errs.push(`${page}: ${msg}`); };
 
@@ -208,6 +208,7 @@ function checkFile(file) {
   let canonicalOrigin = "";
   try { canonicalOrigin = new URL(canonHref).origin; } catch { /* relative/absent canonical: the family guard above fails loud */ }
   const ctx = { title, text: null, pagePath: page, canonicalOrigin };
+  const pageNodes = [];
   // Any attribute order/extra attrs/either quote: a JSON-LD block the guard
   // cannot see is a block it silently passes unchecked.
   const re = /<script\b[^>]*?(?<![-\w])type\s*=\s*["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
@@ -219,12 +220,55 @@ function checkFile(file) {
     const list = Array.isArray(parsed) ? parsed : [parsed];
     for (const node of list) {
       nodes++;
+      pageNodes.push(node);
       const ctxOk = (Array.isArray(node["@context"]) ? node["@context"] : [node["@context"]]).some((c) => String(c ?? "").startsWith("https://schema.org"));
       if (!ctxOk) fail(page, `node @context is not schema.org: ${JSON.stringify(node["@context"])}`);
       deepScan(node, page, node["@type"] ?? "?");
       if (node["@type"] === "FAQPage" && ctx.text === null) ctx.text = visibleText(html);
       checkNode(node, page, ctx);
       checkCanonicalHost(node, page, ctx);
+    }
+  }
+  // Developers page-identity pin (audit 2026-12-21): the all-language
+  // developers family and its static en shadow carried WebAPI/
+  // DataCatalog/FAQPage/Service nodes but no WebPage and no
+  // BreadcrumbList. Exactly one of each now, named by the page title
+  // without the " | Radar Price" <title> suffix, on the canonical
+  // origin, with no dateModified (no checked date is printed) and no
+  // aggregateRating (deepScan above already forbids it everywhere).
+  if (/^\/[^/]+\/developers\/$/.test(page)) {
+    developersPages++;
+    const lang = page.split("/")[1];
+    const wp = pageNodes.filter((n) => n["@type"] === "WebPage");
+    const bc = pageNodes.filter((n) => n["@type"] === "BreadcrumbList");
+    if (wp.length !== 1) fail(page, `developers pin: expected exactly 1 WebPage node, found ${wp.length}`);
+    if (bc.length !== 1) fail(page, `developers pin: expected exactly 1 BreadcrumbList node, found ${bc.length}`);
+    const wantName = norm(title).replace(/\s*\|\s*Radar Price$/, "");
+    if (wp.length === 1) {
+      const n = wp[0];
+      if (norm(n.name) !== wantName) fail(page, `developers pin: WebPage name "${norm(n.name)}" != <title> without site suffix "${wantName}"`);
+      if (typeof n.description !== "string" || !n.description.trim()) fail(page, "developers pin: WebPage description empty");
+      if (n.inLanguage !== lang) fail(page, `developers pin: WebPage inLanguage "${n.inLanguage}" != page language "${lang}"`);
+      if (!canonicalOrigin || n.url !== canonicalOrigin + page) fail(page, `developers pin: WebPage url "${n.url}" != canonical "${canonicalOrigin + page}"`);
+      if (n.dateModified != null) fail(page, "developers pin: WebPage dateModified present but the page prints no checked date");
+    }
+    if (bc.length === 1) {
+      const el = bc[0].itemListElement;
+      if (!Array.isArray(el) || el.length !== 2) fail(page, `developers pin: BreadcrumbList must have 2 items, found ${Array.isArray(el) ? el.length : "none"}`);
+      else {
+        if (!canonicalOrigin || el[0].item !== `${canonicalOrigin}/${lang}/`) fail(page, `developers pin: breadcrumb home "${el[0].item}" != "${canonicalOrigin}/${lang}/"`);
+        if (!canonicalOrigin || el[1].item !== canonicalOrigin + page) fail(page, `developers pin: breadcrumb end "${el[1].item}" != canonical "${canonicalOrigin + page}"`);
+        if (norm(el[1].name) !== wantName) fail(page, `developers pin: breadcrumb last name "${norm(el[1].name)}" != "${wantName}"`);
+        if (!norm(el[0].name)) fail(page, "developers pin: breadcrumb home name empty");
+      }
+    }
+    for (const n of [...wp, ...bc]) {
+      const walkUrls = (v) => {
+        if (typeof v === "string" && /^https?:\/\//.test(v) && !v.startsWith("https://schema.org") && canonicalOrigin && !v.startsWith(canonicalOrigin + "/")) fail(page, `developers pin: ${n["@type"]} URL off canonical origin: ${v}`);
+        else if (Array.isArray(v)) v.forEach(walkUrls);
+        else if (v && typeof v === "object") Object.values(v).forEach(walkUrls);
+      };
+      walkUrls(n);
     }
   }
 }
@@ -234,5 +278,7 @@ walk(DIST);
 const census = Object.entries(typeCount).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(" · ");
 if (!pages) { console.log("check-schema: no pages found — gate not exercised"); process.exit(1); } // 0320: empty dist passed OK
 console.log(`check-schema: ${pages} pages, ${blocks} blocks, ${nodes} nodes — ${census}`);
+console.log(`check-schema: developers pin on ${developersPages} pages`);
+if (!developersPages) errs.push("developers pin: no /<lang>/developers/ page in dist — gate not exercised");
 if (errs.length) { console.log("FAIL\n" + errs.slice(0, 40).join("\n") + (errs.length > 40 ? `\n… and ${errs.length - 40} more` : "")); process.exit(1); }
 console.log("OK");

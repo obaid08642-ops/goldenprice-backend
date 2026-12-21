@@ -44,7 +44,16 @@ const faq: [string, string][] = [
   ["Can I get local shop prices instead of just world prices?", "Yes — the Local plan adds per-country retail data through /v1/local: gold and silver taxes, import duties, making charges and bar premiums, each with its official source and verification date, for the countries you pick. Most of these countries are not sold by any other API."],
   ["Can I get historical data?", "Yes, daily history for up to about 5 years for most assets through /v1/chart."],
 ];
+// WebPage + BreadcrumbList (audit 2026-12-21): same page-identity fix as
+// the [lang] page this shadow mirrors — it carried WebAPI/FAQPage/
+// Service nodes but no WebPage and no breadcrumb. Name = title (the
+// <title> is `${title} | ${SITE_NAME}`), URLs on English's canonical
+// host via `site` above. No rating, no upstream provider, no
+// dateModified (no checked date printed). Pinned in
+// scripts/check-schema.mjs.
 const jsonld = [
+  { "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: "en", url: `${site}/en/developers/` },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: SITE_NAME, item: `${site}/en/` }, { "@type": "ListItem", position: 2, name: title, item: `${site}/en/developers/` }] },
   { "@context": "https://schema.org", "@type": "WebAPI", name: `${SITE_NAME} price API`, description, documentation: `${site}/en/developers/`, provider: { "@type": "Organization", name: SITE_NAME }, termsOfService: `${site}/en/terms/` },
   { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   // Same Service + OfferCatalog as the [lang] page (audit 2026-12-17,
