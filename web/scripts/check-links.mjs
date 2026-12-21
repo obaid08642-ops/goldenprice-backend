@@ -250,6 +250,128 @@ for (const file of walk(DIST)) {
   else console.log(`check-links: my-gold JSON-LD pin exercised on ${myGoldPages} page(s)`);
 }
 
+// Legal / data-deletion / status breadcrumb pin (audit 2026-12-21):
+// the [legal] family (about/terms/privacy/disclaimer/cookies/contact/
+// methodology, every language), /{lang}/data-deletion/ and
+// /{lang}/status/ (en/ar) each carried a lone WebPage node (AboutPage/
+// ContactPage subtypes on those two legal slugs) and no BreadcrumbList
+// — the named remainder after the compare/widget, p-index, coins,
+// my-gold, partners and developers families. They now also emit a
+// BreadcrumbList (language home -> page, last name = the page title,
+// i.e. the <title> minus its SITE_NAME suffix) with every URL built
+// from absLangUrl on the language's canonical host (apex for en/ar in
+// both builds, world for world languages; never the build host). This
+// gate already walks every built page and parses the language
+// registry's canonical hosts, so the pin lands here, additive:
+// exactly one page-identity node of the slug's expected type and one
+// BreadcrumbList per built page of these families, canonical on the
+// registry host for that language with the page's own path, identity
+// name = <title> minus its site suffix, description non-empty,
+// inLanguage = lang, url = canonical, breadcrumb exactly
+// language-home -> canonical ending in the identity name, every
+// URL-bearing field of the two nodes on the canonical origin (prose
+// name/description values are not URLs and are not scanned as such),
+// no aggregateRating anywhere in the two nodes (no rating exists to
+// claim), and no dateModified in the breadcrumb — nor in the
+// data-deletion WebPage, whose page prints no checked date. The
+// legal/status WebPage nodes' pre-existing dateModified (the legal
+// pages that print one; the status snapshot time) is real, printed
+// data and stays out of this pin's scope. The layout
+// Organization/WebSite nodes are likewise out of scope — their host
+// is pinned by check-schema. A dist missing any of the three families
+// fails: both builds emit all three routes, so the pin cannot pass
+// vacuously.
+{
+  const decode = (s) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#0*39;|&apos;/g, "'");
+  const FAMILY = /^\/([a-z-]+)\/(about|terms|privacy|disclaimer|cookies|contact|methodology|data-deletion|status)\/$/;
+  const counts = { legal: 0, "data-deletion": 0, status: 0 };
+  const hasKey = (v, key) => {
+    if (Array.isArray(v)) return v.some((x) => hasKey(x, key));
+    if (v && typeof v === "object")
+      return Object.entries(v).some(([k, x]) => k === key || hasKey(x, key));
+    return false;
+  };
+  for (const file of walk(DIST)) {
+    const page = urlOf(file);
+    const m = page.match(FAMILY);
+    if (!m) continue;
+    const [, lang, slug] = m;
+    const family = slug === "data-deletion" || slug === "status" ? slug : "legal";
+    counts[family]++;
+    const label = `${family} (${slug})`;
+    const html = fs.readFileSync(file, "utf8");
+    const titleM = html.match(/<title>([\s\S]*?)<\/title>/i);
+    const title = titleM ? decode(titleM[1]).trim() : "";
+    if (!title) fail(page, `${label} page has no <title>`);
+    const canonM = html.match(/<link\b[^>]*\brel=["']canonical["'][^>]*\bhref=["']([^"']*)["']/i)
+      || html.match(/<link\b[^>]*\bhref=["']([^"']*)["'][^>]*\brel=["']canonical["']/i);
+    const canon = canonM ? decode(canonM[1]) : null;
+    if (!canon) { fail(page, `${label} page has no canonical link`); continue; }
+    let origin, pathname;
+    try { ({ origin, pathname } = new URL(canon)); } catch { fail(page, `${label} canonical "${canon}" is not an absolute URL`); continue; }
+    const regHost = langHost.get(lang);
+    if (!regHost) fail(page, `${label} language "${lang}" is not in the language registry`);
+    else if (origin !== `https://${regHost}`) fail(page, `${label} canonical origin ${origin} is not the canonical host https://${regHost} for "${lang}"`);
+    if (pathname !== page) fail(page, `${label} canonical path ${pathname} does not match the built page ${page}`);
+    const nodes = [];
+    for (const b of html.matchAll(/<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+      try {
+        const parsed = JSON.parse(b[1]);
+        for (const n of Array.isArray(parsed) ? parsed : [parsed]) {
+          if (n && Array.isArray(n["@graph"])) nodes.push(...n["@graph"]);
+          else if (n) nodes.push(n);
+        }
+      } catch { fail(page, `${label} page carries an unparseable JSON-LD block`); }
+    }
+    const wantType = slug === "about" ? "AboutPage" : slug === "contact" ? "ContactPage" : "WebPage";
+    const identity = nodes.filter((n) => ["WebPage", "AboutPage", "ContactPage"].includes(n["@type"]));
+    const crumbs = nodes.filter((n) => n["@type"] === "BreadcrumbList");
+    if (identity.length !== 1 || identity[0]["@type"] !== wantType)
+      fail(page, `${label} page has ${identity.length} page-identity JSON-LD node(s) [${identity.map((n) => n["@type"]).join(", ")}], expected exactly 1 ${wantType}`);
+    if (crumbs.length !== 1) fail(page, `${label} page has ${crumbs.length} BreadcrumbList JSON-LD nodes, expected exactly 1`);
+    const pinned = [...identity, ...crumbs];
+    if (pinned.some((n) => hasKey(n, "aggregateRating")))
+      fail(page, `${label} identity/BreadcrumbList carries an aggregateRating — no rating exists to claim`);
+    if (crumbs.some((n) => hasKey(n, "dateModified")))
+      fail(page, `${label} BreadcrumbList carries a dateModified — the breadcrumb invents no date`);
+    if (slug === "data-deletion" && identity.some((n) => hasKey(n, "dateModified")))
+      fail(page, "data-deletion WebPage carries a dateModified — the page prints no checked date to mirror");
+    const walkUrls = (v, key) => {
+      if (typeof v === "string") {
+        if (key === "name" || key === "description") return;
+        if (/^https?:\/\//.test(v) && v !== "https://schema.org") {
+          let o; try { o = new URL(v).origin; } catch { fail(page, `${label} JSON-LD URL "${v}" is unparseable`); return; }
+          if (o !== origin) fail(page, `${label} JSON-LD URL ${v} is not on the canonical origin ${origin}`);
+        }
+      } else if (Array.isArray(v)) v.forEach((x) => walkUrls(x, key));
+      else if (v && typeof v === "object") Object.entries(v).forEach(([k, x]) => walkUrls(x, k));
+    };
+    pinned.forEach((n) => walkUrls(n, ""));
+    if (identity.length === 1) {
+      const wp = identity[0];
+      if (!wp.name || !(title === wp.name || title.startsWith(`${wp.name} – `)))
+        fail(page, `${label} ${wantType} name "${wp.name}" is not the page title "${title}" minus its site suffix`);
+      if (!wp.description) fail(page, `${label} ${wantType} has no description`);
+      if (wp.inLanguage !== lang) fail(page, `${label} ${wantType} inLanguage "${wp.inLanguage}" is not "${lang}"`);
+      if (wp.url !== canon) fail(page, `${label} ${wantType} url ${wp.url} is not the canonical ${canon}`);
+    }
+    if (crumbs.length === 1) {
+      const items = Array.isArray(crumbs[0].itemListElement) ? crumbs[0].itemListElement : [];
+      const home = `${origin}/${lang}/`;
+      if (items.length !== 2) fail(page, `${label} BreadcrumbList has ${items.length} items, expected exactly 2 (language home -> page)`);
+      else {
+        if (items[0].position !== 1 || items[0].item !== home || !items[0].name)
+          fail(page, `${label} breadcrumb item 1 must be a named language home ${home}, got position=${items[0].position} name="${items[0].name}" item=${items[0].item}`);
+        if (items[1].position !== 2 || items[1].item !== canon || (identity.length === 1 && items[1].name !== identity[0].name))
+          fail(page, `${label} breadcrumb item 2 must end on the canonical with the page title as its name, got position=${items[1].position} name="${items[1].name}" item=${items[1].item}`);
+      }
+    }
+  }
+  for (const [family, n] of Object.entries(counts))
+    if (!n) fail("dist", `no ${family} page in dist — the legal/data-deletion/status breadcrumb pin was not exercised for that family`);
+  console.log(`check-links: legal/data-deletion/status breadcrumb pin exercised on ${counts.legal} legal + ${counts["data-deletion"]} data-deletion + ${counts.status} status page(s)`);
+}
+
 if (!pages) { console.log("check-links: no pages found — gate not exercised"); process.exit(1); } // 0320: empty dist passed OK
 console.log(`check-links: ${pages} pages, ${links} hrefs scanned, ${checked} internal targets checked, ${crossHost} cross-host targets skipped (sister build's catalogue), ${broken.size} broken`);
 if (errs.length) { console.log("FAIL\n" + errs.slice(0, 40).join("\n") + (errs.length > 40 ? `\n… and ${errs.length - 40} more` : "")); process.exit(1); }
