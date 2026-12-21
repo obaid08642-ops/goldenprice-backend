@@ -64,14 +64,10 @@
 // columns into view (axe scrollable-region-focusable). lib/render.ts
 // (tblRegion) and MandiTable now emit every such wrapper as a labelled
 // focusable region. This census pins the tables only those renderers
-// emit — table.ptbl / table.mk must sit immediately inside a
-// tabindex="0" role="region" wrapper with a non-empty aria-label, as
-// must the mandi table when its snapshot renders — and any .tbl that
-// claims role="region" or a tabindex must carry the full trio, so a
-// half-applied region fails instead of passing silently. Plain .tbl
-// wrappers from page templates outside those renderers are not pinned
-// here (their fix belongs to their own templates); the census line
-// reports how many labelled regions were seen.
+// emit — and the page templates (AssetPage, cities, coins, costs,
+// forecast, developers, news, status) now emit the same trio, so this
+// census pins EVERY div.tbl in dist: tabindex="0" role="region" with a
+// non-empty aria-label, no plain-wrapper exception left.
 // Usage (from web/): node scripts/check-pages.mjs [distDir]
 import fs from "node:fs";
 import path from "node:path";
@@ -230,9 +226,8 @@ for (const file of walk(DIST)) {
   for (const t of html.match(/<img\b[^>]*>/gi) || []) {
     if (attr(t, "alt") === null) fail(url, `<img> without alt attribute: ${t.slice(0, 80)}`);
   }
-  // Scrollable table regions (header note): a .tbl claiming to be a
-  // region must be the full labelled focusable trio; the renderer-only
-  // table classes (ptbl/mk) and the mandi table must sit inside one.
+  // Scrollable table regions (header note): EVERY .tbl wrapper must be
+  // the full labelled focusable trio — page templates included.
   const checkTblRegion = (tag, what) => {
     if (attr(tag, "tabindex") !== "0") fail(url, `${what} scrollable table region is not keyboard-focusable (tabindex="0" missing): ${tag.slice(0, 100)}`);
     if ((attr(tag, "role") || "").toLowerCase() !== "region") fail(url, `${what} scrollable table region lacks role="region": ${tag.slice(0, 100)}`);
@@ -241,10 +236,8 @@ for (const file of walk(DIST)) {
   for (const m of visibleHtml.matchAll(/<div\b[^>]*>/gi)) {
     const tag = m[0];
     if (!((attr(tag, "class") || "").split(/\s+/).includes("tbl"))) continue;
-    if ((attr(tag, "role") || "").toLowerCase() === "region" || attr(tag, "tabindex") !== null) {
-      tblRegions++;
-      checkTblRegion(tag, ".tbl");
-    }
+    tblRegions++;
+    checkTblRegion(tag, ".tbl");
   }
   for (const m of visibleHtml.matchAll(/<div\b([^>]*)>\s*<table\b[^>]*\bclass="(ptbl|mk)"/gi)) {
     pinnedTables++;

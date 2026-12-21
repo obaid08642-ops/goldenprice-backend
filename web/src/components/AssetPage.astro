@@ -956,7 +956,7 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
     )}
 
     {view === "asset" && spec && (
-      <section class="card" id="specs"><h2>{t(lang, "spec_title")}</h2><div class="tbl"><table><tbody>
+      <section class="card" id="specs"><h2>{t(lang, "spec_title")}</h2><div class="tbl" tabindex="0" role="region" aria-label={t(lang, "spec_title")}><table><tbody>
         <tr><th scope="row">{t(lang, "spec_venue")}</th><td>{specVenue}</td></tr>
         {spec.size && <tr><th scope="row">{t(lang, "spec_size")}</th><td class="n">{spec.size[0]} {unitLabel(lang, spec.size[1])}</td></tr>}
         {spec.extraSizes?.map((xs) => <tr><th scope="row">{t(lang, "spec_size")} · {xs[0]}</th><td class="n">{xs[1]} {unitLabel(lang, xs[2])}</td></tr>)}
@@ -978,7 +978,7 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
     )}
 
     {view === "asset" && isIdx && idxUsd != null && (
-      <section class="card" id="idxfx"><h2>{t(lang, "idxfx_title", { a: aName })}</h2><div class="tbl"><table><tbody>
+      <section class="card" id="idxfx"><h2>{t(lang, "idxfx_title", { a: aName })}</h2><div class="tbl" tabindex="0" role="region" aria-label={t(lang, "idxfx_title", { a: aName })}><table><tbody>
         <tr><th scope="row">USD</th><td class="n">{fmt(lang, idxUsd)} USD</td></tr>
         {country.cur !== "USD" && idxLocal != null && <tr><th scope="row">{country.cur}</th><td class="n">{fmt(lang, idxLocal)} {country.cur}</td></tr>}
       </tbody></table></div>
@@ -1002,11 +1002,11 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
         fill-in shifts nothing. Definitive no-data collapses them
         only below the viewport (live.ts); no-JS hides them via the Base head noscript rule (a body <style> is invalid HTML). */}
     {view === "asset" && !isHome && (
-      <section class="card" id="hist"><h2>{t(lang, "hist_title")}</h2><div class="tbl"><table><thead><tr><th scope="col">{t(lang, "hist_date")}</th><th scope="col" class="n">{t(lang, "hist_close")}</th><th scope="col" class="n">{t(lang, "hist_change")}</th></tr></thead><tbody id="hist-body">{Array.from({ length: 10 }).map(() => <tr aria-hidden="true"><th scope="row">&nbsp;</th><td class="n">&nbsp;</td><td class="n">&nbsp;</td></tr>)}</tbody></table></div><button class="btn ghost hist-more" id="hist-more" type="button" disabled aria-expanded="false" aria-controls="hist-body" data-more={t(lang, "cat_more")} data-less={t(lang, "cat_less")}>{t(lang, "cat_more")}</button></section>
+      <section class="card" id="hist"><h2>{t(lang, "hist_title")}</h2><div class="tbl" tabindex="0" role="region" aria-label={t(lang, "hist_title")}><table><thead><tr><th scope="col">{t(lang, "hist_date")}</th><th scope="col" class="n">{t(lang, "hist_close")}</th><th scope="col" class="n">{t(lang, "hist_change")}</th></tr></thead><tbody id="hist-body">{Array.from({ length: 10 }).map(() => <tr aria-hidden="true"><th scope="row">&nbsp;</th><td class="n">&nbsp;</td><td class="n">&nbsp;</td></tr>)}</tbody></table></div><button class="btn ghost hist-more" id="hist-more" type="button" disabled aria-expanded="false" aria-controls="hist-body" data-more={t(lang, "cat_more")} data-less={t(lang, "cat_less")}>{t(lang, "cat_more")}</button></section>
     )}
 
     {view === "asset" && a.slug === "gold" && (
-      <section class="card" id="khist"><h2>{t(lang, "hist_title")} · {t(lang, "karat")}</h2><div class="tbl"><table><thead><tr><th scope="col">{t(lang, "hist_date")}</th><th scope="col" class="n">24K</th><th scope="col" class="n">22K</th><th scope="col" class="n">21K</th><th scope="col" class="n">18K</th></tr></thead><tbody id="khist-body">{Array.from({ length: 7 }).map(() => <tr aria-hidden="true"><th scope="row">&nbsp;</th><td class="n">&nbsp;</td><td class="n">&nbsp;</td><td class="n">&nbsp;</td><td class="n">&nbsp;</td></tr>)}</tbody></table></div></section>
+      <section class="card" id="khist"><h2>{t(lang, "hist_title")} · {t(lang, "karat")}</h2><div class="tbl" tabindex="0" role="region" aria-label={t(lang, "hist_title") + " · " + t(lang, "karat")}><table><thead><tr><th scope="col">{t(lang, "hist_date")}</th><th scope="col" class="n">24K</th><th scope="col" class="n">22K</th><th scope="col" class="n">21K</th><th scope="col" class="n">18K</th></tr></thead><tbody id="khist-body">{Array.from({ length: 7 }).map(() => <tr aria-hidden="true"><th scope="row">&nbsp;</th><td class="n">&nbsp;</td><td class="n">&nbsp;</td><td class="n">&nbsp;</td><td class="n">&nbsp;</td></tr>)}</tbody></table></div></section>
     )}
 
     {view === "asset" && (
@@ -1041,7 +1041,7 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
             <label>{t(lang, "conv_from")}<select id="cv-from">{allCurrencies(data).map((x) => <option value={x} data-rate={data.rates[x]} selected={x === country.cur}>{x} · {currencyName(lang, x)}</option>)}</select></label>
             <label>{t(lang, "conv_to")}<select id="cv-to">{allCurrencies(data).map((x) => <option value={x} data-rate={data.rates[x]} selected={x === (country.cur === "USD" ? "EUR" : "USD")}>{x} · {currencyName(lang, x)}</option>)}</select></label></div>
           <div class="conv-out n" id="cv-out"></div></section>
-        <section class="card"><h2>{t(lang, "rates_title", { cur: country.cur })}</h2><div class="k">{t(lang, "rates_sub")}</div><div class="tbl" id="rates-table" set:html={renderRates(c)} /><p class="k small"><a href={`/${lang}/currencies/`}>{t(lang, "rates_title", { cur: "USD" })} →</a>{!(lang === "en" || arLang) && <> · {t(lang, "costs_source", { src: sourceDbName(lang) })}</>}</p></section>
+        <section class="card"><h2>{t(lang, "rates_title", { cur: country.cur })}</h2><div class="k">{t(lang, "rates_sub")}</div><div id="rates-table" set:html={renderRates(c)} /><p class="k small"><a href={`/${lang}/currencies/`}>{t(lang, "rates_title", { cur: "USD" })} →</a>{!(lang === "en" || arLang) && <> · {t(lang, "costs_source", { src: sourceDbName(lang) })}</>}</p></section>
       </>
     )}
 
@@ -1131,8 +1131,8 @@ const boot = JSON.stringify({ retail, fuel, gp, basis: GOLD_ESTIMATE_BASIS, gasT
 
     {view === "asset" && hasFx(a) && !a.nativeCur && (
       <div class="two">
-        <section class="card"><h2>{t(lang, "currencies_title", { a: aName })}</h2><div class="tbl" id="currencies" set:html={renderCurrencies(c)} /></section>
-        <section class="card"><h2>{t(lang, "nav_all")}</h2><div class="k">{t(lang, "markets_sub", { cur: country.cur })}</div><div class="tbl" id="markets" set:html={renderMarkets(c)} /></section>
+        <section class="card"><h2>{t(lang, "currencies_title", { a: aName })}</h2><div id="currencies" set:html={renderCurrencies(c)} /></section>
+        <section class="card"><h2>{t(lang, "nav_all")}</h2><div class="k">{t(lang, "markets_sub", { cur: country.cur })}</div><div id="markets" set:html={renderMarkets(c)} /></section>
       </div>
     )}
 

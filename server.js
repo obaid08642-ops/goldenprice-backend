@@ -50,6 +50,7 @@ import { alignedExpiry, nextWindowBoundary, CadenceCache } from "./db-cadence.js
 import { dbEnabled, initDb, recordPrice, pruneTicks, dailyHistory, recentTicks, listSymbols, bulkDaily, repairDailyOhlc, overviewStats, saveContact, createKey, keyActive, addAlert, activeAlerts, markAlertFired, cancelAlert, savePushSubscription, addPushAlert, countPushAlerts, activePushAlerts, markPushAlertFired, listPushAlerts, deletePushAlert, deletePushSubscription, addTgAlert, countTgAlerts, activeTgAlerts, markTgAlertFired, listTgAlerts, deleteTgAlert, addTgLocalAlert, countTgLocalAlerts, activeTgLocalAlerts, markTgLocalAlertSent, retireTgLocalAlert, listTgLocalAlerts, deleteTgLocalAlert, setPushDigest, pushDigestState, digestSubscribers, pushAlertSyms, markDigestSent, recordHit, hitsStats, apiStats, recordBackfillRun, latestBackfillRun, saveWebauthnCredential, listWebauthnCredentials, getWebauthnCredential, updateWebauthnCounter, deleteWebauthnCredential } from "./db.js";
 import webpush from "web-push";
 import { runPrismaMigration, MIGRATE_CONFIRM, REPLACE_CONFIRM } from "./db-migrate.js";
+import { SlidingWindowLimiter, AdminFailTracker, applyHttpTimeouts } from "./server-hardening.js";
 
 // ---------- paths ----------
 const __filename = fileURLToPath(import.meta.url);
@@ -1263,22 +1264,12 @@ app.use("/api", (req, res, next) => {
 // Admin brute-force throttle: after 10 failed (401) admin attempts from one
 // IP inside 15 minutes, that IP gets 429 on admin paths for the rest of the
 // window. Legit admin traffic (header token, first-try success) never counts.
-const adminFails = new Map(); // ip -> { n, until }
+const adminFails = new AdminFailTracker(); // bounded; expired records dropped
 app.use("/api", (req, res, next) => {
   if (!req.path.startsWith("/admin") && req.path !== "/cache") return next();
   const ip = clientIp(req);
-  const rec = adminFails.get(ip);
-  if (rec && rec.n >= 10) {
-    if (Date.now() < rec.until) return res.status(429).json({ error: "too many failed admin attempts" });
-    adminFails.delete(ip);
-  }
-  res.on("finish", () => {
-    if (res.statusCode !== 401) return;
-    const r = adminFails.get(ip) || { n: 0, until: Date.now() + 15 * 60 * 1000 };
-    r.n += 1;
-    if (r.n === 1) r.until = Date.now() + 15 * 60 * 1000;
-    adminFails.set(ip, r);
-  });
+  if (adminFails.locked(ip)) return res.status(429).json({ error: "too many failed admin attempts" });
+  res.on("finish", () => { if (res.statusCode === 401) adminFails.recordFailure(ip); });
   next();
 });
 // Public OpenAPI document on the API domain (audit 2026-12-17 item 26):
@@ -2729,14 +2720,11 @@ app.post("/api/admin/cache/clear", (req, res) => {
 });
 
 // ---------- contact form, free API keys, public /v1 API, price alerts ----------
-const buckets = new Map();
+const bucketLimiter = new SlidingWindowLimiter(); // bounded keys, O(1) amortized
 function limited(ip, name, max, windowMs) {
-  const k = `${name}:${ip}`, now0 = Date.now();
-  const b = (buckets.get(k) || []).filter((t) => now0 - t < windowMs);
-  if (b.length >= max) { buckets.set(k, b); return true; }
-  b.push(now0); buckets.set(k, b); return false;
+  return bucketLimiter.limited(`${name}:${ip}`, max, windowMs);
 }
-setInterval(() => { for (const [k, v] of buckets) if (!v.length || Date.now() - v[v.length - 1] > 24 * 3600 * 1000) buckets.delete(k); }, 3600 * 1000);
+setInterval(() => bucketLimiter.prune(24 * 3600 * 1000), 3600 * 1000).unref?.();
 const clientIp = (req) => String(req.headers["x-forwarded-for"] || req.ip || "").split(",")[0].trim(); // no cf-connecting-ip: the backend is reached via Render, not Cloudflare, so that header would be client-spoofable
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const clean = (v, n) => String(v ?? "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n);
@@ -3063,4 +3051,4 @@ app.get("/embed/:symbol", async (req, res) => {
   res.type("html").set("Cache-Control", "public, max-age=300").send(`<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(meta.name)} price</title><style>body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f1420;color:#eef2f7} .w{padding:12px 14px} .k{font-size:12px;opacity:.75;letter-spacing:.04em;text-transform:uppercase} .p{font-size:28px;font-weight:700;margin:2px 0} .p small{font-size:13px;font-weight:500;opacity:.7} .up{color:#3fb97f}.dn{color:#e5604f} .sub{font-size:12px;opacity:.8} a{color:#8ab4ff;text-decoration:none;font-size:11px}</style></head><body><div class="w"><div class="k">${esc(meta.name)} \u00b7 USD</div><div class="p">$${Number(v.price).toLocaleString("en-US", { maximumFractionDigits: 2 })}${chg != null ? ` <small class="${chg >= 0 ? "up" : "dn"}">${chg >= 0 ? "\u25b2" : "\u25bc"} ${Math.abs(chg).toFixed(2)}%</small>` : ""}</div>${perGram}<a href="${esc(site)}" target="_blank" rel="noopener">Powered by Radar Price</a></div></body></html>`);
 });
 
-app.listen(PORT, () => console.log(`Backend running on :${PORT}`));
+applyHttpTimeouts(app.listen(PORT, () => console.log(`Backend running on :${PORT}`)));

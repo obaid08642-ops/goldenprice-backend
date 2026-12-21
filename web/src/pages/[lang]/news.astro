@@ -126,7 +126,7 @@ const jsonld = [
     )}
 
     {rows.length > 0 && <section class="card"><h2>{t(lang, "nw_brief_h")}</h2><p class="k">{t(lang, "nw_brief_sub")}</p>
-      <div class="tbl"><table><tbody>
+      <div class="tbl" tabindex="0" role="region" aria-label={t(lang, "nw_brief_h")}><table><tbody>
         {rows.map(({ sym, item, asset }) => (
           <tr><th scope="row">{assetName(lang, asset!)}</th><td class="n">${fmt(lang, item!.price, 2)}</td>
           <td class={"n " + (item!.changePct != null && item!.changePct < 0 ? "dn" : "up")}>{item!.changePct != null ? pct(lang, item!.changePct) : "—"}</td></tr>
@@ -136,7 +136,7 @@ const jsonld = [
     </section>}
 
     {entries.length > 0 && <section class="card"><h2>{t(lang, "nw_targets_h")}</h2><p class="k">{t(lang, "nw_targets_sub")}</p>
-      <div class="tbl"><table><tbody>
+      <div class="tbl" tabindex="0" role="region" aria-label={t(lang, "nw_targets_h")}><table><tbody>
         {entries.map((e) => (<tr><th scope="row">{e.bank}</th><td class="n">{usd(e.targetUSD)}</td><td class={"n " + (gold?.price != null && e.targetUSD >= gold.price ? "up" : "dn")}>{gold?.price != null ? pct(lang, Math.round(((e.targetUSD - gold.price) / gold.price) * 1000) / 10) : "—"}</td><td class="n k">{e.published}</td></tr>))}
       </tbody></table></div>
       <p><a href={`/${lang}/forecast/gold/`}>{t(lang, "nw_targets_link")} →</a></p>

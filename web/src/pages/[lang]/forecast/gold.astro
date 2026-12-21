@@ -124,7 +124,7 @@ const jsonld = [
       {gold?.perf?.ytd != null && <div class="k">{t(lang, "fc_ytd")}: <b class={gold.perf.ytd >= 0 ? "up" : "dn"}>{pct(lang, gold.perf.ytd)}</b></div>}
     </section>
 
-    <section class="card"><h2>{t(lang, "fc_table")}</h2><div class="tbl"><table class="twide">
+    <section class="card"><h2>{t(lang, "fc_table")}</h2><div class="tbl" tabindex="0" role="region" aria-label={t(lang, "fc_table")}><table class="twide">
       <thead><tr><th scope="col">{t(lang, "fc_bank")}</th><th class="n" scope="col">{t(lang, "fc_target")}</th><th scope="col">{t(lang, "fc_horizon")}</th><th class="n" scope="col">{t(lang, "fc_published")}</th><th class="n" scope="col">{t(lang, "fc_implied")}</th><th scope="col">{t(lang, "fc_source")}</th></tr></thead>
       <tbody>{entries.map((e) => { const im = implied(e.targetUSD); return (
         <tr><th scope="row"><b>{e.bank}</b></th><td class="n">{usd(e.targetUSD)}</td><td>{t(lang, "fc_h_" + e.horizonKey)}</td><td class="n">{e.published}</td>
@@ -132,7 +132,7 @@ const jsonld = [
         <td><a href={e.sourceUrl} target="_blank" rel="noopener nofollow">{e.bank}</a></td></tr>); })}
       </tbody></table></div><p class="k small">{t(lang, "fc_note")}</p></section>
 
-    <section class="card"><h2>{t(lang, "fc_context")}</h2><div class="tbl"><table><tbody>
+    <section class="card"><h2>{t(lang, "fc_context")}</h2><div class="tbl" tabindex="0" role="region" aria-label={t(lang, "fc_context")}><table><tbody>
       <tr><th scope="row">{t(lang, "fc_hi52")}</th><td class="n">{gold?.hi52 != null ? `$${fmt(lang, gold.hi52, 2)}` : "—"}</td></tr>
       <tr><th scope="row">{t(lang, "fc_lo52")}</th><td class="n">{gold?.lo52 != null ? `$${fmt(lang, gold.lo52, 2)}` : "—"}</td></tr>
       <tr><th scope="row">{t(lang, "fc_ath")}</th><td class="n">{gold?.ath != null ? `$${fmt(lang, gold.ath, 2)}` : "—"}{gold?.athDay ? ` (${gold.athDay})` : ""}</td></tr>

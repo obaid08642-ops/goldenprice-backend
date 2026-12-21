@@ -95,7 +95,7 @@ const jsonld = [
     <section class="card prose">
       <h1>{s.title}</h1>
       <p>{s.intro}</p>
-      <div class="tbl">
+      <div class="tbl" tabindex="0" role="region" aria-label={s.title}>
         <table>
           <thead><tr><th scope="col">{s.feedCol}</th><th class="n" scope="col">{s.ageCol}</th><th scope="col">{s.stateCol}</th></tr></thead>
           <tbody id="st-body">{snapshot ? snapshot.map((f, i) => (

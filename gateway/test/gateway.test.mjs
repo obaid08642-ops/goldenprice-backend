@@ -163,3 +163,80 @@ test("worker: key sync populates KV, revocation deletes", async (t) => {
   assert.deepEqual(await syncKeys(env), { total: 0, puts: 0, deletes: 1 });
   assert.equal((await worker.fetch(req("/v1/rates"), env)).status, 401);
 });
+
+// Faithful limiter storage: values are cloned on get and put, like real
+// serialized object storage. Sharing one object reference (as fakeEnv
+// does) would mask instance-memory bugs — a fresh instance must see
+// only what was actually persisted.
+function fakeLimiter() {
+  const store = new Map();
+  const alarms = [];
+  const storage = {
+    get: async (k) => structuredClone(store.get(k)),
+    put: async (k, v) => store.set(k, structuredClone(v)),
+    setAlarm: async (t) => alarms.push(t),
+  };
+  const env = { GATEWAY_SECRET: SECRET, ORIGIN_URL: "https://origin.test" };
+  return { store, alarms, make: () => new KeyLimiter({ storage }, env) };
+}
+const checkReq = (cost) => new Request("https://limiter/check", {
+  method: "POST",
+  body: JSON.stringify({ cost, limits: REC.limits, rec: REC }),
+});
+const today = () => new Date().toISOString().slice(0, 10);
+
+test("limiter: usage flush survives a fresh instance waking for the alarm", async (t) => {
+  const posts = [];
+  stubOrigin(t, (url, opts) => {
+    posts.push({ url, body: JSON.parse(opts.body), sig: opts.headers["X-Gateway-Sig"] });
+    return Response.json({ ok: true });
+  });
+  const { store, make } = fakeLimiter();
+  const r = await make().fetch(checkReq(3)); // instance 1 debits, then is evicted
+  assert.equal(r.status, 200);
+  assert.equal(store.get("s").clientId, 7); // attribution persisted, not just in memory
+  await make().alarm(); // fresh instance: never saw the check request
+  assert.equal(posts.length, 1);
+  assert.ok(posts[0].url.endsWith("/internal/gateway/usage"));
+  assert.deepEqual(posts[0].body, { clientId: 7, deltas: [{ day: today(), hits: 3 }] });
+  assert.ok(posts[0].sig);
+  assert.deepEqual(store.get("s").pending, {});
+});
+
+test("limiter: unattributed legacy pending is kept, then flushed after next check", async (t) => {
+  const posts = [];
+  stubOrigin(t, (url, opts) => { posts.push(JSON.parse(opts.body)); return Response.json({ ok: true }); });
+  const { store, make } = fakeLimiter();
+  // State persisted by the old code: pending usage, no clientId anywhere.
+  store.set("s", {
+    minute: [], day: { date: today(), n: 5 },
+    month: { ym: today().slice(0, 7), n: 5 }, pending: { [today()]: 5 },
+  });
+  const lim = make();
+  await lim.alarm(); // cannot attribute: must not drain or drop the 5
+  assert.equal(posts.length, 0);
+  assert.deepEqual(store.get("s").pending, { [today()]: 5 });
+  assert.equal((await lim.fetch(checkReq(1))).status, 200); // persists clientId
+  await make().alarm(); // fresh instance flushes legacy 5 + new 1
+  assert.deepEqual(posts, [{ clientId: 7, deltas: [{ day: today(), hits: 6 }] }]);
+  assert.deepEqual(store.get("s").pending, {});
+});
+
+test("limiter: failed usage flush re-queues and reschedules on a fresh instance", async (t) => {
+  let fail = true;
+  const posts = [];
+  stubOrigin(t, (url, opts) => {
+    posts.push(JSON.parse(opts.body));
+    return fail ? new Response("no", { status: 500 }) : Response.json({ ok: true });
+  });
+  const { store, alarms, make } = fakeLimiter();
+  assert.equal((await make().fetch(checkReq(2))).status, 200);
+  const alarmsBefore = alarms.length;
+  await make().alarm();
+  assert.deepEqual(store.get("s").pending, { [today()]: 2 }); // re-queued, not lost
+  assert.ok(alarms.length > alarmsBefore); // retry scheduled
+  fail = false;
+  await make().alarm();
+  assert.deepEqual(posts.at(-1), { clientId: 7, deltas: [{ day: today(), hits: 2 }] });
+  assert.deepEqual(store.get("s").pending, {});
+});
