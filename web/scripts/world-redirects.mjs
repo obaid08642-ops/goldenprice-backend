@@ -17,7 +17,10 @@
 // enumeration hits: /sitemap-<other-lang>.xml → the owning host, and
 // the en/ar-only hub pages (widget/compare/status/partners/
 // data-deletion — getStaticPaths is en/ar in each) → their English hub
-// for every other language this build publishes. It also generates the
+// for every other language this build publishes, and the same for the
+// en/ar-only compare subpages (/compare/radar-price-vs-<slug>/, slugs
+// parsed from src/data/comparisons.ts): the hub rule alone left every
+// enumerated subpage URL in another language a 404. It also generates the
 // language-root redirects /<lang>/ → /<lang>/<home-country>/ for every
 // language this build publishes (2026-12-17): there is no [lang]/index
 // page, so /ar/, /es/, … 404ed while /en/ redirected — and the breadcrumb
@@ -100,7 +103,23 @@ if (!existsSync(file)) {
   process.exit(1);
 }
 
+// Compare subpage slugs, parsed from the same source getStaticPaths in
+// src/pages/[lang]/compare/[cmp].astro reads. Fail loud on any shape
+// change, exactly as langSets does: a silently missed slug ships that
+// subpage as a 404 in every non-en/ar language.
+function comparisonSlugs() {
+  const src = readFileSync(join(process.cwd(), "src", "data", "comparisons.ts"), "utf8");
+  const slugs = [...src.matchAll(/^\s+slug: "([a-z0-9-]+)",/gm)].map((x) => x[1]);
+  const declared = [...src.matchAll(/^\s+slug:(?!\s*string\b)/gm)].length; // the Cmp type's `slug: string` is not an entry
+  if (!slugs.length || slugs.length !== declared) {
+    throw new Error(`world-redirects: comparisons.ts declares ${declared} slugs but only ${slugs.length} parsed — entry shape changed in src/data/comparisons.ts`);
+  }
+  if (new Set(slugs).size !== slugs.length) throw new Error("world-redirects: duplicate comparison slug in src/data/comparisons.ts");
+  return slugs;
+}
+
 const { main, world, all } = langSets();
+const compareSlugs = comparisonSlugs();
 const ownBuild = isWorld ? world : main; // languages this build publishes
 const otherHost = isWorld ? "main" : "world";
 // Languages the OTHER host owns and this build does not publish at all:
@@ -114,6 +133,7 @@ const GENERATED = [
   /^\/[a-z-]+\/\* https:\/\/(world\.)?radarprice\.org\/[a-z-]+\/:splat 301$/,
   /^\/sitemap-[a-z-]+\.xml https:\/\/(world\.)?radarprice\.org\/sitemap-[a-z-]+\.xml 301$/,
   new RegExp(`^\\/[a-z-]+\\/(${EN_AR_HUBS.join("|")})\\/ \\/en\\/\\1\\/ 301$`),
+  /^\/[a-z-]+\/compare\/radar-price-vs-([a-z0-9-]+)\/ \/en\/compare\/radar-price-vs-\1\/ 301$/,
   /^\/[a-z-]+\/? \/[a-z-]+\/[a-z]{2}\/ 301$/,
   /^\/en\/:cc\/ https:\/\/radarprice\.org\/en\/:cc\/ 301$/,
 ];
@@ -129,6 +149,7 @@ const statik = [
   ...ownBuild.flatMap((l) => [`/${l.code} /${l.code}/${LANG_HOME[l.code].toLowerCase()}/ 301`, `/${l.code}/ /${l.code}/${LANG_HOME[l.code].toLowerCase()}/ 301`]),
   ...foreign.map((l) => `/sitemap-${l}.xml ${HOSTS[otherHost]}/sitemap-${l}.xml 301`),
   ...ownBuild.filter((l) => l.code !== "en" && l.code !== "ar").flatMap((l) => EN_AR_HUBS.map((p) => `/${l.code}/${p}/ /en/${p}/ 301`)),
+  ...ownBuild.filter((l) => l.code !== "en" && l.code !== "ar").flatMap((l) => compareSlugs.map((s) => `/${l.code}/compare/radar-price-vs-${s}/ /en/compare/radar-price-vs-${s}/ 301`)),
 ];
 const dynamic = [
   // Phase 1: English is built on both hosts (city pages + fallback), so
@@ -155,6 +176,16 @@ for (const l of ownBuild) {
     console.error(`world-redirects: refusing to generate a handover for own-build language ${l.code}.`);
     process.exit(1);
   }
+}
+// The en/ar compare pages are real built pages: a generated rule for
+// either language would shadow them (redirects win over assets), and
+// the compare-subpage family must be exactly ownBuild-minus-en/ar ×
+// slugs — no silent shortfall.
+const compareRules = statik.filter((r) => r.includes("/compare/radar-price-vs-"));
+const expectedCompare = ownBuild.filter((l) => l.code !== "en" && l.code !== "ar").length * compareSlugs.length;
+if (compareRules.length !== expectedCompare || compareRules.some((r) => r.startsWith("/en/") || r.startsWith("/ar/"))) {
+  console.error(`world-redirects: compare subpage rules ${compareRules.length}, expected ${expectedCompare} with no en/ar rule — refusing to write.`);
+  process.exit(1);
 }
 writeFileSync(file, [...statik, ...dynamic].join("\n") + "\n");
 console.log(`world-redirects: ${isWorld ? "world" : "main"} build — ${foreign.length} ${otherHost}-language handovers, ${statik.length} static + ${dynamic.length} dynamic rules (limits 2000/100).`);

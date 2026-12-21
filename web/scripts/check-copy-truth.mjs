@@ -205,6 +205,24 @@ for (const rel of ["web/src/pages/llms.txt.ts", "web/src/pages/llms-full.txt.ts"
     if (!text.includes("PLANS.free.daily")) failures.push(`${rel}: free-plan daily limit not derived from PLANS.free.daily — gate not exercised`);
   }
 }
+// The status page prints feed ages twice: a build-time snapshot (the
+// no-JS/crawler copy) and the live client table. The client dashes a
+// huge finite ageSec (epoch sent as an age) behind the 2000-01-01
+// plausible-age bound; the snapshot accepted any finite age >= 0 and
+// printed astronomical days ("20370370d") until 2026-12-21. Both paths
+// must carry the bound — a snapshot mapping without it fails here.
+{
+  const rel = "web/src/pages/[lang]/status.astro";
+  const file = path.join(ROOT, rel);
+  if (!fs.existsSync(file)) failures.push(`${rel}: missing — gate not exercised`);
+  else {
+    const text = fs.readFileSync(file, "utf8");
+    if (!/snapshot = j\.feeds\.map\([^\n]*Date\.UTC\(2000, 0, 1\)/.test(text))
+      failures.push(`${rel}: build-time snapshot ageSec lacks the 2000-01-01 plausible-age bound the live table has — huge ages print astronomical days to no-JS readers`);
+    if ((text.match(/Date\.UTC\(2000, 0, 1\)/g) || []).length < 2)
+      failures.push(`${rel}: plausible-age bound present on fewer than both age paths (snapshot + live) — gate not exercised`);
+  }
+}
 console.log(`check-copy-truth: ${dictCount} dicts phrase-checked`);
 if (failures.length) {
   console.log("FAIL\n" + failures.slice(0, 40).join("\n") + (failures.length > 40 ? `\n… and ${failures.length - 40} more` : ""));

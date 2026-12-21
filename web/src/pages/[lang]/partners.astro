@@ -60,7 +60,7 @@ const country = langHomeCountry(lang) ?? COUNTRIES.find((c) => c.code === "US")!
       <p><a href="mailto:support@radarprice.org">support@radarprice.org</a> · <a href={`/${lang}/contact/`}>{p.contactLink}</a></p>
       <h2>{p.badgeH}</h2>
       <p>{p.badgeP}</p>
-      <p><a href="https://radarprice.org" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;gap:8px;padding:6px 12px;border:1px solid #c9ced6;border-radius:999px;text-decoration:none;font-family:sans-serif;font-size:14px;color:#0b1f3a"><img src="/logo.png" alt={lang === "ar" ? "الأسعار من رادار الأسعار" : "Prices by Radar Price"} width="24" height="24" loading="lazy" decoding="async" style="border:0" /> {lang === "ar" ? "الأسعار من رادار الأسعار" : "Prices by Radar Price"}</a></p>
+      <p><a href="https://radarprice.org" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:48px;box-sizing:border-box;gap:8px;padding:6px 12px;border:1px solid #c9ced6;border-radius:999px;text-decoration:none;font-family:sans-serif;font-size:14px;color:#0b1f3a"><img src="/logo.png" alt={lang === "ar" ? "الأسعار من رادار الأسعار" : "Prices by Radar Price"} width="24" height="24" loading="lazy" decoding="async" style="border:0" /> {lang === "ar" ? "الأسعار من رادار الأسعار" : "Prices by Radar Price"}</a></p>
       <textarea readonly dir="ltr" rows="4" style="width:100%" aria-label={p.badgeH}>{p.badgeCode}</textarea>
       <p>{p.badgeNote}</p>
     </section>

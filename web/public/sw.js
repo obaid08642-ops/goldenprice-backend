@@ -1,4 +1,4 @@
-// Minimal service worker: makes the site installable and keeps the app shell available offline. Prices are never cached here (they always come from the network).
+// Minimal service worker: makes the site installable and keeps the app shell available offline. Live prices come from the network; a cached navigation served offline is banner-marked stale (see stale() below).
 const V = "pr-v6", NAV = "pr-nav-v6", NAV_MAX = 20, SHELL = ["/favicon.svg", "/logo.svg", "/manifest.webmanifest", "/offline.html"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil((async () => {
@@ -71,6 +71,22 @@ self.addEventListener("fetch", (e) => {
     }));
     return;
   }
+  // Offline honesty: a cached navigation carries baked-in prices from
+  // when it was stored. Serving it bare offline presented those stale
+  // figures as current (the header comment's "prices are never cached"
+  // was false for NAV). Inject a visible stale banner into the saved
+  // copy; if it cannot be marked, fall through to the offline shell
+  // rather than show unmarked stale prices.
+  const stale = async (m) => {
+      if (!m) return caches.match("/offline.html");
+      try {
+        const html = await m.text();
+        const banner = '<div role="alert" style="position:sticky;top:0;z-index:2147483647;background:#7a1f1f;color:#fff;padding:12px 16px;font:600 15px/1.5 system-ui,sans-serif;text-align:center">Offline — saved copy, prices may be outdated. · غير متصل — نسخة محفوظة، قد تكون الأسعار قديمة.</div>';
+        const marked = html.replace(/<body[^>]*>/i, (t) => t + banner);
+        if (marked === html) return caches.match("/offline.html");
+        return new Response(marked, { status: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
+      } catch { return caches.match("/offline.html"); }
+  };
   if (r.mode === "navigate") e.respondWith((async () => {
     // 0315: consume the navigation-preload response when the browser
     // started one (it races worker boot); a rejected/absent preload
@@ -83,5 +99,5 @@ self.addEventListener("fetch", (e) => {
     const c = x.clone();
     e.waitUntil(caches.open(NAV).then(async (ch) => { await ch.put(r, c); const ks = await ch.keys(); for (let i = 0; i < ks.length - NAV_MAX; i++) await ch.delete(ks[i]); }));
     return x;
-  })().catch(() => caches.match(r).then((m) => m || caches.match("/offline.html"))));
+  })().catch(() => caches.match(r).then(stale)));
 });

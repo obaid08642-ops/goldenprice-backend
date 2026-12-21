@@ -478,6 +478,26 @@ for (const file of walk(DIST)) {
   for (const m of html.matchAll(/<textarea\b([^>]*)>[\s\S]*?<\/textarea>/gi)) checkField("textarea", m[1], m.index);
 }
 
+// 2026-12-21: the standalone 404 template carries its own <style>, so
+// the site-wide 48px touch floor (global.css, gated in check-seo) never
+// reached it — brand/nav/cta/link targets shipped at 44px (nav links
+// exactly 44: 15px*1.6 line + 20px padding). Pin the floor on the built
+// 404 itself so a standalone-style edit cannot drop it again.
+{
+  const f404 = path.join(DIST, "404.html");
+  if (!fs.existsSync(f404)) fail("404.html \u2014 missing from dist", "(dist)");
+  else {
+    const css404 = [...fs.readFileSync(f404, "utf8").matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]).join("\n");
+    for (const sel of [".skip", ".lg", ".nav a", ".cta", ".links a"]) {
+      const block = css404.match(new RegExp(sel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*\\{([^}]*)\\}"));
+      if (!block || !/min-height\s*:\s*48px/.test(block[1]))
+        fail(`404 ${sel} \u2014 touch target below the 48px floor`, "/404.html");
+    }
+    if (/min-height\s*:\s*44px/.test(css404))
+      fail("404 \u2014 min-height:44px touch floor regressed (site floor is 48px)", "/404.html");
+  }
+}
+
 if (!hiddenRuleFound) fail("css — global [hidden]{display:none!important} rule missing (hidden attribute loses to component display rules)", "(dist css)");
 for (const a of [...cssAriaAttrs].sort())
   if (!liveAriaAttrs.has(a)) fail(`css — [${a}] state selector matches no built HTML/JS (dead aria-state selector)`, "(dist css)");

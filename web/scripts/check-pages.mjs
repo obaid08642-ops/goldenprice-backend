@@ -250,6 +250,27 @@ for (const u of sitemapUrls) {
   if (!candidates.some((c) => fs.existsSync(c) && fs.statSync(c).isFile())) fail(u, "sitemap URL has no file in dist");
 }
 
+// Root no-JS fallback: the meta-refresh target must be the absolute
+// canonical URL, never a root-relative path. The same shell ships on both
+// hosts and en is a main-host language, so url=/en/us/ on the world build
+// is a 301 handover chain — the exact chain the root canonical fix
+// removed, left behind in the noscript refresh.
+{
+  const rootFile = path.join(DIST, "index.html");
+  if (!fs.existsSync(rootFile)) fail("/", "root index.html missing from dist");
+  else {
+    const rootHtml = fs.readFileSync(rootFile, "utf8");
+    const refresh = rootHtml.match(/http-equiv=["']refresh["'][^>]*content=["'][^"']*url=([^"']+)["']/i)
+      || rootHtml.match(/content=["'][^"']*url=([^"']+)["'][^>]*http-equiv=["']refresh["']/i);
+    const canonical = rootHtml.match(/rel=["']canonical["'][^>]*href=["']([^"']+)["']/i);
+    if (!refresh) fail("/", "root noscript meta refresh missing");
+    else if (!/^https:\/\//i.test(refresh[1].trim()))
+      fail("/", `root meta refresh target is not absolute: ${refresh[1].trim()} (host-shared shell — relative target chains through the sister host)`);
+    else if (canonical && refresh[1].trim() !== canonical[1].trim())
+      fail("/", `root meta refresh target ${refresh[1].trim()} != canonical ${canonical[1].trim()}`);
+  }
+}
+
 if (!pages) { console.log("check-pages: no content pages found — gate not exercised"); process.exit(1); } // 0320: empty dist passed OK
 console.log(`check-pages: ${pages} content pages, ${stubs} stub/404 pages, ${sitemapUrls.size} sitemap URLs, ${titlesGlobal.size} unique titles, ${crossLangDups} cross-language duplicate titles (warning only), ${crossLangDescDups} cross-language duplicate descriptions (warning only), ${longTitles} titles over 70 chars (warning only), ${noindexPages} noindex utility pages`);
 if (errs.length) { console.log("FAIL\n" + errs.slice(0, 40).join("\n") + (errs.length > 40 ? `\n… and ${errs.length - 40} more` : "")); process.exit(1); }

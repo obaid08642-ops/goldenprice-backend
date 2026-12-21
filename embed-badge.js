@@ -305,8 +305,13 @@ export function buildSnippet({ method, sym, variant, cc, lang, karat, href, titl
 // handleBadge() when variant params are present AND the flag is on;
 // flag off (or no variant) never reaches this module, so the legacy
 // card is untouched.
-export function mountEmbedBadges({ app, limited, clientIp, getOverview, getRates, bySym, loadConfig, site }) {
-  const data = loadLocalData();
+export function mountEmbedBadges({ app, limited, clientIp, getOverview, getRates, bySym, loadConfig, site, localData }) {
+  // localData is injectable so route tests stay hermetic: without it the
+  // test read the real web/src/data board/fuel rows and its converted-
+  // price assertion broke the day an Egypt board row landed (the header
+  // of embed-badge.test.mjs promises fixtures only). Production passes
+  // nothing and reads the real files, unchanged.
+  const data = localData ?? loadLocalData();
   const renders = new Map(); // key -> { t, body, etag, type } — 60s, card.js pattern
   const CACHE = "public, max-age=300, s-maxage=300, stale-while-revalidate=600";
 

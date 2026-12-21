@@ -11,12 +11,20 @@
 // Ordering that is preserved exactly:
 //   1. resize-icons3d.mjs still runs BEFORE this runner (package.json),
 //      so every guard sees the final resized icons, as before.
-//   2. The eight read-only guards run in parallel (limit below). None of
+//   2. The twelve read-only guards run in parallel (limit below). None of
 //      them writes anything (verified: no writeFile/createWriteStream/
 //      appendFile in any of them) and none reads dist/_redirects
 //      (verified: the string does not occur in any of them), so none of
 //      them can observe — or be affected by — world-redirects' output.
 //      check-fallback and check-copy-truth do not read dist at all.
+//      The last four (check-seo, check-wiring, check-csp-inline,
+//      check-spec-ar) are source-level guards that until 2026-12-21 ran
+//      only in the manual `npm run check` script — never in the publish
+//      build and never in CI validate (which runs astro build directly),
+//      so an SEO-surface, language-wiring, CSP-inline or Arabic-spec
+//      regression could publish ungated. They are read-only, need no
+//      network and no dist, and together add ~7s serial (~6s in this
+//      pool, measured locally 2026-12-21), so they gate publish here.
 //   3. world-redirects.mjs then runs alone: it is the one step that
 //      mutates dist (regenerates dist/_redirects).
 //   4. check-filecount.mjs runs after it, on the final dist, exactly as
@@ -39,6 +47,7 @@
 // its duration and exit code, so parallel execution never interleaves
 // lines from different guards in the build log.
 import { spawn } from "node:child_process";
+import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -54,7 +63,73 @@ const PARALLEL_GUARDS = [
   "check-copy-truth.mjs",
   "check-administered.mjs",
   "check-links.mjs",
+  // Source-level guards wired into the publish gate 2026-12-21 (above).
+  "check-seo.mjs",
+  "check-wiring.mjs",
+  "check-csp-inline.mjs",
+  "check-spec-ar.mjs",
 ];
+
+// Guard-wiring closure: every scripts/check-*.mjs must be accounted for
+// by exactly one gate — this runner (pool above + check-filecount below),
+// the pre-build chain in package.json's build script (parsed live, so
+// removing a guard there without re-homing it fails here), or the named
+// exclusions below. This is the defect class that left check-editorial
+// unwired until 2026-12-21 and the four guards above manual-only: a new
+// guard file that nobody wires in must fail the publish build, not sit
+// silently unused. Exclusions are deliberate and reasoned, not defaults:
+//   - check-retail / check-costs / check-datasets run in CI validate.yml
+//     on every PR (data gates; costs also fetches live FX).
+//   - check-cities fetches a live FX endpoint; publish must not depend
+//     on a third-party endpoint being up. It stays in `npm run check`.
+//   - check-kw2 is the keyword lane's corpus guard; coupling every
+//     publish to the keyword corpus is that lane's call, not this
+//     runner's. It stays in `npm run check` until the lane wires it.
+// check-icons.py is not a check-*.mjs and runs in CI validate.yml.
+const WIRING_EXCLUSIONS = new Set([
+  "check-retail.mjs",
+  "check-costs.mjs",
+  "check-datasets.mjs",
+  "check-cities.mjs",
+  "check-kw2.mjs",
+]);
+
+function assertGuardWiringClosure() {
+  const onDisk = readdirSync(join(WEB, "scripts"))
+    .filter((n) => /^check-.*\.mjs$/.test(n))
+    .sort();
+  const buildScript = JSON.parse(readFileSync(join(WEB, "package.json"), "utf8"))
+    .scripts.build;
+  const preBuild = new Set(buildScript.match(/check-[a-z0-9-]+\.mjs/g) ?? []);
+  const accounted = new Set([
+    ...PARALLEL_GUARDS,
+    "check-filecount.mjs",
+    ...preBuild,
+    ...WIRING_EXCLUSIONS,
+  ]);
+  const unwired = onDisk.filter((n) => !accounted.has(n));
+  const missing = [...accounted].filter((n) => !onDisk.includes(n));
+  if (unwired.length > 0 || missing.length > 0) {
+    if (unwired.length > 0) {
+      console.error(
+        `post-build guards FAILED: unwired guard(s) ${unwired.join(", ")} — ` +
+          "wire each into this runner or package.json's build script, or " +
+          "add it to WIRING_EXCLUSIONS with a reason.",
+      );
+    }
+    if (missing.length > 0) {
+      console.error(
+        `post-build guards FAILED: wired guard(s) missing on disk: ${missing.join(", ")}`,
+      );
+    }
+    process.exit(1);
+  }
+  console.log(
+    `guard wiring closure: ${onDisk.length} check-*.mjs accounted for ` +
+      `(${PARALLEL_GUARDS.length + 1} here, ${preBuild.size} pre-build, ` +
+      `${WIRING_EXCLUSIONS.size} named exclusions)`,
+  );
+}
 
 const parsed = Number.parseInt(process.env.POSTBUILD_CONCURRENCY ?? "", 10);
 const LIMIT = Number.isFinite(parsed) ? Math.min(8, Math.max(1, parsed)) : 4;
@@ -105,6 +180,7 @@ async function runPool(names, limit) {
 }
 
 const startedAll = Date.now();
+assertGuardWiringClosure();
 console.log(`post-build guards: ${PARALLEL_GUARDS.length} read-only guards, concurrency ${LIMIT}`);
 
 const parallel = await runPool(PARALLEL_GUARDS, LIMIT);
