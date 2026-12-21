@@ -151,3 +151,10 @@
 - أُصلحت 5 آثار عناوين أقسام في موضعها (نقطتان رأسيتان أخيرتان ×3 في nl/gold وpt/silver×2، و«· Live» في de/platinum، وتكرار رمز أخير «(XRP)» في vi/xrp) مع تحديث استشهادات phase3 في records بنفس الـPR، بلا تغيير عدد.
 - حُذفت 8 من الـ13 (قالبا «price today + اسم لغة» de-de/beef وzh-cn/chicken، وكلمة سويدية prissänkning في da-dk/novo-nordisk، وتصادمات كيان: s&p tsx venture، وट्रेन आजا في hi-in/hi-sa ‏tron، وसांप आज في hi-in/xrp، وharga bnbr في id-id/bnb) و7 تصادمات نفس الخلايا خارج الـ121 (عبارات قطار إضافية ×4 في hi-in/hi-sa ‏tron، وसांप आजा في hi-in/xrp، وprix lvmh gagnant/jeunes créateurs جائزة أزياء في fr-fr/lvmh)؛ مجموع المحذوف 15، وتصريحات local-forms في records حُذفت بنفس الـPR.
 - المفحوص 4,337 ← 4,322 (local-forms ‏3,642 ← 3,627 + phase3 ‏645 + cond43 ‏40 + cond48 ‏10)، والتركيبات 109 كما هي. أنماط denylist جديدة (da/en/hi/id/fr/de/zh) وحارس `check-kw2` قسم 16 (آثار عناوين + قالب price today/لغة + تصادمات كيان، 24 اختبارًا سلبيًا) يمنعان رجوع العائلات دون كسر توائم سليمة (نقطتان وسطيتان وتكرار رمز وسطي خارج المؤكد يبقيان WARN). publishable=false، العرض اليوم 0، مراجعة ناطق أصلي 0/97، ولا ادعاء حي قبل الدمج والنشر والتحقق بالعلامات.
+
+
+## Big4 expanded layer 2026-12-21 (ledger delta 16)
+
+- 157 assets x ar/en/zh/hi deep research, 8 parallel batches, gate kept 3208 new phrases (strong 961, weak 2247).
+- By language new: ar 719, en 1206, zh 765, hi 518. Template-substituted rows rejected at gate: 1914.
+- Catalogue-inside ledger: 60090 -> 63298 in 12165/30555 cells; total 72625; pending=0, publishable=false, displayable_today=0, native review 0/97.
