@@ -32,15 +32,37 @@ export function signSession(adminToken, epoch, now = Date.now()) {
   return `${Buffer.from(String(exp), "utf8").toString("base64url")}.${mac(adminToken, exp, epoch).toString("base64url")}`;
 }
 
-// Verify a cookie value against the CURRENT epoch: shape, expiry, then a
-// timing-safe HMAC comparison. Any malformation is simply false.
+// The one accepted spelling: exactly what signSession issues. Node's
+// base64url decoder is lenient — it ignores characters outside the
+// alphabet and accepts "=" padding and the standard-base64 "+" / "/"
+// aliases — and Number() accepts "0123", "+123", " 123", "123.0" and
+// "1.23e2" alike, so without a canonical-form check many mutated
+// spellings of one issued cookie verified (trailing "." / "!!!" / "==",
+// embedded junk, non-canonical trailing bits, re-encoded expiry
+// variants). The MAC was still required, but a bearer token must have
+// exactly one accepted form.
+const CANONICAL_FORM = /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/;
+
+// Verify a cookie value against the CURRENT epoch: canonical form,
+// expiry, then a timing-safe HMAC comparison. Any malformation —
+// including a non-canonical spelling of an otherwise valid cookie —
+// is simply false.
 export function verifySession(adminToken, epoch, value, now = Date.now()) {
-  if (!adminToken || typeof value !== "string" || !value) return false;
+  if (!adminToken || typeof value !== "string" || !CANONICAL_FORM.test(value)) return false;
   const dot = value.indexOf(".");
-  if (dot <= 0 || dot === value.length - 1) return false;
-  const exp = Number(Buffer.from(value.slice(0, dot), "base64url").toString("utf8"));
-  if (!Number.isInteger(exp) || exp <= Math.floor(now / 1000)) return false;
-  const given = Buffer.from(value.slice(dot + 1), "base64url");
+  const expSeg = value.slice(0, dot);
+  const macSeg = value.slice(dot + 1);
+  const expBuf = Buffer.from(expSeg, "base64url");
+  const given = Buffer.from(macSeg, "base64url");
+  // Re-encode equality: rejects non-canonical trailing bits and segment
+  // lengths no encoder would emit, which the charset check cannot see.
+  if (expBuf.toString("base64url") !== expSeg || given.toString("base64url") !== macSeg) return false;
+  const expStr = expBuf.toString("utf8");
+  const exp = Number(expStr);
+  // The expiry segment must decode to the canonical decimal string
+  // signSession encoded — no leading zeros/sign/space/decimal/exponent.
+  if (!/^[0-9]+$/.test(expStr) || String(exp) !== expStr) return false;
+  if (exp <= Math.floor(now / 1000)) return false;
   const want = mac(adminToken, exp, epoch);
   return given.length === want.length && crypto.timingSafeEqual(given, want);
 }
