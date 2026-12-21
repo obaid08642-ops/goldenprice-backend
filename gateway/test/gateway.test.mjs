@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import crypto from "node:crypto";
 import worker, { KeyLimiter, syncKeys } from "../src/worker.js";
 import { keyIdFor, inScope, recordUsable } from "../src/auth.js";
-import { emptyState, seed, check, drainPending, requeuePending } from "../src/ratelimit.js";
+import { emptyState, seed, check, drainPending, requeuePending, beginFlush, completeFlush } from "../src/ratelimit.js";
 import { overviewFor, priceFor } from "../src/snapshot.js";
 import { diffKeys } from "../src/sync.js";
 import { keyIdFor as backendKeyId, verifyInternal } from "../backend/gateway-sync.js";
@@ -198,9 +198,12 @@ test("limiter: usage flush survives a fresh instance waking for the alarm", asyn
   await make().alarm(); // fresh instance: never saw the check request
   assert.equal(posts.length, 1);
   assert.ok(posts[0].url.endsWith("/internal/gateway/usage"));
-  assert.deepEqual(posts[0].body, { clientId: 7, deltas: [{ day: today(), hits: 3 }] });
+  assert.equal(posts[0].body.clientId, 7);
+  assert.deepEqual(posts[0].body.deltas, [{ day: today(), hits: 3 }]);
+  assert.match(posts[0].body.flushId, /^[0-9a-f-]{36}$/);
   assert.ok(posts[0].sig);
   assert.deepEqual(store.get("s").pending, {});
+  assert.equal(store.get("s").inflight, null); // acked batch cleared
 });
 
 test("limiter: unattributed legacy pending is kept, then flushed after next check", async (t) => {
@@ -218,11 +221,15 @@ test("limiter: unattributed legacy pending is kept, then flushed after next chec
   assert.deepEqual(store.get("s").pending, { [today()]: 5 });
   assert.equal((await lim.fetch(checkReq(1))).status, 200); // persists clientId
   await make().alarm(); // fresh instance flushes legacy 5 + new 1
-  assert.deepEqual(posts, [{ clientId: 7, deltas: [{ day: today(), hits: 6 }] }]);
+  assert.equal(posts.length, 1);
+  assert.equal(posts[0].clientId, 7);
+  assert.deepEqual(posts[0].deltas, [{ day: today(), hits: 6 }]);
+  assert.match(posts[0].flushId, /^[0-9a-f-]{36}$/); // legacy state gains an id
   assert.deepEqual(store.get("s").pending, {});
+  assert.equal(store.get("s").inflight, null);
 });
 
-test("limiter: failed usage flush re-queues and reschedules on a fresh instance", async (t) => {
+test("limiter: failed usage flush keeps its in-flight batch and reschedules on a fresh instance", async (t) => {
   let fail = true;
   const posts = [];
   stubOrigin(t, (url, opts) => {
@@ -233,10 +240,111 @@ test("limiter: failed usage flush re-queues and reschedules on a fresh instance"
   assert.equal((await make().fetch(checkReq(2))).status, 200);
   const alarmsBefore = alarms.length;
   await make().alarm();
-  assert.deepEqual(store.get("s").pending, { [today()]: 2 }); // re-queued, not lost
+  // Not re-queued into pending (that would lose the batch identity):
+  // the exact batch stays in inflight for an idempotent retry.
+  assert.deepEqual(store.get("s").pending, {});
+  assert.equal(store.get("s").inflight.clientId, 7);
+  assert.deepEqual(store.get("s").inflight.deltas, [{ day: today(), hits: 2 }]);
+  assert.equal(store.get("s").inflight.flushId, posts[0].flushId);
   assert.ok(alarms.length > alarmsBefore); // retry scheduled
   fail = false;
   await make().alarm();
-  assert.deepEqual(posts.at(-1), { clientId: 7, deltas: [{ day: today(), hits: 2 }] });
+  assert.deepEqual(posts.at(-1), posts[0]); // same flushId, same deltas
   assert.deepEqual(store.get("s").pending, {});
+  assert.equal(store.get("s").inflight, null);
+});
+
+test("ratelimit: beginFlush is stable across retries, pending stays separate", () => {
+  const now = Date.parse("2026-12-11T10:00:00Z");
+  const st = emptyState();
+  check(st, { cost: 2, limits: REC.limits, nowMs: now });
+  let n = 0;
+  const batch = beginFlush(st, 7, () => `flush-${++n}`);
+  assert.deepEqual(batch, { flushId: "flush-1", clientId: 7, deltas: [{ day: "2026-12-11", hits: 2 }] });
+  assert.deepEqual(st.pending, {});
+  // New usage while the batch is in flight accumulates in pending only.
+  check(st, { cost: 3, limits: REC.limits, nowMs: now + 1000 });
+  assert.deepEqual(st.pending, { "2026-12-11": 3 });
+  assert.deepEqual(beginFlush(st, 7, () => `flush-${++n}`), batch); // retry: identical
+  assert.equal(n, 1); // no new id minted for a retry
+  completeFlush(st, "flush-other"); // late ack for another batch clears nothing
+  assert.deepEqual(st.inflight, batch);
+  completeFlush(st, "flush-1");
+  assert.equal(st.inflight, null);
+  assert.deepEqual(beginFlush(st, 7, () => `flush-${++n}`),
+    { flushId: "flush-2", clientId: 7, deltas: [{ day: "2026-12-11", hits: 3 }] });
+  // Legacy state (no inflight field) and a throwing id generator.
+  const legacy = { clientId: 7, minute: [], day: { date: "2026-12-11", n: 1 },
+    month: { ym: "2026-12", n: 1 }, pending: { "2026-12-11": 1 } };
+  assert.throws(() => beginFlush(legacy, 7, () => { throw new Error("no entropy"); }));
+  assert.deepEqual(legacy.pending, { "2026-12-11": 1 }); // not drained on failure
+  assert.equal(beginFlush(legacy, 7, () => "flush-legacy").flushId, "flush-legacy");
+  assert.equal(beginFlush(emptyState(), 7, () => "x"), null); // nothing to flush
+  // Malformed inflight: salvageable deltas return to pending, not dropped.
+  const torn = { ...emptyState(), clientId: 7, pending: {},
+    inflight: { flushId: "", clientId: 7, deltas: [{ day: "2026-12-11", hits: 4 }] } };
+  assert.deepEqual(beginFlush(torn, 7, () => "flush-new").deltas, [{ day: "2026-12-11", hits: 4 }]);
+});
+
+test("limiter: in-flight batch is persisted before posting; lost response retries same id", async (t) => {
+  const posts = [];
+  const applied = new Set(); // fake backend dedupe by flushId
+  let appliedHits = 0;
+  let loseResponse = true;
+  let persistedDuringPost = null;
+  const { store, make } = fakeLimiter();
+  stubOrigin(t, (url, opts) => {
+    const body = JSON.parse(opts.body);
+    posts.push(body);
+    // What a fresh instance would see if this one died right now:
+    persistedDuringPost = structuredClone(store.get("s").inflight);
+    if (!applied.has(body.flushId)) { // backend applies, then...
+      applied.add(body.flushId);
+      appliedHits += body.deltas.reduce((s, d) => s + d.hits, 0);
+    }
+    if (loseResponse) throw new Error("response lost"); // ...the ack never arrives
+    return Response.json({ ok: true, duplicate: posts.length > 1 });
+  });
+  assert.equal((await make().fetch(checkReq(5))).status, 200);
+  await make().alarm(); // applied at backend, response lost
+  assert.deepEqual(persistedDuringPost,
+    { flushId: posts[0].flushId, clientId: 7, deltas: [{ day: today(), hits: 5 }] });
+  assert.deepEqual(store.get("s").inflight, persistedDuringPost); // kept for retry
+  loseResponse = false;
+  await make().alarm(); // fresh instance retries the identical batch
+  assert.deepEqual(posts[1], posts[0]);
+  assert.equal(appliedHits, 5); // counted once, not twice
+  assert.equal(store.get("s").inflight, null);
+  assert.deepEqual(store.get("s").pending, {});
+});
+
+test("limiter: usage arriving during/after a failed flush is a separate later batch", async (t) => {
+  const posts = [];
+  let fail = true;
+  const { store, make } = fakeLimiter();
+  const lim = make(); // one DO instance serves checks and its alarm
+  stubOrigin(t, async (url, opts) => {
+    posts.push(JSON.parse(opts.body));
+    if (fail) {
+      // A request lands while the flush POST is in flight.
+      assert.equal((await lim.fetch(checkReq(3))).status, 200);
+      return new Response("no", { status: 500 });
+    }
+    return Response.json({ ok: true });
+  });
+  assert.equal((await lim.fetch(checkReq(2))).status, 200);
+  await lim.alarm();
+  assert.deepEqual(posts[0].deltas, [{ day: today(), hits: 2 }]);
+  assert.deepEqual(store.get("s").inflight.deltas, [{ day: today(), hits: 2 }]);
+  assert.deepEqual(store.get("s").pending, { [today()]: 3 }); // separate, not merged
+  fail = false;
+  await make().alarm(); // retry: still only the original 2, same id
+  assert.deepEqual(posts[1], posts[0]);
+  assert.equal(store.get("s").inflight, null);
+  assert.deepEqual(store.get("s").pending, { [today()]: 3 });
+  await make().alarm(); // the newer 3 flush as their own batch, new id
+  assert.deepEqual(posts[2].deltas, [{ day: today(), hits: 3 }]);
+  assert.notEqual(posts[2].flushId, posts[0].flushId);
+  assert.deepEqual(store.get("s").pending, {});
+  assert.equal(store.get("s").inflight, null);
 });
