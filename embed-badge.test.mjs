@@ -109,7 +109,7 @@ function fakeRes() {
   return { statusCode: 200, headers: {}, body: null,
     status(c) { this.statusCode = c; return this; },
     type() { return this; },
-    set(h) { Object.assign(this.headers, h); return this; },
+    set(h, v) { if (typeof h === "string") this.headers[h] = v; else Object.assign(this.headers, h); return this; },
     json(o) { this.body = o; return this; },
     send(b) { this.body = b; return this; },
     end() { this.body = ""; return this; } };
@@ -121,6 +121,9 @@ const mount = (cfg) => {
     getOverview: async () => ({ items: { GOLD: { price: 3110.35, changePct: 1.25 } } }),
     getRates: () => ({ rates }), bySym: { GOLD },
     loadConfig: async () => cfg, site: "https://radarprice.org",
+    // Hermetic: empty local rows, so the converted-price assertion below
+    // cannot be hijacked by a real board/fuel row in web/src/data.
+    localData: { costsFuel: {}, goldPremium: {}, localFactors: {} },
   });
   return { app, api };
 };
@@ -136,6 +139,7 @@ const mount = (cfg) => {
   const cfgRes = fakeRes();
   await app.routes["/api/embed-badges"]({}, cfgRes);
   assert.equal(cfgRes.body.enabled, false);
+  assert.equal(cfgRes.headers["Cache-Control"], "public, max-age=300");
 }
 {
   // ON: badge HTML + ETag, conditional request 304s, SVG serves.

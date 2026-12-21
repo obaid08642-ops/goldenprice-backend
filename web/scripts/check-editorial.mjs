@@ -116,6 +116,11 @@ const checks = [
   ["web/src/layouts/Base.astro",
     ["o.full === o.name ? \"\" : o.full", "127397 + c.charCodeAt(0)", "r[2] || r[1]"],
     ["flagOf(o.code)"]],
+  // Offline honesty guard (2026-12-21): a cached navigation served
+  // offline must carry the stale banner — never bare stale prices.
+  ["web/public/sw.js",
+    ["prices may be outdated", "caches.match(r).then(stale)"],
+    ["Prices are never cached here"]],
 ];
 
 let failures = 0;

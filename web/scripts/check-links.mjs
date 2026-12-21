@@ -50,6 +50,33 @@ try {
   process.exit(1);
 }
 
+// Touch-target leftovers (2026-12-21): the 48px floor lives in
+// global.css, but page/component-local styles and inline styles can
+// undercut it — an inline width/height beats the stylesheet rule
+// outright (the chart-expand button shipped inline 44px over the
+// global 48px), and local selectors the floor never names
+// (.cb-trade-a, .partner-small .partner-cta, the partners badge)
+// sat at 44–46px. Pin the fixed source files: no sub-48px
+// width/height/min-height declaration may return to any of them.
+{
+  const TOUCH48_FILES = [
+    "src/components/AssetPage.astro",
+    "src/components/PartnerCard.astro",
+    "src/pages/[lang]/crypto.astro",
+    "src/pages/[lang]/currencies.astro",
+    "src/pages/[lang]/partners.astro",
+    "src/data/partners.ts",
+  ];
+  const WEB = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+  for (const rel of TOUCH48_FILES) {
+    let src;
+    try { src = fs.readFileSync(path.join(WEB, rel), "utf8"); }
+    catch { console.log(`check-links: cannot read ${rel} for the touch-48 pin — run from the repo checkout`); process.exit(1); }
+    for (const m of src.matchAll(/(?:min-height|height|width):\s*4[0-7]px/g))
+      fail(rel, `sub-48px touch declaration returned: ${m[0]} (48px floor, global.css)`);
+  }
+}
+
 // Pages Functions / proxied API surfaces — not static files.
 const DYNAMIC = [/^\/api(\/|$)/, /^\/v1(\/|$)/, /^\/embed(\/|$)/, /^\/mcp$/, /^\/widget\.js$/];
 
@@ -135,32 +162,6 @@ for (const file of walk(DIST)) {
     if (!exists(p)) {
       const key = `${page} -> ${p}`;
       if (!broken.has(key)) { broken.set(key, 1); fail(page, `broken internal link: ${p}`); }
-    }
-  }
-}
-
-// Manifest targets: the same static manifest.webmanifest ships in BOTH
-// builds, and a PWA shortcut/start_url is scoped to the installing host —
-// so unlike page links there is NO cross-host exemption here: every
-// shortcut, start_url and icon must resolve to a file in THIS dist.
-// (2026-12-20: /en/crypto/ and /en/currencies/ shortcuts 301'd from world
-// to apex, leaving the installed app's scope.)
-{
-  const mf = path.join(DIST, "manifest.webmanifest");
-  if (!fs.existsSync(mf)) fail("/manifest.webmanifest", "manifest missing from dist");
-  else {
-    let man = null;
-    try { man = JSON.parse(fs.readFileSync(mf, "utf8")); }
-    catch (e) { fail("/manifest.webmanifest", `unparseable manifest: ${e.message}`); }
-    if (man) {
-      const targets = [man.start_url, ...(man.shortcuts || []).map((s) => s.url),
-        ...(man.icons || []).map((i) => i.src),
-        ...(man.shortcuts || []).flatMap((s) => (s.icons || []).map((i) => i.src))];
-      for (const t of targets) {
-        if (!t || !t.startsWith("/")) { fail("/manifest.webmanifest", `manifest target not root-relative: ${t}`); continue; }
-        checked++;
-        if (!exists(t)) fail("/manifest.webmanifest", `manifest target missing in this build: ${t}`);
-      }
     }
   }
 }

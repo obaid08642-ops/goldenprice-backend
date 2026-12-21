@@ -74,7 +74,7 @@ export const PARTNERS: Record<"en" | "ar", PartnersText> = {
     badgeP:
       "If you show our prices or link to us as your price source, add the badge so your visitors know where the numbers come from. Copy the HTML below and paste it where you want it to appear — it is a plain link and image, with no scripts.",
     badgeCode:
-      '<a href="https://radarprice.org" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:6px 12px;border:1px solid #c9ced6;border-radius:999px;text-decoration:none;font-family:sans-serif;font-size:14px;color:#0b1f3a"><img src="https://radarprice.org/logo.png" alt="Prices by Radar Price" width="24" height="24" loading="lazy" decoding="async" style="border:0"> Prices by Radar Price</a>',
+      '<a href="https://radarprice.org" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:48px;box-sizing:border-box;padding:6px 12px;border:1px solid #c9ced6;border-radius:999px;text-decoration:none;font-family:sans-serif;font-size:14px;color:#0b1f3a"><img src="https://radarprice.org/logo.png" alt="Prices by Radar Price" width="24" height="24" loading="lazy" decoding="async" style="border:0"> Prices by Radar Price</a>',
     badgeNote:
       "The badge links to radarprice.org. Please do not alter the image, and do not present the badge as an endorsement of your products by Radar Price.",
   },
@@ -121,7 +121,7 @@ export const PARTNERS: Record<"en" | "ar", PartnersText> = {
     badgeP:
       "إذا كنت تعرض أسعارنا أو تربط إلينا بوصفنا مصدر أسعارك، أضف الشارة ليعرف زوّارك مصدر الأرقام. انسخ كود HTML التالي والصقه حيث تريد أن تظهر — إنه رابط وصورة فقط، بلا أي سكربتات.",
     badgeCode:
-      '<a href="https://radarprice.org" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;box-sizing:border-box;padding:6px 12px;border:1px solid #c9ced6;border-radius:999px;text-decoration:none;font-family:sans-serif;font-size:14px;color:#0b1f3a"><img src="https://radarprice.org/logo.png" alt="الأسعار من رادار الأسعار" width="24" height="24" loading="lazy" decoding="async" style="border:0"> الأسعار من رادار الأسعار</a>',
+      '<a href="https://radarprice.org" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;min-height:48px;box-sizing:border-box;padding:6px 12px;border:1px solid #c9ced6;border-radius:999px;text-decoration:none;font-family:sans-serif;font-size:14px;color:#0b1f3a"><img src="https://radarprice.org/logo.png" alt="الأسعار من رادار الأسعار" width="24" height="24" loading="lazy" decoding="async" style="border:0"> الأسعار من رادار الأسعار</a>',
     badgeNote:
       "تربط الشارة بموقع radarprice.org. من فضلك لا تعدّل الصورة، ولا تقدّم الشارة على أنها تزكية من رادار الأسعار لمنتجاتك.",
   },

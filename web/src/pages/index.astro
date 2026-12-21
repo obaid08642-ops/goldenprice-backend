@@ -78,7 +78,11 @@ const rootLangs = (["en", "ar", "es", "fr", "de", "pt", "ru", "tr", "id", "hi", 
       (saved pref > Cloudflare country + device language, script below),
       and self-canonical roots + hreflang pair would index two duplicate
       router shells against that rule. */}<link rel="canonical" href={absLangUrl("en", "/en/us/")} /><link rel="alternate" hreflang="en" href={absLangUrl("en", "/en/us/")} /><link rel="alternate" hreflang="x-default" href={absLangUrl("en", "/en/us/")} />
-  <noscript><meta http-equiv="refresh" content="0; url=/en/us/" /></noscript>
+  {/* No-JS fallback must land DIRECTLY on the canonical apex /en/us/ like
+      the canonical above: the relative /en/us/ on the world build is a
+      301 handover hop (en is a main-host language), the exact chain the
+      canonical fix removed. check-pages pins the absolute target. */}
+  <noscript><meta http-equiv="refresh" content={`0; url=${absLangUrl("en", "/en/us/")}`} /></noscript>
   <script is:inline define:vars={{ map, hosts }}>
     (async function () {
       var go = function (p) { location.replace(p); };
