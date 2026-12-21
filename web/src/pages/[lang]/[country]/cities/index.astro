@@ -61,7 +61,15 @@ const siteRoot = (Astro.site?.toString() ?? "").replace(/\/$/, "");
 // English breadcrumb changes. Pinned in scripts/check-cities.mjs.
 const langRoot = absLangUrl(lang, "");
 const pageUrl = siteRoot + url(lang, country.code, "cities");
-const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: lang, url: pageUrl, ...(modified ? { dateModified: modified } : {}) },
+// inLanguage (audit 2026-12-21): the exact locale Base.astro puts in
+// <html lang> — `${lang}-${country.code}` for world languages (their
+// self-hreflang alternate is relative, so Base finds it), bare "en" for
+// English (its self-alternate is an absolute world URL Base does not
+// match against the path, so htmlLang falls back to bcpOf("en")). Bare
+// `lang` disagreed with <html lang> on every world-language city page.
+// Pinned in scripts/check-a11y.mjs (locale inLanguage pin).
+const pageLocale = lang === "en" ? "en" : `${lang}-${country.code}`;
+const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: title, description, inLanguage: pageLocale, url: pageUrl, ...(modified ? { dateModified: modified } : {}) },
   { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name, item: langRoot + url(lang, country.code) }, { "@type": "ListItem", position: 2, name: cstr(lang, "index_title", { country: name }), item: pageUrl }] },
   { "@context": "https://schema.org", "@type": "ItemList", name: title, itemListElement: cities.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, url: siteRoot + url(lang, country.code, `cities/${c.slug}`) })) }];
 
