@@ -7,7 +7,11 @@ export const utcDay = (nowMs) => new Date(nowMs).toISOString().slice(0, 10);
 export const utcMonth = (nowMs) => new Date(nowMs).toISOString().slice(0, 7);
 
 export function emptyState() {
-  return { minute: [], day: { date: "", n: 0 }, month: { ym: "", n: 0 }, pending: {} };
+  // clientId is part of the persisted state, not instance memory: the
+  // usage-flush alarm can wake a fresh limiter instance (eviction), and
+  // pending deltas are useless — and were silently lost — without the
+  // client they belong to.
+  return { clientId: null, minute: [], day: { date: "", n: 0 }, month: { ym: "", n: 0 }, pending: {} };
 }
 
 /** Seed day/month counters from backend api_hits bases on first sight of a

@@ -130,7 +130,12 @@ export class KeyLimiter {
     }
     const { cost, limits, rec } = await request.json();
     seed(st, rec, Date.now());
-    this.clientId = rec.clientId;
+    // Persist attribution with the counters (the put below runs on every
+    // check, allowed or not): the alarm may fire on a fresh instance
+    // that never saw this request, and it must still know whose pending
+    // usage it is flushing.
+    st.clientId = rec.clientId ?? st.clientId ?? null;
+    this.clientId = st.clientId;
     const res = check(st, { cost, limits, nowMs: Date.now() });
     await this.state.storage.put("s", st);
     if (res.ok) await this.state.storage.setAlarm(Date.now() + 5 * 60000).catch(() => {});
@@ -139,9 +144,18 @@ export class KeyLimiter {
   // Flush usage deltas to the backend api_hits table (billing/usage truth).
   async alarm() {
     const st = await this.load();
+    if (!Object.keys(st.pending || {}).length) return;
+    // Never drain before attribution is known: draining first and then
+    // bailing (fresh instance, clientId only in the old instance's
+    // memory) left pending={} in memory, and the next check persisted
+    // that empty pending — the usage was lost for good. Unattributed
+    // legacy pending stays intact until the next check persists the
+    // clientId, after which the flush below includes it.
+    const clientId = st.clientId ?? this.clientId ?? null;
+    if (!clientId) return;
+    st.clientId = clientId;
     const deltas = drainPending(st);
-    if (!deltas.length || !this.clientId) return;
-    const body = JSON.stringify({ clientId: this.clientId, deltas });
+    const body = JSON.stringify({ clientId, deltas });
     const ts = String(Math.floor(Date.now() / 1000));
     const sig = await signInternal(this.env.GATEWAY_SECRET, ts, "POST", "/internal/gateway/usage", body);
     try {

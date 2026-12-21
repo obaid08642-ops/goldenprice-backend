@@ -134,7 +134,7 @@ const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: ti
     <section class="card prose"><h1>{title}</h1><p>{description}</p></section>
     <AdSlot name="mid" lang={lang} />
     {rows.length > 0 && <section class="card" id="fuel"><h2>{t(lang, "cs_fuel_h", { country: name })}</h2>
-      <div class="tbl"><table><tbody>{rows.map((r) => <tr id={r.id}><th scope="row">{r.label}</th><td class="n">{r.value} <span class="k">{r.unit}</span></td><td class="n k">{r.sub}</td></tr>)}</tbody></table></div>
+      <div class="tbl" tabindex="0" role="region" aria-label={t(lang, "cs_fuel_h", { country: name })}><table><tbody>{rows.map((r) => <tr id={r.id}><th scope="row">{r.label}</th><td class="n">{r.value} <span class="k">{r.unit}</span></td><td class="n k">{r.sub}</td></tr>)}</tbody></table></div>
       {rows.map((r) => <p id={`${r.id}-price`}>{r.line}</p>)}
       <div class="k small">{t(lang, "costs_asof", { date: c.fuel!.date })} · {t(lang, "costs_source", { src: c.fuel!.src })}</div></section>}
     {c.electricity && <section class="card"><h2>{t(lang, "elec_h")}</h2>
@@ -157,7 +157,7 @@ const jsonld = [{ "@context": "https://schema.org", "@type": "WebPage", name: ti
     {country.code === "IN" && <MandiTable lang={lang} />}
     {tailNotices.map((n) => <div class="stack" id={n.slug} set:html={n.html} />)}
     {noticeRows.length > 0 && <section class="card" id="administered"><h2>{t(lang, "an_list_h", { country: name })}</h2>
-      <div class="tbl"><table><tbody>{noticeRows.map((r) => <tr id={`notice-${r.slug}`}><th scope="row">{r.label}</th><td class="n">{r.price}</td><td class="k">{r.season}</td></tr>)}</tbody></table></div>
+      <div class="tbl" tabindex="0" role="region" aria-label={t(lang, "an_list_h", { country: name })}><table><tbody>{noticeRows.map((r) => <tr id={`notice-${r.slug}`}><th scope="row">{r.label}</th><td class="n">{r.price}</td><td class="k">{r.season}</td></tr>)}</tbody></table></div>
 </section>}
     {costParas.length > 0 && (
       <section class="card prose" id="analysis"><h2>{costHead}</h2>
