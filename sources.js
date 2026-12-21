@@ -49,6 +49,28 @@ export async function fetchIndustrial(rates) {
   }
   return out;
 }
+// Decoded-body caps for the three reads below. Each legitimate body is far
+// smaller (FRED monthly CSV: hundreds of rows, tens of KB; FRED API JSON:
+// the same points in verbose observation objects; Pink Sheet JSON: ~95 KB
+// as built into data/pinksheet.json), so these caps leave >10x headroom for
+// growth while staying well under the egress-fetch ceiling. Before this,
+// r.text()/r.json() materialised a body of ANY size inside the 20 s timeout
+// (a misbehaving upstream or a gzip bomb could OOM the backend); the reads
+// now stream through fetchTextCached, which cancels the moment the cap is
+// crossed. retries stays 0 exactly as before — fetchFred has its own
+// fallback chain and the Pink Sheet caller catches — so an oversize body is
+// never re-downloaded.
+export const SOURCE_BODY_CAPS = {
+  fredCsv: 1024 * 1024,
+  fredApi: 2 * 1024 * 1024,
+  pinksheet: 2 * 1024 * 1024,
+};
+function boundedText(url, cap, fetchFn) {
+  return fetchTextCached(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(20000), maxResponseBytes: cap }, 0, fetchFn);
+}
+async function boundedJson(url, cap, fetchFn) {
+  return JSON.parse(await boundedText(url, cap, fetchFn));
+}
 // Monthly IMF series from FRED (free CSV) for 5-year history of metals without a futures feed.
 export const FRED = { NICKEL: "PNICKUSDM", ZINC: "PZINCUSDM", LEAD: "PLEADUSDM", TIN: "PTINUSDM", URANIUM: "PURANUSDM", IRON: "PIORECRUSDM" };
 // A real monthly series has hundreds of points; anything shorter means the body
@@ -60,15 +82,16 @@ function parseFredCsv(csv, id) {
   if (out.length < 12) throw new Error(`FRED ${id}: unusable response (${out.length} rows parsed)`);
   return out;
 }
-export async function fetchFred(id) {
+// fetchFn/curlFn are injectable for tests (news.js getNews pattern); the
+// production call fetchFred(id) is unchanged.
+export async function fetchFred(id, fetchFn = fetch, curlFn = null) {
   const url = `https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}`;
   const fails = [];
   // 1) Node fetch. fred.stlouisfed.org stalls (connection hangs, no response)
   //    from some networks while other hosts work fine, so keep the timeout.
+  //    fetchTextCached throws the same `HTTP <status>` on non-2xx as before.
   try {
-    const r = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(20000) });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    return parseFredCsv(await r.text(), id);
+    return parseFredCsv(await boundedText(url, SOURCE_BODY_CAPS.fredCsv, fetchFn), id);
   } catch (e) { fails.push(`fetch: ${e.message || e}`); }
   // 2) FRED API on api.stlouisfed.org — a different host that stays reachable
   //    when the graph host stalls. Only when the owner set a (free) API key.
@@ -76,17 +99,18 @@ export async function fetchFred(id) {
   if (key) {
     try {
       const u = `https://api.stlouisfed.org/fred/series/observations?series_id=${id}&api_key=${encodeURIComponent(key)}&file_type=json`;
-      const r = await fetch(u, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(20000) });
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      const j = await r.json();
+      const j = await boundedJson(u, SOURCE_BODY_CAPS.fredApi, fetchFn);
       const out = (j.observations || []).filter((o) => o.value && o.value !== ".").map((o) => ({ day: o.date, close: Number(o.value) })).filter((x) => x.close > 0);
       if (out.length < 12) throw new Error(`unusable response (${out.length} rows)`);
       return out;
     } catch (e) { fails.push(`api: ${e.message || e}`); }
   }
   // 3) curl to the same graph host (IPv4 forced, one retry) as a last resort.
+  //    Already bounded by maxBuffer; unchanged.
   try {
-    const csv = await new Promise((res, rej) => execFile("curl", ["-4", "-sL", "-m", "40", "--retry", "1", "-A", UA, url], { maxBuffer: 5e6 }, (e, out) => (e ? rej(e) : res(out))));
+    const csv = curlFn
+      ? await curlFn(url)
+      : await new Promise((res, rej) => execFile("curl", ["-4", "-sL", "-m", "40", "--retry", "1", "-A", UA, url], { maxBuffer: 5e6 }, (e, out) => (e ? rej(e) : res(out))));
     return parseFredCsv(csv, id);
   } catch (e) { fails.push(`curl: exit ${e.code ?? e.message}`); }
   throw new Error(`FRED ${id} unreachable (${fails.join("; ")})`);
@@ -95,11 +119,17 @@ export async function fetchFred(id) {
 // series this repo already builds into data/pinksheet.json (same role as the
 // FRED path — monthly closes, close-only; never turned into daily OHLC).
 // Covers the LME metals + iron ore; uranium is not in the Pink Sheet.
-export async function fetchPinksheetMonthly(sym) {
+export async function fetchPinksheetMonthly(sym, fetchFn = fetch) {
   const url = process.env.PINKSHEET_URL || "https://raw.githubusercontent.com/obaid08642-ops/goldenprice-backend/main/data/pinksheet.json";
-  const r = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(20000) });
-  if (!r.ok) throw new Error(`pinksheet HTTP ${r.status}`);
-  const j = await r.json();
+  let j;
+  try {
+    j = await boundedJson(url, SOURCE_BODY_CAPS.pinksheet, fetchFn);
+  } catch (e) {
+    // Preserve the historical error shape for HTTP failures; oversize and
+    // parse errors propagate as-is (code ERR_RESPONSE_TOO_LARGE intact).
+    if (e?.status) { const err = new Error(`pinksheet HTTP ${e.status}`); err.status = e.status; throw err; }
+    throw e;
+  }
   const pts = j.series?.[sym] || [];
   return pts.map(([day, v]) => ({ day, close: Number(v) })).filter((x) => x.close > 0);
 }

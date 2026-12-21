@@ -105,7 +105,7 @@ export class CadenceCache {
     if (!this.hasValue && this.lastError && t < this.retryAt) throw this.lastError;
     if (this.inflight) return this.inflight;
     const gen = this.generation;
-    this.inflight = (async () => {
+    const p = (async () => {
       try {
         const v = await this.load();
         this.loads++;
@@ -130,11 +130,17 @@ export class CadenceCache {
           return this.value;
         }
         throw e;
-      } finally {
-        this.inflight = null;
       }
     })();
-    return this.inflight;
+    this.inflight = p;
+    // Clear on settle via a handler registered before any caller can
+    // await p, so awaiters never observe a stale inflight. (A finally
+    // inside the IIFE ran before this assignment when load() threw
+    // synchronously, leaving a settled promise in `inflight` forever —
+    // which would also wedge KeyedCadenceCache admission below.)
+    const clear = () => { if (this.inflight === p) this.inflight = null; };
+    p.then(clear, clear);
+    return p;
   }
   invalidate() {
     this.generation++;
@@ -166,35 +172,59 @@ export class CadenceCache {
 }
 
 // Keyed variant (per symbol / per symbol+range) with a hard key cap so a
-// scan of distinct keys cannot grow memory without bound.
+// scan of distinct keys cannot grow memory without bound. The cap must
+// bound concurrent loads too, not just retained entries: an in-flight
+// entry has expiresAt 0, so soonest-expiry eviction used to evict
+// in-flight entries first — a scan of N distinct keys (e.g. push
+// endpoints) then ran N concurrent database loads despite maxKeys, and
+// re-asking an evicted in-flight key started a duplicate load. Now
+// in-flight entries are never evicted; when every slot is in flight a
+// new key waits (FIFO, one admission per settled load) instead of
+// starting an unbounded extra load.
 export class KeyedCadenceCache {
   constructor({ windowMs = DEFAULT_WINDOW_MS, now = () => Date.now(), maxKeys = 512 } = {}) {
     this.windowMs = windowMs;
     this.now = now;
-    this.maxKeys = maxKeys;
+    this.maxKeys = Number.isFinite(maxKeys) ? Math.max(1, Math.floor(maxKeys)) : 512;
     this.entries = new Map(); // key -> CadenceCache
+    this.waiters = []; // FIFO admission queue while all slots are in flight
+  }
+  // Wake one waiter when a load settles (or a cached hit returns): the
+  // waiter re-checks, evicting a now-idle entry if it still needs a slot.
+  #track(p) {
+    return p.finally(() => { const wake = this.waiters.shift(); if (wake) wake(); });
   }
   async get(key, load) {
-    let e = this.entries.get(key);
-    if (!e) {
-      if (this.entries.size >= this.maxKeys) {
-        // Evict the entry expiring soonest (oldest snapshot first).
-        let worstKey = null, worstExp = Infinity;
-        for (const [k, v] of this.entries) if (v.expiresAt < worstExp) { worstExp = v.expiresAt; worstKey = k; }
-        if (worstKey != null) this.entries.delete(worstKey);
+    for (;;) {
+      let e = this.entries.get(key);
+      if (e) {
+        e.load = load; // loader closure may capture fresher parameters
+        return this.#track(e.get());
       }
+      if (this.entries.size >= this.maxKeys) {
+        // Evict the idle entry expiring soonest (oldest snapshot first).
+        let worstKey = null, worstExp = Infinity;
+        for (const [k, v] of this.entries) {
+          if (!v.inflight && v.expiresAt < worstExp) { worstExp = v.expiresAt; worstKey = k; }
+        }
+        if (worstKey == null) {
+          await new Promise((resolve) => this.waiters.push(resolve));
+          continue; // re-check: the key may exist now, or a slot freed
+        }
+        this.entries.delete(worstKey);
+      }
+      // Check-and-insert with no await between, so concurrent waiters
+      // waking together cannot both claim the same freed slot.
       e = new CadenceCache({ load, windowMs: this.windowMs, now: this.now });
       this.entries.set(key, e);
-    } else {
-      e.load = load; // loader closure may capture fresher parameters
+      return this.#track(e.get());
     }
-    return e.get();
   }
   invalidateAll() { for (const e of this.entries.values()) e.invalidate(); }
   stats() {
     let loads = 0, hits = 0, errors = 0;
     for (const e of this.entries.values()) { loads += e.loads; hits += e.hits; errors += e.errors; }
-    return { keys: this.entries.size, loads, hits, errors };
+    return { keys: this.entries.size, waiting: this.waiters.length, loads, hits, errors };
   }
 }
 

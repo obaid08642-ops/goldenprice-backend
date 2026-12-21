@@ -53,6 +53,24 @@ const path = pathProp ?? url(lang, country.code, slug);
 // ERROR_HREFLANG_MISMATCHING_LANG alerts.)
 const selfAlt = alternates.find((a) => a.href === path && a.hreflang !== "x-default");
 const htmlLang = selfAlt ? selfAlt.hreflang : bcpOf(lang);
+// og:locale is language_TERRITORY (lowercase primary subtag, uppercase
+// ISO territory) — it cannot be htmlLang with its first hyphen swapped:
+// zh-tw language pages emitted "zh_tw", zh-tw country pages (hreflang
+// "zh-tw-TW"/"zh-tw-HK") emitted "zh_tw-TW", alternates-less sr pages
+// (bcp "sr-Latn") emitted "sr_Latn", and bare "no" emitted the
+// unsupported macrolanguage locale "no_NO" instead of "nb_NO". Derive
+// it properly: primary subtag of the language's BCP tag (no->nb,
+// sr-Latn->sr, zh-tw->zh) + the explicit uppercase territory in
+// htmlLang when present (en-EG, zh-tw-HK), else the lowercase region
+// baked into a hyphenated language code (zh-tw -> TW), else the page
+// country (home country on language-only pages, as before).
+const ogLocale = (() => {
+  const primary = bcpOf(lang).split("-")[0];
+  const parts = htmlLang.split("-");
+  const region = parts.find((p) => /^[A-Z]{2}$/.test(p))
+    ?? (parts.length > 1 && /^[a-z]{2}$/.test(parts[1]) ? parts[1].toUpperCase() : country.code);
+  return `${primary}_${region}`;
+})();
 // The canonical lives on the language's canonical host (the catalogue spans
 // radarprice.org + world.radarprice.org), not on whichever host served the
 // build: a page built on the "other" host for its language (e.g. English on
@@ -165,7 +183,7 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies.join(
   <meta name="robots" content={noindex ? "noindex,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" : "max-image-preview:large,max-snippet:-1,max-video-preview:-1"} />
   {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={altHref(a.href)} />)}
   <meta property="og:title" content={title} /><meta property="og:description" content={metaDesc} /><meta property="og:type" content="website" /><meta property="og:url" content={canonical} /><meta property="og:site_name" content={SITE_NAME} />
-  <meta property="og:locale" content={(htmlLang.includes("-") ? htmlLang : `${htmlLang}-${country.code}`).replace("-", "_")} /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={metaDesc} />
+  <meta property="og:locale" content={ogLocale} /><meta name="twitter:title" content={title} /><meta name="twitter:description" content={metaDesc} />
   <meta property="og:image" content={ogImg} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content={title} /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content={ogImg} /><meta name="twitter:image:alt" content={title} />
   <meta name="theme-color" content="#141d33" /><meta name="color-scheme" content="light dark" />
   {/* Google Analytics 4 (owner property, measurement ID G-VHDQWFSFRM) with Consent
