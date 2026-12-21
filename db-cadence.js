@@ -360,31 +360,53 @@ export class WindowFlusher {
 
 // Counts every SQL call issued through the wrapped client so /api/health
 // can report touches/hour and last-touch age without touching the database.
+//
+// The retained window is bounded by a head index, not head removal:
+// record() runs on every SQL call, and splicing the oldest entry off a
+// full 20,000-entry array made every touch past the cap pay O(cap)
+// element moves (probe: 20k records 3.2 ms before the cap, 611 ms
+// after), while stats() pruning with one shift() per expired entry was
+// O(n^2) (204 ms blocking prune of a full buffer). Advancing `head`
+// and compacting only once the dead prefix is both large and at least
+// half the array keeps record/stats amortized O(1) with the retained
+// window, capped flag and counts unchanged. A non-finite cap falls
+// back to the default: `length > NaN/Infinity` is never true, so it
+// used to disable the bound and grow `times` without limit.
 export class TouchTracker {
   constructor({ now = () => Date.now(), cap = 20000 } = {}) {
     this.now = now;
-    this.cap = cap;
+    this.cap = Number.isFinite(cap) ? Math.max(0, Math.ceil(cap)) : 20000;
     this.times = [];
+    this.head = 0; // index of the oldest retained touch in `times`
     this.total = 0;
     this.capped = false;
+  }
+  #compact() {
+    if (this.head >= this.times.length) { this.times.length = 0; this.head = 0; }
+    else if (this.head > 1024 && this.head * 2 >= this.times.length) {
+      this.times = this.times.slice(this.head); this.head = 0;
+    }
   }
   record() {
     const t = this.now();
     this.total++;
     this.times.push(t);
-    if (this.times.length > this.cap) { this.times.splice(0, this.times.length - this.cap); this.capped = true; }
+    const retained = this.times.length - this.head;
+    if (retained > this.cap) { this.head += retained - this.cap; this.capped = true; this.#compact(); }
   }
   stats() {
     const t = this.now();
     const cutoff24 = t - 24 * 3600 * 1000;
-    while (this.times.length && this.times[0] < cutoff24) this.times.shift();
+    while (this.head < this.times.length && this.times[this.head] < cutoff24) this.head++;
+    this.#compact();
     const cutoff1 = t - 3600 * 1000;
     let lastHour = 0;
-    for (let i = this.times.length - 1; i >= 0 && this.times[i] >= cutoff1; i--) lastHour++;
-    const last = this.times.length ? this.times[this.times.length - 1] : 0;
+    for (let i = this.times.length - 1; i >= this.head && this.times[i] >= cutoff1; i--) lastHour++;
+    const retained = this.times.length - this.head;
+    const last = retained ? this.times[this.times.length - 1] : 0;
     return {
       touchesLastHour: lastHour,
-      touchesLast24h: this.times.length,
+      touchesLast24h: retained,
       totalTouches: this.total,
       capped: this.capped,
       lastTouchAt: last || null,
