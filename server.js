@@ -38,6 +38,7 @@ import { buildOpenApiSpec } from "./openapi-spec.js";
 import { classifyStatus, priceModel, publicEntry, publicSrc, validatePrice, validTimestamp } from "./data-quality.js";
 import { sourceRegistry } from "./data-sources.js";
 import { buildBrief, buildWeeklyBrief } from "./brief.js";
+import { singleFlight } from "./single-flight.js";
 import { getNews } from "./news.js";
 import { videoPublishFields } from "./video-date.js";
 import { videoStorageConfig, uploadVideoAssets, fetchStoredVideoAsset, deleteVideoAssets, isAbsoluteHttpUrl } from "./video-storage.js";
@@ -1690,7 +1691,7 @@ let overviewCache = { t: 0, body: null, hash: "" };
 // ?lite=1 variant carries only the fields a poll repaint needs. Render's
 // load balancer already brotli/gzip-compresses, so no compression
 // middleware is added here.
-async function getOverviewBody() {
+async function buildOverviewBody() {
   if (overviewCache.body && Date.now() - overviewCache.t < 10000) return overviewCache.body;
   let st = null;
   try { st = await overviewStats(); } catch (e) { console.error("overview stats error", e.message || e); }
@@ -1734,6 +1735,20 @@ async function getOverviewBody() {
   overviewCache = { t: Date.now(), body, hash };
   return body;
 }
+// Single-flight (brief.js/monthly.js pattern): the 10 s cache check above
+// was check-then-build with no sharing — the build's first step awaits
+// overviewStats(), so at cache expiry every concurrent caller (overview
+// polls, crypto-board, brief/card/telegram mounts, the 60 s warmer) ran
+// its own full rebuild: one overviewStats round-trip plus the 157-asset
+// walk and items hash each, exactly when the cache was cold. Concurrent
+// callers now share the one in-flight build and its body object (the
+// same object a cache hit already handed every caller), the slot clears
+// when it settles success or failure so a failed build retries on the
+// next call, and nothing else changes: the 10 s cache, `updated` moving
+// only on an items-hash change, and the ETag derivation below are
+// untouched — a sequential call inside 10 s still returns the cached
+// body without rebuilding.
+const getOverviewBody = singleFlight(buildOverviewBody);
 // Pre-serialised payloads with strong ETags (quoted, so they survive
 // Render/Cloudflare handling that strips weak validators). The ETag is
 // over the data only — never over `updated` — so a rebuild with identical
