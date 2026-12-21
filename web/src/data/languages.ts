@@ -107,3 +107,13 @@ export const hostOf = (l: Lang): Host => ALL_LANGS.find((x) => x.code === l)!.ho
 export const absLangUrl = (l: Lang, path: string) => HOST_BASE[hostOf(l)] + path;
 export const dirOf = (l: Lang) => ALL_LANGS.find((x) => x.code === l)!.dir;
 export const bcpOf = (l: Lang) => ALL_LANGS.find((x) => x.code === l)!.bcp;
+/** Region-qualified locale for hreflang / <html lang> / JSON-LD inLanguage
+ * on country pages. Plain `${l}-${cc}` is an INVALID BCP 47 tag for the
+ * one hyphenated language code: zh-tw already carries a region subtag
+ * (tw), so zh-tw-HK / zh-tw-TW / zh-tw-MO stack two regions and
+ * Intl.getCanonicalLocales throws on them — search engines drop the
+ * alternate and the document language is unparseable. Traditional
+ * Chinese for a country is zh-Hant-<CC> (script + region). Every other
+ * code is a bare primary subtag, so `${l}-${cc}` stays as-is. */
+export const regionLocale = (l: Lang, cc: string): string =>
+  l === "zh-tw" ? `zh-Hant-${cc}` : `${l}-${cc}`;

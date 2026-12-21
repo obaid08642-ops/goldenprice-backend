@@ -1,6 +1,6 @@
 import { ASSETS, CORE, TAIL } from "../data/assets";
 import { COUNTRIES, langsFor, allLangsFor } from "../data/countries";
-import { CURRENT_HOST, HOST_BASE, IS_WORLD, LANG_CODES, absLangUrl, hostOf } from "../data/languages";
+import { CURRENT_HOST, HOST_BASE, IS_WORLD, LANG_CODES, absLangUrl, hostOf, regionLocale } from "../data/languages";
 import { getData } from "../lib/api";
 import { url, pageExists } from "../lib/paths";
 import { COMPARISONS } from "../data/comparisons";
@@ -65,7 +65,7 @@ export async function GET({ params }: { params: { lang: string } }) {
   for (const c of ownHost ? COUNTRIES : []) {
     if (!langsFor(c).includes(lang)) continue;
     for (const s of slugs.filter((x) => pageExists(lang, c, x, slugs))) {
-      const alts = allLangsFor(c).map((l) => `<xhtml:link rel="alternate" hreflang="${l}-${c.code}" href="${absLangUrl(l, url(l, c.code, s))}"/>`).join("") + `<xhtml:link rel="alternate" hreflang="x-default" href="${absLangUrl("en", url("en", c.code, s))}"/>`;
+      const alts = allLangsFor(c).map((l) => `<xhtml:link rel="alternate" hreflang="${regionLocale(l, c.code)}" href="${absLangUrl(l, url(l, c.code, s))}"/>`).join("") + `<xhtml:link rel="alternate" hreflang="x-default" href="${absLangUrl("en", url("en", c.code, s))}"/>`;
       out.push(`<url><loc>${absLangUrl(lang, url(lang, c.code, s))}</loc>${lm(assetSlugs.has(s) ? assetDay(s) : dataDay)}${alts}</url>`);
     }
   }
@@ -77,7 +77,7 @@ export async function GET({ params }: { params: { lang: string } }) {
       if (!cls.includes(lang)) continue;
       const cities = cityList(cc);
       const mod = cityDate(cities.map((x) => x.items)) || dataDay;
-      const altFor = (p: (l: (typeof cls)[number]) => string) => cls.map((l) => `<xhtml:link rel="alternate" hreflang="${l}-${cc}" href="${l === "en" ? HOST_BASE.world + p(l) : absLangUrl(l, p(l))}"/>`).join("") + `<xhtml:link rel="alternate" hreflang="x-default" href="${HOST_BASE.world}${url("en", cc, "cities")}"/>`;
+      const altFor = (p: (l: (typeof cls)[number]) => string) => cls.map((l) => `<xhtml:link rel="alternate" hreflang="${regionLocale(l, cc)}" href="${l === "en" ? HOST_BASE.world + p(l) : absLangUrl(l, p(l))}"/>`).join("") + `<xhtml:link rel="alternate" hreflang="x-default" href="${HOST_BASE.world}${url("en", cc, "cities")}"/>`;
       out.push(`<url><loc>${HOST_BASE.world}${url(lang, cc, "cities")}</loc>${lm(mod)}${altFor((l) => url(l, cc, "cities"))}</url>`);
       for (const city of cities) out.push(`<url><loc>${HOST_BASE.world}${url(lang, cc, `cities/${city.slug}`)}</loc>${lm(mod)}${altFor((l) => url(l, cc, `cities/${city.slug}`))}</url>`);
     }
