@@ -2453,6 +2453,11 @@ app.post("/api/admin/webauthn/register/verify", async (req, res) => {
   } catch (e) { res.status(400).json({ error: String(e.message || e) }); }
 });
 app.post("/api/admin/webauthn/login/options", async (req, res) => {
+  // Unauthenticated and answers 200/404, so the admin-fail throttle (401s
+  // only) never limits it: a flood would hit the database (credential list)
+  // and churn the shared challenge store on every call. 30/hour per IP is
+  // far above any real sign-in cadence for one owner.
+  if (limited(clientIp(req), "passkey-options", 30, 3600 * 1000)) return res.status(429).json({ error: "too many requests" });
   if (!dbEnabled) return res.status(400).json({ error: "database is not configured" });
   const creds = await listWebauthnCredentials().catch(() => []);
   if (!creds.length) return res.status(404).json({ error: "no passkey registered yet" });
@@ -2460,6 +2465,10 @@ app.post("/api/admin/webauthn/login/options", async (req, res) => {
   res.json({ txId, publicKey: { challenge, rpId: ADMIN_RP_ID, timeout: 60000, userVerification: "preferred", allowCredentials: creds.map((c) => ({ type: "public-key", id: c.id })) } });
 });
 app.post("/api/admin/webauthn/login/verify", async (req, res) => {
+  // Same bound as options: failed verifies already feed the admin-fail
+  // lockout, but each attempt costs a credential lookup + signature check,
+  // and a flood from rotating IPs stays under the per-IP lockout threshold.
+  if (limited(clientIp(req), "passkey-verify", 30, 3600 * 1000)) return res.status(429).json({ error: "too many requests" });
   if (!dbEnabled) return res.status(400).json({ error: "database is not configured" });
   const { txId, credential } = req.body || {};
   const challenge = waChallenges.take(txId, "login");
@@ -2694,6 +2703,7 @@ async function checkAlerts() {
   try {
     await fetch("https://api.resend.com/emails", {
       method: "POST",
+      signal: AbortSignal.timeout(10000),
       headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify({ from: "Radar Price <onboarding@resend.dev>", to: [ALERT_EMAIL], subject: `Radar Price: ${bad.length} price(s) need attention`, text: `These prices are missing or stale. Open the admin page and update them:\n\n${lines}\n` }),
     });
@@ -2742,7 +2752,7 @@ app.post("/api/contact", async (req, res) => {
 
 async function sendMail(to, subject, text) {
   if (!RESEND_API_KEY) return false;
-  const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" }, body: JSON.stringify({ from: process.env.MAIL_FROM || "Radar Price <onboarding@resend.dev>", to: [to], subject, text }) });
+  const r = await fetch("https://api.resend.com/emails", { method: "POST", signal: AbortSignal.timeout(10000), headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" }, body: JSON.stringify({ from: process.env.MAIL_FROM || "Radar Price <onboarding@resend.dev>", to: [to], subject, text }) });
   return r.ok;
 }
 // ---- app push tokens: the bundled store apps register their FCM/APNs token here;

@@ -14,6 +14,12 @@ const sha = (algo, secret, data) => crypto.createHmac(algo, secret).update(data)
 const safeEq = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && crypto.timingSafeEqual(x, y); };
 const sortKeys = (o) => (Array.isArray(o) ? o.map(sortKeys) : o && typeof o === "object" ? Object.fromEntries(Object.keys(o).sort().map((k) => [k, sortKeys(o[k])])) : o);
 const newKey = () => "gp_" + crypto.randomBytes(18).toString("hex");
+// Payment-provider calls (PayPal token/order/verify, NOWPayments invoice)
+// had no timeout: a hung-not-refused provider held the checkout/webhook
+// request open indefinitely, and webhook retry storms piled up behind it.
+// 10s is far above a healthy provider round-trip; an abort lands in the
+// existing catch (502 checkout / 500 webhook, provider retries later).
+const paySignal = () => AbortSignal.timeout(10000);
 
 export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean, getOverview, getRates, BY_SYM, CATALOG, sendMail }) {
   const env = process.env;
@@ -104,12 +110,12 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
       let url;
       if (provider === "card") {
         const base = env.PAYPAL_ENV === "sandbox" ? "https://api-m.sandbox.paypal.com" : "https://api-m.paypal.com";
-        const tok = await (await fetch(`${base}/v1/oauth2/token`, { method: "POST", headers: { Authorization: "Basic " + Buffer.from(`${env.PAYPAL_CLIENT_ID}:${env.PAYPAL_CLIENT_SECRET}`).toString("base64"), "Content-Type": "application/x-www-form-urlencoded" }, body: "grant_type=client_credentials" })).json();
+        const tok = await (await fetch(`${base}/v1/oauth2/token`, { method: "POST", signal: paySignal(), headers: { Authorization: "Basic " + Buffer.from(`${env.PAYPAL_CLIENT_ID}:${env.PAYPAL_CLIENT_SECRET}`).toString("base64"), "Content-Type": "application/x-www-form-urlencoded" }, body: "grant_type=client_credentials" })).json();
         if (!tok.access_token) throw new Error("paypal auth failed");
-        const j = await (await fetch(`${base}/v2/checkout/orders`, { method: "POST", headers: { Authorization: `Bearer ${tok.access_token}`, "Content-Type": "application/json" }, body: JSON.stringify({ intent: "CAPTURE", purchase_units: [{ amount: { currency_code: "USD", value: String(PLANS[plan].price) }, custom_id: `${id}:${plan}`, description: `Radar Price API ${PLANS[plan].name} (30 days)` }], application_context: { return_url: `${SITE}/en/developers/?client=${id}&token=${token}`, cancel_url: `${SITE}/en/developers/`, user_action: "PAY_NOW" } }) })).json();
+        const j = await (await fetch(`${base}/v2/checkout/orders`, { method: "POST", signal: paySignal(), headers: { Authorization: `Bearer ${tok.access_token}`, "Content-Type": "application/json" }, body: JSON.stringify({ intent: "CAPTURE", purchase_units: [{ amount: { currency_code: "USD", value: String(PLANS[plan].price) }, custom_id: `${id}:${plan}`, description: `Radar Price API ${PLANS[plan].name} (30 days)` }], application_context: { return_url: `${SITE}/en/developers/?client=${id}&token=${token}`, cancel_url: `${SITE}/en/developers/`, user_action: "PAY_NOW" } }) })).json();
         url = (j.links || []).find((l) => l.rel === "approve")?.href;
       } else {
-        const j = await (await fetch("https://api.nowpayments.io/v1/invoice", { method: "POST", headers: { "x-api-key": env.NOWPAYMENTS_API_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ price_amount: PLANS[plan].price, price_currency: "usd", order_id: `${id}:${plan}`, order_description: `API ${PLANS[plan].name} (30 days)`, ipn_callback_url: `${API_PUBLIC}/api/billing/nowpayments`, success_url: `${SITE}/en/developers/?client=${id}&token=${token}`, cancel_url: `${SITE}/en/developers/` }) })).json();
+        const j = await (await fetch("https://api.nowpayments.io/v1/invoice", { method: "POST", signal: paySignal(), headers: { "x-api-key": env.NOWPAYMENTS_API_KEY, "Content-Type": "application/json" }, body: JSON.stringify({ price_amount: PLANS[plan].price, price_currency: "usd", order_id: `${id}:${plan}`, order_description: `API ${PLANS[plan].name} (30 days)`, ipn_callback_url: `${API_PUBLIC}/api/billing/nowpayments`, success_url: `${SITE}/en/developers/?client=${id}&token=${token}`, cancel_url: `${SITE}/en/developers/` }) })).json();
         url = j?.invoice_url;
       }
       if (!url) throw new Error("no checkout url");
@@ -122,9 +128,9 @@ export function mountClients({ app, okAdmin, limited, clientIp, EMAIL_RE, clean,
     if (!need(res)) return;
     try {
       const base = env.PAYPAL_ENV === "sandbox" ? "https://api-m.sandbox.paypal.com" : "https://api-m.paypal.com";
-      const tok = await (await fetch(`${base}/v1/oauth2/token`, { method: "POST", headers: { Authorization: "Basic " + Buffer.from(`${env.PAYPAL_CLIENT_ID}:${env.PAYPAL_CLIENT_SECRET}`).toString("base64"), "Content-Type": "application/x-www-form-urlencoded" }, body: "grant_type=client_credentials" })).json();
+      const tok = await (await fetch(`${base}/v1/oauth2/token`, { method: "POST", signal: paySignal(), headers: { Authorization: "Basic " + Buffer.from(`${env.PAYPAL_CLIENT_ID}:${env.PAYPAL_CLIENT_SECRET}`).toString("base64"), "Content-Type": "application/x-www-form-urlencoded" }, body: "grant_type=client_credentials" })).json();
       if (!tok.access_token) return res.status(502).end();
-      const v = await (await fetch(`${base}/v1/notifications/verify-webhook-signature`, { method: "POST", headers: { Authorization: `Bearer ${tok.access_token}`, "Content-Type": "application/json" }, body: JSON.stringify({ auth_algo: req.headers["paypal-auth-algo"], cert_url: req.headers["paypal-cert-url"], transmission_id: req.headers["paypal-transmission-id"], transmission_sig: req.headers["paypal-transmission-sig"], transmission_time: req.headers["paypal-transmission-time"], webhook_id: env.PAYPAL_WEBHOOK_ID, webhook_event: req.body }) })).json();
+      const v = await (await fetch(`${base}/v1/notifications/verify-webhook-signature`, { method: "POST", signal: paySignal(), headers: { Authorization: `Bearer ${tok.access_token}`, "Content-Type": "application/json" }, body: JSON.stringify({ auth_algo: req.headers["paypal-auth-algo"], cert_url: req.headers["paypal-cert-url"], transmission_id: req.headers["paypal-transmission-id"], transmission_sig: req.headers["paypal-transmission-sig"], transmission_time: req.headers["paypal-transmission-time"], webhook_id: env.PAYPAL_WEBHOOK_ID, webhook_event: req.body }) })).json();
       if (v.verification_status !== "SUCCESS") return res.status(401).end();
       const ev = req.body?.event_type, r = req.body?.resource || {};
       if (ev === "PAYMENT.CAPTURE.COMPLETED" && r.status === "COMPLETED") {

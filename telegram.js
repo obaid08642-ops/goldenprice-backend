@@ -887,9 +887,14 @@ export function isWeeklyWindow(now = new Date()) {
 }
 
 // ---------- Bot API ----------
+// Every outbound call carries a timeout: a hung-not-refused Bot API (or
+// our own card route) previously held the brief/alert pass open
+// indefinitely, with the 5-minute interval passes piling up behind it.
+// Uploads get longer bounds than plain API calls.
 async function tgApi(method, payload) {
   const r = await fetch(`https://api.telegram.org/bot${TOKEN}/${method}`, {
     method: "POST",
+    signal: AbortSignal.timeout(15000),
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
   });
@@ -916,7 +921,7 @@ export async function sendChannelVideo(fileBuffer, filename, caption) {
   form.append("video", new Blob([fileBuffer], { type: "video/mp4" }), filename || "brief.mp4");
   let j = null;
   try {
-    const r = await globalThis.fetch(`https://api.telegram.org/bot${TOKEN}/sendVideo`, { method: "POST", body: form });
+    const r = await globalThis.fetch(`https://api.telegram.org/bot${TOKEN}/sendVideo`, { method: "POST", body: form, signal: AbortSignal.timeout(120000) });
     j = await r.json().catch(() => null);
     if (!j || !j.ok) return { ok: false, reason: `telegram sendVideo failed: ${j?.description || r.status}` };
   } catch (e) {
@@ -935,7 +940,7 @@ async function tgSendPhoto(chatId, buf, caption, replyMarkup) {
   form.append("photo", new globalThis.Blob([buf], { type: "image/png" }), "brief.png");
   if (caption) { form.append("caption", caption); form.append("parse_mode", "HTML"); }
   if (replyMarkup) form.append("reply_markup", JSON.stringify(replyMarkup));
-  const r = await globalThis.fetch(`https://api.telegram.org/bot${TOKEN}/sendPhoto`, { method: "POST", body: form });
+  const r = await globalThis.fetch(`https://api.telegram.org/bot${TOKEN}/sendPhoto`, { method: "POST", body: form, signal: AbortSignal.timeout(60000) });
   const j = await r.json().catch(() => null);
   if (!j || !j.ok) throw new Error(`telegram sendPhoto failed: ${j?.description || r.status}`);
   return j.result;
@@ -1278,7 +1283,7 @@ export function mountTelegram(deps) {
     const assetCount = Object.values(overview?.items || {}).filter((v) => v && v.price != null).length;
     let posted = false;
     try {
-      const r = await fetch(`${API_BASE}/api/card/brief/today.png`);
+      const r = await fetch(`${API_BASE}/api/card/brief/today.png`, { signal: AbortSignal.timeout(30000) });
       if (r.ok) {
         const buf = Buffer.from(await r.arrayBuffer());
         if (buf.length > 1000) { await tgSendPhoto(CHANNEL, buf, buildBriefCaption(texts, assetCount), kbPhoto); posted = true; }
