@@ -17,6 +17,9 @@ const api = (import.meta.env.PUBLIC_API_URL as string) || "https://api.radarpric
 // Capacitor paid-plan removal, fetch timeouts, double-submit guards,
 // checkout-URL validation, printed public API base — never reached
 // English visitors. Parity applied here; content/SEO unchanged.
+// 2026-12-21 parity again (check-seo pins it): the credit-ladder plans
+// table/FAQ/note, Capacitor app-note, chk-form input attributes and
+// the #main skip-link target had drifted on this shadow page only.
 // Printed API base for customers (audit 2026-12-17, lane 4 #13): the
 // dedicated API domain, where the backend serves /v1/* and /mcp
 // directly. Site-domain proxies keep working but are not the
@@ -28,10 +31,11 @@ const description = `Free and paid JSON API with live and 5-year history prices 
 const catNames: Record<string, string> = { precious: "Precious metals (gold, silver, platinum, palladium)", industrial: "Industrial metals (copper, nickel, zinc, lithium...)", energy: "Energy (oil, gas, fuels)", agri: "Agriculture (wheat, coffee, sugar...)", crypto: "Cryptocurrencies", stock: "Stocks", index: "Stock indices", forex: "Currency pairs" };
 const counts = Object.fromEntries(KINDS.map((k) => [k, ASSETS.filter((a) => a.kind === k).length]));
 const faq: [string, string][] = [
-  ["Is the price API really free?", "Yes. The Free plan gives up to 5 assets or one category with " + PLANS.free.daily.toLocaleString("en") + " credits per day (a single-price call costs 1 credit). Free keys are approved manually, usually within a day, and we ask you to credit the site."],
+  ["Is the price API really free?", "Yes. The Free plan covers every asset we track — including long-tail commodities most price APIs do not carry at all — with " + PLANS.free.monthly.toLocaleString("en") + " credits per month (" + PLANS.free.daily.toLocaleString("en") + " credits/day, daily limit, " + PLANS.free.perMin + " credits/minute, " + PLANS.free.bandwidthMB + " MB/month fair-use bandwidth). A single-price call costs 1 credit, rates 2, chart 10 and the full overview 25. Free keys are approved manually, usually within a day, and we ask you to credit the site."],
   ["How fresh is the data?", "Pages check for the latest price every 30 seconds and BTC/ETH update every 15 seconds; slower series may be delayed at times. No plan offers tick-by-tick data. Every response includes the update time."],
   ["Which assets are covered?", `${ASSETS.length} assets: ${KINDS.map((k) => `${counts[k]} ${k}`).join(", ")}, plus exchange rates for 166 currencies.`],
   ["How do paid plans work?", "Pick a plan and the categories you need, pay by card (worldwide) or crypto, and your key is activated automatically when the payment is confirmed."],
+  ["Can I get local shop prices instead of just world prices?", "Yes — the Local plan adds per-country retail data through /v1/local: gold and silver taxes, import duties, making charges and bar premiums, each with its official source and verification date, for the countries you pick. Most of these countries are not sold by any other API."],
   ["Can I get historical data?", "Yes, daily history for up to about 5 years for most assets through /v1/chart."],
 ];
 const jsonld = [
@@ -49,14 +53,14 @@ const jsonld = [
 const boot = JSON.stringify({ api, kinds: KINDS, catNames, assets: ASSETS.map((a) => ({ sym: a.sym, name: a.name, kind: a.kind })) });
 ---
 <Base lang="en" country={country} slug="" path="/en/developers/" alternates={alternates} title={`${title} | ${SITE_NAME}`} description={description} jsonld={jsonld}>
-  <main class="m" id="dev" data-boot={boot}>
+  <main class="m" id="main" tabindex="-1" data-boot={boot}>
     <section class="card prose"><h1>{title}</h1>
-      <p>Use our prices in your app, spreadsheet, bot or website. JSON over HTTPS, 5 years of daily history, 166 currencies. Request a free key below; paid plans raise the limits and unlock every category.</p>
+      <p>Use our prices in your app, spreadsheet, bot or website. JSON over HTTPS, 5 years of daily history, 166 currencies. Request a free key below; paid plans raise the limits, and Pro, Business and Local unlock every category — including the industrial, farm, stock and index prices most APIs do not sell.</p>
       <p>Base URL: <code>{pubApi}</code> · OpenAPI spec: <a href="/openapi.json"><code>/openapi.json</code></a></p></section>
 
-    <section class="card"><h2>Plans</h2><div class="tbl"><table><thead><tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col">Requests / day</th><th scope="col">Per minute</th><th scope="col">Assets</th></tr></thead><tbody>
-      {Object.entries(PLANS).map(([k, p]: [string, any]) => <tr><th scope="row"><b>{p.name}</b></th><td class="n">{p.price ? `$${p.price}/mo` : "Free"}</td><td class="n">{p.daily.toLocaleString("en")}</td><td class="n">{p.perMin}</td><td>{k === "free" ? "1 category or 5 assets" : k === "starter" ? "1 category or 25 assets" : "All categories"}</td></tr>)}
-    </tbody></table></div><div class="k small">Prices are USD per month and can change. Free keys need approval; paid keys activate automatically after the payment is confirmed. Enterprise or higher limits: <a href="/en/contact/">contact us</a>.</div></section>
+    <section class="card"><h2>Plans</h2><div class="tbl"><table class="twide"><thead><tr><th scope="col">Plan</th><th class="n" scope="col">Price</th><th class="n" scope="col">Credits / month</th><th class="n" scope="col">Credits / day (daily limit)</th><th class="n" scope="col">Credits / minute</th><th class="n" scope="col">Bandwidth / month</th><th scope="col">Assets</th></tr></thead><tbody>
+      {Object.entries(PLANS).map(([k, p]: [string, any]) => <tr><th scope="row"><b>{p.name}</b></th><td class="n">{p.price ? `$${p.price}/mo` : "Free"}</td><td class="n">{(p.monthly || 0).toLocaleString("en")}</td><td class="n">{p.daily.toLocaleString("en")}</td><td class="n">{p.perMin}</td><td class="n">{p.bandwidthMB >= 1024 ? `${p.bandwidthMB / 1024} GB` : `${p.bandwidthMB} MB`}</td><td>{k === "starter" ? "Precious metals, crypto, energy & currencies" : k === "local" ? "All assets + local prices by country" : "All assets"}</td></tr>)}
+    </tbody></table></div><div class="k small">Prices are USD per month and can change. Limits are credits, not raw requests: a single price costs 1 credit, rates 2, chart/history 10, the full overview 25, symbols 5 and a local dataset 10. The daily figure is a daily limit; the monthly cap is the sustained limit. Bandwidth is a fair-use cap on response bytes actually sent (responses are gzip-compressed). Free keys need approval; paid keys activate automatically after the payment is confirmed. Paid keys approved before the credit ladder took effect keep their previous counting until their first renewal — nobody is downgraded. No plan by itself grants commercial-use or redistribution rights. Enterprise or higher limits: <a href="/en/contact/">contact us</a>.</div></section>
 
     <section class="card"><h2>Get a key</h2>
       <form class="form" id="req-form" novalidate>
@@ -69,8 +73,9 @@ const boot = JSON.stringify({ api, kinds: KINDS, catNames, assets: ASSETS.map((a
         <label>What will you build? (optional)<input name="purpose" /></label>
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <button class="btn" type="submit" id="req-btn">Request free key</button><div class="msg" id="req-msg" role="status"></div></form>
+      <div class="k" id="app-note" hidden><p>Paid plans are not sold inside the app. To subscribe or renew, open the developers page on our website — your plan and API key are exactly the same there.</p><p><a class="btn" href="https://radarprice.org/en/developers/" target="_system" rel="noopener">Open the website</a></p></div>
       <div id="status-box" hidden><h3>Your request</h3><div id="status-text" class="msg"></div><pre id="key-out" hidden></pre></div>
-      <form class="form" id="chk-form"><div class="conv"><label>Request ID<input name="id" inputmode="numeric" /></label><label>Status code<input name="token" /></label></div><button class="btn" type="submit">Check status</button></form>
+      <form class="form" id="chk-form"><div class="conv"><label>Request ID<input name="id" inputmode="numeric" required autocomplete="off" /></label><label>Status code<input name="token" required autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" /></label></div><button class="btn" type="submit">Check status</button></form>
     </section>
 
     <section class="card"><h2>Quick start</h2>
@@ -87,7 +92,7 @@ curl -H "x-api-key: YOUR_KEY" ${pubApi}/v1/local/EG`}</pre>
         <tr><th scope="row"><code>/v1/symbols</code></th><td>Every symbol and whether your key covers it</td></tr>
         <tr><th scope="row"><code>/v1/local</code> · <code>/v1/local/COUNTRY</code></th><td>Local plan only: countries with a researched local dataset, then that country's data (taxes, making charges, bar premiums)</td></tr>
         <tr><th scope="row"><code>/v1/usage</code></th><td>Your plan, scope and today's usage</td></tr></tbody></table></div>
-      <div class="k small">Headers on every response: X-Plan, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day. Over the limit you get HTTP 429. Please cache responses and credit the site.</div></section>
+      <div class="k small">Headers on every response: X-Plan, X-Credits-Cost, X-RateLimit-Limit-Day, X-RateLimit-Remaining-Day, X-RateLimit-Limit-Month, X-RateLimit-Remaining-Month. Over a limit you get HTTP 429. Please cache responses and credit the site.</div></section>
 
     <section class="card"><h2>MCP server (for AI tools)</h2>
       <p>AI assistants and other MCP clients can query Radar Price directly over the Model Context Protocol (MCP). The endpoint takes the same API key as the REST API, and every tool is read-only.</p>
@@ -100,7 +105,7 @@ curl -H "x-api-key: YOUR_KEY" ${pubApi}/v1/local/EG`}</pre>
     <section class="card faq"><h2>Frequently asked questions</h2>{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</section>
   </main>
   <script>
-    const root = document.getElementById("dev")!;
+    const root = document.getElementById("main")!;
     const boot = JSON.parse(root.dataset.boot || "{}");
     const $ = (id: string) => document.getElementById(id)!;
     const plan = $("plan") as HTMLSelectElement;
@@ -110,6 +115,7 @@ curl -H "x-api-key: YOUR_KEY" ${pubApi}/v1/local/EG`}</pre>
     if ((window as any).Capacitor) {
       for (const o of [...plan.options]) if (o.value !== "free") o.remove();
       plan.value = "free"; sync();
+      $("app-note").hidden = false;
     }
     // only offer payment methods the server has switched on
     (() => { const ctl = new AbortController(); setTimeout(() => ctl.abort(), 15000); return fetch(`${boot.api}/v1/plans`, { signal: ctl.signal }); })().then((r) => r.json()).then((j) => { const sel = document.querySelector('select[name="provider"]') as HTMLSelectElement; for (const o of [...sel.options]) if (j.providers && !j.providers[o.value]) o.remove(); if (j.providers && !sel.options.length) { for (const o of [...plan.options]) if (o.value !== "free") o.remove(); } }).catch(() => {});

@@ -53,6 +53,26 @@ for (const d of ["/api/","/v1/","/embed/","/boot/","/i18n-data/"])
 const enDev = readCode("src/pages/en/developers.astro");
 if (!enDev.includes("ALL_LANGS.map")) fail("en/developers.astro hreflang alternates must use ALL_LANGS");
 if (!enDev.includes("alternates={alternates}")) fail("en/developers.astro must pass alternates to Base");
+// en/developers parity (2026-12-21): the static page shadows [lang] for
+// English, so drift there is what English visitors actually get. It had
+// silently kept the pre-credit-ladder plans table/FAQ (free = "5 assets
+// or one category", starter/local scopes wrong, no monthly/bandwidth
+// columns), lost the Capacitor app-note and the chk-form input
+// attributes, and its <main id="dev"> broke Base's #main skip link.
+// Pin the parity markers; the [lang] page + en dict are the truth.
+for (const [needle, label] of [
+  ['<main class="m" id="main" tabindex="-1"', "#main skip-link target"],
+  ['id="app-note"', "Capacitor app-note"],
+  ['$("app-note").hidden = false', "app-note unhide in Capacitor"],
+  ["Credits / month", "monthly credits column"],
+  ["Bandwidth / month", "bandwidth column"],
+  ["All assets + local prices by country", "Local plan scope"],
+  ["Precious metals, crypto, energy & currencies", "Starter plan scope"],
+  ["X-Credits-Cost", "credit headers note"],
+  ['name="token" required autocomplete="off" autocapitalize="off"', "chk-form token attributes"],
+]) if (!enDev.includes(needle)) fail(`en/developers.astro lost parity: ${label}`);
+for (const stale of ["1 category or 5 assets", "1 category or 25 assets", "Requests / day", 'id="dev"'])
+  if (enDev.includes(stale)) fail(`en/developers.astro regressed to stale shadow copy: ${stale}`);
 for (const f of ["public/ai.txt", "public/.well-known/ai.txt"])
   if (/radarprice\.org/.test(read(f))) fail(`${f} names one host but ships on both`);
 // 2026-12-19 audit: llms country links used langsFor(c)[0], which on the
