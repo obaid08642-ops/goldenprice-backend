@@ -87,6 +87,40 @@ export function touchChatPrefs(chats, chatId, now = Date.now(), max = MAX_CHAT_P
   return prefs;
 }
 
+// Failed-delivery counters for the two alert checkers (tgAlertAttempts /
+// localAlertAttempts below): alert id -> failed attempts, capped at 10
+// retries per alert. Entries used to be deleted only on a successful send
+// or a blocked chat, so an alert that exhausted its 10 retries kept its
+// entry forever and an alert removed/deactivated elsewhere while attempts
+// were pending left its entry behind — one permanent entry per distinct
+// failed alert id for the life of the process. Each checker now prunes
+// its map to the ids still active at the start of every cycle (an
+// exhausted-but-active alert keeps its count, so it is not retried), and
+// recording an attempt enforces a hard cap as a backstop, evicting the
+// least-recently-failed ids first (Map order is recency order).
+export const MAX_ALERT_ATTEMPTS = 50000;
+const alertAttemptsCap = (max) => (Number.isInteger(max) && max >= 1 ? max : MAX_ALERT_ATTEMPTS);
+/** Drop counters for ids no longer active, then evict oldest past `max`.
+ *  Returns how many entries were removed. */
+export function pruneAlertAttempts(attempts, activeIds, max = MAX_ALERT_ATTEMPTS) {
+  const active = new Set(activeIds || []);
+  let removed = 0;
+  for (const id of attempts.keys()) if (!active.has(id)) { attempts.delete(id); removed++; }
+  const cap = alertAttemptsCap(max);
+  while (attempts.size > cap) { attempts.delete(attempts.keys().next().value); removed++; }
+  return removed;
+}
+/** Increment `id`'s failed-attempt count (refreshing its recency) and
+ *  evict least-recently-failed ids past `max`. Returns the new count. */
+export function recordAlertAttempt(attempts, id, max = MAX_ALERT_ATTEMPTS) {
+  const count = (attempts.get(id) || 0) + 1;
+  attempts.delete(id); // refresh recency: Map order is eviction order
+  attempts.set(id, count);
+  const cap = alertAttemptsCap(max);
+  while (attempts.size > cap) attempts.delete(attempts.keys().next().value);
+  return count;
+}
+
 // ---------- webhook secret ----------
 // Telegram's secret_token is max 256 chars of [A-Za-z0-9_-]; a sha256 hex
 // prefix of the token is deterministic, so every boot registers the same
@@ -1240,6 +1274,7 @@ export function mountTelegram(deps) {
   async function checkLocalAlerts() {
     if (!localStore) return;
     let list; try { list = await localStore.active(); } catch { return; }
+    pruneAlertAttempts(localAlertAttempts, list.map((a) => a.id));
     if (!list.length) return;
     let overview = null;
     if (list.some((a) => a.series === "bar")) {
@@ -1267,7 +1302,7 @@ export function mountTelegram(deps) {
           await localStore.retire(a.id).catch(() => {});
           console.error("telegram local alert retired (chat unreachable)", a.id, m);
         } else {
-          localAlertAttempts.set(a.id, (localAlertAttempts.get(a.id) || 0) + 1);
+          recordAlertAttempt(localAlertAttempts, a.id);
           console.error("telegram local alert send error", a.id, m);
         }
       }
@@ -1512,6 +1547,7 @@ export function mountTelegram(deps) {
   async function checkTgAlerts() {
     if (!alertStore) return;
     let list; try { list = await alertStore.active(); } catch { return; }
+    pruneAlertAttempts(tgAlertAttempts, list.map((a) => a.id));
     if (!list.length) return;
     let overview = null;
     try { overview = await getOverview(); } catch { return; }
@@ -1542,7 +1578,7 @@ export function mountTelegram(deps) {
           await alertStore.markFired(a.id).catch(() => {});
           console.error("telegram alert retired (chat unreachable)", a.id, m);
         } else {
-          tgAlertAttempts.set(a.id, (tgAlertAttempts.get(a.id) || 0) + 1);
+          recordAlertAttempt(tgAlertAttempts, a.id);
           console.error("telegram alert send error", a.id, m);
         }
       }
