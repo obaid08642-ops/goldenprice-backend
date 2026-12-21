@@ -113,7 +113,12 @@ for (const ua of ["Googlebot", "Bingbot", "YandexBot", "Naverbot", "Seznambot",
   "PerplexityBot", "Google-Extended", "CCBot", "Meta-ExternalAgent",
   "Bytespider", "Amazonbot", "cohere-ai", "Diffbot", "FacebookBot",
   "DuckAssistBot", "MistralAI-Index", "MistralAI-User", "MistralAI-Training",
-  "YouBot", "AI2Bot"])
+  "YouBot", "AI2Bot",
+  // 2026-12-21 AI-access pass: operator-documented fetch/index/agent
+  // tokens that were still covered only by "*".
+  "OAI-AdsBot", "Amzn-SearchBot", "Amzn-User", "Meta-WebIndexer",
+  "Google-Agent", "Google-GeminiNotebook", "Google-CloudVertexBot",
+  "Claude-Agent"])
   if (!robotsSrc.includes(`"${ua}"`)) fail(`robots.txt.ts no longer names crawler ${ua}`);
 for (const f of ["public/ai.txt", "public/.well-known/ai.txt"]) {
   const ai = read(f);

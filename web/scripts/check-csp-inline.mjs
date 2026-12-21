@@ -83,5 +83,20 @@ if (!/<link rel="preload" as="style" href=\{fontsHref\} data-rp-fonts \/>/.test(
 if (!base.includes('querySelector<HTMLLinkElement>("link[data-rp-fonts]")'))
   bad("Base.astro: hub script no longer applies the preloaded font CSS");
 
+// 2026-12-21: public/*.html ships under the same /* _headers CSP
+// (script-src-attr 'none' enforced), but this gate only walked src/ —
+// offline.html's retry button kept an onclick the enforced policy
+// blocks, so it silently did nothing. Scan the static HTML too.
+const PUB = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "public");
+for (const name of fs.readdirSync(PUB).filter((n) => n.endsWith(".html"))) {
+  const text = fs.readFileSync(path.join(PUB, name), "utf8");
+  text.split("\n").forEach((line, i) => {
+    if (/\son[a-z]+\s*=\s*["'{]/.test(line))
+      bad(`public/${name}:${i + 1}: inline event-handler attribute (blocked by enforced script-src-attr 'none') — bind it from a script instead`);
+    if (/href\s*=\s*["']javascript:/i.test(line))
+      bad(`public/${name}:${i + 1}: javascript: URL`);
+  });
+}
+
 if (fail) { console.error(`check-csp-inline: ${fail} failure(s)`); process.exit(1); }
 console.log(`check-csp-inline OK (is:inline ${astroInline}/${BASELINE.astroInlineScripts}, ads templates ${adsScripts}/${BASELINE.adsTemplateScripts}, inline handlers 0, javascript: URLs 0)`);

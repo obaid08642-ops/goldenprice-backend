@@ -39,7 +39,7 @@ for (const [label, needle] of [
 ]) if (!asset.includes(needle)) fail(`AssetPage.astro missing ${label}`);
 
 const robots = readCode("src/pages/robots.txt.ts");
-for (const ua of ["Googlebot","Bingbot","Applebot","YandexBot","Baiduspider","Naverbot","Seznambot","DuckDuckBot","GPTBot","OAI-SearchBot","ChatGPT-User","ClaudeBot","Claude-SearchBot","Claude-User","PerplexityBot","Perplexity-User","Google-Extended","CCBot","Applebot-Extended","Meta-ExternalAgent","Bytespider","Amazonbot","cohere-ai","Diffbot","FacebookBot","DuckAssistBot","MistralAI-Index","MistralAI-User","MistralAI-Training","YouBot","AI2Bot","GoogleOther","Meta-ExternalFetcher","BingPreview","Bravebot"])
+for (const ua of ["Googlebot","Bingbot","Applebot","YandexBot","Baiduspider","Naverbot","Seznambot","DuckDuckBot","GPTBot","OAI-SearchBot","ChatGPT-User","ClaudeBot","Claude-SearchBot","Claude-User","PerplexityBot","Perplexity-User","Google-Extended","CCBot","Applebot-Extended","Meta-ExternalAgent","Bytespider","Amazonbot","cohere-ai","Diffbot","FacebookBot","DuckAssistBot","MistralAI-Index","MistralAI-User","MistralAI-Training","YouBot","AI2Bot","GoogleOther","Meta-ExternalFetcher","BingPreview","Bravebot","OAI-AdsBot","Amzn-SearchBot","Amzn-User","Meta-WebIndexer","Google-Agent","Google-GeminiNotebook","Google-CloudVertexBot","Claude-Agent"])
   if (!robots.includes(`"${ua}"`)) fail(`robots.txt.ts crawler list missing ${ua}`);
 if (!robots.includes("Sitemap:")) fail("robots.txt.ts missing Sitemap line");
 // Remeasure 2026-12-18: apex live robots was the pre-audit copy (21 agents,
