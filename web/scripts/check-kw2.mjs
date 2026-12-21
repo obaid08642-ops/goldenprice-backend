@@ -29,7 +29,7 @@
 //     word in Danish) cannot return; manifest layer pinned, negative tests.
 // 17. Big4 review 2026-12-21: ledger delta 18 (-247 confirmed/not-found/
 //     wrong-entity, +65 zh/hi extra, inside 64745, pending=0), _phase3b
-//     install (214 clean non-snippet/verified phrases, combined cap 3,
+//     install (214 clean + 29 snippet-round-2 verified phrases, combined cap 3,
 //     citations, anchors), denylist brands added + literal-context
 //     exceptions for overbroad patterns, negative tests.
 // 11. Install guards: cap 8/slug/combo, no normalized duplicates, slugs
@@ -296,7 +296,7 @@ const deniedHitScoped = (lang, s, slug) => {
     const ledger = man.layers?.evidence_ledger_2026_12_18 ?? {};
     const inside = ledger.catalogue_inside ?? {};
     const insideParts = (inside.ready_at_gates ?? 0) + (inside.conditional ?? 0) + (inside.blocked ?? 0) + (inside.already_in_existing_layers ?? 0) + (inside.weak_classified ?? 0);
-    if (inside.unique_phrases !== 64745 || insideParts !== 64745) fail(`surfaces manifest: catalogue-inside ledger must reconcile to 64745 (got ${inside.unique_phrases}/${insideParts})`);
+    if (inside.unique_phrases !== 64704 || insideParts !== 64704) fail(`surfaces manifest: catalogue-inside ledger must reconcile to 64704 (got ${inside.unique_phrases}/${insideParts})`);
     // Owner decision 2026-12-18: weak is fully classified, never pending.
     if ((inside.pending_classification_excluded ?? 0) !== 0) fail("surfaces manifest: weak must be fully classified (pending inside must stay 0)");
     if ((inside.ready_existing_local_forms ?? 0) + (inside.ready_new_surface_low_risk ?? 0) !== inside.ready_at_gates) fail("surfaces manifest: ready split must equal ready_at_gates");
@@ -966,8 +966,8 @@ const deniedHitScoped = (lang, s, slug) => {
     fail("big4-review manifest: ledger equation 64927 - 247 + 65 = 64745 must reconcile");
   if (b17.pending !== 0 || b17.publishable !== false || b17.displayable_today !== 0)
     fail("big4-review manifest: pending/publishable/displayable_today must stay 0/false/0");
-  if (b17.snippet_unopened_documented_weak !== 3045)
-    fail("big4-review manifest: unopened snippet phrases must stay documented at 3045 weak/uninstalled");
+  if (b17.snippet_unopened_documented_weak !== 2759)
+    fail("big4-review manifest: unopened snippet phrases must stay documented at 2759 weak/uninstalled (3045 - 245 verified - 41 deleted, round 2 2026-12-21)");
   const inst17 = b17.install ?? {};
   if (inst17.snippet_only_installed !== 0 || inst17.blocked_langs_installed !== 0)
     fail("big4-review manifest: snippet-only and blocked-language installs must stay 0");
@@ -1145,7 +1145,7 @@ const deniedHitScoped = (lang, s, slug) => {
       fail("big4-review manifest: total_installed_evidenced_in_code must equal local-forms + phase3 + phase3b + cond43 + cond48");
     if (!kw2.includes('forms["_phase3b"]') || !kw2.includes("phase3bFor")) fail("kw2.ts: phase3bFor accessor missing");
     if (!page.includes("phase3bFor")) fail("AssetPage.astro: phase3bFor wiring missing");
-    console.log(`kw2 big4-review install: phrases=${total17} by_lang=${Object.entries(byLang17).map(([k, v]) => `${k}:${v}`).join(",")} slugs=${Object.keys(bySlug17).length} verified_literal=${verified17} snippet_unopened_weak=3045 negative_tests=${NEG17.length} publishable=false displayable_today=0`);
+    console.log(`kw2 big4-review install: phrases=${total17} by_lang=${Object.entries(byLang17).map(([k, v]) => `${k}:${v}`).join(",")} slugs=${Object.keys(bySlug17).length} verified_literal=${verified17} snippet_unopened_weak=2759 negative_tests=${NEG17.length} publishable=false displayable_today=0`);
   }
 }
 
