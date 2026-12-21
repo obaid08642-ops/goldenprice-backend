@@ -147,21 +147,34 @@ export function verifyAssertion({ jwk, authenticatorData, clientDataJSON, signat
 // server issues {txId, challenge} -> the authenticator signs the challenge
 // -> the verify call presents txId + the signed response; take() consumes
 // the entry so a captured response can never be replayed.
-export function createChallengeStore(ttlMs = 5 * 60 * 1000) {
+export function createChallengeStore(ttlMs = 5 * 60 * 1000, maxPending = 256) {
   const pending = new Map(); // txId -> { challenge, purpose, exp }
+  const sweepExpired = () => { const t = Date.now(); for (const [k, v] of pending) if (v.exp < t) pending.delete(k); };
   return {
     issue(purpose) {
+      // Bounded: login/options is unauthenticated by design (it is how the
+      // admin starts sign-in) and answers 200, so the admin-fail throttle
+      // never counts it — every call minted an entry kept until the
+      // 10-minute sweep, i.e. unbounded Map growth under a flood. Sweep
+      // expired entries on issue and cap the store, evicting oldest first
+      // (Map insertion order): a flooded-out legitimate challenge simply
+      // retries, while refusing new issues would let a flood lock the
+      // admin out for the whole TTL. 256 is far above any real ceremony
+      // concurrency for a single-admin store.
+      sweepExpired();
+      while (pending.size >= maxPending) pending.delete(pending.keys().next().value);
       const txId = b64url(crypto.randomBytes(16));
       const challenge = b64url(crypto.randomBytes(32));
       pending.set(txId, { challenge, purpose, exp: Date.now() + ttlMs });
       return { txId, challenge };
     },
+    size() { return pending.size; },
     take(txId, purpose) {
       const e = pending.get(txId);
       if (e) pending.delete(txId);
       if (!e || e.purpose !== purpose || e.exp < Date.now()) return null;
       return e.challenge;
     },
-    sweep() { const t = Date.now(); for (const [k, v] of pending) if (v.exp < t) pending.delete(k); },
+    sweep: sweepExpired,
   };
 }

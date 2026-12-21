@@ -17,7 +17,7 @@
 // Auth is NEVER cached or bypassed: every request re-validates the key
 // record, plan, expiry and scope before any snapshot/cache lookup.
 import { KEY_RE, keyIdFor, signInternal, inScope, recordUsable } from "./auth.js";
-import { emptyState, seed, check, drainPending, requeuePending } from "./ratelimit.js";
+import { emptyState, seed, check, beginFlush, completeFlush, validInflight } from "./ratelimit.js";
 import { overviewFor, priceFor, symbolsFor, etagFor, etagMatches } from "./snapshot.js";
 import { diffKeys } from "./sync.js";
 
@@ -142,20 +142,42 @@ export class KeyLimiter {
     return json(res, res.ok ? 200 : 429);
   }
   // Flush usage deltas to the backend api_hits table (billing/usage truth).
+  // Idempotent end to end: the drained batch is persisted as
+  // st.inflight {flushId, clientId, deltas} BEFORE posting, and every
+  // retry reposts that exact batch under that exact flushId, which the
+  // backend dedupes. So a response lost after the backend applied the
+  // flush no longer double-counts on retry. New usage keeps
+  // accumulating in st.pending, separate from the in-flight batch.
   async alarm() {
     const st = await this.load();
-    if (!Object.keys(st.pending || {}).length) return;
+    st.pending = st.pending || {};
+    if (!validInflight(st.inflight) && !Object.keys(st.pending).length && !st.inflight) return;
     // Never drain before attribution is known: draining first and then
     // bailing (fresh instance, clientId only in the old instance's
     // memory) left pending={} in memory, and the next check persisted
     // that empty pending — the usage was lost for good. Unattributed
     // legacy pending stays intact until the next check persists the
-    // clientId, after which the flush below includes it.
-    const clientId = st.clientId ?? this.clientId ?? null;
+    // clientId, after which the flush below includes it. An in-flight
+    // batch carries its own clientId, so its retry needs no other
+    // attribution. Legacy state without inflight simply starts one.
+    const clientId = (validInflight(st.inflight) ? st.inflight.clientId : null)
+      ?? st.clientId ?? this.clientId ?? null;
     if (!clientId) return;
-    st.clientId = clientId;
-    const deltas = drainPending(st);
-    const body = JSON.stringify({ clientId, deltas });
+    st.clientId = st.clientId ?? clientId;
+    const batch = beginFlush(st, clientId, () => crypto.randomUUID());
+    if (!batch) return;
+    // Persist the in-flight batch BEFORE posting. If this put fails we
+    // must not post: the batch exists only in this instance's memory,
+    // and posting it then losing the instance would re-drain the same
+    // usage under a new flushId later. Retry the whole alarm instead;
+    // nothing has reached the backend yet, so nothing can double-count.
+    try {
+      await this.state.storage.put("s", st);
+    } catch {
+      await this.state.storage.setAlarm(Date.now() + 5 * 60000).catch(() => {});
+      return;
+    }
+    const body = JSON.stringify({ clientId: batch.clientId, deltas: batch.deltas, flushId: batch.flushId });
     const ts = String(Math.floor(Date.now() / 1000));
     const sig = await signInternal(this.env.GATEWAY_SECRET, ts, "POST", "/internal/gateway/usage", body);
     try {
@@ -164,11 +186,25 @@ export class KeyLimiter {
         headers: { "Content-Type": "application/json", "X-Gateway-Ts": ts, "X-Gateway-Sig": sig },
       });
       if (!r.ok) throw new Error(String(r.status));
+      // Acknowledged (a duplicate:true ack counts: the backend already
+      // applied this flushId). Only now may the batch be dropped.
+      completeFlush(st, batch.flushId);
+      if (Object.keys(st.pending).length)
+        await this.state.storage.setAlarm(Date.now() + 5 * 60000).catch(() => {});
     } catch {
-      requeuePending(st, deltas);
+      // Keep the batch in inflight — do NOT requeue it into pending,
+      // where it would merge with newer usage and lose its identity.
       await this.state.storage.setAlarm(Date.now() + 5 * 60000).catch(() => {});
     }
-    await this.state.storage.put("s", st);
+    // If this final put fails after a successful post, the persisted
+    // state still holds the in-flight batch; the retry reposts the
+    // same flushId and the backend answers duplicate:true without
+    // re-applying, then the batch clears. That is the point of the id.
+    try {
+      await this.state.storage.put("s", st);
+    } catch {
+      await this.state.storage.setAlarm(Date.now() + 5 * 60000).catch(() => {});
+    }
   }
 }
 

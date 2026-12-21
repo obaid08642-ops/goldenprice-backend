@@ -23,6 +23,14 @@
 // one 12-30 s timeout window, and the retry then downloaded it again.
 // Bodies are now streamed and cancelled the moment they pass the cap;
 // oversize is non-retryable for the same reason 4xx is.
+//   5. Error bodies are disposed of, bounded: a non-2xx used to throw
+//      without touching r.body, so the socket stayed occupied (and the
+//      body could keep downloading unbounded in the background) and its
+//      bytes never reached the egress recorder. Error bodies are now
+//      drained up to a small cap under a short deadline — a typical small
+//      error body drains fully, freeing the socket for reuse — then
+//      cancelled/destroyed. Disposal never throws and never masks or
+//      materially delays the HTTP error / its retry.
 
 const MAX_ENTRIES = 64;
 const MAX_BODY = 1_500_000; // chars; larger bodies are never cached
@@ -32,6 +40,12 @@ const MAX_BODY = 1_500_000; // chars; larger bodies are never cached
 // per in-flight fetch stays a small fraction of the instance. Callers with
 // a known-smaller payload may tighten it via opts.maxResponseBytes.
 export const MAX_RESPONSE_BYTES = 8 * 1024 * 1024;
+// Error-body disposal bounds: drain at most this many decoded bytes (far
+// above any legitimate error payload, far below the success cap), and
+// spend at most this long doing it, so a slow-drip error body cannot
+// delay the throw/retry — past either bound the body is cancelled.
+const MAX_ERROR_BODY_DRAIN_BYTES = 64 * 1024;
+const ERROR_BODY_DRAIN_MS = 250;
 const validators = new Map(); // url -> { etag, lastModified, body }
 
 // Bandwidth guardrail hook (cadence plan B): server.js registers a recorder
@@ -60,12 +74,26 @@ function tooLargeError(bytesRead, cap) {
   return err;
 }
 
+// The two stream shapes the fetch implementations here produce: global
+// fetch (undici) web stream reader, or node-fetch async-iterable stream.
+function bodyStream(r) {
+  let reader = null;
+  try { reader = r.body?.getReader?.() || null; } catch { reader = null; }
+  const iterable = !reader && r.body?.[Symbol.asyncIterator] ? r.body : null;
+  return { reader, iterable };
+}
+
+function chunkByteLength(value) {
+  if (!value) return 0;
+  if (typeof value === "string") return value.length;
+  return value.byteLength ?? value.length ?? 0;
+}
+
 // Stream the body counting DECODED bytes (what actually lands in memory —
 // a gzip bomb is small on the wire) and cancel as soon as the cap is
 // crossed, instead of r.text() materialising the whole thing first.
 async function readBodyCapped(r, cap) {
-  const reader = r.body?.getReader?.(); // global fetch (undici) web stream
-  const iterable = !reader && r.body?.[Symbol.asyncIterator] ? r.body : null; // node-fetch stream
+  const { reader, iterable } = bodyStream(r);
   if (!reader && !iterable) {
     // No stream (older fetch impl / test double): still refuse oversize,
     // though the body was already materialised by text() in that case.
@@ -81,7 +109,7 @@ async function readBodyCapped(r, cap) {
   const take = async (value, cancel) => {
     if (!value) return;
     const chunk = typeof value === "string" ? null : value instanceof Uint8Array ? value : new Uint8Array(value);
-    bytes += chunk ? chunk.byteLength : value.length;
+    bytes += chunkByteLength(value);
     if (bytes > cap) {
       try { await cancel(); } catch {}
       throw tooLargeError(bytes, cap);
@@ -99,6 +127,56 @@ async function readBodyCapped(r, cap) {
   }
   out += decoder.decode();
   return out;
+}
+
+const DRAIN_TIMEOUT = Symbol("drain-timeout");
+
+// Dispose of a non-2xx (or 304) body: drain up to the byte cap under the
+// time deadline, then cancel/destroy. Returns decoded bytes actually
+// read, for the egress recorder. NEVER throws — a disposal failure must
+// not mask the HTTP error — and cancel is fired, not awaited, so a
+// wedged stream cannot delay the throw/retry past the deadline.
+async function discardErrorBody(r) {
+  let bytes = 0;
+  const deadline = Date.now() + ERROR_BODY_DRAIN_MS;
+  const cancelQuietly = (fn) => { try { fn?.()?.catch?.(() => {}); } catch {} };
+  try {
+    const { reader, iterable } = bodyStream(r);
+    if (!reader && !iterable) {
+      // No stream to bound: never call text() here (that materialises an
+      // unbounded body — the defect mechanism 4 removed). Cancel/destroy
+      // whatever handle exists; bytes read is honestly 0.
+      cancelQuietly(() => r.body?.cancel?.());
+      try { r.body?.destroy?.(); } catch {}
+      return 0;
+    }
+    const iterator = iterable ? iterable[Symbol.asyncIterator]() : null;
+    const cancel = () => {
+      if (reader) cancelQuietly(() => reader.cancel());
+      else {
+        try { r.body.destroy?.(); } catch {}
+        cancelQuietly(() => iterator.return?.());
+      }
+    };
+    for (;;) {
+      const remaining = deadline - Date.now();
+      if (remaining <= 0) { cancel(); break; }
+      let timer;
+      const timedOut = new Promise((resolve) => { timer = setTimeout(() => resolve(DRAIN_TIMEOUT), remaining); });
+      let result;
+      try {
+        // Promise.race keeps handlers on the read, so a rejection after
+        // a timeout-cancel is handled, not unhandled.
+        result = await Promise.race([reader ? reader.read() : iterator.next(), timedOut]);
+      } catch { break; } // stream error/abort: the HTTP error still wins
+      finally { clearTimeout(timer); }
+      if (result === DRAIN_TIMEOUT) { cancel(); break; }
+      if (!result || result.done) break;
+      bytes += chunkByteLength(result.value);
+      if (bytes > MAX_ERROR_BODY_DRAIN_BYTES) { cancel(); break; }
+    }
+  } catch { /* disposal must never mask the HTTP error */ }
+  return bytes;
 }
 
 /** GET text with conditional revalidation. Throws Error(`HTTP <status>`)
@@ -121,10 +199,23 @@ export async function fetchTextCached(url, opts = {}, retries = 1, fetchFn = fet
       // 180-210 s fast-class intervals even with the one retry.
       const signal = fetchOpts.signal || (typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(12_000) : undefined);
       const r = await fetchFn(url, { ...fetchOpts, headers, signal });
-      if (r.status === 304 && hit) { recordEgress(512); return hit.body; } // headers only
+      if (r.status === 304 && hit) {
+        // Headers only by spec; drain/cancel any junk body bounded so it
+        // cannot occupy the socket, and count what was actually read.
+        recordEgress(512 + (await discardErrorBody(r)));
+        return hit.body;
+      }
       if (!r.ok) {
+        // Includes 304 without a cached body (unsolicited — no conditional
+        // headers were sent, so there is nothing to serve). Dispose of the
+        // body bounded and record its bytes before throwing; previously
+        // the body was left to download/occupy the socket unrecorded.
+        recordEgress(await discardErrorBody(r));
         const err = new Error(`HTTP ${r.status}`);
         err.status = r.status;
+        // A 304 here cannot succeed on retry: the retry would resend the
+        // same unconditional request and get the same unusable answer.
+        if (r.status === 304) err.nonRetryable = true;
         throw err;
       }
       const body = await readBodyCapped(r, cap);

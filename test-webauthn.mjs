@@ -91,4 +91,19 @@ ok("assertion rejects a tampered payload and a replayed challenge", () => {
   assert.equal(store.take(txId, "register"), null, "wrong purpose returns null");
 });
 
+ok("challenge store is bounded: a flood evicts oldest, never grows past the cap", () => {
+  const store = createChallengeStore(60_000, 3);
+  const issued = [];
+  for (let i = 0; i < 1000; i++) issued.push(store.issue("login"));
+  assert.equal(store.size(), 3, "pending must stay at the cap under flood");
+  assert.equal(store.take(issued[0].txId, "login"), null, "oldest challenge was evicted");
+  assert.equal(store.take(issued[999].txId, "login"), issued[999].challenge, "newest challenge still works");
+});
+
+ok("challenge store sweeps expired entries on issue (no waiting for the interval)", () => {
+  const store = createChallengeStore(-1, 256); // already-expired TTL
+  store.issue("login"); store.issue("login");
+  assert.equal(store.size(), 1, "the second issue swept the first expired entry");
+});
+
 console.log(`\n${n} test groups passed`);
