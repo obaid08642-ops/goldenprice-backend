@@ -460,7 +460,7 @@ export function renderGoldPremium(c: Ctx) {
   if (asset.sym !== "GOLD" || !gp) return "";
   const g = local(c, asset, "gram");
   if (g == null) return "";
-  const term = lang === "ar" ? (gp.termAr ?? gp.term) : lang === "en" ? gp.termEn : gp.term;
+  const term = lang === "ar" ? (gp.termAr ?? gp.term) : lang === "en" ? gp.termEn : t(lang, "lg_making"); // full-review 2026-12-22: gp.term is the Arabic/local term; never inject it into other languages
   const perGram = (v: number) => (gp.quotedUnit === "tola" ? v / 11.6638 : v);
   const conv = (v: number) => (v / (c.data.rates[gp.cur] ?? NaN)) * rateOf(c);
   const karats = Object.keys(gp.grams).map(Number).sort((a, b) => b - a);
@@ -486,7 +486,7 @@ export function renderGoldPremium(c: Ctx) {
     charges), else the generic dictionary term. Never assumed per market. */
 const makingTerm = (c: Ctx) => {
   const { lang, gp } = c;
-  return gp ? (lang === "ar" ? (gp.termAr ?? gp.term) : lang === "en" ? gp.termEn : gp.term) : t(lang, "lg_making");
+  return gp ? (lang === "ar" ? (gp.termAr ?? gp.term) : lang === "en" ? gp.termEn : t(lang, "lg_making")) : t(lang, "lg_making");
 };
 
 /** Evidenced making-charge range as printed text, in the range's own
@@ -714,6 +714,9 @@ export function renderMetalBoard(c: Ctx) {
 export function renderDisclosure(c: Ctx) {
   const { lang, country, disclosure: d } = c;
   if (!d) return "";
+  // Full-review 2026-12-22: disclosure bodies are English-only (bodyAr absent
+  // in all 11); do not render English legal text on non-English pages.
+  if (lang !== "en" && !(lang === "ar" && d.bodyAr)) return "";
   const body = lang === "ar" && d.bodyAr ? d.bodyAr : d.body;
   const figs = d.figures?.length ? `${tblRegion(t(lang, "disc_h", { country: countryName(lang, country.code) }))}<table><tbody>${d.figures.map((f) => `<tr><th scope="row">${f.label}</th><td class="n">${fmt(lang, f.value)} ${f.cur}</td></tr>`).join("")}</tbody></table></div>` : "";
   return `<section class="card"><h2>${t(lang, "disc_h", { country: countryName(lang, country.code) })}</h2><p>${body}</p>${figs}<div class="k small">${t(lang, "costs_asof", { date: d.date })} · ${t(lang, "costs_source", { src: sourceDbName(lang) })}</div></section>`;
@@ -1027,7 +1030,17 @@ export function renderContent(c: Ctx) {
   const { lang, asset } = c;
   const name = assetName(lang, asset);
   const ct = contentOf(lang, asset.slug);
-  const about = ct?.about ?? t(lang, TEMPLATE[asset.kind] ?? "about_commodity", { a: name, c: asset.nativeCur ?? "USD" });
+  let about = ct?.about ?? t(lang, TEMPLATE[asset.kind] ?? "about_commodity", { a: name, c: asset.nativeCur ?? "USD" });
+  // Full-review 2026-12-22: about_commodity names weather as a price driver;
+  // that is an agriculture claim. For non-agri kinds without own content
+  // (industrial/energy/precious tail) drop the driver sentence (the middle
+  // of the template's three sentences) instead of inventing a translation.
+  // Languages whose template has no sentence punctuation keep the text
+  // unchanged (documented remainder).
+  if (!ct?.about && !TEMPLATE[asset.kind] && asset.kind !== "agri") {
+    const parts = about.split(/(?<=[.!؟。।։።])\s+/).filter((x) => x.trim());
+    if (parts.length === 3) about = `${parts[0]} ${parts[2]}`;
+  }
   const list = (items?: string[]) => (items?.length ? `<ul>${items.map((x) => `<li>${x}</li>`).join("")}</ul>` : "");
   return `<h2>${t(lang, "about_title", { a: name })}</h2><p>${about}</p>${ct?.drivers ? `<h3>${t(lang, "drivers_title")}</h3>${list(ct.drivers)}` : ""}${ct?.uses ? `<h3>${t(lang, "uses_title")}</h3>${list(ct.uses)}` : ""}`;
 }

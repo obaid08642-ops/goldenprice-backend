@@ -31340,11 +31340,35 @@
   "denied_restored": 0
  },
  "phase3b": [
-  {"lang": "ar", "form": "أين يمكنني عرض المخطط البياني لسعر Cronos؟", "intent": "chart-history", "anchor": "chartbox", "strength": "strong", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://www.bybit.com/ar-SA/price/crypto-com-chain/"},
-  {"lang": "ar", "form": "ما القيمة السوقية لـ Cronos؟", "intent": "price-today", "anchor": "hero", "strength": "strong", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://www.bybit.com/ar-SA/price/crypto-com-chain/"},
-  {"lang": "zh", "form": "Cronos (CRO) 今日价格：实时图表与市值", "intent": "chart-history", "anchor": "chartbox", "strength": "strong", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://www.bybit.com/zh-MY/price/crypto-com-chain/"},
-  {"lang": "zh", "form": "过去 24 小时内 Cronos 的价格有何变化？", "intent": "price-today", "anchor": "hero", "strength": "strong", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://www.bybit.com/zh-MY/price/crypto-com-chain/"},
-  {"lang": "en", "form": "CRO candlestick chart", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://blockdeck.app/coin/crypto-com-chain"},
-  {"lang": "en", "form": "Cronos price today", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://blockdeck.app/coin/crypto-com-chain"}
+  {
+   "lang": "zh",
+   "form": "过去 24 小时内 Cronos 的价格有何变化？",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "evidence": "opened_non_snippet",
+   "snippet_only": false,
+   "citation": "https://www.bybit.com/zh-MY/price/crypto-com-chain/"
+  },
+  {
+   "lang": "en",
+   "form": "CRO candlestick chart",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://blockdeck.app/coin/crypto-com-chain"
+  },
+  {
+   "lang": "en",
+   "form": "Cronos price today",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://blockdeck.app/coin/crypto-com-chain"
+  }
  ]
 }

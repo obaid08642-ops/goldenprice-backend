@@ -31136,12 +31136,55 @@
   "denied_restored": 0
  },
  "phase3b": [
-  {"lang": "ar", "form": "ما القيمة السوقية لـ THORChain؟", "intent": "price-today", "anchor": "hero", "strength": "strong", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://www.bybit.com/ar-SA/price/thorchain/"},
-  {"lang": "zh", "form": "THORChain (RUNE) 今日价格是多少？", "intent": "price-today", "anchor": "hero", "strength": "strong", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://www.bybit.com/zh-MY/price/thorchain/"},
-  {"lang": "ar", "form": "الأسعار التاريخية لثور تشين", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://ar.coinotag.com/cryptocurrencies/spot/RUNE"},
-  {"lang": "en", "form": "RUNE price in other currencies", "intent": "converter-calculator", "anchor": "side", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://price.scryptwallet.io/thorchain"},
-  {"lang": "en", "form": "What is THORChain's market cap?", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://capticker.com/coins/thorchain?tab=api"},
-  {"lang": "zh", "form": "RUNE币最新价格", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://www.120btc.com/coin/5327.html"},
-  {"lang": "en", "form": "THORChain (RUNE) Live Price Chart", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://www.winappnet.com/price/RUNE"}
+  {
+   "lang": "zh",
+   "form": "THORChain (RUNE) 今日价格是多少？",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "evidence": "opened_non_snippet",
+   "snippet_only": false,
+   "citation": "https://www.bybit.com/zh-MY/price/thorchain/"
+  },
+  {
+   "lang": "ar",
+   "form": "الأسعار التاريخية لثور تشين",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://ar.coinotag.com/cryptocurrencies/spot/RUNE"
+  },
+  {
+   "lang": "en",
+   "form": "RUNE price in other currencies",
+   "intent": "converter-calculator",
+   "anchor": "side",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://price.scryptwallet.io/thorchain"
+  },
+  {
+   "lang": "zh",
+   "form": "RUNE币最新价格",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://www.120btc.com/coin/5327.html"
+  },
+  {
+   "lang": "en",
+   "form": "THORChain (RUNE) Live Price Chart",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://www.winappnet.com/price/RUNE"
+  }
  ]
 }

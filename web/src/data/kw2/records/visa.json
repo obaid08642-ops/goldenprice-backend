@@ -18022,11 +18022,6 @@
  "local_forms": [
   {
    "combo": "en-us",
-   "form": "visa price stock",
-   "citation": "S1 Layer A en-us rank 3 (home-market combo harvest, 2026-12-06)"
-  },
-  {
-   "combo": "en-us",
    "form": "visa price chart",
    "citation": "S1 Layer A en-us rank 9 (home-market combo harvest, 2026-12-06)"
   }
@@ -18087,8 +18082,35 @@
   "denied_restored": 0
  },
  "phase3b": [
-  {"lang": "ar", "form": "سعر سهم Visa V ورسم بياني مباشر", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://iqoption.com/ar/stocks/V"},
-  {"lang": "en", "form": "Visa Chart", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://en.coinotag.com/tradfi/V"},
-  {"lang": "en", "form": "What is the current price of Visa?", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://www.fool.com/quote/nyse/v/"}
+  {
+   "lang": "ar",
+   "form": "سعر سهم Visa V ورسم بياني مباشر",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://iqoption.com/ar/stocks/V"
+  },
+  {
+   "lang": "en",
+   "form": "Visa Chart",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://en.coinotag.com/tradfi/V"
+  },
+  {
+   "lang": "en",
+   "form": "What is the current price of Visa?",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://www.fool.com/quote/nyse/v/"
+  }
  ]
 }
