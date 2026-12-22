@@ -27,6 +27,10 @@
 //     "price today + language-name" template, and entity collisions
 //     (TSX Venture, Hindi train/snake, BNBR, LVMH fashion prize, Swedish
 //     word in Danish) cannot return; manifest layer pinned, negative tests.
+// 18. Audit fix 2026-12-22 (PR #738): evidence fields cross-checked
+//     against the snippet verdict layers (cumulative verified/cannot-open
+//     equations, installed evidence split), manifest cells/langs/remaining
+//     consistency, cross-layer duplicate warning (printed, not failing).
 // 17. Big4 review 2026-12-21: ledger delta 18 (-247 confirmed/not-found/
 //     wrong-entity, +65 zh/hi extra, inside 64745, pending=0), _phase3b
 //     install (214 clean + 29 snippet-round-2 + 35 snippet-round-3 + 244 snippet-final verified phrases, combined cap 3,
@@ -434,7 +438,12 @@ const deniedHitScoped = (lang, s, slug) => {
       if (p3man.excluded_from_answerable !== 999 - p3Total) fail("phase3 manifest: excluded_from_answerable must equal 999 - installed");
       const exclSum = Object.values(p3man.excluded_breakdown ?? {}).reduce((n, v) => n + v, 0);
       if (exclSum !== p3man.excluded_from_answerable) fail(`phase3 manifest: excluded_breakdown sums to ${exclSum}, not ${p3man.excluded_from_answerable}`);
-      if (p3man.total_installed_evidenced_in_code !== (inst.phrases ?? 0) + p3Total) fail("phase3 manifest: total_installed_evidenced_in_code must equal installed local-forms + phase3 phrases");
+      const grandTotal12 = (inst.phrases ?? 0) + p3Total
+        + Object.values(forms["_cond43"] ?? {}).reduce((n, by) => n + Object.values(by).reduce((m, r) => m + r.length, 0), 0)
+        + Object.values(forms["_cond48"] ?? {}).reduce((n, by) => n + Object.values(by).reduce((m, r) => m + r.length, 0), 0)
+        + Object.values(forms["_phase3b"] ?? {}).reduce((n, by) => n + Object.values(by).reduce((m, r) => m + r.length, 0), 0);
+      if (p3man.total_installed_evidenced_in_code !== grandTotal12) fail(`phase3 manifest: total_installed_evidenced_in_code must equal the grand installed total across all layers (${grandTotal12}), not a stale subtotal`);
+      if (p3man.local_forms_plus_phase3 !== (inst.phrases ?? 0) + p3Total) fail("phase3 manifest: local_forms_plus_phase3 subtotal drift");
       if (!kw2.includes('forms["_phase3"]') || !kw2.includes("phase3For")) fail("kw2.ts: phase3For accessor missing");
       console.log(`kw2 phase3 install: phrases=${p3Total} langs=${Object.keys(byLang).length} slugs=${Object.keys(bySlug).length} intents=${Object.entries(byIntent).map(([k, v]) => `${k}:${v}`).join(",")} publishable=false displayable_today=0`);
     }
@@ -548,11 +557,33 @@ const deniedHitScoped = (lang, s, slug) => {
       fail("catalog.js: nasdaq identity is no longer Nasdaq Composite ^IXIC — revisit the 2026-12-20 decision before installing phrases");
     for (const pat of ["black market", "parallel market", "free market"])
       if (!(deny["*"] ?? []).includes(pat)) fail(`denylist["*"] missing parallel-market pattern: ${pat}`);
-    for (const pat of ["السوق السوداء", "سوق سوداء"])
+    for (const pat of ["السوق السوداء", "سوق سوداء", "السوق الحر", "سوق حر", "السوق الموازي", "سوق موازي"])
       if (!(deny["ar"] ?? []).includes(pat)) fail(`denylist["ar"] missing parallel-market pattern: ${pat}`);
+    // Audit fix 2026-12-22: parallel/black/free patterns plugged in every
+    // installed language that lacked them (ar free-market and hi parallel
+    // phrases were installed; ur/fa/bn/ja template phrases likewise).
+    const PARALLEL_REQUIRED14 = {
+      hi: ["समानांतर बाजार", "काला बाजार", "मुक्त बाजार"],
+      ur: ["متوازی مارکیٹ", "کالا بازار", "آزاد مارکیٹ"],
+      fa: ["بازار موازی", "بازار سیاه", "بازار آزاد"],
+      bn: ["সমান্তরাল বাজার", "কালোবাজার", "মুক্ত বাজার"],
+      ja: ["並行市場", "闇市場", "自由市場"],
+      ko: ["병행시장", "암시장", "자유시장"],
+      zh: ["自由市场"], tr: ["paralel piyasa", "kara borsa"],
+      id: ["pasar bebas"], ms: ["pasaran selari", "pasaran gelap", "pasaran bebas"],
+      vi: ["thị trường song song", "chợ đen", "thị trường tự do"],
+      th: ["ตลาดคู่ขนาน", "ตลาดมืด", "ตลาดเสรี"],
+      de: ["parallelmarkt", "schwarzmarkt", "freier markt"],
+      it: ["mercato parallelo", "mercato nero", "mercato libero"],
+      nl: ["parallelle markt", "zwarte markt", "vrije markt"],
+      es: ["mercado libre"], fr: ["marché libre"], pt: ["mercado livre"],
+    };
+    for (const [lang, pats] of Object.entries(PARALLEL_REQUIRED14))
+      for (const pat of pats)
+        if (!(deny[lang] ?? []).includes(pat)) fail(`denylist[${lang}] missing parallel-market pattern: ${pat}`);
     const blockedD = new Set(man.blocked_langs_until_native_for_surfaces ?? []);
     const N100 = /nasdaq[-\s]?100|ناسداك\s*100|\bndx\b|\bnq\s*100\b/i;
-    const PARALLEL = /السوق السوداء|سوق سوداء|السوق الموازية|سوق موازية|الموازي|black market|parallel market|free market|mercado paralelo|mercado negro|marché parallèle|marché noir|pasar paralel|pasar gelap|serbest piyasa|karaborsa|平行市场|黑市|párhuzamos piac|fekete piac|პარალელური ბაზრის|შავი ბაზარი|piață paralelă|piață neagră|rinnakkaismarkkina|musta pörssi|paralelni tržišni|crno tržište|tregu paralel|tregu i zi/i;
+    const PARALLEL = /السوق السوداء|سوق سوداء|السوق الموازية|سوق موازية|السوق الموازي|سوق موازي|السوق الحر|سوق حر|الموازي|black market|parallel market|free market|mercado paralelo|mercado negro|mercado libre|marché parallèle|marché noir|marché libre|mercado livre|pasar paralel|pasar gelap|pasar bebas|serbest piyasa|karaborsa|kara borsa|paralel piyasa|平行市场|黑市|自由市场|párhuzamos piac|fekete piac|პარალელური ბაზრის|შავი ბაზარი|piață paralelă|piață neagră|rinnakkaismarkkina|musta pörssi|paralelni tržišni|crno tržište|tregu paralel|tregu i zi|समानांतर बाजार|समानांतर बाज़ार|काला बाजार|काला बाज़ार|मुक्त बाजार|متوازی مارکیٹ|کالا بازار|آزاد مارکیٹ|بازار موازی|بازار سیاه|بازار آزاد|সমান্তরাল বাজার|কালোবাজার|মুক্ত বাজার|並行市場|闇市場|自由市場|병행시장|암시장|자유시장|pasaran selari|pasaran gelap|pasaran bebas|thị trường song song|chợ đen|thị trường tự do|ตลาดคู่ขนาน|ตลาดมืด|ตลาดเสรี|parallelmarkt|schwarzmarkt|freier markt|mercato parallelo|mercato nero|mercato libero|parallelle markt|zwarte markt|vrije markt/i;
     // Returns a violation reason or null. Used for installed rows AND the
     // synthetic negative tests, so the tests exercise the real predicate.
     const kwDecisionViolation = (lang, slug, phrase, intent) => {
@@ -570,6 +601,13 @@ const deniedHitScoped = (lang, s, slug) => {
       ["parallel-market phrase under a benign intent", "en", "usd-egp", "dollar black market price today", "price-today"],
       ["parallel-market phrase in Spanish", "es", "aud-usd", "AUD/USD mercado paralelo", "price-today"],
       ["free-market phrase in Turkish", "tr", "usd-try", "USD/TRY serbest piyasa kuru", "price-today"],
+      ["free-market phrase in Arabic", "ar", "urea", "سعر طن اليوريا في السوق الحر مقابل شيكارة الجمعية المدعمة في مصر", "price-today"],
+      ["parallel-market phrase in Hindi", "hi", "usd-try", "भारत में USD/TRY आधिकारिक बनाम बैंक और समानांतर बाजार दर तुर्की लीरा", "price-today"],
+      ["black-market phrase in Hindi", "hi", "usd-inr", "डॉलर काला बाजार दर आज", "price-today"],
+      ["parallel-market phrase in Urdu", "ur", "usd-try", "پاکستان میں USD/TRY سرکاری بمقابلہ بینک اور متوازی مارکیٹ ریٹ", "price-today"],
+      ["free-market phrase in Persian", "fa", "eur-usd", "نرخ EUR/USD در ایران رسمی در برابر بانک و بازار آزاد", "price-today"],
+      ["parallel-market phrase in Bengali", "bn", "aud-usd", "বাংলাদেশে AUD/USD সরকারি বনাম ব্যাংক ও সমান্তরাল বাজার হার", "price-today"],
+      ["parallel-market phrase in Japanese", "ja", "usd-jpy", "日本の USD/JPY 公式と銀行と並行市場レート", "price-today"],
       ["ru blocked language", "ru", "nasdaq", "Nasdaq Composite", "nasdaq-composite"],
       ["uk blocked language", "uk", "gold", "ціна золота", "price-today"],
     ]) if (!kwDecisionViolation(lang, slug, phrase, intent))
@@ -652,7 +690,7 @@ const deniedHitScoped = (lang, s, slug) => {
       eq48("by_intent", byIntent48, dman.by_intent);
       if (!kw2.includes('forms["_cond48"]') || !kw2.includes("cond48For")) fail("kw2.ts: cond48For accessor missing");
       if (!page.includes("cond48For") || !page.includes('id="nasdaq-identity"')) fail("AssetPage.astro: cond48 wiring or nasdaq-identity block missing");
-      console.log(`kw2 kw-decisions 2026-12-20: cond48 phrases=${c48Total} langs=${Object.keys(byLang48).length} nasdaq100_excluded=38 parallel_excluded=15 ru_excluded=1 negative_tests=8 publishable=false displayable_today=0`);
+      console.log(`kw2 kw-decisions 2026-12-20: cond48 phrases=${c48Total} langs=${Object.keys(byLang48).length} nasdaq100_excluded=38 parallel_excluded=15 ru_excluded=1 negative_tests=15 publishable=false displayable_today=0`);
     }
   }
   // --- Linguistic guard (section 15, 2026-12-20) ---
@@ -668,7 +706,19 @@ const deniedHitScoped = (lang, s, slug) => {
   {
     const REQUIRED15 = {
       "*": ["black market", "parallel market", "free market"],
-      ar: ["السوق السوداء", "سوق سوداء", "الموازي", "سعر مستهدف"],
+      ar: ["السوق السوداء", "سوق سوداء", "الموازي", "سعر مستهدف", "السوق الحر", "سوق حر", "السوق الموازي"],
+      hi: ["समानांतर बाजार", "काला बाजार", "मुक्त बाजार"],
+      ur: ["متوازی مارکیٹ", "کالا بازار", "آزاد مارکیٹ"],
+      fa: ["بازار موازی", "بازار سیاه", "بازار آزاد"],
+      bn: ["সমান্তরাল বাজার", "কালোবাজার", "মুক্ত বাজার"],
+      ja: ["並行市場", "闇市場", "自由市場"],
+      ko: ["병행시장", "암시장", "자유시장"],
+      ms: ["pasaran selari", "pasaran gelap", "pasaran bebas"],
+      vi: ["thị trường song song", "chợ đen", "thị trường tự do"],
+      th: ["ตลาดคู่ขนาน", "ตลาดมืด", "ตลาดเสรี"],
+      de: ["parallelmarkt", "schwarzmarkt", "freier markt"],
+      it: ["mercato parallelo", "mercato nero", "mercato libero"],
+      nl: ["parallelle markt", "zwarte markt", "vrije markt"],
       es: ["mercado paralelo", "mercado negro", "precio objetivo"],
       fr: ["marché parallèle", "marché noir", "prix cible"],
       pt: ["mercado paralelo", "mercado negro", "preço alvo"],
@@ -756,6 +806,13 @@ const deniedHitScoped = (lang, s, slug) => {
       ["N1 parallel es", "es", "aud-usd", "AUD/USD mercado paralelo", [], true],
       ["N1b free tr", "tr", "usd-try", "Türkiye'de USD/TRY serbest piyasa kuru", [], true],
       ["N1c free en", "en", "usd-try", "USD TRY free market rate", [], true],
+      ["N1d free ar", "ar", "urea", "سعر طن اليوريا في السوق الحر في مصر", [], true],
+      ["N1e parallel hi", "hi", "usd-try", "भारत में समानांतर बाजार दर", [], true],
+      ["N1f black hi", "hi", "usd-inr", "डॉलर काला बाजार दर", [], true],
+      ["N1g parallel ur", "ur", "aud-usd", "متوازی مارکیٹ ریٹ", [], true],
+      ["N1h free fa", "fa", "aud-usd", "نرخ در بازار آزاد", [], true],
+      ["N1i parallel bn", "bn", "aud-usd", "সমান্তরাল বাজার হার", [], true],
+      ["N1j parallel ja", "ja", "usd-jpy", "並行市場レート", [], true],
       ["N2 target pt", "pt", "bovespa", "ibovespa preço alvo 2027", [], true],
       ["N2b target ar", "ar", "bovespa", "سعر مستهدف للمؤشر", [], true],
       ["N3 pair code hi", "hi", "eur-usd", "USD/EUR का चार्ट", [], true],
@@ -979,7 +1036,7 @@ const deniedHitScoped = (lang, s, slug) => {
   if (inst17.snippet_only_installed !== 0 || inst17.blocked_langs_installed !== 0)
     fail("big4-review manifest: snippet-only and blocked-language installs must stay 0");
   // Denylist brands + exceptions structure.
-  const BRANDS17 = ["bitget","bybit","okx","欧易","coincodex","indmoney","liveworldmarket","morningstar","coinotag","coinglass","barchart","tradingkey","capticker","thinkmarkets","曲合网","大宗行情中心","groww","newstak","lesprom","tyrian trade","fxempire","testfolio","ifcm","dealplexus","easy sahm","paribu","candlegram","de belegger","استثمار دي بي","gate.io","| gate","fmp"];
+  const BRANDS17 = ["bitget","bybit","okx","欧易","coincodex","indmoney","liveworldmarket","morningstar","coinotag","coinglass","barchart","tradingkey","capticker","thinkmarkets","曲合网","大宗行情中心","groww","newstak","lesprom","tyrian trade","fxempire","testfolio","ifcm","dealplexus","easy sahm","paribu","candlegram","de belegger","استثمار دي بي","gate.io","| gate","fmp","kucoin","upbit","huobi","htx","mexc","bitfinex","gemini","bitstamp","exchanges.com","zerodha","etoro","plus500","oanda","xe.com"];
   for (const b of BRANDS17) if (!(deny["*"] ?? []).includes(b)) fail(`big4-review guard: denylist["*"] missing competitor brand: ${b}`);
   const exc17 = deny["_exceptions"] ?? {};
   let excPatterns = 0;
@@ -1064,6 +1121,10 @@ const deniedHitScoped = (lang, s, slug) => {
     ["B27 perpetual contract", "ar", "reliance-industries", "العقود الدائمة على Reliance", "price-today", "hero", "verified_literal", [], true],
     ["B28 blocked uk", "uk", "gold", "ціна золота сьогодні", "price-today", "hero", "verified_literal", [], true],
     ["B29 cannot_open evidence", "zh", "gold", "黄金今日价格", "price-today", "hero", "cannot_open", [], true],
+    ["B30 kucoin brand", "en", "bitcoin", "Bitcoin price on KuCoin", "price-today", "hero", "verified_literal", [], true],
+    ["B31 etoro brand", "en", "gold", "Gold price on eToro", "price-today", "hero", "verified_literal", [], true],
+    ["B32 xe.com brand", "en", "eur-usd", "EUR USD rate xe.com", "price-today", "hero", "verified_literal", [], true],
+    ["B33 zerodha brand", "en", "nifty-50", "Nifty price zerodha", "price-today", "hero", "verified_literal", [], true],
   ];
   for (const [label, lang, slug, phrase, intent, anchor, evidence, prior, mustFail] of NEG17) {
     const v = big4Violation(lang, slug, phrase, intent, anchor, evidence, prior);
@@ -1161,6 +1222,92 @@ const deniedHitScoped = (lang, s, slug) => {
     if (!page.includes("phase3bFor")) fail("AssetPage.astro: phase3bFor wiring missing");
     console.log(`kw2 big4-review install: phrases=${total17} by_lang=${Object.entries(byLang17).map(([k, v]) => `${k}:${v}`).join(",")} slugs=${Object.keys(bySlug17).length} verified_literal=${verified17} snippet_unopened_weak=22 negative_tests=${NEG17.length} publishable=false displayable_today=0`);
   }
+}
+
+// --- Audit-fix cross-checks (section 18, 2026-12-22, PR #738) ---
+// (a) Evidence vs snippet verdicts: every _phase3b record entry must carry
+//     an installable evidence class (verified_literal / opened_non_snippet;
+//     cannot_open/not_found/wrong_entity/snippet-only can never be
+//     installed), and the installed evidence split must match the manifest.
+//     The snippet verdict layers must reconcile cumulatively:
+//     verified 143 (big4+big4b) + 245 (round 2) + 197 (round 3) + 2394
+//     (final) = 2979; cannot_open remaining 22.
+// (b) Manifest consistency: cells == cells_including_pending (pending=0),
+//     remaining cells = denominator - cells, langs_as_written == 97.
+// (c) Cross-layer duplicates (same lang+slug+normalized phrase in two
+//     different layers: base local-forms vs _phase/_cond tables, or among
+//     those tables) are a printed WARNING, not a failure — same-language
+//     phrases in different country combos of the base layer are legitimate
+//     and excluded. A synthetic duplicate proves the detector fires.
+{
+  const man18 = JSON.parse(fs.readFileSync(path.join(root, "../docs/seo/phase-8/surfaces-coverage-manifest.json"), "utf8"));
+  const b18 = man18.layers?.big4_review_2026_12_21 ?? {};
+  const sn2 = man18.layers?.big4_snippet2_2026_12_21 ?? {};
+  const sn3 = man18.layers?.big4_remaining_2026_12_22 ?? {};
+  const sn4 = man18.layers?.big4_snippet4_2026_12_22 ?? {};
+  const af = man18.layers?.audit_fix_2026_12_22 ?? {};
+  if (b18.snippet_verified_literal !== 143 + sn2.verified_literal + sn3.verified_literal + sn4.verified_literal)
+    fail(`audit-fix manifest: cumulative snippet_verified_literal must be 143+245+197+2394=2979 (got ${b18.snippet_verified_literal})`);
+  if (b18.snippet_opened_cannot_open !== sn4.cannot_open_remaining_weak_uninstalled || b18.snippet_unopened_documented_weak !== sn4.cannot_open_remaining_weak_uninstalled)
+    fail("audit-fix manifest: cannot_open remaining must stay 22 across big4/snippet4 layers");
+  if (af.installed_before - af.parallel_free_market_local_forms_removed - af.phase3b_deleted_entityless_or_unanswerable !== af.installed_after)
+    fail("audit-fix manifest: installed equation 4843 - 26 - 6 = 4811 must reconcile");
+  const inside18 = man18.layers?.evidence_ledger_2026_12_18?.catalogue_inside ?? {};
+  if (inside18.cells !== inside18.cells_including_pending)
+    fail(`audit-fix manifest: cells ${inside18.cells} != cells_including_pending ${inside18.cells_including_pending} while pending=0`);
+  const cellsNum18 = Number(String(inside18.cells ?? "").split("/")[0]);
+  if (man18.remaining?.language_cells_without_any_evidenced !== (man18.denominator?.language_cells ?? 0) - cellsNum18)
+    fail("audit-fix manifest: language_cells_without must equal denominator - cells");
+  if (inside18.langs_as_written !== man18.denominator?.languages)
+    fail(`audit-fix manifest: langs_as_written ${inside18.langs_as_written} != denominator languages ${man18.denominator?.languages}`);
+  // Evidence census from the records (the snippet judgment files in-repo).
+  const ev18 = {};
+  for (const f of fs.readdirSync(recDir).filter((x) => x.endsWith(".json"))) {
+    let rec; try { rec = JSON.parse(read(`src/data/kw2/records/${f}`)); } catch { continue; }
+    for (const e of rec.phase3b ?? []) {
+      ev18[e.evidence] = (ev18[e.evidence] ?? 0) + 1;
+      if (e.evidence !== "verified_literal" && e.evidence !== "opened_non_snippet")
+        fail(`records/${f}: phase3b evidence ${e.evidence} is not installable (${e.lang}): ${e.form}`);
+      if (e.snippet_only !== false) fail(`records/${f}: phase3b snippet_only must stay false (${e.lang}): ${e.form}`);
+    }
+  }
+  const inst18 = b18.install ?? {};
+  if ((ev18.verified_literal ?? 0) !== inst18.verified_literal_installed)
+    fail(`audit-fix: records verified_literal ${ev18.verified_literal ?? 0} != manifest verified_literal_installed ${inst18.verified_literal_installed}`);
+  if ((ev18.opened_non_snippet ?? 0) !== inst18.opened_non_snippet_installed)
+    fail(`audit-fix: records opened_non_snippet ${ev18.opened_non_snippet ?? 0} != manifest opened_non_snippet_installed ${inst18.opened_non_snippet_installed}`);
+  if ((ev18.verified_literal ?? 0) + (ev18.opened_non_snippet ?? 0) !== inst18.phrases)
+    fail("audit-fix: installed evidence split must sum to _phase3b phrases");
+  // Cross-layer duplicate warning.
+  const layerRows18 = [];
+  for (const [combo, bySlug] of Object.entries(forms)) {
+    if (combo.startsWith("_")) continue;
+    for (const [slug, arr] of Object.entries(bySlug)) if (Array.isArray(arr))
+      for (const phrase of arr) layerRows18.push({ layer: "local-forms", lang: combo.split("-")[0], slug, phrase });
+  }
+  for (const key of Object.keys(forms).filter((k) => /^_(phase|cond)/.test(k)))
+    for (const [lang, bySlug] of Object.entries(forms[key] ?? {}))
+      for (const [slug, arr] of Object.entries(bySlug)) if (Array.isArray(arr))
+        for (const row of arr) if (Array.isArray(row)) layerRows18.push({ layer: key, lang, slug, phrase: row[0] });
+  const crossDup18 = (rows) => {
+    const seen = new Map(); let dups = 0;
+    for (const r of rows) {
+      const k = `${r.lang}|${r.slug}|${normS(r.phrase)}`;
+      if (!seen.has(k)) seen.set(k, new Set());
+      const layers = seen.get(k);
+      if (layers.size && !layers.has(r.layer)) dups++;
+      layers.add(r.layer);
+    }
+    return dups;
+  };
+  const synthetic18 = crossDup18([
+    { layer: "local-forms", lang: "en", slug: "gold", phrase: "Gold price today" },
+    { layer: "_phase3b", lang: "en", slug: "gold", phrase: "gold price today" },
+    { layer: "local-forms", lang: "en", slug: "gold", phrase: "Gold price today" },
+  ]);
+  if (synthetic18 !== 1) fail(`audit-fix: cross-layer duplicate detector negative test failed (got ${synthetic18}, want 1)`);
+  const dupWarn18 = crossDup18(layerRows18);
+  console.log(`kw2 audit-fix cross-check: evidence verified_literal=${ev18.verified_literal ?? 0} opened_non_snippet=${ev18.opened_non_snippet ?? 0} snippet_verified_cumulative=${b18.snippet_verified_literal} cannot_open=${b18.snippet_opened_cannot_open} cells=${inside18.cells} cross_layer_duplicate_warn=${dupWarn18} negative_tests=1`);
 }
 
 console.log(bad ? `check-kw2: ${bad} problem(s)` : `check-kw2: OK (${kw2Files.length} kw2 tables, SKIP=${skipA || "(none)"}, ${Object.keys(qs).filter((k) => !k.startsWith("_")).length} question-stem languages)`);
