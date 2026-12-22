@@ -48,20 +48,25 @@
   Cache-Control: public, max-age=31536000, immutable
 /*.html
   Cross-Origin-Resource-Policy: same-site
-  Cache-Control: public, max-age=0, s-maxage=900, stale-while-revalidate=86400, stale-if-error=86400
+  Cache-Control: public, max-age=0, s-maxage=900, stale-if-error=86400
 # PageSpeed 2026-12-16: directory URLs (/ar/eg/gold/) never matched /*.html,
 # so HTML shipped max-age=0 with no shared-cache lifetime and cf-cache-status
 # DYNAMIC on every request (field TTFB p75 1.0 s). Browsers still revalidate
-# (max-age=0); the edge may serve 120 s + stale-while-revalidate. Prices are
+# (max-age=0); the edge may serve s-maxage=900. stale-while-revalidate
+# was REMOVED from HTML 2026-12-22: it also applied to the BROWSER
+# cache, which then served a previously visited page's stale HTML
+# instantly (old inline ad loader — contain v5 froze Egypt gold
+# intermittently after the v6 publish) and only refreshed behind the
+# scenes. Edge freshness stays via s-maxage; stale-if-error stays. Prices are
 # live-polled from the API, so baked HTML age does not stale displayed prices.
 # Edge caching also needs the zone Cache Rule (HTML eligible for cache);
 # s-maxage here is the origin contract that rule respects.
 /*/
   Cross-Origin-Resource-Policy: same-site
-  Cache-Control: public, max-age=0, s-maxage=900, stale-while-revalidate=86400, stale-if-error=86400
+  Cache-Control: public, max-age=0, s-maxage=900, stale-if-error=86400
 /
   Cross-Origin-Resource-Policy: same-site
-  Cache-Control: public, max-age=0, s-maxage=900, stale-while-revalidate=86400, stale-if-error=86400
+  Cache-Control: public, max-age=0, s-maxage=900, stale-if-error=86400
 /icons3d/*
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
 /icons-vec/*
