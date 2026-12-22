@@ -24599,109 +24599,243 @@
   "denied_restored": 0
  },
  "phase3": [
-  {"lang": "ar", "form": "سعر القهوة", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://www.fxnewstoday.ae/commodities/coffee"},
-  {"lang": "bn", "form": "কফির দাম", "intent": "country-local-currency", "anchor": "hero", "strength": "strong", "citation": "https://www.bdstall.com/bn/beverage/coffee/"},
-  {"lang": "bn", "form": "কফির সরবরাহ কমার আশঙ্কা, এক সপ্তাহেই বাড়ল দাম", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://www.entrepreneurbd.com/bn/article/%E0%A6%95%E0%A6%AB%E0%A6%BF%E0%A6%B0-%E0%A6%B8%E0%A6%B0%E0%A6%AC%E0%A6%B0%E0%A6%BE%E0%A6%B9-%E0%A6%95%E0%A6%AE%E0%A6%BE%E0%A6%B0-%E0%A6%86%E0%A6%B6%E0%A6%99%E0%A7%8D%E0%A6%95%E0%A6%BE-%E0%A6%8F%E0%A6%95-%E0%A6%B8%E0%A6%AA%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%B9%E0%A7%87%E0%A6%87-%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%B2-%E0%A6%A6%E0%A6%BE%E0%A6%AE"},
-  {"lang": "da", "form": "Kaffepriser efter type – per kilo", "intent": "unit-karat-weight", "anchor": "side", "strength": "weak", "citation": "https://coffee.xn--gullslv-u1a.com/da/"},
-  {"lang": "de", "form": "Kaffeepreis aktuell", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://agri.markets/de/coffee"},
-  {"lang": "en", "form": "Coffee Live Chart", "intent": "chart-history", "anchor": "chartbox", "strength": "strong", "citation": "https://www.ifcm.co.uk/market-data/commodities-prices/coffee"},
-  {"lang": "en", "form": "Coffee Price Today", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://liqmap.net/commodities/coffee"},
-  {"lang": "es", "form": "Calculadora de precios por unidad y moneda", "intent": "unit-karat-weight", "anchor": "side", "strength": "strong", "citation": "https://precio.cafe/"},
-  {"lang": "es", "form": "Precio Café Hoy", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://precio.cafe/"},
-  {"lang": "fa", "form": "قیمت یک کیلو قهوه امروز چند است؟", "intent": "unit-karat-weight", "anchor": "side", "strength": "strong", "citation": "https://amircano.com/%d9%82%db%8c%d9%85%d8%aa-%d9%82%d9%87%d9%88%d9%87-%d8%af%d8%b1-%d8%a7%db%8c%d8%b1%d8%a7%d9%86/"},
-  {"lang": "fr", "form": "Prix du café actuel", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://agri.markets/fr/coffee"},
-  {"lang": "hi", "form": "1 किलो कॉफ़ी का आज का मंडी भाव इडुक्की में क्या है?", "intent": "unit-karat-weight", "anchor": "side", "strength": "weak", "citation": "https://shuru.co.in/mandi/kattappana-mandi-bhav/coffee"},
-  {"lang": "hi", "form": "Coffee का मंडी भाव आज", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://khetisetu.com/hi/mandi-bhav/coffee"},
-  {"lang": "hi", "form": "राज्य के अनुसार Coffee का भाव", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://khetisetu.com/hi/mandi-bhav/coffee"},
-  {"lang": "id", "form": "Berapa harga kopi 1 kg saat ini?", "intent": "unit-karat-weight", "anchor": "side", "strength": "strong", "citation": "https://kopi.online/harga-kopi-per-kg/"},
-  {"lang": "id", "form": "Mengapa Harga Kopi Berbeda Jauh?", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://kopi.online/harga-kopi-per-kg/"},
-  {"lang": "ja", "form": "ジャワコーヒー豆の価格", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://fnb.coffee/ja/blog/java-coffee-beans-price/"},
-  {"lang": "ja", "form": "ジャワコーヒー豆の価格（米ドル換算）", "intent": "converter-calculator", "anchor": "side", "strength": "weak", "citation": "https://fnb.coffee/ja/blog/java-coffee-beans-price/"},
-  {"lang": "ms", "form": "Berapa harga kopi 1 kg saat ini?", "intent": "unit-karat-weight", "anchor": "side", "strength": "strong", "citation": "https://kopi.online/harga-kopi-per-kg/"},
-  {"lang": "ms", "form": "Harga Kopi Tenom Sekilo", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://www.hargasekilo.my/harga-kopi-tenom/"},
-  {"lang": "ms", "form": "Mengapa Harga Kopi Berbeda Jauh?", "intent": "country-local-currency", "anchor": "hero", "strength": "strong", "citation": "https://kopi.online/harga-kopi-per-kg/"},
-  {"lang": "nl", "form": "De prijs op de wereldmarkt", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://koffiemonitor.nl/verantwoording"},
-  {"lang": "th", "form": "ตารางราคาเมล็ดกาแฟคั่ว", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://thesixsaturday.com/wholesale-roasted-coffee-beans/"},
-  {"lang": "th", "form": "เมล็ดกาแฟคั่ว 1 กิโลกรัม ชงได้กี่แก้ว", "intent": "unit-karat-weight", "anchor": "side", "strength": "weak", "citation": "https://www.ka-coffee.com/coffee-beans/"},
-  {"lang": "ur", "form": "نیویارک میں رسد بڑھنے سے کافی اور مالٹے کی قیمتوں پر دباؤ", "intent": "price-today", "anchor": "hero", "strength": "weak", "citation": "https://www.nexa.plus/pk/news/15-12-2026/increased-supply-pressures-coffee-and-orange-prices-in-new-york"},
-  {"lang": "vi", "form": "Giá cà phê hôm nay", "intent": "price-today", "anchor": "hero", "strength": "strong", "citation": "https://denacoffee.com/gia-ca-phe-hom-nay/"},
-  {"lang": "vi", "form": "Giá sàn quy ra đồng/kg", "intent": "unit-karat-weight", "anchor": "side", "strength": "strong", "citation": "https://denacoffee.com/gia-ca-phe-hom-nay/"}
+  {
+   "lang": "ar",
+   "form": "سعر القهوة",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://www.fxnewstoday.ae/commodities/coffee"
+  },
+  {
+   "lang": "bn",
+   "form": "কফির দাম",
+   "intent": "country-local-currency",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://www.bdstall.com/bn/beverage/coffee/"
+  },
+  {
+   "lang": "da",
+   "form": "Kaffepriser efter type – per kilo",
+   "intent": "unit-karat-weight",
+   "anchor": "side",
+   "strength": "weak",
+   "citation": "https://coffee.xn--gullslv-u1a.com/da/"
+  },
+  {
+   "lang": "de",
+   "form": "Kaffeepreis aktuell",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://agri.markets/de/coffee"
+  },
+  {
+   "lang": "en",
+   "form": "Coffee Live Chart",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "strong",
+   "citation": "https://www.ifcm.co.uk/market-data/commodities-prices/coffee"
+  },
+  {
+   "lang": "en",
+   "form": "Coffee Price Today",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://liqmap.net/commodities/coffee"
+  },
+  {
+   "lang": "es",
+   "form": "Calculadora de precios por unidad y moneda",
+   "intent": "unit-karat-weight",
+   "anchor": "side",
+   "strength": "strong",
+   "citation": "https://precio.cafe/"
+  },
+  {
+   "lang": "es",
+   "form": "Precio Café Hoy",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://precio.cafe/"
+  },
+  {
+   "lang": "fa",
+   "form": "قیمت یک کیلو قهوه امروز چند است؟",
+   "intent": "unit-karat-weight",
+   "anchor": "side",
+   "strength": "strong",
+   "citation": "https://amircano.com/%d9%82%db%8c%d9%85%d8%aa-%d9%82%d9%87%d9%88%d9%87-%d8%af%d8%b1-%d8%a7%db%8c%d8%b1%d8%a7%d9%86/"
+  },
+  {
+   "lang": "fr",
+   "form": "Prix du café actuel",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://agri.markets/fr/coffee"
+  },
+  {
+   "lang": "hi",
+   "form": "1 किलो कॉफ़ी का आज का मंडी भाव इडुक्की में क्या है?",
+   "intent": "unit-karat-weight",
+   "anchor": "side",
+   "strength": "weak",
+   "citation": "https://shuru.co.in/mandi/kattappana-mandi-bhav/coffee"
+  },
+  {
+   "lang": "hi",
+   "form": "Coffee का मंडी भाव आज",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://khetisetu.com/hi/mandi-bhav/coffee"
+  },
+  {
+   "lang": "hi",
+   "form": "राज्य के अनुसार Coffee का भाव",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://khetisetu.com/hi/mandi-bhav/coffee"
+  },
+  {
+   "lang": "id",
+   "form": "Berapa harga kopi 1 kg saat ini?",
+   "intent": "unit-karat-weight",
+   "anchor": "side",
+   "strength": "strong",
+   "citation": "https://kopi.online/harga-kopi-per-kg/"
+  },
+  {
+   "lang": "id",
+   "form": "Mengapa Harga Kopi Berbeda Jauh?",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://kopi.online/harga-kopi-per-kg/"
+  },
+  {
+   "lang": "ms",
+   "form": "Berapa harga kopi 1 kg saat ini?",
+   "intent": "unit-karat-weight",
+   "anchor": "side",
+   "strength": "strong",
+   "citation": "https://kopi.online/harga-kopi-per-kg/"
+  },
+  {
+   "lang": "th",
+   "form": "ตารางราคาเมล็ดกาแฟคั่ว",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "citation": "https://thesixsaturday.com/wholesale-roasted-coffee-beans/"
+  },
+  {
+   "lang": "th",
+   "form": "เมล็ดกาแฟคั่ว 1 กิโลกรัม ชงได้กี่แก้ว",
+   "intent": "unit-karat-weight",
+   "anchor": "side",
+   "strength": "weak",
+   "citation": "https://www.ka-coffee.com/coffee-beans/"
+  },
+  {
+   "lang": "vi",
+   "form": "Giá cà phê hôm nay",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "citation": "https://denacoffee.com/gia-ca-phe-hom-nay/"
+  },
+  {
+   "lang": "vi",
+   "form": "Giá sàn quy ra đồng/kg",
+   "intent": "unit-karat-weight",
+   "anchor": "side",
+   "strength": "strong",
+   "citation": "https://denacoffee.com/gia-ca-phe-hom-nay/"
+  }
  ],
  "cond43": [
- {
-  "lang": "da",
-  "form": "Kaffepris arabica per enhed i dag",
-  "intent": "arabica-robusta",
-  "anchor": "specs",
-  "strength": "weak",
-  "citation": "https://coffee.xn--gullslv-u1a.com/da/"
- },
- {
-  "lang": "en",
-  "form": "Arabica Coffee Price",
-  "intent": "arabica-robusta",
-  "anchor": "specs",
-  "strength": "strong",
-  "citation": "https://www.ifcm.co.uk/market-data/commodities-prices/coffee"
- },
- {
-  "lang": "es",
-  "form": "Precio de Café arábica hoy",
-  "intent": "arabica-robusta",
-  "anchor": "specs",
-  "strength": "strong",
-  "citation": "https://price.cloudo3.com/es-es/prices/arabica-coffee"
- },
- {
-  "lang": "fa",
-  "form": "قیمت قهوه عربیکا امروز",
-  "intent": "arabica-robusta",
-  "anchor": "specs",
-  "strength": "strong",
-  "citation": "https://alanchand.com/agriculture/coffee-arabica"
- },
- {
-  "lang": "ko",
-  "form": "커피 선물 시장",
-  "intent": "futures-derivatives",
-  "anchor": "specs",
-  "strength": "weak",
-  "citation": "https://coffeelibre.kr/article/%EC%95%84%EC%B9%B4%EC%9D%B4%EB%B8%8C/2/14859"
- },
- {
-  "lang": "pt",
-  "form": "Preço de Café Arábica hoje",
-  "intent": "arabica-robusta",
-  "anchor": "specs",
-  "strength": "strong",
-  "citation": "https://agroclaro.com.br/precos/cafe?location=INDICADOR+DO+CAF%C3%89+AR%C3%81BICA+CEPEA%2FESALQ&period=all&source=cepea"
- },
- {
-  "lang": "pt",
-  "form": "Como é cotado o Café Arábica?",
-  "intent": "arabica-robusta",
-  "anchor": "specs",
-  "strength": "strong",
-  "citation": "https://nowprice.io/pt/materias-primas/coffee-arabica"
- },
- {
-  "lang": "pt",
-  "form": "Café Arábica",
-  "intent": "arabica-robusta",
-  "anchor": "specs",
-  "strength": "weak",
-  "citation": "https://nowprice.io/pt/materias-primas/coffee-arabica"
- },
- {
-  "lang": "tr",
-  "form": "Amerikan Kahve C Vadeli Canlı Fiyat Grafiği",
-  "intent": "futures-derivatives",
-  "anchor": "specs",
-  "strength": "weak",
-  "citation": "https://tr.investvio.com/instruments/uscoffeec-cfd"
- }
-],
+  {
+   "lang": "da",
+   "form": "Kaffepris arabica per enhed i dag",
+   "intent": "arabica-robusta",
+   "anchor": "specs",
+   "strength": "weak",
+   "citation": "https://coffee.xn--gullslv-u1a.com/da/"
+  },
+  {
+   "lang": "en",
+   "form": "Arabica Coffee Price",
+   "intent": "arabica-robusta",
+   "anchor": "specs",
+   "strength": "strong",
+   "citation": "https://www.ifcm.co.uk/market-data/commodities-prices/coffee"
+  },
+  {
+   "lang": "es",
+   "form": "Precio de Café arábica hoy",
+   "intent": "arabica-robusta",
+   "anchor": "specs",
+   "strength": "strong",
+   "citation": "https://price.cloudo3.com/es-es/prices/arabica-coffee"
+  },
+  {
+   "lang": "fa",
+   "form": "قیمت قهوه عربیکا امروز",
+   "intent": "arabica-robusta",
+   "anchor": "specs",
+   "strength": "strong",
+   "citation": "https://alanchand.com/agriculture/coffee-arabica"
+  },
+  {
+   "lang": "ko",
+   "form": "커피 선물 시장",
+   "intent": "futures-derivatives",
+   "anchor": "specs",
+   "strength": "weak",
+   "citation": "https://coffeelibre.kr/article/%EC%95%84%EC%B9%B4%EC%9D%B4%EB%B8%8C/2/14859"
+  },
+  {
+   "lang": "pt",
+   "form": "Preço de Café Arábica hoje",
+   "intent": "arabica-robusta",
+   "anchor": "specs",
+   "strength": "strong",
+   "citation": "https://agroclaro.com.br/precos/cafe?location=INDICADOR+DO+CAF%C3%89+AR%C3%81BICA+CEPEA%2FESALQ&period=all&source=cepea"
+  },
+  {
+   "lang": "pt",
+   "form": "Como é cotado o Café Arábica?",
+   "intent": "arabica-robusta",
+   "anchor": "specs",
+   "strength": "strong",
+   "citation": "https://nowprice.io/pt/materias-primas/coffee-arabica"
+  },
+  {
+   "lang": "pt",
+   "form": "Café Arábica",
+   "intent": "arabica-robusta",
+   "anchor": "specs",
+   "strength": "weak",
+   "citation": "https://nowprice.io/pt/materias-primas/coffee-arabica"
+  }
+ ],
  "phase3b": [
-  {"lang": "zh", "form": "咖啡期货价格", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://news.qq.com/rain/a/20261211A0E6E300"}
+  {
+   "lang": "zh",
+   "form": "咖啡期货价格",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://news.qq.com/rain/a/20261211A0E6E300"
+  }
  ]
 }

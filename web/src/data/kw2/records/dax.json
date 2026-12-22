@@ -15384,11 +15384,65 @@
   "names_completed": 0
  },
  "phase3b": [
-  {"lang": "ar", "form": "مؤشر داكس", "intent": "price-today", "anchor": "hero", "strength": "strong", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://ar.tradingview.com/symbols/XETR-DAX/"},
-  {"lang": "ar", "form": "ما أدنى قيمة سجلها مؤشر داكس على الإطلاق؟", "intent": "chart-history", "anchor": "chartbox", "strength": "strong", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://ar.tradingview.com/symbols/XETR-DAX/"},
-  {"lang": "zh", "form": "德国40指数 今日的波动区间是多少？", "intent": "price-today", "anchor": "hero", "strength": "strong", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://www.tradingkey.com/zh-hans/markets/indices/ger40"},
-  {"lang": "zh", "form": "德国40指数 的月内最低点是多少？", "intent": "chart-history", "anchor": "chartbox", "strength": "strong", "evidence": "opened_non_snippet", "snippet_only": false, "citation": "https://www.tradingkey.com/zh-hans/markets/indices/ger40"},
-  {"lang": "en", "form": "DAX Key Statistics", "intent": "price-today", "anchor": "hero", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://liveworldmarket.com/symbol/dax-live"},
-  {"lang": "en", "form": "DAX — Live Value & Chart", "intent": "chart-history", "anchor": "chartbox", "strength": "weak", "evidence": "verified_literal", "snippet_only": false, "citation": "https://trendiview.com/indices/dax"}
+  {
+   "lang": "ar",
+   "form": "مؤشر داكس",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "evidence": "opened_non_snippet",
+   "snippet_only": false,
+   "citation": "https://ar.tradingview.com/symbols/XETR-DAX/"
+  },
+  {
+   "lang": "ar",
+   "form": "ما أدنى قيمة سجلها مؤشر داكس على الإطلاق؟",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "strong",
+   "evidence": "opened_non_snippet",
+   "snippet_only": false,
+   "citation": "https://ar.tradingview.com/symbols/XETR-DAX/"
+  },
+  {
+   "lang": "zh",
+   "form": "德国40指数 今日的波动区间是多少？",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "strong",
+   "evidence": "opened_non_snippet",
+   "snippet_only": false,
+   "citation": "https://www.tradingkey.com/zh-hans/markets/indices/ger40"
+  },
+  {
+   "lang": "zh",
+   "form": "德国40指数 的月内最低点是多少？",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "strong",
+   "evidence": "opened_non_snippet",
+   "snippet_only": false,
+   "citation": "https://www.tradingkey.com/zh-hans/markets/indices/ger40"
+  },
+  {
+   "lang": "en",
+   "form": "DAX Key Statistics",
+   "intent": "price-today",
+   "anchor": "hero",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://liveworldmarket.com/symbol/dax-live"
+  },
+  {
+   "lang": "en",
+   "form": "DAX — Live Value & Chart",
+   "intent": "chart-history",
+   "anchor": "chartbox",
+   "strength": "weak",
+   "evidence": "verified_literal",
+   "snippet_only": false,
+   "citation": "https://trendiview.com/indices/dax"
+  }
  ]
 }
